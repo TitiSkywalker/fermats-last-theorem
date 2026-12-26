@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_BialgHom_exists_coe_eq_of_forall_withConv_comp
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem solution
     ext h
     apply hinj
     have := congr($hone h)
-    simpa [AlgHom.convOne_def] using this
+    simpa using this
 
   have hcomul : (Algebra.TensorProduct.map φ φ).comp (Bialgebra.comulAlgHom R H) = (Bialgebra.comulAlgHom R H').comp φ := by
     ext h
@@ -35,7 +41,7 @@ theorem solution
       ext a <;> simp [hχ, hχ']
     rw [hθ, map_sub, sub_eq_zero]
     have h1 := congr($(hmul (.toConv χ) (.toConv χ')) h)
-    simp only [AlgHom.convMul_def, WithConv.ofConv_toConv, AlgHom.comp_apply] at h1
+    simp only [AlgHom.convMul_def, AlgHom.comp_apply] at h1
 
     have e1 : ∀ (f g : H →ₐ[R] K) (z : H ⊗[R] H),
         Algebra.TensorProduct.lift f g (fun _ _ => Commute.all _ _) z =
@@ -43,7 +49,7 @@ theorem solution
       intro f g z
       induction z using TensorProduct.induction_on with
       | zero => simp
-      | tmul a b => simp [Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.lmul'_apply_tmul]
+      | tmul a b => simp [Algebra.TensorProduct.lift_tmul]
       | add a b ha hb => simp [map_add, ha, hb]
     have e2 : ∀ (f g : H' →ₐ[R] K) (z : H' ⊗[R] H'),
         Algebra.TensorProduct.lift f g (fun _ _ => Commute.all _ _) z =
@@ -51,14 +57,14 @@ theorem solution
       intro f g z
       induction z using TensorProduct.induction_on with
       | zero => simp
-      | tmul a b => simp [Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.lmul'_apply_tmul]
-      | add a b ha hb => simp [map_add, ha, hb]
+      | tmul a b => simp [Algebra.TensorProduct.lmul'_apply_tmul]
+      | add a b ha hb => simp [ha, hb]
     have e3 : ∀ z : H ⊗[R] H, Algebra.TensorProduct.lift χ χ' (fun _ _ => Commute.all _ _) (Algebra.TensorProduct.map φ φ z) =
         Algebra.TensorProduct.lift (χ.comp φ) (χ'.comp φ) (fun _ _ => Commute.all _ _) z := by
       intro z
       induction z using TensorProduct.induction_on with
       | zero => simp
-      | tmul a b => simp [Algebra.TensorProduct.lift_tmul]
+      | tmul a b => simp
       | add a b ha hb => simp [map_add, ha, hb]
     simp only [AlgHom.comp_apply]
     rw [e3, e1, e2]

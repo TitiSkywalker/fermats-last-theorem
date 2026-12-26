@@ -1,10 +1,14 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_archWeight_centralizer_mul_and_continuous_and_aestronglyMeasurable_of_diagonal
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_archWeight_centralizer_mul_and_continuous_and_aestronglyMeasurable_of_diagonal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_DrinfeldCurve_LocalChart_exists_semilinear_linearPart_transport_of_forall_specialLinearGroup_of_dense
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_isNoetherianRing_stalk_and_residue_and_dense_and_mem_iff_of_mem_ssJSet_of_exists_ringHom
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_ringEquiv_adicCompletion_stalk_drinfeldChart_of_mem_ssJSet_of_pow_eq_mul_moduliHasse_of_isAlgClosed
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_isLevelAutAt_of_mem_gamma0_of_exists_ringHom
-import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_DrinfeldCurve_LocalChart_exists_semilinear_linearPart_transport_of_forall_specialLinearGroup_of_dense
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_isNoetherianRing_stalk_and_residue_and_dense_and_mem_iff_of_mem_ssJSet_of_exists_ringHom
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_ringEquiv_adicCompletion_stalk_drinfeldChart_of_mem_ssJSet_of_pow_eq_mul_moduliHasse_of_isAlgClosed
+public import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_inertia_drinfeldChart_semilinear_linearPart_transport_of_levelAut_linearPart_of_pow_eq_mul_of_isAlgClosed
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.LevelModuliDatum.Twist.instCommRing ModularCurve.LevelModuliDatum.Twist.instAlgebra ModularCurve.LevelModuliPackageAbs.instCommRing ModularCurve.LevelModuliPackageAbs.instAlgebra ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule
 attribute [-instance] KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul ModularCurve.instIsElliptic_tateLaurent HomogeneousIdealQuotientGrading.quotGradingSubmoduleGradedMonoid HomogeneousIdealQuotientGrading.quotGradingGradedMonoid HomogeneousIdealQuotientGrading.quotGradingSubmoduleGradedAlgebraOfHomogeneous HomogeneousIdealQuotientGrading.quotGradingGradedRingOfHomogeneous AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType ModularCurve.LevelP.instCommRingUnivBase ModularCurve.LevelP.instAwayMvPolynomialFinOfNatNatIntPDeltaUnivBase ModularCurve.LevelP.instCommRingTorsionPointRing ModularCurve.LevelP.instCommRingPsiRoot ModularCurve.LevelP.instIsScalarTowerTwoPointRingBasisRing ModularCurve.LevelP.instAlgebraPsiRoot ModularCurve.LevelP.instIsScalarTowerPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraMvPolynomialFinOfNatNatIntUnivBase ModularCurve.LevelP.instAlgebraTwoPointRing ModularCurve.LevelP.instIsScalarTowerTorsionPointRingTwoPointRing ModularCurve.LevelP.instAwayTwoPointRingIndepDenomBasisRing ModularCurve.LevelP.instCommRingBasisRing ModularCurve.LevelP.instAlgebraTorsionPointRing ModularCurve.LevelP.instAlgebraPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraBasisRing ModularCurve.LevelP.instAlgebraTwoPointRingBasisRing AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt
@@ -359,8 +363,7 @@ theorem solution
     rw [h𝔪x] at this
     rw [RingHom.coe_coe, map_sub, RingEquiv.apply_symm_apply, hconstx a, ← map_sub] at this
     exact this
-  have hres₀ : ∀ w : W₀, ∃ a : A, mkS₀ (MvPowerSeries.C (w - σ₀ a)) ∈ IsLocalRing.maximalIdeal S₀ := by
-    exact hresS W₀ S₀ e₀ σ₀ (mkS₀.comp MvPowerSeries.C) (fun a => hconst₀' a) h𝔪S₀
+  have hres₀ : ∀ w : W₀, ∃ a : A, mkS₀ (MvPowerSeries.C (w - σ₀ a)) ∈ IsLocalRing.maximalIdeal S₀ := hresS W₀ S₀ e₀ σ₀ (mkS₀.comp MvPowerSeries.C) (fun a => hconst₀' a) h𝔪S₀
   have hres : ∀ w : W, ∃ a : A, mkS (MvPowerSeries.C (w - σ a)) ∈ IsLocalRing.maximalIdeal S := by
     exact hresS W S e σ (mkS.comp MvPowerSeries.C) (fun a => hconst' a) h𝔪S
 
@@ -417,7 +420,7 @@ theorem solution
       ((τγ : ↥K →+* ↥K).restrict (AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K) j) (AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K) j) hpresγ), θ₀g, θg, M₀g, Mg, ?_, k1, l1, k2, l2, k3, l3, ?_, ?_⟩
     · intro ii jj
       have := congrArg (fun m : SL(2, ZMod q) => (m : Matrix (Fin 2) (Fin 2) (ZMod q)) ii jj) hγg
-      simpa [Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply] using this
+      simpa [Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply] using this
     · intro ii jj
       have : M₀g ii jj - ((γ ii jj : ℤ) : W₀) =
           (M₀g ii jj - c₀ * ((γ ii jj : ℤ) : W₀)) + (c₀ - 1) * ((γ ii jj : ℤ) : W₀) := by ring

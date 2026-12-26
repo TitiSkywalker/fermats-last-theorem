@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_ModularCurve_UVCrossingModel
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_RegularProlongation_exists_mul_eq_pow_mul_of_residue_smul_ne_zero_of_ringEquiv_uvCrossingModel
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_RegularProlongation_exists_mul_eq_pow_mul_of_residue_smul_ne_zero_of_ringEquiv_uvCrossingModel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instTopologicallyFGOfFiniteType
 
 set_option autoImplicit false

@@ -1,20 +1,20 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_NormIndex_AdmissibleExpOfDegree
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_DedekindDomain_IntegralClosure
-import Theorems.Thm_NumberField_PlaceDecomp_forall_smul_eq_iff_mem_range_adicCompletionSemialgHom
-import Theorems.Thm_M4aHerbrand_idelicArtinMap_mem_upperRamificationGroup_of_isAdjuster_pow
-import Theorems.Thm_M4aHerbrand_idelicArtinMap_single_eq_one_iff_exists_finprod_smul_eq
-import Theorems.Thm_M4aHerbrand_inertia_le_map_unitIdelesTrivialOn_compl_singleton_of_idelicArtinMap
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_map_subtype_inertiaSubgroup_valuationSubring_eq_inertia
-import Theorems.Thm_IsDiscreteValuationRing_exists_finset_card_mul_card_upperRamificationGroup_le_forall_exists_sub_mul_finprod_smul_mem_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_NormIndex_AdmissibleExpOfDegree
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
+public import Theorems.Thm_NumberField_PlaceDecomp_forall_smul_eq_iff_mem_range_adicCompletionSemialgHom
+public import Theorems.Thm_M4aHerbrand_idelicArtinMap_mem_upperRamificationGroup_of_isAdjuster_pow
+public import Theorems.Thm_IsDiscreteValuationRing_exists_finset_card_mul_card_upperRamificationGroup_le_forall_exists_sub_mul_finprod_smul_mem_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_exists_isAdjuster_pow_idelicArtinMap_eq_of_mem_upperRamificationGroup
 attribute [-instance] ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 FrobeniusDensity.isMaximal_ratPrimeIdeal LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] IsLocalRing.lowerRamificationGroup_subgroupOf IsLocalRing.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_subgroupOf NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply LanglandsTunnell.TateLocal.conductorExponentAt_one LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero IsLocalRing.principalUnits_zero groupCohomology.Cores.Transversal.mk.sizeOf_spec groupCohomology.Cores.Transversal.mk.injEq GroupCohomology.RepPi.proj_hom_apply GroupCohomology.RepPi.map_hom_apply GroupCohomology.RepPi.piRepresentation_apply GroupCohomology.RepPi.lift_hom_apply AutomorphicForm.CuspidalityNotion.mk.injEq AutomorphicForm.HeckeEigensystem.twist_b AutomorphicForm.satakePow_zero AutomorphicForm.HeckeEigensystem.twist_a AutomorphicForm.HeckeEigensystem.mk.injEq AutomorphicForm.HeckeEigensystem.mk.sizeOf_spec AutomorphicForm.DescentPackage.mk.injEq AutomorphicForm.DescentPackage.mk.sizeOf_spec AutomorphicForm.CuspidalityNotion.mk.sizeOf_spec AutomorphicForm.satakePow_one TaylorWiles.Seed.mk.injEq
@@ -215,7 +215,7 @@ theorem exists_valued_sub_coe_le (v : HeightOneSpectrum (𝓞 E)) (x : v.adicCom
       refine ⟨1, fun z hz => ?_⟩
       have hz' : Valued.v (z - t) < 1 := by
         have h := hz
-        simp only [Set.mem_setOf_eq, Units.val_one] at h
+        simp only [Units.val_one] at h
         exact (Valuation.restrict_lt_one_iff Valued.v).1 h
       show Valued.v (z - y) < 1
       calc Valued.v (z - y) = Valued.v (z - t + (t - y)) := by rw [sub_add_sub_cancel]
@@ -512,7 +512,7 @@ theorem exists_sub_algebraMap_lt_one (k : F) (hk : w.valuation F k ≤ 1) :
   obtain ⟨β, hβ⟩ := IsDedekindDomain.HeightOneSpectrum.exists_valuation_sub_lt_of_integer w hk 1
   refine ⟨β, ?_⟩
   rw [Valuation.map_sub_swap]
-  simpa using hβ
+  exact hβ
 
 theorem frame_finite_residue :
     Finite (↥(w.valuation F).valuationSubring ⧸ IsLocalRing.maximalIdeal ↥(w.valuation F).valuationSubring) := by
@@ -639,7 +639,7 @@ lemma eq_of_mem_idelesTrivialOn_of_finPart_eq (v : HeightOneSpectrum (𝓞 E)) {
   · refine DFunLike.ext _ _ fun w => ?_
     by_cases hwv : w = v
     · subst hwv; exact congrArg Units.val h
-    · exact (congrArg Units.val (hx.2 w (by simpa using hwv))).trans (congrArg Units.val (hy.2 w (by simpa using hwv))).symm
+    · exact (congrArg Units.val (hx.2 w (hwv))).trans (congrArg Units.val (hy.2 w (by simpa using hwv))).symm
 
 lemma card_le_of_subset_biUnion_smul {Γ : Type*} [Group Γ] [Finite Γ] (T V : Subgroup Γ) (S : Finset Γ)
     (h : (T : Set Γ) ⊆ ⋃ g ∈ S, g • (V : Set Γ)) : Nat.card T ≤ S.card * Nat.card V := by

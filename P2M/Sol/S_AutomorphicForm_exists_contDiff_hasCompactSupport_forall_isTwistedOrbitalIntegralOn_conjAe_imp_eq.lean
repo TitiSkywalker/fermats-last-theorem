@@ -1,17 +1,21 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import Theorems.Thm_AutomorphicForm_GL2Real_exists_contDiff_splitTransform_eq_ellipticTransform_eq_of_discreteSeriesPairing
-import Theorems.Thm_AutomorphicForm_GL2Twisted_contDiff_twistedSplitTransform
-import Theorems.Thm_AutomorphicForm_GL2Twisted_twistedEllipticTransform_continuousOn_and_exists_norm_le_mul_abs_sin
-import Theorems.Thm_AutomorphicForm_GL2Twisted_contDiff_integral_twistedEllipticTransform_mul_chebyshevU
-import Theorems.Thm_AutomorphicForm_GL2Twisted_exists_forall_discreteSeriesPairing_twistedSplitTransform_twistedEllipticTransform_eq_zero
-import Theorems.Thm_AutomorphicForm_GL2Real_orbitalIntegral_eq_splitTransform_div_and_eq_ellipticTransform_div
-import Theorems.Thm_AutomorphicForm_GL2Twisted_twistedOrbitalIntegral_eq_twistedSplitTransform_div_and_eq_twistedEllipticTransform_div
-import Theorems.Thm_AutomorphicForm_GL2Real_exists_conj_normalForm_and_normFibre_and_nonNorm_conjAe
-import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_coupled_isOrbitalIntegralOn_conj_and_isTwistedOrbitalIntegralOn_sigmaConj
-import Mathlib.RingTheory.Polynomial.Chebyshev
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
+public import Theorems.Thm_AutomorphicForm_GL2Real_exists_contDiff_splitTransform_eq_ellipticTransform_eq_of_discreteSeriesPairing
+public import Theorems.Thm_AutomorphicForm_GL2Twisted_contDiff_twistedSplitTransform
+public import Theorems.Thm_AutomorphicForm_GL2Twisted_twistedEllipticTransform_continuousOn_and_exists_norm_le_mul_abs_sin
+public import Theorems.Thm_AutomorphicForm_GL2Twisted_contDiff_integral_twistedEllipticTransform_mul_chebyshevU
+public import Theorems.Thm_AutomorphicForm_GL2Twisted_exists_forall_discreteSeriesPairing_twistedSplitTransform_twistedEllipticTransform_eq_zero
+public import Theorems.Thm_AutomorphicForm_GL2Real_orbitalIntegral_eq_splitTransform_div_and_eq_ellipticTransform_div
+public import Theorems.Thm_AutomorphicForm_GL2Twisted_twistedOrbitalIntegral_eq_twistedSplitTransform_div_and_eq_twistedEllipticTransform_div
+public import Theorems.Thm_AutomorphicForm_GL2Real_exists_conj_normalForm_and_normFibre_and_nonNorm_conjAe
+public import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_coupled_isOrbitalIntegralOn_conj_and_isTwistedOrbitalIntegralOn_sigmaConj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_contDiff_hasCompactSupport_forall_isTwistedOrbitalIntegralOn_conjAe_imp_eq
 
 set_option autoImplicit false
@@ -259,7 +263,7 @@ private theorem TwistedMatching.coupled_one_torusSet_measure_eq
     refine (congrArg (fun s => τ' s) ?_).trans
       ((CoupledTorusBoxes.measure_setOf_mem_eq hmeas _ δ τ τ' hC _ hS).trans (congrArg (fun s => τ s) ?_))
     · ext t
-      simp only [Set.mem_setOf_eq, Set.mem_preimage]
+      simp only [Set.mem_preimage]
     · ext t
       simp only [Set.mem_setOf_eq, Set.mem_preimage]
       rw [CoupledTorusBoxes.structureMap_toTensorGL, ← RingHom.map_det, Complex.ofRealHom_eq_coe, Complex.ofReal_re]
@@ -387,7 +391,7 @@ private theorem continuous_twistedSplitElt {X : Type*} [TopologicalSpace X] (a�
     {v : X → ℂ} (hv : Continuous v) : Continuous fun x => twistedSplitElt a₁ a₂ (v x) h := by
   apply continuous_gl
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [twistedSplitElt] <;> fun_prop
+  fin_cases i <;> fin_cases j <;> simp <;> fun_prop
 
 private theorem continuous_twistedEllipticElt {X : Type*} [TopologicalSpace X] (r θ : ℝ) (hr : 0 < r) {ρ : X → ℝ}
     {u : X → ℂ} (hρc : Continuous ρ) (huc : Continuous u) (hpos : ∀ x, 0 < ρ x) :
@@ -399,7 +403,7 @@ private theorem continuous_twistedEllipticElt {X : Type*} [TopologicalSpace X] (
   have hub : Continuous fun x => (starRingEnd ℂ) (u x) := Complex.continuous_conj.comp huc
   have hn : Continuous fun x => ((Complex.normSq (u x) : ℝ) : ℂ) :=
     Complex.continuous_ofReal.comp (Complex.continuous_normSq.comp huc)
-  fin_cases i <;> fin_cases j <;> simp [twistedEllipticElt] <;>
+  fin_cases i <;> fin_cases j <;> simp <;>
     fun_prop (disch := exact fun x => Complex.ofReal_ne_zero.mpr (hpos x).ne')
 
 @[scoped fun_prop]
@@ -756,8 +760,7 @@ private theorem le_norm_apply01 (θ' ρ : ℝ) (u : ℂ) (hρ : 0 < ρ) :
     rw [hz, e1, e2]
     simp only [Complex.sub_im, Complex.mul_im, Complex.mul_re, Complex.exp_ofReal_mul_I_re,
       Complex.exp_ofReal_mul_I_im, Complex.inv_re, Complex.inv_im, Complex.ofReal_re, Complex.ofReal_im,
-      Complex.normSq_ofReal, Real.sin_neg, Real.cos_neg, neg_zero, zero_div, zero_mul, mul_zero, add_zero,
-      sub_zero]
+      Complex.normSq_ofReal, Real.sin_neg, Real.cos_neg, neg_zero, zero_div, zero_mul, mul_zero, sub_zero]
     have hρ0 : ρ ≠ 0 := hρ.ne'
     field_simp
     ring
@@ -1012,8 +1015,7 @@ private theorem sum_mul_twistedEllipticTransform {n : ℕ} (c : Fin n → ℂ) (
   have step3 : ∀ ρ, ∑ j, c j * ∫ u, ellipticIntegrand (Φ j) r θ hr ρ u = 0 := by
     intro ρ
     calc ∑ j, c j * ∫ u, ellipticIntegrand (Φ j) r θ hr ρ u
-        = ∑ j, ∫ u, c j * ellipticIntegrand (Φ j) r θ hr ρ u := by
-          exact Finset.sum_congr rfl fun j _ => (integral_const_mul (c j) _).symm
+        = ∑ j, ∫ u, c j * ellipticIntegrand (Φ j) r θ hr ρ u := Finset.sum_congr rfl fun j _ => (integral_const_mul (c j) _).symm
       _ = ∫ u, ∑ j, c j * ellipticIntegrand (Φ j) r θ hr ρ u := by
           rw [integral_finsetSum]
           exact fun j _ => (hintu j ρ).const_mul (c j)
@@ -1075,7 +1077,7 @@ private theorem isCompact_preimage_centralizer {γ : GL (Fin 2) ℝ} {K : Set (G
     have hset : {g : GL (Fin 2) ℝ | g ∈ Subgroup.centralizer ({γ} : Set (GL (Fin 2) ℝ))} =
         {g | γ * g = g * γ} := by
       ext g
-      simp only [Set.mem_setOf_eq, Subgroup.mem_centralizer_iff, Set.mem_singleton_iff, forall_eq]
+      simp only [Subgroup.mem_centralizer_iff, Set.mem_singleton_iff, forall_eq]
     rw [hset]
     exact isClosed_eq (continuous_const.mul continuous_id) (continuous_id.mul continuous_const)
   exact (Topology.IsClosedEmbedding.subtypeVal hcl).isCompact_preimage hK
@@ -1193,7 +1195,7 @@ end Split
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_contDiff_hasCompactSupport_forall_isTwistedOrbitalIntegralOn_conjAe_imp_eq.TwistedTransformLinearity"
 
 private theorem sq_form_nonneg (a b : ℝ) : 0 ≤ a * a - b * -b := by
-  nlinarith [mul_self_nonneg a, mul_self_nonneg b]
+  linarith [mul_self_nonneg a, mul_self_nonneg b]
 
 private theorem le_one_of_mul_eq_one {u v : ℝ} (hu : 0 ≤ u) (hv : 1 ≤ v) (huv : u * v = 1) : u ≤ 1 := by
   nlinarith [hu, hv, huv]
@@ -1203,12 +1205,12 @@ private theorem mem_Icc_of_sq_form_le {a b M : ℝ} (h : a * a - b * -b ≤ M) :
   have ha := mul_self_nonneg a
   have hb := mul_self_nonneg b
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
-  · nlinarith [sq_nonneg (a + 1)]
-  · nlinarith [sq_nonneg (a - 1)]
-  · nlinarith [sq_nonneg (b + 1)]
-  · nlinarith [sq_nonneg (b - 1)]
-  · nlinarith [sq_nonneg (b - 1)]
-  · nlinarith [sq_nonneg (b + 1)]
+  · linarith [sq_nonneg (a + 1)]
+  · linarith [sq_nonneg (a - 1)]
+  · linarith [sq_nonneg (b + 1)]
+  · linarith [sq_nonneg (b - 1)]
+  · linarith [sq_nonneg (b - 1)]
+  · linarith [sq_nonneg (b + 1)]
 
 section Elliptic
 
@@ -1893,8 +1895,8 @@ private theorem isoMat_subset :
   rw [Metric.mem_closedBall, dist_zero_right]
   have hsq : ∀ i j : Fin 2, ‖N i j‖ ^ 2 ≤ 1 := by
     simp only [Fin.forall_fin_two]
-    exact ⟨⟨by nlinarith [sq_nonneg ‖N 0 1‖], by nlinarith [sq_nonneg ‖N 0 0‖]⟩,
-      ⟨by nlinarith [sq_nonneg ‖N 1 1‖], by nlinarith [sq_nonneg ‖N 1 0‖]⟩⟩
+    exact ⟨⟨by linarith [sq_nonneg ‖N 0 1‖], by linarith [sq_nonneg ‖N 0 0‖]⟩,
+      ⟨by linarith [sq_nonneg ‖N 1 1‖], by linarith [sq_nonneg ‖N 1 0‖]⟩⟩
   nlinarith [hsq i j, norm_nonneg (N i j)]
 
 private theorem isCompact_isoMat : IsCompact isoMat := by
@@ -2108,7 +2110,7 @@ private theorem TwistedMatching.sigmaGL_sigmaGL (z : GL (Fin 2) (ℂ ⊗[ℝ] �
     | add u v hu hv => simp only [map_add, hu, hv]
   apply Units.ext
   ext i j
-  simp [sigmaGL, Matrix.GeneralLinearGroup.map, hσ]
+  simp [sigmaGL, hσ]
 
 private theorem TwistedMatching.isNormConjugator_one_sigmaConj
     (γ : GL (Fin 2) ℝ) (δ y : GL (Fin 2) (ℂ ⊗[ℝ] ℝ))
@@ -2125,7 +2127,7 @@ private theorem TwistedMatching.isNormConjugator_one_sigmaConj
   unfold IsNormConjugator at hy ⊢
   rw [hN] at hy ⊢
   rw [hy]
-  simp only [map_mul, map_inv, TwistedMatching.sigmaGL_sigmaGL, inv_one, one_mul, mul_one]
+  simp only [map_mul, map_inv, TwistedMatching.sigmaGL_sigmaGL, inv_one, one_mul]
   group
 
 private theorem TwistedMatching.coupled_inv_of_coupled_one_of_commute

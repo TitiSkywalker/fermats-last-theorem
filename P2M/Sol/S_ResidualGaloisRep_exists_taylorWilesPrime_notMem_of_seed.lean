@@ -1,6 +1,11 @@
-import Theorems.Thm_TaylorWiles_exists_isTaylorWilesPrime
-import Theorems.Thm_ResidualGaloisRep_exists_charpoly_eq_mul_of_isTaylorWilesPrime
-import P2M.Util
+module
+public import Theorems.Thm_TaylorWiles_exists_isTaylorWilesPrime
+public import Theorems.Thm_ResidualGaloisRep_exists_charpoly_eq_mul_of_isTaylorWilesPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_taylorWilesPrime_notMem_of_seed
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 

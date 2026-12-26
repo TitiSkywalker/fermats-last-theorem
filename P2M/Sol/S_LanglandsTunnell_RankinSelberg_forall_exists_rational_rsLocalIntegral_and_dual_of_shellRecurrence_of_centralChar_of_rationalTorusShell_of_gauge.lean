@@ -1,21 +1,21 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_HaarQuotient_exists_forall_integrable_comp_mul_right_iff_and_integral_eq_smul
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_exists_rational_rsLocalIntegral_translate_of_shellRecurrence_of_centralChar_of_rationalTorusShell_of_gauge
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_exists_rational_rsLocalIntegral_dual_translate_of_shellRecurrence_of_centralChar_of_rationalTorusShell_of_gauge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_HaarQuotient_exists_forall_integrable_comp_mul_right_iff_and_integral_eq_smul
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_exists_rational_rsLocalIntegral_translate_of_shellRecurrence_of_centralChar_of_rationalTorusShell_of_gauge
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_exists_rational_rsLocalIntegral_dual_translate_of_shellRecurrence_of_centralChar_of_rationalTorusShell_of_gauge
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_forall_exists_rational_rsLocalIntegral_and_dual_of_shellRecurrence_of_centralChar_of_rationalTorusShell_of_gauge
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit'
 attribute [-instance] RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing
@@ -74,7 +74,7 @@ abbrev unip : Subgroup G := (unipotentGL2Hom (R := HeightOneSpectrum.adicComplet
 theorem coe_unip_eq :
     ((unip v : Subgroup G) : Set G) = {g : G | (g : Mat) 0 0 = 1 ∧ (g : Mat) 1 0 = 0 ∧ (g : Mat) 1 1 = 1} := by
   ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
+  simp only [MonoidHom.mem_range, Set.mem_setOf_eq]
   constructor
   · rintro ⟨x, rfl⟩
     simp [unipotentGL2Hom, unipotentGL2_coe]
@@ -126,7 +126,7 @@ theorem continuous_iotaGL : Continuous fun g : G => (iotaGL g : G₃) := by
   constructor
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp only [Function.comp_apply, coe_iotaGL, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+      simp only [coe_iotaGL, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
         Matrix.cons_val_fin_one] <;>
       first | exact continuous_const | exact hc _ _
   · have h : ∀ g : G, ((((iotaGL g : G₃)⁻¹ : G₃)) : Matrix (Fin 3) (Fin 3) F) = embedMat2 ((g⁻¹ : G) : Mat) :=
@@ -134,7 +134,7 @@ theorem continuous_iotaGL : Continuous fun g : G => (iotaGL g : G₃) := by
     simp_rw [h]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp only [embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one] <;>
+      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first | exact continuous_const | exact hci _ _
 
 theorem continuous_transposeInvN : Continuous fun g : G => transposeInvN (Fin 2) g := by
@@ -193,7 +193,7 @@ theorem smooth_of_mem_span_translates {H : Type*} [Group H] [TopologicalSpace H]
     · have : ((U₀.map (MulAut.conj h).toMonoidHom : Subgroup H) : Set H) =
           (Homeomorph.mulLeft h).trans (Homeomorph.mulRight h⁻¹) '' (U₀ : Set H) := by
         ext x
-        simp only [Subgroup.coe_map, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, Set.mem_image, SetLike.mem_coe,
+        simp only [Subgroup.coe_map, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, SetLike.mem_coe,
           Homeomorph.trans_apply, Homeomorph.coe_mulLeft, Homeomorph.coe_mulRight]
       rw [this]
       exact (Homeomorph.isOpenMap _) _ hU₀
@@ -293,7 +293,7 @@ theorem coe_transposeInv3_upperUnipotent3 (x y z : F) :
   change (((upperUnipotent3 x y z)⁻¹ : G₃) : Matrix (Fin 3) (Fin 3) F)ᵀ = _
   rw [hinv]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem transposeInv3_mul (g h : G₃) : transposeInv3 (g * h) = transposeInv3 g * transposeInv3 h := by
   refine Units.ext ?_
@@ -309,7 +309,7 @@ theorem transposeInv3_transposeInv3 (g : G₃) : transposeInv3 (transposeInv3 g)
 theorem longWeyl3_mul_self : (longWeyl3 : G₃) * longWeyl3 = 1 := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem isGL3PsiWhittakerFn_dualWhittakerFn3 {ψ : AddChar F ℂ} {W : G₃ → ℂ} (hW : IsGL3PsiWhittakerFn ψ⁻¹ W) :
     IsGL3PsiWhittakerFn ψ (dualWhittakerFn3 W) := by
@@ -355,7 +355,7 @@ theorem phiD_unipotent_mul {W : LocalGL3 v → ℂ} (hW : IsGL3PsiWhittakerFn (N
       rw [← hx, ← map_inv]; rfl
     rw [Units.val_mul, Units.val_mul, coe_transposeInvN, hinv, hw₀p]
     simp only [UnramifiedWhittaker.unipotent, Matrix.GeneralLinearGroup.val_mkOfDetNeZero]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.transpose_apply]
   unfold phiD modC
   rw [hx, map_mul, dualWhittakerFn3_iotaGL_unipotent_mul hW, map_mul, det_unipotentGL2, one_mul, hconj, hw]
   congr 1
@@ -390,7 +390,7 @@ theorem iotaGL_transposeInvN (g : G) : iotaGL (transposeInvN (Fin 2) g) = transp
   change embedMat2 (((g⁻¹ : G) : Mat)ᵀ) = ((((iotaGL g)⁻¹ : G₃)) : Matrix (Fin 3) (Fin 3) F)ᵀ
   rw [← map_inv, coe_iotaGL]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 theorem phiP_translate (W : LocalGL3 v → ℂ) (w : G → ℂ) (h : G) (s : ℂ) (g : G) :
     phiP (fun x => W (x * (iotaGL h)⁻¹)) w s (g * h) = phiP W (fun x => w (x * h)) s g * modC h ^ (s - 1 / 2) := by
@@ -699,7 +699,7 @@ theorem solution
       have hsmP : ∀ s, phiP (c • W) w₂base s = fun g => c * phiP W w₂base s g := by
         intro s; funext g; simp only [phiP, Pi.smul_apply, smul_eq_mul]; ring
       have hsmD : ∀ s, phiD (c • W) w₂base w₀p s = fun g => c * phiD W w₂base w₀p s g := by
-        intro s; funext g; simp only [phiD, dualWhittakerFn3_apply, Pi.smul_apply, smul_eq_mul]; ring
+        intro s; funext g; simp only [phiD, dualWhittakerFn3_apply, Pi.smul_apply]; ring
       refine ⟨Polynomial.C c * P, Polynomial.C c * Pd, Q, Qd, m, md, σ₂, σ₃, hQ, hQd,
         fun s hs => ?_, fun s hs => ?_, fun s hs => ?_, fun s hs => ?_⟩
       · rw [hsmP s]; exact (h1 s hs).const_mul c
@@ -824,9 +824,9 @@ theorem solution
     intro c w _ hPw W₃ hW₃
     obtain ⟨P, Pd, Q, Qd, m, md, σ₂, σ₃, hQ, hQd, h1, h2, h3, h4⟩ := hPw W₃ hW₃
     have hsmP : ∀ s, phiP W₃ (c • w) s = fun g => c * phiP W₃ w s g := by
-      intro s; funext g; simp only [phiP, Pi.smul_apply, smul_eq_mul]; ring
+      intro s; funext g; simp only [phiP, Pi.smul_apply]; ring
     have hsmD : ∀ s, phiD W₃ (c • w) w₀p s = fun g => c * phiD W₃ w w₀p s g := by
-      intro s; funext g; simp only [phiD, Pi.smul_apply, smul_eq_mul]; ring
+      intro s; funext g; simp only [phiD, Pi.smul_apply]; ring
     refine ⟨Polynomial.C c * P, Polynomial.C c * Pd, Q, Qd, m, md, σ₂, σ₃, hQ, hQd,
       fun s hs => ?_, fun s hs => ?_, fun s hs => ?_, fun s hs => ?_⟩
     · rw [hsmP s]; exact (h1 s hs).const_mul c

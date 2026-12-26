@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_Smooth_isIntegrallyClosed_of_isDomain
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Smooth_isIntegrallyClosed_of_isDomain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_Smooth_fg_and_isIntegral_mem_and_minimalPrimes_and_formallySmooth_localizationAtPrime
 
 set_option autoImplicit false

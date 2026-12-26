@@ -1,11 +1,13 @@
-import Theorems.Thm_ArithmeticFunction_sum_moebius_filter_dvd
-import Mathlib.NumberTheory.ArithmeticFunction.Moebius
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic.Group
-import P2M.Util
+module
+public import Theorems.Thm_ArithmeticFunction_sum_moebius_filter_dvd
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Tactic.Group
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusDensity_weight_eq
 
 set_option autoImplicit false

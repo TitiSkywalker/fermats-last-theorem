@@ -1,5 +1,11 @@
-import Definitions.Def_IharaAmalgam
-import Definitions.Def_Gamma0Away
+module
+public import Definitions.Def_IharaAmalgam
+public import Definitions.Def_Gamma0Away
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace Ihara
 
@@ -28,7 +34,7 @@ theorem slToAway_injective {q : ℕ} (hq : q ≠ 0) : Function.Injective (slToAw
   have hmat := congrArg (fun x : SL(2, ZAway q) => (x : Matrix (Fin 2) (Fin 2) (ZAway q))) hgh
   refine Subtype.ext (Matrix.ext fun i j => ?_)
   have hij := congrFun (congrFun hmat i) j
-  simp only [coe_slToAway, map_apply] at hij
+  simp only [coe_slToAway] at hij
   exact algebraMap_ZAway_injective hq hij
 
 def vertexZero : Gamma0 N →* SL(2, ZAway q) :=

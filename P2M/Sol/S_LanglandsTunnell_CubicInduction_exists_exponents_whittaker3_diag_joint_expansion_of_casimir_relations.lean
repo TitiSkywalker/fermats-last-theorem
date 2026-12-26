@@ -1,30 +1,17 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_words_whittaker3_diag_hasDerivAt_systems_of_casimir_relations_natDegree_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_norm_whittaker3_archRealLift3_diag_mul_le_of_isCompact
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_whittaker3_diag_mul_transport_of_isCompact
-import Theorems.Thm_RegularSingular_exists_twoLevel_expansion_of_commuting_systems
-import Theorems.Thm_RegularSingular_exists_twoLevel_coeff_of_transport_of_slice_expansion
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Finset.Max
-import Mathlib.Algebra.Order.Floor.Defs
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Tactic
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.Algebra.Module.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_words_whittaker3_diag_hasDerivAt_systems_of_casimir_relations_natDegree_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_norm_whittaker3_archRealLift3_diag_mul_le_of_isCompact
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_whittaker3_diag_mul_transport_of_isCompact
+public import Theorems.Thm_RegularSingular_exists_twoLevel_expansion_of_commuting_systems
+public import Theorems.Thm_RegularSingular_exists_twoLevel_coeff_of_transport_of_slice_expansion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_exponents_whittaker3_diag_joint_expansion_of_casimir_relations
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableHeightOneSpectrumRingOfIntegers_definitions instCountableHeightOneSpectrumRingOfIntegersRat_definitions WhittakerBlock.sigmaCompactSpace_adelicGL3 M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing instCountableOfNumberField_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply
@@ -289,7 +276,7 @@ private theorem contDiff_adjugate_of (k l : Fin 3) :
     ContDiff ℝ (⊤ : ℕ∞) fun e : Fin 3 → Fin 3 → ℝ => (Matrix.of e).adjugate k l := by
   fin_cases k <;> fin_cases l <;>
     simp only [Matrix.adjugate_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;>
+      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Fin.mk_one, Fin.reduceFinMk] <;>
     fun_prop
 
 private theorem contDiffOn_inv_entry (k l : Fin 3) :
@@ -406,10 +393,10 @@ private theorem continuousOn_whittaker3_diag_mul {f : AdelicGL 3 (𝓞 ℚ) ℚ 
       ext i j
       simp [Matrix.diagonal_apply]
     rw [hdiag, Matrix.det_diagonal]
-    simp only [Fin.prod_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two]
+    simp only [Fin.prod_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one]
     have h12 : w.1 * w.2.1 * w.2.1 * 1 ≠ 0 :=
       mul_ne_zero (mul_ne_zero (mul_ne_zero h1.ne' h2.ne') h2.ne') one_ne_zero
-    simpa using h12
+    exact h12
   have hlift : ContinuousOn (fun w : ℝ × ℝ × AdelicGL 3 (𝓞 ℚ) ℚ =>
       WhittakerBlock.archRealLift3 (fun i j => if i = j then ![w.1 * w.2.1, w.2.1, 1] i else 0))
       (Set.Ioi 0 ×ˢ Set.Ioi 0 ×ˢ Set.univ) :=
@@ -794,7 +781,7 @@ theorem solution
   refine ⟨n, J, e, δ, hδ, he_inj, hre, ?_⟩
   intro N u h1 h2 h3 h4 h5 h6 h7 h8
   obtain ⟨r, w, κ, Mc, Mc', A, A', hw0, hκ0, _hκ, hMc, hMc', hA, hA', hsysg⟩ := hsysU u h1 h2 h3 h4 h5 h6 h7
-  have hu : Continuous u := by simpa using h1 []
+  have hu : Continuous u := h1 []
 
   obtain ⟨W, hWdef⟩ : ∃ W : ℝ → ℝ → AdelicGL 3 (𝓞 ℚ) ℚ → ℂ, W = fun y₁ y₂ k =>
     whittaker3 (productionPinsOf ℚ ∅ (fun _ => ⊥) (fun _ => 1) (AdelicBox.adelicBox ℚ))

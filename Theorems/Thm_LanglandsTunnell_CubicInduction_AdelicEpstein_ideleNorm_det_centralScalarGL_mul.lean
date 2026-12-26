@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_AdelicEpstein_ideleNorm_det_centralScalarGL_mul
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_AdelicEpstein_ideleNorm_det_centralScalarGL_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

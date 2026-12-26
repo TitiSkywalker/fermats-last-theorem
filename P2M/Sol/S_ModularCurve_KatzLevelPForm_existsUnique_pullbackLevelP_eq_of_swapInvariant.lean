@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularForm_KatzLevelOne
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_KatzLevelPUniversal
-import Theorems.Thm_Module_FaithfullyFlat_exists_algebraMap_eq_of_tmul_one_eq_one_tmul
-import Theorems.Thm_ModularCurve_LevelP_TorsionPointRing_free_and_finrank_eq
-import Theorems.Thm_ModularCurve_LevelP_TorsionPointRing_exists_ringHom_apply_torsionPt_eq
-import Theorems.Thm_ModularCurve_LevelP_BasisRing_exists_ringHom_basisData_map_eq
-import Theorems.Thm_ModularCurve_exists_torsionPt_indepElt_ne_zero
-import Theorems.Thm_Module_FaithfullyFlat_of_forall_isMaximal_exists_ringHom_field
-import Theorems.Thm_ModularCurve_LevelP_BasisRing_faithfullyFlat
-import Theorems.Thm_ModularCurve_IsLevelPStructure_variableChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_KatzLevelOne
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_KatzLevelPUniversal
+public import Theorems.Thm_Module_FaithfullyFlat_exists_algebraMap_eq_of_tmul_one_eq_one_tmul
+public import Theorems.Thm_ModularCurve_LevelP_TorsionPointRing_free_and_finrank_eq
+public import Theorems.Thm_ModularCurve_LevelP_TorsionPointRing_exists_ringHom_apply_torsionPt_eq
+public import Theorems.Thm_ModularCurve_LevelP_BasisRing_exists_ringHom_basisData_map_eq
+public import Theorems.Thm_ModularCurve_exists_torsionPt_indepElt_ne_zero
+public import Theorems.Thm_Module_FaithfullyFlat_of_forall_isMaximal_exists_ringHom_field
+public import Theorems.Thm_ModularCurve_LevelP_BasisRing_faithfullyFlat
+public import Theorems.Thm_ModularCurve_IsLevelPStructure_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_KatzLevelPForm_existsUnique_pullbackLevelP_eq_of_swapInvariant
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero compl₂EDSAux_neg_two
@@ -38,7 +43,7 @@ p2m_open "ModularCurve.LevelP"
 private theorem _root_.ModularCurve.LevelPData.map_variableChange {A B : Type*} [CommRing A] [CommRing B]
     (φ : A →+* B) (C : VariableChange A) (D : LevelPData A) :
     (D.variableChange C).map φ = (D.map φ).variableChange (C.map φ) := by
-  ext <;> simp [LevelPData.map, LevelPData.variableChange, VariableChange.map, Units.coe_map_inv,
+  ext <;> simp [LevelPData.variableChange, VariableChange.map, Units.coe_map_inv,
     map_mul, map_sub, map_pow]
 
 p2m_alias "P2MW.S_ModularCurve_KatzLevelPForm_existsUnique_pullbackLevelP_eq_of_swapInvariant.ModularCurve.LevelPData.map_variableChange" "ModularCurve.LevelPData.map_variableChange"
@@ -81,7 +86,7 @@ theorem T2.includeLeft_comp_algebraMap :
     (Algebra.TensorProduct.includeLeftRingHom : BasisRing W p →+* T2 W p).comp
       (algebraMap A (BasisRing W p)) = algebraMap A (T2 W p) := by
   ext a
-  simp [Algebra.TensorProduct.includeLeftRingHom_apply, Algebra.TensorProduct.algebraMap_apply]
+  simp [Algebra.TensorProduct.algebraMap_apply]
 
 theorem T2.includeRight_comp_algebraMap :
     ((Algebra.TensorProduct.includeRight : BasisRing W p →ₐ[A] T2 W p) : BasisRing W p →+* T2 W p).comp

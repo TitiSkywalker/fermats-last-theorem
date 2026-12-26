@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfOrderData
-import Definitions.Def_HopfAlgebra_FVectStructure
-import Theorems.Thm_HopfAlgebra_FVect_exists_generators_normalForm_of_finrank_eq_card
-import Theorems.Thm_HopfAlgebra_FVect_exists_profile_of_isFCompatible
-import Theorems.Thm_HopfAlgebra_Raynaud_valProfile_eq_zero_of_ramification_lt
-import Theorems.Thm_CyclicPowerRelations_presentation
-import Theorems.Thm_HopfAlgebra_FVectStructure_exists_restrict_hopfOrder
-import Theorems.Thm_HopfOrder_finrank_eq_finrank
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfOrderData
+public import Definitions.Def_HopfAlgebra_FVectStructure
+public import Theorems.Thm_HopfAlgebra_FVect_exists_generators_normalForm_of_finrank_eq_card
+public import Theorems.Thm_HopfAlgebra_FVect_exists_profile_of_isFCompatible
+public import Theorems.Thm_HopfAlgebra_Raynaud_valProfile_eq_zero_of_ramification_lt
+public import Theorems.Thm_HopfAlgebra_FVectStructure_exists_restrict_hopfOrder
+public import Theorems.Thm_HopfOrder_finrank_eq_finrank
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_FVect_hopfOrder_eq_of_le_of_forall_act_mem
 
 set_option autoImplicit false
@@ -128,7 +132,7 @@ theorem solution
       rw [← hvp]
       exact IsDiscreteValuationRing.addVal_le_iff_dvd.mpr (h4 i)
     have h := ENat.toNat_le_toNat hle1 ENat.one_ne_top
-    simpa using h
+    exact h
   have ha : ∀ i, a i = 0 :=
     HopfAlgebra.Raynaud.valProfile_eq_zero_of_ramification_lt (e := 1)
       (n' := fun i => (IsDiscreteValuationRing.addVal R (δ i)).toNat)

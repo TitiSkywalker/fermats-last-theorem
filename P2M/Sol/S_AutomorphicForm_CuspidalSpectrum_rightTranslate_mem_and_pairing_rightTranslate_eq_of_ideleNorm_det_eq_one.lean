@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalSpectrum_rightTranslate_mem_and_pairing_rightTranslate_eq_of_ideleNorm_det_eq_one
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -99,9 +104,9 @@ theorem solution
       IsFundamentalDomain (↥(globalPoints (𝓞 F) F).range) ((fun x => x * z) '' Φ₀) (μ.restrict S) := by
     intro z hz
     have h := hΦ₀.isFundamentalDomain.image_of_equiv (ν := μ.restrict S) (Equiv.mulRight z)
-      (by simpa using (hpres z⁻¹ (hinv z hz)).quasiMeasurePreserving) (Equiv.refl _)
+      ((hpres z⁻¹ (hinv z hz)).quasiMeasurePreserving) (Equiv.refl _)
       (fun g x => by simp [Subgroup.smul_def, mul_assoc])
-    simpa using h
+    exact h
   have hsub : ∀ z : AdelicGL2 (𝓞 F) F, NumberField.TateGlobal.ideleNorm F (Matrix.GeneralLinearGroup.det z) = 1 → (fun x => x * z) '' Φ₀ ⊆ S := by
     rintro z hz _ ⟨x, hx, rfl⟩
     exact (hS_mul z hz x).mpr (hΦ₀.subset hx)
@@ -117,7 +122,7 @@ theorem solution
     have h := MeasurableEquiv.restrict_map (MeasurableEquiv.mulRight z) μ ((fun x => x * z) '' Φ₀)
     have hpre : (MeasurableEquiv.mulRight z) ⁻¹' ((fun x => x * z) '' Φ₀) = Φ₀ := by
       ext x
-      simp only [MeasurableEquiv.coe_mulRight, Set.mem_preimage, Set.mem_image]
+      simp only [MeasurableEquiv.coe_mulRight, Set.mem_preimage]
       constructor
       · rintro ⟨x', hx', h⟩
         rwa [← mul_right_cancel h]

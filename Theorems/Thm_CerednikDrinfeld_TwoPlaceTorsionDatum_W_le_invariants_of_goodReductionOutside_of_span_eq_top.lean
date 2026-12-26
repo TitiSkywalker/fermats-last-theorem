@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_TwoPlaceTorsionDatum
-import Definitions.Def_GaloisRep_Residual
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_TwoPlaceTorsionDatum_W_le_invariants_of_goodReductionOutside_of_span_eq_top
+module
+public import Definitions.Def_CerednikDrinfeld_TwoPlaceTorsionDatum
+public import Definitions.Def_GaloisRep_Residual
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_TwoPlaceTorsionDatum_W_le_invariants_of_goodReductionOutside_of_span_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_natCard_stabilizer_variableChange_eq_two_of_j_ne_zero_of_char_two_or_three
 
 namespace AutCardCharTwoThree
@@ -36,8 +42,7 @@ section Char3
 
 variable [CharP F 3] {E : WeierstrassCurve F}
 
-private lemma three_eq_zero : (3 : F) = 0 := by
-  simpa using CharP.cast_eq_zero F 3
+private lemma three_eq_zero : (3 : F) = 0 := CharP.cast_eq_zero F 3
 
 private lemma two_ne_zero' : (2 : F) ≠ 0 := by
   intro h
@@ -98,16 +103,16 @@ lemma c3_ofUnit_smul [E.IsCharThreeJNeZeroNF] (u : Fˣ) (hu : (u : F) = 1 ∨ (u
   ext
   · simp only [variableChange_a₁, ofUnit_u, ofUnit_s, a₁_of_isCharThreeJNeZeroNF]
     ring
-  · simp only [variableChange_a₂, ofUnit_u, ofUnit_r, ofUnit_s, a₁_of_isCharThreeJNeZeroNF]
+  · simp only [variableChange_a₂, ofUnit_u, ofUnit_r, ofUnit_s]
     linear_combination E.a₂ * hv2
   · simp only [variableChange_a₃, ofUnit_u, ofUnit_r, ofUnit_t, a₃_of_isCharThreeJNeZeroNF,
       a₁_of_isCharThreeJNeZeroNF]
     ring
-  · simp only [variableChange_a₄, ofUnit_u, ofUnit_r, ofUnit_s, ofUnit_t,
+  · simp only [variableChange_a₄, ofUnit_u, ofUnit_r, ofUnit_t,
       a₄_of_isCharThreeJNeZeroNF, a₃_of_isCharThreeJNeZeroNF, a₁_of_isCharThreeJNeZeroNF]
     ring
   · simp only [variableChange_a₆, ofUnit_u, ofUnit_r, ofUnit_t,
-      a₄_of_isCharThreeJNeZeroNF, a₃_of_isCharThreeJNeZeroNF, a₁_of_isCharThreeJNeZeroNF]
+      a₄_of_isCharThreeJNeZeroNF, a₁_of_isCharThreeJNeZeroNF]
     linear_combination E.a₆ * hv6
 
 theorem c3_jne_card [E.IsCharThreeJNeZeroNF] [E.IsElliptic] :
@@ -131,7 +136,7 @@ theorem c3_jne_card [E.IsCharThreeJNeZeroNF] [E.IsElliptic] :
       rw [VariableChange.one_def]
       ext <;> simp [hr, hs, ht, hu]
     · right
-      ext <;> simp [hr, hs, ht, hu, ofUnit]
+      ext <;> simp [hr, hs, ht, hu]
 
 theorem card_stabilizer_char_three (W : WeierstrassCurve F) [W.IsElliptic] (hj : W.j ≠ 0) :
     Nat.card (MulAction.stabilizer (VariableChange F) W) = 2 := by
@@ -148,8 +153,7 @@ section Char2
 
 variable [CharP F 2] {E : WeierstrassCurve F}
 
-private lemma two_eq_zero : (2 : F) = 0 := by
-  simpa using CharP.cast_eq_zero F 2
+private lemma two_eq_zero : (2 : F) = 0 := CharP.cast_eq_zero F 2
 
 def sigma : VariableChange F := ⟨1, 0, 1, 0⟩
 
@@ -176,7 +180,7 @@ lemma c2_of_smul_eq [E.IsCharTwoJNeZeroNF] {C : VariableChange F} (hC : C • E 
   have hv : ((C.u⁻¹ : Fˣ) : F) = 1 := by
     linear_combination h1 - ((C.u⁻¹ : Fˣ) : F) * C.s * two_eq_zero (F := F)
   have hu : C.u = 1 := by
-    have : C.u⁻¹ = 1 := Units.ext (by simpa using hv)
+    have : C.u⁻¹ = 1 := Units.ext (hv)
     simpa using this
   rw [hv] at h2 h3 h4
   have hr : C.r = 0 := by
@@ -203,7 +207,7 @@ lemma c2_smul_of [E.IsCharTwoJNeZeroNF] (C : VariableChange F) (hu : C.u = 1) (h
       one_pow, one_mul]
     linear_combination -hs' - C.s * two_eq_zero (F := F)
   · simp [variableChange_a₃, hu, hr, ht]
-  · simp [variableChange_a₄, hu, hr, ht]
+  · simp [variableChange_a₄, hr, ht]
   · simp [variableChange_a₆, hu, hr, ht]
 
 theorem c2_jne_card [E.IsCharTwoJNeZeroNF] :
@@ -219,7 +223,7 @@ theorem c2_jne_card [E.IsCharTwoJNeZeroNF] :
       rw [VariableChange.one_def]
       ext <;> simp [hr, hs, ht, hu]
     · right
-      ext <;> simp [hr, hs, ht, hu, sigma]
+      ext <;> simp [hr, hs, ht, hu]
 
 theorem card_stabilizer_char_two (W : WeierstrassCurve F) [W.IsElliptic] (hj : W.j ≠ 0) :
     Nat.card (MulAction.stabilizer (VariableChange F) W) = 2 := by

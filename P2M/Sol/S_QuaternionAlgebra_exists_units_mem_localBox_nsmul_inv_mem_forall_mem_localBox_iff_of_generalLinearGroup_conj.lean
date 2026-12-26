@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_units_mem_localBox_nsmul_inv_mem_forall_mem_localBox_iff_of_generalLinearGroup_conj
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ theorem exists_entry_forall_inv_mul_apply_mem
     ext i j
     have hij := hmax ⟨i, j⟩ (Finset.mem_univ _)
     simp only [hc, map_zero, le_zero_iff, map_eq_zero] at hij
-    simpa using hij
+    exact hij
   refine ⟨i₀, j₀, hc, fun i j => ?_⟩
   obtain ⟨a, ha⟩ := (𝒪.valuation_le_iff _ _).mp (hmax ⟨i, j⟩ (Finset.mem_univ _))
   simp only at ha

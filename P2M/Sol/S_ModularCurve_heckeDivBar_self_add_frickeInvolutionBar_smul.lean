@@ -1,29 +1,26 @@
-import Definitions.Def_ModularCurve_DegeneracyTower
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Mathlib.RingTheory.Norm.Transitivity
-import Mathlib.FieldTheory.PrimitiveElement
-import Mathlib.Tactic.LinearCombination
-import Theorems.Thm_AlgebraicCurve_Divisor_correspondence_single
-import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_restrictAlong
-import Theorems.Thm_AlgebraicCurve_Place_smul_restrictAlong
-import Theorems.Thm_AlgebraicCurve_Place_ord_norm_eq_sum_fiberOver
-import Theorems.Thm_ModularCurve_heckeRoof_adjoin_range_union_eq_top
-import Theorems.Thm_ModularCurve_functionFieldGeneration
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData_of_squarefree
-import Theorems.Thm_ModularCurve_towerInclBar_surjective_of_dvd_dvd
-import Theorems.Thm_ModularCurve_towerInclBar_finiteAlong
-import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_prime
-import Theorems.Thm_ModularCurve_finrankAlong_heckeBetaBar
-import Theorems.Thm_ModularCurve_heckeAlphaBar_frickeInvolutionBar_sq
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_frickeInvolutionBar
-import Theorems.Thm_ModularCurve_isFrickeAutFull_frickeInvolutionFull_prime
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_order_qExpand
-import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_coeffEmb_injective
-import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_DegeneracyTower
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Mathlib.RingTheory.Norm.Transitivity
+public import Theorems.Thm_AlgebraicCurve_Divisor_correspondence_single
+public import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_restrictAlong
+public import Theorems.Thm_AlgebraicCurve_Place_smul_restrictAlong
+public import Theorems.Thm_AlgebraicCurve_Place_ord_norm_eq_sum_fiberOver
+public import Theorems.Thm_ModularCurve_heckeRoof_adjoin_range_union_eq_top
+public import Theorems.Thm_ModularCurve_functionFieldGeneration
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData_of_squarefree
+public import Theorems.Thm_ModularCurve_towerInclBar_surjective_of_dvd_dvd
+public import Theorems.Thm_ModularCurve_towerInclBar_finiteAlong
+public import Theorems.Thm_ModularCurve_finrankAlong_heckeBetaBar
+public import Theorems.Thm_ModularCurve_heckeAlphaBar_frickeInvolutionBar_sq
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_frickeInvolutionBar
+public import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_heckeDivBar_self_add_frickeInvolutionBar_smul
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.aeval_heckeGen ModularCurve.coe_mTorsionGaloisRep_apply ModularCurve.eisensteinSystem_of_dvd ModularCurve.eisensteinSystem_of_not_dvd FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff
@@ -443,7 +440,7 @@ private theorem exists_ord_pos_forall_ord_eq_zero (v : Place K F) {w : Place K F
         have hcenter : fiberCenter F' v hw = fiberCenter F' v h'₀ :=
           IsDedekindDomain.HeightOneSpectrum.ext hIeq
         have hsub_eq : (⟨w, hw⟩ : {w' : Place K F' // w'.restrict F = v}) = ⟨w'₀, h'₀⟩ :=
-          (fiberEquiv F' v).injective (by simpa using hcenter)
+          (fiberEquiv F' v).injective (hcenter)
         exact Finset.ne_of_mem_erase hw'₀s (congrArg Subtype.val hsub_eq).symm
       obtain ⟨c, hcI, hcU⟩ := Set.not_subset.mp hnotsub
       have hcnot : ∀ (w' : Place K F') (h' : w'.restrict F = v), w' ≠ w →
@@ -514,14 +511,14 @@ private theorem restrictAlong_smul_left (hσ : σm.toRingHom.IsIntegral)
     (hι : ι.toRingHom.IsIntegral) (hwι : ∀ x, w (ι x) = σm x) (W : Place K F) :
     (w • W).restrictAlong σm hσ = W.restrictAlong ι hι := by
   have h := Place.smul_restrictAlong σm ι hσ hι w 1
-    (fun x => by simpa using (hwι x).symm) W
+    (fun x => (hwι x).symm) W
   simpa using h
 
 private theorem restrictAlong_smul_left' (hσ : σm.toRingHom.IsIntegral)
     (hι : ι.toRingHom.IsIntegral) (hwσ : ∀ x, w (σm x) = ι x) (W : Place K F) :
     (w • W).restrictAlong ι hι = W.restrictAlong σm hσ := by
   have h := Place.smul_restrictAlong ι σm hι hσ w 1
-    (fun x => by simpa using (hwσ x).symm) W
+    (fun x => (hwσ x).symm) W
   simpa using h
 
 private theorem restrictAlong_square (hι : ι.toRingHom.IsIntegral)

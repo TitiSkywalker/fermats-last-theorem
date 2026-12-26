@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
-import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
+public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_ThetaPt_act_add_and_act_baseScalar_smul
 
 set_option autoImplicit false

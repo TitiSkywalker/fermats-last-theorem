@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_units_eq_mul_of_algebraMap_adicCompletion_eq_mul_units
 
 set_option autoImplicit false

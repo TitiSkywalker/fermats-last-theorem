@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_NumberField_AdicCompletion_lintegral_comp_torusAffineChart_mul_eq_lintegral
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_NumberField_AdicCompletion_lintegral_comp_torusAffineChart_mul_eq_lintegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_eq_div_mul_integral_norm_inv_smul_conj_affineChart_of_isOrbitalIntegral_of_not_isSquare
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
@@ -103,13 +108,13 @@ theorem measurable_mkGL_comp {X : Type*} [TopologicalSpace X] [MeasurableSpace X
   · have : (goodᶜ : Set X).domRestrict (fun x => mkGL (A x)) = fun _ => (1 : G) := by
       funext x
       have hx : ¬ ((A (x : X)).det ≠ 0) := x.2
-      simp [Set.domRestrict_apply, mkGL, hx]
+      simp [mkGL, hx]
     rw [this]; exact measurable_const
 
 def sm (q : Q) : Matrix (Fin 2) (Fin 2) F := !![1, 0; q.1, q.2]
 
 theorem det_sm (q : Q) : (sm q).det = q.2 := by
-  simp [sm, Matrix.det_fin_two_of]
+  simp [sm]
 
 theorem continuous_sm : Continuous (sm : Q → Matrix (Fin 2) (Fin 2) F) := by
   refine continuous_matrix fun i j => ?_
@@ -130,7 +135,7 @@ def tm (q : Q) : Matrix (Fin 2) (Fin 2) F := !![q.1, q.2; d * q.2, q.1]
 def nf (q : Q) : F := q.1 ^ 2 - d * q.2 ^ 2
 
 theorem det_tm (q : Q) : (tm d q).det = nf d q := by
-  simp [tm, nf, Matrix.det_fin_two_of]; ring
+  simp [tm, nf]; ring
 
 theorem continuous_tm : Continuous (tm d : Q → Matrix (Fin 2) (Fin 2) F) := by
   refine continuous_matrix fun i j => ?_
@@ -150,7 +155,7 @@ end Torus
 def mat (x : P) : Matrix (Fin 2) (Fin 2) F := !![x 0, x 1; x 2, x 3]
 
 theorem det_mat (x : P) : (mat x).det = x 0 * x 3 - x 1 * x 2 := by
-  simp [mat, Matrix.det_fin_two_of]
+  simp [mat]
 
 theorem continuous_mat : Continuous (mat : P → Matrix (Fin 2) (Fin 2) F) := by
   refine continuous_matrix fun i j => ?_
@@ -236,7 +241,7 @@ omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in
 theorem mat_pm (d : F) (q : P) : mat (pm d q) = tm d (q 3, q 2) * sm (q 0, q 1) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [mat, pm, tm, sm, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [mat, pm, tm, sm, Matrix.mul_apply]
 
 omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in
 theorem det_mat_pm (d : F) (q : P) : (mat (pm d q)).det = nf d (q 3, q 2) * q 1 := by
@@ -274,16 +279,16 @@ theorem measurePreserving_e4 : MeasurePreserving (e4 : P → Q × Q) π ((μ²).
     rw [MeasurableEquiv.map_apply]
     have hpre : ((e4 : P ≃ᵐ Q × Q).symm) ⁻¹' (Set.pi univ s) = (s 0 ×ˢ s 1) ×ˢ (s 3 ×ˢ s 2) := by
       ext z
-      simp only [Set.mem_preimage, Set.mem_univ_pi, e4_symm_apply, Set.mem_prod]
+      simp only [Set.mem_preimage, Set.mem_univ_pi, e4_symm_apply]
       constructor
       · intro h
-        exact ⟨⟨by simpa using h 0, by simpa using h 1⟩, by simpa using h 3, by simpa using h 2⟩
+        exact ⟨⟨h 0, h 1⟩, h 3, h 2⟩
       · rintro ⟨⟨h0, h1⟩, h3, h2⟩ i
         fin_cases i
-        · simpa using h0
-        · simpa using h1
-        · simpa using h2
-        · simpa using h3
+        · exact h0
+        · exact h1
+        · exact h2
+        · exact h3
     rw [hpre, Measure.prod_prod, Measure.prod_prod, Measure.prod_prod, Fin.prod_univ_four]
     ring
   refine ⟨(e4 : P ≃ᵐ Q × Q).measurable, ?_⟩
@@ -420,7 +425,7 @@ theorem coe_sGL_inv {q : Q} (hq : q.2 ≠ 0) :
   rw [Matrix.coe_units_inv, sGL, coe_mkGL_of_ne hdet]
   refine Matrix.inv_eq_left_inv ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [sm, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+  fin_cases i <;> fin_cases j <;> simp [sm, Matrix.mul_apply] <;> field_simp <;> ring
 
 omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in
 
@@ -430,7 +435,7 @@ theorem coe_conj_sGL (hu : (u : Matrix (Fin 2) (Fin 2) F) = !![p₀, r₀; d * r
   have hdet : (sm q).det ≠ 0 := by rw [det_sm]; exact hq
   rw [Units.val_mul, Units.val_mul, coe_sGL_inv hq, hu, sGL, coe_mkGL_of_ne hdet]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [sm, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+  fin_cases i <;> fin_cases j <;> simp [sm, Matrix.mul_apply] <;> field_simp <;> ring
 
 omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in
 
@@ -477,8 +482,8 @@ theorem exists_bound_conj (hd : ¬ IsSquare d) (hr₀ : r₀ ≠ 0)
   have hE10 := hent10 _ hw
   rw [coe_conj_sGL hu hq] at hE00 hE01 hE10
   have hβn : 0 < ‖q.2‖ := norm_pos_iff.2 hq
-  have e01 : ‖r₀‖ * ‖q.2‖ ≤ B' := by simpa [norm_mul] using hE01
-  have e00 : ‖p₀ + r₀ * q.1‖ ≤ B' := by simpa using hE00
+  have e01 : ‖r₀‖ * ‖q.2‖ ≤ B' := by simpa using hE01
+  have e00 : ‖p₀ + r₀ * q.1‖ ≤ B' := hE00
   have e10 : ‖r₀‖ * ‖d - q.1 ^ 2‖ / ‖q.2‖ ≤ B' := by simpa [norm_mul, norm_div] using hE10
 
   have hα : ‖q.1‖ ≤ Cα := by
@@ -502,7 +507,7 @@ theorem exists_bound_conj (hd : ¬ IsSquare d) (hr₀ : r₀ ≠ 0)
       _ ≤ _ := h2
   ·
     have : ‖q.2‖ ≤ B' / ‖r₀‖ := by
-      rw [le_div_iff₀ hrn]; nlinarith [e01]
+      rw [le_div_iff₀ hrn]; linarith [e01]
     exact this.trans ((le_max_right _ _).trans (le_max_left _ _))
 
 def fq (u : G) (f : G → ℂ) (q : Q) : ℂ :=

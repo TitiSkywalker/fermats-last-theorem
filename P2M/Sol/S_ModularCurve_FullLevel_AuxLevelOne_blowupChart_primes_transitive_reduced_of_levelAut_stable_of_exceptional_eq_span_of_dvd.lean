@@ -1,21 +1,24 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_finite_and_natCard_dvd_of_eq_closure_isLevelAutAt_gamma_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_isLevelAutAt_unique_mul_one_of_exists_ringHom_of_eq_levelH_inf_ker
-import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
-import Theorems.Thm_ModularCurve_FullLevel_map_mem_chartAlgFin_of_isLevelAutAt
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_pow_map_germ_mem_span_of_mem_asIdeal_of_ringEquiv_adicCompletion_stalk
-import Theorems.Thm_Algebra_FormallySmooth_isReduced_quotient_map_of_isMaximal_of_finitePresentation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_finite_and_natCard_dvd_of_eq_closure_isLevelAutAt_gamma_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_map_mem_chartAlgFin_of_isLevelAutAt
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_pow_map_germ_mem_span_of_mem_asIdeal_of_ringEquiv_adicCompletion_stalk
+public import Theorems.Thm_Algebra_FormallySmooth_isReduced_quotient_map_of_isMaximal_of_finitePresentation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_blowupChart_primes_transitive_reduced_of_levelAut_stable_of_exceptional_eq_span_of_dvd
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -318,7 +321,7 @@ theorem solution
     · have := congrArg (fun e : ↥K ≃ₐ[L] ↥K => e k) h1
       simpa [AlgEquiv.mul_apply] using this
     · have := congrArg (fun e : ↥K ≃ₐ[L] ↥K => e k) h2
-      simpa [AlgEquiv.mul_apply] using this
+      simpa using this
 
   have hexrr : ∃ rr : (↥K ≃ₐ[L] ↥K) → (↥(chartAlgFin A (↥K) j) →+* ↥(chartAlgFin A (↥K) j)),
       ∀ (τ : ↥K ≃ₐ[L] ↥K) (h : (∀ a : ↥K, a ∈ chartAlgFin A (↥K) j → τ a ∈ chartAlgFin A (↥K) j)), rr τ = ((τ : ↥K →+* ↥K).restrict (chartAlgFin A (↥K) j) (chartAlgFin A (↥K) j) h) := by

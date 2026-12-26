@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
-import Theorems.Thm_Submodule_eventually_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
-import Theorems.Thm_Submodule_eq_of_forall_finiteAdeleEvalAt_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import Theorems.Thm_Padic_exists_ternary_isotropic_of_norm_eq_one_of_ne_two
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_nrd_eq_one_forall_tmul_eq_add_smul_of_finset
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_Submodule_LocalBox
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
+public import Theorems.Thm_Submodule_eventually_finiteAdeleEvalAt_mem_localBox
+public import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
+public import Theorems.Thm_Submodule_eq_of_forall_finiteAdeleEvalAt_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+public import Theorems.Thm_Padic_exists_ternary_isotropic_of_norm_eq_one_of_ne_two
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_nrd_eq_one_forall_tmul_eq_add_smul_of_finset
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_nrd_eq_one_and_eq_finiteIdeleDiagonal_mul_mul_of_forall_exists_nrd_eq_one_tmul_eq_add_smul
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -45,7 +50,7 @@ theorem asIdeal_eq_span_pgen (w : HeightOneSpectrum (𝓞 ℚ)) :
   have h1 : w.asIdeal = (w.asIdeal.map e).comap e := (Ideal.comap_map_of_bijective e e.bijective).symm
   rw [h1, ← h, ← Ideal.map_symm, Ideal.map_span, Set.image_singleton]
   congr 2
-  simp [e]
+  simp
 
 theorem valuation_pgen (w : HeightOneSpectrum (𝓞 ℚ)) :
     w.valuation ℚ ((pgen w : ℕ) : ℚ) = WithZero.exp (-1 : ℤ) := by
@@ -118,12 +123,12 @@ def hatQ (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) : ℍ[w.adicCom
 
 theorem hatQ_star (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) : hatQ w (star x) = star (hatQ w x) := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  ext <;> simp [hatQ, map_neg]
+  ext <;> simp [hatQ]
 
 theorem nrd_hatQ (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) :
     QuaternionAlgebra.nrd (hatQ w x) = cst w (QuaternionAlgebra.nrd x) := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  simp [hatQ, QuaternionAlgebra.nrd, map_add, map_sub, map_mul, map_pow]
+  simp [hatQ, QuaternionAlgebra.nrd, map_add, map_sub, map_mul]
 
 theorem nrd_mul' {K : Type*} [CommRing K] {c₁ c₃ : K} (x y : ℍ[K, c₁, c₃]) :
     QuaternionAlgebra.nrd (x * y) = QuaternionAlgebra.nrd x * QuaternionAlgebra.nrd y := by

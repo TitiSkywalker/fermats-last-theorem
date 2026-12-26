@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_nonempty_inflLevel_repTorsionP_sUnitsRep_iso_twist_cycloChar
 
 set_option autoImplicit false
@@ -17,6 +21,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 1600000
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory Module groupCohomology ExtCitation IsDedekindDomain NumberField NumberField.LevelArith"
 open scoped Classical NumberField.LevelArith NumberField Pointwise
@@ -158,7 +163,7 @@ def ζL : ↥(levelField K L hKL) := ⟨ζ, (IntermediateField.mem_extendScalars
 
 include hζ in
 lemma hζL' : IsPrimitiveRoot (ζL K L hKL ζ hζL) p :=
-  IsPrimitiveRoot.of_map_of_injective (f := algebraMap ↥(levelField K L hKL) Qbar) (by exact hζ)
+  IsPrimitiveRoot.of_map_of_injective (f := algebraMap ↥(levelField K L hKL) Qbar) (hζ)
     (algebraMap ↥(levelField K L hKL) Qbar).injective
 
 lemma smul_zu (γ : ↥K.fixingSubgroup) :

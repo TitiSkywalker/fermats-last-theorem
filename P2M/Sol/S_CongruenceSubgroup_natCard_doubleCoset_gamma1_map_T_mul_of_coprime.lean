@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_mul_of_coprime
 
 set_option autoImplicit false
@@ -10,7 +16,7 @@ namespace CuspKit
 
 theorem map_apply (N : ℕ) (γ : SL(2, ℤ)) (i j : Fin 2) :
     (Matrix.SpecialLinearGroup.map (n := Fin 2) (Int.castRingHom (ZMod N)) γ) i j = ((γ i j : ℤ) : ZMod N) := by
-  simp [Matrix.SpecialLinearGroup.map_apply_coe]
+  simp
 
 theorem mem_map_gamma1_iff (N : ℕ) [NeZero N] (g : SL(2, ZMod N)) :
     g ∈ (CongruenceSubgroup.Gamma1 N).map (Matrix.SpecialLinearGroup.map (n := Fin 2) (Int.castRingHom (ZMod N))) ↔
@@ -45,7 +51,7 @@ theorem mem_map_zpowers_T_iff (N : ℕ) [NeZero N] (g : SL(2, ZMod N)) :
       exact ⟨_, rfl⟩
     · ext i j
       rw [map_apply]
-      fin_cases i <;> fin_cases j <;> simp [ModularGroup.coe_T_zpow, h00, h10, h11, ZMod.natCast_zmod_val]
+      fin_cases i <;> fin_cases j <;> simp [ModularGroup.coe_T_zpow, h00, h10, h11]
 
 section Unipotent
 
@@ -123,7 +129,7 @@ theorem natCard_quotient_eq_of_mulEquiv {G Q : Type*} [Group G] [Group Q] (e : G
 
 theorem sl_map_apply {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (g : SL(2, R)) (i j : Fin 2) :
     (Matrix.SpecialLinearGroup.map f g) i j = f (g i j) := by
-  simp [Matrix.SpecialLinearGroup.map_apply_coe]
+  simp
 
 section CRT
 
@@ -152,7 +158,7 @@ theorem crtHom_surjective : Function.Surjective (crtHom M n hMn) := by
   let P : Matrix (Fin 2) (Fin 2) (ZMod M × ZMod n) := fun i j => ((g₁ i j, g₂ i j) : ZMod M × ZMod n)
   let A : Matrix (Fin 2) (Fin 2) (ZMod (M * n)) := P.map (ZMod.chineseRemainder hMn).symm
   have hAP : A.map (ZMod.chineseRemainder hMn).toRingHom = P := by
-    ext i j <;> simp [A, P]
+    ext i j <;> simp [A]
   have hP1 : P.map (RingHom.fst (ZMod M) (ZMod n)) = (g₁ : Matrix (Fin 2) (Fin 2) (ZMod M)) := by
     ext i j; simp [P]
   have hP2 : P.map (RingHom.snd (ZMod M) (ZMod n)) = (g₂ : Matrix (Fin 2) (Fin 2) (ZMod n)) := by
@@ -161,10 +167,10 @@ theorem crtHom_surjective : Function.Surjective (crtHom M n hMn) := by
     refine Prod.ext ?_ ?_
     · have h1 := RingHom.map_det (RingHom.fst (ZMod M) (ZMod n)) P
       rw [RingHom.mapMatrix_apply, hP1, Matrix.SpecialLinearGroup.det_coe] at h1
-      simpa using h1
+      exact h1
     · have h1 := RingHom.map_det (RingHom.snd (ZMod M) (ZMod n)) P
       rw [RingHom.mapMatrix_apply, hP2, Matrix.SpecialLinearGroup.det_coe] at h1
-      simpa using h1
+      exact h1
   have hdet : A.det = 1 := by
     apply (ZMod.chineseRemainder hMn).injective
     have h2 := RingHom.map_det (ZMod.chineseRemainder hMn).toRingHom A

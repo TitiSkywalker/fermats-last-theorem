@@ -1,20 +1,25 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Theorems.Thm_Module_free_of_isRegular_of_span_eq_maximalIdeal
-import Theorems.Thm_RingTheory_Sequence_isRegular_pair_of_isSMulRegular_of_isReduced_of_forall_notMem_minimalPrimes
-import Theorems.Thm_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span
-import Theorems.Thm_AlgebraicGeometry_flat_and_locallyOfFinitePresentation_of_isFinite_of_forall_free_localizedModule
-import Theorems.Thm_ModularCurve_IgusaScheme_ringKrullDim_stalk_le_two
-import Theorems.Thm_AlgebraicGeometry_isReduced_sections_quotient_of_isReduced_pullback
-import Theorems.Thm_Ideal_not_isMaximal_of_mem_minimalPrimes_of_forall_not_isOpen_singleton
-import Theorems.Thm_AlgebraicGeometry_isIso_stalkMap_pullback_fst_and_ringKrullDim_stalk_le_of_isFractionRing
-import Theorems.Thm_ModularCurve_IgusaScheme_isIntegral
-import Theorems.Thm_ModularCurve_IgusaScheme_flat_igusaTo
-import Theorems.Thm_ModularCurve_IgusaScheme_isProper_igusaTo
-import Theorems.Thm_ModularCurve_IgusaScheme_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_ModularCurve_IgusaScheme_isIntegral_and_isLocallyNoetherian_and_forall_stalk_pullback_igusaTo_specMap_rat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Theorems.Thm_Module_free_of_isRegular_of_span_eq_maximalIdeal
+public import Theorems.Thm_RingTheory_Sequence_isRegular_pair_of_isSMulRegular_of_isReduced_of_forall_notMem_minimalPrimes
+public import Theorems.Thm_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span
+public import Theorems.Thm_AlgebraicGeometry_flat_and_locallyOfFinitePresentation_of_isFinite_of_forall_free_localizedModule
+public import Theorems.Thm_ModularCurve_IgusaScheme_ringKrullDim_stalk_le_two
+public import Theorems.Thm_AlgebraicGeometry_isReduced_sections_quotient_of_isReduced_pullback
+public import Theorems.Thm_Ideal_not_isMaximal_of_mem_minimalPrimes_of_forall_not_isOpen_singleton
+public import Theorems.Thm_AlgebraicGeometry_isIso_stalkMap_pullback_fst_and_ringKrullDim_stalk_le_of_isFractionRing
+public import Theorems.Thm_ModularCurve_IgusaScheme_isIntegral
+public import Theorems.Thm_ModularCurve_IgusaScheme_flat_igusaTo
+public import Theorems.Thm_ModularCurve_IgusaScheme_isProper_igusaTo
+public import Theorems.Thm_ModularCurve_IgusaScheme_finiteType_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_ModularCurve_IgusaScheme_isIntegral_and_isLocallyNoetherian_and_forall_stalk_pullback_igusaTo_specMap_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_free_localizedModule_sections_of_isRegularLocalRing_stalk_of_isFinite
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation TwoChartCech.Sections.M0_moduleA
 attribute [-instance] TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free instIsScalarTowerIntegralClosure instNeZeroIdealUnderOfNontrivialOfIsDomainOfIsIntegral_definitions instAlgebraIntegralClosure_1 isInvariant_integralClosure instAlgebraIntegralClosure continuousSMulDiscrete_integralClosure mulSemiringActionIntegralClosure smulCommClass_integralClosure instIsDomainIntegralClosure instIsIntegralIntegralClosure instCommRingIntegralClosure instFaithfulSMulIntegralClosure instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar
@@ -71,7 +76,7 @@ private theorem isLocalization_ratLocalizedAt (p : ℕ) [hp : Fact p.Prime] :
     rw [hcoe, mul_inv_cancel₀ hs0]
   · intro z
     have hz : (z : ℚ).den.Coprime p := z.2
-    refine ⟨⟨(z : ℚ).num, ⟨((z : ℚ).den : ℤ), (hcomp _).mpr (by simpa using hz)⟩⟩, Subtype.ext ?_⟩
+    refine ⟨⟨(z : ℚ).num, ⟨((z : ℚ).den : ℤ), (hcomp _).mpr (hz)⟩⟩, Subtype.ext ?_⟩
     show (z : ℚ) * ((algebraMap ℤ (GaloisRep.ratLocalizedAt p) ((z : ℚ).den : ℤ) : GaloisRep.ratLocalizedAt p) : ℚ) =
       ((algebraMap ℤ (GaloisRep.ratLocalizedAt p) (z : ℚ).num : GaloisRep.ratLocalizedAt p) : ℚ)
     rw [hcoe, hcoe, Int.cast_natCast, Rat.mul_den_eq_num]
@@ -282,7 +287,7 @@ private theorem free_of_reduced_fibre {A : Type*} [CommRing A] [IsRegularLocalRi
       hredB htB
   have hregA : RingTheory.Sequence.IsRegular A [ϖ, t] :=
     RingTheory.Sequence.isRegular_pair_of_isSMulRegular_of_isReduced_of_forall_notMem_minimalPrimes (B := A) ϖ t hϖ ht𝔪
-      (isSMulRegular_of_noZeroSMulDivisors (B := A) hϖ0) (by simpa using hredA) (by simpa using htA)
+      (isSMulRegular_of_noZeroSMulDivisors (B := A) hϖ0) (by simpa using hredA) (htA)
 
   have hmem : ∀ k, (![ϖ, t] : Fin 2 → A) k ∈ Ideal.span (Set.range ![x, y]) := by
     have hle : Ideal.span {x, y} ≤ Ideal.span (Set.range ![x, y]) :=
@@ -297,12 +302,12 @@ private theorem free_of_reduced_fibre {A : Type*} [CommRing A] [IsRegularLocalRi
     · exact hxy ▸ Ideal.subset_span (by simp)
   have hwB : RingTheory.Sequence.IsWeaklyRegular B [x, y] := by
     have := RingTheory.Sequence.isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span (M := B)
-      ![x, y] ![ϖ, t] (by simpa using hregB.toIsWeaklyRegular) hmem hf𝔪
-    simpa using this
+      ![x, y] ![ϖ, t] (hregB.toIsWeaklyRegular) hmem hf𝔪
+    exact this
   have hwA : RingTheory.Sequence.IsWeaklyRegular A [x, y] := by
     have := RingTheory.Sequence.isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span (M := A)
-      ![x, y] ![ϖ, t] (by simpa using hregA.toIsWeaklyRegular) hmem hf𝔪
-    simpa using this
+      ![x, y] ![ϖ, t] (hregA.toIsWeaklyRegular) hmem hf𝔪
+    exact this
   have hofList : Ideal.ofList [x, y] = maximalIdeal A := by
     rw [← hxy]
     show Ideal.span {r | r ∈ [x, y]} = Ideal.span {x, y}
@@ -588,7 +593,7 @@ private theorem app_injective [IsIntegral (IgusaScheme M q)] [IsIntegral (IgusaS
   intro a ha
   have h1 : π.1 ⁻¹ᵁ ((IgusaScheme M q).basicOpen a) = ⊥ := by
     rw [Scheme.preimage_basicOpen]
-    exact (basicOpen_eq_bot_iff _).mpr (by simpa using ha)
+    exact (basicOpen_eq_bot_iff _).mpr (ha)
   have h2 : (IgusaScheme M q).basicOpen a = ⊥ := by
     refine eq_bot_iff.mpr fun z hz => ?_
     obtain ⟨w, rfl⟩ := hsurj z

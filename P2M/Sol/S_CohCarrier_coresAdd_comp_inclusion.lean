@@ -1,5 +1,11 @@
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_coresAdd_comp_inclusion
 
 set_option autoImplicit false
@@ -69,8 +75,7 @@ theorem quotientEquivProdOfLE_smul (K L : Subgroup G) (hKL : K ≤ L)
       = g⁻¹ • (Subgroup.quotientEquivProdOfLE hKL q).1 := by
   induction q using Quotient.inductionOn' with
   | h a =>
-    simp only [Subgroup.quotientEquivProdOfLE, Subgroup.quotientEquivProdOfLE'_apply,
-      Quotient.map'_mk'', id]
+    simp only [Subgroup.quotientEquivProdOfLE, Quotient.map'_mk'', id]
     rfl
 
 theorem diffElt_mem_aux (L : Subgroup G) (g : G) (p : G ⧸ L) :
@@ -135,8 +140,7 @@ theorem transfer_transitive' (K L : Subgroup G) (hKL : K ≤ L)
   simp only [ψ', MonoidHom.comp_apply, MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_coe]
   congr 1
   refine Subtype.ext ?_
-  simp only [Subgroup.subgroupOfEquivOfLe_apply_coe, Subgroup.coe_mul, Subgroup.coe_inv,
-    _root_.mul_inv_rev]
+  simp only [Subgroup.subgroupOfEquivOfLe_apply_coe, Subgroup.coe_mul, Subgroup.coe_inv]
   group
 
 end SolAux
@@ -168,4 +172,4 @@ theorem solution {G : Type*} [Group G] {B : Type*} [AddCommGroup B] (K L : Subgr
   ext g
   simp only [coresAdd, key, AddMonoidHom.nsmul_apply,
     MonoidHom.toAdditiveLeft_apply_apply, MonoidHom.pow_apply,
-    AddMonoidHom.toMultiplicativeRight_apply_apply, toAdd_pow, toAdd_ofAdd]
+    AddMonoidHom.toMultiplicativeRight_apply_apply, toAdd_pow]

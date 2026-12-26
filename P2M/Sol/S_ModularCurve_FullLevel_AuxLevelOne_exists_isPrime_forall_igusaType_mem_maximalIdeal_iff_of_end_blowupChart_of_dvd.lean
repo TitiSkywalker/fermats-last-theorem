@@ -1,26 +1,28 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
 
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_primes_exceptional_igusa_trichotomy_of_end_blowupChart_linked_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_isDiscreteValuationRing_and_mem_iff_of_igusaValuation_of_drinfeldChartWitness_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_isMaximal_mem_ssJSet_centre_le_of_igusaValuation_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_isPrime_mem_iff_forall_coeff_mem_maximalIdeal_le_ne_of_drinfeldChartWitness_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_isMaximal_comap_restrict_and_mem_ssJSet_of_isLevelAutAt_of_eq_levelH_inf_ker
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_mem_Gamma_isLevelAutAt_forall_mem_iff_coeff_mem_maximalIdeal_of_le_of_ne_of_drinfeldChartWitness_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
-import Theorems.Thm_ModularCurve_FullLevel_isLevelAutAt_unique_mul_one_of_exists_ringHom_of_eq_levelH_inf_ker
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_comap_eq_and_dense_and_flat_drinfeldChartWitness_chartAlgFin_of_dvd
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_asIdeal_eq_and_germ_mem_maximalIdeal_stalk_of_isMaximal_of_mem
-import P2M.Util
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_primes_exceptional_igusa_trichotomy_of_end_blowupChart_linked_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_isDiscreteValuationRing_and_mem_iff_of_igusaValuation_of_drinfeldChartWitness_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_isMaximal_mem_ssJSet_centre_le_of_igusaValuation_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_isPrime_mem_iff_forall_coeff_mem_maximalIdeal_le_ne_of_drinfeldChartWitness_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_Diamond_isMaximal_comap_restrict_and_mem_ssJSet_of_isLevelAutAt_of_eq_levelH_inf_ker
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_mem_Gamma_isLevelAutAt_forall_mem_iff_coeff_mem_maximalIdeal_of_le_of_ne_of_drinfeldChartWitness_of_dvd
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_asIdeal_eq_and_germ_mem_maximalIdeal_stalk_of_isMaximal_of_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_exists_isPrime_forall_igusaType_mem_maximalIdeal_iff_of_end_blowupChart_of_dvd
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal CuspForm.GammaH_finiteIndex WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven
@@ -510,7 +512,7 @@ theorem solution
     obtain hbad := hjtr _ hmon
     have hev : Polynomial.aeval (j : ↥K) ((Polynomial.X - Polynomial.C a₀ : Polynomial A).map (algebraMap A ↥K)) =
         (j : ↥K) - algebraMap A ↥K a₀ := by
-      simp [Polynomial.aeval_def]
+      simp
     have hmemV : (j : ↥K) - algebraMap A ↥K a₀ ∈ V := V.sub_mem hjV (hAV a₀)
     have h1 := hbad (hev ▸ hmemV)
     apply h1
@@ -646,7 +648,7 @@ theorem solution
 
       have hg𝔮 : g ∈ 𝔮V := by
         rw [hmem𝔮V]
-        have : (⟨(g : ↥K), hCV g⟩ : ↥V) = ⟨f⁻¹, hfinv⟩ * ⟨(h : ↥K), hhV⟩ := Subtype.ext (by simpa using hfgh.symm)
+        have : (⟨(g : ↥K), hCV g⟩ : ↥V) = ⟨f⁻¹, hfinv⟩ * ⟨(h : ↥K), hhV⟩ := Subtype.ext (hfgh.symm)
         rw [this]
         exact Ideal.mul_mem_right _ _ hfinv𝔪
       have hh𝔮 : h ∉ 𝔮V := by

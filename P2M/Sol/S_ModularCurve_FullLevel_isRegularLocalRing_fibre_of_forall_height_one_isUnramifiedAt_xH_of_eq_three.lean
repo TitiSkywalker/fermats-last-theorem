@@ -1,24 +1,27 @@
-import Mathlib
-import Theorems.Thm_Module_free_of_isIntegrallyClosed_of_finite_of_isRegularLocalRing_of_ringKrullDim_le_two
-import Theorems.Thm_Algebra_isUnramifiedAt_of_forall_le_height_eq_one_of_free_of_isIntegrallyClosed
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Theorems.Thm_Algebra_FormallyUnramified_isRegularLocalRing_quotient_span_of_ringKrullDim_quotient_eq_one
-import Theorems.Thm_Subalgebra_ringKrullDim_localization_tensor_eq_one_of_irreducible
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_chartAlg
-import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk_of_isDiscreteValuationRing
-import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_isOpenImmersion_spec_tensor_chartAlgFin
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finite_polynomial_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
-import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_IsLocalRing_charP_residueField_of_natCast_mem_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_free_of_isIntegrallyClosed_of_finite_of_isRegularLocalRing_of_ringKrullDim_le_two
+public import Theorems.Thm_Algebra_isUnramifiedAt_of_forall_le_height_eq_one_of_free_of_isIntegrallyClosed
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Theorems.Thm_Algebra_FormallyUnramified_isRegularLocalRing_quotient_span_of_ringKrullDim_quotient_eq_one
+public import Theorems.Thm_Subalgebra_ringKrullDim_localization_tensor_eq_one_of_irreducible
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_chartAlg
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk_of_isDiscreteValuationRing
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_isOpenImmersion_spec_tensor_chartAlgFin
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finite_polynomial_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
+public import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
+public import Theorems.Thm_IsLocalRing_charP_residueField_of_natCast_mem_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_isRegularLocalRing_fibre_of_forall_height_one_isUnramifiedAt_xH_of_eq_three
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply ModularCurve.jqNModC_one ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg
 
@@ -501,7 +504,7 @@ theorem exists_maximal_ringEquiv_localization {R T : Type} [CommRing R] [CommRin
       exact hy (by simpa [Q, Ideal.mem_comap] using hx)
     · intro hx
       refine ⟨e.symm x, fun hy => hx ?_, by simp⟩
-      simp only [Q, Ideal.mem_comap, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+      simp only [Q, Ideal.mem_comap, RingEquiv.coe_toRingHom]
       simpa using hy
   exact ⟨Q, hQ, ⟨IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime P) (Localization.AtPrime Q) e hMQ⟩⟩
 
@@ -1063,7 +1066,7 @@ theorem solution
     (CohCarrier.GammaH (q ^ 2 * M') (ModularCurve.FullLevel.levelH q M')) hT L K hK' j hj
   have htj : Transcendental A j := ModularCurve.transcendental_of_coe_eq_coeffEmb_jq L K A j hj
   have hT₀ : ModularGroup.T ∈ CongruenceSubgroup.Gamma0 M' := by
-    rw [CongruenceSubgroup.Gamma0_mem]; simp [ModularGroup.T]
+    rw [CongruenceSubgroup.Gamma0_mem]; simp
   haveI hFD₀ := ModularCurve.finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
     (CongruenceSubgroup.Gamma0 M') hT₀ L K₀ hK₀ j₀ hj₀
   have htj₀ : Transcendental A j₀ := ModularCurve.transcendental_of_coe_eq_coeffEmb_jq L K₀ A j₀ hj₀

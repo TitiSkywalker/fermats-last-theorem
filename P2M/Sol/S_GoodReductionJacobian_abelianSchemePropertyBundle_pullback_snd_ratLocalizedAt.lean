@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_abelianSchemePropertyBundle_pullback_snd_ratLocalizedAt
 
 set_option autoImplicit false
@@ -131,7 +136,7 @@ theorem solution
         pullback.lift (L.one _).1 (𝟙 _) (by rw [h1, Category.id_comp])
       have hσ : σ ≫ pullback.snd g _ = 𝟙 _ := pullback.lift_snd _ _ _
       refine ⟨σ.base s, ?_⟩
-      simpa using congrArg (fun k => k.base s) hσ
+      exact congrArg (fun k => k.base s) hσ
     ·
       haveI := surjectiveOnStalks_specMap_ratLocalizedAt ℓ
       haveI := isIso_residueFieldMap_of_surjectiveOnStalks

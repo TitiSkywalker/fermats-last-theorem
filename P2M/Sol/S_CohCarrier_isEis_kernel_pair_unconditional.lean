@@ -1,10 +1,13 @@
-import Definitions.Def_CohCarrier_Tower
-import Theorems.Thm_Ihara_exists_coprime_forall_mem_Gamma_apply_eq_zero
-import Theorems.Thm_CohCarrier_heckeT_eq_smul_of_forall_mem_Gamma_apply_eq_zero
-import Theorems.Thm_CohCarrier_exists_isEis_of_iDeg_add_eq_zero
-import Theorems.Thm_Ihara_isPerfect_SL2_ZMod_prime_pow
-import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_odd_prime_pow
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Tower
+public import Theorems.Thm_Ihara_exists_coprime_forall_mem_Gamma_apply_eq_zero
+public import Theorems.Thm_CohCarrier_heckeT_eq_smul_of_forall_mem_Gamma_apply_eq_zero
+public import Theorems.Thm_CohCarrier_exists_isEis_of_iDeg_add_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_isEis_kernel_pair_unconditional
 attribute [-instance] Ihara.instGroupIharaAmalgam Ihara.instNormalSpecialLinearGroupFinOfNatNatZAwayPrincipalCongruenceAway CohCarrier.GammaHLower_finiteIndex
 attribute [-simp] Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.zAwayToZMod_algebraMap Ihara.gamma0AwayUnitsChar_coe Ihara.gamma0UnitsHom_coe Ihara.gamma0UnitsChar_apply Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.mennickeA_coe Ihara.mennickeU_coe Ihara.gamma0FinUnitsChar_coe Ihara.gamma0FinMap_apply CohCarrier.uMat_apply_10 CohCarrier.rightQuotEquivOfDvd_apply CohCarrier.uMat_apply_11 CohCarrier.uMat_apply_01 CohCarrier.uMat_apply_00 CohCarrier.coe_uElt
@@ -50,12 +53,12 @@ theorem Ws30.isEis_pair_bottom
     intro i j
     rw [Ihara.coe_iota1]
     simp only [conjLowerMat, he', Ihara.coe_iota1SL]
-    fin_cases i <;> fin_cases j <;> simp [Ihara.iota1Mat]
+    fin_cases i <;> fin_cases j <;> simp
   have hker : ∀ γ : CongruenceSubgroup.Gamma0 (N * q),
       φ (Additive.ofMul (Ihara.ι₀ N q γ)) + ψ (Additive.ofMul (Ihara.ι₁ N q γ)) = 0 := by
     intro γ
     have := congrArg (fun F : H1 (N * q) ⊤ A => F (Additive.ofMul (e' γ))) hgh
-    simp only [AddMonoidHom.add_apply, AddMonoidHom.zero_apply] at this
+    simp only [AddMonoidHom.zero_apply] at this
     rw [hφ, hψ, h0, h1]
     exact this
   obtain ⟨M, hM, -, hvan⟩ := Ihara.exists_coprime_forall_mem_Gamma_apply_eq_zero N q hqp hqN A φ ψ hker

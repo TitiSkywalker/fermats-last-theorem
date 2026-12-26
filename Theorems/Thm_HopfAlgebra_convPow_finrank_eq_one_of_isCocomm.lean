@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_convPow_finrank_eq_one_of_isCocomm
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_convPow_finrank_eq_one_of_isCocomm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v w
 

@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_pseudoUniformizer_isExhausted_of_isCompact
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem v_lt_iff (x y : K) : Valued.v x < Valued.v y ↔ Valued.v.restrict x < V
 
 theorem isOpen_vball (c d : K) : IsOpen {y : K | Valued.v (y - c) < Valued.v d} := by
   have : {y : K | Valued.v (y - c) < Valued.v d} = (fun y => y - c) ⁻¹' {x | Valued.v.restrict x < Valued.v.restrict d} := by
-    ext y; simp only [Set.mem_setOf_eq, Set.mem_preimage]; exact v_lt_iff _ _
+    ext y; simp only [Set.mem_preimage]; exact v_lt_iff _ _
   rw [this]
   exact (Valued.isOpen_ball K _).preimage (continuous_id.sub continuous_const)
 
@@ -84,7 +90,7 @@ theorem finite_holes (hK₀ : ∀ r : Γ₀, IsCompact {x : K | x ∈ Set.range 
   obtain ⟨T, hT⟩ := (hK₀ (𝔭⁻¹ ^ n)).elim_finite_subcover _ (fun t => isOpen_vball _ _) hcov
   refine ⟨T, fun a ha => ?_⟩
   have := hT ⟨⟨a, rfl⟩, ha⟩
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop] at this
+  simp only [Set.mem_iUnion, exists_prop] at this
   obtain ⟨t, ht, hlt⟩ := this
   exact ⟨t, ht, by rwa [map_pow] at hlt⟩
 
@@ -119,7 +125,7 @@ theorem exhausted (hK₀ : ∀ r : Γ₀, IsCompact {x : K | x ∈ Set.range (al
   ·
     have htB : algebraMap K₀ K t ∈ B := ⟨⟨t, rfl⟩, ht⟩
     have := hs htB
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop] at this
+    simp only [Set.mem_iUnion, exists_prop] at this
     obtain ⟨x, hxs, hlt⟩ := this
     have hx0 : z - x ≠ 0 := fun h => by
       rw [h, map_zero] at hlt; exact not_lt.2 zero_le' hlt

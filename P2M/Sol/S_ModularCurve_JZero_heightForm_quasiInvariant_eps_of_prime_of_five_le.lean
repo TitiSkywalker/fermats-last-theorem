@@ -1,10 +1,12 @@
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Theorems.Thm_ModularCurve_JZero_ptsum_pointHt_le_divNaiveHeight
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_JZero_pairing_principal_le_of_prime_of_five_le
-import Mathlib.Algebra.Ring.Action.Submonoid
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Theorems.Thm_ModularCurve_JZero_ptsum_pointHt_le_divNaiveHeight
+public import Theorems.Thm_ModularCurve_JZero_pairing_principal_le_of_prime_of_five_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_heightForm_quasiInvariant_eps_of_prime_of_five_le
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-instance] AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.Gamma0Pair.isElliptic WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular AlgebraicCurve.GaussReduction.isLocalHom_constToGauss ModularCurve.MultCovering.instAlgebraFbar ModularCurve.MultCovering.instFieldFbar ValuationSubring.instIsAlgClosedResidueField instFieldLaurentSeriesAlgClosureRat instAlgebraModularFunctionFieldBar ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instAlgebraResidueFieldSubtypeMemValuationSubringGaussBaseResOne ModularCurve.PlaceSpecialization.LevelOneProlongationPair.algGaussBase instAlgebraModularFunctionFieldFullC
@@ -25,6 +27,7 @@ attribute [-simp] AlgebraicCurve.Place.restrictConstants_toValuationSubring Modu
 attribute [-simp] ModularCurve.CuspSpace.fromCoset_mk ModularCurve.CuspSpace.cuspDenom_mk ModularCurve.ratPoint_zero_one MvPolynomial.logMahlerMeasure_C MvPolynomial.logMahlerMeasure_X MvPolynomial.logMahlerMeasure_zero MvPolynomial.volume_torusBox MvPolynomial.logMahlerMeasure_monomial MvPolynomial.logMahlerMeasure_one MvPolynomial.norm_circleMap_zero_one MvPolynomial.volume_real_torusBox
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 noncomputable section
@@ -121,7 +124,7 @@ private theorem sum_offDiag_eq_double {X : Type} [DecidableEq X] (U : Finset X)
     rw [Finset.sum_product]
     simp
   · intro a _ b _ hab
-    simp only [Function.onFun, Finset.disjoint_left, Finset.mem_product, Finset.mem_singleton]
+    simp only [Finset.disjoint_left, Finset.mem_product, Finset.mem_singleton]
     rintro ⟨x, y⟩ ⟨hx1, -⟩ ⟨hx2, -⟩
     exact hab (hx1.symm.trans hx2)
 
@@ -150,8 +153,7 @@ private theorem pairOff_comm {X : Type} [DecidableEq X] (b : X → X → ℝ)
           ((A p.2 : ℝ) * (B p.1 : ℝ)) * b p.2 p.1 := by
         rw [Finset.sum_image (fun _ _ _ _ h => Prod.swap_injective h)]
         exact Finset.sum_congr rfl fun x _ => rfl
-    _ = ∑ p ∈ (A.support ∪ B.support).offDiag, ((B p.1 : ℝ) * (A p.2 : ℝ)) * b p.1 p.2 := by
-        exact Finset.sum_congr rfl fun p _ => by rw [hsym p.2 p.1]; ring
+    _ = ∑ p ∈ (A.support ∪ B.support).offDiag, ((B p.1 : ℝ) * (A p.2 : ℝ)) * b p.1 p.2 := Finset.sum_congr rfl fun p _ => by rw [hsym p.2 p.1]; ring
 
 private theorem sum_erase_term {X : Type} [DecidableEq X] (Q : X →₀ ℤ) (g : X → ℝ) (v : X) :
     ∑ w ∈ Q.support.erase v, (Q w : ℝ) * g w
@@ -1109,8 +1111,8 @@ private theorem erase_sub {X : Type} [DecidableEq X] (o : X) (f g : X →₀ ℤ
     (f - g).erase o = f.erase o - g.erase o := by
   ext v
   by_cases hv : v = o
-  · subst hv; simp [Finsupp.erase_same]
-  · simp [Finsupp.erase_ne hv]
+  · subst hv; simp
+  · simp
 
 private theorem _root_.B0Asm.subrow_ARITH {X : Type} [DecidableEq X] (o : X) (γ : ℤ) (t : X → ℝ)
     (b : X → X → ℝ) (pt : X → ℝ) (D₁ D₂ : X →₀ ℤ) (n : ℕ)

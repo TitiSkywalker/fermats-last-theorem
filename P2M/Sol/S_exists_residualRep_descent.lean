@@ -1,10 +1,12 @@
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_TaylorWiles_Primes
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.FieldTheory.Normal.Closure
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_TaylorWiles_Primes
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_exists_residualRep_descent
 set_option autoImplicit false
 

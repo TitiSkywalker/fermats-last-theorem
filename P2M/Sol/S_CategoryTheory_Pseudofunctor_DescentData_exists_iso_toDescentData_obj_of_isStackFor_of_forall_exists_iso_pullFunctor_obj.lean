@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CategoryTheory_Pseudofunctor_DescentData_exists_iso_toDescentData_obj_of_isStackFor_of_forall_exists_iso_pullFunctor_obj
 
 set_option autoImplicit false
@@ -148,11 +154,11 @@ lemma theta_hom_hom {Y₀ : C} (q₀ : Y₀ ⟶ S) {i : ι} (fj : Y₀ ⟶ U i) 
         (F.mapComp' (pullback.fst f (u i)).op.toLoc (restrMap f (u i) q₀ fj hfj).op.toLoc (pullback.fst f q₀).op.toLoc
           (op_toLoc_comp _ _ (restrMap_fst f (u i) q₀ fj hfj))).inv.toNatTrans.app (D.obj ()) := by
   simp only [theta, Iso.trans_hom, Iso.symm_hom, Iso.app_inv, Iso.app_hom, Functor.mapIso_hom, comp_hom,
-    toDescentDataRestrAlongIso, restrAlong, restrCompIso, toDescentDataCompPullFunctorIso,
+    toDescentDataRestrAlongIso, restrAlong, toDescentDataCompPullFunctorIso,
     pullFunctorCompIso_hom_app_hom, pullFunctor_map_hom, NatIso.ofComponents_inv_app, isoMk_inv_hom,
     Iso.symm_inv, Cat.Hom.toNatIso_hom]
   rw [F.isoMapOfCommSq_eq _ ((pullback.snd f q₀ ≫ fj).op.toLoc) rfl]
-  simp only [Iso.trans_hom, Iso.symm_hom, Cat.Hom₂.comp_app, Cat.Hom.toNatIso_hom, Category.assoc]
+  simp only [Iso.trans_hom, Iso.symm_hom, Cat.Hom.toNatIso_hom, Category.assoc]
   first
     | exact Category.assoc _ _ _
     | (dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj]
@@ -174,15 +180,13 @@ lemma theta_hom_hom_comp {Y₀' Y₀ : C} (g : Y₀' ⟶ Y₀) (q₀ : Y₀ ⟶ 
           (op_toLoc_comp _ _ (restrMap_fst f q₀ q₀' g hq))).inv.toNatTrans.app (D.obj ()) := by
   have hρr := restrMap_comp_restrMap f g q₀ q₀' hq (u i) fj hfj gfj hgfj
   rw [theta_hom_hom, theta_hom_hom]
-  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
-    Functor.comp_obj]
+  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Functor.comp_obj]
   simp only [Functor.map_comp, Category.assoc]
 
   have h1 := map_map_eq F (restrMap f (u i) q₀ fj hfj).op.toLoc (restrMap f q₀ q₀' g hq).op.toLoc
     (restrMap f (u i) q₀' gfj (by rw [← hgfj, Category.assoc, hfj, hq])).op.toLoc (op_toLoc_comp _ _ hρr)
     ((ψ i).hom.hom ())
-  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
-    Functor.comp_obj] at h1
+  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Functor.comp_obj] at h1
   rw [h1]
   try simp only [Category.assoc]
 
@@ -257,7 +261,7 @@ lemma theta_inv_hom_comp {Y₀' Y₀ : C} (g : Y₀' ⟶ Y₀) (q₀ : Y₀ ⟶ 
   have := congrArg Iso.inv hAB
   simp only [objIso_inv] at this
   rw [this]
-  simp only [B, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_inv, Iso.app_inv, Iso.app_hom, objIso_inv,
+  simp only [B, Iso.trans_inv, Functor.mapIso_inv, Iso.app_inv, Iso.app_hom, objIso_inv,
     Cat.Hom.toNatIso_hom, Cat.Hom.toNatIso_inv, Category.assoc]
   try rfl
 
@@ -285,8 +289,7 @@ theorem pullHom_gluedHom ⦃Y₀' Y₀ : C⦄ (g : Y₀' ⟶ Y₀) (q₀ : Y₀ 
     (gluedHom F P hP hf u D L hL ψ q₀ f₁ f₂ hf₁ hf₂)
   have e2 := map_eq F (pullback.snd f q₀).op.toLoc (restrMap f q₀ q₀' g hq).op.toLoc (pullback.snd f q₀' ≫ g).op.toLoc
     (op_toLoc_comp _ _ (restrMap_snd f q₀ q₀' g hq)) (gluedHom F P hP hf u D L hL ψ q₀ f₁ f₂ hf₁ hf₂)
-  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
-    Functor.comp_obj] at e1 e2 key
+  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Functor.comp_obj] at e1 e2 key
   rw [e1, e2, key]
   try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
     Functor.comp_obj]
@@ -346,7 +349,7 @@ lemma theta_inv_hom {Y₀ : C} (q₀ : Y₀ ⟶ S) {i : ι} (fj : Y₀ ⟶ U i) 
   have := congrArg Iso.inv hAB
   simp only [objIso_inv] at this
   rw [this]
-  simp only [B, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_inv, Iso.app_inv, Iso.app_hom, objIso_inv,
+  simp only [B, Iso.trans_inv, Iso.symm_inv, Iso.app_inv, Iso.app_hom, objIso_inv,
     Cat.Hom.toNatIso_hom, Cat.Hom.toNatIso_inv, Category.assoc]
   try rfl
 
@@ -408,8 +411,7 @@ lemma gluedHom_eq_of_fac ⦃W : C⦄ (w : W ⟶ X) ⦃i₁ i₂ : ι⦄ (k₁ : 
   rw [← A1]
   dsimp only [LocallyDiscreteOpToCat.pullHom]
   rw [map_snd_gluedHom, theta_hom_hom, theta_inv_hom]
-  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
-    Functor.comp_obj]
+  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Functor.comp_obj]
 
   have cG₁ := Cat.Hom.hom_inv_id_toNatTrans_app (F.mapComp' (k₁ ≫ pullback.snd f (u i₁)).op.toLoc
     (pullback.snd f (w ≫ f)).op.toLoc (pullback.snd f (w ≫ f) ≫ k₁ ≫ pullback.snd f (u i₁)).op.toLoc rfl) (L i₁)
@@ -426,8 +428,7 @@ lemma gluedHom_eq_of_fac ⦃W : C⦄ (w : W ⟶ X) ⦃i₁ i₂ : ι⦄ (k₁ : 
     k₁.op.toLoc (op_toLoc_comp _ _ hσ₁) ((ψ i₁).hom.hom ())
   have m2 := map_map_eq F (restrMap f (u i₂) (w ≫ f) (k₂ ≫ pullback.snd f (u i₂)) h₂).op.toLoc (sectionOf (f := f) w).op.toLoc
     k₂.op.toLoc (op_toLoc_comp _ _ hσ₂) ((ψ i₂).inv.hom ())
-  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
-    Functor.comp_obj] at m1 m2
+  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Functor.comp_obj] at m1 m2
   rw [m1, m2]
   simp only [Category.assoc]
 
@@ -529,8 +530,7 @@ noncomputable def compareIso : (F.map f.op.toLoc).toFunctor.obj L₀ ≅ D.obj (
 lemma map_compareIso_hom (i : ι) :
     (F.map (pullback.fst f (u i)).op.toLoc).toFunctor.map (compareIso F u D L₀ Ψloc hX hΨ).hom = (Ψloc i).hom.hom () := by
   have := congrArg (fun χ => DescentData.Hom.hom χ i) (hX.map_preimage (compareDescentDataIso F u D L₀ Ψloc hΨ).hom)
-  simp only [compareIso, Functor.FullyFaithful.preimageIso_hom, toDescentData_map_hom, compareDescentDataIso,
-    isoMk_hom_hom, objIso_hom] at this
+  simp only [compareIso, Functor.FullyFaithful.preimageIso_hom, toDescentData_map_hom, isoMk_hom_hom, objIso_hom] at this
   exact this
 
 noncomputable def liftTest ⦃W : C⦄ (w : W ⟶ S) (k : W ⟶ X) (hk : k ≫ f = w) (i : ι) :
@@ -571,8 +571,7 @@ theorem compareIso_comm
     (pullback.fst w (u i)) _ _ hm₁ hm₂
   rw [(DescentData.ofObj (f := fun _ : Unit => f) L₀).pullHom_hom (pullback.fst w (u i)) w
     (pullback.snd w (u i) ≫ u i) hw' k₁ k₂ hk₁ hk₂ _ _ hm₁ hm₂] at e0
-  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
-    Functor.comp_obj] at e0
+  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor] at e0
   rw [e0]
   have e1 := map_map_eq F k₁.op.toLoc (pullback.fst w (u i)).op.toLoc
     (liftTest u w k₁ hk₁ i ≫ pullback.fst f (u i)).op.toLoc (op_toLoc_comp _ _ hm₁) (compareIso F u D L₀ Ψloc hX hΨ).hom
@@ -583,10 +582,8 @@ theorem compareIso_comm
   have e4 := map_eq F (pullback.fst f (u i)).op.toLoc (liftTest u w k₂ hk₂ i).op.toLoc
     (liftTest u w k₂ hk₂ i ≫ pullback.fst f (u i)).op.toLoc (op_toLoc_comp _ _ rfl) (compareIso F u D L₀ Ψloc hX hΨ).hom
   rw [map_compareIso_hom] at e3 e4
-  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
-    Functor.comp_obj] at e1 e2 e3 e4
-  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
-    Functor.comp_obj]
+  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor] at e1 e2 e3 e4
+  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor]
   rw [e1, e2]
   try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
     Functor.comp_obj]
@@ -600,7 +597,7 @@ theorem compareIso_comm
   have eB := Cat.Hom.hom_inv_id_toNatTrans_app (F.mapComp' k₂.op.toLoc (pullback.fst w (u i)).op.toLoc
     (liftTest u w k₂ hk₂ i ≫ pullback.fst f (u i)).op.toLoc (op_toLoc_comp _ _ hm₂))
     ((F.map f.op.toLoc).toFunctor.obj L₀)
-  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
+  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
     Functor.comp_obj] at eA eB
   rw [reassoc_of% eA, reassoc_of% eB]
 
@@ -629,7 +626,7 @@ theorem compareIso_comm
     | (simp only [r1, r2] at hc)
   try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
     Functor.comp_obj] at hc
-  simp only [Category.assoc] at hc
+  simp only at hc
 
   have eP₂ := Cat.Hom.hom_inv_id_toNatTrans_app (F.mapComp' (pullback.fst f (u i)).op.toLoc
     (liftTest u w k₂ hk₂ i).op.toLoc (liftTest u w k₂ hk₂ i ≫ pullback.fst f (u i)).op.toLoc (op_toLoc_comp _ _ rfl))
@@ -705,19 +702,17 @@ theorem psiLoc_comm ⦃W : C⦄ (w : W ⟶ X) ⦃i₁ i₂ : ι⦄ (k₁ : W ⟶
   have cψ₂ : (F.map k₂.op.toLoc).toFunctor.map ((ψ i₂).inv.hom ()) ≫
       (F.map k₂.op.toLoc).toFunctor.map ((ψ i₂).hom.hom ()) = 𝟙 _ := by
     rw [← Functor.map_comp, ← comp_hom, Iso.inv_hom_id, id_hom, Functor.map_id]
-  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
-    Functor.comp_obj] at cP₂ cψ₂ F1'
+  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Functor.comp_obj] at cP₂ cψ₂ F1'
   rw [reassoc_of% cP₂, cψ₂, Category.comp_id] at F1'
 
   simp only [psiLoc, Iso.trans_hom, comp_hom, Iso.app_hom, Functor.mapIso_hom, toDescentData_map_hom, objIso_hom,
     toDescentData_obj, ofObj_hom, toDescentDataRestrIso, toDescentDataCompPullFunctorIso, NatIso.ofComponents_hom_app,
-    isoMk_hom_hom, Iso.symm_hom, Iso.app_inv, Cat.Hom.toNatIso_hom]
+    isoMk_hom_hom, Iso.symm_hom, Iso.app_inv]
   rw [F.isoMapOfCommSq_eq _ ((pullback.snd f (u i₁) ≫ u i₁).op.toLoc) rfl,
     F.isoMapOfCommSq_eq _ ((pullback.snd f (u i₂) ≫ u i₂).op.toLoc) rfl]
   simp only [Iso.trans_inv, Iso.trans_hom, Iso.symm_inv, Iso.symm_hom, Cat.Hom₂.comp_app, Cat.Hom.toNatIso_hom,
     Cat.Hom.toNatIso_inv]
-  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
-    Functor.comp_obj]
+  try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Functor.comp_obj]
   simp only [Functor.map_comp, Category.assoc]
 
   have me₁ := map_map_eq F (pullback.snd f (u i₁)).op.toLoc k₁.op.toLoc (k₁ ≫ pullback.snd f (u i₁)).op.toLoc rfl

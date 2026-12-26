@@ -1,31 +1,29 @@
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ValuationSubring_ReduceAt
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_eq_integers_of_forall_mem_adjoin_iff_of_sum_finrank_eq_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_gaussBasis_mem_integralClosure_piResidue_uniqueRepr_of_sum_finrank_eq
-import Theorems.Thm_LaurentSeries_coeff_pow_ringChar_eq_zero_of_not_dvd
-import Theorems.Thm_ModularCurve_CharPReduction_exists_modularRedLocHom_eq
-import Theorems.Thm_ModularCurve_CharPReduction_mem_or_inv_mem_modularLocalized
-import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_eq_coeffRed
-import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_mem
-import Theorems.Thm_ModularCurve_CompEq_finrank_adjoin_jBar_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_coeffEmb_jq
-import Theorems.Thm_ModularCurve_coeffEmb_jqN
-import Theorems.Thm_ModularCurve_coeff_jqModC_pow_self
-import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
-import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_full
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_geomAut_atkinLehner_comp_legs
-import Theorems.Thm_ModularCurve_jqNModC_mul_eq_pow
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_eq_integers_of_forall_mem_adjoin_iff_of_sum_finrank_eq_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_gaussBasis_mem_integralClosure_piResidue_uniqueRepr_of_sum_finrank_eq
+public import Theorems.Thm_LaurentSeries_coeff_pow_ringChar_eq_zero_of_not_dvd
+public import Theorems.Thm_ModularCurve_CharPReduction_exists_modularRedLocHom_eq
+public import Theorems.Thm_ModularCurve_CharPReduction_mem_or_inv_mem_modularLocalized
+public import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_eq_coeffRed
+public import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_mem
+public import Theorems.Thm_ModularCurve_CompEq_finrank_adjoin_jBar_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_full
+public import Theorems.Thm_ModularCurve_geomAut_atkinLehner_comp_legs
+public import Theorems.Thm_ModularCurve_jqNModC_mul_eq_pow
+public import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_orderSubalgebra_finite_span_eq_top
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -797,7 +795,7 @@ private theorem relfinrank_adjoin_pow_adjoin (x : M₀) (hx : ∀ z : M₀, z ^ 
     refine X_pow_sub_C_irreducible_of_prime hp.out (fun b hb => ?_)
     have hb' : (b : M₀) ^ p = x ^ p := by
       have h1 := congrArg (fun t : IntermediateField.adjoin κ ({x ^ p} : Set M₀) => (t : M₀)) hb
-      simpa [a] using h1
+      simpa using h1
     have hbx : (b : M₀) = x := by
       apply frobenius_inj M₀ p
       rw [frobenius_def, frobenius_def]
@@ -849,7 +847,7 @@ private theorem pow_ne_jqModC_fullC (z : modularFunctionFieldFullC K N) :
   intro h
   apply pow_ne_jqModC K (z : LaurentSeries K)
   have h1 := congrArg (fun t : modularFunctionFieldFullC K N => (t : LaurentSeries K)) h
-  simpa using h1
+  exact h1
 
 private theorem finrank_adjoin_jqModC_pow_fullC (hN : (N : K) ≠ 0) :
     Module.finrank
@@ -969,7 +967,7 @@ private theorem inst_hR {P : PlaceSpecialization A q N data hKr k red hα hβ} (
           ∈ CharPReduction.modularLocalized (N * q) A.toSubring red) :
     Function.Injective fun i => ((![R.R₁, R.R₂] : Fin 2 → RegularProlongation A ↥(modularFunctionFieldBar (N * q))
         ↥(modularFunctionFieldFullC (IsLocalRing.ResidueField ↥A) N)) i).integers := by
-  have h₁ : ProlongationTuple.jFun N q ∈ R.R₁.integers := by simpa using inst_hf R hqN hval₁ 0
+  have h₁ : ProlongationTuple.jFun N q ∈ R.R₁.integers := inst_hf R hqN hval₁ 0
   have h₂ : ProlongationTuple.jFun N q ∈ R.R₂.integers := by simpa using inst_hf R hqN hval₁ 1
   have hQ : ProlongationTuple.jQFun N q ∈ R.R₁.integers :=
     (R.mem_integersFst_iff _).mpr ((mem_orderS hqN hval₁ _).mp (jQFun_mem_orderS hqN hval₁)).1
@@ -1187,7 +1185,7 @@ private theorem orderS_finite {P : PlaceSpecialization A q N data hKr k red hα 
   · have h₁ := hzO σ 0
     have h₂ := hzO σ 1
     simp only [Matrix.cons_val_zero] at h₁
-    simp only [Matrix.cons_val_one, Matrix.cons_val_fin_one] at h₂
+    simp only [Matrix.cons_val_one] at h₂
     exact (mem_orderS hqN hval₁ (z σ)).mpr ⟨(R.mem_integersFst_iff (z σ)).mp h₁, (R.mem_integersSnd_iff (z σ)).mp h₂⟩
   · have hb' := (mem_orderS hqN hval₁ b).mp hb
     have hb₁ := (R.mem_integersFst_iff b).mpr hb'.1

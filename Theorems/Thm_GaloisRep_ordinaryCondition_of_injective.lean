@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
-import P2M.Sol.S_GaloisRep_ordinaryCondition_of_injective
+module
+public import Definitions.Def_GaloisRep_LocalConditions
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_ordinaryCondition_of_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem GaloisRep.ordinaryCondition_of_injective
     {A B : Type} [CommRing A] [IsLocalRing A] [CommRing B] [IsLocalRing B]

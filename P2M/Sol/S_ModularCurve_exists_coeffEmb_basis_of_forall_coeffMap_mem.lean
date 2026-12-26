@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_ModPFormFn
-import Theorems.Thm_Submodule_span_fixedPoints_semilinear_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_ModPFormFn
+public import Theorems.Thm_Submodule_span_fixedPoints_semilinear_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_coeffEmb_basis_of_forall_coeffMap_mem
 
 set_option autoImplicit false
@@ -30,9 +35,9 @@ theorem solution
     simp only [ModularCurve.coeffMap_coeff, HahnSeries.coeff_smul, smul_eq_mul, map_mul]
     rfl
   have hρ_one : ∀ v : V, ρ 1 v = v := fun v => Subtype.ext (by
-    rw [hρ]; ext k; simp [ModularCurve.coeffMap_coeff])
+    rw [hρ]; ext k; simp)
   have hρ_mul : ∀ (σ τ : L ≃ₐ[ℚ] L) (v : V), ρ (σ * τ) v = ρ σ (ρ τ v) := fun σ τ v => Subtype.ext (by
-    rw [hρ, hρ, hρ]; ext k; simp [ModularCurve.coeffMap_coeff, AlgEquiv.mul_apply])
+    rw [hρ, hρ, hρ]; ext k; simp [ModularCurve.coeffMap_coeff])
   have hspan := Submodule.span_fixedPoints_semilinear_eq_top ℚ L V ρ hρ_smul hρ_one hρ_mul
 
   have hfix : ∀ v : V, (∀ σ, ρ σ v = v) → ∃ y : LaurentSeries ℚ, ModularCurve.coeffEmb L y = v := by

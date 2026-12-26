@@ -1,6 +1,10 @@
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

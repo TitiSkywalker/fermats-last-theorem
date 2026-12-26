@@ -1,18 +1,21 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
-import Theorems.Thm_AutomorphicForm_lintegral_enorm_twistedConj_mul_semiLocalHaar_eq_mul_lintegral_lintegral_torus_unipotentChart_of_isTwistedSectionFnOn_of_diagonal
-import Theorems.Thm_AutomorphicForm_exists_forall_lintegral_semiLocalHaar_eq_mul_lintegral_pi_norm_algebraNorm_det_inv_sq
-import Theorems.Thm_AutomorphicForm_exists_linearMap_mul_sigmaTensor_sub_mul_and_det_eq_neg_one_pow_mul_norm_sub_norm
-import Theorems.Thm_AutomorphicForm_exists_measurable_forall_integral_localCentralizer_toTensorGL_mul_eq_one_of_diagonal
-import Theorems.Thm_AutomorphicForm_exists_forall_withDensity_norm_inv_setOf_norm_mem_and_mul_sigmaTensor_eq_mul_mul_le
-import Theorems.Thm_AutomorphicForm_exists_forall_setLIntegral_withDensity_norm_inv_iSup_measure_setOf_upperTriangular_mem_doubleCoset_le
-import Theorems.Thm_AutomorphicForm_twistedCentralizer_eq_map_toTensorGL_localCentralizer_and_exists_isHaarMeasure_map_eq_of_diagonal_of_norm_ne
-import Theorems.Thm_AutomorphicForm_toTensorGL_mem_semiLocalIntegralSet_iff_mem_localIntegralSet
-import Theorems.Thm_AutomorphicForm_exists_windowed_section_localCentralizer_toTensorGL_of_diagonal
-import Theorems.Thm_AutomorphicForm_exists_forall_lowerUnipotent_eq_diag_mul_unipotent_mul_mem_semiLocalIntegralSet
-import Theorems.Thm_MeasureTheory_lintegral_enorm_mul_eq_and_integral_mul_eq_of_forall_lintegral_comp_smul_eq_one
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
+public import Theorems.Thm_AutomorphicForm_lintegral_enorm_twistedConj_mul_semiLocalHaar_eq_mul_lintegral_lintegral_torus_unipotentChart_of_isTwistedSectionFnOn_of_diagonal
+public import Theorems.Thm_AutomorphicForm_exists_forall_lintegral_semiLocalHaar_eq_mul_lintegral_pi_norm_algebraNorm_det_inv_sq
+public import Theorems.Thm_AutomorphicForm_exists_linearMap_mul_sigmaTensor_sub_mul_and_det_eq_neg_one_pow_mul_norm_sub_norm
+public import Theorems.Thm_AutomorphicForm_exists_measurable_forall_integral_localCentralizer_toTensorGL_mul_eq_one_of_diagonal
+public import Theorems.Thm_AutomorphicForm_exists_forall_withDensity_norm_inv_setOf_norm_mem_and_mul_sigmaTensor_eq_mul_mul_le
+public import Theorems.Thm_AutomorphicForm_exists_forall_setLIntegral_withDensity_norm_inv_iSup_measure_setOf_upperTriangular_mem_doubleCoset_le
+public import Theorems.Thm_AutomorphicForm_twistedCentralizer_eq_map_toTensorGL_localCentralizer_and_exists_isHaarMeasure_map_eq_of_diagonal_of_norm_ne
+public import Theorems.Thm_AutomorphicForm_toTensorGL_mem_semiLocalIntegralSet_iff_mem_localIntegralSet
+public import Theorems.Thm_AutomorphicForm_exists_windowed_section_localCentralizer_toTensorGL_of_diagonal
+public import Theorems.Thm_AutomorphicForm_exists_forall_lowerUnipotent_eq_diag_mul_unipotent_mul_mem_semiLocalIntegralSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_exists_forall_norm_sub_norm_mul_le_mul_rpow_mul_log_pow_of_isTwistedOrbitalIntegral_indicator_semiLocalIntegralSet_mul_mul
@@ -456,7 +459,7 @@ theorem entries_eq_zero_of_mem (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 
   have hab' : a - b ≠ 0 := sub_ne_zero.2 hab
   have h01 := congrFun (congrFun hg 0) 1
   have h10 := congrFun (congrFun hg 1) 0
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at h01 h10
+  simp [Matrix.mul_apply] at h01 h10
   constructor
   · have : (a - b) * (g : Matrix (Fin 2) (Fin 2) F) 0 1 = 0 := by linear_combination h01
     rcases mul_eq_zero.1 this with h | h
@@ -957,7 +960,7 @@ theorem twConj_mul_mem_Sset_iff (σ : L ≃ₐ[K] L) (δ g x : G) {k : G} (hk : 
   constructor
   · intro h
     have h2 := mem_mul_Sset (mul_mem_Sset h (inv_mem_K (sigmaGL_mem_K σ hk))) hk
-    simpa [mul_assoc] using h2
+    simpa using h2
   · intro h
     exact mul_mem_Sset (mem_mul_Sset h (inv_mem_K hk)) (sigmaGL_mem_K σ hk)
 
@@ -1132,7 +1135,7 @@ theorem coe_twConj_uGL_sGL {δ : G} (hδ₀₁ : (δ : Matrix (Fin 2) (Fin 2) E)
     have hl : (!![Ring.inverse p.1, 0; 0, Ring.inverse p.2] : Matrix (Fin 2) (Fin 2) E) * ((uGL p : G) : Matrix (Fin 2) (Fin 2) E) = 1 := by
       rw [coe_uGL_of_mem hp]
       ext i j; fin_cases i <;> fin_cases j <;>
-        simp [tm, Matrix.mul_apply, Fin.sum_univ_two, Ring.inverse_mul_cancel _ hp1, Ring.inverse_mul_cancel _ hp2]
+        simp [tm, Matrix.mul_apply, Ring.inverse_mul_cancel _ hp1, Ring.inverse_mul_cancel _ hp2]
     have := congrArg (fun M : Matrix (Fin 2) (Fin 2) E => M * (((uGL p)⁻¹ : G) : Matrix (Fin 2) (Fin 2) E)) hl
     simp only [mul_assoc, ← Units.val_mul, mul_inv_cancel, Units.val_one, mul_one, one_mul] at this
     exact this.symm
@@ -1142,7 +1145,7 @@ theorem coe_twConj_uGL_sGL {δ : G} (hδ₀₁ : (δ : Matrix (Fin 2) (Fin 2) E)
   have hsinv : (((sGL ((x, (0 : E)) : Q))⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) = smi (x, 0) := rfl
   rw [hsinv]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [tm, sm, smi, twE, Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, map_zero, map_one] <;> try ring
+    simp [tm, sm, smi, twE, Matrix.mul_apply, Fin.sum_univ_two, map_zero, map_one] <;> try ring
 
 end Twc
 
@@ -1204,7 +1207,7 @@ theorem isCompact_window (n : ℕ) :
       (isClosed_le continuous_const continuous_norm).inter (isClosed_le continuous_norm continuous_const)
     refine (isCompact_closedBall (0 : F) 1).of_isClosed_subset hcl ?_
     intro y hy
-    simpa [Metric.mem_closedBall, dist_zero_right] using hy.2
+    simpa [dist_zero_right] using hy.2
   · intro h
     simp only [Set.mem_setOf_eq, norm_zero] at h
     linarith [h.1]
@@ -2146,7 +2149,7 @@ theorem Q0_le (g : G)
       intro α
       have hJ' : ∀ p1, J (p1, α) = {p1 : E | p1 ∈ Wu ∧ Ring.inverse (twE σ d0 p1) * α ∈ Uint (K := K) (L := L) (v := v)}.indicator (fun _ => Vd α) p1 := by
         intro p1
-        simp only [hJ, Set.indicator, Set.mem_preimage, Set.mem_setOf_eq]
+        simp only [hJ, Set.mem_preimage, Set.mem_setOf_eq]
         by_cases h1 : p1 ∈ Wu <;> by_cases h2 : Ring.inverse (twE σ d0 p1) * α ∈ Uint (K := K) (L := L) (v := v) <;> simp [h1, h2]
       simp_rw [hJ']
       by_cases hne : ∃ p1 : E, p1 ∈ Wu ∧ Ring.inverse (twE σ d0 p1) * α ∈ Uint (K := K) (L := L) (v := v)
@@ -2431,7 +2434,7 @@ theorem solution
       rw [Measure.map_apply measurable_toTensorGL_A hmeas]
       congr 1
       ext s
-      simp only [Set.mem_preimage, Set.mem_setOf_eq]
+      simp only [Set.mem_preimage]
       exact AutomorphicForm.toTensorGL_mem_semiLocalIntegralSet_iff_mem_localIntegralSet K L v _
     rw [hττ', e2] at e1
     exact e1

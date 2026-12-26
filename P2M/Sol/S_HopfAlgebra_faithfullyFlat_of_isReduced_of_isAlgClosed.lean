@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfTower
-import Theorems.Thm_Module_Flat_exists_ne_zero_flat_localization_tensorProduct
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfTower
+public import Theorems.Thm_Module_Flat_exists_ne_zero_flat_localization_tensorProduct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_faithfullyFlat_of_isReduced_of_isAlgClosed
 
 set_option autoImplicit false
@@ -52,7 +57,7 @@ theorem flat_localization_of_algEquiv (τ : H ≃ₐ[k] H) (σ : K ≃ₐ[k] K)
     [Module.Flat K (Localization.AtPrime Q)] : Module.Flat K (Localization.AtPrime P) := by
   have hmap : P.primeCompl.map (τ : H ≃+* H).toMonoidHom = Q.primeCompl := by
     ext y
-    simp only [Submonoid.mem_map, Ideal.mem_primeCompl_iff]
+    simp only [Ideal.mem_primeCompl_iff]
     change (∃ x, x ∉ P ∧ τ x = y) ↔ _
     constructor
     · rintro ⟨x, hx, rfl⟩
@@ -163,7 +168,7 @@ theorem exists_isDomain_localization_away : ∃ f : K, IsDomain (Localization.Aw
       by_cases hne : 𝔮 = 𝔭
       · subst hne; exact Ideal.mul_mem_left _ f hy
       · exact Ideal.mul_mem_right y _ (hf𝔮 𝔮 h𝔮 hne)
-    simpa [nilradical_eq_zero] using hmem
+    simpa using hmem
   refine ⟨f, ?_⟩
 
   have hntriv : Nontrivial (Localization.Away f) := by
@@ -280,7 +285,7 @@ theorem exists_flat_localization (hinj : Function.Injective (algebraMap K H)) [I
     rw [← map_pow, ← (algebraMap Kf Hf).map_zero] at h
     have h' := algebraMap_Kf_Hf_injective f hinj h
     rcases Nat.eq_zero_or_pos n with rfl | hn
-    · exact (one_ne_zero (α := Kf)) (by simpa using h')
+    · exact (one_ne_zero (α := Kf)) (h')
     · exact ha ((pow_eq_zero_iff hn.ne').mp h')
 
   haveI : Module.Flat Kf (Localization (Submonoid.powers (algebraMap Kf Hf a))) :=

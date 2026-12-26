@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FormallySmooth_sup_eq_top_of_mem_minimalPrimes_span_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -55,8 +60,7 @@ theorem main {A : Type u} {B : Type v} [CommRing A] [IsDomain A] [IsDiscreteValu
       (Algebra.TensorProduct.comm A B κ).toRingEquiv
   have hφg : ∀ b : B, φ b = g (Ideal.Quotient.mk (I.map (algebraMap A B)) b) := by
     intro b
-    simp [φ, g, Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.quotIdealMapEquivTensorQuot_mk,
-      Algebra.TensorProduct.comm_tmul]
+    simp [φ, g, Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.comm_tmul]
   have hφsurj : Function.Surjective φ := by
     intro t
     obtain ⟨q, hq⟩ := g.surjective t

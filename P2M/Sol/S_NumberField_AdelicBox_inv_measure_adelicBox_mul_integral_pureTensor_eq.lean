@@ -1,8 +1,13 @@
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import Mathlib.NumberTheory.NumberField.Discriminant.Basic
-import Theorems.Thm_NumberField_AdelicFourier_exists_smul_eq_of_isAddHaarMeasure_adeleRing
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
+public import Theorems.Thm_NumberField_AdelicFourier_exists_smul_eq_of_isAddHaarMeasure_adeleRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicBox_inv_measure_adelicBox_mul_integral_pureTensor_eq
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -86,7 +91,7 @@ theorem ringEquiv_mixedSpace_symm_apply_of_isReal (y : mixedEmbedding.mixedSpace
   rw [IsometryEquiv.apply_symm_apply]
   have h := congrArg (fun z : mixedEmbedding.mixedSpace F => z.1 ⟨v, hv⟩)
     ((InfiniteAdeleRing.ringEquiv_mixedSpace F).apply_symm_apply y)
-  simp [InfiniteAdeleRing.ringEquiv_mixedSpace_apply] at h
+  simp at h
   exact h
 
 omit [NumberField F] in
@@ -99,7 +104,7 @@ theorem ringEquiv_mixedSpace_symm_apply_of_isComplex (y : mixedEmbedding.mixedSp
   rw [IsometryEquiv.apply_symm_apply]
   have h := congrArg (fun z : mixedEmbedding.mixedSpace F => z.2 ⟨v, hv⟩)
     ((InfiniteAdeleRing.ringEquiv_mixedSpace F).apply_symm_apply y)
-  simp [InfiniteAdeleRing.ringEquiv_mixedSpace_apply] at h
+  simp at h
   exact h
 
 omit [NumberField F] in

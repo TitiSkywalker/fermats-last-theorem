@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_KatzLevelPUniversal
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Theorems.Thm_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
-import Theorems.Thm_ModularCurve_indepElt_eq_zero_iff_mem_zmultiples
-import Theorems.Thm_WeierstrassCurve_isUnit_two_mul_add_a1_mul_add_a3_of_eval_prePsi_eq_zero_of_odd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_KatzLevelPUniversal
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
+public import Theorems.Thm_ModularCurve_indepElt_eq_zero_iff_mem_zmultiples
+public import Theorems.Thm_WeierstrassCurve_isUnit_two_mul_add_a1_mul_add_a3_of_eval_prePsi_eq_zero_of_odd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelP_exists_levelPData_map_eq_relabel_univData
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some
@@ -335,7 +340,7 @@ theorem map_mulPt₀ {x y : T} (hxy : W.toAffine.Equation x y) (hx : (W.preΨ �
   | succ n ih =>
     intro hn F _ φ
     rcases n with _ | n
-    · simpa using dbl_step W ℓ hℓ3 hℓΔ hxy hx φ
+    · exact dbl_step W ℓ hℓ3 hℓΔ hxy hx φ
     · have hu := isUnit_step W ℓ hℓ3 hℓΔ hxy hx n (by omega) (ih (by omega))
       exact chord_step W ℓ hℓ3 hℓΔ hxy hx n (by omega) hu φ (ih (by omega) F φ)
 
@@ -354,7 +359,7 @@ theorem map_mulPt {x y : T} (hxy : W.toAffine.Equation x y) (hx : (W.preΨ ℓ).
   | succ n ih =>
     intro hn F _ φ
     rcases n with _ | n
-    · simpa using dbl_step W ℓ hℓ3 hℓΔ hxy hx φ
+    · exact dbl_step W ℓ hℓ3 hℓΔ hxy hx φ
     · have hu := isUnit_step W ℓ hℓ3 hℓΔ hxy hx n (by omega)
         (map_mulPt₀ W ℓ hℓ3 hℓΔ hxy hx (n + 1) (by omega))
       exact chord_step W ℓ hℓ3 hℓΔ hxy hx n (by omega) hu φ (ih (by omega) F φ)
@@ -488,7 +493,7 @@ theorem main (g : Matrix (Fin 2) (Fin 2) ℤ) (hg : IsUnit (g.map (Int.castRingH
     have e0 : (g.map (Int.castRingHom (ZMod ℓ))) 0 j = 0 := by
       simpa [Matrix.map_apply, a, ZMod.val_eq_zero] using h0
     have e1 : (g.map (Int.castRingHom (ZMod ℓ))) 1 j = 0 := by
-      simpa [Matrix.map_apply, a, ZMod.val_eq_zero] using h1
+      simpa [Matrix.map_apply, a] using h1
     have hdet : (g.map (Int.castRingHom (ZMod ℓ))).det = 0 := by
       rw [Matrix.det_fin_two]
       fin_cases j

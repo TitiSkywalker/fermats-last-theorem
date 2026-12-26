@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_pullback_mapIso_pullback_mapIso_eq_of_pullback_mapIso_eq
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem solution
   have hφ' := congrArg Iso.hom hφ
   simp only [Functor.mapIso_hom, Iso.trans_hom, Iso.symm_hom] at hφ'
   simp only [Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_hom, Functor.mapIso_inv,
-    Iso.app_hom, Iso.app_inv, Category.assoc, Iso.hom_inv_id_assoc]
+    Iso.app_inv, Category.assoc, Iso.hom_inv_id_assoc]
   have hm : (Scheme.Modules.pullback u).map ρL.hom ≫ (Scheme.Modules.pullback u).map ρM.inv =
       (Scheme.Modules.pullback u).map ((Scheme.Modules.pullback e).map φ.hom) := by
     rw [← Functor.map_comp, hφ']

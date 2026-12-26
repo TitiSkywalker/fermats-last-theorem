@@ -1,5 +1,11 @@
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_coresAdd_comp_subtype
 
 set_option autoImplicit false
@@ -43,6 +49,6 @@ theorem solution {G : Type*} [Group G] (K : Subgroup G) [K.FiniteIndex]
   ext g
   simp only [coresAdd, key, AddMonoidHom.nsmul_apply,
     MonoidHom.toAdditiveLeft_apply_apply, MonoidHom.pow_apply,
-    AddMonoidHom.toMultiplicativeRight_apply_apply, toAdd_pow, toAdd_ofAdd]
+    toAdd_pow, toAdd_ofAdd]
   rfl
 

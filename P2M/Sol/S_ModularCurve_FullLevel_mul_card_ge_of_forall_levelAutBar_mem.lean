@@ -1,11 +1,11 @@
-import Theorems.Thm_ModularCurve_FullLevel_exists_igusaValuationSubrings
-import Theorems.Thm_ModularCurve_FullLevel_redQ_smul_lineInfty_eq_of_comap_levelAutBar_eq
-import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_mul
-import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_FullLevel_exists_igusaValuationSubrings
+public import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_mul_card_ge_of_forall_levelAutBar_mem
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-instance] ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.Gamma0Pair.isElliptic CuspForm.instModuleZModIntTwoCuspForms CuspForm.instAddCommGroupIntTwoCuspForms ModularCurve.instAlgebraIntermediateFieldLaurent
@@ -44,12 +44,12 @@ theorem exists_mem_Gamma0_redQ_inv_smul_lineInfty_eq (q : ℕ) [Fact q.Prime] (M
         rw [Projectivization.smul_mk]
         show Projectivization.mk (ZMod q) (Matrix.mulVec !![0, (v 1)⁻¹; -(v 1), 0] v) _ = _
         congr 1
-        ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail, ha, hb, ModularCurve.FullLevel.lineInfty]
+        ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.vecHead, ha, hb, ModularCurve.FullLevel.lineInfty]
       · refine ⟨⟨!![(v 0)⁻¹, 0; -(v 1), v 0], by rw [Matrix.det_fin_two_of, zero_mul, sub_zero, inv_mul_cancel₀ ha]⟩, ?_⟩
         rw [Projectivization.smul_mk]
         show Projectivization.mk (ZMod q) (Matrix.mulVec !![(v 0)⁻¹, 0; -(v 1), v 0] v) _ = _
         congr 1
-        ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail, ha, ModularCurve.FullLevel.lineInfty]; ring
+        ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail, ha]; ring
   obtain ⟨g, hg⟩ := key
   obtain ⟨γ, hγ, hmap⟩ := (CongruenceSubgroup.exists_mem_Gamma_map_eq_of_not_dvd M' q hqM').1 g
   refine ⟨γ, ?_, ?_⟩
@@ -105,7 +105,7 @@ theorem natCard_SL2 (q : ℕ) [hq : Fact q.Prime] : Nat.card (SL(2, ZMod q)) = q
   set det := (Matrix.GeneralLinearGroup.det : Matrix.GeneralLinearGroup (Fin 2) (ZMod q) →* (ZMod q)ˣ) with hdet
   have hsurj : Function.Surjective det := by
     intro u
-    refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![(u : ZMod q), 0; 0, 1] (by rw [Matrix.det_fin_two_of]; simp [u.ne_zero]), ?_⟩
+    refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![(u : ZMod q), 0; 0, 1] (by rw [Matrix.det_fin_two_of]; simp), ?_⟩
     apply Units.ext
     show Matrix.det !![(u : ZMod q), 0; 0, 1] = (u : ZMod q)
     rw [Matrix.det_fin_two_of]; simp
@@ -192,12 +192,12 @@ theorem solution
         have := congrArg (fun x : ↥G => (x : ↥(fieldBar q M') ≃ₐ[AlgebraicClosure ℚ] ↥(fieldBar q M'))) htriv
         simp only [hρ] at this
         rw [show ((⟨δ, hδ⟩ * γ * ⟨δ, hδ⟩⁻¹ : ↥(Gamma0 M')) : SL(2, ℤ))⁻¹ = δ * (γ : SL(2, ℤ))⁻¹ * δ⁻¹ by
-          simp [mul_inv_rev, mul_assoc]] at this
+          simp [mul_assoc]] at this
         exact this
       have hmem : δ * (γ : SL(2, ℤ))⁻¹ * δ⁻¹ ∈ Gamma0 M' := mul_mem (mul_mem hδ (inv_mem γ.2)) (inv_mem hδ)
       have hcomap : (OIg (lineInfty q)).comap (levelAutBar q M' ζ (δ * (γ : SL(2, ℤ))⁻¹ * δ⁻¹)).toAlgHom.toRingHom =
           OIg (lineInfty q) := by
-        rw [htriv']; ext f; simp [ValuationSubring.mem_comap]
+        rw [htriv']; ext f; simp
       have h9 := redQ_smul_lineInfty_eq_of_comap_levelAutBar_eq q hq M' hqM' A hA ζ (OIg (lineInfty q)) hpres _ hmem hcomap
       rw [map_mul, map_mul, map_inv, map_inv, mul_smul, mul_smul, smul_eq_iff_eq_inv_smul, hδℓ, inv_smul_eq_iff] at h9
       rw [← hσ]

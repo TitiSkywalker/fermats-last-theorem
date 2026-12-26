@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_finite_cover_isPullback_inEdgeChart_of_finite
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_inEdgeChart_act_of_isPullback
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_inEdgeChart_swap
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_inEdgeChart_act_scalarGL_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_finite_cover_isPullback_inEdgeChart_of_finite
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_inEdgeChart_act_of_isPullback
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_inEdgeChart_swap
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_inEdgeChart_act_scalarGL_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_finite_cover_inEdgeChart_hasDetIndex_of_isNilpotent
 attribute [-instance] CerednikDrinfeld.FormalOmega.edgeQuot.instCommRing CerednikDrinfeld.FormalOmega.edgeQuot.instAlgebra
 
@@ -69,7 +74,7 @@ theorem smul_mem_latticeMap_diagFst {π : 𝒪} (c : Kˣ) (hc : (c : K) = algebr
       exact ⟨π * r, by simp [← hr]⟩
   · rw [diagFst_mulVec, hc]
     funext i
-    fin_cases i <;> simp [Pi.smul_apply, smul_eq_mul]
+    fin_cases i <;> simp [Pi.smul_apply]
 
 theorem smul_mem_latticeMap_of_forall {π : 𝒪} (l : GL (Fin 2) K) {S L : Submodule 𝒪 (Fin 2 → K)}
     (h : ∀ v ∈ L, algebraMap 𝒪 K π • v ∈ S) {v : Fin 2 → K} (hv : v ∈ latticeMap l L) :

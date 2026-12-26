@@ -1,8 +1,11 @@
-import Mathlib
-import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective_integral
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective_integral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CartierDual_exists_ringHom_apply_eq_dualBaseChangeLin_tmul_of_isLocalRing
 
 set_option autoImplicit false

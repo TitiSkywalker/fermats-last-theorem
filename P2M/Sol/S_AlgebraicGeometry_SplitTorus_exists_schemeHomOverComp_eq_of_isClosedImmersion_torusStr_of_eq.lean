@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SplitTorus_exists_schemeHomOverComp_eq_of_isClosedImmersion_torusStr_of_eq
 
 set_option autoImplicit false

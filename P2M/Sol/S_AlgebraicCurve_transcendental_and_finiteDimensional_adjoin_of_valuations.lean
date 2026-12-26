@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_transcendental_and_finiteDimensional_adjoin_of_valuations
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem lSpace_zero_le (V : Set (Valuation F ℤᵐ⁰))
     (hconst : ∀ f : F, (∀ v ∈ V, v f ≤ 1) → f ∈ Set.range (algebraMap K F)) :
     lSpace V hK 0 ≤ Submodule.span K {(1 : F)} := by
   intro g hg
-  obtain ⟨c, rfl⟩ := hconst g (fun v hv => by simpa using hg v hv)
+  obtain ⟨c, rfl⟩ := hconst g (fun v hv => hg v hv)
   rw [Algebra.algebraMap_eq_smul_one]
   exact Submodule.smul_mem _ c (Submodule.subset_span rfl)
 
@@ -222,7 +228,7 @@ theorem linearIndependent_pow_of_transcendental {f : F} (htr : Transcendental K 
   intro g hg i
   have hp : Polynomial.aeval f (∑ j : Fin k, Polynomial.monomial (j : ℕ) (g j)) = 0 := by
     rw [map_sum]
-    simpa [Polynomial.aeval_monomial, Algebra.smul_def] using hg
+    simpa [Algebra.smul_def] using hg
   have hp0 := (transcendental_iff.1 htr) _ hp
   have hcoeff := congrArg (fun p : Polynomial K => p.coeff (i : ℕ)) hp0
   simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Polynomial.coeff_zero] at hcoeff

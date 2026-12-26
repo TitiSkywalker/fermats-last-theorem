@@ -1,32 +1,28 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Theorems.Thm_AutomorphicForm_exists_bound_card_and_archParam_weight_and_summable_of_orthonormal_flat_isInducedSection_family
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_rightConv_axis_pairing_add_norm_deriv_le_mul_rpow_neg_archParam_of_isUnitFactorization
-import Theorems.Thm_AutomorphicForm_continuous_and_hasDerivAt_axis_continuation_weylIntertwiningIntegral_pairings_of_flat
-import Theorems.Thm_AutomorphicForm_exists_forall_lintegral_norm_deriv_axis_continuation_weylIntertwiningIntegral_le_mul_pow_archParam_weight
-import Theorems.Thm_AutomorphicForm_integral_mul_conj_axis_continuation_weylIntertwiningIntegral_zero_eq_of_eq_of_flat
-import Theorems.Thm_AutomorphicForm_integral_axis_continuation_weylIntertwiningIntegral_mul_conj_eq_integral_mul_conj_of_isUnitaryChar
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Theorems.Thm_AutomorphicForm_exists_bound_card_and_archParam_weight_and_summable_of_orthonormal_flat_isInducedSection_family
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_rightConv_axis_pairing_add_norm_deriv_le_mul_rpow_neg_archParam_of_isUnitFactorization
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasDerivAt_axis_continuation_weylIntertwiningIntegral_pairings_of_flat
+public import Theorems.Thm_AutomorphicForm_exists_forall_lintegral_norm_deriv_axis_continuation_weylIntertwiningIntegral_le_mul_pow_archParam_weight
+public import Theorems.Thm_AutomorphicForm_integral_mul_conj_axis_continuation_weylIntertwiningIntegral_zero_eq_of_eq_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_summable_dominant_rightConv_axis_family_maassSelberg_pairings_of_isUnitFactorization_sum_lipschitz
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing Deep.NTSupply.instNormalRayClassSubgroup LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE
 attribute [-instance] LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN LanglandsTunnell.P2.Artin.primeAbove_liesOver LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal LanglandsTunnell.P2.Artin.primeAbove_finite
@@ -362,7 +358,7 @@ theorem solution
     revert hD hprod
     generalize D e t = x
     intro hD hprod
-    nlinarith
+    linarith
 
   have hInt' : ∀ e : ιE, Integrable (fun t : ℝ => (1 + D e t) ^ (-(B : ℝ))) := fun e => hInt e
   have hSumI' : Summable (fun e : ιE => if 0 < nE e then ∫ t : ℝ, (1 + D e t) ^ (-(B : ℝ)) else 0) := hSumI
@@ -557,7 +553,7 @@ theorem solution
       exact Ws31.RegAsm.norm_sub_le_of_hasDerivAt hder (fun s hs => hbound 1 s (by simp) hs) ht
     · have hder : ∀ s, HasDerivAt (fun s => a e i j s * (U e i j s - V e i j s))
           ((fun s => a' s * (U e i j s + (-1) * V e i j s) + a e i j s * (U' s + (-1) * V' s)) s) s := fun s =>
-        ((ha' s).mul ((hdU s).sub (hdV s))).congr_deriv (by simp only [neg_one_mul, sub_eq_add_neg, Pi.add_apply, Pi.neg_apply, Pi.sub_apply])
+        ((ha' s).mul ((hdU s).sub (hdV s))).congr_deriv (by simp only [neg_one_mul, sub_eq_add_neg, Pi.neg_apply, Pi.sub_apply])
       have h0 : a e i j 0 * (U e i j 0 - V e i j 0) = 0 := by rw [hUV0 e i j, sub_self, mul_zero]
       have h := Ws31.RegAsm.norm_sub_le_of_hasDerivAt hder (fun s hs => hbound (-1) s (by simp) hs) ht
       rw [h0, sub_zero] at h
@@ -586,7 +582,7 @@ theorem solution
           mul_le_mul ha hs4 hs0 (mul_nonneg hC₁.le hx0)
       _ ≤ (C₁ * (1 + D e t) ^ (-(N' : ℝ))) * ((4 + 2 * C₃') * (1 + D e t) ^ (A : ℝ)) := by
           apply mul_le_mul_of_nonneg_left _ (mul_nonneg hC₁.le hx0)
-          nlinarith [hC₃'.le]
+          linarith [hC₃'.le]
       _ = C₁ * (4 + 2 * C₃') * ((1 + D e t) ^ (-(N' : ℝ)) * (1 + D e t) ^ (A : ℝ)) := by ring
       _ = C₁ * (4 + 2 * C₃') * (1 + D e t) ^ (-(B : ℝ)) := by rw [hexp e t]
 
@@ -705,11 +701,11 @@ theorem solution
           ≤ ∑ i : Fin (nE e), ∑ j : Fin (nE e), 2 * C₁ * (1 + D e 0) ^ (-(B : ℝ)) :=
             Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hterm i j
         _ = ((nE e : ℕ) : ℝ) ^ 2 * (2 * C₁ * (1 + D e 0) ^ (-(B : ℝ))) := by
-            simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
+            simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin]; ring
     by_cases h0 : 0 < nE e
     swap
     · have hz : ((nE e : ℕ) : ℝ) = 0 := by exact_mod_cast Nat.eq_zero_of_not_pos h0
-      simp only [if_neg h0, mul_zero]; rw [hz] at hS; simpa using hS
+      simp only [if_neg h0]; rw [hz] at hS; simpa using hS
     simp only [if_pos h0]
     calc (∑ i : Fin (nE e), ∑ j : Fin (nE e), ‖a e i j 0‖ * (‖U e i j 0‖ + ‖V e i j 0‖))
         ≤ ((nE e : ℕ) : ℝ) ^ 2 * (2 * C₁ * (1 + D e 0) ^ (-(B : ℝ))) := hS

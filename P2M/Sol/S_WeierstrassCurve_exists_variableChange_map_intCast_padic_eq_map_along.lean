@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_map_intCast_padic_eq_map_along
 
 set_option maxHeartbeats 3200000
@@ -18,7 +24,7 @@ theorem solution
   obtain ⟨C₀, hC₀⟩ := hW
   refine ⟨C₀.map (algebraMap ℚ ℚ_[p]), ?_⟩
   have hcomp : (algebraMap ℤ_[p] ℚ_[p]).comp f = (algebraMap ℚ ℚ_[p]).comp (algebraMap R ℚ) := by
-    ext r; simpa using hfc r
+    ext r; exact hfc r
   have h1 : (W₀.map f)⁄ℚ_[p] = E.map (algebraMap ℚ ℚ_[p]) := by
     show (W₀.map f).map (algebraMap ℤ_[p] ℚ_[p]) = E.map (algebraMap ℚ ℚ_[p])
     rw [WeierstrassCurve.map_map, hcomp, ← WeierstrassCurve.map_map, ← heq]

@@ -1,16 +1,18 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_SelmerRepModP
-import Definitions.Def_Rep_QuotientRightTranslation
-import Definitions.Def_GroupCohomology_CyclotomicQuotientH2Rep
-import Theorems.Thm_groupCohomology_exists_continuousH2Sr_trivial_tensor_linearEquiv
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_NumberField_SelmerRepModP
+public import Definitions.Def_Rep_QuotientRightTranslation
+public import Definitions.Def_GroupCohomology_CyclotomicQuotientH2Rep
+public import Theorems.Thm_groupCohomology_exists_continuousH2Sr_trivial_tensor_linearEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_nonempty_continuousH2Sr_twist_linearEquiv_invariants_cyclotomicQuotientH2Rep_tensor
 
 set_option autoImplicit false
@@ -84,7 +86,7 @@ noncomputable def πBil : N →ₗ[k] (G ⧸ Λ →₀ k) →ₗ[k] N :=
   (Finsupp.lift (N →ₗ[k] N) k (G ⧸ Λ) fun c => ρbar Λ N hN c).flip
 
 lemma πBil_apply_single (m : N) (c : G ⧸ Λ) (a : k) : πBil Λ N hN m (Finsupp.single c a) = a • ρbar Λ N hN c m := by
-  simp [πBil, Finsupp.lift_apply]
+  simp [πBil]
 
 noncomputable def πLin : N ⊗[k] (G ⧸ Λ →₀ k) →ₗ[k] N :=
   (Fintype.card (G ⧸ Λ) : k)⁻¹ • TensorProduct.lift (πBil Λ N hN)

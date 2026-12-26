@@ -1,8 +1,13 @@
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import P2M.Util
-import P2M.Sol.S_IsIntegral_mem_span_of_adjoin_simple_constants
+module
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import P2M.Util
+public import P2M.Sol.S_IsIntegral_mem_span_of_adjoin_simple_constants
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem IsIntegral.mem_span_of_adjoin_simple_constants {K : Type*} [Field K] [Algebra ℂ K]
     (F : IntermediateField ℚ ℂ) (B S : Set K) (hBS : B ⊆ S) (c : ℂ) (hc : IsAlgebraic ↥F c)

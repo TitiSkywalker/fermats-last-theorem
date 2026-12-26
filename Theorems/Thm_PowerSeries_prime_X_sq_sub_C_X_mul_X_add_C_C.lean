@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_PowerSeries_prime_X_sq_sub_C_X_mul_X_add_C_C
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_PowerSeries_prime_X_sq_sub_C_X_mul_X_add_C_C
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem PowerSeries.prime_X_sq_sub_C_X_mul_X_add_C_C
     {D : Type*} [CommRing D] [IsDomain D] [IsPrincipalIdealRing D]

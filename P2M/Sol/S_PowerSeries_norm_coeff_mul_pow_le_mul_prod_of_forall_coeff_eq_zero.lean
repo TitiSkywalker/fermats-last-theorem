@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_PowerSeries_coeff_zero_taylorShift
-import Theorems.Thm_PowerSeries_taylorShift_mul
-import Theorems.Thm_PowerSeries_norm_tsum_coeff_mul_pow_le_mul_prod
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_PowerSeries_coeff_zero_taylorShift
+public import Theorems.Thm_PowerSeries_taylorShift_mul
+public import Theorems.Thm_PowerSeries_norm_tsum_coeff_mul_pow_le_mul_prod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_norm_coeff_mul_pow_le_mul_prod_of_forall_coeff_eq_zero
 
 set_option autoImplicit false
@@ -28,7 +33,7 @@ theorem l1_coeff_zero_taylorShift_X_pow (e : ℕ) (w : L) :
       = w ^ e := by
   rw [coeff_zero_taylorShift, tsum_eq_single e (fun k hk => by
     rw [PowerSeries.coeff_X_pow, if_neg hk, zero_mul])]
-  simp [PowerSeries.coeff_X_pow]
+  simp
 
 end PowerSeries
 

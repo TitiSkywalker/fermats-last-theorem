@@ -1,11 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordTower
-import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
-import Definitions.Def_CerednikDrinfeld_MumfordNrPresentation
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_OmegaNr_isTwistedAct_laws
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+public import Definitions.Def_CerednikDrinfeld_MumfordTower
+public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import Definitions.Def_CerednikDrinfeld_MumfordNrPresentation
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_OmegaNr_isTwistedAct_laws
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_descendedQuotientMap_nrFunctions_inv_of_sections
 
 set_option autoImplicit false
@@ -181,7 +185,7 @@ theorem solution
     ·
       have hv : Multiplicative.toAdd (vdet (σ (z ^ (-(k : ℤ)) * γ))) = 0 := by
         rw [map_mul, map_mul, map_zpow, map_zpow, hzdet, toAdd_mul, toAdd_zpow, hk]
-        simp only [toAdd_ofAdd, smul_eq_mul]
+        simp only [toAdd_ofAdd]
         ring
       show ψB = frobTwist Onr Fr (- Multiplicative.toAdd (vdet (σ (z ^ (-(k : ℤ)) * γ)))) ψB
       rw [hv, neg_zero]
@@ -281,7 +285,7 @@ theorem solution
       rw [← Scheme.ΓSpecIso_naturality, ← happ]
       exact Scheme.Hom.appLE_comp_appLE_assoc _ _ _ _ _ _ _ _
     have e := congrArg (fun φ => φ.hom (s m)) M
-    simp only [Scheme.Hom.appLE, Scheme.Hom.comp_app, CommRingCat.hom_comp, CommRingCat.hom_ofHom,
+    simp only [Scheme.Hom.appLE, Scheme.Hom.comp_app, CommRingCat.hom_ofHom,
       RingHom.coe_comp, Function.comp_apply, AlgHom.coe_toRingHom, AlgHom.toRingHom_eq_coe] at e ⊢
     exact e
 

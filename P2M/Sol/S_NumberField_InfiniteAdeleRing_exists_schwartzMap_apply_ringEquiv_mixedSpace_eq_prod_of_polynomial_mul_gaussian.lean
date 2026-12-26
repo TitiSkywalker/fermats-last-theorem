@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_InfiniteAdeleRing_exists_schwartzMap_apply_ringEquiv_mixedSpace_eq_prod_of_polynomial_mul_gaussian
 
 set_option autoImplicit false
@@ -74,7 +80,7 @@ theorem norm_iteratedFDeriv_q_le (z : H) (i : ℕ) (hi : 1 ≤ i) :
   have hz : 0 ≤ ‖z‖ := norm_nonneg z
   rcases i with _ | _ | _ | j
   · omega
-  · rw [pow_one]; refine (norm_iteratedFDeriv_q_one z).trans ?_; nlinarith
+  · rw [pow_one]; refine (norm_iteratedFDeriv_q_one z).trans ?_; linarith
   · refine (norm_iteratedFDeriv_q_two z).trans ?_
     have h1 : (1 : ℝ) ≤ 2 * Real.pi * ‖z‖ + 2 * Real.pi + 1 := by nlinarith
     calc 2 * Real.pi ≤ 2 * Real.pi * ‖z‖ + 2 * Real.pi + 1 := by nlinarith
@@ -125,7 +131,7 @@ theorem decay_gauss (k n : ℕ) (z : H) :
   have hpi : 0 < Real.pi := Real.pi_pos
   set r := ‖z‖ with hr
   have hr0 : 0 ≤ r := norm_nonneg z
-  have hD : 2 * Real.pi * r + 2 * Real.pi + 1 ≤ (2 * Real.pi + 1) * (1 + r) := by nlinarith
+  have hD : 2 * Real.pi * r + 2 * Real.pi + 1 ≤ (2 * Real.pi + 1) * (1 + r) := by linarith
   have hDn : (2 * Real.pi * r + 2 * Real.pi + 1) ^ n ≤ (2 * Real.pi + 1) ^ n * (1 + r) ^ n := by
     rw [← mul_pow]; exact pow_le_pow_left₀ (by positivity) hD n
   have hrk : r ^ k ≤ (1 + r) ^ k := pow_le_pow_left₀ hr0 (by linarith) k
@@ -136,7 +142,7 @@ theorem decay_gauss (k n : ℕ) (z : H) :
     _ ≤ (1 + r) ^ k * (n.factorial * Real.exp (q z) * ((2 * Real.pi + 1) ^ n * (1 + r) ^ n)) := by
         gcongr
     _ = n.factorial * (2 * Real.pi + 1) ^ n * ((1 + r) ^ (n + k) * Real.exp (-Real.pi * r ^ 2)) := by
-        simp only [q, pow_add]; ring
+        simp only [q]; ring
     _ ≤ n.factorial * (2 * Real.pi + 1) ^ n * Real.exp (((n + k : ℕ) : ℝ) ^ 2 / (4 * Real.pi)) :=
         mul_le_mul_of_nonneg_left key (by positivity)
 
@@ -265,7 +271,7 @@ theorem hasTemperateGrowth_evalPt (w : InfinitePlace F) (j : Fin 2 ⊕ Fin 2) :
   rcases j with i | i
   · simp only [evalPt, Sum.elim_inl]
     exact (cCLM F w i).hasTemperateGrowth
-  · simp only [evalPt, Sum.elim_inr]
+  · simp only [evalPt]
     exact (Complex.conjCLE.toContinuousLinearMap.comp (cCLM F w i)).hasTemperateGrowth
 
 theorem hasTemperateGrowth_eval (w : InfinitePlace F) (P : MvPolynomial (Fin 2 ⊕ Fin 2) ℂ) :
@@ -343,8 +349,8 @@ theorem main (Φ : (w : InfinitePlace F) → (Fin 2 → w.Completion) → ℂ)
     congr 2
     funext j
     rcases j with i | i
-    · simp only [evalPt, Sum.elim_inl, cCLM_ringEquiv]
-    · simp only [evalPt, Sum.elim_inr, cCLM_ringEquiv]
+    · simp only [evalPt, cCLM_ringEquiv]
+    · simp only [evalPt, cCLM_ringEquiv]
   · rw [Complex.ofReal_exp]
     congr 1
     rw [norm_coordEquiv_ringEquiv_sq, Finset.sum_comm]

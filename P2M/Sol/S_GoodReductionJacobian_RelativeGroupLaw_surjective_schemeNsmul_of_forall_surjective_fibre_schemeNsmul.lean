@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawFibre
-import Definitions.Def_AlgebraicGeometry_SchemeFibreEndo
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_fibre_schemeNsmul_eq_schemeFibreEndo
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawFibre
+public import Definitions.Def_AlgebraicGeometry_SchemeFibreEndo
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_fibre_schemeNsmul_eq_schemeFibreEndo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_surjective_schemeNsmul_of_forall_surjective_fibre_schemeNsmul
 
 set_option autoImplicit false

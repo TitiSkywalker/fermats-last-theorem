@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_Gamma0ExactVolume
-import Definitions.Def_AutomorphicForm_L2ProductionInstance
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_Gamma0ExactVolume
+public import Definitions.Def_AutomorphicForm_L2ProductionInstance
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory Set ModularGroup UpperHalfPlane
 open scoped MatrixGroups Pointwise ENNReal Modular

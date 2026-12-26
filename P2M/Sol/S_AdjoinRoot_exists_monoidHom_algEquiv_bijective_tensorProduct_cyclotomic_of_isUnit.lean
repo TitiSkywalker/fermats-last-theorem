@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AdjoinRoot_isUnit_one_sub_root_pow_of_isUnit_of_not_dvd
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AdjoinRoot_isUnit_one_sub_root_pow_of_isUnit_of_not_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdjoinRoot_exists_monoidHom_algEquiv_bijective_tensorProduct_cyclotomic_of_isUnit
 
 set_option autoImplicit false

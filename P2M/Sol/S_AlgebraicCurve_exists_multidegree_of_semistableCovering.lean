@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_AlgebraicCurve_Annulus_sum_eq_ord_add_ord_and_prod_valuation_evalAt_zpow_eq_of_regularProlongation
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_AlgebraicCurve_Annulus_sum_eq_ord_add_ord_and_prod_valuation_evalAt_zpow_eq_of_regularProlongation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_multidegree_of_semistableCovering
 
 set_option autoImplicit false
@@ -53,7 +58,7 @@ private theorem ord_smul_const (P : Place L F) {c : L} (hc : c ≠ 0) {f : F} (h
     simp [hc]
   have h0 : P.ord (algebraMap L F c) = 0 := by
     have := P.ord_coe_unit hu.unit
-    simpa using this
+    exact this
   rw [Algebra.smul_def, P.ord_mul hcF hf, h0, zero_add]
 
 private theorem const_ne_zero_of_residue {Fbar : Type*} [Field Fbar] [Algebra (ResidueField A) Fbar]
@@ -87,7 +92,7 @@ private theorem annulus_wide [IsAlgClosed L] (An : Annulus A F) (hmod0 : (An.mod
           simp [hmod0]
         exact (mem_maximalIdeal _).mp An.modulus_mem hunit
     refine ⟨hrA, ?_, hr0⟩
-    have hpow : (⟨r, hrA⟩ : A) ^ k = An.modulus := Subtype.ext (by simpa using hrk)
+    have hpow : (⟨r, hrA⟩ : A) ^ k = An.modulus := Subtype.ext (hrk)
     exact Ideal.IsPrime.mem_of_pow_mem inferInstance k (hpow ▸ An.modulus_mem)
   obtain ⟨r, hr⟩ := IsAlgClosed.exists_pow_nat_eq (An.modulus : L) (by norm_num : 0 < 2)
   obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq (An.modulus : L) (by norm_num : 0 < 3)
@@ -311,7 +316,7 @@ private theorem depth_bounds (π : A) (hπ0 : π ≠ 0) (An : Annulus A F)
     have hA : (u' : A) * π ^ w = u * π ^ d * m := by
       rw [← hw, ← hd]
       apply Subtype.ext
-      simpa using hmod
+      exact hmod
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hdw
     have hu' : (u' : A) = u * π ^ k * m := by
       have h1 : (u' : A) * π ^ w = (u * π ^ k * m) * π ^ w := by rw [hA]; ring
@@ -499,10 +504,10 @@ private def inc (ends : E → V × V) (ε : E) (x : V) : ℤ :=
 private theorem lap_apply (ends : E → V × V) (v x : V) :
     lap ends v x = ∑ ε, inc ends ε v * inc ends ε x := by
   classical
-  simp only [lap, inc, Finset.sum_apply, Pi.add_apply]
+  simp only [lap, inc, Finset.sum_apply]
   refine Finset.sum_congr rfl fun ε _ => ?_
   by_cases h1 : (ends ε).1 = v <;> by_cases h2 : (ends ε).2 = v <;>
-    simp [h1, h2, Pi.single_apply, Pi.sub_apply, eq_comm]
+    simp [h1, h2, Pi.single_apply, eq_comm]
 
 private theorem sum_smul_lap_apply [Fintype V] (ends : E → V × V) (u : V → ℤ) (x : V) :
     (∑ v, u v • lap ends v) x = ∑ ε, (u (ends ε).1 - u (ends ε).2) * inc ends ε x := by
@@ -743,7 +748,7 @@ theorem solution
     let SC : Fin n → Finset (Place L F) := fun i => S.filter (· ∈ (C i).dom)
     let SA : Fin m → Finset (Place L F) := fun e => S.filter (· ∈ (An e).dom)
     have hφ₀D : φ₀ D = ∑ P ∈ S, D P • ψ P := by
-      simp only [φ₀, Finsupp.liftAddHom_apply]
+      simp only [φ₀]
       rfl
     have hsplit : ∑ P ∈ S, D P • ψ P =
         ∑ i, ∑ P ∈ SC i, D P • δ (Sum.inl i) + ∑ e, ∑ P ∈ SA e, D P • pos e (dep e P) := by
@@ -862,14 +867,14 @@ theorem solution
         rw [if_pos (by omega)]
     have hsdiff : ∀ e j, 1 ≤ j → s e j - s e (j - 1) = -Nf e j := by
       intro e j hj
-      simp only [s, Nf]
+      simp only [s]
       rw [sub_sub_sub_cancel_left, ← Finset.sum_sub_distrib, ← Finset.sum_neg_distrib]
       apply Finset.sum_congr rfl
       intro P _
       split_ifs <;> omega
     have hssum : ∀ e, ∑ i ∈ Finset.range (w e), s e i = kk e := by
       intro e
-      simp only [s, kk]
+      simp only [kk]
       rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, Finset.sum_comm]
       have hin : ∀ P ∈ SA e, ∑ i ∈ Finset.range (w e), (if dep e P ≤ i then D P else 0)
           = ((w e : ℤ) - dep e P) * D P := by
@@ -901,12 +906,12 @@ theorem solution
       · rcases Nat.lt_or_ge j (w e) with hjw | hjw
         · rw [show vpos e j = Sum.inr ⟨e, ⟨j - 1, by omega⟩⟩ from
             AlgebraicCurve.Multidegree.Chain.vpos_mid w src tgt e j hj0 hjw]
-          simp only [u, U]
+          simp only [u]
           rw [Nat.sub_add_cancel hj0]
         · have hjeq : j = w e := le_antisymm hj hjw
           subst hjeq
           rw [show vpos e (w e) = Sum.inl (tgt e) from AlgebraicCurve.Multidegree.Chain.vpos_w w src tgt e (hw1 e)]
-          simp only [u, U]
+          simp only [U]
           rw [hssum e, hbe e]
           ring
     have hUdiff : ∀ e k, U e k - U e (k + 1) = -s e k := by
@@ -961,6 +966,6 @@ theorem solution
     rw [hvec, Finset.sum_apply]
     apply Finset.sum_congr rfl
     intro ε _
-    simp only [AlgebraicCurve.Multidegree.Graph.inc, δ, Pi.smul_apply, Pi.sub_apply, Pi.single_apply, smul_eq_mul]
+    simp only [δ, Pi.smul_apply, Pi.sub_apply, Pi.single_apply, smul_eq_mul]
     congr 1
     congr 1 <;> exact if_congr eq_comm rfl rfl

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Module_Flat_isOpen_setOf_flat_localization_atPrime
-import Theorems.Thm_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_Flat_isOpen_setOf_flat_localization_atPrime
+public import Theorems.Thm_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
 
 open TensorProduct
@@ -31,7 +36,7 @@ lemma trans_algebraMap (e : E) :
     trans R₀ E E' B₀ (algebraMap E (E ⊗[R₀] B₀) e) =
       algebraMap E' (E' ⊗[R₀] B₀) (algebraMap E E' e) := by
   rw [Algebra.TensorProduct.algebraMap_apply, Algebra.TensorProduct.algebraMap_apply]
-  simp [trans]
+  simp
 
 set_option maxHeartbeats 6400000 in
 theorem flat_atPrime_baseChange (Q' : Ideal (E' ⊗[R₀] B₀)) [Q'.IsPrime]
@@ -55,7 +60,7 @@ theorem flat_atPrime_baseChange (Q' : Ideal (E' ⊗[R₀] B₀)) [Q'.IsPrime]
   have H1 : Algebra.IsPushout E E' (E ⊗[R₀] B₀) (E' ⊗[R₀] B₀) :=
     Algebra.IsPushout.tensorProduct_tensorProduct R₀ B₀ E E' (by
       ext b
-      simp [halgCC', hπ, trans])
+      simp [halgCC', hπ])
   haveI : Algebra.IsPushout E (E ⊗[R₀] B₀) E' (E' ⊗[R₀] B₀) := H1.symm
 
   set S : Submonoid (E ⊗[R₀] B₀) := Q.primeCompl with hS
@@ -168,7 +173,7 @@ theorem U_mono {E E' : Subalgebra R₀ R} (h : E ≤ E') (Q' : PrimeSpectrum (�
   have htr : trans R₀ E E' B₀ = tr h := by
     have : IsScalarTower.toAlgHom R₀ (↥E) (↥E') = Subalgebra.inclusion h := AlgHom.ext fun _ => rfl
     rw [trans, this]
-  simp only [U, Set.mem_setOf_eq, PrimeSpectrum.comap_asIdeal] at hQ ⊢
+  simp only [U, PrimeSpectrum.comap_asIdeal] at hQ ⊢
   have hQ' : Module.Flat E
       (Localization.AtPrime (Q'.asIdeal.comap (trans R₀ E E' B₀).toRingHom)) := by
     rw [htr]; exact hQ
@@ -184,7 +189,7 @@ lemma comap_lv_eq {E E' : Subalgebra R₀ R} (h : E ≤ E') (P : PrimeSpectrum (
 
 theorem V_mono {E E' : Subalgebra R₀ R} (h : E ≤ E') : V (B₀ := B₀) E ⊆ V E' := by
   intro P hP
-  simp only [V, Set.mem_preimage] at hP ⊢
+  simp only [V] at hP ⊢
   refine U_mono h _ ?_
   rw [comap_lv_eq]
   exact hP
@@ -196,7 +201,7 @@ theorem exists_fg_mem_range_lv (b : R ⊗[R₀] B₀) :
   | tmul r b =>
     refine ⟨Algebra.adjoin R₀ {r}, ⟨{r}, by simp⟩, ?_⟩
     refine ⟨⟨r, Algebra.subset_adjoin (Set.mem_singleton r)⟩ ⊗ₜ b, ?_⟩
-    simp [lv]
+    simp
   | add x y hx hy =>
     obtain ⟨E, hE, x', hx'⟩ := hx
     obtain ⟨E', hE', y', hy'⟩ := hy
@@ -207,14 +212,14 @@ lemma lv_eq_rTensor (E : Subalgebra R₀ R) (x : ↥E ⊗[R₀] B₀) :
     lv E x = LinearMap.rTensor B₀ E.val.toLinearMap x := by
   induction x using TensorProduct.induction_on with
   | zero => simp
-  | tmul e b => simp [lv]
+  | tmul e b => simp
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
 lemma tr_eq_rTensor {E E' : Subalgebra R₀ R} (h : E ≤ E') (x : ↥E ⊗[R₀] B₀) :
     tr h x = LinearMap.rTensor B₀ (Subalgebra.inclusion h).toLinearMap x := by
   induction x using TensorProduct.induction_on with
   | zero => simp
-  | tmul e b => simp [tr]
+  | tmul e b => simp
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
 theorem exists_fg_tr_eq_zero {E : Subalgebra R₀ R} (hE : E.FG) (x : ↥E ⊗[R₀] B₀)
@@ -239,7 +244,7 @@ theorem exists_fg_tr_eq_zero {E : Subalgebra R₀ R} (hE : E.FG) (x : ↥E ⊗[R
     Submodule.subset_span ⟨i, hi, rfl⟩
   let xN : N ⊗[R₀] B₀ := ∑ i ∈ S.attach, (⟨(i.1.1 : R), hmemN i.1 i.2⟩ : N) ⊗ₜ i.1.2
   have hxN : LinearMap.rTensor B₀ ι xN = x := by
-    simp only [xN, map_sum, LinearMap.rTensor_tmul]
+    simp only [xN, map_sum]
     conv_rhs => rw [hS, ← Finset.sum_attach]
     rfl
   have hval : N.subtype = E.val.toLinearMap ∘ₗ ι := by ext; rfl
@@ -288,7 +293,7 @@ theorem exists_fg_mem_V [IsNoetherianRing R₀] [Algebra.FiniteType R₀ B₀]
     Module.Flat.exists_fg_subalgebra_flat_localization_tensorProduct (R₀ := R₀) (R := R)
       (B₀ := B₀) P.asIdeal
   refine ⟨R₁, hR₁, ?_⟩
-  simp only [V, U, Set.mem_preimage, Set.mem_setOf_eq, PrimeSpectrum.comap_asIdeal]
+  simp only [V, Set.mem_preimage, Set.mem_setOf_eq, PrimeSpectrum.comap_asIdeal]
   exact hflat
 
 theorem exists_fg_V_eq_univ [IsNoetherianRing R₀] [Algebra.FiniteType R₀ B₀]
@@ -359,7 +364,7 @@ theorem noetherian_case [IsNoetherianRing R₀] [Algebra.FiniteType R₀ B₀]
   have hw1 : lv E₂ w = 1 := by
     simp only [w, map_sum, map_mul, lv_tr, hla', hc']
     rw [← hsum]
-    simp [smul_eq_mul]
+    simp
 
   obtain ⟨E₃, h23, hE₃, hker⟩ := exists_fg_tr_eq_zero hE₂ (w - 1) (by rw [map_sub, hw1, map_one, sub_self])
   refine ⟨E₃, hE₃, hs.trans (h12.trans h23 : E₁ ≤ E₃), ?_⟩

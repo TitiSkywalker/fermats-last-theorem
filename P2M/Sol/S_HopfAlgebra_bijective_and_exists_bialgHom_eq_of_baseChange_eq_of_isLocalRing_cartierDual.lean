@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_Dieudonne_FontaineHodge
-import Definitions.Def_HopfAlgebra_CartierDual
-import Theorems.Thm_HopfAlgebra_algHom_eq_of_forall_sub_mem_span_of_isLocalRing_cartierDual
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_FontaineHodge
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Theorems.Thm_HopfAlgebra_algHom_eq_of_forall_sub_mem_span_of_isLocalRing_cartierDual
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_bijective_and_exists_bialgHom_eq_of_baseChange_eq_of_isLocalRing_cartierDual
 
 set_option autoImplicit false

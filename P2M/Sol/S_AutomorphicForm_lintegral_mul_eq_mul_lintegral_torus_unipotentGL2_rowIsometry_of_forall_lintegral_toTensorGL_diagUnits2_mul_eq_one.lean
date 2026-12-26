@@ -1,12 +1,11 @@
-import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_mem_borelSubgroup_mul_eq_and_isCompact_iInf_rowIsometrySubgroup
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_mem_borelSubgroup_mul_eq_and_isCompact_iInf_rowIsometrySubgroup
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_lintegral_mul_eq_mul_lintegral_torus_unipotentGL2_rowIsometry_of_forall_lintegral_toTensorGL_diagUnits2_mul_eq_one
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
 
@@ -35,44 +34,44 @@ theorem continuous_diagUnits2 : Continuous fun p : Aˣ × Aˣ => diagUnits2 p.1 
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
     · first
-        | simpa using Units.continuous_val.comp continuous_fst
-        | (simpa using (Units.continuous_val.comp continuous_fst :)) | (simpa [Function.comp_def] using Units.continuous_val.comp continuous_fst) | exact Units.continuous_val.comp continuous_fst | (have h__ := Units.continuous_val.comp continuous_fst; (try simp at h__); (try simp); exact h__)
-    · simpa using continuous_const
-    · simpa using continuous_const
+        | exact Units.continuous_val.comp continuous_fst
+        | (exact (Units.continuous_val.comp continuous_fst :)) | (simpa [Function.comp_def] using Units.continuous_val.comp continuous_fst) | exact Units.continuous_val.comp continuous_fst | (have h__ := Units.continuous_val.comp continuous_fst; (try simp at h__); (try simp); exact h__)
+    · exact continuous_const
+    · exact continuous_const
     · first
-        | simpa using Units.continuous_val.comp continuous_snd
-        | (simpa using (Units.continuous_val.comp continuous_snd :)) | (simpa [Function.comp_def] using Units.continuous_val.comp continuous_snd) | exact Units.continuous_val.comp continuous_snd | (have h__ := Units.continuous_val.comp continuous_snd; (try simp at h__); (try simp); exact h__)
+        | exact Units.continuous_val.comp continuous_snd
+        | (exact (Units.continuous_val.comp continuous_snd :)) | (simpa [Function.comp_def] using Units.continuous_val.comp continuous_snd) | exact Units.continuous_val.comp continuous_snd | (have h__ := Units.continuous_val.comp continuous_snd; (try simp at h__); (try simp); exact h__)
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
     · first
         | simpa [diagUnits2] using Units.continuous_coe_inv.comp continuous_fst
-        | (simpa [diagUnits2] using (Units.continuous_coe_inv.comp continuous_fst :)) | (simpa [Function.comp_def] using Units.continuous_coe_inv.comp continuous_fst) | exact Units.continuous_coe_inv.comp continuous_fst | (have h__ := Units.continuous_coe_inv.comp continuous_fst; (try simp [diagUnits2] at h__); (try simp [diagUnits2]); exact h__)
+        | (simpa using (Units.continuous_coe_inv.comp continuous_fst :)) | (simpa using Units.continuous_coe_inv.comp continuous_fst) | exact Units.continuous_coe_inv.comp continuous_fst | (have h__ := Units.continuous_coe_inv.comp continuous_fst; (try simp [diagUnits2] at h__); (try simp [diagUnits2]); exact h__)
     · simpa [diagUnits2] using continuous_const
     · simpa [diagUnits2] using continuous_const
     · first
         | simpa [diagUnits2] using Units.continuous_coe_inv.comp continuous_snd
-        | (simpa [diagUnits2] using (Units.continuous_coe_inv.comp continuous_snd :)) | (simpa [Function.comp_def] using Units.continuous_coe_inv.comp continuous_snd) | exact Units.continuous_coe_inv.comp continuous_snd | (have h__ := Units.continuous_coe_inv.comp continuous_snd; (try simp [diagUnits2] at h__); (try simp [diagUnits2]); exact h__)
+        | (simpa using (Units.continuous_coe_inv.comp continuous_snd :)) | (simpa using Units.continuous_coe_inv.comp continuous_snd) | exact Units.continuous_coe_inv.comp continuous_snd | (have h__ := Units.continuous_coe_inv.comp continuous_snd; (try simp [diagUnits2] at h__); (try simp [diagUnits2]); exact h__)
 
 theorem continuous_unipotentGL2 : Continuous (AutomorphicForm.unipotentGL2 : A → GL (Fin 2) A) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
-    · simpa using continuous_const
+    · exact continuous_const
     · first
-        | simpa using continuous_id
-        | (simpa using (continuous_id :)) | (simpa [Function.comp_def] using continuous_id) | exact continuous_id | (have h__ := continuous_id; (try simp at h__); (try simp); exact h__)
-    · simpa using continuous_const
-    · simpa using continuous_const
+        | exact continuous_id
+        | (exact (continuous_id :)) | (simpa using continuous_id) | exact continuous_id | (have h__ := continuous_id; (try simp at h__); (try simp); exact h__)
+    · exact continuous_const
+    · exact continuous_const
   · have h : (fun x : A => (((AutomorphicForm.unipotentGL2 x)⁻¹ : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A)) =
         fun x => !![(1 : A), -x; 0, 1] := by
       funext x; rfl
     rw [h]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
-    · simpa using continuous_const
-    · simpa using continuous_neg
-    · simpa using continuous_const
-    · simpa using continuous_const
+    · exact continuous_const
+    · exact continuous_neg
+    · exact continuous_const
+    · exact continuous_const
 
 end Cont
 
@@ -233,7 +232,7 @@ theorem solution
       Prod.snd_mul]
     ext i s
     fin_cases i <;> fin_cases s <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, hj]
+      simp [Matrix.mul_apply, Matrix.map_apply, hj]
 
   have hιc : Continuous ιA := by
     have hjc : Continuous j := by

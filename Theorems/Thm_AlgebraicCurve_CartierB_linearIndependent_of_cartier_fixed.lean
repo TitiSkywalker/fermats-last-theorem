@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Mathlib.FieldTheory.Perfect
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_CartierB_linearIndependent_of_cartier_fixed
+module
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_CartierB_linearIndependent_of_cartier_fixed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AlgebraicCurve.CartierB.linearIndependent_of_cartier_fixed {K F : Type*} [Field K]
     [Field F] [Algebra K F] [AlgebraicCurve.IsCurveOver K F] (p : ℕ) [Fact p.Prime]

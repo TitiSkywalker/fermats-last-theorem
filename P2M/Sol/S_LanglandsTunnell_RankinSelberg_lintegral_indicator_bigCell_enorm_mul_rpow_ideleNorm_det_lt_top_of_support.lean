@@ -1,22 +1,20 @@
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_ConstantTerm
+module
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_isCompact_bigCell_inter_support_subset_finUnipotent_mul
-import Theorems.Thm_HaarQuotient_withDensity_density_coe_mul_lt_top_of_isCompact
-import Theorems.Thm_AutomorphicForm_isOpen_principalLevel
-import Theorems.Thm_AutomorphicForm_isCompact_principalLevel_inf_finiteAdelicGL2Subgroup
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
-import Mathlib
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_isCompact_bigCell_inter_support_subset_finUnipotent_mul
+public import Theorems.Thm_HaarQuotient_withDensity_density_coe_mul_lt_top_of_isCompact
+public import Theorems.Thm_AutomorphicForm_isOpen_principalLevel
+public import Theorems.Thm_AutomorphicForm_isCompact_principalLevel_inf_finiteAdelicGL2Subgroup
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_lintegral_indicator_bigCell_enorm_mul_rpow_ideleNorm_det_lt_top_of_support
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -68,7 +66,7 @@ theorem subgroupOf_mul_comm {G : Type*} [Group G] (H K : Subgroup G) (hcomm : �
   have ha : ((a : K) : G) ∈ H := Subgroup.mem_subgroupOf.mp a.2
   have hb : ((b : K) : G) ∈ H := Subgroup.mem_subgroupOf.mp b.2
   have := congrArg Subtype.val (hcomm ⟨_, ha⟩ ⟨_, hb⟩)
-  simpa using this
+  exact this
 
 theorem isClosed_subgroupOf {A : Type*} [Group A] [TopologicalSpace A] (H K : Subgroup A)
     (hH : IsClosed (H : Set A)) : IsClosed ((H.subgroupOf K : Subgroup K) : Set K) := by
@@ -86,7 +84,7 @@ theorem coe_range_unipotentGL2Hom :
   · rintro ⟨y, rfl⟩
     change Units.val (unipotentGL2 y.toAdd) 0 0 = 1 ∧ Units.val (unipotentGL2 y.toAdd) 1 0 = 0 ∧
       Units.val (unipotentGL2 y.toAdd) 1 1 = 1
-    simp [unipotentGL2]
+    simp
   · rintro ⟨h00, h10, h11⟩
     refine ⟨Multiplicative.ofAdd (Units.val g 0 1), ?_⟩
     change unipotentGL2 (Units.val g 0 1) = g
@@ -160,7 +158,7 @@ theorem solution
     have hpre1 : (K₀ : Set (finiteAdelicGL2Subgroup ℚ)) = ((↑) : finiteAdelicGL2Subgroup ℚ → AdelicGL2 (𝓞 ℚ) ℚ) ⁻¹'
         ((NumberField.AdelicLevel.principalLevel (𝓞 ℚ) ℚ ⊤ : Subgroup (AdelicGL2 (𝓞 ℚ) ℚ)) : Set (AdelicGL2 (𝓞 ℚ) ℚ)) := by
       ext x
-      simp only [hK₀d, SetLike.mem_coe, Subgroup.mem_subgroupOf, Subgroup.mem_inf, Set.mem_preimage]
+      simp only [hK₀d, Subgroup.mem_subgroupOf, Subgroup.mem_inf, Set.mem_preimage]
       exact ⟨fun h => h.1, fun h => ⟨h, x.2⟩⟩
     have hpre2 : (K₀ : Set (finiteAdelicGL2Subgroup ℚ)) = ((↑) : finiteAdelicGL2Subgroup ℚ → AdelicGL2 (𝓞 ℚ) ℚ) ⁻¹'
         ((NumberField.AdelicLevel.principalLevel (𝓞 ℚ) ℚ ⊤ ⊓ finiteAdelicGL2Subgroup ℚ : Subgroup (AdelicGL2 (𝓞 ℚ) ℚ)) :

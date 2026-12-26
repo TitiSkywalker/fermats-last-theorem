@@ -1,49 +1,50 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JOnePGeom
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_ModulesRigidify
-import Definitions.Def_AlgebraicGeometry_ModulesNormModule
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_ModularCurve_JOnePOpsV2
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicGeometry_RigidifiedLineBundleOfInvertible
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_exists_hom_classifies_norm_pullback_poincare_of_twoGluedCurves_of_mem_of_ringKrullDim_le_one
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_norm_isInvertible_tensor_pullback_normModule_of_isFinite_of_isIntegrallyClosed
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_locallyOfFiniteType_toBase
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_stalk
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_sections_of_isAffineOpen
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_geometricallyIntegral_baseChange_toBase_of_intermediateField_laurentSeries
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
-import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
-import Theorems.Thm_AlgebraicGeometry_isIntegral_pullback_and_isIntegral_pullback_fst_comp_of_smooth_of_geometricallyConnected_pullback_snd_specMap
-import Theorems.Thm_AlgebraicGeometry_isIntegrallyClosed_sections_of_smooth_of_forall_isIntegrallyClosed_sections
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JOnePGeom
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_ModulesRigidify
+public import Definitions.Def_AlgebraicGeometry_ModulesNormModule
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_ModularCurve_JOnePOpsV2
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_AlgebraicGeometry_RigidifiedLineBundleOfInvertible
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_exists_hom_classifies_norm_pullback_poincare_of_twoGluedCurves_of_mem_of_ringKrullDim_le_one
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_norm_isInvertible_tensor_pullback_normModule_of_isFinite_of_isIntegrallyClosed
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_locallyOfFiniteType_toBase
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_stalk
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_sections_of_isAffineOpen
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_geometricallyIntegral_baseChange_toBase_of_intermediateField_laurentSeries
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
+public import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
+public import Theorems.Thm_AlgebraicGeometry_isIntegral_pullback_and_isIntegral_pullback_fst_comp_of_smooth_of_geometricallyConnected_pullback_snd_specMap
+public import Theorems.Thm_AlgebraicGeometry_isIntegrallyClosed_sections_of_smooth_of_forall_isIntegrallyClosed_sections
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_exists_hom_classifies_norm_pullback_poincare_heckeDegeneracyPair_twoChartModel_x1_mul
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup
 attribute [-instance] ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.acg ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulNat AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instZero AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion
@@ -80,7 +81,7 @@ theorem isOpenImmersion_specMap_fractionRing (A : Type) [CommRing A] [IsDomain A
       refine ⟨(a * ↑u⁻¹, ⟨ϖ ^ n, n, rfl⟩), ?_⟩
       have hu : algebraMap A L (u : A) ≠ 0 := (map_ne_zero_iff _ hinj).mpr u.ne_zero
       have hϖn : algebraMap A L (ϖ ^ n) ≠ 0 := (map_ne_zero_iff _ hinj).mpr (pow_ne_zero n hϖ.ne_zero)
-      simp only [map_mul, map_pow, map_units_inv] at hu hϖn ⊢
+      simp only [map_mul, map_units_inv] at hu hϖn ⊢
       field_simp
     · intro x y hxy
       exact ⟨1, by rw [hinj hxy]⟩
@@ -162,9 +163,9 @@ theorem finiteType_charts (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex] (hT : Modu
     refine ⟨fun m n hmn => ?_⟩
     have h1 : (((m : ↥(IntermediateField.adjoin L ({j} : Set ↥K))) : ↥K) : LaurentSeries L) =
         (((n : ↥(IntermediateField.adjoin L ({j} : Set ↥K))) : ↥K) : LaurentSeries L) := by rw [hmn]
-    have h2 : ((m : LaurentSeries L)) = (n : LaurentSeries L) := by simpa using h1
+    have h2 : ((m : LaurentSeries L)) = (n : LaurentSeries L) := h1
     have h3 : (HahnSeries.C (m : L) : LaurentSeries L) = HahnSeries.C (n : L) := by
-      simpa [map_natCast] using h2
+      simpa using h2
     exact_mod_cast HahnSeries.C_injective h3
   haveI : Algebra.IsAlgebraic ↥(IntermediateField.adjoin L ({j} : Set ↥K)) ↥K := Algebra.IsAlgebraic.of_finite _ _
   have hsep : Algebra.IsSeparable ↥(IntermediateField.adjoin L ({j} : Set ↥K)) ↥K := inferInstance

@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Theorems.Thm_AlgebraicGeometry_isOpenImmersion_specMap_subtype_of_liesOverPrime
-import Theorems.Thm_AlgebraicGeometry_stalkMap_surjective_and_ker_stalkMap_eq_map_ker_of_isPullback_of_surjective
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_of_forall_algebraMap_mem_of_isSeparable
-import Theorems.Thm_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Theorems.Thm_AlgebraicGeometry_isOpenImmersion_specMap_subtype_of_liesOverPrime
+public import Theorems.Thm_AlgebraicGeometry_stalkMap_surjective_and_ker_stalkMap_eq_map_ker_of_isPullback_of_surjective
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_of_forall_algebraMap_mem_of_isSeparable
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_valuationSubring_residue_of_smoothOfRelativeDimension_one_liesOverPrime
 
 set_option autoImplicit false
@@ -196,7 +200,7 @@ theorem specChart_adjoin {R : Type u} [CommRing R] (A S : Type u) [CommRing A] [
     have nat := Scheme.ΓSpecIso_inv_naturality
       (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := A) (B := S)))
     have := congrArg (fun φ => CommRingCat.Hom.hom φ a) nat
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at this
+    simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at this
     first | exact this | exact this.symm
   have hgen₂ : ∀ s : S, e ((1 : A) ⊗ₜ[R] s) = G.appTop ((Scheme.ΓSpecIso (CommRingCat.of S)).inv s) := by
     intro s
@@ -205,7 +209,7 @@ theorem specChart_adjoin {R : Type u} [CommRing R] (A S : Type u) [CommRing A] [
     have nat := Scheme.ΓSpecIso_inv_naturality
       (CommRingCat.ofHom (↑(Algebra.TensorProduct.includeRight (R := R) (A := A) (B := S)) : S →+* A ⊗[R] S))
     have := congrArg (fun φ => CommRingCat.Hom.hom φ s) nat
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at this
+    simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at this
     first | exact this | exact this.symm
   have h := forall_mem_adjoin_of_ringEquiv e (fun a : A => a ⊗ₜ[R] (1 : S)) (fun s : S => (1 : A) ⊗ₜ[R] s)
     (mem_adjoin_int_tmul A S) t
@@ -492,7 +496,7 @@ theorem pull_baseToFunctionField {K : Type u} [Field K] (f : X ⟶ Y)
     (a : K) :
     pull f h (baseToFunctionField cY a) = baseToFunctionField cX a := by
   subst hf
-  simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply]
+  simp only [RingHom.coe_comp, Function.comp_apply]
   change pull f h (Y.presheaf.germ ⊤ (genericPoint Y) trivial _) =
     X.presheaf.germ ⊤ (genericPoint X) trivial _
   rw [pull_germ]
@@ -666,7 +670,7 @@ theorem level_factor
       rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
       congr 1
       have h := congrArg (fun φ => φ.hom d) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom jD))
-      simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h
+      simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h
       exact h.symm
     rw [e3]
     rfl
@@ -763,7 +767,7 @@ theorem exists_dvr_level (p : ℕ) (hp : p.Prime) (hO : O.LiesOverPrime p)
   refine ⟨↥D, inferInstance, inferInstance, hDVR, jD, hjDinj, hjDloc, ϖ, hϖ, j₀, hfac, ?_⟩
   intro c hc
   have hcS : (c : AlgebraicClosure ℚ) ∈ (K₁ : Set (AlgebraicClosure ℚ)) :=
-    IntermediateField.subset_adjoin K S ⟨c, by simpa using hc, rfl⟩
+    IntermediateField.subset_adjoin K S ⟨c, hc, rfl⟩
   refine ⟨⟨⟨(c : AlgebraicClosure ℚ), hcS⟩, (hmemD _).mpr c.2⟩, Subtype.ext rfl⟩
 
 theorem exists_coeffs_stalk_mem_range
@@ -993,7 +997,7 @@ theorem stalk_covering_by_dvr_levels
         (Scheme.ΓSpecIso (CommRingCat.of ↥O)).inv (jD d) := by
       have h := congrArg (fun φ : CommRingCat.of D ⟶ _ => φ.hom d)
         (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom jD))
-      simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h
+      simp only [RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h
       exact h.symm
     have h2 : g.app ⊤ (πD.appTop ((Scheme.ΓSpecIso (CommRingCat.of D)).inv d)) =
         π.appTop ((Scheme.ΓSpecIso (CommRingCat.of ↥O)).inv (jD d)) := by
@@ -1314,7 +1318,7 @@ theorem toF_constO [IsOpenImmersion (ιL O X π)]
       (Scheme.ΓSpecIso (CommRingCat.of (AlgebraicClosure ℚ))).inv (a : AlgebraicClosure ℚ) := by
     have h := congrArg (fun φ : CommRingCat.of ↥O ⟶ _ => φ.hom a)
       (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom O.subtype))
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h
+    simp only [RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h
     exact h.symm
   have h1 : pull (ιL O X π) (specializes_of_isOpenImmersion (ιL O X π)) (constO O X π a) =
       baseToFunctionField (pullback.snd π (Spec.map (CommRingCat.ofHom O.subtype))) (a : AlgebraicClosure ℚ) := by
@@ -1344,7 +1348,7 @@ theorem toK_resXi_constO
       (Scheme.ΓSpecIso (CommRingCat.of (IsLocalRing.ResidueField ↥O))).inv (IsLocalRing.residue ↥O a) := by
     have h := congrArg (fun φ : CommRingCat.of ↥O ⟶ _ => φ.hom a)
       (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (IsLocalRing.residue ↥O)))
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h
+    simp only [RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h
     exact h.symm
   rw [resXi_germ]
   have h2 : (ιk O X π).app ⊤ (π.appTop ((Scheme.ΓSpecIso (CommRingCat.of ↥O)).inv a)) =

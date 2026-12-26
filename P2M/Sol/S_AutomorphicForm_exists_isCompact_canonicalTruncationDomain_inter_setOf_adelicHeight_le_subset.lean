@@ -1,12 +1,13 @@
-import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
-import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_mem_centreCutSiegelSet_archHeight_le_mem
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_NumberField_AdelicHeight
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
+public import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_mem_centreCutSiegelSet_archHeight_le_mem
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isCompact_canonicalTruncationDomain_inter_setOf_adelicHeight_le_subset
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.mem_inducedSectionSubmodule_iff AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq
@@ -60,7 +61,7 @@ theorem solution
     obtain ⟨hint, -, -, hdet⟩ := mem_centreCutSiegelSet_iff.mp hs
 
     have hslab' := hslab hsy
-    simp only [Set.mem_setOf_eq, Set.mem_Icc, map_mul, ideleNorm_mul] at hslab'
+    simp only [Set.mem_setOf_eq, map_mul, ideleNorm_mul] at hslab'
     have hy' : ideleNorm F (Matrix.GeneralLinearGroup.det y) ≤ My :=
       ((le_abs_self _).trans ((Real.norm_eq_abs _).symm.le.trans (hMy0 y hy))).trans (le_max_left _ _)
     have hypos : 0 < ideleNorm F (Matrix.GeneralLinearGroup.det y) := ideleNorm_pos _
@@ -89,7 +90,7 @@ theorem solution
         hNs.trans (mul_le_mul le_rfl hQP hQpos.le (pow_pos (hapos w₀) _).le)
       rw [he, div_le_iff₀ (mul_pos hMypos hPpos)]
       rw [div_le_iff₀ hMypos] at h1
-      nlinarith [h1, hPpos, hMypos]
+      linarith [h1, hPpos, hMypos]
 
     by_cases ha1 : 1 ≤ archDetNorm w₀ s
     · exact (min_le_right _ _).trans ha1
@@ -107,7 +108,7 @@ theorem solution
   rintro g ⟨hg, hgT⟩
   obtain ⟨y, hy, s, hs, rfl⟩ : ∃ y ∈ Tc, ∃ s ∈ centreCutSiegelSet F c₀ u₀ D₁ D₂, s * y = g := by
     have := hΦS hg
-    simp only [Set.mem_iUnion, Set.mem_image, exists_prop] at this
+    simp only [Set.mem_iUnion, exists_prop] at this
     obtain ⟨y, hy, s, hs, hsg⟩ := this
     exact ⟨y, hy, s, hs, hsg⟩
   refine Set.mul_mem_mul (hK₀mem s ?_ ?_) hy

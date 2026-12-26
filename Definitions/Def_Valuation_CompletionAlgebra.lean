@@ -1,6 +1,10 @@
-import Mathlib.Topology.Algebra.Valued.WithVal
-import Mathlib.Topology.Algebra.UniformRing
-import Mathlib.Topology.Algebra.UniformMulAction
+module
+public import Mathlib.Topology.Algebra.Valued.WithVal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

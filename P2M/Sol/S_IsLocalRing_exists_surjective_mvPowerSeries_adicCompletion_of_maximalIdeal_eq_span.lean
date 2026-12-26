@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_surjective_mvPowerSeries_adicCompletion_of_maximalIdeal_eq_span
 
 set_option autoImplicit false
@@ -22,9 +27,9 @@ private theorem _root_.Finsupp.sumElim_injective2 :
     Function.Injective2 (Finsupp.sumElim : (α →₀ ℕ) → (β →₀ ℕ) → (α ⊕ β →₀ ℕ)) := by
   intro a a' b b' h
   constructor
-  · simpa [Finsupp.comapDomain_inl_sumElim] using
+  · simpa using
       congrArg (fun d => Finsupp.comapDomain Sum.inl d Sum.inl_injective.injOn) h
-  · simpa [Finsupp.comapDomain_inr_sumElim] using
+  · simpa using
       congrArg (fun d => Finsupp.comapDomain Sum.inr d Sum.inr_injective.injOn) h
 
 p2m_alias "P2MW.S_IsLocalRing_exists_surjective_mvPowerSeries_adicCompletion_of_maximalIdeal_eq_span.Finsupp.sumElim_injective2" "Finsupp.sumElim_injective2"
@@ -327,7 +332,7 @@ theorem PowerSeries.isAdicComplete_map_C_sup_span_X {A : Type*} [CommRing A] (I 
           (f := fun m => PowerSeries.coeff k (f (m + k))) (fun {m n} hmn => by
             rw [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top]
             exact hf' k m n hmn)
-        exact ⟨L, fun m => by simpa [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top] using hL m⟩
+        exact ⟨L, fun m => by simpa [SModEq.sub_mem, smul_eq_mul] using hL m⟩
       choose L hL using hL
       refine ⟨PowerSeries.mk L, fun n => ?_⟩
       rw [SModEq.sub_mem, htop, PowerSeries.mem_coeffwiseIdeal]
@@ -414,7 +419,7 @@ theorem Submodule.eq_top_of_isAdicComplete_of_fg_of_sup_smul_eq_top
       (fun {m n} hmn => by
         rw [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top, ← neg_sub, Ideal.neg_mem_iff]
         exact hS i m n hmn)
-    exact ⟨L, fun n => by simpa [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top] using hL n⟩
+    exact ⟨L, fun n => by simpa [SModEq.sub_mem, Ideal.mul_top] using hL n⟩
   choose L hL using hL
 
   suffices hx : x - φ L = 0 by rw [sub_eq_zero.mp hx]; exact hφN L
@@ -476,8 +481,7 @@ theorem liftOfIsAdicCompleteAux_compat (J : Ideal S) (θ : A →+* S) (x : S) (h
     (Ideal.Quotient.factorPow J hle).comp (liftOfIsAdicCompleteAux J θ x hx n) =
       liftOfIsAdicCompleteAux J θ x hx m := by
   ext F
-  simp only [RingHom.comp_apply, liftOfIsAdicCompleteAux_apply, Ideal.Quotient.factorPow,
-    Ideal.Quotient.factor_mk, Ideal.Quotient.eq]
+  simp only [RingHom.comp_apply, liftOfIsAdicCompleteAux_apply, Ideal.Quotient.factor_mk, Ideal.Quotient.eq]
   exact liftOfIsAdicComplete_sum_range_sub_sum_range_mem J θ x hx F hle
 
 end PowerSeries
@@ -508,7 +512,7 @@ theorem liftOfIsAdicComplete_eq_of_forall_sub_mem (J : Ideal S) [IsHausdorff J S
     (h : ∀ n, a - b ∈ J ^ n) : a = b := by
   refine sub_eq_zero.mp (IsHausdorff.haus ‹_› _ fun n => ?_)
   rw [SModEq.zero]
-  simpa [smul_eq_mul, Ideal.mul_top] using h n
+  simpa [Ideal.mul_top] using h n
 
 theorem liftOfIsAdicComplete_coe (J : Ideal S) [IsAdicComplete J S] (θ : A →+* S) (x : S) (hx : x ∈ J)
     (P : Polynomial A) :
@@ -797,7 +801,7 @@ theorem θ₂_surjective : Function.Surjective (θ₂ ϖ hϖm g h hgm hhm) := by
     rw [hm] at hx
     refine Ideal.span_le.mpr ?_ hx
     rintro y hy
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hy
+    simp only [Set.mem_insert_iff] at hy
     rw [SetLike.mem_coe, Ideal.mem_comap]
     rcases hy with rfl | rfl | rfl
     · have : algebraMap R (Rh R) (algebraMap O R ϖ) = ρ' (PowerSeries.C (PowerSeries.C (ϖW ϖ))) := by

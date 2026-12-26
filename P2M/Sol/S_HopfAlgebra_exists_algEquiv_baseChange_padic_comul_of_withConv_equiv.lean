@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_AlgHom_liftEquiv_symm_withConv_mul
-import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
-import Theorems.Thm_HopfAlgebra_exists_algEquiv_comul_of_etale_of_withConv_equiv_algClosure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_AlgHom_liftEquiv_symm_withConv_mul
+public import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
+public import Theorems.Thm_HopfAlgebra_exists_algEquiv_comul_of_etale_of_withConv_equiv_algClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_algEquiv_baseChange_padic_comul_of_withConv_equiv
 
 set_option maxHeartbeats 8000000
@@ -61,7 +66,7 @@ theorem solution
             WithConv (A →ₐ[ℚ] AlgebraicClosure ℚ_[p]) :=
     ⟨fun g => WithConv.toConv (ιA.symm g.ofConv), fun f => WithConv.toConv (ιA f.ofConv),
      fun g => by simp only [WithConv.ofConv_toConv, Equiv.apply_symm_apply, WithConv.toConv_ofConv],
-     fun f => by simp only [WithConv.ofConv_toConv, Equiv.symm_apply_apply, WithConv.toConv_ofConv]⟩
+     fun f => by simp only [WithConv.ofConv_toConv, Equiv.symm_apply_apply]⟩
   have hιAW_mul : ∀ F G, ιAW (F * G) = ιAW F * ιAW G :=
     fun F G => AlgHom.liftEquiv_symm_withConv_mul ℚ ℚ_[p] A (AlgebraicClosure ℚ_[p]) F G
   let eA' := ιAW.trans eAp

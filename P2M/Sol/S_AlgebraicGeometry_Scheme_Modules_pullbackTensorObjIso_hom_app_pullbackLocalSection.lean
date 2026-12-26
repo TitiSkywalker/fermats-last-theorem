@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_PresheafOfModules_InternalHom
-import Theorems.Thm_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_PresheafOfModules_PullbackMonoidal
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_sheafify_mu_app_tensorSections
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_tensorHom_app_tensorSections
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PresheafOfModules_InternalHom
+public import Theorems.Thm_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_PresheafOfModules_PullbackMonoidal
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
+public import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_sheafify_mu_app_tensorSections
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_tensorHom_app_tensorSections
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection
 
 set_option autoImplicit false
@@ -99,8 +104,7 @@ lemma e_inv_app_shUnit (P : Y.PresheafOfModules) (V : Y.Opens) (s : P.obj (op V)
 
 lemma pb₀_δ_eq (P Q : Y.PresheafOfModules) :
     δ (pullback₀ f) P Q = ((adj₀ f).homEquiv _ _).symm
-      (((adj₀ f).unit.app P ⊗ₘ (adj₀ f).unit.app Q) ≫ μ (pf f) _ _) := by
-  exact Adjunction.leftAdjointOplaxMonoidal_δ (adj₀ f) P Q
+      (((adj₀ f).unit.app P ⊗ₘ (adj₀ f).unit.app Q) ≫ μ (pf f) _ _) := Adjunction.leftAdjointOplaxMonoidal_δ (adj₀ f) P Q
 
 lemma pb₀_δ_app_pb₀Section_tmul (P Q : Y.PresheafOfModules) (V : Y.Opens) (x : P.obj (op V)) (y : Q.obj (op V)) :
     (δ (pullback₀ f) P Q).app (op (f ⁻¹ᵁ V)) (pb₀Section f (P ⊗ Q) V (x ⊗ₜ[Γ(Y, V)] y)) =

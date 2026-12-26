@@ -1,11 +1,12 @@
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
-import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.RingTheory.Polynomial.Tower
-import P2M.Util
+module
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.RingTheory.Polynomial.RationalRoot
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsAlgClosed_exists_algEquiv_apply_ne_of_notMem_range
 
 namespace WLightR11g

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_Place_hasValue_smul_iff
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_Place_hasValue_smul_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

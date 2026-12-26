@@ -1,8 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_IsFormalCoordinates_funext_of_forall_apply_nilEval_eq_of_constantCoeff_eq_zero
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_apply_nilEval_natCast_eq_mapPt_act_of_isFormalModuleVia
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_IsFormalCoordinates_funext_of_forall_apply_nilEval_eq_of_constantCoeff_eq_zero
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_apply_nilEval_natCast_eq_mapPt_act_of_isFormalModuleVia
+public import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_nthSeries_comp_eq_comp_nthSeries_of_forall_nilEval
 
 set_option autoImplicit false
@@ -86,8 +91,8 @@ theorem solution
     (Series.map (Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 B π})) (X.F.nthSeries n)).comp σ =
       σ.comp (Series.map (FakeEllipticCurve.Rigidification.residueLeg π ψ) (X₀.F.nthSeries n)) := by
   classical
-  have h1Λ : (1 : ℍ[ℚ, a, b]) ∈ Λ := by simpa using hΛℤ 1
-  have hnΛ : ∀ n : ℕ, ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := fun n => by simpa using hΛℤ n
+  have h1Λ : (1 : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ 1
+  have hnΛ : ∀ n : ℕ, ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := fun n => hΛℤ n
 
   have hN0 : ∀ i : Fin 2, MvPowerSeries.constantCoeff (Series.map (Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 B π})) (X.F.nthSeries n) i) = 0 := by
     intro i

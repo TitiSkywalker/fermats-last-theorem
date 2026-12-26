@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_isCompl_range_mulVecLin_and_invertible_of_trace_eq_one_of_det_eq_zero
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem det_eq (hdet : e.det = 0) : e 0 0 * e 1 1 = e 0 1 * e 1 0 := by
 
 theorem mulVec_apply (M : Matrix (Fin 2) (Fin 2) R) (v : Fin 2 → R) (i : Fin 2) :
     M.mulVec v i = M i 0 * v 0 + M i 1 * v 1 := by
-  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simp [Matrix.mulVec, Fin.sum_univ_two]
 
 theorem one_sub_apply_00 : (1 - e) 0 0 = 1 - e 0 0 := by simp
 theorem one_sub_apply_11 : (1 - e) 1 1 = 1 - e 1 1 := by simp
@@ -36,10 +42,10 @@ theorem mul_self_eq (htr : e.trace = 1) (hdet : e.det = 0) : e * e = e := by
   ext i j
   rw [Matrix.mul_apply, Fin.sum_univ_two]
   fin_cases i <;> fin_cases j
-  · simp only [Fin.zero_eta, Fin.isValue]; linear_combination e 0 0 * ht - hd
-  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one]; linear_combination e 0 1 * ht
-  · simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta]; linear_combination e 1 0 * ht
-  · simp only [Fin.mk_one, Fin.isValue]; linear_combination e 1 1 * ht - hd
+  · simp only [Fin.zero_eta]; linear_combination e 0 0 * ht - hd
+  · simp only [Fin.zero_eta, Fin.mk_one]; linear_combination e 0 1 * ht
+  · simp only [Fin.mk_one, Fin.zero_eta]; linear_combination e 1 0 * ht
+  · simp only [Fin.mk_one]; linear_combination e 1 1 * ht - hd
 
 abbrev P : Submodule R (Fin 2 → R) := LinearMap.range (Matrix.mulVecLin e)
 
@@ -165,7 +171,7 @@ theorem eq_smul_g_add (p : ↥(P e)) :
   funext i
   have := congrFun hp i
   rw [mulVec_apply] at this
-  simp only [Submodule.coe_add, Submodule.coe_smul, Pi.add_apply, Pi.smul_apply, g_val, smul_eq_mul]
+  simp only [Submodule.coe_add, Submodule.coe_smul, Pi.add_apply, Pi.smul_apply, g_val]
   rw [← this]; ring
 
 theorem eq_smul_h_add (q : ↥(Q e)) :
@@ -178,10 +184,10 @@ theorem eq_smul_h_add (q : ↥(Q e)) :
   simp only [Pi.zero_apply] at h0
   simp only [Submodule.coe_add, Submodule.coe_smul, Pi.add_apply, Pi.smul_apply, h_val, smul_eq_mul]
   fin_cases i
-  · simp only [Fin.zero_eta, Fin.isValue] at h0 ⊢
+  · simp only [Fin.zero_eta] at h0 ⊢
     rw [one_sub_apply_00, one_sub_apply_01]
     linear_combination h0
-  · simp only [Fin.mk_one, Fin.isValue] at h0 ⊢
+  · simp only [Fin.mk_one] at h0 ⊢
     rw [one_sub_apply_10, one_sub_apply_11]
     linear_combination h0
 
@@ -190,16 +196,16 @@ theorem rel_g₁ : e 1 1 • g e 0 = e 1 0 • g e 1 := by
   apply Subtype.ext; funext i
   simp only [Submodule.coe_smul, Pi.smul_apply, g_val, smul_eq_mul]
   fin_cases i
-  · simp only [Fin.zero_eta, Fin.isValue]; linear_combination hd
-  · simp only [Fin.mk_one, Fin.isValue]; ring
+  · simp only [Fin.zero_eta]; linear_combination hd
+  · simp only [Fin.mk_one]; ring
 
 theorem rel_g₂ : e 0 1 • g e 0 = e 0 0 • g e 1 := by
   have hd := det_eq e hdet
   apply Subtype.ext; funext i
   simp only [Submodule.coe_smul, Pi.smul_apply, g_val, smul_eq_mul]
   fin_cases i
-  · simp only [Fin.zero_eta, Fin.isValue]; ring
-  · simp only [Fin.mk_one, Fin.isValue]; linear_combination -hd
+  · simp only [Fin.zero_eta]; ring
+  · simp only [Fin.mk_one]; linear_combination -hd
 
 theorem rel_h₁ : e 0 0 • h e 0 = -(e 1 0 • h e 1) := by
   have hd := det_eq e hdet
@@ -207,9 +213,9 @@ theorem rel_h₁ : e 0 0 • h e 0 = -(e 1 0 • h e 1) := by
   apply Subtype.ext; funext i
   simp only [Submodule.coe_smul, Submodule.coe_neg, Pi.smul_apply, Pi.neg_apply, h_val, smul_eq_mul]
   fin_cases i
-  · simp only [Fin.zero_eta, Fin.isValue]; rw [one_sub_apply_00, one_sub_apply_01]
+  · simp only [Fin.zero_eta]; rw [one_sub_apply_00, one_sub_apply_01]
     linear_combination hd - e 0 0 * ht
-  · simp only [Fin.mk_one, Fin.isValue]; rw [one_sub_apply_10, one_sub_apply_11]
+  · simp only [Fin.mk_one]; rw [one_sub_apply_10, one_sub_apply_11]
     linear_combination (-e 1 0) * ht
 
 theorem rel_h₂ : e 0 1 • h e 0 = -(e 1 1 • h e 1) := by
@@ -218,9 +224,9 @@ theorem rel_h₂ : e 0 1 • h e 0 = -(e 1 1 • h e 1) := by
   apply Subtype.ext; funext i
   simp only [Submodule.coe_smul, Submodule.coe_neg, Pi.smul_apply, Pi.neg_apply, h_val, smul_eq_mul]
   fin_cases i
-  · simp only [Fin.zero_eta, Fin.isValue]; rw [one_sub_apply_00, one_sub_apply_01]
+  · simp only [Fin.zero_eta]; rw [one_sub_apply_00, one_sub_apply_01]
     linear_combination (-e 0 1) * ht
-  · simp only [Fin.mk_one, Fin.isValue]; rw [one_sub_apply_10, one_sub_apply_11]
+  · simp only [Fin.mk_one]; rw [one_sub_apply_10, one_sub_apply_11]
     linear_combination hd - e 1 1 * ht
 
 theorem δ_g_h_00 : δ e (g e 0 ⊗ₜ h e 0) = -e 1 0 := by
@@ -247,10 +253,10 @@ theorem smul_w₀_eq_tmul (i j : Fin 2) :
     (g e 0) (g e 1) (h e 0) (h e 1)
     (rel_g₁ e htr hdet) (rel_g₂ e htr hdet) (rel_h₁ e htr hdet) (rel_h₂ e htr hdet)
   fin_cases i <;> fin_cases j
-  · simp only [Fin.zero_eta, Fin.isValue]; rw [δ_g_h_00 e htr hdet]; exact k00
-  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one]; rw [δ_g_h_01 e htr hdet]; exact k01
-  · simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta]; rw [δ_g_h_10 e htr hdet]; exact k10
-  · simp only [Fin.mk_one, Fin.isValue]; rw [δ_g_h_11 e htr hdet]; exact k11
+  · simp only [Fin.zero_eta]; rw [δ_g_h_00 e htr hdet]; exact k00
+  · simp only [Fin.zero_eta, Fin.mk_one]; rw [δ_g_h_01 e htr hdet]; exact k01
+  · simp only [Fin.mk_one, Fin.zero_eta]; rw [δ_g_h_10 e htr hdet]; exact k10
+  · simp only [Fin.mk_one]; rw [δ_g_h_11 e htr hdet]; exact k11
 
 theorem smul_w₀_eq_tmul' (p : ↥(P e)) (q : ↥(Q e)) :
     δ e (p ⊗ₜ q) • w₀ e = p ⊗ₜ q := by
@@ -262,7 +268,7 @@ theorem smul_w₀_eq_tmul' (p : ↥(P e)) (q : ↥(Q e)) :
   set q1 := (q : Fin 2 → R) 1
   rw [hp, hq]
   simp only [TensorProduct.add_tmul, TensorProduct.tmul_add, ← TensorProduct.smul_tmul', TensorProduct.tmul_smul,
-    map_add, map_smul, add_smul, smul_add, smul_assoc, smul_w₀_eq_tmul e htr hdet]
+    map_add, map_smul, add_smul, smul_assoc, smul_w₀_eq_tmul e htr hdet]
 
 def pairing : ↥(P e) ⊗[R] ↥(Q e) ≃ₗ[R] R :=
   LinearEquiv.ofLinear (δ e) (LinearMap.toSpanSingleton R _ (w₀ e))

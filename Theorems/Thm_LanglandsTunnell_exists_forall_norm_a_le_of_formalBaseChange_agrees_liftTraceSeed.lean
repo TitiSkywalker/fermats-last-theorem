@@ -1,9 +1,15 @@
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_LanglandsTunnell_QuatH
-import Definitions.Def_LanglandsTunnell_LiftTraceSeed
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_exists_forall_norm_a_le_of_formalBaseChange_agrees_liftTraceSeed
+module
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_LanglandsTunnell_QuatH
+public import Definitions.Def_LanglandsTunnell_LiftTraceSeed
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_exists_forall_norm_a_le_of_formalBaseChange_agrees_liftTraceSeed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

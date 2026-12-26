@@ -1,31 +1,25 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
 
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_pos_forall_godementZeta2_eq_mul_rsLocalIntegral_rowSlice
 
 set_option autoImplicit false
@@ -72,8 +66,7 @@ theorem orb_mul_left [μH.IsMulRightInvariant] (φ : G → ℝ≥0∞) (x₀ : H
 theorem measurable_comp_mul {φ : G → ℝ≥0∞} (hφ : Measurable φ) :
     Measurable fun p : G × H => φ ((p.2 : G) * p.1) := by
   apply hφ.comp
-  have : Continuous fun p : G × H => (p.2 : G) * p.1 := by
-    exact (continuous_subtype_val.comp continuous_snd).mul continuous_fst
+  have : Continuous fun p : G × H => (p.2 : G) * p.1 := (continuous_subtype_val.comp continuous_snd).mul continuous_fst
   exact this.measurable
 
 theorem measurable_subtype_mul (g : G) : Measurable fun x : H => (x : G) * g :=
@@ -335,11 +328,11 @@ theorem lintegral_mul_orb {φ β : G → ℝ≥0∞} (hφ : Measurable φ) (hβ 
     have := lintegral_mul_left_eq_self (μ := μ) (fun g => φ g * β ((x : G) * g)) ((x⁻¹ : H) : G)
     rw [← this]
     refine lintegral_congr fun g => ?_
-    simp [← mul_assoc]
+    simp
   simp_rw [hsub]
 
   have := lintegral_inv_eq_self (μ := μH) (fun x : H => ∫⁻ g, φ ((x : G) * g) * β g ∂μ)
-  simpa using this
+  exact this
 
 end Symmetry
 
@@ -390,7 +383,7 @@ theorem ae_measure_slice_eq_zero {S : Set G} (hS : MeasurableSet S) (hS0 : μ S 
     change μH ((fun x : H => (x : G) * g) ⁻¹' S) = _
     rw [← h]
     refine lintegral_congr fun x => ?_
-    simp only [Set.indicator, Set.mem_preimage, Pi.one_apply]
+    simp only [Set.indicator, Pi.one_apply]
     try rfl
   have htot : ∫⁻ g, μH {x : H | (x : G) * g ∈ S} ∂μ = 0 := by
     simp_rw [hslice]
@@ -495,7 +488,7 @@ theorem integral_eq_integral_withDensity_orb (K : G → ℂ) (hK : Integrable K 
             (Filter.Eventually.of_forall fun x => hρlt _)]
           have h2 : ∫⁻ x : H, ρ (((x : G))⁻¹ * g) ∂μH = ∫⁻ x : H, ρ ((x : G) * g) ∂μH := by
             have := lintegral_inv_eq_self (μ := μH) (fun x : H => ρ ((x : G) * g))
-            simpa using this
+            exact this
           rw [h2, show ∫⁻ x : H, ρ ((x : G) * g) ∂μH = orb H μH ρ g from rfl, orb_density H hH μH g]
           simp
         simp [h1]
@@ -633,7 +626,7 @@ theorem continuous_unipotentGL2 : Continuous (fun a : F => (unipotentGL2 a : GL 
   rw [Units.continuous_iff]
   constructor
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe] <;> try fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> try fun_prop
   · have : (fun a : F => (((unipotentGL2 a : GL (Fin 2) F)⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)) =
         fun a : F => !![(1 : F), -a; 0, 1] := by
       funext a; rfl
@@ -715,7 +708,7 @@ theorem exists_pos_forall_integral_range_eq_mul_integral_unipotent :
       ((unipotentGL2 a : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) * ((n : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)
       from Units.val_mul _ _]
     conv_rhs => rw [coe_eq_unipotentGL2_of_mem p n]
-    simp [unipotentGL2_coe, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [unipotentGL2_coe, Matrix.mul_apply]
     exact add_comm _ _
   haveI : ν.IsAddLeftInvariant := by
     refine ⟨fun a => ?_⟩
@@ -807,7 +800,7 @@ theorem solution
     have : Matrix.GeneralLinearGroup.det (unipotent a : GL (Fin 2) (p.adicCompletion ℚ)) = 1 := by
       apply Units.ext
       rw [Ws48C1.unipotent_eq_unipotentGL2]
-      simp [Matrix.GeneralLinearGroup.val_det_apply, unipotentGL2_coe, Matrix.det_fin_two]
+      simp [Matrix.GeneralLinearGroup.val_det_apply, unipotentGL2_coe]
     rw [this, one_mul]
   have hpt : ∀ a : p.adicCompletion ℚ,
       w ((unipotent a : GL (Fin 2) (p.adicCompletion ℚ)) * g) * Φ (((unipotent a : GL (Fin 2) (p.adicCompletion ℚ)) * g : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) *

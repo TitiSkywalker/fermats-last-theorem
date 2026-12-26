@@ -1,25 +1,22 @@
-import Definitions.Def_DrinfeldCurve_FunctionField
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_JZeroTateModule
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib.RepresentationTheory.Invariants
-import Definitions.Def_AlgebraicCurve_Pic0BaseChange
-import Definitions.Def_DrinfeldCurve_MapConstants
-import Theorems.Thm_DrinfeldCurve_intertwiningMap_twist_eq_zero_of_isCuspidalOfType_of_isAlgClosed
-import Theorems.Thm_DrinfeldCurve_exists_rationalTateModule_linearEquiv_baseChange_of_injective_of_card_torsionBy_eq
-import Theorems.Thm_DrinfeldCurve_injective_pic0_baseChange_drinfeldFunctionField_of_perfectField
-import Theorems.Thm_DrinfeldCurve_abelJacobiCard_drinfeldFunctionField
-import Theorems.Thm_DrinfeldCurve_isDomain_coordRing_of_ne_one
-import Theorems.Thm_DrinfeldCurve_isCurveOver_drinfeldFunctionField
-import Theorems.Thm_DrinfeldCurve_genusFF_drinfeldFunctionField
-import Theorems.Thm_DrinfeldCurve_constantsAreBase_drinfeldFunctionField
-import Theorems.Thm_AlgebraicCurve_constantFieldDegreeFormula_of_isConstantFieldExtension_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_CartierB_finite_and_card_torsion_le_pow_genusFF
-import Theorems.Thm_AlgebraicCurve_finite_and_finrank_regularDiffs_eq_genusFF_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Algebra.CharP.Algebra
-import P2M.Util
+module
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_JZeroTateModule
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Mathlib.RepresentationTheory.Invariants
+public import Definitions.Def_AlgebraicCurve_Pic0BaseChange
+public import Definitions.Def_DrinfeldCurve_MapConstants
+public import Theorems.Thm_DrinfeldCurve_intertwiningMap_twist_eq_zero_of_isCuspidalOfType_of_isAlgClosed
+public import Theorems.Thm_DrinfeldCurve_exists_rationalTateModule_linearEquiv_baseChange_of_injective_of_card_torsionBy_eq
+public import Theorems.Thm_DrinfeldCurve_injective_pic0_baseChange_drinfeldFunctionField_of_perfectField
+public import Theorems.Thm_DrinfeldCurve_abelJacobiCard_drinfeldFunctionField
+public import Theorems.Thm_AlgebraicCurve_CartierB_finite_and_card_torsion_le_pow_genusFF
+public import Theorems.Thm_AlgebraicCurve_finite_and_finrank_regularDiffs_eq_genusFF_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_intertwiningMap_twist_eq_zero_of_isCuspidalOfType_of_perfectField
 attribute [-instance] GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal
 attribute [-instance] PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub
@@ -141,7 +138,7 @@ private theorem transport
         calc 2 = 2 * 1 := rfl
           _ ≤ q * (q - 1) := Nat.mul_le_mul hq2 (by omega)
       rw [Nat.le_div_iff_mul_le two_pos]
-      simpa using h2
+      exact h2
     generalize q * (q - 1) / 2 = g at hexp hg1
     omega
   have hrankK := abelJacobiCard_drinfeldFunctionField q K ℓ hℓ
@@ -168,7 +165,7 @@ private theorem transport
     intro a b hab
     have h1 := LinearMap.congr_fun hleft a
     have h2 := LinearMap.congr_fun hleft b
-    simp only [LinearMap.comp_apply, LinearMap.id_apply] at h1 h2
+    simp only [LinearMap.comp_apply] at h1 h2
     exact h1.symm.trans ((congrArg (e.symm.toLinearMap.baseChange E) hab).trans h2)
   have hequivE : ∀ h : hSubgroup q,
       ((Module.End.baseChangeHom ℚ_[ℓ] E (ModularCurve.RationalTateModule ℓ (Pic0 K (drinfeldFunctionField q K))) :
@@ -212,5 +209,4 @@ theorem solution
           ((Algebra.lmul E E).toMonoidHom.comp
             ((Units.coeHom E).comp (χ.comp (MonoidHom.snd (CuspidalType.GL2 q) (GaloisField q 2)ˣ))))).comp
         (hSubgroup q).subtype
-    ∀ F : Representation.IntertwiningMap (twist ψ) ρ, F = 0 := by
-  exact transport q k (AlgebraicClosure k) ℓ hrank E θ σ hσ ψ hψ hψ'
+    ∀ F : Representation.IntertwiningMap (twist ψ) ρ, F = 0 := transport q k (AlgebraicClosure k) ℓ hrank E θ σ hσ ψ hψ hψ'

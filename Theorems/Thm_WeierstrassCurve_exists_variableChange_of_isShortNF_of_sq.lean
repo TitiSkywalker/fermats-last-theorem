@@ -1,8 +1,12 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_variableChange_of_isShortNF_of_sq
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_variableChange_of_isShortNF_of_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace WeierstrassCurve
 variable {F : Type*} [Field F]

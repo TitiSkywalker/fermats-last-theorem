@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_EichlerIntegral
-import Theorems.Thm_HeckeEis_exists_isEichlerIntegral_isParabolicCocycle
-import Theorems.Thm_HeckeEis_IsEichlerIntegral_slash
-import Theorems.Thm_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt
-import Theorems.Thm_ModularCurve_gammaFundamentalSet_boundary_sidePairing_of_slash_eq_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_EichlerIntegral
+public import Theorems.Thm_HeckeEis_exists_isEichlerIntegral_isParabolicCocycle
+public import Theorems.Thm_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt
+public import Theorems.Thm_ModularCurve_gammaFundamentalSet_boundary_sidePairing_of_slash_eq_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_range_eichlerShimuraMap_inf_range_conj_eq_bot
 
 set_option linter.unusedSectionVars false
@@ -44,7 +48,7 @@ theorem conjP_binarySubst (M : Matrix (Fin 2) (Fin 2) ℤ) (Q : MvPolynomial (Fi
   have h : (fun j : Fin 2 => (MvPolynomial.map (starRingEnd ℂ)) (∑ i : Fin 2, C (((M i j : ℤ)) : ℂ) * X i))
       = fun j : Fin 2 => ∑ i : Fin 2, C (((M i j : ℤ)) : ℂ) * X i := by
     funext j
-    simp [map_sum, MvPolynomial.map_X, MvPolynomial.map_C]
+    simp [MvPolynomial.map_X, MvPolynomial.map_C]
   rw [h]
 
 theorem conjP_mem {n : ℕ} {Q : MvPolynomial (Fin 2) ℂ} (hQ : Q ∈ BinaryForm ℂ n) : conjP Q ∈ BinaryForm ℂ n := by
@@ -84,11 +88,11 @@ theorem jFactor_pow_mul_ev_smul {n : ℕ} (γ : SL(2, ℤ)) (τ : ℍ) {Q : MvPo
     funext i
     fin_cases i
     · simp only [Fin.sum_univ_two, Fin.isValue, map_add, map_mul, eval_C, eval_X, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Fin.zero_eta, Pi.smul_apply, smul_eq_mul, mul_one, mul_neg]
+        Matrix.cons_val_one, Fin.zero_eta, Pi.smul_apply, smul_eq_mul, mul_neg]
       field_simp
       linear_combination -((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ℂ) * hsm + hdet
     · simp only [Fin.sum_univ_two, Fin.isValue, map_add, map_mul, eval_C, eval_X, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Fin.mk_one, Pi.smul_apply, smul_eq_mul, mul_one, mul_neg]
+        Matrix.cons_val_one, Fin.mk_one, Pi.smul_apply, smul_eq_mul, mul_neg]
       field_simp
       linear_combination -((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℂ) * hsm - (τ : ℂ) * hdet
   rw [hpt, eval_smul_of_isHomogeneous hQ, ← mul_assoc, ← mul_pow, mul_inv_cancel₀ hj, one_pow, one_mul]
@@ -140,7 +144,7 @@ theorem ev_eq_sum {n : ℕ} (z : ℂ) {Q : MvPolynomial (Fin 2) ℂ} (hQ : Q ∈
   rw [ev, eval_eq']
   have hterm : ∀ d : Fin 2 →₀ ℕ, coeff d Q * ∏ i, (![(1 : ℂ), -z] i) ^ d i = coeff d Q * (-z) ^ (d 1) := by
     intro d
-    simp [Fin.prod_univ_two]
+    simp
   simp_rw [hterm]
 
   have hsupp : ∀ d ∈ Q.support, d = expo n (d 1) := by
@@ -499,7 +503,7 @@ theorem I_smul_TD_sub (z : ℂ) :
     Complex.I • TD φ ψ A B c z 1 - TD φ ψ A B c z Complex.I
       = 2 * Complex.I * (fC φ z * conj (fC φ z) * (conj z - z) ^ n) := by
   rw [TD_apply, TD_apply, sum_termK]
-  simp only [smul_eq_mul, map_one, Complex.conj_I]
+  simp only [map_one, Complex.conj_I]
   ring
 
 end Tile
@@ -658,7 +662,7 @@ theorem norm_aC_le {i : ℕ} (hi : i ≤ n) : ∃ K : ℝ, ∀ z ∈ strip, ‖a
       rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hanti hgi]
       have he1 : Real.exp (-(c / 2) * y) > 0 := Real.exp_pos _
       have he2 : Real.exp (-(c / 2) * 1) ≤ 1 := by
-        rw [Real.exp_le_one_iff]; nlinarith
+        rw [Real.exp_le_one_iff]; linarith
       nlinarith
     calc ‖aC A i z‖ = ‖aC A i (p 1) + ∫ t in (1 : ℝ)..y, (fC φ (p t) * ell n i (p t)) * Complex.I‖ := by
           rw [hFTC, hpz]; abel_nf
@@ -873,7 +877,7 @@ theorem tr_decay (hk : 0 ≤ k) {a : ℝ} (ha : 0 < a) :
   · exact le_max_of_le_left (le_max_right _ _)
   rcases le_or_gt A τ.im with h | h
   · have := hA τ h
-    simp only [Set.mem_setOf_eq, Real.norm_eq_abs, Real.abs_exp] at this
+    simp only [Real.norm_eq_abs, Real.abs_exp] at this
     refine this.trans ?_
     gcongr
     exact le_max_of_le_left (le_max_left _ _)
@@ -910,7 +914,7 @@ theorem decay_weaken {φ : ℂ → ℂ} {a c δ C : ℝ} (hC : 0 ≤ C) (hδ : �
   intro z hz
   refine (h z hz).trans ?_
   gcongr
-  nlinarith [ha.trans hz]
+  linarith [ha.trans hz]
 
 theorem deriv_fC_decay (hk : 0 ≤ k) :
     ∃ c > 0, ∃ C, 0 ≤ C ∧ ∀ z : ℂ, 1 / 2 ≤ z.im → ‖deriv (fC (⇑f ∣[k] σ)) z‖ ≤ C * Real.exp (-c * z.im) := by
@@ -1028,14 +1032,14 @@ theorem integrableOn_exp_neg_im {δ : ℝ} (hδ : 0 < δ) (a b : ℝ) :
   rw [← e.integrableOn_comp_preimage (Complex.measurableEquivRealProd.symm.measurableEmbedding)]
   have hpre : (Complex.measurableEquivRealProd.symm ⁻¹' (Set.Icc a b ×ℂ Set.Ioi (0 : ℝ))) = Set.Icc a b ×ˢ Set.Ioi 0 := by
     ext p
-    simp [Complex.measurableEquivRealProd, Complex.mem_reProdIm]
+    simp [Complex.mem_reProdIm]
   rw [hpre, MeasureTheory.IntegrableOn, MeasureTheory.Measure.volume_eq_prod, ← MeasureTheory.Measure.prod_restrict]
   have h1 : MeasureTheory.Integrable (fun _ : ℝ => (1 : ℝ)) (MeasureTheory.volume.restrict (Set.Icc a b)) :=
     MeasureTheory.integrable_const _
   have h2 : MeasureTheory.Integrable (fun y : ℝ => Real.exp (-δ * y)) (MeasureTheory.volume.restrict (Set.Ioi 0)) :=
     exp_neg_integrableOn_Ioi 0 hδ
   refine (h1.mul_prod h2).congr (Filter.Eventually.of_forall fun p => ?_)
-  simp [Complex.measurableEquivRealProd]
+  simp
 
 theorem fdC_subset_prod : fdC ⊆ Set.Icc (-(1 / 2) : ℝ) (1 / 2) ×ℂ Set.Ioi (0 : ℝ) := fun z hz =>
   Complex.mem_reProdIm.mpr ⟨abs_le.mp hz.1, hz.2.2⟩
@@ -1292,7 +1296,7 @@ theorem f_eq_zero : f = 0 := by
   have hzero := hanal.eqOn_zero_of_preconnected_of_eventuallyEq_zero hpre h2I hev
   ext τ
   have := hzero τ.im_pos
-  simp only [Function.comp_apply, Pi.zero_apply, ofComplex_apply] at this
+  simp only [Function.comp_apply, ofComplex_apply] at this
   simp [this]
 
 end Assembly

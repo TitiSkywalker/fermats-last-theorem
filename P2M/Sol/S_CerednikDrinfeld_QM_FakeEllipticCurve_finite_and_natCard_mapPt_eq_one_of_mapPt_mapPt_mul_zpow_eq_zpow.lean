@@ -1,10 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isFinite_endKerStr_and_natCard_eq_endDegree_of_etale
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isReduced_pullback_one_of_natCast_ne_zero
-import Theorems.Thm_AlgebraicGeometry_etale_of_isFinite_of_isReduced_of_perfectField
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_endDegree_eq_natAbs_sq_of_mapPt_mapPt_mul_zpow_eq_zpow
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isFinite_endKerStr_and_natCard_eq_endDegree_of_etale
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isReduced_pullback_one_of_natCast_ne_zero
+public import Theorems.Thm_AlgebraicGeometry_etale_of_isFinite_of_isReduced_of_perfectField
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_endDegree_eq_natAbs_sq_of_mapPt_mapPt_mul_zpow_eq_zpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_finite_and_natCard_mapPt_eq_one_of_mapPt_mapPt_mul_zpow_eq_zpow
 attribute [-instance] AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing
 attribute [-instance] TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral
@@ -45,7 +50,7 @@ theorem ev_idPt {T : Scheme.{u}} {s : T ⟶ Spec (CommRingCat.of R)} (P : Scheme
 
 theorem ev_mapPt {T : Scheme.{u}} {s : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver s f)
     (φ : A ⟶ A) (hφ : φ ≫ f = f) (x : SchemeHomOver f f) : ev P (mapPt φ hφ x) = mapPt φ hφ (ev P x) :=
-  Subtype.ext (by simp [ev, mapPt_coe, GoodReductionJacobian.schemeHomOverComp])
+  Subtype.ext (by simp [ev, GoodReductionJacobian.schemeHomOverComp])
 
 theorem mapPt_eq_ev {T : Scheme.{u}} {s : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver s f) (x : SchemeHomOver f f) :
     mapPt x.1 x.2 P = ev P x := rfl
@@ -97,7 +102,7 @@ theorem solution
     Nat.card {P : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) E.f //
         mapPt φ hφ P = E.L.one (𝟙 (Spec (CommRingCat.of k)))} = n.natAbs ^ 2 := by
   classical
-  have hn : 0 < n := by nlinarith [sq_nonneg t]
+  have hn : 0 < n := by linarith [sq_nonneg t]
 
   letI Gf := E.L.pointCommGroup E.comm E.f
   let ψpt : SchemeHomOver E.f E.f := (idPt E.f) ^ t * (mapPt φ hφ (idPt E.f))⁻¹

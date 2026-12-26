@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_AdmissibleAlgebra_fixedPoints_isAdicComplete_and_finite_and_finiteType
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem exists_mvPolynomial_sub_mem_pow
     refine ⟨Q, ?_⟩
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, sub_eq_zero, ← hQ]
     have := congrArg (fun φ => φ Q) (MvPolynomial.comp_aeval x (Ideal.Quotient.mkₐ 𝒪 I))
-    simpa [Ideal.Quotient.mkₐ_eq_mk] using this.symm
+    simpa using this.symm
   induction k with
   | zero => exact ⟨0, by simp⟩
   | succ k ih =>
@@ -179,7 +185,7 @@ theorem solution
     obtain ⟨L, hL⟩ := IsPrecomplete.prec' (I := Ideal.span {ϖ}) (fun n => (f n : R)) (fun {m n} hmn => by
       rw [smodR]
       have := (memA m _).1 ((smodA m (f m) (f n)).1 (hf hmn))
-      simpa using this)
+      exact this)
 
     have hLA : L ∈ A := by
       rw [hA]; intro g
@@ -197,7 +203,7 @@ theorem solution
     refine ⟨⟨L, hLA⟩, fun n => ?_⟩
     rw [smodA, memA]
     have h1 : (f n : R) - L ∈ Ideal.span {ϖ} ^ n := (smodR n _ _).1 (hL n)
-    simpa using h1⟩
+    exact h1⟩
   have hcompl : IsAdicComplete (Ideal.span {ϖA}) ↥A := { toIsHausdorff := hH, toIsPrecomplete := hP }
 
   have hAclosed : ∀ (f : ℕ → R) (L : R), (∀ n, f n ∈ A.toSubring) →
@@ -306,8 +312,8 @@ theorem solution
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective v
     rw [hφ, hφ, Ideal.Quotient.eq] at huv
     rw [Ideal.Quotient.eq]
-    have := hAtors 1 (a - b) (by simpa [pow_one] using huv)
-    simpa [pow_one, J] using this
+    have := hAtors 1 (a - b) (by simpa using huv)
+    simpa [pow_one] using this
   have hfin' : (⊤ : Submodule (↥A ⧸ J) (R ⧸ Ideal.span {ϖ})).FG := by
     rw [← Module.finite_def]
     haveI := hfinAR

@@ -1,43 +1,26 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.OrderOfElement
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_forall_eq_period_of_isUnit_of_apply_smul_eq_mul_of_forall_isOfFinOrder
-import Theorems.Thm_CerednikDrinfeld_Omega_theta_apply_pmoebius_basePoint_eq_one_of_isOfFinOrder
-import Theorems.Thm_CerednikDrinfeld_Omega_dvd_of_forall_ordAt_le
-import Theorems.Thm_CerednikDrinfeld_Omega_affinoid_nonempty_of_exists_finset_cover
-import Theorems.Thm_CerednikDrinfeld_Omega_eq_one_of_pmoebius_eq_of_mem_affinoid_zero
-import Theorems.Thm_CerednikDrinfeld_Omega_smul_stdVertex_eq_of_mem_affinoid_zero
-import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
-import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Theorems.Thm_CerednikDrinfeld_Omega_ord_place_invariantFieldOf_mul_card_stabilizer_eq_ordAt_sub_ordAt_of_cast_card_ne_zero_of_map_le_typePreserving_of_exists_v_le_of_v_card_eq_one
-import Theorems.Thm_CerednikDrinfeld_Omega_ordAt_mul
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_isThetaPair_ordAt_eq_card
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_monoidHom_fracAct_thetaMer_eq
-import Theorems.Thm_CerednikDrinfeld_Mumford_div_mem_invariantFieldOf_of_smul_eq_algebraMap_mul
-import Theorems.Thm_CerednikDrinfeld_Omega_thetaMer_eq_mk_of_isThetaPair
-import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_pmoebius_mem_affinoid
-import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
-import Theorems.Thm_ValuationSubring_isAlgClosed_completion_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_valuation_completion_ratClosure_natCast_pos_and_lt_one_and_rankOne_of_liesOverPrime
-import Theorems.Thm_CerednikDrinfeld_Omega_forall_exists_finset_v_sub_lt_pow_of_finite_quotient
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_adj_stdVertex_iff_eq_smul_of_uniformizer
-import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
+public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_forall_eq_period_of_isUnit_of_apply_smul_eq_mul_of_forall_isOfFinOrder
+public import Theorems.Thm_CerednikDrinfeld_Omega_dvd_of_forall_ordAt_le
+public import Theorems.Thm_CerednikDrinfeld_Omega_eq_one_of_pmoebius_eq_of_mem_affinoid_zero
+public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Theorems.Thm_CerednikDrinfeld_Omega_ord_place_invariantFieldOf_mul_card_stabilizer_eq_ordAt_sub_ordAt_of_cast_card_ne_zero_of_map_le_typePreserving_of_exists_v_le_of_v_card_eq_one
+public import Theorems.Thm_CerednikDrinfeld_Mumford_div_mem_invariantFieldOf_of_smul_eq_algebraMap_mul
+public import Theorems.Thm_ValuationSubring_isAlgClosed_completion_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_valuation_completion_ratClosure_natCast_pos_and_lt_one_and_rankOne_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Pic0_exists_prod_theta_eq_period_of_isPrincipal_of_v_card_stabilizer_eq_one
 attribute [-simp] CerednikDrinfeld.Mumford.walkOverlap_nil_right CerednikDrinfeld.Mumford.walkOverlap_nil_left LocalGL2.swapUnit_val
 
@@ -189,11 +172,11 @@ theorem neighborSet_finite_nonempty [Finite (IsLocalRing.ResidueField R₀)] (w 
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R₀
   have hϖ0 : algebraMap R₀ K₀ ϖ ≠ 0 := fun h => hϖ.ne_zero ((IsFractionRing.to_map_eq_zero_iff (K := K₀)).mp h)
   let n : GL (Fin 2) K₀ := Matrix.GeneralLinearGroup.mkOfDetNeZero !![1, 0; 0, algebraMap R₀ K₀ ϖ]
-    (by simp [Matrix.det_fin_two, hϖ0])
+    (by simp [hϖ0])
   let s : R₀ → GL (Fin 2) K₀ := fun t => Matrix.GeneralLinearGroup.mkOfDetNeZero !![algebraMap R₀ K₀ t, 1; 1, 0]
-    (by simp [Matrix.det_fin_two])
+    (by simp)
   obtain ⟨hadj, -, hall, hcong, -⟩ := CerednikDrinfeld.BruhatTits.adj_stdVertex_iff_eq_smul_of_uniformizer R₀ K₀ ϖ hϖ
-    n (by simp [n, Matrix.GeneralLinearGroup.val_mkOfDetNeZero]) s (fun t => by simp [s, Matrix.GeneralLinearGroup.val_mkOfDetNeZero])
+    n (by simp [n]) s (fun t => by simp [s])
   haveI : Finite (R₀ ⧸ Ideal.span {ϖ}) := finite_quot hϖ
   have hv₀fin : ((BruhatTits.tree R₀ K₀).neighborSet (LT.LatticeTree.stdVertex R₀ K₀)).Finite := by
     let σ : R₀ ⧸ Ideal.span {ϖ} → R₀ := Function.surjInv (Ideal.Quotient.mk_surjective (I := Ideal.span {ϖ}))

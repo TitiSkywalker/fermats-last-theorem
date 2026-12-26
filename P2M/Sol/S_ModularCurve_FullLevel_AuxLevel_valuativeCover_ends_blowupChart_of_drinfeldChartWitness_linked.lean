@@ -1,19 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_blowupChart_primes_over_supersingular_exceptional_generic_or_end_on_unique_component_of_drinfeldChartWitness_linked
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
-import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_blowupChart_primes_over_supersingular_exceptional_generic_or_end_on_unique_component_of_drinfeldChartWitness_linked
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_valuativeCover_ends_blowupChart_of_drinfeldChartWitness_linked
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven
@@ -470,7 +472,7 @@ theorem solution
           rw [h0, zero_pow hexp] at hpow
           have hqA : (q : A) = 0 := by
             have := congrArg (· * (↑hu.unit⁻¹ : A)) hpow
-            simpa [mul_assoc, IsUnit.mul_val_inv] using this.symm
+            simpa [mul_assoc] using this.symm
           have hqL : (q : L) = 0 := by
             have := congrArg (algebraMap A L) hqA
             simpa using this
@@ -590,8 +592,8 @@ theorem solution
 
   have hϖV : ∀ h : algebraMap A ↥K ϖ ∈ V, (⟨algebraMap A ↥K ϖ, h⟩ : ↥V) ∈ maximalIdeal ↥V := by
     intro h
-    have := hyV (algebraMap A ↥(chartAlgFin A (↥K) j) ϖ) hϖy (by simpa [Subalgebra.coe_algebraMap] using h)
-    simpa [Subalgebra.coe_algebraMap] using this
+    have := hyV (algebraMap A ↥(chartAlgFin A (↥K) j) ϖ) hϖy (by simpa using h)
+    simpa using this
   have hϖQ : algebraMap A ↥Ba ϖ ∈ Q := by
     rw [hQmem]
     have h1 : ((algebraMap A ↥Ba ϖ : ↥Ba) : ↥K) = algebraMap A ↥K ϖ := Subalgebra.coe_algebraMap _ _
@@ -607,7 +609,7 @@ theorem solution
     have h1 : (⟨((d : ↥(chartAlgFin A (↥K) j)) : ↥K), hCV' d⟩ : ↥V) * ⟨((c : ↥(chartAlgFin A (↥K) j)) : ↥K), hCV' c⟩ + ⟨((m : ↥(chartAlgFin A (↥K) j)) : ↥K), hCV' m⟩ = 1 := by
       apply Subtype.ext
       have := congrArg (fun z : ↥(chartAlgFin A (↥K) j) => (z : ↥K)) hdm
-      simpa using this
+      exact this
     have hmem : (1 : ↥V) ∈ maximalIdeal ↥V := by
       rw [← h1]
       exact (maximalIdeal ↥V).add_mem ((maximalIdeal ↥V).mul_mem_left _ (by convert hcQ using 2)) hmV

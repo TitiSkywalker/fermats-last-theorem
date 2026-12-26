@@ -1,5 +1,11 @@
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
+module
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdelicDock_isCompact_and_isOpen_localLevelOne
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem setOf_isLocalLevelOne_eq (N : Ideal R) :
         ∩ (fun m : Matrix (Fin 2) (Fin 2) (v.adicCompletion K) => m 1 1 - 1) ⁻¹'
             {y | Valued.v y ≤ AdelicLevel.idealBound R N v} := by
   ext m
-  simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage, SetLike.mem_coe]
+  simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage, SetLike.mem_coe]
   exact ⟨fun h => ⟨⟨h.integral, h.lowerLeft⟩, h.lowerRight⟩, fun h => ⟨h.1.1, h.1.2, h.2⟩⟩
 
 theorem isOpen_adicCompletionIntegers :
@@ -110,7 +116,7 @@ theorem isCompact_setOf_integral :
         (C ×ˢ (MulOpposite.op '' C)) := by
     ext g
     simp only [Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod,
-      Set.mem_image, hC_def]
+      Set.mem_image]
     constructor
     · rintro ⟨h1, h2⟩; exact ⟨h1, _, h2, rfl⟩
     · rintro ⟨h1, m, hm, hm'⟩

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AlgHom_bijective_and_comap_eq_of_forall_sub_mem_map_of_mul_eq_bot
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AlgHom_bijective_and_comap_eq_of_forall_sub_mem_map_of_mul_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

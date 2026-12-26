@@ -1,13 +1,16 @@
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.TensorProduct.Free
-import Theorems.Thm_CohCarrier_heckeT_mem_parabolicHoms
-import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
-import Theorems.Thm_ModularCurve_Period_exists_basis_parabolicHoms_castAddHom_comp
-import Theorems.Thm_CohCarrier_heckeT_comp_coeff
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Theorems.Thm_CohCarrier_heckeT_mem_parabolicHoms
+public import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
+public import Theorems.Thm_ModularCurve_Period_exists_basis_parabolicHoms_castAddHom_comp
+public import Theorems.Thm_CohCarrier_heckeT_comp_coeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_linearMap_baseChange_parabolicHoms_top_comp_eq_comp_heckeTL_restrict_baseChange
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex
 attribute [-simp] CohCarrier.uMat_apply_10 CohCarrier.rightQuotEquivOfDvd_apply CohCarrier.uMat_apply_11 CohCarrier.uMat_apply_01 CohCarrier.uMat_apply_00 CohCarrier.coe_uElt
@@ -45,7 +48,7 @@ theorem commute_restrict {K V : Type} [Field K] [AddCommGroup V] [Module K V] (f
     {p : Submodule K V} (hf : ∀ v ∈ p, f v ∈ p) (hg : ∀ v ∈ p, g v ∈ p)
     (h : ∀ v : V, f (g v) = g (f v)) : Commute (f.restrict hf) (g.restrict hg) := by
   refine LinearMap.ext fun v => Subtype.ext ?_
-  simp only [Module.End.mul_apply, LinearMap.coe_restrict_apply]
+  simp only [Module.End.mul_apply]
   exact h v
 
 theorem finiteIndex_gammaH_top (N : ℕ) [NeZero N] : (CohCarrier.GammaH N ⊤).FiniteIndex :=

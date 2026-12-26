@@ -1,7 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Stirling
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_exists_forall_sub_mul_Gamma_le_norm_Gamma_add_mul_I_of_abs_le
+module
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Stirling
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_exists_forall_sub_mul_Gamma_le_norm_Gamma_add_mul_I_of_abs_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

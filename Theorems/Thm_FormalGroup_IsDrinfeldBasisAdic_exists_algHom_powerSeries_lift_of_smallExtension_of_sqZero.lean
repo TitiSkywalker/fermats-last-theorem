@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import P2M.Util
-import P2M.Sol.S_FormalGroup_IsDrinfeldBasisAdic_exists_algHom_powerSeries_lift_of_smallExtension_of_sqZero
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import P2M.Util
+public import P2M.Sol.S_FormalGroup_IsDrinfeldBasisAdic_exists_algHom_powerSeries_lift_of_smallExtension_of_sqZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] IsLocalRing.SmallExtension.algebra
 attribute [-simp] IsLocalRing.SmallExtension.snd_pair IsLocalRing.SmallExtension.res_mk IsLocalRing.SmallExtension.snd_apply IsLocalRing.SmallExtension.coe_diag IsLocalRing.SmallExtension.fst_pair IsLocalRing.SmallExtension.fst_apply FormalGroup.ofPair_toPowerSeries IsLocalRing.SmallExtension.mk_thetaLiftAlgHom FormalGroup.LawIso.map_series IsLocalRing.SmallExtension.fst_pairRingHom FormalGroup.LawIso.ofPair_series FormalGroup.LawHom.ofPair_series IsLocalRing.SmallExtension.snd_pairRingHom IsLocalRing.SmallExtension.snd_pairAlgHom IsLocalRing.SmallExtension.fst_pairAlgHom FormalGroup.LawHom.map_series IsLocalRing.SmallExtension.fst_thetaLift IsLocalRing.SmallExtension.mk_thetaLift IsLocalRing.SmallExtension.fst_thetaLiftAlgHom
 

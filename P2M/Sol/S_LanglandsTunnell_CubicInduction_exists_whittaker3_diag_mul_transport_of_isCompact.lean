@@ -1,20 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.Data.Complex.Basic
-import Mathlib.Tactic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Data.Fin.Rev
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_whittaker3_diag_mul_transport_of_isCompact
 
 set_option autoImplicit false
@@ -97,7 +90,7 @@ private theorem contDiff_adjugate_of (k l : Fin 3) :
     ContDiff ℝ (⊤ : ℕ∞) fun e : Fin 3 → Fin 3 → ℝ => (Matrix.of e).adjugate k l := by
   fin_cases k <;> fin_cases l <;>
     simp only [Matrix.adjugate_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;>
+      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Fin.mk_one, Fin.reduceFinMk] <;>
     fun_prop
 
 private theorem contDiffOn_inv_entry (k l : Fin 3) :
@@ -250,7 +243,7 @@ private theorem exists_archRealLift3_scalar_eq_centralScalarGL (c : ℝ) (hc : c
   by_cases hij : i = j
   · subst hij
     simp [Matrix.one_apply_eq, archOfRealHom_apply]
-  · simp [hij, Matrix.one_apply_ne hij, map_zero, adele_zero_eq]
+  · simp [hij, map_zero, adele_zero_eq]
 
 private theorem archRealLift3_realMat (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
     WhittakerBlock.archRealLift3 (fun i j => StandardKernel.realMat h i j) = archInclN (Fin 3) ℚ h := by
@@ -303,7 +296,7 @@ private theorem isCompact_orthMat :
   have h2 : e i j * e i j ≤ ∑ k, (Matrix.of e).transpose j k * Matrix.of e k j := by
     refine Finset.single_le_sum (f := fun k => (Matrix.of e).transpose j k * Matrix.of e k j)
       (fun k _ => ?_) (Finset.mem_univ i)
-    simp only [Matrix.transpose_apply, Matrix.of_apply]
+    simp only [Matrix.transpose_apply]
     exact mul_self_nonneg _
   simp only [Matrix.transpose_apply, Matrix.of_apply] at h2
   rw [h1] at h2
@@ -426,7 +419,7 @@ private theorem exists_unipotent_mul_diagonal_mul_orthogonal_of_det_ne_zero
     rw [hU]
     show 0 < inner ℝ (b' i) (WithLp.toLp 2 (M i))
     rw [hb'_apply, ← hfrev i, hbapp, gramSchmidtNormed, real_inner_smul_left]
-    simp only [RCLike.ofReal_real_eq_id, id_eq]
+    simp only [RCLike.ofReal_real_eq_id]
     exact mul_pos (inv_pos.mpr hnorm) hpos2
 
   have hrow_norm : ∀ i, ‖(WithLp.toLp 2 (M i) : EuclideanSpace ℝ (Fin 3))‖ ≤ 3 * R := by
@@ -469,7 +462,7 @@ private theorem exists_unipotent_mul_diagonal_mul_orthogonal_of_det_ne_zero
     simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply, hK]
     rw [← h]
     show ∑ x, (b' j).ofLp x * (b' j').ofLp x = (b' j').ofLp ⬝ᵥ star (b' j).ofLp
-    simp only [dotProduct, star_trivial]
+    simp only [dotProduct]
     exact Finset.sum_congr rfl fun l _ => mul_comm _ _
   have hKtK : Kᵀ * K = 1 := mul_eq_one_comm.mp hKK
 
@@ -629,8 +622,7 @@ private theorem diag_mul_eq_of_iwasawa (g : AdelicGL 3 (𝓞 ℚ) ℚ) (Nm T Km 
     have h1 : (Matrix.of fun i j : Fin 3 => if i = j then ![T 0 0, T 1 1, T 2 2] i else (0 : ℝ)) =
         Matrix.diagonal ![T 0 0, T 1 1, T 2 2] := rfl
     rw [h1, Matrix.det_diagonal, Fin.prod_univ_three]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
-      Matrix.tail_cons]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.tail_cons]
     positivity
   have hdetK : (Matrix.of fun i j => Km i j).det ≠ 0 := by
     intro h0

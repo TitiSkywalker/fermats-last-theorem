@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_MvPowerSeries_isReduced_quotient_span_of_sub_drinfeld_mem_pow
-import Theorems.Thm_MvPowerSeries_exists_ringEquiv_quotient_quotient_span_C_of_maximalIdeal_eq_span
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Theorems.Thm_MvPowerSeries_isReduced_quotient_span_of_sub_drinfeld_mem_pow
+public import Theorems.Thm_MvPowerSeries_exists_ringEquiv_quotient_quotient_span_C_of_maximalIdeal_eq_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_isReduced_residueField_tensorProduct_quotient_span_C_mul_sub_mul_of_sub_drinfeldForm_mem_pow
 
 set_option autoImplicit false
@@ -28,7 +33,7 @@ theorem solution
       (Ideal.span {(X 0 : MvPowerSeries (Fin 2) (ResidueField W)), X 1}) ^ (q + 2) := by
     have h1 := Ideal.mem_map_of_mem (MvPowerSeries.map (σ := Fin 2) (IsLocalRing.residue W)) hf
     rw [Ideal.map_pow, Ideal.map_span, Set.image_insert_eq, Set.image_singleton, map_X, map_X] at h1
-    simpa [DrinfeldCurve.LocalChart.drinfeldForm, map_sub, map_mul, map_pow, map_X] using h1
+    simpa [DrinfeldCurve.LocalChart.drinfeldForm, map_sub, map_mul, map_X] using h1
   have hred : IsReduced (MvPowerSeries (Fin 2) (ResidueField W) ⧸
       Ideal.span {MvPowerSeries.map (IsLocalRing.residue W) f}) :=
     MvPowerSeries.isReduced_quotient_span_of_sub_drinfeld_mem_pow q (ResidueField W) hq' _ hf'

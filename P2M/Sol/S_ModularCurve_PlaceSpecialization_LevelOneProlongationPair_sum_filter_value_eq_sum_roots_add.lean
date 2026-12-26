@@ -1,22 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Definitions.Def_ModularCurve_GaussPencilAdapter
-import Definitions.Def_ModularCurve_SpecializeModuli
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Theorems.Thm_AlgebraicCurve_Place_ord_norm_eq_sum_fiberOver
-import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_eq_one_of_isRational
-import Theorems.Thm_AlgebraicCurve_Place_isRational_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_eq_placeOfPoint_or_eq_placeInfty
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_X_sub_C
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_mapDomain_eq_ord_div_map_of_primitive
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeOfPoint_algebraMap
-import Theorems.Thm_ModularCurve_PlaceSpecialization_isAlgClosed
-import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_norm_mem_and_residue_norm_eq_core
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelOneProlongationPair
+public import Definitions.Def_ModularCurve_GaussPencilAdapter
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Theorems.Thm_AlgebraicCurve_Place_ord_norm_eq_sum_fiberOver
+public import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_eq_one_of_isRational
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_eq_placeOfPoint_or_eq_placeInfty
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_X_sub_C
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_mapDomain_eq_ord_div_map_of_primitive
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeOfPoint_algebraMap
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_isAlgClosed
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_norm_mem_and_residue_norm_eq_core
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_sum_filter_value_eq_sum_roots_add
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ HahnSeries.ramScale_apply
@@ -314,7 +316,7 @@ theorem residue_e₁_C_mul_div (c : A) (P Q : Polynomial A)
       = ((toIntegersO A V hO c * evalO A V hO (e₁ RatFunc.X) hX P * ↑(huQ.unit⁻¹) : V) : K₁) := by
     rw [map_mul, map_div₀, AlgEquiv.commutes, ← RatFunc.aeval_X_left_eq_algebraMap, ← aeval_algHom_apply,
       ← RatFunc.aeval_X_left_eq_algebraMap, ← aeval_algHom_apply]
-    simp only [MulMemClass.coe_mul, coe_toIntegersO, coe_evalO]
+    simp only [MulMemClass.coe_mul, coe_evalO]
     rw [div_eq_mul_inv, mul_assoc]
     congr 2
     have h1 : ((evalO A V hO (e₁ RatFunc.X) hX Q : V) : K₁) * ((↑(huQ.unit⁻¹) : V) : K₁) = 1 := by
@@ -328,7 +330,7 @@ theorem residue_e₁_C_mul_div (c : A) (P Q : Polynomial A)
     rw [← hresQ]
     have h1 : IsLocalRing.residue V (↑(huQ.unit⁻¹) : V) * IsLocalRing.residue V (evalO A V hO (e₁ RatFunc.X) hX Q) = 1 := by
       have h := congrArg (IsLocalRing.residue V) huQ.val_inv_mul
-      simp only [map_mul, map_one] at h
+      simp only [map_one] at h
       exact h
     exact eq_inv_of_mul_eq_one_left h1
   have hconst : IsLocalRing.residue V (toIntegersO A V hO c)
@@ -477,7 +479,7 @@ theorem exists_eq_e₁_C_mul_div (v : V) (hv0 : IsLocalRing.residue V v ≠ 0) :
         obtain ⟨w, hw⟩ := hu.exists_right_inv
         have hwL : ((w : V) : K₁) = algebraMap L K₁ (c₁ / c₂)⁻¹ := by
           have := congrArg Subtype.val hw
-          simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at this
+          simp only [MulMemClass.coe_mul] at this
           rw [map_inv₀]; exact eq_inv_of_mul_eq_one_right this
         have hinvA : (c₁ / c₂)⁻¹ ∈ A := by rw [← hVA, ← hwL]; exact w.2
         exact isUnit_iff_exists_inv.mpr ⟨⟨_, hinvA⟩, Subtype.ext (mul_inv_cancel₀ (div_ne_zero hc₁ hc₂))⟩
@@ -512,7 +514,7 @@ theorem mapDomain_apply_eq_sum_filter {α β M : Type*} [AddCommMonoid M] [Decid
   classical
   rw [Finsupp.mapDomain, Finsupp.sum_apply, Finset.sum_filter]
   refine Finset.sum_congr rfl fun a _ => ?_
-  by_cases h : f a = b <;> simp [Finsupp.single_apply, h]
+  by_cases h : f a = b <;> simp [Finsupp.single_apply]
 
 section SpValue
 variable {L : Type*} [Field L] [IsAlgClosed L] (A : ValuationSubring L) {k : Type*} [Field k] (red : A →+* k)
@@ -910,7 +912,7 @@ theorem finrank_eq_natDegree : Module.finrank (RatFunc k) F = r.natDegree := by
   have hfin := Algebra.finrank_eq_of_equiv_equiv i.toRingEquiv e.symm.toRingEquiv (by
     ext f
     have := AlgHom.congr_fun hc f
-    simpa using this)
+    exact this)
   rw [hfin, RatFunc.finrank_eq_max_natDegree, RatFunc.num_algebraMap, RatFunc.denom_algebraMap,
     natDegree_one, max_eq_left (Nat.zero_le _)]
 
@@ -979,7 +981,7 @@ theorem norm_X_sub_algebraMap [FiniteDimensional (RatFunc k) F] (a : k) :
     (IntermediateField.adjoin.powerBasis hzint).map
       ((IntermediateField.equivOfEq htop).trans IntermediateField.topEquiv)
   have hgen : pb.gen = e RatFunc.X - algebraMap (RatFunc k) F (algebraMap k (RatFunc k) a) := by
-    simp only [pb, PowerBasis.map_gen, IntermediateField.adjoin.powerBasis_gen]
+    simp only [pb, PowerBasis.map_gen]
     rfl
   have hdim : pb.dim = (minpoly (RatFunc k)
       (e RatFunc.X - algebraMap (RatFunc k) F (algebraMap k (RatFunc k) a))).natDegree := by simp [pb]

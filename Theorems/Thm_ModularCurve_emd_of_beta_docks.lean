@@ -1,8 +1,12 @@
-import Definitions.Def_ModularCurve_EMD
-import Mathlib.RingTheory.HahnSeries.PowerSeries
-import Mathlib.SetTheory.Cardinal.Finite
-import P2M.Util
-import P2M.Sol.S_ModularCurve_emd_of_beta_docks
+module
+public import Definitions.Def_ModularCurve_EMD
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_emd_of_beta_docks
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve AlgebraicCurve
 theorem ModularCurve.emd_of_beta_docks (N : ℕ) [NeZero N] (j₀ : (AlgebraicClosure ℚ))

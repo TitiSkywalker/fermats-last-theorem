@@ -1,21 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_PDivisibleGroup_Points
 
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_mem_finPts_iff_and_isTorsionPoint_section_and_specialPt
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_toricPts_le_torsion
-import Theorems.Thm_ValuationSubring_algHom_apply_mem_of_moduleFinite
-import P2M.Util
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_mem_finPts_iff_and_isTorsionPoint_section_and_specialPt
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_toricPts_le_torsion
+public import Theorems.Thm_ValuationSubring_algHom_apply_mem_of_moduleFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_addMonoidHom_points_finitePart_eq_finPts_jHNeronObjectAtP_of_closedImmersion
 
 set_option autoImplicit false
@@ -43,7 +46,7 @@ theorem exists_comp_eq_of_isOpenImmersion_of_closedPoint_mem
 theorem specMap_ofHom_inj {A B : Type u} [CommRing A] [CommRing B] {f g : A →+* B}
     (h : Spec.map (CommRingCat.ofHom f) = Spec.map (CommRingCat.ofHom g)) : f = g := by
   have := Spec.map_injective h
-  simpa using congrArg CommRingCat.Hom.hom this
+  exact congrArg CommRingCat.Hom.hom this
 
 theorem specMap_ofHom_comp {A B C : Type u} [CommRing A] [CommRing B] [CommRing C] (f : A →+* B) (g : B →+* C) :
     Spec.map (CommRingCat.ofHom g) ≫ Spec.map (CommRingCat.ofHom f) = Spec.map (CommRingCat.ofHom (g.comp f)) := by
@@ -450,7 +453,7 @@ theorem exists_δ_eq_of_mem_finPts (v : ℕ) (y : JH M H) (hy : y ∈ O.finPts (
   obtain ⟨ψ, hψ⟩ := exists_eq_specMap_ofHom (barPt Pl ≫ τ)
   have e1 := congrArg (· ≫ pullback.snd (pullback.fst (O.L.schemeNsmul (p ^ v)) ((O.L.one (𝟙 (ModularCurve.JZeroNeronObjectAtP.base p))).1) ≫ O.g)
       (Spec.map (CommRingCat.ofHom ρh))) hτ
-  simp only [xK, sK, Category.assoc, pullback.lift_snd] at e1
+  simp only [xK, Category.assoc, pullback.lift_snd] at e1
   have e2 := congrArg (· ≫ pullback.fst (pullback.fst (O.L.schemeNsmul (p ^ v)) ((O.L.one (𝟙 (ModularCurve.JZeroNeronObjectAtP.base p))).1) ≫ O.g)
       (Spec.map (CommRingCat.ofHom ρh)) ≫ pullback.fst (O.L.schemeNsmul (p ^ v)) ((O.L.one (𝟙 (ModularCurve.JZeroNeronObjectAtP.base p))).1)) hτ
   simp only [xK, sK, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc] at e2

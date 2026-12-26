@@ -1,14 +1,16 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Theorems.Thm_Submodule_ofFiniteIdele_eq_ofFiniteIdele_iff
-import Theorems.Thm_Submodule_ofFiniteIdele_diagonal_mul
-import Theorems.Thm_Submodule_ofFiniteIdele_one
-import Theorems.Thm_Submodule_exists_ne_zero_natCast_smul_mem_finiteAdeleBox
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_forall_sub_algebraMap_mem_adicCompletionIntegers
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Theorems.Thm_Submodule_ofFiniteIdele_eq_ofFiniteIdele_iff
+public import Theorems.Thm_Submodule_ofFiniteIdele_diagonal_mul
+public import Theorems.Thm_Submodule_ofFiniteIdele_one
+public import Theorems.Thm_Submodule_exists_ne_zero_natCast_smul_mem_finiteAdeleBox
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_forall_sub_algebraMap_mem_adicCompletionIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_finite_classSet_congruenceLevel
 
 open scoped TensorProduct Pointwise Quaternion
@@ -262,7 +264,7 @@ theorem exists_reduction_constant (hD : ∀ x : D, x ≠ 0 → IsUnit x) [Nontri
       refine ⟨⟨(m : ℤ), mem_nonZeroDivisors_of_ne_zero (by exact_mod_cast hm)⟩, ?_⟩
       rw [Submonoid.mk_smul, ← Submodule.mkQ_apply, ← map_zsmul, Submodule.mkQ_apply,
         Submodule.Quotient.mk_eq_zero]
-      exact (hT _).mp (by simpa using hmI z z.2)
+      exact (hT _).mp (hmI z z.2)
   letI : Fintype (Λ ⧸ T) := Fintype.ofFinite _
   set N := Fintype.card (Λ ⧸ T) with hN_def
   have hN : 0 < N := Fintype.card_pos
@@ -455,7 +457,7 @@ theorem finite_overLattices (Λ : Submodule ℤ D) (hfg : Λ.FG) (C : ℕ) (hC :
     obtain ⟨l, hl⟩ := (Submodule.Quotient.eq W).mp hq
     have hl' : (C : ℤ) • (l : D) = (C : ℤ) • y - (C : ℤ) • y₂ := by
       have := congrArg (fun z : Λ => (z : D)) hl
-      simpa using this
+      exact this
     have h0 : (C : ℤ) • (y - y₂ - (l : D)) = 0 := by
       rw [smul_sub, smul_sub, hl']; abel
     have h1 : y - y₂ - (l : D) = 0 := (smul_eq_zero_iff_right hC').mp h0
@@ -602,7 +604,7 @@ theorem exists_sub_tmul_one_mem_box_smul {Λ : Submodule ℤ D} (hfg : Λ.FG)
       have hnv : (algebraMap ℚ 𝔸f (n : ℚ)) v ∈ v.adicCompletionIntegers ℚ := by
         rw [algebraMap_apply_mem_iff]
         have := HeightOneSpectrum.valuation_le_one (K := ℚ) v (n : 𝓞 ℚ)
-        simpa using this
+        exact this
       rw [h1]
       exact sub_mem (ha v) (mul_mem hnv (hcint v))
     obtain ⟨k, hk⟩ := exists_int_of_forall_mem _ hm

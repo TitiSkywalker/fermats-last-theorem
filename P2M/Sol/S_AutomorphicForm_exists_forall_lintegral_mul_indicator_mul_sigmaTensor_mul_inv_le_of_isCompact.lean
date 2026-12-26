@@ -1,11 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_exists_includeRight_mul_mem_of_sigmaTensor_mul_inv_mem
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_exists_includeRight_mul_mem_of_sigmaTensor_mul_inv_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_lintegral_mul_indicator_mul_sigmaTensor_mul_inv_le_of_isCompact
 
 set_option autoImplicit false
@@ -21,8 +23,8 @@ theorem continuous_diagUnits2 : Continuous fun p : Aˣ × Aˣ => diagUnits2 p.1 
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
     · simpa [Function.comp_def] using Units.continuous_val.comp continuous_fst
-    · simpa using continuous_const
-    · simpa using continuous_const
+    · exact continuous_const
+    · exact continuous_const
     · simpa [Function.comp_def] using Units.continuous_val.comp continuous_snd
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
@@ -164,7 +166,7 @@ theorem twq_inclU_mul (σ : L ≃ₐ[K] L) (p : K∞ˣ) (a : Eˣ) : twq K L σ (
 theorem twqP_inclP_mul (σ : L ≃ₐ[K] L) (p : K∞ˣ × K∞ˣ) (a : Eˣ × Eˣ) :
     twqP K L σ (inclP K L p * a) = twqP K L σ a := by
   simp only [twqP, inclP, MonoidHom.prodMap, MonoidHom.prod_apply, MonoidHom.coe_comp, Function.comp_apply,
-    MonoidHom.coe_fst, MonoidHom.coe_snd, Prod.fst_mul, Prod.snd_mul, twq_inclU_mul]
+    MonoidHom.coe_fst, Prod.fst_mul, Prod.snd_mul, twq_inclU_mul]
 
 theorem twqP_mul (σ : L ≃ₐ[K] L) (a b : Eˣ × Eˣ) : twqP K L σ (a * b) = twqP K L σ a * twqP K L σ b := by
   simp only [twqP, Prod.fst_mul, Prod.snd_mul, twq_mul, Prod.mk_mul_mk]

@@ -1,13 +1,17 @@
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.RingTheory.LocalRing.Defs
-import Mathlib.RingTheory.Polynomial.Dickson
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Tactic.ComputeDegree
-import P2M.Util
+module
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.RingTheory.LocalRing.Defs
+public import Mathlib.RingTheory.Polynomial.Dickson
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_InertiaOrderTransport_exists_localDomain_splits
 
 set_option autoImplicit false
@@ -90,8 +94,7 @@ theorem solution (O' : Type) [CommRing O'] [IsDomain O'] [IsLocalRing O'] :
 
   have hR : (X ^ 2 - C (algebraMap O' R t) * X + C (algebraMap O' R d) : R[X]) = (X - C a) * (X - C b) := by
     apply Polynomial.map_injective (algebraMap R L) Subtype.val_injective
-    simp only [Polynomial.map_add, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow, map_X, map_C,
-      ← IsScalarTower.algebraMap_apply]
+    simp only [Polynomial.map_add, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow, map_X, map_C]
     exact hsplit
   refine ⟨algebraMap R _ a, algebraMap R _ b, ?_⟩
   have h1 : (X ^ 2 - C t * X + C d : O'[X]).map j =

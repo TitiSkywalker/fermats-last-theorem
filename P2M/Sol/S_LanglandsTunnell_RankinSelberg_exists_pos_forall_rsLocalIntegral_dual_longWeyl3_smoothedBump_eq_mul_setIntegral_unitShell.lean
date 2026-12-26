@@ -1,24 +1,19 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_integrable_and_rsLocalIntegral_eq_mul_setIntegral_of_support_subset_unipotent_mul
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_rsIntegrand_dual_longWeyl3_smoothedBump_invariant_support_bound_and_bigCell_eq
-import Theorems.Thm_AutomorphicForm_exists_haar_localGL2_eq_smul_map_unipotentGL2_mul_diagUnits2_mul_lowerUnipotentGL2
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_integrable_and_rsLocalIntegral_eq_mul_setIntegral_of_support_subset_unipotent_mul
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_rsIntegrand_dual_longWeyl3_smoothedBump_invariant_support_bound_and_bigCell_eq
+public import Theorems.Thm_AutomorphicForm_exists_haar_localGL2_eq_smul_map_unipotentGL2_mul_diagUnits2_mul_lowerUnipotentGL2
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_pos_forall_rsLocalIntegral_dual_longWeyl3_smoothedBump_eq_mul_setIntegral_unitShell
 
 set_option autoImplicit false
@@ -383,11 +378,11 @@ theorem continuous_diagUnits2 : Continuous fun da : Fˣ × Fˣ => (diagUnits2 da
   have h1' : Continuous fun da : Fˣ × Fˣ => ((da.1 : F))⁻¹ := by
     have := (Units.continuous_coe_inv (M := F)).comp (continuous_fst : Continuous fun da : Fˣ × Fˣ => da.1)
     refine this.congr fun da => ?_
-    simp [Function.comp_apply, Units.val_inv_eq_inv_val]
+    simp [Function.comp_apply]
   have h2' : Continuous fun da : Fˣ × Fˣ => ((da.2 : F))⁻¹ := by
     have := (Units.continuous_coe_inv (M := F)).comp (continuous_snd : Continuous fun da : Fˣ × Fˣ => da.2)
     refine this.congr fun da => ?_
-    simp [Function.comp_apply, Units.val_inv_eq_inv_val]
+    simp [Units.val_inv_eq_inv_val]
   constructor
   · have h : (Units.val ∘ fun da : Fˣ × Fˣ => (diagUnits2 da.1 da.2 : G)) = fun da => !![(da.1 : F), 0; 0, (da.2 : F)] :=
       funext fun da => rfl
@@ -398,7 +393,7 @@ theorem continuous_diagUnits2 : Continuous fun da : Fˣ × Fˣ => (diagUnits2 da
         fun da => !![((da.1 : F))⁻¹, 0; 0, ((da.2 : F))⁻¹] := by
       funext da
       change !![(((da.1)⁻¹ : Fˣ) : F), 0; 0, (((da.2)⁻¹ : Fˣ) : F)] = _
-      simp [Units.val_inv_eq_inv_val]
+      simp
     show Continuous fun da : Fˣ × Fˣ => (((diagUnits2 da.1 da.2 : G)⁻¹ : G) : Mat)
     rw [h]
     refine continuous_matrix fun i j => ?_
@@ -689,7 +684,7 @@ theorem main (w₀p : G) (hw₀p : (w₀p : Mat) = !![0, 1; 1, 0]) :
   have hHe : Hfun = (fun r : Fˣ × Fˣ × F => f₂ r.1 * P r.2) ∘ e := by
     funext r
     obtain ⟨a, d, x⟩ := r
-    simp only [Function.comp_apply, he, hHfun, hf₂, hP, Pfun]
+    simp only [Function.comp_apply, hHfun, hf₂, hP, Pfun]
     by_cases ha : Valued.v (a : F) = 1
     · have hiff : Valued.v (((a * d⁻¹ : Fˣ)) : F) = 1 ↔ Valued.v (d : F) = 1 := by
         rw [Units.val_mul, Valuation.map_mul, ha, one_mul, Units.val_inv_eq_inv_val, map_inv₀, inv_eq_one]

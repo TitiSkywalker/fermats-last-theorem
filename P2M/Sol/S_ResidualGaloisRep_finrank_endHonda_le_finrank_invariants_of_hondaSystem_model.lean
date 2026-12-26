@@ -1,19 +1,22 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GaloisRep_LocalFlatClasses
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_Dieudonne_FontaineHodge
-import Definitions.Def_Dieudonne_HondaSelfExt
-import Theorems.Thm_Deformation_DieudonneModule_map_baseChange_injective_and_exists_map_baseChange_eq
-import Theorems.Thm_HopfAlgebra_existsUnique_bialgHom_forall_apply_comp_eq_of_finrank_eq_prime_pow_of_ne_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GaloisRep_LocalFlatClasses
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_Dieudonne_FontaineHodge
+public import Definitions.Def_Dieudonne_HondaSelfExt
+public import Theorems.Thm_Deformation_DieudonneModule_map_baseChange_injective_and_exists_map_baseChange_eq
+public import Theorems.Thm_HopfAlgebra_existsUnique_bialgHom_forall_apply_comp_eq_of_finrank_eq_prime_pow_of_ne_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_finrank_endHonda_le_finrank_invariants_of_hondaSystem_model
 attribute [-instance] PDivisibleGroup.instHopfAlgebra PDivisibleGroup.instModuleFinite PDivisibleGroup.instCommRing PDivisibleGroup.instIsCocomm PDivisibleGroup.instModuleFree PDivisibleGroup.instModuleFlat MvFormalGroup.instIsCommAddMv MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing MvFormalGroup.End.instMonoid MvFormalGroup.End.instSemiring MvFormalGroup.End.instAddCommMonoid MvFormalGroup.Hom.instZero MvFormalGroup.Hom.instAdd MvFormalGroup.Hom.instAddCommMonoid HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra HopfAlgebra.IsHopfTower.refl HopfAlgebra.HopfIdealQuotient.instIsCocomm HopfAlgebra.HopfIdealQuotient.instBialgebra HopfAlgebra.HopfIdealQuotient.instHopfAlgebra Ideal.isHopfIdeal_bot HopfAlgebra.flat_quotient_bot HopfAlgebra.finiteType_quotient Deformation.WittGroup.instAlgebra Deformation.WittGroup.instHopfAlgebra Deformation.WittGroup.instInhabited Deformation.WittGroup.instCommRing
 attribute [-instance] Deformation.WittGroup.instBialgebra Deformation.WittGroup.instIsCocomm Deformation.WittKernel.instModuleFinite Deformation.WittKernel.isHopfIdeal Deformation.HondaSystem.SplitCoordinates.instHopfGc Deformation.HondaSystem.SplitCoordinates.instCommRingGe Deformation.HondaSystem.SplitCoordinates.instCommRingGc Deformation.HondaSystem.SplitCoordinates.instCommRingEt Deformation.HondaSystem.SplitCoordinates.instHopfGe Deformation.HondaSystem.SplitCoordinates.instHopfEt Deformation.UnipotentWittCovector.instInhabited Deformation.UnipotentWittCovector.instAddCommGroup Deformation.TruncWitt.shiftLE_directedSystem instTopologicallyFGOfFiniteType CartierDual.instAlgebraBaseChangeDual CartierDual.instRingBaseChangeDual CartierDual.instModuleRestrictBaseChange CartierDual.instIsScalarTowerRestrictBaseChange instIsScalarTowerTensorProduct_definitions GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule
@@ -79,7 +82,7 @@ noncomputable def precomp (g : H₁ →ₐc[ℤ_[p]] H₁) (f : Pts p H₁) : Pt
 theorem precomp_mul (g : H₁ →ₐc[ℤ_[p]] H₁) (f f' : Pts p H₁) :
     precomp p H₁ g (f * f') = precomp p H₁ g f * precomp p H₁ g f' := by
   apply WithConv.ext
-  simp only [precomp, WithConv.ofConv_toConv]
+  simp only [precomp]
   exact AlgHom.convMul_comp_bialgHom_distrib f f' g
 
 theorem precomp_comp (g g' : H₁ →ₐc[ℤ_[p]] H₁) (f : Pts p H₁) :

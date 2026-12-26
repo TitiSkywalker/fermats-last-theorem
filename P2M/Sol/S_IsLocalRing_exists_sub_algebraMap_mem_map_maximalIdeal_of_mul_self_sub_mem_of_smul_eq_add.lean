@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_sub_algebraMap_mem_map_maximalIdeal_of_mul_self_sub_mem_of_smul_eq_add
 
 open IsLocalRing
@@ -93,7 +99,7 @@ theorem map_mul_self_sub_mem_span {P P'' : Type*} [CommRing P] [CommRing P'']
   rw [Ideal.mem_span_singleton']
   refine ⟨u c, ?_⟩
   have := congrArg u hc
-  simpa [map_mul, map_sub, AlgHom.commutes] using this
+  simpa [map_sub, AlgHom.commutes] using this
 
 theorem map_mem_map_maximalIdeal [IsLocalRing R] {P P'' : Type*} [CommRing P] [CommRing P'']
     [Algebra R P] [Algebra R P''] (u : P →ₐ[R] P'') {x : P}

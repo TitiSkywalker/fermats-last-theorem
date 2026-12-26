@@ -1,43 +1,40 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_H0
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_prodKerGraph_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_of_iso
-import Theorems.Thm_AlgebraicGeometry_RelPicard_IsAlgEquivZero_eulerChar_sectionsOf_tensor_eq
-import Theorems.Thm_AlgebraicCurve_exists_isAffineOpen_sup_eq_top
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
-import Theorems.Thm_AlgebraicCurve_exists_isAffineOpen_forall_mem_of_finset
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_invModule
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finrank_H1_sectionsOf_unit_eq_and_finrank_H0_eq_one
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_zeroSchemeIdeal_of_eulerChar_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_ringEquiv_functionField_of_isIntegral_of_smoothOfRelativeDimension_one
-import Theorems.Thm_AlgebraicCurve_CurveModel_finrank_H0_sectionsOf_invModule_prod_ker_tensor_module_prod_ker_eq_ell
-import Theorems.Thm_AlgebraicGeometry_subsingleton_H1_and_finrank_H0_sectionsOf_tensor_invModule_pow_ker_of_isAlgEquivZero
-import Theorems.Thm_AlgebraicCurve_RROpens_exists_injective_forall_forall_mem_ell_sub_sum_single_eq_one_of_lt_card
-import Theorems.Thm_AlgebraicGeometry_GeometricallyIrreducible_of_irreducibleSpace_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_pullback_invModule_iso
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_H0
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_prodKerGraph_of_isAlgClosed
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_of_iso
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_IsAlgEquivZero_eulerChar_sectionsOf_tensor_eq
+public import Theorems.Thm_AlgebraicCurve_exists_isAffineOpen_sup_eq_top
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
+public import Theorems.Thm_AlgebraicCurve_exists_isAffineOpen_forall_mem_of_finset
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_invModule
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finrank_H1_sectionsOf_unit_eq_and_finrank_H0_eq_one
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_zeroSchemeIdeal_of_eulerChar_eq
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_ringEquiv_functionField_of_isIntegral_of_smoothOfRelativeDimension_one
+public import Theorems.Thm_AlgebraicCurve_CurveModel_finrank_H0_sectionsOf_invModule_prod_ker_tensor_module_prod_ker_eq_ell
+public import Theorems.Thm_AlgebraicGeometry_subsingleton_H1_and_finrank_H0_sectionsOf_tensor_invModule_pow_ker_of_isAlgEquivZero
+public import Theorems.Thm_AlgebraicCurve_RROpens_exists_injective_forall_forall_mem_ell_sub_sum_single_eq_one_of_lt_card
+public import Theorems.Thm_AlgebraicGeometry_GeometricallyIrreducible_of_irreducibleSpace_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_exists_injective_forall_subsingleton_H1_sectionsOf_tensor_of_isAlgEquivZero_of_lt_card
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I
 attribute [-instance] DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.acg ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt
@@ -217,7 +214,7 @@ theorem isInvertible_prod {X : Scheme.{u}} {ι : Type*} (s : Finset ι) (I : ι 
     (h : ∀ i ∈ s, (I i).IsInvertible) : (∏ i ∈ s, I i).IsInvertible := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using Scheme.IdealSheafData.isInvertible_top
+  | empty => exact Scheme.IdealSheafData.isInvertible_top
   | insert a s ha ih =>
     rw [Finset.prod_insert ha]
     exact (h a (Finset.mem_insert_self a s)).mul (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
@@ -240,7 +237,7 @@ theorem comap_prod_of_isIso {X Y : Scheme.{u}} (φ : Y ⟶ X) [IsIso φ] {ι : T
     (I : ι → X.IdealSheafData) : (∏ i ∈ s, I i).comap φ = ∏ i ∈ s, (I i).comap φ := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [Scheme.IdealSheafData.comap_top]
+  | empty => simp
   | insert a s ha ih => rw [Finset.prod_insert ha, Finset.prod_insert ha, comap_mul_of_isIso, ih]
 
 theorem ker_graphOver_eq_comap {K : Type u} [Field K] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of K)) [IsSeparated x]
@@ -394,7 +391,7 @@ theorem solution
     have key : ∀ s : Finset (Fin (r - g)), (∏ j ∈ s, (v j).1.ker).IsInvertible := by
       intro s
       induction s using Finset.induction_on with
-      | empty => simpa using Scheme.IdealSheafData.isInvertible_top
+      | empty => exact Scheme.IdealSheafData.isInvertible_top
       | insert j s hj ih =>
         rw [Finset.prod_insert hj]
         exact (Scheme.Hom.isInvertible_ker_of_comp_eq_id (v j).1 (v j).2).mul ih

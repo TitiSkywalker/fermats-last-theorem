@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_PhiGen
-import P2M.Util
-import P2M.Sol.S_ModularCurve_qTwist_nonToricPoint_of_pow_eq_one
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_PhiGen
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_qTwist_nonToricPoint_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve
 

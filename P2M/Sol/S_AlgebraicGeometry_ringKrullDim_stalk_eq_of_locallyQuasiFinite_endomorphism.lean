@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Ideal_height_eq_height_under_of_finiteType_of_isIntegral
-import Theorems.Thm_Algebra_trdeg_quotient_lt
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_height_eq_height_under_of_finiteType_of_isIntegral
+public import Theorems.Thm_Algebra_trdeg_quotient_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ringKrullDim_stalk_eq_of_locallyQuasiFinite_endomorphism
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ theorem height_eq_height_under_of_quasiFiniteAt
     intro a b hab
     apply (faithfulSMul_iff_algebraMap_injective A B).mp inferInstance
     have := congrArg (fun s : S' => (s : B)) hab
-    simpa using this
+    exact this
 
   let q₁ : Ideal S' := q.under S'
   haveI : q₁.IsPrime := Ideal.IsPrime.under S' q
@@ -58,7 +63,7 @@ theorem height_eq_height_under_of_quasiFiniteAt
       commutes' := fun s => by
         show Localization.awayMap S'.val.toRingHom r (algebraMap S' (Localization.Away r) s) =
           algebraMap B Br (S'.val.toRingHom s)
-        simp only [Localization.awayMap, IsLocalization.Away.map]
+        simp only [Localization.awayMap]
         exact IsLocalization.map_eq _ s }
   let eφ : Localization.Away r ≃ₐ[S'] Br := AlgEquiv.ofBijective φ hbij
   haveI : IsLocalization (Submonoid.powers r) Br :=
@@ -103,7 +108,7 @@ theorem injective_of_quasiFiniteAt_of_trdeg_eq
       commutes' := fun s => by
         show Localization.awayMap S'.val.toRingHom r (algebraMap S' (Localization.Away r) s) =
           algebraMap B Br (S'.val.toRingHom s)
-        simp only [Localization.awayMap, IsLocalization.Away.map]
+        simp only [Localization.awayMap]
         exact IsLocalization.map_eq _ s }
   haveI : IsLocalization (Submonoid.powers r) Br :=
     IsLocalization.isLocalization_of_algEquiv (Submonoid.powers r) (AlgEquiv.ofBijective φ hbij)
@@ -131,7 +136,7 @@ theorem injective_of_quasiFiniteAt_of_trdeg_eq
   let I : Ideal A := RingHom.ker (algebraMap A S')
   have hIB : RingHom.ker (algebraMap A B) = I := by
     ext a
-    simp only [I, RingHom.mem_ker]
+    simp only [I]
     exact ⟨fun h => Subtype.ext h, fun h => congrArg Subtype.val h⟩
   have hIbot : I ≠ ⊥ := fun h => hker (hIB.trans h)
   have hItop : I ≠ ⊤ := by

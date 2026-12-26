@@ -1,19 +1,16 @@
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Differentials
-import Theorems.Thm_AlgebraicCurve_exists_D_ne_zero
-import Theorems.Thm_AlgebraicCurve_CartierB_linearIndependent_of_cartier_fixed
-import Theorems.Thm_AlgebraicCurve_pDigits_existsUnique
-import Theorems.Thm_AlgebraicCurve_cartierOperator_existsUnique
-import Theorems.Thm_AlgebraicCurve_isRegularDiff_dlog_of_dvd_ord
-import Mathlib.FieldTheory.Perfect
-import Mathlib.Algebra.CharP.Algebra
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Nat.Find
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Data.Fintype.BigOperators
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_Differentials
+public import Theorems.Thm_AlgebraicCurve_exists_D_ne_zero
+public import Theorems.Thm_AlgebraicCurve_CartierB_linearIndependent_of_cartier_fixed
+public import Theorems.Thm_AlgebraicCurve_pDigits_existsUnique
+public import Theorems.Thm_AlgebraicCurve_cartierOperator_existsUnique
+public import Theorems.Thm_AlgebraicCurve_isRegularDiff_dlog_of_dvd_ord
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_finite_and_card_torsion_le_pow_finrank
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord AlgebraicCurve.KwCfx.kw_cfx_tau_coe AlgebraicCurve.kw_hwcd_dlog_zero AlgebraicCurve.kw_hwcd_mem_regularDifferentials_iff AlgebraicCurve.kw_hwcd_dlog_one AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply
@@ -155,7 +152,7 @@ private theorem exists_pow_eq_of_D_eq_zero [IsCurveOver K F] (p : ℕ) [Fact p.P
     intro j
     have h3 : (((j : ℕ) + 1 : ℕ) : F) * a j.succ = 0 := by
       have := congrFun hbz (Fin.castSucc j)
-      simpa [hb, Fin.snoc_castSucc] using this
+      simpa [hb] using this
     have h4 : (((j : ℕ) + 1 : ℕ) : F) ≠ 0 := by
       rw [Ne, CharP.cast_eq_zero_iff F (q + 1)]
       intro hdvd
@@ -273,7 +270,7 @@ private theorem finite_and_card_le_of_rawIndep_le {M : Type*} [AddCommGroup M]
   haveI hfinS : Finite ↥S := Finite.of_injective f hfinj
   refine ⟨Set.finite_coe_iff.mp hfinS, ?_⟩
   calc Nat.card S ≤ Nat.card (Fin m0 → Fin p) := Nat.card_le_card_of_injective f hfinj
-    _ = p ^ m0 := by simp [Nat.card_eq_fintype_card]
+    _ = p ^ m0 := by simp
     _ ≤ p ^ n := Nat.pow_le_pow_right hp.pos (hPle _ ⟨w, hwS, hwraw⟩)
 
 variable (K F) in
@@ -373,7 +370,7 @@ private theorem finite_and_card_torsion_le_pow_finrank_X [IsCurveOver K F] (p : 
       by_contra hne
       apply hne
       have h8 := congrArg (fun ω => (gfun c * (gfun c')⁻¹) • ω) hdlogr
-      simp only [smul_smul, mul_inv_cancel₀ hr0, one_smul, smul_zero] at h8
+      simp only [smul_smul, mul_inv_cancel₀ hr0, one_smul] at h8
       exact h8
     obtain ⟨s, hs⟩ := exists_pow_eq_of_D_eq_zero p x hDr
     have hs0 : s ≠ 0 := by

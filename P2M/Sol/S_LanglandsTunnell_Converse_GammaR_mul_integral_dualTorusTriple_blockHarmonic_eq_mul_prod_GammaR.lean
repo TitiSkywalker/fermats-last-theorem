@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
 
-import Theorems.Thm_LanglandsTunnell_integral_prod_eq_setIntegral_Ioi_setIntegral_Ioi_sum_reflections
-import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
-import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_dualQuadruple_and_torusTriple_blockHarmonic_of_mulConvGaussian_sheets
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_integral_prod_eq_setIntegral_Ioi_setIntegral_Ioi_sum_reflections
+public import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_dualQuadruple_and_torusTriple_blockHarmonic_of_mulConvGaussian_sheets
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_GammaR_mul_integral_dualTorusTriple_blockHarmonic_eq_mul_prod_GammaR
 
 set_option autoImplicit false
@@ -489,7 +492,7 @@ theorem solution
   rw [hK8]
   have hwre : 0 < (2 * s - cP - P₂.centralExponent + 1 + 1).re := by
     rw [hce]
-    simp only [Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.one_re, zero_mul, sub_zero]
+    simp only [Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.one_re, zero_mul]
     linarith
   have hΓne : Complex.Gammaℝ (2 * s - cP - P₂.centralExponent + 1 + 1) ≠ 0 := Complex.Gammaℝ_ne_zero_of_re_pos hwre
   have e0 : Complex.Gammaℝ ((u₀ - (μ₁ + μ₂) - 1) - (u₀ + cP + (μ₁ + μ₂) - 2 * s - 3) + μ₁ + μ₂) =

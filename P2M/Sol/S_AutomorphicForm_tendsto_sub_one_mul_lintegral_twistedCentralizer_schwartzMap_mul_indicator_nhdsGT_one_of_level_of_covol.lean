@@ -1,18 +1,14 @@
-import Theorems.Thm_AutomorphicForm_lintegral_twistedCentralizer_mul_indicator_mul_ideleNorm_det_rpow_eq_mul_lintegral_arch_mul_dedekindZeta_mul_prod_of_forall_le_mul_one_add_norm_rpow_neg
-import Theorems.Thm_AutomorphicForm_tendsto_sub_one_mul_archFactor_mul_dedekindZeta_mul_prod_nhdsGT_one_of_map_coe_eq_smul_withDensity_gram_of_covolume
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_norm_le_mul_norm_archIdent_sum_smul_mulVec_tmul_of_linearIndependent_of_span_eq
-import Theorems.Thm_AutomorphicForm_moduleFinite_and_continuousSMul_real_tensor_infiniteAdeleRing_and_continuous_algebraNorm_det
-import Theorems.Thm_AutomorphicForm_ne_top_of_isHaarMeasure_twistedCentralizer_of_map_coe_eq_smul
-import Definitions.Def_AutomorphicForm_TwistedCommutant
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_lintegral_twistedCentralizer_mul_indicator_mul_ideleNorm_det_rpow_eq_mul_lintegral_arch_mul_dedekindZeta_mul_prod_of_forall_le_mul_one_add_norm_rpow_neg
+public import Theorems.Thm_AutomorphicForm_tendsto_sub_one_mul_archFactor_mul_dedekindZeta_mul_prod_nhdsGT_one_of_map_coe_eq_smul_withDensity_gram_of_covolume
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_norm_le_mul_norm_archIdent_sum_smul_mulVec_tmul_of_linearIndependent_of_span_eq
+public import Theorems.Thm_AutomorphicForm_ne_top_of_isHaarMeasure_twistedCentralizer_of_map_coe_eq_smul
+public import Definitions.Def_AutomorphicForm_TwistedCommutant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_tendsto_sub_one_mul_lintegral_twistedCentralizer_schwartzMap_mul_indicator_nhdsGT_one_of_level_of_covol
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] LT.LatticeTree.IntegralAut.refl_toField LT.LatticeTree.vecPair_one LT.LatticeTree.IntegralAut.mk.sizeOf_spec LT.LatticeTree.galVec_refl LT.LatticeTree.mulVecPair_zero LT.LatticeTree.galVec_apply LT.LatticeTree.vecPair_zero LT.LatticeTree.IntegralAut.refl_toBase LT.LatticeTree.scalarGL_coe LT.LatticeTree.IntegralAut.mk.injEq LT.LatticeTree.IntegralAut.comp_toBase_apply LT.LatticeTree.IntegralAut.unitMap_coe LT.LatticeTree.latticeGal_refl LT.LatticeTree.gammaZero_coe LT.LatticeTree.Vertex.act_mk LT.LatticeTree.Vertex.galAct_mk LT.LatticeTree.transvectionGate_coe LT.LatticeTree.mulVecPair_one LT.LatticeTree.diagSnd_coe LT.LatticeTree.unitOfNeZero_coe LT.LatticeTree.IntegralAut.comp_toField_apply LT.LatticeTree.mulVecLinR_apply
@@ -300,8 +296,7 @@ theorem solution
     exact (ENNReal.continuous_ofReal.comp (Complex.continuous_re.comp (g.continuous.comp hcontA))).measurable
 
   obtain ⟨Cb, hCb⟩ : ∃ Cb : ℝ, ∀ y, ‖g y‖ ≤ Cb :=
-    ⟨‖g.toBoundedContinuousFunction‖, fun y => by
-      simpa using g.toBoundedContinuousFunction.norm_coe_le_norm y⟩
+    ⟨‖g.toBoundedContinuousFunction‖, fun y => g.toBoundedContinuousFunction.norm_coe_le_norm y⟩
   have hGC : ∀ X, G X ≤ ENNReal.ofReal Cb := by
     intro X
     simp only [hG]
@@ -447,7 +442,7 @@ theorem solution
           (AutomorphicForm.sigmaTensor K L (InfiniteAdeleRing K) σ) ∘ (AutomorphicForm.tensorArchHom K L) := by
         funext z; exact AutomorphicForm.tensorArchHom_sigmaTensor K L σ z
       rw [hσ, ← Matrix.map_map] at h2
-      simp only [hDinf, Set.mem_setOf_eq]
+      simp only [hDinf]
       exact h2
 
     have hcol : ∀ (t : ↥(AutomorphicForm.twistedCentralizer K L (AdeleRing (𝓞 K) K) σ (Matrix.GeneralLinearGroup.map
@@ -497,7 +492,7 @@ theorem solution
               (t : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K))) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)).mulVec
             fun i => algebraMap L (AdeleRing (𝓞 L) L) (v i)) i).2) ∈ U
     · simp only [Set.indicator_of_mem hU, mul_one]
-    · simp only [Set.indicator_of_notMem hU, mul_zero, Complex.zero_re, ENNReal.ofReal_zero, zero_mul]
+    · simp only [Set.indicator_of_notMem hU, mul_zero, Complex.zero_re, ENNReal.ofReal_zero]
 
   have hcov : (ENNReal.ofReal (Real.sqrt |(Matrix.of fun i j : Fin n₂ =>
                   Algebra.trace ℝ (L ⊗[K] InfiniteAdeleRing K) (Matrix.trace (e₂ i * e₂ j))).det|) *
@@ -523,4 +518,4 @@ theorem solution
   refine (Filter.tendsto_congr' ?_).2 hlim
   filter_upwards [self_mem_nhdsWithin] with s' hs'
   have hs' : 1 < s' := hs'
-  rw [hbridge s', hZ s' hs' (by simpa only [hDinf] using hdecay s' hs')]
+  rw [hbridge s', hZ s' hs' (by simpa only using hdecay s' hs')]

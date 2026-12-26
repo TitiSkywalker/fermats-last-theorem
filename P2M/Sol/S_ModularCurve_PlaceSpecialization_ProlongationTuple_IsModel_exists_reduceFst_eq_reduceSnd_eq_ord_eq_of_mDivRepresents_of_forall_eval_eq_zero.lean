@@ -1,32 +1,31 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_IncidenceSystem
-import Definitions.Def_MDivRepresents
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
-import Theorems.Thm_PowerSeries_coeff_eq_coeff_of_forall_coeff_eval_eq_zero
-import Theorems.Thm_AlgebraicCurve_Place_mk_taylorCoeff_aeval
-import Theorems.Thm_MvPolynomial_coeff_aeval_optionElim_C_add_X_sum_monomial_eq
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_eq_taylorCoeff_inv_of_forall_sum_antidiagonal_eq
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_add
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_smul
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_mul
-import Theorems.Thm_AlgebraicCurve_Place_mk_taylorCoeff_eq_C_add_X
-import Theorems.Thm_AlgebraicCurve_Place_forall_lt_taylorCoeff_eq_zero_iff_le_ord
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jFun_sub_pos_of_isAffineGeomPlace_reduceFst
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jQFun_sub_pos_of_isAffineGeomPlace_reduceSnd
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jNFun_sub_pos_of_isAffineGeomPlace_reduceFst
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jNQFun_sub_pos_of_isAffineGeomPlace_reduceSnd
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_isStrictFst_reduceFst_eq_ord_jFun_sub_eq_one
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_isStrictFst_reduceFst_eq_ord_jNFun_sub_eq_one
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_isStrictSnd_reduceSnd_eq_ord_jQFun_sub_eq_one
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_isStrictSnd_reduceSnd_eq_ord_jNQFun_sub_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_IncidenceSystem
+public import Definitions.Def_MDivRepresents
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+public import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
+public import Theorems.Thm_PowerSeries_coeff_eq_coeff_of_forall_coeff_eval_eq_zero
+public import Theorems.Thm_AlgebraicCurve_Place_mk_taylorCoeff_aeval
+public import Theorems.Thm_MvPolynomial_coeff_aeval_optionElim_C_add_X_sum_monomial_eq
+public import Theorems.Thm_AlgebraicCurve_Place_eq_taylorCoeff_inv_of_forall_sum_antidiagonal_eq
+public import Theorems.Thm_AlgebraicCurve_Place_forall_lt_taylorCoeff_eq_zero_iff_le_ord
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jFun_sub_pos_of_isAffineGeomPlace_reduceFst
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jQFun_sub_pos_of_isAffineGeomPlace_reduceSnd
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jNFun_sub_pos_of_isAffineGeomPlace_reduceFst
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jNQFun_sub_pos_of_isAffineGeomPlace_reduceSnd
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_isStrictFst_reduceFst_eq_ord_jFun_sub_eq_one
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_isStrictFst_reduceFst_eq_ord_jNFun_sub_eq_one
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_isStrictSnd_reduceSnd_eq_ord_jQFun_sub_eq_one
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_isStrictSnd_reduceSnd_eq_ord_jNQFun_sub_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_reduceFst_eq_reduceSnd_eq_ord_eq_of_mDivRepresents_of_forall_eval_eq_zero
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ
@@ -234,7 +233,7 @@ theorem aeval_eq_eval_optionEquivLeft {R : Type*} [CommRing R] {σ τ : Type*} {
   have hΦ : ∀ H', Φ H' = ((optionEquivLeft R τ (rename e.symm H')).map
       (aeval (fun t => g (e (some t))) : MvPolynomial τ R →ₐ[R] S).toRingHom).eval (g (e none)) := by
     intro H'
-    simp only [Φ, ev, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe]
+    simp only [Φ, ev, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe]
     rw [Polynomial.eval_map]
     rfl
   rw [← hΦ]
@@ -358,7 +357,7 @@ theorem jet_eq_taylorCoeff_of_branch {K F : Type*} [Field K] [Field F] [Algebra 
   set Y₂ : PowerSeries K := PowerSeries.mk fun n => if h : n < m then w 1 ⟨n, h⟩ else 0 with hY₂def
   have hYcoeff : ∀ j (i : Fin m), PowerSeries.coeff (i : ℕ) (![Y, Y₂] j) = w j i := by
     intro j i
-    fin_cases j <;> simp [hYdef, hY₂def, PowerSeries.coeff_mk, i.2]
+    fin_cases j <;> simp [hYdef, hY₂def, PowerSeries.coeff_mk]
   have hcand : ∀ r, r < m → PowerSeries.coeff r (f.eval Y) = 0 := by
     intro r hr
     rw [hf, hiso]
@@ -366,7 +365,7 @@ theorem jet_eq_taylorCoeff_of_branch {K F : Type*} [Field K] [Field F] [Algebra 
         = aeval (fun o : Option (Fin 2) => Option.elim o (PowerSeries.C a + PowerSeries.X) ![Y, Y₂]) H := by
       refine aeval_congr_of_not_mem_vars H (some 1) hvars _ _ fun o ho => ?_
       rcases o with _ | j
-      · rw [Function.update_of_ne (by simp), hSer]; simp only [Option.elim]; exact hz
+      · rw [Function.update_of_ne (by simp), hSer]; simp only; exact hz
       · fin_cases j
         · simp
         · exact absurd rfl ho
@@ -461,7 +460,7 @@ theorem jet_eq_taylorCoeff_of_branch_snd {K F : Type*} [Field K] [Field F] [Alge
   set Y : PowerSeries K := PowerSeries.mk fun n => if h : n < m then w 1 ⟨n, h⟩ else 0 with hYdef
   have hYcoeff : ∀ j (i : Fin m), PowerSeries.coeff (i : ℕ) (![Y₁, Y] j) = w j i := by
     intro j i
-    fin_cases j <;> simp [hYdef, hY₁def, PowerSeries.coeff_mk, i.2]
+    fin_cases j <;> simp [hYdef, hY₁def, i.2]
   have hcand : ∀ r, r < m → PowerSeries.coeff r (f.eval Y) = 0 := by
     intro r hr
     rw [hf, hiso]
@@ -556,7 +555,7 @@ theorem sigma_eq_taylorCoeff_inv {K F : Type*} [Field K] [Field F] [Algebra K F]
   have e := hres r r.2
   simp only [hσ'] at e
   rw [dif_pos r.2] at e
-  simpa using e
+  exact e
 
 theorem smul_mem' {K F : Type*} [Field K] [Field F] [Algebra K F] (w : Place K F) (c : K) {f : F}
     (hf : f ∈ w.toValuationSubring) : c • f ∈ w.toValuationSubring := by
@@ -661,7 +660,7 @@ theorem eval_zero_substAt {g m' : ℕ} {A' : Type*} [CommRing A'] (Pt : Incidenc
   rcases o with _ | j
   · simp [IncidenceSystem.coordAt, IncidenceSystem.Data.ptCoord]
   · simp only [IncidenceSystem.coordAt, IncidenceSystem.Data.ptCoord, Option.elim, IncidenceSystem.wpoly,
-      Polynomial.eval_finset_sum, Polynomial.eval_monomial]
+      Polynomial.eval_finset_sum]
     rw [Finset.sum_eq_single (0 : Fin (m' + 1))]
     · simp
     · intro r _ hr
@@ -974,7 +973,7 @@ theorem point_core {L F : Type*} [Field L] [Field F] [Algebra L F] {A : Valuatio
     · rw [hcc]; simp only [Option.elim, one_mul]
       rw [← Polynomial.coeff_map, Polynomial.map_mul]
     · refine Finset.sum_congr rfl fun k' _ => ?_
-      rw [hcc]; simp only [Option.elim, map_mul]
+      rw [hcc]; simp only [map_mul]
       rw [← Polynomial.coeff_map, Polynomial.map_mul]
       rfl
 
@@ -1483,7 +1482,7 @@ theorem roots_main
         + (Finsupp.single (Q₁' i₁) (1 : ℤ)) Qpp + (m' : ℤ) * (Finsupp.single (Q₁ i₁) (1 : ℤ)) Qpp) := by
     intro i₁
     obtain ⟨z, y₁, y₂, τ, ha, hb, hvars, hc1, hc2, hc3, hd, -, -, -, he, hf⟩ := hpts (finSumFinEquiv (Sum.inl i₁))
-    simp only [Equiv.symm_apply_apply, Sum.elim_inl] at ha hc1 hc2 hc3
+    simp only [Equiv.symm_apply_apply] at ha hc1 hc2 hc3
     exact point_fst P hqN R hR Q₁ Q₂ Q₁' Q₂' hT₁ hT₁aff hQ₁ hQ₁' hred₁ m' h hh₁ Dt Pt hPt hroot i₁ z y₁ y₂ τ
       ha hb hvars hc1 hc2 hc3 hd he hf
   have H2 : ∀ i₂ : Fin d₂, ∃ Qpp : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)), P.IsStrictSnd Qpp ∧ P.reduceSnd Qpp = P.reduceSnd (Q₂ i₂) ∧

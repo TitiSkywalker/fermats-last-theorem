@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_FormallyEtale_exists_baseChange_algEquiv_of_isReduced_zmodp
-import Theorems.Thm_Algebra_FormallyEtale_existsUnique_algHom_baseChange_eq_of_module_finite_free_zmodp
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_FormallyEtale_exists_baseChange_algEquiv_of_isReduced_zmodp
+public import Theorems.Thm_Algebra_FormallyEtale_existsUnique_algHom_baseChange_eq_of_module_finite_free_zmodp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_formallyEtale_bialgEquiv_baseChange_zmodp
 
 set_option autoImplicit false

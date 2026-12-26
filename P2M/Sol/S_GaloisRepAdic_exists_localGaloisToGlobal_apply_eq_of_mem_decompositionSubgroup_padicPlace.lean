@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_ValuationSubring_decompositionSubgroup_padicPlace_le_closure_range_localGaloisToGlobal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Theorems.Thm_ValuationSubring_decompositionSubgroup_padicPlace_le_closure_range_localGaloisToGlobal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_exists_localGaloisToGlobal_apply_eq_of_mem_decompositionSubgroup_padicPlace
 
 set_option autoImplicit false

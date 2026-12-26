@@ -1,18 +1,22 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Theorems.Thm_AlgebraicCurve_exists_genus_riemannIndex_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
-import Theorems.Thm_AlgebraicCurve_ell_le_ell_sub_single_add_deg
-import Theorems.Thm_AlgebraicCurve_indexOfSpecialty_eq_finrank_H1
-import Theorems.Thm_AlgebraicCurve_lSpace_eq_bot_of_degree_neg
-import Theorems.Thm_AlgebraicCurve_Place_finite_setOf_deg_eq
-import Theorems.Thm_AlgebraicCurve_Place_ord_eq_zero_of_isAlgebraic
-import Theorems.Thm_AlgebraicCurve_exists_constantFieldExtension_of_finite
-import Theorems.Thm_AlgebraicCurve_genusFF_eq_of_constantFieldExtension_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_card_places_deg_one_eq_sum_divisors_of_constantFieldExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_exists_genus_riemannIndex_of_isCurveOver
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
+public import Theorems.Thm_AlgebraicCurve_ell_le_ell_sub_single_add_deg
+public import Theorems.Thm_AlgebraicCurve_indexOfSpecialty_eq_finrank_H1
+public import Theorems.Thm_AlgebraicCurve_lSpace_eq_bot_of_degree_neg
+public import Theorems.Thm_AlgebraicCurve_Place_finite_setOf_deg_eq
+public import Theorems.Thm_AlgebraicCurve_Place_ord_eq_zero_of_isAlgebraic
+public import Theorems.Thm_AlgebraicCurve_exists_constantFieldExtension_of_finite
+public import Theorems.Thm_AlgebraicCurve_genusFF_eq_of_constantFieldExtension_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_card_places_deg_one_eq_sum_divisors_of_constantFieldExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_sum_divisors_mul_card_places_lt_of_even
 attribute [-instance] AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord AlgebraicCurve.TranscendenceTower.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.injEq AlgebraicCurve.TranscendenceTower.mk.injEq AlgebraicCurve.PoleDivisorPackage.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.sizeOf_spec AlgebraicCurve.PoleDivisorPackage.mk.injEq AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut AlgebraicCurve.SemilinearAut.torsionRep_apply AlgebraicCurve.SemilinearAut.toRingAut_one AlgebraicCurve.SemilinearAut.deg_smul AlgebraicCurve.SemilinearAut.degree_smul AlgebraicCurve.SemilinearAut.coe_degZeroSMulHom AlgebraicCurve.SemilinearAut.baseAut_mul AlgebraicCurve.SemilinearAut.coe_smulValuationSubringEquiv_apply
@@ -245,7 +249,7 @@ theorem riemann_ellQ [PerfectField K] [Algebra.EssFiniteType K F]
     j + 1 ≤ ellQ Q j + genusFF K F := by
   have h := riemann_inequality hC (Finsupp.single Q (j : ℤ))
   rw [Divisor.degree_single, hQ] at h
-  simp only [Nat.cast_one, mul_one] at h
+  simp only [Nat.cast_one] at h
   unfold ellQ
   omega
 
@@ -355,8 +359,7 @@ theorem card_le_of_fn (Q : Place k F) {R : ℕ} {x : F} (hx0 : x ≠ 0)
     rw [hEv]
     by_cases hvQ : v = Q
     · subst hvQ
-      simp only [if_true, Finset.mem_erase, ne_eq, not_true_eq_false, false_and, if_false,
-        sub_zero]
+      simp only [if_true, Finset.mem_erase, ne_eq, not_true_eq_false, false_and, sub_zero]
       exact hxL'.1
     · rw [if_neg hvQ, zero_sub]
       by_cases hvS : v ∈ S.erase Q
@@ -373,7 +376,7 @@ theorem card_le_of_fn (Q : Place k F) {R : ℕ} {x : F} (hx0 : x ≠ 0)
     exact hx0 hxE
   have hdegE : Divisor.degree E = (R : ℤ) - (S.erase Q).card := by
     rw [hE, map_sub, map_sum, Divisor.degree_single, hS Q hQS]
-    simp only [Nat.cast_one, mul_one, sub_right_inj]
+    simp only [Nat.cast_one, mul_one]
     rw [Finset.sum_congr rfl fun P hP => by
       rw [Divisor.degree_single, hS P (Finset.mem_of_mem_erase hP)]]
     simp
@@ -423,7 +426,7 @@ theorem exists_fn (hC : ConstantsAreBase k F) (Q : Place k F) (hQ : Q.deg = 1)
       simp only [Nat.cast_zero, Finsupp.single_zero]
       exact one_mem_lSpace_zero
     · have hi' : ellQ Q (i + 1) = ellQ Q i + 1 := by
-        simp only [hJ, jumps, Finset.mem_filter, Finset.mem_range] at hi; exact hi.2
+        simp only [hJ, jumps, Finset.mem_filter] at hi; exact hi.2
       exact exists_of_ellQ_lt hC Q (by omega)
   choose! u huL hu0 huo using hwit
 
@@ -489,12 +492,12 @@ theorem exists_fn (hC : ConstantsAreBase k F) (Q : Place k F) (hQ : Q.deg = 1)
     · exfalso
       have : (q₀ : ℤ) * 1 ≤ (q₀ : ℤ) * (Q.ord (z b' : F) - Q.ord (z b : F)) :=
         mul_le_mul_of_nonneg_left (by omega) (by positivity)
-      nlinarith
+      linarith
     · rw [heq] at h; linarith
     · exfalso
       have : (q₀ : ℤ) * 1 ≤ (q₀ : ℤ) * (Q.ord (z b : F) - Q.ord (z b' : F)) :=
         mul_le_mul_of_nonneg_left (by omega) (by positivity)
-      nlinarith
+      linarith
   have hex : ∃ b : ↥T, (z b : F) ≠ 0 := by
     by_contra hall
     push Not at hall
@@ -534,7 +537,7 @@ theorem exists_fn (hC : ConstantsAreBase k F) (Q : Place k F) (hQ : Q.deg = 1)
     rw [nsmul_eq_mul]
     have := hTle b b.2
     push_cast
-    nlinarith
+    linarith
 
   refine ⟨x, hx0, hxL, fun P hP hPQ => ?_⟩
   have huP : ∀ b : ↥T, P.adicValuation (u b) ≤ 1 := fun b =>
@@ -593,19 +596,19 @@ theorem card_places_deg_one_lt [Algebra.EssFiniteType k F]
   have hA : (ellQ Q m : ℤ) = m + 1 - g' := by have := hexact m h2g'; omega
   have hB : (ellQ Q n : ℤ) = n + 1 - g' := by have := hexact n (by omega); omega
   have hCt : (ellQ Q ((m + 1) * m + n) : ℤ) = (m + 1) * m + n + 1 - g' := by
-    have := hexact ((m + 1) * m + n) (by nlinarith); push_cast at this ⊢; linarith
+    have := hexact ((m + 1) * m + n) (by linarith); push_cast at this ⊢; linarith
   have hkey : ellQ Q ((m + 1) * m + n) < ellQ Q m * ellQ Q n := by
     zify
     rw [hA, hB, hCt]
     subst hn
     zify at hgm
     push_cast
-    nlinarith [hgm]
+    linarith [hgm]
   obtain ⟨x, hx0, hxL, hxP⟩ := exists_fn hC Q hQ (m + 1) m n hq₀ (by omega) hkey
   have hmain := card_le_of_fn Q hx0 hxL hxP S hSdeg hQS
   subst hn
   have : (m + 1) * g' ≤ (m + 1) * g := Nat.mul_le_mul_left _ hg'B
-  nlinarith [hmain, this]
+  linarith [hmain, this]
 
 end Main
 

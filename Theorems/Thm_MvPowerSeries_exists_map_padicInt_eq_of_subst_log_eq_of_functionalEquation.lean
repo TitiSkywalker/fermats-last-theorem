@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import P2M.Util
-import P2M.Sol.S_MvPowerSeries_exists_map_padicInt_eq_of_subst_log_eq_of_functionalEquation
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import P2M.Util
+public import P2M.Sol.S_MvPowerSeries_exists_map_padicInt_eq_of_subst_log_eq_of_functionalEquation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

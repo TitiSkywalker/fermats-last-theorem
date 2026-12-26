@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_mem_and_evalAt_eq_iff_ord_sub_algebraMap_pos
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ theorem mem_of_ord_nonneg {f : F} (h : 0 ≤ v.ord f) : f ∈ v.toValuationSubri
     have h1 : ((u⁻¹ : v.toValuationSubringˣ) : v.toValuationSubring) * ⟨f⁻¹, hinv⟩ = 1 := by rw [← hu, Units.inv_mul]
     have h2 : (((u⁻¹ : v.toValuationSubringˣ) : v.toValuationSubring) : F) * f⁻¹ = 1 := by
       have := congrArg (fun z : v.toValuationSubring => (z : F)) h1
-      simpa using this
+      exact this
     have h3 : (((u⁻¹ : v.toValuationSubringˣ) : v.toValuationSubring) : F) = f := by
       have := congrArg (· * f) h2
       simpa [mul_assoc, inv_mul_cancel₀ hf0] using this

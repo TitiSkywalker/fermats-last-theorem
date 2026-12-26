@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_ModularCurve_qExpand_image_intFormRatiosC_subset
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
+public import Theorems.Thm_ModularCurve_qExpand_image_intFormRatiosC_subset
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpand_jqModC_mem_intFormRatiosC_gammaH
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -22,8 +27,7 @@ theorem exists_conj_of_mem_gammaH (N N' : ℕ) [NeZero N] [NeZero N'] (hN' : N' 
       ((N' : ℤ) * (γ₀ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0) ∧
       ((γ₀ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 = (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1) := by
   have h0 : γ ∈ CongruenceSubgroup.Gamma0 N := CohCarrier.GammaH_le_Gamma0 (M := N) H hγ
-  have hc : ((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ZMod N) = 0 := by
-    simpa using (CongruenceSubgroup.Gamma0_mem).mp h0
+  have hc : ((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ZMod N) = 0 := (CongruenceSubgroup.Gamma0_mem).mp h0
   have hdvdN : (N : ℤ) ∣ (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ N).mp hc
   have hdvd : (N' : ℤ) ∣ (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 := (Int.natCast_dvd_natCast.mpr hN').trans hdvdN
   obtain ⟨c, hcdef⟩ := hdvd

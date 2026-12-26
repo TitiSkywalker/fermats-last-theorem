@@ -1,18 +1,22 @@
-import Theorems.Thm_LanglandsTunnell_eq_mul_cpow_mul_exp_of_mellin_eq_archFactor_discrete
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import P2M.Util
+module
+public import Theorems.Thm_LanglandsTunnell_eq_mul_cpow_mul_exp_of_mellin_eq_archFactor_discrete
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_archWhittaker_profile_eq_zero_and_eq_two_mul_cpow_mul_exp_of_discrete
 
 set_option autoImplicit false
@@ -49,7 +53,7 @@ theorem solution
     rw [Units.continuous_iff]
     constructor
     · refine continuous_matrix fun i j => ?_
-      fin_cases i <;> fin_cases j <;> simp [diagOne] <;> fun_prop
+      fin_cases i <;> fin_cases j <;> simp <;> fun_prop
     · refine continuous_matrix fun i j => ?_
       fin_cases i <;> fin_cases j <;> simp [diagOne] <;>
         first
@@ -92,5 +96,5 @@ theorem solution
   intro t ht
   have h := LanglandsTunnell.eq_mul_cpow_mul_exp_of_mellin_eq_archFactor_discrete uP nP hnP
     (fun t : ℝ => Wr par₀ default t) hWc hneg hMel t ht
-  simpa using h
+  exact h
 

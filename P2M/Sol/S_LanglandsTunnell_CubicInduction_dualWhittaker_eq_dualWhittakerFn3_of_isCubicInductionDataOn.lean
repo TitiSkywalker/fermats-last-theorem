@@ -1,10 +1,15 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
-import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_dualWhittaker_eq_dualWhittakerFn3_of_isCubicInductionDataOn
 
 set_option autoImplicit false
@@ -25,7 +30,7 @@ private theorem longWeyl3_mul_longWeyl3 : (longWeyl3 : GL (Fin 3) A) * longWeyl3
 private theorem transposeInv3_mul (g h : GL (Fin 3) A) :
     transposeInv3 (g * h) = transposeInv3 g * transposeInv3 h := by
   refine Units.ext ?_
-  simp [transposeInv3, mul_inv_rev, Matrix.transpose_mul]
+  simp [transposeInv3, mul_inv_rev]
 
 private theorem transposeInv3_upperUnipotent3 (x y z : A) :
     transposeInv3 (upperUnipotent3 x y z)
@@ -48,7 +53,7 @@ private theorem upperUnipotent3_mul_upperUnipotent3 (x y z x' y' z' : A) :
       = upperUnipotent3 (x + x') (y + y') (z + z' + x * y') := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 end Algebra
 
@@ -59,7 +64,7 @@ private theorem globalPointsGL_longWeyl3 :
       = (longWeyl3 : GL (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [globalPointsGL, Matrix.GeneralLinearGroup.map, longWeyl3]
+    simp [globalPointsGL, longWeyl3]
 
 private theorem globalPointsGL_upperUnipotent3 (a b c : ℚ) :
     globalPointsGL 3 (𝓞 ℚ) ℚ (upperUnipotent3 a b c)
@@ -271,7 +276,7 @@ private theorem continuous_upperUnipotent3_mul (w : AdelicGL 3 (𝓞 ℚ) ℚ) :
   refine Continuous.mul ?_ continuous_const
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
 
@@ -395,7 +400,7 @@ private theorem continuous_swapped_triple (Φ : AdelicGL 3 (𝓞 ℚ) ℚ → �
   refine Continuous.mul ?_ continuous_const
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
 
@@ -472,7 +477,7 @@ private theorem continuous_slice_right (Φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) 
   refine Continuous.mul ?_ continuous_const
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
 
@@ -510,7 +515,7 @@ private theorem integral_integral_swap_box (Φ : AdelicGL 3 (𝓞 ℚ) ℚ → �
       simp_rw [show ∀ y : 𝔸, -(y + x) = -(x + y) from fun y => by rw [add_comm]]
       refine integral_mul_char_eq_zero_of_not_continuous D U gen ψ hψ x _ ?_
       exact (continuous_slice_right Φ hΦ w x).stronglyMeasurable.integral_prod_right'
-    simp only [hL, hR, MeasureTheory.integral_zero]
+    simp only [hL, hR]
 
 end BoxIntegral
 

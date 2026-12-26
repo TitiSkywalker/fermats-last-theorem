@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TangentSpace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_dualLift_unipotentOn_iff_exists_cochain_eq_sub_conj
 
 set_option autoImplicit false
@@ -185,7 +191,7 @@ theorem exists_eq_sub_conj_of_sq_eq_zero (hV : Module.finrank k V = 2)
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_two,
-      Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Fin.isValue, Fin.zero_eta,
+      Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Fin.zero_eta,
       Fin.mk_one] <;> ring
 
 end TwoByTwo

@@ -1,8 +1,12 @@
-import Definitions.Def_LatticeTreeBaseChange
-import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import P2M.Util
+module
+public import Definitions.Def_LatticeTreeBaseChange
+public import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
+public import Mathlib.RingTheory.Polynomial.RationalRoot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_fixedVertexSet_eq_setOf_exists_isWithin_one_of_coe_eq_one_add_smul_of_isUnit_det
 
 set_option autoImplicit false
@@ -19,7 +23,7 @@ variable {R K : Type} [CommRing R] [Field K] [Algebra R K]
 theorem mul_self_eq (M : Matrix (Fin 2) (Fin 2) K) :
     M * M = M.trace • M - M.det • (1 : Matrix (Fin 2) (Fin 2) K) := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
+    simp [Matrix.mul_apply, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
 
 theorem mulVec_mulVec_self (M : Matrix (Fin 2) (Fin 2) K) (x : Fin 2 → K) :
     M *ᵥ (M *ᵥ x) = M.trace • (M *ᵥ x) - M.det • x := by
@@ -35,12 +39,12 @@ def T (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (i : ℕ) : Matrix (Fin 2) (Fin 2)
 
 theorem trace_T (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (i : ℕ) :
     (T (K := K) ϖ Y i).trace = algebraMap R K (ϖ ^ i * Y.trace) := by
-  simp only [T, Matrix.trace_fin_two, Matrix.smul_apply, Matrix.map_apply, map_add, map_mul, map_pow, smul_eq_mul]
+  simp only [T, Matrix.trace_fin_two, Matrix.smul_apply, Matrix.map_apply, map_add, map_mul, map_pow]
   ring
 
 theorem det_T (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (i : ℕ) :
     (T (K := K) ϖ Y i).det = algebraMap R K (ϖ ^ (2 * i) * Y.det) := by
-  simp only [T, Matrix.det_fin_two, Matrix.smul_apply, Matrix.map_apply, map_sub, map_mul, map_pow, smul_eq_mul]
+  simp only [T, Matrix.det_fin_two, Matrix.smul_apply, Matrix.map_apply, map_sub, map_mul, map_pow]
   ring
 
 def dOne (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (i : ℕ) : R := 1 + ϖ ^ i * Y.trace + ϖ ^ (2 * i) * Y.det
@@ -49,7 +53,7 @@ theorem det_one_add_T (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (i : ℕ) :
     (1 + T (K := K) ϖ Y i).det = algebraMap R K (dOne ϖ Y i) := by
   simp only [T, dOne, Matrix.det_fin_two, Matrix.add_apply, Matrix.smul_apply, Matrix.map_apply,
     Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0),
-    Matrix.trace_fin_two, map_add, map_mul, map_pow, map_sub, map_one, smul_eq_mul]
+    Matrix.trace_fin_two, map_add, map_mul, map_pow, map_sub, map_one]
   ring
 
 end General
@@ -88,7 +92,7 @@ theorem latticeMap_eq_of_stable {ϖ : R} (hϖ : Irreducible ϖ) (Y : Matrix (Fin
     have hHy₀ : (h : Matrix (Fin 2) (Fin 2) K) *ᵥ y₀ = algebraMap R K (dOne ϖ Y i) • x := by
       rw [hy₀, hh, Matrix.add_mulVec, Matrix.one_mulVec, Matrix.mulVec_sub, Matrix.mulVec_smul, mulVec_mulVec_self,
         trace_T, det_T]
-      simp only [dOne, map_add, map_mul, map_pow, map_one]
+      simp only [dOne, map_mul, map_pow, map_one]
       module
     refine mem_latticeMap.mpr ⟨algebraMap R K ((u⁻¹ : Rˣ) : R) • y₀, algebraMap_smul_mem L hy₀L _, ?_⟩
     rw [Matrix.mulVec_smul, hHy₀, smul_smul, ← map_mul, ← hu, Units.inv_mul, map_one, one_smul]
@@ -191,7 +195,7 @@ theorem det_bY (b : R) (Y : Matrix (Fin 2) (Fin 2) R) :
     (b • (1 : Matrix (Fin 2) (Fin 2) R) + Y).det = b ^ 2 + b * Y.trace + Y.det := by
   simp only [Matrix.det_fin_two, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply_eq,
     Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0),
-    Matrix.trace_fin_two, smul_eq_mul]
+    Matrix.trace_fin_two]
   ring
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
@@ -228,7 +232,7 @@ theorem latticeMap_eq_of_stable_bY (Y : Matrix (Fin 2) (Fin 2) R) (b : R)
     have hHy₀ : (h : Matrix (Fin 2) (Fin 2) K) *ᵥ y₀ = algebraMap R K ((b • (1 : Matrix (Fin 2) (Fin 2) R) + Y).det) • x := by
       rw [hy₀, hh, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, Matrix.mulVec_sub, Matrix.mulVec_smul,
         mulVec_mulVec_self, trace_YK, det_YK, det_bY, smul_sub]
-      simp only [map_add, map_mul, map_pow]
+      simp only [map_add, map_pow]
       module
     refine mem_latticeMap.mpr ⟨algebraMap R K ((u⁻¹ : Rˣ) : R) • y₀, algebraMap_smul_mem L hy₀L _, ?_⟩
     rw [Matrix.mulVec_smul, hHy₀, smul_smul, ← map_mul, ← hu, Units.inv_mul, map_one, one_smul]

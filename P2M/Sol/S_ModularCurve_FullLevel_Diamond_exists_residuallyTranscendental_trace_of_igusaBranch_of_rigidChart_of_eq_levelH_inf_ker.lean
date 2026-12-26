@@ -1,23 +1,21 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_JqCoeff
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
 
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_qExpand_mem_and_apply_eq_of_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
-import Theorems.Thm_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
-import P2M.Util
+public import Theorems.Thm_ModularCurve_FullLevel_Diamond_qExpand_mem_and_apply_eq_of_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
+public import Theorems.Thm_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_exists_residuallyTranscendental_trace_of_igusaBranch_of_rigidChart_of_eq_levelH_inf_ker
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.qExpandAlgHomC_apply ModularCurve.ProjectiveLine.map_mk ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ
@@ -43,7 +41,7 @@ theorem isUnit_mk_iff {K : Type} [Field K] (O : Subring K) (x : K) (hx : x ∈ O
     refine ⟨((u⁻¹ : (↥O)ˣ) : ↥O), ((u⁻¹ : (↥O)ˣ) : ↥O).2, ?_⟩
     have h := congrArg (fun z : ↥O => (z : K)) u.mul_inv
     rw [hu] at h
-    simpa using h
+    exact h
   · rintro ⟨y, hy, hxy⟩
     exact IsUnit.of_mul_eq_one (b := (⟨y, hy⟩ : ↥O)) (Subtype.ext hxy)
 

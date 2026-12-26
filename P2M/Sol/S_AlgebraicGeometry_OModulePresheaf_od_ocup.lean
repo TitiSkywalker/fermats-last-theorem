@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechOrdered
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechOrdered
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_od_ocup
 
 set_option autoImplicit false
@@ -79,7 +85,7 @@ theorem face_front_last :
   funext i
   show s ⟨((Fin.last (a + 1)).succAbove i).1, _⟩ = s ⟨i.1, _⟩
   apply congrArg s; apply Fin.ext
-  simp [Fin.succAbove_last]
+  simp
 
 theorem face_back_zero :
     K.oface (K.obackFace a (b + 1) (n + 1) (by omega) s) 0 = K.obackFace (a + 1) b (n + 1) (by omega) s := by
@@ -118,7 +124,7 @@ theorem res_cup {a b c : ℕ} (h : a + b = c) (α : (OModulePresheaf.unit π).oc
       Aval K s (K.ofrontFace a b c h t) (ht.trans (K.ointer_le_ointer_ofrontFace a b c h t)) α •
         Bval F K s (K.obackFace a b c h t) (ht.trans (K.ointer_le_ointer_obackFace a b c h t)) β := by
   rw [OModulePresheaf.ocup_apply, F.res_smul, F.res_res]
-  simp only [Aval, Bval, rO]
+  simp only [Bval, rO]
   rw [← CommRingCat.comp_apply, ← V.presheaf.map_comp]
   rfl
 
@@ -126,7 +132,7 @@ theorem Aval_d {a : ℕ} (α : (OModulePresheaf.unit π).ocochain K a) (t : K.OI
     (ht : K.ointer s ≤ K.ointer t) :
     Aval K s t ht ((OModulePresheaf.unit π).od K a α) =
       ∑ i : Fin (a + 2), ((-1 : ℤ) ^ (i : ℕ)) • Aval K s (K.oface t i) (ht.trans (K.ointer_le_ointer_oface t i)) α := by
-  simp only [Aval, rO]
+  simp only [Aval]
   rw [OModulePresheaf.od_apply]
   change (V.presheaf.map (homOfLE ht).op).hom
       (∑ i : Fin (a + 2), ((-1 : ℤ) ^ (i : ℕ)) •

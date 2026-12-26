@@ -1,40 +1,28 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Mathlib.Analysis.Meromorphic.Order
-import Mathlib.Analysis.Complex.ReImTopology
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_AutomorphicForm_exists_meromorphicOn_partialEulerProduct_mul_weylIntertwiningIntegral_eq_mul
-import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
-import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
-import Theorems.Thm_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero
-import Theorems.Thm_NumberField_dedekindZeta_ne_zero_of_one_lt_re
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_AutomorphicForm_exists_meromorphicOn_partialEulerProduct_mul_weylIntertwiningIntegral_eq_mul
+public import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
+public import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
+public import Theorems.Thm_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero
+public import Theorems.Thm_NumberField_dedekindZeta_ne_zero_of_one_lt_re
 
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Analysis.Asymptotics.Lemmas
-import Theorems.Thm_EisensteinGeneral_Glue_integrable_mul_of_integrable_of_integrable
-import Theorems.Thm_EisensteinGeneral_Factorization_integrable_finprod_and_inv_measure_mul_integral_eq_tprod
-import Theorems.Thm_EisensteinGeneral_LocalUnr_integrable_twisted_and_integral_norm_eq
-import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-import Theorems.Thm_AutomorphicForm_bigCell_eq_sum_pureTensor_of_flat_family
-import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_adeleRing_pureTensor_prod_mul_finprod_unramifiedWeylIntegrand_mul_tprod
-import Theorems.Thm_AutomorphicForm_apply_weylInv_unipotent_mul_localWeyl_eq_modulus_cpow_mul_apply
-import Theorems.Thm_AutomorphicForm_LocalIntertwining_bounded_and_tendsto_integral_weylShift_sub_integral_smoothAtom_adicCompletion
-import Theorems.Thm_AutomorphicForm_LocalIntertwining_exists_bound_norm_integral_mixedSpace_archAtom_prod
-import Theorems.Thm_AutomorphicForm_LocalIntertwining_integrable_smoothAtom_and_integrable_weylShift_adicCompletion
-import Theorems.Thm_NumberField_AdelicHaar_adelicAddHaar_setOf_snd_apply_eq_zero
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_apply_weylInv_unipotent_mul_localWeyl_eq_modulus_cpow_mul_apply
+public import Theorems.Thm_AutomorphicForm_LocalIntertwining_bounded_and_tendsto_integral_weylShift_sub_integral_smoothAtom_adicCompletion
+public import Theorems.Thm_AutomorphicForm_LocalIntertwining_exists_bound_norm_integral_mixedSpace_archAtom_prod
+public import Theorems.Thm_AutomorphicForm_LocalIntertwining_integrable_smoothAtom_and_integrable_weylShift_adicCompletion
+public import Theorems.Thm_NumberField_AdelicHaar_adelicAddHaar_setOf_snd_apply_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_tendsto_sub_one_half_mul_weylIntertwiningIntegral_localWeyl_sub_nhds_zero_of_flat_family
 attribute [-instance] instCountableOfNumberField_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions
 attribute [-instance] NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
@@ -385,7 +373,7 @@ private theorem integrable_finitePart
       Filter.eventually_cofinite.1 x.2
     refine (T.finite_toSet.union hfin').subset fun u hu => ?_
     by_contra h'
-    simp only [Set.mem_union, Finset.mem_coe, Set.mem_setOf_eq, not_or, not_not] at h'
+    simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at h'
     exact hu (h₁ u h'.1 (x u) h'.2)
   show ∏ᶠ u, hfull u (x u) = _
   unfold finPart
@@ -542,7 +530,7 @@ private theorem hasProd_of_hasProd_inv' {ι : Type*} (f : ι → ℂ) {a : ℂ} 
   unfold HasProd at h ⊢
   have h' := h.inv₀ ha
   refine h'.congr (fun T => ?_)
-  simp [Finset.prod_inv_distrib]
+  simp
 
 set_option maxHeartbeats 3200000 in
 theorem solution
@@ -637,7 +625,7 @@ theorem solution
     obtain ⟨hmul1, -, -⟩ := NumberField.multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
       F S (fun _ => 1) (fun _ => by simp)
     have hm : Multipliable (fun v : {v : HeightOneSpectrum (𝓞 F) // v ∉ S} => f v.1) := by
-      simpa only [hf_def, one_mul] using hmul1 w hw
+      simpa only [one_mul] using hmul1 w hw
     have hb : HasProd (f ∘ (↑) : ((↑S : Set (HeightOneSpectrum (𝓞 F)))ᶜ : Set _) → ℂ)
         (∏' v : {v : HeightOneSpectrum (𝓞 F) // v ∉ S}, f v.1) := hm.hasProd
     have hS := Finset.hasProd S f
@@ -735,7 +723,7 @@ theorem solution
         exact (Complex.continuous_ofReal.tendsto _).mono_left nhdsWithin_le_nhds
       · refine eventually_nhdsWithin_of_forall (fun σ hσ => ?_)
         show 1 / 2 < (σ : ℂ).re
-        simpa using hσ
+        exact hσ
     have h1 := hDlim.comp hmap
     have h0 : JW (1 / 2) - J1 (1 / 2) = 0 := tendsto_nhds_unique h1 hray
     rw [h0] at hDlim
@@ -894,7 +882,7 @@ theorem solution
     intro j σ hσ
     have hσ0 : 0 < ((σ : ℂ)).re := by simp; linarith
     refine W6Kit.integrable_tensor νf μv ϖ hϖ T χ₀ hχext (hfun j σ) (fA j σ)
-      (W6Kit.integrable_archF _ _ (habm j) _ hσ0) (σ : ℂ) (by simpa using hσ) (fun u _ => ?_)
+      (W6Kit.integrable_archF _ _ (habm j) _ hσ0) (σ : ℂ) (hσ) (fun u _ => ?_)
     exact (AutomorphicForm.LocalIntertwining.integrable_smoothAtom_and_integrable_weylShift_adicCompletion F u
       (μv u) m hm (A' j u) (B' j u) (hA'lc j u) (hB'lc j u) (σ : ℂ) hσ0).1
   have hintW : ∀ (j : Fin n) (σ : ℝ), 1 / 2 < σ →
@@ -902,7 +890,7 @@ theorem solution
     intro j σ hσ
     have hσ0 : 0 < ((σ : ℂ)).re := by simp; linarith
     refine W6Kit.integrable_tensor νf μv ϖ hϖ T χ₀ hχext (htil j σ) (fA j σ)
-      (W6Kit.integrable_archF _ _ (habm j) _ hσ0) (σ : ℂ) (by simpa using hσ) (fun u _ => ?_)
+      (W6Kit.integrable_archF _ _ (habm j) _ hσ0) (σ : ℂ) (hσ) (fun u _ => ?_)
     by_cases hu : u = v
     · subst hu
       rw [hhtil_v]
@@ -950,7 +938,7 @@ theorem solution
             * ((∏ u ∈ T, (((μv u).real (u.adicCompletionIntegers F : Set (u.adicCompletion F)) : ℂ)⁻¹
                 * ∫ y, h u y ∂(μv u))) * (Z1 σ)⁻¹) := by
     intro j σ hσ h
-    have hσ' : 1 / 2 < ((σ : ℂ)).re := by simpa using hσ
+    have hσ' : 1 / 2 < ((σ : ℂ)).re := hσ
     have h0 := AutomorphicForm.LocalIntertwining.integral_adeleRing_pureTensor_prod_mul_finprod_unramifiedWeylIntegrand_mul_tprod
       F (adelicAddHaar (𝓞 F) F) T μv (fA j σ) h ϖ (fun u _ => hϖ u) χ₀ (fun u _ t _ => hχ₀U u t)
       (fun u _ => by rw [hχ₀U, Units.val_one, norm_one]) (σ : ℂ) hσ'

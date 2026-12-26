@@ -1,19 +1,19 @@
-import Mathlib
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_whittaker_localLevelOne_centralChar_admissible_principalSeries2_of_norm_eq_one_of_higherUnitsAt
-import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_eq_zero_of_forall_apply_diagOne_eq_zero_of_irreducible_of_admissible
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_RatIdele_Normalizer
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_whittaker_localLevelOne_centralChar_admissible_principalSeries2_of_norm_eq_one_of_higherUnitsAt
+public import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_eq_zero_of_forall_apply_diagOne_eq_zero_of_irreducible_of_admissible
+public import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_whittaker_localLevelOne_centralChar_admissible_principalSeries2_apply_one_ne_zero_of_norm_eq_one_of_higherUnitsAt
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom FLT.InfiniteAdeleBaseChange.uniqueSelfExtension
 attribute [-instance] NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension
@@ -146,7 +146,7 @@ theorem nU_inv (x : F) : ((nU x : G)⁻¹ : G) = nU (-x) := by
 
 theorem diagOne_mul_nU (a : Fˣ) (x : F) :
     (AdelicLevel.diagOne a : G) * nU x = nU ((a : F) * x) * AdelicLevel.diagOne a := by
-  apply gl_eq_of_entries <;> simp [mul_coe_apply, nU_coe, diagOne_coe]
+  apply gl_eq_of_entries <;> simp [mul_coe_apply, diagOne_coe]
 
 theorem nU_mul_diagOne (a : Fˣ) (x : F) :
     (nU x : G) * AdelicLevel.diagOne a = AdelicLevel.diagOne a * nU ((a : F)⁻¹ * x) := by
@@ -157,10 +157,10 @@ def lowU (y : F) : G := gl2 1 0 y 1 (by simp)
 @[scoped simp] theorem lowU_coe (y : F) : ((lowU y : G) : Mat) = !![1, 0; y, 1] := rfl
 
 theorem lowU_add (x y : F) : (lowU (x + y) : G) = lowU x * lowU y := by
-  apply gl_eq_of_entries <;> simp [mul_coe_apply, lowU_coe] <;> ring
+  apply gl_eq_of_entries <;> simp [mul_coe_apply] <;> ring
 
 theorem lowU_zero : (lowU (0 : F) : G) = 1 := by
-  apply gl_eq_of_entries <;> simp [lowU_coe]
+  apply gl_eq_of_entries <;> simp
 
 theorem lowU_inv (y : F) : ((lowU y : G)⁻¹ : G) = lowU (-y) := by
   rw [eq_comm, ← mul_eq_one_iff_eq_inv, ← lowU_add, neg_add_cancel, lowU_zero]
@@ -168,18 +168,18 @@ theorem lowU_inv (y : F) : ((lowU y : G)⁻¹ : G) = lowU (-y) := by
 theorem diagOne_mul_lowU (a : Fˣ) (y : F) :
     (AdelicLevel.diagOne a : G) * lowU y = lowU ((a : F)⁻¹ * y) * AdelicLevel.diagOne a := by
   have ha : (a : F) ≠ 0 := a.ne_zero
-  apply gl_eq_of_entries <;> simp [mul_coe_apply, lowU_coe, diagOne_coe] ; field_simp
+  apply gl_eq_of_entries <;> simp [mul_coe_apply, diagOne_coe] ; field_simp
 
 theorem diag_mul_nU (t₁ t₂ : F) (h : t₁ * t₂ - 0 * 0 ≠ 0) (x : F) :
     gl2 t₁ 0 0 t₂ h * nU x = nU (t₁ * x * t₂⁻¹) * gl2 t₁ 0 0 t₂ h := by
   have ht₂ : t₂ ≠ 0 := by intro h'; apply h; simp [h']
-  apply gl_eq_of_entries <;> simp [mul_coe_apply, nU_coe] ; field_simp
+  apply gl_eq_of_entries <;> simp [mul_coe_apply] ; field_simp
 
 theorem diag_eq_prod (x y : F) (ht : 1 + x * y ≠ 0) (hdet : (1 + x * y) * (1 + x * y)⁻¹ - 0 * 0 ≠ 0) :
     gl2 (1 + x * y) 0 0 (1 + x * y)⁻¹ hdet =
       lowU (-(y / (1 + x * y))) * nU x * lowU y * nU (-(x / (1 + x * y))) := by
   have ht' : 1 + y * x ≠ 0 := by rwa [mul_comm y x]
-  apply gl_eq_of_entries <;> simp [mul_coe_apply, nU_coe, lowU_coe] <;> field_simp <;> ring
+  apply gl_eq_of_entries <;> simp [mul_coe_apply, nU_coe] <;> field_simp <;> ring
 
 def stab (W : G → ℂ) : Subgroup G where
   carrier := {h | ∀ g, W (g * h) = W g}
@@ -231,9 +231,9 @@ theorem nU_mem_K1 (c : ℕ) {t : F} (ht : Valued.v t ≤ 1) : (nU t : G) ∈ K1 
   have key : ∀ s : F, Valued.v s ≤ 1 → IsK1 c ((nU s : G) : Mat) := by
     intro s hs
     refine ⟨fun i j => ?_, ?_, ?_⟩
-    · fin_cases i <;> fin_cases j <;> simp [nU_coe, hs]
-    · simp [nU_coe]
-    · simp [nU_coe]
+    · fin_cases i <;> fin_cases j <;> simp [hs]
+    · simp
+    · simp
   rw [mem_K1_iff, nU_inv]
   exact ⟨key t ht, key (-t) (by rwa [Valuation.map_neg])⟩
 
@@ -253,9 +253,9 @@ theorem lowU_mem_K1 (c : ℕ) {s : F} (hs : Valued.v s ≤ WithZero.exp (-(c : �
   have key : ∀ r : F, Valued.v r ≤ WithZero.exp (-(c : ℤ)) → IsK1 c ((lowU r : G) : Mat) := by
     intro r hr
     refine ⟨fun i j => ?_, ?_, ?_⟩
-    · fin_cases i <;> fin_cases j <;> simp [lowU_coe, hr.trans (exp_neg_natCast_le_one c)]
-    · simpa [lowU_coe] using hr
-    · simp [lowU_coe]
+    · fin_cases i <;> fin_cases j <;> simp [hr.trans (exp_neg_natCast_le_one c)]
+    · simpa using hr
+    · simp
   rw [mem_K1_iff, lowU_inv]
   exact ⟨key s hs, key (-s) (by rwa [Valuation.map_neg])⟩
 
@@ -361,10 +361,10 @@ theorem nU_mem_stab_of_apply_one_eq_zero {c : ℕ} {W : G → ℂ} (hW : W ∈ S
     rw [diagOne_mul_nU, hpsi W hW]
     by_cases hy : Valued.v (y : F) ≤ WithZero.exp (-1 : ℤ)
     · rw [psi_eq_one_of_v_le_one, one_mul, sub_self]
-      simpa using (v_mul_le' hy hs)
+      exact (v_mul_le' hy hs)
     · rw [htor y, mul_zero, sub_self]
       have := exp_succ_le_of_exp_lt (lt_of_not_ge hy)
-      simpa using this
+      exact this
   have hzero := kirillov hstab hsm hpsi hirr hadm hW'S hW'0
   intro g
   have := congrFun hzero g
@@ -430,7 +430,7 @@ theorem descent {c₀ : ℕ} {W : G → ℂ} (hW : W ∈ S)
     have hk_eq : k = nU ((k : Mat) 0 1 / (k : Mat) 1 1) *
         gl2 (((k : Mat) 0 0 * (k : Mat) 1 1 - (k : Mat) 0 1 * (k : Mat) 1 0) / (k : Mat) 1 1) 0 0 ((k : Mat) 1 1)
           hDdet * lowU ((k : Mat) 1 0 / (k : Mat) 1 1) := by
-      apply gl_eq_of_entries <;> simp [mul_coe_apply, nU_coe, lowU_coe, hδ0] <;> field_simp <;> ring
+      apply gl_eq_of_entries <;> simp [mul_coe_apply, lowU_coe, hδ0] <;> field_simp <;> ring
 
     set detU : Fˣ := Units.mk0 ((k : Mat) 0 0 * (k : Mat) 1 1 - (k : Mat) 0 1 * (k : Mat) 1 0) hdet0 with hdetU
     have hy : 1 + (1 : F) * (((k : Mat) 1 1)⁻¹ - 1) ≠ 0 := by
@@ -441,7 +441,7 @@ theorem descent {c₀ : ℕ} {W : G → ℂ} (hW : W ∈ S)
           ((k : Mat) 1 1) hDdet =
         AdelicLevel.diagOne detU * gl2 (1 + (1 : F) * (((k : Mat) 1 1)⁻¹ - 1)) 0 0
           (1 + (1 : F) * (((k : Mat) 1 1)⁻¹ - 1))⁻¹ htdet := by
-      apply gl_eq_of_entries <;> simp [mul_coe_apply, diagOne_coe, detU, hδ0] ; field_simp
+      apply gl_eq_of_entries <;> simp [mul_coe_apply, diagOne_coe, detU] ; field_simp
     have hT_eq := diag_eq_prod (1 : F) (((k : Mat) 1 1)⁻¹ - 1) hy htdet
 
     have hvδ1 : Valued.v (((k : Mat) 1 1)⁻¹ - 1) ≤ WithZero.exp (-(c₀ : ℤ)) := by
@@ -510,8 +510,7 @@ theorem descent {c₀ : ℕ} {W : G → ℂ} (hW : W ∈ S)
         _ = Valued.v ((k : Mat) 1 0) := one_mul _
     have hδ' : Valued.v (((k * nU 1 : G) : Mat) 1 1) = 1 := by
       rw [mul_coe_apply, nU_coe]
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
-        Matrix.cons_val_zero, mul_one]
+      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_zero, mul_one]
       rw [Valuation.map_add_eq_of_lt_left]
       · exact hγ
       · rw [hγ]; exact hδlt
@@ -530,7 +529,7 @@ theorem eq_zero_of_level_zero {W : G → ℂ} (hW : W ∈ S)
   have hL : ∀ y : F, Valued.v y ≤ 1 → (lowU y : G) ∈ stab W := by
     intro y hy g
     refine hfix _ (lowU_mem_K1 0 ?_) g
-    simpa using hy
+    exact hy
 
   set x₀ : F := (unif p)⁻¹ with hx₀
   set y₀ : F := 1 - unif p with hy₀
@@ -560,7 +559,7 @@ theorem eq_zero_of_level_zero {W : G → ℂ} (hW : W ∈ S)
   have hall : ∀ (m : ℕ) (s : F), Valued.v s ≤ WithZero.exp (1 + 2 * (m : ℤ)) → (nU s : G) ∈ stab W := by
     intro m
     induction m with
-    | zero => intro s hs; exact hN1 s (by simpa using hs)
+    | zero => intro s hs; exact hN1 s (hs)
     | succ m ih =>
       intro s hs
       have hs' : Valued.v (unif p * unif p * s) ≤ WithZero.exp (1 + 2 * (m : ℤ)) := by
@@ -664,7 +663,7 @@ theorem leftLaw_of_mem (w : H → ℂ) (a : H) (c : ℂ) (hlaw : ∀ g : H, w (a
     simp only [mul_assoc, hlaw]
   | zero => intro g; simp
   | add x y _ _ hx hy => intro g; simp only [Pi.add_apply, hx g, hy g, mul_add]
-  | smul r x _ hx => intro g; simp only [Pi.smul_apply, hx g, smul_eq_mul]; ring
+  | smul r x _ hx => intro g; simp only [Pi.smul_apply, hx g]; ring
 
 end Cyclic
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_whittaker_localLevelOne_centralChar_admissible_principalSeries2_apply_one_ne_zero_of_norm_eq_one_of_higherUnitsAt.PsNvLocal"
@@ -714,7 +713,7 @@ theorem continuous_of_rightInvariant (f : H → ℂ) (U : Subgroup H) (hU : IsOp
     (hf : ∀ k ∈ U, ∀ g : H, f (g * k) = f g) : Continuous f := by
   refine continuous_iff_continuousAt.2 fun x => ?_
   have hmem : {y : H | x⁻¹ * y ∈ (U : Set H)} ∈ nhds x :=
-    (hU.preimage (continuous_mul_left x⁻¹)).mem_nhds (by simp [U.one_mem])
+    (hU.preimage (continuous_mul_left x⁻¹)).mem_nhds (by simp)
   refine (continuousAt_const : ContinuousAt (fun _ : H => f x) x).congr_of_eventuallyEq ?_
   refine Filter.mem_of_superset hmem fun y hy => ?_
   have := hf _ hy x
@@ -856,7 +855,7 @@ def diagU (a b : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : G where
 theorem diagU_inv (a b : Fˣ) : (diagU a b)⁻¹ = diagU a⁻¹ b⁻¹ := by
   refine inv_eq_of_mul_eq_one_right (Units.ext ?_)
   change ((diagU a b : G) : Mat) * ((diagU a⁻¹ b⁻¹ : G) : Mat) = 1
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 @[scoped simp] theorem coe_diagZ (π : F) (hπ : π ≠ 0) (m : ℤ) : ((diagZ π hπ m : G) : Mat) = !![π ^ m, 0; 0, 1] := rfl
 
@@ -865,7 +864,7 @@ theorem diagU_inv (a b : Fˣ) : (diagU a b)⁻¹ = diagU a⁻¹ b⁻¹ := by
 @[scoped simp] theorem coe_scalar (z : Fˣ) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) z : G) : Mat) = !![(z : F), 0; 0, (z : F)] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.scalar, Matrix.one_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply]
 
 theorem gl_ext {g h : G} (hgh : (g : Mat) = (h : Mat)) : g = h := Units.ext hgh
 
@@ -943,19 +942,19 @@ theorem diagZ_mul_unipotent (m : ℤ) (z : F) :
     (diagZ π hπ m : G) * UnramifiedWhittaker.unipotent z = UnramifiedWhittaker.unipotent (π ^ m * z) * diagZ π hπ m := by
   apply gl_ext
   simp only [Units.val_mul, coe_diagZ, coe_unipotent]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem diagZ_mul_scalar (m : ℤ) (a : Fˣ) :
     (diagZ π hπ m : G) * Matrix.GeneralLinearGroup.scalar (Fin 2) a =
       Matrix.GeneralLinearGroup.scalar (Fin 2) a * diagZ π hπ m := by
   apply gl_ext
-  simp only [Units.val_mul, coe_diagZ, coe_scalar]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  simp only [Units.val_mul, coe_scalar]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm]
 
 theorem diagZ_mul_diagZ (m e : ℤ) : (diagZ π hπ m : G) * diagZ π hπ e = diagZ π hπ (m + e) := by
   apply gl_ext
-  simp only [Units.val_mul, coe_diagZ]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, zpow_add₀ hπ]
+  simp only [Units.val_mul]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, zpow_add₀ hπ]
 
 theorem exists_iwasawa_pi (hϖ : Valued.v π = WithZero.exp (-1 : ℤ)) (x : G) :
     ∃ (z : F) (a₂ : Fˣ) (e : ℤ) (u : Fˣ) (k₀ : G), Valued.v (u : F) = 1 ∧
@@ -976,9 +975,9 @@ theorem exists_iwasawa_pi (hϖ : Valued.v π = WithZero.exp (-1 : ℤ)) (x : G) 
   have hM : (!![1, z; 0, 1] * !![(a₂ : F) * (π ^ e * (u : F)), 0; 0, (a₂ : F)] : Mat) =
       ((UnramifiedWhittaker.unipotent z * Matrix.GeneralLinearGroup.scalar (Fin 2) a₂ * diagZ π hπ e *
         diagU u 1 : G) : Mat) := by
-    simp only [Units.val_mul, coe_unipotent, coe_scalar, coe_diagZ, coe_diagU, Units.val_one]
+    simp only [Units.val_mul, coe_unipotent, coe_scalar, coe_diagU, Units.val_one]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
   apply gl_ext
   rw [hx, hM]
   simp only [Units.val_mul]
@@ -1086,7 +1085,7 @@ theorem growth_translate (h : G) :
     isOpen_kzero.preimage (continuous_mul_left x⁻¹)
   have hcov : (fun k : G => k * h) '' Kset ⊆ ⋃ x : G, {y : G | x⁻¹ * y ∈ Kset} := by
     intro y _
-    exact Set.mem_iUnion.2 ⟨y, by simp [hKset, Subgroup.one_mem]⟩
+    exact Set.mem_iUnion.2 ⟨y, by simp [hKset]⟩
   obtain ⟨t, ht⟩ := hT.elim_finite_subcover _ hUo hcov
   choose Cx hCx0 hCx using growth_rep π hπ hϖ w hlaw θc hθc hcent hcont Np hNp C₀ A₀ hC₀ hA₀ hgr
   refine ⟨∑ x ∈ t, Cx x, A₀, fun m hm k hk => ?_⟩

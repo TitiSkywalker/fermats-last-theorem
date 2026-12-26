@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_AdicThickening
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_AdicThickening
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isIso_of_forall_isIso_adicThickening_of_isAdicComplete_of_isClosedImmersion_proj
 
 set_option autoImplicit false
@@ -142,7 +148,7 @@ theorem subsingleton_preimage_singleton
     (hinj : Function.Injective ψ0)
     (x : X) (hx : I ≤ (f x).asIdeal) : (ψ.base ⁻¹' {x}).Subsingleton := by
   intro p hp p' hp'
-  simp only [Set.mem_preimage, Set.mem_singleton_iff] at hp hp'
+  simp only [Set.mem_singleton_iff] at hp hp'
   have hpr : ∀ q : Γ, ψ q = x → q ∈ Set.range (adicThickeningι γ I 0) := fun q hq => by
     rw [mem_range_adicThickeningι_zero_iff, ← hψ, Scheme.Hom.comp_apply, hq]
     exact hx
@@ -178,7 +184,7 @@ theorem surjective_and_ker_of_isPushout {A B C P : CommRingCat.{u}} {a : A ⟶ B
   set K : Ideal B := (RingHom.ker b.hom).map a.hom with hKdef
   have hw : ∀ r : A, inl.hom (a.hom r) = inr.hom (b.hom r) := fun r => by
     have := congrArg (fun φ : A ⟶ P => φ.hom r) h.w
-    simpa using this
+    exact this
   have hK : ∀ x ∈ K, inl.hom x = 0 := by
     intro x hx
     have : K ≤ RingHom.ker inl.hom := by
@@ -205,7 +211,7 @@ theorem surjective_and_ker_of_isPushout {A B C P : CommRingCat.{u}} {a : A ⟶ B
     h.inl_desc (CommRingCat.ofHom (Ideal.Quotient.mk K)) (CommRingCat.ofHom jC) hcomm
   have hu : ∀ x : B, u.hom (inl.hom x) = Ideal.Quotient.mk K x := fun x => by
     have := congrArg (fun φ : B ⟶ CommRingCat.of (B ⧸ K) => φ.hom x) hu'
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at this
+    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at this
     exact this
   let v : (B ⧸ K) →+* P := Ideal.Quotient.lift K inl.hom hK
   have hv : ∀ x : B, v (Ideal.Quotient.mk K x) = inl.hom x := fun x => rfl
@@ -222,7 +228,7 @@ theorem surjective_and_ker_of_isPushout {A B C P : CommRingCat.{u}} {a : A ⟶ B
   · intro p
     have hp : v (u.hom p) = p := by
       have := congrArg (fun φ : P ⟶ P => φ.hom p) huv
-      simpa using this
+      exact this
     obtain ⟨x, hx⟩ := Ideal.Quotient.mk_surjective (u.hom p)
     refine ⟨x, ?_⟩
     rw [← hp, ← hx, hv]
@@ -375,7 +381,7 @@ theorem quotientMap_bijective_of_isIso_thickening (n : ℕ) [IsIso (ψn n)] (U :
     ext x
     show (ψn n) x ∈ ((adicThickeningι f I n) ⁻¹ᵁ U ⊓ (adicThickeningToBase f I n) ⁻¹ᵁ ⊤) ↔
       x ∈ (adicThickeningι (ψ ≫ f) I n) ⁻¹ᵁ (ψ ⁻¹ᵁ U) ⊓ (adicThickeningToBase (ψ ≫ f) I n) ⁻¹ᵁ ⊤
-    simp only [TopologicalSpace.Opens.mem_inf]
+    simp only
     show ((adicThickeningι f I n) ((ψn n) x) ∈ U ∧ (adicThickeningToBase f I n) ((ψn n) x) ∈ (⊤ : (Spec _).Opens)) ↔
       (ψ ((adicThickeningι (ψ ≫ f) I n) x) ∈ U ∧ (adicThickeningToBase (ψ ≫ f) I n) x ∈ (⊤ : (Spec _).Opens))
     rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hψn n, hψn' n]

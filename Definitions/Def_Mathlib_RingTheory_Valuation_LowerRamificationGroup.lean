@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,7 +29,7 @@ theorem inertia_mono {I J : Ideal R} (h : I ≤ J) :
 
 @[simp]
 theorem inertia_top : (⊤ : Ideal R).inertia G = ⊤ := by
-  ext; simp [Ideal.inertia, AddSubgroup.inertia]
+  ext; simp [Ideal.inertia]
 
 theorem inertia_normal_of_forall_smul_eq {I : Ideal R}
     (hI : ∀ g : G, g • I = I) : (I.inertia G).Normal := by
@@ -83,7 +89,7 @@ theorem lowerRamificationGroup_zero_eq_ker :
     ext y
     obtain ⟨r, rfl⟩ := residue_surjective y
     have : residue R (σ • r - r) = 0 := (residue_eq_zero_iff _).mpr (hσ r)
-    simpa [sub_eq_zero, ResidueField.residue_smul] using this
+    simpa [sub_eq_zero] using this
   · intro hσ r
     rw [← residue_eq_zero_iff, map_sub, ResidueField.residue_smul, sub_eq_zero]
     exact DFunLike.congr_fun hσ (residue R r)
@@ -119,7 +125,7 @@ theorem iInf_lowerRamificationGroup_eq_bot
   have h := iInf_lowerRamificationGroup_le_ker_toRingAut hsep hσ
   rw [MonoidHom.mem_ker] at h
   exact FaithfulSMul.eq_of_smul_eq_smul (α := R) fun x => by
-    have := DFunLike.congr_fun h x; simpa using this.trans (one_smul G x).symm
+    have := DFunLike.congr_fun h x; exact this.trans (one_smul G x).symm
 
 end IsLocalRing
 

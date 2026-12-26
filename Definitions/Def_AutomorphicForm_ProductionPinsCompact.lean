@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_ProductionPins
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+module
+public import Definitions.Def_AutomorphicForm_ProductionPins
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open IsDedekindDomain NumberField MeasureTheory Matrix
 open NumberField.AdelicHaar NumberField.AdelicLevel NumberField.AdelicBox

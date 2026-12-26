@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Theorems.Thm_NeronModelInfra_NeronModelPropertyBundle_of_abelianSchemePropertyBundle
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Theorems.Thm_NeronModelInfra_NeronModelPropertyBundle_of_abelianSchemePropertyBundle
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_exists_schemeHomOver_inverse_of_abelianSchemePropertyBundle_of_genericFibre
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply

@@ -1,5 +1,11 @@
-import Definitions.Def_MazurAdmissible_GaloisModule
-import P2M.Util
+module
+public import Definitions.Def_MazurAdmissible_GaloisModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MazurAdmissible_AdmissibleChain_exists_filtAlpha_eq_of_le_filtLength_two
 
 p2m_open "MazurAdmissible P2MW.S_MazurAdmissible_AdmissibleChain_exists_filtAlpha_eq_of_le_filtLength_two.MazurAdmissible"
@@ -36,7 +42,7 @@ private theorem _root_.MazurAdmissible.AdmissibleChain.two_nsmul_mem_of_two
         (⟨x, hx⟩ : ↥(c.step i.succ)))
     rwa [c.hcard i] at h0
   rw [← QuotientAddGroup.mk_nsmul, QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf] at hq
-  simpa using hq
+  exact hq
 
 end MazurAdmissible.AdmissibleChain
 p2m_export "" "MazurAdmissible.AdmissibleChain.two_nsmul_mem_of_two"

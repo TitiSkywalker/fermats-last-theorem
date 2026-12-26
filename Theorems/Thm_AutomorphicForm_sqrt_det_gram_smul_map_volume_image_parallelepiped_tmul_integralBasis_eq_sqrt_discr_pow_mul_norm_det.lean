@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedCommutant
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_sqrt_det_gram_smul_map_volume_image_parallelepiped_tmul_integralBasis_eq_sqrt_discr_pow_mul_norm_det
+module
+public import Definitions.Def_AutomorphicForm_TwistedCommutant
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_sqrt_det_gram_smul_map_volume_image_parallelepiped_tmul_integralBasis_eq_sqrt_discr_pow_mul_norm_det
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

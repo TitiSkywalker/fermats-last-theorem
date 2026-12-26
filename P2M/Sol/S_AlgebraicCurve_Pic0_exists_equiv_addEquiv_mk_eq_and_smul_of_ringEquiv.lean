@@ -1,8 +1,12 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_ModularCurve_JZeroTateModule
-import Theorems.Thm_AlgebraicCurve_Place_exists_equiv_comap_eq_and_ord_eq_and_deg_eq_of_ringEquiv
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_ModularCurve_JZeroTateModule
+public import Theorems.Thm_AlgebraicCurve_Place_exists_equiv_comap_eq_and_ord_eq_and_deg_eq_of_ringEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Pic0_exists_equiv_addEquiv_mk_eq_and_smul_of_ringEquiv
 
 set_option autoImplicit false

@@ -1,14 +1,19 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_isLocalRing_and_isArtinianRing_equalizer_of_comp_algebraMap_eq_residue
-import Theorems.Thm_IsLocalRing_exists_trivSqZeroExt_forall_exists_algHom_dualNumber_of_forall_pullback_surjective_of_tangent_injective
-import Theorems.Thm_IsLocalRing_exists_le_maximalIdeal_pow_of_antitone_of_iInf_eq_bot
-import Theorems.Thm_IsAdicComplete_of_isNilpotent
-import Theorems.Thm_IsLocalRing_isAdicComplete_map_maximalIdeal_quotient
-import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
-import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
-import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_isLocalRing_and_isArtinianRing_equalizer_of_comp_algebraMap_eq_residue
+public import Theorems.Thm_IsLocalRing_exists_trivSqZeroExt_forall_exists_algHom_dualNumber_of_forall_pullback_surjective_of_tangent_injective
+public import Theorems.Thm_IsLocalRing_exists_le_maximalIdeal_pow_of_antitone_of_iInf_eq_bot
+public import Theorems.Thm_IsAdicComplete_of_isNilpotent
+public import Theorems.Thm_IsLocalRing_isAdicComplete_map_maximalIdeal_quotient
+public import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
+public import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
+public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_hull_of_forall_pullback_surjective_of_tangent_injective
 
 set_option autoImplicit false
@@ -320,7 +325,7 @@ theorem φ₂_surjective : Function.Surjective (φ₂ O d) := by
       TrivSqZeroExt.snd_inl, zero_add, map_sum, TrivSqZeroExt.snd_sum]
     simp_rw [φ₂_C_mul_X, TrivSqZeroExt.snd_inr, hov]
     funext j
-    simp [Finset.sum_apply, Pi.single_apply]
+    simp [Pi.single_apply]
 
 theorem ker_φ₂_le : RingHom.ker (φ₂ O d) ≤ maximalIdeal (PS O d) := by
   intro x hx

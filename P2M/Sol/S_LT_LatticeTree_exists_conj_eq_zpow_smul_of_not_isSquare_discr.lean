@@ -1,21 +1,18 @@
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Tactic.Cases
-import Mathlib.Tactic.FinCases
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.AdicCompletion.Noetherian
-import Mathlib.Analysis.SpecificLimits.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.Tactic.Cases
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.AdicCompletion.Noetherian
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_exists_conj_eq_zpow_smul_of_not_isSquare_discr
 set_option autoImplicit false
 
@@ -235,9 +232,9 @@ private theorem forall_mulVec_eq_smul_imp_eq_zero_of_forall_not_dvd
   obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective a
   set κ : R →+* R ⧸ Ideal.span {ϖ} := Ideal.Quotient.mk (Ideal.span {ϖ})
   have h0 : κ (Y 0 0) * w 0 + κ (Y 0 1) * w 1 = κ r * w 0 := by
-    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using congrFun hw 0
+    simpa [Matrix.mulVec, dotProduct] using congrFun hw 0
   have h1 : κ (Y 1 0) * w 0 + κ (Y 1 1) * w 1 = κ r * w 1 := by
-    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using congrFun hw 1
+    simpa [Matrix.mulVec, Fin.sum_univ_two] using congrFun hw 1
   have hχ : κ r * κ r - (κ (Y 0 0) + κ (Y 1 1)) * κ r + (κ (Y 0 0) * κ (Y 1 1) - κ (Y 0 1) * κ (Y 1 0)) ≠ 0 := by
     intro h0'
     have h2 : κ (r * r - Y.trace * r + Y.det) = 0 := by
@@ -298,7 +295,7 @@ private theorem det_smul_one_add_smul (a e : R) (g : Matrix (Fin 2) (Fin 2) R) :
     (a • (1 : Matrix (Fin 2) (Fin 2) R) + e • g).det =
       a * a + e * (a * (g 0 0 + g 1 1)) + e * e * (g 0 0 * g 1 1 - g 0 1 * g 1 0) := by
   rw [Matrix.det_fin_two]
-  simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply_eq,
+  simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply_eq,
     Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0)]
   ring
 
@@ -409,7 +406,7 @@ private theorem exists_shift_scale {ϖ : R} (hϖ : Irreducible ϖ) (t₁ n₁ : 
     linear_combination htr'
   have hdet₂ : (M - algebraMap R K a • (1 : Matrix (Fin 2) (Fin 2) K)).det = algebraMap R K (n₁ - t₁ * a + a * a) := by
     rw [e₂, Matrix.det_fin_two]
-    simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one,
+    simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply_eq, mul_one,
       Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0),
       mul_zero, sub_zero]
     linear_combination hdet' - algebraMap R K a * htr'
@@ -695,7 +692,7 @@ private theorem exists_quadratic_root_of_approx
   haveI hmax : (Ideal.span {ϖ}).IsMaximal := PrincipalIdealRing.isMaximal_of_irreducible hϖ
   letI : Field (v.adicCompletionIntegers K ⧸ Ideal.span {ϖ}) := Ideal.Quotient.field _
   have hmonic : (X ^ 2 + (C (-t) * X + C n) : (v.adicCompletionIntegers K)[X]).Monic :=
-    monic_X_pow_add (by simpa using (degree_linear_lt (a := -t) (b := n)))
+    monic_X_pow_add ((degree_linear_lt (a := -t) (b := n)))
   have hmem : (X ^ 2 + (C (-t) * X + C n) : (v.adicCompletionIntegers K)[X]).eval a₀ ∈ Ideal.span {ϖ} := by
     rw [Ideal.mem_span_singleton]
     simp only [eval_add, eval_mul, eval_pow, eval_C, eval_X]

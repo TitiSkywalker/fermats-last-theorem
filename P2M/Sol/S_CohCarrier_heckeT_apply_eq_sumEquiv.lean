@@ -1,5 +1,11 @@
-import Definitions.Def_CohCarrier_Lower
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Lower
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_heckeT_apply_eq_sumEquiv
 
 set_option autoImplicit false
@@ -16,9 +22,9 @@ theorem coe_slip (q : Quotient (QuotientGroup.rightRel S)) (γ : Γ) :
 
 theorem cls_rep_mul (x δ : Γ) : cls S (rep S (cls S x) * δ) = cls S (x * δ) := by
   apply Quotient.sound'
-  have h : QuotientGroup.rightRel S (rep S (cls S x)) x := Quotient.exact' (by simp [rep, cls])
+  have h : QuotientGroup.rightRel S (rep S (cls S x)) x := Quotient.exact' (by simp [rep])
   rw [QuotientGroup.rightRel_apply] at h ⊢
-  simpa [mul_assoc] using h
+  simpa using h
 
 def toRight : Γ ⧸ S ≃ Quotient (QuotientGroup.rightRel S) :=
   (QuotientGroup.quotientRightRelEquivQuotientLeftRel S).symm
@@ -29,10 +35,10 @@ theorem secL_spec (p : Γ ⧸ S) : (QuotientGroup.mk (secL S p) : Γ ⧸ S) = p 
   induction p using QuotientGroup.induction_on with
   | H g =>
     show (QuotientGroup.mk ((rep S (cls S g⁻¹))⁻¹) : Γ ⧸ S) = QuotientGroup.mk g
-    have h : QuotientGroup.rightRel S (rep S (cls S g⁻¹)) g⁻¹ := Quotient.exact' (by simp [rep, cls])
+    have h : QuotientGroup.rightRel S (rep S (cls S g⁻¹)) g⁻¹ := Quotient.exact' (by simp [rep])
     rw [QuotientGroup.rightRel_apply] at h
     rw [QuotientGroup.eq, inv_inv]
-    simpa [mul_assoc] using S.inv_mem h
+    simpa using S.inv_mem h
 
 theorem toRight_inv_smul (γ : Γ) (p : Γ ⧸ S) :
     toRight S (γ⁻¹ • p) = cls S (rep S (toRight S p) * γ) := by

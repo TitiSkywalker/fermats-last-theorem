@@ -1,14 +1,15 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_ofFiniteIdele_one
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
+public import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_mem_padicValRat_nrd_eq_one_of_forall_isUnit
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -215,7 +216,7 @@ theorem conic_padic (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (A B : ℤ_[p]) (hA
     have e1 : PadicInt.toZMod ((C A * X ^ 2 + C B : ℤ_[p][X]).derivative.eval Y₁) ≠ 0 := by
       have : (C A * X ^ 2 + C B : ℤ_[p][X]).derivative.eval Y₁ = A * (2 * Y₁) := by
         simp only [derivative_add, derivative_mul, derivative_C, zero_mul, zero_add, derivative_X_pow,
-          Nat.cast_ofNat, add_zero, eval_mul, eval_C, eval_pow, eval_X]
+          Nat.cast_ofNat, eval_mul, eval_C, eval_pow, eval_X]
         norm_num
       rw [this, map_mul, map_mul, map_ofNat, hY₁r]
       exact mul_ne_zero hAbar (mul_ne_zero h2 hyb₁)
@@ -229,7 +230,7 @@ theorem conic_padic (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (A B : ℤ_[p]) (hA
       rw [this, map_sub, map_pow, map_add, map_mul, map_pow, hY₀r, hY₁r, ← hyb]; ring
     have e1 : PadicInt.toZMod ((X ^ 2 - C (A * Y₁ ^ 2 + B) : ℤ_[p][X]).derivative.eval Y₀) ≠ 0 := by
       have : (X ^ 2 - C (A * Y₁ ^ 2 + B) : ℤ_[p][X]).derivative.eval Y₀ = 2 * Y₀ := by
-        simp only [derivative_sub, derivative_X_pow, derivative_C, sub_zero, Nat.cast_ofNat, eval_mul,
+        simp only [derivative_sub, derivative_X_pow, derivative_C, Nat.cast_ofNat, eval_mul,
           eval_pow, eval_X, eval_C]
         norm_num
       rw [this, map_mul, map_ofNat, hY₀r]
@@ -596,9 +597,9 @@ theorem exists_odd_padicValRat_nrd_two (a b : ℚ) (hA : Aniso a b)
     intro h0; have : a₀ + b₀ = 0 := by rw [e3, h0, Int.cast_zero, zero_div]
     exact hA3 this
 
-  have n1 : nrd (⟨1, s, 0, 0⟩ : ℍ[ℚ, a, b]) = 1 - a₀ := by simp only [nrd_mk, ha₀]; ring
-  have n2 : nrd (⟨1, 0, t, 0⟩ : ℍ[ℚ, a, b]) = 1 - b₀ := by simp only [nrd_mk, hb₀]; ring
-  have n3 : nrd (⟨0, s, t, 0⟩ : ℍ[ℚ, a, b]) = -(a₀ + b₀) := by simp only [nrd_mk, ha₀, hb₀]; ring
+  have n1 : nrd (⟨1, s, 0, 0⟩ : ℍ[ℚ, a, b]) = 1 - a₀ := by simp only [nrd_mk]; ring
+  have n2 : nrd (⟨1, 0, t, 0⟩ : ℍ[ℚ, a, b]) = 1 - b₀ := by simp only [nrd_mk]; ring
+  have n3 : nrd (⟨0, s, t, 0⟩ : ℍ[ℚ, a, b]) = -(a₀ + b₀) := by simp only [nrd_mk, ha₀]; ring
   rcases two_mod_four_of_odd N₁ D₁ N₂ D₂ hN₁ hD₁ hN₂ hD₂ with h | h | h
   · refine ⟨⟨1, s, 0, 0⟩, fun h0 => by have := congrArg QuaternionAlgebra.re h0; simp at this, ?_⟩
     rw [n1, e1, padicValRat_intCast_div_of_odd hne1 hD₁, padicValInt_two_eq_one h]
@@ -606,7 +607,7 @@ theorem exists_odd_padicValRat_nrd_two (a b : ℚ) (hA : Aniso a b)
   · refine ⟨⟨1, 0, t, 0⟩, fun h0 => by have := congrArg QuaternionAlgebra.re h0; simp at this, ?_⟩
     rw [n2, e2, padicValRat_intCast_div_of_odd hne2 hD₂, padicValInt_two_eq_one h]
     exact odd_one
-  · refine ⟨⟨0, s, t, 0⟩, fun h0 => by have := congrArg QuaternionAlgebra.imI h0; exact hs0 (by simpa using this), ?_⟩
+  · refine ⟨⟨0, s, t, 0⟩, fun h0 => by have := congrArg QuaternionAlgebra.imI h0; exact hs0 (this), ?_⟩
     rw [n3, padicValRat.neg, e3, padicValRat_intCast_div_of_odd hne3 (hD₁.mul hD₂), padicValInt_two_eq_one h]
     exact odd_one
 

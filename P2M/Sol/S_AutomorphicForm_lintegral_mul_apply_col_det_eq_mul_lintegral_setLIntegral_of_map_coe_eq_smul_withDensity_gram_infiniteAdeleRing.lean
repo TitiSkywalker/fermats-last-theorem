@@ -1,10 +1,14 @@
-import Theorems.Thm_AutomorphicForm_setLIntegral_mul_apply_col_det_mul_inv_norm_det_sq_eq_lintegral_setLIntegral_of_forall_lintegral_mul_unipotent_eq_one
-import Theorems.Thm_MeasureTheory_Measure_gram_trace_matrix_smul_map_volume_eq_pow_smul_map_of_pi_pi
-import Theorems.Thm_NumberField_mixedEmbedding_gram_trace_smul_map_volume_eq_two_pow_nrComplexPlaces_smul_volume
-import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_setLIntegral_mul_apply_col_det_mul_inv_norm_det_sq_eq_lintegral_setLIntegral_of_forall_lintegral_mul_unipotent_eq_one
+public import Theorems.Thm_MeasureTheory_Measure_gram_trace_matrix_smul_map_volume_eq_pow_smul_map_of_pi_pi
+public import Theorems.Thm_NumberField_mixedEmbedding_gram_trace_smul_map_volume_eq_two_pow_nrComplexPlaces_smul_volume
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_lintegral_mul_apply_col_det_eq_mul_lintegral_setLIntegral_of_map_coe_eq_smul_withDensity_gram_infiniteAdeleRing
 
 set_option autoImplicit false
@@ -154,7 +158,7 @@ theorem gram_Φ {n : ℕ} (e : Fin n → Matrix (Fin 2) (Fin 2) (Kinf K)) :
         Algebra.trace ℝ (Mix K) (Matrix.trace (Φ K (e i) * Φ K (e j)))) =
       Matrix.of fun i j : Fin n => Algebra.trace ℝ (Kinf K) (Matrix.trace (e i * e j)) := by
   ext i j
-  simp only [Matrix.of_apply, algTrace_Φ_mul]
+  simp only [algTrace_Φ_mul]
 
 theorem linearIndependent_Φ {n : ℕ} {e : Fin n → Matrix (Fin 2) (Fin 2) (Kinf K)}
     (he : LinearIndependent ℝ e) : LinearIndependent ℝ (fun i => Φ K (e i)) :=
@@ -241,7 +245,7 @@ theorem continuous_unipK : Continuous fun y : Mix K =>
 theorem isOpen_isUnit_K : IsOpen {x : Kinf K | IsUnit x} := by
   have : {x : Kinf K | IsUnit x} = (φ K) ⁻¹' {y : Mix K | IsUnit y} := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_preimage]
+    simp only [Set.mem_setOf_eq]
     constructor
     · intro h; exact h.map (φ K)
     · intro h; simpa using h.map (φ K).symm
@@ -273,9 +277,9 @@ theorem volume_not_isUnit : (volume : Measure (Mix K)) {a : Mix K | ¬ IsUnit a}
       (⋃ w : {w : InfinitePlace K // w.IsReal}, {a : Mix K | a.1 w = 0}) ∪
         ⋃ w : {w : InfinitePlace K // w.IsComplex}, {a : Mix K | a.2 w = 0} := by
     intro a ha
-    simp only [Set.mem_setOf_eq, Prod.isUnit_iff, Pi.isUnit_iff, isUnit_iff_ne_zero, not_and_or,
+    simp only [Prod.isUnit_iff, Pi.isUnit_iff, isUnit_iff_ne_zero, not_and_or,
       not_forall, not_not] at ha
-    simp only [Set.mem_union, Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_union, Set.mem_iUnion]
     exact ha
   refine measure_mono_null hsub (measure_union_null (measure_iUnion_null fun w => ?_)
     (measure_iUnion_null fun w => ?_))
@@ -436,7 +440,7 @@ theorem main
   have hpt : ∀ c : Fin n → ℝ, (densK K * GK) (∑ i, c i • e i) = HE (∑ i, c i • Φ K (e i)) := by
     intro c
     rw [← Φ_sum_smul]
-    simp only [Pi.mul_apply, hGK_def, hHE_def, AlgEquiv.symm_apply_apply, Φ_apply_entry, det_Φ,
+    simp only [Pi.mul_apply, hHE_def, AlgEquiv.symm_apply_apply, Φ_apply_entry, det_Φ,
       densK_eq_densE_Φ]
     ring
   have step3 : (ENNReal.ofReal (Real.sqrt |(Matrix.of fun i j : Fin n =>
@@ -497,7 +501,7 @@ theorem main
       rw [ae_iff]
       exact h
     filter_upwards [h'] with X hX
-    simp only [Set.mem_preimage, Set.mem_setOf_eq] at hX
+    simp only [Set.mem_preimage] at hX
     rw [← hX]
     refine lintegral_congr fun x => ?_
     simp only [hw_def, Equiv.apply_symm_apply, map_mul, Φ_symm_unip]

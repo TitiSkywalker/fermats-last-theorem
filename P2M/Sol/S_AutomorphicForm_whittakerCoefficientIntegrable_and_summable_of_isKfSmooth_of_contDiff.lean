@@ -1,10 +1,14 @@
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicTraceProducer
-import Theorems.Thm_AutomorphicForm_IsKfSmooth_exists_ideal_forall_apply_mul_conj_unipotentGL2_eq
-import Theorems.Thm_AutomorphicForm_exists_ne_zero_forall_eq_stdAddChar_mul_of_isGlobalAddChar
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_NumberField_AdelicTraceProducer
+public import Theorems.Thm_AutomorphicForm_IsKfSmooth_exists_ideal_forall_apply_mul_conj_unipotentGL2_eq
+public import Theorems.Thm_AutomorphicForm_exists_ne_zero_forall_eq_stdAddChar_mul_of_isGlobalAddChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_whittakerCoefficientIntegrable_and_summable_of_isKfSmooth_of_contDiff
 
 set_option autoImplicit false
@@ -46,7 +50,7 @@ private theorem isSmoothVector_mk_mul_right {G : Type*} [Group G] [TopologicalSp
     rw [Subgroup.smul_def] at hk ⊢
     refine RightTranslationFn.ext fun x => ?_
     have hx := congrArg (fun F => RightTranslationFn.toFun F (x * g₀)) hk
-    simp only [RightTranslationFn.toFun_smul, RightTranslationFn.toFun_mk] at hx ⊢
+    simp only [RightTranslationFn.toFun_smul] at hx ⊢
     have hck : ((c k : K) : G) = g₀⁻¹ * k * g₀ := rfl
     rw [hck] at hx
     have hrew : x * g₀ * (g₀⁻¹ * (k : G) * g₀) = x * (k : G) * g₀ := by group
@@ -130,7 +134,7 @@ private theorem integral_cond_add_right_of_periodic {X : Type*} [AddCommGroup X]
 private theorem norm_second_difference_le {F : ℝ → ℂ} (hF : ContDiff ℝ 2 F) {M : ℝ}
     (hM : ∀ u, ‖deriv (deriv F) u‖ ≤ M) (h : ℝ) :
     ‖F (h + h) - 2 * F h + F 0‖ ≤ M * (h * h) := by
-  have hF' : ContDiff ℝ (1 + 1) F := by exact hF
+  have hF' : ContDiff ℝ (1 + 1) F := hF
   have hFd : Differentiable ℝ F := hF'.differentiable (by simp)
   have hF1 : ContDiff ℝ 1 (deriv F) := (contDiff_succ_iff_deriv.mp hF').2.2
   have hF1d : Differentiable ℝ (deriv F) := hF1.differentiable one_ne_zero
@@ -155,9 +159,9 @@ private theorem deriv_deriv_comp_add_const (G : ℝ → ℂ) (u : ℝ) :
   rw [h1, deriv_comp_add_const, zero_add]
 
 private theorem continuous_deriv_deriv {G : ℝ → ℂ} (hG : ContDiff ℝ 2 G) : Continuous (deriv (deriv G)) := by
-  have hG' : ContDiff ℝ (1 + 1) G := by exact hG
+  have hG' : ContDiff ℝ (1 + 1) G := hG
   have h1 : ContDiff ℝ 1 (deriv G) := (contDiff_succ_iff_deriv.mp hG').2.2
-  have h1' : ContDiff ℝ (0 + 1) (deriv G) := by simpa using h1
+  have h1' : ContDiff ℝ (0 + 1) (deriv G) := h1
   exact ((contDiff_succ_iff_deriv.mp h1').2.2).continuous
 
 private theorem exists_bound_of_continuous_of_forall_exists_mem {X : Type*} [TopologicalSpace X]

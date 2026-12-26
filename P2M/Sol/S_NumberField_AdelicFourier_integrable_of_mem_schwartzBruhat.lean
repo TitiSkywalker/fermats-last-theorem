@@ -1,8 +1,13 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.Algebra.Module.ZLattice.Summable
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_AdelicBox
+public import Mathlib.Algebra.Module.ZLattice.Summable
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_integrable_of_mem_schwartzBruhat
 
 set_option autoImplicit false
@@ -225,5 +230,4 @@ p2m_open "NumberField P2MW.S_NumberField_AdelicFourier_integrable_of_mem_schwart
 theorem solution (F : Type) [Field F] [NumberField F]
     [MeasurableSpace (AdeleRing (𝓞 F) F)] [BorelSpace (AdeleRing (𝓞 F) F)]
     (μ : MeasureTheory.Measure (AdeleRing (𝓞 F) F)) [μ.IsAddHaarMeasure] {f : AdeleRing (𝓞 F) F → ℂ} (hf : f ∈ schwartzBruhat F) :
-    MeasureTheory.Integrable f μ := by
-  exact NumberField.AdelicFourier.integrable_of_mem_schwartzBruhat_impl F μ hf
+    MeasureTheory.Integrable f μ := NumberField.AdelicFourier.integrable_of_mem_schwartzBruhat_impl F μ hf

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
-import Theorems.Thm_AlgebraicGeometry_exists_isPushout_isPullback_specMap_pullbackFst_pullbackSnd_of_surjective_of_isNilpotent
-import Theorems.Thm_AlgebraicGeometry_isIso_of_isIso_of_isPullback_specMap_of_surjective_of_isNilpotent_of_flat_left
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import Theorems.Thm_AlgebraicGeometry_exists_isPushout_isPullback_specMap_pullbackFst_pullbackSnd_of_surjective_of_isNilpotent
+public import Theorems.Thm_AlgebraicGeometry_isIso_of_isIso_of_isPullback_specMap_of_surjective_of_isNilpotent_of_flat_left
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isPushout_of_flat_of_isPullback_specMap_pullbackFst_pullbackSnd
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ theorem isNilpotent_ker_pullbackFst {B B' B'' : Type} [CommRing B] [CommRing B']
     calc _ ≤ RingHom.ker φ'' ^ (n + 1) := Ideal.pow_right_mono hmap _
       _ ≤ RingHom.ker φ'' ^ n := Ideal.pow_le_pow_right (Nat.le_succ n)
       _ = ⊥ := by rw [hn, Submodule.zero_eq_bot]
-  have h4 : pullbackSnd φ' φ'' x = 0 := by simpa using h3 h2
+  have h4 : pullbackSnd φ' φ'' x = 0 := h3 h2
   rw [RingHom.mem_ker] at h1
   rw [Submodule.mem_bot]
   apply Subtype.ext

@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_AlgebraicGeometry_SchemeFrobenius
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_zChartIota_comp_projMap_eq_specMap_comp_zChartIota
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_originChartInclusion_comp_projMap_eq_of_isCoefficientHom
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ringHom_originChartRing_ext
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_AlgebraicGeometry_SchemeFrobenius
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_zChartIota_comp_projMap_eq_specMap_comp_zChartIota
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_originChartInclusion_comp_projMap_eq_of_isCoefficientHom
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ringHom_originChartRing_ext
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_comp_projMap_eq_frobenius_of_zChart_pow_originChart_pow
 
 set_option autoImplicit false
@@ -172,7 +175,7 @@ lemma mk_prod_pow_eq (a : ℕ) (ai : Fin 3 → ℕ) (hai : ai 0 + ai 1 + ai 2 = 
   simp only [val_mul, val_pow, xOverZ, yOverZ, Away.val_mk, Localization.mk_pow, Localization.mk_mul]
   rw [Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   refine ⟨1, ?_⟩
-  simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow, hxeq, Fin.prod_univ_three]
+  simp only [one_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow, hxeq, Fin.prod_univ_three]
   rw [← hai]
   ring
 

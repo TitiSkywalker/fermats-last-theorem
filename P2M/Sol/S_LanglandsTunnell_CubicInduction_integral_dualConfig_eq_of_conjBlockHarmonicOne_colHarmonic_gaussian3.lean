@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integral_dualConfig_eq_of_conjBlockHarmonicOne_colHarmonic_gaussian3
 
 set_option autoImplicit false
@@ -53,13 +58,13 @@ variable (E : Matrix (Fin 2) (Fin 2) ℝ) (a₁ a₂ : ℝ) (v : Fin 2 → ℝ)
 def MD (a₁ a₂ : ℝ) (v : Fin 2 → ℝ) : Matrix (Fin 2) (Fin 3) ℝ := !![v 0 / a₁, 0, 1; v 1 / a₁, a₂⁻¹, 0]
 
 theorem mul_MD_zero (i : Fin 2) : (E * MD a₁ a₂ v) i 0 = (E.mulVec v) i / a₁ := by
-  fin_cases i <;> simp [MD, Matrix.mul_apply, Fin.sum_univ_two, Matrix.mulVec, dotProduct] <;> ring
+  fin_cases i <;> simp [MD, Matrix.mul_apply, Fin.sum_univ_two, Matrix.mulVec] <;> ring
 
 theorem mul_MD_one (i : Fin 2) : (E * MD a₁ a₂ v) i 1 = E i 1 * a₂⁻¹ := by
   fin_cases i <;> simp [MD, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem mul_MD_two (i : Fin 2) : (E * MD a₁ a₂ v) i 2 = E i 0 := by
-  fin_cases i <;> simp [MD, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> simp [MD, Matrix.mul_apply]
 
 theorem sumsq_mul_MD :
     ∑ i : Fin 2, ∑ b : Fin 3, (E * MD a₁ a₂ v) i b ^ 2 =
@@ -144,7 +149,7 @@ theorem solution
     intro v
     have h : (E⁻¹.mulVec (E.mulVec v)) 1 = v 1 := by
       rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hdetU, Matrix.one_mulVec]
-    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using h
+    simpa [Matrix.mulVec, dotProduct] using h
   set ξ : Fin 2 → ℝ := ![(a : ℝ) * a₁ * ρ₀, (a : ℝ) * a₁ * ρ₁] with hξ
 
   set f1 : (Fin 2 → ℝ) → ℂ := fun u =>
@@ -180,7 +185,7 @@ theorem solution
     rw [hS]
     beta_reduce
     rw [mul_MD_zero, mul_MD_zero, mul_MD_one, mul_MD_one, mul_MD_two, mul_MD_two, hg, hchar]
-    simp only [hCst, hc₁, hf1, hf0, pow_one, pow_zero, one_mul]
+    simp only [hCst, hc₁, hf1, hf0, pow_zero, one_mul]
     push_cast
     ring
   have hMD : ∀ v : Fin 2 → ℝ, (!![v 0 / a₁, 0, 1; v 1 / a₁, a₂⁻¹, 0] : Matrix (Fin 2) (Fin 3) ℝ) = MD a₁ a₂ v := fun v => rfl
@@ -194,7 +199,7 @@ theorem solution
           rw [integral_add hHB1.1 (hHB0.1.const_mul c₁), integral_const_mul]
     _ = _ := by
           rw [hf1, hf0, hHB1.2, hHB0.2, hCst, hc₁]
-          simp only [hξ, Matrix.cons_val_zero, Matrix.cons_val_one, Fin.sum_univ_two, hρ₀, hρ₁, hEdef,
+          simp only [hξ, Matrix.cons_val_zero, Matrix.cons_val_one, Fin.sum_univ_two, hρ₁, hEdef,
             Matrix.of_apply, pow_one, pow_zero, one_mul, mul_one]
           have hexp : Real.exp (-(Real.pi * (((a : ℝ) * a₁ * (Matrix.of e)⁻¹ 1 0) ^ 2 + ((a : ℝ) * a₁ * (Matrix.of e)⁻¹ 1 1) ^ 2))) =
               Real.exp (-(Real.pi * (a : ℝ) ^ 2 * a₁ ^ 2 * (((Matrix.of e)⁻¹ 1 0) ^ 2 + ((Matrix.of e)⁻¹ 1 1) ^ 2))) := by

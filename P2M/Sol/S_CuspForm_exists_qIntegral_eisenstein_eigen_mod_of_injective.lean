@@ -1,18 +1,14 @@
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_ModularCurve_HeckeProj
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_IntegralLattice
-import Theorems.Thm_CuspForm_exists_ringHom_zmod_of_eisenstein_injective
-import Theorems.Thm_CuspForm_exists_qIntegral_qCoeff_apply_one_eq_of_hasIntegralBasis
-import Theorems.Thm_CuspForm_exists_mem_heckeAlgebra_qCoeff_apply_one_eq
-import Theorems.Thm_ModularCurve_heckeProj_surjective
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.NumberTheory.ModularForms.Cusps
-import Mathlib.RingTheory.Coprime.Basic
-import Mathlib.Data.ZMod.Basic
-import P2M.Util
+module
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_ModularCurve_HeckeProj
+public import Definitions.Def_CuspForm_IntegralLattice
+public import Theorems.Thm_CuspForm_exists_ringHom_zmod_of_eisenstein_injective
+public import Theorems.Thm_CuspForm_exists_qIntegral_qCoeff_apply_one_eq_of_hasIntegralBasis
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_qIntegral_eisenstein_eigen_mod_of_injective
 
 set_option autoImplicit false

@@ -1,10 +1,14 @@
-import Mathlib
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_pullbackAlong_smul
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ModularCurve_ShimuraKernel
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_pullbackAlong_smul
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Definitions.Def_ModularCurve_ShimuraKernel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_heckeBetaHBar_pins_and_smul_pullbackAlongHom_of_qExpand_pins
 
 set_option autoImplicit false

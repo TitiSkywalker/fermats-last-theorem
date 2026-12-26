@@ -1,28 +1,20 @@
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_setIntegral_mul_finsum_borel_div_mem_sub_constantTerm_centralScalar_mul_le_inv_adelicHeight_pow
-import Theorems.Thm_AutomorphicForm_integrableOn_and_measurable_and_constantTerm_setIntegral_mul_finsum_borel_div_mem_eq_setIntegral_mul_constantTerm_of_norm_ne_one
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_setIntegral_sub_constantTerm_mul_eq_zero_inter_lt_adelicHeight_of_subset_iUnion_image_centreCutSiegelSet
-import Theorems.Thm_LT_TwistedNorm_setOf_exists_mem_center_inter_setOf_apply_one_zero_eq_zero_eq_union_and_disjoint
-import Theorems.Thm_AutomorphicForm_existsUnique_sigmaConj_unipotentGL2_apply_zero_one_eq_zero_of_norm_div_ne_one
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_setIntegral_mul_finsum_borel_div_mem_sub_constantTerm_centralScalar_mul_le_inv_adelicHeight_pow
+public import Theorems.Thm_AutomorphicForm_integrableOn_and_measurable_and_constantTerm_setIntegral_mul_finsum_borel_div_mem_eq_setIntegral_mul_constantTerm_of_norm_ne_one
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_setIntegral_sub_constantTerm_mul_eq_zero_inter_lt_adelicHeight_of_subset_iUnion_image_centreCutSiegelSet
+public import Theorems.Thm_LT_TwistedNorm_setOf_exists_mem_center_inter_setOf_apply_one_zero_eq_zero_eq_union_and_disjoint
+public import Theorems.Thm_AutomorphicForm_existsUnique_sigmaConj_unipotentGL2_apply_zero_one_eq_zero_of_norm_div_ne_one
+public import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_integrableOn_indicator_mul_setIntegral_finsum_borel_sigmaConjClassOrbit_sub_setIntegral_constantTerm_and_setIntegral_eq_zero
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -145,13 +137,13 @@ theorem mul_wL_apply (m : GL (Fin 2) L) (i : Fin 2) :
     ((m * wL : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) i 0 = (m : Matrix (Fin 2) (Fin 2) L) i 1 ∧
       ((m * wL : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) i 1 = (m : Matrix (Fin 2) (Fin 2) L) i 0 := by
   constructor <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, AutomorphicForm.gl2Weyl_val]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem wL_mul_apply (m : GL (Fin 2) L) (j : Fin 2) :
     ((wL * m : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 j = (m : Matrix (Fin 2) (Fin 2) L) 1 j ∧
       ((wL * m : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 j = (m : Matrix (Fin 2) (Fin 2) L) 0 j := by
   constructor <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, AutomorphicForm.gl2Weyl_val]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 end Alg
 
@@ -198,14 +190,14 @@ theorem norm_ratio_eq [FiniteDimensional K L] (σ : L ≃ₐ[K] L) {t γ b : GL 
     beta_reduce at l
     rw [mul_apply_00 _ (up_σG σ hb), mul_apply_00 _ hγ, inv_apply_00 hb, σG_apply,
       mul_apply_00 _ (up_sc u), sc_apply] at l
-    simpa using l
+    exact l
   have e11 : ((b : Matrix (Fin 2) (Fin 2) L) 1 1)⁻¹ * (γ : Matrix (Fin 2) (Fin 2) L) 1 1 *
       σ ((b : Matrix (Fin 2) (Fin 2) L) 1 1) = (t : Matrix (Fin 2) (Fin 2) L) 1 1 * u := by
     have l := congrArg (fun g : GL (Fin 2) L => (g : Matrix (Fin 2) (Fin 2) L) 1 1) hm
     beta_reduce at l
     rw [mul_apply_11 (up_mul (up_inv hb) hγ), mul_apply_11 (up_inv hb), inv_apply_11 hb, σG_apply,
       mul_apply_11 ht, sc_apply] at l
-    simpa using l
+    exact l
 
   have hσb00 : σ ((b : Matrix (Fin 2) (Fin 2) L) 0 0) ≠ 0 := by
     intro h0; exact hb00 (by simpa using congrArg σ.symm h0)

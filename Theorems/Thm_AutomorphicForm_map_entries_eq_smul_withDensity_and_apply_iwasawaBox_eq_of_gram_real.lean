@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_map_entries_eq_smul_withDensity_and_apply_iwasawaBox_eq_of_gram_real
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_map_entries_eq_smul_withDensity_and_apply_iwasawaBox_eq_of_gram_real
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

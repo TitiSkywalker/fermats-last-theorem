@@ -1,13 +1,18 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_AlgebraicGeometry_Polarisation_exists_isInvertible_locIsoOnBase_pullback_of_locIsoOnBase_of_faithfullyFlat_of_section
-import Theorems.Thm_CerednikDrinfeld_QM_IsCanonicalPolData_pullback_of_isPullback
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_law_baseChange_comp_eq_of_comp_eq
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_mul_eq_mul_of_compatible_baseChange
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_exists_isInvertible_locIsoOnBase_pullback_of_locIsoOnBase_of_faithfullyFlat_of_section
+public import Theorems.Thm_CerednikDrinfeld_QM_IsCanonicalPolData_pullback_of_isPullback
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_law_baseChange_comp_eq_of_comp_eq
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_mul_eq_mul_of_compatible_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isInvertible_locIsoOnBase_pullback_of_isCanonicalPolData_of_faithfullyFlat
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
 attribute [-simp] PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app Algebra.DescentCofaces.i₁_apply Algebra.DescentCofaces.i₂_apply Algebra.DescentCofaces.c₁₂_tmul Algebra.DescentCofaces.c₂₃_tmul Algebra.DescentCofaces.c₁₃_tmul GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd_assoc NeronSpecialFibreInfra.genericFibreRestrict_neronEndExtension NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul
@@ -180,7 +185,7 @@ theorem solution
           (by rw [Category.assoc, E.act_over]; exact pullback.condition) := by
     intro x
     apply pullback.hom_ext
-    · simp only [Category.assoc, pullback.lift_fst, a₁]
+    · simp only [Category.assoc, a₁]
       simp only [← Category.assoc, pullback.lift_fst]
     · simp only [Category.assoc, pullback.lift_snd, a₁, f2]
       simp only [← Category.assoc, pullback.lift_snd]
@@ -193,9 +198,9 @@ theorem solution
           (by rw [Category.assoc, E.act_over]; exact pullback.condition) := by
     intro x
     apply pullback.hom_ext
-    · simp only [Category.assoc, pullback.lift_fst, a₂]
+    · simp only [Category.assoc, a₂]
       simp only [← Category.assoc, pullback.lift_fst]
-    · simp only [Category.assoc, pullback.lift_snd, a₂, f2]
+    · simp only [Category.assoc, a₂, f2]
       simp only [← Category.assoc, pullback.lift_snd]
 
   have hcan₁ := CerednikDrinfeld.QM.IsCanonicalPolData.pullback_of_isPullback

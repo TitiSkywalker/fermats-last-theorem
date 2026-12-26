@@ -1,12 +1,17 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_CuspForm_HeckeLocal
-import Theorems.Thm_CuspForm_heckeLocal_finite_residueField
-import Theorems.Thm_CuspForm_heckeLocal_residue_pi
-import Theorems.Thm_CuspForm_heckeLocal_adjoin_range_pi
-import Theorems.Thm_CuspForm_heckeLocal_exists_point
-import Theorems.Thm_CuspForm_heckeLocal_residue_surjective
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Theorems.Thm_CuspForm_heckeLocal_finite_residueField
+public import Theorems.Thm_CuspForm_heckeLocal_residue_pi
+public import Theorems.Thm_CuspForm_heckeLocal_adjoin_range_pi
+public import Theorems.Thm_CuspForm_heckeLocal_exists_point
+public import Theorems.Thm_CuspForm_heckeLocal_residue_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_heckeCoefficientRing_of_hasIntegralStructure
 
 open CuspForm

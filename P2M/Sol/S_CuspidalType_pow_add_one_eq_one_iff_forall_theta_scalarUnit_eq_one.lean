@@ -1,5 +1,11 @@
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
+module
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_pow_add_one_eq_one_iff_forall_theta_scalarUnit_eq_one
 
 set_option autoImplicit false

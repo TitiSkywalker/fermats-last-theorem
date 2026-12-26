@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isClosedImmersion_isPullback_of_forall_iff_of_openCover
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ theorem vanish {T : Scheme.{u}} (q : T ⟶ X) (V : X.affineOpens) (s : Γ(X, V))
         (((Q x).app _).hom ((((z (i x) ≫ g (i x)).app V)).hom s)) = 0
       rw [h1, map_zero, map_zero]
     have h3 : ((W x).ι.app (q ⁻¹ᵁ V.1)).hom ((q.app V).hom s) = 0 := by
-      simp only [Scheme.Hom.comp_app, CommRingCat.hom_comp, RingHom.comp_apply] at h2
+      simp only [Scheme.Hom.comp_app, RingHom.comp_apply] at h2
       exact h2
     rw [Scheme.Opens.ι_app] at h3
     exact h3

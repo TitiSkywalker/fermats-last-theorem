@@ -1,13 +1,15 @@
-import Mathlib
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_Complex_div_le_one_sub_of_apply_eq_zero_of_norm_le_exp_of_three_four_one_nonneg
-import Theorems.Thm_EulerProduct_differentiableAt_and_ne_zero_and_hasSum_log_mul_div_neg_deriv_tprod_div
-import Theorems.Thm_EulerProduct_three_mul_re_neg_deriv_tprod_div_add_four_mul_add_nonneg_of_norm_le_one
-import Theorems.Thm_NumberField_TateGlobal_exists_forall_norm_sub_one_mul_partialDedekindZeta_continuation_le_rpow_of_re_mem_Icc
-import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-import Theorems.Thm_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero
-import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_Complex_div_le_one_sub_of_apply_eq_zero_of_norm_le_exp_of_three_four_one_nonneg
+public import Theorems.Thm_EulerProduct_differentiableAt_and_ne_zero_and_hasSum_log_mul_div_neg_deriv_tprod_div
+public import Theorems.Thm_EulerProduct_three_mul_re_neg_deriv_tprod_div_add_four_mul_add_nonneg_of_norm_le_one
+public import Theorems.Thm_NumberField_TateGlobal_exists_forall_norm_sub_one_mul_partialDedekindZeta_continuation_le_rpow_of_re_mem_Icc
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_exists_pos_forall_sub_one_mul_partialDedekindZeta_continuation_ne_zero_of_one_sub_div_log_le_re
 
 set_option autoImplicit false
@@ -284,9 +286,9 @@ theorem exists_C₀ (T : Finset (HeightOneSpectrum (𝓞 K))) (Z : ℂ → ℂ) 
   have hZne : ∀ z ∈ S, Z z ≠ 0 := by
     rintro z ⟨σ, hσ, rfl⟩
     rcases eq_or_lt_of_le hσ.1 with h | h
-    · rw [← h]; simpa using hZ1
-    · rw [hZeq _ (by simpa using h)]
-      refine mul_ne_zero ?_ (differentiableAt_and_ne_zero_one T _ (by simpa using h)).2
+    · rw [← h]; exact hZ1
+    · rw [hZeq _ (h)]
+      refine mul_ne_zero ?_ (differentiableAt_and_ne_zero_one T _ (h)).2
       rw [sub_ne_zero]
       intro h1
       have := congrArg Complex.re h1
@@ -306,7 +308,7 @@ theorem exists_C₀ (T : Finset (HeightOneSpectrum (𝓞 K))) (Z : ℂ → ℂ) 
     rw [sub_ne_zero]; intro h; have := congrArg Complex.re h; simp at this; linarith
 
   have hVopen : IsOpen {s : ℂ | 1 < s.re} := isOpen_lt continuous_const continuous_re
-  have hσV : (σ : ℂ) ∈ {s : ℂ | 1 < s.re} := by simpa using hσ
+  have hσV : (σ : ℂ) ∈ {s : ℂ | 1 < s.re} := hσ
   have hev : E₀ =ᶠ[𝓝 (σ : ℂ)] fun s => Z s / (s - 1) := by
     refine Filter.eventuallyEq_of_mem (hVopen.mem_nhds hσV) fun z hz => ?_
     have hz1 : z - 1 ≠ 0 := by
@@ -362,14 +364,14 @@ theorem sq_le_norm_tprod (T : Finset (HeightOneSpectrum (𝓞 K)))
   have hσ1 : (σ : ℂ) - 1 ≠ 0 := by
     rw [sub_ne_zero]; intro h; have := congrArg Complex.re h; simp at this; linarith
   have hE₀eq : E₀σ = Z σ / ((σ : ℂ) - 1) := by
-    rw [hZeq _ (by simpa using hσ), mul_div_cancel_left₀ _ hσ1]
+    rw [hZeq _ (hσ), mul_div_cancel_left₀ _ hσ1]
   have hnormσ1 : ‖(σ : ℂ) - 1‖ = σ - 1 := by
     rw [← ofReal_one, ← ofReal_sub, norm_real, Real.norm_eq_abs, abs_of_pos (by linarith)]
   have hE₀norm : ‖E₀σ‖ ≤ C / (σ - 1) := by
     rw [hE₀eq, norm_div, hnormσ1]
     exact div_le_div_of_nonneg_right (hZle σ hσ hσ2) (by linarith)
   have hE₀pos : 0 < ‖E₀σ‖ := by
-    have h := (differentiableAt_and_ne_zero_one T (σ : ℂ) (by simpa using hσ)).2
+    have h := (differentiableAt_and_ne_zero_one T (σ : ℂ) (hσ)).2
     exact norm_pos_iff.mpr h
   have hCσ : 0 < C / (σ - 1) := by positivity
   have hlog : Real.log ‖E₀σ‖ ≤ Real.log (C / (σ - 1)) := Real.log_le_log hE₀pos hE₀norm
@@ -422,7 +424,7 @@ theorem disc_bounds {σ u r : ℝ} {z : ℂ} (hz : z ∈ Metric.closedBall ((σ 
   rw [Metric.mem_closedBall, dist_eq_norm] at hz
   have hre := abs_re_le_norm (z - ((σ : ℂ) + u * I))
   have him := abs_im_le_norm (z - ((σ : ℂ) + u * I))
-  simp only [sub_re, add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self,
+  simp only [sub_re, add_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self,
     add_zero, sub_im, add_im, mul_im, zero_add] at hre him
   exact ⟨hre.trans hz, him.trans hz⟩
 
@@ -568,8 +570,8 @@ theorem main (T : Finset (HeightOneSpectrum (𝓞 K))) :
       have h3 : AZ * (Real.log 3 + Real.log 𝔮) ≤ AZ * (Real.log 3 / Real.log 2 + 1) * Real.log 𝔮 := by
         rw [mul_assoc]
         refine mul_le_mul_of_nonneg_left ?_ hAZ.le
-        nlinarith
-      nlinarith
+        linarith
+      linarith
 
     have hlo_conv : ∀ σ : ℝ, (σ - 1) ^ 2 * Real.exp (-𝓛) ≤ ((σ - 1) / CZ') ^ 2 := by
       intro σ
@@ -689,7 +691,7 @@ theorem main (T : Finset (HeightOneSpectrum (𝓞 K))) :
       set X : ℝ := D * Real.log 𝔮 with hXdef
       have hX0 : 0 < X := by positivity
       have h1 : r / (20000 * X) ≤ r / (20000 * 𝓛) :=
-        div_le_div_of_nonneg_left hr0.le (by positivity) (by nlinarith)
+        div_le_div_of_nonneg_left hr0.le (by positivity) (by linarith)
       have h3 : min (r / (40000 * D)) (δ₁ / 4) / Real.log 𝔮 ≤ r / (40000 * X) := by
         rw [hXdef]
         calc min (r / (40000 * D)) (δ₁ / 4) / Real.log 𝔮 ≤ r / (40000 * D) / Real.log 𝔮 :=

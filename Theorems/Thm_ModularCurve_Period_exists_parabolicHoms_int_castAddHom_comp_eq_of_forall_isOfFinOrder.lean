@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodMap
-import P2M.Util
-import P2M.Sol.S_ModularCurve_Period_exists_parabolicHoms_int_castAddHom_comp_eq_of_forall_isOfFinOrder
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodMap
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_Period_exists_parabolicHoms_int_castAddHom_comp_eq_of_forall_isOfFinOrder
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

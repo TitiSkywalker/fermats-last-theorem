@@ -1,7 +1,13 @@
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.Index
-import Mathlib.Tactic.Ring
-import P2M.Util
+module
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Tactic.Ring
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aLocalCFT_herbrandQuotient_eq_one_of_cohTrivial_finiteIndex
 
 set_option autoImplicit false

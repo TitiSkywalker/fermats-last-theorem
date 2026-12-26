@@ -1,11 +1,15 @@
-import Definitions.Def_ModularCurve_SpecializationMap
-import Definitions.Def_ModularCurve_FibreModelCuspChart
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_mapDomain_spPlace_eq_ord_coeffMap_of_surjective
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_spPlace_d0_jN
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_spPlace_d0_jN_pole
-import Theorems.Thm_ModularCurve_exists_slot_of_isCusp
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Definitions.Def_ModularCurve_FibreModelCuspChart
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_mapDomain_spPlace_eq_ord_coeffMap_of_surjective
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_spPlace_d0_jN
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_spPlace_d0_jN_pole
+public import Theorems.Thm_ModularCurve_exists_slot_of_isCusp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_spPlace_d7_dictZero_of_t_small_of_level
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.toRingAut_coeffSemilinearAut ModularCurve.baseAut_arithFrobC_apply ModularCurve.coe_coeffRingAut_apply ModularCurve.baseAut_coeffSemilinearAut AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one AlgebraicCurve.ConstantReduction.toRegularProlongation_residue AlgebraicCurve.RegularProlongation.mk.sizeOf_spec AlgebraicCurve.ConstantReduction.toRegularProlongation_integers AlgebraicCurve.RegularProlongation.mk.injEq AlgebraicCurve.ConstantReduction.mk.injEq AlgebraicCurve.ConstantReduction.mk.sizeOf_spec AlgebraicCurve.ConstantReduction.divMap_apply AlgebraicCurve.ConstantReduction.coe_degZeroMap AlgebraicCurve.TranscendenceTower.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.injEq AlgebraicCurve.TranscendenceTower.mk.injEq AlgebraicCurve.PoleDivisorPackage.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.sizeOf_spec AlgebraicCurve.PoleDivisorPackage.mk.injEq AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one ModularCurve.qExpandAlgHomC_apply ModularCurve.reductionDivAlong_apply ModularCurve.coe_reductionDegZeroAlong ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -149,7 +153,7 @@ theorem jNB_ne_zero : jNB N ≠ 0 := by
   intro h
   have h' := congrArg (fun x : modularFunctionFieldBar N => (x : LaurentSeries ℚ̄).coeff
     ((N : ℤ) * (-1))) h
-  simp only [coe_jNB', ZeroMemClass.coe_zero, HahnSeries.coeff_zero] at h'
+  simp only [coe_jNB', ZeroMemClass.coe_zero] at h'
   rw [qExpand_coeff_mul, coeffEmb_jq_coeff_neg_one] at h'
   exact one_ne_zero h'
 
@@ -235,7 +239,7 @@ theorem coeffMap_injective {R S : Type*} [CommRing R] [CommRing S] {f : R →+* 
   ext m
   apply hf
   have := congrArg (fun z : LaurentSeries S => z.coeff m) h
-  simpa using this
+  exact this
 
 end QExp
 
@@ -388,7 +392,7 @@ theorem main' (A : ValuationSubring ℚ̄) (ℓ N : ℕ) [Fact ℓ.Prime] [NeZer
       exact h'
     exact (w.mem_maximalIdeal_iff_ord_pos huτ0 hmemO).mp hmax
   have hw_in : w ∈ D.support.filter (fun P => sp P = sp w) := by
-    simp [Finsupp.mem_support_iff, hDw.ne']
+    simp [hDw.ne']
 
   have hnonneg : ∀ P ∈ D.support.filter (fun P => sp P = sp w), 0 ≤ D P := by
     intro P hP

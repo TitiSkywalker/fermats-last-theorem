@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_exists_basis_gammaH_qCoeff_mem_range_ratCast
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Theorems.Thm_CuspForm_exists_basis_gammaH_qCoeff_mem_range_ratCast
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_mem_laurentBaseChange_coeffMap_mul_qExpansion_eq_of_forall_coeff_mem_range
 
 open UpperHalfPlane ModularCurve HahnSeries
@@ -44,7 +48,7 @@ def restrictCusp {Γ₁ Γ₂ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} (h : Γ₂ 
 theorem exists_cuspForm_twelve_ne_zero : ∃ c : CuspForm (Γ N H) 12, c ≠ 0 := by
   refine ⟨restrictCusp Γ_le_SL CuspForm.discriminant, fun h => ?_⟩
   have := congrArg (fun f : CuspForm (Γ N H) 12 => (⇑f : ℍ → ℂ) UpperHalfPlane.I) h
-  simp only [coe_restrictCusp, CuspForm.coe_discriminant, CuspForm.coe_zero, Pi.zero_apply] at this
+  simp only [CuspForm.coe_discriminant, CuspForm.coe_zero, Pi.zero_apply] at this
   exact ModularForm.discriminant_ne_zero _ this
 
 def mulCusp {k k' : ℤ} (Φ : ModularForm (Γ N H) k) (c : CuspForm (Γ N H) k') : CuspForm (Γ N H) (k + k') where
@@ -227,7 +231,7 @@ theorem exists_coeffs (g : CuspForm (Γ N H) k) (hg : ∀ m : ℕ, (qExpansion 1
   have hsum : qExpansion 1 (⇑g) = ∑ i, c i • qExpansion 1 (⇑(b i)) := by
     have := congrArg (qLin k) (b.sum_repr g).symm
     rw [map_sum] at this
-    simpa [qLin_apply] using this
+    simpa using this
   ext m
   rw [coeffMap_coeff, HahnSeries.coeff_sum]
   simp only [HahnSeries.C_mul_eq_smul, HahnSeries.coeff_smul, smul_eq_mul]

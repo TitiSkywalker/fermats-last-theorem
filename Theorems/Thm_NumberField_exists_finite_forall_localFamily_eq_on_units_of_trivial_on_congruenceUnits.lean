@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_AdelicLevel
-import P2M.Util
-import P2M.Sol.S_NumberField_exists_finite_forall_localFamily_eq_on_units_of_trivial_on_congruenceUnits
+module
+public import Definitions.Def_NumberField_AdelicLevel
+public import P2M.Util
+public import P2M.Sol.S_NumberField_exists_finite_forall_localFamily_eq_on_units_of_trivial_on_congruenceUnits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

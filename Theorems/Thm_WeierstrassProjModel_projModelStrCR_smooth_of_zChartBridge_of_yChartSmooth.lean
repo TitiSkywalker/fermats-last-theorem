@@ -1,8 +1,12 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.RingTheory.RingHom.Smooth
-import P2M.Util
-import P2M.Sol.S_WeierstrassProjModel_projModelStrCR_smooth_of_zChartBridge_of_yChartSmooth
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassProjModel_projModelStrCR_smooth_of_zChartBridge_of_yChartSmooth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 attribute [local instance] MvPolynomial.gradedAlgebra in
 theorem WeierstrassProjModel.projModelStrCR_smooth_of_zChartBridge_of_yChartSmooth

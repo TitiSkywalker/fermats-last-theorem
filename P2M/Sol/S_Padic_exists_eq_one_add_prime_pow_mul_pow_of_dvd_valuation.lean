@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Padic_exists_eq_one_add_prime_pow_mul_pow_of_dvd_valuation
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem exists_one_add_prime_mul_pow_prime_eq {R : Type} [CommRing R] {p : ℕ} 
     · refine Finset.sum_congr rfl fun k _ => ?_
       rw [one_pow, mul_one]
     · simp only [zero_add, pow_one, pow_zero, one_pow, mul_one, Nat.choose_zero_right,
-        Nat.choose_one_right, Nat.cast_one]
+        Nat.choose_one_right]
       ring
   suffices h : ((q + 1 : ℕ) : R) ^ 3 ∣ ∑ k ∈ Finset.range q,
       (((q + 1 : ℕ) : R) * x) ^ (k + 1 + 1) * (((q + 1).choose (k + 1 + 1) : ℕ) : R) by

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_LinearIndependent_exists_det_submatrix_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Theorems.Thm_LinearIndependent_exists_det_submatrix_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_linearIndependent_coeffMap
 
 set_option autoImplicit false
@@ -21,7 +26,7 @@ theorem solution {k₀ k : Type*} [Field k₀] [Field k] (σ : k₀ →+* k)
       apply HahnSeries.coeff_injective
       funext a
       have := congrFun hg a
-      simp only [Finset.sum_apply, Pi.smul_apply, f] at this
+      simp only [Finset.sum_apply, Pi.smul_apply] at this
       rw [HahnSeries.coeff_sum]
       simp only [HahnSeries.coeff_smul] at this ⊢
       exact this
@@ -39,9 +44,9 @@ theorem solution {k₀ k : Type*} [Field k₀] [Field k] (σ : k₀ →+* k)
   have hmul : (Matrix.of fun l j => σ (f j (s l))).mulVec g = 0 := by
     funext l
     have := congrArg (fun x : LaurentSeries k => x.coeff (s l)) hg
-    simp only [HahnSeries.coeff_sum, HahnSeries.coeff_smul, coeffMap_coeff, smul_eq_mul, HahnSeries.coeff_zero] at this
+    simp only [HahnSeries.coeff_sum, HahnSeries.coeff_smul, coeffMap_coeff, HahnSeries.coeff_zero] at this
     rw [Pi.zero_apply, ← this]
-    simp only [Matrix.mulVec, dotProduct, Matrix.of_apply, f]
+    simp only [Matrix.mulVec, Matrix.of_apply, f]
     refine Finset.sum_congr rfl fun j _ => ?_
     ring
   have := Matrix.eq_zero_of_mulVec_eq_zero hdet' hmul

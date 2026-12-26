@@ -1,7 +1,11 @@
-import Definitions.Def_ModularCurve_JqCoeff
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.CharP.Lemmas
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JqCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_StarBank_starK
 
 set_option autoImplicit false
@@ -181,7 +185,7 @@ private theorem ModularCurve.StarBank.starK (K : Type*) [Field K] {ℓ : ℕ} [F
     ·
       have hdegK : (G₀.map (Int.castRingHom K)).natDegree = ℓ - 1 := by
         refine Polynomial.natDegree_map_of_leadingCoeff_ne_zero _ ?_ |>.trans hGdeg
-        rw [Polynomial.leadingCoeff, hGdeg, hGcoeff]; simpa using hcTK
+        rw [Polynomial.leadingCoeff, hGdeg, hGcoeff]; exact hcTK
       rw [Polynomial.natDegree_C_mul (inv_ne_zero hcTK), hdegK]
     ·
       rw [map_mul (Polynomial.aeval (jqModC K)), Polynomial.aeval_C, mul_assoc, ← hmap,

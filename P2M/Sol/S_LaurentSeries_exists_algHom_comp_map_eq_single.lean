@@ -1,12 +1,15 @@
-import Mathlib.RingTheory.PowerSeries.Substitution
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.AdicCompletion.Completeness
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Monic
-import P2M.Util
+module
+public import Mathlib.RingTheory.PowerSeries.Substitution
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.RingTheory.LaurentSeries
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.AdicCompletion.Completeness
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LaurentSeries_exists_algHom_comp_map_eq_single
 
 noncomputable section

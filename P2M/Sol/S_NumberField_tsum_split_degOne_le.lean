@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.NumberField.DedekindZeta
-import Definitions.Def_NumberField_IsSplitPrime
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.DedekindZeta
+public import Definitions.Def_NumberField_IsSplitPrime
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_tsum_split_degOne_le
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ private lemma nsg_term_eq (s : ℝ) (n : ℕ) :
     LSeries.term (fun n ↦ (Nat.card {I : Ideal (𝓞 M) // absNorm I = n} : ℂ)) (s : ℂ) n =
       (nsgRTerm M s n : ℂ) := by
   rcases eq_or_ne n 0 with rfl | hn
-  · simp [LSeries.term_zero, nsgRTerm]
+  · simp [nsgRTerm]
   · rw [LSeries.term_of_ne_zero hn, nsgRTerm, if_neg hn, Complex.ofReal_div,
       Complex.ofReal_natCast, Complex.ofReal_cpow (Nat.cast_nonneg n), Complex.ofReal_natCast]
 
@@ -120,7 +126,7 @@ omit [NumberField M] in
 private lemma nsg_prod_injOn (S : Finset (Ideal (𝓞 M))) (hS : ∀ P ∈ S, P.IsMaximal) :
     Set.InjOn (fun T : Finset (Ideal (𝓞 M)) ↦ ∏ P ∈ T, P) (S.powerset : Set (Finset _)) := by
   intro T₁ h₁ T₂ h₂ h
-  simp only [Finset.coe_powerset, Set.mem_preimage, Set.mem_powerset_iff, Finset.coe_subset] at h₁ h₂
+  simp only [Finset.coe_powerset, Set.mem_powerset_iff, Finset.coe_subset] at h₁ h₂
   ext Q
   constructor
   · intro hQ
@@ -158,7 +164,7 @@ private lemma nsg_sub_sq_le_log {x : ℝ} (hx : 0 ≤ x) : x - x ^ 2 ≤ Real.lo
   have h2 := Real.one_sub_inv_le_log_of_pos h1
   have key : (1 + x)⁻¹ ≤ 1 - x + x ^ 2 := by
     rw [inv_eq_one_div, div_le_iff₀ h1]
-    nlinarith [pow_nonneg hx 3]
+    linarith [pow_nonneg hx 3]
   linarith
 
 private lemma nsg_sum_primes_le_log (S : Finset (Ideal (𝓞 M))) (hS : ∀ P ∈ S, P.IsMaximal)
@@ -180,7 +186,7 @@ private lemma nsg_sum_primes_le_log (S : Finset (Ideal (𝓞 M))) (hS : ∀ P �
       (nsg_sum_absNorm_le_norm_zeta M one_lt_two S)
 
     rcases Nat.eq_zero_or_pos (absNorm P) with h0 | hpos
-    · simp [h0, Real.zero_rpow (by linarith : s ≠ 0), Real.zero_rpow (two_ne_zero)]
+    · simp [h0, Real.zero_rpow (by linarith : s ≠ 0)]
     · have hN : (1 : ℝ) ≤ (absNorm P : ℝ) := by exact_mod_cast hpos
       rw [← Real.rpow_natCast, ← Real.inv_rpow (by positivity), ← Real.rpow_mul (by positivity),
         Real.inv_rpow (by positivity)]

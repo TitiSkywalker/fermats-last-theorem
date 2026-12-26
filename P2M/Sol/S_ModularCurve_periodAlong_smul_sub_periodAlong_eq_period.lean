@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodLattice
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
-import Theorems.Thm_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
+public import Theorems.Thm_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodAlong_smul_sub_periodAlong_eq_period
 
 open UpperHalfPlane

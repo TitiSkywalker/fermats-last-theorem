@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_RightConvolution
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_archDerivAtComplex_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_archDerivAtComplex_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

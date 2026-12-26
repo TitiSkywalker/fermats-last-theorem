@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AutomorphicForm_RealIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AutomorphicForm_RealIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_RealIwasawa_exists_entire_weightFourierIntegral_norm_le_rpow_neg_mul_polyDecay
 
 set_option autoImplicit false

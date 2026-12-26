@@ -1,15 +1,17 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_eq_finiteIdeleDiagonal_mul_mul_of_forall_nrd_eq_one
-import Theorems.Thm_Submodule_exists_units_forall_finiteAdeleEvalAt_eq_conjByFiniteIdele_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_eq_finiteIdeleDiagonal_mul_mul_of_forall_nrd_eq_one
+public import Theorems.Thm_Submodule_exists_units_forall_finiteAdeleEvalAt_eq_conjByFiniteIdele_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_CosetGraph_exists_mem_awayUnits_mul_ne_mul_of_isDefiniteRamifiedExactlyAt
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -85,7 +87,7 @@ def hatQ (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) : ℍ[w.adicCom
 theorem nrd_hatQ (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) :
     QuaternionAlgebra.nrd (hatQ w x) = cst w (QuaternionAlgebra.nrd x) := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  simp [hatQ, QuaternionAlgebra.nrd, map_add, map_sub, map_mul, map_pow]
+  simp [hatQ, QuaternionAlgebra.nrd, map_add, map_sub, map_mul]
 
 theorem nrd_mul' {K : Type*} [CommRing K] {c₁ c₃ : K} (x y : ℍ[K, c₁, c₃]) :
     QuaternionAlgebra.nrd (x * y) = QuaternionAlgebra.nrd x * QuaternionAlgebra.nrd y := by
@@ -97,7 +99,7 @@ theorem nrd_mul' {K : Type*} [CommRing K] {c₁ c₃ : K} (x y : ℍ[K, c₁, c�
 theorem nrd_smul' {K : Type*} [CommRing K] {c₁ c₃ : K} (c : K) (x : ℍ[K, c₁, c₃]) :
     QuaternionAlgebra.nrd (c • x) = c ^ 2 * QuaternionAlgebra.nrd x := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  simp only [QuaternionAlgebra.smul_mk, QuaternionAlgebra.nrd_mk, smul_eq_mul]
+  simp only [QuaternionAlgebra.smul_mk, QuaternionAlgebra.nrd_mk]
   ring
 
 def IsCoord (a b : ℚ) (w : HeightOneSpectrum (𝓞 ℚ))

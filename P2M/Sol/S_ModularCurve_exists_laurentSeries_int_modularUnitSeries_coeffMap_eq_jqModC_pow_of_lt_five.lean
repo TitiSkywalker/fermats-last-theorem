@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_pow_char_eq_qExpand_of_coeff_fixed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Theorems.Thm_ModularCurve_pow_char_eq_qExpand_of_coeff_fixed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_laurentSeries_int_modularUnitSeries_coeffMap_eq_jqModC_pow_of_lt_five
 
 set_option autoImplicit false
@@ -90,7 +95,7 @@ private theorem eisenstein4_map_eq_one (K : Type*) [CommRing K] (p : ℕ) [CharP
     (h : p ∣ 240) : eisenstein4.map (Int.castRingHom K) = 1 := by
   have h240 : (240 : K) = 0 := by
     have := (CharP.cast_eq_zero_iff K p 240).2 h
-    simpa using this
+    exact this
   ext n
   rw [PowerSeries.coeff_map]
   simp only [eisenstein4, PowerSeries.coeff_mk, PowerSeries.coeff_one]

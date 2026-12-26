@@ -1,15 +1,21 @@
-import Definitions.Def_ModularCurve_CycSubRootBridgeN
-import Definitions.Def_WeierstrassCurve_VeluPointMap2
-import Theorems.Thm_WeierstrassCurve_exists_addMonoidHom_coe_eq_veluPointMap2
-import Theorems.Thm_WeierstrassCurve_fiberAdd_veluGx_cleared_four
-import Theorems.Thm_WeierstrassCurve_fiberAdd_asymWeight_cleared_sixteen
-import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
-import Theorems.Thm_WeierstrassCurve_Affine_Point_two_smul_some_eq_zero_iff
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CycSubRootBridgeN
+public import Definitions.Def_WeierstrassCurve_VeluPointMap2
+public import Theorems.Thm_WeierstrassCurve_exists_addMonoidHom_coe_eq_veluPointMap2
+public import Theorems.Thm_WeierstrassCurve_fiberAdd_veluGx_cleared_four
+public import Theorems.Thm_WeierstrassCurve_fiberAdd_asymWeight_cleared_sixteen
+public import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_two_smul_some_eq_zero_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_TatePoint_fullKernelDiscAt_univ
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 
 namespace KernelTower
@@ -350,7 +356,7 @@ private theorem fiber_gx_point (hchar : (2 : F) ≠ 0) {x y x₀ y₀ : F}
   have h := W.fiberAdd_veluGx_field hchar hP.1 h₀.1 hgy hx hl
     (x' := W.toAffine.addX x x₀ (W.toAffine.slope x x₀ y y₀))
     (y' := W.toAffine.addY x x₀ y (W.toAffine.slope x x₀ y y₀))
-    (by simp [Affine.addX]) (by simp [Affine.addY, Affine.negAddY, Affine.negY, Affine.addX]; ring)
+    (by simp) (by simp [Affine.addY, Affine.negAddY, Affine.negY]; ring)
   rw [h]
   simp only [veluGx, veluQuotient2_a₁, veluQuotient2_a₂, veluQuotient2_a₄, velu2X, velu2Y]
 
@@ -374,7 +380,7 @@ private theorem fiber_asym_point (hchar : (2 : F) ≠ 0) {x y x₀ y₀ : F}
   have h := W.fiberAdd_asymWeight_field hchar hP.1 h₀.1 hgy hx hl
     (x' := W.toAffine.addX x x₀ (W.toAffine.slope x x₀ y y₀))
     (y' := W.toAffine.addY x x₀ y (W.toAffine.slope x x₀ y y₀))
-    (by simp [Affine.addX]) (by simp [Affine.addY, Affine.negAddY, Affine.negY, Affine.addX]; ring)
+    (by simp) (by simp [Affine.addY, Affine.negAddY, Affine.negY]; ring)
   rw [h]
   simp only [veluGx, veluGy, veluQuotient2_a₁, veluQuotient2_a₂, veluQuotient2_a₃,
     veluQuotient2_a₄, velu2X, velu2Y]
@@ -462,7 +468,7 @@ private theorem sum_split (hchar : (2 : F) ≠ 0) {Q : W.toAffine.Point} {M : �
     intro k hk
     simp only [Finset.mem_Ioc] at hk
     have : addLeftEmbedding (m + 1) k = k + (m + 1) := by
-      simp [addLeftEmbedding_apply, Nat.add_comm]
+      simp [Nat.add_comm]
     rw [this]
     exact hfiber k (by omega) (by omega)
   calc (∑ k ∈ Finset.Ioc 0 m, g ((k • Q).coordsOrZero)) + g (((m + 1) • Q).coordsOrZero)
@@ -523,9 +529,9 @@ private theorem fullKernelQuotient_eq_fullKernelQuotient_veluPointMap2
       - P.2 * (W.veluQuotient2 x₀ y₀).veluGy P.1 P.2) hfibW
   simp only at hT hW
   ext
-  · simp [fullKernelQuotient, veluQuotientOfSums]
-  · simp [fullKernelQuotient, veluQuotientOfSums]
-  · simp [fullKernelQuotient, veluQuotientOfSums]
+  · simp [fullKernelQuotient]
+  · simp [fullKernelQuotient]
+  · simp [fullKernelQuotient]
   · simp only [fullKernelQuotient, veluQuotientOfSums_a₄, veluQuotient2_a₄]
     linear_combination (-5 : F) * hT
   · simp only [fullKernelQuotient, veluQuotientOfSums_a₆, veluQuotient2_a₆, veluQuotient2_b₂]

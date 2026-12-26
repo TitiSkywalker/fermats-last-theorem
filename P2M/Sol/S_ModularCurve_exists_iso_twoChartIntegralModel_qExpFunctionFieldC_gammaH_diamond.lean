@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_iso_of_algEquiv_apply_eq
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_iso_of_algEquiv_apply_eq
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral
+public import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_iso_twoChartIntegralModel_qExpFunctionFieldC_gammaH_diamond
 
 set_option autoImplicit false
@@ -80,7 +85,7 @@ theorem mul_inv_mem_Gamma1 (γ γ' : Gamma0 M)
   rw [Gamma1_mem, hmul]
   simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two,
     Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.empty_val']
   push_cast
   rw [h10, h10']
   refine ⟨?_, ?_, by ring⟩

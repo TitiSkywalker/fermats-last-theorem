@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_IncidenceSystem
-import P2M.Util
-import P2M.Sol.S_IncidenceSystem_Data_isUnit_det_jacobian_iff
+module
+public import Mathlib
+public import Definitions.Def_IncidenceSystem
+public import P2M.Util
+public import P2M.Sol.S_IncidenceSystem_Data_isUnit_det_jacobian_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

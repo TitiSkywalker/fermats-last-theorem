@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_X0ModL
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_X0ModL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_existsUnique_algEquiv_qExpFunctionFieldC_coe_apply_eq_coeffMap
 
 set_option autoImplicit false
@@ -112,12 +116,12 @@ theorem linearIndependent_coeffMap {ι : Type*} {v : ι → LaurentSeries K₀} 
     have h1 := b.sum_repr ⟨c j, hcW j⟩
     have h2 := congrArg (Submodule.subtype W) h1
     rw [map_sum] at h2
-    simp only [Submodule.subtype_apply, Submodule.coe_smul] at h2
+    simp only [Submodule.subtype_apply] at h2
     exact h2.symm
   have hcoeff : ∀ n : ℤ, ∑ j ∈ s, c j * φ ((v j).coeff n) = 0 := by
     intro n
     have := congrArg (fun x : LaurentSeries K => x.coeff n) hsum
-    simpa [HahnSeries.coeff_sum, coeff_smul', coeffMap_coeff] using this
+    simpa [HahnSeries.coeff_sum, coeff_smul'] using this
   have hbi : LinearIndependent K₀ (fun l' => (b l' : K)) :=
     b.linearIndependent.map' W.subtype (Submodule.ker_subtype W)
   have hv' : LinearIndependent K₀ (fun j : s => v j) := hv.comp _ Subtype.val_injective
@@ -302,7 +306,7 @@ theorem sigmaR_mul (r s : Rsub φ Γ) : sigmaR φ Γ b σ₀ (r * s) = sigmaR φ
     simp only [LinearMap.compr₂_apply, LinearMap.compl₁₂_apply, LinearMap.mul_apply']
     rw [bR_apply, bR_apply, ← iotaR_mul, sigmaR_iotaR, sigmaR_iotaR, sigmaR_iotaR, map_mul, iotaR_mul]
   have := congrArg (fun f => f r s) key
-  simpa using this
+  exact this
 
 theorem sigmaR_symm_sigmaR (r : Rsub φ Γ) : sigmaR φ Γ b σ₀.symm (sigmaR φ Γ b σ₀ r) = r := by
   have key : (sigmaR φ Γ b σ₀.symm).comp (sigmaR φ Γ b σ₀) = LinearMap.id := by

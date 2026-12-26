@@ -1,14 +1,19 @@
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PDivisibleGroup_Tower
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_PadicAlgCl_ringOfIntegers_finite_and_isDiscreteValuationRing_and_isAdicComplete
-import Theorems.Thm_Algebra_eq_zero_of_forall_algHom_apply_eq_zero_of_isReduced_tensorProduct
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import Theorems.Thm_PDivisibleGroup_finrank_eq_pow_mul_finrank_and_finrank_hopfKer_eq_of_hopf_quotient_system_of_ringOfIntegers
-import Theorems.Thm_Subalgebra_exists_forall_le_eq_of_monotone_of_le_integralClosure
-import P2M.Util
+module
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_PDivisibleGroup_Tower
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_PadicAlgCl_ringOfIntegers_finite_and_isDiscreteValuationRing_and_isAdicComplete
+public import Theorems.Thm_Algebra_eq_zero_of_forall_algHom_apply_eq_zero_of_isReduced_tensorProduct
+public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+public import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
+public import Theorems.Thm_PDivisibleGroup_finrank_eq_pow_mul_finrank_and_finrank_hopfKer_eq_of_hopf_quotient_system_of_ringOfIntegers
+public import Theorems.Thm_Subalgebra_exists_forall_le_eq_of_monotone_of_le_integralClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_exists_bialgHom_comp_eq_nsmulBialgHom_and_bijOn_hopfKer_of_hopf_quotient_system_of_ringOfIntegers
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul
@@ -17,6 +22,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 
@@ -425,7 +431,7 @@ theorem apply_eq_algebraMap_counit_of_mem_hopfKer (j : ℕ) (d : B (j + 1)) (hd 
       (Coalgebra.counit (R := PadicAlgCl.ringOfIntegers p K) (A := B (j + 1))).rTensor (B (j + 1)) := by
     apply TensorProduct.ext'
     intro x y
-    simp only [G₀, AlgHom.toLinearMap_apply, Algebra.TensorProduct.lift_tmul, AlgHom.comp_apply, Algebra.ofId_apply,
+    simp only [G₀, AlgHom.toLinearMap_apply, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply,
       AlgHom.id_apply, LinearMap.comp_apply, LinearMap.rTensor_tmul, LinearEquiv.coe_coe, TensorProduct.lid_tmul,
       Algebra.smul_def]
     rfl
@@ -445,13 +451,13 @@ theorem apply_eq_algebraMap_counit_of_mem_hopfKer (j : ℕ) (d : B (j + 1)) (hd 
     | tmul x y =>
       rw [Algebra.TensorProduct.map_tmul]
       show E (x ⊗ₜ[PadicAlgCl.ringOfIntegers p K] t j y) = t j (G₀ (x ⊗ₜ[PadicAlgCl.ringOfIntegers p K] y))
-      simp only [E, G₀, Algebra.TensorProduct.lift_tmul, AlgHom.comp_apply, Algebra.ofId_apply, AlgHom.id_apply, map_mul]
+      simp only [E, G₀, Algebra.TensorProduct.lift_tmul, AlgHom.comp_apply, Algebra.ofId_apply, map_mul]
       congr 1
       exact (AlgHomClass.commutes (t j) _).symm
     | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
   have key := congrArg E hd'
   have hE1 : E (d ⊗ₜ[PadicAlgCl.ringOfIntegers p K] 1) = algebraMap (PadicAlgCl.ringOfIntegers p K) (B j) (Coalgebra.counit d) := by
-    simp [E, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
+    simp [E, Algebra.ofId_apply]
   have hE2 : E (HopfAlgebra.coaction (t j) d) = t j d := by
     rw [HopfAlgebra.coaction_apply, hz, hG₀]
   rw [← hE2, key, hE1]
@@ -477,8 +483,7 @@ theorem mapsTo_hopfKer (m : ∀ j, B j →ₐc[PadicAlgCl.ringOfIntegers p K] B 
 
   have hcomul : Coalgebra.comul (R := PadicAlgCl.ringOfIntegers p K) (m (j + 1) d) =
       Algebra.TensorProduct.map (m (j + 1) : B (j + 1) →ₐ[PadicAlgCl.ringOfIntegers p K] B (j + 2)) (m (j + 1) : B (j + 1) →ₐ[PadicAlgCl.ringOfIntegers p K] B (j + 2))
-        (Coalgebra.comul (R := PadicAlgCl.ringOfIntegers p K) d) := by
-    exact (DFunLike.congr_fun (BialgHom.map_comp_comulAlgHom (m (j + 1))) d).symm
+        (Coalgebra.comul (R := PadicAlgCl.ringOfIntegers p K) d) := (DFunLike.congr_fun (BialgHom.map_comp_comulAlgHom (m (j + 1))) d).symm
 
   have hfac : (t (j + 1) : B (j + 2) →ₐ[PadicAlgCl.ringOfIntegers p K] B (j + 1)).comp (m (j + 1) : B (j + 1) →ₐ[PadicAlgCl.ringOfIntegers p K] B (j + 2)) =
       (m j : B j →ₐ[PadicAlgCl.ringOfIntegers p K] B (j + 1)).comp (t j : B (j + 1) →ₐ[PadicAlgCl.ringOfIntegers p K] B j) := by
@@ -486,7 +491,7 @@ theorem mapsTo_hopfKer (m : ∀ j, B j →ₐc[PadicAlgCl.ringOfIntegers p K] B 
     show t (j + 1) (m (j + 1) x) = m j (t j x)
     have h1 := DFunLike.congr_fun (htm (j + 1)) x
     have h2 := DFunLike.congr_fun (hmt j) x
-    simp only [BialgHom.comp_apply, PDivisibleGroup.Hopf.nsmulBialgHom_apply] at h1 h2
+    simp only [BialgHom.comp_apply] at h1 h2
     rw [h1, h2]
   rw [HopfAlgebra.coaction_apply, hcomul, ← AlgHom.comp_apply, ← Algebra.TensorProduct.map_comp, AlgHom.id_comp, hfac,
     ← AlgHom.comp_id (m (j + 1) : B (j + 1) →ₐ[PadicAlgCl.ringOfIntegers p K] B (j + 2)), Algebra.TensorProduct.map_comp, AlgHom.comp_apply]

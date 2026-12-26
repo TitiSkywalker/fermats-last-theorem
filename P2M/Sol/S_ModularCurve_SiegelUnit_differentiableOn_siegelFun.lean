@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SiegelFunction
-import Theorems.Thm_jacobiTheta_two_eq_tprod
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SiegelFunction
+public import Theorems.Thm_jacobiTheta_two_eq_tprod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SiegelUnit_differentiableOn_siegelFun
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ theorem norm_qq_lt_one {τ : ℂ} (hτ : 0 < τ.im) : ‖qq τ‖ < 1 := by
   unfold qq
   rw [Complex.norm_exp]
   have : (2 * π * I * τ).re = -(2 * π * τ.im) := by
-    simp [Complex.mul_re, Complex.mul_im]
+    simp [Complex.mul_im]
   rw [this, Real.exp_lt_one_iff]
   have := Real.pi_pos
   nlinarith
@@ -51,15 +56,14 @@ theorem multipliable_P {τ : ℂ} (hτ : 0 < τ.im) : Multipliable fun n : ℕ =
 theorem multipliable_one_sub_pow_mul {q : ℂ} (hq : ‖q‖ < 1) (c : ℂ) (k : ℕ) :
     Multipliable fun n : ℕ => 1 - q ^ (n + k) * c := by
   have hs : Summable fun n : ℕ => ‖-(q ^ (n + k) * c)‖ := by
-    simp only [norm_neg, norm_mul, norm_pow, pow_add]
+    simp only [norm_neg, norm_mul, norm_pow]
     have := (summable_geometric_of_lt_one (norm_nonneg _) hq).mul_right (‖q‖ ^ k * ‖c‖)
     refine this.congr fun n => ?_
     ring
   simpa [sub_eq_add_neg] using multipliable_one_add_of_summable hs
 
 theorem multipliable_b {τ : ℂ} (hτ : 0 < τ.im) (N : ℕ) (r s : ℤ) :
-    Multipliable fun n : ℕ => 1 - qq τ ^ n * qa N r s τ := by
-  simpa using multipliable_one_sub_pow_mul (norm_qq_lt_one hτ) (qa N r s τ) 0
+    Multipliable fun n : ℕ => 1 - qq τ ^ n * qa N r s τ := multipliable_one_sub_pow_mul (norm_qq_lt_one hτ) (qa N r s τ) 0
 
 theorem multipliable_b_succ {τ : ℂ} (hτ : 0 < τ.im) (N : ℕ) (r s : ℤ) :
     Multipliable fun n : ℕ => 1 - qq τ ^ (n + 1) * qa N r s τ :=
@@ -114,7 +118,7 @@ theorem theta_eq (N : ℕ) (hN : N ≠ 0) (r s : ℤ) {τ : ℂ} (hτ : 0 < τ.i
   simp only [P, sprod]
 
 theorem one_sub_eta_q (n : ℕ) (τ : ℂ) : 1 - ModularForm.eta_q n τ = 1 - qq τ ^ (n + 1) := by
-  simp only [ModularForm.eta_q, Function.Periodic.qParam, qq]
+  simp only [ModularForm.eta_q, Function.Periodic.qParam]
   congr 3
   push_cast
   ring

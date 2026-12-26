@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_TopFormOrder
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_TopFormOrder
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_TopFormOrder_topFormMap_iotaMulti_ne_zero_and_forall_exists_smul_eq
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem subsingleton_kaehler_of_isFractionRing (R K : Type u) [CommRing R] [IsDo
   obtain ⟨⟨my, sy⟩, hy⟩ := IsLocalizedModule.surj (nonZeroDivisors R) (KaehlerDifferential.map R R R K) y
   have hmx : mx = 0 := Subsingleton.elim _ _
   have hmy : my = 0 := Subsingleton.elim _ _
-  simp only [hmx, hmy, map_zero] at hx hy
+  simp only [hmx, hmy] at hx hy
   have hux : IsUnit (algebraMap R K sx) := IsLocalization.map_units K sx
   have huy : IsUnit (algebraMap R K sy) := IsLocalization.map_units K sy
   have ex : x = 0 := by
@@ -67,7 +73,7 @@ theorem solution
     induction x using TensorProduct.induction_on with
     | zero => simp
     | tmul a y => rw [Subsingleton.elim y 0, TensorProduct.tmul_zero, map_zero, LinearMap.zero_apply]
-    | add x y hx hy => simp only [map_add, hx, hy, LinearMap.zero_apply, add_zero]
+    | add x y hx hy => simp only [map_add, hx, hy, add_zero]
   let e : Ω[F⁄R] ≃ₗ[F] Ω[F⁄K] :=
     LinearEquiv.ofBijective (KaehlerDifferential.map R K F F) ⟨hinj, KaehlerDifferential.map_surjective R K F⟩
   let b₂ : Module.Basis (Fin d) F (Ω[F⁄K]) := b₁.map e
@@ -92,7 +98,7 @@ theorem solution
     exact hcomp (b i)
 
   let B := b₂.exteriorPower d
-  let s₀ : Set.powersetCard (Fin d) d := ⟨Finset.univ, by simp [Set.powersetCard]⟩
+  let s₀ : Set.powersetCard (Fin d) d := ⟨Finset.univ, by simp⟩
   have hs : ∀ s : Set.powersetCard (Fin d) d, s = s₀ := by
     intro s
     apply Subtype.ext

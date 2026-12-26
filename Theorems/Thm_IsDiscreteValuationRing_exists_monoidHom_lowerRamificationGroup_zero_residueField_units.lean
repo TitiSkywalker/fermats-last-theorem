@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroupDepth
-import Definitions.Def_RamificationChain_Wild
-import P2M.Util
-import P2M.Sol.S_IsDiscreteValuationRing_exists_monoidHom_lowerRamificationGroup_zero_residueField_units
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroupDepth
+public import Definitions.Def_RamificationChain_Wild
+public import P2M.Util
+public import P2M.Sol.S_IsDiscreteValuationRing_exists_monoidHom_lowerRamificationGroup_zero_residueField_units
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FixedPoints.isLocalRing_subring FixedPoints.isLocalHom_subring_subtype
 
 set_option autoImplicit false

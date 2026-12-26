@@ -1,28 +1,25 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Definitions.Def_GroupCohomology_ContinuousH1
-import Definitions.Def_GroupCohomology_CupProduct
-import Definitions.Def_GroupCohomology_ContinuousDuality
-import Definitions.Def_GroupCohomology_Selmer
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Theorems.Thm_Rep_exists_hom_coind_res_comp_eq_index_smul
-import Theorems.Thm_Rep_isEquivariantBilinear_eval_dualTwist
-import Theorems.Thm_Rep_dualTwist_smooth
-import Theorems.Thm_groupCohomology_exists_theta0_and_theta2
-import Theorems.Thm_groupCohomology_exists_theta1
-import Theorems.Thm_groupCohomology_bijective_theta_of_retract
-import Theorems.Thm_groupCohomology_bijective_theta_coind
-import Theorems.Thm_Rep_coind_pairing_adjoint
-import Theorems.Thm_groupCohomology_exists_level_ofChar_cycloChar_comp
-import Theorems.Thm_Rep_exists_level_coind_apply_eq_self
-import Theorems.Thm_groupCohomology_coind_cocycles1_mem_coboundaries1_of_eval_one_mem_coboundaries1
-import Theorems.Thm_groupCohomology_coind_mem_levelCoboundaries2_of_eval_one_mem_levelCoboundaries2
-import Theorems.Thm_groupCohomology_exists_coind_cocycles1_isLevelConstant1_eval_one_eq
-import Theorems.Thm_groupCohomology_exists_coind_mem_levelCocycles2_eval_one_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Definitions.Def_GroupCohomology_CupProduct
+public import Definitions.Def_GroupCohomology_ContinuousDuality
+public import Theorems.Thm_Rep_exists_hom_coind_res_comp_eq_index_smul
+public import Theorems.Thm_Rep_isEquivariantBilinear_eval_dualTwist
+public import Theorems.Thm_Rep_dualTwist_smooth
+public import Theorems.Thm_groupCohomology_exists_theta0_and_theta2
+public import Theorems.Thm_groupCohomology_exists_theta1
+public import Theorems.Thm_groupCohomology_bijective_theta_of_retract
+public import Theorems.Thm_groupCohomology_bijective_theta_coind
+public import Theorems.Thm_Rep_coind_pairing_adjoint
+public import Theorems.Thm_groupCohomology_exists_level_ofChar_cycloChar_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_bijective_theta_dualTwist_of_res_of_isOpen
 
 set_option autoImplicit false
@@ -209,7 +206,7 @@ theorem solution
     show τN.hom (ιN.hom ((z : S × S → (Rep.res S.subtype (ofChar (k := ZMod p) ((cycloChar p).comp (primeLocalToGlobal q))))) ((MonoidHom.id S) ((MonoidHom.id S) st.1), (MonoidHom.id S) ((MonoidHom.id S) st.2))))
       = ((u : ZMod p) • (z : S × S → (Rep.res S.subtype (ofChar (k := ZMod p) ((cycloChar p).comp (primeLocalToGlobal q)))))) st
     rw [hτιN, hu]
-    simp only [MonoidHom.id_apply]
+    simp only
     rfl
   have H2τ_surj : Function.Surjective H2τ := fun y =>
     ⟨H2ι (((u⁻¹ : (ZMod p)ˣ) : ZMod p) • y), by rw [map_smul, map_smul, H2τι, smul_smul, Units.inv_mul, one_smul]⟩

@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_exists_closedPoint_specializes_reads_and_unique_of_isProper
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_exists_closedPoint_specializes_reads_and_unique_of_isProper
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

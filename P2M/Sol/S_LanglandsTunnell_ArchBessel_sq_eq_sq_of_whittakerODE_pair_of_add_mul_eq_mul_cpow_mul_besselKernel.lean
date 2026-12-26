@@ -1,12 +1,13 @@
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Definitions.Def_LanglandsTunnell_ArchBessel
-import Theorems.Thm_LanglandsTunnell_ArchBessel_hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel
-import Theorems.Thm_LanglandsTunnell_ArchBessel_exists_besselKernel_ne_zero
-import P2M.Util
+module
+public import Mathlib.Analysis.MellinTransform
+public import Definitions.Def_LanglandsTunnell_ArchBessel
+public import Theorems.Thm_LanglandsTunnell_ArchBessel_hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel
+public import Theorems.Thm_LanglandsTunnell_ArchBessel_exists_besselKernel_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_ArchBessel_sq_eq_sq_of_whittakerODE_pair_of_add_mul_eq_mul_cpow_mul_besselKernel
 
 set_option autoImplicit false
@@ -15,8 +16,7 @@ namespace EvenElimAux
 
 open Filter Topology
 
-theorem hid (y : ℝ) : HasDerivAt (fun y : ℝ => (y : ℂ)) 1 y := by
-  simpa using (hasDerivAt_id y).ofReal_comp
+theorem hid (y : ℝ) : HasDerivAt (fun y : ℝ => (y : ℂ)) 1 y := (hasDerivAt_id y).ofReal_comp
 
 theorem deriv_eq_of_eqOn {f g : ℝ → ℂ} {g' : ℂ} {y : ℝ} (hy : 0 < y)
     (hfg : ∀ y : ℝ, 0 < y → f y = g y) (hg : HasDerivAt g g' y) : deriv f y = g' := by
@@ -166,7 +166,7 @@ theorem solution
   have hT : ∀ y : ℝ, 0 < y → HasDerivAt T (a * T y / (y : ℂ)) y := by
     intro y hy
     have hy0 : (y : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hy.ne'
-    have hsl : 0 < ((y : ℝ) : ℂ).re ∨ ((y : ℝ) : ℂ).im ≠ 0 := Or.inl (by simpa using hy)
+    have hsl : 0 < ((y : ℝ) : ℂ).re ∨ ((y : ℝ) : ℂ).im ≠ 0 := Or.inl (hy)
     have h := ((Complex.hasStrictDerivAt_cpow_const (c := a) hsl).hasDerivAt.comp_ofReal).const_mul C
     convert h using 1
     all_goals first | rfl | skip
@@ -178,8 +178,7 @@ theorem solution
     rw [hTdef]
     exact mul_ne_zero hC (fun h => hy0 (Complex.cpow_eq_zero_iff _ _ |>.mp h).1)
 
-  have hHf : ∀ y : ℝ, 0 < y → P y + ε * Q y = T y * K y := by
-    exact fun y hy => hH y hy
+  have hHf : ∀ y : ℝ, 0 < y → P y + ε * Q y = T y * K y := fun y hy => hH y hy
 
   have hdH : ∀ y : ℝ, 0 < y → deriv (fun y => P y + ε * Q y) y = deriv P y + ε * deriv Q y := by
     intro y hy
@@ -224,7 +223,7 @@ theorem solution
       all_goals first | rfl | skip
       rw [hH2]
       beta_reduce
-      try simp only [Pi.div_apply, Pi.add_apply, Pi.mul_apply, Pi.pow_apply, Pi.sub_apply]
+      try simp only [Pi.div_apply, Pi.add_apply, Pi.mul_apply, Pi.pow_apply]
       field_simp
       ring
     exact deriv_eq_of_eqOn hy hdH1 h'
@@ -291,7 +290,7 @@ theorem solution
       all_goals first | rfl | skip
       rw [hG1def, hd₀]
       beta_reduce
-      try simp only [Pi.div_apply, Pi.add_apply, Pi.mul_apply, Pi.pow_apply, Pi.sub_apply]
+      try simp only [Pi.div_apply, Pi.add_apply, Pi.mul_apply, Pi.sub_apply]
       field_simp
       ring
     have hdG1 : ∀ y : ℝ, 0 < y → deriv (fun y => P y - ε * Q y) y = G1 y :=
@@ -320,7 +319,7 @@ theorem solution
         linear_combination e1 - ε * e2 + (y : ℂ) ^ 2 * e5
       rw [hG2, hGf y hy, hHf y hy, hGfdef] at eq2
       beta_reduce at eq2
-      try simp only [Pi.div_apply, Pi.add_apply, Pi.mul_apply, Pi.pow_apply, Pi.sub_apply] at eq2
+      try simp only [Pi.div_apply, Pi.add_apply, Pi.mul_apply, Pi.pow_apply] at eq2
       have hpoly : T y * (((-64 * A * a ^ 2 + 64 * A * a - 16 * A + 16 * B ^ 2) * (y : ℂ) ^ 2
             + (-16 * a ^ 4 + 64 * a ^ 3 - 96 * a ^ 2 * μ ^ 2 + 32 * a ^ 2 * ν ^ 2 - 88 * a ^ 2 + 192 * a * μ ^ 2
                 - 64 * a * ν ^ 2 + 48 * a - 16 * μ ^ 4 + 32 * μ ^ 2 * ν ^ 2 - 88 * μ ^ 2 - 16 * ν ^ 4 + 40 * ν ^ 2 - 9)) * K y

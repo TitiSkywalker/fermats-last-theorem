@@ -1,18 +1,20 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_exists_pointEval
-import Theorems.Thm_WeierstrassProjModel_addMorphism_over
-import Theorems.Thm_WeierstrassProjModel_kw_a2_map_mul_of_delta_ne_zero
-import Theorems.Thm_WeierstrassProjModel_kw_a2_map_one
-import Mathlib.AlgebraicGeometry.FunctionField
-import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
-import Mathlib.AlgebraicGeometry.Geometrically.Integral
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_exists_pointEval
+public import Theorems.Thm_WeierstrassProjModel_addMorphism_over
+public import Theorems.Thm_WeierstrassProjModel_kw_a2_map_mul_of_delta_ne_zero
+public import Theorems.Thm_WeierstrassProjModel_kw_a2_map_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_addMorphism_zeroSect_mul
 
 set_option Elab.async false
+set_option Elab.async true
 
 section MEGA_prelude2_unitL_lean
 

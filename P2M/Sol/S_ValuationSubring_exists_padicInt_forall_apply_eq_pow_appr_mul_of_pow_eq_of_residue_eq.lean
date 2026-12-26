@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_padicInt_forall_apply_eq_pow_appr_mul_of_pow_eq_of_residue_eq
 
 set_option autoImplicit false
@@ -29,12 +35,12 @@ theorem eq_one_of_pow_eq_one_of_residue_eq_one {n : ℕ} (hn : ((n : ℕ) : Resi
   have hsum : (∑ i ∈ Finset.range n, (⟨η, hηA⟩ : A) ^ i) = 0 := by
     have h1 : ((⟨η, hηA⟩ : A) - 1) * ∑ i ∈ Finset.range n, (⟨η, hηA⟩ : A) ^ i = 0 := by
       rw [mul_geom_sum, sub_eq_zero]
-      exact Subtype.ext (by simpa using hη)
+      exact Subtype.ext (hη)
     refine (mul_eq_zero.mp h1).resolve_left ?_
     intro h
     apply hne
     have h' := congrArg Subtype.val (sub_eq_zero.mp h)
-    simpa using h'
+    exact h'
   have h2 := congrArg (residue A) hsum
   rw [map_sum, map_zero] at h2
   simp only [map_pow, hres, one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one] at h2
@@ -132,7 +138,7 @@ theorem solution
 
   let f : ∀ k : ℕ, Polynomial ℤ →+* ZMod (ℓ ^ k) := fun k => (Polynomial.aeval (R := ℤ) (e k : ZMod (ℓ ^ k))).toRingHom
   have hfX : ∀ k, f k X = (e k : ZMod (ℓ ^ k)) := fun k => by simp [f]
-  have hfC : ∀ k (z : ℤ), f k (C z) = (z : ZMod (ℓ ^ k)) := fun k z => by simp [f]
+  have hfC : ∀ k (z : ℤ), f k (C z) = (z : ZMod (ℓ ^ k)) := fun k z => by simp
   have hfc : ∀ (k1 k2 : ℕ) (hk : k1 ≤ k2), (ZMod.castHom (pow_dvd_pow ℓ hk) (ZMod (ℓ ^ k1))).comp (f k2) = f k1 := by
     intro k1 k2 hk
     apply Polynomial.ringHom_ext

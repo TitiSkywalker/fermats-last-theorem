@@ -1,20 +1,22 @@
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdelicHaar_exists_lintegral_adelicGLHaar_eq_mul_lintegral_iwasawa
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import Theorems.Thm_AutomorphicForm_isClosed_rationalTorusUnipotent
-import Theorems.Thm_AutomorphicForm_isHaarMeasure_rationalTorusUnipotentHaar_and_isMulRightInvariant
-import Theorems.Thm_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_NumberField_AdelicHaar_exists_lintegral_adelicGLHaar_eq_mul_lintegral_iwasawa
+public import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
+public import Theorems.Thm_AutomorphicForm_isClosed_rationalTorusUnipotent
+public import Theorems.Thm_AutomorphicForm_isHaarMeasure_rationalTorusUnipotentHaar_and_isMulRightInvariant
+public import Theorems.Thm_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_lintegral_rationalTorusUnipotentQuotientMeasure_eq_mul_setLIntegral_iwasawa
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply LocalGL2.coe_localRepSome LocalGL2.coe_diagPi
@@ -65,7 +67,7 @@ private theorem rationalScalarPoint_mul_rationalDiagOnePoint_mul_unipotentGL2 (�
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [rationalScalarPoint_coe_apply, rationalDiagOnePoint_coe_apply, Matrix.mul_apply, Fin.sum_univ_two,
-      mul_comm, mul_left_comm, mul_assoc]
+      mul_comm, mul_assoc]
 
 variable {K}
 
@@ -89,7 +91,7 @@ private theorem lintegral_rationalTorusUnipotentHaar_mul (φ : AdelicGL2 (𝓞 K
   swap
   · exact hint.comp ((measurable_const.mul measurable_subtype_coe).subtype_mk)
   rw [lintegral_smul_measure, smul_eq_mul]
-  simp only [coe_toAdelicUnipotent, rationalScalarPoint, rationalDiagOnePoint]
+  simp only [coe_toAdelicUnipotent, rationalDiagOnePoint]
 
 private theorem lintegral_rationalTorus_mul_unipotentGL2_mul (φ : AdelicGL2 (𝓞 K) K → ℝ≥0∞)
     (hφ : Measurable φ) (ζ a : Kˣ) (g₀ : AdelicGL2 (𝓞 K) K) :
@@ -141,14 +143,14 @@ private theorem rationalScalarPoint_eq_centralScalar (ζ : Kˣ) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
     simp [rationalScalarPoint_coe_apply, centralScalar, Matrix.GeneralLinearGroup.scalar, Units.coe_map,
-      Matrix.scalar_apply, Matrix.diagonal]
+      Matrix.scalar_apply]
 
 private theorem rationalDiagOnePoint_eq_diagOne (a : Kˣ) :
     rationalDiagOnePoint K a
       = diagOne (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) a) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [rationalDiagOnePoint_coe_apply, diagOne, Units.coe_map, Matrix.diagonal]
+    simp [rationalDiagOnePoint_coe_apply, diagOne, Units.coe_map]
 
 private theorem bijective_rangeRestrict_unitsMap_algebraMap :
     Function.Bijective
@@ -456,7 +458,7 @@ private theorem centralScalar_mul_comm (u : (AdeleRing (𝓞 K) K)ˣ) (g : Adeli
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
     simp [centralScalar, Matrix.GeneralLinearGroup.scalar, Units.coe_map, Matrix.mul_apply,
-      Matrix.scalar_apply, Matrix.diagonal, mul_comm]
+      Matrix.scalar_apply, mul_comm]
 
 private theorem centralScalar_mul_mul_diagOne_mul (ζ u ξ t : (AdeleRing (𝓞 K) K)ˣ) :
     centralScalar (𝓞 K) K (ζ * u) * diagOne (ξ * t)
@@ -834,5 +836,4 @@ theorem solution
           c * ∫⁻ z in D, ∫⁻ t in D', ∫⁻ k,
                 f (centralScalar (𝓞 K) K z * diagOne t * (k : AdelicGL2 (𝓞 K) K)) *
                   ENNReal.ofReal ((NumberField.TateGlobal.ideleNorm K t)⁻¹)
-              ∂(maximalCompactHaar K) ∂(NumberField.Idele.idelicHaar K) ∂(NumberField.Idele.idelicHaar K) := by
-  exact solution_core K
+              ∂(maximalCompactHaar K) ∂(NumberField.Idele.idelicHaar K) ∂(NumberField.Idele.idelicHaar K) := solution_core K

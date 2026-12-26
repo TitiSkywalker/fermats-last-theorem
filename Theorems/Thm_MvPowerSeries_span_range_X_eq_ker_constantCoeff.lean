@@ -1,8 +1,13 @@
-import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.Data.Finsupp.Order
-import P2M.Util
-import P2M.Sol.S_MvPowerSeries_span_range_X_eq_ker_constantCoeff
+module
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import P2M.Util
+public import P2M.Sol.S_MvPowerSeries_span_range_X_eq_ker_constantCoeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MvPowerSeries
 theorem MvPowerSeries.span_range_X_eq_ker_constantCoeff {R : Type*} [CommRing R] (n : ℕ) :

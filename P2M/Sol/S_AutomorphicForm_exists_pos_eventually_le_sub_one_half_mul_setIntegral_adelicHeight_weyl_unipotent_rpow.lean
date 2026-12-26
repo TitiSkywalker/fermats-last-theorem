@@ -1,15 +1,18 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_NumberField_PrimeNormSums
-import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_adeleRing_pureTensor_prod_mul_finprod_unramifiedWeylIntegrand_mul_tprod
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_FrobeniusDensity_primeSum_toReal_add_log_isBigO
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Definitions.Def_NumberField_PrimeNormSums
+public import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_adeleRing_pureTensor_prod_mul_finprod_unramifiedWeylIntegrand_mul_tprod
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_FrobeniusDensity_primeSum_toReal_add_log_isBigO
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_pos_eventually_le_sub_one_half_mul_setIntegral_adelicHeight_weyl_unipotent_rpow
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
@@ -36,7 +39,7 @@ theorem wn_val (x : AdeleRing (𝓞 F) F) :
     fin_cases i <;> fin_cases j <;> simp [globalPoints, gl2Weyl]
   rw [this]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem zero_fst_apply (w : InfinitePlace F) : (0 : AdeleRing (𝓞 F) F).1 w = 0 := rfl
 theorem one_fst_apply (w : InfinitePlace F) : (1 : AdeleRing (𝓞 F) F).1 w = 1 := rfl
@@ -122,7 +125,7 @@ theorem finprod_rpow {ι : Type*} {f : ι → ℝ} (hf : ∀ i, 0 < f i) (hfs : 
     (r : ℝ) : (∏ᶠ i, f i) ^ r = ∏ᶠ i, f i ^ r := by
   have hsub : Function.mulSupport (fun i => f i ^ r) ⊆ hfs.toFinset := by
     intro i hi
-    simp only [Set.Finite.coe_toFinset, Function.mem_mulSupport]
+    simp only [Set.Finite.coe_toFinset]
     intro h1
     exact hi (by simp [h1])
   rw [finprod_eq_prod_of_mulSupport_subset _ hsub,
@@ -269,7 +272,7 @@ theorem tprod_complex_eq_eulerR {t : ℝ} (ht : 1 < t) (z : ℂ) (hz : z = -(t :
       ((eulerR F S t : ℝ) : ℂ) := h
   rw [← h'.tprod_eq]
   refine tprod_congr fun v => ?_
-  simp only [Complex.ofReal_sub, Complex.ofReal_one, pw]
+  simp only [Complex.ofReal_sub, pw]
   rw [Complex.ofReal_cpow (Nat.cast_nonneg _), hz]
   push_cast
   rfl
@@ -405,7 +408,7 @@ theorem mass_identity (S : Finset (HeightOneSpectrum (𝓞 F))) (V : Set (mixedE
     F (μA F) S (μv F) (fun y => ((V.indicator (archF F σ) y : ℝ) : ℂ))
     (fun v y => (((B v).indicator (finF F σ v) y : ℝ) : ℂ)) (fun v => uniformizerUnit F v)
     (fun v _ => by rw [valued_uniformizerUnit]; rfl) (fun _ => 1) (fun v _ u _ => rfl)
-    (fun v _ => by simp) (σ : ℂ) (by simpa using hσ)
+    (fun v _ => by simp) (σ : ℂ) (hσ)
   simp_rw [unramifiedWeylIntegrand_eq_finF F σ] at hGK
   have hpt : ∀ x : AdeleRing (𝓞 F) F,
       ((V.indicator (archF F σ) (InfiniteAdeleRing.ringEquiv_mixedSpace F x.1) : ℝ) : ℂ)
@@ -432,7 +435,7 @@ theorem mass_identity (S : Finset (HeightOneSpectrum (𝓞 F))) (V : Set (mixedE
       push_cast
       ring
     · rw [Set.indicator_of_notMem hx]
-      simp only [cyl, Set.mem_setOf_eq, not_and_or, not_forall, exists_prop] at hx
+      simp only [cyl, Set.mem_setOf_eq, not_and_or, not_forall] at hx
       rcases hx with hx | ⟨v, hv, hxv⟩
       · rw [Set.indicator_of_notMem hx]
         push_cast

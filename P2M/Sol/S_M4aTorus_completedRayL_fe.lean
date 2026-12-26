@@ -1,61 +1,24 @@
-import Definitions.Def_NumberField_CompletedRayL
-import Definitions.Def_NumberField_RayCharacterData
-import Mathlib.NumberTheory.NumberField.ClassNumber
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import Mathlib.RingTheory.Trace.Basic
-import Mathlib.Analysis.Fourier.AddCircleMulti
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.Algebra.Module.ZLattice.Covolume
-import Mathlib.LinearAlgebra.BilinearForm.DualLattice
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Definitions.Def_NumberField_EuclideanIdealLattice
-import Mathlib.Algebra.Module.ZLattice.Summable
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.NumberTheory.NumberField.Ideal.Asymptotics
-import Mathlib.Analysis.PSeries
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.FundamentalCone
-import Mathlib.MeasureTheory.Integral.Gamma
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.NumberTheory.AbelSummation
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
-import Mathlib.NumberTheory.LSeries.AbstractFuncEq
-import Mathlib.NumberTheory.LSeries.MellinEqDirichlet
-import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.RingTheory.DedekindDomain.Different
-import Mathlib.NumberTheory.NumberField.FractionalIdeal
-import Mathlib.RingTheory.IntegralDomain
-import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
-import Definitions.Def_NarrowRayClassGroup
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.NormLeOne
-import Mathlib.NumberTheory.NumberField.Units.Regulator
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Definitions.Def_FrobeniusDensity_ClassGroupLSeries
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import P2M.Util
+module
+public import Definitions.Def_NumberField_CompletedRayL
+public import Definitions.Def_NumberField_RayCharacterData
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.Fourier.AddCircleMulti
+public import Definitions.Def_NumberField_EuclideanIdealLattice
+public import Mathlib.Algebra.Module.ZLattice.Summable
+public import Mathlib.NumberTheory.NumberField.Ideal.Asymptotics
+public import Mathlib.NumberTheory.AbelSummation
+public import Mathlib.NumberTheory.LSeries.AbstractFuncEq
+public import Mathlib.NumberTheory.LSeries.MellinEqDirichlet
+public import Mathlib.NumberTheory.NumberField.Discriminant.Different
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Definitions.Def_FrobeniusDensity_ClassGroupLSeries
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aTorus_completedRayL_fe
 
 section TcFold_M4aTheta_ClassSum
@@ -152,7 +115,7 @@ private theorem mixedConjDil_apply_snd (x : euclidean.mixedSpace K)
     (w : {w : InfinitePlace K // IsComplex w}) :
     (mixedConjDil K x).snd w = 2 * (starRingEnd ℂ) (x.snd w) := by
   simp [mixedConjDil, twoConjEquiv, LinearEquiv.trans_apply,
-    LinearEquiv.prodCongr_apply, LinearEquiv.piCongrRight_apply]
+    LinearEquiv.piCongrRight_apply]
 
 private theorem euclideanRepr_inl (x : euclidean.mixedSpace K)
     (v : {w : InfinitePlace K // IsReal w}) :
@@ -168,7 +131,6 @@ private theorem euclideanRepr_inr_re (x : euclidean.mixedSpace K)
   classical
   rw [OrthonormalBasis.repr_apply_apply]
   simp [euclidean.stdOrthonormalBasis, WithLp.prod_inner_apply,
-    Pi.orthonormalBasis_apply,
     PiLp.inner_apply, PiLp.single_apply, Complex.coe_orthonormalBasisOneI,
     apply_ite Complex.re, Finset.sum_ite_eq']
 
@@ -178,7 +140,6 @@ private theorem euclideanRepr_inr_im (x : euclidean.mixedSpace K)
   classical
   rw [OrthonormalBasis.repr_apply_apply]
   simp [euclidean.stdOrthonormalBasis, WithLp.prod_inner_apply,
-    Pi.orthonormalBasis_apply,
     PiLp.inner_apply, PiLp.single_apply, Complex.coe_orthonormalBasisOneI,
     apply_ite Complex.re, apply_ite Complex.im, Complex.I_re,
     Finset.sum_ite_eq']
@@ -495,11 +456,11 @@ private def unitCube : Set (d → ℝ) := {x | ∀ i, x i ∈ Set.Ioc (0 : ℝ) 
 private def cubeTile (n : d → ℤ) : Set (d → ℝ) := {x | ∀ i, x i ∈ Set.Ioc ((n i : ℝ)) ((n i : ℝ) + 1)}
 
 private theorem unitCube_eq_pi : unitCube (d := d) = Set.pi Set.univ fun _ => Set.Ioc (0 : ℝ) 1 := by
-  ext x; simp [unitCube, Set.mem_pi]
+  ext x; simp [unitCube]
 
 private theorem cubeTile_eq_pi (n : d → ℤ) :
     cubeTile n = Set.pi Set.univ fun i => Set.Ioc ((n i : ℝ)) ((n i : ℝ) + 1) := by
-  ext x; simp [cubeTile, Set.mem_pi]
+  ext x; simp [cubeTile]
 
 private theorem measurableSet_unitCube : MeasurableSet (unitCube (d := d)) := by
   rw [unitCube_eq_pi]
@@ -1179,7 +1140,7 @@ private theorem gaussian_translateNorm_summable {t : ℝ} (ht : 0 < t)
         pow_le_pow_left₀ (norm_nonneg _) hv 2
       have hmul : π * t / 4 * ‖(v : E)‖ ^ 2 ≤ π * t / 4 * (2 * R) ^ 2 :=
         mul_le_mul_of_nonneg_left hv2 (by positivity)
-      nlinarith [hmul]
+      linarith [hmul]
   ·
     rw [ContinuousMap.norm_le _ (le_of_lt (Real.exp_pos _))]
     rintro ⟨x, hx⟩
@@ -1198,7 +1159,7 @@ private theorem gaussian_translateNorm_summable {t : ℝ} (ht : 0 < t)
     have h1 : π * t * ((‖(v : E)‖ / 2) ^ 2) ≤ π * t * ‖x + (v : E)‖ ^ 2 :=
       mul_le_mul_of_nonneg_left hsq (by positivity)
     have h2 : 0 ≤ π * t * R ^ 2 := by positivity
-    nlinarith [h1, h2]
+    linarith [h1, h2]
 
 private scoped instance discreteTopology_dualSubmodule :
     DiscreteTopology (LinearMap.BilinForm.dualSubmodule (innerₗ E) L) := by
@@ -4496,13 +4457,11 @@ variable (c : InfinitePlace K → ℝ) (hc : ∀ w, 0 < c w)
 
 private theorem placeScale_apply_fst (x : euclidean.mixedSpace K) (v : {w : InfinitePlace K // IsReal w}) :
     (placeScale K c hc x).fst v = c v.1 * x.fst v := by
-  simp [placeScale, mulEquiv, LinearEquiv.trans_apply, LinearEquiv.prodCongr_apply,
-    LinearEquiv.piCongrRight_apply]
+  simp [placeScale, mulEquiv, LinearEquiv.trans_apply, LinearEquiv.prodCongr_apply]
 
 private theorem placeScale_apply_snd (x : euclidean.mixedSpace K) (w : {w : InfinitePlace K // IsComplex w}) :
     (placeScale K c hc x).snd w = ((c w.1 : ℝ) : ℂ) * x.snd w := by
-  simp [placeScale, cmulEquiv, LinearEquiv.trans_apply, LinearEquiv.prodCongr_apply,
-    LinearEquiv.piCongrRight_apply]
+  simp [placeScale, cmulEquiv, LinearEquiv.trans_apply, LinearEquiv.piCongrRight_apply]
 
 private theorem placeScale_symm_apply_fst (x : euclidean.mixedSpace K) (v : {w : InfinitePlace K // IsReal w}) :
     ((placeScale K c hc).symm x).fst v = x.fst v / c v.1 := by
@@ -5717,7 +5676,7 @@ private theorem isFundamentalDomain_foldDomain :
   · intro g hg
     refine Disjoint.aedisjoint ?_
     have hd := pairwise_disjoint_foldPiece K (i := Multiplicative.toAdd g) (j := 0)
-      (by simpa using hg)
+      (hg)
     rw [Function.onFun, show foldPiece K 0 = foldDomain K by
       rw [foldPiece, unitPow_zero]; exact Set.image_congr' (unitTorus_one K) |>.trans (image_id _)] at hd
     exact hd
@@ -6384,7 +6343,7 @@ private theorem norm_cpow_mul_log_le {N : ℝ} (hN : 1 ≤ N) {s : ℂ} {σ : �
     have hl : Real.log N ≤ N := (Real.log_le_sub_one_of_pos hN0).trans (by linarith)
     have hhalf : ‖(1 / 2 : ℂ)‖ = 1 / 2 := by norm_num
     rw [hhalf]
-    nlinarith [Real.log_nonneg hN]
+    linarith [Real.log_nonneg hN]
   calc N ^ (s.re / 2) * Real.log N * ‖(1 / 2 : ℂ)‖
       = N ^ (s.re / 2) * (Real.log N * ‖(1 / 2 : ℂ)‖) := by ring
     _ ≤ N ^ (σ / 2) * N :=
@@ -6583,7 +6542,7 @@ private theorem sqrt_mul_mul_exp_neg_le {a r c : ℝ} (ha : 0 ≤ a) (hc : 0 < c
     rw [hv, mul_pow, mul_pow, Real.sq_sqrt hc.le, Real.sq_sqrt ha]
   have key : v ≤ Real.exp (v ^ 2) := by
     have := Real.add_one_le_exp (v ^ 2)
-    nlinarith [sq_nonneg (v - 1 / 2)]
+    linarith [sq_nonneg (v - 1 / 2)]
   have hc' : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
   have hsr : Real.sqrt a * r = v / Real.sqrt c := by
     rw [hv]
@@ -8517,7 +8476,7 @@ private theorem rayFoldSummand_summable (h𝔣 : 𝔣 ≠ ⊥) (h𝔣' : 𝔣 �
     rw [← hmdef] at h1
     have h2 : (0 : ℝ) < π * c := by positivity
     have h3 := mul_le_mul_of_nonneg_left h1 h2.le
-    nlinarith [h3]
+    linarith [h3]
   rw [rayFoldSummand, norm_mul, norm_mul]
   have hnp : ‖(∏ v ∈ S, ((embedding_of_isReal v.2 (x : K) : ℝ) : ℂ))‖
       = ∏ v ∈ S, (v.1 : InfinitePlace K) (x : K) := by
@@ -9028,7 +8987,7 @@ private theorem rayFoldMellinIntegrand_inv [Fintype (𝓞 K ⧸ 𝔣)] (h𝔣 : 
     rw [show (((⟨0, FractionalIdeal.zero_mem _⟩ : ((rayDualIdeal K 𝔣 h𝔣 𝔞
           : (FractionalIdeal (𝓞 K)⁰ K)ˣ) : FractionalIdeal (𝓞 K)⁰ K)) : K)) = (0 : K) from rfl,
       rayFoldSummand, uWeight]
-    simp [FractionalIdeal.spanSingleton_zero, chiIdeal_zero]
+    simp [chiIdeal_zero]
   rw [show (∑' x : ((rayDualIdeal K 𝔣 h𝔣 𝔞 : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
         : FractionalIdeal (𝓞 K)⁰ K),
       rayFoldSummand K 𝔣 ((starRingEnd ℂ).toMonoidHom.comp χ) S (rayDualIdeal K 𝔣 h𝔣 𝔞)
@@ -10497,7 +10456,7 @@ private theorem rayFoldSummand_summable' (h𝔣 : 𝔣 ≠ ⊥) {c : ℝ} (hc : 
     rw [← hmdef] at h1
     have h2 : (0 : ℝ) < π * c := by positivity
     have h3 := mul_le_mul_of_nonneg_left h1 h2.le
-    nlinarith [h3]
+    linarith [h3]
   rw [rayFoldSummand, norm_mul, norm_mul]
   have hnp : ‖(∏ v ∈ S, ((embedding_of_isReal v.2 (x : K) : ℝ) : ℂ))‖
       = ∏ v ∈ S, (v.1 : InfinitePlace K) (x : K) := by

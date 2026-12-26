@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen
 
 set_option autoImplicit false
@@ -200,9 +206,9 @@ theorem index_eq_two_of_isCoatom_of_isPGroup (hp : IsPGroup 2 H) {M : Subgroup H
 
   obtain ⟨n, hn⟩ := hp.index M
   rcases n with - | m
-  · exact absurd (Subgroup.index_eq_one.mp (by simpa using hn)) hM.1
+  · exact absurd (Subgroup.index_eq_one.mp (hn)) hM.1
   rcases m with - | k
-  · simpa using hn
+  · exact hn
 
   exfalso
 
@@ -617,7 +623,7 @@ theorem eq_neg_three_of_unramifiedOutside_three {d : ℤ}
     have h9 : (3 : ℕ) * 3 ∣ d.natAbs := by
       rw [hpow]
       have h92 : (3 : ℕ) ^ 2 ∣ 3 ^ d.natAbs.primeFactorsList.length := pow_dvd_pow 3 hk
-      simpa [pow_two] using h92
+      simpa using h92
     exact (Nat.isUnit_iff.not.mpr (by norm_num)) (hsqnat 3 h9)
 
   have hk0 : d.natAbs.primeFactorsList.length ≠ 0 := by
@@ -625,7 +631,7 @@ theorem eq_neg_three_of_unramifiedOutside_three {d : ℤ}
     rw [hk, pow_zero] at hpow
 
     rcases Int.natAbs_eq d with h | h <;> rw [hpow] at h
-    · exact hd1 (by simpa using h)
+    · exact hd1 (h)
     ·
       omega
 
@@ -651,7 +657,7 @@ theorem unramifiedOutside_neg_three : UnramifiedOutside (-3) 3 := by
 
     have hdvd' : q ∣ (3 : ℕ) := by
       have h := Int.natAbs_dvd_natAbs.mpr hdvd
-      simpa using h
+      exact h
     exact hq3 ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_three).mp hdvd')
 
 end QuadParam
@@ -677,7 +683,7 @@ theorem exists_natAbs_discr_eq_three_pow_of_isUnramifiedOutside
 
   have huniq : ∀ {p : ℕ}, p.Prime → p ∣ (discr K).natAbs → p = 3 := by
     intro p hp hpd
-    simpa using prime_mem_of_dvd_discr_of_isUnramifiedOutside K hK hp hpd
+    exact prime_mem_of_dvd_discr_of_isUnramifiedOutside K hK hp hpd
   refine ⟨(discr K).natAbs.primeFactorsList.length, ?_,
     Nat.eq_prime_pow_of_unique_prime_dvd hne huniq⟩
 
@@ -850,7 +856,7 @@ theorem exists_sq_mem_range_of_finrank_eq_two (h2 : (2 : F) ≠ 0) (hrank : finr
     ∃ y : L, y ∉ Set.range (algebraMap F L) ∧ y ^ 2 ∈ Set.range (algebraMap F L) := by
   obtain ⟨x, hx⟩ := exists_notMem_range_of_finrank_eq_two hrank
   obtain ⟨c, b, hxx⟩ := exists_eq_smul_one_add_smul_of_finrank_eq_two hrank hx (x * x)
-  simp only [Algebra.smul_def, mul_one] at hxx
+  simp only [Algebra.smul_def] at hxx
   refine ⟨algebraMap F L 2 * x - algebraMap F L b, ?_, ⟨4 * c + b ^ 2, ?_⟩⟩
   · rintro ⟨w, hw⟩
     exact notMem_range_of_algebraMap_mul hx h2 ⟨w + b, by rw [map_add, hw]; ring⟩
@@ -1036,7 +1042,7 @@ theorem linearIndependent_one_param {y : K} (hy : y ∉ Set.range (algebraMap �
   intro g hg
   rw [Fin.sum_univ_two] at hg
   obtain ⟨h0, h1⟩ := eq_zero_of_smul_one_add_smul_eq_zero hy (a := g 0) (b := g 1)
-    (by simpa using hg)
+    (hg)
   intro i
   fin_cases i <;> assumption
 
@@ -1102,7 +1108,7 @@ theorem discr_one_sq_param (hrank : finrank ℚ K = 2) {y : K}
     norm_num
   rw [Algebra.discr_def, Matrix.det_fin_two]
   simp only [Algebra.traceMatrix_apply, Algebra.traceForm_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, one_mul, mul_one]
+    Matrix.cons_val_one, one_mul]
   rw [htr1, htry, htryy]
   ring
 
@@ -1155,7 +1161,7 @@ theorem exists_sq_mul_discr_eq {K : Type*} [Field K] [NumberField K]
     rw [coe_discr]
     have hcoe : ⇑B = ⇑(integralBasis K) ∘ ⇑e.symm := by
       ext i
-      simp [B, Basis.coe_reindex]
+      simp [B]
     rw [hcoe, Algebra.discr_reindex]
 
   have e1 : ((4 * d : ℤ) : ℚ) = 4 * (d : ℚ) := by push_cast; ring
@@ -1500,12 +1506,12 @@ private theorem _root_.Int.sq_eq_one_or_four_of_sq_dvd_four_mul {c d : ℤ} (hd 
 
     have hnat : c.natAbs ^ 2 ∣ 4 * d.natAbs := by
       have h1 : (c ^ 2).natAbs ∣ (4 * d).natAbs := Int.natAbs_dvd_natAbs.mpr h
-      simpa [Int.natAbs_mul, Int.natAbs_pow] using h1
+      simpa [Int.natAbs_mul] using h1
     have hodd : ¬ (2 : ℕ) ∣ c.natAbs := by omega
     have hcop : Nat.Coprime (c.natAbs ^ 2) 4 := by
       have h2 : Nat.Coprime c.natAbs 2 :=
         (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).mpr hodd |>.symm
-      simpa using h2.pow (m := 2) (n := 2)
+      exact h2.pow (m := 2) (n := 2)
     have hcd : c.natAbs ^ 2 ∣ d.natAbs := hcop.dvd_of_dvd_mul_left hnat
     have hdsf : Squarefree d.natAbs := Int.squarefree_natAbs.mpr hd
     have hcu : IsUnit c.natAbs := hdsf c.natAbs (by rwa [← sq])
@@ -1534,11 +1540,11 @@ theorem quadraticDiscriminantTameAt (K : Type*) [Field K] [NumberField K] (q : �
 
   have hnat : q ^ 2 ∣ 4 * d.natAbs := by
     have h1 : ((q : ℤ) ^ 2).natAbs ∣ (4 * d).natAbs := Int.natAbs_dvd_natAbs.mpr h4d
-    simpa [Int.natAbs_mul, Int.natAbs_pow] using h1
+    simpa [Int.natAbs_mul] using h1
 
   have hcop : Nat.Coprime (q ^ 2) 4 := by
     have h2 : Nat.Coprime q 2 := (Nat.coprime_primes hq Nat.prime_two).mpr hq2
-    simpa using h2.pow (m := 2) (n := 2)
+    exact h2.pow (m := 2) (n := 2)
   have hqd : q ^ 2 ∣ d.natAbs := hcop.dvd_of_dvd_mul_left hnat
 
   have hdsf : Squarefree d.natAbs := Int.squarefree_natAbs.mpr hd
@@ -1571,7 +1577,7 @@ theorem exists_discr_eq_sq_mul_four_mul (hrank : finrank ℚ K = 2) {y : K}
 
     have hBj : _root_.IsIntegral ℤ (B j) := by
       have hBj' : B j = algebraMap (𝓞 K) K ((RingOfIntegers.basis K) (e2.symm j)) := by
-        simp [B, Basis.reindex_apply, integralBasis_apply]
+        simp [B, integralBasis_apply]
       rw [hBj']
       exact (IsIntegralClosure.isIntegral_iff (A := 𝓞 K)).mpr ⟨_, rfl⟩
 
@@ -1615,7 +1621,7 @@ theorem exists_discr_eq_sq_mul_four_mul (hrank : finrank ℚ K = 2) {y : K}
     rw [coe_discr]
     have hcoe : ⇑B = ⇑(integralBasis K) ∘ ⇑e2.symm := by
       ext i
-      simp [B, Basis.coe_reindex]
+      simp [B]
     rw [hcoe, Algebra.discr_reindex]
   have hpbdiscr : Algebra.discr ℚ ⇑pb = 4 * ((d : ℤ) : ℚ) := by
     rw [hpbcoe]
@@ -1925,10 +1931,10 @@ theorem gapsw7_x2d_finrank_le_two_of_isUnramifiedOutside
       rw [← map_pow, hysq, map_intCast]
     have hre := congrArg Complex.re hsqC
     rw [pow_two, Complex.mul_re, hreal] at hre
-    simp only [mul_zero, sub_zero, Complex.intCast_re] at hre
+    simp only [mul_zero, Complex.intCast_re] at hre
     have hneg : ((-3 : ℤ) : ℝ) = -3 := by norm_num
     rw [hneg] at hre
-    nlinarith [mul_self_nonneg (complexEmbedding y).re]
+    linarith [mul_self_nonneg (complexEmbedding y).re]
 
 end FLT.Gapsw7X2dQuarticExclusionDischarge
 p2m_reactivate "P2MW.S_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen.ContinuousAlgHom P2MW.S_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen.Additive P2MW.S_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen.IntermediateField P2MW.S_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen.QuadExt"
@@ -1948,7 +1954,7 @@ theorem solution
   have hunr' : NumberField.IsUnramifiedOutside (↥F) ({3} : Set ℕ) := by
     intro q hq hq3 P _ hqP
     refine hunr P (fun h3 => ?_)
-    have hq3' : q ≠ 3 := by simpa using hq3
+    have hq3' : q ≠ 3 := hq3
     have hcop : Nat.Coprime q 3 := (Nat.coprime_primes hq Nat.prime_three).mpr hq3'
     obtain ⟨a, b, hab⟩ := Nat.Coprime.isCoprime hcop |>.intCast (R := NumberField.RingOfIntegers ↥F)
 

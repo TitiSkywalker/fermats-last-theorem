@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodOf
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
-import Theorems.Thm_ModularCurve_periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
+public import Theorems.Thm_ModularCurve_periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_meromorphicOrderAt_smul_eq_and_card_stabilizer_dvd_of_multiplier_eq_exp_periodOf
 
 set_option autoImplicit false
@@ -275,7 +280,7 @@ theorem jChar_injective (τ : ℍ) : Function.Injective (jChar (Γ := Γ) τ) :=
   intro γ hγ
   have hJ : J ((γ : Γ) : SL(2, ℤ)) τ = 1 := by
     have := congrArg (fun u : ℂˣ => (u : ℂ)) hγ
-    simpa using this
+    exact this
   have h1 : ((γ : Γ) : SL(2, ℤ)) = 1 :=
     eq_one_of_J_eq_one (smul_eq_of_mem_stabilizer γ.prop) hJ
   ext : 2
@@ -297,7 +302,7 @@ theorem card_stabilizer_dvd {τ : ℍ} {n : ℤ}
     (jChar_injective τ) g₀, orderOf_dvd_iff_zpow_eq_one]
   ext
   rw [Units.val_zpow_eq_zpow_val, jChar_apply, zpow_mul, Units.val_one]
-  simpa [zpow_two, sq] using h g₀
+  simpa [sq] using h g₀
 
 end Group
 

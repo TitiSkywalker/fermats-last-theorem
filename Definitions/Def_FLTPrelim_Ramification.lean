@@ -1,7 +1,12 @@
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
+module
+public import Mathlib.RingTheory.Valuation.RamificationGroup
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_GaloisRep
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,19 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_AlgebraicGeometry_RelPicardChartSections
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_ModularCurve_ModularUnit
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_exists_finite_etale_quotient_span_aeval
-import Theorems.Thm_Polynomial_exists_le_card_lt_monic_irreducible_map_pairwise_isCoprime
-import Theorems.Thm_Polynomial_isCoprime_of_monic_of_isCoprime_map_of_maximalIdeal_le_ker
-import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
-import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_AlgebraicGeometry_RelPicardChartSections
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_exists_finite_etale_quotient_span_aeval
+public import Theorems.Thm_Polynomial_exists_le_card_lt_monic_irreducible_map_pairwise_isCoprime
+public import Theorems.Thm_Polynomial_isCoprime_of_monic_of_isCoprime_map_of_maximalIdeal_le_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_exists_levelPolynomials_of_chartAlgFin
 attribute [-instance] AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin
 attribute [-instance] AlgebraicCurve.CurveModel.chartRing_finitePresentation
@@ -81,7 +83,7 @@ private def twist (q : ℕ) (g : ℤ[X]) (D : ℕ) : ℤ[X] :=
 private theorem twist_map (q : ℕ) (g : ℤ[X]) (D : ℕ) (hq : (q : ZMod q) = 0) :
     (twist q g D).map (Int.castRingHom (ZMod q)) = C ((g.map (Int.castRingHom (ZMod q))).coeff 0) * Polynomial.X ^ D := by
   rw [twist, Polynomial.map_sum, Finset.sum_range_succ', Finset.sum_eq_zero]
-  · simp [Polynomial.map_mul, Polynomial.map_pow]
+  · simp [Polynomial.map_pow]
   · intro k _
     rw [Polynomial.map_mul, Polynomial.map_C, eq_intCast, Int.cast_mul, Int.cast_pow, Int.cast_natCast, hq,
       zero_pow (by omega), mul_zero, C_0, zero_mul]

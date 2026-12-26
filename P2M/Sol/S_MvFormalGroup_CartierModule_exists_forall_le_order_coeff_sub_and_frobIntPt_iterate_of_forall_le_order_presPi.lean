@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_WittPointFamily
-import Definitions.Def_MvFormalGroup_WittPointFamilyInt
-import Theorems.Thm_MvFormalGroup_CartierModule_presPi_verPt_sub_sum_wittSMulPt_frobIntPt_eq_presPi_frobIntPt_iterate
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_WittPointFamily
+public import Definitions.Def_MvFormalGroup_WittPointFamilyInt
+public import Theorems.Thm_MvFormalGroup_CartierModule_presPi_verPt_sub_sum_wittSMulPt_frobIntPt_eq_presPi_frobIntPt_iterate
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_CartierModule_exists_forall_le_order_coeff_sub_and_frobIntPt_iterate_of_forall_le_order_presPi
 
 set_option autoImplicit false
@@ -273,7 +278,7 @@ theorem eq_teichmuller_add_verschiebung_shift {A : Type*} [CommRing A] (w : Witt
     simp only [WittVector.tail, WittVector.select, WittVector.coeff_mk]
     cases n with
     | zero => simp [WittVector.verschiebung_coeff_zero]
-    | succ n => simp [WittVector.verschiebung_coeff_succ, WittVector.shift_coeff, Nat.add_comm]
+    | succ n => simp [WittVector.shift_coeff, Nat.add_comm]
   rw [hi, ht] at h
   exact h.symm
 
@@ -495,7 +500,7 @@ theorem coeff_wittSMulPt_sub_mem {n : ℕ} (hn : 1 ≤ n) (w : WittVector p R) {
     have := add_mem (add_mem h1 h2) h4
     rw [ghostComponent_succ_eq]
     convert this using 1
-    simp only [MvPowerSeries.smul_eq_C_mul, map_add, map_mul, map_pow, map_natCast]
+    simp only [MvPowerSeries.smul_eq_C_mul, map_add, map_mul, map_natCast]
     ring
 
 end Witt
@@ -1045,7 +1050,7 @@ theorem linear_step_int [Finite τ] [Φ.IsComm] (f : Fin d → CartierModule p �
     refine (hxH j 0).ext (IsHomog'.sum _ fun i _ => IsHomog'.sum _ fun m _ => (hUH m i).smul _).neg
       fun e he => ?_
     rw [map_neg, map_sum]
-    simp only [map_sum, map_smul, smul_eq_mul]
+    simp only [map_sum, smul_eq_mul]
     refine telescope2 K N hKN (fun k l j => coeff (Finsupp.single k 1) ((f l).toPowerSeries j)) a
       (fun k l => coeff e (x l k)) (fun k l => coeff e (U k l)) (fun l j => ?_) (fun k i j => ?_)
       (fun k l hk => ?_) (fun k l => ?_) j ?_
@@ -1111,7 +1116,7 @@ theorem pow_tsub_le_sum [hp : Fact p.Prime] {σ : Type*} (j : σ → ℕ) (B k :
     obtain ⟨s, hs⟩ : ∃ s, e s ≠ 0 := by
       by_contra h
       push_neg at h
-      exact he (Finsupp.ext fun s => by simpa using h s)
+      exact he (Finsupp.ext fun s => h s)
     have h1 : 1 ≤ e s * p ^ (j s - B) :=
       le_trans (Nat.one_le_pow _ _ hp.out.pos) (Nat.le_mul_of_pos_left _ (Nat.pos_of_ne_zero hs))
     exact le_trans h1 (Finset.single_le_sum (f := fun s => e s * p ^ (j s - B))
@@ -1231,7 +1236,7 @@ theorem GdC.wittSMulPt {C a B : ℕ} {x : WittLaw.seriesPoint p R τ} (hx : GdC 
   rw [Finsupp.weight_apply, Finsupp.sum] at hw
   rw [Finsupp.sum, pow_add, ← hw, Finset.sum_mul]
   refine Finset.sum_congr rfl fun m _ => ?_
-  simp only [smul_eq_mul, pow_add]
+  simp only [pow_add]
   ring
 
 theorem GdC.neg {C a B : ℕ} {x : WittLaw.seriesPoint p R τ} (hx : GdC C a B x) : GdC C a B (-x) := by
@@ -1266,7 +1271,7 @@ theorem GdC.frobIntPt' {C a B : ℕ} {x : WittLaw.seriesPoint p R τ} (hx : GdC 
 theorem GdC.frobIntPt_iterate {C a B : ℕ} {x : WittLaw.seriesPoint p R τ} (hx : GdC C a B x) (N : ℕ) :
     GdC C (a + N) B ((⇑(WittLaw.frobIntPt (p := p) (R := R) (τ := τ)))^[N] x) := by
   induction N with
-  | zero => simpa using hx
+  | zero => exact hx
   | succ N ih =>
     rw [Function.iterate_succ_apply', ← add_assoc]
     exact ih.frobIntPt
@@ -1422,7 +1427,7 @@ theorem exists_wmap_eq_relPt_int [Finite τ] [Φ.IsComm] (f : Fin d → CartierM
     refine ⟨u' + u, fun l => ?_, fun l => ?_⟩
     · rw [Pi.add_apply]
       exact (gdC_of_support fun k hk => by rw [hu'0 l k hk]; exact zero_mem _).add
-        ((huG l).mono_B (by nlinarith))
+        ((huG l).mono_B (by linarith))
     · have hwl : (v l : WittVector p (MvPowerSeries τ R)) =
           (w' l : WittVector p (MvPowerSeries τ R)) + (relPt w N u l : WittVector p (MvPowerSeries τ R)) := by
         rw [hw', ← AddSubgroup.coe_add, sub_add_cancel]

@@ -1,10 +1,15 @@
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Definitions.Def_NumberField_PlaceTransport
-import Theorems.Thm_TwistedUnipotentTerm_isCompact_isOpen_integralUnits_and_mem_iff_forall_valued_eq_one
-import Theorems.Thm_HeightOneSpectrum_adicCompletion_baseChangeAlgEquiv_congr_apply_eq_transport
-import Theorems.Thm_NumberField_PlaceTransport_exists_pow_smul_eq_of_forall_mem_zpowers
-import P2M.Util
+module
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import Definitions.Def_NumberField_PlaceTransport
+public import Theorems.Thm_TwistedUnipotentTerm_isCompact_isOpen_integralUnits_and_mem_iff_forall_valued_eq_one
+public import Theorems.Thm_HeightOneSpectrum_adicCompletion_baseChangeAlgEquiv_congr_apply_eq_transport
+public import Theorems.Thm_NumberField_PlaceTransport_exists_pow_smul_eq_of_forall_mem_zpowers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_TransversalMeasure_mem_saturatedUnits_of_forall_ne_valued_semiLocalUnitComponent_congr_mul_inv_eq_one_unram
 
 set_option autoImplicit false
@@ -23,8 +28,7 @@ theorem coe_semiLocalUnitComponent_includeUnits (w : v.Extension (𝓞 L)) (c : 
           w.1.adicCompletion L) =
       algebraMap (v.adicCompletion K) (w.1.adicCompletion L) (c : v.adicCompletion K) := by
   simp only [TwistedUnipotentTerm.semiLocalUnitComponent, AutomorphicForm.TransversalMeasure.includeUnits,
-    Units.coe_map, MonoidHom.coe_coe, Pi.evalMonoidHom_apply, Units.coe_mapEquiv, AlgEquiv.toRingEquiv_eq_coe,
-    RingEquiv.toMulEquiv_eq_coe, MulEquiv.coe_mk, RingEquiv.coe_toMulEquiv, AlgEquiv.coe_ringEquiv,
+    Units.coe_map, MonoidHom.coe_coe, Pi.evalMonoidHom_apply, Units.coe_mapEquiv, RingEquiv.toMulEquiv_eq_coe, MulEquiv.coe_mk, RingEquiv.coe_toMulEquiv, AlgEquiv.coe_ringEquiv,
     RingHom.toMonoidHom_eq_coe, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.includeRight_apply]
   rw [HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv, AlgEquiv.ofBijective_apply,
     HeightOneSpectrum.adicCompletion.baseChange_tmul_apply, map_one, one_mul]
@@ -145,7 +149,7 @@ theorem eq_of_forall_step {X β : Type*} (π : X → X) (x₀ : X) (f : X → β
 theorem coe_semiLocalUnitComponent (w : v.Extension (𝓞 L)) (z : (L ⊗[K] v.adicCompletion K)ˣ) :
     ((TwistedUnipotentTerm.semiLocalUnitComponent K L v w z : (w.1.adicCompletion L)ˣ) : w.1.adicCompletion L) =
       HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v (z : L ⊗[K] v.adicCompletion K) w := by
-  simp only [TwistedUnipotentTerm.semiLocalUnitComponent, Units.coe_map, MonoidHom.coe_coe, Pi.evalMonoidHom_apply,
+  simp only [TwistedUnipotentTerm.semiLocalUnitComponent, Units.coe_map, Pi.evalMonoidHom_apply,
     Units.coe_mapEquiv, RingEquiv.toMulEquiv_eq_coe, RingEquiv.coe_toMulEquiv, AlgEquiv.coe_ringEquiv]
 
 end S3Aux

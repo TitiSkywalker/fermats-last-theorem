@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_BostonLenstraRibet_exists_embedding_of_irreducible_of_odd
 
 set_option autoImplicit false
@@ -104,7 +110,7 @@ omit [Group G] in
 theorem trace_mul_diag {σ₀ : G} {α β : k} (hσ₀ : ρ σ₀ = !![α, 0; 0, β]) (τ : G) :
     (ρ σ₀ * ρ τ).trace = α * ρ τ 0 0 + β * ρ τ 1 1 := by
   rw [hσ₀, Matrix.trace_fin_two]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 theorem entry_mul_00 (hρ : ∀ σ τ : G, ρ (σ * τ) = ρ σ * ρ τ) (τ υ : G) :
     ρ (τ * υ) 0 0 = ρ τ 0 0 * ρ υ 0 0 + ρ τ 0 1 * ρ υ 1 0 := by
@@ -455,9 +461,9 @@ theorem exists_embedding
     rw [map_add, map_smul, map_smul, act_m₁ σ, act_m₂ σ]
     have hmv : ∀ i, (ρ σ).mulVec v i = ρ σ i 0 * v 0 + ρ σ i 1 * v 1 := by
       intro i
-      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+      simp [Matrix.mulVec, Fin.sum_univ_two]
     rw [hmv 0, hmv 1]
-    simp only [smul_add, smul_smul, add_smul]
+    simp only [smul_smul, add_smul]
     module
 
 end BostonLenstraRibet
@@ -529,7 +535,7 @@ theorem exists_conj_diag_of_invol (hA2 : A * A = 1) (hdet : A.det = -1) (h2 : (2
     push Not at hc
     refine hA_ne_one (Matrix.ext fun i j => ?_)
     have := congrFun (hc (Pi.single j 1)) i
-    simpa [Matrix.mulVec_single_one] using this
+    simpa using this
 
   set vp : Fin 2 → k := (A + 1).mulVec wp with hvp_def
   set vm : Fin 2 → k := (A - 1).mulVec wm with hvm_def
@@ -552,7 +558,7 @@ theorem exists_conj_diag_of_invol (hA2 : A * A = 1) (hdet : A.det = -1) (h2 : (2
     intro u
     funext i
     simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.add_apply, Pi.smul_apply,
-      smul_eq_mul, hPcol₀ i, hPcol₁ i]
+      hPcol₀ i, hPcol₁ i]
     ring
 
   have hdetP : P.det ≠ 0 := by
@@ -596,11 +602,11 @@ theorem exists_conj_diag_of_invol (hA2 : A * A = 1) (hdet : A.det = -1) (h2 : (2
   have hAvpc : ∀ i, A i 0 * vp 0 + A i 1 * vp 1 = vp i := by
     intro i
     have := congrFun hAvp i
-    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using this
+    simpa [Matrix.mulVec, Fin.sum_univ_two] using this
   have hAvmc : ∀ i, A i 0 * vm 0 + A i 1 * vm 1 = -vm i := by
     intro i
     have := congrFun hAvm i
-    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using this
+    simpa [Matrix.mulVec, Fin.sum_univ_two] using this
 
   have hAP : A * P = P * !![(1 : k), 0; 0, -1] := by
     refine Matrix.ext fun i j => ?_
@@ -644,7 +650,7 @@ theorem exists_entry_one_zero_ne_zero
     have hv1 : v 1 = 0 := by rw [← ha]; simp
     funext i
     fin_cases i <;>
-      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, hv0, hv1, hc g, mul_comm]
+      simp [Matrix.mulVec, Fin.sum_univ_two, hv0, hv1, hc g, mul_comm]
   rcases hirr _ hstab with h | h
   ·
     have h0 : (![1, 0] : Fin 2 → k) = 0 := Submodule.span_singleton_eq_bot.mp h
@@ -674,7 +680,7 @@ theorem exists_entry_zero_one_ne_zero
     have hv1 : v 1 = a := by rw [← ha]; simp
     funext i
     fin_cases i <;>
-      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, hv0, hv1, hc g, mul_comm]
+      simp [Matrix.mulVec, Fin.sum_univ_two, hv0, hv1, hc g, mul_comm]
   rcases hirr _ hstab with h | h
   · have h0 : (![0, 1] : Fin 2 → k) = 0 := Submodule.span_singleton_eq_bot.mp h
     have h1 := congrFun h0 1

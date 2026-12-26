@@ -1,21 +1,23 @@
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuliT
-import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_QMRigidificationLevel
-import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_fineFamily_exists_lift_locally_of_value_of_squareZero
-import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_fineFamily_lift_unique_of_value_of_squareZero_heightNormalised_conn
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_forall_map_eq_of_span_eq_top
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_forall_map_eq_of_span_eq_top
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_existsUnique_algHom_comp_eq_of_surjective_of_isNilpotent
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuliT
+public import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_QMRigidificationLevel
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_fineFamily_exists_lift_locally_of_value_of_squareZero
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_fineFamily_lift_unique_of_value_of_squareZero_heightNormalised_conn
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_forall_map_eq_of_span_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsFineModuli_fineFamily_exists_lift_of_value_of_squareZero_heightNormalised_conn
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup AlgebraicGeometry.SquareZero.isLocalRing' AlgebraicGeometry.SquareZero.isLocalRing AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory AdicCompletion.instIsLocalRingMaximalIdeal AlgebraicGeometry.SubalgebraStages.compactSpace_pullback
 attribute [-instance] AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty instTopologicallyFGOfFiniteType GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup
@@ -81,12 +83,12 @@ theorem locRed_sq (p : B →ₐ[𝒪] B₀) (hsq : ∀ s t : B, p s = 0 → p t 
     (s t : Localization.Away c) (hs : locRed p c s = 0) (ht : locRed p c t = 0) : s * t = 0 := by
   obtain ⟨⟨a, ⟨_, k, rfl⟩⟩, rfl⟩ := IsLocalization.mk'_surjective (Submonoid.powers c) s
   obtain ⟨⟨b, ⟨_, l, rfl⟩⟩, rfl⟩ := IsLocalization.mk'_surjective (Submonoid.powers c) t
-  simp only [locRed, IsLocalization.Away.mapₐ_apply, IsLocalization.Away.map, IsLocalization.map_mk',
+  simp only [IsLocalization.Away.mapₐ_apply, IsLocalization.Away.map, IsLocalization.map_mk',
     IsLocalization.mk'_eq_zero_iff] at hs ht
   obtain ⟨⟨_, m, rfl⟩, hm⟩ := hs
   obtain ⟨⟨_, m', rfl⟩, hm'⟩ := ht
-  have h1 : p (c ^ m * a) = 0 := by simpa [map_mul, map_pow] using hm
-  have h2 : p (c ^ m' * b) = 0 := by simpa [map_mul, map_pow] using hm'
+  have h1 : p (c ^ m * a) = 0 := by simpa [map_pow] using hm
+  have h2 : p (c ^ m' * b) = 0 := by simpa [map_pow] using hm'
   have h12 := hsq _ _ h1 h2
   rw [← IsLocalization.mk'_mul, IsLocalization.mk'_eq_zero_iff]
   refine ⟨⟨c ^ (m + m'), m + m', rfl⟩, ?_⟩

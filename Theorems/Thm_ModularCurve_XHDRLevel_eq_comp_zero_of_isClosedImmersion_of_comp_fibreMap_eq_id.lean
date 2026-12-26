@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
-import P2M.Sol.S_ModularCurve_XHDRLevel_eq_comp_zero_of_isClosedImmersion_of_comp_fibreMap_eq_id
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import P2M.Sol.S_ModularCurve_XHDRLevel_eq_comp_zero_of_isClosedImmersion_of_comp_fibreMap_eq_id
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

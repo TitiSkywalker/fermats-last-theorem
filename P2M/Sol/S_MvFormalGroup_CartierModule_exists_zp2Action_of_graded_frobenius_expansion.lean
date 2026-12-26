@@ -1,20 +1,22 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import Theorems.Thm_WittVector_exists_ringHom_forall_ghostComponent_eq_iterate_of_frobeniusLift
-import Theorems.Thm_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
-import Theorems.Thm_MvFormalGroup_CartierModule_frobenius_smul_eq_of_graded_frobenius_expansion_of_frobenius_eq
-import Theorems.Thm_MvFormalGroup_CartierModule_exists_hom_forall_map_eq_of_forall_frobenius_eq_sum_verschiebungInt_iterate_homothety_add
-import Definitions.Def_MvFormalGroup_WittPointFamily
-import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import Theorems.Thm_WittVector_exists_ringHom_forall_ghostComponent_eq_iterate_of_frobeniusLift
+public import Theorems.Thm_MvFormalGroup_CartierModule_frobenius_smul_eq_of_graded_frobenius_expansion_of_frobenius_eq
+public import Theorems.Thm_MvFormalGroup_CartierModule_exists_hom_forall_map_eq_of_forall_frobenius_eq_sum_verschiebungInt_iterate_homothety_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_CartierModule_exists_zp2Action_of_graded_frobenius_expansion
 attribute [-simp] MvFormalGroup.WittLaw.coe_frobIntPt
 
@@ -32,7 +34,7 @@ theorem witt_map_frobenius {R : Type u} {S : Type v} [CommRing R] [CommRing S] (
     (x : WittVector p R) :
     WittVector.map g (WittVector.frobenius x) = WittVector.frobenius (WittVector.map g x) := by
   ext n
-  simp only [WittVector.map_coeff, WittVector.coeff_frobenius, MvPolynomial.map_aeval,
+  simp only [WittVector.coeff_frobenius, MvPolynomial.map_aeval,
     funext (WittVector.map_coeff g _)]
   rw [RingHom.ext_int ((g : R →+* S).comp (algebraMap ℤ R)) (algebraMap ℤ S), MvPolynomial.aeval_eq_eval₂Hom]
 
@@ -48,16 +50,16 @@ theorem eq_teichmuller_add_verschiebung_shift {R : Type u} [CommRing R] (w : Wit
   have h := WittVector.init_add_tail w 1
   have hi : WittVector.init 1 w = WittVector.teichmuller p (w.coeff 0) := by
     ext n
-    simp only [WittVector.init, WittVector.select, WittVector.coeff_mk]
+    simp only [WittVector.init, WittVector.select]
     cases n with
-    | zero => simp [WittVector.teichmuller_coeff_zero]
+    | zero => simp
     | succ n => simp [WittVector.teichmuller_coeff_pos p (w.coeff 0) (n + 1) (Nat.succ_pos n)]
   have ht : WittVector.tail 1 w = WittVector.verschiebung (w.shift 1) := by
     ext n
     simp only [WittVector.tail, WittVector.select, WittVector.coeff_mk]
     cases n with
-    | zero => simp [WittVector.verschiebung_coeff_zero]
-    | succ n => simp [WittVector.verschiebung_coeff_succ, WittVector.shift_coeff, Nat.add_comm]
+    | zero => simp
+    | succ n => simp [WittVector.shift_coeff, Nat.add_comm]
   rw [hi, ht] at h
   exact h.symm
 

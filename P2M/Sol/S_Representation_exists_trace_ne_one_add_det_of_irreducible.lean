@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_exists_trace_ne_one_add_det_of_irreducible
 
 set_option autoImplicit false
@@ -98,8 +104,7 @@ theorem mul_self_sub_trace_smul_add_det_smul_one (b : Module.Basis (Fin 2) k V)
     intro A
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two,
-        smul_eq_mul] <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;>
       ring
 
   apply (LinearMap.toMatrix b b).injective
@@ -463,7 +468,7 @@ theorem not_forall_trace_eq_one_add_det (ρ : Representation k G V)
     ¬ ∀ g, LinearMap.trace k V (ρ g) = 1 + LinearMap.det (ρ g) := by
   intro htr
   exact case_irreducible_char_sum ρ hfr hirr (χ₁ := 1) (χ₂ := ρ.detChar)
-    (fun g => by simpa using htr g) (fun g => by simp)
+    (fun g => htr g) (fun g => by simp)
 
 theorem exists_trace_ne_one_add_det (ρ : Representation k G V)
     (hfr : Module.finrank k V = 2)

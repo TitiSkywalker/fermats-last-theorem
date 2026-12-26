@@ -1,14 +1,19 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Theorems.Thm_NumberField_Idele_lintegral_mul_finprod_eq_lintegral_sPartMeasure_mul_iSup
-import Theorems.Thm_NumberField_Idele_exists_lintegral_prod_norm_sPartMeasure_empty_eq_mul_prod_lintegral
-import Theorems.Thm_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Theorems.Thm_NumberField_Idele_lintegral_mul_finprod_eq_lintegral_sPartMeasure_mul_iSup
+public import Theorems.Thm_NumberField_Idele_exists_lintegral_prod_norm_sPartMeasure_empty_eq_mul_prod_lintegral
+public import Theorems.Thm_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_exists_forall_integrable_norm_mul_ideleNorm_rpow_of_valuation_of_prod_norm_pow_mul_le
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero
@@ -84,7 +89,7 @@ theorem ideleNorm_partAt_empty (b : (AdeleRing (𝓞 F) F)ˣ) :
     ideleNorm F (partAt F ∅ b) = ∏ w : InfinitePlace F, ‖((b : AdeleRing (𝓞 F) F).1 w)‖ ^ w.mult := by
   have hdet : Matrix.GeneralLinearGroup.det (diagOne (partAt F ∅ b)) = partAt F ∅ b := by
     apply Units.ext
-    simp [Matrix.GeneralLinearGroup.det, diagOne_coe_apply, Matrix.det_fin_two, Matrix.diagonal]
+    simp [diagOne_coe_apply, Matrix.det_fin_two, Matrix.diagonal]
   have hX : glFin (𝓞 F) F (diagOne (partAt F ∅ b)) ∈ finiteIntegralGL2 (𝓞 F) F := by
     have h1 : glFin (𝓞 F) F (diagOne (partAt F ∅ b)) = 1 := by
       apply Units.ext
@@ -93,8 +98,8 @@ theorem ideleNorm_partAt_empty (b : (AdeleRing (𝓞 F) F)ˣ) :
         apply RestrictedProduct.ext
         intro v
         exact partAt_snd_of_not_mem F ∅ b (Finset.notMem_empty v)
-      simp only [glFin, Matrix.GeneralLinearGroup.map, Units.val_one]
-      fin_cases i <;> fin_cases j <;> simp [diagOne_coe_apply, Matrix.diagonal, adeleFin_apply, hsnd] <;> rfl
+      simp only [Matrix.GeneralLinearGroup.map, Units.val_one]
+      fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, adeleFin_apply, hsnd] <;> rfl
     rw [h1]
     exact one_mem _
   have h := NumberField.TateGlobal.ideleNorm_det_eq_prod_archDetNorm_pow_mult F (diagOne (partAt F ∅ b)) hX
@@ -104,7 +109,7 @@ theorem ideleNorm_partAt_empty (b : (AdeleRing (𝓞 F) F)ˣ) :
   congr 1
   unfold archDetNorm
   rw [Matrix.det_fin_two]
-  simp [archComponent_apply, glArch, Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, diagOne_coe_apply,
+  simp [archComponent_apply, Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, diagOne_coe_apply,
     Matrix.diagonal, adeleArch_apply, partAt_fst]
   congr 1
   show (b : AdeleRing (𝓞 F) F).1 w * (1 : InfiniteAdeleRing F) w - (0 : InfiniteAdeleRing F) w * (0 : InfiniteAdeleRing F) w = _

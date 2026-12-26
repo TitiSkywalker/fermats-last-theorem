@@ -1,13 +1,15 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Tactic
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.Normed.Group.Bounded
-import Theorems.Thm_RegularSingular_hasDerivAt_expLogCoeff_of_hasDerivAt_of_norm_sub_sum_le
-import Theorems.Thm_RegularSingular_norm_sum_shifted_sub_sum_reindexed_le
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Tactic
+public import Theorems.Thm_RegularSingular_hasDerivAt_expLogCoeff_of_hasDerivAt_of_norm_sub_sum_le
+public import Theorems.Thm_RegularSingular_norm_sum_shifted_sub_sum_reindexed_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RegularSingular_hasDerivAt_coeff_inv_smul_fold_of_system_of_norm_sub_expansion_le
 
 set_option autoImplicit false

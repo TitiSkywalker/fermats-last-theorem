@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_foldr_archDeriv_mul_eq_of_forall_mul_eq
 
 set_option autoImplicit false
@@ -57,14 +62,14 @@ theorem scalar_comm_real (t : ℝˣ) (m : GL (Fin 2) ℝ) :
     Units.map (Matrix.scalar (Fin 2) : ℝ →+* Matrix (Fin 2) (Fin 2) ℝ).toMonoidHom t * m =
       m * Units.map (Matrix.scalar (Fin 2) : ℝ →+* Matrix (Fin 2) (Fin 2) ℝ).toMonoidHom t := by
   apply Units.ext
-  simp only [Units.val_mul, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+  simp only [Units.val_mul, Units.coe_map, MonoidHom.coe_coe]
   exact (Matrix.scalar_commute (t : ℝ) (fun r => mul_comm _ r) _).eq
 
 theorem scalar_comm_complex (z : ℂˣ) (m : GL (Fin 2) ℂ) :
     Units.map (Matrix.scalar (Fin 2) : ℂ →+* Matrix (Fin 2) (Fin 2) ℂ).toMonoidHom z * m =
       m * Units.map (Matrix.scalar (Fin 2) : ℂ →+* Matrix (Fin 2) (Fin 2) ℂ).toMonoidHom z := by
   apply Units.ext
-  simp only [Units.val_mul, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+  simp only [Units.val_mul, Units.coe_map, MonoidHom.coe_coe]
   exact (Matrix.scalar_commute (z : ℂ) (fun r => mul_comm _ r) _).eq
 
 theorem flowR_comm_of_glArch_eq_one {w : InfinitePlace K} (hw : w.IsReal) (d : ArchDir) (t : ℝ)

@@ -1,21 +1,23 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Theorems.Thm_ModularCurve_UVCrossingModel_mem_iff_ringEquiv_adicCompletion_mem_span_or_swap_of_ne
-import Theorems.Thm_IsLocalRing_exists_notMem_and_mul_eq_of_mem_valuationSubring_of_ringEquiv_adicCompletion_uvCrossingModel
-import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-import Theorems.Thm_ValuationSubring_isIntegral_and_exists_totallyRamified_layers_of_henselian
-import Theorems.Thm_ValuationSubring_eq_of_constantsTower_of_forall_mem_iff
-import Theorems.Thm_ModularCurve_FullLevel_exists_finite_subgroup_forall_levelAutBar_mem
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Theorems.Thm_ModularCurve_UVCrossingModel_mem_iff_ringEquiv_adicCompletion_mem_span_or_swap_of_ne
+public import Theorems.Thm_IsLocalRing_exists_notMem_and_mul_eq_of_mem_valuationSubring_of_ringEquiv_adicCompletion_uvCrossingModel
+public import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
+public import Theorems.Thm_ValuationSubring_isIntegral_and_exists_totallyRamified_layers_of_henselian
+public import Theorems.Thm_ValuationSubring_eq_of_constantsTower_of_forall_mem_iff
+public import Theorems.Thm_ModularCurve_FullLevel_exists_finite_subgroup_forall_levelAutBar_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_levelAut_transport_nodePlaces_igusaEnds_of_nodeCentre_igusaBranch
 
 set_option autoImplicit false
@@ -69,7 +71,7 @@ theorem dvr_eq_of_le_of_ne_top (D V : ValuationSubring K) (hD : IsDiscreteValuat
   obtain ⟨n, u, hu⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hxi0 hϖ
   have huK : x⁻¹ = ((u : ↥D) : K) * (ϖ : K) ^ n := by
     have := congrArg Subtype.val hu
-    simpa using this
+    exact this
   have hn : n ≠ 0 := by
     rintro rfl
     apply hxD
@@ -105,7 +107,7 @@ theorem dvr_eq_of_le_of_ne_top (D V : ValuationSubring K) (hD : IsDiscreteValuat
     obtain ⟨m, u', hu'⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hyi0 hϖ
     have hyK : y⁻¹ = ((u' : ↥D) : K) * (ϖ : K) ^ m := by
       have := congrArg Subtype.val hu'
-      simpa using this
+      exact this
     have hyrepr : y = (((u'⁻¹ : (↥D)ˣ) : ↥D) : K) * ((ϖ : K)⁻¹) ^ m := by
       have : y = (y⁻¹)⁻¹ := (inv_inv y).symm
       rw [this, hyK, mul_inv, inv_pow]

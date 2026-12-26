@@ -1,10 +1,15 @@
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_frobOnPlacesGeomLevel_restrictAlong_degeneracyPair
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
 set_option Elab.async false
+set_option Elab.async true
 open AlgebraicCurve ModularCurve
 
 namespace DegeneracyFrobeniusCommute

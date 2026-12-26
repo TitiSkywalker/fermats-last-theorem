@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
-import Theorems.Thm_ModularCurve_exists_sum_smul_eq_smul_atkinLehnerSlash_x1x0_gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
+public import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
+public import Theorems.Thm_ModularCurve_exists_sum_smul_eq_smul_atkinLehnerSlash_x1x0_gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneGammaZeroP_exists_algEquiv_map_j_eq_qExpand_x1x0_gamma0
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime
 attribute [-simp] ModularCurve.IntegralWeightOneForm.mk.injEq ModularCurve.IntegralWeightOneForm.mk.sizeOf_spec ModularCurve.IgusaCover.IgusaDiamondData.mk.sizeOf_spec ModularCurve.IgusaCover.coe_incl ModularCurve.IgusaCover.IgusaDiamondData.mk.injEq AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom CohCarrier.conjUpperMat_apply_11 CohCarrier.conjUpperMat_apply_10 CohCarrier.mem_Gamma0Upper CohCarrier.val_gamma0Units ModularCurve.JH.torsionGaloisRep_apply TateModule.smul_apply TateModule.coe_mulP TateModule.proj_apply TateModule.coe_add TateModule.coe_sub WeierstrassCurve.tateModuleRepOfBasis_V TateModule.coe_zero TateModule.rep_apply WeierstrassCurve.tateModuleRep_V WeierstrassCurve.tateModuleRepOfBasis_ρ_apply GaloisRep.padicIntToRingLevel_apply TateModule.coe_neg WeierstrassCurve.tateModuleRep_ρ_apply GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.mk.sizeOf_spec
@@ -110,17 +115,17 @@ theorem mul_mem_LForms {a b : ℤ} {f : MF N a} {g : MF N b} (hf : f ∈ LForms 
       obtain ⟨s', hs⟩ := hG
       exact mem_LForms_of_isIntegral (isIntegralQExp_mul hr hs)
     | zero =>
-      have : F.mul (0 : MF N b) = 0 := by ext τ; simp [ModularForm.coe_mul]
+      have : F.mul (0 : MF N b) = 0 := by ext τ; simp
       rw [this]; exact Submodule.zero_mem _
     | add G G' _ _ h1 h2 =>
-      have : F.mul (G + G') = F.mul G + F.mul G' := by ext τ; simp [ModularForm.coe_mul, mul_add]
+      have : F.mul (G + G') = F.mul G + F.mul G' := by ext τ; simp [mul_add]
       rw [this]; exact Submodule.add_mem _ h1 h2
     | smul c G _ h1 =>
       have : F.mul (c • G) = c • F.mul G := by
-        ext τ; simp [ModularForm.coe_mul, subfield_smul_eq, mul_left_comm]
+        ext τ; simp [subfield_smul_eq, mul_left_comm]
       rw [this]; exact Submodule.smul_mem _ _ h1
   | zero =>
-    have : (0 : MF N a).mul g = 0 := by ext τ; simp [ModularForm.coe_mul]
+    have : (0 : MF N a).mul g = 0 := by ext τ; simp
     rw [this]; exact Submodule.zero_mem _
   | add F F' _ _ h1 h2 =>
     have : (F + F').mul g = F.mul g + F'.mul g := by ext τ; simp [ModularForm.coe_mul, add_mul]
@@ -162,13 +167,13 @@ def Wfun (k : ℤ) (f : ℍ → ℂ) : ℍ → ℂ := fun τ => (f ∣[k] γ) (M
 variable {p γ}
 
 theorem Wfun_add (k : ℤ) (f g : ℍ → ℂ) : Wfun p γ k (f + g) = Wfun p γ k f + Wfun p γ k g := by
-  ext τ; simp [Wfun, SlashAction.add_slash]
+  ext τ; simp [Wfun]
 
 theorem Wfun_zero (k : ℤ) : Wfun p γ k (0 : ℍ → ℂ) = 0 := by
-  ext τ; simp [Wfun, SlashAction.zero_slash]
+  ext τ; simp [Wfun]
 
 theorem Wfun_smul (k : ℤ) (c : ℂ) (f : ℍ → ℂ) : Wfun p γ k (c • f) = c • Wfun p γ k f := by
-  ext τ; simp [Wfun, ModularForm.SL_smul_slash]
+  ext τ; simp [Wfun]
 
 theorem Wfun_mul (a b : ℤ) (f g : ℍ → ℂ) : Wfun p γ (a + b) (f * g) = Wfun p γ a f * Wfun p γ b g := by
   ext τ; simp [Wfun, ModularForm.mul_slash_SL2]
@@ -225,7 +230,7 @@ theorem Wfun_eq_zero_iff [NeZero p] (k : ℤ) (h : ℍ → ℂ) : Wfun p γ k h 
     have H1 : h ∣[k] γ = 0 := by
       ext τ
       have := congrFun H ((ModularForm.heckeDiagMatrix p)⁻¹ • τ)
-      simpa [Wfun, smul_smul] using this
+      simpa [Wfun] using this
     have : h = (h ∣[k] γ) ∣[k] γ⁻¹ := by rw [← SlashAction.slash_mul, mul_inv_cancel, SlashAction.slash_one]
     rw [this, H1, SlashAction.zero_slash]
   · rintro rfl; exact Wfun_zero k
@@ -546,8 +551,7 @@ theorem phiHom_mem (x : ratioField N Lc) : phiHom hW x ∈ ratioField N Lc := by
   rw [phiHom_apply hW _ ρ, phiRep, wval]
   set d := wdata hW ρ.hf
   set e := wdata hW ρ.hg
-  have hq : ((e.D : ℂ) / d.D) ∈ Lc := by
-    exact div_mem (intCast_mem Lc e.D) (intCast_mem Lc d.D)
+  have hq : ((e.D : ℂ) / d.D) ∈ Lc := div_mem (intCast_mem Lc e.D) (intCast_mem Lc d.D)
   have : HahnSeries.C ((e.D : ℂ) / d.D) * Q d.φ = Q ((⟨_, hq⟩ : Lc) • d.φ) := by
     rw [subfield_smul_eq, Q_smul]
   rw [this]
@@ -658,14 +662,14 @@ theorem coeffMap_injective : Function.Injective (coeffMap ι) := by
   intro x y h
   ext k
   have := congrArg (fun z : LaurentSeries ℂ => z.coeff k) h
-  exact ι.injective (by simpa using this)
+  exact ι.injective (this)
 
 theorem emb_injective : Function.Injective (emb ι K) :=
   (coeffMap_injective ι).comp Subtype.val_injective
 
 theorem coeffMap_coeffEmb (x : LaurentSeries ℚ) : coeffMap ι (coeffEmb L x) = coeffEmb ℂ x := by
   rw [coeffEmb, coeffEmb, coeffMap_coeffMap]
-  exact coeffMap_congr (RingHom.ext fun q => by simp [eq_ratCast]) x
+  exact coeffMap_congr (RingHom.ext fun q => by simp) x
 
 omit [CharZero L] in
 theorem coeffMap_algebraMap' (l : L) : coeffMap ι (algebraMap L (LaurentSeries L) l) = HahnSeries.C (ι l) := by
@@ -804,7 +808,7 @@ def preimg : Subfield (LaurentSeries ℂ) :=
 
 theorem mem_preimg_iff {y : LaurentSeries ℂ} :
     y ∈ preimg ι K hW ↔ ∃ hy : y ∈ ratioField N (Lc ι), (phiHom hW ⟨y, hy⟩ : LaurentSeries ℂ) ∈ Simg ι K := by
-  simp only [preimg, Subfield.mem_map, Subfield.mem_comap]
+  simp only [preimg, Subfield.mem_comap]
   constructor
   · rintro ⟨⟨z, hz⟩, h, rfl⟩; exact ⟨hz, h⟩
   · rintro ⟨hy, h⟩; exact ⟨⟨y, hy⟩, h, rfl⟩
@@ -1014,7 +1018,7 @@ theorem Wfun_Wfun_of_mul_eq_scalar (γ γ' : SL(2, ℤ)) (u : ℝˣ) (hu : (u : 
     (k : ℤ) (h : ℍ → ℂ) : Wfun p γ' k (Wfun p γ k h) = ((p : ℂ) ^ k)⁻¹ • h := by
   have hp0 : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne p)
   have hdet : (Matrix.GeneralLinearGroup.scalar (Fin 2) u).det.val = (u : ℝ) * u := by
-    simp [Matrix.GeneralLinearGroup.scalar, sq]
+    simp [sq]
   have hdetpos : 0 < (Matrix.GeneralLinearGroup.scalar (Fin 2) u).det.val := by
     rw [hdet, hu]; exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne p) |> fun h => Nat.mul_pos h h
   rw [Wfun_eq_smul_slash γ, Wfun_smul, Wfun_eq_smul_slash γ', ← SlashAction.slash_mul, hmat]
@@ -1075,7 +1079,7 @@ theorem mul_eq_scalar (hpM : ¬ p ∣ M) :
   rw [Matrix.GeneralLinearGroup.scalar, Units.coe_map]
   fin_cases i <;> fin_cases j <;>
     simp [γW, γW', Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.scalar_apply, ModularForm.val_heckeDiagMatrix hp0,
-      pUnit, Matrix.SpecialLinearGroup.toGL, Matrix.SpecialLinearGroup.map, Units.val_mul, Matrix.natCast_apply] <;>
+      pUnit, Matrix.SpecialLinearGroup.map, Units.val_mul, Matrix.natCast_apply] <;>
     first | ring1 | linear_combination (p : ℝ) * hb
 
 theorem mul_eq_scalar' (hpM : ¬ p ∣ M) :
@@ -1088,7 +1092,7 @@ theorem mul_eq_scalar' (hpM : ¬ p ∣ M) :
   rw [Matrix.GeneralLinearGroup.scalar, Units.coe_map]
   fin_cases i <;> fin_cases j <;>
     simp [γW, γW', Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.scalar_apply, ModularForm.val_heckeDiagMatrix hp0,
-      pUnit, Matrix.SpecialLinearGroup.toGL, Matrix.SpecialLinearGroup.map, Units.val_mul, Matrix.natCast_apply] <;>
+      pUnit, Matrix.SpecialLinearGroup.map, Units.val_mul, Matrix.natCast_apply] <;>
     first | ring1 | linear_combination (p : ℝ) * hb
 
 variable (L : Type) [Field L] [CharZero L] [IsCyclotomicExtension {p} ℚ L]
@@ -1113,14 +1117,14 @@ theorem adjoin_exp_le (c : ℂ) (hc : c ∈ IntermediateField.adjoin ℚ ({Compl
       ≤ (ιC p L).fieldRange := by
     rw [IntermediateField.adjoin_toSubfield, Subfield.closure_le]
     rintro z (⟨q, rfl⟩ | hz)
-    · exact ⟨algebraMap ℚ L q, by simp [ιC]⟩
+    · exact ⟨algebraMap ℚ L q, by simp⟩
     · rw [Set.mem_singleton_iff] at hz; rw [hz]; exact hmem
   exact hle hc
 
 theorem T_mem_floor : ModularGroup.T ∈ CongruenceSubgroup.Gamma1 M ⊓ CongruenceSubgroup.Gamma0 p := by
   refine Subgroup.mem_inf.mpr ⟨?_, ?_⟩
   · rw [CongruenceSubgroup.Gamma1_mem]
-    refine ⟨?_, ?_, ?_⟩ <;> simp [ModularGroup.T]
+    refine ⟨?_, ?_, ?_⟩ <;> simp
   · rw [CongruenceSubgroup.Gamma0_mem]
     simp [ModularGroup.T]
 

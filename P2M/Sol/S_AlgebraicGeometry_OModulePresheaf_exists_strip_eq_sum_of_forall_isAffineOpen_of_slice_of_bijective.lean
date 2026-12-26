@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
-import Theorems.Thm_AlgebraicGeometry_Scheme_isAffineOpen_and_exists_linearEquiv_tensor_sections_of_isPullback
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_forall_eq_appLE_of_forall_map_eq_of_bijective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
+public import Theorems.Thm_AlgebraicGeometry_Scheme_isAffineOpen_and_exists_linearEquiv_tensor_sections_of_isPullback
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_forall_eq_appLE_of_forall_map_eq_of_bijective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_strip_eq_sum_of_forall_isAffineOpen_of_slice_of_bijective
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ variable (r : C1 →ₗ[k] HH d0 d1) (hr : r ∘ₗ (ZZ d1).subtype = (BB d0 d1)
 include hr in
 theorem r_apply_of_mem (z : C1) (hz : z ∈ ZZ d1) : r z = (BB d0 d1).mkQ ⟨z, hz⟩ := by
   have := LinearMap.congr_fun hr ⟨z, hz⟩
-  simpa using this
+  exact this
 
 include hr hdd in
 theorem r_comp_d0 : r ∘ₗ d0 = 0 := by
@@ -265,7 +270,7 @@ theorem Φ_tmul (U : X.affineOpens) (n : ℕ) (a : Γ(X, U.1)) (f : (OModulePres
       = (p₁.appLE U.1 (p₁ ⁻¹ᵁ U.1 ⊓ p₂ ⁻¹ᵁ 𝒱.inter σ) inf_le_left).hom a *
           (p₂.appLE (𝒱.inter σ) (p₁ ⁻¹ᵁ U.1 ⊓ p₂ ⁻¹ᵁ 𝒱.inter σ) inf_le_right).hom (f σ) := by
   classical
-  simp only [Φ, LinearEquiv.trans_apply, LinearEquiv.piCongrRight_apply, TensorProduct.piRight_apply,
+  simp only [LinearEquiv.trans_apply, LinearEquiv.piCongrRight_apply, TensorProduct.piRight_apply,
     TensorProduct.piRightHom_tmul]
   exact Φσ_tmul fX fY p₁ p₂ hP 𝒱 U σ a (f σ)
 
@@ -316,7 +321,7 @@ theorem resS_Φ {U U' : X.affineOpens} (hle : U'.1 ≤ U.1) (n : ℕ)
     simp only [map_zero]; funext σ; rw [resS_apply, Pi.zero_apply, Pi.zero_apply]
     exact (P.presheaf.map _).hom.map_zero
   | add x y hx hy =>
-    rw [map_add, map_add, map_add, ← hx, ← hy]; funext σ; simp only [resS_apply, Pi.add_apply]
+    rw [map_add, map_add, map_add, ← hx, ← hy]; funext σ; simp only [Pi.add_apply]
     exact (P.presheaf.map _).hom.map_add _ _
   | tmul a f =>
     funext σ
@@ -361,7 +366,7 @@ theorem E_apply (n : ℕ) (x : (strip fX fY p₁ p₂ hP.w U₀.1).cochain 𝒱 
 theorem E_sub (n : ℕ) (x y : (strip fX fY p₁ p₂ hP.w U₀.1).cochain 𝒱 n) :
     E fX fY x₀ p₁ p₂ hP iY hiY₁ hiY₂ 𝒱 U₀ hU₀ n (x - y)
       = E fX fY x₀ p₁ p₂ hP iY hiY₁ hiY₂ 𝒱 U₀ hU₀ n x - E fX fY x₀ p₁ p₂ hP iY hiY₁ hiY₂ 𝒱 U₀ hU₀ n y := by
-  funext σ; simp only [E_apply, Pi.sub_apply]; exact map_sub _ _ _
+  funext σ; simp only [Pi.sub_apply]; exact map_sub _ _ _
 
 theorem E_d (n : ℕ) (x : (strip fX fY p₁ p₂ hP.w U₀.1).cochain 𝒱 n) :
     E fX fY x₀ p₁ p₂ hP iY hiY₁ hiY₂ 𝒱 U₀ hU₀ (n + 1) ((strip fX fY p₁ p₂ hP.w U₀.1).d 𝒱 n x)
@@ -678,5 +683,4 @@ theorem solution
       ∀ σ : 𝒱.Idx (0 + 1), e U σ
         = ∑ j : Fin (0 + 2), ((-1 : ℤ) ^ (j : ℕ)) •
             (P.presheaf.map (homOfLE (inf_le_inf_left (p₁ ⁻¹ᵁ U.1)
-              ((TopologicalSpace.Opens.map p₂.base).monotone (𝒱.inter_le_inter_face σ j)))).op).hom (g (𝒱.face σ j)) := by
-  exact G5Body.main fX fY hX x₀ hx₀ p₁ p₂ hP iY hiY₁ hiY₂ 𝒱 e he hcompat hslice
+              ((TopologicalSpace.Opens.map p₂.base).monotone (𝒱.inter_le_inter_face σ j)))).op).hom (g (𝒱.face σ j)) := G5Body.main fX fY hX x₀ hx₀ p₁ p₂ hP iY hiY₁ hiY₂ 𝒱 e he hcompat hslice

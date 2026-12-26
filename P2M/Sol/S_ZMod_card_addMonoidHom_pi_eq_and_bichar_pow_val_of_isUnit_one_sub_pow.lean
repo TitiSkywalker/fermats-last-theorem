@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AddCommGroup_natCard_addMonoidHom_eq_of_isAddCyclic
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AddCommGroup_natCard_addMonoidHom_eq_of_isAddCyclic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ZMod_card_addMonoidHom_pi_eq_and_bichar_pow_val_of_isUnit_one_sub_pow
 
 set_option autoImplicit false

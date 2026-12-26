@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_finrank_invariants_dual_of_isUnit_card
 
 set_option autoImplicit false
@@ -36,7 +42,7 @@ theorem solution
   have hfP : ∀ f : Module.Dual k V, (∀ (g : Δ) (v : V), f (ρ g v) = f v) → ∀ v, f (ρ.averageMap v) = f v := by
     intro f hf v
     have hexp : ρ.averageMap v = ⅟(Fintype.card Δ : k) • ∑ g : Δ, ρ g v := by
-      simp [Representation.averageMap, GroupAlgebra.average, map_sum, LinearMap.sum_apply]
+      simp [GroupAlgebra.average, map_sum, LinearMap.sum_apply]
     rw [hexp, map_smul, map_sum]
     simp only [hf, Finset.sum_const, Finset.card_univ, smul_eq_mul]
     rw [nsmul_eq_mul, ← mul_assoc, invOf_mul_self, one_mul]
@@ -55,7 +61,7 @@ theorem solution
         apply Subtype.ext
         apply LinearMap.ext
         intro v
-        simp only [LinearMap.coe_comp, Function.comp_apply, Submodule.coe_subtype]
+        simp only [Function.comp_apply, Submodule.coe_subtype]
         exact hfP f ((hmem _).mp f.2) v
       right_inv := fun φ => by
         apply LinearMap.ext

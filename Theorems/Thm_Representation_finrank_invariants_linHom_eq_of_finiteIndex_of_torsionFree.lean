@@ -1,7 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Representation_finrank_invariants_linHom_eq_of_finiteIndex_of_torsionFree
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Representation_finrank_invariants_linHom_eq_of_finiteIndex_of_torsionFree
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 universe u

@@ -1,39 +1,43 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_sigmaAdelicAct
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
-import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
-import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
-import Theorems.Thm_M4aHerbrand_valuation_norm_adicCompletion_eq_pow_inertiaDeg
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_sigmaAdelicAct
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
+public import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
+public import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
+public import Theorems.Thm_M4aHerbrand_valuation_norm_adicCompletion_eq_pow_inertiaDeg
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwistedUnipotentTerm_exists_transversal
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 open MeasureTheory NumberField IsDedekindDomain
 open AutomorphicForm.TransversalMeasure
@@ -150,7 +154,7 @@ private theorem coe_normOneUnits (K L : Type) [Field K] [NumberField K] [Field L
       (fun t : (L ⊗[K] v.adicCompletion K)ˣ => Algebra.norm (v.adicCompletion K) (t : L ⊗[K] v.adicCompletion K)) ⁻¹'
         {x : v.adicCompletion K | Valued.v x = 1} := by
   ext t
-  simp only [normOneUnits, SetLike.mem_coe, MonoidHom.mem_ker, MonoidHom.coe_comp, Function.comp_apply,
+  simp only [SetLike.mem_coe, MonoidHom.mem_ker, MonoidHom.coe_comp, Function.comp_apply,
     Units.coeHom_apply, Set.mem_preimage, Set.mem_setOf_eq]
   exact Iff.rfl
 
@@ -415,7 +419,7 @@ private theorem lintegral_normalised_restrict {G : Type} [CommGroup G] [Topologi
   have hcoset : ∀ (m : ℤ) (b : H), b ∈ B → coset (U : Set G) (ι (ϖ ^ m * b)) = coset (U : Set G) (ι (ϖ ^ m)) := by
     intro m b hb
     ext t
-    simp only [coset, Set.mem_preimage, map_mul, mul_inv_rev, SetLike.mem_coe]
+    simp only [coset, Set.mem_preimage, map_mul, mul_inv_rev]
     constructor
     · intro h
       rw [mul_comm (ι b)⁻¹, ← mul_assoc] at h
@@ -448,7 +452,7 @@ private theorem lintegral_normalised_restrict {G : Type} [CommGroup G] [Topologi
   simp only [coset, Set.mem_preimage, SetLike.mem_coe] at hm hn
   have h1 : ι ((ϖ ^ n)⁻¹ * ϖ ^ m) ∈ U := by
     have := U.mul_mem (U.inv_mem hm) hn
-    simpa [map_mul, map_inv, mul_inv_rev, mul_comm, mul_left_comm, mul_assoc] using this
+    simpa [map_mul, map_inv, mul_comm, mul_left_comm, mul_assoc] using this
   have h2 : (ϖ ^ n)⁻¹ * ϖ ^ m ∈ B := hUB _ h1
   have hmm : (ϖ ^ m)⁻¹ * ϖ ^ m ∈ B := by
     rw [inv_mul_cancel]
@@ -935,7 +939,7 @@ private theorem exists_measure_eq_mul_lintegral_map_of_proper {G : Type} [CommGr
       map_one' := by simp
       map_mul' := by
         intro p q
-        simp only [Prod.snd_mul, Subgroup.coe_mul, Prod.fst_mul, map_mul]
+        simp only [Subgroup.coe_mul, Prod.fst_mul, map_mul]
         exact mul_mul_mul_comm _ _ _ _ }
   have hF : Continuous F := (continuous_subtype_val.comp continuous_snd).mul (hι.comp continuous_fst)
   have hFsurj : Function.Surjective F := hsurj
@@ -2714,7 +2718,7 @@ private theorem isPiSystem_isBox
     simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at h
     exact hv (by show C₁ v ∩ C₂ v = _; rw [h.1, h.2, Set.inter_self])
   · ext t
-    simp only [Set.mem_inter_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_setOf_eq]
     exact ⟨fun h => ⟨fun v => ⟨h.1.1 v, h.2.1 v⟩, fun v => ⟨h.1.2 v, h.2.2 v⟩⟩,
       fun h => ⟨⟨fun v => (h.1 v).1, fun v => (h.2 v).1⟩, fun v => (h.1 v).2, fun v => (h.2 v).2⟩⟩
 
@@ -2805,7 +2809,7 @@ private theorem ideleBorel_eq_generateFrom_isBox
       hCmeas (F.finite_toSet.subset fun v hv => by by_contra h; exact hv (if_neg h))
     convert h using 1
     ext t
-    simp only [Set.mem_setOf_eq, Set.mem_univ, implies_true, true_and]
+    simp only [Set.mem_univ, implies_true, true_and]
     refine ⟨fun ht v => ?_, fun ht v hv => ?_⟩
     · split_ifs with hv
       exacts [Set.mem_univ _, ht v hv]
@@ -2820,7 +2824,7 @@ private theorem ideleBorel_eq_generateFrom_isBox
             Function.update (fun u => if u ∈ F then (Set.univ : Set (L ⊗[K] u.adicCompletion K)ˣ) else
               (TransversalMeasure.integralUnits K L u : Set (L ⊗[K] u.adicCompletion K)ˣ)) v s u} := by
       ext t
-      simp only [Set.mem_preimage, Set.mem_iUnion, Set.mem_setOf_eq, Set.mem_univ, implies_true, true_and]
+      simp only [Set.mem_iUnion, Set.mem_setOf_eq, Set.mem_univ, implies_true, true_and]
       constructor
       · intro ht
         have hF := finite_setOf_semiLocalIdele_not_mem_integralUnits K L t
@@ -2953,7 +2957,7 @@ private theorem ideleBorel_eq_generateFrom_isBox
           TransversalMeasure.semiLocalIdele K L v t ∈ TransversalMeasure.integralUnits K L v} ∩
             {t | (t : AdeleRing (𝓞 L) L).2 ∈ o} := by
       ext t
-      simp only [Set.mem_iUnion, Set.mem_inter_iff, Set.mem_setOf_eq]
+      simp only [Set.mem_iUnion, Set.mem_setOf_eq]
       refine ⟨fun h => ⟨(finite_setOf_semiLocalIdele_not_mem_integralUnits K L t).toFinset, fun v hv => ?_, h⟩,
         fun ⟨F, _, h⟩ => h⟩
       by_contra h'
@@ -2980,7 +2984,7 @@ private theorem ideleBorel_eq_generateFrom_isBox
           (fun (t : (AdeleRing (𝓞 L) L)ˣ) (v : HeightOneSpectrum (𝓞 K)) =>
             TransversalMeasure.semiLocalIdele K L v t) ⁻¹' (cf ⁻¹' W) := by
       ext t
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_preimage, and_congr_right_iff]
+      simp only [Set.mem_inter_iff, Set.mem_preimage, and_congr_right_iff]
       intro ht
       have hz : ∀ w ∈ T, (t : AdeleRing (𝓞 L) L).2 w ∈ (w.adicCompletionIntegers L : Set (w.adicCompletion L)) := by
         intro w hw
@@ -3018,7 +3022,7 @@ private theorem ideleBorel_eq_generateFrom_isBox
       ext t
       have key := Set.ext_iff.1 (hTU.trans hP') (t : AdeleRing (𝓞 L) L)
       simp only [Set.mem_iUnion, exists_prop] at key
-      simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff, exists_prop]
+      simp only [Set.mem_setOf_eq, Set.mem_iUnion, exists_prop]
       exact key.symm
     rw [heq]
     exact MeasurableSet.biUnion hTc fun x _ => (hval1 _ (huv x).1).inter (hval2 _ (huv x).2.1)
@@ -3062,9 +3066,8 @@ private theorem ideleBorel_eq_generateFrom_isBox
           (fun t => t⁻¹) ⁻¹' {t : (AdeleRing (𝓞 L) L)ˣ | (t : AdeleRing (𝓞 L) L) ∈ (uv x).2}) := by
       ext t
       have key := Set.ext_iff.1 (hTU.trans hO'') ((t : AdeleRing (𝓞 L) L), ((t⁻¹ : (AdeleRing (𝓞 L) L)ˣ) : _))
-      simp only [Set.mem_iUnion, Set.mem_prod, exists_prop, Set.mem_preimage] at key
-      simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff, exists_prop, Set.mem_preimage,
-        Units.embedProduct_apply]
+      simp only [Set.mem_iUnion, exists_prop, Set.mem_preimage] at key
+      simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff, exists_prop, Units.embedProduct_apply]
       exact key.symm
     rw [heq]
     exact MeasurableSet.biUnion hTc fun x _ => (hval _ (huv x).1).inter (hinv _ (hval _ (huv x).2.1))
@@ -3750,7 +3753,7 @@ private theorem exists_idelicHaarK_map_eq_smul (K : Type) [Field K] [NumberField
       coordK K ∅ ⁻¹' (Set.univ.pi N ×ˢ Set.univ) ∩ valOneUnitsOutside K ∅ := by
     ext s
     simp only [coordK, ballSides, valOneUnitsOutside, Set.mem_inter_iff, Set.mem_preimage, Set.mem_prod,
-      Set.mem_univ_pi, Set.mem_setOf_eq, Set.mem_univ, and_true, Subtype.forall, SetLike.mem_coe,
+      Set.mem_univ_pi, Set.mem_univ, and_true, Subtype.forall, SetLike.mem_coe,
       Finset.notMem_empty, not_false_eq_true, true_implies]
     constructor
     · rintro ⟨⟨hA, hin⟩, hout⟩
@@ -3758,7 +3761,7 @@ private theorem exists_idelicHaarK_map_eq_smul (K : Type) [Field K] [NumberField
     · rintro ⟨hA, hall⟩
       exact ⟨⟨hA, fun v _ => hall v⟩, fun v _ => hall v⟩
   rw [hset] at h1
-  simp only [Measure.smul_apply, smul_eq_mul, Measure.prod_prod, Measure.pi_pi, Measure.pi_univ, ballSides, hμF,
+  simp only [Measure.smul_apply, Measure.prod_prod, Measure.pi_pi, Measure.pi_univ, ballSides, hμF,
     Finset.prod_const_one, Finset.univ_eq_empty, Finset.prod_empty, mul_one] at h1 h2
   rw [h2] at h1
   exact ((ENNReal.mul_left_inj hX0 hXtop).1 h1).symm
@@ -3800,7 +3803,7 @@ private theorem lintegral_indicator_prod_coord_eq (K : Type) [Field K] [NumberFi
   rw [lintegral_indicator hpiece]
   simp only [← hcomp]
   rw [← lintegral_map hFm (measurable_coordK K Sf), hmap]
-  simp only [lintegral_smul_measure, smul_eq_mul]
+  simp only [lintegral_smul_measure]
   congr 1
   have hfa : Measurable fun x : ∀ v : InfinitePlace K, (v.Completion)ˣ => ∏ v, a v (x v) :=
     Finset.measurable_prod Finset.univ fun v _ => (ha v).comp (measurable_pi_apply v)
@@ -3841,7 +3844,7 @@ private theorem measurableSet_box
   have heq : box K L D C = (⋂ v, archSemiLocalIdele K L v ⁻¹' D v) ∩
       ((⋂ v ∈ Sf, semiLocalIdele K L v ⁻¹' C v) ∩ integralOutside K L Sf) := by
     ext t
-    simp only [box, integralOutside, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage]
+    simp only [box, integralOutside, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage]
     constructor
     · rintro ⟨hA, hF⟩
       exact ⟨hA, fun v _ => hF v, fun v hv => by simpa only [hCout v hv, SetLike.mem_coe] using hF v⟩
@@ -3974,7 +3977,7 @@ private theorem measure_translate_box
       _ = (∏ v : InfinitePlace K, ∫⁻ x, gD v x ∂(τarch v)) * ∏ v ∈ Sf, ∫⁻ x, fC v x ∂(τfin v) :=
           (lintegral_congr_ae hae).trans (hprod fC gD hfCm hgDm)
       _ = _ := by
-          simp only [hgD, hfC]
+          simp only [hgD]
           refine congrArg₂ (· * ·) (Finset.prod_congr rfl fun v _ => ?_) (Finset.prod_congr rfl fun v _ => ?_)
           · rw [lintegral_indicator_const (hDm v), one_mul]
           · rw [lintegral_indicator_const (hCm v), one_mul]
@@ -4333,7 +4336,7 @@ private theorem exists_idelicHaar_eq_mul_sum_lintegral
     Measure.IsHaarMeasure.smul _ (ENNReal.inv_ne_zero.2 (measure_valOneUnitsSubgroup_ne_zero_and_ne_top K v _).2)
       (ENNReal.inv_ne_top.2 (measure_valOneUnitsSubgroup_ne_zero_and_ne_top K v _).1)
   have hμKF1 : ∀ v, μKF v (valOneUnitsSubgroup K v : Set (v.adicCompletion K)ˣ) = 1 := fun v => by
-    simp only [hμKF, Measure.smul_apply, smul_eq_mul]
+    simp only [hμKF, Measure.smul_apply]
     exact ENNReal.inv_mul_cancel (measure_valOneUnitsSubgroup_ne_zero_and_ne_top K v _).1
       (measure_valOneUnitsSubgroup_ne_zero_and_ne_top K v _).2
   have hμKF' : ∀ v, μKF v (valOneUnits K v) = 1 := fun v => by rw [← coe_valOneUnitsSubgroup K v]; exact hμKF1 v
@@ -4390,7 +4393,7 @@ private theorem exists_idelicHaar_eq_mul_sum_lintegral
     have hcut : box K L D C ∩ saturated K L Sτ = {t | (∀ v, archSemiLocalIdele K L v t ∈ D v) ∧
         (∀ v ∈ Sf, semiLocalIdele K L v t ∈ C' v) ∧ ∀ v ∉ Sf, semiLocalIdele K L v t ∈ integralUnits K L v} := by
       ext t
-      simp only [box, saturated, Set.mem_inter_iff, Set.mem_setOf_eq]
+      simp only [box, Set.mem_inter_iff, Set.mem_setOf_eq]
       constructor
       · rintro ⟨⟨hA, hF⟩, hS⟩
         refine ⟨hA, fun v _ => ?_, fun v hv => ?_⟩
@@ -4983,7 +4986,7 @@ private theorem exists_transversal
   haveI : ∀ v, (μF v).IsHaarMeasure := fun v =>
     Measure.IsHaarMeasure.smul _ (ENNReal.inv_ne_zero.2 (hint v).2) (ENNReal.inv_ne_top.2 (hint v).1)
   have hμF : ∀ v, μF v (integralUnits K L v : Set (L ⊗[K] v.adicCompletion K)ˣ) = 1 := fun v => by
-    simp only [hμF_def, Measure.smul_apply, smul_eq_mul]
+    simp only [hμF_def, Measure.smul_apply]
     exact ENNReal.inv_mul_cancel (hint v).1 (hint v).2
   have hgoodF : ∀ j v, v ∉ Sτ → τfin j v = (μF v).restrict (integralUnits K L v : Set (L ⊗[K] v.adicCompletion K)ˣ) :=
     fun j v hv => by rw [hτgood j v hv, hμF_def, Measure.restrict_smul]

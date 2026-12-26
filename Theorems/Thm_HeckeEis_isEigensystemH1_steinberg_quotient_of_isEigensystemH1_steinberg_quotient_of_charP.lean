@@ -1,7 +1,13 @@
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
-import P2M.Sol.S_HeckeEis_isEigensystemH1_steinberg_quotient_of_isEigensystemH1_steinberg_quotient_of_charP
+module
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+public import P2M.Sol.S_HeckeEis_isEigensystemH1_steinberg_quotient_of_isEigensystemH1_steinberg_quotient_of_charP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0
 attribute [-simp] ModularCurve.Period.IsEquivariantPrimitive.periodHom_apply ModularCurve.Period.IsEquivariantPrimitive.period_one
 

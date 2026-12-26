@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Theorems.Thm_ExtCitation_LocalLevel_exists_frobenius_uniformiser_inf_level
-import Theorems.Thm_ExtCitation_LocalLevel_exists_ramificationIdx_inertiaDeg_mk_eq_mk_pow
-import Definitions.Def_GroupCohomology_CyclicCarry
-import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
-import Theorems.Thm_ExtCitation_LocalLevel_exists_addEquiv_H2_quotientToInvariants_units_zmod_forall_carryFun
-import Theorems.Thm_ExtCitation_LocalLevel_isLocalFundamentalClass_of_pin
-import Theorems.Thm_ExtCitation_LocalLevel_exists_overlayer_unramified_level
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Theorems.Thm_ExtCitation_LocalLevel_exists_frobenius_uniformiser_inf_level
+public import Theorems.Thm_ExtCitation_LocalLevel_exists_ramificationIdx_inertiaDeg_mk_eq_mk_pow
+public import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
+public import Theorems.Thm_ExtCitation_LocalLevel_exists_addEquiv_H2_quotientToInvariants_units_zmod_forall_carryFun
+public import Theorems.Thm_ExtCitation_LocalLevel_isLocalFundamentalClass_of_pin
+public import Theorems.Thm_ExtCitation_LocalLevel_exists_overlayer_unramified_level
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_LocalLevel_isLocalFundamentalClass_map_subtype
 attribute [-simp] IsLocalRing.principalUnits_zero
 set_option autoImplicit false
@@ -226,11 +230,11 @@ theorem subDatum (ψ : ↥(HS S NL e)) (π' : (↥M)ˣ)
     exact d.coe_smul_eq (g : G) h ((proj_eq_iff NL e h _).1 h1) x
   card_quotient := hidx
   mem_zpowers := mem_zpowers_NnS S NL e Nn ψ (Nat.card S) hgen
-  frobenius x hx hx1 := hfrobψ x (fun n hn => hx ⟨n, hn.2⟩ (subgroupOf_le_NnS S NL e Nn ψ _ (by exact hn.1))) hx1
+  frobenius x hx hx1 := hfrobψ x (fun n hn => hx ⟨n, hn.2⟩ (subgroupOf_le_NnS S NL e Nn ψ _ (hn.1))) hx1
   smul_pi h := hπ'S h h.2
   pi_mem := (mem_KS_iff q L G K S KS hKS d (π' : M)).2 (fun h hh => by rw [← d.coe_smul_units, hπ'S h hh])
   norm_pi_lt := hπ'1
-  norm_le_norm_pi y hy hy1 := hπ'max y (fun n hn => hy ⟨n, hn.2⟩ (subgroupOf_le_NnS S NL e Nn ψ _ (by exact hn.1))) hy1
+  norm_le_norm_pi y hy hy1 := hπ'max y (fun n hn => hy ⟨n, hn.2⟩ (subgroupOf_le_NnS S NL e Nn ψ _ (hn.1))) hy1
 
 end SubDatum
 
@@ -375,7 +379,7 @@ theorem cyclicLog_spec {Q : Type} [Group Q] (t : Q) (ht : ∀ g : Q, g ∈ Subgr
     (g : Q) : t ^ cyclicLog t ht htfin g = g := by
   unfold cyclicLog
   have := pow_finEquivZPowers_symm_apply htfin ⟨g, ht g⟩
-  simpa using this
+  exact this
 
 theorem cyclicLog_lt {Q : Type} [Group Q] (t : Q) (ht : ∀ g : Q, g ∈ Subgroup.zpowers t) (htfin : IsOfFinOrder t)
     (g : Q) : cyclicLog t ht htfin g < orderOf t :=

@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_WindowedSiegelSet
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_NumberField_SiegelVolume
-import Theorems.Thm_NumberField_Units_exists_forall_abs_sub_mult_mul_log_le
-import Theorems.Thm_NumberField_mixedEmbedding_exists_forall_norm_embedding_sub_le
-import Theorems.Thm_AutomorphicForm_WindowedSiegel_isCompact_centreCutSiegelSet_inter_heightCap
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WindowedSiegelSet
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+public import Definitions.Def_NumberField_SiegelVolume
+public import Theorems.Thm_NumberField_Units_exists_forall_abs_sub_mult_mul_log_le
+public import Theorems.Thm_NumberField_mixedEmbedding_exists_forall_norm_embedding_sub_le
+public import Theorems.Thm_AutomorphicForm_WindowedSiegel_isCompact_centreCutSiegelSet_inter_heightCap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_WindowedSiegel_exists_isCompact_cover_of_archHeight_le
 
@@ -406,5 +411,4 @@ theorem solution
               ∃ z : (NumberField.AdeleRing (NumberField.RingOfIntegers F) F)ˣ,
                 (γ : Matrix (Fin 2) (Fin 2) F) 1 0 = 0 ∧
                   AutomorphicForm.globalPoints (NumberField.RingOfIntegers F) F γ * x *
-                      AutomorphicForm.centralScalar (NumberField.RingOfIntegers F) F z ∈ K := by
-  exact M4aP1R.LowCover.exists_isCompact_cover_of_archHeight_le_impl F c u T' hc
+                      AutomorphicForm.centralScalar (NumberField.RingOfIntegers F) F z ∈ K := M4aP1R.LowCover.exists_isCompact_cover_of_archHeight_le_impl F c u T' hc

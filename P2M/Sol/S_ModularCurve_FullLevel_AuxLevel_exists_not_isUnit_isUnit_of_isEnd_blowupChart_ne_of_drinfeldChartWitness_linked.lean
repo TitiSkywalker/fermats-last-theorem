@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
 
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_eq_of_forall_mem_of_isEnd_blowupChart_of_drinfeldChartWitness_linked
-import P2M.Util
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_eq_of_forall_mem_of_isEnd_blowupChart_of_drinfeldChartWitness_linked
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_exists_not_isUnit_isUnit_of_isEnd_blowupChart_ne_of_drinfeldChartWitness_linked
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply
@@ -38,7 +43,7 @@ theorem isUnit_iff (O : Subring K) (f : K) (hf : f ∈ O) :
     rw [Subring.coe_mul, Subring.coe_one, hu] at h1
     exact h1
   · rintro ⟨v, hv, hfv⟩
-    have h1 : (⟨f, hf⟩ : ↥O) * ⟨v, hv⟩ = 1 := Subtype.ext (by simpa using hfv)
+    have h1 : (⟨f, hf⟩ : ↥O) * ⟨v, hv⟩ = 1 := Subtype.ext (hfv)
     exact ⟨⟨⟨f, hf⟩, ⟨v, hv⟩, h1, by rw [mul_comm]; exact h1⟩, rfl⟩
 
 theorem end_facts (O : Subring K) (S : Subalgebra A K) (P : Ideal ↥S) (hP : P.IsMaximal)
@@ -56,7 +61,7 @@ theorem end_facts (O : Subring K) (S : Subalgebra A K) (P : Ideal ↥S) (hP : P.
     apply hh
     have : h = 0 := by
       ext
-      simpa using h0
+      exact h0
     rw [this]
     exact P.zero_mem
   have hS : ∀ g : ↥S, (g : K) ∈ O := fun g => (hO _).mpr ⟨g, 1, h1P, by simp⟩
@@ -156,7 +161,7 @@ theorem exists_sep
     · obtain ⟨g, hgP', hgnu⟩ := hsep
       have hg0 : (g : K) ≠ 0 := by
         intro h0; apply hgP'
-        have : g = 0 := by ext; simpa using h0
+        have : g = 0 := by ext; exact h0
         rw [this]; exact P'.zero_mem
       exact ⟨(g : K), hBa'O g, hS' g, hgnu, (isUnit_iff O' _ _).mpr ⟨((g : K))⁻¹, hinv' g hgP', mul_inv_cancel₀ hg0⟩⟩
     · push Not at hsep
@@ -218,7 +223,7 @@ theorem exists_sep
       refine (isUnit_iff O' _ _).mpr ⟨(((h' + g' : ↥Ba')) : K) * ((h' : K))⁻¹, (hO' _).mpr ⟨h' + g', h', hhP', e3⟩, ?_⟩
       have hhg0 : (((h' + g' : ↥Ba')) : K) ≠ 0 := by
         intro h0; apply hhg'
-        have : h' + g' = 0 := by ext; simpa using h0
+        have : h' + g' = 0 := by ext; exact h0
         rw [this]; exact P'.zero_mem
       calc (a' : K) * ((a : K) + (a' : K))⁻¹ * ((((h' + g' : ↥Ba')) : K) * ((h' : K))⁻¹)
           = ((a' : K) * ((a : K) + (a' : K))⁻¹ * (((h' + g' : ↥Ba')) : K)) * ((h' : K))⁻¹ := by ring

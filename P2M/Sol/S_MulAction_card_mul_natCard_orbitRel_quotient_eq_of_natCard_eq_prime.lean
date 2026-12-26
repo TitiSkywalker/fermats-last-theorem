@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MulAction_card_mul_natCard_orbitRel_quotient_eq_of_natCard_eq_prime
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem solution
       apply Subgroup.eq_top_of_card_eq
       rw [Nat.card_zpowers, hord, hG]
     ext x
-    simp only [mem_fixedBy, mem_fixedPoints]
+    simp only [mem_fixedBy]
     constructor
     · intro hx h
       have hle : Subgroup.zpowers g ≤ stabilizer G x := by

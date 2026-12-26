@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_ModulesIhomSections
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_existsUnique_ihomEval_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_ModulesIhomSections
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_existsUnique_ihomEval_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_iso_app_eq_of_isFrameOn_of_eq_smul
 
 set_option autoImplicit false
@@ -104,7 +109,7 @@ theorem main (S : ∀ W : X.Opens, Set (Γ(P, W) × Γ(Q, W)))
     intro x z
     change ((ihom P).obj Q).presheaf.map (homOfLE inf_le_left).op (θ x) =
       ((ihom P).obj Q).presheaf.map (homOfLE inf_le_right).op (θ z)
-    simp only [θ]
+    simp only
     rw [res _ _ inf_le_left _ (hpq x), res _ _ inf_le_right _ (hpq z)]
     exact indep _ _ _ (hres _ _ inf_le_left _ (hpq x)) (hres _ _ inf_le_right _ (hpq z))
   obtain ⟨Θ, hΘ, -⟩ := FH.existsUnique_gluing' W ⊤ (fun x => homOfLE le_top) hcovW θ hcomp
@@ -153,5 +158,4 @@ theorem solution
       (P.presheaf.map (homOfLE h).op pq.1, Q.presheaf.map (homOfLE h).op pq.2) ∈ S W')
     (hunit : ∀ (W : X.Opens) (pq pq' : Γ(P, W) × Γ(Q, W)), pq ∈ S W → pq' ∈ S W →
       ∃ u : Γ(X, W), pq'.1 = u • pq.1 ∧ pq'.2 = u • pq.2) :
-    ∃ e : P ≅ Q, ∀ (W : X.Opens) (pq : Γ(P, W) × Γ(Q, W)), pq ∈ S W → e.hom.app W pq.1 = pq.2 := by
-  exact FrameTorsorGlue.main S hframe hcov hres hunit
+    ∃ e : P ≅ Q, ∀ (W : X.Opens) (pq : Γ(P, W) × Γ(Q, W)), pq ∈ S W → e.hom.app W pq.1 = pq.2 := FrameTorsorGlue.main S hframe hcov hres hunit

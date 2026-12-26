@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_CompletedPoints
-import Theorems.Thm_PDivisibleGroup_Hopf_nsmulAlgHom_sub_nsmul_mem_augIdeal_sq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_CompletedPoints
+public import Theorems.Thm_PDivisibleGroup_Hopf_nsmulAlgHom_sub_nsmul_mem_augIdeal_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_cpointsProj_succ_nsmul_eq_zero_of_cpointsProj_eq_zero
 
 set_option autoImplicit false

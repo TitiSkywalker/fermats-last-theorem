@@ -1,10 +1,14 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_NormPowChar
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_NumberField_NormPowChar
 
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import P2M.Util
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_ideleNorm_archUnitHom_eq_one_of_norm_extensionEmbedding_eq_one
 attribute [-instance] instCountableOfNumberField_definitions
 

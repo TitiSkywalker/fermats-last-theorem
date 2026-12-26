@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_AdelicLevel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_apply_weylInv_mul_unipotentGL2_ne_zero_of_isInducedSection_of_isKfSmooth
 
 set_option autoImplicit false
@@ -85,7 +90,7 @@ theorem exists_finset_fixing (φ₀ : AdelicGL2 (𝓞 F) F → ℂ) (hsm : IsKfS
     refine ⟨S ∪ S', fun k hk v hv => hk v (Finset.mem_union_left _ hv), fun k hk v hv => hk v (Finset.mem_union_right _ hv)⟩
   have hst : (Cpt F ∩ Vᶜ) ∩ ⋂ S, t S = ∅ := by
     ext k
-    simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_compl_iff, Set.mem_empty_iff_false, iff_false, not_and]
+    simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_empty_iff_false, iff_false, not_and]
     intro hk hall
     apply hk.2
     have : k = 1 := by
@@ -278,8 +283,8 @@ theorem entry10_mul_lower (g : AdelicGL2 (𝓞 F) F) (y : AdeleRing (𝓞 F) F) 
     ((g * (adelicWeyl (𝓞 F) F * unipotentGL2 y * adelicWeyl (𝓞 F) F) : AdelicGL2 (𝓞 F) F) :
         Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) 1 0 =
       (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) 1 0 + (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) 1 1 * y := by
-  simp only [Matrix.GeneralLinearGroup.coe_mul, coe_adelicWeyl, unipotentGL2_coe]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp only [Matrix.GeneralLinearGroup.coe_mul, coe_adelicWeyl]
+  simp [Matrix.mul_apply]
 
 theorem exists_ne_zero_mem_arch (w : InfinitePlace F) {t : Set w.Completion} (ht : IsOpen t) (h0 : (0 : w.Completion) ∈ t) :
     ∃ x ∈ t, x ≠ 0 := by
@@ -383,7 +388,7 @@ theorem main (α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ) (hα : ∀ t, 0 < ((α t
         mul_inv_cancel_left]
     have e10 := congrArg (fun M : GL (Fin 2) (v.adicCompletion F) => (M : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 1 0) hfc
     have e11 := congrArg (fun M : GL (Fin 2) (v.adicCompletion F) => (M : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 1 1) hfc
-    simp only [finComponent_apply, glFin_apply, coe_adelicWeyl] at e10 e11
+    simp only [finComponent_apply, glFin_apply] at e10 e11
     exact ⟨by rw [hadef, e10]; rfl, by rw [hddef, e11]; rfl⟩
   have hrow_fin : ∀ v, ¬ (a.2 v = 0 ∧ d.2 v = 0) := by
     intro v ⟨ha, hd⟩
@@ -437,16 +442,16 @@ theorem main (α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ) (hα : ∀ t, 0 < ((α t
     intro w
     by_cases ha : a.1 w = 0
     · have hd : d.1 w ≠ 0 := fun hd => hrow_arch w ⟨ha, hd⟩
-      obtain ⟨q, hq, hq0⟩ := exists_ne_zero_mem_arch F w (ht₁ w).1 (by simpa using (ht₁ w).2)
+      obtain ⟨q, hq, hq0⟩ := exists_ne_zero_mem_arch F w (ht₁ w).1 ((ht₁ w).2)
       exact ⟨q, hq, by rw [ha, zero_add]; exact mul_ne_zero hd hq0⟩
-    · exact ⟨0, by simpa using (ht₁ w).2, by rwa [mul_zero, add_zero]⟩
+    · exact ⟨0, (ht₁ w).2, by rwa [mul_zero, add_zero]⟩
   have hch₂ : ∀ v : S, ∃ q : (v : HeightOneSpectrum (𝓞 F)).adicCompletion F, q ∈ t₂ v ∧ a.2 v + d.2 v * q ≠ 0 := by
     intro v
     by_cases ha : a.2 v = 0
     · have hd : d.2 v ≠ 0 := fun hd => hrow_fin v ⟨ha, hd⟩
-      obtain ⟨q, hq, hq0⟩ := exists_ne_zero_mem_fin F v (ht₂ v).1 (by simpa using (ht₂ v).2)
+      obtain ⟨q, hq, hq0⟩ := exists_ne_zero_mem_fin F v (ht₂ v).1 ((ht₂ v).2)
       exact ⟨q, hq, by rw [ha, zero_add]; exact mul_ne_zero hd hq0⟩
-    · exact ⟨0, by simpa using (ht₂ v).2, by rwa [mul_zero, add_zero]⟩
+    · exact ⟨0, (ht₂ v).2, by rwa [mul_zero, add_zero]⟩
   choose p₁ hp₁ hp₁' using hch₁
   choose p₂ hp₂ hp₂' using hch₂
   set y : AdeleRing (𝓞 F) F := e (p₁, p₂) with hydef

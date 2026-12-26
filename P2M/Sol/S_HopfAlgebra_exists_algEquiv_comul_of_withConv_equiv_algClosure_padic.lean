@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
-import Theorems.Thm_HopfAlgebra_exists_algEquiv_comul_of_etale_of_withConv_equiv_algClosure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
+public import Theorems.Thm_HopfAlgebra_exists_algEquiv_comul_of_etale_of_withConv_equiv_algClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_algEquiv_comul_of_withConv_equiv_algClosure_padic
 
 set_option maxHeartbeats 3200000

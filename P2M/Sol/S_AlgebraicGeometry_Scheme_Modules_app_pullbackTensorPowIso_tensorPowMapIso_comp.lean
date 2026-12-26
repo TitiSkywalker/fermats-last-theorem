@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_unit_app_comp_pullbackComp_inv
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackTensorPowIso_trans_tensorPowMapIso_comp
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_unit_app_comp_pullbackComp_inv
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackTensorPowIso_trans_tensorPowMapIso_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_app_pullbackTensorPowIso_tensorPowMapIso_comp
 attribute [-instance] AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited
 attribute [-simp] AlgebraicGeometry.RelPicard.RigidifiedLineBundle.mk.sizeOf_spec AlgebraicGeometry.RelPicard.RigidifiedLineBundle.mk.injEq NeronModelInfra.specGenericFibreInclusion_eq NeronModelInfra.genericFibreRestrict_coe_comp_snd NeronModelInfra.genericFibreRestrict_coe_comp_fst AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_ofRelEffDivisor AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_I AlgebraicGeometry.mapOnProdOver_fst_assoc AlgebraicGeometry.RelEffCartierDiv.mk.sizeOf_spec AlgebraicGeometry.RelEffCartierDiv.mk.injEq AlgebraicGeometry.mapOnProdOver_snd AlgebraicGeometry.mapOnProdOver_fst AlgebraicGeometry.mapOnProdOver_snd_assoc AlgebraicGeometry.mapOnProdOver_id AlgebraicCurve.RelEffDivisor.mk.sizeOf_spec AlgebraicCurve.mapOnProd_fst AlgebraicCurve.mapOnProd_fst_assoc AlgebraicCurve.mapOnProd_snd AlgebraicCurve.UnivDivisorPack.mk.injEq AlgebraicCurve.RelEffDivisor.mk.injEq AlgebraicCurve.UnivDivisorPack.mk.sizeOf_spec AlgebraicCurve.mapOnProd_snd_assoc AlgebraicGeometry.Scheme.Modules.toUnitSection_ofUnitSection AlgebraicGeometry.Scheme.Modules.pullbackSection_def AlgebraicGeometry.Scheme.Modules.ofUnitSection_toUnitSection
@@ -26,7 +31,7 @@ theorem solution
 
   have h5 := AlgebraicGeometry.Scheme.Modules.unit_app_comp_pullbackComp_inv d c (L.tensorPow n) ⊤
   have h5s := congrArg (fun k => k s) h5
-  simp only [CategoryTheory.comp_apply] at h5s
+  simp only at h5s
   have ha : (((Scheme.Modules.pullbackComp d c).inv.app (L.tensorPow n)).app ⊤)
         ((((Scheme.Modules.pullbackPushforwardAdjunction (d ≫ c)).unit.app (L.tensorPow n)).app ⊤) s)
       = (((Scheme.Modules.pullbackPushforwardAdjunction d).unit.app ((Scheme.Modules.pullback c).obj (L.tensorPow n))).app ⊤)
@@ -39,11 +44,10 @@ theorem solution
     intro y
     have h := congrArg (fun k => Scheme.Modules.Hom.app k ⊤ y)
       ((Scheme.Modules.pullbackPushforwardAdjunction d).unit.naturality (Scheme.Modules.pullbackTensorPowIso c L n ≪≫ Scheme.Modules.tensorPowMapIso e n).hom)
-    simp only [Functor.id_map, Functor.comp_map, Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply] at h
+    simp only [Functor.id_map, Functor.comp_map, Scheme.Modules.Hom.comp_app] at h
     exact h.symm
 
   rw [AlgebraicGeometry.Scheme.Modules.pullbackTensorPowIso_trans_tensorPowMapIso_comp c d L L' L'' e e' n]
-  simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.app_inv, Scheme.Modules.Hom.comp_app,
-    CategoryTheory.comp_apply]
+  simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.app_inv, Scheme.Modules.Hom.comp_app]
   exact congrArg (fun z => (Scheme.Modules.tensorPowMapIso e' n).hom.app ⊤ ((Scheme.Modules.pullbackTensorPowIso d L' n).hom.app ⊤ z))
     ((congrArg (fun z => ((Scheme.Modules.pullback d).map (Scheme.Modules.pullbackTensorPowIso c L n ≪≫ Scheme.Modules.tensorPowMapIso e n).hom).app ⊤ z) ha).trans (hb _))

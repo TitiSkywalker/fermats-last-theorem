@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_surjective_of_closedPoints_subset_range
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_surjective_of_closedPoints_subset_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_surjective_of_forall_exists_comp_eq_of_isAlgClosed
 
 set_option autoImplicit false
@@ -23,4 +28,4 @@ theorem solution
   obtain ⟨x, hx⟩ := h (pointOfClosedPoint g y hy) (pointOfClosedPoint_comp g y hy)
   refine ⟨x.base (IsLocalRing.closedPoint K), ?_⟩
   have := congrArg (fun φ : Spec (CommRingCat.of K) ⟶ Y => φ.base (IsLocalRing.closedPoint K)) hx
-  simpa [pointOfClosedPoint_apply] using this
+  simpa using this

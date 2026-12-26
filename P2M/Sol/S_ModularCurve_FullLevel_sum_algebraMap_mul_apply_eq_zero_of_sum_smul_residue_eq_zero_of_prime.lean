@@ -1,23 +1,21 @@
-import Theorems.Thm_ModularCurve_algebraMap_coeff_mem_of_mem_integers_of_cuspRegular
-import Theorems.Thm_RingHom_exists_eq_sum_mul_of_forall_sum_mul_eq_zero_of_forall_mem_range
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_ModuliPlace
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_algebraMap_coeff_mem_of_mem_integers_of_cuspRegular
+public import Theorems.Thm_RingHom_exists_eq_sum_mul_of_forall_sum_mul_eq_zero_of_forall_mem_range
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_ModuliPlace
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_sum_algebraMap_mul_apply_eq_zero_of_sum_smul_residue_eq_zero_of_prime
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.PlaceSpecialization.mk.injEq ModularCurve.PlaceSpecialization.mk.sizeOf_spec ModularCurve.coe_heckeBetaBarRingHom ModularCurve.coe_heckeBetaBar ModularCurve.coe_heckeAlphaBar ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_cuspidalDivisor₀ ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar
@@ -113,7 +111,7 @@ theorem solution
       { coeff := fun k => ⟨(coeffEmb (AlgebraicClosure ℚ) (gf i)).coeff k, hint k⟩
         isPWO_support' := (coeffEmb (AlgebraicClosure ℚ) (gf i)).isPWO_support'.mono (by
           intro k hk
-          simp only [Function.mem_support, ne_eq] at hk ⊢
+          simp only [Function.mem_support] at hk ⊢
           exact fun h0 => hk (Subtype.ext h0)) }
     have hy : coeffMap A.subtype y = coeffEmb (AlgebraicClosure ℚ) (gf i) := by ext k; rfl
     have hyF : coeffMap A.subtype y ∈ modularFunctionFieldBar M' := by

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Algebra_DescentCofaces
-import P2M.Util
-import P2M.Sol.S_Algebra_DescentCofaces_exists_finite_flat_unramified_nonempty_ringHom_iff_isCoboundary
+module
+public import Mathlib
+public import Definitions.Def_Algebra_DescentCofaces
+public import P2M.Util
+public import P2M.Sol.S_Algebra_DescentCofaces_exists_finite_flat_unramified_nonempty_ringHom_iff_isCoboundary
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

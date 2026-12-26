@@ -1,10 +1,14 @@
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.FreeModule.Norm
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.LinearAlgebra.FreeModule.Norm
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_CoordinateRing_natDegree_norm_eq_finsum_count
 
 p2m_open "IsDedekindDomain P2MW.S_WeierstrassCurve_Affine_CoordinateRing_natDegree_norm_eq_finsum_count.IsDedekindDomain Module"

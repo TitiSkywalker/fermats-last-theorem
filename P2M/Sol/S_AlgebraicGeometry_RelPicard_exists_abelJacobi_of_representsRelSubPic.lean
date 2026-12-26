@@ -1,35 +1,25 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivTwist2
-import Definitions.Def_AlgebraicGeometry_ModulesRigidify
-import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_RelPicardAbelJacobiFamily
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_twistModule_and_nonempty_pullback_iso
-import Theorems.Thm_AlgebraicGeometry_RelPicard_IsAlgEquivZero_of_iso_pointSubBasepoint
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_tensorUnit_of_field
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_invModule
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_pullbackAlong_ofPoint
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_pullback_invModule_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isIso_pullbackModuleComparison
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_nonempty_pullback_ker_pow_invModule_iso_of_isIso
-import Definitions.Def_AlgebraicGeometry_IdealSheafModuleMaps
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivTwist2
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_RelPicardAbelJacobiFamily
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_twistModule_and_nonempty_pullback_iso
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_IsAlgEquivZero_of_iso_pointSubBasepoint
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_tensorUnit_of_field
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_nonempty_pullback_ker_pow_invModule_iso_of_isIso
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_exists_abelJacobi_of_representsRelSubPic
 
 set_option autoImplicit false
@@ -70,8 +60,7 @@ theorem nonempty_pullback_baseChangeSnd_ajFamilyOver_iso
 
   have hbm : baseChangeSnd c x = mapOnProdOver c x.1 x.2 := by
     apply pullback.hom_ext <;>
-      simp only [baseChangeSnd, mapOnProdOver, pullback.map, pullback.lift_fst, pullback.lift_snd,
-        Category.comp_id]
+      simp only [baseChangeSnd, mapOnProdOver, pullback.map, pullback.lift_fst, pullback.lift_snd]
   have hε : (c ≫ ε.1) ≫ c = c := by rw [Category.assoc, ε.2, Category.comp_id]
   have htε : (t ≫ ε.1) ≫ c = t := by rw [Category.assoc, ε.2, Category.comp_id]
 
@@ -174,7 +163,7 @@ theorem nonempty_pullback_fst_pointBundle_iso_pointSubBasepointModule
   have hε : ((s ≫ c) ≫ ε.1) ≫ c = s ≫ c := by rw [Category.assoc, ε.2, Category.comp_id]
   have hrig : rigSection c (s ≫ c) ε = graphOver c ((s ≫ c) ≫ ε.1) hε := by
     apply pullback.hom_ext <;>
-      simp only [rigSection, graphOver, pullback.lift_fst, pullback.lift_snd]
+      simp only [rigSection, graphOver, pullback.lift_fst]
 
   have hpP : graphOver (pullback.snd c (s ≫ c)) (graphOver c s rfl) (graphOver_snd c s rfl) ≫
       pullback.fst (pullback.snd c (s ≫ c)) (𝟙 (Spec (CommRingCat.of k))) = graphOver c s rfl :=

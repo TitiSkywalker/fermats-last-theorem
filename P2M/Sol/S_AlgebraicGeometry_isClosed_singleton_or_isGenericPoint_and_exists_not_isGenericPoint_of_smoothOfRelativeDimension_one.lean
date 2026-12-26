@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
-import Theorems.Thm_AlgebraicCurve_exists_place_range_stalk_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
+public import Theorems.Thm_AlgebraicCurve_exists_place_range_stalk_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isClosed_singleton_or_isGenericPoint_and_exists_not_isGenericPoint_of_smoothOfRelativeDimension_one
 
 set_option autoImplicit false

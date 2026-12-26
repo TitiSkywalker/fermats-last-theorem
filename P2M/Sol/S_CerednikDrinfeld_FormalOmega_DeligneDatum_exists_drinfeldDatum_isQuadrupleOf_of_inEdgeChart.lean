@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_act_stdFullLattice_eq_and_act_act_eq_of_lt_of_lt
-import Theorems.Thm_Module_isClosed_setOf_range_le_smul_top
-import Theorems.Thm_Module_Invertible_bijective_localizedModule_map_of_not_range_le
-import Theorems.Thm_Module_Invertible_range_le_smul_top_or_of_comp_eq_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_act_stdFullLattice_eq_and_act_act_eq_of_lt_of_lt
+public import Theorems.Thm_Module_isClosed_setOf_range_le_smul_top
+public import Theorems.Thm_Module_Invertible_bijective_localizedModule_map_of_not_range_le
+public import Theorems.Thm_Module_Invertible_range_le_smul_top_or_of_comp_eq_smul
+import all Mathlib.RingTheory.Grassmannian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_drinfeldDatum_isQuadrupleOf_of_inEdgeChart
 
 set_option autoImplicit false
@@ -81,7 +86,7 @@ theorem mem_of_mk_mem_smul_top (x : PrimeSpectrum B) (b : B)
   obtain ⟨b', s, hb', he⟩ := key _ hb
   rw [LocalizedModule.mk_eq] at he
   obtain ⟨u, hu⟩ := he
-  simp only [Submonoid.smul_def, smul_eq_mul, OneMemClass.coe_one, one_mul, mul_one] at hu
+  simp only [Submonoid.smul_def, smul_eq_mul, OneMemClass.coe_one, one_mul] at hu
 
   have : (u : B) * ((s : B) * b) ∈ x.asIdeal := by rw [hu]; exact x.asIdeal.mul_mem_left _ hb'
   rcases x.isPrime.mem_or_mem this with h | h
@@ -187,7 +192,7 @@ theorem Pi0_Pi1 (hπ : Irreducible π) (hle : M'.1 ≤ M.1) (hπM : ∀ v ∈ M.
 
 theorem Pi1_comp_Pi0 (hπ : Irreducible π) (hle : M'.1 ≤ M.1) (hπM : ∀ v ∈ M.1, algebraMap 𝒪 K π • v ∈ M'.1) :
     Pi1 d hπ hπM ∘ₗ Pi0 d hle = algebraMap 𝒪 B π • LinearMap.id :=
-  LinearMap.ext fun t => by simpa using Pi1_Pi0 d hπ hle hπM t
+  LinearMap.ext fun t => Pi1_Pi0 d hπ hle hπM t
 
 def S0 (hle : M'.1 ≤ M.1) : Set (PrimeSpectrum B) :=
   {x | LinearMap.range (Pi0 d hle) ≤ x.asIdeal • (⊤ : Submodule B (T1 d M))}
@@ -635,7 +640,7 @@ theorem isOpen_setOf_mem_loc₀ (hle : M'.1 ≤ M.1) (v : Fin 2 → K) :
     rw [this]; exact isOpen_univ
   · by_cases hv : v ∈ M.1
     · have : {x : PrimeSpectrum B | v ∈ (loc₀ d hle x).1.1} = (S0 d (M := M) hle)ᶜ := by
-        ext x; simp only [Set.mem_setOf_eq, Set.mem_compl_iff]
+        ext x; simp only [Set.mem_setOf_eq]
         by_cases hx : x ∈ S0 d (M := M) hle
         · rw [loc₀_fst_of_mem d hle hx]; exact ⟨fun h => absurd h hv', fun h => absurd hx h⟩
         · rw [loc₀_fst_of_not_mem d hle hx]; exact ⟨fun _ => hx, fun _ => hv⟩
@@ -658,7 +663,7 @@ theorem isOpen_setOf_mem_loc₁ (hπ : Irreducible π) (hle : M'.1 ≤ M.1) (hπ
     rw [this]; exact isOpen_univ
   · by_cases hv' : v ∈ (Mpi (K := K) hπ M').1
     · have : {x : PrimeSpectrum B | v ∈ (loc₁ d hπ hπM x).1.1} = (S1 d hπ hπM)ᶜ := by
-        ext x; simp only [Set.mem_setOf_eq, Set.mem_compl_iff]
+        ext x; simp only [Set.mem_setOf_eq]
         by_cases hx : x ∈ S1 d hπ hπM
         · rw [loc₁_fst_of_mem d hπ hπM hx]; exact ⟨fun h => absurd h hv, fun h => absurd hx h⟩
         · rw [loc₁_fst_of_not_mem d hπ hπM hx]; exact ⟨fun _ => hx, fun _ => hv'⟩
@@ -736,7 +741,7 @@ omit [Algebra 𝒪 K] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪] [IsFraction
 theorem exists_basicOpen_subset_compl {S : Set (PrimeSpectrum B)} (hS : IsClosed S) {x : PrimeSpectrum B} (hx : x ∉ S) :
     ∃ g : B, g ∉ x.asIdeal ∧ ∀ y : PrimeSpectrum B, g ∉ y.asIdeal → y ∉ S := by
   obtain ⟨U, ⟨g, rfl⟩, hxg, hgS⟩ :=
-    PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open (a := x) (by exact hx) hS.isOpen_compl
+    PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open (a := x) (hx) hS.isOpen_compl
   exact ⟨g, hxg, fun y hy => hgS hy⟩
 
 omit [Algebra 𝒪 K] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪] [IsFractionRing 𝒪 K] in
@@ -796,7 +801,7 @@ theorem u₀_continuous_loc (hle : M'.1 ≤ M.1) (x : PrimeSpectrum B) (v : Fin 
     have : (LocalizedModule.mk ((d.line M).mkQ ((1 : B) ⊗ₜ[𝒪] (⟨v, hvM⟩ : ↥M.1))) 1 : stalk B y (T1 d M)) =
         LocalizedModule.map y.asIdeal.primeCompl (Pi0 d hle) (LocalizedModule.mk t ⟨f, hy⟩) := by
       rw [LocalizedModule.map_mk, ← hft, LocalizedModule.mk_eq]
-      exact ⟨1, by simp only [Submonoid.smul_def, one_smul, Submonoid.coe_one]⟩
+      exact ⟨1, by simp only [Submonoid.smul_def, one_smul]⟩
     rw [this, Pi0inv_map_Pi0]
 
 theorem u₁_continuous_loc (hπ : Irreducible π) (hle : M'.1 ≤ M.1) (hπM : ∀ v ∈ M.1, algebraMap 𝒪 K π • v ∈ M'.1)

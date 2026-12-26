@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Theorems.Thm_AlgebraicGeometry_IsOpenImmersion_of_isClosedImmersion_of_flat_comp_of_etale
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Theorems.Thm_AlgebraicGeometry_IsOpenImmersion_of_isClosedImmersion_of_flat_comp_of_etale
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_schemeKer_iso_of_isClosedImmersion_of_nsmulPt_eq_one
 
 set_option autoImplicit false
@@ -58,7 +63,7 @@ theorem solution
 
   have he₀ : (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f = 𝟙 _ := (L.one (𝟙 _)).2
   haveI : Mono (L.one (𝟙 (Spec (CommRingCat.of R)))).1 := ⟨fun g h hgh => by
-    simpa [Category.assoc, he₀] using congrArg (· ≫ f) hgh⟩
+    simpa [he₀] using congrArg (· ≫ f) hgh⟩
 
   have hlev : nsmulPt L (lev ≫ f) n ⟨lev, rfl⟩ = L.one (lev ≫ f) :=
     htor (lev ≫ f) ⟨lev, rfl⟩ ⟨𝟙 C, Category.id_comp _⟩

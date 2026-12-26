@@ -1,36 +1,31 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalWhittakerDatum
-import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_rsLocalIntegral_fe32_of_forall_localZeta31_fe_of_gauge
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_normalisedNewvector_of_isLocalWhittakerDatum_of_localFE32_spherical_of_eulerPoly_eq_one
-import Theorems.Thm_LanglandsTunnell_CubicInduction_hasWhittakerMultOne_of_ne_one_of_forall_mem_gl3CyclicSubspace
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_apply_diagZ_mul_scalarPi_pow_eq_ite_of_forall_rsLocalIntegral_spherical_eq_measure
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_apply_iotaGL_diagZ_mul_scalarPi_zpow_eq_zero_of_isGL3PsiWhittakerFn_of_congruenceK1
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_localLevelOne_bump_of_forall_apply_diagZ_mul_scalarPi_zpow_eq_ite
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalWhittakerDatum
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_rsLocalIntegral_fe32_of_forall_localZeta31_fe_of_gauge
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_normalisedNewvector_of_isLocalWhittakerDatum_of_localFE32_spherical_of_eulerPoly_eq_one
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_hasWhittakerMultOne_of_ne_one_of_forall_mem_gl3CyclicSubspace
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_apply_diagZ_mul_scalarPi_pow_eq_ite_of_forall_rsLocalIntegral_spherical_eq_measure
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_apply_iotaGL_diagZ_mul_scalarPi_zpow_eq_zero_of_isGL3PsiWhittakerFn_of_congruenceK1
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_localLevelOne_bump_of_forall_apply_diagZ_mul_scalarPi_zpow_eq_ite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_mem_gl3CyclicSubspace_congruenceK1_invariant_iotaGL_eq_bump_of_localZeta31_fe_one
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instFinite
 attribute [-simp] AutomorphicForm.ArchDir.E.sizeOf_spec AutomorphicForm.ArchDir.H.sizeOf_spec AutomorphicForm.ArchDir.Fm.sizeOf_spec LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val FLT.SmoothAdmissibleSchurCommutant.mem_repStabilizer FLT.SmoothAdmissibleSchurCommutant.mem_fixedVectors ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq TestFunctionAction.coe_convolution TestFunctionAction.check_apply TestFunctionAction.measureCoeff_empty
@@ -61,7 +56,7 @@ noncomputable def normalise (W : LocalGL3 p → ℂ) (g₀ : LocalGL3 p) : Local
 
 theorem normalise_mem (W : LocalGL3 p → ℂ) (g₀ : LocalGL3 p) : normalise W g₀ ∈ gl3CyclicSubspace W := by
   have : normalise W g₀ = (W g₀)⁻¹ • (fun g => W (g * g₀)) := by
-    funext g; simp [normalise, Pi.smul_apply, smul_eq_mul]
+    funext g; simp [normalise, Pi.smul_apply]
   rw [this]; exact Submodule.smul_mem _ _ (translate_mem W g₀)
 
 theorem normalise_one (W : LocalGL3 p → ℂ) (g₀ : LocalGL3 p) (h : W g₀ ≠ 0) : normalise W g₀ 1 = 1 := by
@@ -90,10 +85,10 @@ theorem normalise_smooth (W : LocalGL3 p → ℂ)
       (continuous_const.mul continuous_id).mul continuous_const
     have hset : ((Uv.comap φ : Subgroup (LocalGL3 p)) : Set (LocalGL3 p)) =
         (fun x : LocalGL3 p => g₀⁻¹ * x * g₀) ⁻¹' (Uv : Set (LocalGL3 p)) := by
-      ext x; simp [Subgroup.coe_comap, hφ]
+      ext x; simp [hφ]
     rw [hset]; exact hUo.preimage hcont
   · intro k hk g
-    have hk' : g₀⁻¹ * k * g₀ ∈ Uv := by simpa [Subgroup.mem_comap, hφ] using hk
+    have hk' : g₀⁻¹ * k * g₀ ∈ Uv := by simpa [hφ] using hk
     simp only [normalise]
     congr 1
     have : g * k * g₀ = g * g₀ * (g₀⁻¹ * k * g₀) := by group
@@ -244,7 +239,7 @@ theorem Ws1.EssBump.bump_of_spherical_pairing
     intro x
     have : (unipotent x : GL (Fin 2) (p.adicCompletion ℚ)) = AutomorphicForm.unipotentGL2 x := by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [unipotent, AutomorphicForm.unipotentGL2, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+      fin_cases i <;> fin_cases j <;> simp [unipotent, AutomorphicForm.unipotentGL2]
     rw [this, iotaGL_unipotentGL2]
 
   obtain ⟨ϖ, hϖ0⟩ := IsDedekindDomain.HeightOneSpectrum.adicCompletion.exists_uniformizer ℚ p

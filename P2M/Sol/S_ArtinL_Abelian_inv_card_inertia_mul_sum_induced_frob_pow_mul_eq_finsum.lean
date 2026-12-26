@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ArtinL_EulerFactor
-import Definitions.Def_ArtinL_Abelian
-import Theorems.Thm_ArtinL_Abelian_galois_primesOver_dictionary
-import Theorems.Thm_ArtinL_Abelian_isUnramifiedAt_ofSubgroup_iff_and_localValue_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_EulerFactor
+public import Definitions.Def_ArtinL_Abelian
+public import Theorems.Thm_ArtinL_Abelian_galois_primesOver_dictionary
+public import Theorems.Thm_ArtinL_Abelian_isUnramifiedAt_ofSubgroup_iff_and_localValue_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_Abelian_inv_card_inertia_mul_sum_induced_frob_pow_mul_eq_finsum
 
 set_option autoImplicit false
@@ -35,12 +40,12 @@ theorem mem_inertia_smul_iff (g σ : G) (Q : Ideal R) : σ ∈ (g • Q).inertia
     rw [Submodule.mem_toAddSubgroup, Ideal.mem_pointwise_smul_iff_inv_smul_mem, smul_sub, inv_smul_smul, ← mul_smul,
       ← mul_smul] at this
     rw [Submodule.mem_toAddSubgroup]
-    simpa [mul_assoc] using this
+    simpa using this
   · intro h x
     have := h (g⁻¹ • x)
     rw [Submodule.mem_toAddSubgroup] at this
     rw [Submodule.mem_toAddSubgroup, Ideal.mem_pointwise_smul_iff_inv_smul_mem, smul_sub, ← mul_smul]
-    simpa [mul_smul, mul_assoc] using this
+    simpa [mul_smul] using this
 
 theorem mem_stabilizer_smul_iff (g σ : G) (Q : Ideal R) : σ ∈ stabilizer G (g • Q) ↔ g⁻¹ * σ * g ∈ stabilizer G Q := by
   rw [mem_stabilizer_iff, mem_stabilizer_iff, mul_smul, mul_smul, inv_smul_eq_iff, smul_smul]
@@ -120,9 +125,9 @@ theorem sum_dite_mem (I H : Subgroup G) (χ : H →* ℂˣ) :
       apply htriv
       intro σ hσ hI
       have := congrArg (fun f : ↥(I ⊓ H) →* ℂ => f ⟨σ, hI, hσ⟩) h1
-      simp only [MonoidHom.comp_apply, Units.coeHom_apply, MonoidHom.one_apply, hχ'] at this
+      simp only [Units.coeHom_apply, MonoidHom.one_apply, hχ'] at this
       exact Units.val_eq_one.1 this)
-    simpa using h0
+    exact h0
 
 theorem sum_coset_eq (I H : Subgroup G) (χ : H →* ℂˣ) (g τ₀ : G) (hτ₀ : τ₀ ∈ I) (h₀ : g * τ₀ ∈ H) :
     (∑ τ : I, if hx : g * (τ : G) ∈ H then ((χ ⟨g * τ, hx⟩ : ℂˣ) : ℂ) else 0) =
@@ -303,8 +308,8 @@ theorem natCast_mem_under_smul (x : F ≃ₐ[ℚ] F) :
       rw [Ideal.under_smul, ← Ideal.over_def P (Ideal.span {(p : ℤ)})]
       exact Ideal.mem_span_singleton_self _
     rw [Ideal.under_def, Ideal.mem_comap] at this
-    simpa using this
-  simpa using h1
+    exact this
+  exact h1
 
 include hp in
 
@@ -489,7 +494,7 @@ theorem weighted_inner_eq (x₀ : F ≃ₐ[ℚ] F) :
   · obtain ⟨τ₀, hτ₀, h₀⟩ := hex
 
     have hdvd : (Ideal.span {(p : ℤ)}).inertiaDeg' (plV F H hp P x₀).asIdeal ∣ j :=
-      (hiv j).1 ⟨_, h₀, by simpa [mul_assoc] using ((x₀⁻¹ • P).inertia (F ≃ₐ[ℚ] F)).inv_mem hτ₀⟩
+      (hiv j).1 ⟨_, h₀, by simpa using ((x₀⁻¹ • P).inertia (F ≃ₐ[ℚ] F)).inv_mem hτ₀⟩
     rw [if_pos hdvd]
     have hsum : (∑ τ : ↥((x₀⁻¹ • P).inertia (F ≃ₐ[ℚ] F)), chiZ H χ (arithFrobAt ℤ (F ≃ₐ[ℚ] F) (x₀⁻¹ • P) ^ j * τ)) =
         (if ∀ (σ : F ≃ₐ[ℚ] F) (hσ : σ ∈ H), σ ∈ (x₀⁻¹ • P).inertia (F ≃ₐ[ℚ] F) → χ ⟨σ, hσ⟩ = 1 then
@@ -515,7 +520,7 @@ theorem weighted_inner_eq (x₀ : F ≃ₐ[ℚ] F) :
           (pow_inv_mul_pow_mem_inertia ((stabilizer _ _).pow_mem (IsArithFrobAt.arithFrobAt ℤ (F ≃ₐ[ℚ] F) (x₀⁻¹ • P)).mem_stabilizer _) hσ₁' k) hτ₀
       have huH : (σ₁ ^ k)⁻¹ * (arithFrobAt ℤ (F ≃ₐ[ℚ] F) (x₀⁻¹ • P) ^ j * τ₀) ∈ H := H.mul_mem (H.inv_mem (H.pow_mem hσ₁ k)) h₀
       have e : (⟨arithFrobAt ℤ (F ≃ₐ[ℚ] F) (x₀⁻¹ • P) ^ j * τ₀, h₀⟩ : H) =
-          ⟨σ₁, hσ₁⟩ ^ k * ⟨_, huH⟩ := Subtype.ext (by simp [mul_assoc])
+          ⟨σ₁, hσ₁⟩ ^ k * ⟨_, huH⟩ := Subtype.ext (by simp)
       rw [e, map_mul, htriv _ huH hu, mul_one]
     ·
       rw [if_neg htriv, zero_mul, mul_zero]
@@ -530,7 +535,7 @@ theorem weighted_inner_eq (x₀ : F ≃ₐ[ℚ] F) :
     intro hdvd
     obtain ⟨σ, hσ, hσ'⟩ := (hiv j).2 hdvd
     refine hex ⟨(σ⁻¹ * arithFrobAt ℤ (F ≃ₐ[ℚ] F) (x₀⁻¹ • P) ^ j)⁻¹, ((x₀⁻¹ • P).inertia (F ≃ₐ[ℚ] F)).inv_mem hσ', ?_⟩
-    simpa [mul_assoc] using hσ
+    simpa using hσ
 
 end main3
 

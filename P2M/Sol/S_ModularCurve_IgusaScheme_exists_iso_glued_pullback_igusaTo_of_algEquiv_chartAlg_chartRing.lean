@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_exists_iso_glued_pullback_igusaTo_of_algEquiv_chartAlg_chartRing
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry ModularCurve AlgebraicCurve ModularCurve.IgusaScheme AlgebraicCurve.CurveModel
@@ -135,12 +139,11 @@ private abbrev uInf : CurveModel.XInf K t ⟶ ModularCurve.IgusaScheme.XInf N �
 private abbrev uMid : XOverlap K t ⟶ ModularCurve.IgusaScheme.XMid N ℓ := Spec.map (CommRingCat.ofHom D.ρMid)
 
 private theorem f₀_uFin : f₀ K t ≫ uFin D = uMid D ≫ ModularCurve.IgusaScheme.fFin N ℓ := by
-  simp only [f₀, uFin, uMid, ModularCurve.IgusaScheme.fFin, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [f₀, uFin, uMid, ModularCurve.IgusaScheme.fFin, ← Spec.map_comp]
   exact congrArg (fun h => Spec.map (CommRingCat.ofHom h)) D.sq_fin
 
 private theorem fInf_uInf : CurveModel.fInf K t ≫ uInf D = uMid D ≫ ModularCurve.IgusaScheme.fInf N ℓ := by
-  simp only [CurveModel.fInf, uInf, uMid, ModularCurve.IgusaScheme.fInf, ← Spec.map_comp,
-    ← CommRingCat.ofHom_comp]
+  simp only [CurveModel.fInf, uInf, uMid, ModularCurve.IgusaScheme.fInf, ← Spec.map_comp]
   exact congrArg (fun h => Spec.map (CommRingCat.ofHom h)) D.sq_inf
 
 private theorem glue_compat :
@@ -164,13 +167,13 @@ private theorem ιInf_u : CurveModel.ιInf K t ≫ u D = uInf D ≫ ModularCurve
 private theorem uFin_base :
     uFin D ≫ Spec.map (CommRingCat.ofHom (algebraMap ↥(GaloisRep.ratLocalizedAt ℓ) ↥(chartAlgFin N ℓ))) =
       Spec.map (CommRingCat.ofHom (algebraMap K ↥(chartRing K ({t} : Set L)))) ≫ baseMap ℓ K := by
-  simp only [uFin, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [uFin, ← Spec.map_comp]
   exact congrArg (fun h => Spec.map (CommRingCat.ofHom h)) (ρFin_comp_algebraMap D)
 
 private theorem uInf_base :
     uInf D ≫ Spec.map (CommRingCat.ofHom (algebraMap ↥(GaloisRep.ratLocalizedAt ℓ) ↥(chartAlgInf N ℓ))) =
       Spec.map (CommRingCat.ofHom (algebraMap K ↥(chartRing K ({t⁻¹} : Set L)))) ≫ baseMap ℓ K := by
-  simp only [uInf, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [uInf, ← Spec.map_comp]
   exact congrArg (fun h => Spec.map (CommRingCat.ofHom h)) (ρInf_comp_algebraMap D)
 
 private theorem u_igusaTo : u D ≫ igusaTo N ℓ = gluedToBase K t ≫ baseMap ℓ K := by
@@ -279,7 +282,7 @@ set_option synthInstance.maxHeartbeats 1600000 in
 private theorem isIso_φFin : IsIso (φFin D) := by
   haveI : IsIso (CommRingCat.ofHom (R := ↥(chartAlgFin N ℓ) ⊗[↥(GaloisRep.ratLocalizedAt ℓ)] K)
       (S := ↥(chartRing K ({t} : Set L))) D.θFin) :=
-    (ConcreteCategory.isIso_iff_bijective _).mpr (by simpa using D.bijFin)
+    (ConcreteCategory.isIso_iff_bijective _).mpr (D.bijFin)
   haveI : IsIso (Spec.map (CommRingCat.ofHom (R := ↥(chartAlgFin N ℓ) ⊗[↥(GaloisRep.ratLocalizedAt ℓ)] K)
       (S := ↥(chartRing K ({t} : Set L))) D.θFin)) := inferInstance
   haveI : IsIso (φFin D ≫
@@ -295,7 +298,7 @@ set_option synthInstance.maxHeartbeats 1600000 in
 private theorem isIso_φInf : IsIso (φInf D) := by
   haveI : IsIso (CommRingCat.ofHom (R := ↥(chartAlgInf N ℓ) ⊗[↥(GaloisRep.ratLocalizedAt ℓ)] K)
       (S := ↥(chartRing K ({t⁻¹} : Set L))) D.θInf) :=
-    (ConcreteCategory.isIso_iff_bijective _).mpr (by simpa using D.bijInf)
+    (ConcreteCategory.isIso_iff_bijective _).mpr (D.bijInf)
   haveI : IsIso (Spec.map (CommRingCat.ofHom (R := ↥(chartAlgInf N ℓ) ⊗[↥(GaloisRep.ratLocalizedAt ℓ)] K)
       (S := ↥(chartRing K ({t⁻¹} : Set L))) D.θInf)) := inferInstance
   haveI : IsIso (φInf D ≫

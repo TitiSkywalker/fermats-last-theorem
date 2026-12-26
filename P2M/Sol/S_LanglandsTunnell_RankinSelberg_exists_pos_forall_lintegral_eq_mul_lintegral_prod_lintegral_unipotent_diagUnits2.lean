@@ -1,37 +1,30 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_tateFourier
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_lintegral_withDensity_density_eq_mul_lintegral_prod_diagUnits2
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import Theorems.Thm_AutomorphicForm_secondCountableTopology_and_locallyCompactSpace_gl_two_and_isClosed_range_unipotentGL2Hom
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_tateFourier
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_lintegral_withDensity_density_eq_mul_lintegral_prod_diagUnits2
+public import Theorems.Thm_AutomorphicForm_secondCountableTopology_and_locallyCompactSpace_gl_two_and_isClosed_range_unipotentGL2Hom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_pos_forall_lintegral_eq_mul_lintegral_prod_lintegral_unipotent_diagUnits2
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
 
@@ -112,15 +105,14 @@ theorem continuous_unipotentGL2 : Continuous fun x : F => (unipotentGL2 x : G2) 
     refine continuous_matrix ?_
     intro i j
     fin_cases i <;> fin_cases j
-    · simp only [unipotentGL2_coe, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
-      exact continuous_const
-    · simp only [unipotentGL2_coe, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
-        Matrix.cons_val_zero]
-      exact continuous_id
-    · simp only [unipotentGL2_coe, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_fin_one]
+    · simp only [Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
       exact continuous_const
     · simp only [unipotentGL2_coe, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]
+      exact continuous_id
+    · simp only [Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val_fin_one]
+      exact continuous_const
+    · simp only [Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]
       exact continuous_const
   rw [Units.continuous_iff]
   refine ⟨hval, ?_⟩
@@ -146,7 +138,7 @@ theorem continuous_ψN : Continuous (ψN p) :=
   ((Continuous.matrix_elem (Units.continuous_val.comp continuous_subtype_val) 0 1)).neg
 
 theorem ψN_φN (x : F) : ψN p (φN p x) = x := by
-  simp [ψN, coe_φN, unipotentGL2_coe]
+  simp [ψN, coe_φN]
 
 theorem φN_ψN (n : ↥(unipotentGL2Hom (R := F)).range) : φN p (ψN p n) = n := by
   obtain ⟨g, ⟨z, hz⟩⟩ := n

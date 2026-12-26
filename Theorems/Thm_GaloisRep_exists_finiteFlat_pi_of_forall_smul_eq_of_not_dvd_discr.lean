@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
-import P2M.Sol.S_GaloisRep_exists_finiteFlat_pi_of_forall_smul_eq_of_not_dvd_discr
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_exists_finiteFlat_pi_of_forall_smul_eq_of_not_dvd_discr
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

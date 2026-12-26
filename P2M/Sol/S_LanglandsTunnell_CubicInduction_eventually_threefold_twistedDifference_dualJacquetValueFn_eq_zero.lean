@@ -1,19 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Theorems.Thm_LanglandsTunnell_CubicInduction_dualJacquetValueSlices_eventually_eq_and_eq_zero_and_eq_mul_sum
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_le_integrableOn_and_jacquetTruncated3_eq_of_cellSectionOf
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_dualJacquetValueSlices_eventually_eq_and_eq_zero_and_eq_mul_sum
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_eventually_threefold_twistedDifference_dualJacquetValueFn_eq_zero
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
@@ -113,7 +107,7 @@ private theorem map_mul_left_mulMeasure (u : (v.adicCompletion K)ˣ) :
         intro h
         refine hx ⟨h.1, ?_⟩
         intro h0
-        exact h.2 (by simp [mul_eq_zero, u.ne_zero] at h0; simp [h0])
+        exact h.2 (by simp [u.ne_zero] at h0; simp [h0])
       rw [Set.indicator_of_notMem hx', Set.indicator_of_notMem hx, mul_zero]
   simp only [hpt]
   rw [lintegral_const_mul' _ _ ENNReal.coe_ne_top, lintegral_mul_left_selfDualHaarAt,
@@ -2139,7 +2133,7 @@ private theorem cellRatio_dualCellPoint_scaleCoords (α β γ x : v.adicCompleti
   have h22 : gl3Entry v (dualCellPoint v α (s.val * β) (s.val * γ) (a * s) x) 2 2 =
       gl3Entry v (dualCellPoint v α β γ a x) 2 2 := by
     rw [gl3Entry_dualCellPoint, gl3Entry_dualCellPoint, Units.val_mul]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons,
+    simp only [Matrix.of_apply, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons,
       Matrix.empty_val']
     field_simp
   rw [cellRatio, cellRatio, h21, h22, cornerEntry_dualCellPoint_scaleCoords, outerMinor_dualCellPoint_scaleCoords,
@@ -2233,12 +2227,12 @@ private theorem cellRatio_dualCellPoint_translateCoords {x : v.adicCompletion �
   have h22 : gl3Entry v (dualCellPoint v α (β + a.val * (s.val - 1) / x) (γ + a.val * α * (s.val - 1) / x)
       (a * s) x) 2 2 = (γ + a.val * α * (s.val - 1) / x) / (a.val * s.val) := by
     rw [gl3Entry_dualCellPoint, Units.val_mul]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons,
+    simp only [Matrix.of_apply, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons,
       Matrix.empty_val']
     rw [div_eq_mul_inv _ (a.val * s.val)]
   have h22' : gl3Entry v (dualCellPoint v α β γ a x) 2 2 = γ / a.val := by
     rw [gl3Entry_dualCellPoint]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons,
+    simp only [Matrix.of_apply, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons,
       Matrix.empty_val']
     rw [div_eq_mul_inv]
   have hαc : α = cornerEntry v (dualCellPoint v α β γ a x) + γ * x / a.val := by
@@ -2249,7 +2243,7 @@ private theorem cellRatio_dualCellPoint_translateCoords {x : v.adicCompletion �
   subst hαc
   ext i
   fin_cases i <;> simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
-    Matrix.tail_cons, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
+    Matrix.tail_cons, Fin.zero_eta, Fin.reduceFinMk]
   · field_simp
   · field_simp
     try ring1
@@ -2726,7 +2720,7 @@ private theorem mem_unipotentBall3_scale_third_iff {c : ℤ} (hc : 0 ≤ c) {s :
     simpa using mul_le_mul hs hγ (norm_nonneg γ) zero_le_one
   have h3 : Valued.v (s * γ) ≤ WithZero.exp (2 * c) := valued_le_exp_of_norm_le_one v h2c hsγ
   have h3' : Valued.v γ ≤ WithZero.exp (2 * c) := valued_le_exp_of_norm_le_one v h2c hγ
-  simp only [unipotentBall3, Set.mem_setOf_eq, h3, h3', and_true]
+  simp only [unipotentBall3, Set.mem_setOf_eq, h3, h3']
 
 private theorem mem_unipotentBall3_translate_iff {c : ℤ} (hc : 0 ≤ c) {k : v.adicCompletion ℚ} (hk : ‖k‖ ≤ 1)
     (α β γ : v.adicCompletion ℚ) :
@@ -3803,5 +3797,5 @@ theorem solution
         rw [h, h']
         rfl
     have h__af := h2 χ hχ c hα
-    simp only [LaurentZetaSlot.twistedDiff₃, LaurentZetaSlot.unitProj, LaurentZetaSlot.unitShell] at h__af
+    simp only [LaurentZetaSlot.twistedDiff₃, LaurentZetaSlot.unitShell] at h__af
     exact h__af

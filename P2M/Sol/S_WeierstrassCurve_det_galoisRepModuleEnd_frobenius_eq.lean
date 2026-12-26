@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_GaloisRep_WeilPairing
-import Theorems.Thm_WeierstrassCurve_finrank_zmod_torsionBy_point_eq_two
-import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
-import Theorems.Thm_WeierstrassCurve_exists_pairing_torsionBy
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_GaloisRep_WeilPairing
+public import Theorems.Thm_WeierstrassCurve_finrank_zmod_torsionBy_point_eq_two
+public import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
+public import Theorems.Thm_WeierstrassCurve_exists_pairing_torsionBy
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_det_galoisRepModuleEnd_frobenius_eq
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Affine.mem_fibSet WeierstrassCurve.Affine.pointHom_mk_C_C WeierstrassCurve.Affine.Point.yc_some WeierstrassCurve.Affine.Point.xc_some WeierstrassCurve.Affine.pointPull_algebraMap WeierstrassCurve.Affine.pointHom_mk_C_X WeierstrassCurve.Affine.pointHom_mk_Y
@@ -37,7 +42,7 @@ lemma expand (e : Module.Basis (Fin 2) F M) (b : M →ₗ[F] M →ₗ[F] F) (hal
         ((e.repr Q 0) • e 0 + (e.repr Q 1) • e 1) := by rw [hP, hQ]
     _ = _ := by
         simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
-          smul_eq_mul, halt, neg_of_alternating b halt (e 0) (e 1)]
+          halt, neg_of_alternating b halt (e 0) (e 1)]
         ring
 
 theorem det_eq_of_alternating_pairing
@@ -159,7 +164,7 @@ theorem det_galoisRepModuleEnd_eq_of_isWeilPairing {p : ℕ} [hp : Fact p.Prime]
     have hpow1 : ((B P Q : Kˣ) : K) ^ p = 1 := by
       have h := (mem_rootsOfUnity p (B P Q)).mp (hB.mem_rootsOfUnity P Q)
       have := congrArg (Units.val) h
-      simpa using this
+      exact this
     have hequi := hB.equivariant σ P Q
     apply Units.ext
     rw [Units.val_pow_eq_pow_val, ← hequi]

@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Theorems.Thm_ModularCurve_pow_char_eq_map_frobenius_qExpand
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CharPReduction
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Theorems.Thm_ModularCurve_pow_char_eq_map_frobenius_qExpand
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coeffMap_pow_char_eq_qExpand_of_frobenius
 
 set_option autoImplicit false

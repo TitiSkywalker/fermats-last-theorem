@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_PhiGen
-import P2M.Util
-import P2M.Sol.S_ModularCurve_FullLevel_exists_coe_levelAutBar_apply_eq_qTwist_of_not_dvd_of_mem_laurentBaseChange_gamma0
+module
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_PhiGen
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_FullLevel_exists_coe_levelAutBar_apply_eq_qTwist_of_not_dvd_of_mem_laurentBaseChange_gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
 set_option autoImplicit false

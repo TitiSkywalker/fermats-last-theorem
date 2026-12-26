@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_FormalODModule_connectingSum_smul_add_and_addCoboundary_and_subst_act_and_addCoboundary_eq_subst_nthSeries_and_mem_span
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_FormalODModule_connectingSum_smul_add_and_addCoboundary_and_subst_act_and_addCoboundary_eq_subst_nthSeries_and_mem_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

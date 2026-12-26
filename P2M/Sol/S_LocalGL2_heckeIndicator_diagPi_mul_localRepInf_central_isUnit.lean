@@ -1,6 +1,11 @@
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckePair
-import P2M.Util
+module
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalGL2_heckeIndicator_diagPi_mul_localRepInf_central_isUnit
 
 set_option autoImplicit false
@@ -221,5 +226,4 @@ theorem solution
         heckeIndicator R₀ (diagPi ϖ hϖ0 * localRepInf ϖ hϖ0) hfin * f
           = f * heckeIndicator R₀ (diagPi ϖ hϖ0 * localRepInf ϖ hϖ0) hfin) ∧
       IsUnit (heckeIndicator R₀ (diagPi ϖ hϖ0 * localRepInf ϖ hϖ0) hfin :
-        HeckeAlgebra (integralSubgroup R K) R₀) := by
-  exact LocalGL2.heckeIndicator_diagPi_mul_localRepInf_central_isUnit_impl ϖ hϖ0 hfin
+        HeckeAlgebra (integralSubgroup R K) R₀) := LocalGL2.heckeIndicator_diagPi_mul_localRepInf_central_isUnit_impl ϖ hϖ0 hfin

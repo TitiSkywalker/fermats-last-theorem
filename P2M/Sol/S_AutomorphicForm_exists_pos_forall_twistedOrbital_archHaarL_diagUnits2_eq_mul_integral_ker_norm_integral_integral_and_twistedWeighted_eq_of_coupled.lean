@@ -1,17 +1,17 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_AutomorphicForm_exists_eq_smul_map_diagUnits2_mul_unipotentGL2_mul_and_integral_eq_of_isHaarMeasure_tensor_infiniteAdeleRing
-import Theorems.Thm_AutomorphicForm_integrable_archIdentGL_inv_mul_diagUnits2_mul_unipotentGL2_sigmaTensor_sub_mul_sigmaGL_mul_of_isArchTestFactor_of_isRegularSemisimple
-import Theorems.Thm_AutomorphicForm_inv_mul_diagUnits2_mul_sigmaGL_of_diagUnits2_mul_unipotentGL2_mul
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_lintegral_units_tensor_eq_mul_lintegral_ker_norm_of_forall_lintegral_mul_includeRight_eq
-import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_mem_borelSubgroup_mul_eq_and_isCompact_iInf_rowIsometrySubgroup
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_exists_eq_smul_map_diagUnits2_mul_unipotentGL2_mul_and_integral_eq_of_isHaarMeasure_tensor_infiniteAdeleRing
+public import Theorems.Thm_AutomorphicForm_integrable_archIdentGL_inv_mul_diagUnits2_mul_unipotentGL2_sigmaTensor_sub_mul_sigmaGL_mul_of_isArchTestFactor_of_isRegularSemisimple
+public import Theorems.Thm_AutomorphicForm_inv_mul_diagUnits2_mul_sigmaGL_of_diagUnits2_mul_unipotentGL2_mul
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_lintegral_units_tensor_eq_mul_lintegral_ker_norm_of_forall_lintegral_mul_includeRight_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_pos_forall_twistedOrbital_archHaarL_diagUnits2_eq_mul_integral_ker_norm_integral_integral_and_twistedWeighted_eq_of_coupled
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -39,7 +39,7 @@ theorem continuous_diagUnits2 : Continuous fun p : Aˣ × Aˣ => diagUnits2 p.1 
     fin_cases i <;> fin_cases j
     · exact Units.continuous_val.comp continuous_fst
     · simpa using continuous_const
-    · simpa using continuous_const
+    · exact continuous_const
     · exact Units.continuous_val.comp continuous_snd
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
@@ -52,20 +52,20 @@ theorem continuous_unipotentGL2 : Continuous (AutomorphicForm.unipotentGL2 : A �
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
-    · simpa using continuous_const
+    · exact continuous_const
     · exact continuous_id
     · simpa using continuous_const
-    · simpa using continuous_const
+    · exact continuous_const
   · have h : (fun x : A => (((AutomorphicForm.unipotentGL2 x)⁻¹ : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A)) =
         fun x => !![(1 : A), -x; 0, 1] := by
       funext x; rfl
     rw [h]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
+    · exact continuous_const
+    · exact continuous_neg
     · simpa using continuous_const
-    · simpa using continuous_neg
-    · simpa using continuous_const
-    · simpa using continuous_const
+    · exact continuous_const
 
 omit [TopologicalSpace A] [IsTopologicalRing A] in
 theorem scalar_mul_diagUnits2 (u t : Aˣ) :
@@ -75,7 +75,7 @@ theorem scalar_mul_diagUnits2 (u t : Aˣ) :
   change (Matrix.scalar (Fin 2) (u : A) * (diagUnits2 t 1 : GL (Fin 2) A)) i j =
     (diagUnits2 (u * t) u : GL (Fin 2) A) i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.scalar_apply, Matrix.diagonal_apply,
+    simp [Matrix.scalar_apply, Matrix.diagonal_apply,
       LanglandsTunnell.CubicInduction.coe_diagUnits2]
 
 omit [TopologicalSpace A] [IsTopologicalRing A] in
@@ -85,7 +85,7 @@ theorem diagUnits2_mul (a b c d : Aˣ) : diagUnits2 a b * diagUnits2 c d = diagU
   change ((diagUnits2 a b : GL (Fin 2) A) * (diagUnits2 c d : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) i j =
     (diagUnits2 (a * c) (b * d) : GL (Fin 2) A) i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+    simp [Matrix.mul_apply]
 
 end Cont
 
@@ -378,7 +378,7 @@ theorem sigmaU_iotaU (p : (InfiniteAdeleRing K)ˣ) : sigmaU K L σ (iotaU K L p)
   show AutomorphicForm.sigmaTensor K L (InfiniteAdeleRing K) σ
       ((Algebra.TensorProduct.includeRight : InfiniteAdeleRing K →ₐ[K] (L ⊗[K] InfiniteAdeleRing K)) (p : InfiniteAdeleRing K)) =
     (Algebra.TensorProduct.includeRight : InfiniteAdeleRing K →ₐ[K] (L ⊗[K] InfiniteAdeleRing K)) (p : InfiniteAdeleRing K)
-  simp [AutomorphicForm.sigmaTensor, Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.map_tmul]
+  simp [AutomorphicForm.sigmaTensor, Algebra.TensorProduct.includeRight_apply]
 
 theorem inv_mul_sigmaU_mul_iotaU (s : (L ⊗[K] InfiniteAdeleRing K)ˣ) (p : (InfiniteAdeleRing K)ˣ) :
     (s * iotaU K L p)⁻¹ * sigmaU K L σ (s * iotaU K L p) = s⁻¹ * sigmaU K L σ s := by
@@ -558,7 +558,7 @@ theorem signed_master (C1 C2 : ℝ≥0∞) (hC1 : C1 ≠ ∞) (hC2 : C2 ≠ ∞)
     have h1 : (∫ x, Ξc x * (s x : ℂ) ∂ν).im = ∫ x, (Ξc x).im * s x ∂ν := by
       rw [← RCLike.im_to_complex, ← integral_im hint]
       refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-      simp [Complex.mul_im]
+      simp
     have h2 : ((C.toReal : ℂ) * ∫ z, ξc z ∂Pm).im = C.toReal * ∫ z, (ξc z).im ∂Pm := by
       rw [Complex.im_ofReal_mul, ← RCLike.im_to_complex, ← integral_im hξci]
       simp only [RCLike.im_to_complex]
@@ -785,7 +785,7 @@ theorem solution
       φa (AutomorphicForm.archIdentGL K L ((Psi K L ((a₁, a₂), q))⁻¹ * diagUnits2 α β *
         AutomorphicForm.sigmaGL K L (InfiniteAdeleRing K) σ (Psi K L ((a₁, a₂), q)))) = ξ0 ((v₁, v₂), q) := by
     intro a₁ a₂ q v₁ v₂ h1 h2
-    simp only [Psi, hξ0]
+    simp only [Psi]
     rw [AutomorphicForm.inv_mul_diagUnits2_mul_sigmaGL_of_diagUnits2_mul_unipotentGL2_mul K L (InfiniteAdeleRing K) σ α β a₁ a₂
       q.1 (q.2 : GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K))]
     have e1 : α * Units.map (AutomorphicForm.sigmaTensor K L (InfiniteAdeleRing K) σ).toMonoidHom a₁ * a₁⁻¹ =

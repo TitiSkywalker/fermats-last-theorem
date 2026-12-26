@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_smul_eq_of_algHom_coordinateRing_triangular
 
 set_option autoImplicit false
@@ -49,7 +55,7 @@ theorem coeffs_eq_zero_of_cubic {T : Type} [CommRing T] (k₀ k₁ k₂ k₃ : T
   have h1 := congrArg (fun p : T[X] => p.coeff 1) h
   have h2 := congrArg (fun p : T[X] => p.coeff 2) h
   have h3 := congrArg (fun p : T[X] => p.coeff 3) h
-  simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_C, coeff_X, coeff_zero] at h0 h1 h2 h3
+  simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_zero] at h0 h1 h2 h3
   norm_num at h0 h1 h2 h3
   exact ⟨h0, h1, h2, h3⟩
 
@@ -104,7 +110,7 @@ theorem solution
   have hdvd : W'.toAffine.polynomial ∣ σ' W.toAffine.polynomial := by
     rw [← AdjoinRoot.mk_eq_zero]
     have := RingHom.congr_fun key W.toAffine.polynomial
-    simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom] at this
+    simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe] at this
     rw [show WeierstrassCurve.Affine.CoordinateRing.mk W' = AdjoinRoot.mk _ from rfl] at this
     rw [← this, show WeierstrassCurve.Affine.CoordinateRing.mk W = AdjoinRoot.mk _ from rfl, AdjoinRoot.mk_self,
       map_zero]
@@ -118,7 +124,7 @@ theorem solution
   have hmon : W'.toAffine.polynomial.Monic := WeierstrassCurve.Affine.monic_polynomial
   have hsplit : (C A₁ * X + C A₀) + W'.toAffine.polynomial * C (C (v₂ : T) ^ 2) =
       C (C (v₂ : T) ^ 2) * X ^ 2 + C L * X + C K := by
-    simp only [hA₁, hA₀, WeierstrassCurve.Affine.polynomial, map_add, map_sub, map_mul, map_pow]
+    simp only [hA₁, hA₀, WeierstrassCurve.Affine.polynomial, map_add, map_sub, map_mul]
     ring
   have hdeg2 : W'.toAffine.polynomial.degree = 2 := by
     rw [Polynomial.degree_eq_natDegree hmon.ne_zero, WeierstrassCurve.Affine.natDegree_polynomial]; rfl
@@ -180,14 +186,14 @@ theorem solution
     · simp only [WeierstrassCurve.variableChange_a₃, hu, Units.val_mul, ← hw₂]
       linear_combination (-1 : T) * f₃ + ((W.a₃ + r * W.a₁ + 2 * t) * w₂ ^ 3) * hrel
         + ((W.a₃ + r * W.a₁ + 2 * t) * w₂ * ((v₂ : T) * w₂ + 1)) * hv₂
-    · simp only [WeierstrassCurve.variableChange_a₄, hu, Units.val_mul, ← hw₂]
+    · simp only [WeierstrassCurve.variableChange_a₄, hu, Units.val_mul]
       linear_combination (-1 : T) * f₄
         + ((W.a₄ - s' * w₁ * W.a₃ + 2 * r * W.a₂ - (t + r * (s' * w₁)) * W.a₁ + 3 * r ^ 2 - 2 * (s' * w₁) * t)
             * (v₁ : T) * w₂ ^ 4) * hrel
         + ((W.a₄ - s' * w₁ * W.a₃ + 2 * r * W.a₂ - (t + r * (s' * w₁)) * W.a₁ + 3 * r ^ 2 - 2 * (s' * w₁) * t)
             * (v₁ : T) * w₂ ^ 2 * ((v₂ : T) * w₂ + 1)) * hv₂
         + (w₂ ^ 2 * (-(s' * W.a₃) - r * s' * W.a₁ - 2 * s' * t)) * hv₁
-    · simp only [WeierstrassCurve.variableChange_a₆, hu, Units.val_mul, ← hw₂]
+    · simp only [WeierstrassCurve.variableChange_a₆, hu, Units.val_mul]
       linear_combination (-1 : T) * f₆
         + ((W.a₆ + r * W.a₄ + r ^ 2 * W.a₂ + r ^ 3 - t * W.a₃ - t ^ 2 - r * t * W.a₁) * w₂ ^ 6
             * ((v₁ : T) ^ 3 + (v₂ : T) ^ 2)) * hrel

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingHom_eq_of_forall_exists_sub_mem_pow_of_comp_eq
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ theorem solution
   obtain ⟨r, hr⟩ := hdense x n
   have hGH : G (ι r) = H (ι r) := by
     have := congrArg (fun f : R →+* S => f r) h
-    simpa using this
+    exact this
   have hrew : G x - H x = G (x - ι r) - H (x - ι r) := by
     simp only [map_sub, hGH]; ring
   rw [hrew, SModEq.sub_mem, sub_zero, smul_eq_mul, Ideal.mul_top]

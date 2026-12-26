@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawTranslate
-import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawTranslate
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

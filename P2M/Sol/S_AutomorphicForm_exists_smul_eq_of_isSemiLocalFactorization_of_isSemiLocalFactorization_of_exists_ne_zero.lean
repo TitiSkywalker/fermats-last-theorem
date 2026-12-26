@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_smul_eq_of_isSemiLocalFactorization_of_isSemiLocalFactorization_of_exists_ne_zero
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem mapMatrix_arch_archMat (g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)
 theorem mapMatrix_fin_archMat (g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) :
     (AdelicLevel.adeleFin R K).mapMatrix (archMat R K g) = 1 := by
   ext i j
-  simp [archMat, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply]
+  simp [archMat, RingHom.mapMatrix_apply, AdelicLevel.adeleFin_apply]
 
 theorem archMat_one : archMat R K 1 = 1 :=
   matrix_eq_of_mapMatrix_arch_fin_eq R K (by rw [mapMatrix_arch_archMat, map_one])
@@ -204,7 +210,7 @@ theorem semiLocalComponent_spliceGL_self (h : GL (Fin 2) (FiniteAdeleRing (𝓞 
     AutomorphicForm.semiLocalComponent K L v (spliceGL K L v h x) = x := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   have := congrFun (congrFun (mapMatrix_spliceMat_self K L v (h : Matrix _ _ _) (x : Matrix _ _ _)) i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply] at this
+  simp only [RingHom.mapMatrix_apply] at this
   exact this
 
 theorem semiLocalComponent_spliceGL_of_ne (h : GL (Fin 2) (FiniteAdeleRing (𝓞 L) L))
@@ -212,7 +218,7 @@ theorem semiLocalComponent_spliceGL_of_ne (h : GL (Fin 2) (FiniteAdeleRing (𝓞
     AutomorphicForm.semiLocalComponent K L v' (spliceGL K L v h x) = AutomorphicForm.semiLocalComponent K L v' h := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   have := congrFun (congrFun (mapMatrix_spliceMat_of_ne K L v (h : Matrix _ _ _) (x : Matrix _ _ _) hv') i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply] at this
+  simp only [RingHom.mapMatrix_apply] at this
   exact this
 
 end SemiLocal

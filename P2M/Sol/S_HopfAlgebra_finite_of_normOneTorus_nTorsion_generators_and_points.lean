@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_finite_of_normOneTorus_nTorsion_generators_and_points
 
 set_option maxHeartbeats 8000000
@@ -112,7 +117,7 @@ theorem solution
     intro a ha
     have hall : ∀ m : {m : Ideal A // m.IsMaximal}, a ∈ m.1 := fun m => by
       have := congrFun ha m
-      simp only [ψ, Pi.algHom_apply, Pi.zero_apply] at this
+      simp only [Pi.algHom_apply, Pi.zero_apply] at this
       exact (Ideal.Quotient.eq_zero_iff_mem).mp this
     have hmem : a ∈ (⊥ : Ideal A).jacobson := by
       unfold Ideal.jacobson

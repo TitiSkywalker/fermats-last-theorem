@@ -1,11 +1,16 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Definitions.Def_ModularCurve_DRModelPackage
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModelCharts
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModelCharts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackage_not_isClosed_of_forall_stalk_mem_integersFst
 
 set_option autoImplicit false

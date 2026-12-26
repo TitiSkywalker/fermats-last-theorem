@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_GenusNumerics
-import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
-import Theorems.Thm_ModularCurve_nuTwo_mul_of_coprime
-import Theorems.Thm_ModularCurve_nuThree_mul_of_coprime
-import Theorems.Thm_ModularCurve_cuspCount_mul_of_coprime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
+public import Theorems.Thm_ModularCurve_nuTwo_mul_of_coprime
+public import Theorems.Thm_ModularCurve_nuThree_mul_of_coprime
+public import Theorems.Thm_ModularCurve_cuspCount_mul_of_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_genusFormula_mul_expand
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single

@@ -1,23 +1,22 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_MultiplicativeType
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_FiniteFlat_SchematicClosure
-import Definitions.Def_FiniteFlat_ClosureHopf
-import Definitions.Def_FiniteFlat_ClosureHopfAlgebra
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import Theorems.Thm_HopfAlgebra_characterGenericFibre_eq_and_isComulStable_and_isAntipodeStable
-import Theorems.Thm_HopfAlgebra_exists_characterClosure_points_equiv
-import Theorems.Thm_HopfAlgebra_evalQuot_bijective_of_forall_exists_comp_eq
-import Theorems.Thm_GaloisRep_label_mem_of_forall_decomposition_smul_sub_mem_of_finiteFlatHopf
-import Theorems.Thm_GaloisRep_bijective_lift_pi_algHom_of_finiteFlatHopf
-import Theorems.Thm_ValuationSubring_exists_dvr_subring_of_forall_mem_decompositionSubgroup
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_quotient_of_forall_fixing_smul_mem
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
-import Theorems.Thm_HopfAlgebra_point_eq_one_of_pow_prime_pow_eq_one_of_sub_counit_mem_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_ModularCurve_MultiplicativeType
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_FiniteFlat_SchematicClosure
+public import Definitions.Def_FiniteFlat_ClosureHopf
+public import Definitions.Def_FiniteFlat_ClosureHopfAlgebra
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import Theorems.Thm_HopfAlgebra_characterGenericFibre_eq_and_isComulStable_and_isAntipodeStable
+public import Theorems.Thm_HopfAlgebra_exists_characterClosure_points_equiv
+public import Theorems.Thm_HopfAlgebra_evalQuot_bijective_of_forall_exists_comp_eq
+public import Theorems.Thm_GaloisRep_label_mem_of_forall_decomposition_smul_sub_mem_of_finiteFlatHopf
+public import Theorems.Thm_GaloisRep_bijective_lift_pi_algHom_of_finiteFlatHopf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
@@ -174,7 +173,7 @@ theorem exists_associated_pow (x : decDVR A) (hx : x ≠ 0) : ∃ n : ℕ, Assoc
 
   have hval : val x * ((u : O') : AlgebraicClosure ℚ) = (ℓ : AlgebraicClosure ℚ) ^ n := by
     have := congrArg Subtype.val hu
-    simpa using this
+    exact this
   have huinv : ((u : O') : AlgebraicClosure ℚ) * ((↑u⁻¹ : O') : AlgebraicClosure ℚ) = 1 := by
     rw [← Subring.coe_mul, Units.mul_inv]; rfl
   have hu0 : ((u : O') : AlgebraicClosure ℚ) ≠ 0 := left_ne_zero_of_mul_eq_one huinv
@@ -1631,10 +1630,10 @@ theorem valuation_sub_lt_one_of_mem_inertia {τ : Gal} (hτ : τ ∈ A.inertiaSu
     (MonoidHom.mem_ker).mp hτ'
   have hres : IsLocalRing.residue ↥A (τ' • (⟨y, hy⟩ : ↥A)) = IsLocalRing.residue ↥A ⟨y, hy⟩ := by
     have := RingEquiv.congr_fun (congrArg (fun f : RingAut _ => (f : _ ≃+* _)) hker) (IsLocalRing.residue ↥A ⟨y, hy⟩)
-    simpa using this
+    exact this
   rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff] at hres
   have := (A.valuation_lt_one_iff _).mp hres
-  first | (simpa using this) | exact this | (refine lt_of_eq_of_lt ?_ this; rfl)
+  first | (exact this) | exact this | (refine lt_of_eq_of_lt ?_ this; rfl)
 
 end IRes
 p2m_reactivate "P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain.P2MMultO P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain.P2MMultOR P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain.P2MMultSAdapt P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain.P2MMultSFacade P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain.P2MMultE P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain.P2MMultEv"

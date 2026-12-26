@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_TwoChartCech_GluedLines
-import Theorems.Thm_CommRing_Pic_exists_surjective_hom_pic_twoAffineLinesGluedAt_eq_one_iff_const
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TwoChartCech_GluedLines
+public import Theorems.Thm_CommRing_Pic_exists_surjective_hom_pic_twoAffineLinesGluedAt_eq_one_iff_const
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_exists_linearEquiv_gluedLinesM0_of_invertible
 
 set_option autoImplicit false

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_fppf_exists_section_of_map_eq_unit
 
 set_option autoImplicit false

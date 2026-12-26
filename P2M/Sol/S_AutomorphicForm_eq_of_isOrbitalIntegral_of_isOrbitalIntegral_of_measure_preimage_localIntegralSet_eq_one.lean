@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_AutomorphicForm_eq_of_isOrbitalIntegral_of_isOrbitalIntegral_of_isRegularSemisimple
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_AutomorphicForm_eq_of_isOrbitalIntegral_of_isOrbitalIntegral_of_isRegularSemisimple
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_eq_of_isOrbitalIntegral_of_isOrbitalIntegral_of_measure_preimage_localIntegralSet_eq_one
 
 set_option autoImplicit false

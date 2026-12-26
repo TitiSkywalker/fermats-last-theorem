@@ -1,26 +1,12 @@
-import Definitions.Def_DrinfeldCurve_FunctionField
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental
-import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Algebra.Polynomial.Degree.Units
-import Mathlib.Algebra.Polynomial.Eval.Coeff
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.Algebra.MvPolynomial.Division
-import Mathlib.Algebra.Ring.Associated
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.RingTheory.Ideal.Maximal
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
-import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.FieldTheory.Separable
-import Mathlib.FieldTheory.SeparableDegree
-import Mathlib.Tactic.ComputeDegree
-import P2M.Util
+module
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_isCurveOver_drinfeldFunctionField
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000
@@ -50,9 +36,9 @@ private theorem isPrimitive_rel (ϖ : R) (m : ℕ) :
   intro r hr
   rw [C_dvd_iff_dvd_coeff] at hr
   have h0 := hr 0
-  simp only [coeff_add, coeff_sub, coeff_C_mul, coeff_X_pow, coeff_X, coeff_one] at h0
+  simp only [coeff_add, coeff_sub, coeff_C_mul, coeff_X_pow, coeff_one] at h0
   rw [if_neg (by omega : (0 : ℕ) ≠ m + 2)] at h0
-  simp only [mul_zero, zero_sub, if_pos] at h0
+  simp only [mul_zero, if_pos] at h0
   exact isUnit_of_dvd_one (by simpa using h0)
 
 variable [IsDomain R]
@@ -119,7 +105,7 @@ private theorem irreducible_rel {ϖ : R} (hϖ : Prime ϖ) (m : ℕ) :
   have hdeg : F.natDegree = m + 2 := natDegree_rel hϖ0 m
   have h0 : F.coeff 0 ≠ 0 := by
     rw [hF_def]
-    simp only [coeff_add, coeff_sub, coeff_C_mul, coeff_X_pow, coeff_X, coeff_one]
+    simp only [coeff_add, coeff_sub, coeff_C_mul, coeff_X_pow, coeff_one]
     rw [if_neg (by omega : (0 : ℕ) ≠ m + 2)]
     simp
   refine irreducible_of_reverse h0 ?_
@@ -297,7 +283,7 @@ private theorem isIntegral_xF : IsIntegral (Ky q k) (xF q k) := by
       ⟨C (yK q k) * X ^ (m + 2) - C (yK q k ^ (m + 2)) * X + 1, ?_, aeval_xF_rel q k m hq⟩
     intro h
     have h0 := congrArg (fun P : (Ky q k)[X] => P.coeff 0) h
-    simp only [coeff_add, coeff_sub, coeff_C_mul, coeff_X_pow, coeff_X, coeff_one, coeff_zero] at h0
+    simp only [coeff_add, coeff_sub, coeff_C_mul, coeff_X_pow, coeff_one, coeff_zero] at h0
     rw [if_neg (by omega : (0 : ℕ) ≠ m + 2)] at h0
     simp at h0
 
@@ -336,7 +322,7 @@ private theorem isSeparable_xF : IsSeparable (Ky q k) (xF q k) := by
       rw [separable_iff_derivative_ne_zero hirr]
       intro h
       have h0 := congrArg (fun P : (Ky q k)[X] => P.coeff 0) h
-      simp only [coeff_derivative, coeff_add, coeff_sub, coeff_C_mul, coeff_X_pow, coeff_X, coeff_one,
+      simp only [coeff_derivative, coeff_add, coeff_sub, coeff_C_mul, coeff_X_pow, coeff_one,
         coeff_zero] at h0
       rw [if_neg (by omega : (0 : ℕ) + 1 ≠ m + 2)] at h0
       exact yK_ne_zero q k (by simpa using h0)

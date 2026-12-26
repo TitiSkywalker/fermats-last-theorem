@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_LocalRing_Defs
-import Definitions.Def_Deformations_Deformations_Lemmas
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_LocalRing_Defs
+public import Definitions.Def_Deformations_Deformations_Lemmas
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

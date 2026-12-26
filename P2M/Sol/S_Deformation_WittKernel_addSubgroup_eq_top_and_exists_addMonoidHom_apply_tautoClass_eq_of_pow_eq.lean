@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_Dieudonne_WittGroupHopf
-import Definitions.Def_HopfAlgebra_HopfIdealQuotient
-import Definitions.Def_Dieudonne_WittKernelHopf
-import Theorems.Thm_Deformation_convPow_eq_zero_and_isLocalRing_cartierDual_of_adjoin_coeff_wittHom_eq_top
-import Theorems.Thm_MvPolynomial_finite_and_finrank_quotient_span_aeval_X_eq_pow_of_monic
-import Theorems.Thm_MvPolynomial_finite_and_natCard_quotient_truncatedDieudonneRelations_le_pow
-import Theorems.Thm_Deformation_DieudonneModule_finrank_adjoin_coeff_le_natCard
-import Theorems.Thm_Deformation_DieudonneModule_exists_finrank_eq_pow_and_natCard_eq_pow_of_isLocalRing_cartierDual
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_Dieudonne_WittGroupHopf
+public import Definitions.Def_HopfAlgebra_HopfIdealQuotient
+public import Definitions.Def_Dieudonne_WittKernelHopf
+public import Theorems.Thm_Deformation_convPow_eq_zero_and_isLocalRing_cartierDual_of_adjoin_coeff_wittHom_eq_top
+public import Theorems.Thm_MvPolynomial_finite_and_finrank_quotient_span_aeval_X_eq_pow_of_monic
+public import Theorems.Thm_MvPolynomial_finite_and_natCard_quotient_truncatedDieudonneRelations_le_pow
+public import Theorems.Thm_Deformation_DieudonneModule_finrank_adjoin_coeff_le_natCard
+public import Theorems.Thm_Deformation_DieudonneModule_exists_finrank_eq_pow_and_natCard_eq_pow_of_isLocalRing_cartierDual
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_WittKernel_addSubgroup_eq_top_and_exists_addMonoidHom_apply_tautoClass_eq_of_pow_eq
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra HopfAlgebra.IsHopfTower.refl
 attribute [-simp] ModpDieudonneRealization.mk.sizeOf_spec ModpDieudonneRealization.mk.injEq CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.HopfTower.quotientMap_mk HopfAlgebra.IsHopfSubalgebra.ι₂_comulK HopfAlgebra.IsHopfTower.toBialgHom_apply HopfAlgebra.IsHopfTower.reprMap_right HopfAlgebra.IsHopfSubalgebra.counitK_apply HopfAlgebra.IsHopfSubalgebra.coe_antipodeK HopfAlgebra.HopfTower.galoisInv_tmul HopfAlgebra.HopfTower.galoisFwd_tmul HopfAlgebra.mem_augIdeal HopfAlgebra.IsHopfTower.reprMap_index HopfAlgebra.HopfTower.antipodeAlgHom_apply HopfAlgebra.IsHopfTower.reprMap_left HopfAlgebra.IsHopfSubalgebra.ι₂_tmul HopfAlgebra.HopfTower.θ₁_tmul HopfAlgebra.HopfTower.fwdB_apply HopfAlgebra.HopfTower.invQuot_mk HopfAlgebra.HopfTower.translateEquiv_apply HopfAlgebra.HopfTower.θ₂_tmul HopfAlgebra.IsHopfSubalgebra.ι₃_tmul
@@ -34,7 +39,7 @@ variable {T : Type*} [AddCommGroup T] (F V : AddMonoid.End T)
 theorem comm_gens (hFV : F * V = V * F) :
     ∀ x ∈ ({F, V} : Set (AddMonoid.End T)), ∀ y ∈ ({F, V} : Set (AddMonoid.End T)), x * y = y * x := by
   intro x hx y hy
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx hy
+  simp only [Set.mem_insert_iff] at hx hy
   rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;> first | rfl | exact hFV | exact hFV.symm
 
 open scoped IsMulCommutative in
@@ -58,7 +63,7 @@ theorem act_X_false (hFV : F * V = V * F) : act F V hFV (MvPolynomial.X false) =
 
 @[scoped simp] theorem act_C_apply (hFV : F * V = V * F) (c : ℤ) (t : T) :
     act F V hFV (MvPolynomial.C c) t = c • t := by
-  simp [act]
+  simp
 
 theorem act_mul_apply (hFV : F * V = V * F) (P Q : MvPolynomial Bool ℤ) (t : T) :
     act F V hFV (P * Q) t = act F V hFV P (act F V hFV Q t) := by
@@ -145,7 +150,7 @@ theorem act_apply_eq_zero_of_mem_Irel {T : Type*} [AddCommGroup T] (F V : AddMon
     (h3 : F^[b] t = F^[a] t) {r : MvPolynomial Bool ℤ} (hr : r ∈ Irel p n a b) : act F V hFV r t = 0 := by
   refine act_apply_eq_zero_of_mem_span F V hFV _ t ?_ hr
   intro g hg
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg
+  simp only [Set.mem_insert_iff] at hg
   rcases hg with rfl | rfl | rfl
   · rw [map_sub]
     change act F V hFV (MvPolynomial.X true * MvPolynomial.X false) t - act F V hFV (MvPolynomial.C (p : ℤ)) t = 0

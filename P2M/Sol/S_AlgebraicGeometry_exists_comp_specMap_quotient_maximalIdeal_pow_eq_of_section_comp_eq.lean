@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_comp_specMap_quotient_maximalIdeal_pow_eq_of_section_comp_eq
 
 set_option autoImplicit false
@@ -208,7 +213,7 @@ theorem main {P : Scheme.{u}} (p : P ⟶ Spec (CommRingCat.of k))
     intro a
     have h := IsPushout.inl_isoIsPushout_hom _ _ (CommRingCat.isPushout_tensorProduct k A ΓY) H
     have h' := congr($(h).hom a)
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp,
+    simp only [CommRingCat.hom_ofHom, RingHom.coe_comp,
       Function.comp_apply] at h'
     exact h'
   have hεr : ∀ s : ΓY, εr (1 ⊗ₜ s) = (pullback.fst y (Spec.map φ₀)).appTop.hom s := by
@@ -225,15 +230,14 @@ theorem main {P : Scheme.{u}} (p : P ⟶ Spec (CommRingCat.of k))
     (Algebra.TensorProduct.lid k ΓY).toAlgHom.comp (Algebra.TensorProduct.map qσₐ (AlgHom.id k ΓY))
   have hΛ : ∀ (a : A) (s : ΓY), Λ (a ⊗ₜ s) = algebraMap k ΓY (qσ.hom a) * s := by
     intro a s
-    simp only [Λ, AlgHom.coe_comp, Function.comp_apply, Algebra.TensorProduct.map_tmul,
-      AlgHom.id_apply]
+    simp only [Λ, AlgHom.coe_comp, Function.comp_apply, AlgHom.id_apply]
     rfl
   have hkerΛ : RingHom.ker Λ.toRingHom =
       (RingHom.ker qσ.hom).map (Algebra.TensorProduct.includeLeft : A →ₐ[k] A ⊗[k] ΓY) := by
     have h1 : RingHom.ker Λ.toRingHom =
         RingHom.ker (Algebra.TensorProduct.map qσₐ (AlgHom.id k ΓY)) := by
       ext w
-      simp only [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Λ, AlgHom.coe_comp,
+      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Λ, AlgHom.coe_comp,
         Function.comp_apply]
       exact map_eq_zero_iff _ (Algebra.TensorProduct.lid k ΓY).injective
     rw [h1]

@@ -1,13 +1,17 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_Representation_exists_isCompl_forall_mem_of_compactSpace_of_continuous
-import Theorems.Thm_Representation_exists_extend_forall_apply_mul_of_injective
-import Theorems.Thm_Representation_pairing_eq_zero_of_invariant_of_isSimpleOrder_of_exists_ne_zero
-import Theorems.Thm_AutomorphicForm_le_iSup_typeSubmodule_dual_of_invariant_pairing
-import Theorems.Thm_AutomorphicForm_le_iSup_typeSubmodule_of_surjective_of_le_iSup_typeSubmodule
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+public import Theorems.Thm_Representation_exists_isCompl_forall_mem_of_compactSpace_of_continuous
+public import Theorems.Thm_Representation_exists_extend_forall_apply_mul_of_injective
+public import Theorems.Thm_Representation_pairing_eq_zero_of_invariant_of_isSimpleOrder_of_exists_ne_zero
+public import Theorems.Thm_AutomorphicForm_le_iSup_typeSubmodule_dual_of_invariant_pairing
+public import Theorems.Thm_AutomorphicForm_le_iSup_typeSubmodule_of_surjective_of_le_iSup_typeSubmodule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_mem_span_rightTranslate_mem_archDualCutSubmodule_and_rightConv_eq
@@ -39,7 +43,7 @@ theorem isCompact_rowIsometrySubgroup₀ (K : Type*) [Field K] [NumberField K] (
       {k : GL (Fin 2) w.Completion | ((k : GL (Fin 2) w.Completion) : Matrix (Fin 2) (Fin 2) w.Completion).det = 1} ∩
         {k : GL (Fin 2) w.Completion | IsRowIsometry k} := by
     ext k
-    simp only [SetLike.mem_coe, Set.mem_inter_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_inter_iff, Set.mem_setOf_eq]
     show k ∈ (Matrix.GeneralLinearGroup.det : GL (Fin 2) w.Completion →* _).ker ⊓ rowIsometrySubgroup w.Completion ↔ _
     rw [Subgroup.mem_inf, MonoidHom.mem_ker, mem_rowIsometrySubgroup_iff, ← Units.val_eq_one,
       Matrix.GeneralLinearGroup.val_det_apply]
@@ -53,7 +57,7 @@ theorem isCompact_rowIsometrySubgroup₀ (K : Type*) [Field K] [NumberField K] (
   have hki : IsRowIsometry k⁻¹ := by
     have : k⁻¹ ∈ (rowIsometrySubgroup₀ w.Completion : Set _) := (rowIsometrySubgroup₀ w.Completion).inv_mem hk
     rw [hset] at this; exact this.2
-  simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image]
+  simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_image]
   exact ⟨fun i j => hk'.norm_apply_le_one i j, ⟨_, fun i j => hki.norm_apply_le_one i j, rfl⟩⟩
 
 scoped instance compactSpace_rowIsometrySubgroup₀ (K : Type*) [Field K] [NumberField K] (w : InfinitePlace K) :
@@ -169,7 +173,7 @@ theorem continuous_dual_apply_of_separating {H : Type*} [Group H] [TopologicalSp
     ∀ (ℓ : Module.Dual ℂ E) (v : E), Continuous fun k => ℓ (π k v) := by
   let D : Submodule ℂ (Module.Dual ℂ E) :=
     { carrier := {ℓ | ∀ v : E, Continuous fun k => ℓ (π k v)}
-      zero_mem' := fun v => by simpa using continuous_const
+      zero_mem' := fun v => continuous_const
       add_mem' := fun {a b} ha hb v => by have h__af := (ha v).add (hb v); simp at h__af ⊢; exact h__af
       smul_mem' := fun c {a} ha v => by have h__af := (ha v).const_smul c; simp at h__af ⊢; exact h__af }
   have hD : D = ⊤ := by
@@ -274,7 +278,7 @@ theorem exists_invt_compl (E : Submodule ℂ (Ecf F)) [FiniteDimensional ℂ E] 
       funext x; exact hv x
     · intro x v
       show Continuous fun k => (((π k v : E) : Ecf F) : AdelicGL2 (𝓞 F) F → ℂ) x
-      simp only [hπ, ρc_apply_coe, archRep_apply_apply]
+      simp only [hπ, archRep_apply_apply]
       exact (v.1.2.1).comp (continuous_const.mul (continuous_archProdIncl F))
   let P₀ : Submodule ℂ E := P.comap E.subtype
   have hP₀ : ∀ (k : ArchIsometryProd F) (v : E), v ∈ P₀ → π k v ∈ P₀ := fun k v hv => hP k hv
@@ -346,7 +350,7 @@ theorem isSemisimpleModule_ρc :
     have hT : (T : Submodule ℂ (Ecf F)) ≤ orbitSpanc F φ := by
       have : T ≤ O φ := by
         have := e.symm.monotone hq
-        simpa [T, p, e.symm_apply_apply] using this
+        simpa [p, e.symm_apply_apply] using this
       exact this
     obtain ⟨Pc, hPcinv, hinf, hsup⟩ :=
       exists_invt_compl F (orbitSpanc F φ) (orbitSpanc_mem_invtSubmodule F φ) T T.2 hT
@@ -632,16 +636,16 @@ theorem exists_linearEquiv_map_asModuleEquiv_of_linearEquiv
   have hθ : ∀ s : (N.restrictScalars k).map ρ.asModuleEquiv.toLinearMap,
       ((θ s : (N'.restrictScalars k).map ρ.asModuleEquiv.toLinearMap) : V) =
         ρ.asModuleEquiv ((e ⟨ρ.asModuleEquiv.symm (s : V),
-          by obtain ⟨x, hx, hxs⟩ := Submodule.mem_map.mp s.2; rw [← hxs]; simpa using hx⟩ : N') : ρ.asModule) := by
+          by obtain ⟨x, hx, hxs⟩ := Submodule.mem_map.mp s.2; rw [← hxs]; exact hx⟩ : N') : ρ.asModule) := by
     intro s
     rfl
   refine ⟨hstab N, θ, fun g s => ?_⟩
   rw [hθ, hθ]
 
   have h1 : (⟨ρ.asModuleEquiv.symm (ρ g (s : V)), by
-        obtain ⟨x, hx, hxs⟩ := Submodule.mem_map.mp (hstab N g s s.2); rw [← hxs]; simpa using hx⟩ : N) =
+        obtain ⟨x, hx, hxs⟩ := Submodule.mem_map.mp (hstab N g s s.2); rw [← hxs]; exact hx⟩ : N) =
       MonoidAlgebra.of k G g • ⟨ρ.asModuleEquiv.symm (s : V), by
-        obtain ⟨x, hx, hxs⟩ := Submodule.mem_map.mp s.2; rw [← hxs]; simpa using hx⟩ := by
+        obtain ⟨x, hx, hxs⟩ := Submodule.mem_map.mp s.2; rw [← hxs]; exact hx⟩ := by
     apply Subtype.ext
     change ρ.asModuleEquiv.symm (ρ g (s : V)) = MonoidAlgebra.of k G g • ρ.asModuleEquiv.symm (s : V)
     exact Representation.asModuleEquiv_symm_map_rho ρ g (s : V)
@@ -707,7 +711,7 @@ theorem mem_mapSubmodule_iff {k G V : Type*} [CommSemiring k] [Monoid G] [AddCom
   change x ∈ ((p : Submodule k V).toAddSubmonoid.map (ρ.asModuleEquiv.symm : V →+ ρ.asModule)) ↔ _
   rw [AddSubmonoid.mem_map]
   constructor
-  · rintro ⟨v, hv, rfl⟩; simpa using hv
+  · rintro ⟨v, hv, rfl⟩; exact hv
   · intro h; exact ⟨ρ.asModuleEquiv x, h, by simp⟩
 
 open scoped Classical in
@@ -724,7 +728,7 @@ abbrev underSub (N : Submodule (ℂK F) (ρc F).asModule) : Submodule ℂ (Ecf F
 theorem mem_underSub_iff (N : Submodule (ℂK F) (ρc F).asModule) (v : Ecf F) :
     v ∈ underSub F N ↔ (ρc F).asModuleEquiv.symm v ∈ N := by
   constructor
-  · rintro ⟨x, hx, rfl⟩; simpa using hx
+  · rintro ⟨x, hx, rfl⟩; exact hx
   · intro h; exact ⟨(ρc F).asModuleEquiv.symm v, h, by simp⟩
 
 theorem finiteDimensional_underSub_of_eq_span (N : Submodule (ℂK F) (ρc F).asModule) (t : (ρc F).asModule)
@@ -742,7 +746,7 @@ theorem finiteDimensional_underSub_of_eq_span (N : Submodule (ℂK F) (ρc F).as
     rw [mem_underSub_iff] at hv
     have := hle hv
     rw [mem_mapSubmodule_iff] at this
-    simpa using this
+    exact this
   exact Submodule.finiteDimensional_of_le this
 
 end PartB7
@@ -829,7 +833,7 @@ theorem exists_linearEquiv_asModule_mapSubmodule (ρ : _root_.Representation k G
     ⟨((π.asModuleEquiv x : (p : Submodule k V)) : V), (π.asModuleEquiv x).2, rfl⟩
   have hmem' : ∀ y : ρ.mapSubmodule p, ρ.asModuleEquiv (y : ρ.asModule) ∈ (p : Submodule k V) := by
     rintro ⟨y, ⟨v, hv, rfl⟩⟩
-    simpa using hv
+    exact hv
   let e : π.asModule ≃ₗ[MonoidAlgebra k G] ↥(ρ.mapSubmodule p) :=
     { toFun := fun x => ⟨_, hmem x⟩
       invFun := fun y => π.asModuleEquiv.symm ⟨ρ.asModuleEquiv (y : ρ.asModule), hmem' y⟩
@@ -865,7 +869,7 @@ theorem isIrreducible_of_isSimpleModule (ρ : _root_.Representation k G V) (T : 
     apply le_antisymm
     · rintro x ⟨v, hv, rfl⟩
       obtain ⟨y, hy, rfl⟩ := Submodule.mem_map.mp hv
-      simpa using hy
+      exact hy
     · intro x hx
       refine ⟨ρ.asModuleEquiv x, Submodule.mem_map.mpr ⟨x, hx, rfl⟩, ?_⟩
       simp
@@ -1087,7 +1091,7 @@ theorem cutDM_le_CAD (tys : ArchTypeFamily F) : cutDM F tys ≤ CAD F tys := by
   rw [mem_cutDM_iff, mem_archDualCutSubmodule_iff]
   intro w
   have hxSf' : (((ρc F).asModuleEquiv x : Ecf F) : AdelicGL2 (𝓞 F) F → ℂ) ∈ Sf' :=
-    ⟨(ρc F).asModuleEquiv x, (mem_underSub_iff F m' _).mpr (by simpa using hx), rfl⟩
+    ⟨(ρc F).asModuleEquiv x, (mem_underSub_iff F m' _).mpr (hx), rfl⟩
   show (((ρc F).asModuleEquiv x : Ecf F) : AdelicGL2 (𝓞 F) F → ℂ) ∈
     ⨆ i : Fin (tys.card w), typeSubmodule (rowIsometryInclAt₀ F w) (tys.rep w i).ρ.dual
   refine AutomorphicForm.le_iSup_typeSubmodule_of_surjective_of_le_iSup_typeSubmodule (rowIsometryInclAt₀ F w)
@@ -1206,7 +1210,7 @@ theorem rightConv_eq_zero_of_isIrreducible_of_le_CBD (tys : ArchTypeFamily F) (y
     intro x hx
     rw [mem_cutDM_iff, mem_archDualCutSubmodule_iff]
     intro w
-    exact hTf_le w ⟨(ρc F).asModuleEquiv x, (mem_underSub_iff F T _).mpr (by simpa using hx), rfl⟩
+    exact hTf_le w ⟨(ρc F).asModuleEquiv x, (mem_underSub_iff F T _).mpr (hx), rfl⟩
   have hT_bot : T = ⊥ := le_bot_iff.mp
     ((le_inf (hT_cut.trans (cutDM_le_CAD F tys)) hTB).trans (isCompl_CAD_CBD F tys).disjoint.le_bot)
 
@@ -1253,7 +1257,7 @@ theorem rightConv_eq_zero_of_mem_inf_CBD (tys : ArchTypeFamily F) (y : Ecf F)
       have hv' := (mem_underSub_iff F T v).mp hv
       have := hNcs _ (hTle hv').1
       rwa [LinearEquiv.apply_symm_apply] at this
-    · exact (mem_underSub_iff F T _).mpr (by simpa using hx)
+    · exact (mem_underSub_iff F T _).mpr (hx)
   · refine ⟨Submodule.zero_mem _, ?_⟩
     rw [map_zero]
     exact rightConv_zero_right F _
@@ -1273,7 +1277,7 @@ theorem exists_mem_orbitSpanc_mem_archDualCut_rightConv_eq (tys : ArchTypeFamily
   let N : Submodule (ℂK F) (ρc F).asModule :=
     (ρc F).mapSubmodule ⟨orbitSpanc F F2, orbitSpanc_mem_invtSubmodule F F2⟩
   have hxN : (ρc F).asModuleEquiv.symm F2 ∈ N := by
-    rw [mem_mapSubmodule_iff]; simpa using mem_orbitSpanc_self F F2
+    rw [mem_mapSubmodule_iff]; exact mem_orbitSpanc_self F F2
   obtain ⟨a, ha, b, hb, hab⟩ := exists_add_eq_of_isCompl_biSup_isotypicComponents (goodComponentsD F tys)
     (isCompl_CAD_CBD F tys) N _ hxN
   refine ⟨⟨(ρc F).asModuleEquiv a, (mem_mapSubmodule_iff (ρc F) _ a).mp ha.1⟩, ?_, ?_⟩

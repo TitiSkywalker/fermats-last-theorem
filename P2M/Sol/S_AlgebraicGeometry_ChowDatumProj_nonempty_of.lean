@@ -1,13 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
-import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
-import Mathlib.AlgebraicGeometry.Noetherian
-import Mathlib.AlgebraicGeometry.RationalMap
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.RingTheory.TensorProduct.Basic
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+public import Mathlib.AlgebraicGeometry.RationalMap
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ChowDatumProj_nonempty_of
 
 set_option autoImplicit false
@@ -301,8 +302,7 @@ theorem isLocElem_ratio (i k : Fin (n + 1)) :
         (ProjSpace.X_mem_one R n i) (ProjSpace.X_mem_one R n k)
       = ProjSpace.ratio R n i k := by
   apply HomogeneousLocalization.val_injective
-  simp only [HomogeneousLocalization.Away.isLocalizationElem,
-    HomogeneousLocalization.Away.val_mk, ProjSpace.ratio, pow_one]
+  simp only [HomogeneousLocalization.Away.val_mk, ProjSpace.ratio, pow_one]
 
 theorem range_SpecMap_awayMap (i k : Fin (n + 1)) :
     Set.range (Spec.map (CommRingCat.ofHom (HomogeneousLocalization.awayMap 𝒜ˣ
@@ -348,7 +348,7 @@ theorem awayMap_ratio_transition (i k a : Fin (n + 1)) :
   apply HomogeneousLocalization.val_injective
   simp only [HomogeneousLocalization.val_mul, ProjSpace.ratio,
     HomogeneousLocalization.awayMap_mk, HomogeneousLocalization.Away.val_mk,
-    pow_one, Localization.mk_mul]
+    Localization.mk_mul]
   rw [Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   exact ⟨1, by push_cast; ring⟩
 
@@ -395,7 +395,7 @@ theorem chartMap_compat (ij kl : Fin (n + 1) × Fin (p + 1)) :
   change Fin (n + 1) at i; change Fin (n + 1) at k
   change Fin (p + 1) at j; change Fin (p + 1) at l
 
-  simp only [chartMap, ← Category.assoc]
+  simp only [← Category.assoc]
 
   set fstW := pullback.fst ((prodCover R n p).f (i, j))
     ((prodCover R n p).f (k, l)) with hfstW

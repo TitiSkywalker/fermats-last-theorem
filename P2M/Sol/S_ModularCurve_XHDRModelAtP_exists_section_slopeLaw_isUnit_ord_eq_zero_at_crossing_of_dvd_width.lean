@@ -1,22 +1,25 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_ComponentGroup
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Theorems.Thm_AlgebraicCurve_CurveModel_ord_placeOfPoint_ffEquiv_symm_germToFunctionField_eq_zero_of_isUnit
-import Theorems.Thm_ValuationSubring_exists_ringHom_comap_fixedField_inertiaSubgroupIn_comp_eq_and_isDiscreteValuationRing
-import Theorems.Thm_ModularCurve_XHDRModelAtP_forall_exists_spec_residueField_hom_comp_snd_eq_and_base_closedPoint_eq_crossingPt_of_surjective
-import Theorems.Thm_ModularCurve_XHDRModelAtP_forall_exists_orientedEtaleCrossingChart
-import Theorems.Thm_ModularCurve_XHDRModelAtP_isIntegral_pullback_specMap_and_nonempty_preimage_of_nonempty_and_isOpenImmersion
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_section_through_crossing_iff_reduceFst_eq_and_not_isStrict_of_offDiag_of_surjective
-import Theorems.Thm_ModularCurve_XHDRModelAtP_readA_mem_integers_and_residue_eq_restrict_comp_of_mem
-import Theorems.Thm_ModularCurve_XHDRModelAtP_ord_placeOn_germ_chart_eq_one_of_chart_of_residue_surjective
-import Theorems.Thm_AlgebraicCurve_Annulus_eq_of_mul_eq_algebraMap_pow_of_isUnit_evalAt_mul_evalAt_param_zpow_neg_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ord_placeOfPoint_ffEquiv_symm_germToFunctionField_eq_zero_of_isUnit
+public import Theorems.Thm_ValuationSubring_exists_ringHom_comap_fixedField_inertiaSubgroupIn_comp_eq_and_isDiscreteValuationRing
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_forall_exists_spec_residueField_hom_comp_snd_eq_and_base_closedPoint_eq_crossingPt_of_surjective
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_forall_exists_orientedEtaleCrossingChart
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_isIntegral_pullback_specMap_and_nonempty_preimage_of_nonempty_and_isOpenImmersion
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_section_through_crossing_iff_reduceFst_eq_and_not_isStrict_of_offDiag_of_surjective
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_readA_mem_integers_and_residue_eq_restrict_comp_of_mem
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_ord_placeOn_germ_chart_eq_one_of_chart_of_residue_surjective
+public import Theorems.Thm_AlgebraicCurve_Annulus_eq_of_mul_eq_algebraMap_pow_of_isUnit_evalAt_mul_evalAt_param_zpow_neg_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_section_slopeLaw_isUnit_ord_eq_zero_at_crossing_of_dvd_width
 attribute [-instance] GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver
 attribute [-instance] AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
@@ -46,7 +49,7 @@ theorem appIso_inv_appTop {X : Scheme.{u}} (U : X.Opens) (z : Γ(X, ⊤)) :
   have h' : U.ι.appLE ⊤ ⊤ le_top = U.ι.appTop := Scheme.Hom.appLE_eq_app _
   rw [h'] at h
   have := congrArg (fun φ => φ.hom z) h
-  simpa using this
+  exact this
 
 end CartierGeneric
 
@@ -143,7 +146,7 @@ theorem isUnit_app_const {X Y : Scheme.{0}} (π : X ⟶ Spec (CommRingCat.of O))
   rw [← CommRingCat.comp_apply, Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_comp_appLE, hsq, Scheme.Hom.comp_appLE,
     CommRingCat.comp_apply, Scheme.Hom.app_eq_appLE]
   have hnat := congrArg (fun φ => φ.hom o) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom g))
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hnat
+  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at hnat
   rw [show (Spec.map (CommRingCat.ofHom g)).appLE ⊤ _ le_rfl = (Spec.map (CommRingCat.ofHom g)).appTop from
     Scheme.Hom.appLE_eq_app _]
   change IsUnit ((τ.appLE _ _ _).hom ((Spec.map (CommRingCat.ofHom g)).appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of O)).inv.hom o)))
@@ -864,7 +867,7 @@ theorem solution
         (𝔛.comp A hA ρ hρ 1).base ((pullback.snd (𝔛.comp A hA ρ hρ 0) (𝔛.comp A hA ρ hρ 1)).base n) := by
       rw [pullback.condition]; rfl
     rw [hcond]
-    first | simpa only [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] using hsp | exact hsp | (simp only [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] at hsp; exact hsp)
+    first | simpa only [Scheme.Hom.comp_base, Function.comp_apply] using hsp | exact hsp | (simp only [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] at hsp; exact hsp)
 
   have h94 :=
     (ModularCurve.XHDRModelAtP.readA_mem_integers_and_residue_eq_restrict_comp_of_mem p M H hpM hpM2 hHp hj 𝔛 A hA ρ hρ
@@ -872,7 +875,7 @@ theorem solution
   have hg₁ := h94.choose_spec.1.choose
   have h₂' := h94.choose
   have hres' := h94.choose_spec.1.choose_spec
-  simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at h₂' hres'
+  simp only [Function.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at h₂' hres'
 
   have hread : (𝔛.Meta.ffEquiv.symm (𝔛.Meta.C.germToFunctionField (gA ⁻¹ᵁ (Cartier.q ρO ρ ιA hιAρ ⁻¹ᵁ (U₀.ι ''ᵁ ⊤))) ((gA.app (Cartier.q ρO ρ ιA hιAρ ⁻¹ᵁ (U₀.ι ''ᵁ ⊤))).hom (((Cartier.q ρO ρ ιA hιAρ).app (U₀.ι ''ᵁ ⊤)).hom ((U₀.ι.appIso ⊤).inv.hom (f.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial.CrossingQuotient ↥(A.comap (algebraMap ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ))) (((p : ℕ) : ↥(A.comap (algebraMap ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ)))) ^ e')))).inv.hom (MvPolynomial.CrossingQuotient.V (((p : ℕ) : ↥(A.comap (algebraMap ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ)))) ^ e'))))))))) = (𝔛.Meta.ffEquiv.symm ((𝔛.Meta.C.presheaf.germ (𝔛.eeta ⁻¹ᵁ ((pullback.map (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom (algebraMap (R p) (AlgebraicClosure ℚ)))) (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom ρ)) (𝟙 _) (Spec.map (CommRingCat.ofHom A.subtype)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hρ])) ⁻¹ᵁ (Cartier.q ρO ρ ιA hιAρ ⁻¹ᵁ (U₀.ι ''ᵁ ⊤)))) (genericPoint 𝔛.Meta.C) hgen').hom ((𝔛.eeta.app ((pullback.map (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom (algebraMap (R p) (AlgebraicClosure ℚ)))) (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom ρ)) (𝟙 _) (Spec.map (CommRingCat.ofHom A.subtype)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hρ])) ⁻¹ᵁ (Cartier.q ρO ρ ιA hιAρ ⁻¹ᵁ (U₀.ι ''ᵁ ⊤)))).hom (((pullback.map (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom (algebraMap (R p) (AlgebraicClosure ℚ)))) (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom ρ)) (𝟙 _) (Spec.map (CommRingCat.ofHom A.subtype)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hρ])).app (Cartier.q ρO ρ ιA hιAρ ⁻¹ᵁ (U₀.ι ''ᵁ ⊤))).hom (((Cartier.q ρO ρ ιA hιAρ).app (U₀.ι ''ᵁ ⊤)).hom ((U₀.ι.appIso ⊤).inv.hom (f.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial.CrossingQuotient ↥(A.comap (algebraMap ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ))) (((p : ℕ) : ↥(A.comap (algebraMap ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ)))) ^ e')))).inv.hom (MvPolynomial.CrossingQuotient.V (((p : ℕ) : ↥(A.comap (algebraMap ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ)))) ^ e')))))))))) :=
     congrArg 𝔛.Meta.ffEquiv.symm (CartierGeneric.germToFunctionField_app_of_eq_comp gA 𝔛.eeta _ hgAeq _ hgen' _)
@@ -897,7 +900,7 @@ theorem solution
     refine Specializes.mem_open ?_ (Cartier.q ρO ρ ιA hιAρ ⁻¹ᵁ (U₀.ι ''ᵁ ⊤)).isOpen hnU
     have hsp := (𝔛.efib_genericPoint_specializes A hA ρ hρ (pullback.fst (𝔛.comp A hA ρ hρ 0) (𝔛.comp A hA ρ hρ 1) n)).map
       (𝔛.comp A hA ρ hρ 0 ≫ (bcMap (ΓM M H) hj ρ (IsLocalRing.residue ↥A) rfl)).base.hom.continuous
-    first | simpa only [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] using hsp | exact hsp | (simp only [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] at hsp; exact hsp)
+    first | simpa only [Scheme.Hom.comp_base, Function.comp_apply] using hsp | exact hsp | (simp only [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] at hsp; exact hsp)
 
   have h94i :=
     (ModularCurve.XHDRModelAtP.readA_mem_integers_and_residue_eq_restrict_comp_of_mem p M H hpM hpM2 hHp hj 𝔛 A hA ρ hρ
@@ -905,7 +908,7 @@ theorem solution
   have hg₀ := h94i.choose_spec.1.choose
   have h₁' := h94i.choose
   have hres₁' := h94i.choose_spec.1.choose_spec
-  simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at h₁' hres₁'
+  simp only [Function.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at h₁' hres₁'
 
   have hreadU : (𝔛.Meta.ffEquiv.symm (𝔛.Meta.C.germToFunctionField (gA ⁻¹ᵁ (Cartier.q ρO ρ ιA hιAρ ⁻¹ᵁ (U₀.ι ''ᵁ ⊤))) ((gA.app (Cartier.q ρO ρ ιA hιAρ ⁻¹ᵁ (U₀.ι ''ᵁ ⊤))).hom (((Cartier.q ρO ρ ιA hιAρ).app (U₀.ι ''ᵁ ⊤)).hom ((U₀.ι.appIso ⊤).inv.hom (f.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial.CrossingQuotient ↥(A.comap (algebraMap ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ))) (((p : ℕ) : ↥(A.comap (algebraMap ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ)))) ^ e')))).inv.hom (MvPolynomial.CrossingQuotient.U (((p : ℕ) : ↥(A.comap (algebraMap ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ)))) ^ e'))))))))) = (𝔛.Meta.ffEquiv.symm ((𝔛.Meta.C.presheaf.germ (𝔛.eeta ⁻¹ᵁ ((pullback.map (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom (algebraMap (R p) (AlgebraicClosure ℚ)))) (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom ρ)) (𝟙 _) (Spec.map (CommRingCat.ofHom A.subtype)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hρ])) ⁻¹ᵁ (Cartier.q ρO ρ ιA hιAρ ⁻¹ᵁ (U₀.ι ''ᵁ ⊤)))) (genericPoint 𝔛.Meta.C) hgen').hom ((𝔛.eeta.app ((pullback.map (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom (algebraMap (R p) (AlgebraicClosure ℚ)))) (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom ρ)) (𝟙 _) (Spec.map (CommRingCat.ofHom A.subtype)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hρ])) ⁻¹ᵁ (Cartier.q ρO ρ ιA hιAρ ⁻¹ᵁ (U₀.ι ''ᵁ ⊤)))).hom (((pullback.map (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom (algebraMap (R p) (AlgebraicClosure ℚ)))) (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom ρ)) (𝟙 _) (Spec.map (CommRingCat.ofHom A.subtype)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hρ])).app (Cartier.q ρO ρ ιA hιAρ ⁻¹ᵁ (U₀.ι ''ᵁ ⊤))).hom (((Cartier.q ρO ρ ιA hιAρ).app (U₀.ι ''ᵁ ⊤)).hom ((U₀.ι.appIso ⊤).inv.hom (f.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial.CrossingQuotient ↥(A.comap (algebraMap ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ))) (((p : ℕ) : ↥(A.comap (algebraMap ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ)))) ^ e')))).inv.hom (MvPolynomial.CrossingQuotient.U (((p : ℕ) : ↥(A.comap (algebraMap ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ)))) ^ e')))))))))) :=
     congrArg 𝔛.Meta.ffEquiv.symm (CartierGeneric.germToFunctionField_app_of_eq_comp gA 𝔛.eeta _ hgAeq _ hgen' _)

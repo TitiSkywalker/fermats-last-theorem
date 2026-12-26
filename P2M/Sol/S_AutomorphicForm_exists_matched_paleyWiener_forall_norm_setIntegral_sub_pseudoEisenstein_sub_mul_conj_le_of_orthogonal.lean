@@ -1,44 +1,37 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ResidualSpan
-import Definitions.Def_NumberField_NormPowChar
-import Mathlib
-import Theorems.Thm_AutomorphicForm_paleyWiener_levelTypeAverage_and_pseudoEisenstein_levelTypeAverage_eq_and_residualProjection_of_kernel_maximalCompact_detOne
-import Theorems.Thm_AutomorphicForm_exists_isSlabProfile_eLpNorm_sub_pseudoEisenstein_lt_of_forall_setIntegral_eq_zero_slab
-import Theorems.Thm_AutomorphicForm_PseudoEisensteinSlab_eLpNorm_pseudoEisenstein_le_of_adelicHeight_mem_Icc
-import Theorems.Thm_AutomorphicForm_isAutomorphicFnAt_pseudoEisenstein_slab
-import Theorems.Thm_AutomorphicForm_exists_isAutomorphicFnAt_residualProjection_of_isAutomorphicFnAt_canonicalTruncationDomain
-import Theorems.Thm_AutomorphicForm_exists_forall_eq_mul_normPowChar_and_eq_mul_normPowChar_inv_of_pairs_of_exists_isInducedSection
-import Theorems.Thm_AutomorphicForm_exists_isSlabProfile_paleyWiener_eLpNorm_sub_restrict_rationalTorusUnipotentQuotient_lt_of_isSlabProfile
-import Theorems.Thm_AutomorphicForm_setIntegral_levelTypeAverage_mul_conj_eq_and_eLpNorm_levelTypeAverage_le_of_isAutomorphicFnAt_of_idempotent_kernel_maximalCompact
-import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
-import Theorems.Thm_AutomorphicForm_finite_support_pseudoEisenstein_summand
-import Theorems.Thm_AutomorphicForm_eLpNorm_residualProjection_le_eLpNorm_sub_of_forall_setIntegral_mul_conj_eq_zero
-import Theorems.Thm_AutomorphicForm_levelTypeAverage_ae_eq_self_of_isAutomorphicFnAt_of_mem_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_exists_isInducedSection_swap_ne_zero_of_isInducedSection_family_principalLevel_archCutSubmodule_of_apply_ne_zero
-import Theorems.Thm_AutomorphicForm_exists_continuous_idempotent_kernel_maximalCompact_comm_rowIsometry_levelTypeAverage_eq_self_and_mem_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_mem_span_chiDet_continuous_of_mem_residualSpan_of_isAutomorphicFnAt
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_ResidualSpan
+public import Definitions.Def_NumberField_NormPowChar
+public import Theorems.Thm_AutomorphicForm_paleyWiener_levelTypeAverage_and_pseudoEisenstein_levelTypeAverage_eq_and_residualProjection_of_kernel_maximalCompact_detOne
+public import Theorems.Thm_AutomorphicForm_exists_isSlabProfile_eLpNorm_sub_pseudoEisenstein_lt_of_forall_setIntegral_eq_zero_slab
+public import Theorems.Thm_AutomorphicForm_PseudoEisensteinSlab_eLpNorm_pseudoEisenstein_le_of_adelicHeight_mem_Icc
+public import Theorems.Thm_AutomorphicForm_exists_isAutomorphicFnAt_residualProjection_of_isAutomorphicFnAt_canonicalTruncationDomain
+public import Theorems.Thm_AutomorphicForm_exists_forall_eq_mul_normPowChar_and_eq_mul_normPowChar_inv_of_pairs_of_exists_isInducedSection
+public import Theorems.Thm_AutomorphicForm_exists_isSlabProfile_paleyWiener_eLpNorm_sub_restrict_rationalTorusUnipotentQuotient_lt_of_isSlabProfile
+public import Theorems.Thm_AutomorphicForm_setIntegral_levelTypeAverage_mul_conj_eq_and_eLpNorm_levelTypeAverage_le_of_isAutomorphicFnAt_of_idempotent_kernel_maximalCompact
+public import Theorems.Thm_AutomorphicForm_eLpNorm_residualProjection_le_eLpNorm_sub_of_forall_setIntegral_mul_conj_eq_zero
+public import Theorems.Thm_AutomorphicForm_levelTypeAverage_ae_eq_self_of_isAutomorphicFnAt_of_mem_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_exists_isInducedSection_swap_ne_zero_of_isInducedSection_family_principalLevel_archCutSubmodule_of_apply_ne_zero
+public import Theorems.Thm_AutomorphicForm_exists_continuous_idempotent_kernel_maximalCompact_comm_rowIsometry_levelTypeAverage_eq_self_and_mem_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_mem_span_chiDet_continuous_of_mem_residualSpan_of_isAutomorphicFnAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_matched_paleyWiener_forall_norm_setIntegral_sub_pseudoEisenstein_sub_mul_conj_le_of_orthogonal
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.fnTwist_zero AutomorphicForm.fnTwist_apply
@@ -144,7 +137,7 @@ theorem weak_estimate (μ : Measure α) (ue θ₀ θ₁ p₀ v Pθ Pp Pv : α �
     ENNReal.toReal_le_of_le_ofReal hε.le hFle
   have hvreal : (eLpNorm v 2 μ).toReal ≤ 1 := by
     have := ENNReal.toReal_mono ENNReal.one_ne_top hv1
-    simpa using this
+    exact this
   calc ‖∫ a, (ue a - θ₀ a + p₀ a) * conj (v a) ∂μ‖
       ≤ (eLpNorm (fun a => ue a - θ₀ a + p₀ a) 2 μ).toReal * (eLpNorm v 2 μ).toReal := hcs
     _ ≤ ε * 1 := mul_le_mul hFreal hvreal ENNReal.toReal_nonneg hε.le
@@ -365,7 +358,7 @@ theorem solution
       have hp : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp p.2
       have hp0 : (p : ℤ) ≠ 0 := hp.ne_zero
       haveI hmax : (Ideal.span {(p : ℤ)}).IsMaximal :=
-        ((Ideal.span_singleton_prime hp0).mpr hp).isMaximal (by simpa [Ideal.span_singleton_eq_bot] using hp0)
+        ((Ideal.span_singleton_prime hp0).mpr hp).isMaximal (by simpa using hp0)
       obtain ⟨Q, hQmax, hQ⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral (S := 𝓞 K)
         (Ideal.span {(p : ℤ)}) (le_trans hker bot_le)
       have hQbot : Q ≠ ⊥ := Ring.ne_bot_of_isMaximal_of_not_isField hQmax (RingOfIntegers.not_isField K)
@@ -377,7 +370,7 @@ theorem solution
       rw [hpq, hvp q] at h
       have h' : Associated (q : ℤ) (p : ℤ) := Ideal.span_singleton_eq_span_singleton.mp h
       have hn : (q : ℤ).natAbs = (p : ℤ).natAbs := Int.natAbs_eq_iff_associated.mpr h'
-      exact Subtype.ext (by simpa using hn.symm)
+      exact Subtype.ext (hn.symm)
     haveI : Infinite Nat.Primes := Set.infinite_coe_iff.mpr Nat.infinite_setOf_prime
     haveI : Infinite (HeightOneSpectrum (𝓞 K)) := Infinite.of_injective vp hinj
     have hfin : Finite (HeightOneSpectrum (𝓞 K)) :=
@@ -511,7 +504,7 @@ theorem solution
         · have : P (c • f) = c • P f := by
             funext g
             rw [Pi.smul_apply, hP, hP, smul_eq_mul, ← integral_const_mul]
-            congr 1; funext k; simp only [Pi.smul_apply, smul_eq_mul]; ring
+            congr 1; funext k; simp only [Pi.smul_apply]; ring
           rw [this]; exact Submodule.smul_mem _ _ ih.2
     exact (key h hspan).2
 
@@ -608,7 +601,7 @@ theorem solution
         ∫ t : ℝ, Pψf i.1 ((σ' : ℂ) + (t : ℂ) * Complex.I) g = 0 := by
       refine Finset.sum_eq_zero (fun i _ => ?_)
       simp [hdrop i.1 i.2]
-    simp only [Pψf] at h0 ⊢
+    simp only at h0 ⊢
     rw [h0, add_zero]
   ·
     intro v hv hvN hvt hv1
@@ -662,7 +655,7 @@ theorem solution
           ENNReal.ofReal δ := hψlt
       have hCδ : ((C : ℝ) + 1) * δ = ε / 4 := by
         rw [hδ]; field_simp
-      have hCδ' : (C : ℝ) * δ ≤ ε / 4 := by nlinarith [hδpos, C.coe_nonneg]
+      have hCδ' : (C : ℝ) * δ ≤ ε / 4 := by linarith [hδpos, C.coe_nonneg]
       calc eLpNorm (AutomorphicForm.pseudoEisenstein K (φ₁ - ψ₀)) 2 ((adelicGLHaar (Fin 2) (𝓞 K) K).restrict (AutomorphicForm.canonicalTruncationDomain K α β))
           ≤ (C : ENNReal) * eLpNorm (fun q : AutomorphicForm.RationalTorusUnipotentQuotient K => (φ₁ - ψ₀) q.out) 2
               ((AutomorphicForm.rationalTorusUnipotentQuotientMeasure K).restrict

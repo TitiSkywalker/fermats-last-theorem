@@ -1,13 +1,13 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_NumberField_AdelicBox_lintegral_pi_pureTensor_two_eq_sq_mul_lintegral_pi_volume_mul_lintegral_pi
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Theorems.Thm_NumberField_AdelicBox_lintegral_pi_pureTensor_two_eq_sq_mul_lintegral_pi_volume_mul_lintegral_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_schwartzMap_mul_indicator_mem_schwartzBruhat2_and_lintegral_pairHaar_ne_zero_and_ne_top
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -110,7 +110,7 @@ theorem lintegral_G_ne_zero (hg : ∀ y, 0 ≤ (g y).re ∧ (g y).im = 0) (hg0 :
   have hre : 0 < (g y₀).re := by
     rcases (hg y₀).1.lt_or_eq with h | h
     · exact h
-    · exact absurd (Complex.ext (by simpa using h.symm) (by simpa using (hg y₀).2)) hy₀
+    · exact absurd (Complex.ext (h.symm) ((hg y₀).2)) hy₀
 
   set c : ℝ := (g y₀).re / 2 with hc
   have hcpos : 0 < c := by positivity

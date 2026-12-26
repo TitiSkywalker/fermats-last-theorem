@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_BaseChange
-import Theorems.Thm_PDivisibleGroup_ker_cotangentMap_eq_smul_top_and_smul_top_eq_bot
-import Theorems.Thm_PDivisibleGroup_cotangentBaseChange_bijective
-import Theorems.Thm_IsLocalRing_exists_le_maximalIdeal_pow_of_antitone_of_iInf_eq_bot
-import Theorems.Thm_IsLocalRing_exists_mvPowerSeries_algHom_apply_X_eq_and_surjective_of_span
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
-import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import Theorems.Thm_PDivisibleGroup_finrank_level_quotient_span_pow_eq_pow_mul_finrank_cotangent_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_BaseChange
+public import Theorems.Thm_PDivisibleGroup_ker_cotangentMap_eq_smul_top_and_smul_top_eq_bot
+public import Theorems.Thm_PDivisibleGroup_cotangentBaseChange_bijective
+public import Theorems.Thm_IsLocalRing_exists_le_maximalIdeal_pow_of_antitone_of_iInf_eq_bot
+public import Theorems.Thm_IsLocalRing_exists_mvPowerSeries_algHom_apply_X_eq_and_surjective_of_span
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
+public import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
+public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+public import Theorems.Thm_PDivisibleGroup_finrank_level_quotient_span_pow_eq_pow_mul_finrank_cotangent_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_free_cotangent_of_isArtinianRing_of_pow_eq_zero
 attribute [-instance] PDivisibleGroup.Points.instAddCommGroup PDivisibleGroup.Points.instInhabited PDivisibleGroup.Point.instCommGroup PDivisibleGroup.pointsDirectedSystem PDivisibleGroup.Points.instDistribMulAction PDivisibleGroup.Point.instCommMonoid TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instFinite MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra HopfAlgebra.HopfKerHopf.instHopfAlgebra
 attribute [-instance] HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
@@ -82,10 +87,10 @@ theorem ker_εQ : RingHom.ker (εQ ε) = Icirc ε := by
   apply le_antisymm
   · intro x hx
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
-    exact Ideal.mem_map_of_mem _ (by simpa using hx)
+    exact Ideal.mem_map_of_mem _ (hx)
   · rw [Icirc, Ideal.map_le_iff_le_comap]
     intro a ha
-    simpa using ha
+    exact ha
 
 theorem mem_Icirc_iff (x : Q ε) : x ∈ Icirc ε ↔ εQ ε x = 0 := by
   rw [← ker_εQ, RingHom.mem_ker]

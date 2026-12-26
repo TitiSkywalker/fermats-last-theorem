@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Definitions.Def_ModularCurve_TateFormal
-import Definitions.Def_ModularCurve_TateOrigin
-import Theorems.Thm_WeierstrassCurve_coeff_invariantDifferential_eq_hasseInvariant
-import Theorems.Thm_ModularCurve_one_add_single_mul_derivative_tateOriginX
-import Theorems.Thm_ModularCurve_tateOrigin_equation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Definitions.Def_ModularCurve_TateFormal
+public import Definitions.Def_ModularCurve_TateOrigin
+public import Theorems.Thm_WeierstrassCurve_coeff_invariantDifferential_eq_hasseInvariant
+public import Theorems.Thm_ModularCurve_one_add_single_mul_derivative_tateOriginX
+public import Theorems.Thm_ModularCurve_tateOrigin_equation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_hasseInvariant_tatePowerSeries_map
 attribute [-instance] ModularCurve.instIsElliptic_tateBase
 attribute [-simp] ModularCurve.tateUnivCurve_a₂ ModularCurve.tateUnivCurve_a₃ ModularCurve.tateUnivCurve_a₆ ModularCurve.nonToricPoint_fst ModularCurve.toricPoint_snd ModularCurve.tateUnivCurve_a₁ ModularCurve.nonToricPoint_snd ModularCurve.tateUnivCurve_a₄ ModularCurve.toricPoint_fst ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero
@@ -27,13 +32,13 @@ theorem main (q : ℕ) [Fact q.Prime] (hq : q ≠ 2) :
     refine charP_of_injective_ringHom (f := PowerSeries.C (R := ZMod q)) ?_ q
     intro a b h
     have := congrArg PowerSeries.constantCoeff h
-    simpa using this
+    exact this
   set W : WeierstrassCurve (PowerSeries (ZMod q)) := ModularCurve.tatePowerSeries.map (PowerSeries.map (Int.castRingHom (ZMod q))) with hW
-  have ha₁ : W.a₁ = 1 := by simp [hW, WeierstrassCurve.map]
-  have ha₂ : W.a₂ = 0 := by simp [hW, WeierstrassCurve.map]
-  have ha₃ : W.a₃ = 0 := by simp [hW, WeierstrassCurve.map]
-  have ha₄ : W.a₄ = PowerSeries.map (Int.castRingHom (ZMod q)) tateA4 := by simp [hW, WeierstrassCurve.map]
-  have ha₆ : W.a₆ = PowerSeries.map (Int.castRingHom (ZMod q)) tateA6 := by simp [hW, WeierstrassCurve.map]
+  have ha₁ : W.a₁ = 1 := by simp [hW]
+  have ha₂ : W.a₂ = 0 := by simp [hW]
+  have ha₃ : W.a₃ = 0 := by simp [hW]
+  have ha₄ : W.a₄ = PowerSeries.map (Int.castRingHom (ZMod q)) tateA4 := by simp [hW]
+  have ha₆ : W.a₆ = PowerSeries.map (Int.castRingHom (ZMod q)) tateA6 := by simp [hW]
   set x := tateOriginX (ZMod q) with hx
   set y := tateOriginY (ZMod q) with hy
 

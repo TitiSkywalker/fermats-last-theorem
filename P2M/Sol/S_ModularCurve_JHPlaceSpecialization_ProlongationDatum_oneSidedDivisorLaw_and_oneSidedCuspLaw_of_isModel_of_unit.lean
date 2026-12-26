@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_ProlongationDatum_oneSidedDivisorLaw_and_oneSidedCuspLaw_of_isModel_of_unit
 
 set_option autoImplicit false
@@ -50,7 +55,7 @@ theorem jl_residue_zpow (S : ValuationSubring FM) (res : S →+* Fb) {u : FM} (h
   cases j with
   | ofNat n =>
       have e : (⟨u ^ (Int.ofNat n), jl_zpow_mem S hu hu' (Int.ofNat n)⟩ : S) = ⟨u, hu⟩ ^ n :=
-        Subtype.ext (by simp [Int.ofNat_eq_natCast, zpow_natCast])
+        Subtype.ext (by simp [zpow_natCast])
       rw [e, map_pow, Int.ofNat_eq_natCast, zpow_natCast]
   | negSucc n =>
       have e : (⟨u ^ (Int.negSucc n), jl_zpow_mem S hu hu' (Int.negSucc n)⟩ : S) = ⟨u⁻¹, hu'⟩ ^ (n + 1) :=

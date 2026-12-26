@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_FrobeniusDensity_PrimeSums
-import Definitions.Def_NumberField_PrimeNormSums
-import Theorems.Thm_FrobeniusDensity_tailSum_le
-import Theorems.Thm_NumberField_exists_forall_abs_tsum_absNorm_rpow_neg_sub_inv_finrank_mul_log_le_of_isCyclotomicExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FrobeniusDensity_PrimeSums
+public import Definitions.Def_NumberField_PrimeNormSums
+public import Theorems.Thm_FrobeniusDensity_tailSum_le
+public import Theorems.Thm_NumberField_exists_forall_abs_tsum_absNorm_rpow_neg_sub_inv_finrank_mul_log_le_of_isCyclotomicExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_sub_mul_log_le_tsum_ncard_isArithFrobAt_of_isCyclotomicExtension
 attribute [-instance] Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 
@@ -170,7 +175,7 @@ theorem exists_isArithFrobAt_int [IsGalois E L] {ζ : L} (hζ : IsPrimitiveRoot 
   have hφζ : φ ζ = ζ ^ p := by
     have h := congrArg (fun x : 𝓞 L => (x : L)) hφζ'
     simp only [map_pow] at h
-    simp [hζ'def, hζ.coe_toInteger] at h
+    simp [hζ'def] at h
     exact h
 
   have hφτ : φ = τ := algEquiv_eq_of_apply_eq m hζ (hφζ.trans hτ.symm)

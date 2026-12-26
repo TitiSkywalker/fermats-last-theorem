@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_X0ModL
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_X0ModL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finiteDimensional_and_finrank_adjoin_le_of_eq_coeffMap
 
 set_option autoImplicit false
@@ -89,7 +93,7 @@ theorem linearIndependent_coeffMap {ι : Type*} {v : ι → LaurentSeries K₀} 
   have hcoeff : ∀ n : ℤ, ∑ j ∈ s, c j * φ ((v j).coeff n) = 0 := by
     intro n
     have := congrArg (fun x : LaurentSeries K => x.coeff n) hsum
-    simpa [HahnSeries.coeff_sum, coeff_smul', coeffMap_coeff] using this
+    simpa [HahnSeries.coeff_sum, coeff_smul'] using this
   have hbi : LinearIndependent K₀ (fun l' => (b l' : K)) :=
     b.linearIndependent.map' W.subtype (Submodule.ker_subtype W)
   have hv' : LinearIndependent K₀ (fun j : s => v j) := hv.comp _ Subtype.val_injective
@@ -217,7 +221,7 @@ theorem linearIndependent_iota {ι : Type*} [Fintype ι] (v : ι → E₀)
   let P : ι → K[X] := fun i => r' i * ∏ j ∈ Finset.univ.erase i, s' j
   have hPc : ∀ i, Polynomial.aeval (x : E) (P i) = (c i : E) * Polynomial.aeval (x : E) D := by
     intro i
-    simp only [P, D]
+    simp only [P]
     rw [map_mul, ← hrs', mul_assoc, ← map_mul, Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
 
   have hrel : ∑ i, Polynomial.aeval (x : E) (P i) • (iota φ Γ (v i) : E) = 0 := by

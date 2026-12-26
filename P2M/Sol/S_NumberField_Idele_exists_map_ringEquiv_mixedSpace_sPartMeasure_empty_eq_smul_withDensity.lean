@@ -1,12 +1,12 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_AdelicTraceFin
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.RingTheory.Complex
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.Analysis.Normed.Ring.Units
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_exists_map_ringEquiv_mixedSpace_sPartMeasure_empty_eq_smul_withDensity
 
 set_option autoImplicit false
@@ -108,7 +108,7 @@ theorem volume_compl_U : volume (U K)ᶜ = 0 := by
   · let L : M K →ₗ[ℝ] ℂ := (LinearMap.proj w).comp (LinearMap.snd ℝ _ _)
     have hS : ((LinearMap.ker L : Submodule ℝ (M K)) : Set (M K)) = {z : M K | z.2 w = 0} := by
       ext z
-      simp only [SetLike.mem_coe, LinearMap.mem_ker, Set.mem_setOf_eq]
+      simp only [SetLike.mem_coe, LinearMap.mem_ker]
       rfl
     have hne : LinearMap.ker L ≠ ⊤ := by
       intro h
@@ -270,7 +270,7 @@ theorem isCompact_idBox (R : ℝ) : IsCompact (idBox K R) := by
     Units.isClosedEmbedding_embedProduct.isCompact_preimage (hC.prod (hC.image MulOpposite.continuous_op))
   have heq : idBox K R = (Units.embedProduct (AdeleRing (𝓞 K) K)) ⁻¹' (C ×ˢ (MulOpposite.op '' C)) := by
     ext a
-    simp only [idBox, hCdef, Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod,
+    simp only [hCdef, Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod,
       Set.mem_image]
     constructor
     · rintro ⟨h1, h2, h3, h4⟩

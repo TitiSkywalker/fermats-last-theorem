@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_lowering_fderiv_mul_rotation_eq_exp_mul_of_weight
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ def adS (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := Real.sin (2 * θ) • matH + 
 theorem det_rot (θ : ℝ) : (rot θ).det = 1 := by
   have h : Real.cos θ * Real.cos θ + Real.sin θ * Real.sin θ = 1 := by
     rw [← sq, ← sq]; exact Real.cos_sq_add_sin_sq θ
-  simp [rot, Matrix.det_fin_two]
+  simp [rot]
   linarith
 
 theorem adH_mul_rot (θ : ℝ) : adH θ * rot θ = rot θ * matH := by
@@ -35,7 +41,7 @@ theorem adH_mul_rot (θ : ℝ) : adH θ * rot θ = rot θ * matH := by
   have hs : Real.sin (2 * θ) = 2 * Real.sin θ * Real.cos θ := Real.sin_two_mul θ
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [adH, rot, matH, matS, Matrix.mul_apply, Fin.sum_univ_two, hc, hs] <;> nlinarith [hcθ, hsθ, h1]
+    simp [adH, rot, matH, matS, Matrix.mul_apply, hc, hs] <;> linarith [hcθ, hsθ, h1]
 
 theorem adS_mul_rot (θ : ℝ) : adS θ * rot θ = rot θ * matS := by
   have h1 := Real.sin_sq_add_cos_sq θ
@@ -45,7 +51,7 @@ theorem adS_mul_rot (θ : ℝ) : adS θ * rot θ = rot θ * matS := by
   have hs : Real.sin (2 * θ) = 2 * Real.sin θ * Real.cos θ := Real.sin_two_mul θ
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [adS, rot, matH, matS, Matrix.mul_apply, Fin.sum_univ_two, hc, hs] <;> nlinarith [hcθ, hsθ, h1]
+    simp [adS, rot, matH, matS, Matrix.mul_apply, hc, hs] <;> linarith [hcθ, hsθ, h1]
 
 def rmul (θ : ℝ) : (Fin 2 → Fin 2 → ℝ) →L[ℝ] (Fin 2 → Fin 2 → ℝ) :=
   LinearMap.toContinuousLinearMap
@@ -124,7 +130,7 @@ theorem main (F : (Fin 2 → Fin 2 → ℝ) → ℂ) (k : ℤ)
   have hevalH : L₁ ((m * rot θ) * matH) = Complex.exp (Complex.I * k * θ) * L₀ (m * adH θ) := by
     have h := congrArg (fun T : (Fin 2 → Fin 2 → ℝ) →L[ℝ] ℂ => T (m * adH θ)) hLeq
     simp only [ContinuousLinearMap.coe_comp', Function.comp_apply, ContinuousLinearMap.coe_smul',
-      Pi.smul_apply, smul_eq_mul] at h
+      smul_eq_mul] at h
     rw [rmul_apply] at h
     have hmat : (m * adH θ) * rot θ = (m * rot θ) * matH := by
       rw [Matrix.mul_assoc, adH_mul_rot, ← Matrix.mul_assoc]
@@ -133,7 +139,7 @@ theorem main (F : (Fin 2 → Fin 2 → ℝ) → ℂ) (k : ℤ)
   have hevalS : L₁ ((m * rot θ) * matS) = Complex.exp (Complex.I * k * θ) * L₀ (m * adS θ) := by
     have h := congrArg (fun T : (Fin 2 → Fin 2 → ℝ) →L[ℝ] ℂ => T (m * adS θ)) hLeq
     simp only [ContinuousLinearMap.coe_comp', Function.comp_apply, ContinuousLinearMap.coe_smul',
-      Pi.smul_apply, smul_eq_mul] at h
+      Pi.smul_apply] at h
     rw [rmul_apply] at h
     have hmat : (m * adS θ) * rot θ = (m * rot θ) * matS := by
       rw [Matrix.mul_assoc, adS_mul_rot, ← Matrix.mul_assoc]
@@ -149,12 +155,12 @@ theorem main (F : (Fin 2 → Fin 2 → ℝ) → ℂ) (k : ℤ)
     have : m * adH θ = Real.cos (2 * θ) • (m * matH) - Real.sin (2 * θ) • (m * matS) := by
       simp [adH, Matrix.mul_sub]
     rw [hL₀M, this, map_sub, LinearMap.map_smul, LinearMap.map_smul, ← hL₀M, ← hL₀M]
-    simp [Complex.real_smul]
+    simp
   have hS : L₀ (m * adS θ) = (Real.sin (2 * θ) : ℂ) * L₀ (m * matH) + (Real.cos (2 * θ) : ℂ) * L₀ (m * matS) := by
     have : m * adS θ = Real.sin (2 * θ) • (m * matH) + Real.cos (2 * θ) • (m * matS) := by
       simp [adS, Matrix.mul_add]
     rw [hL₀M, this, map_add, LinearMap.map_smul, LinearMap.map_smul, ← hL₀M, ← hL₀M]
-    simp [Complex.real_smul]
+    simp
   rw [hevalH, hevalS, hH, hS, ← exp_mul_cos_sub k θ]
   linear_combination
     (-(1 : ℂ) / 2 * Complex.exp (Complex.I * k * θ) * (Real.sin (2 * θ) : ℂ) * L₀ (m * matS)) * Complex.I_sq

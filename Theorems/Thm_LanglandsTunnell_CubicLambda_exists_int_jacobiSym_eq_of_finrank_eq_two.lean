@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicLambda_exists_int_jacobiSym_eq_of_finrank_eq_two
+module
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicLambda_exists_int_jacobiSym_eq_of_finrank_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

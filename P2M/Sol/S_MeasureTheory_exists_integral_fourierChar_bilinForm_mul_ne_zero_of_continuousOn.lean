@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-import Theorems.Thm_VectorFourier_ae_eq_zero_of_integrable_of_forall_fourierIntegral_eq_zero
-import P2M.Util
+module
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import Theorems.Thm_VectorFourier_ae_eq_zero_of_integrable_of_forall_fourierIntegral_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_integral_fourierChar_bilinForm_mul_ne_zero_of_continuousOn
 
 set_option autoImplicit false

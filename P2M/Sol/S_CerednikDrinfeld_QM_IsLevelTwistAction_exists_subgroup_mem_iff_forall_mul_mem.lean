@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsLevelTwistAction_exists_subgroup_mem_iff_forall_mul_mem
 
 set_option autoImplicit false

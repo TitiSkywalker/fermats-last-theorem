@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_bijective_primes_chartAlgInf_localization_iff_of_algEquiv_apply_eq
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ theorem zero_mem_M : (0 : T) ∈ M B y := ⟨0, 1, one_notMem B y, y.zero_mem, b
 theorem coe_mem_M_iff (b : ↥B) : (b : T) ∈ M B y ↔ b ∈ y := by
   constructor
   · rintro ⟨g, h, hh, hg, e⟩
-    have : b * h = g := Subtype.ext (by simpa using e)
+    have : b * h = g := Subtype.ext (e)
     have hbh : b * h ∈ y := this ▸ hg
     exact (hy.mem_or_mem hbh).resolve_right hh
   · intro hb; exact ⟨b, 1, one_notMem B y, hb, by simp⟩
@@ -51,7 +57,7 @@ theorem add_mem_L {f₁ f₂ : T} (h₁ : f₁ ∈ L B y) (h₂ : f₂ ∈ L B y
   obtain ⟨g₁, k₁, hk₁, e₁⟩ := h₁
   obtain ⟨g₂, k₂, hk₂, e₂⟩ := h₂
   refine ⟨g₁ * k₂ + g₂ * k₁, k₁ * k₂, fun hk => (hy.mem_or_mem hk).elim hk₁ hk₂, ?_⟩
-  simp only [Subalgebra.coe_mul, Subalgebra.coe_add]
+  simp only [Subalgebra.coe_mul]
   calc (f₁ + f₂) * ((k₁ : T) * k₂) = (f₁ * k₁) * k₂ + (f₂ * k₂) * k₁ := by ring
     _ = g₁ * k₂ + g₂ * k₁ := by rw [e₁, e₂]
 
@@ -68,7 +74,7 @@ theorem add_mem_M {f₁ f₂ : T} (h₁ : f₁ ∈ M B y) (h₂ : f₂ ∈ M B y
   obtain ⟨g₂, k₂, hk₂, hg₂, e₂⟩ := h₂
   refine ⟨g₁ * k₂ + g₂ * k₁, k₁ * k₂, fun hk => (hy.mem_or_mem hk).elim hk₁ hk₂,
     y.add_mem (y.mul_mem_right _ hg₁) (y.mul_mem_right _ hg₂), ?_⟩
-  simp only [Subalgebra.coe_mul, Subalgebra.coe_add]
+  simp only [Subalgebra.coe_mul]
   calc (f₁ + f₂) * ((k₁ : T) * k₂) = (f₁ * k₁) * k₂ + (f₂ * k₂) * k₁ := by ring
     _ = g₁ * k₂ + g₂ * k₁ := by rw [e₁, e₂]
 
@@ -80,7 +86,7 @@ theorem sum_mem_M {ι : Type} (s : Finset ι) (f : ι → T) (hf : ∀ i ∈ s, 
     ∑ i ∈ s, f i ∈ M B y := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using zero_mem_M B y
+  | empty => exact zero_mem_M B y
   | insert a s ha ih =>
       rw [Finset.sum_insert ha]
       exact add_mem_M B y (hf a (Finset.mem_insert_self a s)) (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
@@ -100,7 +106,7 @@ theorem inv_notMem_L_of_mem_M {f : T} (hf : f ∈ M B y) (hf0 : f ≠ 0) : f⁻�
   have : (k₁ : T) * k₂ = g₁ * g₂ := by
     calc (k₁ : T) * k₂ = (f * k₁) * (f⁻¹ * k₂) := by field_simp
       _ = g₁ * g₂ := by rw [e₁, e₂]
-  have hB : k₁ * k₂ = g₁ * g₂ := Subtype.ext (by simpa using this)
+  have hB : k₁ * k₂ = g₁ * g₂ := Subtype.ext (this)
   have : k₁ * k₂ ∈ y := hB ▸ y.mul_mem_right _ hg₁
   exact (hy.mem_or_mem this).elim hk₁ hk₂
 
@@ -128,7 +134,7 @@ theorem mem_M_iff {f : T} : f ∈ M B y ↔ f ∈ L B y ∧ (f = 0 ∨ f⁻¹ �
 
 theorem one_notMem_M : (1 : T) ∉ M B y := by
   intro h
-  have := (coe_mem_M_iff B y 1).mp (by simpa using h)
+  have := (coe_mem_M_iff B y 1).mp (h)
   exact one_notMem B y this
 
 end Basic
@@ -282,7 +288,7 @@ theorem coe_mem_L_of_swap (j j' : T) [Fact (j ≠ 0)] [Fact (j' ≠ 0)]
   intro hsy
   apply one_notMem _ y
   have h1 : (⟨s, hs⟩ : ↥(chartAlgInf A T j)) - jInvChartInf A T j * ⟨a, ha⟩ = 1 :=
-    Subtype.ext (by simp [hsa, coe_jInvChartInf])
+    Subtype.ext (by simp [hsa])
   rw [← h1]
   exact y.sub_mem hsy (y.mul_mem_right _ hjy)
 
@@ -308,7 +314,7 @@ theorem inv_mem_M_of_isIntegral (j j' : T) [Fact (j ≠ 0)] [Fact (j' ≠ 0)]
     | mul x z _ _ hx hz => exact mul_mem_L _ y hx hz
   have hjM : (j⁻¹ : T) ∈ M (chartAlgInf A T j) y := by
     have := (coe_mem_M_iff _ y (jInvChartInf A T j)).mpr hjy
-    simpa [coe_jInvChartInf] using this
+    simpa using this
 
   obtain ⟨p, hpm, hp0⟩ := hint'
   set N := p.natDegree with hN

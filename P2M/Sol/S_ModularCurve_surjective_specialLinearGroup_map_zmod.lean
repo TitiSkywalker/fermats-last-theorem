@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Data.ZMod.Basic
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.Data.Int.GCD
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 
 set_option autoImplicit false
@@ -155,5 +159,5 @@ theorem solution (N : ℕ) [NeZero N] :
   refine ⟨⟨!![α, β; γ, δ], by rw [Matrix.det_fin_two_of]; exact h1⟩, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simpa [SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply]
+    simpa [RingHom.mapMatrix_apply, Matrix.map_apply]
       using ‹_›

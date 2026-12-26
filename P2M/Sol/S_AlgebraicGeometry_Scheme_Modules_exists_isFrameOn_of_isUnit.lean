@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_isUnit
 
 set_option autoImplicit false
@@ -258,7 +263,7 @@ theorem isFrameOn_sU (ht : IsUnit t) : Scheme.Modules.IsFrameOn (sU U V t ht) U 
         rO (inf_le_inf_right V hWU) (tinv U V t ht)) := by
     intro g
     rw [L_smul, smul_val, L_map, resPairs_val, sU_val]
-    simp only [map_one, mul_one, rO_rO]
+    simp only [map_one, mul_one]
   constructor
   · intro g g' hgg'
     have h := congrArg (fun p : Γ(L U V t, W) => (p : pairs U V t W).1.1) hgg'

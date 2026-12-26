@@ -1,16 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ModularCurve_exists_regularProlongation_pair_valuationSubring_eq_or_eq_of_not_dvd
-import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ModularCurve_exists_regularProlongation_pair_valuationSubring_eq_or_eq_of_not_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_valuationSubring_pair_modularFunctionFieldFull_mul_of_not_dvd
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instFinite AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf
 attribute [-instance] AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation
@@ -53,11 +55,11 @@ theorem ϖ_eq_zero_iff (y : LaurentSeries ℤ) : ϖ p y = 0 ↔ ∀ n, (p : ℤ)
   constructor
   · intro h n
     have h1 := congrArg (fun s : LaurentSeries (ZMod p) => s.coeff n) h
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero, eq_intCast] at h1
+    simp only [HahnSeries.coeff_zero, eq_intCast] at h1
     exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp h1
   · intro h
     ext n
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero, eq_intCast]
+    simp only [HahnSeries.coeff_zero, eq_intCast]
     exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr (h n)
 
 def divCoeff (x : LaurentSeries ℤ) (d : ℤ) : LaurentSeries ℤ where
@@ -858,7 +860,7 @@ theorem ϖA_toA_ne_zero (hA : A.LiesOverPrime p) {y : LaurentSeries ℤ} (hy : �
   apply hy
   ext n
   have h1 := congrArg (fun s : LaurentSeries (IsLocalRing.ResidueField A) => s.coeff n) h0
-  simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h1
+  simp only [HahnSeries.coeff_zero] at h1
   rw [HahnSeries.coeff_zero]
   exact (map_eq_zero_iff θ θ.injective).mp h1
 
@@ -915,7 +917,7 @@ theorem emb_mem_gauss_iff (hA : A.LiesOverPrime p)
 
     have hrel' : emb N p f * emb N p uQ * ((p : ℕ) : FF) ^ b = ((p : ℕ) : FF) ^ a * emb N p uP := by
       have := congrArg (emb N p) hrel
-      simpa [map_mul, map_pow, map_natCast] using this
+      simpa [map_pow, map_natCast] using this
     obtain ⟨huPm, huPi⟩ := mem_and_inv_mem_of_primitive R₀ hmem hA hP₀ (emb N p uP)
       (by rw [coe_emb, huP]; exact coeffEmb_ιK P₀)
     obtain ⟨huQm, -⟩ := mem_and_inv_mem_of_primitive R₀ hmem hA hQ₀ (emb N p uQ)
@@ -1163,7 +1165,7 @@ theorem liesOverPrime_and_isGaussOn_extension {V : ValuationSubring FQ}
       have hdvd : ∀ i, (p : ℤ) ∣ m₀.coeff i := by
         intro i
         have := congrArg (fun q => Polynomial.coeff q i) h0
-        simp only [Polynomial.coeff_map, Polynomial.coeff_zero, eq_intCast] at this
+        simp only [Polynomial.coeff_map, Polynomial.coeff_zero] at this
         exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp this
       have hC : Polynomial.C (p : ℤ) ∣ m₀ := (Polynomial.C_dvd_iff_dvd_coeff _ _).mpr hdvd
       have hu := (Polynomial.isPrimitive_primPart m) (p : ℤ) hC
@@ -1193,7 +1195,7 @@ theorem liesOverPrime_and_isGaussOn_extension {V : ValuationSubring FQ}
     have hPt0 : Pt ≠ 0 := by
       intro hz
       have := congrArg (fun q => Polynomial.coeff q i₀) hz
-      simp only [hPt, Polynomial.coeff_map, Polynomial.coeff_zero, RingHom.comp_apply] at this
+      simp only [hPt, Polynomial.coeff_map, Polynomial.coeff_zero] at this
       exact ((hi₀.map ρ).map π).ne_zero this
     have hPtj : Pt.eval jt = 0 := by
       have h1 := Polynomial.hom_eval₂ P ρ π ⟨jFF N p, hjVt⟩

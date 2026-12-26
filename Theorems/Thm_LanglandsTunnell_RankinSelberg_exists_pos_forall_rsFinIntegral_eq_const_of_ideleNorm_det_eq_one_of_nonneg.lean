@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_RankinSelberg_exists_pos_forall_rsFinIntegral_eq_const_of_ideleNorm_det_eq_one_of_nonneg
+module
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_RankinSelberg_exists_pos_forall_rsFinIntegral_eq_const_of_ideleNorm_det_eq_one_of_nonneg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

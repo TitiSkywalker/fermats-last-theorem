@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_RelativeGroupLaw_exists_relativeGroupLaw_comp_eq_of_isPullback
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ lemma toG_comp {S S' : Scheme.{u}} {s : S ⟶ Spec (CommRingCat.of R')} {s' : S'
     (ψ : S' ⟶ S) (hψ : ψ ≫ s = s') (x : SchemeHomOver s f') :
     schemeHomOverComp ψ (show ψ ≫ (s ≫ Spec.map (CommRingCat.ofHom g)) = s' ≫ Spec.map (CommRingCat.ofHom g) by
       rw [← Category.assoc, hψ]) (toG hP x) = toG hP (schemeHomOverComp ψ hψ x) :=
-  Subtype.ext (by simp [schemeHomOverComp_coe])
+  Subtype.ext (by simp)
 
 lemma ofG_comp {S S' : Scheme.{u}} {s : S ⟶ Spec (CommRingCat.of R')} {s' : S' ⟶ Spec (CommRingCat.of R')}
     (ψ : S' ⟶ S) (hψ : ψ ≫ s = s') (x' : SchemeHomOver (s ≫ Spec.map (CommRingCat.ofHom g)) f) :

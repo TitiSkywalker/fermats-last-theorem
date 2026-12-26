@@ -1,13 +1,17 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_NumberField_TateGlobalZeta
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_iterate_lower_mem_cut_and_iterate_raise_mem_cut_of_hasArchCharacterAt
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_isArchSmoothAt_and_continuous_foldr_archDerivAt_of_mem_cut
-import Theorems.Thm_AutomorphicForm_archDerivAt_E_sub_archDerivAt_Fm_eq_smul_of_hasArchCharacterAt
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_norm_le_mul_ideleNorm_det_rpow_of_isCuspConstituent
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_iterate_lower_mem_cut_and_iterate_raise_mem_cut_of_hasArchCharacterAt
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_isArchSmoothAt_and_continuous_foldr_archDerivAt_of_mem_cut
+public import Theorems.Thm_AutomorphicForm_archDerivAt_E_sub_archDerivAt_Fm_eq_smul_of_hasArchCharacterAt
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_norm_le_mul_ideleNorm_det_rpow_of_isCuspConstituent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_exists_forall_norm_archDerivAt_le_of_mem_cut_of_forall_hasArchCharacterAt
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableOfNumberField_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.CuspidalSpectrum.fdPins_μ AutomorphicForm.CuspidalSpectrum.fdPins_nS
@@ -78,7 +82,7 @@ theorem two_I_ne_zero : (2 * Complex.I : ℂ) ≠ 0 := mul_ne_zero two_ne_zero C
 theorem archDerivAt_H_eq (hw : w.IsReal) (x : AdelicGL2 (𝓞 K) K → ℂ) :
     archDerivAt hw .H x = (1 / 2 : ℂ) • (Lo hw x + Ra hw x) := by
   funext g
-  simp only [Lo, Ra, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Lo, Ra, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 theorem archDerivAt_E_eq (hw : w.IsReal) (m : ℤ) (x : AdelicGL2 (𝓞 K) K → ℂ) (hxs : IsArchSmoothAt hw x)
@@ -90,7 +94,7 @@ theorem archDerivAt_E_eq (hw : w.IsReal) (m : ℤ) (x : AdelicGL2 (𝓞 K) K →
   funext g
   have hWg := congrFun hW g
   simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at hWg
-  simp only [Lo, Ra, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Lo, Ra, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   linear_combination (-(archDerivAt hw .E x g + archDerivAt hw .Fm x g) / 2) * hκ + (1 / 2 : ℂ) * hWg
 
 theorem archDerivAt_Fm_eq (hw : w.IsReal) (m : ℤ) (x : AdelicGL2 (𝓞 K) K → ℂ) (hxs : IsArchSmoothAt hw x)
@@ -102,7 +106,7 @@ theorem archDerivAt_Fm_eq (hw : w.IsReal) (m : ℤ) (x : AdelicGL2 (𝓞 K) K �
   funext g
   have hWg := congrFun hW g
   simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at hWg
-  simp only [Lo, Ra, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Lo, Ra, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   linear_combination (-(archDerivAt hw .E x g + archDerivAt hw .Fm x g) / 2) * hκ - (1 / 2 : ℂ) * hWg
 
 theorem bdd_archDerivAt {e₁ e₂ : ℝ} (hw : w.IsReal) (m : ℤ) {x : AdelicGL2 (𝓞 K) K → ℂ}
@@ -121,7 +125,7 @@ theorem archDerivAt_sub' {hw : w.IsReal} {φ ψ : AdelicGL2 (𝓞 K) K → ℂ}
     (hφ : IsArchSmoothAt hw φ) (hψ : IsArchSmoothAt hw ψ) (d : ArchDir) :
     archDerivAt hw d (φ - ψ) = archDerivAt hw d φ - archDerivAt hw d ψ := by
   have h1 : φ - ψ = φ + (-1 : ℂ) • ψ := by
-    funext g; simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
+    funext g; simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply]; ring
   rw [h1, archDerivAt_add hφ (hψ.smul _) d, archDerivAt_smul]
   funext g; simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
 
@@ -202,7 +206,7 @@ theorem main
     obtain ⟨hGL, hGR⟩ := hG
     obtain ⟨hL1, hL2, hL3⟩ := hGL 1
     obtain ⟨hR1, hR2, hR3⟩ := hGR 1
-    simp only [Function.iterate_one, Nat.cast_one, mul_one] at hL1 hL2 hL3 hR1 hR2 hR3
+    simp only [Nat.cast_one, mul_one] at hL1 hL2 hL3 hR1 hR2 hR3
     refine ⟨⟨hL1, fun v hv => ?_, hL3⟩, ⟨hR1, fun v hv => ?_, hR3⟩⟩
     · by_cases hvw : v = w
       · subst hvw; exact ⟨m - 2, hL3⟩

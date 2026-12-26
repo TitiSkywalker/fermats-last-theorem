@@ -1,12 +1,18 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_centralizer_isFormalCompletionAlong_of_isFormalModuleVia
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_centralizer_isFormalCompletionAlong_of_isFormalModuleVia
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec
 

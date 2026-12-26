@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PDivisibleGroup_Dimension
-import Definitions.Def_PadicAlgCl_RingOfIntegers
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_PDivisibleGroup_Dimension
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
 
-import Theorems.Thm_Module_span_det_submatrix_eq_of_ker_eq_span_range
-import Theorems.Thm_KaehlerDifferential_exists_linearMap_pi_surjective_ker_eq_span_pderiv_of_surjective
-import Theorems.Thm_HopfAlgebra_nonempty_kaehlerDifferential_linearEquiv_tensorProduct_cotangent
-import P2M.Util
+public import Theorems.Thm_Module_span_det_submatrix_eq_of_ker_eq_span_range
+public import Theorems.Thm_KaehlerDifferential_exists_linearMap_pi_surjective_ker_eq_span_pderiv_of_surjective
+public import Theorems.Thm_HopfAlgebra_nonempty_kaehlerDifferential_linearEquiv_tensorProduct_cotangent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_associated_jacobianDet_pow_of_hasDimension_of_ringOfIntegers
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ theorem span_range_det_submatrix_square {A : Type*} [CommRing A] {k : ℕ} (X : 
         Matrix.det_permute' (Equiv.ofBijective c hbij) X]
       exact Dvd.intro_left _ rfl
     · obtain ⟨i, j, hij, hne⟩ : ∃ i j, c i = c j ∧ i ≠ j := by
-        simpa [Function.Injective, not_forall] using hc
+        simpa [Function.Injective] using hc
       have h0 : (X.submatrix id c).det = 0 :=
         Matrix.det_zero_of_column_eq (M := X.submatrix id c) hne (fun r => by
           rw [Matrix.submatrix_apply, Matrix.submatrix_apply, hij])

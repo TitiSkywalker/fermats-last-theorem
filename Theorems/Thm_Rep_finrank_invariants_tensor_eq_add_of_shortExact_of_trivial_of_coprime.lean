@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_SelmerRepModP
-import P2M.Util
-import P2M.Sol.S_Rep_finrank_invariants_tensor_eq_add_of_shortExact_of_trivial_of_coprime
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_NumberField_SelmerRepModP
+public import P2M.Util
+public import P2M.Sol.S_Rep_finrank_invariants_tensor_eq_add_of_shortExact_of_trivial_of_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

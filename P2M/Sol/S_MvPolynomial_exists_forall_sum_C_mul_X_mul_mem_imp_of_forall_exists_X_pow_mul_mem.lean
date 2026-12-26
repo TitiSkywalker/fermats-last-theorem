@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Definitions.Def_Nat_MacaulayPow
-import Theorems.Thm_MvPolynomial_finrank_piece_succ_le_macaulayPow
-import Theorems.Thm_Nat_exists_forall_eq_macaulayPow_of_forall_le_macaulayPow
-import Theorems.Thm_MvPolynomial_forall_finrank_piece_succ_eq_macaulayPow_of_finrank_piece_succ_eq_macaulayPow
-import Theorems.Thm_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Definitions.Def_Nat_MacaulayPow
+public import Theorems.Thm_MvPolynomial_finrank_piece_succ_le_macaulayPow
+public import Theorems.Thm_Nat_exists_forall_eq_macaulayPow_of_forall_le_macaulayPow
+public import Theorems.Thm_MvPolynomial_forall_finrank_piece_succ_eq_macaulayPow_of_finrank_piece_succ_eq_macaulayPow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_exists_forall_sum_C_mul_X_mul_mem_imp_of_forall_exists_X_pow_mul_mem
 
 set_option autoImplicit false
@@ -114,7 +118,7 @@ theorem main [Infinite K] (I : Ideal (MvPolynomial (Fin (n + 1)) K))
   have hHJ : ∀ k : ℕ, Module.finrank K (piece J (m + k)) = H (m + k) := by
     intro k
     induction k with
-    | zero => simpa using hHm
+    | zero => exact hHm
     | succ k ih =>
         rw [← add_assoc, hpers (m + k) (Nat.le_add_right m k), ih, ← hgrow (m + k) (Nat.le_add_right m k)]
   have hIJ : ∀ e, m ≤ e → Ipart n K J e = Ipart n K I e := by
@@ -131,8 +135,7 @@ theorem main [Infinite K] (I : Ideal (MvPolynomial (Fin (n + 1)) K))
     MvPolynomial.exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow n m K J hJs hmaxJ
   refine ⟨G, hG0, fun a ha d F hF hlF => ?_⟩
   have hℓ : (∑ i, C (a i) * X i : MvPolynomial (Fin (n + 1)) K).IsHomogeneous 1 :=
-    IsHomogeneous.sum _ _ _ fun i _ => by
-      simpa using (isHomogeneous_C (Fin (n + 1)) (a i)).mul (isHomogeneous_X K i)
+    IsHomogeneous.sum _ _ _ fun i _ => (isHomogeneous_C (Fin (n + 1)) (a i)).mul (isHomogeneous_X K i)
   apply hsat d F hF
   intro i
   refine ⟨m, ?_⟩

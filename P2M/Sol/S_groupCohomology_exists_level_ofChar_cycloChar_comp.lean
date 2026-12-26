@@ -1,7 +1,12 @@
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Theorems.Thm_ExtCitation_cycloChar_eq_one_of_apply_eq_self_of_isPrimitiveRoot
-import P2M.Util
+module
+public import Definitions.Def_DualSelmer_ExtConditions
+public import Definitions.Def_ExtCitation_KummerBridge
+public import Theorems.Thm_ExtCitation_cycloChar_eq_one_of_apply_eq_self_of_isPrimitiveRoot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_level_ofChar_cycloChar_comp
 
 set_option autoImplicit false

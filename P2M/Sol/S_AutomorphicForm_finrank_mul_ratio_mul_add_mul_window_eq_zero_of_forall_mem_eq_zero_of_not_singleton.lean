@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_finrank_mul_ratio_mul_add_mul_window_eq_zero_of_forall_mem_eq_zero_of_not_singleton
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem solution
     have h1 : (cG : ℂ) ≠ 0 := by exact_mod_cast hcG.ne'
     have h2 : (cT : ℂ) ≠ 0 := by exact_mod_cast hcT.ne'
     have h3 : (cT' : ℂ) ≠ 0 := by exact_mod_cast hcT'.ne'
-    simp only [zero_mul, add_zero, zero_sub]
+    simp only [zero_mul, add_zero]
     push_cast
     field_simp
     ring

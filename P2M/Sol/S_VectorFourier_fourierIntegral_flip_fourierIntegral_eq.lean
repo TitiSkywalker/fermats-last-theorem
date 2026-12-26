@@ -1,16 +1,13 @@
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.Analysis.Fourier.Inversion
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.LinearAlgebra.BilinearForm.Properties
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import P2M.Util
+module
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_VectorFourier_fourierIntegral_flip_fourierIntegral_eq
 
 set_option autoImplicit false
@@ -58,7 +55,7 @@ theorem exists_schwartz_piFourierIntegral (h : SchwartzMap (d → ℝ) ℂ) :
     SchwartzMap.compCLMOfContinuousLinearEquiv ℝ (euclideanToPi (d := d)).symm g'
   refine ⟨g, fun ξ => ?_⟩
   rw [piFourierIntegral_eq_fourier_euclidean]
-  simp only [g, g', h', SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply]
+  simp only [g, g', h', Function.comp_apply]
   rfl
 
 theorem piFourierIntegral_piFourierIntegral (h : SchwartzMap (d → ℝ) ℂ) (u : d → ℝ) :
@@ -116,9 +113,9 @@ theorem vectorFourierIntegral_eq_smul_piFourierIntegral
         ZSpan.map_fundamentalDomain]
       congr 1
       ext i j
-      simp [Module.Basis.map_apply, Pi.basisFun_apply, Pi.single_apply, eq_comm]
+      simp [Pi.basisFun_apply, Pi.single_apply, eq_comm]
     rw [this, ZSpan.fundamentalDomain_pi_basisFun]
-    simp [volume_pi, Measure.pi_pi, Real.volume_Ico]
+    simp [volume_pi, Real.volume_Ico]
   have hμF : μ.real (ZSpan.fundamentalDomain b) = c := by
     rw [Measure.real, hμν, Measure.smul_apply, hνF, ENNReal.smul_def, smul_eq_mul, mul_one,
       ENNReal.coe_toReal]
@@ -176,7 +173,7 @@ theorem solution
     intro w
     have e1 : (fun v => f (b.equivFun.symm v)) = ⇑h := funext fun v => by rw [hh, hA']
     have e2 : (fun i => B (b i) (A w)) = M.mulVec w := funext fun i => by
-      simp only [hA, map_sum, map_smul, smul_eq_mul, Matrix.mulVec, dotProduct, hM, Matrix.of_apply]
+      simp only [hA, map_sum, map_smul, smul_eq_mul, Matrix.mulVec, hM, Matrix.of_apply]
       exact Finset.sum_congr rfl fun j _ => mul_comm _ _
     rw [vectorFourierIntegral_eq_smul_piFourierIntegral μ B hB b (⇑f) (A w), e1, e2]
 
@@ -191,7 +188,7 @@ theorem solution
     funext i
     show B x (b i) = _
     rw [hx, hA, map_sum, LinearMap.sum_apply]
-    simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, Matrix.mulVec, dotProduct,
+    simp only [map_smul, smul_eq_mul, Matrix.mulVec, dotProduct,
       Matrix.transpose_apply, hM, Matrix.of_apply]
     exact Finset.sum_congr rfl fun j _ => mul_comm _ _
 

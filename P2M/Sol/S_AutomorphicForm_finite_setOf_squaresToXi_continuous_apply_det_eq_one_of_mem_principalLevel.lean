@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
-import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
+public import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_finite_setOf_squaresToXi_continuous_apply_det_eq_one_of_mem_principalLevel
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero
@@ -152,9 +157,9 @@ theorem continuous_diagOne :
     simp only [Function.comp_apply, coe_diagOne]
     fin_cases i <;> fin_cases j
     · simpa using Units.continuous_val
-    · simpa using continuous_const
-    · simpa using continuous_const
-    · simpa using continuous_const
+    · exact continuous_const
+    · exact continuous_const
+    · exact continuous_const
   · have h : ∀ a : (AdeleRing (𝓞 K) K)ˣ,
         (((diagOne a)⁻¹ : GL (Fin 2) (AdeleRing (𝓞 K) K)) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K))
           = Matrix.diagonal ![((a⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K), 1] := fun a => by
@@ -162,10 +167,10 @@ theorem continuous_diagOne :
     simp only [h]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
-    · simpa using Units.continuous_coe_inv
-    · simpa using continuous_const
-    · simpa using continuous_const
-    · simpa using continuous_const
+    · exact Units.continuous_coe_inv
+    · exact continuous_const
+    · exact continuous_const
+    · exact continuous_const
 
 variable {N : Ideal (𝓞 K)}
 

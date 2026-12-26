@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_integral_archEntries_mul_indicator_eq_mul_integral_of_isCompact_of_isOpen
+module
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_integral_archEntries_mul_indicator_eq_mul_integral_of_isCompact_of_isOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_Patching_SystemTypes
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
-import Theorems.Thm_UniqueFactorizationMonoid_of_isLocalization_away_of_prime
-import Theorems.Thm_Module_Invertible_of_projective_of_forall_finrank_eq_one
-import Theorems.Thm_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing
-import Theorems.Thm_IsRegularLocalRing_depth_self_eq_ringKrullDim
-import Theorems.Thm_RingTheory_Sequence_isWeaklyRegular_of_free
-import Theorems.Thm_Module_depth_le_ringKrullDim
-import Theorems.Thm_Module_depth_quotSMulTop_succ_eq
-import Theorems.Thm_Module_exists_mem_maximalIdeal_isSMulRegular_isSMulRegular
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Patching_SystemTypes
+public import Theorems.Thm_IsRegularLocalRing_isDomain
+public import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
+public import Theorems.Thm_UniqueFactorizationMonoid_of_isLocalization_away_of_prime
+public import Theorems.Thm_Module_Invertible_of_projective_of_forall_finrank_eq_one
+public import Theorems.Thm_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing
+public import Theorems.Thm_IsRegularLocalRing_depth_self_eq_ringKrullDim
+public import Theorems.Thm_RingTheory_Sequence_isWeaklyRegular_of_free
+public import Theorems.Thm_Module_depth_le_ringKrullDim
+public import Theorems.Thm_Module_depth_quotSMulTop_succ_eq
+public import Theorems.Thm_Module_exists_mem_maximalIdeal_isSMulRegular_isSMulRegular
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing
 
 set_option autoImplicit false
@@ -51,12 +56,12 @@ lemma not_isAssociatedPrime_of_isSMulRegular [IsNoetherianRing R]
   obtain ⟨m, hm⟩ := (isAssociatedPrime_iff.mp h).2
   have hxm : x • m = 0 := by
     have : x ∈ Submodule.colon ⊥ {m} := hm ▸ hx
-    simpa [Submodule.mem_colon_singleton] using this
+    simpa using this
   have hm0 : m = 0 := hreg (by simpa using hxm)
   apply (maximalIdeal.isMaximal R).ne_top
   rw [hm, hm0]
   ext r
-  simp [Submodule.mem_colon_singleton]
+  simp
 
 theorem core [IsNoetherianRing R] (n : ℕ) :
     ∀ {K F M : Type*} [AddCommGroup K] [Module R K] [AddCommGroup F] [Module R F]
@@ -120,11 +125,11 @@ theorem core [IsNoetherianRing R] (n : ℕ) :
         exact (ENat.add_le_add_iff_right ENat.one_ne_top).mp this
       have hM' : (n : ℕ∞) ≤ Module.depth R (QuotSMulTop z M) + 1 := by
         rw [eM]
-        have : ((n : ℕ) : ℕ∞) + 1 ≤ Module.depth R M + 1 := by simpa [Nat.cast_succ] using hM
+        have : ((n : ℕ) : ℕ∞) + 1 ≤ Module.depth R M + 1 := by simpa using hM
         exact (ENat.add_le_add_iff_right ENat.one_ne_top).mp this
       have hK' := ih f' g' hf' hfg' hg' hF' hM'
       rw [← eK]
-      simpa [Nat.cast_succ] using add_le_add_right hK' 1
+      simpa using add_le_add_right hK' 1
 
 theorem min_depth_depth_add_one_le_depth_of_exact
     {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
@@ -241,7 +246,7 @@ theorem hasFFR_of_le_depth (d : ℕ) (hd : ringKrullDim R = d) :
       have h1 : (.some (Module.depth R K) : WithBot ℕ∞) ≤ ringKrullDim R := Module.depth_le_ringKrullDim
       rw [hd] at h1 ⊢
       have h1' : Module.depth R K ≤ d := by exact_mod_cast h1
-      have h2 : (d : ℕ∞) ≤ Module.depth R K := by simpa using hK
+      have h2 : (d : ℕ∞) ≤ Module.depth R K := hK
       have : Module.depth R K = d := le_antisymm h1' h2
       rw [this]; rfl
   | succ n ih =>
@@ -409,8 +414,7 @@ lemma isPrincipal_of_linearEquiv (P : Ideal S) (e : P ≃ₗ[S] S) : P.IsPrincip
   · intro p hp
     have : (⟨p, hp⟩ : P) = e ⟨p, hp⟩ • e.symm 1 := by
       rw [← map_smul, smul_eq_mul, mul_one, LinearEquiv.symm_apply_apply]
-    have h2 : p = e ⟨p, hp⟩ * (e.symm 1 : S) := by
-      simpa using congrArg Subtype.val this
+    have h2 : p = e ⟨p, hp⟩ * (e.symm 1 : S) := congrArg Subtype.val this
     rw [h2]
     exact Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
   · rw [Ideal.span_le (α := S) (I := P) (s := {(e.symm 1 : S)}), Set.singleton_subset_iff]
@@ -475,11 +479,11 @@ lemma invertible [IsNoetherianRing S] : Module.Invertible S P := by
   let Sq := Localization.AtPrime q
   have hunit : ∀ y : q.primeCompl, IsUnit (algebraMap S K y) := by
     intro y
-    have : algebraMap S K y ≠ 0 := fun h => y.2 (by simpa [q, RingHom.mem_ker] using h)
+    have : algebraMap S K y ≠ 0 := fun h => y.2 (by simpa [q] using h)
     exact isUnit_iff_ne_zero.mpr this
   letI : Algebra Sq K := (IsLocalization.lift (M := q.primeCompl) hunit).toAlgebra
   haveI : IsScalarTower S Sq K := IsScalarTower.of_algebraMap_eq fun s => by
-    simp [RingHom.algebraMap_toAlgebra, IsLocalization.lift_eq]
+    simp [RingHom.algebraMap_toAlgebra]
   obtain ⟨e⟩ := nonempty_linearEquiv_localization P hP0 hloc q
   let e₁ : Sq ⊗[S] P ≃ₗ[Sq] Sq := tensorIdealEquivMap q.primeCompl Sq P ≪≫ₗ e
   let e₂ : K ⊗[S] P ≃ₗ[K] K :=
@@ -525,14 +529,14 @@ lemma exists_prime_mem_maximalIdeal (R : Type u) [CommRing R] [IsDomain R] [IsRe
 
   have hxu : ¬ IsUnit x := (IsLocalRing.mem_maximalIdeal x).mp hxm
   haveI : Nontrivial (R ⧸ Ideal.span {x}) :=
-    Ideal.Quotient.nontrivial_iff.mpr (by simpa [Ideal.span_singleton_eq_top] using hxu)
+    Ideal.Quotient.nontrivial_iff.mpr (by simpa using hxu)
   haveI : IsLocalRing (R ⧸ Ideal.span {x}) :=
     IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
   have hmin : ∀ p ∈ minimalPrimes R, x ∉ p := by
     intro p hp
     rw [IsDomain.minimalPrimes_eq_singleton_bot, Set.mem_singleton_iff] at hp
     subst hp
-    simpa using hx0
+    exact hx0
   have hreg := (IsRegularLocalRing.quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
     R hxm hx2 hmin).1
   haveI := IsRegularLocalRing.isDomain (R ⧸ Ideal.span {x})

@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_ell_add_of_forall_eq_ord
+module
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_ell_add_of_forall_eq_ord
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v
 

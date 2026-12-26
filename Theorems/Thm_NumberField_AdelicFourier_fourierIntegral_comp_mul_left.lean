@@ -1,8 +1,14 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicFourier_fourierIntegral_comp_mul_left
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_AdelicHaar
+public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicFourier_fourierIntegral_comp_mul_left
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instCountableOfNumberField_definitions
 
 open NumberField NumberField.AdelicFourier

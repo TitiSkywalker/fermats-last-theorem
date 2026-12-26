@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Theorems.Thm_RingHom_existsUnique_forall_quotientMap_comp_eq_of_forall_smul_eq_of_isNoetherianRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+public import Theorems.Thm_RingHom_existsUnique_forall_quotientMap_comp_eq_of_forall_smul_eq_of_isNoetherianRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_existsUnique_nilpPoints_factor_of_quotient_of_isAffine_of_isAffine_of_isNoetherianRing
 
 set_option autoImplicit false
@@ -68,7 +73,7 @@ theorem toHom_ofHom [IsAffine M] {B : Type} [CommRing B] (ξ : Γ(M, ⊤) →+* 
   have h3 : M.isoSpec.inv.appTop ≫ (Scheme.ΓSpecIso Γ(M, ⊤)).hom = 𝟙 _ := by
     rw [← h1, ← Scheme.Hom.comp_appTop, Iso.hom_inv_id]; simp
   have := congrArg (fun g : Γ(M, ⊤) ⟶ Γ(M, ⊤) => g.hom a) h3
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_id, RingHom.id_apply] at this
+  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_id] at this
   exact this
 
 theorem isoSpec_inv_comp [IsAffine M] :

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
 
 set_option autoImplicit false
@@ -68,7 +74,7 @@ theorem solution
       have hcN : ∀ n ∈ N, c • n ∈ N := by
         rintro n ⟨m, hm, rfl⟩
         refine ⟨e m, hcase m hm, ?_⟩
-        simp only [Algebra.linearMap_apply, smul_eq_mul]
+        simp only [smul_eq_mul]
         exact (hcm m hm).symm
       have hcint : IsIntegral B c := isIntegral_of_smul_mem_submodule N hN0 hNfg c hcN
       obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hcint

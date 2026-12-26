@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Definitions.Def_LocalRing_PrincipalUnits
-import P2M.Util
-import P2M.Sol.S_ExtCitation_LocalLevel_finrank_invariants_linHom_unitsModPow_Kw_of_basis
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Definitions.Def_LocalRing_PrincipalUnits
+public import P2M.Util
+public import P2M.Sol.S_ExtCitation_LocalLevel_finrank_invariants_linHom_unitsModPow_Kw_of_basis
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

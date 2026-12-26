@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_app_injective_and_exists_of_app_pullback_eq_of_isReduced
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_app_injective_and_exists_of_app_pullback_eq_of_isReduced
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_eq_zero_of_pullback_map_eq_zero_of_isReduced
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ theorem app_apply_eq_zero_of_pullback_map_eq_zero {Z V : Scheme.{u}} (g : Z ⟶ 
     simp at h__af
     exact h__af
   have := congrArg (fun φ : A ⟶ _ => (φ.val.app (op W)) a) key
-  simp [SheafOfModules.unitToPushforwardObjUnit_val_app_apply] at this
+  simp at this
   exact this
 
 end AlgebraicGeometry.Vanish2

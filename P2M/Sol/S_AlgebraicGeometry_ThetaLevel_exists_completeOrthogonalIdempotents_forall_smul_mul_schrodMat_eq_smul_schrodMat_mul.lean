@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
-import Theorems.Thm_AlgebraicGeometry_ThetaLevel_schrodMat_one_and_schrodMat_mul
-import Theorems.Thm_exists_completeOrthogonalIdempotents_mul_eq_pow_mul_of_pow_eq_one_of_forall_isUnit_one_sub_pow
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+public import Theorems.Thm_AlgebraicGeometry_ThetaLevel_schrodMat_one_and_schrodMat_mul
+public import Theorems.Thm_exists_completeOrthogonalIdempotents_mul_eq_pow_mul_of_pow_eq_one_of_forall_isUnit_one_sub_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ThetaLevel_exists_completeOrthogonalIdempotents_forall_smul_mul_schrodMat_eq_smul_schrodMat_mul
 
 set_option autoImplicit false
@@ -76,7 +81,7 @@ theorem schrodMat_cen (a : ZMod (2 * d)) :
     schrodMat δ d R ω e (Heis.cen a) = omegaPow d R ω a • (1 : Matrix (Fin n) (Fin n) R) := by
   ext i j
   rw [schrodMat_apply, Matrix.smul_apply, Matrix.one_apply]
-  simp only [Heis.cen_h, Heis.cen_a, Heis.cen_k, add_zero, pair_zero_left, smul_eq_mul]
+  simp only [Heis.cen_h, Heis.cen_k, add_zero, pair_zero_left, smul_eq_mul]
   by_cases hij : i = j
   · subst hij; simp
   · rw [if_neg (fun h => hij (e.injective h)), if_neg hij, mul_zero]
@@ -457,7 +462,7 @@ theorem solution
   have hζu' : ∀ j : ℕ, 0 < j → j < N + 1 → IsUnit (1 - ζ' ^ j) := by
     intro j hj hj'
     have := (hζu j hj hj').map φB
-    simpa [hζ'] using this
+    simpa using this
   have hω'2 : ω' ^ 2 = ζ' := by rw [hω', ← map_pow, hω]
   have hd' : IsUnit ((N + 1 : ℕ) : S) := by have := hd.map φB; rwa [map_natCast] at this
   have hω2d : ω' ^ (2 * (N + 1)) = 1 := by rw [pow_mul, hω'2, hζ']

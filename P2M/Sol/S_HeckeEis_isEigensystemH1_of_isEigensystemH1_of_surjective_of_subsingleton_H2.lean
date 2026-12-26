@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_isEigensystemH1_of_isEigensystemH1_of_surjective_of_subsingleton_H2
 
 set_option autoImplicit false
@@ -357,11 +362,11 @@ theorem exists_common_eigenvector {M : Type*} [AddCommGroup M] [Module F M] [Fin
     · exact (Commute.one_left _).smul_left _
     · exact ((Commute.refl (1 : M →ₗ[F] M)).smul_right _).smul_left _
   have hTP' : ∀ i x, T' i x ∈ P := fun i x => by
-    simpa [T', LinearMap.sub_apply, LinearMap.smul_apply] using hTP i x
+    simpa [T', LinearMap.smul_apply] using hTP i x
   obtain ⟨v, hv, hTv⟩ := exists_common_ker_of_range_le _ T' hT' P hP hTP' rfl
   refine ⟨v, hv, fun i => ?_⟩
   have := hTv i
-  simp only [T', LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, sub_eq_zero] at this
+  simp only [T', LinearMap.sub_apply, Module.End.one_apply, sub_eq_zero] at this
   exact this
 
 end LinAlg
@@ -610,7 +615,7 @@ theorem liftFun_mem_coeffCocycles (ha : IsCompat N ℓ₀ ρ a) {w : Gamma0 (N *
   intro g h
   simp only [liftFun_apply]
   have ha_apply : ∀ (u : ↥(heckeUpper N ℓ₀)) (v : V), a (ρ (heckeConj N ℓ₀ u) v) = ρ (u : Gamma0 N) (a v) :=
-    fun u v => by simpa using LinearMap.congr_fun (ha u) v
+    fun u v => LinearMap.congr_fun (ha u) v
   have out_mul : ∀ (g : Gamma0 N) (q : Gamma0 N ⧸ heckeUpper N ℓ₀),
       (g • q).out * (transferAux (heckeUpper N ℓ₀) g q : Gamma0 N) = g * q.out := fun g q => by
     rw [coe_transferAux, mul_inv_cancel_left]
@@ -634,7 +639,7 @@ theorem comp_liftFun (hπ : ∀ g : Gamma0 N, π ∘ₗ ρ g = ρ'' g ∘ₗ π)
     π ∘ liftFun N ℓ₀ ρ a w = coeffHeckeFun N ℓ₀ ρ'' a'' z := by
   letI := (heckeUpper N ℓ₀).fintypeQuotientOfFiniteIndex
   funext g
-  simp only [Function.comp_apply, liftFun_apply, coeffHeckeFun_apply, map_sum]
+  simp only [Function.comp_apply, liftFun_apply, map_sum]
   refine Finset.sum_congr rfl fun q _ => ?_
   have h1 := congrFun hwz (conj' N ℓ₀ (transferAux (heckeUpper N ℓ₀) g q))
   simp only [Function.comp_apply, incl_conj'] at h1

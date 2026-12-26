@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodHomPair
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodHomPair
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_apply_eq_conj_apply_J_smul_of_forall_jConjSL_mem
 
 set_option autoImplicit false
@@ -23,8 +29,7 @@ theorem J_inv_mul_mapGL_mul_J (γ : SL(2, ℤ)) :
   rw [hJ]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [UpperHalfPlane.J, Matrix.mul_apply, Fin.sum_univ_two, ModularCurve.Period.jConjMat,
-      Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.vecMul, dotProduct]
+    simp [UpperHalfPlane.J, Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.vecMul, dotProduct]
 
 theorem conjAct_J_inv_smul_eq (Γ : Subgroup SL(2, ℤ))
     (hΓ : ∀ γ ∈ Γ, ModularCurve.Period.jConjSL γ ∈ Γ) :
@@ -56,7 +61,7 @@ theorem conjOf_apply (Γ : Subgroup SL(2, ℤ)) (hΓ : ∀ γ ∈ Γ, ModularCur
     (f : CuspForm Γ k) (τ : ℍ) : conjOf Γ hΓ f τ = conj (f (UpperHalfPlane.J • τ)) := by
   show ((⇑f) ∣[k] UpperHalfPlane.J) τ = _
   rw [ModularForm.slash_def]
-  simp [UpperHalfPlane.sigma_J, UpperHalfPlane.denom_J, UpperHalfPlane.det_J]
+  simp [UpperHalfPlane.denom_J, UpperHalfPlane.det_J]
 
 end CuspForm.ConjInvolution
 

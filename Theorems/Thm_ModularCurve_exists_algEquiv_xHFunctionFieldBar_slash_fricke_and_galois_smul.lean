@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_algEquiv_xHFunctionFieldBar_slash_fricke_and_galois_smul
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_algEquiv_xHFunctionFieldBar_slash_fricke_and_galois_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
 
 open scoped MatrixGroups ModularForm

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_PadicInt_KummerCarrier
-import Theorems.Thm_PadicInt_KummerCarrier_comul_coassoc
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicInt_KummerCarrier
+public import Theorems.Thm_PadicInt_KummerCarrier_comul_coassoc
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicInt_KummerCarrier_bialgebra_axioms
 
 open scoped TensorProduct
@@ -32,7 +37,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
     intro a b y
     induction y using TensorProduct.induction_on with
     | zero => simp
-    | tmul f g => simp [Algebra.TensorProduct.map_tmul, piPiEquiv_tmul]
+    | tmul f g => simp [piPiEquiv_tmul]
     | add x y hx hy => simp only [map_add, hx, hy, Pi.add_apply]
 
   have hcomm_piPi : ∀ (y : Carrier p u ⊗[ℤ_[p]] Carrier p u) (a b : ZMod p),
@@ -41,7 +46,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
     intro y a b
     induction y using TensorProduct.induction_on with
     | zero => simp
-    | tmul f g => simp [TensorProduct.comm_tmul, Algebra.TensorProduct.comm_tmul, piPiEquiv_tmul]
+    | tmul f g => simp [Algebra.TensorProduct.comm_tmul, piPiEquiv_tmul]
     | add x y hx hy => simp only [map_add, Pi.add_apply, hx, hy]
 
   have hcfac_zero : ∀ k : ZMod p, cfac p u 0 k = 1 ∧ cfac p u k 0 = 1 := fun k => by
@@ -51,7 +56,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
       rw [ZMod.val_zero, Nat.add_zero]; exact Nat.div_eq_of_lt k.val_lt
     have h0 : k.val / p = 0 := Nat.div_eq_of_lt k.val_lt
     unfold PadicInt.KummerCarrier.cfac
-    simp [h0, h1, h2]
+    simp [h0, h2]
 
   have hcfac_symm : ∀ a b : ZMod p, cfac p u a b = cfac p u b a := fun a b => by
     unfold PadicInt.KummerCarrier.cfac; rw [Nat.add_comm]
@@ -60,7 +65,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
       μ p u a b h = AdjoinRoot.liftAlgHom (kpoly p u j) (Algebra.ofId _ _)
         (cfac p u a b • (z p u a ⊗ₜ z p u b))
         (by
-          simp only [kpoly, eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero,
+          simp only [eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero,
             _root_.smul_pow, Algebra.TensorProduct.tmul_pow, z_pow_p, hj]
           rw [Algebra.algebraMap_eq_smul_one (R := ℤ_[p]) (A := A p u a),
             Algebra.algebraMap_eq_smul_one (R := ℤ_[p]) (A := A p u b),
@@ -88,7 +93,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
     funext k
     let εlift₀ : A p u 0 →ₐ[ℤ_[p]] ℤ_[p] :=
       AdjoinRoot.liftAlgHom (kpoly p u 0) (Algebra.ofId ℤ_[p] ℤ_[p]) 1
-        (by simp [kpoly, ZMod.val_zero])
+        (by simp [ZMod.val_zero])
 
     have hlid_k : ∀ (y : Carrier p u ⊗[ℤ_[p]] Carrier p u),
         (Algebra.TensorProduct.lid ℤ_[p] (Carrier p u) (Algebra.TensorProduct.map (ε p u)
@@ -103,8 +108,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
       | zero => simp
       | tmul f g =>
         simp only [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, Algebra.TensorProduct.lid_tmul,
-          Pi.smul_apply, AlgHom.comp_apply, Algebra.ofId_apply, Pi.evalAlgHom_apply,
-          Algebra.TensorProduct.lmul'_apply_tmul, Algebra.smul_def]
+          Pi.smul_apply, AlgHom.comp_apply, Algebra.ofId_apply, Algebra.TensorProduct.lmul'_apply_tmul, Algebra.smul_def]
         rfl
       | add x y hx hy => simp only [map_add, Pi.add_apply, hx, hy]
     rw [hlid_k, hmap_eval, hΔ_comp,
@@ -157,7 +161,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
       | zero => simp
       | tmul f g =>
         simp only [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, Algebra.TensorProduct.rid_tmul,
-          Pi.smul_apply, AlgHom.comp_apply, Algebra.ofId_apply, Pi.evalAlgHom_apply,
+          AlgHom.comp_apply, Algebra.ofId_apply, Pi.evalAlgHom_apply,
           Algebra.TensorProduct.lmul'_apply_tmul, Algebra.smul_def, mul_comm]
         rfl
       | add x y hx hy => simp only [map_add, Pi.add_apply, hx, hy]
@@ -168,7 +172,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
     let μliftk0 : A p u k →ₐ[ℤ_[p]] A p u k ⊗[ℤ_[p]] A p u 0 :=
       AdjoinRoot.liftAlgHom (kpoly p u k) (Algebra.ofId _ _)
         (cfac p u k 0 • (z p u k ⊗ₜ z p u 0))
-        (by simp only [kpoly, eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero,
+        (by simp only [eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero,
               _root_.smul_pow, Algebra.TensorProduct.tmul_pow, z_pow_p]
             rw [Algebra.algebraMap_eq_smul_one (R := ℤ_[p]) (A := A p u k),
               Algebra.algebraMap_eq_smul_one (R := ℤ_[p]) (A := A p u 0),

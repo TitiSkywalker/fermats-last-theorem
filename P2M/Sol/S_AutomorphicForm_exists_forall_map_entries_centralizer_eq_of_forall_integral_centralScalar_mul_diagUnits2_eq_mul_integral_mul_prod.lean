@@ -1,23 +1,20 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Theorems.Thm_AutomorphicForm_glArch_centralScalar_mul_diagUnits2
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Theorems.Thm_AutomorphicForm_glArch_centralScalar_mul_diagUnits2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_map_entries_centralizer_eq_of_forall_integral_centralScalar_mul_diagUnits2_eq_mul_integral_mul_prod
 
 set_option autoImplicit false
@@ -174,7 +171,7 @@ theorem isCompact_preimage_box (γ : GL (Fin 2) (InfiniteAdeleRing K))
   · rintro g ⟨hc, hb⟩
     have hb' : ((g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) 0 0) ∈ box K n ∧
         ((g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) 1 1) ∈ box K n := by
-      simpa [hent, Set.mem_prod] using hb
+      simpa [hent] using hb
     have hmem : ∀ g' : GL (Fin 2) (InfiniteAdeleRing K), γ * g' = g' * γ →
         g' ∈ Subgroup.centralizer ({γ} : Set (GL (Fin 2) (InfiniteAdeleRing K))) :=
       fun g' h => Subgroup.mem_centralizer_iff.2 fun h' hh => by rw [Set.mem_singleton_iff.1 hh]; exact h
@@ -367,7 +364,7 @@ theorem solution
     simp only [Units.val_mul] at hM
     have e01 := congrFun (congrFun hM 0) 1
     have e10 := congrFun (congrFun hM 1) 0
-    simp [Matrix.GeneralLinearGroup.scalar, diagUnits2, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal] at e01 e10
+    simp [diagUnits2, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal] at e01 e10
 
     have hz : IsUnit ((zA : (InfiniteAdeleRing K)ˣ) : InfiniteAdeleRing K) := Units.isUnit _
     constructor

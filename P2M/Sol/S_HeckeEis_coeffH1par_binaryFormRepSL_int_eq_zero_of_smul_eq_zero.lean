@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Theorems.Thm_HeckeEis_exists_eq_smul_X_pow_of_binaryFormRepSL_T_zpow_eq_self
-import Theorems.Thm_HeckeEis_exists_eq_smul_X_pow_of_binaryFormRepSL_lowerUnipotent_eq_self
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Theorems.Thm_HeckeEis_exists_eq_smul_X_pow_of_binaryFormRepSL_T_zpow_eq_self
+public import Theorems.Thm_HeckeEis_exists_eq_smul_X_pow_of_binaryFormRepSL_lowerUnipotent_eq_self
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_coeffH1par_binaryFormRepSL_int_eq_zero_of_smul_eq_zero
 
 set_option autoImplicit false
@@ -79,7 +84,7 @@ theorem SolMain.A4 (n N : ℕ) [NeZero N] (m : ℤ) (hm : m ≠ 0)
   obtain ⟨v, hv⟩ := hx
 
   have hv' : ∀ g : Gamma0 N, binaryFormRepSL ℤ n (g : SL(2, ℤ)) v - v = m • (z : Gamma0 N → ↥(BinaryForm ℤ n)) g :=
-    fun g => by simpa using congrFun hv g
+    fun g => congrFun hv g
   rw [coeffH1parMk_eq_zero_iff, mem_coeffCoboundaries_iff]
   rcases Nat.eq_zero_or_pos n with hn0 | hnpos
   ·

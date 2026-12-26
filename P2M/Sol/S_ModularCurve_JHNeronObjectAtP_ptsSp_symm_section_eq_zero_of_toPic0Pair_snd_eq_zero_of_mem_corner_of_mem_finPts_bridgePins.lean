@@ -1,32 +1,28 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_ModularCurve_XHHeckeOperator
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import Definitions.Def_AlgebraicCurve_GluedPic0SliceOps
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_toPic0Pair_ptsSp_symm_hecke_U_eq_blockOp
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_mem_finPts_iff_and_isTorsionPoint_section_and_specialPt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicCurve_GluedPic0SliceOps
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_toPic0Pair_ptsSp_symm_hecke_U_eq_blockOp
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_mem_finPts_iff_and_isTorsionPoint_section_and_specialPt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_ptsSp_symm_section_eq_zero_of_toPic0Pair_snd_eq_zero_of_mem_corner_of_mem_finPts_bridgePins
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -94,7 +90,7 @@ theorem exists_torusPt_eq (y : SchemeHomOver (𝟙 _) (torusStr S t)) : ∃ χ :
   have h3 : CommRingCat.ofHom (algebraMap S (torusCoord S t)) ≫ φ = 𝟙 _ := Spec.map_injective h2
   have h4 : φ.hom.comp (algebraMap S (torusCoord S t)) = RingHom.id S := by
     have := congrArg CommRingCat.Hom.hom h3
-    simpa using this
+    exact this
   refine ⟨{ φ.hom with commutes' := fun r => ?_ }, ?_⟩
   · exact congrFun (congrArg DFunLike.coe h4) r
   · apply Subtype.ext
@@ -109,7 +105,7 @@ theorem convPow_apply_single (χ : WithConv (torusCoord S t →ₐ[S] S)) (m : F
   induction n with
   | zero =>
     rw [pow_zero, pow_zero]
-    simp [AddMonoidAlgebra.counit_single]
+    simp
   | succ n ih =>
     rw [pow_succ, pow_succ, AlgHom.convMul_apply]
     simp [AddMonoidAlgebra.comul_single, ih]
@@ -125,7 +121,7 @@ theorem conv_eq_one_of_pow_prime_pow_eq_one [IsReduced S] (p : ℕ) [Fact p.Prim
     simp [AddMonoidAlgebra.counit_single]
   rw [ExpChar.pow_prime_pow_mul_eq_one_iff, pow_one] at h1
   rw [h1]
-  simp [AddMonoidAlgebra.counit_single]
+  simp
 
 end Torus
 
@@ -250,7 +246,7 @@ theorem torusMap_injective (O : JHNeronObjectAtP p M H hpM Pl hPl Λ) : Function
   have h3 : CommRingCat.ofHom χ.ofConv.toRingHom = CommRingCat.ofHom χ'.ofConv.toRingHom := Spec.map_injective h2
   have h4 : χ.ofConv.toRingHom = χ'.ofConv.toRingHom := by
     have := congrArg CommRingCat.Hom.hom h3
-    simpa using this
+    exact this
   apply WithConv.ext
   exact AlgHom.coe_ringHom_injective h4
 
@@ -702,8 +698,7 @@ theorem solution
   rw [hb, Pic0Pair.blockOp_apply] at hUP
   have hbp : (p : ℕ) • (b0, b1) = 0 := by
     rw [← hb, ← map_nsmul, hξp, map_zero]
-  have hb0 : (p : ℕ) • b0 = 0 := by
-    simpa using congrArg Prod.fst hbp
+  have hb0 : (p : ℕ) • b0 = 0 := congrArg Prod.fst hbp
 
   have h2' : (GluedPic0.toPic0Pair O.ssFinset
       (O.ptsSp.symm (GoodReductionJacobian.schemeHomOverComp (resPt Pl) rfl s))).2 = 0 := h2

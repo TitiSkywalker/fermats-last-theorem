@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import P2M.Util
-import P2M.Sol.S_GaloisRepAdic_eisensteinTrace_not_isAbsolutelyIrreducible_residual
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import P2M.Util
+public import P2M.Sol.S_GaloisRepAdic_eisensteinTrace_not_isAbsolutelyIrreducible_residual
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] TateModule.instModule TateModule.instSMul FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TateModule.smul_apply TateModule.coe_mulP TateModule.proj_apply TateModule.coe_add TateModule.coe_sub WeierstrassCurve.tateModuleRepOfBasis_V TateModule.coe_zero TateModule.rep_apply WeierstrassCurve.tateModuleRep_V WeierstrassCurve.tateModuleRepOfBasis_ρ_apply GaloisRep.padicIntToRingLevel_apply TateModule.coe_neg WeierstrassCurve.tateModuleRep_ρ_apply TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
 

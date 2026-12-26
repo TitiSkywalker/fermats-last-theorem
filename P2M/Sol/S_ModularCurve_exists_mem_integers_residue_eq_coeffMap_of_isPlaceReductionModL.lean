@@ -1,16 +1,16 @@
-import Theorems.Thm_ModularCurve_coeffMap_residue_mem_modularFunctionFieldFullC_of_not_dvd
-import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero_of_isAlgClosed
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldFullC
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_coeffMap_residue_mem_modularFunctionFieldFullC_of_not_dvd
+public import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldFullC
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+public import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_mem_integers_residue_eq_coeffMap_of_isPlaceReductionModL
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver
@@ -68,7 +68,7 @@ theorem forall_ord_eq_zero_of_forall_ord_le_zero [HasPrincipalDivisors K F]
     have : D v ≤ 0 := by rw [hD v]; exact h v
     exact mul_nonpos_of_nonpos_of_nonneg this (Int.natCast_nonneg _)
   have hsum : Divisor.degree D = D.sum fun v n => n * (v.deg : ℤ) := by
-    simp [Divisor.degree, Finsupp.liftAddHom_apply, Finsupp.sum]
+    simp [Divisor.degree, Finsupp.sum]
   rw [hsum, Finsupp.sum] at hdeg0
   have hall := (Finset.sum_eq_zero_iff_of_nonpos hterm).mp hdeg0
   intro v
@@ -230,7 +230,7 @@ theorem residue_algebraMap_eq_zero_of_mem_nonunits {L : Type*} [Field L] {A : Va
   intro hu
   obtain ⟨v, hv⟩ := IsUnit.exists_right_inv hu
   have hvF : algebraMap L F x * (v : F) = 1 := by
-    have := congrArg Subtype.val hv; simpa using this
+    have := congrArg Subtype.val hv; exact this
   have hx0 : algebraMap L F x ≠ 0 := left_ne_zero_of_mul_eq_one hvF
   have hvinv : (v : F) = (algebraMap L F x)⁻¹ := eq_inv_of_mul_eq_one_right hvF
   have hinvmem : algebraMap L F x⁻¹ ∈ R.integers := by rw [map_inv₀, ← hvinv]; exact v.2
@@ -266,7 +266,7 @@ theorem gA_ne_zero {y : LaurentSeries A} (hy : coeffMap A.subtype y ∈ modularF
   have hy0 : y = 0 := by
     ext n
     have h2 := congrArg (fun z : LaurentSeries (AlgebraicClosure ℚ) => HahnSeries.coeff z n) h1
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h2
+    simp only [HahnSeries.coeff_zero] at h2
     have h3 : y.coeff n = 0 := Subtype.ext h2
     rw [h3]; rfl
   rw [hy0, map_zero]
@@ -292,7 +292,7 @@ theorem mem_add {y y' : LaurentSeries A} (hy : coeffMap A.subtype y ∈ modularF
 theorem gA_add {y y' : LaurentSeries A} (hy : coeffMap A.subtype y ∈ modularFunctionFieldBar N)
     (hy' : coeffMap A.subtype y' ∈ modularFunctionFieldBar N) :
     gA N A (y + y') (mem_add hy hy') = gA N A y hy + gA N A y' hy' :=
-  Subtype.ext (by simp only [gA, map_add]; rfl)
+  Subtype.ext (by simp only [gA]; rfl)
 
 include hpN hA in
 theorem redF_sub_C {y : LaurentSeries A} (hy : coeffMap A.subtype y ∈ modularFunctionFieldBar N) (a : A) :
@@ -307,7 +307,7 @@ include hpN hA in
 theorem redF_add {y y' : LaurentSeries A} (hy : coeffMap A.subtype y ∈ modularFunctionFieldBar N)
     (hy' : coeffMap A.subtype y' ∈ modularFunctionFieldBar N) :
     redF N hpN A hA (y + y') (mem_add hy hy') = redF N hpN A hA y hy + redF N hpN A hA y' hy' :=
-  Subtype.ext (by simp only [redF, map_add]; rfl)
+  Subtype.ext (by simp only [redF]; rfl)
 
 include hR in
 

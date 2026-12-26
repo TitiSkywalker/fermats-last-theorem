@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_gt_and_hermiteSum_GammaR_mul_mellin_ne_zero_of_shift_ratio_real
 
 set_option autoImplicit false
@@ -79,7 +85,7 @@ theorem solution
     refine ⟨?_, ?_, ?_⟩
     · simp only [hTS, Finset.mem_product, Finset.mem_range]; omega
     · simp only [hTS]; omega
-    · simpa only [hTS] using hiSpar
+    · simpa only using hiSpar
 
   set d : (ℕ × ℕ) × (ℕ × ℕ) → ℂ := fun T => ((-1 : ℂ) ^ (T.2.1 + T.2.2) *
             ((-1 : ℂ) ^ T.1.1 * (m.factorial : ℂ) * (a : ℂ) ^ T.2.2 /
@@ -118,7 +124,7 @@ theorem solution
     have hM : 0 < ‖mellin (H j b) (x : ℂ)‖ := norm_pos_iff.2 hne0
     rw [dist_eq_norm, div_sub_one hden, norm_div, norm_mul, norm_div, hnx, div_lt_iff₀ (by positivity)]
     have hbd' : ‖mellin (H j b) ((x : ℂ) + 2) - (x : ℂ) / A * mellin (H j b) (x : ℂ)‖ ≤ δ / (2 * ‖A‖) * x * ‖mellin (H j b) (x : ℂ)‖ := by
-      simpa only [hAdef] using hbd
+      simpa only using hbd
     have hP : 0 < x / ‖A‖ * ‖mellin (H j b) (x : ℂ)‖ := by positivity
     have heq : δ / (2 * ‖A‖) * x * ‖mellin (H j b) (x : ℂ)‖ = (1 / 2) * (δ * (x / ‖A‖ * ‖mellin (H j b) (x : ℂ)‖)) := by
       field_simp
@@ -267,7 +273,7 @@ theorem solution
     have hMp1 : Mf (p + 1) r j s = mellin (H j b) (((s + (c - 2) : ℝ)) : ℂ) := by
       simp only [hMf, hb, hc, hcst_p]; try (congr 1; push_cast; ring)
     have hMp : Mf p r j s = mellin (H j b) ((((s + (c - 2) : ℝ)) : ℂ) + 2) := by
-      simp only [hMf, hb, hc]; try (congr 1; push_cast; ring)
+      simp only [hMf, hc]; try (congr 1; push_cast; ring)
     rw [hΓ, hMp1, hMp]
     have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
     have ha' : (a : ℂ) ≠ 0 := by exact_mod_cast ha

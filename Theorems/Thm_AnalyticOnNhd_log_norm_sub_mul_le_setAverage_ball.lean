@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AnalyticOnNhd_log_norm_sub_mul_le_setAverage_ball
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AnalyticOnNhd_log_norm_sub_mul_le_setAverage_ball
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AnalyticOnNhd.log_norm_sub_mul_le_setAverage_ball {F : ℂ → ℂ} {g : ℂ → ℝ} {c : ℂ}
     {R k M : ℝ} (hF : AnalyticOnNhd ℂ F (Metric.closedBall c R)) (hc : F c ≠ 0) (hR : 0 < R)

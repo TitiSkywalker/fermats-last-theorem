@@ -1,23 +1,23 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_diagOne_satisfies_whittaker_ode_of_archCasimirAt_eq_smul_of_hasArchCharacterAt
-import Theorems.Thm_LanglandsTunnell_exists_rpow_bound_near_zero_of_whittaker_ode_of_abs_re_lt_half
-import Theorems.Thm_LanglandsTunnell_exists_rpow_bound_near_zero_of_whittaker_ode_of_discrete_tower_of_moderateGrowth
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_detOneTorus_eq_zero_of_iterate_lower_eq_zero
-import Theorems.Thm_AutomorphicForm_archDerivAt_E_sub_archDerivAt_Fm_eq_smul_of_hasArchCharacterAt
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Theorems.Thm_NumberField_AdelicLevel_diagOne_eq_diagOne_mul_archRealLiftAt_mul_centralScalar
-import Theorems.Thm_NumberField_AdelicLevel_diagOne_mul_archRealGLAt_unipotent_eq_and_stdAddChar_single_half
-import Theorems.Thm_AutomorphicForm_exists_ne_zero_forall_linearCombination_whittakerCoefficient_diagOne_eq_zero_of_archCasimirAt_eq_smul
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Theorems.Thm_Function_exists_eq_sum_mul_prod_apply_update_of_forall_exists_forall_apply_update_eq_sum_mul
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_diagOne_satisfies_whittaker_ode_of_archCasimirAt_eq_smul_of_hasArchCharacterAt
+public import Theorems.Thm_LanglandsTunnell_exists_rpow_bound_near_zero_of_whittaker_ode_of_abs_re_lt_half
+public import Theorems.Thm_LanglandsTunnell_exists_rpow_bound_near_zero_of_whittaker_ode_of_discrete_tower_of_moderateGrowth
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_detOneTorus_eq_zero_of_iterate_lower_eq_zero
+public import Theorems.Thm_AutomorphicForm_archDerivAt_E_sub_archDerivAt_Fm_eq_smul_of_hasArchCharacterAt
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+public import Theorems.Thm_NumberField_AdelicLevel_diagOne_eq_diagOne_mul_archRealLiftAt_mul_centralScalar
+public import Theorems.Thm_AutomorphicForm_exists_ne_zero_forall_linearCombination_whittakerCoefficient_diagOne_eq_zero_of_archCasimirAt_eq_smul
+public import Theorems.Thm_Function_exists_eq_sum_mul_prod_apply_update_of_forall_exists_forall_apply_update_eq_sum_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_norm_whittakerCoefficient_diagOne_le_ideleNorm_rpow_of_pure_of_casimir_trichotomy_of_finite_span
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -163,7 +163,7 @@ theorem central_iterate (K : Type) [Field K] [NumberField K] {w : InfinitePlace 
         ξv z * ((fun z : AdelicGL2 (𝓞 K) K → ℂ =>
           archDerivAt hw .H z - ((ε : ℂ) * Complex.I) • (archDerivAt hw .E z + archDerivAt hw .Fm z))^[j] φ) g := by
   induction j generalizing φ with
-  | zero => simpa using hφ
+  | zero => exact hφ
   | succ j ih =>
     intro z g
     simp only [Function.iterate_succ_apply]
@@ -398,7 +398,7 @@ theorem dpure_fn
                 rw [show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
         · simp
       obtain ⟨δ, hδ, C, hC⟩ := LanglandsTunnell.exists_rpow_bound_near_zero_of_whittaker_ode_of_abs_re_lt_half
-        ν hre (ε * n) f hf hf' (by simpa using hfeq)
+        ν hre (ε * n) f hf hf' (hfeq)
       exact ⟨δ, hδ, C, fun uu huu huu1 => Or.inr (hC uu huu huu1)⟩
     ·
       have hKpos : (0 : ℝ) < k₀ + 2 * Mn := by positivity
@@ -420,7 +420,7 @@ theorem dpure_fn
           rw [Nat.cast_sub (by omega)]; push_cast; ring
         obtain ⟨δ, hδ, C, hC⟩ :=
           LanglandsTunnell.exists_rpow_bound_near_zero_of_whittaker_ode_of_discrete_tower_of_moderateGrowth
-            (k₀ - 1) Mn (ε * n) ν hk hνB f hf hf' (by simpa using hfeq) hfgr
+            (k₀ - 1) Mn (ε * n) ν hk hνB f hf hf' (hfeq) hfgr
         exact ⟨δ, hδ, C, fun uu huu huu1 => Or.inr (hC uu huu huu1)⟩
       ·
         have hεeq : ε = -εB := by
@@ -854,7 +854,7 @@ theorem main
     · rwa [one_mul]
     · have hlt : InfinitePlace.Completion.ringEquivRealOfIsReal hw (((a : (AdeleRing (𝓞 K) K))).1 w) < 0 :=
         lt_of_le_of_ne (not_lt.1 hpos) hne
-      nlinarith
+      linarith
   have hbound := hCp σ hσmem (archComp K a) ht
   rw [archIdele_archComp K a ha2] at hbound
   simp only [archComp_val] at hbound

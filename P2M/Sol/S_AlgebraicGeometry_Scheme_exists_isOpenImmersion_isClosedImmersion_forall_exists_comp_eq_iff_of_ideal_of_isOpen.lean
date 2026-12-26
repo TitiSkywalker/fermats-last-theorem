@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_isClosedImmersion_forall_exists_comp_eq_iff_ideal_eq_bot
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_opens_forall_range_subset_iff_eq_univ_of_forall_isOpen
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_isClosedImmersion_forall_exists_comp_eq_iff_ideal_eq_bot
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_opens_forall_range_subset_iff_eq_univ_of_forall_isOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_isClosedImmersion_forall_exists_comp_eq_iff_of_ideal_of_isOpen
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ theorem exists_comp_ι_eq_iff {X : Scheme.{u}} (U : X.Opens) {Y : Scheme.{u}} (t
   · rintro ⟨z, rfl⟩
     rintro _ ⟨y, rfl⟩
     rw [← Scheme.Opens.range_ι U]
-    exact ⟨z.base y, by simp [Scheme.Hom.comp_base]⟩
+    exact ⟨z.base y, by simp⟩
   · intro h
     refine ⟨IsOpenImmersion.lift U.ι t (by rwa [Scheme.Opens.range_ι]), IsOpenImmersion.lift_fac _ _ _⟩
 

@@ -1,8 +1,14 @@
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import P2M.Util
-import P2M.Sol.S_Matrix_specialUnitaryGroup_fin_two_eq_diag_mul_rotation_mul_diag
+module
+public import Mathlib.LinearAlgebra.UnitaryGroup
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import P2M.Util
+public import P2M.Sol.S_Matrix_specialUnitaryGroup_fin_two_eq_diag_mul_rotation_mul_diag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

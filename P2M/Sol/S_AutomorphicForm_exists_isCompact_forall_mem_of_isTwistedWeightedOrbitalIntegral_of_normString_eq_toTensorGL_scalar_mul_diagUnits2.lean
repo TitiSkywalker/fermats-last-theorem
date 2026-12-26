@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isCompact_forall_mem_of_isTwistedWeightedOrbitalIntegral_of_normString_eq_toTensorGL_scalar_mul_diagUnits2
 
 set_option autoImplicit false
@@ -123,7 +129,7 @@ theorem continuous_P [TopologicalSpace A] [IsTopologicalRing A] [FiniteDimension
     | zero => exact continuous_id
     | succ k ih => simp only [Function.iterate_succ_apply']; exact hσ.comp ih
   induction n with
-  | zero => simp only [P, List.range_zero, List.map_nil, List.prod_nil]; exact continuous_const
+  | zero => simp only [P, List.range_zero, List.prod_nil]; exact continuous_const
   | succ n ih => simp only [P_succ]; exact ih.mul (hit n)
 
 end sigma

@@ -1,8 +1,14 @@
-import Mathlib.Algebra.Module.Pi
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.Data.Complex.Basic
-import Mathlib
-import P2M.Util
+module
+public import Mathlib.Algebra.Module.Pi
+public import Mathlib.LinearAlgebra.Span.Defs
+public import Mathlib.Data.Complex.Basic
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_sum_prod_mul_of_rightTranslatesSpanFinite
 
 set_option autoImplicit false
@@ -54,7 +60,7 @@ theorem one_mem_prodSet {n : ℕ} (K : Fin n → Subgroup G) : (1 : G) ∈ prodS
   refine ⟨fun _ => 1, fun i => (K i).one_mem, ?_⟩
   induction n with
   | zero => simp
-  | succ n ih => simp [List.ofFn_succ]
+  | succ n ih => simp
 
 theorem single_mem_prodSet :
     ∀ {n : ℕ} (K : Fin n → Subgroup G) (i : Fin n) {κ : G}, κ ∈ K i → κ ∈ prodSet K := by
@@ -83,7 +89,7 @@ theorem single_mem_prodSet :
       · intro l
         induction l using Fin.cases with
         | zero => simp [(K 0).one_mem]
-        | succ l => simpa using hk' l
+        | succ l => exact hk' l
       · rw [List.ofFn_succ, List.prod_cons]
         simp only [Fin.cons_zero, Fin.cons_succ, one_mul]
         exact hprod
@@ -197,7 +203,7 @@ theorem exists_finset_span_prod :
     have hexp : rt (k 0) f = ∑ p, (bs.repr ⟨rt (k 0) f, hmemV0⟩ p) • ((bs p : V0) : G → ℂ) := by
       have hsum := bs.sum_repr (⟨rt (k 0) f, hmemV0⟩ : V0)
       have hval := congrArg (fun w : V0 => (w : G → ℂ)) hsum
-      simp only [Submodule.coe_sum, Submodule.coe_smul] at hval
+      simp only [Submodule.coe_sum] at hval
       exact hval.symm
     rw [hexp, map_sum]
     refine Submodule.sum_mem _ (fun p _ => ?_)
@@ -251,7 +257,7 @@ theorem exists_eval_combination (W : Submodule ℂ (G → ℂ)) [FiniteDimension
     funext x
     have := hw (ev x) (Submodule.subset_span ⟨x, rfl⟩)
     rw [hev] at this
-    simpa using this
+    exact this
   have hΦ : Φ = ⊤ := by
     have h := Subspace.dualCoannihilator_dualAnnihilator_eq (W := Φ)
     rw [hco, Submodule.dualAnnihilator_bot] at h
@@ -410,7 +416,7 @@ theorem tensor_split {n : ℕ} (K : Fin n → Subgroup G)
     intro y
     have hsum := bs.sum_repr (⟨f, hfmem⟩ : W K f)
     have hval := congrArg (fun w : W K f => (w : G → ℂ) y) hsum
-    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply,
+    simp only [Submodule.coe_sum, Finset.sum_apply, Pi.smul_apply,
       smul_eq_mul] at hval
     exact hval.symm
 
@@ -449,7 +455,7 @@ theorem tensor_split {n : ℕ} (K : Fin n → Subgroup G)
     · rintro v ⟨h, hh, rfl⟩
       refine Submodule.subset_span ⟨x, h, prodSet_subset_iSup K hh, ?_⟩
       funext g
-      simp [mul_assoc]
+      simp
     · show (fun g : G => (0 : G → ℂ) (x * g)) ∈ Tgt
       have h0 : (fun g : G => (0 : G → ℂ) (x * g)) = 0 := by funext g; rfl
       rw [h0]
@@ -478,7 +484,7 @@ theorem tensor_split {n : ℕ} (K : Fin n → Subgroup G)
           • (fun g => ((bs (sP (eqv.symm m) i.succ) : W K f) : G → ℂ)
               (xs (sP (eqv.symm m) (Fin.castSucc i)) l * g)) := by
       funext g
-      simp [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+      simp [Finset.sum_apply, Pi.smul_apply]
     rw [hsum]
     exact Submodule.sum_mem _ (fun l _ => Submodule.smul_mem _ _ (key _ _ (bs _).2))
   ·
@@ -491,7 +497,7 @@ theorem tensor_split {n : ℕ} (K : Fin n → Subgroup G)
     have hfun : (fun g => aι (eqv.symm m) i (g * k'))
         = ∑ p', α p' (sP (eqv.symm m) i.succ) k' • α (sP (eqv.symm m) (Fin.castSucc i)) p' := by
       funext g
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+      simp only [Finset.sum_apply, Pi.smul_apply]
       change (∑ l, e (sP (eqv.symm m) (Fin.castSucc i)) l
           * ((bs (sP (eqv.symm m) i.succ) : W K f) : G → ℂ)
               (xs (sP (eqv.symm m) (Fin.castSucc i)) l * (g * k'))) = _
@@ -513,7 +519,7 @@ theorem tensor_split {n : ℕ} (K : Fin n → Subgroup G)
       ring
     rw [hfun]
     refine Submodule.sum_mem _ (fun p' _ => Submodule.smul_mem _ _ (Submodule.subset_span ?_))
-    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range]
+    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ]
     exact ⟨p', rfl⟩
   ·
     intro m
@@ -527,7 +533,7 @@ theorem tensor_split {n : ℕ} (K : Fin n → Subgroup G)
     have heq : bι (eqv.symm m) = cf (sP (eqv.symm m) (Fin.last n))
         • ((bs (eqv.symm m).1 : W K f) : G → ℂ) := by
       funext y
-      simp [bι, Pi.smul_apply, smul_eq_mul]
+      simp [bι, smul_eq_mul]
     show bι (eqv.symm m) ∈ _
     rw [heq]
     exact hsm
@@ -544,7 +550,7 @@ theorem tensor_split {n : ℕ} (K : Fin n → Subgroup G)
     refine Finset.sum_congr rfl (fun p _ => ?_)
     rw [Finset.sum_mul]
     refine Finset.sum_congr rfl (fun r _ => ?_)
-    simp only [sP, aι, bι, Matrix.of_apply]
+    simp only [sP, aι, Matrix.of_apply]
     ring
 
 end RightFiniteTensorSplit

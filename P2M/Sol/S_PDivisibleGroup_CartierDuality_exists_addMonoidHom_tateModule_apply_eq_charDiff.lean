@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_CharacterDifferential
-import Theorems.Thm_PDivisibleGroup_CartierDuality_charElem_mul_and_charDiff_mul_and_lTensor_cotangentMap_charDiff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_CharacterDifferential
+public import Theorems.Thm_PDivisibleGroup_CartierDuality_charElem_mul_and_charDiff_mul_and_lTensor_cotangentMap_charDiff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_CartierDuality_exists_addMonoidHom_tateModule_apply_eq_charDiff
 
 set_option autoImplicit false

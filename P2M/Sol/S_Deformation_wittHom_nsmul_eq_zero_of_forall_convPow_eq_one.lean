@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_wittHom_nsmul_eq_zero_of_forall_convPow_eq_one
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem map_convOne (x : wittHom R p n A) :
   have hfac : (1 : WithConv (A →ₐ[R] A)).ofConv.toRingHom =
       (algebraMap R A).comp (Bialgebra.counitAlgHom R A).toRingHom := by
     refine RingHom.ext fun c => ?_
-    simp [AlgHom.convOne_apply]
+    simp
   rw [hfac, ← map_map, map_counit_of_mem_wittHom x.2, map_zero]
 
 theorem map_convPow_id (x : wittHom R p n A) (k : ℕ) :

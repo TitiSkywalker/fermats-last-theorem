@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_smoothOfRelativeDimension_of_smooth_of_isLocalRing
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem appLE_basicOpen_basicOpen
   have heq : f.appLE (Y.basicOpen r) (X.basicOpen s) e' =
       f.appLE (Y.basicOpen r) (X.basicOpen (f.appLE U V e r)) (by simp [Scheme.Hom.appLE]) ≫
         CommRingCat.ofHom (algebraMap _ _) := by
-    simp only [Scheme.Hom.appLE, homOfLE_leOfHom, Category.assoc]
+    simp only [Scheme.Hom.appLE, Category.assoc]
     congr
     apply X.presheaf.map_comp
   rw [heq]

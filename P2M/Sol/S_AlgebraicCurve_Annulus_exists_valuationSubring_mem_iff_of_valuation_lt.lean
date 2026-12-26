@@ -1,8 +1,13 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_StandardAnnulus
-import Theorems.Thm_AlgebraicCurve_Annulus_exists_eq_mul_prod_param_sub_zpow
-import Theorems.Thm_AlgebraicCurve_Annulus_valuation_evalAt_param_sub_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_StandardAnnulus
+public import Theorems.Thm_AlgebraicCurve_Annulus_exists_eq_mul_prod_param_sub_zpow
+public import Theorems.Thm_AlgebraicCurve_Annulus_valuation_evalAt_param_sub_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Annulus_exists_valuationSubring_mem_iff_of_valuation_lt
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem evalAt_prod_of_mem (P : Place L F) (hP : P.IsRational) {ι : Type*} (t :
     (∏ i ∈ t, u i) ∈ P.toValuationSubring ∧ P.evalAt (∏ i ∈ t, u i) = ∏ i ∈ t, P.evalAt (u i) := by
   classical
   induction t using Finset.induction_on with
-  | empty => simp [P.evalAt_one]
+  | empty => simp
   | insert i t hit ih =>
     rw [Finset.forall_mem_insert] at hu
     obtain ⟨hmem, hev⟩ := ih hu.2

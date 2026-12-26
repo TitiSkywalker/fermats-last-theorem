@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Definitions.Def_Mathlib_RingTheory_RegularLocalRingQuotientRegular
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsRegularLocalRing_isDomain
+public import Definitions.Def_Mathlib_RingTheory_RegularLocalRingQuotientRegular
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_spanFinrank_ker_add_finrank_cotangentSpace
 
 universe u v

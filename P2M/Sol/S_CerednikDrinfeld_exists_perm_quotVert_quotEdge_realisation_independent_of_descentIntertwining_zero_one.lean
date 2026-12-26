@@ -1,51 +1,39 @@
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_CerednikDrinfeld_DescentIntertwining_v2
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+module
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_CerednikDrinfeld_DescentIntertwining_v2
+public import Definitions.Def_Submodule_LocalBox
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
 
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_mem_typePreserving_iff_even_padicValRat_nrd
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import Theorems.Thm_QuaternionAlgebra_nrd_mul
-import Theorems.Thm_CerednikDrinfeld_pushforward_pullback_eq_heckeKernelMap_of_mapE_comp_eq
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_relIndex_inf_map_conj_eq_arrowDegree_of_hecke
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_relIndex_inf_map_conj_inv_eq_arrowDegree_of_hecke
-import Theorems.Thm_QuaternionAlgebra_projGenLinGroup_mk_unitsMap_eq_one_iff
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_stabilizer_vertex_of_finite_stabilizer_dart
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_primeHeckeSet_eq_and_heckeKernel_eq_of_ramified
-import Theorems.Thm_CerednikDrinfeld_Mumford_exists_finiteHom_orientedQuotient_of_conj_le
-import Theorems.Thm_CerednikDrinfeld_exists_ribbonKernel_linearEquiv_ribbonGram_eq_of_equiv
-import Theorems.Thm_CerednikDrinfeld_ribbonKernel_unfold_eq_and_ribbonGram_eq_and_heckeKernelMap_eq
-import Theorems.Thm_CerednikDrinfeld_CSTower_isEichlerOrder_meetOrder_and_exists_storey_of_mem_primeHeckeSet_of_evalAt_eq_one
-import Theorems.Thm_CerednikDrinfeld_CSTower_isEichlerOrder_meetOrder_and_exists_storey_of_mem_levelHeckeUSet_of_evalAt_eq_one
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_exists_quot_equiv_classSet_shift_forget_of_mumfordSideFrame
-import Theorems.Thm_CerednikDrinfeld_exists_ribbonKernel_monoidHom_apply_perm_eq_sgn_mul
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_atkinLehner_relations_levelGroups_place
-import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
-import Theorems.Thm_CerednikDrinfeld_Mumford_exists_quotVert_prod_equiv_and_quotEdge_equiv_oriented_of_exchanger
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_finite_stabilizer_and_finite_quot_and_exists_equiv_classSet_of_mumfordSideFrame
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_awayUnits_meetOrder_eq_inf_map_conj_of_finiteAdeleEvalAt_eq
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import Theorems.Thm_QuaternionAlgebra_nrd_mul
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_finite_stabilizer_and_finite_quot_and_exists_equiv_classSet_of_mumfordSideFrame
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_awayUnits_meetOrder_eq_inf_map_conj_of_finiteAdeleEvalAt_eq
-import Theorems.Thm_CerednikDrinfeld_apply_mem_map_of_forall_smul_invariantFieldOf_eq_of_relIndex_ne_zero_of_frame
-import P2M.Util
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_mem_typePreserving_iff_even_padicValRat_nrd
+public import Theorems.Thm_QuaternionAlgebra_nrd_mul
+public import Theorems.Thm_CerednikDrinfeld_pushforward_pullback_eq_heckeKernelMap_of_mapE_comp_eq
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_relIndex_inf_map_conj_eq_arrowDegree_of_hecke
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_relIndex_inf_map_conj_inv_eq_arrowDegree_of_hecke
+public import Theorems.Thm_QuaternionAlgebra_projGenLinGroup_mk_unitsMap_eq_one_iff
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_stabilizer_vertex_of_finite_stabilizer_dart
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_primeHeckeSet_eq_and_heckeKernel_eq_of_ramified
+public import Theorems.Thm_CerednikDrinfeld_Mumford_exists_finiteHom_orientedQuotient_of_conj_le
+public import Theorems.Thm_CerednikDrinfeld_exists_ribbonKernel_linearEquiv_ribbonGram_eq_of_equiv
+public import Theorems.Thm_CerednikDrinfeld_ribbonKernel_unfold_eq_and_ribbonGram_eq_and_heckeKernelMap_eq
+public import Theorems.Thm_CerednikDrinfeld_CSTower_isEichlerOrder_meetOrder_and_exists_storey_of_mem_primeHeckeSet_of_evalAt_eq_one
+public import Theorems.Thm_CerednikDrinfeld_CSTower_isEichlerOrder_meetOrder_and_exists_storey_of_mem_levelHeckeUSet_of_evalAt_eq_one
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_exists_quot_equiv_classSet_shift_forget_of_mumfordSideFrame
+public import Theorems.Thm_CerednikDrinfeld_exists_ribbonKernel_monoidHom_apply_perm_eq_sgn_mul
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_atkinLehner_relations_levelGroups_place
+public import Theorems.Thm_CerednikDrinfeld_Mumford_exists_quotVert_prod_equiv_and_quotEdge_equiv_oriented_of_exchanger
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_finite_stabilizer_and_finite_quot_and_exists_equiv_classSet_of_mumfordSideFrame
+public import Theorems.Thm_CerednikDrinfeld_apply_mem_map_of_forall_smul_invariantFieldOf_eq_of_relIndex_ne_zero_of_frame
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_perm_quotVert_quotEdge_realisation_independent_of_descentIntertwining_zero_one
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.SpecializationWitnessData.addCommGroup ModularCurve.CommutingHeckeFamily.commRing_adjoin ModularCurve.Gamma0Pair.isElliptic ModularCurve.ModuliTestDatum.isElliptic_reduced ModularCurve.ModuliTestDatum.isElliptic_curve ModularCurve.ModuliTestDatum.isElliptic_generic WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 CyclotomicUniv.instCharZeroR₀ CyclotomicUniv.instIsDomain CyclotomicUniv.instIsDomainR₀
 attribute [-instance] CyclotomicUniv.instCharZero ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instFinite AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instAlgebraJLineBar
@@ -281,7 +269,7 @@ theorem solution
     intro j
     rw [← hHinge j]
     ext g
-    simp only [Subgroup.mem_map, Subgroup.mem_inf]
+    simp only [Subgroup.mem_map]
     constructor
     · rintro ⟨x, ⟨hx, hxT⟩, rfl⟩
       exact ⟨⟨x, hx, rfl⟩, (hTP x).1 hxT⟩
@@ -421,7 +409,7 @@ theorem solution
       by_cases hh : h ∈ Mumford.typePreserving PGL(2, ↥(ValuationSubring.ratClosure A₂)) (BruhatTits.tree R₀ ↥(ValuationSubring.ratClosure A₂)) (LT.LatticeTree.stdVertex R₀ ↥(ValuationSubring.ratClosure A₂))
       · simp only [F, if_pos hh, Mumford.smul_dart_fst]
         rw [(Mumford.mem_typePreserving_iff _ _ _).1 hh, hd]
-      · simp only [F, if_neg hh, SimpleGraph.Dart.symm_toProd]
+      · simp only [F, if_neg hh]
         show Mumford.vertexType (BruhatTits.tree R₀ ↥(ValuationSubring.ratClosure A₂)) (LT.LatticeTree.stdVertex R₀ ↥(ValuationSubring.ratClosure A₂)) (h • d).snd = 0
         rw [hadjP, Mumford.smul_dart_fst, hflipP h hh, hd, hkey2]
     have hFrel : ∀ (h : PGL(2, ↥(ValuationSubring.ratClosure A₂))), (∀ d : PGL(2, ↥(ValuationSubring.ratClosure A₂)), d ∈ X ↔ h⁻¹ * d * h ∈ X) → ∀ a b : (BruhatTits.tree R₀ ↥(ValuationSubring.ratClosure A₂)).Dart,
@@ -564,7 +552,7 @@ theorem solution
         Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map (algebraMap ℚ ↥(ValuationSubring.ratClosure A₂)).toMonoidHom
           (Units.mk0 (q' : ℚ) (Nat.cast_ne_zero.mpr (Fact.out : q'.Prime).ne_zero))) := by
       ext i k
-      simp [Matrix.GeneralLinearGroup.scalar]
+      simp
     rw [this, Matrix.ProjGenLinGroup.mk_scalar]
 
   have hrel_img : ∀ j : HeckeTower.Obj q q',
@@ -627,7 +615,7 @@ theorem solution
     have hf1 : ∀ τ, f τ * h₁ = h₁ * f τ := fun τ => by
       rw [hf]; by_cases h : χ₂ τ = 1
       · simp only [h, if_true, one_mul, mul_one]
-      · simp only [h, if_false]; exact e01
+      · simp only [h]; exact e01
     obtain ⟨F, hFι, hF0, hF1⟩ := huniv₂ (Equiv.Perm (V j)) f h₀ h₁ e00 e11 e01 hf0 hf1
     refine ⟨F, fun v => by rw [hF0]; exact hh₀ v, fun v => by rw [hF1]; exact hh₁ v, fun τ hτ => ?_, fun τ hτ => ?_⟩
     · rw [hFι, hf, if_pos hτ]
@@ -681,7 +669,7 @@ theorem solution
       rw [hh₀ (h₀ e), hh₀ e]
       obtain ⟨x, hx, hxe⟩ := houtrel j (((ρ₂ (w₂ j)) • e.1.out).symm)
       rw [hxe]
-      simp only [Mumford.smul_dart_symm, SimpleGraph.Dart.symm_symm, smul_smul]
+      simp only [Mumford.smul_dart_symm, smul_smul]
       have e1 : (ρ₂ (w₂ j)) * (x * (ρ₂ (w₂ j))) = ((ρ₂ (w₂ j)) * x * ((ρ₂ (w₂ j)))⁻¹) * ((ρ₂ (w₂ j)) * (ρ₂ (w₂ j))) := by group
       have e2 : (ρ₂ (w₂ j)) * x * (ρ₂ (w₂ j)) = ((ρ₂ (w₂ j)) * x * ((ρ₂ (w₂ j)))⁻¹) * ((ρ₂ (w₂ j)) * (ρ₂ (w₂ j))) := by group
       first
@@ -735,7 +723,7 @@ theorem solution
     have hf1 : ∀ τ, f τ * h₁ = h₁ * f τ := fun τ => by
       rw [hf]; by_cases h : χ₂ τ = 1
       · simp only [h, if_true, one_mul, mul_one]
-      · simp only [h, if_false]; exact e01
+      · simp only [h]; exact e01
     obtain ⟨F, hFι, hF0, hF1⟩ := huniv₂ (Equiv.Perm (E j)) f h₀ h₁ e00 e11 e01 hf0 hf1
     refine ⟨F, fun e => by rw [hF0]; exact hh₀ e, fun e => by rw [hF1]; exact hh₁ e, fun τ hτ => ?_, fun τ hτ => ?_⟩
     · rw [hFι, hf, if_pos hτ]
@@ -820,7 +808,7 @@ theorem solution
         rw [map_mul ρ₂ n n']
         obtain ⟨x, hx, hxe⟩ := houtrel j (ρ₂ n' • e.1.out)
         rw [hxe]
-        simp only [← Mumford.smul_dart_symm, SimpleGraph.Dart.symm_symm, smul_smul]
+        simp only [← Mumford.smul_dart_symm, smul_smul]
         have e1 : ρ₂ n * (x * ρ₂ n') = (ρ₂ n * x * (ρ₂ n)⁻¹) * (ρ₂ n * ρ₂ n') := by group
         have e1' : ρ₂ n * x * ρ₂ n' = (ρ₂ n * x * (ρ₂ n)⁻¹) * (ρ₂ n * ρ₂ n') := by group
         first
@@ -834,7 +822,7 @@ theorem solution
         rw [map_mul ρ₂ n n']
         obtain ⟨x, hx, hxe⟩ := houtrel j (ρ₂ n' • e.1.out).symm
         rw [hxe]
-        simp only [← Mumford.smul_dart_symm, SimpleGraph.Dart.symm_symm, smul_smul]
+        simp only [← Mumford.smul_dart_symm, smul_smul]
         have e1 : ρ₂ n * (x * ρ₂ n') = (ρ₂ n * x * (ρ₂ n)⁻¹) * (ρ₂ n * ρ₂ n') := by group
         have e1' : ρ₂ n * x * ρ₂ n' = (ρ₂ n * x * (ρ₂ n)⁻¹) * (ρ₂ n * ρ₂ n') := by group
         first
@@ -851,7 +839,7 @@ theorem solution
         rw [map_mul ρ₂ n n']
         obtain ⟨x, hx, hxe⟩ := houtrel j (ρ₂ n' • e.1.out).symm
         rw [hxe]
-        simp only [← Mumford.smul_dart_symm, SimpleGraph.Dart.symm_symm, smul_smul]
+        simp only [← Mumford.smul_dart_symm, smul_smul]
         have e1 : ρ₂ n * (x * ρ₂ n') = (ρ₂ n * x * (ρ₂ n)⁻¹) * (ρ₂ n * ρ₂ n') := by group
         have e1' : ρ₂ n * x * ρ₂ n' = (ρ₂ n * x * (ρ₂ n)⁻¹) * (ρ₂ n * ρ₂ n') := by group
         first
@@ -866,7 +854,7 @@ theorem solution
         rw [map_mul ρ₂ n n']
         obtain ⟨x, hx, hxe⟩ := houtrel j (ρ₂ n' • e.1.out)
         rw [hxe]
-        simp only [← Mumford.smul_dart_symm, SimpleGraph.Dart.symm_symm, smul_smul]
+        simp only [← Mumford.smul_dart_symm, smul_smul]
         have e1 : ρ₂ n * (x * ρ₂ n') = (ρ₂ n * x * (ρ₂ n)⁻¹) * (ρ₂ n * ρ₂ n') := by group
         have e1' : ρ₂ n * x * ρ₂ n' = (ρ₂ n * x * (ρ₂ n)⁻¹) * (ρ₂ n * ρ₂ n') := by group
         first

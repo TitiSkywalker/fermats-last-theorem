@@ -1,28 +1,22 @@
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_DescentIntertwining_v2
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_atkinLehner_relations_levelGroups_place
-import Theorems.Thm_CerednikDrinfeld_HeckeTower_atkinLehner_involutive_comm_galois_of_descentIntertwining_one_zero
-import Theorems.Thm_CerednikDrinfeld_HeckeTower_smul_phi_eq_phi_smul_of_descentIntertwining_one_zero
-import Theorems.Thm_CerednikDrinfeld_Mumford_exists_symmetryGroup_semilinearAut_invariantFieldOf
-import Theorems.Thm_QuaternionAlgebra_nrd_mul
-import Theorems.Thm_QuaternionAlgebra_projGenLinGroup_mk_unitsMap_eq_one_iff
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_DescentIntertwining_v2
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_atkinLehner_relations_levelGroups_place
+public import Theorems.Thm_CerednikDrinfeld_HeckeTower_atkinLehner_involutive_comm_galois_of_descentIntertwining_one_zero
+public import Theorems.Thm_CerednikDrinfeld_HeckeTower_smul_phi_eq_phi_smul_of_descentIntertwining_one_zero
+public import Theorems.Thm_CerednikDrinfeld_Mumford_exists_symmetryGroup_semilinearAut_invariantFieldOf
+public import Theorems.Thm_QuaternionAlgebra_projGenLinGroup_mk_unitsMap_eq_one_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_symmetryGroup_semilinearAction_invariantFieldOf_of_descentIntertwining_one_zero
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
 
@@ -570,7 +564,7 @@ theorem solution
           Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map (algebraMap ℚ ↥(ValuationSubring.ratClosure A₁)).toMonoidHom
             (Units.mk0 (q : ℚ) (Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero))) := by
         ext i k
-        simp [Matrix.GeneralLinearGroup.scalar]
+        simp
       rw [this, Matrix.ProjGenLinGroup.mk_scalar]
     have hM : ∀ f : Omega.HolRingOf ϖ₁ ρ₁, (Units.map (algebraMap ℚ ℍ[ℚ, a₂, b₂]).toMonoidHom (Units.mk0 (q : ℚ) (Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero))) • f = f := fun f => by
       rw [Omega.HolRingOf.smul_def, hρc, one_smul]

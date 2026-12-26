@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationRing_exists_ne_zero_forall_smul_eq_zero_of_module_finite
 
 open Submodule
@@ -27,7 +33,7 @@ theorem solution
       have : T.mkQ (φ m) = 0 := by
         have h1 : T.mkQ (s (T.mkQ m)) = T.mkQ m := by
           have := LinearMap.congr_fun hs (T.mkQ m)
-          simpa using this
+          exact this
         simp only [Submodule.mkQ_apply] at h1
         simp only [hφ, LinearMap.sub_apply, LinearMap.id_apply, LinearMap.comp_apply,
           Submodule.mkQ_apply, Submodule.Quotient.mk_sub, h1, sub_self]
@@ -43,10 +49,10 @@ theorem solution
   have hTtors : Module.IsTorsion R T := by
     intro t
     obtain ⟨c, hc⟩ := (mem_torsion_iff (t : M)).mp t.2
-    exact ⟨c, Subtype.ext (by simpa using hc)⟩
+    exact ⟨c, Subtype.ext (hc)⟩
   obtain ⟨a, ha, ha0⟩ := Submodule.annihilator_top_inter_nonZeroDivisors hTtors
   refine ⟨a, nonZeroDivisors.ne_zero ha0, fun m hm => ?_⟩
   obtain ⟨c, hc0, hcm⟩ := hm
   have hmT : m ∈ T := (mem_torsion_iff m).mpr ⟨⟨c, mem_nonZeroDivisors_of_ne_zero hc0⟩, hcm⟩
   have := Submodule.mem_annihilator.mp ha ⟨m, hmT⟩ Submodule.mem_top
-  simpa using congrArg Subtype.val this
+  exact congrArg Subtype.val this

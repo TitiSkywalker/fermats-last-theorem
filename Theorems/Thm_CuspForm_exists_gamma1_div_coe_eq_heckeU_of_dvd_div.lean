@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import P2M.Util
-import P2M.Sol.S_CuspForm_exists_gamma1_div_coe_eq_heckeU_of_dvd_div
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_exists_gamma1_div_coe_eq_heckeU_of_dvd_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

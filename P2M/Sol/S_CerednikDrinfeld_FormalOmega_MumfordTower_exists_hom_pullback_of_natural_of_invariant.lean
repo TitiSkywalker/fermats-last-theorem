@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_MumfordTower
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_MumfordTower_eq_of_q_eq_of_natural_of_invariant
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_MumfordTower
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_MumfordTower_eq_of_q_eq_of_natural_of_invariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_MumfordTower_exists_hom_pullback_of_natural_of_invariant
 
 set_option autoImplicit false
@@ -16,7 +21,7 @@ namespace U1aB
 theorem ringHom_eq_of_spec_eq {R S : Type} [CommRing R] [CommRing S] (f g : R →+* S)
     (h : Spec.map (CommRingCat.ofHom f) = Spec.map (CommRingCat.ofHom g)) : f = g := by
   have := Spec.map_injective h
-  exact congrArg CommRingCat.Hom.hom this |> fun e => by simpa using e
+  exact congrArg CommRingCat.Hom.hom this |> fun e => e
 
 end U1aB
 
@@ -119,7 +124,7 @@ theorem solution
       rw [Spec.map_comp, hθ, hψ, Category.assoc, Iso.hom_inv_id_assoc, ← Category.assoc, hc']
     have hθc : ∀ x : C, θ.hom ((ψ z).hom x) = c' x := fun x => by
       have := congrArg (fun f : CommRingCat.of C ⟶ CommRingCat.of R => f.hom x) hθψ
-      simpa using this
+      exact this
     let θa : Γz z →ₐ[𝒪] R :=
       { toRingHom := θ.hom
         commutes' := fun o => by
@@ -210,5 +215,5 @@ theorem solution
       _ = _ := rhs.symm
   apply Scheme.Cover.hom_ext (((𝒰.pullback₁ p₁).pullback₁ x).X z).affineOpenCover.openCover
   intro i
-  simp only [Scheme.AffineOpenCover.openCover_f, Category.assoc]
+  simp only [Scheme.AffineOpenCover.openCover_f]
   exact AFF2 _ _

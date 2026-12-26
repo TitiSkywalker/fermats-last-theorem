@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import P2M.Util
-import P2M.Sol.S_ModularCurve_XHDRModelAtP_ofAlgAut_smul_ofAlgAut_smul_eq_ofAlgAut_diamondAutHBar_inv_smul_of_unitsMap_mul_eq_one_prolongationDatum
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import P2M.Sol.S_ModularCurve_XHDRModelAtP_ofAlgAut_smul_ofAlgAut_smul_eq_ofAlgAut_diamondAutHBar_inv_smul_of_unitsMap_mul_eq_one_prolongationDatum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

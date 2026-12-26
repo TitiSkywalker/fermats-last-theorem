@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_FunctionField
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_minpoly_eq_X_pow_sub_C_of_isCoprime_apply
-import Theorems.Thm_AlgebraicCurve_genusFF_eq_of_finrankAlong_eq_of_pow_eq_X_sub_X_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Theorems.Thm_minpoly_eq_X_pow_sub_C_of_isCoprime_apply
+public import Theorems.Thm_AlgebraicCurve_genusFF_eq_of_finrankAlong_eq_of_pow_eq_X_sub_X_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_two_mul_genusFF_fixedField_rootsOfUnity
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom
 attribute [-instance] AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
@@ -573,7 +578,7 @@ theorem closure_range_hFunctionFieldAction_eq_GC (C : Subgroup (rootsOfUnity (q 
   have hr : (Set.range fun ζ : C =>
       hFunctionFieldAction q k ⟨_, one_mem_hSubgroup_of_mem q ζ⟩) = (GC q k C : Set (drinfeldFunctionField q k ≃ₐ[k] drinfeldFunctionField q k)) := by
     ext σ
-    simp only [Set.mem_range, hFunctionFieldAction_one_eq_muF, GC, Subgroup.coe_map, Set.mem_image, SetLike.mem_coe]
+    simp only [Set.mem_range, hFunctionFieldAction_one_eq_muF, Subgroup.coe_map, Set.mem_image, SetLike.mem_coe]
     constructor
     · rintro ⟨ζ, rfl⟩
       exact ⟨ζ, ζ.2, rfl⟩
@@ -620,5 +625,4 @@ theorem solution (q : ℕ) [Fact q.Prime] (k : Type) [Field k] [Algebra (GaloisF
     2 * AlgebraicCurve.genusFF k
         ↥(IntermediateField.fixedField (Subgroup.closure (Set.range fun ζ : C =>
             hFunctionFieldAction q k ⟨_, one_mem_hSubgroup_of_mem q ζ⟩))) =
-      (d - 1) * (q - 1) := by
-  exact DrinfeldCurve.GenusAux.two_mul_genusFF_fixedField_closure q k C d hd
+      (d - 1) * (q - 1) := DrinfeldCurve.GenusAux.two_mul_genusFF_fixedField_closure q k C d hd

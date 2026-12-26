@@ -1,24 +1,24 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_continuous_and_hasDerivAt_axis_continuation_weylIntertwiningIntegral_pairings_of_flat
 
 set_option autoImplicit false
@@ -218,7 +218,7 @@ theorem hasDerivAt_conj_mul_axis (O : Set ℂ) (hO : IsOpen O) (haxis : {s : ℂ
       = fun x : ℝ => conj (c * N ((x : ℂ) * I) k) := by
     funext x; simp
   rw [e] at h5
-  simpa using h5
+  exact h5
 
 end Generic
 
@@ -441,12 +441,12 @@ theorem main
   have dU : ∀ t k, HasDerivAt (fun x => fU x k) (fU' t k) t := by
     intro t k
     have h := (hasDerivAt_conj_mul_axis Oψ hOψ haxψ NψK hNψaK c k t).2
-    simp only [hfU, hfU', hDψ]
+    simp only [hfU, hDψ]
     exact h.const_mul (φ0 k)
   have dV : ∀ t k, HasDerivAt (fun x => fV x k) (fV' t k) t := by
     intro t k
     have h := (hasDerivAt_conj_mul_axis Oφ hOφ haxφ NφK hNφaK c k t).1
-    simp only [hfV, hfV', hDφ]
+    simp only [hfV, hDφ]
     exact h.mul_const (conj (ψ0 k))
 
   rw [hUe, hVe, hQe, hU'e, hV'e]

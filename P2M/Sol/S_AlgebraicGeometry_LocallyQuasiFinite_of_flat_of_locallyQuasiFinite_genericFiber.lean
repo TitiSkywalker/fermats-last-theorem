@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_QuasiFinite_of_flat_of_quasiFinite_genericFiber
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_QuasiFinite_of_flat_of_quasiFinite_genericFiber
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_LocallyQuasiFinite_of_flat_of_locallyQuasiFinite_genericFiber
 
 set_option autoImplicit false

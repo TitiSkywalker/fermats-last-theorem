@@ -1,45 +1,21 @@
-import Theorems.Thm_ModularCurve_sum_ord_jGeomGen_sub_eq_dedekindPsi
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_modularPolynomialData
-import Mathlib.Algebra.CharP.Defs
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.AdicCompletion.Completeness
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_algHom_laurentSeries
-import Mathlib.FieldTheory.Relrank
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.Minpoly.Field
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Definitions.Def_ModularCurve_FibrePoly
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Theorems.Thm_ModularCurve_ModularPolynomialData_fibrePoly_j_eq_prod_veluQuotient_j
-import Theorems.Thm_WeierstrassCurve_exists_isElliptic_map_veluQuotient_j
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Set.Card
-import Mathlib.GroupTheory.Index
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.AlgebraicGeometry.EllipticCurve.ModelsWithJ
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_algHom_ext
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_good
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_sum_ord_jGeomGen_sub_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
+public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_modularPolynomialData
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Theorems.Thm_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_algHom_laurentSeries
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_fibrePoly_j_eq_prod_veluQuotient_j
+public import Theorems.Thm_WeierstrassCurve_exists_isElliptic_map_veluQuotient_j
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_algHom_ext
+public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_good
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_map_roots_places_of_card_roots_eq_dedekindPsi_univ
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none HahnSeries.ramScale_apply WeierstrassCurve.Affine.IsogenyEndDatum.mk.injEq WeierstrassCurve.Affine.IsogenyHomDatum.mk.sizeOf_spec WeierstrassCurve.Affine.IsogenyHomDatum.mk.injEq WeierstrassCurve.Affine.IsogenyEndDatum.mk.sizeOf_spec AlgebraicCurve.Pic0.coe_pushforwardAlongDegZero WeierstrassCurve.Affine.pointMapOfPushforward_apply WeierstrassCurve.Affine.pointClass_zero WeierstrassCurve.Affine.pic0ToPoint_pointClass WeierstrassCurve.Affine.deg_placeOfPoint WeierstrassCurve.Affine.coe_pointDivisor WeierstrassCurve.Affine.pointEquivPlace_symm_placeOfPoint WeierstrassCurve.Affine.pointEquivPlace_apply WeierstrassCurve.Affine.genusOnePic0Equiv_symm_apply WeierstrassCurve.Affine.pointDivisor_zero WeierstrassCurve.Affine.pic0ToPoint_mk WeierstrassCurve.Affine.divisorSum_single WeierstrassCurve.Affine.genusOnePic0Equiv_apply PeriodPair.weierstrassCurve_a₆ PeriodPair.weierstrassCurve_a₃ PeriodPair.weierstrassCurve_a₁ PeriodPair.ofTau_ω₂ PeriodPair.scale_ω₂ PeriodPair.ofTau_ω₁ PeriodPair.toPoint_zero PeriodPair.toPoint_of_mem
@@ -109,7 +85,7 @@ private theorem henselianLocalRing_of_ringEquiv [HenselianLocalRing R] [IsLocalR
   · rw [← hcomp, Polynomial.IsRoot, Polynomial.eval_map, Polynomial.eval₂_at_apply,
       hroot.eq_zero, map_zero]
   · have h := mem_maximalIdeal_map (e := e) hb
-    simpa [map_sub, RingEquiv.coe_toRingHom] using h
+    simpa [RingEquiv.coe_toRingHom] using h
 
 private theorem henselianLocalRing_of_henselianRing' {T : Type*} [CommRing T] [IsLocalRing T]
     (h : HenselianRing T (maximalIdeal T)) : HenselianLocalRing T := by
@@ -347,7 +323,7 @@ private theorem exists_algHom_of_root_pair_aux (q N : ℕ) [NeZero N] (K : Type*
     congr 1
     refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
     simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom,
-      Polynomial.eval₂_X, hamap]
+      Polynomial.eval₂_X]
     exact hφ₀c
   have hyroots : y ∈ (minpoly ↥(wlocJAdj K) (ModularCurve.jqNModC K N)).aroots A := by
     rw [Polynomial.mem_aroots', Polynomial.aeval_def, ← Polynomial.eval_map, hminmap]
@@ -843,13 +819,13 @@ private theorem zmultiples_zmFamily_injective {v w : G} (hv : addOrderOf v = ℓ
   | zero =>
     induction j using Fin.cases with
     | zero => rfl
-    | succ k => exact absurd hij (by simpa using hne0 k)
+    | succ k => exact absurd hij (hne0 k)
   | succ j' =>
     induction j using Fin.cases with
-    | zero => exact absurd hij.symm (by simpa using hne0 j')
+    | zero => exact absurd hij.symm (hne0 j')
     | succ k =>
       congr 1
-      simp only [zmFamily_succ] at hij
+      simp only at hij
       have hmem : w + (j' : ℕ) • v ∈ zmultiples (w + (k : ℕ) • v) := hij ▸ mem_zmultiples _
       obtain ⟨m, hm⟩ := hmem
       beta_reduce at hm
@@ -1405,7 +1381,7 @@ private theorem apply_eq_of_leadingCoeff_eq (w : Place K F) (t : F) (ht : w.ord 
       exact h.order_le hVV
     have hcast : ((e - 1 : ℕ) : ℤ) = (e : ℤ) - 1 := by omega
     rw [hcast] at hL
-    nlinarith
+    linarith
 
 private theorem card_le_ord_of_cast_ne_zero (w : Place K F) (x : F) (hx : 0 < w.ord x)
     (he : ((w.ord x).toNat : K) ≠ 0) (x₀ : LaurentSeries K)
@@ -1565,9 +1541,9 @@ private theorem map_smul_fam1728_eq_map_rescale (u : Kˣ) (hu : (u : K) ^ 4 = 1)
   have h6 : (PowerSeries.C (R := K)) ((u⁻¹ : Kˣ) : K) ^ 6 = PowerSeries.C (R := K) ((u : K) ^ 2) := by
     rw [← map_pow, inv_pow_six_of_pow_four u hu]
   refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_
-  · simp [variableChange_a₁, VariableChange.map, WeierstrassCurve.map, fam1728]
-  · simp [variableChange_a₂, VariableChange.map, WeierstrassCurve.map, fam1728]
-  · simp [variableChange_a₃, VariableChange.map, WeierstrassCurve.map, fam1728]
+  · simp [variableChange_a₁, VariableChange.map, fam1728]
+  · simp [variableChange_a₂, VariableChange.map, fam1728]
+  · simp [variableChange_a₃, VariableChange.map, fam1728]
   · simp only [variableChange_a₄, VariableChange.map, WeierstrassCurve.map, fam1728,
       Units.coe_map_inv, MonoidHom.coe_coe, map_zero, map_one]
     linear_combination h4
@@ -1590,10 +1566,10 @@ private theorem map_smul_fam0_eq_map_rescale (u : Kˣ) (t : K) (ht : t * (1 + t)
     rw [show (1 + PowerSeries.C (R := K) t : PowerSeries K) = PowerSeries.C (R := K) (1 + t) by
         rw [map_add, map_one], ← map_mul, ht, map_zero]
   refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_
-  · simp [variableChange_a₁, VariableChange.map, WeierstrassCurve.map, fam0]
-  · simp [variableChange_a₂, VariableChange.map, WeierstrassCurve.map, fam0]
+  · simp [variableChange_a₁, VariableChange.map, fam0]
+  · simp [variableChange_a₂, VariableChange.map, fam0]
   · simp only [variableChange_a₃, VariableChange.map, WeierstrassCurve.map, fam0,
-      Units.coe_map_inv, MonoidHom.coe_coe, map_zero, map_one]
+      Units.coe_map_inv, MonoidHom.coe_coe, map_one]
     linear_combination h3
   · simp only [variableChange_a₄, VariableChange.map, WeierstrassCurve.map, fam0,
       Units.coe_map_inv, MonoidHom.coe_coe, map_zero, PowerSeries.rescale_X]
@@ -1760,7 +1736,7 @@ private theorem dvd_index_of_qTwist_comp_eq (w : Place K F) (ι : F →ₐ[K] La
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
   have h1 : w.ord (π : F) = 1 := w.ord_coe_irreducible hπ
   have hπ0 : (π : F) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ZeroMemClass.coe_eq_zero] using hπ.ne_zero
   have hι0 : ι (π : F) ≠ 0 := by
     simpa using hπ0
   have e1 := h (π : F)
@@ -2013,24 +1989,23 @@ private theorem Δ_fam1728 : (fam1728 K).Δ = -64 - 432 * PowerSeries.X ^ 2 := b
 private theorem constantCoeff_Δ_fam1728 :
     PowerSeries.constantCoeff (R := K) (fam1728 K).Δ = -64 := by
   rw [Δ_fam1728]
-  simp only [map_sub, map_mul, map_pow, map_neg, map_ofNat, PowerSeries.constantCoeff_X]
+  simp only [map_sub, map_mul, map_neg, map_ofNat, PowerSeries.constantCoeff_X]
   norm_num
 
 private theorem Δ_fam0 : (fam0 K).Δ = -27 - 64 * PowerSeries.X ^ 3 := by
   simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
-    WeierstrassCurve.b₆, WeierstrassCurve.b₈, fam0]
+    WeierstrassCurve.b₆, fam0]
   ring
 
 private theorem constantCoeff_Δ_fam0 :
     PowerSeries.constantCoeff (R := K) (fam0 K).Δ = -27 := by
   rw [Δ_fam0]
-  simp only [map_sub, map_mul, map_pow, map_neg, map_ofNat, PowerSeries.constantCoeff_X]
+  simp only [map_sub, map_mul, map_neg, map_ofNat, PowerSeries.constantCoeff_X]
   norm_num
 
 private theorem c₆_sq_fam1728 :
     (fam1728 K).c₆ ^ 2 = PowerSeries.C (R := K) 746496 * PowerSeries.X ^ 2 := by
-  simp only [WeierstrassCurve.c₆, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
-    WeierstrassCurve.b₆, fam1728, map_ofNat]
+  simp only [WeierstrassCurve.c₆, WeierstrassCurve.b₂, WeierstrassCurve.b₆, fam1728, map_ofNat]
   ring
 
 private theorem c₄_cube_fam0 :
@@ -2556,7 +2531,7 @@ private theorem pow_idx_eq_one_of_smul_eq (hord : 0 < (x₀ - algebraMap K (Laur
   have h1 : (pl q hqN hord y).ord (π : ↥(modularFunctionFieldC K N)) = 1 :=
     (pl q hqN hord y).ord_coe_irreducible hπ
   have hπ0 : (π : ↥(modularFunctionFieldC K N)) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ZeroMemClass.coe_eq_zero] using hπ.ne_zero
   have hf0 : emb q hqN hord y (π : ↥(modularFunctionFieldC K N)) ≠ 0 := by
     simpa using hπ0
   have hford : (emb q hqN hord y (π : ↥(modularFunctionFieldC K N))).order
@@ -2931,7 +2906,7 @@ private theorem separable_phiAt (q : ℕ) [Fact q.Prime] [CharP K q] (hqN : ¬ q
     congr 1
     refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
     simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom,
-      Polynomial.eval₂_X, RingHom.coe_coe]
+      Polynomial.eval₂_X]
     exact SsfrobWlocSkin.baseHom_gen K hx
   rw [← hmap]
   exact hsep.map
@@ -3000,7 +2975,7 @@ private theorem psi_row (q N : ℕ) [NeZero N] (K : Type*) [Field K] [Fact q.Pri
         | ∃ u ∈ Γ, ModularCurve.qTwist u y.1 = y'.1}
           = e ⁻¹' (MulAction.orbit ↥(Deck.ofSubgroup Γ hΓ).Γ (e y)) := by
       ext y'
-      simp only [Set.mem_setOf_eq, Set.mem_preimage, MulAction.mem_orbit_iff]
+      simp only [Set.mem_setOf_eq, Set.mem_preimage]
       constructor
       · rintro ⟨u, hu, huy⟩
         exact ⟨⟨u, hu⟩, Subtype.ext huy⟩
@@ -3063,7 +3038,7 @@ theorem solution (q N : ℕ) [NeZero N] (K : Type*) [Field K] [Fact q.Prime]
       fun x => mem_pl_iff q hqN hord (e y) x⟩
   · obtain ⟨z, hz⟩ := h1 w hw
     refine ⟨e.symm z, ?_⟩
-    simp only [Equiv.apply_symm_apply]
+    simp only
     exact hz
   · constructor
     · intro h
@@ -3076,7 +3051,7 @@ theorem solution (q N : ℕ) [NeZero N] (K : Type*) [Field K] [Fact q.Prime]
         | ∃ u ∈ Γ, ModularCurve.qTwist u y.1 = y'.1}
           = e ⁻¹' (MulAction.orbit ↥(Deck.ofSubgroup Γ hΓ).Γ (e y)) := by
       ext y'
-      simp only [Set.mem_setOf_eq, Set.mem_preimage, MulAction.mem_orbit_iff]
+      simp only [Set.mem_setOf_eq, MulAction.mem_orbit_iff]
       constructor
       · rintro ⟨u, hu, huy⟩
         exact ⟨⟨u, hu⟩, Subtype.ext huy⟩

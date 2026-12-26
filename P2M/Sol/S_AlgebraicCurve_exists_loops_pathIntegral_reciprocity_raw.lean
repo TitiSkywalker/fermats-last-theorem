@@ -1,32 +1,31 @@
-import Definitions.Def_AlgebraicCurve_CellDissection
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
-import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_exists_isPrimitiveAlong_of_forall_ordDifferential_nonneg
-import Theorems.Thm_exists_fundamentalCycles_of_spanningTree
-import Theorems.Thm_ZMod_chordMatrix_transpose_eq_neg
-import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_span_real_pathPeriodLattice_eq_top
-import Theorems.Thm_AlgebraicCurve_coeffIn_local_calculus
-import Theorems.Thm_AlgebraicCurve_CellDissection_two_pi_I_mul_sum_residue_mul_primitive_eq_sum_jump_mul_edgeInt
-import Theorems.Thm_AlgebraicCurve_CellDissection_exists_int_pathIntegral_sub_primitive_eq_sum_jump
-import Theorems.Thm_AlgebraicCurve_CellDissection_exists_loop_pathIntegral_eq_sum_cycle_mul_edgeInt
-import Theorems.Thm_AlgebraicCurve_pathIntegral_finset_sum_smul
-import Theorems.Thm_AlgebraicCurve_CellDissection_intervalIntegral_bdryIntegrand_neg_eq_neg_edgeInt
-import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_isOpen_starConvex_subset
-import Theorems.Thm_AlgebraicCurve_CellDissection_exists_int_pathIntegral_eq_sum_periods_add_sum_residues
-import Theorems.Thm_AlgebraicCurve_CellDissection_exists_primitives_jump_eq_zero_of_dualTree
-import Theorems.Thm_AlgebraicCurve_CellDissection_jump_kirchhoff_and_wordFormula_of_primitives
-import Theorems.Thm_AlgebraicCurve_exists_cellDissection
-import Theorems.Thm_AlgebraicCurve_CellDissection_exists_tree_cotree
-import Theorems.Thm_AlgebraicCurve_CellDissection_exists_polygonWord
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_CellDissection
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
+public import Theorems.Thm_AlgebraicCurve_exists_isPrimitiveAlong_of_forall_ordDifferential_nonneg
+public import Theorems.Thm_exists_fundamentalCycles_of_spanningTree
+public import Theorems.Thm_ZMod_chordMatrix_transpose_eq_neg
+public import Theorems.Thm_AlgebraicCurve_span_real_pathPeriodLattice_eq_top
+public import Theorems.Thm_AlgebraicCurve_coeffIn_local_calculus
+public import Theorems.Thm_AlgebraicCurve_CellDissection_two_pi_I_mul_sum_residue_mul_primitive_eq_sum_jump_mul_edgeInt
+public import Theorems.Thm_AlgebraicCurve_CellDissection_exists_int_pathIntegral_sub_primitive_eq_sum_jump
+public import Theorems.Thm_AlgebraicCurve_CellDissection_exists_loop_pathIntegral_eq_sum_cycle_mul_edgeInt
+public import Theorems.Thm_AlgebraicCurve_pathIntegral_finset_sum_smul
+public import Theorems.Thm_AlgebraicCurve_CellDissection_intervalIntegral_bdryIntegrand_neg_eq_neg_edgeInt
+public import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_isOpen_starConvex_subset
+public import Theorems.Thm_AlgebraicCurve_CellDissection_exists_int_pathIntegral_eq_sum_periods_add_sum_residues
+public import Theorems.Thm_AlgebraicCurve_CellDissection_exists_primitives_jump_eq_zero_of_dualTree
+public import Theorems.Thm_AlgebraicCurve_CellDissection_jump_kirchhoff_and_wordFormula_of_primitives
+public import Theorems.Thm_AlgebraicCurve_exists_cellDissection
+public import Theorems.Thm_AlgebraicCurve_CellDissection_exists_tree_cotree
+public import Theorems.Thm_AlgebraicCurve_CellDissection_exists_polygonWord
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_loops_pathIntegral_reciprocity_raw
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
@@ -612,7 +611,7 @@ theorem path_sub_mem_closure_jumps (hP : PrimData 𝒟 η V Ψ) {J : 𝒟.ιE �
   have : (fun i => g i 1 - g i 0) - (gvec 𝒟 Ψ P' (cellOf 𝒟 P') - gvec 𝒟 Ψ P (cellOf 𝒟 P)) =
       ∑ e, (n e : ℤ) • J e := by
     funext i
-    simp only [Pi.sub_apply, Finset.sum_apply, zsmul_eq_mul, gvec]
+    simp only [Finset.sum_apply, zsmul_eq_mul, gvec]
     exact hn i
   rw [this]
   exact AddSubgroup.sum_mem _ fun e _ =>
@@ -1001,7 +1000,7 @@ theorem closure_jumps_le (𝒟 : AlgebraicCurve.CellDissection F) (hvert : Funct
   · have hmem : J j ∈ (fun j => J j) '' ((𝒯 ∪ 𝒯s)ᶜ : Finset 𝒟.ιE) := by
       refine ⟨j, ?_, rfl⟩
       simp only [Finset.coe_compl, Finset.coe_union, Set.mem_compl_iff, Set.mem_union,
-        Finset.mem_coe, not_or]
+        not_or]
       exact ⟨Finset.mem_compl.1 hj, hjs⟩
     exact AddSubgroup.zsmul_mem _ (AddSubgroup.subset_closure hmem) _
 
@@ -1137,7 +1136,7 @@ theorem wordChain_antisymm {m' : ℕ} [NeZero m'] (hm : m = 2 * m')
   have hdist : Function.Injective (fun p : Fin m' × Bool => bif p.2 then a p.1 else b p.1) := by
     rintro ⟨p, s⟩ ⟨p', s'⟩ h
     cases s <;> cases s' <;>
-      simp only [ha, hb, Bool.cond_true, Bool.cond_false] at h <;>
+      simp only [ha, Bool.cond_true, Bool.cond_false] at h <;>
       have h' := Subtype.ext_iff.1 (wd.symm.injective h) <;>
       simp only [Prod.mk.injEq] at h'
     · exact Prod.ext (ιx.injective (Subtype.ext h'.1)) rfl
@@ -1150,7 +1149,7 @@ theorem wordChain_antisymm {m' : ℕ} [NeZero m'] (hm : m = 2 * m')
   set pe := ιx.symm ⟨e, he⟩ with hpe
   set pf := ιx.symm ⟨f, hf⟩ with hpf
   have hentry := congrFun (congrFun hP pe) pf
-  simp only [Matrix.transpose_apply, Matrix.neg_apply] at hentry
+  simp only [Matrix.transpose_apply] at hentry
   have hae : a pe = wd.symm ⟨(e, true), he⟩ := by simp [ha, hpe]
   have hbe : b pe = wd.symm ⟨(e, false), he⟩ := by simp [hb, hpe]
   have haf : a pf = wd.symm ⟨(f, true), hf⟩ := by simp [ha, hpf]
@@ -1195,14 +1194,14 @@ theorem isUnit_det_of_lattice {ι V : Type*} [Fintype ι] [DecidableEq ι] [AddC
       calc z l = ∑ j, M l j • J j := hM l
         _ = ∑ j, M l j • (-∑ k, P j k • z k) := by simp_rw [← hJ]
         _ = -∑ k, (∑ j, M l j * P j k) • z k := by
-          simp only [smul_neg, Finset.sum_neg_distrib, Finset.smul_sum, smul_smul, neg_inj]
+          simp only [smul_neg, Finset.sum_neg_distrib, Finset.smul_sum, smul_smul]
           rw [Finset.sum_comm]
           simp only [Finset.sum_smul]
         _ = -∑ k, ((Matrix.of M * P) l k) • z k := by
           simp only [Matrix.mul_apply, Matrix.of_apply]
     have h2 : ∑ k, (((1 : Matrix ι ι ℤ) + Matrix.of M * P) l k) • z k = 0 := by
       simp only [Matrix.add_apply, add_smul, Finset.sum_add_distrib, Matrix.one_apply, ite_smul,
-        one_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+        zero_smul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
       rw [h1]; abel
     rw [← h2]
     refine Finset.sum_congr rfl fun k _ => ?_
@@ -1318,7 +1317,7 @@ theorem closure_jumps_le_zv (hvert : Function.Injective 𝒟.vert) {Ψ : κ → 
   rintro _ ⟨j, hj, rfl⟩
   have hj' : j ∉ 𝒯s := by
     simp only [Finset.coe_compl, Finset.coe_union, Set.mem_compl_iff, Set.mem_union,
-      Finset.mem_coe, not_or] at hj
+      not_or] at hj
     exact hj.2
   have hJj : J j = -∑ l ∈ (𝒯 ∪ 𝒯s)ᶜ, (P j l : ℂ) • zv Z I l := hJF j hj'
   simp only [hJj, Int.cast_smul_eq_zsmul]
@@ -1378,7 +1377,7 @@ theorem sum_mul_jump_eq (hvert : Function.Injective 𝒟.vert) {Ψ : κ → 𝒟
     simp only [Finset.compl_union, Finset.mem_inter, Finset.mem_compl] at hj
     exact hj.2
   have hJj := congrFun (hJF j hj') i
-  simp only [Pi.neg_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at hJj
+  simp only [Pi.neg_apply, Finset.sum_apply, Pi.smul_apply] at hJj
   rw [hJj, mul_neg, Finset.mul_sum]
   congr 1
   exact Finset.sum_congr rfl fun l _ => by ring
@@ -1696,7 +1695,7 @@ theorem pathIntegral_expand {n : ℕ} (b : Module.Basis (Fin n) ℂ ↥(regularD
   have hexp : ξ = ∑ i, b.repr ⟨ξ, hξ⟩ i • bfam b i := by
     have := b.sum_repr ⟨ξ, hξ⟩
     have h := congrArg Subtype.val this
-    simp only [Submodule.coe_sum, Submodule.coe_smul] at h
+    simp only [Submodule.coe_sum] at h
     exact h.symm
   have hsum := pathIntegral_sum hF Finset.univ (fun i => b.repr ⟨ξ, hξ⟩ i) (bfam b) δ
     (fun i _ t => bfam_regular b i _)
@@ -1728,7 +1727,7 @@ variable (hPalt : ∀ j ∈ (𝒯 ∪ 𝒯s)ᶜ, ∀ l ∈ (𝒯 ∪ 𝒯s)ᶜ, 
 omit [IsCurveOver ℂ F] [Algebra.EssFiniteType ℂ F] [T2Space (Place ℂ F)]
   [IsManifold 𝓘(ℂ, ℂ) ω (Place ℂ F)] in
 theorem mem_Jx {j : 𝒟.ιE} (hj : j ∈ (𝒯 ∪ 𝒯s)ᶜ) : j ∉ 𝒯 ∧ j ∉ 𝒯s := by
-  simpa [Finset.compl_union, Finset.mem_inter] using hj
+  simpa [Finset.compl_union] using hj
 
 omit [IsCurveOver ℂ F] [Algebra.EssFiniteType ℂ F] [T2Space (Place ℂ F)]
   [IsManifold 𝓘(ℂ, ℂ) ω (Place ℂ F)] in
@@ -1987,7 +1986,7 @@ theorem recip_clause [ConnectedSpace (Place ℂ F)] (E : Divisor ℂ F) (θ : Ω
     have hsub : E.support ⊆ S := fun v hv => hE v (Finsupp.mem_support_iff.1 hv)
     rw [Finset.sum_subset hsub (f := fun v => (E v • abelJacobiVec (bfam b) P₀ v) i)
       (fun v _ hv => by simp only [Finsupp.notMem_support_iff.1 hv, zero_smul, Pi.zero_apply])]
-    exact Finset.sum_congr rfl fun v _ => by simp [zsmul_eq_mul]
+    exact Finset.sum_congr rfl fun v _ => by simp
   simp_rw [hres, hg]
   rw [hAJD]
 
@@ -2062,11 +2061,11 @@ theorem i1_core [ConnectedSpace (Place ℂ F)] (hcard : ((𝒯 ∪ 𝒯s)ᶜ).ca
   ·
     intro k t
     have h := not_mem_of_mem_skeleton 𝒟 hd1 (hγs _ (hmemJ k).1 t)
-    simp only [Set.mem_insert_iff, Finset.mem_coe, not_or] at h
+    simp only [Set.mem_insert_iff, not_or] at h
     exact ⟨h.2, h.1⟩
   ·
     ext k l
-    simp only [Matrix.transpose_apply, Matrix.neg_apply, Matrix.of_apply]
+    simp only [Matrix.transpose_apply, Matrix.neg_apply]
     exact hPalt _ (eJ k).2 _ (eJ l).2
   ·
     have hsub : (Matrix.of fun k l => P (eJ k) (eJ l)) =

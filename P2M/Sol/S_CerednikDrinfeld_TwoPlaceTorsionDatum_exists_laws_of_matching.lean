@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_TwoPlaceTorsionDatum
-import Theorems.Thm_CerednikDrinfeld_ribbon_kernelEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_TwoPlaceTorsionDatum
+public import Theorems.Thm_CerednikDrinfeld_ribbon_kernelEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_TwoPlaceTorsionDatum_exists_laws_of_matching
 
 set_option autoImplicit false
@@ -215,7 +220,7 @@ private theorem _root_.CerednikDrinfeld.JPrimeTorsionDatum.LocalLaws.transport {
     congr 1
     apply LinearMap.ext
     intro y
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply]
     exact heckeKernelMap_comp_symm e he ℓ y
   toric_le_invariants := h.toric_le_invariants
   sp_eq_zero_iff := by

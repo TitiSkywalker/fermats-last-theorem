@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_FLTPrelim_Modularity
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_isIntegralQExp_linearIndependent_intSeriesC_of_linearIndependent
 
 set_option autoImplicit false
@@ -19,13 +25,13 @@ local notation "Γ₀(" N ")" => Subgroup.map (Matrix.SpecialLinearGroup.mapGL �
 
 theorem hΓ (N : ℕ) : (1 : ℝ) ∈ (Γ₀(N)).strictPeriods := by
   have hT : ModularGroup.T ∈ CongruenceSubgroup.Gamma1 N := by
-    rw [CongruenceSubgroup.Gamma1_mem]; simp [ModularGroup.T]
+    rw [CongruenceSubgroup.Gamma1_mem]; simp
   rw [Subgroup.mem_strictPeriods_iff]
   refine ⟨ModularGroup.T, hT, ?_⟩
   simp only [Units.ext_iff, Matrix.SpecialLinearGroup.mapGL_coe_matrix,
     Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom, Matrix.map_apply]
+  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.map_apply]
 
 theorem qCoeff_add (f g : ModularForm Γ₀(N) k) (n : ℕ) :
     ModularFormClass.qCoeff (⇑(f + g)) n = ModularFormClass.qCoeff (⇑f) n + ModularFormClass.qCoeff (⇑g) n := by
@@ -235,7 +241,7 @@ theorem linearIndependent_red_zmod {W : Submodule ℂ MF} (p : ℕ) (hp : p = 0 
       rw [Nat.cast_zero, zero_smul]
       apply Subtype.ext
       refine eq_zero_of_forall_qCoeff (v : MF) fun n => ?_
-      rw [ic_spec, show ic v n = 0 from zero_dvd_iff.mp (by simpa using hdiv n), Int.cast_zero]
+      rw [ic_spec, show ic v n = 0 from zero_dvd_iff.mp (hdiv n), Int.cast_zero]
     · exact latt_saturated v p (Int.natCast_ne_zero.mpr hp.ne_zero) hdiv
 
   have hcoord : ct j₀ = (p : ℤ) * b.repr w j₀ := by
@@ -263,7 +269,7 @@ theorem linearIndependent_red (F : Type) [Field F] {W : Submodule ℂ MF}
   let S : Submodule F (PowerSeries F) := Submodule.span F (Set.range fun j => red F (b j))
   haveI : FiniteDimensional F S := FiniteDimensional.span_of_finite F (Set.finite_range _)
   obtain ⟨n₁, hn₁⟩ := exists_window (L := F) (V := S) (fun n => (PowerSeries.coeff n).comp S.subtype)
-    (fun x hx => Subtype.ext (PowerSeries.ext fun n => by simpa using hx n))
+    (fun x hx => Subtype.ext (PowerSeries.ext fun n => hx n))
 
   let tR : J → Fin n₁ → ZMod p := fun j m => (ic (b j) m : ZMod p)
   have htR : LinearIndependent (ZMod p) tR := by
@@ -283,9 +289,9 @@ theorem linearIndependent_red (F : Type) [Field F] {W : Submodule ℂ MF}
         change PowerSeries.coeff m y = 0
         rw [← hxy m]
         have hcm := congrFun hc ⟨m, hm⟩
-        simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, tR] at hcm
+        simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at hcm
         have : PowerSeries.coeff m x = 0 := by
-          simp only [hx, map_sum, map_smul, coeff_red, smul_eq_mul]; exact hcm
+          simp only [hx, map_sum, map_smul, coeff_red]; exact hcm
         rw [this, map_zero]
       exact congrArg Subtype.val this
     ext n

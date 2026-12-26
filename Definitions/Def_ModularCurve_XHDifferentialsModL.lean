@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDiamondModL
-import Definitions.Def_ModularCurve_QExpFrobeniusModL
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_AlgebraicCurve_PolarDifferentials
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_CuspForm_TwoCuspLattice
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDiamondModL
+public import Definitions.Def_ModularCurve_QExpFrobeniusModL
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Definitions.Def_AlgebraicCurve_PolarDifferentials
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_CuspForm_TwoCuspLattice
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

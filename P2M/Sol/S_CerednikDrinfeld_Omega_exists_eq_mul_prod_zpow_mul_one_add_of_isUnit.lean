@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_eq_mul_prod_zpow_mul_one_add_of_isUnit
 
 set_option autoImplicit false
@@ -346,7 +351,7 @@ theorem solution
         Valued.v (algebraMap K₀ K ϖ.ϖ) * (Valued.v B')⁻¹ := by
     intro w hw
     have h1 : vRestrict K (R.evalAt w - restrictAffinoid ϖ 1 (f : ↥(upperHalfPlane K₀ K) → K) ⟨w, hw⟩) <
-        vRestrict K (algebraMap K₀ K ϖ.ϖ * B'⁻¹) := by simpa using hk k le_rfl ⟨w, hw⟩
+        vRestrict K (algebraMap K₀ K ϖ.ϖ * B'⁻¹) := hk k le_rfl ⟨w, hw⟩
     rw [← v_lt_iff_vRestrict_lt, Valuation.map_mul, map_inv₀] at h1
     exact h1
   have happ' : ∀ w : K, ∀ hw : w ∈ affinoid ϖ 1,
@@ -445,7 +450,7 @@ theorem solution
       rw [zpow_sub₀ (hsub0 z t), zpow_natCast, zpow_natCast]
     rw [RatPair.evalAt, (IsAlgClosed.splits R.num).eval_eq_prod_roots, (IsAlgClosed.splits R.den).eval_eq_prod_roots,
       hn, hd, hzpow]
-    simp only [c, cn, cd, U]
+    simp only [cn, cd, U]
     rw [div_mul_div_comm, div_mul_div_comm]
     congr 1 <;> ring
 

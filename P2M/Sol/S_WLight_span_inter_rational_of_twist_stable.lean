@@ -1,13 +1,16 @@
-import Mathlib.FieldTheory.IntermediateField.Basic
-import Mathlib.LinearAlgebra.Dimension.DivisionRing
-import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
-import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
-import Mathlib.Geometry.Manifold.Notation
-import P2M.Util
+module
+public import Mathlib.FieldTheory.IntermediateField.Basic
+public import Mathlib.LinearAlgebra.Dimension.DivisionRing
+public import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WLight_span_inter_rational_of_twist_stable
 
 set_option autoImplicit false

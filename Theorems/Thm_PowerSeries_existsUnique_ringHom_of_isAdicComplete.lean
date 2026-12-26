@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_PowerSeries_existsUnique_ringHom_of_isAdicComplete
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_PowerSeries_existsUnique_ringHom_of_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem PowerSeries.existsUnique_ringHom_of_isAdicComplete {A S : Type*} [CommRing A] [CommRing S]
     (J : Ideal S) [IsAdicComplete J S] (θ : A →+* S) (x : S) (hx : x ∈ J) :

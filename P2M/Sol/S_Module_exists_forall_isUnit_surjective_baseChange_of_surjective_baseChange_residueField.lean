@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_forall_isUnit_surjective_baseChange_of_surjective_baseChange_residueField
 
 set_option autoImplicit false

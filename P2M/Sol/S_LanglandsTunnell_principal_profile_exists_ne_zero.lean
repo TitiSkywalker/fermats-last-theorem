@@ -1,7 +1,11 @@
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.MellinTransform
-import Theorems.Thm_LanglandsTunnell_mellin_mulConvGaussian_eq_archFactor_principal
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchParam
+public import Theorems.Thm_LanglandsTunnell_mellin_mulConvGaussian_eq_archFactor_principal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_principal_profile_exists_ne_zero
 
 set_option autoImplicit false

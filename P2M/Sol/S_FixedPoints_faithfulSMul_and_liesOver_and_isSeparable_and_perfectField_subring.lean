@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
-import Definitions.Def_RamificationChain_Wild
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
+public import Definitions.Def_RamificationChain_Wild
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FixedPoints_faithfulSMul_and_liesOver_and_isSeparable_and_perfectField_subring
 
 set_option autoImplicit false

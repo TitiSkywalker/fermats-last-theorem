@@ -1,11 +1,13 @@
-import Definitions.Def_AutomorphicForm_ComplexIwasawa
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ComplexIwasawa
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ComplexIwasawa_weyl_mul_unipotent_mul_eq_borel_mul_kC
 
 open ComplexConjugate AutomorphicForm.ComplexIwasawa
@@ -28,9 +30,9 @@ private theorem radC_pos_aux (hg : g.det ≠ 0) (z : ℂ) : 0 < radC g z := by
   · exact h
   · exfalso
     have hP : Complex.normSq (botP g z) = 0 := by
-      nlinarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
+      linarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
     have hQ : Complex.normSq (botQ g z) = 0 := by
-      nlinarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
+      linarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
     have hP0 := Complex.normSq_eq_zero.1 hP
     have hQ0 := Complex.normSq_eq_zero.1 hQ
     rw [botP] at hP0
@@ -63,7 +65,7 @@ private theorem conjTranspose_mul_kC_aux (hg : g.det ≠ 0) (z : ℂ) :
   rw [kC, Matrix.one_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two, map_div₀, map_neg,
+    simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two, map_neg,
       Complex.conj_ofReal] <;>
     (try field_simp) <;>
     first
@@ -103,7 +105,7 @@ theorem solution
   rw [weylUnip_eq_aux, kC, Matrix.det_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, botP, botQ, map_add, map_mul] <;>
+    simp [Matrix.mul_apply, botP, botQ, map_add, map_mul] <;>
     (try field_simp) <;>
     (rw [pow_two ((radC g z : ℂ)), ← key]
      ring)

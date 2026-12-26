@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
 
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCanonicalLMap_apply_eq_nMk_of_charP
-import P2M.Util
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCanonicalLMap_apply_eq_nMk_of_charP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_mem_etaPiece_iff_exists_varpiEnd_eq_verschiebungInt_of_charP
 
 set_option autoImplicit false
@@ -25,7 +30,7 @@ theorem isCompl_piece_succ (D : GradedCartierModuleData p B j) (i : Fin 2) :
     IsCompl (D.piece i) (D.piece (i + 1)) := by
   fin_cases i
   · exact D.isCompl_piece
-  · simpa using D.isCompl_piece.symm
+  · exact D.isCompl_piece.symm
 
 theorem mem_piece_of_verschiebung_mem (D : GradedCartierModuleData p B j)
     (hV : Function.Injective D.verschiebung) (i : Fin 2) (y : D.M)
@@ -56,7 +61,7 @@ theorem exists_of_nMk_zero_eq_zero (D : GradedCartierModuleData p B j) (a : D.M)
   rw [nRelMap_apply] at hs
   obtain ⟨h1, h2⟩ := Prod.ext_iff.1 hs
   refine ⟨D.ofSigma s, h1, ?_⟩
-  have h2' : -D.varpi (D.ofSigma s) = 0 := D.toSigma.injective (by simpa using h2)
+  have h2' : -D.varpi (D.ofSigma s) = 0 := D.toSigma.injective (h2)
   exact neg_eq_zero.1 h2'
 
 theorem mem_etaPiece_iff (D : GradedCartierModuleData p B j)

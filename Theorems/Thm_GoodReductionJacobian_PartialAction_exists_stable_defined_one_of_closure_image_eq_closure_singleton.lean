@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_GoodReductionJacobian_PartialAction
-import P2M.Util
-import P2M.Sol.S_GoodReductionJacobian_PartialAction_exists_stable_defined_one_of_closure_image_eq_closure_singleton
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_GoodReductionJacobian_PartialAction
+public import P2M.Util
+public import P2M.Sol.S_GoodReductionJacobian_PartialAction_exists_stable_defined_one_of_closure_image_eq_closure_singleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ
 
 set_option autoImplicit false

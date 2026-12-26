@@ -1,13 +1,16 @@
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Algebra.Lie.OfAssociative
-import P2M.Util
+module
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_EllipticCurve_ZeroComponentAt
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.Algebra.Lie.OfAssociative
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_inZeroComponentAt_of_valuation_sub_eq_one
 
 set_option autoImplicit false
@@ -111,7 +114,7 @@ theorem inZeroComponentAt_of_valuation_sub_eq_one {xs ys : AlgebraicClosure ℚ}
   refine ⟨?_, ?_⟩
   · rw [equation_iff]
     simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃,
-      WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, eq_intCast]
+      WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆]
     exact heqk
   · simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃,
       WeierstrassCurve.map_a₄, eq_intCast]

@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_P2_Artin_exists_admissibleModulus_supported
+module
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_P2_Artin_exists_admissibleModulus_supported
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open NumberField IsDedekindDomain

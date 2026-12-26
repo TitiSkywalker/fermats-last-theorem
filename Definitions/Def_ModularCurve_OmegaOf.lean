@@ -1,9 +1,13 @@
-import Definitions.Def_ModularCurve_QAdicPlace
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Theorems.Thm_ModularCurve_theta_coeff
-import Theorems.Thm_ModularCurve_coeffMap_injective
-import Mathlib.NumberTheory.ModularForms.QExpansion
+module
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Theorems.Thm_ModularCurve_theta_coeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integrableOn_and_measurable_and_constantTerm_setIntegral_mul_finsum_borel_div_mem_eq_setIntegral_mul_integral_finsum_inv_unipotentGL2_mul
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -66,12 +70,12 @@ theorem diag2_inv (p q : Rˣ) : (diag2 p q)⁻¹ = diag2 p⁻¹ q⁻¹ := by
   refine inv_eq_of_mul_eq_one_right ?_
   apply Units.ext
   rw [Units.val_mul, diag2_val, diag2_val, Units.val_one]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem diag2_mul_diag2 (p q p' q' : Rˣ) : diag2 p q * diag2 p' q' = diag2 (p * p') (q * q') := by
   apply Units.ext
   rw [Units.val_mul, diag2_val, diag2_val, diag2_val]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem scalar_eq_diag2 (z : Rˣ) : Matrix.GeneralLinearGroup.scalar (Fin 2) z = diag2 z z := by
   apply Units.ext
@@ -85,12 +89,12 @@ theorem unipotentGL2_neg (t : R) : unipotentGL2 (-t) = (unipotentGL2 t)⁻¹ := 
 theorem val_unipotent_mul_diag2 (a b : Rˣ) (t : R) :
     ((unipotentGL2 t * diag2 a b : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) = !![(a : R), t * b; 0, (b : R)] := by
   rw [Units.val_mul, diag2_val, unipotentGL2_coe]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem inv_unipotent_mul_diag2_apply_one_one (a b : Rˣ) (t : R) :
     (((unipotentGL2 t * diag2 a b)⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 1 1 = ((b⁻¹ : Rˣ) : R) := by
   rw [mul_inv_rev, diag2_inv, ← unipotentGL2_neg, Units.val_mul, diag2_val, unipotentGL2_coe]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 variable [TopologicalSpace R]
 
@@ -105,20 +109,20 @@ theorem continuous_matrix_two {X : Type*} [TopologicalSpace X] {f : X → Matrix
 theorem continuous_unipotentGL2' [IsTopologicalRing R] : Continuous fun v : R => (unipotentGL2 v : GL (Fin 2) R) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · show Continuous fun v : R => !![(1 : R), v; 0, 1]
-    exact continuous_matrix_two (by simpa using continuous_const) (by simp; exact continuous_id)
-      (by simpa using continuous_const) (by simpa using continuous_const)
+    exact continuous_matrix_two (continuous_const) (by simp; exact continuous_id)
+      (continuous_const) (continuous_const)
   · show Continuous fun v : R => !![(1 : R), -v; 0, 1]
-    exact continuous_matrix_two (by simpa using continuous_const) (by simpa using continuous_neg)
-      (by simpa using continuous_const) (by simpa using continuous_const)
+    exact continuous_matrix_two (continuous_const) (continuous_neg)
+      (continuous_const) (continuous_const)
 
 theorem continuous_diag2_self : Continuous fun z : Rˣ => (diag2 z z : GL (Fin 2) R) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · show Continuous fun c : Rˣ => !![(c : R), 0; 0, (c : R)]
-    exact continuous_matrix_two (by simpa using Units.continuous_val) (by simpa using continuous_const)
-      (by simpa using continuous_const) (by simpa using Units.continuous_val)
+    exact continuous_matrix_two (Units.continuous_val) (continuous_const)
+      (continuous_const) (Units.continuous_val)
   · show Continuous fun c : Rˣ => !![((c⁻¹ : Rˣ) : R), 0; 0, ((c⁻¹ : Rˣ) : R)]
-    exact continuous_matrix_two (by simpa using Units.continuous_coe_inv) (by simpa using continuous_const)
-      (by simpa using continuous_const) (by simpa using Units.continuous_coe_inv)
+    exact continuous_matrix_two (Units.continuous_coe_inv) (continuous_const)
+      (continuous_const) (Units.continuous_coe_inv)
 
 theorem continuous_val_apply (i j : Fin 2) :
     Continuous fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R) i j :=
@@ -162,7 +166,7 @@ theorem E_injective : Function.Injective (E (L := L)) := by
   have h00 := congrFun (congrFun hv 0) 0
   have h01 := congrFun (congrFun hv 0) 1
   have h11 := congrFun (congrFun hv 1) 1
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, Matrix.empty_val'] at h00 h01 h11
   have hq : q = q' := Units.ext h11
   subst hq
@@ -180,7 +184,7 @@ theorem E_bijOn : Set.BijOn (E (L := L)) (dom A) (BA A) := by
     · show ((E ((ρ, s), q) : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 0 /
           ((E ((ρ, s), q) : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 1 ∈ A
       rw [val_E]
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_fin_one, Matrix.empty_val']
       rw [mul_div_cancel_right₀ _ q.ne_zero]
       exact hc
@@ -195,10 +199,9 @@ theorem E_bijOn : Set.BijOn (E (L := L)) (dom A) (BA A) := by
       rw [val_E]
       fin_cases i <;> fin_cases j
       · simp only [Units.val_mul, Units.val_inv_eq_inv_val, Units.val_mk0, Fin.zero_eta, Fin.isValue,
-          Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+          Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
         rw [inv_mul_cancel_right₀ h1]
-      · simp only [Units.val_mk0, Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.of_apply, Matrix.cons_val',
-          Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero]
+      · simp only [Units.val_mk0, Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero]
         rw [div_mul_cancel₀ _ h1]
       · simp [h10]
       · simp
@@ -377,20 +380,20 @@ theorem continuous_readW : Continuous (readW L) :=
 theorem read00_redArg (r : Lˣ × L) (w : (AdeleRing (𝓞 L) L)ˣ) : read00 L (redArg L r w) = ιA L (r.1 : L) := by
   unfold read00 redArg
   rw [val_unipotent_mul_diag2, inv_unipotent_mul_diag2_apply_one_one]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one, Units.val_mul,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one, Units.val_mul,
     Units.coe_map, MonoidHom.coe_coe]
   rw [mul_assoc, Units.mul_inv, mul_one]
 
 theorem read01_redArg (r : Lˣ × L) (w : (AdeleRing (𝓞 L) L)ˣ) : read01 L (redArg L r w) = ιA L r.2 := by
   unfold read01 redArg
   rw [val_unipotent_mul_diag2, inv_unipotent_mul_diag2_apply_one_one]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero]
+  simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero]
   rw [mul_assoc, Units.mul_inv, mul_one]
 
 theorem readW_redArg (r : Lˣ × L) (w : (AdeleRing (𝓞 L) L)ˣ) : readW L (redArg L r w) = Units.embedProduct _ w := by
   unfold readW redArg
   rw [val_unipotent_mul_diag2, inv_unipotent_mul_diag2_apply_one_one]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one, Units.embedProduct_apply]
+  simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one, Units.embedProduct_apply]
 
 def RP (P : Set (AdelicGL2 (𝓞 L) L × AdelicGL2 (𝓞 L) L)) : Set (Lˣ × L) :=
   {r | ∃ x y, (x, y) ∈ P ∧ ∃ w, F K L D σ φ x y r w ≠ 0}

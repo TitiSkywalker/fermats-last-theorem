@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_placeEquiv_ord_eq_and_ell_mapDomain_eq
 
 set_option autoImplicit false
@@ -90,7 +96,7 @@ set_option synthInstance.maxHeartbeats 1600000 in
 theorem coe_placeMap (σ : F ≃ₐ[K] F') (v : Place K F) :
     ((placeMap σ v).toValuationSubring : Set F') = σ '' (v.toValuationSubring : Set F) := by
   ext y
-  simp only [SetLike.mem_coe, mem_placeMap_iff, Set.mem_image]
+  simp only [SetLike.mem_coe, mem_placeMap_iff]
   constructor
   · intro hy; exact ⟨σ.symm y, hy, σ.apply_symm_apply y⟩
   · rintro ⟨x, hx, rfl⟩; rwa [AlgEquiv.symm_apply_apply]

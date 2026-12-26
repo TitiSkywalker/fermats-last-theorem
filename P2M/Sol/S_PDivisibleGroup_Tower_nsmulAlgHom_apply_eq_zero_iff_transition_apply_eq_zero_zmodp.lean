@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Theorems.Thm_PDivisibleGroup_exists_algEquiv_range_nsmulAlgHom_and_finite_projective_rankAtStalk_of_ker_eq_torsionIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Theorems.Thm_PDivisibleGroup_exists_algEquiv_range_nsmulAlgHom_and_finite_projective_rankAtStalk_of_ker_eq_torsionIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_Tower_nsmulAlgHom_apply_eq_zero_iff_transition_apply_eq_zero_zmodp
 attribute [-simp] HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul
 
@@ -9,6 +14,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 

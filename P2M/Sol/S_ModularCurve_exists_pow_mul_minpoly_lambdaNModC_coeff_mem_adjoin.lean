@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LambdaSeries
-import Theorems.Thm_ModularCurve_transcendental_lambdaModC
-import Theorems.Thm_ModularCurve_jq_mul_lambdaModC_mul_one_sub_pow_four
-import Theorems.Thm_ModularCurve_modularPolynomialFamily
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LambdaSeries
+public import Theorems.Thm_ModularCurve_transcendental_lambdaModC
+public import Theorems.Thm_ModularCurve_jq_mul_lambdaModC_mul_one_sub_pow_four
+public import Theorems.Thm_ModularCurve_modularPolynomialFamily
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_pow_mul_minpoly_lambdaNModC_coeff_mem_adjoin
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] ModularCurve.ProjectiveLine.map_mk ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -52,7 +57,7 @@ def Dpoly : Polynomial ℚ := X * (1 - 16 * X) ^ 4
 def Apoly : Polynomial ℚ := (1 + 224 * X + 256 * X ^ 2) ^ 3
 
 theorem aeval_Dpoly : aeval (lambdaModC ℚ) Dpoly = lambdaModC ℚ * (1 - 16 * lambdaModC ℚ) ^ 4 := by
-  simp [Dpoly, map_mul, map_pow, map_sub, map_ofNat]
+  simp [Dpoly, map_mul, map_sub, map_ofNat]
 
 theorem aeval_Apoly : aeval (lambdaModC ℚ) Apoly = (1 + 224 * lambdaModC ℚ + 256 * lambdaModC ℚ ^ 2) ^ 3 := by
   simp [Apoly, map_add, map_mul, map_pow, map_ofNat]

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_discr_dvd_pow_of_jOfUnit_mem_range_short
 
 set_option autoImplicit false
@@ -19,8 +25,8 @@ theorem solution
   set W₀ : WeierstrassCurve R₀ := ⟨0, 0, 0, a, b⟩ with hW₀
   have hinj : Function.Injective (algebraMap R₀ K) := IsFractionRing.injective R₀ K
 
-  have hu2 : IsUnit (2 : R₀) := by simpa using h2
-  have hu3 : IsUnit (3 : R₀) := by simpa using h3
+  have hu2 : IsUnit (2 : R₀) := h2
+  have hu3 : IsUnit (3 : R₀) := h3
 
   obtain ⟨r, hr⟩ := hj
   haveI hE : (W₀.map (algebraMap R₀ K)).IsElliptic := ⟨hΔ⟩
@@ -33,7 +39,7 @@ theorem solution
   have hc₄ : W₀.c₄ = -48 * a := by
     simp only [hW₀, WeierstrassCurve.c₄, WeierstrassCurve.b₂, WeierstrassCurve.b₄]; ring
   have hΔv : W₀.Δ = -64 * a ^ 3 - 432 * b ^ 2 := by
-    simp only [hW₀, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆, WeierstrassCurve.b₈]; ring
+    simp only [hW₀, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]; ring
 
   have h110592 : IsUnit ((-110592 : R₀)) := by
     have : (-110592 : R₀) = -(2 ^ 12 * 3 ^ 3) := by norm_num

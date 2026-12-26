@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import Definitions.Def_GroupCohomology_CochainCup
-import Definitions.Def_GroupCohomology_IsGradedCupProduct
-import Definitions.Def_GroupCohomology_IsTateCupProduct
-import Theorems.Thm_Rep_isZero_tateCohomology_of_bijective_card_nsmul
-import Theorems.Thm_Rep_bijective_tateDelta_of_isZero
-import Theorems.Thm_Rep_tateDelta_naturality
-import Theorems.Thm_Rep_IsTateCupProduct_cupEv_characterDual_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import Definitions.Def_GroupCohomology_CochainCup
+public import Definitions.Def_GroupCohomology_IsGradedCupProduct
+public import Definitions.Def_GroupCohomology_IsTateCupProduct
+public import Theorems.Thm_Rep_isZero_tateCohomology_of_bijective_card_nsmul
+public import Theorems.Thm_Rep_bijective_tateDelta_of_isZero
+public import Theorems.Thm_Rep_tateDelta_naturality
+public import Theorems.Thm_Rep_IsTateCupProduct_cupEv_characterDual_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_IsTateCupProduct_cupEv_dual_right_eq_zero
 
 set_option autoImplicit false
@@ -71,7 +76,7 @@ theorem ev_cup_tateDelta {cup : Rep.TateCupFamily k G} (hcup : Rep.IsTateCupProd
   have hnat' : ∀ w, (Rep.tateMap ((ihom.ev M).app X.X₁) (r + 1)).hom ((Rep.tateδ hME r).hom w)
       = (Rep.tateδ hX r).hom ((Rep.tateMap ((ihom.ev M).app X.X₃) r).hom w) := fun w => by
     have := congrArg (fun φ => φ.hom w) hnat
-    simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at this
+    simp only [ModuleCat.hom_comp] at this
     exact this
   have h2 := congrArg (Rep.tateMap ((ihom.ev M).app X.X₁) (r + 1)).hom hcd
   have h3 : (Rep.tateMap ((ihom.ev M).app X.X₁) (r + 1)).hom

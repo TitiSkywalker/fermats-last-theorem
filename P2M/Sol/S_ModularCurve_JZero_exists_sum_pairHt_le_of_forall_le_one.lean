@@ -1,29 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_ModularCurve_JZeroHeightFormPositivity
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_ModularCurve_det_evalAt_ne_zero_of_span_inf_riemannRochSpace_eq_bot
-import Theorems.Thm_ModularCurve_exists_injective_riemannRochSpace_canonicalDivisorOf_sub_eq_bot
-import Theorems.Thm_ModularCurve_JZero_finrank_riemannRochSpace_canonicalDivisorOf_sub_erase_add_offBaseMass
-import Theorems.Thm_ModularCurve_JZero_exists_sub_mul_baseHt_le_pairHt
-import Theorems.Thm_ModularCurve_JZero_exists_pointHt_le_mul_baseHt
-import Theorems.Thm_AlgebraicCurve_exists_forall_neg_le_pairHt
-import Theorems.Thm_AlgebraicCurve_exists_forall_neg_le_baseHt
-import Theorems.Thm_AlgebraicCurve_pairHt_comm
-import Theorems.Thm_ModularCurve_hasCanonicalDivisor_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_degree_canonicalDivisorOf_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_genus_eq_genusFF_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_lSpace_eq_bot_of_degree_neg
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_isCusp_iff_ord_neg
-import Theorems.Thm_ModularCurve_isCusp_cuspInftyBar
-import Theorems.Thm_ModularCurve_exists_mem_riemannRochSpace_sub_canonicalDivisorOf_forall_ne_not_and
-import Theorems.Thm_ModularCurve_infinite_place_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_JZero_exists_sum_pairHt_le_of_det_evalAt_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Definitions.Def_ModularCurve_JZeroHeightFormPositivity
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_ModularCurve_det_evalAt_ne_zero_of_span_inf_riemannRochSpace_eq_bot
+public import Theorems.Thm_ModularCurve_exists_injective_riemannRochSpace_canonicalDivisorOf_sub_eq_bot
+public import Theorems.Thm_ModularCurve_JZero_finrank_riemannRochSpace_canonicalDivisorOf_sub_erase_add_offBaseMass
+public import Theorems.Thm_ModularCurve_JZero_exists_sub_mul_baseHt_le_pairHt
+public import Theorems.Thm_AlgebraicCurve_exists_forall_neg_le_pairHt
+public import Theorems.Thm_AlgebraicCurve_exists_forall_neg_le_baseHt
+public import Theorems.Thm_AlgebraicCurve_pairHt_comm
+public import Theorems.Thm_ModularCurve_exists_mem_riemannRochSpace_sub_canonicalDivisorOf_forall_ne_not_and
+public import Theorems.Thm_ModularCurve_infinite_place_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_JZero_exists_sum_pairHt_le_of_det_evalAt_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_exists_sum_pairHt_le_of_forall_le_one
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom
 attribute [-instance] AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.Gamma0Pair.isElliptic WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite
@@ -67,8 +62,7 @@ theorem ledger (N : ℕ) [NeZero N] {r : ℕ}
         + ∑ i ∈ Finset.univ.filter (fun i => R i ∉ F),
             ∑ i' ∈ Finset.univ.filter (fun i => R i ∈ F), pairHt s (R i) (R i')
         + ∑ i ∈ Finset.univ.filter (fun i => R i ∉ F), B.sum (fun w n => (n : ℝ) * pairHt s (R i) w)
-        ≤ (k : ℝ) * ∑ i ∈ Finset.univ.filter (fun i => R i ∉ F), pointHt s (R i) + C := by
-  exact ModularCurve.JZero.exists_sum_pairHt_le_of_det_evalAt_ne_zero N s hs k M u hu0 hu B hB hBu F hF
+        ≤ (k : ℝ) * ∑ i ∈ Finset.univ.filter (fun i => R i ∉ F), pointHt s (R i) + C := ModularCurve.JZero.exists_sum_pairHt_le_of_det_evalAt_ne_zero N s hs k M u hu0 hu B hB hBu F hF
 
 theorem exists_multipliers (N : ℕ) [NeZero N]
     [HasCanonicalDivisor (K := AlgebraicClosure ℚ) (F := ↥(modularFunctionFieldBar N))]
@@ -77,8 +71,7 @@ theorem exists_multipliers (N : ℕ) [NeZero N]
       (∀ a, h a ∈ riemannRochSpace ((2 : ℤ) • embDivisor N - canonicalDivisorOf hω)) ∧
       ∀ a a', a ≠ a' → ∀ w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N), w ≠ cuspInftyBar N →
         ¬ (0 < w.ord (h a) + ((2 : ℤ) • embDivisor N - canonicalDivisorOf hω) w ∧
-           0 < w.ord (h a') + ((2 : ℤ) • embDivisor N - canonicalDivisorOf hω) w) := by
-  exact ModularCurve.exists_mem_riemannRochSpace_sub_canonicalDivisorOf_forall_ne_not_and N hω n
+           0 < w.ord (h a') + ((2 : ℤ) • embDivisor N - canonicalDivisorOf hω) w) := ModularCurve.exists_mem_riemannRochSpace_sub_canonicalDivisorOf_forall_ne_not_and N hω n
 
 theorem exists_finset_place_card_disjoint (N : ℕ) [NeZero N]
     (X : Finset (Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N))) (n : ℕ) :
@@ -90,7 +83,7 @@ theorem exists_finset_place_card_disjoint (N : ℕ) [NeZero N]
   obtain ⟨T, hT, hcard⟩ := hinf.exists_subset_card_eq n
   refine ⟨T, hcard.ge, Finset.disjoint_left.mpr fun v hv hx => ?_⟩
   have := hT hv
-  simp only [Set.mem_diff, Set.mem_univ, true_and, Finset.mem_coe] at this
+  simp only [Set.mem_diff, Set.mem_univ, true_and] at this
   exact this hx
 
 theorem exists_cusp_finset (N : ℕ) [NeZero N] :
@@ -136,7 +129,7 @@ theorem sum_rows {β : Type*} [AddCommMonoid β] (φ : α → β) :
 
 theorem forall_rows_iff {p : α → Prop} : (∀ i, p (rows P Q h i)) ↔ (∀ i, p (P i)) ∧ ∀ l, p (Q l) := by
   subst h
-  simp only [rows, Fin.cast_eq_self]
+  simp only [rows]
   constructor
   · intro H
     exact ⟨fun i => by simpa using H (Fin.castAdd n i), fun l => by simpa using H (Fin.natAdd m l)⟩
@@ -310,7 +303,7 @@ theorem bookkeeping (g m ε ε' TM TF SMM SMF SFF SQ SB SPT CL C7 CQ CB CFF Ct C
 
   have step1 : SMM / 2 + SMF
       ≤ (2 * (2 * g + 1) - ((g - m) + 2 * g + 4) * (1 - ε')) * TM + (2 * km * C7 + CL + km * CQ + km * CB) := by
-    nlinarith [hL, hB1, hB2, hB3]
+    linarith [hL, hB1, hB2, hB3]
 
   have T1 : (ε' * ((g - m) + 2 * g + 4) - ε) * TM ≤ ε * g * Ct := by
     have e1 : ε' * ((g - m) + 2 * g + 4) - ε = -(ε' * m) := by rw [← hε']; ring
@@ -347,7 +340,7 @@ theorem bookkeeping (g m ε ε' TM TF SMM SMF SFF SQ SB SPT CL C7 CQ CB CFF Ct C
   have T4 : km * C7 ≤ g * C7 := mul_le_mul_of_nonneg_right hkm hC7
   have T5 : km * CQ ≤ g * CQ := mul_le_mul_of_nonneg_right hkm hCQ
   have T6 : km * CB ≤ g * CB := mul_le_mul_of_nonneg_right hkm hCB
-  nlinarith [step1, T1, T2, T3, T4, T5, T6]
+  linarith [step1, T1, T2, T3, T4, T5, T6]
 
 set_option maxHeartbeats 6400000 in
 set_option synthInstance.maxHeartbeats 800000 in
@@ -389,7 +382,7 @@ theorem star_core_eps {r : ℕ}
     rcases hm with h0 | hle
     · exact absurd h0 (hh0 a)
     · simp only [Finsupp.coe_zero, Pi.zero_apply, hBc_apply]
-      simp only [Finsupp.coe_sub, Pi.sub_apply, hE2] at hle ⊢
+      simp only [Finsupp.coe_sub, Pi.sub_apply] at hle ⊢
       linarith
 
   obtain ⟨𝒬, h𝒬card, h𝒬disj⟩ := StarRedChild.exists_finset_place_card_disjoint N
@@ -451,7 +444,7 @@ theorem star_core_eps {r : ℕ}
     intro v; right
     rw [hord_u]
     have h1 := hordf j v; have h2 := hordh a v
-    simp only [Finsupp.coe_sub, Pi.sub_apply, neg_sub, hE2] at h1 h2 ⊢
+    simp only [Finsupp.coe_sub, Pi.sub_apply, hE2] at h1 h2 ⊢
     linarith
   have hBu : ∀ a j w, Bc a w ≤ w.ord (u a j) + ((2 : ℤ) • embDivisor N) w := by
     intro a j w
@@ -497,7 +490,7 @@ theorem star_core_eps {r : ℕ}
 
   set D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N) := ∑ i, Finsupp.single (P i) (1 : ℤ) with hD
   have hD0 : 0 ≤ D := fun v => by
-    simp only [Finsupp.coe_zero, Pi.zero_apply, hD, Finsupp.coe_finsetSum, Finset.sum_apply]
+    simp only [Pi.zero_apply, hD, Finsupp.coe_finsetSum, Finset.sum_apply]
     exact Finset.sum_nonneg fun i _ => by simp [Finsupp.single_apply]; split_ifs <;> norm_num
   have hDerase : D.erase (cuspInftyBar N) = D := erase_cuspInftyBar_sum_single N P hPinf Finset.univ
   have hDapply : ∀ v, D v ≠ 0 → ∃ i, P i = v := fun v hv => by
@@ -556,7 +549,7 @@ theorem star_core_eps {r : ℕ}
         linarith
       · have := hφ a'
         rw [← haa, hBc_apply] at this
-        simp only [Finsupp.coe_sub, Pi.sub_apply, hE2, hK₀] at this ⊢
+        simp only [Finsupp.coe_sub, Pi.sub_apply, hK₀] at this ⊢
         linarith
     have := Fintype.card_le_of_injective φ hφinj
     simp only [Fintype.card_fin] at this
@@ -696,7 +689,7 @@ theorem star_core_eps {r : ℕ}
     exact (Finset.sum_filter_add_sum_filter_not Finset.univ (fun i => P i ∈ F) t).symm
 
   have hembDeg : (embDegree N : ℝ) = 2 * g + 1 := by
-    simp only [embDegree, hg]; push_cast; ring
+    simp only [embDegree]; push_cast; ring
   have hkm : (Im.card : ℝ) ≤ g := by
     have : Im.card ≤ m := (Finset.card_filter_le _ _).trans (by simp)
     exact_mod_cast this.trans hmg
@@ -738,7 +731,7 @@ theorem star_core_eps {r : ℕ}
     linarith
   have hdegB : ((Bc a).sum fun _ n => (n : ℝ)) = 2 * g + 4 := by
     have h1 : (((Bc a).sum fun _ n => n : ℤ) : ℝ) = (Bc a).sum fun _ n => (n : ℝ) := by
-      simp [Finsupp.sum, Int.cast_sum]
+      simp [Int.cast_sum]
     have h2 : ((Bc a).sum fun _ n => n) = Divisor.degree (Bc a) := by
       unfold Divisor.degree
       rw [Finsupp.liftAddHom_apply]
@@ -857,7 +850,7 @@ theorem solution (N : ℕ) [NeZero N] {r : ℕ}
   have hL : ((∑ i, Finsupp.single (P i) (1 : ℤ)).sum fun v n =>
         ((∑ i, Finsupp.single (P i) (1 : ℤ)).erase v).sum fun w k => (n : ℝ) * (k : ℝ) * pairHt s v w)
       = ∑ i, ∑ j ∈ Finset.univ.erase i, pairHt s (P i) (P j) := by
-    rw [StarRed.sum_single_sum_index N P hP Finset.univ _ (fun v => by simp [Finsupp.sum])]
+    rw [StarRed.sum_single_sum_index N P hP Finset.univ _ (fun v => by simp)]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [StarRed.erase_sum_single N P hP i, StarRed.sum_single_sum_index N P hP _ _ (fun v => by simp)]
     exact Finset.sum_congr rfl fun j _ => by push_cast; ring

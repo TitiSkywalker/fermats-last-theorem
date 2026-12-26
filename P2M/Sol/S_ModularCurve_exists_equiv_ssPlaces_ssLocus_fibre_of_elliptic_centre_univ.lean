@@ -1,14 +1,18 @@
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_ModuliPoint
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_ModuliPointMap
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_ModularCurve_exists_orbitMap_places_moduliPoint_arithFrobC_compat_univ
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_ModularCurve_ModuliPointMap
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
+public import Theorems.Thm_ModularCurve_exists_orbitMap_places_moduliPoint_arithFrobC_compat_univ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_equiv_ssPlaces_ssLocus_fibre_of_elliptic_centre_univ
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.qExpandAlgHomC_apply AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one
@@ -79,7 +83,7 @@ private theorem exists_model (q : ℕ) [Fact q.Prime] (K : Type*) [Field K] [Cha
   have h1728 : (1728 : K) = ((1728 : ℕ) : K) := by norm_num
   by_cases hq2 : q = 2
   · subst hq2
-    haveI : Fact (IsUnit (3 : K)) := ⟨by simpa using hunit 3 (by decide)⟩
+    haveI : Fact (IsUnit (3 : K)) := ⟨hunit 3 (by decide)⟩
     refine ⟨WeierstrassCurve.ofJ0 K, inferInstance, ?_, ?_⟩
     · rw [WeierstrassCurve.ofJ0_j]
       have h0 : (1728 : K) = 0 := by
@@ -90,7 +94,7 @@ private theorem exists_model (q : ℕ) [Fact q.Prime] (K : Type*) [Field K] [Cha
     · simp [WeierstrassCurve.ofJ0, WeierstrassCurve.map]
   by_cases hq3 : q = 3
   · subst hq3
-    haveI : Fact (IsUnit (2 : K)) := ⟨by simpa using hunit 2 (by decide)⟩
+    haveI : Fact (IsUnit (2 : K)) := ⟨hunit 2 (by decide)⟩
     refine ⟨WeierstrassCurve.ofJ1728 K, inferInstance, ?_, ?_⟩
     · rw [WeierstrassCurve.ofJ1728_j]
       have h0 : (1728 : K) = 0 := by
@@ -102,10 +106,10 @@ private theorem exists_model (q : ℕ) [Fact q.Prime] (K : Type*) [Field K] [Cha
   have hnd2 : ¬ q ∣ 2 := fun h => hq2 ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_two).mp h)
   have hnd3 : ¬ q ∣ 3 := fun h => hq3 ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_three).mp h)
   rcases ha with rfl | rfl
-  · haveI : Fact (IsUnit (3 : K)) := ⟨by simpa using hunit 3 hnd3⟩
+  · haveI : Fact (IsUnit (3 : K)) := ⟨hunit 3 hnd3⟩
     exact ⟨WeierstrassCurve.ofJ0 K, inferInstance, WeierstrassCurve.ofJ0_j K,
       by simp [WeierstrassCurve.ofJ0, WeierstrassCurve.map]⟩
-  · haveI : Fact (IsUnit (2 : K)) := ⟨by simpa using hunit 2 hnd2⟩
+  · haveI : Fact (IsUnit (2 : K)) := ⟨hunit 2 hnd2⟩
     exact ⟨WeierstrassCurve.ofJ1728 K, inferInstance, WeierstrassCurve.ofJ1728_j K,
       by simp [WeierstrassCurve.ofJ1728, WeierstrassCurve.map]⟩
 

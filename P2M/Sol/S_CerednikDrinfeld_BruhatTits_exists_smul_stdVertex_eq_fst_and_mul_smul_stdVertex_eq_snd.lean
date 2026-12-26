@@ -1,7 +1,11 @@
-import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_adj_stdVertex_iff_eq_smul_of_uniformizer
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import P2M.Util
+module
+public import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_adj_stdVertex_iff_eq_smul_of_uniformizer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_exists_smul_stdVertex_eq_fst_and_mul_smul_stdVertex_eq_snd
 
 set_option autoImplicit false

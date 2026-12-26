@@ -1,7 +1,12 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Theorems.Thm_UnramifiedWhittaker_apply_mul_placeEmbed_diagZ_eq_mul_torusFactor
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Theorems.Thm_UnramifiedWhittaker_apply_mul_placeEmbed_diagZ_eq_mul_torusFactor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_UnramifiedWhittaker_exists_apply_diagOne_mul_ne_zero_of_apply_ne_zero
 
@@ -292,7 +297,7 @@ theorem lowerUnipotent_mem {t : v.adicCompletion F} (ht : Valued.v t ≤ 1) :
     rw [Units.val_mul, val_lowerUnipotent, val_lowerUnipotent, Matrix.mul_fin_two, Units.val_one]
     fin_cases i <;> fin_cases j <;> simp
   · intro i j; fin_cases i <;> fin_cases j <;> simp [ht]
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [Valuation.map_neg, ht]
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [ht]
 
 theorem unipotent_mem (r : v.adicCompletionIntegers F) :
     unipotent (algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F) r)
@@ -305,7 +310,7 @@ theorem unipotent_mem (r : v.adicCompletionIntegers F) :
     rw [Units.val_mul, val_unipotent, val_unipotent, Matrix.mul_fin_two, Units.val_one]
     fin_cases i <;> fin_cases j <;> simp
   · intro i j; fin_cases i <;> fin_cases j <;> simp [hr]
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [Valuation.map_neg, hr]
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [hr]
 
 variable (v) in
 theorem swapGL_mem : swapGL v ∈ localLevelOne (𝓞 F) F v ⊤ := by
@@ -326,7 +331,7 @@ theorem diagGL_mem {a d : v.adicCompletion F} (ha : Valued.v a = 1) (hd : Valued
     rw [Units.val_mul, val_diagGL, val_diagGL, Matrix.mul_fin_two, Units.val_one]
     fin_cases i <;> fin_cases j <;> simp [ha0, hd0]
   · intro i j; fin_cases i <;> fin_cases j <;> simp [ha, hd]
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [map_inv₀, ha, hd]
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [ha, hd]
 
 theorem exists_eq_zpow_mul {π : v.adicCompletion F} (hπ : Valued.v π = WithZero.exp (-1 : ℤ))
     {t : v.adicCompletion F} (ht : t ≠ 0) :

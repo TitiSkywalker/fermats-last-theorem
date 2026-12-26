@@ -1,15 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
-import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.FieldTheory.IntermediateField.Basic
-import Mathlib.RingTheory.PowerSeries.Order
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WLight_qExpansion_sigmaTransport_package
 
 set_option autoImplicit false
@@ -52,8 +51,7 @@ private def discPowForm (m : ℕ) : ModularForm 𝒮ℒ (12 * m) :=
 
 private lemma discPowForm_coe (m : ℕ) : ⇑(discPowForm m) = ⇑CuspForm.discriminant ^ m := by
   funext z
-  simp [discPowForm, ModularForm.coe_mcast, ModularForm.coe_pow,
-    CuspForm.toModularFormₗ_apply]
+  simp [discPowForm, ModularForm.coe_mcast, ModularForm.coe_pow]
 
 private lemma periodic_one_fn (c : ℝ) : Function.Periodic ((1 : ℍ → ℂ) ∘ ofComplex) c := fun _ => rfl
 
@@ -109,7 +107,7 @@ private lemma qExpansion_one_discPow (k : ℕ) :
 private lemma qParam_one_eq_pow {N : ℕ} (hN : N ≠ 0) (τ : ℂ) :
     Function.Periodic.qParam 1 τ = Function.Periodic.qParam N τ ^ N := by
   have : (N : ℂ) ≠ 0 := by exact_mod_cast hN
-  simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
+  simp only [Function.Periodic.qParam, Complex.ofReal_one, Complex.ofReal_natCast]
   rw [← Complex.exp_nat_mul]
   congr 1
   field_simp
@@ -185,8 +183,8 @@ private lemma ratCoeff_pow {p : PowerSeries ℂ}
     intro n
     rw [pow_zero]
     by_cases hn : n = 0
-    · exact ⟨1, by simp [hn, PowerSeries.coeff_one]⟩
-    · exact ⟨0, by simp [PowerSeries.coeff_one, hn]⟩
+    · exact ⟨1, by simp [hn]⟩
+    · exact ⟨0, by simp [hn]⟩
   | succ k ih =>
     rw [pow_succ]
     exact ratCoeff_mul ih hp
@@ -207,7 +205,7 @@ private lemma discriminant_eq_smul_eCubeSubESq :
   ext z
   have h := discriminant_eq_E₄_cube_sub_E₆_sq z
   simp only [Pi.smul_apply, eCubeSubESq, ModularForm.coe_sub, Pi.sub_apply,
-    ModularForm.coe_mcast, ModularForm.coe_pow, Pi.pow_apply, smul_eq_mul]
+    ModularForm.coe_mcast, ModularForm.coe_pow, Pi.pow_apply]
   rw [h]
   ring
 
@@ -286,7 +284,7 @@ private lemma kPole_algebraMap {K : IntermediateField ℚ ℂ} [NeZero N] (c : �
   have hshape : ((algebraMap ↥K (ℍ → ℂ) c) * ⇑CuspForm.discriminant ^ 0 : ℍ → ℂ) =
       (c : ℂ) • (1 : ℍ → ℂ) := by
     funext τ
-    simp only [Pi.mul_apply, pow_zero, mul_one, Pi.smul_apply, Pi.one_apply,
+    simp only [pow_zero, mul_one, Pi.smul_apply, Pi.one_apply,
       smul_eq_mul]
     rfl
   have hone_bd : IsBoundedAtImInfty (1 : ℍ → ℂ) := by
@@ -344,7 +342,7 @@ private lemma KPole.mul {K : IntermediateField ℚ ℂ} [NeZero N] {f g : ℍ �
   have hshape : ((f * g) * ⇑CuspForm.discriminant ^ (m1 + m2) : ℍ → ℂ) =
       (f * ⇑CuspForm.discriminant ^ m1) * (g * ⇑CuspForm.discriminant ^ m2) := by
     funext τ
-    simp only [Pi.mul_apply, Pi.pow_apply, pow_add]
+    simp only [Pi.mul_apply, pow_add]
     ring
   refine ⟨hf1.mul hg1, m1 + m2, ?_, ?_, ?_⟩
   · rw [hshape]
@@ -402,7 +400,7 @@ private lemma qExpansion_mul_pad [NeZero N] {m₁ m₂ : ℕ} {g₁ g₂ : ℍ �
   have hshape : ((g₁ * g₂) * ⇑CuspForm.discriminant ^ (m₁ + m₂) : ℍ → ℂ) =
       (g₁ * ⇑CuspForm.discriminant ^ m₁) * (g₂ * ⇑CuspForm.discriminant ^ m₂) := by
     funext τ
-    simp only [Pi.mul_apply, Pi.pow_apply, pow_add]
+    simp only [Pi.mul_apply, pow_add]
     ring
   rw [hshape, qExpansion_mul
     (analyticAt_cuspFunction_zero_of (mdiff_mul_discPow hg₁ m₁) h₁per h₁bd)
@@ -417,7 +415,7 @@ private lemma KPoleAt.mulAt [NeZero N] {m₁ m₂ : ℕ} {g₁ g₂ : ℍ → �
   have hshape : ((g₁ * g₂) * ⇑CuspForm.discriminant ^ (m₁ + m₂) : ℍ → ℂ) =
       (g₁ * ⇑CuspForm.discriminant ^ m₁) * (g₂ * ⇑CuspForm.discriminant ^ m₂) := by
     funext τ
-    simp only [Pi.mul_apply, Pi.pow_apply, pow_add]
+    simp only [Pi.mul_apply, pow_add]
     ring
   refine ⟨?_, ?_, ?_⟩
   · rw [hshape]
@@ -723,7 +721,7 @@ private lemma Trans.eq_zero_fwd [NeZero N] {g g' : ℍ → ℂ}
     exact hq0'
   funext τ
   have h3 := congrFun hfn0 τ
-  simp only [Pi.mul_apply, Pi.zero_apply] at h3 ⊢
+  simp only [Pi.mul_apply] at h3 ⊢
   exact (mul_eq_zero.mp h3).resolve_right (discPow_ne_zero m τ)
 
 private lemma Trans.eq_zero_rev [NeZero N] {g g' : ℍ → ℂ}
@@ -743,13 +741,13 @@ private lemma Trans.eq_zero_rev [NeZero N] {g g' : ℍ → ℂ}
     have h4 := φ.injective (by rw [h3, map_zero] :
       φ (⟨(qExpansion N (g * ⇑CuspForm.discriminant ^ m)).coeff n, hK1.2.2 n⟩ : ↥K) = φ 0)
     have h5 := congrArg (fun z : ↥K => (z : ℂ)) h4
-    simpa using h5
+    exact h5
   have hfn0 : (g * ⇑CuspForm.discriminant ^ m : ℍ → ℂ) = 0 := by
     rw [qExpansion_eq_zero_iff hN' hK1.1 (mdiff_mul_discPow hm m) hK1.2.1] at hq0
     exact hq0
   funext τ
   have h3 := congrFun hfn0 τ
-  simp only [Pi.mul_apply, Pi.zero_apply] at h3 ⊢
+  simp only [Pi.zero_apply] at h3 ⊢
   exact (mul_eq_zero.mp h3).resolve_right (discPow_ne_zero m τ)
 
 end IdentityTransport

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_adjoin_div_tensorProduct_bijective_of_flat
-import Theorems.Thm_AdicCompletion_exists_ringEquiv_of_forall_quotient_mk_comp_surjective_of_forall_ker_eq_pow
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_adjoin_div_tensorProduct_bijective_of_flat
+public import Theorems.Thm_AdicCompletion_exists_ringEquiv_of_forall_quotient_mk_comp_surjective_of_forall_ker_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subalgebra_exists_ringHom_ringEquiv_adicCompletion_adjoin_div_of_flat_of_dense
 
 set_option autoImplicit false
@@ -320,7 +325,7 @@ theorem solution
   have hΨalg : ∀ c : ↥C, algebraMap ↥C S c = Ψ c := fun _ => rfl
 
   have ha0' : (a : ↥C) ≠ 0 := fun h => ha0 (by rw [h]; rfl)
-  have hregC : IsSMulRegular ↥C (a : ↥C) := fun x y h => mul_left_cancel₀ ha0' (by simpa [smul_eq_mul] using h)
+  have hregC : IsSMulRegular ↥C (a : ↥C) := fun x y h => mul_left_cancel₀ ha0' (by simpa using h)
   have hnzd : Ψ a ∈ nonZeroDivisors S := by
     have hreg : IsSMulRegular S (algebraMap ↥C S a) := hregC.of_flat
     rw [mem_nonZeroDivisors_iff_right]

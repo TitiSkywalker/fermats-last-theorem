@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import P2M.Util
-import P2M.Sol.S_ModularCurve_DRModelPackageLevel_bcMap_genericPoint_specializes_crossingPt
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
+public import P2M.Sol.S_ModularCurve_DRModelPackageLevel_bcMap_genericPoint_specializes_crossingPt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

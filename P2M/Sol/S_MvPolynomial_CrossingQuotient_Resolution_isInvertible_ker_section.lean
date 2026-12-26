@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_eq_of_forall_comap_openCover_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
-import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_isProper_toCrossing
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_of_forall_comap_openCover
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_ofIdealTop_span_singleton
-import Theorems.Thm_MvPolynomial_CrossingQuotient_one_sub_algebraMap_mul_U_mem_nonZeroDivisors_and_V
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_eq_of_forall_comap_openCover_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_isProper_toCrossing
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_of_forall_comap_openCover
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_ofIdealTop_span_singleton
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_one_sub_algebraMap_mul_U_mem_nonZeroDivisors_and_V
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_isInvertible_ker_section
 
 set_option autoImplicit false
@@ -522,8 +527,7 @@ theorem ker_farMap_of_add_eq {i j : Fin e} {m : ℕ} (hm : (i : ℕ) + m = j) (h
       (CommRing.isUnit_left_of_isUnit_mul (R := CrossingQuotient W t ⧸ Ideal.span {g}) h2)
   set ρ := awayRetraction (t := t) (Ideal.span {g}) hu with hρ
   have E1 : ρ (IsLocalization.Away.invSelf t) * toQuot (Ideal.span {g}) t = 1 := awayRetraction_invSelf_mul (Ideal.span {g}) hu
-  have E1i : toQuot (Ideal.span {g}) t ^ (i : ℕ) * ρ (IsLocalization.Away.invSelf t) ^ (i : ℕ) = 1 := by
-    exact CommRing.pow_mul_pow_eq_one_of_mul_eq_one (R := CrossingQuotient W t ⧸ Ideal.span {g}) E1 (i : ℕ)
+  have E1i : toQuot (Ideal.span {g}) t ^ (i : ℕ) * ρ (IsLocalization.Away.invSelf t) ^ (i : ℕ) = 1 := CommRing.pow_mul_pow_eq_one_of_mul_eq_one (R := CrossingQuotient W t ⧸ Ideal.span {g}) E1 (i : ℕ)
   have E1m : toQuot (Ideal.span {g}) t ^ m * ρ (IsLocalization.Away.invSelf t) ^ m = 1 := by
     exact CommRing.pow_mul_pow_eq_one_of_mul_eq_one (R := CrossingQuotient W t ⧸ Ideal.span {g}) E1 m
   change RingHom.ker (farMapₐ i j (t * ((α⁻¹ : Wˣ) : W)) α h).toRingHom = _
@@ -741,7 +745,7 @@ theorem isInvertible_ker_chartSection (ht : t ∈ nonZeroDivisors W) (d : ℕ) (
           simp only [g, if_pos hlt3, hjv, Nat.sub_self, pow_zero, one_mul]
         · have hi : (i : ℕ) = d := by omega
           have hsucc : (j : ℕ) + 1 < e := by rw [hjv]; omega
-          have hij : i = ⟨(j : ℕ) + 1, hsucc⟩ := Fin.ext (by rw [hi]; simp only [hjv]; omega)
+          have hij : i = ⟨(j : ℕ) + 1, hsucc⟩ := Fin.ext (by rw [hi]; simp only; omega)
           rw [chartSection_eq_succ j hsucc, ← hij, comap_ι_ker_chartSection_self, ker_lift_of_isUnit_left]
           simp only [g, if_neg (show ¬ (i : ℕ) < d by omega), hi, Nat.sub_self, pow_zero, mul_one]
           congr 1

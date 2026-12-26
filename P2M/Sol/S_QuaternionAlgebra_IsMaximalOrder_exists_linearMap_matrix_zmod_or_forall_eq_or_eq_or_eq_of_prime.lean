@@ -1,18 +1,18 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_mem_padicValRat_nrd_eq_one_of_forall_isUnit
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_eq_natCast_smul_of_two_le_padicValRat_nrd_of_forall_isUnit
-import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_ne_zero_and_ne_zero
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_localBox_iff_generalLinearGroup_conj_mem_adicCompletionIntegers
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_ne_zero_of_not_isUnit
-import Theorems.Thm_Submodule_exists_mem_add_one_tmul_pow_mul_of_mem_localBox
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_ofFiniteIdele_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_mem_padicValRat_nrd_eq_one_of_forall_isUnit
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_eq_natCast_smul_of_two_le_padicValRat_nrd_of_forall_isUnit
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_ne_zero_and_ne_zero
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_localBox_iff_generalLinearGroup_conj_mem_adicCompletionIntegers
+public import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_ne_zero_of_not_isUnit
+public import Theorems.Thm_Submodule_exists_mem_add_one_tmul_pow_mul_of_mem_localBox
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_linearMap_matrix_zmod_or_forall_eq_or_eq_or_eq_of_prime
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -232,7 +232,7 @@ theorem span_smul_eq_map (Λ : Submodule ℤ ℍ[ℚ, a, b]) (r : ℕ) :
     Submodule.span ℤ ((r : ℚ) • (Λ : Set ℍ[ℚ, a, b])) = Λ.map ((r : ℤ) • (LinearMap.id : ℍ[ℚ, a, b] →ₗ[ℤ] ℍ[ℚ, a, b])) := by
   have h : ((r : ℚ) • (Λ : Set ℍ[ℚ, a, b])) = (Λ.map ((r : ℤ) • (LinearMap.id : ℍ[ℚ, a, b] →ₗ[ℤ] ℍ[ℚ, a, b])) : Set ℍ[ℚ, a, b]) := by
     ext x
-    simp only [Set.mem_smul_set, Submodule.map_coe, Set.mem_image, LinearMap.smul_apply, LinearMap.id_coe, id_eq,
+    simp only [Set.mem_smul_set, Set.mem_image, LinearMap.smul_apply, LinearMap.id_coe, id_eq,
       SetLike.mem_coe]
     constructor
     · rintro ⟨y, hy, rfl⟩; exact ⟨y, hy, (ratCast_smul_eq_zsmul r y).symm⟩

@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_linearMap_forall_apply_principalSeries2Rep_upperUnipotent2_eq_mul_and_apply_eq_of_forall_mem
 
@@ -38,7 +43,7 @@ theorem continuous_lowerUnip : Continuous (lowerUnip p) := by
   rw [Units.continuous_iff]
   constructor
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [lowerUnip] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [lowerUnip] <;> fun_prop
 
@@ -46,7 +51,7 @@ theorem continuous_upperUnipotent2 : Continuous (upperUnipotent2 p) := by
   rw [Units.continuous_iff]
   constructor
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent2] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [upperUnipotent2] <;> fun_prop
 
@@ -312,7 +317,7 @@ def avg (T : Finset F) : Module.End ℂ ↥(principalSeries2 p χ) :=
 
 theorem avg_apply (T : Finset F) (f : ↥(principalSeries2 p χ)) :
     avg p χ ψ T f = ∑ a ∈ T, ψ (-a) • principalSeries2Rep χ (upperUnipotent2 p a) f := by
-  simp [avg, LinearMap.sum_apply, LinearMap.smul_apply]
+  simp [avg, LinearMap.sum_apply]
 
 theorem avg_generator_eq_zero {R r : ℝ} {T : Finset F} (hT : IsPart p R r T) (hrR : r ≤ R)
     (hψr : ∀ y : F, ‖y‖ ≤ r → ψ y = 1)
@@ -460,7 +465,7 @@ theorem exists_extension :
   have hLext_apply : ∀ (z : ↥(principalSeries2 p χ)) (hz : z ∈ S.domain), Lext z = S.toFun ⟨z, hz⟩ := by
     intro z hz
     have := congrArg (fun T : ↥S.domain →ₗ[ℂ] ℂ => T ⟨z, hz⟩) hLext
-    simpa using this
+    exact this
   have hdom : S.domain = U ⊔ K := rfl
 
   have hLU : ∀ u : ↥U, Lext (u : ↥(principalSeries2 p χ)) = ℓ u := by

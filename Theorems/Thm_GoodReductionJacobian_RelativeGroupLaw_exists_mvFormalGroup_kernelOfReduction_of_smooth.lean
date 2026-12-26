@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_MvFormalGroup_PointsV2
-import P2M.Util
-import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_exists_mvFormalGroup_kernelOfReduction_of_smooth
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import P2M.Util
+public import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_exists_mvFormalGroup_kernelOfReduction_of_smooth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

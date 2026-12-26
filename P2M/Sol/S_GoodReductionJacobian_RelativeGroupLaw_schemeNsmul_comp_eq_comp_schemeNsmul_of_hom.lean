@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_schemeNsmul_comp_eq_comp_schemeNsmul_of_hom
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem hom_nsmul {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ)
     NeronModelInfra.schemeHomOverComp (LB.nsmul t n x) u =
       L.nsmul t n (NeronModelInfra.schemeHomOverComp x u) := by
   induction n with
-  | zero => simpa using hom_one LB L u hu t
+  | zero => exact hom_one LB L u hu t
   | succ n ih => rw [LB.nsmul_succ, L.nsmul_succ, hu, ih]
 
 omit hu in

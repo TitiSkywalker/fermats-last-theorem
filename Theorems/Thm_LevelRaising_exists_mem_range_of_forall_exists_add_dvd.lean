@@ -1,8 +1,14 @@
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.Algebra.Field.ZMod
-import P2M.Util
-import P2M.Sol.S_LevelRaising_exists_mem_range_of_forall_exists_add_dvd
+module
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.Algebra.Field.ZMod
+public import P2M.Util
+public import P2M.Sol.S_LevelRaising_exists_mem_range_of_forall_exists_add_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem LevelRaising.exists_mem_range_of_forall_exists_add_dvd

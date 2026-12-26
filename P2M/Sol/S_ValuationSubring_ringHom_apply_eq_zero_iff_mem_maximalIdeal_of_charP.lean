@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_ringHom_apply_eq_zero_iff_mem_maximalIdeal_of_charP
 set_option autoImplicit false
 
@@ -52,7 +58,7 @@ theorem isMaximal_ker (q : ℕ) [Fact q.Prime] [CharP k q] (red : A →+* k) : (
     have key : (A.subtype : A →+* AlgebraicClosure ℚ) (aeval a p) = aeval (a : AlgebraicClosure ℚ) (p.map (RingHom.id ℤ)) :=
       map_aeval_eq_aeval_map (RingHom.ext_int _ _) p a
     rw [Polynomial.map_id, hpa] at key
-    have hpaA : aeval a p = 0 := Subtype.val_injective (by simpa using key)
+    have hpaA : aeval a p = 0 := Subtype.val_injective (key)
 
     have hpq : aeval (Ideal.Quotient.mk 𝔭 a) (p.map (Int.castRingHom (ZMod q))) = 0 := by
       have := map_aeval_eq_aeval_map (φ := Int.castRingHom (ZMod q)) (ψ := Ideal.Quotient.mk 𝔭) (RingHom.ext_int _ _) p a

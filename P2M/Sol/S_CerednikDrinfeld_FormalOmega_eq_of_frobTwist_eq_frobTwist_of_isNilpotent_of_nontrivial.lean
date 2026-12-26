@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_eq_of_frobTwist_eq_frobTwist_of_isNilpotent_of_nontrivial
 
 set_option autoImplicit false
@@ -14,7 +20,7 @@ theorem frobTwist_frobTwist {B : Type} [CommRing B] [Algebra 𝒪 B] (a b : ℤ)
     frobTwist Onr Fr a (frobTwist Onr Fr b ψ) = frobTwist Onr Fr (b + a) ψ := by
   apply AlgHom.ext
   intro x
-  simp [frobTwist, AlgHom.comp_apply, zpow_add, AlgEquiv.mul_apply]
+  simp [frobTwist, AlgHom.comp_apply, zpow_add]
 
 theorem frobTwist_zero {B : Type} [CommRing B] [Algebra 𝒪 B] (ψ : Onr →ₐ[𝒪] B) :
     frobTwist Onr Fr 0 ψ = ψ := by
@@ -68,7 +74,7 @@ theorem eq_zero_of_frobTwist_eq {r : ℕ} [Fact r.Prime] (π : 𝒪) [Nontrivial
       intro x
       rw [← apply_pow_aux Fr (algebraMap 𝒪 Onr π) φ hφI hFr k x]
       have := AlgHom.congr_fun hk x
-      simp only [frobTwist, AlgHom.comp_apply, zpow_natCast, AlgEquiv.coe_algHom] at this
+      simp only [frobTwist, AlgHom.comp_apply, zpow_natCast] at this
       rw [hφdef, RingHom.comp_apply, RingHom.comp_apply]
       exact congrArg (Ideal.Quotient.mk 𝔫) this
 
@@ -87,8 +93,7 @@ theorem eq_zero_of_frobTwist_eq {r : ℕ} [Fact r.Prime] (π : 𝒪) [Nontrivial
       rw [Polynomial.natDegree_sub_eq_left_of_natDegree_lt hlt, Polynomial.natDegree_X_pow]; omega
     obtain ⟨x₀, hx₀⟩ := hOnr_closed _ hmonic hdeg
     have h0 := hφI _ hx₀
-    simp only [Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C, map_sub, map_pow,
-      map_one] at h0
+    simp only [Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C, map_sub, map_pow] at h0
     rw [hfix x₀] at h0
     simp at h0
   rcases Int.eq_nat_or_neg m with ⟨k, rfl | rfl⟩

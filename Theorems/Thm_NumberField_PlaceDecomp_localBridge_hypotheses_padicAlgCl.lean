@@ -1,12 +1,18 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Definitions.Def_GroupCohomology_ContinuousH1
-import P2M.Util
-import P2M.Sol.S_NumberField_PlaceDecomp_localBridge_hypotheses_padicAlgCl
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_ArchimedeanIdeleModule
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import P2M.Util
+public import P2M.Sol.S_NumberField_PlaceDecomp_localBridge_hypotheses_padicAlgCl
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000
 open CategoryTheory NumberField IsDedekindDomain ExtCitation

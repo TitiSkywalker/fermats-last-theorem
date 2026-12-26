@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Theorems.Thm_HeckeEis_eq_zero_of_forall_binaryFormRepSL_gamma0_eq_self
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Theorems.Thm_HeckeEis_eq_zero_of_forall_binaryFormRepSL_gamma0_eq_self
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_mem_coeffCoboundaries_of_smul_mem_coeffCoboundaries_of_lt
 
 set_option autoImplicit false
@@ -166,7 +171,7 @@ theorem smul_injective_binaryForm {π : R} (hπ : IsSMulRegular R π) (m : ℕ) 
   apply Subtype.ext
   refine MvPolynomial.ext _ _ fun d => hπ ?_
   have := congrArg (fun F : ↥(BinaryForm R m) => coeff d (F : MvPolynomial (Fin 2) R)) h
-  simpa only [SetLike.val_smul, coeff_smul, smul_eq_mul] using this
+  simpa only [SetLike.val_smul, coeff_smul] using this
 
 noncomputable def smulHom (π : R) : A2 (R := R) n N ⟶ A2 (R := R) n N :=
   Rep.ofHom

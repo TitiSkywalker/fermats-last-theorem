@@ -1,12 +1,14 @@
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.FieldTheory.IntermediateField.Basic
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ModularCurve_exists_regularProlongation_modularFunctionFieldBar_mul_of_not_dvd
-import Theorems.Thm_ModularCurve_mem_modularLocalized_mul_of_not_dvd_of_exists_coeffMap_mul_eq
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CharPReduction
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ModularCurve_exists_regularProlongation_modularFunctionFieldBar_mul_of_not_dvd
+public import Theorems.Thm_ModularCurve_mem_modularLocalized_mul_of_not_dvd_of_exists_coeffMap_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coe_mem_modularLocalized_or_coe_inv_mem_modularLocalized_mul_of_not_dvd
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instFinite AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀
 attribute [-instance] AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
@@ -39,10 +41,10 @@ private theorem hv_coeffMap_red_ne_zero {A : ValuationSubring (AlgebraicClosure 
   ext n
   have hn : red (y.coeff n) = 0 := by
     have h := congrArg (fun z : LaurentSeries k => z.coeff n) h0
-    simpa using h
+    exact h
   have hmem : y.coeff n ∈ IsLocalRing.maximalIdeal A :=
     IsLocalRing.le_maximalIdeal (RingHom.ker_ne_top red) (RingHom.mem_ker.mpr hn)
-  simpa using (IsLocalRing.residue_eq_zero_iff (y.coeff n)).mpr hmem
+  exact (IsLocalRing.residue_eq_zero_iff (y.coeff n)).mpr hmem
 
 private theorem hv_modularLocalized_residue_le (M : ℕ) [NeZero M] {A : ValuationSubring (AlgebraicClosure ℚ)}
     {k : Type*} [Field k] (red : A →+* k) {f : LaurentSeries (AlgebraicClosure ℚ)}
@@ -65,7 +67,7 @@ private theorem hv_liesOverPrime {q : ℕ} [Fact q.Prime] {A : ValuationSubring 
   show ((q : ℕ) : AlgebraicClosure ℚ) ∈ A.nonunits
   rw [ValuationSubring.mem_nonunits_iff]
   rcases A.valuation_lt_one_or_eq_one (q : A) with h | h
-  · simpa using h
+  · exact h
   · exfalso
     have hu : IsUnit (q : A) := (A.valuation_eq_one_iff (q : A)).mpr h
     have hu' := hu.map red

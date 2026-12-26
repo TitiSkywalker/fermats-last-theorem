@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ArtinL_EulerFactor
-import Definitions.Def_ArtinL_Abelian
-import P2M.Util
-import P2M.Sol.S_ArtinL_Abelian_inv_card_inertia_mul_sum_induced_frob_pow_mul_eq_finsum
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_EulerFactor
+public import Definitions.Def_ArtinL_Abelian
+public import P2M.Util
+public import P2M.Sol.S_ArtinL_Abelian_inv_card_inertia_mul_sum_induced_frob_pow_mul_eq_finsum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

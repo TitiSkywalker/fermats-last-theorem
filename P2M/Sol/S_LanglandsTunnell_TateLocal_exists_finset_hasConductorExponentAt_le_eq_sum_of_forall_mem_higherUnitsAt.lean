@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_exists_finset_hasConductorExponentAt_le_eq_sum_of_forall_mem_higherUnitsAt
 
 set_option autoImplicit false
@@ -274,7 +280,7 @@ theorem abstract_expansion (P : Subgroup G) (hP : Finite (G ⧸ P)) (f : G → �
       f q.out = ∑ θ : AddChar (Additive (G ⧸ P)) ℂ, B.repr fa θ * θ (Additive.ofMul q) := by
     intro q
     have h := congr_fun (B.sum_repr fa) (Additive.ofMul q)
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, hB, AddChar.complexBasis_apply] at h
+    simp only [Finset.sum_apply, smul_eq_mul, hB, AddChar.complexBasis_apply] at h
     rw [hB]
     exact h.symm
   refine ⟨Finset.univ.image (pullChar P),
@@ -352,4 +358,4 @@ theorem solution
   obtain ⟨ϖ, hϖ⟩ := R1V30MonoFourier.exists_uniformizer K v
   have hϖ0 : ϖ ≠ 0 := by
     intro h; rw [h, map_zero] at hϖ; exact WithZero.exp_ne_zero hϖ.symm
-  exact R1V30MonoFourier.expansion (Units.mk0 ϖ hϖ0) (by simpa using hϖ) b g hg
+  exact R1V30MonoFourier.expansion (Units.mk0 ϖ hϖ0) (hϖ) b g hg

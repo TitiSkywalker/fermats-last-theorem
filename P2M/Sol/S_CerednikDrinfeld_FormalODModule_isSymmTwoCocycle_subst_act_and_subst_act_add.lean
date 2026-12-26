@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_isSymmTwoCocycle_subst_act_and_subst_act_add
 
 set_option autoImplicit false
@@ -54,7 +60,7 @@ theorem cocycle_elim (hΓ : F.IsSymmTwoCocycle Γ) {a b c : Fin g → MvPowerSer
   have hzB : ∀ s : Fin g ⊕ Fin g, ((Sum.elim
       (fun l => (X (Sum.inl l) : MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R))
       fun l => X (Sum.inr (Sum.inl l))) s).constantCoeff = 0 := by
-    rintro (l | l) <;> simp [constantCoeff_X]
+    rintro (l | l) <;> simp
   have hzC : ∀ s : Fin g ⊕ Fin g, ((Sum.elim
       (fun l => (X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R))
       fun l => X (Sum.inr (Sum.inr l))) s).constantCoeff = 0 := by
@@ -409,7 +415,7 @@ theorem cocycle_pull (hΓ : F.IsSymmTwoCocycle Γ) (hφ : ∀ i, (φ i).constant
   have h2 : (fun i => subst (fun m => Sum.elim B1 (fun j => subst (Sum.elim B2 B3) (F.toPowerSeries j)) (Sum.inr m))
       (φ i)) = fun i => subst (Sum.elim (atB B2 φ) (atB B3 φ)) (F.toPowerSeries i) :=
     funext fun i => subst_lawpair F hφ hφF cB2 cB3 i
-  simp only [Sum.elim_inl, Sum.elim_inr] at h1 h2 ⊢
+  simp only [Sum.elim_inr] at h1 h2 ⊢
   rw [h1, h2]
   exact k
 

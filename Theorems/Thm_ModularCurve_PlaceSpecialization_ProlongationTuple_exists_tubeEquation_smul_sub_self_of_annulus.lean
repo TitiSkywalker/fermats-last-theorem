@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import P2M.Util
-import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_tubeEquation_smul_sub_self_of_annulus
+module
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_tubeEquation_smul_sub_self_of_annulus
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option synthInstance.maxHeartbeats 400000
 open AlgebraicCurve IsLocalRing ModularCurve ModularCurve.PlaceSpecialization
 

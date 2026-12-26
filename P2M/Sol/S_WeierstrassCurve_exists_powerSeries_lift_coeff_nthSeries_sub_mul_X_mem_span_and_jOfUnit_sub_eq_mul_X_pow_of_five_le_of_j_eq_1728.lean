@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Theorems.Thm_FormalGroup_isDrinfeldBasisAdic_zero_zero_iff
-import Theorems.Thm_WeierstrassCurve_hasseInvariant_variableChange
-import Theorems.Thm_WeierstrassCurve_exists_coeff_nthSeries_eq_mul_hasseInvariant
-import Theorems.Thm_WeierstrassCurve_exists_powerSeries_lift_coeff_nthSeries_sub_mul_X_mem_span_and_jOfUnit_sub_eq_mul_X_pow_of_coeff_hasseInvariant_map_variableChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Theorems.Thm_FormalGroup_isDrinfeldBasisAdic_zero_zero_iff
+public import Theorems.Thm_WeierstrassCurve_hasseInvariant_variableChange
+public import Theorems.Thm_WeierstrassCurve_exists_coeff_nthSeries_eq_mul_hasseInvariant
+public import Theorems.Thm_WeierstrassCurve_exists_powerSeries_lift_coeff_nthSeries_sub_mul_X_mem_span_and_jOfUnit_sub_eq_mul_X_pow_of_coeff_hasseInvariant_map_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_powerSeries_lift_coeff_nthSeries_sub_mul_X_mem_span_and_jOfUnit_sub_eq_mul_X_pow_of_five_le_of_j_eq_1728
 attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
 
@@ -177,13 +182,12 @@ theorem jOfUnit_sub_1728 {R : Type*} [CommRing R] (W : WeierstrassCurve R) (hΔ 
 
 theorem c₆_short {R : Type*} [CommRing R] (a b : R) :
     (⟨0, 0, 0, a, b⟩ : WeierstrassCurve R).c₆ = -864 * b := by
-  simp only [WeierstrassCurve.c₆, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]
+  simp only [WeierstrassCurve.c₆, WeierstrassCurve.b₂, WeierstrassCurve.b₆]
   ring
 
 theorem Δ_short {R : Type*} [CommRing R] (a b : R) :
     (⟨0, 0, 0, a, b⟩ : WeierstrassCurve R).Δ = -64 * a ^ 3 - 432 * b ^ 2 := by
-  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈]
+  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]
   ring
 
 noncomputable def famJ1728 {W₀ : Type*} [CommRing W₀] (A : W₀) : WeierstrassCurve (PowerSeries W₀) :=
@@ -192,8 +196,7 @@ noncomputable def famJ1728 {W₀ : Type*} [CommRing W₀] (A : W₀) : Weierstra
 theorem isUnit_Δ_famJ1728 {W₀ : Type*} [CommRing W₀] (A : W₀) (h2 : IsUnit (2 : W₀)) (hA : IsUnit A) :
     IsUnit (famJ1728 A).Δ := by
   rw [PowerSeries.isUnit_iff_constantCoeff, famJ1728, Δ_short]
-  simp only [map_sub, map_mul, map_pow, map_neg, PowerSeries.constantCoeff_C, PowerSeries.constantCoeff_X,
-    map_ofNat]
+  simp only [map_sub, map_mul, map_pow, map_neg, PowerSeries.constantCoeff_C, PowerSeries.constantCoeff_X]
   rw [zero_pow two_ne_zero, mul_zero, sub_zero]
   have h64 : IsUnit (64 : W₀) := by
     have : (64 : W₀) = 2 ^ 6 := by norm_num

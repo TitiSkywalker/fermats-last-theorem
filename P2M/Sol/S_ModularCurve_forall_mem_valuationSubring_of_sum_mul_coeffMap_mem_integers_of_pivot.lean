@@ -1,8 +1,11 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_forall_mem_valuationSubring_of_sum_mul_coeffMap_mem_integers_of_pivot
 
 set_option autoImplicit false

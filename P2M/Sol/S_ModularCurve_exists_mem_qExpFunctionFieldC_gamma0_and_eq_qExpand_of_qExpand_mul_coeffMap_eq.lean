@@ -1,9 +1,12 @@
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC_residue_div
-import Theorems.Thm_ModularCurve_qExpFunctionFieldC_gammaH_le_qExpFunctionFieldC_gammaH_infSubgroup
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X1
+public import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC_residue_div
+public import Theorems.Thm_ModularCurve_qExpFunctionFieldC_gammaH_le_qExpFunctionFieldC_gammaH_infSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_mem_qExpFunctionFieldC_gamma0_and_eq_qExpand_of_qExpand_mul_coeffMap_eq
 attribute [-simp] ModularCurve.baseAut_x1ArithFrobC_apply ModularCurve.coe_qExpCoeffRingAut_apply ModularCurve.qExpCoeffSemilinearAutHom_apply ModularCurve.baseAut_x1x0ArithFrobC_apply ModularCurve.baseAut_qExpArithFrobC_apply ModularCurve.baseAut_qExpCoeffSemilinearAut ModularCurve.toRingAut_qExpCoeffSemilinearAut ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
 
@@ -140,7 +143,7 @@ private theorem exists_mul_coeffMap_eq_of_qExpand_mul_coeffMap_eq (g : LaurentSe
     intro h0
     apply hn₀
     have := congrArg (fun z : LaurentSeries (IsLocalRing.ResidueField A) => z.coeff (n₀ / N)) h0
-    simp only [coeffMap_decimate, coeff_decimate, HahnSeries.coeff_zero] at this
+    simp only [coeffMap_decimate, coeff_decimate] at this
     rwa [← hdec] at this
   ·
     have key := eq_of_sum_single_mul_qExpand_eq N
@@ -173,7 +176,7 @@ open CongruenceSubgroup
 
 private theorem T_mem_Gamma0 (M : ℕ) : ModularGroup.T ∈ Gamma0 M := by
   rw [Gamma0_mem]
-  simp [ModularGroup.T]
+  simp
 
 private theorem qExpFunctionFieldC_gamma0_mul_le (q : ℕ) [Fact q.Prime] (N : ℕ) [NeZero N] (hqN : ¬ q ∣ N)
     (κ : Type*) [Field κ] [CharP κ q] :

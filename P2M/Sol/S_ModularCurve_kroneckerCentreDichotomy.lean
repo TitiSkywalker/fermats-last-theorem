@@ -1,14 +1,17 @@
-import Definitions.Def_ModularCurve_HeckeOperator
-import Definitions.Def_ModularCurve_FibrePoly
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_kroneckerCongruence_of_prime
-import Theorems.Thm_ModularCurve_fibrePoly_eq_of_kroneckerCongruence
-import Theorems.Thm_ModularCurve_exists_kroneckerCongruence_of_prime
-import Theorems.Thm_AlgebraicCurve_Place_mem_toValuationSubring_of_isIntegral_adjoin
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_coeffEmb_jq
-import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_HeckeOperator
+public import Definitions.Def_ModularCurve_FibrePoly
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_kroneckerCongruence_of_prime
+public import Theorems.Thm_ModularCurve_fibrePoly_eq_of_kroneckerCongruence
+public import Theorems.Thm_AlgebraicCurve_Place_mem_toValuationSubring_of_isIntegral_adjoin
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
+public import Theorems.Thm_ModularCurve_coeffEmb_jq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_kroneckerCentreDichotomy
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -87,11 +90,11 @@ private theorem eval₂_eq_zero_of_ord_sub_pos (Φ : Polynomial (Polynomial ℤ)
     rw [Polynomial.hom_eval₂]
     congr 1
     refine Polynomial.ringHom_ext' (Subsingleton.elim _ _) ?_
-    simp [Polynomial.coe_eval₂RingHom, fO]
+    simp [fO]
   have hO : Φ.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom v.toValuationSubring) fO) gO
       = 0 := by
     apply Subtype.ext
-    simpa using hcoe.trans hΦ
+    exact hcoe.trans hΦ
 
   have hκ : Φ.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom v.ResidueField)
         (algebraMap K v.ResidueField c)) (algebraMap K v.ResidueField d) = 0 := by
@@ -142,7 +145,7 @@ private theorem kronecker_value_dichotomy {ℓ : ℕ} [Fact ℓ.Prime]
     rw [← this]
     congr 1
     refine Polynomial.ringHom_ext' (Subsingleton.elim _ _) ?_
-    simp [Polynomial.coe_eval₂RingHom]
+    simp
 
   have hfib : (fibrePoly data.Φ (red c)).eval (red d) = 0 := by
     rw [fibrePoly, Polynomial.eval_map]
@@ -220,7 +223,7 @@ private theorem exists_mem_A_residue_eq_of_eval₂_monic
       refine Polynomial.ringHom_ext' (Subsingleton.elim _ _) ?_
       simp
     rw [hcomp] at h2
-    exact Subtype.val_injective (by simpa using h2.trans hrel)
+    exact Subtype.val_injective (h2.trans hrel)
 
   have hhom : ρ.comp (Polynomial.aeval (R := ℤ)
       (⟨x, hxm⟩ : v.toValuationSubring)).toRingHom
@@ -251,7 +254,7 @@ private theorem exists_mem_A_residue_eq_of_eval₂_monic
       ρ ⟨g, hgmem⟩ - algebraMap (AlgebraicClosure ℚ) v.ResidueField r).prod = 0 := by
     have h4 := hTκ
     rw [hTfact, Polynomial.map_multiset_prod] at h4
-    simpa [Multiset.map_map, Function.comp, Polynomial.eval_multiset_prod] using h4
+    simpa [Multiset.map_map, Polynomial.eval_multiset_prod] using h4
   have h0mem : (0 : v.ResidueField) ∈ T.roots.map fun r =>
       ρ ⟨g, hgmem⟩ - algebraMap (AlgebraicClosure ℚ) v.ResidueField r :=
     Multiset.prod_eq_zero_iff.mp hzero

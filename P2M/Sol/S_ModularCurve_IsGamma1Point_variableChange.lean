@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IsGamma1Point_variableChange
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ theorem preNormEDS'_smul (b c d μ : R) (n : ℕ) :
   | one => simp
   | two => simp
   | three => simp [preNormEDS'_three]
-  | four => simp [preNormEDS'_four]
+  | four => simp
   | even m ih =>
     have h1 := ih (m + 1) (by omega)
     have h2 := ih (m + 2) (by omega)

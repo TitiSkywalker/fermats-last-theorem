@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_SiegelCovering
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsCompact
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -76,7 +82,7 @@ theorem finAssocFracIdeal_ne_zero (δ : (FiniteAdeleRing (𝓞 F) F)ˣ) :
   rw [finprod_eq_prod_of_mulSupport_subset _
     (s := (finite_support_finIdeleExponentAt F δ).toFinset)
     (fun v hv => by
-      simp only [Set.Finite.coe_toFinset, Set.mem_setOf_eq]
+      simp only [Set.Finite.coe_toFinset]
       intro h
       exact hv (by simp only [h, zpow_zero]))]
   exact Finset.prod_ne_zero_iff.mpr fun v _ =>
@@ -87,7 +93,7 @@ theorem count_finAssocFracIdeal (v : HeightOneSpectrum (𝓞 F))
     (δ : (FiniteAdeleRing (𝓞 F) F)ˣ) :
     FractionalIdeal.count F v (finAssocFracIdeal F δ) = finIdeleExponentAt F v δ :=
   FractionalIdeal.count_finprod F v _ (Filter.eventually_cofinite.mpr
-    (by simpa using finite_support_finIdeleExponentAt F δ))
+    (finite_support_finIdeleExponentAt F δ))
 
 open scoped nonZeroDivisors in
 theorem finAssocFracIdeal_mul (δ₁ δ₂ : (FiniteAdeleRing (𝓞 F) F)ˣ) :
@@ -167,7 +173,7 @@ theorem contentHomFin_surjective : Function.Surjective (contentHomFin F) := by
           ((I : Ideal (𝓞 F)) : FractionalIdeal (𝓞 F)⁰ F)).toNat *
             finIdeleExponentAt F w (localUnit (𝓞 F) F v (uniformizerUnit F v)) := by
     induction s using Finset.induction_on with
-    | empty => simp [finIdeleExponentAt_one]
+    | empty => simp
     | insert v t hvt ih =>
         rw [Finset.prod_insert hvt, finIdeleExponentAt_mul, ih, Finset.sum_insert hvt]
         congr 1
@@ -223,7 +229,7 @@ theorem injective_finIdeleDiag : Function.Injective (finIdeleDiag F) := by
   intro δ₁ δ₂ h
   have h00 := congrArg (fun g : AdelicGL2 (𝓞 F) F =>
     ((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) 0 0).2) h
-  simp only [finIdeleDiag, MonoidHom.comp_apply, diagOne_coe_apply, Matrix.diagonal_apply_eq,
+  simp only [finIdeleDiag, diagOne_coe_apply, Matrix.diagonal_apply_eq,
     Matrix.cons_val_zero, Units.coe_map, finIncl_apply_snd] at h00
   exact Units.ext h00
 
@@ -288,8 +294,7 @@ theorem classRepSiegelSet_eq_of_odd (h : Odd (classNumber F)) (c u d₁ d₂ : �
   unfold classRepSiegelSet
   rw [classRepTranslates_eq_singleton_one_of_odd F h]
   ext g
-  simp only [Finset.mem_singleton, Set.mem_iUnion, exists_prop, exists_eq_left, Set.mem_image,
-    mul_one]
+  simp only [Finset.mem_singleton, Set.mem_iUnion, exists_prop, exists_eq_left, mul_one]
   exact ⟨fun ⟨x, hx, hxg⟩ => hxg ▸ hx, fun hg => ⟨g, hg, rfl⟩⟩
 
 def productionPinsGeneralOf (c u d₁ d₂ : ℝ) (_hd : d₁ < d₂) : CarrierPins F :=
@@ -336,7 +341,7 @@ theorem adelicGLHaar_mul_right_centreCutSiegelSet_lt_top
 
   have himg : (· * x) '' centreCutSiegelSet F c u d₁ d₂
       = (· * x⁻¹) ⁻¹' centreCutSiegelSet F c u d₁ d₂ := by
-    ext g; simp [Set.mem_preimage]
+    ext g; simp
   rw [himg, ← Measure.map_apply (measurable_mul_const x⁻¹)
     (measurableSet_centreCutSiegelSet c u d₁ d₂)]
 
@@ -379,8 +384,7 @@ theorem not_ae_zero_restrict_of_continuous_of_mem_interior
   have hres : 0 < (μ.restrict C) U := by
     rw [Measure.restrict_apply hUopen.measurableSet, Set.inter_eq_self_of_subset_left hUsub]
     exact hUpos
-  have hzero : U ⊆ {g | ¬ (φ g = (0 : G → ℂ) g)} := fun g hg => by
-    simpa using hg.2
+  have hzero : U ⊆ {g | ¬ (φ g = (0 : G → ℂ) g)} := fun g hg => hg.2
   exact absurd (measure_mono_null hzero hae) hres.ne'
 
 def IsGenuineCuspRealizationAt (pins : CarrierPins F) (Φ : HeckeEigensystem F ℂ)

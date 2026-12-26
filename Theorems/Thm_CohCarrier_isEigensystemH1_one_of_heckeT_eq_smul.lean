@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import P2M.Util
-import P2M.Sol.S_CohCarrier_isEigensystemH1_one_of_heckeT_eq_smul
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_isEigensystemH1_one_of_heckeT_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime
 attribute [-simp] CohCarrier.Gen.dia.sizeOf_spec CohCarrier.Gen.U.injEq CohCarrier.Gen.T.sizeOf_spec CohCarrier.Gen.U.sizeOf_spec CohCarrier.Gen.T.injEq CohCarrier.Gen.dia.injEq CohCarrier.HeckeData.mk.sizeOf_spec CohCarrier.HeckeData.opAlgHom_X CohCarrier.HeckeData.toMLₒ_apply CohCarrier.HeckeData.mk.injEq
 

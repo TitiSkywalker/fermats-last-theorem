@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_GL2Twisted_exists_isHaarMeasure_eq_smul_map_normSq_det_sq_inv
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_GL2Twisted_exists_isHaarMeasure_eq_smul_map_normSq_det_sq_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open MeasureTheory
 open scoped TensorProduct TensorProduct.RightActions

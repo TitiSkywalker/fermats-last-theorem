@@ -1,7 +1,12 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FiniteFlat_ClosureHopf
-import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_FiniteFlat_ClosureHopf
+public import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_comp_of_avg_descent
 
 set_option synthInstance.maxHeartbeats 1600000
@@ -1304,7 +1309,7 @@ theorem aMain [IsDomain R] [IsPrincipalIdealRing R] [IsAlgClosed L]
         have hg' : g' ∈ invSubalgebra (K : Set (G →ₐ[R] L)) :=
           mem_invSubalgebra_of_smul_avg_eq (fun k' hk' k hk => hKmul k hk k' hk')
             (fun k' _ a _ b _ hab => conv_right_cancel a b k'
-              (by simpa using congrArg toConv hab)) hrg
+              (congrArg toConv hab)) hrg
         have hmem : g' ∈ flatClosure B := by rw [hHB]; exact hg'
         have hφψ : φ g' = ψ g' := DFunLike.congr_fun hres ⟨g', hmem⟩
         have e1 := apply_of_smul_avg_eq φ hrg
@@ -1316,7 +1321,7 @@ theorem aMain [IsDomain R] [IsPrincipalIdealRing R] [IsAlgClosed L]
 
       have hinj : ∀ χ : G →ₐ[R] L,
           Set.InjOn (fun k : G →ₐ[R] L => (toConv k * toConv χ).ofConv) K :=
-        fun χ a _ b _ hab => conv_right_cancel a b χ (by simpa using congrArg toConv hab)
+        fun χ a _ b _ hab => conv_right_cancel a b χ (congrArg toConv hab)
       have himg : K.image (fun k : G →ₐ[R] L => (toConv k * toConv φ).ofConv)
           = K.image (fun k : G →ₐ[R] L => (toConv k * toConv ψ).ofConv) := by
         apply finset_eq_of_sum_apply_eq

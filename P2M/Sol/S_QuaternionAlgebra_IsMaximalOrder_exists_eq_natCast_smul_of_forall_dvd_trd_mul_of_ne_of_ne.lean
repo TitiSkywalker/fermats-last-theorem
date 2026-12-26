@@ -1,9 +1,14 @@
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import P2M.Util
+module
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_eq_natCast_smul_of_forall_dvd_trd_mul_of_ne_of_ne
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -20,7 +25,7 @@ theorem mat_sq {R : Type} [CommRing R] (M : Matrix (Fin 2) (Fin 2) R) :
     M * M = M.trace • M - M.det • (1 : Matrix (Fin 2) (Fin 2) R) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two, Matrix.one_apply] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
 
 theorem eq_zero_of_forall_trace_mul {R : Type} [CommRing R] (W : Matrix (Fin 2) (Fin 2) R)
     (h : ∀ Y : Matrix (Fin 2) (Fin 2) R, (W * Y).trace = 0) : W = 0 := by
@@ -28,14 +33,14 @@ theorem eq_zero_of_forall_trace_mul {R : Type} [CommRing R] (W : Matrix (Fin 2) 
   have h10 := h !![0, 1; 0, 0]
   have h01 := h !![0, 0; 1, 0]
   have h11 := h !![0, 0; 0, 1]
-  simp [Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two] at h00 h10 h01 h11
+  simp [Matrix.trace_fin_two, Matrix.mul_apply] at h00 h10 h01 h11
   ext i j
   fin_cases i <;> fin_cases j <;> simp [h00, h10, h01, h11]
 
 theorem quat_sq {a b : ℚ} (x : ℍ[ℚ, a, b]) :
     x * x = (trd x) • x - (nrd x) • (1 : ℍ[ℚ, a, b]) := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  ext <;> simp [trd, nrd] <;> ring
+  ext <;> simp [trd] <;> ring
 
 end SplitNondeg29
 
@@ -111,7 +116,7 @@ theorem solution
       have : (t' : ℚ) = 2 * (c' : ℚ) + (ℓ : ℚ) * (ty : ℚ) := by rw [ht', htrd, hty]
       have hint2 : t' = 2 * c' + (ℓ : ℤ) * ty := by exact_mod_cast this
       rw [hscal, hint2]
-      simp [Matrix.trace_smul, Matrix.trace_one, hc']
+      simp [Matrix.trace_smul, hc']
       ring
 
   have hzero : ∀ Y : Matrix (Fin 2) (Fin 2) (ZMod ℓ), (φ ⟨w, hw⟩ * Y).trace = 0 := by

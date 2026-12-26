@@ -1,7 +1,12 @@
-import Definitions.Def_DifferentFiltrationFormula
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Definitions.Def_Compat_Mathlib430
-import P2M.Util
+module
+public import Definitions.Def_DifferentFiltrationFormula
+public import Definitions.Def_Compat_Mathlib430
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_card_lowerRamificationGroup_zero_eq_ramificationIdxIn
 
 

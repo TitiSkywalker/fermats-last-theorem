@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_finrank_tensorProduct_eq_finrank_of_isFractionRing_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_finrank_tensorProduct_eq_finrank_of_isFractionRing_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_finrank_fractionRing_adicCompletion_tensorProduct_eq
 
 set_option autoImplicit false

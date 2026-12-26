@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
 
 set_option autoImplicit false
@@ -125,7 +131,7 @@ def primeSet (T : Finset (Primes K)) : Set (Ideal (𝓞 K)) :=
 
 theorem primeSet_empty : primeSet K ∅ = {⊤} := by
   ext I
-  simp only [primeSet, Set.mem_setOf_eq, Set.mem_singleton_iff]
+  simp only [primeSet, Set.mem_setOf_eq]
   constructor
   · rintro ⟨hI0, hprime⟩
     by_contra hne

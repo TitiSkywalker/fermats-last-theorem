@@ -1,13 +1,13 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_AutomorphicForm_setLIntegral_nnnorm_det_rpow_setOf_integral_eq_measure_localIntegralSet_mul
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Theorems.Thm_AutomorphicForm_setLIntegral_nnnorm_det_rpow_setOf_integral_eq_measure_localIntegralSet_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_lintegral_comp_conj_twistedCentralizer_eq_mul_inv_one_sub_mul_inv_one_sub_of_map_eq_smul_map_toTensorGL_localHaar
 
 set_option autoImplicit false
@@ -71,7 +71,7 @@ theorem solution
     have hc : IsClosed S := by
       have : S = ⋂ i, ⋂ j, (fun g : GL (Fin 2) (v.adicCompletion K) => (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j) ⁻¹'
           (v.adicCompletionIntegers K : Set (v.adicCompletion K)) := by
-        ext g; simp [hS, Set.mem_iInter]
+        ext g; simp [hS]
       rw [this]
       refine isClosed_iInter fun i => isClosed_iInter fun j => ?_
       exact (Valued.isClosed_integer (v.adicCompletion K)).preimage (Units.continuous_val.matrix_elem i j)

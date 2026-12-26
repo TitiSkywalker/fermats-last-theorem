@@ -1,7 +1,13 @@
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_CuspForm_heckeTLin_comm
-import Theorems.Thm_CuspForm_heckeTLin_heckeULin_comm
-import Theorems.Thm_CuspForm_heckeULin_comm
+module
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_CuspForm_heckeTLin_comm
+public import Theorems.Thm_CuspForm_heckeTLin_heckeULin_comm
+public import Theorems.Thm_CuspForm_heckeULin_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

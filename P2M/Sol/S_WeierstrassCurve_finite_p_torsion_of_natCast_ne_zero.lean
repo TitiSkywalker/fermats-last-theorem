@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_DivPolyMulFormula
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_DivPolyMulFormula
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_finite_p_torsion_of_natCast_ne_zero
 
 set_option autoImplicit false
@@ -46,7 +51,7 @@ lemma finite_equation_fiber (x : F) : Finite {y : F // W.toAffine.Equation x y} 
       (fun y => (⟨y.1, ?_⟩ : ({y₀, W.toAffine.negY x y₀} : Finset F)))
       (fun y y' h => Subtype.ext (by simpa only [Subtype.mk.injEq] using h))
     rcases Affine.Y_eq_of_X_eq y.2 hy₀ rfl with h | h <;>
-      simp [Finset.mem_insert, Finset.mem_singleton, h]
+      simp [Finset.mem_singleton, h]
 
 private lemma lowTorsionFree_of_prime_nsmul_eq_zero_specialFibre (hp : p.Prime) {x y : F}
     (h : W.toAffine.Nonsingular x y)

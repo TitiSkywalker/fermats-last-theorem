@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import Definitions.Def_AlgebraicCurve_GluedPic0SliceOps
-import Theorems.Thm_ModularCurve_XHDRModelAtP_mem_preimage_smoothLocus_iff_not_mem_range_comp_inter
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_eq_of_isSeparated_of_valuationRing_of_fst_eq
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_ringEquiv_functionField_of_isIntegral_of_smoothOfRelativeDimension_one
-import Theorems.Thm_AlgebraicCurve_Place_deg_eq_one_iff_surjective_algebraMap_residueField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_AlgebraicCurve_GluedPic0SliceOps
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_mem_preimage_smoothLocus_iff_not_mem_range_comp_inter
+public import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_eq_of_isSeparated_of_valuationRing_of_fst_eq
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_ringEquiv_functionField_of_isIntegral_of_smoothOfRelativeDimension_one
+public import Theorems.Thm_AlgebraicCurve_Place_deg_eq_one_iff_surjective_algebraMap_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_ptsSp_symm_eq_mk_sum_of_pts_sum_configured
 attribute [-instance] AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime
 attribute [-instance] AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule
@@ -183,7 +187,7 @@ theorem ModularCurve.JHNeronObjectAtP.pairsum
         pairsum_sum_filter_zsmul_base_eq_zero c n β hββ (fun i => (Finsupp.single (plY i) 1 : Divisor (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H))) 0 hn₀,
         pairsum_sum_filter_zsmul_base_eq_zero c n β hββ (fun i => (Finsupp.single (plY i) 1 : Divisor (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H))) 1 hn₁, add_zero]
     rw [map_sum] at h1
-    simp only [map_zsmul, hmkH] at h1
+    simp only [hmkH] at h1
     exact h1
 
   have hsp : ∑ i, n i • GluedPic0.mk O.ssFinset (pairX i) = GluedPic0.mk O.ssFinset x := by
@@ -246,7 +250,7 @@ theorem placeOfPoint_ne_placeOn_of_smooth
   apply hnot
   fin_cases i
   ·
-    simp only [Fin.zero_eta, Fin.isValue, ↓reduceIte] at heq ⊢
+    simp only [Fin.zero_eta, ↓reduceIte] at heq ⊢
     have hPeq : P = ⟨_, ha⟩ := (𝔛.Mfib A hA ρ hρ).placeOfPoint_bijective.1 (heq.trans hapl.symm)
     refine ⟨⟨_, rfl⟩, ?_⟩
     rw [hPeq, Scheme.Hom.comp_apply]
@@ -254,7 +258,7 @@ theorem placeOfPoint_ne_placeOn_of_smooth
     rw [hinvE, hcond]
     exact ⟨_, rfl⟩
   ·
-    simp only [Fin.mk_one, Fin.isValue, one_ne_zero, ↓reduceIte] at heq ⊢
+    simp only [Fin.isValue, one_ne_zero, ↓reduceIte] at heq ⊢
     have hPeq : P = ⟨_, hb⟩ := (𝔛.Mfib A hA ρ hρ).placeOfPoint_bijective.1 (heq.trans hbpl.symm)
     refine ⟨?_, ⟨_, rfl⟩⟩
     rw [hPeq, Scheme.Hom.comp_apply]
@@ -376,7 +380,7 @@ theorem solution
       simpa only [Fin.isValue, ↓reduceIte, XHDRModelAtP.placeOn0, Equiv.apply_symm_apply, ← hs1] using hoff
     · intro hc
       rw [hc] at hoff
-      simpa only [Fin.isValue, one_ne_zero, ↓reduceIte, XHDRModelAtP.placeOn1, Equiv.apply_symm_apply] using hoff
+      simpa only [one_ne_zero, ↓reduceIte, XHDRModelAtP.placeOn1, Equiv.apply_symm_apply] using hoff
 
   let β : Fin k → Fin k := fun i => Classical.choose (⟨i, rfl⟩ : ∃ i', c i' = c i)
   have hβc : ∀ i, c (β i) = c i := fun i => Classical.choose_spec (⟨i, rfl⟩ : ∃ i', c i' = c i)

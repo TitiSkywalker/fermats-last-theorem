@@ -1,7 +1,12 @@
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_IdealSheafData_flat_and_locallyOfFinitePresentation_subschemeInclusion_comp_of_forall_affineOpens_comap_eq_ker
+module
+public import Definitions.Def_JacJ1Iface
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_IdealSheafData_flat_and_locallyOfFinitePresentation_subschemeInclusion_comp_of_forall_affineOpens_comap_eq_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian

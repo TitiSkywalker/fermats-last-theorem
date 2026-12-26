@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodMap
-import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
-import Theorems.Thm_ModularCurve_Period_finrank_parabolicHoms_add_natCard_le_finrank_addMonoidHom_add_one
-import Theorems.Thm_Matrix_SpecialLinearGroup_finrank_addMonoidHom_eq_of_forall_trace_ne
-import Theorems.Thm_ModularCurve_Period_exists_basis_parabolicHoms_castAddHom_comp
-import Theorems.Thm_ModularCurve_Period_existsUnique_isParabolicHom_sup_zpowers_neg_one_apply_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
+public import Theorems.Thm_ModularCurve_Period_finrank_parabolicHoms_add_natCard_le_finrank_addMonoidHom_add_one
+public import Theorems.Thm_Matrix_SpecialLinearGroup_finrank_addMonoidHom_eq_of_forall_trace_ne
+public import Theorems.Thm_ModularCurve_Period_exists_basis_parabolicHoms_castAddHom_comp
+public import Theorems.Thm_ModularCurve_Period_existsUnique_isParabolicHom_sup_zpowers_neg_one_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_six_mul_level_mul_finrank_parabolicHoms_Gamma_add_eq
 
 set_option autoImplicit false
@@ -19,19 +24,19 @@ open MulAction Function ModularCurve.Period
 theorem S_sq : ModularGroup.S * ModularGroup.S = (-1 : SL(2, ℤ)) := by
   apply Subtype.ext
   rw [Matrix.SpecialLinearGroup.coe_mul]
-  simpa using ModularGroup.S_mul_S_eq
+  exact ModularGroup.S_mul_S_eq
 
 theorem S_pow_four : ModularGroup.S ^ 4 = (1 : SL(2, ℤ)) := by
   rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, sq ModularGroup.S, S_sq, neg_one_sq]
 
 theorem ST_pow_three : (ModularGroup.S * ModularGroup.T) ^ 3 = (-1 : SL(2, ℤ)) := by
   apply Subtype.ext
-  simp only [Matrix.SpecialLinearGroup.coe_pow, Matrix.SpecialLinearGroup.coe_mul,
+  simp only [Matrix.SpecialLinearGroup.coe_mul,
     ModularGroup.coe_S, ModularGroup.coe_T, Matrix.SpecialLinearGroup.coe_neg,
     Matrix.SpecialLinearGroup.coe_one]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [pow_succ, Matrix.one_fin_two]
+    simp [pow_succ]
 
 theorem ST_pow_six : (ModularGroup.S * ModularGroup.T) ^ 6 = (1 : SL(2, ℤ)) := by
   rw [show (6 : ℕ) = 3 * 2 from rfl, pow_mul, ST_pow_three, neg_one_sq]
@@ -129,7 +134,7 @@ theorem apply_gen_eq_of_mem_orbit {g g' : SL(2, ℤ)}
   obtain ⟨n, γ₀, hγ₀, rfl⟩ := exists_of_mem_orbit h
   have hconj : genΓ Γ (ModularGroup.T ^ n * g * γ₀) = ⟨γ₀, hγ₀⟩⁻¹ * genΓ Γ g * ⟨γ₀, hγ₀⟩ := by
     apply Subtype.ext
-    simp only [genΓ, gen, Subgroup.coe_mul, Subgroup.coe_inv, hw]
+    simp only [genΓ, gen, Subgroup.coe_inv, hw]
     exact conj_conj g γ₀ n _
   rw [hconj, ofMul_mul, ofMul_mul, ofMul_inv, map_add, map_add, map_neg]
   abel
@@ -140,7 +145,7 @@ theorem apply_conj_zpow {g : SL(2, ℤ)} {n : ℤ} (hn : g⁻¹ * ModularGroup.T
   refine ⟨t, ?_⟩
   have : (⟨_, hn⟩ : Γ) = genΓ Γ g ^ t := by
     apply Subtype.ext
-    simp only [Subgroup.coe_zpow, genΓ, gen]
+    simp only [Subgroup.coe_zpow, gen]
     rw [ht, zpow_mul]
     have := (conj_zpow (a := g⁻¹)
       (b := ModularGroup.T ^ ((width Γ (g : SL(2, ℤ) ⧸ Γ) : ℕ) : ℤ)) (i := t))
@@ -212,7 +217,7 @@ theorem isParabolicHom_of_forall (hneg : (-1 : SL(2, ℤ)) ∈ Γ)
   rw [apply_gen_eq_zero_of_forall φ h, smul_zero] at ht
   have hsplit : γ = ⟨ε, hεmem⟩ * ⟨_, hpmem⟩ := by
     apply Subtype.ext
-    simp only [Subgroup.coe_mul, inv_inv]
+    simp only [inv_inv]
     exact hγε
   rw [hsplit, ofMul_mul, map_add, hφε, ht, add_zero]
 
@@ -384,12 +389,12 @@ theorem T_zpow_mem_Gpm_iff [NeZero N] (n : ℤ) :
     have hb := hγ.2.1
     rcases h with h | h
     · rw [← h, ModularGroup.coe_T_zpow] at hb
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_fin_one, Matrix.empty_val'] at hb
       exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hb
     · have h' : γ = -(ModularGroup.T ^ n) := by rw [h, neg_neg]
       rw [h', Matrix.SpecialLinearGroup.coe_neg, ModularGroup.coe_T_zpow] at hb
-      simp only [Matrix.neg_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      simp only [Matrix.neg_apply, Matrix.cons_val', Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val', Int.cast_neg,
         neg_eq_zero] at hb
       exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hb
@@ -442,7 +447,7 @@ theorem dvd_index_of_pow_eq (hN : 2 ≤ N) (u : SL(2, ℤ)) (p : ℕ) [Fact p.Pr
         have h := trace_ne N hN u hfix
         tauto
   rw [Subgroup.index_eq_sum_minimalPeriod (Gpm N) u]
-  simp only [hper, Finset.sum_const, Finset.card_univ, smul_eq_mul]
+  simp only [hper, Finset.sum_const, Finset.card_univ]
   exact Dvd.intro_left _ rfl
 
 theorem six_dvd_index (hN : 2 ≤ N) : 6 ∣ (Gpm N).index := by

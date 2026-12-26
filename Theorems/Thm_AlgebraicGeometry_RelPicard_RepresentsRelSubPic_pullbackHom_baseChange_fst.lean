@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_pullbackHom_baseChange_fst
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_pullbackHom_baseChange_fst
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

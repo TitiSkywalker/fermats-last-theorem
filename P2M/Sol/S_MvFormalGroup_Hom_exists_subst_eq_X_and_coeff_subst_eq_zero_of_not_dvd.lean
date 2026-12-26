@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
-import Theorems.Thm_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
-import Theorems.Thm_MvPowerSeries_coeff_sumElim_zero_subst_add_sum_X_mul_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
+public import Theorems.Thm_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
+public import Theorems.Thm_MvPowerSeries_coeff_sumElim_zero_subst_add_sum_X_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_Hom_exists_subst_eq_X_and_coeff_subst_eq_zero_of_not_dvd
 
 set_option autoImplicit false
@@ -119,12 +124,12 @@ theorem sumElim_cases {τ : Type*} (n : τ ⊕ Unit →₀ ℕ) (m : τ →₀ �
   · left
     ext s
     rcases s with t | ⟨⟩
-    · simp [Finsupp.sumElim_inl, Finsupp.comapDomain_apply]
-    · simp [Finsupp.sumElim_inr, h0]
+    · simp [Finsupp.sumElim_inl]
+    · simp [h0]
   · right
     ext s
     rcases s with t | ⟨⟩
-    · simp [Finsupp.sumElim_inl, Finsupp.comapDomain_apply]
+    · simp [Finsupp.sumElim_inl]
     · simp [Finsupp.sumElim_inr, h1]
 
 theorem pd_subst {σ τ : Type*} [Fintype σ] [Fintype τ] [DecidableEq σ] [DecidableEq τ]
@@ -279,8 +284,7 @@ theorem hasSubst_linTuple (A : Matrix (Fin d) (Fin d) k) : HasSubst (linTuple A)
 theorem linearPart_linTuple (A : Matrix (Fin d) (Fin d) k) : linearPart (linTuple A) = A := by
   classical
   ext i j
-  simp only [linearPart, Matrix.of_apply, linTuple, map_sum, map_smul, coeff_index_single_X,
-    smul_eq_mul]
+  simp only [linearPart, Matrix.of_apply, linTuple, map_sum, map_smul, coeff_index_single_X]
   rw [Finset.sum_eq_single j]
   · simp
   · intro l _ hlj
@@ -308,7 +312,7 @@ theorem linTuple_one (i : Fin d) : linTuple (1 : Matrix (Fin d) (Fin d) k) i = X
 theorem linearPart_sum_smul (A : Matrix (Fin d) (Fin d) k) (c : Fin d → MvPowerSeries (Fin d) k) :
     linearPart (fun i => ∑ j, A i j • c j) = A * linearPart c := by
   ext i l
-  simp [linearPart, Matrix.mul_apply, map_sum]
+  simp [linearPart, Matrix.mul_apply]
 
 end LinTuple
 
@@ -416,7 +420,7 @@ theorem sum_Cf_pd_eq_zero (v : Fin d → k) (hv : (linearPart ψ.toPowerSeries).
   have hv' : ∀ m, (∑ j, v j * (linearPart ψ.toPowerSeries) m j) = 0 := by
     intro m
     have h := congrFun hv m
-    simp only [Matrix.mulVec, dotProduct, Pi.zero_apply] at h
+    simp only [Matrix.mulVec, Pi.zero_apply] at h
     rw [← h]
     exact Finset.sum_congr rfl fun j _ => mul_comm _ _
   simp_rw [key, Finset.smul_sum]
@@ -534,7 +538,7 @@ theorem main (p : ℕ) [Fact p.Prime] [CharP k p] (Ψ Φ : MvFormalGroup d k) (�
     rw [← h1, hQLP, Matrix.rank_diagonal, Fintype.card_subtype]
     congr 1
     ext i
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    simp only [Finset.mem_filter, Finset.mem_univ]
     by_cases hi : i ∈ T <;> simp [hi]
 
   have hψ0 := ψ.constantCoeff_eq_zero
@@ -554,12 +558,12 @@ theorem main (p : ℕ) [Fact p.Prime] [CharP k p] (Ψ Φ : MvFormalGroup d k) (�
       rw [Matrix.mul_apply, Matrix.mul_apply] at h
       have hJ : (∑ j, J i j * P⁻¹ j l) = P⁻¹ i l := by
         rw [Finset.sum_eq_single i]
-        · simp [J, Matrix.diagonal_apply_eq, hi]
+        · simp [J, hi]
         · intro j _ hji; simp [J, Matrix.diagonal_apply_ne _ (Ne.symm hji)]
         · intro h; exact absurd (Finset.mem_univ i) h
       rw [hJ] at h
       rw [← h]
-      simp only [linearPart, Matrix.of_apply, β, if_pos hi, u, map_sum, map_smul, smul_eq_mul]
+      simp only [linearPart, Matrix.of_apply, β, if_pos hi, u, map_sum, smul_eq_mul]
       rfl
     · have h := congrFun (congrFun (linearPart_linTuple (P⁻¹)) i) l
       simp only [linearPart, Matrix.of_apply] at h ⊢
@@ -657,7 +661,7 @@ theorem main (p : ℕ) [Fact p.Prime] [CharP k p] (Ψ Φ : MvFormalGroup d k) (�
     let wv : {m : Fin d // m ∉ T} → MvPowerSeries (Fin d) k := fun b => pd b.1 (subst α (ψ.toPowerSeries i))
     have hNw : N.mulVec wv = 0 := by
       funext a
-      simp only [Matrix.mulVec, dotProduct, Pi.zero_apply, N, Matrix.of_apply, wv]
+      simp only [Matrix.mulVec, Pi.zero_apply, N, Matrix.of_apply, wv]
       have h := hsum a.1 a.2
       rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun m => m ∉ T)] at h
       have hz : (∑ m ∈ Finset.univ.filter (fun m => ¬ (m ∉ T)), e a.1 m * pd m (subst α (ψ.toPowerSeries i))) = 0 :=

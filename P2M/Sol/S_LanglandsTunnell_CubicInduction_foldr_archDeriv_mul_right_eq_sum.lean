@@ -1,11 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_foldr_archDeriv_mul_right_eq_sum
 
 set_option autoImplicit false
@@ -94,21 +96,21 @@ private theorem matrix_ext_of_arch_fin {M N : Matrix (Fin 3) (Fin 3) (AdeleRing 
   ext i j
   refine Prod.ext ?_ ?_
   · have h := congrFun (congrFun harch i) j
-    simp [Matrix.map_apply] at h
+    simp at h
     exact h
   · have h := congrFun (congrFun hfin i) j
-    simp [Matrix.map_apply] at h
+    simp at h
     exact h
 
 private theorem map_adeleArch_archMatrixInclN (X : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (archMatrixInclN (Fin 3) ℚ X).map (AdelicLevel.adeleArch (𝓞 ℚ) ℚ) = X := by
   ext i j
-  simp [Matrix.map_apply, adeleArch_archMatrixInclN]
+  simp [adeleArch_archMatrixInclN]
 
 private theorem map_adeleFin_archMatrixInclN (X : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (archMatrixInclN (Fin 3) ℚ X).map (AdelicLevel.adeleFin (𝓞 ℚ) ℚ) = 1 := by
   ext i j
-  simp [Matrix.map_apply, adeleFin_archMatrixInclN, Matrix.one_apply]
+  simp [adeleFin_archMatrixInclN, Matrix.one_apply]
 
 private def adArray (k : AdelicGL 3 (𝓞 ℚ) ℚ) (e : Fin 3 → Fin 3 → ℝ) : Fin 3 → Fin 3 → ℝ :=
   fun a b => (realMat (archComponent3 (𝓞 ℚ) ℚ k)⁻¹ * Matrix.of e * realMat (archComponent3 (𝓞 ℚ) ℚ k)) a b
@@ -217,7 +219,7 @@ private theorem archDeriv_apply_eq_fderiv_oneArray {u : AdelicGL 3 (𝓞 ℚ) �
   congr 1
   funext a b
   simp only [oneArray, elemArray]
-  by_cases hb : b = j <;> by_cases ha : a = i <;> simp [ha, hb]
+  by_cases hb : b = j <;> by_cases ha : a = i <;> simp [hb]
 
 end LanglandsTunnell.CubicInduction.ArchCalculus
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_foldr_archDeriv_mul_right_eq_sum.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_foldr_archDeriv_mul_right_eq_sum.LanglandsTunnell.CubicInduction P2MW.S_LanglandsTunnell_CubicInduction_foldr_archDeriv_mul_right_eq_sum.LanglandsTunnell.CubicInduction.ArchCalculus"
@@ -246,14 +248,14 @@ private def dirArray (e : Fin 3 → Fin 3 → ℝ) (i j : Fin 3) : Fin 3 → Fin
 private theorem dirArray_oneArray (i j : Fin 3) : dirArray oneArray i j = elemArray i j := by
   funext a b
   simp only [dirArray, oneArray, elemArray]
-  by_cases hb : b = j <;> by_cases ha : a = i <;> simp [ha, hb]
+  by_cases hb : b = j <;> by_cases ha : a = i <;> simp [hb]
 
 private theorem dirArray_elemArray (a b i j : Fin 3) :
     dirArray (elemArray a b) i j = if b = i then elemArray a j else 0 := by
   by_cases hb : b = i
   · subst hb
     funext x y
-    by_cases hy : y = j <;> by_cases hx : x = a <;> simp [dirArray, elemArray, hx, hy]
+    by_cases hy : y = j <;> by_cases hx : x = a <;> simp [dirArray, elemArray, hy]
   · have hib : i ≠ b := fun h => hb h.symm
     funext x y
     simp [dirArray, elemArray, hib, hb]
@@ -281,7 +283,7 @@ private theorem derivArray_eq (i j : Fin 3) (s : ℝ) :
     (fun a b : Fin 3 => (if a = b then (1 : ℝ) else 0) + if a = i ∧ b = j then s else 0) =
       oneArray + s • elemArray i j := by
   funext a b
-  simp only [oneArray, elemArray, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [oneArray, elemArray, Pi.add_apply, Pi.smul_apply]
   split_ifs <;> simp
 
 private theorem archDeriv_apply (i j : Fin 3) (u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
@@ -315,8 +317,7 @@ private theorem archDeriv_archDeriv_apply {u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ
       (fderiv ℝ (fderiv ℝ (chart u g)) oneArray) oneArray :=
     ((hsmooth.contDiffAt (isOpen_invertibleSet.mem_nhds oneArray_mem_invertibleSet)).differentiableAt
       (by simp)).hasFDerivAt
-  have hdir : HasFDerivAt (fun e => dirArray e c d) (dirArrayL c d) oneArray := by
-    simpa using (dirArrayL c d).hasFDerivAt
+  have hdir : HasFDerivAt (fun e => dirArray e c d) (dirArrayL c d) oneArray := (dirArrayL c d).hasFDerivAt
 
   have hFd := hfd.clm_apply hdir
 
@@ -327,7 +328,7 @@ private theorem archDeriv_archDeriv_apply {u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ
     simp only [chart]
     exact archDeriv_mul_archRealLift3 hu c d g hs
   rw [archDeriv_apply, hev.deriv_eq, deriv_comp_line hFd.differentiableAt (elemArray a b), hFd.fderiv]
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.flip_apply, ContinuousLinearMap.comp_apply,
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply,
     dirArrayL_apply, dirArray_oneArray, dirArray_elemArray]
   exact add_comm _ _
 
@@ -344,13 +345,13 @@ private theorem archDeriv_comm_apply {u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hu
   have h1 : fderiv ℝ (chart u g) oneArray (if b = c then elemArray a d else 0) =
       if b = c then archDeriv a d u g else 0 := by
     by_cases hbc : b = c
-    · simp only [hbc, if_true]
+    · simp only [hbc]
       exact (archDeriv_apply_eq_fderiv_oneArray hu a d g).symm
     · simp [hbc]
   have h2 : fderiv ℝ (chart u g) oneArray (if d = a then elemArray c b else 0) =
       if d = a then archDeriv c b u g else 0 := by
     by_cases hda : d = a
-    · simp only [hda, if_true]
+    · simp only [hda]
       exact (archDeriv_apply_eq_fderiv_oneArray hu c b g).symm
     · simp [hda]
   rw [h1, h2]
@@ -362,7 +363,7 @@ private theorem archDeriv_comm {u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hu : IsA
         (if d = a then archDeriv c b u else 0) := by
   funext g
   have h := archDeriv_comm_apply hu a b c d g
-  simp only [Pi.add_apply, Pi.sub_apply]
+  simp only [Pi.sub_apply]
   rw [h]
   congr 1
   · congr 1
@@ -432,12 +433,12 @@ private theorem isArchSmooth3_ite (p : Prop) [Decidable p] {u : AdelicGL 3 (𝓞
 private theorem casimir2_eq (u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) :
     casimir2 u = ∑ i : Fin 3, ∑ j : Fin 3, archDeriv i j (archDeriv j i u) := by
   funext g
-  simp [casimir2, Finset.sum_apply]
+  simp [casimir2]
 
 private theorem casimir3_eq (u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) :
     casimir3 u = ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, archDeriv i j (archDeriv j k (archDeriv k i u)) := by
   funext g
-  simp [casimir3, Finset.sum_apply]
+  simp [casimir3]
 
 private theorem isArchSmooth3_casimir2 {u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hu : IsArchSmooth3 u)
     : IsArchSmooth3 (casimir2 u) := by
@@ -505,13 +506,13 @@ private theorem casimir2_archDeriv {u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hu :
 
   have c1 : (∑ i : Fin 3, ∑ j : Fin 3, if b = i then archDeriv a j (archDeriv j i u) else 0) =
       ∑ j : Fin 3, archDeriv a j (archDeriv j b u) := by
-    simp [Finset.sum_ite_eq]
+    simp
   have c2 : (∑ i : Fin 3, ∑ j : Fin 3, if j = a then archDeriv i b (archDeriv j i u) else 0) =
       ∑ i : Fin 3, archDeriv i b (archDeriv a i u) := by
-    simp [Finset.sum_ite_eq']
+    simp
   have c3 : (∑ i : Fin 3, ∑ j : Fin 3, if b = j then archDeriv i j (archDeriv a i u) else 0) =
       ∑ i : Fin 3, archDeriv i b (archDeriv a i u) := by
-    simp [Finset.sum_ite_eq]
+    simp
   have c4 : (∑ i : Fin 3, ∑ j : Fin 3, if i = a then archDeriv i j (archDeriv j b u) else 0) =
       ∑ j : Fin 3, archDeriv a j (archDeriv j b u) := by
     rw [Finset.sum_comm]
@@ -561,15 +562,15 @@ private theorem casimir3_archDeriv {u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hu :
   have c1 : (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
       if b = i then archDeriv a j (archDeriv j k (archDeriv k i u)) else 0) =
       ∑ j : Fin 3, ∑ k : Fin 3, archDeriv a j (archDeriv j k (archDeriv k b u)) := by
-    simp [Finset.sum_ite_eq]
+    simp
   have c2 : (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
       if j = a then archDeriv i b (archDeriv j k (archDeriv k i u)) else 0) =
       ∑ i : Fin 3, ∑ k : Fin 3, archDeriv i b (archDeriv a k (archDeriv k i u)) := by
-    simp [Finset.sum_ite_eq']
+    simp
   have c3 : (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
       if b = j then archDeriv i j (archDeriv a k (archDeriv k i u)) else 0) =
       ∑ i : Fin 3, ∑ k : Fin 3, archDeriv i b (archDeriv a k (archDeriv k i u)) := by
-    simp [Finset.sum_ite_eq]
+    simp
   have c4 : (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
       if k = a then archDeriv i j (archDeriv j b (archDeriv k i u)) else 0) =
       ∑ i : Fin 3, ∑ j : Fin 3, archDeriv i j (archDeriv j b (archDeriv a i u)) := by
@@ -577,11 +578,11 @@ private theorem casimir3_archDeriv {u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hu :
   have c5 : (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
       if b = k then archDeriv i j (archDeriv j k (archDeriv a i u)) else 0) =
       ∑ i : Fin 3, ∑ j : Fin 3, archDeriv i j (archDeriv j b (archDeriv a i u)) := by
-    simp [Finset.sum_ite_eq]
+    simp
   have c6 : (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
       if i = a then archDeriv i j (archDeriv j k (archDeriv k b u)) else 0) =
       ∑ j : Fin 3, ∑ k : Fin 3, archDeriv a j (archDeriv j k (archDeriv k b u)) := by
-    simp [Finset.sum_ite_eq']
+    simp
   rw [c1, c2, c3, c4, c5, c6]
   abel
 
@@ -638,7 +639,7 @@ private def adCoeff (k : AdelicGL 3 (𝓞 ℚ) ℚ) (i j a b : Fin 3) : ℝ := a
 private theorem array_eq_sum_elemArray (v : Fin 3 → Fin 3 → ℝ)
     : v = ∑ a : Fin 3, ∑ b : Fin 3, v a b • elemArray a b := by
   funext x y
-  simp [elemArray, Finset.sum_apply, ite_and]
+  simp [elemArray, ite_and]
 
 private theorem mul_archRealLift3_eq (k : AdelicGL 3 (𝓞 ℚ) ℚ) {e : Fin 3 → Fin 3 → ℝ} (he : e ∈ invertibleSet) :
     k * archRealLift3 e = archRealLift3 (adArray k⁻¹ e) * k := by
@@ -698,7 +699,7 @@ private theorem adCoeff_eq (k : AdelicGL 3 (𝓞 ℚ) ℚ) (i j a b : Fin 3)
   have hrow : ∀ y : Fin 3, (realMat (archComponent3 (𝓞 ℚ) ℚ k) * Matrix.of (elemArray i j)) a y =
       if y = j then amat k a i else 0 := by
     intro y
-    simp only [Matrix.mul_apply, Matrix.of_apply, elemArray, amat, mul_ite, mul_one, mul_zero]
+    simp only [Matrix.mul_apply, Matrix.of_apply, elemArray, amat, mul_ite, mul_zero]
     by_cases hy : y = j <;> simp [hy]
   show (realMat (archComponent3 (𝓞 ℚ) ℚ k⁻¹)⁻¹ * Matrix.of (elemArray i j) *
       realMat (archComponent3 (𝓞 ℚ) ℚ k⁻¹)) a b =
@@ -750,7 +751,7 @@ private theorem sum_adC_mul_adC_swap (k : AdelicGL 3 (𝓞 ℚ) ℚ) (p r : Fin 
       · rintro ⟨h₁, h₂⟩
         exact ⟨h₂, h₁.symm⟩
     rw [show (if r = p.swap then (1 : ℝ) else 0) = (if p.1 = r.2 then (1 : ℝ) else 0) * (if r.1 = p.2 then 1 else 0) by
-      by_cases ha : p.1 = r.2 <;> by_cases hb : r.1 = p.2 <;> simp [hiff, ha, hb]]
+      by_cases ha : p.1 = r.2 <;> by_cases hb : r.1 = p.2 <;> simp [hiff, hb]]
     rw [← h1, ← h2, Finset.sum_mul_sum]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     ring
@@ -825,7 +826,7 @@ private theorem collapse3 (X : Fin 3 × Fin 3 → Fin 3 × Fin 3 → ℂ) (p : F
         if r.1 = p.2 then X r (r.2, p.1) else 0 := by
     intro r
     by_cases h : r.1 = p.2
-    · simp only [h, true_and, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    · simp only [h, true_and, Finset.sum_ite_eq', Finset.mem_univ]
     · simp only [h, false_and, if_false, Finset.sum_const_zero]
   simp_rw [inner]
   rw [Fintype.sum_prod_type, Finset.sum_comm]
@@ -921,7 +922,7 @@ private theorem sum_smul_casimir2_iterate_comp_mul_right {u : AdelicGL 3 (𝓞 �
   simp_rw [← casimir2_iterate_comp_mul_right hu k]
   funext g
   have hg := congrFun h (g * k)
-  simpa [Finset.sum_apply] using hg
+  simpa using hg
 
 private theorem sum_smul_casimir3_iterate_comp_mul_right {u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hu : IsArchSmooth3 u)
     (k : AdelicGL 3 (𝓞 ℚ) ℚ) {N : ℕ} (c : Fin (N + 1) → ℂ) (h : ∑ m, c m • (casimir3^[m] u) = 0) :
@@ -929,7 +930,7 @@ private theorem sum_smul_casimir3_iterate_comp_mul_right {u : AdelicGL 3 (𝓞 �
   simp_rw [← casimir3_iterate_comp_mul_right hu k]
   funext g
   have hg := congrFun h (g * k)
-  simpa [Finset.sum_apply] using hg
+  simpa using hg
 
 end LanglandsTunnell.CubicInduction.ArchCalculus
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_foldr_archDeriv_mul_right_eq_sum.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_foldr_archDeriv_mul_right_eq_sum.LanglandsTunnell.CubicInduction P2MW.S_LanglandsTunnell_CubicInduction_foldr_archDeriv_mul_right_eq_sum.LanglandsTunnell.CubicInduction.ArchCalculus"
@@ -1033,7 +1034,7 @@ private theorem matrixSize_mul_le (k l : GL (Fin 3) L) :
     _ ≤ ∑ _i : Fin 3, ∑ _j : Fin 3, 6 * (matrixSize k * matrixSize l) :=
         Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hterm i j
     _ = 54 * (matrixSize k * matrixSize l) := by
-        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat]
+        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
 
 private theorem continuous_matrixSize : Continuous (matrixSize (L := L)) := by
@@ -1123,7 +1124,7 @@ private theorem matrixSupSize_mul_of_forall_nnnorm_le_one (g k : GL (Fin 3) L)
     (hk' : ∀ i j, ‖((k⁻¹ : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L) i j‖₊ ≤ 1) :
     matrixSupSize (g * k) = matrixSupSize g := by
   refine le_antisymm (matrixSupSize_mul_le_of_forall_nnnorm_le_one g k hk hk') ?_
-  have h := matrixSupSize_mul_le_of_forall_nnnorm_le_one (g * k) k⁻¹ (by simpa using hk') (by simpa using hk)
+  have h := matrixSupSize_mul_le_of_forall_nnnorm_le_one (g * k) k⁻¹ (hk') (hk)
   simpa using h
 
 private theorem matrixSupSize_one_mul_of_forall_nnnorm_le_one (k g : GL (Fin 3) L)
@@ -1131,7 +1132,7 @@ private theorem matrixSupSize_one_mul_of_forall_nnnorm_le_one (k g : GL (Fin 3) 
     (hk' : ∀ i j, ‖((k⁻¹ : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L) i j‖₊ ≤ 1) :
     matrixSupSize (k * g) = matrixSupSize g := by
   refine le_antisymm (matrixSupSize_one_mul_le_of_forall_nnnorm_le_one k g hk hk') ?_
-  have h := matrixSupSize_one_mul_le_of_forall_nnnorm_le_one k⁻¹ (k * g) (by simpa using hk') (by simpa using hk)
+  have h := matrixSupSize_one_mul_le_of_forall_nnnorm_le_one k⁻¹ (k * g) (hk') (hk)
   simpa using h
 
 end SizeFinite
@@ -1163,14 +1164,14 @@ private theorem archGauge3_mul_le (g h : AdelicGL 3 (𝓞 ℚ) ℚ) :
       Finset.single_le_sum (f := fun w' => matrixSize (archPlaceComponent3 ℚ w' h))
         (fun _ _ => matrixSize_nonneg _) (Finset.mem_univ w)
     have h3 : 0 ≤ matrixSize (archPlaceComponent3 ℚ w g) := matrixSize_nonneg _
-    nlinarith [mul_le_mul_of_nonneg_left h2 h3]
+    linarith [mul_le_mul_of_nonneg_left h2 h3]
   have hsum : ∑ w : InfinitePlace ℚ, matrixSize (archPlaceComponent3 ℚ w (g * h)) ≤
       54 * M * ∑ w : InfinitePlace ℚ, matrixSize (archPlaceComponent3 ℚ w g) := by
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum fun w _ => hterm w
   unfold archGauge3 archTranslateConst
   rw [← hM]
-  nlinarith [hsum, hM0, hX0, mul_nonneg hM0 hX0]
+  linarith [hsum, hM0, hX0, mul_nonneg hM0 hX0]
 
 private theorem continuous_glMap3 {A B : Type*} [CommRing A] [CommRing B] [TopologicalSpace A]
     [TopologicalSpace B] [IsTopologicalRing A] [IsTopologicalRing B] (f : A →+* B) (hf : Continuous f) :
@@ -1304,7 +1305,7 @@ private theorem one_mem_integralSet : (1 : AdelicGL 3 (𝓞 ℚ) ℚ) ∈ integr
       exact (1 : v.adicCompletionIntegers ℚ).2
     · simp only [Units.val_one, Matrix.one_apply_ne hij]
       exact (0 : v.adicCompletionIntegers ℚ).2
-  exact ⟨h1, by simpa using h1⟩
+  exact ⟨h1, h1⟩
 
 private theorem isOpen_integralSet : IsOpen integralSet := by
   have hI := AdelicBox.isOpen_integralFiniteAdeles ℚ
@@ -1378,7 +1379,7 @@ private theorem matrixSupSize_one {L : Type*} [NormedField L] : matrixSupSize (1
     max ‖((1 : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L) ij.1 ij.2‖₊
       ‖((1⁻¹ : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L) ij.1 ij.2‖₊) ≤ 1
   refine Finset.sup_le fun ij _ => ?_
-  simp only [inv_one, Units.val_one]
+  simp only [Units.val_one]
   refine max_le ?_ ?_ <;>
   · by_cases h : ij.1 = ij.2
     · simp [Matrix.one_apply, h]
@@ -1634,7 +1635,7 @@ private theorem W_mul_right (k : AdelicGL 3 (𝓞 ℚ) ℚ) (w : List (Fin 3 × 
     refine Finset.sum_congr rfl fun f _ => ?_
     rw [archDeriv_smul p.1 p.2 _ (isArchSmooth3_W _ hv)]
     simp only [Fin.consEquiv, Equiv.coe_fn_mk, wc, Fin.cons_zero, Fin.cons_succ, List.ofFn_succ, W_cons,
-      Pi.smul_apply, smul_eq_mul]
+      Pi.smul_apply]
     ring
 
 private theorem exists_W_mul_right_eq_sum (w₀ : List (Fin 3 × Fin 3)) (k₀ : AdelicGL 3 (𝓞 ℚ) ℚ) :
@@ -1745,11 +1746,11 @@ private theorem hKf_mul_right {u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ}
       ∑ ψ ∈ s, c ψ • (fun g => ψ (g * k₀)) := by
     funext g
     have := congrFun hc (g * k₀)
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at this ⊢
+    simp only [Finset.sum_apply, smul_eq_mul] at this ⊢
     exact this
   rw [hexp]
   refine Submodule.sum_mem _ fun ψ hψ => Submodule.smul_mem _ _ (Submodule.subset_span ?_)
-  simp only [Finset.coe_image, Set.mem_image, Finset.mem_coe]
+  simp only [Finset.coe_image, Finset.mem_coe]
   exact ⟨ψ, hψ, rfl⟩
 
 private theorem hKf_W {u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hsm : IsArchSmooth3 u)
@@ -1777,13 +1778,13 @@ private theorem hKf_W {u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hsm : IsArchSmoot
     refine Finset.sum_congr rfl fun f _ => ?_
     rw [hc, W_sum_smul (List.ofFn f) t c htsm, Finset.sum_apply, Finset.sum_apply, Finset.mul_sum]
     refine Finset.sum_congr rfl fun ψ _ => ?_
-    simp only [Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.smul_apply]
     ring
   rw [hexp]
   refine Submodule.sum_mem _ fun f _ =>
     Submodule.sum_mem _ fun ψ hψ => Submodule.smul_mem _ _ (Submodule.subset_span ?_)
   simp only [Finset.coe_biUnion, Finset.coe_univ, Set.mem_univ, Set.iUnion_true, Set.mem_iUnion, Finset.coe_image,
-    Set.mem_image, Finset.mem_coe]
+    Finset.mem_coe]
   exact ⟨f, ψ, hψ, rfl⟩
 
 private theorem hgr_mul_right {u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hsm : IsArchSmooth3 u) {N : ℕ}
@@ -2021,5 +2022,4 @@ theorem solution
       (∀ i, (ws i).length = w₀.length) ∧
       ∀ u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ, WhittakerBlock.IsArchSmooth3 u → ∀ g : AdelicGL 3 (𝓞 ℚ) ℚ,
         List.foldr (fun ij φ => WhittakerBlock.archDeriv ij.1 ij.2 φ) u w₀ (g * k₀) =
-          ∑ i, c i * List.foldr (fun ij φ => WhittakerBlock.archDeriv ij.1 ij.2 φ) (fun g => u (g * k₀)) (ws i) g := by
-  exact exists_W_mul_right_eq_sum w₀ k₀
+          ∑ i, c i * List.foldr (fun ij φ => WhittakerBlock.archDeriv ij.1 ij.2 φ) (fun g => u (g * k₀)) (ws i) g := exists_W_mul_right_eq_sum w₀ k₀

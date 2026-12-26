@@ -1,33 +1,27 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerModelLocal
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Mathlib.Analysis.MellinTransform
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_WhittakerModelLocal
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
 
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import P2M.Util
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_ideleNorm_det_facts_rankinSelberg_rat
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -52,7 +46,7 @@ theorem ideleNorm_principal (u : ℚˣ) :
 
 theorem det_unipotentGL2' {R : Type*} [CommRing R] (x : R) : Matrix.GeneralLinearGroup.det (unipotentGL2 x) = 1 := by
   apply Units.ext
-  simp [Matrix.det_fin_two]
+  simp
 
 theorem glArch_placeEmbed (v : HeightOneSpectrum (𝓞 ℚ)) (m : GL (Fin 2) (v.adicCompletion ℚ)) :
     NumberField.AdelicLevel.glArch (𝓞 ℚ) ℚ (placeEmbed ℚ v m) = 1 :=
@@ -120,7 +114,7 @@ theorem norm_of_valuation_eq_exp (v : HeightOneSpectrum (𝓞 ℚ)) {x : v.adicC
     (hx : Valued.v x = WithZero.exp n) :
     ‖x‖ = (((Ideal.absNorm v.asIdeal : ℕ) : ℝ)) ^ n := by
   rw [NumberField.FinitePlace.norm_def, hx, WithZeroMulInt.toNNReal_neg_apply _ WithZero.exp_ne_zero]
-  simp [WithZero.exp, WithZero.unzero_coe]
+  simp [WithZero.exp]
 
 end IFH2
 
@@ -255,21 +249,21 @@ theorem solution
     rw [IFH2.ideleNorm_det_placeEmbed]
     have hdet : Units.val (Matrix.GeneralLinearGroup.det (repSome (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) (ϖ v)) (hπall v) β)) = (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) (ϖ v)) := by
       show Matrix.det (!![(algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) (ϖ v)), β; 0, 1] : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) = _
-      simp [Matrix.det_fin_two]
+      simp
     rw [hdet, IFH2.norm_of_valuation_eq_exp v (hϖ v), zpow_neg, zpow_one]
   ·
     intro v
     rw [IFH2.ideleNorm_det_placeEmbed]
     have hdet : Units.val (Matrix.GeneralLinearGroup.det (repInf (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) (ϖ v)) (hπall v))) = (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) (ϖ v)) := by
       show Matrix.det (!![1, 0; 0, (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) (ϖ v))] : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) = _
-      simp [Matrix.det_fin_two]
+      simp
     rw [hdet, IFH2.norm_of_valuation_eq_exp v (hϖ v), zpow_neg, zpow_one]
   ·
     intro v
     rw [IFH2.ideleNorm_det_placeEmbed]
     have hdet : Units.val (Matrix.GeneralLinearGroup.det (scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) (ϖ v)) (hπall v))) = (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) (ϖ v)) ^ 2 := by
       show Matrix.det (!![(algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) (ϖ v)), 0; 0, (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) (ϖ v))] : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) = _
-      simp [Matrix.det_fin_two, pow_two]
+      simp [pow_two]
     have hv2 : Valued.v ((algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) (ϖ v)) ^ 2) = WithZero.exp (-2 : ℤ) := by
       rw [map_pow, hϖ v, ← WithZero.exp_nsmul]; norm_num
     rw [hdet, IFH2.norm_of_valuation_eq_exp v hv2, zpow_neg, inv_pow, zpow_ofNat]

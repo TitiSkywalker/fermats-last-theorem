@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_CuspForm_forall_exists_eq_mul_qExpansion_alSlash_of_mem_maximal_of_forall_unitsMap_of_even
-import Theorems.Thm_CuspForm_forall_qCoeff_diamondLinH_mem_ratLocalizedAt_of_forall_qCoeff_mem_ratLocalizedAt
-import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash_of_forall_unitsMap_atkinLehnerFactor_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_CuspForm_forall_exists_eq_mul_qExpansion_alSlash_of_mem_maximal_of_forall_unitsMap_of_even
+public import Theorems.Thm_CuspForm_forall_qCoeff_diamondLinH_mem_ratLocalizedAt_of_forall_qCoeff_mem_ratLocalizedAt
+public import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash_of_forall_unitsMap_atkinLehnerFactor_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_map_eq_zero_of_qExpansion_smul_alSlash_diamond_of_forall_dvd_coeff_of_mem_twoCuspIntegralSet
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod ModularCurve.XHDRModelAtP.Mfib_chart_nonempty ModularCurve.XHDRModelAtP.Meta_chart_nonempty ModularCurve.XHDRModelAtP.smoothLocus_relDim ModularCurve.XHDRModelAtP.efib_iso ModularCurve.XHDRLevel.fact_jAt_ne_zero ModularCurve.XHDRModelAtP.eeta_iso ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin AlgebraicCurve.CurveModel.isProper
 attribute [-instance] AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule
@@ -39,7 +44,7 @@ theorem one_mem_strictPeriods :
     (1 : ℝ) ∈ (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (CohCarrier.GammaH M H)).strictPeriods := by
   have h0 : ModularGroup.T ∈ CongruenceSubgroup.Gamma0 M := by
     rw [CongruenceSubgroup.Gamma0_mem]
-    simp [ModularGroup.T]
+    simp
   have hT : ModularGroup.T ∈ CohCarrier.GammaH M H := by
     rw [CohCarrier.mem_GammaH_iff]
     refine ⟨h0, ?_⟩
@@ -47,7 +52,7 @@ theorem one_mem_strictPeriods :
       ext
       rw [CohCarrier.val_gamma0Units]
       show (((ModularGroup.T : SL(2, ℤ)) 1 1 : ℤ) : ZMod M) = ((1 : (ZMod M)ˣ) : ZMod M)
-      simp [ModularGroup.T]
+      simp
     rw [h1]
     exact H.one_mem
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem hT]
@@ -123,8 +128,8 @@ theorem solution
 
   have hker : RingHom.ker φ ≠ ⊤ := RingHom.ker_ne_top φ
   obtain ⟨𝔪, h𝔪max, hker𝔪⟩ := Ideal.exists_le_maximal (RingHom.ker φ) hker
-  have hp𝔪 : (p : ↥(integralClosure ℤ ℂ)) ∈ 𝔪 := hker𝔪 (by simpa [RingHom.mem_ker] using hφ)
-  have hp𝔪' : ((p : ℤ) : ↥(integralClosure ℤ ℂ)) ∈ 𝔪 := by simpa using hp𝔪
+  have hp𝔪 : (p : ↥(integralClosure ℤ ℂ)) ∈ 𝔪 := hker𝔪 (by simpa using hφ)
+  have hp𝔪' : ((p : ℤ) : ↥(integralClosure ℤ ℂ)) ∈ 𝔪 := hp𝔪
 
   have hfloc : ∀ n : ℕ, ∃ a b : ↥(integralClosure ℤ ℂ), b ∉ 𝔪 ∧
       (a : ℂ) = b * (UpperHalfPlane.qExpansion 1 ⇑(CuspForm.diamondLinH 2 e f₀)).coeff n := by
@@ -137,7 +142,7 @@ theorem solution
         have h0 : IsCoprime (r.den : ℤ) (p : ℤ) := by
           rw [Int.isCoprime_iff_gcd_eq_one]
           exact_mod_cast (show r.den.Coprime p from hr)
-        simpa using h0.map (Int.castRingHom ↥(integralClosure ℤ ℂ))
+        exact h0.map (Int.castRingHom ↥(integralClosure ℤ ℂ))
       obtain ⟨u, v, huv⟩ := hcop
       apply h𝔪max.ne_top
       rw [Ideal.eq_top_iff_one, ← huv]
@@ -168,7 +173,7 @@ theorem solution
     field_simp
   have hφb : φ b ≠ 0 := by
     intro h0
-    exact hb (hker𝔪 (by simpa [RingHom.mem_ker] using h0))
+    exact hb (hker𝔪 (by simpa using h0))
   have := congrArg φ hrel
   rw [map_mul, map_mul, map_mul, hφ] at this
   simpa [hφb] using this

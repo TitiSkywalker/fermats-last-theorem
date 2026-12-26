@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_charpoly_ind_diagElem_eq
 
 set_option autoImplicit false
@@ -399,7 +404,7 @@ p2m_export "CuspidalType.IndDiag" "smul_mk"
 theorem diagElem_mulVec (b : (ZMod q)ˣ) (v : Fin 2 → ZMod q) :
     ((diagElem q b : GL2 q) : Matrix (Fin 2) (Fin 2) (ZMod q)) *ᵥ v = ![(b : ZMod q) * v 0, v 1] := by
   ext i
-  fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  fin_cases i <;> simp [Matrix.mulVec, dotProduct]
 
 theorem diagElem_one : diagElem q 1 = 1 := by
   ext i j
@@ -421,7 +426,7 @@ theorem diagElem_smul_mk_eq_iff {b : (ZMod q)ˣ} (hb : b ≠ 1) (v : Fin 2 → Z
   · rintro ⟨c, hc⟩
     have h0 := congrFun hc 0
     have h1 := congrFun hc 1
-    simp only [Pi.smul_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
       Units.smul_def, smul_eq_mul] at h0 h1
     by_contra hne
     push Not at hne

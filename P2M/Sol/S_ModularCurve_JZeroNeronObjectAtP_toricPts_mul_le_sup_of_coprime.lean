@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_ModularCurve_JZeroNeronAtPData
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_ModularCurve_ToricMonodromyPart
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_ModularCurve_JZeroNeronAtPData
+public import Definitions.Def_AlgebraicCurve_Repartitions
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_toricPts_mul_le_sup_of_coprime
 
 set_option autoImplicit false

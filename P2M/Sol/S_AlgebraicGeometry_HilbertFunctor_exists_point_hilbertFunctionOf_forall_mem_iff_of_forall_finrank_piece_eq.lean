@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_HilbertFunctor_exists_point_hilbertFunctionOf_forall_mem_iff_of_forall_finrank_piece_eq
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ theorem natCard_degree_eq (d : ℕ) : Nat.card {s : Fin (n + 1) →₀ ℕ // s.
         rw [Multiset.toFinsupp_toMultiset] at h1
         rw [Finsupp.degree_apply]
         have h2 : (t : Multiset (Fin (n + 1))).card = d := t.2
-        simpa [Finsupp.sum, h2] using h1.symm⟩
+        simpa [Finsupp.sum] using h1.symm⟩
       left_inv := fun s => by
         apply Subtype.ext
         simp
@@ -97,14 +103,14 @@ theorem solution
         Submodule.comap (homogeneousSubmodule (Fin (n + 1)) k d).subtype (I.restrictScalars k) := by
     intro d hd
     ext ⟨F, hF⟩
-    simp only [Submodule.mem_comap, Submodule.subtype_apply, Submodule.restrictScalars_mem]
+    simp only [Submodule.mem_comap, Submodule.subtype_apply]
     exact ⟨fun h => hJI h, fun h => hmemS d hd F ((mem_homogeneousSubmodule d F).mp hF) h⟩
   have hcomap_lt : ∀ d : ℕ, d < m →
       Submodule.comap (homogeneousSubmodule (Fin (n + 1)) k d).subtype (J.restrictScalars k) = ⊥ := by
     intro d hd
     rw [eq_bot_iff]
     rintro ⟨F, hF⟩ hFJ
-    simp only [Submodule.mem_comap, Submodule.subtype_apply, Submodule.restrictScalars_mem] at hFJ
+    simp only [Submodule.mem_comap, Submodule.subtype_apply] at hFJ
     have h1 : homogeneousComponent d F = F := by
       rw [homogeneousComponent_of_mem hF, if_pos rfl]
     have h2 := hJlt F hFJ d hd

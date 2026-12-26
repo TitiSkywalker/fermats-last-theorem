@@ -1,21 +1,26 @@
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_apply_one_zero_eq_zero
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
-import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
-import Theorems.Thm_AutomorphicForm_SiegelCovering_exists_finset_coversModCentre_iUnion_mul_centreCutSiegelSet
-import Theorems.Thm_AutomorphicForm_exists_flatEisenstein_mul_le_mul_archHeight_rpow_of_mem_centreCutSiegelSet
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_MeasureTheory_IsFundamentalDomain_iUnion_inv_smul_of_leftCosetRepresentatives
-import Theorems.Thm_MeasureTheory_IsFundamentalDomain_setLIntegral_iUnion_inv_smul_eq_and_setIntegral_eq_of_leftCosetRepresentatives
-import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range
-import Theorems.Thm_AutomorphicForm_isFundamentalDomain_boxSheet_rationalTorusUnipotent
-import Theorems.Thm_HaarQuotient_setLIntegral_eq_lintegral_setLIntegral_mul_out
-import Theorems.Thm_AutomorphicForm_isClosed_rationalTorusUnipotent
-import Theorems.Thm_AutomorphicForm_isHaarMeasure_rationalTorusUnipotentHaar_and_isMulRightInvariant
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_apply_one_zero_eq_zero
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
+public import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
+public import Theorems.Thm_AutomorphicForm_SiegelCovering_exists_finset_coversModCentre_iUnion_mul_centreCutSiegelSet
+public import Theorems.Thm_AutomorphicForm_exists_flatEisenstein_mul_le_mul_archHeight_rpow_of_mem_centreCutSiegelSet
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
+public import Theorems.Thm_MeasureTheory_IsFundamentalDomain_iUnion_inv_smul_of_leftCosetRepresentatives
+public import Theorems.Thm_MeasureTheory_IsFundamentalDomain_setLIntegral_iUnion_inv_smul_eq_and_setIntegral_eq_of_leftCosetRepresentatives
+public import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range
+public import Theorems.Thm_AutomorphicForm_isFundamentalDomain_boxSheet_rationalTorusUnipotent
+public import Theorems.Thm_HaarQuotient_setLIntegral_eq_lintegral_setLIntegral_mul_out
+public import Theorems.Thm_AutomorphicForm_isClosed_rationalTorusUnipotent
+public import Theorems.Thm_AutomorphicForm_isHaarMeasure_rationalTorusUnipotentHaar_and_isMulRightInvariant
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_PseudoEisensteinSlab_eLpNorm_pseudoEisenstein_le_of_adelicHeight_mem_Icc
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] AutomorphicForm.mem_inducedSectionSubmodule_iff AutomorphicForm.cpowChar_apply_val ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -42,7 +47,7 @@ variable (F : Type) [Field F] [NumberField F]
 private theorem globalPoints_unipotentGL2 (β : F) :
     globalPoints (𝓞 F) F (unipotentGL2 β) = unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) β) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [globalPoints, unipotentGL2]
+  fin_cases i <;> fin_cases j <;> simp [globalPoints]
 
 private theorem adelicWeyl_mul_unipotentGL2_mem_range (β : F) :
     adelicWeyl (𝓞 F) F * unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) β) ∈ (globalPoints (𝓞 F) F).range :=
@@ -91,7 +96,7 @@ private theorem globalPoints_mem_borel_map_iff (x₀ : GL (Fin 2) F) :
     have hb' : (b : Matrix (Fin 2) (Fin 2) F) 1 0 = 0 := hb
     have hentry := congrArg (fun y : AdelicGL2 (𝓞 F) F => (y : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) 1 0) hbx
     simp only [globalPoints_apply, hb', map_zero] at hentry
-    exact NumberField.AdeleRing.algebraMap_injective (𝓞 F) F (by simpa using hentry.symm)
+    exact NumberField.AdeleRing.algebraMap_injective (𝓞 F) F (hentry.symm)
   · intro h
     exact ⟨x₀, h, rfl⟩
 
@@ -161,7 +166,7 @@ private theorem pseudoEisenstein_eq_tsum_bruhatRep (φ : AdelicGL2 (𝓞 F) F �
 private theorem existsUnique_bruhatSummand_mul_mem (γ' : (globalPoints (𝓞 F) F).range) :
     ∃! j : Option F,
       (bruhatSummand F j : AdelicGL2 (𝓞 F) F) * γ' ∈ (borelSubgroup F).map (globalPoints (𝓞 F) F) := by
-  simpa [bruhatRep] using bruhatRep_spec F γ'
+  simpa using bruhatRep_spec F γ'
 
 private theorem bruhatSummand_mul_inv_mem_iff (i i' : Option F) :
     (bruhatSummand F i' : AdelicGL2 (𝓞 F) F) * ((bruhatSummand F i : AdelicGL2 (𝓞 F) F))⁻¹
@@ -169,7 +174,7 @@ private theorem bruhatSummand_mul_inv_mem_iff (i i' : Option F) :
   obtain ⟨j, -, hj⟩ := existsUnique_bruhatSummand_mul_mem F (bruhatSummand F i)⁻¹
   constructor
   · intro h
-    have h₁ : i' = j := hj i' (by simpa using h)
+    have h₁ : i' = j := hj i' (h)
     have h₂ : i = j := hj i (by simp)
     rw [h₁, h₂]
   · rintro rfl
@@ -195,7 +200,7 @@ private theorem exists_injective_reindex (γ : (globalPoints (𝓞 F) F).range) 
   have h₄ : (bruhatSummand F i' : AdelicGL2 (𝓞 F) F) * γ * ((bruhatSummand F (σ i') : AdelicGL2 (𝓞 F) F))⁻¹
       * ((bruhatSummand F i : AdelicGL2 (𝓞 F) F) * γ * ((bruhatSummand F (σ i') : AdelicGL2 (𝓞 F) F))⁻¹)⁻¹
       = (bruhatSummand F i' : AdelicGL2 (𝓞 F) F) * ((bruhatSummand F i : AdelicGL2 (𝓞 F) F))⁻¹ := by
-    simp [mul_assoc]
+    simp
   rw [h₄] at h₃
   exact ((bruhatSummand_mul_inv_mem_iff F i i').1 h₃).symm
 
@@ -419,7 +424,7 @@ private theorem enorm_sum_sq_le_card_mul_sum (s : Finset (Option F)) (v : Option
     ENNReal.coe_le_coe.mpr key
   simp only [enorm_eq_nnnorm]
   push_cast at key'
-  simpa using key'
+  exact key'
 
 private theorem enorm_pseudoEisenstein_sq_le (a b : ℝ) (N : ℕ)
     (hN : ∀ g : AdelicGL2 (𝓞 F) F, (bandIdx F a g).Finite ∧ (bandIdx F a g).ncard ≤ N)
@@ -488,7 +493,7 @@ private theorem smulInvariantMeasure_restrict_slab (α β : ℝ) :
 private theorem det_unipotentGL2_eq_one (u : AdeleRing (𝓞 F) F) :
     Matrix.GeneralLinearGroup.det (unipotentGL2 u) = 1 := by
   ext
-  simp [unipotentGL2, Matrix.det_fin_two_of]
+  simp [Matrix.det_fin_two_of]
 
 private theorem unipotentGL2_mul_mem_slab_iff (α β : ℝ) (u : AdeleRing (𝓞 F) F) (g : AdelicGL2 (𝓞 F) F) :
     unipotentGL2 u * g ∈ slab F α β ↔ g ∈ slab F α β := by

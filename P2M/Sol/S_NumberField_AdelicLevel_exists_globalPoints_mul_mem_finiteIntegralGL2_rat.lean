@@ -1,8 +1,14 @@
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicLevel_exists_globalPoints_mul_mem_finiteIntegralGL2_rat
 
 set_option autoImplicit false
@@ -47,19 +53,19 @@ theorem lowerUnipGL2_add (x y : S) :
     lowerUnipGL2 (x + y) = lowerUnipGL2 x * lowerUnipGL2 y := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Units.val_mul]
+    simp [Matrix.mul_apply, Units.val_mul]
 
 theorem map_lowerUnipGL2 {T : Type*} [CommRing T] (f : S →+* T) (x : S) :
     GeneralLinearGroup.map f (lowerUnipGL2 x) = lowerUnipGL2 (f x) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [lowerUnipGL2, GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply]
+    simp [lowerUnipGL2, RingHom.mapMatrix_apply, Matrix.map_apply]
 
 theorem map_unipotentGL2 {T : Type*} [CommRing T] (f : S →+* T) (x : S) :
     GeneralLinearGroup.map f (unipotentGL2 x) = unipotentGL2 (f x) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [unipotentGL2, GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply]
+    simp [unipotentGL2, RingHom.mapMatrix_apply, Matrix.map_apply]
 
 def diagTorusGL2 (u : Sˣ) : GL (Fin 2) S where
   val := !![1, 0; 0, (u : S)]
@@ -80,20 +86,20 @@ theorem diagTorusGL2_mul (u w : Sˣ) :
     diagTorusGL2 (u * w) = diagTorusGL2 u * diagTorusGL2 w := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Units.val_mul]
+    simp [Matrix.mul_apply, Units.val_mul]
 
 theorem map_diagTorusGL2 {T : Type*} [CommRing T] (f : S →+* T) (u : Sˣ) :
     GeneralLinearGroup.map f (diagTorusGL2 u) = diagTorusGL2 (Units.map (f : S →* T) u) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [diagTorusGL2, GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply]
+    simp [GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply]
 
 theorem conj_unipotent_entry {u w : Matrix (Fin 2) (Fin 2) S} (h : u * w = 1) (b : S)
     (i j : Fin 2) :
     (u * !![1, b; 0, 1] * w) i j
       = (1 : Matrix (Fin 2) (Fin 2) S) i j + b * (u i 0 * w 1 j) := by
   have hcalc : (u * !![1, b; 0, 1] * w) i j = (u * w) i j + b * (u i 0 * w 1 j) := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
     ring
   rw [hcalc, h]
 
@@ -102,7 +108,7 @@ theorem conj_lowerUnip_entry {u w : Matrix (Fin 2) (Fin 2) S} (h : u * w = 1) (b
     (u * !![1, 0; b, 1] * w) i j
       = (1 : Matrix (Fin 2) (Fin 2) S) i j + b * (u i 1 * w 0 j) := by
   have hcalc : (u * !![1, 0; b, 1] * w) i j = (u * w) i j + b * (u i 1 * w 0 j) := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
     ring
   rw [hcalc, h]
 
@@ -117,7 +123,7 @@ theorem gauss_factorization (M : Matrix (Fin 2) (Fin 2) S) (c ci δ δi : S)
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
       Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue]
+      Matrix.empty_val', Fin.zero_eta, Fin.mk_one, Fin.isValue]
   · linear_combination (M 0 0 - 1) * hci
   · linear_combination
       (M 0 1 + (M 0 0 - 1) * (M 1 1 * δi - 1) * ci * δ) * hci
@@ -465,7 +471,7 @@ theorem mul_lowerUnip_apply_one_zero (g : GL (Fin 2) (FiniteAdeleRing R K))
       = (g : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K)) 1 0
         + (g : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K)) 1 1 * t := by
   rw [Units.val_mul, lowerUnipGL2_coe]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 theorem det_apply (M : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K)) (v : HeightOneSpectrum R) :
     M.det v = M 0 0 v * M 1 1 v - M 0 1 v * M 1 0 v := by

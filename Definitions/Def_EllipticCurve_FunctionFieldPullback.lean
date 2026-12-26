@@ -1,11 +1,12 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.RingTheory.DedekindDomain.Dvr
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.DiscreteValuationRing.TFAE
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Tactic.FieldSimp
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.RingTheory.DedekindDomain.Dvr
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Polynomial
 open scoped Polynomial.Bivariate
@@ -75,7 +76,7 @@ theorem algebraMap_quot_eq_comp_eval {P : Ideal W.CoordinateRing} {a : K}
     rw [algebraMap_quot_apply, IsScalarTower.algebraMap_apply K[X] W.CoordinateRing (W.CoordinateRing ⧸ P),
       Ideal.Quotient.algebraMap_eq, eq_comm, Ideal.Quotient.mk_eq_mk_iff_sub_mem]
     have : mk W (C (C a)) - algebraMap K[X] W.CoordinateRing X = -XClass W a := by
-      simp only [algebraMap_eq_mk_C, XClass, map_sub]; abel
+      simp only [XClass, map_sub]; abel
     rw [this]
     exact P.neg_mem (XClass_mem_of_comap_eq h)
 
@@ -192,7 +193,7 @@ theorem algebraMap_comp_of :
     rw [← AdjoinRoot.algebraMap_eq, ← IsScalarTower.algebraMap_apply]
     change (algebraMap K[X] (W⁄K).FunctionField) (algebraMap K K[X] c) = _
     exact (IsScalarTower.algebraMap_apply K K[X] (W⁄K).FunctionField c).symm
-  · simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
+  · simp only [Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
       aeval_X]
     rfl
 
@@ -627,13 +628,13 @@ theorem map_negEquiv_genericPoint :
 
 theorem negEquiv_genericX : negEquiv W K (genericX W K) = genericX W K := by
   rw [negEquiv_apply, genericX, negPull_algebraMap, pointHom_mk_C_X]
-  simp only [genericPoint, Point.neg_some, Point.xc_some]
+  simp only [genericPoint, Point.xc_some]
   rfl
 
 theorem negEquiv_genericY :
     negEquiv W K (genericY W K) = (W⁄(W⁄K).FunctionField).negY (genericX W K) (genericY W K) := by
   rw [negEquiv_apply, genericY, negPull_algebraMap, pointHom_mk_Y]
-  simp only [genericPoint, Point.neg_some, Point.yc_some]
+  simp only [genericPoint, Point.neg_some]
   rfl
 
 def MulGood (n : ℤ) : Prop :=

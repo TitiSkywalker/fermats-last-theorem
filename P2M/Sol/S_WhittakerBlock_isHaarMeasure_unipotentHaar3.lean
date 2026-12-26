@@ -1,7 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WhittakerBlock_isHaarMeasure_unipotentHaar3
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -48,14 +52,14 @@ private def ent (n : unipotentSubgroup3) : T3 :=
 
 private theorem ent_nParam (t : T3) : ent (nParam t) = t := by
   obtain ⟨x, y, z⟩ := t
-  simp [ent, nParam, upperUnipotent3_coe]
+  simp [ent, nParam]
 
 private theorem nParam_ent (n : unipotentSubgroup3) : nParam (ent n) = n := by
   obtain ⟨x, y, z, hn⟩ := (mem_unipotentSubgroup3_iff (n : AdelicGL 3 (𝓞 ℚ) ℚ)).1 n.2
   apply Subtype.ext
   simp only [nParam]
   rw [hn]
-  simp [ent, hn, upperUnipotent3_coe]
+  simp [ent, hn]
 
 private theorem preimage_nParam_eq (s : Set unipotentSubgroup3) : nParam ⁻¹' s = ent '' s := by
   ext t
@@ -63,7 +67,7 @@ private theorem preimage_nParam_eq (s : Set unipotentSubgroup3) : nParam ⁻¹' 
   · intro ht
     exact ⟨nParam t, ht, ent_nParam t⟩
   · rintro ⟨n, hn, rfl⟩
-    simpa [mem_preimage, nParam_ent] using hn
+    simpa [nParam_ent] using hn
 
 private theorem nParam_surjective : Surjective nParam := fun n => ⟨ent n, nParam_ent n⟩
 
@@ -71,7 +75,7 @@ private theorem continuous_nParam : Continuous nParam := by
   refine Continuous.subtype_mk ?_ _
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   ·
-    exact continuous_matrix fun i j => by fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
+    exact continuous_matrix fun i j => by fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   ·
     exact continuous_matrix fun i j => by fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
 
@@ -102,7 +106,7 @@ private theorem mul_nParam (a b c : AQ)
   apply Matrix.GeneralLinearGroup.ext
   intro i j
   fin_cases i <;> fin_cases j <;>
-    simp [nParam, shearL, upperUnipotent3_coe, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+    simp [nParam, shearL, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 private scoped instance isMulLeftInvariant_unipotentHaar3 : unipotentHaar3.IsMulLeftInvariant := by
   refine ⟨fun n₀ => ?_⟩

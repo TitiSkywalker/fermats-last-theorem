@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_SchemeFrobenius
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_SchemeFrobenius
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_nsmulPt_eq_of_mapPt_relFrobenius_eq
 
 set_option autoImplicit false
@@ -139,7 +145,7 @@ theorem sum_eq_zero_of_sh_stable {κ : Type u} {M : Type u} [AddCommGroup M] [Mo
       refine ⟨m - 1, Finset.mem_univ _, ?_⟩
       funext i
       have := congr_fun hm (i - 1)
-      simp only [sh, shBy, sub_add_cancel] at this
+      simp only [sh, sub_add_cancel] at this
       simp only [shBy]
       rw [← this]; congr 1; ring
     have hnc' : ∀ f ∈ S \ O, ¬ ∀ i, f i = f 0 := fun f hf => hnc f (Finset.mem_sdiff.1 hf).1

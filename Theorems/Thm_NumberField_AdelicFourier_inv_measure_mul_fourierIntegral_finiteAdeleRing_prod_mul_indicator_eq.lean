@@ -1,7 +1,13 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicFourier_inv_measure_mul_fourierIntegral_finiteAdeleRing_prod_mul_indicator_eq
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_AdelicBox
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicFourier_inv_measure_mul_fourierIntegral_finiteAdeleRing_prod_mul_indicator_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed
 
 set_option autoImplicit false

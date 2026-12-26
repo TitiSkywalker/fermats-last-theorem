@@ -1,54 +1,27 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_unipotent_localLevelOne_scalarPi_diagZ_torusFactor_of_ne_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn_of_mem_congruenceK1
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_hasSum_cell_terms_rsLocalIntegral
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_eval_inducedEulerPoly_eq_of_finrank_le_three
-import Theorems.Thm_LanglandsTunnell_CubicInduction_iotaGL_mem_congruenceK1_iff
-import Theorems.Thm_LanglandsTunnell_CubicInduction_iotaGL_mem_localMaximalCompact3_of_mem_localLevelOne
-import Mathlib.Analysis.Analytic.OfScalars
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.Polynomial.Degree.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Algebra.BigOperators.NatAntidiagonal
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_mk_twoRowCauchySum_mul_coe_rsEulerPoly_eq_one
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_forall_sum_mul_pow_mul_heckeRecursionSeq_eq_zero
-import Mathlib.MeasureTheory.Group.LIntegral
-import Mathlib.Topology.Algebra.Group.Pointwise
-import Mathlib.Data.Complex.Basic
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Definitions.Def_NumberField_AdelicLevel
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.NormNum.Basic
-import Mathlib.Tactic.Ring
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_unipotent_localLevelOne_scalarPi_diagZ_torusFactor_of_ne_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn_of_mem_congruenceK1
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_hasSum_cell_terms_rsLocalIntegral
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_eval_inducedEulerPoly_eq_of_finrank_le_three
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_iotaGL_mem_congruenceK1_iff
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_iotaGL_mem_localMaximalCompact3_of_mem_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_mk_twoRowCauchySum_mul_coe_rsEulerPoly_eq_one
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_forall_sum_mul_pow_mul_heckeRecursionSeq_eq_zero
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_hasSphericalTorusValuesAt_inducedCoeff_of_rsLocalIntegral_eq_cellVolume
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
@@ -75,7 +48,7 @@ private theorem hasSum_coeff_mk_mul_coe_mul_pow (c : ℕ → ℂ) (Q : Polynomia
       have h0 := hs.hasSum.mul_left (Q.coeff j * z ^ j)
       refine h0.congr_fun ?_
       intro n
-      simp only [hu, Nat.le_add_left, if_true, Nat.add_sub_cancel, pow_add]
+      simp only [hu, Nat.le_add_left, if_true, Nat.add_sub_cancel]
       ring
     have hzero : ∑ i ∈ Finset.range j, u j i = 0 := by
       refine Finset.sum_eq_zero fun i hi => ?_
@@ -135,9 +108,9 @@ private theorem tsum_mul_eval_eq_one_of_mk_mul_coe_eq_one (c : ℕ → ℂ) (Q :
       funext n
       by_cases hn : n = 0
       · subst hn; simp
-      · simp [PowerSeries.coeff_one, hn]
+      · simp [hn]
     rw [hfun]
-    simpa using hasSum_ite_eq (0 : ℕ) (1 : ℂ)
+    exact hasSum_ite_eq (0 : ℕ) (1 : ℂ)
   exact h1.unique h2
 
 private theorem mk_mul_coe_eq_one_of_forall_tsum_mul_eval_eq_one (F : ℕ → ℂ) (P : Polynomial ℂ) {r : ℝ}
@@ -167,7 +140,7 @@ private theorem mk_mul_coe_eq_one_of_forall_tsum_mul_eval_eq_one (F : ℕ → �
       · have ht := hsumG.summable.tendsto_atTop_zero
         have ht' := ht.norm
         simp only [norm_zero, norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hr2] at ht'
-        simp [FormalMultilinearSeries.ofScalars_norm] at ht' ⊢
+        simp at ht' ⊢
         exact ht'
     have hradGc : (0 : ENNReal) < (FormalMultilinearSeries.ofScalars ℂ Gc).radius := by
       refine lt_of_lt_of_le ?_
@@ -201,7 +174,7 @@ private theorem mk_mul_coe_eq_one_of_forall_tsum_mul_eval_eq_one (F : ℕ → �
     intro n
     exact congrFun hfun n
   ext n
-  simpa [hG] using hC n
+  simpa using hC n
 
 private theorem exists_re_lt_and_cpow_neg_eq {N : ℝ} (hN : 1 < N) (σ : ℝ) {X : ℂ} (hX : X ≠ 0)
     (hXr : ‖X‖ < N ^ (-σ)) : ∃ s : ℂ, σ < s.re ∧ ((N : ℂ) ^ (-s)) = X := by
@@ -345,7 +318,7 @@ open scoped Pointwise in
 private theorem cosetCell_eq_mul (H K : Subgroup G) :
     {g : G | ∃ n ∈ H, ∃ k ∈ K, g = n * k} = (H : Set G) * (K : Set G) := by
   ext g
-  simp only [Set.mem_setOf_eq, Set.mem_mul, SetLike.mem_coe]
+  simp only [Set.mem_setOf_eq, Set.mem_mul]
   constructor
   · rintro ⟨n, hn, k, hk, rfl⟩; exact ⟨n, hn, k, hk, rfl⟩
   · rintro ⟨n, hn, k, hk, rfl⟩; exact ⟨n, hn, k, hk, rfl⟩
@@ -499,7 +472,7 @@ private theorem scalarPi_zpow_coe (π : F) (hπ : π ≠ 0) (n : ℤ) :
   | succ k ih =>
     rw [zpow_add_one, Units.val_mul, ih, hs]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, zpow_add_one₀ hπ]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, zpow_add_one₀ hπ]
   | pred k ih =>
     rw [zpow_sub_one, Units.val_mul, ih, hsi]
     ext i j
@@ -512,7 +485,7 @@ private theorem diagZ_mul_scalarPi_zpow_coe (π : F) (hπ : π ≠ 0) (m n : ℤ
     rfl
   rw [Units.val_mul, hd, scalarPi_zpow_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private theorem iotaGL_diagZ_mul_scalarPi_zpow_coe (π : F) (hπ : π ≠ 0) (m n : ℤ) :
     ((LanglandsTunnell.CubicInduction.iotaGL
@@ -520,7 +493,7 @@ private theorem iotaGL_diagZ_mul_scalarPi_zpow_coe (π : F) (hπ : π ≠ 0) (m 
       Matrix (Fin 3) (Fin 3) F) = Matrix.diagonal ![π ^ (m + n), π ^ n, 1] := by
   rw [LanglandsTunnell.CubicInduction.coe_iotaGL, diagZ_mul_scalarPi_zpow_coe, zpow_add₀ hπ]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [LanglandsTunnell.CubicInduction.embedMat2, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [LanglandsTunnell.CubicInduction.embedMat2]
 
 end TorusPoints
 
@@ -609,8 +582,7 @@ private theorem absNorm_span_intCast_eq (z : ℤ) : Ideal.absNorm (Ideal.span {(
   rw [Ideal.absNorm_span_singleton, ← eq_intCast (algebraMap ℤ (𝓞 ℚ)) z, Algebra.norm_algebraMap,
     RingOfIntegers.rank, Module.finrank_self, pow_one]
 
-private theorem absNorm_span_natCast_eq (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := by
-  simpa using absNorm_span_intCast_eq (n : ℤ)
+private theorem absNorm_span_natCast_eq (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := absNorm_span_intCast_eq (n : ℤ)
 
 private theorem valued_natCast_eq_intValuation (n : ℕ) :
     Valued.v ((n : ℕ) : v.adicCompletion ℚ) = v.intValuation (n : 𝓞 ℚ) := by
@@ -701,7 +673,7 @@ private theorem coe_range_unipotentGL2Hom :
       {g : GL (Fin 2) R | (g : Matrix (Fin 2) (Fin 2) R) 0 0 = 1 ∧
         (g : Matrix (Fin 2) (Fin 2) R) 1 0 = 0 ∧ (g : Matrix (Fin 2) (Fin 2) R) 1 1 = 1} := by
   ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
+  simp only [MonoidHom.mem_range, Set.mem_setOf_eq]
   constructor
   · rintro ⟨x, rfl⟩
     simp [AutomorphicForm.unipotentGL2Hom]
@@ -919,7 +891,7 @@ private theorem iotaGL_diagZ_mul_scalarPi_pow_eq_twoRowPointLocal (k₁ k₂ : �
   rw [diagZ_mul_scalarPi_zpow_coe, ← zpow_add₀ (ratPrimeAt_ne_zero v), sub_add_cancel]
   have hcoe : ((diagUnits2 (ratPrimeUnit v ^ k₁) (ratPrimeUnit v ^ k₂) : GL (Fin 2) (v.adicCompletion ℚ)) :
       Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) = !![ratPrimeAt v ^ k₁, 0; 0, ratPrimeAt v ^ k₂] := by
-    simp [coe_diagUnits2, ratPrimeUnit, Units.val_pow_eq_pow_val]
+    simp [ratPrimeUnit, Units.val_pow_eq_pow_val]
   rw [hcoe, zpow_natCast, zpow_natCast]
 
 private theorem one_lt_absNorm_real : (1 : ℝ) < ((Ideal.absNorm v.asIdeal : ℕ) : ℝ) := by
@@ -1114,7 +1086,7 @@ private theorem forall_mk_mul_eq_one
         rw [Nat.add_sub_cancel_left]
         have hpow : ((Ideal.absNorm v.asIdeal : ℂ) * (Ideal.absNorm v.asIdeal : ℂ)⁻¹) ^ k₂ = 1 := by
           rw [mul_inv_cancel₀ hNC, one_pow]
-        simp only [div_eq_mul_inv, mul_pow, ← inv_pow]
+        simp only [div_eq_mul_inv, ← inv_pow]
         linear_combination (vol * (a₁ * a₂) ^ k₂ * heckeRecursionSeq 1 (a₁ + a₂) (a₁ * a₂) j *
           W (twoRowPointLocal v (k₂ + j) k₂) * Y ^ (k₂ + j + k₂) * (Ideal.absNorm v.asIdeal : ℂ) ^ j *
           ((Ideal.absNorm v.asIdeal : ℂ)⁻¹) ^ j * ((Ideal.absNorm v.asIdeal : ℂ)⁻¹) ^ k₂) * hpow
@@ -1147,7 +1119,7 @@ private theorem forall_mk_mul_eq_one
       exact (hasSum_single (f := fun n : ℕ => F n * (0 : ℂ) ^ n) 0 fun n hn => by simp [hn]).summable
     · obtain ⟨s', hs', hzs⟩ := exists_re_lt_and_cpow_neg_eq hNR (σ₂ + 1 / 2) hz0 hz
       have hs : σ₂ < (s' - 1 / 2).re := by
-        simp only [Complex.sub_re, Complex.one_re, Complex.div_ofNat_re] at hs' ⊢
+        simp only [Complex.sub_re, Complex.one_re] at hs' ⊢
         norm_num at hs' ⊢
         linarith
       have hX : (Ideal.absNorm v.asIdeal : ℂ) ^ (-((s' - 1 / 2) + 1 / 2)) = z := by
@@ -1163,7 +1135,7 @@ private theorem forall_mk_mul_eq_one
       simp [hF0, eval_inducedEulerPoly_eq_of_finrank_le_three K hdeg]
     · obtain ⟨s', hs', hzs⟩ := exists_re_lt_and_cpow_neg_eq hNR (σ₂ + 1 / 2) hz0 hz
       have hs : σ₂ < (s' - 1 / 2).re := by
-        simp only [Complex.sub_re, Complex.one_re, Complex.div_ofNat_re] at hs' ⊢
+        simp only [Complex.sub_re, Complex.div_ofNat_re] at hs' ⊢
         norm_num at hs' ⊢
         linarith
       have hX : (Ideal.absNorm v.asIdeal : ℂ) ^ (-((s' - 1 / 2) + 1 / 2)) = z := by

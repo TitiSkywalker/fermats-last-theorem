@@ -1,8 +1,12 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_WhittakerModel_span_translates_stable_and_law_and_smooth_and_central
 
 set_option autoImplicit false
@@ -41,7 +45,7 @@ theorem law_of_mem_span (f : G → ℂ) (a : G) (χ : ℂ) (hf : ∀ g : G, f (a
       rw [mul_assoc, hf]
   | zero => intro g; simp
   | add W₁ W₂ _ _ h₁ h₂ => intro g; simp only [Pi.add_apply, h₁ g, h₂ g]; ring
-  | smul c W _ h₁ => intro g; simp only [Pi.smul_apply, smul_eq_mul, h₁ g]; ring
+  | smul c W _ h₁ => intro g; simp only [Pi.smul_apply, h₁ g]; ring
 
 variable [TopologicalSpace G] [ContinuousMul G]
 
@@ -58,8 +62,7 @@ theorem exists_open_stabilizer_of_mem_span (f : G → ℂ) (K : Subgroup G) (hK 
         have hset : ((K.comap (MulAut.conj h⁻¹).toMonoidHom : Subgroup G) : Set G) =
             (fun k : G => h⁻¹ * k * h⁻¹⁻¹) ⁻¹' (K : Set G) := by
           ext k
-          simp only [Subgroup.coe_comap, Set.mem_preimage, MulEquiv.coe_toMonoidHom, MulAut.conj_apply,
-            SetLike.mem_coe]
+          simp only [Subgroup.coe_comap, Set.mem_preimage, MulEquiv.coe_toMonoidHom, MulAut.conj_apply]
         rw [hset]
         exact hK.preimage hc
       · intro k hk g

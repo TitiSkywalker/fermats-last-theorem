@@ -1,21 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt
-import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_eq_integers_of_forall_mem_adjoin_iff
-import Theorems.Thm_ValuationSubring_forall_aeval_mem_and_inv_mem_of_isRoot_of_isRoot
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_laurentBaseChange_qExpFunctionFieldC_gamma0_eq_index
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_qExpFunctionFieldC_eq_index_of_gamma1_le_of_le_gamma0
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
-import Theorems.Thm_ModularCurve_transcendental_and_finiteDimensional_adjoin_laurentBaseChange_qExpFunctionFieldC_of_coe_eq_jqModC
-import Definitions.Def_ValuationSubring_ReduceAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt
+public import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_eq_integers_of_forall_mem_adjoin_iff
+public import Theorems.Thm_ValuationSubring_forall_aeval_mem_and_inv_mem_of_isRoot_of_isRoot
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_laurentBaseChange_qExpFunctionFieldC_gamma0_eq_index
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_qExpFunctionFieldC_eq_index_of_gamma1_le_of_le_gamma0
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_transcendental_and_finiteDimensional_adjoin_laurentBaseChange_qExpFunctionFieldC_of_coe_eq_jqModC
+public import Definitions.Def_ValuationSubring_ReduceAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_mem_iff_mem_igusaGaussRing_of_coe_eq_qExpand_of_forall_mem_integers_mem
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite
 attribute [-instance] WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4
@@ -303,7 +305,7 @@ theorem gauss_const_mem_iff (V : ValuationSubring ↥F)
     obtain ⟨n, hn⟩ := this
     have hu : IsUnit (y.coeff n) := (IsLocalRing.residue_ne_zero_iff_isUnit _).mp hn
     have hcoeff := congrArg (fun z : LaurentSeries L => z.coeff n) hxy
-    simp only [HahnSeries.C_mul_eq_smul, HahnSeries.coeff_smul, coeffMap_coeff, smul_eq_mul] at hcoeff
+    simp only [HahnSeries.C_mul_eq_smul, HahnSeries.coeff_smul, coeffMap_coeff] at hcoeff
     change c * ((y.coeff n : ↥A) : L) = ((x.coeff n : ↥A) : L) at hcoeff
 
     have hyn0 : ((y.coeff n : ↥A) : L) ≠ 0 := by
@@ -398,7 +400,7 @@ theorem eval₂_modularPolynomial_jqq_jq (q : ℕ) [NeZero q] (hq : 1 < q) (data
   have hsymm := ModularCurve.ModularPolynomialData.evalSymm_of_one_lt q hq data jq (jqN q)
   have hev : (Polynomial.aeval (R := ℤ) jq).toRingHom = evalAtJ := by
     apply Polynomial.ringHom_ext
-    · intro a; simp [evalAtJ]
+    · intro a; simp
     · simp [evalAtJ_X]
   rw [hev, data.eval_eq_zero] at hsymm
 
@@ -410,7 +412,7 @@ theorem eval₂_modularPolynomial_jqq_jq (q : ℕ) [NeZero q] (hq : 1 < q) (data
         (qExpand (AlgebraicClosure ℚ) q (jqModC (AlgebraicClosure ℚ))) := by
     apply Polynomial.ringHom_ext
     · intro a; simp
-    · simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.eval₂RingHom]
+    · simp only [RingHom.coe_comp, Function.comp_apply]
       simp [show jqN q = qExpand ℚ q jq from rfl, coeffEmb_qExpand', hjemb]
   rw [hcomp, hjemb] at key
   exact key.symm
@@ -506,7 +508,7 @@ theorem solution
   have hM'κ : ((M' : ℕ) : ResidueField ↥A) ≠ 0 := by
     have h := ValuationSubring.residue_intCast_ne_zero (Fact.out : q.Prime) hA (n := (M' : ℤ))
       (by exact_mod_cast hqM')
-    simpa using h
+    exact h
   have hΓ₁ : Gamma1 M' ≤ Gamma0 M' := by
     intro γ hγ; rw [Gamma0_mem]; exact ((Gamma1_mem M' γ).mp hγ).2.2
   have hdeg0 := ModularCurve.finrank_adjoin_jqModC_laurentBaseChange_qExpFunctionFieldC_gamma0_eq_index

@@ -1,12 +1,17 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_MeasureTheory_exists_isLocallyConstant_integral_subgroup_mul_eq_one
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_sigmaConj_mem_exists_twistedCentralizer_mul
-import Theorems.Thm_AutomorphicForm_exists_isSectionFn_and_isLocallyConstant_of_isRegularSemisimple_of_isLocalTestFn
-import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
-import Theorems.Thm_AutomorphicForm_IsTwistedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString
-import Theorems.Thm_AutomorphicForm_exists_nhds_forall_exists_isLocalTestFn_areMatchingLocal_of_isRegularSemisimple_normString
-import Theorems.Thm_AutomorphicForm_exists_nhds_forall_exists_isLocalTestFn_areMatchingLocal_of_not_isRegularSemisimple_normString
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_MeasureTheory_exists_isLocallyConstant_integral_subgroup_mul_eq_one
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_sigmaConj_mem_exists_twistedCentralizer_mul
+public import Theorems.Thm_AutomorphicForm_exists_isSectionFn_and_isLocallyConstant_of_isRegularSemisimple_of_isLocalTestFn
+public import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
+public import Theorems.Thm_AutomorphicForm_IsTwistedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString
+public import Theorems.Thm_AutomorphicForm_exists_nhds_forall_exists_isLocalTestFn_areMatchingLocal_of_isRegularSemisimple_normString
+public import Theorems.Thm_AutomorphicForm_exists_nhds_forall_exists_isLocalTestFn_areMatchingLocal_of_not_isRegularSemisimple_normString
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isLocalTestFn_areMatchingLocal_of_isEmpty_algHom
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
@@ -158,7 +163,7 @@ private theorem sigmaTensor_mul_apply (σ σ' : L ≃ₐ[K] L) (z : L ⊗[K] A) 
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.mul_apply]
+    simp [sigmaTensor, Algebra.TensorProduct.map_tmul]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -166,7 +171,7 @@ private theorem sigmaTensor_one_apply (z : L ⊗[K] A) : sigmaTensor K L A 1 z =
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.one_apply]
+    simp [sigmaTensor, AlgEquiv.one_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 

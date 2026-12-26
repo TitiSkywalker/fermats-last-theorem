@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_ArchBessel
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchBessel
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_ArchBessel_mellin_besselKernel_eq_mul_Gamma_mul_Gamma
 
 set_option autoImplicit false
@@ -142,7 +148,7 @@ theorem measurable_F (ν s : ℂ) : Measurable (F ν s) := by
 theorem F_eq (ν s : ℂ) (x t : ℝ) :
     F ν s (x, t) = (t : ℂ) ^ (ν - 1) *
       ((x : ℂ) ^ (s - 1) * Complex.exp (-((((t + t⁻¹) / 2 : ℝ) : ℂ) * (x : ℂ)))) := by
-  simp only [F, Complex.ofReal_exp]
+  simp only [F]
   push_cast
   ring_nf
 
@@ -223,8 +229,7 @@ theorem norm_G (ν s : ℂ) {t y : ℝ} (ht : 0 < t) (hy : 0 < y) :
     Complex.norm_cpow_eq_rpow_re_of_pos hy, Complex.norm_exp, Complex.norm_exp]
   simp only [Complex.neg_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.sub_re,
     Complex.one_re, Complex.add_re, Complex.div_ofNat_re, zero_mul, sub_zero,
-    show ((t : ℂ) ^ 2).re = t ^ 2 by rw [← Complex.ofReal_pow]; exact Complex.ofReal_re _,
-    show ((t : ℂ) ^ 2).im = 0 by rw [← Complex.ofReal_pow]; exact Complex.ofReal_im _]
+    show ((t : ℂ) ^ 2).re = t ^ 2 by rw [← Complex.ofReal_pow]; exact Complex.ofReal_re _]
   congr 2
   · congr 1
     simp only [Complex.re_ofNat, Complex.im_ofNat, Complex.add_re, Complex.div_ofNat_im, zero_mul, sub_zero]

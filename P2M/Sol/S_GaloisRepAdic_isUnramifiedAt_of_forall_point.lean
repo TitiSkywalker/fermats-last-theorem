@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_isUnramifiedAt_of_forall_point
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ theorem solution
       exact sub_eq_zero.mpr (h k Q hQ σ hσ)
     have h2 := congrArg (fun T => LinearMap.toMatrix (Algebra.TensorProduct.basis (A k) e)
       (Algebra.TensorProduct.basis (A k) e) T i j) h1
-    simp only [LinearMap.toMatrix_baseChange, Matrix.map_apply, map_zero, Matrix.zero_apply] at h2
+    simp only [LinearMap.toMatrix_baseChange, Matrix.map_apply, Matrix.zero_apply] at h2
     rw [RingHom.algebraMap_toAlgebra] at h2
     exact h2
   have hzero : ρ.ρ σ - 1 = 0 :=

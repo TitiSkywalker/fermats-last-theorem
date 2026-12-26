@@ -1,17 +1,21 @@
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_SupersingularLocus
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_KroneckerTransport
-import Definitions.Def_ModularCurve_ClassicalModularPolynomials
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_ModularPolynomialData_phi_eq_phiThree
-import Theorems.Thm_ModularCurve_phiThree_eq_mul_add_pow_six_mul
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import Theorems.Thm_ModularCurve_NodeLocalized_pointEval_eq_zero_of_modularEval_eq_zero
-import Theorems.Thm_ModularCurve_NodeLocalized_isPrime_span_uniformizer_branches_modularLocalizedAtPoint
-import Theorems.Thm_ModularCurve_NodeLocalized_isNoetherianRing_isLocalRing_modularLocalizedAtPoint_coeffSubring
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeLocalized
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Definitions.Def_ModularCurve_SupersingularLocus
+public import Definitions.Def_ModularCurve_KroneckerTransport
+public import Definitions.Def_ModularCurve_ClassicalModularPolynomials
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_phi_eq_phiThree
+public import Theorems.Thm_ModularCurve_phiThree_eq_mul_add_pow_six_mul
+public import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
+public import Theorems.Thm_ModularCurve_NodeLocalized_pointEval_eq_zero_of_modularEval_eq_zero
+public import Theorems.Thm_ModularCurve_NodeLocalized_isPrime_span_uniformizer_branches_modularLocalizedAtPoint
+public import Theorems.Thm_ModularCurve_NodeLocalized_isNoetherianRing_isLocalRing_modularLocalizedAtPoint_coeffSubring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_crossingPresentation_modularLocalizedAtPoint_coeffSubring_of_q_eq_three
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat
 attribute [-instance] WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint ModularCurve.Gamma0Pair.isElliptic
@@ -43,7 +47,7 @@ private theorem laurentMap_comp_evalAtJ :
     (laurentMap (algebraMap ℚ (AlgebraicClosure ℚ))).comp evalAtJ = evalJBar := by
   apply Polynomial.ringHom_ext
   · intro n
-    simp only [evalAtJ, evalJBar, eq_intCast, map_intCast]
+    simp only [evalAtJ, eq_intCast, map_intCast]
   · simp only [RingHom.comp_apply, evalAtJ_X, evalJBar, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X]
     exact map_jqModC (algebraMap ℚ (AlgebraicClosure ℚ))
 
@@ -122,7 +126,7 @@ private theorem pointEval_cofactor_three_ne_zero {q : ℕ} [Fact q.Prime] {A : V
           + 3 * MvPolynomial.X 0 ^ 3) * MvPolynomial.X 1 ^ 2 + (50568 - 1467 * MvPolynomial.X 0
           + 4 * MvPolynomial.X 0 ^ 2) * MvPolynomial.X 1 ^ 3) ≠ 0 := by
   subst hq3
-  simp only [pointEval, map_add, map_mul, map_sub, map_pow, map_neg, map_ofNat, MvPolynomial.eval₂Hom_X',
+  simp only [pointEval, map_mul, map_sub, map_pow, map_neg, map_ofNat, MvPolynomial.eval₂Hom_X',
     Matrix.cons_val_zero, Matrix.cons_val_one]
   intro h
   have h' : ((26 : ℕ) : k) = 0 := by

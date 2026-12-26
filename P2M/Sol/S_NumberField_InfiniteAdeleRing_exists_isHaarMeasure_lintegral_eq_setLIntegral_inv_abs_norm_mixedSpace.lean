@@ -1,14 +1,11 @@
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.RingTheory.Norm.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicHaar
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_InfiniteAdeleRing_exists_isHaarMeasure_lintegral_eq_setLIntegral_inv_abs_norm_mixedSpace
 
 set_option autoImplicit false
@@ -375,8 +372,7 @@ theorem map_Tlin_nu (x : Matrix n n (mixedSpace K)) (hx : IsUnit x) :
     · rw [indicator_of_mem he, indicator_of_mem (mem_preimage.mp he), hdens e]
     · rw [indicator_of_notMem he, indicator_of_notMem (fun h => he (mem_preimage.mpr h)), mul_zero]
   calc ∫⁻ e, (Tlin n K x ⁻¹' A).indicator (dens n K) e ∂volume
-      = ∫⁻ e, c * (A.indicator (dens n K)) (Tlin n K x e) ∂volume := by
-        exact lintegral_congr fun e => hind e
+      = ∫⁻ e, c * (A.indicator (dens n K)) (Tlin n K x e) ∂volume := lintegral_congr fun e => hind e
     _ = c * ∫⁻ e, (A.indicator (dens n K)) (Tlin n K x e) ∂volume :=
         lintegral_const_mul _ (hF.comp hT)
     _ = c * ∫⁻ e, (A.indicator (dens n K)) e ∂(Measure.map (Tlin n K x) volume) := by

@@ -1,14 +1,16 @@
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
+module
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_NumberField_AdelicBox
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelNFunctionField
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_WLight_frickeFunction_orbit_package
-import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
-import Theorems.Thm_ModularCurve_LevelN_exists_algHom_laurentSeries_qExpansion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelNFunctionField
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_WLight_levelN_structure_package
+public import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
+public import Theorems.Thm_ModularCurve_LevelN_exists_algHom_laurentSeries_qExpansion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_ringHom_laurentBaseChange_qExpFunctionFieldC_levelN
 
 set_option autoImplicit false
@@ -111,7 +114,7 @@ theorem good_discriminant (N : ℕ) : Good N Δ where
   periodic := by
     have := SlashInvariantFormClass.periodic_comp_ofComplex CuspForm.discriminant
       (natCast_mem_strictPeriods N)
-    simpa using this
+    exact this
   mdiff := CuspForm.discriminant.holo'
   bdd := ModularForm.discriminant_isZeroAtImInfty.isBoundedAtImInfty
 
@@ -167,7 +170,7 @@ theorem jAnalytic_smul (γ : SL(2, ℤ)) (τ : ℍ) : jAnalytic (γ • τ) = jA
   have h12 : ModularForm.discriminant ((γ : GL (Fin 2) ℝ) • τ) =
       denom (γ : GL (Fin 2) ℝ) τ ^ (12 : ℤ) * ModularForm.discriminant τ := by
     have := SlashInvariantForm.slash_action_eqn'' CuspForm.discriminant hmem τ
-    simpa using this
+    exact this
   have hd : denom (γ : GL (Fin 2) ℝ) τ ≠ 0 := denom_ne_zero _ _
   have hΔ : ModularForm.discriminant τ ≠ 0 := ModularForm.discriminant_ne_zero τ
   rw [jAnalytic, jAnalytic, ModularGroup.sl_moeb, h4, h12]

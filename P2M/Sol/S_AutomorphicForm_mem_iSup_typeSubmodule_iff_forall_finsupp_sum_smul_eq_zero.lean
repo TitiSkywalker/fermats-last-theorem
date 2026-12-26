@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_mem_iSup_typeSubmodule_iff_forall_finsupp_sum_smul_eq_zero
 
 set_option autoImplicit false
@@ -157,14 +163,14 @@ theorem Φ_mapDomain (k : H) (a : H →₀ ℂ) :
   unfold Φ
   refine linearCombination_mapDomain _ _ _ (fun k' => ?_) a
   funext i j
-  simp [map_mul]
+  simp
 
 theorem Ψ_mapDomain (k : H) (a : H →₀ ℂ) :
     Ψ ι f (Finsupp.mapDomain (k * ·) a) = LinearMap.funLeft ℂ ℂ (· * ι k) (Ψ ι f a) := by
   unfold Ψ
   refine linearCombination_mapDomain _ _ _ (fun k' => ?_) a
   funext x
-  simp [map_mul, mul_assoc]
+  simp [mul_assoc]
 
 theorem ext_Φ (L : (∀ i, J i → W i) →ₗ[ℂ] (G → ℂ)) (hL : ∀ a, L (Φ ρ b a) = Ψ ι f a)
     (a : H →₀ ℂ) : ext ι ρ L (Φ ρ b a) = Ψ ι f a := by
@@ -191,8 +197,7 @@ theorem exists_factor (hker : LinearMap.ker (Φ ρ b) ≤ LinearMap.ker (Ψ ι f
   refine ⟨L, fun a => ?_⟩
   have h := congrArg (fun T => T ⟨Φ ρ b a, LinearMap.mem_range_self _ a⟩) hL
   simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_toLinearMap,
-    LinearMap.quotKerEquivRange_symm_apply_image, Submodule.mkQ_apply,
-    Submodule.liftQ_apply] at h
+    LinearMap.quotKerEquivRange_symm_apply_image, Submodule.mkQ_apply] at h
   exact h
 
 end GroupRing

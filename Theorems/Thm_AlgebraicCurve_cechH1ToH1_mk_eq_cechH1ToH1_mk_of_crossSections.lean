@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_cechH1ToH1_mk_eq_cechH1ToH1_mk_of_crossSections
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_cechH1ToH1_mk_eq_cechH1ToH1_mk_of_crossSections
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace AlgebraicCurve
 

@@ -1,4 +1,10 @@
-import Definitions.Def_NumberField_AdelicVolume
+module
+public import Definitions.Def_NumberField_AdelicVolume
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory Set IsDedekindDomain NumberField Metric
 
@@ -111,7 +117,7 @@ theorem one_mem_interior_centreCutSiegelSet {c u d₁ d₂ : ℝ} (hc : c < 1) (
         = ⋂ w : InfinitePlace F, {g : AdelicGL2 (𝓞 F) F |
             xWindowSq (archComponent F w (glArch (𝓞 F) F g)) < u ^ 2} := by
       ext g
-      simp [Set.mem_iInter]
+      simp
     rw [hset]
     exact isOpen_iInter_of_finite fun w =>
       isOpen_lt (continuous_xWindowSq_place w) continuous_const
@@ -175,7 +181,7 @@ theorem rowNormSq_le_of_clauses {g : GL (Fin 2) K} {c d₂ : ℝ} (hc : 0 < c)
     rw [le_div_iff₀ hrow] at h2
     linarith
   rw [le_div_iff₀ hc]
-  nlinarith
+  linarith
 
 theorem topNormSq_le_of_clauses {g : GL (Fin 2) K} {c u d₂ : ℝ} (hc : 0 < c)
     (hlh : c ≤ localHeight g) (hlh4 : localHeight g ≤ 4 * c)
@@ -214,19 +220,19 @@ theorem entry_norm_le_of_clauses {g : GL (Fin 2) K} {c u d₁ d₂ : ℝ} (hc : 
   have h00 : ‖(g : Matrix (Fin 2) (Fin 2) K) 0 0‖ ^ 2
       ≤ topNormSq (g : Matrix (Fin 2) (Fin 2) K) := by
     unfold topNormSq
-    nlinarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 0 1‖]
+    linarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 0 1‖]
   have h01 : ‖(g : Matrix (Fin 2) (Fin 2) K) 0 1‖ ^ 2
       ≤ topNormSq (g : Matrix (Fin 2) (Fin 2) K) := by
     unfold topNormSq
-    nlinarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 0 0‖]
+    linarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 0 0‖]
   have h10 : ‖(g : Matrix (Fin 2) (Fin 2) K) 1 0‖ ^ 2
       ≤ rowNormSq (g : Matrix (Fin 2) (Fin 2) K) := by
     unfold rowNormSq
-    nlinarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 1 1‖]
+    linarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 1 1‖]
   have h11 : ‖(g : Matrix (Fin 2) (Fin 2) K) 1 1‖ ^ 2
       ≤ rowNormSq (g : Matrix (Fin 2) (Fin 2) K) := by
     unfold rowNormSq
-    nlinarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 1 0‖]
+    linarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 1 0‖]
   have hsplit : d₂ / c * (1 + u ^ 2 + (4 * c) ^ 2)
       = d₂ / c + d₂ / c * (u ^ 2 + (4 * c) ^ 2) := by ring
   have hterm : 0 ≤ d₂ / c * (u ^ 2 + (4 * c) ^ 2) :=
@@ -278,8 +284,7 @@ theorem inv_entry_norm_le_of_clauses {g : GL (Fin 2) K} {c u d₁ d₂ : ℝ} (h
     exact one_div_le_one_div_of_le hd₁ hdet.1
   have h0 : (0 : ℝ) ≤ ‖((g : Matrix (Fin 2) (Fin 2) K)).det‖⁻¹ := by positivity
   calc ‖((g : Matrix (Fin 2) (Fin 2) K)).det‖⁻¹ * ‖((g : Matrix (Fin 2) (Fin 2) K)).adjugate i j‖
-      ≤ d₁⁻¹ * Real.sqrt (d₂ / c * (1 + u ^ 2 + (4 * c) ^ 2)) := by
-        exact mul_le_mul hdinv hadj (norm_nonneg _) (by positivity)
+      ≤ d₁⁻¹ * Real.sqrt (d₂ / c * (1 + u ^ 2 + (4 * c) ^ 2)) := mul_le_mul hdinv hadj (norm_nonneg _) (by positivity)
     _ = Real.sqrt (d₂ / c * (1 + u ^ 2 + (4 * c) ^ 2)) / d₁ := by
         ring
 
@@ -384,7 +389,7 @@ theorem isClosed_cappedSiegelBlock (c u d₁ d₂ : ℝ) :
       = ⋂ w : InfinitePlace F, {g : AdelicGL2 (𝓞 F) F |
           localHeight (archComponent F w (glArch (𝓞 F) F g)) ≤ 4 * c} := by
     ext g
-    simp [Set.mem_iInter]
+    simp
   rw [hset]
   exact isClosed_iInter fun w =>
     isClosed_le (continuous_localHeight_place w) continuous_const

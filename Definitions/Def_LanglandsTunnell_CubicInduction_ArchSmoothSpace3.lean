@@ -1,4 +1,10 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -49,7 +55,7 @@ private theorem eventually_unipotentEntries_mem (i j : Fin 3) :
     by_cases h : a = i ∧ b = j
     · simp only [h]
       exact continuous_id
-    · simp only [h, if_false]
+    · simp only [h]
       exact continuous_const
   have h0 : unipotentEntries i j 0 ∈ invertibleEntries := by
     rw [unipotentEntries_eq, zero_smul, add_zero]
@@ -71,7 +77,7 @@ private theorem contDiff_direction (i j : Fin 3) :
   by_cases hb : b = j
   · simp only [hb, if_true]
     exact contDiff_pi.1 (contDiff_pi.1 contDiff_id a) i
-  · simp only [hb, if_false]
+  · simp only [hb]
     exact contDiff_const
 
 private theorem hasDerivAt_line {F : (Fin 3 → Fin 3 → ℝ) → ℂ} (hF : ContDiffOn ℝ (⊤ : ℕ∞) F invertibleEntries)

@@ -1,17 +1,23 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_LocalResidue
-import Definitions.Def_AlgebraicCurve_RiemannRochRows
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_CanonicalDivisor
+public import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_LocalResidue
+public import Definitions.Def_AlgebraicCurve_RiemannRochRows
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed
 
 set_option autoImplicit false
@@ -1300,7 +1306,7 @@ theorem ord_placeInfty_X : (placeInfty K).ord (RatFunc.X : RatFunc K) = -1 := by
   obtain ⟨π, hπ⟩ :=
     IsDiscreteValuationRing.exists_irreducible (placeInfty K).toValuationSubring
   have hπ0 : (π : RatFunc K) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ne_eq] using hπ.ne_zero
   have hdvd : (placeInfty K).ord (RatFunc.X : RatFunc K) ∣ 1 := by
     rw [← (placeInfty K).ord_coe_irreducible hπ, ord_placeInfty_eq_intDegree_mul K hπ0]
     exact Dvd.intro_left _ rfl
@@ -1435,7 +1441,7 @@ private theorem _root_.AlgebraicCurve.Place.ord_uniformizer_pow (n : ℕ) : v.or
 p2m_export "AlgebraicCurve.Place" "ord_uniformizer_pow"
 @[scoped simp]
 private theorem _root_.AlgebraicCurve.Place.poleSubmodule_one : v.poleSubmodule 1 = v.simplePoleSubmodule := by
-  ext f; simp [mem_poleSubmodule, mem_simplePoleSubmodule]
+  ext f; simp [mem_poleSubmodule]
 
 p2m_export "AlgebraicCurve.Place" "poleSubmodule_one"
 private theorem _root_.AlgebraicCurve.Place.mem_poleSubmodule_iff_ord {n : ℕ} {f : F} (hf : f ≠ 0) :
@@ -1902,7 +1908,7 @@ theorem eq_ord_of_addHom_of_nonneg_iff (φ : F → ℤ)
 
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
   have hπ0 : (π : F) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ne_eq] using hπ.ne_zero
   have hπcancel := hcancel (π : F) hπ0
   rw [w.ord_coe_irreducible hπ] at hπcancel
 
@@ -1990,8 +1996,7 @@ theorem le_ord_iff_mem_pow_fiberCenter (hw : w.restrict F = v)
     {c : integralClosureAt F' v} (hc : c ≠ 0) (n : ℕ) :
     (n : ℤ) ≤ w.ord (algebraMap (integralClosureAt F' v) F' c) ↔
       c ∈ (fiberCenter F' v hw).asIdeal ^ n := by
-  have hcF : algebraMap (integralClosureAt F' v) F' c ≠ 0 := by
-    simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hc
+  have hcF : algebraMap (integralClosureAt F' v) F' c ≠ 0 := (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hc
   rw [← neg_log_valuation_fiberCenter_eq_ord hw hcF,
     HeightOneSpectrum.valuation_of_algebraMap,
     ← HeightOneSpectrum.intValuation_le_pow_iff_mem]
@@ -2079,8 +2084,7 @@ theorem surjective_residueOfCenter (hw : w.restrict F = v) :
 
   have hsP : s ∉ (fiberCenter F' v hw).asIdeal := hs
   have hs0 : s ≠ 0 := fun h => hsP (h ▸ (fiberCenter F' v hw).asIdeal.zero_mem)
-  have hsF : algebraMap (integralClosureAt F' v) F' s ≠ 0 := by
-    simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hs0
+  have hsF : algebraMap (integralClosureAt F' v) F' s ≠ 0 := (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hs0
   have hsord : w.ord (algebraMap (integralClosureAt F' v) F' s) = 0 := by
     have h1 : ¬ 0 < w.ord (algebraMap (integralClosureAt F' v) F' s) := by
       rw [← mem_fiberCenter_iff_ord_pos hw hs0]
@@ -2130,8 +2134,7 @@ theorem surjective_residueOfCenter (hw : w.restrict F = v) :
   rw [show (toValuationSubringOfRestrictEq hw (a * t) - x)
       = (⟨_, hmem'⟩ : w.toValuationSubring) from Subtype.ext hcoe,
     w.mem_maximalIdeal_iff_ord_pos hcoene hmem']
-  rw [hfactor, w.ord_mul (by
-      simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hdiffC)
+  rw [hfactor, w.ord_mul ((IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hdiffC)
     (inv_ne_zero hsF), w.ord_inv, hsord, _root_.neg_zero, add_zero]
   exact (mem_fiberCenter_iff_ord_pos hw hdiffC).mp hdiffP
 
@@ -2408,7 +2411,7 @@ theorem constantsAreBase_of_exists_isRational [HasPrincipalDivisors K F]
   · exact zero_mem _
   · have hord : ∀ v : Place K F, 0 ≤ v.ord f := by
       have h := (mem_lSpace_iff_ord.mp hf).resolve_left hf0
-      simpa using h
+      exact h
     obtain ⟨c, hc⟩ := Place.eq_algebraMap_of_forall_ord_nonneg v₀ hrat hdeg hf0 hord
     exact ⟨c, hc.symm⟩
 end AlgebraicCurve
@@ -2892,8 +2895,7 @@ theorem range_lSpaceQuotientToAdeleBddQuotient {D₁ D₂ : Divisor K F} (hD : D
   classical
   ext z
   obtain ⟨α, rfl⟩ := Submodule.Quotient.mk_surjective _ z
-  simp only [LinearMap.mem_range, Submodule.mem_map, Submodule.mem_comap, Submodule.coe_subtype,
-    Submodule.mkQ_apply]
+  simp only [LinearMap.mem_range, Submodule.mem_map, Submodule.mem_comap, Submodule.mkQ_apply]
   constructor
   · rintro ⟨x, hx⟩
     obtain ⟨f, rfl⟩ := Submodule.Quotient.mk_surjective _ x
@@ -2907,7 +2909,7 @@ theorem range_lSpaceQuotientToAdeleBddQuotient {D₁ D₂ : Divisor K F} (hD : D
     have hdiag2 : (diagonalHom K F (f : F)) ∈ adeleBdd D₂ := diagonal_mem_adeleBdd_iff.mpr f.2
     have hsub : (α : Place K F → F) - diagonalHom K F (f : F) ∈ adeleBdd D₁ := by
       have hq := (Submodule.Quotient.eq _).mp hxeq.symm
-      simpa using hq
+      exact hq
     refine Submodule.mem_sup.mpr ⟨(α : Place K F → F) - diagonalHom K F (f : F), hsub,
       diagonalHom K F (f : F), diagonal_mem_globalSub _, ?_⟩
     abel
@@ -3342,7 +3344,7 @@ theorem exists_weilSmul_eq_of_riemannIndexFormula
     rw [hn]; push_cast [Int.natCast_natAbs]; ring_nf; omega
   have hndegP : (n : ℤ) ≤ (n : ℤ) * (P.deg : ℤ) := by
     nlinarith [Int.natCast_nonneg n]
-  have hndegP_pos : 0 < (n : ℤ) * (P.deg : ℤ) := by nlinarith
+  have hndegP_pos : 0 < (n : ℤ) * (P.deg : ℤ) := by linarith
 
   have hellD : ell D = 0 := ell_eq_zero_of_degree_neg (by rw [hdegD]; linarith)
 
@@ -3356,9 +3358,9 @@ theorem exists_weilSmul_eq_of_riemannIndexFormula
     rw [hdegWD] at h; exact h
 
   have hiDpos : 0 < (ell D : ℤ) - Divisor.degree D - 1 + (genus K F : ℤ) := by
-    rw [hellD, hdegD]; push_cast; nlinarith
+    rw [hellD, hdegD]; push_cast; linarith
   have hellWDpos : 0 < Divisor.degree (W - D) + 1 - (genus K F : ℤ) := by
-    rw [hdegWD]; nlinarith
+    rw [hdegWD]; linarith
   haveI := omegaSpace_finite_of_riemannIndexFormula hRI hiDpos
   haveI := lSpace_finite_of_riemannIndexFormula hRI hellWDpos
 
@@ -3366,7 +3368,7 @@ theorem exists_weilSmul_eq_of_riemannIndexFormula
     exact_mod_cast two_mul_ell_le_indexOfSpecialty W D hφ hμ hφ0 hcon
 
   rw [hiD] at hdbl
-  nlinarith
+  linarith
 
 theorem weilDifferentialRankOne_of_riemannIndexFormula
     [IsCurveOver K F] [HasCanonicalDivisor (K := K) (F := F)] [Nonempty (Place K F)]
@@ -3490,7 +3492,7 @@ theorem exists_weilSmul_eq_of_genusReached
     rw [hn]; push_cast [Int.natCast_natAbs]; ring_nf; omega
   have hndegP : (n : ℤ) ≤ (n : ℤ) * (P.deg : ℤ) := by nlinarith [Int.natCast_nonneg n]
 
-  have hellD : ell D = 0 := ell_eq_zero_of_degree_neg (by rw [hdegD]; nlinarith)
+  have hellD : ell D = 0 := ell_eq_zero_of_degree_neg (by rw [hdegD]; linarith)
 
   have hiD : (indexOfSpecialty D : ℤ) = (n : ℤ) * (P.deg : ℤ) - 1 + γ := by
     have hidx := (indexOfSpecialty_eq_of_genusReached h D).2
@@ -3507,7 +3509,7 @@ theorem exists_weilSmul_eq_of_genusReached
   have hdbl : (2 * ell (W - D) : ℤ) ≤ (indexOfSpecialty D : ℤ) := by
     exact_mod_cast two_mul_ell_le_indexOfSpecialty W D hφ hμ hφ0 hcon
   rw [hiD] at hdbl
-  nlinarith [habsγ.1, habsγ.2, habsW.1, habsW.2]
+  linarith [habsγ.1, habsγ.2, habsW.1, habsW.2]
 
 theorem weilDifferentialRankOne_of_genusReached
     {γ : ℤ} {D₀ : Divisor K F} (h : RiemannGenusReachedAt γ D₀) :
@@ -4027,7 +4029,7 @@ private theorem _root_.AlgebraicCurve.Place.exists_trace_residue_ne_zero [HasSep
   rw [ne_eq, LinearMap.ext_iff, not_forall] at htr
   obtain ⟨x, hx⟩ := htr
   obtain ⟨c, rfl⟩ := IsLocalRing.residue_surjective x
-  exact ⟨c, by simpa using hx⟩
+  exact ⟨c, hx⟩
 
 end Place
 p2m_export "AlgebraicCurve" "Place.exists_trace_residue_ne_zero"
@@ -4227,7 +4229,7 @@ theorem pow_mul_u_mem_lSpace_of_le {j m : ℕ} (hjm : j + P.c ≤ m) (i : Fin P.
   intro v
   have hBv : (0 : ℤ) ≤ P.B v := P.hB_eff v
   show ((j + P.c) • P.B) v ≤ (m • P.B) v
-  simp only [Finsupp.smul_apply, nsmul_eq_mul]
+  simp only [Finsupp.smul_apply]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hjm) hBv
 
 set_option maxHeartbeats 1600000 in
@@ -4330,7 +4332,7 @@ theorem PoleDivisorPackage.degree_sub_ell_le [IsCurveOver K F] [Nonempty (Place 
   have hD'le : D' ≤ m • P.B + Dz := by
     intro v
     have := hzmem v
-    simp only [Finsupp.add_apply, Finsupp.sub_apply, neg_sub] at this ⊢
+    simp only [Finsupp.add_apply, Finsupp.sub_apply] at this ⊢
     rw [hDzord]; linarith
 
   have hellshift : ell (m • P.B + Dz) = ell (m • P.B) :=

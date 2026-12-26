@@ -1,8 +1,14 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicFourier_fourierIntegral_fourierIntegral_eq
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicFourier_fourierIntegral_fourierIntegral_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instCountableOfNumberField_definitions
 
 open NumberField NumberField.AdelicFourier AutomorphicForm

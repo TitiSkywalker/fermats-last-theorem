@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_exists_coe_eq_jqModC_and_transcendental_and_finiteDimensional_and_isSeparable_x1FunctionFieldC
-import Theorems.Thm_ModularCurve_isKummerGenerator_hasseRootFn_x1FunctionFieldC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_exists_coe_eq_jqModC_and_transcendental_and_finiteDimensional_and_isSeparable_x1FunctionFieldC
+public import Theorems.Thm_ModularCurve_isKummerGenerator_hasseRootFn_x1FunctionFieldC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_coe_eq_jqModC_and_transcendental_and_finiteDimensional_and_isSeparable_igusaFunctionFieldX1C
 attribute [-instance] CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instFinite CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] CohCarrier.conjUpperMat_apply_11 CohCarrier.conjUpperMat_apply_10 CohCarrier.mem_Gamma0Upper CohCarrier.val_gamma0Units FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply ModularCurve.JH.torsionGaloisRep_apply TateModule.smul_apply TateModule.coe_mulP TateModule.proj_apply TateModule.coe_add TateModule.coe_sub WeierstrassCurve.tateModuleRepOfBasis_V TateModule.coe_zero TateModule.rep_apply WeierstrassCurve.tateModuleRep_V WeierstrassCurve.tateModuleRepOfBasis_ρ_apply GaloisRep.padicIntToRingLevel_apply TateModule.coe_neg WeierstrassCurve.tateModuleRep_ρ_apply GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq ModularCurve.qExpandAlgHomC_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL CohCarrier.Gen.dia.sizeOf_spec
@@ -137,11 +142,11 @@ theorem solution
   have hint : IsIntegral ↥F' α := by
     refine ⟨Polynomial.X ^ (p - 1) - Polynomial.C ⟨α ^ (p - 1), hαpow⟩, Polynomial.monic_X_pow_sub_C _ ?_, ?_⟩
     · exact Nat.sub_ne_zero_of_lt (Fact.out : p.Prime).one_lt
-    · simp [Polynomial.eval₂_sub, sub_eq_zero]
+    · simp [Polynomial.eval₂_sub]
   have hsepα : IsSeparable ↥F' α := by
     refine (Polynomial.separable_X_pow_sub_C (⟨α ^ (p - 1), hαpow⟩ : ↥F') hn ?_).of_dvd (minpoly.dvd _ _ ?_)
     · exact fun h => pow_ne_zero _ hα0 (congrArg Subtype.val h)
-    · simp [sub_eq_zero]
+    · simp
   haveI : IsScalarTower k ↥F' ↥(ModularCurve.igusaFunctionFieldX1C k M w) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have htop' : (F'⟮α⟯).restrictScalars k = ⊤ :=
     eq_top_of_generators_mem (K₀ := ModularCurve.x1FunctionFieldC k M) (a := w.hasseRootFn) rfl hle haL _

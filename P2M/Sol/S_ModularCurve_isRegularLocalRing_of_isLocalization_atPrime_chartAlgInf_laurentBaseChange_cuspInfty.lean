@@ -1,22 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_IsIntegrallyClosed_isRegularLocalRing_of_isLocalization_atPrime_of_ringHom_powerSeries_of_forall_minimalPrimes_le
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_ringHom_powerSeries_chartAlgInf_coe_eq_and_algebraMap_eq_coeff_zero
-import Theorems.Thm_ModularCurve_IgusaScheme_exists_mul_eq_natCast_mul_add_jInvChartInf_mul_of_coeff_zero_mem
-import Theorems.Thm_ModularCurve_IgusaScheme_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_chartAlg
-import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_full
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Theorems.Thm_IsIntegrallyClosed_isRegularLocalRing_of_isLocalization_atPrime_of_ringHom_powerSeries_of_forall_minimalPrimes_le
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_ringHom_powerSeries_chartAlgInf_coe_eq_and_algebraMap_eq_coeff_zero
+public import Theorems.Thm_ModularCurve_IgusaScheme_exists_mul_eq_natCast_mul_add_jInvChartInf_mul_of_coeff_zero_mem
+public import Theorems.Thm_ModularCurve_IgusaScheme_finiteType_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_chartAlg
+public import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_full
+public import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isRegularLocalRing_of_isLocalization_atPrime_chartAlgInf_laurentBaseChange_cuspInfty
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.qExpandAlgHomC_apply ModularCurve.jqNModC_one ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.coe_frobeniusModL ModularCurve.coe_frobeniusDegZeroPullbackModL ModularCurve.coe_frobeniusDegZeroPushforwardModL AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring
@@ -595,8 +596,8 @@ theorem exists_pow_mul_jqN_mem (d : ℕ) [NeZero d] (hd : d ∣ M) :
     rw [map_zero, Polynomial.eval₂_map, Polynomial.hom_eval₂]
     have hcomp : ((modularFunctionFieldFull M).subtype).comp
         ((algebraMap ↥(Algebra.adjoin Zp ({jFull M, (jFull M)⁻¹} : Set F)) F).comp θ) = evalAtJ := by
-      refine Polynomial.ringHom_ext (fun a => by simp [θ]) ?_
-      simp [θ, evalAtJ]
+      refine Polynomial.ringHom_ext (fun a => by simp) ?_
+      simp [θ]
       rfl
     rw [hcomp]
     exact Φ.eval_eq_zero
@@ -610,7 +611,7 @@ theorem exists_frac_B0 (f : F) : ∃ b t : B0, t ≠ 0 ∧ f * (t : F) = b := by
   suffices h : ∀ w ∈ Subfield.closure (Set.range (algebraMap ℚ (LaurentSeries ℚ)) ∪ divisorExpansions M),
       ∃ b t : B0, t ≠ 0 ∧ w * ((t : F) : LaurentSeries ℚ) = ((b : F) : LaurentSeries ℚ) by
     obtain ⟨b, t, ht, h⟩ := h _ hf
-    exact ⟨b, t, ht, Subtype.ext (by simpa using h)⟩
+    exact ⟨b, t, ht, Subtype.ext (h)⟩
   intro w hw
   induction hw using Subfield.closure_induction with
   | mem y hy =>
@@ -619,7 +620,7 @@ theorem exists_frac_B0 (f : F) : ∃ b t : B0, t ≠ 0 ∧ f * (t : F) = b := by
       have h1 : algebraMap ℚ (LaurentSeries ℚ) c * (c.den : LaurentSeries ℚ) = (c.num : LaurentSeries ℚ) := by
         rw [← map_natCast (algebraMap ℚ (LaurentSeries ℚ)), ← map_intCast (algebraMap ℚ (LaurentSeries ℚ)),
           ← map_mul, Rat.mul_den_eq_num]
-      simpa using h1
+      exact h1
     · haveI := hd0
       obtain ⟨n, hn⟩ := exists_pow_mul_jqN_mem M p d hd
       refine ⟨⟨_, hn⟩, jInvChartInf M p ^ n, pow_ne_zero _ (fun h => ?_), ?_⟩
@@ -632,7 +633,7 @@ theorem exists_frac_B0 (f : F) : ∃ b t : B0, t ≠ 0 ∧ f * (t : F) = b := by
     obtain ⟨b, t, ht, h⟩ := hx
     obtain ⟨b', t', ht', h'⟩ := hy
     refine ⟨b * t' + b' * t, t * t', mul_ne_zero ht ht', ?_⟩
-    simp only [Subalgebra.coe_add, Subalgebra.coe_mul]
+    simp only [Subalgebra.coe_add]
     push_cast
     linear_combination ((t' : F) : LaurentSeries ℚ) * h + ((t : F) : LaurentSeries ℚ) * h'
   | neg x _ hx =>
@@ -645,13 +646,13 @@ theorem exists_frac_B0 (f : F) : ∃ b t : B0, t ≠ 0 ∧ f * (t : F) = b := by
     · refine ⟨0, 1, one_ne_zero, ?_⟩
       have hx0 : x = 0 := by
         have ht0 : ((t : F) : LaurentSeries ℚ) ≠ 0 := by
-          intro h0; apply ht; exact Subtype.ext (Subtype.ext (by simpa using h0))
+          intro h0; apply ht; exact Subtype.ext (Subtype.ext (h0))
         have : x * ((t : F) : LaurentSeries ℚ) = 0 := by rw [h, hb]; simp
         exact (mul_eq_zero.mp this).resolve_right ht0
       simp [hx0]
     · refine ⟨t, b, hb, ?_⟩
       have hb0 : ((b : F) : LaurentSeries ℚ) ≠ 0 := by
-        intro h0; apply hb; exact Subtype.ext (Subtype.ext (by simpa using h0))
+        intro h0; apply hb; exact Subtype.ext (Subtype.ext (h0))
       have hx0 : x ≠ 0 := by rintro rfl; rw [zero_mul] at h; exact hb0 h.symm
       exact ((eq_inv_mul_iff_mul_eq₀ hx0).mpr h).symm
   | mul x y _ _ hx hy =>
@@ -669,7 +670,7 @@ theorem exists_frac_Bp (y : ↥KL) : ∃ x t : ↥(Bp M p L A), t ≠ 0 ∧ y * 
       (⇑(coeffEmb L) '' ((modularFunctionFieldFull M : IntermediateField ℚ (LaurentSeries ℚ)) : Set (LaurentSeries ℚ)))),
       ∃ x t : ↥(Bp M p L A), t ≠ 0 ∧ w * ((t : ↥KL) : Λ) = ((x : ↥KL) : Λ) by
     obtain ⟨x, t, ht, h⟩ := h _ hy
-    exact ⟨x, t, ht, Subtype.ext (by simpa using h)⟩
+    exact ⟨x, t, ht, Subtype.ext (h)⟩
   have hinjA : Function.Injective (algebraMap A ↥(Bp M p L A)) := by
     intro a b hab
     have := congrArg (fun z : ↥(Bp M p L A) => ((z : ↥KL) : Λ)) hab
@@ -688,7 +689,7 @@ theorem exists_frac_Bp (y : ↥KL) : ∃ x t : ↥(Bp M p L A), t ≠ 0 ∧ y * 
     · obtain ⟨b, t, ht, hbt⟩ := exists_frac_B0 M p ⟨f, hf⟩
       refine ⟨phip M p L A b, phip M p L A t, fun h => ht ?_, ?_⟩
       · have := congrArg (fun z : ↥(Bp M p L A) => ((z : ↥KL) : Λ)) h
-        simp only [coe_phip, coe_phi0, ZeroMemClass.coe_zero] at this
+        simp only [coe_phip, coe_phi0] at this
         apply Subtype.ext; apply Subtype.ext
         ext k
         have hk := congrArg (fun z : Λ => z.coeff k) this
@@ -700,7 +701,7 @@ theorem exists_frac_Bp (y : ↥KL) : ∃ x t : ↥(Bp M p L A), t ≠ 0 ∧ y * 
     obtain ⟨b, t, ht, h⟩ := hx
     obtain ⟨b', t', ht', h'⟩ := hy
     refine ⟨b * t' + b' * t, t * t', mul_ne_zero ht ht', ?_⟩
-    simp only [Subalgebra.coe_add, Subalgebra.coe_mul]
+    simp only [Subalgebra.coe_mul]
     push_cast
     linear_combination ((t' : ↥KL) : Λ) * h + ((t : ↥KL) : Λ) * h'
   | neg x _ hx =>
@@ -713,13 +714,13 @@ theorem exists_frac_Bp (y : ↥KL) : ∃ x t : ↥(Bp M p L A), t ≠ 0 ∧ y * 
     · refine ⟨0, 1, one_ne_zero, ?_⟩
       have hx0 : x = 0 := by
         have ht0 : ((t : ↥KL) : Λ) ≠ 0 := by
-          intro h0; apply ht; exact Subtype.ext (Subtype.ext (by simpa using h0))
+          intro h0; apply ht; exact Subtype.ext (Subtype.ext (h0))
         have : x * ((t : ↥KL) : Λ) = 0 := by rw [h, hb]; simp
         exact (mul_eq_zero.mp this).resolve_right ht0
       simp [hx0]
     · refine ⟨t, b, hb, ?_⟩
       have hb0 : ((b : ↥KL) : Λ) ≠ 0 := by
-        intro h0; apply hb; exact Subtype.ext (Subtype.ext (by simpa using h0))
+        intro h0; apply hb; exact Subtype.ext (Subtype.ext (h0))
       have hx0 : x ≠ 0 := by rintro rfl; rw [zero_mul] at h; exact hb0 h.symm
       exact ((eq_inv_mul_iff_mul_eq₀ hx0).mpr h).symm
   | mul x y _ _ hx hy =>
@@ -799,7 +800,7 @@ theorem not_mem_of_not_mem (P P' : Ideal B) [P.IsPrime] [P'.IsPrime] (hP : P ≤
     rw [hx0, ZeroMemClass.coe_zero, mul_eq_zero, inv_eq_zero] at hxt
     rcases hxt with h | h
     · exact hb0 h
-    · exact ht (Subtype.ext (by simpa using h))
+    · exact ht (Subtype.ext (h))
   obtain ⟨a, x₁, tx, htx, hx₁, hfx⟩ := exists_factor M p L A j hAp hj h𝔫 ϖ hϖ x hx0
   obtain ⟨c, t₁, tt, htt, ht₁, hft⟩ := exists_factor M p L A j hAp hj h𝔫 ϖ hϖ t ht
 
@@ -810,9 +811,9 @@ theorem not_mem_of_not_mem (P P' : Ideal B) [P.IsPrime] [P'.IsPrime] (hP : P ≤
   have key : ((uB : B) : ↥KL) ^ c * (t₁ : ↥KL) * (tx : ↥KL) =
       (b : ↥KL) * (((uB : B) : ↥KL) ^ a * (x₁ : ↥KL) * (tt : ↥KL)) := by
     have e1 : (x : ↥KL) * (tx : ↥KL) = ((u' : ↥(Bp M p L A)) : ↥KL) ^ a * (x₁ : ↥KL) := by
-      have := congrArg (fun z : ↥(Bp M p L A) => (z : ↥KL)) hfx; simpa using this
+      have := congrArg (fun z : ↥(Bp M p L A) => (z : ↥KL)) hfx; exact this
     have e2 : (t : ↥KL) * (tt : ↥KL) = ((u' : ↥(Bp M p L A)) : ↥KL) ^ c * (t₁ : ↥KL) := by
-      have := congrArg (fun z : ↥(Bp M p L A) => (z : ↥KL)) hft; simpa using this
+      have := congrArg (fun z : ↥(Bp M p L A) => (z : ↥KL)) hft; exact this
     rw [huK]
     have e3 : (b : ↥KL)⁻¹ * (t : ↥KL) = (x : ↥KL) := hxt
     have e4 : (t : ↥KL) = (b : ↥KL) * (x : ↥KL) := by
@@ -835,7 +836,7 @@ theorem not_mem_of_not_mem (P P' : Ideal B) [P.IsPrime] [P'.IsPrime] (hP : P ≤
     have hB : b * (uB ^ (a - c) * incl M p L A j hAp hj x₁ * incl M p L A j hAp hj tt) =
         incl M p L A j hAp hj t₁ * incl M p L A j hAp hj tx := by
       apply Subtype.ext
-      simpa using key'
+      exact key'
     intro hbP
     have hmem : incl M p L A j hAp hj t₁ * incl M p L A j hAp hj tx ∈ P := by
       rw [← hB]; exact Ideal.mul_mem_right _ _ hbP
@@ -856,7 +857,7 @@ theorem not_mem_of_not_mem (P P' : Ideal B) [P.IsPrime] [P'.IsPrime] (hP : P ≤
     have hB : uB ^ (c - a) * incl M p L A j hAp hj t₁ * incl M p L A j hAp hj tx =
         b * (incl M p L A j hAp hj x₁ * incl M p L A j hAp hj tt) := by
       apply Subtype.ext
-      simpa using key'
+      exact key'
     have hlhs : uB ^ (c - a) * incl M p L A j hAp hj t₁ * incl M p L A j hAp hj tx ∈ P' := by
       refine Ideal.mul_mem_right _ _ (Ideal.mul_mem_right _ _ ?_)
       obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.sub_ne_zero_of_lt hac)

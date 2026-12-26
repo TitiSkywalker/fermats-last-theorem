@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SiegelCoordinates
+public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_Measure_exists_isHaarMeasure_GL_two_real_eq_smul_map_iwasawa
 
 set_option autoImplicit false
@@ -206,7 +212,7 @@ private theorem borelHaar₃_prod_haarRowIso_ne_zero :
           (Set.univ ×ˢ Set.Ioi (0:ℝ) ×ˢ Set.Ioi (0:ℝ)) := by
       rw [Measure.restrict_apply_self]
       exact (isOpen_univ.prod (isOpen_Ioi.prod isOpen_Ioi)).measure_pos volume
-        ⟨(0, 1, 1), by simp [Set.mem_prod, Set.mem_Ioi]⟩
+        ⟨(0, 1, 1), by simp [Set.mem_Ioi]⟩
     refine lt_of_lt_of_le hreg (measure_mono ?_)
     rintro ⟨x, y, t⟩ ⟨_, hy, ht⟩
     simp only [Set.mem_setOf_eq, ne_eq, ENNReal.ofReal_eq_zero, not_le]
@@ -305,8 +311,7 @@ private theorem isRowIsometry_iwasawaKpartGL (h : GL (Fin 2) ℝ) :
     rw [hdetabs]; field_simp
   ·
     rw [hKval]
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
       Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs,
       ← hh00, ← hh01, ← hh10, ← hh11, zero_mul, zero_add]
 
@@ -430,7 +435,7 @@ private theorem map_upperHalfPlaneCoords_volume :
     rw [UpperHalfPlane.range_coe,
       Complex.measurableEquivRealProd.image_eq_preimage_symm]
     ext ⟨x, y⟩
-    simp [UpperHalfPlane.upperHalfPlaneSet, Complex.measurableEquivRealProd_symm_apply]
+    simp [Complex.measurableEquivRealProd_symm_apply]
 
   unfold hypHaar₂
   refine Measure.ext_of_lintegral _ (fun φ hφ => ?_)
@@ -535,7 +540,7 @@ private theorem iwasawaKpart_of_val_smul (h₁ h₂ : GL (Fin 2) ℝ) {c : ℝ} 
   have hrow : rowNormSq (h₁ : Matrix (Fin 2) (Fin 2) ℝ)
       = c ^ 2 * rowNormSq (h₂ : Matrix (Fin 2) (Fin 2) ℝ) := by
     unfold rowNormSq
-    simp only [heq, Matrix.smul_apply, smul_eq_mul, norm_mul, mul_pow,
+    simp only [heq, Matrix.smul_apply, norm_mul, mul_pow,
       Real.norm_eq_abs, sq_abs]
     ring
   have hX : iwasawaX h₁ = iwasawaX h₂ := by
@@ -583,7 +588,7 @@ private theorem iwasawaT_mul_borelFactor (g : GL (Fin 2) ℝ) (z : ℍ) {t : ℝ
     simp only [Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one,
-      mul_zero, add_zero, mul_one, norm_mul, mul_pow, Real.norm_eq_abs, sq_abs, abs_of_pos ht]
+      mul_zero, add_zero, mul_one, norm_mul, mul_pow, Real.norm_eq_abs, sq_abs]
     rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]
     simp only [UpperHalfPlane.denom, Complex.add_re, Complex.mul_re, Complex.ofReal_re,
       Complex.ofReal_im, zero_mul, sub_zero, Complex.add_im, Complex.mul_im,
@@ -627,7 +632,7 @@ private theorem iwasawaX_mul_borelFactor (g : GL (Fin 2) ℝ) (z : ℍ) {t : ℝ
     unfold topRowDotBottom
     simp only [Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one,
+      Matrix.cons_val_fin_one,
       mul_zero, add_zero, mul_one]
     simp only [UpperHalfPlane.num, UpperHalfPlane.denom, Complex.add_re, Complex.mul_re,
       Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero, Complex.add_im, Complex.mul_im,

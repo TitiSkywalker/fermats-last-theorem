@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_exists_polynomial_rep_of_injective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_exists_polynomial_rep_of_injective_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_forall_eq_equivOfVariableChangeEq_of_comp_eq_id
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ theorem ringHom_ext_CXY {T : Type*} [Semiring T] {φ ψ : S[X][Y] →+* T}
     (hC : ∀ c, φ (C (C c)) = ψ (C (C c))) (hX : φ (C X) = ψ (C X)) (hY : φ Y = ψ Y) : φ = ψ :=
   Polynomial.ringHom_ext (fun p => by
     have : φ.comp C = ψ.comp C :=
-      Polynomial.ringHom_ext (fun c => by simpa using hC c) (by simpa using hX)
+      Polynomial.ringHom_ext (fun c => hC c) (hX)
     exact RingHom.congr_fun this p) hY
 
 theorem evalEval_substXY (P Q G : S[X][Y]) (x y : S) :
@@ -110,7 +115,7 @@ theorem natDegree_norm_smul_basis_zero (E : Affine k) (p : k[X]) :
     (Algebra.norm k[X] (p • (1 : E.CoordinateRing) + (0 : k[X]) • CoordinateRing.mk E Y)).natDegree =
       2 * p.natDegree := by
   rw [Affine.CoordinateRing.norm_smul_basis]
-  simp [natDegree_pow]
+  simp
 
 theorem shape_of_natDegree_norm_eq_two (E : Affine k) {p q : k[X]}
     (h : (Algebra.norm k[X] (p • (1 : E.CoordinateRing) + q • CoordinateRing.mk E Y)).natDegree = 2) :
@@ -336,7 +341,7 @@ theorem finite_setOf_equation (x : k) : {y : k | E.Equation x y}.Finite := by
     (WeierstrassCurve.Affine.monic_polynomial.map _).ne_zero
   refine (Polynomial.finite_setOf_isRoot hne).subset ?_
   intro y hy
-  simp only [Set.mem_setOf_eq, IsRoot.def, map_evalRingHom_eval]
+  simp only [IsRoot.def, map_evalRingHom_eval]
   exact hy
 
 theorem finite_not_good {B : Set k} (hB : B.Finite) : {P : E.Point | ¬ Good E B P}.Finite := by
@@ -349,11 +354,11 @@ theorem finite_not_good {B : Set k} (hB : B.Finite) : {P : E.Point | ¬ Good E B
     rfl
   refine hfin.subset ?_
   intro P hP
-  simp only [Set.mem_setOf_eq, Good, not_exists, not_and, not_not] at hP
+  simp only [Good, not_exists, not_and, not_not] at hP
   rcases P with _ | ⟨x, y, h⟩
   · exact Set.mem_insert _ _
   · refine Set.mem_insert_of_mem _ ?_
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion]
     exact ⟨x, hP x y h rfl, y, h.left, h, rfl⟩
 
 theorem infinite_point [IsAlgClosed k] [E.IsElliptic] : Infinite E.Point := by
@@ -439,8 +444,7 @@ theorem mk_subst_lin (hinj : Function.Injective u) (hc : ∀ P, u' (u P) = P)
       (lin pX' qX').evalEval ((lin pX qX).evalEval x y) ((lin pY qY).evalEval x y) = x ∧
         (lin pY' qY').evalEval ((lin pX qX).evalEval x y) ((lin pY qY).evalEval x y) = y := by
     intro x y hxy hx
-    simp only [badSet, Set.mem_union, Set.mem_image, Set.mem_preimage, Set.mem_setOf_eq,
-      not_or, not_exists, not_and] at hx
+    simp only [badSet, Set.mem_union, Set.mem_image, Set.mem_preimage, not_or, not_exists, not_and] at hx
     obtain ⟨hxB, hx2⟩ := hx
     obtain ⟨h', hu⟩ := hrep.eval_lin hxy hxB
     have hgood : Good E' B' (u (.some x y hxy)) := by

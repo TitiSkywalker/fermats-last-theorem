@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ArtinL_Abelian
-import P2M.Util
-import P2M.Sol.S_ArtinL_Abelian_exists_inertia_pow_eq_map_conj_ramificationGroup_of_under_eq
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_Abelian
+public import P2M.Util
+public import P2M.Sol.S_ArtinL_Abelian_exists_inertia_pow_eq_map_conj_ramificationGroup_of_under_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

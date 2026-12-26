@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GaloisRep_StrictOrdinary
-import Definitions.Def_GroupCohomology_TangentSpace
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GroupCohomology_ContinuousH1
-import Theorems.Thm_ExtCitation_liesOverPrime_primeLocalPlace
-import Theorems.Thm_GaloisRepAdic_isLocallyConstant_dualLiftToCochain_and_eq_zero_of_isUnramifiedAt
-import Theorems.Thm_groupCohomology_finrank_continuousClasses_ofChar_cycloChar_eq_two_of_primeLocal
-import Theorems.Thm_FreyPackage_exists_inertia_cycloPinned_ne_one_v2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GaloisRep_StrictOrdinary
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Theorems.Thm_ExtCitation_liesOverPrime_primeLocalPlace
+public import Theorems.Thm_GaloisRepAdic_isLocallyConstant_dualLiftToCochain_and_eq_zero_of_isUnramifiedAt
+public import Theorems.Thm_groupCohomology_finrank_continuousClasses_ofChar_cycloChar_eq_two_of_primeLocal
+public import Theorems.Thm_FreyPackage_exists_inertia_cycloPinned_ne_one_v2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_exists_submodule_finrank_le_invariants_add_one_mem_of_isStrictOrdinaryAt
 attribute [-instance] groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral
 attribute [-simp] groupCohomology.Kummer.coe_kummerCocycleRoots groupCohomology.Kummer.mem_powerSubgroup_iff groupCohomology.Kummer.val_smul_units groupCohomology.Kummer.kummerHom_apply groupCohomology.Kummer.coe_smul_rootsOfUnity compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Affine.mem_fibSet WeierstrassCurve.Affine.pointHom_mk_C_C
@@ -69,8 +74,7 @@ lemma repr_π₀ (v : ρA.V) (i : Fin 2) : bbar.repr (π₀ ρbar ρA b bbar v) 
   · intro h; exact absurd (Finset.mem_univ i) h
 
 lemma repr_π₁ (v : ρA.V) (i : Fin 2) : bbar.repr (π₁ ρbar ρA b bbar v) i = (b.repr v i).snd := by
-  simp only [π₁, map_sum, map_smul, Module.Basis.repr_self, Finsupp.smul_single, smul_eq_mul, mul_one,
-    Finset.sum_apply']
+  simp only [π₁, map_sum, map_smul, Module.Basis.repr_self, Finsupp.smul_single, smul_eq_mul, Finset.sum_apply']
   rw [Finset.sum_eq_single i]
   · simp
   · intro j _ hji; simp [hji]

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Theorems.Thm_AutomorphicForm_SatakeCombination_sum_slotCoeff_mul_unipotentMoment_eq_mul_laurentCoeff_zero
-import Theorems.Thm_AutomorphicForm_SatakeCombination_sum_slotCoeff_mul_unipotentEdgeMoment_eq_mul_sum_laurentCoeff_edge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Theorems.Thm_AutomorphicForm_SatakeCombination_sum_slotCoeff_mul_unipotentMoment_eq_mul_laurentCoeff_zero
+public import Theorems.Thm_AutomorphicForm_SatakeCombination_sum_slotCoeff_mul_unipotentEdgeMoment_eq_mul_sum_laurentCoeff_edge
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_sum_slotFamilyCoeff_mul_unipotentMoments_eq_mul_sum_laurentCoeff_add_sum_laurentCoeff_edge
 
 set_option autoImplicit false
@@ -305,7 +310,7 @@ theorem solution
   simp only [lin]
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum]
 
-  simp only [hA, hB, hG0, hGE] at e1 e2 fin hg0
+  simp only [hA, hB, hGE] at e1 e2 fin hg0
   simp only [hg] at r1 r2 fin hg0
   rw [e1, e2, r1]
   simp only [r2, fin]

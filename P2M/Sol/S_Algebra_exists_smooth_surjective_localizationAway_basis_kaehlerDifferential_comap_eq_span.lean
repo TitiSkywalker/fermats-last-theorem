@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_Algebra_exists_isStandardSmooth_surjective_localizationAway_basis_kaehlerDifferential_of_basis_residueField
-import Theorems.Thm_Algebra_exists_notMem_map_ker_eq_bot_of_surjective_of_isSmoothAt_of_finrank_le
-import Theorems.Thm_Module_FinitePresentation_exists_notMem_basis_localizedModule_of_basis_residueField_tensor
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_exists_isStandardSmooth_surjective_localizationAway_basis_kaehlerDifferential_of_basis_residueField
+public import Theorems.Thm_Algebra_exists_notMem_map_ker_eq_bot_of_surjective_of_isSmoothAt_of_finrank_le
+public import Theorems.Thm_Module_FinitePresentation_exists_notMem_basis_localizedModule_of_basis_residueField_tensor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_smooth_surjective_localizationAway_basis_kaehlerDifferential_comap_eq_span
 
 set_option autoImplicit false
@@ -78,8 +83,8 @@ theorem exists_b0 {R : Type u} [CommRing R] {A : Type u} [CommRing A] [Algebra R
   refine ⟨r, n, yb, zb, fun j => hbJJ (eJ.symm j).2, ⟨B₀.reindex e'.symm, fun i => ?_⟩, fun z hz => ?_⟩
   · rw [Module.Basis.reindex_apply, Equiv.symm_symm, Module.Basis.mk_apply]
     rcases i with i | j
-    · simp [e', yb, v, Equiv.Set.sumDiffSubset_apply_inr]
-    · simp [e', zb, v, Equiv.Set.sumDiffSubset_apply_inl]
+    · simp [e', yb, v]
+    · simp [e', zb, v]
   · have h1 : v z ∈ Submodule.span κ (v '' bJ) := hJspan ⟨z, hz, rfl⟩
     refine Submodule.span_mono ?_ h1
     rintro _ ⟨x, hx, rfl⟩
@@ -157,7 +162,7 @@ private theorem _root_.J3S1.fibreBasis
   let b₁ : Module.Basis (Fin r ⊕ Fin n) 𝔮.ResidueField (𝔮.ResidueField ⊗[(A ⧸ J)] ((A ⧸ J) ⊗[A] Ω[A⁄R])) := (Algebra.TensorProduct.basis 𝔮.ResidueField b₀).map (e1.trans e2)
   have hb₁ : ∀ i, b₁ i = (1 : 𝔮.ResidueField) ⊗ₜ[(A ⧸ J)] ((1 : (A ⧸ J)) ⊗ₜ[A] D R A (Sum.elim yb zb i)) := by
     intro i
-    simp only [b₁, Module.Basis.map_apply, Algebra.TensorProduct.basis_apply, hb₀, LinearEquiv.trans_apply, e1, e2]
+    simp only [b₁, Module.Basis.map_apply, Algebra.TensorProduct.basis_apply, hb₀, LinearEquiv.trans_apply, e1]
     rw [TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul, one_smul,
       TensorProduct.AlgebraTensorModule.cancelBaseChange_symm_tmul]
   refine ⟨r, n, yb, zb, hzb, ⟨b₀, hb₀⟩, ⟨b₁, hb₁⟩, ?_⟩
@@ -178,7 +183,7 @@ private theorem _root_.J3S1.fibreBasis
         ((e1.trans e2).toLinearMap.restrictScalars 𝔭.ResidueField) ∘ₗ (TensorProduct.mk 𝔭.ResidueField 𝔮.ResidueField (𝔭.ResidueField ⊗[A] Ω[A⁄R]) 1)
       have hφ : ∀ a : A, φ ((1 : 𝔭.ResidueField) ⊗ₜ[A] D R A a) = (1 : 𝔮.ResidueField) ⊗ₜ[(A ⧸ J)] ((1 : (A ⧸ J)) ⊗ₜ[A] D R A a) := fun a => by
         simp only [φ, LinearMap.comp_apply, TensorProduct.mk_apply, LinearMap.restrictScalars_apply, LinearEquiv.coe_coe,
-          LinearEquiv.trans_apply, e1, e2]
+          LinearEquiv.trans_apply, e1]
         rw [TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul, one_smul,
           TensorProduct.AlgebraTensorModule.cancelBaseChange_symm_tmul]
       have h1 := Submodule.mem_map_of_mem (f := φ) (hJ z z.2)
@@ -446,7 +451,7 @@ theorem quot_smooth
       intro a c
       obtain ⟨s, rfl⟩ := hk_surj a
       obtain ⟨c, rfl⟩ := Ideal.Quotient.mk_surjective c
-      simp only [AlgHom.comp_apply, AlgHom.id_apply]
+      simp only [AlgHom.comp_apply]
       have hsplit : algebraMap R (IsLocalRing.ResidueField R) s ⊗ₜ[R] (Ideal.Quotient.mk I c) =
           algebraMap R ((IsLocalRing.ResidueField R) ⊗[R] (C ⧸ I)) s *
             ((1 : (IsLocalRing.ResidueField R)) ⊗ₜ[R] Ideal.Quotient.mk I c) := by
@@ -627,7 +632,7 @@ theorem linearIndependent_of_semilinear
   have h := congrArg j hg
   rw [map_sum, map_zero] at h
   simp_rw [hj] at h
-  have := hv s (fun i => σ (g i)) (by simpa using h) i hi
+  have := hv s (fun i => σ (g i)) (h) i hi
   exact hσ ((show σ (g i) = 0 from this).trans (map_zero σ).symm)
 
 set_option maxHeartbeats 6400000 in

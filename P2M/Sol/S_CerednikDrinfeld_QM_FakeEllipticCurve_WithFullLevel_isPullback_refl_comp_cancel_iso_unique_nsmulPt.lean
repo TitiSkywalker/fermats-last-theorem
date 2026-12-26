@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_of_exists_comp_eq_of_isPullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_of_exists_comp_eq_of_isPullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_isPullback_refl_comp_cancel_iso_unique_nsmulPt
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ def castPt {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingC
 theorem castPt_injective {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {T : Scheme.{u}}
     {s s' : T ⟶ Spec (CommRingCat.of R)} (h : s = s') {P Q : SchemeHomOver s f} (hPQ : castPt h P = castPt h Q) :
     P = Q :=
-  Subtype.ext (by simpa [castPt] using congrArg Subtype.val hPQ)
+  Subtype.ext (by simpa using congrArg Subtype.val hPQ)
 
 theorem one_castPt {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
     {T : Scheme.{u}} {s s' : T ⟶ Spec (CommRingCat.of R)} (h : s = s') :
@@ -137,7 +142,7 @@ theorem comp_nsmulPt_of_comp_eq (X : SchemeHomOver (𝟙 (Spec (CommRingCat.of S
     Subtype.ext h
   have h1 := congrArg Subtype.val (gPt_nsmul hg hmul (𝟙 _) k Y)
   rw [hY, nsmulPt_castPt, ← nsmulPt_natural] at h1
-  simpa using h1
+  exact h1
 
 end Square
 

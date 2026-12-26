@@ -1,10 +1,13 @@
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
-import P2M.Util
-import P2M.Sol.S_CohCarrier_exists_linearEquiv_tensorProduct_H1_tmul_eq_and_heckeTL_baseChange_and_map_parabolicHoms
+module
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_ModularCurve_PeriodMap
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_exists_linearEquiv_tensorProduct_H1_tmul_eq_and_heckeTL_baseChange_and_map_parabolicHoms
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

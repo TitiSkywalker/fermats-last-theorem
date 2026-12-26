@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial_of_qcqs
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_of_iSup_eq_top
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_baseChange_of_isPullback
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_locallyQuasiFinite_of_forall_exists_eq_sum_smul
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial_of_qcqs
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_of_iSup_eq_top
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_baseChange_of_isPullback
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_locallyQuasiFinite_of_forall_exists_eq_sum_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_of_forall_mem_finset_away
 
 set_option autoImplicit false
@@ -38,7 +42,7 @@ theorem app_naturality {M N : X.Modules} (φ : M ⟶ N) {U V : X.Opens} (i : U �
     N.presheaf.map i.op (φ.app V m) = φ.app U (M.presheaf.map i.op m) := by
   have h := PresheafOfModules.Hom.naturality φ.val i.op
   have h' := LinearMap.congr_fun (congrArg ModuleCat.Hom.hom h) m
-  simp only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply] at h'
+  simp only [ModuleCat.hom_comp, Function.comp_apply] at h'
   exact h'.symm
 
 theorem subsingleton_sections_bot (M : X.Modules) : Subsingleton (Γ(M, (⊥ : X.Opens)) : Type u) := by
@@ -160,7 +164,7 @@ theorem appTop_pg_gX :
   congr 1
   have := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap R (Localization.Away g)))
   have h2 := RingHom.congr_fun (congrArg CommRingCat.Hom.hom this) g
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h2
+  simp only [RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h2
   exact h2.symm
 
 theorem isUnit_appTop_pg_gX : IsUnit ((pg f g).appTop (gX f g)) := by
@@ -189,8 +193,8 @@ theorem exists_clear (hinv : Scheme.Modules.IsInvertible M) [CompactSpace X] [Qu
     (t : Γ(M, Ug f g)) :
     ∃ (n : ℕ) (m : Γ(M, ⊤)), M.presheaf.map (homOfLE (X.basicOpen_le (gX f g))).op m
       = X.presheaf.map (homOfLE (X.basicOpen_le (gX f g))).op (gX f g ^ n) • t := by
-  have hU : IsCompact (((⊤ : X.Opens)) : Set X) := by simpa using isCompact_univ
-  have hU' : IsQuasiSeparated (((⊤ : X.Opens)) : Set X) := by simpa using isQuasiSeparated_univ
+  have hU : IsCompact (((⊤ : X.Opens)) : Set X) := isCompact_univ
+  have hU' : IsQuasiSeparated (((⊤ : X.Opens)) : Set X) := isQuasiSeparated_univ
   exact (Scheme.Modules.isLocalization_basicOpen_of_locallyTrivial_of_qcqs M hinv.exists_trivialization hU hU'
     (gX f g)).1 t
 
@@ -265,7 +269,7 @@ theorem exists_descend (i : Fin (N' + 1)) :
         ((Scheme.Modules.pullback (pg f g)).obj M).presheaf.map (homOfLE (le_top : W' ≤ ⊤)).op (𝔓.σ i) := by
     have := congrArg (((Scheme.Modules.pullback (pg f g)).obj M).presheaf.map (homOfLE hle).op) key
     rw [Scheme.Modules.map_smul] at this
-    simp only [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp] at this
+    simp only [← ConcreteCategory.comp_apply, ← Functor.map_comp] at this
     exact this
   have hunit : IsUnit ((Limits.pullback f (Sg g)).presheaf.map (homOfLE hle).op
       ((pg f g).app (Ug f g) (X.presheaf.map (homOfLE (X.basicOpen_le (gX f g))).op (gX f g ^ n)))) := by
@@ -415,7 +419,7 @@ theorem finiteBySections : Scheme.Modules.FiniteBySections M f := by
           have := res_app_res f g (nn ⟨g, hg⟩ i) (le_rfl : (pg f g) ⁻¹ᵁ Ug f g ≤ (pg f g) ⁻¹ᵁ Ug f g)
           rw [show homOfLE (le_rfl : (pg f g) ⁻¹ᵁ Ug f g ≤ (pg f g) ⁻¹ᵁ Ug f g) = 𝟙 _ from rfl, op_id,
             CategoryTheory.Functor.map_id] at this
-          simpa using this
+          exact this
         rw [hB, ← map_pow, ← map_mul, hc₀, map_one, one_smul]
       · intro k _ hk
         rw [Pi.single_eq_of_ne hk, map_zero, map_zero, zero_smul]

@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Theorems.Thm_ClassGroup_exists_finset_forall_exists_mk0_eq_of_dvd
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Theorems.Thm_ClassGroup_exists_finset_forall_exists_mk0_eq_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_finset_forall_exists_mem_valued_eq_max_and_contentHomFin_mul_sq_eq
 
 open IsDedekindDomain NumberField NumberField.AdelicLevel AutomorphicForm
@@ -109,7 +114,7 @@ private theorem exists_row_combination
     ((g⁻¹ : Matrix.GeneralLinearGroup (Fin 2) (FiniteAdeleRing (𝓞 F) F)) :
       Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 1 1, ?_⟩
   have h := congrFun (congrFun (Units.mul_inv g) 1) 1
-  simpa [Matrix.mul_apply, Fin.sum_univ_two] using h
+  simpa [Matrix.mul_apply] using h
 
 private theorem max_mul_exp_ne_zero {α β : WithZero (Multiplicative ℤ)} (hαβ : max α β ≠ 0) (m : ℤ) :
     max (α * WithZero.exp m) β ≠ 0 := by

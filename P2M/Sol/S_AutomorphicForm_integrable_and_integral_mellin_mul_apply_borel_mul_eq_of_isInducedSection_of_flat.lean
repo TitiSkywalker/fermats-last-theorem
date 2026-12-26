@@ -1,10 +1,14 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_AdelicHaar
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
 
-import Theorems.Thm_MellinPaleyWiener_differentiable_and_forall_decay_and_inversion_of_contDiff_of_hasCompactSupport
-import P2M.Util
+public import Theorems.Thm_MellinPaleyWiener_differentiable_and_forall_decay_and_inversion_of_contDiff_of_hasCompactSupport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integrable_and_integral_mellin_mul_apply_borel_mul_eq_of_isInducedSection_of_flat
 
 set_option autoImplicit false
@@ -109,7 +113,7 @@ theorem solution
       hcont.aestronglyMeasurable (Filter.Eventually.of_forall fun t => ?_)
     rw [norm_mul, Complex.norm_exp]
     have hre : (((σ' : ℂ) + (t : ℂ) * Complex.I) * (L : ℂ)).re = σ' * L := by
-      simp [Complex.mul_re]
+      simp
     rw [hre]
     have h1 : (1 + |t|) ^ 2 * ‖c ((σ' : ℂ) + (t : ℂ) * Complex.I)‖ ≤ C := hC σ' le_rfl t
     have hpos : 0 < 1 + |t| := by positivity

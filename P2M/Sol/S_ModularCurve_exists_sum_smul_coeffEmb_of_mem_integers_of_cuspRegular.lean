@@ -1,20 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_exists_linearIndependent_riemannRochSpace_forall_arithmeticGalois_smul_eq
-import Theorems.Thm_LaurentSeries_exists_basis_forall_coeff_mem_valuationSubring_and_coeff_eq_ite
-import Theorems.Thm_ModularCurve_forall_mem_valuationSubring_of_sum_mul_coeffMap_mem_integers_of_pivot
-import Theorems.Thm_ModularCurve_exists_forall_coeff_smul_mem_of_forall_ord_neg
-import Theorems.Thm_ModularCurve_mem_of_coeffEmb_mem_laurentBaseChange
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_ord_cuspInftyBar_coeffEmb_jq
-import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_deg_eq_one
-import Theorems.Thm_ModularCurve_residue_mem_valuationSubring_of_cuspRegular_of_residue_jq_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Theorems.Thm_ModularCurve_exists_linearIndependent_riemannRochSpace_forall_arithmeticGalois_smul_eq
+public import Theorems.Thm_LaurentSeries_exists_basis_forall_coeff_mem_valuationSubring_and_coeff_eq_ite
+public import Theorems.Thm_ModularCurve_forall_mem_valuationSubring_of_sum_mul_coeffMap_mem_integers_of_pivot
+public import Theorems.Thm_ModularCurve_exists_forall_coeff_smul_mem_of_forall_ord_neg
+public import Theorems.Thm_ModularCurve_mem_of_coeffEmb_mem_laurentBaseChange
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+public import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_deg_eq_one
+public import Theorems.Thm_ModularCurve_residue_mem_valuationSubring_of_cuspRegular_of_residue_jq_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_sum_smul_coeffEmb_of_mem_integers_of_cuspRegular
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_cuspidalDivisor₀ ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ AlgebraicCurve.TranscendenceTower.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.injEq
@@ -162,7 +164,7 @@ theorem inv_natCast_q_not_mem (hA : A.LiesOverPrime q) : ((q : Qb))⁻¹ ∉ A :
 
 theorem natCast_mem_and_inv_mem (hA : A.LiesOverPrime q) (n : ℕ) (hn : ¬ q ∣ n) :
     (n : ℚ) ∈ ratPart A ∧ ((n : ℚ))⁻¹ ∈ ratPart A := by
-  refine ⟨(mem_ratPart_iff A _).mpr (by simpa using natCast_mem A n), ?_⟩
+  refine ⟨(mem_ratPart_iff A _).mpr (natCast_mem A n), ?_⟩
   obtain ⟨u, hu⟩ := isUnit_intCast_of_not_dvd hA (n : ℤ) (by exact_mod_cast hn)
   rw [mem_ratPart_iff, map_inv₀, map_natCast]
   have hn0 : (n : Qb) ≠ 0 := by
@@ -250,7 +252,7 @@ theorem isDiscreteValuationRing_ratPart (hA : A.LiesOverPrime q) :
     have h1 : ((w⁻¹ : (ratPart A)ˣ) : ratPart A) * p = 1 := by rw [← hw]; exact w.inv_mul
     have h2 : (((w⁻¹ : (ratPart A)ˣ) : ratPart A) : ℚ) * (q : ℚ) = 1 := by
       have := congrArg (fun z : ratPart A => (z : ℚ)) h1
-      simpa using this
+      exact this
     rw [← eq_inv_of_mul_eq_one_left h2]
     exact ((w⁻¹ : (ratPart A)ˣ) : ratPart A).2
 
@@ -289,7 +291,7 @@ theorem isDiscreteValuationRing_ratPart (hA : A.LiesOverPrime q) :
         have h0 : i + j = 0 := by omega
         rw [h0, pow_zero, mul_one] at hq_eq
         apply hp_not_unit
-        have : p = (vx * vy : (ratPart A)ˣ) := Subtype.ext (by simpa using hq_eq)
+        have : p = (vx * vy : (ratPart A)ˣ) := Subtype.ext (hq_eq)
         rw [this]; exact Units.isUnit _
       · exact h
       · exfalso
@@ -634,7 +636,7 @@ theorem solution
         rcases mem_riemannRochSpace_iff.mp (hb i) W with h0 | h0
         · exact hbi0 h0
         · rw [Finsupp.smul_apply, hE₀ W, max_eq_right (by omega), nsmul_eq_mul] at h0
-          nlinarith [h0, hW]
+          linarith [h0, hW]
       · have h0 := ord_nonneg_of_mem_riemannRochSpace hE₀ m (hb i) W (by omega)
         rw [heq] at hW
         omega
@@ -729,7 +731,7 @@ theorem solution
     intro i
     have h1 := congrArg Subtype.val (β.sum_repr ⟨g i, hgV i⟩)
     rw [AddSubmonoidClass.coe_finsetSum] at h1
-    simp only [Submodule.coe_smul] at h1
+    simp only at h1
     exact h1.symm
   have hbB : ∀ i, b i = ∑ j, algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar M')
       (algebraMap ℚ (AlgebraicClosure ℚ) (r i j)) * B j := by

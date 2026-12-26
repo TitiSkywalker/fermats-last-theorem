@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_mem_wittHom_succ_iff_comul_eq_of_forall_coeff_eq_zero
 
 set_option autoImplicit false
@@ -48,7 +54,7 @@ theorem coeff_shiftIter_last : ∀ (m : ℕ) (y : TruncatedWittVector p 1 S),
 
 theorem coeff_shiftIter_of_ne_last : ∀ (m : ℕ) (y : TruncatedWittVector p 1 S) (i : Fin (m + 1)),
     i ≠ Fin.last m → (shiftIter m y).coeff i = 0
-  | 0, _, i, hi => absurd (Fin.eq_zero i) (by simpa using hi)
+  | 0, _, i, hi => absurd (Fin.eq_zero i) (hi)
   | m + 1, y, i, hi => by
     rw [shiftIter_succ]
     refine Fin.cases ?_ (fun j hj => ?_) i hi

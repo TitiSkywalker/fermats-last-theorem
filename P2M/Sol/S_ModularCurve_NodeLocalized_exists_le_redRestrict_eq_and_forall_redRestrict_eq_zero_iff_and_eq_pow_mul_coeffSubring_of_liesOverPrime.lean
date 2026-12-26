@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_exists_finiteDimensional_mem_fieldOver_and_redRestrict_eq_level
-import Theorems.Thm_ModularCurve_NodeLocalized_isDiscreteValuationRing_coeffSubring
-import Theorems.Thm_ModularCurve_NodeLocalized_exists_forall_redRestrict_eq_zero_iff_and_natCast_eq_pow_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ModularCurve_exists_finiteDimensional_mem_fieldOver_and_redRestrict_eq_level
+public import Theorems.Thm_ModularCurve_NodeLocalized_isDiscreteValuationRing_coeffSubring
+public import Theorems.Thm_ModularCurve_NodeLocalized_exists_forall_redRestrict_eq_zero_iff_and_natCast_eq_pow_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_NodeLocalized_exists_le_redRestrict_eq_and_forall_redRestrict_eq_zero_iff_and_eq_pow_mul_coeffSubring_of_liesOverPrime
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -50,7 +55,7 @@ theorem redRestrict_eq_zero_iff_not_isUnit (K' : IntermediateField ℚ (Algebrai
     obtain ⟨w, hw⟩ := hu.exists_right_inv
     have hw' : ((d : AlgebraicClosure ℚ)) * (w : AlgebraicClosure ℚ) = 1 := by
       have := congrArg (fun z : ↥Ab => (z : AlgebraicClosure ℚ)) hw
-      simp [f] at this
+      simp at this
       exact this
     have hwinv : (w : AlgebraicClosure ℚ) = ((d : AlgebraicClosure ℚ))⁻¹ := eq_inv_of_mul_eq_one_right hw'
     have hwK : (w : AlgebraicClosure ℚ) ∈ coeffSubring Ab K' := by
@@ -119,7 +124,7 @@ theorem main (hAb : Ab.LiesOverPrime p)
     rw [h0, zero_mul] at hd'
     have : ((p : ℕ) : AlgebraicClosure ℚ) = 0 := by
       have := congrArg (fun z : ↥(coeffSubring Ab K) => (z : AlgebraicClosure ℚ)) hd'
-      simpa using this
+      exact this
     exact (Fact.out : p.Prime).ne_zero (by exact_mod_cast this)
   have hιϖb0 : ι ϖb ≠ 0 := fun h => hϖb0 (Subring.inclusion_injective hsub (h.trans (map_zero _).symm))
   have hιϖb_red : redRestrict (IsLocalRing.residue ↥Ab) K' (ι ϖb) = 0 := hϖbK

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
-import P2M.Sol.S_ExtCitation_LocalLevel_exists_level_frobenius_pow_dvd_and_apply_eq
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import P2M.Util
+public import P2M.Sol.S_ExtCitation_LocalLevel_exists_level_frobenius_pow_dvd_and_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 
 open ExtCitation

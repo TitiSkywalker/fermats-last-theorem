@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_borel_mul_gl2Weyl_mul_unipotentGL2_eq_of_integral
+module
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_NumberField_AdelicHaar
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_borel_mul_gl2Weyl_mul_unipotentGL2_eq_of_integral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

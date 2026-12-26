@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_PresheafOfModules_ExteriorPower
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_Hom_isFrameOn_topToSections_iotaMulti_of_forall_exists_basis
+module
+public import Mathlib
+public import Definitions.Def_PresheafOfModules_ExteriorPower
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Hom_isFrameOn_topToSections_iotaMulti_of_forall_exists_basis
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
-import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_HilbertFunctor_exists_point_I_eq_span_of_forall_surjective_of_forall_projective
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
+public import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_HilbertFunctor_exists_point_I_eq_span_of_forall_surjective_of_forall_projective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

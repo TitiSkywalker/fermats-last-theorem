@@ -1,9 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Mathlib.GroupTheory.Abelianization.Defs
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Mumford_existsUnique_ribbonKernel_hom_comp_eq_of_forall_mem_stabilizer
+module
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Mumford_existsUnique_ribbonKernel_hom_comp_eq_of_forall_mem_stabilizer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

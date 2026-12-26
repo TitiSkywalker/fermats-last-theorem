@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_X1HeckeOperator
-import Definitions.Def_ModularCurve_X1Diamond
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_X1HeckeOperator
+public import Definitions.Def_ModularCurve_X1Diamond
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
 
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
-import P2M.Util
+public import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
+public import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_coe_apply_eq_coeffEmb_qExpand_mul_jq_of_atkinLehnerSlash_p
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ abbrev MF (N : ℕ) (k : ℤ) := ModularForm (Γ1 N) k
 variable {N : ℕ}
 
 theorem one_mem_strictPeriods : (1 : ℝ) ∈ (Γ1 N).strictPeriods := by
-  simp [Γ1]
+  simp
 
 def Q {k : ℤ} (f : MF N k) : LaurentSeries ℂ := ofPowerSeries ℤ ℂ (qExpansion 1 ⇑f)
 
@@ -52,11 +57,11 @@ theorem coeffMap_injective : Function.Injective (coeffMap ι) := by
   intro x y h
   ext k
   have := congrArg (fun z : LaurentSeries ℂ => z.coeff k) h
-  exact ι.injective (by simpa using this)
+  exact ι.injective (this)
 
 theorem coeffMap_coeffEmb (x : LaurentSeries ℚ) : coeffMap ι (coeffEmb L x) = coeffEmb ℂ x := by
   rw [coeffEmb, coeffEmb, coeffMap_coeffMap]
-  exact coeffMap_congr (RingHom.ext fun q => by simp [eq_ratCast]) x
+  exact coeffMap_congr (RingHom.ext fun q => by simp) x
 
 end Coeff
 
@@ -99,7 +104,7 @@ theorem exists_mapGL_mul_heckeDiagMatrix_eq (d : ℕ) [NeZero d] (γ : SL(2, ℤ
       RingHom.mapMatrix_apply]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, hc] <;> ring
+      simp [Matrix.mul_apply, Matrix.map_apply, hc] <;> ring
 
 theorem gamma0_le_conj (d : ℕ) [NeZero d] :
     (CongruenceSubgroup.Gamma0 d : Subgroup (GL (Fin 2) ℝ))
@@ -284,7 +289,7 @@ theorem exists_heckeDiagMatrix_mul_γ_eq (d : ℕ) [NeZero d] (hd : d ∣ M) :
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [hγ, Matrix.mul_apply, Fin.sum_univ_two, ModularForm.val_heckeDiagMatrix hdp0, ModularForm.val_upperTriangularGL,
-        Matrix.SpecialLinearGroup.mapGL, Matrix.SpecialLinearGroup.toGL, Matrix.SpecialLinearGroup.map, Units.val_mul, hcR] <;>
+        Matrix.SpecialLinearGroup.mapGL, Matrix.SpecialLinearGroup.map, Units.val_mul, hcR] <;>
       first | ring1 | (push_cast; ring1)
 
 include hrel hγ in
@@ -302,12 +307,12 @@ theorem Wfun_comp_mul_of_dvd (d : ℕ) [NeZero d] (hd : d ∣ M) {k : ℤ} (F : 
   set U : GL (Fin 2) ℝ := ModularForm.upperTriangularGL (d : ℝ) 0 (p : ℝ)
     (by exact_mod_cast Nat.mul_ne_zero (NeZero.ne d) (NeZero.ne p)) with hU
   have hdetU : U.det.val = (d : ℝ) * p := by
-    simp [hU, ModularForm.upperTriangularGL, Matrix.det_fin_two_of]
+    simp [hU, Matrix.det_fin_two_of]
   have hdetUpos : 0 < U.det.val := by rw [hdetU]; positivity
   have hσU : UpperHalfPlane.σ U = .refl ℝ ℂ := by rw [UpperHalfPlane.σ, if_pos hdetUpos]
   have hσγ : UpperHalfPlane.σ (Matrix.SpecialLinearGroup.mapGL ℝ (γ)) = .refl ℝ ℂ := by
     rw [UpperHalfPlane.σ, if_pos]
-    simp [Matrix.SpecialLinearGroup.mapGL]
+    simp
 
   have h1 : (⇑Fdp : ℍ → ℂ) = (((d : ℂ) * p) ^ (k - 1))⁻¹ • ((⇑F : ℍ → ℂ) ∣[k] ModularForm.heckeDiagMatrix (d * p)) := by
     ext τ
@@ -327,7 +332,7 @@ theorem Wfun_comp_mul_of_dvd (d : ℕ) [NeZero d] (hd : d ∣ M) {k : ℤ} (F : 
     apply UpperHalfPlane.ext
     rw [UpperHalfPlane.coe_smul_of_det_pos hdetUpos, ModularForm.coe_heckeDiagMatrix_smul hd0]
     simp only [UpperHalfPlane.num, UpperHalfPlane.denom, hU, ModularForm.val_upperTriangularGL, Matrix.of_apply,
-      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val',
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val',
       ModularForm.coe_heckeDiagMatrix_smul hp0]
     push_cast
     field_simp

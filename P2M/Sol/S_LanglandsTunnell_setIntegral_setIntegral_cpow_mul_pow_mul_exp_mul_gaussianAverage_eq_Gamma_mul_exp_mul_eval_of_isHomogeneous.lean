@@ -1,19 +1,17 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Function.JacobianOneDim
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Theorems.Thm_LanglandsTunnell_exp_neg_pi_mul_sq_mul_integral_sub_I_mul_pow_mul_exp_eq_iteratedDeriv
-import Theorems.Thm_LanglandsTunnell_integrableOn_and_integral_Ioi_exp_neg_pi_mul_sq_add_sq_div_sq_eq_half_exp
-import Theorems.Thm_LanglandsTunnell_integral_Ioi_cpow_mul_iteratedDeriv_exp_neg_pi_mul_sq_eq_prod_mul_integral_cpow_sub_mul_exp
-import Theorems.Thm_LanglandsTunnell_integral_Ioi_integral_Ioi_div_eq_setIntegral_and_swap_of_integrableOn_hyperbolicRegion
-import Theorems.Thm_LanglandsTunnell_integrableOn_cpow_mul_zpow_mul_exp_mul_gaussMoment_hyperbolicRegion
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Theorems.Thm_LanglandsTunnell_exp_neg_pi_mul_sq_mul_integral_sub_I_mul_pow_mul_exp_eq_iteratedDeriv
+public import Theorems.Thm_LanglandsTunnell_integrableOn_and_integral_Ioi_exp_neg_pi_mul_sq_add_sq_div_sq_eq_half_exp
+public import Theorems.Thm_LanglandsTunnell_integral_Ioi_cpow_mul_iteratedDeriv_exp_neg_pi_mul_sq_eq_prod_mul_integral_cpow_sub_mul_exp
+public import Theorems.Thm_LanglandsTunnell_integral_Ioi_integral_Ioi_div_eq_setIntegral_and_swap_of_integrableOn_hyperbolicRegion
+public import Theorems.Thm_LanglandsTunnell_integrableOn_cpow_mul_zpow_mul_exp_mul_gaussMoment_hyperbolicRegion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_setIntegral_setIntegral_cpow_mul_pow_mul_exp_mul_gaussianAverage_eq_Gamma_mul_exp_mul_eval_of_isHomogeneous
 
 set_option autoImplicit false
@@ -36,7 +34,7 @@ theorem pow_le_exp_half (k : ℕ) {x : ℝ} (hx : 0 ≤ x) :
     have hπ := Real.pi_pos
     have : 0 ≤ (Real.pi * x - 1) ^ 2 := sq_nonneg _
     rw [div_add' _ _ _ (by positivity), le_div_iff₀ (by positivity)]
-    nlinarith
+    linarith
   calc x ^ k ≤ (k.factorial : ℝ) * Real.exp x := h2
     _ ≤ (k.factorial : ℝ) * Real.exp (1 / (2 * Real.pi) + Real.pi / 2 * x ^ 2) :=
         mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr h3) hk.le
@@ -163,8 +161,8 @@ theorem exp_hyp_le {w : ℝ} (hw : 0 < w) (ρ : ℝ) :
   have key : Real.pi * ρ ≤ Real.pi * (w ^ 2 / 2 + ρ ^ 2 / w ^ 2) := by
     apply mul_le_mul_of_nonneg_left _ Real.pi_pos.le
     rw [div_add_div _ _ (two_ne_zero) hw2.ne', le_div_iff₀ (by positivity)]
-    nlinarith [sq_nonneg (w ^ 2 - ρ), sq_nonneg ρ]
-  nlinarith [key]
+    linarith [sq_nonneg (w ^ 2 - ρ), sq_nonneg ρ]
+  linarith [key]
 
 theorem integrable_prod_cpow_sub_mul_exp_hyp (b : ℂ) (hb : -1 < b.re) (v : ℝ) (hv : 0 < v) :
     Integrable (fun q : ℝ × ℝ => ((q.2 - v : ℝ) : ℂ) ^ b * (Real.exp (-(Real.pi * (q.1 ^ 2 + q.2 ^ 2 / q.1 ^ 2))) : ℂ))

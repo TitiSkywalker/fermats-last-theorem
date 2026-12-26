@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_RegularProlongation_exists_forall_residue_eq_algebraMap_of_mem_residueSpan_inf_of_isAlgClosed
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_RegularProlongation_exists_forall_residue_eq_algebraMap_of_mem_residueSpan_inf_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ValuationSubring.coe_toResidueValuationSubring
 
 open AlgebraicCurve

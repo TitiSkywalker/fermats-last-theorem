@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_diamondOneBar_mul_of_coprime
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ theorem coeffMap_injective {f : R →+* S} (hf : Function.Injective f) :
   ext k
   apply hf
   have := congrArg (fun z : LaurentSeries S => z.coeff k) h
-  simpa [coeffMap_coeff] using this
+  simpa using this
 
 theorem ofPowerSeries_coeff_negSucc (p : PowerSeries R) (n : ℕ) :
     (ofPowerSeries ℤ R p).coeff (Int.negSucc n) = 0 := by
@@ -136,7 +142,7 @@ end Group
 section Forms
 
 theorem one_mem_strictPeriods (M : ℕ) : (1 : ℝ) ∈ (Γ₁ℝ(M)).strictPeriods := by
-  simp [CongruenceSubgroup.strictPeriods_Gamma1]
+  simp
 
 variable {M : ℕ}
 

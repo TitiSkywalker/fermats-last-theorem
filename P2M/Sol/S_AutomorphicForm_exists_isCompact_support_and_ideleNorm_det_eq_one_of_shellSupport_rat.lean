@@ -1,37 +1,26 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerModelLocal
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Mathlib.Analysis.MellinTransform
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_WhittakerModelLocal
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
 
-import Theorems.Thm_AutomorphicForm_isCompact_levelOne_inf_finiteAdelicGL2Subgroup
-import Theorems.Thm_AdelicDock_exists_eq_unipotent_mul_diagZ_mul_of_mem_localLevelOne_pow_of_valued_bottomRow_le
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_NumberField_IdeleBox
-import Definitions.Def_NumberField_TateGlobalZeta
-import Mathlib
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_isCompact_levelOne_inf_finiteAdelicGL2Subgroup
+public import Theorems.Thm_AdelicDock_exists_eq_unipotent_mul_diagZ_mul_of_mem_localLevelOne_pow_of_valued_bottomRow_le
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isCompact_support_and_ideleNorm_det_eq_one_of_shellSupport_rat
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -71,7 +60,7 @@ theorem glArch_placeEmbed (v : HeightOneSpectrum (𝓞 ℚ)) (x : GL (Fin 2) (v.
   have h := mapMatrix_arch_finMat (𝓞 ℚ) ℚ (localMat (𝓞 ℚ) ℚ v x)
   have := congrFun (congrFun h i) j
   first
-    | simpa [RingHom.mapMatrix_apply, Matrix.map_apply] using this
+    | simpa [RingHom.mapMatrix_apply] using this
     | (have h' := this; simp [RingHom.mapMatrix_apply, Matrix.map_apply] at h' ⊢; exact h')
     | (have h' := this; simp [RingHom.mapMatrix_apply, Matrix.map_apply] at h'; exact h')
     | exact this

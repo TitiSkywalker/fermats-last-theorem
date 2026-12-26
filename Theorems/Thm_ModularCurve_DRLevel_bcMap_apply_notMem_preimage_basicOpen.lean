@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import P2M.Util
-import P2M.Sol.S_ModularCurve_DRLevel_bcMap_apply_notMem_preimage_basicOpen
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
+public import P2M.Sol.S_ModularCurve_DRLevel_bcMap_apply_notMem_preimage_basicOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

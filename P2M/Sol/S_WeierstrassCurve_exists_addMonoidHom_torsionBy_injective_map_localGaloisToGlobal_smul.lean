@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_GaloisRep_CompletionBridge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_addMonoidHom_torsionBy_injective_map_localGaloisToGlobal_smul
 
 open scoped WeierstrassCurve.Affine Classical
@@ -42,7 +48,7 @@ theorem ψ₀_smul (τ : AlgebraicClosure ℚ_[p] ≃ₐ[ℚ_[p]] AlgebraicClosu
   rcases P with _ | ⟨x, y, h⟩
   · rfl
   · rw [Point.algEquiv_smul_def, Point.algEquiv_smul_def]
-    simp only [ψ₀, AddMonoidHom.coe_comp, Function.comp_apply, AddEquiv.coe_toAddMonoidHom]
+    simp only [ψ₀, Function.comp_apply, AddEquiv.coe_toAddMonoidHom]
     erw [Point.map_some, Point.map_some]
     try erw [castPoint_some, castPoint_some]
     try erw [Point.map_some]

@@ -1,28 +1,13 @@
-import Theorems.Thm_CuspForm_IsNewform_exists_heckeEigenspace_tateModule_jZero_finrank_eq_two
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Theorems.Thm_ModularCurve_rationalRankTwoCyclotomic_family
-import Theorems.Thm_ModularCurve_heckeInputsAll
-import Theorems.Thm_ModularCurve_frobenius_coordDet_eq_of_basis_rationalTateModule_jZero_of_ne
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_ModularCurve_EichlerShimuraData
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroTateModule
-import Theorems.Thm_ModularCurve_rep_tateModule_jZero_comm
-import Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_ringHom_heckeAlgebra_integralClosure
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
-import Theorems.Thm_CuspForm_hasIntegralStructure_two
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import P2M.Util
+module
+public import Theorems.Thm_CuspForm_IsNewform_exists_heckeEigenspace_tateModule_jZero_finrank_eq_two
+public import Theorems.Thm_ModularCurve_rationalRankTwoCyclotomic_family
+public import Theorems.Thm_ModularCurve_rep_tateModule_jZero_comm
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_ringHom_heckeAlgebra_integralClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_killedOffLevel_cyclotomicDet_of_eigenPlane_tateModule_jZero
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
 attribute [-instance] ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.instIsScalarTowerJAdjoin FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 AlgebraicCurve.CellDissection.fintypeV AlgebraicCurve.CellDissection.fintypeC
@@ -1090,7 +1075,7 @@ theorem baseChange_eq_smul_of_eq_smul (p : Submodule K V) (f : V →ₗ[K] V) (c
   obtain ⟨y, rfl⟩ := hz
   have hcomp : f ∘ₗ p.subtype = c • p.subtype := by
     ext w
-    simpa using hf w w.2
+    exact hf w w.2
   calc (f.baseChange L) ((p.subtype.baseChange L) y)
       = ((f ∘ₗ p.subtype).baseChange L) y := by
         rw [LinearMap.baseChange_comp]; rfl
@@ -1194,7 +1179,7 @@ theorem baseChange_eq_zero_iff (f : M →ₗ[K] N) (w : M) :
       have hfact : (TensorProduct.mk K L N 1 : N →ₗ[K] L ⊗[K] N)
           = (LinearMap.rTensor N (Algebra.linearMap K L)).comp
               (TensorProduct.lid K N).symm.toLinearMap := by
-        ext n; simp [Algebra.linearMap_apply]
+        ext n; simp
       rw [hfact]
       exact (Module.Flat.rTensor_preserves_injective_linearMap (Algebra.linearMap K L)
         (algebraMap K L).injective).comp (TensorProduct.lid K N).symm.injective
@@ -1469,7 +1454,7 @@ theorem kill_on_eigenOffS_of_supported {M : ℕ} [NeZero M] (lam : ℕ) [Fact la
       (ModularCurve.mem_eigenIdeal_iff _ t).mp ht
     have hval : ((MvPolynomial.aeval atil t : chig₂.range) : ℂ) = 0 := by
       rw [← hker2, hker1, h0]
-    exact Subtype.coe_injective (by simpa using hval)
+    exact Subtype.coe_injective (hval)
   have htker : MvPolynomial.aeval (fun ℓ => ψ (atil ℓ)) t = 0 := by
     rw [Aux2KD.aeval_comp_on_supported ψ atil _ t htsupp, hker3, map_zero]
   have := Aux2KD.eval_zero_of_mem_ker fKb (fun ℓ => ψ (atil ℓ))

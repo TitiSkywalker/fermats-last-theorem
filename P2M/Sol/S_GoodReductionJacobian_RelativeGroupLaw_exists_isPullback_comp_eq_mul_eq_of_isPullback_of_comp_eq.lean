@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_of_isPullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_of_isPullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_isPullback_comp_eq_mul_eq_of_isPullback_of_comp_eq
 attribute [-simp] AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
 

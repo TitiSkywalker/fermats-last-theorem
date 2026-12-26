@@ -1,14 +1,13 @@
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import Theorems.Thm_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Finite.Card
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_ZeroComponentAt
+public import Theorems.Thm_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddSubgroup_inZeroComponentAt_of_cyclic_stable_scalar_dichotomy
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point ValuationSubring
@@ -115,7 +114,7 @@ theorem solution
   have hKk : ∀ y ∈ K, ∃ n : ℤ, n • k = y := by
     intro y hy
     obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.mp (hg ⟨y, hy⟩)
-    exact ⟨n, by simpa using congrArg (K.subtype) hn⟩
+    exact ⟨n, congrArg (K.subtype) hn⟩
   have hKeq : K = AddSubgroup.zmultiples k := by
     refine le_antisymm (fun y hy => ?_) (AddSubgroup.zmultiples_le_of_mem hkK)
     obtain ⟨n, rfl⟩ := hKk y hy

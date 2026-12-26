@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_eq_coaction_sub_tmul_one_of_cocycle
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_eq_coaction_sub_tmul_one_of_cocycle
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

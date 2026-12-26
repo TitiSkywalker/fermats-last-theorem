@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_basis_tateOort_two
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_exists_basis_tateOort_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_nonempty_algEquiv_pi_or_bialgEquiv_monoidAlgebra_of_finrank_eq_two_of_irreducible
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ theorem main
         + (e.repr h 0 * e.repr h' 1 + e.repr h 1 * e.repr h' 0 + a * (e.repr h 1 * e.repr h' 1)) • x := by
     intro h h'
     conv_lhs => rw [hrepr h, hrepr h']
-    simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, hxx, smul_smul]
+    simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, hxx]
     module
   have hmul0 : ∀ h h' : H, e.repr (h * h') 0 = e.repr h 0 * e.repr h' 0 := by
     intro h h'
@@ -90,14 +95,14 @@ theorem main
     set t : H := 1 - b • x with htdef
     have ht2 : t * t = 1 := by
       have h1 : t * t = 1 + (b * b * a - 2 * b) • x := by
-        simp only [htdef, sub_mul, mul_sub, one_mul, mul_one, smul_mul_assoc, mul_smul_comm, hxx, smul_smul]
+        simp only [htdef, sub_mul, mul_sub, one_mul, mul_one, smul_mul_assoc, mul_smul_comm, hxx]
         module
       rw [h1, show b * b * a - 2 * b = 0 by linear_combination b * hab, zero_smul, add_zero]
     have hεt : Coalgebra.counit (R := R) t = 1 := by
-      simp [htdef, Bialgebra.counit_one, hε]
+      simp [htdef, hε]
     have hΔt : Coalgebra.comul (R := R) t = t ⊗ₜ[R] t := by
       simp only [htdef, map_sub, map_smul, Bialgebra.comul_one, hΔ, TensorProduct.tmul_sub, TensorProduct.sub_tmul,
-        TensorProduct.smul_tmul, TensorProduct.tmul_smul, ← Algebra.TensorProduct.one_def, smul_sub, smul_smul]
+        TensorProduct.smul_tmul, TensorProduct.tmul_smul, smul_sub, smul_smul]
       module
 
     let G := Multiplicative (ZMod 2)
@@ -141,8 +146,8 @@ theorem main
         = Coalgebra.comul ∘ₗ Φ.toLinearMap := by
       refine MonoidAlgebra.lhom_ext' fun g => LinearMap.ext_ring ?_
       simp only [LinearMap.coe_comp, Function.comp_apply, MonoidAlgebra.lsingle_apply, AlgHom.toLinearMap_apply,
-        hΦsingle, one_smul, (hψG_grouplike g).1, MonoidAlgebra.comul_single]
-      simp [CommSemiring.comul_apply, TensorProduct.map_tmul, hΦsingle]
+        hΦsingle, one_smul, (hψG_grouplike g).1]
+      simp [CommSemiring.comul_apply, hΦsingle]
     let Φc : MonoidAlgebra R G →ₐc[R] H :=
       { Φ with
         map_smul' := fun r z => by simp
@@ -158,7 +163,7 @@ theorem main
       conv_rhs => rw [hrepr h]
       have hinv : e.repr h 1 * ↑u⁻¹ * b = e.repr h 1 := by
         rw [← hu, mul_assoc, Units.inv_mul, mul_one]
-      simp only [smul_sub, smul_smul, hinv, add_smul]
+      simp only [smul_sub, smul_smul, hinv]
       module
 
     haveI : Module.Free R (MonoidAlgebra R G) := .of_equiv (MonoidAlgebra.coeffLinearEquiv R).symm

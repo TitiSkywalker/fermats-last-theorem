@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMStructureOnPolarised
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMStructureOnPolarised
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_pushPt_act_eq_nsmul_mul_pushPt_act_star_pushPt_act_of_eq_smul_one_add_star_mul
 
 set_option autoImplicit false

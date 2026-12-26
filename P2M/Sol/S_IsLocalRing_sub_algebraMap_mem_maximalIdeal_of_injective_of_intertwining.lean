@@ -1,13 +1,14 @@
-import Mathlib.RingTheory.LocalRing.Quotient
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.Ideal.Over
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.Filtration
-import Mathlib.Tactic.Module
-import Mathlib.RingTheory.Noetherian.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.LocalRing.Quotient
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+public import Mathlib.RingTheory.Filtration
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_sub_algebraMap_mem_maximalIdeal_of_injective_of_intertwining
 
 set_option autoImplicit false

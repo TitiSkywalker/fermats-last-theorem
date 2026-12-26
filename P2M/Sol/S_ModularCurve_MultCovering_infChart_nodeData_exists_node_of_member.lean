@@ -1,12 +1,17 @@
-import Definitions.Def_ModularCurve_MultCoveringFamily
-import Theorems.Thm_ModularCurve_MultCovering_infChart_residue_goodFamily
-import Theorems.Thm_ModularCurve_ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeOfPoint_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_MultCoveringFamily
+public import Theorems.Thm_ModularCurve_MultCovering_infChart_residue_goodFamily
+public import Theorems.Thm_ModularCurve_ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_infChart_nodeData_exists_node_of_member
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "AlgebraicCurve IsLocalRing ModularCurve P2MW.S_ModularCurve_MultCovering_infChart_nodeData_exists_node_of_member.ModularCurve ModularCurve.MultCovering P2MW.S_ModularCurve_MultCovering_infChart_nodeData_exists_node_of_member.ModularCurve.MultCovering"
 
@@ -49,7 +54,7 @@ theorem ord_charLGeomPlaceOfPoint_aeval_jBar (k : Type) [Field k] [DecidableEq k
   have halg : algebraMap (Polynomial k) (RatFunc k) Q = Polynomial.aeval (RatFunc.X : RatFunc k) Q := by
     have h : (IsScalarTower.toAlgHom k (Polynomial k) (RatFunc k)) = Polynomial.aeval (RatFunc.X : RatFunc k) := by
       apply Polynomial.algHom_ext
-      simp [RatFunc.algebraMap_X]
+      simp
     exact DFunLike.congr_fun h Q
   have h1 : Polynomial.aeval (jBar k) Q =
       (ratFuncEquivCharLOneC k).toRingEquiv (algebraMap (Polynomial k) (RatFunc k) Q) := by

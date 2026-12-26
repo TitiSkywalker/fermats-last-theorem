@@ -1,16 +1,16 @@
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Theorems.Thm_AutomorphicForm_exists_whittakerCoefficient_one_ne_zero
-import Theorems.Thm_AutomorphicForm_whittakerCoefficientIntegrable_and_summable_of_isKfSmooth_of_contDiff
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_AutomorphicForm_exists_whittakerCoefficient_one_ne_zero
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficientIntegrable_and_summable_of_isKfSmooth_of_contDiff
+public import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_SmoothCuspRealizationAt_exists_whittakerCoefficient_one_ne_zero_of_continuous_foldr_archDerivAt_rat
@@ -78,7 +78,7 @@ theorem unipotent_ratArchLine_eq (t : ℝ) :
         GL (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j) Rat.infinitePlace =
       (ringEquivRealOfIsReal hw).symm (((unipotentGL2 t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j)
     rw [adeleArch_apply]
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp <;> rfl
   · rw [glFin_archRealGLAt]
     apply Units.ext
     apply Matrix.ext
@@ -87,7 +87,7 @@ theorem unipotent_ratArchLine_eq (t : ℝ) :
         GL (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j) =
       ((1 : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) : Matrix (Fin 2) (Fin 2) _) i j
     rw [adeleFin_apply]
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 theorem contDiff_conj_unipotent_entry (r : GL (Fin 2) ℝ) (i j : Fin 2) :
     ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => ((r⁻¹ * unipotentGL2 t * r : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j) := by
@@ -150,7 +150,7 @@ theorem continuous_unipotentGL2_adele :
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [unipotentGL2] <;> first | exact continuous_const | exact continuous_id
+      simp <;> first | exact continuous_const | exact continuous_id
   · have h : ∀ x : AdeleRing (𝓞 ℚ) ℚ,
         (((unipotentGL2 x)⁻¹ : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) = !![1, -x; 0, 1] :=
       fun x => rfl

@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ideleNorm_det_sigmaAdelicAct
 
 set_option autoImplicit false
@@ -47,12 +53,12 @@ private theorem distribHaarChar_map_ringEquiv {A : Type*} [CommRing A] [Topologi
   have hset : (Units.map a.toRingHom.toMonoidHom u) • (K : Set A) = a '' (u • T) := by
     rw [← haT]
     ext x
-    simp only [Set.mem_smul_set, Set.mem_image]
+    simp only [Set.mem_image]
     constructor
     · rintro ⟨y, ⟨t, ht, rfl⟩, rfl⟩
-      exact ⟨u • t, ⟨t, ht, rfl⟩, by simp [Units.smul_def, map_mul]⟩
+      exact ⟨u • t, ⟨t, ht, rfl⟩, by simp [Units.smul_def]⟩
     · rintro ⟨y, ⟨t, ht, rfl⟩, rfl⟩
-      exact ⟨a t, ⟨t, ht, rfl⟩, by simp [Units.smul_def, map_mul]⟩
+      exact ⟨a t, ⟨t, ht, rfl⟩, by simp [Units.smul_def]⟩
   rw [hset, ← hνapp _ (hTc.smul u).measurableSet, ← distribHaarChar_mul ν u T,
     hνapp _ hTc.measurableSet, haT]
 
@@ -62,7 +68,7 @@ private theorem det_sigmaAdelicAct (F E : Type) [Field F] [Field E] [NumberField
     Matrix.GeneralLinearGroup.det (AutomorphicForm.sigmaAdelicAct F E D σ x) =
       Units.map (D.act σ).toRingHom.toMonoidHom (Matrix.GeneralLinearGroup.det x) := by
   ext
-  simp [AutomorphicForm.sigmaAdelicAct, Matrix.GeneralLinearGroup.val_det_apply, RingHom.map_det]
+  simp [AutomorphicForm.sigmaAdelicAct, RingHom.map_det]
 
 private theorem continuous_act_symm (F E : Type) [Field F] [Field E] [NumberField E]
     [Algebra F E] (D : M4aHerbrand.IdeleGaloisDescent (𝓞 E) F E) (σ : E ≃ₐ[F] E) :

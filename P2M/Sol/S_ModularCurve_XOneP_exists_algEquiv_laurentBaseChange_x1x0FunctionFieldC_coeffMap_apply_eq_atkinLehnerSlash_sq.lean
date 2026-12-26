@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_X1HeckeOperator
-import Definitions.Def_ModularCurve_X1Diamond
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_qExpFunctionFieldC_coeffMap_apply_eq_of_slash_heckeDiagMatrix
-import Theorems.Thm_ModularForm_exists_coe_eq_slash_and_qExpansion_coeff_mem_range_of_mem_gamma0_of_mul_eq
-import Theorems.Thm_ModularCurve_exists_sum_smul_eq_of_qExpansion_coeff_mem_x1x0_gamma0_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_X1HeckeOperator
+public import Definitions.Def_ModularCurve_X1Diamond
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
+public import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_qExpFunctionFieldC_coeffMap_apply_eq_of_slash_heckeDiagMatrix
+public import Theorems.Thm_ModularForm_exists_coe_eq_slash_and_qExpansion_coeff_mem_range_of_mem_gamma0_of_mul_eq
+public import Theorems.Thm_ModularCurve_exists_sum_smul_eq_of_qExpansion_coeff_mem_x1x0_gamma0_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_exists_algEquiv_laurentBaseChange_x1x0FunctionFieldC_coeffMap_apply_eq_atkinLehnerSlash_sq
 attribute [-instance] CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex WeierstrassCurve.Affine.Point.instFinite TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime
 attribute [-simp] CohCarrier.conjUpperMat_apply_11 CohCarrier.conjUpperMat_apply_10 CohCarrier.mem_Gamma0Upper CohCarrier.val_gamma0Units ModularCurve.JH.torsionGaloisRep_apply TateModule.smul_apply TateModule.coe_mulP TateModule.proj_apply TateModule.coe_add TateModule.coe_sub WeierstrassCurve.tateModuleRepOfBasis_V TateModule.coe_zero TateModule.rep_apply WeierstrassCurve.tateModuleRep_V WeierstrassCurve.tateModuleRepOfBasis_ρ_apply GaloisRep.padicIntToRingLevel_apply TateModule.coe_neg WeierstrassCurve.tateModuleRep_ρ_apply GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq CohCarrier.Gen.dia.sizeOf_spec CohCarrier.Gen.U.injEq CohCarrier.Gen.T.sizeOf_spec CohCarrier.Gen.U.sizeOf_spec CohCarrier.Gen.T.injEq CohCarrier.Gen.dia.injEq CohCarrier.HeckeData.mk.sizeOf_spec CohCarrier.HeckeData.opAlgHom_X CohCarrier.HeckeData.toMLₒ_apply CohCarrier.HeckeData.mk.injEq CohCarrier.frickeH1L_apply
@@ -31,7 +36,7 @@ variable {P : ℕ} [NeZero P]
 def Wfun (P : ℕ) (γ : SL(2, ℤ)) (k : ℤ) (F : ℍ → ℂ) : ℍ → ℂ := fun τ => (F ∣[k] γ) (ModularForm.heckeDiagMatrix P • τ)
 
 theorem Wfun_smul (γ : SL(2, ℤ)) (k : ℤ) (c : ℂ) (f : ℍ → ℂ) : Wfun P γ k (c • f) = c • Wfun P γ k f := by
-  ext τ; simp [Wfun, ModularForm.SL_smul_slash]
+  ext τ; simp [Wfun]
 
 theorem Wfun_eq_smul_slash (g : SL(2, ℤ)) (k : ℤ) (F : ℍ → ℂ) :
     Wfun P g k F = ((P : ℂ) ^ (k - 1))⁻¹ • (F ∣[k] ((g : GL (Fin 2) ℝ) * ModularForm.heckeDiagMatrix P)) := by
@@ -47,7 +52,7 @@ theorem Wfun_Wfun_of_mul_eq_scalar (γ γ' : SL(2, ℤ)) (u : ℝˣ) (hu : (u : 
     (k : ℤ) (h : ℍ → ℂ) : Wfun P γ' k (Wfun P γ k h) = ((P : ℂ) ^ k)⁻¹ • h := by
   have hp0 : (P : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne P)
   have hdet : (Matrix.GeneralLinearGroup.scalar (Fin 2) u).det.val = (u : ℝ) * u := by
-    simp [Matrix.GeneralLinearGroup.scalar, sq]
+    simp [sq]
   have hdetpos : 0 < (Matrix.GeneralLinearGroup.scalar (Fin 2) u).det.val := by
     rw [hdet, hu]; exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne P) |> fun h => Nat.mul_pos h h
   rw [Wfun_eq_smul_slash γ, Wfun_smul, Wfun_eq_smul_slash γ', ← SlashAction.slash_mul, hmat]
@@ -69,7 +74,7 @@ theorem slash_scalar (u : ℝˣ) (hu : 0 < (u : ℝ)) (k : ℤ) (F : ℍ → ℂ
     F ∣[k] (Matrix.GeneralLinearGroup.scalar (Fin 2) u) = ((u : ℂ) ^ (k - 2)) • F := by
   have hu0 : ((u : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hu.ne'
   have hdet : (Matrix.GeneralLinearGroup.scalar (Fin 2) u).det.val = (u : ℝ) * u := by
-    simp [Matrix.GeneralLinearGroup.scalar, sq]
+    simp [sq]
   have hdetpos : 0 < (Matrix.GeneralLinearGroup.scalar (Fin 2) u).det.val := by rw [hdet]; positivity
   ext τ
   rw [Pi.smul_apply, ModularForm.slash_apply, UpperHalfPlane.σ, if_pos hdetpos,
@@ -225,7 +230,7 @@ theorem solution
     ext i j; fin_cases i <;> fin_cases j <;> simp [hγ₁e]
   have hh₂ : (h₂ : Matrix (Fin 2) (Fin 2) ℝ) = !![((γ₂ 0 0 : ℤ) : ℝ), ((γ₂ 0 1 : ℤ) : ℝ) / (p : ℝ); (p : ℝ) * ((γ₂ 1 0 : ℤ) : ℝ), ((γ₂ 1 1 : ℤ) : ℝ)] := by
     rw [hh₂v]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [hγ₂e, neg_div]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [hγ₂e]
 
   have hδR : ((δ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![(1 : ℝ), (y : ℝ); (M : ℝ), (p : ℝ) ^ 2 * w] := by
     show ((Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ) δ) : Matrix (Fin 2) (Fin 2) ℝ) = _
@@ -263,7 +268,7 @@ theorem solution
       = Matrix.GeneralLinearGroup.scalar (Fin 2) (ROOFW.pUnit2 p) := by
     apply Units.ext
     rw [Units.val_mul, Units.val_mul, Units.val_mul, hδR, hδ'R, hD, hS2]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;>
       first | ring1 | linear_combination (p : ℝ) ^ 2 * hrelR
 
   obtain ⟨σ, h0, h1, h1', h2⟩ := ModularCurve.exists_algEquiv_laurentBaseChange_qExpFunctionFieldC_coeffMap_apply_eq_of_slash_heckeDiagMatrix

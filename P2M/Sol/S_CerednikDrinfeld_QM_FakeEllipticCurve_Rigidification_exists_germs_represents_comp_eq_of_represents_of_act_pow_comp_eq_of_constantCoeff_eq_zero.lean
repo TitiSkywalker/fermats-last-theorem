@@ -1,12 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_map_hom_comp_germ_eq_germ_of_act_pow_comp_map_comp_act_pow_eq
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_apply_nilEval_natCast_eq_mapPt_act_of_isFormalModuleVia
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_map_hom_comp_germ_eq_germ_of_act_pow_comp_map_comp_act_pow_eq
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_apply_nilEval_natCast_eq_mapPt_act_of_isFormalModuleVia
+public import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_germs_represents_comp_eq_of_represents_of_act_pow_comp_eq_of_constantCoeff_eq_zero
 
 set_option autoImplicit false
@@ -91,7 +94,7 @@ theorem solution
       (T₀.toSeries.map (algebraMap k (k ⧸ Ideal.span {algebraMap 𝒪 k π}))).comp σ₁ = σ₁' := by
   classical
 
-  have h1Λ : (1 : ℍ[ℚ, a, b]) ∈ Λ := by simpa using hΛℤ 1
+  have h1Λ : (1 : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ 1
   have hnc₀ : (((r ^ c₀ : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by
     have := hΛℤ ((r ^ c₀ : ℕ) : ℤ); rwa [Int.cast_natCast] at this
   have hnc : (((r ^ c : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subfield_relfinrank_closure_le_finrank_of_comp
 
 set_option autoImplicit false
@@ -89,7 +95,7 @@ theorem finrank_adjoin_le
       exact Lc'.mul_mem (hLL a.2) hx
   have hV_eq : V = (extendScalars hLL).toSubalgebra.toSubmodule := by
     ext ω
-    simp only [Subalgebra.mem_toSubmodule, IntermediateField.mem_toSubalgebra, mem_extendScalars]
+    simp only [Subalgebra.mem_toSubmodule, IntermediateField.mem_toSubalgebra]
     exact ⟨hV_le_Lc' ω, fun h => hLc'_le_V h⟩
   have hfinV : Module.finrank Lc V = Module.finrank Lc (extendScalars hLL) := by
     rw [hV_eq, Subalgebra.finrank_toSubmodule]

@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GaloisRep_LocalFlatClasses
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_model_prod
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_padicInt_surjective_points_eq_of_galoisStable_addSubgroup
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_padicInt_quotient_of_equivariant_surjection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GaloisRep_LocalFlatClasses
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_model_prod
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_padicInt_surjective_points_eq_of_galoisStable_addSubgroup
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_padicInt_quotient_of_equivariant_surjection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_isLocallyFlatCocycleAd_add
 attribute [-instance] instIsScalarTowerTensorProduct_definitions
 attribute [-simp] closureCounit_apply genericFibreAlgHom_tmul tensorInclusion_closureComul coe_closureAntipode_apply tensorToGenericFibre_tmul tensorInclusion_tmul mem_flatClosure_iff
@@ -190,7 +193,7 @@ theorem main (c c' : Z1)
           (ofDL (x : DL p ρbar c × DL p ρbar c').1).2 + (ofDL (x : DL p ρbar c × DL p ρbar c').2).2)
       map_zero' := by
         apply ofDL_injective
-        simp only [ofDL_toDL, AddSubgroup.coe_zero, Prod.fst_zero, Prod.snd_zero, ofDL_zero, add_zero]
+        simp only [ofDL_toDL, AddSubgroup.coe_zero, Prod.snd_zero, ofDL_zero, add_zero]
         rfl
       map_add' := fun x y => by
         apply ofDL_injective
@@ -209,7 +212,7 @@ theorem main (c c' : Z1)
       rw [ofDL_toDL, ofDL_toDL]
     · apply ofDL_injective
       rw [hπ_apply]
-      simp only [ofDL_toDL, add_zero, Prod.mk.eta]
+      simp only [ofDL_toDL, add_zero]
   have hπ_eq : ∀ (σ : Γp) (m : ↥N), π (σ • m) = σ • (π m) := by
     intro σ m
     have hm : (ofDL (m : DL p ρbar c × DL p ρbar c').1).1 = (ofDL (m : DL p ρbar c × DL p ρbar c').2).1 :=
@@ -220,7 +223,7 @@ theorem main (c c' : Z1)
     refine Prod.ext rfl ?_
     have hadd : ∀ w, ((c + c' : Z1) : Γp → Module.End k ρbar.V) σ w =
         (c : Γp → Module.End k ρbar.V) σ w + (c' : Γp → Module.End k ρbar.V) σ w := fun _ => rfl
-    simp only [hadd, LinearMap.add_apply, map_add]
+    simp only [hadd, map_add]
     abel
 
   obtain ⟨H, iH1, iH2, hfinH, hflH, hcoH, e', he'_add, he'_act⟩ :=

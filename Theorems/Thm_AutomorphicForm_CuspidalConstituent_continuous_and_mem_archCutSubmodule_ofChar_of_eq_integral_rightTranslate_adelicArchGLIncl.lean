@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_CuspidalConstituent_continuous_and_mem_archCutSubmodule_ofChar_of_eq_integral_rightTranslate_adelicArchGLIncl
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_CuspidalConstituent_continuous_and_mem_archCutSubmodule_ofChar_of_eq_integral_rightTranslate_adelicArchGLIncl
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

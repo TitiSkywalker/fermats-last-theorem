@@ -1,7 +1,12 @@
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_three_of_pow_four_eq_one
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_three_of_pow_four_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_exists_inertiaSubgroupIn_rootOfUnity_pow_ne_one
 
 set_option autoImplicit false
@@ -36,7 +41,7 @@ theorem solution (ℓ : ℕ) (hℓ : ℓ.Prime)
         have hcoe : ((-1 : (ZMod ℓ)ˣ) : ZMod ℓ) = -1 := by simp
         rw [hcoe]
         obtain ⟨m, rfl⟩ : ∃ m, ℓ = m + 1 := ⟨ℓ - 1, by omega⟩
-        simp [ZMod.val_neg_one]
+        simp
       rw [hval, pow_one] at hcong
       have hmod : (ℓ - 1) % ℓ = 1 % ℓ := hcong
       have ha : (ℓ - 1) % ℓ = ℓ - 1 := Nat.mod_eq_of_lt (by omega)

@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.RingTheory.Kaehler.Basic
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Mathlib.RingTheory.Kaehler.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 

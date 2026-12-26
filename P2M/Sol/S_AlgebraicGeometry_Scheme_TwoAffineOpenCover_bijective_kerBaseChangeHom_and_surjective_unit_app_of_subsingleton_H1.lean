@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Theorems.Thm_TwoChartCech_Mumford_projective_ker_of_fibre_surjective
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cechFinite_ofModules_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cechFinite_toOrderedAffineCover_iff
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_sectionsOf_baseChange_equiv_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_H0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
+public import Theorems.Thm_TwoChartCech_Mumford_projective_ker_of_fibre_surjective
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cechFinite_ofModules_of_locallyTrivial
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cechFinite_toOrderedAffineCover_iff
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_sectionsOf_baseChange_equiv_of_locallyTrivial
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_H0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_bijective_kerBaseChangeHom_and_surjective_unit_app_of_subsingleton_H1
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.acg ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero
 attribute [-instance] ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule
@@ -36,7 +40,7 @@ theorem flat_prod (R : Type u) [CommRing R] (M N : Type u) [AddCommGroup M] [Mod
         (TensorProduct.prodRight R R Q M N).toLinearMap := by
     apply TensorProduct.ext'
     intro q mn
-    simp [LinearMap.rTensor_tmul]
+    simp
   intro x y hxy
   apply (TensorProduct.prodRight R R Q M N).injective
   have := congrArg (TensorProduct.prodRight R R P M N) hxy
@@ -170,7 +174,7 @@ theorem solution
       (1 : A) ⊗ₜ[R] ((eX s : (𝒱.sectionsOf c M).H0) : (𝒱.sectionsOf c M).M0 × (𝒱.sectionsOf c M).M1) := by
     have := congrArg Subtype.val hw
     rw [TwoChartCech.kerBaseChangeHom_apply_coe] at this
-    simpa using this.symm
+    exact this.symm
   have hfst_inl : ∀ x, (LinearMap.fst R (𝒱.sectionsOf c M).M0 (𝒱.sectionsOf c M).M1).baseChange A ((LinearMap.inl R (𝒱.sectionsOf c M).M0 (𝒱.sectionsOf c M).M1).baseChange A x) = x := by
     intro x; rw [← LinearMap.comp_apply, ← LinearMap.baseChange_comp, LinearMap.fst_comp_inl,
       LinearMap.baseChange_id, LinearMap.id_apply]
@@ -201,7 +205,7 @@ theorem solution
       (pullback.fst c (Scheme.TwoAffineOpenCover.specMap R A))).unit.app M).mapPresheaf.naturality
       (homOfLE (le_top : 𝒱.U0 ≤ ⊤)).op
     have nat' := congrArg (fun φ => φ.hom s) nat
-    simp only [Scheme.Modules.mapPresheaf_app, unop_op] at nat'
+    simp only [Scheme.Modules.mapPresheaf_app] at nat'
     exact nat'.symm
   · have e2' : (eXA s' : ((𝒱.pullback c A).sectionsOf (pullback.snd c (Scheme.TwoAffineOpenCover.specMap R A)) ((Scheme.Modules.pullback (pullback.fst c (Scheme.TwoAffineOpenCover.specMap R A))).obj M)).M0 × ((𝒱.pullback c A).sectionsOf (pullback.snd c (Scheme.TwoAffineOpenCover.specMap R A)) ((Scheme.Modules.pullback (pullback.fst c (Scheme.TwoAffineOpenCover.specMap R A))).obj M)).M1).2 = e1 ((1 : A) ⊗ₜ[R] ((eX s : (𝒱.sectionsOf c M).H0) : (𝒱.sectionsOf c M).M0 × (𝒱.sectionsOf c M).M1).2) := by
       rw [← hb1, LinearEquiv.apply_symm_apply]
@@ -210,5 +214,5 @@ theorem solution
       (pullback.fst c (Scheme.TwoAffineOpenCover.specMap R A))).unit.app M).mapPresheaf.naturality
       (homOfLE (le_top : 𝒱.U1 ≤ ⊤)).op
     have nat' := congrArg (fun φ => φ.hom s) nat
-    simp only [Scheme.Modules.mapPresheaf_app, unop_op] at nat'
+    simp only [Scheme.Modules.mapPresheaf_app] at nat'
     exact nat'.symm

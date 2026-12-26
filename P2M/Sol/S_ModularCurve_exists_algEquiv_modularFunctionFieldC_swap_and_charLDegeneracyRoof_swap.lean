@@ -1,22 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_transcendental_jqNModC
-import Definitions.Def_ModularCurve_ModularEquationQ
-import Theorems.Thm_ModularCurve_existsUnique_algHom_modularFunctionFieldC_apply_jqModC_eq_of_eval2_eq_zero
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_ModularPolynomialData_irreducible_map_adjoin_jqNModC
-import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_charLDegeneracyRoof_eq_modularFunctionFieldC_mul
-import Theorems.Thm_ModularCurve_eq_jqNModC_sq_of_eval2_modularPolynomial_eq_zero_of_eval2_swap_eq_zero
-import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_prime
-import Definitions.Def_ModularCurve_CharLDegeneracyHecke
-import Theorems.Thm_ModularCurve_irreducible_modularPolynomial_map_jqNModC_of_not_dvd
-import Theorems.Thm_ModularCurve_eq_jqNModC_mul_sq_of_eval2_modularPolynomial_eq_zero_of_coprime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_transcendental_jqNModC
+public import Definitions.Def_ModularCurve_ModularEquationQ
+public import Theorems.Thm_ModularCurve_existsUnique_algHom_modularFunctionFieldC_apply_jqModC_eq_of_eval2_eq_zero
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_irreducible_map_adjoin_jqNModC
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_charLDegeneracyRoof_eq_modularFunctionFieldC_mul
+public import Theorems.Thm_ModularCurve_eq_jqNModC_sq_of_eval2_modularPolynomial_eq_zero_of_eval2_swap_eq_zero
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_prime
+public import Theorems.Thm_ModularCurve_irreducible_modularPolynomial_map_jqNModC_of_not_dvd
+public import Theorems.Thm_ModularCurve_eq_jqNModC_mul_sq_of_eval2_modularPolynomial_eq_zero_of_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algEquiv_modularFunctionFieldC_swap_and_charLDegeneracyRoof_swap
 attribute [-instance] ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange
 attribute [-simp] ModularCurve.coe_jGeomGen ModularCurve.coe_jNGeomGen ModularCurve.coe_uniformizerMod ModularCurve.qSeriesBar_jModElt ModularCurve.qInftyPlaceMod_toValuationSubring ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.charLGeomModuliDictionary_single ModularCurve.specializeModuli_single ModularCurve.specializePlace_def AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.baseAut_arithmeticGalois ModularCurve.JZero.torsionGaloisRep_apply ModularCurve.coe_arithmeticRingAut_apply ModularCurve.toRingAut_arithmeticGalois
@@ -476,7 +478,7 @@ theorem exists_twistLift (p : ℕ) [Fact p.Prime] [CharP κ p] (hpN : ¬ p ∣ N
     apply Subtype.ext
     have hcoe := map_eval₂_of_apply_X ((charLDegeneracyRoof κ N ℓ).val.toRingHom) dataℓ.Φ
       ((algebraMap L Rf).comp e) (Polynomial.aeval (R := ℤ) (jqNModC κ N)).toRingHom
-      (by rw [heX]; simp [coe_heckeAlphaC]) x
+      (by rw [heX]; simp) x
     rw [ZeroMemClass.coe_zero]
     change ((charLDegeneracyRoof κ N ℓ).val.toRingHom) (dataℓ.Φ.eval₂ ((algebraMap L Rf).comp e) x) = 0
     rw [hcoe]
@@ -501,7 +503,7 @@ theorem exists_twistLift (p : ℕ) [Fact p.Prime] [CharP κ p] (hpN : ¬ p ∣ N
       Polynomial.eval₂_map]
     apply Subtype.ext
     have hcoe := map_eval₂_of_apply_X ((charLDegeneracyRoof κ N ℓ).val.toRingHom) dataℓ.Φ
-      (τ.comp e) (Polynomial.aeval (R := ℤ) (jqModC κ)).toRingHom (by rw [hτeX]; simp [coe_heckeAlphaC]) y
+      (τ.comp e) (Polynomial.aeval (R := ℤ) (jqModC κ)).toRingHom (by rw [hτeX]; simp) y
     rw [ZeroMemClass.coe_zero]
     change ((charLDegeneracyRoof κ N ℓ).val.toRingHom) (dataℓ.Φ.eval₂ (τ.comp e) y) = 0
     rw [hcoe]
@@ -517,7 +519,7 @@ theorem exists_twistLift (p : ℕ) [Fact p.Prime] [CharP κ p] (hpN : ¬ p ∣ N
 
   let ψ₀ : @AlgHom L ↥(IntermediateField.adjoin L ({x} : Set Rf)) Rf _ _ _ _ (twistAlg κ N ℓ wN) :=
     (@IntermediateField.algHomAdjoinIntegralEquiv L _ Rf _ instA x Rf _ (twistAlg κ N ℓ wN) hx).symm
-      ⟨y, by exact hy'⟩
+      ⟨y, hy'⟩
   have hψ₀x : ψ₀ (IntermediateField.AdjoinSimple.gen L x) = y :=
     @IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen L _ Rf _ instA x Rf _ (twistAlg κ N ℓ wN) hx _
   have hψ₀L : ∀ l : L, ψ₀ (algebraMap L _ l) = τ l := fun l =>
@@ -773,6 +775,6 @@ theorem solution
     have e : (⟨jqNModC κ 1, jqNModC_mem κ 1⟩ : ↥(modularFunctionFieldC κ 1)) = ⟨jqModC κ, jqModC_mem κ 1⟩ :=
       Subtype.ext (jqNModC_one κ)
     obtain ⟨w', h1, h2⟩ := WExists.exists_roof_swap κ p 1 hpN ℓ hℓp AlgEquiv.refl (by rw [e]; rfl) (by rw [e]; rfl)
-    exact ⟨w', fun x => by simpa using h1 x, fun x => by simpa using h2 x⟩
+    exact ⟨w', fun x => h1 x, fun x => h2 x⟩
   · have h1N : 1 < N := lt_of_le_of_ne (NeZero.one_le) (Ne.symm hN1)
     exact WExists.exists_roof_atkinLehner κ p N hpN h1N ℓ hℓp hℓN

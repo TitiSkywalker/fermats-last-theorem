@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_DedekindDomain_IntegralClosure
-import Theorems.Thm_M4aHerbrand_valuation_norm_adicCompletion_eq_pow_inertiaDeg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Theorems.Thm_M4aHerbrand_valuation_norm_adicCompletion_eq_pow_inertiaDeg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_hasConductorExponentAt_comp_norm_zero
 
 set_option autoImplicit false

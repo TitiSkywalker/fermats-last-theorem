@@ -1,9 +1,15 @@
-import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_ModularCurve_WeierstrassGamma0Sqf
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import P2M.Util
-import P2M.Sol.S_ModularCurve_IsGamma0PowAt_variableChange
+module
+public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Sqf
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_IsGamma0PowAt_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

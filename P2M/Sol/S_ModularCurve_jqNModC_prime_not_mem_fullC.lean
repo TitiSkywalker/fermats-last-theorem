@@ -1,22 +1,21 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Theorems.Thm_ModularCurve_order_jqModC
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_of_mul_eq_zero
-import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot_of_isPrimitiveRoot
-import Theorems.Thm_ModularCurve_exists_phiIrreducible_evalSymm
-import Theorems.Thm_ModularCurve_dedekindPsi_prime_pow
-import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Mathlib.FieldTheory.Extension
-import Mathlib.Data.Nat.Factorization.Induction
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_coeffMap_qExpand
+public import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
+public import Theorems.Thm_ModularCurve_order_jqModC
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_of_mul_eq_zero
+public import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot_of_isPrimitiveRoot
+public import Theorems.Thm_ModularCurve_dedekindPsi_prime_pow
+public import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_jqNModC_prime_not_mem_fullC
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -42,8 +41,7 @@ theorem TS_coeff_mul (e : ℕ) [NeZero e] (u : Kˣ) (n : ℤ) :
   rw [TS, qExpand_coeff_mul, qTwist_coeff]
 
 theorem TS_coeff_of_not_dvd (e : ℕ) [NeZero e] (u : Kˣ) {k : ℤ} (hk : ¬ (e : ℤ) ∣ k) :
-    (TS K e u).coeff k = 0 := by
-  exact qExpand_coeff_of_not_dvd (R := K) (N := e) _ hk
+    (TS K e u).coeff k = 0 := qExpand_coeff_of_not_dvd (R := K) (N := e) _ hk
 
 theorem coeff_jqModC_of_lt {n : ℤ} (hn : n < -1) : (jqModC K).coeff n = 0 := by
   apply HahnSeries.coeff_eq_zero_of_lt_order
@@ -279,7 +277,7 @@ private theorem slotCond_mod_iff (x d b : ℕ) :
 
 private theorem slotAt_one (n : ℕ) : slotAt n 1 = 1 := by
   unfold slotAt
-  simp [Nat.gcd_one_right]
+  simp
 
 private theorem slotAt_self (n : ℕ) (hn : 0 < n) : slotAt n n = n := by
   unfold slotAt
@@ -1310,10 +1308,10 @@ private theorem rval_aux : ∀ (M : ℕ) [NeZero M] {K : Type*} [Field K]
         intro b hb b' hb' hvv
         have ha0 : a ≠ 0 := by
           rintro rfl
-          exact hM0 (Nat.eq_zero_of_zero_dvd (Nat.mem_divisors.mp (by exact ha)).1)
-        have hbr := Finset.mem_range.mp (Finset.mem_filter.mp (by exact hb)).1
-        have hbr' := Finset.mem_range.mp (Finset.mem_filter.mp (by exact hb')).1
-        have haM := (Nat.mem_divisors.mp (by exact ha)).1
+          exact hM0 (Nat.eq_zero_of_zero_dvd (Nat.mem_divisors.mp (ha)).1)
+        have hbr := Finset.mem_range.mp (Finset.mem_filter.mp (hb)).1
+        have hbr' := Finset.mem_range.mp (Finset.mem_filter.mp (hb')).1
+        have haM := (Nat.mem_divisors.mp (ha)).1
         have had : M / a * a = M := Nat.div_mul_cancel haM
         have hba : b * a < M := by
           calc b * a < M / a * a :=
@@ -1391,7 +1389,7 @@ private theorem rval_aux : ∀ (M : ℕ) [NeZero M] {K : Type*} [Field K]
       = ∏ a ∈ M.divisors, ∏ b ∈ (Finset.range (M / a)).filter
           (fun b => Nat.gcd (Nat.gcd a b) (M / a) = 1),
           (Polynomial.X - Polynomial.C (sv K ζ a b))
-    simp only [Multiset.map_map, Function.comp]
+    simp only [Multiset.map_map]
     rfl
 
 end RValCore
@@ -1561,7 +1559,7 @@ private theorem jqNModC_prime_not_mem_adjoin (M : ℕ) [NeZero M] (p : ℕ)
           (fun b => Nat.gcd (Nat.gcd a b) (M / a) = 1)).val.map
           (fun b => qExpand K p (sv K (ζ ^ p) a b))).map
           (fun r => Polynomial.X - Polynomial.C r)).prod).prod
-    simp only [Multiset.map_map, Function.comp]
+    simp only [Multiset.map_map]
     rfl
   have hroots : ((minpoly K⟮jqModC K⟯ (jqNModC K M)).map ((qExpand K (M * p)).comp (algebraMap K⟮jqModC K⟯ (LaurentSeries K)))).roots = T' := by
     rw [hidMB, hglue]

@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_eq_zero_iff_one_le_ord
-import Theorems.Thm_AlgebraicCurve_Place_forall_not_le_preimage_or_finite_setOf_of_differentiableAt_appLE_of_isSeparated
-import Theorems.Thm_AlgebraicCurve_exists_eventuallyEq_evalAt_of_meromorphicAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_eq_zero_iff_one_le_ord
+public import Theorems.Thm_AlgebraicCurve_Place_forall_not_le_preimage_or_finite_setOf_of_differentiableAt_appLE_of_isSeparated
+public import Theorems.Thm_AlgebraicCurve_exists_eventuallyEq_evalAt_of_meromorphicAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_existsUnique_forall_mem_toValuationSubring_and_evalAt_eq_appLE_of_differentiableAt
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.Gamma0Pair.isElliptic AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.coe_nodeEquivOfPlaces_apply ModularCurve.widthOfPlaces_mk ModularCurve.smulNodePairEmb_apply ModularCurve.card_nodePairsOfPlaces ModularCurve.smulNodePair_snd ModularCurve.smulNodePair_fst ModularCurve.coe_nodeEquivOfPlaces_symm_apply ModularCurve.coe_jGeomGen ModularCurve.coe_jNGeomGen ModularCurve.coe_uniformizerMod ModularCurve.qSeriesBar_jModElt ModularCurve.qInftyPlaceMod_toValuationSubring ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
@@ -166,7 +171,7 @@ theorem mem_iff_adicValuation_le_one (v : Place ℂ F) (f : F) :
       obtain ⟨b, hb⟩ := hu.exists_right_inv
       have hbF : f⁻¹ * (b : F) = 1 := by
         have := congrArg (fun x : v.toValuationSubring => (x : F)) hb
-        simpa using this
+        exact this
       have hbf : (b : F) = f := by
         calc (b : F) = f * (f⁻¹ * (b : F)) := by rw [← mul_assoc, mul_inv_cancel₀ hf0, one_mul]
           _ = f := by rw [hbF, mul_one]
@@ -407,7 +412,7 @@ theorem solution
 
       have hOv : IsOpen {u : Place ℂ F | u ∈ O ∨ u = v} := by
         have : {u : Place ℂ F | u ∈ O ∨ u = v} = ({u : Place ℂ F | ¬ (⊤ ≤ (w u).1 ⁻¹ᵁ U)} \ {v})ᶜ := by
-          ext u; simp only [Set.mem_setOf_eq, Set.mem_compl_iff, Set.mem_diff, Set.mem_singleton_iff, not_and, not_not]
+          ext u; simp only [Set.mem_compl_iff, Set.mem_diff, Set.mem_singleton_iff, not_and, not_not]
           show u ∈ O ∨ u = v ↔ (¬ (u ∈ O) → u = v)
           tauto
         rw [this, isOpen_compl_iff]
@@ -482,7 +487,7 @@ theorem solution
         rw [hgu, hG _ huU, hGa _ hz'', hGb _ hz'', eq_div_iff (pow_ne_zero m hbval)]
         exact eval_mul_pow_eq (U'' : Y.Opens) U b hbU φ a m hay' (w (c.symm z)).1 huU hz'' huD
       refine ((hGa_an.meromorphicAt).div ((hGb_an.meromorphicAt).pow m)).congr ?_
-      exact key.mono (fun z hz => by simp only [Pi.div_apply, Pi.pow_apply]; exact hz.symm)
+      exact key.mono (fun z hz => by simp only [Pi.pow_apply]; exact hz.symm)
   obtain ⟨ξ, hξ⟩ := AlgebraicCurve.exists_eventuallyEq_evalAt_of_meromorphicAt F hfg hF g hgmer
 
   have hex : ∀ (v : Place ℂ F) (h : ⊤ ≤ (w v).1 ⁻¹ᵁ U),

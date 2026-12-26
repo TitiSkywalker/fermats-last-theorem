@@ -1,8 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Definitions.Def_LanglandsTunnell_CubicInduction_EnvelopingAction3
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_EnvelopingAction3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_WhittakerBlock_casimir_archDeriv_and_comm
 
 set_option autoImplicit false

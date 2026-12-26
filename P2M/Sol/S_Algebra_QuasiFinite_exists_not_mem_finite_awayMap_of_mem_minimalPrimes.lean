@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ theorem exists_not_mem_isIntegral_smul
     rw [← IsLocalization.AtPrime.map_eq_maximalIdeal p Rp, ← hrad, Ideal.map_bot,
       Ideal.mem_radical_iff] at hx
     obtain ⟨n, hn⟩ := hx
-    exact ⟨n, by simpa using hn⟩
+    exact ⟨n, hn⟩
   haveI : Algebra.IsIntegral Rp S := isIntegral_of_isLocalRing_of_forall_isNilpotent hnil
   obtain ⟨m, hm⟩ := IsIntegral.exists_multiple_integral_of_isLocalization p.primeCompl
     (Rₘ := Rp) ((1 : Rp) ⊗ₜ[R] a : S) (Algebra.IsIntegral.isIntegral _)

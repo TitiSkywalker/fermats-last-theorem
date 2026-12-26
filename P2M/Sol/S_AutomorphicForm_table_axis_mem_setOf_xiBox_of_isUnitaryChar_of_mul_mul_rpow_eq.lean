@@ -1,26 +1,25 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_table_axis_mem_setOf_xiBox_of_isUnitaryChar_of_mul_mul_rpow_eq
 
 set_option autoImplicit false
@@ -44,7 +43,7 @@ theorem conj_ofReal_cpow {x : ℝ} (hx : 0 < x) (s : ℂ) : conj ((x : ℂ) ^ s)
   rw [Complex.cpow_conj _ _ harg, Complex.conj_ofReal]
 
 theorem two_mul_sqrt_le {x : ℝ} (hx : 0 ≤ x) : 2 * Real.sqrt x ≤ x + 1 := by
-  nlinarith [sq_nonneg (Real.sqrt x - 1), Real.sq_sqrt hx]
+  linarith [sq_nonneg (Real.sqrt x - 1), Real.sq_sqrt hx]
 
 end TabBox
 
@@ -179,7 +178,7 @@ theorem solution
       _ ≤ (x + 1) * r := mul_le_mul_of_nonneg_right (two_mul_sqrt_le hx.le) hr.le
   ·
     rw [hX2n]
-    simp only [map_mul, map_add, map_inv₀, Complex.conj_ofReal, hcA, hcB, hce, inv_inv]
+    simp only [map_mul, map_add, map_inv₀, Complex.conj_ofReal, hcA, hcB, hce]
     push_cast
     field_simp
     ring

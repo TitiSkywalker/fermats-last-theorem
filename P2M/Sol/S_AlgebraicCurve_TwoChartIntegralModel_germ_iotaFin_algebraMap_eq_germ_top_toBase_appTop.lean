@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_chartAlgFin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_chartAlgFin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_germ_iotaFin_algebraMap_eq_germ_top_toBase_appTop
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ theorem solution
   have hinj : Function.Injective e.hom.hom := by
     intro a b hab
     have := congrArg e.inv.hom hab
-    simpa [← CommRingCat.comp_apply, e.hom_inv_id] using this
+    simpa [e.hom_inv_id] using this
   apply hinj
   rw [h2 (algebraMap R _ r), h1 r]
   exact (IsScalarTower.algebraMap_apply R ↥(chartAlgFin R F j) (Localization.AtPrime y.asIdeal) r).symm

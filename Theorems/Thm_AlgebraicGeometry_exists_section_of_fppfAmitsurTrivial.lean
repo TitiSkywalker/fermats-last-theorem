@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
-import Definitions.Def_AlgebraicGeometry_FppfAmitsurTrivial
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_exists_section_of_fppfAmitsurTrivial
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
+public import Definitions.Def_AlgebraicGeometry_FppfAmitsurTrivial
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_exists_section_of_fppfAmitsurTrivial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

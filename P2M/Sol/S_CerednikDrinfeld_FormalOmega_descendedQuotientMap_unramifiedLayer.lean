@@ -1,14 +1,18 @@
-import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordTower
-import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
-import Definitions.Def_CerednikDrinfeld_MumfordNrPresentation
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_MumfordTower_nonempty_nrPresentation
-import Theorems.Thm_AlgebraicGeometry_TowerQuotientDatum_exists_baseChange_of_flat_of_isPullback
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_descendedQuotientMap_nrCharts
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_descendedQuotientMap_nrFunctions
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+public import Definitions.Def_CerednikDrinfeld_MumfordTower
+public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import Definitions.Def_CerednikDrinfeld_MumfordNrPresentation
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_MumfordTower_nonempty_nrPresentation
+public import Theorems.Thm_AlgebraicGeometry_TowerQuotientDatum_exists_baseChange_of_flat_of_isPullback
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_descendedQuotientMap_nrCharts
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_descendedQuotientMap_nrFunctions
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_descendedQuotientMap_unramifiedLayer
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
@@ -66,7 +70,7 @@ theorem chart_restrict_comp {A A' : CommRingCat.{u}} {Y Y' : Scheme.{u}} (κ : S
   rw [CommRingCat.comp_apply]
 
   have happ : (Spec.map φ).appLE ⊤ ⊤ hle'' = (Spec.map φ).appTop := by
-    dsimp only [Scheme.Hom.appLE, Scheme.Hom.appTop]
+    dsimp only [Scheme.Hom.appLE]
     have : (homOfLE hle'').op = 𝟙 (op (⊤ : (Spec A).Opens)) := Subsingleton.elim _ _
     rw [this]
     erw [CategoryTheory.Functor.map_id]
@@ -351,7 +355,7 @@ theorem asm_core
         (U h n) (U h (n + 1)) hle (le_of_eq (hκU h n).symm) (le_of_eq (hκU h (n + 1)).symm) s
   · intro h n B _ _ _ _ hB xbar d P hd hP
     have := hκp₁ h n B hB xbar d P hd hP
-    simpa only [Category.assoc] using this
+    simpa only using this
   ·
     intro n
     ext1

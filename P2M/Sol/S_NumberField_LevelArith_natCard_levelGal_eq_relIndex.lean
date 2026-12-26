@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_natCard_levelGal_eq_relIndex
 
 set_option autoImplicit false

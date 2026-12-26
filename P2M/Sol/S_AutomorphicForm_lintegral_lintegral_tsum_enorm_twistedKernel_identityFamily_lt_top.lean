@@ -1,13 +1,11 @@
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_exists_inv_mul_sigmaAdelicAct_mem_center_of_mem_center_mul
-import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_inv_mul_sigmaAdelicAct_mem_center_mul_lt_top_of_forall_smul_inter
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_exists_inv_mul_sigmaAdelicAct_mem_center_of_mem_center_mul
+public import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_inv_mul_sigmaAdelicAct_mem_center_mul_lt_top_of_forall_smul_inter
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_lintegral_lintegral_tsum_enorm_twistedKernel_identityFamily_lt_top
 attribute [-instance] FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing
 attribute [-instance] M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup
@@ -99,7 +97,7 @@ theorem sigmaAdelicAct_centralScalar (z : (AdeleRing (𝓞 L) L)ˣ) :
     AutomorphicForm.sigmaAdelicAct K L D σ (AutomorphicForm.centralScalar (𝓞 L) L z) =
       AutomorphicForm.centralScalar (𝓞 L) L (actU K L D σ z) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [AutomorphicForm.sigmaAdelicAct, AutomorphicForm.centralScalar,
+  simp only [AutomorphicForm.centralScalar,
     Matrix.GeneralLinearGroup.map_apply]
   change ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom)
       (Matrix.scalar (Fin 2) (z : AdeleRing (𝓞 L) L) i j) =
@@ -113,7 +111,7 @@ theorem globalPoints_scalar (u : Lˣ) :
     AutomorphicForm.globalPoints (𝓞 L) L (Matrix.GeneralLinearGroup.scalar (Fin 2) u) =
       AutomorphicForm.centralScalar (𝓞 L) L (princ L u) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [AutomorphicForm.globalPoints, AutomorphicForm.centralScalar,
+  simp only [AutomorphicForm.centralScalar,
     Matrix.GeneralLinearGroup.map_apply]
   change algebraMap L (AdeleRing (𝓞 L) L) (Matrix.scalar (Fin 2) (u : L) i j) =
     Matrix.scalar (Fin 2) (algebraMap L (AdeleRing (𝓞 L) L) (u : L)) i j
@@ -260,7 +258,7 @@ theorem continuous_centralScalar :
     refine continuous_matrix fun i j => ?_
     by_cases hij : i = j
     · subst hij; simpa [Matrix.scalar_apply] using continuous_id'
-    · simpa [Matrix.scalar_apply, hij] using continuous_const
+    · simpa [hij] using continuous_const
   exact Continuous.units_map _ hsc
 
 def unipU : AutomorphicForm.AdelicGL2 (𝓞 L) L where
@@ -328,9 +326,9 @@ theorem exists_eq_centralScalar_of_mem_center {g : AutomorphicForm.AdelicGL2 (�
   rw [Matrix.scalar_apply]
   fin_cases i <;> fin_cases j
   · simp
-  · simpa using e01
-  · simpa using e10
-  · simpa using e0011.symm
+  · exact e01
+  · exact e10
+  · exact e0011.symm
 
 theorem isCompact_preimage_centralScalar {C : Set (AutomorphicForm.AdelicGL2 (𝓞 L) L)} (hC : IsCompact C) :
     IsCompact (AutomorphicForm.centralScalar (𝓞 L) L ⁻¹' C) := by
@@ -346,7 +344,7 @@ theorem isCompact_preimage_centralScalar {C : Set (AutomorphicForm.AdelicGL2 (�
   have hsub : AutomorphicForm.centralScalar (𝓞 L) L ⁻¹' C ⊆ Units.embedProduct _ ⁻¹' (Φ '' C) := by
     intro w hw
     refine ⟨AutomorphicForm.centralScalar (𝓞 L) L w, hw, ?_⟩
-    simp only [hΦ, Units.embedProduct_apply]
+    simp only [hΦ]
     refine Prod.ext ?_ ?_
     · show Matrix.scalar (Fin 2) (w : AdeleRing (𝓞 L) L) 0 0 = (w : AdeleRing (𝓞 L) L)
       simp [Matrix.scalar_apply]

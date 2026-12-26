@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_HeckeEis_BinaryFormRep
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
 
 set_option autoImplicit false
@@ -17,7 +23,7 @@ theorem alphaAdjMat_mul_heckeConjMat {ℓ : ℕ} {g : Matrix (Fin 2) (Fin 2) ℤ
     !![(ℓ : ℤ), 0; 0, 1] * heckeConjMat ℓ g = g * !![(ℓ : ℤ), 0; 0, 1] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, heckeConjMat, Int.mul_ediv_cancel' hg, mul_comm]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Int.mul_ediv_cancel' hg, mul_comm]
 
 theorem SolMain.A1 (K : Type*) [CommRing K] (n N ℓ : ℕ) [NeZero ℓ]
     (u : ↥(heckeUpper N ℓ)) :

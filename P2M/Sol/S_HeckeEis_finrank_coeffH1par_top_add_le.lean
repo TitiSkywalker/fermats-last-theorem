@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Gamma0CoeffCohomology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0CoeffCohomology
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_finrank_coeffH1par_top_add_le
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ theorem eT_eq : eT = eS⁻¹ * eU := by
   rw [← mul_assoc, inv_mul_cancel, one_mul]
 
 theorem trace_T_sq : ((T : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 = 4 := by
-  simp [ModularGroup.T, Matrix.trace, Fin.sum_univ_two]
+  simp [ModularGroup.T, Fin.sum_univ_two]
 
 variable {V : Type} [AddCommGroup V] [Module ℂ V]
 

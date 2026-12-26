@@ -1,10 +1,17 @@
-import Definitions.Def_ModularCurve_EigenformIdeal
-import Definitions.Def_FreyPackage_LevelRaising
-import Definitions.Def_ModularCurve_TwoNewEigenformIdeal
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EigenformIdeal
+public import Definitions.Def_FreyPackage_LevelRaising
+public import Definitions.Def_ModularCurve_TwoNewEigenformIdeal
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_mTorsionNeBot_of_isTwoNewEigenformIdeal
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -54,5 +61,4 @@ theorem solution {M q q' : ℕ} (p : ℕ)
     (J : Type*) [AddCommGroup J] [Module HeckeAlg J]
     (hES : EigenformSupportAt M p J) {𝔪 : Ideal HeckeAlg}
     (h𝔪 : IsTwoNewEigenformIdeal M q q' 𝔪) (hp : (p : HeckeAlg) ∈ 𝔪) :
-    MTorsionNeBot HeckeAlg J 𝔪 := by
-  exact CerednikDrinfeld.mTorsionNeBot_of_isTwoNewEigenformIdeal p J hES h𝔪 hp
+    MTorsionNeBot HeckeAlg J 𝔪 := CerednikDrinfeld.mTorsionNeBot_of_isTwoNewEigenformIdeal p J hES h𝔪 hp

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_eq_smul_kaehlerH0_and_val_eq_of_val_eq_smul
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_eq_smul_kaehlerH0_and_val_eq_of_val_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,14 +1,13 @@
-import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.RingTheory.AdicCompletion.RingHom
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.FieldTheory.Finiteness
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Definitions.Def_GaloisRep_Adic
+module
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.RingTheory.AdicCompletion.RingHom
+public import Mathlib.FieldTheory.Finiteness
+public import Definitions.Def_GaloisRep_Adic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open IsLocalRing
 

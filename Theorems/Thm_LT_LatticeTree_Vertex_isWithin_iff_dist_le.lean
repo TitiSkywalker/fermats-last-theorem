@@ -1,7 +1,13 @@
-import Definitions.Def_LatticeTreeBaseChange
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import P2M.Util
-import P2M.Sol.S_LT_LatticeTree_Vertex_isWithin_iff_dist_le
+module
+public import Definitions.Def_LatticeTreeBaseChange
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import P2M.Util
+public import P2M.Sol.S_LT_LatticeTree_Vertex_isWithin_iff_dist_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

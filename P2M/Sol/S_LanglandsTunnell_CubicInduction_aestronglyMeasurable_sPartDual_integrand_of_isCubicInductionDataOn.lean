@@ -1,23 +1,25 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_RSCarrier
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_RSCarrier
 
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_aestronglyMeasurable_sPartDual_integrand_of_isCubicInductionDataOn
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -82,12 +84,12 @@ theorem continuous_lowerUnipotent21 : Continuous (lowerUnipotent21 : A → GL (F
   constructor
   · refine continuous_matrix_of_entries _ fun i j => ?_
     show Continuous fun x : A => (!![(1 : A), 0, 0; x, 1, 0; 0, 0, 1] : Matrix (Fin 3) (Fin 3) A) i j
-    fin_cases i <;> fin_cases j <;> (simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    fin_cases i <;> fin_cases j <;> (simp only [Matrix.cons_val', Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const]
       <;> fun_prop)
   · refine continuous_matrix_of_entries _ fun i j => ?_
     show Continuous fun x : A => (!![(1 : A), 0, 0; -x, 1, 0; 0, 0, 1] : Matrix (Fin 3) (Fin 3) A) i j
-    fin_cases i <;> fin_cases j <;> (simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    fin_cases i <;> fin_cases j <;> (simp only [Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const]
       <;> fun_prop)
 
@@ -96,12 +98,12 @@ theorem continuous_iotaGL_diagUnitGL2 : Continuous fun u : Aˣ => iotaGL (diagUn
   constructor
   · refine continuous_matrix_of_entries _ fun i j => ?_
     show Continuous fun u : Aˣ => embedMat2 (!![(u : A), 0; 0, 1] : Matrix (Fin 2) (Fin 2) A) i j
-    fin_cases i <;> fin_cases j <;> (simp only [embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    fin_cases i <;> fin_cases j <;> (simp only [embedMat2, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const]
       <;> first | exact Units.continuous_val | fun_prop)
   · refine continuous_matrix_of_entries _ fun i j => ?_
     show Continuous fun u : Aˣ => embedMat2 (!![((u⁻¹ : Aˣ) : A), 0; 0, 1] : Matrix (Fin 2) (Fin 2) A) i j
-    fin_cases i <;> fin_cases j <;> (simp only [embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    fin_cases i <;> fin_cases j <;> (simp only [embedMat2, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const]
       <;> first | exact Units.continuous_coe_inv | fun_prop)
 
@@ -279,7 +281,7 @@ theorem archComponent3_iota (a : (AdeleRing (𝓞 ℚ) ℚ)ˣ) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   show AdelicLevel.adeleArch (𝓞 ℚ) ℚ (embedMat2 (!![((a : (AdeleRing (𝓞 ℚ) ℚ)ˣ) : AdeleRing (𝓞 ℚ) ℚ), 0; 0, 1]) i j) =
     embedMat2 (!![((M4aHerbrand.infPart a : (InfiniteAdeleRing ℚ)ˣ) : InfiniteAdeleRing ℚ), 0; 0, 1]) i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 theorem componentAt3_iota (v : HeightOneSpectrum (𝓞 ℚ)) (a : (AdeleRing (𝓞 ℚ) ℚ)ˣ) :
     componentAt3 (𝓞 ℚ) ℚ v (iotaGL (diagUnitGL2 a)) = iotaGL (diagUnitGL2 (M4aHerbrand.finPart v a)) := by
@@ -287,7 +289,7 @@ theorem componentAt3_iota (v : HeightOneSpectrum (𝓞 ℚ)) (a : (AdeleRing (�
   show ((AdelicLevel.finAdeleEval (𝓞 ℚ) ℚ v).comp (AdelicLevel.adeleFin (𝓞 ℚ) ℚ))
       (embedMat2 (!![((a : (AdeleRing (𝓞 ℚ) ℚ)ˣ) : AdeleRing (𝓞 ℚ) ℚ), 0; 0, 1]) i j) =
     embedMat2 (!![((M4aHerbrand.finPart v a : (v.adicCompletion ℚ)ˣ) : v.adicCompletion ℚ), 0; 0, 1]) i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 theorem continuous_infPart : Continuous (M4aHerbrand.infPart : (AdeleRing (𝓞 ℚ) ℚ)ˣ → (InfiniteAdeleRing ℚ)ˣ) :=
   Continuous.units_map _ continuous_fst

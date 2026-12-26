@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ResolvedModelSiteLevel
-import Theorems.Thm_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_smoothLocus_le_preimage_of_isPullback
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_preimage_smoothLocus_le_of_isPullback
-import Theorems.Thm_MvPolynomial_CrossingQuotient_linearIndependent_monomial_and_span_eq_top
-import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_isProper_toCrossing
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_mem_preimage_smoothLocus_iff_not_mem_range_comp_inter
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_isIntegral_pullback_toBase_specMap
-import Theorems.Thm_ModularCurve_DRLevel_bcMap_apply_notMem_preimage_basicOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ResolvedModelSiteLevel
+public import Theorems.Thm_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_smoothLocus_le_preimage_of_isPullback
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_preimage_smoothLocus_le_of_isPullback
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_linearIndependent_monomial_and_span_eq_top
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_isProper_toCrossing
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_mem_preimage_smoothLocus_iff_not_mem_range_comp_inter
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_isIntegral_pullback_toBase_specMap
+public import Theorems.Thm_ModularCurve_DRLevel_bcMap_apply_notMem_preimage_basicOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_V3AsmLevel_exists_smoothOffEdges
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -36,7 +41,7 @@ private noncomputable def kaehlerBasisPolynomial : Module.Basis Unit R[X] (Ω[R[
   (Module.Basis.singleton Unit R[X]).map (KaehlerDifferential.polynomialEquiv R).symm
 
 private theorem kaehlerBasisPolynomial_apply (i : Unit) : kaehlerBasisPolynomial R i = KaehlerDifferential.D R R[X] X := by
-  simp [kaehlerBasisPolynomial, KaehlerDifferential.polynomialEquiv_symm]
+  simp [kaehlerBasisPolynomial]
 
 private theorem isStandardSmooth_polynomial : Algebra.IsStandardSmooth R R[X] :=
   Algebra.IsStandardSmooth.of_basis_kaehlerDifferential (kaehlerBasisPolynomial R) (by
@@ -556,7 +561,7 @@ private theorem isLocalizationAway_natCast_rat (q : ℕ) [hq : Fact q.Prime] :
   map_units := by
     rintro ⟨_, n, rfl⟩
     refine isUnit_iff_ne_zero.mpr ?_
-    simp only [map_pow, map_natCast]
+    simp only [map_natCast]
     exact pow_ne_zero _ (Nat.cast_ne_zero.mpr hq.out.ne_zero)
   surj := by
     intro z
@@ -720,7 +725,7 @@ private theorem smoothOfRelativeDimension_one_Vsm : SmoothOfRelativeDimension 1 
   rw [hfac]
   have : SmoothOfRelativeDimension (0 + 1) ((toDR 𝔛 O ρO κ toκ hϖ H ∣_ W) ≫ (W.ι ≫ πX (N₀ := N₀) O ρO)) :=
     smoothOfRelativeDimension_comp 0 1 (f := toDR 𝔛 O ρO κ toκ hϖ H ∣_ W) (W.ι ≫ πX (N₀ := N₀) O ρO)
-  first | simpa using this | (simp at this; exact this) | exact this
+  first | exact this | (simp at this; exact this) | exact this
 
 private theorem Vsm_nonempty : ((Vsm 𝔛 O ρO κ toκ hϖ H : (𝕐).Opens) : Set 𝕐).Nonempty := by
   classical

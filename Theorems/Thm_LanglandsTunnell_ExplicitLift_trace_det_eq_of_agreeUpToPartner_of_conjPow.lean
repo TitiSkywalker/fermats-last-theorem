@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_ExplicitLift_trace_det_eq_of_agreeUpToPartner_of_conjPow
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_ExplicitLift_trace_det_eq_of_agreeUpToPartner_of_conjPow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 FrobeniusDensity.isMaximal_ratPrimeIdeal
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
 

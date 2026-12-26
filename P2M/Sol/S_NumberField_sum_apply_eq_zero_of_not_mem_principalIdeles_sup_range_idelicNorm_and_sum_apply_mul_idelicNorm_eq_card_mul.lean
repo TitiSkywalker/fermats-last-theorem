@@ -1,8 +1,11 @@
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_M4aHerbrand_AdeleBaseChange
-import Theorems.Thm_NumberField_isOpen_range_idelicNorm
-import P2M.Util
+module
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_NumberField_isOpen_range_idelicNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_sum_apply_eq_zero_of_not_mem_principalIdeles_sup_range_idelicNorm_and_sum_apply_mul_idelicNorm_eq_card_mul
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] IsLocalRing.principalUnits_zero
@@ -43,7 +46,7 @@ theorem toUnits_injective : Function.Injective Circle.toUnits := by
 
 theorem exists_monoidHom_apply_ne_one {Q : Type*} [CommGroup Q] (q : Q) (hq : q ≠ 1) :
     ∃ χ : Q →* ℂˣ, χ q ≠ 1 := by
-  have ha : (Additive.ofMul q : Additive Q) ≠ 0 := by simpa using hq
+  have ha : (Additive.ofMul q : Additive Q) ≠ 0 := hq
   obtain ⟨c, hc⟩ := CharacterModule.exists_character_apply_ne_zero_of_ne_zero ha
   let f : Q → ℂˣ := fun x => Circle.toUnits (AddCircle.toCircle (psi (c (Additive.ofMul x))))
   refine ⟨{ toFun := f, map_one' := ?_, map_mul' := ?_ }, ?_⟩

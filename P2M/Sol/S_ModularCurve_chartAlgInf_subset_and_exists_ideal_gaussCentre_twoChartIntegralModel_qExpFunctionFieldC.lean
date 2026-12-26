@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Theorems.Thm_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_exists_algHom_chartAlgInf_ratLocalizedAt_apply_eq_coeff_zero
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Theorems.Thm_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_exists_algHom_chartAlgInf_ratLocalizedAt_apply_eq_coeff_zero
+public import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_chartAlgInf_subset_and_exists_ideal_gaussCentre_twoChartIntegralModel_qExpFunctionFieldC
 
 set_option autoImplicit false
@@ -70,7 +74,7 @@ theorem residue_comp_intCast (p : ℕ) [Fact p.Prime] :
 theorem jqModC_rat_ne_zero : jqModC ℚ ≠ 0 := by
   intro h
   have := congrArg (fun s : LaurentSeries ℚ => s.coeff (-1)) h
-  simp only [coeff_jqModC_neg_one, HahnSeries.coeff_zero] at this
+  simp only [coeff_jqModC_neg_one] at this
   exact one_ne_zero this
 
 theorem single_one_mul_jqModC :
@@ -297,7 +301,7 @@ theorem exists_psQ_eq (b : OO Γ p j) : ∃ Y : PowerSeries (Rp p), psQ p Y = ((
     intro n hn
     have h := (hε b).1 n hn
     rw [← hy, coeffMap_coeff] at h
-    exact Subtype.coe_injective (by simpa using h)
+    exact Subtype.coe_injective (h)
   obtain ⟨Y, hY⟩ := exists_powerSeries_of_forall_coeff_neg_eq_zero p y hneg
   refine ⟨Y, ?_⟩
   rw [← hy, ← hY, psQ, coeffMap_ofPowerSeries]
@@ -479,7 +483,7 @@ theorem mem_span_of_mem_adjoin_of_mem_centre (g : OO Γ p j)
 
   have hcoeff : ∀ n : ℕ, P.coeff n ∈ Ideal.span {(p : Rp p)} := fun n => by
     have h := congrArg (fun Q : Polynomial (ZMod p) => Q.coeff n) hPbar
-    simp only [Polynomial.coeff_map, Polynomial.coeff_zero] at h
+    simp only [Polynomial.coeff_map] at h
     obtain ⟨s, hs⟩ := exists_eq_mul_of_residue_eq_zero p h
     exact Ideal.mem_span_singleton.mpr ⟨s, hs⟩
   have hPmem : P ∈ Ideal.map Polynomial.C (Ideal.span {(p : Rp p)}) := Ideal.mem_map_C_iff.mpr hcoeff

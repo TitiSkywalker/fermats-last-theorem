@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_archDatumR_oddArtin_archWeightChar_one_mdifferentiable_W_ne_zero
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ namespace GammaRate
 private theorem integrableOn_cpow_mul_exp_neg_mul {α w : ℂ} (hα : 0 < α.re) (hw : 0 < w.re) :
     IntegrableOn (fun t : ℝ => (t : ℂ) ^ (w - 1) * Complex.exp (-(α * t))) (Ioi 0) := by
   have hconv : MellinConvergent (fun t : ℝ => Complex.exp (-(α * t))) w := by
-    refine mellinConvergent_of_isBigO_rpow_exp (a := α.re) (b := 0) hα ?_ ?_ ?_ (by simpa using hw)
+    refine mellinConvergent_of_isBigO_rpow_exp (a := α.re) (b := 0) hα ?_ ?_ ?_ (hw)
     · exact (Complex.continuous_exp.comp ((continuous_const.mul Complex.continuous_ofReal).neg)
         ).locallyIntegrable.locallyIntegrableOn _
     · refine Asymptotics.IsBigO.of_bound 1 (Eventually.of_forall fun t => ?_)
@@ -78,7 +84,7 @@ private theorem hasDerivAt_rateIntegral {w : ℂ} (hw : 0 < w.re) {z₀ : ℂ} (
     refine Eventually.of_forall fun t (ht : 0 < t) z hz => ?_
     have hzre := hball z hz
     have e1 : (-(z * (t : ℂ))).re = -(z.re * t) := by simp [Complex.mul_re]
-    have e2 : (-((δ : ℂ) * (t : ℂ))).re = -(δ * t) := by simp [Complex.mul_re]
+    have e2 : (-((δ : ℂ) * (t : ℂ))).re = -(δ * t) := by simp
     simp only [norm_mul, norm_neg, Complex.norm_exp, Complex.norm_cpow_eq_rpow_re_of_pos ht,
       Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht, Complex.sub_re, Complex.one_re, e1, e2]
     have e3 : t ^ w.re = t ^ (w.re - 1) * t := by
@@ -91,7 +97,7 @@ private theorem hasDerivAt_rateIntegral {w : ℂ} (hw : 0 < w.re) {z₀ : ℂ} (
         ≤ t ^ (w.re - 1) * (Real.exp (-(δ * t)) * t) := by gcongr
       _ = t ^ (w.re - 1) * t * Real.exp (-(δ * t)) := by ring
   ·
-    have h := integrableOn_cpow_mul_exp_neg_mul (α := (δ : ℂ)) (w := w + 1) (by simpa using hδpos) hw1
+    have h := integrableOn_cpow_mul_exp_neg_mul (α := (δ : ℂ)) (w := w + 1) (hδpos) hw1
     simpa only [add_sub_cancel_right] using h.norm
   ·
     refine Eventually.of_forall fun t z _ => ?_
@@ -368,7 +374,7 @@ private theorem unip_mul_apply (x : ℝ) (g : M₂) :
   simp [unip, Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem det_unip_mul (x : ℝ) (g : M₂) : (unip x * g).det = g.det := by
-  rw [Matrix.det_mul]; simp [unip, Matrix.det_fin_two]
+  rw [Matrix.det_mul]; simp [unip]
 
 private theorem nsq_unip_mul (x : ℝ) (g : M₂) : nsq (unip x * g) = nsq g := by
   obtain ⟨-, -, h10, h11⟩ := unip_mul_apply x g
@@ -467,7 +473,7 @@ private theorem W_smul {z : ℝ} (hz : z ≠ 0) (g : M₂) :
   by_cases h : 0 < g.det
   · rw [if_pos (hpos.mpr h), if_pos h, ix_smul hz, iy_smul hz, kap_smul hz, mul_pow, sqrt_nsq_smul,
       detPow_smul hz h]
-    simp only [centralChar, P, quasiChar, RealArchParam.centralExponent, RealArchParam.centralSign, abs_cpow_eq hz]
+    simp only [centralChar, P, quasiChar, RealArchParam.centralExponent, abs_cpow_eq hz]
     split_ifs with hpar
     · rw [sign_pow_of_even hz hpar]; push_cast; ring
     · rw [sign_pow_of_odd hz hpar]; push_cast; ring
@@ -496,7 +502,7 @@ private theorem isOpen_negSet : IsOpen negSet := isOpen_lt (contDiff_detCoord (n
 
 private theorem glSet_eq : glSet = posSet ∪ negSet := by
   ext m
-  simp only [glSet, posSet, negSet, Set.mem_setOf_eq, Set.mem_union]
+  simp only [glSet, posSet, negSet, Set.mem_setOf_eq]
   constructor
   · intro h
     rcases lt_or_gt_of_ne h with h | h
@@ -604,7 +610,7 @@ private theorem sgn_mul_det_pos {g : M₂} (h : g.det ≠ 0) : 0 < sgn g * g.det
   unfold sgn; split_ifs with hpos
   · simpa using hpos
   · have : g.det < 0 := lt_of_le_of_ne (not_lt.mp hpos) h
-    nlinarith
+    linarith
 
 private theorem sgn_mul_iy_pos {g : M₂} (h : g.det ≠ 0) : 0 < sgn g * iy g := by
   unfold iy; rw [mul_div_assoc'] ; exact div_pos (sgn_mul_det_pos h) (nsq_pos_of_det_ne_zero h)
@@ -635,7 +641,7 @@ private theorem diagOne_mul_apply (τ : ℝ) (g : M₂) :
   simp [diagOne, Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem det_diagOne_mul (τ : ℝ) (g : M₂) : (diagOne τ * g).det = τ * g.det := by
-  rw [Matrix.det_mul]; simp [diagOne, Matrix.det_fin_two]
+  rw [Matrix.det_mul]; simp [diagOne]
 
 private theorem nsq_diagOne_mul (τ : ℝ) (g : M₂) : nsq (diagOne τ * g) = nsq g := by
   obtain ⟨-, -, h10, h11⟩ := diagOne_mul_apply τ g
@@ -694,7 +700,7 @@ private theorem zetaIntegrand_eq_of_pos {g : M₂} (hg : g.det ≠ 0) (u : ℂ) 
     · rw [h1]; simp [sign_neg h2]
   set ρ : ℝ := sgn g * τ with hρ
   have hρpos : 0 < ρ := hτ
-  have hsg2 : sgn g * sgn g = 1 := by have := sgn_sq g; nlinarith [this]
+  have hsg2 : sgn g * sgn g = 1 := by have := sgn_sq g; linarith [this]
   have habsτ : |τ| = ρ := habsτ'
   have hτiy : τ * iy g = ρ * |iy g| := by
     rw [abs_iy hg, hρ]; ring_nf; rw [show sgn g ^ 2 = 1 from sgn_sq g]; ring
@@ -952,7 +958,7 @@ private theorem kap_weyl_mul {g : M₂} (hg : g.det ≠ 0) :
   have hsq0 : (Real.sqrt (qq g) : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.mpr hq).ne'
   unfold kap
   rw [hsq, weyl_mul_apply]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
     Matrix.cons_val_fin_one]
   rw [ha, hb]
   push_cast
@@ -1479,14 +1485,14 @@ private theorem IsK.rows {k : Matrix (Fin 2) (Fin 2) ℝ} (hk : IsK k) :
   have h00 := congrFun (congrFun h 0) 0
   have h01 := congrFun (congrFun h 0) 1
   have h11 := congrFun (congrFun h 1) 1
-  simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose] at h00 h01 h11
-  refine ⟨by nlinarith [h00], by nlinarith [h01], by nlinarith [h11]⟩
+  simp [Matrix.mul_apply, Matrix.star_eq_conjTranspose] at h00 h01 h11
+  refine ⟨by linarith [h00], by linarith [h01], by linarith [h11]⟩
 
 private theorem IsK.entry_abs_le {k : Matrix (Fin 2) (Fin 2) ℝ} (hk : IsK k) (i j : Fin 2) : |k i j| ≤ 1 := by
   obtain ⟨h0, -, h1⟩ := IsK.rows hk
   have hsq : k i j ^ 2 ≤ 1 := by
     fin_cases i <;> fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
-      nlinarith [sq_nonneg (k 0 0), sq_nonneg (k 0 1), sq_nonneg (k 1 0), sq_nonneg (k 1 1)]
+      linarith [sq_nonneg (k 0 0), sq_nonneg (k 0 1), sq_nonneg (k 1 0), sq_nonneg (k 1 1)]
   exact (sq_le_one_iff_abs_le_one _).mp hsq
 
 private theorem tX_pt (y : ℝ) {k : Matrix (Fin 2) (Fin 2) ℝ} (hk : IsK k) : tX (diagOneMulCoords y k) = 1 := by
@@ -1543,10 +1549,10 @@ private theorem Ex.bound (p : Ex) : ∃ C : ℝ, 0 ≤ C ∧ ∃ n : ℕ, ∀ (y
     simp only [Ex.eval, Complex.norm_real, Real.norm_eq_abs, one_mul, pow_one]
     fin_cases i
     · simp only [Fin.zero_eta, diagOneMulCoords_apply₀, abs_mul]
-      have h0 : |k 0 j| ≤ 1 := by simpa using hkij
+      have h0 : |k 0 j| ≤ 1 := hkij
       nlinarith [abs_nonneg y, abs_nonneg (k 0 j), inv_nonneg.mpr (abs_nonneg y)]
     · simp only [Fin.mk_one, diagOneMulCoords_apply₁]
-      have h1 : |k 1 j| ≤ 1 := by simpa using hkij
+      have h1 : |k 1 j| ≤ 1 := hkij
       linarith
   | tinv =>
     exact ⟨1, zero_le_one, 0, fun y k _ hk => by simp [Ex.eval, tX_pt y hk]⟩
@@ -1784,8 +1790,7 @@ private theorem zmod_two_one_add_one : (1 : ZMod 2) + 1 = 0 := by decide
 private theorem epsilonFactor_twist_weightOneParam (u : ℂ) (a : ZMod 2) :
     ((weightOneParam u₀).twist u a).epsilonFactor = I ^ (0 + 1) := by
   rcases zmod_two_eq_zero_or_one a with rfl | rfl <;>
-    simp [weightOneParam, RealArchParam.twist, RealArchParam.epsilonFactor, signEpsilon,
-      zmod_two_one_ne_zero, zmod_two_one_add_one]
+    simp [weightOneParam, RealArchParam.twist, RealArchParam.epsilonFactor, zmod_two_one_ne_zero, zmod_two_one_add_one]
 
 private theorem archFactor_twist_weightOneParam (u : ℂ) (a : ZMod 2) (s : ℂ) :
     ((weightOneParam u₀).twist u a).archFactor s = Gammaℂ (wvar u₀ 0 u s) := by
@@ -1793,7 +1798,7 @@ private theorem archFactor_twist_weightOneParam (u : ℂ) (a : ZMod 2) (s : ℂ)
   rw [hw]
   rcases zmod_two_eq_zero_or_one a with rfl | rfl <;>
     simp [weightOneParam, RealArchParam.twist, RealArchParam.archFactor, RealArchParam.gammaR,
-      RealArchParam.gammaC, signShift, zmod_two_one_ne_zero, zmod_two_one_add_one] <;>
+      RealArchParam.gammaC, zmod_two_one_ne_zero, zmod_two_one_add_one] <;>
     rw [← Gammaℝ_mul_Gammaℝ_add_one] <;> ring_nf
 
 private theorem W_smul_weightOne {z : ℝ} (hz : z ≠ 0) (g : M₂) :
@@ -1904,8 +1909,7 @@ open DiscreteFamily in
 
 private theorem exists_archDatumR_weightOne (u₀ : ℂ) :
     ∃ D : ArchDatumR (RealArchParam.principal u₀ 0 u₀ 1), ∃ g : GL (Fin 2) ℝ, D.W g ≠ 0 :=
-  ⟨archDatumR_weightOneMember u₀, 1, by
-    simpa using archDatumR_weightOneMember_W_one_ne_zero u₀⟩
+  ⟨archDatumR_weightOneMember u₀, 1, archDatumR_weightOneMember_W_one_ne_zero u₀⟩
 
 private theorem exists_archDatumR_oddArtin :
     ∃ D : ArchDatumR RealArchParam.oddArtin, ∃ g : GL (Fin 2) ℝ, D.W g ≠ 0 :=
@@ -2084,7 +2088,7 @@ private def jz : ℂ := (x 1 0 : ℂ) * (z : ℂ) + (x 1 1 : ℂ)
 private def mob : ℂ := ((x 0 0 : ℂ) * (z : ℂ) + (x 0 1 : ℂ)) / jz x z
 
 private theorem mulSec_apply_10 : (x * secM z) 1 0 = x 1 0 * z.im := by
-  simp [secM, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [secM, Matrix.mul_apply]
 private theorem mulSec_apply_11 : (x * secM z) 1 1 = x 1 0 * z.re + x 1 1 := by
   simp [secM, Matrix.mul_apply, Fin.sum_univ_two]
 private theorem mulSec_apply_00 : (x * secM z) 0 0 = x 0 0 * z.im := by
@@ -2313,4 +2317,4 @@ theorem solution :
   ⟨DiscreteFamily.archDatumR_weightOneMember 0,
     WeightOneMember.premises_at_weightOneMember.1,
     WeightOneMember.premises_at_weightOneMember.2,
-    1, by simpa using archDatumR_weightOneMember_W_one_ne_zero 0⟩
+    1, archDatumR_weightOneMember_W_one_ne_zero 0⟩

@@ -1,6 +1,12 @@
-import Definitions.Def_QuaternionAlgebra_Order
-import P2M.Util
-import P2M.Sol.S_QuaternionAlgebra_IsOrder_surjective_and_apply_eq_zero_iff_of_linearMap_matrix_zmod
+module
+public import Definitions.Def_QuaternionAlgebra_Order
+public import P2M.Util
+public import P2M.Sol.S_QuaternionAlgebra_IsOrder_surjective_and_apply_eq_zero_iff_of_linearMap_matrix_zmod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

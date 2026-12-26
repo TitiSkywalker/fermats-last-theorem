@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_Affine_Point_smul_eq_self_of_two_torsion_of_mem_inertiaSubgroupIn_of_level
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_smul_eq_self_of_two_torsion_of_mem_inertiaSubgroupIn_of_level
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
 theorem WeierstrassCurve.Affine.Point.smul_eq_self_of_two_torsion_of_mem_inertiaSubgroupIn_of_level

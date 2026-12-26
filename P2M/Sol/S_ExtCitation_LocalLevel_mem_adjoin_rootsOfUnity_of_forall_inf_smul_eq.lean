@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Definitions.Def_GroupCohomology_CyclicCarry
-import Theorems.Thm_ExtCitation_LocalLevel_mem_of_unramified_level_of_forall_norm_smul_sub_lt_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Definitions.Def_GroupCohomology_CyclicCarry
+public import Theorems.Thm_ExtCitation_LocalLevel_mem_of_unramified_level_of_forall_norm_smul_sub_lt_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_LocalLevel_mem_adjoin_rootsOfUnity_of_forall_inf_smul_eq
 
 set_option autoImplicit false
@@ -79,7 +84,7 @@ theorem norm_lt_one_of_mem_nonunits {y : PadicAlgCl q} (hy : y ∈ (padicInteger
   rw [ValuationSubring.mem_nonunits_iff, ← (Valuation.isEquiv_valuation_valuationSubring _).lt_one_iff_lt_one] at hy
   change Valued.v y < 1 at hy
   have : (‖y‖₊ : ℝ) < 1 := by exact_mod_cast hy
-  simpa using this
+  exact this
 
 theorem mem_Rw_iff {Kw : IntermediateField ℚ_[q] (PadicAlgCl q)} (x : Kw) : x ∈ Rw q Kw ↔ ‖(x : PadicAlgCl q)‖ ≤ 1 := by
   show ‖(x : PadicAlgCl q)‖₊ ≤ 1 ↔ _

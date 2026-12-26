@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_eq_smul_one_of_commute_of_map_span_eq_top
 
 open IsLocalRing
@@ -26,7 +32,7 @@ theorem w2aux_exists_map_eq
   | mem x hx =>
     obtain ⟨Y, hY, rfl⟩ := hx
     exact ⟨Y, Submodule.subset_span hY, rfl⟩
-  | zero => exact ⟨0, Submodule.zero_mem _, by simp [Matrix.map_zero]⟩
+  | zero => exact ⟨0, Submodule.zero_mem _, by simp⟩
   | add x y _ _ hx hy =>
     obtain ⟨Y, hY, rfl⟩ := hx
     obtain ⟨Z, hZ, rfl⟩ := hy

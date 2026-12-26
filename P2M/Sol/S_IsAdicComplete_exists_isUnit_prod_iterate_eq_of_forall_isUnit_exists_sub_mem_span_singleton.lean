@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsAdicComplete_exists_isUnit_prod_iterate_eq_of_forall_isUnit_exists_sub_mem_span_singleton
 
 set_option autoImplicit false
@@ -51,7 +57,7 @@ theorem map_nrm (hτn : ∀ x, τ^[n] x = x) (x : D) : τ (nrm τ n x) = nrm τ 
 theorem iterate_sub_mem {J : Ideal D} (hJ : ∀ x ∈ J, τ x ∈ J) {x y : D} (h : x - y ∈ J) (i : ℕ) :
     τ^[i] x - τ^[i] y ∈ J := by
   induction i with
-  | zero => simpa using h
+  | zero => exact h
   | succ i ih =>
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ← map_sub]
     exact hJ _ ih

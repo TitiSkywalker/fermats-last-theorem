@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_ComplexConjugation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_det_complexConjugation_eq_neg_one_of_detIsCyclotomic
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ theorem det_complexConjugation_eq_neg_one {k : Type} [Field k] (p : ℕ) [Fact p
 
   have hp0 : (p : k) = 0 := by
     rw [IsLocalRing.maximalIdeal_eq_bot] at hpk
-    simpa using hpk
+    exact hpk
 
   have hact : ∀ μ : Qb, μ ^ p ^ 1 = 1 → complexConjugation μ = μ ^ (p - 1) := by
     intro μ hμ

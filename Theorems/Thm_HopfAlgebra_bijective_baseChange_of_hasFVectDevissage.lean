@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Definitions.Def_HopfAlgebra_FVectStructure
-import Definitions.Def_HopfAlgebra_HasFVectDevissage
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_bijective_baseChange_of_hasFVectDevissage
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Definitions.Def_HopfAlgebra_FVectStructure
+public import Definitions.Def_HopfAlgebra_HasFVectDevissage
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_bijective_baseChange_of_hasFVectDevissage
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra
 attribute [-simp] HopfOrder.doubleCmp_tmul HopfOrder.tensorSqHom_tmul HopfOrder.baseChangeHom_tmul CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply
 

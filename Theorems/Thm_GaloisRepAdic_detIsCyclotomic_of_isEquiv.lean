@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
-import P2M.Sol.S_GaloisRepAdic_detIsCyclotomic_of_isEquiv
+module
+public import Definitions.Def_GaloisRep_LocalConditions
+public import P2M.Util
+public import P2M.Sol.S_GaloisRepAdic_detIsCyclotomic_of_isEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem GaloisRepAdic.detIsCyclotomic_of_isEquiv
     {A : Type} [CommRing A] [IsLocalRing A]

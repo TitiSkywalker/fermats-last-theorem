@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsIntegrallyClosed_exists_algebraMap_eq_of_forall_height_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsIntegrallyClosed_exists_algebraMap_eq_of_forall_height_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsIntegrallyClosed_mem_range_of_isPrime_span_of_forall_height_eq_one_of_notMem
 
 set_option autoImplicit false

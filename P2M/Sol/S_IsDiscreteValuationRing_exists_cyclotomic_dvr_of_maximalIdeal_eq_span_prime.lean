@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_exists_cyclotomic_dvr_of_maximalIdeal_eq_span_prime
 
 set_option autoImplicit false
@@ -133,7 +139,7 @@ theorem isEisensteinAt_cyclotomic_comp_X_add_one (hW₀ : maximalIdeal W₀ = Id
     simpa using map_dvd (Int.castRingHom W₀) hd
   · have h0 : ((cyclotomic q W₀).comp (X + 1)).coeff 0 = (q : W₀) := by
       rw [coeff_zero_eq_eval_zero, eval_comp]
-      simp [eval_one_cyclotomic_prime]
+      simp
     rw [h0]
     exact natCast_not_mem_sq q W₀ hW₀
 
@@ -247,7 +253,7 @@ theorem ker_res (hker₀ : RingHom.ker res₀ = maximalIdeal W₀)
       refine dvd_add ?_ (dvd_mul_of_dvd_right (zeta_sub_one_dvd_natCast q W₀) _)
       have hd : (X - C (1 : W₀)) ∣ p - C (p.eval 1) := X_sub_C_dvd_sub_C_eval
       have := map_dvd (AdjoinRoot.mk (cyclotomic q W₀)) hd
-      simpa [AdjoinRoot.mk_X, AdjoinRoot.mk_C] using this
+      simpa [AdjoinRoot.mk_X] using this
   · rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker, map_sub,
       res_zeta, map_one, sub_self]
 

@@ -1,13 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_forall_isLevelAutAt_apply_eq_iff_exists_of_exists_ringHom_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_exists_levelField_coeff_mem_sup_eq_top_levelAutBar_stable_linearDisjoint_of_eq_two
-import Theorems.Thm_ModularCurve_FullLevel_exists_ringEquiv_laurentBaseChange_levelField_coe_eq_coeffMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_forall_isLevelAutAt_apply_eq_iff_exists_of_exists_ringHom_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_exists_levelField_coeff_mem_sup_eq_top_levelAutBar_stable_linearDisjoint_of_eq_two
+public import Theorems.Thm_ModularCurve_FullLevel_exists_ringEquiv_laurentBaseChange_levelField_coe_eq_coeffMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_exists_algEquiv_fixedField_coeffMap_eq_of_forall_mem_iff_coeff_of_eq_two_of_dvd
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -188,7 +189,7 @@ theorem W1ISO_ringEquiv_smallq
     RingEquiv.ofBijective
       ({ toFun := fun g => ⟨g.1, (hcar _).mp g.2⟩, map_one' := rfl, map_mul' := fun _ _ => rfl,
          map_zero' := rfl, map_add' := fun _ _ => rfl } : ↥F₀' →+* ↥F₀)
-      ⟨fun a b h => Subtype.ext (by exact congrArg (fun y : ↥F₀ => (y : ↥(fieldBar q M'))) h),
+      ⟨fun a b h => Subtype.ext (congrArg (fun y : ↥F₀ => (y : ↥(fieldBar q M'))) h),
         fun y => ⟨⟨y.1, (hcar _).mpr y.2⟩, rfl⟩⟩
 
   let e₀ := laurentBaseChangeCongr (botCongr K₀) (xHFunctionField (q ^ 2 * M') (levelH q M'))

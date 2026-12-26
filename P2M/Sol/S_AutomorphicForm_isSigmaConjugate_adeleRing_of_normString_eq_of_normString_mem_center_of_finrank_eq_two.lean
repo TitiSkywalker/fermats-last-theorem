@@ -1,10 +1,13 @@
-import Theorems.Thm_RingEquiv_exists_eq_inv_mul_generalLinearGroup_map_of_prod_map_pow_eq_one_of_forall_free
-import Theorems.Thm_NumberField_AdeleRing_free_of_pi_linearEquiv_pi
-import Theorems.Thm_AutomorphicForm_sigmaTensor_apply_eq_self_iff
-import Theorems.Thm_NumberField_AdeleRing_exists_completeOrthogonalIdempotents_and_isUnit_sum_mul_of_span_range_eq_top
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import P2M.Util
+module
+public import Theorems.Thm_RingEquiv_exists_eq_inv_mul_generalLinearGroup_map_of_prod_map_pow_eq_one_of_forall_free
+public import Theorems.Thm_NumberField_AdeleRing_free_of_pi_linearEquiv_pi
+public import Theorems.Thm_AutomorphicForm_sigmaTensor_apply_eq_self_iff
+public import Theorems.Thm_NumberField_AdeleRing_exists_completeOrthogonalIdempotents_and_isUnit_sum_mul_of_span_range_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isSigmaConjugate_adeleRing_of_normString_eq_of_normString_mem_center_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -54,7 +57,7 @@ def sE (hσ : ∀ l : L, σ (σ l) = l) : (L ⊗[K] A) ≃+* (L ⊗[K] A) :=
 theorem sT_includeRight (a : A) :
     sT K L A σ ((Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A) a) =
       (Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A) a := by
-  simp [AutomorphicForm.sigmaTensor, Algebra.TensorProduct.includeRight_apply]
+  simp [AutomorphicForm.sigmaTensor]
 
 variable (y δ : GL (Fin 2) (L ⊗[K] A))
 
@@ -81,7 +84,7 @@ theorem TA_apply (c : M) : TA K L A σ y δ c = T K L A σ y δ c := rfl
 theorem T_smul (a : S) (c : M) : T K L A σ y δ (a • c) = sT K L A σ a • T K L A σ y δ c := by
   simp only [T]
   have : sM K L A σ (a • c) = sT K L A σ a • sM K L A σ c := by
-    ext i j; simp [Matrix.map_apply, smul_eq_mul]
+    ext i j; simp [Matrix.map_apply]
   rw [this, Matrix.mul_smul, Matrix.smul_mul]
 
 theorem T_T (hσ : ∀ l : L, σ (σ l) = l)
@@ -206,7 +209,7 @@ theorem one_mem_span_det_fixed
     have := congrArg (fun f : M →ₗ[S] S ⧸ I => f c) (hleft c' hc')
     simpa only [LinearMap.flip_apply, LinearMap.zero_apply] using this
   have h := congrArg (fun f : M →ₗ[S] M →ₗ[S] S ⧸ I => f (Matrix.single 0 0 1) (Matrix.single 1 1 1)) hall
-  simp only [hP, polar_single, LinearMap.zero_apply] at h
+  simp only [hP, polar_single] at h
   exact (Submodule.Quotient.mk_eq_zero I).1 h
 
 theorem det_sum_smul {ι : Type} (s : Finset ι) (ε : ι → S) (c : ι → M)
@@ -214,7 +217,7 @@ theorem det_sum_smul {ι : Type} (s : Finset ι) (ε : ι → S) (c : ι → M)
     (∑ i ∈ s, ε i • c i).det = ∑ i ∈ s, ε i * (c i).det := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [Matrix.det_fin_two]
+  | empty => simp
   | insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha, det_add, ih, Matrix.det_smul, Fintype.card_fin,
       pow_two, hidem]
@@ -227,7 +230,7 @@ theorem det_sum_smul {ι : Type} (s : Finset ι) (ε : ι → S) (c : ι → M)
       refine Finset.sum_eq_zero fun i hi => ?_
       have hia : a ≠ i := fun h => ha (h ▸ hi)
       have : polar K L A (ε a • c a) (ε i • c i) = ε a * ε i * polar K L A (c a) (c i) := by
-        simp only [polar, Matrix.smul_apply, smul_eq_mul]; ring
+        simp only [polar, Matrix.smul_apply]; ring
       rw [this, hortho a i hia, zero_mul]
     rw [h0, add_zero]
 
@@ -329,7 +332,7 @@ theorem exchange_of_ringEquiv {A R : Type} [CommRing A] [CommRing R] (e : A ≃+
   · have := hε.map e.toRingHom
     exact this
   · have := hu.map e
-    simpa [map_sum, map_mul] using this
+    simpa [map_mul] using this
 
 end Transport
 
@@ -394,7 +397,7 @@ theorem normString_of_finrank_eq_two (h2 : Module.finrank K L = 2) (σ : L ≃�
     AutomorphicForm.normString K L 𝔸 σ δ = δ * AutomorphicForm.sigmaGL K L 𝔸 σ δ := by
   unfold AutomorphicForm.normString
   rw [h2]
-  simp [List.range_succ]
+  simp
 
 @[reducible] def invertibleTwo : Invertible (2 : L ⊗[K] AdeleRing (𝓞 K) K) := by
   have h : IsUnit ((algebraMap K S𝔸) 2) := (isUnit_iff_ne_zero.2 (two_ne_zero (α := K))).map _

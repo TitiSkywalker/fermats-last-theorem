@@ -1,17 +1,21 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringTelescope
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringGuards
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringNaturality
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_DrinfeldCurve_TateRep
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_FullLevelCuspidalSpecialization
-import Theorems.Thm_CuspidalType_iInf_ker_sum_unipotent_comp_inf_eq_bot_and_apply_eq_self_of_le_span_unipotent_fixed_of_sub_mem
-import Theorems.Thm_ModularCurve_FullLevel_exists_mem_gamma0_redQ_inv_smul_eq
-import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_tameCharacter_eq_one
-import Theorems.Thm_ModularCurve_FullLevel_arithmeticGalois_mul_ofAlgAut_levelAutBar_of_tameCharacter_eq_one
-import Theorems.Thm_AlgebraicCurve_red_apply_eq_zero_of_sum_rationalGaloisRep_eq_zero_of_forall_inducesOnChart_refl_of_mem_invariants
-import Theorems.Thm_AlgebraicCurve_ComponentChart_exists_algEquiv_residue_eq_and_placeMap_eq_smul_of_integers_eq_of_dom_eq_of_hasDiscFibres
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringTelescope
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringGuards
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringNaturality
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_DrinfeldCurve_TateRep
+public import Definitions.Def_ModularCurve_FullLevelCuspidalSpecialization
+public import Theorems.Thm_CuspidalType_iInf_ker_sum_unipotent_comp_inf_eq_bot_and_apply_eq_self_of_le_span_unipotent_fixed_of_sub_mem
+public import Theorems.Thm_ModularCurve_FullLevel_exists_mem_gamma0_redQ_inv_smul_eq
+public import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_tameCharacter_eq_one
+public import Theorems.Thm_ModularCurve_FullLevel_arithmeticGalois_mul_ofAlgAut_levelAutBar_of_tameCharacter_eq_one
+public import Theorems.Thm_AlgebraicCurve_red_apply_eq_zero_of_sum_rationalGaloisRep_eq_zero_of_forall_inducesOnChart_refl_of_mem_invariants
+public import Theorems.Thm_AlgebraicCurve_ComponentChart_exists_algEquiv_residue_eq_and_placeMap_eq_smul_of_integers_eq_of_dom_eq_of_hasDiscFibres
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_eq_zero_of_cuspidalSpecialization_eq_zero_of_forall_sum_unipotent_eq_zero_of_semistableCovering_of_reduction
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.CellDissection.fintypeV AlgebraicCurve.CellDissection.fintypeC AlgebraicCurve.CellDissection.fintypeE AlgebraicCurve.CellDissection.decEqV AlgebraicCurve.CellDissection.decEqC AlgebraicCurve.CellDissection.decEqE
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord AlgebraicCurve.abelJacobiDiv_single AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one AlgebraicCurve.Place.CanonicalLocalResidueDataK.mk.sizeOf_spec AlgebraicCurve.Place.CanonicalLocalResidueDataK.mk.injEq AlgebraicCurve.adeleSingle_coe AlgebraicCurve.kaehlerResidueTermKFam_apply AlgebraicCurve.Place.LocalResidueData.mk.injEq AlgebraicCurve.Place.LocalResidueData.mk.sizeOf_spec AlgebraicCurve.Place.kw_ffgc_adicCompletionComapIntegers_coe AlgebraicCurve.Place.CanonicalLocalResidueDataS.mk.sizeOf_spec AlgebraicCurve.Place.mem_simplePoleSubmodule AlgebraicCurve.Place.coe_uniformizerSubring ModularCurve.Lg37.Lg37CompletionSection.mk.injEq AlgebraicCurve.Place.CoefficientFieldSection.mk.injEq AlgebraicCurve.Place.CanonicalLocalResidueDataS.mk.injEq ModularCurve.Lg37.Lg37CompletionSection.mk.sizeOf_spec AlgebraicCurve.Place.CoefficientFieldSection.mk.sizeOf_spec AlgebraicCurve.Place.poleSubmodule_one AlgebraicCurve.Place.mem_poleSubmodule AlgebraicCurve.AnalyticCoord.mk.injEq AlgebraicCurve.Cell.mk.sizeOf_spec
@@ -112,7 +116,7 @@ theorem sum_ιQ_pQ (x : V q M' lam) : ∑ ζ : Idx q, ιQ q M' lam ζ (pQ q M' l
   induction x using TensorProduct.induction_on with
   | zero => simp
   | tmul a t =>
-    simp only [ιQ, pQ, LinearMap.baseChange_tmul, ← TensorProduct.tmul_sum, sum_ιT_pT]
+    simp only [pQ, LinearMap.baseChange_tmul, ← TensorProduct.tmul_sum, sum_ιT_pT]
   | add x y hx hy =>
     conv_rhs => rw [← hx, ← hy]
     rw [← Finset.sum_add_distrib]
@@ -124,7 +128,7 @@ theorem baseChange_ιQ_of_ιT {f : TateModule lam (Jac q M') →ₗ[ℤ_[lam]] T
     f.baseChange ℚ_[lam] (ιQ q M' lam ζ w) = ιQ q M' lam ζ' (g.baseChange ℚ_[lam] w) := by
   induction w using TensorProduct.induction_on with
   | zero => simp only [map_zero]
-  | tmul a t => simp only [ιQ, LinearMap.baseChange_tmul, h]
+  | tmul a t => simp only [LinearMap.baseChange_tmul, h]
   | add x y hx hy => simp only [map_add, hx, hy]
 
 theorem baseChange_pQ_of_pT {f : TateModule lam (Jac q M') →ₗ[ℤ_[lam]] TateModule lam (Jac q M')}
@@ -177,13 +181,13 @@ variable {q M' lam}
 
 theorem exists_redQ_eq_unipotent (M' : ℕ) (t : ZMod q) :
     ∃ γ : SL(2, ℤ), γ ∈ CongruenceSubgroup.Gamma0 M' ∧ redQ q γ = CuspidalType.unipotent q t := by
-  refine ⟨⟨!![1, (t.val : ℤ); 0, 1], by simp [Matrix.det_fin_two_of]⟩, ?_, ?_⟩
+  refine ⟨⟨!![1, (t.val : ℤ); 0, 1], by simp⟩, ?_, ?_⟩
   · rw [CongruenceSubgroup.Gamma0_mem]
     simp
   · refine Units.ext ?_
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [redQ, CuspidalType.unipotent, Matrix.SpecialLinearGroup.toGL, Matrix.SpecialLinearGroup.map]
+      simp [redQ, CuspidalType.unipotent, Matrix.SpecialLinearGroup.map]
 
 variable {A : ValuationSubring (AlgebraicClosure ℚ)}
 
@@ -319,7 +323,7 @@ theorem residue_eq_of_residue_smul_eq (C : ComponentChart A F Fbar) (C' : Compon
   rw [hd] at he
   have he' : (f - f') * (e : F) = 1 := by
     have := congrArg Subtype.val he
-    simpa using this
+    exact this
   have hge : g • (e : F) ∈ C.integers := (hgint _).mp e.2
   refine isUnit_iff_exists_inv.mpr ⟨⟨g • (e : F), hge⟩, ?_⟩
   apply Subtype.ext

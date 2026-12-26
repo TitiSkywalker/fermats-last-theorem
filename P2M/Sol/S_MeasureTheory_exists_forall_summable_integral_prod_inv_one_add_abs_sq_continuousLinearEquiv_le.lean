@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_forall_summable_integral_prod_inv_one_add_abs_sq_continuousLinearEquiv_le
 
 set_option autoImplicit false
@@ -70,17 +76,17 @@ theorem measurableSet_cube (a : ℕ) : MeasurableSet (cube a) :=
 
 theorem volume_cube (a : ℕ) : volume (cube a) = 1 := by
   rw [cube, volume_pi, Measure.pi_pi]
-  simp [Real.volume_Ico]
+  simp
 
 theorem mem_cube {a : ℕ} (u : Fin a → ℝ) : u ∈ cube a ↔ ∀ j, u j ∈ Set.Ico (0 : ℝ) 1 := by
-  simp [cube, Set.mem_univ_pi]
+  simp [cube]
 
 theorem setLIntegral_cube_comp_add {a : ℕ} (h : (Fin a → ℝ) → ℝ≥0∞) (v : Fin a → ℝ) :
     ∫⁻ u in cube a, h (v + u) = ∫⁻ x in (fun x => x - v) ⁻¹' cube a, h x := by
   have hC' : MeasurableSet ((fun x : Fin a → ℝ => x - v) ⁻¹' cube a) :=
     (measurable_sub_const v) (measurableSet_cube a)
   have hpre : (fun u : Fin a → ℝ => v + u) ⁻¹' ((fun x => x - v) ⁻¹' cube a) = cube a := by
-    ext u; simp [add_sub_cancel_left]
+    ext u; simp
   have hind : ∀ u, (cube a).indicator (fun u => h (v + u)) u =
       ((fun x => x - v) ⁻¹' cube a).indicator h (v + u) := by
     intro u
@@ -109,7 +115,7 @@ theorem tsum_setLIntegral_cube_le {a : ℕ} (h : (Fin a → ℝ) → ℝ≥0∞)
     funext j
     have h1 := ((mem_cube _).1 hx) j
     have h2 := ((mem_cube _).1 hx') j
-    simp only [Pi.sub_apply, Set.mem_Ico] at h1 h2
+    simp only [Pi.sub_apply] at h1 h2
     have e1 : ⌊x j - ψ j⌋ = κ j := Int.floor_eq_iff.2 ⟨by linarith [h1.1], by linarith [h1.2]⟩
     have e2 : ⌊x j - ψ j⌋ = κ' j := Int.floor_eq_iff.2 ⟨by linarith [h2.1], by linarith [h2.2]⟩
     exact e1.symm.trans e2
@@ -196,7 +202,7 @@ theorem main {a b r : ℕ} (S : ((Fin a → ℝ) × (Fin b → ℝ)) ≃L[ℝ] (
     rw [h1, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
     apply setLIntegral_mono' (measurableSet_cube a)
     intro u hu
-    simp only [hL, hM]
+    simp only [hM]
     rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
     exact lintegral_mono fun η => hpt κ u hu η
 
@@ -255,5 +261,4 @@ theorem solution
         ∏ i, (1 + |S ((fun j => (κ j : ℝ) + ψ j), η) i - t i|)⁻¹ ^ 2) ∧
       Summable (fun κ : Fin a → ℤ =>
         ∫ η : Fin b → ℝ, ∏ i, (1 + |S ((fun j => (κ j : ℝ) + ψ j), η) i - t i|)⁻¹ ^ 2) ∧
-      ∑' κ : Fin a → ℤ, ∫ η : Fin b → ℝ, ∏ i, (1 + |S ((fun j => (κ j : ℝ) + ψ j), η) i - t i|)⁻¹ ^ 2 ≤ K := by
-  exact RF.main S
+      ∑' κ : Fin a → ℤ, ∫ η : Fin b → ℝ, ∏ i, (1 + |S ((fun j => (κ j : ℝ) + ψ j), η) i - t i|)⁻¹ ^ 2 ≤ K := RF.main S

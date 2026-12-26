@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Theorems.Thm_ModularCurve_pow_char_eq_qExpand_of_coeff_fixed
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Theorems.Thm_ModularCurve_pow_char_eq_qExpand_of_coeff_fixed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_nonempty_nodeCoordinates_bot_of_ord_sub_pow_sq_eq_one
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
@@ -153,17 +158,16 @@ private theorem red_pow_char_eq_of_coe_eq_algebraMap
       ← map_intCast (algebraMap ℚ (AlgebraicClosure ℚ)) r.num, ← map_mul, Rat.mul_den_eq_num]
   have hA : a * (r.den : A) = (r.num : A) := by
     apply Subtype.ext
-    simpa using hQ
+    exact hQ
   have hk : red a * (r.den : k) = (r.num : k) := by
-    simpa [map_mul, map_natCast, map_intCast] using congrArg red hA
+    simpa [map_mul, map_natCast] using congrArg red hA
 
   have hden0 : (r.den : k) ≠ 0 := by
     intro h0
     have hnum0 : ((r.num : ℤ) : k) = 0 := by rw [← hk, h0, mul_zero]
     have hqden : q ∣ r.den := (CharP.cast_eq_zero_iff k q r.den).mp h0
     have hqnum : (q : ℤ) ∣ r.num := (CharP.intCast_eq_zero_iff k q r.num).mp hnum0
-    have hqnum' : q ∣ r.num.natAbs := by
-      simpa using Int.natAbs_dvd_natAbs.mpr hqnum
+    have hqnum' : q ∣ r.num.natAbs := Int.natAbs_dvd_natAbs.mpr hqnum
     have hone : q ∣ Nat.gcd r.num.natAbs r.den := Nat.dvd_gcd hqnum' hqden
     rw [Nat.Coprime.gcd_eq_one r.reduced] at hone
     exact hq.one_lt.ne' (Nat.dvd_one.mp hone)

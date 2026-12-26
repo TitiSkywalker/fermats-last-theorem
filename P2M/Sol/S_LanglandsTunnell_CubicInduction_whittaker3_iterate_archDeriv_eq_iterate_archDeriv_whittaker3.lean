@@ -1,17 +1,20 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_whittaker3_iterate_archDeriv_eq_iterate_archDeriv_whittaker3
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -258,7 +261,7 @@ private theorem contDiff_adjugate_of (k l : Fin 3) :
     ContDiff ℝ (⊤ : ℕ∞) fun e : Fin 3 → Fin 3 → ℝ => (Matrix.of e).adjugate k l := by
   fin_cases k <;> fin_cases l <;>
     simp only [Matrix.adjugate_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;>
+      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Fin.mk_one, Fin.reduceFinMk] <;>
     fun_prop
 
 private theorem contDiffOn_inv_entry (k l : Fin 3) :
@@ -281,9 +284,8 @@ private theorem of_shiftArray_eq (i j : Fin 3) (s : ℝ) :
     Matrix.of (shiftArray i j s) =
       (1 : Matrix (Fin 3) (Fin 3) ℝ) + s • Matrix.of (Pi.single i (Pi.single j (1 : ℝ))) := by
   ext a b
-  simp only [shiftArray, Matrix.of_apply, Matrix.add_apply, Matrix.one_apply, Matrix.smul_apply, Pi.single_apply,
-    smul_eq_mul]
-  by_cases ha : a = i <;> by_cases hb : b = j <;> simp [ha, hb, Pi.single_apply]
+  simp only [shiftArray, Matrix.of_apply, Matrix.add_apply, Matrix.one_apply, Matrix.smul_apply, Pi.single_apply]
+  by_cases ha : a = i <;> by_cases hb : b = j <;> simp [ha, hb]
 
 private theorem det_of_shiftArray_ne_zero (i j : Fin 3) {s : ℝ} (hs : |s| < 1) :
     (Matrix.of (shiftArray i j s)).det ≠ 0 := by
@@ -330,7 +332,7 @@ private theorem contDiff_mul_single (i j : Fin 3) :
     @ContDiff ℝ _ (Fin 3 → Fin 3 → ℝ) _ _ (Fin 3 → Fin 3 → ℝ) _ _ (⊤ : ℕ∞) fun e =>
       (Matrix.of e * Matrix.of (Pi.single i (Pi.single j (1 : ℝ))) : Matrix (Fin 3) (Fin 3) ℝ) := by
   refine contDiff_pi.2 fun a => contDiff_pi.2 fun b => ?_
-  simp only [Matrix.mul_apply, Fin.sum_univ_three, Matrix.of_apply]
+  simp only [Matrix.mul_apply, Matrix.of_apply]
   fun_prop
 
 private theorem isArchSmooth3_archDeriv_of_isArchSmooth3 {ψ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ}
@@ -353,7 +355,7 @@ private theorem fderiv_archRealLift3_single_eq_sum_inv_smul_archDeriv
       have h1 : (Matrix.of e * (Matrix.of e)⁻¹) a i = (1 : Matrix (Fin 3) (Fin 3) ℝ) a i := by rw [hinv]
       simpa only [Matrix.mul_apply, Matrix.of_apply, Matrix.one_apply] using h1
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Matrix.mul_apply, Matrix.of_apply, Pi.single_apply,
-      ite_apply, Pi.zero_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      ite_apply, Pi.zero_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ]
     by_cases hb : b = j
     · simp only [hb, if_true]
       rw [← hai]
@@ -549,8 +551,8 @@ private theorem hasFDerivAt_innerIntegral_archRealLift3 (φ : AdelicGL 3 (𝓞 �
         ∂(productionPinsOf ℚ ∅ (fun _ => ⊥) (fun _ => 1) (AdelicBox.adelicBox ℚ)).ν) • entryFunctional i j) e := by
   letI := (productionPinsOf ℚ ∅ (fun _ => ⊥) (fun _ => 1) (AdelicBox.adelicBox ℚ)).nS
   haveI := isProbabilityMeasure_ν_of_productionPins_adelicBox
-  have hc : Continuous φ := by simpa using hD []
-  have hDk : ∀ k j : Fin 3, Continuous (archDeriv k j φ) := fun k j => by simpa using hD [(k, j)]
+  have hc : Continuous φ := hD []
+  have hDk : ∀ k j : Fin 3, Continuous (archDeriv k j φ) := fun k j => hD [(k, j)]
   obtain ⟨r, hr, hrU⟩ := exists_closedBall_subset_detSet he
   obtain ⟨Mc, -, hMc⟩ := exists_bound_coeff φ hD g hC hrU
   have hn : ∀ e' : Fin 3 → Fin 3 → ℝ, Continuous fun z : AdeleRing (𝓞 ℚ) ℚ =>
@@ -591,8 +593,8 @@ private theorem hasFDerivAt_middleIntegral_archRealLift3 (φ : AdelicGL 3 (𝓞 
         ∂(productionPinsOf ℚ ∅ (fun _ => ⊥) (fun _ => 1) (AdelicBox.adelicBox ℚ)).ν) • entryFunctional i j) e := by
   letI := (productionPinsOf ℚ ∅ (fun _ => ⊥) (fun _ => 1) (AdelicBox.adelicBox ℚ)).nS
   haveI := isProbabilityMeasure_ν_of_productionPins_adelicBox
-  have hc : Continuous φ := by simpa using hD []
-  have hDk : ∀ k j : Fin 3, Continuous (archDeriv k j φ) := fun k j => by simpa using hD [(k, j)]
+  have hc : Continuous φ := hD []
+  have hDk : ∀ k j : Fin 3, Continuous (archDeriv k j φ) := fun k j => hD [(k, j)]
   obtain ⟨r, hr, hrU⟩ := exists_closedBall_subset_detSet he
   obtain ⟨Mc, hMcn, hMc⟩ := exists_bound_coeff φ hD g hC hrU
   obtain ⟨Mψ, -, hMψ⟩ := exists_bound_psiQ hC
@@ -721,7 +723,7 @@ private theorem hasFDerivAt_outerIntegral_archRealLift3 (φ : AdelicGL 3 (𝓞 �
         ∂(productionPinsOf ℚ ∅ (fun _ => ⊥) (fun _ => 1) (AdelicBox.adelicBox ℚ)).ν) • entryFunctional i j) e := by
   letI := (productionPinsOf ℚ ∅ (fun _ => ⊥) (fun _ => 1) (AdelicBox.adelicBox ℚ)).nS
   haveI := isProbabilityMeasure_ν_of_productionPins_adelicBox
-  have hc : Continuous φ := by simpa using hD []
+  have hc : Continuous φ := hD []
   have hDk : ∀ k j : Fin 3, Continuous (archDeriv k j φ) := fun k j => by simpa using hD [(k, j)]
   obtain ⟨r, hr, hrU⟩ := exists_closedBall_subset_detSet he
   obtain ⟨Mc, hMcn, hMc⟩ := exists_bound_coeff φ hD g hC hrU
@@ -855,12 +857,12 @@ private theorem whittaker3_archDeriv_eq_archDeriv_whittaker3_of_isArchSmooth3 (�
         NumberField.StandardAddChar.psiQ φ (g * WhittakerBlock.archRealLift3 e')) ∘ fun s : ℝ =>
           Matrix.of.symm (1 : Matrix (Fin 3) (Fin 3) ℝ) +
             s • (Pi.single i (Pi.single j (1 : ℝ)) : Fin 3 → Fin 3 → ℝ) from rfl, hcomp.deriv]
-  simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply, entryFunctional_apply, smul_eq_mul]
+  simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply, entryFunctional_apply]
   have hinv : (Matrix.of (Matrix.of.symm (1 : Matrix (Fin 3) (Fin 3) ℝ)))⁻¹ = 1 := by
     rw [Equiv.apply_symm_apply, inv_one]
   have hone : WhittakerBlock.archRealLift3 (Matrix.of.symm (1 : Matrix (Fin 3) (Fin 3) ℝ)) = 1 :=
     archRealLift3_one_array
-  simp only [hinv, hone, mul_one, Matrix.one_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ,
+  simp only [hinv, hone, Matrix.one_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ,
     if_true]
   fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_three, Pi.single_apply]
 
@@ -868,8 +870,8 @@ private theorem isArchSmooth3_foldr_archDeriv (φ : AdelicGL 3 (𝓞 ℚ) ℚ �
     (w : List (Fin 3 × Fin 3)) :
     WhittakerBlock.IsArchSmooth3 (List.foldr (fun ij ψ => archDeriv ij.1 ij.2 ψ) φ w) := by
   induction w with
-  | nil => simpa using hsa
-  | cons ij w ih => simpa using isArchSmooth3_archDeriv_of_isArchSmooth3 ih ij.1 ij.2
+  | nil => exact hsa
+  | cons ij w ih => exact isArchSmooth3_archDeriv_of_isArchSmooth3 ih ij.1 ij.2
 
 private theorem continuous_foldr_foldr_archDeriv (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)
     (hD : ∀ w : List (Fin 3 × Fin 3), Continuous (List.foldr (fun ij ψ => archDeriv ij.1 ij.2 ψ) φ w))
@@ -909,13 +911,13 @@ private theorem contDiffOn_nat_whittaker3_archRealLift3 (m : ℕ) :
     have hD' : ∀ k j : Fin 3, ∀ w : List (Fin 3 × Fin 3),
         Continuous (List.foldr (fun ij ψ => archDeriv ij.1 ij.2 ψ) (archDeriv k j φ) w) := by
       intro k j w
-      simpa [List.foldr_append] using hD (w ++ [(k, j)])
+      simpa using hD (w ++ [(k, j)])
 
     have hcoef : ∀ k j : Fin 3,
         ContDiffOn ℝ m (fun e : Fin 3 → Fin 3 → ℝ => ((Matrix.of e)⁻¹ * Matrix.of δ) k j)
           {e | (Matrix.of e).det ≠ 0} := by
       intro k j
-      simp only [Matrix.mul_apply, Matrix.of_apply]
+      simp only [Matrix.mul_apply]
       exact ContDiffOn.sum fun l _ => ((contDiffOn_inv_entry k l).of_le (mod_cast le_top)).mul contDiffOn_const
 
     have hsum : ContDiffOn ℝ m

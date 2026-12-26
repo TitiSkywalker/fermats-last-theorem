@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_irreducible_cyclotomic_fractionRing_of_maximalIdeal_eq_span
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ theorem solution
       notMem := by
         have h0 : f.coeff 0 = (q : A₀) := by
           rw [Polynomial.coeff_zero_eq_eval_zero, hf, Polynomial.eval_comp]
-          simp [Polynomial.eval_one_cyclotomic_prime]
+          simp
         rw [h0, hA₀q, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
         rintro ⟨c, hc⟩
         apply hqnu
@@ -64,6 +70,6 @@ theorem solution
   have hmap : f.map (algebraMap A₀ (FractionRing A₀)) =
       Polynomial.algEquivAevalXAddC (1 : FractionRing A₀) (Polynomial.cyclotomic q (FractionRing A₀)) := by
     rw [hf, Polynomial.map_comp, Polynomial.map_cyclotomic]
-    simp [Polynomial.algEquivAevalXAddC, Polynomial.comp_eq_aeval]
+    simp [Polynomial.comp_eq_aeval]
   rw [hmap] at hFirr
   exact (MulEquiv.irreducible_iff (Polynomial.algEquivAevalXAddC (1 : FractionRing A₀))).mp hFirr

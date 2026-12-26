@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CuspForm_LevelLoweringTrace
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Theorems.Thm_ModularForm_alSlash_heckeT_comm
-import Theorems.Thm_CuspForm_heckeTLin_heckeULin_comm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_LevelLoweringTrace
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Theorems.Thm_ModularForm_alSlash_heckeT_comm
+public import Theorems.Thm_CuspForm_heckeTLin_heckeULin_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_traceLin_heckeTLin
 
 set_option autoImplicit false

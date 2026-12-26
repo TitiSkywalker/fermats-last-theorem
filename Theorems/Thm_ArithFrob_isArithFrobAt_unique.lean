@@ -1,9 +1,14 @@
-import Mathlib.RingTheory.Frobenius
-import Mathlib.RingTheory.Ideal.Pointwise
-import Mathlib.FieldTheory.Galois.IsGaloisGroup
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import P2M.Util
-import P2M.Sol.S_ArithFrob_isArithFrobAt_unique
+module
+public import Mathlib.RingTheory.Frobenius
+public import Mathlib.FieldTheory.Galois.IsGaloisGroup
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import P2M.Util
+public import P2M.Sol.S_ArithFrob_isArithFrobAt_unique
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

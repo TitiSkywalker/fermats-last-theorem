@@ -1,10 +1,16 @@
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.Algebra.Module.ZLattice.Covolume
-import Mathlib.Algebra.Module.ZLattice.Summable
-import Mathlib.LinearAlgebra.BilinearForm.DualLattice
-import P2M.Util
-import P2M.Sol.S_ZLattice_summable_fourierIntegral_mul_fourierChar_dualSubmodule
+module
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import Mathlib.Algebra.Module.ZLattice.Covolume
+public import Mathlib.Algebra.Module.ZLattice.Summable
+public import Mathlib.LinearAlgebra.BilinearForm.DualLattice
+public import P2M.Util
+public import P2M.Sol.S_ZLattice_summable_fourierIntegral_mul_fourierChar_dualSubmodule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped FourierTransform SchwartzMap
 theorem ZLattice.summable_fourierIntegral_mul_fourierChar_dualSubmodule

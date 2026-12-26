@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
-import Theorems.Thm_QuadraticForm_forall_quaternary_normForm_eq_zero_iff_forall_ternary_eq_zero
-import Theorems.Thm_Rat_hilbertReciprocity_even_card_not_ternary_isotropic
-import Theorems.Thm_Rat_exists_ternary_isotropic_of_forall_adicCompletion_of_pos
-import Theorems.Thm_QuadraticForm_exists_rat_ternary_pureNrd_eq_of_forall_adicCompletion_of_real
-import Theorems.Thm_QuadraticForm_exists_ternary_pureNrd_eq_adicCompletion_of_not_isSquare_neg_of_not_split
-import Theorems.Thm_QuadraticForm_forall_exists_ternary_pureNrd_eq_of_exists_ne_zero_eq_zero
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
+public import Theorems.Thm_QuadraticForm_forall_quaternary_normForm_eq_zero_iff_forall_ternary_eq_zero
+public import Theorems.Thm_Rat_hilbertReciprocity_even_card_not_ternary_isotropic
+public import Theorems.Thm_Rat_exists_ternary_isotropic_of_forall_adicCompletion_of_pos
+public import Theorems.Thm_QuadraticForm_exists_rat_ternary_pureNrd_eq_of_forall_adicCompletion_of_real
+public import Theorems.Thm_QuadraticForm_exists_ternary_pureNrd_eq_adicCompletion_of_not_isSquare_neg_of_not_split
+public import Theorems.Thm_QuadraticForm_forall_exists_ternary_pureNrd_eq_of_exists_ne_zero_eq_zero
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
+public import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_QuaternionAlgebra_nonempty_algEquiv_of_isDefiniteRamifiedExactlyAt_of_prime
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
@@ -190,7 +195,7 @@ theorem nonempty_algEquiv_of_pure_pair (a b a' c : F) (ha' : a' ≠ 0) (hc : c �
     have hJ : q.imJ = 0 := r2.resolve_right hc
     have hK : q.imK = 0 := r3.resolve_right (by rintro (h | h); exacts [ha' h, hc h])
     ext
-    · simpa using r0
+    · exact r0
     · simpa using hI
     · simpa using hJ
     · simpa using hK
@@ -212,7 +217,7 @@ theorem exists_nonempty_algEquiv_of_sq_eq
   let u : ℍ[F, a, b] := ⟨0, x, y, z⟩
   have hu0 : u.re = 0 := rfl
   have huu : u * u = a' • (1 : ℍ[F, a, b]) := by
-    ext <;> simp [u] <;> first | linear_combination hu | ring
+    ext <;> simp <;> first | linear_combination hu | ring
 
   have finish : ∀ (w : ℍ[F, a, b]) (c : F), w.re = 0 → (u * w).re = 0 → w * w = c • (1 : ℍ[F, a, b]) →
       w * u = -(u * w) → c ≠ 0 → ∃ c : F, c ≠ 0 ∧ Nonempty (ℍ[F, a, b] ≃ₐ[F] ℍ[F, a', c]) :=
@@ -232,12 +237,12 @@ theorem exists_nonempty_algEquiv_of_sq_eq
             · exact absurd h' hb
           · exact h
         exact ha' (by rw [← hu]; linear_combination h₁ - a * b * hz2)
-      · exact finish ⟨0, 0, a * z, y⟩ (a * b * (a * z ^ 2 - y ^ 2)) rfl (by simp [u]; ring)
-          (by ext <;> simp <;> ring) (by ext <;> simp [u] <;> ring) (mul_ne_zero (mul_ne_zero ha hb) h₃)
-    · exact finish ⟨0, b * z, 0, x⟩ (a * b * (b * z ^ 2 - x ^ 2)) rfl (by simp [u]; ring)
-        (by ext <;> simp <;> ring) (by ext <;> simp [u] <;> ring) (mul_ne_zero (mul_ne_zero ha hb) h₂)
-  · exact finish ⟨0, b * y, -(a * x), 0⟩ (a * b * (a * x ^ 2 + b * y ^ 2)) rfl (by simp [u]; ring)
-      (by ext <;> simp <;> ring) (by ext <;> simp [u] <;> ring) (mul_ne_zero (mul_ne_zero ha hb) h₁)
+      · exact finish ⟨0, 0, a * z, y⟩ (a * b * (a * z ^ 2 - y ^ 2)) rfl (by simp; ring)
+          (by ext <;> simp <;> ring) (by ext <;> simp <;> ring) (mul_ne_zero (mul_ne_zero ha hb) h₃)
+    · exact finish ⟨0, b * z, 0, x⟩ (a * b * (b * z ^ 2 - x ^ 2)) rfl (by simp; ring)
+        (by ext <;> simp <;> ring) (by ext <;> simp <;> ring) (mul_ne_zero (mul_ne_zero ha hb) h₂)
+  · exact finish ⟨0, b * y, -(a * x), 0⟩ (a * b * (a * x ^ 2 + b * y ^ 2)) rfl (by simp; ring)
+      (by ext <;> simp <;> ring) (by ext <;> simp <;> ring) (mul_ne_zero (mul_ne_zero ha hb) h₁)
 
 theorem nonempty_algEquiv_of_mul_sq_sub_mul_sq_eq
     (F : Type) [Field F] (a' c b' : F) (ha' : a' ≠ 0) (hc : c ≠ 0) (hb' : b' ≠ 0)
@@ -246,7 +251,7 @@ theorem nonempty_algEquiv_of_mul_sq_sub_mul_sq_eq
   let u : ℍ[F, a', c] := ⟨0, 1, 0, 0⟩
   let w : ℍ[F, a', c] := ⟨0, 0, y, z⟩
   exact nonempty_algEquiv_of_pure_pair a' c a' b' ha' hb' u w rfl rfl (by simp [u, w])
-    (by ext <;> simp [u]) (by ext <;> simp [w] <;> first | linear_combination hw | ring) (by ext <;> simp [u, w] <;> ring)
+    (by ext <;> simp [u]) (by ext <;> simp [w] <;> first | linear_combination hw | ring) (by ext <;> simp [u] <;> ring)
 
 end QuaternionAlgebra
 
@@ -398,7 +403,7 @@ theorem not_isSquare_of_forall_isUnit
   obtain ⟨u, hu⟩ := hall _ hne
   have : i' + tt = 0 := by
     have := congrArg (fun x => (↑u⁻¹ : QuaternionAlgebra (v.adicCompletion ℚ) (algebraMap ℚ (v.adicCompletion ℚ) a) 0 (algebraMap ℚ (v.adicCompletion ℚ) b)) * x) hprod
-    simpa [← mul_assoc, ← hu] using this
+    simpa [← hu] using this
   exact hne' this
 
 theorem exists_pure_isotropic_of_algEquiv_matrix (K : Type) [Field K] (h2 : (2 : K) ≠ 0) (α β : K)
@@ -433,7 +438,7 @@ theorem exists_pure_isotropic_of_algEquiv_matrix (K : Type) [Field K] (h2 : (2 :
       exact (mul_eq_zero.mp this).resolve_left h20
     rw [h1, h2', h3] at hre
     simp at hre
-    exact h0 (by simpa using hre)
+    exact h0 (hre)
   refine ⟨N.imI, N.imJ, N.imK, ?_, ?_⟩
   · rintro ⟨h1, h2', h3⟩
     exact hN0 (by ext <;> simp [h0, h1, h2', h3])

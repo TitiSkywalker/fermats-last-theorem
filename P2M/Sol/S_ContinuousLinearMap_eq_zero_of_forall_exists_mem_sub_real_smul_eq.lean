@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ContinuousLinearMap_eq_zero_of_forall_exists_mem_sub_real_smul_eq
 
 set_option autoImplicit false
@@ -187,7 +193,7 @@ private theorem quadForm_nonneg {A : S →L[ℂ] S} (u : S) {f : CompactlySuppor
     exact (Real.mul_self_sqrt (hf x)).symm
   have hB : IsSelfAdjoint (cfc g A) := cfc_predicate g A
   rw [hfgg, ContinuousLinearMap.mul_apply, inner_apply_comm hB]
-  simpa using (inner_self_nonneg (𝕜 := ℂ) (x := cfc g A u))
+  exact (inner_self_nonneg (𝕜 := ℂ) (x := cfc g A u))
 
 private def quadFormP (A : S →L[ℂ] S) (u : S) : CompactlySupportedContinuousMap ℝ ℝ →ₚ[ℝ] ℝ :=
   PositiveLinearMap.mk₀
@@ -304,7 +310,7 @@ private theorem core {A : S →L[ℂ] S} (hA : IsSelfAdjoint A) (u : S)
     rw [hint, quadForm]
     show ‖u‖ ^ 2 = (⟪cfc (bump 0 R) A u, u⟫_ℂ).re
     rw [hone, ContinuousLinearMap.one_apply]
-    simpa using (inner_self_eq_norm_sq (𝕜 := ℂ) u).symm
+    exact (inner_self_eq_norm_sq (𝕜 := ℂ) u).symm
   rw [hμ0, integral_zero_measure] at hmass
   exact norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp hmass)
 
@@ -375,7 +381,7 @@ theorem solution
     linarith
   have hw0' : w c₀ = 0 := by
     have := congrArg Subtype.val hw0
-    simpa using this
+    exact this
   have := hw c₀
   rw [hw0', map_zero, smul_zero, sub_zero] at this
   exact this.symm

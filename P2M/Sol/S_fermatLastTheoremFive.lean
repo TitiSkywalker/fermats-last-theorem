@@ -1,11 +1,16 @@
-import Mathlib.Algebra.Ring.Associated
-import Mathlib.Data.Nat.Fib.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.NumberTheory.FLT.Basic
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Tactic
-import P2M.Util
+module
+public import Mathlib.Algebra.Ring.Associated
+public import Mathlib.Data.Nat.Fib.Basic
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.NumberTheory.FLT.Basic
+public import Mathlib.RingTheory.Int.Basic
+public import Mathlib.Tactic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_fermatLastTheoremFive
 
 namespace FLT5
@@ -154,11 +159,11 @@ theorem sq_ne_five_mul_sq (x y : ℤ) (hy : y ≠ 0) : x ^ 2 ≠ 5 * y ^ 2 := by
     obtain ⟨x1, hx1⟩ : (5:ℤ) ∣ x := h5.dvd_of_dvd_pow (n := 2) ⟨y ^ 2, hxy⟩
     rw [hx1] at hxy
     ring_nf at hxy
-    have hy2 : y ^ 2 = 5 * x1 ^ 2 := by nlinarith [hxy]
+    have hy2 : y ^ 2 = 5 * x1 ^ 2 := by linarith [hxy]
     obtain ⟨y1, hy1⟩ : (5:ℤ) ∣ y := h5.dvd_of_dvd_pow (n := 2) ⟨x1 ^ 2, hy2⟩
     rw [hy1] at hy2
     ring_nf at hy2
-    have hx2 : x1 ^ 2 = 5 * y1 ^ 2 := by nlinarith [hy2]
+    have hx2 : x1 ^ 2 = 5 * y1 ^ 2 := by linarith [hy2]
     have hy10 : y1 ≠ 0 := fun h => hy (by simp [hy1, h])
     have hlt : y1.natAbs < n := by
       have h5y : y.natAbs = 5 * y1.natAbs := by rw [hy1, Int.natAbs_mul]; rfl
@@ -171,7 +176,7 @@ theorem norm_eq_zero_iff {z : Zphi} : norm z = 0 ↔ z = 0 := by
   · intro h
 
     have key : (2 * z.re + z.im) ^ 2 = 5 * z.im ^ 2 := by
-      simp [norm] at h; nlinarith [h]
+      simp [norm] at h; linarith [h]
     have him : z.im = 0 := by
       by_contra hb
       exact sq_ne_five_mul_sq (2 * z.re + z.im) z.im hb key
@@ -207,7 +212,7 @@ def ofPair (a b : ℤ) : Zphi := ⟨a - b, 2 * b⟩
 @[scoped simp] theorem im_ofPair (a b : ℤ) : (ofPair a b).im = 2 * b := rfl
 
 @[scoped simp] theorem norm_ofPair (a b : ℤ) : norm (ofPair a b) = a ^ 2 - 5 * b ^ 2 := by
-  simp [ofPair, norm]; ring
+  simp [ofPair]; ring
 
 def sA (z : Zphi) : ℤ := 2 * z.re + z.im
 
@@ -223,9 +228,9 @@ theorem sA_parity (z : Zphi) : sA z ≡ sB z [ZMOD 2] := by
 theorem eq_ofPair_iff_even_im (z : Zphi) :
     (∃ a b : ℤ, z = ofPair a b) ↔ Even z.im := by
   constructor
-  · rintro ⟨a, b, rfl⟩; exact ⟨b, by simp [ofPair]; ring⟩
+  · rintro ⟨a, b, rfl⟩; exact ⟨b, by simp; ring⟩
   · rintro ⟨b, hb⟩
-    exact ⟨z.re + b, b, by (ext <;> simp [ofPair]); omega⟩
+    exact ⟨z.re + b, b, by (ext <;> simp); omega⟩
 
 theorem five_dvd_iff (z : Zphi) :
     (5 : Zphi) ∣ z ↔ (5:ℤ) ∣ z.re ∧ (5:ℤ) ∣ z.im := by
@@ -277,7 +282,7 @@ theorem abs_roundDiv_sub_le (p q : ℤ) (hq : q ≠ 0) :
     have h2x : (2:ℤ) * |p - q * roundDiv p q| = |2 * (p - q * roundDiv p q)| := by
       rw [abs_mul]; norm_num
     rw [h2x, roundDiv, abs_of_pos hq, abs_le]
-    constructor <;> nlinarith [hd, h1, h2]
+    constructor <;> linarith [hd, h1, h2]
   rcases lt_or_gt_of_ne hq with hq' | hq'
   · have h := key (-p) (-q) (by linarith)
     rw [roundDiv] at h ⊢
@@ -305,7 +310,7 @@ scoped instance : Mod Zphi := ⟨fun a b => a - b * (a / b)⟩
 theorem mod_def (a b : Zphi) : a % b = a - b * (a / b) := rfl
 
 @[scoped simp] theorem div_zero' (a : Zphi) : a / 0 = 0 := by
-  ext <;> simp [div_def, roundDiv, Int.fdiv]
+  ext <;> simp [div_def, roundDiv]
 
 theorem quotient_mul_add_remainder (a b : Zphi) : b * (a / b) + a % b = a := by
   rw [mod_def]; ring
@@ -323,9 +328,9 @@ theorem natAbs_norm_mod_lt (a b : Zphi) (hb : b ≠ 0) :
       nlinarith [abs_nonneg e2, abs_nonneg N, sq_abs e2, sq_abs N]
 
     have hup : 16 * (R * N) ≤ 5 * N ^ 2 := by
-      rw [hRN]; nlinarith [sq_nonneg (e1 - 2 * e2), hs1]
+      rw [hRN]; linarith [sq_nonneg (e1 - 2 * e2), hs1]
     have hlo : -(5 * N ^ 2) ≤ 16 * (R * N) := by
-      rw [hRN]; nlinarith [sq_nonneg (2 * e1 + e2), hs2]
+      rw [hRN]; linarith [sq_nonneg (2 * e1 + e2), hs2]
     have habs : 16 * |R| * |N| ≤ 5 * |N| * |N| := by
       have h16 : |16 * (R * N)| ≤ 5 * N ^ 2 := abs_le.mpr ⟨hlo, hup⟩
       calc 16 * |R| * |N| = |16 * (R * N)| := by
@@ -361,7 +366,7 @@ theorem natAbs_norm_le_natAbs_norm_mul (a b : Zphi) (hb : b ≠ 0) :
     (norm a).natAbs ≤ (norm (a * b)).natAbs := by
   rw [norm_mul, Int.natAbs_mul]
   have : (norm b).natAbs ≠ 0 := by
-    simpa [Int.natAbs_ne_zero] using norm_ne_zero_iff.mpr hb
+    simpa using norm_ne_zero_iff.mpr hb
   exact Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero this)
 
 scoped instance : EuclideanDomain Zphi :=
@@ -442,7 +447,7 @@ theorem isUnit_nonneg_classify (z : Zphi) (hz : IsUnit z)
   have hnn : norm z = 1 ∨ norm z = -1 := by
     rcases Int.natAbs_eq_iff.mp ((isUnit_iff_natAbs_norm z).mp hz) with h | h
     · exact Or.inl h
-    · exact Or.inr (by simpa using h)
+    · exact Or.inr (h)
   rcases eq_or_lt_of_le him with him0 | him1
   ·
     have h0 : z.im = 0 := him0.symm
@@ -454,7 +459,7 @@ theorem isUnit_nonneg_classify (z : Zphi) (hz : IsUnit z)
         · omega
       · exfalso
         have h' : z.re * z.re = -1 := by simpa [norm, h0] using h
-        nlinarith [mul_self_nonneg z.re]
+        linarith [mul_self_nonneg z.re]
     exact ⟨0, by ext <;> simp [hre1, h0]⟩
   · rcases eq_or_lt_of_le hre with hre0 | hre1
     ·
@@ -463,7 +468,7 @@ theorem isUnit_nonneg_classify (z : Zphi) (hz : IsUnit z)
         rcases hnn with h | h
         · exfalso
           have h' : -(z.im * z.im) = 1 := by simpa [norm, h0] using h
-          nlinarith [mul_self_nonneg z.im]
+          linarith [mul_self_nonneg z.im]
         · have h' : z.im * z.im = 1 := by
             have := h; simp [norm, h0] at this; omega
           rcases mul_self_eq_one_iff.mp h' with h2 | h2
@@ -486,7 +491,7 @@ theorem isUnit_nonneg_classify (z : Zphi) (hz : IsUnit z)
         (⟨z.im - z.re, z.re⟩ : Zphi) hwu hwre hre (by simp)
       refine ⟨m + 1, ?_⟩
       have hzw : z = phi * ⟨z.im - z.re, z.re⟩ := by
-        ext <;> (simp [phi]; try ring)
+        ext <;> (simp; try ring)
       rw [hzw, hm, pow_succ, mul_comm]
 
 theorem phi_ne_zero : phi ≠ 0 := fun h => by simpa using congrArg im h
@@ -522,7 +527,7 @@ theorem exists_phi_pow_of_isUnit (z : Zphi) (hz : IsUnit z) :
   by_cases hq3 : z.re ≤ 0 ∧ z.im ≤ 0
   · have hz' : IsUnit (-z) := hz.neg
     obtain ⟨n, hn⟩ := isUnit_nonneg_classify (-z) hz'
-      (by simpa using neg_nonneg.mpr hq3.1) (by simpa using neg_nonneg.mpr hq3.2)
+      (by simpa using neg_nonneg.mpr hq3.1) (neg_nonneg.mpr hq3.2)
     exact ⟨n, Or.inr (Or.inl (by rw [← hn]; ring))⟩
 
   have hmixed : (0 < z.re ∧ z.im < 0) ∨ (z.re < 0 ∧ 0 < z.im) := by omega
@@ -543,14 +548,14 @@ theorem exists_phi_pow_of_isUnit (z : Zphi) (hz : IsUnit z) :
   obtain ⟨n, hn | hn | hn | hn⟩ := ih _ hlt (z * phi) hwunit rfl
   ·
     cases n with
-    | zero => exact ⟨1, Or.inr (Or.inr (Or.inl (by simpa using hn)))⟩
+    | zero => exact ⟨1, Or.inr (Or.inr (Or.inl (hn)))⟩
     | succ k =>
       refine ⟨k, Or.inl ?_⟩
       have h : z * phi = phi ^ k * phi := by rw [hn, pow_succ]
       exact mul_right_cancel₀ phi_ne_zero h
   ·
     cases n with
-    | zero => exact ⟨1, Or.inr (Or.inr (Or.inr (by simpa using hn)))⟩
+    | zero => exact ⟨1, Or.inr (Or.inr (Or.inr (hn)))⟩
     | succ k =>
       refine ⟨k, Or.inr (Or.inl ?_)⟩
       have h : z * phi = -(phi ^ k) * phi := by rw [hn, pow_succ]; ring
@@ -595,7 +600,7 @@ theorem eq_pow_five_of_isUnit_of_congruent (u : Zphi) (hu : IsUnit u)
           rw [hu_eq, phi_sub_one_pow_coords]
         rwa [h] at h5im
       have h3 := Int.natAbs_dvd_natAbs.mpr h2
-      simpa [Int.natAbs_mul, Int.natAbs_pow] using h3
+      simpa [Int.natAbs_mul] using h3
     obtain ⟨k, rfl⟩ := (fib_five_dvd_iff n).mp h5fib
     exact ⟨(phi - 1) ^ k, isUnit_phi_sub_one.pow k,
       by rw [hu_eq, ← pow_mul, mul_comm k 5]⟩
@@ -612,7 +617,7 @@ theorem eq_pow_five_of_isUnit_of_congruent (u : Zphi) (hu : IsUnit u)
           rw [hu_eq, phi_sub_one_pow_coords]; simp
         rwa [h] at h5im
       have h3 := Int.natAbs_dvd_natAbs.mpr h2
-      simpa [Int.natAbs_mul, Int.natAbs_pow] using h3
+      simpa [Int.natAbs_mul] using h3
     obtain ⟨k, rfl⟩ := (fib_five_dvd_iff n).mp h5fib
     refine ⟨-((phi - 1) ^ k), (isUnit_phi_sub_one.pow k).neg, ?_⟩
     rw [hu_eq, Odd.neg_pow (by norm_num : Odd 5), ← pow_mul, mul_comm k 5]
@@ -640,7 +645,7 @@ theorem quartic_eq_sq_sub_five_sq' (c d : ℤ) :
 theorem quartic_pos {c : ℤ} (d : ℤ) (hc : c ≠ 0) :
     0 < c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4 := by
   have h1 : 0 < c ^ 4 := by positivity
-  nlinarith [sq_nonneg (c * d), sq_nonneg (d ^ 2)]
+  linarith [sq_nonneg (c * d), sq_nonneg (d ^ 2)]
 
 theorem int_pow_of_coprime_of_mul_eq_pow {a b c : ℤ} (hab : IsCoprime a b)
     (h : a * b = c ^ 5) : IsFifthPower a := by
@@ -665,7 +670,7 @@ theorem quartic_mod_32 {h k : ℤ} (hh : Odd h) (hk : Odd k) :
     push_cast [ha, hb]
     exact key (a : ZMod 32) (b : ZMod 32)
   have hmod := (ZMod.intCast_eq_intCast_iff' _ _ _).mp hz
-  simpa using hmod
+  exact hmod
 
 end FLT5
 p2m_reactivate "P2MW.S_fermatLastTheoremFive.FLT5.Zphi P2MW.S_fermatLastTheoremFive.FLT5"
@@ -691,9 +696,9 @@ theorem isCoprime_conj_int {a b : ℤ} (hab : IsCoprime a b) (ha : Odd a)
   obtain ⟨s, t, hst⟩ := h2N
   set ξ := ofPair a b with hξ
   have hsum : ξ + conj ξ = ((2 * a : ℤ) : Zphi) := by
-    (ext <;> simp [ofPair, hξ]); ring
+    (ext <;> simp [hξ]); ring
   have hdiff : ξ - conj ξ = ((2 * b : ℤ) : Zphi) * sqrt5 := by
-    (ext <;> simp [ofPair, sqrt5, hξ]); ring
+    (ext <;> simp [ofPair, hξ]); ring
   have hmc : ξ * conj ξ = ((a ^ 2 - 5 * b ^ 2 : ℤ) : Zphi) := by
     rw [mul_conj, norm_ofPair]
   set p : Zphi := (u:Zphi) + (v:Zphi) * sqrt5 with hp
@@ -731,7 +736,7 @@ theorem isCoprime_conj_half (z : Zphi) (_him : Odd z.im)
   have h1 : z + conj z = ((sA z : ℤ) : Zphi) := by
     (ext <;> simp [sA]); ring
   have h2 : z - conj z = ((sB z : ℤ) : Zphi) * sqrt5 := by
-    (ext <;> simp [sB, sqrt5]); ring
+    (ext <;> simp [sB]); ring
   refine ⟨(u:Zphi) + (v:Zphi) * sqrt5, (u:Zphi) - (v:Zphi) * sqrt5, ?_⟩
   have key : ((u:Zphi) + (v:Zphi) * sqrt5) * z + ((u:Zphi) - (v:Zphi) * sqrt5) * conj z
       = (u:Zphi) * ((sA z : ℤ) : Zphi) + (v:Zphi) * (((sB z : ℤ) : Zphi) * sqrt5) * sqrt5 := by
@@ -857,14 +862,14 @@ theorem key_lemma_int {a b w : ℤ} (hab : IsCoprime a b) (ha : Odd a)
   have hcong : (5 : Zphi) ∣ (ξ - ((a : ℤ) : Zphi)) := by
     rw [five_dvd_iff]
     constructor
-    · have : (ξ - ((a : ℤ) : Zphi)).re = -b := by simp [hξ, ofPair]
+    · have : (ξ - ((a : ℤ) : Zphi)).re = -b := by simp [hξ]
       rw [this]; exact dvd_neg.mpr h5b
-    · have : (ξ - ((a : ℤ) : Zphi)).im = 2 * b := by simp [hξ, ofPair]
+    · have : (ξ - ((a : ℤ) : Zphi)).im = 2 * b := by simp [hξ]
       rw [this]; exact h5b.mul_left 2
   have hcop : IsCoprime ξ (conj ξ) := isCoprime_conj_int hab ha hb h5a
   obtain ⟨β, hβ⟩ := eq_pow_five_of_conj_mul ξ w a hcop hnorm h5w hcong
 
-  have hsAξ : sA ξ = 2 * a := by simp [sA, hξ, ofPair]; ring
+  have hsAξ : sA ξ = 2 * a := by simp [sA, hξ]; ring
   have hsBξ : sB ξ = 2 * b := by simp [sB, hξ, ofPair]
 
   have hA16 : sA β * ((sA β) ^ 4 + 50 * (sA β) ^ 2 * (sB β) ^ 2 + 125 * (sB β) ^ 4)
@@ -897,7 +902,7 @@ theorem key_lemma_int {a b w : ℤ} (hab : IsCoprime a b) (ha : Odd a)
     omega
 
   obtain ⟨c, d, hβcd⟩ := (eq_ofPair_iff_even_im β).mpr hBeven
-  have hsAβ : sA β = 2 * c := by rw [hβcd]; simp [sA, ofPair]; ring
+  have hsAβ : sA β = 2 * c := by rw [hβcd]; simp [sA]; ring
   have hsBβ : sB β = 2 * d := by rw [hβcd]; simp [sB, ofPair]
   rw [hsAβ, hsBβ] at hA16 hB16
 
@@ -1064,7 +1069,7 @@ theorem key_lemma_half {a b w : ℤ} (hab : IsCoprime a b) (ha : Odd a)
   have hdpos : 0 < sB β := by
     by_contra hle
     push Not at hle
-    nlinarith [h16b, hbpos, hQpos, mul_nonpos_of_nonpos_of_nonneg hle hQpos.le]
+    linarith [h16b, hbpos, hQpos, mul_nonpos_of_nonpos_of_nonneg hle hQpos.le]
   have hcop_cd : IsCoprime (sA β) (sB β) := by
     obtain ⟨k, hk⟩ := hcodd
     have hc2 : IsCoprime (sA β) (2:ℤ) := ⟨1, -k, by rw [hk]; ring⟩

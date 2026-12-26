@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_isIntegral_pullback_of_isIntegral_pullback_algebraicClosure
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_isIntegral_pullback_of_isIntegral_pullback_algebraicClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 

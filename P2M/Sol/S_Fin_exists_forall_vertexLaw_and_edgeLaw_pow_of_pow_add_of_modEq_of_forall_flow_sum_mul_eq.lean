@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Fin_exists_forall_vertexLaw_and_edgeLaw_pow_of_pow_add_of_modEq_of_forall_flow_sum_mul_eq
 
 set_option autoImplicit false
@@ -282,7 +288,7 @@ private theorem _root_.TropJac.main (src tgt : Fin m → Fin n) (w : Fin m → �
     intro i
     have h := hV i
     rw [hsplit] at h
-    simp only [bd, hd']
+    simp only [bd]
     linear_combination h
 
   have hperp : ∀ ε : Fin m → ℤ, IsFlow src tgt ε →
@@ -344,7 +350,7 @@ private theorem _root_.TropJac.main (src tgt : Fin m → Fin n) (w : Fin m → �
   · intro i
     rw [hsplit]
     have h1 := hσ1 i
-    simp only [bd, hd'] at h1
+    simp only [bd] at h1
     linear_combination h1
   · intro e
     dsimp only

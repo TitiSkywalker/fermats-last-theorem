@@ -1,7 +1,11 @@
-import Mathlib
-import Theorems.Thm_AutomorphicForm_ComplexIwasawa_exists_forall_norm_fourierIntegral_cpow_radC_mul_le_polyDecay_of_isCompact
-import Theorems.Thm_AutomorphicForm_ComplexIwasawa_contDiff_and_exists_bound_iteratedFDeriv_kC_apply
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AutomorphicForm_ComplexIwasawa_exists_forall_norm_fourierIntegral_cpow_radC_mul_le_polyDecay_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ComplexIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
 
 set_option autoImplicit false
@@ -343,8 +347,7 @@ private theorem decay (a b : ℕ) (K : Set ℂ) (hK : IsCompact K) (hKsub : K �
     rintro u ⟨w, hw, rfl⟩
     have h := hKsub hw
     simp only [Set.mem_setOf_eq] at h
-    simp only [Complex.sub_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.natCast_re, zero_mul,
-      sub_zero]
+    simp only [Complex.sub_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.natCast_re, zero_mul]
     push_cast at h ⊢
     linarith
   obtain ⟨C, hC0, hC⟩ :=

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_pairHt_comm
 
 set_option autoImplicit false
@@ -40,7 +45,7 @@ theorem absLogHeight_neg {ι : Type} [Fintype ι] (x : ι → AlgebraicClosure �
   have hx : ∀ i, x i ∈ IntermediateField.adjoin ℚ (Set.range x) :=
     fun i => IntermediateField.subset_adjoin ℚ _ ⟨i, rfl⟩
   have hnx : ∀ i, (-x) i ∈ IntermediateField.adjoin ℚ (Set.range x) :=
-    fun i => by simpa using neg_mem (hx i)
+    fun i => neg_mem (hx i)
   rw [absLogHeight_eq_of_mem (-x) _ hnx, absLogHeight_eq_of_mem x _ hx]
   congr 1
   have : (fun i => (⟨(-x) i, hnx i⟩ : IntermediateField.adjoin ℚ (Set.range x)))

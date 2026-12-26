@@ -1,9 +1,15 @@
-import Mathlib.RingTheory.AdicCompletion.Functoriality
-import Mathlib.RingTheory.AdicCompletion.Noetherian
-import Mathlib.RingTheory.Nakayama
-import Mathlib.RingTheory.Ideal.Quotient.Noetherian
-import P2M.Util
-import P2M.Sol.S_IsLocalRing_mk_comp_algebraMap_surjective_of_maximalIdeal_le
+module
+public import Mathlib.RingTheory.AdicCompletion.Functoriality
+public import Mathlib.RingTheory.AdicCompletion.Noetherian
+public import Mathlib.RingTheory.Nakayama
+public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
+public import P2M.Util
+public import P2M.Sol.S_IsLocalRing_mk_comp_algebraMap_surjective_of_maximalIdeal_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v
 theorem IsLocalRing.mk_comp_algebraMap_surjective_of_maximalIdeal_le

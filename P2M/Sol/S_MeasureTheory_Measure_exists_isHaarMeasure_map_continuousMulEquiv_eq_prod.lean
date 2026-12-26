@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_Measure_exists_isHaarMeasure_map_continuousMulEquiv_eq_prod
 
 set_option autoImplicit false
@@ -249,7 +255,7 @@ private theorem isMulLeftInvariant_map_continuousMulEquiv (μ : Measure G) [μ.I
     Measure.map_apply he hS]
   have hset : e ⁻¹' ((fun q => p * q) ⁻¹' S) = (fun x : G => e.symm p * x) ⁻¹' (e ⁻¹' S) := by
     ext x
-    simp [map_mul, ContinuousMulEquiv.apply_symm_apply]
+    simp [ContinuousMulEquiv.apply_symm_apply]
   rw [hset, measure_preimage_mul]
 
 omit [LocallyCompactSpace G₁] [SigmaCompactSpace G₁] [SigmaCompactSpace G₂] in
@@ -262,7 +268,7 @@ private theorem isMulRightInvariant_map_continuousMulEquiv (μ : Measure G) [μ.
     Measure.map_apply he hS]
   have hset : e ⁻¹' ((fun q => q * p) ⁻¹' S) = (fun x : G => x * e.symm p) ⁻¹' (e ⁻¹' S) := by
     ext x
-    simp [map_mul, ContinuousMulEquiv.apply_symm_apply]
+    simp [map_mul]
   rw [hset, measure_preimage_mul_right]
 
 private theorem exists_isHaarMeasure_map_eq_prod (μ : Measure G) [μ.IsHaarMeasure] (μ₁ : Measure G₁) [μ₁.IsHaarMeasure]

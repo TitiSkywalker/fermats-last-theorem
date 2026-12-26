@@ -1,8 +1,13 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_GaloisRep
-import P2M.Util
-import P2M.Sol.S_WeierstrassProjModel_exists_torsionSubset_equiv_torsionBy_galoisEquivariant
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassProjModel_exists_torsionSubset_equiv_torsionBy_galoisEquivariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicGeometry CategoryTheory NeronModelInfra WeierstrassProjModel
 open WeierstrassCurve

@@ -1,10 +1,14 @@
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicTraceProducer
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_CuspForm_AdelicLiftGamma1
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_NumberField_AdelicTraceProducer
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOfGamma1_apply_unipotentGL2_algebraMap_mul
 
 set_option autoImplicit false
@@ -20,6 +24,6 @@ theorem solution
       AutomorphicForm.globalPoints (𝓞 ℚ) ℚ (unipotentGL2 β) := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [AutomorphicForm.globalPoints, unipotentGL2, Matrix.GeneralLinearGroup.map]
+      simp [AutomorphicForm.globalPoints, unipotentGL2]
   rw [key]
   exact hΦ.left_inv _ _

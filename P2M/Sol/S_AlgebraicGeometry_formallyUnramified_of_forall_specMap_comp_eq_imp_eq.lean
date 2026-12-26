@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_formallyUnramified_of_forall_specMap_comp_eq_imp_eq
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem of_affine {V : Scheme.{u}} [IsAffine V] (ι : V ⟶ H) [Mono ι]
     Spec.map (CommRingCat.ofHom (algebraMap Γ(Spec (CommRingCat.of S), ⊤) B')) ≫ (Spec (CommRingCat.of S)).isoSpec.inv
   have hx : ∀ a : Γ(V, ⊤) →ₐ[Γ(Spec (CommRingCat.of S), ⊤)] B', x a ≫ q = s := by
     intro a
-    simp only [x, s, Category.assoc]
+    simp only [x, Category.assoc]
     rw [← Scheme.isoSpec_inv_naturality (ι ≫ q), ← Category.assoc, ← Spec.map_comp]
     congr 2
     ext r

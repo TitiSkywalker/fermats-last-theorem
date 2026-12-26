@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_mem_of_forall_mem_iff_of_subset
 
 set_option autoImplicit false
@@ -59,7 +65,7 @@ theorem solution
         · by_cases hfu : IsUnit (⟨f, hfV⟩ : ↥V)
           · by_cases hf0 : f = 0
             · exact Or.inl ⟨hf0 ▸ V.zero_mem, by
-                simp only [hf0, show (⟨0,_⟩:↥V)=0 from rfl, map_zero]; exact Vt.zero_mem⟩
+                simp only [hf0, map_zero]; exact Vt.zero_mem⟩
             obtain ⟨hfiV, hres⟩ := hunit_inv f hfV hfu hf0
             rcases Vt.mem_or_inv_mem (residue ↥V ⟨f, hfV⟩) with hr | hr
             · exact Or.inl ⟨hfV, hr⟩
@@ -71,7 +77,7 @@ theorem solution
         · by_cases hfiu : IsUnit (⟨f⁻¹, hfiV⟩ : ↥V)
           · by_cases hf0 : f = 0
             · exact Or.inl ⟨hf0 ▸ V.zero_mem, by
-                simp only [hf0, show (⟨0,_⟩:↥V)=0 from rfl, map_zero]; exact Vt.zero_mem⟩
+                simp only [hf0, map_zero]; exact Vt.zero_mem⟩
             have hfi0 : f⁻¹ ≠ 0 := inv_ne_zero hf0
             obtain ⟨hfV', hres⟩ := hunit_inv f⁻¹ hfiV hfiu hfi0
             simp only [inv_inv] at hfV' hres

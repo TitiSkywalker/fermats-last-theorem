@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_VariableChangeSeries
-import Theorems.Thm_WeierstrassCurve_coeff_one_variableChangeSeries_and_subst_formalGroupLawFixed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_VariableChangeSeries
+public import Theorems.Thm_WeierstrassCurve_coeff_one_variableChangeSeries_and_subst_formalGroupLawFixed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_exists_lawHom_series_eq_variableChangeSeries
 attribute [-instance] WeierstrassCurve.instIsCommFormalGroup
 attribute [-simp] WeierstrassCurve.Affine.vcY_vcYInv WeierstrassCurve.Affine.vcXInv_vcX WeierstrassCurve.Affine.Point.vcFun_zero WeierstrassCurve.Affine.vcX_vcXInv WeierstrassCurve.Affine.vcYInv_vcY WeierstrassCurve.Affine.Point.vcInvFun_zero

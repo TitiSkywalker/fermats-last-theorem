@@ -1,6 +1,12 @@
-import Definitions.Def_ExtCitation_KummerBridge
-import P2M.Util
-import P2M.Sol.S_ExtCitation_map_primitiveRoot_eq_pow_cycloExp
+module
+public import Definitions.Def_ExtCitation_KummerBridge
+public import P2M.Util
+public import P2M.Sol.S_ExtCitation_map_primitiveRoot_eq_pow_cycloExp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace ExtCitation
 open ValuationSubring

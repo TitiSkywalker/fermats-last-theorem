@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import Definitions.Def_WeierstrassCurve_PointAddEquivOfEq
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import Definitions.Def_WeierstrassCurve_PointAddEquivOfEq
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_map_residue_eq_and_reduceHom_comp_eq_of_variableChange_smul_eq
 
 set_option autoImplicit false
@@ -242,7 +248,7 @@ theorem isRationallyRepresented_vcInvHom :
           Polynomial.C C.s * (Polynomial.X - Polynomial.C C.r)))) x y /
         WeierstrassCurve.evalEvalBC K (1 : K[X][Y]) x y = vcYInv C x y := by
     rw [e0, div_one, evalEvalBC_self]
-    simp only [evalEval_mul, evalEval_C, evalEval_sub, evalEval_X, eval_C,
+    simp only [evalEval_mul, evalEval_C, evalEval_sub, eval_C,
       eval_add, eval_mul, eval_sub, eval_X]
     simp [vcYInv, hc]
     ring
@@ -271,9 +277,9 @@ theorem isRationallyRepresented_vcHom :
         Polynomial.C (Polynomial.C (u ^ 2 * C.s) * Polynomial.X + Polynomial.C C.t)) x y /
         WeierstrassCurve.evalEvalBC K (1 : K[X][Y]) x y = vcY C x y := by
     rw [e0, div_one, evalEvalBC_self]
-    simp only [evalEval_mul, evalEval_C, evalEval_X, eval_C, evalEval_add,
+    simp only [evalEval_mul, evalEval_C, eval_C, evalEval_add,
       eval_add, eval_mul, eval_X]
-    simp [vcY, hu]
+    simp [vcY]
     ring
   refine ⟨by rw [e0]; exact one_ne_zero, by rw [e0]; exact one_ne_zero, ?_⟩
   suffices H : ∀ a b : K, a = vcX C x → b = vcY C x y →
@@ -320,7 +326,7 @@ theorem theta_comp_theta' {X₂ : WeierstrassCurve K} (h : C • X = X₂) :
     (theta C h).comp (theta' C h) = AddMonoidHom.id _ := by
   subst h
   ext P
-  simp [theta, theta']
+  simp [theta]
   exact vcFun_leftInverse (C := C) (W := X) P
 
 theorem theta_some {X₂ : WeierstrassCurve K} (h : C • X = X₂) {x y : K}

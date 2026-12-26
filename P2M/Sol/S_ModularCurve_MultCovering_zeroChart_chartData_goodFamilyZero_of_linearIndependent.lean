@@ -1,28 +1,27 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringFamily
-import Definitions.Def_ModularCurve_MultCoveringAnnuli
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Theorems.Thm_ModularCurve_exists_chartData_of_lineResidues
-import Theorems.Thm_ModularCurve_eq_charLGeomPlaceOfPoint_or_eq_charLGeomPlaceEquiv_placeInfty
-import Theorems.Thm_ModularCurve_MultCovering_cuspInftyBar_not_mem_zeroChart_dom
-import Theorems.Thm_ModularCurve_MultCovering_cuspInftyBar_mem_infChart_dom
-import Theorems.Thm_ModularCurve_MultCovering_mem_zeroChart_nodes_iff
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_MultCovering_zeroChart_residue_goodFamilyZero_ord_nonneg_of_not_mem_nodes
-import Theorems.Thm_ModularCurve_exists_prod_pow_mul_eq_aeval_of_forall_ord_nonneg_of_forall_neg_le_ord
-import Theorems.Thm_ModularCurve_ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap
-import Theorems.Thm_ModularCurve_ord_charLGeomPlaceEquiv_placeInfty_jqModC
-import Theorems.Thm_ModularCurve_zero_mem_ssJSet_iff
-import Theorems.Thm_ModularCurve_ofNat1728_mem_ssJSet_iff
-import Theorems.Thm_ModularCurve_MultCovering_nonempty_annCtx
-import Theorems.Thm_ModularCurve_MultCovering_mem_span_zeroChart_residue_of_forall_ord_nodeSrc_ge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringFamily
+public import Definitions.Def_ModularCurve_MultCoveringAnnuli
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Theorems.Thm_ModularCurve_exists_chartData_of_lineResidues
+public import Theorems.Thm_ModularCurve_eq_charLGeomPlaceOfPoint_or_eq_charLGeomPlaceEquiv_placeInfty
+public import Theorems.Thm_ModularCurve_MultCovering_cuspInftyBar_not_mem_zeroChart_dom
+public import Theorems.Thm_ModularCurve_MultCovering_cuspInftyBar_mem_infChart_dom
+public import Theorems.Thm_ModularCurve_MultCovering_mem_zeroChart_nodes_iff
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+public import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
+public import Theorems.Thm_ModularCurve_MultCovering_zeroChart_residue_goodFamilyZero_ord_nonneg_of_not_mem_nodes
+public import Theorems.Thm_ModularCurve_exists_prod_pow_mul_eq_aeval_of_forall_ord_nonneg_of_forall_neg_le_ord
+public import Theorems.Thm_ModularCurve_ord_charLGeomPlaceEquiv_placeInfty_jqModC
+public import Theorems.Thm_ModularCurve_zero_mem_ssJSet_iff
+public import Theorems.Thm_ModularCurve_ofNat1728_mem_ssJSet_iff
+public import Theorems.Thm_ModularCurve_MultCovering_nonempty_annCtx
+public import Theorems.Thm_ModularCurve_MultCovering_mem_span_zeroChart_residue_of_forall_ord_nodeSrc_ge
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_zeroChart_chartData_goodFamilyZero_of_linearIndependent
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.GaussReduction.isLocalHom_constToGauss ValuationSubring.instIsAlgClosedResidueField ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.NodeLocalized.isScalarTower_K_fieldOver_bar ModularCurve.NodeLocalized.algebraFieldOverBar ModularCurve.NodeLocalized.algebra_isIntegral_fieldOver_bar ModularCurve.NodeLocalized.isScalarTower_fieldOver_bar_laurent ModularCurve.NodeLocalized.charZero_fieldOver ModularCurve.NodeLocalized.algebraFieldOver ModularCurve.NodeLocalized.charZero_laurentSeries_algClosure instFieldLaurentSeriesAlgClosureRat instAlgebraModularFunctionFieldBar ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instAlgebraResidueFieldSubtypeMemValuationSubringGaussBaseResOne ModularCurve.PlaceSpecialization.LevelOneProlongationPair.algGaussBase instAlgebraModularFunctionFieldFullC ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instAlgebraSubtypeMemValuationSubringGaussBaseResOne ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instAlgebraSubtypeMemValuationSubringGaussBaseResTwo instFieldModularFunctionFieldC ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isScalarTower_resOne instFieldLaurentSeries' ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isScalarTower_resTwo instModuleModularFunctionFieldBar ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isLocalHom_resBase₁
 attribute [-instance] instAlgebraModularFunctionFieldC ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isLocalHom_constToGaussBase ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instFieldResOne instFieldModularFunctionFieldBar ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instAlgebraResidueFieldSubtypeMemValuationSubringGaussBaseResTwo ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instFieldResTwo instFieldModularFunctionFieldFullC ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isScalarTower_gaussBase instAlgebraLaurentSeriesAlgClosureRat ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isLocalHom_resBase₂ ModularCurve.PlaceSpecialization.LevelOneProlongationPair.algResidueConst instCommRingModularFunctionFieldBar ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue
@@ -59,7 +58,7 @@ theorem minor_eq_of_forall (f g : k[X] →ₗ[k] k) (h : ∀ a b, f (R a) * g (R
     f u * g v = f v * g u := by
   obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun k).mp hu
   obtain ⟨d, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun k).mp hv
-  simp only [map_sum, map_smul, smul_eq_mul, Finset.sum_mul, Finset.mul_sum]
+  simp only [map_sum, map_smul, Finset.sum_mul, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
   first
@@ -189,7 +188,7 @@ theorem exists_eval_coeff_minor_ne' {D D' : k[X]} {a : k} (hDa : D = (X - C a) *
        · exact absurd h3 hlc)
   have key := minor_eq_of_forall R (leval x₀) (lcoeff k D.natDegree)
     (fun a b => by simpa only [leval_apply, lcoeff_apply] using hall' a b) hD hD'
-  simp only [leval_apply, lcoeff_apply] at key
+  simp only [lcoeff_apply] at key
   have hD'x : D'.eval x₀ ≠ 0 := by intro h0; apply hDx; rw [hDa, eval_mul, h0, mul_zero]
   have hD0 : D ≠ 0 := fun h => hDx (by rw [h, eval_zero])
   have hcD' : D'.coeff D.natDegree = 0 := coeff_eq_zero_of_natDegree_lt (by omega)
@@ -317,11 +316,11 @@ theorem mapDomain_filter_apply_congr {α β M : Type*} [AddCommMonoid M] (g : α
     Finsupp.mapDomain g (E.filter P) b = Finsupp.mapDomain g (E.filter Q) b := by
   classical
   refine Finsupp.induction_linear E ?_ (fun f₁ f₂ h₁ h₂ => ?_) (fun a n => ?_)
-  · simp only [Finsupp.filter_zero, Finsupp.mapDomain_zero]
+  · simp only [Finsupp.filter_zero]
   · simp only [Finsupp.filter_add, Finsupp.mapDomain_add, Finsupp.add_apply, h₁, h₂]
   · have key := hPQ a
     by_cases hP : P a <;> by_cases hQ : Q a <;> by_cases hg : g a = b <;>
-      simp_all [Finsupp.mapDomain_single, Finsupp.single_apply]
+      simp_all [Finsupp.mapDomain_single]
 
 section WideTools
 

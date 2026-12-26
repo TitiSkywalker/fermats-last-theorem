@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import P2M.Util
-import P2M.Sol.S_ModularCurve_DRModelPackageLevel_isIntegral_fibre_of_charZero
+module
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import P2M.Sol.S_ModularCurve_DRModelPackageLevel_isIntegral_fibre_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 400000

@@ -1,8 +1,12 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_EigenformCoefficientRing
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_primeCoeffsIntegral_of_neZero
-import Theorems.Thm_CuspForm_qCoeff_zero
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_EigenformCoefficientRing
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_primeCoeffsIntegral_of_neZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_forall_exists_qCoeff_eq_of_isNormalizedEigenform
 attribute [-instance] CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree
 attribute [-simp] CuspForm.heckeAlgebra.coe_U CuspForm.heckeAlgebra.coe_T ModularForm.coe_heckeTLin_apply CuspForm.coe_heckeULin_apply CuspForm.coe_heckeTLin_apply ModularForm.coe_heckeULin_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
@@ -22,7 +26,7 @@ theorem solution {N : ℕ} [NeZero N]
     | _ r ih =>
       rcases r with _ | (_ | s)
       · exact ⟨1, by simpa [pow_zero] using hg.qCoeff_one.symm⟩
-      · simpa [pow_one] using hprime ⟨ℓ, hℓ⟩
+      · simpa using hprime ⟨ℓ, hℓ⟩
       · obtain ⟨a1, ha1⟩ := ih (s + 1) (by omega)
         obtain ⟨a0, ha0⟩ := ih s (by omega)
         obtain ⟨aℓ, haℓ⟩ := hprime ⟨ℓ, hℓ⟩
@@ -39,8 +43,8 @@ theorem solution {N : ℕ} [NeZero N]
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     rcases n with _ | (_ | m)
-    · exact ⟨0, by simpa using (CuspForm.qCoeff_zero g).symm⟩
-    · exact ⟨1, by simpa using hg.qCoeff_one.symm⟩
+    · exact ⟨0, (CuspForm.qCoeff_zero g).symm⟩
+    · exact ⟨1, hg.qCoeff_one.symm⟩
     · set n := m + 2 with hndef
       have hn0 : n ≠ 0 := by omega
       have hn1 : n ≠ 1 := by omega

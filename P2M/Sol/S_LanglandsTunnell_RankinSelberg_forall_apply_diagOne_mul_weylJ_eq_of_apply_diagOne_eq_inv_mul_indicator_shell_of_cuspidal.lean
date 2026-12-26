@@ -1,37 +1,28 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_setIntegral_units_apply_diagUnitGL2_mul_weylJ_eq_mul_setIntegral_of_cuspidal
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
-import Theorems.Thm_AutomorphicForm_WhittakerModel_eq_zero_of_forall_apply_diagOne_eq_zero_of_mem_span_of_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_tateFourier
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_setIntegral_units_apply_diagUnitGL2_mul_weylJ_eq_mul_setIntegral_of_cuspidal
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_tateFourier
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_forall_apply_diagOne_mul_weylJ_eq_of_apply_diagOne_eq_inv_mul_indicator_shell_of_cuspidal
 
 set_option autoImplicit false
@@ -112,7 +103,7 @@ theorem diagUnitGL2_eq_diagOne (a : (F)ˣ) : (diagUnitGL2 a : G2) = diagOne a :=
   apply Units.ext
   ext i j
   rw [NumberField.AdelicLevel.diagOne_coe_apply]
-  fin_cases i <;> fin_cases j <;> simp [diagUnitGL2]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem coe_diagOne (a : (F)ˣ) : ((diagOne a : G2) : Mat) = !![(a : F), 0; 0, 1] := by
   ext i j
@@ -126,7 +117,7 @@ theorem diagOne_mul_weylJ (wJ : G2) (hwJ : (wJ : Mat) = !![0, 1; -1, 0]) (u : (F
   have hsc : ((Matrix.GeneralLinearGroup.scalar (Fin 2) u : G2) : Mat) = Matrix.diagonal (fun _ => (u : F)) := rfl
   rw [hsc]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal_apply, Matrix.vecHead, Matrix.vecTail]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail]
 
 theorem scalar_comm (z : (F)ˣ) (g : G2) :
     g * Matrix.GeneralLinearGroup.scalar (Fin 2) z = Matrix.GeneralLinearGroup.scalar (Fin 2) z * g := by
@@ -147,7 +138,7 @@ theorem central_of_mem_span (θ₀ : (F)ˣ →* ℂˣ) (w₂base : G2 → ℂ)
     rw [mul_assoc, hcentral]
   | zero => intro z g; simp
   | add x y _ _ hx hy => intro z g; simp only [Pi.add_apply, hx, hy, mul_add]
-  | smul c x _ hx => intro z g; simp only [Pi.smul_apply, smul_eq_mul, hx]; ring
+  | smul c x _ hx => intro z g; simp only [Pi.smul_apply, hx]; ring
 
 theorem comp_mul_mem_span (w₀ : G2 → ℂ)
     {w : G2 → ℂ} (hw : w ∈ Submodule.span ℂ (Set.range fun h : G2 => fun g : G2 => w₀ (g * h))) (h : G2) :
@@ -253,7 +244,7 @@ theorem exists_uniformizer : ∃ ϖ : p.adicCompletionIntegers ℚ,
     first
       | (rw [h1]; exact h2)
       | (simp only [HeightOneSpectrum.valuedAdicCompletion_eq_valuation', HeightOneSpectrum.valuedAdicCompletion_eq_valuation,
-           Valued.valuedCompletion_apply, HeightOneSpectrum.adicValued_apply] at h1 ⊢
+           Valued.valuedCompletion_apply] at h1 ⊢
          first | exact h2 | (rw [h1]; exact h2) | simpa using h2)
   have hmem : ((π : 𝓞 ℚ) : p.adicCompletion ℚ) ∈ p.adicCompletionIntegers ℚ := by
     rw [HeightOneSpectrum.mem_adicCompletionIntegers, hv, ← WithZero.exp_zero]
@@ -538,9 +529,9 @@ theorem solution
   set c₁ : ℂ := (τ₁ : ℂ) * (Ideal.absNorm p.asIdeal : ℂ) ^ ((((-m : ℤ)) : ℂ) * (-(1 / 2 : ℂ))) with hc₁
   set c₂ : ℂ := (τ₁ : ℂ) * A' * (Ideal.absNorm p.asIdeal : ℂ) ^ (((-n₀ : ℤ) : ℂ) * (1 / 2 : ℂ)) with hc₂
   have hP := laurent_eq_monomial_of_eqOn (Ideal.absNorm p.asIdeal) hN1 P mm (-m) c₁ σ₀ true
-    (fun s hs => by rw [hc₁]; exact hprimal s (by simpa using hs))
+    (fun s hs => by rw [hc₁]; exact hprimal s (hs))
   have hPd := laurent_eq_monomial_of_eqOn (Ideal.absNorm p.asIdeal) hN1 Pd md n₀ c₂ σ₁ false
-    (fun s hs => by rw [hc₂]; exact hdual s (by simpa using hs))
+    (fun s hs => by rw [hc₂]; exact hdual s (hs))
   have hFE : ∀ s : ℂ, c₂ * (Ideal.absNorm p.asIdeal : ℂ) ^ (((n₀ : ℤ) : ℂ) * s) =
       E₀ * (Ideal.absNorm p.asIdeal : ℂ) ^ ((e₀ : ℂ) * s) * (c₁ * (Ideal.absNorm p.asIdeal : ℂ) ^ (((-m : ℤ) : ℂ) * s)) := by
     intro s

@@ -1,9 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_exists_mem_forall_pow_smul_mul_mul_star_ne_smul_of_mem_levelHeckeUSet_meetOrder_of_dvd
+module
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_exists_mem_forall_pow_smul_mul_mul_star_ne_smul_of_mem_levelHeckeUSet_meetOrder_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] CerednikDrinfeld.CosetGraph.projGraphAction CerednikDrinfeld.CosetGraph.projVertMulAction CerednikDrinfeld.CosetGraph.awayVertMulAction CerednikDrinfeld.CosetGraph.actionKer_normal CerednikDrinfeld.CosetGraph.vertMulAction CerednikDrinfeld.Mumford.dartAction
 
 set_option autoImplicit false

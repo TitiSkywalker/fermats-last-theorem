@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_continuous_archW_and_isArchSmoothAt_and_archCasimirAt_eq_of_isCasimirEigen
 
 set_option autoImplicit false
@@ -106,14 +112,14 @@ theorem continuous_ringEquivComplexOfIsComplex {w : InfinitePlace K} (hw : w.IsC
 theorem continuous_realComponent {w : InfinitePlace K} (hw : w.IsReal) : Continuous (realComponent (K := K) w hw) := by
   refine continuous_pi fun i => continuous_pi fun j => ?_
   show Continuous fun g : AdelicGL2 (𝓞 K) K => realComponent w hw g i j
-  simp only [realComponent_eq, Matrix.map_apply, archComponent_apply]
+  simp only [realComponent_eq, Matrix.map_apply]
   exact (continuous_ringEquivRealOfIsReal hw).comp ((continuous_apply w).comp
     ((continuous_id.matrix_elem i j).comp (Units.continuous_val.comp (continuous_glArch (𝓞 K) K))))
 
 theorem continuous_complexComponent {w : InfinitePlace K} (hw : w.IsComplex) : Continuous (complexComponent (K := K) w hw) := by
   refine continuous_pi fun i => continuous_pi fun j => ?_
   show Continuous fun g : AdelicGL2 (𝓞 K) K => complexComponent w hw g i j
-  simp only [complexComponent_eq, Matrix.map_apply, archComponent_apply]
+  simp only [complexComponent_eq, archComponent_apply]
   exact (continuous_ringEquivComplexOfIsComplex hw).comp ((continuous_apply w).comp
     ((continuous_id.matrix_elem i j).comp (Units.continuous_val.comp (continuous_glArch (𝓞 K) K))))
 
@@ -202,8 +208,8 @@ theorem archDerivAt_liftAt {w : InfinitePlace K} (hw : w.IsReal) (d : ArchDir) (
 theorem archCasimirAt_liftAt {w : InfinitePlace K} (hw : w.IsReal) (Φ : Matrix (Fin 2) (Fin 2) ℝ → ℂ) :
     archCasimirAt hw (liftAt archR archC dR dC w hw Φ) = liftAt archR archC dR dC w hw (matrixCasimir Φ) := by
   funext g
-  simp only [archCasimirAt, archDerivAt_liftAt, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-  simp only [liftAt, matrixCasimir, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [archCasimirAt, archDerivAt_liftAt, Pi.neg_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [liftAt, matrixCasimir, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 theorem isArchSmoothAt_liftAt {w : InfinitePlace K} (hw : w.IsReal) {Φ : Matrix (Fin 2) (Fin 2) ℝ → ℂ}
@@ -254,7 +260,7 @@ theorem main (archR : ∀ w : InfinitePlace K, w.IsReal → RealArchParam)
     exact isArchSmoothAt_liftAt archR archC dR dC hw (dR w hw).smooth
   · rw [archW_eq_liftAt archR archC dR dC hw, archCasimirAt_liftAt]
     funext g
-    simp only [liftAt, Pi.smul_apply, smul_eq_mul]
+    simp only [liftAt, Pi.smul_apply]
     rw [h _ (det_realComponent_ne_zero hw g)]
     ring
 

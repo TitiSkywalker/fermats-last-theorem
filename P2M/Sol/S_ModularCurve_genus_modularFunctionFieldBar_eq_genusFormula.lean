@@ -1,34 +1,32 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_ModularCurve_GenusNumerics
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_Differentials
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Theorems.Thm_AlgebraicCurve_twelve_mul_eq_of_sum_ordDiff_eq
-import Theorems.Thm_ModularCurve_sum_ord_jBar_sub_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_degree_canonicalDivisorOf_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_Place_ordDiff_D_eq_ord_sub_one
-import Theorems.Thm_AlgebraicCurve_Place_ordDiff_eq_ordDifferential
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_KaehlerDifferential_D_ne_zero_of_transcendental
-import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_essFiniteType_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_jCoordinate_spec_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_sum_neg_ord_jBar_eq_dedekindPsi
-import Definitions.Def_ModularCurve_EMD
-import Definitions.Def_ModularCurve_ModuliPoint
-import Theorems.Thm_ModularCurve_ord_jBar_dvd_three
-import Theorems.Thm_ModularCurve_ord_jBar_sub_1728_dvd_two
-import Theorems.Thm_ModularCurve_ord_jBar_sub_eq_one_of_ne_zero_of_ne
-import Theorems.Thm_ModularCurve_card_eq_cuspCount_of_forall_mem_iff_ord_jBar_neg
-import Theorems.Thm_ModularCurve_natCard_ord_jBar_sub_1728_eq_one_eq_nuTwo
-import Theorems.Thm_ModularCurve_natCard_ord_jBar_eq_one_eq_nuThree
-import Theorems.Thm_ModularCurve_card_eq_natCard_moduliPoint_j_eq_of_EMD
-import Theorems.Thm_ModularCurve_emd_holds
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_Differentials
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_twelve_mul_eq_of_sum_ordDiff_eq
+public import Theorems.Thm_ModularCurve_sum_ord_jBar_sub_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_degree_canonicalDivisorOf_modularFunctionFieldBar
+public import Theorems.Thm_AlgebraicCurve_Place_ordDiff_D_eq_ord_sub_one
+public import Theorems.Thm_AlgebraicCurve_Place_ordDiff_eq_ordDifferential
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_jCoordinate_spec_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_sum_neg_ord_jBar_eq_dedekindPsi
+public import Definitions.Def_ModularCurve_EMD
+public import Theorems.Thm_ModularCurve_ord_jBar_dvd_three
+public import Theorems.Thm_ModularCurve_ord_jBar_sub_1728_dvd_two
+public import Theorems.Thm_ModularCurve_ord_jBar_sub_eq_one_of_ne_zero_of_ne
+public import Theorems.Thm_ModularCurve_card_eq_cuspCount_of_forall_mem_iff_ord_jBar_neg
+public import Theorems.Thm_ModularCurve_natCard_ord_jBar_sub_1728_eq_one_eq_nuTwo
+public import Theorems.Thm_ModularCurve_natCard_ord_jBar_eq_one_eq_nuThree
+public import Theorems.Thm_ModularCurve_card_eq_natCard_moduliPoint_j_eq_of_EMD
+public import Theorems.Thm_ModularCurve_emd_holds
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_genus_modularFunctionFieldBar_eq_genusFormula
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve
 attribute [-instance] ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel
@@ -116,7 +114,7 @@ theorem solution (N : ℕ) [NeZero N]
 
   have hψ₀ : ∑ v ∈ S0, v.ord j = (dedekindPsi N : ℤ) := by
     have h := sum_ord_jBar_sub_eq_dedekindPsi N 0 hdeg S0 (fun v => by rw [hS0, map_zero, sub_zero])
-    simpa [map_zero, sub_zero] using h
+    simpa [map_zero] using h
   have hψ₁ : ∑ v ∈ S1, v.ord (j - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N) 1728) = (dedekindPsi N : ℤ) :=
     sum_ord_jBar_sub_eq_dedekindPsi N 1728 hdeg S1 hS1
   have hψinf : ∑ v ∈ Sinf, -v.ord j = (dedekindPsi N : ℤ) := sum_neg_ord_jBar_eq_dedekindPsi N Sinf hSI
@@ -140,7 +138,7 @@ theorem solution (N : ℕ) [NeZero N]
       rintro rfl
       apply hv0
       rw [hS0]
-      simpa [map_zero, sub_zero] using hcpos
+      simpa [map_zero] using hcpos
     have hc1728 : c ≠ 1728 := by
       rintro rfl
       exact hv1 ((hS1 v).2 hcpos)
@@ -167,7 +165,7 @@ theorem solution (N : ℕ) [NeZero N]
       rw [Divisor.degree, Finsupp.liftAddHom_apply, Finsupp.sum]
       refine Finset.sum_congr rfl (fun v _ => ?_)
       rw [AddMonoidHom.mulRight_apply, hdeg v, Nat.cast_one, mul_one]
-    rw [hdegsum, Finset.sum_subset hsupp (fun v _ hv => by simpa [Finsupp.mem_support_iff] using hv)]
+    rw [hdegsum, Finset.sum_subset hsupp (fun v _ hv => by simpa using hv)]
     exact Finset.sum_congr rfl (fun v _ => hseam v)
 
   have hHE := AlgebraicCurve.twelve_mul_eq_of_sum_ordDiff_eq j S0 S1 Sinf (dedekindPsi N)

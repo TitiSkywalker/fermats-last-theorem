@@ -1,11 +1,13 @@
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Definitions.Def_CohCarrier_Inst
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.GroupTheory.Index
-import Theorems.Thm_CohCarrier_diamondL_mul_and_diamondL_one_and_diamondL_eq_one_of_mem
-import Theorems.Thm_IharaLemma_smul_eq_self_of_mem_cornerSubmodule_of_pow_eq_one
-import P2M.Util
+module
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Definitions.Def_CohCarrier_Inst
+public import Theorems.Thm_CohCarrier_diamondL_mul_and_diamondL_one_and_diamondL_eq_one_of_mem
+public import Theorems.Thm_IharaLemma_smul_eq_self_of_mem_cornerSubmodule_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_diamondL_apply_eq_self_of_mem_cornerSubmodule_of_sub_one_mem
 
 set_option autoImplicit false

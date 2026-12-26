@@ -1,15 +1,20 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
 
 set_option Elab.async false
+set_option Elab.async true
 
 section S4Base
 
@@ -106,7 +111,7 @@ theorem secondCountableTopology_restrictedProduct {ι : Type*} [Countable ι]
     rw [Filter.eventually_principal]
     intro i hi
     by_contra hmem
-    exact hi (by simpa using hfin.mem_toFinset.mpr hmem)
+    exact hi (hfin.mem_toFinset.mpr hmem)
   exact TopologicalSpace.secondCountableTopology_of_countable_cover hUopen hcover
 
 open IsDedekindDomain in
@@ -161,7 +166,7 @@ theorem det_restrictScalars_mulLeft_complex (c : ℂ) :
       = !![c.re, -c.im; c.im, c.re] := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [LinearMap.toMatrix_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
+      simp [LinearMap.toMatrix_apply, Matrix.cons_val_one]
   rw [hM, Matrix.det_fin_two_of]
   simp [normSq_apply]
 
@@ -193,7 +198,7 @@ theorem volume_image_mul_left_real {c : ℝ} (hc : c ≠ 0) {S : Set ℝ} (hS : 
       exact ⟨c⁻¹ * y, hy, by field_simp⟩
   rw [himg, ← Measure.map_apply (measurable_const_mul _) hS,
     map_mul_left_volume_real (inv_ne_zero hc)]
-  simp [Measure.smul_apply, smul_eq_mul, enorm_inv, hc]
+  simp [Measure.smul_apply, enorm_inv, hc]
 
 theorem volume_image_mul_left_complex {c : ℂ} (hc : c ≠ 0) {S : Set ℂ} (hS : MeasurableSet S) :
     volume ((fun x => c * x) '' S) = ‖c‖ₑ ^ 2 * volume S := by
@@ -728,7 +733,7 @@ theorem measure_slab_eq_relIndex_mul (μ : Measure 𝔸) [μ.IsAddLeftInvariant]
 
   have hcover : (B : Set 𝔸f) = ⋃ c : s, ((c : B) : 𝔸f) +ᵥ (A : Set 𝔸f) := by
     ext b
-    simp only [Set.mem_iUnion, Set.mem_vadd_set, SetLike.mem_coe]
+    simp only [Set.mem_iUnion, SetLike.mem_coe]
     constructor
     · intro hb
       have hmem : (⟨b, hb⟩ : B) ∈ (Set.univ : Set B) := Set.mem_univ _
@@ -918,7 +923,7 @@ theorem borelDiagSnd_bFactor_val (h : SelRel ε y z x) :
 theorem bMat_mul_mMat (h : SelRel ε y z x) : bMat ε y z * mMat ε z x = !![0, 1; 1, x] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [bMat, mMat, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [bMat, mMat, Matrix.mul_apply]
   · linear_combination (-2) * h.idem
   · linear_combination (2 + z - x) * h.idem
   · linear_combination h.small + ε * h.yz
@@ -1083,10 +1088,10 @@ theorem coe_adelicWeyl_mul_unipotent (u : 𝔸) :
   have hw : ((adelicWeyl (𝓞 F) F : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) 𝔸) = !![0, 1; 1, 0] := by
     ext i j
     rw [adelicWeyl, globalPoints_apply]
-    fin_cases i <;> fin_cases j <;> simp [gl2Weyl]
+    fin_cases i <;> fin_cases j <;> simp
   rw [hw]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 def mFactor (a : 𝔸∞) (b : 𝔸f) : AdelicGL2 (𝓞 F) F :=
   (bFactor (selRel F a b))⁻¹ * ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 (toAdele' F a b))
@@ -1144,7 +1149,7 @@ def unitBox (C : Set A) : Set (GL (Fin 2) A) := {k | (k : Matrix (Fin 2) (Fin 2)
 theorem unitBox_eq_preimage (C : Set A) :
     unitBox C = Units.embedProduct (Matrix (Fin 2) (Fin 2) A) ⁻¹' (matBox C ×ˢ (MulOpposite.op '' matBox C)) := by
   ext k
-  simp only [unitBox, Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image]
+  simp only [Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image]
   constructor
   · rintro ⟨h1, h2⟩; exact ⟨h1, _, h2, rfl⟩
   · rintro ⟨h1, M, hM, hMk⟩
@@ -1654,7 +1659,7 @@ theorem absNorm_le_relIndex_step (k : HOS →₀ ℕ) (v₀ : HOS) :
       QuotientAddGroup.eq.mp hcc'
     rw [AddSubgroup.mem_addSubgroupOf] at hmem
     have hmem' : stepElt F k v₀ c'.out - stepElt F k v₀ c.out ∈ L := by
-      simpa only [AddSubgroup.coe_add, AddSubgroup.coe_neg, AddSubgroupClass.coe_sub, neg_add_eq_sub] using hmem
+      simpa only [AddSubgroup.coe_neg, AddSubgroupClass.coe_sub, neg_add_eq_sub] using hmem
     have := sub_mem_asIdeal_of_stepElt_sub_mem F k v₀ hmem'
     rw [← Ideal.Quotient.mk_eq_mk_iff_sub_mem] at this
     rw [← Ideal.Quotient.mk_out c', ← Ideal.Quotient.mk_out c]
@@ -1666,7 +1671,7 @@ theorem absNorm_le_relIndex_step (k : HOS →₀ ℕ) (v₀ : HOS) :
 theorem absNorm_pow_le_relIndex (k : HOS →₀ ℕ) (v₀ : HOS) (n : ℕ) :
     Ideal.absNorm v₀.asIdeal ^ n ≤ (latt F k).relIndex (latt F (k + Finsupp.single v₀ n)) := by
   induction n with
-  | zero => simp [AddSubgroup.relIndex_self]
+  | zero => simp
   | succ n ih =>
     rw [pow_succ, Finsupp.single_add, ← add_assoc,
       ← AddSubgroup.relIndex_mul_relIndex (hHK := latt_mono F (le_self_add : k ≤ k + Finsupp.single v₀ n))
@@ -1679,7 +1684,7 @@ theorem normProd_single_add {a : HOS} {b : ℕ} {f : HOS →₀ ℕ} (ha : a ∉
     normProd F (Finsupp.single a b + f) = Ideal.absNorm a.asIdeal ^ b * normProd F f := by
   have hsupp : (Finsupp.single a b + f).support = insert a f.support := by
     ext v
-    simp only [Finsupp.mem_support_iff, Finsupp.add_apply, Finset.mem_insert, Finsupp.single_apply]
+    simp only [Finsupp.mem_support_iff, Finsupp.add_apply, Finset.mem_insert]
     by_cases hv : a = v
     · subst hv; simp [hb]
     · simp [hv, Ne.symm hv]
@@ -1800,7 +1805,7 @@ theorem summable_zetaTerm {t : ℝ} (ht : 1 < t) : Summable (zetaTerm F t) := by
     · refine hC.congr fun n => ?_
       simp only [Pi.div_apply, Real.rpow_one]
   have hL := LSeriesSummable_of_sum_norm_bigO_and_nonneg (s := (t : ℂ)) hO (idealCount_nonneg F) zero_le_one
-    (by simpa using ht)
+    (ht)
   have hn := hL.norm
   refine hn.congr fun n => ?_
   rw [LSeries.norm_term_eq]
@@ -2116,7 +2121,7 @@ theorem setLIntegral_slab_eq_relIndex_mul (μ : Measure 𝔸) [μ.IsAddLeftInvar
   have hcard : Nat.card s = A.relIndex B := hs.card_left
   have hcover : (B : Set 𝔸f) = ⋃ c : s, ((c : B) : 𝔸f) +ᵥ (A : Set 𝔸f) := by
     ext b
-    simp only [Set.mem_iUnion, SetLike.mem_coe]
+    simp only [Set.mem_iUnion]
     constructor
     · intro hb
       have hmem : (⟨b, hb⟩ : B) ∈ (Set.univ : Set B) := Set.mem_univ _

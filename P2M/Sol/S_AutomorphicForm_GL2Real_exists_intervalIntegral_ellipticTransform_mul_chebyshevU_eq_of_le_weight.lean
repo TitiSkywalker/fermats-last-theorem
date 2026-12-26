@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_exists_intervalIntegral_ellipticTransform_mul_chebyshevU_eq_of_le_weight
 
 set_option autoImplicit false
@@ -244,7 +250,7 @@ private theorem kw_tcc_a13_cayley_image_ball :
         rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq]
         simp only [Complex.normSq_apply, Complex.add_re, Complex.sub_re, Complex.add_im,
           Complex.sub_im, Complex.I_re, Complex.I_im, add_zero, sub_zero]
-        nlinarith
+        linarith
       nlinarith [norm_nonneg (z - Complex.I), norm_nonneg (z + Complex.I)]
     · rw [kw_tcc_a13_cayley_def]
       have hone : (1 : ℂ) - (z - Complex.I) / (z + Complex.I)
@@ -409,7 +415,7 @@ private theorem kw_tcc_a13_radMap_injOn :
   have ha2 : 1 - a ^ 2 ≠ 0 := by nlinarith
   have hb2 : 1 - b ^ 2 ≠ 0 := by nlinarith
   rw [kw_tcc_a13_radMap_def, kw_tcc_a13_radMap_def, div_eq_div_iff ha2 hb2] at heq
-  have h : a ^ 2 = b ^ 2 := by nlinarith
+  have h : a ^ 2 = b ^ 2 := by linarith
   nlinarith
 
 private theorem kw_tcc_a13_radMap_image :
@@ -500,7 +506,7 @@ private theorem cosh_dist_I_eq (z : ℍ) :
   have hy : z.im ≠ 0 := z.im_pos.ne'
   rw [UpperHalfPlane.cosh_dist, Complex.dist_eq_re_im, Real.sq_sqrt]
   · simp only [UpperHalfPlane.coe_re, UpperHalfPlane.coe_im, UpperHalfPlane.coe_I, Complex.I_re,
-      Complex.I_im, UpperHalfPlane.I_im, sub_zero, mul_one]
+      Complex.I_im, UpperHalfPlane.I_im, sub_zero]
     field_simp
     ring
   · positivity
@@ -568,8 +574,8 @@ private theorem integrable_planarIntegrand (Φ : ℝ → ℂ) (hΦ : Continuous 
         rw [Real.norm_eq_abs] at hC
         exact lt_of_le_of_lt (le_abs_self _) (not_le.mp hC)
       have hpoly : p.1 ^ 2 + p.2 ^ 2 + 1 < R * (2 * p.2) := (div_lt_iff₀ (by positivity)).mp hCR
-      have hx2 : p.1 ^ 2 < R ^ 2 := by nlinarith [sq_nonneg (R - p.2)]
-      have hy2R : 1 ≤ 2 * R * p.2 := by nlinarith [sq_nonneg p.1, sq_nonneg p.2]
+      have hx2 : p.1 ^ 2 < R ^ 2 := by linarith [sq_nonneg (R - p.2)]
+      have hy2R : 1 ≤ 2 * R * p.2 := by linarith [sq_nonneg p.1, sq_nonneg p.2]
       have hpK : p ∈ (Set.Icc (-R) R ×ˢ Set.Icc (1 / (2 * R)) (2 * R) : Set (ℝ × ℝ)) := by
         rw [Set.mem_prod, Set.mem_Icc, Set.mem_Icc]
         refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
@@ -583,7 +589,7 @@ private theorem integrable_planarIntegrand (Φ : ℝ → ℂ) (hΦ : Continuous 
       rw [norm_div, norm_pow, Complex.norm_of_nonneg hy.le, div_le_iff₀ (by positivity)]
       have hb := hM ((p.1 ^ 2 + p.2 ^ 2 + 1) / (2 * p.2))
       have h1 : (1 : ℝ) ≤ (2 * R * p.2) ^ 2 := one_le_pow₀ hy2R
-      nlinarith [mul_nonneg hM0 (sub_nonneg.mpr h1)]
+      linarith [mul_nonneg hM0 (sub_nonneg.mpr h1)]
 
 private theorem integral_comap_coe_eq (G : ℂ → ℂ) :
     (∫ z : ℍ, G (z : ℂ) ∂((volume : Measure ℂ).comap UpperHalfPlane.coe))
@@ -612,7 +618,7 @@ private theorem smul_eq_planarIntegrand (Φ : ℝ → ℂ) (z : ℍ) :
     ((1 / NNReal.mk z.im z.im_pos.le) ^ 2 : ℝ≥0) • Φ (Real.cosh (dist z UpperHalfPlane.I))
       = planarIntegrand Φ (Complex.measurableEquivRealProd (z : ℂ)) := by
   rw [cosh_dist_I_eq, NNReal.smul_def, Complex.real_smul]
-  simp only [planarIntegrand, Complex.measurableEquivRealProd_apply, UpperHalfPlane.coe_re,
+  simp only [Complex.measurableEquivRealProd_apply, UpperHalfPlane.coe_re,
     UpperHalfPlane.coe_im]
   push_cast
   ring
@@ -620,7 +626,7 @@ private theorem smul_eq_planarIntegrand (Φ : ℝ → ℂ) (z : ℍ) :
 private theorem preimage_eq_range :
     Complex.measurableEquivRealProd ⁻¹' (Set.univ ×ˢ Set.Ioi (0 : ℝ)) = Set.range UpperHalfPlane.coe := by
   ext w
-  simp [Complex.measurableEquivRealProd_apply, UpperHalfPlane.range_coe]
+  simp [UpperHalfPlane.range_coe]
 
 private theorem integral_integral_eq (Φ : ℝ → ℂ) (hΦ : Continuous Φ) (hΦc : HasCompactSupport Φ) :
     (∫ y in Set.Ioi (0 : ℝ), ∫ x : ℝ, Φ ((x ^ 2 + y ^ 2 + 1) / (2 * y)) / ((y : ℂ) ^ 2)) =
@@ -713,7 +719,7 @@ private theorem two_mul_re_mul_re_pow_succ (w : ℂ) (m : ℕ) :
     rw [← Complex.add_conj, ← Complex.mul_conj]
     ring
   have h := congrArg Complex.re hmul
-  simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero, Complex.add_re,
+  simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, sub_zero, Complex.add_re,
     Complex.re_ofReal_mul] at h
   linear_combination h
 
@@ -724,7 +730,7 @@ private theorem re_circleKernelPoint (v θ : ℝ) : (circleKernelPoint v θ).re 
 private theorem normSq_circleKernelPoint {v : ℝ} (hv : 0 < v) (θ : ℝ) :
     Complex.normSq (circleKernelPoint v θ) = 1 + v := by
   simp only [Complex.normSq_apply, circleKernelPoint, Complex.add_re, Complex.add_im, Complex.ofReal_re,
-    Complex.ofReal_im, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, mul_zero, mul_one, zero_mul,
+    Complex.ofReal_im, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, mul_one, zero_mul,
     sub_zero, add_zero, zero_add]
   rw [Real.mul_self_sqrt (by positivity)]
   linear_combination Real.cos_sq_add_sin_sq θ
@@ -737,8 +743,7 @@ private theorem re_hyperbolicKernelPoint (v ψ : ℝ) :
 private theorem normSq_hyperbolicKernelPoint {v : ℝ} (hv : 0 < v) (ψ : ℝ) :
     Complex.normSq (hyperbolicKernelPoint v ψ) = 1 + v := by
   simp only [Complex.normSq_apply, hyperbolicKernelPoint, Complex.add_re, Complex.add_im, Complex.ofReal_re,
-    Complex.ofReal_im, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, mul_zero, mul_one, zero_mul,
-    sub_zero, add_zero, zero_add]
+    Complex.ofReal_im, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, mul_zero, mul_one, sub_zero, add_zero, zero_add]
   rw [hyperbolicAngle, Real.cosh_arsinh, Real.mul_self_sqrt (by positivity)]
   have hs : Real.sqrt v * Real.sqrt v = v := Real.mul_self_sqrt hv.le
   linear_combination (Real.cos ψ ^ 2 + Real.sin ψ ^ 2) * hs + v * Real.cos_sq_add_sin_sq ψ
@@ -879,7 +884,7 @@ private theorem hasDerivAt_sqrt_sin_sq_add {v : ℝ} (hv : 0 < v) (θ : ℝ) :
   have h0 : Real.sin θ ^ 2 + v ≠ 0 := by positivity
   have hq : Real.sqrt (Real.sin θ ^ 2 + v) ≠ 0 := (Real.sqrt_pos.mpr (by positivity)).ne'
   refine ((((Real.hasDerivAt_sin θ).fun_pow 2).add_const v).sqrt h0).congr_deriv ?_
-  try simp only [Nat.cast_ofNat, Nat.reduceSub, pow_one]
+  try simp only [Nat.cast_ofNat, pow_one]
   first | (field_simp; ring) | (field_simp; done)
 
 private theorem hasDerivAt_circleKernelPoint {v : ℝ} (hv : 0 < v) (θ : ℝ) :
@@ -891,11 +896,11 @@ private theorem hasDerivAt_circleKernelPoint {v : ℝ} (hv : 0 < v) (θ : ℝ) :
   refine h.congr_deriv ?_
   apply Complex.ext
   · simp only [Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
-      re_circleKernelPoint, im_circleKernelPoint, mul_zero, zero_mul, mul_one, one_mul, sub_zero, zero_sub, add_zero,
+      re_circleKernelPoint, im_circleKernelPoint, mul_zero, zero_mul, mul_one, sub_zero, zero_sub, add_zero,
       zero_add]
     first | (field_simp; done) | (field_simp; ring)
   · simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, Complex.I_re, Complex.I_im,
-      re_circleKernelPoint, im_circleKernelPoint, mul_zero, zero_mul, mul_one, one_mul, sub_zero, zero_sub, add_zero,
+      re_circleKernelPoint, mul_zero, zero_mul, mul_one, one_mul, sub_zero, zero_sub, add_zero,
       zero_add]
     ring
 
@@ -915,12 +920,12 @@ private theorem hasDerivAt_hyperbolicKernelPoint (v ψ : ℝ) :
   refine h.congr_deriv ?_
   apply Complex.ext
   · simp only [Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
-      re_hyperbolicKernelPoint, im_hyperbolicKernelPoint, mul_zero, zero_mul, mul_one, one_mul, sub_zero, zero_sub,
+      im_hyperbolicKernelPoint, mul_zero, zero_mul, mul_one, one_mul, sub_zero, zero_sub,
       add_zero, zero_add]
     ring
   · simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, Complex.I_re, Complex.I_im,
       re_hyperbolicKernelPoint, im_hyperbolicKernelPoint, mul_zero, zero_mul, mul_one, one_mul, sub_zero, zero_sub,
-      add_zero, zero_add, sinh_hyperbolicAngle]
+      zero_add, sinh_hyperbolicAngle]
     first | (field_simp; done) | (field_simp; ring)
 
 private theorem im_deriv_pow_value (z : ℂ) (n : ℕ) (r : ℝ) :
@@ -1019,7 +1024,7 @@ private theorem chebyshevMode_zero_zero {v : ℝ} (hv : 0 < v) :
     have h1 : 1 + (Real.cos θ / Real.sqrt (Real.sin θ ^ 2 + v)) ^ 2 ≠ 0 := by positivity
     refine (((Real.hasDerivAt_cos θ).div (hasDerivAt_sqrt_sin_sq_add hv θ) hq).arctan).neg.congr_deriv ?_
     simp only [chebyshevModeIntegrand, Polynomial.Chebyshev.U_zero, Polynomial.eval_one, pow_zero, Complex.one_re,
-      one_mul, Pi.div_apply]
+      Pi.div_apply]
     first | (field_simp; ring) | (field_simp; done)
   unfold chebyshevMode
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hF
@@ -1035,13 +1040,13 @@ private theorem sinhMode_zero (v : ℝ) : hyperbolicMode Real.sinh v 0 = 2 * Rea
     have h1 : 1 + (Real.sqrt v * Real.sin ψ / Real.cosh (hyperbolicAngle v ψ)) ^ 2 ≠ 0 := by positivity
     refine ((((Real.hasDerivAt_sin ψ).const_mul (Real.sqrt v)).div (hasDerivAt_hyperbolicAngle v ψ).cosh hc).arctan
       ).congr_deriv ?_
-    simp only [hyperbolicModeIntegrand, pow_zero, Complex.one_re, mul_one, Pi.div_apply, sinh_hyperbolicAngle]
+    simp only [hyperbolicModeIntegrand, pow_zero, Complex.one_re, Pi.div_apply, sinh_hyperbolicAngle]
     first | (field_simp; ring) | (field_simp; done)
   unfold hyperbolicMode
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hF
     ((continuous_hyperbolicModeIntegrand Real.continuous_sinh v _).intervalIntegrable _ _)]
   first
-    | (simp [hyperbolicAngle, Real.arsinh_zero, Real.arctan_neg]; ring)
+    | (simp [hyperbolicAngle, Real.arsinh_zero]; ring)
     | (simp [hyperbolicAngle, Real.arsinh_zero, Real.arctan_neg]; done)
 
 private theorem chebyshevMode_zero_add_sinhMode_zero {v : ℝ} (hv : 0 < v) :
@@ -1304,8 +1309,7 @@ private theorem AutomorphicForm.GL2Real.chebyshevMode_add_sinhMode_of_two_dvd (n
           Real.cosh (((n : ℝ) + 1) * Real.arsinh (Real.sqrt v * Real.cos ψ)) *
               (((Real.cosh (Real.arsinh (Real.sqrt v * Real.cos ψ)) : ℂ) +
                   ((Real.sqrt v * Real.sin ψ : ℝ) : ℂ) * Complex.I) ^ m).re /
-            Real.cosh (Real.arsinh (Real.sqrt v * Real.cos ψ))) := by
-  exact chebyshevMode_add_sinhMode_modes n m hnm hv
+            Real.cosh (Real.arsinh (Real.sqrt v * Real.cos ψ))) := chebyshevMode_add_sinhMode_modes n m hnm hv
 
 private noncomputable def normalizedProfile (F : ℝ → ℂ) (m : ℕ) (v : ℝ) : ℂ := F v / ((Real.sqrt (1 + v) : ℂ) ^ m)
 
@@ -1428,7 +1432,7 @@ private theorem integrable_planeIntegrand {κ : ℝ → ℝ} (hκ : Continuous �
   refine MeasureTheory.integrableOn_univ.mp (hon.of_forall_diff_eq_zero MeasurableSet.univ fun p hp => ?_)
   refine planeIntegrand_eq_zero_of_le hGs m ?_
   have hp' := hp.2
-  simp only [Set.mem_prod, Set.mem_Icc, not_and_or, not_le] at hp'
+  simp only [Set.mem_prod, Set.mem_Icc, not_and_or] at hp'
   rcases hp' with (h | h) | (h | h) <;>
     nlinarith [sq_nonneg p.1, sq_nonneg p.2, sq_nonneg (p.1 + Real.sqrt (max V 0)),
       sq_nonneg (p.1 - Real.sqrt (max V 0)), sq_nonneg (p.2 + Real.sqrt (max V 0)),
@@ -1581,7 +1585,7 @@ private theorem angularIntegrand_eq_of_mem {κ : ℝ → ℝ} (m : ℕ) {ρ : �
       (Real.cosh (Real.arsinh (ρ * Real.cos φ)) : ℂ) + ((ρ * Real.sin φ : ℝ) : ℂ) * Complex.I := by
     simp only [hyperbolicKernelPoint, hangle, Real.sqrt_sq hρ.le]
   simp only [angularIntegrand, hyperbolicModeIntegrand, oddModeIntegrand, hangle, hZ, habs]
-  apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im] <;> ring
+  apply Complex.ext <;> simp [Complex.mul_im] <;> ring
 
 private theorem integral_angularIntegrand_half {κ : ℝ → ℝ} (hκ : Continuous κ) (m : ℕ) {ρ : ℝ} (hρ : 0 < ρ) :
     (∫ φ in (-(Real.pi / 2))..(Real.pi / 2), angularIntegrand κ m ρ φ) = ((hyperbolicMode κ (ρ ^ 2) m : ℝ) : ℂ) := by
@@ -1738,7 +1742,7 @@ private theorem ellipticElt_pi_sub (r θ : ℝ) (hr : 0 < r) :
     ellipticElt r (Real.pi - θ) hr = -ellipticElt r (-θ) hr := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [ellipticElt, Real.cos_pi_sub, Real.sin_pi_sub, Real.cos_neg, Real.sin_neg]
+    simp [ellipticElt, Real.cos_pi_sub, Real.sin_pi_sub, Real.cos_neg]
 
 private theorem ellipticElt_neg_pi_sub (r θ : ℝ) (hr : 0 < r) :
     ellipticElt r (-(Real.pi - θ)) hr = -ellipticElt r θ hr := by
@@ -1925,7 +1929,7 @@ private theorem archWeightChar_rotationElt (m : ℕ) (θ : ℝ) :
       Complex.exp ((θ : ℂ) * Complex.I) := by
     show firstRowℂ (rotationElt θ) = _
     apply Complex.ext
-    · simp [firstRowℂ, rotationElt_val, Complex.exp_ofReal_mul_I_re]
+    · simp [firstRowℂ, rotationElt_val]
     · simp [firstRowℂ, rotationElt_val, Complex.exp_ofReal_mul_I_im]
   simp only [archWeightCharℝ, MonoidHom.comp_apply, zpowGroupHom_apply, zpow_natCast, Units.val_pow_eq_pow_val]
   rw [h1, ← Complex.exp_nat_mul]
@@ -1999,7 +2003,7 @@ private theorem apply_eq_exp_mul_arg_mul_apply_diagonal_of_weight (m : ℕ) (f :
         !![Real.cos ψ, Real.sin ψ; -Real.sin ψ, Real.cos ψ] := by
     rw [Matrix.mul_fin_two, Matrix.mul_fin_two]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp <;> nlinarith [A1, A2, B1, B2]
+    fin_cases i <;> fin_cases j <;> simp <;> linarith [A1, A2, B1, B2]
   have hg : g = rotationElt φ * d * rotationElt ψ := by
     apply Units.ext
     rw [Units.val_mul, Units.val_mul, rotationElt_val, rotationElt_val, hd]
@@ -2062,7 +2066,7 @@ private theorem exists_forall_le_apply_diagonalElt_eq_zero {f : GL (Fin 2) ℝ �
     rw [Real.lt_sqrt (div_nonneg (le_max_right B 0) hr.le)]
     linarith
   have h2 := (div_lt_iff₀ hr).mp h1
-  nlinarith [mul_nonneg hr.le (Real.sqrt_nonneg (1 + v)), le_max_left B 0]
+  linarith [mul_nonneg hr.le (Real.sqrt_nonneg (1 + v)), le_max_left B 0]
 
 private theorem apply_eq_pow_div_norm_mul_apply_diagonal (m : ℕ) (f : GL (Fin 2) ℝ → ℂ)
     (htype : ∀ (k₁ k₂ : rowIsometrySubgroup₀ ℝ) (g : GL (Fin 2) ℝ),
@@ -2116,7 +2120,7 @@ private theorem apply_conj_ellipticElt_eq (m : ℕ) (f : GL (Fin 2) ℝ → ℂ)
   have hy' : y ≠ 0 := hy.ne'
   have hC1 : 1 ≤ C := by
     rw [hC, le_div_iff₀ (by positivity)]
-    nlinarith [sq_nonneg x, sq_nonneg (y - 1)]
+    linarith [sq_nonneg x, sq_nonneg (y - 1)]
   have hv0 : 0 ≤ v := by
     rw [hv]
     exact mul_nonneg (sq_nonneg _) (by nlinarith)
@@ -2195,7 +2199,7 @@ private theorem apply_add_apply_eq_ellipticProfile (m : ℕ) (f : GL (Fin 2) ℝ
   set v : ℝ := Real.sin θ ^ 2 * (C ^ 2 - 1) with hv
   have hC1 : 1 ≤ C := by
     rw [hC, le_div_iff₀ (by positivity)]
-    nlinarith [sq_nonneg x, sq_nonneg (y - 1)]
+    linarith [sq_nonneg x, sq_nonneg (y - 1)]
   have hv0 : 0 ≤ v := by
     rw [hv]
     exact mul_nonneg (sq_nonneg _) (by nlinarith)
@@ -2275,7 +2279,7 @@ private theorem hasCompactSupport_ellipticProfile (m : ℕ) (f : GL (Fin 2) ℝ 
     rw [hR2] at hC2
     have h1 : max V 0 / Real.sin θ ^ 2 < C ^ 2 - 1 := by linarith
     rw [div_lt_iff₀ hs2] at h1
-    nlinarith
+    linarith
   unfold ellipticProfile
   rw [hV _ hVle, mul_zero]
 
@@ -2377,7 +2381,7 @@ private theorem norm_circlePoint (θ v : ℝ) (hv : 0 ≤ v) :
     ring
   have him : ((Real.cos θ : ℂ) + (Real.sqrt (Real.sin θ ^ 2 + v) : ℂ) * Complex.I).im =
       Real.sqrt (Real.sin θ ^ 2 + v) := by
-    simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+    simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_im]
     ring
   rw [hre, him, Real.sq_sqrt (by positivity)]
   congr 1
@@ -2664,8 +2668,8 @@ private theorem apply_upperTriangular_exp_eq {m : ℕ} {f : GL (Fin 2) ℝ → �
         (r : ℂ) * ((Real.cosh t : ℂ) + ((u / (2 * r) : ℝ) : ℂ) * Complex.I) := by
       apply Complex.ext
       · simp only [Complex.mul_re, Complex.add_re, Complex.mul_im, Complex.add_im, Complex.ofReal_re,
-          Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, zero_mul, sub_zero, add_zero, mul_one]
-      · simp only [Complex.mul_re, Complex.add_re, Complex.mul_im, Complex.add_im, Complex.ofReal_re,
+          Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, zero_mul, sub_zero, add_zero]
+      · simp only [Complex.add_re, Complex.mul_im, Complex.add_im, Complex.ofReal_re,
           Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, zero_mul, sub_zero, add_zero, mul_one, zero_add]
         exact hu.symm
     rw [hnum, Complex.ofReal_mul, mul_div_mul_left _ _ (Complex.ofReal_ne_zero.mpr hr.ne')]

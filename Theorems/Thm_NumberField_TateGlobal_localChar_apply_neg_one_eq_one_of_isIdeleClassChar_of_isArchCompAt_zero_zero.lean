@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_ConverseData
-import P2M.Util
-import P2M.Sol.S_NumberField_TateGlobal_localChar_apply_neg_one_eq_one_of_isIdeleClassChar_of_isArchCompAt_zero_zero
+module
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import P2M.Util
+public import P2M.Sol.S_NumberField_TateGlobal_localChar_apply_neg_one_eq_one_of_isIdeleClassChar_of_isArchCompAt_zero_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open IsDedekindDomain NumberField NumberField.TateGlobal AutomorphicForm LanglandsTunnell.Converse
 

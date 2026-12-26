@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Pencil_exists_rootOfUnity_torus_covector_sum_log_ge
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Pencil_exists_rootOfUnity_torus_covector_sum_log_ge
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] MvPolynomial.logMahlerMeasure_C MvPolynomial.logMahlerMeasure_X MvPolynomial.logMahlerMeasure_zero MvPolynomial.volume_torusBox MvPolynomial.logMahlerMeasure_monomial MvPolynomial.logMahlerMeasure_one MvPolynomial.norm_circleMap_zero_one MvPolynomial.volume_real_torusBox
 
 theorem Pencil.exists_rootOfUnity_torus_covector_sum_log_ge {r : ℕ} (v : Fin r → ℂ) {i₀ : Fin r}

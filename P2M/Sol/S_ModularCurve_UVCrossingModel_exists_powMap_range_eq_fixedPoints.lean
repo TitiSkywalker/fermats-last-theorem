@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_powMap_injective
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_mk_eq_mk_expand_of_dvd_sub
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_diagAut_fixed_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_powMap_injective
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_mk_eq_mk_expand_of_dvd_sub
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_diagAut_fixed_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_powMap_range_eq_fixedPoints
 
 set_option autoImplicit false

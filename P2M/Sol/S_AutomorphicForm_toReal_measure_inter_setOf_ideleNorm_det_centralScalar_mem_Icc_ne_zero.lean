@@ -1,10 +1,12 @@
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_NumberField_TateGlobal_exists_measure_fundamentalDomain_inter_ideleNorm_Icc_eq_mul_log
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_NumberField_TateGlobal_exists_measure_fundamentalDomain_inter_ideleNorm_Icc_eq_mul_log
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_toReal_measure_inter_setOf_ideleNorm_det_centralScalar_mem_Icc_ne_zero
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq
@@ -36,7 +38,7 @@ theorem band_eq (α β : ℝ) :
         Set.Icc α β} =
       {z : (AdeleRing (𝓞 K) K)ˣ | ideleNorm K z ∈ Set.Icc (Real.sqrt α) (Real.sqrt β)} := by
   ext z
-  simp only [Set.mem_setOf_eq, Set.mem_Icc, ideleNorm_det_centralScalar]
+  simp only [Set.mem_setOf_eq, ideleNorm_det_centralScalar]
   have hz : 0 < ideleNorm K z := ideleNorm_pos z
   constructor
   · rintro ⟨h₁, h₂⟩
@@ -62,7 +64,7 @@ theorem measure_band_ne_zero_and_ne_top {α β : ℝ} (hα : 0 < α) (hαβ : α
   have hlog : 0 < Real.log (Real.sqrt β / Real.sqrt α) :=
     Real.log_pos ((one_lt_div hsa).mpr hsab)
   refine ⟨mul_ne_zero hC0 ?_, ENNReal.mul_ne_top hCtop ENNReal.ofReal_ne_top⟩
-  simpa [ENNReal.ofReal_eq_zero, not_le] using hlog
+  simpa [ENNReal.ofReal_eq_zero] using hlog
 
 theorem bandConstant_ne_zero {α β : ℝ} (hα : 0 < α) (hαβ : α < β)
     [MeasurableSpace (AdeleRing (𝓞 K) K)ˣ] [BorelSpace (AdeleRing (𝓞 K) K)ˣ]

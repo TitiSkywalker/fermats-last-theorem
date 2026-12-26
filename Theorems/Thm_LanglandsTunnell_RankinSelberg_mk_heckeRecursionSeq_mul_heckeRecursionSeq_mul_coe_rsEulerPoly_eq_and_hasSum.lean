@@ -1,10 +1,14 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_RankinSelberg_mk_heckeRecursionSeq_mul_heckeRecursionSeq_mul_coe_rsEulerPoly_eq_and_hasSum
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_RankinSelberg_mk_heckeRecursionSeq_mul_heckeRecursionSeq_mul_coe_rsEulerPoly_eq_and_hasSum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

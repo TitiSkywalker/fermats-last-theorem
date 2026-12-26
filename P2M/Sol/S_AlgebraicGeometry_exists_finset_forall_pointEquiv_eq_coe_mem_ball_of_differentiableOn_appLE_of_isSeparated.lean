@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Theorems.Thm_AlgebraicGeometry_exists_finset_forall_norm_appLE_sub_lt_imp_false_of_ne_of_isSeparated
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Theorems.Thm_AlgebraicGeometry_exists_finset_forall_norm_appLE_sub_lt_imp_false_of_ne_of_isSeparated
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_finset_forall_pointEquiv_eq_coe_mem_ball_of_differentiableOn_appLE_of_isSeparated
 
 set_option autoImplicit false
@@ -81,7 +86,7 @@ theorem solution
     have hset : π ⁻¹' {P : SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f | ∃ h : ⊤ ≤ P.1 ⁻¹ᵁ U, ‖val P.1 U h φ - c‖ < ε} =
         {v : Fin g → ℂ | ⊤ ≤ (e.symm (v : (Fin g → ℂ) ⧸ Λ.toAddSubgroup)).1 ⁻¹ᵁ U} ∩ F ⁻¹' Metric.ball c ε := by
       ext v
-      simp only [Set.mem_preimage, Set.mem_setOf_eq, Set.mem_inter_iff, Metric.mem_ball, dist_eq_norm, hπ]
+      simp only [Set.mem_preimage, Set.mem_inter_iff, Metric.mem_ball, dist_eq_norm, hπ]
       constructor
       · rintro ⟨h, hlt⟩
         refine ⟨h, ?_⟩
@@ -131,7 +136,7 @@ theorem solution
           {P : SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f | ∃ h : ⊤ ≤ P.1 ⁻¹ᵁ W, ‖val P.1 W h 0 - 0‖ < 1} ∩
             ⋂ φ ∈ fs, {P : SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f | ∃ h : ⊤ ≤ P.1 ⁻¹ᵁ W, ‖val P.1 W h φ - cf φ‖ < ε} := by
         ext P
-        simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter]
+        simp only [Set.mem_inter_iff, Set.mem_iInter]
         constructor
         · rintro ⟨h, hall⟩
           exact ⟨⟨h, by rw [val_zero, sub_zero, norm_zero]; exact one_pos⟩, fun φ hφ => ⟨h, hall φ hφ⟩⟩
@@ -174,7 +179,7 @@ theorem solution
     rw [top_le_preimage_iff]
     show q.base (IsLocalRing.closedPoint ℂ) ∈ ((Finset.univ.inf Uo : G.Opens) : Set G)
     rw [TopologicalSpace.Opens.coe_finset_inf, Finset.inf_set_eq_iInter]
-    simp only [Set.mem_iInter, Function.comp_apply]
+    simp only [Set.mem_iInter]
     intro S _
     exact (top_le_preimage_iff q (Uo S)).1 (hq S)
   have h₀ : ⊤ ≤ (e.symm (v₀ : (Fin g → ℂ) ⧸ Λ.toAddSubgroup)).1 ⁻¹ᵁ U := hmemU _ fun S => (hx0S S).1

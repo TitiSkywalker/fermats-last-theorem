@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Theorems.Thm_AlgHom_eq_of_forall_sub_mem_of_le_jacobson_of_formallyUnramified
-import Theorems.Thm_CartierDual_algebraEtale_addMonoidAlgebra
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Theorems.Thm_AlgHom_eq_of_forall_sub_mem_of_le_jacobson_of_formallyUnramified
+public import Theorems.Thm_CartierDual_algebraEtale_addMonoidAlgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_bialgHom_addMonoidAlgebra_eq_of_mapAlgHom_residueField_comp_eq
 
 set_option autoImplicit false
@@ -152,7 +157,7 @@ theorem solution
     rw [map_sub, sub_eq_zero]
     exact congrArg (fun F : H →ₐ[R] AddMonoidAlgebra (ResidueField R) M => F a) h
   have hdj := congrArg (fun y : AddMonoidAlgebra (ResidueField R) M => y.coeff j) hd
-  simp only [AddMonoidAlgebra.coeff_mapAlgHom, AddMonoidAlgebra.coeff_zero] at hdj
+  simp only [AddMonoidAlgebra.coeff_zero] at hdj
   rw [← IsLocalRing.residue_eq_zero_iff]
   exact hdj
 

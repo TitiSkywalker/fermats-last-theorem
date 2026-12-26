@@ -1,8 +1,13 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_NumberField_distribHaarChar_idelicNorm_genuineBaseChange
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_NumberField_distribHaarChar_idelicNorm_genuineBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_ideleNorm_idelesBaseChange
 attribute [-instance] instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions
 attribute [-simp] ContinuousAddEquiv.preimage_mulLeft_smul ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -18,7 +23,7 @@ theorem solution
       NumberField.TateGlobal.ideleNorm K y ^ Module.finrank K L := by
   classical
   haveI : Nontrivial (AdeleRing (𝓞 K) K) :=
-    nontrivial_of_ne 0 1 (fun h => zero_ne_one (by exact congrArg Prod.fst h))
+    nontrivial_of_ne 0 1 (fun h => zero_ne_one (congrArg Prod.fst h))
   letI alg : Algebra (AdeleRing (𝓞 K) K) (AdeleRing (𝓞 L) L) :=
     (M4aHerbrand.GenuineDescent.genuineBaseChange K L).β.toAlgebra
   haveI hfree : Module.Free (AdeleRing (𝓞 K) K) (AdeleRing (𝓞 L) L) :=
@@ -29,7 +34,7 @@ theorem solution
   have hN : (M4aHerbrand.GenuineDescent.genuineBaseChange K L).idelicNorm
       (AutomorphicForm.TransversalMeasure.idelesBaseChange K L y) = y ^ Module.finrank K L := by
     apply Units.ext
-    simp only [M4aHerbrand.AdeleBaseChange.idelicNorm, AutomorphicForm.TransversalMeasure.idelesBaseChange,
+    simp only [AutomorphicForm.TransversalMeasure.idelesBaseChange,
       Units.coe_map, MonoidHom.coe_coe, Units.val_pow_eq_pow_val, RingHom.toMonoidHom_eq_coe]
     show Algebra.norm (AdeleRing (𝓞 K) K) (algebraMap (AdeleRing (𝓞 K) K) (AdeleRing (𝓞 L) L) (y : AdeleRing (𝓞 K) K)) =
       (y : AdeleRing (𝓞 K) K) ^ Module.finrank K L

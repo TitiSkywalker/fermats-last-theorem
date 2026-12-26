@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three
 
 set_option autoImplicit false
@@ -1428,13 +1434,13 @@ theorem trace_eq_trace_restrict_add_trace_mapQ (f : V →ₗ[k] V) {p : Submodul
     intro v
     have hmk : p.mkQ (s (p.mkQ v)) = p.mkQ v := by
       have := LinearMap.ext_iff.mp hs (p.mkQ v)
-      simpa using this
+      exact this
     have : p.mkQ (v - s (p.mkQ v)) = 0 := by rw [map_sub, hmk, sub_self]
     rwa [← LinearMap.mem_ker, Submodule.ker_mkQ] at this
   have hmem : ∀ v : V, (f - (f ∘ₗ s) ∘ₗ p.mkQ) v ∈ p := by
     intro v
     have hval : (f - (f ∘ₗ s) ∘ₗ p.mkQ) v = f (v - s (p.mkQ v)) := by
-      simp [LinearMap.sub_apply, LinearMap.comp_apply, map_sub]
+      simp [LinearMap.sub_apply, LinearMap.comp_apply]
     rw [hval]
     exact hp _ (hmemp v)
 
@@ -1928,7 +1934,7 @@ theorem integer_compactSpace [CompleteSpace K] [IsDiscreteValuationRing 𝒪[K]]
     use i, hit
     rw [← (valueGroup₀_equiv_withZeroMulInt_strictMono _).lt_iff_lt,
       valueGroup₀_equiv_withZeroMulInt_restrict_apply_of_surjective hsurj]
-    simpa using hi
+    exact hi
 
 end Valued.WithZeroMulInt
 p2m_reactivate "P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.ModularCurve.AdaptedFamily P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.ModularCurve P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsLocalRing P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.ModularCurve.PhiGen"
@@ -2304,8 +2310,7 @@ lemma mem_completionIdeal_pow {n : ℕ} (x : v.adicCompletionIntegers K) :
     rw [← ofAdd_nsmul, Nat.smul_one_eq_cast]
   constructor
   · rintro ⟨a, rfl⟩
-    simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow, map_mul, map_pow, ofAdd_neg,
-      WithZero.coe_inv]
+    simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow, map_mul, map_pow, ofAdd_neg]
     apply mul_le_of_le_one_of_le a.prop <| le_of_eq hvalπ_pow
   · intro hx
     set a := x.val / (π ^ n) with ha'
@@ -2412,7 +2417,7 @@ theorem gapsw37_t1_trace_quotient_pow_ramificationIdx_eq_nsmul
         (Ideal.powQuotSuccInclusion_injective p P j)).surjective z
       rw [LinearEquiv.conj_apply_apply, LinearEquiv.symm_apply_apply]
       apply Subtype.ext
-      simp only [LinearEquiv.ofInjective_apply, LinearMap.restrict_apply]
+      simp only [LinearMap.restrict_apply]
       exact (hcommA j w).symm
     rw [← hconj, LinearMap.trace_conj']
 
@@ -2500,7 +2505,7 @@ theorem gapsw37_t1_trace_quotient_pow_ramificationIdx_eq_nsmul
         have hw : (w : S ⧸ P ^ e) = 0 := by
           have h2 : (w : S ⧸ P ^ e) ∈ (⊥ : Ideal (S ⧸ P ^ e)) :=
             le_of_eq (Ideal.map_quotient_self (P ^ e)) w.2
-          simpa using h2
+          exact h2
         apply Subtype.ext
         rw [TI_coe, hw, mul_zero, LinearMap.zero_apply, ZeroMemClass.coe_zero]
       show LinearMap.trace (R ⧸ p) (Ideal.map (Ideal.Quotient.mk (P ^ e)) (P ^ e))
@@ -3149,8 +3154,7 @@ theorem gapsw37t2_count_normalizedFactors_differentIdeal_le_ramificationIdx_sub_
     exact dvd_zero 3
   have hge : (Ideal.span {(3 : ℤ)}).ramificationIdx' P
       ≤ (normalizedFactors (differentIdeal ℤ (𝓞 K))).count P := by omega
-  have hD0 : differentIdeal ℤ (𝓞 K) ≠ 0 := by
-    simpa using (differentIdeal_ne_bot (A := ℤ) (B := 𝓞 K))
+  have hD0 : differentIdeal ℤ (𝓞 K) ≠ 0 := (differentIdeal_ne_bot (A := ℤ) (B := 𝓞 K))
   have hPirr : Irreducible P := (Ideal.prime_of_isPrime hPbot hPprime).irreducible
   have hdvd : P ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' P) ∣ differentIdeal ℤ (𝓞 K) := by
     rw [pow_dvd_iff_le_emultiplicity,
@@ -3958,7 +3962,7 @@ theorem gapsw63_t4_sub_eq_zero_of_mem_maximalIdeal_pow
   have hmem : b ∈ (⊥ : Ideal (v.adicCompletionIntegers K)) := by
     rw [← hbot]
     exact (Submodule.mem_iInf _).mpr hb
-  simpa using hmem
+  exact hmem
 
 set_option maxHeartbeats 1600000 in
 
@@ -4439,8 +4443,7 @@ theorem gapsw47_t5_p2_count_le_of_not_pow_succ_dvd
     rw [Ideal.LiesOver.over (p := Ideal.span {(3 : ℤ)}) (P := (⊥ : Ideal (𝓞 K))),
       Ideal.under_def]
     exact Ideal.comap_bot_of_injective _ (FaithfulSMul.algebraMap_injective ℤ (𝓞 K))
-  have hD0 : differentIdeal ℤ (𝓞 K) ≠ 0 := by
-    simpa using (differentIdeal_ne_bot (A := ℤ) (B := 𝓞 K))
+  have hD0 : differentIdeal ℤ (𝓞 K) ≠ 0 := (differentIdeal_ne_bot (A := ℤ) (B := 𝓞 K))
   have hPirr : Irreducible P := (Ideal.prime_of_isPrime hPbot hPprime).irreducible
   by_contra hcon
   push Not at hcon

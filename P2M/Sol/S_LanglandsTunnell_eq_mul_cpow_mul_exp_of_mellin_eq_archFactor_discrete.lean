@@ -1,9 +1,13 @@
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.MellinInversion
+module
+public import Definitions.Def_LanglandsTunnell_ArchParam
+public import Mathlib.Analysis.MellinInversion
 
-import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
-import P2M.Util
+public import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_eq_mul_cpow_mul_exp_of_mellin_eq_archFactor_discrete
 
 set_option autoImplicit false
@@ -224,19 +228,19 @@ theorem main (u : ℂ) (n : ℕ) (hn : 1 ≤ n) (W : ℝ → ℂ)
   have hline : ∀ y : ℝ, s₀ < ((σ : ℂ) + (y : ℂ) * I).re ∧ 0 < (((σ : ℂ) + (y : ℂ) * I) + p).re := by
     intro y
     simp only [add_re, ofReal_re, mul_re, ofReal_im, I_re, I_im, mul_zero, mul_one, sub_zero, add_zero]
-    exact ⟨by simpa using hσ₀, by linarith⟩
+    exact ⟨hσ₀, by linarith⟩
   have hFG : ∀ y : ℝ, mellin F ((σ : ℂ) + (y : ℂ) * I) = mellin (F₂ u n) ((σ : ℂ) + (y : ℂ) * I) := by
     intro y
     obtain ⟨h0, h1⟩ := hline y
     rw [(hs₀ _ h0).2, archFactor_discrete, mellin_F₂ u n _ h1]
-  have hz : 0 < ((σ : ℂ) + p).re := by simpa using hσp
+  have hz : 0 < ((σ : ℂ) + p).re := hσp
   have hvert : Integrable fun y : ℝ => Gammaℂ (((σ : ℂ) + p) + (y : ℂ) * I) := integrable_Gammaℂ_vertical hz
   have hvert' : Integrable fun y : ℝ => Gammaℂ (((σ : ℂ) + (y : ℂ) * I) + (u + (n : ℂ) / 2)) := by
     refine (integrable_congr (ae_of_all _ fun y => ?_)).mp hvert
     show Gammaℂ (((σ : ℂ) + p) + (y : ℂ) * I) = Gammaℂ (((σ : ℂ) + (y : ℂ) * I) + (u + (n : ℂ) / 2))
     rw [hp]; ring_nf
 
-  have hσre : s₀ < ((σ : ℂ)).re := by simpa using hσ₀
+  have hσre : s₀ < ((σ : ℂ)).re := hσ₀
   have hFconv : MellinConvergent F σ := (hs₀ (σ : ℂ) hσre).1
   have hFvert : VerticalIntegrable (mellin F) σ := by
     refine (integrable_congr (ae_of_all _ fun y => ?_)).mpr hvert'

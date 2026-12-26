@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_exists_valuation_pow_eq_valuation_zpow_of_isAlgebraic
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_exists_valuation_pow_eq_valuation_zpow_of_isAlgebraic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_valuation_pow_lt_of_isAlgebraic
 
 set_option autoImplicit false

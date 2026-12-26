@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_Grassmannian_exists_chart_equiv_linearMap
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_Grassmannian_exists_chart_equiv_linearMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit
 
 open scoped TensorProduct
@@ -118,7 +123,7 @@ theorem family_eq (N : Chart R x A) (y : Fin k → M) :
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [← Finset.sum_smul]
   congr 1
-  simp only [Matrix.mulVec, dotProduct, cmat_apply]
+  simp only [Matrix.mulVec, cmat_apply]
   refine Finset.sum_congr rfl fun j _ => ?_
   ring
 

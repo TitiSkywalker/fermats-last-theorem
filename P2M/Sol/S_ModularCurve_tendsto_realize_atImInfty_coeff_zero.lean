@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange
-import Theorems.Thm_ModularCurve_realize_eq_div
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
+public import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange
+public import Theorems.Thm_ModularCurve_realize_eq_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_tendsto_realize_atImInfty_coeff_zero
 attribute [-simp] ModularCurve.jqNModC_one ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -109,7 +114,7 @@ theorem solution (N : ℕ) [NeZero N]
       have hp2 : p.2 < n := by
         rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
         rcases p with ⟨i, j⟩
-        simp only [ne_eq, Prod.mk.injEq, not_and] at hne hp ⊢
+        simp only [ne_eq, Prod.mk.injEq] at hne hp ⊢
         omega
       rw [hHlt _ hp2, mul_zero]
     · intro habs

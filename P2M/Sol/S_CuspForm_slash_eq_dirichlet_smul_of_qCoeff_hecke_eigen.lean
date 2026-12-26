@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularForm_heckeU_add_slash_heckeDiagMatrix_slash_eq_of_mem_Gamma1
-import Theorems.Thm_CuspForm_eq_zero_of_slash_heckeDiagMatrix_slash_eq_of_mem_Gamma1
-import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
-import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_ModularForm_heckeU_add_slash_heckeDiagMatrix_slash_eq_of_mem_Gamma1
+public import Theorems.Thm_CuspForm_eq_zero_of_slash_heckeDiagMatrix_slash_eq_of_mem_Gamma1
+public import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
+public import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
+public import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_slash_eq_dirichlet_smul_of_qCoeff_hecke_eigen
 attribute [-instance] Ihara.instGroupIharaAmalgam
 attribute [-simp] Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.coe_iota1 Ihara.coe_iota1SL Ihara.iota1Mat_apply_one_zero Ihara.iota1Mat_apply_zero_zero Ihara.iota1Mat_apply_zero_one Ihara.iota1Mat_apply_one_one Ihara.coe_iota0 Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway
@@ -32,7 +37,7 @@ theorem det_eq (g : SL(2, ℤ)) : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by
 
 theorem det_mod {N : ℕ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 N) :
     ((γ 0 0 : ℤ) : ZMod N) * ((γ 1 1 : ℤ) : ZMod N) = 1 := by
-  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := by simpa using Gamma0_mem.mp hγ
+  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := Gamma0_mem.mp hγ
   have := congrArg (Int.cast : ℤ → ZMod N) (det_eq γ)
   push_cast at this
   rw [hc] at this
@@ -52,11 +57,11 @@ theorem mem_Gamma1_iff_dd {N : ℕ} {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) :
     γ ∈ Gamma1 N ↔ dd (N := N) γ = 1 := by
   rw [Gamma1_mem, dd]
   constructor
-  · rintro ⟨-, h, -⟩; simpa using h
+  · rintro ⟨-, h, -⟩; exact h
   · intro hd
     have ha : ((γ 0 0 : ℤ) : ZMod N) = 1 := by
       have := det_mod γ hγ; rw [hd, mul_one] at this; exact this
-    exact ⟨by simpa using ha, by simpa using hd, by simpa using Gamma0_mem.mp hγ⟩
+    exact ⟨ha, hd, Gamma0_mem.mp hγ⟩
 
 theorem inv_mul_mem_Gamma1 {N : ℕ} {γ₁ γ₂ : SL(2, ℤ)} (h₁ : γ₁ ∈ Gamma0 N) (h₂ : γ₂ ∈ Gamma0 N)
     (h : dd (N := N) γ₁ = dd γ₂) : γ₁⁻¹ * γ₂ ∈ Gamma1 N := by
@@ -184,7 +189,7 @@ theorem periodic_smul {G : ℍ → ℂ} (hG : Periodic (G ∘ ofComplex) 1) (c :
     Periodic ((c • G) ∘ ofComplex) 1 := by
   intro w
   have h2 := hG w
-  simp only [comp_apply, Pi.smul_apply, smul_eq_mul] at h2 ⊢
+  simp only [comp_apply, Pi.smul_apply] at h2 ⊢
   rw [h2]
 
 theorem slash_eq_smul_prime (g : CuspForm Γ₁(M) k) (χ : DirichletCharacter ℂ M)

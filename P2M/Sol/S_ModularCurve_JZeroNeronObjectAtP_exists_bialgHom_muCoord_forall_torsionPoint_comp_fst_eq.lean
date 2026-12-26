@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_eq_one_of_forall_withConv_point
-import Theorems.Thm_BialgHom_exists_coe_eq_of_forall_withConv_comp
-import Theorems.Thm_Algebra_eq_zero_of_forall_algHom_apply_eq_zero_of_isReduced_tensorProduct
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_eq_one_of_forall_withConv_point
+public import Theorems.Thm_BialgHom_exists_coe_eq_of_forall_withConv_comp
+public import Theorems.Thm_Algebra_eq_zero_of_forall_algHom_apply_eq_zero_of_isReduced_tensorProduct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_exists_bialgHom_muCoord_forall_torsionPoint_comp_fst_eq
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem aux_noZeroSMulDivisors_of_free {A : Type} [CommRing A] [IsDomain A] (M :
     rw [map_zero]
     ext j
     have hj := congrArg (fun y => (Module.Free.chooseBasis A M).repr y j) h
-    simp only [map_smul, Finsupp.smul_apply, map_zero, Finsupp.zero_apply, smul_eq_mul] at hj
+    simp only [map_smul, Finsupp.smul_apply, map_zero, Finsupp.zero_apply] at hj
     exact (mul_eq_zero.mp hj).resolve_left hc
 
 theorem solution
@@ -114,12 +119,12 @@ theorem solution
       (χ * ψ).ofConv (AddMonoidAlgebra.single g 1) = χ.ofConv (AddMonoidAlgebra.single g 1) * ψ.ofConv (AddMonoidAlgebra.single g 1) := by
     intro χ ψ g
     rw [AlgHom.convMul_def]
-    simp [AddMonoidAlgebra.comul_single, Algebra.TensorProduct.lmul'_apply_tmul]
+    simp [AddMonoidAlgebra.comul_single]
   have hone_gl : ∀ g : Fin O.toricRank → ZMod m,
       (1 : WithConv (muCoord ↥A O.toricRank m →ₐ[↥A] AlgebraicClosure ℚ)).ofConv (AddMonoidAlgebra.single g 1) = 1 := by
     intro g
     rw [AlgHom.convOne_def]
-    simp [AddMonoidAlgebra.counit_single]
+    simp
   have htors : ∀ χ : WithConv (muCoord ↥A O.toricRank m →ₐ[↥A] AlgebraicClosure ℚ), χ ^ m = 1 := by
     intro χ
     have hpow : ∀ (k : ℕ) (g : Fin O.toricRank → ZMod m),

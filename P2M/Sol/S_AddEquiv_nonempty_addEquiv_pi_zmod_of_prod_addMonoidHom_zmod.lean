@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_AddCommGroup_nonempty_addEquiv_of_forall_natCard_torsionBy_eq
-import Theorems.Thm_AddCommGroup_nonempty_addMonoidHom_zmod_addEquiv_of_forall_nsmul_eq_zero
-import Theorems.Thm_AddCommGroup_natCard_torsionBy_prod_eq_mul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AddCommGroup_nonempty_addEquiv_of_forall_natCard_torsionBy_eq
+public import Theorems.Thm_AddCommGroup_nonempty_addMonoidHom_zmod_addEquiv_of_forall_nsmul_eq_zero
+public import Theorems.Thm_AddCommGroup_natCard_torsionBy_prod_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddEquiv_nonempty_addEquiv_pi_zmod_of_prod_addMonoidHom_zmod
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ theorem solution
       apply e.injective
       rw [map_nsmul, map_zero, hdH]
     have h2 := congrArg Prod.fst h
-    simpa using h2
+    exact h2
   obtain ⟨φ⟩ := AddCommGroup.nonempty_addMonoidHom_zmod_addEquiv_of_forall_nsmul_eq_zero L d hdL
   let e2 : L × L ≃+ (((i : Fin g) → ZMod (δ i)) × ((i : Fin g) → ZMod (δ i))) :=
     (AddEquiv.prodCongr (AddEquiv.refl L) φ.symm).trans e

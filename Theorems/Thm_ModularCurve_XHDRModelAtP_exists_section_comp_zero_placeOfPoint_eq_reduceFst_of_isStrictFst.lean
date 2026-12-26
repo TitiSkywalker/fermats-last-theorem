@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_ComponentGroup
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import P2M.Util
-import P2M.Sol.S_ModularCurve_XHDRModelAtP_exists_section_comp_zero_placeOfPoint_eq_reduceFst_of_isStrictFst
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import P2M.Sol.S_ModularCurve_XHDRModelAtP_exists_section_comp_zero_placeOfPoint_eq_reduceFst_of_isStrictFst
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

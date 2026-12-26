@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_isField_of_isIntegrallyClosedIn_of_isArtinianRing_of_isReduced
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ theorem solution
       refine ⟨X ^ 2 - X, ?_, ?_⟩
       · exact (monic_X_pow 2).sub_of_left (by
           rw [degree_X_pow, degree_X]; norm_num)
-      · simp [eval₂_sub, eval₂_pow, eval₂_X, pow_two, he.eq]
+      · simp [eval₂_sub, eval₂_pow, pow_two, he.eq]
     obtain ⟨b, hb⟩ := (IsIntegrallyClosedIn.isIntegral_iff (R := B) (A := F)).mp hint
     rcases IsLocalRing.isUnit_or_isUnit_one_sub_self b with hu | hu
     · right
@@ -28,19 +34,19 @@ theorem solution
 
       have h1 : (u : F) = 1 := by
         have := congrArg (fun x => (↑u⁻¹ : F) * x) this
-        simpa [← mul_assoc, Units.inv_mul] using this
+        simpa [Units.inv_mul] using this
       exact h1
     · left
       have heu : IsUnit (1 - e) := by
         have := hu.map (algebraMap B F)
-        simpa [map_sub, hb] using this
+        simpa [hb] using this
       have he' : IsIdempotentElem (1 - e) := he.one_sub
       obtain ⟨u, hu'⟩ := heu
       have h1 : (1 - e) = 1 := by
         have hh := he'.eq
         rw [← hu'] at hh ⊢
         have := congrArg (fun x => (↑u⁻¹ : F) * x) hh
-        simpa [← mul_assoc, Units.inv_mul] using this
+        simpa [Units.inv_mul] using this
       have : e = 0 := by
         have := congrArg (fun x => 1 - x) h1
         simpa using this
@@ -58,7 +64,7 @@ theorem solution
       ext K
       by_cases hK : K = I
       · subst hK; simp
-      · simp [Pi.single_apply, hK]
+      · simp [hK]
     rcases hidem e he with h0 | h1
     · have : (Pi.single I (1 : F ⧸ I.asIdeal) : ∀ K : MaximalSpectrum F, F ⧸ K.asIdeal) = 0 := by
         have := congrArg φ h0
@@ -88,7 +94,7 @@ theorem solution
       have : φ a = 0 := by
         funext K'
         have : K' = K := Subsingleton.elim _ _
-        subst this; simpa using hz
+        subst this; exact hz
       simpa using congrArg φ.symm this
     letI : Field (F ⧸ K.asIdeal) := Ideal.Quotient.field K.asIdeal
     exact isUnit_iff_ne_zero.mpr hne

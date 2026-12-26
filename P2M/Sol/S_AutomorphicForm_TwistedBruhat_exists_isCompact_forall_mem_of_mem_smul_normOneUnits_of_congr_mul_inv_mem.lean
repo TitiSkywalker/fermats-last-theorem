@@ -1,34 +1,33 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
 
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Definitions.Def_AutomorphicForm_AdelicTracePushforward
-import Definitions.Def_NumberField_PlaceTransport
-import Theorems.Thm_TwistedUnipotentTerm_isCompact_isOpen_integralUnits_and_mem_iff_forall_valued_eq_one
-import Theorems.Thm_HeightOneSpectrum_adicCompletion_baseChangeAlgEquiv_congr_apply_eq_transport
-import Theorems.Thm_NumberField_PlaceTransport_exists_pow_smul_eq_of_forall_mem_zpowers
-import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_congr_apply_of_isGalois
-import P2M.Util
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import Definitions.Def_NumberField_PlaceTransport
+public import Theorems.Thm_TwistedUnipotentTerm_isCompact_isOpen_integralUnits_and_mem_iff_forall_valued_eq_one
+public import Theorems.Thm_HeightOneSpectrum_adicCompletion_baseChangeAlgEquiv_congr_apply_eq_transport
+public import Theorems.Thm_NumberField_PlaceTransport_exists_pow_smul_eq_of_forall_mem_zpowers
+public import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_congr_apply_of_isGalois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_TwistedBruhat_exists_isCompact_forall_mem_of_mem_smul_normOneUnits_of_congr_mul_inv_mem
 
 set_option autoImplicit false
@@ -122,7 +121,7 @@ theorem mem_integralUnits_iff (z : (L ⊗[K] v.adicCompletion K)ˣ) :
 theorem coe_comp (w : v.Extension (𝓞 L)) (z : (L ⊗[K] v.adicCompletion K)ˣ) :
     ((TwistedUnipotentTerm.semiLocalUnitComponent K L v w z : (w.1.adicCompletion L)ˣ) : w.1.adicCompletion L) =
       HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v (z : L ⊗[K] v.adicCompletion K) w := by
-  simp only [TwistedUnipotentTerm.semiLocalUnitComponent, Units.coe_map, MonoidHom.coe_coe, Pi.evalMonoidHom_apply,
+  simp only [TwistedUnipotentTerm.semiLocalUnitComponent, Units.coe_map, Pi.evalMonoidHom_apply,
     Units.coe_mapEquiv, RingEquiv.toMulEquiv_eq_coe, RingEquiv.coe_toMulEquiv, AlgEquiv.coe_ringEquiv]
 
 noncomputable def σU (τ : L ≃ₐ[K] L) : (L ⊗[K] v.adicCompletion K)ˣ ≃* (L ⊗[K] v.adicCompletion K)ˣ :=
@@ -220,7 +219,7 @@ theorem solution
       · rw [h]; exact isCompact_empty
       · have heq : {z : (L ⊗[K] v.adicCompletion K)ˣ | ∀ w, A K L v w z = q w} = (fun u => z₀ * u) '' U := by
           ext z
-          simp only [Set.mem_setOf_eq, Set.mem_image]
+          simp only [Set.mem_setOf_eq]
           constructor
           · intro hz
             refine ⟨z₀⁻¹ * z, (mem_integralUnits_iff K L v _).2 fun w => ?_, by group⟩

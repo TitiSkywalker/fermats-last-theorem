@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_Deformations_ProartinianCompact
-import Definitions.Def_Mathlib_CategoryTheory_Corepresentable
-import Theorems.Thm_IsProartinian_finite_quotient_of_isOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Deformations_ProartinianCompact
+public import Definitions.Def_Mathlib_CategoryTheory_Corepresentable
+public import Theorems.Thm_IsProartinian_finite_quotient_of_isOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_ProartinianCat_isCorepresentable_of_preservesLimits
 
 universe v u
@@ -187,8 +192,7 @@ lemma hasBasis_nhds_zero_limit :
       (fun sI ↦ sI.1.pi fun j ↦ (sI.2 j : Set (D.obj j))) := hasBasis_nhds_zero_pi D
   refine (hval.basis_nhds hbasis).congr (fun _ ↦ Iff.rfl) (fun sI _ ↦ ?_)
   ext x
-  simp only [Set.mem_preimage, Set.mem_pi, SetLike.mem_coe, Submodule.mem_iInf, Ideal.mem_comap,
-    RingHom.coe_comp, Function.comp_apply]
+  simp only [Set.mem_preimage, Set.mem_pi, SetLike.mem_coe, Submodule.mem_iInf, RingHom.coe_comp, Function.comp_apply]
   rfl
 
 scoped instance : IsLinearTopology (limitSubalgebra D) (limitSubalgebra D) :=
@@ -431,7 +435,7 @@ lemma eq_zero_of_forall_mem_openIdx {b : B.carrier} (hb : ∀ I : OpenIdx B, b �
   haveI : T2Space B.carrier := inferInstance
   obtain ⟨J, hJopen, hJsub⟩ := (IsLinearTopology.hasBasis_open_ideal (R := B)).mem_iff.mp
     ((isOpen_compl_singleton (x := b)).mem_nhds
-      (by simpa using fun h ↦ hb0 h.symm))
+      (fun h ↦ hb0 h.symm))
   exact hJsub (hb ⟨J ⊓ maximalIdeal B, hJopen.inter isOpen_maximalIdeal_of_isProartinian,
     fun h ↦ (maximalIdeal.isMaximal B).ne_top (top_le_iff.mp (h.symm.trans_le inf_le_right))⟩).1
     rfl
@@ -453,11 +457,11 @@ lemma exists_forall_quotientMk_eq (x : limitSubalgebra (quotDiagram B)) :
     (isClosed_singleton (X := B ⧸ I.1)).preimage (continuous_quotientMk I)
   have hSdir : Directed (· ⊇ ·) S := fun I J ↦ by
     refine ⟨OpenIdx.inf B I J, fun b hb ↦ ?_, fun b hb ↦ ?_⟩
-    · simp only [hS, Set.mem_preimage, Set.mem_singleton_iff] at hb ⊢
+    · simp only [hS, Set.mem_singleton_iff] at hb ⊢
       rw [← limitSubalgebra_compatible (quotDiagram B) x
         (homOfLE (OpenIdx.inf_le_left I J)), ← hb]
       exact (quotFactor_mk (OpenIdx.inf_le_left I J) b).symm
-    · simp only [hS, Set.mem_preimage, Set.mem_singleton_iff] at hb ⊢
+    · simp only [hS, Set.mem_preimage] at hb ⊢
       rw [← limitSubalgebra_compatible (quotDiagram B) x
         (homOfLE (OpenIdx.inf_le_right I J)), ← hb]
       exact (quotFactor_mk (OpenIdx.inf_le_right I J) b).symm
@@ -465,7 +469,7 @@ lemma exists_forall_quotientMk_eq (x : limitSubalgebra (quotDiagram B)) :
     hSne (fun I ↦ (hScl I).isCompact) hScl
   exact ⟨b, fun I ↦ by
     have h := Set.mem_iInter.mp hb I
-    simp only [hS, Set.mem_preimage] at h
+    simp only [hS] at h
     exact h⟩
 
 variable (B) in

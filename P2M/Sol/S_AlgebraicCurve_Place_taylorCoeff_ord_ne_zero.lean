@@ -1,9 +1,14 @@
-import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Theorems.Thm_AlgebraicCurve_Place_taylorRem_eq_mul_inv_pow_of_forall_taylorCoeff_eq_zero
-import Theorems.Thm_AlgebraicCurve_Place_forall_lt_taylorCoeff_eq_zero_iff_le_ord
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Theorems.Thm_AlgebraicCurve_Place_taylorRem_eq_mul_inv_pow_of_forall_taylorCoeff_eq_zero
+public import Theorems.Thm_AlgebraicCurve_Place_forall_lt_taylorCoeff_eq_zero_iff_le_ord
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_taylorCoeff_ord_ne_zero
 
 set_option autoImplicit false
@@ -28,7 +33,7 @@ theorem solution
     (v : Place K F) (hv : v.IsRational) {t : F} (ht : v.ord t = 1) {f : F}
     (hf : f ∈ v.toValuationSubring) (hf0 : f ≠ 0) :
     taylorCoeff v t (v.ord f).toNat f ≠ 0 := by
-  have ht0 : t ≠ 0 := by rintro rfl; simp [Place.ord_zero] at ht
+  have ht0 : t ≠ 0 := by rintro rfl; simp at ht
   have hford : 0 ≤ v.ord f :=
     ((v.adicValuation_le_one_iff).mp (v.adicValuation_le_one_of_mem hf)).resolve_left hf0
   have hlow : ∀ q, q < (v.ord f).toNat → taylorCoeff v t q f = 0 :=

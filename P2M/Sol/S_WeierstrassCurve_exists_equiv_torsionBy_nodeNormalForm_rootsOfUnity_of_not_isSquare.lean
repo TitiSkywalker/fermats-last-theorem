@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_WeierstrassCurve_Affine_Point_exists_addEquiv_nodeNormalForm_additive_units
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_exists_addEquiv_nodeNormalForm_additive_units
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_equiv_torsionBy_nodeNormalForm_rootsOfUnity_of_not_isSquare
 
 set_option maxHeartbeats 12800000
@@ -169,7 +174,7 @@ theorem solution
     rw [AddEquiv.apply_symm_apply]; rfl
   · intro P Q
     refine Subtype.ext (Units.ext ?_)
-    simp only [Equiv.coe_fn_mk, Subgroup.coe_mul, Units.val_mul, Submodule.coe_add,
+    simp only [Equiv.coe_fn_mk, Subgroup.coe_mul, Submodule.coe_add,
       _root_.map_add, toMul_add]
   · intro σ P
     simp only [Equiv.coe_fn_mk]

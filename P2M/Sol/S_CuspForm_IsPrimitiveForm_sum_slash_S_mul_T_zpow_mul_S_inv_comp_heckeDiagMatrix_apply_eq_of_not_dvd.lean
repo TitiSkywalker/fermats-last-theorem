@@ -1,15 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Theorems.Thm_UpperHalfPlane_sum_slash_S_mul_T_zpow_mul_S_inv_apply_eq_of_fricke_heckeU
-import Theorems.Thm_CuspForm_exists_gamma1_apply_eq_conj_and_qCoeff_eq_conj
-import Theorems.Thm_CuspForm_exists_apply_eq_mul_zpow_mul_apply_of_isPrimitiveForm
-import Theorems.Thm_CuspForm_isPrimitiveForm_inv_of_qCoeff_eq_conj
-import Theorems.Thm_CuspForm_exists_gamma1_coe_eq_heckeU_of_dvd
-import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import Theorems.Thm_CuspForm_exists_degeneracy_gamma1_hasNebentypus
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Theorems.Thm_UpperHalfPlane_sum_slash_S_mul_T_zpow_mul_S_inv_apply_eq_of_fricke_heckeU
+public import Theorems.Thm_CuspForm_exists_gamma1_apply_eq_conj_and_qCoeff_eq_conj
+public import Theorems.Thm_CuspForm_exists_apply_eq_mul_zpow_mul_apply_of_isPrimitiveForm
+public import Theorems.Thm_CuspForm_exists_gamma1_coe_eq_heckeU_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsPrimitiveForm_sum_slash_S_mul_T_zpow_mul_S_inv_comp_heckeDiagMatrix_apply_eq_of_not_dvd
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 Ihara.instGroupIharaAmalgam
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.coe_iota1 Ihara.coe_iota1SL Ihara.iota1Mat_apply_one_zero Ihara.iota1Mat_apply_zero_zero Ihara.iota1Mat_apply_zero_one Ihara.iota1Mat_apply_one_one Ihara.coe_iota0 Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat
@@ -70,7 +72,7 @@ theorem coe_frickeGL_smul (M : ℕ) [NeZero M] (τ : ℍ) :
     (↑(frickeGL M • τ) : ℂ) = -1 / ((M : ℂ) * (τ : ℂ)) := by
   rw [UpperHalfPlane.coe_smul_of_det_pos (det_frickeGL_pos M)]
   simp only [UpperHalfPlane.num, UpperHalfPlane.denom, val_frickeGL, Matrix.of_apply,
-    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     Complex.ofReal_zero, zero_mul, zero_add, Complex.ofReal_neg, Complex.ofReal_one,
     Complex.ofReal_natCast, add_zero]
 

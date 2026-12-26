@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_pseudoEisenstein_globalPoints_mul_eq_of_forall_mem_borelSubgroup_of_summable
 
 set_option autoImplicit false
@@ -42,19 +47,19 @@ theorem mul_unipotent_mul_weyl_apply_one_zero (A : Matrix (Fin 2) (Fin 2) F) (x 
     (A * ((unipotentGL2 x : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)
       * ((gl2Weyl : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)) 1 0 = A 1 0 * x + A 1 1 := by
   simp only [Matrix.mul_apply, Fin.sum_univ_two]
-  simp [unipotentGL2_coe, gl2Weyl_val]
+  simp [gl2Weyl_val]
 
 theorem weyl_mul_unipotent_mul_apply_one_zero (A : Matrix (Fin 2) (Fin 2) F) (ξ : F) :
     (((gl2Weyl : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)
       * ((unipotentGL2 ξ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) * A) 1 0 = A 0 0 + ξ * A 1 0 := by
-  simp only [Matrix.mul_apply, Fin.sum_univ_two]
-  simp [unipotentGL2_coe, gl2Weyl_val]
+  simp only [Matrix.mul_apply]
+  simp [gl2Weyl_val]
 
 theorem weyl_mul_unipotent_mul_apply_one (A : Matrix (Fin 2) (Fin 2) F) (ξ : F) (j : Fin 2) :
     (((gl2Weyl : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)
       * ((unipotentGL2 ξ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) * A) 1 j = A 0 j + ξ * A 1 j := by
-  simp only [Matrix.mul_apply, Fin.sum_univ_two]
-  fin_cases j <;> simp [unipotentGL2_coe, gl2Weyl_val]
+  simp only [Matrix.mul_apply]
+  fin_cases j <;> simp [gl2Weyl_val]
 
 variable [DecidableEq F]
 
@@ -147,7 +152,7 @@ theorem tsum_onePoint (h : OnePoint F → ℂ) (hs : Summable fun ξ : F => h ξ
   rw [hsplit, add_comm]
   congr 1
   rw [tsum_fintype]
-  simp [e]
+  simp
   rfl
 
 omit [Field F] [NumberField F] in
@@ -156,7 +161,7 @@ theorem summable_onePoint (h : OnePoint F → ℂ) (hs : Summable fun ξ : F => 
   let e : F ⊕ PUnit.{1} ≃ OnePoint F := (Equiv.optionEquivSumPUnit.{0, 0} F).symm
   have h1 : Summable ((h ∘ e) ∘ Sum.inl) := by
     have : (h ∘ e) ∘ Sum.inl = fun ξ : F => h ξ := by
-      funext ξ; simp [e]; rfl
+      funext ξ; simp; rfl
     rw [this]; exact hs
   have h2 : Summable ((h ∘ e) ∘ Sum.inr) := Summable.of_finite
   exact (Equiv.summable_iff e).mp (h1.hasSum.sum h2.hasSum).summable

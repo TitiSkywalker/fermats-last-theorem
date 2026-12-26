@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Patching_SystemTypes
-import Definitions.Def_Deformations_Deformations_Lemmas
+module
+public import Mathlib
+public import Definitions.Def_Patching_SystemTypes
+public import Definitions.Def_Deformations_Deformations_Lemmas
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -135,7 +141,7 @@ lemma compactSpace_of_finite_residueField [IsNoetherianRing R] [Finite (ResidueF
       have := mt (IsPrecomplete.prec this (f := g))
       simp_rw [← Ideal.one_eq_top, smul_eq_mul, mul_one] at this
       simp only [Set.mem_compl_iff, Set.mem_range, eq_comm, funext_iff, Pi.algebraMap_apply,
-        Ideal.Quotient.algebraMap_eq, not_exists, not_forall, SModEq, Ideal.Quotient.mk_eq_mk, f]
+        Ideal.Quotient.algebraMap_eq, not_forall, SModEq, Ideal.Quotient.mk_eq_mk, f]
           at hx this
       obtain ⟨i, j, e, H⟩ := this hx
       refine ⟨_, ?_, isOpen_set_pi ((Set.finite_singleton i).insert j)
@@ -143,7 +149,7 @@ lemma compactSpace_of_finite_residueField [IsNoetherianRing R] [Finite (ResidueF
         (fun _ _ ↦ isOpen_discrete _), by simp⟩
       rintro _ hx ⟨x, rfl⟩
       simp only [Set.insert_pi, Set.singleton_pi, Set.mem_inter_iff, Set.mem_preimage,
-        Function.eval, Pi.algebraMap_apply, Ideal.Quotient.algebraMap_eq, Set.mem_singleton_iff,
+        Pi.algebraMap_apply, Ideal.Quotient.algebraMap_eq, Set.mem_singleton_iff,
         f] at hx
       obtain ⟨hx₁, hx₂⟩ := hx
       apply_fun Ideal.quotientMap (maximalIdeal R ^ i) (.id R) (Ideal.pow_le_pow_right e) at hx₁

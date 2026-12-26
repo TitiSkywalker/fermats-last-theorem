@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_exists_ord_pos
 
 open IsDedekindDomain WithZero IsLocalRing
@@ -19,7 +25,7 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 private theorem rowMain : ∃ f : F, f ≠ 0 ∧ 0 < v.ord f := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
   refine ⟨(π : F), ?_, ?_⟩
-  · simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+  · simpa [ne_eq] using hπ.ne_zero
   · rw [v.ord_coe_irreducible hπ]
     exact one_pos
 

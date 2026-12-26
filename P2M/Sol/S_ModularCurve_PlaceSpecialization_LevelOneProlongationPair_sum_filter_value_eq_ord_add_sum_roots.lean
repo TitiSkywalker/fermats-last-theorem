@@ -1,22 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Definitions.Def_ModularCurve_GaussPencilAdapter
-import Definitions.Def_ModularCurve_SpecializeModuli
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_comp_heckeAlphaBar_one
-import Theorems.Thm_ModularCurve_finrankAlong_heckeBetaBar
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
-import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
-import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_sum_filter_value_eq_sum_roots_add
-import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_norm_mem_and_residue_norm_eq_core
-import Theorems.Thm_ValuationSubring_isIntegral_of_forall_mem
-import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_integers_eq_or_eq_of_forall_mem_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelOneProlongationPair
+public import Definitions.Def_ModularCurve_GaussPencilAdapter
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_comp_heckeAlphaBar_one
+public import Theorems.Thm_ModularCurve_finrankAlong_heckeBetaBar
+public import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
+public import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_sum_filter_value_eq_sum_roots_add
+public import Theorems.Thm_ValuationSubring_isIntegral_of_forall_mem
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_integers_eq_or_eq_of_forall_mem_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_sum_filter_value_eq_ord_add_sum_roots
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ HahnSeries.ramScale_apply AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Divisor.evalFun_zero
@@ -83,7 +80,7 @@ theorem valuation_aeval_map_eq_one_of_transcendental
     have h : O.subtype.comp ev = (aeval y).toRingHom.comp (mapRingHom (algebraMap A L)) := by
       refine Polynomial.ringHom_ext (fun a => ?_) ?_
       · simp only [RingHom.coe_comp, Function.comp_apply, coe_eval₂RingHom, eval₂_C, coe_mapRingHom,
-          map_C, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_C, ev, toO]
+          map_C, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_C, ev]
         rfl
       · simp only [RingHom.coe_comp, Function.comp_apply, coe_eval₂RingHom, eval₂_X, coe_mapRingHom,
           map_X, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_X, ev]
@@ -639,7 +636,7 @@ theorem mem_adjoin_jOne (x : modularFunctionFieldBar 1) :
   have hS : (⇑(coeffEmb (AlgebraicClosure ℚ)) '' (divisorExpansions 1 : Set (LaurentSeries ℚ)))
       = {coeffEmb (AlgebraicClosure ℚ) jq} := by
     ext y
-    simp only [Set.mem_singleton_iff, Set.mem_image]
+    simp only [Set.mem_singleton_iff]
     constructor
     · rintro ⟨z, ⟨d, _, hd, rfl⟩, rfl⟩
       obtain rfl : d = 1 := Nat.dvd_one.mp hd

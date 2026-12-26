@@ -1,10 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
-import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
+public import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_disc_forall_sub_pow_mul_eq_of_forall_pmoebius_eq_of_disc
 
 set_option autoImplicit false

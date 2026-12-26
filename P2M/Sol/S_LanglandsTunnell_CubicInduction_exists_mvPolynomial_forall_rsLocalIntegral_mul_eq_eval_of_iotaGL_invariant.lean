@@ -1,21 +1,25 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.RingTheory.MvPolynomial.Basic
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_hasSum_cell_terms_rsLocalIntegral
-import Theorems.Thm_Polynomial_exists_mvPolynomial_forall_hasSum_torusWeight_mul_eq_of_separated_recurrence
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_polynomial_sum_coeff_smul_rightTranslate_pow_mem_span_radical_of_admissible
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_torus_eq_zero_of_mem_span_radical_of_isGL3PsiWhittakerFn
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.RingTheory.MvPolynomial.Basic
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_hasSum_cell_terms_rsLocalIntegral
+public import Theorems.Thm_Polynomial_exists_mvPolynomial_forall_hasSum_torusWeight_mul_eq_of_separated_recurrence
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_polynomial_sum_coeff_smul_rightTranslate_pow_mem_span_radical_of_admissible
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_torus_eq_zero_of_mem_span_radical_of_isGL3PsiWhittakerFn
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_mvPolynomial_forall_rsLocalIntegral_mul_eq_eval_of_iotaGL_invariant
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
@@ -55,7 +59,7 @@ theorem unip_eq_unipotentGL2 (n : unip v) : (n : G2 v) = unipotentGL2 (((n : G2 
   obtain ⟨z, hz⟩ := n.2
   rw [← hz]
   change (unipotentGL2 z.toAdd : G2 v) = unipotentGL2 (((unipotentGL2 z.toAdd : G2 v) : Matrix (Fin 2) (Fin 2) (Fv v)) 0 1)
-  have h01 : (((unipotentGL2 z.toAdd : G2 v) : Matrix (Fin 2) (Fin 2) (Fv v)) 0 1) = z.toAdd := by simp [unipotentGL2_coe]
+  have h01 : (((unipotentGL2 z.toAdd : G2 v) : Matrix (Fin 2) (Fin 2) (Fv v)) 0 1) = z.toAdd := by simp
   rw [h01]
 
 theorem unip_comm (m n : unip v) : m * n = n * m := by
@@ -138,11 +142,11 @@ theorem unipotentGL2_mem {x : Fv v} (hx : Valued.v x ≤ 1) : (unipotentGL2 x : 
   have hx' : Valued.v (-x) ≤ 1 := by rwa [Valuation.map_neg]
   refine mem_K v (fun i j => ?_) (fun i j => ?_)
   · rw [show mat v (unipotentGL2 x) = !![1, x; 0, 1] from rfl]
-    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first | exact v_one_le v | exact v_zero_le v | exact hx
   · rw [show mat v (unipotentGL2 x)⁻¹ = !![1, -x; 0, 1] from rfl]
-    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first | exact v_one_le v | exact v_zero_le v | exact hx'
 
@@ -158,7 +162,7 @@ theorem dU_mul (α β γ δ : (Fv v)ˣ) : dU v α β * dU v γ δ = dU v (α * �
   apply Units.ext
   rw [Units.val_mul, coe_dU, coe_dU, coe_dU]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 def sHom : (Fv v)ˣ →* GL (Fin 2) (Fv v) where
   toFun α := dU v α α
@@ -204,7 +208,7 @@ theorem scalarPi_comm (π : Fv v) (hπ : π ≠ 0) (g : G2 v) : g * scalarPi π 
   apply Units.ext
   show (g : Matrix (Fin 2) (Fin 2) (Fv v)) * !![π, 0; 0, π] = !![π, 0; 0, π] * (g : Matrix (Fin 2) (Fin 2) (Fv v))
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 theorem scalarPi_pow_comm (π : Fv v) (hπ : π ≠ 0) (g : G2 v) (j : ℕ) : g * scalarPi π hπ ^ j = scalarPi π hπ ^ j * g := by
   have h : Commute (scalarPi π hπ) g := (scalarPi_comm v π hπ g).symm
@@ -218,18 +222,18 @@ theorem diagZ_mul_scalarPi_zpow (π : Fv v) (hπ : π ≠ 0) (m k : ℤ) :
     show (!![π ^ m, 0; 0, 1] : Matrix (Fin 2) (Fin 2) (Fv v)) = _
     rw [coe_dU]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Units.val_zpow_eq_zpow_val]
+    fin_cases i <;> fin_cases j <;> simp
   rw [this, dU_mul, one_mul, mul_comm]
 
 theorem continuous_root23 : Continuous fun y : Fv v => (upperUnipotent3 0 y 0 : LocalGL3 v) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_pi fun a => continuous_pi fun b => ?_
-    simp only [Function.comp_def, upperUnipotent3_coe]
+    simp only [Function.comp_def]
     fin_cases a <;> fin_cases b <;> simp <;> fun_prop
   · have : ∀ y : Fv v, (((upperUnipotent3 0 y 0 : LocalGL3 v)⁻¹ : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (Fv v)) =
         !![1, -0, 0 * y - 0; 0, 1, -y; 0, 0, 1] := fun y => rfl
     refine continuous_pi fun a => continuous_pi fun b => ?_
-    simp only [Function.comp_def, this]
+    simp only [this]
     fin_cases a <;> fin_cases b <;> simp <;> fun_prop
 
 theorem exists_forall_root23_mem {S : Subgroup (LocalGL3 v)} (hS : IsOpen (S : Set (LocalGL3 v))) :
@@ -329,7 +333,7 @@ theorem torus_mul_scalarPi_pow (π : Fv v) (hπ : π ≠ 0) (n₂ n₁ : ℤ) (j
 theorem mem_gl3CyclicSubspace_self (W : LocalGL3 v → ℂ) : W ∈ gl3CyclicSubspace W := by
   refine Submodule.subset_span ⟨1, ?_⟩
   funext g
-  simp [gl3AmbientRightTranslate_apply]
+  simp
 
 theorem torus_array (θ' : AddChar (Fv v) ℂ)
     (hθ'1 : ∃ y : Fv v, Valued.v y ≤ WithZero.exp (1 : ℤ) ∧ θ' y ≠ 1)
@@ -878,7 +882,7 @@ theorem main_core (v : HeightOneSpectrum (𝓞 ℚ))
   have hXnorm : ‖X‖ = (Ideal.absNorm v.asIdeal : ℝ) ^ (1 / 2 - s.re) := by
     rw [hX, hNc, ← Complex.ofReal_natCast, Complex.norm_cpow_eq_rpow_re_of_pos (by positivity)]
     congr 1
-    simp [Complex.sub_re, Complex.div_re]
+    simp [Complex.div_re]
   have hXlt : ‖X‖ < ρ₀ := by rw [hXnorm]; exact SlCR.rpow_lt_of_lt hNR hρ₀pos hs
   have hXr : ‖X‖ < r := hXlt.trans_le (by rw [hρ₀]; exact (min_le_left _ _).trans (min_le_left _ _))
   have hX1 : ‖X‖ < 1 := hXlt.trans_le (by rw [hρ₀]; exact (min_le_left _ _).trans (min_le_right _ _))
@@ -886,8 +890,7 @@ theorem main_core (v : HeightOneSpectrum (𝓞 ℚ))
     rw [hY, norm_mul, norm_pow]
     have hX2 : ‖X‖ ^ 2 ≤ ‖X‖ := by nlinarith [norm_nonneg X]
     calc ‖z‖ * ‖X‖ ^ 2 ≤ (‖z‖ + 1) * ‖X‖ := by nlinarith [norm_nonneg X, norm_nonneg z]
-      _ < (‖z‖ + 1) * (r / (‖z‖ + 1)) := by
-          exact mul_lt_mul_of_pos_left (hXlt.trans_le (by rw [hρ₀]; exact min_le_right _ _)) hz1
+      _ < (‖z‖ + 1) * (r / (‖z‖ + 1)) := mul_lt_mul_of_pos_left (hXlt.trans_le (by rw [hρ₀]; exact min_le_right _ _)) hz1
       _ = r := by field_simp
   have hX0 : X ≠ 0 := by
     rw [hX]; intro h; rw [Complex.cpow_eq_zero_iff] at h; exact hNc0 h.1

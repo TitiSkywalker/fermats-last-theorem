@@ -1,13 +1,11 @@
-import Theorems.Thm_FrobeniusDensity_exists_frobenius_conj_pow_of_statement
-import Definitions.Def_TaylorWiles_Primes
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Theorems.Thm_FrobeniusDensity_exists_frobenius_conj_pow_of_statement
+public import Definitions.Def_GaloisRep_Residual
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 

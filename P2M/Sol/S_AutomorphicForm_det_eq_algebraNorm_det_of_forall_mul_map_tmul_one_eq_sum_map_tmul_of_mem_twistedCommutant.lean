@@ -1,15 +1,15 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_TwistedCommutant
-import Theorems.Thm_AutomorphicForm_existsUnique_mul_eq_mul_map_and_mulVec_eq_of_forall_ne_scalar_of_finrank_eq_two
-import Theorems.Thm_AutomorphicForm_exists_mul_map_eq_scalar_and_forall_isUnit_of_normString_eq_toTensorGL_centralScalar_of_forall_ne_scalar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_TwistedCommutant
+public import Theorems.Thm_AutomorphicForm_existsUnique_mul_eq_mul_map_and_mulVec_eq_of_forall_ne_scalar_of_finrank_eq_two
+public import Theorems.Thm_AutomorphicForm_exists_mul_map_eq_scalar_and_forall_isUnit_of_normString_eq_toTensorGL_centralScalar_of_forall_ne_scalar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_det_eq_algebraNorm_det_of_forall_mul_map_tmul_one_eq_sum_map_tmul_of_mem_twistedCommutant
 
 set_option autoImplicit false
@@ -63,7 +63,7 @@ theorem colBC_apply' {n : Type} (u : n → L) (k : n) : colBC K A n u k = u k �
 theorem map_mulVec_colBC {n : Type} [Fintype n] (M : Matrix n n L) (u : n → L) :
     (M.map fun l : L => l ⊗ₜ[K] (1 : A)) *ᵥ (colBC K A n u) = colBC K A n (M *ᵥ u) := by
   funext k
-  simp only [Matrix.mulVec, dotProduct, Matrix.map_apply, colBC_apply']
+  simp only [Matrix.mulVec, dotProduct, colBC_apply']
   rw [← Algebra.TensorProduct.includeLeftRingHom_apply, map_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [map_mul]
@@ -81,7 +81,7 @@ theorem span_range_colBC_eq_top (n : Type) [Fintype n] [DecidableEq n] :
     refine Submodule.subset_span ⟨Pi.single k l, ?_⟩
     funext k'
     simp only [colBC_apply', Pi.single_apply]
-    split_ifs <;> simp [TensorProduct.zero_tmul]
+    split_ifs <;> simp
   · simp
   · intro x y _ _ hx hy
     rw [Pi.single_add]
@@ -144,7 +144,7 @@ theorem det_eq_norm_det [CharZero K]
   let basisK : Module.Basis ι K (Fin 2 → L) := Module.Basis.mk hli₀ hsp₀
   have hcardK : Fintype.card ι = 2 * Module.finrank K L := by
     rw [← Module.finrank_eq_card_basis basisK, Module.finrank_pi_fintype]
-    simp [Finset.sum_const, Finset.card_univ]
+    simp [Finset.sum_const]
 
   set β : ι → (Fin 2 → L ⊗[K] A) := fun i => colBC K A (Fin 2) (β₀ i) with hβ
   have hspA : ⊤ ≤ Submodule.span A (Set.range β) := by
@@ -158,7 +158,7 @@ theorem det_eq_norm_det [CharZero K]
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
   have hcardA : Fintype.card ι = Module.finrank A (Fin 2 → L ⊗[K] A) := by
     rw [Module.finrank_pi_fintype, TensorProduct.finrank_rightAlgebra L, hcardK]
-    simp [Finset.sum_const, Finset.card_univ]
+    simp [Finset.sum_const]
   let βA : Module.Basis ι A (Fin 2 → L ⊗[K] A) := basisOfTopLeSpanOfCardEqFinrank β hspA hcardA
   have hβA : ∀ i, βA i = β i := fun i => by
     simp [βA]
@@ -172,7 +172,7 @@ theorem det_eq_norm_det [CharZero K]
   have hgβ : ∀ j, g (β j) = ∑ i, P i j • β i := by
     intro j
     show X *ᵥ β j = ∑ i, P i j • β i
-    simp only [hβ, hβ₀]
+    simp only [hβ]
     rw [← map_mulVec_colBC, Matrix.mulVec_mulVec, hP j, Matrix.sum_mulVec]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [hmapP, Matrix.smul_mulVec, map_mulVec_colBC]

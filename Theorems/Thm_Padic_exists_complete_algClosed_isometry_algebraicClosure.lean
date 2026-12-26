@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_TateCurve_TateParameter
-import Definitions.Def_FLTPrelim_GaloisRep
-import P2M.Util
-import P2M.Sol.S_Padic_exists_complete_algClosed_isometry_algebraicClosure
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_TateParameter
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import P2M.Util
+public import P2M.Sol.S_Padic_exists_complete_algClosed_isometry_algebraicClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped NNReal
 theorem Padic.exists_complete_algClosed_isometry_algebraicClosure

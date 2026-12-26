@@ -1,11 +1,11 @@
-import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_differentiable_and_boundedOnStrips_rsGlobalIntegral_of_hasIotaMoments
 
 set_option autoImplicit false
@@ -401,7 +401,7 @@ omit [IsTopologicalRing A] in
 theorem continuous_embedMat2 : Continuous (embedMat2 : Matrix (Fin 2) (Fin 2) A → Matrix (Fin 3) (Fin 3) A) := by
   refine continuous_matrix fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp only [embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [embedMat2, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.cons_val_fin_one, Matrix.empty_val', Matrix.tail_cons, Matrix.head_cons,
       Matrix.head_fin_const, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;>
     first

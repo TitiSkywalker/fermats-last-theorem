@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_GL2Real_exists_ne_zero_tendsto_ellipticTransform_entrySlice_div_sin_sub_div_nhdsWithin_Ioi
+module
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_GL2Real_exists_ne_zero_tendsto_ellipticTransform_entrySlice_div_sin_sub_div_nhdsWithin_Ioi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

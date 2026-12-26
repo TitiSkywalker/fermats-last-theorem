@@ -1,86 +1,40 @@
-import Mathlib.Algebra.Algebra.Equiv
-import Mathlib.Algebra.Algebra.Pi
-import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Algebra.DirectSum.Module
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.Group.Equiv.TypeTags
-import Mathlib.Algebra.Group.Pi.Units
-import Mathlib.Algebra.GroupWithZero.Action.Pi
-import Mathlib.Algebra.GroupWithZero.Idempotent
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.Algebra.Module.Torsion.Pi
-import Mathlib.Algebra.Module.Torsion.Prod
-import Mathlib.Algebra.Polynomial.Module.AEval
-import Mathlib.Algebra.Ring.Aut
-import Mathlib.Algebra.Ring.Equiv
-import Mathlib.Algebra.Ring.Idempotent
-import Mathlib.Algebra.Ring.Pi
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.Dynamics.PeriodicPts.Defs
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Mathlib.GroupTheory.Finiteness
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.Perm.Cycle.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.Torsion
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.Logic.Function.Iterate
-import Mathlib.NumberTheory.Divisors
-import Mathlib.NumberTheory.NumberField.AdeleRing
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
-import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.RingTheory.DedekindDomain.Different
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.DedekindDomain.SInteger
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.Idempotents
-import Mathlib.RingTheory.Norm.Basic
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.TensorProduct.Pi
-import Mathlib.RingTheory.Trace.Basic
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Algebra.Valued.WithZeroMulInt
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_M4aHerbrand_GenuineTensorEquiv
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_monoidHom_units_classGroup_surjective_ker_eq
-import Definitions.Def_M4aHerbrand_AdeleBaseChange
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd
-import Theorems.Thm_M4aHerbrand_finSIdele_tateCard_eq_localDegreeProd
-import Theorems.Thm_M4aHerbrand_infiniteIdele_tateCard_eq_localDegreeProd
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib.Algebra.Algebra.Equiv
+public import Mathlib.Algebra.Algebra.Pi
+public import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Algebra.DirectSum.Module
+public import Mathlib.Algebra.Group.Pi.Units
+public import Mathlib.Algebra.GroupWithZero.Idempotent
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.Algebra.Module.Torsion.Prod
+public import Mathlib.Algebra.Polynomial.Module.AEval
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.NumberTheory.NumberField.AdeleRing
+public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
+public import Mathlib.RingTheory.DedekindDomain.Different
+public import Mathlib.RingTheory.DedekindDomain.SInteger
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+public import Mathlib.Topology.Algebra.Valued.WithZeroMulInt
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_M4aHerbrand_GenuineTensorEquiv
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_monoidHom_units_classGroup_surjective_ker_eq
+public import Definitions.Def_M4aHerbrand_AdeleBaseChange
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd
+public import Theorems.Thm_M4aHerbrand_finSIdele_tateCard_eq_localDegreeProd
+public import Theorems.Thm_M4aHerbrand_infiniteIdele_tateCard_eq_localDegreeProd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd
@@ -737,7 +691,7 @@ private noncomputable def intTrivialPair : HerbrandPair ℤ :=
 private theorem intTrivialPair_norm_apply (a : ℤ) : intTrivialPair.norm a = 2 * a := by
   show (ofAddAut (1 : AddAut ℤ) 2 (one_pow 2)).norm a = 2 * a
   rw [ofAddAut_norm_apply]
-  simp [two_mul]
+  simp
 
 private theorem intTrivialPair_derive_apply (a : ℤ) : intTrivialPair.derive a = 0 := by
   show (ofAddAut (1 : AddAut ℤ) 2 (one_pow 2)).derive a = 0
@@ -788,8 +742,7 @@ private theorem zmodTwoPair_norm_apply (a : ZMod 2) : zmodTwoPair.norm a = 0 := 
   show (ofAddAut (1 : AddAut (ZMod 2)) 2 (one_pow 2)).norm a = 0
   rw [ofAddAut_norm_apply]
   have h2 : (2 : ZMod 2) = 0 := by decide
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, one_pow, AddAut.one_apply',
-    zero_add]
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, one_pow, zero_add]
   rw [← two_mul, h2, zero_mul]
 
 private theorem zmodTwoPair_derive_apply (a : ZMod 2) : zmodTwoPair.derive a = 0 := by
@@ -1150,10 +1103,10 @@ private theorem tate₁_mk_eq_mk {a a' : A} (ha : a ∈ T.P.norm.ker) (ha' : a' 
   constructor
   · intro h
     have := T.P.derive.range.neg_mem h
-    simpa [neg_add_rev, sub_eq_add_neg, add_comm] using this
+    simpa [sub_eq_add_neg, add_comm] using this
   · intro h
     have := T.P.derive.range.neg_mem h
-    simpa [neg_sub, sub_eq_neg_add] using this
+    simpa [sub_eq_neg_add] using this
 
 private noncomputable def connectingHom :
     (T.R.derive.ker : AddSubgroup C) →+
@@ -1211,10 +1164,10 @@ private theorem tateQuot_mk_eq_mk {α : Type*} [AddCommGroup α] {K S : AddSubgr
   constructor
   · intro h
     have := S.neg_mem h
-    simpa [neg_add_rev, sub_eq_add_neg, add_comm] using this
+    simpa [sub_eq_add_neg, add_comm] using this
   · intro h
     have := S.neg_mem h
-    simpa [neg_sub, sub_eq_neg_add] using this
+    simpa [sub_eq_neg_add] using this
 
 private theorem tateQuot_mk_eq_zero {α : Type*} [AddCommGroup α] {K S : AddSubgroup α}
     (x : K) :
@@ -1335,7 +1288,7 @@ section Gates
 private theorem exactCycle_conclusion_refutable :
     ¬ (Nat.card (ZMod 2) * Nat.card (ZMod 1) * Nat.card (ZMod 1) =
        Nat.card (ZMod 1) * Nat.card (ZMod 1) * Nat.card (ZMod 1)) := by
-  simp [Nat.card_eq_fintype_card]
+  simp
 
 open HerbrandPair in
 
@@ -1418,7 +1371,7 @@ private theorem intCyclicPair_norm_apply (n : ℕ) (a : ℤ) :
     (intCyclicPair n).norm a = (n : ℤ) * a := by
   show (HerbrandPair.ofAddAut (1 : AddAut ℤ) n (one_pow n)).norm a = (n : ℤ) * a
   rw [HerbrandPair.ofAddAut_norm_apply]
-  simp [Finset.sum_const, Finset.card_range]
+  simp [Finset.sum_const]
 
 private theorem tateCard₁_intCyclicPair {n : ℕ} (hn : n ≠ 0) :
     (intCyclicPair n).tateCard₁ = 1 := by
@@ -1450,7 +1403,7 @@ private theorem reduceModN_ker (n : ℕ) (_hn : n ≠ 0) :
   haveI : NeZero n := ⟨_hn⟩
   ext ⟨x, hx⟩
   simp only [AddMonoidHom.mem_ker, reduceModN, AddMonoidHom.coe_comp,
-    Function.comp_apply, AddSubgroup.coe_subtype, Int.coe_castAddHom,
+    Function.comp_apply, Int.coe_castAddHom,
     AddSubgroup.mem_addSubgroupOf, AddMonoidHom.mem_range]
   rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
   constructor
@@ -2216,7 +2169,7 @@ private theorem tateCard₁_negPair :
       (HerbrandPair.ofAddAut (negAddAut ℤ) 2 (negAddAut_sq ℤ)).norm a = 0 := by
     intro a
     rw [HerbrandPair.ofAddAut_norm_apply]
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero,
+    simp only [Finset.sum_range_succ, zero_add, pow_zero,
       pow_one, AddAut.one_apply', negAddAut_apply]
     ring
   have hderive : ∀ a : ℤ,
@@ -2236,8 +2189,7 @@ private theorem tateCard₁_negPair :
         (HerbrandPair.ofAddAut (negAddAut ℤ) 2 (negAddAut_sq ℤ)).norm.ker := by
     ext ⟨x, hx⟩
     simp only [AddMonoidHom.mem_ker, AddMonoidHom.coe_comp, Function.comp_apply,
-      AddSubgroup.coe_subtype, Int.coe_castAddHom, AddSubgroup.mem_addSubgroupOf,
-      AddMonoidHom.mem_range]
+      AddSubgroup.coe_subtype, Int.coe_castAddHom, AddSubgroup.mem_addSubgroupOf]
     rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
     constructor
     · rintro ⟨a, ha⟩
@@ -2350,7 +2302,7 @@ private theorem tateCard₁_congr (P : HerbrandPair A) (Q : HerbrandPair B) (Φ 
     P.tateCard₁ = Q.tateCard₁ := by
 
   have := tateCard₀_congr P.swap Q.swap Φ hn hd
-  simp only [HerbrandPair.tateCard₀, HerbrandPair.tateCard₁, HerbrandPair.swap] at this ⊢
+  simp only [HerbrandPair.tateCard₀, HerbrandPair.swap] at this ⊢
   exact this
 
 private theorem semiconj_pow (α : AddAut A) (β : AddAut B) (Φ : A ≃+ B) (h : ∀ a, Φ (α a) = β (Φ a)) (k : ℕ) (a : A) :
@@ -3883,7 +3835,7 @@ private theorem finite_quotient_range_inl {C : Type u} [AddCommGroup C] [Finite 
     Finite ((A × C) ⧸ (AddMonoidHom.inl A C).range) := by
   have hrk : (AddMonoidHom.inl A C).range = (AddMonoidHom.snd A C).ker := by
     ext x
-    simp only [AddMonoidHom.mem_range, AddMonoidHom.mem_ker, AddMonoidHom.inl_apply,
+    simp only [AddMonoidHom.mem_range, AddMonoidHom.inl_apply,
       AddMonoidHom.coe_snd, Prod.ext_iff]
     constructor
     · rintro ⟨a, _, hc⟩
@@ -3901,7 +3853,7 @@ private theorem gate_lattice_cross_fires_at_inl :
   haveI := finite_quotient_range_inl (A := ℤ) (C := ZMod 2)
   exact tateCard_cross_eq_of_injective (intCyclicPair 2)
     ((intCyclicPair 2).prod zmodTwoPair) (AddMonoidHom.inl ℤ (ZMod 2))
-    (fun a b h => by simpa using congrArg Prod.fst h)
+    (fun a b h => congrArg Prod.fst h)
     (inl_intertwines (intCyclicPair 2) zmodTwoPair).1
     (inl_intertwines (intCyclicPair 2) zmodTwoPair).2
 
@@ -3920,7 +3872,7 @@ private theorem gate_lattice_finite_cokernel_load_bearing :
             * ((intCyclicPair 2).prod (intCyclicPair 2)).tateCard₁
           = ((intCyclicPair 2).prod (intCyclicPair 2)).tateCard₀
             * (intCyclicPair 2).tateCard₁) := by
-  refine ⟨fun a b h => by simpa using congrArg Prod.fst h,
+  refine ⟨fun a b h => congrArg Prod.fst h,
     (inl_intertwines (intCyclicPair 2) (intCyclicPair 2)).1, ?_⟩
   rw [HerbrandPair.tateCard₀_prod, HerbrandPair.tateCard₁_prod,
     tateCard₀_intCyclicPair (by norm_num), tateCard₁_intCyclicPair (by norm_num)]
@@ -4274,7 +4226,7 @@ private theorem eigenbasisHom_injective : Function.Injective eigenbasisHom := by
   obtain ⟨ha, hb⟩ := h1
   have hsum : (p.1 : ℚ) + (p.2 : ℚ) = (q.1 : ℚ) + (q.2 : ℚ) := by
     have := congrArg (fun z => z * 2) ha
-    simpa [div_mul_cancel₀] using this
+    simpa using this
   have hdiff : (p.1 : ℚ) - (p.2 : ℚ) = (q.1 : ℚ) - (q.2 : ℚ) := by
     have := congrArg (fun z => z * 2) hb
     simpa [div_mul_cancel₀] using this
@@ -4587,7 +4539,7 @@ private theorem nsmul_mem_range_derive_of_mem_ker_norm (a : A)
     n • a ∈ (HerbrandPair.ofAddAut σ n h).derive.range := by
   have hid : n • a = ∑ i ∈ range n, (a - (σ ^ i) a) + (HerbrandPair.ofAddAut σ n h).norm a := by
     rw [HerbrandPair.ofAddAut_norm_apply, ← Finset.sum_add_distrib]
-    simp [Finset.sum_const, card_range]
+    simp [card_range]
   rw [hid, AddMonoidHom.mem_ker.mp ha, add_zero]
   refine sum_mem fun i _ => ?_
   rw [show a - (σ ^ i) a = -((σ ^ i) a - a) from (neg_sub _ _).symm]
@@ -4700,7 +4652,7 @@ private theorem algebraMap_tensor_injective [FiniteDimensional K L] [Algebra.IsS
   let r : A ⊗[K] L →ₗ[A] A := (TensorProduct.AlgebraTensorModule.rid K A A).toLinearMap ∘ₗ (ε.baseChange A)
   intro a b hab
   have h := congrArg r hab
-  simpa [r, Algebra.TensorProduct.algebraMap_apply, LinearMap.baseChange_tmul, hε] using h
+  simpa [r, LinearMap.baseChange_tmul, hε] using h
 
 section Transport
 
@@ -4727,7 +4679,7 @@ private theorem forall_actT_eq_self_iff (x : A ⊗[K] L) :
 
     let P : L →ₗ[K] L := (Algebra.linearMap K L) ∘ₗ (Algebra.trace K L) ∘ₗ (LinearMap.mulLeft K d)
     have hP : ∀ l : L, P l = ∑ σ : L ≃ₐ[K] L, σ (d * l) := fun l => by
-      simp only [P, LinearMap.coe_comp, Function.comp_apply, LinearMap.mulLeft_apply, Algebra.linearMap_apply]
+      simp only [P, Function.comp_apply, LinearMap.mulLeft_apply, Algebra.linearMap_apply]
       exact trace_eq_sum_automorphisms (d * l)
     let Q : A ⊗[K] L →ₗ[A] A ⊗[K] L := P.baseChange A
 
@@ -4746,7 +4698,7 @@ private theorem forall_actT_eq_self_iff (x : A ⊗[K] L) :
       | zero => exact ⟨0, by simp⟩
       | tmul a l =>
           refine ⟨Algebra.trace K L (d * l) • a, ?_⟩
-          simp only [Q, LinearMap.baseChange_tmul]
+          simp only [Q]
           rw [Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply,
             TensorProduct.smul_tmul]
           congr 1
@@ -4807,7 +4759,7 @@ private theorem forall_actOf_units_eq_self_iff (te : A ⊗[K] L ≃ₐ[A] C) (u 
     refine ⟨Units.mkOfMulEqOne a b hab, Units.ext ?_⟩
     simp [ha]
   · rintro ⟨v, rfl⟩ σ
-    simp only [Units.coe_map, MonoidHom.coe_coe]
+    simp only [Units.coe_map]
     exact (forall_actOf_eq_self_iff K L A te _).mpr ⟨v, rfl⟩ σ
 
 end Fixed
@@ -6408,8 +6360,8 @@ private theorem classPair_norm (D : IdeleGaloisDescent R E F) (σ : F ≃ₐ[E] 
   rw [hserved, ← hord]
   refine Finset.prod_bij (fun i _ => σ ^ i) (fun i _ => Finset.mem_univ _) ?_ ?_ (fun i _ => rfl)
   · intro i hi j hj hij
-    exact pow_injOn_Iio_orderOf (by simpa using Finset.mem_range.mp hi)
-      (by simpa using Finset.mem_range.mp hj) hij
+    exact pow_injOn_Iio_orderOf (Finset.mem_range.mp hi)
+      (Finset.mem_range.mp hj) hij
   · intro s _
     obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp
       ((mem_zpowers_iff_mem_range_orderOf (x := σ) (y := s)).mp (hσ s))
@@ -6435,8 +6387,8 @@ private theorem idelePair_norm_apply (D : IdeleGaloisDescent R E F) (σ : F ≃�
   rw [← hord]
   refine Finset.prod_bij (fun i _ => σ ^ i) (fun i _ => Finset.mem_univ _) ?_ ?_ (fun i _ => rfl)
   · intro i hi j hj hij
-    exact pow_injOn_Iio_orderOf (by simpa using Finset.mem_range.mp hi)
-      (by simpa using Finset.mem_range.mp hj) hij
+    exact pow_injOn_Iio_orderOf (Finset.mem_range.mp hi)
+      (Finset.mem_range.mp hj) hij
   · intro s _
     obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp
       ((mem_zpowers_iff_mem_range_orderOf (x := σ) (y := s)).mp (hσ s))
@@ -7250,7 +7202,7 @@ private noncomputable def splitHom : L ⊗[K] L →ₐ[L] ((L ≃ₐ[K] L) → L
 omit [FiniteDimensional K L] [IsGalois K L] in
 private theorem splitHom_tmul (l m : L) : splitHom K L (l ⊗ₜ m) = fun σ : L ≃ₐ[K] L => l * σ m := by
   ext σ
-  simp [splitHom, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
+  simp [splitHom, Algebra.TensorProduct.lift_tmul]
 
 omit [IsGalois K L] in
 set_option maxHeartbeats 4000000 in
@@ -7311,7 +7263,7 @@ private theorem splitEquivOver_tmul (c : C) (m : L) :
     splitEquivOver K L C (c ⊗ₜ m) = fun σ : L ≃ₐ[K] L => c * algebraMap L C (σ m) := by
   classical
   ext σ
-  simp [splitEquivOver, Algebra.TensorProduct.cancelBaseChange_symm_tmul, splitEquiv_tmul,
+  simp [splitEquivOver, splitEquiv_tmul,
     Algebra.TensorProduct.piRight_tmul, Algebra.TensorProduct.rid_tmul, Algebra.smul_def, mul_comm]
 
 end SplitOver
@@ -7349,7 +7301,7 @@ private theorem norm_one_tmul (b : Module.Basis ι A S) (A' : Type*) [CommRing A
       (Algebra.lmul A S y : S →ₗ[A] S).baseChange A' := by
     apply TensorProduct.AlgebraTensorModule.ext
     intro a s
-    simp [LinearMap.baseChange_tmul, Algebra.TensorProduct.tmul_mul_tmul]
+    simp [Algebra.TensorProduct.tmul_mul_tmul]
   rw [h, LinearMap.toMatrix_baseChange]
 
 end NormBaseChange

@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_add
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_algebraMap
+public import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_add
+public import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_mk_taylorCoeff_evalEval
 
 set_option autoImplicit false

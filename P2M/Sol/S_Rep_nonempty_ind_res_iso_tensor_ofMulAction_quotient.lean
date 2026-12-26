@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import P2M.Util
+public import Definitions.Def_Compat_Mathlib430
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_nonempty_ind_res_iso_tensor_ofMulAction_quotient
 set_option maxHeartbeats 200000
 
@@ -8,6 +14,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 200000
 set_option synthInstance.maxHeartbeats 20000
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory Module"
 open scoped Classical
@@ -107,7 +114,7 @@ lemma fwd_equivariant (h : G) :
     (lequiv D M).toLinearMap ∘ₗ (ind D.subtype (ρD D M)) h =
       (M.ρ.tprod (ofMulActionFinsupp k G (G ⧸ D))) h ∘ₗ (lequiv D M).toLinearMap := by
   refine IndV.hom_ext _ _ fun g => LinearMap.ext fun m => ?_
-  simp [lequiv, Representation.tprod_apply, ind_mk, mul_inv_rev, MulAction.Quotient.smul_mk]
+  simp [lequiv, Representation.tprod_apply, mul_inv_rev, MulAction.Quotient.smul_mk]
 
 noncomputable def iso : Rep.ind D.subtype (Rep.res D.subtype M) ≅ M ⊗ Rep.ofMulActionFinsupp k G (G ⧸ D) :=
   Rep.mkIso (Representation.Equiv.mk (lequiv D M) (fwd_equivariant D M))

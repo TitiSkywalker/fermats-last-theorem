@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_SheafOfModules_Monoidal
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_exists_baseChange_sections_linearEquiv_pushforward_tensorUnit_of_affineOpen_le
+module
+public import Mathlib
+public import Definitions.Def_SheafOfModules_Monoidal
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_exists_baseChange_sections_linearEquiv_pushforward_tensorUnit_of_affineOpen_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

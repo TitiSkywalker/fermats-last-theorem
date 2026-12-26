@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSetAmple
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_SiegelReduction
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSetAmple
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_coversModCentre_centreCutSiegelSetAmple
 
 set_option autoImplicit false
@@ -314,7 +318,7 @@ theorem im_xCoord_eq_zero (M : Matrix (Fin 2) (Fin 2) ℂ) (h : ∀ i j, (M i j)
   unfold xCoord
   rw [Complex.div_ofReal_im]
   have hnum : (M 0 0 * conj (M 1 0) + M 0 1 * conj (M 1 1)).im = 0 := by
-    simp [Complex.add_im, Complex.mul_im, Complex.conj_im, Complex.conj_re, h]
+    simp [Complex.add_im, Complex.conj_im, Complex.conj_re, h]
   rw [hnum, zero_div]
 
 theorem redElt_coe (ε : (𝓞 F)ˣ) (β : 𝓞 F) :
@@ -323,7 +327,7 @@ theorem redElt_coe (ε : (𝓞 F)ˣ) (β : 𝓞 F) :
   rw [Units.val_mul, unipotentGL2_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe_apply, Matrix.diagonal, unitF_val]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe_apply, unitF_val]
 
 end Ws1.Cover
 
@@ -368,7 +372,7 @@ theorem solution
     · refine ⟨1, fun w w' => ?_, fun w => ?_⟩
       · simp only [Units.val_one, OneMemClass.coe_one, map_one, one_mul]
         exact hcomp w w'
-      · simp only [Units.val_one, OneMemClass.coe_one, map_one, one_mul]
+      · simp only [Units.val_one, map_one, one_mul]
         rw [hhgtw]; exact hfloor w
     · push Not at hcomp
       obtain ⟨w₁, w₂, hlt⟩ := hcomp
@@ -414,7 +418,7 @@ theorem solution
             linarith
           have hmlow : Real.log c + ρ ≤ m := by
             rw [hm, ← hdd, le_div_iff₀ hdd0]
-            nlinarith [hsum, hdρ, hdd0]
+            linarith [hsum, hdρ, hdd0]
           have := hdown w
           have hpw : 0 < w ((ε : 𝓞 F) : F) * hgt w := mul_pos (hwε w) (hpos w)
           rw [← Real.log_le_log_iff hc hpw]

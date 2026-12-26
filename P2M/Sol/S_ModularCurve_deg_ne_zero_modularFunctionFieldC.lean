@@ -1,13 +1,18 @@
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_deg_ne_zero
-import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_jqNModC
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_deg_ne_zero
+public import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_jqNModC
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_deg_ne_zero_modularFunctionFieldC
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -59,7 +64,7 @@ noncomputable def ratFuncEquiv : RatFunc K ≃+* Fj K :=
 
 theorem ratFuncEquiv_algebraMap (a : K) :
     ratFuncEquiv K (algebraMap K (RatFunc K) a) = algebraMap K (Fj K) a :=
-  Subtype.ext (by exact (psi K).commutes a)
+  Subtype.ext ((psi K).commutes a)
 
 theorem deg_ne_zero_Fj (v : Place K (Fj K)) : v.deg ≠ 0 := by
   rw [← Place.deg_congrRingEquiv (ratFuncEquiv K).symm

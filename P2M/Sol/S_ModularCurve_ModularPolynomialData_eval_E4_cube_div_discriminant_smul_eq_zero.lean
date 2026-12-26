@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_PrimCosetReps
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
-import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_PrimCosetReps
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
+public import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ModularPolynomialData_eval_E4_cube_div_discriminant_smul_eq_zero
 
 set_option autoImplicit false
@@ -23,7 +27,7 @@ p2m_open "ModularCurve"
 
 theorem gamma0_one_eq_top : CongruenceSubgroup.Gamma0 1 = ⊤ := by
   ext A
-  simp [CongruenceSubgroup.Gamma0_mem, eq_iff_true_of_subsingleton]
+  simp [eq_iff_true_of_subsingleton]
 
 theorem gamma0_one_coe :
     ((CongruenceSubgroup.Gamma0 1 : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) = 𝒮ℒ := by
@@ -101,7 +105,7 @@ theorem qExpansion_finset_sum_smul {ι : Type*} (s : Finset ι) (c : ι → ℂ)
     An (∑ l ∈ s, c l • f l) ∧ qExpansion 1 (∑ l ∈ s, c l • f l) = ∑ l ∈ s, c l • qExpansion 1 (f l) := by
   classical
   induction s using Finset.induction_on with
-  | empty => exact ⟨by simpa using h0, by simp [UpperHalfPlane.qExpansion_zero]⟩
+  | empty => exact ⟨h0, by simp [UpperHalfPlane.qExpansion_zero]⟩
   | insert a s ha ih =>
     obtain ⟨hA, hq⟩ := ih (fun l hl => h l (Finset.mem_insert_of_mem hl))
     have hfa : An (c a • f a) := (h a (Finset.mem_insert_self a s)).smul (c a)
@@ -127,7 +131,7 @@ def fam (e δ eN δN : ModularForm Γ 12) (m n i k : ℕ) : Fin m ⊕ Fin n → 
 
 theorem card_univ_mul (m n : ℕ) :
     (((Finset.univ : Finset (Fin m ⊕ Fin n)).card : ℕ) : ℤ) * 12 = 12 * ((m + n : ℕ) : ℤ) := by
-  simp [Finset.card_univ, Fintype.card_sum, Fintype.card_fin]
+  simp [Finset.card_univ, Fintype.card_fin]
   ring
 
 def mono (e δ eN δN : ModularForm Γ 12) (m n i k : ℕ) : ModularForm Γ (12 * ((m + n : ℕ) : ℤ)) :=
@@ -234,7 +238,7 @@ theorem solution (N : ℕ) [NeZero N]
     have := qExpansion_finset_prod (Finset.range p) (fun _ => f) (fun _ _ => hf)
       (by simpa [ModularForm.one_coe_eq_one] using
         an_of_modularForm hΓ (1 : ModularForm (CongruenceSubgroup.Gamma0 N) 0))
-    simpa [Finset.prod_const, Finset.card_range] using this
+    simpa [Finset.prod_const] using this
   have an_mf' : ∀ f : ModularForm (CongruenceSubgroup.Gamma0 N) (12 * ((m + n : ℕ) : ℤ)), An ⇑f :=
     fun f => an_of_modularForm hΓ f
   have qexp_mono : ∀ i k, i ≤ n → k ≤ m → An ((mono e δ eN δN m n i k) : ℍ → ℂ) ∧
@@ -300,7 +304,7 @@ theorem solution (N : ℕ) [NeZero N]
     rw [hHcoe]
     obtain ⟨-, hq⟩ := qExpansion_finset_sum_smul idx (fun p => ((c p.1 p.2 : ℝ) : ℂ))
       (fun p => ((mono e δ eN δN m n p.1 p.2) : ℍ → ℂ)) (fun p _ => an_mf' _)
-      (by simpa [ModularForm.coe_zero] using an_of_modularForm hΓ (0 : ModularForm (CongruenceSubgroup.Gamma0 N) 0))
+      (by simpa using an_of_modularForm hΓ (0 : ModularForm (CongruenceSubgroup.Gamma0 N) 0))
     rw [hq, map_sum]
     have hterm : ∀ p ∈ idx, ((((c p.1 p.2 : ℝ) : ℂ) • qExpansion 1 ((mono e δ eN δN m n p.1 p.2) : ℍ → ℂ) : PowerSeries ℂ) :
         LaurentSeries ℂ) = D ^ m * (qExpand ℂ N D) ^ n *

@@ -1,11 +1,16 @@
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_contDiff_apply_unipotentGL2_mixedSpace_mul_of_isArchSmoothAt_rat
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_contDiff_apply_unipotentGL2_mixedSpace_mul_of_isArchSmoothAt_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

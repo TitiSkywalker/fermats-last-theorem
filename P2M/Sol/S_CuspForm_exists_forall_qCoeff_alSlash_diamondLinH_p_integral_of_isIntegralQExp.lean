@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Theorems.Thm_CuspForm_stableD
-import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_atkinLehnerSlash_of_even
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Theorems.Thm_CuspForm_stableD
+public import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_atkinLehnerSlash_of_even
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_forall_qCoeff_alSlash_diamondLinH_p_integral_of_isIntegralQExp
 
 set_option autoImplicit false
@@ -90,7 +95,7 @@ theorem alGL_eq : W.alGL = Matrix.SpecialLinearGroup.mapGL ℝ (gamma0SL W) * Mo
   rw [ModularForm.AtkinLehnerDatum.mat]
   show _ = (!![W.a, W.b; (W.R : ℤ), (p : ℤ)] : Matrix (Fin 2) (Fin 2) ℤ).map (algebraMap ℤ ℝ) * !![(p : ℝ), 0; 0, 1]
   refine Matrix.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.map_apply, mul_comm]
 
 theorem coe_intCast_Zbar (m : ℤ) : ((m : integralClosure ℤ ℂ) : ℂ) = (m : ℂ) := by simp
 

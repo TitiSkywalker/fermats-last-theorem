@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HeckeGalois_EichlerShimura
-import P2M.Util
-import P2M.Sol.S_RibetLevelLowering_finrank_span_torsion_eq_finrank_quotient_of_characterDuality
+module
+public import Mathlib
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import P2M.Util
+public import P2M.Sol.S_RibetLevelLowering_finrank_span_torsion_eq_finrank_quotient_of_characterDuality
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open ModularCurve
 

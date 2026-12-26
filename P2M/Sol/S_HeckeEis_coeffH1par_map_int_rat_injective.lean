@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Theorems.Thm_HeckeEis_coeffH1par_binaryFormRepSL_int_eq_zero_of_smul_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Theorems.Thm_HeckeEis_coeffH1par_binaryFormRepSL_int_eq_zero_of_smul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_coeffH1par_map_int_rat_injective
 
 set_option autoImplicit false
@@ -25,7 +30,7 @@ theorem map_binarySubst_int (φ : ℤ →+* R) (M : Matrix (Fin 2) (Fin 2) ℤ) 
     MvPolynomial.map φ (binarySubst ℤ M P) = binarySubst R M (MvPolynomial.map φ P) := by
   have key : (MvPolynomial.map φ).comp (binarySubst ℤ M : MvPolynomial (Fin 2) ℤ →ₐ[ℤ] MvPolynomial (Fin 2) ℤ).toRingHom
       = (binarySubst R M : MvPolynomial (Fin 2) R →ₐ[R] MvPolynomial (Fin 2) R).toRingHom.comp (MvPolynomial.map φ) :=
-    MvPolynomial.ringHom_ext (fun a => by simp [binarySubst_C]) (fun j => by simp [binarySubst_X, map_sum])
+    MvPolynomial.ringHom_ext (fun a => by simp) (fun j => by simp [binarySubst_X])
   exact RingHom.congr_fun key P
 
 def substCoeff (M : Matrix (Fin 2) (Fin 2) ℤ) (d d' : Fin 2 →₀ ℕ) : ℤ :=
@@ -295,7 +300,7 @@ theorem injective_of_clause (n N : ℕ) [NeZero N]
     Subtype.ext (by rw [hw g, coe_pushForm_ι])
 
   obtain ⟨D, hD, hDv⟩ := exists_isInt_zsmul (v : MvPolynomial (Fin 2) ℚ)
-  obtain ⟨v', hv'⟩ := exists_eq_pushForm_of_isInt n (Q := D • v) (by simpa [Submodule.coe_smul] using hDv)
+  obtain ⟨v', hv'⟩ := exists_eq_pushForm_of_isInt n (Q := D • v) (by simpa using hDv)
 
   have hcob : (D • (y : Gamma0 N → ↥(BinaryForm ℤ n))) ∈ coeffCoboundaries ((binaryFormRepSL ℤ n).comp (Gamma0 N).subtype) := by
     rw [mem_coeffCoboundaries_iff]
@@ -307,7 +312,7 @@ theorem injective_of_clause (n N : ℕ) [NeZero N]
     rw [pushForm_sub, pushForm_binaryFormRepSL, hv', map_zsmul, ← zsmul_sub, h1, hwy g, Pi.smul_apply, pushForm_zsmul]
   have h2 : coeffH1parMk ((binaryFormRepSL ℤ n).comp (Gamma0 N).subtype) (D • y) = 0 := by
     rw [coeffH1parMk_eq_zero_iff]
-    simpa [Submodule.coe_smul] using hcob
+    simpa using hcob
   rw [map_smul] at h2
   exact HeckeEis.coeffH1par_binaryFormRepSL_int_eq_zero_of_smul_eq_zero n N D hD _ h2
 

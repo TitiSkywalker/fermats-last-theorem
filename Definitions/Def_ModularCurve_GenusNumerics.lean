@@ -1,8 +1,11 @@
-import Mathlib.NumberTheory.LegendreSymbol.Basic
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Data.Nat.Totient
-import Mathlib.NumberTheory.Divisors
-import Definitions.Def_ModularCurve_X0
+module
+public import Mathlib.NumberTheory.LegendreSymbol.Basic
+public import Definitions.Def_ModularCurve_X0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace ModularCurve
 

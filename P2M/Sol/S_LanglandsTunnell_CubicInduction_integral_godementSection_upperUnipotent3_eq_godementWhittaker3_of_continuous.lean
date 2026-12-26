@@ -1,35 +1,29 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_NumberField_AdicCompletion_map_matrix_mulVec_pi_eq_smul_pi
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_NumberField_AdicCompletion_map_matrix_mulVec_pi_eq_smul_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integral_godementSection_upperUnipotent3_eq_godementWhittaker3_of_continuous
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -110,7 +104,7 @@ theorem coe_mul_upperUnipotent2 (h : GL (Fin 2) F) (x : F) (i : Fin 2) :
     (((h * upperUnipotent2 p x : GL (Fin 2) F)) : Matrix (Fin 2) (Fin 2) F) i 0 = (h : Matrix (Fin 2) (Fin 2) F) i 0 ∧
     (((h * upperUnipotent2 p x : GL (Fin 2) F)) : Matrix (Fin 2) (Fin 2) F) i 1 =
       (h : Matrix (Fin 2) (Fin 2) F) i 0 * x + (h : Matrix (Fin 2) (Fin 2) F) i 1 := by
-  constructor <;> simp [Units.val_mul, upperUnipotent2_coe, Matrix.mul_apply, Fin.sum_univ_two]
+  constructor <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem hz_mul_upperUnipotent3 (h : GL (Fin 2) F) (x y z : F) :
     hz p h * ((upperUnipotent3 x y z : LocalGL3 p) : Matrix (Fin 3) (Fin 3) F) =
@@ -146,7 +140,7 @@ theorem hmul_inv_snd (h : GL (Fin 2) F) (u : F × F) :
 theorem det_upperUnipotent2 (x : F) : Matrix.GeneralLinearGroup.det (upperUnipotent2 p x) = 1 := by
   refine Units.ext ?_
   rw [Matrix.GeneralLinearGroup.val_det_apply, upperUnipotent2_coe]
-  simp [Matrix.det_fin_two_of]
+  simp
 
 theorem upperUnipotent2_neg_mul (x : F) : upperUnipotent2 p (-x) * upperUnipotent2 p x = 1 := by
   rw [upperUnipotent2_mul]
@@ -218,7 +212,7 @@ theorem continuous_upperUnipotent2 : Continuous (fun x : F => (upperUnipotent2 p
   rw [Units.continuous_iff]
   constructor
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent2_coe] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · have : (fun x : F => (((upperUnipotent2 p x : GL (Fin 2) F)⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)) =
         fun x : F => !![(1 : F), -x; 0, 1] := by
       funext x; rfl
@@ -245,7 +239,7 @@ theorem hmul_eq_comp (h : GL (Fin 2) F) :
       (fun f : Fin 2 → F => ((h : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F).mulVec f) ∘
         (MeasurableEquiv.finTwoArrow : (Fin 2 → F) ≃ᵐ F × F).symm := by
   funext u
-  simp [hmul, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simp [hmul, dotProduct, Fin.sum_univ_two]
 
 theorem map_hmul (h : GL (Fin 2) F) :
     Measure.map (hmul p h) ((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p)) =
@@ -375,7 +369,7 @@ theorem norm_addChar_le_one (η : AddChar F ℂ) (hη : Continuous η) (y : F) :
     have h1 : η ((n : F) * y) = (η y) ^ n := by
       rw [show (n : F) * y = n • y from (nsmul_eq_mul n y).symm, AddChar.map_nsmul_eq_pow]
     have := hM ⟨(n : F) * y, hmem n, rfl⟩
-    simpa [h1, norm_pow] using this
+    simpa [h1] using this
   by_contra hlt
   push Not at hlt
   obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt M hlt
@@ -451,7 +445,7 @@ theorem inner_eq (h : GL (Fin 2) F)
   set L : F × F × F → ℂ := fun q => η⁻¹ q.1 * (η⁻¹ q.2.1 * K q) with hL
   have hGL : ∀ q, Gp p η lam0 D g (q, h) = L q * β := by
     intro q
-    simp only [Gp, hL, hK, hβ, hgM, AddChar.map_add_eq_mul]
+    simp only [Gp, hK, hβ, hgM, AddChar.map_add_eq_mul]
     ring
   have hLint : Integrable L (μ.prod (μ.prod μ)) := by
     have : L = fun q => Gp p η lam0 D g (q, h) * β⁻¹ := by
@@ -461,7 +455,7 @@ theorem inner_eq (h : GL (Fin 2) F)
   have hA : ∫ q, L q ∂(μ.prod (μ.prod μ)) = ∫ w : F × F, η⁻¹ w.1 * DW p η D (hcol p h (hmul p h (w.2, w.1)) * gM) h⁻¹ ∂(μ.prod μ) := by
     rw [integral_prod L hLint, integral_integral_swap hLint]
     refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
-    simp only [hL, DW, hK]
+    simp only [DW, hK]
     rw [← integral_const_mul]
     refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
     ring
@@ -475,7 +469,7 @@ theorem inner_eq (h : GL (Fin 2) F)
   have hC : (∫ c : F × F, η⁻¹ c.2 * DW p η D (hcol p h (hmul p h c) * gM) h⁻¹ ∂(μ.prod μ)) =
       ∫ c : F × F, fW (hmulEquiv p h c) ∂(μ.prod μ) := by
     refine integral_congr_ae (Filter.Eventually.of_forall fun c => ?_)
-    simp only [hfW]
+    simp only
     show _ = η⁻¹ (hmul p h⁻¹ (hmul p h c)).2 * DW p η D (hcol p h (hmul p h c) * gM) h⁻¹
     have := hmul_hmul_inv p h⁻¹ c
     rw [inv_inv] at this
@@ -487,9 +481,9 @@ theorem inner_eq (h : GL (Fin 2) F)
     rw [Complex.real_smul]
 
   have hE : (∫ u, fW u ∂(μ.prod μ)) = RF p η D g h := by
-    simp only [RF, rowFourier23_eq, colFourier23_apply]
+    simp only [RF, rowFourier23_eq]
     refine integral_congr_ae (Filter.Eventually.of_forall fun u => ?_)
-    simp only [hfW, hmul_inv_snd p h u, hcol_eq_setCol23_godementArg p h u, hgM]
+    simp only [hfW, hmul_inv_snd p h u, hcol_eq_setCol23_godementArg p h u]
     ring
 
   calc ∫ q : F × F × F, Gp p η lam0 D g (q, h) ∂(μ.prod (μ.prod μ))
@@ -585,7 +579,7 @@ theorem solution
 
   have hGS : ∀ r, G (B1ajf.bigS p r) = B1ajf.Gp p η lam0 D g r := by
     rintro ⟨⟨x, y, z⟩, h⟩
-    simp only [hG, hΦ₃, B1ajf.Gp, B1ajf.bet]
+    simp only [hΦ₃, B1ajf.Gp, B1ajf.bet]
     show η⁻¹ (x + y) * (D ((Matrix.of fun i k => Fin.lastCases (0 : p.adicCompletion ℚ)
           (fun k' : Fin 2 => (((h * upperUnipotent2 p (-x)) : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) i k') k
             : Matrix (Fin 2) (Fin 3) (p.adicCompletion ℚ)) *
@@ -649,7 +643,7 @@ theorem solution
         η⁻¹ (q.1 + q.2.1) * Fsec (upperUnipotent3 q.1 q.2.1 q.2.2 * g) = cg * ∫ h, G (q, h) ∂μ₂ := by
       intro q
       rw [hF, hdet, ← integral_const_mul]
-      simp only [hG, hΦ₃, hcg]
+      simp only [hΦ₃, hcg]
       rw [← integral_const_mul, ← integral_const_mul]
       refine integral_congr_ae (Filter.Eventually.of_forall fun h => ?_)
       ring

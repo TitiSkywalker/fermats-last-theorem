@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_GlobalUnramifiedAt
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_GlobalUnramifiedAt
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GlobalGaloisRep_IsUnramifiedAt_exists_apply_eq_apply_conj_of_isFrobeniusAt
 
 open scoped Pointwise
@@ -114,7 +119,7 @@ theorem mul_inv_mem_inertiaSubgroupIn {A : ValuationSubring L} {σ τ : L ≃ₐ
     (A.decompositionSubgroup K).mul_mem hσd ((A.decompositionSubgroup K).inv_mem hτd)
   rw [mem_inertiaSubgroupIn]
   refine ⟨hd, ?_⟩
-  simp only [ValuationSubring.inertiaSubgroup, MonoidHom.mem_ker]
+  simp only [ValuationSubring.inertiaSubgroup]
   have hsubtype : (⟨σ * τ⁻¹, hd⟩ : A.decompositionSubgroup K) =
       (⟨σ, hσd⟩ : A.decompositionSubgroup K) * (⟨τ, hτd⟩ : A.decompositionSubgroup K)⁻¹ := by
     ext
@@ -127,7 +132,7 @@ theorem mul_inv_mem_inertiaSubgroupIn {A : ValuationSubring L} {σ τ : L ≃ₐ
       rw [hy, smul_inv_smul]
     have hyq : y ^ q = x := by rw [← hτf y, hτy]
     rw [hσf y, hyq]
-  simpa using hx
+  exact hx
 
 theorem eq_of_isFrobeniusAt {G : Type*} [Group G] {ρ : (L ≃ₐ[K] L) →* G} {q : ℕ}
     (hρ : GlobalGaloisRep.IsUnramifiedAt ρ q)

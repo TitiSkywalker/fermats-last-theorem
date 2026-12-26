@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Theorems.Thm_CuspForm_stableU
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Theorems.Thm_CuspForm_stableU
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_alSlash_coe_heckeULinH_eq_coe_heckeULinH
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite
 
@@ -34,7 +39,7 @@ theorem key (p R a b q j j' t : ℤ) (hbez : p * a - R * b = 1)
   ext i k
   fin_cases i <;> fin_cases k <;>
     simp only [beta, gam, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.isValue, Fin.zero_eta, Fin.mk_one]
+      Matrix.cons_val_one, Matrix.empty_val', Fin.isValue, Fin.zero_eta, Fin.mk_one]
   · linear_combination (-(p * a + j * p * R)) * hbez
   · linear_combination (-((p * a + j * p * R) * j' + t * q)) * hbez + (-1 : ℤ) * ht
   · linear_combination (-(p * R * (q - 1))) * hbez
@@ -45,7 +50,7 @@ theorem det_gam (p R a b q j j' t : ℤ) (hbez : p * a - R * b = 1)
     (gam p R a b q j j' t).det = 1 := by
   have h := congrArg Matrix.det (key p R a b q j j' t hbez ht)
   rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_mul] at h
-  have hb : ∀ j₀ : ℤ, (beta q j₀).det = q := by intro j₀; simp [beta, Matrix.det_fin_two_of]
+  have hb : ∀ j₀ : ℤ, (beta q j₀).det = q := by intro j₀; simp [beta]
   have hW : (!![p * a, b; p * R, p] : Matrix (Fin 2) (Fin 2) ℤ).det = p := by
     rw [Matrix.det_fin_two_of]; linear_combination p * hbez
   rw [hb, hb, hW] at h
@@ -80,7 +85,7 @@ theorem solution
   have hRq : ((W.R : ℕ) : ZMod (n + 1)) = 0 := (ZMod.natCast_eq_zero_iff _ _).mpr hqR
   have hpa : ((p : ℤ) : ZMod (n + 1)) * ((W.a : ℤ) : ZMod (n + 1)) = 1 := by
     have h := congrArg (fun z : ℤ => (z : ZMod (n + 1))) W.bezout
-    simp only [Int.cast_sub, Int.cast_mul, Int.cast_one, Int.cast_natCast] at h
+    simp only [Int.cast_sub, Int.cast_mul, Int.cast_natCast] at h
     rw [hRq, zero_mul, sub_zero] at h
     exact_mod_cast h
 

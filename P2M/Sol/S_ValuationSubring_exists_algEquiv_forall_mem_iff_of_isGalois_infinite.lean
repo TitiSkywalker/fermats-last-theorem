@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_exists_algEquiv_forall_mem_iff_of_isGalois
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_forall_mem_iff_of_isGalois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_algEquiv_forall_mem_iff_of_isGalois_infinite
 
 set_option autoImplicit false
@@ -52,11 +57,10 @@ theorem nonempty_iInter_transportAt [IsGalois E F] (O : ValuationSubring E)
     (fun x => by rw [ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply]; exact hO'' x)
   refine ⟨τ.liftNormal F, Set.mem_iInter₂.mpr fun x hx => ?_⟩
   have hxL : x ∈ L := hsL (Finset.mem_coe.mpr hx)
-  have h1 : τ.liftNormal F x = algebraMap L F (τ ⟨x, hxL⟩) := by
-    simpa using AlgEquiv.liftNormal_commutes τ F ⟨x, hxL⟩
+  have h1 : τ.liftNormal F x = algebraMap L F (τ ⟨x, hxL⟩) := AlgEquiv.liftNormal_commutes τ F ⟨x, hxL⟩
   show τ.liftNormal F x ∈ O'' ↔ x ∈ O'
   rw [h1]
-  simpa [ValuationSubring.mem_comap] using hτ ⟨x, hxL⟩
+  simpa using hτ ⟨x, hxL⟩
 
 end ValuationSubring.InfiniteConjugacy
 

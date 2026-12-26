@@ -1,6 +1,12 @@
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
-import P2M.Sol.S_CohCarrier_jDeg_iDeg_nine_identities_of_prime
+module
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_jDeg_iDeg_nine_identities_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex
 attribute [-simp] CohCarrier.uMat_apply_10 CohCarrier.rightQuotEquivOfDvd_apply CohCarrier.uMat_apply_11 CohCarrier.uMat_apply_01 CohCarrier.uMat_apply_00 CohCarrier.coe_uElt
 

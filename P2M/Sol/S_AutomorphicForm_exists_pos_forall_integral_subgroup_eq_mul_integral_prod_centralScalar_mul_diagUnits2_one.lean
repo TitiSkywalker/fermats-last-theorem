@@ -1,33 +1,29 @@
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_TwistedGeometricRemainder
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TwistedGeometricRemainder
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_pos_forall_integral_subgroup_eq_mul_integral_prod_centralScalar_mul_diagUnits2_one
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -58,11 +54,11 @@ theorem diagUnits2_mul (x y x' y' : Rˣ) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Units.val_mul]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+    simp [Matrix.mul_apply, LanglandsTunnell.CubicInduction.coe_diagUnits2]
 
 theorem diagUnits2_one_one : (diagUnits2 (1 : Rˣ) 1 : GL (Fin 2) R) = 1 := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
+  fin_cases i <;> fin_cases j <;> simp
 
 def dHom : Rˣ × Rˣ →* GL (Fin 2) R where
   toFun q := diagUnits2 q.1 q.2
@@ -74,7 +70,7 @@ def dHom : Rˣ × Rˣ →* GL (Fin 2) R where
 theorem diagUnits2_self (c : Rˣ) : (diagUnits2 c c : GL (Fin 2) R) = Matrix.GeneralLinearGroup.scalar (Fin 2) c := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   show ((diagUnits2 c c : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) i j = Matrix.scalar (Fin 2) (c : R) i j
-  fin_cases i <;> fin_cases j <;> simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem diagUnits2_injective {x y x' y' : Rˣ} (h : (diagUnits2 x y : GL (Fin 2) R) = diagUnits2 x' y') :
     x = x' ∧ y = y' := by
@@ -93,7 +89,7 @@ theorem exists_eq_diagUnits2_of_offdiag (h : GL (Fin 2) R)
   have e11 := congrFun (congrFun hmi 1) 1
   have f00 := congrFun (congrFun him 0) 0
   have f11 := congrFun (congrFun him 1) 1
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq, h10, h01, i10, i01, mul_zero, zero_mul,
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq, h10, h01, i01, mul_zero, zero_mul,
     add_zero, zero_add] at e00 e11 f00 f11
   refine ⟨⟨_, _, e00, f00⟩, ⟨_, _, e11, f11⟩, Matrix.GeneralLinearGroup.ext fun i j => ?_⟩
   fin_cases i <;> fin_cases j

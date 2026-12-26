@@ -1,12 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Theorems.Thm_ValuationSubring_eq_of_le_of_mem_nonunits_of_maximalIdeal_le_radical
-import Theorems.Thm_Localization_AtPrime_mem_range_of_forall_comap_eq_bot_and_valuation_dichotomy_tensorProduct_valuationSubring_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Theorems.Thm_ValuationSubring_eq_of_le_of_mem_nonunits_of_maximalIdeal_le_radical
+public import Theorems.Thm_Localization_AtPrime_mem_range_of_forall_comap_eq_bot_and_valuation_dichotomy_tensorProduct_valuationSubring_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRLevel_exists_fraction_not_mem_comap_maximalIdeal_of_mem_valuationSubring_of_map_maximalIdeal_localization_eq
 
 set_option autoImplicit false
@@ -100,7 +102,7 @@ theorem exists_pow_mem_span_natCast_of_mem_maximalIdeal (p : ℕ) [hp : Fact p.P
     intro h
     have := congrArg (fun x : ↥AL => ((x.1 : ↥L) : AlgebraicClosure ℚ)) h
     simp only [hpLdef] at this
-    exact (Nat.cast_ne_zero.mpr hp.out.ne_zero : ((p : ℕ) : AlgebraicClosure ℚ) ≠ 0) (by simpa using this)
+    exact (Nat.cast_ne_zero.mpr hp.out.ne_zero : ((p : ℕ) : AlgebraicClosure ℚ) ≠ 0) (this)
   have hpA : ((p : ℕ) : ↥A) ∈ maximalIdeal ↥A := by
     obtain ⟨h, hmem⟩ := (ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal).mp hA
     have hc : (⟨(p : AlgebraicClosure ℚ), h⟩ : ↥A) = ((p : ℕ) : ↥A) := Subtype.ext (by simp)

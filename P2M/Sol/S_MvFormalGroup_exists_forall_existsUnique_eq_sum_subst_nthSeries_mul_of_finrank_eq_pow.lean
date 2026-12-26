@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_Module_Finite_of_isAdicComplete_of_isHausdorff_of_quotient
-import Theorems.Thm_Module_Flat_of_finite_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_eq
-import Theorems.Thm_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_span_natCast_isMaximal
-import Theorems.Thm_IsRegularLocalRing_mvPowerSeries_fin
-import Theorems.Thm_MvFormalGroup_finrank_quotient_span_nthSeries_pow_eq_pow
-import Theorems.Thm_MvFormalGroup_finite_free_finrank_quotient_span_nthSeries_of_finrank_eq_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_Module_Finite_of_isAdicComplete_of_isHausdorff_of_quotient
+public import Theorems.Thm_Module_Flat_of_finite_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_eq
+public import Theorems.Thm_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_span_natCast_isMaximal
+public import Theorems.Thm_IsRegularLocalRing_mvPowerSeries_fin
+public import Theorems.Thm_MvFormalGroup_finrank_quotient_span_nthSeries_pow_eq_pow
+public import Theorems.Thm_MvFormalGroup_finite_free_finrank_quotient_span_nthSeries_of_finrank_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_forall_existsUnique_eq_sum_subst_nthSeries_mul_of_finrank_eq_pow
 
 set_option autoImplicit false
@@ -291,7 +296,7 @@ theorem solution
           (x - ∑ j, (MvPowerSeries.C (c j) : MvPowerSeries (Fin d) 𝓞) • e.symm (t j)) = 0 :=
         (Submodule.Quotient.mk_eq_zero _).mpr hdiff'
       rw [map_sub, map_sum] at h0
-      simp only [map_smul, Submodule.mkQ_apply] at h0
+      simp only [map_smul] at h0
       exact sub_eq_zero.mp h0
     rw [hquot]
     exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩)

@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import P2M.Util
-import P2M.Sol.S_Rep_exact_tateMap_tateDelta
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import P2M.Util
+public import P2M.Sol.S_Rep_exact_tateMap_tateDelta
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 universe u

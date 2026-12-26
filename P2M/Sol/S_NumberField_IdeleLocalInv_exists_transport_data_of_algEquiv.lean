@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Definitions.Def_NumberField_IdeleLocalInvariant
-import Definitions.Def_NumberField_PlaceTransport
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Definitions.Def_NumberField_IdeleLocalInvariant
+public import Definitions.Def_NumberField_PlaceTransport
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_IdeleLocalInv_exists_transport_data_of_algEquiv
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
@@ -132,7 +137,7 @@ theorem solution
           NumberField.PlaceDecomp.actRingEquiv (⟨c g, hcd w g g.2⟩ : ↥(NumberField.PlaceDecomp.decomp E K (pl w))) (Tc w (a : w.adicCompletion K))
         rw [NumberField.PlaceDecomp.actRingEquiv_coe, NumberField.PlaceTransport.transport_coe, NumberField.PlaceTransport.transport_coe,
           NumberField.PlaceDecomp.actRingEquiv_coe]
-        simp only [WithVal.congr_apply]
+        simp only
         congr 1
         congr 1
         refine congrArg (WithVal.toVal (HeightOneSpectrum.valuation K (pl w))) ?_

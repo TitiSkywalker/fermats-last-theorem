@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_CoalgHom_addMonoidAlgebra_eq_of_mapAlgHom_residueField_comp_eq
-import Theorems.Thm_CoalgHom_exists_addMonoidAlgebra_lift_residueField_of_henselianLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_CoalgHom_addMonoidAlgebra_eq_of_mapAlgHom_residueField_comp_eq
+public import Theorems.Thm_CoalgHom_exists_addMonoidAlgebra_lift_residueField_of_henselianLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_bialgHom_addMonoidAlgebra_lift_residueField_of_henselianLocalRing
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instAlgebraBaseChangeDual CartierDual.instRingBaseChangeDual CartierDual.instModuleRestrictBaseChange CartierDual.instIsScalarTowerRestrictBaseChange instIsScalarTowerTensorProduct_definitions
 attribute [-simp] CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply HopfAlgebra.mem_vanishingIdealOfPoints_iff HopfAlgebra.liftPoint_mk HopfAlgebra.mem_ptSet_iff CartierDual.dualBaseChangeLin_tmul CartierDual.dualBaseChange_tmul mem_flatClosure_iff
@@ -61,8 +66,8 @@ theorem solution
         rw [← map_mul, Algebra.TensorProduct.tmul_mul_tmul, one_mul])
     intro x y
     have := congrArg (fun g => g (x ⊗ₜ[R] y)) key
-    simpa using this
+    exact this
   refine ⟨BialgHom.mk f hone hmul, ?_⟩
   apply AlgHom.ext
   intro x
-  simpa using hfx x
+  exact hfx x

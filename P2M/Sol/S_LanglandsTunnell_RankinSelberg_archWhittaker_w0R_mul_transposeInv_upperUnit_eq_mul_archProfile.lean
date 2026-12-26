@@ -1,17 +1,22 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_archWhittaker_w0R_mul_transposeInv_upperUnit_eq_mul_archProfile
 
 set_option autoImplicit false
@@ -105,7 +110,7 @@ theorem solution
     rw [Units.val_mul, Units.val_one]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, AutomorphicForm.SiegelCoordinates.upperUnit, ha₁, ha₂.ne']
+      simp [Matrix.mul_apply, Fin.sum_univ_two, ha₁, ha₂.ne']
 
   have hmat : w₀R * RSCarrier.transposeInv (AutomorphicForm.SiegelCoordinates.upperUnit a₁ 0 a₂ ha₁ ha₂.ne') =
       Matrix.GeneralLinearGroup.scalar (Fin 2) z * diagOne t * kappa1 := by
@@ -118,7 +123,7 @@ theorem solution
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [Matrix.mul_apply, Fin.sum_univ_two, AutomorphicForm.SiegelCoordinates.upperUnit, diagOne, hz, ht,
-        Matrix.GeneralLinearGroup.scalar, Matrix.transpose_apply, Matrix.diagonal] <;>
+        Matrix.GeneralLinearGroup.scalar, Matrix.transpose_apply] <;>
       field_simp
   rw [hmat, hWAK par kappa1 kappa1_mem, hWAZ par z, hWAt par t, archWeightCharℝ_kappa1]
   simp only [hz, ht, Units.val_mk0]

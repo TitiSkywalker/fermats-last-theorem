@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_GradedCartierModuleData_isCompl_nPiece_zero_one
 
 set_option autoImplicit false
@@ -41,13 +47,13 @@ theorem solution
 
     have hs2' : b₁ - b₀ = -D.varpi (D.ofSigma s) := by
       have := congrArg D.ofSigma hs2
-      simpa [map_sub] using this.symm
+      simpa using this.symm
     obtain ⟨u₀, hu₀, u₁, hu₁, huu⟩ := split (D.ofSigma s)
 
-    have hV0 : D.verschiebung u₀ ∈ D.piece 1 := by simpa using D.verschiebung_mem 0 u₀ hu₀
-    have hV1 : D.verschiebung u₁ ∈ D.piece 0 := by simpa using D.verschiebung_mem 1 u₁ hu₁
-    have hP0 : D.varpi u₀ ∈ D.piece 1 := by simpa using D.varpi_mem 0 u₀ hu₀
-    have hP1 : D.varpi u₁ ∈ D.piece 0 := by simpa using D.varpi_mem 1 u₁ hu₁
+    have hV0 : D.verschiebung u₀ ∈ D.piece 1 := D.verschiebung_mem 0 u₀ hu₀
+    have hV1 : D.verschiebung u₁ ∈ D.piece 0 := D.verschiebung_mem 1 u₁ hu₁
+    have hP0 : D.varpi u₀ ∈ D.piece 1 := D.varpi_mem 0 u₀ hu₀
+    have hP1 : D.varpi u₁ ∈ D.piece 0 := D.varpi_mem 1 u₁ hu₁
 
     have uniq : ∀ x₀ y₀ x₁ y₁ : D.M, x₀ ∈ D.piece 0 → y₀ ∈ D.piece 0 → x₁ ∈ D.piece 1 → y₁ ∈ D.piece 1 →
         x₀ + x₁ = y₀ + y₁ → x₀ = y₀ := by

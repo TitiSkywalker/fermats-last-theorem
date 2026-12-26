@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import Definitions.Def_AlgebraicCurve_KaehlerToFunctionField
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_kaehlerSections
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+public import Definitions.Def_AlgebraicCurve_KaehlerToFunctionField
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_kaehlerSections
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_eq_smul_chart_of_eq_smul_chart_of_mem_kaehlerH0_of_isIntegral_fibre_of_smoothOfRelativeDimension_one
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ theorem kaehlerDifferential_map_injective_of_isFractionRing_of_flat
     intro m m' hmm'
     have : (Algebra.linearMap A K).rTensor Ω[A⁄R] ((1 : A) ⊗ₜ[A] m) =
         (Algebra.linearMap A K).rTensor Ω[A⁄R] ((1 : A) ⊗ₜ[A] m') := by
-      simpa [LinearMap.rTensor_tmul] using hmm'
+      simpa using hmm'
     have h2 := h this
     simpa using (TensorProduct.lid A Ω[A⁄R]).congr_arg h2
   intro m m' hmm'
@@ -105,7 +110,7 @@ theorem mem_ker_smul_top_of_one_tmul_eq_zero
       have := LinearMap.congr_fun hρ 1
       rwa [LinearMap.comp_apply, Algebra.linearMap_apply, map_one, LinearMap.id_apply] at this
     have := congrArg (fun z => TensorProduct.lid (R ⧸ I) _ (ρ.rTensor _ z)) h1
-    simp only [LinearMap.rTensor_tmul, TensorProduct.lid_tmul, hρ1, one_smul, map_zero] at this
+    simp only [LinearMap.rTensor_tmul, TensorProduct.lid_tmul, hρ1, one_smul] at this
     exact this
 
   have h3 : (TensorProduct.quotTensorEquivQuotSMul M I) ((1 : R ⧸ I) ⊗ₜ[R] m) = 0 := by rw [h2, map_zero]

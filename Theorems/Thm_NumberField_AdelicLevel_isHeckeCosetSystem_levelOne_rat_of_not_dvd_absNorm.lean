@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicLevel_isHeckeCosetSystem_levelOne_rat_of_not_dvd_absNorm
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ProductionPinsCompact
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_HeckeCosetSystem
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicLevel_isHeckeCosetSystem_levelOne_rat_of_not_dvd_absNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val AutomorphicForm.CuspidalityNotion.mk.injEq AutomorphicForm.HeckeEigensystem.twist_b AutomorphicForm.satakePow_zero AutomorphicForm.HeckeEigensystem.twist_a AutomorphicForm.HeckeEigensystem.mk.injEq AutomorphicForm.HeckeEigensystem.mk.sizeOf_spec AutomorphicForm.DescentPackage.mk.injEq AutomorphicForm.DescentPackage.mk.sizeOf_spec AutomorphicForm.CuspidalityNotion.mk.sizeOf_spec AutomorphicForm.satakePow_one
 

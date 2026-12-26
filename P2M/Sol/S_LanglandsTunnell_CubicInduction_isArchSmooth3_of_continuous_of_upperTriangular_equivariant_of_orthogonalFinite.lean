@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_archRealLift3_mul_eq_mul_archRealLift3_conj
-import Theorems.Thm_LanglandsTunnell_CubicInduction_componentAt3_archRealLift3_eq_one_and_realMat_archComponent3_eq
-import Theorems.Thm_Matrix_exists_mvPolynomial_eval_eq_of_continuousOn_orthogonal_of_finite_span_translates
-import Theorems.Thm_Matrix_exists_contDiffOn_upperTriangular_pos_diag_mul_orthogonal_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_archRealLift3_mul_eq_mul_archRealLift3_conj
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_componentAt3_archRealLift3_eq_one_and_realMat_archComponent3_eq
+public import Theorems.Thm_Matrix_exists_mvPolynomial_eval_eq_of_continuousOn_orthogonal_of_finite_span_translates
+public import Theorems.Thm_Matrix_exists_contDiffOn_upperTriangular_pos_diag_mul_orthogonal_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isArchSmooth3_of_continuous_of_upperTriangular_equivariant_of_orthogonalFinite
 
@@ -76,7 +81,7 @@ theorem contDiff_adjugate_of (k l : Fin 3) :
     ContDiff ℝ (⊤ : ℕ∞) fun e : Fin 3 → Fin 3 → ℝ => (Matrix.of e).adjugate k l := by
   fin_cases k <;> fin_cases l <;>
     simp only [Matrix.adjugate_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;>
+      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Fin.zero_eta, Fin.reduceFinMk] <;>
     fun_prop
 
 theorem contDiffOn_inv_entry (k l : Fin 3) :
@@ -140,7 +145,7 @@ theorem det_ne_zero_of_orth {o : Fin 3 → Fin 3 → ℝ}
   have h : (Matrix.of o).transpose * Matrix.of o = 1 := by
     ext i j
     rw [Matrix.mul_apply, Matrix.one_apply]
-    simpa [Matrix.transpose_apply, Matrix.of_apply] using ho i j
+    simpa [Matrix.of_apply] using ho i j
   intro h0
   have h1 := congrArg Matrix.det h
   rw [Matrix.det_mul, Matrix.det_transpose, h0, mul_zero, Matrix.det_one] at h1
@@ -200,7 +205,7 @@ theorem main
   have hfcont : ContinuousOn f {o : Fin 3 → Fin 3 → ℝ | ∀ i j : Fin 3, ∑ a : Fin 3, o a i * o a j = if i = j then 1 else 0} := by
     have hlin : Continuous fun o : Fin 3 → Fin 3 → ℝ => (fun a b => (c⁻¹ * Matrix.of o) a b) :=
       continuous_pi fun a => continuous_pi fun b => by
-        simp only [Matrix.mul_apply, Matrix.of_apply]
+        simp only [Matrix.mul_apply]
         exact continuous_finsetSum _ fun k _ => (continuous_const.mul ((continuous_apply b).comp (continuous_apply k)))
     have hmaps : Set.MapsTo (fun o : Fin 3 → Fin 3 → ℝ => (fun a b => (c⁻¹ * Matrix.of o) a b))
         {o : Fin 3 → Fin 3 → ℝ | ∀ i j : Fin 3, ∑ a : Fin 3, o a i * o a j = if i = j then 1 else 0}
@@ -259,7 +264,7 @@ theorem main
     have hce_eq : c * Matrix.of e = Matrix.of (bF (ce e)) * Matrix.of (oF (ce e)) := by
       ext i j
       have := hprod i j
-      simp only [ce, Matrix.mul_apply, Matrix.of_apply] at this ⊢
+      simp only [Matrix.mul_apply, Matrix.of_apply] at this ⊢
       exact this
     have h1 : g * WhittakerBlock.archRealLift3 e =
         WhittakerBlock.archRealLift3 (fun a b => (c * Matrix.of e * c⁻¹) a b) * g := by

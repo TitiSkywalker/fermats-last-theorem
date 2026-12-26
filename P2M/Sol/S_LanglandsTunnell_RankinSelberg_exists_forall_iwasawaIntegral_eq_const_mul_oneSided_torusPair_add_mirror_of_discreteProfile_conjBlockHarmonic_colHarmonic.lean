@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_diagOne_mul_iwasawa_eq_psi_mul_centralChar_mul_archWeightChar_mul_W_diagOne
-import Theorems.Thm_MeasureTheory_setIntegral_iwasawaRegion_eq_two_pi_mul_of_theta_free
-import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_thetaFree_iwasawaIntegrand_conjBlockPow_colHarmonic_of_oneSided_profile
-import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_xPowGaussian_psi_mul_torusPair_of_oneSided_profile
-import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
-import Theorems.Thm_LanglandsTunnell_exp_neg_pi_mul_sq_mul_integral_sub_I_mul_pow_mul_exp_eq_iteratedDeriv
-import Theorems.Thm_LanglandsTunnell_exists_forall_integrable_oneSided_torusPair_integrand_of_torusBound_of_polyBound
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_diagOne_mul_iwasawa_eq_psi_mul_centralChar_mul_archWeightChar_mul_W_diagOne
+public import Theorems.Thm_MeasureTheory_setIntegral_iwasawaRegion_eq_two_pi_mul_of_theta_free
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_thetaFree_iwasawaIntegrand_conjBlockPow_colHarmonic_of_oneSided_profile
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_xPowGaussian_psi_mul_torusPair_of_oneSided_profile
+public import Theorems.Thm_LanglandsTunnell_exp_neg_pi_mul_sq_mul_integral_sub_I_mul_pow_mul_exp_eq_iteratedDeriv
+public import Theorems.Thm_LanglandsTunnell_exists_forall_integrable_oneSided_torusPair_integrand_of_torusBound_of_polyBound
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_iwasawaIntegral_eq_const_mul_oneSided_torusPair_add_mirror_of_discreteProfile_conjBlockHarmonic_colHarmonic
 attribute [-instance] LanglandsTunnell.CubicInduction.countable_GL2 LanglandsTunnell.CubicInduction.countable_mirabolicIndex M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup
 attribute [-simp] LanglandsTunnell.CubicLambda.ResolventDatum.s3.injEq LanglandsTunnell.CubicLambda.ResolventDatum.s3.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.injEq LanglandsTunnell.RankinSelberg.mem_primeFibre LanglandsTunnell.CubicInduction.longWeyl3_coe LanglandsTunnell.CubicInduction.lowerUnipotent21_coe LanglandsTunnell.CubicInduction.weylPrime3_coe LanglandsTunnell.CubicInduction.gl3AmbientRightTranslate_apply LanglandsTunnell.CubicInduction.CubicInductionForm.mk.injEq LanglandsTunnell.CubicInduction.CubicInductionForm.mk.sizeOf_spec LanglandsTunnell.CubicInduction.coe_diagUnitGL2 LanglandsTunnell.CubicInduction.iotaTorusLocal_zero LanglandsTunnell.CubicInduction.coe_diagUnits2 UnramifiedWhittaker.ProductMeasureData.mk.injEq UnramifiedWhittaker.ProductMeasureData.mk.sizeOf_spec NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent M4aHerbrand.IdeleGaloisDescent.sClassAct_mk M4aHerbrand.SIdeleClassGroup.ofLE_mk M4aHerbrand.repHomOfMulEquivariant_hom_apply M4aHerbrand.coe_finPart_apply M4aHerbrand.SIdeleClassGroup.ofLE_toSIdeleClass M4aHerbrand.IdeleGaloisDescent.sClassAct_toSIdeleClass M4aHerbrand.coe_infPart_apply M4aHerbrand.toSIdeleClass_mk M4aHerbrand.IdeleGaloisDescent.classAct_mk M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq AutomorphicForm.ArchDir.E.sizeOf_spec AutomorphicForm.ArchDir.H.sizeOf_spec AutomorphicForm.ArchDir.Fm.sizeOf_spec LanglandsTunnell.deltaLiftSystem_level LanglandsTunnell.deltaLiftSystem_toRawCentral AutomorphicForm.productionPinsCompact_ν AutomorphicForm.productionPinsCompact_U AutomorphicForm.productionPinsCompact_D AutomorphicForm.productionPinsCompact_nS
@@ -25,7 +29,7 @@ noncomputable def rotM (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![Real.cos θ
 theorem det_rotM (θ : ℝ) : (rotM θ).det = 1 := by
   rw [rotM, Matrix.det_fin_two_of]
   have := Real.sin_sq_add_cos_sq θ
-  nlinarith
+  linarith
 
 noncomputable def rotGL (θ : ℝ) : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero (rotM θ) (by rw [det_rotM]; exact one_ne_zero)
@@ -37,7 +41,7 @@ theorem rotGL_mem (θ : ℝ) : rotGL θ ∈ rowIsometrySubgroup₀ ℝ := by
   refine ⟨by rw [coe_rotGL, det_rotM], ?_, ?_⟩
   · rw [coe_rotGL, det_rotM, norm_one]
   · intro x y
-    simp only [coe_rotGL, rotM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [coe_rotGL, rotM, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.empty_val', Real.norm_eq_abs, sq_abs]
     have := Real.sin_sq_add_cos_sq θ
     nlinarith [this]
@@ -524,7 +528,7 @@ theorem integral_torusT_mul_block_mul_gaussian_eq (f W : ℝ → ℂ) (m : ℕ) 
     intro t
     rw [← integral_const_mul]
     congr 1; ext x
-    simp only [hk, mul_assoc]
+    simp only [hk]
     ring
   simp_rw [h2, integral_block_pow_mul_gaussian_mul_psi m y₁ y₂ _ hy₁]
   rw [← integral_const_mul]
@@ -625,7 +629,7 @@ theorem continuousOn_Fp : ContinuousOn (Fp D) {τ : ℝ | τ ≠ 0} := by
   have hmap : MapsTo (fun τ : ℝ => Matrix.of.symm (ArchR.diagOne τ)) {τ : ℝ | τ ≠ 0} ArchR.glSet := by
     intro τ hτ
     show (Matrix.of (Matrix.of.symm (ArchR.diagOne τ))).det ≠ 0
-    simpa [ArchR.diagOne, Matrix.det_fin_two] using hτ
+    simpa [ArchR.diagOne] using hτ
   have h := hW.comp (continuous_diagOneCoords).continuousOn hmap
   refine h.congr (fun τ _ => ?_)
   simp [Fp, ArchR.asPi]
@@ -663,7 +667,7 @@ theorem exists_bound_Fp : ∃ CF σF : ℝ, 0 ≤ CF ∧ 0 ≤ σF ∧ ∀ τ : 
       _ ≤ max C₁ C₂ * |τ| ^ (-max σ₂ 0) := by
           refine mul_le_mul (le_max_right _ _) ?_ (Real.rpow_nonneg hτp.le _) hM
           exact Real.rpow_le_rpow_of_exponent_ge hτp h.le (neg_le_neg (le_max_left _ _))
-      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by nlinarith
+      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by linarith
 
 theorem bound_Fp_neg {CF σF : ℝ} (h : ∀ τ : ℝ, τ ≠ 0 → ‖Fp D τ‖ ≤ CF * (1 + |τ| ^ (-σF))) :
     ∀ τ : ℝ, τ ≠ 0 → ‖Fp D (-τ)‖ ≤ CF * (1 + |τ| ^ (-σF)) := by
@@ -891,7 +895,7 @@ theorem assemble {P₂ : RealArchParam} (D : ArchDatumR P₂) (W : ℝ → ℂ) 
     have hae : ∀ᵐ y₁ : ℝ ∂(volume : Measure ℝ), y₁ ≠ 0 := by
       have : ({0}ᶜ : Set ℝ) ∈ ae (volume : Measure ℝ) := compl_mem_ae_iff.2 (measure_singleton 0)
       filter_upwards [this] with x hx
-      simpa using hx
+      exact hx
     filter_upwards [hae] with y₁ hy₁
     rw [setIntegral_congr_fun measurableSet_Ioi (fun y₂ (hy₂ : (0:ℝ) < y₂) => hrow y₁ hy₁ y₂ hy₂), integral_const_mul,
       hH, mul_assoc]

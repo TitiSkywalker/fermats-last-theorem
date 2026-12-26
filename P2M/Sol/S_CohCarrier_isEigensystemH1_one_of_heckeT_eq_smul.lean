@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Theorems.Thm_CohCarrier_heckeT_top_apply_eq_heckeOperatorHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Theorems.Thm_CohCarrier_heckeT_top_apply_eq_heckeOperatorHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_isEigensystemH1_one_of_heckeT_eq_smul
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ theorem coeffCoboundaries_triv_eq_bot : coeffCoboundaries (triv N κ) = ⊥ := b
   refine (Submodule.eq_bot_iff _).mpr fun z hz => ?_
   obtain ⟨v, rfl⟩ := (mem_coeffCoboundaries_iff _ _).mp hz
   funext g
-  simp [triv]
+  simp
 
 theorem mem_coeffCocycles_triv_iff (z : Gamma0 N → κ) :
     z ∈ coeffCocycles (triv N κ) ↔ ∀ g h : Gamma0 N, z (g * h) = z g + z h := by

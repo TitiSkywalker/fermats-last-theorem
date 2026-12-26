@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_ModularCurve_GenusNumerics
-import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import Theorems.Thm_ModularForm_finiteDimensional_and_finrank_le_of_isArithmetic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
+public import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+public import Theorems.Thm_ModularForm_finiteDimensional_and_finrank_le_of_isArithmetic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_card_le_finrank_modPCusp_of_linearIndependent
 
 set_option autoImplicit false
@@ -226,7 +231,7 @@ theorem linearIndependent_red_zmod {W : Submodule ℂ MF} (p : ℕ) (hp : p = 0 
       rw [Nat.cast_zero, zero_smul]
       apply Subtype.ext
       refine eq_zero_of_forall_qCoeff (v : MF) fun n => ?_
-      rw [ic_spec, show ic v n = 0 from zero_dvd_iff.mp (by simpa using hdiv n), Int.cast_zero]
+      rw [ic_spec, show ic v n = 0 from zero_dvd_iff.mp (hdiv n), Int.cast_zero]
     · exact latt_saturated v p (Int.natCast_ne_zero.mpr hp.ne_zero) hdiv
 
   have hcoord : ct j₀ = (p : ℤ) * b.repr w j₀ := by
@@ -254,7 +259,7 @@ theorem linearIndependent_red (F : Type) [Field F] {W : Submodule ℂ MF}
   let S : Submodule F (PowerSeries F) := Submodule.span F (Set.range fun j => red F (b j))
   haveI : FiniteDimensional F S := FiniteDimensional.span_of_finite F (Set.finite_range _)
   obtain ⟨n₁, hn₁⟩ := exists_window (L := F) (V := S) (fun n => (PowerSeries.coeff n).comp S.subtype)
-    (fun x hx => Subtype.ext (PowerSeries.ext fun n => by simpa using hx n))
+    (fun x hx => Subtype.ext (PowerSeries.ext fun n => hx n))
 
   let tR : J → Fin n₁ → ZMod p := fun j m => (ic (b j) m : ZMod p)
   have htR : LinearIndependent (ZMod p) tR := by
@@ -274,7 +279,7 @@ theorem linearIndependent_red (F : Type) [Field F] {W : Submodule ℂ MF}
         change PowerSeries.coeff m y = 0
         rw [← hxy m]
         have hcm := congrFun hc ⟨m, hm⟩
-        simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, tR] at hcm
+        simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at hcm
         have : PowerSeries.coeff m x = 0 := by
           simp only [hx, map_sum, map_smul, coeff_red, smul_eq_mul]; exact hcm
         rw [this, map_zero]

@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_exists_smul_eq_of_isSemiLocalFactorization_of_isSemiLocalFactorization_of_exists_ne_zero
-import Theorems.Thm_AutomorphicForm_exists_smul_eq_of_isUnitFactorization_of_isUnitFactorization_of_exists_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_smul_eq_of_isSemiLocalFactorization_of_isSemiLocalFactorization_of_exists_ne_zero
+public import Theorems.Thm_AutomorphicForm_exists_smul_eq_of_isUnitFactorization_of_isUnitFactorization_of_exists_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_smul_areMatchingArch_and_areMatchingLocal_of_areMatchingAt_of_isSemiLocalFactorization_of_isUnitFactorization
 attribute [-simp] AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed
 
@@ -26,7 +31,7 @@ theorem isSectionFnOn_smul (γ : GL (Fin 2) A)
   refine ⟨h.1, h.2.1, h.2.2.1, fun x hx => h.2.2.2 x ?_⟩
   intro h0
   apply hx
-  simp [Pi.smul_apply, h0]
+  simp [h0]
 
 theorem isOrbitalIntegralOn_smul (μ : @Measure (GL (Fin 2) A) (glBorelOf A)) (γ : GL (Fin 2) A)
     (τ : @Measure (Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) (centralizerBorel A γ))
@@ -38,7 +43,7 @@ theorem isOrbitalIntegralOn_smul (μ : @Measure (GL (Fin 2) A) (glBorelOf A)) (�
   rw [← integral_const_mul]
   congr 1
   funext x
-  simp [Pi.smul_apply, mul_assoc]
+  simp [mul_assoc]
 
 end Untwisted
 
@@ -54,7 +59,7 @@ theorem isTwistedSectionFnOn_smul (δ : GL (Fin 2) (L ⊗[K] A))
   refine ⟨h.1, h.2.1, h.2.2.1, fun x hx => h.2.2.2 x ?_⟩
   intro h0
   apply hx
-  simp [Pi.smul_apply, h0]
+  simp [h0]
 
 theorem isTwistedOrbitalIntegralOn_smul
     (μ : @Measure (GL (Fin 2) (L ⊗[K] A)) (glBorelOf (L ⊗[K] A))) (δ : GL (Fin 2) (L ⊗[K] A))
@@ -68,7 +73,7 @@ theorem isTwistedOrbitalIntegralOn_smul
   rw [← integral_const_mul]
   congr 1
   funext x
-  simp [Pi.smul_apply, mul_assoc]
+  simp [mul_assoc]
 
 theorem areMatchingOn_of_smul
     (μL : @Measure (GL (Fin 2) (L ⊗[K] A)) (glBorelOf (L ⊗[K] A)))
@@ -110,7 +115,7 @@ theorem isLocalTestFn_smul (K : Type) [Field K] [NumberField K] (v : HeightOneSp
     IsLocalTestFn K v (c • fv) := by
   refine ⟨?_, h.2.mono (Function.support_const_smul_subset c fv)⟩
   have : c • fv = (fun z : ℂ => c * z) ∘ fv := by
-    funext x; simp [Pi.smul_apply]
+    funext x; simp
   rw [this]
   exact h.1.comp _
 

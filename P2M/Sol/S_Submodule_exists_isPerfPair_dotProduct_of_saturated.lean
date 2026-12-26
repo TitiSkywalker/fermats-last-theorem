@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_exists_isPerfPair_dotProduct_of_saturated
 
 set_option autoImplicit false
@@ -146,16 +152,16 @@ theorem finrank_perp_add (N : Submodule ℤ (ι → ℤ)) (hN : Saturated N) :
   set ρ : (ι → ℤ) →ₗ[ℤ] Module.Dual ℤ N := (dotL (ι := ι)).domRestrict₂ N with hρ
   have hker : LinearMap.ker ρ = perp N := by
     ext v
-    simp only [LinearMap.mem_ker, mem_perp]
+    simp only [LinearMap.mem_ker]
     constructor
     · intro h n hn
       have := LinearMap.congr_fun h ⟨n, hn⟩
-      simp [hρ] at this
+      simp at this
       exact this
     · intro h
       ext n
       have h__af := h n n.2
-      simp [hρ] at h__af ⊢
+      simp at h__af ⊢
       exact h__af
   have hsurj : Function.Surjective ρ := by
     intro μ
@@ -199,7 +205,7 @@ theorem eq_of_le_of_finrank_eq {N M : Submodule ℤ (ι → ℤ)} (hle : N ≤ M
   have ha0 : (a : ℤ) ≠ 0 := nonZeroDivisors.ne_zero ha
   rw [Submonoid.mk_smul, ← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero, hN',
     Submodule.mem_comap] at hav
-  exact hsat a v ha0 hv (by simpa using hav)
+  exact hsat a v ha0 hv (hav)
 
 end Rank
 

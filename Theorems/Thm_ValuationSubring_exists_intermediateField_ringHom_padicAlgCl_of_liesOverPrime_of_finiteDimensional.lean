@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_exists_intermediateField_ringHom_padicAlgCl_of_liesOverPrime_of_finiteDimensional
+module
+public import Mathlib
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_exists_intermediateField_ringHom_padicAlgCl_of_liesOverPrime_of_finiteDimensional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

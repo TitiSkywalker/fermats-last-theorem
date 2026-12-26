@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_adelicGLHaar_image_mul_right_integralWindowedSiegelSet_inter_slab_lt_top_rat
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -32,7 +37,7 @@ theorem solution
     rintro y ⟨⟨g, hg, rfl⟩, hy⟩
     refine ⟨g, ?_, rfl⟩
     obtain ⟨hfin, hht, hwin⟩ := hg
-    simp only [Set.mem_setOf_eq, map_mul, ideleNorm_mul, Set.mem_Icc] at hy
+    simp only [Set.mem_setOf_eq, map_mul, ideleNorm_mul] at hy
 
     have hN : ∀ w : InfinitePlace ℚ, archDetNorm w g = ideleNorm ℚ (Matrix.GeneralLinearGroup.det g) := by
       intro w

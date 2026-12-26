@@ -1,7 +1,12 @@
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicHeight_adelicHeight_diagOne
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -25,8 +30,7 @@ theorem adelicHeight_borel_mul (L : Type) [Field L] [NumberField L]
   have hexp : (1 / 2 : ℂ) + 1 / 2 = 1 := by norm_num
   rw [etaFst_apply, etaSnd_apply] at h
   simp only [MonoidHom.one_apply, one_mul, cpowChar_apply_val,
-    MonoidHom.coe_toHomUnits, MonoidHom.coe_comp, Function.comp_apply,
-    RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, NNReal.coe_toRealHom] at h
+    MonoidHom.coe_toHomUnits, MonoidHom.coe_comp, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, NNReal.coe_toRealHom] at h
   rw [hexp, Complex.cpow_one, Complex.cpow_one, Complex.cpow_one, Complex.cpow_neg_one] at h
   have h' : adelicHeight L (b * g)
       = ((distribHaarChar (AdeleRing (𝓞 L) L)

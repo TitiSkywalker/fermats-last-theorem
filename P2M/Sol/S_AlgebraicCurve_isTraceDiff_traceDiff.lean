@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Mathlib.RingTheory.Etale.Field
-import Mathlib.RingTheory.Etale.Kaehler
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Mathlib.RingTheory.Etale.Field
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_isTraceDiff_traceDiff
 
 set_option autoImplicit false

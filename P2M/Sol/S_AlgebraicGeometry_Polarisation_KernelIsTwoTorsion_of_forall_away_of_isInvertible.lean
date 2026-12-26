@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_KernelIsTwoTorsion_of_forall_away_of_isInvertible
 
 set_option autoImplicit false
@@ -176,7 +181,7 @@ theorem locIsoOnBase_of_forall_away
   have hinj : Function.Injective ιi.base := ιi.isOpenEmbedding.injective
   have hgw : ∀ z, f.base ((g i).base z) = ιi.base ((f' i).base z) := fun z => by
     have := congrArg (fun φ => φ.base z) (hg i).w
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
+    simp only [Scheme.Hom.comp_base] at this
     exact this
   have hrange : Set.range (((f' i) ⁻¹ᵁ U').ι ≫ g i).base = Set.range (f ⁻¹ᵁ U).ι.base := by
     rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Scheme.Opens.range_ι, Scheme.Opens.range_ι]
@@ -254,7 +259,7 @@ theorem solution
     intro i
     have hc : (ψ i).comp (algebraMap S (Localization.Away (r i))) = (algebraMap R (Localization.Away (s i))).comp φ := by
       ext a
-      simp [s, ψ, Localization.awayMap, IsLocalization.Away.map, IsLocalization.map_eq]
+      simp [s, ψ, Localization.awayMap, IsLocalization.Away.map]
     calc t' i ≫ ι i = Spec.map (CommRingCat.ofHom ((ψ i).comp (algebraMap S (Localization.Away (r i))))) := by
           rw [CommRingCat.ofHom_comp, Spec.map_comp]
       _ = Spec.map (CommRingCat.ofHom ((algebraMap R (Localization.Away (s i))).comp φ)) := by rw [hc]

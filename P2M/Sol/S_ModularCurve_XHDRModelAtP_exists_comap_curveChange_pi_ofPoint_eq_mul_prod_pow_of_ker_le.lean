@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Theorems.Thm_ModularCurve_XHDRModelAtP_isFinite_flat_finrank_pi
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_flat_subschemeIota_mul_comp_of_isInvertible
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I_ofPoint_of_range_subset
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_sections_comap_genericFibre_ofPoint_pi_eq_mul_prod_pow
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_schemeHomOver_comp_one_frob_placeOfPoint_eq_of_comp_pi_eq_of_ne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_isFinite_flat_finrank_pi
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_flat_subschemeIota_mul_comp_of_isInvertible
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I_ofPoint_of_range_subset
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_sections_comap_genericFibre_ofPoint_pi_eq_mul_prod_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_comap_curveChange_pi_ofPoint_eq_mul_prod_pow_of_ker_le
 attribute [-instance] kmfloorsGlue_int_three_isPrime kmfloorsGlue_int_bot_isPrime ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module
 attribute [-instance] CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero
@@ -77,8 +81,7 @@ open scoped nonZeroDivisors
 
 theorem valuation_natCast_eq_one_of_not_dvd (A : ValuationSubring (AlgebraicClosure ℚ)) (p : ℕ) [hp : Fact p.Prime]
     (hA : A.LiesOverPrime p) (n : ℕ) (hn : ¬ p ∣ n) : A.valuation ((n : AlgebraicClosure ℚ)) = 1 := by
-  have hle : A.valuation ((n : AlgebraicClosure ℚ)) ≤ 1 := by
-    simpa using A.valuation_le_one (n : A)
+  have hle : A.valuation ((n : AlgebraicClosure ℚ)) ≤ 1 := A.valuation_le_one (n : A)
   refine le_antisymm hle (not_lt.1 fun hlt => ?_)
 
   have hcop : Nat.Coprime n p := (Nat.coprime_comm.1 ((Nat.Prime.coprime_iff_not_dvd hp.out).2 hn))
@@ -91,10 +94,8 @@ theorem valuation_natCast_eq_one_of_not_dvd (A : ValuationSubring (AlgebraicClos
     have := congrArg (fun z : ℤ => (z : AlgebraicClosure ℚ)) hbez
     push_cast at this
     exact this
-  have hva : A.valuation ((Nat.gcdA n p : AlgebraicClosure ℚ)) ≤ 1 := by
-    simpa using A.valuation_le_one ((Nat.gcdA n p : ℤ) : A)
-  have hvb : A.valuation ((Nat.gcdB n p : AlgebraicClosure ℚ)) ≤ 1 := by
-    simpa using A.valuation_le_one ((Nat.gcdB n p : ℤ) : A)
+  have hva : A.valuation ((Nat.gcdA n p : AlgebraicClosure ℚ)) ≤ 1 := A.valuation_le_one ((Nat.gcdA n p : ℤ) : A)
+  have hvb : A.valuation ((Nat.gcdB n p : AlgebraicClosure ℚ)) ≤ 1 := A.valuation_le_one ((Nat.gcdB n p : ℤ) : A)
   have : A.valuation (1 : AlgebraicClosure ℚ) < 1 := by
     rw [h1]
     refine lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt ?_ ?_)
@@ -133,10 +134,10 @@ theorem away_natCast_of_liesOverPrime (A : ValuationSubring (AlgebraicClosure �
     obtain ⟨w, hw⟩ := IsIntegrallyClosed.isIntegral_iff.mp hintA
 
     obtain ⟨e, n', hn', hfac⟩ := Nat.exists_eq_pow_mul_and_not_dvd (Int.natAbs_ne_zero.2 hm0) p hp.out.ne_one
-    have hn'0 : n' ≠ 0 := by rintro rfl; exact hm0 (Int.natAbs_eq_zero.1 (by simpa using hfac))
+    have hn'0 : n' ≠ 0 := by rintro rfl; exact hm0 (Int.natAbs_eq_zero.1 (hfac))
 
     have hvn : A.valuation ((n' : AlgebraicClosure ℚ)) = 1 := valuation_natCast_eq_one_of_not_dvd A p hA n' hn'
-    have hn'mem : (n' : AlgebraicClosure ℚ) ∈ A := by simpa using (n' : A).2
+    have hn'mem : (n' : AlgebraicClosure ℚ) ∈ A := (n' : A).2
     have hunit : IsUnit (⟨(n' : AlgebraicClosure ℚ), hn'mem⟩ : A) :=
       (A.valuation_eq_one_iff ⟨(n' : AlgebraicClosure ℚ), hn'mem⟩).2 hvn
     obtain ⟨un, hun⟩ := hunit
@@ -159,9 +160,9 @@ theorem away_natCast_of_liesOverPrime (A : ValuationSubring (AlgebraicClosure �
         have := congrArg (fun x : A => (x : AlgebraicClosure ℚ)) (un.inv_mul)
         beta_reduce at this
         rw [hun] at this
-        simpa using this
+        exact this
       exact eq_inv_of_mul_eq_one_left h1
-    simp only [map_natCast, map_mul, map_intCast]
+    simp only [map_natCast, map_intCast]
     show z * (p : AlgebraicClosure ℚ) ^ e = (w : AlgebraicClosure ℚ) * (sgn : AlgebraicClosure ℚ) * (((un⁻¹ : Aˣ) : A) : AlgebraicClosure ℚ)
     rw [hinv]
     have hwz : (w : AlgebraicClosure ℚ) = (m : AlgebraicClosure ℚ) * z := hw

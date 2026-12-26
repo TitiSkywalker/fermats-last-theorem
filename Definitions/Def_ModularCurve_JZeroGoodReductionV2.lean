@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_SpecializationWitness
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_EllipticCurve_FrobeniusTrace
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ModularCurve_SpecializationWitness
+public import Definitions.Def_ModularCurve_JqCoeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

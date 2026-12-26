@@ -1,8 +1,12 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-import Mathlib.Data.Int.ModEq
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+public import Mathlib.Data.Int.ModEq
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_eq_shortModel
 
 open WeierstrassCurve

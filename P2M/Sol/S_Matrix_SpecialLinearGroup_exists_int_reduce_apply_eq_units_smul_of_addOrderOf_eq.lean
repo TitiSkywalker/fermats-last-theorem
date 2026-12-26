@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_CohCarrier_exists_bottomRow_eq_and_torsionOrbit_bottomRow_eq_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_CohCarrier_exists_bottomRow_eq_and_torsionOrbit_bottomRow_eq_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_SpecialLinearGroup_exists_int_reduce_apply_eq_units_smul_of_addOrderOf_eq
 
 set_option autoImplicit false
@@ -34,7 +39,7 @@ theorem solution
       ![((g 1 0 : ℤ) : ZMod m), ((g 1 1 : ℤ) : ZMod m)] := by
     intro g
     ext j
-    fin_cases j <;> simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, E, hφ]
+    fin_cases j <;> simp [Matrix.vecMul, dotProduct, E, hφ]
   have hEδ : Matrix.vecMul E (φ δ : Matrix (Fin 2) (Fin 2) (ZMod m)) = Wv := by
     rw [hE, hδ1, hδ2]
   have hED : Matrix.vecMul E (φ D : Matrix (Fin 2) (Fin 2) (ZMod m)) = (a : ZMod m) • E := by
@@ -56,11 +61,11 @@ theorem solution
   refine ⟨Matrix.SpecialLinearGroup.transpose γ', ?_, ?_⟩
   · have h0 := congrFun hW 0
     simp only [Matrix.vecMul, dotProduct, Fin.sum_univ_two, Wv, Pi.smul_apply, smul_eq_mul,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, hφ] at h0
+      Matrix.cons_val_zero, Matrix.cons_val_one, hφ] at h0
     simp only [Matrix.SpecialLinearGroup.coe_transpose, Matrix.transpose_apply]
     linear_combination h0
   · have h1 := congrFun hW 1
     simp only [Matrix.vecMul, dotProduct, Fin.sum_univ_two, Wv, Pi.smul_apply, smul_eq_mul,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, hφ] at h1
+      Matrix.cons_val_zero, Matrix.cons_val_one, hφ] at h1
     simp only [Matrix.SpecialLinearGroup.coe_transpose, Matrix.transpose_apply]
     linear_combination h1

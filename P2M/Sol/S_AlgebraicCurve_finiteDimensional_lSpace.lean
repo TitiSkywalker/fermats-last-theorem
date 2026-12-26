@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_finiteDimensional_lSpace
 
 set_option autoImplicit false
@@ -373,7 +379,7 @@ theorem finrank_adeleBdd_quotient [IsCurveOver K F] {D₁ D₂ : Divisor K F} (h
       have hE'nn : 0 ≤ Divisor.degree (D₂' - D₁) := Divisor.degree_nonneg_of_nonneg
         (fun v => by rw [Finsupp.sub_apply]; have := h12' v; omega)
       have hdegdiff : Divisor.degree (D₂' - D₁) = Divisor.degree (D₂ - D₁) - P.deg := by
-        simp only [hD₂', map_sub, Divisor.degree_single, one_mul]; ring
+        simp only [hD₂', map_sub, Divisor.degree_single]; ring
 
       have hmlt : (Divisor.degree (D₂' - D₁)).toNat < m := by rw [← hm]; omega
       obtain ⟨hfin', hrank'⟩ := IH _ hmlt D₁ D₂' h12' rfl

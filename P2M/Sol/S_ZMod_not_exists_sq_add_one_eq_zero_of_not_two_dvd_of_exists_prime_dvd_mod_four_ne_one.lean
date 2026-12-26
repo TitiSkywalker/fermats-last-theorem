@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ZMod_prime_dvd_eq_two_or_mod_four_eq_one_of_sq_add_one_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ZMod_prime_dvd_eq_two_or_mod_four_eq_one_of_sq_add_one_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ZMod_not_exists_sq_add_one_eq_zero_of_not_two_dvd_of_exists_prime_dvd_mod_four_ne_one
 
 set_option autoImplicit false

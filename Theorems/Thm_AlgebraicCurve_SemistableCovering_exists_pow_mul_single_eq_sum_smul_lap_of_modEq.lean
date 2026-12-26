@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_SemistableCovering_exists_pow_mul_single_eq_sum_smul_lap_of_modEq
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_SemistableCovering_exists_pow_mul_single_eq_sum_smul_lap_of_modEq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

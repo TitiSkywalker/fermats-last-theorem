@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_eq_zero_of_summable_norm_mul_zpow_of_forall_tsum_mul_zpow_eq_zero
 
 set_option autoImplicit false
@@ -69,7 +75,7 @@ theorem solution
     intro m
     rw [circleIntegral, ← intervalIntegral.integral_const_mul]
     refine intervalIntegral.integral_congr fun θ _ => ?_
-    simp only [hF, sub_zero, smul_eq_mul]
+    simp only [sub_zero, smul_eq_mul]
     rw [zpow_add₀ (hzθ θ)]
     ring
   have hval : ∀ m, (∫ θ in (0 : ℝ)..2 * π, F m θ) = if m = n then e n * (2 * π * I) else 0 := by
@@ -99,7 +105,7 @@ theorem solution
   set bound : ℤ → ℝ → ℝ := fun m _ => r * r ^ (-n - 1) * b m with hbound
   have hFle : ∀ m (θ : ℝ), ‖F m θ‖ ≤ bound m θ := by
     intro m θ
-    simp only [hF, hbound, norm_smul, deriv_circleMap, norm_mul, norm_I, mul_one, norm_zpow, hnθ θ]
+    simp only [hF, norm_smul, deriv_circleMap, norm_mul, norm_I, mul_one, norm_zpow, hnθ θ]
     have h1 : ‖e m‖ * r ^ m ≤ b m := by
       simpa only [norm_mul, norm_zpow, hnθ θ] using hdom (circleMap 0 r θ) (hnθ θ) m
     have h2 : 0 ≤ r * r ^ (-n - 1) := mul_nonneg hr.le (zpow_nonneg hr.le _)
@@ -109,7 +115,7 @@ theorem solution
     intro θ
     have := ((hsum (circleMap 0 r θ) (hnθ θ)).mul_left ((circleMap 0 r θ) ^ (-n - 1))).const_smul
       (deriv (circleMap 0 r) θ)
-    simpa only [hF, mul_zero, smul_zero] using this
+    simpa only [mul_zero, smul_zero] using this
   have hDC := intervalIntegral.hasSum_integral_of_dominated_convergence (μ := volume) (a := 0) (b := 2 * π)
     (f := fun _ => (0 : ℂ)) bound hFmeas
     (fun m => ae_of_all _ fun θ _ => hFle m θ)
@@ -123,5 +129,5 @@ theorem solution
   simp only [intervalIntegral.integral_zero] at hDC
   have h := hseries.unique hDC
   have h2 : (2 * π * I : ℂ) ≠ 0 := by
-    simp [Real.pi_ne_zero, I_ne_zero]
+    simp [Real.pi_ne_zero]
   exact (mul_eq_zero.mp h).resolve_right h2

@@ -1,9 +1,15 @@
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_JZeroTorsionFinite
-import Definitions.Def_ModularCurve_EisensteinIdeal
-import P2M.Util
-import P2M.Sol.S_ModularCurve_eisensteinQuotientRational_closure_locallyTorsion_isTorsion_heckeModuleBar
+module
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ModularCurve_JZeroTorsionFinite
+public import Definitions.Def_ModularCurve_EisensteinIdeal
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_eisensteinQuotientRational_closure_locallyTorsion_isTorsion_heckeModuleBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open ModularCurve AlgebraicCurve
 theorem ModularCurve.eisensteinQuotientRational_closure_locallyTorsion_isTorsion_heckeModuleBar
     (p : ℕ) [Fact p.Prime] (hcomm : HeckeOperatorsCommuteBar p)

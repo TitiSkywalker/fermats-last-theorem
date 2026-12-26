@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_exists_extend_forall_apply_mul_of_injective
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ theorem solution
   let T' : W →ₗ[ℂ] (G → ℂ) :=
     { toFun := fun v x => ℓ (sec x) (ρ (kof x) v)
       map_add' := fun v w => by funext x; simp only [map_add, Pi.add_apply]
-      map_smul' := fun c v => by funext x; simp only [map_smul, smul_eq_mul, Pi.smul_apply, RingHom.id_apply] }
+      map_smul' := fun c v => by funext x; simp only [map_smul, Pi.smul_apply, RingHom.id_apply] }
   refine ⟨T', ?_, ?_⟩
   · intro k v x
     show ℓ (sec x) (ρ (kof x) (ρ k v)) = ℓ (sec (x * ι k)) (ρ (kof (x * ι k)) v)

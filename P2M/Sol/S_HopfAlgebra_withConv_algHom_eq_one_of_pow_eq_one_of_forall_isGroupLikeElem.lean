@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_withConv_algHom_eq_one_of_pow_eq_one_of_forall_isGroupLikeElem
 
 set_option autoImplicit false
@@ -160,7 +166,7 @@ noncomputable def rhoHom : WithConv (H →ₗ[k] k) →* Module.End k H where
 
 theorem counit_rho (ξ : H →ₗ[k] k) (a : H) : Coalgebra.counit (rho k H ξ a) = ξ a := by
   rw [rho_apply_repr _ (ℛ k a), map_sum]
-  simp only [map_smul, smul_eq_mul]
+  simp only [map_smul]
   have h := sum_counit_smul (R := k) (ℛ k a)
   calc ∑ i ∈ (ℛ k a).index, ξ ((ℛ k a).right i) * Coalgebra.counit ((ℛ k a).left i)
       = ξ (∑ i ∈ (ℛ k a).index, Coalgebra.counit (R := k) ((ℛ k a).left i) • (ℛ k a).right i) := by
@@ -248,7 +254,7 @@ theorem exists_isGroupLikeElem_of_common_eigenvector {w : H} (hw : w ≠ 0)
   have h3 : w ⊗ₜ[k] (Coalgebra.comul (R := k) b - b ⊗ₜ[k] b) = 0 := by
     rw [TensorProduct.tmul_sub, hco, sub_self]
   have h4 := congrArg (fun t => TensorProduct.lid k _ (LinearMap.rTensor _ θ t)) h3
-  simp only [LinearMap.rTensor_tmul, TensorProduct.lid_tmul, hθ, one_smul, map_zero] at h4
+  simp only [LinearMap.rTensor_tmul, TensorProduct.lid_tmul, hθ, one_smul] at h4
   exact (sub_eq_zero.mp h4)
 
 theorem main [IsAlgClosed k] [Coalgebra.IsCocomm k H]
@@ -318,7 +324,7 @@ theorem main [IsAlgClosed k] [Coalgebra.IsCocomm k H]
     have hTm : T ^ m = 1 := by
       rw [Module.End.pow_restrict m hWst]
       ext ⟨x, hx⟩
-      simp [LinearMap.restrict_apply, hRm]
+      simp [hRm]
 
     have hsep : Squarefree (Polynomial.X ^ m - Polynomial.C (1 : k)) :=
       (Polynomial.separable_X_pow_sub_C (1 : k) hm one_ne_zero).squarefree
@@ -337,7 +343,7 @@ theorem main [IsAlgClosed k] [Coalgebra.IsCocomm k H]
       have hRx : R (x : H) = (ν + 1) • (x : H) := by
         have h2 : ((T x : W) : H) = R x := rfl
         have h3 : (((T - algebraMap k (Module.End k W) 1) x : W) : H) = R x - x := by
-          simp [LinearMap.sub_apply, h2]
+          simp [h2]
         have h4 : (((T - algebraMap k (Module.End k W) 1) x : W) : H) = ν • (x : H) := by
           rw [happ]; rfl
         rw [add_smul, one_smul, ← h4, h3, sub_add_cancel]
@@ -347,7 +353,7 @@ theorem main [IsAlgClosed k] [Coalgebra.IsCocomm k H]
       have := (sub_eq_zero (a := T)).mp hT1
       rw [this, map_one]
     have := LinearMap.congr_fun hT ⟨a, self_mem_orbit a⟩
-    simpa [T, LinearMap.restrict_apply, Subtype.ext_iff] using this
+    simpa [T, LinearMap.restrict_apply] using this
 
   apply WithConv.ofConv_injective
   apply AlgHom.ext
@@ -356,7 +362,7 @@ theorem main [IsAlgClosed k] [Coalgebra.IsCocomm k H]
   rw [hRψ, counit_rho] at h
   change φ a = (1 : WithConv (H →ₐ[k] k)) a
   rw [AlgHom.convOne_apply]
-  simpa using h
+  exact h
 
 end Rho
 

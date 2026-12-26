@@ -1,14 +1,17 @@
-import Definitions.Def_NumberField_NormPowChar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Theorems.Thm_NumberField_TateGlobal_ite_isUnramifiedCharAt_normPowChar_apply_uniformizerIdele_eq_absNorm_cpow_neg
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
-import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
-import Theorems.Thm_NumberField_TateGlobal_not_tendsto_partialEulerProduct_nhds_zero_of_isUnitaryChar
-import Theorems.Thm_NumberField_TateGlobal_exists_meromorphicOn_analyticAt_one_eq_partialEulerProduct_of_ne_one
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_NumberField_NormPowChar
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Theorems.Thm_NumberField_TateGlobal_ite_isUnramifiedCharAt_normPowChar_apply_uniformizerIdele_eq_absNorm_cpow_neg
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
+public import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
+public import Theorems.Thm_NumberField_TateGlobal_not_tendsto_partialEulerProduct_nhds_zero_of_isUnitaryChar
+public import Theorems.Thm_NumberField_TateGlobal_exists_meromorphicOn_analyticAt_one_eq_partialEulerProduct_of_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_exists_tendsto_punctured_ne_zero_of_eq_partialEulerProduct
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero LanglandsTunnell.ArchPlace.complexTestFun_zero_apply LanglandsTunnell.ArchPlace.norm_anglePhase LanglandsTunnell.ArchPlace.realTestFun_zero_apply NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
@@ -261,7 +264,7 @@ private theorem not_tendsto_inv_tprod_one_sub_localChar_nhds_zero (χ : (AdeleRi
       (∏' v : {v // v ∉ S},
         (1 - ((localChar χ v.1 (ϖ v.1) : ℂˣ) : ℂ) * ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-(σ : ℂ))))⁻¹
         = ∏' v, f σ v := fun σ hσ => by
-    have hre : 1 < ((σ : ℂ)).re := by simpa using hσ
+    have hre : 1 < ((σ : ℂ)).re := hσ
     exact inv_tprod_eq_tprod_inv (hmul _ hre) (hne _ hre)
   have Hf : Tendsto (fun σ => ∏' v, f σ v) (𝓝[>] (1 : ℝ)) (𝓝 0) := by
     refine H.congr' ?_
@@ -271,12 +274,12 @@ private theorem not_tendsto_inv_tprod_one_sub_localChar_nhds_zero (χ : (AdeleRi
   set s : Finset {v // v ∉ S} := R.subtype (fun v => v ∉ S) with hs_def
   have hagree : ∀ σ : ℝ, ∀ v ∉ s, f σ v = g σ v := fun σ v hv => by
     have hvR : v.1 ∉ R := fun h => hv (Finset.mem_subtype.2 h)
-    simp only [hf_def, hg_def, hz_def, hz'_def]
+    simp only [hf_def, hz_def, hz'_def]
     rw [coe_localChar_eq_ite_of_isUnramifiedCharAt (hR v.1 hvR) (ϖ v.1) (hϖ v.1)]
 
   have hsplit : ∀ σ : ℝ, 1 < σ →
       (∏' v, g σ v) = (∏' v, f σ v) * ((∏ v ∈ s, g σ v) / ∏ v ∈ s, f σ v) := fun σ hσ => by
-    have hre : 1 < ((σ : ℂ)).re := by simpa using hσ
+    have hre : 1 < ((σ : ℂ)).re := hσ
     exact (hmul _ hre).tsum_congr_cofinite₀
       (fun v _ => inv_ne_zero (one_sub_mul_cpow_ne_zero v.1 (hz1 v) (zero_lt_one.trans hσ))) (hagree σ)
 
@@ -311,7 +314,7 @@ private theorem apply_one_ne_zero_of_analyticAt_of_eq_inv_tprod (χ : (AdeleRing
     rw [h0] at hc
     exact hc.comp hcast
   refine hL.congr' ?_
-  filter_upwards [self_mem_nhdsWithin] with σ (hσ : (1 : ℝ) < σ) using hLE _ (by simpa using hσ)
+  filter_upwards [self_mem_nhdsWithin] with σ (hσ : (1 : ℝ) < σ) using hLE _ (hσ)
 
 private theorem exists_tendsto_punctured_ne_zero_of_exists_continuation (S : Finset (HeightOneSpectrum (𝓞 K)))
     (ϖ : (v : HeightOneSpectrum (𝓞 K)) → (v.adicCompletion K)ˣ)

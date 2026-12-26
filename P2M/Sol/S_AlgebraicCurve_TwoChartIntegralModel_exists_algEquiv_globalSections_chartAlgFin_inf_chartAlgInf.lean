@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_algEquiv_globalSections_chartAlgFin_inf_chartAlgInf
 
 set_option autoImplicit false
@@ -40,14 +46,14 @@ theorem eMid_fFin (a : Γ(XFin R F j, ⊤)) :
     (eMid R F j).hom ((fFin R F j).appTop a) = inclFin R F j ((eFin R F j).hom a) := by
   have h := Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (inclFin R F j).toRingHom)
   have h2 := congrArg (fun φ => φ.hom a) h
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h2
+  simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at h2
   exact h2
 
 theorem eMid_fInf (a : Γ(XInf R F j, ⊤)) :
     (eMid R F j).hom ((fInf R F j).appTop a) = inclInf R F j ((eInf R F j).hom a) := by
   have h := Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (inclInf R F j).toRingHom)
   have h2 := congrArg (fun φ => φ.hom a) h
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h2
+  simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at h2
   exact h2
 
 theorem coe_res_eq (s : Γ(AlgebraicCurve.TwoChartIntegralModel R F j, ⊤)) :

@@ -1,7 +1,13 @@
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import P2M.Util
-import P2M.Sol.S_QuaternionAlgebra_denom_smul_qmPeriodMap_smul_eq_and_denom_smul_qmPeriodLattice_smul_eq
+module
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import P2M.Util
+public import P2M.Sol.S_QuaternionAlgebra_denom_smul_qmPeriodMap_smul_eq_and_denom_smul_qmPeriodLattice_smul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,12 +1,15 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Theorems.Thm_ValuationSubring_exists_ringEquiv_comap_of_range_eq_inter
-import Theorems.Thm_HenselianLocalRing_exists_isPrimitiveRoot_of_pow_sq_sub_one_eq
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Theorems.Thm_ValuationSubring_exists_ringEquiv_comap_of_range_eq_inter
+public import Theorems.Thm_HenselianLocalRing_exists_isPrimitiveRoot_of_pow_sq_sub_one_eq
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_admissible_smallConstants_of_descentBase
 
 set_option autoImplicit false
@@ -210,7 +213,7 @@ theorem solution
 
   have hιloc : ∀ a : A₀, a ∈ maximalIdeal A₀ ↔ ι a ∈ maximalIdeal ↥A := by
     intro a
-    simp only [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
+    simp only [IsLocalRing.mem_maximalIdeal]
     exact ⟨fun h hu => h (IsLocalHom.map_nonunit a hu), fun h hu => h (hu.map ι)⟩
   have hker : ∀ a ∈ maximalIdeal A₀, ((residue ↥A).comp ι) a = 0 := fun a ha => by
     rw [RingHom.comp_apply, residue_eq_zero_iff]; exact (hιloc a).mp ha

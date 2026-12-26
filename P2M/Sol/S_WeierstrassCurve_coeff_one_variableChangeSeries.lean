@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangeSeries
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangeSeries
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_coeff_one_variableChangeSeries
 
 set_option autoImplicit false
@@ -12,7 +18,7 @@ theorem solution
   rw [PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ
     (fun i j => PowerSeries.coeff i (PowerSeries.C (C.u : R) * (PowerSeries.X - PowerSeries.C C.r * W.formalW)) *
       PowerSeries.coeff j ((W.variableChangeDenom C).invOfUnit 1)) 1]
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, Nat.sub_zero, Nat.sub_self]
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, Nat.sub_zero]
   rw [PowerSeries.coeff_zero_eq_constantCoeff_apply ((W.variableChangeDenom C).invOfUnit 1),
     PowerSeries.constantCoeff_invOfUnit, inv_one, Units.val_one, mul_one]
-  simp [PowerSeries.coeff_C_mul, W.constantCoeff_formalW, W.coeff_formalW_one, PowerSeries.coeff_X]
+  simp [PowerSeries.coeff_C_mul, W.constantCoeff_formalW, W.coeff_formalW_one]

@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateDimensionShift
-import Definitions.Def_GroupCohomology_SplittingModule
-import P2M.Util
-import P2M.Sol.S_Rep_nonempty_augShortComplex_iso_dimShiftDown
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateDimensionShift
+public import Definitions.Def_GroupCohomology_SplittingModule
+public import P2M.Util
+public import P2M.Sol.S_Rep_nonempty_augShortComplex_iso_dimShiftDown
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 universe u

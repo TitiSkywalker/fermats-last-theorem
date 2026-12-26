@@ -1,5 +1,11 @@
-import Mathlib.Algebra.Module.LocalizedModule.Basic
-import P2M.Util
+module
+public import Mathlib.Algebra.Module.LocalizedModule.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaLemma_injective_of_ker_le_torsion
 
 set_option autoImplicit false

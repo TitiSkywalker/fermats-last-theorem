@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kwZeroSect_comp_projMap_of_isVariableChangeHom
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ def chartEval (e : A →+* T) (f : A) (he : IsUnit (e f)) : Away 𝒜 f →+* T 
 lemma chartEval_mk (e : A →+* T) {f : A} {d : ℕ} (hf : f ∈ 𝒜 d) (he : IsUnit (e f)) (v : T)
     (hv : e f * v = 1) (n : ℕ) (a : A) (ha : a ∈ 𝒜 (n • d)) :
     chartEval 𝒜 e f he (Away.mk 𝒜 hf n a ha) = e a * v ^ n := by
-  simp only [chartEval, RingHom.comp_apply, HomogeneousLocalization.algebraMap_apply, Away.val_mk]
+  simp only [chartEval, RingHom.comp_apply, HomogeneousLocalization.algebraMap_apply]
   exact Localization.awayLift_mk e f a v hv n
 
 lemma chartEval_comp_awayMap (e : A →+* T) {f g x : A} {m' : ℕ} (g_deg : g ∈ 𝒜 m') (hx : x = f * g)

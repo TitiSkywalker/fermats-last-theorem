@@ -1,10 +1,13 @@
-import Mathlib.Analysis.Convolution
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.Analysis.InnerProductSpace.Symmetric
-import Mathlib.Analysis.Normed.Operator.Mul
-import P2M.Util
-import P2M.Sol.S_MeasureTheory_L2_convolutionCLM_isSymmetric_of_conj_neg
+module
+public import Mathlib.Analysis.Convolution
+public import Mathlib.MeasureTheory.Function.L2Space
+public import P2M.Util
+public import P2M.Sol.S_MeasureTheory_L2_convolutionCLM_isSymmetric_of_conj_neg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped Convolution
 theorem MeasureTheory.L2.convolutionCLM_isSymmetric_of_conj_neg

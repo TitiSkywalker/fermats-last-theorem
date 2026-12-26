@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_adj_min_le_v_apply_le_max_of_isUnit
 
 set_option autoImplicit false
@@ -855,6 +861,6 @@ theorem solution
       congrArg _ (Subtype.ext hy'pt)
     rw [e1, e2]
     have hpp : Valued.v (algebraMap K₀ K (algebraMap R K₀ ϖ)) = p := rfl
-    exact between_of_monomial_law hp0 hp1 hCP hCQ (by simpa using ha) hb hc hpy hy1
+    exact between_of_monomial_law hp0 hp1 hCP hCQ (ha) hb hc hpy hy1
 
 end

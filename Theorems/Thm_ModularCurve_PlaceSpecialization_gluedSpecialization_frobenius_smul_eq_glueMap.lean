@@ -1,18 +1,23 @@
-import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ValuationSubring_ReduceAt
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_PlaceSpecialization
-import Definitions.Def_ModularCurve_GlueData
-import P2M.Util
-import P2M.Sol.S_ModularCurve_PlaceSpecialization_gluedSpecialization_frobenius_smul_eq_glueMap
+module
+public import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_ModularCurve_PlaceSpecialization
+public import Definitions.Def_ModularCurve_GlueData
+public import P2M.Sol.S_ModularCurve_PlaceSpecialization_gluedSpecialization_frobenius_smul_eq_glueMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] ModularCurve.SpecializationWitnessData.addCommGroup ModularCurve.CommutingHeckeFamily.commRing_adjoin
 attribute [-simp] ModularCurve.coe_heckeBetaC AlgebraicCurve.Divisor.coe_degZeroEnd ModularCurve.coe_heckeAlphaC ModularCurve.CommutingHeckeFamily.mk.injEq ModularCurve.SpecializationWitnessData.mk.sizeOf_spec ModularCurve.SpecializationWitnessData.mk.injEq ModularCurve.CommutingHeckeFamily.mk.sizeOf_spec
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 

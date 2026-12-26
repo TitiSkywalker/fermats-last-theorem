@@ -1,20 +1,22 @@
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import Definitions.Def_ModularCurve_ModuliPoint
-import Definitions.Def_WeierstrassCurve_MapPoint
-import Definitions.Def_ModularCurve_ModuliPointMap
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_finite_setOf_ord_jGeomGen_sub_pos
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
-import Theorems.Thm_AlgebraicCurve_Place_ord_restrictAlong_eq_natCard_algHom_of_isGalois
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import Theorems.Thm_ModularCurve_exists_frobeniusSemilinear_torsionModel_ofJ_univ
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
+public import Definitions.Def_ModularCurve_ModuliPoint
+public import Definitions.Def_WeierstrassCurve_MapPoint
+public import Definitions.Def_ModularCurve_ModuliPointMap
+public import Definitions.Def_ModularCurve_X0ModL
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
+public import Theorems.Thm_ModularCurve_finite_setOf_ord_jGeomGen_sub_pos
+public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
+public import Theorems.Thm_AlgebraicCurve_Place_ord_restrictAlong_eq_natCard_algHom_of_isGalois
+public import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_exists_frobeniusSemilinear_torsionModel_ofJ_univ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_orbitMap_places_moduliPoint_arithFrobC_compat_univ
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_nodeEquivOfPlaces_apply ModularCurve.widthOfPlaces_mk ModularCurve.smulNodePairEmb_apply ModularCurve.card_nodePairsOfPlaces ModularCurve.smulNodePair_snd ModularCurve.smulNodePair_fst ModularCurve.coe_nodeEquivOfPlaces_symm_apply AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one
@@ -81,7 +83,7 @@ private theorem exists_generator_of_isAddCyclic_card (H : AddSubgroup A) (N : �
     constructor
     · intro hx
       obtain ⟨k, hk⟩ := mem_zmultiples_iff.mp (hg ⟨x, hx⟩)
-      exact mem_zmultiples_iff.mpr ⟨k, by simpa using congrArg Subtype.val hk⟩
+      exact mem_zmultiples_iff.mpr ⟨k, congrArg Subtype.val hk⟩
     · intro hx
       obtain ⟨k, hk⟩ := mem_zmultiples_iff.mp hx
       rw [← hk]
@@ -448,7 +450,7 @@ private theorem isAddCyclic_zmultiples {A : Type u} [AddCommGroup A] (g : A) :
     IsAddCyclic (AddSubgroup.zmultiples g) := by
   refine ⟨⟨g, AddSubgroup.mem_zmultiples g⟩, fun x => ?_⟩
   obtain ⟨k, hk⟩ := AddSubgroup.mem_zmultiples_iff.mp x.2
-  exact AddSubgroup.mem_zmultiples_iff.mpr ⟨k, Subtype.ext (by simpa using hk)⟩
+  exact AddSubgroup.mem_zmultiples_iff.mpr ⟨k, Subtype.ext (hk)⟩
 
 omit [NeZero N] in
 

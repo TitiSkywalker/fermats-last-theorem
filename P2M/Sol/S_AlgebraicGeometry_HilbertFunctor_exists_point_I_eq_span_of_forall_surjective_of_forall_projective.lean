@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
-import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
+public import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_HilbertFunctor_exists_point_I_eq_span_of_forall_surjective_of_forall_projective
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ theorem natCard_degree_eq (d : ℕ) : Nat.card {s : Fin (n + 1) →₀ ℕ // s.
         rw [Multiset.toFinsupp_toMultiset] at h1
         rw [Finsupp.degree_apply]
         have h2 : (t : Multiset (Fin (n + 1))).card = d := t.2
-        simpa [Finsupp.sum, h2] using h1.symm⟩
+        simpa [Finsupp.sum] using h1.symm⟩
       left_inv := fun s => by
         apply Subtype.ext
         simp
@@ -187,7 +193,7 @@ theorem solution
     intro d hd
     ext ⟨F, hF⟩
     have hF' : F.IsHomogeneous d := (MvPolynomial.mem_homogeneousSubmodule d F).mp hF
-    simp only [Submodule.mem_comap, Submodule.subtype_apply, Submodule.restrictScalars_mem, LinearMap.mem_ker]
+    simp only [Submodule.mem_comap, Submodule.subtype_apply, Submodule.restrictScalars_mem]
     constructor
     · intro hFI; exact (key d F hF' hFI).1 hd
     · intro h0; exact Ideal.subset_span ⟨d, hF', hd, h0⟩
@@ -197,7 +203,7 @@ theorem solution
     rw [eq_bot_iff]
     rintro ⟨F, hF⟩ hFI
     have hF' : F.IsHomogeneous d := (MvPolynomial.mem_homogeneousSubmodule d F).mp hF
-    simp only [Submodule.mem_comap, Submodule.subtype_apply, Submodule.restrictScalars_mem] at hFI
+    simp only [Submodule.mem_comap, Submodule.subtype_apply] at hFI
     rw [Submodule.mem_bot]
     exact Subtype.ext ((key d F hF' hFI).2 hd)
   have e_ge : ∀ d : ℕ, m ≤ d → Nonempty (piece (Ideal.span V) d ≃ₗ[A] N d) := fun d hd =>

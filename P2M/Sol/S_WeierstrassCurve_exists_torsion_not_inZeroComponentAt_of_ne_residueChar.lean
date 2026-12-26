@@ -1,14 +1,15 @@
-import Theorems.Thm_WeierstrassCurve_exists_reduction_inZeroComponentAt
-import Theorems.Thm_WeierstrassCurve_mem_valuationSubring_of_nsmul_eq_zero_of_liesOverPrime
-import Theorems.Thm_WeierstrassCurve_Affine_Point_finite_and_ncard_torsion_le_of_isNode
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import P2M.Util
+module
+public import Theorems.Thm_WeierstrassCurve_exists_reduction_inZeroComponentAt
+public import Theorems.Thm_WeierstrassCurve_mem_valuationSubring_of_nsmul_eq_zero_of_liesOverPrime
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_finite_and_ncard_torsion_le_of_isNode
+public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import Definitions.Def_FLTPrelim_Modularity
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_torsion_not_inZeroComponentAt_of_ne_residueChar
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -219,7 +220,7 @@ theorem solution (W : WeierstrassCurve ℤ) {q : ℕ} (hq : q.Prime) (hΔ : W.Δ
       red (n • (P : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point)) = n • red P := by
     intro n P
     induction n with
-    | zero => simpa using h0
+    | zero => exact h0
     | succ n ih =>
       rw [succ_nsmul, succ_nsmul, ← ih]
       refine hadd _ _ ?_ (hall P)

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_QAdicPlace
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isSeparable_adjoin_jq_extendScalars_full
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -59,7 +64,7 @@ theorem finiteDimensional_adjoin_coeffEmb_jq (L : Type*) [Field L] [Algebra ℚ 
     refine Finite.of_injective (fun d : ι => (⟨d.1, ?_⟩ : Fin (N + 1))) ?_
     · exact Nat.lt_succ_of_le (Nat.le_of_dvd (Nat.pos_of_ne_zero (NeZero.ne N)) d.2.1)
     · intro d d' h
-      exact Subtype.ext (by simpa using congrArg Fin.val h)
+      exact Subtype.ext (congrArg Fin.val h)
 
   let g : ι → laurentBaseChange L (modularFunctionFieldFull N) := fun d =>
     haveI : NeZero d.1 := ⟨d.2.2⟩
@@ -148,8 +153,7 @@ theorem solution (L : Type*) [Field L] [Algebra ℚ L] (N M : ℕ) [NeZero N] [N
     charZero_of_injective_algebraMap (algebraMap L _).injective
   haveI : PerfectField (IntermediateField.adjoin L ({algebraMap (laurentBaseChange L (modularFunctionFieldFull N)) (IntermediateField.extendScalars hle) ⟨coeffEmb L jq, coeffEmb_mem_laurentBaseChange L (jq_mem_full N)⟩} : Set (IntermediateField.extendScalars hle))) :=
     PerfectField.ofCharZero
-  haveI : FiniteDimensional (IntermediateField.adjoin L ({algebraMap (laurentBaseChange L (modularFunctionFieldFull N)) (IntermediateField.extendScalars hle) ⟨coeffEmb L jq, coeffEmb_mem_laurentBaseChange L (jq_mem_full N)⟩} : Set (IntermediateField.extendScalars hle))) (IntermediateField.extendScalars hle) := by
-    exact hfd
+  haveI : FiniteDimensional (IntermediateField.adjoin L ({algebraMap (laurentBaseChange L (modularFunctionFieldFull N)) (IntermediateField.extendScalars hle) ⟨coeffEmb L jq, coeffEmb_mem_laurentBaseChange L (jq_mem_full N)⟩} : Set (IntermediateField.extendScalars hle))) (IntermediateField.extendScalars hle) := hfd
   haveI : Algebra.IsAlgebraic (IntermediateField.adjoin L ({algebraMap (laurentBaseChange L (modularFunctionFieldFull N)) (IntermediateField.extendScalars hle) ⟨coeffEmb L jq, coeffEmb_mem_laurentBaseChange L (jq_mem_full N)⟩} : Set (IntermediateField.extendScalars hle))) (IntermediateField.extendScalars hle) :=
     Algebra.IsAlgebraic.of_finite _ _
   exact Algebra.IsAlgebraic.isSeparable_of_perfectField

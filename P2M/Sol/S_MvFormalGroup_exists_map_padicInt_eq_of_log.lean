@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_map_padicInt_eq_of_log
 
 set_option autoImplicit false
@@ -64,7 +70,7 @@ theorem coeff_subst_logType
   rw [finsum_eq_sum_of_support_subset φ hsupp,
     Finset.sum_image (fun x _ y _ h => single_pow_injective p h), Finset.sum_product]
   refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => ?_
-  simp only [φ, ι, hF3, hprod, smul_eq_mul]
+  simp only [φ, hF3, hprod, smul_eq_mul]
 
 end LogType
 
@@ -166,11 +172,11 @@ theorem exists_mvFormalGroup_map_eq (h : R →+* S) (hh : Function.Injective h)
     have hzB : ∀ s : Fin g ⊕ Fin g, ((Sum.elim
         (fun l => (X (Sum.inl l) : MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R))
         fun l => X (Sum.inr (Sum.inl l))) s).constantCoeff = 0 := by
-      rintro (l | l) <;> simp [constantCoeff_X]
+      rintro (l | l) <;> simp
     have hzC : ∀ s : Fin g ⊕ Fin g, ((Sum.elim
         (fun l => (X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R))
         fun l => X (Sum.inr (Sum.inr l))) s).constantCoeff = 0 := by
-      rintro (l | l) <;> simp [constantCoeff_X]
+      rintro (l | l) <;> simp
     have hB := hasSubst_of_constantCoeff_zero hzB
     have hC := hasSubst_of_constantCoeff_zero hzC
     have hA : HasSubst (Sum.elim
@@ -207,7 +213,7 @@ theorem exists_mvFormalGroup_map_eq (h : R →+* S) (hh : Function.Injective h)
           (fun l => (X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) S))
           fun l => X (Sum.inr (Sum.inr l)) := by
       funext s
-      rcases s with l | l <;> simp [map_X]
+      rcases s with l | l <;> simp
     have hAmap : (fun s => MvPowerSeries.map h ((Sum.elim
         (fun j => subst (Sum.elim
           (fun l => (X (Sum.inl l) : MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R))
@@ -227,7 +233,7 @@ theorem exists_mvFormalGroup_map_eq (h : R →+* S) (hh : Function.Injective h)
               (fun l => (X (Sum.inl l) : MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) S))
               fun l => X (Sum.inr (Sum.inl l))) (F.toPowerSeries j)
         rw [map_subst hB, hBmap, hΦ₀]
-      · simp [map_X]
+      · simp
     have hA'map : (fun s => MvPowerSeries.map h ((Sum.elim
         (fun j => (X (Sum.inl j) : MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R))
         fun j => subst (Sum.elim
@@ -240,7 +246,7 @@ theorem exists_mvFormalGroup_map_eq (h : R →+* S) (hh : Function.Injective h)
             fun l => X (Sum.inr (Sum.inr l))) (F.toPowerSeries j) := by
       funext s
       rcases s with j | j
-      · simp [map_X]
+      · simp
       · show MvPowerSeries.map h (subst (Sum.elim
             (fun l => (X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R))
             fun l => X (Sum.inr (Sum.inr l))) (Φ₀ j))
@@ -335,7 +341,7 @@ theorem pow_mul_logCoeff_mem (k : ℕ) (i j : Fin d) :
                   (⇑(sigK p d))^[m + 1] (a (k - m) l j) := by
           have h := congrArg (fun M => M i j) (h2 k)
           simp only [Matrix.smul_apply, smul_eq_mul, Matrix.sum_apply,
-            Matrix.mul_apply, Matrix.of_apply, Matrix.map_apply, hcoe] at h
+            Matrix.of_apply, Matrix.map_apply, hcoe] at h
           exact h
         have hpush : ∀ (n : ℕ) (y : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)),
             (p : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)) ^ k * (⇑(sigK p d))^[n] y = (⇑(sigK p d))^[n] ((p : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)) ^ k * y) := by
@@ -516,7 +522,7 @@ theorem p_mul_logCoeff_entry (k : ℕ) (i j : Fin d) :
         = ⇑(sigK p d) := rfl
   have h := congrArg (fun M => M i j) (h2 k)
   simp only [Matrix.smul_apply, smul_eq_mul, Matrix.sum_apply,
-    Matrix.mul_apply, Matrix.of_apply, Matrix.map_apply, hcoe, ← RingHom.coe_pow] at h
+    Matrix.mul_apply, Matrix.of_apply, Matrix.map_apply, hcoe] at h
   exact h
 
 include h2 in

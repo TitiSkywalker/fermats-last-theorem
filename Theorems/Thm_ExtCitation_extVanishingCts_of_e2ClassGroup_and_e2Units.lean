@@ -1,7 +1,13 @@
-import Definitions.Def_ExtCitation_AdmissibleExtension_v2
-import Definitions.Def_ExtCitation_CyclotomicUnits
-import P2M.Util
-import P2M.Sol.S_ExtCitation_extVanishingCts_of_e2ClassGroup_and_e2Units
+module
+public import Definitions.Def_ExtCitation_AdmissibleExtension_v2
+public import Definitions.Def_ExtCitation_CyclotomicUnits
+public import P2M.Util
+public import P2M.Sol.S_ExtCitation_extVanishingCts_of_e2ClassGroup_and_e2Units
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 namespace ExtCitation
 open NumberField IsDedekindDomain JacobiSumStickelberger Stickelberger

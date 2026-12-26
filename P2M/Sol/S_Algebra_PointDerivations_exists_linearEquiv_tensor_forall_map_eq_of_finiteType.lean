@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_Algebra_PointDerivations
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_Algebra_PointDerivations
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_PointDerivations_exists_linearEquiv_tensor_forall_map_eq_of_finiteType
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ abbrev T : Type u := A ⧸ W ev
 
 theorem ev_algebraMap (hev : ev.comp (algebraMap k A) = RingHom.id k) (c : k) : ev (algebraMap k A c) = c := by
   have := congrArg (fun f : k →+* k => f c) hev
-  simpa using this
+  exact this
 
 theorem sub_mem_ker (hev : ev.comp (algebraMap k A) = RingHom.id k) (a : A) : a - algebraMap k A (ev a) ∈ RingHom.ker ev := by
   rw [RingHom.mem_ker, map_sub, ev_algebraMap ev hev, sub_self]
@@ -116,7 +122,7 @@ theorem finite_T (hev : ev.comp (algebraMap k A) = RingHom.id k) [Algebra.Finite
     have hsum : (∑ i : ↥s, ev (c ↑i) • (Submodule.Quotient.mk (↑i : A) : T ev)) =
         Submodule.Quotient.mk (∑ i ∈ s, algebraMap k A (ev (c i)) * i) := by
       rw [← Finset.sum_coe_sort s (fun i => algebraMap k A (ev (c i)) * i)]
-      simp only [← Algebra.smul_def, ← Submodule.Quotient.mk_smul]
+      simp only [← Algebra.smul_def]
       exact (map_sum ((W ev).mkQ) _ _).symm
     rw [hsum, Submodule.Quotient.eq]
     simp only [smul_eq_mul] at hc
@@ -152,7 +158,7 @@ theorem dualTensorHom_lTensor {M M' : Type u} [AddCommGroup M] [Module k M] [Add
   | zero => simp
   | tmul f m =>
     apply LinearMap.ext; intro t
-    simp [LinearMap.lTensor_tmul, dualTensorHom_apply, map_smul]
+    simp [dualTensorHom_apply, map_smul]
   | add x y hx hy =>
     rw [map_add, map_add, hx, hy, map_add, LinearMap.comp_add]
 

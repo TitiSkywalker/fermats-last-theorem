@@ -1,20 +1,19 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Theorems.Thm_ModularCurve_linearIndependent_coeffEmb_of_linearIndependent
-import Theorems.Thm_ModularCurve_mem_chartAlgFin_and_forall_mem_chartAlgInf_exists_mul_mem_of_coe_eq_coeffEmb_jq_qExpand
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_ModularCurve_linearIndependent_coeffEmb_of_linearIndependent
+public import Theorems.Thm_ModularCurve_mem_chartAlgFin_and_forall_mem_chartAlgInf_exists_mul_mem_of_coe_eq_coeffEmb_jq_qExpand
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_isMaximal_chartAlgFin_over_of_ssPlaces
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -36,7 +35,7 @@ namespace S0A
 theorem nonneg_ord_iff_mem {K E : Type*} [Field K] [Field E] [Algebra K E] (v : Place K E) (f : E) :
     0 ≤ v.ord f ↔ f ∈ v.toValuationSubring := by
   rcases eq_or_ne f 0 with rfl | hf0
-  · simp [Place.ord_zero]
+  · simp
   constructor
   · exact Place.mem_toValuationSubring_of_ord_nonneg_alt v hf0
   · intro hf

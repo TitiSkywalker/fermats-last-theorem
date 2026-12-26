@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_exists_ringHom_comp_eq_of_natCast_notMem_maximalIdeal_sq
-import Theorems.Thm_AlgebraicGeometry_finite_residueField_stalk_of_isClosed_of_locallyOfFiniteType
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_exists_ringHom_comp_eq_of_natCast_notMem_maximalIdeal_sq
+public import Theorems.Thm_AlgebraicGeometry_finite_residueField_stalk_of_isClosed_of_locallyOfFiniteType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isRegularLocalRing_stalk_and_natCast_ne_zero_of_isProrepresentedBy
 
 set_option autoImplicit false
@@ -66,7 +71,7 @@ theorem add_pow_of_sq_eq_zero {A : Type*} [CommRing A] (x δ : A) (hδ : δ * δ
     rw [this, add_zero]
     rcases n with _ | n
     · simp
-    · simp only [Nat.cast_succ, add_tsub_cancel_right]
+    · simp only [add_tsub_cancel_right]
       ring
 
 theorem charP_residueField {S : Type*} [CommRing S] [IsLocalRing S] {q : ℕ} [hq : Fact q.Prime]

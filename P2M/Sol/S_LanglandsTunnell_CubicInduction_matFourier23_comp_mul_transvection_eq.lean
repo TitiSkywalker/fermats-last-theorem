@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isSchwartzBruhat_colFourier23
-import Theorems.Thm_LanglandsTunnell_CubicInduction_colFourier23_colFourier23_comm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isSchwartzBruhat_colFourier23
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_colFourier23_colFourier23_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_matFourier23_comp_mul_transvection_eq
 
 set_option autoImplicit false
@@ -34,7 +39,7 @@ theorem mul_transvection_apply (Y : M23) (i j : Fin 3) (c : F) (a : Fin 2) (b : 
     (Y * Matrix.transvection i j c) a b = Y a b + (if b = j then c * Y a i else 0) := by
   rw [Matrix.transvection, Matrix.mul_add, Matrix.mul_one, Matrix.add_apply]
   congr 1
-  simp only [Matrix.mul_apply, Matrix.single_apply]
+  simp only [Matrix.mul_apply]
   by_cases hb : b = j
   · subst hb
     rw [if_pos rfl, Finset.sum_eq_single i]
@@ -56,7 +61,7 @@ theorem col_j_twist (η : AddChar F ℂ) {i j : Fin 3} (hij : i ≠ j) (c : F) (
     simp only [mul_transvection_apply, setCol23_apply]
     by_cases hb : b = j
     · subst hb
-      simp only [if_pos rfl, if_true, if_neg hij, ht, Prod.fst_add, Prod.snd_add]
+      simp only [if_true, if_neg hij, ht, Prod.fst_add, Prod.snd_add]
       fin_cases a <;> simp
     · simp only [if_neg hb, add_zero]
   simp_rw [hsub]

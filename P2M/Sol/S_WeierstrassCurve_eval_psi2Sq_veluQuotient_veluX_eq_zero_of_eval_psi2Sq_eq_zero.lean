@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VeluQuotientMap
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Definitions.Def_WeierstrassCurve_VeluPointMap
-import Theorems.Thm_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import Definitions.Def_WeierstrassCurve_VeluPointMap
+public import Theorems.Thm_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_eval_psi2Sq_veluQuotient_veluX_eq_zero_of_eval_psi2Sq_eq_zero
 
 set_option autoImplicit false
@@ -74,9 +79,9 @@ private lemma s18c_veluY_summand_negY (x y : F) (A : F × F) :
         + W.veluT A.1 A.2 * (W.a₁ * (x - A.1) + y - A.2) / (x - A.1) ^ 2
         + (W.a₁ * W.veluU A.1 A.2 - W.veluGx A.1 A.2 * W.veluGy A.1 A.2) / (x - A.1) ^ 2) := by
   rcases eq_or_ne x A.1 with h | h
-  · simp [h, sub_self]
+  · simp [h]
   · have hd : x - A.1 ≠ 0 := sub_ne_zero.mpr h
-    simp only [veluT, veluU, veluGx, veluGy, Affine.negY]
+    simp only [veluT, veluU, veluGy, Affine.negY]
     field_simp
     ring
 

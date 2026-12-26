@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsDiscreteValuationRing_charpoly_mulLeft_single_slope_of_isAdicComplete
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsDiscreteValuationRing_charpoly_mulLeft_single_slope_of_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_charpoly_mulLeft_quotient_eq_finprod_single_slope
 
 set_option maxHeartbeats 800000
@@ -358,8 +363,7 @@ theorem toMatrix_prod_eq_fromBlocks {K : Type u} [CommRing K] {N P : Type v} [Ad
         (LinearMap.toMatrix bP bP ((LinearMap.snd K N P).comp (f.comp (LinearMap.inr K N P)))) := by
   ext i j
   rcases i with i | i <;> rcases j with j | j <;>
-    simp [LinearMap.toMatrix_apply, Matrix.fromBlocks, Module.Basis.prod_apply, Module.Basis.prod_repr_inl,
-      Module.Basis.prod_repr_inr]
+    simp [LinearMap.toMatrix_apply, Matrix.fromBlocks, Module.Basis.prod_apply, Module.Basis.prod_repr_inr]
 
 theorem charpoly_eq_charpoly_restrict_mul_charpoly_quotient
     {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
@@ -528,7 +532,7 @@ theorem baseChange_mulLeft (W : Type u) [CommRing W] (K : Type v) [CommRing K] [
   intro z
   induction z using TensorProduct.induction_on with
   | zero => simp
-  | tmul k o => simp [LinearMap.baseChange_tmul, Algebra.TensorProduct.tmul_mul_tmul]
+  | tmul k o => simp [Algebra.TensorProduct.tmul_mul_tmul]
   | add x y hx hy => simp [map_add, hx, hy]
 
 theorem charpoly_mulLeft_baseChange (W : Type u) [CommRing W] (K : Type v) [CommRing K] [Algebra W K]

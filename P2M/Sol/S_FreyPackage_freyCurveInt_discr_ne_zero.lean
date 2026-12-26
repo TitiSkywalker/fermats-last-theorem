@@ -1,9 +1,15 @@
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.Tactic
-import Definitions.Def_FLTPrelim_FreyPackage
-import P2M.Util
+module
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+public import Mathlib.RingTheory.Int.Basic
+public import Mathlib.Tactic
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyPackage_freyCurveInt_discr_ne_zero
 
 set_option autoImplicit false

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_adjoin_image_coeffMap_igusaFunctionFieldX1C_eq
 
 set_option autoImplicit false

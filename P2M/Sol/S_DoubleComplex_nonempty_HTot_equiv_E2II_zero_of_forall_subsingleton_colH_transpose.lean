@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DoubleComplex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DoubleComplex_nonempty_HTot_equiv_E2II_zero_of_forall_subsingleton_colH_transpose
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ def aug (b : ℕ) : colH (transpose D) b 0 →ₗ[R] D.C 0 b :=
 
 theorem aug_mk (b : ℕ) (z : LinearMap.ker ((transpose D).dV b 0)) :
     aug D b (Submodule.Quotient.mk z) = z.1 := by
-  simp [aug, φ]
+  simp [φ]
   rfl
 
 theorem dH_aug (b : ℕ) (y : colH (transpose D) b 0) : D.dH 0 b (aug D b y) = 0 := by
@@ -64,7 +70,7 @@ theorem dV_comp_aug (b : ℕ) :
   refine LinearMap.ext fun y => ?_
   obtain ⟨z, rfl⟩ := Submodule.Quotient.mk_surjective _ y
   rw [LinearMap.comp_apply, LinearMap.comp_apply, aug_mk]
-  simp only [colHdH, Submodule.mapQ_apply, aug_mk]
+  simp only [colHdH, aug_mk]
   try rfl
 
 theorem exists_dH_eq (hex : ∀ p q : ℕ, Subsingleton (colH (transpose D) q (p + 1))) (P Q : ℕ)
@@ -73,7 +79,7 @@ theorem exists_dH_eq (hex : ∀ p q : ℕ, Subsingleton (colH (transpose D) q (p
   have hz : (⟨x, LinearMap.mem_ker.mpr hx⟩ : LinearMap.ker ((transpose D).dV Q (P + 1))) ∈
       colB (transpose D) Q (P + 1) :=
     (Submodule.Quotient.mk_eq_zero _).mp (Subsingleton.elim _ _)
-  simp only [colB, Submodule.mem_comap, Submodule.subtype_apply, LinearMap.mem_range] at hz
+  simp only [colB, Submodule.subtype_apply, LinearMap.mem_range] at hz
   exact hz
 
 def edge (m : ℕ) : colH (transpose D) m 0 →ₗ[R] DoubleComplex.Tot D m :=

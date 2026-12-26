@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_exists_charpoly_eq_and_commute_and_trace_eq_zero_and_notMem_of_irreducible
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ lemma charpoly_eq_mul_iff (hV : finrank k V = 2) (T : Module.End k V) (a b : k) 
   · intro h
     have h1 := congrArg (fun q : k[X] => q.coeff 1) h
     have h0 := congrArg (fun q : k[X] => q.coeff 0) h
-    simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_X, coeff_C] at h1 h0
+    simp only [coeff_add, coeff_sub, coeff_C_mul, coeff_X, coeff_C] at h1 h0
     norm_num at h1 h0
     exact ⟨by linear_combination -h1, h0⟩
   · rintro ⟨h1, h0⟩
@@ -40,8 +46,7 @@ lemma mul_self_eq_smul_one_of_trace_eq_zero (hV : finrank k V = 2) (m : Module.E
     (hm : LinearMap.trace k V m = 0) : m * m = (-LinearMap.det m) • (1 : Module.End k V) := by
   have h := LinearMap.aeval_self_charpoly m
   rw [charpoly_eq_of_finrank_eq_two hV, hm] at h
-  simp only [map_zero, zero_mul, sub_zero, map_add, aeval_X_pow, aeval_C,
-    Module.algebraMap_end_eq_smul_id] at h
+  simp only [map_zero, zero_mul, sub_zero, map_add, aeval_X_pow, aeval_C] at h
   rw [pow_two] at h
   rw [neg_smul, eq_neg_iff_add_eq_zero]
   exact h
@@ -51,7 +56,7 @@ lemma sub_smul_one_mul_self_eq_zero (hV : finrank k V = 2) {T : Module.End k V} 
     (T - μ • 1) * (T - μ • 1) = 0 := by
   have h' := LinearMap.aeval_self_charpoly T
   rw [h] at h'
-  simp [Module.algebraMap_end_eq_smul_id] at h'
+  simp at h'
   exact h'
 
 lemma smul_one_injective (hV : finrank k V = 2) {a b : k}
@@ -106,8 +111,8 @@ lemma toMatrix_eq_of_adapted {n : Module.End k V} {b : Basis (Fin 2) k V}
     apply b.ext
     intro j
     fin_cases j
-    · simp [Matrix.toLin_self, Fin.sum_univ_two, h0]
-    · simp [Matrix.toLin_self, Fin.sum_univ_two, h1]
+    · simp [Fin.sum_univ_two, h0]
+    · simp [Fin.sum_univ_two, h1]
   rw [this, LinearMap.toMatrix_toLin]
 
 lemma mul_self_eq_zero_of_commute_nilpotent (h2 : (2 : k) ≠ 0) (hV : finrank k V = 2)
@@ -121,10 +126,10 @@ lemma mul_self_eq_zero_of_commute_nilpotent (h2 : (2 : k) ≠ 0) (hV : finrank k
   rw [LinearMap.toMatrix_mul, LinearMap.toMatrix_mul, hN, ← hM] at hc
   have h10 : M 1 0 = 0 := by
     have := congrFun (congrFun hc 0) 0
-    simpa [Matrix.mul_apply, Fin.sum_univ_two] using this.symm
+    simpa [Matrix.mul_apply] using this.symm
   have hdiag : M 0 0 = M 1 1 := by
     have := congrFun (congrFun hc 0) 1
-    simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    simpa [Matrix.mul_apply] using this
   have htr : M 0 0 + M 1 1 = 0 := by
     rw [hM, ← Matrix.trace_fin_two, ← LinearMap.trace_eq_matrix_trace k b m, hm]
   have h00 : M 0 0 = 0 := by
@@ -134,7 +139,7 @@ lemma mul_self_eq_zero_of_commute_nilpotent (h2 : (2 : k) ≠ 0) (hV : finrank k
   apply (LinearMap.toMatrix b b).injective
   rw [LinearMap.toMatrix_mul, ← hM, map_zero]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h00, h10, h11]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h00, h10, h11]
 
 section Reg
 
@@ -212,7 +217,7 @@ lemma exists_isReg (h2 : (2 : k) ≠ 0) (hV : finrank k V = 2)
       intro h x hx
       obtain ⟨μ, hμ⟩ := hscalar h
       rw [hμ]
-      exact Submodule.smul_mem _ μ (by simpa using hx)
+      exact Submodule.smul_mem _ μ (hx)
     rcases hirr _ hst with h | h
     · exact (hline v hv).1 h
     · exact (hline v hv).2 h
@@ -234,7 +239,7 @@ lemma exists_isReg (h2 : (2 : k) ≠ 0) (hV : finrank k V = 2)
     have h0' : ρ h₁ (b 0) = μ₁ • b 0 := by
       have := hb0
       rw [hn₁def, LinearMap.sub_apply, sub_eq_zero] at this
-      simpa using this
+      exact this
     have h1' : ρ h₁ (b 1) = μ₁ • b 1 + b 0 := by
       have := hb1
       rw [hn₁def, LinearMap.sub_apply, sub_eq_iff_eq_add] at this
@@ -243,8 +248,8 @@ lemma exists_isReg (h2 : (2 : k) ≠ 0) (hV : finrank k V = 2)
       apply b.ext
       intro j
       fin_cases j
-      · simp [Matrix.toLin_self, Fin.sum_univ_two, h0']
-      · simp [Matrix.toLin_self, Fin.sum_univ_two, h1', add_comm]
+      · simp [Matrix.toLin_self, h0']
+      · simp [Matrix.toLin_self, h1', add_comm]
     rw [this, LinearMap.toMatrix_toLin]
 
   have hdiscM : ∀ h : H, (Matrix.trace (LinearMap.toMatrix b b (ρ h))) ^ 2 =
@@ -264,7 +269,7 @@ lemma exists_isReg (h2 : (2 : k) ≠ 0) (hV : finrank k V = 2)
     rw [← hA] at d0
     simp only [Matrix.trace_fin_two, Matrix.det_fin_two, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one] at d0 d1 d2
+      Matrix.empty_val'] at d0 d1 d2
     have e1 : A 1 0 * (2 * μ₁ * (A 0 0 + A 1 1) + A 1 0) = 0 := by
       linear_combination d1 - μ₁ ^ 2 * d0
     have e2 : (4 * μ₁ ^ 2) * (A 1 0 * (μ₁ * (A 0 0 + A 1 1) + A 1 0)) = 0 := by
@@ -313,7 +318,7 @@ lemma false_of_forall_commute (hV : finrank k V = 2)
     have hall : ∀ v : V, ρ h₀ v = α • v := fun v =>
       Module.End.mem_eigenspace_iff.1 (h ▸ Submodule.mem_top : v ∈ W)
     have htr : LinearMap.trace k V (ρ h₀) = 2 * α := by
-      have : ρ h₀ = α • 1 := LinearMap.ext fun v => by simpa using hall v
+      have : ρ h₀ = α • 1 := LinearMap.ext fun v => hall v
       rw [this, map_smul, LinearMap.trace_one, hV]; simp [mul_comm]
     rw [charpoly_eq_mul_iff hV] at hchar
     apply hαβ
@@ -363,11 +368,11 @@ theorem tracePairing_injective (h2 : (2 : k) ≠ 0) (hV : finrank k V = 2) :
     have := Y.2
     rw [LinearMap.mem_ker, LinearMap.trace_eq_matrix_trace k b, Matrix.trace_fin_two] at this
     exact this
-  have h01 := htest !![0, 1; 0, 0] (by simp [Matrix.trace_fin_two])
-  have h10 := htest !![0, 0; 1, 0] (by simp [Matrix.trace_fin_two])
-  have hdiag := htest !![1, 0; 0, -1] (by simp [Matrix.trace_fin_two])
+  have h01 := htest !![0, 1; 0, 0] (by simp)
+  have h10 := htest !![0, 0; 1, 0] (by simp)
+  have hdiag := htest !![1, 0; 0, -1] (by simp)
   rw [Matrix.trace_fin_two] at h01 h10 hdiag
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at h01 h10 hdiag
+  simp [Matrix.mul_apply] at h01 h10 hdiag
   have h00 : A 0 0 = 0 := by
     have : (2 : k) * A 0 0 = 0 := by linear_combination htrA + hdiag
     rcases mul_eq_zero.mp this with h | h
@@ -454,7 +459,7 @@ theorem main (h2 : (2 : k) ≠ 0) (hV : finrank k V = 2)
       refine H0' h hh _ (by rw [Submodule.coe_smul, map_smul, (memS _).1 x.2, smul_zero]) ?_
       rw [Submodule.coe_smul, smul_mul_assoc, hcomm, mul_smul_comm]
     | zero => intro a; simp [U.zero_mem]
-    | add x y _ _ hx hy => intro a; simpa [smul_add] using U.add_mem (hx a) (hy a)
+    | add x y _ _ hx hy => intro a; simpa using U.add_mem (hx a) (hy a)
     | smul a x _ hx => intro b; simpa [smul_smul] using hx (b * a)
 
   have hUsetconj : ∀ g : H, ∀ x ∈ Uset, conjS ρ g x ∈ Uset := by
@@ -606,7 +611,7 @@ theorem main (h2 : (2 : k) ≠ 0) (hV : finrank k V = 2)
         exact this
       rw [LinearMap.mem_ker] at hx ⊢
       have h2 := LinearMap.congr_fun h1 x
-      simp only [Module.End.mul_apply, hx, map_zero, LinearMap.smul_apply] at h2
+      simp only [Module.End.mul_apply, hx, map_zero] at h2
       exact (smul_eq_zero.1 h2.symm).resolve_left hχ0
     rcases hirr W hst with h | h
     ·
@@ -616,7 +621,7 @@ theorem main (h2 : (2 : k) ≠ 0) (hV : finrank k V = 2)
       have : mE (mE v) = 0 := by rw [← Module.End.mul_apply, hmsq, LinearMap.zero_apply]
       have hv : mE v ∈ W := this
       rw [h] at hv
-      simpa using hv
+      exact hv
     · apply hmEne
       exact LinearMap.ker_eq_top.1 h
 
@@ -682,7 +687,7 @@ theorem main (h2 : (2 : k) ≠ 0) (hV : finrank k V = 2)
       · exact h
       · exfalso
         obtain ⟨c, hc⟩ := hline _ (hmemU'_anti g h)
-        have hc' : ρ g = c • mE := by simpa using congrArg Subtype.val hc
+        have hc' : ρ g = c • mE := congrArg Subtype.val hc
         apply hnotboth g ?_ h
         rw [hc', smul_mul_assoc, mul_smul_comm]
 

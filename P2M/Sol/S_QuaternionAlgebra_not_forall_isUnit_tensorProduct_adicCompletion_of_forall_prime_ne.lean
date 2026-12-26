@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_not_forall_isUnit_tensorProduct_adicCompletion_of_forall_prime_ne
 
 set_option autoImplicit false
@@ -21,15 +27,15 @@ theorem false_of_ringHom_matrix {S T : Type*} [Semiring S] [Ring T] [Nontrivial 
       have h := congrArg (fun z => ((u⁻¹ : Tˣ) : T) * z) hxy
       simpa only [Units.inv_mul_cancel_left, mul_zero] using h
   have e01 : Matrix.single (0 : Fin 2) (0 : Fin 2) (1 : S) * Matrix.single 1 1 1 = 0 := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.single]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   have e00 : Matrix.single (0 : Fin 2) (0 : Fin 2) (1 : S) =
       Matrix.single 0 1 1 * Matrix.single 1 1 1 * Matrix.single 1 0 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.single]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
   have e11 : Matrix.single (1 : Fin 2) (1 : Fin 2) (1 : S) =
       Matrix.single 1 0 1 * Matrix.single 0 0 1 * Matrix.single 0 1 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.single]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
   have hone : (1 : Matrix (Fin 2) (Fin 2) S) = Matrix.single 0 0 1 + Matrix.single 1 1 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.single]
+    ext i j; fin_cases i <;> fin_cases j <;> simp
   have hboth : φ (Matrix.single 0 0 1) = 0 ∧ φ (Matrix.single 1 1 1) = 0 := by
     have h01 : φ (Matrix.single 0 0 1) * φ (Matrix.single 1 1 1) = 0 := by rw [← map_mul, e01, map_zero]
     rcases hzero _ _ h01 with h | h

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafIdealFiltration
-import Definitions.Def_AlgebraicGeometry_OModulePresheafCechPushforward
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_forall_smul_eq_zero_and_exists_eq_smul_of_le_of_flat_of_bijective
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafIdealFiltration
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafCechPushforward
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_forall_smul_eq_zero_and_exists_eq_smul_of_le_of_flat_of_bijective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

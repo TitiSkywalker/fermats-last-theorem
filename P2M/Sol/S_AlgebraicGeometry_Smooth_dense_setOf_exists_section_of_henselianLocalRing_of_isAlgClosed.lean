@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_dense_setOf_exists_section_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_dense_setOf_exists_section_of_isAlgClosed
+public import Theorems.Thm_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Smooth_dense_setOf_exists_section_of_henselianLocalRing_of_isAlgClosed
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ theorem solution
   let tκ : pullback t res ⟶ Spec (CommRingCat.of κ) := pullback.snd t res
   have hrange_res : Set.range res.base = {IsLocalRing.closedPoint R} := by
     ext y
-    simp only [Set.mem_range, Set.mem_singleton_iff]
+    simp only [Set.mem_singleton_iff]
     constructor
     · rintro ⟨z, rfl⟩
       exact IsLocalRing.PrimeSpectrum.comap_residue R z

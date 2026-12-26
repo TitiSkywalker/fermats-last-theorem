@@ -1,12 +1,17 @@
-import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
-import Mathlib.AlgebraicGeometry.Birational.RationalMap
-import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
-import Mathlib.AlgebraicGeometry.ValuativeCriterion
-import Mathlib.AlgebraicGeometry.Noetherian
-import Mathlib.RingTheory.Flat.TorsionFree
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+public import Mathlib.AlgebraicGeometry.Birational.RationalMap
+public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+public import Mathlib.AlgebraicGeometry.ValuativeCriterion
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_exists_finite_flat_hom_of_algHom
 
 set_option autoImplicit false
@@ -140,8 +145,7 @@ private theorem valuationRing_stalk {K : Type u} [Field K] {C : Scheme.{u}}
     exact e hxV
   subst hU'
   let ι : K ≃+* Γ(Spec (.of K), ⊤) := (Scheme.ΓSpecIso (.of K)).commRingCatIsoToRingEquiv.symm
-  have hφ : ((c.appLE ⊤ V e).hom.comp ι.toRingHom).IsStandardSmoothOfRelativeDimension 1 := by
-    simpa using hstd.comp (RingHom.IsStandardSmoothOfRelativeDimension.equiv ι)
+  have hφ : ((c.appLE ⊤ V e).hom.comp ι.toRingHom).IsStandardSmoothOfRelativeDimension 1 := hstd.comp (RingHom.IsStandardSmoothOfRelativeDimension.equiv ι)
   obtain ⟨g, -, hg⟩ := hφ.exists_etale_mvPolynomial
   algebraize [g]
   haveI : Nonempty V := ⟨⟨x, hxV⟩⟩
@@ -362,8 +366,7 @@ private theorem stalkRange_genericPoint (M : CurveModel K F) :
     stalkRange M (genericPoint M.C) = ⊤ := by
   rw [eq_top_iff]
   rintro g -
-  simp only [stalkRange, RingHom.mem_range, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom]
+  simp only [stalkRange, RingHom.mem_range, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe]
   refine ⟨M.ffEquiv g, ?_⟩
   simp [RingHom.algebraMap_toAlgebra]
 
@@ -374,7 +377,7 @@ private theorem map_stalkRange_le (M : CurveModel K F) (M' : CurveModel K F') (�
   intro g hg
   rw [Subring.mem_map] at hg
   obtain ⟨g, hg, rfl⟩ := hg
-  simp only [stalkRange, RingHom.mem_range] at hg ⊢
+  simp only [RingHom.mem_range] at hg ⊢
   obtain ⟨a, rfl⟩ := hg
   refine ⟨(π.stalkMap y).hom a, ?_⟩
   simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
@@ -814,7 +817,7 @@ private theorem finrank_functionField (M : CurveModel K F) (M' : CurveModel K F'
   show Module.finrank M.C.functionField M'.C.functionField = Module.finrank F F'
   refine Algebra.finrank_eq_of_equiv_equiv M.ffEquiv.symm M'.ffEquiv.symm ?_
   ext x
-  simp [ffHom, RingHom.algebraMap_toAlgebra]
+  simp [RingHom.algebraMap_toAlgebra]
 
 private theorem finrank_genericPoint (M : CurveModel K F) (M' : CurveModel K F')
     (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (hfin : FiniteAlong K φ)

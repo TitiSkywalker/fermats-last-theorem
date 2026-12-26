@@ -1,7 +1,12 @@
-import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Dimension.Free
-import P2M.Util
+module
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.LinearAlgebra.Trace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_false_of_span_eq_top_of_trace_eq_of_commute
 
 set_option autoImplicit false
@@ -32,14 +37,14 @@ theorem false_of_span_eq_top_of_trace_eq_of_commute_impl
     induction x using MonoidAlgebra.induction_on with
     | of g => simp [hL, hL', htr g]
     | add x y hx hy => simp [map_add, hx, hy]
-    | smul r x hx => simp [map_smul, hx]
+    | smul r x hx => simp [hx]
 
   have comm : ∀ x y : MonoidAlgebra k G, L' x * L' y = L' y * L' x := by
     intro x y
     induction x using MonoidAlgebra.induction_on with
     | of g =>
       induction y using MonoidAlgebra.induction_on with
-      | of h => simpa [hL', MonoidAlgebra.lift_of] using (hcomm g h).eq
+      | of h => simpa [hL'] using (hcomm g h).eq
       | add y z hy hz => simp only [map_add, mul_add, add_mul, hy, hz]
       | smul r y hy => simp only [map_smul, mul_smul_comm, smul_mul_assoc, hy]
     | add x z hx hz => simp only [map_add, mul_add, add_mul, hx, hz]
@@ -57,7 +62,7 @@ theorem false_of_span_eq_top_of_trace_eq_of_commute_impl
   let E : Fin 2 → Fin 2 → Module.End k V := fun i j => (b.coord j).smulRight (b i)
   have hcoord : ∀ j l : Fin 2, b.coord j (b l) = if l = j then 1 else 0 := by
     intro j l
-    simp [Basis.coord_apply, Finsupp.single_apply]
+    simp [Finsupp.single_apply]
   have hE : ∀ i j l m : Fin 2, E i j * E l m = (b.coord j (b l)) • E i m := by
     intro i j l m
     refine LinearMap.ext fun v => ?_

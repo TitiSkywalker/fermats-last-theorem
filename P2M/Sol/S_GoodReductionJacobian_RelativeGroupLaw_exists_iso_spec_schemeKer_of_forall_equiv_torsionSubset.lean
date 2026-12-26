@@ -1,6 +1,11 @@
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_exists_iso_spec_of_forall_equiv_algHom
-import P2M.Util
+module
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_exists_iso_spec_of_forall_equiv_algHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_iso_spec_schemeKer_of_forall_equiv_torsionSubset
 
 set_option autoImplicit false

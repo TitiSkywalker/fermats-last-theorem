@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_AlgebraicCurve_mul_mem_lSpace_nsmul_succ_and_reflects_of_poleDivisor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_mul_mem_lSpace_nsmul_succ_and_reflects_of_poleDivisor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_lSpace_nsmul_succ_poleDivisor_le_sup_map_mulLeft_of_ell_eq
 
 set_option autoImplicit false
@@ -26,7 +31,7 @@ theorem solution
     simp [hx0]
 
   have hφinj : Function.Injective φ := fun a b h =>
-    mul_left_cancel₀ hx0 (by simpa [hφdef, LinearMap.mulLeft_apply] using h)
+    mul_left_cancel₀ hx0 (by simpa [hφdef] using h)
 
   obtain ⟨hsh1m, _⟩ := mul_mem_lSpace_nsmul_succ_and_reflects_of_poleDivisor x D hD m
   have hm1 : m - 1 + 1 = m := by omega
@@ -39,7 +44,7 @@ theorem solution
     refine lSpace_mono ?_
     intro v
     have : a • (D v) ≤ b • (D v) := nsmul_le_nsmul_left (hD0 v) hab
-    simpa using this
+    exact this
 
   have hW_le : (LSpace (m • D) : Submodule K F) ⊔ (LSpace (m • D)).map φ ≤ LSpace ((m + 1) • D) :=
     sup_le (hmono m.le_succ)

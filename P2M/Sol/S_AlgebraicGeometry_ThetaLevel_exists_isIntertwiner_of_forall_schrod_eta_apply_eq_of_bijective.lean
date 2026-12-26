@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ThetaLevel_exists_isIntertwiner_of_forall_schrod_eta_apply_eq_of_bijective
 
 set_option autoImplicit false
@@ -47,7 +53,7 @@ theorem schrod_cen (c : ZMod (2 * d)) (u : HH δ → B) : schrod δ d B ω (Heis
 
 theorem mul_theta_eq (z : Heis δ d) (y : HH δ) :
     z * Heis.theta y = Heis.cen (z.a + pair δ d z.k y) * Heis.theta (z.h + y) * Heis.eta z.k := by
-  refine Heis.ext ?_ ?_ ?_ <;> simp [Heis.theta, Heis.eta, Heis.cen, pair_zero_left, pair_zero_right]
+  refine Heis.ext ?_ ?_ ?_ <;> simp [Heis.theta, Heis.eta, Heis.cen, pair_zero_left]
 
 noncomputable def Tlin (γ : MulAut (Heis δ d)) (v : HH δ → B) : (HH δ → B) →ₗ[B] (HH δ → B) where
   toFun c := ∑ x : HH δ, c x • schrod δ d B ω (γ (Heis.theta x)) v

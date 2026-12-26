@@ -1,12 +1,16 @@
-import Definitions.Def_ModularCurve_OmegaOf
-import Definitions.Def_ModularCurve_EigenformIdeal
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_AlgebraicCurve_Differentials
-import Definitions.Def_CuspForm_IntegralStructure
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import P2M.Util
-import P2M.Sol.S_omegaRow_T2
+module
+public import Definitions.Def_ModularCurve_OmegaOf
+public import Definitions.Def_ModularCurve_EigenformIdeal
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_AlgebraicCurve_Differentials
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+public import P2M.Sol.S_omegaRow_T2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularCurve.jqNModC_one
 
 open UpperHalfPlane ModularCurve AlgebraicCurve

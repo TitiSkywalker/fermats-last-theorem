@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
-import Theorems.Thm_AlgebraicGeometry_isLocallyNoetherian_of_flat_of_surjective_of_quasiCompact
-import Theorems.Thm_AlgebraicGeometry_locallyOfFinitePresentation_of_comp_eq_of_isLocallyNoetherian
-import Theorems.Thm_AlgebraicGeometry_Flat_of_comp_of_flat_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
+public import Theorems.Thm_AlgebraicGeometry_isLocallyNoetherian_of_flat_of_surjective_of_quasiCompact
+public import Theorems.Thm_AlgebraicGeometry_locallyOfFinitePresentation_of_comp_eq_of_isLocallyNoetherian
+public import Theorems.Thm_AlgebraicGeometry_Flat_of_comp_of_flat_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_saturated_fppf_quotient_of_sliceQuotient
 
 set_option autoImplicit false
@@ -398,11 +403,11 @@ theorem kernel_pair [IsClosedImmersion i] [UniversallyOpen (amap L i j)]
 
     refine (mul_coe_congr L rfl _ _ _ _ ?_ ?_).trans (e₂.trans (mul_coe_congr L rfl _ _ _ _ ?_ ?_))
     · show ((g₁ ≫ (NV (f := f) i j V).ι) ≫ pullback.fst _ _) ≫ i = _
-      simp only [ipt_coe, Category.assoc]
+      simp only [ipt_coe]
     · show (((g₁ ≫ (NV (f := f) i j V).ι) ≫ pullback.snd _ _) ≫ j) = _
       simp only [Category.assoc]
     · show _ = ((g₂ ≫ (NV (f := f) i j V).ι) ≫ pullback.fst _ _) ≫ i
-      simp only [ipt_coe, Category.assoc]
+      simp only [ipt_coe]
     · show _ = (((g₂ ≫ (NV (f := f) i j V).ι) ≫ pullback.snd _ _) ≫ j)
       simp only [Category.assoc]
 

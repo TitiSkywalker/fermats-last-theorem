@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CellDissection
-import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_reparam_across_edge
-import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_reparam_same_side
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CellDissection
+public import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_reparam_across_edge
+public import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_reparam_same_side
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RadialRegion_exists_grid_geometry
 
 set_option Elab.async false
+set_option Elab.async true
 
 section Part_D1GridData
 
@@ -2815,5 +2821,4 @@ theorem solution (o hm : ℝ) (hhm : 0 < hm) (jlo jhi klo khi : ℤ)
       (∀ i : Fin (winReg.N + 1), winReg.loop (winReg.φs i) ∈ B₀) ∧
       (∀ v ∈ B₀, ∃ p ∈ Icc jlo jhi ×ˢ Icc klo khi, ∃ k : Fin (base p).N,
         v = (base p).loop ((base p).φs k.castSucc) ∨ v = (base p).loop ((base p).φs k.succ)) ∧
-      (∀ v ∈ B₀, ∃ j : ℤ, v.re - o = j * hm) := by
-  exact GridGeometry.exists_grid_geometry (o := o) (hm := hm) (hhm := hhm) (jlo := jlo) (jhi := jhi) (klo := klo) (khi := khi) (hjlt := hjlt) (hklt := hklt) (ctr := ctr) (hctr := hctr) (hzero := hzero) (hcy0 := hcy0) (base := base) (hbase := hbase) (winReg := winReg) (hwin := hwin)
+      (∀ v ∈ B₀, ∃ j : ℤ, v.re - o = j * hm) := GridGeometry.exists_grid_geometry (o := o) (hm := hm) (hhm := hhm) (jlo := jlo) (jhi := jhi) (klo := klo) (khi := khi) (hjlt := hjlt) (hklt := hklt) (ctr := ctr) (hctr := hctr) (hzero := hzero) (hcy0 := hcy0) (base := base) (hbase := hbase) (winReg := winReg) (hwin := hwin)

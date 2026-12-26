@@ -1,35 +1,37 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_RatIdele_Normalizer
-import Theorems.Thm_AutomorphicForm_contDiff_apply_unipotentGL2_mixedSpace_mul_of_isArchSmoothAt_rat
-import Theorems.Thm_AutomorphicForm_exists_mem_principalIdeles_whittakerCoefficient_one_diagOne_mul_ne_zero
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_mul_heckeGen_pow_succ_mul_localRepInf_eq
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRepSome_heckeGen_of_dvd
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_mul_heckeGen_pow_mul_localRepSome_eq
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_mul_heckeGen_pow_inv_eq_zero
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_sum_mul_apply_mul_mem_and_arch_transfer_of_mem_isCuspConstituent_of_mem_finiteAdelicGL2Subgroup
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_isFactorizableTestFn_rightConv_eq_self_of_mem_inf_levelInvariantSubmodule_inf_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_archTypeFamily_mem_archCutSubmodule_of_mem_isCuspConstituent
-import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_sum_apply_mul_finEmbed_localEmbed_of_isHeckeCosetSystem
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_forall_isArchSmoothAt_and_archCasimirAt_eq_smul_of_isCuspConstituent
-import Theorems.Thm_AutomorphicForm_SiegelCovering_coversModCentre_productionPinsGeneral_D_rat
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_sum_smul_of_continuous
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import Theorems.Thm_AutomorphicForm_exists_whittakerCoefficient_one_diagOne_ne_zero_of_glFin_eq_one_rat
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_RatIdele_Normalizer
+public import Theorems.Thm_AutomorphicForm_contDiff_apply_unipotentGL2_mixedSpace_mul_of_isArchSmoothAt_rat
+public import Theorems.Thm_AutomorphicForm_exists_mem_principalIdeles_whittakerCoefficient_one_diagOne_mul_ne_zero
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_mul_heckeGen_pow_succ_mul_localRepInf_eq
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRepSome_heckeGen_of_dvd
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_mul_heckeGen_pow_mul_localRepSome_eq
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_mul_heckeGen_pow_inv_eq_zero
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_sum_mul_apply_mul_mem_and_arch_transfer_of_mem_isCuspConstituent_of_mem_finiteAdelicGL2Subgroup
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_isFactorizableTestFn_rightConv_eq_self_of_mem_inf_levelInvariantSubmodule_inf_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_archTypeFamily_mem_archCutSubmodule_of_mem_isCuspConstituent
+public import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_sum_apply_mul_finEmbed_localEmbed_of_isHeckeCosetSystem
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_forall_isArchSmoothAt_and_archCasimirAt_eq_smul_of_isCuspConstituent
+public import Theorems.Thm_AutomorphicForm_SiegelCovering_coversModCentre_productionPinsGeneral_D_rat
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_sum_smul_of_continuous
+public import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+public import Theorems.Thm_AutomorphicForm_exists_whittakerCoefficient_one_diagOne_ne_zero_of_glFin_eq_one_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_exists_mem_isCuspConstituent_isIsotypicCuspFormAt_whittakerCoefficient_diagOne_ne_zero_J_rigid_of_hasArchCharacterAt
@@ -119,13 +121,13 @@ theorem unipotentInt_mem_localLevelOne (v : HeightOneSpectrum (𝓞 F)) (N : Ide
     rw [unipotentInt_eq_unipotentGL2, unipotentGL2_coe]
     refine ⟨fun i j => ?_, ?_, ?_⟩
     · fin_cases i <;> fin_cases j
-      · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]; exact one_mem _
-      · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]; exact c.2
-      · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]; exact zero_mem _
-      · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]; exact one_mem _
-    · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+      · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one]; exact one_mem _
+      · simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]; exact c.2
+      · simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]; exact zero_mem _
+      · simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one]; exact one_mem _
+    · simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
         map_zero]; exact zero_le'
-    · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one, sub_self, map_zero]
+    · simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one, sub_self, map_zero]
       exact zero_le'
   refine ⟨key b, ?_⟩
   have hinv : (unipotentInt (R := v.adicCompletionIntegers F) (v.adicCompletion F) b)⁻¹
@@ -530,7 +532,7 @@ theorem strip_prime (hN : N ≠ ⊥) (p : HeightOneSpectrum (𝓞 ℚ)) (g : Ade
     obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg e
     · exact ⟨n, by rwa [zpow_natCast] at h⟩
     · cases n with
-      | zero => exact ⟨0, by simpa using h⟩
+      | zero => exact ⟨0, h⟩
       | succ k =>
         exfalso
         apply h
@@ -693,7 +695,7 @@ theorem solution
 
   obtain ⟨S', φ', hS', hiso', hcomb', hW'⟩ :=
     strip_all ξ N Φ S φ hN (finite_setOf_valued_ne_one (finIdele γ)).toFinset (finIdele γ)
-      (fun v hv => by simpa [Set.Finite.mem_toFinset] using hv) S φ (Finset.Subset.refl S) hiso (isComb_self φ) x hx hWγ
+      (fun v hv => by simpa using hv) S φ (Finset.Subset.refl S) hiso (isComb_self φ) x hx hWγ
 
   obtain ⟨m, c, g, hg, hφ'eq⟩ := hcomb'
   obtain ⟨hV', -, hcut', hwt', hcas', hrefl', hJ', hlow'⟩ :=

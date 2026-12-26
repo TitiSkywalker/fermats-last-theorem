@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HeckeModule_IharaRungDatum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeModule_IharaRungDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaTower_RungAssembly_deltaComb_two
 
 set_option autoImplicit false
@@ -14,5 +20,5 @@ theorem solution {𝒪 : Type} [CommRing 𝒪]
     {P : LevelPairing (𝒪 := 𝒪) T M} {P' : LevelPairing (𝒪 := 𝒪) T' M'}
     (L : LegDatum (𝒪 := 𝒪) P P' 2) (t₀₀ t₀₁ t₁₀ t₁₁ : T) (htab : L.table = ![![t₀₀, t₀₁], ![t₁₀, t₁₁]]) (c : Fin 2 → T) :
     deltaComb L c = c 0 ^ 2 * t₀₀ + c 0 * c 1 * (t₀₁ + t₁₀) + c 1 ^ 2 * t₁₁ := by
-  simp only [deltaComb, htab, Fin.sum_univ_two, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one]
+  simp only [deltaComb, htab, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
   ring

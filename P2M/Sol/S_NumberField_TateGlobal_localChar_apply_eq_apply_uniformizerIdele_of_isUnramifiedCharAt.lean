@@ -1,8 +1,13 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_NormPowChar
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_NumberField_NormPowChar
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_localChar_apply_eq_apply_uniformizerIdele_of_isUnramifiedCharAt
 
 set_option autoImplicit false

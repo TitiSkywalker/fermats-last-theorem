@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ExtCitation_LocalLevelSubgroupsPD
-import P2M.Util
-import P2M.Sol.S_ExtCitation_finrank_unramifiedContinuousClasses_eq_finrank_invariants_of_cyclic_of_depth
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_ExtCitation_LocalLevelSubgroupsPD
+public import P2M.Util
+public import P2M.Sol.S_ExtCitation_finrank_unramifiedContinuousClasses_eq_finrank_invariants_of_cyclic_of_depth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory Module groupCohomology ExtCitation

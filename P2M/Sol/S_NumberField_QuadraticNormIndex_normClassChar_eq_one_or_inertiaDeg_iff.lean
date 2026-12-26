@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_QuadraticNormIndex_normClassChar_eq_one_or_inertiaDeg_iff
 
 set_option autoImplicit false

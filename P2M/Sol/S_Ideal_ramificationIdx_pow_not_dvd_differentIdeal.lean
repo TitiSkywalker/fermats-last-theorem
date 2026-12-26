@@ -1,11 +1,14 @@
-import Mathlib.RingTheory.DedekindDomain.Different
-import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
-import Mathlib.NumberTheory.RamificationInertia.Basic
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
-import Mathlib.RingTheory.KrullDimension.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.DedekindDomain.Different
+public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
+public import Mathlib.NumberTheory.RamificationInertia.Basic
+public import Mathlib.NumberTheory.NumberField.Discriminant.Different
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_ramificationIdx_pow_not_dvd_differentIdeal
 
 open Module
@@ -54,7 +57,7 @@ theorem trace_eq_trace_restrict_add_trace_quotient {V : Type*} [AddCommGroup V] 
   · rw [← trace_conj' (W.mapQ W T hT) (Submodule.quotientEquivOfIsCompl W W' hW)]
     congr 1
     ext w
-    simp [he, LinearEquiv.conj_apply]
+    simp [he]
 
 end TraceAdditivity
 
@@ -164,7 +167,7 @@ theorem trace_quotient_pow_ramificationIdx [Module.Finite (R ⧸ p) (S ⧸ P ^ r
   have htop : ∀ y : S ⧸ P ^ ramificationIdx' p P,
       y ∈ (P ^ 0).map (Ideal.Quotient.mk (P ^ ramificationIdx' p P)) := by
     intro y
-    simp [Ideal.one_eq_top, Ideal.map_top]
+    simp [Ideal.map_top]
   let ι : ((P ^ 0).map (Ideal.Quotient.mk (P ^ ramificationIdx' p P))) →ₗ[R ⧸ p]
       (S ⧸ P ^ ramificationIdx' p P) :=
     { toFun := fun x => (x : S ⧸ P ^ ramificationIdx' p P)

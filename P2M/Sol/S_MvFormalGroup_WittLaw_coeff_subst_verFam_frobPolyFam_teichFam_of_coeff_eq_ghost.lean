@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_WittLaw_coeff_subst_verFam_frobPolyFam_teichFam_of_coeff_eq_ghost
 
 set_option autoImplicit false
@@ -165,8 +171,8 @@ theorem verFam_eq_coe : MvFormalGroup.WittLaw.verFam R = fun m =>
         MvPowerSeries ℕ R) := by
   funext m
   cases m with
-  | zero => simp [MvFormalGroup.WittLaw.verFam]
-  | succ m => simp [MvFormalGroup.WittLaw.verFam]
+  | zero => simp
+  | succ m => simp
 
 theorem subst_verFam_wS_zero :
     subst (MvFormalGroup.WittLaw.verFam R) (wS p R 0) = 0 := by

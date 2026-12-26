@@ -1,23 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ModularCurve_tateGaloisRep_smul_sub_eq_cyclotomicCharacter_smul_of_mem_inertiaSubgroupIn_cornerSubmodule_tateModule_jH_of_ordinary
-import Theorems.Thm_ModularCurve_exists_diamondCyclotomicSimilitudePairing_rationalTateModule_jH
-import Theorems.Thm_ModularCurve_exists_tateGaloisRep_frobenius_sub_U_mul_diamond_smul_eq_cyclotomicCharacter_smul_of_isFrobeniusAt_cornerSubmodule_tateModule_jH_of_ordinary
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_cyclotomicCharacter_eq
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime_algebraicClosure_rat
-import Theorems.Thm_ModularCurve_exists_frobeniusAt_pow_mul_inertia_fixing_of_mem_decompositionSubgroup
-import Theorems.Thm_ModularCurve_JH_exists_finiteDimensional_smul_eq_self_of_torsion
-import Theorems.Thm_ModularCurve_moduleFinite_and_free_padicInt_tateModule_jH
-import Theorems.Thm_ModularCurve_galois_smul_genOpH_comm
-import Theorems.Thm_ModularCurve_diamondHBar_mul
-import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_mem_inertiaSubgroupIn
-import Theorems.Thm_ModularCurve_nonempty_basis_fin_two_rationalTateModule_jH
-import Theorems.Thm_TateModule_exists_basis_span_eq_of_filtration
-import Theorems.Thm_ModularCurve_exists_adaptedLatticeBasis_inertiaEigenspace_cornerSubmodule_tateModule_jH_of_ordinary
-import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_mem_inertiaSubgroupIn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Theorems.Thm_ModularCurve_tateGaloisRep_smul_sub_eq_cyclotomicCharacter_smul_of_mem_inertiaSubgroupIn_cornerSubmodule_tateModule_jH_of_ordinary
+public import Theorems.Thm_ModularCurve_exists_diamondCyclotomicSimilitudePairing_rationalTateModule_jH
+public import Theorems.Thm_ModularCurve_exists_tateGaloisRep_frobenius_sub_U_mul_diamond_smul_eq_cyclotomicCharacter_smul_of_isFrobeniusAt_cornerSubmodule_tateModule_jH_of_ordinary
+public import Theorems.Thm_ModularCurve_exists_frobeniusAt_pow_mul_inertia_fixing_of_mem_decompositionSubgroup
+public import Theorems.Thm_ModularCurve_JH_exists_finiteDimensional_smul_eq_self_of_torsion
+public import Theorems.Thm_ModularCurve_nonempty_basis_fin_two_rationalTateModule_jH
+public import Theorems.Thm_TateModule_exists_basis_span_eq_of_filtration
+public import Theorems.Thm_ModularCurve_exists_adaptedLatticeBasis_inertiaEigenspace_cornerSubmodule_tateModule_jH_of_ordinary
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_decompositionCharacters_multiplicativeSubmodule_cornerSubmodule_tateModule_jH_of_ordinary
 attribute [-instance] ModularCurve.XHDRModelAtP.Mfib_chart_nonempty ModularCurve.XHDRModelAtP.Meta_chart_nonempty ModularCurve.XHDRModelAtP.smoothLocus_relDim ModularCurve.XHDRModelAtP.efib_iso ModularCurve.XHDRLevel.fact_jAt_ne_zero ModularCurve.XHDRModelAtP.eeta_iso CuspForm.instModuleZModIntTwoCuspForms CuspForm.instAddCommGroupIntTwoCuspForms ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.Gamma0Pair.isElliptic CuspForm.instModuleTwoCuspForms CuspForm.instIsScalarTowerTwoCuspForms CuspForm.instAddCommGroupTwoCuspForms CuspForm.instIsScalarTowerSelfTwoCuspForms CuspForm.instModuleQuotientTwoCuspForms CuspForm.GammaH_finiteIndex ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth ModularCurve.JHNeronObjectAtP.instAddCommGroupPts ModularCurve.eisensteinMaximalIdeal.isPrime ModularCurve.JZeroNeronPrimaryTorsionFFModels.instCocomm_Hff
 attribute [-instance] ModularCurve.JZeroNeronPrimaryTorsionFFModels.instFinite_HffBarQ ModularCurve.JZeroNeronPrimaryTorsionFFModels.instFinite_Hff ModularCurve.JZeroNeronPrimaryTorsionFFModels.instHopfAlgebra_HffBarQ ModularCurve.JZeroNeronPrimaryTorsionCore.instCommRing_H ModularCurve.JZeroNeronPrimaryTorsionCore.instHopfAlgebra_H ModularCurve.JZeroNeronPrimaryTorsionFFModels.instCommRing_HffBarQ ModularCurve.JZeroNeronPrimaryTorsionFFModels.instHopfAlgebra_Hff ModularCurve.JZeroNeronPrimaryTorsionCore.instFlat_H ModularCurve.JZeroNeronPrimaryTorsionFFModels.instCocomm_HffBarQ ModularCurve.JZeroNeronPrimaryTorsionCore.instFiniteType_H ModularCurve.JZeroNeronPrimaryTorsionFFModels.instCommRing_Hff ModularCurve.JZeroNeronPrimaryTorsionFFModels.instFlat_Hff ModularCurve.JZeroNeronDataPrime.instFiniteΦ ModularCurve.JZeroNeronDataPrime.instAddCommGroupΦ ModularCurve.JZeroNeronDataPrime.instModuleΦ ModularCurve.JZeroNeronData.instAddCommGroupΦ ModularCurve.JZeroNeronData.instModuleΦ ModularCurve.JZeroNeronData.instFiniteΦ ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicGeometry.Scheme.Fppf.instLocallyOfFinitePresentationHomDiscretePUnit AlgebraicGeometry.Scheme.Fppf.instFlatHomDiscretePUnit AlgebraicGeometry.Scheme.instAdditiveAbFunctorOppositeFppfConst AlgebraicGeometry.Scheme.instHasIsosFppfPrecoverage_definitions AlgebraicGeometry.Scheme.Fppf.instFullOverForget AlgebraicGeometry.Scheme.instAdditiveAbSheafFppfSmallFppfTopologyConstantSheaf AlgebraicGeometry.Scheme.hasSheafify_smallFppfTopology AlgebraicGeometry.Scheme.instCategoryFppf AlgebraicGeometry.Scheme.instIsCocontinuousFppfOverForgetSmallFppfTopologyOverFppfTopology AlgebraicGeometry.Scheme.instHasTerminalFppf AlgebraicGeometry.Scheme.instIsMultiplicativeLocallyOfFinitePresentation_definitions AlgebraicGeometry.Scheme.abelian_sheaf_smallFppfTopology AlgebraicGeometry.Scheme.isGrothendieckAbelian_sheaf_smallFppfTopology AlgebraicGeometry.Scheme.hasExt_sheaf_smallFppfTopology AlgebraicGeometry.Scheme.instLocallyCoverDenseFppfOverForgetOverFppfTopology AlgebraicGeometry.Scheme.Fppf.instFaithfulOverForget AlgebraicGeometry.Scheme.instAddCommGroupFppfCohomology AlgebraicGeometry.Scheme.instHasPullbacksFppfPrecoverage_definitions FppfCohomologyLES.fppfSheavesIsGrothendieckAbelian ModularCurve.AdmissibleInvariants.instAdd
@@ -86,7 +83,7 @@ theorem tate_smul_p_eq_zero {X : Type} [AddCommGroup X] {p : ℕ} [Fact p.Prime]
   beta_reduce at h
   rw [TateModule.natCast_padicInt_smul_apply] at h
   rw [TateModule.coe_zero, Pi.zero_apply, ← TateModule.compat z n]
-  simpa using h
+  exact h
 
 theorem tate_smul_pow_eq_zero {X : Type} [AddCommGroup X] {p : ℕ} [Fact p.Prime]
     (n : ℕ) (z : TateModule p X) (hz : ((p : ℤ_[p]) ^ n) • z = 0) : z = 0 := by
@@ -405,8 +402,7 @@ theorem toV_injective : Function.Injective (toV p T) := by
   intro x y hxy
   have : (Algebra.linearMap ℤ_[p] ℚ_[p]).rTensor T ((TensorProduct.lid ℤ_[p] T).symm x) =
       (Algebra.linearMap ℤ_[p] ℚ_[p]).rTensor T ((TensorProduct.lid ℤ_[p] T).symm y) := by
-    simp only [TensorProduct.lid_symm_apply, LinearMap.rTensor_tmul, Algebra.linearMap_apply,
-      map_one]
+    simp only [TensorProduct.lid_symm_apply, LinearMap.rTensor_tmul, Algebra.linearMap_apply]
     exact hxy
   exact (TensorProduct.lid ℤ_[p] T).symm.injective (h2 this)
 
@@ -759,7 +755,7 @@ theorem tate_smul_p_eq_zero {X : Type} [AddCommGroup X] {p : ℕ} [Fact p.Prime]
   beta_reduce at h
   rw [TateModule.natCast_padicInt_smul_apply] at h
   rw [TateModule.coe_zero, Pi.zero_apply, ← TateModule.compat z n]
-  simpa using h
+  exact h
 
 theorem tate_smul_pow_eq_zero {X : Type} [AddCommGroup X] {p : ℕ} [Fact p.Prime]
     (n : ℕ) (z : TateModule p X) (hz : ((p : ℤ_[p]) ^ n) • z = 0) : z = 0 := by
@@ -1407,7 +1403,7 @@ theorem solution
   obtain ⟨φ, hφ⟩ := h6
   have hεσ₀ : ((cyclotomicCharacter (AlgebraicClosure ℚ) p σ₀.toRingEquiv : ℤ_[p]ˣ) : ℤ_[p]) = -1 := by
     have h := congrArg Units.val hσ₀ε
-    simpa using h
+    exact h
 
   have hcomm : ∀ (σ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) (t : 𝕋) (x : TateModule p (ModularCurve.JH M H)), ModularCurve.JH.tateGaloisRep M H p σ (t • x) = t • ModularCurve.JH.tateGaloisRep M H p σ x :=
     OrdG.galois_comm p M H S op hop hgen

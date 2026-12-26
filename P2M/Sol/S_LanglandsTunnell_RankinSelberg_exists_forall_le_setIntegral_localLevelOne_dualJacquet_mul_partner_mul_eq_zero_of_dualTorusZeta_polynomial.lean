@@ -1,37 +1,27 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_forall_le_setIntegral_units_mul_zpow_eq_zero_of_mellin_eq_cpow_mul_eval_of_re_lt
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_jacquetIntegral_diagOne_mul_eq_sqrt_modulus_mul_add_of_mem_principalSeries2_of_chamber
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_forall_le_setIntegral_units_mul_zpow_eq_zero_of_mellin_eq_cpow_mul_eval_of_re_lt
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_jacquetIntegral_diagOne_mul_eq_sqrt_modulus_mul_add_of_mem_principalSeries2_of_chamber
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
+public import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_le_setIntegral_localLevelOne_dualJacquet_mul_partner_mul_eq_zero_of_dualTorusZeta_polynomial
 
 set_option autoImplicit false
@@ -155,7 +145,7 @@ theorem shell_zero : shell v 0 = USet v := by
 
 theorem image_val_USet : Units.val '' USet v = {u : (v.adicCompletion K) | Valued.v u = 1} := by
   ext x
-  simp only [Set.mem_image, USet, Set.mem_setOf_eq]
+  simp only [USet, Set.mem_setOf_eq]
   constructor
   · rintro ⟨u, hu, rfl⟩; exact hu
   · intro hx
@@ -179,12 +169,12 @@ private theorem _root_.TorusShellSumEngine.continuous_diagOne :
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · change Continuous (fun t : (v.adicCompletion K)ˣ => Matrix.diagonal ![(t : v.adicCompletion K), 1])
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first | exact continuous_const | exact Units.continuous_val
   · change Continuous (fun t : (v.adicCompletion K)ˣ =>
       Matrix.diagonal ![((t⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K), 1])
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first
         | exact continuous_const
         | exact (Units.continuous_val.inv₀ fun a => a.ne_zero)
@@ -259,7 +249,7 @@ theorem law_of_mem_cyc {X : Type*} (W₀ : G → ℂ) (n : X → G) (ψ : X → 
     rw [ih₁, ih₂, mul_add]
   | smul a W' _ ih =>
     intro x g
-    simp only [Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.smul_apply]
     rw [ih]
     ring
 
@@ -276,7 +266,7 @@ theorem smooth_of_mem_cyc (W₀ : G → ℂ) (K₀ : Subgroup G) (hK₀ : IsOpen
     · rw [Subgroup.coe_comap]
       refine hK₀.preimage ?_
       show Continuous fun k : G => (MulAut.conj h⁻¹) k
-      simp only [MulAut.conj_apply, inv_inv]
+      simp only [MulAut.conj_apply]
       fun_prop
     · intro k hk g
       rw [Subgroup.mem_comap] at hk
@@ -312,7 +302,7 @@ theorem unipotent_add (x y : F) : unipotent (x + y) = unipotent x * unipotent y 
   apply Units.ext
   simp only [Units.val_mul, unipotent_val]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] ; ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] ; ring
 
 theorem unipotent_zero : (unipotent (0 : F)) = 1 := by
   apply Units.ext
@@ -333,7 +323,7 @@ theorem diagOne_mul_unipotent (y : Fˣ) (x : F) :
   apply Units.ext
   simp only [Units.val_mul, unipotent_val, diagOne_val]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 variable [TopologicalSpace F] [IsTopologicalRing F]
 
@@ -356,11 +346,11 @@ theorem continuous_diagOne : Continuous (diagOne : Fˣ → GL (Fin 2) F) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · change Continuous (fun t : Fˣ => Matrix.diagonal ![(t : F), 1])
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first | exact continuous_const | exact Units.continuous_val
   · change Continuous (fun t : Fˣ => Matrix.diagonal ![((t⁻¹ : Fˣ) : F), 1])
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first
         | exact continuous_const
         | exact (Units.continuous_val.inv₀ fun a => a.ne_zero)
@@ -394,7 +384,7 @@ theorem psiLocal_eq_one_iff (s : F) :
 
     have h1 : (a : ℂ) / (((primesEquiv p : Nat.Primes) : ℕ) : ℂ) ^ k = -(n : ℂ) := by
       have h2 : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by
-        simp [Real.pi_ne_zero, Complex.I_ne_zero]
+        simp [Complex.I_ne_zero]
       have h3 : (2 * (Real.pi : ℂ) * Complex.I) * ((a : ℂ) / (((primesEquiv p : Nat.Primes) : ℕ) : ℂ) ^ k) =
           (2 * (Real.pi : ℂ) * Complex.I) * (-(n : ℂ)) := by
         linear_combination -hn
@@ -534,10 +524,10 @@ theorem diagOne_mem_localLevelOne_top (u : Fˣ) (hu : Valued.v (u : F) = 1) :
   constructor
   · intro i j
     change Valued.v ((Matrix.diagonal ![(u : F), 1]) i j) ≤ 1
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, hu]
+    fin_cases i <;> fin_cases j <;> simp [hu]
   · intro i j
     change Valued.v ((Matrix.diagonal ![(((u⁻¹ : Fˣ)) : F), 1]) i j) ≤ 1
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, Units.val_inv_eq_inv_val, map_inv₀, hu]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, map_inv₀, hu]
 
 theorem isLocallyConstant_of_rightSmooth {X : Type*} (A : G₂ → X)
     (hA : ∃ U : Subgroup G₂, IsOpen (U : Set G₂) ∧ ∀ k ∈ U, ∀ g : G₂, A (g * k) = A g) :
@@ -571,7 +561,7 @@ local notation "OO" => (HeightOneSpectrum.adicCompletionIntegers ℚ p)
 
 theorem coe_scal (z : Fˣ) : ((scal z : G) : Mat) = Matrix.diagonal fun _ => (z : F) := by
   ext i j
-  simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal, Matrix.scalar]
+  simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal]
 
 theorem coe_diagOne (y : Fˣ) : ((diagOne y : G) : Mat) = Matrix.diagonal ![(y : F), 1] := rfl
 
@@ -580,7 +570,7 @@ theorem scal_mul_comm (z : Fˣ) (g : G) : scal z * g = g * scal z := by
   change ((scal z : G) : Mat) * (g : Mat) = (g : Mat) * ((scal z : G) : Mat)
   rw [coe_scal]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 theorem transposeInvN_diagOne (y : Fˣ) : transposeInvN (Fin 2) (diagOne y : G) = diagOne y⁻¹ := by
   refine Units.ext ?_
@@ -592,7 +582,7 @@ theorem antidiag_mul_diagOne_inv (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 
   change (w₀ : Mat) * ((diagOne y⁻¹ : G) : Mat) = ((scal y⁻¹ : G) : Mat) * ((diagOne y : G) : Mat) * (w₀ : Mat)
   rw [hw₀, coe_diagOne, coe_diagOne, coe_scal]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem antidiag_mul_transposeInvN_diagOne_mul (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) (y : Fˣ) (k : G) :
     w₀ * transposeInvN (Fin 2) (diagOne y * k) = scal y⁻¹ * (diagOne y * (w₀ * transposeInvN (Fin 2) k)) := by
@@ -612,7 +602,7 @@ theorem torusChar2_pair_same (μ : Fin 2 → (Fˣ →* ℂˣ)) (c : Fˣ) :
 
 theorem halfModulus2_pair_same (c : Fˣ) : halfModulus2 p ![c, c] = 1 := by
   have hc : ‖(c : F)‖ ≠ 0 := norm_ne_zero_iff.mpr c.ne_zero
-  simp [halfModulus2, div_self hc]
+  simp [halfModulus2]
 
 theorem principalSeries2_scal_mul {μ : Fin 2 → (Fˣ →* ℂˣ)} {φ : G → ℂ} (hφ : φ ∈ principalSeries2 p μ)
     (c : Fˣ) (g : G) :
@@ -640,7 +630,7 @@ theorem continuous_scal : Continuous fun z : Fˣ => (scal z : G) := by
     show Continuous fun z : Fˣ => ((scal z : G) : Mat)
     rw [h]
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first | exact continuous_const | exact Units.continuous_val
   · have h : (fun z : Fˣ => (((scal z : G)⁻¹ : G) : Mat)) = fun z : Fˣ => Matrix.diagonal fun _ : Fin 2 => ((z⁻¹ : Fˣ) : F) :=
       funext fun z => by rw [← map_inv, coe_scal]
@@ -691,10 +681,10 @@ theorem antidiag_mem_kzero (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) :
     refine inv_eq_of_mul_eq_one_right (Units.ext ?_)
     rw [Units.val_mul, hw₀, Units.val_one]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   rw [mem_kzero_iff, hinv, hw₀]
   refine ⟨fun i j => ?_, fun i j => ?_⟩ <;>
-    fin_cases i <;> fin_cases j <;> simp [zero_mem, one_mem]
+    fin_cases i <;> fin_cases j <;> simp [zero_mem]
 
 end D4Kit
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_le_setIntegral_localLevelOne_dualJacquet_mul_partner_mul_eq_zero_of_dualTorusZeta_polynomial.TorusShellSumEngine"

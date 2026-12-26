@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_isUnit_det_and_mul_map_castRingHom_zmod_eq_one
 
 set_option autoImplicit false
@@ -15,7 +21,7 @@ theorem solution
   have hfdet : ∀ M : Matrix m m ℤ, ((M.det : ℤ) : ZMod n) = (M.map f).det := by
     intro M
     have h := RingHom.map_det f M
-    simpa using h
+    exact h
   have hdet : IsUnit gb.det := by
     rw [show gb.det = ((g.det : ℤ) : ZMod n) from (hfdet g).symm]
     exact hg

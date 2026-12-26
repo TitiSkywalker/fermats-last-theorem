@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
-import Theorems.Thm_IsLocalRing_herbrandPhi_eq_herbrandPhi_quotient_comp_of_map_lowerRamificationGroup_mk_eq
-import Theorems.Thm_IsDiscreteValuationRing_map_lowerRamificationGroup_mk_eq_of_isSeparable_residueField
-import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
-import Theorems.Thm_NumberField_PlaceDecomp_lowerRamificationGroup_valuationSubring_eq_adicCompletionIntegers
-import Theorems.Thm_NumberField_PlaceDecomp_map_lowerRamificationGroup_fixedPoints_adicCompletionIntegers_eq_of_restrict
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
+public import Theorems.Thm_IsLocalRing_herbrandPhi_eq_herbrandPhi_quotient_comp_of_map_lowerRamificationGroup_mk_eq
+public import Theorems.Thm_IsDiscreteValuationRing_map_lowerRamificationGroup_mk_eq_of_isSeparable_residueField
+public import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
+public import Theorems.Thm_NumberField_PlaceDecomp_lowerRamificationGroup_valuationSubring_eq_adicCompletionIntegers
+public import Theorems.Thm_NumberField_PlaceDecomp_map_lowerRamificationGroup_fixedPoints_adicCompletionIntegers_eq_of_restrict
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_PlaceDecomp_valuationSubring_herbrandPhi_eq_herbrandPhi_under_herbrandPhi
 attribute [-simp] IsLocalRing.lowerRamificationGroup_subgroupOf IsLocalRing.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_subgroupOf
 
@@ -96,7 +101,7 @@ theorem faithfulSMul_decomp_integers :
       NumberField.PlaceDecomp.actRingEquiv τ ((WithVal.equiv (w.valuation M)).symm (r : M) : w.adicCompletion M) at this
     rw [NumberField.PlaceDecomp.actRingEquiv_coe, NumberField.PlaceDecomp.actRingEquiv_coe] at this
     have := UniformSpace.Completion.coe_injective _ (congrArg HeightOneSpectrum.adicCompletion.toCompletion this)
-    simpa [WithVal.congr] using this
+    simpa using this
   rw [map_div₀, map_div₀]
   change (σ : M ≃ₐ[K] M) (a : M) / (σ : M ≃ₐ[K] M) (b : M) = (τ : M ≃ₐ[K] M) (a : M) / (τ : M ≃ₐ[K] M) (b : M)
   rw [h' a, h' b]

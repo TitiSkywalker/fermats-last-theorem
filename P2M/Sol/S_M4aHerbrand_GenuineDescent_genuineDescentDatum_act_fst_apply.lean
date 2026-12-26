@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_InfinitePlaceTransport
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_NumberField_InfinitePlaceTransport_transport_algebraMap_completion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_InfinitePlaceTransport
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_NumberField_InfinitePlaceTransport_transport_algebraMap_completion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
 
 set_option autoImplicit false

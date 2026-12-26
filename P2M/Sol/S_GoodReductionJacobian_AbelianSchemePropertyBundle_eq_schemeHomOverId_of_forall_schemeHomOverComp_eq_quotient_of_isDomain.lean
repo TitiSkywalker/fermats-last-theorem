@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_opens_forall_comp_eq_comp_of_forall_comp_eq_comp
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_isClosed_setOf_forall_comp_eq_comp
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_eq_of_one_comp_eq_one_comp_of_forall_comp_eq_comp_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_opens_forall_comp_eq_comp_of_forall_comp_eq_comp
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_isClosed_setOf_forall_comp_eq_comp
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_eq_of_one_comp_eq_one_comp_of_forall_comp_eq_comp_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_eq_schemeHomOverId_of_forall_schemeHomOverComp_eq_quotient_of_isDomain
 attribute [-instance] AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AdicCompletion.instIsLocalRingMaximalIdeal
 attribute [-simp] AlgebraicGeometry.SubalgebraStages.specCone_π_app AlgebraicGeometry.SubalgebraStages.specLeg_specHom AlgebraicGeometry.SubalgebraStages.specLeg_specTrans AlgebraicGeometry.SubalgebraStages.cone_pt AlgebraicGeometry.SubalgebraStages.trans_fst AlgebraicGeometry.SubalgebraStages.diagram_obj AlgebraicGeometry.SubalgebraStages.leg_snd AlgebraicGeometry.SubalgebraStages.diagram_map AlgebraicGeometry.SubalgebraStages.specTrans_refl AlgebraicGeometry.SubalgebraStages.trans_snd AlgebraicGeometry.SubalgebraStages.specTrans_specHom AlgebraicGeometry.SubalgebraStages.specCone_pt AlgebraicGeometry.SubalgebraStages.cone_π_app AlgebraicGeometry.SubalgebraStages.specDiagram_map AlgebraicGeometry.SubalgebraStages.specDiagram_obj AlgebraicGeometry.SubalgebraStages.leg_fst AlgebraicGeometry.SubalgebraStages.leg_trans IsDirectLimit.Module.linearEquiv_symm_apply IsDirectLimit.linearEquiv_symm_apply IsDirectLimit.lift_of IsDirectLimit.Module.linearEquiv_apply IsDirectLimit.Module.lift_of IsDirectLimit.Equiv_apply RegularLocalRingQuotientAscent.dualNumberFst_apply GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc
@@ -56,7 +61,7 @@ theorem fixed_iff {T : Scheme.{0}} (σ : SchemeHomOver f f) (x : T ⟶ A) :
     apply Subtype.ext; simp
   constructor
   · intro hσx
-    have hσ' : GoodReductionJacobian.schemeHomOverComp x hx σ = ⟨x, hx⟩ := Subtype.ext (by simpa using hσx)
+    have hσ' : GoodReductionJacobian.schemeHomOverComp x hx σ = ⟨x, hx⟩ := Subtype.ext (hσx)
     have : GoodReductionJacobian.schemeHomOverComp x hx (tauPt L σ) = L.one t := by
       rw [h1, hσ', hid]; exact L.mul_inv_cancel t _
     have e1 := congrArg Subtype.val this
@@ -75,7 +80,7 @@ theorem fixed_iff {T : Scheme.{0}} (σ : SchemeHomOver f f) (x : T ⟶ A) :
       change (GoodReductionJacobian.schemeHomOverComp x hx σ) * (⟨x, hx⟩ : SchemeHomOver t f)⁻¹ = 1 at this
       exact mul_inv_eq_one.mp this
     have := congrArg Subtype.val hab
-    simpa using this
+    exact this
 
 theorem one_comp_eq_of_hom (σ : SchemeHomOver f f)
     (hσ : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
@@ -140,7 +145,7 @@ theorem main {R : Type} [CommRing R] [IsDomain R] [IsNoetherianRing R]
     have hκ : κ.comp (Ideal.Quotient.mk 𝔭) = φ := Ideal.Quotient.lift_comp_mk 𝔭 φ hker
     have hxf : x ≫ f = Spec.map (CommRingCat.ofHom (κ.comp (Ideal.Quotient.mk 𝔭))) := by rw [hκ]; exact hφ
     have := congrArg Subtype.val (hfix K κ ⟨x, hxf⟩)
-    simp only [NeronModelInfra.schemeHomOverComp_coe] at this
+    simp only at this
     exact (fixed_iff L σ x).mp this
 
   have hZ : Z = Set.univ := IsClopen.eq_univ ⟨hZc, hZo⟩ ⟨_, h𝔭⟩

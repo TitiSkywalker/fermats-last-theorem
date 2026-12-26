@@ -1,6 +1,11 @@
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import P2M.Util
+module
+public import Mathlib.RingTheory.LocalRing.RingHom.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_quotient_of_ne_top
 
 open IsLocalRing

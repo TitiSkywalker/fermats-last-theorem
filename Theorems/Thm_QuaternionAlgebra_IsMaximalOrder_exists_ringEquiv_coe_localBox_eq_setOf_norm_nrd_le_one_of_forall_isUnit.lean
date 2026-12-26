@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import P2M.Util
-import P2M.Sol.S_QuaternionAlgebra_IsMaximalOrder_exists_ringEquiv_coe_localBox_eq_setOf_norm_nrd_le_one_of_forall_isUnit
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import P2M.Util
+public import P2M.Sol.S_QuaternionAlgebra_IsMaximalOrder_exists_ringEquiv_coe_localBox_eq_setOf_norm_nrd_le_one_of_forall_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
 set_option autoImplicit false

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_RelationModule
-import Theorems.Thm_groupCohomology_finite_groupCohomology_succ_of_moduleFinite_int
-import Theorems.Thm_Rep_moduleFinite_relationCarrier
-import Theorems.Thm_Rep_moduleFree_relationCarrier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_RelationModule
+public import Theorems.Thm_groupCohomology_finite_groupCohomology_succ_of_moduleFinite_int
+public import Theorems.Thm_Rep_moduleFinite_relationCarrier
+public import Theorems.Thm_Rep_moduleFree_relationCarrier
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_finite_H1_ihom_relationModuleInt
 
 set_option autoImplicit false

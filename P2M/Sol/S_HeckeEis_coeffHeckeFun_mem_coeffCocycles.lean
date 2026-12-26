@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_coeffHeckeFun_mem_coeffCocycles
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ local notation "c" => heckeConj N ℓ
 include ha in
 theorem ha_apply (u : ↥U) (v : V) : a (ρ (c u) v) = ρ (u : Gamma0 N) (a v) := by
   have := LinearMap.congr_fun (ha u) v
-  simpa using this
+  exact this
 
 theorem out_mul_transferAux (g : Gamma0 N) (q : Gamma0 N ⧸ U) :
     (g • q).out * (transferAux U g q : Gamma0 N) = g * q.out := by

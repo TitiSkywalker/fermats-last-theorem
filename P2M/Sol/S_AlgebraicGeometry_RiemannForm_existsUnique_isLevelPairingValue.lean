@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_RiemannForm_translation_comp_schemeNsmul_of_nsmul_eq_zero
-import Theorems.Thm_AlgebraicGeometry_RiemannForm_nonempty_pullback_schemeNsmul_pullback_translation_iso
-import Theorems.Thm_AlgebraicGeometry_RiemannForm_existsUnique_isConstScalar
-import Theorems.Thm_AlgebraicGeometry_RiemannForm_isConstScalar_pullback_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_RiemannForm_translation_comp_schemeNsmul_of_nsmul_eq_zero
+public import Theorems.Thm_AlgebraicGeometry_RiemannForm_nonempty_pullback_schemeNsmul_pullback_translation_iso
+public import Theorems.Thm_AlgebraicGeometry_RiemannForm_existsUnique_isConstScalar
+public import Theorems.Thm_AlgebraicGeometry_RiemannForm_isConstScalar_pullback_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_existsUnique_isLevelPairingValue
 attribute [-instance] PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper
 attribute [-instance] AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing
@@ -41,7 +46,7 @@ def scal (c : k) (U : A.Opens) : Γ(A, U) :=
   A.presheaf.map (homOfLE (le_top (a := U))).op (f.appTop ((Scheme.ΓSpecIso (CommRingCat.of k)).inv c))
 
 theorem scal_mul (c d : k) (U : A.Opens) : scal f (c * d) U = scal f c U * scal f d U := by
-  simp [scal, map_mul]
+  simp [scal]
 
 theorem scal_one (U : A.Opens) : scal f 1 U = 1 := by
   simp [scal, map_one]
@@ -94,7 +99,7 @@ theorem solution
   let tI' : Ψ.obj M' ≅ M' := transportIso hx ((Scheme.Modules.pullback (translation f L y)).obj 𝓛)
   let σ : (M' ≅ M) → (M ⟶ M) := fun β => (β.symm ≪≫ tI'.symm ≪≫ Ψ.mapIso β ≪≫ tI).hom
   have hσ : ∀ β : M' ≅ M, σ β = β.inv ≫ tI'.inv ≫ Ψ.map β.hom ≫ tI.hom := fun β => by
-    simp [σ, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom]
+    simp [σ, Iso.trans_hom, Functor.mapIso_hom]
   have hM : Scheme.Modules.IsInvertible M := h𝓛.pullback _
 
   have hkey : ∀ (β β' : M' ≅ M) (c c' : k), IsConstScalar f (σ β) c → IsConstScalar f (σ β') c' → c' = c := by
@@ -110,7 +115,7 @@ theorem solution
       AlgebraicGeometry.RiemannForm.isConstScalar_pullback_map k f (translation f L x) (translation_over f L x) hcu
     have hτ : IsConstScalar f (tI.inv ≫ Ψ.map u.hom ≫ tI.hom) cu := by
       have := RFWD.IsConstScalar.conj f tI.symm hΨu
-      simpa using this
+      exact this
     have hσ' : σ β' = u.inv ≫ σ β ≫ (tI.inv ≫ Ψ.map u.hom ≫ tI.hom) := by
       rw [hσ, hσ]
       have e1 : β'.inv = u.inv ≫ β.inv := by simp [u]

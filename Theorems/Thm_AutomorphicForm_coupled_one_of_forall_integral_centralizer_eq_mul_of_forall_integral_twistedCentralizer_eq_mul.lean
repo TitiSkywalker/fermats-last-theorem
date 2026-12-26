@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_coupled_one_of_forall_integral_centralizer_eq_mul_of_forall_integral_twistedCentralizer_eq_mul
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_coupled_one_of_forall_integral_centralizer_eq_mul_of_forall_integral_twistedCentralizer_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open MeasureTheory NumberField NumberField.AdelicLevel NumberField.AdelicHaar IsDedekindDomain

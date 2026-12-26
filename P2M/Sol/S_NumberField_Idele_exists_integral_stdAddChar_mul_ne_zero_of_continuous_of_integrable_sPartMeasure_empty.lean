@@ -1,12 +1,15 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_AdelicTraceFin
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import Mathlib.Analysis.Fourier.FourierTransform
-import Theorems.Thm_NumberField_Idele_exists_map_ringEquiv_mixedSpace_sPartMeasure_empty_eq_smul_withDensity
-import Theorems.Thm_MeasureTheory_exists_integral_fourierChar_bilinForm_mul_ne_zero_of_continuousOn
-import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_apply_mk_zero_eq_fourierChar_trace
-import Theorems.Thm_NumberField_mixedEmbedding_traceForm_mixedSpace_nondegenerate
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Theorems.Thm_NumberField_Idele_exists_map_ringEquiv_mixedSpace_sPartMeasure_empty_eq_smul_withDensity
+public import Theorems.Thm_MeasureTheory_exists_integral_fourierChar_bilinForm_mul_ne_zero_of_continuousOn
+public import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_apply_mk_zero_eq_fourierChar_trace
+public import Theorems.Thm_NumberField_mixedEmbedding_traceForm_mixedSpace_nondegenerate
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_exists_integral_stdAddChar_mul_ne_zero_of_continuous_of_integrable_sPartMeasure_empty
 
 set_option autoImplicit false
@@ -138,7 +141,7 @@ theorem volume_compl_U : volume (U K)ᶜ = 0 := by
   · let L : M K →ₗ[ℝ] ℂ := (LinearMap.proj w).comp (LinearMap.snd ℝ _ _)
     have hS : ((LinearMap.ker L : Submodule ℝ (M K)) : Set (M K)) = {z : M K | z.2 w = 0} := by
       ext z
-      simp only [SetLike.mem_coe, LinearMap.mem_ker, Set.mem_setOf_eq]
+      simp only [SetLike.mem_coe, Set.mem_setOf_eq]
       rfl
     have hne : LinearMap.ker L ≠ ⊤ := by
       intro h

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_tensorProduct_pointQuot_eq_zero_of_forall_evalPair_eq_zero_of_bijective_evalQuot
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ def ev : L ⊗[F] Q →ₐ[L] (ι → L) :=
 
 omit [Finite ι] in
 @[scoped simp] theorem ev_tmul (c : L) (q : Q) (i : ι) : ev pt (c ⊗ₜ[F] q) i = c * pt i q := by
-  simp [ev, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply, Pi.algHom_apply, Algebra.algebraMap_eq_smul_one]
+  simp [ev, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply, Pi.algHom_apply]
 
 private def _root_.DK2CORE.evalPair (i j : ι) : Q ⊗[F] Q →ₐ[F] L :=
   (Algebra.TensorProduct.lmul' F (S := L)).comp (Algebra.TensorProduct.map (pt i) (pt j))

@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ExtCitation_KummerBridge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_KummerBridge
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_cycloChar_eq_one_of_apply_eq_self_of_isPrimitiveRoot
 
 set_option autoImplicit false

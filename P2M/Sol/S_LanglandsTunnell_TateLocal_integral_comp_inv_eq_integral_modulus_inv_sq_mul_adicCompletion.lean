@@ -1,13 +1,12 @@
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Group.LIntegral
-import Mathlib.Topology.Algebra.GroupWithZero
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_integral_comp_inv_eq_integral_modulus_inv_sq_mul_adicCompletion
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
@@ -218,8 +217,8 @@ theorem integral_comp_inv [T2Space K] [SecondCountableTopology K]
     have hprod : (dens * fun x => (modulus x : ℝ≥0∞)) = ({(0 : K)}ᶜ : Set K).indicator 1 := by
       funext x
       by_cases hx : x = 0
-      · subst hx; simp [dens, modulus]
-      · rw [Set.indicator_of_mem (by simpa using hx)]
+      · subst hx; simp [dens]
+      · rw [Set.indicator_of_mem (hx)]
         simp only [Pi.mul_apply, Pi.one_apply, dens]
         rw [← ENNReal.coe_mul, inv_mul_cancel₀ (modulus_pos hx).ne', ENNReal.coe_one]
     rw [hprod, withDensity_indicator_one (measurableSet_singleton 0).compl, Measure.restrict_eq_self_of_ae_mem]
@@ -251,7 +250,7 @@ theorem integral_comp_inv [T2Space K] [SecondCountableTopology K]
     rw [lintegral_indicator hA, hρ, setLIntegral_withDensity_eq_setLIntegral_mul _ hdm hg hA,
       withDensity_apply _ hA]
     refine setLIntegral_congr_fun hA (fun x _ => ?_)
-    simp only [Pi.mul_apply, dens, dens2, modulus_inv]
+    simp only [Pi.mul_apply, dens, modulus_inv]
     rw [← ENNReal.coe_mul, ← pow_two]
 
   calc ∫ x, f x⁻¹ ∂μ = ∫ y, f y ∂(Measure.map (MeasurableEquiv.inv K) μ) :=

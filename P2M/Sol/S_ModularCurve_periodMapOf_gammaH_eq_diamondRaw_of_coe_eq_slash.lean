@@ -1,10 +1,14 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
-import Theorems.Thm_ModularCurve_periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf
-import Theorems.Thm_ModularCurve_periodMapOf_apply_eq_periodOf
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
+public import Theorems.Thm_ModularCurve_periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf
+public import Theorems.Thm_ModularCurve_periodMapOf_apply_eq_periodOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodMapOf_gammaH_eq_diamondRaw_of_coe_eq_slash
 
 set_option autoImplicit false
@@ -96,7 +100,7 @@ theorem solution
     have hden : ∀ z : ℂ, 0 < z.im → ((s 1 0 : ℤ) : ℂ) * z + ((s 1 1 : ℤ) : ℂ) ≠ 0 := by
       intro z hz h0
       have := congrArg Complex.im h0
-      simp only [Complex.add_im, Complex.mul_im, Complex.intCast_re, Complex.intCast_im, zero_mul, add_zero,
+      simp only [Complex.add_im, Complex.mul_im, Complex.intCast_im, zero_mul, add_zero,
         Complex.zero_im] at this
 
       have h10 : ((s 1 0 : ℤ) : ℝ) = 0 := by
@@ -105,8 +109,7 @@ theorem solution
         · exact absurd h hz.ne'
       have h11 : ((s 1 1 : ℤ) : ℂ) = 0 := by
         have := congrArg Complex.re h0
-        simp only [Complex.add_re, Complex.mul_re, Complex.intCast_re, Complex.intCast_im, zero_mul, sub_zero,
-          Complex.zero_re] at this
+        simp only [Complex.add_re, Complex.mul_re, Complex.intCast_re, Complex.intCast_im, zero_mul, sub_zero] at this
         have h10' : ((s 1 0 : ℤ) : ℝ) * z.re = 0 := by rw [h10, zero_mul]
         rw [h10', zero_add] at this
         exact_mod_cast this
@@ -135,7 +138,7 @@ theorem solution
     have hev : (G ∘ ofComplex) =ᶠ[𝓝 (τ : ℂ)] (fun z : ℂ => (F ∘ ofComplex) (moeb z) - L) := by
       have hopen : IsOpen {z : ℂ | 0 < z.im} := isOpen_lt continuous_const Complex.continuous_im
       filter_upwards [hopen.mem_nhds τ.2] with z hz
-      simp only [Function.comp_apply, hG]
+      simp only [Function.comp_apply]
       rw [← hmoeb_eq z hz, ofComplex_apply]
     refine HasDerivAt.congr_of_eventuallyEq ?_ hev
     have h1 : HasDerivAt (F ∘ ofComplex) (f (s • τ)) (moeb (τ : ℂ)) := by

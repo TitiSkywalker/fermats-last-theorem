@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+module
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
 
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_map
-import P2M.Util
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_isClosedImmersion_of_forall_isPullback_map_of_span_eq_top
 
 set_option autoImplicit false

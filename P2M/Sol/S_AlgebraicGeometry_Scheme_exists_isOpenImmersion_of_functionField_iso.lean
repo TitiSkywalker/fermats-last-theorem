@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_of_functionField_iso
 
 universe u
@@ -20,10 +26,10 @@ theorem isOpenImmersion_ι_comp_of_inverse_on_opens {X Y : Scheme.{u}} (f : X �
 
   have hb' : ∀ x : (W : Scheme.{u}), gB.base (f.resLE B W hWB |>.base x) = x.1 := fun x => by
     have := congrArg (fun k : (W : Scheme.{u}) ⟶ X => k.base x) hb
-    simpa using this
+    exact this
   have ha' : ∀ y : (W' : Scheme.{u}), f.base (gB.base ((Y.homOfLE hW'B).base y)) = y.1 := fun y => by
     have := congrArg (fun k : (W' : Scheme.{u}) ⟶ Y => k.base y) ha
-    simpa using this
+    exact this
 
   set A' : Y.Opens := W' ⊓ B.ι ''ᵁ (gB ⁻¹ᵁ A) with hA'def
   have hA'B : A' ≤ B := fun y hy => hW'B hy.1
@@ -216,7 +222,7 @@ theorem Scheme.b1_main
     rw [Scheme.Opens.fromSpecStalkOfMem] at hf₁'
     rw [Category.assoc, ← Scheme.SpecMap_stalkMap_fromSpecStalk fh (x := (⟨genericPoint C, hηD⟩ : (D : Scheme.{u}))),
       ← Scheme.SpecMap_stalkSpecializes_fromSpecStalk (specializes_of_eq hfη)] at hf₁'
-    simp only [φ₁, ← Spec.map_comp_assoc] at hf₁'
+    simp only [← Spec.map_comp_assoc] at hf₁'
     have hinj := Spec.map_injective ((cancel_mono (C'.fromSpecStalk (genericPoint C'))).mp hf₁')
 
     have hinj' : C'.presheaf.stalkSpecializes (specializes_of_eq hfη) ≫ fh.stalkMap (⟨genericPoint C, hηD⟩ : (D : Scheme.{u})) =

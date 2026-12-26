@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_sections_baseChange_of_locallyTrivial
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_sections_baseChange_of_locallyTrivial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_cochain_baseChange_equiv_of_locallyTrivial
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
@@ -178,8 +183,7 @@ theorem unitAt_res {i i' : ℕ} (s : 𝒰.Idx i) (t : 𝒰.Idx i') (h : 𝒰.int
       = (OModulePresheaf.ofModules (Limits.pullback.snd π (specMap R A))
           ((Scheme.Modules.pullback (Limits.pullback.fst π (specMap R A))).obj M)).res h'
           ((((Scheme.Modules.pullbackPushforwardAdjunction (Limits.pullback.fst π (specMap R A))).unit.app M).app
-              (𝒰.inter s)).hom m) := by
-    exact key
+              (𝒰.inter s)).hom m) := key
   rw [this, OModulePresheaf.res_res]
 
 theorem E_d_one_tmul (i : ℕ) (c : (OModulePresheaf.ofModules π M).cochain 𝒰 i) :

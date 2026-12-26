@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_TateCurve_XMultDistinctRouteB
-import Definitions.Def_TateCurve_KeystoneVocab
-import Theorems.Thm_TateCurve_ks17_A_exports
-import Theorems.Thm_TateCurve_ks17_B_exports
-import Theorems.Thm_TateCurve_ks17_C1_exports
-import Theorems.Thm_TateCurve_ks17_C3_exports
-import Theorems.Thm_TateCurve_ks17_D2_exports
-import Theorems.Thm_TateCurve_symAdd_sum_regional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_XMultDistinctRouteB
+public import Definitions.Def_TateCurve_KeystoneVocab
+public import Theorems.Thm_TateCurve_ks17_A_exports
+public import Theorems.Thm_TateCurve_ks17_B_exports
+public import Theorems.Thm_TateCurve_ks17_C1_exports
+public import Theorems.Thm_TateCurve_ks17_C3_exports
+public import Theorems.Thm_TateCurve_ks17_D2_exports
+public import Theorems.Thm_TateCurve_symAdd_sum_regional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_diffHyp_unconditional
 
 set_option linter.unusedSectionVars false
@@ -547,8 +552,7 @@ theorem norm_sub_le_one {a b : K} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) : �
   rw [sub_eq_add_neg]
   exact (norm_add_le_max a (-b)).trans (max_le ha (by simpa using hb))
 
-theorem norm_two_le_one : ‖(2 : K)‖ ≤ 1 := by
-  simpa using norm_natCast_le_one K 2
+theorem norm_two_le_one : ‖(2 : K)‖ ≤ 1 := norm_natCast_le_one K 2
 
 theorem norm_neg_le_one {a : K} (ha : ‖a‖ ≤ 1) : ‖-a‖ ≤ 1 := by simpa using ha
 
@@ -563,8 +567,8 @@ theorem hasCanonicalTable_psiBlock :
     (fun _ x => ((x.1.2 : K)) ^ 2 * ((x.2 : K)) ^ 2)
     (fun _ x => (x.1.2 : ℤ)) (fun _ x => (x.2 : ℤ))
     (fun M x hx => ?_) (fun M x hx => ?_) (fun M x hx => ?_) ?_
-  · simpa using (bounds_of_mem_psiBlockIdx hx).2.1
-  · simpa using (bounds_of_mem_psiBlockIdx hx).2.2.2
+  · exact (bounds_of_mem_psiBlockIdx hx).2.1
+  · exact (bounds_of_mem_psiBlockIdx hx).2.2.2
   · exact norm_mul_le_one (norm_pow_le_one (norm_natCast_le_one K _) 2)
       (norm_pow_le_one (norm_natCast_le_one K _) 2)
   · intro u v hu hv hu1 hv1 hm hd M hM
@@ -730,14 +734,14 @@ def ffgIdx (a b c : ℤ) (t : ℕ) : ℤ :=
 
 theorem Fz_mul_Fz_mul_Gz_eq_row {w : K} (hw : w ≠ 0) (a b c : ℤ) :
     Fz w a * Fz w b * Gz w c = ∑ t ∈ Finset.range 9, ffgCoeff t * Gz w (ffgIdx a b c t) := by
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, ffgCoeff, ffgIdx]
+  simp only [Finset.sum_range_succ, ffgCoeff, ffgIdx]
   norm_num
   linear_combination Fz_mul_Fz_mul_Gz hw a b c
 
 theorem norm_ffgCoeff_le_one (t : ℕ) : ‖(ffgCoeff t : K)‖ ≤ 1 := by
   have h1 : ‖(1 : K)‖ ≤ 1 := by simp
   have h2 : ‖(-2 : K)‖ ≤ 1 := norm_neg_le_one norm_two_le_one
-  have h4 : ‖(4 : K)‖ ≤ 1 := by simpa using norm_natCast_le_one K 4
+  have h4 : ‖(4 : K)‖ ≤ 1 := norm_natCast_le_one K 4
   unfold ffgCoeff
   repeat' split
   all_goals first
@@ -978,7 +982,7 @@ theorem hasCanonicalTable_crossInteriorBlock :
 
   have hd_le : ∀ (M : ℕ), ∀ y ∈ crossInteriorIdx M, ((y.1.2 : ℤ)).natAbs ≤ M := fun M y hy => by
     have h := bounds_of_mem_crossInteriorIdx hy
-    simpa using (by omega : y.1.2 ≤ M)
+    exact (by omega : y.1.2 ≤ M)
   have hffg_le : ∀ (M : ℕ), ∀ y ∈ crossInteriorIdx M, ∀ t ∈ Finset.range 9,
       (ffgIdx (y.2.1.2 : ℤ) (y.2.2 : ℤ) (y.1.2 : ℤ) t).natAbs ≤ M := fun M y hy t _ => by
     have h := bounds_of_mem_crossInteriorIdx hy
@@ -1107,11 +1111,11 @@ theorem hasCanonicalTable_svBlock1 :
       (fun M p hp k hk => by
         have h1 := bounds_of_mem_sv1Idx hp
         have h2 := (Finset.mem_Ico.mp hk).2
-        simpa using (by omega : k ≤ M))
+        exact (by omega : k ≤ M))
       (fun M p hp k hk => by
         have h1 := bounds_of_mem_sv1Idx hp
         have h2 := (Finset.mem_Ico.mp hk).2
-        simpa using (by omega : k ≤ M))
+        exact (by omega : k ≤ M))
       (fun M p _ k _ k' _ => norm_mul_le_one (norm_mul_le_one (hc2 p.1) (hcoeff _ k))
         (hcoeff _ k'))
       (fun _ _ _ _ _ _ _ _ _ _ => rfl)
@@ -1128,11 +1132,11 @@ theorem hasCanonicalTable_svBlock1 :
       (fun M p hp k hk => by
         have h1 := bounds_of_mem_sv1Idx hp
         have h2 := (Finset.mem_Ico.mp hk).2
-        simpa using (by omega : k ≤ M))
+        exact (by omega : k ≤ M))
       (fun M p hp k hk => by
         have h1 := bounds_of_mem_sv1Idx hp
         have h2 := (Finset.mem_Ico.mp hk).2
-        simpa using (by omega : k ≤ M))
+        exact (by omega : k ≤ M))
       (fun M p _ k _ k' _ => norm_mul_le_one (norm_mul_le_one (hc2 p.1) (hcoeff _ k))
         (hcoeff _ k'))
       (fun _ _ _ _ _ _ _ _ _ _ => rfl)
@@ -1185,11 +1189,11 @@ theorem hasCanonicalTable_svBlock2 :
     (fun M d hd k hk => by
       have h1 := (Finset.mem_Ico.mp hk).2
       have h2 := le_of_mem_divisors' hd
-      simpa using (by omega : k ≤ M))
+      exact (by omega : k ≤ M))
     (fun M d hd k hk => by
       have h1 := (Finset.mem_Ico.mp hk).2
       have h2 := le_of_mem_divisors' hd
-      simpa using (by omega : k ≤ M))
+      exact (by omega : k ≤ M))
     (fun M d _ k _ k' _ => norm_mul_le_one (norm_mul_le_one
       (norm_mul_le_one norm_two_le_one (norm_natCast_le_one K _))
       (norm_sub_le_one (norm_natCast_le_one K _) (norm_natCast_le_one K _)))
@@ -1215,9 +1219,8 @@ theorem hasCanonicalTable_svBlock3 :
       have h2 := (Finset.mem_Ico.mp h1.1).2
       have h3 := (Finset.mem_Ico.mp h1.2).2
       have h4 := le_of_mem_divisors' hd
-      simpa using (by omega : p.2 ≤ M)
-  have hdle : ∀ (M d : ℕ), d ∈ M.divisors → ((d : ℤ)).natAbs ≤ M := fun M d hd => by
-    simpa using le_of_mem_divisors' hd
+      exact (by omega : p.2 ≤ M)
+  have hdle : ∀ (M d : ℕ), d ∈ M.divisors → ((d : ℤ)).natAbs ≤ M := fun M d hd => le_of_mem_divisors' hd
   have hAcoeff : ∀ (d : ℕ) (p : Σ _ : ℕ, ℕ),
       ‖((d : K) - (p.1 : K)) * ((p.1 : K) - (p.2 : K))‖ ≤ 1 := fun d p =>
     norm_mul_le_one (norm_sub_le_one (norm_natCast_le_one K _) (norm_natCast_le_one K _))
@@ -1261,15 +1264,14 @@ theorem hasCanonicalTable_svBlock4 [CharZero K] :
     HasCanonicalTable K fun u v M => ∑ a ∈ Finset.Ico 1 M,
       (∑ d ∈ a.divisors, (d : K) * (Gz u (d : ℤ) * Gz v (d : ℤ)))
         * (2 * ∑ f ∈ (M - a).divisors, (f : K) * (tent u f + tent v f)) := by
-  have hd_le : ∀ (M : ℕ), ∀ x ∈ psiBlockIdx M, ((x.1.2 : ℤ)).natAbs ≤ M := fun M x hx => by
-    simpa using (bounds_of_mem_psiBlockIdx hx).2.1
+  have hd_le : ∀ (M : ℕ), ∀ x ∈ psiBlockIdx M, ((x.1.2 : ℤ)).natAbs ≤ M := fun M x hx => (bounds_of_mem_psiBlockIdx hx).2.1
   have hfg_le : ∀ (M : ℕ), ∀ x ∈ psiBlockIdx M, ∀ p ∈ Finset.Ico 1 x.2 ×ˢ Finset.range 3,
       (fgIdx (p.1 : ℤ) (x.1.2 : ℤ) p.2).natAbs ≤ M := fun M x hx p hp => by
     have h1 := (Finset.mem_product.mp hp).1
     have h2 := (Finset.mem_Ico.mp h1).2
     have h3 := add_le_of_mem_psiBlockIdx hx
     exact natAbs_fgIdx_le (by simp only [Int.natAbs_natCast]; omega) p.2
-  have h4K : ‖(4 : K)‖ ≤ 1 := by simpa using norm_natCast_le_one K 4
+  have h4K : ‖(4 : K)‖ ≤ 1 := norm_natCast_le_one K 4
   have hdf : ∀ (x : Σ _ : (Σ _ : ℕ, ℕ), ℕ), ‖(2 : K) * (x.1.2 : K) * (x.2 : K)‖ ≤ 1 := fun x =>
     norm_mul_le_one (norm_mul_le_one norm_two_le_one (norm_natCast_le_one K _))
       (norm_natCast_le_one K _)
@@ -1363,7 +1365,7 @@ theorem hasCanonicalTable_svBlock5 :
     have h2 := (Finset.mem_Ico.mp h1.1).2
     have h3 := le_of_mem_divisors' h1.2
     have h4 := (Finset.mem_Ico.mp hk).2
-    simpa using (by omega : k ≤ M)
+    exact (by omega : k ≤ M)
   have hfg_le : ∀ (M : ℕ), ∀ x ∈ (Finset.Ico 1 M).sigma (fun a => a.divisors),
       ∀ p ∈ (M - x.1).divisors ×ˢ Finset.range 3,
       (fgIdx (p.1 : ℤ) (x.2 : ℤ) p.2).natAbs ≤ M := fun M x hx p hp => by

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_KatzLevelPUniversal
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_KatzLevelPUniversal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -241,7 +247,7 @@ theorem UnivBase.ringHom_ext {S : Type w} [CommRing S] {f g : UnivBase p →+* S
       ((f.comp (algebraMap (MvPolynomial (Fin 5) ℤ) (UnivBase p))).comp MvPolynomial.C)
       ((g.comp (algebraMap (MvPolynomial (Fin 5) ℤ) (UnivBase p))).comp MvPolynomial.C)) r
   · have h' := h
-    simp only [univCurve, genericCurve, WeierstrassCurve.map, WeierstrassCurve.mk.injEq] at h'
+    simp only [genericCurve, WeierstrassCurve.map, WeierstrassCurve.mk.injEq] at h'
     obtain ⟨h0, h1, h2, h3, h4⟩ := h'
     fin_cases i
     · exact h0

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_heckeU_mem_modPCusp_of_dvd
 
 set_option autoImplicit false
@@ -14,7 +19,7 @@ namespace FltWs24
 namespace UStab
 
 theorem T_mem_Gamma0 (N : ℕ) : ModularGroup.T ∈ CongruenceSubgroup.Gamma0 N := by
-  simp [CongruenceSubgroup.Gamma0_mem, ModularGroup.coe_T]
+  simp [ModularGroup.coe_T]
 
 theorem one_mem_strictPeriods_Gamma0 (N : ℕ) :
     (1 : ℝ) ∈ ((CongruenceSubgroup.Gamma0 N : Subgroup SL(2, ℤ)) :

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_ValuationSubring_decompositionSubgroup_padicPlace_le_closure_range_localGaloisToGlobal
-import Theorems.Thm_ValuationSubring_smul_eq_self_of_mem_inertiaSubgroupIn_of_pow_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Theorems.Thm_ValuationSubring_decompositionSubgroup_padicPlace_le_closure_range_localGaloisToGlobal
+public import Theorems.Thm_ValuationSubring_smul_eq_self_of_mem_inertiaSubgroupIn_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_localGaloisToGlobal_mem_inertiaSubgroupIn_inv_mul_mem_fixingSubgroup
 
 set_option autoImplicit false
@@ -135,7 +140,7 @@ theorem residue_isAlgebraic (a : ↥(padicPlace p)) :
   · intro h0
     apply hi
     have := congrArg (fun G => Polynomial.coeff G i) h0
-    simp only [Polynomial.coeff_map, Polynomial.coeff_zero, eq_intCast] at this
+    simp only [Polynomial.coeff_map, Polynomial.coeff_zero] at this
     exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp this
   ·
     have h1 : Polynomial.aeval a F = 0 := by
@@ -143,7 +148,7 @@ theorem residue_isAlgebraic (a : ↥(padicPlace p)) :
 
       have h' : ((padicPlace p).toSubring.subtype.toIntAlgHom) (Polynomial.aeval a F) = 0 := by
         rw [← this]; exact hFa
-      exact Subtype.val_injective (by simpa using h')
+      exact Subtype.val_injective (h')
     have h2 : Polynomial.aeval (IsLocalRing.residue ↥(padicPlace p) a) F = 0 := by
       have := Polynomial.aeval_algHom_apply ((IsLocalRing.residue ↥(padicPlace p)).toIntAlgHom) a F
 
@@ -195,7 +200,7 @@ theorem residue_eq_zero_or_pow_eq_one (x : IsLocalRing.ResidueField ↥(padicPla
       exact hpn.one_lt.ne' (Nat.dvd_one.mp h2)
     · have := FiniteField.pow_card_sub_one_eq_one z hz
       have := congrArg (fun w : E => (w : IsLocalRing.ResidueField ↥(padicPlace p))) this
-      simpa using this
+      exact this
 
 theorem exists_rootOfUnity_residue_eq (x : IsLocalRing.ResidueField ↥(padicPlace p)) {m : ℕ}
     (hm : 0 < m) (hpm : ¬ p ∣ m) (hx : x ^ m = 1) :

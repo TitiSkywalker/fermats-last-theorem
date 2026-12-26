@@ -1,8 +1,14 @@
-import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Defs
-import Mathlib.NumberTheory.ModularForms.BoundedAtCusp
-import P2M.Util
-import P2M.Sol.S_ModularCurve_isBoundedAtImInfty_eisensteinTwoSlash_slash
+module
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Defs
+public import Mathlib.NumberTheory.ModularForms.BoundedAtCusp
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_isBoundedAtImInfty_eisensteinTwoSlash_slash
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped ModularForm
 

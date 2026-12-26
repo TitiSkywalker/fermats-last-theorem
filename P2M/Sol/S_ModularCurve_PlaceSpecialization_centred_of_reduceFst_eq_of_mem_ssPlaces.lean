@@ -1,9 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_centred_of_reduceFst_eq_of_mem_ssPlaces
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000

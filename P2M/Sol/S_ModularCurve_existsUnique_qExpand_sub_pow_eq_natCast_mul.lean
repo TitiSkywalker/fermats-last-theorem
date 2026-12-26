@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KroneckerTransport
-import Theorems.Thm_ModularCurve_pow_char_eq_map_frobenius_qExpand
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KroneckerTransport
+public import Theorems.Thm_ModularCurve_pow_char_eq_map_frobenius_qExpand
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_existsUnique_qExpand_sub_pow_eq_natCast_mul
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem main (q : ℕ) [Fact q.Prime] (f : LaurentSeries ℤ) :
   have hdvd : ∀ k : ℤ, (q : ℤ) ∣ g.coeff k := by
     intro k
     have h := congrArg (fun x : LaurentSeries (ZMod q) => x.coeff k) (laurentMap_qExpand_sub_pow q f)
-    simp only [laurentMap_coeff, HahnSeries.coeff_zero, eq_intCast] at h
+    simp only [HahnSeries.coeff_zero, eq_intCast] at h
     exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ q).mp h
 
   let S : LaurentSeries ℤ := g.map (⟨fun n : ℤ => n / (q : ℤ), by simp⟩ : ZeroHom ℤ ℤ)

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_quadraticRelation_apply_mem_of_conj_mul_of_eq_zero
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ theorem solution
     intro z
     have h0 := congrArg (fun f : Module.End R Y => ρ g (f (ρ g⁻¹ z))) hτ
     simp only [LinearMap.zero_apply, map_zero, LinearMap.add_apply, LinearMap.sub_apply,
-      LinearMap.smul_apply, Module.End.mul_apply, map_add, map_sub, map_smul, ← hDρ, hρinv'] at h0
+      LinearMap.smul_apply, map_add, map_sub, map_smul, ← hDρ, hρinv'] at h0
     simp only [hts, hcs, hχs, hρs, hρinv]
     exact h0
 

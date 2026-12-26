@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_FreyPackage_RouteAReversePinSeam
-import Definitions.Def_FreyPackage_EigenformResidualAttachment
-import Definitions.Def_FreyCurve_Basic
-import Theorems.Thm_Representation_trace_eq_and_det_eq_of_frobenius_agree_of_ker_restrictNormalHom_le
-import Theorems.Thm_WeierstrassCurve_IsIntegralModelOf_galoisTrace_det_frobenius
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
-import Theorems.Thm_WeierstrassCurve_finrank_torsionBy_of_isAlgClosed
-import Theorems.Thm_FreyPackage_freyCurveInt_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FreyPackage_RouteAReversePinSeam
+public import Definitions.Def_FreyPackage_EigenformResidualAttachment
+public import Definitions.Def_FreyCurve_Basic
+public import Theorems.Thm_Representation_trace_eq_and_det_eq_of_frobenius_agree_of_ker_restrictNormalHom_le
+public import Theorems.Thm_WeierstrassCurve_IsIntegralModelOf_galoisTrace_det_frobenius
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
+public import Theorems.Thm_WeierstrassCurve_finrank_torsionBy_of_isAlgClosed
+public import Theorems.Thm_FreyPackage_freyCurveInt_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyPackage_canonicalModelCongruence_of_eigenformResidualAttachment_of_congruence_outside
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec FrobeniusEndo.linePencil_apply compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two
@@ -75,7 +80,7 @@ theorem solution (P : FreyPackage)
       fun h => hNpdvd (h ▸ dvd_mul_left P.p M), ?_, hℓS.2⟩
     intro hdvd
     exact hℓS.1.2 (Nat.mem_primeFactors.mpr
-      ⟨hℓ, by simpa using Int.natAbs_dvd_natAbs.mpr hdvd, Int.natAbs_ne_zero.mpr hΔ⟩)
+      ⟨hℓ, Int.natAbs_dvd_natAbs.mpr hdvd, Int.natAbs_ne_zero.mpr hΔ⟩)
 
   have htr : ∀ ℓ : ℕ, ℓ.Prime → ℓ ∉ S →
       ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime ℓ →

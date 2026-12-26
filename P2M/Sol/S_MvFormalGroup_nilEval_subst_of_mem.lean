@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_nilEval_subst_of_mem
 
 set_option autoImplicit false
@@ -93,7 +99,7 @@ theorem solution
       exfalso
       rw [MvPolynomial.mem_support_iff, MvPowerSeries.coeff_trunc'] at hd
       simp only [zero_le, if_true] at hd
-      exact hd (by simpa [MvPowerSeries.coeff_zero_eq_constantCoeff_apply] using hφ j)
+      exact hd (by simpa using hφ j)
     · obtain ⟨i, hi⟩ : ∃ i, d i ≠ 0 := by
         by_contra h; push Not at h; exact hd0 (Finsupp.ext h)
       apply Ideal.mul_mem_left

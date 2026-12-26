@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isIntegrallyClosed_of_isLocalization_atPrime
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isIntegrallyClosed_of_isLocalization_atPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_Smooth_isIntegrallyClosed_quotient_of_mem_minimalPrimes
 
 universe u
@@ -69,7 +74,7 @@ theorem solution
       obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective x
       refine ⟨s, ?_, rfl⟩
       intro hs
-      exact hx (by simp [Ideal.mem_comap] at hs; exact hs)
+      exact hx (by simp at hs; exact hs)
   haveI hloc : IsLocalization 𝔪.primeCompl
       (Localization.AtPrime 𝔪' ⧸ 𝔭.map (algebraMap S (Localization.AtPrime 𝔪'))) := by
     rw [← hM]; infer_instance

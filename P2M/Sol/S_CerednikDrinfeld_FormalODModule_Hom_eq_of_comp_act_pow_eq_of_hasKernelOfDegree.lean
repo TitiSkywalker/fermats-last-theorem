@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_subst_injective_of_hasKernelOfDegree
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_subst_injective_of_hasKernelOfDegree
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_Hom_eq_of_comp_act_pow_eq_of_hasKernelOfDegree
 
 set_option autoImplicit false

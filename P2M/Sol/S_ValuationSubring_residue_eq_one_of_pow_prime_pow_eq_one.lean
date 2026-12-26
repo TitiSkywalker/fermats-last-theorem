@@ -1,15 +1,13 @@
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.FieldTheory.Minpoly.Basic
-import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Algebra.Group.Submonoid.BigOperators
-import Mathlib.Algebra.GroupWithZero.Units.Lemmas
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_residue_eq_one_of_pow_prime_pow_eq_one
 
 namespace DichTameRows

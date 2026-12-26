@@ -1,8 +1,13 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_ChordalProximity
-import Theorems.Thm_AlgebraicCurve_prox_eq_neg_log_iSup_sub_of_chart
-import Theorems.Thm_AlgebraicCurve_prox_eq_zero_of_far_of_chart
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_ChordalProximity
+public import Theorems.Thm_AlgebraicCurve_prox_eq_neg_log_iSup_sub_of_chart
+public import Theorems.Thm_AlgebraicCurve_prox_eq_zero_of_far_of_chart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_ComponentChart_prox_eq_of_chartData_of_minor
 
 set_option autoImplicit false

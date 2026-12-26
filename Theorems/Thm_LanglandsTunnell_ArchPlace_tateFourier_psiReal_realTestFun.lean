@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_LanglandsTunnell_ArchPlace
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_ArchPlace_tateFourier_psiReal_realTestFun
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Definitions.Def_LanglandsTunnell_ArchPlace
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_ArchPlace_tateFourier_psiReal_realTestFun
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] LanglandsTunnell.signEpsilon_one LanglandsTunnell.RealArchParam.epsilonFactor_principal LanglandsTunnell.RealArchParam.epsilonFactor_discrete LanglandsTunnell.signEpsilon_zero LanglandsTunnell.signShift_zero LanglandsTunnell.RealArchParam.twist_zero LanglandsTunnell.RealArchParam.discrete.sizeOf_spec LanglandsTunnell.RealArchParam.principal.injEq LanglandsTunnell.ComplexArchParam.dual_dual LanglandsTunnell.ComplexArchParam.mk.sizeOf_spec LanglandsTunnell.RealArchParam.dual_dual LanglandsTunnell.RealArchParam.discrete.injEq LanglandsTunnell.ComplexArchParam.twist_zero LanglandsTunnell.RealArchParam.principal.sizeOf_spec LanglandsTunnell.signShift_one LanglandsTunnell.ComplexArchParam.mk.injEq
 
 set_option autoImplicit false

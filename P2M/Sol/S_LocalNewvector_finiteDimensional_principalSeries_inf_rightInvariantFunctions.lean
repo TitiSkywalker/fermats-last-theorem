@@ -1,13 +1,18 @@
-import Definitions.Def_RepTheory_SmoothVectors
-import Definitions.Def_RepTheory_GL2CongruenceSubgroup
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
-import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
-import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_LocalNewvector_CharConductor
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import P2M.Util
+module
+public import Definitions.Def_RepTheory_SmoothVectors
+public import Definitions.Def_RepTheory_GL2CongruenceSubgroup
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
+public import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
+public import Definitions.Def_LocalNewvector_ConductorDatum
+public import Definitions.Def_LocalNewvector_CharConductor
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalNewvector_finiteDimensional_principalSeries_inf_rightInvariantFunctions
 
 set_option autoImplicit false
@@ -52,7 +57,7 @@ lemma lowerUnipotentInt_mem (r : R) : lowerUnipotentInt K r ∈ integralSubgroup
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [lowerUnipotentR, lowerUnipotentInt, Matrix.GeneralLinearGroup.map]
+    simp [lowerUnipotentR, lowerUnipotentInt]
 
 variable [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K]
 
@@ -111,7 +116,7 @@ theorem exists_iwasawa (g : GL (Fin 2) K) :
           = g.val * !![0, 1; 1, 0] := by
         rw [Units.val_mul, coe_weylInt]
       rw [hcoe]
-      simpa [Matrix.mul_apply, Fin.sum_univ_two] using hr
+      simpa [Matrix.mul_apply] using hr
     obtain ⟨b, k, hk, hb, hbk⟩ := exists_iwasawa_of_ratio (g * weylInt R K) r hswap
     refine ⟨b, k * (weylInt R K)⁻¹, mul_mem hk (inv_mem (weylInt_mem)), hb, ?_⟩
     rw [← mul_assoc, ← hbk, mul_inv_cancel_right]

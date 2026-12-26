@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_isHopfGalois_iff_ker_le_span_of_surjective
-import Theorems.Thm_HopfAlgebra_hopfKer_baseChange_toSubmodule_eq_range_baseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_iff_ker_le_span_of_surjective
+public import Theorems.Thm_HopfAlgebra_hopfKer_baseChange_toSubmodule_eq_range_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_isHopfGalois_of_forall_isLocalRing_isHopfGalois_baseChange_of_flat
 
 set_option maxHeartbeats 1600000
@@ -108,7 +113,7 @@ theorem mem_of_forall_flat_local_one_tmul_mem {H : Type} [CommRing H] [Algebra R
       rw [LinearMap.lTensor_tmul]; rfl
     rw [this, ← hw, ← LinearMap.comp_apply, ← LinearMap.lTensor_comp]
     have hc : J'.mkQ ∘ₗ (Submodule.restrictScalars R J).subtype = 0 := by
-      ext j; simp [J']
+      ext j; simp
     rw [hc, LinearMap.lTensor_zero, LinearMap.zero_apply]
 
   have hinj : Function.Injective (LinearMap.lTensor R₁ S.subtype) :=

@@ -1,10 +1,14 @@
-import Mathlib.RingTheory.DedekindDomain.SelmerGroup
-import Mathlib.RingTheory.ClassGroup
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Mathlib.GroupTheory.Torsion
-import Mathlib.GroupTheory.QuotientGroup.Finite
-import P2M.Util
+module
+public import Mathlib.RingTheory.DedekindDomain.SelmerGroup
+public import Mathlib.RingTheory.ClassGroup
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units
 
 open IsDedekindDomain

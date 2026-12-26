@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_mem_adjoin_iff_mem_integers_iff_of_transcendental_residue
-import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
-import Theorems.Thm_GaussProlongation_residue_mem_adjoin_residue_of_mem_adjoin_integers
-import Theorems.Thm_Algebra_exists_adjoin_ne_zero_mul_forall_valuationSubring_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_mem_adjoin_iff_mem_integers_iff_of_transcendental_residue
+public import Theorems.Thm_GaussProlongation_residue_mem_adjoin_residue_of_mem_adjoin_integers
+public import Theorems.Thm_Algebra_exists_adjoin_ne_zero_mul_forall_valuationSubring_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_gaussBasis_mem_integralClosure_piResidue_uniqueRepr_of_sum_finrank_eq
 
 set_option autoImplicit false
@@ -267,7 +271,7 @@ lemma exists_coeff_mem_gaussRing_of_basis_piResidue_linearIndependent [IsAlgClos
     intro hu
     obtain ⟨u, hu'⟩ := isUnit_iff_exists_inv.mp hu
     have hmul : (c τ₀)⁻¹ * ((u : W) : KK L f) = 1 := by
-      have := congrArg Subtype.val hu'; simpa using this
+      have := congrArg Subtype.val hu'; exact this
     have hcoe : ((u : W) : KK L f) = c τ₀ :=
       mul_left_cancel₀ (inv_ne_zero hc0τ₀) (hmul.trans (inv_mul_cancel₀ hc0τ₀).symm)
     exact hcτ₀W (hcoe ▸ u.2)
@@ -338,7 +342,7 @@ lemma linearIndependent_KK_of_piResidue_linearIndependent [IsAlgClosed L]
   have hsum' : ∑ σ, ((g σ * (g τ₀)⁻¹ : KK L f) : F) * v σ = 0 := by
     have h0 : ∑ σ, ((g σ : KK L f) : F) * v σ = 0 := by
       have hh := hsum
-      simp only [IntermediateField.smul_def, smul_eq_mul] at hh
+      simp only [IntermediateField.smul_def] at hh
       exact hh
     have h1 : (((g τ₀)⁻¹ : KK L f) : F) * ∑ σ, ((g σ : KK L f) : F) * v σ = 0 := by
       rw [h0, mul_zero]
@@ -432,14 +436,14 @@ lemma exists_lift (i : ι) (x : Fb i) :
   let a : ι → F := fun l => if l = i then (y : F) else 0
   have ha : ∀ l, a l ∈ (R l).integers := by
     intro l; by_cases hl : l = i
-    · subst hl; simp only [a, if_pos rfl]; exact y.2
+    · subst hl; simp only [a]; exact y.2
     · simp only [a, if_neg hl]; exact zero_mem _
   obtain ⟨z, hz⟩ := ValuationSubring.exists_forall_mem_and_sub_mem_nonunits
     (fun l => (R l).integers) (fun l l' hle => hR (integers_eq_of_le A Fb R hle)) a ha
   refine ⟨z, fun l => (hz l).1, ?_, ?_⟩
   · have h0 := residue_eq_zero_of_mem_nonunits A Fb R i (sub_mem (hz i).1 (ha i)) (hz i).2
     have e : (⟨z - a i, sub_mem (hz i).1 (ha i)⟩ : (R i).integers) = ⟨z, (hz i).1⟩ - y := by
-      apply Subtype.ext; simp [a, if_pos rfl]
+      apply Subtype.ext; simp [a]
     rw [e, map_sub, sub_eq_zero] at h0; rw [h0, hy]
   · intro l hl
     have h0 := residue_eq_zero_of_mem_nonunits A Fb R l (sub_mem (hz l).1 (ha l)) (hz l).2
@@ -512,8 +516,8 @@ lemma isUnit_aeval_of_coeff_isUnit (P : Polynomial L) (hP : ∀ j, P.coeff j ∈
   have hP'coeff : P'.coeff j₀ = IsLocalRing.residue A ⟨P.coeff j₀, hP j₀⟩ := by
     rw [hP', Polynomial.finset_sum_coeff]
     rw [Finset.sum_eq_single j₀ (fun j _ hj => ?_) (fun h => absurd (Finset.mem_range.mpr hj₀lt) h)]
-    · simp [coeff_C_mul, coeff_X_pow]
-    · simp [coeff_C_mul, coeff_X_pow, Ne.symm hj]
+    · simp [coeff_C_mul]
+    · simp [coeff_X_pow, Ne.symm hj]
   have hP'0 : P' ≠ 0 := fun h => by
     have heq0 : IsLocalRing.residue A ⟨P.coeff j₀, hP j₀⟩ = 0 :=
       hP'coeff ▸ (h ▸ Polynomial.coeff_zero j₀)
@@ -692,12 +696,12 @@ theorem solution
 
   have hsF0 : ∀ σ, (s σ : F) ≠ 0 := fun σ he => (hsunit σ).ne_zero (Subtype.ext he)
   have hsK0 : ∀ σ, (s σ : K) ≠ 0 := fun σ h => hsF0 σ (by
-    have : ((s σ : K) : F) = ((0 : K) : F) := congrArg _ h; simpa using this)
+    have : ((s σ : K) : F) = ((0 : K) : F) := congrArg _ h; exact this)
   have hsinvF : ∀ σ, ((s σ : F))⁻¹ ∈ (R i₀).integers := fun σ => by
     obtain ⟨u, hu⟩ := (hsunit σ).exists_right_inv
     have huF : (s σ : F) * (u : F) = 1 := by
       have h1 := congrArg (Subtype.val : (R i₀).integers → F) hu
-      simpa using h1
+      exact h1
     rw [← eq_inv_of_mul_eq_one_right huF]; exact u.2
   have hsinvmemi : ∀ σ i, ((s σ : F))⁻¹ ∈ (R i).integers := fun σ i =>
     (mem_integers_iff_of_mem_K A Fb R f hf htr (inv_mem (SetLike.coe_mem (s σ))) i₀ i).mp (hsinvF σ)
@@ -760,7 +764,7 @@ theorem solution
     have hliapp := Fintype.linearIndependent_iff.mp (hyb i)
       (fun l' => ⟨_, hcoefadj q l'⟩ - ⟨_, hcoefadj q' l'⟩) ?_ l
     · have hsub := congrArg Subtype.val hliapp
-      simp only [AddSubgroupClass.coe_sub, ZeroMemClass.coe_zero] at hsub
+      simp only [AddSubgroupClass.coe_sub] at hsub
       have heq := sub_eq_zero.mp hsub
       have hcancel := mul_right_cancel₀ (hsres0 ⟨i,l⟩ i) heq
       exact (transcendental_iff_injective.mp (htr i)) hcancel
@@ -781,7 +785,7 @@ theorem solution
       exact mul_mem (hcW _) (hsinvF (e.symm σ))
     · rw [hcb]
       refine (Fintype.sum_equiv e.symm _ _ (fun τ => ?_)).symm
-      simp only [Equiv.apply_symm_apply]
+      simp only
       show ((c (e.symm τ) * (s (e.symm τ))⁻¹ : K) : F) * z' (e.symm τ) =
         (c (e.symm τ) : F) * z (e.symm τ)
       rw [IntermediateField.coe_mul, IntermediateField.coe_inv, mul_assoc,

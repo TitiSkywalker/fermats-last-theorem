@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_diamondAutHBar_eq_refl_of_mem_or_neg_mem
 
 set_option autoImplicit false
@@ -68,7 +74,7 @@ theorem exists_gamma (d : (ZMod M)ˣ) (hd : d ∈ H ∨ -d ∈ H) (k : ℤ) :
       simp only [Matrix.SpecialLinearGroup.coe_neg, Matrix.neg_apply, Int.cast_neg, h, neg_zero]
     have hunits : CohCarrier.gamma0Units M ⟨-γ₀.1, hneg0⟩ = -(CohCarrier.gamma0Units M γ₀) := by
       ext
-      simp [CohCarrier.gamma0Units, Gamma0Map]
+      simp [Gamma0Map]
     have hmem : (-γ₀.1 : SL(2, ℤ)) ∈ CohCarrier.GammaH M H := by
       refine CohCarrier.mem_GammaH_iff.mpr ⟨hneg0, ?_⟩
       rw [hunits, hγ₀]
@@ -99,7 +105,7 @@ theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQE
   simp only [intSeriesC, coeffMap_coeff, PowerSeries.coeff_coe]
   split_ifs
   · exact map_zero _
-  · simp [PowerSeries.coeff_map]
+  · simp
 
 theorem sigma_generator {d : (ZMod M)ˣ} (hd : d ∈ H ∨ -d ∈ H)
     {σ : xHFunctionFieldBar M H ≃ₐ[Qb] xHFunctionFieldBar M H} (hσ : IsDiamondAutHBar M H d σ)

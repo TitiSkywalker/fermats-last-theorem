@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_wittOrthogonal_unipotent_splitting_of_perfectField
 
 set_option autoImplicit false
@@ -350,7 +355,7 @@ private theorem isReduced_etalePart : IsReduced ↥(etalePart k R) := by
     have h0 : (⟨etaleSection k R y, ⟨y, rfl⟩⟩ : ↥(etalePart k R)) ^ n = 0 := hn
     have h1 : etaleSection k R y ^ n = 0 := by
       have := congrArg Subtype.val h0
-      simpa using this
+      exact this
     rw [h1, map_zero]
   rw [map_pow, mk_etaleSection] at hq
   haveI := isReduced_quotNil R
@@ -404,8 +409,8 @@ private theorem mul_eq_zero_of_mem_etalePart (ε : R →ₐ[k] k) {e : R} (he : 
     apply IsReduced.eq_zero
     refine ⟨n, ?_⟩
     apply Subtype.ext
-    simpa using hn
-  simpa using congrArg Subtype.val h0
+    exact hn
+  exact congrArg Subtype.val h0
 
 end EtalePart
 
@@ -629,7 +634,7 @@ private theorem coe_mul'_lTensor_antipodeE (z : ↥(ePart k C) ⊗[k] ↥(ePart 
   | zero => simp only [LinearMap.map_zero, Subalgebra.coe_zero]
   | add x y hx hy => simp only [LinearMap.map_add, Subalgebra.coe_add, hx, hy]
   | tmul x y =>
-      simp only [LinearMap.lTensor_tmul, LinearMap.mul'_apply, Subalgebra.coe_mul, ι₂_tmul]
+      simp only [LinearMap.mul'_apply, Subalgebra.coe_mul, ι₂_tmul]
       rfl
 
 private noncomputable scoped instance instHopfEPart : HopfAlgebra k ↥(ePart k C) where

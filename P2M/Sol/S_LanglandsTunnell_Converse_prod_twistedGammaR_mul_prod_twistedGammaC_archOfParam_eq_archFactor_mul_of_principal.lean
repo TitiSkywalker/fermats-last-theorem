@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_prod_twistedGammaR_mul_prod_twistedGammaC_archOfParam_eq_archFactor_mul_of_principal
 
 set_option autoImplicit false
@@ -169,7 +175,7 @@ theorem press_of_three (p₁ p₂ : ℂ) (b₁ b₂ : ZMod 2)
   rw [twistedGammaR_of_three K _ U A w₀ w₁ w₂ h₀ h₁ h₂ h01 h02 h12 hall,
     twistedGammaC_of_three K _ archC U A V k w₀ w₁ w₂ h₀ h₁ h₂ h01 h02 h12 hall,
     ← archFactor_principal_twist_mul_swap]
-  simp only [gammaC_principal_twist, add_zero, Multiset.map_zero, Multiset.prod_zero, mul_one,
+  simp only [gammaC_principal_twist, Multiset.map_zero, Multiset.prod_zero, mul_one,
     Multiset.map_add, Multiset.prod_add, prod_map_Gammaℝ_gammaR_principal_twist,
     archFactor_principal_twist]
   ring

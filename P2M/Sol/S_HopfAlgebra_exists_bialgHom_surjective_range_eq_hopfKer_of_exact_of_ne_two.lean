@@ -1,14 +1,16 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_HopfAlgebra_existsUnique_bialgHom_forall_apply_comp_eq_of_finrank_eq_prime_pow_of_ne_two
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_mul_of_isHopfGalois
-import Theorems.Thm_HopfAlgebra_algHom_comp_hopfKer_val_eq_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Theorems.Thm_HopfAlgebra_existsUnique_bialgHom_forall_apply_comp_eq_of_finrank_eq_prime_pow_of_ne_two
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_mul_of_isHopfGalois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_bialgHom_surjective_range_eq_hopfKer_of_exact_of_ne_two
 attribute [-instance] CartierDual.instAlgebraBaseChangeDual CartierDual.instRingBaseChangeDual CartierDual.instModuleRestrictBaseChange CartierDual.instIsScalarTowerRestrictBaseChange MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra instIsScalarTowerTensorProduct_definitions GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy WeierstrassCurve.Affine.Point.instFinite
 attribute [-simp] HopfOrder.doubleCmp_tmul HopfOrder.tensorSqHom_tmul HopfOrder.baseChangeHom_tmul HopfAlgebra.FVectStructure.addChar_apply HopfAlgebra.FVectStructure.mk.sizeOf_spec HopfAlgebra.FVectStructure.mk.injEq HopfAlgebra.FVectStructure.unitsAct_apply HopfAlgebra.mem_vanishingIdealOfPoints_iff HopfAlgebra.liftPoint_mk HopfAlgebra.mem_ptSet_iff CartierDual.dualBaseChangeLin_tmul CartierDual.dualBaseChange_tmul CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply mem_flatClosure_iff GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq
@@ -36,7 +38,7 @@ noncomputable def pre (f : X →ₐc[ℤ_[p]] Y) (F : Pts p Y) : Pts p X :=
 
 theorem pre_mul (f : X →ₐc[ℤ_[p]] Y) (F G : Pts p Y) : pre p f (F * G) = pre p f F * pre p f G := by
   apply WithConv.ext
-  simp only [pre, WithConv.ofConv_toConv]
+  simp only [pre]
   exact AlgHom.convMul_comp_bialgHom_distrib F G f
 
 theorem pre_comp (f : X →ₐc[ℤ_[p]] Y) (g : Y →ₐc[ℤ_[p]] Z) (F : Pts p Z) :
@@ -105,7 +107,7 @@ theorem raynaud_unique (hp2 : p ≠ 2)
       map_zero' := by
         rw [← 𝓜.e_one, Equiv.symm_apply_apply]
         have : pre p g₂ (1 : Pts p H) = 1 := WithConv.ext (AlgHom.ext fun _ => by
-          simp [pre, AlgHom.convOne_apply])
+          simp [pre])
         rw [this, 𝓜'.e_one]
       map_add' := fun x y => by
         rw [𝓜.symm_add, pre_mul, 𝓜'.add] }
@@ -320,7 +322,7 @@ theorem res_eq_res_iff (hHG : IsHopfGalois π) (F F' : Pts p H₂) :
           (Algebra.TensorProduct.map (AlgHom.id ℤ_[p] H₂) (π : H₂ →ₐ[ℤ_[p]] H₁)) := by
       apply Algebra.TensorProduct.ext'
       intro a b
-      simp [Algebra.TensorProduct.lift_tmul]
+      simp
     rw [key, AlgHom.comp_apply, hs, Algebra.TensorProduct.lift_tmul, map_one, mul_one]
 
 omit [Module.Finite ℤ_[p] H₁] [Module.Free ℤ_[p] H₁] [Coalgebra.IsCocomm ℤ_[p] H₁] [Module.Finite ℤ_[p] H₂]

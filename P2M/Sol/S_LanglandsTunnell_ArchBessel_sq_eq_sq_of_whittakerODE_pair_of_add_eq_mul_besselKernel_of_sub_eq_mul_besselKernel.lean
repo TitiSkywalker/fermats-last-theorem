@@ -1,11 +1,13 @@
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Definitions.Def_LanglandsTunnell_ArchBessel
-import Theorems.Thm_LanglandsTunnell_ArchBessel_hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel
-import Theorems.Thm_LanglandsTunnell_ArchBessel_exists_besselKernel_ne_zero
-import P2M.Util
+module
+public import Mathlib.Analysis.MellinTransform
+public import Definitions.Def_LanglandsTunnell_ArchBessel
+public import Theorems.Thm_LanglandsTunnell_ArchBessel_hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel
+public import Theorems.Thm_LanglandsTunnell_ArchBessel_exists_besselKernel_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_ArchBessel_sq_eq_sq_of_whittakerODE_pair_of_add_eq_mul_besselKernel_of_sub_eq_mul_besselKernel
 
 set_option autoImplicit false
@@ -14,8 +16,7 @@ namespace OddElimAux
 
 open Filter Topology
 
-theorem hid (y : ℝ) : HasDerivAt (fun y : ℝ => (y : ℂ)) 1 y := by
-  simpa using (hasDerivAt_id y).ofReal_comp
+theorem hid (y : ℝ) : HasDerivAt (fun y : ℝ => (y : ℂ)) 1 y := (hasDerivAt_id y).ofReal_comp
 
 theorem deriv_eq_of_eqOn {f g : ℝ → ℂ} {g' : ℂ} {y : ℝ} (hy : 0 < y)
     (hfg : ∀ y : ℝ, 0 < y → f y = g y) (hg : HasDerivAt g g' y) : deriv f y = g' := by

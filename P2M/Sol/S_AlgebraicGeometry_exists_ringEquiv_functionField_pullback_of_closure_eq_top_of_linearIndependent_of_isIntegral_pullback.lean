@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
-import Theorems.Thm_AlgebraicGeometry_genericPoint_mem_preimage_comp_pullback_fst_of_injective_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
+public import Theorems.Thm_AlgebraicGeometry_genericPoint_mem_preimage_comp_pullback_fst_of_injective_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_ringEquiv_functionField_pullback_of_closure_eq_top_of_linearIndependent_of_isIntegral_pullback
 
 set_option autoImplicit false
@@ -167,7 +172,7 @@ theorem fst_base_genericPoint {K : Type} [Field K] {K' : Type} [Field K'] [Algeb
     intro U hU
     have := genericPoint_mem_preimage_comp_pullback_fst_of_injective_algebraMap (algebraMap K K').injective πX
       (Y := Y) (𝟙 _) U hU
-    simpa using this
+    exact this
   have hgen : IsGenericPoint z (Set.univ : Set X) := by
     rw [isGenericPoint_iff_specializes]
     intro y

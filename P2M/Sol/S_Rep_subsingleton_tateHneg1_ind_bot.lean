@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import P2M.Util
+public import Definitions.Def_Compat_Mathlib430
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_subsingleton_tateHneg1_ind_bot
 
 set_option autoImplicit false

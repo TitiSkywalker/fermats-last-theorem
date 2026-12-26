@@ -1,12 +1,16 @@
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_InfinitePlaceTransport
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
-import Theorems.Thm_AutomorphicForm_archHeight_glArch_sigmaAdelicAct_and_glFin_sigmaAdelicAct_mem_finiteIntegralGL2
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_InfinitePlaceTransport
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
+public import Theorems.Thm_AutomorphicForm_archHeight_glArch_sigmaAdelicAct_and_glFin_sigmaAdelicAct_mem_finiteIntegralGL2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_sigmaAdelicAct_mem_adelicMaximalCompact_and_integral_maximalCompactHaar_comp_sigmaAdelicAct
 
@@ -86,7 +90,7 @@ theorem isRowIsometry_map {u u' : InfinitePlace L} (φ : u.Completion ≃+* u'.C
     have hd : ((k : Matrix (Fin 2) (Fin 2) u.Completion).map φ).det =
         φ (k : Matrix (Fin 2) (Fin 2) u.Completion).det := by
       have := (RingHom.map_det (φ : u.Completion →+* u'.Completion) (k : Matrix (Fin 2) (Fin 2) u.Completion)).symm
-      simpa using this
+      exact this
     rw [hd, hφ, hdet]
   · intro x y
     obtain ⟨x₀, rfl⟩ := φ.surjective x

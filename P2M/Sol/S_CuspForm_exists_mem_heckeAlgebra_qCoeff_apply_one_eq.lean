@@ -1,8 +1,13 @@
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeT
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_mem_heckeAlgebra_qCoeff_apply_one_eq
 set_option autoImplicit false
 noncomputable section
@@ -16,12 +21,11 @@ private theorem one_mem_strictPeriods (p : ℕ) :
   rw [Subgroup.mem_strictPeriods_iff]
   refine Subgroup.mem_map.mpr ⟨ModularGroup.T, ?_, ?_⟩
   · rw [Gamma0_mem]
-    simp [ModularGroup.T]
+    simp
   · apply Units.ext
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom,
-        Matrix.SpecialLinearGroup.mapGL]
+      simp [ModularGroup.T, Matrix.SpecialLinearGroup.mapGL]
 
 variable {p : ℕ}
 

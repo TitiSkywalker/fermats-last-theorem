@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_exteriorPower_map_apply_eq_det_smul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_exteriorPower_map_apply_eq_det_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_exteriorPower_map_mulLeft_apply_eq_norm_smul
 
 set_option autoImplicit false

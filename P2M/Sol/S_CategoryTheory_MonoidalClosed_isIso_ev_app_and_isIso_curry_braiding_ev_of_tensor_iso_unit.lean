@@ -1,9 +1,13 @@
-import Mathlib.CategoryTheory.Monoidal.Closed.Basic
-import Mathlib.CategoryTheory.Monoidal.Braided.Basic
-import Mathlib.CategoryTheory.Adjunction.Unique
-import Mathlib.CategoryTheory.Yoneda
-import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
-import P2M.Util
+module
+public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
+public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+public import Mathlib.CategoryTheory.Adjunction.Unique
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CategoryTheory_MonoidalClosed_isIso_ev_app_and_isIso_curry_braiding_ev_of_tensor_iso_unit
 
 set_option autoImplicit false
@@ -98,7 +102,7 @@ theorem isIso_toBidual {M N : C} (e : M ⊗ N ≅ 𝟙_ C) :
       (g ≫ MonoidalClosed.curry ((β_ ((ihom M).obj (𝟙_ C)) M).hom ≫ (ihom.ev M).app (𝟙_ C))) := by
     intro g
     rw [key]
-    simp [Φ, Iso.homCongr, Functor.FullyFaithful.homEquiv]
+    simp [Φ, Functor.FullyFaithful.homEquiv]
   have hfun : (fun g : T ⟶ M =>
         g ≫ MonoidalClosed.curry ((β_ ((ihom M).obj (𝟙_ C)) M).hom ≫ (ihom.ev M).app (𝟙_ C)))
       = fun g => MonoidalClosed.curry (Φ g) := by

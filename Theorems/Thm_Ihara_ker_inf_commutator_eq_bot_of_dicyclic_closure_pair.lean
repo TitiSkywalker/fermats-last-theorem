@@ -1,9 +1,13 @@
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Algebra.Group.Conj
-import Mathlib.GroupTheory.Commutator.Basic
-import P2M.Util
-import P2M.Sol.S_Ihara_ker_inf_commutator_eq_bot_of_dicyclic_closure_pair
+module
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.GroupTheory.OrderOfElement
+public import P2M.Util
+public import P2M.Sol.S_Ihara_ker_inf_commutator_eq_bot_of_dicyclic_closure_pair
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Subgroup in
 theorem Ihara.ker_inf_commutator_eq_bot_of_dicyclic_closure_pair {G : Type*} [Group G] {a b : G}

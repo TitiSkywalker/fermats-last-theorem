@@ -1,12 +1,15 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_NumberField_AdelicLevel
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
 
-import Theorems.Thm_NumberField_mixedEmbedding_contDiff_comp_ringInverse_and_contDiff_mul_twist_of_tsupport_subset_units
-import Theorems.Thm_NumberField_Idele_integral_mul_kinkWindow_prod_map_partAt_eq_add_sum_real_add_sum_complex_of_isCompact
-import Theorems.Thm_NumberField_Idele_contDiff_and_exists_isCompact_and_isLocallyConstant_integral_mul_window_prod_map_partAt_of_isCompact
-import Theorems.Thm_NumberField_Idele_integrable_and_contDiff_integral_mul_comp_ringEquiv_mixedSpace_mul_prod_map_partAt
-import P2M.Util
+public import Theorems.Thm_NumberField_mixedEmbedding_contDiff_comp_ringInverse_and_contDiff_mul_twist_of_tsupport_subset_units
+public import Theorems.Thm_NumberField_Idele_integral_mul_kinkWindow_prod_map_partAt_eq_add_sum_real_add_sum_complex_of_isCompact
+public import Theorems.Thm_NumberField_Idele_contDiff_and_exists_isCompact_and_isLocallyConstant_integral_mul_window_prod_map_partAt_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_exists_contDiff_integral_mul_discArchWindow_prod_eq_add_sum_norm_sub_inv_mul_add_sum_of_isCompact
 
 set_option autoImplicit false
@@ -26,7 +29,7 @@ theorem norm_sub_one_mul_inv_kink {F : Type*} [NormedField F] (x : F) (hx0 : x �
   have hs : Real.sqrt ‖x‖ ≠ 0 := (Real.sqrt_pos.2 hxn).ne'
   have hsq : Real.sqrt ‖x‖ * Real.sqrt ‖x‖ = ‖x‖ := Real.mul_self_sqrt hxn.le
   field_simp
-  nlinarith [hsq, hs, hn, hxn]
+  linarith [hsq, hs, hn, hxn]
 
 theorem arch_kink_ratio (K : Type) [Field K] [NumberField K] (u : Kˣ) (hu : (u : K) ≠ 1) :
     (((∏ w : InfinitePlace K, ‖AdelicLevel.adeleArch (𝓞 K) K (algebraMap K (AdeleRing (𝓞 K) K) (u : K)) w - 1‖ ^ w.mult : ℝ)) : ℂ) *
@@ -209,7 +212,7 @@ theorem piece (Φa : (Fin 2 → mixedSpace K) → ℂ) (hΦa : ContDiff ℝ (⊤
       intro zS
       by_contra hne
       obtain ⟨q, hq, hpq⟩ := hsupp _ (subset_tsupport _ (Function.mem_support.2 hne))
-      have : x = RE q.1 := by have := congr_fun hpq 0; simpa using this
+      have : x = RE q.1 := by have := congr_fun hpq 0; exact this
       exact hxC ⟨q, hq, this.symm⟩
     simp only [FI, hRE ▸ hz, zero_mul, mul_zero, integral_zero]
 
@@ -243,7 +246,7 @@ theorem piece (Φa : (Fin 2 → mixedSpace K) → ℂ) (hΦa : ContDiff ℝ (⊤
       refine hΦa.comp ?_
       refine contDiff_pi.2 fun i => ?_
       fin_cases i
-      · simpa using contDiff_fst
+      · exact contDiff_fst
       · simpa using contDiff_snd
     have hGc : HasCompactSupport (fun p : mixedSpace K × mixedSpace K => Φa ![p.1, p.2]) := by
       have h := hΦac.comp_homeomorph (Homeomorph.piFinTwo (fun _ : Fin 2 => mixedSpace K)).symm
@@ -454,7 +457,7 @@ theorem solution
             ∏ v ∈ SK, Φf v (b v, (((zS : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) v))) := by
       intro zS
       rw [hratio, hP zS]
-      simp only [hBw, hCw, hEw, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, one_mul, hsymm, hsymm']
+      simp only [hBw, hCw, hEw, Matrix.cons_val_zero, Matrix.cons_val_one, one_mul, hsymm, hsymm']
       rw [← hx]
       ring
 

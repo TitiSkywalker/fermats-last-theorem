@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_atkinLehnerSlash_of_even
-import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_atkinLehnerSlash_of_even
+public import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algEquiv_atkinLehner_heckeAlphaHBar_heckeBetaHBar
 
 set_option autoImplicit false
@@ -33,7 +37,7 @@ abbrev Γb (M : ℕ) (H : Subgroup (ZMod M)ˣ) : Subgroup (GL (Fin 2) ℝ) :=
 theorem T_mem_top : ModularGroup.T ∈ ΓtSL M H ℓ := by
   refine Subgroup.mem_inf.mpr ⟨translation_mem_GammaH M H, ?_⟩
   rw [Gamma0_mem]
-  simp [ModularGroup.T]
+  simp
 
 theorem one_mem_strictPeriods_top : (1 : ℝ) ∈ (Γt M H ℓ).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem T_mem_top]
@@ -64,11 +68,11 @@ theorem det_conjMat (δ : SL(2, ℤ)) (h : (ℓ : ℤ) ∣ δ 1 0) : (conjMat �
   rw [Matrix.det_fin_two] at hdet ⊢
   rcases eq_or_ne (ℓ : ℤ) 0 with h0 | h0
   · simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h0, zero_mul, Int.zero_ediv,
+      Matrix.cons_val_one, hc, h0, zero_mul, Int.zero_ediv,
       mul_zero, sub_zero] at hdet ⊢
     linear_combination hdet
   · have h1 : (ℓ : ℤ) * c / ℓ = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c h0
-    simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
     linear_combination hdet
 
@@ -135,13 +139,13 @@ theorem heckeDiag_mul_mul_inv {δ : SL(2, ℤ)} (h : (ℓ : ℤ) ∣ δ 1 0) (h�
     rw [hc]; exact Int.mul_ediv_cancel_left _ hℓ'
   simp only [Matrix.GeneralLinearGroup.coe_mul, ModularForm.val_heckeDiagMatrix hℓ]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, h10, hc] <;> ring
+    simp [Matrix.mul_apply, h10, hc] <;> ring
 
 theorem conj_apply_10 (γ z : SL(2, ℤ)) :
     (γ * z * γ⁻¹) 1 0 = γ 1 0 * z 0 0 * γ 1 1 + γ 1 1 * z 1 0 * γ 1 1
       - γ 1 0 * z 0 1 * γ 1 0 - γ 1 1 * z 1 1 * γ 1 0 := by
   rw [Matrix.SpecialLinearGroup.SL2_inv_expl γ]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
   ring
 
 variable (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (hγℓ : (ℓ : ℤ) ∣ γ 1 1)
@@ -172,7 +176,7 @@ theorem le_conj_al (hℓ : ℓ ≠ 0) :
     ConjAct.toConjAct_smul]
   refine ⟨_, alConj_mem γ hγ hγℓ hδH hδ0 hℓ, ?_⟩
   rw [map_mul, map_mul, map_inv, ← heckeDiag_mul_mul_inv (dvd_of_mem_Gamma0_mul hδ0) hℓ]
-  simp only [alGL, _root_.mul_inv_rev, mul_assoc]
+  simp only [_root_.mul_inv_rev, mul_assoc]
 
 variable {k : ℤ} [NeZero ℓ]
 
@@ -200,8 +204,7 @@ theorem alForm_mul_apply {k₁ k₂ : ℤ} (f : ModularForm (Γt M H ℓ) k₁) 
 theorem alForm_add (f g : ModularForm (Γt M H ℓ) k) :
     alForm γ hγ hγℓ (f + g) = alForm γ hγ hγℓ f + alForm γ hγ hγℓ g := by
   ext τ
-  simp only [alForm_apply, ModularForm.coe_add, SlashAction.add_slash, Pi.add_apply,
-    ModularForm.add_apply]
+  simp only [alForm_apply, ModularForm.coe_add, SlashAction.add_slash, Pi.add_apply]
 
 theorem alForm_zero : alForm γ hγ hγℓ (0 : ModularForm (Γt M H ℓ) k) = 0 := by
   ext τ; simp [alForm_apply]
@@ -273,24 +276,24 @@ theorem alGL_γ₁_mul (hℓ : ℓ ≠ 0) :
   have hrel := d.rel_real
   apply Units.ext
   ext i j
-  simp only [alGL, Units.val_mul, ModularForm.val_heckeDiagMatrix hℓ, ModularForm.val_heckeMatrix hℓ]
+  simp only [Units.val_mul, ModularForm.val_heckeDiagMatrix hℓ, ModularForm.val_heckeMatrix hℓ]
   fin_cases i <;> fin_cases j
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; linear_combination (ℓ : ℝ) * hrel
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; ring
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; ring
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; linear_combination (ℓ : ℝ) * hrel
+  · simp [Matrix.mul_apply, γ₁, γ₁']; linear_combination (ℓ : ℝ) * hrel
+  · simp [Matrix.mul_apply, γ₁, γ₁']; ring
+  · simp [Matrix.mul_apply, γ₁, γ₁']; ring
+  · simp [Matrix.mul_apply, γ₁, γ₁']; linear_combination (ℓ : ℝ) * hrel
 
 theorem alGL_γ₁'_mul (hℓ : ℓ ≠ 0) :
     alGL d.γ₁' ℓ * alGL d.γ₁ ℓ = ModularForm.heckeDiagMatrix ℓ * ModularForm.heckeMatrix ℓ 0 := by
   have hrel := d.rel_real
   apply Units.ext
   ext i j
-  simp only [alGL, Units.val_mul, ModularForm.val_heckeDiagMatrix hℓ, ModularForm.val_heckeMatrix hℓ]
+  simp only [Units.val_mul, ModularForm.val_heckeDiagMatrix hℓ, ModularForm.val_heckeMatrix hℓ]
   fin_cases i <;> fin_cases j
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; linear_combination (ℓ : ℝ) * hrel
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; ring
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; ring
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; linear_combination (ℓ : ℝ) * hrel
+  · simp [Matrix.mul_apply, γ₁, γ₁']; linear_combination (ℓ : ℝ) * hrel
+  · simp [Matrix.mul_apply, γ₁, γ₁']; ring
+  · simp [Matrix.mul_apply, γ₁, γ₁']; ring
+  · simp [Matrix.mul_apply, γ₁, γ₁']; linear_combination (ℓ : ℝ) * hrel
 
 theorem heckeDiag_mul_alGL_γ₁ (hℓ : ℓ ≠ 0) :
     ModularForm.heckeDiagMatrix ℓ * alGL d.γ₁ ℓ =
@@ -298,8 +301,8 @@ theorem heckeDiag_mul_alGL_γ₁ (hℓ : ℓ ≠ 0) :
         Matrix.SpecialLinearGroup.mapGL ℝ d.γ₄ := by
   apply Units.ext
   ext i j
-  simp only [alGL, Units.val_mul, ModularForm.val_heckeDiagMatrix hℓ, ModularForm.val_heckeMatrix hℓ]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₄]
+  simp only [Units.val_mul, ModularForm.val_heckeDiagMatrix hℓ, ModularForm.val_heckeMatrix hℓ]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, γ₁, γ₄]
   ring
 
 end ALData
@@ -459,7 +462,7 @@ theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQE
   simp only [intSeriesC, coeffMap_coeff, PowerSeries.coeff_coe]
   split_ifs
   · exact map_zero _
-  · simp [PowerSeries.coeff_map]
+  · simp
 
 theorem ιC_C (c : ℚ) : ιC (HahnSeries.C c) = HahnSeries.C (c : ℂ) := by
   rw [ιC, coeffMap]
@@ -654,7 +657,7 @@ theorem alForm_ne_zero (hq : QuasiInv H γ hγ hγℓ γ' hγ' hγ'ℓ) {k : ℤ
   have : (⇑f : ℍ → ℂ) = 0 := by
     funext τ
     have := congrFun h1 τ
-    simp only [Pi.zero_apply, Pi.smul_apply, smul_eq_mul] at this
+    simp only [Pi.zero_apply, Pi.smul_apply] at this
     exact (mul_eq_zero.mp this.symm).resolve_left hc
   exact DFunLike.ext' (by rw [this, ModularForm.coe_zero])
 
@@ -765,7 +768,7 @@ theorem IsImg.symm (hq : QuasiInv H γ hγ hγℓ γ' hγ' hγ'ℓ) {x y : Laure
   have hsl' : (⇑(alForm γ' hγ' hγ'ℓ P) * ⇑g : ℍ → ℂ) = ⇑f * ⇑(alForm γ' hγ' hγ'ℓ Q) := by
     funext τ
     have := congrFun hsl τ
-    simp only [Pi.mul_apply, Pi.smul_apply, smul_eq_mul] at this ⊢
+    simp only [Pi.mul_apply, Pi.smul_apply] at this ⊢
     apply mul_left_cancel₀ hc
     linear_combination this
   have hqq : qC (alForm γ' hγ' hγ'ℓ P) * qC g = qC f * qC (alForm γ' hγ' hγ'ℓ Q) := by

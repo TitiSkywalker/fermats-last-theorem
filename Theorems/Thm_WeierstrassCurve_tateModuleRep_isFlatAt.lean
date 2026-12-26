@@ -1,8 +1,13 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_GaloisRep
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_tateModuleRep_isFlatAt
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_EllipticCurve_TateModule
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_tateModuleRep_isFlatAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped WeierstrassCurve.Affine in
 open WeierstrassCurve.Affine.Point in

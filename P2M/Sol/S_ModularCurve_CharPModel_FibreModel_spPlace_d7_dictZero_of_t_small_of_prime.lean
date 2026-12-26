@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_SpecializationMap
-import Definitions.Def_ModularCurve_FibreModelCuspChart
-import Theorems.Thm_ModularCurve_forall_ord_jBar_sub_le_zero_or_exists_ord_pos
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Definitions.Def_ModularCurve_FibreModelCuspChart
+public import Theorems.Thm_ModularCurve_forall_ord_jBar_sub_le_zero_or_exists_ord_pos
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_spPlace_d7_dictZero_of_t_small_of_prime
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_cuspidalDivisor₀ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ
@@ -51,7 +56,7 @@ theorem coeff_eq_zero_of_lt (hS : PreShape Φ N) (hN : 1 ≤ N) {i k : ℕ} (hi 
       have hi' : i = k + 1 := by
         rcases Nat.lt_or_ge i (k + 1) with h2 | h2
         · exfalso
-          nlinarith
+          linarith
         · omega
       subst hi'
       rw [hS.right]
@@ -140,8 +145,7 @@ theorem monic1_qExpand {x : LaurentSeries ℚ} {e : ℤ} (hx : Monic1 x e) (N : 
   · exact qExpand_coeff_of_not_dvd N _ hd
 
 theorem monic1_term (N : ℕ) [NeZero N] (i k : ℕ) :
-    Monic1 (jq ^ i * qExpand ℚ N jq ^ k) (-((i + N * k : ℕ) : ℤ)) := by
-  exact ((monic1_jq.pow i).mul ((monic1_qExpand monic1_jq N).pow k)).congr (by push_cast; ring)
+    Monic1 (jq ^ i * qExpand ℚ N jq ^ k) (-((i + N * k : ℕ) : ℤ)) := ((monic1_jq.pow i).mul ((monic1_qExpand monic1_jq N).pow k)).congr (by push_cast; ring)
 
 theorem intCast_mul_coeff (c : ℤ) (x : LaurentSeries ℚ) (m : ℤ) :
     (((c : ℤ) : LaurentSeries ℚ) * x).coeff m = (c : ℚ) * x.coeff m := by
@@ -169,10 +173,10 @@ theorem corner_of_eval {Φ : ℤ[X][X]} {N : ℕ} [NeZero N] (hP : PreShape Φ N
         nlinarith [hp.1, hp.2]
       · rcases Nat.lt_or_ge k (N + 1) with h1 | h1
         · obtain rfl : k = N := by omega
-          have hi : i = k := by nlinarith
+          have hi : i = k := by linarith
           exact hne.2 rfl hi
         · obtain rfl : k = N + 1 := by omega
-          have hi : i = 0 := by nlinarith
+          have hi : i = 0 := by linarith
           exact hne.1 rfl hi
     · rw [hP.coeff_eq_zero_of_lt (by omega) hp.2 hp.1 h]
       simp
@@ -366,12 +370,12 @@ theorem newton {Φ : ℤ[X][X]} {N : ℕ} (hS : Shape Φ N) (hN : 2 ≤ N) {L : 
   have hsplit : ∑ p ∈ S, g p = g (N + 1, 0) + (g (N, N) + ∑ p ∈ S', g p) := by
     rw [Finset.add_sum_erase _ _ hc2, Finset.add_sum_erase _ _ hc1]
   have hex1 : N * (N + 1) - (N + 1 + N * 0) = M := by
-    have h1 : N + 1 + N * 0 ≤ N * (N + 1) := by nlinarith
+    have h1 : N + 1 + N * 0 ≤ N * (N + 1) := by linarith
     zify [h1, hsq]
     linear_combination (-1 : ℤ) * hMNz
   have hex2 : N * (N + 1) - (N + N * N) = 0 := by
     apply Nat.sub_eq_zero_of_le
-    nlinarith
+    linarith
   have hg1 : g (N + 1, 0) = σ ^ M := by
     simp only [g]
     rw [hS.right 0, hex1]
@@ -422,7 +426,7 @@ theorem newton {Φ : ℤ[X][X]} {N : ℕ} (hS : Shape Φ N) (hN : 2 ≤ N) {L : 
           by_contra h
           exact hpN1 ⟨by omega, rfl⟩
         have hex : N * (N + 1) - (i + N * 0) = M + (N + 1 - i) := by
-          have h1 : i + N * 0 ≤ N * (N + 1) := by nlinarith
+          have h1 : i + N * 0 ≤ N * (N + 1) := by linarith
           have h2 : i ≤ N + 1 := by omega
           zify [h1, h2, hsq]
           linear_combination (-1 : ℤ) * hMNz
@@ -496,7 +500,7 @@ theorem newton {Φ : ℤ[X][X]} {N : ℕ} (hS : Shape Φ N) (hN : 2 ≤ N) {L : 
               rw [hS.right] at hz
               simp [show k ≠ 0 by omega] at hz
         have hex : k * (k + 1) - (i + k * k) = k - i := by
-          have h1 : i + k * k ≤ k * (k + 1) := by nlinarith
+          have h1 : i + k * k ≤ k * (k + 1) := by linarith
           zify [h1, hiN.le]
           ring
         have hlt : v σ ^ (k - i) * v θ ^ k < Mx := by
@@ -577,7 +581,7 @@ theorem alg_mem_nonunits_iff (a : K) :
     · exact (map_eq_zero _).mp h0
     · exact absurd (by simpa using alg_mem w a⁻¹) hinv
   · rintro rfl
-    simp [ZeroMemClass.zero_mem]
+    simp
 
 theorem mul_mem_nonunits {x y : F} (hx : x ∈ w.toValuationSubring.nonunits)
     (hy : y ∈ w.toValuationSubring) : x * y ∈ w.toValuationSubring.nonunits := by
@@ -693,7 +697,7 @@ theorem exists_HV_of_pow [IsAlgClosed K] {x : F} (hx : x ∈ w.toValuationSubrin
   set xb := IsLocalRing.residue w.toValuationSubring ⟨x, hx⟩ with hxb_def
   have hxb : xb ^ M = algebraMap K w.ResidueField β := by
     rw [hxb_def, ← map_pow]
-    exact (HV_iff_residue w _ _).mp (by simpa using h)
+    exact (HV_iff_residue w _ _).mp (h)
   have hint : IsIntegral K xb := ⟨X ^ M - C β, monic_X_pow_sub_C β hM, by simp [hxb]⟩
   obtain ⟨c, hc⟩ := minpoly.mem_range_of_degree_eq_one K xb
     (IsAlgClosed.degree_eq_one_of_irreducible K (minpoly.irreducible hint))
@@ -735,7 +739,7 @@ theorem char0 [IsAlgClosed K] (A : ValuationSubring K) {Φ : ℤ[X][X]} {N : ℕ
     rw [hT'eq] at hnew
     have h1 : HV w T' 1 := by simpa [HV] using hnew
     have hτ1 : (τ : K) = 1 := hT'τ.unique h1
-    have hτ : τ = 1 := Subtype.ext (by simpa using hτ1)
+    have hτ : τ = 1 := Subtype.ext (hτ1)
     refine ⟨by rw [hτ, sub_self]; exact zero_mem _, 0, zero_mem _, ?_⟩
     simpa [hc0] using hc
   ·
@@ -854,7 +858,7 @@ theorem barEval' (N : ℕ) [NeZero N] (data : ModularPolynomialData N) :
       (data.Φ.eval₂ (Polynomial.aeval (R := ℤ) (jBar N)).toRingHom (jNBar N)) = 0 := by
     rw [h, hcomp]
     exact barEval_laurent' N data
-  simpa using h0
+  exact h0
 
 theorem G_jBar_eq_zero {N : ℕ} [NeZero N] (hp : N.Prime) (data : ModularPolynomialData N)
     (hsym : EvalSymm data.Φ) :

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_basis_coeffH1_eq_and_mem_span_and_exists_matrix_of_basis_eq
 
 set_option autoImplicit false
@@ -211,7 +217,7 @@ theorem exists_sum_push_of_mem_Z [hΓ : Group.FG Γ] {z : Γ → n → K} (hz : 
     intro g hg
     funext i
     simp only [Pi.sub_apply, Pi.zero_apply, sub_eq_zero]
-    simp only [z', Finset.sum_apply, Pi.smul_apply, push_apply, zc, LinearMap.coe_restrictScalars,
+    simp only [z', Finset.sum_apply, Pi.smul_apply, push_apply, LinearMap.coe_restrictScalars,
       smul_eq_mul]
     have hsupp : (β.repr (z g i)).support ⊆ A0 := by
       intro α hα
@@ -283,12 +289,12 @@ theorem exists_rel_of_rel_push {ι : Type*} [Fintype ι] (w : ι → Γ → n �
     exact one_ne_zero
   · funext g i
     have h := congrArg (fun x : Γ → n → K => π (x g i)) hrel'
-    simp only [Finset.sum_apply, Pi.smul_apply, push_apply, LinearMap.coe_restrictScalars,
+    simp only [Finset.sum_apply, Pi.smul_apply, LinearMap.coe_restrictScalars,
       Algebra.linearMap_apply, smul_eq_mul, Pi.zero_apply, map_zero, map_sum] at h
     have h2 : ∑ x, π (c' x) * w x g i = ∑ x, π (c' x * algebraMap F K (w x g i)) :=
       Finset.sum_congr rfl fun l _ => by
         rw [mul_comm (c' l), ← Algebra.smul_def, map_smul, smul_eq_mul, mul_comm]
-    simp only [Finset.sum_apply, Pi.smul_apply, Pi.zero_apply, smul_eq_mul]
+    simp only [Finset.sum_apply, Pi.zero_apply, smul_eq_mul]
     exact h2.trans h
 
 end Fields
@@ -468,7 +474,7 @@ theorem main (hRK : Function.Injective (algebraMap R K)) (M : Γ →* Matrix n n
       have hB : ∑ j, -v j • push (Algebra.linearMap R K) (cob M R (Pi.single j 1)) = - cob M K v := by
         rw [cob_eq_sum_single M K v, ← Finset.sum_neg_distrib]
         refine Finset.sum_congr rfl fun j _ => ?_
-        rw [neg_smul, push_cob_single M _ (by exact (algebraMap R K).map_one)]
+        rw [neg_smul, push_cob_single M _ ((algebraMap R K).map_one)]
       rw [hA, hB, ← hv, add_neg_cancel]
     obtain ⟨f, hf0, hrelF⟩ := exists_rel_of_rel_push F K w c (Sum.inl i₀) hi₀ hrelK
 

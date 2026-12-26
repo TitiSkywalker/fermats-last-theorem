@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_ExtCitation_InertiaKummerCharacter
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_ExtCitation_InertiaKummerCharacter
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_cycloChar_primeLocalToGlobal_eq_one_of_mem_inertia
 
 set_option autoImplicit false

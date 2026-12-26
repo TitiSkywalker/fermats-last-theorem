@@ -1,16 +1,15 @@
-import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
-import Mathlib.RingTheory.AdicCompletion.Algebra
-import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.Idempotents
-import Mathlib.Algebra.GroupWithZero.Idempotent
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Push
-import P2M.Util
+module
+public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.Artinian.Module
+public import Mathlib.RingTheory.Idempotents
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_of_isDomain_of_module_finite_of_isAdicComplete
 
 open IsLocalRing Polynomial
@@ -36,7 +35,7 @@ theorem isAdicComplete_of_finite (M : Type u) [AddCommGroup M] [Module R M]
     show AdicCompletion.of I R 1 = 1
     have : algebraMap R (AdicCompletion I R) 1 = AdicCompletion.of I R (algebraMap R R 1) :=
       AdicCompletion.algebraMap_apply I 1
-    simpa using this.symm
+    exact this.symm
   have key : ∀ x : M, AdicCompletion.ofTensorProduct I M (e2 x) = AdicCompletion.of I M x := by
     intro x
     show AdicCompletion.ofTensorProduct I M
@@ -183,7 +182,7 @@ theorem solution
     HenselianRing.is_henselian (R := S) (I := J) (X ^ 2 - X) hmonic ε heval hderiv
   have ha : IsIdempotentElem a := by
     have h0 : a ^ 2 - a = 0 := by
-      simpa [Polynomial.IsRoot, Polynomial.eval_sub, Polynomial.eval_pow] using ha_root
+      simpa [Polynomial.eval_sub, Polynomial.eval_pow] using ha_root
     show a * a = a
     rw [← sq]
     exact sub_eq_zero.mp h0

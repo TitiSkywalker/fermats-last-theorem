@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_SpecializationMap
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_place_eq_of_forall_infChart_mem_nonunits_iff
 
 set_option autoImplicit false
@@ -145,7 +150,7 @@ private theorem transcendental_subtype {K L : Type*} [Field K] [Field L] [Algebr
   refine ⟨p, hp0, ?_⟩
   have h2 := congrArg S.val hp
   rw [map_zero, ← Polynomial.aeval_algHom_apply] at h2
-  simpa using h2
+  exact h2
 
 private theorem transcendental_jC (k : Type*) [Field k] (N : ℕ) [NeZero N] :
     Transcendental k (⟨jqModC k, jqModC_mem k N⟩ : modularFunctionFieldC k N) :=
@@ -178,7 +183,7 @@ private theorem fibreEval_subtype (k : Type*) [Field k] (N : ℕ) [NeZero N]
         (⟨jqNModC k N, jqNModC_mem k N⟩ : modularFunctionFieldC k N)) = 0 := by
     rw [h, hcomp]
     exact fibreEval_eq_zero N data k
-  simpa using h0
+  exact h0
 
 private theorem adjoin_pair_subtype_eq_top {K L : Type*} [Field K] [Field L] [Algebra K L]
     (x y : L) :

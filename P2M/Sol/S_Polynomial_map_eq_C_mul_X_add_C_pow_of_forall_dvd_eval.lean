@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_map_eq_C_mul_X_add_C_pow_of_forall_dvd_eval
 
 set_option autoImplicit false
@@ -150,7 +156,7 @@ theorem solution
   have hcoeff₀ : ((P₀.coeff g : ℤ) : ℚ) = (b : ℚ) * P.coeff g := by
     have := congrArg (fun p : ℚ[X] => p.coeff g) hb'
     simp only [coeff_map, coeff_C_mul] at this
-    simpa using this
+    exact this
   have heval₀ : ∀ m : ℕ, P₀.eval (m : ℤ) = b * χ m := by
     intro m
     have h1 : ((P₀.eval (m : ℤ) : ℤ) : ℚ) = (b : ℚ) * P.eval (m : ℚ) := by

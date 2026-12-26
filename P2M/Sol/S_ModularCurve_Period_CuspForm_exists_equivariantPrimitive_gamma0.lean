@@ -1,8 +1,14 @@
-import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
-import Mathlib.Analysis.Complex.HasPrimitives
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
+public import Mathlib.Analysis.Complex.HasPrimitives
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
 
 set_option autoImplicit false
@@ -54,7 +60,7 @@ theorem exists_primitive (hh : 0 < h) (hper : Periodic (g ∘ ofComplex) h)
     (Complex.differentiableOn_dslope (ball_mem_nhds 0 one_pos)).mpr hΦdiff
   have hΦ₁mul : ∀ q : ℂ, q * Φ₁ q = Φ q := fun q => by
     have := sub_smul_dslope Φ 0 q
-    simpa [hΦ0, smul_eq_mul] using this
+    simpa [hΦ0] using this
 
   obtain ⟨Ψ, hΨ0, hΨ⟩ := (hΦ₁diff.isExactOn_ball).with_val_at 0 0
 
@@ -189,8 +195,7 @@ theorem natCast_mem_strictPeriods_conj {Γ : Subgroup SL(2, ℤ)} {N : ℕ}
     norm_num
   rw [← hTN, ← map_mul, ← map_inv, ← map_mul]
   refine Subgroup.mem_map_of_mem _ (hΓ ?_)
-  have hTmem : ModularGroup.T ^ (N : ℤ) ∈ Gamma N := by
-    simpa using ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
+  have hTmem : ModularGroup.T ^ (N : ℤ) ∈ Gamma N := ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
   exact (Gamma_normal N).conj_mem _ hTmem δ
 
 variable {k : ℤ} {Γ : Subgroup SL(2, ℤ)} {F : Type*} [FunLike F ℍ ℂ] (f : F)
@@ -255,7 +260,7 @@ theorem exists_equivariantPrimitive (hΓ : Gamma N ≤ Γ) :
       linear_combination this
     rw [h1]
     have : Tendsto (fun w : ℍ => (Gδ ∘ ofComplex) ↑w) atImInfty (𝓝 0) := by
-      simpa [Function.comp_def, ofComplex_apply] using hGδ0
+      simpa [ofComplex_apply] using hGδ0
     simpa using this.add_const c
 
 end Assembly

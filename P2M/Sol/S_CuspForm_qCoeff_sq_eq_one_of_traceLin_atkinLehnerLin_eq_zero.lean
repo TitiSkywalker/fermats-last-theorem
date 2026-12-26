@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Definitions.Def_CuspForm_LevelLoweringTrace
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_ModularRep
-import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeT
-import Theorems.Thm_ModularForm_alSlash_add_heckeU_alSlash_alSlash
-import Theorems.Thm_CuspForm_sq_eq_one_of_atkinLehnerLin_eq_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Definitions.Def_CuspForm_LevelLoweringTrace
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeT
+public import Theorems.Thm_ModularForm_alSlash_add_heckeU_alSlash_alSlash
+public import Theorems.Thm_CuspForm_sq_eq_one_of_atkinLehnerLin_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_qCoeff_sq_eq_one_of_traceLin_atkinLehnerLin_eq_zero
 
 theorem solution {N q : ℕ} [NeZero N]

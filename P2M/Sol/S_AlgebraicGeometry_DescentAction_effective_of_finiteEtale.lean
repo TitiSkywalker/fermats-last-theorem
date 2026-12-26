@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_DescentAction
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_quotient_of_finiteLocallyFree_equivalenceRelation
-import Theorems.Thm_AlgebraicGeometry_DescentAction_effective_of_isPullback_of_flat_surjective
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_DescentAction
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_quotient_of_finiteLocallyFree_equivalenceRelation
+public import Theorems.Thm_AlgebraicGeometry_DescentAction_effective_of_isPullback_of_flat_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_DescentAction_effective_of_finiteEtale
 
 set_option autoImplicit false
@@ -50,7 +55,7 @@ theorem solution
       (Spec.map (CommRingCat.ofHom (algebraMap R R')))).finite_preimage_singleton x
     obtain ⟨U, hU, hSU⟩ := haff ((hfinite.image fun r => A.act r).toFinset)
     exact ⟨U, hU, fun r hr => hSU _ (by
-      rw [Set.Finite.mem_toFinset]; exact ⟨r, by simpa using hr, rfl⟩)⟩
+      rw [Set.Finite.mem_toFinset]; exact ⟨r, hr, rfl⟩)⟩
 
   obtain ⟨Y, p, w, _, hpflat, _, hpsurj, hR, ⟨hcolim⟩⟩ :=
     AlgebraicGeometry.Scheme.exists_quotient_of_finiteLocallyFree_equivalenceRelation

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Mathlib_RightActionInstances
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RightActionInstances
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_TensorProduct_bijective_productMap_pi_comp_of_isGalois
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ def Φ : L ⊗[K] F →ₐ[K] ((L ≃ₐ[K] L) → F) :=
     (Pi.algHom K (fun _ : L ≃ₐ[K] L => F) (fun _ : L ≃ₐ[K] L => AlgHom.id K F))
 
 theorem Φ_tmul (ℓ : L) (f : F) (τ : L ≃ₐ[K] L) : Φ K L F σ₀ (ℓ ⊗ₜ f) τ = σ₀ (τ ℓ) * f := by
-  simp [Φ, Algebra.TensorProduct.productMap_apply_tmul]
+  simp [Φ]
 
 theorem Φ_algebraMap (f : F) : Φ K L F σ₀ (algebraMap F (L ⊗[K] F) f) = algebraMap F ((L ≃ₐ[K] L) → F) f := by
   funext τ
@@ -77,9 +83,9 @@ theorem main : Function.Bijective (Φ K L F σ₀) := by
     intro i
     have hi := congrFun hg i
     rw [Finset.sum_apply] at hi
-    simp only [Pi.smul_apply, smul_eq_mul] at hi
+    simp only [Pi.smul_apply] at hi
     rw [LinearMap.zero_apply, LinearMap.sum_apply]
-    simp only [LinearMap.smul_apply, Function.comp_apply, AlgHom.toLinearMap_apply, AlgHom.coe_comp,
+    simp only [LinearMap.smul_apply, AlgHom.toLinearMap_apply, AlgHom.coe_comp,
       AlgHom.coe_coe, smul_eq_mul]
     exact hi
 
@@ -93,7 +99,7 @@ theorem main : Function.Bijective (Φ K L F σ₀) := by
   have hU : IsUnit M' := Matrix.linearIndependent_rows_iff_isUnit.mp hrows'
   have hMM' : ∀ c : Fin n → F, M.mulVec c = (M'.mulVec c) ∘ e := by
     intro c; funext τ
-    simp only [Function.comp_apply, Matrix.mulVec, dotProduct, M', Equiv.symm_apply_apply]
+    simp only [Function.comp_apply, Matrix.mulVec, M', Equiv.symm_apply_apply]
 
   have hinj : Function.Injective (Φ K L F σ₀) := by
     intro z₁ z₂ h

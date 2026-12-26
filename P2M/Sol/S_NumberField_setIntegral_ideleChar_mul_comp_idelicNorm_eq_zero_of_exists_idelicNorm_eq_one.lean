@@ -1,6 +1,12 @@
-import Mathlib.LinearAlgebra.Countable
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Countable
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_setIntegral_ideleChar_mul_comp_idelicNorm_eq_zero_of_exists_idelicNorm_eq_one
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ theorem idelicNorm_unitsMap_div_eq_one
       ((Units.map ((σ : F →+* F) : F →* F) / MonoidHom.id Fˣ) w)) = 1 := by
   rw [MonoidHom.div_apply, MonoidHom.id_apply, map_div, map_div, div_eq_one]
   ext
-  simp only [M4aHerbrand.AdeleBaseChange.idelicNorm, Units.coe_map, MonoidHom.coe_coe]
+  simp only [M4aHerbrand.AdeleBaseChange.idelicNorm, MonoidHom.coe_coe]
   exact adelicNorm_algebraMap_algEquiv B σ (w : F)
 
 theorem countable_units (F : Type*) [Field F] [NumberField F] : Countable Fˣ := by

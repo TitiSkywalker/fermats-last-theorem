@@ -1,10 +1,11 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_gl2Real_whittaker_ode_of_casimir_of_unipotent_covariant_of_weight
 
 set_option autoImplicit false
@@ -21,13 +22,13 @@ theorem splitTorusGL2_coe' (t : ℝ) : (splitTorusGL2 t : Matrix (Fin 2) (Fin 2)
 theorem splitTorusGL2_mul (s t : ℝ) : splitTorusGL2 s * splitTorusGL2 t = splitTorusGL2 (s + t) := by
   ext i j
   simp only [Units.val_mul, splitTorusGL2_coe']
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, ← Real.exp_add] <;> ring_nf
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, ← Real.exp_add] <;> ring_nf
 
 theorem splitTorusGL2_mul_unipotentGL2 (s t : ℝ) :
     splitTorusGL2 s * unipotentGL2 t = unipotentGL2 (Real.exp (2 * s) * t) * splitTorusGL2 s := by
   ext i j
   simp only [Units.val_mul, splitTorusGL2_coe', unipotentGL2_coe]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   rw [show (2 : ℝ) * s = s + s by ring, Real.exp_add, Real.exp_neg]
   field_simp
 
@@ -65,7 +66,7 @@ theorem kIw_mem (t : ℝ) : kIw t ∈ rowIsometrySubgroup₀ ℝ := by
   · rw [det_kIw, norm_one]
   · intro x y
     rw [kIw_coe]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
       Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     have hpos : (0 : ℝ) < 1 + t ^ 2 := by positivity
     have key : (x * (Real.sqrt (1 + t ^ 2))⁻¹ + y * (t * (Real.sqrt (1 + t ^ 2))⁻¹)) ^ 2 +
@@ -173,7 +174,7 @@ theorem solution
       have := ((hasDerivAt_id y).const_mul 2).inv (by positivity)
       convert this using 1
       all_goals first | rfl | skip
-      · funext s; simp [one_div]
+      · funext s; simp
       · simp only [id]
         field_simp
     have := h1.smul (hG1 y hy)

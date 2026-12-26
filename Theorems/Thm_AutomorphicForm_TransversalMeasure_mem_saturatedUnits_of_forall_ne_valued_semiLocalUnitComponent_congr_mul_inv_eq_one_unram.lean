@@ -1,7 +1,13 @@
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_TransversalMeasure_mem_saturatedUnits_of_forall_ne_valued_semiLocalUnitComponent_congr_mul_inv_eq_one_unram
+module
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_TransversalMeasure_mem_saturatedUnits_of_forall_ne_valued_semiLocalUnitComponent_congr_mul_inv_eq_one_unram
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

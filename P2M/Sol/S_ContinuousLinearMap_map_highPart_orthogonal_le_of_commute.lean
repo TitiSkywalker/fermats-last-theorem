@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ContinuousLinearMap_map_highPart_orthogonal_le_of_commute
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem map_highPart_le_of_commute_pf {T S : E →L[𝕜] E}
   rw [SetLike.mem_coe, mem_eigenspace_iff] at hx
   rw [mem_eigenspace_iff]
   have h := congrArg (fun A : E →L[𝕜] E => A x) hST
-  simp only [coe_comp', Function.comp_apply] at h
+  simp only [coe_comp'] at h
   show (T : E →ₗ[𝕜] E) (S x) = μ • S x
   have : T (S x) = S (T x) := h.symm
   rw [ContinuousLinearMap.coe_coe, this, show (T x) = μ • x from hx, map_smul]

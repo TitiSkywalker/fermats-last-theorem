@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_PhragmenLindelof_exists_norm_le_mul_one_add_abs_im_rpow_of_vertical_strip
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_PhragmenLindelof_exists_norm_le_mul_one_add_abs_im_rpow_of_vertical_strip
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

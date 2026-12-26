@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_LocalLanglands_CartanDecomposition
-import Definitions.Def_LocalLanglands_HeckePair
-import Definitions.Def_LocalLanglands_GelfandInvolution
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
-import P2M.Util
-import P2M.Sol.S_LocalGL2_localHeckeMul_comm
+module
+public import Mathlib
+public import Definitions.Def_LocalLanglands_CartanDecomposition
+public import Definitions.Def_LocalLanglands_HeckePair
+public import Definitions.Def_LocalLanglands_GelfandInvolution
+public import Definitions.Def_LocalLanglands_LocalHeckeInstance
+public import P2M.Util
+public import P2M.Sol.S_LocalGL2_localHeckeMul_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Matrix LocalGL2 HeckePair
 theorem LocalGL2.localHeckeMul_comm

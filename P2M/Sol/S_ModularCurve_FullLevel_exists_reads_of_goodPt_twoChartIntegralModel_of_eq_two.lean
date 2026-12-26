@@ -1,18 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_ModularCurve_FullLevel_coe_chartAlg_mem_integers_and_exists_residue_algebraMap_eq_twoChartIntegralModel_of_eq_two
-import Theorems.Thm_ModularCurve_FullLevel_exists_mem_asIdeal_and_residue_ne_zero_of_goodPt_twoChartIntegralModel_of_eq_two
-import Theorems.Thm_ModularCurve_FullLevel_exists_finiteDimensional_adjoin_xHFunctionFieldC_levelH_of_eq_two
-import Theorems.Thm_AlgebraicCurve_Place_exists_forall_mem_and_mem_nonunits_iff_not_isUnit_of_isLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_ModularCurve_FullLevel_coe_chartAlg_mem_integers_and_exists_residue_algebraMap_eq_twoChartIntegralModel_of_eq_two
+public import Theorems.Thm_ModularCurve_FullLevel_exists_mem_asIdeal_and_residue_ne_zero_of_goodPt_twoChartIntegralModel_of_eq_two
+public import Theorems.Thm_ModularCurve_FullLevel_exists_finiteDimensional_adjoin_xHFunctionFieldC_levelH_of_eq_two
+public import Theorems.Thm_AlgebraicCurve_Place_exists_forall_mem_and_mem_nonunits_iff_not_isUnit_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_reads_of_goodPt_twoChartIntegralModel_of_eq_two
 attribute [-instance] CuspForm.GammaH_finiteIndex ValuationSubring.instIsAlgClosedResidueField
 attribute [-simp] ModularCurve.toRingAut_coeffSemilinearAut ModularCurve.baseAut_arithFrobC_apply ModularCurve.coe_coeffRingAut_apply ModularCurve.baseAut_coeffSemilinearAut ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ValuationSubring.reduceAt_coe ValuationSubring.reduceAt_one ValuationSubring.reduceAt_natCast ValuationSubring.reduceAt_intCast ValuationSubring.reduceAt_zero ModularCurve.qExpandAlgHomC_apply
@@ -44,7 +46,7 @@ theorem exists_of_ιFin_eq_ιInf {R F : Type u} [CommRing R] [Field F] [Algebra 
   · obtain rfl : fi = WalkingSpan.Hom.fst := Subsingleton.elim _ _
     obtain rfl : fj = WalkingSpan.Hom.snd := Subsingleton.elim _ _
     refine ⟨z, ?_, ?_⟩
-    · simp only [span_map_fst] at h1
+    · simp only at h1
       exact h1
     · simp only [span_map_snd] at h2
       exact h2
@@ -94,7 +96,7 @@ theorem cross_fin {R F : Type u} [CommRing R] [Field F] [Algebra R F] (j : F) [F
     rw [hy''z, Ideal.mem_comap] at hmem
     exact z.2.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem hu)
   · have := congrArg Subtype.val hab'
-    simp only [Subalgebra.coe_mul, coe_chartIncl, map_pow, SubmonoidClass.coe_pow] at this
+    simp only [Subalgebra.coe_mul, coe_chartIncl, SubmonoidClass.coe_pow] at this
     exact this.symm
   · rw [hy''z, Ideal.mem_comap, hyz, Ideal.mem_comap]
     change _ ↔ (inclInf R F j) a ∈ z.asIdeal
@@ -125,7 +127,7 @@ theorem cross_inf {R F : Type u} [CommRing R] [Field F] [Algebra R F] (j : F) [F
     rw [hy''z, Ideal.mem_comap] at hmem
     exact z.2.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem hu)
   · have := congrArg Subtype.val hab'
-    simp only [Subalgebra.coe_mul, coe_chartIncl, map_pow, SubmonoidClass.coe_pow] at this
+    simp only [Subalgebra.coe_mul, coe_chartIncl, SubmonoidClass.coe_pow] at this
     exact this.symm
   · rw [hy''z, Ideal.mem_comap, hyz, Ideal.mem_comap]
     change _ ↔ (inclFin R F j) a ∈ z.asIdeal
@@ -226,7 +228,7 @@ theorem exists_place_reads_fin {R F : Type u} [CommRing R] [Field F] [Algebra R 
   have hwu : wf * u = φ₀ g := by simp [wf]
   have hwf : (wf : F) = f := by
     have h1 := congrArg (fun w : W => (w : F)) hwu
-    simp only [Subring.coe_mul, hu] at h1
+    simp only [hu] at h1
 
     exact mul_right_cancel₀ hh0 (h1.trans hfh.symm)
   have hW : f ∈ W := hwf ▸ wf.2
@@ -360,7 +362,7 @@ theorem exists_place_reads_inf {R F : Type u} [CommRing R] [Field F] [Algebra R 
   have hwu : wf * u = φ₀ g := by simp [wf]
   have hwf : (wf : F) = f := by
     have h1 := congrArg (fun w : W => (w : F)) hwu
-    simp only [Subring.coe_mul, hu] at h1
+    simp only [hu] at h1
 
     exact mul_right_cancel₀ hh0 (h1.trans hfh.symm)
   have hW : f ∈ W := hwf ▸ wf.2

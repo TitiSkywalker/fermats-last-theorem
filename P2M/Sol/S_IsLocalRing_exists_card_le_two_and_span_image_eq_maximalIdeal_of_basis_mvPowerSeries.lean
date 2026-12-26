@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_exists_basis_ker_linearCombination_of_ne_zero
-import Theorems.Thm_IsLocalRing_choose_two_le_of_basis_ker_linearCombination
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_exists_basis_ker_linearCombination_of_ne_zero
+public import Theorems.Thm_IsLocalRing_choose_two_le_of_basis_ker_linearCombination
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_card_le_two_and_span_image_eq_maximalIdeal_of_basis_mvPowerSeries
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ abbrev NA (A : Type) [CommRing A] [Algebra R A] : Submodule A (Fin n → A) :=
   LinearMap.ker (Fintype.linearCombination A (fun i => algebraMap R A (σ i)))
 
 theorem mem_NR_iff (c : Fin n → R) : c ∈ NR σ ↔ ∑ i, c i * σ i = 0 := by
-  simp [LinearMap.mem_ker, Fintype.linearCombination_apply, smul_eq_mul]
+  simp [Fintype.linearCombination_apply, smul_eq_mul]
 
 theorem mem_NA_iff (w : Fin n → A) : w ∈ NA σ A ↔ ∑ i, σ i • w i = 0 := by
   simp only [LinearMap.mem_ker, Fintype.linearCombination_apply, Algebra.smul_def]
@@ -65,7 +70,7 @@ theorem relMap_injective : Function.Injective (relMap (A := A) b σ) := by
     have := congrArg (fun w : NA σ A => (w : Fin n → A) i) hv
     simpa [relMap_apply] using this
   have := Fintype.linearIndependent_iff.1 b.linearIndependent (fun k => (v k : Fin n → R) i) h0 k
-  simpa using this
+  exact this
 
 theorem relMap_surjective : Function.Surjective (relMap (A := A) b σ) := by
   intro w
@@ -136,7 +141,7 @@ theorem le_two
   have hf0 : f ≠ 0 := by
     intro h
     have := congrFun h ⟨0, hn⟩
-    simp only [hf, Pi.zero_apply] at this
+    simp only [Pi.zero_apply] at this
     exact hσ0 (algebraMap_injective' b (this.trans (map_zero _).symm))
   obtain ⟨r, e, hr⟩ := MvPowerSeries.exists_basis_ker_linearCombination_of_ne_zero f hf0
 
@@ -225,7 +230,7 @@ theorem exists_minimal_subfamily {m : ℕ} (s : Fin m → R)
 
     let x : 𝔪 := ∑ j, c j • s' j
     have hx2 : (x : R) ∈ 𝔪 ^ 2 := by
-      have : (x : R) = ∑ j, c j * s j := by simp [x, s', smul_eq_mul]
+      have : (x : R) = ∑ j, c j * s j := by simp [x, s']
       rw [this]; exact hc2
     have hx0 : 𝔪.toCotangent x = 0 := (Ideal.toCotangent_eq_zero 𝔪 x).2 hx2
     have hsum : ∑ j, (residue R (c j)) • v j = 0 := by

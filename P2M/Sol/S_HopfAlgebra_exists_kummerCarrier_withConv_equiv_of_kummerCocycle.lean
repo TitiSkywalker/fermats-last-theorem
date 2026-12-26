@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_kummerCarrier_withConv_equiv_of_kummerCocycle
 
 set_option autoImplicit false
@@ -77,7 +83,7 @@ noncomputable def piPiEquiv :
 
 theorem piPiEquiv_tmul (f g : D.Carrier) (a b : Λ) :
     D.piPiEquiv (f ⊗ₜ g) a b = f a ⊗ₜ g b := by
-  simp [piPiEquiv, Algebra.TensorProduct.piRight_tmul, Algebra.TensorProduct.comm_tmul]
+  simp [piPiEquiv, Algebra.TensorProduct.comm_tmul]
 
 noncomputable def μ (a b : Λ) : D.Carrier →ₐ[O] D.A a ⊗[O] D.A b :=
   (AdjoinRoot.liftAlgHom (D.kpoly (a + b)) (Algebra.ofId _ _)
@@ -283,8 +289,7 @@ theorem KummerDatum.comul_coassoc :
     intro y
     induction y using TensorProduct.induction_on with
     | zero => simp only [map_zero]
-    | tmul f g => simp only [Algebra.TensorProduct.map_tmul, AlgHom.id_apply,
-        Pi.evalAlgHom_apply]; rfl
+    | tmul f g => simp only [Algebra.TensorProduct.map_tmul, Pi.evalAlgHom_apply]; rfl
     | add x y hx hy => simp only [map_add, hx, hy]
 
   have hL1 : ∀ (y : (D.Carrier ⊗[O] D.Carrier) ⊗[O] D.Carrier),
@@ -524,8 +529,7 @@ theorem KummerDatum.bialgebra_axioms :
       | zero => simp
       | tmul f g =>
         simp only [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, Algebra.TensorProduct.lid_tmul,
-          Pi.smul_apply, AlgHom.comp_apply, Algebra.ofId_apply, Pi.evalAlgHom_apply,
-          Algebra.TensorProduct.lmul'_apply_tmul, Algebra.smul_def]
+          Pi.smul_apply, AlgHom.comp_apply, Algebra.ofId_apply, Algebra.TensorProduct.lmul'_apply_tmul, Algebra.smul_def]
         rfl
       | add x y hx hy => simp only [map_add, Pi.add_apply, hx, hy]
     rw [hlid_k, hmap_eval, hΔ_comp,
@@ -576,7 +580,7 @@ theorem KummerDatum.bialgebra_axioms :
       | zero => simp
       | tmul f g =>
         simp only [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, Algebra.TensorProduct.rid_tmul,
-          Pi.smul_apply, AlgHom.comp_apply, Algebra.ofId_apply, Pi.evalAlgHom_apply,
+          AlgHom.comp_apply, Algebra.ofId_apply, Pi.evalAlgHom_apply,
           Algebra.TensorProduct.lmul'_apply_tmul, Algebra.smul_def, mul_comm]
         rfl
       | add x y hx hy => simp only [map_add, Pi.add_apply, hx, hy]

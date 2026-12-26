@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
-import Theorems.Thm_AlgebraicCurve_SemistableModel_localRing_le_and_exists_mem_localRing_mul_eq_of_specializes
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
+public import Theorems.Thm_AlgebraicCurve_SemistableModel_localRing_le_and_exists_mem_localRing_mul_eq_of_specializes
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_ker_residue_ne_and_ne_maximalIdeal_of_iso_pullback_of_specializes_of_ne
 
 set_option autoImplicit false
@@ -62,7 +67,7 @@ theorem le_of_comap_le {A₀ A M S : Type*} [CommRing A₀] [CommRing A] [CommRi
   have hJ : Ideal.span ((fun m : A => (1 : M) ⊗ₜ[A₀] m) '' (𝔪 : Set A)) ≤ (Q ⊓ Q').comap ρ := by
     rw [Ideal.span_le]
     rintro _ ⟨m, hm, rfl⟩
-    simp only [SetLike.mem_coe, Ideal.mem_comap, hρc, Ideal.mem_inf]
+    simp only [SetLike.mem_coe, Ideal.mem_comap, hρc]
     exact ⟨hQ m hm, hQ' m hm⟩
   have hdiff := hJ hs
   rw [Ideal.mem_comap, map_sub, hρg, Ideal.mem_inf] at hdiff
@@ -150,7 +155,7 @@ theorem fromSpecStalk_comap (X : Scheme.{0}) {x η : X} (h : η ⤳ x) :
       inferInstance⟩ = η := by
   have h1 := Scheme.SpecMap_stalkSpecializes_fromSpecStalk h
   have h2 := congrArg (fun k => k.base (closedPoint (X.presheaf.stalk η))) h1
-  simp only [Scheme.Hom.comp_base, TopCat.comp_app, Scheme.fromSpecStalk_closedPoint] at h2
+  simp only [Scheme.Hom.comp_base, Scheme.fromSpecStalk_closedPoint] at h2
   exact h2
 
 end BranchDescAux

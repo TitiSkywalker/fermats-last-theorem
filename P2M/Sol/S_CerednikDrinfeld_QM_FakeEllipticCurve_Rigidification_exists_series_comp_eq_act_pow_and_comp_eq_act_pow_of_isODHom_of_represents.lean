@@ -1,12 +1,17 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_IsPullbackVia_exists_isFormalModuleVia_map_and_comp_eq
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isODHom_forall_comp_eq_apply_nilEval_of_isFormalModuleVia
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_IsFormalCoordinates_funext_of_forall_apply_nilEval_eq_of_constantCoeff_eq_zero
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_apply_nilEval_natCast_eq_mapPt_act_of_isFormalModuleVia
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_IsPullbackVia_exists_isFormalModuleVia_map_and_comp_eq
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isODHom_forall_comp_eq_apply_nilEval_of_isFormalModuleVia
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_IsFormalCoordinates_funext_of_forall_apply_nilEval_eq_of_constantCoeff_eq_zero
+public import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_apply_nilEval_natCast_eq_mapPt_act_of_isFormalModuleVia
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_series_comp_eq_act_pow_and_comp_eq_act_pow_of_isODHom_of_represents
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec
@@ -169,7 +174,7 @@ theorem solution
   have hBbr : IsNilpotent ((r : ℕ) : B ⧸ Ideal.span {algebraMap 𝒪 B π}) := by
     obtain ⟨m, hm⟩ := hBr
     exact ⟨m, by rw [← map_natCast (Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 B π})), ← map_pow, hm, map_zero]⟩
-  have h1Λ : (1 : ℍ[ℚ, a, b]) ∈ Λ := by simpa using hΛℤ 1
+  have h1Λ : (1 : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ 1
   have hmem : (((r ^ ρ.d : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by
     have h := hΛℤ ((r ^ ρ.d : ℕ) : ℤ)
     rwa [Int.cast_natCast] at h

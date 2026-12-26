@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Theorems.Thm_FormalGroup_coeff_one_nthSeries
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Theorems.Thm_FormalGroup_coeff_one_nthSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_exists_monic_isUnit_nthSeries_eq_X_mul_mul_of_map_residue_eq_mul_X_pow
 
 set_option autoImplicit false

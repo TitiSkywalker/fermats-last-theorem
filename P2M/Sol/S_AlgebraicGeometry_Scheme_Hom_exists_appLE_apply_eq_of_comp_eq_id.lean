@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_exists_appLE_apply_eq_of_comp_eq_id
 
 set_option autoImplicit false
@@ -49,6 +55,6 @@ theorem solution
       congr 1
       have nat := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom p)
       have := congrArg (fun f => f.hom x) nat
-      simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
+      simp only [RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
       exact this.symm
     exact gen _ hkp _

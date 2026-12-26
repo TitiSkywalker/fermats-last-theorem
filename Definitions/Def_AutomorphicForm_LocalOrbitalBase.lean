@@ -1,4 +1,10 @@
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
+module
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -54,7 +60,7 @@ theorem integralUnitsSet_eq_preimage (U : Set A) :
       (integralMatrixSet U ×ˢ (MulOpposite.op '' integralMatrixSet U)) := by
   ext g
   simp only [integralUnitsSet, Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply,
-    Set.mem_prod, Set.mem_image]
+    Set.mem_prod]
   constructor
   · rintro ⟨h1, h2⟩
     exact ⟨h1, _, h2, rfl⟩
@@ -230,7 +236,7 @@ theorem unitFinSet_eq :
     unitFinSet K = integralUnitsSet (AdelicLevel.integralFiniteAdeles (𝓞 K) K) := by
   ext h
   simp only [unitFinSet, Set.mem_setOf_eq, mem_localIntegralSet, mem_integralUnitsSet,
-    AdelicLevel.integralFiniteAdeles, ← map_inv, AdelicLevel.finComponent_apply]
+    AdelicLevel.integralFiniteAdeles, AdelicLevel.finComponent_apply]
   exact ⟨fun H => ⟨fun i j v => (H v).1 i j, fun i j v => (H v).2 i j⟩,
     fun H v => ⟨fun i j => H.1 i j v, fun i j => H.2 i j v⟩⟩
 

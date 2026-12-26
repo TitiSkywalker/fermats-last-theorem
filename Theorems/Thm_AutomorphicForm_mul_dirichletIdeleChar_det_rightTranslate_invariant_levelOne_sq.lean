@@ -1,7 +1,13 @@
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_DirichletCharacter_DirichletIdeleChar
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_mul_dirichletIdeleChar_det_rightTranslate_invariant_levelOne_sq
+module
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_DirichletCharacter_DirichletIdeleChar
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_mul_dirichletIdeleChar_det_rightTranslate_invariant_levelOne_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even
-import Theorems.Thm_ModularCurve_SiegelUnit_sum_levelBernoulliWeight_add_mul
-import Theorems.Thm_ModularCurve_SiegelUnit_sum_totient_mul_levelBernoulliWeight_dilate_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even
+public import Theorems.Thm_ModularCurve_SiegelUnit_sum_levelBernoulliWeight_add_mul
+public import Theorems.Thm_ModularCurve_SiegelUnit_sum_totient_mul_levelBernoulliWeight_dilate_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SiegelUnit_exists_peaked_exponent
 
 set_option autoImplicit false
@@ -32,10 +37,10 @@ variable {N : ℕ} [NeZero N]
 
 theorem sum_W_val : ∑ u : ZMod N, W N u.val = N := by
   have h := ModularCurve.SiegelUnit.sum_levelBernoulliWeight_add_mul N 0 1
-  simp only [Int.cast_zero, Int.cast_one, zero_add, mul_one] at h
+  simp only [Int.cast_zero, Int.cast_one, zero_add] at h
   have hg : Int.gcd 1 (N : ℤ) = 1 := by simp
   rw [hg] at h
-  simp only [Nat.cast_one, Int.emod_one, mul_zero, zero_mul, sub_zero, one_pow, zero_add, mul_one,
+  simp only [Nat.cast_one, Int.emod_one, mul_zero, zero_mul, one_pow, zero_add, mul_one,
     ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow] at h
   simpa [W] using h
 
@@ -221,7 +226,7 @@ theorem solution (N : ℕ) [NeZero N] (hN : 2 ≤ N) :
   have hcr : ∀ r : ZMod N, ∑ s : ZMod N, c s * (W N (s * r).val : ℚ) = T r := by
     intro r
     have := congrFun hc r
-    simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, W] using this
+    simpa [Pi.smul_apply, smul_eq_mul, W] using this
   have hc0 : c 0 = 0 := by
 
     have hdeg : ∀ s : ZMod N, s ≠ 0 → ∑ r : ZMod N, (wt N r : ℚ) * (W N (s * r).val : ℚ) = 0 := by
@@ -293,12 +298,12 @@ theorem solution (N : ℕ) [NeZero N] (hN : 2 ≤ N) :
         split_ifs
         · exact neg_abs_le _
         · simp
-      simp only [hmZ, if_neg h, mul_zero, sub_zero]
+      simp only [hmZ, if_neg h, sub_zero]
       linarith
   have hmZ_inv : ∀ r s, mZ r (s + r) = mZ r s := by
     intro r s
     by_cases hr : r = 0
-    · subst hr; simp [hmZ]
+    · subst hr; simp
     · simp [hmZ, hr]
   set m : ZMod N → ZMod N → ℕ := fun r s => (mZ r s).toNat with hm
   have hm_cast : ∀ r s, (m r s : ℤ) = mZ r s := fun r s => Int.toNat_of_nonneg (hmZ_nonneg r s)
@@ -327,14 +332,14 @@ theorem solution (N : ℕ) [NeZero N] (hN : 2 ≤ N) :
     have h1 : W N 1 ≤ (N : ℤ) ^ 2 := W_le_sq (by omega)
     have hD1 : (1 : ℤ) ≤ D := by exact_mod_cast hDpos
     have e1 : (N : ℤ) * W N 1 ≤ (N : ℤ) ^ 3 := by
-      have := mul_le_mul_of_nonneg_left h1 hNZ.le; nlinarith
+      have := mul_le_mul_of_nonneg_left h1 hNZ.le; linarith
     have e2 : ((N : ℤ) ^ 3 + 1) ≤ (D : ℤ) * ((N : ℤ) ^ 3 + 1) := le_mul_of_one_le_left (by positivity) hD1
-    nlinarith
+    linarith
   · intro x y hprim hinf h0
     show ∑ r : ZMod N, ∑ s : ZMod N, (m r s : ℤ) * W N (r * 1 + s * 0).val <
       ∑ r : ZMod N, ∑ s : ZMod N, (m r s : ℤ) * W N (r * x + s * y).val
     rw [hOrd 1 0 ⟨1, 0, by ring⟩, hOrd x y hprim]
-    simp only [mul_zero, add_zero, Finset.sum_const, Finset.card_univ, ZMod.card, smul_eq_mul, nsmul_eq_mul, ZMod.val_one]
+    simp only [mul_zero, add_zero, Finset.sum_const, Finset.card_univ, ZMod.card, nsmul_eq_mul, ZMod.val_one]
     by_cases hy : y = 0
     ·
       subst hy
@@ -361,13 +366,13 @@ theorem solution (N : ℕ) [NeZero N] (hN : 2 ≤ N) :
         have h3 : (0 : ℤ) < (N : ℤ) - 1 - v := by omega
         positivity
       have := mul_pos hNZ hpos
-      nlinarith
+      linarith
     · rw [hE0, hEy y hy h0]
       have hB := sum_W_add_mul_le x y
       have h1 : -(N : ℤ) ^ 2 ≤ W N 1 := neg_sq_le_W N 1
       have hD1 : (1 : ℤ) ≤ D := by exact_mod_cast hDpos
       have e1 : -(N : ℤ) ^ 3 ≤ (N : ℤ) * W N 1 := by
-        have := mul_le_mul_of_nonneg_left h1 hNZ.le; nlinarith
+        have := mul_le_mul_of_nonneg_left h1 hNZ.le; linarith
       have e2 : (2 * (N : ℤ) ^ 3 + 1) ≤ (D : ℤ) * (2 * (N : ℤ) ^ 3 + 1) :=
         le_mul_of_one_le_left (by positivity) hD1
-      nlinarith
+      linarith

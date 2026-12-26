@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
 
-import Theorems.Thm_prod_one_add_smul_eq_one_add_finsum_add_finprod_add_finsum_smul_of_prime_card
-import Theorems.Thm_IsDiscreteValuationRing_finsum_smul_mem_maximalIdeal_pow_of_lowerRamificationGroup_eq_top_of_eq_bot
-import P2M.Util
+public import Theorems.Thm_prod_one_add_smul_eq_one_add_finsum_add_finprod_add_finsum_smul_of_prime_card
+public import Theorems.Thm_IsDiscreteValuationRing_finsum_smul_mem_maximalIdeal_pow_of_lowerRamificationGroup_eq_top_of_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_finprod_smul_sub_one_mem_maximalIdeal_pow_of_sub_one_mem_pow_herbrand_of_prime_card
 
 set_option autoImplicit false
@@ -40,7 +45,7 @@ theorem herbrand_arith {ℓ t n : ℕ} (hℓ : 2 ≤ ℓ) :
   split_ifs with hnt
   · refine ⟨(Nat.le_div_iff_mul_le (by omega)).mpr ?_, le_rfl⟩
     have : n * k ≤ (t + 1) * k := Nat.mul_le_mul_right k (by omega)
-    nlinarith
+    linarith
   · push Not at hnt
     refine ⟨(Nat.le_div_iff_mul_le (by omega)).mpr ?_, ?_⟩
     · have h1 : t + (k + 1) * (n - t) + (t + 1) * k = n * (k + 1) + k := by
@@ -57,11 +62,11 @@ theorem herbrand_arith_succ {ℓ t n : ℕ} (hℓ : 2 ≤ ℓ) :
   refine (Nat.le_div_iff_mul_le (by omega)).mpr ?_
   split_ifs with hnt
   · have : (n + 1) * k ≤ (t + 1) * k := Nat.mul_le_mul_right k (by omega)
-    nlinarith
+    linarith
   · push Not at hnt
     obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt hnt
     rw [show t + d + 1 - t = d + 1 by omega]
-    nlinarith
+    linarith
 
 end IsDiscreteValuationRing.XCNormDvrSol
 

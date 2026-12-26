@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_AlgebraicCurve_finite_fixedPoints_restrictAlong_iterate_and_natCard_eq_sum_divisors
-import Theorems.Thm_AlgebraicCurve_exists_LPolynomial_of_finite
-import Theorems.Thm_AlgebraicCurve_card_effectiveDivisors_mul_eq_sum
-import Theorems.Thm_AlgebraicCurve_LPolynomial_eval_one_eq_natCard_pic0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_finite_fixedPoints_restrictAlong_iterate_and_natCard_eq_sum_divisors
+public import Theorems.Thm_AlgebraicCurve_exists_LPolynomial_of_finite
+public import Theorems.Thm_AlgebraicCurve_LPolynomial_eval_one_eq_natCard_pic0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_eval_one_eq_natCard_pic0_of_natCard_fixedPoints_restrictAlong_eq
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X
@@ -33,7 +37,7 @@ theorem coeff_E (f : ℂ⟦X⟧) (n : ℕ) : coeff n (E f) = (n : ℂ) * coeff n
     ring
 
 theorem E_mul (f g : ℂ⟦X⟧) : E (f * g) = E f * g + f * E g := by
-  simp only [E, Derivation.leibniz, smul_eq_mul]
+  simp only [E, Derivation.leibniz]
   ring
 
 theorem E_prod {ι : Type*} (s : Finset ι) (f M : ι → ℂ⟦X⟧)
@@ -134,7 +138,7 @@ theorem series_converse {m : ℕ} (q : ℂ) (α : Fin m → ℂ) (A N : ℕ → 
   have hNc : Nc = geomTail 1 + geomTail q - ∑ i, geomTail (α i) := by
     ext r
     rw [hNdef, coeff_mk, map_sub, map_add, map_sum, coeff_geomTail, coeff_geomTail]
-    simp only [coeff_geomTail, one_pow]
+    simp only [coeff_geomTail]
     rcases Nat.eq_zero_or_pos r with rfl | hr
     · simp [hN0]
     · have hr0 : r ≠ 0 := hr.ne'
@@ -192,7 +196,7 @@ theorem eval_one_eq_eval_one (q : ℕ) (A N : ℕ → ℕ) (hN0 : N 0 = 0) (L : 
     have h := congrArg (PowerSeries.coeff 0) hLZ
     rw [PowerSeries.coeff_zero_eq_constantCoeff, map_mul, map_mul] at h
     simp only [map_sub, map_one, PowerSeries.constantCoeff_X, sub_zero, map_mul,
-      PowerSeries.constantCoeff_C, mul_zero, one_mul, PowerSeries.constantCoeff_mk,
+      mul_zero, one_mul, PowerSeries.constantCoeff_mk,
       Polynomial.constantCoeff_coe, hL0] at h
     have h' : (A 0 : ℤ) = 1 := h
     exact_mod_cast h'
@@ -219,7 +223,7 @@ theorem eval_one_eq_eval_one (q : ℕ) (A N : ℕ → ℕ) (hN0 : N 0 = 0) (L : 
   have hmk : PowerSeries.map (Int.castRingHom ℂ) (PowerSeries.mk fun n : ℕ => (A n : ℤ))
       = PowerSeries.mk fun n : ℕ => ((A n : ℕ) : ℂ) := by
     ext n
-    simp [PowerSeries.coeff_map]
+    simp
   have hZc : (1 - PowerSeries.X) * (1 - PowerSeries.C (q : ℂ) * PowerSeries.X) *
       PowerSeries.mk (fun n : ℕ => ((A n : ℕ) : ℂ)) = (Lc : PowerSeries ℂ) := by
     have h := congrArg (PowerSeries.map (Int.castRingHom ℂ)) hLZ

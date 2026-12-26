@@ -1,8 +1,11 @@
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import Definitions.Def_ModularCurve_SpecialisationVocab
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.GroupTheory.OrderOfElement
+module
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import Definitions.Def_ModularCurve_SpecialisationVocab
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -151,7 +154,7 @@ theorem isUnit_iff_orderTop_eq_zero (x : valuationSubringH) :
     obtain ⟨y, hy⟩ := hu.exists_right_inv
     have hxy : (x : H) * (y : H) = 1 := by
       have := congrArg (fun z : valuationSubringH => (z : H)) hy
-      simpa using this
+      exact this
     have hx0 : (x : H) ≠ 0 := left_ne_zero_of_mul_eq_one hxy
     have hy0 : (y : H) ≠ 0 := right_ne_zero_of_mul_eq_one hxy
     have h1 := HahnSeries.order_mul hx0 hy0

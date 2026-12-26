@@ -1,15 +1,13 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
-import Mathlib.Algebra.Module.LocalizedModule.Exact
-import Mathlib.Algebra.Module.LocalizedModule.Submodule
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.Flat.EquationalCriterion
-import Mathlib.RingTheory.Ideal.Colon
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I
-import Theorems.Thm_Module_rankAtStalk_eq_of_forall_localizedModule_equiv
-import Theorems.Thm_Module_finitePresentation_of_rankAtStalk_eq
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+public import Mathlib.Algebra.Module.LocalizedModule.Exact
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_mul
 attribute [-instance] AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver
 attribute [-simp] AlgebraicGeometry.graphOver_fst_assoc AlgebraicGeometry.RelEffCartierDiv.toPoint_comp AlgebraicGeometry.RelEffCartierDiv.toPoint_comp_assoc AlgebraicGeometry.graphOver_fst AlgebraicGeometry.RelEffCartierDiv.ofPoint_I AlgebraicGeometry.graphOver_snd AlgebraicGeometry.graphOver_snd_assoc
@@ -33,7 +31,7 @@ theorem colon_span_singleton_mul {t : B} (ht : t ∈ nonZeroDivisors B) (J : Ide
     (span {t} * J).colon {t} = J := by
   refine le_antisymm (fun x hx => ?_) fun x hx => ?_
   · have hx' : t * x ∈ span {t} * J := by
-      simpa [smul_eq_mul, mul_comm] using Submodule.mem_colon_singleton.mp hx
+      simpa [mul_comm] using Submodule.mem_colon_singleton.mp hx
     obtain ⟨j, hj, e⟩ := mem_span_singleton_mul.mp hx'
     obtain rfl : j = x := by
       have h0 : (j - x) * t = 0 := by rw [sub_mul, sub_eq_zero, mul_comm j, e, mul_comm]
@@ -93,7 +91,7 @@ theorem nonempty_linearEquiv_ker_prod [Module.Projective R P] (f : M →ₗ[R] P
   obtain ⟨s, hs⟩ := f.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hf)
   have hfs : ∀ b, f (s b) = b := fun b => LinearMap.congr_fun hs b
   have hmem : ∀ a : M, a - s (f a) ∈ LinearMap.ker f := fun a => by
-    simp [LinearMap.mem_ker, hfs]
+    simp [hfs]
   refine ⟨LinearEquiv.ofLinear
     (LinearMap.prod ((LinearMap.id - s ∘ₗ f).codRestrict _ hmem) f)
     ((LinearMap.ker f).subtype ∘ₗ LinearMap.fst R _ P + s ∘ₗ LinearMap.snd R _ P) ?_ ?_⟩
@@ -321,7 +319,7 @@ theorem exists_affineOpen_le_span_nonZeroDivisor {r : ℕ} (D : RelEffCartierDiv
     have hreg : IsSMulRegular Γ(pullback c t, V.1) g := fun a b hab => by
       have h0 : (a - b) * g = 0 := by
         rw [sub_mul, sub_eq_zero]
-        simpa [smul_eq_mul, mul_comm] using hab
+        simpa [mul_comm] using hab
       exact sub_eq_zero.mp ((mem_nonZeroDivisors_iff.mp hgnzd).2 _ h0)
     have hreg' := hreg.of_isLocalization
       Γ(pullback c t, (pullback c t).basicOpen f) (Submonoid.powers f)
@@ -375,7 +373,7 @@ theorem isFinite_mul {r s : ℕ} (D : RelEffCartierDiv c r t) (E : RelEffCartier
       have key : (coprod.inl ≫ cov) ≫ (D.I * E.I).subschemeι = D.I.subschemeι := by
         rw [h1, Scheme.IdealSheafData.inclusion_subschemeι]
       have key' := congrArg (fun φ : D.I.subscheme ⟶ pullback c t => φ w) key
-      simp only [Scheme.Hom.comp_apply] at key'
+      simp only at key'
       exact key'.trans hw
     · obtain ⟨w, hw⟩ := (Scheme.IdealSheafData.range_subschemeι E.I).ge hE
       refine ⟨(coprod.inr : E.I.subscheme ⟶ D.I.subscheme ⨿ E.I.subscheme) w,
@@ -385,7 +383,7 @@ theorem isFinite_mul {r s : ℕ} (D : RelEffCartierDiv c r t) (E : RelEffCartier
       have key : (coprod.inr ≫ cov) ≫ (D.I * E.I).subschemeι = E.I.subschemeι := by
         rw [h1, Scheme.IdealSheafData.inclusion_subschemeι]
       have key' := congrArg (fun φ : E.I.subscheme ⟶ pullback c t => φ w) key
-      simp only [Scheme.Hom.comp_apply] at key'
+      simp only at key'
       exact key'.trans hw⟩
   haveI : UniversallyClosed pK := UniversallyClosed.of_comp_surjective cov pK
   haveI : IsSeparated pK := inferInstance
@@ -398,7 +396,7 @@ theorem isFinite_mul {r s : ℕ} (D : RelEffCartierDiv c r t) (E : RelEffCartier
     intro z hz
     obtain ⟨w, rfl⟩ := cov.surjective z
     refine ⟨w, ?_, rfl⟩
-    simpa [Scheme.Hom.comp_apply] using hz
+    simpa using hz
   exact IsFinite.of_isProper_of_locallyQuasiFinite pK
 
 section chartModules

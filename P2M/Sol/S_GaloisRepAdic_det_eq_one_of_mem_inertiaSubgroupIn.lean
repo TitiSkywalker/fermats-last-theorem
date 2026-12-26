@@ -1,10 +1,13 @@
-import Definitions.Def_GaloisRep_DeformationRingData
-import Definitions.Def_GaloisRep_LocalConditions
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.RingTheory.Filtration
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Mathlib.RingTheory.Filtration
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_det_eq_one_of_mem_inertiaSubgroupIn
 
 set_option autoImplicit false
@@ -30,8 +33,7 @@ theorem eq_of_pow_eq_one_of_sub_mem {R : Type} [CommRing R] [IsLocalRing R] {m :
       simp only [map_mul, map_pow, hres]
       exact geom_sum₂_self _ _
     rw [hr]
-    have h1 : IsUnit (m : IsLocalRing.ResidueField R) := by
-      simpa using hmu.map (IsLocalRing.residue R)
+    have h1 : IsUnit (m : IsLocalRing.ResidueField R) := hmu.map (IsLocalRing.residue R)
     exact (h1.mul ((hyu.map (IsLocalRing.residue R)).pow (m - 1))).ne_zero
   exact sub_eq_zero.mp ((hS.mul_right_eq_zero).mp htel)
 
@@ -102,7 +104,7 @@ theorem apply_eq_of_mem_inertia (A : ValuationSubring L) (τ : L ≃ₐ[K] L) (q
     exact h1
   have key := eq_of_pow_eq_one_of_sub_mem hm (isUnit_natCast_of_coprime A hq hmq) _ _ hx hy hxy
   have := congrArg Subtype.val key
-  simpa using this
+  exact this
 
 end valuation
 
@@ -138,5 +140,4 @@ theorem solution
     (ρ : GaloisRepAdic A) {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
     (hdet : ρ.DetIsCyclotomic p) (P : ValuationSubring (AlgebraicClosure ℚ)) (hP : P.LiesOverPrime q)
     (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hτ : τ ∈ P.inertiaSubgroupIn ℚ) :
-    LinearMap.det (ρ.ρ τ) = 1 := by
-  exact WCOTDetInertia.det_eq_one_of_mem_inertia ρ hp hq hpq hdet P hP τ hτ
+    LinearMap.det (ρ.ρ τ) = 1 := WCOTDetInertia.det_eq_one_of_mem_inertia ρ hp hq hpq hdet P hP τ hτ

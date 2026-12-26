@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WittVector_existsUnique_mvPowerSeries_coeff_single_eq_and_C_mul_add_pow_card_eq_subst
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem exists_eq_p_mul_of_coeff_zero (x : WittVector p k) (hx : x.coeff 0 = 0) 
       have hi0 : i = 0 := by omega
       subst hi0
       exact hx)
-    simpa using this
+    exact this
   obtain ⟨y, hy⟩ := (WittVector.frobenius_bijective p k).2 (x.shift 1)
   refine ⟨y, ?_⟩
   rw [h1, ← hy, WittVector.verschiebung_frobenius, mul_comm]
@@ -64,7 +70,7 @@ section Family
 variable {τ : Type*}
 
 theorem constantCoeff_fvec (s : τ) : constantCoeff (fvec p k τ s) = 0 := by
-  simp only [fvec, map_add, map_mul, constantCoeff_C, constantCoeff_X, mul_zero, map_pow,
+  simp only [fvec, map_add, map_mul, constantCoeff_X, mul_zero, map_pow,
     zero_pow (card_ne_zero (k := k)), add_zero]
 
 theorem hasSubst_fvec [Finite τ] : HasSubst (fvec p k τ) :=
@@ -338,7 +344,7 @@ theorem coeff_defect_approx (c : τ → WittVector p k) (n : ℕ) {e : τ →₀
     have hexp : coeff e (defect p k (θ + corr θ n))
         = coeff e (defect p k θ) + ((p : WittVector p k) * coeff e (corr θ n)
             - coeff e (subst (fvec p k τ) (corr θ n))) := by
-      simp only [defect, map_sub, map_add, coeff_C_mul, mul_add, subst_add hf, hpow]
+      simp only [defect, map_sub, map_add, coeff_C_mul, subst_add hf, hpow]
       ring
     rw [approx_succ, hexp]
     rcases Nat.lt_or_ge e.degree (n + 2) with hlt | hge

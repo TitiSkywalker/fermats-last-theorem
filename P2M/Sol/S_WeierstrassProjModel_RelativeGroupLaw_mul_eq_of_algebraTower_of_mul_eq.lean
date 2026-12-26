@@ -1,5 +1,11 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_RelativeGroupLaw_mul_eq_of_algebraTower_of_mul_eq
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NeronModelInfra WeierstrassProjModel

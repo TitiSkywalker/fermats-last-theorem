@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_PowerSeries_mem_range_map_of_monic_of_mul_mem_range
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_PowerSeries_mem_range_map_of_monic_of_mul_mem_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem PowerSeries.mem_range_map_of_monic_of_mul_mem_range
     {R K : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [Field K] [Algebra R K]

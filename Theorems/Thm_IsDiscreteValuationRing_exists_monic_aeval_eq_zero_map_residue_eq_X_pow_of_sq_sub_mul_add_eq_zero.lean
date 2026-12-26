@@ -1,9 +1,15 @@
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import P2M.Util
-import P2M.Sol.S_IsDiscreteValuationRing_exists_monic_aeval_eq_zero_map_residue_eq_X_pow_of_sq_sub_mul_add_eq_zero
+module
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.LinearAlgebra.Charpoly.Basic
+public import P2M.Util
+public import P2M.Sol.S_IsDiscreteValuationRing_exists_monic_aeval_eq_zero_map_residue_eq_X_pow_of_sq_sub_mul_add_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

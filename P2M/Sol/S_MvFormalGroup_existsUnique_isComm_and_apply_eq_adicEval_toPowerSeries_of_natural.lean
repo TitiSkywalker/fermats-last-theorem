@@ -1,7 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import P2M.Util
+import all Mathlib.RingTheory.MvPowerSeries.Evaluation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_existsUnique_isComm_and_apply_eq_adicEval_toPowerSeries_of_natural
 
 universe u
@@ -10,6 +17,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 namespace MvFormalGroup
 p2m_export "MvFormalGroup" "IsComm map mk coeff_single_inl toPowerSeries coeff_single_inr assoc constantCoeff_eq_zero adicEval adicEval_X adicEval_mem_radical adicEval_subst map_adicEval hasSubst_elim"
@@ -591,13 +599,13 @@ theorem read_linear [Fintype σ] [DecidableEq σ] (c₀ : R) (c : σ → R) (i :
     smul_eq_mul, halg, coord_mk] at key
   constructor
   · have k := key ⟨0, h0⟩
-    simp only [MvPolynomial.coeff_C, MvPolynomial.coeff_X', if_true] at k
-    simpa [Finsupp.single_eq_zero] using k
+    simp only [MvPolynomial.coeff_C, if_true] at k
+    simpa using k
   · intro j
     have k := key ⟨Finsupp.single j 1, h1 j⟩
     simp only [MvPolynomial.coeff_C, MvPolynomial.coeff_X', Finsupp.single_left_inj one_ne_zero,
-      mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true] at k
-    simpa [eq_comm, Ne.symm (Finsupp.single_ne_zero.2 one_ne_zero)] using k
+      mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ] at k
+    simpa [eq_comm] using k
 
 end Trunc
 

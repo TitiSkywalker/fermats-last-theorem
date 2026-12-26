@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.FieldTheory.Galois.Basic
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_exists_algEquiv_forall_mem_iff_of_isGalois
+module
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.FieldTheory.Galois.Basic
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_exists_algEquiv_forall_mem_iff_of_isGalois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ValuationSubring.exists_algEquiv_forall_mem_iff_of_isGalois
     {E F : Type*} [Field E] [Field F] [Algebra E F]

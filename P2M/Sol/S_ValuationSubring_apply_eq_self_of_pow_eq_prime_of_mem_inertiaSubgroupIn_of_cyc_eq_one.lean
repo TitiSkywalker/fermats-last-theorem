@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_apply_eq_self_of_pow_eq_prime_of_mem_inertiaSubgroupIn_of_cyc_eq_one
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
@@ -78,7 +84,7 @@ theorem valuation_sub_lt_one_of_mem_inertiaSubgroupIn {σ : L ≃ₐ[K] L} (hσ 
   have hker : MulSemiringAction.toRingAut (A.decompositionSubgroup K) (IsLocalRing.ResidueField A) d = 1 := hd
   have h1 : (d • (IsLocalRing.residue A ⟨x, hx⟩) : IsLocalRing.ResidueField A) = IsLocalRing.residue A ⟨x, hx⟩ := by
     have := RingEquiv.congr_fun hker (IsLocalRing.residue A ⟨x, hx⟩)
-    simpa using this
+    exact this
 
   have h2 : (d • (IsLocalRing.residue A ⟨x, hx⟩) : IsLocalRing.ResidueField A) = IsLocalRing.residue A (d • ⟨x, hx⟩) := rfl
   rw [h2, ← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff] at h1

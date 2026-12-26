@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_tensorArch_eq_and_forall_tensorPlace_eq_of_forall_not_mem_mem_semiLocalIntegralSet_and_ext
 
 set_option autoImplicit false
@@ -144,7 +150,7 @@ theorem semiLocalComponent_assembleGL (x : ∀ v : HeightOneSpectrum (𝓞 K), G
   have := congrFun (congrFun (mapMatrix_assembleMat K L S
     (fun v => ((x v : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) : Matrix _ _ _))
     (fun v hv => (AutomorphicForm.mem_integralUnitsSet.1 (hx v hv)).1) v) i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply] at this
+  simp only [RingHom.mapMatrix_apply] at this
   exact this
 
 open scoped TensorProduct.RightActions in

@@ -1,27 +1,31 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_LocalResidue
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
-import Definitions.Def_AlgebraicCurve_PlaceCompletion
-import Definitions.Def_AlgebraicCurve_TateResidueCurrency
-import Definitions.Def_AlgebraicCurve_CanonicalLocalResidueInstanceV2
-import Definitions.Def_AlgebraicCurve_WeilOfKaehler
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_DifferentialPushPull
-import Definitions.Def_AlgebraicCurve_CechH1PushPull
-import Definitions.Def_AlgebraicCurve_FibreResidueIdentityAlong
-import Theorems.Thm_AlgebraicCurve_residueTraceCompletionCommute_v2
-import Theorems.Thm_AlgebraicCurve_completionTraceSum_of_isSeparable
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_CanonicalDivisor
+public import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_LocalResidue
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
+public import Definitions.Def_AlgebraicCurve_PlaceCompletion
+public import Definitions.Def_AlgebraicCurve_TateResidueCurrency
+public import Definitions.Def_AlgebraicCurve_CanonicalLocalResidueInstanceV2
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_DifferentialPushPull
+public import Definitions.Def_AlgebraicCurve_CechH1PushPull
+public import Definitions.Def_AlgebraicCurve_FibreResidueIdentityAlong
+public import Theorems.Thm_AlgebraicCurve_residueTraceCompletionCommute_v2
+public import Theorems.Thm_AlgebraicCurve_completionTraceSum_of_isSeparable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.aeval_heckeGen ModularCurve.coe_mTorsionGaloisRep_apply
@@ -488,7 +492,7 @@ theorem finite_setOf_ord_ne_zero {f : RatFunc K} (hf : f ≠ 0) :
       (Set.Subsingleton.finite subsingleton_setOf_forall_ne_ofHeightOneSpectrum))
     fun v hv => ?_
   simp only [Set.mem_setOf_eq] at hv
-  simp only [Set.mem_union, Set.mem_image, Set.mem_setOf_eq]
+  simp only [Set.mem_union, Set.mem_setOf_eq]
   by_cases hcase : ∃ w : HeightOneSpectrum K[X], v = Place.ofHeightOneSpectrum w
   · obtain ⟨w, rfl⟩ := hcase
     refine Or.inl ⟨w, fun hone => hv ?_, rfl⟩
@@ -920,8 +924,7 @@ theorem le_ord_iff_mem_pow_fiberCenter (hw : w.restrict F = v)
     {c : integralClosureAt F' v} (hc : c ≠ 0) (n : ℕ) :
     (n : ℤ) ≤ w.ord (algebraMap (integralClosureAt F' v) F' c) ↔
       c ∈ (fiberCenter F' v hw).asIdeal ^ n := by
-  have hcF : algebraMap (integralClosureAt F' v) F' c ≠ 0 := by
-    simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hc
+  have hcF : algebraMap (integralClosureAt F' v) F' c ≠ 0 := (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hc
   rw [← neg_log_valuation_fiberCenter_eq_ord hw hcF,
     HeightOneSpectrum.valuation_of_algebraMap,
     ← HeightOneSpectrum.intValuation_le_pow_iff_mem]
@@ -1009,8 +1012,7 @@ theorem surjective_residueOfCenter (hw : w.restrict F = v) :
 
   have hsP : s ∉ (fiberCenter F' v hw).asIdeal := hs
   have hs0 : s ≠ 0 := fun h => hsP (h ▸ (fiberCenter F' v hw).asIdeal.zero_mem)
-  have hsF : algebraMap (integralClosureAt F' v) F' s ≠ 0 := by
-    simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hs0
+  have hsF : algebraMap (integralClosureAt F' v) F' s ≠ 0 := (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hs0
   have hsord : w.ord (algebraMap (integralClosureAt F' v) F' s) = 0 := by
     have h1 : ¬ 0 < w.ord (algebraMap (integralClosureAt F' v) F' s) := by
       rw [← mem_fiberCenter_iff_ord_pos hw hs0]
@@ -1060,8 +1062,7 @@ theorem surjective_residueOfCenter (hw : w.restrict F = v) :
   rw [show (toValuationSubringOfRestrictEq hw (a * t) - x)
       = (⟨_, hmem'⟩ : w.toValuationSubring) from Subtype.ext hcoe,
     w.mem_maximalIdeal_iff_ord_pos hcoene hmem']
-  rw [hfactor, w.ord_mul (by
-      simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hdiffC)
+  rw [hfactor, w.ord_mul ((IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hdiffC)
     (inv_ne_zero hsF), w.ord_inv, hsord, _root_.neg_zero, add_zero]
   exact (mem_fiberCenter_iff_ord_pos hw hdiffC).mp hdiffP
 
@@ -1235,7 +1236,7 @@ theorem ord_ofHeightOneSpectrum_eq_neg_log (w : HeightOneSpectrum K[X]) {p : K[X
   have hval : w.valuation (RatFunc K) (algebraMap K[X] (RatFunc K) p) = exp (-1 : ℤ) := by
     have h := w.intValuation_singleton hp hw
     rw [← h]
-    simpa using w.valuation_of_algebraMap (K := RatFunc K) p
+    exact w.valuation_of_algebraMap (K := RatFunc K) p
   exact (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K)
     w).ord_eq_neg_log_of_valuationSubring_eq (w.valuation (RatFunc K)) rfl hval hf
 
@@ -1246,9 +1247,9 @@ theorem ord_ofHeightOneSpectrum_of_span (w : HeightOneSpectrum K[X]) {p : K[X]}
   have hval : w.valuation (RatFunc K) (algebraMap K[X] (RatFunc K) p) = exp (-1 : ℤ) := by
     have h := w.intValuation_singleton hp hw
     rw [← h]
-    simpa using w.valuation_of_algebraMap (K := RatFunc K) p
+    exact w.valuation_of_algebraMap (K := RatFunc K) p
   rw [ord_ofHeightOneSpectrum_eq_neg_log w hp hw (RatFunc.algebraMap_ne_zero hp), hval]
-  simp [log_exp]
+  simp
 
 theorem ord_ofHeightOneSpectrum_eq_zero_of_notMem (w : HeightOneSpectrum K[X]) {q : K[X]}
     (hq : q ≠ 0) (hmem : q ∉ w.asIdeal) :
@@ -6361,7 +6362,7 @@ theorem friGlue_exists_kaehlerPullback_ne_zero
         rw [KaehlerDifferential.mapBaseChange_tmul, LinearMap.zero_apply]
         show x • kaehlerPullback K F E y = 0
         rw [hzero y, smul_zero]
-    | add _ _ h1 h2 => simp only [map_add, h1, h2, LinearMap.zero_apply, add_zero]
+    | add _ _ h1 h2 => simp only [map_add, h1, h2, add_zero]
   obtain ⟨ωF, hωF⟩ := exists_ne (0 : Ω[F⁄K])
   obtain ⟨t, ht⟩ := hsurj ωF
   exact hωF (ht ▸ congrFun (congrArg DFunLike.coe hmbc0) t)

@@ -1,25 +1,28 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import Definitions.Def_GroupCohomology_CochainCup
-import Definitions.Def_GroupCohomology_IsGradedCupProduct
-import Definitions.Def_GroupCohomology_IsTateCupProduct
-import Theorems.Thm_groupCohomology_d_cochainCup_apply
-import Theorems.Thm_groupCohomology_IsGradedCupProduct_cup_delta
-import Theorems.Thm_groupCohomology_exists_isGradedCupProduct
-import Theorems.Thm_Rep_dimShiftDown_shortExact
-import Theorems.Thm_Rep_dimShiftUp_shortExact
-import Theorems.Thm_Rep_bijective_tateDelta_of_isZero
-import Theorems.Thm_Rep_bijective_tateDelta_dimShiftUp
-import Theorems.Thm_Rep_isZero_tateCohomology_indBot_tensor
-import Theorems.Thm_Rep_isZero_tateCohomology_tensor_indBot
-import Theorems.Thm_Rep_shortExact_dimShiftDown_map_tensorRight
-import Theorems.Thm_Rep_shortExact_dimShiftDown_map_tensorLeft
-import Theorems.Thm_Rep_shortExact_map_tensorRight_of_splitting
-import Theorems.Thm_Rep_indBotr_indBotIota
-import Theorems.Thm_Rep_tateDelta_naturality
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import Definitions.Def_GroupCohomology_CochainCup
+public import Definitions.Def_GroupCohomology_IsGradedCupProduct
+public import Definitions.Def_GroupCohomology_IsTateCupProduct
+public import Theorems.Thm_groupCohomology_d_cochainCup_apply
+public import Theorems.Thm_groupCohomology_IsGradedCupProduct_cup_delta
+public import Theorems.Thm_groupCohomology_exists_isGradedCupProduct
+public import Theorems.Thm_Rep_dimShiftDown_shortExact
+public import Theorems.Thm_Rep_dimShiftUp_shortExact
+public import Theorems.Thm_Rep_bijective_tateDelta_of_isZero
+public import Theorems.Thm_Rep_bijective_tateDelta_dimShiftUp
+public import Theorems.Thm_Rep_isZero_tateCohomology_indBot_tensor
+public import Theorems.Thm_Rep_isZero_tateCohomology_tensor_indBot
+public import Theorems.Thm_Rep_shortExact_dimShiftDown_map_tensorRight
+public import Theorems.Thm_Rep_shortExact_dimShiftDown_map_tensorLeft
+public import Theorems.Thm_Rep_tateDelta_naturality
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_IsTateCupProduct_cup_mk_right_eq_tateMap
 
 set_option autoImplicit false
@@ -59,13 +62,13 @@ theorem π_map_hom {A A' : Rep.{u} k G} (φ : A ⟶ A') (n : ℕ) (z : cocycles 
     (groupCohomology.map (MonoidHom.id G) φ n).hom ((groupCohomology.π A n).hom z)
       = (groupCohomology.π A' n).hom ((cocyclesMap (MonoidHom.id G) φ n).hom z) := by
   have := congrArg (fun ψ => ψ.hom z) (groupCohomology.π_map (MonoidHom.id G) φ n)
-  simpa [ModuleCat.hom_comp] using this
+  simpa using this
 
 theorem i_cocyclesMap {A A' : Rep.{u} k G} (φ : A ⟶ A') (n : ℕ) (z : cocycles A n) :
     (iCocycles A' n).hom ((cocyclesMap (MonoidHom.id G) φ n).hom z)
       = ((cochainsMap (MonoidHom.id G) φ).f n).hom ((iCocycles A n).hom z) := by
   have := congrArg (fun ψ => ψ.hom z) (HomologicalComplex.cyclesMap_i (cochainsMap (MonoidHom.id G) φ) n)
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at this
+  simp only [LinearMap.comp_apply] at this
   exact this
 
 theorem cochainsMap_f_apply {A A' : Rep.{u} k G} (φ : A ⟶ A') (n : ℕ) (x : (Fin n → G) → A) (σ : Fin n → G) :

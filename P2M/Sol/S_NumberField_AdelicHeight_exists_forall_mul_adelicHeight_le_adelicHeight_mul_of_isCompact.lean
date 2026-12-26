@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicHeight
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_AdelicHeight
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
 
 set_option autoImplicit false
@@ -40,7 +45,7 @@ theorem entryMax_nonneg (M : Matrix (Fin 2) (Fin 2) K) : 0 ≤ entryMax M :=
 
 theorem norm_le_entryMax (M : Matrix (Fin 2) (Fin 2) K) (i j : Fin 2) : ‖M i j‖ ≤ entryMax M := by
   unfold entryMax
-  fin_cases i <;> fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue]
+  fin_cases i <;> fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one]
   · exact (le_max_left _ _).trans (le_max_left _ _)
   · exact (le_max_right _ _).trans (le_max_left _ _)
   · exact (le_max_left _ _).trans (le_max_right _ _)
@@ -78,7 +83,7 @@ theorem rowNormSq_mul_le (g x : Matrix (Fin 2) (Fin 2) K) :
   have hsq : ∀ j, ‖(g * x) 1 j‖ ^ 2 ≤ ((‖g 1 0‖ + ‖g 1 1‖) * entrySum x) ^ 2 := fun j =>
     pow_le_pow_left₀ (norm_nonneg _) (norm_mul_apply_one_le g x j) 2
   have hab : (‖g 1 0‖ + ‖g 1 1‖) ^ 2 ≤ 2 * (‖g 1 0‖ ^ 2 + ‖g 1 1‖ ^ 2) := by
-    nlinarith [sq_nonneg (‖g 1 0‖ - ‖g 1 1‖)]
+    linarith [sq_nonneg (‖g 1 0‖ - ‖g 1 1‖)]
   have hS := entrySum_nonneg x
   unfold rowNormSq
   calc ‖(g * x) 1 0‖ ^ 2 + ‖(g * x) 1 1‖ ^ 2

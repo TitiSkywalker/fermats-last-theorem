@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsIntegrallyClosed_exists_valuationSubring_mem_iff_of_height_eq_one
-import Theorems.Thm_Subalgebra_isMaximal_of_isPrime_of_ne_bot_of_isAlgebraic_adjoin_singleton
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsIntegrallyClosed_exists_valuationSubring_mem_iff_of_height_eq_one
+public import Theorems.Thm_Subalgebra_isMaximal_of_isPrime_of_ne_bot_of_isAlgebraic_adjoin_singleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subalgebra_exists_valuationSubring_mem_iff_of_isPrime_of_not_map_maximalIdeal_le_of_isAlgebraic_adjoin
 
 set_option autoImplicit false

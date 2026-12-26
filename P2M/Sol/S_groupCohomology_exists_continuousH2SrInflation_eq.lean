@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_GroupCohomology_ContinuousH2Inflation
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_GroupCohomology_ContinuousH2Inflation
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
 
-import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import P2M.Util
+public import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_continuousH2SrInflation_eq
 
 set_option autoImplicit false
@@ -37,7 +42,7 @@ lemma isUnramifiedOutside_finset_sup {ι : Type} (s : Finset ι) (F : ι → Int
     (hF : ∀ i ∈ s, (F i).IsUnramifiedOutside S) : (s.sup F).IsUnramifiedOutside S := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using IntermediateField.isUnramifiedOutside_bot S
+  | empty => exact IntermediateField.isUnramifiedOutside_bot S
   | insert a s ha ih =>
     rw [Finset.sup_insert]
     exact (hF a (Finset.mem_insert_self a s)).sup (ih fun i hi => hF i (Finset.mem_insert_of_mem hi))

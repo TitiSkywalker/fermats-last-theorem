@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_LocalConditions
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
-import Theorems.Thm_GaloisRepAdic_det_residual
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
+public import Theorems.Thm_GaloisRepAdic_det_residual
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_exists_mem_inertiaSubgroupIn_residual_ne_one_of_detIsCyclotomic
 
 set_option autoImplicit false

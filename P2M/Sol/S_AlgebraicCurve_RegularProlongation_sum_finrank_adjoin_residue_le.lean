@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
 
 p2m_open "AlgebraicCurve P2MW.S_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le.AlgebraicCurve IsLocalRing"
@@ -267,7 +272,7 @@ theorem sum_card_le (R : ∀ i, RegularProlongation A F (Fb i))
     let emb : ℕ × s i₁ → ℕ × (Σ i, s i) := fun q => (q.1, ⟨i₁, q.2⟩)
     have hemb : Function.Injective emb := by
       rintro ⟨j, x⟩ ⟨j', x'⟩ h
-      simp only [emb, Prod.mk.injEq, Sigma.mk.injEq, heq_eq_eq, true_and] at h
+      simp only [emb, Sigma.mk.injEq, heq_eq_eq, true_and] at h
       obtain ⟨rfl, rfl⟩ := h
       rfl
     have hvan : ∀ p ∈ t, p ∉ Set.range emb →

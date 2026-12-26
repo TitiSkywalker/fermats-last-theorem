@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_ProlongationTupleSmoothPoint
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jFun_sub_pos_of_isAffineGeomPlace_reduceFst
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_jFun_sub_jQFun_sub
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_ord_reduceFst_residue_jFun_sub_eq_one
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_isStrictFst_reduceFst_eq_ord_jFun_sub_eq_one
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ord_jGeomGen_sub_pos_of_ord_jFun_sub_pos
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_mem_smoothLocalRingFst_and_inv_mem_of_forall_ord_eq_zero
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_algebraMap_mem_smoothLocalRingFst
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_ringHom_tExpansion_of_ord_residue_eq_one
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_residue_eq_zero_or_le_ord_residue_of_tExpansion_red_eq_zero_of_ord_residue_eq_one
-import Theorems.Thm_PowerSeries_mem_span_of_coeff_mul_X_sub_C_pow_sub_X_pow_mem_span
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_ModularCurve_ProlongationTupleSmoothPoint
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jFun_sub_pos_of_isAffineGeomPlace_reduceFst
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_jFun_sub_jQFun_sub
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_ord_reduceFst_residue_jFun_sub_eq_one
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_isStrictFst_reduceFst_eq_ord_jFun_sub_eq_one
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_mem_smoothLocalRingFst_and_inv_mem_of_forall_ord_eq_zero
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_algebraMap_mem_smoothLocalRingFst
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_ringHom_tExpansion_of_ord_residue_eq_one
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_residue_eq_zero_or_le_ord_residue_of_tExpansion_red_eq_zero_of_ord_residue_eq_one
+public import Theorems.Thm_PowerSeries_mem_span_of_coeff_mul_X_sub_C_pow_sub_X_pow_mem_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_neg_one_le_ord_residueFst_of_eq_one_add_mul_of_evalAt_ne
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.B3.instIsElliptic_goodModel ValuationSubring.instIsAlgClosedResidueField
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL WeierstrassCurve.twoVeluCurve_a₁ WeierstrassCurve.twoVeluCurve_a₂ WeierstrassCurve.twoVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₂ WeierstrassCurve.xVeluCurve_a₁ WeierstrassCurve.veluWSum_empty WeierstrassCurve.veluQuotient_a₁ WeierstrassCurve.veluQuotient_a₃ WeierstrassCurve.veluQuotient_empty WeierstrassCurve.veluTSum_empty WeierstrassCurve.veluQuotient_a₂ WeierstrassCurve.veluQuotient2_a₂ WeierstrassCurve.veluQuotient2_a₃ WeierstrassCurve.veluQuotient2_a₁ WeierstrassCurve.veluPointMap2_zero WeierstrassCurve.Affine.Point.coordsOrZero_some WeierstrassCurve.Affine.Point.coordsOrZero_zero WeierstrassCurve.veluY_empty WeierstrassCurve.veluX_empty
@@ -158,7 +162,7 @@ theorem ord_pow' (x : F) (n : ℕ) : v.ord (x ^ n) = n * v.ord x := by
 theorem min_ord_le_ord_add {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) (hxy : x + y ≠ 0) :
     min (v.ord x) (v.ord y) ≤ v.ord (x + y) := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  have hπF : (π : F) ≠ 0 := by simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+  have hπF : (π : F) ≠ 0 := by simpa [ZeroMemClass.coe_eq_zero] using hπ.ne_zero
   set m := min (v.ord x) (v.ord y) with hm
   have hmem : ∀ z : F, z ≠ 0 → m ≤ v.ord z → z * (π : F) ^ (-m) ∈ v.toValuationSubring := by
     intro z hz hmz
@@ -278,7 +282,7 @@ theorem main (hR : R.IsModel)
     fun W hW hWv hWQ' => hQ₀'u W hW hWv (by rw [← hQ'Q₀']; exact hWQ')
   set a : A := j₀' - j₀ with ha_def
   have ht't : t' = t - cst (a : QQ) := by
-    simp only [ht_def, ht'_def, ha_def, AddSubgroupClass.coe_sub, map_sub]; ring
+    simp only [ht'_def, ha_def, AddSubgroupClass.coe_sub, map_sub]; ring
 
   have hreda : red a = 0 := by
     have hp : 0 < (P.reduceFst Q).ord (jGeomGen k N - algebraMap k Fb (red j₀)) :=
@@ -385,7 +389,7 @@ theorem main (hR : R.IsModel)
       _ = g * t ^ n := by rw [h1, mul_one]
       _ = t ^ n + cst (e : QQ) * y := by rw [hgε, hy_def]; ring
   have hid𝒪 : (⟨u, hu𝒪⟩ : R.smoothLocalRingFst (P.reduceFst Q)) * ⟨t', ht'𝒪⟩ ^ n
-      = ⟨t, ht𝒪⟩ ^ n + ⟨cst (e : QQ), he𝒪⟩ * ⟨y, hy𝒪⟩ := Subtype.ext (by simpa using hidF)
+      = ⟨t, ht𝒪⟩ ^ n + ⟨cst (e : QQ), he𝒪⟩ * ⟨y, hy𝒪⟩ := Subtype.ext (hidF)
   have hφt : φ ⟨t, ht𝒪⟩ = PowerSeries.X := hX
   have hφt' : φ ⟨t', ht'𝒪⟩ = PowerSeries.X - PowerSeries.C a := by
     have : (⟨t', ht'𝒪⟩ : R.smoothLocalRingFst (P.reduceFst Q)) = ⟨t, ht𝒪⟩ - ⟨cst (a : QQ), ha𝒪⟩ := Subtype.ext ht't

@@ -1,26 +1,26 @@
-import Mathlib
-import Definitions.Def_CuspForm_TwoCuspLattice
-import Definitions.Def_ModularCurve_PeriodOf
-import Theorems.Thm_ModularCurve_periodMapOf_gammaH_eq_heckeT_of_coe_eq_heckeU_add_slash
-import Theorems.Thm_ModularCurve_periodMapOf_gammaH_eq_heckeT_of_coe_eq_heckeU
-import Theorems.Thm_ModularCurve_periodMapOf_gammaH_eq_diamondRaw_of_coe_eq_slash
-import Theorems.Thm_CuspForm_stableT
-import Theorems.Thm_CuspForm_stableU
-import Theorems.Thm_CuspForm_stableD
-import Theorems.Thm_ModularCurve_periodMapOf_apply_eq_periodOf
-import Theorems.Thm_ModularCurve_eq_zero_of_forall_re_periodOf_eq_zero
-import Theorems.Thm_ModularCurve_exists_basis_periodLatticeOf_linearIndependent_real_span_eq_top_of_isCongruenceSubgroup
-import Theorems.Thm_CohCarrier_heckeT_comp_coeff
-import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
-import Theorems.Thm_CohCarrier_diamondRaw_comm
-import Theorems.Thm_CohCarrier_heckeT_diamondRaw_comm
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_ModularForm_mdifferentiable_heckeU
-import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
-import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
-import Theorems.Thm_CuspForm_finiteDimensional_of_isArithmetic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_TwoCuspLattice
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Theorems.Thm_ModularCurve_periodMapOf_gammaH_eq_heckeT_of_coe_eq_heckeU_add_slash
+public import Theorems.Thm_ModularCurve_periodMapOf_gammaH_eq_heckeT_of_coe_eq_heckeU
+public import Theorems.Thm_ModularCurve_periodMapOf_gammaH_eq_diamondRaw_of_coe_eq_slash
+public import Theorems.Thm_CuspForm_stableT
+public import Theorems.Thm_CuspForm_stableU
+public import Theorems.Thm_CuspForm_stableD
+public import Theorems.Thm_ModularCurve_eq_zero_of_forall_re_periodOf_eq_zero
+public import Theorems.Thm_ModularCurve_exists_basis_periodLatticeOf_linearIndependent_real_span_eq_top_of_isCongruenceSubgroup
+public import Theorems.Thm_CohCarrier_heckeT_comp_coeff
+public import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
+public import Theorems.Thm_CohCarrier_diamondRaw_comm
+public import Theorems.Thm_CohCarrier_heckeT_diamondRaw_comm
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_span_setOf_forall_heckeRingH_qCoeff_intCast_eq_top
 attribute [-instance] HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-instance] AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion CohCarrier.GammaHLower_finiteIndex
@@ -137,9 +137,9 @@ theorem span_setOf_forall_apply_intCast_eq_top
       rw [← (Pi.basisFun ℂ ι).span_eq]
       congr 1
       ext x
-      simp [Pi.basisFun_apply]
+      simp
     have : Set.range fam = (ΨE.symm : (ι → ℂ) →ₗ[ℂ] V) '' Set.range (fun i : ι => (Pi.single i (1 : ℂ) : ι → ℂ)) := by
-      ext x; simp [fam, Set.mem_image, Set.mem_range]
+      ext x; simp [fam, Set.mem_image]
     rw [this, Submodule.span_image, hb, Submodule.map_top, LinearEquiv.range]
   rw [← hspan, Submodule.span_le]
   rintro _ ⟨i, rfl⟩
@@ -395,7 +395,7 @@ theorem dualMap_mem_of_mem {t : V M H →ₗ[ℂ] V M H} (ht : t ∈ TT M H)
     | smul n w _ ih => rw [map_zsmul]; exact Submodule.smul_mem _ n ih
   | zero =>
     have : (0 : V M H →ₗ[ℂ] V M H).dualMap v = 0 := LinearMap.ext fun f => by
-      simp [LinearMap.dualMap_apply]
+      simp
     rw [this]; exact Submodule.zero_mem _
   | one =>
     have : (1 : V M H →ₗ[ℂ] V M H).dualMap v = v := LinearMap.ext fun f => by
@@ -403,15 +403,15 @@ theorem dualMap_mem_of_mem {t : V M H →ₗ[ℂ] V M H} (ht : t ∈ TT M H)
     rw [this]; exact hv
   | add x y _ _ hx hy =>
     have : (x + y).dualMap v = x.dualMap v + y.dualMap v := LinearMap.ext fun f => by
-      simp [LinearMap.dualMap_apply]
+      simp
     rw [this]; exact Submodule.add_mem _ (hx hv) (hy hv)
   | neg x _ hx =>
     have : (-x).dualMap v = -(x.dualMap v) := LinearMap.ext fun f => by
-      simp [LinearMap.dualMap_apply]
+      simp
     rw [this]; exact Submodule.neg_mem _ (hx hv)
   | mul x y _ _ hx hy =>
     have : (x * y).dualMap v = y.dualMap (x.dualMap v) := LinearMap.ext fun f => by
-      simp [LinearMap.dualMap_apply]
+      simp
     rw [this]; exact hy (hx hv)
 
 def Pend (t : TT M H) : PL M H →ₗ[ℤ] PL M H where
@@ -452,7 +452,7 @@ theorem Pend_eq_zero (t : TT M H) (ht : Pend M H t = 0) : t = 0 := by
     simpa [Pend_apply_apply] using this
   have h0 := ModularCurve.eq_zero_of_forall_re_periodOf_eq_zero (Gam M H)
     ((t : V M H →ₗ[ℂ] V M H) f) (fun δ => by rw [hper δ, Complex.zero_re])
-  simpa using h0
+  exact h0
 
 theorem PendL_injective : Function.Injective (PendL M H) := by
   intro s t hst
@@ -534,7 +534,7 @@ omit [NeZero M] in
 
 theorem real_smul_dual (r : ℝ) (φ : Module.Dual ℂ (V M H)) : r • φ = (r : ℂ) • φ := by
   ext f
-  simp [Complex.real_smul]
+  simp
 
 theorem eq_zero_of_sum_real_smul_eq_zero {ι : Type*} [Fintype ι] (τ : Module.Basis ι ℤ (TT M H))
     (x : ι → ℝ) (hx : ∑ k, ((x k : ℝ) : ℂ) • ((τ k : TT M H) : V M H →ₗ[ℂ] V M H) = 0) : x = 0 := by
@@ -556,7 +556,7 @@ theorem eq_zero_of_sum_real_smul_eq_zero {ι : Type*} [Fintype ι] (τ : Module.
 
   let θ : ℝ ⊗[ℤ] PL M H →ₗ[ℝ] Module.Dual ℂ (V M H) := ((PL M H).subtype).liftBaseChange ℝ
   have hθ : ∀ (r : ℝ) (v : PL M H), θ (r ⊗ₜ v) = r • (v : Module.Dual ℂ (V M H)) := fun r v => by
-    simp [θ, LinearMap.liftBaseChange_tmul]
+    simp [θ]
   let bR := Algebra.TensorProduct.basis ℝ b
   have hbR : ∀ i, bR i = (1 : ℝ) ⊗ₜ (b i) := fun i => Algebra.TensorProduct.basis_apply b i
   have hθinj : ∀ z, θ z = 0 → z = 0 := by
@@ -663,7 +663,7 @@ theorem J_heckeMatrix_J {q j : ℕ} (hq : q ≠ 0) (hjq : j ≤ q) :
   apply Units.ext
   simp only [Units.val_mul, val_J, ModularForm.val_heckeMatrix hq, val_mapGL_T_inv, Matrix.mul_fin_two]
   rw [Nat.cast_sub hjq, Matrix.of.injective.eq_iff]
-  simp only [neg_mul, one_mul, neg_neg, zero_mul, add_zero, mul_one, zero_add, mul_zero]
+  simp only [one_mul, neg_neg, zero_mul, add_zero, mul_one, zero_add, mul_zero]
   ring_nf
 
 theorem T_J : Matrix.SpecialLinearGroup.mapGL ℝ ModularGroup.T * UpperHalfPlane.J =
@@ -689,7 +689,7 @@ theorem heckeU_slash_J (k : ℤ) (q : ℕ) (F : UpperHalfPlane → ℂ)
     (hF : F ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ ModularGroup.T : GL (Fin 2) ℝ) = F) :
     (ModularForm.heckeU k q F) ∣[k] UpperHalfPlane.J = ModularForm.heckeU k q (F ∣[k] UpperHalfPlane.J) := by
   rcases Nat.eq_zero_or_pos q with rfl | hqpos
-  · simp [ModularForm.heckeU_def]
+  · simp
   have hq : q ≠ 0 := hqpos.ne'
 
   have hF' : F ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ (ModularGroup.T⁻¹) : GL (Fin 2) ℝ) = F := by
@@ -733,13 +733,13 @@ omit [NeZero M] in
 theorem T_mem_GammaH : ModularGroup.T ∈ Gam M H := by
   rw [CohCarrier.mem_GammaH_iff]
   have hT0 : ModularGroup.T ∈ Gamma0 M := by
-    rw [Gamma0_mem]; simp [ModularGroup.T]
+    rw [Gamma0_mem]; simp
   refine ⟨hT0, ?_⟩
   have : CohCarrier.gamma0Units M ⟨ModularGroup.T, hT0⟩ = 1 := by
     ext
     rw [CohCarrier.val_gamma0Units]
     show ((ModularGroup.T 1 1 : ℤ) : ZMod M) = ((1 : (ZMod M)ˣ) : ZMod M)
-    simp [ModularGroup.T]
+    simp
   rw [this]
   exact one_mem H
 
@@ -940,8 +940,8 @@ theorem linearIndependent_complex {ι : Type*} [Fintype ι] (τ : Module.Basis �
   have hy := eq_zero_of_sum_real_smul_eq_zero M H τ y hB0
   intro k
   apply Complex.ext
-  · simpa [hxdef] using congrFun hx k
-  · simpa [hydef] using congrFun hy k
+  · simpa using congrFun hx k
+  · simpa using congrFun hy k
 
 section Coefficients
 
@@ -1075,7 +1075,7 @@ theorem coef_heckeT {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M) (f : V
   change ModularFormClass.qCoeff g n = _ at key
   rw [hcg] at key
   have := congrArg (fun z => (ℓ : ℂ) * z) key
-  simp only [← mul_assoc, mul_inv_cancel₀ hℓC, one_mul] at this
+  simp only [← mul_assoc, mul_inv_cancel₀ hℓC] at this
   rw [← coef_apply] at this
   linear_combination this
 

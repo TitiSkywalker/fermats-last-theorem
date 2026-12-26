@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_RingTheory_AffineDilatation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_RingTheory_AffineDilatation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AffineDilatation_nonempty_algEquiv_mvPolynomial_sum
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ theorem θ_X_inr (j : τ) :
   simp [θ]
 
 theorem θ_C (r : R) : θ π σ τ (MvPolynomial.C r) = MvPolynomial.C r := by
-  simp [θ]
+  simp
 
 noncomputable def ψ : MvPolynomial (σ ⊕ τ) R →ₐ[R] L π σ τ :=
   ((subalgebra (J π σ τ) (MvPolynomial.C π)).val.restrictScalars R).comp (g π σ τ)

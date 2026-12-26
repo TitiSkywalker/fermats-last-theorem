@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isIsotypicCuspFormAt_of_mem_isotypicCuspSubmodule
 
 set_option autoImplicit false
@@ -30,14 +35,14 @@ theorem integrable_slice_cond {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : Continu
     refine Units.continuous_iff.2 ⟨?_, ?_⟩
     · refine continuous_matrix fun i j => ?_
       fin_cases i <;> fin_cases j <;>
-        simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue] <;> fun_prop
+        simp only [Fin.mk_one, Fin.isValue] <;> fun_prop
     · have hinv : ∀ q : AdeleRing (𝓞 F) F, ((unipotentGL2 q)⁻¹ : GL (Fin 2) (AdeleRing (𝓞 F) F))
           = unipotentGL2 (-q) := fun q =>
         inv_eq_of_mul_eq_one_right (by rw [← unipotentGL2_add, add_neg_cancel, unipotentGL2_zero])
       simp_rw [hinv]
       refine continuous_matrix fun i j => ?_
       fin_cases i <;> fin_cases j <;>
-        simp only [unipotentGL2_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+        simp only [unipotentGL2_coe, Matrix.of_apply, Matrix.cons_val_zero,
           Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
         fun_prop
   obtain ⟨C, hC, hsub⟩ := exists_isCompact_adelicBox_subset F
@@ -147,7 +152,7 @@ theorem isSmoothCuspAutomorphicFnAt_smul (ξ : (pp D U gen).Z →* ℂˣ)
   have hLs : IsLsXiFunction (𝓞 F) F (pp D U gen).Z ξ (a • φ) := by
     refine ⟨fun γ g => ?_, fun z g => ?_⟩
     · simp only [Pi.smul_apply, hφm.1.left_invariant γ g]
-    · simp only [Pi.smul_apply, smul_eq_mul, hφm.1.central_transform z g]
+    · simp only [Pi.smul_apply, hφm.1.central_transform z g]
       ring
   have hL2 : MemLp (a • φ) 2 ((adelicGLHaar (Fin 2) (𝓞 F) F).restrict D) := by
     have := hφm.2.const_mul a
@@ -199,7 +204,7 @@ theorem isIsotypicCuspFormAt_smul {φ : AdelicGL2 (𝓞 F) F → ℂ} (a : ℂ)
     rw [h₁g]
     ring
   central_eigen v hv g := by
-    simp only [Pi.smul_apply, smul_eq_mul, hφ.central_eigen v hv g]
+    simp only [Pi.smul_apply, hφ.central_eigen v hv g]
     ring
 
 theorem eq_zero_or_isIsotypicCuspFormAt_of_mem {φ : AdelicGL2 (𝓞 F) F → ℂ}

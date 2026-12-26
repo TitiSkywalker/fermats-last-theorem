@@ -1,23 +1,22 @@
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import Mathlib.RingTheory.Ideal.Norm.RelNorm
-import Mathlib.RingTheory.Flat.TorsionFree
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Definitions.Def_LanglandsTunnell_Lift48
-import Definitions.Def_TaylorWiles_Primes
-import Definitions.Def_LanglandsTunnell_C8Character
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.FieldTheory.LinearDisjoint
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Theorems.Thm_LanglandsTunnell_Artin_exists_artinFieldCore_nonempty_artinPairCore
-import Theorems.Thm_LanglandsTunnell_Artin_Ni_mem_normRaySubgroup_of_symbol_eq_one
-import Theorems.Thm_LanglandsTunnell_Artin_exists_Ni_eq_Ni_and_symbol_eq_of_artinPairCore
-import Theorems.Thm_HeckeCharacter_ideleFirstIneqDataAt_of_isCyclic
-import Theorems.Thm_NumberField_PrimeNormIndex_secondInequalityCTM_of_finrank_eq_three
-import Theorems.Thm_M4aKummer_normClassIndex_dvd_card_aut
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Definitions.Def_LanglandsTunnell_Lift48
+public import Definitions.Def_TaylorWiles_Primes
+public import Definitions.Def_LanglandsTunnell_C8Character
+public import Theorems.Thm_LanglandsTunnell_Artin_exists_artinFieldCore_nonempty_artinPairCore
+public import Theorems.Thm_LanglandsTunnell_Artin_Ni_mem_normRaySubgroup_of_symbol_eq_one
+public import Theorems.Thm_LanglandsTunnell_Artin_exists_Ni_eq_Ni_and_symbol_eq_of_artinPairCore
+public import Theorems.Thm_HeckeCharacter_ideleFirstIneqDataAt_of_isCyclic
+public import Theorems.Thm_NumberField_PrimeNormIndex_secondInequalityCTM_of_finrank_eq_three
+public import Theorems.Thm_M4aKummer_normClassIndex_dvd_card_aut
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Artin_exists_transferData_of_finrank_eq_three
 attribute [-instance] FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing
 attribute [-instance] M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion NumberField.AdelicHaar.locallyCompactSpace_adeleRing NumberField.AdelicHaar.finite_residueField_adicCompletionIntegers NumberField.AdelicHaar.locallyCompactSpace_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_finiteAdeleRing NumberField.AdelicHaar.compactSpace_adicCompletionIntegers NumberField.AdelicHaar.t2Space_finiteAdeleRing NumberField.AdelicHaar.t2Space_matrix_adeleRing NumberField.AdelicHaar.t2Space_adeleRing NumberField.AdelicHaar.fact_isOpen_adicCompletionIntegers NumberField.AdelicHaar.t2Space_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_matrix_adeleRing NumberField.AdelicHaar.t2Space_infiniteAdeleRing NumberField.AdelicHaar.properSpace_adicCompletion M4aHerbrand.Bridge.instT2SpaceAdeleRing instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
@@ -302,7 +301,7 @@ private theorem isAdjuster_principal_self (𝔣 : Ideal (𝓞 K)) (α : Kˣ) :
     IsAdjuster K 𝔣 (Units.map (algebraMap K (AdeleRing (𝓞 K) K)) α) α := by
   refine ⟨fun v _ => ?_, fun τ => ?_⟩
   · have h1 : adjFinV K (Units.map (algebraMap K (AdeleRing (𝓞 K) K)) α) α v = 1 := by
-      unfold adjFinV; simp only [mul_inv_cancel, Units.val_one]
+      unfold adjFinV; simp only [mul_inv_cancel]
       exact fad_one_apply K v
     show Valued.v (adjFinV K _ α v) = 1 ∧ Valued.v (adjFinV K _ α v - 1) ≤ _
     rw [h1]
@@ -318,7 +317,7 @@ private theorem adjFinV_ratio (u : (AdeleRing (𝓞 K) K)ˣ) (α α' : Kˣ) (v :
     ((x : FiniteAdeleRing (𝓞 K) K) : FiniteAdeleRing (𝓞 K) K) v)
     (congrArg (projFin K) (adj_adele_ratio K u α α'))
   rw [map_mul, map_inv, projFin_principal] at hkey
-  simp only [Units.val_mul, fad_mul_apply, fad_units_inv_apply, projFin_val] at hkey
+  simp only [Units.val_mul, fad_mul_apply, fad_units_inv_apply] at hkey
   rw [show ((FiniteAdeleRing.unitEmbedding (𝓞 K) K (α * α'⁻¹) : (FiniteAdeleRing (𝓞 K) K)ˣ) :
       FiniteAdeleRing (𝓞 K) K) v = (((α * α'⁻¹ : Kˣ) : K) : v.adicCompletion K) from by
     rw [FiniteAdeleRing.unitEmbedding_apply]; exact FiniteAdeleRing.algebraMap_apply ..] at hkey
@@ -606,7 +605,7 @@ private theorem denseRange_algebraMap_pi_mixedAbs (S : Finset (HeightOneSpectrum
     by_cases hw : u = w
     · rw [← hw, Pi.single_eq_same]
       have : mixedAbs K S u (a u)⁻¹ < 1 := by
-        simpa [← inv_pow, inv_lt_one_iff₀] using .inr (hx u).1
+        simpa [inv_lt_one_iff₀] using .inr (hx u).1
       simpa using (WithAbs.tendsto_one_div_one_add_pow_nhds_one this).mul_const (z u)
     · rw [Pi.single_eq_of_ne (M := fun i ↦ WithAbs (mixedAbs K S i)) hw (z w)]
       have haw0 : a w ≠ 0 := fun ha => by
@@ -712,8 +711,7 @@ private theorem cong_of_completion_close {v : HeightOneSpectrum (𝓞 K)} {α : 
   · have hfac : U * αv⁻¹ - 1 = (U - αv) * αv⁻¹ := by
       field_simp
     rw [hfac, norm_mul, norm_inv, hαeq, norm_sub_rev]
-    calc ‖αv - U‖ * ‖U‖⁻¹ ≤ (‖U‖ * δ) * ‖U‖⁻¹ := by
-          exact mul_le_mul_of_nonneg_right h.le (inv_nonneg.mpr hUpos.le)
+    calc ‖αv - U‖ * ‖U‖⁻¹ ≤ (‖U‖ * δ) * ‖U‖⁻¹ := mul_le_mul_of_nonneg_right h.le (inv_nonneg.mpr hUpos.le)
       _ = δ := by field_simp
 
 private theorem adjCompEq (u : (AdeleRing (𝓞 K) K)ˣ) (α : Kˣ) (v : HeightOneSpectrum (𝓞 K)) :
@@ -848,7 +846,7 @@ private theorem exists_isAdjuster {𝔣 : Ideal (𝓞 K)} (h𝔣 : 𝔣 ≠ ⊥)
     have hstep : ‖FinitePlace.embedding v α - fadComp K u v‖
         < ‖fadComp K u v‖ * ‖FinitePlace.embedding v (γ : K)‖ := by
       have hα_fin := hα_at (Sum.inr ⟨v, hvS⟩)
-      simp only [hz, Sum.elim_inr, NumberField.mixedAbs] at hα_fin
+      simp only [Sum.elim_inr, NumberField.mixedAbs] at hα_fin
 
       have h1 : ‖FinitePlace.embedding v α - FinitePlace.embedding v (tv v hvS)‖ < r := by
         rw [← map_sub]; exact hα_fin
@@ -882,7 +880,7 @@ private theorem exists_isAdjuster {𝔣 : Ideal (𝓞 K)} (h𝔣 : 𝔣 ≠ ⊥)
     have hclose : (placeOf K τ) (α - archTgt (placeOf K τ)) < (placeOf K τ) (archTgt (placeOf K τ)) := by
       rw [habs_tgt]
       have := hα_at (Sum.inl (placeOf K τ))
-      simp only [hz, Sum.elim_inl, NumberField.mixedAbs] at this
+      simp only [hz, NumberField.mixedAbs] at this
       exact this.trans hr1
     have hsign_iff := sign_eq_of_withAbs_dist_lt K τ α (archTgt (placeOf K τ))
       (harchTgt_ne _) hclose
@@ -1450,7 +1448,7 @@ private theorem intNorm_sub_one_mem_of_sub_one_mem (𝔠 : Ideal (𝓞 k)) (y : 
     have h1 : embO σ (y - 1) ∈ (𝔠.map (algebraMap (𝓞 k) (𝓞 E))).map (embO σ) :=
       Ideal.mem_map_of_mem (embO σ) hy
     rw [Ideal.map_map, embO_comp σ] at h1
-    simpa [map_sub] using h1
+    simpa using h1
   have hPsub : (∏ σ : E →ₐ[k] AlgebraicClosure k, embO σ y) - 1
       ∈ 𝔠.map (algebraMap (𝓞 k) (𝓞 (NCl k E))) :=
     prod_sub_one_mem _ _ _ fun σ _ => hmem σ
@@ -1528,7 +1526,7 @@ private theorem intNorm_totPos_of_totPos (y : 𝓞 E) (hy0 : y ≠ 0)
       rw [NumberField.ComplexEmbedding.isReal_iff]
       ext x
       have h1 := congrArg (fun ψ : E →ₐ[k] ℂ => ψ x) heq
-      simpa [NumberField.ComplexEmbedding.conjugate_coe_eq, hconjA_apply] using h1
+      simpa [hconjA_apply] using h1
     have hτpos := hpos hreal.embedding
     have hval : σ yE = ((hreal.embedding yE : ℝ) : ℂ) := (hreal.coe_embedding_apply yE).symm
     rw [hval, Complex.norm_real, Real.norm_of_nonneg hτpos.le]
@@ -1600,7 +1598,7 @@ private theorem fNC2_eq_mk_gcop (𝔠 : Ideal (𝓞 k)) (w : HeightOneSpectrum (
   classical
   unfold fNC2 gcopNC2
   split
-  · simp only [primeClass, ← map_pow]; rfl
+  · simp only [primeClass]; rfl
   · rw [map_one]
 
 private theorem coe_raySymbol_gcop_eq_fracRelNormUnit {𝔠 : Ideal (𝓞 k)} (α : 𝓞 E) (hα0 : α ≠ 0)
@@ -1760,7 +1758,7 @@ private theorem fracRelNormUnit_toPrincipalIdeal (α : Eˣ) :
   congr 1 <;>
     · rw [← toPrincipalIdeal_algebraMap k]
       exact congrArg _ (Units.ext (by
-        simp only [Units.coe_map, Units.val_mk0]
+        simp only [Units.coe_map]
         exact Algebra.algebraMap_intNorm (K := k) (L := E) _))
 
 private theorem ideleContentHom_comp_ideleNorm (𝔠 : Ideal (𝓞 k)) (h𝔠 : 𝔠 ≠ ⊥)
@@ -1821,8 +1819,7 @@ private theorem relNormCTM_primeUnit {𝔠 : Ideal (𝓞 k)} {w : HeightOneSpect
     ((relNormCTM k E 𝔠 ⟨primeUnit E w, primeUnit_mem_coprimeToModulus E hw⟩
         : ↥(coprimeToModulus k 𝔠)) : (FractionalIdeal ((𝓞 k)⁰) k)ˣ)
       = primeUnit k (placeUnder' k E w)
-          ^ ((placeUnder' k E w).asIdeal.inertiaDeg' w.asIdeal) := by
-  exact fracRelNormUnit_primeUnit k E w (placeUnder' k E w) (placeUnder'_asIdeal k E w).symm
+          ^ ((placeUnder' k E w).asIdeal.inertiaDeg' w.asIdeal) := fracRelNormUnit_primeUnit k E w (placeUnder' k E w) (placeUnder'_asIdeal k E w).symm
 
 private theorem mk_relNormCTM {𝔠 : Ideal (𝓞 k)} (Y : ↥(coprimeToModulus E (modulusExt k E 𝔠))) :
     NarrowRayClassGroup.mk k 𝔠 (relNormCTM k E 𝔠 Y)
@@ -2724,7 +2721,7 @@ private theorem isUnit_mulSingle (x : v.adicCompletion K) (hx : x ≠ 0) [Decida
     · rw [Pi.mulSingle_eq_of_ne h]; exact one_ne_zero
   · filter_upwards [show ({v}ᶜ : Set (HeightOneSpectrum (𝓞 K))) ∈ Filter.cofinite by simp] with w hw
     show Valued.v (Pi.mulSingle (M := fun w : HeightOneSpectrum (𝓞 K) => w.adicCompletion K) v x w) = 1
-    rw [Pi.mulSingle_eq_of_ne (by simpa using hw), map_one]
+    rw [Pi.mulSingle_eq_of_ne (hw), map_one]
 
 open scoped Classical in
 
@@ -2951,7 +2948,7 @@ private theorem range_relNormCTM_eq (𝔣 : Ideal (𝓞 K)) :
         primeUnit K (w.under (𝓞 K)) ^ ((w.under (𝓞 K)).asIdeal.inertiaDeg' w.asIdeal)))).subgroupOf (coprimeToModulus K 𝔣) := by
   rw [← fracRelNormUnit_eq_kummerNorm]
   ext x
-  simp only [MonoidHom.mem_range, Subgroup.mem_subgroupOf, Subgroup.mem_map]
+  simp only [MonoidHom.mem_range, Subgroup.mem_subgroupOf]
   constructor
   · rintro ⟨y, rfl⟩
     exact ⟨(y : (FractionalIdeal ((𝓞 L)⁰) L)ˣ), y.2, (coe_relNormCTM K L y).symm⟩
@@ -3347,10 +3344,10 @@ theorem solution
       (Subgroup.mem_zpowers_iff.mp (hσ (artinFrob K L (D ⟨p, hp⟩).v))).choose else 0
   refine ⟨σ, ∀ i, (D i).Ip, inferInstance, N', ω', P', d', ?_, ?_, ?_, ?_, ?_⟩
   · intro p hp x
-    simp only [N', ω', dif_pos hp, MonoidHom.comp_apply]
+    simp only [N', ω', dif_pos hp]
     exact hcompat_of_core (D ⟨p, hp⟩) _
   · intro p hp x hx
-    simp only [N', ω', dif_pos hp, MonoidHom.comp_apply] at hx ⊢
+    simp only [N', ω', dif_pos hp] at hx ⊢
     exact LanglandsTunnell.Artin.Ni_mem_normRaySubgroup_of_symbol_eq_one (D ⟨p, hp⟩) (atd3_hCSb h3 _)
       (atd3_hFI h3 _) _ hx
   · intro p hp

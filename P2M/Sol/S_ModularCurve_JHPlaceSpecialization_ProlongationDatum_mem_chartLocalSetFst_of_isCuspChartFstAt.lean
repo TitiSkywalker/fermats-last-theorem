@@ -1,19 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_JHChartSemicontinuity
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Theorems.Thm_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
-import Theorems.Thm_AlgebraicCurve_finrankAlong_comp
-import Theorems.Thm_AlgebraicCurve_finrankAlong_id
-import Theorems.Thm_AlgebraicCurve_Place_exists_integralClosureAt_of_ord_fiber_nonneg
-import Theorems.Thm_ModularCurve_finrankAlong_eq_add_one_of_coe_eq_xHFunctionFieldBar
-import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_ModularCurve_JHChartSemicontinuity
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Theorems.Thm_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
+public import Theorems.Thm_AlgebraicCurve_finrankAlong_comp
+public import Theorems.Thm_AlgebraicCurve_finrankAlong_id
+public import Theorems.Thm_AlgebraicCurve_Place_exists_integralClosureAt_of_ord_fiber_nonneg
+public import Theorems.Thm_ModularCurve_finrankAlong_eq_add_one_of_coe_eq_xHFunctionFieldBar
+public import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_ProlongationDatum_mem_chartLocalSetFst_of_isCuspChartFstAt
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply ModularCurve.ProjectiveLine.map_mk AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -121,12 +122,12 @@ private theorem residue_coeff_eq_zero_of_residues_eq_zero (γ : Fin (q + 1) → 
     simpa [hg, hi] using hg0 i
   have h0 : δ 0 = -(δ (Fin.last _) * xb) := by
     have h := hg0 0
-    simp only [hg, if_true, Fin.castSucc_zero] at h
+    simp only [hg, if_true] at h
     exact eq_neg_of_add_eq_zero_left h
 
   have hlastzero : δ (Fin.last _) = 0 := by
     rw [Fin.sum_univ_castSucc, Finset.sum_eq_single (0 : Fin (m + 1))] at hI
-    · simp only [Fin.castSucc_zero, Fin.val_zero, pow_zero, mul_one, Fin.val_last, h0] at hI
+    · simp only [Fin.castSucc_zero, Fin.val_zero, mul_one, Fin.val_last, h0] at hI
       have hI' : δ (Fin.last _) * (ζ ^ (m + 1) - xb) = 0 := by
         rw [mul_sub]
         linear_combination hI
@@ -220,7 +221,7 @@ private theorem coeff_mem_integers_of_mem_integers (γ : Fin (q + 1) → F) (hγ
     have hmul : ((u⁻¹ : Aˣ) : A) * ⟨c, hcA⟩ = 1 := by rw [← hu, Units.inv_mul]
     have hmul' : ((u⁻¹ : Aˣ) : L) * c = 1 := by
       have h := congrArg (fun a : A => (a : L)) hmul
-      simpa using h
+      exact h
     rw [← eq_inv_of_mul_eq_one_left hmul']
     exact ((u⁻¹ : Aˣ) : A).2
   have hcres : IsLocalRing.residue A ⟨c, hcA⟩ = 0 := (IsLocalRing.residue_eq_zero_iff _).mpr hcmax
@@ -507,7 +508,7 @@ private theorem exists_pow_mul_mem {q : ℕ} [Fact q.Prime] (hq : ((q : ℕ) : A
   refine ⟨M, ?_⟩
   have hcM : (c : AlgebraicClosure ℚ) ^ M = (d : AlgebraicClosure ℚ) * (a : AlgebraicClosure ℚ) := by
     have h := congrArg (fun x : A => (x : AlgebraicClosure ℚ)) ha
-    simpa using h
+    exact h
   have hrepr : ((c : AlgebraicClosure ℚ) • u) ^ M * f
       = (a : AlgebraicClosure ℚ) • (u ^ M * ((d : AlgebraicClosure ℚ) • f)) := by
     rw [smul_pow, hcM, mul_comm (d : AlgebraicClosure ℚ), mul_smul, smul_mul_assoc, smul_mul_assoc]
@@ -1069,7 +1070,7 @@ theorem mem₂_of_unit (R₁ R₂ : RegularProlongation A F Fb) (α : K →ₐ[L
       rw [this, map_zero]
     have hinv₂ : (α v)⁻¹ ∈ R₂.integers := (R₂.integers.mem_or_inv_mem (α v)).resolve_left h₂
     obtain ⟨b, hb⟩ := isUnit_iff_exists_inv.mp (R₁.isUnit_of_residue_ne_zero hr₁)
-    have hb' : (b : F) = (α v)⁻¹ := eq_inv_of_mul_eq_one_right (by simpa using congrArg Subtype.val hb)
+    have hb' : (b : F) = (α v)⁻¹ := eq_inv_of_mul_eq_one_right (congrArg Subtype.val hb)
     have hinv₁ : (α v)⁻¹ ∈ R₁.integers := hb' ▸ b.2
     have k₁ : α v⁻¹ ∈ R₁.integers := by rw [map_inv₀]; exact hinv₁
     have k₂ : α v⁻¹ ∈ R₂.integers := by rw [map_inv₀]; exact hinv₂
@@ -1079,7 +1080,7 @@ theorem mem₂_of_unit (R₁ R₂ : RegularProlongation A F Fb) (α : K →ₐ[L
       simp [map_inv₀, inv_mul_cancel₀ hv0]
     have hr₂' : R₂.residue ⟨α v⁻¹, k₂⟩ ≠ 0 := by rw [hres v⁻¹ k₁ k₂]; exact fun h => hr₁' (hφ0 _ h)
     obtain ⟨b₂, hb₂⟩ := isUnit_iff_exists_inv.mp (R₂.isUnit_of_residue_ne_zero hr₂')
-    have hb₂' : (b₂ : F) = (α v⁻¹)⁻¹ := eq_inv_of_mul_eq_one_right (by simpa using congrArg Subtype.val hb₂)
+    have hb₂' : (b₂ : F) = (α v⁻¹)⁻¹ := eq_inv_of_mul_eq_one_right (congrArg Subtype.val hb₂)
     apply h₂
     have : (α v⁻¹)⁻¹ = α v := by rw [map_inv₀, inv_inv]
     rw [← this, ← hb₂']

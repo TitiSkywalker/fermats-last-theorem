@@ -1,30 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Theorems.Thm_ModularCurve_IgusaCover_ramificationIndexAlong_incl_eq_of_ord_hasseRootFn_pow_igusaFunctionFieldX1C
-import Theorems.Thm_ModularCurve_hasseRootFn_pow_mem_and_finite_and_isSeparable_igusaFunctionFieldX1C
-import Theorems.Thm_ModularCurve_pow_twelve_mul_pow_sub_one_eq_of_coe_eq_hasseRootFn_pow
-import Theorems.Thm_ModularCurve_twelve_dvd_ord_of_coe_eq_div_of_ord_nonneg_x1FunctionFieldC
-import Theorems.Thm_ModularCurve_twelve_dvd_ord_sub_ord_of_coe_eq_div_of_ord_neg_x1FunctionFieldC
-import Theorems.Thm_ModularCurve_exists_separable_thetaL_jqModC_pow_mul_aeval_eq
-import Theorems.Thm_ModularCurve_mem_ssJSet_iff_eval_eq_zero_of_thetaL_pow_mul_aeval_eq
-import Theorems.Thm_ModularCurve_isRational_place_x1FunctionFieldC_of_isAlgClosed
-import Theorems.Thm_ModularCurve_exists_coe_eq_jqModC_and_transcendental_and_finiteDimensional_and_isSeparable_x1FunctionFieldC
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap_eq_evalAt_restrict
-import Theorems.Thm_AlgebraicCurve_Place_mem_and_evalAt_eq_iff_ord_sub_algebraMap_pos
-import Theorems.Thm_ModularCurve_zero_mem_ssJSet_of_lt_five
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Theorems.Thm_ModularCurve_IgusaCover_ramificationIndexAlong_incl_eq_of_ord_hasseRootFn_pow_igusaFunctionFieldX1C
+public import Theorems.Thm_ModularCurve_pow_twelve_mul_pow_sub_one_eq_of_coe_eq_hasseRootFn_pow
+public import Theorems.Thm_ModularCurve_twelve_dvd_ord_sub_ord_of_coe_eq_div_of_ord_neg_x1FunctionFieldC
+public import Theorems.Thm_ModularCurve_mem_ssJSet_iff_eval_eq_zero_of_thetaL_pow_mul_aeval_eq
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap_eq_evalAt_restrict
+public import Theorems.Thm_AlgebraicCurve_Place_mem_and_evalAt_eq_iff_ord_sub_algebraMap_pos
+public import Theorems.Thm_ModularCurve_zero_mem_ssJSet_of_lt_five
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ramificationIndex_igusaFunctionFieldX1C_eq_one_of_not_evalAt_mem_ssJSet
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField
 attribute [-instance] AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub
@@ -141,7 +135,7 @@ namespace UnramQAux
 theorem intSeriesC_pow (K : Type) [Field K] (q : PowerSeries ℤ) (n : ℕ) :
     intSeriesC K (q ^ n) = intSeriesC K q ^ n := by
   induction n with
-  | zero => simp [intSeriesC]
+  | zero => simp
   | succ n ih => rw [pow_succ, intSeriesC_mul, ih, pow_succ]
 
 theorem intSeriesC_X (K : Type) [Field K] : intSeriesC K PowerSeries.X = HahnSeries.single 1 1 := by
@@ -195,9 +189,9 @@ theorem one_mem_strictPeriods_Gamma1 (N : ℕ) :
     (1 : ℝ) ∈ ((Gamma1 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
   rw [Subgroup.mem_strictPeriods_iff]
   refine ⟨ModularGroup.T, ?_, ?_⟩
-  · exact (by rw [Gamma1_mem]; simp [ModularGroup.coe_T] : ModularGroup.T ∈ Gamma1 N)
+  · exact (by rw [Gamma1_mem]; simp : ModularGroup.T ∈ Gamma1 N)
   · ext i j
-    fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]
+    fin_cases i <;> fin_cases j <;> simp [ModularGroup.T]
 
 end UnramQAux
 
@@ -226,7 +220,7 @@ theorem ord_aeval_eq_mul_of_ord_neg [IsAlgClosed K] {J : F} (hJ : J ≠ 0) (hneg
     congr 1
     apply Multiset.map_congr rfl
     intro r _
-    simp [Function.comp]
+    simp
   have hfac_ne : ∀ g ∈ (Q.roots.map fun r => J - algebraMap K F r), g ≠ 0 := by
     intro g hg
     obtain ⟨r, -, rfl⟩ := Multiset.mem_map.mp hg
@@ -234,7 +228,7 @@ theorem ord_aeval_eq_mul_of_ord_neg [IsAlgClosed K] {J : F} (hJ : J ≠ 0) (hneg
   have hcard : Multiset.card Q.roots = Q.natDegree := (Polynomial.splits_iff_card_roots.mp (IsAlgClosed.splits Q))
   rw [haeval, ord_multiset_prod v _ hfac_ne, Multiset.map_map]
   have : (Q.roots.map (v.ord ∘ fun r => J - algebraMap K F r)) = Q.roots.map (fun _ => v.ord J) :=
-    Multiset.map_congr rfl (fun r _ => by simp [Function.comp, ord_sub_algebraMap_eq_of_ord_neg v hJ hneg r])
+    Multiset.map_congr rfl (fun r _ => by simp [ord_sub_algebraMap_eq_of_ord_neg v hJ hneg r])
   rw [this, Multiset.map_const', Multiset.sum_replicate, hcard, nsmul_eq_mul]
 
 theorem mem_iff_ord_nonneg' {f : F} (hf : f ≠ 0) : f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f := by
@@ -246,7 +240,7 @@ theorem mem_iff_ord_nonneg' {f : F} (hf : f ≠ 0) : f ∈ v.toValuationSubring 
     have h1 := v.ord_unit_smul_zpow u hϖ (n : ℤ)
     rw [zpow_natCast] at h1
     have h2 : f = ((u : ↥v.toValuationSubring) : F) * ((ϖ : F) ^ n) := by
-      have := congrArg Subtype.val hu; simpa using this
+      have := congrArg Subtype.val hu; exact this
     rw [h2, h1]; exact Int.natCast_nonneg n
   · intro h
     obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hϖ
@@ -305,7 +299,7 @@ theorem solution
   have hJc : ∀ a : Ω, J - algebraMap Ω ↥(ModularCurve.x1FunctionFieldC Ω M) a ≠ 0 := by
     intro a h0
     have h1 := congrArg (fun z : ↥(ModularCurve.x1FunctionFieldC Ω M) => (z : LaurentSeries Ω)) h0
-    simp only [AddSubgroupClass.coe_sub, ZeroMemClass.coe_zero] at h1
+    simp only [ZeroMemClass.coe_zero] at h1
     apply hjr a
     rw [← hJ]
     exact h1

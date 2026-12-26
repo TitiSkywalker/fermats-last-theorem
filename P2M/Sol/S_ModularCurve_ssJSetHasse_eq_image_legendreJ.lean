@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Definitions.Def_Polynomial_DeuringPolynomial
-import Definitions.Def_ModularCurve_LegendreJ
-import Theorems.Thm_WeierstrassCurve_isElliptic_legendreCurve_iff
-import Theorems.Thm_WeierstrassCurve_j_legendreCurve
-import Theorems.Thm_WeierstrassCurve_hasseInvariant_legendreCurve
-import Theorems.Thm_WeierstrassCurve_hasseInvariant_variableChange
-import Theorems.Thm_ModularCurve_exists_legendreJ_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Definitions.Def_Polynomial_DeuringPolynomial
+public import Definitions.Def_ModularCurve_LegendreJ
+public import Theorems.Thm_WeierstrassCurve_isElliptic_legendreCurve_iff
+public import Theorems.Thm_WeierstrassCurve_j_legendreCurve
+public import Theorems.Thm_WeierstrassCurve_hasseInvariant_legendreCurve
+public import Theorems.Thm_WeierstrassCurve_hasseInvariant_variableChange
+public import Theorems.Thm_ModularCurve_exists_legendreJ_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ssJSetHasse_eq_image_legendreJ
 
 set_option autoImplicit false
@@ -68,7 +73,7 @@ theorem two_ne_zero_of_charP_of_ne_two (K : Type*) [Field K] {q : ℕ} [hp : Fac
     rw [Ne, CharP.cast_eq_zero_iff K q]
     intro h
     exact hq2 ((Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_two).mp h)
-  simpa using this
+  exact this
 
 theorem exists_param_of_mem_ssJSetHasse {K : Type*} [Field K] [IsAlgClosed K] {q : ℕ}
     [hp : Fact q.Prime] [CharP K q] (hq2 : q ≠ 2) {j : K} (hj : j ∈ ssJSetHasse q K) :

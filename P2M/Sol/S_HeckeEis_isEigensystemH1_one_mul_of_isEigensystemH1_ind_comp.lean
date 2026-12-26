@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_exists_addMonoidHom_functional_cocycle_smul_heckeOperatorHom_mul_eq
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_exists_addMonoidHom_functional_cocycle_smul_heckeOperatorHom_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_isEigensystemH1_one_mul_of_isEigensystemH1_ind_comp
 
 set_option autoImplicit false
@@ -95,7 +99,7 @@ theorem toLin_smul_vec (g : GL2 q) (v : Fin 2 → ZMod q) :
     (Matrix.GeneralLinearGroup.toLin g) • v = (g : Matrix (Fin 2) (Fin 2) (ZMod q)).mulVec v := by
   show ((Matrix.GeneralLinearGroup.toLin g : LinearMap.GeneralLinearGroup (ZMod q) (Fin 2 → ZMod q)) :
       (Fin 2 → ZMod q) →ₗ[ZMod q] (Fin 2 → ZMod q)) v = _
-  simp [Matrix.GeneralLinearGroup.toLin, Matrix.toLin'_apply]
+  simp [Matrix.toLin'_apply]
 
 theorem mulVec_ne_zero (g : GL2 q) {v : Fin 2 → ZMod q} (hv : v ≠ 0) :
     (g : Matrix (Fin 2) (Fin 2) (ZMod q)).mulVec v ≠ 0 := by
@@ -116,7 +120,7 @@ theorem smul_basePt_eq_iff (g : GL2 q) : g • basePt q = basePt q ↔ (g : Matr
   constructor
   · rintro ⟨a, ha⟩
     have h0 := congrFun ha 0
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h0
+    simp [Matrix.mulVec, Fin.sum_univ_two] at h0
     exact h0.symm
   · intro h
     have hdet : ((g : Matrix (Fin 2) (Fin 2) (ZMod q)) 1 1) ≠ 0 := by
@@ -126,7 +130,7 @@ theorem smul_basePt_eq_iff (g : GL2 q) : g • basePt q = basePt q ↔ (g : Matr
         rw [Matrix.det_fin_two, h, h11]; ring
       exact (Matrix.isUnit_iff_isUnit_det _ |>.mp g.isUnit).ne_zero hd
     refine ⟨Units.mk0 _ hdet, funext fun i => ?_⟩
-    fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, h]
+    fin_cases i <;> simp [dotProduct, Fin.sum_univ_two, h]
 
 theorem evb_comp_ind_of_smul_eq (g : GL2 q) (hg : g • basePt q = basePt q) : evb q κ ∘ₗ (ind q κ g) = evb q κ := by
   refine LinearMap.ext fun f => ?_
@@ -146,7 +150,7 @@ theorem evb_aP (ℓ : ℕ) : evb q κ ∘ₗ aP q κ ℓ = (1 : κ) • evb q κ
   · rw [aP_of_ne q κ ℓ h]
     apply evb_comp_ind_of_smul_eq
     rw [smul_basePt_eq_iff]
-    simp [diagElem]
+    simp
   · rw [aP, dif_neg h]; rfl
 
 theorem isCompat_P (ℓ : ℕ) [NeZero ℓ] (hℓ : (ℓ : ZMod q) ≠ 0) : IsCompat N ℓ (rhoP N q κ) (aP q κ ℓ) := by
@@ -161,7 +165,7 @@ theorem isCompat_P (ℓ : ℕ) [NeZero ℓ] (hℓ : (ℓ : ZMod q) ≠ 0) : IsCo
   ext i j
   rw [Units.val_mul, Units.val_mul, red_val, red_val]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, diagElem, Matrix.map_apply, heckeConj, heckeConjSL, heckeConjMat, hk,
+    simp [Matrix.mul_apply, Fin.sum_univ_two, diagElem, Matrix.map_apply, heckeConjSL, heckeConjMat, hk,
       Int.mul_ediv_cancel_left _ (Int.natCast_ne_zero.mpr (NeZero.ne ℓ))] <;> ring
 
 end PermModule
@@ -234,7 +238,7 @@ theorem red_mulVec_basePt (γ : Gamma0 N) :
       ![(((γ : SL(2, ℤ)) 0 1 : ℤ) : ZMod q), (((γ : SL(2, ℤ)) 1 1 : ℤ) : ZMod q)] := by
   rw [red_val]
   funext i
-  fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply]
+  fin_cases i <;> simp [dotProduct, Fin.sum_univ_two, Matrix.map_apply]
 
 theorem exists_section (hqN : ¬ q ∣ N) : ∃ s : ProjLine q → Gamma0 N, ∀ x, red N q (s x) • basePt q = x := by
   classical

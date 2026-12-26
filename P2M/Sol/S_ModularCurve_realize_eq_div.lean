@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_realize_eq_div
 
 set_option autoImplicit false
@@ -48,5 +54,5 @@ theorem solution (N : ℕ) {k : ℤ}
   have hτeq : (g' : ℍ → ℂ) τ * (h : ℍ → ℂ) τ = (g : ℍ → ℂ) τ * (h' : ℍ → ℂ) τ := by
     have := congrArg (fun f : ModularForm (CongruenceSubgroup.Gamma0 N) (k' + k) => (f : ℍ → ℂ) τ)
       hAB
-    simpa [ModularForm.coe_mul, ModularForm.coe_mcast] using this
+    simpa [ModularForm.coe_mul] using this
   rw [div_eq_div_iff hτ' hτ, hτeq]

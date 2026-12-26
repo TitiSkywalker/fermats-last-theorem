@@ -1,10 +1,13 @@
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Theorems.Thm_EisensteinGeneral_LocalRam_integrable_twisted_smooth
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Theorems.Thm_EisensteinGeneral_LocalRam_integrable_twisted_smooth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalIntertwining_integrable_smoothAtom_and_integrable_weylShift_adicCompletion
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
@@ -91,7 +94,7 @@ private theorem integrable_atom
       ((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-(2 * s))‖ < 1 := by
     rw [MonoidHom.one_apply, Units.val_one, one_mul, Complex.norm_natCast_cpow_of_pos (by omega)]
     refine Real.rpow_lt_one_of_one_lt_of_neg hN ?_
-    simp only [Complex.neg_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero]
+    simp only [Complex.neg_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, sub_zero]
     linarith
   have h := EisensteinGeneral.LocalRam.integrable_twisted_smooth F v μ ϖ hϖ 1 1 le_rfl hχ m hm A hA B hB s hs'
     (1 : AddChar (v.adicCompletion F) ℂ) 0 (fun _ _ => AddChar.one_apply _) 0
@@ -245,7 +248,7 @@ theorem main
         rw [mem_O_iff, map_inv₀]
         exact inv_le_one_of_one_le₀ hvx.le
       rw [Set.indicator_of_notMem hxO, Set.indicator_of_mem (Set.mem_compl hxO), zero_add]
-      simp only [a, B2, Set.indicator_of_mem hxinv, Set.indicator_of_notMem (Set.notMem_compl_iff.mpr hxinv),
+      simp only [a, B2, Set.indicator_of_notMem (Set.notMem_compl_iff.mpr hxinv),
         add_zero]
 
   haveI := nhdsNE_zero_neBot F v
@@ -254,7 +257,7 @@ theorem main
         (fun y => (((LanglandsTunnell.TateLocal.modulus y : ℝ≥0) : ℝ) : ℂ) ^ (-(2 * s + 1)) * B2 y⁻¹) x := by
     have h0 : μ {(0 : v.adicCompletion F)} = 0 := measure_singleton 0
     refine (ae_iff.mpr (measure_mono_null (fun x hx => ?_) h0))
-    simp only [Set.mem_setOf_eq] at hx
+    simp only at hx
     by_contra hx0
     exact hx (hpt x hx0)
   exact h2.congr hae.symm

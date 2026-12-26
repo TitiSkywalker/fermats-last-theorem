@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Theorems.Thm_CuspidalType_exists_conj_eq_torus
-import Theorems.Thm_CuspidalType_mul_torus_eq_torus_mul_iff
-import Theorems.Thm_CuspidalType_eq_or_eq_pow_of_isConj_torus
-import Theorems.Thm_CuspidalType_exists_conj_torus_eq_torus_pow
-import Theorems.Thm_CuspidalType_not_isRoot_charpoly_torus
-import Theorems.Thm_CuspidalType_torus_injective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Theorems.Thm_CuspidalType_exists_conj_eq_torus
+public import Theorems.Thm_CuspidalType_mul_torus_eq_torus_mul_iff
+public import Theorems.Thm_CuspidalType_eq_or_eq_pow_of_isConj_torus
+public import Theorems.Thm_CuspidalType_exists_conj_torus_eq_torus_pow
+public import Theorems.Thm_CuspidalType_not_isRoot_charpoly_torus
+public import Theorems.Thm_CuspidalType_torus_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_NV3Arch_sum_elliptic_eq
 
 set_option autoImplicit false
@@ -92,7 +97,7 @@ theorem pow_q_ne_of_reg {α : (GaloisField q 2)ˣ} (hα : Reg q α) : α ^ q ≠
   apply hα
   apply mem_range_of_pow_q_eq q
   have := congrArg (fun u : (GaloisField q 2)ˣ => (u : GaloisField q 2)) h
-  simpa [Units.val_pow_eq_pow_val] using this
+  simpa using this
 
 omit [Fintype (GaloisField q 2)ˣ] in
 theorem reg_pow_q {α : (GaloisField q 2)ˣ} (hα : Reg q α) : Reg q (α ^ q) := by
@@ -203,11 +208,11 @@ theorem card_fibre [Fintype (GaloisField q 2)ˣ] {g : GL2 q} (hg : Ell q g) :
   rw [← card_fibre_torus q hα₀]
   refine Finset.card_bij' (fun p _ => (h₀ * p.1, p.2)) (fun p _ => (h₀⁻¹ * p.1, p.2)) ?_ ?_ ?_ ?_
   · rintro ⟨h, α⟩ hp
-    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_univ, true_and] at hp ⊢
+    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_univ] at hp ⊢
     refine ⟨hp.1, ?_⟩
     rw [← hconj, ← hp.2]; group
   · rintro ⟨h, α⟩ hp
-    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_univ, true_and] at hp ⊢
+    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_univ] at hp ⊢
     refine ⟨hp.1, ?_⟩
     have : g = h₀⁻¹ * torus q α₀ * h₀ := by rw [← hconj]; group
     rw [this, ← hp.2]; group

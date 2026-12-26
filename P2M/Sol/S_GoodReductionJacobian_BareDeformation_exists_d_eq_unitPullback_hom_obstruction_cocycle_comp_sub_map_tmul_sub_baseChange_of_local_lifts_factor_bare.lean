@@ -1,37 +1,39 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_GoodReductionJacobian_IsRegluingBy
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
-import Definitions.Def_Algebra_PointDerivations
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_isTangentCoordsOfPairAt_local_lifts_factor_bare
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_isTangentCoordsOfPairAt_comp_local_lifts_factor_bare
-import Theorems.Thm_AlgebraicGeometry_isClosedImmersion_and_surjective_and_isProper_of_isPullback_of_surjective
-import Theorems.Thm_Algebra_PointDerivations_exists_eq_and_map_eq_map_of_forall_apply_eq
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_pointDerivations_map_symm_map_rTensor_eq
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_comp_of_forall_apply_eq_pushPt_of_mul_maximalIdeal_eq_bot
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_add
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_comp_of_flat
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_isTangentCoordsOfPairAt
-import Theorems.Thm_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_ringEquiv_tensor_sections_baseChange_inter
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_unitPullback_apply_eq_sign_smul_of_ringEquiv_tensor_pin
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_factor_inf_of_local_lifts_factor_bare
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_map_restrictAlgHom_eq_presheaf_map_of_tmul_eq
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_GoodReductionJacobian_IsRegluingBy
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
+public import Definitions.Def_Algebra_PointDerivations
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_isTangentCoordsOfPairAt_local_lifts_factor_bare
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_isTangentCoordsOfPairAt_comp_local_lifts_factor_bare
+public import Theorems.Thm_AlgebraicGeometry_isClosedImmersion_and_surjective_and_isProper_of_isPullback_of_surjective
+public import Theorems.Thm_Algebra_PointDerivations_exists_eq_and_map_eq_map_of_forall_apply_eq
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_pointDerivations_map_symm_map_rTensor_eq
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_comp_of_forall_apply_eq_pushPt_of_mul_maximalIdeal_eq_bot
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_add
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_comp_of_flat
+public import Theorems.Thm_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_ringEquiv_tensor_sections_baseChange_inter
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_unitPullback_apply_eq_sign_smul_of_ringEquiv_tensor_pin
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_factor_inf_of_local_lifts_factor_bare
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_map_restrictAlgHom_eq_presheaf_map_of_tmul_eq
 
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_map_app_app_eq_map_app_of_specMap_comp_eq_of_local_lift_factor_bare
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_isTangentCoordsOfPairAt_local_lifts_untwist_bare
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_algHom_isTangentCoordsOfPairAt_regluing_of_local_lift_factor_bare
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_isTangentCoordsOfPairAt_comp_regluing_chart_of_comp_incl_bare
-import P2M.Util
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_map_app_app_eq_map_app_of_specMap_comp_eq_of_local_lift_factor_bare
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_isTangentCoordsOfPairAt_local_lifts_untwist_bare
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_algHom_isTangentCoordsOfPairAt_regluing_of_local_lift_factor_bare
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_exists_d_eq_unitPullback_hom_obstruction_cocycle_comp_sub_map_tmul_sub_baseChange_of_local_lifts_factor_bare
 
 set_option autoImplicit false
@@ -101,7 +103,7 @@ theorem sort_two_eq_one {α : Type} [LinearOrder α] (f : Fin 2 → α) (h : f 0
   rw [Tuple.eq_sort_iff]
   refine ⟨?_, ?_⟩
   · refine (Fin.strictMono_iff_lt_succ.2 (fun k => ?_)).monotone
-    fin_cases k; simpa using h
+    fin_cases k; exact h
   · intro i j hij hfij
     exfalso
     have hinj : Function.Injective f := fun a b hab => by
@@ -110,7 +112,7 @@ theorem sort_two_eq_one {α : Type} [LinearOrder α] (f : Fin 2 → α) (h : f 0
       · exact absurd hab (ne_of_lt h)
       · exact absurd hab (ne_of_gt h)
       · rfl
-    exact absurd (hinj (by simpa using hfij)) (ne_of_lt hij)
+    exact absurd (hinj (hfij)) (ne_of_lt hij)
 
 theorem sort_two_eq_swap {α : Type} [LinearOrder α] (f : Fin 2 → α) (h : f 1 < f 0) :
     Tuple.sort f = Equiv.swap 0 1 := by
@@ -118,7 +120,7 @@ theorem sort_two_eq_swap {α : Type} [LinearOrder α] (f : Fin 2 → α) (h : f 
   rw [Tuple.eq_sort_iff]
   refine ⟨?_, ?_⟩
   · refine (Fin.strictMono_iff_lt_succ.2 (fun k => ?_)).monotone
-    fin_cases k; simpa using h
+    fin_cases k; exact h
   · intro i j hij hfij
     exfalso
     have hinj : Function.Injective f := fun a b hab => by
@@ -1136,7 +1138,7 @@ theorem solution
     have hR : OModulePresheaf.unitPullback (πX := (pullback.snd D₀.f (specMap B (ResidueField B)))) (𝟙 (pullback D₀.f (specMap B (ResidueField B)))) (𝒱.baseChange D₀.f (ResidueField B)) (𝒰.baseChange D₀.f (ResidueField B)) lam₀' hl₀' 1 (c₀''.1 a ξ) s - OModulePresheaf.unitPullback (πX := (pullback.snd D₀.f (specMap B (ResidueField B)))) (𝟙 (pullback D₀.f (specMap B (ResidueField B)))) (𝒱.baseChange D₀.f (ResidueField B)) (𝒰.baseChange D₀.f (ResidueField B)) lam₀' hl₀' 1 (((Φ (Module.Dual (ResidueField B) V →ₗ[(ResidueField B)] ((OModulePresheaf.unit (pullback.snd D₀.f (specMap B (ResidueField B)))).cochain (𝒰.baseChange D₀.f (ResidueField B)) 1))).symm (TensorProduct.map θψ (LinearMap.id : (Module.Dual (ResidueField B) V →ₗ[(ResidueField B)] ((OModulePresheaf.unit (pullback.snd D₀.f (specMap B (ResidueField B)))).cochain (𝒰.baseChange D₀.f (ResidueField B)) 1)) →ₗ[(ResidueField B)] (Module.Dual (ResidueField B) V →ₗ[(ResidueField B)] ((OModulePresheaf.unit (pullback.snd D₀.f (specMap B (ResidueField B)))).cochain (𝒰.baseChange D₀.f (ResidueField B)) 1))) (Φ (Module.Dual (ResidueField B) V →ₗ[(ResidueField B)] ((OModulePresheaf.unit (pullback.snd D₀.f (specMap B (ResidueField B)))).cochain (𝒰.baseChange D₀.f (ResidueField B)) 1)) c₀'))).1 a ξ) s - OModulePresheaf.unitPullback (πX := (pullback.snd D₀.f (specMap B (ResidueField B)))) ψ' (𝒱.baseChange D₀.f (ResidueField B)) (𝒰.baseChange D₀.f (ResidueField B)) lam₀ hl₀ 1 (c₀.1 a ξ) s =
         OModulePresheaf.unitPullback (πX := (pullback.snd D₀.f (specMap B (ResidueField B)))) (𝟙 (pullback D₀.f (specMap B (ResidueField B)))) (𝒱.baseChange D₀.f (ResidueField B)) (𝒰.baseChange D₀.f (ResidueField B)) lam₀' hl₀' 1 (c₀''.1 a ξ) s - (OModulePresheaf.unitPullback (πX := (pullback.snd D₀.f (specMap B (ResidueField B)))) ψ' (𝒱.baseChange D₀.f (ResidueField B)) (𝒰.baseChange D₀.f (ResidueField B)) lam₀ hl₀ 1 (c₀.1 a ξ) s + OModulePresheaf.unitPullback (πX := (pullback.snd D₀.f (specMap B (ResidueField B)))) (𝟙 (pullback D₀.f (specMap B (ResidueField B)))) (𝒱.baseChange D₀.f (ResidueField B)) (𝒰.baseChange D₀.f (ResidueField B)) lam₀' hl₀' 1 (((Φ (Module.Dual (ResidueField B) V →ₗ[(ResidueField B)] ((OModulePresheaf.unit (pullback.snd D₀.f (specMap B (ResidueField B)))).cochain (𝒰.baseChange D₀.f (ResidueField B)) 1))).symm (TensorProduct.map θψ (LinearMap.id : (Module.Dual (ResidueField B) V →ₗ[(ResidueField B)] ((OModulePresheaf.unit (pullback.snd D₀.f (specMap B (ResidueField B)))).cochain (𝒰.baseChange D₀.f (ResidueField B)) 1)) →ₗ[(ResidueField B)] (Module.Dual (ResidueField B) V →ₗ[(ResidueField B)] ((OModulePresheaf.unit (pullback.snd D₀.f (specMap B (ResidueField B)))).cochain (𝒰.baseChange D₀.f (ResidueField B)) 1))) (Φ (Module.Dual (ResidueField B) V →ₗ[(ResidueField B)] ((OModulePresheaf.unit (pullback.snd D₀.f (specMap B (ResidueField B)))).cochain (𝒰.baseChange D₀.f (ResidueField B)) 1)) c₀'))).1 a ξ) s) := by abel
     rw [hEres1, hEres0, hR, hRe, hMe, eq_sub_of_add_eq' hσsum]
-    simp only [Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_smul, neg_smul, one_zsmul, neg_one_zsmul]
+    simp only [Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_smul, one_zsmul, neg_one_zsmul]
     abel
   funext s
   rw [OModulePresheaf.d_apply, Fin.sum_univ_two, Pi.sub_apply, Pi.sub_apply]

@@ -1,34 +1,33 @@
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
-import Definitions.Def_ModularCurve_WeierstrassH1Pow
+module
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
+public import Definitions.Def_ModularCurve_WeierstrassH1Pow
 
-import Theorems.Thm_ModularCurve_isLevelPStructure_tateBase_cuspData_neg_of_dvd
-import Theorems.Thm_ModularCurve_IsLevelPStructure_variableChange
-import Theorems.Thm_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
-import Theorems.Thm_ModularCurve_indepElt_eq_zero_iff_mem_zmultiples
-import Theorems.Thm_ModularCurve_nonToricPoint_inv_tsub
-import Theorems.Thm_ModularCurve_toricPoint_add_nonToricPoint_of_charZero
-import Theorems.Thm_ModularCurve_toricPoint_add_toricPoint_tateBase_of_charZero
-import P2M.Util
+public import Theorems.Thm_ModularCurve_isLevelPStructure_tateBase_cuspData_neg_of_dvd
+public import Theorems.Thm_ModularCurve_IsLevelPStructure_variableChange
+public import Theorems.Thm_ModularCurve_nonToricPoint_inv_tsub
+public import Theorems.Thm_ModularCurve_toricPoint_add_nonToricPoint_of_charZero
+public import Theorems.Thm_ModularCurve_toricPoint_add_toricPoint_tateBase_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_torsion_basis_of_map_eq_variableChange_tateBase_cuspData_of_mul_eq
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero TateCurve.tateTorsionPoint_zero_zero WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero
@@ -332,10 +331,10 @@ theorem solution
     interval_cases a <;> interval_cases b
     · exact ⟨rfl, rfl⟩
     · exfalso
-      simp only [Nat.cast_zero, zero_smul, Nat.cast_one, one_smul, zero_add] at hab
+      simp only [zero_smul, Nat.cast_one, one_smul, zero_add] at hab
       exact WeierstrassCurve.Affine.Point.some_ne_zero _ hab
     · exfalso
-      simp only [Nat.cast_zero, zero_smul, Nat.cast_one, one_smul, add_zero] at hab
+      simp only [Nat.cast_zero, Nat.cast_one, one_smul, add_zero] at hab
       exact WeierstrassCurve.Affine.Point.some_ne_zero _ hab
     · exfalso
       simp only [Nat.cast_one, one_smul] at hab

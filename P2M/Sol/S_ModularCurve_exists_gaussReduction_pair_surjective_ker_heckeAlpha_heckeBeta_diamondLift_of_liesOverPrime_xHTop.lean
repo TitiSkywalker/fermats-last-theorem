@@ -1,18 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
-import Theorems.Thm_ModularCurve_heckeDiamondInputsHAll
-import Theorems.Thm_ModularCurve_exists_monoidHom_gamma0_algEquiv_qExpFunctionFieldC_zmod
-import Theorems.Thm_ModularCurve_exists_monoidHom_gamma0_algEquiv_qExpFunctionFieldC_gammaH
-import Theorems.Thm_ModularCurve_diamondAutHBar_apply_coeffEmb_eq_coeffEmb_ringAut_apply
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_ModularCurve_finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_qExpFunctionFieldC_eq_index_of_gamma1_le_of_le_gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_heckeDiamondInputsHAll
+public import Theorems.Thm_ModularCurve_exists_monoidHom_gamma0_algEquiv_qExpFunctionFieldC_zmod
+public import Theorems.Thm_ModularCurve_exists_monoidHom_gamma0_algEquiv_qExpFunctionFieldC_gammaH
+public import Theorems.Thm_ModularCurve_diamondAutHBar_apply_coeffEmb_eq_coeffEmb_ringAut_apply
+public import Theorems.Thm_ModularCurve_finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_qExpFunctionFieldC_eq_index_of_gamma1_le_of_le_gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_gaussReduction_pair_surjective_ker_heckeAlpha_heckeBeta_diamondLift_of_liesOverPrime_xHTop
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve
 attribute [-instance] WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4
@@ -92,7 +94,7 @@ theorem redL_eq_div (f : ↥W) {x y : PowerSeries ↥A} (hy : y.map (residue ↥
 
 theorem redL_one : redL hW 1 = 1 := by
   have h : (((1 : ↥W) : ↥F) : LaurentSeries L) * upL A 1 = upL A 1 := by
-    simp [upL]
+    simp
   have := redL_spec hW 1 (y := 1) (by simp) h
   simpa [dn] using this
 
@@ -397,7 +399,7 @@ theorem linearIndependent_of_linearIndependent_redL {m : ℕ} (v : Fin m → ↥
   have hdc : ∀ i, aeval jL (R i) = D * ((c i : ↥(IntermediateField.adjoin (AlgebraicClosure ℚ) {jL})) : LaurentSeries (AlgebraicClosure ℚ)) := by
     intro i
     by_cases h0 : s i = 0
-    · simp only [R, if_pos h0, map_zero]
+    · simp only [R, if_pos h0]
       rw [hrs i, h0, map_zero, div_zero, mul_zero]
     · simp only [R, if_neg h0, map_mul, map_prod]
       rw [hrs i, show D = aeval jL (s' i) * ∏ k ∈ Finset.univ.erase i, aeval jL (s' k) from
@@ -481,7 +483,7 @@ theorem linearIndependent_of_linearIndependent_redL {m : ℕ} (v : Fin m → ↥
   let P : Fin m → Polynomial (ResidueField ↥A) := fun i => ∑ k ∈ Finset.range B, monomial k (residue ↥A (b i k))
   have hP : ∀ i, redL hW (t i) = aeval jκ (P i) := by
     intro i
-    simp only [t, P, map_sum]
+    simp only [P, map_sum]
     rw [show redL hW (∑ k ∈ Finset.range B, constHom A hW (b i k) * jW ^ k) =
         ∑ k ∈ Finset.range B, redL hW (constHom A hW (b i k) * jW ^ k) from map_sum (redHom hW) _ _]
     refine Finset.sum_congr rfl fun k _ => ?_

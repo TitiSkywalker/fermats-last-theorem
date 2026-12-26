@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_exists_local_coboundary_of_smallExtension_of_monogenic_fibre
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_exists_local_coboundary_of_smallExtension_of_monogenic_fibre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

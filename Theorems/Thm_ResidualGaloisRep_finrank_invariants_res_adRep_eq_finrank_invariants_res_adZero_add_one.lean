@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import P2M.Util
-import P2M.Sol.S_ResidualGaloisRep_finrank_invariants_res_adRep_eq_finrank_invariants_res_adZero_add_one
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import P2M.Util
+public import P2M.Sol.S_ResidualGaloisRep_finrank_invariants_res_adRep_eq_finrank_invariants_res_adZero_add_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_modularForm_eq_tsum_of_discreteTopology
 
 set_option autoImplicit false
@@ -104,7 +110,7 @@ theorem det_restrictScalars_toSpanSingleton (μ : ℂ) :
       LinearMap.restrictScalars ℝ ((ContinuousLinearMap.toSpanSingleton ℂ μ : ℂ →ₗ[ℂ] ℂ)) := rfl
   rw [ContinuousLinearMap.det, h1, LinearMap.det_restrictScalars]
   have h2 : (ContinuousLinearMap.toSpanSingleton ℂ μ : ℂ →ₗ[ℂ] ℂ) = μ • LinearMap.id := by
-    ext x; simp [mul_comm]
+    ext x; simp
   rw [h2, LinearMap.det_smul, LinearMap.det_id, mul_one, Module.finrank_self, pow_one,
     Algebra.norm_complex_apply, Complex.normSq_eq_norm_sq]
 
@@ -203,16 +209,16 @@ theorem norm_coeff_mul_im_le {g : GL (Fin 2) ℝ} (hg : Matrix.GeneralLinearGrou
     have ha : ((g : Matrix (Fin 2) (Fin 2) ℝ) 0 0 * z.im) ^ 2 ≤ Complex.normSq (num g z) := by
       rw [Complex.normSq_apply]
       have : (num g z).im = (g : Matrix (Fin 2) (Fin 2) ℝ) 0 0 * z.im := by simp [num]
-      rw [← this]; nlinarith [sq_nonneg (num g z).re]
+      rw [← this]; linarith [sq_nonneg (num g z).re]
     have hc : ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 0 * z.im) ^ 2 ≤ Complex.normSq (denom g z) := by
       rw [Complex.normSq_apply]
       have : (denom g z).im = (g : Matrix (Fin 2) (Fin 2) ℝ) 1 0 * z.im := by simp [denom]
-      rw [← this]; nlinarith [sq_nonneg (denom g z).re]
+      rw [← this]; linarith [sq_nonneg (denom g z).re]
     have hn : Complex.normSq (((g : Matrix (Fin 2) (Fin 2) ℝ) 0 0 : ℂ) + Complex.I * ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 0 : ℂ)) =
         (g : Matrix (Fin 2) (Fin 2) ℝ) 0 0 ^ 2 + (g : Matrix (Fin 2) (Fin 2) ℝ) 1 0 ^ 2 := by
       simp [Complex.normSq_apply]; ring
     rw [hn]
-    nlinarith [hz.le]
+    linarith [hz.le]
   have h0 : 0 ≤ ‖(((g : Matrix (Fin 2) (Fin 2) ℝ) 0 0 : ℂ) + Complex.I * ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 0 : ℂ))‖ * z.im :=
     mul_nonneg (norm_nonneg _) hz.le
   exact (pow_le_pow_iff_left₀ h0 (norm_nonneg _) two_ne_zero).1 hsq
@@ -236,8 +242,8 @@ theorem norm_add_I_bound {z : ℂ} (hz : 0 < z.im) :
   have h1 : 1 + ‖z‖ ^ 2 ≤ ‖z + Complex.I‖ ^ 2 := by
     rw [Complex.sq_norm, Complex.sq_norm, Complex.normSq_apply, Complex.normSq_apply]
     simp only [Complex.add_re, Complex.add_im, Complex.I_re, Complex.I_im, add_zero]
-    nlinarith [hz.le]
-  have h2 : (1 + ‖z‖) ^ 2 ≤ 2 * (1 + ‖z‖ ^ 2) := by nlinarith [sq_nonneg (1 - ‖z‖), norm_nonneg z]
+    linarith [hz.le]
+  have h2 : (1 + ‖z‖) ^ 2 ≤ 2 * (1 + ‖z‖ ^ 2) := by linarith [sq_nonneg (1 - ‖z‖), norm_nonneg z]
   have h3 : 0 < 1 + ‖z‖ := by positivity
   have h5 : (1 + ‖z‖) ^ 2 / 2 ≤ ‖z + Complex.I‖ ^ 2 := by linarith
   have h6 : 0 < (1 + ‖z‖) ^ 2 / 2 := by positivity
@@ -245,8 +251,7 @@ theorem norm_add_I_bound {z : ℂ} (hz : 0 < z.im) :
   have h7 : ((1 + ‖z‖) ^ 2 / 2) ^ 2 ≤ (‖z + Complex.I‖ ^ 2) ^ 2 := pow_le_pow_left₀ h6.le h5 2
   have h8 : 0 < ((1 + ‖z‖) ^ 2 / 2) ^ 2 := by positivity
   calc (‖z + Complex.I‖ ^ 4)⁻¹ = ((‖z + Complex.I‖ ^ 2) ^ 2)⁻¹ := by ring
-    _ ≤ (((1 + ‖z‖) ^ 2 / 2) ^ 2)⁻¹ := by
-        exact inv_anti₀ h8 h7
+    _ ≤ (((1 + ‖z‖) ^ 2 / 2) ^ 2)⁻¹ := inv_anti₀ h8 h7
     _ = 4 * ((1 + ‖z‖) ^ 4)⁻¹ := by field_simp; ring
 
 theorem lintegral_upperHalf_lt_top :
@@ -332,7 +337,7 @@ theorem isCompact_det_one_bounded (R : ℝ) :
       exact Units.ext rfl
     · rintro ⟨m, rfl⟩
       refine ⟨Units.ext ?_, m.2.2⟩
-      simp only [Matrix.GeneralLinearGroup.val_det_apply, Units.val_one]
+      simp only [Matrix.GeneralLinearGroup.val_det_apply]
       exact m.2.1
   rw [himage]
   haveI : CompactSpace C' := isCompact_iff_compactSpace.1 hC'cpt
@@ -483,11 +488,10 @@ theorem local_majorant {Γ : Subgroup (GL (Fin 2) ℝ)} [hΓ : DiscreteTopology 
   set r : ℝ := z₀.im / 4 with hr
   have hr0 : 0 < r := by rw [hr]; positivity
   set B : Set ℂ := Metric.ball z₀ r with hB
-  have him_sub : ∀ z : ℂ, |z.im - z₀.im| ≤ ‖z - z₀‖ := fun z => by
-    simpa using Complex.abs_im_le_norm (z - z₀)
+  have him_sub : ∀ z : ℂ, |z.im - z₀.im| ≤ ‖z - z₀‖ := fun z => Complex.abs_im_le_norm (z - z₀)
   have hBim : ∀ z ∈ B, z₀.im / 2 < z.im ∧ ‖z - z₀‖ < r := by
     intro z hz
-    have hd : ‖z - z₀‖ < r := by simpa [hB, Metric.mem_ball, dist_eq_norm] using hz
+    have hd : ‖z - z₀‖ < r := by simpa [hB, dist_eq_norm] using hz
     have := him_sub z
     refine ⟨?_, hd⟩
     have : -(z₀.im / 4) < z.im - z₀.im := by

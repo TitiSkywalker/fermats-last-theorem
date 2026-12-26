@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_sum_single_mul_coeffEmb_of_mem_laurentBaseChange
 
 set_option autoImplicit false
@@ -46,8 +52,7 @@ theorem C_mem_M (c : L) : (HahnSeries.C c : LaurentSeries L) ∈ M L F₀ b := b
   rw [Algebra.smul_def, map_mul, C_ratCast L F₀, ← Algebra.smul_def]
   exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
 
-theorem one_mem_M : (1 : LaurentSeries L) ∈ M L F₀ b := by
-  simpa using C_mem_M L F₀ b 1
+theorem one_mem_M : (1 : LaurentSeries L) ∈ M L F₀ b := C_mem_M L F₀ b 1
 
 theorem mul_mem_M (x y : LaurentSeries L) (hx : x ∈ M L F₀ b) (hy : y ∈ M L F₀ b) :
     x * y ∈ M L F₀ b := by

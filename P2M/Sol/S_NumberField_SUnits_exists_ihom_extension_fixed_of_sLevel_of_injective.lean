@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_NumberField_SUnitsModule
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Theorems.Thm_IntermediateField_isUnramifiedOutside_sup_adjoin_of_pow_eq
-import Theorems.Thm_NumberField_SUnits_algebraMap_mem_and_inv_mem_of_mem_sUnits_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_NumberField_SUnitsModule
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Theorems.Thm_IntermediateField_isUnramifiedOutside_sup_adjoin_of_pow_eq
+public import Theorems.Thm_NumberField_SUnits_algebraMap_mem_and_inv_mem_of_mem_sUnits_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_SUnits_exists_ihom_extension_fixed_of_sLevel_of_injective
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
@@ -91,7 +96,7 @@ theorem solution
     intro x
     have h1 : ψ (p • x) = ιE (φ (rOf x)) := by rw [← hrOf]; exact hψ (rOf x)
     have h2 := congrArg (fun a => ((Additive.toMul a : Kˣ) : K)) h1
-    simp only [map_nsmul, toMul_nsmul, Units.val_pow_eq_pow_val, hιE, Units.coe_map, MonoidHom.coe_coe] at h2
+    simp only [map_nsmul, toMul_nsmul, Units.val_pow_eq_pow_val, hιE, MonoidHom.coe_coe] at h2
     exact h2
   have hxS : ∀ x, ∀ q : Nat.Primes, q ∉ S → ∀ Av : ValuationSubring K, Av.LiesOverPrime (q : ℕ) →
       algebraMap ↥F K (u x : ↥F) ∈ Av ∧ (algebraMap ↥F K (u x : ↥F))⁻¹ ∈ Av := fun x q hq Av hAv =>

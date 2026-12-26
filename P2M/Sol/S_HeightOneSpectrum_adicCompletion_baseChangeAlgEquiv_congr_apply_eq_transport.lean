@@ -1,6 +1,12 @@
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_NumberField_PlaceTransport
-import P2M.Util
+module
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_NumberField_PlaceTransport
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeightOneSpectrum_adicCompletion_baseChangeAlgEquiv_congr_apply_eq_transport
 
 set_option autoImplicit false
@@ -17,7 +23,7 @@ theorem transport_algebraMap {w w' : HeightOneSpectrum (𝓞 L)} (h : σ • w =
     NumberField.PlaceTransport.transport σ h (algebraMap L (w.adicCompletion L) ℓ) =
       algebraMap L (w'.adicCompletion L) (σ ℓ) := by
   rw [HeightOneSpectrum.algebraMap_adicCompletion, HeightOneSpectrum.algebraMap_adicCompletion]
-  simp only [Function.comp_apply, Algebra.algebraMap_self, RingHom.id_apply]
+  simp only [Algebra.algebraMap_self, RingHom.id_apply]
   exact NumberField.PlaceTransport.transport_coe σ h ((WithVal.equiv (w.valuation L)).symm ℓ)
 
 theorem transport_algebraMap_adicCompletion (w w' : v.Extension (𝓞 L)) (h : σ • w.1 = w'.1)
@@ -39,7 +45,7 @@ theorem transport_algebraMap_adicCompletion (w w' : v.Extension (𝓞 L)) (h : �
   rw [HeightOneSpectrum.Extension.adicCompletionSemialgHom_coe, HeightOneSpectrum.Extension.adicCompletionSemialgHom_coe]
   have e1 := transport_algebraMap K L σ h (algebraMap K L a.ofVal)
   rw [HeightOneSpectrum.algebraMap_adicCompletion, HeightOneSpectrum.algebraMap_adicCompletion] at e1
-  simp only [Function.comp_apply, Algebra.algebraMap_self, RingHom.id_apply, AlgEquiv.commutes] at e1
+  simp only [Algebra.algebraMap_self, RingHom.id_apply, AlgEquiv.commutes] at e1
   exact e1
 
 end S3bAux

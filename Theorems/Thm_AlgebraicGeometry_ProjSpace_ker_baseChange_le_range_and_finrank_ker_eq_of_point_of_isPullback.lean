@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
-import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_ProjSpace_ker_baseChange_le_range_and_finrank_ker_eq_of_point_of_isPullback
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
+public import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_ProjSpace_ker_baseChange_le_range_and_finrank_ker_eq_of_point_of_isPullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

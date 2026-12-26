@@ -1,24 +1,23 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Theorems.Thm_ModularCurve_FullLevel_klevel_nodeCore_nodeCharts_hasseGerm_nodeCentre_of_affineChart_poles_hasse_commonChart_nodes_igusaSep_of_eq_two_of_dvd
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_residue_eq_zero_and_ord_residue_eq_and_ord_residue_smul_eq_neg_of_eq_mul_V_pow
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_ord_residue_nonneg_of_degreeOn_of_forall_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_mem_nonunit_ord_residue_eq_zero_of_ne_centre
-import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-import Theorems.Thm_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
-import Theorems.Thm_ModularCurve_FullLevel_supersingularProlongation_ends_residueDiscs_cover_of_affineChart_poles_hasse_commonChart_nodes_of_eq_two_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_ord_nonneg_of_ord_jBar_nonneg_of_coe_eq_jqNModC
-import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Theorems.Thm_ModularCurve_FullLevel_klevel_nodeCore_nodeCharts_hasseGerm_nodeCentre_of_affineChart_poles_hasse_commonChart_nodes_igusaSep_of_eq_two_of_dvd
+public import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_residue_eq_zero_and_ord_residue_eq_and_ord_residue_smul_eq_neg_of_eq_mul_V_pow
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_ord_residue_nonneg_of_degreeOn_of_forall_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_mem_nonunit_ord_residue_eq_zero_of_ne_centre
+public import Theorems.Thm_ModularCurve_FullLevel_supersingularProlongation_ends_residueDiscs_cover_of_affineChart_poles_hasse_commonChart_nodes_of_eq_two_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_ord_nonneg_of_ord_jBar_nonneg_of_coe_eq_jqNModC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_klevel_nodePresentations_nodeCharts_hasseJ_of_affineChart_poles_hasse_commonChart_nodes_igusaSep_of_eq_two_of_dvd
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular instTopologicallyFGOfFiniteType CuspForm.GammaH_finiteIndex AlgebraicCurve.GaussReduction.isLocalHom_constToGauss
@@ -92,7 +91,7 @@ theorem NLGlue.mem_inv_of_isUnit {K : Type*} [Field K] (S : ValuationSubring K) 
   have h1 : (((u⁻¹ : (↥S)ˣ) : ↥S) : K) * x = 1 := by
     have := congrArg Subtype.val (u.inv_mul)
     rw [hu] at this
-    simpa using this
+    exact this
   have : (((u⁻¹ : (↥S)ˣ) : ↥S) : K) = x⁻¹ := eq_inv_of_mul_eq_one_left h1
   exact this ▸ ((u⁻¹ : (↥S)ˣ) : ↥S).2
 
@@ -724,7 +723,7 @@ theorem solution
       obtain ⟨c, hc⟩ := hOb18
       refine isUnit_iff_exists_inv.mpr ⟨⟨((c : ↥F₀) : ↥(fieldBar q M')), hO'mk _ c.2⟩, Subtype.ext ?_⟩
       have := congrArg (fun z : ↥O => ((z : ↥F₀) : ↥(fieldBar q M'))) hc
-      simpa using this
+      exact this
     have hunitO' : ∀ (b : ↥F₀) (hb : b ∈ O) (hb' : (b : ↥(fieldBar q M')) ∈ O'), IsUnit (⟨(b : ↥(fieldBar q M')), hb'⟩ : ↥O') → IsUnit (⟨b, hb⟩ : ↥O) := by
       intro b hb hb' hu
       have hOb19 := isUnit_iff_exists_inv.mp hu
@@ -781,7 +780,7 @@ theorem solution
         · intro hh'
           exact hunitO h (b313 h hh).2 (hhu _)
         · have := congrArg (fun z : ↥F₀ => (z : ↥(fieldBar q M'))) hfh
-          simpa using this
+          exact this
       · rintro ⟨g, h, hg, hh, hhu, hfh⟩
         have hOb26 := (hmemBx' g).mp hg
         obtain ⟨g₀, hg₀, rfl⟩ := hOb26
@@ -792,7 +791,7 @@ theorem solution
         have hh0 : (h₀ : ↥(fieldBar q M')) ≠ 0 := by
           intro h0; apply not_isUnit_zero (M₀ := ↥O)
           have : (⟨h₀, hh₀O⟩ : ↥O) = 0 := by
-            apply Subtype.ext; apply hinjF; simpa using h0
+            apply Subtype.ext; apply hinjF; exact h0
           exact this ▸ hh₀u
         have hf : f = ((g₀ * h₀⁻¹ : ↥F₀) : ↥(fieldBar q M')) := by
           push_cast; rw [eq_mul_inv_iff_mul_eq₀ hh0]; exact hfh

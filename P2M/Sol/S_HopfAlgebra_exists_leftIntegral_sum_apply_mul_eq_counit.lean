@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_leftIntegral_sum_apply_mul_eq_counit
 
 set_option autoImplicit false
@@ -25,8 +31,7 @@ theorem toConv_includeLeft_comp_antipode_mul_toConv_includeLeft :
         * toConv (Algebra.TensorProduct.includeLeft : A →ₐ[R] A ⊗[R] A).toLinearMap
       = (1 : WithConv (A →ₗ[R] A ⊗[R] A)) := by
   refine WithConv.ext (LinearMap.ext fun a => ?_)
-  simp only [LinearMap.convMul_def, LinearMap.convOne_def, WithConv.ofConv_toConv,
-    LinearMap.comp_apply, Algebra.linearMap_apply]
+  simp only [LinearMap.convMul_def, LinearMap.convOne_def, LinearMap.comp_apply, Algebra.linearMap_apply]
   rw [← (ℛ R a).eq]
   simp only [map_sum, TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.comp_apply,
     AlgHom.toLinearMap_apply, Algebra.TensorProduct.includeLeft_apply,
@@ -39,8 +44,7 @@ theorem toConv_includeRight_comp_antipode_mul_toConv_includeRight :
         * toConv (Algebra.TensorProduct.includeRight : A →ₐ[R] A ⊗[R] A).toLinearMap
       = (1 : WithConv (A →ₗ[R] A ⊗[R] A)) := by
   refine WithConv.ext (LinearMap.ext fun a => ?_)
-  simp only [LinearMap.convMul_def, LinearMap.convOne_def, WithConv.ofConv_toConv,
-    LinearMap.comp_apply, Algebra.linearMap_apply]
+  simp only [LinearMap.convMul_def, LinearMap.convOne_def, LinearMap.comp_apply, Algebra.linearMap_apply]
   rw [← (ℛ R a).eq]
   simp only [map_sum, TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.comp_apply,
     AlgHom.toLinearMap_apply, Algebra.TensorProduct.includeRight_apply,
@@ -53,7 +57,7 @@ theorem toConv_includeLeft_mul_toConv_includeRight :
         * toConv (Algebra.TensorProduct.includeRight : A →ₐ[R] A ⊗[R] A).toLinearMap
       = toConv (comul : A →ₗ[R] A ⊗[R] A) := by
   refine WithConv.ext (LinearMap.ext fun a => ?_)
-  simp only [LinearMap.convMul_def, WithConv.ofConv_toConv, LinearMap.comp_apply]
+  simp only [LinearMap.convMul_def, LinearMap.comp_apply]
   rw [← (ℛ R a).eq]
   simp only [map_sum, TensorProduct.map_tmul, LinearMap.mul'_apply, AlgHom.toLinearMap_apply,
     Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.includeRight_apply,
@@ -66,7 +70,7 @@ theorem toConv_includeRight_comp_antipode_mul_toConv_includeLeft_comp_antipode :
       = toConv ((TensorProduct.comm R A A).toLinearMap
           ∘ₗ TensorProduct.map (antipode R) (antipode R) ∘ₗ comul) := by
   refine WithConv.ext (LinearMap.ext fun a => ?_)
-  simp only [LinearMap.convMul_def, WithConv.ofConv_toConv, LinearMap.comp_apply]
+  simp only [LinearMap.convMul_def, LinearMap.comp_apply]
   rw [← (ℛ R a).eq]
   simp only [map_sum, TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.comp_apply,
     AlgHom.toLinearMap_apply, Algebra.TensorProduct.includeLeft_apply,
@@ -90,8 +94,7 @@ theorem toConv_comul_mul_toConv_comul_comp_antipode :
         * toConv (comul ∘ₗ antipode R : A →ₗ[R] A ⊗[R] A)
       = (1 : WithConv (A →ₗ[R] A ⊗[R] A)) := by
   refine WithConv.ext (LinearMap.ext fun a => ?_)
-  simp only [LinearMap.convMul_def, LinearMap.convOne_def, WithConv.ofConv_toConv,
-    LinearMap.comp_apply, Algebra.linearMap_apply]
+  simp only [LinearMap.convMul_def, LinearMap.convOne_def, LinearMap.comp_apply, Algebra.linearMap_apply]
   rw [← (ℛ R a).eq]
   simp only [map_sum, TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.comp_apply,
     ← Bialgebra.comul_mul]
@@ -278,7 +281,7 @@ theorem coinvProjAux_mem_coinvariants (R : RightHopfModule ρ) (m : M) :
   have step2 : (ρ.rTensor H) (ρ m)
       = (TensorProduct.assoc k M H H).symm
           ((Coalgebra.comul (R := k) (A := H)).lTensor M (ρ m)) := by
-    have := LinearMap.congr_fun R.coaction_coassoc m; simpa using this
+    have := LinearMap.congr_fun R.coaction_coassoc m; exact this
 
   have step3 : ∀ (n : M) (h : H),
       Φ ((TensorProduct.assoc k M H H).symm (n ⊗ₜ[k] Coalgebra.comul h))
@@ -290,7 +293,7 @@ theorem coinvProjAux_mem_coinvariants (R : RightHopfModule ρ) (m : M) :
           = chi (k := k) n ((Coalgebra.comul (R := k) (A := H)).lTensor H z) := by
       intro z
       induction z with
-      | zero => simp [hΦ]
+      | zero => simp
       | add x y hx hy =>
           simp only [TensorProduct.tmul_add, map_add] at *; rw [hx, hy]
       | tmul g h' =>
@@ -344,7 +347,7 @@ theorem coinvProjAux_mem_coinvariants (R : RightHopfModule ρ) (m : M) :
   rw [step1, step2]
   simp only [coinvProjAux, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
   induction ρ m with
-  | zero => simp [hΦ]
+  | zero => simp
   | add x y hx hy => simp only [map_add, TensorProduct.add_tmul] at *; rw [hx, hy]
   | tmul n h =>
       simp only [LinearMap.lTensor_tmul, step3, TensorProduct.comm_tmul,
@@ -379,14 +382,14 @@ theorem actMap_invActMap (R : RightHopfModule ρ) (m : M) :
                 ∘ₗ (TensorProduct.comm k M H).toLinearMap).rTensor H)
               ((ρ.rTensor H) (ρ m)) from by
         simp only [coinvProjAux, LinearMap.rTensor_comp, LinearMap.comp_apply]]
-    congr 1; have := LinearMap.congr_fun R.coaction_coassoc m; simpa using this
+    congr 1; have := LinearMap.congr_fun R.coaction_coassoc m; exact this
   rw [expand]; conv_rhs => rw [← R.counit_coaction m]
 
   induction ρ m with
   | zero => simp
   | add x y hx hy => simp only [map_add] at *; rw [hx, hy]
   | tmul n h =>
-      simp only [LinearMap.lTensor_tmul, LinearEquiv.coe_coe, TensorProduct.rid_tmul]
+      simp only [LinearMap.lTensor_tmul, TensorProduct.rid_tmul]
 
       have reorder : ∀ z : H ⊗[k] H,
           hsmul (k := k) ((TensorProduct.comm k M H)
@@ -479,7 +482,7 @@ attribute [local instance] dualSMul
 attribute [local instance] dualModule
 
 theorem dual_isScalarTower : IsScalarTower R B (Module.Dual R B) :=
-  ⟨fun r b m => by ext x; simp [mul_smul_comm]⟩
+  ⟨fun r b m => by ext x; simp⟩
 
 theorem dual_smulCommClass : SMulCommClass R B (Module.Dual R B) :=
   ⟨fun r b m => by ext x; simp⟩
@@ -525,7 +528,7 @@ theorem eq_sum_coeff2 (z : B ⊗[R] B) :
   | tmul x y =>
       conv_lhs => rw [← (bB (R := R) (B := B)).sum_repr x, ← (bB (R := R) (B := B)).sum_repr y]
       simp only [TensorProduct.sum_tmul, TensorProduct.tmul_sum, TensorProduct.smul_tmul_smul,
-        coeff2, LinearMap.coe_comp, Function.comp_apply, TensorProduct.map_tmul,
+        LinearMap.coe_comp, Function.comp_apply, TensorProduct.map_tmul,
         LinearMap.mul'_apply, Module.Basis.coord_apply]
       exact Finset.sum_comm
 

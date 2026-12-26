@@ -1,10 +1,13 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_NumberField_AdelicHeight
-import Theorems.Thm_AutomorphicForm_IsTwistedWeightedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString_of_forall_twistedCentralizer_mul_eq
-import Theorems.Thm_Algebra_TensorProduct_exists_one_tmul_eq_of_map_eq_and_exists_units_eq_map_mul_inv_of_prod_iterate_map_eq_one
-import Theorems.Thm_AutomorphicForm_weight_localCentralizer_mul_and_semiLocalWeight_twistedCentralizer_mul_of_diagonal
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Theorems.Thm_AutomorphicForm_IsTwistedWeightedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString_of_forall_twistedCentralizer_mul_eq
+public import Theorems.Thm_Algebra_TensorProduct_exists_one_tmul_eq_of_map_eq_and_exists_units_eq_map_mul_inv_of_prod_iterate_map_eq_one
+public import Theorems.Thm_AutomorphicForm_weight_localCentralizer_mul_and_semiLocalWeight_twistedCentralizer_mul_of_diagonal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_eq_of_isTwistedWeightedOrbitalIntegral_of_isTwistedWeightedOrbitalIntegral_of_normString_eq_toTensorGL_diagonal
 
 set_option autoImplicit false
@@ -69,10 +72,10 @@ theorem diag_comm {x y : GL (Fin 2) R} (hx : IsDiag x) (hy : IsDiag y) : x * y =
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j
-  · simp only [Fin.zero_eta, Fin.isValue, val_mul_apply, hx.1, hy.1, hx.2, hy.2, mul_zero, zero_mul, add_zero]
+  · simp only [Fin.zero_eta, Fin.isValue, val_mul_apply, hx.1, hy.1, hx.2, hy.2, zero_mul, add_zero]
     exact mul_comm _ _
-  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, val_mul_apply, hx.1, hy.1, mul_zero, zero_mul, add_zero]
-  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, val_mul_apply, hx.2, hy.2, mul_zero, zero_mul, add_zero]
+  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, val_mul_apply, hx.1, hy.1, mul_zero, zero_mul]
+  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, val_mul_apply, hx.2, hy.2, mul_zero, zero_mul]
   · simp only [Fin.isValue, Fin.mk_one, val_mul_apply, hx.1, hy.1, hx.2, hy.2, mul_zero, zero_mul, zero_add]
     exact mul_comm _ _
 

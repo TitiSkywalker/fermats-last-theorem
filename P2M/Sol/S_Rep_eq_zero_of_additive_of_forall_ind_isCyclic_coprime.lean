@@ -1,13 +1,17 @@
-import Mathlib
-import Theorems.Thm_Subgroup_exists_int_forall_finsum_ite_eq_one
-import Theorems.Thm_Subgroup_finsum_card_mul_card_fixedBy_quotient_eq_card
-import Theorems.Thm_MulAction_exists_equiv_map_smul_of_card_fixedBy_eq_of_isCyclic
-import Theorems.Thm_Rep_nonempty_res_tensor_ofMulAction_iso_of_equiv
-import Theorems.Thm_Rep_eq_of_additive_of_forall_nonempty_res_iso
-import Theorems.Thm_Rep_additive_tensor_ofMulAction_sigma
-import Theorems.Thm_Rep_nonempty_ind_res_iso_tensor_ofMulAction_quotient
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Theorems.Thm_Subgroup_exists_int_forall_finsum_ite_eq_one
+public import Theorems.Thm_Subgroup_finsum_card_mul_card_fixedBy_quotient_eq_card
+public import Theorems.Thm_MulAction_exists_equiv_map_smul_of_card_fixedBy_eq_of_isCyclic
+public import Theorems.Thm_Rep_nonempty_res_tensor_ofMulAction_iso_of_equiv
+public import Theorems.Thm_Rep_eq_of_additive_of_forall_nonempty_res_iso
+public import Theorems.Thm_Rep_additive_tensor_ofMulAction_sigma
+public import Theorems.Thm_Rep_nonempty_ind_res_iso_tensor_ofMulAction_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_eq_zero_of_additive_of_forall_ind_isCyclic_coprime
 
 set_option autoImplicit false
@@ -201,7 +205,7 @@ theorem solution
       intro D
       show ψ (M ⊗ Rep.ofMulActionFinsupp (ZMod p) G (Σ _ : Fin (-c D).toNat, G ⧸ D)) = 0
       rw [Rep.additive_tensor_ofMulAction_sigma ψ hadd M (fun _ : Fin (-c D).toNat => G ⧸ D)]
-      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
       refine hvan' D _ ?_
       by_cases hc : c D = 0
       · left; simp [hc]
@@ -212,7 +216,7 @@ theorem solution
     refine Finset.sum_eq_zero fun D _ => ?_
     show ψ (M ⊗ Rep.ofMulActionFinsupp (ZMod p) G (Σ _ : Fin (c D).toNat, G ⧸ D)) = 0
     rw [Rep.additive_tensor_ofMulAction_sigma ψ hadd M (fun _ : Fin (c D).toNat => G ⧸ D)]
-    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
     refine hvan' D _ ?_
     by_cases hc : c D = 0
     · left; simp [hc]

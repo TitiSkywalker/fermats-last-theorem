@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Probability.ConditionalProbability
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import P2M.Util
+module
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_NumberField_AdelicLevel
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_whittakerCoefficient_finset_sum_mul_unipotentGL2_diagOne_mul
 
 set_option autoImplicit false
@@ -41,7 +45,7 @@ theorem solution
     intro y
     apply Units.ext
     ext i j
-    simp only [Units.val_mul, diagOne_coe_apply, unipotentGL2_coe, Matrix.mul_apply, Fin.sum_univ_two]
+    simp only [Units.val_mul, diagOne_coe_apply, Matrix.mul_apply, Fin.sum_univ_two]
     fin_cases i <;> fin_cases j <;> simp
 
   have hterm : ∀ y ∈ ι,

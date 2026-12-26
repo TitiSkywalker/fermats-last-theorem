@@ -1,8 +1,12 @@
-import Definitions.Def_Dieudonne_WittVectorHom
-import Theorems.Thm_HopfAlgebra_wittHom_coeff_mem_map_adjoin_of_surjective_of_wittHomShift_surjective
-import Theorems.Thm_HopfAlgebra_convPow_apply_eq_zero_of_mem_adjoin_coeff_wittHom
-import Theorems.Thm_HopfAlgebra_wittHomMap_surjective_of_surjective_of_forall_convPow_eq_zero
-import P2M.Util
+module
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Theorems.Thm_HopfAlgebra_wittHom_coeff_mem_map_adjoin_of_surjective_of_wittHomShift_surjective
+public import Theorems.Thm_HopfAlgebra_convPow_apply_eq_zero_of_mem_adjoin_coeff_wittHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_wittHomMap_surjective_of_surjective_of_wittHomShift_surjective
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra HopfAlgebra.IsHopfTower.refl Deformation.DieudonneModule.instInhabited Deformation.wittHomShiftLE_directedSystem Deformation.DieudonneModule.instAddCommGroup
 attribute [-simp] HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.HopfTower.quotientMap_mk HopfAlgebra.IsHopfSubalgebra.ι₂_comulK HopfAlgebra.IsHopfTower.toBialgHom_apply HopfAlgebra.IsHopfTower.reprMap_right HopfAlgebra.IsHopfSubalgebra.counitK_apply HopfAlgebra.IsHopfSubalgebra.coe_antipodeK HopfAlgebra.HopfTower.galoisInv_tmul HopfAlgebra.HopfTower.galoisFwd_tmul HopfAlgebra.mem_augIdeal HopfAlgebra.IsHopfTower.reprMap_index HopfAlgebra.HopfTower.antipodeAlgHom_apply HopfAlgebra.IsHopfTower.reprMap_left HopfAlgebra.IsHopfSubalgebra.ι₂_tmul HopfAlgebra.HopfTower.θ₁_tmul HopfAlgebra.HopfTower.fwdB_apply
@@ -111,7 +115,7 @@ private theorem ι₃_assoc_rTensor_comulS (hS : ComulStable S) (z : ↥S ⊗[k]
       induction comulS S hS x with
       | zero => simp only [TensorProduct.zero_tmul, LinearMap.map_zero]
       | add c d hc hd => simp only [TensorProduct.add_tmul, map_add, hc, hd]
-      | tmul c d => simp [LinearEquiv.coe_coe]
+      | tmul c d => simp
 
 @[reducible] private noncomputable def subCoalgebra (hS : ComulStable S) : Coalgebra k ↥S where
   comul := comulS S hS
@@ -178,10 +182,10 @@ private theorem coeff_add_mem {D : Type*} [CommRing D] [Algebra k D] (R' : Subal
   let v' : TruncatedWittVector p n ↥R' := TruncatedWittVector.mk p fun j => ⟨v.coeff j, hv j⟩
   have hu' : Deformation.TruncWitt.map (R'.val : ↥R' →ₐ[k] D).toRingHom u' = u :=
     TruncatedWittVector.ext fun j => by
-      simp only [Deformation.TruncWitt.coeff_map, u', TruncatedWittVector.coeff_mk]; rfl
+      simp only [Deformation.TruncWitt.coeff_map, TruncatedWittVector.coeff_mk]; rfl
   have hv' : Deformation.TruncWitt.map (R'.val : ↥R' →ₐ[k] D).toRingHom v' = v :=
     TruncatedWittVector.ext fun j => by
-      simp only [Deformation.TruncWitt.coeff_map, v', TruncatedWittVector.coeff_mk]; rfl
+      simp only [Deformation.TruncWitt.coeff_map, v']; rfl
   rw [← hu', ← hv', ← map_add, Deformation.TruncWitt.coeff_map]
   exact SetLike.coe_mem _
 
@@ -205,10 +209,10 @@ private theorem comulStable_coordAlg : ComulStable (coordAlg k p n A) := by
     refine coeff_add_mem _ _ _ (fun i => ?_) (fun i => ?_) j
     · rw [Deformation.TruncWitt.coeff_map]
       refine ⟨(⟨_, coeff_mem_coordAlg x i⟩ : ↥(coordAlg k p n A)) ⊗ₜ[k] 1, ?_⟩
-      simp [ι₂A, Algebra.TensorProduct.includeLeft_apply]
+      simp [ι₂A]
     · rw [Deformation.TruncWitt.coeff_map]
       refine ⟨(1 : ↥(coordAlg k p n A)) ⊗ₜ[k] ⟨_, coeff_mem_coordAlg x i⟩, ?_⟩
-      simp [ι₂A, Algebra.TensorProduct.includeRight_apply]
+      simp [ι₂A]
   obtain ⟨z, hz⟩ := (AlgHom.mem_range _).1 ((Subalgebra.mem_comap _ _ _).1 (key s.2))
   exact LinearMap.mem_range.2 ⟨z, hz⟩
 
@@ -251,7 +255,7 @@ private theorem id_convMul_antipodeAlgHom :
   have h : (WithConv.toConv (LinearMap.id : A →ₗ[k] A) : WithConv (A →ₗ[k] A)) *
       WithConv.toConv (HopfAlgebra.antipode k (A := A)) = 1 := by
     apply WithConv.ofConv_injective
-    simp only [LinearMap.convMul_def, LinearMap.convOne_def, WithConv.ofConv_toConv]
+    simp only [LinearMap.convMul_def, LinearMap.convOne_def]
     rw [← LinearMap.lTensor_def, HopfAlgebra.mul_antipode_lTensor_comul]
   exact congrArg WithConv.ofConv h
 
@@ -304,7 +308,7 @@ private theorem coe_mul'_rTensor_antipodeCoord (z : ↥(coordAlg k p n A) ⊗[k]
   | zero => simp only [LinearMap.map_zero, Subalgebra.coe_zero]
   | add x y hx hy => simp only [LinearMap.map_add, Subalgebra.coe_add, hx, hy]
   | tmul x y =>
-      simp only [LinearMap.rTensor_tmul, LinearMap.mul'_apply, Subalgebra.coe_mul, ι₂_tmul]
+      simp only [LinearMap.rTensor_tmul, Subalgebra.coe_mul, ι₂_tmul]
       rfl
 
 private theorem coe_mul'_lTensor_antipodeCoord (z : ↥(coordAlg k p n A) ⊗[k] ↥(coordAlg k p n A)) :
@@ -317,7 +321,7 @@ private theorem coe_mul'_lTensor_antipodeCoord (z : ↥(coordAlg k p n A) ⊗[k]
   | zero => simp only [LinearMap.map_zero, Subalgebra.coe_zero]
   | add x y hx hy => simp only [LinearMap.map_add, Subalgebra.coe_add, hx, hy]
   | tmul x y =>
-      simp only [LinearMap.lTensor_tmul, LinearMap.mul'_apply, Subalgebra.coe_mul, ι₂_tmul]
+      simp only [LinearMap.mul'_apply, Subalgebra.coe_mul, ι₂_tmul]
       rfl
 
 private noncomputable scoped instance instHopfCoordAlg : HopfAlgebra k ↥(coordAlg k p n A) where
@@ -416,8 +420,7 @@ private theorem ofConv_pow_comp_valL (γ : A →ₗ[k] k) (m : ℕ) :
         WithConv.ofConv_toConv, Algebra.linearMap_apply, counit_coord]
   | succ m ih =>
       ext s
-      simp only [pow_succ, LinearMap.comp_apply, valL_apply, LinearMap.convMul_def,
-        WithConv.ofConv_toConv]
+      simp only [pow_succ, LinearMap.comp_apply, valL_apply, LinearMap.convMul_def]
       rw [comul_coord, ← ι₂_comulS _ comulStable_coordAlg, ι₂_eq_map,
         ← LinearMap.comp_apply (TensorProduct.map _ _) (TensorProduct.map _ _),
         ← TensorProduct.map_comp, ← ih]
@@ -483,7 +486,7 @@ private theorem exists_wittHom_imageAlg (π : A →ₐc[k] B) (y : Deformation.w
     TruncatedWittVector.mk p fun i => ⟨(y : TruncatedWittVector p n B).coeff i, hy i⟩
   have hw : Deformation.TruncWitt.map (imageAlg (p := p) (n := n) π).val.toRingHom w = y :=
     TruncatedWittVector.ext fun i => by
-      simp only [Deformation.TruncWitt.coeff_map, w, TruncatedWittVector.coeff_mk]; rfl
+      simp only [Deformation.TruncWitt.coeff_map, TruncatedWittVector.coeff_mk]; rfl
   have hinj : Function.Injective (ι₂A (imageAlg (p := p) (n := n) π)) :=
     fun a b h => ι₂_injective (imageAlg (p := p) (n := n) π) h
   have hmem : w ∈ Deformation.wittHom k p n ↥(imageAlg (p := p) (n := n) π) := by

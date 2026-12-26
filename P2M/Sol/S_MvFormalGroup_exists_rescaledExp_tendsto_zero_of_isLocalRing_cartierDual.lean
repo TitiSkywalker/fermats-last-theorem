@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_MvFormalGroup_exists_rescaledExp_tendsto_zero_of_ne_two
-import Theorems.Thm_MvFormalGroup_exists_rescaledExp_tendsto_zero_of_isLocalRing_cartierDual_of_eq_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_MvFormalGroup_exists_rescaledExp_tendsto_zero_of_ne_two
+public import Theorems.Thm_MvFormalGroup_exists_rescaledExp_tendsto_zero_of_isLocalRing_cartierDual_of_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_rescaledExp_tendsto_zero_of_isLocalRing_cartierDual
 
 set_option autoImplicit false

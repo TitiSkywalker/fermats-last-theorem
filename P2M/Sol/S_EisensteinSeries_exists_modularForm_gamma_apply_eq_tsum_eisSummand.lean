@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinSeries_exists_modularForm_gamma_apply_eq_tsum_eisSummand
 
 set_option autoImplicit false
@@ -69,7 +75,7 @@ def cosetEquiv (v : Fin 2 → ZMod N) (γ : SL(2, ℤ)) : coset N v ≃ coset N 
 theorem red_eq_one_of_mem_Gamma {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma N) : red N γ = 1 := by
   have h := Gamma_mem'.mp hγ
   have h2 := congrArg (fun A : SL(2, ZMod N) => (A : Matrix (Fin 2) (Fin 2) (ZMod N))) h
-  simp only [Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply,
+  simp only [RingHom.mapMatrix_apply,
     Matrix.SpecialLinearGroup.coe_one] at h2
   rw [red_eq]
   exact h2
@@ -115,12 +121,12 @@ theorem G_tendstoLocallyUniformly (hk : 3 ≤ k) (v : Fin 2 → ZMod N) :
   have hk' : (2 : ℝ) < k := by norm_cast
   have p_sum : Summable fun x : coset N v ↦ ‖x.val‖ ^ (-k) :=
     mod_cast (summable_one_div_norm_rpow hk').subtype (coset N v)
-  simp only [tendstoLocallyUniformly_iff_forall_isCompact, G]
+  simp only [tendstoLocallyUniformly_iff_forall_isCompact]
   intro K hK
   obtain ⟨A, B, hB, HABK⟩ := subset_verticalStrip_of_isCompact hK
   refine (tendstoUniformlyOn_tsum (hu := p_sum.mul_left <| r ⟨⟨A, B⟩, hB⟩ ^ (-k : ℝ))
     (fun p z hz ↦ ?_)).mono HABK
-  simpa only [eisSummand, one_div, ← zpow_neg, norm_zpow, ← Real.rpow_intCast,
+  simpa only [eisSummand, ← zpow_neg, norm_zpow, ← Real.rpow_intCast,
     Int.cast_neg] using summand_bound_of_mem_verticalStrip (by positivity) p hB hz
 
 theorem G_tendstoLocallyUniformlyOn (hk : 3 ≤ k) (v : Fin 2 → ZMod N) :

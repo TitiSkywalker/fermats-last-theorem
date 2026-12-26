@@ -1,20 +1,25 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_GoodReductionJacobian_IsRegluingBy
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
-import Definitions.Def_Algebra_PointDerivations
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_GoodReductionJacobian_IsRegluingBy
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
+public import Definitions.Def_Algebra_PointDerivations
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_isTangentOfPair_specMap_comp_of_isPullback_ringHom_of_comp_eq_bare
 
 set_option autoImplicit false
@@ -288,7 +293,7 @@ theorem solution
         apply hI
         rw [RingHom.mem_ker, map_sub, sub_eq_zero]
         have := congrArg (fun f : B →+* B₁ => f t) hφ₁
-        simpa using this
+        exact this
       have hϑalg : ∀ x : B, ϑ (algP x) = algebraMap B (ResidueField B) x • (1 : thickening B V Γ(D₀.A, 𝒰.inter s)) := by
         intro x
         change ϑ ⟨(algebraMap B Γ(D₀.A, 𝒰.inter s) x, algebraMap B Γ(D₀.A, 𝒰.inter s) x), hdiag_mem _⟩ = _

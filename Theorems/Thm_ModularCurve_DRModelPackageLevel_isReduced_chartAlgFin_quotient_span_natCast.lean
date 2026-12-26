@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import P2M.Util
-import P2M.Sol.S_ModularCurve_DRModelPackageLevel_isReduced_chartAlgFin_quotient_span_natCast
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import P2M.Sol.S_ModularCurve_DRModelPackageLevel_isReduced_chartAlgFin_quotient_span_natCast
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 400000

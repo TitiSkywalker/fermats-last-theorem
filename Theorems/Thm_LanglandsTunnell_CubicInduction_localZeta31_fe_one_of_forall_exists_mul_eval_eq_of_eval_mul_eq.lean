@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_localZeta31_fe_one_of_forall_exists_mul_eval_eq_of_eval_mul_eq
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_localZeta31_fe_one_of_forall_exists_mul_eval_eq_of_eval_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

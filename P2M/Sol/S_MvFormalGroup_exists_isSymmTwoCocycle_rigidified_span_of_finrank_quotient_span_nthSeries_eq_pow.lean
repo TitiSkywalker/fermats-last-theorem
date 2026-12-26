@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Theorems.Thm_MvFormalGroup_IsSymmTwoCocycle_addCoboundary_sum_subst_nthSeries_eq_and_exists_eq_addCoboundary_of_mem_span
-import Theorems.Thm_MvFormalGroup_exists_add_le_and_forall_exists_sub_sum_smul_mem_span_nthSeries_of_addCoboundary_mem_span
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Theorems.Thm_MvFormalGroup_IsSymmTwoCocycle_addCoboundary_sum_subst_nthSeries_eq_and_exists_eq_addCoboundary_of_mem_span
+public import Theorems.Thm_MvFormalGroup_exists_add_le_and_forall_exists_sub_sum_smul_mem_span_nthSeries_of_addCoboundary_mem_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_isSymmTwoCocycle_rigidified_span_of_finrank_quotient_span_nthSeries_eq_pow
 attribute [-instance] MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing instTopologicallyFGOfFiniteType MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] MvFormalGroup.Hom.toPowerSeries_sub MvFormalGroup.linearPartHom_intCast MvFormalGroup.constantCoeff_negSeries MvFormalGroup.toPowerSeries_invHom MvFormalGroup.linearPartHom_neg MvFormalGroup.End.toPowerSeries_sub MvFormalGroup.End.toPowerSeries_neg MvFormalGroup.constantCoeff_invSeries MvFormalGroup.negApprox_zero MvFormalGroup.Hom.toPowerSeries_neg MvFormalGroup.Hom.toPowerSeries_neg' MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec ModpDieudonneRealization.mk.sizeOf_spec ModpDieudonneRealization.mk.injEq Deformation.DieudonneDatum.mk.sizeOf_spec Deformation.HondaSystem.mk.injEq Deformation.DieudonneDatum.mk.injEq Deformation.HondaSystem.mk.sizeOf_spec CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul
@@ -314,12 +319,12 @@ theorem solution
   obtain ⟨g, hg0, hΔg⟩ := (hconn Δ hΔZ).2 hΔI
   refine ⟨Fin.append (fun m => ν m) (fun l => c' l - coeff (Finsupp.single l 1) g), g, hg0, ?_, ?_⟩
   · rw [Fin.sum_univ_add]
-    simp only [Fin.append_left, Fin.append_right, smul_zero, Finset.sum_const_zero, add_zero]
+    simp only [Fin.append_left, Fin.append_right, smul_zero, Finset.sum_const_zero]
     rw [← hΔg, hΔ]
     abel
   · intro l
     rw [Fin.sum_univ_add]
-    simp only [Fin.append_left, Fin.append_right, Pi.zero_apply, mul_zero, Finset.sum_const_zero,
+    simp only [Fin.append_left, Fin.append_right, Pi.zero_apply, Finset.sum_const_zero,
       zero_add, Pi.single_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ,
       if_true]
     ring

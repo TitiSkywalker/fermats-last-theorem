@@ -1,35 +1,34 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelPicardChartSections
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_eulerChar_sectionsOf_eq_add_sub_natCard_of_isInvertible
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cechFinite_ofModules_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cechFinite_toOrderedAffineCover_iff
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_H0
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_unique_section_of_pullbackSection_closedCover
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullbackSection_eq_zero_iff_mem_support
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_hom_app_pullbackLocalSection_toUnitSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_unit_app_comp_pullbackComp_inv
-import Theorems.Thm_AlgebraicGeometry_exists_rationalPoint_enumeration_of_natCard_pullback_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isFinite_and_finrank_subschemeIota_ker_pow_of_comp_eq_id
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_eulerChar_sectionsOf_pullback_finsetProd_pow_invModule_tensor_and_module_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_of_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_comp_whiskerLeft_moduleIota_eq_of_pullbackSection_ker_eq_zero
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_exists_finset_card_eq_and_prod_ker_eq_ker_fst_of_isReduced
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelPicardChartSections
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_eulerChar_sectionsOf_eq_add_sub_natCard_of_isInvertible
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_unique_section_of_pullbackSection_closedCover
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullbackSection_eq_zero_iff_mem_support
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
+public import Theorems.Thm_AlgebraicGeometry_exists_rationalPoint_enumeration_of_natCard_pullback_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isFinite_and_finrank_subschemeIota_ker_pow_of_comp_eq_id
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_eulerChar_sectionsOf_pullback_finsetProd_pow_invModule_tensor_and_module_tensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_comp_whiskerLeft_moduleIota_eq_of_pullbackSection_ker_eq_zero
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_exists_finset_card_eq_and_prod_ker_eq_ker_fst_of_isReduced
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TwoGluedCurves_subsingleton_H1_and_support_zeroSchemeIdeal_subset_of_restrict
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.acg ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero
 attribute [-instance] ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule SheafOfModules.isIso_ihomModelToIhom AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver
@@ -240,7 +239,7 @@ theorem exists_linearMap_pullbackLocalSection
   letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom x M ⊤
   letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom (i ≫ x) ((Scheme.Modules.pullback i).obj M) ⊤
   have keyh : x.appLE ⊤ ⊤ le_top ≫ i.app ⊤ = (i ≫ x).appLE ⊤ ⊤ le_top := by
-    simp only [Scheme.Hom.appLE, Scheme.Hom.comp_app, Category.assoc]
+    simp only [Scheme.Hom.appLE, Category.assoc]
     erw [i.naturality]
     rfl
   have key : ∀ a : Γ(Spec (.of R), ⊤), i.app ⊤ (x.appLE ⊤ ⊤ le_top a) = (i ≫ x).appLE ⊤ ⊤ le_top a := by
@@ -384,7 +383,7 @@ theorem isInvertible_ker_fst_and_eulerChar_eq
       χ 𝒱₁ c₁ ((Scheme.Modules.pullback (𝟙 C₁)).obj L) - ∑ p ∈ S, ((1:ℕ) : ℤ) * ((1:ℕ) : ℤ) := hrow
   rw [χ_pullbackId, χ_pullbackId] at hrow'
   have hsum : ∑ p ∈ S, ((1:ℕ) : ℤ) * ((1:ℕ) : ℤ) = n := by
-    simp [Finset.sum_const, hS]
+    simp [hS]
   have hpow : (∏ p ∈ S, p.1.ker ^ (1:ℕ)) = (pullback.fst i₁.1 i₂.1).ker := by
     rw [← hprod]; exact Finset.prod_congr rfl fun _ _ => pow_one _
 
@@ -415,7 +414,7 @@ theorem support_zeroSchemeIdeal_subset_compl_range
     AlgebraicGeometry.exists_rationalPoint_enumeration_of_natCard_pullback_eq k x i₁ i₂ n hn hn0
   have hcond : i₁.1.base ((pullback.fst i₁.1 i₂.1).base q) = i₂.1.base ((pullback.snd i₁.1 i₂.1).base q) := by
     have := congrArg (fun f : pullback i₁.1 i₂.1 ⟶ X => f.base q) (pullback.condition (f := i₁.1) (g := i₂.1))
-    simpa using this
+    exact this
   obtain ⟨j, hj₁, hj₂⟩ := hinter _ _ hcond
   set p := (p₂ j).1 with hpdef
   have hp : p ≫ c₂ = 𝟙 _ := (p₂ j).2

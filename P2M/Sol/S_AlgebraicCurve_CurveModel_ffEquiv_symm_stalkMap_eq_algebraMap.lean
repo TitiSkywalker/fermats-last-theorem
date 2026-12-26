@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_ffEquiv_symm_stalkMap_eq_algebraMap
 
 set_option autoImplicit false
@@ -76,7 +82,7 @@ theorem vanishesAt_zero (w : Place K L) : VanishesAt w (0 : L) :=
 
 theorem vanishesAt_of_mem_maximalIdeal {w : Place K L} {a : w.toValuationSubring}
     (ha : a ∈ maximalIdeal w.toValuationSubring) : VanishesAt w (a : L) :=
-  ⟨a.2, by simpa using ha⟩
+  ⟨a.2, ha⟩
 
 theorem vanishesAt_of_ord_pos {w : Place K L} {z : L} (hz : 0 < w.ord z) : VanishesAt w z := by
   rcases eq_or_ne z 0 with rfl | hz0
@@ -183,7 +189,7 @@ theorem eq_zero_of_vanishesAt_off_finite [IsAlgClosed K] [IsCurveOver K L] [None
 theorem mem_maximalIdeal_iff_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (e : R ≃+* S) (x : R) :
     x ∈ maximalIdeal R ↔ e x ∈ maximalIdeal S := by
-  simp only [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
+  simp only [IsLocalRing.mem_maximalIdeal]
   constructor
   · intro hx hu; exact hx (by simpa using hu.map e.symm)
   · intro hx hu; exact hx (hu.map e)

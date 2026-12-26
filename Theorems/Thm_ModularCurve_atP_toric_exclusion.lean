@@ -1,6 +1,12 @@
-import Mathlib.LinearAlgebra.Determinant
-import P2M.Util
-import P2M.Sol.S_ModularCurve_atP_toric_exclusion
+module
+public import Mathlib.LinearAlgebra.Determinant
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_atP_toric_exclusion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace ModularCurve
 theorem atP_toric_exclusion {G : Type*} [Group G]

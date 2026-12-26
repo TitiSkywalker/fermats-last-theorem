@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSerrePairingInt
-import Definitions.Def_AlgebraicCurve_SerrePairing
-import P2M.Util
-import P2M.Sol.S_TwoChartCech_Cover_serrePairingInt_eq_serrePairing
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSerrePairingInt
+public import Definitions.Def_AlgebraicCurve_SerrePairing
+public import P2M.Util
+public import P2M.Sol.S_TwoChartCech_Cover_serrePairingInt_eq_serrePairing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

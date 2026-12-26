@@ -1,14 +1,17 @@
-import Definitions.Def_IharaIota
-import Definitions.Def_Gamma0Away
-import Definitions.Def_Gamma0AwayUnitsChar
-import Definitions.Def_IharaAmalgam
-import Definitions.Def_IharaAmalgamMap
-import Definitions.Def_IharaMennickeCarrier
-import Theorems.Thm_Ihara_amalgamToGamma0Away_injective
-import Theorems.Thm_Ihara_amalgamToGamma0Away_surjective
-import Theorems.Thm_Ihara_finite_abelianization_gamma0Away
-import Theorems.Thm_Ihara_exists_principalCongruenceAway_le_of_finiteIndex
-import P2M.Util
+module
+public import Definitions.Def_IharaIota
+public import Definitions.Def_Gamma0Away
+public import Definitions.Def_Gamma0AwayUnitsChar
+public import Definitions.Def_IharaMennickeCarrier
+public import Theorems.Thm_Ihara_amalgamToGamma0Away_injective
+public import Theorems.Thm_Ihara_amalgamToGamma0Away_surjective
+public import Theorems.Thm_Ihara_finite_abelianization_gamma0Away
+public import Theorems.Thm_Ihara_exists_principalCongruenceAway_le_of_finiteIndex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_exists_coprime_forall_mem_Gamma_apply_eq_zero
 attribute [-simp] Ihara.gamma0FinUnitsChar_coe Ihara.gamma0FinMap_apply
 
@@ -53,7 +56,7 @@ private theorem step1_lift (N q : ℕ) (A : Type*) [AddCommGroup A]
           Multiplicative.ofAdd (-ψ (Additive.ofMul g))) := by
   have hcompat : (toMul φ).comp (ι₀ N q) = (toMul (-ψ)).comp (ι₁ N q) := by
     ext γ
-    simp only [MonoidHom.comp_apply, toMul_apply, AddMonoidHom.neg_apply]
+    simp only [MonoidHom.comp_apply, AddMonoidHom.neg_apply]
     congr 1
     exact eq_neg_of_add_eq_zero_left (hker γ)
   let e : iharaAmalgam N q ≃* ↥(Gamma0Away N q) :=
@@ -99,8 +102,7 @@ private theorem principalCongruenceAway_le_gamma0Away (N q : ℕ) (hNq : Nat.Cop
   rw [mem_Gamma0Away]
   refine natCast_dvd_of_zAwayToZMod_eq_zero N q hNq ?_
   have h := congrArg (fun x : SL(2, ZMod N) => (x : Matrix (Fin 2) (Fin 2) (ZMod N)) 1 0) hg
-  simp only [slAwayReduction_coe, Matrix.map_apply, Matrix.SpecialLinearGroup.coe_one,
-    Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide)] at h
+  simp only [slAwayReduction_coe, Matrix.map_apply, Matrix.SpecialLinearGroup.coe_one] at h
   exact h
 
 private theorem step3_finiteIndex_map (N q : ℕ) (hq : q.Prime) (hNq : N.Coprime q)
@@ -124,7 +126,7 @@ private theorem map_map_eq_one (q M : ℕ) (hMq : Nat.Coprime M q) (γ : SL(2, �
   obtain ⟨h00, h01, h10, h11⟩ := Gamma_mem.mp hγ
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.map_apply, h00, h01, h10, h11]
+    simp [h00, h01, h10, h11]
 
 private theorem step5_mem_principal (N q M : ℕ) (hMq : Nat.Coprime M q) (g : Gamma0 N)
     (hg : (g : SL(2, ℤ)) ∈ Gamma M) :

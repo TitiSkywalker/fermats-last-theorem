@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_basis_tateOort_two
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem exists_basis_one_counit_zero [Module.Finite R H] [Module.Free R H]
   haveI : Nontrivial R := by
     by_contra hR
     haveI : Subsingleton R := not_nontrivial_iff_subsingleton.mp hR
-    have : Module.finrank R H = 1 := by simp [Module.finrank, rank_subsingleton]
+    have : Module.finrank R H = 1 := by simp [rank_subsingleton]
     omega
   let e' : Module.Basis (Fin 2) R H := Module.finBasisOfFinrankEq R H hrank
   set α := e'.repr 1 0 with hα
@@ -36,7 +42,7 @@ theorem exists_basis_one_counit_zero [Module.Finite R H] [Module.Free R H]
     exact this.symm
   set x : H := v • e' 0 - u • e' 1 with hxdef
   have hx : counit (R := R) x = 0 := by
-    simp only [hxdef, map_sub, map_smul, smul_eq_mul]
+    simp only [hxdef, map_sub, map_smul]
     rw [← hu, ← hv]; ring
   have hli : LinearIndependent R ![(1 : H), x] := by
     rw [LinearIndependent.pair_iff]
@@ -45,9 +51,9 @@ theorem exists_basis_one_counit_zero [Module.Finite R H] [Module.Free R H]
     have hst' : (s * α + t * v) • e' 0 + (s * β - t * u) • e' 1 = 0 := by
       rw [← hst]; module
     have key := Fintype.linearIndependent_iff.mp e'.linearIndependent ![s * α + t * v, s * β - t * u]
-      (by simpa [Fin.sum_univ_two] using hst')
-    have k0 : s * α + t * v = 0 := by simpa using key 0
-    have k1 : s * β - t * u = 0 := by simpa using key 1
+      (by simpa using hst')
+    have k0 : s * α + t * v = 0 := key 0
+    have k1 : s * β - t * u = 0 := key 1
     constructor
     · linear_combination -s * huv + u * k0 + v * k1
     · linear_combination -t * huv + β * k0 - α * k1
@@ -71,7 +77,7 @@ theorem exists_basis_one_counit_zero [Module.Finite R H] [Module.Free R H]
     exact hall i
   refine ⟨Module.Basis.mk hli hsp, ?_, ?_⟩
   · simp [Module.Basis.mk_apply]
-  · simpa [Module.Basis.mk_apply] using hx
+  · simpa using hx
 
 theorem exists_tateOort [Module.Finite R H] [Module.Free R H] (hrank : Module.finrank R H = 2) :
     ∃ (e : Module.Basis (Fin 2) R H) (a b : R),
@@ -105,7 +111,7 @@ theorem exists_tateOort [Module.Finite R H] [Module.Free R H] (hrank : Module.fi
         + c (1, 0) • (x ⊗ₜ[R] (1 : H)) + c (1, 1) • (x ⊗ₜ[R] x) := by
     conv_lhs => rw [← e2.sum_repr (comul (R := R) x)]
     rw [Fintype.sum_prod_type]
-    simp only [Fin.sum_univ_two, e2, Module.Basis.tensorProduct_apply, he0, ← hxdef, hcdef]
+    simp only [Fin.sum_univ_two, e2, Module.Basis.tensorProduct_apply, he0, ← hxdef]
     abel
 
   have hA := Coalgebra.rTensor_counit_comul (R := R) x
@@ -117,7 +123,7 @@ theorem exists_tateOort [Module.Finite R H] [Module.Free R H] (hrank : Module.fi
   rw [hcomul] at hB
   simp only [map_add, map_smul, LinearMap.lTensor_tmul, Bialgebra.counit_one, hε] at hB
   have hB' := congr(TensorProduct.rid R H $hB)
-  simp only [map_add, map_smul, TensorProduct.rid_tmul, one_smul, zero_smul, smul_zero, add_zero] at hB'
+  simp only [map_smul, TensorProduct.rid_tmul, one_smul, zero_smul, smul_zero, add_zero] at hB'
   have c00 : c (0, 0) = 0 := by
     have := congr(e.repr $hA' 0)
     simpa [hr1, hrx] using this
@@ -126,7 +132,7 @@ theorem exists_tateOort [Module.Finite R H] [Module.Free R H] (hrank : Module.fi
     simpa [hr1, hrx] using this
   have c10 : c (1, 0) = 1 := by
     have := congr(e.repr $hB' 1)
-    simpa [hr1, hrx, c00] using this
+    simpa [hrx, c00] using this
   set d := c (1, 1) with hddef
   have hΔ : comul (R := R) x = x ⊗ₜ[R] 1 + 1 ⊗ₜ[R] x + d • (x ⊗ₜ[R] x) := by
     rw [hcomul, c00, c01, c10, zero_smul, zero_add, one_smul, one_smul]
@@ -135,14 +141,14 @@ theorem exists_tateOort [Module.Finite R H] [Module.Free R H] (hrank : Module.fi
   have hsq : (x ⊗ₜ[R] (1 : H) + (1 : H) ⊗ₜ[R] x + d • (x ⊗ₜ[R] x)) * (x ⊗ₜ[R] 1 + 1 ⊗ₜ[R] x + d • (x ⊗ₜ[R] x))
       = a • (x ⊗ₜ[R] (1 : H)) + a • ((1 : H) ⊗ₜ[R] x) + (a * a * d * d + 4 * a * d + 2) • (x ⊗ₜ[R] x) := by
     simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, Algebra.TensorProduct.tmul_mul_tmul,
-      one_mul, mul_one, hxx, TensorProduct.smul_tmul, TensorProduct.tmul_smul, smul_smul]
+      one_mul, mul_one, hxx, TensorProduct.smul_tmul, TensorProduct.tmul_smul]
     module
   have hrel : a * a * d * d + 3 * a * d + 2 = 0 := by
     have hm := Bialgebra.comul_mul (R := R) x x
     rw [hxx, map_smul, hΔ, hsq] at hm
     have := congr(e2.repr $hm (1, 1))
     simp only [map_add, map_smul, Finsupp.coe_add, Finsupp.coe_smul, Pi.add_apply, Pi.smul_apply,
-      e2, Module.Basis.tensorProduct_repr_tmul_apply, hr1, hrx, smul_eq_mul] at this
+      e2, Module.Basis.tensorProduct_repr_tmul_apply, hr1, hrx] at this
     simp at this
     linear_combination -this
 
@@ -152,19 +158,19 @@ theorem exists_tateOort [Module.Finite R H] [Module.Free R H] (hrank : Module.fi
   have hax := HopfAlgebra.mul_antipode_rTensor_comul_apply (R := R) x
   rw [hΔ, hε, map_zero] at hax
   simp only [map_add, map_smul, LinearMap.rTensor_tmul, LinearMap.mul'_apply, HopfAlgebra.antipode_one,
-    one_mul, mul_one] at hax
+    mul_one] at hax
   rw [hS] at hax
 
   have hax' : t • (1 : H) + (s + 1 + d * t + d * s * a) • x = 0 := by
     rw [← hax]
-    simp only [add_mul, smul_mul_assoc, one_mul, hxx, smul_smul]
+    simp only [add_mul, smul_mul_assoc, one_mul, hxx]
     module
   have ht : t = 0 := by
     have := congr(e.repr $hax' 0)
     simpa [hr1, hrx] using this
   have hs : s * (1 + a * d) = -1 := by
     have := congr(e.repr $hax' 1)
-    simp [hr1, hrx, ht] at this
+    simp [hrx, ht] at this
     linear_combination this
 
   have had : a * d = -2 := by

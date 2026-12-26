@@ -1,9 +1,14 @@
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.AdicCompletion.Noetherian
-import Mathlib.RingTheory.AdicCompletion.RingHom
-import Mathlib.RingTheory.AdicCompletion.Completeness
-import Mathlib.RingTheory.MvPowerSeries.Equiv
-import P2M.Util
+module
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.AdicCompletion.Noetherian
+public import Mathlib.RingTheory.AdicCompletion.RingHom
+public import Mathlib.RingTheory.AdicCompletion.Completeness
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_algHom_surjective_of_apply_X_eq
 
 set_option autoImplicit false

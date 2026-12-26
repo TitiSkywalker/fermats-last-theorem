@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_EllipticCurve_TateModule
-import Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_EllipticCurve_TateModule
+public import Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_rep_tateModule_jZero_comm
 
 set_option autoImplicit false

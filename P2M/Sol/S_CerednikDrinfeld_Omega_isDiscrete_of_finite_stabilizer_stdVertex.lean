@@ -1,8 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Theorems.Thm_LT_LatticeTree_finite_setOf_isWithin_and_card_eq
-import Theorems.Thm_LT_LatticeTree_Vertex_isWithin_stdVertex_act_of_isInteger_of_det_eq
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Theorems.Thm_LT_LatticeTree_finite_setOf_isWithin_and_card_eq
+public import Theorems.Thm_LT_LatticeTree_Vertex_isWithin_stdVertex_act_of_isInteger_of_det_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
 
 set_option autoImplicit false
@@ -103,5 +108,5 @@ theorem solution
   have hγ : ρ γ • v₀ = LT.LatticeTree.Vertex.act g v₀ := by
     rw [← hg]; rfl
   show ρ γ • v₀ ∈ S
-  simp only [S, Set.mem_iUnion, B, Set.mem_setOf_eq]
+  simp only [S, Set.mem_iUnion, Set.mem_setOf_eq]
   exact ⟨k, Finset.mem_range.2 (Nat.lt_succ_of_le hkN), hγ ▸ hw⟩

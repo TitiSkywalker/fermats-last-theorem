@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
-import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
-import Theorems.Thm_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
-import Theorems.Thm_AddMonoidAlgebra_ringKrullDim_pi_fin_int_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
+public import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
+public import Theorems.Thm_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
+public import Theorems.Thm_AddMonoidAlgebra_ringKrullDim_pi_fin_int_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_free_and_finite_and_finrank_groupLike_le_of_locally_isStandardSmoothOfRelativeDimension
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul
@@ -173,14 +178,14 @@ theorem orderOf_ne_of_cast_ne_zero [ConnectedSpace (PrimeSpectrum H)] (g : Group
   ·
     have hs0 : s = 0 := by
       have := congrArg (fun y => (q : H) * y) h0
-      simpa [e, ← mul_assoc, mul_invOf_self] using this
+      simpa [e, mul_invOf_self] using this
     have := (Fintype.linearIndependent_iff.mp hli) (fun _ => (1 : k)) (by
       simpa [one_smul] using hs0) ⟨0, hq.pos⟩
     exact one_ne_zero this
   ·
     have hs1 : s = (q : H) := by
       have := congrArg (fun y => (q : H) * y) h1
-      simpa [e, ← mul_assoc, mul_invOf_self] using this
+      simpa [e, mul_invOf_self] using this
     let c : Fin q → k := fun i => if i = 0 then 1 - (q : k) else 1
     have hsum : ∑ i : Fin q, c i • x ^ (i : ℕ) = 0 := by
       have hsplit : ∀ i : Fin q, c i • x ^ (i : ℕ) =
@@ -359,7 +364,7 @@ theorem mem_of_sub_one_mem_augI [Algebra.FiniteType k H] (N : Submodule ℤ (Cha
   have h0 : ψ N (glK m - 1) = 0 := augJ_le_ker N hJ
   rw [map_sub, map_one, ψ_glK, AddMonoidAlgebra.one_def, sub_eq_zero] at h0
   have : N.mkQ m = 0 :=
-    (Finsupp.single_left_inj one_ne_zero).mp (by simpa using congrArg AddMonoidAlgebra.coeff h0)
+    (Finsupp.single_left_inj one_ne_zero).mp (congrArg AddMonoidAlgebra.coeff h0)
   rw [Submodule.mkQ_apply] at this
   exact (Submodule.Quotient.mk_eq_zero N).mp this
 

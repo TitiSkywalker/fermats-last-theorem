@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_ContinuousDuality
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_GroupCohomology_LocalInvariant
-import P2M.Util
-import P2M.Sol.S_groupCohomology_cupCochain_mem_levelCocyclesS2_and_theta1_eq_localInv_locRes2S
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousDuality
+public import Definitions.Def_GroupCohomology_LocalInvariant
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_cupCochain_mem_levelCocyclesS2_and_theta1_eq_localInv_locRes2S
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory Module groupCohomology ExtCitation

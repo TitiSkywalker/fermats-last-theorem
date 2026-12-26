@@ -1,21 +1,26 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_chartAlgFin
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isNoetherianRing_stalk_and_essFiniteType_and_isDomain_and_injective
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_transcendental_and_finiteDimensional_and_isSeparable_adjoin_of_coe_eq_coeffEmb_jq_of_charZero
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_isLevelAutAt_of_mem_gamma0_of_exists_ringHom
-import Theorems.Thm_IsPrimitiveRoot_exists_ringHom_zeta_eq_of_isCyclotomicExtension
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_levelAut_mem_chartAlgFin_and_sub_mem_of_isLevelAutAt_of_mem_ssJSet_twoChartIntegralModel
-import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_semiconj_of_coeffMap_of_isLevelAutAt
-import Theorems.Thm_RingHom_eq_of_forall_exists_sub_mem_pow_of_comp_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_chartAlgFin
+public import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isNoetherianRing_stalk_and_essFiniteType_and_isDomain_and_injective
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_transcendental_and_finiteDimensional_and_isSeparable_adjoin_of_coe_eq_coeffEmb_jq_of_charZero
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_isLevelAutAt_of_mem_gamma0_of_exists_ringHom
+public import Theorems.Thm_IsPrimitiveRoot_exists_ringHom_zeta_eq_of_isCyclotomicExtension
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_levelAut_mem_chartAlgFin_and_sub_mem_of_isLevelAutAt_of_mem_ssJSet_twoChartIntegralModel
+public import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_semiconj_of_coeffMap_of_isLevelAutAt
+public import Theorems.Thm_RingHom_eq_of_forall_exists_sub_mem_pow_of_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_linearPart_offDiag_mem_maximalIdeal_of_coeffMap_of_drinfeldChartWitness_linearPart_twoChartIntegralModel
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.FullLevel.SemistableCovering.instAlgebraSS ModularCurve.FullLevel.SemistableCovering.instFieldIg ModularCurve.FullLevel.SemistableCovering.instFieldSS ModularCurve.FullLevel.SemistableCovering.instAlgebraIg HomogeneousIdealQuotientGrading.quotGradingSubmoduleGradedMonoid HomogeneousIdealQuotientGrading.quotGradingGradedMonoid HomogeneousIdealQuotientGrading.quotGradingSubmoduleGradedAlgebraOfHomogeneous HomogeneousIdealQuotientGrading.quotGradingGradedRingOfHomogeneous AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver ModularCurve.LevelModuliDatum.Twist.instCommRing ModularCurve.LevelModuliDatum.Twist.instAlgebra ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub
 attribute [-instance] ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ValuationSubring.instIsAlgClosedResidueField WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver
@@ -240,7 +245,7 @@ theorem solution
     exact (hyτ (τR.symm a)).symm
   have hmapy : y.asIdeal.primeCompl.map τR.toMonoidHom = y.asIdeal.primeCompl := by
     ext x
-    simp only [Submonoid.mem_map, Ideal.mem_primeCompl_iff]
+    simp only [Ideal.mem_primeCompl_iff]
     constructor
     · rintro ⟨a, ha, rfl⟩
       exact fun h => ha ((hyτ a).mp h)
@@ -275,11 +280,11 @@ theorem solution
       apply Ideal.span_le.mpr
       intro x hx
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
-      rcases hx with rfl | rfl <;> simp [RingHom.mem_ker, MvPowerSeries.constantCoeff_X]
+      rcases hx with rfl | rfl <;> simp [RingHom.mem_ker]
     have h2 := hker h1
     rw [RingHom.mem_ker, map_sub] at h2
     have hF : MvPowerSeries.constantCoeff (DrinfeldCurve.LocalChart.drinfeldForm q W) = 0 := by
-      simp [DrinfeldCurve.LocalChart.drinfeldForm, MvPowerSeries.constantCoeff_X]
+      simp [DrinfeldCurve.LocalChart.drinfeldForm]
     rwa [hF, sub_zero] at h2
   have hrel_nu : ¬ IsUnit (MvPowerSeries.C (σ ϖ) * v - f * u) := by
     rw [MvPowerSeries.isUnit_iff_constantCoeff, map_sub, map_mul, map_mul, MvPowerSeries.constantCoeff_C, hf0,
@@ -322,7 +327,7 @@ theorem solution
       rwa [MvPowerSeries.isUnit_iff_constantCoeff, MvPowerSeries.constantCoeff_C] at this
   have hcWϖ : cW (σ ϖ) ∈ IsLocalRing.maximalIdeal S := (hcW_mem _).mpr hσϖ𝔪
   have hqS : (q : S) ∈ IsLocalRing.maximalIdeal S := by
-    have : (q : S) = cW (σ (q : A)) := by simp [hcW]
+    have : (q : S) = cW (σ (q : A)) := by simp
     rw [this, hcW_mem]
     exact hσ𝔪 _ hAq
 
@@ -581,7 +586,7 @@ theorem solution
     induction hp using Submodule.span_induction with
     | mem x hx =>
         obtain ⟨a, ha, b, hb, rfl⟩ := Set.mem_mul.mp hx
-        simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at ha hb
+        simp only [Set.mem_insert_iff] at ha hb
         rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
         · exact ⟨1, 0, 0, by ring⟩
         · exact ⟨0, 1, 0, by ring⟩
@@ -649,7 +654,7 @@ theorem solution
     rw [hJdef, Ideal.map_span]
     congr 1
     ext x
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_image]
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
     constructor
     · rintro (rfl | rfl)
       · exact ⟨_, Or.inl rfl, rfl⟩
@@ -696,7 +701,7 @@ theorem solution
   have h𝔑le : Ideal.span {mkS (MvPowerSeries.X 0), mkS (MvPowerSeries.X 1)} ≤ IsLocalRing.maximalIdeal S := by
     apply Ideal.span_le.mpr
     intro x hx
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    simp only [Set.mem_insert_iff] at hx
     rw [SetLike.mem_coe, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
     rcases hx with rfl | rfl <;>
     · intro hu'
@@ -890,7 +895,7 @@ theorem solution
     apply Units.ext
     rw [Units.val_mul, ModularCurve.FullLevel.coe_diagOneElem, ModularCurve.FullLevel.coe_diagOneElem, Units.val_one,
       Matrix.mul_fin_two, Matrix.one_fin_two]
-    simp only [Units.val_inv_eq_inv_val, mul_one, mul_zero, zero_add, add_zero, one_mul, zero_mul,
+    simp only [Units.val_inv_eq_inv_val, mul_zero, zero_add, add_zero, one_mul, zero_mul,
       Units.mul_inv']
   have hredγ : ((ModularCurve.FullLevel.redQ q γ : CuspidalType.GL2 q) : Matrix (Fin 2) (Fin 2) (ZMod q)) =
       !![1, 0; ((ℓ * M' : ℤ) : ZMod q), 1] := by
@@ -902,7 +907,7 @@ theorem solution
       !![1, 0; 0, ((d₀⁻¹ : (ZMod q)ˣ) : ZMod q)]) : Matrix (Fin 2) (Fin 2) (ZMod q)) =
       !![1, 0; (d₀ : ZMod q) * ((ℓ * M' : ℤ) : ZMod q), 1] := by
     rw [Matrix.mul_fin_two, Matrix.mul_fin_two]
-    simp only [mul_one, mul_zero, zero_add, add_zero, one_mul, zero_mul, Units.mul_inv]
+    simp only [mul_one, mul_zero, zero_add, add_zero, zero_mul, Units.mul_inv]
   have hent : ∀ ii jj : Fin 2, (((γ'⁻¹ : SL(2, ℤ)) ii jj : ℤ) : ZMod q) =
       (!![1, 0; (d₀ : ZMod q) * ((ℓ * M' : ℤ) : ZMod q), 1] : Matrix (Fin 2) (Fin 2) (ZMod q)) ii jj := by
     intro ii jj

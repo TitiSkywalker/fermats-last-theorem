@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IsLevelPStructure_variableChange
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ theorem preNormEDS'_smul (b c d μ : R) (n : ℕ) :
   | zero => simp
   | one => simp
   | two => simp
-  | three => simp [preNormEDS'_three]
+  | three => simp
   | four => simp [preNormEDS'_four]
   | even m ih =>
     have h1 := ih (m + 1) (by omega)

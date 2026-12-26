@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_apply_nilEval_natCast_eq_mapPt_act_of_isFormalModuleVia
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_IsFormalCoordinates_eq_of_forall_apply_nilEval_eq
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_apply_nilEval_natCast_eq_mapPt_act_of_isFormalModuleVia
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_IsFormalCoordinates_eq_of_forall_apply_nilEval_eq
+public import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_monoidHom_units_zmod_eq_pow_of_endomorphismDictionary_slack_of_comm
 
 set_option autoImplicit false
@@ -59,7 +64,7 @@ theorem exists_int_of_coe_mem (hΛ : IsOrder Λ) (q : ℚ) (hq : ((q : ℚ) : �
     have hinj : Function.Injective (IsScalarTower.toAlgHom ℤ ℚ ℍ[ℚ, a, b]) := (algebraMap ℚ ℍ[ℚ, a, b]).injective
     exact (isIntegral_algHom_iff (IsScalarTower.toAlgHom ℤ ℚ ℍ[ℚ, a, b]) hinj).mp hint
   obtain ⟨m, hm⟩ := (IsIntegrallyClosed.isIntegral_iff (R := ℤ) (K := ℚ)).mp hint'
-  exact ⟨m, by simpa using hm⟩
+  exact ⟨m, hm⟩
 
 theorem zmod_eq_of_cong (hΛ : IsOrder Λ) {n : ℕ} [NeZero n] (c d : ℤ)
     (h : Cong Λ n (((c : ℚ)) : ℍ[ℚ, a, b]) (((d : ℚ)) : ℍ[ℚ, a, b])) : (c : ZMod n) = (d : ZMod n) := by
@@ -100,7 +105,7 @@ theorem cong_of_pushPt_act_eq [Nontrivial S] {n : ℕ} (P : A.FullLevel n) (x y 
   have hsec : ∀ z : ↥Λ, i z sP = FakeEllipticCurve.sectionAt (pushPt (A.act z) (A.act_over z) P.P) k sk := by
     intro z
     apply Subtype.ext
-    simp only [i, sP, FakeEllipticCurve.sectionAt, pushPt, mapPt_coe, GoodReductionJacobian.schemeHomOverComp_coe,
+    simp only [i, sP, FakeEllipticCurve.sectionAt, mapPt_coe, GoodReductionJacobian.schemeHomOverComp_coe,
       Category.assoc]
   have hxy : i x sP = i y sP := by rw [hsec, hsec, h]
   have i_add : ∀ (u v : ↥Λ) (Q : SchemeHomOver (geomPoint k sk) A.f), i (u + v) Q = i u Q * i v Q :=
@@ -286,7 +291,7 @@ theorem solution
   have hr0 : (r : K₀) ≠ 0 := by exact_mod_cast hr.ne_zero
   set G : Matrix (Fin 2) (Fin 2) K₀ := (g : Matrix (Fin 2) (Fin 2) K₀) with hG
   set Gi : Matrix (Fin 2) (Fin 2) K₀ := ((g⁻¹ : Matrix.GeneralLinearGroup (Fin 2) K₀) : Matrix (Fin 2) (Fin 2) K₀) with hGi
-  have hGiG : Gi * G = 1 := by simp only [hG, hGi]; exact Units.inv_mul g
+  have hGiG : Gi * G = 1 := by simp only [hG]; exact Units.inv_mul g
   have hGGi : G * Gi = 1 := by simp only [hG, hGi]; exact Units.mul_inv g
   let I : ↥Γt → Matrix (Fin 2) (Fin 2) K₀ := fun γ => ι₀ ((γ : (ℍ[ℚ, a₁, b₁])ˣ) : ℍ[ℚ, a₁, b₁])
   have hImul : ∀ γ γ' : ↥Γt, I (γ * γ') = I γ * I γ' := by
@@ -320,7 +325,7 @@ theorem solution
         ((((r ^ j : ℕ) : ℕ) : K₀) * (r : K₀) ^ k γ * (r : K₀) ^ k γ') • (G * I (γ * γ') * Gi) := by
       rw [smul_smul] at h2
       rw [h2, ← hM]
-      simp only [smul_mul_assoc, mul_smul_comm, smul_smul, mul_assoc]
+      simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
       congr 1
       ring
 

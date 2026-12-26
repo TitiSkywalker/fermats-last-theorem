@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DeligneSerre_eq_of_finite_eulerProduct_functionalEquation_of_norm_coeff_two_eq_one
 
 set_option autoImplicit false
@@ -691,7 +697,7 @@ theorem norm_eq_one_of_roots_eq {p : ℕ} (hp : 2 ≤ p) (a b : ℕ) (B B' Cm C'
       · exact hm'0 ((div_eq_zero_iff.mp h0).resolve_right hp0)
     · left
       have := congrArg (fun w : ℂ => ‖w‖) hβe
-      simp only [norm_div, hpn, hB' β hβ] at this
+      simp only [norm_div, hB' β hβ] at this
       have hp' : (0 : ℝ) < p := by linarith
       field_simp at this
       linarith

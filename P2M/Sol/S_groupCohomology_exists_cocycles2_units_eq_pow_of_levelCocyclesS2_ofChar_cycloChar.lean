@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_cocycles2_units_eq_pow_of_levelCocyclesS2_ofChar_cycloChar
 
 set_option autoImplicit false
@@ -79,7 +83,7 @@ theorem solution
     rw [Units.val_pow_eq_pow_val, map_pow, Units.val_one, map_one]
     exact hζF ▸ hζ.pow_eq_one
   have hzp : (zmultiplesHom (Rep.ofMulDistribMulAction (F ≃ₐ[ℚ] F) Fˣ) (Additive.ofMul ζF)) (p : ℤ) = 0 := by
-    simp only [zmultiplesHom_apply, natCast_zsmul]
+    simp only [zmultiplesHom_apply]
     change p • (Additive.ofMul ζF : Additive Fˣ) = (0 : Additive Fˣ)
     rw [← ofMul_pow, hζp, ofMul_one]
   let κ : ZMod p →+ (Rep.ofMulDistribMulAction (F ≃ₐ[ℚ] F) Fˣ) :=
@@ -89,7 +93,7 @@ theorem solution
     conv_lhs => rw [← ZMod.natCast_zmod_val a]
     rw [show ((a.val : ℕ) : ZMod p) = ((a.val : ℤ) : ZMod p) by push_cast; rfl]
     rw [ZMod.lift_coe]
-    simp only [zmultiplesHom_apply, natCast_zsmul]
+    simp only [natCast_zsmul]
     change a.val • (Additive.ofMul ζF : Additive Fˣ) = (Additive.ofMul (ζF ^ a.val) : Additive Fˣ)
     rw [← ofMul_pow]
 

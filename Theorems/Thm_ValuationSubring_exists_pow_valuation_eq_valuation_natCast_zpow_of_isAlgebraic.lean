@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_exists_pow_valuation_eq_valuation_natCast_zpow_of_isAlgebraic
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_exists_pow_valuation_eq_valuation_natCast_zpow_of_isAlgebraic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ValuationSubring.exists_pow_valuation_eq_valuation_natCast_zpow_of_isAlgebraic
     {K : Type*} [Field K] [Algebra ℚ K] [Algebra.IsAlgebraic ℚ K]

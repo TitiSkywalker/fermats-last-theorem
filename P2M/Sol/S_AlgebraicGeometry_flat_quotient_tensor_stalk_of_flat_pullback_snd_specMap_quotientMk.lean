@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_flat_quotient_tensor_stalk_of_flat_pullback_snd_specMap_quotientMk
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ theorem flat_tensor_sections
         (Algebra.TensorProduct.comm R (↑Γ(Z, U)) T).toRingHom.comp
           (Algebra.TensorProduct.includeRight (R := R) (A := ↑Γ(Z, U)) (B := T) : T →+* ↑Γ(Z, U) ⊗[R] T) := by
       ext t
-      simp [Algebra.TensorProduct.includeLeftRingHom, Algebra.TensorProduct.includeRight_apply]
+      simp [Algebra.TensorProduct.includeRight_apply]
     rw [hcomp]
     exact RingHom.Flat.comp hR (RingHom.Flat.of_bijective (Algebra.TensorProduct.comm R (↑Γ(Z, U)) T).bijective)
   have halg : algebraMap T (T ⊗[R] ↑Γ(Z, U)) = Algebra.TensorProduct.includeLeftRingHom := by
@@ -82,7 +88,7 @@ theorem solution
     (Algebra.TensorProduct.map (AlgHom.id R (R ⧸ J)) (IsScalarTower.toAlgHom R ↑Γ(Z, U) ↑(Z.presheaf.stalk z))).toAlgebra
   haveI hst : IsScalarTower (R ⧸ J) ((R ⧸ J) ⊗[R] ↑Γ(Z, U)) ((R ⧸ J) ⊗[R] ↑(Z.presheaf.stalk z)) :=
     @IsScalarTower.of_algebraMap_eq (R ⧸ J) ((R ⧸ J) ⊗[R] ↑Γ(Z, U)) ((R ⧸ J) ⊗[R] ↑(Z.presheaf.stalk z)) _ _ _ _ algB _
-      (fun x => by simp [algB, RingHom.algebraMap_toAlgebra, Algebra.TensorProduct.algebraMap_apply])
+      (fun x => by simp [RingHom.algebraMap_toAlgebra, Algebra.TensorProduct.algebraMap_apply])
   haveI hlocT : IsLocalization (((hU.primeIdealOf ⟨z, hzU⟩).asIdeal.primeCompl).map (Algebra.TensorProduct.includeRight (R := R) (A := R ⧸ J))) ((R ⧸ J) ⊗[R] ↑(Z.presheaf.stalk z)) :=
     IsLocalization.tensorProduct_tensorProduct_right R (R ⧸ J) (hU.primeIdealOf ⟨z, hzU⟩).asIdeal.primeCompl ↑(Z.presheaf.stalk z)
       (by ext; simp [RingHom.algebraMap_toAlgebra])

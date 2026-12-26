@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Compat_Mathlib430
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Compat_Mathlib430
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_smul_eq_and_forall_smul_sub_mem_nonunits_iff_mem_inertia_and_card_eq_ramificationIdxIn
 
 set_option autoImplicit false
@@ -108,7 +114,7 @@ theorem solution
     have hdmax : d ∈ IsLocalRing.maximalIdeal ↥P :=
       (Ideal.mul_unit_mem_iff_mem _ (huT'.mul huT)).mp hmax
     have := (P.coe_mem_nonunits_iff).mpr hdmax
-    simpa [hd] using this
+    simpa using this
   have h1 : ∀ g : G, (g • P = P ∧ ∀ e : ↥P, g • (e : F) - e ∈ P.nonunits) ↔ g ∈ 𝔓.inertia G := by
     intro g
     refine ⟨fun ⟨_, hres⟩ => ?_, key g⟩

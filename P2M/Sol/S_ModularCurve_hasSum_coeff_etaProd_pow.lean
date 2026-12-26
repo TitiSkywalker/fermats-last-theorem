@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_hasSum_coeff_etaProd_pow
 set_option maxHeartbeats 3200000
 set_option autoImplicit false
@@ -30,7 +36,7 @@ theorem Cong.one (m : ℕ) : Cong m 1 := by simp [Cong]
 
 theorem Cong.pow {m : ℕ} {G : PowerSeries ℤ} (hG : Cong m G) (a : ℕ) : Cong m (G ^ a) := by
   induction a with
-  | zero => simpa using Cong.one m
+  | zero => exact Cong.one m
   | succ a ih => rw [pow_succ]; exact ih.mul hG
 
 theorem Cong.prod {m : ℕ} {ι : Type*} (s : Finset ι) {g : ι → PowerSeries ℤ} (hg : ∀ i ∈ s, Cong m (g i)) :
@@ -129,7 +135,7 @@ theorem Maj.one : Maj 1 1 := by
 
 theorem Maj.pow {φ : Polynomial ℤ} {Φ : Polynomial ℝ} (h : Maj φ Φ) (a : ℕ) : Maj (φ ^ a) (Φ ^ a) := by
   induction a with
-  | zero => simpa using Maj.one
+  | zero => exact Maj.one
   | succ a ih => rw [pow_succ, pow_succ]; exact ih.mul h
 
 theorem Maj.prod {ι : Type*} (s : Finset ι) {φ : ι → Polynomial ℤ} {Φ : ι → Polynomial ℝ}
@@ -229,7 +235,7 @@ theorem main (a : ℕ) {q : ℂ} (hq : ‖q‖ < 1) :
   have hg : Summable g := by
     refine Summable.of_norm_bounded hsumm (fun m => ?_)
     have := hbound (m + 1) m
-    simpa only [F, g, coeff_etaProd_pow_eq_coeff_f a m (m + 1) (Nat.lt_succ_self m)] using this
+    simpa only [g, coeff_etaProd_pow_eq_coeff_f a m (m + 1) (Nat.lt_succ_self m)] using this
   rw [← heq]
   exact hg.hasSum
 

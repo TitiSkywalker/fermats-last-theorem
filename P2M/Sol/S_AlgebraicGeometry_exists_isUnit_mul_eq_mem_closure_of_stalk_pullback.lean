@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_exists_algEquiv_globalSections_pullback_spec_tensorProduct
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_exists_algEquiv_globalSections_pullback_spec_tensorProduct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isUnit_mul_eq_mem_closure_of_stalk_pullback
 set_option autoImplicit false
 
@@ -82,7 +87,7 @@ theorem solution
           (Z.presheaf.map ((TopologicalSpace.Opens.map q.base).map k).op).hom ((q.app W').hom t) := by
       intro Y Z q W W' k t
       have := congrArg (fun ψ => ψ.hom t) (q.naturality k.op)
-      simpa [CommRingCat.hom_comp, RingHom.comp_apply] using this
+      simpa [RingHom.comp_apply] using this
 
     have I1 : ∀ a' : Γ(Spec (CommRingCat.of A), ⊤),
         (ι'.stalkMap x').hom (((pullback f g).presheaf.germ ((pullback.fst f g) ⁻¹ᵁ (i ''ᵁ ⊤)) (ι'.base x') hx).hom

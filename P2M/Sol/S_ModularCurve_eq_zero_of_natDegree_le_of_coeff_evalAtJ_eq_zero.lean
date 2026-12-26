@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eq_zero_of_natDegree_le_of_coeff_evalAtJ_eq_zero
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ theorem coeff_evalAtJ_neg_natDegree (P : Polynomial ℤ) (d : ℕ) (hd : P.natDe
     refine Finset.sum_congr rfl fun e _ => ?_
     rw [map_mul, map_pow, evalAtJ_X]
     congr 1
-    simp [evalAtJ]
+    simp
   rw [hsum, HahnSeries.coeff_sum]
   rw [Finset.sum_eq_single d]
   · rw [show ((P.coeff d : ℤ) : LaurentSeries ℚ) = HahnSeries.C ((P.coeff d : ℚ)) by

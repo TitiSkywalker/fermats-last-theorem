@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_norm_prod
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_norm_prod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_algebraMap_norm_eq_norm_mul_norm_of_adjoin_eq_top
 
 open scoped TensorProduct

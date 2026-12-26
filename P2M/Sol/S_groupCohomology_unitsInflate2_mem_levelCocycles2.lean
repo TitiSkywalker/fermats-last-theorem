@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_unitsInflate2_mem_levelCocycles2
 
 set_option autoImplicit false

@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_TateSlots
-import P2M.Util
-import P2M.Sol.S_ModularCurve_coeff_slotSubst_tateUnivX_eq_zero_of_lt_min_and_coeff_eq_and_order_eq_min
+module
+public import Definitions.Def_ModularCurve_TateSlots
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_coeff_slotSubst_tateUnivX_eq_zero_of_lt_min_and_coeff_eq_and_order_eq_min
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

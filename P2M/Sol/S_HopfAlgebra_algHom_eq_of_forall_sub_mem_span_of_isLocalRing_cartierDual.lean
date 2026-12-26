@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Theorems.Thm_HopfAlgebra_convPow_finrank_eq_one_of_isCocomm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Theorems.Thm_HopfAlgebra_convPow_finrank_eq_one_of_isCocomm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_algHom_eq_of_forall_sub_mem_span_of_isLocalRing_cartierDual
 
 set_option autoImplicit false
@@ -92,7 +97,7 @@ lemma InFilt.mul {a b : ℕ} {f g : WithConv (H →ₗ[O] Y)} (hf : InFilt ℓ a
   change Filt ℓ (a + b) ((f * g).ofConv h)
   rw [LinearMap.convMul_apply]
   induction (CoalgebraStruct.comul (R := O) h) using TensorProduct.induction_on with
-  | zero => simpa using Filt.zero_right (ℓ := ℓ) (Y := Y) (a + b)
+  | zero => exact Filt.zero_right (ℓ := ℓ) (Y := Y) (a + b)
   | tmul p q =>
     rw [TensorProduct.map_tmul, LinearMap.mul'_apply]
     exact (hf p).mul (hg q)
@@ -149,7 +154,7 @@ lemma InFilt.succ_of_pow_eq_one (hℓ : ℓ.Prime)
   have hbin := (Commute.one_right N).add_pow (q + 2)
   simp only [one_pow, mul_one] at hbin
   rw [← hyN, hy, sum_range_eq_add_add_sum] at hbin
-  simp only [pow_zero, Nat.choose_zero_right, Nat.cast_one, mul_one, pow_one,
+  simp only [Nat.choose_zero_right, Nat.cast_one, mul_one, pow_one,
     Nat.choose_one_right] at hbin
 
   set S := ∑ k ∈ Finset.range (q + 1), N ^ (k + 2) * ((q + 2).choose (k + 2) : WithConv (H →ₗ[O] Y))
@@ -626,7 +631,7 @@ lemma natCast_mul_eq_zero_imp [IsDomain O] [Module.IsTorsionFree O Y] (hℓ0 : (
     (v : Y) (hv : (ℓ : Y) * v = 0) : v = 0 := by
   have e : (ℓ : O) • v = (ℓ : Y) * v := by rw [Algebra.smul_def, map_natCast]
   have := smul_right_injective Y hℓ0 (e.trans (hv.trans (smul_zero (ℓ : O)).symm))
-  simpa using this
+  exact this
 
 lemma eq_zero_of_forall_filt [IsNoetherianRing O] [IsLocalRing O] [Module.Finite O Y]
     (hℓu : ¬ IsUnit (ℓ : O)) (v : Y) (hv : ∀ m : ℕ, Filt ℓ m v) : v = 0 := by

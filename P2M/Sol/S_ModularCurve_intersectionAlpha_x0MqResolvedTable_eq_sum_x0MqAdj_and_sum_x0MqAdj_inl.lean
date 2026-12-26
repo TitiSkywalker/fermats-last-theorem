@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0MqResolvedTable
-import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0MqResolvedTable
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_intersectionAlpha_x0MqResolvedTable_eq_sum_x0MqAdj_and_sum_x0MqAdj_inl
 
 set_option autoImplicit false
@@ -63,8 +69,8 @@ theorem chainPos_side_eq_inr_iff (x : node) (hx : 1 ≤ width x) (b : Fin 2) (x'
         rw [chainPos_of_pos_of_lt'' width x d hd0 hd] at h'
         exact hxx (congrArg Sigma.fst (Sum.inr.inj h'))
       fin_cases b
-      · exact key 1 one_ne_zero (by omega) (by simpa using h)
-      · exact key (width x - 1) (by omega) (by omega) (by simpa using h)
+      · exact key 1 one_ne_zero (by omega) (h)
+      · exact key (width x - 1) (by omega) (by omega) (h)
 
 theorem x0MqAdj_inl_eq (hw : ∀ x, 1 ≤ width x) (b : Fin 2) (F : X0MqComponents width) :
     x0MqAdj width F (Sum.inl b) =
@@ -74,7 +80,7 @@ theorem x0MqAdj_inl_eq (hw : ∀ x, 1 ≤ width x) (b : Fin 2) (F : X0MqComponen
     have hrw : ∀ x, (Sum.inl j = DRResolvedModelPackage.chainPos width x (if b = 0 then 1 else width x - 1)) ↔
         (j ≠ b ∧ width x = 1) := fun x => by rw [eq_comm, chainPos_side_eq_inl_iff width x (hw x)]
     simp_rw [hrw]
-    by_cases hjb : j = b <;> simp [x0MqAdj, hjb, Finset.sum_boole]
+    by_cases hjb : j = b <;> simp [x0MqAdj, hjb]
   ·
     have hrw : ∀ x, (Sum.inr ⟨x', k⟩ = DRResolvedModelPackage.chainPos width x (if b = 0 then 1 else width x - 1)) ↔
         (x = x' ∧ ((b = 0 ∧ (k : ℕ) = 0) ∨ (b = 1 ∧ (k : ℕ) = width x' - 2))) := fun x => by

@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.DedekindDomain.Different
-import P2M.Util
-import P2M.Sol.S_Ideal_ramificationIdx_pow_not_dvd_differentIdeal
+module
+public import Mathlib.RingTheory.DedekindDomain.Different
+public import P2M.Util
+public import P2M.Sol.S_Ideal_ramificationIdx_pow_not_dvd_differentIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Ideal.ramificationIdx_pow_not_dvd_differentIdeal (A : Type*) {B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     [IsDedekindDomain A] [IsDedekindDomain B] [Module.IsTorsionFree A B] [Module.Finite A B]

@@ -1,19 +1,24 @@
-import Mathlib
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_ModulesIhomSections
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_basis_pullback_of_field_point
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isFrameOn_sheafificationAdjunction_unit_iotaMulti
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exteriorPower_map_app_unit_iotaMulti_eq_det_smul
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_exists_basis
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isInvertible_det_of_isLocallyFreeOfRank
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_basis_one
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_rightUnitor_hom_app_tensorSections
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_ModulesIhomSections
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_basis_pullback_of_field_point
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isFrameOn_sheafificationAdjunction_unit_iotaMulti
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exteriorPower_map_app_unit_iotaMulti_eq_det_smul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_exists_basis
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isInvertible_det_of_isLocallyFreeOfRank
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_basis_one
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_rightUnitor_hom_app_tensorSections
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_pullbackSection_dual_det_eq_zero_iff_not_isIso
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
 attribute [-simp] PresheafOfModules.pushforwardCongr_inv_app_app_apply PresheafOfModules.pushforwardNatTrans_app_app_apply PresheafOfModules.pushforwardCongr_hom_app_app_apply PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app
@@ -126,8 +131,7 @@ lemma pullback_map_app_eta {Q Q' : X.Modules} (g : Q ⟶ Q') (V : X.Opens) (m : 
     ((Scheme.Modules.pullback s).map g).app (s ⁻¹ᵁ V) (eta s Q V m) = eta s Q' V (g.app V m) := by
   have h := congrArg (fun k => Scheme.Modules.Hom.app k V m)
     ((Scheme.Modules.pullbackPushforwardAdjunction s).unit.naturality g)
-  simp only [Functor.id_map, Functor.comp_map, Scheme.Modules.Hom.comp_app,
-    CategoryTheory.comp_apply] at h
+  simp only [Functor.id_map, Functor.comp_map, CategoryTheory.comp_apply] at h
   exact h.symm
 
 lemma map_app_unitSection {N : (Spec (CommRingCat.of K)).Modules}

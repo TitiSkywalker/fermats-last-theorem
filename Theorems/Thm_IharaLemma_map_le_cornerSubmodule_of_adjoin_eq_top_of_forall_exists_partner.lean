@@ -1,8 +1,13 @@
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.RingTheory.Finiteness.Defs
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import P2M.Util
-import P2M.Sol.S_IharaLemma_map_le_cornerSubmodule_of_adjoin_eq_top_of_forall_exists_partner
+module
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import P2M.Util
+public import P2M.Sol.S_IharaLemma_map_le_cornerSubmodule_of_adjoin_eq_top_of_forall_exists_partner
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

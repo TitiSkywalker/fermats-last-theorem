@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SchemeFrobenius
-import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-import Theorems.Thm_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SchemeFrobenius
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+public import Theorems.Thm_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Smooth_isFinite_and_flat_and_surjective_of_isPullback_frobenius
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

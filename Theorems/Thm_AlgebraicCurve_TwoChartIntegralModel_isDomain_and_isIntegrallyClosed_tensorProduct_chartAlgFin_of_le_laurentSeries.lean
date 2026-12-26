@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_TwoChartIntegralModel_isDomain_and_isIntegrallyClosed_tensorProduct_chartAlgFin_of_le_laurentSeries
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_TwoChartIntegralModel_isDomain_and_isIntegrallyClosed_tensorProduct_chartAlgFin_of_le_laurentSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single
 
 set_option autoImplicit false

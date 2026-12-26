@@ -1,5 +1,11 @@
-import Definitions.Def_CompletionInvariants
-import Definitions.Def_SemilocalAdicCompletion
+module
+public import Definitions.Def_CompletionInvariants
+public import Definitions.Def_SemilocalAdicCompletion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u₁ u₂ u₃
 

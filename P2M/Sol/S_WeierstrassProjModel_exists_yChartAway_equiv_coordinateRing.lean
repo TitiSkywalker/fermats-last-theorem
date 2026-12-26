@@ -1,12 +1,12 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
-import Mathlib.RingTheory.TensorProduct.Quotient
-import Mathlib.RingTheory.TensorProduct.MvPolynomial
-import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.RingTheory.Localization.Away.Basic
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_exists_yChartAway_equiv_coordinateRing
 
 universe u
@@ -378,7 +378,7 @@ theorem kw_no3a_wdp_mprt_aqcCR_ker_q_le_span (V : WeierstrassCurve.Projective R)
       Subtype.ext (by simp only [Submonoid.coe_mul]; rw [← pow_add, Nat.sub_add_cancel hmn])]
   rw [Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   refine ⟨1, ?_⟩
-  simp only [OneMemClass.coe_one, one_mul]
+  simp only [one_mul]
   rw [mul_comm p' V.polynomial, ← hp'_eq]
   ring
 
@@ -403,7 +403,7 @@ theorem kw_no3a_wdp_mprt_aqcCR_q_comp_ambientFromR (V : WeierstrassCurve.Project
       = kw_no3a_wdp_mprt_zcdCR_fromR V i := by
   refine RingHom.ext fun r => ?_
   rw [HomogeneousLocalization.ext_iff_val, kw_no3a_wdp_mprt_aqcCR_fromR_val, RingHom.comp_apply]
-  simp only [kw_no3a_wdp_mprt_aqcCR_q, kw_no3a_wdp_mprt_aqcCR_ambientFromR, RingHom.coe_mk,
+  simp only [kw_no3a_wdp_mprt_aqcCR_ambientFromR, RingHom.coe_mk,
     MonoidHom.coe_mk, OneHom.coe_mk, kw_no3a_wdp_mprt_aqcCR_ambientFromRElem,
     HomogeneousLocalization.Away.map]
   rfl
@@ -484,7 +484,7 @@ theorem kw_no3a_wdp_mprt_ydeCR_dehomY_X_two :
 
 theorem kw_no3a_wdp_mprt_ydeCR_dehomY_C (r : R) :
     kw_no3a_wdp_mprt_ydeCR_dehomY (C r : MvPolynomial (Fin 3) R) = MvPolynomial.C r := by
-  simp [kw_no3a_wdp_mprt_ydeCR_dehomY]
+  simp
 
 def kw_no3a_wdp_mprt_ydeCR_yX :
     HomogeneousLocalization.Away (homogeneousSubmodule (Fin 3) R)

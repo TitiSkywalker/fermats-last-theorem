@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_Adic
-import P2M.Util
-import P2M.Sol.S_GaloisRepAdic_apply_eq_one_of_wild_of_charpoly_eq
+module
+public import Definitions.Def_GaloisRep_Adic
+public import P2M.Util
+public import P2M.Sol.S_GaloisRepAdic_apply_eq_one_of_wild_of_charpoly_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open Polynomial

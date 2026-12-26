@@ -1,40 +1,37 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_HeckeGalois_MazurCase1BundleNoBT1
-import Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
-import Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
-import Theorems.Thm_ModularCurve_exists_submodule_heckeTorsion_jZero_finrank_eq_two_baseChange_equiv_of_isAbsolutelyIrreducible
-import Theorems.Thm_ModularCurve_exists_finiteFlat_local_local_model_heckeTorsion_jZero_of_heckeGen_mem
-import Theorems.Thm_ModularCurve_exists_bialgHom_surjective_model_submodule_heckeTorsion_jZero
-import Theorems.Thm_ModularCurve_exists_bilinForm_heckeTorsion_jZero_nondegenerate_smul_eq_cyclotomic_of_baseChange_equiv
-import Theorems.Thm_ModularCurve_exists_submodule_quotient_heckeTorsion_jZero_linearEquiv_galoisStable_of_baseChange_equiv
-import Theorems.Thm_ModularCurve_finiteFlatModel_heckeEndo_eq_algebraMap_counit_of_mem
-import Theorems.Thm_ModularCurve_finiteFlatModel_comul_comp_heckeEndo
-import Theorems.Thm_ModularCurve_finiteFlatModel_heckeEndo_one_mul_add
-import Theorems.Thm_Deformation_DieudonneModule_map_apply_eq_add_of_toLinearMap_eq_mul_comp_map_comp_comul
-import Theorems.Thm_Deformation_DieudonneModule_exists_natCard_algHom_eq_pow_and_natCard_baseChange_eq_pow_of_isLocalRing_cartierDual
-import Theorems.Thm_Deformation_DieudonneModule_exists_surjective_ker_map_of_bottomLayer
-import Theorems.Thm_ModularCurve_natCard_dieudonneModule_quot_range_verschiebung_le_of_local_local_model_heckeTorsion_jZero
-import Theorems.Thm_Deformation_DieudonneModule_map_baseChange_surjective_injective_fontaineHodge_of_range_eq_hopfKer
-import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import Theorems.Thm_Deformation_DieudonneModule_exists_ringHom_addMonoidEnd_apply_eq_map
-import Theorems.Thm_ModularCurve_MazurII142_OdaDictionaryNoBT1_finrank_eq_two_of_finrank_ker_frob_eq
-import Theorems.Thm_Deformation_DieudonneModule_natCard_ker_frobenius_eq_natCard_quot_range_verschiebung_of_cyclotomicPairing
-import Theorems.Thm_CartierDual_isLocalRing_baseChange_and_isLocalRing_cartierDual_baseChange
-import Theorems.Thm_CartierDual_isLocalRing_cartierDual_of_bialgHom_surjective
-import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
-import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
-import Theorems.Thm_Deformation_DieudonneModule_exists_finrank_eq_pow_and_natCard_eq_pow_of_isLocalRing_cartierDual
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_HeckeGalois_MazurCase1BundleNoBT1
+public import Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
+public import Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
+public import Theorems.Thm_ModularCurve_exists_submodule_heckeTorsion_jZero_finrank_eq_two_baseChange_equiv_of_isAbsolutelyIrreducible
+public import Theorems.Thm_ModularCurve_exists_finiteFlat_local_local_model_heckeTorsion_jZero_of_heckeGen_mem
+public import Theorems.Thm_ModularCurve_exists_bialgHom_surjective_model_submodule_heckeTorsion_jZero
+public import Theorems.Thm_ModularCurve_exists_bilinForm_heckeTorsion_jZero_nondegenerate_smul_eq_cyclotomic_of_baseChange_equiv
+public import Theorems.Thm_ModularCurve_exists_submodule_quotient_heckeTorsion_jZero_linearEquiv_galoisStable_of_baseChange_equiv
+public import Theorems.Thm_ModularCurve_finiteFlatModel_heckeEndo_eq_algebraMap_counit_of_mem
+public import Theorems.Thm_ModularCurve_finiteFlatModel_comul_comp_heckeEndo
+public import Theorems.Thm_ModularCurve_finiteFlatModel_heckeEndo_one_mul_add
+public import Theorems.Thm_Deformation_DieudonneModule_map_apply_eq_add_of_toLinearMap_eq_mul_comp_map_comp_comul
+public import Theorems.Thm_Deformation_DieudonneModule_exists_natCard_algHom_eq_pow_and_natCard_baseChange_eq_pow_of_isLocalRing_cartierDual
+public import Theorems.Thm_Deformation_DieudonneModule_exists_surjective_ker_map_of_bottomLayer
+public import Theorems.Thm_ModularCurve_natCard_dieudonneModule_quot_range_verschiebung_le_of_local_local_model_heckeTorsion_jZero
+public import Theorems.Thm_Deformation_DieudonneModule_exists_ringHom_addMonoidEnd_apply_eq_map
+public import Theorems.Thm_ModularCurve_MazurII142_OdaDictionaryNoBT1_finrank_eq_two_of_finrank_ker_frob_eq
+public import Theorems.Thm_Deformation_DieudonneModule_natCard_ker_frobenius_eq_natCard_quot_range_verschiebung_of_cyclotomicPairing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finrank_heckeTorsion_jZero_le_two_of_isAbsolutelyIrreducible_of_heckeGen_mem
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois TateModule.instModule TateModule.instSMul CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve
 attribute [-instance] WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsScalarTowerJAdjoin HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient
@@ -135,7 +132,7 @@ theorem exists_theta
 
           ext x
           have hx := LinearMap.congr_fun h x
-          simpa [Algebra.TensorProduct.map_tmul, TensorProduct.AlgebraTensorModule.map_eq] using hx.symm)
+          simpa [TensorProduct.AlgebraTensorModule.map_eq] using hx.symm)
   have hθ : ∀ a, (θ a : H →ₐ[GaloisRep.ratLocalizedAt p] H) = φ (lift a) := fun a => rfl
   have hθapp : ∀ a h, θ a h = φ (lift a) h := fun a h => rfl
   refine ⟨θ, ?_, ?_, ?_, ?_, ?_⟩
@@ -240,16 +237,15 @@ theorem baseChange_conv {R S A : Type} [CommRing R] [CommRing S] [Algebra R S] [
   | tmul s a =>
     have hha : h a = LinearMap.mul' R A (TensorProduct.map (f : A →ₐ[R] A).toLinearMap (g : A →ₐ[R] A).toLinearMap
         (Coalgebra.comul a)) := by
-      have := LinearMap.congr_fun hh a; simpa using this
-    simp only [AlgHom.toLinearMap_apply, LinearMap.comp_apply, TensorProduct.comul_tmul,
-      CommSemiring.comul_apply]
+      have := LinearMap.congr_fun hh a; exact this
+    simp only [AlgHom.toLinearMap_apply, LinearMap.comp_apply, TensorProduct.comul_tmul]
     rw [show (Bialgebra.TensorProduct.map (BialgHom.id S S) h : S ⊗[R] A →ₐ[S] S ⊗[R] A) (s ⊗ₜ a) = s ⊗ₜ h a from rfl,
       hha]
     induction (Coalgebra.comul (R := R) a) using TensorProduct.induction_on with
     | zero => simp only [TensorProduct.tmul_zero, LinearEquiv.map_zero, LinearMap.map_zero]
     | add x y hx hy => simp only [map_add, TensorProduct.tmul_add, hx, hy]
     | tmul a₁ a₂ =>
-      simp [TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul, Algebra.TensorProduct.tmul_mul_tmul]
+      simp [Algebra.TensorProduct.tmul_mul_tmul]
 
 theorem fontaineLayer_of_layer {𝕋 J : Type} [CommRing 𝕋] [AddCommGroup J] [Module 𝕋 J] (𝔪 : Ideal 𝕋) [𝔪.IsMaximal]
     {Vrep HDR MV H0Ω H1O : Type} [AddCommGroup Vrep] [Module (𝕋 ⧸ 𝔪) Vrep]
@@ -505,7 +501,7 @@ theorem solution
       (Deformation.DieudonneModule.map_baseChange_surjective_injective_fontaineHodge_of_range_eq_hopfKer
         p hpnzd hkerres H hrankH hunip HV hrankHV ↥(HopfAlgebra.hopfKer π) π hπ
         (HopfAlgebra.hopfKerVal π) (HopfAlgebra.hopfKerVal_injective π)
-        (by ext x; simp [HopfAlgebra.hopfKerVal_apply])).1
+        (by ext x; simp)).1
     exact h1030
 
   obtain ⟨L, hpts, hcardM⟩ :=
@@ -653,7 +649,7 @@ theorem solution
     have hAB : (LinearMap.range DM.ver).toAddSubgroup =
         (Deformation.DieudonneModule.verschiebung (ZMod p) p ((ZMod p) ⊗[GaloisRep.ratLocalizedAt p] H)).range := by
       ext x
-      simp only [Submodule.mem_toAddSubgroup, LinearMap.mem_range, AddMonoidHom.mem_range]
+      simp only [Submodule.mem_toAddSubgroup, AddMonoidHom.mem_range]
       rfl
     have hcardQ : Nat.card (Mm ⧸ LinearMap.range DM.ver) =
         Nat.card (Deformation.DieudonneModule (ZMod p) p ((ZMod p) ⊗[GaloisRep.ratLocalizedAt p] H) ⧸

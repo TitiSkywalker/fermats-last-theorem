@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Theorems.Thm_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isAffineHom_proj
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Theorems.Thm_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isAffineHom_proj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_finset_of_twoCharts
 
 set_option autoImplicit false
@@ -32,8 +37,7 @@ noncomputable def awayDesc (χ : A →+* B) (x : A) (v : B) (hv : χ x * v = 1) 
 theorem awayDesc_mk (χ : A →+* B) (x : A) (v : B) (hv : χ x * v = 1) {d : ℕ} (hx : x ∈ 𝒜 d)
     (n : ℕ) (a : A) (ha : a ∈ 𝒜 (n • d)) :
     awayDesc 𝒜 χ x v hv (Away.mk 𝒜 hx n a ha) = χ a * v ^ n := by
-  simp only [awayDesc, RingHom.coe_comp, Function.comp_apply, HomogeneousLocalization.algebraMap_apply,
-    Away.val_mk]
+  simp only [awayDesc, RingHom.coe_comp, Function.comp_apply, HomogeneousLocalization.algebraMap_apply]
   exact Localization.awayLift_mk χ x a v hv n
 
 end AwayDesc

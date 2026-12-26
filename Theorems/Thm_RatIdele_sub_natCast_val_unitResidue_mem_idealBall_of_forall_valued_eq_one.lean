@@ -1,6 +1,12 @@
-import Definitions.Def_DirichletCharacter_DirichletIdeleChar
-import P2M.Util
-import P2M.Sol.S_RatIdele_sub_natCast_val_unitResidue_mem_idealBall_of_forall_valued_eq_one
+module
+public import Definitions.Def_DirichletCharacter_DirichletIdeleChar
+public import P2M.Util
+public import P2M.Sol.S_RatIdele_sub_natCast_val_unitResidue_mem_idealBall_of_forall_valued_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_eq_const_of_norm_multiplier_eq_one
 
 open scoped MatrixGroups Real Manifold ModularForm
@@ -32,13 +38,12 @@ theorem hasDerivAt_smul_ofComplex (γ : SL(2, ℤ)) (τ : ℍ) :
 
 theorem tendsto_vadd_atImInfty (x : ℝ) :
     Tendsto (fun z : ℍ => x +ᵥ z) atImInfty atImInfty := by
-  simp only [atImInfty, tendsto_comap_iff, Function.comp_def]
+  simp only [atImInfty, tendsto_comap_iff]
   exact tendsto_comap.congr fun z => (vadd_im x z).symm
 
 theorem conj_T_zpow_mem_Gamma0 (N : ℕ) (δ : SL(2, ℤ)) :
     δ * ModularGroup.T ^ (N : ℤ) * δ⁻¹ ∈ CongruenceSubgroup.Gamma0 N := by
-  have hTmem : ModularGroup.T ^ (N : ℤ) ∈ CongruenceSubgroup.Gamma N := by
-    simpa using CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
+  have hTmem : ModularGroup.T ^ (N : ℤ) ∈ CongruenceSubgroup.Gamma N := CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
   have hconj : δ * ModularGroup.T ^ (N : ℤ) * δ⁻¹ ∈ CongruenceSubgroup.Gamma N :=
     (CongruenceSubgroup.Gamma_normal N).conj_mem _ hTmem δ
   exact CongruenceSubgroup.Gamma0_mem.mpr (CongruenceSubgroup.Gamma_mem.mp hconj).2.2.1

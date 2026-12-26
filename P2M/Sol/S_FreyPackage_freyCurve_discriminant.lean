@@ -1,7 +1,13 @@
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-import Definitions.Def_FLTPrelim_FreyPackage
-import P2M.Util
+module
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyPackage_freyCurve_discriminant
 
 open WeierstrassCurve

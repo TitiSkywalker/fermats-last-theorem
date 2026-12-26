@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_AdelicTracePushforward
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_AdelicTracePushforward
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isLocallyConstant_and_hasCompactSupport_indicator_prod_semiLocalEval
 
 set_option autoImplicit false
@@ -99,8 +105,7 @@ theorem isClosed_intOutside : IsClosed (intOutside K L S : Set (FiniteAdeleRing 
   have : (intOutside K L S : Set (FiniteAdeleRing (𝓞 L) L)) = ⋂ w ∈ ((↑(above K L S) : Set (HeightOneSpectrum (𝓞 L)))ᶜ),
       (fun x : FiniteAdeleRing (𝓞 L) L => x w) ⁻¹' (w.adicCompletionIntegers L : Set (w.adicCompletion L)) := by
     ext x
-    simp only [SetLike.mem_coe, mem_intOutside, Set.mem_iInter, Set.mem_compl_iff, Set.mem_preimage,
-      Finset.mem_coe]
+    simp only [SetLike.mem_coe, mem_intOutside, Set.mem_iInter, Set.mem_compl_iff, Set.mem_preimage]
   rw [this]
   exact isClosed_biInter fun w _ =>
     (AdelicLevel.isClosed_adicCompletionIntegers w).preimage (AdelicLevel.continuous_finAdeleEval (𝓞 L) L w)

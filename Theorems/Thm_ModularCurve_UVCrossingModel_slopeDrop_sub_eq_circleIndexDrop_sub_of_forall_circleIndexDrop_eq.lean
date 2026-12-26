@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import Definitions.Def_ModularCurve_UVCrossingDominantIndices
-import P2M.Util
-import P2M.Sol.S_ModularCurve_UVCrossingModel_slopeDrop_sub_eq_circleIndexDrop_sub_of_forall_circleIndexDrop_eq
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import Definitions.Def_ModularCurve_UVCrossingDominantIndices
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_UVCrossingModel_slopeDrop_sub_eq_circleIndexDrop_sub_of_forall_circleIndexDrop_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

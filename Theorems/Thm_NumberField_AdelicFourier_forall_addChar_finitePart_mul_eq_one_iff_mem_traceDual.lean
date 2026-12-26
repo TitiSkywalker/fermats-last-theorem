@@ -1,10 +1,14 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.Algebra.Module.ZLattice.Covolume
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicFourier_forall_addChar_finitePart_mul_eq_one_iff_mem_traceDual
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicFourier_forall_addChar_finitePart_mul_eq_one_iff_mem_traceDual
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField NumberField.AdelicFourier NumberField.AdelicBox AutomorphicForm IsDedekindDomain MeasureTheory
 open scoped Classical FourierTransform nonZeroDivisors

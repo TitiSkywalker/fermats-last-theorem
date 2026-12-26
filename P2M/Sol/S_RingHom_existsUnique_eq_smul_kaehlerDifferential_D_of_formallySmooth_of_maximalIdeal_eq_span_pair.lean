@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingHom_existsUnique_eq_smul_kaehlerDifferential_D_of_formallySmooth_of_maximalIdeal_eq_span_pair
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ theorem solution
       simp only [map_add, Derivation.leibniz]
       rw [show i a = algebraMap A S a from rfl, show i ϖ = algebraMap A S ϖ from rfl, Derivation.map_algebraMap,
         Derivation.map_algebraMap]
-      simp only [zero_add, add_zero, smul_zero, hdt]
+      simp only [add_zero, smul_zero, hdt]
       abel
     rw [hD]
     refine Submodule.add_mem _ (Submodule.add_mem _ ?_ ?_) ?_

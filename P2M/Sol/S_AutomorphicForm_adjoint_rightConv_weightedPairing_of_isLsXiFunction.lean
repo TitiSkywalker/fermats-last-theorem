@@ -1,11 +1,16 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_AutomorphicForm_rightTranslate_adjoint_weightedPairing_of_isLsXiFunction
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+public import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
+public import Theorems.Thm_AutomorphicForm_rightTranslate_adjoint_weightedPairing_of_isLsXiFunction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_adjoint_rightConv_weightedPairing_of_isLsXiFunction
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 attribute [-simp] AutomorphicForm.fnTwist_zero AutomorphicForm.fnTwist_apply AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe FLT.SmoothVectors.RightTranslationFn.toFun_smul FLT.SmoothVectors.RightTranslationFn.mk_toFun FLT.SmoothVectors.RightTranslationFn.toFun_mk FLT.SmoothVectors.mem_smoothVectors_iff AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -370,7 +375,7 @@ private theorem memLp_rightConv_of_forall (Φ₀ : Set (AdelicGL2 (𝓞 K) K)) (
     · refine Filter.Eventually.of_forall fun y => ?_
       have h2 := (memLp_two_iff_integrable_sq_norm
         (huc.comp (continuous_id.mul continuous_const)).aestronglyMeasurable).1 (hmem y)
-      simpa only [hF, Function.comp_apply, Pi.mul_apply, id_eq] using h2.mul_const ‖g y‖
+      simpa only [Function.comp_apply, Pi.mul_apply, id_eq] using h2.mul_const ‖g y‖
     ·
       have hmeas : AEStronglyMeasurable (fun y => ∫ x in Φ₀, ‖F (x, y)‖ ∂(μ K)) ν :=
         hF_meas.norm.prod_swap.integral_prod_right'
@@ -408,7 +413,7 @@ private theorem integrable_mul_of_memLp_two {ρ : Measure (AdelicGL2 (𝓞 K) K)
   have hb' := (memLp_two_iff_integrable_sq_norm hb).1 hb₂
   have hpt : ∀ x, ‖a x * b x‖ ≤ (‖a x‖ ^ 2 + ‖b x‖ ^ 2) / 2 := fun x => by
     rw [norm_mul]
-    nlinarith [sq_nonneg (‖a x‖ - ‖b x‖)]
+    linarith [sq_nonneg (‖a x‖ - ‖b x‖)]
   have hint : Integrable (fun x => a x * b x) ρ :=
     Integrable.mono' ((ha'.add hb').div_const 2) (ha.mul hb)
       (Filter.Eventually.of_forall fun x => hpt x)
@@ -469,7 +474,7 @@ private theorem swap_identity (α β : ℝ) (hα : 0 < α) (Φ₀ : Set (AdelicG
       hAB_int.bdd_mul hwt_cont.aestronglyMeasurable hwt
     have hint : Integrable (fun x => Kf x y) ((μ K).restrict Φ₀) := by
       refine (hABw.mul_const (g' y)).congr (Filter.Eventually.of_forall fun x => ?_)
-      simp only [hKf]
+      simp only
       ring
     refine ⟨hint, ?_⟩
     have hpt : ∀ᵐ x ∂((μ K).restrict Φ₀), ‖Kf x y‖ ≤ ‖g' y‖ * (M * ‖A y x * conj (B y x)‖) :=
@@ -520,7 +525,7 @@ private theorem swap_identity (α β : ℝ) (hα : 0 < α) (Φ₀ : Set (AdelicG
     _ = ∫ y, ∫ x in Φ₀, Kf x y ∂(μ K) ∂ν := integral_integral_swap hKf_int
     _ = ∫ y, g' y * ∫ x in Φ₀, A y x * conj (B y x) * wt K σ x ∂(μ K) ∂ν := by
         refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
-        simp only [hKf]
+        simp only
         rw [← integral_const_mul]
         refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
         simp only
@@ -609,7 +614,7 @@ private theorem rhs_eq :
     _ = ∫ y, g y * (((ideleNorm K (Matrix.GeneralLinearGroup.det y) ^ σ : ℝ) : ℂ) *
           ∫ x in Φ₀, u x * conj (v (x * y⁻¹)) * wt K σ x ∂(μ K)) ∂(μ K) := by
         refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
-        simp only [hg']
+        simp only
         ring
 
 end Identity

@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_ArchSpherical
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import Definitions.Def_AutomorphicForm_ArchSpherical
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isArchTestFactor_nonneg_and_tsupport_subset_and_conj_invariant_and_flat
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -25,7 +29,7 @@ theorem cut_zero {ε t : ℝ} (hε : 0 < ε) (ht : ε ≤ t) : cut ε t = 0 := b
   linarith
 
 theorem cut_at_zero (ε : ℝ) : cut ε 0 = 1 := by
-  simp only [cut, mul_zero, zero_div, sub_zero]
+  simp only [cut, mul_zero, zero_div]
   exact Real.smoothTransition.one_of_one_le (by norm_num)
 
 theorem contDiff_cut (ε : ℝ) : ContDiff ℝ (⊤ : ℕ∞) (cut ε) := by
@@ -61,7 +65,7 @@ theorem norm_sq_le_hs (N : Matrix (Fin 2) (Fin 2) 𝕜) (i j : Fin 2) : ‖N i j
 
 theorem hs_eq_re_trace (N : Matrix (Fin 2) (Fin 2) 𝕜) :
     hs N = RCLike.re (Matrix.trace (N * Nᴴ)) := by
-  simp only [hs, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply, map_sum,
+  simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply, map_sum,
     RCLike.star_def, RCLike.mul_conj]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   norm_cast
@@ -99,18 +103,18 @@ theorem mul_conjTranspose_eq_one_of_rowIsometry (k : Matrix (Fin 2) (Fin 2) 𝕜
   set s := a * conj c + b * conj d with hs_def
   have hre : s + conj s = 0 := by
     have h := e 1 1
-    simp only [one_mul, map_add, map_one, mul_one] at h
+    simp only [one_mul, map_add, map_one] at h
 
     have : (a + c) * (conj a + conj c) + (b + d) * (conj b + conj d)
         = (a * conj a + b * conj b) + (c * conj c + d * conj d) + (s + conj s) := by
       simp only [hs_def, map_add, map_mul, RCLike.conj_conj]; ring
     rw [this, h00, h11] at h
 
-    have h2 : (1 : 𝕜) + 1 + (s + conj s) = 1 + 1 := by simpa using h
+    have h2 : (1 : 𝕜) + 1 + (s + conj s) = 1 + 1 := h
     exact add_left_cancel (a := (1 : 𝕜) + 1) (by rw [h2, add_zero])
   have him : RCLike.I * (conj s - s) = 0 := by
     have h := e 1 RCLike.I
-    simp only [one_mul, map_add, map_one, map_mul, RCLike.conj_I, mul_one] at h
+    simp only [one_mul, map_add, map_one, map_mul, RCLike.conj_I] at h
     have : (a + RCLike.I * c) * (conj a + -RCLike.I * conj c) + (b + RCLike.I * d) * (conj b + -RCLike.I * conj d)
         = (a * conj a + b * conj b) + (-(RCLike.I * RCLike.I)) * (c * conj c + d * conj d)
           + RCLike.I * (conj s - s) := by
@@ -137,13 +141,13 @@ theorem mul_conjTranspose_eq_one_of_rowIsometry (k : Matrix (Fin 2) (Fin 2) 𝕜
       linarith
   ext i j
   fin_cases i <;> fin_cases j
-  · simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, RCLike.star_def] using h00
+  · simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply] using h00
   · show ∑ l, k 0 l * star (k 1 l) = 0
-    simpa [Fin.sum_univ_two, RCLike.star_def, hs_def] using hs0
+    simpa [Fin.sum_univ_two, RCLike.star_def] using hs0
   · show ∑ l, k 1 l * star (k 0 l) = 0
     have : conj s = 0 := by rw [hs0, map_zero]
-    simpa [Fin.sum_univ_two, RCLike.star_def, hs_def, map_add, map_mul, mul_comm] using this
-  · simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, RCLike.star_def] using h11
+    simpa [Fin.sum_univ_two, RCLike.star_def, hs_def, map_mul, mul_comm] using this
+  · simpa [Matrix.mul_apply, Fin.sum_univ_two, RCLike.star_def] using h11
 
 theorem det_ne_zero_of_hs_sub_one_lt (P : Matrix (Fin 2) (Fin 2) 𝕜) (hP : hs (P - 1) < 1 / 16) :
     P.det ≠ 0 := by
@@ -292,7 +296,7 @@ theorem contDiffOn_invR (v : {w : InfinitePlace K // w.IsReal}) (i j : Fin 2) :
     simp only [Matrix.adjugate_fin_two]
     fin_cases i <;> fin_cases j <;>
       simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val'] <;>
+        Matrix.cons_val_one, Matrix.empty_val'] <;>
       first | exact contDiff_blkR K v _ _ | exact (contDiff_blkR K v _ _).neg
 
 theorem contDiffOn_invC (v : {w : InfinitePlace K // w.IsComplex}) (i j : Fin 2) :
@@ -309,7 +313,7 @@ theorem contDiffOn_invC (v : {w : InfinitePlace K // w.IsComplex}) (i j : Fin 2)
     apply ContDiff.contDiffAt
     simp only [Matrix.adjugate_fin_two]
     fin_cases i <;> fin_cases j <;>
-      simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.of_apply, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val'] <;>
       first | exact contDiff_blkC K v _ _ | exact (contDiff_blkC K v _ _).neg
 
@@ -492,7 +496,7 @@ theorem Φ_Ent_flat (ε σ : ℝ) :
 
 theorem S_Ent_one : S K (Ent K 1) = 0 := by
   unfold S
-  simp only [blkR_Ent, blkC_Ent, map_one, sub_self]
+  simp only [blkR_Ent, blkC_Ent, map_one]
   simp [hs]
 
 theorem Nrm_Ent_one : Nrm K (Ent K 1) = 1 := by
@@ -883,7 +887,7 @@ theorem solution
   · exact HasCompactSupport.of_support_subset_isCompact (BumpAux.isCompact_range_toGL F hε) hsupp
   · intro x
     exact ⟨by simp only [hfun_def, Complex.ofReal_re], by simpa only [hfun_def, Complex.ofReal_re] using BumpAux.Φ_nonneg F ε σ _⟩
-  · simp only [hfun_def, Complex.ofReal_re, Units.val_one]
+  · simp only [hfun_def, Units.val_one]
     rw [BumpAux.Φ_Ent_one]
     exact one_pos
   · exact (closure_minimal hsupp (BumpAux.isCompact_range_toGL F hε).isClosed).trans hsub

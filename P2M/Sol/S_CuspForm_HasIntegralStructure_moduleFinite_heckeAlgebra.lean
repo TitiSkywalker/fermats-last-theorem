@@ -1,9 +1,14 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_IntegralStructure
-import Theorems.Thm_CuspForm_intLattice_fg
-import Theorems.Thm_CuspForm_mem_intLattice_of_mem_heckeAlgebra
-import Theorems.Thm_CuspForm_HasIntegralStructure_eq_zero_of_forall_mem_intLattice
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Theorems.Thm_CuspForm_intLattice_fg
+public import Theorems.Thm_CuspForm_mem_intLattice_of_mem_heckeAlgebra
+public import Theorems.Thm_CuspForm_HasIntegralStructure_eq_zero_of_forall_mem_intLattice
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra
 
 noncomputable section
@@ -27,7 +32,7 @@ theorem solution {N : ℕ} [NeZero N] {k : ℤ} (hN : CuspForm.HasIntegralStruct
     apply Subtype.ext
     apply IsAddTorsionFree.nsmul_right_injective hn
     have := congrArg Subtype.val hab
-    simpa using this
+    exact this
   haveI : Module.Free ℤ L := inferInstance
 
   let ψ : heckeAlgebra N k S →ₗ[ℤ] Module.End ℤ L :=

@@ -1,7 +1,13 @@
-import Definitions.Def_DrinfeldCurve_TateRep
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
-import P2M.Sol.S_DrinfeldCurve_tateProdRep_quadratic_of_forall
+module
+public import Definitions.Def_DrinfeldCurve_TateRep
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+public import P2M.Sol.S_DrinfeldCurve_tateProdRep_quadratic_of_forall
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.Geometry.Manifold.Notation
-import P2M.Util
-import P2M.Sol.S_WLight_exists_levelFraction_of_stable_family
+module
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import P2M.Util
+public import P2M.Sol.S_WLight_exists_levelFraction_of_stable_family
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open Complex Real UpperHalfPlane

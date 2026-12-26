@@ -1,10 +1,12 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Definitions.Def_NumberField_AdelicLevel
-import Mathlib
-import Theorems.Thm_NumberField_Idele_measurePreserving_mul_right_sPartMeasure
-import Theorems.Thm_NumberField_Idele_lintegral_mul_prod_ord_sPartMeasure_eq_lintegral_sPartMeasure_empty_mul_prod_tsum
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Theorems.Thm_NumberField_Idele_measurePreserving_mul_right_sPartMeasure
+public import Theorems.Thm_NumberField_Idele_lintegral_mul_prod_ord_sPartMeasure_eq_lintegral_sPartMeasure_empty_mul_prod_tsum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_exists_lintegral_ite_ball_comp_partAt_sPartMeasure_eq_mul_lintegral_sPartMeasure_empty
 
 set_option autoImplicit false
@@ -320,7 +322,7 @@ theorem main
   have hMBmeas : ∀ b ∈ Pi, MeasurableSet (MB b) := by
     intro b hb
     have : MB b = {t : (AdeleRing (𝓞 K) K)ˣ | ∀ v ∈ S, ((t : AdeleRing (𝓞 K) K)).2 v ∈ (if hv : v ∈ S then b v hv else univ)} := by
-      ext t; simp only [hMB, mem_setOf_eq]
+      ext t; simp only [mem_setOf_eq]
       constructor
       · intro h v hv; rw [dif_pos hv]; exact h v hv
       · intro h v hv; have := h v hv; rwa [dif_pos hv] at this
@@ -383,7 +385,7 @@ theorem main
 
     have hkey : ∀ t, t ∈ MB b ↔ t * lam⁻¹ ∈ Ball := by
       intro t
-      simp only [hMB, hBall, mem_setOf_eq]
+      simp only [hMB, hBall]
       refine forall₂_congr fun v hv => ?_
       rw [(hz v hv).2, mem_lball, snd_mul, units_inv_snd_apply, hlamS v hv]
       have hcz : ((t : AdeleRing (𝓞 K) K)).2 v * (z v / c v)⁻¹ - c v = (c v / z v) * (((t : AdeleRing (𝓞 K) K)).2 v - z v) := by
@@ -427,7 +429,7 @@ theorem main
         show (if ord K v t = ord K v t₀ then (1 : ℝ≥0∞) else 0) = 0
         rw [if_neg (fun h => hne ((valued_eq_iff_ord_eq K v t t₀).2 h))]
     have htsum : ∀ v ∈ S, ∑' m : ℤ, φ v m = 1 := fun v _ => by
-      rw [hφ]; simpa using tsum_ite_eq (ord K v t₀) (fun _ : ℤ => (1 : ℝ≥0∞))
+      rw [hφ]; exact tsum_ite_eq (ord K v t₀) (fun _ : ℤ => (1 : ℝ≥0∞))
     simp_rw [hprod] at hCH
     rw [hCH, Finset.prod_eq_one htsum, mul_one]
 
@@ -499,7 +501,7 @@ theorem solution
         ((partAt K ∅) ⁻¹' A ∩ Ball).indicator 1 := by
       funext t
       by_cases h1 : t ∈ Ball <;> by_cases h2 : partAt K ∅ t ∈ A <;>
-        simp [indicator_of_mem, indicator_of_notMem, h1, h2, mem_inter_iff, mem_preimage]
+        simp [indicator_of_mem, indicator_of_notMem, h1, h2, mem_inter_iff]
     rw [this, lintegral_indicator_one ((hA.preimage (measurable_partAt K ∅)).inter hBallMeas)]
   refine ⟨κ, hκpos, ?_, ?_⟩
   · intro f hf

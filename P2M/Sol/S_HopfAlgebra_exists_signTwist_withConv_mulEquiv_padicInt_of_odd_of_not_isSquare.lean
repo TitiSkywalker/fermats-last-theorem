@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_exists_signTwist_linearEquiv_padicInt_of_odd
-import Theorems.Thm_HopfAlgebra_exists_signTwist_withConv_mulEquiv_of_linearEquiv_padicInt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_exists_signTwist_linearEquiv_padicInt_of_odd
+public import Theorems.Thm_HopfAlgebra_exists_signTwist_withConv_mulEquiv_of_linearEquiv_padicInt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_signTwist_withConv_mulEquiv_padicInt_of_odd_of_not_isSquare
 
 open scoped NNReal
@@ -34,7 +39,7 @@ theorem solution
   have hd₀d : (d₀ : ℚ_[p]) = d := rfl
   have hd₀u : IsUnit d₀ := by
     rw [PadicInt.isUnit_iff]
-    simpa [d₀, PadicInt.norm_eq_padic_norm] using hd'
+    simpa [d₀] using hd'
 
   obtain ⟨H', _, _, hfin', hflat', hcocomm', e, he1, hemul, hecounit, heant, hecomul⟩ :=
     HopfAlgebra.exists_signTwist_linearEquiv_padicInt_of_odd p hp2 d₀ hd₀u

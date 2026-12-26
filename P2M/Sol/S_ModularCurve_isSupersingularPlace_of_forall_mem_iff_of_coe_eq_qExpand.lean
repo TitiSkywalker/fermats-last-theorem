@@ -1,12 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Theorems.Thm_ModularCurve_mem_ssJSet_of_pow_mem_ssJSet
-import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Theorems.Thm_ModularCurve_mem_ssJSet_of_pow_mem_ssJSet
+public import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isSupersingularPlace_of_forall_mem_iff_of_coe_eq_qExpand
 
 set_option autoImplicit false

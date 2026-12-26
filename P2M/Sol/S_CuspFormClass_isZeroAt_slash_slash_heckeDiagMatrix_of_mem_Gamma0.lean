@@ -1,8 +1,13 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib.NumberTheory.ModularForms.Basic
-import Theorems.Thm_CuspFormClass_isZeroAt_slash_ratCast
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import Theorems.Thm_CuspFormClass_isZeroAt_slash_ratCast
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspFormClass_isZeroAt_slash_slash_heckeDiagMatrix_of_mem_Gamma0
 
 set_option autoImplicit false
@@ -13,7 +18,7 @@ theorem mapGL_rat_eq (σ : SL(2, ℤ)) :
     Matrix.GeneralLinearGroup.map (Rat.castHom ℝ) (Matrix.SpecialLinearGroup.mapGL ℚ σ) =
       (Matrix.SpecialLinearGroup.mapGL ℝ σ : GL (Fin 2) ℝ) := by
   ext i j
-  simp [Matrix.SpecialLinearGroup.mapGL, Matrix.SpecialLinearGroup.toGL]
+  simp [Matrix.SpecialLinearGroup.toGL]
 
 noncomputable def diagQ (ℓ : ℕ) [NeZero ℓ] : GL (Fin 2) ℚ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero !![(ℓ : ℚ), 0; 0, 1]
@@ -24,7 +29,7 @@ theorem map_diagQ (ℓ : ℕ) [NeZero ℓ] :
   apply Units.ext
   rw [ModularForm.val_heckeDiagMatrix (NeZero.ne ℓ)]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [diagQ, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  fin_cases i <;> fin_cases j <;> simp [diagQ]
 
 theorem Gamma_le_GammaH' (M : ℕ) (H : Subgroup (ZMod M)ˣ) : CongruenceSubgroup.Gamma M ≤ CohCarrier.GammaH M H := by
   intro A hA

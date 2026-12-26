@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_OfFormalGroupV2
-import Theorems.Thm_FormalGroup_exists_ringHom_evalSeries_eq
-import Theorems.Thm_FormalGroup_evalSeries_nthSeries
-import Theorems.Thm_FormalGroup_exists_nthSeries_eq_smul_add_sq_mul
-import Theorems.Thm_FormalGroup_coeff_one_nthSeries
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_OfFormalGroupV2
+public import Theorems.Thm_FormalGroup_exists_ringHom_evalSeries_eq
+public import Theorems.Thm_FormalGroup_evalSeries_nthSeries
+public import Theorems.Thm_FormalGroup_exists_nthSeries_eq_smul_add_sq_mul
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_IsDrinfeldBasisAdic_exists_natCast_eq_mul_prod_pow_sub_one_of_isAdicComplete
 
 set_option autoImplicit false
@@ -163,8 +166,8 @@ theorem eval₂_pair_zero (F : FormalGroup R₀) (x : A) (hx : x ∈ I) :
     refine Eq.trans ?_ key.symm
     congr 1
     funext s; fin_cases s
-    · simpa using hbX.symm
-    · simpa using hb0.symm
+    · exact hbX.symm
+    · exact hb0.symm
   · have ha : MvPowerSeries.HasSubst (![0, PowerSeries.X] : Fin 2 → PowerSeries R₀) :=
       MvPowerSeries.hasSubst_of_constantCoeff_zero (fun s => by
         fin_cases s
@@ -176,7 +179,7 @@ theorem eval₂_pair_zero (F : FormalGroup R₀) (x : A) (hx : x ∈ I) :
     congr 1
     funext s; fin_cases s
     · simpa using hb0.symm
-    · simpa using hbX.symm
+    · exact hbX.symm
 
 theorem eval₂_sub_add_mem_sq (F : FormalGroup R₀) (x y : A) (hx : x ∈ I) (hy : y ∈ I) :
     (letI : WithIdeal A := ⟨I⟩; MvPowerSeries.eval₂ (algebraMap R₀ A) ![x, y] F.toPowerSeries) - (x + y) ∈ I ^ 2 := by

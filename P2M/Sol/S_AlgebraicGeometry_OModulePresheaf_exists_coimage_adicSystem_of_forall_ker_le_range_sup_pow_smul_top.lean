@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_AffHom_exists_isQuasicoherent_surjective_ker_eq_range
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_AffHom_exists_isQuasicoherent_surjective_ker_eq_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_coimage_adicSystem_of_forall_ker_le_range_sup_pow_smul_top
 
 set_option autoImplicit false
@@ -26,7 +31,7 @@ theorem descend_apply (f : M →ₗ[R] Q) (hf : Function.Surjective f) (g : M �
   simp only [descend, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
   have : (f.quotKerEquivOfSurjective hf).symm (f m) = Submodule.Quotient.mk m := by
     apply (f.quotKerEquivOfSurjective hf).injective
-    simp [LinearMap.quotKerEquivOfSurjective]
+    simp
   rw [this, Submodule.liftQ_apply]
 
 end LinAlg

@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Theorems.Thm_AlgebraicGeometry_surjective_and_generalizingMap_pullback_fst_of_flat
-import Theorems.Thm_ringKrullDim_le_of_ringHom_isIntegral
-import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finite_polynomial_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Theorems.Thm_AlgebraicGeometry_surjective_and_generalizingMap_pullback_fst_of_flat
+public import Theorems.Thm_ringKrullDim_le_of_ringHom_isIntegral
+public import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finite_polynomial_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_germ_mem_maximalIdeal_and_ringKrullDim_stalk_le_one_of_isGenericPoint_component_twoChartModel_x1_mul
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.jqNModC_one
 
@@ -188,7 +193,7 @@ theorem eq_of_specializes_of_germ_mem
   have hz : (pullback.fst t (Spec.map (CommRingCat.ofHom (algebraMap A k)))).base η =
       j.base ((pullback.fst (pullback.snd t gκ) gk).base η') := by
     have := congrArg (fun φ : pullback t (Spec.map (CommRingCat.ofHom (algebraMap A k))) ⟶ X => φ.base η) hEfst
-    simpa using this.symm
+    exact this.symm
   have hmax' : ∀ η₂ : ↥(pullback (pullback.snd t gκ) gk), η₂ ⤳ η' → η₂ = η' := fun η₂ h₂ => by
     have h3 : E.inv.base η₂ ⤳ η := by
       have := h₂.map E.inv.continuous
@@ -439,7 +444,7 @@ theorem solution
   have hK' : K = ModularCurve.laurentBaseChange L (ModularCurve.qExpFunctionFieldC ℚ (CongruenceSubgroup.Gamma1 (M * p))) := by
     rw [hK]; rfl
   have hT : ModularGroup.T ∈ CongruenceSubgroup.Gamma1 (M * p) := by
-    rw [CongruenceSubgroup.Gamma1_mem]; simp [ModularGroup.T]
+    rw [CongruenceSubgroup.Gamma1_mem]; simp
   have hFD := ModularCurve.finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
     (CongruenceSubgroup.Gamma1 (M * p)) hT L K hK' j hj
   haveI := hFD

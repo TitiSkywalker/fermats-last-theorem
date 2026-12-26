@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Ideal_height_eq_one_iff_mem_minimalPrimes_span_singleton_of_mem
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Ideal_height_eq_one_iff_mem_minimalPrimes_span_singleton_of_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Ideal.height_eq_one_iff_mem_minimalPrimes_span_singleton_of_mem
     {R : Type*} [CommRing R] [IsDomain R] [IsNoetherianRing R]

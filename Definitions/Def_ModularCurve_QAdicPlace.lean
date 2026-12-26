@@ -1,5 +1,11 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -35,7 +41,7 @@ theorem order_inv_of_ne_zero_bar {f : LaurentSeries L} (hf : f ≠ 0) :
 theorem order_pow_of_ne_zero_bar {f : LaurentSeries L} (hf : f ≠ 0) (n : ℕ) :
     (f ^ n).order = n * f.order := by
   induction n with
-  | zero => simp [HahnSeries.order_one]
+  | zero => simp
   | succ k ih =>
       rw [pow_succ, order_mul_of_ne_zero_bar (pow_ne_zero k hf) hf, ih]
       push_cast
@@ -181,7 +187,7 @@ theorem isUnit_qIntegersBar_iff {x : qIntegersBar L F} (hx : (x : F) ≠ 0) :
     obtain ⟨b, hb⟩ := isUnit_iff_exists_inv.mp h
     have hb' : (x : F) * (b : F) = 1 := by
       have := congrArg (fun z : qIntegersBar L F => (z : F)) hb
-      simpa using this
+      exact this
     have hbne : (b : F) ≠ 0 := by
       intro h0
       rw [h0, mul_zero] at hb'
@@ -243,7 +249,7 @@ theorem irreducible_uniformizerBar : Irreducible (uniformizerBar hj) := by
   · rintro a b hab
     have hab' : j⁻¹ = (a : F) * (b : F) := by
       have := congrArg (fun z : qIntegersBar L F => (z : F)) hab
-      simpa using this
+      exact this
     have hj0 : j⁻¹ ≠ 0 := inv_ne_zero (ne_zero_of_order_eq_neg_one hj)
     have ha0 : (a : F) ≠ 0 := by
       intro h

@@ -1,9 +1,13 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Topology.Algebra.Order.Field
-import P2M.Util
-import P2M.Sol.S_MeasureTheory_setIntegral_exp_mul_le_exp_neg_mul_setIntegral_of_gap
+module
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import P2M.Util
+public import P2M.Sol.S_MeasureTheory_setIntegral_exp_mul_le_exp_neg_mul_setIntegral_of_gap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

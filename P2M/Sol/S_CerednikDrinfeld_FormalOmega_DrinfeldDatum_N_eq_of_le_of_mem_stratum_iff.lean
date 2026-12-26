@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
-import Theorems.Thm_LT_LatticeTree_eq_of_le_of_hasDetIndex_padic
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_N0_eq_of_not_mem_stratum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
+public import Theorems.Thm_LT_LatticeTree_eq_of_le_of_hasDetIndex_padic
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_N0_eq_of_not_mem_stratum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_N_eq_of_le_of_mem_stratum_iff
 
 set_option autoImplicit false

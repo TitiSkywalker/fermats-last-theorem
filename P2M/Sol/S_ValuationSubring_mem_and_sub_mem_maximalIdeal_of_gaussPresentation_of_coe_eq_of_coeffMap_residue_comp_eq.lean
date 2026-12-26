@@ -1,10 +1,11 @@
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PhiGen
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_mem_and_sub_mem_maximalIdeal_of_gaussPresentation_of_coe_eq_of_coeffMap_residue_comp_eq
 
 set_option autoImplicit false
@@ -38,7 +39,7 @@ private theorem coeffMap_injective {f : R →+* S} (hf : Function.Injective f) :
   ext k
   apply hf
   have := congrArg (fun z : LaurentSeries S => z.coeff k) h
-  simpa using this
+  exact this
 
 end coeff
 

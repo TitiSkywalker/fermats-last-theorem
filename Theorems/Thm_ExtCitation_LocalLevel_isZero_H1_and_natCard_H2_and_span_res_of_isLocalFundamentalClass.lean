@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import P2M.Util
-import P2M.Sol.S_ExtCitation_LocalLevel_isZero_H1_and_natCard_H2_and_span_res_of_isLocalFundamentalClass
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import P2M.Util
+public import P2M.Sol.S_ExtCitation_LocalLevel_isZero_H1_and_natCard_H2_and_span_res_of_isLocalFundamentalClass
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] groupCohomology.Cores.Transversal.mk.sizeOf_spec groupCohomology.Cores.Transversal.mk.injEq IsLocalRing.principalUnits_zero
 
 set_option autoImplicit false

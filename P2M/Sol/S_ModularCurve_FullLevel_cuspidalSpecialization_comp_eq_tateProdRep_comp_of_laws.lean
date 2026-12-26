@@ -1,5 +1,11 @@
-import Definitions.Def_ModularCurve_FullLevelCuspidalSpecialization
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelCuspidalSpecialization
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_cuspidalSpecialization_comp_eq_tateProdRep_comp_of_laws
 
 set_option autoImplicit false

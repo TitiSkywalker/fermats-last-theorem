@@ -1,14 +1,18 @@
-import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordTower
-import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
-import Definitions.Def_CerednikDrinfeld_MumfordNrPresentation
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_chartERing_existsUnique_isPushout_baseChange
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_descendedQuotientMap_nrFunctions_related_locally
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+public import Definitions.Def_CerednikDrinfeld_MumfordTower
+public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import Definitions.Def_CerednikDrinfeld_MumfordNrPresentation
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_chartERing_existsUnique_isPushout_baseChange
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_descendedQuotientMap_nrFunctions_related_locally
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_descendedQuotientMap_nrFunctions_overlap_agreement
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
@@ -151,7 +155,7 @@ theorem solution
     apply RingHom.ext
     intro o
     have e' := congrArg (fun φ => φ.hom (Ideal.Quotient.mk (Ideal.span {(algebraMap 𝒪 Onr π) ^ (m + 1)}) o)) e
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom, Ideal.quotientMap_mk] at e'
+    simp only [CommRingCat.hom_comp, RingHom.comp_apply, Ideal.quotientMap_mk] at e'
     exact e'
   letI algOnrB : Algebra Onr B := (x.comp (algebraMap Onr ((chartERing Onr (algebraMap 𝒪 Onr π) r) ⧸ Ideal.span {(algebraMap Onr (chartERing Onr (algebraMap 𝒪 Onr π) r) (algebraMap 𝒪 Onr π)) ^ (m + 1)}))).toAlgebra
   letI algOB : Algebra 𝒪 B := ((x.comp (algebraMap Onr ((chartERing Onr (algebraMap 𝒪 Onr π) r) ⧸ Ideal.span {(algebraMap Onr (chartERing Onr (algebraMap 𝒪 Onr π) r) (algebraMap 𝒪 Onr π)) ^ (m + 1)}))).comp (algebraMap 𝒪 Onr)).toAlgebra

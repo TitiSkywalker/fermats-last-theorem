@@ -1,23 +1,26 @@
-import Definitions.Def_GaloisRep_DeformationRingData
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_Algebra_PatchingDatum
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Theorems.Thm_GaloisRepAdic_charpoly_residual
-import Theorems.Thm_ResidualGaloisRep_charpoly_baseChangeAlong
-import Theorems.Thm_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
-import Theorems.Thm_FrobeniusDensity_statement
-import Theorems.Thm_ResidualGaloisRep_isEquiv_of_isAbsolutelyIrreducible_of_charpoly_eq
-import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
-import Theorems.Thm_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel
-import Theorems.Thm_WeierstrassCurve_det_galoisRep_frobenius_eq_prime
-import Theorems.Thm_LinearMap_charpoly_of_finrank_eq_two
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_Algebra_PatchingDatum
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_EllipticCurve_TateModule
+public import Theorems.Thm_GaloisRepAdic_charpoly_residual
+public import Theorems.Thm_ResidualGaloisRep_charpoly_baseChangeAlong
+public import Theorems.Thm_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
+public import Theorems.Thm_FrobeniusDensity_statement
+public import Theorems.Thm_ResidualGaloisRep_isEquiv_of_isAbsolutelyIrreducible_of_charpoly_eq
+public import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
+public import Theorems.Thm_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel
+public import Theorems.Thm_WeierstrassCurve_det_galoisRep_frobenius_eq_prime
+public import Theorems.Thm_LinearMap_charpoly_of_finrank_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_HeckeGaloisRepDatum_residual_isEquiv_baseChangeAlong_residualGaloisRepOf
 attribute [-instance] AlgebraicClosure.Rat.isGalois FrobeniusDensity.liesOver_ratBelow WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] FrobeniusEndo.linePencil_apply compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four
@@ -70,7 +73,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (W : WeierstrassCurve 
   have hℓp : ℓ ≠ p := fun h => hℓS (h ▸ hpS)
   have hℓN : ¬ ℓ ∣ N := fun h => hℓS (hNS ℓ hℓ h)
   have hgood : W.IsGoodPrimeFor ℓ := fun h => hℓS (hbadS ℓ hℓ h)
-  have hℓS' : ℓ ∉ (↑S : Set ℕ) := by simpa using hℓS
+  have hℓS' : ℓ ∉ (↑S : Set ℕ) := hℓS
 
   have h1 : (H.ρ.residual.ρ τ).charpoly =
       Polynomial.X ^ 2

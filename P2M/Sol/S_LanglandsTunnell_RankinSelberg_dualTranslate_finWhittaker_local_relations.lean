@@ -1,38 +1,34 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_AutomorphicForm_UnipotentQuotient
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_dualTranslate_finWhittaker_local_relations
@@ -326,7 +322,7 @@ include hw₀ in
 theorem ratLoc_w₀_inv : (ratLoc p w₀)⁻¹ = ratLoc p w₀ := by
   refine inv_eq_of_mul_eq_one_right (Units.ext ?_)
   rw [Units.val_mul, ratLoc_w₀_val w₀ hw₀, Units.val_one]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 include hw₀ in
 
@@ -336,7 +332,7 @@ theorem conj_T_unipotent (x : Kp p) :
       (by rw [Matrix.det_fin_two_of]; simp) := by
     refine T_eq_of_transpose_mul _ _ ?_
     show (!![(1 : Kp p), 0; -x, 1])ᵀ * !![1, x; 0, 1] = 1
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   rw [hT, ratLoc_w₀_inv w₀ hw₀]
   refine Units.ext ?_
   rw [Units.val_mul, Units.val_mul, ratLoc_w₀_val w₀ hw₀]
@@ -357,7 +353,7 @@ theorem scalarPi_mul_T_repSome (β : Kp p) : scalarPi π hπ * T (repSome π hπ
       (by rw [Matrix.det_fin_two_of]; simp [hπ]) := by
     refine T_eq_of_transpose_mul _ _ ?_
     show (!![π⁻¹, 0; -β * π⁻¹, (1 : Kp p)])ᵀ * !![π, β; 0, 1] = 1
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hπ] <;> ring1
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hπ] <;> ring1
   rw [hT]
   refine Units.ext ?_
   show !![π, 0; 0, π] * !![π⁻¹, 0; -β * π⁻¹, (1 : Kp p)] = !![1, 0; -β, π]
@@ -373,7 +369,7 @@ theorem scalarPi_mul_T_repInf : scalarPi π hπ * T (repInf π hπ) = dπ π hπ
   rw [hT]
   refine Units.ext ?_
   show !![π, 0; 0, π] * !![(1 : Kp p), 0; 0, π⁻¹] = !![π, 0; 0, 1]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hπ]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hπ]
 
 include hπ in
 theorem T_scalarPi : T (scalarPi π hπ) = (scalarPi π hπ)⁻¹ := by
@@ -385,7 +381,7 @@ theorem T_scalarPi : T (scalarPi π hπ) = (scalarPi π hπ)⁻¹ := by
   rw [hT]
   refine (inv_eq_of_mul_eq_one_right (Units.ext ?_)).symm
   show !![π, 0; 0, π] * !![π⁻¹, 0; 0, π⁻¹] = (1 : Matrix (Fin 2) (Fin 2) (Kp p))
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hπ]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hπ]
 
 theorem det_unipotent (x : Kp p) : Matrix.GeneralLinearGroup.det (unipotent x) = 1 := by
   refine Units.ext ?_
@@ -416,7 +412,7 @@ theorem unipotent_mem_K {c : Kp p} (hc : c ∈ p.adicCompletionIntegers ℚ) :
   have hinv : (unipotent c)⁻¹ = unipotent (-c) := by
     refine inv_eq_of_mul_eq_one_right (Units.ext ?_)
     show !![(1 : Kp p), c; 0, 1] * !![1, -c; 0, 1] = 1
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   refine mem_K_of_entries (fun i j => ?_) (fun i j => ?_)
   · show (!![(1 : Kp p), c; 0, 1]) i j ∈ _
     fin_cases i <;> fin_cases j
@@ -489,7 +485,7 @@ include hπ in
 theorem Lmat_eq_repInf (β₀ c₀ : Kp p) (h : β₀ = π * c₀) : Lmat π hπ β₀ = repInf π hπ * lowU c₀ := by
   refine Units.ext ?_
   show !![(1 : Kp p), 0; -β₀, π] = !![1, 0; 0, π] * !![1, 0; -c₀, 1]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h]
 
 include hπ in
 
@@ -497,7 +493,7 @@ theorem Lmat_eq_repSome (β β' c : Kp p) (hc : π * c = 1 + β * β') :
     Lmat π hπ β = repSome π hπ β' * cof π β β' c hc := by
   refine Units.ext ?_
   show !![(1 : Kp p), 0; -β, π] = !![π, β'; 0, 1] * !![c, -β'; -β, π]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;>
     first | ring1 | linear_combination -hc
 
 end Local
@@ -511,7 +507,7 @@ theorem le_exp_neg_one_of_lt_one {a : WithZero (Multiplicative ℤ)} (h : a < 1)
   · exact zero_le'
   · obtain ⟨m, hm⟩ : ∃ m : ℤ, (u : WithZero (Multiplicative ℤ)) = WithZero.exp m :=
       ⟨Multiplicative.toAdd (WithZero.unitsWithZeroEquiv u), by
-        rw [WithZero.exp]; simp [WithZero.unitsWithZeroEquiv]⟩
+        rw [WithZero.exp]; simp⟩
     rw [hm] at h ⊢
     rw [← WithZero.exp_zero, WithZero.exp_lt_exp] at h
     rw [WithZero.exp_le_exp]; omega
@@ -829,5 +825,4 @@ theorem solution
         (Φ.a p / Φ.b p) * Wfd (RSCarrier.finFactor g)) ∧
     (∀ g : AdelicGL2 (𝓞 ℚ) ℚ,
       Wfd (RSCarrier.finFactor (g * placeEmbed ℚ p (scalarPi (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) ϖ) hπ))) =
-        ((Φ.b p)⁻¹ / (Ideal.absNorm p.asIdeal : ℂ)) * Wfd (RSCarrier.finFactor g)) := by
-  exact Ws23HeckeLocalDual.dual_local_relations w₀ hw₀ Φ ψ hψQ ϖ hπ hϖ hb0 hnorm Wf k hk h1 h2 h3 h4 Wfd hWfd
+        ((Φ.b p)⁻¹ / (Ideal.absNorm p.asIdeal : ℂ)) * Wfd (RSCarrier.finFactor g)) := Ws23HeckeLocalDual.dual_local_relations w₀ hw₀ Φ ψ hψQ ϖ hπ hϖ hb0 hnorm Wf k hk h1 h2 h3 h4 Wfd hWfd

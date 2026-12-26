@@ -1,12 +1,12 @@
-import Theorems.Thm_AutomorphicForm_isBoundedOnSiegelWindows_rightConv_of_isCuspAutomorphicFnAt_of_coversModCentre
-import Theorems.Thm_NumberField_TateGlobal_exists_norm_apply_eq_ideleNorm_rpow
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_isBoundedOnSiegelWindows_rightConv_of_isCuspAutomorphicFnAt_of_coversModCentre
+public import Theorems.Thm_NumberField_TateGlobal_exists_norm_apply_eq_ideleNorm_rpow
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_continuous_whittakerCoefficient_and_exists_norm_le_mul_ideleNorm_det_rpow_of_isCuspAutomorphicFnAt_of_rightConv_eq
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq
@@ -36,11 +36,11 @@ theorem continuous_unipotentGL2 : Continuous (unipotentGL2 : AdeleRing (𝓞 K) 
     simp_rw [h]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp only [unipotentGL2_coe, Matrix.of_apply, Matrix.cons_val'] <;>
+      simp only [unipotentGL2_coe, Matrix.of_apply] <;>
       first | exact continuous_const | exact continuous_neg
 
 theorem det_unipotentGL2 (x : AdeleRing (𝓞 K) K) : Matrix.GeneralLinearGroup.det (unipotentGL2 x) = 1 :=
-  Units.ext (by simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two_of])
+  Units.ext (by simp [Matrix.GeneralLinearGroup.val_det_apply])
 
 theorem det_centralScalar (z : (AdeleRing (𝓞 K) K)ˣ) :
     Matrix.GeneralLinearGroup.det (centralScalar (𝓞 K) K z) = z ^ 2 := by
@@ -135,7 +135,7 @@ theorem exists_pinch_window {c u d₁ d₂ : ℝ} (T : Finset (AdelicGL2 (𝓞 K
   have hd₂ : 0 < d₂ := hd₁.trans hd
   refine ⟨d₁ ^ (∑ w : InfinitePlace K, w.mult) * m, d₂ ^ (∑ w : InfinitePlace K, w.mult) * m⁻¹,
     mul_pos (pow_pos hd₁ _) hm0, mul_pos (pow_pos hd₂ _) (inv_pos.2 hm0), fun s hs => ?_⟩
-  simp only [Set.mem_iUnion, Set.mem_image] at hs
+  simp only [Set.mem_iUnion] at hs
   obtain ⟨x, hx, s₁, hs₁, rfl⟩ := hs
   obtain ⟨h1, h2⟩ := ideleNorm_det_mem_of_mem_centreCutSiegelSet K hd₁ hd hs₁
   obtain ⟨h3, h4⟩ := hm x hx

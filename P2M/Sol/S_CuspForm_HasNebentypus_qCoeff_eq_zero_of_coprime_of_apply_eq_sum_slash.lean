@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_HasNebentypus_qCoeff_eq_zero_of_coprime_of_apply_eq_sum_slash
 
 set_option autoImplicit false
@@ -55,7 +61,7 @@ lemma slash_transGL_apply (f : ℍ → ℂ) (k : ℤ) (s : ℝ) (τ : ℍ) :
     ext
     simp [transGL, σ, num, denom, coe_vadd, UpperHalfPlane.coe_smul, add_comm]
   rw [slash_apply, hsm]
-  simp [transGL, σ, denom, GeneralLinearGroup.val_det_apply]
+  simp [σ, denom, GeneralLinearGroup.val_det_apply]
 
 lemma qParam_vadd (s : ℝ) (τ : ℍ) :
     𝕢 1 ((s +ᵥ τ : ℍ) : ℂ) = cexp (2 * π * I * s) * 𝕢 1 τ := by
@@ -83,7 +89,7 @@ lemma sum_exp_two_pi_mul (p : ℕ) (hp : p ≠ 0) (n : ℕ) :
       intro h
       rw [hζ, Complex.exp_eq_one_iff] at h
       obtain ⟨m, hm⟩ := h
-      have h2 : (2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, Complex.I_ne_zero]
+      have h2 : (2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero]
       have hnm : (n : ℂ) = m * p := by
         have h3 : (2 * π * I : ℂ) * (n / p) = (2 * π * I) * m := by rw [hm]; ring
         have h4 := mul_left_cancel₀ h2 h3
@@ -118,7 +124,7 @@ lemma hasSum_depOp (k : ℤ) {p : ℕ} (hp : p ≠ 0) {F : ℍ → ℂ} {c : ℕ
     rw [qParam_vadd] at h
     convert h using 1 <;> try rfl
     funext n
-    simp only [he, smul_eq_mul, mul_pow]; ring
+    simp only [he, smul_eq_mul]; ring
   have hsum := (hF τ).sub ((hasSum_sum htr).mul_left ((p : ℂ)⁻¹))
   rw [← depOp_apply k p F τ] at hsum
   convert hsum using 1 <;> try rfl
@@ -148,7 +154,7 @@ lemma hasSum_depAll (k : ℤ) (l : List ℕ) (hl : ∀ p ∈ l, p ≠ 0) {F : �
     HasSum (fun n : ℕ => (if ∃ p ∈ l, p ∣ n then 0 else c n) • 𝕢 1 τ ^ n) (depAll k l F τ) := by
   classical
   induction l generalizing τ with
-  | nil => simpa using hF τ
+  | nil => exact hF τ
   | cons p l ih =>
     have hp : p ≠ 0 := hl p (by simp)
     have hl' : ∀ p' ∈ l, p' ≠ 0 := fun p' hp' => hl p' (by simp [hp'])
@@ -257,7 +263,7 @@ lemma exists_conj_transGL (hD : D ≠ 0) (b : ℤ) {γ : SL(2, ℤ)} (hγ : InG 
     rw [Units.val_mul, Units.val_mul, val_transGL, val_mapGL_eq, val_mapGL_eq]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, ← ha', ← hb', ← hc', ← hd', ha1, hd1, hc1] <;>
+      simp [Matrix.mul_apply, ← ha', ← hb', ← hc', ← hd', ha1, hd1, hc1] <;>
       field_simp <;> push_cast <;> ring
 
 lemma Inv.transGL (hD : D ≠ 0) (b : ℤ) {F : ℍ → ℂ} (hF : Inv q t D k F) :
@@ -303,7 +309,7 @@ lemma coe_beta (m : ℤ) :
     ModularGroup.coe_S]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 lemma beta_apply (m : ℤ) (i j : Fin 2) :
     (ModularGroup.S * ModularGroup.T ^ m * ModularGroup.S⁻¹ : SL(2, ℤ)) i j = !![1, 0; -m, 1] i j := by
@@ -347,7 +353,7 @@ lemma exists_cocycle (hqt : q ∣ t) (hD : D ≠ 0) (b m : ℤ) :
     simp only [beta_apply]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, hx, hy, hz] <;> field_simp <;> push_cast <;> ring
+      simp [Matrix.mul_apply, hx, hy, hz] <;> field_simp <;> push_cast <;> ring
 
 def trOp (k : ℤ) (q t : ℕ) (J : ℕ → ℤ) (F : ℍ → ℂ) : ℍ → ℂ :=
   ∑ j ∈ Finset.range q,
@@ -433,7 +439,7 @@ theorem denom_SL_ne_zero (γ : SL(2, ℤ)) (τ : ℍ) :
 
 theorem isUnit_entry {N : ℕ} {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) :
     IsUnit ((γ 1 1 : ℤ) : ZMod N) := by
-  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := by simpa using Gamma0_mem.mp hγ
+  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := Gamma0_mem.mp hγ
   have := congrArg (Int.cast : ℤ → ZMod N) (det_entries γ)
   push_cast at this
   rw [hc, mul_zero, sub_zero] at this

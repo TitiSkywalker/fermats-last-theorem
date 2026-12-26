@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateDimensionShift
-import Theorems.Thm_Representation_exists_ne_zero_forall_apply_eq_of_isPGroup
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateDimensionShift
+public import Theorems.Thm_Representation_exists_ne_zero_forall_apply_eq_of_isPGroup
+public import Definitions.Def_Compat_Mathlib430
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_nonempty_iso_indBot_trivial_of_isPGroup
 
 set_option autoImplicit false
@@ -257,8 +262,7 @@ theorem solution {P : Type} [Group P] [Fintype P] {p : ℕ} [Fact p.Prime]
     rw [hab]
 
   have hK0 : ∀ x : K, Representation.Coinvariants.mk σK x = 0 := by
-    have zelt : ∀ {N : ModuleCat.{0} ℤ}, CategoryTheory.Limits.IsZero N → ∀ x : N, x = 0 := fun hN x => by
-      simpa using congrArg (fun ψ => ψ.hom x) (hN.eq_of_src (𝟙 _) 0)
+    have zelt : ∀ {N : ModuleCat.{0} ℤ}, CategoryTheory.Limits.IsZero N → ∀ x : N, x = 0 := fun hN x => congrArg (fun ψ => ψ.hom x) (hN.eq_of_src (𝟙 _) 0)
 
     have ex := groupHomology.mapShortComplex₁_exact hX (rfl : 0 + 1 = 1)
     let mι := (groupHomology.functor ℤ P 0).map ι

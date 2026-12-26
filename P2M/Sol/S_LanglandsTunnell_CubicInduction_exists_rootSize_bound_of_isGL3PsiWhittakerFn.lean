@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_rootSize_bound_of_isGL3PsiWhittakerFn
 
@@ -100,7 +105,7 @@ private theorem bottomMinor_eq_det_mul_inv_entry (k : GL (Fin 3) L) :
   have h10 := congrFun (congrFun hadj 1) 0
   have h20 := congrFun (congrFun hadj 2) 0
   simp only [Matrix.adjugate_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Matrix.smul_apply, smul_eq_mul] at h00 h10 h20
+    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Matrix.smul_apply] at h00 h10 h20
   refine ⟨?_, ?_, ?_⟩
   · unfold bottomMinor; linear_combination h00
   · unfold bottomMinor; linear_combination -h10
@@ -455,7 +460,7 @@ private theorem exists_congruenceGL_le_comap_conj (U : Subgroup (GL n (v.adicCom
     (continuous_const.mul continuous_id).mul continuous_const
   obtain ⟨m, hm⟩ := exists_congruenceGL_le_of_isOpen v (U.comap (MulAut.conj g⁻¹).toMonoidHom) (by
     have h__af := hU.preimage hc
-    simp only [Subgroup.coe_comap, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, inv_inv] at h__af ⊢
+    simp only [Subgroup.coe_comap, MulEquiv.coe_toMonoidHom, MulAut.conj_apply] at h__af ⊢
     exact h__af)
   refine ⟨m, fun k hk => ?_⟩
   simpa only [Subgroup.mem_comap, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, inv_inv] using hm hk
@@ -564,10 +569,10 @@ private theorem forall_le_of_mixedPattern {M P : ℕ} (hMP : M ≤ P) {A : Matri
   obtain ⟨a00, a01, a10, a11⟩ := h
   intro i j
   fin_cases i <;> fin_cases j
-  · simpa using a00
+  · exact a00
   · simpa using a01.trans hPM
   · simpa using a10.trans hPM
-  · simpa using a11.trans hPM
+  · exact a11.trans hPM
 
 private theorem congruenceGL_le_mixedCongruence {M P : ℕ} (hMP : M ≤ P) :
     congruenceGL v (Fin 2) P ≤ mixedCongruence v M P hMP := by
@@ -753,8 +758,8 @@ private theorem exists_upperUnipotent3_inv_mul_mem_lowerCongruence {n : ℕ} (hn
   have h02 : Valued.v (K 0 2) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hk₁ 0 2
   have h12 : Valued.v (K 1 2) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hk₁ 1 2
   have h21 : Valued.v (K 2 1) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hk₁ 2 1
-  have h11 : Valued.v (K 1 1 - 1) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hk₁ 1 1
-  have h22 : Valued.v (K 2 2 - 1) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hk₁ 2 2
+  have h11 : Valued.v (K 1 1 - 1) ≤ WithZero.exp (-(n : ℤ)) := hk₁ 1 1
+  have h22 : Valued.v (K 2 2 - 1) ≤ WithZero.exp (-(n : ℤ)) := hk₁ 2 2
   have h22ne : K 2 2 ≠ 0 := ne_zero_of_valued_sub_one_le hn h22
   have h22v : Valued.v (K 2 2) = 1 := valued_eq_one_of_sub_one_le hn h22
   have hm : Valued.v (K 1 1 * K 2 2 - K 1 2 * K 2 1 - 1) ≤ WithZero.exp (-(n : ℤ)) := by
@@ -869,7 +874,7 @@ private theorem dominantDiag_mul_upperUnipotent3 (a b : ℕ) (x y z : v.adicComp
   rw [Units.val_mul, Units.val_mul, coe_dominantDiag, upperUnipotent3_coe, upperUnipotent3_coe]
   ext i j
   rw [Matrix.diagonal_mul, Matrix.mul_diagonal]
-  (fin_cases i <;> fin_cases j <;> simp [pow_add]); ring
+  (fin_cases i <;> fin_cases j <;> simp); ring
 
 private theorem coe_dominantDiag_inv_mul_mul_dominantDiag (a b : ℕ) (L : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) :
     (((dominantDiag v a b)⁻¹ : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) * L *
@@ -924,15 +929,15 @@ private theorem entries_dominantDiag_inv_mul_mul_dominantDiag_le {n : ℕ} (a b 
   have e21 : Valued.v (L 2 1) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hLn 2 1
   rw [coe_dominantDiag_inv_mul_mul_dominantDiag]
   fin_cases i <;> fin_cases j
-  · simpa using hLn 0 0
+  · exact hLn 0 0
   · simp [h01]
   · simp [h02]
   · simpa using valued_varpi_pow_mul_le e10 a
-  · simpa using hLn 1 1
+  · exact hLn 1 1
   · simp [h12]
   · simpa using valued_varpi_pow_mul_le e20 (a + b)
   · simpa using valued_varpi_pow_mul_le e21 b
-  · simpa using hLn 2 2
+  · exact hLn 2 2
 
 private theorem dominantDiag_inv_mul_mul_dominantDiag_mem {n : ℕ} (a b : ℕ) {l : LocalGL3 v}
     (hl : l ∈ lowerCongruence v n) :
@@ -971,26 +976,26 @@ private theorem entries_conj_dominantDiag_le {N : ℕ} (a b : ℕ) {A : Matrix (
   refine ⟨fun i j => ?_, fun i j => ?_⟩
   · rw [coe_dominantDiag_inv_mul_mul_dominantDiag]
     fin_cases i <;> fin_cases j
-    · simpa using hdiag 0
+    · exact hdiag 0
     · simpa using valued_inv_varpi_pow_mul_le a (hoffa 0 1 (by decide))
     · simpa using valued_inv_varpi_pow_mul_le (a + b) (hoffab 0 2 (by decide))
     · simpa using valued_varpi_pow_mul_le (hoff 1 0 (by decide)) a
-    · simpa using hdiag 1
+    · exact hdiag 1
     · simpa using valued_inv_varpi_pow_mul_le b (hoffb 1 2 (by decide))
     · simpa using valued_varpi_pow_mul_le (hoff 2 0 (by decide)) (a + b)
     · simpa using valued_varpi_pow_mul_le (hoff 2 1 (by decide)) b
-    · simpa using hdiag 2
+    · exact hdiag 2
   · rw [coe_dominantDiag_mul_mul_dominantDiag_inv]
     fin_cases i <;> fin_cases j
-    · simpa using hdiag 0
+    · exact hdiag 0
     · simpa using valued_varpi_pow_mul_le (hoff 0 1 (by decide)) a
     · simpa using valued_varpi_pow_mul_le (hoff 0 2 (by decide)) (a + b)
     · simpa using valued_inv_varpi_pow_mul_le a (hoffa 1 0 (by decide))
-    · simpa using hdiag 1
+    · exact hdiag 1
     · simpa using valued_varpi_pow_mul_le (hoff 1 2 (by decide)) b
     · simpa using valued_inv_varpi_pow_mul_le (a + b) (hoffab 2 0 (by decide))
     · simpa using valued_inv_varpi_pow_mul_le b (hoffb 2 1 (by decide))
-    · simpa using hdiag 2
+    · exact hdiag 2
 
 private theorem dominantDiag_inv_mul_mul_dominantDiag_mem_of_mem {N : ℕ} (a b : ℕ) {k : LocalGL3 v}
     (hk : k ∈ congruenceGL v (Fin 3) (N + (a + b))) :
@@ -1450,7 +1455,7 @@ private theorem exists_isCosetReps {U H : Subgroup G} (hU : IsCompact (U : Set G
     obtain ⟨x, hx, hkx⟩ := Set.mem_iUnion₂.mp (hcover hk)
     refine ⟨(QuotientGroup.mk x : G ⧸ H).out, Finset.mem_image_of_mem _ (Finset.mem_image_of_mem _ hx), ?_⟩
     have h₁ := H.mul_mem (hout x) hkx
-    simpa [mul_assoc] using h₁
+    simpa using h₁
   · intro y₁ hy₁ y₂ hy₂ hrel
     obtain ⟨q₁, -, rfl⟩ := Finset.mem_image.mp hy₁
     obtain ⟨q₂, -, rfl⟩ := Finset.mem_image.mp hy₂
@@ -1484,13 +1489,13 @@ private theorem isCompact_integralMatrices :
     IsCompact ((integralMatrices v : Submonoid (Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ))) :
       Set (Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ))) := by
   have hball : IsCompact {y : v.adicCompletion ℚ | Valued.v y ≤ 1} := by
-    simpa [WithZero.exp_zero] using isCompact_ball v 0
+    simpa using isCompact_ball v 0
   have hset : ((integralMatrices v : Submonoid (Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ))) :
         Set (Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ))) =
       Set.pi Set.univ fun _ : Fin 3 =>
         Set.pi Set.univ fun _ : Fin 3 => {y : v.adicCompletion ℚ | Valued.v y ≤ 1} := by
     ext A
-    simp only [SetLike.mem_coe, mem_integralMatrices_iff]
+    simp only [SetLike.mem_coe]
     exact ⟨fun h i _ j _ => h i j, fun h i j => h i (Set.mem_univ i) j (Set.mem_univ j)⟩
   rw [hset]
   exact isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => hball
@@ -1913,7 +1918,7 @@ private theorem mul_upperUnipotent3_first_of_coe_eq_diagonal
   have h1 : d 1 ≠ 0 := diagonal_entry_ne_zero ht 1
   ext i j
   rw [Units.val_mul, Units.val_mul, ht, upperUnipotent3_coe, upperUnipotent3_coe]
-  (fin_cases i <;> fin_cases j <;> simp [diagonal_mul, mul_diagonal]); field_simp
+  (fin_cases i <;> fin_cases j <;> simp [diagonal_mul]); field_simp
 
 private theorem mul_upperUnipotent3_second_of_coe_eq_diagonal
     (ht : (t : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) = diagonal d) (y : v.adicCompletion ℚ) :
@@ -1921,7 +1926,7 @@ private theorem mul_upperUnipotent3_second_of_coe_eq_diagonal
   have h2 : d 2 ≠ 0 := diagonal_entry_ne_zero ht 2
   ext i j
   rw [Units.val_mul, Units.val_mul, ht, upperUnipotent3_coe, upperUnipotent3_coe]
-  (fin_cases i <;> fin_cases j <;> simp [diagonal_mul, mul_diagonal]); field_simp
+  (fin_cases i <;> fin_cases j <;> simp [diagonal_mul]); field_simp
 
 end RootConjugation
 
@@ -2297,7 +2302,7 @@ private theorem exists_rootSize_bound
     by_contra hcon
     refine hψv (AddChar.ext _ _ fun x => ?_)
     by_contra hx
-    exact hcon ⟨x, by simpa using hx⟩
+    exact hcon ⟨x, hx⟩
   have hx₀0 : x₀ ≠ 0 := fun h => hx₀ (by rw [h, AddChar.map_zero_eq_one])
 
   obtain ⟨Uv, hUo, hUv⟩ := hsm
@@ -2423,5 +2428,4 @@ theorem solution
     ∃ (B : ℝ) (t : ℕ) (C : ℝ), ∀ h : LocalGL3 v,
       (¬ (detSize h * lastRowSup h / minorSup h ^ 2 ≤ B ∧ minorSup h / lastRowSup h ^ 2 ≤ B) → W h = 0) ∧
       (detSize h * lastRowSup h / minorSup h ^ 2 ≤ B ∧ minorSup h / lastRowSup h ^ 2 ≤ B →
-        ‖W h‖ ≤ C / ((detSize h * lastRowSup h / minorSup h ^ 2) * (minorSup h / lastRowSup h ^ 2)) ^ t) := by
-  exact LanglandsTunnell.CubicInduction.Kirillov.exists_rootSize_bound ψ v hψv W hW hsm hadm χ hχ hcen
+        ‖W h‖ ≤ C / ((detSize h * lastRowSup h / minorSup h ^ 2) * (minorSup h / lastRowSup h ^ 2)) ^ t) := LanglandsTunnell.CubicInduction.Kirillov.exists_rootSize_bound ψ v hψv W hW hsm hadm χ hχ hcen

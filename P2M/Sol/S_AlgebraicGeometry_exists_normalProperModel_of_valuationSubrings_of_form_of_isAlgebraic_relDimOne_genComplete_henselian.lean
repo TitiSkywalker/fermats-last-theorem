@@ -1,35 +1,37 @@
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_IntermediateField_finiteDimensional_adjoin_and_isSeparable_of_form_of_isAlgebraic_of_isCurveOver
-import Theorems.Thm_ValuationSubring_exists_forall_mem_and_forall_isUnit_polynomialEval2_of_finset_of_isDiscreteValuationRing
-import Theorems.Thm_ValuationSubring_inv_mem_and_chartAlg_le_and_over_gauss_and_isDiscreteValuationRing_of_forall_isUnit_polynomialEval2
-import Theorems.Thm_ValuationSubring_not_mem_and_inv_not_mem_of_dominates_of_residuallyAlgebraic_of_forall_isUnit_polynomialEval2
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isProper_toBase
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_flat_toBase
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_locallyOfFinitePresentation_toBase
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_stalk
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_ringEquiv_functionField_apply_eq_algebraMap_germ_iotaFin
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_ringEquiv_functionField_apply_eq_algebraMap_germ
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_chartAlgInf
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_forall_iff_mem_localRing_and_forall_iff_exists_mem_maximalIdeal
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_atPrime_of_iotaFin_apply_eq
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finite_polynomial_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_of_mem_minimalPrimes_chartAlgFin
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_forall_mem_nonunits_mem_asIdeal_of_mem_toBase
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isNoetherianRing_stalk_and_essFiniteType_and_isDomain_and_injective
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_bijective_algebraMap_globalSections_iff_isIntegrallyClosedIn
-import Theorems.Thm_AlgebraicGeometry_exists_localRing_eq_valuationSubring_of_isIntegrallyClosed_of_universallyClosed
-import Theorems.Thm_AlgebraicGeometry_mem_smoothLocus_of_forall_mem_localRing_eq_algebraMap_mul_of_perfectField
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_mem_smoothLocus_toBase_of_asIdeal_eq_bot_of_charZero
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_mem_minimalPrimes_or_isMaximal_of_mem_chartAlgFin
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_eq_of_specializes_of_isMaximal_of_mem_chart
-import Theorems.Thm_Algebra_IsAlgebraic_adjoin_singleton_of_finiteDimensional_intermediateField_adjoin_of_isFractionRing
-import Theorems.Thm_ValuationSubring_exists_transcendental_forall_over_gauss_iff_mem_of_henselianLocalRing
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_IntermediateField_finiteDimensional_adjoin_and_isSeparable_of_form_of_isAlgebraic_of_isCurveOver
+public import Theorems.Thm_ValuationSubring_exists_forall_mem_and_forall_isUnit_polynomialEval2_of_finset_of_isDiscreteValuationRing
+public import Theorems.Thm_ValuationSubring_inv_mem_and_chartAlg_le_and_over_gauss_and_isDiscreteValuationRing_of_forall_isUnit_polynomialEval2
+public import Theorems.Thm_ValuationSubring_not_mem_and_inv_not_mem_of_dominates_of_residuallyAlgebraic_of_forall_isUnit_polynomialEval2
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isProper_toBase
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_flat_toBase
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_locallyOfFinitePresentation_toBase
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_stalk
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_ringEquiv_functionField_apply_eq_algebraMap_germ_iotaFin
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_ringEquiv_functionField_apply_eq_algebraMap_germ
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_chartAlgInf
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_forall_iff_mem_localRing_and_forall_iff_exists_mem_maximalIdeal
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_atPrime_of_iotaFin_apply_eq
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finite_polynomial_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_forall_mem_nonunits_mem_asIdeal_of_mem_toBase
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isNoetherianRing_stalk_and_essFiniteType_and_isDomain_and_injective
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_bijective_algebraMap_globalSections_iff_isIntegrallyClosedIn
+public import Theorems.Thm_AlgebraicGeometry_exists_localRing_eq_valuationSubring_of_isIntegrallyClosed_of_universallyClosed
+public import Theorems.Thm_AlgebraicGeometry_mem_smoothLocus_of_forall_mem_localRing_eq_algebraMap_mul_of_perfectField
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_mem_smoothLocus_toBase_of_asIdeal_eq_bot_of_charZero
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_mem_minimalPrimes_or_isMaximal_of_mem_chartAlgFin
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_eq_of_specializes_of_isMaximal_of_mem_chart
+public import Theorems.Thm_Algebra_IsAlgebraic_adjoin_singleton_of_finiteDimensional_intermediateField_adjoin_of_isFractionRing
+public import Theorems.Thm_ValuationSubring_exists_transcendental_forall_over_gauss_iff_mem_of_henselianLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_normalProperModel_of_valuationSubrings_of_form_of_isAlgebraic_relDimOne_genComplete_henselian
 attribute [-instance] AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.CurveModel.mk.injEq AlgebraicCurve.CurveModel.mk.sizeOf_spec AlgebraicCurve.CurveModel.coe_primeEquivChartPlaces AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence
@@ -71,7 +73,7 @@ theorem MFVR.localRing_ιFin_iff
     simpa [CommRingCat.hom_comp, CommRingCat.hom_id] using this
   have hinv' : ∀ t, e.hom.hom (e.inv.hom t) = t := fun t => by
     have := congrArg (fun ψ => CommRingCat.Hom.hom ψ t) e.inv_hom_id
-    simpa [CommRingCat.hom_comp, CommRingCat.hom_id] using this
+    simpa [CommRingCat.hom_comp] using this
   have hinjK : Function.Injective (algebraMap (X.presheaf.stalk x) X.functionField) := by
     first
     | exact IsFractionRing.injective (X.presheaf.stalk x) X.functionField
@@ -566,7 +568,7 @@ theorem solution
         A₀ ↥K₀ ↥F₀ g htg hFDg hsepg ϖ₀ hprime η hϖη
     have hRW : ∀ a : A₀, algebraMap A₀ ↥F₀ a ∈ W := fun a => by
       have := hWfin (algebraMap A₀ ↥(chartAlgFin A₀ ↥F₀ g) a)
-      simpa using this
+      exact this
     have hWV : W ∈ V := (hComp W hRW hWϖ).mp hWgauss
     refine ⟨W, hWV, ?_⟩
 
@@ -605,7 +607,7 @@ theorem solution
     ·
       have hϖyη : algebraMap A₀ ↥(chartAlgFin A₀ ↥F₀ g) ϖ₀ ∈ yη.asIdeal := by
         apply hWcenFin yη hyη
-        simpa using hWϖ
+        exact hWϖ
       have hcen : 𝔭W ≤ yη.asIdeal := fun b hb => hWcenFin yη hyη b ((h𝔭WW b).mp hb)
       rcases TwoChartIntegralModel.mem_minimalPrimes_or_isMaximal_of_mem_chartAlgFin A₀ ϖ₀ hϖ₀ ↥K₀ ↥F₀ g htg hFDg hsepg
           yη.asIdeal hϖyη with hmin | hmax
@@ -625,7 +627,7 @@ theorem solution
           ∃ hO' : Polynomial.eval₂ (algebraMap A₀ ↥F₀) g⁻¹ p ∈ W, IsUnit (⟨_, hO'⟩ : ↥W) := by
         have hgX := hWgauss Polynomial.X (hndvd0 Polynomial.X ⟨1, by simp⟩)
         have hgW : g ∈ W := by simpa [Polynomial.aeval_X] using hgX.1
-        have hginvW : g⁻¹ ∈ W := by simpa [Polynomial.aeval_X] using hgX.2
+        have hginvW : g⁻¹ ∈ W := by simpa using hgX.2
         refine ⟨hginvW, ?_⟩
         rintro p ⟨i₀, hi₀⟩
         have hp0 : p ≠ 0 := fun hp0 => by
@@ -680,7 +682,7 @@ theorem solution
       obtain ⟨-, 𝔭W', h𝔭W'min, -, h𝔭W'W, hWloc'⟩ := hrestW' hFDg' hsepg'
       have hϖyη' : algebraMap A₀ ↥(chartAlgInf A₀ ↥F₀ g) ϖ₀ ∈ yη'.asIdeal := by
         apply hWcenInf yη' hyη'
-        simpa using hWϖ
+        exact hWϖ
       have hcen' : 𝔭W' ≤ yη'.asIdeal := fun b hb => hWcenInf yη' hyη' b ((h𝔭W'W b).mp hb)
       rcases TwoChartIntegralModel.mem_minimalPrimes_or_isMaximal_of_mem_chartAlgFin A₀ ϖ₀ hϖ₀ ↥K₀ ↥F₀ g⁻¹ htg' hFDg' hsepg'
           yη'.asIdeal hϖyη' with hmin' | hmax'

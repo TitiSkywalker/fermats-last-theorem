@@ -1,17 +1,22 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_jacquetVector3_mul_iota_eq_archWeightOne_inv_mul_of_minorSection_gaussian3
 
 set_option autoImplicit false
@@ -114,14 +119,14 @@ theorem minorSection_mul_embed (S : Matrix (Fin 2) (Fin 3) ℝ → ℂ)
       M i 0 * (κ : Matrix (Fin 2) (Fin 2) ℝ) 0 0 - M i 1 * (κ : Matrix (Fin 2) (Fin 2) ℝ) 0 1 := by
     intro i
     simp only [Matrix.mul_apply, Fin.sum_univ_three, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.empty_val', Matrix.cons_val_fin_one,
+      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_fin_one,
       Matrix.vecHead, Matrix.vecTail, Function.comp_apply, Fin.succ_zero_eq_one]
     linear_combination (M i 1) * h10
   have e1 : ∀ i : Fin 2, (M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) i 1 =
       M i 0 * (κ : Matrix (Fin 2) (Fin 2) ℝ) 0 1 + M i 1 * (κ : Matrix (Fin 2) (Fin 2) ℝ) 0 0 := by
     intro i
     simp only [Matrix.mul_apply, Fin.sum_univ_three, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.empty_val', Matrix.cons_val_fin_one,
+      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_fin_one,
       Matrix.vecHead, Matrix.vecTail, Function.comp_apply, Fin.succ_zero_eq_one]
     linear_combination (M i 1) * h11
   have e2 : ∀ i : Fin 2, (M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) i 2 = M i 2 := by
@@ -151,7 +156,7 @@ theorem archWeightOne_coe_inv {κ : GL (Fin 2) ℝ} (hκ : κ ∈ rowIsometrySub
     (((archWeightCharℝ (1 : ℤ) ⟨κ, hκ⟩ : ℂˣ) : ℂ))⁻¹ =
       ((((κ : Matrix (Fin 2) (Fin 2) ℝ) 0 0 : ℝ) : ℂ) - Complex.I * (((κ : Matrix (Fin 2) (Fin 2) ℝ) 0 1 : ℝ) : ℂ)) := by
   have h := archWeightCharℝ_coe_inv 1 hκ
-  simp only [Nat.cast_one, pow_one] at h
+  simp only [pow_one] at h
   exact h
 
 end Ws23K6S

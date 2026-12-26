@@ -1,8 +1,12 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Theorems.Thm_AlgebraicCurve_Annulus_ord_residue_add_nonneg_and_abv_le_one_of_isAttached_both_ends
-import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Annulus_residue_evalAt_eq_evalAt_residue_of_isAttached_both_ends
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Theorems.Thm_AlgebraicCurve_Annulus_ord_residue_add_nonneg_and_abv_le_one_of_isAttached_both_ends
+public import Theorems.Thm_AlgebraicCurve_Annulus_residue_evalAt_eq_evalAt_residue_of_isAttached_both_ends
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Annulus_residue_evalAt_mul_zpow_param_eq_of_isAttached_both_ends_of_forall_abv_lt
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut
@@ -58,7 +62,7 @@ private theorem abv_eq_one_of_isUnit_vs {L : Type*} [Field L] {A : ValuationSubr
   obtain ⟨b, hb⟩ := hu.exists_right_inv
   have hb' : a * (b : L) = 1 := by
     have := congrArg (fun t : A => (t : L)) hb
-    simpa using this
+    exact this
   have h1 : μ a * μ (b : L) = 1 := by rw [← map_mul, hb', map_one]
   have ha1 : μ a ≤ 1 := (hμA a).1 ha
   have hb1 : μ (b : L) ≤ 1 := (hμA (b : L)).1 b.2
@@ -277,7 +281,7 @@ private theorem inv_mem_of_isUnit' {F : Type*} [Field F] {O : ValuationSubring F
     exact u.ne_zero this
   have hval : ((u⁻¹ : Oˣ) : O).1 = x⁻¹ := by
     have h1 := congrArg (fun t : O => (t : F)) u.mul_inv
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h1
+    simp only [OneMemClass.coe_one] at h1
     rw [hu] at h1
     exact (eq_inv_of_mul_eq_one_right h1)
   exact hval ▸ ((u⁻¹ : Oˣ) : O).2
@@ -395,7 +399,7 @@ theorem solution
     intro Q hQ
     obtain ⟨hrat, hzreg, ⟨hzA, hzmax⟩, hzne, m, hm, hπm⟩ := An.mem_dom Q hQ
     obtain ⟨-, hz'reg, -⟩ := An'.mem_dom Q (hdom ▸ hQ)
-    have hμm : μ (m : L) < 1 := abv_lt_one_of_mem_maximalIdeal_vs μ hμA m.2 (by simpa using hm)
+    have hμm : μ (m : L) < 1 := abv_lt_one_of_mem_maximalIdeal_vs μ hμA m.2 (hm)
     have hμz : μ (Q.evalAt z) < 1 := abv_lt_one_of_mem_maximalIdeal_vs μ hμA hzA hzmax
     have hπlt : μ π < μ (Q.evalAt z) := by
       rw [hπ_def, hπm, map_mul]
@@ -464,8 +468,8 @@ theorem solution
       apply hRQ
       have hval : R.evalAt z = Q.evalAt z := (sub_eq_zero.1 h0).symm
       obtain ⟨P0, -, huniq⟩ := An.existsUnique_evalAt_eq ⟨Q.evalAt z, hzQA⟩ hzQmax
-        (by simpa using hzQne) ⟨mQ, hmQmax, by simpa [hπ_def, hz_def] using hπmQ⟩
-      have e1 := huniq R ⟨hR, by simpa [hz_def] using hval⟩
+        (hzQne) ⟨mQ, hmQmax, by simpa [hz_def] using hπmQ⟩
+      have e1 := huniq R ⟨hR, by simpa using hval⟩
       have e2 := huniq Q ⟨hQd, by simp [hz_def]⟩
       exact e1.trans e2.symm
   have hvR : ∀ Q ∈ Z, ∀ R ∈ An.dom, v Q ∈ R.toValuationSubring := fun Q hQ R hR =>
@@ -571,7 +575,7 @@ theorem solution
     have e2 : (⟨z * algebraMap L F (Q.evalAt z)⁻¹, e1 ▸ hmem⟩ : C'.integers)
         = ⟨algebraMap L F (mQ : L), (C'.algebraMap_mem_iff _).mpr mQ.2⟩ * ⟨z'⁻¹, hz'inv⟩ :=
       Subtype.ext e1
-    rw [e2, map_mul, C'.residue_algebraMap, residue_eq_zero_of_mem_maximalIdeal' _ (by simpa using hmQmax),
+    rw [e2, map_mul, C'.residue_algebraMap, residue_eq_zero_of_mem_maximalIdeal' _ (hmQmax),
       map_zero, zero_mul]
   set v' : Place L F → F := fun Q => 1 - z * algebraMap L F (Q.evalAt z)⁻¹ with hv'_def
   have hv'C : ∀ Q ∈ Z, v' Q ∈ C'.integers := fun Q hQ => sub_mem (one_mem _) (htQ Q hQ).1
@@ -604,7 +608,7 @@ theorem solution
     · rw [hw'Z Q hQ]
       exact inv_mem_of_isUnit' (hv'C Q hQ)
         (C'.isUnit_of_residue_ne_zero' (hv'C Q hQ) (by rw [hv'res Q hQ]; exact one_ne_zero))
-    · simp only [hw'_def, hQ, if_false]; exact one_mem _
+    · simp only [hw'_def, hQ]; exact one_mem _
   have hw'res : ∀ Q, C'.residue ⟨w' Q, hw'C Q⟩ = 1 := by
     intro Q
     by_cases hQ : Q ∈ Z

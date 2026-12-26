@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

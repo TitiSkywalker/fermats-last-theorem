@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_Etale_exists_finite_etale_faithfullyFlat_tensorProduct_algEquiv_pi_of_rankAtStalk_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Etale_exists_finite_etale_faithfullyFlat_tensorProduct_algEquiv_pi_of_rankAtStalk_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_Etale_exists_faithfullyFlat_forall_nonempty_algEquiv_pi
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_existsUnique_eq_one_kroneckerMap_of_forall_commute_kroneckerMap_one
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ theorem offdiag_eq_zero (X : Matrix (m × n) (m × n) K)
     (hX : ∀ A : Matrix m m K,
       X * Matrix.kroneckerMap (· * ·) A (1 : Matrix n n K) = Matrix.kroneckerMap (· * ·) A (1 : Matrix n n K) * X)
     (i j : m) (s t : n) (hij : i ≠ j) : X (i, s) (j, t) = 0 := by
-  simpa [hij, Ne.symm hij] using entry_identity X hX j j i j s t
+  simpa [Ne.symm hij] using entry_identity X hX j j i j s t
 
 theorem main [Nonempty m] (X : Matrix (m × n) (m × n) K)
     (hX : ∀ A : Matrix m m K,
@@ -58,5 +64,4 @@ theorem solution
     (X : Matrix (m × n) (m × n) K)
     (hX : ∀ A : Matrix m m K,
       X * Matrix.kroneckerMap (· * ·) A (1 : Matrix n n K) = Matrix.kroneckerMap (· * ·) A (1 : Matrix n n K) * X) :
-    ∃! B : Matrix n n K, X = Matrix.kroneckerMap (· * ·) (1 : Matrix m m K) B := by
-  exact KroneckerCommutant.main X hX
+    ∃! B : Matrix n n K, X = Matrix.kroneckerMap (· * ·) (1 : Matrix m m K) B := KroneckerCommutant.main X hX

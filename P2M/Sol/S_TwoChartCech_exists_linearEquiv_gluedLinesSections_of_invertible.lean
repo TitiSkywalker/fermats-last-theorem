@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_TwoChartCech_GluedLines
-import Theorems.Thm_TwoChartCech_exists_linearEquiv_gluedLinesM0_of_invertible
-import Theorems.Thm_TwoChartCech_exists_linearEquiv_gluedLinesM1_of_invertible
-import Theorems.Thm_LaurentPolynomial_isUnit_iff_exists_C_mul_T
-import Theorems.Thm_Module_Invertible_of_ringEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TwoChartCech_GluedLines
+public import Theorems.Thm_TwoChartCech_exists_linearEquiv_gluedLinesM0_of_invertible
+public import Theorems.Thm_TwoChartCech_exists_linearEquiv_gluedLinesM1_of_invertible
+public import Theorems.Thm_LaurentPolynomial_isUnit_iff_exists_C_mul_T
+public import Theorems.Thm_Module_Invertible_of_ringEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_exists_linearEquiv_gluedLinesSections_of_invertible
 
 set_option autoImplicit false

@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_FinitePlaceLift
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_evalAt_eq_apply_evalAt_of_coe_eq_coeffMap
-import Theorems.Thm_ValuationSubring_exists_ringHom_comap_fixedField_inertiaSubgroupIn_comp_eq_and_isDiscreteValuationRing
-import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_ModularCurve_evalAt_eq_apply_evalAt_of_coe_eq_coeffMap
+public import Theorems.Thm_ValuationSubring_exists_ringHom_comap_fixedField_inertiaSubgroupIn_comp_eq_and_isDiscreteValuationRing
+public import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_valuation_evalAt_param_eq_valuation_pow_of_forall_inertia_smul_eq
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicClosure.Rat.isGalois
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single
@@ -61,7 +64,7 @@ theorem algebraMap_mem_of_mem_ratLocalizedAt (p : ℕ) [hp : Fact p.Prime] (A : 
   refine mul_mem hnumA ?_
   obtain ⟨w, hw⟩ := hunit.exists_right_inv
   have hwF : ((r.den : ℤ) : AlgebraicClosure ℚ) * (w : AlgebraicClosure ℚ) = 1 := by
-    have := congrArg Subtype.val hw; simpa using this
+    have := congrArg Subtype.val hw; exact this
   have : (((r.den : ℤ) : AlgebraicClosure ℚ))⁻¹ = (w : AlgebraicClosure ℚ) := (eq_inv_of_mul_eq_one_right hwF).symm
   rw [this]; exact w.2
 

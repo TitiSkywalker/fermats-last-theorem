@@ -1,17 +1,17 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_forall_diagZ_mul_eq_zero_and_norm_le_mul_zpow_of_admissible
-import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_polynomial_forall_diagZ_mul_eq_zero_and_sum_coeff_mul_eq_zero_of_admissible
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_forall_diagZ_mul_eq_zero_and_norm_le_mul_zpow_of_admissible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_WhittakerModel_forall_mem_span_smooth_and_law_and_central_and_growth_and_shellRecurrence
 
 set_option autoImplicit false
@@ -100,7 +100,7 @@ theorem solution
       · rw [Subgroup.coe_map]
         have : ((MulAut.conj h).toMonoidHom : GL (Fin 2) (p.adicCompletion ℚ) → GL (Fin 2) (p.adicCompletion ℚ)) =
             ((Homeomorph.mulLeft h).trans (Homeomorph.mulRight h⁻¹)) := by
-          funext k; simp [MulAut.conj_apply, Homeomorph.mulLeft, Homeomorph.mulRight]
+          funext k; simp [MulAut.conj_apply, Homeomorph.mulLeft]
         rw [this]
         exact ((Homeomorph.mulLeft h).trans (Homeomorph.mulRight h⁻¹)).isOpenMap _ hKo
       · rintro k ⟨k₀, hk₀, rfl⟩ g
@@ -129,7 +129,7 @@ theorem solution
       rw [mul_assoc, hcentral]
     | zero => intro z g; simp
     | add W₁ W₂ _ _ h₁ h₂ => intro z g; simp only [Pi.add_apply, h₁, h₂, mul_add]
-    | smul a W' _ h' => intro z g; simp only [Pi.smul_apply, h', smul_eq_mul]; ring
+    | smul a W' _ h' => intro z g; simp only [Pi.smul_apply, h']; ring
 
   have hgrow := AutomorphicForm.WhittakerModel.exists_forall_diagZ_mul_eq_zero_and_norm_le_mul_zpow_of_admissible p V
     hstab hlaw hsm hw₂adm hπ hϖ

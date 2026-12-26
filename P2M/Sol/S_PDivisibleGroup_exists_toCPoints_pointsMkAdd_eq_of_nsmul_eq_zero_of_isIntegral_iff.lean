@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_CompletedPoints
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_CompletedPoints
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_exists_toCPoints_pointsMkAdd_eq_of_nsmul_eq_zero_of_isIntegral_iff
 
 set_option autoImplicit false

@@ -1,23 +1,26 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_AutomorphicForm_heckeCosetSum_sum_rightConv_translate_eq_of_pure_reps
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import Theorems.Thm_UnramifiedWhittaker_mul_conj_apply_heckeGen_pow_mul_eq_of_shell_zero
-import P2M.Util
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_AutomorphicForm_heckeCosetSum_sum_rightConv_translate_eq_of_pure_reps
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+public import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
+public import Theorems.Thm_UnramifiedWhittaker_mul_conj_apply_heckeGen_pow_mul_eq_of_shell_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_SmoothCuspRealizationAt_whittakerCoefficient_heckeGen_pow_mul_conj_eq_heckeRecursionSeq_mul_of_rightConv_sum_translate_pair
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul
@@ -50,7 +53,7 @@ theorem diagZ_one_eq_diagPi (ϖ : v.adicCompletionIntegers K)
       diagPi ϖ hϖ0 := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [UnramifiedWhittaker.diagZ, coe_diagPi]
+  fin_cases i <;> fin_cases j <;> simp [UnramifiedWhittaker.diagZ]
 
 theorem repSome_eq_localRepSome (ϖ : v.adicCompletionIntegers K)
     (hϖ0 : algebraMap (v.adicCompletionIntegers K) (v.adicCompletion K) ϖ ≠ 0) (b : v.adicCompletionIntegers K) :
@@ -58,7 +61,7 @@ theorem repSome_eq_localRepSome (ϖ : v.adicCompletionIntegers K)
       (algebraMap (v.adicCompletionIntegers K) (v.adicCompletion K) b) = localRepSome ϖ hϖ0 b := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [UnramifiedWhittaker.repSome, localRepSome, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [UnramifiedWhittaker.repSome, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem repInf_eq_localRepInf (ϖ : v.adicCompletionIntegers K)
     (hϖ0 : algebraMap (v.adicCompletionIntegers K) (v.adicCompletion K) ϖ ≠ 0) :
@@ -66,7 +69,7 @@ theorem repInf_eq_localRepInf (ϖ : v.adicCompletionIntegers K)
       localRepInf (K := v.adicCompletion K) ϖ hϖ0 := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [UnramifiedWhittaker.repInf, localRepInf, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [UnramifiedWhittaker.repInf, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem placeEmbed_unipotent (xv : v.adicCompletion K) :
     UnramifiedWhittaker.placeEmbed K v (UnramifiedWhittaker.unipotent xv) =
@@ -79,8 +82,8 @@ theorem placeEmbed_unipotent (xv : v.adicCompletion K) :
   refine matrix_eq_of_mapMatrix_arch_fin_eq (𝓞 K) K ?_ ?_
   · rw [mapMatrix_arch_finMat]
     ext i j
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply, NumberField.StandardAddChar.adeleSingleAt_apply]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply, Prod.fst_one, Prod.fst_zero] <;> rfl
+    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply, Prod.fst_zero] <;> rfl
   · rw [mapMatrix_fin_finMat]
     refine matrix_eq_of_forall_mapMatrix_finAdeleEval_eq (𝓞 K) K fun w => ?_
     by_cases hw : w = v
@@ -90,14 +93,14 @@ theorem placeEmbed_unipotent (xv : v.adicCompletion K) :
       simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleFin_apply, finAdeleEval_apply,
         NumberField.StandardAddChar.adeleSingleAt_apply]
       fin_cases i <;> fin_cases j <;>
-        simp [UnramifiedWhittaker.unipotent, Matrix.one_apply, Prod.snd_one, Prod.snd_zero,
+        simp [Matrix.one_apply, Prod.snd_one, Prod.snd_zero,
           NumberField.StandardAddChar.finAdeleSingleAt_apply_self] <;> rfl
     · rw [mapMatrix_localMat_of_ne (𝓞 K) K v _ hw]
       ext i j
       simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleFin_apply, finAdeleEval_apply,
         NumberField.StandardAddChar.adeleSingleAt_apply]
       fin_cases i <;> fin_cases j <;>
-        simp [Matrix.one_apply, Prod.snd_one, Prod.snd_zero,
+        simp [Matrix.one_apply, Prod.snd_zero,
           NumberField.StandardAddChar.finAdeleSingleAt_apply_of_ne K v xv hw] <;> rfl
 
 end RS12L
@@ -243,7 +246,7 @@ theorem isHeckeCosetSystem_comp_equiv {G : Type*} [Group G] {U : Subgroup G} {g 
   covers := fun x hx => by
     obtain ⟨i, hi⟩ := h.covers x hx
     exact ⟨e.symm i, by simpa using hi⟩
-  mk_injective := fun k₁ k₂ hk => e.injective (h.mk_injective (by simpa using hk))
+  mk_injective := fun k₁ k₂ hk => e.injective (h.mk_injective (hk))
 
 end RS12H
 
@@ -438,7 +441,7 @@ theorem RSJW_family_laws
       (AdelicDock.localEmbed (𝓞 K) K v (o.elim (LocalGL2.localRepInf ϖ hϖ0) (fun c' => LocalGL2.localRepSome ϖ hϖ0
         (algebraMap (𝓞 K) (v.adicCompletionIntegers K) (sec c'))))) with hrepsL
     refine ⟨repsL ∘ eO.symm, RS12H.isHeckeCosetSystem_comp_equiv repsL eO.symm (hsysAll Θ.level hlv), fun j => ?_⟩
-    simp only [hrepsL, Function.comp]
+    simp only [Function.comp]
     exact ⟨_, rfl⟩
   have hconv : ∀ v : HeightOneSpectrum (𝓞 K), v ∉ S →
       (∀ (kv : GL (Fin 2) (v.adicCompletionIntegers K)) (g : AdelicGL2 (𝓞 K) K),
@@ -529,7 +532,7 @@ theorem RSJW_family_laws
     have hsysF := RS12H.isHeckeCosetSystem_comp_equiv repsO eO.symm hsysO
     have hprF : ∀ j, ∃ m : GL (Fin 2) (v.adicCompletion K), (repsO ∘ eO.symm) j = UnramifiedWhittaker.placeEmbed K v m := by
       intro j
-      simp only [Function.comp, hrepsO]
+      simp only [Function.comp]
       exact ⟨_, rfl⟩
     obtain ⟨hfc, hfcs⟩ := AutomorphicForm.continuous_and_hasCompactSupport_of_isFactorizableTestFn K f hfT
     haveI := NumberField.AdelicHaar.isHaarMeasure_adelicGLHaar (Fin 2) (𝓞 K) K
@@ -606,7 +609,7 @@ theorem RSJW_family_laws
       rw [Fintype.sum_option] at hWsum
       rw [add_comm, ← hWsum]
       congr 1
-      simp only [hrepsO, hb, Option.elim]
+      simp only [hb, Option.elim]
       exact Equiv.sum_comp eI.symm (fun c' => whittakerCoefficient K (productionPinsOf K (⋃ x ∈ T, (· * x) '' centreCutSiegelSet K c u d₁ d₂)
       (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) (fun v => heckeGen (𝓞 K) K v)
       (adelicBox K)) (NumberField.StandardAddChar.stdAddChar K) x 1
@@ -825,4 +828,4 @@ theorem solution
     (fun i : Fin (Ideal.absNorm v.asIdeal) => algebraMap (𝓞 K) (v.adicCompletionIntegers K) (sec (eI.symm i))) hI hψ0 hψ1
     W₁ W₂ (Θ₁.toRawCentral.a v) (Θ₁.toRawCentral.b v) (Θ₂.toRawCentral.a v) (Θ₂.toRawCentral.b v)
     hN1' hN2' hK1' hK2' hT1' hT2' hZ1' hZ2' g _hg).1 m
-  simpa only [hW₁, hW₂] using key
+  simpa only [hW₂] using key

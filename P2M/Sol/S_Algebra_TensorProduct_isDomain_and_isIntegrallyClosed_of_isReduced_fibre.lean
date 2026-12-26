@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsIntegrallyClosedIn_of_isReduced_quotient_span_singleton
-import Theorems.Thm_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_isLocalization
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsIntegrallyClosedIn_of_isReduced_quotient_span_singleton
+public import Theorems.Thm_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_isLocalization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_TensorProduct_isDomain_and_isIntegrallyClosed_of_isReduced_fibre
 
 open scoped TensorProduct
@@ -56,7 +61,7 @@ theorem Algebra.TensorProduct.isDomain_and_isIntegrallyClosed_of_isReduced_fibre
     have h2 : ∀ x, φ x = LinearMap.rTensor B f₀.toLinearMap x := by
       intro x
       induction x using TensorProduct.induction_on with
-      | zero => simp [φ]
+      | zero => simp
       | tmul a b => simp [φ]
       | add x y hx hy => simp only [map_add, hx, hy]
     intro x y hxy

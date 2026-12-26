@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_IdeleClassGroup_nonempty_quotientToInvariants_iso_of_isScalarTower
 
 set_option autoImplicit false
@@ -37,7 +42,7 @@ private theorem algebraMap_tensor_injective [FiniteDimensional K L] [Algebra.IsS
   let r : A ⊗[K] L →ₗ[A] A := (TensorProduct.AlgebraTensorModule.rid K A A).toLinearMap ∘ₗ (ε.baseChange A)
   intro a b hab
   have h := congrArg r hab
-  simpa [r, Algebra.TensorProduct.algebraMap_apply, LinearMap.baseChange_tmul, hε] using h
+  simpa [r, LinearMap.baseChange_tmul, hε] using h
 
 section Transport
 
@@ -62,7 +67,7 @@ private theorem forall_tensorAct_eq_self_iff (x : A ⊗[K] L) :
     obtain ⟨d, hd⟩ := Algebra.trace_surjective K L 1
     let P : L →ₗ[K] L := (Algebra.linearMap K L) ∘ₗ (Algebra.trace K L) ∘ₗ (LinearMap.mulLeft K d)
     have hP : ∀ l : L, P l = ∑ σ : L ≃ₐ[K] L, σ (d * l) := fun l => by
-      simp only [P, LinearMap.coe_comp, Function.comp_apply, LinearMap.mulLeft_apply, Algebra.linearMap_apply]
+      simp only [P, Function.comp_apply, LinearMap.mulLeft_apply, Algebra.linearMap_apply]
       exact trace_eq_sum_automorphisms (d * l)
     let Q : A ⊗[K] L →ₗ[A] A ⊗[K] L := P.baseChange A
     have hQ : ∀ y : A ⊗[K] L, Q y = ∑ σ : L ≃ₐ[K] L, ((1 : A) ⊗ₜ[K] σ d) * tensorAct K L A σ y := by
@@ -142,7 +147,7 @@ private theorem forall_conjTensorAct_units_eq_self_iff (te : A ⊗[K] L ≃ₐ[A
     refine ⟨Units.mkOfMulEqOne a b hab, Units.ext ?_⟩
     simp [ha]
   · rintro ⟨v, rfl⟩ σ
-    simp only [Units.coe_map, MonoidHom.coe_coe]
+    simp only [Units.coe_map]
     exact (forall_conjTensorAct_eq_self_iff K L A te _).mpr ⟨v, rfl⟩ σ
 
 end Fixed
@@ -317,7 +322,7 @@ private theorem isInducing_genuineβ [IsGalois K F] : Topology.IsInducing (genui
 
   have hrange : Set.range (genuineβ K F) = ⋂ τ : F ≃ₐ[K] F, {x | (genuineDescentDatum K F).act τ x = x} := by
     ext x
-    simp only [Set.mem_iInter, Set.mem_setOf_eq]
+    simp only [Set.mem_iInter]
     exact (forall_act_genuine_iff x).symm
   have hclosed : IsClosed (Set.range (genuineβ K F)) := by
     rw [hrange]

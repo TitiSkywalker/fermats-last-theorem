@@ -1,7 +1,13 @@
-import Definitions.Def_CuspForm_ModPForms
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import P2M.Util
-import P2M.Sol.S_ModPForms_mk_sigma_one_sub_sigma_one_div_mem_modPMod_four_of_dvd
+module
+public import Definitions.Def_CuspForm_ModPForms
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import P2M.Util
+public import P2M.Sol.S_ModPForms_mk_sigma_one_sub_sigma_one_div_mem_modPMod_four_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
 set_option autoImplicit false
 

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RelCartier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_and_isInvertible_of_mul_of_sup_eq_top
 
 set_option autoImplicit false
@@ -76,7 +82,7 @@ theorem left {I J : X.IdealSheafData} (hIJ : (I * J).IsInvertible) (hcop : I ⊔
   refine at_affine (J := J) (X.affineBasicOpen f) hxf g hg ?_ ?_
   · rw [← hg', ideal_mul, Pi.mul_apply]
   · have := congrArg (fun K : X.IdealSheafData => K.ideal (X.affineBasicOpen f)) hcop
-    simpa [ideal_sup, ideal_top] using this
+    simpa [ideal_top] using this
 
 theorem main {I J : X.IdealSheafData} (hIJ : (I * J).IsInvertible) (hcop : I ⊔ J = ⊤) :
     I.IsInvertible ∧ J.IsInvertible :=

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularCurve_X1
-import Theorems.Thm_ModularForm_exists_weightOne_eisenstein_qCoeff_eq_of_isPrimitive_of_odd
-import Theorems.Thm_DirichletCharacter_exists_pow_two_pow_eq_one_and_isPrimitive_and_odd_sum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularCurve_X1
+public import Theorems.Thm_ModularForm_exists_weightOne_eisenstein_qCoeff_eq_of_isPrimitive_of_odd
+public import Theorems.Thm_DirichletCharacter_exists_pow_two_pow_eq_one_and_isPrimitive_and_odd_sum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_gamma1_weightOne_qCoeff_intCast_and_two_dvd_sub_one
 
 set_option autoImplicit false
@@ -55,7 +60,7 @@ theorem sum_pow_two_mul_add_one' (z : ℂ) (n : ℕ) (hz : z ^ (2 * n) = 1 ∨ z
 
 theorem T_mem_Gamma1 (N : ℕ) : ModularGroup.T ∈ Gamma1 N := by
   rw [Gamma1_mem]
-  simp [ModularGroup.T]
+  simp
 
 theorem one_mem_strictPeriods (N : ℕ) : (1 : ℝ) ∈ (Gamma1 N : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (T_mem_Gamma1 N)]
@@ -83,7 +88,7 @@ theorem coe_sum {ι : Type*} (s : Finset ι) (f : ι → ModularForm (Gamma1 N :
     (⇑(∑ i ∈ s, f i) : UpperHalfPlane → ℂ) = ∑ i ∈ s, (⇑(f i) : UpperHalfPlane → ℂ) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [ModularForm.coe_zero]
+  | empty => simp
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, ModularForm.coe_add, ih]
 
 theorem qCoeff_coe_sum {ι : Type*} (s : Finset ι) (f : ι → ModularForm (Gamma1 N : Subgroup (GL (Fin 2) ℝ)) k) (m : ℕ) :
@@ -155,7 +160,7 @@ theorem solution
     rw [hA, qCoeff_smul', qCoeff_coe_sum]
     by_cases hm : m = 0
     · subst hm
-      simp only [hE0, b, if_pos rfl, hpow]
+      simp only [hE0, b, hpow]
 
       have h1 : ∑ i ∈ Finset.range n, -(∑ a ∈ Finset.range ℓ, (a : ℂ) * χ (a : ZMod ℓ) ^ (2 * i + 1)) / (2 * ℓ)
           = -((n : ℂ) * ∑ a ∈ Finset.range ℓ, (a : ℂ) * (eps (χ (a : ZMod ℓ)) : ℂ)) / (2 * ℓ) := by

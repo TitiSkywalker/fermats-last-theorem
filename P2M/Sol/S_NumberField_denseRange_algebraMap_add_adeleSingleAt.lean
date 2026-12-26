@@ -1,9 +1,12 @@
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody
-import Mathlib.RingTheory.FractionalIdeal.Norm
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_denseRange_algebraMap_add_adeleSingleAt
 
 set_option autoImplicit false
@@ -19,7 +22,7 @@ private theorem wz_exists_pow_lt_of_lt_one (x γ : WithZero (Multiplicative ℤ)
   · exact ⟨1, by rw [pow_one]; exact zero_lt_iff.mpr hγ⟩
   · have hl : WithZero.log x < 0 := by
       have h := (WithZero.log_lt_log hx0 one_ne_zero).mpr hx
-      simpa using h
+      exact h
     refine ⟨(WithZero.log γ).natAbs + 1, ?_⟩
     rw [← WithZero.exp_log hγ]
     apply WithZero.lt_exp_of_log_lt

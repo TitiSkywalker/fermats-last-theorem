@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Monoid_CoprodI_nonempty_freeGroupBasis_fin_kuroshRank
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Monoid_CoprodI_nonempty_freeGroupBasis_fin_kuroshRank
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem Monoid.CoprodI.nonempty_freeGroupBasis_fin_kuroshRank {G : Fin 2 → Type*} [∀ i, Group (G i)] [∀ i, Finite (G i)]

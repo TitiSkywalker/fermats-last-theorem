@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_CohCarrier_subsingleton_H2_GammaH
-import Theorems.Thm_CohCarrier_index_gammaH_eq_index_gamma0_mul_index
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_CohCarrier_subsingleton_H2_GammaH
+public import Theorems.Thm_CohCarrier_index_gammaH_eq_index_gamma0_mul_index
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_subsingleton_H2_gamma0_of_isUnit_index
 
 set_option autoImplicit false
@@ -33,7 +38,7 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 theorem unit_trace (A : Rep.{u} k G) : unitCoind S A ≫ traceHom S A = S.index • 𝟙 A := by
   ext a
-  simp only [unitCoind, traceHom, Rep.coindResAdjunction_counit_app, Adjunction.mkOfHomEquiv_unit_app,
+  simp only [traceHom, Rep.coindResAdjunction_counit_app, Adjunction.mkOfHomEquiv_unit_app,
     Rep.indResAdjunction, Adjunction.mkOfHomEquiv_counit_app]
   change ((Rep.resCoindHomEquiv S.subtype A ((Rep.resFunctor S.subtype).obj A) (𝟙 _) ≫
       (Rep.res S.subtype A).indCoindIso.inv ≫
@@ -58,8 +63,7 @@ theorem unit_trace (A : Rep.{u} k G) : unitCoind S A ≫ traceHom S A = S.index 
     | h g =>
       simp only [Quotient.liftOn_mk, LinearMap.comp_apply, TensorProduct.mk_apply,
         Representation.Coinvariants.lift_mk, TensorProduct.lift.tmul, Finsupp.lift_apply,
-        MonoidAlgebra.coeffLinearEquiv_apply, MonoidAlgebra.coeff_single, LinearMap.coe_comp,
-        Function.comp_apply, LinearEquiv.coe_coe, Finsupp.sum_single_index, zero_smul, one_smul, hunit, Rep.hom_id, Representation.IntertwiningMap.coe_toLinearMap,
+        MonoidAlgebra.coeffLinearEquiv_apply, MonoidAlgebra.coeff_single, Function.comp_apply, LinearEquiv.coe_coe, Finsupp.sum_single_index, zero_smul, one_smul, hunit, Rep.hom_id, Representation.IntertwiningMap.coe_toLinearMap,
         Representation.IntertwiningMap.id_apply]
       rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply]
 

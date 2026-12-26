@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_AbelFibreSumOf
-import Theorems.Thm_ModularCurve_periodAlongOf_smul_sub_periodAlongOf_eq_periodOf
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
-import Theorems.Thm_ModularCurve_finite_image_orbitRel_meromorphicOrderAt_sub_ne_zero_of_finiteIndex
-import Theorems.Thm_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq
-import Theorems.Thm_Complex_circleIntegral_eq_sum_residue_of_simplePole
-import Theorems.Thm_Complex_hasDerivAt_circleIntegral_mul_deriv_div_sub
-import Theorems.Thm_UpperHalfPlane_eventually_forall_exists_smul_mem_of_meromorphicOrderAt_pos
-import Theorems.Thm_UpperHalfPlane_exists_residue_cuspForm_div_sub
-import Theorems.Thm_ModularCurve_periodAlongOf_apply_eq_sub_of_hasDerivAt
-import Theorems.Thm_Matrix_SpecialLinearGroup_mem_sup_zpowers_neg_one_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_AbelFibreSumOf
+public import Theorems.Thm_ModularCurve_periodAlongOf_smul_sub_periodAlongOf_eq_periodOf
+public import Theorems.Thm_ModularCurve_finite_image_orbitRel_meromorphicOrderAt_sub_ne_zero_of_finiteIndex
+public import Theorems.Thm_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq
+public import Theorems.Thm_Complex_circleIntegral_eq_sum_residue_of_simplePole
+public import Theorems.Thm_Complex_hasDerivAt_circleIntegral_mul_deriv_div_sub
+public import Theorems.Thm_UpperHalfPlane_eventually_forall_exists_smul_mem_of_meromorphicOrderAt_pos
+public import Theorems.Thm_UpperHalfPlane_exists_residue_cuspForm_div_sub
+public import Theorems.Thm_ModularCurve_periodAlongOf_apply_eq_sub_of_hasDerivAt
+public import Theorems.Thm_Matrix_SpecialLinearGroup_mem_sup_zpowers_neg_one_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eventually_abelFibreSumOf_sub_mem_periodLatticeOf
 
 noncomputable section
@@ -636,7 +640,7 @@ theorem sum_eq_card_mul_sum_image {G : Subgroup SL(2, ℤ)} (hneg : (-1 : SL(2, 
   have hfib : ∀ z₀ ∈ Z, (↑(Z.filter fun z => rep z = rep z₀) : Set ℍ) = orbit H (rep z₀) := by
     intro z₀ hz₀
     ext z
-    simp only [Finset.coe_filter, Set.mem_setOf_eq]
+    simp only [Finset.coe_filter]
     constructor
     · rintro ⟨-, hz⟩
       rw [← orbitRel_apply, ← Quotient.eq (r := orbitRel H ℍ), ← hrep_mk z, hz, hrep_mk]
@@ -1387,10 +1391,9 @@ theorem sum_periodAlong_eq (hR : GoodRadius Γ F t₀ ι ρ) {ε : ℝ} (hε : 0
     ring
   rw [Finset.sum_congr rfl hL, Finset.sum_congr rfl hR', ← Finset.mul_sum, ← Finset.mul_sum]
     at hT
-  have h2pi : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero]
+  have h2pi : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by simp
   have hT' := mul_left_cancel₀ h2pi hT
-  simp only [LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply, smul_eq_mul,
-    periodAlong_eq_sub f hE1]
+  simp only [LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply, periodAlong_eq_sub f hE1]
   exact hT'
 
 theorem abelFibreSum_eq₀ (hR : GoodRadius Γ F t₀ ι ρ) :

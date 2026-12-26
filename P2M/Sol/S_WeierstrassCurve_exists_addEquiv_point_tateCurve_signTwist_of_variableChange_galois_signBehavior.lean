@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_TateCurve_TateParameter
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_TateParameter
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_addEquiv_point_tateCurve_signTwist_of_variableChange_galois_signBehavior
 
 open scoped NNReal WeierstrassCurve.Affine
@@ -146,6 +151,6 @@ theorem solution
               (σ.toAlgHom (vcXInv C x)) (σ.toAlgHom (vcYInv C x y))
         rw [hσφ, negY, hE₂a₁, hE₂a₃, one_mul, sub_zero,
           map_vcXInv, map_vcYInv, hfuinv, hfr, hfs, hft]
-        simp only [vcXInv, vcYInv, Units.val_inv_eq_inv_val]
+        simp only [vcYInv, Units.val_inv_eq_inv_val]
         field_simp
         ring

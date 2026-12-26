@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Theorems.Thm_ModularForm_mdifferentiable_heckeU
-import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Theorems.Thm_ModularForm_mdifferentiable_heckeU
+public import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_gamma1_div_coe_eq_heckeU_of_dvd_div
 
 set_option autoImplicit false
@@ -55,7 +60,7 @@ theorem sum_slash {ι : Type*} (s : Finset ι) (k : ℤ) (F : ι → ℍ → ℂ
     (∑ i ∈ s, F i) ∣[k] g = ∑ i ∈ s, F i ∣[k] g := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [SlashAction.zero_slash]
+  | empty => simp
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, SlashAction.add_slash, ih]
 
 section neb
@@ -191,7 +196,7 @@ variable {N : ℕ} {k : ℤ} {ℓ : ℕ}
 
 theorem isUnit_entry {M : ℕ} {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) :
     IsUnit ((γ 1 1 : ℤ) : ZMod M) := by
-  have hc : ((γ 1 0 : ℤ) : ZMod M) = 0 := by simpa using Gamma0_mem.mp hγ
+  have hc : ((γ 1 0 : ℤ) : ZMod M) = 0 := Gamma0_mem.mp hγ
   have := congrArg (Int.cast : ℤ → ZMod M) (det_entries γ)
   push_cast at this
   rw [hc, mul_zero, sub_zero] at this

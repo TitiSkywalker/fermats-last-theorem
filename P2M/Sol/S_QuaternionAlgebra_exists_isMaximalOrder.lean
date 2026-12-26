@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_isMaximalOrder
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ theorem exists_int_eq_two_mul_re {x : ℍ[ℚ, a, b]} (hx : IsIntegral ℤ x) : 
   by_cases hsc : x.imI = 0 ∧ x.imJ = 0 ∧ x.imK = 0
   ·
     have hxe : x = algebraMap ℚ ℍ[ℚ, a, b] x.re := by
-      ext <;> simp [QuaternionAlgebra.algebraMap_eq, hsc.1, hsc.2.1, hsc.2.2]
+      ext <;> simp [hsc.1, hsc.2.1, hsc.2.2]
     rw [hxe] at hx
     have hinj : Function.Injective (algebraMap ℚ ℍ[ℚ, a, b]) := (algebraMap ℚ ℍ[ℚ, a, b]).injective
     have hre : IsIntegral ℤ x.re := (isIntegral_algebraMap_iff hinj).mp hx
@@ -114,7 +120,7 @@ theorem exists_int_eq_two_mul_re {x : ℍ[ℚ, a, b]} (hx : IsIntegral ℤ x) : 
     rw [coeff_map] at hc
     have hQ1 : Q.coeff 1 = -t := by
       rw [hQ]
-      simp [coeff_X, coeff_C, coeff_X_pow]
+      simp [coeff_X, coeff_X_pow]
     rw [hQ1] at hc
     push_cast
     have : (algebraMap ℤ ℚ) (g.coeff 1) = ((g.coeff 1 : ℤ) : ℚ) := rfl
@@ -190,7 +196,7 @@ theorem isOrder_stdOrder : QuaternionAlgebra.IsOrder (stdOrder a b) where
     apply le_antisymm
     · rw [Submodule.span_le]
       intro x hx
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+      simp only [Set.mem_insert_iff] at hx
       rcases hx with rfl | rfl | rfl | rfl
       · exact ⟨1, 0, 0, 0, by ext <;> simp⟩
       · exact ⟨0, 1, 0, 0, by ext <;> simp⟩
@@ -200,7 +206,7 @@ theorem isOrder_stdOrder : QuaternionAlgebra.IsOrder (stdOrder a b) where
       have hx : (⟨r, a.den * s, b.den * t, a.den * b.den * u⟩ : ℍ[ℚ, a, b]) =
           r • (⟨1, 0, 0, 0⟩ : ℍ[ℚ, a, b]) + s • (⟨0, a.den, 0, 0⟩ : ℍ[ℚ, a, b]) +
           t • (⟨0, 0, b.den, 0⟩ : ℍ[ℚ, a, b]) + u • (⟨0, 0, 0, a.den * b.den⟩ : ℍ[ℚ, a, b]) := by
-        ext <;> simp [zsmul_eq_mul] <;> ring
+        ext <;> simp <;> ring
       rw [hx]
       refine Submodule.add_mem _ (Submodule.add_mem _ (Submodule.add_mem _ ?_ ?_) ?_) ?_ <;>
         refine Submodule.smul_mem _ _ (Submodule.subset_span ?_) <;> simp

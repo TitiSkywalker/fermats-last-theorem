@@ -1,35 +1,32 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
-import Definitions.Def_LatticeTreeOrbital
-import Definitions.Def_TwistedNormClasses
-import Theorems.Thm_LocalGL2_heckeIndicator_diagPi_mul_self
-import Theorems.Thm_LocalGL2_heckeIndicator_diagPi_mul_localRepInf_pow
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
-import Definitions.Def_LatticeTreeBaseChange
-import Theorems.Thm_LT_LatticeTree_unitOrbitalCount_ne_zero_of_anisotropic
-import Theorems.Thm_LT_LatticeTree_unitOrbitalCount_ne_zero_of_eisenstein
-import Theorems.Thm_LT_LatticeTree_nonempty_fixedVertexSet_or_exists_swap_of_iterate_act
-import Theorems.Thm_LT_LatticeTree_even_of_mem_fixedVertexSet_and_even_of_mem_orbitalBall_sdiff_of_det_eq_mul_zpow
-import Theorems.Thm_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic
-import Theorems.Thm_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_eisenstein
-import Theorems.Thm_LT_LatticeTree_nonempty_twistedFixedVertexSet_or_exists_swap_of_iterate_twistedAct
-import Theorems.Thm_LT_LatticeTree_even_of_mem_twistedFixedVertexSet_and_even_of_mem_twistedOrbitalBall_sdiff_of_det_eq_mul_zpow
-import Theorems.Thm_LT_LatticeTree_card_twistedOrbitalBall_sdiff_of_finite_twistedFixedVertexSet_of_nonempty
-import Theorems.Thm_LT_LatticeTree_card_twistedOrbitalBall_sdiff_of_twistedAct_swap_of_isWithin_one
-import Theorems.Thm_LocalGL2_finite_image_integralSubgroup_mul_singleton
-import Theorems.Thm_LocalGL2_exists_basis_heckeIndicator_zpow
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import Mathlib.Algebra.Module.Lattice
-import Theorems.Thm_LT_LatticeTree_card_twistedOrbitalBall_sdiff_eq_relIndex_mul_sum_relIndex_of_det_eq_mul_zpow
-import Theorems.Thm_LT_LatticeTree_twistedUnitOrbitalCount_eq_relIndex_mul_sum_relIndex_of_det_eq_algebraMap
-import Theorems.Thm_AutomorphicForm_isTwistedOrbitalIntegralOn_semiLocalHaar_sum_div_of_forall_eq_of_forall_exists
-import Theorems.Thm_AutomorphicForm_exists_finset_forall_eq_and_forall_exists_of_isRegularSemisimple_normString
-import Theorems.Thm_AutomorphicForm_IsTwistedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString
-import Theorems.Thm_LT_LatticeTree_exists_conj_eq_zpow_smul_of_not_isSquare_discr
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_LatticeTreeOrbital
+public import Definitions.Def_TwistedNormClasses
+public import Theorems.Thm_LocalGL2_heckeIndicator_diagPi_mul_self
+public import Theorems.Thm_LocalGL2_heckeIndicator_diagPi_mul_localRepInf_pow
+public import Definitions.Def_LatticeTreeBaseChange
+public import Theorems.Thm_LT_LatticeTree_unitOrbitalCount_ne_zero_of_anisotropic
+public import Theorems.Thm_LT_LatticeTree_unitOrbitalCount_ne_zero_of_eisenstein
+public import Theorems.Thm_LT_LatticeTree_nonempty_fixedVertexSet_or_exists_swap_of_iterate_act
+public import Theorems.Thm_LT_LatticeTree_even_of_mem_fixedVertexSet_and_even_of_mem_orbitalBall_sdiff_of_det_eq_mul_zpow
+public import Theorems.Thm_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic
+public import Theorems.Thm_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_eisenstein
+public import Theorems.Thm_LT_LatticeTree_card_twistedOrbitalBall_sdiff_of_finite_twistedFixedVertexSet_of_nonempty
+public import Theorems.Thm_LT_LatticeTree_card_twistedOrbitalBall_sdiff_of_twistedAct_swap_of_isWithin_one
+public import Theorems.Thm_LocalGL2_finite_image_integralSubgroup_mul_singleton
+public import Theorems.Thm_LocalGL2_exists_basis_heckeIndicator_zpow
+public import Theorems.Thm_LT_LatticeTree_card_twistedOrbitalBall_sdiff_eq_relIndex_mul_sum_relIndex_of_det_eq_mul_zpow
+public import Theorems.Thm_LT_LatticeTree_twistedUnitOrbitalCount_eq_relIndex_mul_sum_relIndex_of_det_eq_algebraMap
+public import Theorems.Thm_AutomorphicForm_isTwistedOrbitalIntegralOn_semiLocalHaar_sum_div_of_forall_eq_of_forall_exists
+public import Theorems.Thm_AutomorphicForm_exists_finset_forall_eq_and_forall_exists_of_isRegularSemisimple_normString
+public import Theorems.Thm_AutomorphicForm_IsTwistedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString
+public import Theorems.Thm_LT_LatticeTree_exists_conj_eq_zpow_smul_of_not_isSquare_discr
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_twistedOrbitalIntegral_eq_shadow_of_irreducible_charpoly
 
@@ -241,7 +238,7 @@ private theorem diagPi_comm_localRepInf : Commute (diagPi ϖ hϖ0) (localRepInf 
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, coe_diagPi, coe_localRepInf]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] [Finite (R ⧸ Ideal.span {ϖ})] in
 
@@ -800,7 +797,7 @@ private theorem det_smul_sub_smul_one {Y : Matrix (Fin 2) (Fin 2) A} {ϖ w t : A
   rw [Matrix.det_fin_two]
   simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply_eq,
     Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), smul_eq_mul,
-    mul_zero, sub_zero]
+    sub_zero]
   linear_combination (t * t) * hdet - (t * w) * htr
 
 private theorem mul_self_eq_smul {Y : Matrix (Fin 2) (Fin 2) A} {ϖ w t : A} (hdet : Y 0 0 * Y 1 1 - Y 0 1 * Y 1 0 = ϖ * w)
@@ -1372,7 +1369,7 @@ open scoped TensorProduct.RightActions in
 private theorem theta_apply (e : L ⊗[K] v.adicCompletion K ≃ₐ[v.adicCompletion K] w.1.adicCompletion L)
     (y : w.1.adicCompletion L) :
     theta K L σ v w e y = e (sigmaTensor K L (v.adicCompletion K) σ (e.symm y)) := by
-  simp only [theta, RingEquiv.trans_apply, AlgEquiv.coe_ringEquiv]
+  simp only [theta, AlgEquiv.coe_ringEquiv]
   rfl
 
 open scoped TensorProduct.RightActions in
@@ -2003,7 +2000,7 @@ private theorem scalarGL_zpow_mul_mem_iff (ϖ : R) (hϖ : Irreducible ϖ) (b : �
     apply Units.ext
     rw [hdl, scalarGL_coe, Units.val_zpow_eq_zpow_val, unitOfNeZero_coe]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+    fin_cases i <;> fin_cases j <;> simp
   have hinv : scalarGL (unitOfNeZero (K := K) hϖ.ne_zero ^ (-b)) * dl = 1 := by
     rw [hdl', ← scalarGL_mul, ← zpow_add, neg_add_cancel, zpow_zero, scalarGL_one]
   have hinv' : dl * scalarGL (unitOfNeZero (K := K) hϖ.ne_zero ^ (-b)) = 1 := by
@@ -2694,7 +2691,7 @@ private theorem shadow_add (D : ℤ) (C : R₀) (F G : AddMonoidAlgebra R₀ (�
 
 private theorem shadow_smul (D : ℤ) (C : R₀) (c : R₀) (F : AddMonoidAlgebra R₀ (ℤ × ℤ)) :
     shadow D C (c • F) = c * shadow D C F := by
-  simp only [shadow, coeff_smul, Finsupp.smul_apply, smul_eq_mul]
+  simp only [shadow, coeff_smul, Finsupp.smul_apply]
   rw [Finsupp.sum_smul_index' fun x => by split_ifs <;> rfl]
   have h : (F.coeff.sum fun (x : ℤ × ℤ) (r : R₀) => if x.1 < x.2 ∧ x.1 + x.2 = D then c * r else 0) =
       c * F.coeff.sum fun (x : ℤ × ℤ) (r : R₀) => if x.1 < x.2 ∧ x.1 + x.2 = D then r else 0 := by
@@ -2895,7 +2892,7 @@ private theorem coe_zpow_of_coe_eq_diagonal (g : GL (Fin 2) K) (x y : K) (hx : x
     rw [Matrix.coe_units_inv, hg]
     refine Matrix.inv_eq_left_inv ?_
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hx, hy]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hx, hy]
   induction z using Int.induction_on with
   | zero =>
     rw [zpow_zero, zpow_zero, zpow_zero, Units.val_one]
@@ -2907,7 +2904,7 @@ private theorem coe_zpow_of_coe_eq_diagonal (g : GL (Fin 2) K) (x y : K) (hx : x
   | pred n ih =>
     rw [zpow_sub_one, Units.val_mul, ih, hinv, zpow_sub_one₀ hx, zpow_sub_one₀ hy]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
 
@@ -3992,7 +3989,7 @@ private theorem twisted_relIndex_sup_center_ne_zero_of_not_even (hdeg : (Module.
   have h2 : 2 * Nat.card (w.1.adicCompletionIntegers L ⧸ Ideal.span {(InertTransport.iota K L v w).toBase ϖ}) ^ 0 = 0
       := by
     rw [← hcard]
-    simpa using hplug
+    exact hplug
   simp at h2
 
 private theorem natCard_twisted_sphere_of_even (hdeg : (Module.finrank K L).Prime) (hσ1 : σ ≠ 1)

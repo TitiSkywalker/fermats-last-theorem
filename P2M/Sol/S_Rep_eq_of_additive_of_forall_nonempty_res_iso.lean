@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_Rep_exists_isIrreducible_forall_additive_eq_sum
-import Theorems.Thm_Rep_finrank_hom_eq_add_of_shortExact_of_card_coprime
-import Theorems.Thm_Rep_eq_zero_of_forall_sum_mul_finrank_hom_res_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Rep_exists_isIrreducible_forall_additive_eq_sum
+public import Theorems.Thm_Rep_finrank_hom_eq_add_of_shortExact_of_card_coprime
+public import Theorems.Thm_Rep_eq_zero_of_forall_sum_mul_finrank_hom_res_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_eq_of_additive_of_forall_nonempty_res_iso
 
 set_option autoImplicit false
@@ -63,7 +68,7 @@ theorem solution
     rw [hA, hB] at hAB
     have : ∑ i, ((a i : ℤ) - b i) * φ (S i) = 0 := by
       simp only [sub_mul, Finset.sum_sub_distrib, hAB, sub_self]
-    simpa only [φ] using this
+    simpa only using this
   have hzero := Rep.eq_zero_of_forall_sum_mul_finrank_hom_res_eq_zero S (fun i => (hS i).2) hij
     (fun i => (a i : ℤ) - b i) hn
   have hab : ∀ i, (a i : ℤ) = b i := fun i => sub_eq_zero.1 (congrFun hzero i)

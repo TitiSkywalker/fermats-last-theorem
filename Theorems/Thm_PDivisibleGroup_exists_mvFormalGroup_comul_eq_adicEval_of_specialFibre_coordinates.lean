@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import P2M.Util
-import P2M.Sol.S_PDivisibleGroup_exists_mvFormalGroup_comul_eq_adicEval_of_specialFibre_coordinates
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import P2M.Util
+public import P2M.Sol.S_PDivisibleGroup_exists_mvFormalGroup_comul_eq_adicEval_of_specialFibre_coordinates
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 p2m_open "MvPowerSeries~exists_algHom_adicEval_forall_comp_eq_of_specialFibre_coordinates"
 open scoped TensorProduct

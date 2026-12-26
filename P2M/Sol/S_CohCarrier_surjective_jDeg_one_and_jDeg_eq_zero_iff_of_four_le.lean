@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_IsFreeGroup_surjective_transfer_and_transfer_eq_one_iff_mem_closure
-import Theorems.Thm_Matrix_SpecialLinearGroup_nonempty_freeGroupBasis_map_quotient_center_of_forall_trace_ne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_IsFreeGroup_surjective_transfer_and_transfer_eq_one_iff_mem_closure
+public import Theorems.Thm_Matrix_SpecialLinearGroup_nonempty_freeGroupBasis_map_quotient_center_of_forall_trace_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_surjective_jDeg_one_and_jDeg_eq_zero_iff_of_four_le
 
 set_option autoImplicit false

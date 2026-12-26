@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_exists_addMonoidHom_coeffH1_of_equivariant_addMonoidHom
-import Theorems.Thm_HeckeEis_exists_basis_coeffH1_eq_and_mem_span_and_exists_matrix_of_basis_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_exists_addMonoidHom_coeffH1_of_equivariant_addMonoidHom
+public import Theorems.Thm_HeckeEis_exists_basis_coeffH1_eq_and_mem_span_and_exists_matrix_of_basis_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_isEigensystemH1_residueField_of_isEigensystemH1_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -169,7 +174,7 @@ theorem GD.exists_smul_eq_rho_sub_of_jL
     apply e.injective
     rw [F1, map_smul, hev']
     funext i
-    simp only [Pi.smul_apply, smul_eq_mul, P, w, LinearEquiv.apply_symm_apply]
+    simp only [Pi.smul_apply, smul_eq_mul, w, LinearEquiv.apply_symm_apply]
     rw [← hσO, hwc, Algebra.smul_def, map_mul, hσO]
   refine ⟨d, w, nonZeroDivisors.ne_zero d.2, fun g => hjinj ?_⟩
   rw [LinearMap.map_smulₛₗ, map_sub, hj, hw, hv' g, smul_sub, map_smul]
@@ -557,7 +562,7 @@ theorem solution
     rw [map_zero]
     ext i
     have := congrArg (fun w => b.repr w i) hz
-    simp only [map_smul, map_zero, Finsupp.smul_apply, Finsupp.coe_zero, Pi.zero_apply, smul_eq_mul] at this
+    simp only [map_smul, map_zero, Finsupp.coe_zero, Pi.zero_apply, smul_eq_mul] at this
     exact (mul_eq_zero.mp this).resolve_left hϖ.ne_zero
   have hΦkm : Φk m ≠ 0 := by
     intro h0

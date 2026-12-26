@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_TwoChartIntegralModel_forall_mem_range_or_mem_range_comp_and_range_ne_of_minimalPrimes_eq
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_TwoChartIntegralModel_forall_mem_range_or_mem_range_comp_and_range_ne_of_minimalPrimes_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

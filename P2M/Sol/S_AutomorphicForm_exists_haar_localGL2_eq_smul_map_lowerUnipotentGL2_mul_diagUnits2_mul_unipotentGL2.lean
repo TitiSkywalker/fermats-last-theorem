@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_haar_localGL2_eq_smul_map_lowerUnipotentGL2_mul_diagUnits2_mul_unipotentGL2
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
@@ -55,7 +59,7 @@ theorem smul_set_eq_preimage {c : F} (hc : c ≠ 0) (T : Set F) :
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
-    simpa [smul_eq_mul, inv_mul_cancel_left₀ hc] using hy
+    simpa [inv_mul_cancel_left₀ hc] using hy
   · intro hx
     exact ⟨c⁻¹ * x, hx, by simp [smul_eq_mul, mul_inv_cancel_left₀ hc]⟩
 
@@ -197,7 +201,7 @@ theorem continuous_diagUnits2 : Continuous fun da : Fˣ × Fˣ => (diagUnits2 da
         fun da => !![((da.1 : F))⁻¹, 0; 0, ((da.2 : F))⁻¹] := by
       funext da
       change !![(((da.1)⁻¹ : Fˣ) : F), 0; 0, (((da.2)⁻¹ : Fˣ) : F)] = _
-      simp [Units.val_inv_eq_inv_val]
+      simp
     show Continuous fun da : Fˣ × Fˣ => (((diagUnits2 da.1 da.2 : G)⁻¹ : G) : Mat)
     rw [h]
     refine continuous_matrix fun i j => ?_
@@ -305,7 +309,7 @@ def cellMap (q : Q) : G := lowerUnipotentGL2 q.2.2.2 * diagUnits2 q.2.2.1 q.2.1 
 theorem ent_cellMap (q : Q) :
     ent (cellMap q) 0 0 = q.2.2.1 ∧ ent (cellMap q) 0 1 = q.2.2.1 * q.1 ∧
       ent (cellMap q) 1 0 = q.2.2.2 * q.2.2.1 ∧ ent (cellMap q) 1 1 = q.2.2.2 * q.2.2.1 * q.1 + q.2.1 := by
-  simp [cellMap, ent, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, lowerUnipotentGL2_coe, unipotentGL2_coe]
+  simp [cellMap, ent, Units.val_mul, Fin.sum_univ_two, lowerUnipotentGL2_coe, unipotentGL2_coe]
 
 def bPart (q : Q) : ↥(lowerTri : Subgroup G) :=
   ⟨lowerUnipotentGL2 q.2.2.2 * diagUnits2 q.2.2.1 q.2.1, lowerUnipotentGL2_mul_diagUnits2_mem _ _ _⟩
@@ -366,7 +370,7 @@ theorem continuous_XiInv : Continuous (XiInv : P → Q) := by
 theorem XiInv_Xi (q : Q) : XiInv (Xi q) = q := by
   obtain ⟨y, a, d, x⟩ := q
   obtain ⟨h00, h10, h11⟩ := ent_lowerUnipotentGL2_mul_diagUnits2 (K := K) (v := v) x d a
-  simp only [XiInv, Xi, bPart, nPart, unit00, unit11]
+  simp only [XiInv, Xi, bPart, nPart, unit11]
   refine Prod.ext ?_ (Prod.ext (Units.ext ?_) (Prod.ext (Units.ext ?_) ?_))
   · simp [ent, unipotentGL2_coe]
   · exact h11
@@ -376,7 +380,7 @@ theorem XiInv_Xi (q : Q) : XiInv (Xi q) = q := by
 
 theorem Xi_XiInv (bn : P) : Xi (XiInv bn) = bn := by
   obtain ⟨b, n⟩ := bn
-  simp only [XiInv, Xi, bPart, nPart]
+  simp only [Xi, bPart, nPart]
   refine Prod.ext (Subtype.ext ?_) (Subtype.ext ?_)
   · change lowerUnipotentGL2 (ent (b : G) 1 0 * (ent (b : G) 0 0)⁻¹) * diagUnits2 (unit00 b) (unit11 b) = (b : G)
     have h0 := ent00_ne_zero_of_mem b.2
@@ -408,7 +412,7 @@ theorem Xi_mul_Xi (q₀ q : Q) :
         q₀.2.2.2 + ((q₀.2.1 * (q₀.2.2.1)⁻¹ : Fˣ) : F) * q.2.2.2) := by
   obtain ⟨y₀, a₀, d₀, x₀⟩ := q₀
   obtain ⟨y, a, d, x⟩ := q
-  simp only [Xi, bPart, nPart, Prod.mk_mul_mk]
+  simp only [Xi, bPart, nPart]
   refine Prod.ext (Subtype.ext ?_) (Subtype.ext ?_)
   · change lowerUnipotentGL2 x₀ * diagUnits2 d₀ a₀ * (lowerUnipotentGL2 x * diagUnits2 d a) =
       lowerUnipotentGL2 (x₀ + ((a₀ * d₀⁻¹ : Fˣ) : F) * x) * diagUnits2 (d₀ * d) (a₀ * a)
@@ -552,7 +556,7 @@ theorem measure_compl_cell_inter_eq_zero (μ : Measure G) [μ.IsHaarMeasure] {L 
     have h2 : ent ((unipotentGL2 ((k' : F)) : G) * s') 0 0 = (k' : F) * ent s' 1 0 := by
       rw [ent00_unipotentGL2_mul, show ent s' 0 0 = 0 from not_not.mp hs'.1, zero_add]
     have h10 : ent ((unipotentGL2 ((k : F)) : G) * s) 1 0 = ent s 1 0 := by
-      simp [ent, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe]
+      simp [ent, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe]
     have h10' : ent ((unipotentGL2 ((k' : F)) : G) * s') 1 0 = ent s' 1 0 := by
       simp [ent, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe]
     have hg' : (unipotentGL2 ((k' : F)) : G) * s' = (unipotentGL2 ((k : F)) : G) * s := hg
@@ -801,7 +805,7 @@ theorem twoSided_preimage_cell (p₀ : P) : twoSided p₀ ⁻¹' (cell : Set G) 
     rw [mul_inv_cancel_left, hbn] at h
 
     have hinj : Function.Injective (twoSided p₀) := fun x y hxy => by
-      simpa [twoSided, mul_assoc] using hxy
+      simpa [twoSided] using hxy
     exact hinj h
   · rintro ⟨bn, rfl⟩
     exact ⟨p₀ * bn, (twoSided_mulMap p₀ bn).symm⟩

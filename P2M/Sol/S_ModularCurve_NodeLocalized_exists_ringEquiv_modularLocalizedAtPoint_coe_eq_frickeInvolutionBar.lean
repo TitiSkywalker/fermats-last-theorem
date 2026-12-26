@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_NodeLocalizedPresentation
-import Definitions.Def_ModularCurve_CuspidalClass
-import Theorems.Thm_ModularCurve_isFrickeAutFull_frickeInvolutionFull_prime
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_frickeInvolutionBar
-import Theorems.Thm_ModularCurve_NodeLocalized_pointEval_eq_zero_of_modularEval_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Definitions.Def_ModularCurve_NodeLocalizedPresentation
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Theorems.Thm_ModularCurve_isFrickeAutFull_frickeInvolutionFull_prime
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_qExpand
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_frickeInvolutionBar
+public import Theorems.Thm_ModularCurve_NodeLocalized_pointEval_eq_zero_of_modularEval_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_NodeLocalized_exists_ringEquiv_modularLocalizedAtPoint_coe_eq_frickeInvolutionBar
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom
@@ -121,15 +126,15 @@ theorem frickeInvolutionBar_EF (p : MvPolynomial (Fin 2) A₀) :
   induction p using MvPolynomial.induction_on with
   | C c =>
     rw [rename_C]
-    simp only [EF, eval₂Hom_C, RingHom.comp_apply]
+    simp only [EF, eval₂Hom_C]
     exact AlgEquiv.commutes _ _
   | add p r hp hr => rw [map_add, map_add, hp, hr, ← map_add, ← map_add]
   | mul_X p i hp =>
     have hX : frickeInvolutionBar (1 * q) (EF q A₀ (X i)) = EF q A₀ (X (Equiv.swap 0 1 i)) := by
       fin_cases i
-      · simp only [EF, eval₂Hom_X', Fin.isValue]
+      · simp only [EF, eval₂Hom_X']
         exact w_J1 q
-      · simp only [EF, eval₂Hom_X', Fin.isValue]
+      · simp only [EF, eval₂Hom_X']
         exact w_JN q
     rw [map_mul, map_mul, map_mul, rename_X, map_mul, hp, hX]
 

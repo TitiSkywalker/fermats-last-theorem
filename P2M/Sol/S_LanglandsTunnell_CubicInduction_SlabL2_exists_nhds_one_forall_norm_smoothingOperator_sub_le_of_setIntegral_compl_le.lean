@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_SlabL2_exists_nhds_one_forall_norm_smoothingOperator_sub_le_of_setIntegral_compl_le
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ theorem exists_open_nhds_one_forall_norm_sub_lt (F : G → ℂ) (hF : Continuous
 
 theorem norm_eq_re_of_nonneg {z : ℂ} (h : 0 ≤ z.re ∧ z.im = 0) : ‖z‖ = z.re := by
   have hz : z = (z.re : ℂ) := Complex.ext (by simp) (by simp [h.2])
-  rw [hz, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (by simpa using h.1)]
+  rw [hz, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (h.1)]
   simp
 
 theorem integrable_of_integral_eq_one {φ : G → ℂ} (h : ∫ g, φ g ∂μ = 1) : Integrable φ μ := by

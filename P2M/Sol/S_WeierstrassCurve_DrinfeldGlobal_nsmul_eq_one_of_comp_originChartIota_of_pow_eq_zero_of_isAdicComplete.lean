@@ -1,18 +1,22 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
 
-import Theorems.Thm_WeierstrassProjModel_exists_isCoefficientHom
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_comp_projMap_eq_of_isOriginChartSection
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_comp_projMap_mul_eq_mul_comp_projMap_of_one_comp_eq
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_nsmul_eq_one_iff_X_sub_C_originParam_dvd_nthSeries
-import Theorems.Thm_WeierstrassCurve_exists_formalGroup_isComm_toPowerSeries_eq
-import Theorems.Thm_FormalGroup_exists_nthSeries_eq_qfold_of_isUnit
-import P2M.Util
+public import Theorems.Thm_WeierstrassProjModel_exists_isCoefficientHom
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_comp_projMap_eq_of_isOriginChartSection
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_comp_projMap_mul_eq_mul_comp_projMap_of_one_comp_eq
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_nsmul_eq_one_iff_X_sub_C_originParam_dvd_nthSeries
+public import Theorems.Thm_WeierstrassCurve_exists_formalGroup_isComm_toPowerSeries_eq
+public import Theorems.Thm_FormalGroup_exists_nthSeries_eq_qfold_of_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_nsmul_eq_one_of_comp_originChartIota_of_pow_eq_zero_of_isAdicComplete
 attribute [-simp] FormalGroup.LawIso.mk.sizeOf_spec FormalGroup.LawHom.mk.sizeOf_spec FormalGroup.LawHom.mk.injEq FormalGroup.LawIso.mk.injEq WeierstrassProjModel.kw_lrThird_substHom_X
 
@@ -40,9 +44,9 @@ theorem exists_originChart_comp_projMap
         Proj.awayι (projModelGradingCR (W.map f)) s hs one_pos ≫ Proj.map φ hφ =
           Spec.map (CommRingCat.ofHom a) ≫ originChartι W ∧
         a (xOverY W) = Away.mk (projModelGradingCR (W.map f)) hs 1 (coord (W.map f) 0)
-          (by simpa using coord_mem (W.map f) 0) ∧
+          (coord_mem (W.map f) 0) ∧
         a (zOverY W) = Away.mk (projModelGradingCR (W.map f)) hs 1 (coord (W.map f) 2)
-          (by simpa using coord_mem (W.map f) 2) := by
+          (coord_mem (W.map f) 2) := by
     intro s hs e
     subst e
     refine ⟨Away.map φ (coord W 1), ?_, ?_, ?_⟩

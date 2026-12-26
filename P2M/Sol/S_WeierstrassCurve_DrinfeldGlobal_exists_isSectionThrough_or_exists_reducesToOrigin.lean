@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_exists_isSectionThrough_or_exists_reducesToOrigin
 
 set_option autoImplicit false
@@ -62,7 +68,7 @@ theorem isLocalizationElem_eq (W : WeierstrassCurve.Projective T) (g : ProjModel
     Away.isLocalizationElem (coord_mem W 1) hg =
       HomogeneousLocalization.Away.mk (projModelGradingCR W) (coord_mem W 1) 1 g (by simpa using hg) := by
   apply HomogeneousLocalization.val_injective
-  simp only [Away.isLocalizationElem, Away.val_mk, pow_one]
+  simp only [Away.isLocalizationElem, pow_one]
 
 end LocalSectionDichotomyAux
 
@@ -99,7 +105,7 @@ theorem solution
 
     have key : ∀ (g : ProjModelRingCR W) (hg : g ∈ projModelGradingCR W 1),
         g ∈ (S.1 (closedPoint T)).asHomogeneousIdeal →
-        χ (HomogeneousLocalization.Away.mk (projModelGradingCR W) (coord_mem W 1) 1 g (by simpa using hg)) ∈
+        χ (HomogeneousLocalization.Away.mk (projModelGradingCR W) (coord_mem W 1) 1 g (hg)) ∈
           maximalIdeal T := by
       intro g hg hgx
       by_contra hu

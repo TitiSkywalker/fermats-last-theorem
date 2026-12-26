@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_isUnit_forall_mem_iff_exists_mem_localBox_eq_mul_of_forall_isUnit
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -101,7 +106,7 @@ theorem solution
   have hlog : ∀ x, x ≠ 0 → ∃ z : ℤ, Valued.v (N x) = ((Multiplicative.ofAdd z : Multiplicative ℤ) : WithZero (Multiplicative ℤ)) := by
     intro x hx
     have hv : Valued.v (N x) ≠ 0 := (Valuation.ne_zero_iff _).mpr (hNunit x hx)
-    exact ⟨Multiplicative.toAdd (WithZero.unzero hv), by simp [WithZero.coe_unzero hv]⟩
+    exact ⟨Multiplicative.toAdd (WithZero.unzero hv), by simp⟩
   obtain ⟨zp, hzp⟩ : ∃ zp : ℤ, Valued.v ((p : ℕ) : w.adicCompletion ℚ) =
       ((Multiplicative.ofAdd zp : Multiplicative ℤ) : WithZero (Multiplicative ℤ)) := by
     have hv : Valued.v ((p : ℕ) : w.adicCompletion ℚ) ≠ 0 := (Valuation.ne_zero_iff _).mpr hp0

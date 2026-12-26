@@ -1,13 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
-import Theorems.Thm_ValuationSubring_exists_uniform_pow_mul_mem_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
+public import Theorems.Thm_ValuationSubring_exists_uniform_pow_mul_mem_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_isLeast_padicValRat_coeff_of_mul_coeffEmb_coeff_mem
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 open ModularCurve
 

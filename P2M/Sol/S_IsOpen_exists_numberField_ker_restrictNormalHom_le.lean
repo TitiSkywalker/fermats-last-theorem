@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsOpen_exists_numberField_ker_restrictNormalHom_le
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ theorem exists_numberField_ker_restrictNormalHom_le
       have h2 := AlgEquiv.restrictNormal_commutes σ Fi ⟨x, hx⟩
       change (AlgEquiv.restrictNormalHom Fi σ) = 1 at h1
       rw [show σ.restrictNormal Fi = AlgEquiv.restrictNormalHom Fi σ from rfl, h1] at h2
-      simpa using h2.symm
+      exact h2.symm
     exact ⟨fun x hx => hfix x (hE ((le_sup_left : L₁ ≤ E) hx)),
       fun x hx => hfix x (hE ((le_sup_right : L₂ ≤ E) hx))⟩
 

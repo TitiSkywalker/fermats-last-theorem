@@ -1,14 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Theorems.Thm_groupCohomology_exists_range_locRes_continuousH2S_sup_eq_top_of_surjective_of_ne_two
-import Theorems.Thm_groupCohomology_exists_isUnramifiedOutside_forall_apply_eq_one_of_smooth
-import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import Theorems.Thm_groupCohomology_exists_level_ofChar_cycloChar_comp
-import Theorems.Thm_groupCohomology_exists_forall_locRes_continuousH2S_coind_eq_add_sum_of_exists_sq_eq_neg_one
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Theorems.Thm_groupCohomology_exists_range_locRes_continuousH2S_sup_eq_top_of_surjective_of_ne_two
+public import Theorems.Thm_groupCohomology_exists_isUnramifiedOutside_forall_apply_eq_one_of_smooth
+public import Theorems.Thm_groupCohomology_exists_forall_locRes_continuousH2S_coind_eq_add_sum_of_exists_sq_eq_neg_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_range_locRes_continuousH2S_sup_eq_top_finrank_le_finrank_invariants_dualTwist_of_ne_two
 attribute [-instance] ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion NumberField.AdelicHaar.locallyCompactSpace_adeleRing NumberField.AdelicHaar.finite_residueField_adicCompletionIntegers NumberField.AdelicHaar.locallyCompactSpace_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_finiteAdeleRing NumberField.AdelicHaar.compactSpace_adicCompletionIntegers NumberField.AdelicHaar.t2Space_finiteAdeleRing NumberField.AdelicHaar.t2Space_matrix_adeleRing NumberField.AdelicHaar.t2Space_adeleRing NumberField.AdelicHaar.fact_isOpen_adicCompletionIntegers NumberField.AdelicHaar.t2Space_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_matrix_adeleRing
@@ -48,7 +48,7 @@ lemma not_liesOverPrime_of_ne {A : ValuationSubring (AlgebraicClosure ℚ)} {q :
   have hcop : IsCoprime (q : A) (p : A) := by
     have h := (Nat.coprime_primes hq (Fact.out : p.Prime)).2 hqp
     have h' : IsCoprime (q : ℤ) (p : ℤ) := Nat.isCoprime_iff_coprime.2 h
-    simpa using h'.intCast (R := A)
+    exact h'.intCast (R := A)
   have hqm : (q : A) ∈ IsLocalRing.maximalIdeal A := by
     have : ((q : A) : AlgebraicClosure ℚ) ∈ A.nonunits := by simpa [ValuationSubring.LiesOverPrime] using hA
     exact A.coe_mem_nonunits_iff.mp this
@@ -78,7 +78,7 @@ theorem inertia_apply_eq_of_pow_eq_one {A : ValuationSubring (AlgebraicClosure �
     rw [IsLocalRing.ResidueField.residue_smul]
     rw [ValuationSubring.inertiaSubgroup, MonoidHom.mem_ker] at hτ'
     have := congrArg (fun e => (e : IsLocalRing.ResidueField ↥A ≃+* _) (IsLocalRing.residue A z)) hτ'
-    simpa using this
+    exact this
 
   set η : ↥A := (τ' • z) * z ^ (p - 1)
   have hηp : η ^ p = 1 := by
@@ -102,7 +102,7 @@ theorem inertia_apply_eq_of_pow_eq_one {A : ValuationSubring (AlgebraicClosure �
     have hAp : A.LiesOverPrime p := by
       change ((p : AlgebraicClosure ℚ)) ∈ A.nonunits
       have : ((p : ↥A) : AlgebraicClosure ℚ) ∈ A.nonunits := A.coe_mem_nonunits_iff.mpr hpm
-      simpa using this
+      exact this
     exact not_liesOverPrime_of_ne p hq hqp hA hAp
 
   have key : τ' • z = z := by
@@ -148,7 +148,7 @@ theorem inertia_apply_eq_of_sq_eq_neg_one {A : ValuationSubring (AlgebraicClosur
     rw [IsLocalRing.ResidueField.residue_smul]
     rw [ValuationSubring.inertiaSubgroup, MonoidHom.mem_ker] at hτ'
     have := congrArg (fun e => (e : IsLocalRing.ResidueField ↥A ≃+* _) (IsLocalRing.residue A z)) hτ'
-    simpa using this
+    exact this
 
   have hτz2 : (τ' • z) ^ 2 = -1 := by rw [← smul_pow', hz2, smul_neg, smul_one]
   have hor : τ' • z = z ∨ τ' • z = -z := by
@@ -173,7 +173,7 @@ theorem inertia_apply_eq_of_sq_eq_neg_one {A : ValuationSubring (AlgebraicClosur
         have : (2 * z) * (2 * z) = 4 * z ^ 2 := by ring
         rw [this, hz2]; ring
       rw [hcalc] at hmul
-      simpa using (Ideal.neg_mem_iff _).1 hmul
+      exact (Ideal.neg_mem_iff _).1 hmul
     have h2m : (2 : ↥A) ∈ IsLocalRing.maximalIdeal ↥A := by
       have h22 : (2 : ↥A) * 2 ∈ IsLocalRing.maximalIdeal ↥A := by
         have : (2 : ↥A) * 2 = 4 := by norm_num
@@ -182,7 +182,7 @@ theorem inertia_apply_eq_of_sq_eq_neg_one {A : ValuationSubring (AlgebraicClosur
     have hA2 : A.LiesOverPrime 2 := by
       change (((2 : ℕ) : AlgebraicClosure ℚ)) ∈ A.nonunits
       have : (((2 : ℕ) : ↥A) : AlgebraicClosure ℚ) ∈ A.nonunits :=
-        A.coe_mem_nonunits_iff.mpr (by simpa using h2m)
+        A.coe_mem_nonunits_iff.mpr (h2m)
       have e2 : (((2 : ℕ) : ↥A) : AlgebraicClosure ℚ) = ((2 : ℕ) : AlgebraicClosure ℚ) := by norm_cast
       rw [e2] at this
       exact this
@@ -373,7 +373,7 @@ lemma eps_surjective : Function.Surjective (eps U M) := by
       intro hx
       apply hc
       rw [QuotientGroup.eq]
-      simpa using hx
+      exact hx
   · intro h; exact absurd (Finset.mem_univ _) h
 
 lemma finiteDimensional_M₁ [FiniteDimensional (ZMod p) M] : FiniteDimensional (ZMod p) (M₁ U M) := by

@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Theorems.Thm_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero
-import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_lSeries_card_ideal_of_forall_dvd
-import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
-import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Theorems.Thm_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero
+public import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_lSeries_card_ideal_of_forall_dvd
+public import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
+public import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_apply_one_ne_zero_of_differentiable_of_eq_partialEulerProduct_of_sq_eq_one
 
 set_option autoImplicit false
@@ -70,7 +75,7 @@ theorem onSq_one (a : ℕ → ℂ) : onSq a 1 = a 1 := by
 theorem term_sq_comp_onSq (a : ℕ → ℂ) (s : ℂ) (n : ℕ) :
     term (onSq a) s (n ^ 2) = term a (2 * s) n := by
   rcases eq_or_ne n 0 with rfl | hn
-  · simp [term_zero]
+  · simp
   · rw [term_of_ne_zero (pow_ne_zero 2 hn), term_of_ne_zero hn]
     have hsq : onSq a (n ^ 2) = a n := by
       simp [onSq, IsSquare.sq n, Nat.sqrt_eq']
@@ -135,7 +140,7 @@ theorem exists_lSeries_eq_dedekindZeta_mul_tprod (c : HeightOneSpectrum (𝓞 K)
     simp only [a1, a2, a3, rc_one, mul_one]
   intro s hs
   have hs0 : 0 < s.re := by linarith
-  have h2s : 1 < (2 * s).re := by simp only [mul_re, re_ofNat, im_ofNat, zero_mul, sub_zero]; linarith
+  have h2s : 1 < (2 * s).re := by simp only [mul_re, re_ofNat, im_ofNat, sub_zero]; linarith
 
   obtain ⟨hS1, hP1⟩ := NumberField.hasProd_inv_one_sub_absNorm_cpow_neg_lSeries_card_ideal_of_forall_dvd K
     (fun v => c v ≠ -1) s hs
@@ -260,7 +265,7 @@ theorem solution (K : Type) [Field K] [NumberField K]
     field_simp
   have habs : abscissaOfAbsConv A ≤ (1 : ℝ) :=
     abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable fun y hy =>
-      (hA y (by simpa using hy)).1
+      (hA y (hy)).1
   have hpos : 0 < F ((-2 : ℝ) : ℂ) :=
     positive_of_differentiable_of_eqOn (a := A) (fun n => hA0 n) (by rw [hA1]; exact zero_lt_one) hFd habs
       hFeq (-2)

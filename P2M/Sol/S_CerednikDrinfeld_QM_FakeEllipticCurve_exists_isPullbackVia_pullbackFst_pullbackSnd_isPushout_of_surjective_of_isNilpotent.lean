@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
-import Theorems.Thm_AlgebraicGeometry_exists_isPushout_isPullback_specMap_pullbackFst_pullbackSnd_of_surjective_of_isNilpotent
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_forall_coe_mul_eq_lift_comp_of_forall_lift_comp_eq
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_trace_eq_of_isPullback_of_comp_eq
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isClosedImmersion_one_and_levelOne_axioms_of_isSeparated
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_eq_one_of_factorsThrough_lev_of_level_one
-import Theorems.Thm_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_mul_unit_inv_act_forall_comp_eq_of_isPushout_of_isPullbackVia
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import Theorems.Thm_AlgebraicGeometry_exists_isPushout_isPullback_specMap_pullbackFst_pullbackSnd_of_surjective_of_isNilpotent
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_forall_coe_mul_eq_lift_comp_of_forall_lift_comp_eq
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_trace_eq_of_isPullback_of_comp_eq
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isClosedImmersion_one_and_levelOne_axioms_of_isSeparated
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_eq_one_of_factorsThrough_lev_of_level_one
+public import Theorems.Thm_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_mul_unit_inv_act_forall_comp_eq_of_isPushout_of_isPullbackVia
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullbackVia_pullbackFst_pullbackSnd_isPushout_of_surjective_of_isNilpotent
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ theorem preimage_singleton_eq_image {T' T : Type u} [CommRing T'] [CommRing T]
   have hw : ∀ x₀ : A₀, f.base (g.base x₀) = (Spec.map (CommRingCat.ofHom π)).base (f₀.base x₀) := by
     intro x₀
     have := congrArg (fun k => k.base x₀) hg.w
-    simpa using this
+    exact this
   ext x
   constructor
   · intro hx
@@ -46,10 +51,10 @@ theorem preimage_singleton_eq_image {T' T : Type u} [CommRing T'] [CommRing T]
     refine ⟨x₀, ?_, rfl⟩
     have h1 : (Spec.map (CommRingCat.ofHom π)).base (f₀.base x₀) =
         (Spec.map (CommRingCat.ofHom π)).base s := by
-      rw [← hw]; simpa using hx
+      rw [← hw]; exact hx
     exact hbhomeo.injective h1
   · rintro ⟨x₀, hx₀, rfl⟩
-    have hx₀' : f₀.base x₀ = s := by simpa using hx₀
+    have hx₀' : f₀.base x₀ = s := hx₀
     rw [Set.mem_preimage, Set.mem_singleton_iff, hw, hx₀']
 
 theorem fibre_transport {T' T : Type u} [CommRing T'] [CommRing T]
@@ -94,7 +99,7 @@ theorem ker_le_of_isNilpotent {R S : Type} [CommRing R] [Field S] (I : Ideal R) 
   obtain ⟨n, hn⟩ := hI
   have hxn : x ^ n ∈ I ^ n := Ideal.pow_mem_pow hx n
   rw [hn] at hxn
-  have hx0 : x ^ n = 0 := by simpa using hxn
+  have hx0 : x ^ n = 0 := hxn
   have : IsNilpotent (s x) := ⟨n, by rw [← map_pow, hx0, map_zero]⟩
   exact (RingHom.mem_ker).mpr this.eq_zero
 
@@ -123,7 +128,7 @@ theorem isNilpotent_ker_pullbackFst {B B' B'' : Type} [CommRing B] [CommRing B']
     calc _ ≤ RingHom.ker φ'' ^ (n + 1) := Ideal.pow_right_mono hmap _
       _ ≤ RingHom.ker φ'' ^ n := Ideal.pow_le_pow_right (Nat.le_succ n)
       _ = ⊥ := by rw [hn, Submodule.zero_eq_bot]
-  have h4 : pullbackSnd φ' φ'' x = 0 := by simpa using h3 h2
+  have h4 : pullbackSnd φ' φ'' x = 0 := h3 h2
   rw [RingHom.mem_ker] at h1
   rw [Submodule.mem_bot]
   apply Subtype.ext

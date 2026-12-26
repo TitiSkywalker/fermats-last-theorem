@@ -1,8 +1,13 @@
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
-import P2M.Sol.S_W54_exists_galoisRepAdic_of_eigenPiece_ordinary
+module
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_GaloisRep_LocalConditions
+public import P2M.Sol.S_W54_exists_galoisRepAdic_of_eigenPiece_ordinary
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Polynomial
 open scoped TensorProduct

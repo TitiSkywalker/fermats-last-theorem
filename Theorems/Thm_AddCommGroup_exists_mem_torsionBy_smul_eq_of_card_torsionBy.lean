@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AddCommGroup_exists_mem_torsionBy_smul_eq_of_card_torsionBy
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AddCommGroup_exists_mem_torsionBy_smul_eq_of_card_torsionBy
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

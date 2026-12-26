@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import Definitions.Def_GroupCohomology_SplittingModule
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import Definitions.Def_GroupCohomology_SplittingModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_tateDelta_splitting_tateDelta_aug_eq_map_H2pi
 
 set_option autoImplicit false

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModelCharts
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModelCharts
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_hom_isFinite_surjective_chartMap_finite_of_algHom
 
 set_option autoImplicit false
@@ -168,13 +174,13 @@ theorem finite_chartMap [CharZero F'] (hφ : φ.toRingHom.Finite) (S : Set F) (T
 theorem ringHom_inclFin_comp_ιF :
     (inclFin R F' (φ j)).toRingHom.comp (ιF R φ j).toRingHom = (ιM R φ j).toRingHom.comp (inclFin R F j).toRingHom :=
   RingHom.ext fun x => by
-    simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
+    simp only [RingHom.comp_apply, AlgHom.coe_toRingHom]
     exact Subtype.ext (inclFin_ιF_apply R φ j x)
 
 theorem ringHom_inclInf_comp_ιI :
     (inclInf R F' (φ j)).toRingHom.comp (ιI R φ j).toRingHom = (ιM R φ j).toRingHom.comp (inclInf R F j).toRingHom :=
   RingHom.ext fun x => by
-    simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
+    simp only [RingHom.comp_apply, AlgHom.coe_toRingHom]
     exact Subtype.ext (inclInf_ιI_apply R φ j x)
 
 theorem fFin_comp_spec_ιF :

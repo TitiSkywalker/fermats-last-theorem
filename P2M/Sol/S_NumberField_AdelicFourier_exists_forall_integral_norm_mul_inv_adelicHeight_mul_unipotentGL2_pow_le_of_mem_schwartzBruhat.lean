@@ -1,13 +1,17 @@
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicHeight
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import Theorems.Thm_NumberField_AdelicFourier_integrable_of_mem_schwartzBruhat
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_AdelicHeight
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+public import Theorems.Thm_NumberField_AdelicFourier_integrable_of_mem_schwartzBruhat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_exists_forall_integral_norm_mul_inv_adelicHeight_mul_unipotentGL2_pow_le_of_mem_schwartzBruhat
 
 set_option autoImplicit false
@@ -57,7 +61,7 @@ theorem rowNormSq_mul_unipotent_le {K : Type*} [NormedField K] (g : GL (Fin 2) K
     rowNormSq ((g * unipotentGL2 x : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) ≤ 3 * m ^ 2 * (1 + ‖x‖ ^ 2) := by
   have hm : 0 ≤ m := (norm_nonneg _).trans hc
   have e10 : ((g * unipotentGL2 x : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 0 = (g : Matrix (Fin 2) (Fin 2) K) 1 0 := by
-    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2]
+    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
   have e11 : ((g * unipotentGL2 x : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 1
       = (g : Matrix (Fin 2) (Fin 2) K) 1 0 * x + (g : Matrix (Fin 2) (Fin 2) K) 1 1 := by
     simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2]
@@ -319,7 +323,7 @@ def archWeight (F : Type) [Field F] [NumberField F] (u : mixedEmbedding.mixedSpa
 theorem one_le_archWeight (u : mixedEmbedding.mixedSpace F) : 1 ≤ archWeight F u := by
   unfold archWeight
   refine one_le_mul_of_one_le_of_one_le (Finset.one_le_prod fun w _ => ?_) (Finset.one_le_prod fun w _ => ?_)
-  · nlinarith [sq_nonneg ‖u.1 w‖]
+  · linarith [sq_nonneg ‖u.1 w‖]
   · nlinarith [sq_nonneg ‖u.2 w‖]
 
 theorem archWeight_pos (u : mixedEmbedding.mixedSpace F) : 0 < archWeight F u :=
@@ -359,7 +363,7 @@ theorem hasTemperateGrowth_archWeight_pow (M : ℕ) :
       (fun u : mixedEmbedding.mixedSpace F => ∏ w : {w : InfinitePlace F // w.IsReal}, (1 + ‖u.1 w‖ ^ 2)) := by
     classical
     induction (Finset.univ : Finset {w : InfinitePlace F // w.IsReal}) using Finset.induction_on with
-    | empty => simpa using Function.HasTemperateGrowth.const (1 : ℝ)
+    | empty => exact Function.HasTemperateGrowth.const (1 : ℝ)
     | insert w s hw ih =>
       have := (hre w).mul ih
       convert this using 1 <;> try rfl
@@ -428,7 +432,7 @@ open scoped Classical
 theorem continuous_unipotentGL2 : Continuous fun x : AdeleRing (𝓞 F) F => (unipotentGL2 x : AdelicGL2 (𝓞 F) F) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [unipotentGL2] <;> fun_prop
 

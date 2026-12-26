@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Theorems.Thm_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_map
-import Theorems.Thm_WeierstrassCurve_formalGroupLawFixed_comm_of_commRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Theorems.Thm_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_map
+public import Theorems.Thm_WeierstrassCurve_formalGroupLawFixed_comm_of_commRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_formalGroup_isComm_toPowerSeries_eq
 
 set_option autoImplicit false
@@ -21,13 +26,13 @@ noncomputable def Wu : WeierstrassCurve U :=
 
 theorem map_Wu {R : Type u} [CommRing R] (W : WeierstrassCurve R) :
     Wu.map (MvPolynomial.eval₂Hom (Int.castRingHom R) ![W.a₁, W.a₂, W.a₃, W.a₄, W.a₆]) = W := by
-  ext <;> simp [Wu, WeierstrassCurve.map]
+  ext <;> simp [Wu]
 
 theorem Δ_Wu_ne_zero : Wu.Δ ≠ 0 := by
   intro h
   have h2 : (Wu.map (MvPolynomial.eval (![0, 0, 0, -1, 0] : Fin 5 → ℤ))).Δ = 64 := by
     simp [Wu, WeierstrassCurve.map, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
-      WeierstrassCurve.b₆, WeierstrassCurve.b₈]
+      WeierstrassCurve.b₆]
   rw [WeierstrassCurve.map_Δ, h, map_zero] at h2
   norm_num at h2
 

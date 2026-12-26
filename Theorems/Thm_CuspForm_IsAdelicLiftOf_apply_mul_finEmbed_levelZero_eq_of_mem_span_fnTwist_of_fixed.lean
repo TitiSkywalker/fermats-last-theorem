@@ -1,9 +1,15 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import P2M.Util
-import P2M.Sol.S_CuspForm_IsAdelicLiftOf_apply_mul_finEmbed_levelZero_eq_of_mem_span_fnTwist_of_fixed
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_IsAdelicLiftOf_apply_mul_finEmbed_levelZero_eq_of_mem_span_fnTwist_of_fixed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AutomorphicForm.rightTranslationEmbed_smul_apply
 
 set_option autoImplicit false

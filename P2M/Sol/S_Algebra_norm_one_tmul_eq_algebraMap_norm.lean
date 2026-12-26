@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_norm_one_tmul_eq_algebraMap_norm
 
 set_option autoImplicit false
@@ -19,5 +25,5 @@ theorem solution
   intro y
   induction y using TensorProduct.induction_on with
   | zero => simp
-  | tmul c l => simp [LinearMap.baseChange_tmul, Algebra.TensorProduct.tmul_mul_tmul]
+  | tmul c l => simp [Algebra.TensorProduct.tmul_mul_tmul]
   | add y z hy hz => simp only [map_add, hy, hz]

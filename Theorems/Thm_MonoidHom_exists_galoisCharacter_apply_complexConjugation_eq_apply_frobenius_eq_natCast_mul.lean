@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
-import P2M.Sol.S_MonoidHom_exists_galoisCharacter_apply_complexConjugation_eq_apply_frobenius_eq_natCast_mul
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import P2M.Util
+public import P2M.Sol.S_MonoidHom_exists_galoisCharacter_apply_complexConjugation_eq_apply_frobenius_eq_natCast_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
 set_option autoImplicit false

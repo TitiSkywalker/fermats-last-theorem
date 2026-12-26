@@ -1,15 +1,18 @@
-import Mathlib
-import Definitions.Def_AdicCompletionGaloisAction
-import Definitions.Def_AdicCompletionTensorRing
-import Theorems.Thm_AdicCompletion_isField_localization_atPrime_of_not_isMaximal_of_isSeparable
-import Theorems.Thm_Algebra_IsInvariant_isSeparable_of_isFractionRing_quotient_of_lt_of_isUnit_card_inertia
-import Theorems.Thm_AdicCompletion_mem_nonZeroDivisors_algebraMap_of_mem_nonZeroDivisors_of_liesOver
-import Theorems.Thm_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_ringKrullDim_eq_two
-import Theorems.Thm_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
-import Theorems.Thm_IsIntegrallyClosed_isRegularLocalRing_localization_atPrime_of_ringKrullDim_eq_one
-import Theorems.Thm_IsRegularLocalRing_of_isRegularLocalRing_quotient_span_singleton_of_mem_nonZeroDivisors
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AdicCompletionGaloisAction
+public import Definitions.Def_AdicCompletionTensorRing
+public import Theorems.Thm_AdicCompletion_isField_localization_atPrime_of_not_isMaximal_of_isSeparable
+public import Theorems.Thm_Algebra_IsInvariant_isSeparable_of_isFractionRing_quotient_of_lt_of_isUnit_card_inertia
+public import Theorems.Thm_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_ringKrullDim_eq_two
+public import Theorems.Thm_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
+public import Theorems.Thm_IsIntegrallyClosed_isRegularLocalRing_localization_atPrime_of_ringKrullDim_eq_one
+public import Theorems.Thm_IsRegularLocalRing_of_isRegularLocalRing_quotient_span_singleton_of_mem_nonZeroDivisors
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_isRegularLocalRing_localization_atPrime_of_mem_of_not_isMaximal_of_tame
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 
@@ -79,7 +82,7 @@ theorem exists_ringEquiv_localization_quotient_map
         · intro hx𝔭
           apply hy
           have : e.symm y ∈ 𝔭bar := by rw [← hx, hmem]; exact hx𝔭
-          simp only [h𝔓, Ideal.mem_comap, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at this ⊢
+          simp only [h𝔓, Ideal.mem_comap, RingEquiv.coe_toRingHom] at this ⊢
           exact this
         · show e (Ideal.Quotient.mk I x) = y
           rw [hx, RingEquiv.apply_symm_apply]

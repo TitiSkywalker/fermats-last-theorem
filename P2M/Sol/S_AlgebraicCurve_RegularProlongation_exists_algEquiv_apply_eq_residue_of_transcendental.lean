@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_algEquiv_apply_eq_residue_of_transcendental
 
 set_option autoImplicit false
@@ -140,7 +145,7 @@ theorem solution
       obtain ⟨P, rfl⟩ := hmapsurj Pb
       have h1 : φS (P.map (IsLocalRing.residue V)) = ρ' (evΛ P) := by
         have := congrArg (fun φ : V[X] →+* S => φ P) hφScomp
-        simpa using this
+        exact this
       rw [h1] at hfP
       have h2 : evΛ P - f ∈ RingHom.ker ρ' := by
         rw [RingHom.mem_ker, map_sub, hfP, sub_self]
@@ -161,7 +166,7 @@ theorem solution
     rfl
 
   haveI : IsFractionRing S F := by
-    refine ⟨fun z => ?_, fun z => ?_, fun {a b} h => ⟨1, by rw [show a = b from Subtype.ext (by simpa using h)]⟩⟩
+    refine ⟨fun z => ?_, fun z => ?_, fun {a b} h => ⟨1, by rw [show a = b from Subtype.ext (h)]⟩⟩
     · exact isUnit_iff_ne_zero.mpr fun h => nonZeroDivisors.coe_ne_zero z (Subtype.ext h)
     · obtain ⟨f, h, hh0, hz⟩ := hfrac z
       refine ⟨⟨⟨ρ f, f, rfl⟩, ⟨⟨ρ h, h, rfl⟩, mem_nonZeroDivisors_of_ne_zero fun h0 => hh0 ?_⟩⟩, ?_⟩
@@ -208,8 +213,7 @@ theorem solution
       (Function.injective_of_subsingleton _) y (fun _ => hy) (fun _ => htr)
   haveI : FiniteDimensional k₁ Fb := hfinFb 0
   have hd : Module.finrank k₁ Fb ≤ Module.finrank k₀ F := by
-    have h1 : Module.finrank k₁ Fb ≤ Module.finrank (IntermediateField.adjoin L ({y} : Set F')) F' := by
-      simpa using hsumle
+    have h1 : Module.finrank k₁ Fb ≤ Module.finrank (IntermediateField.adjoin L ({y} : Set F')) F' := hsumle
     exact h1.trans hdeg
 
   have hmapk : k₀.map θa = k₁ := by
@@ -240,7 +244,7 @@ theorem solution
     omega
   let bFb : Module.Basis (Fin n) k₁ Fb := basisOfLinearIndependentOfCardEqFinrank' _ hliFb hcard
   have hbFb : ∀ i, bFb i = θa (bF i) := fun i => by
-    simp [bFb, coe_basisOfLinearIndependentOfCardEqFinrank']
+    simp [bFb]
   have hθasurj : Function.Surjective θa := by
     intro z
     choose r' hr' using fun i => hlift (bFb.repr z i)

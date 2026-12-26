@@ -1,8 +1,13 @@
-import Definitions.Def_ModularCurve_SL2Elementary
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.FieldTheory.Finite.Basic
-import P2M.Util
-import P2M.Sol.S_ModularCurve_SerreImage_contains_SL2
+module
+public import Definitions.Def_ModularCurve_SL2Elementary
+public import Mathlib.FieldTheory.Finite.Basic
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_SerreImage_contains_SL2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Matrix MatrixGroups Subgroup
 theorem ModularCurve.SerreImage.contains_SL2 {p : ℕ} [Fact p.Prime]

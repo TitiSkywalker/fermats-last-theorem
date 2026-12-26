@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_GenusNumerics
-import Theorems.Thm_ModularCurve_natCard_orbitRelQuotient_zpowers_T_gamma0_eq_cuspCount
-import Theorems.Thm_DoubleCoset_natCard_fibre_quotient_eq_natCard_quotient_inf_map_conj
-import Theorems.Thm_ModularCurve_cuspCount_mul_of_coprime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Theorems.Thm_ModularCurve_natCard_orbitRelQuotient_zpowers_T_gamma0_eq_cuspCount
+public import Theorems.Thm_DoubleCoset_natCard_fibre_quotient_eq_natCard_quotient_inf_map_conj
+public import Theorems.Thm_ModularCurve_cuspCount_mul_of_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_two_mul_natCard_doubleCoset_gammaH_levelH_zpowers_T_eq
 attribute [-instance] ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite
 attribute [-simp] ModularCurve.CuspSpace.cuspDenomAux_infty ModularCurve.CuspSpace.cuspDenomAux_coe ModularCurve.CuspSpace.cuspDenom_mk_zero ModularCurve.CuspSpace.cuspDenom_mk_infty ModularCurve.mapGL_apply_coe ModularCurve.ratPoint_one_zero ModularCurve.ratPoint_zero_right ModularCurve.CuspSpace.fromCoset_mk ModularCurve.CuspSpace.cuspDenom_mk ModularCurve.ratPoint_zero_one
@@ -122,7 +127,7 @@ theorem natCard_eq_mul_of_forall_natCard_fibre_eq {α β : Type*} [Finite β] (f
   haveI : ∀ b, Finite {a // f a = b} := fun b =>
     Nat.finite_of_card_ne_zero (by rw [h b]; exact hm)
   rw [← Nat.card_congr (Equiv.sigmaFiberEquiv f), Nat.card_sigma]
-  simp only [h, Finset.sum_const, Finset.card_univ, smul_eq_mul, Nat.card_eq_fintype_card]
+  simp only [h, Finset.sum_const, Finset.card_univ, Nat.card_eq_fintype_card]
   ring
 
 end GroupTheory
@@ -181,8 +186,8 @@ theorem eq_T_zpow_or_of_mem_pmUnipotent {k : SL(2, ℤ)} (hk : k ∈ pmUnipotent
     fin_cases i <;> fin_cases j
     · simpa [hk.2] using h
     · simp
-    · simpa using hk.1
-    · simpa using h
+    · exact hk.1
+    · exact h
   · refine ⟨-(k : Matrix (Fin 2) (Fin 2) ℤ) 0 1, Or.inr ?_⟩
     apply Matrix.SpecialLinearGroup.ext
     intro i j
@@ -190,8 +195,8 @@ theorem eq_T_zpow_or_of_mem_pmUnipotent {k : SL(2, ℤ)} (hk : k ∈ pmUnipotent
     fin_cases i <;> fin_cases j
     · simpa [hk.2] using h
     · simp
-    · simpa using hk.1
-    · simpa using h
+    · exact hk.1
+    · exact h
 
 end PMUnipotent
 
@@ -225,7 +230,7 @@ theorem natCard_doubleCoset_gamma0_zpowers_T_eq :
     · exact ⟨a, ha, ModularGroup.T ^ n, Subgroup.zpow_mem _ (Subgroup.mem_zpowers _) n, rfl⟩
     · refine ⟨-a, neg_mem_Gamma0 N ha, ModularGroup.T ^ n,
         Subgroup.zpow_mem _ (Subgroup.mem_zpowers _) n, ?_⟩
-      simp [mul_neg, neg_mul]
+      simp [mul_neg]
 
 theorem natCard_doubleCoset_gamma0_eq_cuspCount [NeZero N] :
     Nat.card (DoubleCoset.Quotient (Gamma0 N : Set SL(2, ℤ)) ((KK) : Set SL(2, ℤ))) = cuspCount N := by
@@ -357,7 +362,7 @@ theorem two_mul_index_zpowers_neg_one [Fact q.Prime] (hq3 : 3 ≤ q) :
     rw [Nat.card_zpowers]
     refine orderOf_eq_prime (by simp) ?_
     intro h
-    exact ZMod.neg_one_ne_one (n := q) (by simpa using congrArg Units.val h)
+    exact ZMod.neg_one_ne_one (n := q) (congrArg Units.val h)
   have h := Subgroup.card_mul_index (Subgroup.zpowers (-1 : (ZMod q)ˣ))
   rw [hcard, Nat.card_eq_fintype_card, ZMod.card_units_eq_totient, Nat.totient_prime Fact.out] at h
   exact h

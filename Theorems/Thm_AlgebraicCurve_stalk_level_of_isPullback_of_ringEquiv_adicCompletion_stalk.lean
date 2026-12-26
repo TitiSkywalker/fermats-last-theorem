@@ -1,9 +1,15 @@
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_UVCrossingModel
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_stalk_level_of_isPullback_of_ringEquiv_adicCompletion_stalk
+module
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_stalk_level_of_isPullback_of_ringEquiv_adicCompletion_stalk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal instTopologicallyFGOfFiniteType
 
 set_option autoImplicit false

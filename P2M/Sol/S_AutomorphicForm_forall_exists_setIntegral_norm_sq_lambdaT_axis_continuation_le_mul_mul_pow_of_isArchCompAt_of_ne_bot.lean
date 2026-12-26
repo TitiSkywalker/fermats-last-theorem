@@ -1,15 +1,10 @@
-import Theorems.Thm_AutomorphicForm_exists_forall_setIntegral_norm_sq_lambdaT_axis_continuation_le_mul_pow_of_eq_or_exists_normOneIdeles_of_isArchCompAt_of_ne_bot
-import Theorems.Thm_NumberField_TateGlobal_exists_eq_normPowChar_of_forall_mem_normOneIdeles
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Definitions.Def_NumberField_NormPowChar
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Probability.ConditionalProbability
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_forall_setIntegral_norm_sq_lambdaT_axis_continuation_le_mul_pow_of_eq_or_exists_normOneIdeles_of_isArchCompAt_of_ne_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_forall_exists_setIntegral_norm_sq_lambdaT_axis_continuation_le_mul_mul_pow_of_isArchCompAt_of_ne_bot
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing Deep.NTSupply.instNormalRayClassSubgroup LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE
 attribute [-instance] LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN LanglandsTunnell.P2.Artin.primeAbove_liesOver LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal LanglandsTunnell.P2.Artin.primeAbove_finite
@@ -99,7 +94,7 @@ theorem continuous_normPowChar (τ : ℝ) :
     funext z; exact coe_normPowChar_apply τ z
   rw [this]
   refine h1.cpow continuous_const fun z => ?_
-  exact Or.inl (by simpa using ideleNorm_pos z)
+  exact Or.inl (ideleNorm_pos z)
 
 theorem continuous_mul_normPowChar {χ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ}
     (hχ : Continuous fun z : (AdeleRing (𝓞 F) F)ˣ => ((χ z : ℂˣ) : ℂ)) (τ : ℝ) :
@@ -167,7 +162,7 @@ theorem shift_axis_subset {O : Set ℂ} (hO : {s : ℂ | s.re = 0} ⊆ O) (τ : 
   rw [mem_shiftSet]
   apply hO
   simp only [Set.mem_setOf_eq] at hs ⊢
-  simp [Complex.add_re, hs]
+  simp [hs]
 
 theorem shift_halfPlane_subset {O : Set ℂ} (hO : {s : ℂ | 1 / 2 < s.re} ⊆ O) (τ : ℝ) :
     {s : ℂ | 1 / 2 < s.re} ⊆ (Homeomorph.addRight ((τ : ℂ) * Complex.I)) ⁻¹' O := by
@@ -175,7 +170,7 @@ theorem shift_halfPlane_subset {O : Set ℂ} (hO : {s : ℂ | 1 / 2 < s.re} ⊆ 
   rw [mem_shiftSet]
   apply hO
   simp only [Set.mem_setOf_eq] at hs ⊢
-  simpa [Complex.add_re] using hs
+  simpa using hs
 
 theorem shift_analyticOnNhd {O : Set ℂ} {f : ℂ → ℂ} (h : AnalyticOnNhd ℂ f O) (c : ℂ) :
     AnalyticOnNhd ℂ (fun s => f (s + c)) ((Homeomorph.addRight c) ⁻¹' O) := by
@@ -275,7 +270,7 @@ theorem continuous_unipotentGL2_adele :
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [unipotentGL2] <;> first | exact continuous_const | exact continuous_id
+      simp <;> first | exact continuous_const | exact continuous_id
   · have h : ∀ x : AdeleRing (𝓞 F) F,
         (((unipotentGL2 x)⁻¹ : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) = !![1, -x; 0, 1] :=
       fun x => rfl
@@ -301,7 +296,7 @@ theorem tendsto_lambdaT_axis {O : Set ℂ} (_hO : IsOpen O) (hOax : {s : ℂ | s
     ProbabilityTheory.cond (adelicAddHaar (𝓞 F) F) (NumberField.AdelicBox.adelicBox F) with hν
   haveI : IsProbabilityMeasure ν := NumberField.AdelicBox.isProbabilityMeasure_cond_adelicBox F
 
-  have hax : ∀ σ : ℝ, (σ : ℂ) * Complex.I ∈ O := fun σ => hOax (by simp [Complex.mul_re])
+  have hax : ∀ σ : ℝ, (σ : ℂ) * Complex.I ∈ O := fun σ => hOax (by simp)
   have hI : Tendsto (fun n => (u n : ℂ) * Complex.I) atTop (𝓝 ((t₀ : ℂ) * Complex.I)) :=
     ((Complex.continuous_ofReal.mul continuous_const).tendsto t₀).comp hu
 
@@ -448,7 +443,7 @@ theorem main2
   let OE' : ∀ p : ιE × ℝ, Fin (nE' p) → Set ℂ := fun p j => (Homeomorph.addRight (sh p.2)) ⁻¹' OE p.1 j
   let EE' : ∀ p : ιE × ℝ, Fin (nE' p) → ℂ → AdelicGL2 (𝓞 K) K → ℂ := fun p j s g => EE p.1 j (s + sh p.2) g
   let NE' : ∀ p : ιE × ℝ, Fin (nE' p) → ℂ → AdelicGL2 (𝓞 K) K → ℂ := fun p j s g => NE p.1 j (s + sh p.2) g
-  have hre : ∀ (τ : ℝ) (s : ℂ), (s + sh τ).re = s.re := fun τ s => by simp [sh, Complex.add_re]
+  have hre : ∀ (τ : ℝ) (s : ℂ), (s + sh τ).re = s.re := fun τ s => by simp [sh]
 
   have hμ'u : ∀ p, IsUnitaryChar (𝓞 K) K (μ' p) := fun p => isUnitaryChar_mul K (hμ p.1) (isUnitaryChar_normPowChar K p.2)
   have hν'u : ∀ p, IsUnitaryChar (𝓞 K) K (ν' p) := fun p => isUnitaryChar_mul K (hν p.1) (isUnitaryChar_normPowChar K (-p.2))
@@ -493,7 +488,7 @@ theorem main2
   have hνA' : ∀ (p : ιE × ℝ) (w : InfinitePlace K), LanglandsTunnell.Converse.IsArchCompAt K (ν' p) w (uν' p w) (aν' p w) := by
     intro p w
     have := isArchCompAt_mul_normPowChar K (hνA p.1 w) (-p.2)
-    simpa [ν', uν', sh] using this
+    simpa [uν', sh] using this
   have hEE' : ∀ (p : ιE × ℝ) (j : Fin (nE' p)),
       IsOpen (OE' p j) ∧ IsPreconnected (OE' p j) ∧ {s : ℂ | s.re = 0} ⊆ (OE' p j) ∧ {s : ℂ | 1 / 2 < s.re} ⊆ (OE' p j) ∧
       (∀ g : AdelicGL2 (𝓞 K) K, AnalyticOnNhd ℂ (fun s => EE' p j s g) (OE' p j)) ∧
@@ -524,13 +519,13 @@ theorem main2
       2 * ((t - τ : ℝ) : ℂ) * Complex.I + (uμ' (e, τ) w - uν' (e, τ) w) =
         2 * (t : ℂ) * Complex.I + (uμ e w - uν e w) := by
     intro e τ t w
-    simp only [uμ', uν', sh]
+    simp only [uν', sh]
     push_cast; ring
   have hEval : ∀ (e : ιE) (i : Fin (nE e)) (τ t : ℝ),
       EE' (e, τ) i (((t - τ : ℝ) : ℂ) * Complex.I) = EE e i ((t : ℂ) * Complex.I) := by
     intro e i τ t
     funext g
-    simp only [EE', sh]
+    simp only [EE']
     congr 1; push_cast; ring
 
   have htransfer : ∀ (e : ιE) (i : Fin (nE e)) (τ t R : ℝ),
@@ -567,7 +562,7 @@ theorem main2
 
     obtain ⟨z, hz, hne⟩ := hgood
     have h := htransfer e i 0 t R (Or.inr ⟨z, hz, ?_⟩) hR
-    · simpa using h
+    · exact h
     · show (μ e * normPowChar K 0) z ≠ (ν e * normPowChar K (-0)) z
       rw [MonoidHom.mul_apply, MonoidHom.mul_apply, neg_zero, normPowChar_zero, MonoidHom.one_apply, mul_one, mul_one]
       exact hne

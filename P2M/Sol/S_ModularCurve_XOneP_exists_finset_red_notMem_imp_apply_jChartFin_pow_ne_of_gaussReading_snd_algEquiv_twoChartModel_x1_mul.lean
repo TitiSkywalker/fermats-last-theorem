@@ -1,47 +1,42 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeOperator
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JOnePGeom
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_ModulesRigidify
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_ModularCurve_JOnePOpsV2
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Theorems.Thm_ModularCurve_exists_coe_eq_jqModC_and_transcendental_and_finiteDimensional_and_isSeparable_igusaFunctionFieldX1C
-import Theorems.Thm_AlgebraicCurve_hasPrincipalDivisors_of_transcendental_of_isSeparable
-import Theorems.Thm_AlgebraicCurve_CurveModel_isRational_pointEquivPlace
-import Theorems.Thm_AlgebraicCurve_Place_finite_setOf_not_mem_toValuationSubring_or_evalAt_mem
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_sub_algebraMap_mem_nonunits_pointEquivPlace_of_comp_eq_specMap_comp
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Theorems.Thm_ModularCurve_exists_powerSeries_coeffEmb_jq_mul_eq_and_div_eq_jqModC_and_qExpand
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeOperator
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_JOnePGeom
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_ModulesRigidify
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_ModularCurve_JOnePOpsV2
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Theorems.Thm_ModularCurve_exists_coe_eq_jqModC_and_transcendental_and_finiteDimensional_and_isSeparable_igusaFunctionFieldX1C
+public import Theorems.Thm_AlgebraicCurve_hasPrincipalDivisors_of_transcendental_of_isSeparable
+public import Theorems.Thm_AlgebraicCurve_CurveModel_isRational_pointEquivPlace
+public import Theorems.Thm_AlgebraicCurve_Place_finite_setOf_not_mem_toValuationSubring_or_evalAt_mem
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_sub_algebraMap_mem_nonunits_pointEquivPlace_of_comp_eq_specMap_comp
+public import Theorems.Thm_ModularCurve_exists_powerSeries_coeffEmb_jq_mul_eq_and_div_eq_jqModC_and_qExpand
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_exists_finset_red_notMem_imp_apply_jChartFin_pow_ne_of_gaussReading_snd_algEquiv_twoChartModel_x1_mul
 attribute [-instance] CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] CohCarrier.conjUpperMat_apply_11 CohCarrier.conjUpperMat_apply_10 CohCarrier.mem_Gamma0Upper CohCarrier.val_gamma0Units ModularCurve.JH.torsionGaloisRep_apply ModularCurve.qExpandAlgHomC_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL CohCarrier.Gen.dia.sizeOf_spec CohCarrier.Gen.U.injEq CohCarrier.Gen.T.sizeOf_spec CohCarrier.Gen.U.sizeOf_spec CohCarrier.Gen.T.injEq CohCarrier.Gen.dia.injEq CohCarrier.HeckeData.mk.sizeOf_spec CohCarrier.HeckeData.opAlgHom_X CohCarrier.HeckeData.toMLₒ_apply CohCarrier.HeckeData.mk.injEq CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero
@@ -248,8 +243,7 @@ theorem solution
   let T : Finset k := ((Polynomial.X ^ (p ^ 2) - Polynomial.X : Polynomial k).roots).toFinset
   have hT : ∀ a : k, a ∈ T ↔ a ^ (p ^ 2) = a := by
     intro a
-    have hne : (Polynomial.X ^ (p ^ 2) - Polynomial.X : Polynomial k) ≠ 0 := by
-      exact FiniteField.X_pow_card_sub_X_ne_zero k (Nat.one_lt_pow two_ne_zero (Fact.out : p.Prime).one_lt)
+    have hne : (Polynomial.X ^ (p ^ 2) - Polynomial.X : Polynomial k) ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero k (Nat.one_lt_pow two_ne_zero (Fact.out : p.Prime).one_lt)
     rw [Multiset.mem_toFinset, Polynomial.mem_roots hne, Polynomial.IsRoot, Polynomial.eval_sub, Polynomial.eval_pow,
       Polynomial.eval_X, sub_eq_zero]
   refine ⟨(AlgebraicCurve.Place.finite_setOf_not_mem_toValuationSubring_or_evalAt_mem hrat x hx_nonconst T).toFinset, ?_⟩
@@ -268,7 +262,7 @@ theorem solution
     apply RingHom.ext; intro a; apply Subtype.ext
     have := congrArg (fun f : A →+* AlgebraicClosure ℚ => f a) e'
     have h2 := congrArg (fun f : A →+* AlgebraicClosure ℚ => f a) hρO
-    simp only [RingHom.coe_comp, Function.comp_apply] at this h2 ⊢
+    simp only [RingHom.coe_comp] at this h2 ⊢
     exact this.trans h2.symm
   let ξ : SchemeHomOver (Spec.map (CommRingCat.ofHom ρO)) (ModularCurve.TwoChart.modelTo A (↥K) j) :=
     ⟨Spec.map (CommRingCat.ofHom ψ) ≫ ModularCurve.TwoChart.ιFin A (↥K) j, by rw [Category.assoc, ModularCurve.TwoChart.ιFin_modelTo, ← VexAsm.Spec_map_ofHom_comp, hψ]⟩

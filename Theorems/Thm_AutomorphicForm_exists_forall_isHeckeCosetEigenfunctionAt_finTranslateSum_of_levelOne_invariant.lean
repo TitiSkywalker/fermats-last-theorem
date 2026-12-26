@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_forall_isHeckeCosetEigenfunctionAt_finTranslateSum_of_levelOne_invariant
+module
+public import Definitions.Def_AutomorphicForm_SmoothCuspRealization
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_forall_isHeckeCosetEigenfunctionAt_finTranslateSum_of_levelOne_invariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed
 
 set_option autoImplicit false

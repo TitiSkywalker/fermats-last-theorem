@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_ModularCurve_CharPReduction
-import Theorems.Thm_ModularCurve_coe_mem_modularLocalized_or_coe_inv_mem_modularLocalized
-import Theorems.Thm_ModularCurve_exists_regularProlongation_modularFunctionFieldBar_self
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeLocalized
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Theorems.Thm_ModularCurve_coe_mem_modularLocalized_or_coe_inv_mem_modularLocalized
+public import Theorems.Thm_ModularCurve_exists_regularProlongation_modularFunctionFieldBar_self
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPReduction_exists_smul_mem_modularLocalized_and_modularRedLocHom_ne_zero_of_charP
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.reductionDivAlong_apply ModularCurve.coe_reductionDegZeroAlong ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -52,10 +55,10 @@ private theorem hgcp_coeffMap_red_ne_zero {A : ValuationSubring (AlgebraicClosur
   ext n
   have hn : red (y.coeff n) = 0 := by
     have h := congrArg (fun z : LaurentSeries k => z.coeff n) h0
-    simpa using h
+    exact h
   have hmem : y.coeff n ∈ IsLocalRing.maximalIdeal A :=
     IsLocalRing.le_maximalIdeal (RingHom.ker_ne_top red) (RingHom.mem_ker.mpr hn)
-  simpa using (IsLocalRing.residue_eq_zero_iff (y.coeff n)).mpr hmem
+  exact (IsLocalRing.residue_eq_zero_iff (y.coeff n)).mpr hmem
 
 private theorem hgcp_liesOverPrime {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
     {k : Type*} [Field k] [CharP k q] (red : A →+* k) : A.LiesOverPrime (1 * q) := by
@@ -65,7 +68,7 @@ private theorem hgcp_liesOverPrime {q : ℕ} [Fact q.Prime] {A : ValuationSubrin
   show ((1 * q : ℕ) : AlgebraicClosure ℚ) ∈ A.nonunits
   rw [ValuationSubring.mem_nonunits_iff, one_mul]
   rcases A.valuation_lt_one_or_eq_one (q : A) with h | h
-  · simpa using h
+  · exact h
   · exfalso
     have hu : IsUnit (q : A) := (A.valuation_eq_one_iff (q : A)).mpr h
     have hu' := hu.map red

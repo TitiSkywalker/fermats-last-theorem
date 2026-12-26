@@ -1,6 +1,12 @@
-import Definitions.Def_MvPolynomial_LogMahlerMeasure
-import P2M.Util
-import P2M.Sol.S_MvPolynomial_log_norm_coeff_le_logMahlerMeasure_add
+module
+public import Definitions.Def_MvPolynomial_LogMahlerMeasure
+public import P2M.Util
+public import P2M.Sol.S_MvPolynomial_log_norm_coeff_le_logMahlerMeasure_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem MvPolynomial.log_norm_coeff_le_logMahlerMeasure_add {n : ℕ} (P : MvPolynomial (Fin n) ℂ) {m : Fin n →₀ ℕ} (hm : m ∈ P.support) :
     Real.log ‖MvPolynomial.coeff m P‖ ≤

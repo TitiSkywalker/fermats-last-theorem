@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isIso_morphismRestrict_and_smoothOfRelativeDimension_one_of_coe_eq_compl_range_of_isClosedImmersion
 set_option autoImplicit false
 
@@ -39,7 +45,7 @@ theorem solution
   have hfac : U.ι ≫ x = inv (i ∣_ U) ≫ ((i ⁻¹ᵁ U).ι ≫ i ≫ x) := by
     rw [← Category.assoc (i ⁻¹ᵁ U).ι i x, ← morphismRestrict_ι, Category.assoc, IsIso.inv_hom_id_assoc]
   have h01 : SmoothOfRelativeDimension (0 + 1) ((i ⁻¹ᵁ U).ι ≫ i ≫ x) := inferInstance
-  haveI h1 : SmoothOfRelativeDimension 1 ((i ⁻¹ᵁ U).ι ≫ i ≫ x) := by simpa using h01
+  haveI h1 : SmoothOfRelativeDimension 1 ((i ⁻¹ᵁ U).ι ≫ i ≫ x) := h01
   have h : SmoothOfRelativeDimension (0 + 1) (inv (i ∣_ U) ≫ ((i ⁻¹ᵁ U).ι ≫ i ≫ x)) := inferInstance
   rw [hfac]
-  simpa using h
+  exact h

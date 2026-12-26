@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_HaarQuotient_exists_lintegral_comp_mul_right_withDensity_density_eq_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_HaarQuotient_exists_lintegral_comp_mul_right_withDensity_density_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HaarQuotient_exists_forall_integrable_comp_mul_right_iff_and_integral_eq_smul
 
 set_option autoImplicit false

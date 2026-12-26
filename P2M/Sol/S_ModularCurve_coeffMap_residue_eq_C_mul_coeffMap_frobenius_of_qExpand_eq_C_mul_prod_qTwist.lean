@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_FrobeniusModL
-import Definitions.Def_ModularCurve_PhiGen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_FrobeniusModL
+public import Definitions.Def_ModularCurve_PhiGen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coeffMap_residue_eq_C_mul_coeffMap_frobenius_of_qExpand_eq_C_mul_prod_qTwist
 
 set_option autoImplicit false

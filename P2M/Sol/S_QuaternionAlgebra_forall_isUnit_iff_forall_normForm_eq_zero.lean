@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_forall_isUnit_iff_forall_normForm_eq_zero
 
 set_option autoImplicit false
@@ -14,7 +20,7 @@ variable {K : Type} [Field K] (a b : K)
 def nrd (x : ℍ[K, a, b]) : K := x.re ^ 2 - a * x.imI ^ 2 - b * x.imJ ^ 2 + a * b * x.imK ^ 2
 
 theorem re_mul_star (x : ℍ[K, a, b]) : (x * star x).re = nrd a b x := by
-  simp [nrd, QuaternionAlgebra.re_mul]
+  simp [nrd]
   ring
 
 theorem mul_star (x : ℍ[K, a, b]) : x * star x = ((nrd a b x : K) : ℍ[K, a, b]) := by
@@ -38,7 +44,7 @@ theorem aniso_of_isUnit (h : ∀ x : ℍ[K, a, b], x ≠ 0 → IsUnit x) (x : �
     rw [mul_star, hx, QuaternionAlgebra.coe_zero]
   have h2 : star (u : ℍ[K, a, b]) = 0 := by
     have := congrArg (fun y => (↑u⁻¹ : ℍ[K, a, b]) * y) h1
-    simpa [← mul_assoc] using this
+    simpa using this
   have h3 : (u : ℍ[K, a, b]) = 0 := by
     have := congrArg star h2
     rwa [star_star, star_zero] at this

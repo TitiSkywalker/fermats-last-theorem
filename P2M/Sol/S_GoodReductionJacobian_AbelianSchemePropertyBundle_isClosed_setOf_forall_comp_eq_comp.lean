@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_isClosed_setOf_forall_comp_eq_comp
 
 set_option autoImplicit false
@@ -79,7 +85,7 @@ theorem solution
     let k : W' ⟶ X' := Over.homMk (A.fromSpecResidueField a) rfl
     have hk : k ≫ τ' = k ≫ σ' := by
       ext
-      simp only [Over.comp_left, Over.homMk_left, k, τ', σ']
+      simp only [Over.comp_left, k, τ', σ']
       exact ha
     let l := equalizer.lift k hk
     have hl : l.left ≫ ι = A.fromSpecResidueField a := by

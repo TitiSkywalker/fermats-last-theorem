@@ -1,12 +1,17 @@
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_NumberField_AdelicLevel_exists_finset_forall_mem_of_valued_sub_le_of_mem_nhds_one
-import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Theorems.Thm_NumberField_AdelicLevel_exists_finset_forall_mem_of_valued_sub_le_of_mem_nhds_one
+public import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_finset_sum_mul_prod_localZeta_bottomRow_eq_of_isKfSmooth
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
@@ -284,7 +289,7 @@ theorem isLevel_bU {T : Finset (HeightOneSpectrum (𝓞 F))} {e : ℕ} (A D : (F
     simp only [Units.val_mul, Units.val_one]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [bU, Matrix.mul_apply, Fin.sum_univ_two, ← Units.val_mul, ← map_mul]
+      simp [Matrix.mul_apply, Fin.sum_univ_two, ← Units.val_mul, ← map_mul]
   rw [hinv]
   constructor
   · rw [L_bU]
@@ -341,7 +346,7 @@ theorem exists_level_rightInvariant (n : ℕ) (U : Fin n → AdelicGL2 (𝓞 F) 
     rw [hOV] at this; exact this
   have := hV i (Finset.mem_univ i) ⟨g, hgΓ⟩ hgV
   have h' := congrArg (fun f => RightTranslationFn.toFun f x) this
-  simpa [Subgroup.smul_def, RightTranslationFn.toFun_smul] using h'
+  simpa [RightTranslationFn.toFun_smul] using h'
 
 theorem chars_eq_one_of_ne_zero {n : ℕ} (U : Fin n → AdelicGL2 (𝓞 F) F → ℂ) (μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
     (T : Finset (HeightOneSpectrum (𝓞 F))) (e : ℕ)
@@ -435,7 +440,7 @@ theorem W_diag_mul (i : Fin n) (D : (FiniteAdeleRing (𝓞 F) F)ˣ)
   have h1' : finIdele (1 : (FiniteAdeleRing (𝓞 F) F)ˣ) = 1 := map_one _
   rw [W, h1, map_mul, det_bU, h1', one_mul, map_mul, map_one, Units.val_one, one_mul, W, MonoidHom.mul_apply,
     MonoidHom.inv_apply]
-  simp only [Units.val_mul, Units.val_inv_eq_inv_val, mul_inv_rev, inv_inv]
+  simp only [Units.val_mul, mul_inv_rev, inv_inv]
   ring
 
 theorem L_diag_mul_row (D : (FiniteAdeleRing (𝓞 F) F)ˣ) (k : AdelicGL2 (𝓞 F) F) (v : HeightOneSpectrum (𝓞 F))
@@ -642,7 +647,7 @@ theorem exists_cover :
   have hKfc : IsCompact Kf := by
     have : Kf = (maximalCompactAway F ∅ : Set (AdelicGL2 (𝓞 F) F)) := by
       ext k
-      simp only [hKf, Set.mem_setOf_eq, SetLike.mem_coe, mem_maximalCompactAway_iff, Finset.notMem_empty,
+      simp only [hKf, SetLike.mem_coe, mem_maximalCompactAway_iff, Finset.notMem_empty,
         false_imp_iff, imp_true_iff, and_true]
       rfl
     rw [this]; exact isCompact_maximalCompactAway F ∅
@@ -899,7 +904,7 @@ theorem isOpen_integralOutside :
   have : {y : Fin 2 → FiniteAdeleRing (𝓞 F) F | ∀ v ∉ C.T, ∀ l, y l v ∈ v.adicCompletionIntegers F}
       = ⋂ l : Fin 2, (fun y => y l) ⁻¹' {a : FiniteAdeleRing (𝓞 F) F | ∀ v, v ∉ C.T → a v ∈ v.adicCompletionIntegers F} := by
     ext y
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage]
+    simp only [Set.mem_iInter, Set.mem_preimage]
     exact ⟨fun h l v hv => h v hv l, fun h v hv l => h l v hv⟩
   rw [this]
   exact isOpen_iInter_of_finite fun l => h1.preimage (continuous_apply l)
@@ -918,7 +923,7 @@ theorem isLocallyConstant_hfun
     · simp only [Set.mem_iInter, Set.mem_preimage, Set.mem_setOf_eq, sub_self, map_zero]
       exact fun _ _ _ => zero_le'
     · obtain ⟨hy'1, hy'2⟩ := hy'
-      simp only [Set.mem_iInter, Set.mem_preimage, Set.mem_setOf_eq] at hy'2
+      simp only [Set.mem_iInter, Set.mem_preimage] at hy'2
       have hy'1 : ∀ v ∉ C.T, ∀ l, y' l v ∈ v.adicCompletionIntegers F := hy'1
       rw [hfun, hfun, if_pos hy'1, if_pos hy]
       exact Finset.prod_congr rfl fun v hv => hΦ v _ _ fun l => hy'2 v hv l

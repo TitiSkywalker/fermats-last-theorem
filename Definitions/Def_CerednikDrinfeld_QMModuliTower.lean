@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_AlgebraicCurve_CurveModel
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_AlgebraicCurve_CurveModel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

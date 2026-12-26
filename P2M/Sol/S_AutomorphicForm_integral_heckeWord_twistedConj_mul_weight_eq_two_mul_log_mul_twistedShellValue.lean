@@ -1,23 +1,21 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_AutomorphicForm_measureReal_norm_eq_and_norm_algEquiv_sub_mul_eq_of_prod_eq_of_ramificationIdx_eq_one
-import Theorems.Thm_AutomorphicForm_norm_algEquiv_sub_mul_eq_norm_mul_max_of_norm_ne_one
-import Theorems.Thm_AutomorphicForm_integral_twistedConj_map_algEquiv_mul_weight_eq_integral_unipotentGL2_of_biInvariant
-import Theorems.Thm_AutomorphicForm_isLocalTestFn_sum_indicator_localIntegralSet_prod_mul_zpow_inv_mul
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_Extension_relIndex_adicCompletionIntegers_comap_sub_mulLeft_eq_absNorm_pow_min_of_ramificationIdx_eq_one
-import Theorems.Thm_LinearMap_index_range_eq_card_residueField_pow_of_associated_det_pow
-import Theorems.Thm_MeasureTheory_Measure_measure_coe_eq_relIndex_mul_of_le_of_isAddLeftInvariant
-import Theorems.Thm_HeckeIntegralSeam_IsHeckeCosetSystem_sum_apply_mul_prod_ofFn_eq_of_mem
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_LocalGL2_sum_indicator_integralSubgroup_ofFn_prod_inv_mul_eq_walkCount_of_mem_doubleCoset_zpow
-import Theorems.Thm_LocalGL2_mem_doubleCoset_diagPi_zpow_mul_localRepInf_zpow_iff_of_upperTriangular
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_AutomorphicForm_measureReal_norm_eq_and_norm_algEquiv_sub_mul_eq_of_prod_eq_of_ramificationIdx_eq_one
+public import Theorems.Thm_AutomorphicForm_norm_algEquiv_sub_mul_eq_norm_mul_max_of_norm_ne_one
+public import Theorems.Thm_AutomorphicForm_integral_twistedConj_map_algEquiv_mul_weight_eq_integral_unipotentGL2_of_biInvariant
+public import Theorems.Thm_AutomorphicForm_isLocalTestFn_sum_indicator_localIntegralSet_prod_mul_zpow_inv_mul
+public import Theorems.Thm_HeckeIntegralSeam_IsHeckeCosetSystem_sum_apply_mul_prod_ofFn_eq_of_mem
+public import Theorems.Thm_LocalGL2_sum_indicator_integralSubgroup_ofFn_prod_inv_mul_eq_walkCount_of_mem_doubleCoset_zpow
+public import Theorems.Thm_LocalGL2_mem_doubleCoset_diagPi_zpow_mul_localRepInf_zpow_iff_of_upperTriangular
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_integral_heckeWord_twistedConj_mul_weight_eq_two_mul_log_mul_twistedShellValue
 
@@ -1758,9 +1756,9 @@ theorem sum_indicator_heckeWord_diagUnits2_mul_unipotentGL2
       !![(π ^ j)⁻¹ * (α : Fu), (π ^ j)⁻¹ * ((α : Fu) * t); 0, (π ^ j)⁻¹ * (β : Fu)] := by
     rw [hg, Units.val_mul, Units.val_mul, hzjc, LanglandsTunnell.CubicInduction.coe_diagUnits2, unipotentGL2_coe]
     ext i j'
-    fin_cases i <;> fin_cases j' <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j' <;> simp [Fin.sum_univ_two]
   have e00 : (g : Matrix (Fin 2) (Fin 2) Fu) 0 0 = algebraMap Ou Fu uα * π ^ (ra - j) := by
-    rw [hgc]; simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+    rw [hgc]; simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero]
     rw [hα, zpow_sub₀ hϖ0, zpow_natCast, div_eq_mul_inv]; ring
   have e11 : (g : Matrix (Fin 2) (Fin 2) Fu) 1 1 = algebraMap Ou Fu uβ * π ^ (rb - j) := by
     rw [hgc]; simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero]

@@ -1,9 +1,14 @@
-import Mathlib.RingTheory.Artinian.Ring
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_jointly_injective
-import Theorems.Thm_GaloisRepAdic_isFlatAt_of_jointly_injective
-import Theorems.Thm_GaloisRepAdic_isUnramifiedAt_of_jointly_injective
-import P2M.Util
+module
+public import Mathlib.RingTheory.Artinian.Ring
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_jointly_injective
+public import Theorems.Thm_GaloisRepAdic_isFlatAt_of_jointly_injective
+public import Theorems.Thm_GaloisRepAdic_isUnramifiedAt_of_jointly_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_flatCondition_of_jointly_injective
 attribute [-instance] instIsScalarTowerTensorProduct_definitions
 attribute [-simp] closureCounit_apply genericFibreAlgHom_tmul tensorInclusion_closureComul coe_closureAntipode_apply tensorToGenericFibre_tmul tensorInclusion_tmul mem_flatClosure_iff

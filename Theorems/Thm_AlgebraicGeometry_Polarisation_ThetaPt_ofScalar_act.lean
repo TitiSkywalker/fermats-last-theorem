@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Polarisation_ThetaPt_ofScalar_act
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
+public import P2M.Sol.S_AlgebraicGeometry_Polarisation_ThetaPt_ofScalar_act
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

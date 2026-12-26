@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_PlaceDecomp_natCard_decomp_eq_ramificationIdx_mul_inertiaDeg
 
 set_option autoImplicit false

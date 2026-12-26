@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Polynomial_exists_isDiscreteValuationRing_algebra_adjoin_eq_top_forall_exists_algHom_map_eq_one_sub_of_sum_range_pow_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Polynomial_exists_isDiscreteValuationRing_algebra_adjoin_eq_top_forall_exists_algHom_map_eq_one_sub_of_sum_range_pow_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_isDiscreteValuationRing_algebra_adjoin_eq_top_forall_exists_algHom_map_eq_one_sub_of_sum_range_pow_eq_zero_of_prime
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ theorem solution
     subst hq2
     refine ⟨Z₀, inferInstance, inferInstance, inferInstance, Algebra.id Z₀, inferInstance, inferInstance, fun h => h,
       (2 : Z₀), by exact_mod_cast hZ₀, ?_, 1, isUnit_one, by norm_num, by norm_num, ?_⟩
-    · exact Algebra.eq_top_iff.mpr (fun x => by simpa using Subalgebra.algebraMap_mem (Algebra.adjoin Z₀ {(2 : Z₀)}) x)
+    · exact Algebra.eq_top_iff.mpr (fun x => Subalgebra.algebraMap_mem (Algebra.adjoin Z₀ {(2 : Z₀)}) x)
     · intro R _ _ ζ hζ
       refine ⟨Algebra.ofId Z₀ R, ?_⟩
       have h : (1 : R) + ζ = 0 := by simpa [Finset.sum_range_succ] using hζ

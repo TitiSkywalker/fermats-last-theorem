@@ -1,7 +1,13 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_RelativeGroupLaw_exists_grpObj_eq
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.CartesianMonoidalCategory NeronModelInfra GoodReductionJacobian

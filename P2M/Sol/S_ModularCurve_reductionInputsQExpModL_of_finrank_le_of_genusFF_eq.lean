@@ -1,18 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_QExpReductionModL
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_residueField
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_perfectField
-import Theorems.Thm_AlgebraicCurve_exists_placeMap_mapDomain_eq_ord_of_good_constantReduction
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_QExpReductionModL
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
+public import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_residueField
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_perfectField
+public import Theorems.Thm_AlgebraicCurve_exists_placeMap_mapDomain_eq_ord_of_good_constantReduction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_reductionInputsQExpModL_of_finrank_le_of_genusFF_eq
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero
@@ -54,7 +56,7 @@ theorem ϖ_eq_zero_iff (y : LaurentSeries A) :
   constructor
   · intro h n
     have h1 := congrArg (fun s : LaurentSeries (IsLocalRing.ResidueField A) => s.coeff n) h
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h1
+    simp only [coeffMap_coeff] at h1
     exact (IsLocalRing.residue_eq_zero_iff _).mp h1
   · intro h
     ext n
@@ -679,7 +681,7 @@ theorem exists_primitive_poly {r : L[X]} (hr : r ≠ 0) :
       have := congrArg (fun p : L[X] => p.coeff n₀) hr₀
       simp only [Polynomial.coeff_map, Polynomial.coeff_C_mul, inv_mul_cancel₀ hc0] at this
       exact this
-    have h3 : r₀.coeff n₀ = 1 := Subtype.ext (by simpa using h2)
+    have h3 : r₀.coeff n₀ = 1 := Subtype.ext (h2)
     rw [h3, map_one] at h1
     exact one_ne_zero h1
 
@@ -750,7 +752,7 @@ theorem intSeriesC_ne_zero_rat {K : Type*} [Field K] {p : PowerSeries ℤ} (hp :
     have h1 := congrArg (fun z : LaurentSeries ℚ => z.coeff (n : ℤ)) h0
     simp only [intSeriesC, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map,
       HahnSeries.coeff_zero, eq_intCast, Int.cast_eq_zero] at h1
-    simpa using h1
+    exact h1
   rw [hp0, intSeriesC_zero]
 
 theorem exists_resHom_eq {z : LaurentSeries kk} (hz : z ∈ qExpFunctionFieldC kk Γ) :
@@ -975,7 +977,7 @@ theorem resHom_mem
     exact one_ne_zero this
   · have htn' : ((t none : Fb) : LaurentSeries kk) ≠ 0 := by
       intro h; apply htn
-      exact Subtype.ext (Subtype.ext (by simpa using h))
+      exact Subtype.ext (Subtype.ext (h))
     have key : resHom A Γ hT f =
         -(∑ i, ((t (some i) : Fb) : LaurentSeries kk) * ((bbar i : Fb) : LaurentSeries kk)) /
           ((t none : Fb) : LaurentSeries kk) := by
@@ -1075,7 +1077,7 @@ local notation "Fb" => qExpFunctionFieldC (IsLocalRing.ResidueField A) Γ
 theorem ord_algebraMap_eq_zero {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
     {a : K} (ha : a ≠ 0) : v.ord (algebraMap K F a) = 0 := by
   have h := v.ord_coe_unit (Units.map (algebraMap K v.toValuationSubring).toMonoidHom (Units.mk0 a ha))
-  simpa using h
+  exact h
 
 theorem exists_mem_integralPrincipalDivisors_of_mem_adjoin [HasPrincipalDivisors L FF]
     (hq : ∀ y : LaurentSeries A, ι A y ∈ FF → ϖ A y ∈ Fb)

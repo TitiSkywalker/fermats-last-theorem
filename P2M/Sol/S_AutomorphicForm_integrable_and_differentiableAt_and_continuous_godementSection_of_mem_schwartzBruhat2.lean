@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_GodementSection
-import Theorems.Thm_NumberField_TateGlobal_integrable_zetaIntegrand
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Theorems.Thm_NumberField_TateGlobal_integrable_zetaIntegrand
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integrable_and_differentiableAt_and_continuous_godementSection_of_mem_schwartzBruhat2
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg
@@ -457,7 +462,7 @@ theorem finRow_eq_vecMul (g : AdelicGL2 (𝓞 F) F) (z : FiniteAdeleRing (𝓞 F
       ((mapFin F g : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F)) : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) := by
   rw [Matrix.single_vecMul]
   funext j
-  simp [finRow, Matrix.row_apply, mapFin_apply]
+  simp [finRow, mapFin_apply]
 
 theorem eventually_finRow_eq {H : (Fin 2 → FiniteAdeleRing (𝓞 F) F) → ℂ}
     (hlc : IsLocallyConstant H) (hcs : HasCompactSupport H) (g₀ : AdelicGL2 (𝓞 F) F) :
@@ -593,7 +598,7 @@ theorem exists_integrable_majorant [MeasurableSpace (AdeleRing (𝓞 F) F)ˣ] [B
     ((archBump F).continuous.comp continuous_archHom).mul (hlc.continuous.comp continuous_snd)
   have hχ1 : Continuous (1 : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) := continuous_const
   have hχ1u : IsUnitaryChar (𝓞 F) F (1 : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) := fun x => by simp
-  have hs : 1 < ((σ : ℝ) : ℂ).re := by simpa using hσ
+  have hs : 1 < ((σ : ℝ) : ℂ).re := hσ
   have hI := NumberField.TateGlobal.integrable_zetaIntegrand F ν₀ hf₀mem hχ1 hχ1u hs
 
   set g₀ : (AdeleRing (𝓞 F) F)ˣ → ℝ := fun t => ‖f₀ (t : AdeleRing (𝓞 F) F)‖ * ideleNorm F t ^ σ with hg₀

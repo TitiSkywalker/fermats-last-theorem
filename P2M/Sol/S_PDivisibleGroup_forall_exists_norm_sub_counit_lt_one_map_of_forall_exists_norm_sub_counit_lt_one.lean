@@ -1,13 +1,20 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_forall_exists_norm_sub_counit_lt_one_map_of_forall_exists_norm_sub_counit_lt_one
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 theorem solution
     (p : ℕ) [Fact p.Prime] (K : IntermediateField ℚ_[p] (PadicAlgCl p)) [FiniteDimensional ℚ_[p] K]

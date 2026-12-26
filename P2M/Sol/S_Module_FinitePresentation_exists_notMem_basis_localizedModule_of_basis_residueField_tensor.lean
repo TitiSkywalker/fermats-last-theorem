@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_FinitePresentation_exists_notMem_basis_localizedModule_of_basis_residueField_tensor
 
 set_option autoImplicit false
@@ -51,7 +57,7 @@ theorem solution
   have hψ : ∀ i, ψ (Finsupp.single i 1) = B i := fun i => by
     have h := Module.Basis.equiv_apply (b := (Finsupp.basisSingleOne : Module.Basis ι R (ι →₀ R))) (b' := B)
       (i := i) (e := Equiv.refl ι)
-    simp only [Finsupp.coe_basisSingleOne, Equiv.refl_apply] at h
+    simp only [Equiv.refl_apply] at h
     exact h
   have hmap : IsLocalizedModule.map p.primeCompl fF fM L = ψ.toLinearMap.restrictScalars T := by
     apply IsLocalizedModule.ext p.primeCompl fF (IsLocalizedModule.map_units fM)

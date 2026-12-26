@@ -1,8 +1,10 @@
-import Theorems.Thm_FrobeniusDensity_tendsto_sub_one_mul_idealSum_test
-import Theorems.Thm_FrobeniusDensity_idealSum_ne_top
-import Definitions.Def_FrobeniusDensity_PrimeSums
-import Mathlib.NumberTheory.NumberField.DedekindZeta
-import P2M.Util
+module
+public import Theorems.Thm_FrobeniusDensity_tendsto_sub_one_mul_idealSum_test
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusDensity_primeSum_toReal_add_log_isBigO
 
 set_option autoImplicit false
@@ -194,7 +196,7 @@ lemma factoredSum_cons (v : HeightOneSpectrum (𝓞 K))
 lemma factoredSum_eq_prod (T : Finset (HeightOneSpectrum (𝓞 K))) (s : ℝ) :
     factoredSum K T s = ∏ v ∈ T, (1 - normRpow K s v.asIdeal)⁻¹ := by
   induction T using Finset.cons_induction_on with
-  | empty => simpa using factoredSum_empty s
+  | empty => exact factoredSum_empty s
   | cons v T hv ih => rw [factoredSum_cons v hv, ih, Finset.prod_cons]
 
 lemma factoredSum_le_idealSum (T : Finset (HeightOneSpectrum (𝓞 K))) (s : ℝ) :
@@ -237,7 +239,7 @@ section Comparisons
 lemma primeSum_le_idealSum (s : ℝ) : primeSum K s ≤ idealSum K s := by
   have hinj : Function.Injective
       (fun v : HeightOneSpectrum (𝓞 K) => (⟨v.asIdeal, v.ne_bot⟩ : {I : Ideal (𝓞 K) // I ≠ ⊥})) :=
-    fun v w h => HeightOneSpectrum.ext (by simpa using congrArg Subtype.val h)
+    fun v w h => HeightOneSpectrum.ext (congrArg Subtype.val h)
   exact ENNReal.tsum_comp_le_tsum_of_injective hinj fun I => normRpow K s I.1
 
 lemma primeSqSum_le_idealSum_two {s : ℝ} (hs : 1 ≤ s) : primeSqSum K s ≤ idealSum K 2 := by
@@ -247,7 +249,7 @@ lemma primeSqSum_le_idealSum_two {s : ℝ} (hs : 1 ≤ s) : primeSqSum K s ≤ i
     norm_num
   rw [h1, normRpow]
   refine ENNReal.rpow_le_rpow_of_exponent_le (one_le_cast_absNorm v.ne_bot) ?_
-  nlinarith
+  linarith
 
 lemma one_le_idealSum (s : ℝ) : 1 ≤ idealSum K s := by
   have h : normRpow K s (⊤ : Ideal (𝓞 K)) ≤ idealSum K s :=

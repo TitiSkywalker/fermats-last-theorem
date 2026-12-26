@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_exists_basis_gamma1_qCoeff_mem_range_ratCast
-import Theorems.Thm_ModularCurve_exists_ratCast_qExpansion_slash_of_mem_Gamma0
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Theorems.Thm_CuspForm_exists_basis_gamma1_qCoeff_mem_range_ratCast
+public import Theorems.Thm_ModularCurve_exists_ratCast_qExpansion_slash_of_mem_Gamma0
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpansion_div_mem_laurentBaseChange_xHFunctionField
 
 set_option autoImplicit false

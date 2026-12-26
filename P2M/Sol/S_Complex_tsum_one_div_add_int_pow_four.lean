@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_tsum_one_div_add_int_pow_four
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem natCast_pow_three_eq (n : ℕ) :
   have h2N : (n + 2).choose 2 * 2 = (n + 1) * (n + 2) := by
     have h := Nat.descFactorial_eq_factorial_mul_choose (n + 2) 2
     have hd : (n + 2).descFactorial 2 = (n + 2) * (n + 1) := by
-      simp [Nat.descFactorial_zero]
+      simp
       ring
     have hf : (2 : ℕ).factorial = 2 := rfl
     rw [hd, hf] at h
@@ -139,7 +145,7 @@ theorem differentiableAt_F {w₀ : ℂ} (hw₀ : w₀ ∈ integerComplement) : D
       have hle : ‖w₀ + n‖ ^ 4 ≤ 16 * ‖w + n‖ ^ 4 := by
         have := hlow n w hw
         have h0 : 0 ≤ ‖w₀ + (n : ℂ)‖ := norm_nonneg _
-        nlinarith [pow_le_pow_left₀ (by positivity) this 4]
+        linarith [pow_le_pow_left₀ (by positivity) this 4]
       have ha : 0 < ‖w₀ + (n : ℂ)‖ ^ 4 := pow_pos (hpos n) 4
       have hb : 0 < ‖w + (n : ℂ)‖ ^ 4 := pow_pos hwn 4
       show 1 / ‖w + (n : ℂ)‖ ^ 4 ≤ 16 * (1 / ‖w₀ + (n : ℂ)‖ ^ 4)
@@ -154,7 +160,7 @@ theorem differentiableOn_F : DifferentiableOn ℂ F integerComplement :=
 theorem cexp_ne_one {w : ℂ} (hw : w ∈ integerComplement) : cexp (2 * π * I * w) ≠ 1 := by
   intro h
   obtain ⟨n, hn⟩ := Complex.exp_eq_one_iff.mp h
-  have h2 : (2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, I_ne_zero]
+  have h2 : (2 * π * I : ℂ) ≠ 0 := by simp [I_ne_zero]
   have h3 : w * (2 * π * I) = n * (2 * π * I) := by rw [mul_comm]; exact hn
   exact hw ⟨n, (mul_right_cancel₀ h2 h3).symm⟩
 
@@ -176,7 +182,7 @@ theorem F_eq_R {w : ℂ} (hw : w ∈ integerComplement) : F w = R w := by
   have hR : AnalyticOnNhd ℂ R integerComplement := differentiableOn_R.analyticOnNhd isOpen_integerComplement
   have hI : (I : ℂ) ∈ integerComplement := by
     have := UpperHalfPlane.coe_mem_integerComplement ⟨I, by simp⟩
-    simpa using this
+    exact this
   have hev : F =ᶠ[𝓝 (I : ℂ)] R := by
     have ho : IsOpen {w : ℂ | 0 < w.im} := isOpen_lt continuous_const Complex.continuous_im
     filter_upwards [ho.mem_nhds (show (0 : ℝ) < (I : ℂ).im by simp)] with w hw

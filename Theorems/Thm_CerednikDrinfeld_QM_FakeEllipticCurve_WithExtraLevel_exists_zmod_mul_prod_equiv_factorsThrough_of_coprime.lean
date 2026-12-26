@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_exists_zmod_mul_prod_equiv_factorsThrough_of_coprime
+module
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_exists_zmod_mul_prod_equiv_factorsThrough_of_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

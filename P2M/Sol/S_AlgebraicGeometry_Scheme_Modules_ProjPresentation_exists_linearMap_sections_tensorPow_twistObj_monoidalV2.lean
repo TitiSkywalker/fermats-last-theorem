@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorPowSection_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_tensorPowSection_smul_monoidalV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
+public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
+public import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorPowSection_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_tensorPowSection_smul_monoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_linearMap_sections_tensorPow_twistObj_monoidalV2
 
 set_option autoImplicit false
@@ -182,7 +187,7 @@ theorem eMap_bijective (U : X.Opens) (i₀ : Fin (N + 1)) (hU : U ≤ Uc 𝔓 i�
   · intro x y hxy
     have h0 : gcoef 𝔓 m U x i₀ = gcoef 𝔓 m U y i₀ := by
       have := congrArg (fun t => twistObj.val t i₀) hxy
-      simpa using this
+      exact this
     apply hres.1
     show rM (L.tensorPow m) inf_le_left x = rM (L.tensorPow m) inf_le_left y
     rw [← gcoef_spec 𝔓 m U x i₀, ← gcoef_spec 𝔓 m U y i₀, h0]

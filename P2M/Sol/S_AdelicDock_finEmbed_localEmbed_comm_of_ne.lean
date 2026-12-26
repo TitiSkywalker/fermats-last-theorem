@@ -1,5 +1,11 @@
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
+module
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdelicDock_finEmbed_localEmbed_comm_of_ne
 
 set_option autoImplicit false

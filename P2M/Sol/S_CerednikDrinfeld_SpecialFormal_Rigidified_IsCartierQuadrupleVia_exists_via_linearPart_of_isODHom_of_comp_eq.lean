@@ -1,17 +1,13 @@
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_isEtaSection_nMap_of_isODHom
-import Theorems.Thm_CerednikDrinfeld_GradedCartierModuleData_IsCanonicalLMap_exists_comp_eq_nMap_comp_of_bijective
-import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_forall_eq_sum_range_verschiebungInt_iterate_add
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Definitions.Def_CerednikDrinfeld_CartierQuadruple
-import Definitions.Def_CerednikDrinfeld_CartierQuadrupleVia
-import P2M.Util
+module
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_isEtaSection_nMap_of_isODHom
+public import Theorems.Thm_CerednikDrinfeld_GradedCartierModuleData_IsCanonicalLMap_exists_comp_eq_nMap_comp_of_bijective
+public import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_forall_eq_sum_range_verschiebungInt_iterate_add
+public import Definitions.Def_CerednikDrinfeld_CartierQuadrupleVia
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_IsCartierQuadrupleVia_exists_via_linearPart_of_isODHom_of_comp_eq
 
 set_option autoImplicit false
@@ -94,7 +90,7 @@ theorem comp_map_eq_id {S' : Type} [CommRing S'] (g : S →+* S') (us ws : Serie
 theorem linearPart_map {S' : Type} [CommRing S'] (g : S →+* S') (φ : Series S) :
     MvFormalGroup.linearPart (φ.map g) = (MvFormalGroup.linearPart φ).map g := by
   ext i j
-  simp only [MvFormalGroup.linearPart, Matrix.of_apply, Matrix.map_apply]
+  simp only [MvFormalGroup.linearPart, Matrix.of_apply]
   exact MvPowerSeries.coeff_map _ _ _
 
 theorem linearPart_comp (ψ φ : Series S) (hφ : ∀ i, MvPowerSeries.constantCoeff (φ i) = 0) :

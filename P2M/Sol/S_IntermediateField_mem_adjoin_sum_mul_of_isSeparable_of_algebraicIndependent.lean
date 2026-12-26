@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent
 
 set_option autoImplicit false
@@ -151,7 +157,7 @@ theorem mem_adjoin_simple_of_isSeparable_of_transcendental [Infinite F]
   have hQLy₁ : aeval y₁ QL = 0 := by
     have h1 : aeval y qL = 0 := by rw [hqL, aeval_map_algebraMap]; exact hqy
     have := scaleRoots_aeval_eq_zero (r := ιF c) h1
-    simpa using this
+    exact this
   have hQLsep : QL.Separable := separable_scaleRoots hqLsep hcL0
   have hQLmonic : QL.Monic := (monic_scaleRoots_iff _).mpr hqLmonic
   have hQLdeg : QL.natDegree = d := by rw [hQL, natDegree_scaleRoots, hqLdeg]
@@ -213,7 +219,7 @@ theorem mem_adjoin_simple_of_isSeparable_of_transcendental [Infinite F]
     have : (lamM : KM →+* L).comp (algebraMap M[X] KM) = (ιM : M[X] →+* L) := by
       ext p
       · simp [hlamM_alg]
-      · simp [hlamM_alg, ιM]
+      · simp [hlamM_alg]
     rw [this]
     change eval₂ _ (lamM Y₁) QM = 0
     rw [hlamY₁, hevalQM]
@@ -355,7 +361,7 @@ theorem isSeparable_of_isSeparable_bot {y : L} (h : IsSeparable (⊥ : Intermedi
     IsSeparable k y := by
   have := isSeparable_transport (L := L) (L' := L) (botEquiv k L).toRingEquiv (RingHom.id L)
     (fun r => ?_) h
-  · simpa using this
+  · exact this
   · obtain ⟨a, ha⟩ := IntermediateField.mem_bot.mp r.2
     have hr : r = algebraMap k (⊥ : IntermediateField k L) a := Subtype.ext ha.symm
     rw [hr]
@@ -770,10 +776,10 @@ theorem transcendental_shift (x : Fin (n + 1) → Ω) (ξ δ : Ω)
   apply adjoin.mono
   rintro z (⟨i, rfl⟩ | rfl)
   · refine ⟨i.castSucc.castSucc, ?_, hv'x i⟩
-    simp only [Set.mem_compl_iff, Set.mem_singleton_iff, hiδ]
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
     exact ne_of_lt (Fin.castSucc_lt_last _)
   · refine ⟨iξ, ?_, hv'ξ⟩
-    simp only [Set.mem_compl_iff, Set.mem_singleton_iff, hiδ, hiξ]
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff, hiξ]
     exact ne_of_lt (Fin.castSucc_lt_last _)
 
 end ChangeVar

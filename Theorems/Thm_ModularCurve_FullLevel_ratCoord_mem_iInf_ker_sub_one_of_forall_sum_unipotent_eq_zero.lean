@@ -1,9 +1,14 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringNaturality
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_DrinfeldCurve_TateRep
-import Definitions.Def_ModularCurve_FullLevelCuspidalSpecialization
-import P2M.Util
-import P2M.Sol.S_ModularCurve_FullLevel_ratCoord_mem_iInf_ker_sub_one_of_forall_sum_unipotent_eq_zero
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringNaturality
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_DrinfeldCurve_TateRep
+public import Definitions.Def_ModularCurve_FullLevelCuspidalSpecialization
+public import P2M.Sol.S_ModularCurve_FullLevel_ratCoord_mem_iInf_ker_sub_one_of_forall_sum_unipotent_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

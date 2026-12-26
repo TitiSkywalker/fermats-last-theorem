@@ -1,10 +1,16 @@
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_NumberField_PrincipalLevel
-import P2M.Util
+module
+public import Definitions.Def_LocalLanglands_HeckeCosetSystem
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_NumberField_PrincipalLevel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen_principalLevel
 
@@ -181,7 +187,7 @@ private theorem resMap_surjective : Function.Surjective (resMap F v) := by
         · rw [valued_algebraMap]
           have h2 := (intValuation_le_pow_iff_mem v ((s : 𝓞 F) * b - 1) 1).mpr
             (by rw [pow_one]; exact hsb)
-          simpa using h2
+          exact h2
     _ = WithZero.exp (-1 : ℤ) := one_mul _
 
 private theorem resMap_surj : Function.Surjective (resMap F v) := resMap_surjective F v
@@ -266,7 +272,7 @@ private theorem irreducible_piLoc : Irreducible (piLoc F v) := by
         = ((a : v.adicCompletionIntegers F) : v.adicCompletion F)
           * ((b : v.adicCompletionIntegers F) : v.adicCompletion F) := by
       have := congrArg (fun t : v.adicCompletionIntegers F => (t : v.adicCompletion F)) hab
-      simpa using this
+      exact this
     have hval := congrArg Valued.v hcoe
     rw [valued_piLoc, Valuation.map_mul] at hval
     have ha1 := (mem_adicCompletionIntegers _ _ _).mp a.2
@@ -498,7 +504,7 @@ private theorem mem_integralSubgroup_of_entries_mem {k : GL (Fin 2) (v.adicCompl
     have h2 : ((algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F)).mapMatrix x) i j
         = ((algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F)).mapMatrix y) i j := by
       rw [hxy]
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply] at h2
+    simp only [RingHom.mapMatrix_apply] at h2
     exact h2
   have hAB : A * B = 1 := by
     apply hinj
@@ -751,7 +757,7 @@ private theorem isHeckeCosetSystem_docked {N : Ideal (𝓞 F)} (hv : ¬ v.asIdea
         = QuotientGroup.mk (u₁
           * adicToAdelic F v (diagPi (piLoc F v) (algebraMap_piLoc_ne_zero F v))) := by
       rw [QuotientGroup.eq]
-      simpa [mul_inv_rev, mul_assoc] using (prinU F N).inv_mem hu₂
+      simpa [mul_assoc] using (prinU F N).inv_mem hu₂
     have hloc : (y₁ * diagPi (piLoc F v) (algebraMap_piLoc_ne_zero F v))⁻¹
         * genHeckeRep F v i₀
         ∈ integralSubgroup (v.adicCompletionIntegers F) (v.adicCompletion F) :=
@@ -759,7 +765,7 @@ private theorem isHeckeCosetSystem_docked {N : Ideal (𝓞 F)} (hv : ¬ v.asIdea
     have hkey : ((u₁ * adicToAdelic F v (diagPi (piLoc F v) (algebraMap_piLoc_ne_zero F v)))⁻¹
         * adicToAdelic F v (genHeckeRep F v i₀)) ∈ prinU F N := by
       refine mem_prinU_of_components F ?_ ?_ ?_
-      · simp only [map_mul, map_inv, mul_inv_rev, glArch_adicToAdelic, harch₁]
+      · simp only [map_mul, map_inv, glArch_adicToAdelic, harch₁]
         simp
       · intro w
         by_cases hw : w = v
@@ -772,15 +778,14 @@ private theorem isHeckeCosetSystem_docked {N : Ideal (𝓞 F)} (hv : ¬ v.asIdea
                 * adicToAdelic F w (genHeckeRep F w i₀)))
               = (y₁ * diagPi (piLoc F w) (algebraMap_piLoc_ne_zero F w))⁻¹
                 * genHeckeRep F w i₀ := by
-            simp only [map_mul, map_inv, mul_inv_rev, finComponent_glFin_adicToAdelic, hy₁def]
+            simp only [map_mul, map_inv, finComponent_glFin_adicToAdelic, hy₁def]
           rw [hgoal_eq]
           exact hloc2
         · have hgone : finComponent (𝓞 F) F w (glFin (𝓞 F) F
               ((u₁ * adicToAdelic F v (diagPi (piLoc F v) (algebraMap_piLoc_ne_zero F v)))⁻¹
                 * adicToAdelic F v (genHeckeRep F v i₀)))
               = (finComponent (𝓞 F) F w (glFin (𝓞 F) F u₁))⁻¹ := by
-            simp only [map_mul, map_inv, mul_inv_rev,
-              finComponent_glFin_adicToAdelic_of_ne F v _ hw]
+            simp only [map_mul, map_inv, finComponent_glFin_adicToAdelic_of_ne F v _ hw]
             simp
           rw [hgone]
           exact Subgroup.inv_mem _ (hfin₁ w)
@@ -797,15 +802,14 @@ private theorem isHeckeCosetSystem_docked {N : Ideal (𝓞 F)} (hv : ¬ v.asIdea
                 * adicToAdelic F w (genHeckeRep F w i₀)))
               = (y₁ * diagPi (piLoc F w) (algebraMap_piLoc_ne_zero F w))⁻¹
                 * genHeckeRep F w i₀ := by
-            simp only [map_mul, map_inv, mul_inv_rev, finComponent_glFin_adicToAdelic, hy₁def]
+            simp only [map_mul, map_inv, finComponent_glFin_adicToAdelic, hy₁def]
           rw [hgoal_eq]
           exact hloc2
         · have hgone : finComponent (𝓞 F) F w (glFin (𝓞 F) F
               ((u₁ * adicToAdelic F v (diagPi (piLoc F v) (algebraMap_piLoc_ne_zero F v)))⁻¹
                 * adicToAdelic F v (genHeckeRep F v i₀)))
               = (finComponent (𝓞 F) F w (glFin (𝓞 F) F u₁))⁻¹ := by
-            simp only [map_mul, map_inv, mul_inv_rev,
-              finComponent_glFin_adicToAdelic_of_ne F v _ hw]
+            simp only [map_mul, map_inv, finComponent_glFin_adicToAdelic_of_ne F v _ hw]
             simp
           rw [hgone]
           have h3 := hfin₁' w

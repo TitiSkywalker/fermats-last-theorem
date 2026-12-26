@@ -1,9 +1,15 @@
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
-import P2M.Util
-import P2M.Sol.S_IsDiscreteValuationRing_eq_of_monic_aeval_eq_zero_map_residue_eq_pow
+module
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
+public import P2M.Util
+public import P2M.Sol.S_IsDiscreteValuationRing_eq_of_monic_aeval_eq_zero_map_residue_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

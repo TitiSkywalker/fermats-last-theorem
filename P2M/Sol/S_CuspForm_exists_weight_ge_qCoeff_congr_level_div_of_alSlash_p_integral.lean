@@ -1,15 +1,19 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Theorems.Thm_ModularForm_eisenstein_qCoeff_p_integral_dvd
-import Theorems.Thm_ModularForm_alSlash_alSlash
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Theorems.Thm_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
-import Theorems.Thm_CuspForm_exists_coe_eq_heckeU
-import Theorems.Thm_CuspForm_exists_coe_eq_add_smul_heckeU_alSlash
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Theorems.Thm_ModularForm_eisenstein_qCoeff_p_integral_dvd
+public import Theorems.Thm_ModularForm_alSlash_alSlash
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+public import Theorems.Thm_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
+public import Theorems.Thm_CuspForm_exists_coe_eq_heckeU
+public import Theorems.Thm_CuspForm_exists_coe_eq_add_smul_heckeU_alSlash
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_weight_ge_qCoeff_congr_level_div_of_alSlash_p_integral
 
 set_option autoImplicit false
@@ -91,7 +95,7 @@ private lemma mem_LS_iff {φ : PowerSeries ℂ} : φ ∈ LS (𝔪 := 𝔪) (h�
   · intro h
     refine ⟨PowerSeries.mk fun n => ⟨PowerSeries.coeff n φ, h n⟩, ?_⟩
     ext n
-    simp [PowerSeries.coeff_map]
+    simp
 
 private lemma C_mem_LS {z : ℂ} (hz : z ∈ locS 𝔪 h𝔪) : PowerSeries.C z ∈ LS (𝔪 := 𝔪) (h𝔪 := h𝔪) := by
   rw [mem_LS_iff]; intro n
@@ -118,7 +122,7 @@ private lemma alGL_eq [NeZero M] :
   change _ = ((gam0 A : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).map (algebraMap ℤ ℝ) * _
   rw [gam0_coe, ModularForm.AtkinLehnerDatum.mat]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 private lemma alSlash_levelOne_apply [NeZero M] {k : ℤ} (E : ModularForm 𝒮ℒ k) (τ : UpperHalfPlane) :
     ModularForm.alSlash A k ⇑E τ = (q : ℂ) ^ (k - 1) * E (ModularForm.heckeDiagMatrix q • τ) := by
@@ -164,7 +168,7 @@ private lemma coeff_qExpansion_alSlash_levelOne [NeZero M] {k : ℤ} (E : Modula
   convert hsum.mul_left ((q : ℂ) ^ (k - 1)) using 1
   all_goals
     ext m
-    simp only [Function.comp_apply, Nat.mul_div_cancel_left _ hqpos, dvd_mul_right, if_true, pow_mul, smul_eq_mul]
+    simp only [Function.comp_apply, Nat.mul_div_cancel_left _ hqpos, dvd_mul_right, if_true, smul_eq_mul]
     try ring
 
 private lemma alSlash_pow [NeZero M] (k : ℤ) (f : UpperHalfPlane → ℂ) (i : ℕ) (hi : 1 ≤ i) :
@@ -178,7 +182,7 @@ private lemma alSlash_pow [NeZero M] (k : ℤ) (f : UpperHalfPlane → ℂ) (i :
     rw [Nat.cast_succ, add_mul, one_mul, pow_succ, ModularForm.alSlash_def, ModularForm.mul_slash, hdet,
       ← ModularForm.alSlash_def, ← ModularForm.alSlash_def, ih, pow_succ]
     ext τ
-    simp only [Pi.smul_apply, Pi.mul_apply, Pi.pow_apply, smul_eq_mul, Complex.real_smul, Complex.ofReal_natCast]
+    simp only [Pi.smul_apply, Pi.mul_apply, smul_eq_mul, Complex.real_smul, Complex.ofReal_natCast]
     rw [show (i : ℤ) + 1 - 1 = ((i : ℤ) - 1) + 1 by ring, zpow_add_one₀ hq0]
     ring
 
@@ -234,14 +238,14 @@ theorem solution (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (N' : ℕ) [NeZero N']
   have he' : ∀ m, e' m ∈ locS 𝔪 h𝔪 := by
     intro m
     by_cases hm : m = 0
-    · simp only [e', hm, if_true]; exact (locS 𝔪 h𝔪).zero_mem
+    · simp only [hm, if_true]; exact (locS 𝔪 h𝔪).zero_mem
     · obtain ⟨x, s, hps, hxs, hpx⟩ :=
         ModularForm.eisenstein_qCoeff_p_integral_dvd p ha3 ha2 hpa m (Nat.pos_of_ne_zero hm)
       have hs0 : (s : ℂ) ≠ 0 := by
         have : s ≠ 0 := fun h => hps (h ▸ dvd_zero p)
         exact_mod_cast this
       have : e' m = ((x / p : ℤ) : ℂ) * ((s : ℂ))⁻¹ := by
-        simp only [e', hm, if_false]
+        simp only [e', hm]
         rw [Int.cast_div hpx (by exact_mod_cast hp0 : ((p : ℤ) : ℂ) ≠ 0)]
         have hem : e m = x / s := by
           simp only [e]; rw [hEdef, hxs]; field_simp
@@ -302,7 +306,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (N' : ℕ) [NeZero N']
     rw [hgcoe, qExpansion_add (ModularFormClass.analyticAt_cuspFunction_zero EM one_pos h1M)
       (by rw [← ModularForm.IsGLPos.coe_smul]; exact ModularFormClass.analyticAt_cuspFunction_zero _ one_pos h1M),
       qExpansion_smul (ModularFormClass.analyticAt_cuspFunction_zero EW one_pos h1M), hEM, hε, hEWq]
-    simp only [γ', PowerSeries.smul_eq_C_mul, map_neg]
+    simp only [PowerSeries.smul_eq_C_mul, map_neg]
     ring
 
   let gWf : ModularForm (CongruenceSubgroup.Gamma0 (p * N')) a := ModularForm.atkinLehnerLin A a g
@@ -316,7 +320,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (N' : ℕ) [NeZero N']
     rw [hgWcoe, qExpansion_add (ModularFormClass.analyticAt_cuspFunction_zero EW one_pos h1M)
       (by rw [← ModularForm.IsGLPos.coe_smul]; exact ModularFormClass.analyticAt_cuspFunction_zero _ one_pos h1M),
       qExpansion_smul (ModularFormClass.analyticAt_cuspFunction_zero EM one_pos h1M), hEM, hε, hEWq]
-    simp only [γW', PowerSeries.smul_eq_C_mul, map_neg, map_mul, map_pow]
+    simp only [PowerSeries.smul_eq_C_mul, map_neg, map_mul, map_pow]
     have hpa1 : PowerSeries.C (p : ℂ) ^ (a - 1) = PowerSeries.C (p : ℂ) ^ (a - 2) * PowerSeries.C (p : ℂ) := by
       rw [← pow_succ, show a - 2 + 1 = a - 1 by omega]
     have hpa2 : PowerSeries.C (p : ℂ) ^ a = PowerSeries.C (p : ℂ) ^ (a - 2) * PowerSeries.C (p : ℂ) *
@@ -367,7 +371,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (N' : ℕ) [NeZero N']
       show (⇑HW : UpperHalfPlane → ℂ) = ⇑FWf * ⇑(gWf.pow i) from rfl, ModularForm.coe_pow,
       ModularForm.AtkinLehnerDatum.val_det_alGL, abs_of_nonneg (Nat.cast_nonneg p)]
     ext τ
-    simp only [Pi.smul_apply, Pi.mul_apply, Pi.pow_apply, smul_eq_mul, Complex.real_smul, Complex.ofReal_natCast]
+    simp only [Pi.smul_apply, Pi.mul_apply, smul_eq_mul, Complex.real_smul, Complex.ofReal_natCast]
     have hpi : (p : ℂ) ^ ((i : ℤ) - 1) * p = (p : ℂ) ^ i := by
       rw [← zpow_add_one₀ hpC, sub_add_cancel, zpow_natCast]
     rw [← hpi]

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_isPrime_not_mem_ringKrullDim_quotient_eq_one
 
 set_option autoImplicit false
@@ -96,7 +102,7 @@ theorem solution
   classical
   have hm0 : maximalIdeal R ≠ ⊥ := fun h => hR (isField_iff_maximalIdeal_eq.mpr h)
   let S : Set (Ideal R) := {q | q.IsPrime ∧ s ∉ q ∧ q ≠ maximalIdeal R}
-  have h0S : (⊥ : Ideal R) ∈ S := ⟨Ideal.isPrime_bot, by simpa [Ideal.mem_bot] using hs, hm0.symm⟩
+  have h0S : (⊥ : Ideal R) ∈ S := ⟨Ideal.isPrime_bot, by simpa using hs, hm0.symm⟩
   obtain ⟨q, ⟨hqP, hsq, hqm⟩, hqmax⟩ := set_has_maximal_iff_noetherian.mpr inferInstance S ⟨⊥, h0S⟩
   refine ⟨q, hqP, hsq, ?_⟩
   haveI := hqP

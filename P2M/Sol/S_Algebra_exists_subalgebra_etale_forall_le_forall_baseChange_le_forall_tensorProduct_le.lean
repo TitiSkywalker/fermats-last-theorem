@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_exists_subalgebra_etale_forall_le_forall_exists_pow_expChar_pow_sub_isNilpotent
-import Theorems.Thm_Algebra_le_of_etale_of_forall_exists_pow_expChar_pow_sub_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_exists_subalgebra_etale_forall_le_forall_exists_pow_expChar_pow_sub_isNilpotent
+public import Theorems.Thm_Algebra_le_of_etale_of_forall_exists_pow_expChar_pow_sub_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_subalgebra_etale_forall_le_forall_baseChange_le_forall_tensorProduct_le
 
 set_option autoImplicit false
@@ -126,7 +131,7 @@ theorem solution
           refine ⟨n, (1 : K) ⊗ₜ[k] y, ⟨(1 : K) ⊗ₜ[k] (⟨y, hy⟩ : ↥P), by simp [ι]⟩, ?_⟩
           have : ((1 : K) ⊗ₜ[k] x : K ⊗[k] A) ^ ringExpChar k ^ n - (1 : K) ⊗ₜ[k] y =
               (Algebra.TensorProduct.includeRight : A →ₐ[k] K ⊗[k] A) (x ^ ringExpChar k ^ n - y) := by
-            simp [Algebra.TensorProduct.tmul_pow, TensorProduct.tmul_sub]
+            simp [TensorProduct.tmul_sub]
           rw [this]
           exact hnil.map _
         have : (a ⊗ₜ[k] x : K ⊗[k] A) = (a ⊗ₜ[k] (1 : A)) * ((1 : K) ⊗ₜ[k] x) := by
@@ -171,7 +176,7 @@ theorem solution
           refine ⟨n, y ⊗ₜ[k] (1 : B), ⟨(⟨y, hy⟩ : ↥P) ⊗ₜ[k] (1 : ↥Q), by simp [ι]⟩, ?_⟩
           have : ((a ⊗ₜ[k] (1 : B) : A ⊗[k] B)) ^ ringExpChar k ^ n - y ⊗ₜ[k] (1 : B) =
               Algebra.TensorProduct.includeLeft (S := k) (a ^ ringExpChar k ^ n - y) := by
-            simp [Algebra.TensorProduct.tmul_pow, TensorProduct.sub_tmul]
+            simp [TensorProduct.sub_tmul]
           rw [this]
           exact hnil.map _
         have h2 : Rad (ringExpChar k) ι.range (((1 : A) ⊗ₜ[k] b) : A ⊗[k] B) := by
@@ -179,7 +184,7 @@ theorem solution
           refine ⟨n, (1 : A) ⊗ₜ[k] y, ⟨(1 : ↥P) ⊗ₜ[k] (⟨y, hy⟩ : ↥Q), by simp [ι]⟩, ?_⟩
           have : (((1 : A) ⊗ₜ[k] b : A ⊗[k] B)) ^ ringExpChar k ^ n - (1 : A) ⊗ₜ[k] y =
               (Algebra.TensorProduct.includeRight : B →ₐ[k] A ⊗[k] B) (b ^ ringExpChar k ^ n - y) := by
-            simp [Algebra.TensorProduct.tmul_pow, TensorProduct.tmul_sub]
+            simp [TensorProduct.tmul_sub]
           rw [this]
           exact hnil.map _
         have : (a ⊗ₜ[k] b : A ⊗[k] B) = (a ⊗ₜ[k] (1 : B)) * ((1 : A) ⊗ₜ[k] b) := by

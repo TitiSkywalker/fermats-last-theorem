@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_forall_contDiff_norm_iteratedFDeriv_setIntegral_mul_cexp_le_mul_prod_of_contDiff_of_periodic
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ noncomputable def em (m : Fin c → ℤ) (θ : Fin c → ℝ) : ℂ :=
 lemma norm_em (m : Fin c → ℤ) (θ : Fin c → ℝ) : ‖em m θ‖ = 1 := by
   rw [em, Complex.norm_exp]
   have : (-(2 * Real.pi * Complex.I * ((∑ j, (m j : ℝ) * θ j : ℝ) : ℂ))).re = 0 := by
-    simp [Complex.mul_re]
+    simp
   rw [this, Real.exp_zero]
 
 lemma continuous_em (m : Fin c → ℤ) : Continuous (em m) := by
@@ -232,7 +238,7 @@ lemma norm_iteratedFDeriv_DDX_le {R : ℝ} : ∀ (n : ℕ) (u : Fin n → (Fin r
     have ih := norm_iteratedFDeriv_DDX_le n (Fin.init u) (hV.dir (u (Fin.last n), (0 : Fin c → ℝ))) j p
     have h2 := norm_iteratedFDeriv_dir_le hV.smooth (u (Fin.last n), (0 : Fin c → ℝ)) (j + n) p
     have hnorm : ‖(u (Fin.last n), (0 : Fin c → ℝ))‖ = ‖u (Fin.last n)‖ := by
-      simp [Prod.norm_def]
+      simp
     rw [hnorm] at h2
     calc ‖iteratedFDeriv ℝ j (DDX (n + 1) u V) p‖
         = ‖iteratedFDeriv ℝ j (DDX n (Fin.init u) (dir (u (Fin.last n), (0 : Fin c → ℝ)) V)) p‖ := rfl
@@ -390,7 +396,7 @@ lemma em_sub_smul (m : Fin c → ℤ) (θ : Fin c → ℝ) (j : Fin c) (t : ℝ)
     em m (θ - t • Pi.single j 1) = em m θ * Complex.exp (2 * Real.pi * Complex.I * (m j : ℝ) * t) := by
   unfold em
   have : (∑ i, (m i : ℝ) * (θ - t • (Pi.single j 1 : Fin c → ℝ)) i) = (∑ i, (m i : ℝ) * θ i) - (m j : ℝ) * t := by
-    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, mul_sub, Finset.sum_sub_distrib]
+    simp only [Pi.sub_apply, Pi.smul_apply, mul_sub, Finset.sum_sub_distrib]
     congr 1
     rw [Finset.sum_eq_single j]
     · simp
@@ -438,16 +444,16 @@ lemma integral_cube_fderiv_mul_em (g : (Fin c → ℝ) → ℂ) (hg : ContDiff �
     have hθ' := cube_subset_Icc hθ
     constructor
     · intro i
-      simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, Pi.neg_apply, Pi.one_apply, smul_eq_mul, hv]
+      simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, Pi.neg_apply, Pi.one_apply, hv]
       have h1 : (0 : ℝ) ≤ θ i := hθ'.1 i
       by_cases hij : i = j
-      · subst hij; simp; nlinarith [abs_lt.mp ht']
+      · subst hij; simp; linarith [abs_lt.mp ht']
       · simp [hij]; linarith
     · intro i
       simp only [Pi.add_apply, Pi.smul_apply, Pi.one_apply, smul_eq_mul, hv]
       have h1 : θ i ≤ 1 := hθ'.2 i
       by_cases hij : i = j
-      · subst hij; simp; nlinarith [abs_lt.mp ht']
+      · subst hij; simp; linarith [abs_lt.mp ht']
       · simp [hij]; linarith
   have hderiv : ∀ (θ : Fin c → ℝ) (t : ℝ),
       HasDerivAt (fun s : ℝ => g (θ + s • v) * em m θ) (fderiv ℝ g (θ + t • v) v * em m θ) t := by
@@ -485,7 +491,7 @@ lemma integral_cube_fderiv_mul_em (g : (Fin c → ℝ) → ℂ) (hg : ContDiff �
     have h1 : HasDerivAt (fun t : ℝ => 2 * Real.pi * Complex.I * (m j : ℝ) * (t : ℂ))
         (2 * Real.pi * Complex.I * (m j : ℝ) * 1) 0 := by
       have : HasDerivAt (fun t : ℝ => ((id t : ℝ) : ℂ)) ((1 : ℝ) : ℂ) 0 := (hasDerivAt_id (0 : ℝ)).ofReal_comp
-      simpa using this.const_mul (2 * Real.pi * Complex.I * (m j : ℝ))
+      exact this.const_mul (2 * Real.pi * Complex.I * (m j : ℝ))
     have := h1.cexp
     simpa using this
   have := hD2.unique hD3
@@ -602,14 +608,14 @@ lemma exists_bound_iteratedFDeriv {R : ℝ} {W : (Fin r → ℝ) × (Fin c → �
     have hpp : p = p' + ((0 : Fin r → ℝ), fun j => (k j : ℝ)) := by
       ext j
       · simp [hp']
-      · simp only [hp', hk, Prod.snd_add, Pi.add_apply]
+      · simp only [hp', Prod.snd_add, Pi.add_apply]
         rw [← Int.self_sub_floor (p.2 j)]
         ring
     rw [hpp, iteratedFDeriv_periodic hW i p' k]
     refine (hC p' (Set.mem_prod.mpr ⟨?_, ?_⟩)).trans (le_max_left _ _)
-    · simp only [hp', Set.mem_Icc]
+    · simp only [Set.mem_Icc]
       exact ⟨fun j => (abs_le.mp (hp j)).1, fun j => (abs_le.mp (hp j)).2⟩
-    · simp only [hp', Set.mem_Icc]
+    · simp only [hp']
       exact ⟨fun j => Int.fract_nonneg _, fun j => (Int.fract_lt_one _).le⟩
 
 lemma exists_uniform_bound {R : ℝ} {W : (Fin r → ℝ) × (Fin c → ℝ) → ℂ} (hW : IsWin R W) (N : ℕ) :

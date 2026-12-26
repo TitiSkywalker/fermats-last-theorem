@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Theorems.Thm_AlgebraicGeometry_exists_comp_eq_of_forall_algEquiv_comp_eq
-import Theorems.Thm_AlgebraicGeometry_exists_comp_eq_and_comp_eq_of_valuationSubring_comap
-import Theorems.Thm_NeronModelInfra_existsUnique_extension_of_exists_isLocalization_atPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
+public import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
+public import Theorems.Thm_AlgebraicGeometry_exists_comp_eq_of_forall_algEquiv_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_exists_comp_eq_and_comp_eq_of_valuationSubring_comap
+public import Theorems.Thm_NeronModelInfra_existsUnique_extension_of_exists_isLocalization_atPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finiteIndex_closure_range_sections_addSubgroupOf_fixedPoints_of_compMap
 
 set_option autoImplicit false
@@ -52,7 +55,7 @@ theorem isLocalization_atPrime_comap (p : ℕ) [Fact p.Prime]
 
   have vp : A.valuation (p : AlgebraicClosure ℚ) < 1 := by
     have h := (ValuationSubring.mem_nonunits_iff A).mp hA
-    simpa using h
+    exact h
   have vint : ∀ n : ℤ, A.valuation (n : AlgebraicClosure ℚ) ≤ 1 := fun n =>
     (A.valuation_le_one_iff _).mpr (intCast_mem A n)
 
@@ -139,7 +142,7 @@ theorem isLocalization_atPrime_comap (p : ℕ) [Fact p.Prime]
     refine ⟨1, ?_⟩
     have h : ((x : ℚ)) = (y : ℚ) := by
       have := congrArg (fun w : ↥(A.comap (algebraMap ℚ (AlgebraicClosure ℚ))) => (w : ℚ)) hxy
-      simpa using this
+      exact this
     have : x = y := by exact_mod_cast h
     rw [this]
 

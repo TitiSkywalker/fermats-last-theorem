@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_pullback_map_conj_eq_trivialization_pair_of_pullback_map_eq
 
 set_option autoImplicit false
@@ -51,7 +57,7 @@ lemma pullbackComp_inv_app_pullbackUnitIso :
   intro U
   ext x
   simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforward_map_app,
-    Scheme.Modules.pushforwardComp_hom_app_app, CategoryTheory.comp_apply, Category.comp_id]
+    Scheme.Modules.pushforwardComp_hom_app_app, CategoryTheory.comp_apply]
   first
     | rfl
     | (change f.app _ (g.app _ x) = (f ≫ g).app _ x; rw [Scheme.comp_app]; rfl)
@@ -68,8 +74,7 @@ lemma assoc_app {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (N 
       (pullbackComp f g).hom.app ((Scheme.Modules.pullback h).obj N) ≫ (pullbackComp (f ≫ g) h).hom.app N =
     (pullbackComp f (g ≫ h)).hom.app N ≫ eqToHom (by rw [Category.assoc]) := by
   have := NatTrans.congr_app (pseudofunctor_associativity f g h) N
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app, Functor.associator_hom_app,
-    Category.id_comp, eqToHom_app] at this
+  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app, Category.id_comp, eqToHom_app] at this
   try erw [Category.id_comp] at this
   exact (Iso.inv_comp_eq ((pullbackComp f (g ≫ h)).app N)).1 this
 
@@ -130,7 +135,7 @@ lemma congr_app_comp {W : Scheme.{u}} {q q' : T ⟶ W} (H : q = q') (ι : W ⟶ 
   subst H
   ext : 1
   simp only [pullbackCongr, eqToIso_refl, Iso.trans_hom, Iso.app_hom, Iso.refl_hom, NatTrans.id_app,
-    Iso.symm_hom, Iso.app_inv, Category.id_comp]
+    Iso.symm_hom, Category.id_comp]
   exact ((pullbackComp q ι).hom_inv_id_app N).symm
 
 lemma mapIso_congr_app (lam : T' ⟶ T) {q q' : T ⟶ A'} (H : q = q') (N : A'.Modules) :
@@ -138,7 +143,7 @@ lemma mapIso_congr_app (lam : T' ⟶ T) {q q' : T ⟶ A'} (H : q = q') (N : A'.M
       (pullbackComp lam q).app N ≪≫ eqToIso (by rw [H]) ≪≫ ((pullbackComp lam q').app N).symm := by
   subst H
   ext : 1
-  simp only [pullbackCongr, eqToIso_refl, Iso.trans_hom, Iso.app_hom, Iso.refl_hom, NatTrans.id_app,
+  simp only [pullbackCongr, eqToIso_refl, Iso.trans_hom, Iso.refl_hom, NatTrans.id_app,
     Iso.symm_hom, Iso.app_inv, Category.id_comp, Functor.mapIso_hom]
   first
     | exact ((pullbackComp lam q).hom_inv_id_app N).symm
@@ -153,7 +158,7 @@ lemma mapIso_mapIso (lam : T' ⟶ T) (p : T ⟶ A') {N N' : A'.Modules} (τ : N 
       (pullbackComp lam p).app N ≪≫ (Scheme.Modules.pullback (lam ≫ p)).mapIso τ ≪≫ ((pullbackComp lam p).app N').symm := by
   ext : 1
   have := (pullbackComp lam p).hom.naturality τ.hom
-  simp only [Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, Functor.mapIso_hom]
+  simp only [Iso.trans_hom, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom]
   rw [← Category.assoc, ← this]
   simp only [Functor.comp_map, Category.assoc]
   first
@@ -205,7 +210,7 @@ lemma core (N : A.Modules) (t : (Scheme.Modules.pullback e).obj N ≅ SheafOfMod
         ((pullbackComp lam ε).app ((Scheme.Modules.pullback ι).obj N)).symm) ≪≫
       (Scheme.Modules.pullback lam).mapIso (triv e ε ι p hp N t) ≪≫ pullbackUnitIso lam =
     triv e ε₂ (j ≫ ι) (lam ≫ p) hp₂ N t := by
-  simp only [Functor.comp_obj, triv, Functor.mapIso_trans, Functor.mapIso_symm, Iso.trans_symm, Iso.symm_symm_eq,
+  simp only [triv, Functor.mapIso_trans, Functor.mapIso_symm, Iso.trans_symm, Iso.symm_symm_eq,
     Iso.trans_assoc,
     mapIso_pullbackComp_app, congr_app_comp hlam, mapIso_congr_app lam hp, congr_app_eqToIso hp₂,
     mapIso_mapIso, mapIso_pullbackUnitIso, Iso.symm_self_id, Iso.self_symm_id, Iso.symm_self_id_assoc,

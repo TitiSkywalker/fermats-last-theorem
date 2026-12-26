@@ -1,26 +1,31 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
-import Definitions.Def_ModularCurve_WeierstrassH1Pow
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_LevelRelabelling
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
+public import Definitions.Def_ModularCurve_WeierstrassH1Pow
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_LevelRelabelling
 
-import Theorems.Thm_ModularCurve_LevelModuliPackageAbs_exists_variableChange_act_mapRing_classify_act_univ_eq_relabel_toPoint_of_mem_gamma0_of_isDomain_rigidDataH1Pow_of_isUnit
-import Theorems.Thm_ModularCurve_LevelRelabelling_exists_isModuliRelabelling_rigidDataH1Pow
-import Theorems.Thm_IsAdicComplete_existsUnique_algHom_comp_eq_of_forall_residue_eq_of_factorsThrough_artinian
-import P2M.Util
+public import Theorems.Thm_ModularCurve_LevelModuliPackageAbs_exists_variableChange_act_mapRing_classify_act_univ_eq_relabel_toPoint_of_mem_gamma0_of_isDomain_rigidDataH1Pow_of_isUnit
+public import Theorems.Thm_ModularCurve_LevelRelabelling_exists_isModuliRelabelling_rigidDataH1Pow
+public import Theorems.Thm_IsAdicComplete_existsUnique_algHom_comp_eq_of_forall_residue_eq_of_factorsThrough_artinian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelModuliPackageAbs_exists_algEquiv_comp_eq_classify_act_of_problemAut_relabel_of_factorsThrough_rigidDataH1Pow
 attribute [-instance] WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.LevelP.instCommRingUnivBase ModularCurve.LevelP.instAwayMvPolynomialFinOfNatNatIntPDeltaUnivBase ModularCurve.LevelP.instCommRingTorsionPointRing ModularCurve.LevelP.instCommRingPsiRoot ModularCurve.LevelP.instIsScalarTowerTwoPointRingBasisRing ModularCurve.LevelP.instAlgebraPsiRoot ModularCurve.LevelP.instIsScalarTowerPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraMvPolynomialFinOfNatNatIntUnivBase ModularCurve.LevelP.instAlgebraTwoPointRing ModularCurve.LevelP.instIsScalarTowerTorsionPointRingTwoPointRing ModularCurve.LevelP.instAwayTwoPointRingIndepDenomBasisRing ModularCurve.LevelP.instCommRingBasisRing ModularCurve.LevelP.instAlgebraTorsionPointRing ModularCurve.LevelP.instAlgebraPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraBasisRing ModularCurve.LevelP.instAlgebraTwoPointRingBasisRing AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth ModularCurve.LevelP.instCommRingVCRing ModularCurve.LevelP.instCommRingBorelRing ModularCurve.LevelP.instAlgebraUnivBasisRingBorelPRing ModularCurve.LevelP.instAlgebraUnivBasisRingBorelRing ModularCurve.LevelP.instIsScalarTowerUnivBasisRingBorelQRingBorelPRing ModularCurve.LevelP.instIsScalarTowerUnivBasisRingVCPolyVCRing ModularCurve.LevelP.instAwayMvPolynomialFinOfNatNatUnivBasisRingXVCRing ModularCurve.LevelP.instIsScalarTowerUnivBasisRingBorelPRingBorelRing ModularCurve.LevelP.instAlgebraUnivBasisRingVCRing ModularCurve.LevelP.instAlgebraVCPolyVCRing
 attribute [-instance] ModularCurve.LevelP.instAlgebraBorelPRingBorelRing ModularCurve.LevelP.instAwayBorelPRingBorelDenomBorelRing
@@ -203,7 +208,7 @@ theorem solution
     exact (P₀.classify_unique _ (ι.comp a) hmap).trans (P₀.classify_unique _ (ι.comp aσ) rfl).symm
   have step1' : ∀ b : P₀.B₀, ι (a b) = ι (aσ b) := fun b => by
     have := congrArg (fun f : P₀.B₀ →ₐ[A₀] R => f b) step1
-    simpa using this
+    exact this
 
   have hid : D.map (AlgHom.id A₀ P₀.B₀) P₀.univ = P₀.univ := D.map_id _ _
   have inv1 : aσ.comp aσ' = AlgHom.id A₀ P₀.B₀ := by
@@ -218,15 +223,15 @@ theorem solution
     exact (P₀.classify_unique _ _ h).trans (P₀.classify_unique _ _ hid).symm
   have inv1' : ∀ b : P₀.B₀, aσ (aσ' b) = b := fun b => by
     have := congrArg (fun f : P₀.B₀ →ₐ[A₀] P₀.B₀ => f b) inv1
-    simpa using this
+    exact this
   have inv2' : ∀ b : P₀.B₀, aσ' (aσ b) = b := fun b => by
     have := congrArg (fun f : P₀.B₀ →ₐ[A₀] P₀.B₀ => f b) inv2
-    simpa using this
+    exact this
 
   have hres_a : ∀ b : P₀.B₀, resR ((ι.comp a) b) = resR (ι b) := fun b => by
     have h := hfix b
     rw [← hkerR, RingHom.mem_ker, map_sub, sub_eq_zero] at h
-    simpa using h
+    exact h
   have hres_aσ' : ∀ b : P₀.B₀, resR ((ι.comp aσ') b) = resR (ι b) := fun b => by
     have h := hres_a (aσ' b)
     simp only [AlgHom.comp_apply] at h ⊢
@@ -263,6 +268,6 @@ theorem solution
   refine ⟨AlgEquiv.ofAlgHom Φ Ψ hΦΨ hΨΦ, fun b => ?_, fun r => ?_⟩
   · show Φ (ι b) = ι (a b)
     have := hΦι b
-    simpa using this
+    exact this
   · show Φ r - r ∈ maximalIdeal R
     rw [← hkerR, RingHom.mem_ker, map_sub, hΦres, sub_self]

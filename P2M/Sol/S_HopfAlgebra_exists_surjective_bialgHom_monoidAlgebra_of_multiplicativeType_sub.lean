@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Theorems.Thm_CartierDual_exists_algHomEquiv_groupLike
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import Theorems.Thm_AlgebraicClosure_exists_apply_eq_pow_of_pow_eq_one
-import Theorems.Thm_CartierDual_exists_bialgEquiv_monoidAlgebra_of_points
-import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
-import Theorems.Thm_HopfAlgebra_point_eq_one_of_pow_eq_one_of_sub_counit_mem_maximalIdeal
-import Theorems.Thm_HopfAlgebra_exists_quotientFlag_of_galoisStableChain
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Theorems.Thm_CartierDual_exists_algHomEquiv_groupLike
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import Theorems.Thm_AlgebraicClosure_exists_apply_eq_pow_of_pow_eq_one
+public import Theorems.Thm_CartierDual_exists_bialgEquiv_monoidAlgebra_of_points
+public import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
+public import Theorems.Thm_HopfAlgebra_point_eq_one_of_pow_eq_one_of_sub_counit_mem_maximalIdeal
+public import Theorems.Thm_HopfAlgebra_exists_quotientFlag_of_galoisStableChain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_surjective_bialgHom_monoidAlgebra_of_multiplicativeType_sub
 
 set_option autoImplicit false
@@ -137,7 +141,7 @@ private theorem evalAt_convMul (p p' : WithConv (H →ₐ[O] L)) (x : L ⊗[O] H
   have := congrArg (fun f : L ⊗[O] H →ₗ[L] L => f x) hkey
   simp only [AlgHom.toLinearMap_apply, LinearMap.coe_comp, Function.comp_apply] at this
   rw [this, hx.comul_eq_tmul_self]
-  simp [E, Algebra.TensorProduct.productMap_apply_tmul]
+  simp [E]
 
 private theorem evalAt_one (x : L ⊗[O] H) (hx : IsGroupLikeElem L x) :
     evalAt (WithConv.ofConv (1 : WithConv (H →ₐ[O] L))) x = 1 := by

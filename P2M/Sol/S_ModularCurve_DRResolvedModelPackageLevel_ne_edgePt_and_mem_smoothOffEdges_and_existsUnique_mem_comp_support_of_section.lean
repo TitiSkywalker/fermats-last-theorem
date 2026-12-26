@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
-import Definitions.Def_AlgebraicCurve_RelCartier
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
 
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_range_subset_of_closedPoint_mem
-import P2M.Util
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_range_subset_of_closedPoint_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRResolvedModelPackageLevel_ne_edgePt_and_mem_smoothOffEdges_and_existsUnique_mem_comp_support_of_section
 
 set_option autoImplicit false
@@ -86,7 +90,7 @@ private theorem chainPos_ne_chainPos_succ (n : 𝔛reg.node) (d : Fin (𝔛reg.w
     DRResolvedModelPackageLevel.chainPos 𝔛reg.width n d ≠ DRResolvedModelPackageLevel.chainPos 𝔛reg.width n (d + 1) := by
   have hd := d.2
   unfold DRResolvedModelPackageLevel.chainPos
-  split_ifs with h1 h2 h3 h4 h5 <;> first | omega | simp [Fin.ext_iff] <;> omega
+  split_ifs with h1 h2 h3 h4 h5 <;> first | omega | simp <;> omega
 
 private theorem base_closedPoint_ne_edgePt (hϖ : IsLocalRing.maximalIdeal O = Ideal.span {((p : ℕ) : O)})
     (σ : Spec (CommRingCat.of O) ⟶ 𝔛reg.Y) (n : 𝔛reg.node) (d : Fin (𝔛reg.width n)) :

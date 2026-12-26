@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
-import Theorems.Thm_ValuationSubring_exists_pow_valuation_eq_valuation_algebraMap_of_isAlgebraic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
+public import Theorems.Thm_ValuationSubring_exists_pow_valuation_eq_valuation_algebraMap_of_isAlgebraic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_valuation_pow_le_of_mem_maximalIdeal_algebraicClosure_rat
 
 set_option autoImplicit false
@@ -28,7 +33,7 @@ theorem exists_prime_mem_nonunits (P : ValuationSubring (AlgebraicClosure ℚ)) 
       rw [← IsLocalRing.residue_eq_zero_iff, map_natCast]
       exact CharP.cast_eq_zero κ (ringChar κ)
     have := (ValuationSubring.valuation_lt_one_iff P _).1 hmem
-    simpa using this
+    exact this
   ·
     exfalso
     haveI : CharP κ 0 := by rw [← hzero]; exact ringChar.charP κ
@@ -83,6 +88,6 @@ theorem solution
   refine ⟨M, ?_⟩
   have hd' : ((y : AlgebraicClosure ℚ)) ^ M = x * (d : AlgebraicClosure ℚ) := by
     have := congrArg Subtype.val hd
-    simpa using this
+    exact this
   rw [hd', map_mul]
   exact mul_le_of_le_one_right' (P.valuation_le_one d)

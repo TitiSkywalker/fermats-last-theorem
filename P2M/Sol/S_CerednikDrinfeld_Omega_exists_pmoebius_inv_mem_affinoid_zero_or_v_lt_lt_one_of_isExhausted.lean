@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_pmoebius_inv_mem_affinoid_zero_or_v_lt_lt_one_of_isExhausted
 
 set_option autoImplicit false
@@ -66,10 +72,10 @@ theorem solution
     intro k
     let A : Matrix (Fin 2) (Fin 2) K₀ := !![(ϖ.ϖ ^ k)⁻¹, -(a₀ * (ϖ.ϖ ^ k)⁻¹); 0, 1]
     have hdet : A.det ≠ 0 := by
-      simp [A, Matrix.det_fin_two, zpow_ne_zero k hϖ0]
+      simp [A, zpow_ne_zero k hϖ0]
     refine ⟨(Matrix.ProjGenLinGroup.mk (Matrix.GeneralLinearGroup.mkOfDetNeZero A hdet))⁻¹, ?_⟩
-    rw [inv_inv, pmoebius_mk K₀ _ z (by simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, A]), moebius]
-    simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, A, map_zpow₀]
+    rw [inv_inv, pmoebius_mk K₀ _ z (by simp [A]), moebius]
+    simp [A, map_zpow₀]
     ring
 
   by_cases hpow : ∃ k : ℤ, m = q ^ k

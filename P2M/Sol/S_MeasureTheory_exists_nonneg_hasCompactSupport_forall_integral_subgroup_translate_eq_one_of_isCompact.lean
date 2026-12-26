@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_nonneg_hasCompactSupport_forall_integral_subgroup_translate_eq_one_of_isCompact
 
 set_option autoImplicit false
@@ -54,7 +60,7 @@ theorem continuous_avg [LocallyCompactSpace G] [SecondCountableTopology G] (hT :
     hψc.comp ((continuous_subtype_val.comp continuous_snd).mul continuous_fst)
   have hcont : Continuous fun x => ∫ t in s, ψ ((t : G) * x) ∂τ :=
     continuous_parametric_integral_of_continuous (f := fun x (t : T) => ψ ((t : G) * x))
-      (by exact hF) hsc
+      (hF) hsc
   have heq : ∀ x ∈ N, avg T τ ψ x = ∫ t in s, ψ ((t : G) * x) ∂τ := by
     intro x hx
     unfold avg

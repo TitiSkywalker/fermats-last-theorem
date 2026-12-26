@@ -1,8 +1,12 @@
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.NumberTheory.RamificationInertia.Basic
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.Algebra.Polynomial.Lifts
+module
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Mathlib.NumberTheory.RamificationInertia.Basic
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -147,7 +151,7 @@ theorem center_ne_bot (hw : ∀ r : R, algebraMap R F r ∈ w.toValuationSubring
     have : r ∈ center R w hw :=
       (mem_center_iff w hw).mpr ((IsLocalRing.mem_maximalIdeal _).mpr hu)
     rw [hbot] at this
-    exact hr (by simpa using this)
+    exact hr (this)
 
   refine SetLike.ext fun x => ⟨fun _ => ValuationSubring.mem_top x, fun _ => ?_⟩
   obtain ⟨a, b, hb, hx⟩ := IsFractionRing.div_surjective (A := R) x
@@ -279,10 +283,9 @@ theorem toValuationSubring_eq_of_restrict_eq (hw : w.restrict F = v) :
 theorem mem_maximalIdeal_iff_ord_pos' {r : v.toValuationSubring} (hr : r ≠ 0) :
     r ∈ IsLocalRing.maximalIdeal v.toValuationSubring ↔
       0 < v.ord (algebraMap v.toValuationSubring F r) := by
-  have hrF : (algebraMap v.toValuationSubring F r : F) ≠ 0 := by
-    simpa using (IsFractionRing.injective v.toValuationSubring F).ne_iff.mpr hr
+  have hrF : (algebraMap v.toValuationSubring F r : F) ≠ 0 := (IsFractionRing.injective v.toValuationSubring F).ne_iff.mpr hr
   have := v.mem_maximalIdeal_iff_ord_pos hrF (Subtype.coe_prop r)
-  simpa using this
+  exact this
 
 omit [Algebra K F'] [IsScalarTower K F F'] [FiniteDimensional F F']
   [Algebra.IsSeparable F F'] in

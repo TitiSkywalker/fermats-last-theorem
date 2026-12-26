@@ -1,29 +1,30 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_bialgEquiv_comp_toricLift_eq_of_isClosedImmersion_of_flat_of_forall_mem_toricPts_iff
-import Theorems.Thm_Bialgebra_exists_bialgEquiv_cancelBaseChange_tmul
-import Theorems.Thm_AddMonoidAlgebra_exists_bialgEquiv_baseChange_tmul_single
-import Theorems.Thm_Bialgebra_exists_bialgEquiv_comp_eq_tensorProduct_map_of_surjective_of_ker_eq_map_ker_counit
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_map_ker_counit
-import Theorems.Thm_Module_free_and_finrank_eq_of_finrank_residueField_tensor_eq_of_finrank_fractionRing_tensor_eq
-import Theorems.Thm_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_toricPoint_convMul_and_injective_and_mem_toricPts_iff_and_natCard
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_PDivisibleGroup_Points
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_bialgEquiv_comp_toricLift_eq_of_isClosedImmersion_of_flat_of_forall_mem_toricPts_iff
+public import Theorems.Thm_Bialgebra_exists_bialgEquiv_cancelBaseChange_tmul
+public import Theorems.Thm_AddMonoidAlgebra_exists_bialgEquiv_baseChange_tmul_single
+public import Theorems.Thm_Bialgebra_exists_bialgEquiv_comp_eq_tensorProduct_map_of_surjective_of_ker_eq_map_ker_counit
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_map_ker_counit
+public import Theorems.Thm_Module_free_and_finrank_eq_of_finrank_residueField_tensor_eq_of_finrank_fractionRing_tensor_eq
+public import Theorems.Thm_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_nonempty_bialgEquiv_baseChange_residueField_torusQuotient_one_addMonoidAlgebra_of_finPtsWitness
 
 set_option autoImplicit false
@@ -65,7 +66,7 @@ theorem ringHom_ratLocalizedAt_ext (p : ℕ) (Pl : ValuationSubring (AlgebraicCl
   apply Subtype.val_injective
   have hf := ringHom_subring_rat_apply (GaloisRep.ratLocalizedAt p) (Pl.subtype.comp f) x
   have hg := ringHom_subring_rat_apply (GaloisRep.ratLocalizedAt p) (Pl.subtype.comp g) x
-  simp only [RingHom.coe_comp, Function.comp_apply] at hf hg
+  simp only [RingHom.coe_comp] at hf hg
   exact hf.trans hg.symm
 
 end T1Geom
@@ -246,7 +247,7 @@ include hkerq in
 
 theorem q_psi_apply (b : B) : q (ψ b) = algebraMap R K (Coalgebra.counit b) := by
   have hb : b - algebraMap R B (Coalgebra.counit b) ∈ RingHom.ker (Bialgebra.counitAlgHom R B) := by
-    simp [RingHom.mem_ker, Bialgebra.counitAlgHom_apply, Bialgebra.counit_algebraMap]
+    simp [Bialgebra.counitAlgHom_apply, Bialgebra.counit_algebraMap]
   have h1 : ψ (b - algebraMap R B (Coalgebra.counit b)) ∈ RingHom.ker (q : C →+* K) := by
     rw [hkerq]
     exact Ideal.mem_map_of_mem _ hb

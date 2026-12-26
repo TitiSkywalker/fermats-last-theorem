@@ -1,4 +1,10 @@
-import Definitions.Def_ModularCurve_CharLSpecialFibrePic0CommutingFamilyBridge
+module
+public import Definitions.Def_ModularCurve_CharLSpecialFibrePic0CommutingFamilyBridge
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -162,7 +168,7 @@ theorem qExpand_image_le_charLDegeneracyRoof :
   rw [IntermediateField.adjoin_map]
   apply IntermediateField.adjoin.mono
   rintro x hx
-  simp only [Set.image_insert_eq, Set.image_singleton, qExpandAlgC_apply] at hx
+  simp only [Set.image_insert_eq, Set.image_singleton] at hx
   rcases hx with h | h
   · subst h
     exact Or.inr (Or.inr (Or.inl rfl))

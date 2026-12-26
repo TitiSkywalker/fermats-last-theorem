@@ -1,22 +1,26 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
 
-import Theorems.Thm_LanglandsTunnell_CubicInduction_godementInner3_mulShift_polyGauss3_continuousOn_and_decay
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_norm_W_diagOne_mul_inv_le_of_iwasawa
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_Wr_mul_abs_cpow_mul_inv_sq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_re_eq_zero_of_isArchCompAt_of_isUnitaryChar
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_godementInner3_mulShift_polyGauss3_continuousOn_and_decay
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_norm_W_diagOne_mul_inv_le_of_iwasawa
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_Wr_mul_abs_cpow_mul_inv_sq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_re_eq_zero_of_isArchCompAt_of_isUnitaryChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_integrable_unfoldedTorusPairIntegrand_jacquetVector3
 
 set_option autoImplicit false
@@ -96,7 +100,7 @@ theorem ae_mem_prod {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
   rw [ae_iff] at hA hB ⊢
   have hsub : {z : α × β | ¬ z ∈ A ×ˢ B} ⊆ {x | ¬ x ∈ A} ×ˢ (univ : Set β) ∪ (univ : Set α) ×ˢ {y | ¬ y ∈ B} := by
     intro z hz
-    simp only [mem_prod, not_and_or, mem_setOf_eq] at hz
+    simp only [mem_prod, not_and_or] at hz
     rcases hz with h | h
     · exact Or.inl ⟨h, mem_univ _⟩
     · exact Or.inr ⟨mem_univ _, h⟩
@@ -112,7 +116,7 @@ theorem volume_fin2_fst_eq_zero : (volume : Measure (Fin 2 → ℝ)) {r | r 0 = 
   have h := (volume_preserving_finTwoArrow ℝ).measure_preimage
     (s := ({0} : Set ℝ) ×ˢ (univ : Set ℝ)) ((measurableSet_singleton 0).prod MeasurableSet.univ).nullMeasurableSet
   have hset : (⇑(MeasurableEquiv.finTwoArrow (α := ℝ))) ⁻¹' (({0} : Set ℝ) ×ˢ univ) = {r : Fin 2 → ℝ | r 0 = 0} := by
-    ext r; simp [MeasurableEquiv.finTwoArrow_apply]
+    ext r; simp
   rw [hset] at h
   rw [h, Measure.volume_eq_prod, Measure.prod_prod, measure_singleton, zero_mul]
 
@@ -124,7 +128,7 @@ theorem volume_fin2_line_eq_zero (c d : ℝ) (hc : c ≠ 0) :
     (s := {z : ℝ × ℝ | c * z.2 - d * z.1 = 0}) hmeas.nullMeasurableSet
   have hset : (⇑(MeasurableEquiv.finTwoArrow (α := ℝ))) ⁻¹' {z : ℝ × ℝ | c * z.2 - d * z.1 = 0} =
       {r : Fin 2 → ℝ | c * r 1 - d * r 0 = 0} := by
-    ext r; simp [MeasurableEquiv.finTwoArrow_apply]
+    ext r; simp
   rw [hset] at h
   rw [h, Measure.volume_eq_prod, Measure.measure_prod_null hmeas]
   refine Filter.Eventually.of_forall fun x => ?_
@@ -145,7 +149,7 @@ theorem volume_setOf_det_eq_zero :
   have hset : (⇑(MeasurableEquiv.finTwoArrow (α := Fin 2 → ℝ))) ⁻¹'
       {z : (Fin 2 → ℝ) × (Fin 2 → ℝ) | z.1 0 * z.2 1 - z.1 1 * z.2 0 = 0} =
       {e : Fin 2 → Fin 2 → ℝ | (Matrix.of e).det = 0} := by
-    ext e; simp [MeasurableEquiv.finTwoArrow_apply, Matrix.det_fin_two]
+    ext e; simp [Matrix.det_fin_two]
   rw [hset] at h
   rw [h, Measure.volume_eq_prod, Measure.measure_prod_null hmeasT]
   have hae : ∀ᵐ r ∂(volume : Measure (Fin 2 → ℝ)), r 0 ≠ 0 := by
@@ -164,7 +168,7 @@ theorem ae_entry_ne_zero (j : Fin 2) : ∀ᵐ e ∂(volume : Measure (Fin 2 → 
   rw [ae_iff]
   have hset : {e : Fin 2 → Fin 2 → ℝ | ¬ e j 0 ≠ 0} = Set.univ.pi (fun i => if i = j then {r : Fin 2 → ℝ | r 0 = 0} else univ) := by
     ext e
-    simp only [mem_setOf_eq, not_not, mem_univ_pi]
+    simp only [mem_setOf_eq, not_not]
     constructor
     · intro h i; by_cases hij : i = j
       · subst hij; simpa
@@ -187,12 +191,12 @@ theorem hadamard_fin_two (e : Matrix (Fin 2) (Fin 2) ℝ) :
   rw [← Real.sqrt_mul (by positivity)]
   apply Real.abs_le_sqrt
   rw [Matrix.det_fin_two]
-  nlinarith [sq_nonneg (e 0 0 * e 0 1 + e 1 0 * e 1 1)]
+  linarith [sq_nonneg (e 0 0 * e 0 1 + e 1 0 * e 1 1)]
 
 theorem inv_row_sq_sum (e : Matrix (Fin 2) (Fin 2) ℝ) (he : e.det ≠ 0) :
     ∑ i, (e⁻¹ 1 i) ^ 2 = (e 0 0 ^ 2 + e 1 0 ^ 2) / e.det ^ 2 := by
   rw [Matrix.inv_def, Ring.inverse_eq_inv', Matrix.adjugate_fin_two]
-  simp [Fin.sum_univ_two, Matrix.smul_apply]
+  simp [Matrix.smul_apply]
   field_simp
   ring
 
@@ -251,7 +255,7 @@ theorem aux_inv_norm_le (x y : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) :
   have hp : 0 < Real.sqrt (x ^ 2 + y ^ 2) := Real.sqrt_pos.mpr (by positivity)
   rw [inv_le_inv₀ hp (Real.sqrt_pos.mpr hxy)]
   apply Real.sqrt_le_sqrt
-  nlinarith [sq_nonneg (|x| - |y|), sq_abs x, sq_abs y, abs_nonneg x, abs_nonneg y]
+  linarith [sq_nonneg (|x| - |y|), sq_abs x, sq_abs y, abs_nonneg x, abs_nonneg y]
 
 theorem aux_rpow_le_one_add_sq_pow (q x : ℝ) (n : ℕ) (hq : 0 ≤ q) (hx : 0 ≤ x) (hxn : x ≤ 2 * n) :
     q ^ x ≤ (1 + q ^ 2) ^ n := by
@@ -302,7 +306,7 @@ theorem integrableOn_rpow_mul_inv_pow (κ : ℝ) (N : ℕ) (hκ : -1 < κ) (hN :
       have hle : ((1 + u ^ 2) ^ N)⁻¹ ≤ u ^ (-(2 * N : ℝ)) := by
         rw [Real.rpow_neg hu0.le, show (2 * N : ℝ) = ((2 * N : ℕ) : ℝ) by push_cast; ring,
           Real.rpow_natCast, pow_mul]
-        exact inv_anti₀ (by positivity) (pow_le_pow_left₀ (by positivity) (by nlinarith) N)
+        exact inv_anti₀ (by positivity) (pow_le_pow_left₀ (by positivity) (by linarith) N)
       calc u ^ κ * ((1 + u ^ 2) ^ N)⁻¹ ≤ u ^ κ * u ^ (-(2 * N : ℝ)) :=
             mul_le_mul_of_nonneg_left hle (Real.rpow_nonneg hu0.le _)
         _ = u ^ (κ - 2 * N) := by rw [← Real.rpow_add hu0]; ring_nf
@@ -356,7 +360,7 @@ theorem Mmaj_nonneg (n : ℕ) (x00 x01 x10 x11 : ℝ) : 0 ≤ Mmaj n x00 x01 x10
 theorem one_add_sq_pow_le (x y : ℝ) (n : ℕ) :
     (1 + (Real.sqrt (x ^ 2 + y ^ 2)) ^ 2) ^ n ≤ (1 + x ^ 2) ^ n * (1 + y ^ 2) ^ n := by
   rw [← mul_pow, Real.sq_sqrt (by positivity)]
-  exact pow_le_pow_left₀ (by positivity) (by nlinarith [one_add_add_le_mul _ _ (sq_nonneg x) (sq_nonneg y)]) n
+  exact pow_le_pow_left₀ (by positivity) (by linarith [one_add_add_le_mul _ _ (sq_nonneg x) (sq_nonneg y)]) n
 
 theorem torus_T1_le (x00 x01 x10 x11 d lam : ℝ) (n : ℕ)
     (h00 : x00 ≠ 0) (h10 : x10 ≠ 0) (hd : 0 < d)
@@ -464,7 +468,7 @@ theorem gauss_le (x00 x01 x10 x11 : ℝ) (A : ℕ) :
 theorem Mmaj_mul_Gmaj (n A : ℕ) (x00 x01 x10 x11 : ℝ) :
     Mmaj n x00 x01 x10 x11 * Gmaj A x00 x01 x10 x11 =
       (phi (-(1/2)) (n + A) x00 * phi 0 (n + A) x01) * (phi (-(1/2)) (n + A) x10 * phi 0 (n + A) x11) := by
-  simp only [phi, Mmaj, Gmaj, Real.rpow_zero, pow_add]; ring
+  simp only [phi, Mmaj, Gmaj, Real.rpow_zero]; ring
 
 theorem key_bound (x00 x01 x10 x11 d lam σ₀ I₁ I₂ ca : ℝ) (n A : ℕ)
     (h00 : x00 ≠ 0) (h10 : x10 ≠ 0) (hd : 0 < d)
@@ -497,8 +501,8 @@ theorem continuousOn_quasiChar (u : ℂ) (a : ZMod 2) :
   · exact (Complex.continuousAt_ofReal_cpow_const |y| u (Or.inr (abs_ne_zero.mpr hy))).comp
       continuous_abs.continuousAt
   · by_cases ha : a = 0
-    · simp only [ha, if_true]; exact continuousAt_const
-    · simp only [ha, if_false]
+    · simp only [ha]; exact continuousAt_const
+    · simp only [ha]
       have hg : Continuous (fun σ : SignType => ((σ : ℝ) : ℂ)) := continuous_of_discreteTopology
       exact hg.continuousAt.comp (continuousAt_sign_of_ne_zero hy)
 
@@ -537,7 +541,7 @@ theorem continuous_diagOne_mul (a : ℝ) : Continuous fun t : ℝ => ArchR.diagO
 theorem det_diagOne_mul_inv (x : ℝ) (e : Matrix (Fin 2) (Fin 2) ℝ) (_he : e.det ≠ 0) :
     (ArchR.diagOne x * e⁻¹).det = x * e.det⁻¹ := by
   rw [Matrix.det_mul, Matrix.det_nonsing_inv, Ring.inverse_eq_inv']
-  simp [ArchR.diagOne, Matrix.det_fin_two_of]
+  simp [ArchR.diagOne]
 
 theorem aesm_of_continuousOn_compl_zero {f : ℝ → ℂ} (hf : ContinuousOn f {t | t ≠ 0}) :
     AEStronglyMeasurable f (volume : Measure ℝ) := by
@@ -725,7 +729,7 @@ theorem psi_section (Wr₀ : ℝ → ℂ) (WD : Matrix (Fin 2) (Fin 2) ℝ → �
     have hn : ‖F t‖ = ‖w₁ t‖ * ‖WD (ArchR.diagOne (a * t) * e⁻¹)‖ := by
       simp only [hF, hw₁, norm_mul]; ring
     have hw12 : ‖w₁ t‖ * |t| ^ (-σ₀) = ‖w₂ t‖ := by
-      simp only [hw₁, hw₂]
+      simp only [hw₂]
       rw [norm_w Wr₀ s t ht, norm_w Wr₀ (s - σ₀) t ht]
       have : ((s - (σ₀ : ℂ)).re - 1 / 2) = (s.re - 1 / 2) + (-σ₀) := by simp; ring
       rw [this, Real.rpow_add (abs_pos.mpr ht)]
@@ -747,7 +751,7 @@ theorem psi_section (Wr₀ : ℝ → ℂ) (WD : Matrix (Fin 2) (Fin 2) ℝ → �
     exact mul_ne_zero (mul_ne_zero ha ht) (inv_ne_zero he)
   have hFm : AEStronglyMeasurable F volume :=
     (hI₁.aestronglyMeasurable.mul hWDt).congr (Filter.Eventually.of_forall fun t => by
-      simp only [hF, Pi.mul_apply]; ring)
+      simp only [Pi.mul_apply]; ring)
 
   set g : ℝ → ℝ := fun t => C₂ * Real.sqrt B ^ (cc + 1) * (‖w₁ t‖ + Me * ‖w₂ t‖) with hg
   have hgI : Integrable g := (hI₁.norm.add (hI₂.norm.const_mul Me)).const_mul _
@@ -1027,7 +1031,7 @@ theorem solution
       ((-1 - P.centralExponent.re - P₂.centralExponent.re) / 2)))
   set z : ℂ := P.centralExponent + P₂.centralExponent + 2 * s with hz
   have hzre : z.re = P.centralExponent.re + P₂.centralExponent.re + 2 * s.re := by
-    simp [hz, Complex.add_re, Complex.mul_re]
+    simp [hz, Complex.mul_re]
   have hκ : -1 < z.re := by rw [hzre]; linarith
   set lam : ℝ := P.centralExponent.re + 2 * s.re with hlam
   have hlam1 : 1 + σ₀ ≤ lam := by rw [hlam]; linarith
@@ -1086,7 +1090,7 @@ theorem solution
       have h := (W4DOM.integrable_prod_phi sgn (fun i j => by
         simp only [hsgn]; split_ifs <;> norm_num) (n + A)).const_mul Kc
       refine h.congr (Filter.Eventually.of_forall fun e => ?_)
-      simp [Fin.prod_univ_two, hsgn]
+      simp [hsgn]
     refine MeasureTheory.Integrable.mono' hg hmeas.norm.integral_prod_right' ?_
     filter_upwards [W4DOM.ae_det_ne_zero, W4DOM.ae_entry_ne_zero 0, W4DOM.ae_entry_ne_zero 1] with e he h00 h10
     rw [Real.norm_of_nonneg (integral_nonneg fun _ => norm_nonneg _)]

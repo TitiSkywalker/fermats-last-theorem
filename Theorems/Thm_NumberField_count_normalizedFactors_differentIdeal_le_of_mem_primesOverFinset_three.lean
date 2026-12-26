@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem NumberField.count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three
     (K : Type) [Field K] [NumberField K] (P : Ideal (NumberField.RingOfIntegers K))

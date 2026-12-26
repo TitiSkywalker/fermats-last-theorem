@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
-import Theorems.Thm_ValuationSubring_exists_ratLocalizedAt_ringHom_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_charP_residueField_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
+public import Theorems.Thm_ValuationSubring_exists_ratLocalizedAt_ringHom_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_charP_residueField_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRLevel_exists_place_residueField_ringHom_comp_eq
 
 set_option autoImplicit false
@@ -74,7 +78,7 @@ private theorem isAlgebraic_residueField {q : ℕ} [Fact q.Prime] (A : Valuation
     have h := hpa
     rw [p.eq_C_content_mul_primPart, map_mul, Polynomial.aeval_C] at h
     rcases mul_eq_zero.mp h with h1 | h1
-    · exact absurd (by simpa [algebraMap_int_eq] using h1) hc
+    · exact absurd (by simpa using h1) hc
     · exact h1
 
   refine ⟨r.map (Int.castRingHom (ZMod q)), ?_, ?_⟩

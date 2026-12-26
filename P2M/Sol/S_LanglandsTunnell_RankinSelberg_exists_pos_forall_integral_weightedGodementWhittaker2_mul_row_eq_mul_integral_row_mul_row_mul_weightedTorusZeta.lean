@@ -1,17 +1,19 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Theorems.Thm_HaarQuotient_integrable_setIntegral_mul_out_and_setIntegral_eq_integral_setIntegral_mul_out
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_HaarQuotient_integrable_setIntegral_mul_out_and_setIntegral_eq_integral_setIntegral_mul_out
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+public import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_pos_forall_integral_weightedGodementWhittaker2_mul_row_eq_mul_integral_row_mul_row_mul_weightedTorusZeta
 
 set_option autoImplicit false
@@ -94,7 +96,7 @@ abbrev unip : Subgroup G := (unipotentGL2Hom (R := HeightOneSpectrum.adicComplet
 theorem coe_unip_eq :
     ((unip p : Subgroup G) : Set G) = {g : G | (g : Mat) 0 0 = 1 ∧ (g : Mat) 1 0 = 0 ∧ (g : Mat) 1 1 = 1} := by
   ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
+  simp only [MonoidHom.mem_range, Set.mem_setOf_eq]
   constructor
   · rintro ⟨x, rfl⟩
     simp [unipotentGL2Hom, unipotentGL2_coe]
@@ -129,7 +131,7 @@ theorem det_unipotentGL2 (x : F) : Matrix.GeneralLinearGroup.det (unipotentGL2 x
 
 theorem row_unipotentGL2_mul (x : F) (g : G) : (((unipotentGL2 x * g : G)) : Mat) 1 = (g : Mat) 1 := by
   funext j
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe]
+  simp [Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe]
 
 theorem continuous_unipotentGL2 : Continuous fun y : F => (unipotentGL2 y : G) := by
   rw [Units.continuous_iff]
@@ -172,7 +174,7 @@ theorem det_diagOne (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) :
 theorem coe_torA_eq :
     ((torA p : Subgroup G) : Set G) = {g : G | (g : Mat) 0 1 = 0 ∧ (g : Mat) 1 0 = 0 ∧ (g : Mat) 1 1 = 1} := by
   ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
+  simp only [MonoidHom.mem_range, Set.mem_setOf_eq]
   constructor
   · rintro ⟨y, rfl⟩
     simp [coe_diagOne]
@@ -198,14 +200,14 @@ theorem torA_eq_diagOne (a : torA p) : (a : G) = diagOne (Matrix.GeneralLinearGr
 theorem row_diagOne_mul (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) (h : G) :
     (((diagOne y * h : G)) : Mat) 1 = (h : Mat) 1 := by
   funext j
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, coe_diagOne]
+  simp [Units.val_mul, Fin.sum_univ_two, coe_diagOne]
 
 theorem continuous_diagOne : Continuous fun y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ => (diagOne y : G) := by
   rw [Units.continuous_iff]
   constructor
   · show Continuous fun y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ => ((diagOne y : G) : Mat)
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [coe_diagOne, Matrix.diagonal] <;>
+    fin_cases i <;> fin_cases j <;> simp [coe_diagOne] <;>
       first | exact continuous_const | exact Units.continuous_val
   · have h : (fun y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ => (((diagOne y : G)⁻¹ : G) : Mat)) =
         fun y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ =>
@@ -456,7 +458,7 @@ theorem adet_diagOne_mul (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) (h : G
 
 theorem row_zero_diagOne_mul (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) (h : G) (j : Fin 2) :
     (((diagOne y * h : G)) : Mat) 0 j = (y : F) * (h : Mat) 0 j := by
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, coe_diagOne]
+  simp [Units.val_mul, Fin.sum_univ_two, coe_diagOne]
 
 scoped instance isMulRightInvariant_mulHaar : (mulHaar p).IsMulRightInvariant := by
   refine ⟨fun y₀ => ?_⟩
@@ -643,7 +645,7 @@ theorem cXi_unipotent_mul (w : G → ℂ) (χ : Fin 2 → ((HeightOneSpectrum.ad
 
 theorem row_zero_unipotentGL2_mul (x : F) (h : G) (j : Fin 2) :
     (((unipotentGL2 x * h : G)) : Mat) 0 j = (h : Mat) 0 j + x * (h : Mat) 1 j := by
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe]
+  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem kXi_unipotent_mul (χ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ)) (Φ₁ : (Fin 2 → F) → ℂ) (wt : WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ) (x : F) (h : G) (t : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) :
     kXi p χ Φ₁ wt (unipotentGL2 x * h) t =
@@ -890,7 +892,7 @@ theorem ae_good (μ₂ : Measure G) [μ₂.IsHaarMeasure]
 
   have hunf := HaarQuotient.lintegral_eq_lintegral_lintegral_mul_out μ₂ (unip p) (isClosed_unip p) μN Γ hΓm
   have hΛq_fin : ∫⁻ q, Λq q ∂(HaarQuotient.measure μ₂ (unip p) μN) ≠ ∞ := by
-    simp only [hΛq, hΛ]
+    simp only [hΛq]
     rw [← hunf]; exact hΓfin
   have hae_q : ∀ᵐ q ∂(HaarQuotient.measure μ₂ (unip p) μN), Λq q < ∞ := ae_lt_top hΛqm hΛq_fin
   have hmeas : HaarQuotient.measure μ₂ (unip p) μN
@@ -993,7 +995,7 @@ theorem mainW :
       (τ.prod μ₂) := hK.swap
   have hFk_eq : (fun q : (HeightOneSpectrum.adicCompletion ℚ p)ˣ × G => kerW p w χ Φ₁ Φ₂ wt s (shear p q).swap) = Fk := by
     funext q
-    simp only [shear_apply, Prod.swap_prod_mk, hFk, hC, hk]
+    simp only [shear_apply, hFk, hC, hk]
     exact kerW_shear p w χ Φ₁ Φ₂ wt s q.1 q.2
   have hFk_int : Integrable Fk (τ.prod μ₂) := by
     rw [← hFk_eq]

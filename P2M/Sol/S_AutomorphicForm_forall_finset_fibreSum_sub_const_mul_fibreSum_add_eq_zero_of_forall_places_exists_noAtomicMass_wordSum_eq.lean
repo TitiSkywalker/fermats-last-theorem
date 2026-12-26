@@ -1,39 +1,28 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
-import Definitions.Def_LocalLanglands_HeckePair
-import Definitions.Def_DedekindDomain_IntegralClosure
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_PlaceTransport
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TwistedGeometricRemainder
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Theorems.Thm_tsum_subtype_eq_zero_of_forall_mem_starAlgebra_adjoin_coord_tsum_mul_eq_of_noAtom
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_NumberField_PlaceTransport
+public import Definitions.Def_AutomorphicForm_TwistedGeometricRemainder
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Theorems.Thm_tsum_subtype_eq_zero_of_forall_mem_starAlgebra_adjoin_coord_tsum_mul_eq_of_noAtom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_forall_finset_fibreSum_sub_const_mul_fibreSum_add_eq_zero_of_forall_places_exists_noAtomicMass_wordSum_eq
 
 set_option autoImplicit false
@@ -129,7 +118,7 @@ theorem mono_zero : mono X T w' cN 0 0 = 1 := by
 
 theorem mono_mul (ks js ks' js' : PK → ℕ) :
     mono X T w' cN ks js * mono X T w' cN ks' js' = mono X T w' cN (ks + ks') (js + js') := by
-  simp only [mono, ← Finset.prod_mul_distrib, Pi.add_apply, pow_add]
+  simp only [mono, ← Finset.prod_mul_distrib, Pi.add_apply]
   exact Finset.prod_congr rfl fun v _ => by ring
 
 noncomputable def V : Submodule ℂ C(X, ℂ) :=
@@ -645,7 +634,7 @@ theorem solution
       (fun y => ∀ k ∈ F, y (rec k) = t (rec k)) bandL)
     by_cases hP : ∀ k ∈ F, (Ψ.1.a (rec k), Ψ.1.b (rec k)) = t (rec k)
     · simp [Set.indicator_apply, hSfib, mass, pos]
-    · simp [hSfib, hP, mass, pos]
+    · simp [hSfib, hP, pos]
   have hKfib : ∀ ξ : Ξ, ∑' π : J2 ξ.1, Sfib.indicator mass (Sum.inr (Sum.inl ⟨ξ, π⟩)) =
       -(c₀ * bandK) * ∑' π : {π : HeckeEigensystem K ℂ // π ∈ CK ξ.1 ∧
         ∀ k ∈ F, ((formalBaseChange K L π).a (rec k), (formalBaseChange K L π).b (rec k)) = t (rec k)},
@@ -662,7 +651,7 @@ theorem solution
     refine Eq.trans (tsum_congr fun n => ?_) (tsum_subtype {n : ℕ | ∀ k ∈ F, E n (rec k) = t (rec k)} e).symm
     by_cases hP : ∀ k ∈ F, E n (rec k) = t (rec k)
     · simp [Set.indicator_apply, hSfib, mass, pos]
-    · simp [hSfib, hP, mass, pos]
+    · simp [hSfib, hP, pos]
   rw [hLfib, Finset.sum_congr rfl (fun ξ _ => hKfib ξ), hEfib,
     Finset.sum_coe_sort Ξ (fun ξ => -(c₀ * bandK) * ∑' π : {π : HeckeEigensystem K ℂ // π ∈ CK ξ ∧
         ∀ k ∈ F, ((formalBaseChange K L π).a (rec k), (formalBaseChange K L π).b (rec k)) = t (rec k)},

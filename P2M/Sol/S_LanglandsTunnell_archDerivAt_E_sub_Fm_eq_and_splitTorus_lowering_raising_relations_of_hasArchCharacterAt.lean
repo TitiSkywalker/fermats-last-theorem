@@ -1,32 +1,19 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Tactic.Module
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_NumberField_AdelicVolume
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_NumberField_AdelicTraceProducer
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_archDerivAt_E_sub_Fm_eq_and_splitTorus_lowering_raising_relations_of_hasArchCharacterAt
 
 set_option autoImplicit false
@@ -105,7 +92,7 @@ private theorem of_rotationArray (θ : ℝ) :
 
 private theorem det_of_rotationArray (θ : ℝ) : (Matrix.of (rotationArray θ)).det ≠ 0 := by
   rw [of_rotationArray, Matrix.det_fin_two_of]
-  nlinarith [Real.cos_sq_add_sin_sq θ]
+  linarith [Real.cos_sq_add_sin_sq θ]
 
 private theorem rotationArray_zero : rotationArray 0 = Matrix.of.symm (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
   ext i j
@@ -132,7 +119,7 @@ private theorem rotation_mem_rowIsometrySubgroup₀ (θ : ℝ) : GL2Real.rotatio
   rw [mem_rowIsometrySubgroup₀_iff]
   have hc : ((GL2Real.rotation θ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
       !![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ] := by
-    simp [GL2Real.rotation, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+    simp [GL2Real.rotation]
   have h1 : Real.cos θ * Real.cos θ - Real.sin θ * -Real.sin θ = 1 := by
     linear_combination Real.cos_sq_add_sin_sq θ
   refine ⟨?_, ?_, ?_⟩
@@ -141,7 +128,7 @@ private theorem rotation_mem_rowIsometrySubgroup₀ (θ : ℝ) : GL2Real.rotatio
   · rw [hc, Matrix.det_fin_two_of, h1, norm_one]
   · intro x y
     rw [hc]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     linear_combination (x ^ 2 + y ^ 2) * Real.cos_sq_add_sin_sq θ
 
@@ -190,13 +177,13 @@ private theorem splitTorusGL2_mul_unipotentGL2 (a x : ℝ) :
     ring
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [splitTorusGL2, unipotentGL2, Matrix.mul_apply, Fin.sum_univ_two, h2a, Real.exp_neg] <;>
+    simp [splitTorusGL2, Matrix.mul_apply, Fin.sum_univ_two, h2a, Real.exp_neg] <;>
     first | done | (field_simp; done) | (field_simp; ring1)
 
 private theorem J_mul_unipotentGL2 (z : ℝ) :
     UpperHalfPlane.J * unipotentGL2 z = unipotentGL2 (-z) * UpperHalfPlane.J := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [unipotentGL2, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem one_mul_unipotentGL2_eq (z : ℝ) :
     (1 : GL (Fin 2) ℝ) * unipotentGL2 z = unipotentGL2 (1 * z) * 1 := by
@@ -268,7 +255,7 @@ private theorem archDerivAt_H_apply_sheetDatum {w : InfinitePlace F} (hw : w.IsR
         • deriv (fun z : ℝ => W (archRealGLAt hw (m * splitTorusGL2 (Real.log z / 2)) * g)) y :=
     h2.deriv
   rw [h3]
-  simp only [mul_zero, Real.exp_zero, mul_one, one_mul, Complex.real_smul]
+  simp only [mul_zero, Real.exp_zero, one_mul, Complex.real_smul]
   push_cast
   ring
 

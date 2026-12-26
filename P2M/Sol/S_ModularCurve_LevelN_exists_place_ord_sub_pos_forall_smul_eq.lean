@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelNFunctionField
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_WLight_levelN_structure_package
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelNFunctionField
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Theorems.Thm_WLight_levelN_structure_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelN_exists_place_ord_sub_pos_forall_smul_eq
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ private abbrev _root_.ModularCurve.LevelN.AnalyticPlaces.ext (F : ℍ → ℂ) :
 
 p2m_export "ModularCurve.LevelN.AnalyticPlaces" "ext"
 theorem ext_apply_coe (F : ℍ → ℂ) (τ : ℍ) : ext F τ = F τ := by
-  simp [ext, ofComplex_apply]
+  simp [ofComplex_apply]
 
 theorem analyticOnNhd_ext {F : ℍ → ℂ} (hF : F ∈ ring N) :
     AnalyticOnNhd ℂ (ext F) upperHalfPlaneSet := by
@@ -98,7 +103,7 @@ theorem ordAt_one (τ₀ : ℍ) : ordAt τ₀ (1 : ℍ → ℂ) = 0 := by
   have : analyticOrderAt (ext (1 : ℍ → ℂ)) τ₀ = 0 := by
     rw [analyticOrderAt_eq_zero]
     right
-    simp [ext]
+    simp
   rw [this]
   rfl
 
@@ -253,7 +258,7 @@ theorem nontrivial_valueGroup (τ₀ : ℍ) :
   · exact MonoidWithZeroHom.mem_valueGroup _ ⟨_, rfl⟩
   · intro h
     have h' := congrArg (fun u : (WithZero (Multiplicative ℤ))ˣ => (u : WithZero (Multiplicative ℤ))) h
-    simp only [Units.val_mk0, Units.val_one] at h'
+    simp only [Units.val_one] at h'
     exact (ordValuationK_jSub_lt_one N K τ₀).ne h'
 
 def analyticPlace (τ₀ : ℍ) : AlgebraicCurve.Place ℂ K :=
@@ -322,7 +327,7 @@ theorem moeb_denom_ne_zero (δ : SL(2, ℤ)) (τ : ℍ) :
   intro h
   have him := congrArg Complex.im h
   simp only [Complex.add_im, Complex.mul_im, Complex.intCast_re, Complex.intCast_im, zero_mul,
-    add_zero, Complex.zero_im] at him
+    add_zero] at him
 
   have hc : ((δ 1 0 : ℤ) : ℝ) = 0 := by
     rcases mul_eq_zero.mp him with h1 | h1
@@ -373,7 +378,7 @@ theorem ext_comp_smul_eventuallyEq (δ : SL(2, ℤ)) (F : ℍ → ℂ) (τ₀ : 
     ext (fun τ : ℍ => F (δ • τ)) =ᶠ[𝓝 (τ₀ : ℂ)] (ext F ∘ moeb δ) := by
   filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ₀.im_pos] with z hz
   have hz' : 0 < z.im := hz
-  simp only [ext, Function.comp_apply, ofComplex_apply_of_im_pos hz']
+  simp only [Function.comp_apply, ofComplex_apply_of_im_pos hz']
   have hmem : 0 < (moeb δ z).im := by
     have := (δ • (⟨z, hz'⟩ : ℍ)).im_pos
     rwa [show ((δ • (⟨z, hz'⟩ : ℍ) : ℍ).im) = (moeb δ z).im by
@@ -381,7 +386,7 @@ theorem ext_comp_smul_eventuallyEq (δ : SL(2, ℤ)) (F : ℍ → ℂ) (τ₀ : 
   rw [ofComplex_apply_of_im_pos hmem]
   congr 1
   ext1
-  simpa using coe_smul_eq_moeb δ ⟨z, hz'⟩
+  exact coe_smul_eq_moeb δ ⟨z, hz'⟩
 
 omit [NeZero N] in
 

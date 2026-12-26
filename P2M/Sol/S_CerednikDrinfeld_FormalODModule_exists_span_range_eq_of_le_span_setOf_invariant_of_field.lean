@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_eq_sum_subst_mul_and_subst_eq_zero_of_invariant
-import Theorems.Thm_IsLocalRing_exists_card_le_two_and_span_image_eq_maximalIdeal_of_basis_mvPowerSeries
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_fin_of_isNoetherianRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_eq_sum_subst_mul_and_subst_eq_zero_of_invariant
+public import Theorems.Thm_IsLocalRing_exists_card_le_two_and_span_image_eq_maximalIdeal_of_basis_mvPowerSeries
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_fin_of_isNoetherianRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_span_range_eq_of_le_span_setOf_invariant_of_field
 
 set_option autoImplicit false
@@ -189,7 +194,7 @@ theorem solution
     · intro hr h0
       obtain ⟨r', hr'⟩ := hr.exists_right_inv
       have := congrArg (fun z : R => constantCoeff (z : A)) hr'
-      simp only [Subalgebra.coe_mul, map_mul, h0, zero_mul, Subalgebra.coe_one, map_one] at this
+      simp only [Subalgebra.coe_mul, map_mul, h0, zero_mul, map_one] at this
       exact zero_ne_one this
     · intro h
       obtain ⟨c, rfl⟩ := hθr_surj r

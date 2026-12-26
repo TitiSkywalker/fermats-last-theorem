@@ -1,18 +1,15 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_M4aHerbrand_AdeleBaseChange
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_eq_comp_idelicNorm_of_forall_under_notMem_uniformizerIdele_eq_pow_inertiaDeg
-import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
-import Theorems.Thm_M4aHerbrand_exists_idelicNorm_uniformizerIdele_eq_pow_inertiaDeg_mul_localUnit
-import Theorems.Thm_NumberField_TateGlobal_localChar_mul_comp_idelicNorm_genuineBaseChange
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_eq_comp_idelicNorm_of_forall_under_notMem_uniformizerIdele_eq_pow_inertiaDeg
+public import Theorems.Thm_NumberField_TateGlobal_localChar_mul_comp_idelicNorm_genuineBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_not_exists_eq_pow_inertiaDeg_mul_comp_idelicNorm_of_not_exists
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -91,7 +88,7 @@ private theorem norm_unit_mem_and_inv_mem (p : HeightOneSpectrum (𝓞 ℚ)) (w 
       (((Units.map (Algebra.norm (p.adicCompletion ℚ)) t)⁻¹ : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) ∈
         p.adicCompletionIntegers ℚ := by
   refine ⟨?_, ?_⟩
-  · simpa only [Units.coe_map, MonoidHom.coe_coe] using norm_mem_adicCompletionIntegers K p w t ht
+  · simpa only [Units.coe_map] using norm_mem_adicCompletionIntegers K p w t ht
   · rw [← map_inv]
     simpa only [Units.coe_map, MonoidHom.coe_coe] using norm_mem_adicCompletionIntegers K p w _ ht'
 
@@ -105,8 +102,7 @@ private theorem isUnramifiedCharAt_comp_idelicNorm {K : Type} [Field K] [NumberF
   intro t ht ht'
   let w : p.Extension (𝓞 K) := ⟨𝔓, h𝔓⟩
   have key := DFunLike.congr_fun (localChar_mul_comp_idelicNorm_genuineBaseChange ℚ K 1 χ p w) t
-  simp only [localChar_apply, MonoidHom.mul_apply, MonoidHom.one_apply, one_mul,
-    MonoidHom.comp_apply] at key
+  simp only [localChar_apply, MonoidHom.mul_apply, MonoidHom.one_apply, one_mul] at key
   obtain ⟨h₁, h₂⟩ := norm_unit_mem_and_inv_mem K p w t ht ht'
   exact key.trans (hχp _ h₁ h₂)
 

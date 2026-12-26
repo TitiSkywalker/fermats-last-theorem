@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import Theorems.Thm_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant
-import Theorems.Thm_ModularForm_levelOne_weight_four_qCoeff_one
-import Theorems.Thm_ModularForm_levelOne_weight_six_qCoeff_one
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
+public import Theorems.Thm_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant
+public import Theorems.Thm_ModularForm_levelOne_weight_four_qCoeff_one
+public import Theorems.Thm_ModularForm_levelOne_weight_six_qCoeff_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_analyticOrderAt_le_of_isIntegral_adjoin_jqModC_pow
 
 p2m_open "UpperHalfPlane ModularCurve~coeffEmb_jq"
@@ -24,10 +28,10 @@ def Nice (f : ℍ → ℂ) : Prop :=
   Function.Periodic (f ∘ ofComplex) 1 ∧ MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f ∧ IsBoundedAtImInfty f
 
 theorem Nice.mul {f g : ℍ → ℂ} (hf : Nice f) (hg : Nice g) : Nice (f * g) :=
-  ⟨by simpa [Function.comp_def] using hf.1.mul hg.1, hf.2.1.mul hg.2.1, hf.2.2.mul hg.2.2⟩
+  ⟨by simpa using hf.1.mul hg.1, hf.2.1.mul hg.2.1, hf.2.2.mul hg.2.2⟩
 
 theorem Nice.add {f g : ℍ → ℂ} (hf : Nice f) (hg : Nice g) : Nice (f + g) :=
-  ⟨by simpa [Function.comp_def] using hf.1.add hg.1, hf.2.1.add hg.2.1, hf.2.2.add hg.2.2⟩
+  ⟨by simpa using hf.1.add hg.1, hf.2.1.add hg.2.1, hf.2.2.add hg.2.2⟩
 
 theorem Nice.const (c : ℂ) : Nice (fun _ => c) :=
   ⟨fun _ => rfl, mdifferentiable_const, Filter.const_boundedAtFilter _ _⟩
@@ -97,7 +101,7 @@ theorem nice_of_modularForm {F : Type*} {Γ : Subgroup (GL (Fin 2) ℝ)} {k : �
     [ModularFormClass F Γ k] (f : F) (h1 : (1 : ℝ) ∈ Γ.strictPeriods) : Nice (f : ℍ → ℂ) := by
   haveI : Fact (IsCusp OnePoint.infty Γ) := ⟨Subgroup.isCusp_of_mem_strictPeriods one_pos h1⟩
   refine ⟨?_, ModularFormClass.holo f, ModularFormClass.bdd_at_infty f⟩
-  simpa using SlashInvariantFormClass.periodic_comp_ofComplex (h := 1) f h1
+  exact SlashInvariantFormClass.periodic_comp_ofComplex (h := 1) f h1
 
 def ofMF {F : Type*} {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} [FunLike F ℍ ℂ]
     [ModularFormClass F Γ k] (f : F) (h1 : (1 : ℝ) ∈ Γ.strictPeriods) : 𝒩 :=
@@ -228,7 +232,7 @@ theorem order_le_of_identity {p q d₁ d : ℂ → ℂ} {n : ℕ} {C : ℕ → �
 
   have hL : analyticOrderAt (p ^ (6 * n) * d₁) z = ((6 * n * k : ℕ) : ℕ∞) := by
     rw [analyticOrderAt_mul (hp.pow _) hd₁, analyticOrderAt_pow hp, ← hk, hd₁_ord]
-    simp only [nsmul_eq_mul, add_zero]
+    simp only [nsmul_eq_mul]
     push_cast
     ring
 
@@ -262,7 +266,7 @@ theorem order_le_of_identity {p q d₁ d : ℂ → ℂ} {n : ℕ} {C : ℕ → �
       exact_mod_cast (show 6 * n * k + 6 ≤ 6 * i * k + 6 * (n - i) * (k + 1) by
         obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_lt hin
         rw [show i + j + 1 - i = j + 1 by omega]
-        nlinarith)
+        linarith)
     calc ((6 * n * k + 6 : ℕ) : ℕ∞)
         ≤ (6 * i) • (k : ℕ∞) + ((6 * (n - i) * (k + 1) : ℕ) : ℕ∞) := h2
       _ ≤ (6 * i) • (k : ℕ∞) + (n - i) • (6 • analyticOrderAt q z) := add_le_add le_rfl h1
@@ -374,7 +378,7 @@ theorem core (w : ℕ) (𝔤 𝔥 : 𝒩) (X : LaurentSeries ℂ) (hX : X * ψ �
     rw [hE, hpev, mul_zero, map_zero]
 
   have hC := congrArg toC hE0
-  simp only [E, map_add, map_sum, map_mul, map_pow, map_zero] at hC
+  simp only [E, map_add, map_sum, map_mul, map_zero] at hC
   exact order_le_of_identity (analyticAt_toC P τ) (analyticAt_toC Q τ) ((analyticAt_toC 𝔡 τ).pow m)
     ((analyticAt_toC 𝔡 τ).pow w) (fun i _ => analyticAt_toC (Cn i) τ)
     (by rw [Pi.pow_apply, toC𝔡_apply]; exact pow_ne_zero _ (ModularForm.discriminant_ne_zero τ))

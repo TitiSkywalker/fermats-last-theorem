@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_PadicInt_exists_eq_one_add_prime_pow_mul_pow
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_PadicInt_exists_eq_one_add_prime_pow_mul_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Padic_exists_eq_prime_pow_mul_one_add_prime_pow_mul_pow
 
 open Polynomial
@@ -53,7 +58,7 @@ theorem solution {p : ℕ} [hp : Fact p.Prime]
   have hz_field : u = (1 + p : ℚ_[p]) ^ j * ((z : ℚ_[p])) ^ p := by
     have := congrArg (fun t : ℤ_[p] => (t : ℚ_[p])) hz
     push_cast at this
-    simpa [huInt_def] using this
+    simpa using this
   have hz0 : (z : ℚ_[p]) ≠ 0 := by
     intro h
     apply hu0

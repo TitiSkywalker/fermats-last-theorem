@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ThetaGroup
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_RiemannForm_thetaGroup_exists_iso_pullback_translation_of_injOn_pt_of_range_pt_eq_torsion
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_ThetaGroup
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_RiemannForm_thetaGroup_exists_iso_pullback_translation_of_injOn_pt_of_range_pt_eq_torsion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

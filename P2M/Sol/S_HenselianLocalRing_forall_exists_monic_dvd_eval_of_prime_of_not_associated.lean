@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_HenselianLocalRing_moduleFinite_localizationAtPrime_of_moduleFinite
-import Theorems.Thm_IsLocalRing_exists_forall_sub_sum_mem_span_pair_of_prime_of_not_associated
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HenselianLocalRing_moduleFinite_localizationAtPrime_of_moduleFinite
+public import Theorems.Thm_IsLocalRing_exists_forall_sub_sum_mem_span_pair_of_prime_of_not_associated
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HenselianLocalRing_forall_exists_monic_dvd_eval_of_prime_of_not_associated
 
 set_option autoImplicit false

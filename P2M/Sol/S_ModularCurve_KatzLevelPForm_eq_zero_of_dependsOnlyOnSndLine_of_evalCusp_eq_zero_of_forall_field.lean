@@ -1,20 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularForm_KatzLevelOne
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_KatzLevelPUniversal
-import Definitions.Def_ModularCurve_KatzLevelPClassifyingMaps
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_TensorProduct_eq_zero_of_forall_lTensor_eq_zero_of_field
-import Theorems.Thm_ModularCurve_LevelP_flat_univBasisRing_vcRing_borelRing
-import Theorems.Thm_ModularCurve_LevelP_isLevelPStructure_borelDataPrime
-import Theorems.Thm_WeierstrassCurve_eval_prePsi_Phi_div_PsiSq_eq_zero_of_eval_prePsi_eq_zero
-import Theorems.Thm_ModularCurve_cuspData_map_coeffMap
-import Theorems.Thm_ModularCurve_map_coeffMap_tateLaurent
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_isUnit_indepElt_tateBase_tateToricPoint_nonToricPoint
-import Theorems.Thm_ModularCurve_isUnit_indepElt_symm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_KatzLevelOne
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularCurve_KatzLevelPUniversal
+public import Definitions.Def_ModularCurve_KatzLevelPClassifyingMaps
+public import Theorems.Thm_TensorProduct_eq_zero_of_forall_lTensor_eq_zero_of_field
+public import Theorems.Thm_ModularCurve_LevelP_flat_univBasisRing_vcRing_borelRing
+public import Theorems.Thm_ModularCurve_LevelP_isLevelPStructure_borelDataPrime
+public import Theorems.Thm_ModularCurve_cuspData_map_coeffMap
+public import Theorems.Thm_ModularCurve_map_coeffMap_tateLaurent
+public import Theorems.Thm_ModularCurve_coeffMap_qExpand
+public import Theorems.Thm_ModularCurve_isUnit_indepElt_tateBase_tateToricPoint_nonToricPoint
+public import Theorems.Thm_ModularCurve_isUnit_indepElt_symm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_KatzLevelPForm_eq_zero_of_dependsOnlyOnSndLine_of_evalCusp_eq_zero_of_forall_field
 attribute [-instance] WeierstrassCurve.Generic.isElliptic_curve WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-simp] WeierstrassCurve.Generic.poly_map_classify WeierstrassCurve.Generic.poly_a₆ WeierstrassCurve.Generic.poly_a₁ WeierstrassCurve.Generic.classify_X WeierstrassCurve.Generic.coeffs_two WeierstrassCurve.Generic.coeffs_one WeierstrassCurve.Generic.curve_a₄ WeierstrassCurve.Generic.coeffs_three WeierstrassCurve.Generic.poly_a₄ WeierstrassCurve.Generic.poly_a₃ WeierstrassCurve.Generic.poly_a₂ WeierstrassCurve.Generic.coeffs_zero WeierstrassCurve.Generic.curve_a₂ WeierstrassCurve.Generic.coeffs_four WeierstrassCurve.Generic.curve_a₆ WeierstrassCurve.Generic.curve_a₁ WeierstrassCurve.Generic.curve_a₃ WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four WeierstrassCurve.Universal.coeff_halveX WeierstrassCurve.Universal.specialize_X_three WeierstrassCurve.Universal.specialize_X_zero compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one
@@ -182,7 +185,7 @@ theorem eval_Φ_variableChange_succ (k : ℕ) :
     rw [eval_Ψ₂Sq_variableChange, show j + j + 1 = 2 * j + 1 by ring, eval_preΨ'_odd,
       show j + j + 2 = 2 * j + 2 by ring, eval_preΨ'_even]
     rcases j with _ | j
-    · simp only [mul_zero, zero_add, preΨ'_zero, eval_zero]
+    · simp only [zero_add, preΨ'_zero, eval_zero]
       ring
     · rw [show j + 1 + (j + 1) = 2 * j + 2 by ring, eval_preΨ'_even]
       ring

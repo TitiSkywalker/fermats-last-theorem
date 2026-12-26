@@ -1,9 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.Complex.RealDeriv
-import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_one_add_sq_cpow_neg_eq_GammaReal_div
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+public import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_one_add_sq_cpow_neg_eq_GammaReal_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalIntertwining_integral_sub_I_div_sqrt_one_add_sq_zpow_mul_cpow_neg_eq_GammaReal
 
 set_option autoImplicit false
@@ -67,7 +69,7 @@ private theorem norm_sub_I (x : ℝ) : ‖(x : ℂ) - I‖ = rad x := by
   have h : ‖(x : ℂ) - I‖ ^ 2 = 1 + x ^ 2 := by
     rw [Complex.sq_norm, Complex.normSq_apply]
     simp only [Complex.sub_re, Complex.ofReal_re, Complex.I_re, sub_zero, Complex.sub_im,
-      Complex.ofReal_im, Complex.I_im, zero_sub]
+      Complex.ofReal_im, Complex.I_im]
     ring
   rw [← Real.sqrt_sq (norm_nonneg ((x : ℂ) - I)), h]
   rfl
@@ -185,7 +187,7 @@ private theorem tendsto_phase_zpow_mul_Q_atBot (k : ℤ) {c : ℂ} (hc : 0 < c.r
   have h1 : Tendsto (fun x : ℝ => 1 + x ^ 2) atBot atTop := by
     have : Tendsto (fun x : ℝ => 1 + (-x) ^ 2) atBot atTop :=
       (tendsto_atTop_add_const_left _ _ (tendsto_pow_atTop two_ne_zero)).comp tendsto_neg_atBot_atTop
-    simpa [neg_sq] using this
+    simpa using this
   have h2 : Tendsto (fun t : ℝ => t ^ (-c.re)) atTop (𝓝 0) := tendsto_rpow_neg_atTop hc
   have h3 := h2.comp h1
   refine h3.congr fun x => ?_
@@ -195,7 +197,7 @@ private theorem tendsto_phase_zpow_mul_Q_atBot (k : ℤ) {c : ℂ} (hc : 0 < c.r
 private theorem hasDerivAt_phase (x : ℝ) : HasDerivAt phase (I * phase x / base x) x := by
   have hN : HasDerivAt (fun y : ℝ => (y : ℂ) - I) 1 x := by
     have h := (hasDerivAt_id x).ofReal_comp
-    simpa using h.sub_const I
+    exact h.sub_const I
   have hsq : HasDerivAt (fun y : ℝ => 1 + y ^ 2) (2 * x) x := by
     have h := (hasDerivAt_pow 2 x).const_add 1
     simpa using h
@@ -370,7 +372,7 @@ private theorem RHS_step (k : ℕ) {s : ℂ} (hs : 0 < s.re) :
     ·
       subst hn0
       have hsk : s - (k : ℂ) / 2 = 0 := by
-        simp only [Nat.cast_zero, mul_zero, neg_zero] at hn
+        simp only [Nat.cast_zero, neg_zero] at hn
         linear_combination hn / 2
       rw [hsk]
       simp

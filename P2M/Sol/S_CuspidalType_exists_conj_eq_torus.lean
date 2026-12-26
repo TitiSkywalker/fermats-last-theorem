@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_exists_conj_eq_torus
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ theorem exists_conj_eq_companion (A : Matrix (Fin 2) (Fin 2) F) (hA : ∀ x : F,
   have h10 := entry_one_zero_ne_zero A hA
 
   let Pm : Matrix (Fin 2) (Fin 2) F := !![1, A 0 0; 0, A 1 0]
-  have hdet : Pm.det = A 1 0 := by simp [Pm, Matrix.det_fin_two]
+  have hdet : Pm.det = A 1 0 := by simp [Pm]
   have hdet' : Pm.det ≠ 0 := hdet ▸ h10
   let P : GL (Fin 2) F := Matrix.GeneralLinearGroup.mkOfDetNeZero Pm hdet'
   refine ⟨P, ?_⟩
@@ -39,7 +45,7 @@ theorem exists_conj_eq_companion (A : Matrix (Fin 2) (Fin 2) F) (hA : ∀ x : F,
   have key : A * Pm = Pm * !![0, -A.det; 1, A.trace] := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Pm, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
+      simp [Pm, Matrix.mul_apply, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
   rw [hP, Matrix.mul_assoc, key, ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hdet'), Matrix.one_mul]
 
 theorem exists_conj_eq_of_charpoly_eq (g T : GL (Fin 2) F)

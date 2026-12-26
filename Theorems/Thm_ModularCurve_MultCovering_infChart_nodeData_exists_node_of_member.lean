@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_MultCoveringFamily
-import P2M.Util
-import P2M.Sol.S_ModularCurve_MultCovering_infChart_nodeData_exists_node_of_member
+module
+public import Definitions.Def_ModularCurve_MultCoveringFamily
+public import P2M.Sol.S_ModularCurve_MultCovering_infChart_nodeData_exists_node_of_member
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring
 
 set_option autoImplicit false

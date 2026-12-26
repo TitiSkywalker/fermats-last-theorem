@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_finset_forall_isTwistedSectionFnOn_indicator_semiLocalIntegralSet_of_isTwistedSectionFnOn_baseChange
 
 set_option autoImplicit false
@@ -136,7 +142,7 @@ theorem coe_semiLocalSubring (v : HeightOneSpectrum (𝓞 K)) :
     (semiLocalSubring (K := K) (L := L) v : Set (SL K L v)) = semiLocalIntegers K L v := by
   ext x
   simp only [semiLocalSubring, RingHom.coe_range, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-    semiLocalIntegers, Set.mem_range]
+    semiLocalIntegers]
 
 theorem mul_mem_semiLocalIntegralSet (v : HeightOneSpectrum (𝓞 K)) {g h : Gsl K L v}
     (hg : g ∈ semiLocalIntegralSet K L v) (hh : h ∈ semiLocalIntegralSet K L v) :
@@ -333,7 +339,7 @@ theorem matrix_eq_of_arch_fin_eq {M N : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 
   ext i j
   have hw₁ := congrFun (congrFun h₁ i) j
   have hw₂ := congrFun (congrFun h₂ i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
+  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply] at hw₁ hw₂
   exact Prod.ext hw₁ hw₂
 
 def pairMat (a : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing L)) (b : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 L) L)) :
@@ -580,9 +586,9 @@ theorem mul_comm_of_mem_centralizer {γ : GL (Fin 2) A} (hγ : AutomorphicForm.I
     rw [Matrix.trace_fin_two, Matrix.det_fin_two] at hu
     linear_combination hu
   have hsX : (s : Matrix (Fin 2) (Fin 2) A) * g = g * s := by
-    simpa [hg] using congrArg Units.val hs
+    simpa using congrArg Units.val hs
   have htX : (t : Matrix (Fin 2) (Fin 2) A) * g = g * t := by
-    simpa [hg] using congrArg Units.val ht
+    simpa using congrArg Units.val ht
   obtain ⟨a1, a2, a3⟩ := entries_of_commute g s hsX u hu'
   obtain ⟨b1, b2, b3⟩ := entries_of_commute g t htX u hu'
   set X : Matrix (Fin 2) (Fin 2) A := (s : Matrix (Fin 2) (Fin 2) A)
@@ -614,7 +620,7 @@ theorem sigmaTensor_iterate (k : ℕ) (y : L ⊗[K] A) :
       Algebra.TensorProduct.map (σ ^ k).toAlgHom (AlgHom.id K A) y := by
   induction k generalizing y with
   | zero =>
-      simp only [Function.iterate_zero, id_eq, pow_zero]
+      simp only [Function.iterate_zero, id_eq]
       induction y using TensorProduct.induction_on with
       | zero => simp
       | tmul a b => simp [Algebra.TensorProduct.map_tmul]
@@ -624,7 +630,7 @@ theorem sigmaTensor_iterate (k : ℕ) (y : L ⊗[K] A) :
       induction y using TensorProduct.induction_on with
       | zero => simp
       | tmul a b =>
-          simp [AutomorphicForm.sigmaTensor, Algebra.TensorProduct.map_tmul, pow_succ',
+          simp [AutomorphicForm.sigmaTensor, pow_succ',
             AlgEquiv.mul_apply]
       | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
 
@@ -646,7 +652,7 @@ theorem sigmaGL_iterate_finrank (hσ : σ ^ Module.finrank K L = 1) (x : GL (Fin
   rw [hentry, sigmaTensor_iterate, hσ]
   induction (x i j) using TensorProduct.induction_on with
   | zero => simp
-  | tmul a b => simp [Algebra.TensorProduct.map_tmul]
+  | tmul a b => simp
   | add x y hx hy => rw [map_add, hx, hy]
 
 omit [NumberField K] [NumberField L] in

@@ -1,8 +1,13 @@
-import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Theorems.Thm_AlgebraicCurve_Place_taylorRem_eq_mul_inv_pow_of_forall_taylorCoeff_eq_zero
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Theorems.Thm_AlgebraicCurve_Place_taylorRem_eq_mul_inv_pow_of_forall_taylorCoeff_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_forall_lt_taylorCoeff_eq_zero_iff_le_ord
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ theorem evalAt_eq_zero_of_ord_pos (v : Place K F) {g : F} (hg0 : g ≠ 0) (hpos 
     change v.ord g = 0 at this
     omega
   have hres : residue v.toValuationSubring ⟨g, hmem⟩ = 0 :=
-    (residue_eq_zero_iff _).mpr (by simpa [mem_nonunits_iff] using hnu)
+    (residue_eq_zero_iff _).mpr (by simpa using hnu)
   rw [v.evalAt_of_mem hmem, hres, ← map_zero (algebraMap K v.ResidueField), v.residueInv_algebraMap]
 
 theorem ord_mul_inv_pow (v : Place K F) {t f : F} (ht0 : t ≠ 0) (hf0 : f ≠ 0) (ht : v.ord t = 1)
@@ -40,7 +45,7 @@ theorem solution
     (v : Place K F) (hv : v.IsRational) {t : F} (ht : v.ord t = 1) {f : F}
     (hf : f ∈ v.toValuationSubring) (hf0 : f ≠ 0) (e : ℕ) :
     (∀ q, q < e → taylorCoeff v t q f = 0) ↔ (e : ℤ) ≤ v.ord f := by
-  have ht0 : t ≠ 0 := by rintro rfl; simp [Place.ord_zero] at ht
+  have ht0 : t ≠ 0 := by rintro rfl; simp at ht
   have hford : 0 ≤ v.ord f :=
     ((v.adicValuation_le_one_iff).mp (v.adicValuation_le_one_of_mem hf)).resolve_left hf0
   induction e with

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_AdmissibleAlgebra_forall_pow_smul_mem_range_rTensor_of_flat
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ theorem pow_smul_eq_zero_of_flat_of_forall
     rw [← sub_eq_zero]
     apply hinj1
     rw [smul_sub, sub_eq_zero]
-    simpa using hqq'
+    exact hqq'
   rw [LinearMap.rTensor_smul, LinearMap.rTensor_id] at hinjS
   have hinjk : ∀ (m : ℕ) (y : (Q ⧸ T) ⊗[B] S), t ^ m • y = 0 → y = 0 := by
     intro m
@@ -42,7 +48,7 @@ theorem pow_smul_eq_zero_of_flat_of_forall
       rw [pow_succ', mul_smul] at hy
       have key : (t • (LinearMap.id : (Q ⧸ T) ⊗[B] S →ₗ[B] (Q ⧸ T) ⊗[B] S)) (t ^ m • y) =
           (t • (LinearMap.id : (Q ⧸ T) ⊗[B] S →ₗ[B] (Q ⧸ T) ⊗[B] S)) 0 := by
-        simp only [LinearMap.smul_apply, LinearMap.id_apply, smul_zero]
+        simp only [LinearMap.smul_apply, LinearMap.id_apply]
         exact hy
       exact ih y (hinjS key)
 

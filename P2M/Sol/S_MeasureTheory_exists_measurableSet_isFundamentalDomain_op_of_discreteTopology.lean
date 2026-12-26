@@ -1,8 +1,11 @@
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Bases
-import P2M.Util
+module
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_measurableSet_isFundamentalDomain_op_of_discreteTopology
 
 set_option autoImplicit false
@@ -18,7 +21,7 @@ theorem exists_open_inv_mul_subset {W : Set G} (hW : W ∈ 𝓝 (1 : G)) :
   obtain ⟨V₁, hV₁o, hV₁1, hV₁⟩ := exists_open_nhds_one_split hW
   refine ⟨V₁ ∩ V₁⁻¹, hV₁o.inter hV₁o.inv, ⟨hV₁1, by simpa using hV₁1⟩, ?_⟩
   rintro v ⟨hv, -⟩ w ⟨-, hw⟩
-  exact hV₁ _ (by simpa using hw) _ hv
+  exact hV₁ _ (hw) _ hv
 
 variable [SecondCountableTopology G]
 

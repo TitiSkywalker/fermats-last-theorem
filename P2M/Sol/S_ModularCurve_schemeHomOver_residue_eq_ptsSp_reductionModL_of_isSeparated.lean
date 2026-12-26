@@ -1,11 +1,13 @@
-import Definitions.Def_ModularCurve_JZeroNeronTorsionSheafV4
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_ModularCurve_ReductionOfPointsAgreesModL
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroNeronTorsionSheafV4
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_ModularCurve_ReductionOfPointsAgreesModL
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_schemeHomOver_residue_eq_ptsSp_reductionModL_of_isSeparated
 
 set_option autoImplicit false

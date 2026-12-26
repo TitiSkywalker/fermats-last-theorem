@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SmoothCuspRealization
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_isHeckeCosetEigenfunctionAt_finTranslateSum_of_levelOne_invariant
 
 set_option autoImplicit false
@@ -43,7 +48,7 @@ theorem mem_finiteLevelOne_iff_forall {N : Ideal (𝓞 F)} (g : GL (Fin 2) (Fini
     g ∈ finiteLevelOne (𝓞 F) F N ↔
       ∀ ℓ : HeightOneSpectrum (𝓞 F), finComponent (𝓞 F) F ℓ g ∈ localLevelOne (𝓞 F) F ℓ N := by
   rw [mem_finiteLevelOne_iff, isLevelOneMatrix_iff_forall, isLevelOneMatrix_iff_forall]
-  simp only [mem_localLevelOne_iff, ← map_inv, coe_finComponent]
+  simp only [mem_localLevelOne_iff, coe_finComponent]
   exact ⟨fun h ℓ => ⟨h.1 ℓ, h.2 ℓ⟩, fun h => ⟨fun ℓ => (h ℓ).1, fun ℓ => (h ℓ).2⟩⟩
 
 private theorem _root_.HeckeLocalitySol.mem_U_iff {N : Ideal (𝓞 F)} (g : AdelicGL2 (𝓞 F) F) :

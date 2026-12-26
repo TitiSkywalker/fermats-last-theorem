@@ -1,5 +1,10 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -160,7 +165,7 @@ theorem isGL3PsiWhittakerFn_coefficientFn {χ : Fin 3 → ((v.adicCompletion ℚ
   have hfun : gl3AmbientRightTranslate (R := ℂ) (upperUnipotent3 x y z * g) (f : LocalGL3 v → ℂ)
       = gl3AmbientRightTranslate (R := ℂ) (upperUnipotent3 x y z) (gl3AmbientRightTranslate (R := ℂ) g f) := by
     funext h
-    simp [gl3AmbientRightTranslate, mul_assoc]
+    simp [mul_assoc]
   have hsub : (⟨_, rightTranslate_mem_principalSeries3 f.2 (upperUnipotent3 x y z * g)⟩ : ↥(principalSeries3 v χ))
       = ⟨_, rightTranslate_mem_principalSeries3 (rightTranslate_mem_principalSeries3 f.2 g) (upperUnipotent3 x y z)⟩ :=
     Subtype.ext hfun
@@ -201,7 +206,7 @@ theorem gl3Entry_upperUnipotent3_mul_one (x y z : v.adicCompletion ℚ) (g : Loc
 
 theorem gl3Entry_diagonal3_mul (a : Fin 3 → (v.adicCompletion ℚ)ˣ) (g : LocalGL3 v) (i j : Fin 3) :
     gl3Entry v (diagonal3 v a * g) i j = (a i : v.adicCompletion ℚ) * gl3Entry v g i j := by
-  simp [gl3Entry, diagonal3_coe, Matrix.diagonal_mul]
+  simp [gl3Entry, diagonal3_coe]
 
 theorem cornerEntry_upperUnipotent3_mul (x y z : v.adicCompletion ℚ) (g : LocalGL3 v) :
     cornerEntry v (upperUnipotent3 x y z * g) = cornerEntry v g :=
@@ -361,10 +366,9 @@ theorem antidiagonal3_mem_cellCutoff : antidiagonal3 v ∈ cellCutoff v := by
 
 theorem cellValue_antidiagonal3 (χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) :
     cellValue v χ (antidiagonal3 v) = (χ 0 1 : ℂ) * (χ 1 (-1) : ℂ) * (χ 2 1 : ℂ) := by
-  have h1 : charExt (χ 1) (-1 : v.adicCompletion ℚ) = (χ 1 (-1) : ℂ) := by
-    simpa using charExt_coe_units (χ 1) (-1)
-  have h0 : charExt (χ 0) (1 : v.adicCompletion ℚ) = (χ 0 1 : ℂ) := by simpa using charExt_coe_units (χ 0) 1
-  have h2 : charExt (χ 2) (1 : v.adicCompletion ℚ) = (χ 2 1 : ℂ) := by simpa using charExt_coe_units (χ 2) 1
+  have h1 : charExt (χ 1) (-1 : v.adicCompletion ℚ) = (χ 1 (-1) : ℂ) := charExt_coe_units (χ 1) (-1)
+  have h0 : charExt (χ 0) (1 : v.adicCompletion ℚ) = (χ 0 1 : ℂ) := charExt_coe_units (χ 0) 1
+  have h2 : charExt (χ 2) (1 : v.adicCompletion ℚ) = (χ 2 1 : ℂ) := charExt_coe_units (χ 2) 1
   simp [cellValue, gl3Det_antidiagonal3, lowerMinor_antidiagonal3, cornerEntry_antidiagonal3, h0, h1, h2]
 
 theorem cellSection_antidiagonal3_ne_zero (χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) :
@@ -383,8 +387,7 @@ open Filter Topology
 
 variable (v : HeightOneSpectrum (𝓞 ℚ))
 
-theorem isClopen_valued_le_one : IsClopen {y : v.adicCompletion ℚ | Valued.v y ≤ 1} := by
-  exact Valued.isClopen_integer (v.adicCompletion ℚ)
+theorem isClopen_valued_le_one : IsClopen {y : v.adicCompletion ℚ | Valued.v y ≤ 1} := Valued.isClopen_integer (v.adicCompletion ℚ)
 
 theorem eventually_valued_eq {x : v.adicCompletion ℚ} (hx : x ≠ 0) :
     ∀ᶠ y in 𝓝 x, Valued.v y = Valued.v x := by
@@ -409,9 +412,9 @@ theorem eventually_charExt_eq (χ : (v.adicCompletion ℚ)ˣ →* ℂˣ) (hχ : 
     have : Units.mk0 x hx ∈ (Units.val ⁻¹' U : Set (v.adicCompletion ℚ)ˣ) := by
       rw [hUF]
       exact rfl
-    simpa using this
+    exact this
   filter_upwards [hU.mem_nhds hxU, eventually_ne_nhds hx] with y hyU hy0
-  have hyF : Units.mk0 y hy0 ∈ (Units.val ⁻¹' U : Set (v.adicCompletion ℚ)ˣ) := by simpa using hyU
+  have hyF : Units.mk0 y hy0 ∈ (Units.val ⁻¹' U : Set (v.adicCompletion ℚ)ˣ) := hyU
   rw [hUF] at hyF
   rw [charExt_of_ne_zero χ hy0, charExt_of_ne_zero χ hx]
   exact congrArg Units.val hyF

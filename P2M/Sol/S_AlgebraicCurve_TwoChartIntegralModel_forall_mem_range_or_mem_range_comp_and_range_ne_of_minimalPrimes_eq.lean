@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_forall_mem_range_or_mem_range_comp_and_range_ne_of_minimalPrimes_eq
 
 set_option autoImplicit false
@@ -69,11 +75,11 @@ theorem thetaκ_toAlgHom (theta : ↥(chartAlgFin R F j) ≃ₐ[R] ↥(chartAlgF
     (thetaκ R F j κ theta : (κ ⊗[R] ↥(chartAlgFin R F j)) →ₐ[κ] (κ ⊗[R] ↥(chartAlgFin R F j))) = Algebra.TensorProduct.map (AlgHom.id κ κ) (theta : ↥(chartAlgFin R F j) →ₐ[R] ↥(chartAlgFin R F j)) := by
   apply Algebra.TensorProduct.ext'
   intro a b
-  simp [thetaκ, Algebra.TensorProduct.congr]
+  simp [thetaκ]
 
 theorem thetaκ_tmul (theta : ↥(chartAlgFin R F j) ≃ₐ[R] ↥(chartAlgFin R F j)) (a : κ) (b) :
     thetaκ R F j κ theta (a ⊗ₜ b) = a ⊗ₜ theta b := by
-  simp [thetaκ, Algebra.TensorProduct.congr]
+  simp [thetaκ]
 
 theorem chart_fibreMap
     (w : TwoChartIntegralModel R F j ≅ TwoChartIntegralModel R F j) (hw : w.hom ≫ toBase R F j = toBase R F j)

@@ -1,8 +1,13 @@
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Definitions.Def_FLTPrelim_FreyPackage
-import Theorems.Thm_FreyPackage_freyCurveInt_map
-import Theorems.Thm_FreyPackage_p_dvd_padicValInt_freyCurveInt_discr
-import P2M.Util
+module
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Theorems.Thm_FreyPackage_freyCurveInt_map
+public import Theorems.Thm_FreyPackage_p_dvd_padicValInt_freyCurveInt_discr
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyPackage_p_dvd_padicValRat_freyCurve_discr
 
 theorem RibetLayer.freyCurve_Δ_eq_cast (P : FreyPackage) : P.freyCurve.Δ = (P.freyCurveInt.Δ : ℚ) := by

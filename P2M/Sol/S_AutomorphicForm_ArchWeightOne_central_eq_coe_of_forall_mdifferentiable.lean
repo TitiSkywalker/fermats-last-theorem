@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ArchWeightOne_central_eq_coe_of_forall_mdifferentiable
 
 set_option autoImplicit false
@@ -54,7 +60,7 @@ theorem coe_winv (z : UpperHalfPlane) : ((winv z : UpperHalfPlane) : ℂ) = -((z
     simp [Complex.inv_re, Complex.normSq_mk]
     field_simp
   · show (z.im : ℝ) / ((z.re : ℝ) ^ 2 + (z.im : ℝ) ^ 2) = _
-    simp [Complex.inv_im, Complex.normSq_mk]
+    simp [Complex.normSq_mk]
     field_simp
 
 def lam (z : UpperHalfPlane) : ℝ := Real.sqrt ((z.re : ℝ) ^ 2 + (z.im : ℝ) ^ 2)
@@ -73,7 +79,7 @@ theorem rot_param (z : UpperHalfPlane) :
   have hl := lam_pos z
   have hl2 := lam_sq z
   field_simp
-  nlinarith [hl2]
+  linarith [hl2]
 
 theorem W_mul_S (z : UpperHalfPlane) :
     W * S z = S (winv z) * R (-(z.re : ℝ) / lam z) ((z.im : ℝ) / lam z) (rot_param z) *
@@ -90,7 +96,7 @@ theorem W_mul_S (z : UpperHalfPlane) :
   rw [winv_im, winv_re]
   have hl0 : lam z ≠ 0 := hl.ne'
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply, Matrix.diagonal]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply]
   · left; field_simp; ring
   · field_simp; linarith [hl2]
   · field_simp
@@ -235,7 +241,7 @@ theorem solution
     have hopen : IsOpen (U ∩ {z | GC z ≠ 0}) := by
       rw [Set.inter_comm]
       exact hGC.continuousOn.isOpen_inter_preimage hUo isOpen_ne
-        |> fun h => by simpa [Set.inter_comm, Set.preimage] using h
+        |> fun h => by simpa [Set.inter_comm] using h
     exact Metric.isOpen_iff.mp hopen Complex.I ⟨hIU, hGCi⟩
   set B : Set ℂ := ball Complex.I ρ with hB
   have hBU : B ⊆ U := fun z hz => (hρ hz).1
@@ -267,8 +273,7 @@ theorem solution
       have hd' : HasDerivAt Ψ (deriv Ψ z₁) (γ 0) := by rw [hγ0]; exact hd
       have h := hd'.comp (0 : ℂ) hγd
       simp only [zero_mul, Complex.exp_zero, one_mul] at h
-      have h' : HasDerivAt (Ψ ∘ γ) (deriv Ψ z₁ * (z₁ * Complex.I)) ((0 : ℝ) : ℂ) := by
-        simpa using h
+      have h' : HasDerivAt (Ψ ∘ γ) (deriv Ψ z₁ * (z₁ * Complex.I)) ((0 : ℝ) : ℂ) := h
       exact HasDerivAt.comp_ofReal h'
 
     have hconst : (fun s : ℝ => Ψ (γ s)) =ᶠ[𝓝 0] fun _ => ψ ‖z₁‖ := by
@@ -311,7 +316,7 @@ theorem solution
     simp only [hψdef, dif_pos hr] at h
     have hrC : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
     field_simp at h
-    simpa using h
+    exact h
 
   have hωpow : ∀ (r : ℝ) (hr : 0 < r) (n : ℕ), ω (u (r ^ n) (pow_pos hr _)) = ω (u r hr) ^ n := by
     intro r hr n

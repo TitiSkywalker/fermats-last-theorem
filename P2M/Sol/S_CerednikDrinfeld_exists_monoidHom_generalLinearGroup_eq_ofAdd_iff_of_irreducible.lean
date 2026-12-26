@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_monoidHom_generalLinearGroup_eq_ofAdd_iff_of_irreducible
 
 set_option autoImplicit false
@@ -79,7 +85,7 @@ theorem solution
     { toFun := fun x => Multiplicative.ofAdd (v x)
       map_one' := by
         show Multiplicative.ofAdd (v 1) = Multiplicative.ofAdd 0
-        rw [(hv_iff 1 0).mpr (by simpa using (rep_one : Rep π K₀ (1 : K₀) 0))]
+        rw [(hv_iff 1 0).mpr ((rep_one : Rep π K₀ (1 : K₀) 0))]
       map_mul' := fun x y => by
         show Multiplicative.ofAdd (v (x * y)) = Multiplicative.ofAdd (v x) * Multiplicative.ofAdd (v y)
         rw [← ofAdd_add, (hv_iff (x * y) (v x + v y)).mpr (by simpa using rep_mul hπ (hv x) (hv y))] }

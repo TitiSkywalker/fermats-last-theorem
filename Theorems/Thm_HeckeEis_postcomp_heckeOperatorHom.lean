@@ -1,6 +1,12 @@
-import Definitions.Def_Gamma0HeckeOperatorHom
-import P2M.Util
-import P2M.Sol.S_HeckeEis_postcomp_heckeOperatorHom
+module
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import P2M.Util
+public import P2M.Sol.S_HeckeEis_postcomp_heckeOperatorHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CongruenceSubgroup Subgroup
 theorem HeckeEis.postcomp_heckeOperatorHom (N ℓ : ℕ) [NeZero ℓ] {A B : Type*} [AddCommGroup A]

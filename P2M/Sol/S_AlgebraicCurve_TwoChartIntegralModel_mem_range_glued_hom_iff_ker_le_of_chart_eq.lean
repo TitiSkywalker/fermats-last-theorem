@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import Theorems.Thm_PrimeSpectrum_range_comap_eq_zeroLocus_ker_of_isIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
+public import Theorems.Thm_PrimeSpectrum_range_comap_eq_zeroLocus_ker_of_isIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_mem_range_glued_hom_iff_ker_le_of_chart_eq
 
 set_option autoImplicit false
@@ -260,7 +265,7 @@ theorem mem_range_φFin_iff (z : ↥(PFin c)) :
       rw [φFin_isoFin θFin c hcFin hc_over]
     rw [this]
     change RingHom.ker (θF θFin) ≤ (x₀.asIdeal.comap (θF θFin))
-    exact fun a ha => by simp [Ideal.mem_comap, RingHom.mem_ker.mp ha]
+    exact fun a ha => by simp [RingHom.mem_ker.mp ha]
   · intro h
     have hz : (isoFin c).hom.base z ∈ Set.range (Spec.map (CommRingCat.ofHom (θF θFin))).base := by
       change (isoFin c).hom.base z ∈ Set.range (PrimeSpectrum.comap (θF θFin))
@@ -466,7 +471,7 @@ theorem mem_range_φInf_iff (z : ↥(PInf c)) :
       rw [φInf_isoInf θInf c hcInf hc_over]
     rw [this]
     change RingHom.ker (θI θInf) ≤ (x₀.asIdeal.comap (θI θInf))
-    exact fun a ha => by simp [Ideal.mem_comap, RingHom.mem_ker.mp ha]
+    exact fun a ha => by simp [RingHom.mem_ker.mp ha]
   · intro h
     have hz : (isoInf c).hom.base z ∈ Set.range (Spec.map (CommRingCat.ofHom (θI θInf))).base := by
       change (isoInf c).hom.base z ∈ Set.range (PrimeSpectrum.comap (θI θInf))

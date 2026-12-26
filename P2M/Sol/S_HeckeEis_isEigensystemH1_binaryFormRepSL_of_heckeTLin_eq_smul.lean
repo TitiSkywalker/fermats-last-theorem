@@ -1,24 +1,29 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_HeckeEis_EichlerIntegral
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
-import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_exists_coeffH1_map_ringHom_binaryFormRepSL
-import Theorems.Thm_HeckeEis_span_coeffCocycles_binaryFormRepSL_map_intCast_eq_top
-import Theorems.Thm_HeckeEis_exists_injective_baseChange_coeffH1_binaryFormRepSL
-import Theorems.Thm_HeckeEis_modularForm_eq_zero_of_coeffH1Mk_cocycle_eq_zero
-import Theorems.Thm_HeckeEis_coeffH1Mk_cocycle_heckeTLin_modularForm
-import Theorems.Thm_HeckeEis_exists_isEichlerIntegral
-import Theorems.Thm_HeckeEis_isEquivariantPrimitiveWith_of_isEichlerIntegral
-import Theorems.Thm_Module_exists_ne_zero_forall_baseChange_eq_smul_of_algHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_HeckeEis_EichlerIntegral
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_exists_coeffH1_map_ringHom_binaryFormRepSL
+public import Theorems.Thm_HeckeEis_span_coeffCocycles_binaryFormRepSL_map_intCast_eq_top
+public import Theorems.Thm_HeckeEis_exists_injective_baseChange_coeffH1_binaryFormRepSL
+public import Theorems.Thm_HeckeEis_modularForm_eq_zero_of_coeffH1Mk_cocycle_eq_zero
+public import Theorems.Thm_HeckeEis_coeffH1Mk_cocycle_heckeTLin_modularForm
+public import Theorems.Thm_HeckeEis_exists_isEichlerIntegral
+public import Theorems.Thm_HeckeEis_isEquivariantPrimitiveWith_of_isEichlerIntegral
+public import Theorems.Thm_Module_exists_ne_zero_forall_baseChange_eq_smul_of_algHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_isEigensystemH1_binaryFormRepSL_of_heckeTLin_eq_smul
 
 set_option autoImplicit false
@@ -103,7 +108,7 @@ noncomputable abbrev ρSym : Representation R (Gamma0 N) ↥(BinaryForm R n) :=
 def dMat (ℓ : ℕ) : Matrix (Fin 2) (Fin 2) ℤ := !![(ℓ : ℤ), 0; 0, 1]
 
 theorem dMat_comm (ℓ ℓ' : ℕ) : dMat ℓ * dMat ℓ' = dMat ℓ' * dMat ℓ := by
-  simp only [dMat, Matrix.mul_fin_two, mul_zero, add_zero, zero_add, mul_one, mul_comm]
+  simp only [dMat, Matrix.mul_fin_two, mul_zero, zero_add, mul_one, mul_comm]
 
 theorem binaryFormAlphaAdj_eq (ℓ : ℕ) : binaryFormAlphaAdj R n ℓ = binaryFormRep R n (dMat ℓ) := rfl
 

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_map_maximalIdeal_le_jacobson_bot_of_isIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_map_maximalIdeal_le_jacobson_bot_of_isIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_isUnit_of_isUnit_mod_maximalIdeal_of_isIntegral
 
 open IsLocalRing

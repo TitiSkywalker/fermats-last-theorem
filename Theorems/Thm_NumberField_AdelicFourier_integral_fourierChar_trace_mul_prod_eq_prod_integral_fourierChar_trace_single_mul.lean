@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.NumberField.InfiniteAdeleRing
-import Mathlib.Analysis.Complex.Circle
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicFourier_integral_fourierChar_trace_mul_prod_eq_prod_integral_fourierChar_trace_single_mul
+module
+public import Mathlib.NumberTheory.NumberField.InfiniteAdeleRing
+public import Mathlib.Analysis.Complex.Circle
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicFourier_integral_fourierChar_trace_mul_prod_eq_prod_integral_fourierChar_trace_single_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

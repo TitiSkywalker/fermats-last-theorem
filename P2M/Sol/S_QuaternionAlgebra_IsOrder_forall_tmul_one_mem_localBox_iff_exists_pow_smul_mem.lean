@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
-import Theorems.Thm_Submodule_mem_localBox_iff_exists_eq_sum_basis_tmul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
+public import Theorems.Thm_Submodule_mem_localBox_iff_exists_eq_sum_basis_tmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_forall_tmul_one_mem_localBox_iff_exists_pow_smul_mem
 
 set_option autoImplicit false
@@ -194,5 +198,4 @@ theorem solution
     (r : ℕ) [Fact r.Prime] (v : HeightOneSpectrum (𝓞 ℚ)) (hv : ((r : ℕ) : 𝓞 ℚ) ∈ v.asIdeal)
     (y : ℍ[ℚ, a₁, b₁]) :
     (∀ w : HeightOneSpectrum (𝓞 ℚ), w ≠ v → y ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ) ∈ Submodule.localBox Λ w) ↔
-      ∃ K : ℕ, ((r ^ K : ℕ) : ℚ) • y ∈ Λ := by
-  exact LGM.main Λ hΛ r v hv y
+      ∃ K : ℕ, ((r ^ K : ℕ) : ℚ) • y ∈ Λ := LGM.main Λ hΛ r v hv y

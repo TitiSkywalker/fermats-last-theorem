@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_topologicalKrullDim_eq_ringKrullDim_of_isAffineOpen_of_isIntegral
 
 set_option autoImplicit false
@@ -30,9 +35,9 @@ theorem ringKrullDim_le_ringKrullDim_localization (k : Type u) [Field k] {A : Ty
   haveI : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := k) (B := A)
   have hjac : (⊥ : Ideal A).jacobson = ⊥ := by
     rw [← Ideal.radical_eq_jacobson, Ideal.radical_bot_of_noZeroDivisors]
-  have hg' : g ∉ (⊥ : Ideal A).jacobson := by rw [hjac]; simpa using hg
+  have hg' : g ∉ (⊥ : Ideal A).jacobson := by rw [hjac]; exact hg
   rw [Ideal.jacobson, Ideal.mem_sInf] at hg'
-  simp only [Set.mem_setOf_eq, not_forall, exists_prop] at hg'
+  simp only [not_forall, exists_prop] at hg'
   obtain ⟨M, ⟨-, hM⟩, hgM⟩ := hg'
   haveI : M.IsMaximal := hM
   have hdisj : Disjoint ((Submonoid.powers g : Submonoid A) : Set A) (M : Set A) := by

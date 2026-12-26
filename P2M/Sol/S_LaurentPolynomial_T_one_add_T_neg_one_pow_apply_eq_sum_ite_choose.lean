@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LaurentPolynomial_T_one_add_T_neg_one_pow_apply_eq_sum_ite_choose
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem solution (R : Type*) [CommSemiring R] (k : ℕ) (m : ℤ) :
     have hexp : (i : ℤ) * 1 + ((k - i : ℕ) : ℤ) * (-1) = 2 * (i : ℤ) - k := by
       push_cast [hik]; ring
     rw [hexp, show ((k.choose i : ℕ) : LaurentPolynomial R) = LaurentPolynomial.C ((k.choose i : ℕ) : R) by
-      simp [map_natCast]]
+      simp]
     rw [LaurentPolynomial.single_eq_C_mul_T]
     exact mul_comm _ _
   have hsum : ((LaurentPolynomial.T 1 + LaurentPolynomial.T (-1)) ^ k : LaurentPolynomial R) =

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_EllipticCurve_TateModule
-import P2M.Util
-import P2M.Sol.S_ModularCurve_rep_tateModule_jOne_comm
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_rep_tateModule_jOne_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.rep_tateModule_jOne_comm (M p : ℕ) [NeZero M] [Fact p.Prime]
     (hcomm : ModularCurve.HeckeDiamondCommuteBar M)

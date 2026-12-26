@@ -1,7 +1,12 @@
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicBox_setIntegral_adelicBox_tsum_add_algebraMap
 
 set_option autoImplicit false
@@ -73,5 +78,4 @@ theorem solution (F : Type) [Field F]
     [NumberField F] (Φ : AdeleRing (𝓞 F) F → ℂ) (hΦ : Integrable Φ (adelicAddHaar (𝓞 F) F)) :
     ∫ t in adelicBox F, (∑' ξ : F, Φ (t + algebraMap F (AdeleRing (𝓞 F) F) ξ))
         ∂(adelicAddHaar (𝓞 F) F)
-      = ∫ t, Φ t ∂(adelicAddHaar (𝓞 F) F) := by
-  exact M4aP3B.Rows.Unfold.setIntegral_adelicBox_tsum_add_algebraMap_impl F Φ hΦ
+      = ∫ t, Φ t ∂(adelicAddHaar (𝓞 F) F) := M4aP3B.Rows.Unfold.setIntegral_adelicBox_tsum_add_algebraMap_impl F Φ hΦ

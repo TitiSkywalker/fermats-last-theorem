@@ -1,10 +1,15 @@
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_whittaker_ode_exists_sub_mul_rpow_bound_near_zero_of_half_integer
-import Theorems.Thm_LanglandsTunnell_whittaker_ode_exists_sub_log_mul_sqrt_bound_near_zero_of_zero
-import Theorems.Thm_LanglandsTunnell_eq_zero_of_mellin_eq_GammaC_mul_of_sub_rpow_bound_near_zero
-import Theorems.Thm_LanglandsTunnell_whittaker_ode_neg_weight_eq_zero_of_tendsto_zero_of_mellinConvergent
-import Theorems.Thm_LanglandsTunnell_whittaker_ode_neg_weight_zero_param_eq_zero_of_tendsto_of_mellinConvergent
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LanglandsTunnell_whittaker_ode_exists_sub_mul_rpow_bound_near_zero_of_half_integer
+public import Theorems.Thm_LanglandsTunnell_whittaker_ode_exists_sub_log_mul_sqrt_bound_near_zero_of_zero
+public import Theorems.Thm_LanglandsTunnell_eq_zero_of_mellin_eq_GammaC_mul_of_sub_rpow_bound_near_zero
+public import Theorems.Thm_LanglandsTunnell_whittaker_ode_neg_weight_eq_zero_of_tendsto_zero_of_mellinConvergent
+public import Theorems.Thm_LanglandsTunnell_whittaker_ode_neg_weight_zero_param_eq_zero_of_tendsto_of_mellinConvergent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_whittaker_ode_neg_weight_eq_zero_of_moderateGrowth_of_mellin_eq_GammaC_mul
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ theorem solution
 
   set s₁ : ℝ := max σ₀ 0 + 1 with hs₁
   have hs₁0 : 0 ≤ s₁ := by have := le_max_right σ₀ 0; linarith
-  have hs₁σ : σ₀ < ((s₁ : ℂ)).re := by have := le_max_left σ₀ 0; simp [hs₁]; linarith
+  have hs₁σ : σ₀ < ((s₁ : ℂ)).re := by have := le_max_left σ₀ 0; simp; linarith
   have hmel₁ : MellinConvergent f (s₁ : ℂ) := (hmel _ hs₁σ).1
   rcases Nat.eq_zero_or_pos n with hn | hn
   ·
@@ -38,7 +43,7 @@ theorem solution
       LanglandsTunnell.whittaker_ode_exists_sub_log_mul_sqrt_bound_near_zero_of_zero (-k) f hf hf' hfeq
     have hmel' : ∀ s : ℂ, σ₀ < s.re →
         MellinConvergent f s ∧ mellin f s = Complex.Gammaℂ (s + 1 / 2 + ((0 : ℝ) : ℂ)) * Ψ s := by
-      intro s hs; obtain ⟨h1, h2⟩ := hmel s hs; exact ⟨h1, by simpa using h2⟩
+      intro s hs; obtain ⟨h1, h2⟩ := hmel s hs; exact ⟨h1, h2⟩
     have hb : b = 0 :=
       (LanglandsTunnell.eq_zero_of_mellin_eq_GammaC_mul_of_sub_rpow_bound_near_zero 0 le_rfl f hfc 0 a b δ hδ C
         (fun y hy hy' => ⟨fun h => absurd h (lt_irrefl _), fun _ => hC y hy hy'⟩) σ₀ Ψ hΨ hmel').2 rfl

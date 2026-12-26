@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_WeakNeronModel
-import Definitions.Def_NeronModelInfra_SmoothnessDefect
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_WeakNeronModel
+public import Definitions.Def_NeronModelInfra_SmoothnessDefect
 
-import Theorems.Thm_NeronModelInfra_mem_vanishingIdeal_closure_of_forall_indexOne_algHom
-import Theorems.Thm_NeronModelInfra_isSmoothAt_and_mem_freeLocus_basicOpen_of_isSmoothAt_of_mem_freeLocus
-import Theorems.Thm_NeronModelInfra_exists_opens_inter_closure_eq_setOf_isSmoothAt_and_mem_freeLocus
-import P2M.Util
+public import Theorems.Thm_NeronModelInfra_mem_vanishingIdeal_closure_of_forall_indexOne_algHom
+public import Theorems.Thm_NeronModelInfra_isSmoothAt_and_mem_freeLocus_basicOpen_of_isSmoothAt_of_mem_freeLocus
+public import Theorems.Thm_NeronModelInfra_exists_opens_inter_closure_eq_setOf_isSmoothAt_and_mem_freeLocus
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_antitone_isClosed_forall_indexOne_chart_of_smooth_pullback_snd
 
 set_option autoImplicit false
@@ -210,7 +215,7 @@ theorem solution
         have hcl : IsClosed {z : U | (z : X) ∈ closure (Sq (i + 1))} := isClosed_closure.preimage continuous_subtype_val
         have : T = Scheme.homeoOfIso hU.isoSpec '' {z : U | (z : X) ∈ closure (Sq (i + 1))} := by
           ext q
-          simp only [T, Set.mem_image, Scheme.homeoOfIso_apply]
+          simp only [T, Scheme.homeoOfIso_apply]
           rfl
         rw [this]
         exact (Scheme.homeoOfIso hU.isoSpec).isClosed_image.mpr hcl

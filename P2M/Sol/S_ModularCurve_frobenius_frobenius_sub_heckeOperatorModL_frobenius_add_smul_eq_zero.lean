@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeOperatorModL
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_isSeparable
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeOperatorModL
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_isSeparable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_frobenius_frobenius_sub_heckeOperatorModL_frobenius_add_smul_eq_zero
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply
@@ -174,7 +179,7 @@ theorem isSeparable_of_forall_pow_ne {x : L} (hx : ∀ u : L, u ^ p ≠ x)
       push Not at hcon
       have : r * p * 2 ≤ r * p * SM'.relfinrank SM₁ := Nat.mul_le_mul_left _ hcon
       have hrp : 0 < r * p := Nat.mul_pos hrpos hp.pos
-      nlinarith
+      linarith
     omega
 
   have hxM' : x ∈ SM' := by
@@ -604,7 +609,7 @@ theorem minpoly_PP_jGen :
     apply jGen_not_mem_PP K N ℓ
     have hb' : (b : FF K N) ^ ℓ = jGen K N ^ ℓ := by
       have h := congrArg Subtype.val hb
-      simpa using h
+      exact h
     have : (b : FF K N) = jGen K N := by
       have h := sub_pow_char (b : FF K N) (jGen K N) (p := ℓ)
       rw [hb', sub_self] at h
@@ -725,7 +730,7 @@ theorem minpoly_PP_of_not_mem {f : FF K N} (hf : f ∉ PP K N ℓ) :
     apply hf
     have hb' : (b : FF K N) ^ ℓ = f ^ ℓ := by
       have h := congrArg Subtype.val hb
-      simpa using h
+      exact h
     have : (b : FF K N) = f := by
       have h := sub_pow_char (b : FF K N) f (p := ℓ)
       rw [hb', sub_self] at h

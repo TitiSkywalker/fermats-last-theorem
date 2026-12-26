@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_IsAffineOpen_eq_of_appLE_eq_and_exists_appLE_eq_of_ringHom
 
 set_option autoImplicit false
@@ -77,7 +83,7 @@ theorem solution
       exact (congrArg ((Spec Γ(X, W)).presheaf.map ·) (Subsingleton.elim _ _)).trans
         (CategoryTheory.Functor.map_id _ _)
     have h2 : (Spec.map (CommRingCat.ofHom ν)).appLE ⊤ ⊤ e2 = (Spec.map (CommRingCat.ofHom ν)).appTop := by
-      simp [Scheme.Hom.appLE, Scheme.Hom.appTop]
+      simp [Scheme.Hom.appLE]
     have hev : (Spec.map (CommRingCat.ofHom ν) ≫ hW.fromSpec).appLE W ⊤ hp ≫ (Scheme.ΓSpecIso (CommRingCat.of K)).hom =
         CommRingCat.ofHom ν := by
       rw [← Scheme.Hom.appLE_comp_appLE _ _ _ _ _ e1 e2, h1, h2, Category.assoc, Scheme.ΓSpecIso_naturality]
@@ -105,5 +111,5 @@ theorem solution
       rw [← Category.assoc (f.appLE ⊤ W le_top), ← cancel_epi (Scheme.ΓSpecIso (CommRingCat.of K)).inv,
         ← Category.assoc, ← Category.assoc, show ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ f.appLE ⊤ W le_top) ≫
           CommRingCat.ofHom ν = 𝟙 _ by rw [Category.assoc]; exact h5]
-      simp [Scheme.Hom.appTop]
+      simp
     · exact congrArg CommRingCat.Hom.hom hev

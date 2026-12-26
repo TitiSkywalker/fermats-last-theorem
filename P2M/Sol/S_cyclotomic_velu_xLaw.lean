@@ -1,6 +1,11 @@
-import Mathlib.FieldTheory.KummerExtension
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import P2M.Util
+module
+public import Mathlib.FieldTheory.KummerExtension
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_cyclotomic_velu_xLaw
 
 set_option autoImplicit false
@@ -164,7 +169,7 @@ private lemma Icc_disjoint_image (hp : Odd p) :
   have hm : (2 * m + 1) / 2 = m := by omega
   rw [Finset.disjoint_left]
   intro j hj hj'
-  simp only [mem_Icc, mem_image, hm] at hj hj'
+  simp only [mem_Icc, mem_image] at hj hj'
   obtain ⟨k, hk, hkj⟩ := hj'
   omega
 
@@ -302,8 +307,7 @@ private lemma prod_Ico_X_sub_C (hζ : IsPrimitiveRoot ζ p) (hp : 0 < p) :
   have hsplit : ∏ i ∈ range p, (X - C (ζ ^ i * 1)) = (X - 1) * ∏ j ∈ Ico 1 p, (X - C (ζ ^ j)) := by
     rw [range_eq_Ico, prod_eq_prod_Ico_succ_bot hp]
     simp only [mul_one, pow_zero, C_1]
-  have hX1 : (X - 1 : K[X]) ≠ 0 := by
-    simpa using X_sub_C_ne_zero (1 : K)
+  have hX1 : (X - 1 : K[X]) ≠ 0 := X_sub_C_ne_zero (1 : K)
   apply mul_left_cancel₀ hX1
   rw [← hsplit, ← h, C_1, mul_geom_sum]
 
@@ -361,15 +365,14 @@ private lemma Phi_derivs (hζ : IsPrimitiveRoot ζ p) (hp : 3 ≤ p) :
       = C (p : K) * (C ((p - 1 : ℕ) : K) * X ^ (p - 1 - 1)) := by
     have := congrArg derivative h1
     simp only [derivative_add, derivative_mul, derivative_sub, derivative_X, derivative_one,
-      sub_zero, one_mul, derivative_C, zero_mul, zero_add, derivative_X_pow] at this
+      sub_zero, one_mul, derivative_C, zero_mul, derivative_X_pow] at this
     linear_combination this
 
   have h3 : 3 * derivative (derivative Φ) + (X - 1) * derivative (derivative (derivative Φ))
       = C (p : K) * (C ((p - 1 : ℕ) : K) * (C ((p - 1 - 1 : ℕ) : K) * X ^ (p - 1 - 1 - 1))) := by
     have := congrArg derivative h2
     simp only [derivative_add, derivative_mul, derivative_sub, derivative_X, derivative_one,
-      sub_zero, one_mul, derivative_C, derivative_X_pow, derivative_ofNat, zero_mul,
-      zero_add] at this
+      sub_zero, one_mul, derivative_C, derivative_X_pow, derivative_ofNat, zero_mul] at this
     linear_combination this
   have e0 := congrArg (eval 1) h0
   have e1 := congrArg (eval 1) h2
@@ -383,7 +386,7 @@ private lemma Phi_derivs (hζ : IsPrimitiveRoot ζ p) (hp : 3 ≤ p) :
   refine ⟨?_, ?_, ?_⟩
   ·
     have := congrArg (eval 1) h1
-    simpa [eval_mul, eval_sub, eval_X, eval_one, eval_add, eval_C, eval_pow] using this
+    simpa [eval_mul, eval_X, eval_one, eval_add, eval_C, eval_pow] using this
   · rw [e1, hc1]
   · rw [e2, hc1, hc2]; ring
 
@@ -621,5 +624,5 @@ theorem solution {F : Type*} [Field F] [CharZero F]
   have key := param_identity hp hp2 hζ' (ι X) hX' hw1 hXw
   apply hι
   simp only [map_add, map_sub, map_mul, map_div₀, map_pow, map_sum, map_prod, map_natCast,
-    map_one, map_ofNat]
+    map_one]
   exact key

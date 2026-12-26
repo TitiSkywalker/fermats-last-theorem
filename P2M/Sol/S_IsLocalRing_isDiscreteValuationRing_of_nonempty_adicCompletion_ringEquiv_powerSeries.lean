@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
-import Theorems.Thm_IsLocalRing_isPrincipal_of_isPrincipal_map_adicCompletion
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
+public import Theorems.Thm_IsLocalRing_isPrincipal_of_isPrincipal_map_adicCompletion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_isDiscreteValuationRing_of_nonempty_adicCompletion_ringEquiv_powerSeries
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 

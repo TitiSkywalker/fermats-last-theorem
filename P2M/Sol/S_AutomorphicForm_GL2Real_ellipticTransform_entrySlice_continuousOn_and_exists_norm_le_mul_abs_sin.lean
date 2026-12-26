@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_ellipticTransform_entrySlice_continuousOn_and_exists_norm_le_mul_abs_sin
 
 set_option autoImplicit false
@@ -67,7 +73,7 @@ lemma coe_conj (x y : ℝ) (hy : 0 < y) (r θ : ℝ) (hr : 0 < r) :
   have hy0 : y ≠ 0 := hy.ne'
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, eent] <;> field_simp <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
 
 lemma entrySlice_conj {P : Type*} (Φ : (Fin 2 → Fin 2 → ℝ) × P → ℂ) (p : P)
     (x y : ℝ) (hy : 0 < y) (r θ : ℝ) (hr : 0 < r) :
@@ -129,19 +135,19 @@ lemma ell_conseq {Φ : (Fin 2 → Fin 2 → ℝ) × P → ℂ} {B : ℝ} (hBpos 
   have hrs : 0 < r * |Real.sin θ| := lt_trans hc hcr
   have hy1 : c / B < y := by
     rw [div_lt_iff₀ hBpos]
-    nlinarith
+    linarith
 
   have hsum : x ^ 2 + y ^ 2 < B * y / c := by
     have : x ^ 2 + y ^ 2 ≤ B * y / (r * |Real.sin θ|) := by
       rw [le_div_iff₀ hrs]
-      nlinarith
+      linarith
     refine lt_of_le_of_lt this ?_
     apply div_lt_div_of_pos_left (by positivity) hc hcr
   have hy2 : y < B / c := by
-    have hy2' : y ^ 2 < B * y / c := lt_of_le_of_lt (by nlinarith [sq_nonneg x]) hsum
+    have hy2' : y ^ 2 < B * y / c := lt_of_le_of_lt (by linarith [sq_nonneg x]) hsum
     have : y * y < (B / c) * y := by
       have e : B * y / c = (B / c) * y := by ring
-      nlinarith [e]
+      linarith [e]
     exact lt_of_mul_lt_mul_right this hy.le
   have hx : |x| < B / c := by
     have hx2 : x ^ 2 < (B / c) ^ 2 := by
@@ -149,7 +155,7 @@ lemma ell_conseq {Φ : (Fin 2 → Fin 2 → ℝ) × P → ℂ} {B : ℝ} (hBpos 
         have e : (B / c) ^ 2 = (B / c) * (B / c) := by ring
         rw [e, show B * y / c = (B / c) * y by ring]
         exact mul_lt_mul_of_pos_left hy2 (by positivity)
-      nlinarith [sq_nonneg y]
+      linarith [sq_nonneg y]
     have hBc : 0 ≤ B / c := by positivity
     calc |x| = Real.sqrt (x ^ 2) := (Real.sqrt_sq_eq_abs x).symm
       _ < Real.sqrt ((B / c) ^ 2) := Real.sqrt_lt_sqrt (sq_nonneg _) hx2

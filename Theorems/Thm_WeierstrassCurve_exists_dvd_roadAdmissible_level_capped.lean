@@ -1,6 +1,12 @@
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_dvd_roadAdmissible_level_capped
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_dvd_roadAdmissible_level_capped
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem WeierstrassCurve.exists_dvd_roadAdmissible_level_capped (e : ℕ) (p : ℕ) (W : WeierstrassCurve ℤ)
     (S : Finset ℕ) (hS : ∀ q ∈ S, q.Prime) (hpS : p ∈ S)

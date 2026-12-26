@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import P2M.Util
-import P2M.Sol.S_NumberField_Idele_norm_algebraMap_adicCompletion_eq_norm_uniformizer_zpow_ord
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import P2M.Util
+public import P2M.Sol.S_NumberField_Idele_norm_algebraMap_adicCompletion_eq_norm_uniformizer_zpow_ord
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

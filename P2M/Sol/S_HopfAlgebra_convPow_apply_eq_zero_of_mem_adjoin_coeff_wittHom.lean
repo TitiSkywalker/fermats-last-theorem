@@ -1,6 +1,11 @@
-import Definitions.Def_Dieudonne_WittVectorHom
-import Theorems.Thm_Deformation_convPow_prime_apply_coeff_of_mem_wittHom
-import P2M.Util
+module
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Theorems.Thm_Deformation_convPow_prime_apply_coeff_of_mem_wittHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_convPow_apply_eq_zero_of_mem_adjoin_coeff_wittHom
 
 set_option autoImplicit false
@@ -21,7 +26,7 @@ variable {C : Type*} [AddCommMonoid C] [Module k C] [Coalgebra k C]
 private theorem smul_convMul (a : k) (f g : WithConv (C →ₗ[k] k)) :
     (a • f) * g = a • (f * g) := by
   refine WithConv.ext (LinearMap.ext fun c => ?_)
-  simp [LinearMap.convMul_apply, TensorProduct.map_smul_left]
+  simp [LinearMap.convMul_apply]
 
 private theorem convMul_smul (a : k) (f g : WithConv (C →ₗ[k] k)) :
     f * (a • g) = a • (f * g) := by
@@ -61,7 +66,7 @@ private theorem convPow_ofConv_one (f : WithConv (B →ₗ[k] k)) (m : ℕ) :
 private theorem nontrivial_conv : Nontrivial (WithConv (B →ₗ[k] k)) :=
   ⟨⟨0, 1, fun h => by
     have h1 := congrArg (fun f : WithConv (B →ₗ[k] k) => f.ofConv 1) h
-    simp only [ofConv_zero, LinearMap.zero_apply, convOne_ofConv_apply, Bialgebra.counit_one] at h1
+    simp only [LinearMap.zero_apply, convOne_ofConv_apply, Bialgebra.counit_one] at h1
     exact zero_ne_one h1⟩⟩
 
 attribute [local instance] nontrivial_conv

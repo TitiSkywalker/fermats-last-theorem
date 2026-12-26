@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_WeakNeronModel
-import Definitions.Def_RingTheory_AffineDilatation
-import Theorems.Thm_NeronModelInfra_exists_isAffineHom_isIso_morphismRestrict_iso_affineDilatation_of_isClosed
-import Theorems.Thm_AffineDilatation_nonempty_algHom_and_subsingleton_of_isSMulRegular
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_WeakNeronModel
+public import Definitions.Def_RingTheory_AffineDilatation
+public import Theorems.Thm_NeronModelInfra_exists_isAffineHom_isIso_morphismRestrict_iso_affineDilatation_of_isClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_hom_isIso_morphismRestrict_compl_iso_affineDilatation_of_antitone_isClosed
 
 set_option autoImplicit false
@@ -90,7 +94,7 @@ theorem isIso_pullback_map {S T : Scheme.{u}} (f : X ⟶ S) (ι : T ⟶ S) (W : 
       (pullbackRightPullbackFstIso f ι v).inv ≫ pullback.snd v (pullback.fst f ι) := by
     apply pullback.hom_ext
     · simp [pullbackRightPullbackFstIso_inv_snd_fst]
-    · simp [pullbackRightPullbackFstIso_inv_snd_snd]
+    · simp
   rw [e]
   infer_instance
 

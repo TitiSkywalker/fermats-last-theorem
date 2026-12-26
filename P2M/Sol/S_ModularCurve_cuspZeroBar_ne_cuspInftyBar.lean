@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_CuspidalClass
-import Theorems.Thm_ModularCurve_ord_cuspZeroBar_coeffEmb_jq
-import Theorems.Thm_ModularCurve_ord_cuspInftyBar_coeffEmb_jq
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Theorems.Thm_ModularCurve_ord_cuspZeroBar_coeffEmb_jq
+public import Theorems.Thm_ModularCurve_ord_cuspInftyBar_coeffEmb_jq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_cuspZeroBar_ne_cuspInftyBar
 
 open ModularCurve AlgebraicCurve

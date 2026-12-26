@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +31,7 @@ private theorem ord_uniformizer : v.ord v.uniformizer = 1 := by
 
 private theorem uniformizer_ne_zero : v.uniformizer ≠ 0 := by
   intro h
-  simpa [h, v.ord_zero] using v.ord_uniformizer
+  simpa [h] using v.ord_uniformizer
 
 def dCoord : Ω[F⁄K] := KaehlerDifferential.D K F v.uniformizer
 

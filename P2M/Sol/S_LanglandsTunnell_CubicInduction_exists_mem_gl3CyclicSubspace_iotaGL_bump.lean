@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_iotaGL_bump
 
 set_option autoImplicit false
@@ -221,7 +227,7 @@ private theorem exists_congruenceGL_le_comap_conj (U : Subgroup (GL n (v.adicCom
     (continuous_const.mul continuous_id).mul continuous_const
   obtain ⟨m, hm⟩ := exists_congruenceGL_le_of_isOpen v (U.comap (MulAut.conj g⁻¹).toMonoidHom) (by
     have h__af := hU.preimage hc
-    simp only [Subgroup.coe_comap, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, inv_inv] at h__af ⊢
+    simp only [Subgroup.coe_comap, MulAut.conj_apply, inv_inv] at h__af ⊢
     exact h__af)
   refine ⟨m, fun k hk => ?_⟩
   simpa only [Subgroup.mem_comap, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, inv_inv] using hm hk
@@ -330,10 +336,10 @@ private theorem forall_le_of_mixedPattern {M P : ℕ} (hMP : M ≤ P) {A : Matri
   obtain ⟨a00, a01, a10, a11⟩ := h
   intro i j
   fin_cases i <;> fin_cases j
-  · simpa using a00
+  · exact a00
   · simpa using a01.trans hPM
   · simpa using a10.trans hPM
-  · simpa using a11.trans hPM
+  · exact a11.trans hPM
 
 private theorem congruenceGL_le_mixedCongruence {M P : ℕ} (hMP : M ≤ P) :
     congruenceGL v (Fin 2) P ≤ mixedCongruence v M P hMP := by
@@ -433,7 +439,7 @@ private def lowerUnipotentGL2 (e : F) : GL (Fin 2) F where
 @[scoped simp] private theorem lowerUnipotentGL2_zero : lowerUnipotentGL2 (0 : F) = 1 := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [lowerUnipotentGL2]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem diagUnits2_mul_unipotentGL2 (a d : Fˣ) (y : F) :
     diagUnits2 a d * unipotentGL2 y =
@@ -441,7 +447,7 @@ private theorem diagUnits2_mul_unipotentGL2 (a d : Fˣ) (y : F) :
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [unipotentGL2, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, mul_comm, mul_left_comm]
+    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, mul_comm, mul_left_comm]
 
 private def conjugatedLower (e y : F) : GL (Fin 2) F :=
   unipotentGL2 (-y) * lowerUnipotentGL2 e * unipotentGL2 y
@@ -458,7 +464,7 @@ private theorem coe_conjugatedLower (e y : F) :
       !![1 - y * e, -(y * y * e); e, 1 + y * e] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [conjugatedLower, lowerUnipotentGL2, unipotentGL2, Units.val_mul,
+    simp [conjugatedLower, lowerUnipotentGL2, Units.val_mul,
       Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 @[scoped simp] private theorem conjugatedLower_zero_left (y : F) : conjugatedLower (0 : F) y = 1 := by
@@ -495,7 +501,7 @@ private theorem eq_unipotent_mul_diag_mul_lower (h : GL (Fin 2) F)
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [lowerUnipotentGL2, unipotentGL2, Units.val_mul, Matrix.mul_apply,
+    simp [unipotentGL2, Units.val_mul, Matrix.mul_apply,
       Fin.sum_univ_two, Matrix.det_fin_two] <;> field_simp
   ring
 
@@ -515,7 +521,7 @@ private theorem eq_unipotent_mul_diag_mul_antidiag (h : GL (Fin 2) F)
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [antidiagGL2, unipotentGL2, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hd]
+    simp [antidiagGL2, unipotentGL2, Units.val_mul, Matrix.mul_apply, hd]
   field_simp
 
 end BigCell
@@ -598,24 +604,24 @@ variable {F : Type*} [CommRing F]
 private theorem unipotent_mul_diag_mul_apply_one_zero (x : F) (a d : Fˣ) (κ : GL (Fin 2) F) :
     ((unipotentGL2 x * diagUnits2 a d * κ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 1 0 =
       (d : F) * (κ : Matrix (Fin 2) (Fin 2) F) 1 0 := by
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem unipotent_mul_diag_mul_apply_one_one (x : F) (a d : Fˣ) (κ : GL (Fin 2) F) :
     ((unipotentGL2 x * diagUnits2 a d * κ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 1 1 =
       (d : F) * (κ : Matrix (Fin 2) (Fin 2) F) 1 1 := by
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Units.val_mul, Matrix.mul_apply]
 
 private theorem det_unipotent_mul_diag_mul (x : F) (a d : Fˣ) (κ : GL (Fin 2) F) :
     ((unipotentGL2 x * diagUnits2 a d * κ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F).det =
       (a : F) * (d : F) * (κ : Matrix (Fin 2) (Fin 2) F).det := by
   rw [Units.val_mul, Units.val_mul, Matrix.det_mul, Matrix.det_mul]
-  simp [Matrix.det_fin_two_of]
+  simp
 
 private theorem diagUnits2_mul_diagUnits2 (a b c d : Fˣ) :
     diagUnits2 a b * diagUnits2 c d = diagUnits2 (a * c) (b * d) := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply]
 
 @[scoped simp] private theorem coe_lowerUnipotentGL2_inv (e : F) :
     (((lowerUnipotentGL2 e)⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) = !![1, 0; -e, 1] :=
@@ -642,14 +648,14 @@ private theorem coe_diagUnits2_mul_lowerUnipotentGL2 (u w : Fˣ) (e : F) :
     ((diagUnits2 u w * lowerUnipotentGL2 e : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) =
       !![(u : F), 0; (w : F) * e, (w : F)] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply]
 
 private theorem coe_diagUnits2_mul_lowerUnipotentGL2_inv (u w : Fˣ) (e : F) :
     (((diagUnits2 u w * lowerUnipotentGL2 e)⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) =
       !![((u⁻¹ : Fˣ) : F), 0; -e * ((u⁻¹ : Fˣ) : F), ((w⁻¹ : Fˣ) : F)] := by
   rw [_root_.mul_inv_rev, Units.val_mul, coe_lowerUnipotentGL2_inv, coe_diagUnits2_inv]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 end CellEntries
 
@@ -879,10 +885,10 @@ private theorem embedMat2_entries_sub_one_le {A : Matrix (Fin 2) (Fin 2) (v.adic
     {g : WithZero (Multiplicative ℤ)}
     (hA : ∀ i j, Valued.v (A i j - (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) i j) ≤ g) :
     ∀ i j, Valued.v (embedMat2 A i j - (1 : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i j) ≤ g := by
-  have h00 : Valued.v (A 0 0 - 1) ≤ g := by simpa using hA 0 0
+  have h00 : Valued.v (A 0 0 - 1) ≤ g := hA 0 0
   have h01 : Valued.v (A 0 1) ≤ g := by simpa using hA 0 1
   have h10 : Valued.v (A 1 0) ≤ g := by simpa using hA 1 0
-  have h11 : Valued.v (A 1 1 - 1) ≤ g := by simpa using hA 1 1
+  have h11 : Valued.v (A 1 1 - 1) ≤ g := hA 1 1
   intro i j
   fin_cases i <;> fin_cases j <;> simp [embedMat2, h00, h01, h10, h11]
 
@@ -919,10 +925,10 @@ private theorem diagUnits2_entries_sub_one_le {k : ℕ} {u w : (v.adicCompletion
   intro i j
   rw [coe_diagUnits2]
   fin_cases i <;> fin_cases j
-  · simpa using hu
+  · exact hu
   · simp
   · simp
-  · simpa using hw
+  · exact hw
 
 private theorem diagUnits2_inv_entries_sub_one_le {k : ℕ} (hk : 1 ≤ k) {u w : (v.adicCompletion ℚ)ˣ}
     (hu : Valued.v ((u : v.adicCompletion ℚ) - 1) ≤ WithZero.exp (-(k : ℤ)))
@@ -939,10 +945,10 @@ private theorem diagUnits2_inv_entries_sub_one_le {k : ℕ} (hk : 1 ≤ k) {u w 
   intro i j
   rw [coe_diagUnits2_inv]
   fin_cases i <;> fin_cases j
-  · simpa using hu'
+  · exact hu'
   · simp
   · simp
-  · simpa using hw'
+  · exact hw'
 
 private theorem iotaGL_diagUnits2_entries_le {k : ℕ} (hk : 1 ≤ k) {u w : (v.adicCompletion ℚ)ˣ}
     (hu : Valued.v ((u : v.adicCompletion ℚ) - 1) ≤ WithZero.exp (-(k : ℤ)))
@@ -1118,7 +1124,7 @@ private theorem iotaGL_mul_radicalP21 (h : GL (Fin 2) F) (x : Fin 2 → F) :
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+    simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem apply_radicalP21_mul {ψ : AddChar F ℂ} {W : GL (Fin 3) F → ℂ} (hW : IsGL3PsiWhittakerFn ψ W)
     (x : Fin 2 → F) (g : GL (Fin 3) F) : W (radicalP21 x * g) = ψ (x 1) * W g := by
@@ -1149,12 +1155,12 @@ private theorem sum_product_dotChar (ψ : AddChar F ℂ) (ζ : Fin 2 → F) (s�
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
   rw [dotChar_apply, ← AddChar.map_add_eq_mul]
   congr 1
-  simp [dotProduct, Fin.sum_univ_two]
+  simp [dotProduct]
 
 omit [CommRing F] in
 
 private theorem vecPair_injective : Function.Injective fun p : F × F => (![p.1, p.2] : Fin 2 → F) :=
-  fun p q hpq => Prod.ext (by simpa using congrFun hpq 0) (by simpa using congrFun hpq 1)
+  fun p q hpq => Prod.ext (congrFun hpq 0) (congrFun hpq 1)
 
 end LastColumn
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_iotaGL_bump.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_iotaGL_bump.LanglandsTunnell.CubicInduction P2MW.S_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_iotaGL_bump.LanglandsTunnell.CubicInduction.Kirillov"
@@ -1481,7 +1487,7 @@ private theorem exists_bump_of_isCompact {ψ : AddChar (v.adicCompletion ℚ) �
     simpa only [Subgroup.coe_mul, mul_assoc] using this
   ·
     intro h hne
-    simp only [Pi.smul_apply, smul_eq_mul] at hne
+    simp only [Pi.smul_apply] at hne
     have hne' := right_ne_zero_of_mul hne
     rw [hFiota] at hne'
     obtain ⟨q, -, hq⟩ := Finset.exists_ne_zero_of_sum_ne_zero hne'
@@ -1489,7 +1495,7 @@ private theorem exists_bump_of_isCompact {ψ : AddChar (v.adicCompletion ℚ) �
     refine ⟨x, u * (q.out : GL (Fin 2) (v.adicCompletion ℚ))⁻¹, U₁.mul_mem (hUle hu) (U₁.inv_mem q.out.2), ?_⟩
     rw [eq_mul_inv_of_mul_eq hxu, mul_assoc]
   ·
-    simp only [Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.smul_apply]
     exact inv_mul_cancel₀ hc
 
 end PrescribedCell
@@ -1642,11 +1648,11 @@ private theorem addChar_d_mul_eq_one (hW : IsGL3PsiWhittakerFn ψ W₀) {k' : �
     (ht : W₀ (iotaGL (diagUnits2 a d)) ≠ 0) {z : v.adicCompletion ℚ} (hz : Valued.v z ≤ WithZero.exp (-(k' : ℤ))) :
     ψ ((d : v.adicCompletion ℚ) * z) = 1 := by
   have hk : radicalP21 ![0, z] ∈ congruenceGL v (Fin 3) k' :=
-    radicalP21_mem_congruenceGL v (by simp) (by simpa using hz)
+    radicalP21_mem_congruenceGL v (by simp) (hz)
   have h1 : W₀ (iotaGL (diagUnits2 a d) * radicalP21 ![0, z]) = W₀ (iotaGL (diagUnits2 a d)) := hK _ hk _
   have h3 : (((diagUnits2 a d : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) *ᵥ
       ![0, z]) 1 = (d : v.adicCompletion ℚ) * z := by
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    simp [Matrix.mulVec, dotProduct]
   rw [apply_iotaGL_mul_radicalP21 hW, h3] at h1
   exact eq_one_of_mul_eq_self h1 ht
 
@@ -1670,7 +1676,7 @@ private theorem isOpen_comap_conj {G : Subgroup (GL (Fin 2) (v.adicCompletion �
   have hc : Continuous fun k : GL (Fin 2) (v.adicCompletion ℚ) => l * k * l⁻¹ :=
     (continuous_const.mul continuous_id).mul continuous_const
   have h__af := hG.preimage hc
-  simp only [Subgroup.coe_comap, MulEquiv.coe_toMonoidHom, MulAut.conj_apply] at h__af ⊢
+  simp only [Subgroup.coe_comap, MulEquiv.coe_toMonoidHom] at h__af ⊢
   exact h__af
 
 private theorem comap_conj_le {G U₀ : Subgroup (GL (Fin 2) (v.adicCompletion ℚ))} {l : GL (Fin 2) (v.adicCompletion ℚ)}
@@ -1706,7 +1712,7 @@ private theorem exists_bump_transport {W W' : LocalGL3 v → ℂ} (hW : IsGL3Psi
     simp only [Pi.smul_apply, gl3AmbientRightTranslate_apply, smul_eq_mul, ← map_mul]
     rw [show h * k * l⁻¹ = h * l⁻¹ * (l * k * l⁻¹) by group, hinv _ hk' (h * l⁻¹)]
   · intro h hh
-    simp only [Pi.smul_apply, gl3AmbientRightTranslate_apply, smul_eq_mul, ← map_mul] at hh
+    simp only [Pi.smul_apply, gl3AmbientRightTranslate_apply, ← map_mul] at hh
     obtain ⟨x, k, hk, hx⟩ := hsupp (h * l⁻¹) (right_ne_zero_of_mul hh)
     refine ⟨x - x₀, l⁻¹ * k * l, ?_, ?_⟩
     · simpa only [Subgroup.mem_comap, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, ← mul_assoc, mul_inv_cancel,
@@ -1766,12 +1772,12 @@ private theorem rowTwoCut_pairSet_apply_iotaGL [DecidableEq F] {ψ : AddChar F �
 private theorem bigCell_apply_one_zero (x : F) (a d : Fˣ) (e : F) :
     ((unipotentGL2 x * diagUnits2 a d * lowerUnipotentGL2 e : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 1 0 =
       (d : F) * e := by
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem bigCell_apply_one_one (x : F) (a d : Fˣ) (e : F) :
     ((unipotentGL2 x * diagUnits2 a d * lowerUnipotentGL2 e : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 1 1 =
       (d : F) := by
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Units.val_mul, Matrix.mul_apply]
 
 private theorem addChar_entries_eq_one_of_apply_ne_zero {ψ : AddChar F ℂ} {V : GL (Fin 3) F → ℂ}
     (hV : IsGL3PsiWhittakerFn ψ V) {L : Set F} (h0 : (0 : F) ∈ L)
@@ -1781,19 +1787,19 @@ private theorem addChar_entries_eq_one_of_apply_ne_zero {ψ : AddChar F ℂ} {V 
   constructor
   · have hc := apply_iotaGL_mul_radicalP21 hV h ![z, 0]
     have hmv : ((h : Matrix (Fin 2) (Fin 2) F) *ᵥ ![z, 0]) 1 = (h : Matrix (Fin 2) (Fin 2) F) 1 0 * z := by
-      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+      simp [Matrix.mulVec, dotProduct]
     rw [hmv] at hc
     exact addChar_eq_one_of_apply_ne_zero _ (hrad z hz 0 h0 _) hc hne
   · have hc := apply_iotaGL_mul_radicalP21 hV h ![0, z]
     have hmv : ((h : Matrix (Fin 2) (Fin 2) F) *ᵥ ![0, z]) 1 = (h : Matrix (Fin 2) (Fin 2) F) 1 1 * z := by
-      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+      simp [Matrix.mulVec, dotProduct]
     rw [hmv] at hc
     exact addChar_eq_one_of_apply_ne_zero _ (hrad 0 h0 z hz _) hc hne
 
 private theorem unipotentGL2_mulVec_sub (y p r : F) :
     ((unipotentGL2 y : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) *ᵥ ![p - y * r, r] = ![p, r] := by
   ext i
-  fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  fin_cases i <;> simp [Matrix.mulVec, Fin.sum_univ_two]
 
 private theorem ratioCut_apply_mul_radicalP21 (ψ : AddChar F ℂ) (c : F) (s : Finset F) {W : GL (Fin 3) F → ℂ}
     {L : Set F} (hW : ∀ y ∈ s, ∀ p ∈ L, ∀ r ∈ L, ∀ g, W (g * radicalP21 ![p - y * r, r]) = W g) {p r : F}
@@ -2039,7 +2045,7 @@ private theorem sum_eq_card_of_forall_eq_one {α : Type*} {s : Finset α} {f : �
 private theorem unipotent_mul_diag_mul_apply_zero_one (x : F) (a d : Fˣ) (κ : GL (Fin 2) F) :
     ((unipotentGL2 x * diagUnits2 a d * κ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 0 1 =
       (a : F) * (κ : Matrix (Fin 2) (Fin 2) F) 0 1 + x * ((d : F) * (κ : Matrix (Fin 2) (Fin 2) F) 1 1) := by
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply, Fin.sum_univ_two]
   ring
 
 private theorem ratio_sub_eq (a₀ d₀ u w : Fˣ) :
@@ -2327,9 +2333,9 @@ private theorem ratioCut_rad : ∀ p ∈ {y : v.adicCompletion ℚ | Valued.v y 
       (valued_mul_le_exp_add ((D.sM_le y hy).trans (WithZero.exp_le_exp.mpr D.hMp)) hr').trans
         (WithZero.exp_le_exp.mpr (by omega))
     have hp'' : Valued.v p' ≤ WithZero.exp (-(k' : ℤ)) := le_trans hp' (WithZero.exp_le_exp.mpr (by omega))
-    simpa using Valuation.map_sub_le _ hp'' hyr
+    exact Valuation.map_sub_le _ hp'' hyr
   · have hr'' : Valued.v r' ≤ WithZero.exp (-(k' : ℤ)) := le_trans hr' (WithZero.exp_le_exp.mpr (by omega))
-    simpa using hr''
+    exact hr''
 
 private theorem d₀_rad : ∀ y ∈ {y : v.adicCompletion ℚ | Valued.v y ≤ WithZero.exp (-((k' : ℤ) + (Mp : ℤ)))},
     ψ ((d₀ : v.adicCompletion ℚ) * y) = 1 := fun y hy =>
@@ -2483,7 +2489,7 @@ private theorem torusBump [DecidableEq (v.adicCompletion ℚ)]
     ?_, ?_, ?_⟩
   ·
     intro k hk h
-    simp only [Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.smul_apply]
     congr 1
     by_cases hcellh : ∃ x : v.adicCompletion ℚ, ∃ κ ∈ mixedCongruence v Mo P D.hMP,
         h = unipotentGL2 x * diagUnits2 a₀ d₀ * κ
@@ -2500,7 +2506,7 @@ private theorem torusBump [DecidableEq (v.adicCompletion ℚ)]
       rw [h0, h0']
   ·
     intro h hh
-    simp only [Pi.smul_apply, smul_eq_mul] at hh
+    simp only [Pi.smul_apply] at hh
     exact hsupp h (right_ne_zero_of_mul hh)
   ·
     simp only [Pi.smul_apply, smul_eq_mul]

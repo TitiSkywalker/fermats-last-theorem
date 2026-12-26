@@ -1,24 +1,24 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_ModularCurve_qExpand_coeffEmb_mem_laurentBaseChange_xHFunctionField_of_mem_modularFunctionFieldFull
-import Theorems.Thm_IsLocalRing_isUnit_natCast_guardPrime_sub_one_div_two_of_charP_two
-import Theorems.Thm_IntermediateField_exists_ringHom_complex_apply_eq_exp_of_isPrimitiveRoot
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_isMaximal_chartAlgFin_mem_ssJSet_over_of_ssPlaces_of_eq_two_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_supersingularAffineChart_ends_moduliHasse_commonChart_orbitPoles_chartAlgFin_igusaSep_deckSep_linkedScalars_linkedInertia_of_tame_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_isLevelAutAt_map_chartAlgFin_eq_of_over_of_over_of_not_dvd_of_eq_two_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_rigidChart_decompositionOrder_eq_placeWidthChar_of_decompositionUnique_linkedScalars_of_eq_two_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_supersingularDVR_affineChart_poles_moduliHasse_commonChart_nodes_igusaSep_deckSep_linkedScalars_linkedInertia_of_rigidChart_of_eq_two_of_dvd
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_qExpand_coeffEmb_mem_laurentBaseChange_xHFunctionField_of_mem_modularFunctionFieldFull
+public import Theorems.Thm_IsLocalRing_isUnit_natCast_guardPrime_sub_one_div_two_of_charP_two
+public import Theorems.Thm_IntermediateField_exists_ringHom_complex_apply_eq_exp_of_isPrimitiveRoot
+public import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_isMaximal_chartAlgFin_mem_ssJSet_over_of_ssPlaces_of_eq_two_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_supersingularAffineChart_ends_moduliHasse_commonChart_orbitPoles_chartAlgFin_igusaSep_deckSep_linkedScalars_linkedInertia_of_tame_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_isLevelAutAt_map_chartAlgFin_eq_of_over_of_over_of_not_dvd_of_eq_two_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_Diamond_rigidChart_decompositionOrder_eq_placeWidthChar_of_decompositionUnique_linkedScalars_of_eq_two_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_supersingularDVR_affineChart_poles_moduliHasse_commonChart_nodes_igusaSep_deckSep_linkedScalars_linkedInertia_of_rigidChart_of_eq_two_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_supersingularDVR_affineChart_poles_moduliHasse_commonChart_nodes_igusaSep_inertia_of_levelField_of_eq_two_of_dvd
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions CuspForm.GammaH_finiteIndex ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup
 attribute [-instance] KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul ModularCurve.LevelModuliDatum.Twist.instCommRing ModularCurve.LevelModuliDatum.Twist.instAlgebra ModularCurve.LevelModuliPackageAbs.instCommRing ModularCurve.LevelModuliPackageAbs.instAlgebra HomogeneousIdealQuotientGrading.quotGradingSubmoduleGradedMonoid HomogeneousIdealQuotientGrading.quotGradingGradedMonoid HomogeneousIdealQuotientGrading.quotGradingSubmoduleGradedAlgebraOfHomogeneous HomogeneousIdealQuotientGrading.quotGradingGradedRingOfHomogeneous AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulNat AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instZero WeierstrassCurve.Generic.isElliptic_curve ModularCurve.LevelP.instCommRingUnivBase ModularCurve.LevelP.instAwayMvPolynomialFinOfNatNatIntPDeltaUnivBase
@@ -410,11 +410,11 @@ theorem solution
         map_mul' := by intro a b; ext; simp
         map_zero' := by ext; simp
         map_add' := by intro a b; ext; simp }
-    have hu' : IsUnit ((q : ℕ) : ↥A) := by simpa using hu.map φ
+    have hu' : IsUnit ((q : ℕ) : ↥A) := hu.map φ
     have hmem : ((q : ℕ) : ↥A) ∈ maximalIdeal ↥A := by
       rw [← ValuationSubring.coe_mem_nonunits_iff]
       first
-        | simpa using hA
+        | exact hA
         | (have h' := hA; simp at h'; exact h')
         | (simp; exact hA)
         | exact hA
@@ -493,7 +493,7 @@ theorem solution
         map_mul' := by intro a b; ext; simp
         map_zero' := by ext; simp
         map_add' := by intro a b; ext; simp }
-    have hu' : IsUnit ((q : ℕ) : ↥A) := by simpa using hu.map φ
+    have hu' : IsUnit ((q : ℕ) : ↥A) := hu.map φ
     have hmem : ((q : ℕ) : ↥A) ∈ maximalIdeal ↥A := by
       rw [← ValuationSubring.coe_mem_nonunits_iff]
       first

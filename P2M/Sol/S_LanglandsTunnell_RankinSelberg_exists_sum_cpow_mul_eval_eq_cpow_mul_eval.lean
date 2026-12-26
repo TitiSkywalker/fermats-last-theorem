@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_sum_cpow_mul_eval_eq_cpow_mul_eval
 
 set_option autoImplicit false

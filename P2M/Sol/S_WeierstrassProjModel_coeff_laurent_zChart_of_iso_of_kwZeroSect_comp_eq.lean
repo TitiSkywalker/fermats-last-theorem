@@ -1,20 +1,22 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Theorems.Thm_WeierstrassProjModel_isOriginChartSection_kwZeroSect_kwYChartEval
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ker_eq_span_of_originChartRing
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originChart_rel
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ringHom_originChartRing_ext
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originChart_rel_unique_of_mem_maximalIdeal
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_ringHom_originChartRing_powerSeries
-import Theorems.Thm_WeierstrassProjModel_exists_zChartAway_equiv_coordinateRing
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Theorems.Thm_WeierstrassProjModel_isOriginChartSection_kwZeroSect_kwYChartEval
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ker_eq_span_of_originChartRing
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originChart_rel
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ringHom_originChartRing_ext
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originChart_rel_unique_of_mem_maximalIdeal
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_ringHom_originChartRing_powerSeries
+public import Theorems.Thm_WeierstrassProjModel_exists_zChartAway_equiv_coordinateRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_coeff_laurent_zChart_of_iso_of_kwZeroSect_comp_eq
 
 set_option autoImplicit false
@@ -50,7 +52,7 @@ theorem overlap_identities :
     simp only [HomogeneousLocalization.val_mul, Away.val_mk, Localization.mk_mul]
     rw [Localization.mk_eq_mk_iff, Localization.r_iff_exists]
     refine ⟨1, ?_⟩
-    simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, pow_one]
+    simp only [one_mul, Submonoid.coe_mul, pow_one]
     ring
   · unfold toOverlapZ toOverlapY yOverZ zOverY
     rw [awayMap_mk, awayMap_mk]
@@ -58,7 +60,7 @@ theorem overlap_identities :
     simp only [HomogeneousLocalization.val_mul, HomogeneousLocalization.val_one, Away.val_mk, Localization.mk_mul]
     rw [← Localization.mk_one, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
     refine ⟨1, ?_⟩
-    simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, pow_one, mul_one]
+    simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, mul_one]
     ring
 
 theorem exists_overlap_hom_of_specMap_comp_eq {S : Type} [CommRing S]
@@ -141,14 +143,14 @@ theorem zChart_ringHom_ext {B : Type} [CommRing B]
     apply e.injective
     rw [RingEquiv.apply_symm_apply]
     have := hmk 1 (MvPolynomial.X 0)
-      ((MvPolynomial.mem_homogeneousSubmodule _ _).mpr (by simpa using MvPolynomial.isHomogeneous_X T 0))
-    simp only [MvPolynomial.aeval_X, Matrix.cons_val_zero] at this
+      ((MvPolynomial.mem_homogeneousSubmodule _ _).mpr (MvPolynomial.isHomogeneous_X T 0))
+    simp only [MvPolynomial.aeval_X] at this
     exact this.symm
   have hy' : e.symm (Ideal.Quotient.mk _ Polynomial.X) = yOverZ V := by
     apply e.injective
     rw [RingEquiv.apply_symm_apply]
     have := hmk 1 (MvPolynomial.X 1)
-      ((MvPolynomial.mem_homogeneousSubmodule _ _).mpr (by simpa using MvPolynomial.isHomogeneous_X T 1))
+      ((MvPolynomial.mem_homogeneousSubmodule _ _).mpr (MvPolynomial.isHomogeneous_X T 1))
     simp only [MvPolynomial.aeval_X, Matrix.cons_val_one, Matrix.head_cons] at this
     exact this.symm
   have hr : ∀ r : T, e.symm (Ideal.Quotient.mk _ (Polynomial.C (Polynomial.C r))) = zStr V r := by
@@ -310,7 +312,7 @@ theorem exists_formalChart_of_iso
     · intro t
       have h := hΦc t
       have h2 := RingHom.congr_fun (kwYChartEval_section T W) t
-      simp only [RingHom.comp_apply, RingHom.id_apply] at h h2
+      simp only [RingHom.comp_apply] at h h2
       rw [RingHom.comp_apply, h, PowerSeries.constantCoeff_C]
       exact h2.symm
     · rw [RingHom.comp_apply, hΦx, map_neg, PowerSeries.constantCoeff_X, neg_zero]; exact hχx.symm
@@ -363,7 +365,7 @@ theorem exists_formalChart_of_iso
       Spec.map_injective (by rw [Spec.map_comp]; exact h2)
     intro t
     have := congrArg (fun f : CommRingCat.of T ⟶ CommRingCat.of (PowerSeries T) => f.hom t) h3
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp, Function.comp_apply] at this
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at this
     exact this.trans (hΦc t)
 
 end FormalPoint

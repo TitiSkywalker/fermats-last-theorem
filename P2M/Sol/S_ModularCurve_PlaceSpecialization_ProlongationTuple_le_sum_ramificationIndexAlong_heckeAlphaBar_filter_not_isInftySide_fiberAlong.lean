@@ -1,35 +1,35 @@
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_AlgebraicCurve_PlaceDepth
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_AlgebraicCurve_Place_one_le_ramificationIndexAlong
-import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
-import Theorems.Thm_ModularCurve_exists_algEquiv_comp_heckeAlphaBar_eq_heckeBetaBar
-import Theorems.Thm_AlgebraicCurve_finrankAlong_comp
-import Theorems.Thm_ModularCurve_finrankAlong_heckeBetaBar
-import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_prime
-import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
-import Theorems.Thm_ModularCurve_inertiaDegAlong_eq_one_laurentBaseChange
-import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndexAlong_mul_inertiaDegAlong
-import Theorems.Thm_ModularCurve_exists_pair_fiberAlong_heckeBetaBar_of_ord_neg
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_isInftySide_atkinLehnerBar_smul_iff
-import Theorems.Thm_ModularCurve_geomAut_atkinLehner_comp_legs
-import Theorems.Thm_AlgebraicCurve_Place_ramificationIndexAlong_smul
-import Theorems.Thm_AlgebraicCurve_exists_place_over_of_simple_root_along
-import Theorems.Thm_ModularCurve_minpoly_heckeAlphaBar_along_heckeBetaBar
-import Theorems.Thm_ModularCurve_finiteAlong_heckeBetaBar_of_prime
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_prime
-import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le
-import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import Theorems.Thm_ModularCurve_swapBivar_eq_of_evalSymm
-import Theorems.Thm_ModularCurve_isRational_place_modularFunctionFieldBar
-import Mathlib.RingTheory.Norm.Basic
-import Mathlib.FieldTheory.Minpoly.Field
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_AlgebraicCurve_PlaceDepth
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_AlgebraicCurve_Place_one_le_ramificationIndexAlong
+public import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
+public import Theorems.Thm_ModularCurve_exists_algEquiv_comp_heckeAlphaBar_eq_heckeBetaBar
+public import Theorems.Thm_AlgebraicCurve_finrankAlong_comp
+public import Theorems.Thm_ModularCurve_finrankAlong_heckeBetaBar
+public import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_prime
+public import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
+public import Theorems.Thm_ModularCurve_inertiaDegAlong_eq_one_laurentBaseChange
+public import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndexAlong_mul_inertiaDegAlong
+public import Theorems.Thm_ModularCurve_exists_pair_fiberAlong_heckeBetaBar_of_ord_neg
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_isInftySide_atkinLehnerBar_smul_iff
+public import Theorems.Thm_AlgebraicCurve_Place_ramificationIndexAlong_smul
+public import Theorems.Thm_AlgebraicCurve_exists_place_over_of_simple_root_along
+public import Theorems.Thm_ModularCurve_minpoly_heckeAlphaBar_along_heckeBetaBar
+public import Theorems.Thm_ModularCurve_finiteAlong_heckeBetaBar_of_prime
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_prime
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le
+public import Theorems.Thm_ModularCurve_isRational_place_modularFunctionFieldBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_le_sum_ramificationIndexAlong_heckeAlphaBar_filter_not_isInftySide_fiberAlong
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ HahnSeries.ramScale_apply
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 open AlgebraicCurve ModularCurve
 open ModularCurve.PlaceSpecialization.ProlongationTuple
@@ -306,7 +306,7 @@ private def jN (N : ℕ) [NeZero N] : modularFunctionFieldBar N :=
 private theorem heckeAlphaBar_jN (N q : ℕ) [NeZero N] [Fact q.Prime] :
     heckeAlphaBar ℚ̄ N q (jN N) = jFun N q := by
   apply Subtype.ext
-  simp [jN, jFun, coe_heckeAlphaBar]
+  simp [jN, jFun]
 
 private theorem heckeBetaBar_jN (N q : ℕ) [NeZero N] [Fact q.Prime] :
     heckeBetaBar ℚ̄ N q (jN N) = jQFun N q := by
@@ -319,7 +319,7 @@ private theorem coeffEmb_jq_eq_jqModC : coeffEmb (AlgebraicClosure ℚ) jq = jqM
   have hmap : jNumQ.map (algebraMap ℚ (AlgebraicClosure ℚ))
       = jNum.map (Int.castRingHom (AlgebraicClosure ℚ)) := by
     ext n
-    simp [jNumQ, PowerSeries.coeff_map]
+    simp [jNumQ]
   rw [jq, jqModC, map_mul]
   congr 1
   · ext k
@@ -483,8 +483,7 @@ private theorem dvd_coeff_sub_principal {q : ℕ} [hq : Fact q.Prime] (data : Mo
     rw [map_sub, reduceModBivar_principal, sub_eq_zero]
     exact hKr
   have h1 := congrArg (fun P => Polynomial.coeff (Polynomial.coeff P i) k) h
-  simp only [reduceModBivar, Polynomial.coe_mapRingHom, Polynomial.coeff_map, Polynomial.coeff_zero,
-    eq_intCast] at h1
+  simp only [reduceModBivar, Polynomial.coe_mapRingHom, Polynomial.coeff_map, Polynomial.coeff_zero] at h1
   exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ q).mp h1
 
 private theorem valuation_eval₂_le_of_dvd (A : ValuationSubring (AlgebraicClosure ℚ)) (q : ℕ) (p : Polynomial ℤ)
@@ -496,7 +495,7 @@ private theorem valuation_eval₂_le_of_dvd (A : ValuationSubring (AlgebraicClos
   refine Valuation.map_sum_le _ fun k hk => ?_
   obtain ⟨m, hm⟩ := hp k
   have hm1 : A.valuation (m : AlgebraicClosure ℚ) ≤ 1 := A.valuation_le_one ⟨(m : AlgebraicClosure ℚ), by simp⟩
-  have hk' : k ≤ d := by simpa [Nat.lt_succ_iff] using hk
+  have hk' : k ≤ d := by simpa using hk
   simp only [hm, map_mul, map_pow, eq_intCast, Int.cast_natCast]
   refine le_trans (mul_le_mul' (mul_le_mul' le_rfl hm1) (pow_le_pow_right₀ hJ hk')) ?_
   rw [mul_one]
@@ -581,7 +580,7 @@ private theorem coeff_sizes {q : ℕ} [hq : Fact q.Prime] (A : ValuationSubring 
         simp only [zero_sub, sub_zero, add_zero, Polynomial.eval₂_neg, Polynomial.eval₂_X, Valuation.map_neg, hJ]
         exact hγq
       · rw [if_neg hi]
-        simp only [sub_zero, add_zero, Polynomial.eval₂_zero, Valuation.map_zero]
+        simp only [sub_zero, add_zero, Polynomial.eval₂_zero]
         exact zero_lt_iff.2 (pow_ne_zero _ hγ0)
     rw [coeff_eval_eq]
     exact lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt hp (lt_of_le_of_lt (hrem' i (by omega)) (hsmall _)))
@@ -789,12 +788,12 @@ private theorem card_roots_filter_size_eq {q : ℕ} (hq : 1 < q) {γ : Γ₀} (h
     have hb' : 2 ≤ Multiset.card (P.roots.filter fun y => v y = γ ^ q) := not_le.1 hb
     have h3 : q * 2 * q ≤ q * Multiset.card (P.roots.filter fun y => v y = γ ^ q) * q :=
       Nat.mul_le_mul_right q (Nat.mul_le_mul_left q hb')
-    nlinarith [h3, Nat.mul_le_mul_left q hq, hexp, hcard]
+    linarith [h3, Nat.mul_le_mul_left q hq, hexp, hcard]
   have hb2 : 1 ≤ Multiset.card (P.roots.filter fun y => v y = γ ^ q) := by
     by_contra hb
     have hb0 : Multiset.card (P.roots.filter fun y => v y = γ ^ q) = 0 := by omega
     rw [hb0] at hexp hcard
-    nlinarith [hexp, hcard, Nat.mul_le_mul_left q hq]
+    linarith [hexp, hcard, Nat.mul_le_mul_left q hq]
   omega
 
 private theorem eq_of_isRoot_of_size_eq {q : ℕ} (hq : 1 < q) {γ : Γ₀} (hγ : 1 < γ) {P : K[X]} (hmonic : P.Monic)
@@ -871,7 +870,7 @@ private noncomputable def fibrePoly (Φ : Polynomial (Polynomial ℤ)) (J : Alge
 
 private theorem fibrePoly_coeff (Φ : Polynomial (Polynomial ℤ)) (J : AlgebraicClosure ℚ) (i : ℕ) :
     (fibrePoly Φ J).coeff i = (Φ.coeff i).eval₂ (Int.castRingHom _) J := by
-  simp [fibrePoly, coeff_map]
+  simp [fibrePoly]
 
 private theorem eval_fibrePoly (Φ : Polynomial (Polynomial ℤ)) (J y : AlgebraicClosure ℚ) :
     (fibrePoly Φ J).eval y = evalModularPair J y Φ := by
@@ -970,7 +969,7 @@ private theorem map_innerAt {R S : Type*} [CommRing R] [CommRing S] (f : R →+*
 
 private theorem derivative_innerAt {R : Type*} [CommRing R] (c : R) (Φ : Polynomial (Polynomial ℤ)) :
     Polynomial.derivative (innerAt c Φ) = innerAt c (Polynomial.derivative Φ) := by
-  simp [innerAt, Polynomial.derivative_map]
+  simp [innerAt]
 
 private theorem innerAt_monic {R : Type*} [CommRing R] [Nontrivial R] (c : R) (data : ModularPolynomialData q) :
     (innerAt c data.Φ).Monic :=
@@ -1218,7 +1217,7 @@ private theorem valuation_natCast_lt_one {q : ℕ} [Fact q.Prime] (A : Valuation
   have hmax : ((q : ℕ) : A) ∈ IsLocalRing.maximalIdeal A :=
     IsLocalRing.le_maximalIdeal (RingHom.ker_ne_top red) hker
   have h := (A.valuation_lt_one_iff ((q : ℕ) : A)).mp hmax
-  simpa using h
+  exact h
 
 private theorem exists_hasValue_jFun_of_isZeroSide
     {q : ℕ} [Fact q.Prime]

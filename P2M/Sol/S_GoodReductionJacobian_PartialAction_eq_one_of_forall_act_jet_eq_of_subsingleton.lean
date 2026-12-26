@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_GoodReductionJacobian_PartialAction
-import Theorems.Thm_AlgebraicGeometry_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq_of_isSchemeTheoreticallyDominant
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_irreducibleSpace_range_eq_connectedComponent_finiteIndex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_GoodReductionJacobian_PartialAction
+public import Theorems.Thm_AlgebraicGeometry_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq_of_isSchemeTheoreticallyDominant
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_irreducibleSpace_range_eq_connectedComponent_finiteIndex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_PartialAction_eq_one_of_forall_act_jet_eq_of_subsingleton
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ
 
@@ -272,7 +277,7 @@ theorem main [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k)
       apply pullback.hom_ext
       · simp only [pair, pullback.lift_fst, Category.assoc, GoodReductionJacobian.schemeHomOverComp_coe]
         rw [← Category.assoc, pullback.lift_fst, Category.id_comp]
-      · simp only [pair, pullback.lift_snd, Category.assoc]
+      · simp only [pullback.lift_snd, Category.assoc]
         rw [← Category.assoc lam1, pullback.lift_snd, Category.assoc, hq₁, hP₀T]
     intro w hw
     rw [hpair, Scheme.Hom.comp_base] at hw
@@ -323,10 +328,10 @@ theorem main [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k)
         (⟨pullback.snd t (jn ≫ p) ≫ jn, by rw [Category.assoc, pullback.condition]⟩ :
           SchemeHomOver (pullback.fst t (jn ≫ p) ≫ t) p) = sn ≫ D.ι ≫ Φ := by
       apply pullback.hom_ext
-      · simp only [pair, Category.assoc, pullback.lift_fst, GoodReductionJacobian.schemeHomOverComp_coe]
+      · simp only [Category.assoc, pullback.lift_fst, GoodReductionJacobian.schemeHomOverComp_coe]
         rw [← Category.assoc σ, pullback.lift_fst, hΦ_fst]
         simp only [Category.assoc]
-      · simp only [pair, Category.assoc, pullback.lift_snd]
+      · simp only [Category.assoc, pullback.lift_snd]
         rw [← Category.assoc σ, pullback.lift_snd, hg', hΦ_snd, hprx]
     have hl : σ ≫ a.liftDom _ _ hd = sn ≫ Φ' := by
       rw [← cancel_mono a.dom.ι, Category.assoc, liftDom_ι, hpair, Category.assoc, hΦ']

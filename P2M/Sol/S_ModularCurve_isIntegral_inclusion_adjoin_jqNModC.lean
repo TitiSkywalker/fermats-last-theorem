@@ -1,8 +1,12 @@
-import Definitions.Def_ModularCurve_X0ModL
-import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
-import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import Theorems.Thm_ModularCurve_exists_monic_natDegree_le_aeval_jqModC_eq_zero
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0ModL
+public import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
+public import Theorems.Thm_ModularCurve_exists_monic_natDegree_le_aeval_jqModC_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isIntegral_inclusion_adjoin_jqNModC
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 set_option autoImplicit false
@@ -82,7 +86,7 @@ private theorem solution_impl
     have h3 := Polynomial.hom_eval₂ m (IntermediateField.inclusion hle).toRingHom
       ((modularFunctionFieldC K p).val).toRingHom x
     rw [hcomp1] at h3
-    simpa using h3
+    exact h3
   have e2 : Polynomial.eval₂ (algebraMap
       (IntermediateField.adjoin K ({jqNModC K p} : Set (LaurentSeries K)))
       (LaurentSeries K)) (x : LaurentSeries K) m = 0 := by
@@ -98,7 +102,7 @@ private theorem solution_impl
         (IntermediateField.adjoin K ({jqNModC K p} : Set (LaurentSeries K)))
         ({jqModC K} : Set (LaurentSeries K)))
     rw [hmx, map_zero, hcomp2] at h2
-    simpa using h2.symm
+    exact h2.symm
   apply Subtype.val_injective
   show ((Polynomial.eval₂ (IntermediateField.inclusion hle).toRingHom x m :
       ↥(modularFunctionFieldC K p)) : LaurentSeries K)

@@ -1,23 +1,23 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
-import Definitions.Def_GroupCohomology_ContinuousH2Inflation
-import Definitions.Def_NumberField_SUnitsMax
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Definitions.Def_NumberField_SIdeleModule
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_PlaceTransport
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Theorems.Thm_M4aHerbrand_adeleBaseChange_local_rigidity
-import Theorems.Thm_NumberField_PlaceTransport_under_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
+public import Definitions.Def_NumberField_SUnitsMax
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Definitions.Def_NumberField_SIdeleModule
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_PlaceTransport
+public import Theorems.Thm_M4aHerbrand_adeleBaseChange_local_rigidity
+public import Theorems.Thm_NumberField_PlaceTransport_under_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_unitsMap_genuineBaseChange_mem_unitIdelesOutside_of_le
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -117,4 +117,4 @@ theorem solution
         ((exists_natCast_mem_under_iff S (σ⁻¹ • w)).1 ((under_mem_placesOverPrimesFinset_iff S _).1 h)))
     have := (NumberField.SUnits.mem_sUnits_iff ↥L ↥(levelField L F hLF) (placesOverPrimesFinset ↥L S) _).1
       (NumberField.SUnits.val_mem ↥L ↥(levelField L F hLF) (placesOverPrimesFinset ↥L S) x) 1 _ hnot
-    simpa using this
+    exact this

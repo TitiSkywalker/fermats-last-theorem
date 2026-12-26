@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Smooth_exists_orderedAffineCover_basicOpen_forall_lift_comp_eq_of_isAffine_of_isNilpotent
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_Smooth_exists_orderedAffineCover_basicOpen_forall_lift_comp_eq_of_isAffine_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

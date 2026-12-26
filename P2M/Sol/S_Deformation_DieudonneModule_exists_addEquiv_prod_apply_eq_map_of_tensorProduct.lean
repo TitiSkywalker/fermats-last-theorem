@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_DieudonneModule_exists_addEquiv_prod_apply_eq_map_of_tensorProduct
 
 open scoped TensorProduct
@@ -72,14 +78,14 @@ theorem toLinearMap_incl₁_comp_proj₁ :
       TensorProduct.map (WithConv.toConv (LinearMap.id : B₁ →ₗ[R] B₁)).ofConv
         (1 : WithConv (B₂ →ₗ[R] B₂)).ofConv := by
   refine TensorProduct.ext' fun x y => ?_
-  simp [LinearMap.convOne_apply, Algebra.algebraMap_eq_smul_one]
+  simp [Algebra.algebraMap_eq_smul_one]
 
 theorem toLinearMap_incl₂_comp_proj₂ :
     ((incl₂ R B₁ B₂ : B₂ →ₐ[R] B₁ ⊗[R] B₂).comp (proj₂ R B₁ B₂ : B₁ ⊗[R] B₂ →ₐ[R] B₂)).toLinearMap =
       TensorProduct.map (1 : WithConv (B₁ →ₗ[R] B₁)).ofConv
         (WithConv.toConv (LinearMap.id : B₂ →ₗ[R] B₂)).ofConv := by
   refine TensorProduct.ext' fun x y => ?_
-  simp [LinearMap.convOne_apply, TensorProduct.smul_tmul, TensorProduct.tmul_smul,
+  simp [TensorProduct.smul_tmul, TensorProduct.tmul_smul,
     Algebra.algebraMap_eq_smul_one]
 
 theorem convMul_ofConv_eq_id :

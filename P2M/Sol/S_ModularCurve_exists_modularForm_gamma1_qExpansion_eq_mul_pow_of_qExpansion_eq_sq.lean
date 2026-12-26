@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Theorems.Thm_ModularForm_exists_modularForm_mul_eq_of_analyticOrderAt_le_of_finiteIndex
-import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange_qExpFunctionFieldC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Theorems.Thm_ModularForm_exists_modularForm_mul_eq_of_analyticOrderAt_le_of_finiteIndex
+public import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange_qExpFunctionFieldC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_modularForm_gamma1_qExpansion_eq_mul_pow_of_qExpansion_eq_sq
 
 set_option autoImplicit false
@@ -145,7 +149,7 @@ theorem solution
     have hwt : 2 * (k : ℤ) + (a + a) = (a + (k : ℤ) * 1) + (a + (k : ℤ) * 1) := by ring
     rw [hf2, hwt, e1] at e2
     have e3 := congr_fun e2 τ
-    simp only [Pi.mul_apply, ModularForm.SL_slash] at e3
+    simp only [ModularForm.SL_slash] at e3
     have hsq : (((Φ : ℍ → ℂ) ∣[a + (k : ℤ) * 1] (A : GL (Fin 2) ℝ)) τ) ^ 2 =
         ((F₂ : ℍ → ℂ) ∣[2 * (k : ℤ)] (A : GL (Fin 2) ℝ)) τ * (((h : ℍ → ℂ) ∣[a] (A : GL (Fin 2) ℝ)) τ) ^ 2 := by
       rw [sq, sq]

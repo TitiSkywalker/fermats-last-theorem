@@ -1,14 +1,15 @@
-import Mathlib.NumberTheory.ZetaValues
-import Mathlib.Analysis.Fourier.ZMod
-import Mathlib.NumberTheory.LSeries.Dirichlet
-import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
-import Mathlib.NumberTheory.DirichletCharacter.Bounds
-import Mathlib.Analysis.SumOverResidueClass
-import Mathlib.Analysis.PSeries
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.Data.ZMod.Units
-import Mathlib.Tactic
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ZetaValues
+public import Mathlib.Analysis.Fourier.ZMod
+public import Mathlib.NumberTheory.LSeries.Dirichlet
+public import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
+public import Mathlib.Tactic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even
 
 set_option autoImplicit false
@@ -26,7 +27,7 @@ theorem wt_cast (N t : ℕ) : (wt N t : ℝ) = 6 * (t : ℝ) ^ 2 - 6 * (N : ℝ)
 
 theorem eval_map_bernoulli_two (x : ℝ) :
     (Polynomial.map (algebraMap ℚ ℝ) (Polynomial.bernoulli 2)).eval x = x ^ 2 - x + 1 / 6 := by
-  simp [Polynomial.bernoulli, Finset.sum_range_succ, bernoulli_one, bernoulli_two, Polynomial.eval_monomial]
+  simp [Polynomial.bernoulli, Finset.sum_range_succ, bernoulli_one, bernoulli_two]
   ring
 
 theorem hasSum_cos_div_sq {x : ℝ} (hx : x ∈ Set.Icc (0 : ℝ) 1) :
@@ -330,7 +331,7 @@ theorem psi_eq_zero (g : ZMod N → ℝ)
       intro u
       have h := tsum_psi_div_sq_eq_zero g horth (((((u : ZMod M)).val : ℕ) : ZMod N) * k)
       rw [tsum_psi_eq_sum_residues g k M hk ((u : ZMod M)).val] at h
-      simpa only [ha, ZMod.natCast_zmod_val] using h
+      simpa only [ZMod.natCast_zmod_val] using h
     have h1 := eq_zero_of_convolution M a hnu hconv 1
     simpa only [ha, Units.val_one, ZMod.val_one, Nat.cast_one, one_mul] using h1
 
@@ -416,7 +417,7 @@ noncomputable def T : (ZMod N → ℚ) →ₗ[ℚ] (ZMod N → ℚ) :=
   ∑ s : ZMod N, (LinearMap.proj s : (ZMod N → ℚ) →ₗ[ℚ] ℚ).smulRight (fam N s)
 
 theorem T_apply (c : ZMod N → ℚ) (r : ZMod N) : T c r = ∑ s : ZMod N, c s * fam N s r := by
-  simp [T, LinearMap.sum_apply, LinearMap.smulRight_apply, Finset.sum_apply, smul_eq_mul]
+  simp [T, LinearMap.sum_apply, Finset.sum_apply, smul_eq_mul]
 
 theorem T_mem_span (c : ZMod N → ℚ) : T c ∈ Submodule.span ℚ (Set.range (fam N)) := by
   rw [T, LinearMap.sum_apply]

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_isPrime_span_singleton_and_isDiscreteValuationRing_localization_of_notMem_sq
 attribute [-instance] instTopologicallyFGOfFiniteType
 

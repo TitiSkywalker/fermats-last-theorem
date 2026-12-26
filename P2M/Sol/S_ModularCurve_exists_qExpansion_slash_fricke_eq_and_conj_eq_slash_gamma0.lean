@@ -1,8 +1,12 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_exists_qExpansion_S_smul_eq_and_conj_eq_of_ratCast_qExpansion
-import Theorems.Thm_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_exists_qExpansion_S_smul_eq_and_conj_eq_of_ratCast_qExpansion
+public import Theorems.Thm_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_qExpansion_slash_fricke_eq_and_conj_eq_slash_gamma0
 
 set_option autoImplicit false
@@ -70,7 +74,7 @@ theorem frickeGL_eq_mul_diag (L L' t : ℕ) [NeZero L] [NeZero L'] [NeZero t] (h
     frickeGL L' = frickeGL L * diagGL (t : ℝ) (natCast_pos' t) := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h]
 
 def liftDiag (t : ℕ) [NeZero t] (γ : SL(2, ℤ)) (h : (t : ℤ) ∣ γ 1 0) : SL(2, ℤ) :=
   ⟨!![γ 0 0, t * γ 0 1; γ 1 0 / t, γ 1 1], by
@@ -102,7 +106,7 @@ theorem diagGL_mul_eq (t : ℕ) [NeZero t] (γ : SL(2, ℤ)) (h : (t : ℤ) ∣ 
   have ht : (t : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne t
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, liftDiag, hc', hc]
+    simp [Matrix.mul_apply, liftDiag, hc', hc]
   ring
 
 def frickeConj (L : ℕ) [NeZero L] (γ : SL(2, ℤ)) (h : (L : ℤ) ∣ γ 1 0) : SL(2, ℤ) :=
@@ -124,7 +128,7 @@ theorem frickeGL_mul_mul_inv (L : ℕ) [NeZero L] (γ : SL(2, ℤ)) (h : (L : �
   obtain ⟨c, hc⟩ := h
   have hc' : (γ 1 0 : ℤ) / L = c := by rw [hc, Int.mul_ediv_cancel_left _ (by exact_mod_cast NeZero.ne L)]
   fin_cases i <;> fin_cases j <;>
-    (simp [Matrix.mul_apply, Fin.sum_univ_two, frickeConj, hc, hc']; try ring)
+    (simp [Matrix.mul_apply, frickeConj, hc, hc']; try ring)
 
 theorem frickeConj_mem_Gamma1 (L : ℕ) [NeZero L] {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma1 L) :
     frickeConj L γ ((ZMod.intCast_zmod_eq_zero_iff_dvd _ L).mp ((Gamma1_mem L γ).mp hγ).2.2) ∈ Gamma1 L := by
@@ -183,7 +187,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
   have h2 : HasFPowerSeriesAt (cuspFunction h g)
       (FormalMultilinearSeries.ofScalars ℂ fun m => (qExpansion h g).coeff m) 0 := by
     simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using hg.hasFPowerSeriesAt
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using
+  simpa using
     congr_arg (FormalMultilinearSeries.coeff · m) (h1.eq_formalMultilinearSeries h2)
 
 variable {t : ℝ} (ht : 0 < t)
@@ -304,7 +308,7 @@ variable {L : ℕ} {k : ℤ}
 abbrev ΓGL (Γ : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ) := ((Γ : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))
 
 theorem T_mem_Gamma1 (L : ℕ) : ModularGroup.T ∈ Gamma1 L := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem one_mem_strictPeriods (L : ℕ) : (1 : ℝ) ∈ (Γ₁(L)).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (T_mem_Gamma1 L)]
@@ -419,7 +423,7 @@ theorem mul_inv_mem_Gamma1 {γ γ' : SL(2, ℤ)} (hγ : γ ∈ Gamma0 L) (hγ' :
   rw [Gamma1_mem, hinv]
   simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two,
     Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one, Matrix.empty_val', Int.cast_add, Int.cast_mul, Int.cast_neg, hc, hc',
+    Matrix.empty_val', Int.cast_add, Int.cast_mul, Int.cast_neg, hc, hc',
     Fin.isValue]
   refine ⟨?_, ?_, ?_⟩
   · rw [h00, neg_zero, mul_zero, add_zero, hdet']
@@ -451,7 +455,7 @@ theorem slash_of_neg_mem {w : ℤ} (F : ModularForm Γ₁(L) w) {g : SL(2, ℤ)}
     have hτ : (-1 : SL(2, ℤ)) • τ = τ := by rw [ModularGroup.SL_neg_smul, one_smul]
     have hd : denom ((-1 : SL(2, ℤ)) : GL (Fin 2) ℝ) τ = -1 := by
       rw [ModularGroup.denom_apply]
-      simp [Matrix.SpecialLinearGroup.coe_neg]
+      simp
     rw [hτ, hd, mul_comm]
     congr 1
     rw [zpow_neg, ← inv_zpow, inv_neg, inv_one]
@@ -525,7 +529,7 @@ theorem props_comp_mulPt_nat {φ : ℍ → ℂ} (t : ℕ) [NeZero t]
     have : ((t : ℕ) : ℂ) = ((t : ℝ) : ℂ) := by push_cast; rfl
     rw [this, ← Complex.ofReal_mul, mul_comm, e1]; simp
   rw [e2] at this
-  simpa using this
+  exact this
 
 theorem coeff_comp_mulPt_nat {φ : ℍ → ℂ} (t : ℕ) [NeZero t]
     (h : Periodic (φ ∘ ofComplex) 1 ∧ MDifferentiable 𝓘(ℂ) 𝓘(ℂ) φ ∧ IsBoundedAtImInfty φ) (n : ℕ) :
@@ -634,14 +638,14 @@ theorem exists_weights {k : ℤ} (hk : Even k) : ∃ (m a b : ℕ), k + (a * 4 +
     have h0 : 0 ≤ 3 * (j.natAbs : ℤ) + 3 - q := by omega
     obtain ⟨a, ha⟩ := Int.eq_ofNat_of_zero_le h0
     refine ⟨j.natAbs + 1, a, 0, ?_⟩
-    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one, ← ha]
+    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one, ← ha]
     omega
   · set q : ℤ := j / 2 with hq
     have hjq : j = 2 * q + 1 := by omega
     have h0 : 0 ≤ 3 * (j.natAbs : ℤ) + 1 - q := by omega
     obtain ⟨a, ha⟩ := Int.eq_ofNat_of_zero_le h0
     refine ⟨j.natAbs + 1, a, 1, ?_⟩
-    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one, ← ha]
+    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one, ← ha]
     omega
 
 theorem exists_of_mul_eq {K : Type*} [Field K] (ι φ : K →+* ℂ)
@@ -703,7 +707,7 @@ theorem exists_lift_of_isRat (ι : ℚbar →+* ℂ) {e : PowerSeries ℂ} (he :
     rw [PowerSeries.coeff_map, PowerSeries.coeff_mk, hr n, RingHom.comp_apply]
     have : σ.toRingEquiv.toRingHom (algebraMap ℚ ℚbar (r n)) = algebraMap ℚ ℚbar (r n) := σ.commutes (r n)
     rw [this]
-    simp [map_ratCast]
+    simp
 
 end Rational
 
@@ -757,13 +761,13 @@ theorem evenS (f : ModularForm Γ₁(L) k) (m a b : ℕ) (hk : k + (a * 4 + b * 
   have hinv : ∀ g ∈ Gamma1 L, ∀ τ : ℍ, G (g • τ) = G τ := by
     intro g hg τ
     have h1 := congrFun (hcw g) τ
-    simp only [Pi.mul_apply, Pi.pow_apply] at h1
+    simp only [Pi.mul_apply] at h1
     have h2 : ((⇑f : ℍ → ℂ) ∣[k] g) = ⇑f := by
       rw [ModularForm.SL_slash]
       exact SlashInvariantFormClass.slash_action_eq f _ (Subgroup.mem_map_of_mem _ hg)
     rw [h2] at h1
     have h3 : G τ * Δ τ ^ m = f τ * E τ := by
-      have := congrFun hGΔ τ; (simp only [Pi.mul_apply, Pi.pow_apply] at this; exact this)
+      have := congrFun hGΔ τ; (simp only [Pi.mul_apply] at this; exact this)
     exact mul_right_cancel₀ (hΔ τ) (h1.trans h3.symm)
 
   have hbd : ∀ α : SL(2, ℤ), IsBoundedAtImInfty ((fun τ => G (α • τ)) * Δ ^ m) := by
@@ -922,7 +926,7 @@ theorem exists_diag_lift (L : ℕ) [NeZero L] {c : ℕ} (hc : c.Coprime L) :
   have hred : ∀ i j, ((A' i j : ℤ) : ZMod L) = M' i j := by
     intro i j
     have := congrArg (fun y : SL(2, ZMod L) => (y : Matrix (Fin 2) (Fin 2) (ZMod L)) i j) hA'
-    simpa using this
+    exact this
   refine ⟨A', ?_, ?_, ?_⟩
   · rw [hred]; simp [hM']
   · rw [hred]; simp [hM']
@@ -1054,7 +1058,7 @@ theorem card_of_odd (f : ModularForm Γ₁(M) k) (hk : Odd k) (hf : IsRat (qExpa
   have hιCh : ∀ φ' : ℚbar →+* ℂ, φ' Ch = C := by
     intro φ'
     rw [hCh, hC]
-    simp [map_zpow₀, map_natCast, map_ofNat]
+    simp [map_natCast, map_ofNat]
   have hσCh : ∀ σ : ℚbar ≃ₐ[ℚ] ℚbar, σ Ch = Ch := fun σ => σ.commutes _
   have hC0 : C ≠ 0 := by
     rw [hC]
@@ -1226,7 +1230,7 @@ theorem card_of_odd (f : ModularForm Γ₁(M) k) (hk : Odd k) (hf : IsRat (qExpa
     rw [← ModularForm.SL_slash, hFcoe, ModularForm.mul_slash, det_frickeGL, abs_of_pos (natCast_pos' (3 * M)),
       ModularForm.SL_smul_slash, ModularForm.mul_slash_SL2, hfpart, hgpart]
     funext τ
-    simp only [Pi.smul_apply, Pi.mul_apply, comp_apply, smul_eq_mul, real_smul, hC]
+    simp only [Pi.smul_apply, Pi.mul_apply, comp_apply, smul_eq_mul, real_smul]
     ring
   have hqFWγ : qExpansion 1 (((⇑F : ℍ → ℂ) ∣[k + 1] frickeGL (3 * M)) ∣[k + 1] (γ' : GL (Fin 2) ℝ)) =
       (C * (κ * ε)) • (X' * qExpansion 1 gM) := by

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_not_exists_forall_period_variation_eq_mul_of_forall_ne_window
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem eq_zero_and_eq_zero_of_forall_mul_pow_eq_mul {κ : Type*} [Field κ] {n 
         rw [natDegree_C_mul_X_pow n c hc]
       have h2 : (C d * X : κ[X]).natDegree ≤ 1 := by
         calc (C d * X : κ[X]).natDegree ≤ (C d).natDegree + (X : κ[X]).natDegree := natDegree_mul_le
-          _ ≤ 0 + 1 := by gcongr <;> simp [natDegree_C]
+          _ ≤ 0 + 1 := by gcongr <;> simp
       rw [natDegree_sub_eq_left_of_natDegree_lt (by rw [h1]; omega), h1]
     have hf0 : f ≠ 0 := by
       intro h0; rw [h0, natDegree_zero] at hdeg; omega

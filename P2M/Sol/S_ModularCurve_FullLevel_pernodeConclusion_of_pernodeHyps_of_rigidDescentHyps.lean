@@ -1,32 +1,29 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AdicCompletionLocalRing
-import Definitions.Def_ModularCurve_RigidDescentHyps
-import Definitions.Def_ModularCurve_PernodeHyps
-import Definitions.Def_ModularCurve_PernodeConclusion
-import Theorems.Thm_IsLocalRing_exists_ringHom_adicCompletion_inf_fixedPoints_range_eq_of_isLocalization
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_algHom_range_eq_fixedPoints_apply_U_apply_V_of_tangent
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_mul_eq_pow_mul_and_maximalIdeal_eq_span_of_ringEquiv_adicCompletion_pow
-import Theorems.Thm_ModularCurve_UVCrossingModel_mem_iff_ringEquiv_adicCompletion_mem_span_or_swap_of_ne
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_of_mem_of_not_isUnit
-import Theorems.Thm_IsLocalRing_exists_ringHom_ringEquiv_adicCompletion_uvCrossingModel_of_ringEquiv
-import Theorems.Thm_IsLocalRing_exists_branchReadings_of_ringEquiv_adicCompletion_uvCrossingModel_pow
-import Theorems.Thm_ModularCurve_UVCrossingModel_dvd_and_exists_eq_mul_pow_of_apply_eq_mul_pow_of_range_eq_fixedPoints
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_AdicCompletionLocalRing
+public import Definitions.Def_ModularCurve_RigidDescentHyps
+public import Definitions.Def_ModularCurve_PernodeHyps
+public import Definitions.Def_ModularCurve_PernodeConclusion
+public import Theorems.Thm_IsLocalRing_exists_ringHom_adicCompletion_inf_fixedPoints_range_eq_of_isLocalization
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_algHom_range_eq_fixedPoints_apply_U_apply_V_of_tangent
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_mul_eq_pow_mul_and_maximalIdeal_eq_span_of_ringEquiv_adicCompletion_pow
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_of_mem_of_not_isUnit
+public import Theorems.Thm_IsLocalRing_exists_ringHom_ringEquiv_adicCompletion_uvCrossingModel_of_ringEquiv
+public import Theorems.Thm_IsLocalRing_exists_branchReadings_of_ringEquiv_adicCompletion_uvCrossingModel_pow
+public import Theorems.Thm_ModularCurve_UVCrossingModel_dvd_and_exists_eq_mul_pow_of_apply_eq_mul_pow_of_range_eq_fixedPoints
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_pernodeConclusion_of_pernodeHyps_of_rigidDescentHyps
 attribute [-simp] AdicCompletion.map_smul_of AdicCompletion.algebraMap_of AdicCompletion.stabilizer_smul_of AdicCompletion.evalₐ_mapₐ AdicCompletion.mapAlgEquivOfBijective_apply AdicCompletion.levelMapₐ_mk AdicCompletion.mapₐ_of AdicCompletion.mapAlgEquiv_symm_apply AdicCompletion.mapAlgEquiv_apply AdicCompletion.evalₐ_ofLevelwiseEquiv AdicCompletion.evalₐ_levelwiseHom AdicCompletion.localizationEquiv_of AdicCompletion.evalₐ_ofLevelwiseEquiv_symm Localization.AtPrime.quotientPowEquiv_mk AdicCompletion.tensorRingEquiv_tmul AdicCompletion.completionOfAlgHom_apply AdicCompletion.completionBaseChangeHom_of AdicCompletion.tensorRingHom_tmul
 
@@ -438,7 +435,7 @@ theorem pernode_coords
     intro P h1 h2 h3
     rw [hmax, Ideal.span_le]
     rintro z hz
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
+    simp only [Set.mem_insert_iff] at hz
     rcases hz with rfl | rfl | rfl
     · exact h1
     · exact h2
@@ -585,7 +582,7 @@ theorem mem_iff_exists_frac_invariant
       have hfg : (f : K) * (g : K) = 1 := by
         have := congrArg (fun z : ↥Õ => (z : K)) u.mul_inv
         rw [hu] at this
-        simpa using this
+        exact this
       have hf0 : (f : K) ≠ 0 := fun h0 => by rw [h0, zero_mul] at hfg; exact zero_ne_one hfg
       have hgeq : (g : K) = (f : K)⁻¹ := by
         calc (g : K) = (f : K)⁻¹ * ((f : K) * (g : K)) := by rw [← mul_assoc, inv_mul_cancel₀ hf0, one_mul]
@@ -595,7 +592,7 @@ theorem mem_iff_exists_frac_invariant
         rw [hgeq, map_inv₀, ((hO₀ f).mp f.2).2 σ hσ]
       have hgO₀ : (g : K) ∈ O₀ := (hO₀ _).mpr ⟨g.2, hginv⟩
       refine isUnit_iff_exists_inv.mpr ⟨⟨(g : K), hgO₀⟩, Subtype.ext ?_⟩
-      simpa using hfg
+      exact hfg
   refine ⟨hBGO₀, hunits, fun f => ?_⟩
   constructor
   · intro hf
@@ -957,7 +954,7 @@ theorem solution
         ⟨_, hcxW⟩ * ⟨_, hcyW⟩ := by
       apply Subtype.ext
       have := congrArg (fun z : ↥Õ => (z : ↥Kℓ)) hcxyu
-      simpa using this.symm
+      exact this.symm
     have hmem : (⟨algebraMap ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))) ↥Kℓ ⟨π₀, hπ⟩, hÕWt _ hϖÕ⟩ : ↥Wt) ^ m * ⟨((uu : ↥Õ) : ↥Kℓ), hÕWt _ (uu : ↥Õ).2⟩ ∈ maximalIdeal ↥Wt := by
       rw [hprod]; exact Ideal.mul_mem_left _ _ (hcyuWt hcyW)
     have huunit : IsUnit (⟨((uu : ↥Õ) : ↥Kℓ), hÕWt _ (uu : ↥Õ).2⟩ : ↥Wt) := by

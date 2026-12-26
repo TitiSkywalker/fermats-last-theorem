@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModelCharts
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModelCharts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_residue_readA_chart_eq_and_restrict_comp_zero_chart_eq_coeffMap_of_coeffMap_eq_coeffEmb
 
 set_option autoImplicit false
@@ -82,7 +85,7 @@ theorem readHom_comp {X' : Scheme.{u}} (g : Z ⟶ X) (π : X ⟶ X') (g₀ : Z �
 
   have h1 : (g ≫ π).app (ι' ''ᵁ ⊤) ≫ Z.germToFunctionField ((g ≫ π) ⁻¹ᵁ (ι' ''ᵁ ⊤)) =
       (g ≫ π).appLE (ι' ''ᵁ ⊤) (g ⁻¹ᵁ (ι ''ᵁ ⊤)) hle' ≫ Z.germToFunctionField (g ⁻¹ᵁ (ι ''ᵁ ⊤)) := by
-    simp only [Scheme.germToFunctionField, Scheme.Hom.appLE, Category.assoc]
+    simp only [Scheme.Hom.appLE, Category.assoc]
     rw [TopCat.Presheaf.germ_res]
 
   have h2 : (g ≫ π).appLE (ι' ''ᵁ ⊤) (g ⁻¹ᵁ (ι ''ᵁ ⊤)) hle' =

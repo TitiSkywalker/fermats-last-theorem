@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_SplitFibreIntegral
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SplitFibreIntegral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_contDiff_splitFibreIntegral_psiGL_real
 
 set_option autoImplicit false
@@ -280,7 +286,7 @@ theorem main :
       exact contDiff_pi.1 contDiff_fst i
   have hF : ∀ t g, F t g = Ψ (c t, ent A g) := by
     intro t g
-    simp only [F, Ψ, hφΦ]
+    simp only [F, hφΦ]
     congr 1
     funext k
     rw [psiGL_coords_symm]
@@ -330,7 +336,7 @@ theorem main :
       intro t
       by_contra hne
       refine hh ⟨(t, p t * h), subset_tsupport _ ?_, ?_⟩
-      · simpa [Function.mem_support] using hne
+      · simpa using hne
       · exact inv_mul_cancel_left (p t) h
     rw [hfun]
     simp [hz]

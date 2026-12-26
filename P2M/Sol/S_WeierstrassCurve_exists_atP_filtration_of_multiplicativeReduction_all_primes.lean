@@ -1,28 +1,25 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_sub
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_smul
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_smul_sub_of_mem_inertiaSubgroupIn
-import Theorems.Thm_WeierstrassCurve_exists_torsionBy_residueChar_not_inZeroComponentAt
-import Theorems.Thm_WeierstrassCurve_det_galoisRep_surjOn_inertia
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow
-import Theorems.Thm_WeierstrassCurve_exists_torsion_ne_zero_inZeroComponentAt_of_multiplicativeReduction
-import Theorems.Thm_WeierstrassCurve_exists_torsion_not_inZeroComponentAt_of_multiplicativeReduction
-import Theorems.Thm_WeierstrassCurve_Affine_Point_exists_zsmul_eq_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_exists_criticalCentre_of_multiplicativeReduction
-import Theorems.Thm_WeierstrassCurve_not_inZeroComponentAt_some_iff_of_criticalCentre
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_add_of_antipodal
-import Theorems.Thm_WeierstrassCurve_addX_self_sub_mul_sq_of_criticalCentre
-import Theorems.Thm_WeierstrassCurve_valuation_discriminant_eq_of_criticalCentre
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.Algebra.Algebra.Rat
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_ZeroComponentAt
+public import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_sub
+public import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_smul
+public import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_smul_sub_of_mem_inertiaSubgroupIn
+public import Theorems.Thm_WeierstrassCurve_exists_torsionBy_residueChar_not_inZeroComponentAt
+public import Theorems.Thm_WeierstrassCurve_det_galoisRep_surjOn_inertia
+public import Theorems.Thm_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow
+public import Theorems.Thm_WeierstrassCurve_exists_torsion_ne_zero_inZeroComponentAt_of_multiplicativeReduction
+public import Theorems.Thm_WeierstrassCurve_exists_torsion_not_inZeroComponentAt_of_multiplicativeReduction
+public import Theorems.Thm_WeierstrassCurve_addX_self_sub_mul_sq_of_criticalCentre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_atP_filtration_of_multiplicativeReduction_all_primes
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Affine.mem_fibSet WeierstrassCurve.Affine.pointHom_mk_C_C WeierstrassCurve.Affine.Point.yc_some WeierstrassCurve.Affine.Point.xc_some WeierstrassCurve.Affine.pointPull_algebraMap WeierstrassCurve.Affine.pointHom_mk_C_X WeierstrassCurve.Affine.pointHom_mk_Y
@@ -69,7 +66,7 @@ lemma frame_negY (x y : Qbar) :
 lemma frame_eqn {x y : Qbar} (h : ((W.map (Int.castRingHom ℚ))⁄Qbar).toAffine.Nonsingular x y) :
     y ^ 2 + (W.a₁ : Qbar) * x * y + W.a₃ * y = x ^ 3 + W.a₂ * x ^ 2 + W.a₄ * x + W.a₆ := by
   have := (equation_iff x y).mp h.left
-  simpa using this
+  exact this
 
 lemma frame_shifted_eqn {x₀ y₀ : Qbar}
     (hFy : 2 * y₀ + (W.a₁ : Qbar) * x₀ + W.a₃ = 0)

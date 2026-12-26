@@ -1,5 +1,11 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_CohCarrier_HeckeData
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_CohCarrier_HeckeData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -76,7 +82,7 @@ theorem diamondL_eq_diamondRaw [NeZero M] (d : (ZMod M)ˣ) (σ : Gamma0 M)
     intro γ
     apply Subtype.ext
     simp only [conjHom, MonoidHom.coe_mk, OneHom.coe_mk, hκdef, Subgroup.coe_mul,
-      InvMemClass.coe_inv, Subgroup.coe_mul]
+      InvMemClass.coe_inv]
     group
 
   ext γ

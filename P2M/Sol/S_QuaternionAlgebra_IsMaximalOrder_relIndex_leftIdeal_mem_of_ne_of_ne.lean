@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_relIndex_leftIdeal_mem_of_ne_of_ne
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -26,15 +31,15 @@ theorem single_mul_eq_rowMat (i j : Fin 2) (X : Matrix (Fin 2) (Fin 2) F) :
   simp only [rowMat, Matrix.mul_apply, Matrix.single, Matrix.of_apply]
   by_cases ha : a = i
   · subst ha
-    simp [Finset.mem_univ]
+    simp
   · have : ¬ i = a := fun h => ha h.symm
     simp [this, ha]
 
 theorem rowMat_add (i : Fin 2) (v w : Fin 2 → F) : rowMat i (v + w) = rowMat i v + rowMat i w := by
-  ext a b; simp only [rowMat, Matrix.add_apply, Pi.add_apply]; split_ifs <;> simp
+  ext a b; simp only [rowMat, Matrix.add_apply]; split_ifs <;> simp
 
 theorem rowMat_smul (i : Fin 2) (c : F) (v : Fin 2 → F) : rowMat i (c • v) = (c • (1 : Matrix (Fin 2) (Fin 2) F)) * rowMat i v := by
-  ext a b; simp only [rowMat, Matrix.smul_mul, Matrix.one_mul, Matrix.smul_apply, Pi.smul_apply, smul_eq_mul]; split_ifs <;> simp
+  ext a b; simp only [rowMat, Matrix.smul_mul, Matrix.one_mul, Matrix.smul_apply, smul_eq_mul]; split_ifs <;> simp
 
 variable (L : AddSubgroup (Matrix (Fin 2) (Fin 2) F)) (hL : ∀ A X : Matrix (Fin 2) (Fin 2) F, X ∈ L → A * X ∈ L)
 

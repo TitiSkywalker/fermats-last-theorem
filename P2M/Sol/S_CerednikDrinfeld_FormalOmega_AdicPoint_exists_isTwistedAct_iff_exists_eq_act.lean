@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_action_scalarGL
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_action_scalarGL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_AdicPoint_exists_isTwistedAct_iff_exists_eq_act
 
 set_option autoImplicit false

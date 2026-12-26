@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_EMD
-import Definitions.Def_ModularCurve_GenusNumerics
-import P2M.Util
-import P2M.Sol.S_ModularCurve_natCard_quot_sameOrbit_cycSub_eq_natCard_moduliPoint_j_eq
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_EMD
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_natCard_quot_sameOrbit_cycSub_eq_natCard_moduliPoint_j_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.natCard_quot_sameOrbit_cycSub_eq_natCard_moduliPoint_j_eq (N : ℕ) [NeZero N]
     (E₀ : WeierstrassCurve (AlgebraicClosure ℚ)) [E₀.IsElliptic] :

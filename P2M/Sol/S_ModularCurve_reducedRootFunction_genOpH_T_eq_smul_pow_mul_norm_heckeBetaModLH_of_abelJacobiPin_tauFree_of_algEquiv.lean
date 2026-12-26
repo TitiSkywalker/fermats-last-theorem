@@ -1,47 +1,40 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC_residue_mul_eq
-import Theorems.Thm_ModularCurve_finrankAlong_heckeAlphaHBar
-import Theorems.Thm_ModularCurve_relfinrank_qExpFunctionFieldC_gammaH_gammaH_inf_gamma0_mul_eq_add_one
-import Theorems.Thm_ModularCurve_finrankAlong_heckeAlphaModLH_eq_and_relfinrank_eq_of_charP_of_dvd_div
-import Theorems.Thm_ModularCurve_relfinrank_qExpFunctionFieldC_gammaH_gammaH_inf_gamma0_mul_eq_of_dvd
-import Theorems.Thm_ModularCurve_finrankAlong_heckeAlphaHBar_of_dvd
-import Theorems.Thm_ModularCurve_heckeBetaModLHDefined
-import Theorems.Thm_ModularCurve_exists_coe_eq_correspondence_and_mk_eq_heckeOperatorHAlong_mk_and_smul_norm_ne_zero_and_forall_mul_smul_eq_ord
-import Theorems.Thm_ModularCurve_exists_eq_add_ord_and_eq_algebraMap_mul_mul_smul_pow_of_pic0Mk_eq
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_norm_mem_integers_and_residue_norm_eq_norm_residue
-import Theorems.Thm_ModularCurve_finrankAlong_heckeAlphaModLH_eq_and_relfinrank_eq_add_one_of_charP_of_dvd
-import Theorems.Thm_ModularCurve_qExpFunctionFieldC_gammaH_inf_gamma0_mul_eq_infSubgroup_inf_gamma0_mul_of_charP
-import Theorems.Thm_ModularCurve_coeffMap_coe_norm_along_heckeAlphaModLH_eq_coe_norm_along_heckeAlphaModLH_coeffMap
-import Theorems.Thm_ModularCurve_qExpFunctionFieldC_gammaH_le_qExpFunctionFieldC_gammaH_infSubgroup
-import Theorems.Thm_ModularCurve_exists_ofAlgAut_smul_norm_heckeBetaHBar_inv_smul_eq_algebraMap_mul_norm_heckeBetaHBar_of_ne
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_ModularCurve_XHHeckeOperator
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_ModularCurve_X1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC_residue_mul_eq
+public import Theorems.Thm_ModularCurve_finrankAlong_heckeAlphaHBar
+public import Theorems.Thm_ModularCurve_relfinrank_qExpFunctionFieldC_gammaH_gammaH_inf_gamma0_mul_eq_add_one
+public import Theorems.Thm_ModularCurve_finrankAlong_heckeAlphaModLH_eq_and_relfinrank_eq_of_charP_of_dvd_div
+public import Theorems.Thm_ModularCurve_finrankAlong_heckeAlphaHBar_of_dvd
+public import Theorems.Thm_ModularCurve_heckeBetaModLHDefined
+public import Theorems.Thm_ModularCurve_exists_coe_eq_correspondence_and_mk_eq_heckeOperatorHAlong_mk_and_smul_norm_ne_zero_and_forall_mul_smul_eq_ord
+public import Theorems.Thm_ModularCurve_exists_eq_add_ord_and_eq_algebraMap_mul_mul_smul_pow_of_pic0Mk_eq
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_norm_mem_integers_and_residue_norm_eq_norm_residue
+public import Theorems.Thm_ModularCurve_finrankAlong_heckeAlphaModLH_eq_and_relfinrank_eq_add_one_of_charP_of_dvd
+public import Theorems.Thm_ModularCurve_qExpFunctionFieldC_gammaH_inf_gamma0_mul_eq_infSubgroup_inf_gamma0_mul_of_charP
+public import Theorems.Thm_ModularCurve_coeffMap_coe_norm_along_heckeAlphaModLH_eq_coe_norm_along_heckeAlphaModLH_coeffMap
+public import Theorems.Thm_ModularCurve_exists_ofAlgAut_smul_norm_heckeBetaHBar_inv_smul_eq_algebraMap_mul_norm_heckeBetaHBar_of_ne
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_reducedRootFunction_genOpH_T_eq_smul_pow_mul_norm_heckeBetaModLH_of_abelJacobiPin_tauFree_of_algEquiv
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral
 attribute [-instance] WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
@@ -407,7 +400,7 @@ theorem D6aT.conj_T
     apply Subtype.ext
     show (((f' : ↥(ModularCurve.xHFunctionFieldBar M H)) : ↥(ModularCurve.laurentBaseChange (AlgebraicClosure ℚ) (ModularCurve.qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))))) = ((((letI := AlgebraicCurve.algebraAlong (heckeAlphaHBar (AlgebraicClosure ℚ) M H ℓ); (Algebra.norm ↥(ModularCurve.xHFunctionFieldBar M H) (heckeBetaHBar (AlgebraicClosure ℚ) M H ℓ f) : ↥(ModularCurve.xHFunctionFieldBar M H))) : ↥(ModularCurve.xHFunctionFieldBar M H)) : ↥(ModularCurve.laurentBaseChange (AlgebraicClosure ℚ) (ModularCurve.qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))))) * (((k : ↥(ModularCurve.xHFunctionFieldBar M H)) : ↥(ModularCurve.laurentBaseChange (AlgebraicClosure ℚ) (ModularCurve.qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))))) ^ p
     have := congrArg (fun z : ↥(ModularCurve.xHFunctionFieldBar M H) => ((z : ↥(ModularCurve.xHFunctionFieldBar M H)) : ↥(ModularCurve.laurentBaseChange (AlgebraicClosure ℚ) (ModularCurve.qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))))) hk
-    simp only [this, MulMemClass.coe_mul, SubmonoidClass.coe_pow]
+    simp only [this, MulMemClass.coe_mul]
   have hresf' : Rg.residue ⟨((f' : ↥(ModularCurve.xHFunctionFieldBar M H)) : ↥(ModularCurve.laurentBaseChange (AlgebraicClosure ℚ) (ModularCurve.qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)))), hf'O⟩ =
       (letI := (NormReduceMod.iota M H ℓ Pl).toAlgebra; Algebra.norm ↥(ModularCurve.qExpFunctionFieldC (IsLocalRing.ResidueField ↥Pl) (CohCarrier.GammaH M H)) (Rg'.residue ⟨_, hβO⟩)) * (Rg.residue ⟨_, hkO⟩) ^ p := by
     rw [hprod, map_mul, map_pow, hNres]
@@ -704,7 +697,7 @@ theorem D6aT.conj_U
     apply Subtype.ext
     show (((f' : ↥(ModularCurve.xHFunctionFieldBar M H)) : ↥(ModularCurve.laurentBaseChange (AlgebraicClosure ℚ) (ModularCurve.qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))))) = ((((letI := AlgebraicCurve.algebraAlong (heckeAlphaHBar (AlgebraicClosure ℚ) M H ℓ); (Algebra.norm ↥(ModularCurve.xHFunctionFieldBar M H) (heckeBetaHBar (AlgebraicClosure ℚ) M H ℓ f) : ↥(ModularCurve.xHFunctionFieldBar M H))) : ↥(ModularCurve.xHFunctionFieldBar M H)) : ↥(ModularCurve.laurentBaseChange (AlgebraicClosure ℚ) (ModularCurve.qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))))) * (((k : ↥(ModularCurve.xHFunctionFieldBar M H)) : ↥(ModularCurve.laurentBaseChange (AlgebraicClosure ℚ) (ModularCurve.qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))))) ^ p
     have := congrArg (fun z : ↥(ModularCurve.xHFunctionFieldBar M H) => ((z : ↥(ModularCurve.xHFunctionFieldBar M H)) : ↥(ModularCurve.laurentBaseChange (AlgebraicClosure ℚ) (ModularCurve.qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))))) hk
-    simp only [this, MulMemClass.coe_mul, SubmonoidClass.coe_pow]
+    simp only [this, MulMemClass.coe_mul]
   have hresf' : Rg.residue ⟨((f' : ↥(ModularCurve.xHFunctionFieldBar M H)) : ↥(ModularCurve.laurentBaseChange (AlgebraicClosure ℚ) (ModularCurve.qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)))), hf'O⟩ =
       (letI := (NormReduceMod.iota M H ℓ Pl).toAlgebra; Algebra.norm ↥(ModularCurve.qExpFunctionFieldC (IsLocalRing.ResidueField ↥Pl) (CohCarrier.GammaH M H)) (Rg'.residue ⟨_, hβO⟩)) * (Rg.residue ⟨_, hkO⟩) ^ p := by
     rw [hprod, map_mul, map_pow, hNres]

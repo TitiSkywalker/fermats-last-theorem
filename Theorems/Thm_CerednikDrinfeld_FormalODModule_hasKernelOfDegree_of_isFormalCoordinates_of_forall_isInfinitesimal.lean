@@ -1,8 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_of_isFormalCoordinates_of_forall_isInfinitesimal
+module
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_of_isFormalCoordinates_of_forall_isInfinitesimal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

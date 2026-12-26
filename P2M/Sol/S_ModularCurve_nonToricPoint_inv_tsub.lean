@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_nonToricPoint_inv_tsub
 
 set_option autoImplicit false
@@ -16,10 +22,10 @@ namespace P2MKcTateNegSlot
 abbrev sw : Fin 2 ≃ Fin 2 := Equiv.swap 0 1
 
 @[scoped simp] theorem sw_zero : sw 0 = 1 := by simp [sw]
-@[scoped simp] theorem sw_one : sw 1 = 0 := by simp [sw]
+@[scoped simp] theorem sw_one : sw 1 = 0 := by simp
 
 theorem sw_comp_sw : (⇑sw ∘ ⇑sw) = id := by
-  funext s; simp [sw, Equiv.swap_apply_self]
+  funext s; simp [Equiv.swap_apply_self]
 
 theorem coeff_rename_sw (f : MvPowerSeries (Fin 2) ℤ) (e : Fin 2 →₀ ℕ) :
     MvPowerSeries.coeff e (MvPowerSeries.rename sw f) =
@@ -128,7 +134,7 @@ theorem hasSubst_slotFamily (hj : 0 < j) (hjp : j < p) : MvPowerSeries.HasSubst 
     simp [PowerSeries.constantCoeff_X, hj.ne']
   · change PowerSeries.constantCoeff (PowerSeries.C ((c⁻¹ : Kˣ) : K) * PowerSeries.X ^ (p - j)) = 0
     have : p - j ≠ 0 := Nat.sub_ne_zero_of_lt hjp
-    simp [PowerSeries.constantCoeff_X, this]
+    simp [this]
 
 theorem subst_comp_sw (a : Fin 2 → PowerSeries K) (ha : MvPowerSeries.HasSubst a) (f : MvPowerSeries (Fin 2) ℤ) :
     MvPowerSeries.subst (fun s => a (sw s)) f = MvPowerSeries.subst a (MvPowerSeries.rename sw f) := by

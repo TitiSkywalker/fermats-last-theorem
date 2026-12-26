@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_exists_isDiscreteValuationRing_ringHom_valuationSubring_of_finiteDimensional
 
 set_option autoImplicit false
@@ -71,7 +77,7 @@ theorem solution
     apply hinjOK
     rw [map_zero]
     have := congrArg (fun d : D => (d : K')) hmem
-    simpa using this
+    exact this
 
   haveI : IsDiscreteValuationRing (Localization.AtPrime 𝔭) :=
     IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain D h𝔭0 _

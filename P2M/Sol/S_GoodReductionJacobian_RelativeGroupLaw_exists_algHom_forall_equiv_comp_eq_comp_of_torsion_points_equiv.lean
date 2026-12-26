@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_Dieudonne_ModpRealization
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_Dieudonne_ModpRealization
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_algHom_forall_equiv_comp_eq_comp_of_torsion_points_equiv
 
 set_option autoImplicit false
@@ -123,13 +128,13 @@ theorem solution
     intro y
     have h := hconv (H ⊗[K] H) (.toConv Algebra.TensorProduct.includeLeft) (.toConv Algebra.TensorProduct.includeRight)
     have h' := congrArg (fun w : WithConv (H →ₐ[K] H ⊗[K] H) => w.ofConv y) h
-    simp only [AlgHom.convMul_def, AlgHom.comp_apply, Bialgebra.comulAlgHom_apply] at h'
+    simp only [AlgHom.convMul_def, AlgHom.comp_apply] at h'
     rw [hlm, hlm'] at h'
     exact h'
   intro x hx
   have hx' : Coalgebra.comul (R := K) x = x ⊗ₜ[K] 1 + 1 ⊗ₜ[K] x := by
     have h0 := hx
-    simp only [primitives, LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.flip_apply, TensorProduct.mk_apply] at h0
+    simp only [primitives, LinearMap.mem_ker, LinearMap.sub_apply, TensorProduct.mk_apply] at h0
     rw [sub_sub, sub_eq_zero] at h0
     exact h0
   simp only [primitives, LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.flip_apply, TensorProduct.mk_apply]

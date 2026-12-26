@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspForm_TwoCuspLattice
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_TwoCuspLattice
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_alSlash_eq_alSlash_of_gammaH
 
 set_option autoImplicit false
@@ -40,12 +46,12 @@ theorem mat_eq_transl_mul {M q : ℕ} [NeZero M] (W W' : ModularForm.AtkinLehner
   rw [hR] at bz'
   ext i j
   fin_cases i <;> fin_cases j
-  · simp [ModularForm.AtkinLehnerDatum.mat, transl, Matrix.mul_apply, Fin.sum_univ_two, hR]
+  · simp [ModularForm.AtkinLehnerDatum.mat, transl, Matrix.mul_apply, hR]
     linear_combination (-(q : ℤ) * W'.a) * bz + ((q : ℤ) * W.a) * bz'
-  · simp [ModularForm.AtkinLehnerDatum.mat, transl, Matrix.mul_apply, Fin.sum_univ_two, hR]
+  · simp [ModularForm.AtkinLehnerDatum.mat, transl, Matrix.mul_apply, hR]
     linear_combination (-W'.b) * bz + W.b * bz'
-  · simp [ModularForm.AtkinLehnerDatum.mat, transl, Matrix.mul_apply, Fin.sum_univ_two, hR]
-  · simp [ModularForm.AtkinLehnerDatum.mat, transl, Matrix.mul_apply, Fin.sum_univ_two, hR]
+  · simp [ModularForm.AtkinLehnerDatum.mat, transl, Matrix.mul_apply, hR]
+  · simp [ModularForm.AtkinLehnerDatum.mat, transl, Matrix.mul_apply, hR]
 
 theorem alGL_eq_mapGL_transl_mul {M q : ℕ} [NeZero M] (W W' : ModularForm.AtkinLehnerDatum M q) :
     W'.alGL = Matrix.SpecialLinearGroup.mapGL ℝ (transl (W.a * W'.b - W'.a * W.b)) * W.alGL := by

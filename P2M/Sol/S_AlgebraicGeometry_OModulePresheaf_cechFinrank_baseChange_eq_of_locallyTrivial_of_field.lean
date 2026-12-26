@@ -1,9 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_nonempty_cech_baseChange_equiv_of_locallyTrivial
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_nonempty_cech_baseChange_equiv_of_locallyTrivial
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinrank_baseChange_eq_of_locallyTrivial_of_field
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 

@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_pullbackLocalSection
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_pullbackLocalSection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_ThetaPt_ofScalar_act
 
 set_option autoImplicit false
@@ -59,7 +64,7 @@ theorem actOf_eq (a : X ⟶ X) (φ : (Scheme.Modules.pullback a).obj M ≅ M) (s
 theorem actOf_reflIso_trans (e : X ≅ X) (h : e.hom = 𝟙 X) (α : M ≅ M) (s : Γ(M, ⊤)) :
     actOf M e.hom (reflIso M e h ≪≫ α) s = α.hom.app ⊤ s := by
   rw [actOf_eq]
-  simp only [reflIso, Iso.trans_hom, Iso.app_hom, Category.assoc]
+  simp only [reflIso, Iso.trans_hom, Iso.app_hom]
   change α.hom.app ⊤ ((((pullbackId X).hom.app M).app ⊤
     ((((pullbackCongr h).hom.app M).app ⊤ (pullbackLocalSection e.hom s : Γ((Scheme.Modules.pullback e.hom).obj M, ⊤)))))) = _
   rw [pullbackCongr_hom_app_top_pullbackLocalSection h, pullbackId_hom_app_top_pullbackLocalSection]

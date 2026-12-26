@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LambdaNodeLocalized
-import Definitions.Def_ModularCurve_LambdaNodeDescent
-import Definitions.Def_ModularCurve_NodeDescent
-import P2M.Util
-import P2M.Sol.S_ModularCurve_LambdaNodeLocalized_exists_mul_eq_of_mem_lambdaFieldOver
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LambdaNodeLocalized
+public import Definitions.Def_ModularCurve_LambdaNodeDescent
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_LambdaNodeLocalized_exists_mul_eq_of_mem_lambdaFieldOver
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 open ModularCurve ModularCurve.NodeLocalized ModularCurve.LambdaNodeLocalized

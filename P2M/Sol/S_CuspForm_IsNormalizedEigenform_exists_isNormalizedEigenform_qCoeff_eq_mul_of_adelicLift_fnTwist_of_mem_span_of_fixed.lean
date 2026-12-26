@@ -1,16 +1,20 @@
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
-import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import Theorems.Thm_CuspForm_exists_eq_sum_smul_slash_of_forall_slash_eq
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_of_forall_heckeTLin_eq_smul
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
+public import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
+public import Theorems.Thm_CuspForm_exists_eq_sum_smul_slash_of_forall_slash_eq
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
+public import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_of_forall_heckeTLin_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_exists_isNormalizedEigenform_qCoeff_eq_mul_of_adelicLift_fnTwist_of_mem_span_of_fixed
@@ -125,12 +129,12 @@ private theorem exists_repZ_eq (m : Matrix (Fin 2) (Fin 2) ℤ_[p]) (hdet : ‖m
       have e2 : (p : ℤ_[p]) * y₂ = d - c * (j : ℤ_[p]) := hy₂.symm
       linear_combination a * e2 - c * e1)
     refine ⟨⟨j, by omega⟩, u, ?_⟩
-    rw [hu, repZ_of_lt p (by simpa using hjp), hm]
+    rw [hu, repZ_of_lt p (hjp), hm]
     ext i l
     fin_cases i <;> fin_cases l
     · simp [Matrix.mul_apply, Fin.sum_univ_two]
     · simp [Matrix.mul_apply, Fin.sum_univ_two]; linear_combination -hy₁
-    · simp [Matrix.mul_apply, Fin.sum_univ_two]
+    · simp [Matrix.mul_apply]
     · simp [Matrix.mul_apply, Fin.sum_univ_two]; linear_combination -hy₂
   ·
     rw [not_or] at hprim
@@ -166,7 +170,7 @@ private theorem repZ_injective_mod_units {i j : Fin (p + 1)} (k : GL (Fin 2) ℤ
         _ < 1 := by rw [one_mul]; exact inv_lt_one_of_one_lt₀ (by exact_mod_cast hp.out.one_lt)
     have hz : ((j : ℕ) : ℤ) - ((i : ℕ) : ℤ) = 0 := by
       have hd : (p : ℤ) ∣ ((j : ℕ) : ℤ) - ((i : ℕ) : ℤ) :=
-        (PadicInt.norm_int_lt_one_iff_dvd _).mp (by push_cast; simpa using hdvd)
+        (PadicInt.norm_int_lt_one_iff_dvd _).mp (by push_cast; exact hdvd)
       exact Int.eq_zero_of_abs_lt_dvd hd (by rw [abs_sub_lt_iff]; omega)
     exact Fin.ext (by omega)
   ·
@@ -265,7 +269,7 @@ private theorem mapMatrix_injective {A B : Type*} [Semiring A] [Semiring B] {f :
     (hf : Function.Injective f) :
     Function.Injective ((RingHom.mapMatrix f : Matrix (Fin 2) (Fin 2) A →+* _)) := fun M N h => by
   ext i j
-  exact hf (by simpa [RingHom.mapMatrix_apply, Matrix.map_apply] using congrFun (congrFun h i) j)
+  exact hf (by simpa [Matrix.map_apply] using congrFun (congrFun h i) j)
 
 private theorem exists_glMap_eq {R : Type*} [CommRing R] {K : Type*} [CommRing K]
     (f : R →+* K) (hf : Function.Injective f) (x : GL (Fin 2) K)
@@ -392,7 +396,7 @@ private theorem exists_perm_mul_ρA_inv {N : ℕ} (hN : N ≠ 0) (hpN : ¬ p ∣
     rw [map_inv] at hk
 
     have := congrArg (fun x : GL (Fin 2) ℚ_[p] => x⁻¹) hk
-    simp only [mul_inv_rev, inv_inv] at this
+    simp only [mul_inv_rev] at this
     exact this
   refine ⟨(padicToFinAdelic p (ι p k))⁻¹ * w, mul_mem (inv_mem (padicToFinAdelic_ι_mem p hN hpN k)) hw_mem, ?_⟩
 
@@ -691,7 +695,7 @@ omit hp in
 private theorem isPShape_repInvMat_entry (i : Fin (p + 1)) (a b : Fin 2) : IsPShape p (repInvMat p i a b) := by
   unfold repInvMat IsPShape
   split_ifs <;> fin_cases a <;> fin_cases b <;> simp only [Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.isValue, Fin.mk_one, Fin.zero_eta]
+    Matrix.cons_val_one, Fin.isValue, Fin.mk_one, Fin.zero_eta]
   · exact Or.inl ⟨1, by simp⟩
   · exact Or.inr ⟨_, rfl⟩
   · exact Or.inl ⟨0, by simp⟩
@@ -966,7 +970,7 @@ private theorem slash_map_mem_slashSpan (β : GL (Fin 2) ℚ) : (⇑g) ∣[(2 : 
   Submodule.subset_span ⟨β, rfl⟩
 
 private theorem coe_mem_slashSpan : (⇑g : UpperHalfPlane → ℂ) ∈ slashSpan g := by
-  simpa [SlashAction.slash_one] using slash_map_mem_slashSpan (g := g) 1
+  simpa using slash_map_mem_slashSpan (g := g) 1
 
 private def HasReading (y : AdelicSpan φ) (F : UpperHalfPlane → ℂ) : Prop :=
   ∀ h : AdelicGL2 (𝓞 ℚ) ℚ, glFin (𝓞 ℚ) ℚ h = 1 → LanglandsTunnell.ratArchGL2 h ∈ Matrix.GLPos (Fin 2) ℝ →
@@ -1135,8 +1139,7 @@ private theorem exists_glFin_eq_one_and_smul_I_eq (z : UpperHalfPlane) (hx : (z 
   rw [UpperHalfPlane.coe_im] at hy
   apply UpperHalfPlane.ext
   rw [UpperHalfPlane.coe_smul_of_det_pos hdetpos]
-  simp only [UpperHalfPlane.num, UpperHalfPlane.denom, hPmat, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, UpperHalfPlane.coe_I,
+  simp only [UpperHalfPlane.num, UpperHalfPlane.denom, hPmat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, UpperHalfPlane.coe_I,
     Complex.ofReal_zero, zero_mul, zero_add, Complex.ofReal_one, div_one]
   apply Complex.ext <;> simp [← hx, ← hy]
 
@@ -1256,7 +1259,7 @@ private theorem map_algebraMap_scalar_eq_centralGL {q : ℕ} [Fact q.Prime] (d :
   rw [Matrix.GeneralLinearGroup.map_apply]
   simp only [LocalNewvector.centralGL, Units.coe_map, RingHom.toMonoidHom_eq_coe,
     MonoidHom.coe_coe, Matrix.algebraMap_matrix_apply,
-    apply_ite (algebraMap ℤ_[q] ℚ_[q]), map_zero]
+    apply_ite (algebraMap ℤ_[q] ℚ_[q])]
   rfl
 
 private theorem isUnit_entry_of_lowerLeft_mem {q : ℕ} [Fact q.Prime] (c : GL (Fin 2) ℤ_[q])
@@ -1581,7 +1584,7 @@ private theorem mapGL_lowerLeft_of_mem_Gamma0 {N : ℕ} {γ : Matrix.SpecialLine
     ∃ m : ℤ, ((Matrix.SpecialLinearGroup.mapGL ℚ γ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) 1 0 = (N : ℚ) * m := by
   obtain ⟨m, hm⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd (γ 1 0) N).mp (CongruenceSubgroup.Gamma0_mem.mp hγ)
   refine ⟨m, ?_⟩
-  simp [Matrix.SpecialLinearGroup.mapGL, hm]
+  simp [hm]
 
 private theorem glFin_globalPoints_mapGL_mem_finiteLevelZero {N : ℕ} (hN : N ≠ 0) {γ : Matrix.SpecialLinearGroup (Fin 2) ℤ}
     (hγ : γ ∈ CongruenceSubgroup.Gamma0 N) :
@@ -1598,12 +1601,12 @@ private theorem map_castHom_mapGL (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
     Matrix.GeneralLinearGroup.map (Rat.castHom ℝ) (Matrix.SpecialLinearGroup.mapGL ℚ γ)
       = Matrix.SpecialLinearGroup.mapGL ℝ γ := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp [Matrix.SpecialLinearGroup.mapGL]
+  simp
 
 private theorem mapGL_mem_GLPos (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
     (Matrix.SpecialLinearGroup.mapGL ℝ γ : GL (Fin 2) ℝ) ∈ Matrix.GLPos (Fin 2) ℝ := by
   rw [Matrix.mem_glpos]
-  simp [Matrix.SpecialLinearGroup.mapGL]
+  simp
 
 private theorem slash_eq_of_hasReading {N : ℕ} (hN : N ≠ 0) {y : AdelicSpan φ} {F : UpperHalfPlane → ℂ} (hF : Continuous F)
     (hread : HasReading y F) (hleft : ∀ γ z, fn y (globalPoints (𝓞 ℚ) ℚ γ * z) = fn y z)
@@ -1702,7 +1705,7 @@ private theorem engine_of_K₀ {M : ℕ} (hM : M ≠ 0) {g : CuspForm (Congruenc
     have hTg : ModularForm.heckeT 2 ℓ (⇑g) = ModularFormClass.qCoeff g ℓ • (⇑g) := by
       have := congrArg (fun f : CuspForm (CongruenceSubgroup.Gamma0 M) 2 => (⇑f : UpperHalfPlane → ℂ))
         (CuspForm.IsNormalizedEigenform.heckeTLin_apply_eq_qCoeff_smul M g hg ℓ hℓ hℓM)
-      simpa [CuspForm.coe_heckeTLin_apply, CuspForm.coe_smul] using this
+      simpa [CuspForm.coe_heckeTLin_apply] using this
     have hself : heckeAway ℓ (AdelicSpan.self Φ) = ModularFormClass.qCoeff g ℓ • AdelicSpan.self Φ :=
       heckeAway_self_eq_smul ℓ hM hℓM hΦg hK₀ hTg
     have heig : heckeAway ℓ y = ModularFormClass.qCoeff g ℓ • y := heckeAway_eq_smul_of_mem_span ℓ hqℓ hself hy
@@ -1932,7 +1935,7 @@ private theorem apply_map_archHom_eq_one (hη : IsFiniteOrderHeckeChar ℚ η) (
     rw [Units.val_pow_eq_pow_val, Units.val_mk0, Real.rpow_inv_natCast_pow hu.le hn.ne']
   have h1 : η (Units.map archHom (Units.mk0 _ hs.ne')) ^ n = 1 := by
     have h2 := congrArg (fun χ : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ => χ (Units.map archHom (Units.mk0 _ hs.ne'))) hηn
-    simpa using h2
+    exact h2
   rw [hu', map_pow, map_pow, h1]
 
 private theorem det_eq_map_archHom {h : AdelicGL2 (𝓞 ℚ) ℚ} (hh : glFin (𝓞 ℚ) ℚ h = 1) :
@@ -1942,7 +1945,7 @@ private theorem det_eq_map_archHom {h : AdelicGL2 (𝓞 ℚ) ℚ} (hh : glFin (�
     rfl
   have h2 : (h.det : AdeleRing (𝓞 ℚ) ℚ).2 = 1 := by
     have h3 := congrArg (fun g : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ) => (g.det : FiniteAdeleRing (𝓞 ℚ) ℚ)) hh
-    simp only [glFin, Matrix.GeneralLinearGroup.map_det, Units.coe_map, map_one, Units.val_one] at h3
+    simp only [glFin, Matrix.GeneralLinearGroup.map_det, map_one, Units.val_one] at h3
     exact h3
   ext1
   refine Prod.ext ?_ ?_
@@ -1977,7 +1980,7 @@ private theorem det_padicToAdelic (p : ℕ) [Fact p.Prime] (k : GL (Fin 2) ℚ_[
     have e1 : glFin (𝓞 ℚ) ℚ (padicToAdelic p k) = padicToFinAdelic p k := glFin_finEmbed _ _ _
     have e2 := congrArg (fun g : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ) =>
       ((finComponent (𝓞 ℚ) ℚ w g).det : w.adicCompletion ℚ)) e1
-    simp only [glFin, finComponent, Matrix.GeneralLinearGroup.map_det, Units.coe_map] at e2 ⊢
+    simp only [glFin, finComponent, Matrix.GeneralLinearGroup.map_det] at e2 ⊢
     exact e2
   have harch : ((padicToAdelic p k).det : AdeleRing (𝓞 ℚ) ℚ).1 = 1 := by
     have e1 : glArch (𝓞 ℚ) ℚ (padicToAdelic p k) = 1 := glArch_finEmbed _ _ _
@@ -1996,7 +1999,7 @@ private theorem det_padicToAdelic (p : ℕ) [Fact p.Prime] (k : GL (Fin 2) ℚ_[
     by_cases hw : w = padicPlace p
     · subst hw
       rw [finComponent_padicToFinAdelic_self, localUnit_apply_self]
-      simp only [padicGL, Matrix.GeneralLinearGroup.map_det, Units.coe_map]
+      simp only [padicGL, Matrix.GeneralLinearGroup.map_det]
       rfl
     · rw [finComponent_padicToFinAdelic_of_ne p k hw, localUnit_apply_of_ne _ _ _ _ hw, map_one, Units.val_one]
 
@@ -2172,14 +2175,14 @@ private theorem det_finEmbed_snd_apply (u : GL (Fin 2) (FiniteAdeleRing (𝓞 �
   have e1 : glFin (𝓞 ℚ) ℚ (finEmbed (𝓞 ℚ) ℚ u) = u := glFin_finEmbed (𝓞 ℚ) ℚ u
   have e2 := congrArg (fun g : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ) =>
     ((finComponent (𝓞 ℚ) ℚ w g).det : w.adicCompletion ℚ)) e1
-  simp only [glFin, finComponent, Matrix.GeneralLinearGroup.map_det, Units.coe_map] at e2 ⊢
+  simp only [glFin, finComponent, Matrix.GeneralLinearGroup.map_det] at e2 ⊢
   exact e2
 
 private theorem det_finEmbed_fst (u : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) :
     ((finEmbed (𝓞 ℚ) ℚ u).det : AdeleRing (𝓞 ℚ) ℚ).1 = 1 := by
   have e1 : glArch (𝓞 ℚ) ℚ (finEmbed (𝓞 ℚ) ℚ u) = 1 := glArch_finEmbed (𝓞 ℚ) ℚ u
   have e2 := congrArg (fun g : GL (Fin 2) (InfiniteAdeleRing ℚ) => (g.det : InfiniteAdeleRing ℚ)) e1
-  simp only [glArch, Matrix.GeneralLinearGroup.map_det, Units.coe_map, map_one, Units.val_one] at e2
+  simp only [glArch, Matrix.GeneralLinearGroup.map_det, Units.coe_map, map_one] at e2
   exact e2
 
 private theorem valued_det_finComponent_eq_one_of_mem_finiteLevelZero
@@ -2550,7 +2553,7 @@ private theorem engine_twist {M : ℕ} (hM : M ≠ 0) {g : CuspForm (CongruenceS
     have hTg : ModularForm.heckeT 2 ℓ (⇑g) = ModularFormClass.qCoeff g ℓ • (⇑g) := by
       have := congrArg (fun f : CuspForm (CongruenceSubgroup.Gamma0 M) 2 => (⇑f : UpperHalfPlane → ℂ))
         (CuspForm.IsNormalizedEigenform.heckeTLin_apply_eq_qCoeff_smul M g hg ℓ hℓ hℓM)
-      simpa [CuspForm.coe_heckeTLin_apply, CuspForm.coe_smul] using this
+      simpa [CuspForm.coe_heckeTLin_apply] using this
     have hself : heckeAway ℓ (AdelicSpan.self (fnTwist ℚ η Φ))
         = ((η (uniformizerIdele ℚ (@padicPlace ℓ ⟨Fact.out⟩)) : ℂ)⁻¹ * ModularFormClass.qCoeff g ℓ)
             • AdelicSpan.self (fnTwist ℚ η Φ) :=

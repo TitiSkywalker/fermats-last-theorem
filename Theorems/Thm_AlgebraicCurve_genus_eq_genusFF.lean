@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_RiemannRochRows
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_genus_eq_genusFF
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_RiemannRochRows
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_genus_eq_genusFF
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AlgebraicCurve.genus_eq_genusFF
     {K F : Type*} [Field K] [Field F] [Algebra K F]

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_place_evalAt_eq_of_section_of_ker_eq_span
 
 set_option autoImplicit false
@@ -238,7 +243,7 @@ theorem solution
     have h1 : χ ⟨s, hs⟩ = 0 := by
       have := hevalχ ⟨s, hs⟩
       rw [h0] at this
-      exact Subtype.ext (by simpa using this.symm)
+      exact Subtype.ext (this.symm)
     have h2 : (⟨s, hs⟩ : ↥S) ∈ 𝔭 := (hmem𝔭 _).mpr h1
     rw [hker, Ideal.mem_span_singleton] at h2
     obtain ⟨s', hs'⟩ := h2

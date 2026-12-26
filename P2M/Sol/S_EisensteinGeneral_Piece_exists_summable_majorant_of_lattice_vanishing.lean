@@ -1,14 +1,16 @@
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.Algebra.Module.ZLattice.Summable
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Algebra.Module.ZLattice.Summable
+public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinGeneral_Piece_exists_summable_majorant_of_lattice_vanishing
 
 set_option autoImplicit false
@@ -445,7 +447,7 @@ private theorem pc_majorant
     have hle : (c₂ j)⁻¹ ≤ 1 + ∑ j' : Fin n, (c₂ j')⁻¹ := by
       have := Finset.single_le_sum (fun j' _ => (inv_pos.mpr (hc₂ j')).le) (Finset.mem_univ j)
       linarith
-    simpa [hc₃] using inv_anti₀ (inv_pos.mpr (hc₂ j)) hle
+    simpa using inv_anti₀ (inv_pos.mpr (hc₂ j)) hle
   have hc₄ : 0 < c₃ * κ := mul_pos hc₃pos hκ
 
   obtain ⟨A, hA, hAle⟩ := pc_max_pow_mul_exp_le
@@ -662,5 +664,4 @@ theorem solution
       ‖∑ j : Fin n, C j s * Kf ξ
         * (∏ i : {w : InfinitePlace F // w.IsReal}, Jr j i s (-(θr i * (q ξ).1 i)))
         * (∏ w : {w : InfinitePlace F // w.IsComplex}, Jc j w s (-(θc w * (q ξ).2 w)))
-        * Φ j ξ s‖ ≤ M ξ := by
-  exact EgenPiece.pc_majorant n R C hC Kf K₀ hK Jr hJr Jc hJc θr hθr θc hθc q α₁ hα₁ α₂ hα₂ hq₁ hq₂ I Φ hΦ0 P k hΦ
+        * Φ j ξ s‖ ≤ M ξ := EgenPiece.pc_majorant n R C hC Kf K₀ hK Jr hJr Jc hJc θr hθr θc hθc q α₁ hα₁ α₂ hα₂ hq₁ hq₂ I Φ hΦ0 P k hΦ

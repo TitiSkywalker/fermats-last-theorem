@@ -1,17 +1,14 @@
-import Definitions.Def_EllipticCurve_FrobeniusEndo
-import Theorems.Thm_WeierstrassCurve_Affine_Point_card_ker_eq_max_natDegree
-import Theorems.Thm_WeierstrassCurve_Affine_Point_natDegree_parallelogram_law
-import Theorems.Thm_FrobeniusEndo_exists_x_linePencil_frobEnd_mul_collision_sq
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
-import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.FieldTheory.RatFunc.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_FrobeniusEndo
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_card_ker_eq_max_natDegree
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_natDegree_parallelogram_law
+public import Theorems.Thm_FrobeniusEndo_exists_x_linePencil_frobEnd_mul_collision_sq
+public import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusEndo_kerDeg_frobEnd_line_one_pos_and_eq_finiteField
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -218,7 +215,7 @@ lemma exists_nonsingular [IsAlgClosed k] [W.IsElliptic] (x : k) :
       C (-(x ^ 3 + W.a₂ * x ^ 2 + W.a₄ * x + W.a₆)))
     (natDegree_pos_iff_degree_pos.mp (by rw [natDegree_quadratic one_ne_zero]; norm_num)).ne'
   refine ⟨y, (equation_iff_nonsingular (W := W)).mp ((W.toAffine.equation_iff x y).mpr ?_)⟩
-  simp only [IsRoot, eval_add, eval_mul, eval_pow, eval_C, eval_X, one_mul] at hy
+  simp only [IsRoot, eval_add, eval_mul, eval_pow, eval_C, eval_X] at hy
   linear_combination hy
 
 lemma zsmul_x_mul_ΨSq [DecidableEq k] [W.IsElliptic] (n : ℤ) {x y : k}
@@ -291,7 +288,7 @@ def bad (n : ℤ) : Set k :=
 
 lemma not_mem_bad_iff {n : ℤ} {x : k} : x ∉ bad W q n ↔
     W.Ψ₂Sq.eval x ≠ 0 ∧ (n ≠ 0 → (W.ΨSq n).eval x ≠ 0 ∧ (W.Φ n - X ^ q * W.ΨSq n).eval x ≠ 0) := by
-  simp only [bad, Set.mem_setOf_eq, not_or, not_and, ne_eq]
+  simp only [bad, Set.mem_setOf_eq, not_or, not_and]
 
 lemma finite_setOf_eval_eq_zero {p : k[X]} (hp : p ≠ 0) : {x : k | p.eval x = 0}.Finite :=
   Polynomial.finite_setOf_isRoot hp
@@ -567,7 +564,7 @@ theorem main_generic (hσ : ∀ x : k, σ x = x ^ Fintype.card F)
     rw [kerDeg_def]
     exact card_ker_eq W σ hC (by simp) (hmem 1)
   have h1 : d 1 = 1 - ((Fintype.card F : ℤ) + 1 - kerDeg (frobEnd W σ) 1 1) + Fintype.card F := by
-    simp only [hd, hE1]
+    simp only [hE1]
     ring
   have hsol := solver d (Fintype.card F) _ good h0 h1 (Or.inr rfl) (Or.inl (by simp)) hgood R1 R2 m
 

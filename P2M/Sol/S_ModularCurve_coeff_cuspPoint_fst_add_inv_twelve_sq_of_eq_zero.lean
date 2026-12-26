@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Theorems.Thm_ModularCurve_sub_one_mul_coeff_tateUnivX_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Theorems.Thm_ModularCurve_sub_one_mul_coeff_tateUnivX_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coeff_cuspPoint_fst_add_inv_twelve_sq_of_eq_zero
 attribute [-simp] TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero
 
@@ -16,14 +21,14 @@ namespace X4TOR
 
 abbrev ep (i k : ℕ) : Fin 2 →₀ ℕ := Finsupp.single 0 i + Finsupp.single 1 k
 
-@[scoped simp] theorem ep_zero (i k : ℕ) : ep i k 0 = i := by simp [ep, Finsupp.add_apply, Finsupp.single_apply]
-@[scoped simp] theorem ep_one (i k : ℕ) : ep i k 1 = k := by simp [ep, Finsupp.add_apply, Finsupp.single_apply]
+@[scoped simp] theorem ep_zero (i k : ℕ) : ep i k 0 = i := by simp [ep, Finsupp.add_apply]
+@[scoped simp] theorem ep_one (i k : ℕ) : ep i k 1 = k := by simp [ep, Finsupp.add_apply]
 
 theorem ep_eq (e : Fin 2 →₀ ℕ) : ep (e 0) (e 1) = e := by
   ext s; fin_cases s <;> simp
 
 theorem ep_add (i k i' k' : ℕ) : ep i k + ep i' k' = ep (i + i') (k + k') := by
-  ext s; fin_cases s <;> simp [Finsupp.add_apply]
+  ext s; fin_cases s <;> simp
 
 def Xc (i k : ℕ) : ℤ := MvPowerSeries.coeff (ep i k) tateUnivX
 
@@ -55,7 +60,7 @@ theorem coeff_mul_ep (f g : MvPowerSeries (Fin 2) ℤ) (i k : ℕ) :
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
     have h0 := congrArg (fun e : Fin 2 →₀ ℕ => e 0) hp
     have h1 := congrArg (fun e : Fin 2 →₀ ℕ => e 1) hp
-    simp [ep, Finsupp.single_apply] at h0 h1
+    simp [ep] at h0 h1
     simp only [Finset.mem_product, Finset.mem_range]
     omega
   · intro q hq
@@ -66,7 +71,7 @@ theorem coeff_mul_ep (f g : MvPowerSeries (Fin 2) ℤ) (i k : ℕ) :
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
     have h0 := congrArg (fun e : Fin 2 →₀ ℕ => e 0) hp
     have h1 := congrArg (fun e : Fin 2 →₀ ℕ => e 1) hp
-    simp [ep, Finsupp.single_apply] at h0 h1
+    simp [Finsupp.single_apply] at h0 h1
     ext
     · simp only; rw [ep_eq]
     · simp only
@@ -77,7 +82,7 @@ theorem coeff_mul_ep (f g : MvPowerSeries (Fin 2) ℤ) (i k : ℕ) :
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
     have h0 := congrArg (fun e : Fin 2 →₀ ℕ => e 0) hp
     have h1 := congrArg (fun e : Fin 2 →₀ ℕ => e 1) hp
-    simp [ep, Finsupp.single_apply] at h0 h1
+    simp [Finsupp.single_apply] at h0 h1
     simp only
     rw [ep_eq, show i - p.1 0 = p.2 0 by omega, show k - p.1 1 = p.2 1 by omega, ep_eq]
 
@@ -112,8 +117,8 @@ theorem coeff_sq (k : ℕ) (hk : 1 ≤ k) (i : ℕ) :
   rw [Finset.sum_comm]
 
   have hsplit : range (k + 1) = insert 0 (insert k (Ico 1 k)) := by
-    ext x; simp [Finset.mem_Ico]; omega
-  rw [hsplit, Finset.sum_insert (by simp [Finset.mem_Ico]; omega), Finset.sum_insert (by simp [Finset.mem_Ico])]
+    ext x; simp; omega
+  rw [hsplit, Finset.sum_insert (by simp; omega), Finset.sum_insert (by simp)]
   have h0 : ∑ i₁ ∈ range (i + 1), MvPowerSeries.coeff (ep i₁ 0) tateUnivX * MvPowerSeries.coeff (ep (i - i₁) (k - 0)) tateUnivX
       = G k i := by
     rw [Nat.sub_zero, G]
@@ -171,7 +176,7 @@ theorem G_sum_identity (k : ℕ) (c : K) (M : ℕ) :
       c * ∑ i ∈ range (M + 1), c ^ i * (Xc i k : K) - c ^ (M + 1) * ((G k (M + 1) : K) - c * (G k M : K)) := by
   induction M with
   | zero =>
-    simp only [zero_add, Finset.sum_range_one, pow_zero, one_mul, pow_one, G_zero, Int.cast_zero, mul_zero]
+    simp only [zero_add, Finset.sum_range_one, one_mul, pow_one, G_zero, Int.cast_zero, mul_zero]
     rw [show G k 1 = Xc 0 k by rw [show (1 : ℕ) = 0 + 1 by rfl, G_succ, G_zero, P]; simp]
     ring
   | succ M ih =>
@@ -240,7 +245,7 @@ theorem col_eval (φ : ℤ → K) (k : ℕ) (hk : 1 ≤ k) (c : K) (hc : c ≠ 0
     rw [hz, add_zero]
     refine Finset.sum_nbij' (fun i => i - k) (fun d => k + d) ?_ ?_ ?_ ?_ ?_
     · intro i hi
-      simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_range] at hi
+      simp only [Finset.mem_filter, Finset.mem_range] at hi
       exact Nat.mem_divisors.mpr ⟨hi.2, by omega⟩
     · intro d hd
       have hd' := Nat.mem_divisors.mp hd
@@ -249,11 +254,11 @@ theorem col_eval (φ : ℤ → K) (k : ℕ) (hk : 1 ≤ k) (c : K) (hc : c ≠ 0
       simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_range]
       refine ⟨⟨⟨by omega, by omega⟩, by omega⟩, by rw [Nat.add_sub_cancel_left]; exact hd'.1⟩
     · intro i hi
-      simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_range] at hi
+      simp only [Finset.mem_filter, Finset.mem_erase] at hi
       show k + (i - k) = i; omega
     · intro d hd; show k + d - k = d; omega
     · intro i hi
-      simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_range] at hi
+      simp only [Finset.mem_filter, Finset.mem_erase] at hi
       obtain ⟨⟨⟨hik, hiM⟩, hlt⟩, hdvd⟩ := hi
       rw [Xc_eq, if_neg (by omega), if_pos hlt, if_pos hdvd]
       have : ((i : ℤ) - k) = ((i - k : ℕ) : ℤ) := by omega
@@ -266,12 +271,12 @@ theorem col_eval (φ : ℤ → K) (k : ℕ) (hk : 1 ≤ k) (c : K) (hc : c ≠ 0
     have hz : ∑ i ∈ (((range (M + 1)).erase k).filter (fun i => ¬ k < i)).filter (fun i => ¬ (k - i ∣ k)),
         c ^ i * (φ ((i : ℤ) - k) * (Xc i k : K)) = 0 := by
       refine Finset.sum_eq_zero fun i hi => ?_
-      simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_range] at hi
+      simp only [Finset.mem_filter, Finset.mem_erase] at hi
       rw [Xc_eq, if_neg (by omega), if_neg hi.1.2, if_neg hi.2]; simp
     rw [hz, add_zero]
     refine Finset.sum_nbij' (fun i => k - i) (fun d => k - d) ?_ ?_ ?_ ?_ ?_
     · intro i hi
-      simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_range] at hi
+      simp only [Finset.mem_filter, Finset.mem_range] at hi
       exact Nat.mem_divisors.mpr ⟨hi.2, by omega⟩
     · intro d hd
       have hd' := Nat.mem_divisors.mp hd
@@ -280,13 +285,13 @@ theorem col_eval (φ : ℤ → K) (k : ℕ) (hk : 1 ≤ k) (c : K) (hc : c ≠ 0
       simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_range]
       refine ⟨⟨⟨by omega, by omega⟩, by omega⟩, by rw [Nat.sub_sub_self hdk]; exact hd'.1⟩
     · intro i hi
-      simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_range] at hi
+      simp only [Finset.mem_filter, Finset.mem_range] at hi
       show k - (k - i) = i; omega
     · intro d hd
       have hdk : d ≤ k := Nat.divisor_le hd
       show k - (k - d) = d; omega
     · intro i hi
-      simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_range] at hi
+      simp only [Finset.mem_filter, Finset.mem_erase] at hi
       obtain ⟨⟨⟨hik, hiM⟩, hlt⟩, hdvd⟩ := hi
       rw [Xc_eq, if_neg (by omega), if_neg hlt, if_pos hdvd]
       have hle : i ≤ k := by omega
@@ -329,7 +334,7 @@ theorem cauchy_trunc (A B : ℕ → K) (a b M : ℕ) (hA : ∀ i, a < i → A i 
     simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range]
     omega
   · intro p hp
-    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range] at hp
+    simp only [Finset.mem_filter, Finset.mem_range] at hp
     simp only [Finset.mem_sigma, Finset.mem_range]
     omega
   · intro s hs
@@ -448,7 +453,7 @@ theorem sum_sq_mul (N : ℕ) [NeZero N] (g : ℕ → K) (hg : ∀ m, ¬ N ∣ m 
     show N * (N * t / N) = N * t; rw [Nat.mul_div_cancel_left t hN]
   · intro j hj; show N * j / N = j; exact Nat.mul_div_cancel_left j hN
   · intro i hi
-    simp only [Finset.mem_filter, Finset.mem_range] at hi
+    simp only [Finset.mem_filter] at hi
     obtain ⟨t, rfl⟩ := hi.2
     rw [Nat.mul_div_cancel_left t hN, ← Nat.mul_sub N k t]
 
@@ -513,7 +518,7 @@ theorem toric_core [CharZero K] (c : K) (hc : c ≠ 0) (hc1 : c ≠ 1) (k : ℕ)
     have := col_eval (fun z => ((z : K)) ^ 2 - 1) k hk c hc M (by omega)
     rw [Finset.sum_congr rfl (fun i _ => by push_cast; rfl)] at this ⊢
     rw [this, τ]
-    simp only [Int.cast_zero, Int.cast_neg, Int.cast_natCast]
+    simp only [Int.cast_neg, Int.cast_natCast]
     have hs : ∑ d ∈ k.divisors, (d : K) * ((((d : K)) ^ 2 - 1) * c ^ d + ((-(d : K)) ^ 2 - 1) * c⁻¹ ^ d) =
         ∑ d ∈ k.divisors, (d : K) ^ 3 * (c ^ d + c⁻¹ ^ d) - ∑ d ∈ k.divisors, (d : K) * (c ^ d + c⁻¹ ^ d) := by
       rw [← Finset.sum_sub_distrib]; exact Finset.sum_congr rfl (fun d _ => by ring)
@@ -594,8 +599,8 @@ theorem toric_lhs (L : Type) [Field L] [CharZero L] (N : ℕ) [NeZero N] (ξ : L
       sum_sq_mul N g hgN k]
 
     have hsplit : range (k + 1) = insert 0 (insert k (Ico 1 k)) := by
-      ext x; simp [Finset.mem_Ico]; omega
-    rw [hsplit, Finset.sum_insert (by simp [Finset.mem_Ico]; omega), Finset.sum_insert (by simp [Finset.mem_Ico])]
+      ext x; simp; omega
+    rw [hsplit, Finset.sum_insert (by simp; omega), Finset.sum_insert (by simp [Finset.mem_Ico])]
     have hg0 : g (N * 0) = c * (1 - c)⁻¹ ^ 2 + 12⁻¹ := by
       simp only [hg, mul_zero, T, if_true]; ring
     have hgk : ∀ j, 1 ≤ j → g (N * j) = τ c j := by
@@ -655,5 +660,4 @@ theorem solution
           ((md.2 : ℕ) : L) ^ 3 *
             ((if ((md.1 : ℕ) : ZMod N) = v 1 then ((ξ ^ (md.2 * (v 0).val) : Lˣ) : L) else 0) +
               (if ((md.1 : ℕ) : ZMod N) = -v 1 then ((ξ⁻¹ ^ (md.2 * (v 0).val) : Lˣ) : L) else 0)) +
-        (if N ∣ n then (240 / 144 : L) * ((Nat.divisors (n / N)).sum fun d => ((d : ℕ) : L) ^ 3) else 0) := by
-  exact (X4TOR.toric_lhs L N ξ hξ v hv hv1 n hn).trans (X4TOR.toric_rhs L N ξ v hv1 n hn).symm
+        (if N ∣ n then (240 / 144 : L) * ((Nat.divisors (n / N)).sum fun d => ((d : ℕ) : L) ^ 3) else 0) := (X4TOR.toric_lhs L N ξ hξ v hv hv1 n hn).trans (X4TOR.toric_rhs L N ξ v hv1 n hn).symm

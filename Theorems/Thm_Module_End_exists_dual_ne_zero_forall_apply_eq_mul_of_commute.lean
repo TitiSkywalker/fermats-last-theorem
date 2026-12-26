@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Module_End_exists_dual_ne_zero_forall_apply_eq_mul_of_commute
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Module_End_exists_dual_ne_zero_forall_apply_eq_mul_of_commute
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_groupCohomology_natCard_H1_eq_natCard_H2_of_shortExact_of_subsingleton_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_groupCohomology_natCard_H1_eq_natCard_H2_of_shortExact_of_subsingleton_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_natCard_H1_eq_natCard_H2_ofMulDistribMulAction_of_subgroup
 
 set_option autoImplicit false

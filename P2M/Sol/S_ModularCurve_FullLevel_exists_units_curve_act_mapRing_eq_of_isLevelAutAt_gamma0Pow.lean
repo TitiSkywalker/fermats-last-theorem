@@ -1,31 +1,32 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_apply_eq_of_isLevelAutAt_of_coeffMap_mul_qExpansion_slash_eq
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_modularForm_mul_qExpansion_eq_cuspPoint_and_slash_conjElemN_eq
-import Theorems.Thm_ModularCurve_FullLevel_exists_variableChange_weightOne_tateBase_mem_laurentBaseChange_and_cuspData_mem_of_exists_ringHom
-import Theorems.Thm_ModularCurve_coeff_zero_two_mul_cuspPoint_snd_add_fst
-import Theorems.Thm_ModularCurve_coeff_two_mul_cuspPoint_snd_add_fst
-import Theorems.Thm_ModularCurve_coeff_zero_cuspPoint_fst_add_inv_twelve_sq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_apply_eq_of_isLevelAutAt_of_coeffMap_mul_qExpansion_slash_eq
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_modularForm_mul_qExpansion_eq_cuspPoint_and_slash_conjElemN_eq
+public import Theorems.Thm_ModularCurve_FullLevel_exists_variableChange_weightOne_tateBase_mem_laurentBaseChange_and_cuspData_mem_of_exists_ringHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_units_curve_act_mapRing_eq_of_isLevelAutAt_gamma0Pow
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero
@@ -422,9 +423,9 @@ theorem solution
     have : (yw' : LaurentSeries L) ≠ 0 := fun h => hyw'0 (Subtype.ext h)
     field_simp
 
-  have hTa₁ : T.a₁ = 1 := by simp [hT, ModularCurve.tateBase, ModularCurve.tateLaurent, ModularCurve.tatePowerSeries, WeierstrassCurve.map]
-  have hTa₂ : T.a₂ = 0 := by simp [hT, ModularCurve.tateBase, ModularCurve.tateLaurent, ModularCurve.tatePowerSeries, WeierstrassCurve.map]
-  have hTa₃ : T.a₃ = 0 := by simp [hT, ModularCurve.tateBase, ModularCurve.tateLaurent, ModularCurve.tatePowerSeries, WeierstrassCurve.map]
+  have hTa₁ : T.a₁ = 1 := by simp [hT, ModularCurve.tateBase, ModularCurve.tateLaurent, ModularCurve.tatePowerSeries]
+  have hTa₂ : T.a₂ = 0 := by simp [hT, ModularCurve.tateBase, ModularCurve.tateLaurent, ModularCurve.tatePowerSeries]
+  have hTa₃ : T.a₃ = 0 := by simp [hT, ModularCurve.tateBase, ModularCurve.tateLaurent, ModularCurve.tatePowerSeries]
   set W₀ : WeierstrassCurve ↥K := x.curve with hW₀
   have ha₁ : W₀.a₁ = 0 := by
     apply hinj
@@ -447,10 +448,10 @@ theorem solution
   have hW'a₃ : (W₀.map alg).a₃ = 0 := by rw [WeierstrassCurve.map_a₃, ha₃, map_zero]
   have hc4 : (W₀.map alg).c₄ = -48 * (W₀.a₄ : LaurentSeries L) := by
     rw [show (W₀.a₄ : LaurentSeries L) = (W₀.map alg).a₄ from rfl]
-    simp only [WeierstrassCurve.c₄, WeierstrassCurve.b₂, WeierstrassCurve.b₄, hW'a₁, hW'a₂, hW'a₃]; ring
+    simp only [WeierstrassCurve.c₄, WeierstrassCurve.b₂, WeierstrassCurve.b₄, hW'a₁, hW'a₂]; ring
   have hc6 : (W₀.map alg).c₆ = -864 * (W₀.a₆ : LaurentSeries L) := by
     rw [show (W₀.a₆ : LaurentSeries L) = (W₀.map alg).a₆ from rfl]
-    simp only [WeierstrassCurve.c₆, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆, hW'a₁, hW'a₂, hW'a₃]
+    simp only [WeierstrassCurve.c₆, WeierstrassCurve.b₂, WeierstrassCurve.b₆, hW'a₁, hW'a₂, hW'a₃]
     ring
   have ha₄ : (W₀.a₄ : LaurentSeries L) * (48 * u ^ 4) = -T.c₄ := by
     have h := hc4

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_LocallyConstantClasses
-import Theorems.Thm_groupCohomology_mem_inflationImage_iff_exists_cocycles1_apply_eq_zero
-import Theorems.Thm_groupCohomology_inflationImage_antitone
-import Theorems.Thm_groupCohomology_subsingleton_H1_of_isUnit_card
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_LocallyConstantClasses
+public import Theorems.Thm_groupCohomology_mem_inflationImage_iff_exists_cocycles1_apply_eq_zero
+public import Theorems.Thm_groupCohomology_inflationImage_antitone
+public import Theorems.Thm_groupCohomology_subsingleton_H1_of_isUnit_card
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_inflationImage_eq_inflationImage_of_forall_pow_mem
 
 set_option autoImplicit false

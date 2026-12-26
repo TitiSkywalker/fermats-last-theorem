@@ -1,9 +1,14 @@
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin
-import Theorems.Thm_ModularCurve_coeffEmb_jqN
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin
+public import Theorems.Thm_ModularCurve_coeffEmb_jqN
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_laurentBaseChange_modularFunctionFieldFull
 
 open ModularCurve IntermediateField Polynomial
@@ -12,7 +17,7 @@ theorem solution (L : Type*) [Field L] [Algebra ℚ L] (N : ℕ) [NeZero N] : Mo
   rw [modularFunctionFieldFull, laurentBaseChange_adjoin]
   congr 1
   ext x
-  simp only [Set.mem_image, divisorExpansions, Set.mem_setOf_eq]
+  simp only [Set.mem_image, Set.mem_setOf_eq]
   constructor
   · rintro ⟨y, ⟨d, hd, hdvd, rfl⟩, rfl⟩
     exact ⟨d, hd, hdvd, (coeffEmb_jqN L d)⟩

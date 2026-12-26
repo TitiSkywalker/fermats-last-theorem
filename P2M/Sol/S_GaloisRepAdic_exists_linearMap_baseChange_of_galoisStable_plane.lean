@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_exists_linearMap_baseChange_of_galoisStable_plane
 
 set_option autoImplicit false
@@ -171,7 +177,7 @@ theorem rhoL_isAdicContinuous (hcont : GaloisActionIsAdicContinuous O ρM) :
   have hbL : b ∈ latt W := latt_saturated W hϖn (hb ▸ hdiff)
   rw [hpow, Submodule.ideal_span_singleton_smul, Submodule.mem_smul_pointwise_iff_exists]
   refine ⟨⟨b, hbL⟩, Submodule.mem_top, Subtype.ext ?_⟩
-  simp only [SetLike.val_smul, Submodule.coe_sub, coe_rhoL_apply]
+  simp only [SetLike.val_smul, coe_rhoL_apply]
   exact hb
 
 omit [IsFractionRing O K] in

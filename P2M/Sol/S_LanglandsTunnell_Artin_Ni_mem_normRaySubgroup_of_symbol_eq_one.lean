@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_LanglandsTunnell_C8Character
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_LanglandsTunnell_C8Character
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Artin_Ni_mem_normRaySubgroup_of_symbol_eq_one
 
 namespace Deep
@@ -440,7 +446,7 @@ private theorem norm_int_pos_of_totPos {α : 𝓞 K} (h0 : α ≠ 0)
     rw [Algebra.norm_eq_prod_embeddings ℚ ℂ x,
       ← Fintype.prod_equiv (RingHom.equivRatAlgHom K ℂ) (fun φ : K →+* ℂ => φ x)
         (fun σ : K →ₐ[ℚ] ℂ => σ x)
-        (fun φ => by simp [RingHom.equivRatAlgHom_apply]),
+        (fun φ => by simp),
       ← Finset.prod_fiberwise Finset.univ InfinitePlace.mk (fun φ : K →+* ℂ => φ x),
       Finset.prod_congr rfl fun w _ => hreq w, ← Complex.ofReal_prod]
 
@@ -501,7 +507,7 @@ private theorem raySymbol_normClass_coe {I : Ideal (𝓞 K)} (hI : I ≠ ⊥)
     ((raySymbol K (normClass K q) (I : FractionalIdeal ((𝓞 K)⁰) K) : (ZMod q)ˣ) : ZMod q)
       = (Ideal.absNorm I : ZMod q) := by
   classical
-  have hI0 : I ≠ 0 := by simpa using hI
+  have hI0 : I ≠ 0 := hI
   have hvcop : ∀ v : HeightOneSpectrum (𝓞 K), v.asIdeal ∣ I →
       Nat.Coprime (Ideal.absNorm v.asIdeal) q := by
     intro v hvI
@@ -804,7 +810,7 @@ private theorem intNorm_totPos_of_totPos (y : 𝓞 E) (hy0 : y ≠ 0)
       rw [NumberField.ComplexEmbedding.isReal_iff]
       ext x
       have h1 := congrArg (fun ψ : E →ₐ[k] ℂ => ψ x) heq
-      simpa [NumberField.ComplexEmbedding.conjugate_coe_eq, hconjA_apply] using h1
+      simpa [hconjA_apply] using h1
     have hτpos := hpos hreal.embedding
     have hval : σ yE = ((hreal.embedding yE : ℝ) : ℂ) := (hreal.coe_embedding_apply yE).symm
     rw [hval, Complex.norm_real, Real.norm_of_nonneg hτpos.le]
@@ -2442,5 +2448,4 @@ theorem solution
     (hCSb : SecondInequalityCTM c.E c.N (modulusExt K c.E c.𝔪))
     (hFI : ∀ F : IntermediateField c.E c.N, (Module.finrank c.E F).Prime
       → FirstInequalityCTM c.E F (modulusExt K c.E c.𝔪))
-    (x : c.Ip) (hx : c.ωpi x = 1) : c.Ni x ∈ normRaySubgroup K L 𝔣 := by
-  exact LanglandsTunnell.P2.Artin.hker_of_core c hCSb hFI x hx
+    (x : c.Ip) (hx : c.ωpi x = 1) : c.Ni x ∈ normRaySubgroup K L 𝔣 := LanglandsTunnell.P2.Artin.hker_of_core c hCSb hFI x hx

@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_FrobeniusEndo
-import Definitions.Def_AlgebraicCurve_FrobeniusEndoPic0
-import Definitions.Def_AlgebraicCurve_Pic0Congr
-import Theorems.Thm_AlgebraicCurve_isFrobeniusEndo_and_bijective_restrictAlong_of_apply_algebraMap_eq_pow_card
-import Theorems.Thm_AlgebraicCurve_CurveModel_exists_iso_comp_toBase_eq_placeOfPoint_congr_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_FrobeniusEndo
+public import Definitions.Def_AlgebraicCurve_FrobeniusEndoPic0
+public import Definitions.Def_AlgebraicCurve_Pic0Congr
+public import Theorems.Thm_AlgebraicCurve_isFrobeniusEndo_and_bijective_restrictAlong_of_apply_algebraMap_eq_pow_card
+public import Theorems.Thm_AlgebraicCurve_CurveModel_exists_iso_comp_toBase_eq_placeOfPoint_congr_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_exists_semilinear_iso_pointEquivPlace_eq_restrictAlong_frobenius
 
 set_option autoImplicit false
@@ -244,7 +249,7 @@ theorem main
   set x₁ := pointEquivClosedPoint M.toBase
     ⟨Spec.map (CommRingCat.ofHom (σe : K →+* K)) ≫ y.1 ≫ e.hom, hy⟩ with hx₁
   have hval : x₁.1 = e.hom.base x₀.1 := by
-    simp only [hx₁, hx₀, pointEquivClosedPoint_apply_coe, Scheme.Hom.comp_apply]
+    simp only [hx₁, pointEquivClosedPoint_apply_coe, Scheme.Hom.comp_apply]
     congr 2
     exact Subsingleton.elim _ _
   have hx : x₁ = ⟨e.hom.base x₀.1, hval ▸ x₁.2⟩ := Subtype.ext hval

@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_IsLocalization_AtPrime_surjective_and_ker_pi_span_mul_quotient_of_moduleFinite
-import Theorems.Thm_AlgebraicGeometry_Scheme_Opens_range_algebraMap_functionField_eq_iInf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_IsLocalization_AtPrime_surjective_and_ker_pi_span_mul_quotient_of_moduleFinite
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Opens_range_algebraMap_functionField_eq_iInf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_surjective_and_ker_pi_span_mul_quotient_of_finite
 
 set_option autoImplicit false
@@ -91,7 +96,7 @@ theorem solution
         rw [← hprim, hsub]
         exact h1
       have := congrArg PrimeSpectrum.asIdeal hy
-      simpa using this
+      exact this
     · have := hUaff.primeIdealOf_isMaximal_of_isClosed ⟨hUaff.fromSpec.base y, hyU⟩ hcl
       rwa [hprim] at this
 

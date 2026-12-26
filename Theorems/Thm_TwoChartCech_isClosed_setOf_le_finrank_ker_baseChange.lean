@@ -1,10 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Mathlib.AlgebraicGeometry.AffineScheme
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import P2M.Util
-import P2M.Sol.S_TwoChartCech_isClosed_setOf_le_finrank_ker_baseChange
+module
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import Mathlib.AlgebraicGeometry.AffineScheme
+public import Mathlib.RingTheory.Flat.Basic
+public import P2M.Util
+public import P2M.Sol.S_TwoChartCech_isClosed_setOf_le_finrank_ker_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] CoherentBaseChange.FibreH0Family.mk.sizeOf_spec CoherentBaseChange.FibreH0Family.mk.injEq
 
 universe u

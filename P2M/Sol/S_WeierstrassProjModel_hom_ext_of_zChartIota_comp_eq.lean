@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_exists_yChartAway_equiv_coordinateRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_exists_yChartAway_equiv_coordinateRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_hom_ext_of_zChartIota_comp_eq
 
 set_option autoImplicit false
@@ -132,7 +136,7 @@ theorem zOverY_mul_eq_zero {T : Type} [CommRing T] (V : WeierstrassCurve.Project
   obtain ⟨f, hbij, hsc, hval⟩ := WeierstrassProjModel.exists_yChartAway_equiv_coordinateRing V
 
   have hfz : f (zOverY V) = Ideal.Quotient.mk _ (MvPolynomial.X 1) := by
-    have := hval 1 (MvPolynomial.X 2) (by simpa using MvPolynomial.isHomogeneous_X T 2)
+    have := hval 1 (MvPolynomial.X 2) (MvPolynomial.isHomogeneous_X T 2)
     simp only [MvPolynomial.aeval_X, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons] at this
     convert this using 2
     rfl

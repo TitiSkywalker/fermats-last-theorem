@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_JLConverse
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_exists_sgnTwist
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ private theorem isOpen_negSet : IsOpen negSet := isOpen_lt (contDiff_detCoord (n
 
 private theorem glSet_eq : glSet = posSet ∪ negSet := by
   ext m
-  simp only [glSet, posSet, negSet, Set.mem_setOf_eq, Set.mem_union]
+  simp only [posSet, negSet, Set.mem_setOf_eq, Set.mem_union]
   constructor
   · intro h
     rcases lt_or_gt_of_ne h with h | h
@@ -62,7 +68,7 @@ private theorem det_of_diagOneMulCoords (y : ℝ) (k : Matrix (Fin 2) (Fin 2) �
     (Matrix.of (diagOneMulCoords y k)).det = y * k.det := by
   have h : Matrix.of (diagOneMulCoords y k) = diagOne y * k := Matrix.of.apply_symm_apply _
   rw [h, Matrix.det_mul]
-  simp [diagOne, Matrix.det_fin_two_of]
+  simp [diagOne]
 
 private theorem diagOneMulCoords_mem_glSet {y : ℝ} (hy : y ≠ 0) {k : Matrix (Fin 2) (Fin 2) ℝ} (hk : IsK k) :
     diagOneMulCoords y k ∈ glSet := by
@@ -123,15 +129,15 @@ private theorem quasiChar_add_one (u : ℂ) (a : ZMod 2) {y : ℝ} (hy : y ≠ 0
 
 private theorem det_diagOne_mul (y : ℝ) (g : Matrix (Fin 2) (Fin 2) ℝ) : (diagOne y * g).det = y * g.det := by
   rw [Matrix.det_mul]
-  simp [diagOne, Matrix.det_fin_two_of]
+  simp [diagOne]
 
 private theorem det_unip_mul (x : ℝ) (g : Matrix (Fin 2) (Fin 2) ℝ) : (unip x * g).det = g.det := by
   rw [Matrix.det_mul]
-  simp [unip, Matrix.det_fin_two_of]
+  simp [unip]
 
 private theorem det_weyl_mul (g : Matrix (Fin 2) (Fin 2) ℝ) : (weyl * g).det = g.det := by
   rw [Matrix.det_mul]
-  simp [weyl, Matrix.det_fin_two_of]
+  simp [weyl]
 
 namespace SignTwistParam
 

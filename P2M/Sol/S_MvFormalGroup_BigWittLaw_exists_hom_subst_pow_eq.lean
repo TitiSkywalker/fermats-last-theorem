@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_BigWittLaw
-import Definitions.Def_MvFormalGroup_BigWittFrobenius
-import Definitions.Def_MvFormalGroup_ArtinHasse
-import Theorems.Thm_MvFormalGroup_BigWittLaw_exists_hom_subst_curveFam_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_BigWittLaw
+public import Definitions.Def_MvFormalGroup_BigWittFrobenius
+public import Definitions.Def_MvFormalGroup_ArtinHasse
+public import Theorems.Thm_MvFormalGroup_BigWittLaw_exists_hom_subst_curveFam_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_BigWittLaw_exists_hom_subst_pow_eq
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 
@@ -163,7 +168,7 @@ theorem subst_zero_family (f : MvPowerSeries ℕ R) (hf : MvPowerSeries.constant
   · obtain ⟨s, hs⟩ : ∃ s, d s ≠ 0 := by
       by_contra hcon
       push Not at hcon
-      exact hd (Finsupp.ext fun s => by simpa using hcon s)
+      exact hd (Finsupp.ext fun s => hcon s)
     have hprod : (d.prod fun s n => (0 : PowerSeries R) ^ n) = 0 :=
       Finset.prod_eq_zero (Finsupp.mem_support_iff.mpr hs) (zero_pow hs)
     rw [hprod, map_zero, smul_zero]

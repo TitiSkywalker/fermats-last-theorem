@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
-import Theorems.Thm_Module_Invertible_bijective_localizedModule_map_of_not_range_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
+public import Theorems.Thm_Module_Invertible_bijective_localizedModule_map_of_not_range_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_mem_stratum_iff_of_semilinear
 
 set_option autoImplicit false
@@ -89,7 +94,7 @@ theorem range_le_smul_top_iff
           | mem w hw =>
             obtain ⟨q, rfl⟩ := hw
             obtain ⟨v, hvx, hvq⟩ := hv q
-            have hfv : f v ∉ x'.asIdeal := fun hh => hvx (by simpa [hx, PrimeSpectrum.comap_asIdeal, Ideal.mem_comap] using hh)
+            have hfv : f v ∉ x'.asIdeal := fun hh => hvx (by simpa [hx, Ideal.mem_comap] using hh)
 
             have h1 : f v • τQ q ∈ x'.asIdeal • (⊤ : Submodule B' Q') := by
               rw [← LinearMap.map_smulₛₗ]

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import P2M.Util
-import P2M.Sol.S_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import P2M.Util
+public import P2M.Sol.S_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

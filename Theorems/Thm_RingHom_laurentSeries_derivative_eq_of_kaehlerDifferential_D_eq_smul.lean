@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCechLaurentChart
-import P2M.Util
-import P2M.Sol.S_RingHom_laurentSeries_derivative_eq_of_kaehlerDifferential_D_eq_smul
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechLaurentChart
+public import P2M.Util
+public import P2M.Sol.S_RingHom_laurentSeries_derivative_eq_of_kaehlerDifferential_D_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v
 

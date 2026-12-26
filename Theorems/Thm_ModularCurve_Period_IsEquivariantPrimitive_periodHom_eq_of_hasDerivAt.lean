@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import P2M.Util
-import P2M.Sol.S_ModularCurve_Period_IsEquivariantPrimitive_periodHom_eq_of_hasDerivAt
+module
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_Period_IsEquivariantPrimitive_periodHom_eq_of_hasDerivAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped MatrixGroups
 theorem ModularCurve.Period.IsEquivariantPrimitive.periodHom_eq_of_hasDerivAt {Γ : Subgroup SL(2, ℤ)}

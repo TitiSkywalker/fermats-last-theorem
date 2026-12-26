@@ -1,17 +1,24 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
+import all Mathlib.RingTheory.MvPowerSeries.Evaluation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_powerDefect_map_comul_eq_adicEval_of_cocycle
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 open MvPowerSeries
@@ -398,7 +405,7 @@ theorem natCast_mem_nonZeroDivisors {p : ℕ} (hp : (p : 𝓞) ∈ nonZeroDiviso
   have hrepr : b.repr x = 0 := by
     ext i
     have hi := congrArg (fun y => b.repr y i) hpx
-    simp only [map_smul, map_zero, Finsupp.smul_apply, Finsupp.zero_apply, smul_eq_mul] at hi
+    simp only [map_smul, map_zero, Finsupp.zero_apply, smul_eq_mul] at hi
     exact (mem_nonZeroDivisors_iff_right.1 hp) _ (by rw [mul_comm]; exact hi)
   exact b.repr.map_eq_zero_iff.1 hrepr
 

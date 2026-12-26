@@ -1,7 +1,13 @@
-import Mathlib.GroupTheory.OrderOfElement
-import Definitions.Def_SchurMultiplierTrivial
-import P2M.Util
-import P2M.Sol.S_Ihara_hasTrivialSchurMultiplier_of_dicyclic
+module
+public import Mathlib.GroupTheory.OrderOfElement
+public import Definitions.Def_SchurMultiplierTrivial
+public import P2M.Util
+public import P2M.Sol.S_Ihara_hasTrivialSchurMultiplier_of_dicyclic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Ihara.hasTrivialSchurMultiplier_of_dicyclic
     {G : Type*} [Group G] (x y : G) (m : ℕ)

@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import Definitions.Def_AutomorphicForm_GL2TwistedMonomialFibres
-import Theorems.Thm_AutomorphicForm_GL2Twisted_twistedTransforms_monomialInput_eq_fibreSides
-import Theorems.Thm_AutomorphicForm_GL2Twisted_ellipticFibreTerm_pairing_eq_splitFibreTerm_pairing
-import Theorems.Thm_AutomorphicForm_GL2Twisted_unitaryAverage_translate
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
+public import Definitions.Def_AutomorphicForm_GL2TwistedMonomialFibres
+public import Theorems.Thm_AutomorphicForm_GL2Twisted_twistedTransforms_monomialInput_eq_fibreSides
+public import Theorems.Thm_AutomorphicForm_GL2Twisted_ellipticFibreTerm_pairing_eq_splitFibreTerm_pairing
+public import Theorems.Thm_AutomorphicForm_GL2Twisted_unitaryAverage_translate
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Twisted_exists_forall_discreteSeriesPairing_twistedSplitTransform_twistedEllipticTransform_eq_zero
 
 p2m_open "AutomorphicForm P2MW.S_AutomorphicForm_GL2Twisted_exists_forall_discreteSeriesPairing_twistedSplitTransform_twistedEllipticTransform_eq_zero.AutomorphicForm AutomorphicForm.GL2Real AutomorphicForm.GL2Twisted P2MW.S_AutomorphicForm_GL2Twisted_exists_forall_discreteSeriesPairing_twistedSplitTransform_twistedEllipticTransform_eq_zero.AutomorphicForm.GL2Twisted"
@@ -181,7 +186,7 @@ private theorem monomialInput_eq_re_pow_mul_im_pow_of_eq_mul_diagonal_mul
       (s₁ ^ 2 + s₂ ^ 2) * Complex.normSq (W 0 0) - 2 * (s₁ * s₂) * ((W 0 1).re ^ 2 - (W 0 1).im ^ 2) := by
     unfold invTraceNorm
     rw [Units.val_mul, hconjEntries, hGG, Matrix.trace_mul_cycle, hK₁', Matrix.one_mul, trace_diagOf_mul, h11, h10]
-    simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
+    simp only [Complex.add_re, Complex.mul_re, Complex.mul_im,
       Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re, Complex.conj_im, Complex.neg_re, Complex.neg_im,
       Complex.normSq_apply]
     ring
@@ -201,13 +206,12 @@ private theorem monomialInput_eq_re_pow_mul_im_pow_of_eq_mul_diagonal_mul
       rw [← Matrix.mul_assoc (k₁ : Matrix (Fin 2) (Fin 2) ℂ).conjTranspose (k₁ : Matrix (Fin 2) (Fin 2) ℂ), hK₁',
         Matrix.one_mul]
     rw [hassoc, Matrix.trace_mul_cycle, hK₁', Matrix.one_mul, trace_diagOf_mul_sq, h11, h10]
-    simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
-      Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re, Complex.conj_im, Complex.neg_re, Complex.neg_im,
+    simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re, Complex.conj_im, Complex.neg_re, Complex.neg_im,
       Complex.normSq_apply]
     ring
   have hn : Complex.normSq (W 0 0) = 1 - (W 0 1).re ^ 2 - (W 0 1).im ^ 2 := by
     rw [Complex.normSq_apply (W 0 1)] at hnorm
-    nlinarith [hnorm]
+    linarith [hnorm]
   rw [hn] at hx hy
   have hd0 : s₁ * s₂ ≠ 0 := (mul_pos hs₁ hs₂).ne'
   have hplus : 2 * (s₁ ^ 2 + s₂ ^ 2 + 2 * (s₁ * s₂)) ≠ 0 := by positivity
@@ -524,7 +528,7 @@ private theorem exists_mvPolynomial_eval_re_im_eq_integral_eval_torus_conj (Q : 
       apply Complex.ext <;> simp
     have hn' : Complex.normSq (w 0 0) = 1 - (w 0 1).re ^ 2 - (w 0 1).im ^ 2 := by
       rw [Complex.normSq_apply (w 0 1)] at hnorm
-      nlinarith [hnorm]
+      linarith [hnorm]
     have hα : (1 - ((w 0 1).re : ℂ) ^ 2 - ((w 0 1).im : ℂ) ^ 2) = w 0 0 * (starRingEnd ℂ) (w 0 0) := by
       rw [Complex.mul_conj, hn']
       push_cast
@@ -1596,7 +1600,7 @@ private theorem conjEntries_unitaryElt (ψ η ξ₁ ξ₂ : ℝ) :
   unfold conjEntries unitaryElt
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.map, ← Complex.exp_conj, Complex.conj_ofReal, Complex.conj_I,
+    simp [← Complex.exp_conj, Complex.conj_ofReal, Complex.conj_I,
       -Complex.ofReal_cos, -Complex.ofReal_sin, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
 
 private theorem conjEntries_twistedEllipticElt (r θ ρ : ℝ) (u : ℂ) (hr : 0 < r) (hρ : 0 < ρ) :
@@ -1604,7 +1608,7 @@ private theorem conjEntries_twistedEllipticElt (r θ ρ : ℝ) (u : ℂ) (hr : 0
   unfold conjEntries twistedEllipticElt
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.map, ← Complex.exp_conj, Complex.conj_ofReal, Complex.conj_I, map_ofNat,
+    simp [← Complex.exp_conj, Complex.conj_ofReal, Complex.conj_I, map_ofNat,
       Complex.normSq_conj, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
     (try ring_nf)
 
@@ -1618,7 +1622,7 @@ private theorem unitaryElt_add_two_pi_snd
     (ψ η ξ₁ ξ₂ : ℝ) : unitaryElt ψ η (ξ₁ + 2 * Real.pi) ξ₂ = unitaryElt ψ η ξ₁ ξ₂ := by
   unfold unitaryElt
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [add_mul, Complex.exp_add, Complex.exp_two_pi_mul_I, Complex.exp_neg]
+  fin_cases i <;> fin_cases j <;> simp [add_mul, Complex.exp_add, Complex.exp_neg]
 
 private theorem unitaryElt_add_two_pi_trd
     (ψ η ξ₁ ξ₂ : ℝ) : unitaryElt ψ η ξ₁ (ξ₂ + 2 * Real.pi) = unitaryElt ψ η ξ₁ ξ₂ := by
@@ -2053,7 +2057,7 @@ private theorem measurable_monomialInput_twistedEllipticElt (i l : ℕ) (r θ : 
     Measurable fun p : ℝ × ℂ =>
       if hρ : 0 < p.1 then monomialInput i l (twistedEllipticElt r θ p.1 p.2 hr hρ) else 0 := by
   simp only [monomialInput, invDifference, invFrobSq_twistedEllipticElt, invTraceNorm_re_twistedEllipticElt,
-    invSecondRe_twistedEllipticElt, invAbsDet_twistedEllipticElt, dite_eq_ite]
+    invSecondRe_twistedEllipticElt, invAbsDet_twistedEllipticElt]
   have hn : Measurable fun p : ℝ × ℂ => Complex.normSq p.2 :=
     Complex.continuous_normSq.measurable.comp measurable_snd
   have hfst : Measurable fun p : ℝ × ℂ => p.1 := measurable_fst
@@ -2385,7 +2389,7 @@ private theorem exists_unitary_mul_singularDiagonal_mul_unitary (g : GL (Fin 2) 
       calc U * P * (P * star U) = U * (P * P) * star U := by simp only [Matrix.mul_assoc]
         _ = 1 := by rw [hPP, Matrix.mul_one, hUU']
     · simpa using h01
-    · simpa using hnn 0
+    · exact hnn 0
     · rw [hspec, StarMul.star_mul, hPstar, ← hswap]
       symm
       calc U * P * (P * Matrix.diagonal (fun i => ((μ i : ℝ) : ℂ)) * P) * (P * star U)
@@ -2586,12 +2590,12 @@ private theorem exists_diagonal_of_decomposition_eq (g : GL (Fin 2) ℂ) (hg : g
   have h11 : u 1 1 = v 1 1 := by
     have e := congrFun (congrFun huv 1) 1
     rw [hS, Matrix.mul_diagonal, Matrix.diagonal_mul] at e
-    simp only [Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero] at e
+    simp only [Matrix.cons_val_one, Matrix.cons_val_zero] at e
     exact mul_right_cancel₀ hbC (e.trans (mul_comm _ _))
   have hn0 : ‖u 0 0‖ = 1 := by
     have e := congrFun (congrFun hu1 0) 0
     rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq] at e
-    simp only [Matrix.star_apply, hu10, star_zero, mul_zero, add_zero] at e
+    simp only [Matrix.star_apply, hu10, mul_zero, add_zero] at e
     have e' : ((Complex.normSq (u 0 0) : ℝ) : ℂ) = 1 := by
       rw [Complex.normSq_eq_conj_mul_self]
       exact e
@@ -2601,7 +2605,7 @@ private theorem exists_diagonal_of_decomposition_eq (g : GL (Fin 2) ℂ) (hg : g
   have hn1 : ‖u 1 1‖ = 1 := by
     have e := congrFun (congrFun hu1 1) 1
     rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq] at e
-    simp only [Matrix.star_apply, hu01, star_zero, mul_zero, zero_add] at e
+    simp only [Matrix.star_apply, hu01, mul_zero, zero_add] at e
     have e' : ((Complex.normSq (u 1 1) : ℝ) : ℂ) = 1 := by
       rw [Complex.normSq_eq_conj_mul_self]
       exact e
@@ -2623,7 +2627,7 @@ private theorem exists_diagonal_of_decomposition_eq (g : GL (Fin 2) ℂ) (hg : g
     congr 2
     ext i
     fin_cases i
-    · simp only [Fin.zero_eta, Fin.isValue, Pi.star_apply, Matrix.cons_val_zero]
+    · simp only [Fin.isValue, Pi.star_apply, Matrix.cons_val_zero]
       exact star_exp_ofReal_mul_I α'
     · simp only [Fin.mk_one, Fin.isValue, Pi.star_apply, Matrix.cons_val_one, Matrix.cons_val_zero]
       exact star_exp_ofReal_mul_I β'
@@ -2720,7 +2724,7 @@ private theorem twistedSplitElt_mem_distinctSingularValues (a₁ a₂ : ℝ) (v 
   have hv' : 0 < Complex.normSq v := Complex.normSq_pos.mpr hv
   have h1 := Real.mul_self_sqrt h.1.le
   have h2 := Real.mul_self_sqrt h.2.le
-  nlinarith [sq_nonneg (Real.sqrt a₁ - Real.sqrt a₂)]
+  linarith [sq_nonneg (Real.sqrt a₁ - Real.sqrt a₂)]
 
 private theorem coe_twistedEllipticElt (r θ ρ : ℝ) (u : ℂ) (hr : 0 < r) (hρ : 0 < ρ) :
     ((twistedEllipticElt r θ ρ u hr hρ : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) =
@@ -2800,7 +2804,7 @@ private theorem twistedEllipticElt_mem_distinctSingularValues (r θ ρ : ℝ) (u
     twistedEllipticElt r θ ρ u hr hρ ∈ distinctSingularValues := by
   show 2 * invAbsDet (twistedEllipticElt r θ ρ u hr hρ) < invFrobSq (twistedEllipticElt r θ ρ u hr hρ)
   rw [invAbsDet_twistedEllipticElt, invFrobSq_twistedEllipticElt]
-  nlinarith [mul_pos hr hg]
+  linarith [mul_pos hr hg]
 
 private theorem ae_gap_ne_zero (θ ρ : ℝ) (hρ : 0 < ρ) :
     ∀ᵐ u : ℂ, ρ ^ 2 * Complex.normSq u ^ 2 + (2 * ρ ^ 2 - 2 * Real.cos θ) * Complex.normSq u
@@ -2898,7 +2902,7 @@ private theorem fibreMonomialFactor_split_le_one (i l : ℕ) {T a₁ a₂ : ℝ}
   have hd0 : 0 ≤ Real.sqrt (a₁ * a₂) := Real.sqrt_nonneg _
   have hamgm : 2 * Real.sqrt (a₁ * a₂) ≤ a₁ + a₂ := by
     rw [Real.sqrt_mul ha₁.le]
-    nlinarith [sq_nonneg (Real.sqrt a₁ - Real.sqrt a₂), Real.mul_self_sqrt ha₁.le, Real.mul_self_sqrt ha₂.le]
+    linarith [sq_nonneg (Real.sqrt a₁ - Real.sqrt a₂), Real.mul_self_sqrt ha₁.le, Real.mul_self_sqrt ha₂.le]
   have hx : 0 < T - (a₁ + a₂) := by linarith
   have hminus : T - (a₁ + a₂) ≤ T - 2 * Real.sqrt (a₁ * a₂) := by linarith
   have hplus : T - (a₁ + a₂) ≤ T + 2 * Real.sqrt (a₁ * a₂) := by linarith
@@ -3221,7 +3225,7 @@ private theorem normSq_le_of_invFrobSq_twistedEllipticElt_le (r θ ρ : ℝ) (u 
   rw [key] at hR
   have hkey : 2 + 2 * Complex.normSq u * (1 - Real.cos θ) ≤ R / r := by
     rw [le_div_iff₀ hr]
-    nlinarith [mul_nonneg hr.le hsq]
+    linarith [mul_nonneg hr.le hsq]
   rw [le_div_iff₀ (by linarith)]
   linarith
 
@@ -3246,8 +3250,8 @@ private theorem exists_Icc_of_invFrobSq_twistedEllipticElt_le (r θ : ℝ) (hr :
   have hboth : ρ ^ 2 + ρ⁻¹ ^ 2 ≤ S := by
     have : ρ ^ 2 + ρ⁻¹ ^ 2 ≤ (R + 2 * r * m₁) / r := by rw [le_div_iff₀ hr]; linarith
     exact this.trans (le_max_right _ _)
-  have hρ2 : ρ ^ 2 ≤ S := by nlinarith [sq_nonneg ρ⁻¹]
-  have hρi2 : ρ⁻¹ ^ 2 ≤ S := by nlinarith [sq_nonneg ρ]
+  have hρ2 : ρ ^ 2 ≤ S := by linarith [sq_nonneg ρ⁻¹]
+  have hρi2 : ρ⁻¹ ^ 2 ≤ S := by linarith [sq_nonneg ρ]
   constructor
   ·
     have h1 : ρ⁻¹ ≤ Real.sqrt S := Real.le_sqrt_of_sq_le hρi2
@@ -3796,7 +3800,7 @@ private theorem unitaryElt_eq_scalarElt_mul (ψ η ξ₁ ξ₂ : ℝ) :
   rw [Units.val_mul, hU, hU0, hs, Matrix.scalar_apply]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.diagonal, Complex.ofReal_zero]
+    simp [Matrix.mul_apply, Complex.ofReal_zero]
 
 private theorem continuous_conjEntries : Continuous conjEntries := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
@@ -4441,7 +4445,7 @@ private theorem sum_norm_sub_one_sq_eq (h : GL (Fin 2) ℂ) (hh : IsIsometry h) 
   have h0 := hcol 0
   have h1 := hcol 1
   simp only [Fin.sum_univ_two] at h0 h1 ⊢
-  simp only [← Complex.normSq_eq_norm_sq, Matrix.one_apply, Fin.isValue, if_true, zero_ne_one,
+  simp only [← Complex.normSq_eq_norm_sq, Matrix.one_apply, if_true, zero_ne_one,
     one_ne_zero, if_false, sub_zero, Complex.normSq_sub, map_one, mul_one]
   unfold weightValue
   rw [Matrix.trace_fin_two, Complex.add_re]
@@ -4480,7 +4484,7 @@ private theorem exists_pos_le_realAverage_weightValue_pow (δ : ℝ) (hδ : 0 < 
     have hθsq : θ ^ 2 ≤ δ / 2 := by nlinarith
     have hbern : 1 - 3 * (θ ^ 2 / 2) ≤ (1 - θ ^ 2 / 2) ^ 3 := by
       nlinarith [sq_nonneg (θ ^ 2 / 2), hθsq, hδ1]
-    nlinarith [hcube, hθsq, hθ0, hbern]
+    linarith [hcube, hθsq, hθ0, hbern]
   have hθπ : θ < Real.pi / 2 := by linarith [Real.pi_gt_three]
   have hθ2π : θ < 2 * Real.pi := by linarith [Real.pi_gt_three]
   have hbpos : 0 < b (unitaryElt θ θ θ θ) := by
@@ -4915,7 +4919,7 @@ private theorem scalarElt_mul_twisted (z : ℂ) (hz : z ≠ 0) (k g : GL (Fin 2)
     ← scalarElt_mul_scalarElt z⁻¹ ((starRingEnd ℂ) z) (inv_ne_zero hz) ((_root_.map_ne_zero _).2 hz)]
   apply Units.ext
   simp only [Units.val_mul, coe_scalarElt, Matrix.scalar_apply, mul_assoc, ← Matrix.smul_eq_diagonal_mul,
-    Matrix.mul_smul, smul_smul, mul_comm]
+    Matrix.mul_smul, smul_smul]
 
 private theorem unitaryAverage_twisted_preparedInput (Φ : (Fin 2 → Fin 2 → ℂ) × P → ℂ) (hΦ : Continuous Φ) (p : P)
     (g : GL (Fin 2) ℂ) :
@@ -5059,7 +5063,7 @@ private theorem exists_isBalancedDecomposition (g : GL (Fin 2) ℂ) :
       ← Matrix.diagonal_one]
     congr 1
     funext i
-    fin_cases i <;> simpa [Complex.star_def] using hx
+    fin_cases i <;> simpa using hx
   have hsu : star (s : Matrix (Fin 2) (Fin 2) ℂ) * (s : Matrix (Fin 2) (Fin 2) ℂ) = 1 := by
     rw [hs]
     exact hdu c hcc
@@ -5160,8 +5164,8 @@ private theorem IsBalancedDecomposition.torus {g k₁ k₂ : GL (Fin 2) ℂ} (h 
     congr 1
     funext i
     fin_cases i
-    · simpa using hx
-    · simpa using hy
+    · exact hx
+    · exact hy
   have hux : star (Complex.exp (φ * Complex.I)) * Complex.exp (φ * Complex.I) = 1 := by
     rw [Complex.star_def, hcφ, hee']
   have huy : star (Complex.exp (-(φ * Complex.I))) * Complex.exp (-(φ * Complex.I)) = 1 := by
@@ -5175,10 +5179,10 @@ private theorem IsBalancedDecomposition.torus {g k₁ k₂ : GL (Fin 2) ℂ} (h 
     exact hdu _ _ huy hux
   have hds : Matrix.det (s : Matrix (Fin 2) (Fin 2) ℂ) = 1 := by
     rw [hs, Matrix.det_diagonal, Fin.prod_univ_two]
-    simpa using hee
+    exact hee
   have hdsi : Matrix.det ((s⁻¹ : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) = 1 := by
     rw [hsi, Matrix.det_diagonal, Fin.prod_univ_two]
-    simpa using hee'
+    exact hee'
   have hcomm : singularDiagonal (invFrobSq g) (invAbsDet g) * (s : Matrix (Fin 2) (Fin 2) ℂ) =
       (s : Matrix (Fin 2) (Fin 2) ℂ) * singularDiagonal (invFrobSq g) (invAbsDet g) := by
     rw [hs]
@@ -5231,7 +5235,7 @@ private theorem IsBalancedDecomposition.neg {g k₁ k₂ : GL (Fin 2) ℂ} (h : 
       ← Matrix.diagonal_one]
     congr 1
     funext i
-    fin_cases i <;> simpa using hx
+    fin_cases i <;> exact hx
   have hsu : star (s : Matrix (Fin 2) (Fin 2) ℂ) * (s : Matrix (Fin 2) (Fin 2) ℂ) = 1 := by
     rw [hs]
     exact hdu _ (by simp)
@@ -5277,8 +5281,7 @@ private theorem invFrobSq_conjEntries (g : GL (Fin 2) ℂ) : invFrobSq (conjEntr
   have hc : ((conjEntries g : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) =
       (g : Matrix (Fin 2) (Fin 2) ℂ).map (starRingEnd ℂ) := rfl
   simp only [invFrobSq, hc, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.map_apply,
-    Fin.sum_univ_two, Complex.star_def, Complex.conj_conj, Complex.add_re, Complex.mul_re, Complex.conj_re,
-    Complex.conj_im]
+    Fin.sum_univ_two, Complex.star_def, Complex.conj_conj, Complex.add_re, Complex.mul_re, Complex.conj_re]
   ring
 
 private theorem invAbsDet_conjEntries (g : GL (Fin 2) ℂ) : invAbsDet (conjEntries g) = invAbsDet g := by
@@ -5451,7 +5454,7 @@ private theorem invAbsDet_diagonalElt_mul_discElt (q : ℝ × ℝ) (hq : q ∈ n
       ((discElt a b h : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) = 1 := by
     rw [hW, Matrix.star_eq_conjTranspose]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;>
       first | ring1 | linear_combination hs - (b : ℂ) ^ 2 * Complex.I_sq
   have h1 : star ((1 : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) *
       ((1 : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) = 1 := by

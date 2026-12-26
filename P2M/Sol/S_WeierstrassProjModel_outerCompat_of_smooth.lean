@@ -1,20 +1,18 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_kw_a2_sixU_class_eq_addMap_of_delta_ne_zero
-import Theorems.Thm_WeierstrassProjModel_sixU_toE_over
-import Mathlib.AlgebraicGeometry.FunctionField
-import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
-import Mathlib.AlgebraicGeometry.Geometrically.Integral
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Pullbacks
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
-import Mathlib.AlgebraicGeometry.Limits
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Formula
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_kw_a2_sixU_class_eq_addMap_of_delta_ne_zero
+public import Theorems.Thm_WeierstrassProjModel_sixU_toE_over
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_outerCompat_of_smooth
 
 set_option Elab.async false
+set_option Elab.async true
 
 section MEGA_prelude_occ_lean
 
@@ -258,7 +256,7 @@ theorem kw_lrOuter_toE_over (hcov : KwLRSixUCoverage W)
       (.trans (congrArg ((kwProjPullbackChartIsoCR R W.toProjective i j).hom ≫ ·)
           (kw_lrPerChart_toE_over W hcov hcompat i j))
         (kw_lrAddMorphismOver_chartIso_hom_base W i j))) ?_
-  simp only [kwProjPullbackOpenCoverCR, Scheme.Pullback.openCoverOfLeftRight_f]
+  simp only [Scheme.Pullback.openCoverOfLeftRight_f]
   erw [pullback.lift_fst_assoc]
   exact ((Category.assoc _ _ _).trans
     (congrArg (pullback.fst _ _ ≫ ·) (kw_lrAddMorphismOver_coverL_f_comp W i))).symm
@@ -747,6 +745,7 @@ section MEGA_KwLRAffinePtAddEquivDischargeCore_lean
 set_option autoImplicit false
 set_option maxHeartbeats 12800000
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -931,7 +930,7 @@ variable (i j : Fin 3)
 theorem kw_lrDoc_coverf_fst :
     (C9).f (i, j) ≫ pullback.fst π π
       = pullback.fst ((coverE).f i ≫ π) ((coverE).f j ≫ π) ≫ (coverE).f i := by
-  simp only [kwProjPullbackOpenCoverCR, Scheme.Pullback.openCoverOfLeftRight_f]
+  simp only [kwProjPullbackOpenCoverCR]
   erw [pullback.lift_fst]
 
 theorem kw_lrDoc_coverf_snd :
@@ -1028,7 +1027,7 @@ theorem kw_lrDoc_eval (hΔK : algebraMap R K W.Δ ≠ 0) (hclass : KwLRSixUClass
           (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := 𝒜 i) (B := 𝒜 j)).comp_algebraMap.symm
       rw [e1, CommRingCat.ofHom_comp, Spec.map_comp, ← ha, hx, Category.assoc]
       exact congrArg (Spec.map _ ≫ ·) (kw_lrAddMorphismOver_coverL_f_comp W i).symm
-    simpa using congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
+    exact congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
   let ψ : ((𝒜 i) ⊗[R] (𝒜 j)) →ₐ[R] K := { ρ with commutes' := fun r => RingHom.congr_fun hρalg r }
   have hψρ : ψ.toRingHom = ρ := rfl
   have hψi : (ψ.comp Algebra.TensorProduct.includeLeft).toRingHom

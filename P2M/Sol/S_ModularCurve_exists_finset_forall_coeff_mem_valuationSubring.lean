@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_finset_forall_coeff_mem_valuationSubring
 
 p2m_open "AlgebraicCurve ModularCurve P2MW.S_ModularCurve_exists_finset_forall_coeff_mem_valuationSubring.ModularCurve"
@@ -64,7 +70,7 @@ theorem isUnit_of_aeval_eq_zero {A : ValuationSubring (AlgebraicClosure ℚ)} {�
       rfl
     rw [h2] at h1
     push_cast
-    simpa using h1
+    exact h1
   have hc0 : ((q.coeff 0 : ℤ) : A) ∈ IsLocalRing.maximalIdeal A := by
     have : ((q.coeff 0 : ℤ) : A) = -(μ * aeval μ q.divX) := eq_neg_of_add_eq_zero_right hrel
     rw [this]
@@ -100,7 +106,7 @@ theorem exists_finset_forall_mem (c : AlgebraicClosure ℚ) :
     obtain ⟨b, hb⟩ := hu.exists_right_inv
     have hb' : c⁻¹ * (b : AlgebraicClosure ℚ) = 1 := by
       have := congrArg Subtype.val hb
-      simpa using this
+      exact this
     have hbc : (b : AlgebraicClosure ℚ) = c := by
       have := (mul_eq_one_iff_eq_inv₀ (inv_ne_zero hc)).mp (by rwa [mul_comm] at hb')
       rw [this, inv_inv]

@@ -1,22 +1,14 @@
-import Mathlib
-import Definitions.Def_TateCurve_XMultIdentities
-import Definitions.Def_TateCurve_DefectLines
-import Definitions.Def_NumberTheory_DivisorConvolution
-import Definitions.Def_TateCurve_KeystoneVocab
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_XMultIdentities
+public import Definitions.Def_TateCurve_KeystoneVocab
 
-import Theorems.Thm_TateCurve_ks17_A_exports
-import Theorems.Thm_TateCurve_pointX_inv
-import Theorems.Thm_TateCurve_pointX_q_mul
-import Theorems.Thm_TateCurve_pointX_zpow_mul
-import Theorems.Thm_TateCurve_defectCoeff_one
-import Theorems.Thm_TateCurve_pointX_qExpansion
-import Theorems.Thm_TateCurve_pointY_qExpansion
-import Theorems.Thm_TateCurve_pointY_q_mul
-import Theorems.Thm_TateCurve_pointY_inv
-import Theorems.Thm_TateCurve_pointY_zpow_mul
-import Theorems.Thm_TateCurve_exists_zpow_mul_mem_annulus
-import Theorems.Thm_TateCurve_equation_pointX_pointY_of_defectCoeff_eq_zero
-import P2M.Util
+public import Theorems.Thm_TateCurve_ks17_A_exports
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_ks17_B_exports
 
 open scoped NNReal
@@ -63,7 +55,7 @@ theorem Fz_mul_add_Fz_mul_inv (hu : u ≠ 0) (hv : v ≠ 0) (a : ℤ) :
     Fz (u * v) a + Fz (u * v⁻¹) a = Fz u a * Fz v a + 2 * Fz u a + 2 * Fz v a := by
   have hua : u ^ a ≠ 0 := zpow_ne_zero a hu
   have hva : v ^ a ≠ 0 := zpow_ne_zero a hv
-  simp only [Fz, zpow_neg, mul_zpow, inv_zpow, mul_inv, inv_inv]
+  simp only [Fz, zpow_neg, mul_zpow, inv_zpow, inv_inv]
   field_simp
   ring
 
@@ -71,7 +63,7 @@ theorem Fz_mul_sub_Fz_mul_inv (hu : u ≠ 0) (hv : v ≠ 0) (a : ℤ) :
     Fz (u * v) a - Fz (u * v⁻¹) a = Gz u a * Gz v a := by
   have hua : u ^ a ≠ 0 := zpow_ne_zero a hu
   have hva : v ^ a ≠ 0 := zpow_ne_zero a hv
-  simp only [Fz, Gz, zpow_neg, mul_zpow, inv_zpow, mul_inv, inv_inv]
+  simp only [Fz, Gz, zpow_neg, mul_zpow, inv_zpow, mul_inv]
   field_simp
   ring
 
@@ -92,7 +84,7 @@ theorem Fz_sub_Fz_factor_mul (hu : u ≠ 0) (hv : v ≠ 0) (d : ℕ) :
   have hud : u ^ d ≠ 0 := pow_ne_zero d hu
   have hvd : v ^ d ≠ 0 := pow_ne_zero d hv
   rw [Fz_natCast, Fz_natCast]
-  simp only [inv_pow, mul_pow, mul_inv]
+  simp only [inv_pow, mul_pow]
   field_simp
   ring
 
@@ -136,7 +128,7 @@ theorem xfun_mul_inv_mul_Fz_sub_mul_Fz_sub (hu : u ≠ 0) (hv : v ≠ 0) (huv1 :
               * (∑ i ∈ Finset.range b, (u * v⁻¹) ^ i)
               * ((u * v⁻¹) ^ a)⁻¹ * ((u * v⁻¹) ^ b)⁻¹) := by
   have h := xfun_mul_mul_Fz_sub_mul_Fz_sub (v := v⁻¹) hu (inv_ne_zero hv) huv1 a b
-  simpa [Fz_inv, inv_pow] using h
+  simpa [Fz_inv] using h
 
 end CrossAbsorption
 
@@ -158,7 +150,7 @@ theorem xfun_sub_xfun_eq (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1) (hv1 : 
     xfun u - xfun v = -((Fz u 1 - Fz v 1) * (xfun u * xfun v)) := by
   have h1u : (1 : K) - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hu1)
   have h1v : (1 : K) - v ≠ 0 := sub_ne_zero.mpr (Ne.symm hv1)
-  simp only [xfun, Fz, zpow_neg, zpow_one]
+  simp only [xfun, Fz, zpow_one]
   field_simp
   ring
 
@@ -182,7 +174,7 @@ theorem xfun_mul_mul_xfun_sub_mul_Fz_sub (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : 
   have huv0 : u * v ≠ 0 := mul_ne_zero hu0 hv0
   have hcancel : u * v * (u * v)⁻¹ = 1 := mul_inv_cancel₀ huv0
   have hbase := xfun_mul_mul_Fz_sub_mul_Fz_sub hu0 hv0 huv1 1 d
-  simp only [pow_one, Finset.range_one, Finset.sum_singleton, pow_zero, Nat.cast_one,
+  simp only [Finset.range_one, Finset.sum_singleton, pow_zero, Nat.cast_one,
     mul_one] at hbase
   rw [xfun_sub_xfun_eq hu0 hv0 hu1 hv1]
   linear_combination (-(xfun u * xfun v)) * hbase
@@ -197,8 +189,7 @@ theorem xfun_mul_inv_mul_xfun_sub_mul_Fz_sub (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu
   have huv0 : u * v⁻¹ ≠ 0 := mul_ne_zero hu0 (inv_ne_zero hv0)
   have hcancel : u * v⁻¹ * (u * v⁻¹)⁻¹ = 1 := mul_inv_cancel₀ huv0
   have hbase := xfun_mul_inv_mul_Fz_sub_mul_Fz_sub hu0 hv0 huv1 1 d
-  simp only [pow_one, Finset.range_one, Finset.sum_singleton, pow_zero, Nat.cast_one,
-    mul_one] at hbase
+  simp only [pow_one, Finset.range_one, Finset.sum_singleton, pow_zero, Nat.cast_one] at hbase
   rw [xfun_sub_xfun_eq hu0 hv0 hu1 hv1]
   linear_combination (-(xfun u * xfun v)) * hbase
     - ((u - v⁻¹) * (u ^ d - (v ^ d)⁻¹) * (∑ i ∈ Finset.range d, (u * v⁻¹) ^ i)
@@ -438,7 +429,7 @@ theorem addDefectSumCoeff_eq_boundary_add_int (u v : K) {M : ℕ} (hM : 0 < M) :
   have hA4P := cauchyMul_eq_boundary_add_int a₄Coeff (xCoeffFull u) hM
   have hA4Q := cauchyMul_eq_boundary_add_int a₄Coeff (xCoeffFull v) hM
   simp only [xCoeffFull_zero, xCoeffFull_of_pos u hM, xCoeffFull_of_pos v hM, a₄Coeff_zero,
-    zero_mul, zero_add] at htri1 htri2 hPQ hA4P hA4Q
+    zero_add] at htri1 htri2 hPQ hA4P hA4Q
   rw [addDefectSumCoeff_eq_grouped u v hM, hcross]
   linear_combination (-2 : K) * htri1 - 2 * htri2 - hPQ - 2 * hA4P - 2 * hA4Q
 
@@ -1190,7 +1181,7 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 variable {u v w : K}
 
 section Psifun
-@[scoped simp] theorem psifun_zero : psifun (0 : K) = 0 := by simp [psifun, xfun, yfun]
+@[scoped simp] theorem psifun_zero : psifun (0 : K) = 0 := by simp [psifun, xfun]
 
 theorem psiCoeffFull_zero_eq_psifun : psiCoeffFull u 0 = psifun u := by
   rw [psiCoeffFull_zero, psifun]
@@ -1414,7 +1405,7 @@ private theorem crossGPair_summand_BDiffNormalForm (hu0 : u ≠ 0) (hv0 : v ≠ 
   have hvc : v ^ c ≠ 0 := pow_ne_zero _ hv0
   have hvi : v ^ i ≠ 0 := pow_ne_zero _ hv0
   have hvi' : v ^ i' ≠ 0 := pow_ne_zero _ hv0
-  simp only [crossGFamOne_BDiffNormalForm, crossGFamTwo_BDiffNormalForm, crossGFamThree_BDiffNormalForm, crossGFamFour_BDiffNormalForm, hppu, hppv, hpau, hpav,
+  simp only [crossGFamOne_BDiffNormalForm, crossGFamTwo_BDiffNormalForm, crossGFamThree_BDiffNormalForm, crossGFamFour_BDiffNormalForm, hppu, hpau, hpav,
     mul_pow, inv_pow, mul_inv]
   field_simp
   ring
@@ -1734,7 +1725,7 @@ section SameVarReduction
 theorem xfun_sq_mul_Gz_one (hu0 : u ≠ 0) (hu1 : u ≠ 1) :
     xfun u ^ 2 * Gz u 1 = -psifun u := by
   have h1u : (1 : K) - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hu1)
-  simp only [psifun, xfun, yfun, Gz, zpow_one, zpow_neg]
+  simp only [psifun, xfun, yfun, Gz, zpow_one]
   field_simp
   ring
 
@@ -1745,7 +1736,7 @@ theorem xfun_mul_Gz_sub_nsmul_Gz_one (hu0 : u ≠ 0) (hu1 : u ≠ 1) (d : ℕ) :
   | _ d ih =>
     rcases Nat.lt_or_ge d 2 with hd2 | hd2
     · obtain rfl | rfl : d = 0 ∨ d = 1 := by omega
-      · simp [Gz]
+      · simp
       · simp
     · obtain ⟨m, rfl⟩ : ∃ m, d = m + 2 := ⟨d - 2, by omega⟩
       have IH := ih m (by omega)
@@ -2123,7 +2114,7 @@ theorem sum_succ_mul_Gz_sub_eq_sum (w : K) (e : ℕ) :
   have hf_e : (e + 1 - e : ℕ) = 1 := by omega
   have hf_0 : (e + 1 - 0 : ℕ) = e + 1 := by omega
   rw [hf_e, hf_0]
-  simp only [Nat.cast_one, Nat.cast_zero, Gz_zero, mul_zero, one_mul, sub_zero]
+  simp only [Nat.cast_zero, Gz_zero, mul_zero, one_mul, sub_zero]
   ring
 
 theorem sum_succ_mul_Gz_sub_eq_Gz_one_mul_tent (w : K) (hw0 : w ≠ 0) (e : ℕ) :

@@ -1,22 +1,18 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.Analysis.Normed.Ring.Units
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_norm_iteratedFDerivWithin_diagOne_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_integrable_majorant_jacquetIntegrand3_and_aestronglyMeasurable_prod
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_norm_iteratedFDerivWithin_diagOne_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_integrable_majorant_jacquetIntegrand3_and_aestronglyMeasurable_prod
+import all Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import all Init.Prelude
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integrable_dualWhittakerFn3_jacquetVector3_prod
 
 set_option autoImplicit false
@@ -69,8 +65,7 @@ private theorem exists_finset_forall_norm_integral_schwartzMap_mul_exp_neg_inner
     have h2 : (sk.sup (schwartzSeminormFamily ℂ (ι → ℝ) ℂ)) φ ≤ S := by
       rw [← hbridge]
       exact Seminorm.le_def.1 (Finset.sup_mono hsub) φ
-    simp only [Seminorm.comp_apply, SchwartzMap.schwartzSeminormFamily_apply, Seminorm.smul_apply, NNReal.smul_def,
-      smul_eq_mul] at h1
+    simp only [Seminorm.comp_apply, SchwartzMap.schwartzSeminormFamily_apply, Seminorm.smul_apply, smul_eq_mul] at h1
     exact h1.trans (mul_le_mul_of_nonneg_left h2 Ck.coe_nonneg)
   have hq₀ := hb 0 s₀ C₀ h₀ Finset.subset_union_left
   have hqN := hb N s₁ C₁ h₁ Finset.subset_union_right
@@ -89,9 +84,9 @@ private theorem exists_finset_forall_norm_integral_schwartzMap_mul_exp_neg_inner
     rw [hTx, Real.fourier_eq', ← hmp.integral_comp']
     refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun u => ?_)
     have hinner : @inner ℝ _ _ (WithLp.toLp 2 u : EuclideanSpace ℝ ι) x = ∑ i, ξ i * u i := by
-      simp only [hx, PiLp.inner_apply]
+      simp only [PiLp.inner_apply]
       rfl
-    simp only [smul_eq_mul, SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply, e,
+    simp only [SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply, e,
       PiLp.coe_continuousLinearEquiv, MeasurableEquiv.coe_toLp, hinner]
     rw [mul_comm]
     congr 2
@@ -170,7 +165,7 @@ private theorem exists_forall_pow_mul_exp_neg_pi_sq_le (m : ℕ) :
       rw [mul_inv_le_iff₀ hpos, div_mul_eq_mul_div, le_div_iff₀ (by positivity)]
       have := hexp
       rw [div_le_iff₀ (by positivity), mul_pow] at this
-      nlinarith [this, pow_pos hπ m, pow_nonneg (sq_nonneg t) m]
+      linarith [this, pow_pos hπ m, pow_nonneg (sq_nonneg t) m]
     calc t ^ m * (Real.exp (Real.pi * t ^ 2))⁻¹ ≤ (t ^ 2) ^ m * (Real.exp (Real.pi * t ^ 2))⁻¹ := by
           gcongr
       _ ≤ m.factorial / Real.pi ^ m := key
@@ -321,7 +316,7 @@ private theorem gauss_decay (k n : ℕ) : ∃ C : ℝ, ∀ x : ι → ℝ, ‖x�
     have h1 : max t 1 ^ 2 ≤ (1 + t) ^ 2 := pow_le_pow_left₀ (le_max_of_le_right zero_le_one) hmax 2
     have h2 : (1 : ℝ) ≤ (1 + t) ^ 2 := by nlinarith
     have h3 := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 2 * Real.pi * Fintype.card ι)
-    rw [hc₁]; nlinarith [h3, h2]
+    rw [hc₁]; linarith [h3, h2]
   have hgauss : Real.exp (quad x) ≤ Real.exp (-(Real.pi * t ^ 2)) := exp_quad_le x
   have hexp0 : 0 < Real.exp (-(Real.pi * t ^ 2)) := Real.exp_pos _
   have hpow : t ^ k * (1 + t) ^ (2 * n) ≤ (1 + t) ^ (k + 2 * n) := by
@@ -419,7 +414,7 @@ private theorem norm_rmul_le (T : Matrix (Fin 3) (Fin 3) ℝ) (X : Arr) : ‖rmu
         gcongr with k _
         rw [abs_mul]
         exact mul_le_mul (abs_entry_le_norm X i k) (abs_entry_le_mnorm T k b) (abs_nonneg _) (norm_nonneg _)
-    _ = 3 * ‖X‖ * mnorm T := by simp [Finset.sum_const]; ring
+    _ = 3 * ‖X‖ * mnorm T := by simp; ring
 
 private theorem norm_le_norm_blk_left (h : Fin 2 → Fin 2 → ℝ) (w : Pl) : ‖h‖ ≤ ‖blk h w‖ := by
   refine (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun i => (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun j => ?_
@@ -495,7 +490,7 @@ private theorem exists_bound_mnorm_of_isCompact (K : Set (Matrix (Fin 3) (Fin 3)
   have hinv : ContinuousOn (fun T : Matrix (Fin 3) (Fin 3) ℝ => T⁻¹) K := fun T hT =>
     (continuousAt_matrix_inv T (by
       have hdet : T.det ≠ 0 := hKdet T hT
-      simpa [Ring.inverse_eq_inv'] using (continuousAt_inv₀ hdet))).continuousWithinAt
+      simpa using (continuousAt_inv₀ hdet))).continuousWithinAt
   have hc2 : ContinuousOn (fun T : Matrix (Fin 3) (Fin 3) ℝ => (fun i j => T⁻¹ i j : Fin 3 → Fin 3 → ℝ)) K :=
     hc1.comp_continuousOn hinv
   obtain ⟨R₁, hR₁⟩ := hK.exists_bound_of_continuousOn hc1.continuousOn
@@ -528,7 +523,7 @@ private theorem exists_forall_norm_pow_mul_norm_iteratedFDeriv_slice_le (Ψ : �
     have h1 := norm_blk_le_norm_rmul T (hKdet T hT) h w
     have h2 : 3 * mnorm T⁻¹ * ‖P‖ ≤ 3 * R * ‖P‖ := by
       gcongr
-    nlinarith [norm_nonneg P]
+    linarith [norm_nonneg P]
   have hsl : ‖sliceLin T‖ ≤ 3 * R := (norm_sliceLin_le T).trans (by gcongr)
   have hD := norm_iteratedFDeriv_slice_le (F := ⇑Ψ) (Ψ.smooth (⊤ : ℕ∞)) T h n w
   have hw : ‖w‖ ≤ ‖blk h w‖ := norm_le_norm_blk_right h w
@@ -587,14 +582,14 @@ private theorem character_eq (c : ℝ) (h : Fin 2 → Fin 2 → ℝ) (hdet : (Ma
     simp [Matrix.mulVec, dotProduct]
   rw [h1, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  simp [Pi.smul_apply, smul_eq_mul, mul_assoc]
+  simp [Pi.smul_apply, mul_assoc]
 
 private theorem _root_.LanglandsTunnell.CubicInduction.G0.integral_comp_mulVec_eq {G : Pl → ℂ} (hG : Continuous G) (h : Fin 2 → Fin 2 → ℝ) (hdet : (Matrix.of h).det ≠ 0) :
     ∫ v : Pl, G ((Matrix.of h).mulVec v) = ((|(Matrix.of h).det|⁻¹ : ℝ) : ℂ) * ∫ u : Pl, G u := by
   have hmap := Real.map_matrix_volume_pi_eq_smul_volume_pi (ι := Fin 2) hdet
   have hmeas : Measurable (Matrix.toLin' (Matrix.of h)) := (Matrix.toLin' (Matrix.of h)).continuous_of_finiteDimensional.measurable
   have hfun : (fun v : Pl => G ((Matrix.of h).mulVec v)) = fun v => G (Matrix.toLin' (Matrix.of h) v) := by
-    funext v; simp [Matrix.toLin'_apply]
+    funext v; simp
   rw [hfun, ← MeasureTheory.integral_map hmeas.aemeasurable (hG.aestronglyMeasurable), hmap,
     MeasureTheory.integral_smul_measure, ENNReal.toReal_ofReal (by positivity), abs_inv]
   exact Complex.real_smul
@@ -606,7 +601,7 @@ private theorem inv_pow_mul_inv_pow_le (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
   rw [← mul_inv, ← mul_pow]
   apply inv_anti₀ (by positivity)
   apply pow_le_pow_left₀ (by positivity)
-  nlinarith [mul_nonneg ha hb]
+  linarith [mul_nonneg ha hb]
 
 private theorem norm_integral_schwartzMap_cols_mulVec_mul_right_mul_exp_le' (Ψ : 𝓢((Fin 2 → Fin 3 → ℝ), ℂ)) (N : ℕ)
     (c : ℝ) (K : Set (Matrix (Fin 3) (Fin 3) ℝ)) (hK : IsCompact K) (hKdet : ∀ T ∈ K, T.det ≠ 0) :
@@ -771,7 +766,7 @@ private theorem exists_transpose_mul_mul_eq_one {n : Type} [Fintype n] [Decidabl
   set lam : n → ℝ := hH.eigenvalues with hlam
   have hdetG : G.det = ∏ i, lam i := by
     have h := hH.det_eq_prod_eigenvalues
-    simpa [hlam] using h
+    simpa using h
   have hpos : ∀ i, 0 < lam i := fun i => by
     have hnn : 0 ≤ lam i := hG.eigenvalues_nonneg i
     have hne : lam i ≠ 0 := by
@@ -781,14 +776,14 @@ private theorem exists_transpose_mul_mul_eq_one {n : Type} [Fintype n] [Decidabl
 
   have hUtU : Uᵀ * U = 1 := by
     have h := Matrix.mem_unitaryGroup_iff'.1 hH.eigenvectorUnitary.2
-    simpa [hUdef, star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial] using h
+    simpa [star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial] using h
   have hUUt : U * Uᵀ = 1 := by
     have h := Matrix.mem_unitaryGroup_iff.1 hH.eigenvectorUnitary.2
-    simpa [hUdef, star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial] using h
+    simpa [star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial] using h
 
   have hspec : G = U * diagonal lam * Uᵀ := by
     have h := hH.spectral_theorem
-    simpa [hUdef, hlam, star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial, Function.comp_def] using h
+    simpa [hlam, star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial, Function.comp_def] using h
   set d : n → ℝ := fun i => (Real.sqrt (lam i))⁻¹ with hd
   have hd_pos : ∀ i, 0 < d i := fun i => inv_pos.2 (Real.sqrt_pos.2 (hpos i))
   have hdd : ∀ i, d i * lam i * d i = 1 := fun i => by
@@ -926,7 +921,7 @@ private theorem sq_entry_le_ip_self (X : Fin 2 → Fin 3 → ℝ) (i : Fin 2) (b
   have h2 : ∑ b', X i b' * X i b' ≤ ∑ i', ∑ b', X i' b' * X i' b' :=
     Finset.single_le_sum (f := fun i' => ∑ b', X i' b' * X i' b')
       (fun i' _ => Finset.sum_nonneg fun b' _ => mul_self_nonneg _) (Finset.mem_univ i)
-  nlinarith [h1, h2]
+  linarith [h1, h2]
 
 private theorem norm_le_sqrt_ip_self (X : Fin 2 → Fin 3 → ℝ) : ‖X‖ ≤ Real.sqrt (ip X X) := by
   rw [pi_norm_le_iff_of_nonneg (Real.sqrt_nonneg _)]
@@ -964,7 +959,7 @@ private theorem abs_ip_le_of_ip_self_eq_one (v : Fin 2 → Fin 3 → ℝ) (hv : 
   have hv1 : ∀ i b, |v i b| ≤ 1 := fun i b => by
     have h := sq_entry_le_ip_self v i b
     rw [hv] at h
-    exact abs_le_one_iff_mul_self_le_one.2 (by nlinarith [h])
+    exact abs_le_one_iff_mul_self_le_one.2 (by linarith [h])
   have hX : ∀ i b, |X i b| ≤ ‖X‖ := fun i b =>
     (norm_le_pi_norm (X i) b).trans' (le_of_eq (Real.norm_eq_abs _).symm) |>.trans (norm_le_pi_norm X i)
   unfold ip
@@ -975,7 +970,7 @@ private theorem abs_ip_le_of_ip_self_eq_one (v : Fin 2 → Fin 3 → ℝ) (hv : 
         rw [abs_mul]
         calc |v i b| * |X i b| ≤ 1 * ‖X‖ := by gcongr; exact hv1 i b; exact hX i b
           _ = ‖X‖ := one_mul _
-    _ = 6 * ‖X‖ := by simp [Finset.sum_const, Finset.card_univ]; ring
+    _ = 6 * ‖X‖ := by simp [Finset.card_univ]; ring
 
 private theorem ip_add_sum_smul_of_orth (v : Fin 2 → Fin 3 → ℝ) (l : Fin 3 → (Fin 2 → Fin 3 → ℝ)) (hv : ∀ i, ip v (l i) = 0)
     (p : Fin 2 → Fin 3 → ℝ) (t : Fin 3 → ℝ) : ip v (p + ∑ i, t i • l i) = ip v p := by
@@ -1383,11 +1378,11 @@ private theorem exists_eq_unip_mul_smul_diagOne_mul_of_det_ne_zero (x : Matrix (
   · unfold ArchR.IsK
     rw [Matrix.mem_orthogonalGroup_iff]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> nlinarith [hz2]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp <;> linarith [hz2]
   · rw [abs_div, abs_of_pos hq]
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [ArchR.unip, ArchR.diagOne, Matrix.mul_apply, Fin.sum_univ_two, hdet] <;> field_simp <;> ring
+      simp [ArchR.unip, ArchR.diagOne, Matrix.mul_apply, hdet] <;> field_simp <;> ring
 
 private theorem norm_psi_le_one (s : ℝ) : ‖ArchR.psi s‖ ≤ 1 := by
   unfold ArchR.psi
@@ -1530,7 +1525,7 @@ private theorem exists_schwartzMap_eq_gaussian3 :
   obtain ⟨Φ₀, hΦ₀⟩ := LanglandsTunnell.CubicInduction.exists_schwartzMap_eq_exp_neg_pi_sum_sq (Fin 2 × Fin 3)
   refine ⟨SchwartzMap.compCLM ℝ uncurryL.hasTemperateGrowth ⟨1, 1, fun M => ?_⟩ Φ₀, fun M => ?_⟩
   · have := norm_le_norm_uncurryL M
-    nlinarith [norm_nonneg (uncurryL M)]
+    linarith [norm_nonneg (uncurryL M)]
   · rw [SchwartzMap.compCLM_apply, Function.comp_apply, hΦ₀]
     simp only [uncurryL_apply, Fintype.sum_prod_type]
 
@@ -1598,7 +1593,7 @@ private theorem _root_.DualArchZetaBound.integral_comp_mulVec_eq {G : (Fin 2 →
   have hmeas : Measurable (Matrix.toLin' (Matrix.of h)) :=
     (Matrix.toLin' (Matrix.of h)).continuous_of_finiteDimensional.measurable
   have hfun : (fun v : Fin 2 → ℝ => G ((Matrix.of h).mulVec v)) = fun v => G (Matrix.toLin' (Matrix.of h) v) := by
-    funext v; simp [Matrix.toLin'_apply]
+    funext v; simp
   rw [hfun, ← MeasureTheory.integral_map hmeas.aemeasurable (hG.aestronglyMeasurable), hmap,
     MeasureTheory.integral_smul_measure, ENNReal.toReal_ofReal (by positivity), abs_inv]
   exact Complex.real_smul
@@ -1622,12 +1617,12 @@ private theorem W_diagOne_mul_inv_mul_unip {P : RealArchParam} (D : ArchDatumR P
   have hinv : (unip ξ)⁻¹ = unip (-ξ) := by
     apply Matrix.inv_eq_left_inv
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [unip, Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [unip, Matrix.mul_apply]
   have hkey : diagOne a * (h * unip ξ)⁻¹ = unip (-(a * ξ)) * (diagOne a * h⁻¹) := by
     rw [Matrix.mul_inv_rev, hinv, ← Matrix.mul_assoc, ← Matrix.mul_assoc]
     congr 1
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [unip, diagOne, Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [unip, diagOne, Matrix.mul_apply]
   rw [hkey, D.unip_law]
 
 private theorem det_mul_unip (h : Matrix (Fin 2) (Fin 2) ℝ) (ξ : ℝ) : (h * unip ξ).det = h.det := by
@@ -1651,7 +1646,7 @@ private theorem wedge_sq_pos (m : Matrix (Fin 3) (Fin 3) ℝ) (hm : m.det ≠ 0)
     ring
   have hdet : m.det = m 1 0 * c₀ + m 1 1 * c₁ + m 1 2 * c₂ := by
     rw [Matrix.det_fin_three]
-    simp only [hc₀, hc₁, hc₂]
+    simp only [hc₀, hc₂]
     ring
   rw [hL]
   refine lt_of_not_ge fun hle => ?_
@@ -1682,13 +1677,13 @@ private theorem shear_norm_sq_bounds (m : Matrix (Fin 3) (Fin 3) ℝ) (hm : m.de
   rw [hexp]
   constructor
   · rw [div_mul_eq_mul_div, div_le_iff₀ hAC]
-    nlinarith [sq_nonneg (A - x * B), sq_nonneg (B - x * Cq)]
+    linarith [sq_nonneg (A - x * B), sq_nonneg (B - x * Cq)]
   · have h1 : -(2 * x * B) ≤ (1 + x ^ 2) * |B| := by
       have hb : -(2 * x * B) ≤ 2 * |x| * |B| := by
         have := neg_abs_le (2 * x * B)
         rw [abs_mul, abs_mul, abs_two] at this
         linarith
-      have hx : 2 * |x| ≤ 1 + x ^ 2 := by nlinarith [sq_nonneg (|x| - 1), sq_abs x]
+      have hx : 2 * |x| ≤ 1 + x ^ 2 := by linarith [sq_nonneg (|x| - 1), sq_abs x]
       nlinarith [abs_nonneg B]
     nlinarith [abs_nonneg B]
 
@@ -1700,7 +1695,7 @@ private theorem exists_unit_normal (m : Matrix (Fin 3) (Fin 3) ℝ) (hm : m.det 
   set c₁ : ℝ := m 2 2 * m 0 0 - m 2 0 * m 0 2 with hc₁
   set c₂ : ℝ := m 2 0 * m 0 1 - m 2 1 * m 0 0 with hc₂
   have hL : (∑ b, m 2 b ^ 2) * (∑ b, m 0 b ^ 2) - (∑ b, m 2 b * m 0 b) ^ 2 = c₀ ^ 2 + c₁ ^ 2 + c₂ ^ 2 := by
-    simp only [Fin.sum_univ_three, hc₀, hc₁, hc₂]
+    simp only [Fin.sum_univ_three, hc₀, hc₁]
     ring
   have hpos : 0 < c₀ ^ 2 + c₁ ^ 2 + c₂ ^ 2 := hL ▸ wedge_sq_pos m hm
   set L : ℝ := Real.sqrt (c₀ ^ 2 + c₁ ^ 2 + c₂ ^ 2) with hLdef
@@ -1708,17 +1703,17 @@ private theorem exists_unit_normal (m : Matrix (Fin 3) (Fin 3) ℝ) (hm : m.det 
   have hLsq : L ^ 2 = c₀ ^ 2 + c₁ ^ 2 + c₂ ^ 2 := Real.sq_sqrt hpos.le
   have hdet : m.det = m 1 0 * c₀ + m 1 1 * c₁ + m 1 2 * c₂ := by
     rw [Matrix.det_fin_three]
-    simp only [hc₀, hc₁, hc₂]
+    simp only [hc₀, hc₁]
     ring
   refine ⟨![c₀ / L, c₁ / L, c₂ / L], ?_, ?_, ?_, ?_⟩
   · simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.cons_val_succ, Matrix.vecHead, Matrix.vecTail, Function.comp, hc₀,
-      hc₁, hc₂]
+      hc₂]
     field_simp
     ring
   · simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.cons_val_succ, Matrix.vecHead, Matrix.vecTail, Function.comp, hc₀,
-      hc₁, hc₂]
+      hc₂]
     field_simp
     ring
   · simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
@@ -1750,7 +1745,7 @@ private theorem gram_sliceDir_eq (m : Matrix (Fin 3) (Fin 3) ℝ) (x : ℝ) (h :
   fin_cases i <;> fin_cases j <;>
     simp only [gram, ip, sliceDir, Matrix.of_apply, Fin.sum_univ_two, Fin.sum_univ_three, Fin.zero_eta, Fin.mk_one,
       Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
+      Matrix.of_apply, Matrix.empty_val', Matrix.cons_val_fin_one,
       Matrix.cons_val_succ, Matrix.vecHead, Matrix.vecTail, Function.comp] <;>
     first
       | ring1
@@ -1770,7 +1765,7 @@ private theorem gram_det_sliceDir (m : Matrix (Fin 3) (Fin 3) ℝ) (x : ℝ) (h 
       (h 0 0 ^ 2 + h 1 0 ^ 2) * h.det ^ 2 *
         ((∑ b, m 2 b ^ 2) * (∑ b, m 0 b ^ 2) - (∑ b, m 2 b * m 0 b) ^ 2) * (∑ b, (m 0 b - x * m 2 b) ^ 2) := by
   rw [gram_sliceDir_eq m x h ht, Matrix.det_fin_three, det_sq_of_isTransversal h ht, ← wedge_sq_shear m x]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
     Matrix.cons_val_two, Matrix.tail_cons, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const]
   ring
 
@@ -1814,17 +1809,17 @@ private theorem quadForm_sliceDir (m : Matrix (Fin 3) (Fin 3) ℝ) (hm : m.det �
     fin_cases i <;>
       simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_three, Matrix.of_apply, Matrix.cons_val', hψ,
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-        Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_succ,
+        Matrix.empty_val', Matrix.cons_val_fin_one, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_succ,
         Matrix.vecHead,
         Matrix.vecTail, Function.comp] <;>
       field_simp <;> ring
   have hdetG : (gram (sliceDir m x h)).det ≠ 0 := by
     rw [hG, Matrix.det_fin_three]
     simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-      Matrix.cons_val_two, Matrix.tail_cons, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const]
+      Matrix.cons_val_two, Matrix.tail_cons, Matrix.empty_val', Matrix.head_fin_const]
     have : ρ2 * M22 * (ρ2 * Mrr) * (s2 * Mrr) - ρ2 * M2r * (ρ2 * M2r) * (s2 * Mrr) =
         ρ2 ^ 2 * s2 * Mrr * (M22 * Mrr - M2r ^ 2) := by ring
-    nlinarith [this, mul_pos (mul_pos (mul_pos (pow_pos hρ2pos 2) hs2pos) hMrrpos) hW]
+    linarith [this, mul_pos (mul_pos (mul_pos (pow_pos hρ2pos 2) hs2pos) hMrrpos) hW]
   have hinvψ : (gram (sliceDir m x h))⁻¹ *ᵥ ![a, 0, f] = ψ := by
     rw [← hGψ, Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 hdetG), Matrix.one_mulVec]
   have hρ2ne : ρ2 ≠ 0 := hρ2pos.ne'
@@ -1853,7 +1848,7 @@ private theorem exists_slice_normal (m : Matrix (Fin 3) (Fin 3) ℝ) (hm : m.det
   refine ⟨fun i b => h i 0 / colNorm h * n b, ?_, ?_, ?_⟩
   · intro i
     fin_cases i <;>
-      simp only [ip, sliceDir, Fin.sum_univ_two, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_zero,
+      simp only [ip, sliceDir, Fin.sum_univ_two, Fin.zero_eta, Fin.reduceFinMk, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_succ,
         Matrix.vecHead, Matrix.vecTail,
         Function.comp]
@@ -1922,13 +1917,13 @@ private theorem shearedInner_mul_unip (S : Matrix (Fin 2) (Fin 3) ℝ → ℂ) (
     have hw0 : (Matrix.of T).mulVec w 0 = w 0 + ξ * w 1 := by
       simp [hT, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
     have hw1 : (Matrix.of T).mulVec w 1 = w 1 := by
-      simp [hT, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+      simp [hT, Matrix.mulVec, dotProduct]
     rw [hG]
     simp only [hw0, hw1]
     rw [← hΨ, psiInf_ofReal_neg a psiInf hpsiInf]
     refine congrArg₂ (· * ·) (congrArg (fun z : Arr => Ψ z) ?_) rfl
     funext i b
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, sliceOffset, sliceDir, Matrix.mul_apply, unip,
+    simp only [Pi.add_apply, Pi.smul_apply, sliceOffset, sliceDir, Matrix.mul_apply, unip,
       Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.cons_val_succ, Matrix.vecHead, Matrix.vecTail, Function.comp]
     ring
@@ -2027,7 +2022,7 @@ private theorem norm_integral_psi_mul_shearedInner_le (S : Matrix (Fin 2) (Fin 3
       refine (Complex.continuous_ofReal.comp ?_).mul continuous_const
       exact (continuous_const.mul (continuous_finsetSum _ fun i _ => (continuous_apply i).const_mul _)).neg
     refine h2.congr (Filter.Eventually.of_forall fun u => ?_)
-    simp only [hF]
+    simp only
     ring
   have hident : ∫ ξ : ℝ, psi (-((a : ℝ) * ξ)) * shearedInner psiInf S m c x (h * unip ξ) = ∫ u, F u := by
 
@@ -2050,11 +2045,11 @@ private theorem norm_integral_psi_mul_shearedInner_le (S : Matrix (Fin 2) (Fin 3
     dsimp only
     have hX : sliceOffset m h + ∑ i, (Fin.cons ξ w : Fin 3 → ℝ) i • sliceDir m x h i =
         sliceOffset m h + ξ • sliceDir m x h 0 + w 0 • sliceDir m x h 1 + w 1 • sliceDir m x h 2 := by
-      simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero, Fin.cons_zero, Fin.cons_succ]
+      simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero, Fin.cons_zero]
       simp only [Fin.succ_zero_eq_one, Fin.succ_one_eq_two]
       abel
     have hsum : ∑ i, φ i * (Fin.cons ξ w : Fin 3 → ℝ) i = (a : ℝ) * ξ + (a : ℝ) * (c⁻¹ * w 1) := by
-      simp only [hφ, Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero, Fin.cons_zero, Fin.cons_succ,
+      simp only [hφ, Fin.sum_univ_succ, add_zero, Fin.cons_zero, Fin.cons_succ,
         Matrix.cons_val_succ, Matrix.cons_val_zero]
       simp only [Fin.succ_zero_eq_one]
       rw [hf]
@@ -2229,9 +2224,9 @@ private theorem measurable_dualIntegrandR {P : RealArchParam} (D : ArchDatumR P)
           (Complex.continuous_ofReal.comp continuous_abs).continuousAt
         exact continuousAt_cpow_const (Complex.ofReal_mem_slitPlane.2 (abs_pos.2 hde))
       · by_cases h3 : a₃ = 0
-        · simp only [h3, ↓reduceIte]
+        · simp only [h3]
           exact continuousAt_const
-        · simp only [h3, ↓reduceIte]
+        · simp only [h3]
           exact ((Complex.continuous_ofReal.comp
             (continuous_of_discreteTopology (f := fun s : SignType => (s : ℝ)))).continuousAt.comp
               (continuousAt_sign_of_ne_zero hde))
@@ -2316,7 +2311,7 @@ private theorem coe_longWeyl3_mul_transposeInv3_point (α : (InfiniteAdeleRing �
   rw [hw, hu, hd, longWeyl3_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three]
+    simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem realMat_dual_point_mul (α : (InfiniteAdeleRing ℚ)ˣ) (x : InfiniteAdeleRing ℚ)
     (gInf : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
@@ -2467,7 +2462,7 @@ private theorem transv_det (c₀ : Fin 2 → ℝ) (d : ℝ) : (transv c₀ d).de
 private theorem transv_mul_shear_apply (c₀ : Fin 2 → ℝ) (d ξ : ℝ) (i : Fin 2) :
     (transv c₀ d * shear ξ) i 0 = c₀ i ∧
       (transv c₀ d * shear ξ) i 1 = ξ * c₀ i + d / rad c₀ * ![-(c₀ 1), c₀ 0] i := by
-  fin_cases i <;> simp [transv, shear, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> simp [transv, shear, Matrix.mul_apply] <;> ring
 
 private def colMap (c₀ : Fin 2 → ℝ) : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) :=
   Matrix.toLin' !![-(c₀ 1) / rad c₀, c₀ 0; c₀ 0 / rad c₀, c₀ 1]
@@ -2477,11 +2472,11 @@ private theorem det_colMap (c₀ : Fin 2 → ℝ) (hc : c₀ ≠ 0) : LinearMap.
   have hρ : rad c₀ ≠ 0 := fun h => hc ((rad_eq_zero_iff c₀).mp h)
   have hsq := rad_sq c₀
   field_simp
-  nlinarith [hsq]
+  linarith [hsq]
 
 private theorem colMap_apply (c₀ : Fin 2 → ℝ) (v : Fin 2 → ℝ) (i : Fin 2) :
     colMap c₀ v i = v 1 * c₀ i + v 0 / rad c₀ * ![-(c₀ 1), c₀ 0] i := by
-  fin_cases i <;> simp [colMap, Matrix.toLin'_apply, Matrix.mulVec, dotProduct] <;> ring
+  fin_cases i <;> simp [colMap, Matrix.mulVec, dotProduct] <;> ring
 
 private def transposeLin : (Fin 2 → Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → Fin 2 → ℝ) where
   toFun e := fun i j => e j i
@@ -2839,7 +2834,7 @@ private theorem exists_integral_sqrt_rpow_mul_bracket_le (p : ℝ) (η : ℕ) (h
     intro x
     rw [div_le_iff₀ (by positivity)]
     rw [← Real.sqrt_mul (by positivity), Real.le_sqrt (by positivity) (by positivity)]
-    nlinarith [sq_nonneg (|x| - 1), sq_abs x]
+    linarith [sq_nonneg (|x| - 1), sq_abs x]
 
   have hpt : ∀ x : ℝ, Real.sqrt (1 + x ^ 2) ^ (p - 1 - η) ≤ Real.sqrt 2 ^ r * (1 + ‖x‖) ^ (-r) := by
     intro x
@@ -2966,7 +2961,7 @@ private theorem integrable_rad_rpow_mul_one_add_rpow (s : ℝ) (M : ℕ) (hs : 0
     intro i
     rw [Real.norm_eq_abs, ← Real.sqrt_sq_eq_abs]
     apply Real.sqrt_le_sqrt
-    fin_cases i <;> simp <;> nlinarith [sq_nonneg (c₀ 0), sq_nonneg (c₀ 1)]
+    fin_cases i <;> simp <;> linarith [sq_nonneg (c₀ 0), sq_nonneg (c₀ 1)]
   rw [Real.norm_of_nonneg (by positivity)]
   calc rad c₀ ^ s * (1 + rad c₀) ^ (-(M : ℝ)) ≤ (1 + rad c₀) ^ s * (1 + rad c₀) ^ (-(M : ℝ)) := by
         gcongr
@@ -3386,7 +3381,7 @@ private theorem transv_inv_data (a : ℝ) (c₀ : Fin 2 → ℝ) (d : ℝ) (hd :
     ring
   · have hρ2 := rad_sq c₀
     simp only [hinv, hadj, Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, Matrix.of_apply,
-      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
+      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
       smul_eq_mul]
     field_simp
     nlinarith [hρ2]
@@ -3556,13 +3551,13 @@ private theorem ideleChar_section_eq_quasiChar_realCoord
     have h := congrArg Units.val h1
     first
       | simpa [M4aHerbrand.infPart] using h
-      | (simp [M4aHerbrand.infPart] at h; exact h)
+      | (simp at h; exact h)
       | exact h
   have h2' : ((E z : (AdeleRing (𝓞 ℚ) ℚ)ˣ) : AdeleRing (𝓞 ℚ) ℚ).2 = 1 := by
     have h := congrArg Units.val h2
     first
       | simpa [RatIdele.finPart] using h
-      | (simp [RatIdele.finPart] at h; exact h)
+      | (simp at h; exact h)
       | exact h
   have hEz : E z = NumberField.TateGlobal.archUnitHom Rat.infinitePlace zv := by
     apply Units.ext
@@ -4188,7 +4183,7 @@ private theorem rad_mul_norm_integral_slice_le {P : RealArchParam} (D : ArchDatu
               bracket (a : ℝ) y x (rad c₀) |d| ^ (-(N : ℝ)))) := by
           gcongr
       _ = max C₁ C₂ * max C₄ 0 * y ^ 2 * M0 (a : ℝ) u₃.re g q₁ q₂ N y x (c₀, d) := by
-          simp only [M0, div_eq_mul_inv]
+          simp only [M0]
           ring
 
 private theorem norm_integral_dualIntegrandR_le {P : RealArchParam} (D : ArchDatumR P) (u₃ : ℂ) (a₃ : ZMod 2)
@@ -4580,7 +4575,7 @@ theorem solution
       push_cast
       ring
     have hre := (hiff.2 hcplx).re
-    simpa using hre
+    exact hre
 
   haveI : SFinite ν_add := by
     rw [hν_add]

@@ -1,13 +1,18 @@
-import Mathlib
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_WLight_qExpansion_sigmaTransport_package
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
-import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_frickeFunction_intBaseChange
-import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WLight_frickeFunction_modularity_package
+public import Theorems.Thm_WLight_qExpansion_sigmaTransport_package
+public import Theorems.Thm_WLight_levelN_structure_package
+public import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
+public import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
+public import Theorems.Thm_WLight_frickeFunction_intBaseChange
+public import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
+public import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_ratCast_qExpansion_comp_smul_of_mem_Gamma0_of_dvd
 
 set_option autoImplicit false
@@ -180,7 +185,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
   have h2 : HasFPowerSeriesAt (cuspFunction h g)
       (FormalMultilinearSeries.ofScalars ℂ fun m => (qExpansion h g).coeff m) 0 := by
     simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using hg.hasFPowerSeriesAt
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using
+  simpa using
     congr_arg (FormalMultilinearSeries.coeff · m) (h1.eq_formalMultilinearSeries h2)
 
 variable (N : ℕ) [NeZero N]
@@ -253,7 +258,7 @@ theorem qExpansion_coeff_width_mul (h : ℕ) [NeZero h] {g : ℍ → ℂ} (hg : 
   have hNpos : 0 < N := NeZero.pos N
   have hsum : ∀ τ : ℍ, HasSum (fun m => c m • Periodic.qParam ((N * h : ℕ) : ℝ) τ ^ m) (g τ) := by
     intro τ
-    have h1 := hasSum_qExpansion hhpos (by simpa using hper) hg hbd τ
+    have h1 := hasSum_qExpansion hhpos (hper) hg hbd τ
     have hinj : Function.Injective fun m : ℕ => N * m := mul_right_injective₀ hNpos.ne'
     have hsupp : ∀ x ∉ Set.range (fun m : ℕ => N * m),
         (fun m => c m • Periodic.qParam ((N * h : ℕ) : ℝ) τ ^ m) x = 0 := by
@@ -267,7 +272,7 @@ theorem qExpansion_coeff_width_mul (h : ℕ) [NeZero h] {g : ℍ → ℂ} (hg : 
     simp only [comp_apply, hc, dvd_mul_right, ↓reduceIte, Nat.mul_div_cancel_left _ hNpos]
     rw [qParam_eq_pow_mul N h τ, ← pow_mul]
   rw [← qExpansion_coeff_unique' (natCast_pos (N * h)) (analyticAt_cuspFunction_zero (natCast_pos (N * h))
-    (by simpa using hperN) hg hbd) hsum n]
+    (hperN) hg hbd) hsum n]
 
 theorem qExpansion_widthDiv_rat (h : ℕ) [NeZero h] {g : ℍ → ℂ} (hg : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) g)
     (hper : Periodic (g ∘ ofComplex) h) (hbd : IsBoundedAtImInfty g)
@@ -285,7 +290,7 @@ theorem qExpansion_disc_rat_one (n : ℕ) : ∃ r : ℚ, (qExpansion 1 (Δ : ℍ
   have hfun : (Δ : ℍ → ℂ) = ⇑((1728 : ℂ)⁻¹ • (A - B)) := by
     funext z
     rw [discriminant_eq_E₄_cube_sub_E₆_sq, IsGLPos.smul_apply, sub_apply]
-    simp only [A, B, coe_mcast, coe_pow, Pi.pow_apply, smul_eq_mul]
+    simp only [A, B, coe_mcast, coe_pow, Pi.pow_apply]
     ring
   have h4 : ∀ n, ∃ r : ℚ, (qExpansion 1 (E₄ : ℍ → ℂ)).coeff n = (r : ℂ) := by
     intro n
@@ -365,7 +370,7 @@ theorem RatAt.succ {m : ℕ} {g : ℍ → ℂ} (h : RatAt N K m g) : RatAt N K (
 theorem RatAt.of_le {m m' : ℕ} (hm : m ≤ m') {g : ℍ → ℂ} (h : RatAt N K m g) : RatAt N K m' g := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hm
   induction d with
-  | zero => simpa using h
+  | zero => exact h
   | succ d ih => exact (ih (Nat.le_add_right m d)).succ
 
 theorem RatAt.exists_map {m : ℕ} {g : ℍ → ℂ} (h : RatAt N K m g) :
@@ -483,7 +488,7 @@ theorem ds_ne_zero {s : ℕ} (hs : s.Coprime N) {v : Fin 2 → ZMod N} (hv : v �
   have h0 : v 0 = 0 := by simpa [ds] using congrFun h 0
   have h1 : (s : ZMod N) * v 1 = 0 := by simpa [ds] using congrFun h 1
   have hu : IsUnit (s : ZMod N) := (ZMod.unitOfCoprime s hs).isUnit
-  have h1' : v 1 = 0 := by simpa using hu.mul_left_cancel (h1.trans (mul_zero _).symm)
+  have h1' : v 1 = 0 := hu.mul_left_cancel (h1.trans (mul_zero _).symm)
   funext i; fin_cases i <;> simp [h0, h1']
 
 theorem T_pow_mem_Gamma1 (t : ℤ) : ModularGroup.T ^ t ∈ Gamma1 N := by
@@ -539,7 +544,7 @@ theorem conj_T_pow_mem {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) : γ * ModularG
   have h11 : (γ * ModularGroup.T ^ (ℓ : ℤ) * γ⁻¹) 1 1 = 1 + γ 0 0 * γ 1 0 * ℓ := by
     rw [Matrix.SpecialLinearGroup.SL2_inv_expl γ]
     simp only [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_zpow]
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
     linear_combination hdet
   have h10 : (γ * ModularGroup.T ^ (ℓ : ℤ) * γ⁻¹) 1 0 = -(γ 1 0 * γ 1 0 * ℓ) := by
     rw [Matrix.SpecialLinearGroup.SL2_inv_expl γ]
@@ -666,9 +671,9 @@ theorem exists_twist_conj' [NeZero (M * ℓ)] {γ : SL(2, ℤ)} (hγ : γ ∈ Ga
   funext i
   simp only [vm, redN_mul, hT, hδ, hγm, ds]
   fin_cases i
-  · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, Matrix.mul_apply]
+  · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two]
     linear_combination (v 0) * e1 + (v 1) * h3
-  · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, Matrix.mul_apply]
+  · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two]
     linear_combination (v 0) * e2 + ((s : ZMod (M * ℓ)) * v 1) * h4
 
 end GroupAL
@@ -718,7 +723,7 @@ theorem periodic_of_T_invariant {G : ℍ → ℂ} (h : ∀ τ : ℍ, G (ModularG
     rw [modular_T_smul] at this
     convert this using 2
     ext
-    simp [add_comm, UpperHalfPlane.coe_vadd]
+    simp [add_comm]
   · push Not at hw
     have : im (w + 1) ≤ 0 := by simpa using hw
     simp [ofComplex_apply_of_im_nonpos this, ofComplex_apply_of_im_nonpos hw]
@@ -733,7 +738,7 @@ theorem periodic_of_T_zpow_invariant {G : ℍ → ℂ} (n : ℕ)
     rw [modular_T_zpow_smul] at this
     convert this using 2
     ext
-    simp [add_comm, UpperHalfPlane.coe_vadd]
+    simp [add_comm]
   · push Not at hw
     have : im (w + n) ≤ 0 := by simpa using hw
     simp [ofComplex_apply_of_im_nonpos this, ofComplex_apply_of_im_nonpos hw]
@@ -925,7 +930,7 @@ theorem ev_prod_ne_zero {ι : Type*} (s : Finset ι) (Q : ι → MvPolynomial (I
       rw [Finset.prod_insert ha]
       intro h0
       have h0' : ev N id (Q a) * ev N id (∏ i ∈ s, Q i) = 0 := by
-        rw [← h0]; simp [ev, map_mul]
+        rw [← h0]; simp [ev]
       rcases adjoin_isDomain (ev_mem_adjoin _) (ev_mem_adjoin _) h0' with h | h
       · exact hQ a (Finset.mem_insert_self a s) h
       · exact ih (fun i hi => hQ i (Finset.mem_insert_of_mem hi)) h
@@ -1290,7 +1295,7 @@ theorem exists_series_fixed {M ℓ : ℕ} [NeZero M] [NeZero ℓ] [NeZero (M * �
       periodic_mul hperγ (by
         have := periodic_pow (periodic_ofComplex_natCast periodic_disc_one (M * ℓ)) m
         push_cast at this ⊢; exact this)
-    simpa using h1
+    exact h1
   have hanγ : AnalyticAt ℂ (cuspFunction (M * ℓ : ℕ) (cw G γ * Δ ^ m)) 0 :=
     analyticAt_cuspFunction_zero (natCast_pos (M * ℓ)) hperγm hmdγ (hpb γ)
   have hQR : RatAt (M * ℓ) (kN (M * ℓ)) MQ (ev (M * ℓ) (vm (M * ℓ) γ) Q) := hQr.of_le (Nat.le_add_right _ _)
@@ -1359,7 +1364,7 @@ theorem cardK (M ℓ : ℕ) [NeZero M] [NeZero ℓ] (m : ℕ) (G : ℍ → ℂ) 
   have hmd : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (G * Δ ^ m) := hG.mul (mdifferentiable_disc.pow m)
   have hmdγ : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (cw G γ * Δ ^ m) :=
     (mdifferentiable_cw hG γ).mul (mdifferentiable_disc.pow m)
-  have hbd1 : IsBoundedAtImInfty (G * Δ ^ m) := by simpa [cw_one] using hbd 1
+  have hbd1 : IsBoundedAtImInfty (G * Δ ^ m) := by simpa using hbd 1
   have hratN : ∀ n, ∃ r : ℚ, (qExpansion ((M * ℓ : ℕ) : ℝ) (G * Δ ^ m)).coeff n = (r : ℂ) :=
     qExpansion_widthN_rat (M * ℓ) hmd hper1 hbd1 hrat
   have key := fun n => rat_cw_of_mem_Gamma0_of_dvd (M := M) (ℓ := ℓ) hG hinv hbd hratN hγ hγℓ n

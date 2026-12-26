@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isArithBoundedGenuineCuspRealizable_of_isArithBoundedGenuineCuspRealizable_of_pos_of_pos
 
 open NumberField AutomorphicForm.WindowedSiegel
@@ -19,7 +25,7 @@ private theorem measurableSet_window (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL
   refine Finset.measurableSet_biUnion T fun x _ => ?_
   have himg : (· * x) '' centreCutSiegelSet K c u d₁ d₂
       = (· * x⁻¹) ⁻¹' centreCutSiegelSet K c u d₁ d₂ := by
-    ext g; simp [Set.mem_preimage]
+    ext g; simp
   rw [himg]
   exact measurable_mul_const x⁻¹ (measurableSet_centreCutSiegelSet c u d₁ d₂)
 

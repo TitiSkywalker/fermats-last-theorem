@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import Definitions.Def_AlgebraicGeometry_BiCech
-import Definitions.Def_AlgebraicGeometry_BoundedCochainTensor
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_comp_d
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_tensorProduct_sections_linearEquiv_sections_box_natural_of_isInvertible
-import Theorems.Thm_DoubleComplex_nonempty_HTot_equiv_of_levelwise_equiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_DoubleComplex
+public import Definitions.Def_AlgebraicGeometry_BiCech
+public import Definitions.Def_AlgebraicGeometry_BoundedCochainTensor
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_SheafOfModules_MonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_comp_d
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_tensorProduct_sections_linearEquiv_sections_box_natural_of_isInvertible
+public import Theorems.Thm_DoubleComplex_nonempty_HTot_equiv_of_levelwise_equiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_nonempty_HTot_biCech_strips_equiv_HTot_tensor_ofCech
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app
@@ -96,8 +101,7 @@ theorem solution
   have hΦ : ∀ (p q : ℕ) (a : FX.cochain 𝔘 p) (b : GY.cochain 𝔙 q) (st : 𝔘.Idx p × 𝔙.Idx q),
       Φ p q (a ⊗ₜ b) st = E p q st (a st.1 ⊗ₜ b st.2) := by
     intro p q a b st
-    simp only [Φ, LinearEquiv.trans_apply, TensorProduct.piLeft,
-      TensorProduct.piRight_apply, TensorProduct.piRightHom_tmul, TensorProduct.comm_tmul]
+    simp only [Φ, LinearEquiv.trans_apply, TensorProduct.piRight_apply, TensorProduct.piRightHom_tmul, TensorProduct.comm_tmul]
     rfl
 
   have hnatH : ∀ (p q : ℕ) (s : 𝔘.Idx (p + 1)) (t : 𝔙.Idx q) (j : Fin (p + 2))

@@ -1,8 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_Pullback_eq_of_fst_eq_of_snd_eq_of_isIso_residueFieldMap
-import Theorems.Thm_ModularCurve_DRLevel_isIso_residueFieldMap_snd_bcMap_residue_apply
-import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Pullback_eq_of_fst_eq_of_snd_eq_of_isIso_residueFieldMap
+public import Theorems.Thm_ModularCurve_DRLevel_isIso_residueFieldMap_snd_bcMap_residue_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_injective_crossingPt_of_exists_section
 
 set_option autoImplicit false
@@ -70,7 +74,7 @@ theorem solution
 
   have hnm' : (DRLevel.bcMap (N₀ := N₀) ρO toκ).base ((𝔛.comp κ (toκ.comp ρO) 0).base ((pullback.fst (𝔛.comp κ (toκ.comp ρO) 0) (𝔛.comp κ (toκ.comp ρO) 1)).base n)) =
       (DRLevel.bcMap (N₀ := N₀) ρO toκ).base ((𝔛.comp κ (toκ.comp ρO) 0).base ((pullback.fst (𝔛.comp κ (toκ.comp ρO) 0) (𝔛.comp κ (toκ.comp ρO) 1)).base m)) := by
-    simpa only [DRModelPackageLevel.crossingPt, Scheme.Hom.comp_apply] using hnm
+    simpa only [Scheme.Hom.comp_apply] using hnm
 
   apply e.hom.isOpenEmbedding.injective
   obtain ⟨s, hs, hx⟩ := hrat m
@@ -80,7 +84,7 @@ theorem solution
         (e.hom.base ((pullback.fst (𝔛.comp κ (toκ.comp ρO) 0) (𝔛.comp κ (toκ.comp ρO) 1) ≫ 𝔛.comp κ (toκ.comp ρO) 0).base m)))) := by
     have hx' : (DRLevel.bcMap (N₀ := N₀) ρO toκ).base ((𝔛.comp κ (toκ.comp ρO) 0).base ((pullback.fst (𝔛.comp κ (toκ.comp ρO) 0) (𝔛.comp κ (toκ.comp ρO) 1)).base m)) =
         (DRLevel.bcMap ρO (IsLocalRing.residue O)).base (s.base (IsLocalRing.closedPoint (IsLocalRing.ResidueField O))) := by
-      simpa only [DRModelPackageLevel.crossingPt, Scheme.Hom.comp_apply] using hx
+      simpa only [Scheme.Hom.comp_apply] using hx
     rw [heapp, Scheme.Hom.comp_apply, hx']
     exact ModularCurve.DRLevel.isIso_residueFieldMap_snd_bcMap_residue_apply N₀ q O ρO s hs
   refine Scheme.Pullback.eq_of_fst_eq_of_snd_eq_of_isIso_residueFieldMap ?_ (Subsingleton.elim _ _)

@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_JPrimeTorsionDatum
-import Definitions.Def_ModularCurve_HeckeModule
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_JPrimeTorsionDatum_natCard_toric_inf_W_eq_pow_finrank_quotient
+module
+public import Definitions.Def_CerednikDrinfeld_JPrimeTorsionDatum
+public import Definitions.Def_ModularCurve_HeckeModule
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_JPrimeTorsionDatum_natCard_toric_inf_W_eq_pow_finrank_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CerednikDrinfeld ModularCurve

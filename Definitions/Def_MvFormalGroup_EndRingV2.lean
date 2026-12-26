@@ -1,4 +1,10 @@
-import Definitions.Def_MvFormalGroup_BasicV2
+module
+public import Definitions.Def_MvFormalGroup_BasicV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,7 +29,7 @@ theorem subst_zero_of_constantCoeff_eq_zero {f : MvPowerSeries σ R}
   intro e
   by_cases he : e = 0
   · subst he
-    simp [coeff_zero_eq_constantCoeff_apply, hf]
+    simp [hf]
   · obtain ⟨i, hi⟩ : ∃ i : σ, e i ≠ 0 := by
       by_contra hc
       exact he (Finsupp.ext fun a => not_ne_iff.mp fun hne => hc ⟨a, hne⟩)
@@ -223,7 +229,7 @@ theorem linearPart_subst {m n : ℕ} {b : Fin m → MvPowerSeries (Fin n) R}
     (hb : ∀ s, (b s).constantCoeff = 0) (a : Fin h → MvPowerSeries (Fin m) R) :
     linearPart (fun i => subst b (a i)) = linearPart a * linearPart b := by
   ext i j
-  simp only [linearPart, Matrix.of_apply, Matrix.mul_apply]
+  simp only [Matrix.of_apply, Matrix.mul_apply]
   exact coeff_single_subst hb (a i) j
 
 theorem linearPart_subst_elim {m : ℕ} (F : MvFormalGroup g R)
@@ -239,7 +245,7 @@ theorem linearPart_subst_elim {m : ℕ} (F : MvFormalGroup g R)
   simp only [linearPart, Matrix.of_apply, Matrix.add_apply]
   rw [coeff_single_subst hab (F.toPowerSeries i) j, Fintype.sum_sum_type]
   simp only [Sum.elim_inl, Sum.elim_inr, F.coeff_single_inl, F.coeff_single_inr,
-    ite_mul, one_mul, zero_mul]
+    ite_mul, zero_mul]
   rw [Finset.sum_ite_eq, Finset.sum_ite_eq]
   simp
 
@@ -275,11 +281,11 @@ theorem subst_elim_assoc {a b c : Fin g → MvPowerSeries τ R}
   have hzB : ∀ s : Fin g ⊕ Fin g, ((Sum.elim
       (fun l => (X (Sum.inl l) : MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R))
       fun l => X (Sum.inr (Sum.inl l))) s).constantCoeff = 0 := by
-    rintro (l | l) <;> simp [constantCoeff_X]
+    rintro (l | l) <;> simp
   have hzC : ∀ s : Fin g ⊕ Fin g, ((Sum.elim
       (fun l => (X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R))
       fun l => X (Sum.inr (Sum.inr l))) s).constantCoeff = 0 := by
-    rintro (l | l) <;> simp [constantCoeff_X]
+    rintro (l | l) <;> simp
   have hB := hasSubst_of_constantCoeff_zero hzB
   have hC := hasSubst_of_constantCoeff_zero hzC
   have hA : HasSubst (Sum.elim
@@ -351,7 +357,7 @@ theorem subst_elim_comm [IsComm F] {a b : Fin g → MvPowerSeries τ R}
   have hswap : HasSubst (Sum.elim
       (fun j => (X (Sum.inr j) : MvPowerSeries (Fin g ⊕ Fin g) R))
       fun j => X (Sum.inl j)) :=
-    hasSubst_of_constantCoeff_zero (by rintro (j | j) <;> simp [constantCoeff_X])
+    hasSubst_of_constantCoeff_zero (by rintro (j | j) <;> simp)
   have key := congrArg (subst (R := R) (Sum.elim b a)) (IsComm.comm (F := F) i)
   rw [subst_comp_subst_apply hswap hT] at key
   have hfam : (fun s => subst (Sum.elim b a) ((Sum.elim
@@ -416,7 +422,7 @@ theorem subst_elim_X_zero (i : Fin g) :
   have hXz : ∀ s : Fin g ⊕ Fin g, ((Sum.elim (fun j => (X j : MvPowerSeries (Fin g) R))
       fun _ => (0 : MvPowerSeries (Fin g) R)) s).constantCoeff = 0 := by
     rintro (j | j)
-    · simp [constantCoeff_X]
+    · simp
     · simp
   have hzero : ∀ j : Fin g,
       ((fun _ : Fin g => (0 : MvPowerSeries (Fin g) R)) j).constantCoeff = 0 :=
@@ -432,7 +438,7 @@ theorem subst_elim_X_zero (i : Fin g) :
       (b := fun _ => 0) (fun j => constantCoeff_X j) (fun _ => map_zero _)
     rw [linearPart_X, linearPart_zero, add_zero] at hlin
     intro j j'
-    simpa [linearPart, Matrix.of_apply, Matrix.one_apply]
+    simpa [linearPart, Matrix.one_apply]
       using congrFun (congrFun hlin j) j'
   have hz2 : (Sum.elim (fun _ : Fin g => (0 : MvPowerSeries (Fin g) R))
       fun _ : Fin g => (0 : MvPowerSeries (Fin g) R))
@@ -490,7 +496,7 @@ theorem subst_elim_zero_X (i : Fin g) :
       fun j => (X j : MvPowerSeries (Fin g) R)) s).constantCoeff = 0 := by
     rintro (j | j)
     · simp
-    · simp [constantCoeff_X]
+    · simp
   have hzero : ∀ j : Fin g,
       ((fun _ : Fin g => (0 : MvPowerSeries (Fin g) R)) j).constantCoeff = 0 :=
     fun _ => map_zero _
@@ -506,7 +512,7 @@ theorem subst_elim_zero_X (i : Fin g) :
       (fun j => constantCoeff_X j)
     rw [linearPart_X, linearPart_zero, zero_add] at hlin
     intro j j'
-    simpa [linearPart, Matrix.of_apply, Matrix.one_apply]
+    simpa [linearPart, Matrix.one_apply]
       using congrFun (congrFun hlin j) j'
   have hz2 : (Sum.elim (fun _ : Fin g => (0 : MvPowerSeries (Fin g) R))
       fun _ : Fin g => (0 : MvPowerSeries (Fin g) R))

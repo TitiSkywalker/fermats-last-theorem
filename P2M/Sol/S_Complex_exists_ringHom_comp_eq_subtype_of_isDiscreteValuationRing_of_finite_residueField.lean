@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_exists_ringHom_comp_eq_subtype_of_isDiscreteValuationRing_of_finite_residueField
 
 set_option autoImplicit false
@@ -70,7 +76,7 @@ theorem solution
     ((Algebra.adjoin R (Set.range ((↑) : t → ℂ))).val.comp
       (ht.1.aevalEquiv.toAlgHom.comp (MvPolynomial.rename f))).comp hs.1.aevalEquiv.symm.toAlgHom
   have hg : Function.Injective g := by
-    simp only [g, AlgHom.coe_comp, AlgEquiv.coe_algHom]
+    simp only [g, AlgHom.coe_comp]
     exact Subtype.val_injective.comp ((ht.1.aevalEquiv.injective.comp (MvPolynomial.rename_injective _ hf)).comp
       hs.1.aevalEquiv.symm.injective)
   letI : Algebra A ℂ := g.toRingHom.toAlgebra

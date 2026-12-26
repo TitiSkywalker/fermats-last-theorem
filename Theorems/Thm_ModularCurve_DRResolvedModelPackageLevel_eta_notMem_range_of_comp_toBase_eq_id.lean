@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
-import Definitions.Def_AlgebraicCurve_RelCartier
-import P2M.Util
-import P2M.Sol.S_ModularCurve_DRResolvedModelPackageLevel_eta_notMem_range_of_comp_toBase_eq_id
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
+public import P2M.Sol.S_ModularCurve_DRResolvedModelPackageLevel_eta_notMem_range_of_comp_toBase_eq_id
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

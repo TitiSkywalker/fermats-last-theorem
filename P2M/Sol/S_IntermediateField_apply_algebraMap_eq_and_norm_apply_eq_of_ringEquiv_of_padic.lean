@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_apply_algebraMap_eq_and_norm_apply_eq_of_ringEquiv_of_padic
 set_option autoImplicit false
 
@@ -89,7 +95,7 @@ theorem padicInt_exists_pow_eq (q : ℕ) [Fact q.Prime] {m : ℕ} (hm : q.Coprim
   obtain ⟨z, hz, -⟩ := hensels_lemma hnorm
   refine ⟨z, ?_⟩
   rw [hP, map_sub, map_pow, Polynomial.aeval_X, Polynomial.aeval_C, sub_eq_zero] at hz
-  simpa using hz
+  exact hz
 
 theorem padicInt_norm_pow_sub_one_lt (q : ℕ) [Fact q.Prime] {u : ℤ_[q]} (hu : ‖u‖ = 1) :
     ‖u ^ (q - 1) - 1‖ < 1 := by

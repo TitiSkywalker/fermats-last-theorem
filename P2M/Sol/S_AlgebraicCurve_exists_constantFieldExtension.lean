@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_isSeparable
-import Theorems.Thm_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_isSeparable
+public import Theorems.Thm_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_constantFieldExtension
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def
@@ -18,7 +23,7 @@ namespace W4B
 theorem aeval_ofFinsupp_eq {R A : Type*} [CommRing R] [Ring A] [Algebra R A] (x : A)
     (l : ℕ →₀ R) : aeval x (⟨.ofCoeff l⟩ : R[X]) = Finsupp.linearCombination R (fun n : ℕ => x ^ n) l := by
   simp only [aeval_def, eval₂_eq_sum, Polynomial.sum_def, Finsupp.linearCombination_apply, Finsupp.sum,
-    support_ofFinsupp, coeff_ofFinsupp, AddMonoidAlgebra.coeff_ofCoeff]
+    support_ofFinsupp, coeff_ofFinsupp]
   refine Finset.sum_congr rfl fun n _ => ?_
   rw [Algebra.smul_def]
 
@@ -43,7 +48,7 @@ theorem transcendental_one_tmul {K₀ : Type*} [Field K₀] (K' : Type*) [Field 
   convert this using 1
   all_goals try rfl
   ext n
-  simp [Algebra.TensorProduct.tmul_pow]
+  simp
 
 theorem essFiniteType_of_fg {K F : Type*} [Field K] [Field F] [Algebra K F]
     (hfg : ∃ x : F, Transcendental K x ∧
@@ -238,7 +243,7 @@ theorem exists_constantFieldExtension_core (K₀ : Type u) (F₀ : Type v) (K' :
     (nonZeroDivisors K'[X]).map (aeval ((1 : K') ⊗ₜ[K₀] x) : K'[X] →ₐ[K'] K' ⊗[K₀] F₀)
   have hdisj : Disjoint ((⊥ : Ideal (K' ⊗[K₀] F₀)) : Set (K' ⊗[K₀] F₀)) S := by
     refine Set.disjoint_left.2 fun a ha hS => ?_
-    have ha0 : a = 0 := by simpa using ha
+    have ha0 : a = 0 := ha
     obtain ⟨p, hp, rfl⟩ := hS
     have : p = 0 := (transcendental_iff.1 hxA_tr) p ha0
     exact nonZeroDivisors.ne_zero hp this

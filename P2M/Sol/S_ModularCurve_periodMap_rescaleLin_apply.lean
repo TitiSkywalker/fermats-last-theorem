@@ -1,11 +1,13 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
-import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodMap_rescaleLin_apply
 
 set_option autoImplicit false
@@ -30,7 +32,7 @@ theorem diagMatInt_mul_eq {R M d : ℕ} [NeZero d] (h : CohCarrier.LevelLE R M �
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j
   · simp [Matrix.mul_apply, Fin.sum_univ_two]; ring
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]; ring
+  · simp [Matrix.mul_apply]; ring
   · simp [Matrix.mul_apply, Fin.sum_univ_two, Int.ediv_mul_cancel hdvd]
   · simp [Matrix.mul_apply, Fin.sum_univ_two]
 

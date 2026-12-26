@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Spec_hom_ext_of_forall_localization_atPrime
 
 set_option autoImplicit false
@@ -35,7 +41,7 @@ theorem app_germ_eq {X Z : Scheme.{u}} (f g : X ⟶ Z) (x : X)
   rw [Scheme.Hom.germ_stalkMap_assoc, Scheme.Hom.germ_stalkMap_assoc] at e
   rw [Scheme.stalkClosedPointTo_fromSpecStalk] at e
   simp only [← Category.assoc] at e
-  simpa only [Category.assoc] using (cancel_mono _).mp e
+  simpa only using (cancel_mono _).mp e
 
 theorem hom_ext_of_fromSpecStalk {X Z : Scheme.{u}} (f g : X ⟶ Z)
     (h : ∀ x : X, X.fromSpecStalk x ≫ f = X.fromSpecStalk x ≫ g) : f = g := by

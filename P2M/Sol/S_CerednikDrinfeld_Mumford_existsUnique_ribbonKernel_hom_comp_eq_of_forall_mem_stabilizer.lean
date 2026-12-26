@@ -1,13 +1,13 @@
-import Theorems.Thm_CerednikDrinfeld_Mumford_surjective_and_apply_eq_zero_iff_mem_closure_stabilizer_of_apply_eq_pathCycle
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_isTree
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import P2M.Util
+module
+public import Theorems.Thm_CerednikDrinfeld_Mumford_surjective_and_apply_eq_zero_iff_mem_closure_stabilizer_of_apply_eq_pathCycle
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_isTree
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
+public import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_existsUnique_ribbonKernel_hom_comp_eq_of_forall_mem_stabilizer
 
 set_option autoImplicit false
@@ -134,7 +134,7 @@ theorem solution
     have hx' := (hker x).1 hx
     refine (AddSubgroup.closure_le (K := f.ker)).2 ?_ hx'
     rintro _ ⟨g, hg, rfl⟩
-    simp only [Set.mem_iUnion, SetLike.mem_coe] at hg
+    simp only [Set.mem_iUnion] at hg
     obtain ⟨w, hw⟩ := hg
     show Additive.ofMul (Abelianization.of g) ∈ f.ker
     rw [AddMonoidHom.mem_ker, hf, hc w g hw]

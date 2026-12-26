@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_DedekindDomain_FiniteAdeleRing_BaseChange
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Theorems.Thm_AutomorphicForm_isArithBoundedGenuineCuspRealizable_of_isArithBoundedGenuineCuspRealizable_of_pos_of_pos
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_DedekindDomain_FiniteAdeleRing_BaseChange
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import Theorems.Thm_AutomorphicForm_isArithBoundedGenuineCuspRealizable_of_isArithBoundedGenuineCuspRealizable_of_pos_of_pos
+import all Mathlib.NumberTheory.NumberField.Completion.LiesOverInstances
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_isArithBoundedGenuineCuspRealizable_eq_comap_galRestrict
 
@@ -906,7 +912,7 @@ private theorem isKfSmooth_comp_sigmaGL2 (hφ : IsKfSmooth E φ) : IsKfSmooth E 
           (RightTranslationFn.mk φ : RightTranslationFn (AdelicGL2 (𝓞 E) E) ℂ) :
             Subgroup (finiteAdelicGL2Subgroup E)) : Set (finiteAdelicGL2Subgroup E)) := by
     ext k
-    simp only [SetLike.mem_coe, Set.mem_preimage, MulAction.mem_stabilizer_iff]
+    simp only [SetLike.mem_coe, MulAction.mem_stabilizer_iff]
     constructor
     · intro hk
       refine RightTranslationFn.ext fun y => ?_
@@ -936,7 +942,7 @@ private theorem exists_comp_sigmaGL2_ne_zero (hφ : ∃ g, φ g ≠ 0) : ∃ g, 
 private theorem unipotentGL2_algebraMap (k : E) :
     unipotentGL2 (algebraMap E (AdeleRing (𝓞 E) E) k) = globalPoints (𝓞 E) E (unipotentGL2 k) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [globalPoints, unipotentGL2]
+  fin_cases i <;> fin_cases j <;> simp [globalPoints]
 
 private theorem unipotent_integrand_vadd (hφ : ∀ (γ : GL (Fin 2) E) (g : AdelicGL2 (𝓞 E) E),
       φ (globalPoints (𝓞 E) E γ * g) = φ g) (h : AdelicGL2 (𝓞 E) E)
@@ -1336,7 +1342,7 @@ private theorem centralScalar_localUnit_mem_rowLevel {N : Ideal (𝓞 E)} (hN : 
 private theorem centralScalar_mul_comm (z : (AdeleRing (𝓞 E) E)ˣ) (h : AdelicGL2 (𝓞 E) E) :
     centralScalar (𝓞 E) E z * h = h * centralScalar (𝓞 E) E z := by
   ext i j
-  simp [centralScalar, Matrix.diagonal_mul, Matrix.mul_diagonal, mul_comm]
+  simp [centralScalar, Matrix.mul_diagonal, mul_comm]
 
 end CentralUnits
 

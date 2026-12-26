@@ -1,10 +1,13 @@
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_axis_continuation_globalPoints_mul_eq_of_mem_borelSubgroup_of_isIdeleClassChar
 
 set_option autoImplicit false
@@ -20,7 +23,7 @@ theorem ideleNorm_principal (u : Fˣ) :
     NumberField.TateGlobal.ideleNorm F (Units.map (algebraMap F (AdeleRing (𝓞 F) F) : F →* AdeleRing (𝓞 F) F) u)
       = 1 := by
   have hdet : Matrix.det !![(u : F), 0; 0, 1] ≠ 0 := by
-    simp [Matrix.det_fin_two]
+    simp
   have h := AutomorphicForm.ideleNorm_det_globalPoints (F := F) (Matrix.GeneralLinearGroup.mkOfDetNeZero _ hdet)
   convert h using 2
   apply Units.ext
@@ -29,7 +32,7 @@ theorem ideleNorm_principal (u : Fˣ) :
     Matrix.det ((globalPoints (𝓞 F) F (Matrix.GeneralLinearGroup.mkOfDetNeZero _ hdet) :
       Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)))
   rw [Matrix.det_fin_two]
-  simp [globalPoints_apply, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  simp [globalPoints_apply]
 
 theorem globalPoints_unipotentGL2 (ξ : F) :
     globalPoints (𝓞 F) F (unipotentGL2 ξ) = unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) ξ) := by
@@ -51,11 +54,11 @@ theorem weyl_unipotent_mul_borel (γ : GL (Fin 2) F) (hγ : (γ : Matrix (Fin 2)
   have ha : (γ : Matrix (Fin 2) (Fin 2) F) 0 0 ≠ 0 := by
     intro h0
     apply hδ
-    simp [Matrix.det_fin_two, h0]
+    simp [h0]
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hγ, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, hγ]
   field_simp
 
 end R4BorelInv
@@ -124,10 +127,10 @@ theorem solution
     have ha : (γ : Matrix (Fin 2) (Fin 2) F) 0 0 ≠ 0 := left_ne_zero_of_mul hdetγ
     have hd : (γ : Matrix (Fin 2) (Fin 2) F) 1 1 ≠ 0 := right_ne_zero_of_mul hdetγ
     have hδ : Matrix.det !![(γ : Matrix (Fin 2) (Fin 2) F) 1 1, 0; 0, (γ : Matrix (Fin 2) (Fin 2) F) 0 0] ≠ 0 := by
-      simp [Matrix.det_fin_two]; exact ⟨hd, ha⟩
+      simp; exact ⟨hd, ha⟩
     have hδB : Matrix.GeneralLinearGroup.mkOfDetNeZero _ hδ ∈ borelSubgroup F := by
       rw [mem_borelSubgroup_iff]
-      simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]
+      simp
 
     set a := (γ : Matrix (Fin 2) (Fin 2) F) 0 0 with ha_def
     set b := (γ : Matrix (Fin 2) (Fin 2) F) 0 1 with hb_def
@@ -179,5 +182,5 @@ theorem solution
     simp only [Pi.zero_apply]
     rw [hhalf z hz γ hγ g, sub_self]
   have h := han.eqOn_zero_of_preconnected_of_eventuallyEq_zero hOc h1O hev hs
-  simp only [Pi.zero_apply] at h
+  simp only at h
   exact sub_eq_zero.mp h

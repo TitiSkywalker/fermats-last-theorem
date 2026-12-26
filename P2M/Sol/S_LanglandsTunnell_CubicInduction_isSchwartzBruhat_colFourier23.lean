@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_tateFourier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_tateFourier
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isSchwartzBruhat_colFourier23
 
 set_option autoImplicit false
@@ -235,7 +240,7 @@ theorem isSchwartzBruhat_finset_sum {Y : Type*} [TopologicalSpace Y] {ι : Type*
     (hg : ∀ i ∈ s, IsSchwartzBruhat (g i)) : IsSchwartzBruhat (fun y => ∑ i ∈ s, g i y) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using (isSchwartzBruhat_zero' (Y := Y))
+  | empty => exact (isSchwartzBruhat_zero' (Y := Y))
   | insert a s ha ih =>
     have : (fun y => ∑ i ∈ insert a s, g i y) = fun y => g a y + ∑ i ∈ s, g i y := by
       funext y; rw [Finset.sum_insert ha]
@@ -316,7 +321,6 @@ theorem solution
         refine Finset.sum_congr rfl fun U hU => ?_
         rw [hpiece U hU]
         simp only [Fin.prod_univ_two, Fin.prod_univ_three, setCol23_apply, if_true, if_false,
-          show ((0 : Fin 3) = 0) = True from by decide,
           show ((1 : Fin 3) = 0) = False from by decide,
           show ((2 : Fin 3) = 0) = False from by decide,
           show ((0 : Fin 2) = 0) = True from by decide, show ((1 : Fin 2) = 0) = False from by decide]
@@ -324,7 +328,7 @@ theorem solution
       rw [hfun, integral_finsetSum]
       · refine Finset.sum_congr rfl fun U hU => ?_
         rw [integral_const_mul, transform_tensor v η, hG]
-        simp only [hT]
+        simp only
         ring
       · intro U hU
         exact (integrable_tensor_kernel v η hηlc _ _ (hχSB U 0 0) (hχSB U 1 0) (X 0 0) (X 1 0)).const_mul _
@@ -340,8 +344,7 @@ theorem solution
     have hGeq : G U = fun X : M => Φ (aU U) * ∏ i : Fin 2, ∏ k : Fin 3, g i k (X i k) := by
       funext X
       rw [hG, hg]
-      simp only [Fin.prod_univ_two, Fin.prod_univ_three, show ((0 : Fin 3) = 0) = True from by decide,
-          show ((1 : Fin 3) = 0) = False from by decide,
+      simp only [Fin.prod_univ_two, Fin.prod_univ_three, show ((1 : Fin 3) = 0) = False from by decide,
           show ((2 : Fin 3) = 0) = False from by decide, if_true, if_false]
       ring
     rw [hGeq]
@@ -370,12 +373,12 @@ theorem solution
           show ((0 : Fin 3) = 1) = False from by decide,
           show ((1 : Fin 3) = 1) = True from by decide,
           show ((2 : Fin 3) = 1) = False from by decide,
-          show ((0 : Fin 2) = 0) = True from by decide, show ((1 : Fin 2) = 0) = False from by decide]
+          show ((1 : Fin 2) = 0) = False from by decide]
         ring
       rw [hfun, integral_finsetSum]
       · refine Finset.sum_congr rfl fun U hU => ?_
         rw [integral_const_mul, transform_tensor v η, hG]
-        simp only [hT]
+        simp only
         ring
       · intro U hU
         exact (integrable_tensor_kernel v η hηlc _ _ (hχSB U 0 1) (hχSB U 1 1) (X 0 1) (X 1 1)).const_mul _
@@ -386,13 +389,12 @@ theorem solution
     have hgSB : ∀ i k, IsSchwartzBruhat (g i k) := by
       intro i k
       by_cases hk : k = 1
-      · rw [hg]; simp only [hk, if_true]; exact hTSB U i
+      · rw [hg]; simp only [hk]; exact hTSB U i
       · rw [hg]; simp only [hk, if_false]; exact hχSB U i k
     have hGeq : G U = fun X : M => Φ (aU U) * ∏ i : Fin 2, ∏ k : Fin 3, g i k (X i k) := by
       funext X
       rw [hG, hg]
       simp only [Fin.prod_univ_two, Fin.prod_univ_three, show ((0 : Fin 3) = 1) = False from by decide,
-          show ((1 : Fin 3) = 1) = True from by decide,
           show ((2 : Fin 3) = 1) = False from by decide, if_true, if_false]
       ring
     rw [hGeq]
@@ -420,13 +422,12 @@ theorem solution
         simp only [Fin.prod_univ_two, Fin.prod_univ_three, setCol23_apply, if_true, if_false,
           show ((0 : Fin 3) = 2) = False from by decide,
           show ((1 : Fin 3) = 2) = False from by decide,
-          show ((2 : Fin 3) = 2) = True from by decide,
           show ((0 : Fin 2) = 0) = True from by decide, show ((1 : Fin 2) = 0) = False from by decide]
         ring
       rw [hfun, integral_finsetSum]
       · refine Finset.sum_congr rfl fun U hU => ?_
         rw [integral_const_mul, transform_tensor v η, hG]
-        simp only [hT]
+        simp only
         ring
       · intro U hU
         exact (integrable_tensor_kernel v η hηlc _ _ (hχSB U 0 2) (hχSB U 1 2) (X 0 2) (X 1 2)).const_mul _
@@ -444,7 +445,7 @@ theorem solution
       rw [hG, hg]
       simp only [Fin.prod_univ_two, Fin.prod_univ_three, show ((0 : Fin 3) = 2) = False from by decide,
           show ((1 : Fin 3) = 2) = False from by decide,
-          show ((2 : Fin 3) = 2) = True from by decide, if_true, if_false]
+          if_true, if_false]
       ring
     rw [hGeq]
     exact isSchwartzBruhat_const_mul _ _ (isSchwartzBruhat_prod_entries v g hgSB)

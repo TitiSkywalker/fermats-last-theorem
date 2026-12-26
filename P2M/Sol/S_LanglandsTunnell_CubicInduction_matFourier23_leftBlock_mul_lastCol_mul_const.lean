@@ -1,10 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_matFourier23_leftBlock_mul_lastCol_mul_const
 
 set_option autoImplicit false

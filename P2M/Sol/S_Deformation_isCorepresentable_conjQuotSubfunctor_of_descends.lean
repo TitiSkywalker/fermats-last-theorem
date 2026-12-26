@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_Deformations_ConjQuotSubfunctor
-import Definitions.Def_Deformations_ClosedSubalgebra
-import Definitions.Def_Mathlib_CategoryTheory_Corepresentable
-import Theorems.Thm_Deformation_exists_weaklyInitial_elements_conjQuotSubfunctor
-import Theorems.Thm_Deformation_exists_cond_lift_traceAlgebra
-import Theorems.Thm_Deformation_hom_ext_of_mk_mapRepn_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Deformations_ConjQuotSubfunctor
+public import Definitions.Def_Deformations_ClosedSubalgebra
+public import Definitions.Def_Mathlib_CategoryTheory_Corepresentable
+public import Theorems.Thm_Deformation_exists_weaklyInitial_elements_conjQuotSubfunctor
+public import Theorems.Thm_Deformation_exists_cond_lift_traceAlgebra
+public import Theorems.Thm_Deformation_hom_ext_of_mk_mapRepn_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_isCorepresentable_conjQuotSubfunctor_of_descends
 
 p2m_open "CategoryTheory CategoryTheory.Limits"

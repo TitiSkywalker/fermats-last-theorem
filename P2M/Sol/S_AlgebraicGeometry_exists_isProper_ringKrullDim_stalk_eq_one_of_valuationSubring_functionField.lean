@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_algHom_away_apply_ratio_eq
-import Theorems.Thm_AlgebraicGeometry_exists_isProper_isOpenImmersion_range_eq_preimage_comp_eq_of_isProper
-import Theorems.Thm_Ideal_height_eq_one_of_ne_bot_of_forall_aeval_mem_imp_eq_zero_of_ringKrullDim_eq
-import Theorems.Thm_AlgebraicGeometry_topologicalKrullDim_eq_ringKrullDim_of_isAffineOpen_of_isIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_algHom_away_apply_ratio_eq
+public import Theorems.Thm_AlgebraicGeometry_exists_isProper_isOpenImmersion_range_eq_preimage_comp_eq_of_isProper
+public import Theorems.Thm_Ideal_height_eq_one_of_ne_bot_of_forall_aeval_mem_imp_eq_zero_of_ringKrullDim_eq
+public import Theorems.Thm_AlgebraicGeometry_topologicalKrullDim_eq_ringKrullDim_of_isAffineOpen_of_isIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isProper_ringKrullDim_stalk_eq_one_of_valuationSubring_functionField
 
 set_option autoImplicit false
@@ -77,7 +82,7 @@ lemma primeIdealOf_eq_comap_ev [IsLocalRing R] (u : Spec R ⟶ Z) {V : Z.Opens} 
     rw [← germ_stalkClosedPointIso_hom_assoc_helper R, Spec.map_comp, Scheme.Hom.comp_apply,
       Spec_stalkClosedPointIso, Scheme.fromSpecStalk_closedPoint, Spec.map_apply]
   rw [h2]
-  simp only [PrimeSpectrum.comap_asIdeal, ev, Ideal.comap_comap]
+  simp only [ev, Ideal.comap_comap]
   rfl
 
 lemma top_le_of_closedPoint_mem [IsLocalRing R] (u : Spec R ⟶ Z) (V : Z.Opens)
@@ -382,7 +387,7 @@ theorem main :
       rw [hφO, hφU]
       refine Fin.cases ?_ (fun i => ?_) j
       · simp [bO, bU]
-      · simp only [bO, bU, Fin.cons_succ]
+      · simp only [bU, Fin.cons_succ]
         exact (hg i).symm
     exact congrArg AlgHom.toRingHom hF
   have hsqP : CommSq (κ U hU hη ≫ gU) (Spec.map ιOK) (πP k d) (ℓ₀ ≫ p) :=

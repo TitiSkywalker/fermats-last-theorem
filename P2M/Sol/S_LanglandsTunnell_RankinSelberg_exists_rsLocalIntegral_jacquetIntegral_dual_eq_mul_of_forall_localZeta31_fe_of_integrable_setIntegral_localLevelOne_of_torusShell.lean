@@ -1,38 +1,30 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_HaarQuotient
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_rsLocalIntegral_finset_sum_translate_eq_sum_mul_rsLocalIntegral_of_le_localLevelOne
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_rsLocalIntegral_iotaGL_jacquetIntegral_eq_mul_integral_localZeta31
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_transposeInvN_mul_integral_integral_diagUnits2_eq_integral_upperUnipotent2_mul_of_mem_principalSeries2
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_modulus_det_mul_apply_antidiagonal_mul_transposeInvN_mem_principalSeries2
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_polynomial_forall_rsLocalIntegral_iotaGL_eq_of_forall_torusShell_localLevelOne_pow_eq_zero
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_polynomial_forall_rsLocalIntegral_dualWhittakerFn3_iotaGL_eq_of_forall_torusShell_transposeInvN_eq_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_localZeta31_fe_of_forall_localZeta31_fe
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_principalSeries2_mul_whittaker_iotaGL_diagUnits2_longWeyl3_eq_mul_of_forall_integral_localZeta31_eq_of_torusShell
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_mul_integral_transposeInvN_mul_whittaker_iotaGL_diagUnits2_longWeyl3_eq_of_forall_integral_localZeta31_dualWhittakerFn3_eq_of_torusShell
-import Theorems.Thm_Complex_forall_cpow_mul_eval_mul_eval_eq_and_exists_finset_forall_eq_mul_of_infinite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+public import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_rsLocalIntegral_finset_sum_translate_eq_sum_mul_rsLocalIntegral_of_le_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_rsLocalIntegral_iotaGL_jacquetIntegral_eq_mul_integral_localZeta31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_transposeInvN_mul_integral_integral_diagUnits2_eq_integral_upperUnipotent2_mul_of_mem_principalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_modulus_det_mul_apply_antidiagonal_mul_transposeInvN_mem_principalSeries2
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_polynomial_forall_rsLocalIntegral_iotaGL_eq_of_forall_torusShell_localLevelOne_pow_eq_zero
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_polynomial_forall_rsLocalIntegral_dualWhittakerFn3_iotaGL_eq_of_forall_torusShell_transposeInvN_eq_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_localZeta31_fe_of_forall_localZeta31_fe
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_principalSeries2_mul_whittaker_iotaGL_diagUnits2_longWeyl3_eq_mul_of_forall_integral_localZeta31_eq_of_torusShell
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_mul_integral_transposeInvN_mul_whittaker_iotaGL_diagUnits2_longWeyl3_eq_of_forall_integral_localZeta31_dualWhittakerFn3_eq_of_torusShell
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_rsLocalIntegral_jacquetIntegral_dual_eq_mul_of_forall_localZeta31_fe_of_integrable_setIntegral_localLevelOne_of_torusShell
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] AutomorphicForm.ArchDir.E.sizeOf_spec AutomorphicForm.ArchDir.H.sizeOf_spec AutomorphicForm.ArchDir.Fm.sizeOf_spec LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun
@@ -87,7 +79,7 @@ theorem weyl_mul_transposeInvN_unipotentGL2 {w₀p : GL (Fin 2) L}
   refine Units.ext ?_
   rw [Units.val_mul, Units.val_mul, coe_transposeInvN, coe_inv_unipotentGL2, hw₀p, unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 def tau : GL (Fin 2) A ≃* GL (Fin 2) A where
   toFun := transposeInvN (Fin 2)
@@ -230,7 +222,7 @@ theorem continuous_iotaGL : Continuous (iotaGL : G₂ → G₃) := by
     intro f hf
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [embedMat2] <;> first
+      simp <;> first
         | exact hf.matrix_elem _ _
         | exact continuous_const
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
@@ -394,7 +386,7 @@ theorem exists_avg_eq_sum (μ₂ : Measure G₂) [μ₂.IsHaarMeasure]
     exact hff' ((Set.mem_singleton_iff.mp hx).symm.trans (Set.mem_singleton_iff.mp hx'))
   have hcover : Kb = ⋃ f ∈ T, piece f := by
     ext k
-    simp only [Set.mem_iUnion, exists_prop]
+    simp only [Set.mem_iUnion]
     constructor
     · intro hk
       exact ⟨Φ k, hfin.mem_toFinset.mpr ⟨k, hk, rfl⟩, hk, rfl⟩
@@ -483,7 +475,7 @@ theorem smooth_of_mem_gl3CyclicSubspace
     · simp only [Pi.add_apply]
       rw [h₁ k (Subgroup.mem_inf.mp hk).1, h₂ k (Subgroup.mem_inf.mp hk).2]
   · rintro a f _ ⟨U, hU, h⟩
-    exact ⟨U, hU, fun k hk x => by simp only [Pi.smul_apply, smul_eq_mul]; rw [h k hk]⟩
+    exact ⟨U, hU, fun k hk x => by simp only [Pi.smul_apply]; rw [h k hk]⟩
 
 theorem avg_mem_gl3CyclicSubspace (μ₂ : Measure G₂) [μ₂.IsHaarMeasure]
     (hW₃sm : ∃ Uv : Subgroup G₃, IsOpen (Uv : Set G₃) ∧ ∀ k ∈ Uv, ∀ g : G₃, W₃ (g * k) = W₃ g) :
@@ -498,7 +490,7 @@ theorem avg_mem_gl3CyclicSubspace (μ₂ : Measure G₂) [μ₂.IsHaarMeasure]
   obtain ⟨k, _, rfl⟩ := hT f hf
   refine Submodule.subset_span ⟨iotaGL k * g₃, ?_⟩
   funext x
-  simp [gl3AmbientRightTranslate_apply, mul_assoc]
+  simp [mul_assoc]
 
 end Pair
 
@@ -576,7 +568,7 @@ theorem measurableSet_sph :
   have h : {u : (p.adicCompletion ℚ)ˣ | Valued.v (u : p.adicCompletion ℚ) = 1} =
       Units.val ⁻¹' Metric.sphere (0 : p.adicCompletion ℚ) 1 := by
     ext u
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, mem_sphere_zero_iff_norm]
+    simp only [Set.mem_preimage, mem_sphere_zero_iff_norm]
     exact val_eq_one_iff_norm_eq_one p _
   rw [h]
   exact ((IsUltrametricDist.isOpen_sphere (0 : p.adicCompletion ℚ) one_ne_zero).preimage
@@ -646,7 +638,7 @@ theorem jacquet_dual (ν : Measure (p.adicCompletion ℚ)) [ν.IsAddHaarMeasure]
   have hw₀sq : w₀p * w₀p = 1 := by
     refine Units.ext ?_
     rw [Units.val_mul, hw₀p, Units.val_one]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   have hw₀T : AutomorphicForm.transposeInvN (Fin 2) w₀p = w₀p := by
     refine Units.ext ?_
     have hinv : ((w₀p⁻¹ : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) =
@@ -738,12 +730,12 @@ theorem coe_transposeInv3_upperUnipotent3 (x y z : p.adicCompletion ℚ) :
   change (((upperUnipotent3 x y z)⁻¹ : LocalGL3 p) : Matrix (Fin 3) (Fin 3) (p.adicCompletion ℚ))ᵀ = _
   rw [hinv]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem longWeyl3_mul_self : (longWeyl3 : LocalGL3 p) * longWeyl3 = 1 := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem longWeyl3_inv : (longWeyl3 : LocalGL3 p)⁻¹ = longWeyl3 :=
   inv_eq_of_mul_eq_one_right longWeyl3_mul_self
@@ -1234,7 +1226,7 @@ theorem solution
     have h0 := (hT₂ (n, 0) hn2).1
     refine Eq.trans ?_ h0
     refine setIntegral_congr_fun (measurableSet_sph p) fun u _ => ?_
-    simp only [zpow_zero, one_mul, hVndef]
+    simp only [zpow_zero, one_mul]
     congr 1
     refine integral_congr_ae (Filter.Eventually.of_forall fun k' => ?_)
     simp only [map_mul, mul_assoc]
@@ -1266,7 +1258,7 @@ theorem solution
   have hJpt : ∀ g : GL (Fin 2) (p.adicCompletion ℚ),
       (∫ y, fD (w₀p * unipotentGL2 y * g) * (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹⁻¹ y ∂(selfDualHaarAt ℚ p)) = wfd g := by
     intro g
-    simp only [inv_inv, hwfddef, hwfdef, hfDdef]
+    simp only [inv_inv, hwfdef, hfDdef]
     exact jacquet_dual (selfDualHaarAt ℚ p) hw₀p g
   have hJ : (fun g : GL (Fin 2) (p.adicCompletion ℚ) => ∫ y, fD (w₀p * unipotentGL2 y * g) *
       (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹⁻¹ y ∂(selfDualHaarAt ℚ p)) = wfd := funext hJpt
@@ -1433,7 +1425,7 @@ theorem solution
     rw [e4]; ring
   have hSinf : {t : ℝ | (t : ℂ) ∈ {s : ℂ | σa < s.re ∧ s.re < σb}}.Infinite := by
     have : {t : ℝ | (t : ℂ) ∈ {s : ℂ | σa < s.re ∧ s.re < σb}} = Set.Ioo σa σb := by
-      ext t; simp [Complex.ofReal_re]
+      ext t; simp
     rw [this]; exact Set.Ioo_infinite hab
   have h5 := laurent_identity_of_infinite (p := p) P Pd m md (-(k 0) - k 1) (C 0 * C 1) {s : ℂ | σa < s.re ∧ s.re < σb}
     hSinf (fun s hs => h5strip s hs.1 hs.2)
@@ -1442,11 +1434,11 @@ theorem solution
     fun s hs => ?_, fun s => ?_⟩
   ·
     have h1 := (hK1Wd s hs).1
-    simpa only [hJpt, hwfddef, hwfdef] using h1
+    simpa only [hJpt, hwfdef] using h1
   ·
     have h1 := (hK1Wd s hs).1
-    have hB := hB10d s (by simpa only [hJpt, hwfddef, hwfdef] using h1)
-    simpa only [hwfdef] using hB
+    have hB := hB10d s (by simpa only [hJpt, hwfddef] using h1)
+    simpa only using hB
   ·
     have := h5 s
     rw [this]

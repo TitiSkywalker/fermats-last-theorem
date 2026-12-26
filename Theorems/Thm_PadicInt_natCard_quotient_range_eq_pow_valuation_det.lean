@@ -1,7 +1,13 @@
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.NumberTheory.Padics.PadicIntegers
-import P2M.Util
-import P2M.Sol.S_PadicInt_natCard_quotient_range_eq_pow_valuation_det
+module
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.NumberTheory.Padics.PadicIntegers
+public import P2M.Util
+public import P2M.Sol.S_PadicInt_natCard_quotient_range_eq_pow_valuation_det
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 theorem PadicInt.natCard_quotient_range_eq_pow_valuation_det (p : ℕ) [Fact p.Prime]

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_HilbertFunctor_exists_linearEquiv_baseChange_piece_map
 
 set_option autoImplicit false
@@ -78,7 +84,7 @@ theorem homogeneousComponent_mem_T (I : Ideal (MvPolynomial (Fin (n + 1)) A))
   · intro d
     simp
   · intro y z _ _ hy hz d
-    simpa [map_add] using Submodule.add_mem _ (hy d) (hz d)
+    simpa using Submodule.add_mem _ (hy d) (hz d)
   · intro g y _ hy d
     rw [smul_eq_mul, ← sum_homogeneousComponent g, Finset.sum_mul, map_sum]
     refine Submodule.sum_mem _ fun i _ => ?_
@@ -152,7 +158,7 @@ noncomputable def E : B ⊗[A] piece I d →ₗ[B] piece (I' (B := B) I) d :=
 
 theorem E_tmul (b : B) (p : SA (n := n) (A := A) d) :
     E (B := B) I d (b ⊗ₜ[A] Submodule.Quotient.mk p) = b • Submodule.Quotient.mk (gd (B := B) d p) := by
-  simp [E, LinearMap.liftBaseChange_tmul, gbar_mk]
+  simp [E, gbar_mk]
 
 noncomputable def v : (Fin (n + 1) →₀ ℕ) → B ⊗[A] piece I d := fun s =>
   if hs : s.degree = d then
@@ -183,7 +189,7 @@ theorem Psi'_map (p : MvPolynomial (Fin (n + 1)) A) (hp : p.IsHomogeneous d) :
   let w : (Fin (n + 1) →₀ ℕ) → SA (n := n) (A := A) d := fun s => ⟨monomial s (coeff s p), hw s⟩
   have hp_sum : (⟨p, hp⟩ : SA (n := n) (A := A) d) = ∑ s ∈ p.support, w s := by
     apply Subtype.ext
-    simp only [w, AddSubmonoidClass.coe_finsetSum]
+    simp only [AddSubmonoidClass.coe_finsetSum]
     exact p.as_sum
   have hmap : MvPolynomial.map (algebraMap A B) p =
       ∑ s ∈ p.support, monomial s (algebraMap A B (coeff s p)) := by
@@ -210,7 +216,7 @@ theorem Psi'_map_eq_zero (p : MvPolynomial (Fin (n + 1)) A) (hpI : p ∈ I) (hp 
   rw [Psi'_map I d p hp]
   have : (Submodule.Quotient.mk (⟨p, hp⟩ : SA (n := n) (A := A) d) : piece I d) = 0 := by
     rw [Submodule.Quotient.mk_eq_zero]
-    simpa using hpI
+    exact hpI
   rw [this, TensorProduct.tmul_zero]
 
 theorem T_le_ker : T n A B I d ≤ LinearMap.ker (Psi' (B := B) I d) := by
@@ -260,7 +266,7 @@ theorem E_Psi (hI : ∀ p ∈ I, ∀ d : ℕ, homogeneousComponent d p ∈ I) (z
     fun s => ⟨monomial s (coeff s (q : MvPolynomial (Fin (n + 1)) B)), hw s⟩
   have hq_sum : q = ∑ s ∈ (q : MvPolynomial (Fin (n + 1)) B).support, w s := by
     apply Subtype.ext
-    simp only [w, AddSubmonoidClass.coe_finsetSum]
+    simp only [AddSubmonoidClass.coe_finsetSum]
     exact (q : MvPolynomial (Fin (n + 1)) B).as_sum
   have hterm : ∀ s ∈ (q : MvPolynomial (Fin (n + 1)) B).support,
       E (B := B) I d (Psi' (B := B) I d (monomial s (coeff s (q : MvPolynomial (Fin (n + 1)) B)))) =

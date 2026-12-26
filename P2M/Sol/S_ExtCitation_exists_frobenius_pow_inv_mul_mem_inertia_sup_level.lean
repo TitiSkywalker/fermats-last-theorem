@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_Deformations_Frobenius
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_Deformations_Frobenius
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_exists_frobenius_pow_inv_mul_mem_inertia_sup_level
 
 set_option autoImplicit false
@@ -560,13 +566,13 @@ theorem mem_inertiaPullback_iff_nat (g : GG q) :
     rw [hmem]
     rw [ValuationSubring.inertiaSubgroup, MonoidHom.mem_ker] at hτ
     have := congrArg (fun φ => (φ : IsLocalRing.ResidueField ↥(padicPlace q) ≃+* _) x) hτ
-    simpa using this
+    exact this
   · intro h
     refine ⟨rD q g, ?_, rfl⟩
     rw [ValuationSubring.inertiaSubgroup, MonoidHom.mem_ker]
     apply RingEquiv.ext
     intro x
-    simpa using h x
+    exact h x
 
 theorem pow_smul_kbar (φ₀ : GG q) (hφ₀res : ∀ z : kbar q, φ₀ • z = z ^ q) (k : ℕ) (z : kbar q) :
     (φ₀ ^ k) • z = z ^ (q ^ k) := by

@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_OmegaTubes
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_v_apply_eq_mul_zpow_of_isUnit_of_mem_stdEdgeTube
-import Theorems.Thm_CerednikDrinfeld_Omega_sum_add_eq_zero_of_isUnit_of_forall_v_apply_eq_mul_zpow
-import Theorems.Thm_CerednikDrinfeld_Omega_v_apply_mul_inv_eq_mul_zpow_neg_sum_of_star
-import Theorems.Thm_CerednikDrinfeld_Omega_pmoebius_mem_affinoid_zero_of_smul_stdVertex_eq
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_adj_stdVertex_iff_eq_smul_of_uniformizer
-import Theorems.Thm_CerednikDrinfeld_Omega_natCard_dvd_of_isUnit_of_forall_apply_smul_eq_of_v_apply_eq_mul_zpow
-import Theorems.Thm_CerednikDrinfeld_Omega_affinoid_nonempty_of_exists_finset_cover
-import Theorems.Thm_CerednikDrinfeld_Omega_forall_exists_finset_v_sub_lt_pow_of_finite_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_OmegaTubes
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_v_apply_eq_mul_zpow_of_isUnit_of_mem_stdEdgeTube
+public import Theorems.Thm_CerednikDrinfeld_Omega_sum_add_eq_zero_of_isUnit_of_forall_v_apply_eq_mul_zpow
+public import Theorems.Thm_CerednikDrinfeld_Omega_v_apply_mul_inv_eq_mul_zpow_neg_sum_of_star
+public import Theorems.Thm_CerednikDrinfeld_Omega_pmoebius_mem_affinoid_zero_of_smul_stdVertex_eq
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_adj_stdVertex_iff_eq_smul_of_uniformizer
+public import Theorems.Thm_CerednikDrinfeld_Omega_natCard_dvd_of_isUnit_of_forall_apply_smul_eq_of_v_apply_eq_mul_zpow
+public import Theorems.Thm_CerednikDrinfeld_Omega_affinoid_nonempty_of_exists_finset_cover
+public import Theorems.Thm_CerednikDrinfeld_Omega_forall_exists_finset_v_sub_lt_pow_of_finite_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_natCard_dvd_of_v_apply_smul_eq_mul_zpow_of_forall_smul_eq
 
 set_option autoImplicit false
@@ -529,7 +534,7 @@ theorem det_scalarGL_mul (c : K₀ˣ) (g : GL (Fin 2) K₀) :
 theorem coe_sMat_zero_mul_nMat (π : K₀) (hπ : π ≠ 0) :
     ((sMat (0 : K₀) * nMat π hπ : GL (Fin 2) K₀) : Matrix (Fin 2) (Fin 2) K₀) = !![0, π; 1, 0] := by
   rw [Units.val_mul, coe_sMat, coe_nMat]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 omit [DecidableEq K] in
 theorem eq_of_sq_eq_sq {x y : Γ₀} (h : x ^ 2 = y ^ 2) : x = y := by
@@ -588,7 +593,7 @@ theorem iwahori {ϖ : R} (hϖ : Irreducible ϖ)
     simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.map_apply] at e00
     rw [hd, coe_sMat_zero_mul_nMat] at e00
     simp only [scalarGL_coe, Matrix.smul_apply, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-      smul_eq_mul, mul_one, mul_zero, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      smul_eq_mul, mul_one, mul_zero, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.empty_val'] at e00
     linear_combination e00
 
@@ -714,7 +719,7 @@ variable {K₀ : Type} [Field K₀]
 theorem sMat_zero_mul_self : (sMat (0 : K₀) * sMat 0 : GL (Fin 2) K₀) = 1 := by
   apply Units.ext
   rw [Units.val_mul, coe_sMat, Units.val_one]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 end TSDA
 
@@ -834,7 +839,7 @@ theorem solution
   have hmemH' : ∀ h' ∈ H', ∃ h ∈ H, h' = P⁻¹ * h * P := by
     intro h' hh'
     obtain ⟨h, hh, rfl⟩ := Subgroup.mem_map.1 hh'
-    exact ⟨h, hh, by rw [he]; simp [MulAut.conj_apply]⟩
+    exact ⟨h, hh, by rw [he]; simp⟩
   have hPv : P • v₀ = v₀ := by rw [hP, CerednikDrinfeld.BruhatTits.pgl_mk_smul]; exact hk0
   have hPd : P • (d • v₀) = y := by
     rw [hP, CerednikDrinfeld.BruhatTits.pgl_mk_smul, ← mul_smul]; exact hky

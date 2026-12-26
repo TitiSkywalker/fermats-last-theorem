@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_exists_uniformiser_padic
 
 set_option autoImplicit false

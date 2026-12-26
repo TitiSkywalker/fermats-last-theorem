@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_range_subset_of_isLocalRing_of_closedPoint_mem
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_range_subset_of_isLocalRing_of_closedPoint_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_forall_exists_algHom_lift_of_forall_exists_lift_of_isOpenImmersion_of_isAlgClosed
 
 set_option autoImplicit false
@@ -63,8 +68,8 @@ theorem solution
     rw [Spec.map_comp, hψ, Category.assoc, hgsch, hm'p]
   refine ⟨{ toRingHom := ψ.hom, commutes' := fun r => ?_ }, ?_⟩
   · have := congrArg (fun (F : CommRingCat.of R ⟶ CommRingCat.of T') => F.hom r) hψR
-    simpa using this
+    exact this
   · apply AlgHom.ext
     intro a
     have := congrArg (fun (F : CommRingCat.of (MvPolynomial (Fin n) R ⧸ I) ⟶ CommRingCat.of T) => F.hom a) hψp
-    simpa using this
+    exact this

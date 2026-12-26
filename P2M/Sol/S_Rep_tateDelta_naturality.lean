@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_tateDelta_naturality
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem solution {k G : Type u} [CommRing k] [Group G] [Fintype G]
       = Rep.tateδ₀ hY (Rep.tateH0Map τ.τ₃ (Submodule.Quotient.mk z))
     rw [Rep.tateH0Map_mk, Rep.tateδ₀_mk, Rep.tateδ₀_mk]
     have h1 := congrArg (fun ψ => ψ.hom ((groupCohomology.H0Iso X.X₃).inv z)) hδ
-    simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at h1
+    simp only [LinearMap.comp_apply] at h1
     change (groupCohomology.map (MonoidHom.id G) τ.τ₁ 1).hom
         ((groupCohomology.δ hX 0 1 rfl).hom ((groupCohomology.H0Iso X.X₃).inv z))
       = (groupCohomology.δ hY 0 1 rfl).hom ((groupCohomology.map (MonoidHom.id G) τ.τ₃ 0).hom ((groupCohomology.H0Iso X.X₃).inv z)) at h1

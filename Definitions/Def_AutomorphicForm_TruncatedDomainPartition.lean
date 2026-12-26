@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_FundamentalDomainVolume
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_FundamentalDomainVolume
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory Set ModularGroup UpperHalfPlane Filter
 open scoped MatrixGroups Modular Pointwise NNReal ENNReal Topology
@@ -31,7 +37,7 @@ private lemma divBand_subset_fd {Y₀ : ℝ} (hY : 1 ≤ Y₀) (j : ℕ) : divBa
     nlinarith
   refine ⟨?_, hre.le⟩
   calc (1 : ℝ) ≤ z.im ^ 2 := by nlinarith
-    _ ≤ z.re ^ 2 + z.im ^ 2 := by nlinarith [sq_nonneg z.re]
+    _ ≤ z.re ^ 2 + z.im ^ 2 := by linarith [sq_nonneg z.re]
     _ = Complex.normSq (z : ℂ) := by
         rw [Complex.normSq_apply, UpperHalfPlane.coe_re, UpperHalfPlane.coe_im]; ring
 
@@ -66,7 +72,7 @@ private lemma volume_divBand_ge {Y₀ : ℝ} (hY : 0 < Y₀) (j : ℕ) :
         (Set.Ioo (-(1 / 2) : ℝ) (1 / 2) ×ˢ Set.Ioo (Y₀ * 2 ^ j) (Y₀ * 2 ^ (j + 1))) := by
     ext w
     simp only [Set.mem_image, Set.mem_preimage, Complex.measurableEquivRealProd_apply,
-      Set.mem_prod, Set.mem_Ioo, divBand, Set.mem_setOf_eq]
+      Set.mem_prod, Set.mem_Ioo, Set.mem_setOf_eq]
     constructor
     · rintro ⟨z, ⟨hre, hlo, hhi⟩, rfl⟩
       rw [abs_lt] at hre
@@ -83,8 +89,7 @@ private lemma volume_divBand_ge {Y₀ : ℝ} (hY : 0 < Y₀) (j : ℕ) :
   have hbound : ∀ w ∈ obox,
       ENNReal.ofReal ((Y₀ * 2 ^ (j + 1))⁻¹ ^ 2) ≤ (((1 / ‖w.im‖₊) ^ 2 : ℝ≥0) : ℝ≥0∞) := by
     intro w hw
-    simp only [hobox, Set.mem_preimage, Complex.measurableEquivRealProd_apply, Set.mem_prod,
-      Set.mem_Ioo] at hw
+    simp only [hobox, Set.mem_preimage, Complex.measurableEquivRealProd_apply, Set.mem_Ioo] at hw
     have hwim : (0 : ℝ) < w.im := lt_trans (by positivity) hw.2.1
     rw [← ENNReal.ofReal_coe_nnreal]
     refine ENNReal.ofReal_le_ofReal ?_

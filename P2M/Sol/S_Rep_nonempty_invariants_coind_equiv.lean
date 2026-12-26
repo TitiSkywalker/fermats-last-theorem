@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_nonempty_invariants_coind_equiv
 
 set_option autoImplicit false
@@ -17,7 +23,7 @@ theorem solution {k G : Type} [CommRing k] [Group G] (H : Subgroup G) (N : Rep.{
       = ((f : Rep.coind H.subtype N) : G → N) 1 := by
     intro f x
     have := congrArg (fun φ : Rep.coind H.subtype N => (φ : G → N) 1) (f.2 x)
-    simpa [hact] using this
+    simpa using this
 
   have hval : ∀ f : (Rep.coind H.subtype N).ρ.invariants, ((f : Rep.coind H.subtype N) : G → N) 1 ∈ N.ρ.invariants := by
     intro f s

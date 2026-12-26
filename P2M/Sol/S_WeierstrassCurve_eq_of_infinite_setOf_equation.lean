@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_eq_of_infinite_setOf_equation
 
 set_option autoImplicit false
@@ -128,7 +134,7 @@ theorem WeierstrassCurve.eq_of_infinite_setOf_equation
     apply (hfin.biUnion (t := fun x => (fun y => (x, y)) '' {y : F | W.toAffine.Equation x y})
       (fun x _ => (ordinates_finite W x).image _)).subset
     rintro ⟨x, y⟩ ⟨hW, hV⟩
-    simp only [Set.mem_iUnion, Set.mem_image]
+    simp only [Set.mem_iUnion]
     exact ⟨x, ⟨(x, y), ⟨hW, hV⟩, rfl⟩, y, hW, rfl⟩
 
 theorem solution

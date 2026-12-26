@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_monic_aeval_eq_zero_map_residue_eq_pow_iff_residue_eq_of_injective
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ theorem baseChange_lmul_eq_zero_of_mem {a : A} (ha : a ∈ (maximalIdeal 𝒪).m
   · rintro _ ⟨r, hr, rfl⟩
     have h1 : Algebra.lmul 𝒪 A (algebraMap 𝒪 A r) = r • (1 : Module.End 𝒪 A) := by
       ext b
-      simp [Algebra.smul_def]
+      simp
     rw [h1, LinearMap.baseChange_smul, LinearMap.baseChange_one, ← algebraMap_smul (ResidueField 𝒪) r,
       ResidueField.algebraMap_eq, (IsLocalRing.residue_eq_zero_iff r).mpr hr, zero_smul]
   · show (Algebra.lmul 𝒪 A 0).baseChange (ResidueField 𝒪) = 0
@@ -80,7 +86,7 @@ theorem exists_monic_aeval_eq_zero_map_residue_eq_pow
   have hkey : (Algebra.lmul 𝒪 A m).baseChange (ResidueField 𝒪) = f.baseChange (ResidueField 𝒪) - (residue 𝒪 c₀) • 1 := by
     have h1 : Algebra.lmul 𝒪 A (algebraMap 𝒪 A c₀) = c₀ • (1 : Module.End 𝒪 A) := by
       ext b
-      simp [Algebra.smul_def]
+      simp
     rw [hm, map_sub, LinearMap.baseChange_sub, hf, h1, LinearMap.baseChange_smul, LinearMap.baseChange_one,
       ← algebraMap_smul (ResidueField 𝒪) c₀, ResidueField.algebraMap_eq]
   have hchar : (f.baseChange (ResidueField 𝒪) - (residue 𝒪 c₀) • 1).charpoly = X ^ Module.finrank (ResidueField 𝒪) (ResidueField 𝒪 ⊗[𝒪] A) := by

@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_AdelicBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_adelicGLHaar_image2_unipotentGL2_mul_mul_le_of_isCompact
 
 set_option autoImplicit false
@@ -76,18 +82,18 @@ private theorem r1_norm_conj_unipotentGL2_sub_one_apply_le {L : Type*} [NormedFi
   fin_cases i <;> fin_cases j
   · show ‖(g : Matrix (Fin 2) (Fin 2) L) 1 1‖ * ‖(g : Matrix (Fin 2) (Fin 2) L) 1 0‖
       ≤ ‖(g : Matrix (Fin 2) (Fin 2) L) 1 0‖ ^ 2 + ‖(g : Matrix (Fin 2) (Fin 2) L) 1 1‖ ^ 2
-    nlinarith [hA, hB, hC]
+    linarith [hA, hB, hC]
   · show ‖(g : Matrix (Fin 2) (Fin 2) L) 1 1‖ * ‖(g : Matrix (Fin 2) (Fin 2) L) 1 1‖
       ≤ ‖(g : Matrix (Fin 2) (Fin 2) L) 1 0‖ ^ 2 + ‖(g : Matrix (Fin 2) (Fin 2) L) 1 1‖ ^ 2
-    nlinarith [hA, hB, hC]
+    linarith [hA, hB, hC]
   · show ‖-(g : Matrix (Fin 2) (Fin 2) L) 1 0‖ * ‖(g : Matrix (Fin 2) (Fin 2) L) 1 0‖
       ≤ ‖(g : Matrix (Fin 2) (Fin 2) L) 1 0‖ ^ 2 + ‖(g : Matrix (Fin 2) (Fin 2) L) 1 1‖ ^ 2
     rw [norm_neg]
-    nlinarith [hA, hB, hC]
+    linarith [hA, hB, hC]
   · show ‖-(g : Matrix (Fin 2) (Fin 2) L) 1 0‖ * ‖(g : Matrix (Fin 2) (Fin 2) L) 1 1‖
       ≤ ‖(g : Matrix (Fin 2) (Fin 2) L) 1 0‖ ^ 2 + ‖(g : Matrix (Fin 2) (Fin 2) L) 1 1‖ ^ 2
     rw [norm_neg]
-    nlinarith [hA, hB, hC]
+    linarith [hA, hB, hC]
 
 private theorem r1_norm_conj_unipotentGL2_apply_le {L : Type*} [NormedField L]
     (g : GL (Fin 2) L) (t : L) {c r : ℝ} (hc : 0 < c) (hr : 0 ≤ r) (hcg : c ≤ localHeight g) (ht : ‖t‖ ≤ r) (i j : Fin 2) :

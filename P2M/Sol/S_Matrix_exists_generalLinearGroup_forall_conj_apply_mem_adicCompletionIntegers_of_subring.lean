@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_generalLinearGroup_forall_conj_apply_mem_adicCompletionIntegers_of_subring
 
 set_option autoImplicit false
@@ -58,7 +62,7 @@ theorem exists_isUnit_conj_integral
     rintro _ ⟨x, hx, i, rfl⟩
     have hcol : x.mulVec (Pi.single i 1) = ∑ j, x j i • (Pi.single j (1 : K) : Fin 2 → K) := by
       ext k
-      simp [Matrix.mulVec, dotProduct, Pi.single_apply, Finset.sum_apply]
+      simp [Matrix.mulVec, Pi.single_apply, Finset.sum_apply]
     rw [hcol]
     refine Submodule.sum_mem _ fun j _ => ?_
     obtain ⟨r, hr⟩ := hbdd x hx j i
@@ -115,7 +119,7 @@ theorem exists_isUnit_conj_integral
       intro y hy
       have : y = ∑ i, (b.repr ⟨y, hy⟩ i) • col i := by
         have h := congrArg (fun z : L => (z : Fin 2 → K)) (b.sum_repr ⟨y, hy⟩).symm
-        simp only [Submodule.coe_sum, Submodule.coe_smul] at h
+        simp only [Submodule.coe_sum] at h
         exact h
       rw [this]
       refine Submodule.sum_mem _ fun i _ => ?_
@@ -146,10 +150,10 @@ theorem exists_isUnit_conj_integral
     ext i' j'
     have hrepr := congrArg (fun z : L => (z : Fin 2 → K) i')
       (b.sum_repr ⟨x.mulVec (col (e.symm j')), hstab x hx _ (b (e.symm j')).2⟩)
-    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply] at hrepr
+    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply] at hrepr
 
     have hl : (x * h) i' j' = (x.mulVec (col (e.symm j'))) i' := by
-      simp [Matrix.mul_apply, Matrix.mulVec, dotProduct, h]
+      simp [Matrix.mul_apply, Matrix.mulVec, h]
     rw [hl, ← hrepr, Matrix.mul_apply]
     rw [← Equiv.sum_comp e.symm]
     refine Finset.sum_congr rfl fun k _ => ?_
@@ -209,5 +213,4 @@ theorem solution
     (hbdd : ∃ d : v.adicCompletion ℚ, d ≠ 0 ∧ ∀ x ∈ O, ∀ i j, d * x i j ∈ v.adicCompletionIntegers ℚ) :
     ∃ h : GL (Fin 2) (v.adicCompletion ℚ), ∀ x ∈ O, ∀ i j,
       (((h⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) * x *
-        (h : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ))) i j ∈ v.adicCompletionIntegers ℚ := by
-  exact Ws50W2a.exists_generalLinearGroup_forall_conj_apply_mem_adicCompletionIntegers_of_subring v O hsmul hbdd
+        (h : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ))) i j ∈ v.adicCompletionIntegers ℚ := Ws50W2a.exists_generalLinearGroup_forall_conj_apply_mem_adicCompletionIntegers_of_subring v O hsmul hbdd

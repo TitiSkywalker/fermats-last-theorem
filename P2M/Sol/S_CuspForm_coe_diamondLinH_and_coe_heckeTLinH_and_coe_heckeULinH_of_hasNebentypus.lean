@@ -1,9 +1,14 @@
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Theorems.Thm_CuspForm_stableD
-import Theorems.Thm_CuspForm_stableU
-import Theorems.Thm_CuspForm_stableT
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Theorems.Thm_CuspForm_stableD
+public import Theorems.Thm_CuspForm_stableU
+public import Theorems.Thm_CuspForm_stableT
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_coe_diamondLinH_and_coe_heckeTLinH_and_coe_heckeULinH_of_hasNebentypus
 
 set_option autoImplicit false

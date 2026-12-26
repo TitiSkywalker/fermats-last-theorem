@@ -1,7 +1,13 @@
-import Definitions.Def_HaarQuotient
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import P2M.Util
-import P2M.Sol.S_RSCarrier_rsLocalIntegral_comp_mul_right_eq_mul_rsLocalIntegral_of_map_mul_right_eq
+module
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import P2M.Util
+public import P2M.Sol.S_RSCarrier_rsLocalIntegral_comp_mul_right_eq_mul_rsLocalIntegral_of_map_mul_right_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory
 

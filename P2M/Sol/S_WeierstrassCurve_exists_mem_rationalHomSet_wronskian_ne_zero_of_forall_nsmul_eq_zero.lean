@@ -1,23 +1,21 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_DualIsogenyAPI
-import Theorems.Thm_WeierstrassCurve_exists_xCoord_rep_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_natDegree_lt_of_xCoord_rep
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_comp_eq_of_ker_le_of_xCoord_expand
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_exists_isDualPair_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_comp_self_add_char_mul_sq_smul_id_eq_zero
-import Theorems.Thm_WeierstrassCurve_j_pow_q_sq_eq_j_of_forall_q_zsmul_eq_zero
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
-import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
-import Theorems.Thm_WeierstrassCurve_natDegree_Phi_sub_C_mul_PsiSq
-import Theorems.Thm_Polynomial_isCoprime_and_wronskian_ne_zero_comp_of_wronskian_ne_zero
-import Theorems.Thm_WeierstrassCurve_exists_addEquiv_point_variableChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_DualIsogenyAPI
+public import Theorems.Thm_WeierstrassCurve_exists_xCoord_rep_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_natDegree_lt_of_xCoord_rep
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_comp_eq_of_ker_le_of_xCoord_expand
+public import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_exists_isDualPair_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_comp_self_add_char_mul_sq_smul_id_eq_zero
+public import Theorems.Thm_WeierstrassCurve_natDegree_Phi_sub_C_mul_PsiSq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_mem_rationalHomSet_wronskian_ne_zero_of_forall_nsmul_eq_zero
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions
 attribute [-instance] WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral
@@ -104,11 +102,11 @@ theorem mapPt_iterateFrobenius_mem_rationalHomSet (W : WeierstrassCurve κ) (n :
   right
   refine ⟨C (X ^ p ^ n), 1, X ^ p ^ n, 1, ∅, Set.finite_empty, fun x y h _ => ?_⟩
   have e0 : WeierstrassCurve.evalEvalBC (F := κ) κ (1 : κ[X][Y]) x y = 1 := by
-    simp [WeierstrassCurve.evalEvalBC, Polynomial.evalEval]
+    simp [WeierstrassCurve.evalEvalBC]
   have e1 : WeierstrassCurve.evalEvalBC (F := κ) κ (C (X ^ p ^ n) : κ[X][Y]) x y = x ^ p ^ n := by
     simp [WeierstrassCurve.evalEvalBC, Polynomial.evalEval]
   have e2 : WeierstrassCurve.evalEvalBC (F := κ) κ (X ^ p ^ n : κ[X][Y]) x y = y ^ p ^ n := by
-    simp [WeierstrassCurve.evalEvalBC, Polynomial.evalEval]
+    simp [WeierstrassCurve.evalEvalBC]
   refine ⟨by rw [e0]; exact one_ne_zero, by rw [e0]; exact one_ne_zero, ?_⟩
   have hP : mapPt W (iterateFrobenius κ p n) (.some x y h) = .some (x ^ p ^ n) (y ^ p ^ n)
       ((WeierstrassCurve.Affine.map_nonsingular W (iterateFrobenius κ p n).injective x y).mpr h) := by
@@ -259,7 +257,7 @@ theorem finite_setOf_equation (W : WeierstrassCurve F) (x : k) :
     (WeierstrassCurve.Affine.monic_polynomial.map _).ne_zero
   refine (Polynomial.finite_setOf_isRoot hne).subset ?_
   intro y hy
-  simp only [Set.mem_setOf_eq, IsRoot.def, map_evalRingHom_eval]
+  simp only [IsRoot.def, map_evalRingHom_eval]
   exact hy
 
 omit [DecidableEq k] in
@@ -276,11 +274,11 @@ theorem finite_not_good (W : WeierstrassCurve F) {B : Set k} (hB : B.Finite) :
     rfl
   refine hfin.subset ?_
   intro P hP
-  simp only [Set.mem_setOf_eq, Good, not_exists, not_and, not_not] at hP
+  simp only [Good, not_exists, not_and, not_not] at hP
   rcases P with _ | ⟨x, y, h⟩
   · exact Set.mem_insert _ _
   · refine Set.mem_insert_of_mem _ ?_
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion]
     exact ⟨x, hP x y h rfl, y, h.left, h, rfl⟩
 
 theorem finite_ker {W₁ W₂ : WeierstrassCurve F}
@@ -322,7 +320,7 @@ theorem noTorsion_of_hom [IsAlgClosed k] {W₁ W₂ : WeierstrassCurve F} [W₁.
     exact hKfin.preimage (hinj.mono (Set.subset_univ _))
   have hKeq : K = S := Set.eq_of_subset_of_ncard_le hKS hle hSfin
   have hQS : Q ∈ S := by
-    simp only [hS, Set.mem_setOf_eq, map_nsmul]
+    simp only [hS, map_nsmul]
     exact hP
   rw [← hKeq] at hQS
   exact hQS
@@ -670,7 +668,7 @@ theorem xrep_pow_mul_nsmul (X : WeierstrassCurve κ) [X.IsElliptic]
     have hn0 : n ≠ 0 := by rintro rfl; exact hn Nat.cast_zero
     refine ⟨X.Φ n, X.ΨSq n, B, WeierstrassCurve.isCoprime_Phi_PsiSq X n, natDegree_Phi_pos X hn0,
       wronskian_Phi_PsiSq_ne_zero p X hn, hB, ?_⟩
-    simpa only [pow_zero, one_mul, mul_zero] using hrep
+    simpa only [pow_zero, one_mul] using hrep
   | succ k ih =>
     obtain ⟨U, V, B, hcUV, hUV, hwUV, hB, hrep⟩ := ih
     obtain ⟨b, d, hd0, hrepp⟩ := xrep_char_smul p X hss
@@ -808,7 +806,7 @@ theorem exists_hom_of_variableChange (p : ℕ) (V V' : WeierstrassCurve κ) (γ 
     refine ⟨C (C ((↑γ.u⁻¹ : κ) ^ 2) * (X - C γ.r)), 1,
       C (C ((↑γ.u⁻¹ : κ) ^ 3)) * (Y - C (C γ.s * X) + C (C (γ.s * γ.r - γ.t))), 1, ∅,
       Set.finite_empty, fun x y h _ => ?_⟩
-    have e0 : evalEvalBC (F := κ) κ (1 : κ[X][Y]) x y = 1 := by simp [evalEvalBC, Polynomial.evalEval]
+    have e0 : evalEvalBC (F := κ) κ (1 : κ[X][Y]) x y = 1 := by simp [evalEvalBC]
     have e1 : evalEvalBC (F := κ) κ (C (C ((↑γ.u⁻¹ : κ) ^ 2) * (X - C γ.r)) : κ[X][Y]) x y =
         (↑γ.u⁻¹ : κ) ^ 2 * (x - γ.r) := by
       simp [evalEvalBC, Polynomial.evalEval]
@@ -822,7 +820,7 @@ theorem exists_hom_of_variableChange (p : ℕ) (V V' : WeierstrassCurve κ) (γ 
   · intro x y h _
     obtain ⟨h', hP⟩ := he x y h
     refine ⟨_, _, h', hP, ?_⟩
-    simp only [pow_zero, pow_one, eval_C, eval_mul, eval_add, eval_X, mul_one]
+    simp only [pow_zero, eval_C, eval_mul, eval_add, eval_X, mul_one]
     ring
 
 end Aux
@@ -856,7 +854,7 @@ theorem strip (X₀ W : WeierstrassCurve κ) [X₀.IsElliptic] [W.IsElliptic]
   have hFr0 : mapPt W σ ≠ 0 := by
     intro h0
     have := congrArg (fun f => f (.some 0 y₀ hy₀)) h0
-    simp only [mapPt_some, AddMonoidHom.zero_apply] at this
+    simp only [AddMonoidHom.zero_apply] at this
     exact WeierstrassCurve.Affine.Point.some_ne_zero _ this
   have hwX : wronskian (X : κ[X]) 1 ≠ 0 := by
     rw [wronskian, derivative_one, derivative_X, mul_zero, one_mul, zero_sub]
@@ -924,7 +922,7 @@ theorem main (X₀ W : WeierstrassCurve κ) [X₀.IsElliptic] [W.IsElliptic]
   have hααP : ∀ P : Pt X₀, α (α P) = -((p * m.natAbs ^ 2 : ℕ) • P) := by
     intro P
     have h1 := congrArg (fun f => f P) hαα
-    simp only [AddMonoidHom.add_apply, AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.smul_apply,
+    simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.smul_apply,
       AddMonoidHom.id_apply, AddMonoidHom.zero_apply] at h1
     rw [eq_neg_iff_add_eq_zero, ← h1, ← natCast_zsmul]
     congr 2

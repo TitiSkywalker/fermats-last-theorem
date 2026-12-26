@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.Convex.Basic
-import P2M.Util
-import P2M.Sol.S_Complex_exists_forall_ne_zero_re_gt_of_differentiableOn_of_exists_ne_zero
+module
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import P2M.Util
+public import P2M.Sol.S_Complex_exists_forall_ne_zero_re_gt_of_differentiableOn_of_exists_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Complex.exists_forall_ne_zero_re_gt_of_differentiableOn_of_exists_ne_zero
     {ι : Type} (t : Finset ι) (f : ι → ℂ → ℂ) (σ : ℝ)

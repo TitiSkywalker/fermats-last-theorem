@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_AlgebraicCurve_exists_level_mem_functionField_of_iso_pullback_of_isAlgebraic_min
-import Theorems.Thm_AlgebraicCurve_flat_fst_and_forall_isPrime_eq_comap_maximalIdeal_of_isPullback_of_ringEquiv_adicCompletion_stalk_min
-import Theorems.Thm_AlgebraicCurve_isNoetherianRing_stalk_and_two_le_ringKrullDim_and_exists_eq_mul_pow_of_isPullback_of_ringEquiv_adicCompletion_stalk_min
-import Theorems.Thm_AlgebraicCurve_forall_exists_not_isUnit_sub_germ_and_maximalIdeal_le_map_sup_span_of_isPullback_of_ringEquiv_adicCompletion_stalk_min
-import Theorems.Thm_IsLocalRing_exists_ringEquiv_adicCompletion_uvCrossingModel_of_isLocalHom_of_layer
-import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow
-import Theorems.Thm_IsIntegrallyClosed_isDomain_and_isIntegrallyClosed_of_flat_of_isLocalHom
-import Theorems.Thm_IsLocalRing_mem_range_algebraMap_of_flat_of_isLocalHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_AlgebraicCurve_exists_level_mem_functionField_of_iso_pullback_of_isAlgebraic_min
+public import Theorems.Thm_AlgebraicCurve_flat_fst_and_forall_isPrime_eq_comap_maximalIdeal_of_isPullback_of_ringEquiv_adicCompletion_stalk_min
+public import Theorems.Thm_AlgebraicCurve_isNoetherianRing_stalk_and_two_le_ringKrullDim_and_exists_eq_mul_pow_of_isPullback_of_ringEquiv_adicCompletion_stalk_min
+public import Theorems.Thm_AlgebraicCurve_forall_exists_not_isUnit_sub_germ_and_maximalIdeal_le_map_sup_span_of_isPullback_of_ringEquiv_adicCompletion_stalk_min
+public import Theorems.Thm_IsLocalRing_exists_ringEquiv_adicCompletion_uvCrossingModel_of_isLocalHom_of_layer
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow
+public import Theorems.Thm_IsIntegrallyClosed_isDomain_and_isIntegrallyClosed_of_flat_of_isLocalHom
+public import Theorems.Thm_IsLocalRing_mem_range_algebraMap_of_flat_of_isLocalHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isIntegrallyClosed_stalk_pullback_of_ringEquiv_adicCompletion_stalk_of_isDiscreteValuationRing
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue instTopologicallyFGOfFiniteType
 attribute [-simp] AlgebraicCurve.ConstantReduction.toRegularProlongation_residue AlgebraicCurve.RegularProlongation.mk.sizeOf_spec AlgebraicCurve.ConstantReduction.toRegularProlongation_integers AlgebraicCurve.RegularProlongation.mk.injEq
@@ -32,12 +36,12 @@ theorem isUnit_germ_appTop_iff {R : Type} [CommRing R] {X : Scheme.{0}}
         ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a)) := by
     have h := Scheme.Hom.germ_stalkMap f ⊤ y trivial
     have h' := congrArg (fun g => g.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a)) h
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h'
+    simp only [RingHom.comp_apply] at h'
     exact h'.symm
   have h2 : ((Spec (CommRingCat.of R)).presheaf.germ ⊤ (f.base y) trivial).hom
       ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a) = (StructureSheaf.toStalk R (f.base y)).hom a := by
     have h := congrArg (fun g => g.hom a) (StructureSheaf.algebraMap_germ (R := R) ⊤ (f.base y) trivial)
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h
+    simp only [CommRingCat.hom_comp] at h
     rw [Scheme.ΓSpecIso_inv]
     exact h
   rw [h1, h2]
@@ -306,7 +310,7 @@ theorem solution
     change (X₁.presheaf.stalkSpecializes ((genericPoint_spec X₁).specializes (Set.mem_univ _)) ≫
       X₁.presheaf.stalkSpecializes (specializes_of_eq hgen)).hom r = _
     rw [TopCat.Presheaf.stalkSpecializes_comp]
-  have hu0 : t = θ (u 0) := by have h__af := hu 0; simp [fam] at h__af; exact h__af
+  have hu0 : t = θ (u 0) := by have h__af := hu 0; simp at h__af; exact h__af
   have hcoeff : ∀ i : ℕ, algebraMap (X.presheaf.stalk y) X.functionField (q.coeff i) ∈
       (algebraMap X₁.functionField X.functionField).range := by
     intro i

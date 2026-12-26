@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_TwistedNormClasses
-import Theorems.Thm_LT_TwistedNorm_setOf_exists_mem_center_subset_and_exists_and_eq_iff_of_diagonal
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_TwistedNormClasses
+public import Theorems.Thm_LT_TwistedNorm_setOf_exists_mem_center_subset_and_exists_and_eq_iff_of_diagonal
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_finite_sep_exists_apply_inv_mul_globalPoints_mul_sigmaAdelicAct_ne_zero_of_diagonal_of_hasCompactSupport
 attribute [-instance] NumberField.AdelicHaar.locallyCompactSpace_adeleRing NumberField.AdelicHaar.finite_residueField_adicCompletionIntegers NumberField.AdelicHaar.locallyCompactSpace_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_finiteAdeleRing NumberField.AdelicHaar.compactSpace_adicCompletionIntegers NumberField.AdelicHaar.t2Space_finiteAdeleRing NumberField.AdelicHaar.t2Space_matrix_adeleRing NumberField.AdelicHaar.t2Space_adeleRing NumberField.AdelicHaar.fact_isOpen_adicCompletionIntegers NumberField.AdelicHaar.t2Space_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_matrix_adeleRing NumberField.AdelicHaar.t2Space_infiniteAdeleRing NumberField.AdelicHaar.properSpace_adicCompletion
 
@@ -60,7 +65,7 @@ theorem val_sigmaPartialNorm_diagonal (σ : L ≃ₐ[F] L) (t : GL (Fin 2) L)
       Matrix.diagonal fun i => ∏ k ∈ Finset.range r, (σ ^ k) ((t : Matrix (Fin 2) (Fin 2) L) i i) := by
   induction r with
   | zero =>
-      simp only [sigmaPartialNorm_zero, Units.val_one, Finset.range_zero, Finset.prod_empty]
+      simp only [Units.val_one, Finset.range_zero, Finset.prod_empty]
       exact Matrix.diagonal_one.symm
   | succ r ih =>
       have ht : (t : Matrix (Fin 2) (Fin 2) L) = Matrix.diagonal fun i => (t : Matrix (Fin 2) (Fin 2) L) i i :=
@@ -146,8 +151,7 @@ theorem sigmaAdelicAct_centralScalar (z : (AdeleRing (𝓞 L) L)ˣ) :
     AutomorphicForm.sigmaAdelicAct K L D σ (AutomorphicForm.centralScalar (𝓞 L) L z) =
       AutomorphicForm.centralScalar (𝓞 L) L (actU K L D σ z) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [AutomorphicForm.sigmaAdelicAct, AutomorphicForm.centralScalar,
-    Matrix.GeneralLinearGroup.map_apply]
+  simp only [AutomorphicForm.sigmaAdelicAct, Matrix.GeneralLinearGroup.map_apply]
   change ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom)
       (Matrix.scalar (Fin 2) (z : AdeleRing (𝓞 L) L) i j) =
     Matrix.scalar (Fin 2) (((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom) (z : AdeleRing (𝓞 L) L)) i j

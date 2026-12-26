@@ -1,20 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardChartSections
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardChartSections
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
 
-import Definitions.Def_ModularCurve_ModularUnit
-import P2M.Util
+public import Definitions.Def_ModularCurve_ModularUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_image_range_eq_range_of_geometric_specialFibre_twoChartModel_x1_mul
 
 set_option autoImplicit false
@@ -109,7 +113,7 @@ theorem solution
   have hT₁c : IsClosed T₁ := (j₁.isClosedEmbedding.isClosed_range).preimage π.continuous
   have hT₂c : IsClosed T₂ := (j₂.isClosedEmbedding.isClosed_range).preimage π.continuous
   have hTcov : T₁ ∪ T₂ = Set.univ := by
-    ext z; simp only [Set.mem_union, Set.mem_preimage, Set.mem_univ, iff_true, hT₁, hT₂]; exact hcover₀ _
+    ext z; simp only [Set.mem_union, Set.mem_preimage, Set.mem_univ, iff_true, hT₁]; exact hcover₀ _
 
   have hQ : IsPullback (pullback.snd j₂ π ≫ pullback.snd (ModularCurve.TwoChart.modelTo A (↥K) j) (Spec.map (CommRingCat.ofHom (ι₀.comp ((algebraMap (IsLocalRing.ResidueField A) (AlgebraicClosure (IsLocalRing.ResidueField A))).comp (IsLocalRing.residue A)))))) (pullback.fst j₂ π)
       (Spec.map (CommRingCat.ofHom ι₀)) d₂ := by

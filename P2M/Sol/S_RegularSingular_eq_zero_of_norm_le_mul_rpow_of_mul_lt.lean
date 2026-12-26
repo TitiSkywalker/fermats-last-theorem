@@ -1,9 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Analysis.ODE.Gronwall
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Analysis.ODE.Gronwall
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RegularSingular_eq_zero_of_norm_le_mul_rpow_of_mul_lt
 
 set_option autoImplicit false
@@ -87,8 +92,7 @@ theorem solution
     have hderiv : ∀ u ∈ Set.Icc (0 : ℝ) (Real.log (y / η)),
         HasDerivAt (fun u => F (η * Real.exp u)) ((η * Real.exp u) • F' (η * Real.exp u)) u := by
       intro u hu
-      have h1 : HasDerivAt (fun u => η * Real.exp u) (η * Real.exp u) u := by
-        simpa using (Real.hasDerivAt_exp u).const_mul η
+      have h1 : HasDerivAt (fun u => η * Real.exp u) (η * Real.exp u) u := (Real.hasDerivAt_exp u).const_mul η
       exact ((hF _ (hpath u hu)).1).scomp u h1
     have hcont : ContinuousOn (fun u => F (η * Real.exp u)) (Set.Icc 0 (Real.log (y / η))) :=
       fun u hu => (hderiv u hu).continuousAt.continuousWithinAt

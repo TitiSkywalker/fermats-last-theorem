@@ -1,9 +1,14 @@
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
-import Theorems.Thm_LT_TwistedNorm_exists_eq_inv_mul_mul_map_iff_norm_eq_of_diagonal
-import Theorems.Thm_LT_TwistedNorm_exists_mem_hyperbolicCell_and_normClassMap_eq_iff_norm_div_ne_one
-import P2M.Util
+module
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
+public import Theorems.Thm_LT_TwistedNorm_exists_eq_inv_mul_mul_map_iff_norm_eq_of_diagonal
+public import Theorems.Thm_LT_TwistedNorm_exists_mem_hyperbolicCell_and_normClassMap_eq_iff_norm_div_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_TwistedNorm_setOf_exists_mem_center_inter_setOf_apply_one_zero_eq_zero_eq_union_and_disjoint
 
 set_option autoImplicit false
@@ -68,7 +73,7 @@ theorem scalarGL_val (c : L) (hc : c ≠ 0) :
 theorem scalarGL_mem_center (c : L) (hc : c ≠ 0) : scalarGL c hc ∈ Subgroup.center (GL (Fin 2) L) := by
   refine Matrix.GeneralLinearGroup.mem_center_iff_val_mem_range_scalar.mpr ⟨c, ?_⟩
   change Matrix.scalar (Fin 2) c = c • (1 : Matrix (Fin 2) (Fin 2) L)
-  ext i j; simp [Matrix.scalar_apply, Matrix.diagonal_apply, Matrix.one_apply]
+  ext i j; simp [Matrix.diagonal_apply, Matrix.one_apply]
 
 noncomputable def weylGL : GL (Fin 2) L :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero !![(0 : L), 1; 1, 0] (by simp [Matrix.det_fin_two])
@@ -171,7 +176,7 @@ theorem exists_upper_diag_conj [FiniteDimensional K L] (σ : L ≃ₐ[K] L) (γ 
   set p := (γ : Matrix (Fin 2) (Fin 2) L) 0 0 with hp
   set q := (γ : Matrix (Fin 2) (Fin 2) L) 0 1 with hq
   set s := (γ : Matrix (Fin 2) (Fin 2) L) 1 1 with hs
-  have hps : p * s ≠ 0 := by simpa [hγ10, ← hp, ← hq, ← hs] using det_ne γ
+  have hps : p * s ≠ 0 := by simpa [hγ10, ← hp, ← hq] using det_ne γ
   have hp0 : p ≠ 0 := left_ne_zero_of_mul hps
   have hs0 : s ≠ 0 := right_ne_zero_of_mul hps
 
@@ -192,14 +197,14 @@ theorem exists_upper_diag_conj [FiniteDimensional K L] (σ : L ≃ₐ[K] L) (γ 
       rw [eq_div_iff hNs, ← map_mul, div_mul_cancel₀ p hs0], hps', div_self hNs]
   obtain ⟨x, hx⟩ := (LinearMap.injective_iff_surjective.mp hinj) q
   rw [hf] at hx
-  refine ⟨(Matrix.GeneralLinearGroup.mkOfDetNeZero !![(1 : L), x; 0, 1] (by simp [Matrix.det_fin_two]))⁻¹,
+  refine ⟨(Matrix.GeneralLinearGroup.mkOfDetNeZero !![(1 : L), x; 0, 1] (by simp))⁻¹,
     upper_inv (by simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]),
-    Matrix.GeneralLinearGroup.mkOfDetNeZero !![p, 0; 0, s] (by simp [Matrix.det_fin_two, hp0, hs0]),
+    Matrix.GeneralLinearGroup.mkOfDetNeZero !![p, 0; 0, s] (by simp [hp0, hs0]),
     ⟨by simp [Matrix.GeneralLinearGroup.mkOfDetNeZero], by simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]⟩, ?_⟩
   rw [inv_inv, map_inv, eq_mul_inv_iff_mul_eq, Units.ext_iff, Units.val_mul, Units.val_mul, ← Matrix.ext_iff]
   intro i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_two, coe_map_apply, hγ10,
+    simp [Matrix.mul_apply, Fin.sum_univ_two, coe_map_apply, hγ10,
       ← hp, ← hq, ← hs]
   · linear_combination hx
 
@@ -220,7 +225,7 @@ theorem solution
     (Algebra.norm K ((t : Matrix (Fin 2) (Fin 2) L) 0 0 / (t : Matrix (Fin 2) (Fin 2) L) 1 1) = -1 →
       {γ : GL (Fin 2) L | ∃ b : GL (Fin 2) L, (b : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 ∧ t⁻¹ * (b⁻¹ * γ * Matrix.GeneralLinearGroup.map (σ : L →+* L) b) ∈ Subgroup.center (GL (Fin 2) L)} =
         {γ : GL (Fin 2) L | ∃ b : GL (Fin 2) L, (b : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 ∧ tw⁻¹ * (b⁻¹ * γ * Matrix.GeneralLinearGroup.map (σ : L →+* L) b) ∈ Subgroup.center (GL (Fin 2) L)}) := by
-  have had : (t : Matrix (Fin 2) (Fin 2) L) 0 0 * (t : Matrix (Fin 2) (Fin 2) L) 1 1 ≠ 0 := by simpa [h10, h01] using det_ne t
+  have had : (t : Matrix (Fin 2) (Fin 2) L) 0 0 * (t : Matrix (Fin 2) (Fin 2) L) 1 1 ≠ 0 := by simpa [h01] using det_ne t
   have ha0 : (t : Matrix (Fin 2) (Fin 2) L) 0 0 ≠ 0 := left_ne_zero_of_mul had
   have hd0 : (t : Matrix (Fin 2) (Fin 2) L) 1 1 ≠ 0 := right_ne_zero_of_mul had
   have hNa0 : Algebra.norm K ((t : Matrix (Fin 2) (Fin 2) L) 0 0) ≠ 0 := Algebra.norm_ne_zero_iff.mpr ha0
@@ -237,7 +242,7 @@ theorem solution
   refine ⟨?_, ?_, ?_⟩
   ·
     ext γ
-    simp only [Set.mem_setOf_eq, Set.mem_union]
+    simp only [Set.mem_setOf_eq]
     constructor
     · rintro ⟨hγ10, g, hg⟩
       obtain ⟨z, hz, hgz⟩ := (inv_mul_mem_center_iff' _ _).mp hg

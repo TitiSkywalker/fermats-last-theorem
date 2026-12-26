@@ -1,15 +1,18 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_eq_zero_of_toCarrier_eq_zero
-import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_rightTranslate_mem_and_pairing_rightTranslate_eq_of_ideleNorm_det_eq_one
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_eq_zero_of_toCarrier_eq_zero
+public import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+public import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_rightTranslate_mem_and_pairing_rightTranslate_eq_of_ideleNorm_det_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_le_iSup_isotypicCuspSubmodule_inf_archCutSubmodule_of_finiteDimensional_of_forall_heckeCosetSum_mem
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero
@@ -44,14 +47,14 @@ private theorem weyl_diagPi_weyl_diagPi (ϖ : v.adicCompletionIntegers L)
     (weylR : GL (Fin 2) (v.adicCompletion L)) * diagPi ϖ hϖ0 * weylR * diagPi ϖ hϖ0
       = piScalar L v ϖ hϖ0 := by
   apply Units.ext
-  simp only [Units.val_mul, coe_diagPi]
+  simp only [Units.val_mul]
   show !![(0 : v.adicCompletion L), 1; 1, 0]
         * !![algebraMap (v.adicCompletionIntegers L) (v.adicCompletion L) ϖ, 0; 0, 1]
         * !![(0 : v.adicCompletion L), 1; 1, 0]
         * !![algebraMap (v.adicCompletionIntegers L) (v.adicCompletion L) ϖ, 0; 0, 1]
       = Matrix.diagonal fun _ => algebraMap (v.adicCompletionIntegers L) (v.adicCompletion L) ϖ
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem diagPi_inv_eq (ϖ : v.adicCompletionIntegers L)
     (hϖ0 : algebraMap (v.adicCompletionIntegers L) (v.adicCompletion L) ϖ ≠ 0) :
@@ -245,8 +248,7 @@ private theorem isSlabFundamentalDomain_of_binders (hα : 0 < α) (hαβ : α < 
     (hΦ : IsFundamentalDomain (globalPoints (𝓞 K) K).range Φ
       ((adelicGLHaar (Fin 2) (𝓞 K) K).restrict
         {g | NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc α β})) :
-    IsSlabFundamentalDomain K α β Φ := by
-  exact ⟨hα, hαβ, hΦs, hΦ⟩
+    IsSlabFundamentalDomain K α β Φ := ⟨hα, hαβ, hΦs, hΦ⟩
 
 private theorem pairing_zero_eq_slabPairing (a b : AdelicGL2 (𝓞 K) K → ℂ) :
     pairing K Φ 0 a b = slabPairing K Φ a b := by
@@ -364,7 +366,7 @@ private theorem exists_forall_slabPairing_rightTranslate_eq (hΦ₀ : IsSlabFund
     rw [hya g, inv_mul_cancel_left₀ hc0]
   have hrb : rightTranslate K y⁻¹ b = c⁻¹ • rightTranslate K r⁻¹ b := by
     funext g
-    simp only [Pi.smul_apply, smul_eq_mul, rightTranslate_apply]
+    simp only [Pi.smul_apply, rightTranslate_apply]
     exact hyb g
   have hrb' : rightTranslate K r⁻¹ b = c • rightTranslate K y⁻¹ b := by
     funext g
@@ -452,7 +454,7 @@ private theorem exists_slabPairing_heckeCosetSum_eq (hΦ₀ : IsSlabFundamentalD
     obtain ⟨u, hu, u', hu', hrep⟩ := HeckePair.mem_doubleCoset_iff.1 (hsys.mem_doubleCoset i)
     have hinv : rightTranslate K (reps i)⁻¹ b = w • rightTranslate K (u'⁻¹ * u₁) (rightTranslate K gv b) := by
       funext g
-      simp only [Pi.smul_apply, smul_eq_mul, rightTranslate_apply]
+      simp only [smul_eq_mul, rightTranslate_apply]
       have hg : g * (reps i)⁻¹ = centralScalar (𝓞 K) K z * (g * (u'⁻¹ * u₁) * gv) * (u₂ * u⁻¹) := by
         rw [← hrep, mul_inv_rev, mul_inv_rev, hgv]
         simp only [mul_assoc]
@@ -820,5 +822,4 @@ theorem solution
         isotypicCuspSubmodule K
           (productionPinsOf K Φ
           (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) (fun v => heckeGen (𝓞 K) K v)
-          (adelicBox K)) ξ N S π ⊓ archCutSubmodule K tys := by
-  exact le_pieces (isSlabFundamentalDomain_of_binders hα hαβ hΦs hΦ) hN hNS _ X hfin rfl hX hstab
+          (adelicBox K)) ξ N S π ⊓ archCutSubmodule K tys := le_pieces (isSlabFundamentalDomain_of_binders hα hαβ hΦs hΦ) hN hNS _ X hfin rfl hX hstab

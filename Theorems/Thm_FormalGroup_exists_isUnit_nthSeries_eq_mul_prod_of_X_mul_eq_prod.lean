@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import P2M.Util
-import P2M.Sol.S_FormalGroup_exists_isUnit_nthSeries_eq_mul_prod_of_X_mul_eq_prod
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import P2M.Util
+public import P2M.Sol.S_FormalGroup_exists_isUnit_nthSeries_eq_mul_prod_of_X_mul_eq_prod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

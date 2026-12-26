@@ -1,9 +1,13 @@
-import Mathlib.AlgebraicGeometry.Sites.BigZariski
-import Mathlib.AlgebraicGeometry.Cover.Open
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_exists_comap_eq_of_openCover
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_eq_of_forall_comap_openCover_eq
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Sites.BigZariski
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_exists_comap_eq_of_openCover
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_eq_of_forall_comap_openCover_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelEffCartierDiv_isSheaf_functor
 
 set_option autoImplicit false
@@ -57,7 +61,7 @@ theorem isSheaf : Presieve.IsSheaf Scheme.zariskiTopology (RelEffCartierDiv.func
     intro i j
     have := congrArg Sigma.fst (hcompat (pullback.fst (𝒰.f i) (𝒰.f j)) (pullback.snd _ _)
       pullback.condition)
-    simpa [functor_map_apply] using this
+    simpa using this
   let g : T ⟶ S := 𝒰.glueMorphisms gi hgcompat
   have hgi : ∀ i, 𝒰.f i ≫ g = gi i := fun i => 𝒰.ι_glueMorphisms gi hgcompat i
 
@@ -69,7 +73,7 @@ theorem isSheaf : Presieve.IsSheaf Scheme.zariskiTopology (RelEffCartierDiv.func
     let gj' : V ⟶ 𝒰.X j := b ≫ pullback.snd f (gi j)
     have hab' : gi' ≫ 𝒰.f i = gj' ≫ 𝒰.f j := by
       have := congrArg (· ≫ pullback.snd f g) hab
-      simpa [𝒱, gi', gj', mapOnProdOver_snd] using this
+      simpa [𝒱, gi', gj'] using this
     have hc := hcompat gi' gj' hab'
     rw [functor_map_apply, functor_map_apply] at hc
     have hk : gi' ≫ gi i = gj' ≫ gi j := congrArg Sigma.fst hc
@@ -80,17 +84,17 @@ theorem isSheaf : Presieve.IsSheaf Scheme.zariskiTopology (RelEffCartierDiv.func
 
     have hfst : a ≫ pullback.fst f (gi i) = b ≫ pullback.fst f (gi j) := by
       have := congrArg (· ≫ pullback.fst f g) hab
-      simpa [𝒱, mapOnProdOver_fst] using this
+      simpa [𝒱] using this
     let γ : V ⟶ pullback f (gj' ≫ gi j) := pullback.lift (a ≫ pullback.fst f (gi i)) (𝟙 V)
       (by rw [Category.assoc, pullback.condition, Category.id_comp, ← Category.assoc]; exact hk)
     have ha : a = γ ≫ mapOnProdOver f gi' hk := by
       apply pullback.hom_ext
-      · simp [γ, mapOnProdOver_fst]; try erw [Category.id_comp]
-      · simp [γ, gi', mapOnProdOver_snd]; try erw [Category.id_comp]
+      · simp [γ]; try erw [Category.id_comp]
+      · simp [γ, mapOnProdOver_snd]; try erw [Category.id_comp]
     have hb : b = γ ≫ mapOnProdOver f gj' rfl := by
       apply pullback.hom_ext
-      · simp [γ, mapOnProdOver_fst, hfst]; try erw [Category.id_comp]
-      · simp [γ, gj', mapOnProdOver_snd]; try erw [Category.id_comp]
+      · simp [γ, hfst]; try erw [Category.id_comp]
+      · simp [γ, mapOnProdOver_snd]; try erw [Category.id_comp]
     rw [ha, hb, Scheme.IdealSheafData.comap_comp, Scheme.IdealSheafData.comap_comp]
     change ((Di i).pullbackAlong gi' hk).I.comap γ = ((Di j).pullbackAlong gj' rfl).I.comap γ
     rw [hIk]
@@ -106,7 +110,7 @@ theorem isSheaf : Presieve.IsSheaf Scheme.zariskiTopology (RelEffCartierDiv.func
         ((I₀.comapIso (𝒱.f i)).hom ≫ pullback.snd _ _) (𝒱.f i) I₀.subschemeι := by
       refine IsPullback.of_iso (IsPullback.of_hasPullback (𝒱.f i) I₀.subschemeι)
         (I₀.comapIso (𝒱.f i)).symm (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ ?_ ?_
-      · simp [← Scheme.IdealSheafData.comapIso_hom_fst]
+      · simp
       · rw [Iso.symm_hom, Iso.inv_hom_id_assoc, Iso.refl_hom, Category.comp_id]
       · simp
       · simp

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem solution
   have hg0 : PowerSeries.constantCoeff g = -c := by
     simp [hg]
   have hg1 : PowerSeries.coeff 1 g = 1 := by
-    simp [hg, PowerSeries.coeff_X]
+    simp [hg]
 
   have hgirr : Irreducible g := by
     refine irreducible_iff.mpr ⟨?_, ?_⟩
@@ -92,7 +98,7 @@ theorem solution
     have e0 := congrArg PowerSeries.constantCoeff hH
     have e1 := congrArg (PowerSeries.coeff 1) hH
     simp only [PowerSeries.constantCoeff_C, map_mul, hg0] at e0
-    simp only [PowerSeries.coeff_C, PowerSeries.coeff_mul,
+    simp only [PowerSeries.coeff_mul,
       Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, Finset.sum_range_succ,
       Finset.sum_range_zero, zero_add, hg1] at e1
     norm_num at e1

@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import P2M.Util
-import P2M.Sol.S_groupCohomology_exists_isLevelConstant_inhomogeneousCochains_d_eq_of_forall_cyclotomicLevel
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_exists_isLevelConstant_inhomogeneousCochains_d_eq_of_forall_cyclotomicLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] groupCohomology.Cores.Transversal.mk.sizeOf_spec groupCohomology.Cores.Transversal.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply groupCohomology.coe_continuousH1SrMap_apply groupCohomology.continuousH2SrMap_continuousH2Srπ groupCohomology.coe_levelCocyclesSr₂Map
 

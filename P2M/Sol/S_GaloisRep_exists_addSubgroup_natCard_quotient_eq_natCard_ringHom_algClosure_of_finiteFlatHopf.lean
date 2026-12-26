@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
-import Theorems.Thm_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_ValuationSubring_nonempty_residueField_ringEquiv_algebraicClosure_zmod_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
+public import Theorems.Thm_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed
+public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
+public import Theorems.Thm_ValuationSubring_nonempty_residueField_ringEquiv_algebraicClosure_zmod_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_addSubgroup_natCard_quotient_eq_natCard_ringHom_algClosure_of_finiteFlatHopf
 
 set_option autoImplicit false
@@ -80,7 +84,7 @@ theorem algebraMap_Zq_mem (r : Zq q) : algebraMap (Zq q) Qb r ∈ Aq := by
   have hden : Aq.valuation ((r : ℚ).den : Qb) = 1 := by
     have := (ValuationSubring.valuation_eq_one_iff Aq ((r : ℚ).den : Aq)).mp
       (isUnit_natCast_of_coprime q Aq r.2)
-    simpa using this
+    exact this
   have hnum : Aq.valuation ((r : ℚ).num : Qb) ≤ 1 :=
     (Aq.valuation_le_one_iff _).mpr (intCast_mem Aq _)
   rw [hden, div_one]; exact hnum
@@ -285,7 +289,7 @@ theorem pi_algHom_eq {ι : Type} [Fintype ι] {k : Type} [Field k] [Algebra Aq k
     exact map_one Ψ
   obtain ⟨i, -, hi⟩ := Finset.exists_ne_zero_of_sum_ne_zero (hsum.trans_ne one_ne_zero)
   have hidem : Ψ (Pi.single i 1) * Ψ (Pi.single i 1) = Ψ (Pi.single i 1) := by
-    rw [← map_mul]; congr 1; ext j; by_cases hj : j = i <;> simp [hj, Pi.single_apply]
+    rw [← map_mul]; congr 1; ext j; by_cases hj : j = i <;> simp [hj]
   have hone : Ψ (Pi.single i 1) = 1 := mul_left_cancel₀ hi (by rw [hidem, mul_one])
   refine ⟨i, fun v => ?_⟩
   calc Ψ v = Ψ v * Ψ (Pi.single i 1) := by rw [hone, mul_one]
@@ -308,7 +312,7 @@ theorem red_surjective (hκ : IsAlgClosed (κ Aq)) : Function.Surjective (red q 
     simp only [AlgHom.coe_comp, Subalgebra.coe_val, Function.comp_apply] at this
     rw [AlgEquiv.ofInjective_apply] at this
     rw [this]
-    simp [ψ₀, eT]
+    simp [ψ₀]
   obtain ⟨i, hi⟩ := pi_algHom_eq Aq Ψ
   refine ⟨i, AlgHom.ext fun h => ?_⟩
   have h1 : φ h = φ' ((1 : Aq) ⊗ₜ h) := by

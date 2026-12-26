@@ -1,12 +1,16 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_AutomorphicForm_mem_localIntegralSet_mul_singleton_diagonal_mul_localIntegralSet_iff_norm
-import Theorems.Thm_AutomorphicForm_exists_doubleCoset_semiLocalIntegralSet_eq_iUnion_smul_and_semiLocalHaar_eq_card
-import Theorems.Thm_AutomorphicForm_mem_semiLocalIntegralSet_iff_and_semiLocalHaar_doubleCoset_localEmbed_eq_localHaar_and_map_baseChangeAlgEquiv_eq_smul_pi
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_natCard_adicCompletionIntegers_quot_span_eq_absNorm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_AutomorphicForm_mem_localIntegralSet_mul_singleton_diagonal_mul_localIntegralSet_iff_norm
+public import Theorems.Thm_AutomorphicForm_exists_doubleCoset_semiLocalIntegralSet_eq_iUnion_smul_and_semiLocalHaar_eq_card
+public import Theorems.Thm_AutomorphicForm_mem_semiLocalIntegralSet_iff_and_semiLocalHaar_doubleCoset_localEmbed_eq_localHaar_and_map_baseChangeAlgEquiv_eq_smul_pi
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_natCard_adicCompletionIntegers_quot_span_eq_absNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_uniformizers_forall_exists_cartanType_mem_doubleCoset_and_prod_pow_le_semiLocalHaar
 
@@ -191,7 +195,7 @@ theorem unipotentGL2_mem_localIntegralSet {x : v.adicCompletion K} (hx : ‖x‖
       Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) = !![1, -x; 0, 1] := rfl
   rw [AutomorphicForm.mem_localIntegralSet, hinv, AutomorphicForm.unipotentGL2_coe]
   refine ⟨fun i j => ?_, fun i j => ?_⟩ <;> fin_cases i <;> fin_cases j <;>
-    simp [one_mem, zero_mem, hx', neg_mem hx']
+    simp [one_mem, zero_mem, hx']
 
 theorem inv_mul_entry {F : Type*} [Field F] (a b : F) (ha : a ≠ 0) (hb : b ≠ 0) (x y : F) :
     ((((AutomorphicForm.unipotentGL2 x * diagGL a b ha hb)⁻¹ *
@@ -201,7 +205,7 @@ theorem inv_mul_entry {F : Type*} [Field F] (a b : F) (ha : a ≠ 0) (hb : b ≠
       !![1, -x; 0, 1] := rfl
   rw [mul_inv_rev, Units.val_mul, Units.val_mul, Units.val_mul, hUinv, diagGL_inv_coe', diagGL_coe',
     AutomorphicForm.unipotentGL2_coe]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
   ring
 
 theorem not_mem_localIntegralSet_of_sep (π : v.adicCompletion K) (hπ0 : π ≠ 0) (m₁ m₂ : ℤ)
@@ -306,7 +310,7 @@ theorem mem_integers_iff_norm_le_one (x : v.adicCompletion K) :
 
 theorem norm_sub_le_max' {E : Type*} [SeminormedAddCommGroup E] [IsUltrametricDist E] (x y : E) :
     ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
-  simpa [sub_eq_add_neg, norm_neg] using IsUltrametricDist.norm_add_le_max x (-y)
+  simpa [sub_eq_add_neg] using IsUltrametricDist.norm_add_le_max x (-y)
 
 theorem norm_eq_one_of_gt (π : v.adicCompletion K) (hπ0 : π ≠ 0) (hπ1 : ‖π‖ < 1)
     (hpow : ∀ x : v.adicCompletion K, x ≠ 0 → ∃ k : ℤ, ‖x‖ = ‖π‖ ^ k)
@@ -497,14 +501,14 @@ theorem exists_forall_cw_eq (G : ∀ w : v.Extension (𝓞 L), GL (Fin 2) (w.1.a
     have h2 := congrFun (congrFun (Units.mul_inv (G w)) i) j
     rw [Matrix.mul_apply] at h2
     rw [Matrix.mul_apply, Finset.sum_apply]
-    simp only [hM, hM', Matrix.one_apply, Pi.mul_apply, ite_apply, Pi.one_apply, Pi.zero_apply] at h2 ⊢
+    simp only [hM', Matrix.one_apply, Pi.mul_apply, ite_apply, Pi.one_apply, Pi.zero_apply] at h2 ⊢
     exact h2
   have hM'M : M' * M = 1 := by
     ext i j w
     have h2 := congrFun (congrFun (Units.inv_mul (G w)) i) j
     rw [Matrix.mul_apply] at h2
     rw [Matrix.mul_apply, Finset.sum_apply]
-    simp only [hM, hM', Matrix.one_apply, Pi.mul_apply, ite_apply, Pi.one_apply, Pi.zero_apply] at h2 ⊢
+    simp only [hM, hM', Matrix.one_apply, Pi.mul_apply, ite_apply, Pi.one_apply] at h2 ⊢
     exact h2
   set U : GL (Fin 2) (Π w : v.Extension (𝓞 L), w.1.adicCompletion L) := ⟨M, M', hMM', hM'M⟩ with hU
   refine ⟨Matrix.GeneralLinearGroup.map e.symm.toRingEquiv.toRingHom U, fun w => ?_⟩
@@ -649,7 +653,7 @@ theorem h2_main :
       exact this
     have hSne : S.Nonempty := Finset.card_pos.mp (by
       rw [hScard]; exact Finset.prod_pos fun w _ => pow_pos (Nat.pos_of_ne_zero (Ideal.absNorm_eq_zero_iff.not.mpr
-        (by exact w.1.ne_bot))) _)
+        (w.1.ne_bot))) _)
     haveI : Nonempty (Fin n) := by
       obtain ⟨x, hx⟩ := hSne; obtain ⟨i, -⟩ := hidx x hx; exact ⟨i⟩
     choose! f hf using hidx

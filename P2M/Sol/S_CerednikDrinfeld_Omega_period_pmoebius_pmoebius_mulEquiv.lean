@@ -1,7 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
-import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_pmoebius
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
+public import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_pmoebius
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_period_pmoebius_pmoebius_mulEquiv
 
 set_option autoImplicit false
@@ -27,7 +31,7 @@ theorem solution
   rw [← Equiv.tprod_eq φ.toEquiv]
   congr 1
   funext δ
-  simp only [MulEquiv.coe_toEquiv, MulEquiv.toEquiv_eq_coe, EquivLike.coe_coe, thetaFactor]
+  simp only [MulEquiv.coe_toEquiv, MulEquiv.toEquiv_eq_coe, EquivLike.coe_coe]
   change crossRatio _ _ (pmoebius K₀ (ρ (φ δ)) _) (pmoebius K₀ (ρ (φ δ)) _) = _
 
   have hαa : pmoebius K₀ (ρ α) a ∈ upperHalfPlane K₀ K := pmoebius_mem_upperHalfPlane K₀ ha _

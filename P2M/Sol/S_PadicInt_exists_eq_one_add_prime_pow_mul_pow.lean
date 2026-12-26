@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_PadicInt_exists_pow_eq_of_toZModPow_two_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_PadicInt_exists_pow_eq_of_toZModPow_two_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicInt_exists_eq_one_add_prime_pow_mul_pow
 
 open Polynomial

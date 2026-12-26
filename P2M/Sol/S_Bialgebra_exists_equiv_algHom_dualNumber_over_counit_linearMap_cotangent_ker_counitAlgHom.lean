@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Bialgebra_exists_equiv_algHom_dualNumber_over_counit_linearMap_cotangent_ker_counitAlgHom
 
 set_option autoImplicit false
@@ -95,11 +101,11 @@ def DLin (ℓ : (augIdeal k B).Cotangent →ₗ[k] k) : B →ₗ[k] DualNumber k
 
 @[scoped simp] lemma fst_DLin (ℓ : (augIdeal k B).Cotangent →ₗ[k] k) (b : B) :
     TrivSqZeroExt.fst (DLin ℓ b) = Bialgebra.counitAlgHom k B b := by
-  simp [DLin, Algebra.linearMap_apply, TrivSqZeroExt.algebraMap_eq_inl]
+  simp [DLin, TrivSqZeroExt.algebraMap_eq_inl]
 
 @[scoped simp] lemma snd_DLin (ℓ : (augIdeal k B).Cotangent →ₗ[k] k) (b : B) :
     TrivSqZeroExt.snd (DLin ℓ b) = delta ℓ b := by
-  simp [DLin, Algebra.linearMap_apply, TrivSqZeroExt.algebraMap_eq_inl]
+  simp [DLin, TrivSqZeroExt.algebraMap_eq_inl]
 
 def DAlg (ℓ : (augIdeal k B).Cotangent →ₗ[k] k) : B →ₐ[k] DualNumber k :=
   AlgHom.ofLinearMap (DLin ℓ)

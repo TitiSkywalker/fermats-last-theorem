@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.MvPolynomial.Basic
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.FieldTheory.Finite.GaloisField
+module
+public import Mathlib.RingTheory.MvPolynomial.Basic
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.FieldTheory.Finite.GaloisField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -59,7 +65,7 @@ theorem scalePoly_X (c : k) (i : Fin 2) : scalePoly k c (X i) = C c * X i := by
 
 theorem scalePoly_drinfeldPoly (c : k) :
     scalePoly k c (drinfeldPoly q k) = C (c ^ (q + 1)) * drinfeldPoly q k := by
-  simp only [drinfeldPoly, map_sub, map_mul, map_pow, scalePoly_X, mul_pow]
+  simp only [drinfeldPoly, map_sub, map_mul, map_pow, scalePoly_X]
   ring
 
 theorem scalePoly_one : scalePoly k 1 = AlgHom.id k _ := by
@@ -157,13 +163,13 @@ theorem slAction_x (g : Matrix.SpecialLinearGroup (Fin 2) (ZMod q)) :
     slAction q k g (x q k) =
       algebraMap k _ (ofZMod q k ((g : Matrix (Fin 2) (Fin 2) (ZMod q)) 0 0)) * x q k +
         algebraMap k _ (ofZMod q k ((g : Matrix (Fin 2) (Fin 2) (ZMod q)) 1 0)) * y q k := by
-  simp [x, y, slAction_mk, substPoly_X, Fin.sum_univ_two]
+  simp [x, y, slAction_mk, substPoly_X]
 
 theorem slAction_y (g : Matrix.SpecialLinearGroup (Fin 2) (ZMod q)) :
     slAction q k g (y q k) =
       algebraMap k _ (ofZMod q k ((g : Matrix (Fin 2) (Fin 2) (ZMod q)) 0 1)) * x q k +
         algebraMap k _ (ofZMod q k ((g : Matrix (Fin 2) (Fin 2) (ZMod q)) 1 1)) * y q k := by
-  simp [x, y, slAction_mk, substPoly_X, Fin.sum_univ_two]
+  simp [x, y, slAction_mk, substPoly_X]
 
 theorem card_galoisField_two : Nat.card (GaloisField q 2) = q ^ 2 := GaloisField.card q 2 two_ne_zero
 
@@ -255,7 +261,7 @@ theorem coe_hChar_apply (p : Matrix.GeneralLinearGroup (Fin 2) (ZMod q) × (Galo
     ((hChar q p : (GaloisField q 2)ˣ) : GaloisField q 2) =
       algebraMap (ZMod q) (GaloisField q 2) (p.1 : Matrix (Fin 2) (Fin 2) (ZMod q)).det *
         ((p.2 : (GaloisField q 2)ˣ) : GaloisField q 2) ^ (q + 1) := by
-  simp [hChar, Matrix.GeneralLinearGroup.val_det_apply]
+  simp [hChar]
 
 def hSubgroup : Subgroup (Matrix.GeneralLinearGroup (Fin 2) (ZMod q) × (GaloisField q 2)ˣ) := (hChar q).ker
 
@@ -319,7 +325,7 @@ theorem hAction_mk (p : hSubgroup q) (f : MvPolynomial (Fin 2) k) :
 theorem toGL_one_mem_hSubgroup (g : Matrix.SpecialLinearGroup (Fin 2) (ZMod q)) :
     (Matrix.SpecialLinearGroup.toGL g, (1 : (GaloisField q 2)ˣ)) ∈ hSubgroup q := by
   rw [mem_hSubgroup_iff, Units.ext_iff, coe_hChar_apply]
-  simp [Matrix.SpecialLinearGroup.coe_GL_coe_matrix]
+  simp
 
 theorem one_mem_hSubgroup_of_mem (ζ : rootsOfUnity (q + 1) (GaloisField q 2)) :
     ((1 : Matrix.GeneralLinearGroup (Fin 2) (ZMod q)), (ζ : (GaloisField q 2)ˣ)) ∈ hSubgroup q := by

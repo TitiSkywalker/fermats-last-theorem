@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_iso_map_pullback_rigSection_comp_eq
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_iso_eq_of_map_pullback_rigSection_comp_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_pullbackCongr_pasteSquares_app
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_iso_map_pullback_rigSection_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_iso_eq_of_map_pullback_rigSection_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_pullbackCongr_pasteSquares_app
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections
 
 set_option autoImplicit false
@@ -394,7 +399,7 @@ theorem modMapComp'_hom_app {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (L 
     ((MOD).mapComp' g.op.toLoc f.op.toLoc fg.op.toLoc (by rw [← h]; rfl)).hom.toNatTrans.app L =
       (Scheme.Modules.pullbackCongr h.symm).hom.app L ≫ (Scheme.Modules.pullbackComp f g).inv.app L := by
   subst h
-  simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app, Category.id_comp]
+  simp only [Scheme.Modules.pullbackCongr, Iso.refl_hom, NatTrans.id_app, Category.id_comp]
   exact modMapComp'_eq_mapComp_app g.op.toLoc f.op.toLoc L
 
 theorem modMapComp'_inv_app {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (L : Z.Modules) (fg : X ⟶ Z)
@@ -433,7 +438,7 @@ theorem fromDescentData_toDescentData_hom {S : Scheme.{u}} {ι : Type v} {X : ι
     ((DescentData'.fromDescentDataFunctor (MOD) sq sq₃).obj (((MOD).toDescentData g).obj L)).hom i j =
       transHom₂ (g i) (g j) (sq i j) L := by
   dsimp only [DescentData'.fromDescentDataFunctor_obj, DescentData'.ofDescentData_hom, Pseudofunctor.toDescentData_obj,
-    DescentData.ofObj_hom, transHom₂]
+    DescentData.ofObj_hom]
   rw [modMapComp'_inv_app (sq i j).p₁ (g i) L (sq i j).p (sq i j).hp₁,
     modMapComp'_hom_app (sq i j).p₂ (g j) L (sq i j).p (sq i j).hp₂]
   exact Category.assoc _ _ _
@@ -487,7 +492,7 @@ lemma map_map_eq_legIso_conj {T' : Scheme.{u}} {t' : T' ⟶ Spec (CommRingCat.of
 
   have n1 := (NatIso.naturality_2 (RigData.rigNatIso (c := c) (ε := ε) ρ) φ).symm
   have n2 := (NatIso.naturality_2 (Scheme.Modules.τ ρ.1 ψ.1 (postComp ψ₁ (pr₁ ψ₁ ψ₂)).1 G) (A₁.α.hom ≫ A₂.α.inv)).symm
-  dsimp only [Functor.comp_obj, Functor.comp_map] at n1 n2
+  dsimp only [Functor.comp_map] at n1 n2
 
   have hφ : (Scheme.Modules.pullback (rigSection c t' ε)).map φ ≫ (A₂.pb ψ).α.hom = (A₁.pb ψ).α.hom := hφ
   have hφ' : (Scheme.Modules.pullback (rigSection c t' ε)).map φ = (A₁.pb ψ).α.hom ≫ (A₂.pb ψ).α.inv :=
@@ -495,7 +500,7 @@ lemma map_map_eq_legIso_conj {T' : Scheme.{u}} {t' : T' ⟶ Spec (CommRingCat.of
   rw [n1, hφ']
   simp only [RigData.pb, legIso, Iso.trans_hom, Iso.trans_inv, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom,
     Functor.mapIso_inv, Functor.map_comp, Category.assoc, Iso.hom_inv_id_assoc]
-  simp only [Functor.map_comp, Category.assoc] at n2
+  simp only [Functor.map_comp] at n2
   dsimp only [Functor.comp_obj, RigData.pb_L] at n2 ⊢
   rw [reassoc_of% n2]
 
@@ -613,7 +618,7 @@ lemma isoMk_commZ
         (((MOD).toDescentData (fun i => baseChangeSnd c (f i))).obj A₁.L)).hom i j ≫
         ((MOD).map (sqZ c uS t f i j).p₂.op.toLoc).toFunctor.map (ι' j).hom := by
   rw [toDDZ_hom, toDDZ_hom]
-  dsimp only [sqZ, toDDZ_obj, modMap_toFunctor, chosenPullback_p₁, chosenPullback_p₂]
+  dsimp only [sqZ, toDDZ_obj, chosenPullback_p₁, chosenPullback_p₂]
   exact map_comp_rawHom_eq (f i) (f j) hH0 A₁ A₂ (ι' i).hom (ι' j).hom (hι' i) (hι' j)
 
 set_option maxHeartbeats 16000000 in

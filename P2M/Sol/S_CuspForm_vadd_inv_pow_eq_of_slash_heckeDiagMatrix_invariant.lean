@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_Gamma0Away
-import Definitions.Def_IharaIota
-import Definitions.Def_IharaAmalgam
-import Definitions.Def_IharaAmalgamMap
-import Theorems.Thm_Ihara_amalgamToGamma0Away_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_Gamma0Away
+public import Definitions.Def_IharaIota
+public import Definitions.Def_IharaAmalgam
+public import Definitions.Def_IharaAmalgamMap
+public import Theorems.Thm_Ihara_amalgamToGamma0Away_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_vadd_inv_pow_eq_of_slash_heckeDiagMatrix_invariant
 
 open CongruenceSubgroup ModularForm UpperHalfPlane
@@ -153,7 +158,7 @@ theorem solution
   have hu' : (wConj q').symm u ∈ Gamma0Away R q' := by
     rw [mem_Gamma0Away]
     rw [wConj_symm_coe, wMat_mul_mul_wMatInv, hu_def]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, mul_zero]
     exact dvd_zero _
   obtain ⟨a, ha⟩ := Ihara.amalgamToGamma0Away_surjective R q' hcop hq' ⟨_, hu'⟩
@@ -167,7 +172,7 @@ theorem solution
   have hρu : rho q' hq0 u = transGL (((q' : ℝ) ^ j)⁻¹) := by
     refine Matrix.GeneralLinearGroup.ext fun a b => ?_
     rw [val_transGL, rho_apply_coe, Matrix.map_apply, hu_def]
-    fin_cases a <;> fin_cases b <;> simp [ht, map_pow, awayToReal_invSelf, inv_pow]
+    fin_cases a <;> fin_cases b <;> simp [ht, map_pow, awayToReal_invSelf]
   have key := congrFun hu τ
   rw [hρu, slash_transGL_apply] at key
   exact key

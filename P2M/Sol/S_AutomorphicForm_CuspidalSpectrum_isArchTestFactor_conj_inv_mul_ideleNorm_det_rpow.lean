@@ -1,8 +1,12 @@
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumSubrep
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumSubrep
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalSpectrum_isArchTestFactor_conj_inv_mul_ideleNorm_det_rpow
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -237,7 +241,7 @@ private theorem contDiff_extFlat (σ : ℝ) (Φ : Ent F → ℂ) (hΦc : ContDif
     by_cases hNZ : NZ (det₂ A)
     · obtain ⟨g, rfl⟩ := exists_archEntries_eq_of_NZ hNZ
       rw [extFlat_archEntries σ Φ fa hΦ]
-      have hg : g⁻¹ ∉ tsupport fa := fun h => hA ⟨g, by simpa using h, rfl⟩
+      have hg : g⁻¹ ∉ tsupport fa := fun h => hA ⟨g, h, rfl⟩
       rw [image_eq_zero_of_notMem_tsupport hg, map_zero, zero_mul]
     · rw [extFlat, if_neg hNZ]
   refine contDiff_iff_contDiffAt.mpr fun A => ?_
@@ -277,6 +281,6 @@ theorem solution
   refine ⟨⟨extFlat σ Φ, contDiff_extFlat σ Φ hΦc fa hΦ hK, fun g => (extFlat_archEntries σ Φ fa hΦ g).symm⟩, ?_⟩
   refine HasCompactSupport.intro hK.inv ?_
   intro y hy
-  have hy' : y⁻¹ ∉ tsupport fa := fun h => hy (by simpa using Set.inv_mem_inv.mpr h)
+  have hy' : y⁻¹ ∉ tsupport fa := fun h => hy (Set.inv_mem_inv.mpr h)
   show conj (fa y⁻¹) * _ = 0
   rw [image_eq_zero_of_notMem_tsupport hy', map_zero, zero_mul]

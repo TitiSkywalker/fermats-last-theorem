@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_FrobeniusPowerDense
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_FrobeniusPowerDense
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_cayleyHamilton_of_frobeniusPowerDense
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ variable {R : Type*} [CommRing R]
 theorem sq_eq_trace_smul_sub_det_smul_one' (M : Matrix (Fin 2) (Fin 2) R) :
     M ^ 2 = M.trace • M - M.det • (1 : Matrix (Fin 2) (Fin 2) R) := by
   ext i j
-  simp only [pow_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two,
+  simp only [pow_two, Matrix.mul_apply, Matrix.trace_fin_two,
     Matrix.det_fin_two, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]
   fin_cases i <;> fin_cases j <;> simp <;> ring
 

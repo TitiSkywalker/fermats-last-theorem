@@ -1,7 +1,12 @@
-import Definitions.Def_MvPolynomial_LogMahlerMeasure
-import Theorems.Thm_Polynomial_log_norm_coeff_le_logMahlerMeasure_add
-import Theorems.Thm_MvPolynomial_ae_restrict_torusBox_eval_circleMap_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_MvPolynomial_LogMahlerMeasure
+public import Theorems.Thm_Polynomial_log_norm_coeff_le_logMahlerMeasure_add
+public import Theorems.Thm_MvPolynomial_ae_restrict_torusBox_eval_circleMap_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_integrableOn_log_norm_eval_circleMap
 
 open MeasureTheory Real
@@ -39,7 +44,7 @@ theorem eval_circleMap_cons (P : MvPolynomial (Fin (n + 1)) ℂ) (x : ℝ) (θ' 
 
 theorem coeff_torusFiber (P : MvPolynomial (Fin (n + 1)) ℂ) (θ' : Fin n → ℝ) (k : ℕ) :
     (torusFiber P θ').coeff k = eval (fun i ↦ circleMap 0 1 (θ' i)) ((finSuccEquiv ℂ n P).coeff k) := by
-  simp [torusFiber, Polynomial.coeff_map]
+  simp [torusFiber]
 
 theorem natDegree_torusFiber_le (P : MvPolynomial (Fin (n + 1)) ℂ) (θ' : Fin n → ℝ) :
     (torusFiber P θ').natDegree ≤ P.degreeOf 0 :=
@@ -164,7 +169,7 @@ theorem integrable_log_norm_eval_circleMap :
       exact mul_le_mul_of_nonneg_left (neg_le_abs _) two_pi_pos.le
     have hnn : 0 ≤ ∫ x, ‖G (x, θ')‖ ∂circleParamMeasure := integral_nonneg fun _ ↦ norm_nonneg _
     rw [Real.norm_of_nonneg hnn]
-    simp only [hG_def, Real.norm_eq_abs]
+    simp only [Real.norm_eq_abs]
     linarith
 
 end MvPolynomial

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_epi_morphismRestrict_of_isPullback_of_flat
 
 set_option autoImplicit false
@@ -13,7 +19,7 @@ open TopologicalSpace Opposite
 theorem injective_comp {R S T : CommRingCat.{0}} (f : R ⟶ S) (g : S ⟶ T)
     (hf : Function.Injective f) (hg : Function.Injective g) : Function.Injective (f ≫ g) := by
   intro a b h
-  simp only [CommRingCat.comp_apply] at h
+  simp only at h
   exact hf (hg h)
 
 theorem injective_of_injective_comp {R S T : CommRingCat.{0}} (f : R ⟶ S) (g : S ⟶ T)

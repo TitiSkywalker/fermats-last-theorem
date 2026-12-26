@@ -1,11 +1,14 @@
-import Definitions.Def_GaloisRep_DeligneOrdinaryShape
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_GaloisRep_exists_stableLine_of_theta_T_ne_zero_of_det_eq_pow_of_eq_three
-import Theorems.Thm_FrobeniusDensity_statement
-import Theorems.Thm_FrobeniusDensity_exists_frobenius_conj_pow_of_statement
-import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_rootOfUnity_eq_pow
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_DeligneOrdinaryShape
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_GaloisRep_exists_stableLine_of_theta_T_ne_zero_of_det_eq_pow_of_eq_three
+public import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_rootOfUnity_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_deligneOrdinaryShape_of_theta_T_ne_zero_of_det_eq_pow_of_eq_three
 attribute [-instance] AlgebraicClosure.Rat.isGalois FrobeniusDensity.liesOver_ratBelow AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ValuationSubring.instIsAlgClosedResidueField AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-instance] ModularCurve.instIsDomainTensorProduct ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions
@@ -113,7 +116,7 @@ variable {F : Type*} [Field F] {H : Type*} [Group H]
 
 private theorem apply_eq_mulVec_single (X : Matrix (Fin 2) (Fin 2) F) (i j : Fin 2) :
     X i j = Matrix.mulVec X (Pi.single j 1) i := by
-  fin_cases j <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  fin_cases j <;> simp [Matrix.mulVec, Fin.sum_univ_two]
 
 private theorem exists_flag_of_stableLine (ρ : H →* GL (Fin 2) F) (I : Subgroup H) (frob : H) (ap : F)
     (v : Fin 2 → F) (hv : v ≠ 0)
@@ -135,7 +138,7 @@ private theorem exists_flag_of_stableLine (ρ : H →* GL (Fin 2) F) (I : Subgro
         fin_cases i
         · exact h0
         · exact h1
-      exact ⟨Pi.single 0 1, by simp [h0, h1]⟩
+      exact ⟨Pi.single 0 1, by simp [h1]⟩
     · exact ⟨Pi.single 1 1, by simp [h0]⟩
 
   let B : Matrix (Fin 2) (Fin 2) F := Matrix.of fun i j => if j = 0 then v i else w i
@@ -147,10 +150,10 @@ private theorem exists_flag_of_stableLine (ρ : H →* GL (Fin 2) F) (I : Subgro
     exact isUnit_iff_ne_zero.mpr hdet
   have hBv : Matrix.mulVec B (Pi.single 0 1) = v := by
     funext i
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, B]
+    simp [dotProduct, Fin.sum_univ_two, B]
   have hBw : Matrix.mulVec B (Pi.single 1 1) = w := by
     funext i
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, B]
+    simp [Matrix.mulVec, Fin.sum_univ_two, B]
   have hBiv : Matrix.mulVec B⁻¹ v = Pi.single 0 1 := by
     rw [← hBv, Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hBunit, Matrix.one_mulVec]
   have hBiw : Matrix.mulVec B⁻¹ w = Pi.single 1 1 := by
@@ -228,7 +231,7 @@ private theorem det_eq_pow_of_charpoly_frobenius
       (hSfin.toFinset ∪ {p} ∪ N.primeFactors)
   have hℓS : ℓ ∉ S := fun h => hℓS' (by simp [h])
   have hℓp : ℓ ≠ p := fun h => hℓS' (by simp [h])
-  have hℓN : ¬ ℓ ∣ N := fun h => hℓS' (by simp [Nat.mem_primeFactors, hℓ, h, NeZero.ne N])
+  have hℓN : ¬ ℓ ∣ N := fun h => hℓS' (by simp [hℓ, h, NeZero.ne N])
 
   have hdetτ : ((ρ τ).val).det = (ℓ : F) ^ (kn - 1) := by
     rw [Matrix.det_eq_sign_charpoly_coeff, hatt ℓ hℓ hℓN hℓS hℓp A hA τ hτ, Fintype.card_fin]

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Matrix_exists_generalLinearGroup_forall_algHom_apply_eq_conj
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Matrix_exists_generalLinearGroup_forall_algHom_apply_eq_conj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_generalLinearGroup_forall_algHom_apply_eq_conj_algHom_apply
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ def gen : Fin 4 → ℍ[ℚ, a, b] := ![1, qI, qJ, qK]
 theorem eq_sum_smul_gen (x : ℍ[ℚ, a, b]) :
     x = ∑ s : Fin 4, (![x.re, x.imI, x.imJ, x.imK] s) • gen s := by
   conv_lhs => rw [eq_smul_basis x]
-  simp [Fin.sum_univ_four, gen]
+  simp [Fin.sum_univ_four]
 
 section Field
 

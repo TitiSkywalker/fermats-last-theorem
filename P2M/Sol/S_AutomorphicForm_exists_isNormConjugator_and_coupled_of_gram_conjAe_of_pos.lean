@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isNormConjugator_and_coupled_of_gram_conjAe_of_pos
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ scoped instance instSMulCommClassEcx : SMulCommClass ℝ Ecx Ecx :=
 abbrev sigE : Ecx →+* Ecx := sigmaTensor ℝ ℂ ℝ Complex.conjAe
 
 theorem sigE_tmul (l : ℂ) (a : ℝ) : sigE (l ⊗ₜ[ℝ] a) = (conj l) ⊗ₜ[ℝ] a := by
-  simp [sigmaTensor, Algebra.TensorProduct.map_tmul]
+  simp [sigmaTensor]
 
 theorem ridE_sigE (e : Ecx) : ridE (sigE e) = conj (ridE e) := by
   induction e using TensorProduct.induction_on with
@@ -191,7 +197,7 @@ theorem coe_Zof (u : ℝˣ) : ((Zof u : Gcx) : Mcx) = scM (iotaE (u : ℝ)) := b
   ext i j
   by_cases h : i = j
   · subst h
-    simp [iotaM_apply, scM, Matrix.GeneralLinearGroup.scalar, iotaE]
+    simp [iotaM_apply, scM, iotaE]
   · simp [iotaM_apply, scM, Matrix.diagonal_apply_ne _ h, Matrix.GeneralLinearGroup.scalar, iotaE]
 
 theorem Zof_comm (u : ℝˣ) (g : Gcx) : Zof u * g = g * Zof u := by
@@ -225,7 +231,7 @@ theorem hilbert90 (c : ℝˣ) (hc : 0 < (c : ℝ)) (δ : Gcx)
   let r : ℝˣ := Units.mk0 (Real.sqrt c) hr0.ne'
   have hrr : r * r = c := by
     apply Units.ext
-    simp only [Units.val_mul, r, Units.val_mk0]
+    simp only [r, Units.val_mk0]
     exact Real.mul_self_sqrt hc.le
 
   set δ₁ : Gcx := δ * (Zof r)⁻¹ with hδ₁
@@ -378,7 +384,7 @@ theorem coordMap_eq_comp {n : ℕ} (e e' : Fin n → V) (P : Matrix (Fin n) (Fin
     (hP : ∀ j, e' j = ∑ i, P i j • e i) :
     coordMap e' = coordMap e ∘ (Matrix.toLin' P) := by
   funext c
-  simp only [coordMap, Function.comp_apply, Matrix.toLin'_apply]
+  simp only [Function.comp_apply, Matrix.toLin'_apply]
   calc ∑ j, c j • e' j = ∑ j, ∑ i, (c j * P i j) • e i := by
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [hP j, Finset.smul_sum]
@@ -461,7 +467,7 @@ theorem map_gramMeasure (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (A : V →ₗ[ℝ]
   rw [gramMeasure, gramMeasure, Measure.map_smul, Measure.map_map hA.measurable (measurable_coordMap e)]
   have h1 : (A : V → V) ∘ coordMap e = coordMap (A ∘ e) := by
     funext c
-    simp [coordMap, map_sum, map_smul]
+    simp [coordMap, map_sum]
   have h2 : gramDet B (A ∘ e) = gramDet B e := by
     unfold gramDet
     congr 1

@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_iso_of_iso_of_forall_factorsThrough_iff_mul
 
 set_option autoImplicit false

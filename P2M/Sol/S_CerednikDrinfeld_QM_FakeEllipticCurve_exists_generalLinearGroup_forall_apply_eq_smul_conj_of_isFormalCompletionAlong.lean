@@ -1,19 +1,23 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
-import Theorems.Thm_CerednikDrinfeld_QM_IsFormalCompletionAlong_id_and_comp
-import Theorems.Thm_CerednikDrinfeld_QM_IsFormalCompletionAlong_of_forall_mapPt_eq_mul_of_isFormalCoordinates
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_centralizer_isFormalCompletionAlong_of_isFormalModuleVia
-import Theorems.Thm_QuaternionAlgebra_exists_generalLinearGroup_forall_algHom_apply_eq_conj_algHom_apply
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFormalCompletionAlong_id_and_comp
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFormalCompletionAlong_of_forall_mapPt_eq_mul_of_isFormalCoordinates
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_centralizer_isFormalCompletionAlong_of_isFormalModuleVia
+public import Theorems.Thm_QuaternionAlgebra_exists_generalLinearGroup_forall_algHom_apply_eq_conj_algHom_apply
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_generalLinearGroup_forall_apply_eq_smul_conj_of_isFormalCompletionAlong
 
 set_option autoImplicit false
@@ -35,7 +39,7 @@ theorem isAdicComplete_of_pow_eq_bot {C : Type*} [CommRing C] (J : Ideal C) {M :
   haveI : IsHausdorff J C := ⟨fun x hx => by
     have := hx M
     rw [hM] at this
-    simpa [SModEq.zero] using this⟩
+    simpa using this⟩
   haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f M, fun m => by
     by_cases hm : m ≤ M
     · exact hf hm
@@ -252,7 +256,7 @@ theorem exists_algHom_of_isOrder {R₁ : Submodule ℤ ℍ[ℚ, a, b]} (hR₁ : 
     intro u v
     have key : ιL.comp (LinearMap.mulRight ℚ v) = (LinearMap.mulRight ℚ (ιL v)).comp ιL := by
       refine Bs.ext fun i => ?_
-      simp only [LinearMap.comp_apply, LinearMap.mulRight_apply]
+      simp only [LinearMap.comp_apply]
       exact hιL_mul_basis i v
     have := LinearMap.congr_fun key u
     simpa only [LinearMap.comp_apply, LinearMap.mulRight_apply] using this
@@ -330,7 +334,7 @@ theorem solution
       have key := hmul x y hxy A₀.f ⟨𝟙 A₀.A, Category.id_comp _⟩
       rw [← hone] at key
       have key' := congrArg Subtype.val key
-      simpa [Category.assoc] using key'
+      simpa using key'
     have hc₁ : (e xy ≫ e one₁) ≫ A₀.f = A₀.f := by rw [Category.assoc, he, he]
     have hc₂ : (e y ≫ e x) ≫ A₀.f = A₀.f := by rw [Category.assoc, he, he]
     have hF := (CerednikDrinfeld.QM.IsFormalCompletionAlong.id_and_comp θ₀ θ₀ θ₀).2

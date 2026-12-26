@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_mul_prod_sub_drinfeldForm_mem_pow_of_sub_mem_sq
 
 set_option autoImplicit false
@@ -91,7 +97,7 @@ lemma prod_X_add_C_mul :
 lemma prod_add_mul_eq {B : Type*} [CommRing B] (ψ : ZMod q →+* B) (a b : B) :
     ∏ c : ZMod q, (a + ψ c * b) = a ^ q - b ^ (q - 1) * a := by
   have h := congrArg (eval₂RingHom (eval₂RingHom ψ b) a) (prod_X_add_C_mul q)
-  simp only [map_prod, map_add, map_sub, map_mul, map_pow] at h
+  simp only [map_prod, map_sub, map_mul, map_pow] at h
   simpa [Polynomial.coe_eval₂RingHom, eval₂_X, eval₂_C] using h
 
 end Universal

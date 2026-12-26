@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HomogeneousLocalization_Away_flat_fromZeroRingHom_comp_algebraMap_of_forall_flat
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HomogeneousLocalization_Away_flat_fromZeroRingHom_comp_algebraMap_of_forall_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HomogeneousLocalization_Away_flat_quotientMk_comp_of_forall_flat_piece
 
 set_option autoImplicit false

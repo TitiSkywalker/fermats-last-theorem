@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Theorems.Thm_FormalGroup_coeff_one_nthSeries
-import Theorems.Thm_FormalGroup_exists_nthSeries_eq_qfold_of_isUnit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Theorems.Thm_FormalGroup_coeff_one_nthSeries
+public import Theorems.Thm_FormalGroup_exists_nthSeries_eq_qfold_of_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_exists_nthSeries_eq_mul_X_pow_iff_eval_zero_eq_zero
 
 set_option autoImplicit false

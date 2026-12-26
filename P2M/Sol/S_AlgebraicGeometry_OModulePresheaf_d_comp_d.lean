@@ -1,6 +1,12 @@
-import Mathlib.AlgebraicGeometry.AffineScheme
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.AffineScheme
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_d_comp_d
 
 set_option linter.unusedSectionVars false
@@ -26,7 +32,7 @@ theorem succAbove_comp_succAbove {n : ℕ} {i j : Fin (n + 2)} (H : i ≤ j) :
   simp only [Function.comp_apply, Fin.succAbove]
   rcases i with ⟨i, hi⟩; rcases j with ⟨j, hj⟩; rcases k with ⟨k, hk⟩
   simp only [Fin.le_def] at H
-  simp only [Fin.lt_def, Fin.castSucc_mk, Fin.succ_mk, Fin.val_castSucc]
+  simp only [Fin.lt_def, Fin.castSucc_mk, Fin.val_castSucc]
   split_ifs <;> simp_all only [Fin.val_succ, Fin.val_castSucc] <;> omega
 
 theorem res_at_eq {i : ℕ} {t t' : K.Idx i} (heq : t = t') (f : F.cochain K i) {U : V.Opens}
@@ -54,7 +60,7 @@ theorem d_comp_d (i : ℕ) : F.d K (i + 1) ∘ₗ F.d K i = 0 := by
   case hmem =>
     rintro ⟨a, b⟩ hab
     simp only [S, Finset.compl_filter, Finset.mem_filter, Finset.mem_univ, true_and,
-      Fin.val_succ, not_le, Fin.val_castLT]
+      not_le, Fin.val_castLT]
     exact Nat.lt_succ_of_le (Finset.mem_filter.mp hab).2
   case hinj =>
     rintro ⟨a, b⟩ hab ⟨a', b'⟩ hab' heq
@@ -64,7 +70,7 @@ theorem d_comp_d (i : ℕ) : F.d K (i + 1) ∘ₗ F.d K i = 0 := by
   case hsurj =>
     rintro ⟨a', b'⟩ hab'
     have hlt : (b' : ℕ) < (a' : ℕ) := by
-      simpa [S, Finset.compl_filter, Finset.mem_filter, not_le] using hab'
+      simpa [S, Finset.compl_filter, Finset.mem_filter] using hab'
     have ha'0 : a' ≠ 0 := fun h => by simp [h] at hlt
     refine ⟨(Fin.castSucc b', a'.pred ha'0), ?_, ?_⟩
     · simp only [S, Finset.mem_filter, Finset.mem_univ, true_and, Fin.val_castSucc,

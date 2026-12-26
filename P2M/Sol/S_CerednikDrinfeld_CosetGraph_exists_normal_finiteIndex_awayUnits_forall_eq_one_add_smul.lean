@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_CosetGraph_exists_normal_finiteIndex_awayUnits_forall_eq_one_add_smul
 
 set_option autoImplicit false

@@ -1,10 +1,13 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_kw_a2_sixu_cov
-import Theorems.Thm_WeierstrassProjModel_perChartCompat_of_smooth
-import Theorems.Thm_WeierstrassProjModel_outerCompat_of_smooth
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Geometrically.Integral
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_kw_a2_sixu_cov
+public import Theorems.Thm_WeierstrassProjModel_perChartCompat_of_smooth
+public import Theorems.Thm_WeierstrassProjModel_outerCompat_of_smooth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_addMorphism_gluing
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra WeierstrassProjModel in

@@ -1,10 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Theorems.Thm_AlgebraicGeometry_IsSeparated_of_isClosedImmersion_mapDesc_openCover
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_range_sup_range_comp_eq_top_of_isPullback_chartVRing
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_associated_algEquiv_chartERing_xi_eta_of_isPullback
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Theorems.Thm_AlgebraicGeometry_IsSeparated_of_isClosedImmersion_mapDesc_openCover
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_range_sup_range_comp_eq_top_of_isPullback_chartVRing
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_associated_algEquiv_chartERing_xi_eta_of_isPullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_isSeparated_of_mumfordGlueLaws
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
@@ -121,9 +125,9 @@ theorem isClosedImmersion_ι_comp_mapDesc {U U' Z S Y : Scheme.{u}} (f : U ⟶ Z
     rw [(Iso.eq_inv_comp e).mpr he, Category.assoc]
     congr 1
     apply pullback.hom_ext
-    · simp only [pullback.mapDesc, pullback.map, Category.assoc, pullback.lift_fst, Category.comp_id]
+    · simp only [pullback.mapDesc, Category.assoc, pullback.lift_fst, Category.comp_id]
       exact pullback.lift_fst _ _ _
-    · simp only [pullback.mapDesc, pullback.map, Category.assoc, pullback.lift_snd, Category.comp_id]
+    · simp only [pullback.mapDesc, Category.assoc, pullback.lift_snd, Category.comp_id]
       exact pullback.lift_snd _ _ _
   rw [key]
   infer_instance
@@ -166,7 +170,7 @@ theorem isClosedImmersion_mapDesc_of_eq_comp {U U' Z S : Scheme.{u}} (f : U ⟶ 
   subst he
   have h1 : IsClosedImmersion (pullback.mapDesc f (e ≫ f) q ≫ pullback.snd (f ≫ q) ((e ≫ f) ≫ q)) := by
     have : pullback.mapDesc f (e ≫ f) q ≫ pullback.snd (f ≫ q) ((e ≫ f) ≫ q) = pullback.snd f (e ≫ f) := by
-      simp only [pullback.mapDesc, pullback.map, pullback.lift_snd, Category.comp_id]
+      simp only [pullback.map, pullback.lift_snd, Category.comp_id]
     rw [this]
     infer_instance
   exact IsClosedImmersion.of_comp _ (pullback.snd (f ≫ q) ((e ≫ f) ≫ q))
@@ -249,7 +253,7 @@ theorem basicOpen_eq_of_associated {x y : A} (h : Associated x y) :
     PrimeSpectrum.basicOpen x = PrimeSpectrum.basicOpen y := by
   obtain ⟨u, rfl⟩ := h
   ext p
-  simp only [SetLike.mem_coe, PrimeSpectrum.mem_basicOpen]
+  simp only [SetLike.mem_coe]
   constructor
   · intro hx hxu
     exact hx (p.2.mem_or_mem hxu |>.elim id fun hu => absurd (Ideal.eq_top_of_isUnit_mem _ hu u.isUnit) p.2.ne_top)
@@ -287,7 +291,7 @@ theorem Sset_mul {g g' : Matrix.GeneralLinearGroup (Fin 2) K₀} (hg : Sset 𝒪
   unfold Sset at *
   simp only [Vertex.act_mul]
   rcases hg with ⟨a, b⟩ | ⟨a, b⟩ <;> rcases hg' with ⟨a', b'⟩ | ⟨a', b'⟩ <;>
-    simp only [a', b', a, b, and_true, true_or, or_true, and_self]
+    simp only [a', b', a, b, and_true, true_or, or_true]
 
 theorem Sset_inv {g : Matrix.GeneralLinearGroup (Fin 2) K₀} (hg : Sset 𝒪 K₀ g₁ g) : Sset 𝒪 K₀ g₁ g⁻¹ := by
   unfold Sset at *
@@ -349,7 +353,7 @@ theorem act_wrev_s₁ : Vertex.act (wrev 𝒪 K₀ g₁) (s₁ 𝒪 K₀ g₁) =
     rw [Units.val_mul, Units.val_mul, Units.val_mul, swap_val, hg₁, scalarGL_coe]
     have : ((piU 𝒪 π hπ K₀ : K₀ˣ) : K₀) = algebraMap 𝒪 K₀ π := rfl
     ext i j; fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.vecHead, Matrix.vecTail, Matrix.smul_apply, this,
+      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail, Matrix.smul_apply, this,
         Algebra.algebraMap_eq_smul_one]
   show Vertex.act (g₁ * swap 𝒪 K₀) (Vertex.act g₁ (stdVertex 𝒪 K₀)) = stdVertex 𝒪 K₀
   rw [← Vertex.act_mul, key, Vertex.act_mul, act_swap_s₀, act_scalarGL]
@@ -545,7 +549,7 @@ theorem _root_.P2MW.S_CerednikDrinfeld_FormalOmega_isSeparated_of_mumfordGlueLaw
       rw [← IsOpenImmersion.range_pullbackSnd (ζ h) (ζ h')]
       exact ⟨p, rfl⟩
     have hsnd : pullback.mapDesc (ζ h) (ζ h') q ≫ pullback.snd (ζ h ≫ q) (ζ h' ≫ q) = pullback.snd (ζ h) (ζ h') := by
-      simp only [pullback.mapDesc, pullback.map, pullback.lift_snd, Category.comp_id]
+      simp only [pullback.mapDesc, pullback.lift_snd, Category.comp_id]
     have hpre : ∀ W, pullback.mapDesc (ζ h) (ζ h') q ⁻¹ᵁ (pullback.snd (ζ h ≫ q) (ζ h' ≫ q) ⁻¹ᵁ W) =
         pullback.snd (ζ h) (ζ h') ⁻¹ᵁ W := by
       intro W; rw [← Scheme.Hom.comp_preimage, hsnd]

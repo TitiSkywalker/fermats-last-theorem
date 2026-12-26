@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_isCompl_lieZero_lieOne_and_eq_ker_of_isNilpotent
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem sub_smul_one_mul_sub_smul_one_eq_zero {m : Type} [Fintype m] [DecidableE
   have h1 : (T - a • (1 : Matrix m m S)) * (T - b • (1 : Matrix m m S)) =
       T * T - (a + b) • T + (a * b) • (1 : Matrix m m S) := by
     rw [sub_mul, mul_sub, mul_sub]
-    simp only [smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul]
+    simp only [smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
     module
   rw [h1, hT, hab, habn]
   module

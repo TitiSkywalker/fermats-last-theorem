@@ -1,6 +1,10 @@
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Mathlib.Topology.Clopen
-import Mathlib.Topology.Compactness.Compact
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -48,7 +52,7 @@ theorem indicator_mem_testSpace {U : Set X} (hU : IsClopen U) (hUc : IsCompact U
 theorem isClopen_support_of_mem {f : X → ℂ} (hf : f ∈ testSpace X) : IsClopen (Function.support f) := by
   have h : Function.support f = {x | f x = 0}ᶜ := by
     ext x
-    simp only [Function.mem_support, Set.mem_compl_iff, Set.mem_setOf_eq, ne_eq]
+    simp only [Function.mem_support, Set.mem_compl_iff, Set.mem_setOf_eq]
   rw [h]
   exact (hf.1.isClopen_fiber 0).compl
 

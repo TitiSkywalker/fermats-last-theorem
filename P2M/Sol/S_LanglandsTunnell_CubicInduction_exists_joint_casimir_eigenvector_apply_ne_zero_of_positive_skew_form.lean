@@ -1,10 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_casimir_archDeriv_and_comm
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_sum_archDeriv_rev_eq_casimir3_add_casimir1_casimir1_sub_three_smul_casimir2
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_casimir_archDeriv_and_comm
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_sum_archDeriv_rev_eq_casimir3_add_casimir1_casimir1_sub_three_smul_casimir2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_joint_casimir_eigenvector_apply_ne_zero_of_positive_skew_form
 attribute [-simp] LanglandsTunnell.CubicInduction.WhittakerBlock.coe_archDerivₗ_apply
 
@@ -86,7 +90,7 @@ theorem le_span_jointEigenvectors [FiniteDimensional ℂ V] (T : Fin 3 → Modul
         map_smul' := fun z x => by
           have h := hBlin z x 0 v
           rw [add_zero, hB0, add_zero] at h
-          simpa using h }
+          exact h }
     have hφ : ∀ w, φ w = B w v := fun w => rfl
     let W' : Submodule ℂ V := W ⊓ LinearMap.ker φ
     have hW'st : ∀ k, ∀ w ∈ W', T k w ∈ W' := by
@@ -558,11 +562,11 @@ theorem main
       map_add' := fun x y => by
         have h := h6 1 _ x.2 _ y.2 y₂ k
         rw [one_smul, one_mul] at h
-        simpa using h
+        exact h
       map_smul' := fun z x => by
         have h := h6 z _ x.2 0 M.zero_mem y₂ k
         rw [add_zero, hA0, add_zero] at h
-        simpa using h }
+        exact h }
   let ℓ : ↥W →ₗ[ℂ] ℂ := ℓM.comp W.subtype
   have hℓ : ∀ x : ↥W, ℓ x = A ((x : ↥M) : G → ℂ) y₂ k := fun x => rfl
   have hℓ₀ : ℓ ⟨⟨w₀, hw₀⟩, hw₀W⟩ ≠ 0 := by rw [hℓ]; exact hne

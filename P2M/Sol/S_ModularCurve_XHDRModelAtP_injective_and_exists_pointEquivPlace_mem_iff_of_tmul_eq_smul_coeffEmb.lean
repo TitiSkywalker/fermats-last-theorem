@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_XH
-import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
+public import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_injective_and_exists_pointEquivPlace_mem_iff_of_tmul_eq_smul_coeffEmb
 
 set_option autoImplicit false
@@ -409,7 +413,7 @@ theorem φ_section (b : B) :
   rw [h2, Iso.inv_hom_id_apply]
   have h3 := congrArg (fun ψ => ψ.hom b) (Scheme.ΓSpecIso_inv_naturality
     (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R) (A := K) (B := B)).toRingHom))
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h3
+  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h3
   rw [← h3]
   rfl
 
@@ -664,7 +668,7 @@ theorem exists_eval (𝔮' : PrimeSpectrum (AlgebraicClosure ℚ ⊗[R p] ↥B))
     apply RingHom.ext
     intro a
     have h3 := congrArg (fun f => f.hom a) h2
-    simpa using h3
+    exact h3
   · have hpt : (Spec.map χc) (closedPoint (AlgebraicClosure ℚ)) = 𝔮' := by
       apply (g𝔛 p M H hpM hj 𝔛 B ιB hιB).isOpenEmbedding.injective
       rw [← Scheme.Hom.comp_apply, hχc, hy₀, hy1, hxg]

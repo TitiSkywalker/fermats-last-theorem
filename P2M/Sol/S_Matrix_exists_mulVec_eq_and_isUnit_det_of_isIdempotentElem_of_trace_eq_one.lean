@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Matrix_det_eq_zero_of_isIdempotentElem_of_trace_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Matrix_det_eq_zero_of_isIdempotentElem_of_trace_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_mulVec_eq_and_isUnit_det_of_isIdempotentElem_of_trace_eq_one
 
 set_option autoImplicit false
@@ -22,17 +27,17 @@ theorem solution {A : Type u} [CommRing A] [IsLocalRing A]
     refine ⟨fun i => e i 0, fun i => (1 - e) i 1, ?_, ?_, ?_⟩
     · have : (Matrix.of (fun i j => ![(fun i => e i 0), (fun i => (1 - e) i 1)] j i)).det = e 0 0 := by
         rw [Matrix.det_fin_two]
-        simp [Matrix.of_apply, Matrix.sub_apply, Matrix.one_apply]
+        simp [Matrix.sub_apply, Matrix.one_apply]
         linear_combination (-1 : A) * hdet'
       rw [this]; exact h00
     · ext i
       have := hee i 0
-      simp only [Matrix.mul_apply, Fin.sum_univ_two] at this
+      simp only [Matrix.mul_apply] at this
       simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, this]
     · ext i
       have h := hee i 1
-      simp only [Matrix.mul_apply, Fin.sum_univ_two] at h
-      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.sub_apply, Matrix.one_apply, mul_sub]
+      simp only [Matrix.mul_apply] at h
+      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.sub_apply, mul_sub]
       fin_cases i <;> simp at h ⊢ <;> linear_combination (-1 : A) * h
   ·
     refine ⟨fun i => e i 1, fun i => (1 - e) i 0, ?_, ?_, ?_⟩
@@ -43,10 +48,10 @@ theorem solution {A : Type u} [CommRing A] [IsLocalRing A]
       rw [this]; exact h11.neg
     · ext i
       have := hee i 1
-      simp only [Matrix.mul_apply, Fin.sum_univ_two] at this
+      simp only [Matrix.mul_apply] at this
       simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, this]
     · ext i
       have h := hee i 0
-      simp only [Matrix.mul_apply, Fin.sum_univ_two] at h
-      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.sub_apply, Matrix.one_apply, mul_sub]
+      simp only [Matrix.mul_apply] at h
+      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.sub_apply, mul_sub]
       fin_cases i <;> simp at h ⊢ <;> linear_combination (-1 : A) * h

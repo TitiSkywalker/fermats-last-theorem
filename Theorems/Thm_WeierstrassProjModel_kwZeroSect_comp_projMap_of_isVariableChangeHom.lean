@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
-import P2M.Util
-import P2M.Sol.S_WeierstrassProjModel_kwZeroSect_comp_projMap_of_isVariableChangeHom
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassProjModel_kwZeroSect_comp_projMap_of_isVariableChangeHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

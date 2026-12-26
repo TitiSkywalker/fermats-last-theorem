@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_WindowedSiegelSet
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_WindowedSiegel_sum_mult_mul_log_topNormSq_mul_rowNormSq_div_eq_neg_log_archHeight_sub_log_archHeight_weyl_mul
+module
+public import Definitions.Def_AutomorphicForm_WindowedSiegelSet
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_WindowedSiegel_sum_mult_mul_log_topNormSq_mul_rowNormSq_div_eq_neg_log_archHeight_sub_log_archHeight_weyl_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

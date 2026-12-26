@@ -1,8 +1,12 @@
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_AutomorphicForm_integral_mul_eq_integral_mul_weight_mul_tsum_sub_average_of_isCuspidalFn
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_AutomorphicForm_integral_mul_eq_integral_mul_weight_mul_tsum_sub_average_of_isCuspidalFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_norm_integral_mul_le_mul_setIntegral_norm_of_isCuspidalFn
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -41,7 +45,7 @@ private theorem continuous_entry : Continuous (fun g : G₂ => ((g : Matrix (Fin
   Units.continuous_val.matrix_elem 0 1
 
 private theorem entry_unip (t : 𝔸) : ((unipotentGL2 t : G₂) : Matrix (Fin 2) (Fin 2) 𝔸) 0 1 = t := by
-  simp [unipotentGL2_coe]
+  simp
 
 private theorem finite_setOf_unip_mul_mem {C : Set G₂} (hC : IsCompact C) (y : G₂) :
     {β : K | unipotentGL2 (ι β) * y ∈ C}.Finite := by
@@ -204,7 +208,7 @@ theorem solution
                   exact hP y
               _ = ε * ‖φ y‖ := by ring
           · rw [Set.indicator_of_notMem hy] at h1 ⊢
-            have hw00 : w y = 0 := le_antisymm (by simpa using h1) (hw0 y)
+            have hw00 : w y = 0 := le_antisymm (h1) (hw0 y)
             simp [hw00]
     _ = ε * ∫ y in R, ‖φ y‖ ∂(adelicGLHaar (Fin 2) (𝓞 K) K) := by
           rw [integral_const_mul, integral_indicator hRm]

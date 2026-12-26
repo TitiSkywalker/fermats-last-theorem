@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Definitions.Def_Nat_MacaulayPow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Definitions.Def_Nat_MacaulayPow
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow
 
 set_option autoImplicit false
@@ -185,7 +191,7 @@ theorem MonW_succ {j : ℕ} (h : j < n + 1) (e : ℕ) :
       · have := degree_sub_var n h u h1
         omega
       · have := hsupp i hi
-        simp only [Finsupp.coe_tsub, Pi.sub_apply, var_apply] at this
+        simp only [Finsupp.coe_tsub, var_apply] at this
         have hij : (i : ℕ) ≠ j := by omega
         simpa [hij] using this
 
@@ -411,7 +417,7 @@ theorem Bplus_union_shift (w j δ : ℕ) (hj : j < n + 1) (hjw : j + 1 ≤ w)
           have h0 := ((mem_MonW n _ _ _).1 hv).2 ⟨j, hj⟩ le_rfl
           by_cases hlj : l = ⟨j, hj⟩
           · subst hlj
-            simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_eq_same, var] at h0 hl
+            simp only [Pi.sub_apply, Finsupp.single_eq_same, var] at h0 hl
             omega
           · simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_apply, if_neg hlj] at h0
             omega
@@ -452,7 +458,7 @@ theorem Bplus_union_shift (w j δ : ℕ) (hj : j < n + 1) (hjw : j + 1 ≤ w)
             have := hdiv ⟨j, hj⟩ (by omega)
             rw [← hvar] at this
             refine ⟨?_, this⟩
-            simp only [Finsupp.coe_tsub, Pi.sub_apply] at hujj ⊢
+            simp only [Finsupp.coe_tsub] at hujj ⊢
             omega
         · right
           have hii : 1 ≤ (u - var n j hj) i := by
@@ -551,7 +557,7 @@ theorem finrank_piece_eq_card (K : Type) [Field K] (J : Ideal (MvPolynomial (Fin
   let φ : ↥V →ₗ[K] (↥D → K) :=
     { toFun := fun p m => coeff m.1 p.1
       map_add' := fun p q => by ext m; simp
-      map_smul' := fun c p => by ext m; simp [coeff_smul] }
+      map_smul' := fun c p => by ext m; simp }
   have hφ : ∀ (p : ↥V) (m : ↥D), φ p m = coeff m.1 p.1 := fun _ _ => rfl
 
   have hker : LinearMap.ker φ = Submodule.comap V.subtype (J.restrictScalars K) := by
@@ -569,7 +575,7 @@ theorem finrank_piece_eq_card (K : Type) [Field K] (J : Ideal (MvPolynomial (Fin
       Submodule.sum_mem _ fun m _ => Submodule.smul_mem _ _ (isHomogeneous_monomial _ (hD m.1 m.2))
     refine ⟨⟨q, hq⟩, funext fun m' => ?_⟩
     rw [hφ]
-    simp only [q, coeff_sum, coeff_smul, coeff_monomial, smul_eq_mul, mul_ite, mul_one, mul_zero]
+    simp only [q, coeff_sum, coeff_smul, coeff_monomial, smul_eq_mul, mul_ite, mul_zero]
     rw [Finset.sum_eq_single m']
     · simp
     · intro m _ hm
@@ -598,7 +604,7 @@ theorem exists_ideal (δ a : ℕ) (ha : a ≤ (n + (δ + 1)).choose n) (K : Type
   have hmemB : ∀ m ∈ B, m.degree = δ + 1 := fun m hm => ((mem_MonW n _ _ _).1 (hB hm)).1
   set G : Finset (Fin (n + 1) →₀ ℕ) := Mon n (δ + 1) \ B with hGdef
   have hmemG : ∀ m : Fin (n + 1) →₀ ℕ, m ∈ G ↔ m.degree = δ + 1 ∧ m ∉ B := fun m => by
-    simp [hGdef, Finset.mem_sdiff]
+    simp [hGdef]
   set s : Set (MvPolynomial (Fin (n + 1)) K) := (fun m => monomial m (1 : K)) '' (↑G : Set _) with hsdef
   refine ⟨Ideal.span s, ⟨s, ?_, rfl⟩, ?_, ?_⟩
   ·
@@ -626,7 +632,7 @@ theorem exists_ideal (δ a : ℕ) (ha : a ≤ (n + (δ + 1)).choose n) (K : Type
       constructor
       · intro h u hu
         by_contra hc
-        obtain ⟨g, hg, hgu⟩ := h u (by simpa [mem_support_iff] using hc)
+        obtain ⟨g, hg, hgu⟩ := h u (by simpa using hc)
         have hg' := (hmemG g).1 hg
         have hu' := (mem_Bplus n _ _ _ _).1 hu
         have hdeg : g.degree + 1 = u.degree := by

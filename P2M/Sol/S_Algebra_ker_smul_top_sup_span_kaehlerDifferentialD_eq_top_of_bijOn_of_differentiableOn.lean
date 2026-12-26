@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_ker_smul_top_sup_span_kaehlerDifferentialD_eq_top_of_bijOn_of_differentiableOn
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem rankAtStalk_bot (h1 : Module.rank R M = 1) :
     Module.rankAtStalk M (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum R) = 1 := by
   have hp : (⊥ : Ideal R).primeCompl ≤ nonZeroDivisors R := by
     intro x hx
-    exact mem_nonZeroDivisors_of_ne_zero (by simpa [Ideal.primeCompl] using hx)
+    exact mem_nonZeroDivisors_of_ne_zero (by simpa using hx)
   unfold Module.rankAtStalk
   apply Module.finrank_eq_of_rank_eq
   rw [IsLocalization.rank_eq (Localization.AtPrime (⊥ : Ideal R)) (⊥ : Ideal R).primeCompl hp,
@@ -71,7 +77,7 @@ theorem exists_generator_mod (h1 : Module.rank R M = 1) (𝔪 : Ideal R) [h𝔪 
   obtain ⟨v, hv⟩ := hc
 
   have hv' : ((v : R) * (u * s₀ : 𝔪.primeCompl)) • m = ((v : R) * r) • m₀ := by
-    simpa [Submonoid.smul_def, smul_smul, mul_assoc] using hv
+    simpa [Submonoid.smul_def, smul_smul] using hv
   set w : R := (v : R) * (u * s₀ : 𝔪.primeCompl) with hw
   have hwn : w ∉ 𝔪 := (𝔪.primeCompl.mul_mem v.2 (u * s₀).2)
   obtain ⟨y, i, hi, hyi⟩ := h𝔪.exists_inv hwn

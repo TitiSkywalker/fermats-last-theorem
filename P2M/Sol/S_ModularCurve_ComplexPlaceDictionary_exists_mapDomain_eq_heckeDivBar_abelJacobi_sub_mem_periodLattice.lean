@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-import Definitions.Def_ModularCurve_PeriodLattice
-import Definitions.Def_ModularCurve_HeckeOperatorTotal
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
-import Theorems.Thm_ModularCurve_isCurveOver_laurentBaseChange_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_heckeDivBar_single_pt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import Definitions.Def_ModularCurve_HeckeOperatorTotal
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
+public import Theorems.Thm_ModularCurve_isCurveOver_laurentBaseChange_modularFunctionFieldFull
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_heckeDivBar_single_pt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ComplexPlaceDictionary_exists_mapDomain_eq_heckeDivBar_abelJacobi_sub_mem_periodLattice
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation HeckeEis.instFiniteIndexHeckeUpper ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.jqNModC_one ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero
@@ -48,7 +53,7 @@ theorem periodAlong_eq_sub (N : ℕ) (f : CuspForm (CongruenceSubgroup.Gamma0 N)
   set g : ℝ → ℂ := fun t => F (ModularCurve.segmentPath τ₀ τ₁ t) with hg
   have hgF : ∀ t, g t = (F ∘ ofComplex) (ModularCurve.segmentPoint τ₀ τ₁ t) := by
     intro t
-    simp only [hg, Function.comp]
+    simp only [hg]
     congr 1
     rw [← ModularCurve.coe_segmentPath, ofComplex_apply]
   have hg0 : g 0 = F τ₀ := by
@@ -122,7 +127,7 @@ theorem hasDerivAt_comp_heckeMatrix (hF : ∀ τ : ℍ, HasDerivAt (F ∘ ofComp
     HasDerivAt ((fun z : ℍ => F (heckeMatrix p j • z)) ∘ ofComplex)
       ((p : ℂ)⁻¹ * f (heckeMatrix p j • τ)) ↑τ := by
   have hlin : HasDerivAt (fun z : ℂ => (z + j) / p) ((p : ℂ)⁻¹) (τ : ℂ) := by
-    simpa [div_eq_mul_inv] using ((hasDerivAt_id (τ : ℂ)).add_const (j : ℂ)).div_const (p : ℂ)
+    simpa using ((hasDerivAt_id (τ : ℂ)).add_const (j : ℂ)).div_const (p : ℂ)
   have hout : HasDerivAt (F ∘ ofComplex) (f (heckeMatrix p j • τ)) (((τ : ℂ) + j) / p) := by
     have := hF (heckeMatrix p j • τ)
     rwa [coe_heckeMatrix_smul hp] at this
@@ -247,9 +252,9 @@ theorem aj_lift_sub_dualHeckeRep (ℓ : ℕ) [Fact ℓ.Prime] (τ : ℍ) :
     aj_lift_apply N ℓ f hF.1, aj_lift_apply N ℓ f hF.1]
   simp only [heckePrim]
   split_ifs with h
-  · simp only [add_zero, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range]
+  · simp only [add_zero, Finset.sum_sub_distrib, Finset.card_range]
     ring
-  · simp only [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range]
+  · simp only [Finset.sum_sub_distrib, Finset.card_range]
     ring
 
 theorem aj_liftHom_sub_dualHeckeRep (ℓ : ℕ) [Fact ℓ.Prime] (c : ℍ →₀ ℤ) :
@@ -269,7 +274,7 @@ theorem aj_liftHom_sub_dualHeckeRep (ℓ : ℕ) [Fact ℓ.Prime] (c : ℍ →₀
       AddMonoidHom.id_apply, zmultiplesHom_apply, ← smul_sub]
     rw [aj_lift_sub_dualHeckeRep N ℓ τ]
   have h := DFunLike.congr_fun hΦΨ c
-  simp only [Φ, Ψ, AddMonoidHom.sub_apply, AddMonoidHom.comp_apply, LinearMap.toAddMonoidHom_coe,
+  simp only [Φ, AddMonoidHom.sub_apply, AddMonoidHom.comp_apply, LinearMap.toAddMonoidHom_coe,
     zmultiplesHom_apply, Finsupp.liftAddHom_apply] at h
   rw [h]
   rfl

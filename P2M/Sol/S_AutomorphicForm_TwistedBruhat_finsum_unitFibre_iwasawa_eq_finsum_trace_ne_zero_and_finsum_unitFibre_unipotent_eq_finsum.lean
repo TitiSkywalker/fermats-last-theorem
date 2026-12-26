@@ -1,9 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_AdelicTracePushforward
-import Theorems.Thm_LT_TwistedNorm_exists_mem_unipotentCell_and_normClassMap_eq_iff_exists_mul_eq_mul_map_and_trace_ne_zero_of_apply_one_zero_eq_zero
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
+public import Definitions.Def_AutomorphicForm_AdelicTracePushforward
+public import Theorems.Thm_LT_TwistedNorm_exists_mem_unipotentCell_and_normClassMap_eq_iff_exists_mul_eq_mul_map_and_trace_ne_zero_of_apply_one_zero_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_TwistedBruhat_finsum_unitFibre_iwasawa_eq_finsum_trace_ne_zero_and_finsum_unitFibre_unipotent_eq_finsum
 
 set_option autoImplicit false
@@ -112,7 +115,7 @@ theorem arg_unipotent (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L 
   calc _ = k⁻¹ * ((diagOne t)⁻¹ * (unipotentGL2 x)⁻¹ * (unipotentGL2 b * unipotentGL2 (D.act σ q)) *
           centralScalar (𝓞 L) L (M4aHerbrand.IdeleGaloisDescent.unitsAct D σ ζ) *
           unipotentGL2 (D.act σ x) * diagOne (M4aHerbrand.IdeleGaloisDescent.unitsAct D σ t)) * sigmaAdelicAct K L D σ k := by
-        simp only [map_mul, mul_inv_rev, sigmaAdelicAct_centralScalar, sigmaAdelicAct_unipotentGL2, sigmaAdelicAct_diagOne]
+        simp only [map_mul, sigmaAdelicAct_centralScalar, sigmaAdelicAct_unipotentGL2, sigmaAdelicAct_diagOne]
         group
     _ = _ := by rw [H]; group
 
@@ -209,7 +212,7 @@ theorem finsum_unitFibre_eq (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (�
     refine ⟨(unipotentGL2_mem_normUnipotentSet_iff K L σ hgen b).2 hb, ?_, ?_, ?_⟩ <;> simp
   · intro b _ b' _ h
     have := congrArg (fun δ : GL (Fin 2) L => (δ : Matrix (Fin 2) (Fin 2) L) 0 1) h
-    simpa using this
+    exact this
   · intro δ hδ
     obtain ⟨hN, h10, h11, h00⟩ := hδ
     refine ⟨(δ : Matrix (Fin 2) (Fin 2) L) 0 1, ?_, (eq_unipotentGL2_of_entries L h10 h11 h00).symm⟩
@@ -239,7 +242,7 @@ theorem finsum_unitFibre_box_eq (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L
     refine ⟨?_, ?_, ?_⟩ <;> simp
   · intro b _ b' _ h
     have := congrArg (fun δ : GL (Fin 2) L => (δ : Matrix (Fin 2) (Fin 2) L) 0 1) h
-    simpa using this
+    exact this
   · intro δ hδ
     obtain ⟨h10, h11, h00⟩ := hδ
     exact ⟨(δ : Matrix (Fin 2) (Fin 2) L) 0 1, Set.mem_univ _, (eq_unipotentGL2_of_entries L h10 h11 h00).symm⟩

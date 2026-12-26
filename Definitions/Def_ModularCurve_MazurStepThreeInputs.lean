@@ -1,5 +1,11 @@
-import Definitions.Def_ModularCurve_Eisenstein
-import Definitions.Def_ModularCurve_MazurStepThree
+module
+public import Definitions.Def_ModularCurve_Eisenstein
+public import Definitions.Def_ModularCurve_MazurStepThree
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_PadicComplex_TateTrace
-import Definitions.Def_PadicAlgCl_CyclotomicTower
-import Theorems.Thm_PadicAlgCl_finrank_cyclotomicTower_and_pow_mem_fixingSubgroup
-import Theorems.Thm_PadicComplex_exists_isTateTrace_cyclotomicTower
-import Theorems.Thm_PadicComplex_exists_forall_pow_eq_one_of_isTateTrace_of_tmul_eq_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicComplex_GaloisAction
+public import Definitions.Def_PadicComplex_TateTrace
+public import Definitions.Def_PadicAlgCl_CyclotomicTower
+public import Theorems.Thm_PadicAlgCl_finrank_cyclotomicTower_and_pow_mem_fixingSubgroup
+public import Theorems.Thm_PadicComplex_exists_isTateTrace_cyclotomicTower
+public import Theorems.Thm_PadicComplex_exists_forall_pow_eq_one_of_isTateTrace_of_tmul_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicComplex_eq_zero_of_forall_smul_eq_cyclotomicCharacter_zpow_mul
 
 set_option autoImplicit false
@@ -144,7 +149,7 @@ variable {p}
 
 lemma isGen_pow {m : ℕ} {σ : Γ} (hσ : IsGen p m σ) (j : ℕ) : IsGen p (m + j) (σ ^ (p ^ j)) := by
   induction j with
-  | zero => simpa using hσ
+  | zero => exact hσ
   | succ j ih =>
       have h := hcyc p (m + j) _ ih.1 ih.2
       refine ⟨?_, ?_⟩
@@ -310,10 +315,10 @@ theorem solution
         ((1 : ℂ_[p]) ⊗ₜ[ℚ_[p]] ((ψ σ : ℚ_[p]ˣ) : ℚ_[p])) * x := by
     intro σ
     simp only [x, Algebra.TensorProduct.map_tmul, PadicComplex.galAlgHom_apply, AlgHom.coe_id, id_eq,
-      Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one]
+      Algebra.TensorProduct.tmul_mul_tmul, mul_one]
     rw [hc, cyclotomicCharacter_localGaloisToGlobal, hψ, ← map_zpow₀, Algebra.algebraMap_eq_smul_one,
       smul_mul_assoc, one_mul, TensorProduct.smul_tmul]
-    simp [χ]
+    simp
 
   obtain ⟨d, -, hR⟩ := PadicComplex.exists_isTateTrace_cyclotomicTower p
   have hψ' : ∀ σ : Kb.fixingSubgroup,

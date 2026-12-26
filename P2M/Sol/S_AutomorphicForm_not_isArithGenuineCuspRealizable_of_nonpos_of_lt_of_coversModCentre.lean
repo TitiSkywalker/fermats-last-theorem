@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_not_isArithGenuineCuspRealizable_of_nonpos_of_lt_of_coversModCentre
 
 open NumberField NumberField.AdelicLevel NumberField.AdelicBox
@@ -107,8 +113,8 @@ private theorem coe_mapGL_lowerUnip {w : InfinitePlace K} (n : ℤ) :
     ((Matrix.SpecialLinearGroup.mapGL w.Completion (lowerUnip n) : GL (Fin 2) w.Completion) :
         Matrix (Fin 2) (Fin 2) w.Completion) = !![1, 0; (n : w.Completion), 1] := by
   ext i j
-  simp only [Matrix.SpecialLinearGroup.mapGL, lowerUnip]
-  fin_cases i <;> fin_cases j <;> simp [eq_intCast]
+  simp only [lowerUnip]
+  fin_cases i <;> fin_cases j <;> simp
 
 omit [NumberField K] in
 private theorem lowerUnip_mul_apply_zero {w : InfinitePlace K} (n : ℤ) (s : GL (Fin 2) w.Completion)
@@ -211,7 +217,7 @@ private theorem xWindowSq_lowerUnip_mul_le {w : InfinitePlace K} (s : GL (Fin 2)
     push Not at hneg
     have hnt : 0 ≤ (n : ℝ) * τ := mul_nonneg (Nat.cast_nonneg n) hτ.le
     have hprod : 0 ≤ (β - (n : ℝ) * τ) * |u| := mul_nonneg (by linarith) (abs_nonneg u)
-    nlinarith [hprod, hn, hβ, hnt]
+    linarith [hprod, hn, hβ, hnt]
   have hrow : ((n : ℝ) * τ - β) ^ 2 ≤ rowNormSq (A : Matrix (Fin 2) (Fin 2) w.Completion) :=
     (pow_le_pow_left₀ hnτ hbot 2).trans (sq_le_rowNormSq _ j)
   have hrowpos : 0 < rowNormSq (A : Matrix (Fin 2) (Fin 2) w.Completion) := rowNormSq_pos A
@@ -220,7 +226,7 @@ private theorem xWindowSq_lowerUnip_mul_le {w : InfinitePlace K} (s : GL (Fin 2)
       pow_le_pow_left₀ (by linarith) hn 2
     have h2 : (((n : ℝ) * τ - β) * |u|) ^ 2 = u ^ 2 * ((n : ℝ) * τ - β) ^ 2 := by
       rw [mul_pow, sq_abs]; ring
-    nlinarith [h1, h2, sq_nonneg β]
+    linarith [h1, h2, sq_nonneg β]
   calc xWindowSq A
       ≤ topNormSq (A : Matrix (Fin 2) (Fin 2) w.Completion)
           / rowNormSq (A : Matrix (Fin 2) (Fin 2) w.Completion) := xWindowSq_le_div A
@@ -547,7 +553,7 @@ private theorem finite_bad_params {w : InfinitePlace K} (A B : GL (Fin 2) w.Comp
   simp only [map_add, map_mul] at hX
   show X₀ + e t * X₁ + (e t) ^ 2 * X₂ = 0
   rw [← he] at hX
-  simp only [← ha, ← hb, ← hc, ← hd, ← hp, ← hq, ← hr, ← hs, hreal] at hX
+  simp only [← ha, ← hb, ← hc, ← hd, ← hq, ← hr, ← hs, hreal] at hX
   simp only [hX₀, hX₁, hX₂]
   linear_combination hX
 
@@ -601,7 +607,7 @@ private theorem aC_unipAdelic (w : InfinitePlace K) (t : w.Completion) :
     aC w (unipAdelic w t) = unipL t := by
   apply Units.ext
   ext i j
-  simp only [aC, archComponent_apply, glArch_apply, coe_unipL]
+  simp only [aC, archComponent_apply, glArch_apply]
   fin_cases i <;> fin_cases j <;> simp [unipAdelic, tAdele] <;> rfl
 
 private theorem aC_centralScalar_apply (w : InfinitePlace K) (z : (AdeleRing (𝓞 K) K)ˣ) (i j : Fin 2) :

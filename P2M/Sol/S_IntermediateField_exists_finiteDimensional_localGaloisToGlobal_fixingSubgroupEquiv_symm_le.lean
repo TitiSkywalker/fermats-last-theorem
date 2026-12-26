@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_exists_finiteDimensional_localGaloisToGlobal_fixingSubgroupEquiv_symm_le
 
 set_option autoImplicit false

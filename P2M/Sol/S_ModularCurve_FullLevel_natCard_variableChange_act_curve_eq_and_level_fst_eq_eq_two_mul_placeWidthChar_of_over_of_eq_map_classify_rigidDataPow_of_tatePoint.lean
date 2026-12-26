@@ -1,46 +1,35 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Definitions.Def_EllipticCurve_WeilPairingFun
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Theorems.Thm_ModularCurve_FullLevel_forall_nsmul_eq_zero_of_over_of_eq_map_classify_rigidDataPow
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_addOrderOf_eq_forall_isRoot_level_fst_of_raw_rigidDataPow
-import Theorems.Thm_ModularCurve_FullLevel_residue_mem_toValuationSubring_of_cuspRegular_of_isRational
-import Theorems.Thm_ModularCurve_FullLevel_exists_isModuliPlaceOf_map_frobenius_of_forall_evalAt_eq_of_eq_map_classify_rigidDataPow_of_tatePoint
-import Theorems.Thm_ModularCurve_two_mul_placeWidthChar_eq_natCard_rationalAut_map_eq_of_toValuationSubring_eq_comap_moduliPlace
-import Theorems.Thm_ModularCurve_eq_of_isModuliPlaceOf
-import Theorems.Thm_ModularCurve_natCard_variableChange_smul_eq_and_kernelVariableChangeDeg_eq_eq_of_ringEquiv
-import Theorems.Thm_ModularCurve_natCard_variableChange_smul_eq_and_kernelVariableChangeDeg_eq_eq_natCard_rationalAut_map_zmultiples_eq
-import Definitions.Def_ModularCurve_ModuliPlace
-import Definitions.Def_ModularCurve_ModuliPointMap
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Theorems.Thm_ModularCurve_FullLevel_exists_place_forall_evalAt_eq_apply_qExpand_of_eq_map_classify_rigidDataPow
-import Theorems.Thm_ModularCurve_FullLevel_exists_rational_integral_cuspRegular_evalAt_ne_of_isRational_of_ne
-import Theorems.Thm_ModularCurve_FullLevel_qExpand_mem_chartAlgFin_of_cuspRegular_of_mem_integers
-import Theorems.Thm_ModularCurve_qExpand_coeffEmb_mem_laurentBaseChange_xHFunctionField_of_mem_modularFunctionFieldFull
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Definitions.Def_EllipticCurve_WeilPairingFun
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Theorems.Thm_ModularCurve_FullLevel_forall_nsmul_eq_zero_of_over_of_eq_map_classify_rigidDataPow
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_addOrderOf_eq_forall_isRoot_level_fst_of_raw_rigidDataPow
+public import Theorems.Thm_ModularCurve_FullLevel_residue_mem_toValuationSubring_of_cuspRegular_of_isRational
+public import Theorems.Thm_ModularCurve_FullLevel_exists_isModuliPlaceOf_map_frobenius_of_forall_evalAt_eq_of_eq_map_classify_rigidDataPow_of_tatePoint
+public import Theorems.Thm_ModularCurve_two_mul_placeWidthChar_eq_natCard_rationalAut_map_eq_of_toValuationSubring_eq_comap_moduliPlace
+public import Theorems.Thm_ModularCurve_natCard_variableChange_smul_eq_and_kernelVariableChangeDeg_eq_eq_of_ringEquiv
+public import Theorems.Thm_ModularCurve_natCard_variableChange_smul_eq_and_kernelVariableChangeDeg_eq_eq_natCard_rationalAut_map_zmultiples_eq
+public import Theorems.Thm_ModularCurve_FullLevel_exists_place_forall_evalAt_eq_apply_qExpand_of_eq_map_classify_rigidDataPow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_natCard_variableChange_act_curve_eq_and_level_fst_eq_eq_two_mul_placeWidthChar_of_over_of_eq_map_classify_rigidDataPow_of_tatePoint
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType CuspForm.instModuleZModIntTwoCuspForms CuspForm.instAddCommGroupIntTwoCuspForms ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent CuspForm.instModuleTwoCuspForms CuspForm.instIsScalarTowerTwoCuspForms CuspForm.instAddCommGroupTwoCuspForms CuspForm.instIsScalarTowerSelfTwoCuspForms CuspForm.instModuleQuotientTwoCuspForms CuspForm.GammaH_finiteIndex ModularCurve.LevelP.instCommRingUnivBase ModularCurve.LevelP.instAwayMvPolynomialFinOfNatNatIntPDeltaUnivBase ModularCurve.LevelP.instCommRingTorsionPointRing ModularCurve.LevelP.instCommRingPsiRoot
 attribute [-instance] ModularCurve.LevelP.instIsScalarTowerTwoPointRingBasisRing ModularCurve.LevelP.instAlgebraPsiRoot ModularCurve.LevelP.instIsScalarTowerPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraMvPolynomialFinOfNatNatIntUnivBase ModularCurve.LevelP.instAlgebraTwoPointRing ModularCurve.LevelP.instIsScalarTowerTorsionPointRingTwoPointRing ModularCurve.LevelP.instAwayTwoPointRingIndepDenomBasisRing ModularCurve.LevelP.instCommRingBasisRing ModularCurve.LevelP.instAlgebraTorsionPointRing ModularCurve.LevelP.instAlgebraPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraBasisRing ModularCurve.LevelP.instAlgebraTwoPointRingBasisRing AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulNat AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instZero WeierstrassCurve.Generic.isElliptic_curve WeierstrassCurve.instIsCommFormalGroup AdicCompletion.instIsLocalRingMaximalIdeal MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing MvFormalGroup.End.instMonoid MvFormalGroup.End.instSemiring MvFormalGroup.End.instAddCommMonoid MvFormalGroup.Hom.instZero MvFormalGroup.Hom.instAdd MvFormalGroup.Hom.instAddCommMonoid MvFormalGroup.instIsCommAddMv MvFormalGroup.instIsCommOfFormalGroup GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId
@@ -93,7 +82,7 @@ theorem isUnit_iff_ne_zero_and_inv_mem {K : Type*} [Field K] (A : ValuationSubri
     have h1 : ((u⁻¹ : (↥A)ˣ) : ↥A) * (⟨x, hx⟩ : ↥A) = 1 := by rw [← hu, Units.inv_mul]
     have h1' : (((u⁻¹ : (↥A)ˣ) : ↥A) : K) * x = 1 := by
       have := congrArg Subtype.val h1
-      simpa using this
+      exact this
     have hx0 : x ≠ 0 := by
       intro h0; rw [h0, mul_zero] at h1'; exact zero_ne_one h1'
     refine ⟨hx0, ?_⟩
@@ -224,13 +213,13 @@ theorem solution
   haveI hιloc : IsLocalHom ι := by
     constructor
     intro a ha
-    have h1 := (HVR.isUnit_iff_ne_zero_and_inv_mem A _ (ι a).2).mp (by simpa using ha)
+    have h1 := (HVR.isUnit_iff_ne_zero_and_inv_mem A _ (ι a).2).mp (ha)
     have ha0 : ((a : ↥k₀) : AlgebraicClosure ℚ) ≠ 0 := h1.1
     have ha0' : (a : ↥k₀) ≠ 0 := fun h => ha0 (by rw [h]; simp)
     have hinv : ((a : ↥k₀))⁻¹ ∈ A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ)) := by
       rw [ValuationSubring.mem_comap, map_inv₀]; exact h1.2
     have := (HVR.isUnit_iff_ne_zero_and_inv_mem (A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))) (a : ↥k₀) a.2).mpr ⟨ha0', hinv⟩
-    simpa using this
+    exact this
   let θ : (ResidueField ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ)))) →+* (ResidueField ↥A) := IsLocalRing.ResidueField.map ι
   have hθ : ∀ a : ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))), θ (IsLocalRing.residue ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))) a) =
       IsLocalRing.residue ↥A ⟨((a : ↥k₀) : AlgebraicClosure ℚ), ValuationSubring.mem_comap.mp a.2⟩ := fun a => rfl
@@ -352,7 +341,7 @@ theorem solution
   have hcyc : IsAddCyclic (AddSubgroup.zmultiples gt) :=
     ⟨⟨⟨gt, AddSubgroup.mem_zmultiples gt⟩, fun z => by
       obtain ⟨k, hk⟩ := AddSubgroup.mem_zmultiples_iff.mp z.2
-      exact ⟨k, Subtype.ext (by simpa using hk)⟩⟩⟩
+      exact ⟨k, Subtype.ext (hk)⟩⟩⟩
   have hcount := ModularCurve.two_mul_placeWidthChar_eq_natCard_rationalAut_map_eq_of_toValuationSubring_eq_comap_moduliPlace
     q hq M' hqM' Wt (AddSubgroup.zmultiples gt) hcyc (by rw [Nat.card_zmultiples, hgt]) _ hP
   rw [hcount]

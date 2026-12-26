@@ -1,28 +1,27 @@
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Definitions.Def_ModularCurve_SpecializationMap
-import Definitions.Def_ModularCurve_FibreModelCuspChart
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import Definitions.Def_ModularCurve_HeckeOperator
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_ModularCurve_twoComponentExhaustion_valuation_mul_lt_one_of_ord_sub_pos
-import Theorems.Thm_ModularCurve_twoComponentExhaustion_valuation_mul_lt_one_of_ord_inv_sub_pos
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_place_eq_of_forall_finChart_mem_nonunits_iff
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_place_eq_of_forall_infChart_mem_nonunits_iff
-import Theorems.Thm_ModularCurve_isCurveOver_laurentBaseChange_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
-import Theorems.Thm_ModularCurve_geomAut_atkinLehner_comp_legs
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_coe_piFin_eq_coeffRed
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_coe_piInf_eq_coeffRed_of_cuspChart
-import Theorems.Thm_ModularCurve_mem_integralCoeffs_of_integral_affineBaseFin
-import Theorems.Thm_ModularCurve_mem_integralCoeffs_of_integral_affineBaseInf
-import Theorems.Thm_ModularCurve_exists_ord_sub_pos_of_integral_affineBaseFin
-import Theorems.Thm_ModularCurve_exists_sub_mem_nonunits_of_integral_affineBaseInf
-import P2M.Util
+module
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Definitions.Def_ModularCurve_FibreModelCuspChart
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
+public import Definitions.Def_ModularCurve_CharPReduction
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Theorems.Thm_ModularCurve_twoComponentExhaustion_valuation_mul_lt_one_of_ord_sub_pos
+public import Theorems.Thm_ModularCurve_twoComponentExhaustion_valuation_mul_lt_one_of_ord_inv_sub_pos
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_place_eq_of_forall_finChart_mem_nonunits_iff
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_place_eq_of_forall_infChart_mem_nonunits_iff
+public import Theorems.Thm_ModularCurve_isCurveOver_laurentBaseChange_modularFunctionFieldFull
+public import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
+public import Theorems.Thm_ModularCurve_geomAut_atkinLehner_comp_legs
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_coe_piFin_eq_coeffRed
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_coe_piInf_eq_coeffRed_of_cuspChart
+public import Theorems.Thm_ModularCurve_exists_sub_mem_nonunits_of_integral_affineBaseInf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_spPlace_d1_of_cuspChart_of_level
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.coe_levelPolynomialEquiv_apply ModularCurve.coe_levelBaseRingDescent_apply ModularCurve.levelConst_apply ModularCurve.coe_laurentDescent_apply ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularCurve.coe_cuspidalDivisor₀ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar HahnSeries.ramScale_apply
@@ -123,7 +122,7 @@ p2m_alias "P2MW.S_ModularCurve_CharPModel_FibreModel_spPlace_d1_of_cuspChart_of_
 private theorem _root_.AlgebraicCurve.Place.HasValue.add {v : Place K F} {g h : F} {a b : K}
     (hg : v.HasValue g a) (hh : v.HasValue h b) : v.HasValue (g + h) (a + b) := by
   have := hg.sub hh.neg
-  simpa [sub_neg_eq_add] using this
+  simpa using this
 
 p2m_alias "P2MW.S_ModularCurve_CharPModel_FibreModel_spPlace_d1_of_cuspChart_of_level.AlgebraicCurve.Place.HasValue.add" "AlgebraicCurve.Place.HasValue.add"
 
@@ -248,7 +247,7 @@ private theorem valuation_natCast_lt_one (hred : Function.Surjective red) :
     rw [map_natCast]
     exact CharP.cast_eq_zero k ℓ
   have := valuation_lt_one_of_red_eq_zero hred h
-  simpa using this
+  exact this
 
 private theorem valuation_coe_lt_one_iff (a : A) :
     A.valuation (a : AlgebraicClosure ℚ) < 1 ↔ a ∈ IsLocalRing.maximalIdeal A :=
@@ -325,7 +324,7 @@ private theorem coe_algebraMap' (c : ℚ̄) :
 private theorem jBar_ne_algebraMap (c : ℚ̄) : (jBar M : (FF M)) ≠ algebraMap ℚ̄ (FF M) c := by
   intro h
   have h1 := congrArg (fun x : (FF M) => (x : LaurentSeries ℚ̄).coeff (-1)) h
-  simp only [coe_jBar, coeffEmb_coeff, coeff_jq_neg_one, map_one, coe_algebraMap'] at h1
+  simp only [coe_jBar, coeffEmb_coeff, coeff_jq_neg_one, coe_algebraMap'] at h1
   rw [HahnSeries.coeff_single_of_ne (by norm_num)] at h1
   exact one_ne_zero h1
 
@@ -537,7 +536,7 @@ private theorem valuation_coeff_qExpand_sub_lt_one (hred : Function.Surjective r
         (coeffRed_coeff A.toSubring red ⟨x, hx⟩ m).symm
       rw [h1, h2, h, qExpand_coeff_mul, sub_self]
     have := valuation_lt_one_of_red_eq_zero hred hred0
-    simpa using this
+    exact this
   · rw [qExpand_coeff_of_not_dvd ℓ x hn, zero_sub]
     have hyn : y.coeff n ∈ A := hy n
     have hred0 : red (-⟨y.coeff n, hyn⟩) = 0 := by
@@ -546,7 +545,7 @@ private theorem valuation_coeff_qExpand_sub_lt_one (hred : Function.Surjective r
         (coeffRed_coeff A.toSubring red ⟨y, hy⟩ n).symm
       rw [h1, h, qExpand_coeff_of_not_dvd ℓ _ hn]
     have := valuation_lt_one_of_red_eq_zero hred hred0
-    simpa using this
+    exact this
 
 end Partners
 

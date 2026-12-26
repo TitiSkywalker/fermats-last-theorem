@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_exists_ringHom_valuationSubring_map_eq_zero_of_constantCoeff_mem_maximalIdeal
 
 namespace PowerSeries
@@ -44,8 +50,7 @@ theorem valuation_root_lt_one {Ω : Type*} [Field Ω] [Algebra A Ω] (V : Valuat
     calc v (algebraMap A Ω (P.coeff i) * t ^ i)
         = v (algebraMap A Ω (P.coeff i)) * v t ^ i := by rw [map_mul, map_pow]
       _ ≤ v (algebraMap A Ω (P.coeff i)) * v t ^ n := by gcongr
-      _ < 1 * v t ^ n := by
-          exact mul_lt_mul_of_pos_right hcoeff (pos_iff_ne_zero.mpr hne)
+      _ < 1 * v t ^ n := mul_lt_mul_of_pos_right hcoeff (pos_iff_ne_zero.mpr hne)
       _ = v t ^ n := one_mul _
   have hlt' : v (∑ i ∈ Finset.range n, algebraMap A Ω (P.coeff i) * t ^ i) < v t ^ n :=
     Valuation.map_sum_lt v (pow_ne_zero _ hvt0) hterm
@@ -62,8 +67,7 @@ theorem natDegree_pos_of_isWeierstrassFactorization {F : A⟦X⟧} {P : A[X]} {u
     0 < P.natDegree := by
   rw [Nat.pos_iff_ne_zero]
   intro h0
-  have hP1 : P = 1 := by
-    exact Polynomial.eq_one_of_monic_natDegree_zero H.isDistinguishedAt.monic h0
+  have hP1 : P = 1 := Polynomial.eq_one_of_monic_natDegree_zero H.isDistinguishedAt.monic h0
   have hunit : IsUnit F := by
     rw [H.eq_mul, hP1, Polynomial.coe_one, one_mul]
     exact H.isUnit
@@ -128,7 +132,7 @@ theorem solution
     intro r
     rw [hedef, PowerSeries.IsWeierstrassFactorizationAt.algEquivQuotient_apply,
       Ideal.quotientMapₐ]
-    simp [Ideal.quotientMap_mk, Ideal.quotientEquivAlgOfEq_mk]
+    simp [Ideal.quotientEquivAlgOfEq_mk]
   have hψcoe : ∀ r : A[X], ψ (r : PowerSeries A) = Polynomial.aeval t₀ r := by
     intro r
     rw [hψapply, ← he_mk, AlgEquiv.symm_apply_apply, hψ₀mk]

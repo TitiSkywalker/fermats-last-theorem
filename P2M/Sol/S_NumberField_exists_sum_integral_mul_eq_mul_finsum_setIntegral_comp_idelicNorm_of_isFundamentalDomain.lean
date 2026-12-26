@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_NumberField_exists_setLIntegral_comp_idelicNorm_eq_mul_and_setIntegral_comp_idelicNorm_eq_mul
-import Theorems.Thm_NumberField_sum_ideleClassChar_eq_of_comp_idelicNorm_eq
-import Theorems.Thm_NumberField_setIntegral_ideleChar_mul_comp_idelicNorm_eq_zero_of_exists_idelicNorm_eq_one
-import Theorems.Thm_NumberField_exists_algebraNorm_eq_of_mem_range_idelicNorm_of_isCyclic
-import Theorems.Thm_NumberField_isOpen_range_idelicNorm
-import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
-import Theorems.Thm_M4aHerbrand_GenuineDescent_exists_ideleChar_comp_idelicNorm_eq_of_unitsAct_invariant
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_NumberField_exists_setLIntegral_comp_idelicNorm_eq_mul_and_setIntegral_comp_idelicNorm_eq_mul
+public import Theorems.Thm_NumberField_sum_ideleClassChar_eq_of_comp_idelicNorm_eq
+public import Theorems.Thm_NumberField_setIntegral_ideleChar_mul_comp_idelicNorm_eq_zero_of_exists_idelicNorm_eq_one
+public import Theorems.Thm_NumberField_exists_algebraNorm_eq_of_mem_range_idelicNorm_of_isCyclic
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_exists_ideleChar_comp_idelicNorm_eq_of_unitsAct_invariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_sum_integral_mul_eq_mul_finsum_setIntegral_comp_idelicNorm_of_isFundamentalDomain
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN
 attribute [-instance] LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN LanglandsTunnell.P2.Artin.primeAbove_liesOver LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal LanglandsTunnell.P2.Artin.primeAbove_finite Deep.NTSupply.instNormalRayClassSubgroup LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal
@@ -43,7 +46,7 @@ theorem idelicNorm_unitsAct_toIdeleGaloisDescent (B : M4aHerbrand.AdeleBaseChang
     (g : F ≃ₐ[E] F) (z : (AdeleRing S F)ˣ) :
     B.idelicNorm ((B.toIdeleGaloisDescent hcont).unitsAct g z) = B.idelicNorm z := by
   ext
-  simp only [M4aHerbrand.AdeleBaseChange.idelicNorm, Units.coe_map]
+  simp only [M4aHerbrand.AdeleBaseChange.idelicNorm]
   exact adelicNorm_actOf B g (z : AdeleRing S F)
 
 end NormInvariance
@@ -208,7 +211,7 @@ theorem engine {G Λ A : Type*} [CommGroup G] [TopologicalSpace G] [IsTopologica
           Set.indicator_of_notMem (show (ι t)⁻¹ * u ∉ (U : Set G) from hu)]
     have hNAt := hNA gt hgm
     have hlhs : ∫ z in Θ, gt (N z) ∂μ = c * I t := by
-      simp only [hI, hgt]
+      simp only [hgt]
       rw [← integral_const_mul]
       congr 1
       funext z
@@ -313,7 +316,7 @@ theorem solution
   have hcompat : ∀ b : Lˣ, ιK (Units.map (Algebra.norm K : L →* K) b) = N (ιL b) := by
     intro b
     ext
-    simp only [ιK, ιL, N, M4aHerbrand.AdeleBaseChange.idelicNorm, Units.coe_map]
+    simp only [ιK, ιL, N, Units.coe_map]
     exact (M4aHerbrand.GenuineDescent.adelicNorm_genuineBaseChange_algebraMap K L (b : L)).symm
   have hHasse : ∀ a : Kˣ, ιK a ∈ N.range → ∃ b : Lˣ, Units.map (Algebra.norm K : L →* K) b = a := by
     intro a ha
@@ -324,7 +327,7 @@ theorem solution
       apply a.ne_zero
       rw [← hb, h, Algebra.norm_zero]
     refine ⟨Units.mk0 b hb0, Units.ext ?_⟩
-    simp only [Units.coe_map, Units.val_mk0]
+    simp only [Units.coe_map]
     exact hb
   have key : ∀ t ∈ T, ∀ t' ∈ T, ιK (t⁻¹ * t') ∈ N.range → t = t' := by
     intro t ht t' ht' hmem

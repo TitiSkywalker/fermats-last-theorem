@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSetAmple
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_forall_mem_centreCutSiegelSet_globalPoints_mul_mem_centreCutSiegelSetAmple
+module
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSetAmple
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_forall_mem_centreCutSiegelSet_globalPoints_mul_mem_centreCutSiegelSetAmple
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe
 
 set_option autoImplicit false

@@ -1,9 +1,13 @@
-import Definitions.Def_RepTheory_LevelDensity
-import Definitions.Def_RepTheory_TestFunctionActionHom
-import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
-import Mathlib.Topology.Algebra.Group.Quotient
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import P2M.Util
+module
+public import Definitions.Def_RepTheory_LevelDensity
+public import Definitions.Def_RepTheory_TestFunctionActionHom
+public import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TestFunctionAction_isLevelDenseAction_heckeSmul
 
 set_option autoImplicit false

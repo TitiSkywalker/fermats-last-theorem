@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_map_two_injective_and_range_eq_ker_of_isZero_H1
 
 set_option autoImplicit false
@@ -21,18 +27,18 @@ lemma mem_coboundaries₂ (f : G × G → A) :
   · rintro ⟨x, hx⟩
     refine ⟨x, fun g h => ?_⟩
     have := congr_fun hx (g, h)
-    simpa [d₁₂_hom_apply] using this
+    simpa using this
   · rintro ⟨x, hx⟩
     refine ⟨x, funext fun p => ?_⟩
-    simpa [d₁₂_hom_apply] using hx p.1 p.2
+    simpa using hx p.1 p.2
 
 lemma mem_coboundaries₁ (f : G → A) :
     f ∈ coboundaries₁ A ↔ ∃ a : A, ∀ g : G, A.ρ g a - a = f g := by
   constructor
   · rintro ⟨a, ha⟩
-    exact ⟨a, fun g => by simpa [d₀₁_hom_apply] using congr_fun ha g⟩
+    exact ⟨a, fun g => by simpa using congr_fun ha g⟩
   · rintro ⟨a, ha⟩
-    exact ⟨a, funext fun g => by simpa [d₀₁_hom_apply] using ha g⟩
+    exact ⟨a, funext fun g => by simpa using ha g⟩
 
 def H1Vanish (A : Rep k G) (S : Subgroup G) : Prop :=
   ∀ c : S → A, (∀ s t : S, c (s * t) = A.ρ s (c t) + c s) → ∃ a : A, ∀ s : S, c s = A.ρ s a - a
@@ -44,7 +50,7 @@ lemma h1Vanish_of_isZero (hS : IsZero (groupCohomology (Rep.res S.subtype A) 1))
   have h0 : H1π (Rep.res S.subtype A) ⟨c, hmem⟩ = 0 := by
     have h := hS.eq_of_src (𝟙 _) 0
     have := congrArg (fun φ => (ConcreteCategory.hom φ) (H1π (Rep.res S.subtype A) ⟨c, hmem⟩)) h
-    simpa using this
+    exact this
   rw [H1π_eq_zero_iff] at h0
   obtain ⟨a, ha⟩ := (mem_coboundaries₁ (A := Rep.res S.subtype A) _).1 h0
   exact ⟨a, fun s => (ha s).symm⟩
@@ -80,13 +86,13 @@ lemma inv_rep_mul_mem (g : G) : g⁻¹ * rep S g ∈ S := by
 
 lemma mul_rep_inv_mem (g : G) : g * (rep S g)⁻¹ ∈ S := by
   have := Subgroup.Normal.conj_mem ‹S.Normal› _ (rep_inv_mul_mem (S := S) g) (rep S g)
-  simpa [mul_assoc] using this
+  simpa using this
 
 lemma rep_mul_left (s g : G) (hs : s ∈ S) : rep S (s * g) = rep S g := by
   unfold rep
   congr 1
   apply QuotientGroup.eq.2
-  simpa [mul_assoc] using Subgroup.Normal.conj_mem' ‹S.Normal› _ (S.inv_mem hs) g
+  simpa using Subgroup.Normal.conj_mem' ‹S.Normal› _ (S.inv_mem hs) g
 
 omit [S.Normal] in
 lemma rep_mul_right (g s : G) (hs : s ∈ S) : rep S (g * s) = rep S g := by
@@ -99,7 +105,7 @@ lemma rep_mem_of_mem (s : G) (hs : s ∈ S) : rep S s ∈ S := by
   have := S.mul_mem (mul_rep_inv_mem (S := S) s) hs
 
   have h2 : (s * (rep S s)⁻¹)⁻¹ * s ∈ S := S.mul_mem (S.inv_mem (mul_rep_inv_mem (S := S) s)) hs
-  simpa [mul_assoc] using h2
+  simpa using h2
 
 lemma step2 (f : G × G → A) (hf : f ∈ cocycles₂ A)
     (h0 : ∀ s t : G, s ∈ S → t ∈ S → f (s, t) = 0) :
@@ -186,7 +192,7 @@ lemma step3 (hS : H1Vanish A S) (f : G × G → A) (hf : f ∈ cocycles₂ A)
     simp only [map_add, map_sub, hb1 s hs]
     abel
   have K3 : a 1 = 0 := by
-    simp only [a, mul_one]
+    simp only [a]
     rw [h0 _ _ hr1]; abel
   have K4 : ∀ s : G, s ∈ S → a s = 0 := by
     intro s hs
@@ -286,8 +292,7 @@ theorem inj_core (hS : H1Vanish A S) (y : (G ⧸ S) × (G ⧸ S) → A.quotientT
   have hφ' : ∀ g h : G, A.ρ g (φ h) - φ (g * h) + φ g = (y ((g : G ⧸ S), (h : G ⧸ S)) : A) := hφ
   clear hφ
   set c : A.quotientToInvariants S := y (1, 1) with hc_def
-  have hcS : ∀ s : G, s ∈ S → A.ρ s (c : A) = c := fun s hs => by
-    simpa using c.2 ⟨s, hs⟩
+  have hcS : ∀ s : G, s ∈ S → A.ρ s (c : A) = c := fun s hs => c.2 ⟨s, hs⟩
   have y1 : ∀ z : G ⧸ S, y (1, z) = c := fun z =>
     cocycles₂_map_one_fst (A := A.quotientToInvariants S) ⟨y, hy⟩ z
   have y2 : ∀ g : G, (y ((g : G ⧸ S), 1) : A) = A.ρ g c := fun g => by
@@ -331,7 +336,7 @@ theorem inj_core (hS : H1Vanish A S) (y : (G ⧸ S) × (G ⧸ S) → A.quotientT
     rw [← α s g hs, show s * g = g * (g⁻¹ * s * g) by group,
       β g _ (Subgroup.Normal.conj_mem' ‹S.Normal› _ hs g)]
   let ψ : G ⧸ S → A.quotientToInvariants S := fun z =>
-    ⟨φ₁ z.out, fun s => by simpa using hinv z.out s s.2⟩
+    ⟨φ₁ z.out, fun s => hinv z.out s s.2⟩
   have ψ_coe : ∀ g : G, (ψ (g : G ⧸ S) : A) = φ₁ g := by
     intro g
     show φ₁ (rep S g) = φ₁ g
@@ -386,7 +391,7 @@ theorem solution
     have hx1 := cocycles₂_map_one_fst x ((t : G) : G ⧸ S)
     change A.ρ s (x (1, 1) : A) - x (1, 1) + x (1, 1) = (x (((s : G) : G ⧸ S), ((t : G) : G ⧸ S)) : A)
     rw [hs1, hx1, sub_add_cancel]
-    simpa using (x (1, 1)).2 s
+    exact (x (1, 1)).2 s
   · intro z hz
     induction z using H2_induction_on with | h f =>
     rw [LinearMap.mem_ker, kres, H2π_eq_zero_iff] at hz

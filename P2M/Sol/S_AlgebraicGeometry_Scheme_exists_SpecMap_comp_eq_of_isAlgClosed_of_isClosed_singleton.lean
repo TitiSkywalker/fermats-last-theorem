@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_SpecMap_comp_eq_of_isAlgClosed_of_isClosed_singleton
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem solution
   · rw [Category.assoc, ← hg, ← hφ, ← Spec.map_comp]
     congr 1
     ext a
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp, Function.comp_apply]
+    simp only [CommRingCat.hom_ofHom, RingHom.coe_comp, Function.comp_apply]
     exact ψ.commutes a
   · have hmem : (Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ F.fromSpecResidueField y).base
         (IsLocalRing.closedPoint k) ∈ Set.range (F.fromSpecResidueField y).base :=

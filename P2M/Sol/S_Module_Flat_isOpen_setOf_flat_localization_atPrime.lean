@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Module_Flat_exists_ne_zero_flat_localization_tensorProduct
-import Theorems.Thm_Module_flat_of_comap_maximalIdeal_rTensor_injective
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_Flat_exists_ne_zero_flat_localization_tensorProduct
+public import Theorems.Thm_Module_flat_of_comap_maximalIdeal_rTensor_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Flat_isOpen_setOf_flat_localization_atPrime
 
 open TensorProduct
@@ -24,7 +29,7 @@ variable {Y' Y : Type*} [AddCommGroup Y'] [Module A Y'] [AddCommGroup Y] [Module
 def K : Submodule B (B ⊗[A] Y') := LinearMap.ker (AlgebraTensorModule.lTensor B B f)
 
 lemma mem_K (k : B ⊗[A] Y') : k ∈ K f ↔ LinearMap.lTensor B f k = 0 := by
-  simp [K, LinearMap.mem_ker]
+  simp [K]
 
 theorem injective_lTensor_iff :
     Function.Injective (LinearMap.lTensor Bs f) ↔ ∀ k ∈ K (B := B) f, ∃ s ∈ S, s • k = 0 := by
@@ -224,7 +229,7 @@ theorem flat_fibre_away
 
   let ψ₀ : C →ₐ[A'] F := Algebra.TensorProduct.map (AlgHom.id A' A') (IsScalarTower.toAlgHom A B Ba)
   have hψ₀ : ∀ (x : A') (b : B), ψ₀ (x ⊗ₜ b) = x ⊗ₜ algebraMap B Ba b := fun x b => by
-    simp only [ψ₀, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq]
+    simp only [ψ₀, AlgHom.coe_id, id_eq]
     rfl
   have hu : IsUnit (algebraMap B Ba (algebraMap A B a)) :=
     IsLocalization.Away.algebraMap_isUnit (algebraMap A B a)
@@ -237,7 +242,7 @@ theorem flat_fibre_away
   let φ : Localization (Submonoid.powers c) →ₐ[A'] F :=
     IsLocalization.liftAlgHom (M := Submonoid.powers c) (f := ψ₀) hunit
   have hφ : ∀ x : C, φ (algebraMap C _ x) = ψ₀ x := fun x => by
-    simp only [φ, IsLocalization.liftAlgHom_apply]
+    simp only [φ]
     exact IsLocalization.lift_eq (M := Submonoid.powers c) _ x
 
   let θ₀ : B →ₐ[A] Localization (Submonoid.powers c) :=
@@ -299,7 +304,7 @@ theorem flat_fibre_away
       · refine IsLocalization.algHom_ext (Submonoid.powers (algebraMap A B a)) ?_
         ext b
         simp only [AlgHom.coe_comp, AlgHom.coe_restrictScalars', Function.comp_apply,
-          Algebra.TensorProduct.includeRight_apply, AlgHom.coe_id, id_eq]
+          Algebra.TensorProduct.includeRight_apply, id_eq]
         change φ (χ ((1 : A') ⊗ₜ algebraMap B Ba b)) = (1 : A') ⊗ₜ algebraMap B Ba b
         rw [hχ, map_one, one_mul, hθ, hθ₀, hφ, hψ₀]
     exact congrArg (fun f : F →ₐ[A] F => f y) key
@@ -389,7 +394,7 @@ theorem fibre_step (Q : PrimeSpectrum B) [Module.Flat A (Localization.AtPrime Q.
     { toFun := fun x => ⟨Ideal.Quotient.mk p x, Ideal.mem_map_of_mem _ x.2⟩
       map_add' := fun x y => Subtype.ext (map_add _ _ _)
       map_smul' := fun r x => Subtype.ext (by
-        simp only [SetLike.val_smul, smul_eq_mul, RingHom.id_apply, map_mul]
+        simp only [smul_eq_mul, RingHom.id_apply, map_mul]
         rfl) }
   let ι : ↥p →ₗ[A] ↥p' := Submodule.inclusion hpp'
   let j : ↥X →ₗ[A] (A ⧸ p) := X.subtype.restrictScalars A

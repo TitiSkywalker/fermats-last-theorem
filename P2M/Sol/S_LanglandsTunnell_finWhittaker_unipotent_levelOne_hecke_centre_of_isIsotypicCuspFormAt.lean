@@ -1,15 +1,18 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import P2M.Util
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_finWhittaker_unipotent_levelOne_hecke_centre_of_isIsotypicCuspFormAt
 set_option autoImplicit false
@@ -122,7 +125,7 @@ theorem integral_cond_adelicBox_comp_add_right (P : 𝔸 → ℂ)
   have himg : IsAddFundamentalDomain (AdeleRing.principalSubgroup (𝓞 ℚ) ℚ)
       ((fun x : 𝔸 => x + a) '' adelicBox ℚ) μA := by
     refine hbox.image_of_equiv (ν := μA) (Equiv.addRight a)
-      (by simpa using (measurePreserving_add_right (μA) (-a)).quasiMeasurePreserving) (Equiv.refl _) ?_
+      ((measurePreserving_add_right (μA) (-a)).quasiMeasurePreserving) (Equiv.refl _) ?_
     intro k x
     show (k : 𝔸) + x + a = (k : 𝔸) + (x + a)
     rw [add_assoc]
@@ -386,7 +389,7 @@ theorem scalarPi_eq (π : Kp p) (hπ : π ≠ 0) :
     scalarPi π hπ = Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 π hπ) := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [scalarPi, Matrix.GeneralLinearGroup.scalar, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  fin_cases i <;> fin_cases j <;> simp [scalarPi, Matrix.GeneralLinearGroup.scalar]
 
 theorem valued_le_one_of_eq_one {u : (Kp p)ˣ} (hu : Valued.v (u : Kp p) = 1) :
     (u : Kp p) ∈ p.adicCompletionIntegers ℚ ∧ ((u⁻¹ : (Kp p)ˣ) : Kp p) ∈ p.adicCompletionIntegers ℚ := by

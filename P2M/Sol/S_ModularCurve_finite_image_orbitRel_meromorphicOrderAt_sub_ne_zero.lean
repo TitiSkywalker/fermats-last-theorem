@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finite_image_orbitRel_meromorphicOrderAt_sub_ne_zero
 
 open UpperHalfPlane Filter Topology
@@ -73,14 +79,14 @@ theorem exists_height (σ : SL(2, ℤ)) {L : ℂ} (hL : L ≠ t)
   have hopen : IsOpen {z : ℂ | max A₀ 1 < z.im} := isOpen_lt continuous_const Complex.continuous_im
   have hnear : ∀ᶠ z : ℂ in 𝓝[≠] (τ : ℂ), δ < ‖u z‖ ∧ ‖u z‖ < 3 * δ := by
     have hev' : ∀ᶠ z : ℂ in 𝓝[≠] (τ : ℂ), max A₀ 1 < z.im :=
-      mem_nhdsWithin_of_mem_nhds (hopen.mem_nhds (by simpa using hτ))
+      mem_nhdsWithin_of_mem_nhds (hopen.mem_nhds (hτ))
     filter_upwards [hev'] with z hz
     have hzpos : 0 < z.im := lt_trans (lt_of_lt_of_le one_pos (le_max_right A₀ 1)) hz
     have him : (ofComplex z).im = z.im := by
       rw [ofComplex_apply_of_im_pos hzpos]; rfl
     have hb : ‖F (σ • ofComplex z) - L‖ < δ := by
       have := hA₀ (ofComplex z) (by rw [him]; exact ((le_max_left _ _).trans_lt hz).le)
-      simpa using this
+      exact this
     have hu_eq : u z = (F (σ • ofComplex z) - L) + (L - t) := by
       simp only [hu_def]; ring
     constructor
@@ -178,7 +184,7 @@ theorem finite_image
   set q : SL(2, ℤ) ⧸ Γ := (g : SL(2, ℤ) ⧸ Γ) with hq
   obtain ⟨h, hh⟩ := QuotientGroup.mk_out_eq_mul Γ g
   have hρ : ρ q = ((h : SL(2, ℤ)))⁻¹ * g⁻¹ := by
-    simp [ρ, hq, hh, mul_inv_rev]
+    simp [ρ, hq, hh]
   have ht : ρ q • (g • τ) = ((h : SL(2, ℤ)))⁻¹ • τ := by
     rw [hρ, mul_smul, inv_smul_smul]
   have hmem : ((h : SL(2, ℤ)))⁻¹ ∈ Γ := inv_mem h.2

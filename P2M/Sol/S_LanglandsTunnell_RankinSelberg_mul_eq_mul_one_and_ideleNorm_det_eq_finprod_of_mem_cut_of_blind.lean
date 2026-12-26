@@ -1,13 +1,14 @@
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_placeEmbed
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_placeEmbed
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_mul_eq_mul_one_and_ideleNorm_det_eq_finprod_of_mem_cut_of_blind
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -44,10 +45,10 @@ theorem map_unipotentGL2 {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B)
     Matrix.GeneralLinearGroup.map f (unipotentGL2 a) = unipotentGL2 (f a) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   show f ((unipotentGL2 a : Matrix (Fin 2) (Fin 2) A) i j) = (unipotentGL2 (f a) : Matrix (Fin 2) (Fin 2) B) i j
-  fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem det_unipotentGL2 {A : Type*} [CommRing A] (a : A) : Matrix.GeneralLinearGroup.det (unipotentGL2 a) = 1 :=
-  Units.ext (by simp [Matrix.det_fin_two, unipotentGL2_coe])
+  Units.ext (by simp [unipotentGL2_coe])
 
 noncomputable def uniAt (x : v.adicCompletion ℚ) : G2 :=
   unipotentGL2 (((0 : InfiniteAdeleRing ℚ), AdelicDock.splice (𝓞 ℚ) ℚ v 0 x) : AA)

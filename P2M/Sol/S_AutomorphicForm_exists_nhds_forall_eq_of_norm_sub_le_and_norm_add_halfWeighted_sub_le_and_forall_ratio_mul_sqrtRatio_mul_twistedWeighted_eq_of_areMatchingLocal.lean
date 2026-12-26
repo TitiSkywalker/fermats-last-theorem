@@ -1,27 +1,23 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_twistedCentralizer_and_exists_isTwistedWeightedOrbitalIntegral_of_normString_diagUnits2_eq
-import Theorems.Thm_AutomorphicForm_ratio_mul_sqrtRatio_mul_twistedWeighted_eq_of_normString_diagUnits2_eq_of_areMatchingLocal
-import Theorems.Thm_AutomorphicForm_exists_nhds_forall_iff_and_ratio_mul_sqrtRatio_mul_twistedWeighted_eq_of_norm_sub_le_of_areMatchingLocal
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_ratio_mul_sqrtRatio_mul_twistedWeighted_add_halfWeighted_sub_le_of_areMatchingLocal
-import Theorems.Thm_AutomorphicForm_LocalWeightedOrbital_exists_nhds_forall_halfWeighted_mul_eq_halfWeighted_mul_of_norm_sub_le_of_isLocalTestFn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_twistedCentralizer_and_exists_isTwistedWeightedOrbitalIntegral_of_normString_diagUnits2_eq
+public import Theorems.Thm_AutomorphicForm_ratio_mul_sqrtRatio_mul_twistedWeighted_eq_of_normString_diagUnits2_eq_of_areMatchingLocal
+public import Theorems.Thm_AutomorphicForm_exists_nhds_forall_iff_and_ratio_mul_sqrtRatio_mul_twistedWeighted_eq_of_norm_sub_le_of_areMatchingLocal
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_ratio_mul_sqrtRatio_mul_twistedWeighted_add_halfWeighted_sub_le_of_areMatchingLocal
+public import Theorems.Thm_AutomorphicForm_LocalWeightedOrbital_exists_nhds_forall_halfWeighted_mul_eq_halfWeighted_mul_of_norm_sub_le_of_isLocalTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_nhds_forall_eq_of_norm_sub_le_and_norm_add_halfWeighted_sub_le_and_forall_ratio_mul_sqrtRatio_mul_twistedWeighted_eq_of_areMatchingLocal
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
@@ -108,7 +104,7 @@ theorem solution
     exact ⟨ε, hε, fun c hc => hTN (hb (by rwa [Metric.mem_ball, dist_eq_norm]))⟩
   let B : Set (v.adicCompletion K)ˣ := {t | ‖(t : (v.adicCompletion K)) - 1‖ < r}
   have hBo : B ∈ nhds (1 : (v.adicCompletion K)ˣ) :=
-    (isOpen_lt (continuous_norm.comp (Units.continuous_val.sub continuous_const)) continuous_const).mem_nhds (by simp [B, hr])
+    (isOpen_lt (continuous_norm.comp (Units.continuous_val.sub continuous_const)) continuous_const).mem_nhds (by simp [hr])
 
   let val : (v.adicCompletion K)ˣ → (v.adicCompletion K)ˣ → ℂ := fun a t =>
     if h : t ≠ 1 ∧ LIFT a t then
@@ -234,7 +230,7 @@ theorem solution
       calc s = Real.sqrt s * Real.sqrt s := (Real.mul_self_sqrt hs0.le).symm
         _ ≤ Real.sqrt s * 1 := mul_le_mul_of_nonneg_left this hsq0.le
         _ = Real.sqrt s := mul_one _
-    have hε3 : s * (1 + |Real.log s|) ≤ 3 * Real.sqrt s := by nlinarith [hlog, hsle]
+    have hε3 : s * (1 + |Real.log s|) ≤ 3 * Real.sqrt s := by linarith [hlog, hsle]
     have hsqrt : Real.sqrt s < η / (6 * C') := by
       rw [Real.sqrt_lt' (div_pos hη (by positivity))]
       exact hxη
@@ -269,7 +265,7 @@ theorem solution
         exact Units.ext (sub_eq_zero.mp (norm_le_zero_iff.mp h))
       subst ht'1
       show Ψ (a', 1) = Ψ (a, 1)
-      simp only [Ψ, h1B, if_true]
+      simp only [Ψ, h1B]
       have hH := hD4 a a' 1 1 (mem_of_mem_nhds hU₄) ha4 (by simp)
       simp only [mul_one] at hH
       rw [hΛ a a' ham]
@@ -314,7 +310,7 @@ theorem solution
     · by_cases ht1 : t = 1
       · subst ht1
         rw [hΨ1]
-        simp only [mul_one, Units.val_one]
+        simp only [mul_one]
         show ‖Λ a - 2 * (Module.finrank K L : ℂ) * H a a + 2 * (Module.finrank K L : ℂ) * H a a -
           (Λ a - 2 * (Module.finrank K L : ℂ) * H a a + 2 * (Module.finrank K L : ℂ) * H a a)‖ ≤ _
         rw [sub_self, norm_zero]; exact hRHS
@@ -345,8 +341,8 @@ theorem solution
     intro a t ht1 htB
     refine ⟨fun α β hαβ τ' hτ' hτ'1 J' hJ' => ?_, fun hno => ?_⟩
     · show _ = Ψ (a, t)
-      simp only [Ψ, htB, if_true, ht1, if_false]
+      simp only [Ψ, htB, ht1, if_false]
       exact (hval a t ht1 α β hαβ τ' hτ' hτ'1 J' hJ').symm
     · show Ψ (a, t) = 0
-      simp only [Ψ, htB, if_true, ht1, if_false]
+      simp only [Ψ, htB, if_true, ht1]
       exact hval0 a t hno

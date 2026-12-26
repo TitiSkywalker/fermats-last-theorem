@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_ClassGroup_ModP
+module
+public import Mathlib
+public import Definitions.Def_ClassGroup_ModP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -55,7 +61,7 @@ theorem ClassGroup.mulEquiv_mk_eq_mk (g : R ≃+* R')
     show Units.mapEquiv (↑(FractionalIdeal.canonicalEquiv R⁰ (FractionRing R) (FractionRing R)))
         I = I by
       rw [← Units.val_inj, Units.coe_mapEquiv]
-      simp [FractionalIdeal.canonicalEquiv_self],
+      simp,
     QuotientGroup.congr_mk']
   rw [MulEquiv.symm_apply_eq, hself]
   congr 1

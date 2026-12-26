@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_nhds_forall_not_exists_isNormOf_diagonal_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -162,7 +168,7 @@ theorem conj_scalar (u : (L ⊗[K] A)ˣ) (g : GL (Fin 2) (L ⊗[K] A)) :
 
 theorem normString_two (h2 : Module.finrank K L = 2) (δ : GL (Fin 2) (L ⊗[K] A)) :
     AutomorphicForm.normString K L A σ δ = δ * AutomorphicForm.sigmaGL K L A σ δ := by
-  simp [AutomorphicForm.normString, h2, List.range_succ]
+  simp [AutomorphicForm.normString, h2]
 
 end Twist
 
@@ -261,7 +267,7 @@ theorem fixedSub_inf_map_eq_bot (ε : GL (Fin 2) (L ⊗[K] A)) (η : (L ⊗[K] A
     nth_rewrite 1 [← hxV']
     exact neg_add_cancel _
   have := congrArg (fun y => (2 : A)⁻¹ • y) h2
-  simpa [smul_smul, inv_mul_cancel₀ (two_ne_zero : (2 : A) ≠ 0)] using this
+  simpa [inv_mul_cancel₀ (two_ne_zero : (2 : A) ≠ 0)] using this
 
 theorem finrank_fixedSub_le (h2 : Module.finrank K L = 2) (ε : GL (Fin 2) (L ⊗[K] A))
     (η : (L ⊗[K] A)ˣ) (hη : AutomorphicForm.sigmaTensor K L A σ η = -η) :
@@ -349,7 +355,7 @@ theorem hilbert90 (h2 : Module.finrank K L = 2) (hσ : ∀ l : L, σ (σ l) = l)
   set x : Matrix (Fin 2) (Fin 2) (L ⊗[K] A) := Matrix.of fun i j => v j i with hx
   have hxmul : ∀ c : Fin 2 → L ⊗[K] A, x.mulVec c = ∑ j, c j • v j := fun c => by
     funext i
-    simp [hx, Matrix.mulVec, dotProduct, Finset.sum_apply, mul_comm]
+    simp [hx, Matrix.mulVec, Finset.sum_apply, mul_comm]
   have hsurj : Function.Surjective x.mulVec := fun w => by
     obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun (L ⊗[K] A)).mp (hall w)
     exact ⟨c, (hxmul c).trans hc⟩
@@ -360,9 +366,9 @@ theorem hilbert90 (h2 : Module.finrank K L = 2) (hσ : ∀ l : L, σ (σ l) = l)
     intro i j
     have hj : phi K L A σ ε (v j) = v j := hvV j
     have hij := congrFun hj i
-    simp only [phi, Matrix.mulVec, dotProduct] at hij
+    simp only [phi, Matrix.mulVec] at hij
     rw [Units.val_mul, Matrix.mul_apply]
-    simp only [sigmaGL_apply, hX, hx, Matrix.of_apply]
+    simp only [sigmaGL_apply, hx, Matrix.of_apply]
     simpa [hX, hx] using hij
   refine ⟨X⁻¹, ?_⟩
   rw [inv_inv, map_inv, eq_mul_inv_iff_mul_eq, hfix]
@@ -436,7 +442,7 @@ theorem exists_mul_sigma_eq_of_isNormOf_diagonal (h2 : Module.finrank K L = 2)
       = m * (G : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) := by
     have := congrArg (fun g : GL (Fin 2) (L ⊗[K] A) => (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)))
       hcomm
-    simpa using this
+    exact this
   have h01 : ((1 : L) ⊗ₜ[K] α - (1 : L) ⊗ₜ[K] β) * m 0 1 = 0 := by
     have := congrFun (congrFun hcommM 0) 1
     simp only [Matrix.mul_apply, Fin.sum_univ_two, hG00, hG01, hG11, zero_mul, add_zero,

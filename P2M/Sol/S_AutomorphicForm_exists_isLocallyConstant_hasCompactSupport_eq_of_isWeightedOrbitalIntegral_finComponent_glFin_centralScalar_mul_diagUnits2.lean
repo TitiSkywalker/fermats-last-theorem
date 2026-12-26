@@ -1,26 +1,23 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_IdeleBox
-import Theorems.Thm_AutomorphicForm_coe_finComponent_glFin_centralScalar_mul_diagUnits2
-import Theorems.Thm_AutomorphicForm_isOrbitalIntegral_scalar_mul_and_isWeightedOrbitalIntegral_scalar_mul_of_comp_scalar_mul
-import Theorems.Thm_AutomorphicForm_eq_of_isWeightedOrbitalIntegral_of_isWeightedOrbitalIntegral_diagonal_of_measure_preimage_localIntegralSet_eq_one
-import Theorems.Thm_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Theorems.Thm_AutomorphicForm_coe_finComponent_glFin_centralScalar_mul_diagUnits2
+public import Theorems.Thm_AutomorphicForm_isOrbitalIntegral_scalar_mul_and_isWeightedOrbitalIntegral_scalar_mul_of_comp_scalar_mul
+public import Theorems.Thm_AutomorphicForm_eq_of_isWeightedOrbitalIntegral_of_isWeightedOrbitalIntegral_diagonal_of_measure_preimage_localIntegralSet_eq_one
+public import Theorems.Thm_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isLocallyConstant_hasCompactSupport_eq_of_isWeightedOrbitalIntegral_finComponent_glFin_centralScalar_mul_diagUnits2
 
 set_option autoImplicit false
@@ -83,7 +80,7 @@ theorem local_core (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (
     show ((Matrix.GeneralLinearGroup.scalar (Fin 2) b * diagUnits2 uv 1 : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) = _
     rw [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   have hreg : ∀ b : (v.adicCompletion K)ˣ, AutomorphicForm.IsRegularSemisimple (γb b) := by
     intro b
     rw [AutomorphicForm.isRegularSemisimple_iff_ne_zero, hγb b, Matrix.trace_fin_two, Matrix.det_fin_two]
@@ -123,7 +120,7 @@ theorem local_core (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (
     intro c
     rw [Matrix.smul_one_eq_diagonal]
     ext i j
-    simp [Matrix.diagonal]
+    simp
   have hcomm : ∀ (c : (v.adicCompletion K)ˣ) (x : GL (Fin 2) (v.adicCompletion K)),
       Matrix.GeneralLinearGroup.scalar (Fin 2) c * x = x * Matrix.GeneralLinearGroup.scalar (Fin 2) c := by
     intro c x
@@ -221,8 +218,7 @@ theorem local_core (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (
     intro b
     apply Units.ext
     rw [Matrix.GeneralLinearGroup.val_det_apply, hγb b, Matrix.det_fin_two]
-    simp only [Matrix.diagonal_apply_eq, Matrix.diagonal_apply_ne _ (show (0 : Fin 2) ≠ 1 by decide),
-      Matrix.diagonal_apply_ne _ (show (1 : Fin 2) ≠ 0 by decide), Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.diagonal_apply_eq, Matrix.diagonal_apply_ne _ (show (1 : Fin 2) ≠ 0 by decide), Matrix.cons_val_zero, Matrix.cons_val_one,
       Units.val_mul]
     ring
   set D : Set (v.adicCompletion K)ˣ := Matrix.GeneralLinearGroup.det '' tsupport fv with hD
@@ -261,8 +257,8 @@ theorem local_core (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (
     by_contra hFb
     apply hb
     have hmem := hsuppD b hFb
-    have h1 : ‖(((b * uv * b : (v.adicCompletion K)ˣ)) : (v.adicCompletion K))‖ ≤ M := by simpa using hM _ hmem
-    have h2 : ‖(((b * uv * b)⁻¹ : (v.adicCompletion K)ˣ) : (v.adicCompletion K))‖ ≤ M' := by simpa using hM' _ hmem
+    have h1 : ‖(((b * uv * b : (v.adicCompletion K)ˣ)) : (v.adicCompletion K))‖ ≤ M := hM _ hmem
+    have h2 : ‖(((b * uv * b)⁻¹ : (v.adicCompletion K)ˣ) : (v.adicCompletion K))‖ ≤ M' := hM' _ hmem
     have hb0 : 0 ≤ ‖(b : (v.adicCompletion K))‖ := norm_nonneg _
     have hbi0 : 0 ≤ ‖((b⁻¹ : (v.adicCompletion K)ˣ) : (v.adicCompletion K))‖ := norm_nonneg _
     have e1 : ‖(((b * uv * b : (v.adicCompletion K)ˣ)) : (v.adicCompletion K))‖ = ‖(b : (v.adicCompletion K))‖ * ‖(uv : (v.adicCompletion K))‖ * ‖(b : (v.adicCompletion K))‖ := by
@@ -270,7 +266,7 @@ theorem local_core (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (
     have e2 : ‖(((b * uv * b)⁻¹ : (v.adicCompletion K)ˣ) : (v.adicCompletion K))‖ * ‖(uv : (v.adicCompletion K))‖ =
         ‖((b⁻¹ : (v.adicCompletion K)ˣ) : (v.adicCompletion K))‖ * ‖((b⁻¹ : (v.adicCompletion K)ˣ) : (v.adicCompletion K))‖ := by
       have hb0' : ‖(b : (v.adicCompletion K))‖ ≠ 0 := norm_ne_zero_iff.mpr b.ne_zero
-      simp only [mul_inv_rev, Units.val_mul, Units.val_inv_eq_inv_val, norm_mul, norm_inv]
+      simp only [Units.val_mul, Units.val_inv_eq_inv_val, norm_mul, norm_inv]
       field_simp
     refine ⟨?_, ?_⟩
     ·
@@ -280,8 +276,7 @@ theorem local_core (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (
       · exact hle.trans (le_max_left _ _)
       · refine le_trans ?_ (le_max_right _ _)
         rw [le_div_iff₀ huv0]
-        calc ‖(b : (v.adicCompletion K))‖ * ‖(uv : (v.adicCompletion K))‖ ≤ ‖(b : (v.adicCompletion K))‖ * ‖(uv : (v.adicCompletion K))‖ * ‖(b : (v.adicCompletion K))‖ := by
-              exact le_mul_of_one_le_right (mul_nonneg hb0 huv0.le) hlt.le
+        calc ‖(b : (v.adicCompletion K))‖ * ‖(uv : (v.adicCompletion K))‖ ≤ ‖(b : (v.adicCompletion K))‖ * ‖(uv : (v.adicCompletion K))‖ * ‖(b : (v.adicCompletion K))‖ := le_mul_of_one_le_right (mul_nonneg hb0 huv0.le) hlt.le
           _ = _ := e1.symm
           _ ≤ M := h1
     · show MulOpposite.op (((b⁻¹ : (v.adicCompletion K)ˣ)) : (v.adicCompletion K)) ∈ MulOpposite.opHomeomorph '' Metric.closedBall 0 R'
@@ -340,7 +335,7 @@ theorem solution
     have e3 : ((uv : (v.adicCompletion K)ˣ) : (v.adicCompletion K)) = algebraMap K (v.adicCompletion K) (u : K) := by rw [huv]; rfl
     rw [e1, e2, mul_one, ← NumberField.AdeleRing.val_finiteUnitsComponent]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal, e3]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, e3]
 
   have huv0 : 0 < ‖(uv : (v.adicCompletion K))‖ := norm_pos_iff.mpr uv.ne_zero
   let A : Set (v.adicCompletion K)ˣ := (fun a : (v.adicCompletion K)ˣ => (a : (v.adicCompletion K))) ⁻¹' Metric.ball (uv : (v.adicCompletion K)) (‖(uv : (v.adicCompletion K))‖ / 2)
@@ -354,7 +349,7 @@ theorem solution
   have hAsub : A ⊆ BoxA := by
     intro a ha
     have ha' : ‖(a : (v.adicCompletion K)) - uv‖ < ‖(uv : (v.adicCompletion K))‖ / 2 := by
-      simpa [A, Metric.mem_ball, dist_eq_norm] using ha
+      simpa [A, dist_eq_norm] using ha
     have hup : ‖(a : (v.adicCompletion K))‖ ≤ 2 * ‖(uv : (v.adicCompletion K))‖ := by
       have := norm_le_norm_add_norm_sub' (a : (v.adicCompletion K)) (uv : (v.adicCompletion K))
       have h3 : ‖(a : (v.adicCompletion K))‖ ≤ ‖(uv : (v.adicCompletion K))‖ + ‖(a : (v.adicCompletion K)) - uv‖ := norm_le_insert' _ _

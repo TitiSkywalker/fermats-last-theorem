@@ -1,11 +1,18 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_QuasiFinite_of_flat_of_finiteType_of_moduleFinite_baseChange_fractionRing
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 universe u v w
 
@@ -32,7 +39,7 @@ theorem includeRight_injective [Module.Flat R S] :
   intro a b hab
   have : (Algebra.linearMap R K).rTensor S ((TensorProduct.lid R S).symm a) =
       (Algebra.linearMap R K).rTensor S ((TensorProduct.lid R S).symm b) := by
-    simpa [LinearMap.rTensor_tmul] using hab
+    simpa using hab
   exact (TensorProduct.lid R S).symm.injective (h1 this)
 
 theorem exists_ne_zero_aeval_eq_zero [Module.Flat R S] [Module.Finite K (K ⊗[R] S)] (s : S) :

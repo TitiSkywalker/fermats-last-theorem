@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ArtinL_EulerFactor
-import Definitions.Def_ArtinL_Abelian
-import Theorems.Thm_ArtinL_eulerFactor_eq_charpolyRev_restrict_arithFrobAt
-import Theorems.Thm_ArtinL_trace_restrict_invariants_eq_inv_card_mul_sum_trace
-import Theorems.Thm_Matrix_charpolyRev_mul_prod_pow_eq_prod_pow_of_forall_trace_pow_eq
-import Theorems.Thm_ArtinL_Abelian_inv_card_inertia_mul_sum_induced_frob_pow_mul_eq_finsum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_EulerFactor
+public import Definitions.Def_ArtinL_Abelian
+public import Theorems.Thm_ArtinL_eulerFactor_eq_charpolyRev_restrict_arithFrobAt
+public import Theorems.Thm_ArtinL_trace_restrict_invariants_eq_inv_card_mul_sum_trace
+public import Theorems.Thm_Matrix_charpolyRev_mul_prod_pow_eq_prod_pow_of_forall_trace_pow_eq
+public import Theorems.Thm_ArtinL_Abelian_inv_card_inertia_mul_sum_induced_frob_pow_mul_eq_finsum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_eulerFactor_mul_prod_pow_eq_prod_pow_of_trace_eq_sum
 
 set_option autoImplicit false
@@ -58,7 +63,7 @@ theorem one_sub_C_mul_X_pow_mul_mk (c : K) {f : ℕ} (hf : 0 < f) :
     ((1 - Polynomial.C c * Polynomial.X ^ f : K[X]) : K⟦X⟧) * PowerSeries.mk (g c f) =
       -((derivative (1 - Polynomial.C c * Polynomial.X ^ f : K[X]) : K[X]) : K⟦X⟧) := by
   have hL : ((1 - Polynomial.C c * Polynomial.X ^ f : K[X]) : K⟦X⟧) = 1 - PowerSeries.C c * PowerSeries.X ^ f := by
-    simp [Polynomial.coe_sub, Polynomial.coe_one, Polynomial.coe_mul, Polynomial.coe_C, Polynomial.coe_pow, Polynomial.coe_X]
+    simp [Polynomial.coe_sub, Polynomial.coe_mul, Polynomial.coe_C, Polynomial.coe_pow, Polynomial.coe_X]
   rw [hL]
   ext k
 
@@ -66,7 +71,7 @@ theorem one_sub_C_mul_X_pow_mul_mk (c : K) {f : ℕ} (hf : 0 < f) :
       g c f k - c * (if f ≤ k then g c f (k - f) else 0) := by
     rw [sub_mul, one_mul, map_sub, coeff_mk, mul_assoc, PowerSeries.coeff_C_mul, PowerSeries.coeff_X_pow_mul']
     congr 2
-    split_ifs <;> simp [coeff_mk]
+    split_ifs <;> simp
 
   have R : PowerSeries.coeff k (-((derivative (1 - Polynomial.C c * Polynomial.X ^ f : K[X]) : K[X]) : K⟦X⟧)) =
       if k + 1 = f then c * (f : K) else 0 := by
@@ -202,7 +207,7 @@ theorem solution {n : ℕ} (ρ : Γℚ →* GL (Fin n) ℂ)
     haveI : v.asIdeal.LiesOver (Ideal.span {(p : ℤ)}) := by
       refine ⟨hpmax.eq_of_le (Ideal.comap_ne_top _ v.isPrime.ne_top) ?_⟩
       rw [← Ideal.map_le_iff_le_comap, Ideal.map_span, Set.image_singleton, Ideal.span_singleton_le_iff_mem]
-      simpa using (hS i v).1 hv
+      exact (hS i v).1 hv
     exact Ideal.inertiaDeg'_pos (Ideal.span {(p : ℤ)}) v.asIdeal
   have hE : ∀ i, (∏ᶠ v : IsDedekindDomain.HeightOneSpectrum (𝓞 ↥(IntermediateField.fixedField (H i))),
       if ((p : ℕ) : 𝓞 ↥(IntermediateField.fixedField (H i))) ∈ v.asIdeal then

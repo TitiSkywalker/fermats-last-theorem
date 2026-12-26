@@ -1,22 +1,26 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_LocalInvariant
-import Definitions.Def_GroupCohomology_Kummer
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Theorems.Thm_groupCohomology_smul_kummerCocycle_sub_unitsInflate2_carryFun_mem_levelCoboundaries2
-import Theorems.Thm_groupCohomology_unitsInflate2_mem_levelCocycles2
-import Theorems.Thm_groupCohomology_mem_coboundaries2_of_unitsInflate2_mem_levelCoboundaries2
-import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
-import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
-import Theorems.Thm_groupCohomology_levelCoboundaries2_le_levelCocycles2
-import Theorems.Thm_IntermediateField_exists_algEquiv_adjoin_rootsOfUnity_apply_eq_pow
-import Theorems.Thm_ExtCitation_LocalLevel_aeval_pow_card_residueField_minpoly_eq_zero
-import Theorems.Thm_ExtCitation_LocalLevel_exists_ramification_inertia_Rw
-import Theorems.Thm_IntermediateField_finrank_adjoin_rootsOfUnity_padic_eq_orderOf
-import Theorems.Thm_IntermediateField_exists_norm_eq_adjoin_rootsOfUnity_padic
-import Theorems.Thm_orderOf_unitOfCoprime_pow_sub_one
-import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
-import Theorems.Thm_IsPrimitiveRoot_existsUnique_eq_pow_val
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_LocalInvariant
+public import Definitions.Def_GroupCohomology_Kummer
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Theorems.Thm_groupCohomology_smul_kummerCocycle_sub_unitsInflate2_carryFun_mem_levelCoboundaries2
+public import Theorems.Thm_groupCohomology_unitsInflate2_mem_levelCocycles2
+public import Theorems.Thm_groupCohomology_mem_coboundaries2_of_unitsInflate2_mem_levelCoboundaries2
+public import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
+public import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
+public import Theorems.Thm_groupCohomology_levelCoboundaries2_le_levelCocycles2
+public import Theorems.Thm_IntermediateField_exists_algEquiv_adjoin_rootsOfUnity_apply_eq_pow
+public import Theorems.Thm_ExtCitation_LocalLevel_aeval_pow_card_residueField_minpoly_eq_zero
+public import Theorems.Thm_IntermediateField_finrank_adjoin_rootsOfUnity_padic_eq_orderOf
+public import Theorems.Thm_IntermediateField_exists_norm_eq_adjoin_rootsOfUnity_padic
+public import Theorems.Thm_orderOf_unitOfCoprime_pow_sub_one
+public import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
+public import Theorems.Thm_IsPrimitiveRoot_existsUnique_eq_pow_val
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_levelCocycles2_ofChar_cycloChar_isLocalInv_witness
 
 set_option autoImplicit false
@@ -36,7 +40,7 @@ private theorem fd_normal_adjoin_rootsOfUnity_aux (F E : Type) [Field F] [Field 
   have hset : {ζ : E | ζ ^ m = 1} = P.rootSet E := by
     ext ζ
     rw [Polynomial.mem_rootSet, hP]
-    simp only [Set.mem_setOf_eq, map_sub, map_pow, aeval_X, map_one, sub_eq_zero]
+    simp only [map_sub, map_pow, aeval_X, map_one, sub_eq_zero]
     exact ⟨fun h => ⟨hP0, h⟩, fun h => h.2⟩
   rw [hset]
   haveI : IsSplittingField F (IntermediateField.adjoin F (P.rootSet E)) P :=

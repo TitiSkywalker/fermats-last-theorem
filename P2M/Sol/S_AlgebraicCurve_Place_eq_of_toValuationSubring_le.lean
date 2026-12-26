@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_eq_of_toValuationSubring_le
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ theorem eq_inv_mul_inv_pow (O : ValuationSubring F) {f : F} (hf : f ≠ 0) (hfin
     f = (((u⁻¹ : (↥O)ˣ) : O) : F) * (((ϖ : F))⁻¹) ^ m := by
   have hval : f⁻¹ = ((u : O) : F) * ((ϖ : F)) ^ m := by
     have := congrArg Subtype.val hu
-    simpa using this
+    exact this
   rw [coe_unit_inv_eq_inv, inv_pow, ← mul_inv, ← hval, inv_inv]
 
 theorem eq_of_le {v w : Place K F} (h : v.toValuationSubring ≤ w.toValuationSubring) : v = w := by
@@ -63,7 +69,7 @@ theorem eq_of_le {v w : Place K F} (h : v.toValuationSubring ≤ w.toValuationSu
   have hinvw : ((ϖ : O) : F)⁻¹ ∈ w.toValuationSubring := by
     have hval : x⁻¹ = ((u : O) : F) * ((ϖ : O) : F) ^ (m' + 1) := by
       have := congrArg Subtype.val hu
-      simpa using this
+      exact this
     have hkey : ((ϖ : O) : F)⁻¹ = x * ((u : O) : F) * ((ϖ : O) : F) ^ m' := by
       symm
       apply eq_inv_of_mul_eq_one_left

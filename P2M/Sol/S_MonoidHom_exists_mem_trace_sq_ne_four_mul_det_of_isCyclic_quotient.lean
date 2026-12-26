@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MonoidHom_exists_mem_trace_sq_ne_four_mul_det_of_isCyclic_quotient
 
 namespace TWCliffordSeed
@@ -83,7 +89,7 @@ theorem nilPart_mul_self (h2 : (2 : 𝕜) ≠ 0) (M : M₂) (hdisc : M.trace ^ 2
     rw [← hdisc, ht]; ring
   have hM : M * M = (2 * l) • M - (l * l) • (1 : M₂) := by rw [mul_self_eq, ht, hd]
   rw [sub_mul, mul_sub, mul_sub, hM]
-  simp only [smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul]
+  simp only [smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
   module
 
 theorem trace_nilPart (h2 : (2 : 𝕜) ≠ 0) (M : M₂) :

@@ -1,9 +1,14 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_coeffMap_injective
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Theorems.Thm_ModularCurve_coeffMap_qExpand
+public import Theorems.Thm_ModularCurve_coeffMap_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
 
 open ModularCurve IntermediateField Polynomial
@@ -27,7 +32,7 @@ private theorem eval₂_rat_of_data {ℓ : ℕ} [NeZero ℓ] (data : ModularPoly
     data.Φ.eval₂ (aeval (R := ℤ) (jqNModC ℚ d)).toRingHom (jqNModC ℚ (d * ℓ)) = 0 := by
   have hcomp : (qExpand ℚ d).comp evalAtJ = (aeval (R := ℤ) (jqNModC ℚ d)).toRingHom := by
     refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-    simp [evalAtJ]
+    simp
     rfl
   have := congrArg (qExpand ℚ d) data.eval_eq_zero
   rw [map_zero, Polynomial.hom_eval₂, hcomp, jqN, qExpand_qExpand] at this

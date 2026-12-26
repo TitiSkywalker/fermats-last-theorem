@@ -1,8 +1,12 @@
-import Mathlib
-import Theorems.Thm_ExtCitation_LocalLevel_aeval_pow_card_residueField_minpoly_eq_zero
-import Theorems.Thm_IntermediateField_exists_algEquiv_adjoin_rootsOfUnity_apply_eq_pow
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ExtCitation_LocalLevel_aeval_pow_card_residueField_minpoly_eq_zero
+public import Theorems.Thm_IntermediateField_exists_algEquiv_adjoin_rootsOfUnity_apply_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_exists_frobenius_adjoin_rootsOfUnity_padic
 
 set_option autoImplicit false

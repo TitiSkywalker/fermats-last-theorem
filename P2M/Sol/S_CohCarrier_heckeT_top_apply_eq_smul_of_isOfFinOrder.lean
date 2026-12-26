@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-import Theorems.Thm_CohCarrier_transfer_restrict_eq_pow_index
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
+public import Theorems.Thm_CohCarrier_transfer_restrict_eq_pow_index
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_heckeT_top_apply_eq_smul_of_isOfFinOrder
 
 set_option autoImplicit false
@@ -93,7 +98,7 @@ theorem norm_ne_two_mul {t : ℤ} (ht : t = 1 ∨ t = -1) {ℓ : ℕ} (hℓ : �
     · rw [Int.cast_neg, Int.cast_one]; decide
   have h20 : ((2 : ℤ) : ZMod 2) = 0 := by decide
   have hc := congrArg (fun z : ℤ => (z : ZMod 2)) hQ
-  simp only [Int.cast_add, Int.cast_mul, Int.cast_pow, h20, mul_zero] at hc
+  simp only [Int.cast_add, Int.cast_mul, Int.cast_pow, mul_zero] at hc
   obtain h | ⟨hx0, hy0⟩ := hpar _ _ _ hc
   · exact ht2 h
   obtain ⟨x', rfl⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd x 2).mp hx0
@@ -116,15 +121,15 @@ theorem norm_pos {t : ℤ} (ht : t = 0 ∨ t = 1 ∨ t = -1) {x y : ℤ} (hne : 
     0 < x ^ 2 + t * x * y + y ^ 2 := by
   rcases hne with h | h
   · have h0 : 0 < x ^ 2 := by positivity
-    rcases ht with rfl | rfl | rfl <;> nlinarith [sq_nonneg (x + y), sq_nonneg (x - y), sq_nonneg y]
+    rcases ht with rfl | rfl | rfl <;> linarith [sq_nonneg (x + y), sq_nonneg (x - y), sq_nonneg y]
   · have h0 : 0 < y ^ 2 := by positivity
-    rcases ht with rfl | rfl | rfl <;> nlinarith [sq_nonneg (x + y), sq_nonneg (x - y), sq_nonneg x]
+    rcases ht with rfl | rfl | rfl <;> linarith [sq_nonneg (x + y), sq_nonneg (x - y), sq_nonneg x]
 
 theorem norm_le {t : ℤ} (ht : t = 0 ∨ t = 1 ∨ t = -1) {x y m : ℤ} (hxl : -m ≤ x) (hxu : x ≤ m)
     (hyl : -m ≤ y) (hyu : y ≤ m) : x ^ 2 + t * x * y + y ^ 2 ≤ 3 * m ^ 2 := by
   have hx2 : x ^ 2 ≤ m ^ 2 := by nlinarith
   have hy2 : y ^ 2 ≤ m ^ 2 := by nlinarith
-  rcases ht with rfl | rfl | rfl <;> nlinarith [sq_nonneg (x + y), sq_nonneg (x - y)]
+  rcases ht with rfl | rfl | rfl <;> linarith [sq_nonneg (x + y), sq_nonneg (x - y)]
 
 theorem exists_norm_eq_prime {ℓ : ℕ} (hℓ : ℓ.Prime) (t a : ℤ) (ht : t.natAbs ≤ 1)
     (ha : (ℓ : ℤ) ∣ a ^ 2 - t * a + 1) :
@@ -140,7 +145,7 @@ theorem exists_norm_eq_prime {ℓ : ℕ} (hℓ : ℓ.Prime) (t a : ℤ) (ht : t.
     have hdvd : m ∣ ℓ := ⟨m, h.symm⟩
     rcases (Nat.dvd_prime hℓ).mp hdvd with h1 | h1
     · rw [h1] at h
-      exact hℓ.one_lt.ne' (by simpa using h.symm)
+      exact hℓ.one_lt.ne' (h.symm)
     · rw [h1] at h
       have := hℓ.two_le
       nlinarith
@@ -188,7 +193,7 @@ theorem exists_norm_eq_prime {ℓ : ℕ} (hℓ : ℓ.Prime) (t a : ℤ) (ht : t.
   have hm3' : (m : ℤ) ^ 2 < ℓ := by
     have : ((m * m : ℕ) : ℤ) < ℓ := by exact_mod_cast hm3
     push_cast at this
-    nlinarith only [this]
+    linarith only [this]
   have hℓpos : (0 : ℤ) < ℓ := by exact_mod_cast hℓ.pos
   have ht3 : t = 0 ∨ t = 1 ∨ t = -1 := by omega
   have hQpos : 0 < x ^ 2 + t * x * y + y ^ 2 := norm_pos ht3 hne
@@ -209,7 +214,7 @@ theorem exists_norm_eq_prime {ℓ : ℕ} (hℓ : ℓ.Prime) (t a : ℤ) (ht : t.
     rw [h2] at hQk
     rcases ht3 with rfl | rfl | rfl
     ·
-      nlinarith only [hQk, hx2, hy2, hm3']
+      linarith only [hQk, hx2, hy2, hm3']
     · exact norm_ne_two_mul (Or.inl rfl) hℓ x y a r hr hQk
     · exact norm_ne_two_mul (Or.inr rfl) hℓ x y a r hr hQk
 
@@ -243,7 +248,7 @@ theorem exists_mul_eq_mul_conjUpperMat {ℓ : ℕ} (hℓ : ℓ.Prime) (N : ℤ) 
   · apply Matrix.SpecialLinearGroup.ext
     intro i j
     fin_cases i <;> fin_cases j <;>
-      simp [CohCarrier.conjUpperMat, Matrix.mul_apply, Fin.sum_univ_two, hdiv]
+      simp [CohCarrier.conjUpperMat, Matrix.mul_apply, hdiv]
     · linear_combination (-(y * δ 1 0)) * hb'
     · linear_combination (-b') * hs + s * hb'
     · linear_combination (δ 1 0) * hs

@@ -1,7 +1,11 @@
-import Mathlib
-import Mathlib.RingTheory.Etale.Field
-import Mathlib.RingTheory.Bialgebra.Convolution
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_algEquiv_comul_counit_withConv_comp_of_etale_of_withConv_equiv_algClosure
 
 set_option autoImplicit false
@@ -64,7 +68,7 @@ theorem linearIndependent_evFun [Algebra.Etale K A] {ι : Type*} (b : Module.Bas
     rw [map_zero]
     let x : A →ₐ[K] Ω := (χ.restrictScalars K).comp Algebra.TensorProduct.includeRight
     have hx := congrFun hc x
-    simp only [Finset.sum_apply, Pi.smul_apply, evFun_apply, smul_eq_mul, Pi.zero_apply] at hx
+    simp only [Finset.sum_apply, evFun_apply, smul_eq_mul, Pi.zero_apply] at hx
     have hχ : ∀ j, χ (c j ⊗ₜ[K] b j) = c j * x (b j) := by
       intro j
       have h1 : c j ⊗ₜ[K] b j = c j • ((1 : Ω) ⊗ₜ[K] b j) := by
@@ -119,7 +123,7 @@ theorem exists_forall_apply_eq (F : (A →ₐ[K] Ω) → Ω)
   have hF' : ∀ y : A →ₐ[K] Ω, F y = ∑ i, c i * y (b i) := by
     intro y
     have := congrFun hFsum y
-    simpa [Finset.sum_apply] using this
+    simpa using this
 
   have hc : ∀ (σ : Ω ≃ₐ[K] Ω) (i), σ (c i) = c i := by
     intro σ
@@ -132,11 +136,11 @@ theorem exists_forall_apply_eq (F : (A →ₐ[K] Ω) → Ω)
       calc F y = F (σ.toAlgHom.comp x) := by rw [hx]
         _ = σ (F x) := hF σ x
         _ = σ (∑ i, c i * x (b i)) := by rw [hF' x]
-        _ = ∑ i, σ (c i) * y (b i) := by simp [map_sum, map_mul, x]
+        _ = ∑ i, σ (c i) * y (b i) := by simp [map_mul, x]
     have hsum : (∑ i, σ (c i) • bF i) = F := by
       funext y
       rw [key y]
-      simp [Finset.sum_apply, bF]
+      simp [bF]
     have hrepr := bF.repr_sum_self (fun i => σ (c i))
     rw [hsum] at hrepr
     intro i

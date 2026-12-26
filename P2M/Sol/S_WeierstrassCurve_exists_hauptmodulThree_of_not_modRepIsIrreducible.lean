@@ -1,17 +1,18 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import Definitions.Def_FLTPrelim_ModularRep
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import Theorems.Thm_Submodule_eq_span_singleton_of_card_eq_sq
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Algebra.Rat
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+public import Theorems.Thm_Submodule_eq_span_singleton_of_card_eq_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_hauptmodulThree_of_not_modRepIsIrreducible
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -172,7 +173,7 @@ theorem rat_mul_self_ne_six (s : ℚ) : s * s ≠ 6 := by
   intro h
   have h2 := congrArg Rat.num h
   rw [Rat.mul_self_num] at h2
-  exact int_mul_self_ne_six s.num (by simpa using h2)
+  exact int_mul_self_ne_six s.num (h2)
 
 theorem threeKernel_resultant_identity (A B x : ℚ) :
     (576*A^8*x^2 + 864*A^6*B*x^3 + 288*A^7*B*x + 864*A^5*B^2*x^2 + 1296*A^3*B^3*x^3

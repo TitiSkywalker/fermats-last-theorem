@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_MellinParseval_setIntegral_Ioi_inv_mul_cpow_neg_mul_lineIntegral_eq_two_pi_mul
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_MellinParseval_setIntegral_Ioi_inv_mul_cpow_neg_mul_lineIntegral_eq_two_pi_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

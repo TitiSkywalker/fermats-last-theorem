@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_app_pullbackTensorPowIso_tensorPowMapIso_baseScalar_smul
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ theorem solution
     congr 1
     have h2 := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap S S'))
     have h3 := congrArg (fun φ => φ.hom a) h2
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h3
+    simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at h3
     exact h3.symm
 
   change ((Scheme.Modules.pullbackTensorPowIso c L n ≪≫ Scheme.Modules.tensorPowMapIso e n).hom.app ⊤)

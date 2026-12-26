@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Theorems.Thm_CohCarrier_index_gammaH_eq_index_gamma0_mul_index
-import Theorems.Thm_ModularCurve_Gamma0_index
-import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
-import Theorems.Thm_ModularCurve_dedekindPsi_prime_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Theorems.Thm_CohCarrier_index_gammaH_eq_index_gamma0_mul_index
+public import Theorems.Thm_ModularCurve_Gamma0_index
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_two_mul_index_gammaH_levelH_sup_zpowers_neg_one_eq
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.ProjectiveLine.map_mk ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ
@@ -24,7 +27,7 @@ p2m_open "ModularCurve.FullLevel ModularCurve"
 theorem mem_zpowers_neg_one {z : SL(2, ℤ)} (hz : z ∈ Subgroup.zpowers (-1 : SL(2, ℤ))) : z = 1 ∨ z = -1 := by
   rw [Subgroup.zpowers_eq_closure] at hz
   induction hz using Subgroup.closure_induction with
-  | mem x hx => right; simpa using hx
+  | mem x hx => right; exact hx
   | one => left; rfl
   | mul x y _ _ hx hy =>
     rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
@@ -73,7 +76,7 @@ theorem neg_one_not_mem (hq : 3 ≤ q) :
   rw [mem_levelH_iff] at hH
   have hd : (ZMod.cast (-1 : ZMod (q ^ 2 * M')) : ZMod q) = 1 := by
     have := congrArg (fun u : (ZMod q)ˣ => (u : ZMod q)) hH
-    simpa [ZMod.unitsMap, CohCarrier.val_gamma0Units, CongruenceSubgroup.Gamma0Map, ZMod.castHom_apply] using this
+    simpa [ZMod.unitsMap, CohCarrier.val_gamma0Units, CongruenceSubgroup.Gamma0Map] using this
   rw [ZMod.cast_neg (dvd_sq_mul q M'), ZMod.cast_one (dvd_sq_mul q M')] at hd
   have h2 : ((2 : ℕ) : ZMod q) = 0 := by
     have : (1 : ZMod q) + 1 = 0 := by

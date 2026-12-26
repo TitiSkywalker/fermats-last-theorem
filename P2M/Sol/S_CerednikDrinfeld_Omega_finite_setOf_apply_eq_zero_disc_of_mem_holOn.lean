@@ -1,9 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Theorems.Thm_CerednikDrinfeld_Omega_RatPair_identityPrinciple_disc
-import Theorems.Thm_CerednikDrinfeld_Omega_gaussNorm_add_eq_max_of_separated_poles
-import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_apply_eq_zero_of_v_sub_lt_of_mem_holOn
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Theorems.Thm_CerednikDrinfeld_Omega_RatPair_identityPrinciple_disc
+public import Theorems.Thm_CerednikDrinfeld_Omega_gaussNorm_add_eq_max_of_separated_poles
+public import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_apply_eq_zero_of_v_sub_lt_of_mem_holOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_finite_setOf_apply_eq_zero_disc_of_mem_holOn
 
 set_option autoImplicit false
@@ -51,7 +55,7 @@ theorem exists_generic (B : Multiset K) : ∃ y : K, v y ≤ 1 ∧ ∀ b ∈ B, 
   have hprod : (L.map fun b => y - b).prod = -1 := by
     have h := hy
     rw [IsRoot, eval_add, eval_one, eval_multiset_prod, Multiset.map_map, add_eq_zero_iff_eq_neg] at h
-    simpa [Function.comp_def] using h
+    simpa using h
   have hvprod : (L.map fun b => v (y - b)).prod = 1 := by
     have := congrArg (Valued.v (R := K) (Γ₀ := Γ₀)) hprod
     rwa [map_multiset_prod, Multiset.map_map, Valuation.map_neg, map_one] at this

@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import Definitions.Def_AlgebraicCurve_KaehlerToFunctionField
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_ringEquiv_functionField_pullback_comp_baseToFunctionField_eq_and_germToFunctionField_eq_chartMap_of_neZero
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+public import Definitions.Def_AlgebraicCurve_KaehlerToFunctionField
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_ringEquiv_functionField_pullback_comp_baseToFunctionField_eq_and_germToFunctionField_eq_chartMap_of_neZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul
 

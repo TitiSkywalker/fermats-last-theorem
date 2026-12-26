@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
-import Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
+public import Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eisensteinQuotientRationalLocalized_eisensteinPrimary_stabilizes
 
 set_option autoImplicit false
@@ -147,10 +152,10 @@ private theorem finiteIndex_range_zsmul_localizedModule (W : Submonoid S) (N : T
         rw [← LocalizedModule.mk_neg, LocalizedModule.mk_add_mk, ← Int.cast_smul_eq_zsmul S,
           LocalizedModule.smul'_mk, LocalizedModule.mk_eq]
         refine ⟨1, ?_⟩
-        simp only [one_smul, Submonoid.smul_def, Submonoid.coe_mul, Submonoid.coe_one, one_mul,
+        simp only [one_smul, Submonoid.smul_def, Submonoid.coe_one, one_mul,
           Int.cast_natCast, Nat.cast_smul_eq_nsmul, smul_neg]
         rw [hn'']
-        simp only [smul_sub, smul_neg, neg_sub, smul_smul]
+        simp only [smul_sub, smul_neg, neg_sub]
         module
       rw [heq]
       exact memR _

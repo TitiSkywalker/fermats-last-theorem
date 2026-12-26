@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MvPolynomial_lmul_eq_pderiv_of_tmul_one_sub_one_tmul_eq_sum_mul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPolynomial_lmul_eq_pderiv_of_tmul_one_sub_one_tmul_eq_sum_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_lmul_bezoutian_eq_jacobianDet
 
 set_option autoImplicit false
@@ -34,5 +39,5 @@ theorem solution
     RingHom.map_det]
   congr 1
   refine Matrix.ext fun i j => ?_
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply]
+  simp only [Matrix.map_apply, Matrix.of_apply]
   exact MvPolynomial.lmul_eq_pderiv_of_tmul_one_sub_one_tmul_eq_sum_mul R (f i) (a i) (ha i) j

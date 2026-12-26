@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_MeasureTheory_exists_mem_le_of_setAverage_chain
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_MeasureTheory_exists_mem_le_of_setAverage_chain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem MeasureTheory.exists_mem_le_of_setAverage_chain {α : Type*} [MeasurableSpace α]
     {μ : MeasureTheory.Measure α} {ψ : α → ℝ} {G : ℕ → Set α} {B : ℕ → α → Set α} {L : ℕ}

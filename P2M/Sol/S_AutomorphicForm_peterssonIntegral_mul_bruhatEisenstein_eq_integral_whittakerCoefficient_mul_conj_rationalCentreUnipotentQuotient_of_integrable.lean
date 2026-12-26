@@ -1,43 +1,38 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_PeterssonIntegral
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Theorems.Thm_MeasureTheory_IsFundamentalDomain_iUnion_inv_smul_of_leftCosetRepresentatives
-import Theorems.Thm_MeasureTheory_IsFundamentalDomain_setLIntegral_iUnion_inv_smul_eq_and_setIntegral_eq_of_leftCosetRepresentatives
-import Theorems.Thm_HaarQuotient_integrable_setIntegral_mul_out_and_setIntegral_eq_integral_setIntegral_mul_out
-import Theorems.Thm_AutomorphicForm_existsUnique_bruhatRepresentative_mul_mem_borelSubgroup
-import Theorems.Thm_AutomorphicForm_existsUnique_diagOne_inv_mul_mem_scalar_sup_unipotent_of_mem_borelSubgroup
-import Theorems.Thm_AutomorphicForm_IsInducedSection_apply_globalPoints_mul_of_mem_borelSubgroup_and_apply_unipotentGL2_mul
-import Theorems.Thm_AutomorphicForm_isClosed_rationalTorusUnipotent
-import Theorems.Thm_AutomorphicForm_isHaarMeasure_rationalTorusUnipotentHaar_and_isMulRightInvariant
-import Theorems.Thm_AutomorphicForm_isFundamentalDomain_boxSheet_rationalCentreUnipotent
-import Theorems.Thm_AutomorphicForm_isFundamentalDomain_boxSheet_rationalTorusUnipotent
-import Theorems.Thm_AutomorphicForm_sum_norm_whittakerCoefficient_sq_le_integral_norm_sq
-import Theorems.Thm_NumberField_AdelicBox_setLIntegral_adelicBox_comp_mul_add_eq_of_periodic
-import Theorems.Thm_AutomorphicForm_integral_mul_conj_unipotent_eq_tsum_units_whittakerCoefficient_one_diagOne_and_tsum_norm_le
-import Theorems.Thm_HaarQuotient_setLIntegral_eq_lintegral_setLIntegral_mul_out
-import Theorems.Thm_AutomorphicForm_integral_mul_conj_eq_tsum_whittakerCoefficient_mul_conj
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_eq_whittakerCoefficient_one_globalPoints_diagOne_mul
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_AutomorphicForm_isClosed_rationalCentreUnipotent
-import Theorems.Thm_AutomorphicForm_isHaarMeasure_rationalCentreUnipotentHaar_and_isMulRightInvariant
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range
-import Theorems.Thm_AutomorphicForm_integral_rationalTorusUnipotentQuotient_tsum_units_eq_integral_rationalCentreUnipotentQuotient
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_PeterssonIntegral
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
+public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
+public import Theorems.Thm_MeasureTheory_IsFundamentalDomain_iUnion_inv_smul_of_leftCosetRepresentatives
+public import Theorems.Thm_MeasureTheory_IsFundamentalDomain_setLIntegral_iUnion_inv_smul_eq_and_setIntegral_eq_of_leftCosetRepresentatives
+public import Theorems.Thm_HaarQuotient_integrable_setIntegral_mul_out_and_setIntegral_eq_integral_setIntegral_mul_out
+public import Theorems.Thm_AutomorphicForm_existsUnique_bruhatRepresentative_mul_mem_borelSubgroup
+public import Theorems.Thm_AutomorphicForm_existsUnique_diagOne_inv_mul_mem_scalar_sup_unipotent_of_mem_borelSubgroup
+public import Theorems.Thm_AutomorphicForm_IsInducedSection_apply_globalPoints_mul_of_mem_borelSubgroup_and_apply_unipotentGL2_mul
+public import Theorems.Thm_AutomorphicForm_isClosed_rationalTorusUnipotent
+public import Theorems.Thm_AutomorphicForm_isHaarMeasure_rationalTorusUnipotentHaar_and_isMulRightInvariant
+public import Theorems.Thm_AutomorphicForm_isFundamentalDomain_boxSheet_rationalCentreUnipotent
+public import Theorems.Thm_AutomorphicForm_isFundamentalDomain_boxSheet_rationalTorusUnipotent
+public import Theorems.Thm_AutomorphicForm_sum_norm_whittakerCoefficient_sq_le_integral_norm_sq
+public import Theorems.Thm_NumberField_AdelicBox_setLIntegral_adelicBox_comp_mul_add_eq_of_periodic
+public import Theorems.Thm_AutomorphicForm_integral_mul_conj_unipotent_eq_tsum_units_whittakerCoefficient_one_diagOne_and_tsum_norm_le
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+public import Theorems.Thm_AutomorphicForm_isClosed_rationalCentreUnipotent
+public import Theorems.Thm_AutomorphicForm_isHaarMeasure_rationalCentreUnipotentHaar_and_isMulRightInvariant
+public import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range
+public import Theorems.Thm_AutomorphicForm_integral_rationalTorusUnipotentQuotient_tsum_units_eq_integral_rationalCentreUnipotentQuotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_peterssonIntegral_mul_bruhatEisenstein_eq_integral_whittakerCoefficient_mul_conj_rationalCentreUnipotentQuotient_of_integrable
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -140,7 +135,7 @@ theorem globalPoints_injective : Function.Injective (globalPoints (𝓞 F) F) :=
   apply Units.ext
   ext i j
   have hij := congrArg (fun g : AdelicGL2 (𝓞 F) F => (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j) h
-  simp only [globalPoints, Matrix.GeneralLinearGroup.map_apply] at hij
+  simp only [globalPoints] at hij
   exact NumberField.AdeleRing.algebraMap_injective (𝓞 F) F hij
 
 theorem isFundamentalDomain_top_of_range {S : Set (AdelicGL2 (𝓞 F) F)} {μ : Measure (AdelicGL2 (𝓞 F) F)}
@@ -718,7 +713,7 @@ theorem unfoldB_mixed
     ring
   have hGxy_fin : ∫⁻ g in S, Sd.indicator (fun g => ‖x g‖ₑ * ‖y g‖ₑ * ENNReal.ofReal (ω g) * Ebe g) g ∂μG < ⊤ := by
     have hz : IntegrableOn (fun g => ‖x g * (starRingEnd ℂ) (y g)‖ * Eb g * ω g) 𝓕 μG := by
-      simpa only [hEb] using hfold
+      simpa only using hfold
     rw [lintegral_indicator hSdm, Measure.restrict_restrict hSdm, Set.inter_comm, setLIntegral_congr hScap]
     have h2 := hz.2
     rw [HasFiniteIntegral] at h2
@@ -1018,7 +1013,7 @@ theorem solution
     change (adelicBox F).indicator (fun u => A.indicator (1 : rationalTorusUnipotent F → ℝ≥0∞) (ι₂ u)) u =
       (ι₂ ⁻¹' A ∩ adelicBox F).indicator 1 u
     by_cases h1 : u ∈ adelicBox F <;> by_cases h2 : ι₂ u ∈ A <;>
-      simp [Set.indicator_apply, Set.mem_preimage, h1, h2]
+      simp [Set.indicator_apply, h1, h2]
   have hν : ν₀.restrict (adelicBox F) = (productionPinsOf F D U gen (adelicBox F)).ν := by
     show (((adelicAddHaar (𝓞 F) F) (adelicBox F))⁻¹ • adelicAddHaar (𝓞 F) F).restrict (adelicBox F) =
       ProbabilityTheory.cond (adelicAddHaar (𝓞 F) F) (adelicBox F)
@@ -1074,7 +1069,7 @@ theorem solution
     exact h
   have hunf' : Integrable (fun q : RationalCentreUnipotentQuotient F => k₃ q.out)
       (rationalCentreUnipotentQuotientMeasure F) := by
-    simpa only [hk₃] using hunf
+    simpa only using hunf
   have hfin₃ : ∫⁻ g in 𝓕B, ∑' a : Fˣ, ‖k₃ (globalPoints (𝓞 F) F (diagOne a) * g)‖ₑ ∂μG < ∞ := by
     have h1 : ∫⁻ g in 𝓕B, ∑' a : Fˣ, ‖k₃ (globalPoints (𝓞 F) F (diagOne a) * g)‖ₑ ∂μG =
         ∫⁻ g in ⋃ a : Fˣ, ((Rτ a : AdelicGL2 (𝓞 F) F)⁻¹) • 𝓕B, ‖k₃ g‖ₑ ∂μG := by

@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Theorems.Thm_WeierstrassProjModel_exists_zChartAway_equiv_coordinateRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Theorems.Thm_WeierstrassProjModel_exists_zChartAway_equiv_coordinateRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_exists_laurent_zChartRing_filtration
 attribute [-instance] WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType
 attribute [-simp] WeierstrassProjModel.kw_lrAdd_substHom_X WeierstrassProjModel.kw_lrSym_substHom_X
@@ -449,8 +453,7 @@ theorem laurentEmbedding_filtration (lam : ZChartRing V.toProjective →+* Laure
             (ofPS T V.wUnitFactor * HahnSeries.single (-2 : ℤ) (1 : T)) p
           + Polynomial.eval₂ (HahnSeries.C : T →+* LaurentSeries T)
             (ofPS T V.wUnitFactor * HahnSeries.single (-2 : ℤ) (1 : T)) q
-            * -(ofPS T V.wUnitFactor * HahnSeries.single (-3 : ℤ) (1 : T))).coeff (-3) = -q.coeff 0 := by
-        simpa using h
+            * -(ofPS T V.wUnitFactor * HahnSeries.single (-3 : ℤ) (1 : T))).coeff (-3) = -q.coeff 0 := h
       rw [h2, neg_neg]
 
 end filtration3

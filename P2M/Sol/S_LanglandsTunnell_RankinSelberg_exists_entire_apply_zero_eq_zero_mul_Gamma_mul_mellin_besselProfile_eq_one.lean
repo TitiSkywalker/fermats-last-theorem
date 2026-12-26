@@ -1,7 +1,11 @@
-import Definitions.Def_LanglandsTunnell_ArchBessel
-import Theorems.Thm_LanglandsTunnell_ArchBessel_mellin_besselKernel_mul_besselKernel_eq
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchBessel
+public import Theorems.Thm_LanglandsTunnell_ArchBessel_mellin_besselKernel_mul_besselKernel_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_besselProfile_eq_one
 
 set_option autoImplicit false
@@ -126,13 +130,13 @@ theorem solution
           rw [show (0 : ℂ) + ((1 : ℕ) : ℂ) - 1 + ν + (starRingEnd ℂ) ν = ν + (starRingEnd ℂ) ν by push_cast; ring,
             Complex.add_conj]
           simp [hre]
-        simp [this, Complex.Gamma_zero]
+        simp [this]
       · have : w₂ 0 = 0 := by
-          simp only [hw₂, ha1, hνc]
+          simp only [hw₂, ha1]
           rw [show (0 : ℂ) + ((1 : ℕ) : ℂ) - 1 + ν - (starRingEnd ℂ) ν = ν - (starRingEnd ℂ) ν by push_cast; ring,
             Complex.sub_conj]
           simp [him]
-        simp [this, Complex.Gamma_zero]
+        simp [this]
   · intro s hs1 hs0
     beta_reduce
     have hν0 : 0 ≤ |ν.re| := abs_nonneg _
@@ -153,7 +157,7 @@ theorem solution
       intro y hy
       have hy : 0 < y := hy
       have hy0 : (y : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hy.ne'
-      simp only [hG, abs_of_pos hy, smul_eq_mul]
+      simp only [hG, abs_of_pos hy]
       push_cast
       rw [ofReal_norm_besselKernel_sq, ← hνc]
       have e : (y : ℂ) ^ (a : ℕ) * (y : ℂ) ^ (s - 2) = (y : ℂ) ^ (s' - 1) := by
@@ -210,13 +214,13 @@ theorem solution
     have hΓs : Complex.Gamma s ≠ 0 := Complex.Gamma_ne_zero_of_re_pos hs0
     have hΓs' : Complex.Gamma s' ≠ 0 := Complex.Gamma_ne_zero_of_re_pos (by rw [hs're]; linarith)
     have hre1 : 0 < ((s' + ν + νc) / 2).re := by
-      simp [hs', hνc]; have := neg_abs_le ν.re; linarith
+      simp [hνc]; have := neg_abs_le ν.re; linarith
     have hre2 : 0 < ((s' + ν - νc) / 2).re := by
-      simp [hs', hνc]; linarith
+      simp [hνc]; linarith
     have hre3 : 0 < ((s' - ν + νc) / 2).re := by
-      simp [hs', hνc]; linarith
+      simp [hνc]; linarith
     have hre4 : 0 < ((s' - ν - νc) / 2).re := by
-      simp [hs', hνc]; have := le_abs_self ν.re; linarith
+      simp [hνc]; have := le_abs_self ν.re; linarith
     have hΓ1 := Complex.Gamma_ne_zero_of_re_pos hre1
     have hΓ2 := Complex.Gamma_ne_zero_of_re_pos hre2
     have hΓ3 := Complex.Gamma_ne_zero_of_re_pos hre3

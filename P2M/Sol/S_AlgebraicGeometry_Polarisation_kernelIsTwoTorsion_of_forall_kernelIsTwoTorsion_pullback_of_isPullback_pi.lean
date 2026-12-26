@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_kernelIsTwoTorsion_of_forall_kernelIsTwoTorsion_pullback_of_isPullback_pi
 
 set_option autoImplicit false
@@ -63,7 +68,7 @@ theorem locIsoOnBase_of_cover {S : Type} [CommRing S] {X : Scheme.{0}} (g : X �
     rw [← (hρ i).isoPullback_hom_fst]; infer_instance
   have hsq : ∀ w, τ i (gj i w) = g (ρ i w) := fun w => by
     have := congrArg (fun φ => φ w) (hρ i).w
-    simp only [Scheme.Hom.comp_apply] at this
+    simp only at this
     exact this.symm
   have hrange : Set.range (g ⁻¹ᵁ U).ι = Set.range (((gj i) ⁻¹ᵁ Ui).ι ≫ ρ i) := by
     ext x

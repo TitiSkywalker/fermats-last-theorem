@@ -1,24 +1,26 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
-import Definitions.Def_AlgebraicGeometry_OModulePresheafTensor
-import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_IsIrreducible_topologicalKrullDim_add_one_le_of_isClosed_of_ne
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_eulerChar_eq_add_of_affSES
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_affSES_tensor_of_flat
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_forall_coherent_of_forall_integral
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cechFinite_of_isProper
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_isCoherent_supportedIn_tensor
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isCoherent_ofModules_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ofModules_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_polynomial_forall_eulerChar_twist_tensorPow_eq
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isCoherent_isQuasicoherent_supportedIn_pushforwardUnit
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_AffHom_nonempty_H0_equiv_and_HSucc_equiv_of_bijective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafTensor
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
+public import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_IsIrreducible_topologicalKrullDim_add_one_le_of_isClosed_of_ne
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_eulerChar_eq_add_of_affSES
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_affSES_tensor_of_flat
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_forall_coherent_of_forall_integral
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cechFinite_of_isProper
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_isCoherent_supportedIn_tensor
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isCoherent_ofModules_of_locallyTrivial
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ofModules_of_locallyTrivial
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_polynomial_forall_eulerChar_twist_tensorPow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_coeff_eq_rankAtStalk_mul_coeff_of_forall_eulerChar_twist_tensorPow_eq
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.acg ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ
 attribute [-instance] ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
@@ -89,7 +91,7 @@ theorem genRank_add {M₁ M₂ M₃ : Type u} [AddCommGroup M₁] [Module B M₁
     have := Module.Flat.lTensor_exact (FractionRing B) hfg
     intro y
     have hy := this y
-    simp only [LinearMap.baseChange_eq_ltensor, Set.mem_range] at hy ⊢
+    simp only [Set.mem_range] at hy ⊢
     exact hy
   have h1 := LinearMap.finrank_range_add_finrank_ker (g.baseChange (FractionRing B))
   rw [LinearMap.range_eq_top.mpr hg', finrank_top, LinearMap.exact_iff.mp hex,
@@ -131,7 +133,7 @@ theorem withBot_aux (D : WithBot ℕ∞) (hD : 0 ≤ D) (d : ℕ) (h : D + 1 ≤
 theorem dim_lt_of_ne_top [IrreducibleSpace V] (Z₀ : Closeds V) (hne : (Z₀ : Set V).Nonempty) (hZ : Z₀ ≠ ⊤)
     (d : ℕ) (hd : topologicalKrullDim V ≤ d) :
     1 ≤ d ∧ topologicalKrullDim (Z₀ : Set V) ≤ ((d - 1 : ℕ) : WithBot ℕ∞) := by
-  have hneU : (Z₀ : Set V) ≠ Set.univ := fun h => hZ (Closeds.ext (by simpa using h))
+  have hneU : (Z₀ : Set V) ≠ Set.univ := fun h => hZ (Closeds.ext (h))
   have hstep : topologicalKrullDim (Z₀ : Set V) + 1 ≤ topologicalKrullDim (Set.univ : Set V) :=
     (IrreducibleSpace.isIrreducible_univ V).topologicalKrullDim_add_one_le_of_isClosed_of_ne Z₀.isClosed
       (Set.subset_univ _) hneU
@@ -217,7 +219,7 @@ theorem chi_eq_zero_of_subsingleton [IsSeparated π] (G : OModulePresheaf π)
 
 theorem supportedIn_top (G : OModulePresheaf π) : G.SupportedIn ⊤ := by
   intro U hU
-  have hUe : (U.1 : Set V) = ∅ := by simpa [Closeds.coe_top, Set.inter_univ] using hU
+  have hUe : (U.1 : Set V) = ∅ := by simpa [Set.inter_univ] using hU
   have hbot : U.1 = ⊥ := by ext x; simp [hUe]
   have hs : Subsingleton Γ(V, U.1) := by rw [hbot]; infer_instance
   refine ⟨fun x y => ?_⟩
@@ -544,7 +546,7 @@ theorem Q_int (Z₀ : Closeds V) (hne : (Z₀ : Set V).Nonempty)
     obtain ⟨x, hxU, hxZ⟩ : ∃ x : V, x ∈ U₀.1 ∧ x ∉ Z₀ := by
       have hZc : ((Z₀ : Set V)ᶜ).Nonempty := by
         rw [Set.nonempty_compl]
-        exact fun h => hZ (Closeds.ext (by simpa using h))
+        exact fun h => hZ (Closeds.ext (h))
       obtain ⟨u⟩ := (inferInstance : Nonempty U₀.1)
       obtain ⟨x, hxU, hxZ⟩ := nonempty_preirreducible_inter U₀.1.isOpen Z₀.isClosed.isOpen_compl ⟨u.1, u.2⟩ hZc
       exact ⟨x, hxU, hxZ⟩

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_forall_apply_eq_zpow_of_monoidHom_generalLinearGroup_padic
 
 set_option autoImplicit false
@@ -46,7 +52,7 @@ theorem sGL_mul_dGL_mul_wGL (d : Kˣ) : sGL d * dGL d * (wGL : Matrix.GeneralLin
   apply Matrix.GeneralLinearGroup.ext
   intro i j
   simp only [Matrix.GeneralLinearGroup.coe_mul, sGL, wGL, coe_dGL, Matrix.GeneralLinearGroup.val_mkOfDetNeZero]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 variable (ν : Matrix.GeneralLinearGroup (Fin 2) K →* A)
 
@@ -62,7 +68,7 @@ theorem diagonalGL_eq (d₀ d₁ : Kˣ) :
     Matrix.GeneralLinearGroup.mkOfDetNeZero (Matrix.diagonal ![(d₀ : K), d₁]) (by simp) = dGL (d₀ * d₁) * sGL d₁ := by
   apply Matrix.GeneralLinearGroup.ext
   intro i j
-  simp only [Matrix.GeneralLinearGroup.coe_mul, sGL, coe_dGL, Matrix.GeneralLinearGroup.val_mkOfDetNeZero,
+  simp only [sGL, coe_dGL, Matrix.GeneralLinearGroup.val_mkOfDetNeZero,
     Matrix.diagonal_mul_diagonal, Units.val_mul]
   congr 1
   funext l
@@ -96,11 +102,11 @@ theorem apply_tGL (a : K) (ha0 : a ≠ 0) (ha1 : a ≠ 1) (t : Matrix.Transvecti
     fin_cases i <;> fin_cases j
     · exact absurd rfl hij
     · fin_cases k <;> fin_cases l <;>
-        simp [Matrix.transvection, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.single_apply,
+        simp [Matrix.transvection, Matrix.mul_apply, Fin.sum_univ_two, Matrix.single_apply,
           Matrix.diagonal, Function.update, hcc, hcc']
     · fin_cases k <;> fin_cases l <;>
         simp [Matrix.transvection, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.single_apply,
-          Matrix.diagonal, Function.update, hcc, hcc']
+          Function.update, hcc, hcc']
     · exact absurd rfl hij
   have h := congrArg ν key
   rw [map_mul, map_mul, map_mul] at h
@@ -124,16 +130,16 @@ theorem apply_eq_apply_dGL_det (a : K) (ha0 : a ≠ 0) (ha1 : a ≠ 1) (g : Matr
     Mx hMx ?_ ?_ ?_
   · intro Dv hD h
     have h0 : Dv 0 ≠ 0 := by
-      intro h0; apply hD; simp [Matrix.det_diagonal, Fin.prod_univ_two, h0]
+      intro h0; apply hD; simp [Fin.prod_univ_two, h0]
     have h1 : Dv 1 ≠ 0 := by
-      intro h1; apply hD; simp [Matrix.det_diagonal, Fin.prod_univ_two, h1]
+      intro h1; apply hD; simp [Matrix.det_diagonal, h1]
     have hmk : Matrix.GeneralLinearGroup.mkOfDetNeZero (Matrix.diagonal Dv) h =
         Matrix.GeneralLinearGroup.mkOfDetNeZero (Matrix.diagonal ![((Units.mk0 _ h0 : Kˣ) : K), ((Units.mk0 _ h1 : Kˣ) : K)])
           (by simp [h0, h1]) :=
       Matrix.GeneralLinearGroup.ext fun i j => by
-        fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+        fin_cases i <;> fin_cases j <;> simp
     have hdet : Units.mk0 (Matrix.diagonal Dv).det h = Units.mk0 _ h0 * Units.mk0 _ h1 := by
-      ext; simp [Matrix.det_diagonal, Fin.prod_univ_two]
+      ext; simp [Matrix.det_diagonal]
     rw [hmk, diagonalGL_eq, map_mul, apply_sGL, mul_one, hdet]
   · intro t h
     have hmk : Matrix.GeneralLinearGroup.mkOfDetNeZero t.toMatrix h = tGL t := Matrix.GeneralLinearGroup.ext fun _ _ => rfl
@@ -206,7 +212,7 @@ theorem apply_unitsMap_eq_one (f : ℚ_[r]ˣ →* Multiplicative ℤ) (u : ℤ_[
       simp only [Units.val_pow_eq_pow_val]
       exact hz.symm
     have h2 := congrArg (fun y => Multiplicative.toAdd (f y)) hunits
-    simp only [map_pow, toAdd_pow, nsmul_eq_mul] at h2
+    simp only [map_pow, toAdd_pow] at h2
     rw [← hx] at h2
     exact ⟨Multiplicative.toAdd (f (Units.map (algebraMap ℤ_[r] ℚ_[r] : ℤ_[r] →* ℚ_[r]) zu)), h2⟩
   have h0 : ((r - 1 : ℕ) : ℤ) * x = 0 := int_eq_zero_of_forall_prime_dvd _ hdiv

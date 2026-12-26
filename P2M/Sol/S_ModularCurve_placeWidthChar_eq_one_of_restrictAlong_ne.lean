@@ -1,47 +1,32 @@
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_ModularCurve_CharLDegeneracyHecke
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_FullKernelQuotient
-import Definitions.Def_WeierstrassCurve_VeluQuotientMap
-import Definitions.Def_WeierstrassCurve_VeluPointMap
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_VeluOrderTwo
-import Definitions.Def_WeierstrassCurve_VeluPointMap2
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Definitions.Def_DualIsogenyAPI
-import Theorems.Thm_ModularCurve_exists_orbitMap_cyclicAddSubgroup_places_restrictAlong_heckeAlphaC_heckeBetaC_eq
-import Theorems.Thm_ModularCurve_charLDegeneracyRoof_eq_modularFunctionFieldFullC_mul
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
-import Theorems.Thm_WeierstrassCurve_card_stabilizer_variableChange_eq_two_mul_jWidth
-import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_eq_two_of_j_ne_zero_of_char_two_or_three
-import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidth_of_ord_pos
-import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidthChar_two_of_mem_ssPlaces
-import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidthChar_three_of_mem_ssPlaces
-import Theorems.Thm_ModularCurve_ord_jGeomGen_sub_algebraMap_eq_one_of_evalAt_eq
-import Theorems.Thm_ModularCurve_isAffineGeomPlace_or_ord_jGeomGen_lt_zero
-import Theorems.Thm_ModularCurve_zero_mem_ssJSet_of_lt_five
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_smul_eq_veluQuotient_forall_apply_eq_of_comp_self_add_smul_eq_smul
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_isDualPair_and_add_eq_smul_id
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_finite_rationalHomSet_units
-import Theorems.Thm_ModularCurve_exists_smul_one_add_smul_eq_diagonal_mul_of_mem_Gamma0
-import Theorems.Thm_WeierstrassCurve_exists_addOrderOf_eq_prime_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_Affine_variableChange_eq_of_forall_equivOfVariableChangeEq_eq
-import Theorems.Thm_WeierstrassCurve_fullKernelHom_eq_veluPointMap2_comp_of_stage_last
-import Theorems.Thm_WeierstrassCurve_exists_fullKernelHom
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_smul_eq_veluQuotient2_forall_apply_eq_of_comp_self_add_two_smul_eq_smul
-import Theorems.Thm_WeierstrassCurve_exists_veluPointHom_oddOrderSummingSet_of_addOrderOf_eq_two_mul_add_one
-import Theorems.Thm_WeierstrassCurve_veluQuotient_oddOrderSummingSet_discriminant_ne_zero_of_addOrderOf_eq
-import Theorems.Thm_WeierstrassCurve_fullKernelQuotient_discriminant_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Definitions.Def_WeierstrassCurve_FullKernelQuotient
+public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+public import Definitions.Def_WeierstrassCurve_VeluPointMap
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_VeluPointMap2
+public import Definitions.Def_DualIsogenyAPI
+public import Theorems.Thm_ModularCurve_exists_orbitMap_cyclicAddSubgroup_places_restrictAlong_heckeAlphaC_heckeBetaC_eq
+public import Theorems.Thm_WeierstrassCurve_card_stabilizer_variableChange_eq_two_mul_jWidth
+public import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidth_of_ord_pos
+public import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidthChar_two_of_mem_ssPlaces
+public import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidthChar_three_of_mem_ssPlaces
+public import Theorems.Thm_ModularCurve_ord_jGeomGen_sub_algebraMap_eq_one_of_evalAt_eq
+public import Theorems.Thm_ModularCurve_isAffineGeomPlace_or_ord_jGeomGen_lt_zero
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_smul_eq_veluQuotient_forall_apply_eq_of_comp_self_add_smul_eq_smul
+public import Theorems.Thm_WeierstrassCurve_finite_rationalHomSet_units
+public import Theorems.Thm_ModularCurve_exists_smul_one_add_smul_eq_diagonal_mul_of_mem_Gamma0
+public import Theorems.Thm_WeierstrassCurve_exists_addOrderOf_eq_prime_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_Affine_variableChange_eq_of_forall_equivOfVariableChangeEq_eq
+public import Theorems.Thm_WeierstrassCurve_fullKernelHom_eq_veluPointMap2_comp_of_stage_last
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_smul_eq_veluQuotient2_forall_apply_eq_of_comp_self_add_two_smul_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_placeWidthChar_eq_one_of_restrictAlong_ne
 attribute [-instance] ModularCurve.ModuliTestDatum.isElliptic_reduced ModularCurve.ModuliTestDatum.isElliptic_curve ModularCurve.ModuliTestDatum.isElliptic_generic ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 CyclotomicUniv.instCharZeroR₀ CyclotomicUniv.instIsDomain CyclotomicUniv.instIsDomainR₀ CyclotomicUniv.instCharZero ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg
 attribute [-instance] ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
@@ -54,6 +39,7 @@ attribute [-simp] ModularCurve.cuspData_yP ModularCurve.qTwistAlgHom_apply Modul
 attribute [-simp] ModularCurve.LevelPData.swap_yP ModularCurve.LevelPData.map_xP ModularCurve.LevelPData.swap_swap ModularCurve.LevelPData.swap_yQ ModularCurve.KatzGamma0Form.toKatzLevelPForm_zero ModularCurve.KatzGamma0Form.mk.injEq ModularCurve.KatzLevelPForm.swap_toFun KatzModularForm.pullbackLevelP_add ModularCurve.KatzGamma0Form.mk.sizeOf_spec ModularCurve.LevelPData.variableChange_yQ ModularCurve.KatzLevelPForm.swap_sub ModularCurve.KatzGamma0Form.toKatzLevelPForm_smul ModularCurve.LevelPData.map_xQ ModularCurve.KatzLevelPForm.add_toFun KatzModularForm.c₆_toFun KatzModularForm.neg_toFun KatzModularForm.mul_toFun KatzModularForm.qExpansion_neg KatzModularForm.discr_toFun KatzModularForm.qExpansion_sub KatzModularForm.qExpansion_add KatzModularForm.qExpansion_mul KatzModularForm.zero_toFun KatzModularForm.mk.injEq KatzModularForm.qExpansion_smul KatzModularForm.smul_toFun KatzModularForm.add_toFun KatzModularForm.sub_toFun KatzModularForm.c₄_toFun KatzModularForm.qExpansion_zero KatzModularForm.mk.sizeOf_spec TateCurve.tateTorsionPoint_zero_zero ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.coe_heckeBetaBarRingHom ModularCurve.coe_heckeBetaBar ModularCurve.coe_heckeAlphaBar ModularCurve.baseAut_arithmeticGalois ModularCurve.JZero.torsionGaloisRep_apply ModularCurve.coe_arithmeticRingAut_apply
 attribute [-simp] ModularCurve.toRingAut_arithmeticGalois AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none ModularCurve.CharPReduction.coeffRed_coeff ModularCurve.CharPReduction.redLocHom_apply WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four WeierstrassCurve.Universal.coeff_halveX WeierstrassCurve.Universal.specialize_X_three WeierstrassCurve.Universal.specialize_X_zero WeierstrassCurve.pointAddEquivOfEq_refl
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 namespace CyclicLevelOrbit
@@ -78,7 +64,7 @@ private theorem eq_of_ptCoords_eq {W : WeierstrassCurve.Affine k} :
   | .zero, .some _ _ _, e => by simp [ptCoords] at e
   | .some _ _ _, .zero, e => by simp [ptCoords] at e
   | .some x y h, .some x' y' h', e => by
-      simp only [ptCoords, Option.some.injEq, Prod.mk.injEq] at e
+      simp only [ptCoords, Option.some.injEq] at e
       obtain ⟨rfl, rfl⟩ := e
       rfl
 
@@ -106,7 +92,7 @@ private theorem invCoords_mul (C C' : VariableChange k) :
   | some (x, y) => by
       have hu : (C.u : k) ≠ 0 := C.u.ne_zero
       have hu' : (C'.u : k) ≠ 0 := C'.u.ne_zero
-      simp only [invCoords, vcXInv, vcYInv, VariableChange.mul_def, mul_inv, Units.val_mul,
+      simp only [invCoords, vcXInv, vcYInv, VariableChange.mul_def, Units.val_mul,
         Units.val_inv_eq_inv_val, Option.some.injEq, Prod.mk.injEq]
       constructor
       · field_simp
@@ -211,7 +197,7 @@ private theorem exists_eq_some_of_ptCoords_eq {W : WeierstrassCurve.Affine k} :
     ∀ {P : W.Point} {a b : k}, ptCoords P = some (a, b) → ∃ h, P = .some a b h
   | .zero, _, _, e => by simp [ptCoords] at e
   | .some x y h, a, b, e => by
-      simp only [ptCoords, Option.some.injEq, Prod.mk.injEq] at e
+      simp only [ptCoords, Option.some.injEq] at e
       obtain ⟨rfl, rfl⟩ := e
       exact ⟨h, rfl⟩
 
@@ -223,8 +209,7 @@ private theorem invCoords_inv (C : VariableChange k) : ∀ c : Option (k × k), 
   | none => rfl
   | some (x, y) => by
       have hu : (C.u : k) ≠ 0 := C.u.ne_zero
-      simp only [invCoords, fwdCoords, vcX, vcY, vcXInv, vcYInv, VariableChange.inv_def, inv_inv,
-        Units.val_inv_eq_inv_val, Option.some.injEq, Prod.mk.injEq]
+      simp only [invCoords, fwdCoords, vcX, vcY, vcXInv, vcYInv, VariableChange.inv_def, Units.val_inv_eq_inv_val, Option.some.injEq, Prod.mk.injEq]
       constructor
       · field_simp
         ring
@@ -314,7 +299,7 @@ private theorem aeval_quad (β : A) (t n : ℤ) :
 
 private theorem quad_monic (t n : ℤ) : (X ^ 2 - C t * X + C n : ℤ[X]).Monic := by
   have e : (X ^ 2 - C t * X + C n : ℤ[X]) = X ^ 2 + (C (-t) * X + C n) := by
-    simp only [map_neg, neg_mul]
+    simp only [map_neg]
     ring
   rw [e]
   refine (monic_X_pow 2).add_of_left (degree_linear_le.trans_lt ?_)
@@ -324,7 +309,7 @@ private theorem quad_monic (t n : ℤ) : (X ^ 2 - C t * X + C n : ℤ[X]).Monic 
 private theorem quad_natDegree (t n : ℤ) : (X ^ 2 - C t * X + C n : ℤ[X]).natDegree = 2 := by
   refine le_antisymm (by compute_degree) (le_natDegree_of_ne_zero ?_)
   have h : (X ^ 2 - C t * X + C n : ℤ[X]).coeff 2 = 1 := by
-    simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_X, coeff_C]
+    simp only [coeff_add, coeff_sub, coeff_C_mul, coeff_X, coeff_C]
     norm_num
   rw [h]
   exact one_ne_zero
@@ -409,7 +394,7 @@ private theorem norm_eq_one_and_trace_of_pow_eq_one (β : A) {e : ℕ} (he : e �
         push_cast at hZQ
         linear_combination hZQ
       obtain ⟨m, hm⟩ := isInteger_of_is_root_of_monic hmonic hrootQ
-      have hmQ : (m : ℚ) = -(r.coeff 0 : ℚ) / r.coeff 1 := by simpa using hm
+      have hmQ : (m : ℚ) = -(r.coeff 0 : ℚ) / r.coeff 1 := hm
       apply hroot m
       have h := hrootQ
       rw [← hmQ, hPq, aeval_quad] at h
@@ -430,7 +415,7 @@ private theorem norm_eq_one_and_trace_of_pow_eq_one (β : A) {e : ℕ} (he : e �
   set w : ℂ := (starRingEnd ℂ) z with hw
   have hwq : w * w - (t : ℂ) * w + (n : ℂ) = 0 := by
     have h := congrArg (starRingEnd ℂ) hzq
-    simpa [hw] using h
+    simpa using h
 
   have hsq : z.re * z.re + z.im * z.im = 1 := by
     have h : Complex.normSq z = 1 := by rw [Complex.normSq_eq_norm_sq, hnorm]; norm_num
@@ -518,28 +503,26 @@ private theorem exists_norm_eq_and_dvd (s : ℕ) (hs0 : s ≠ 0) (t l : ℤ) (ht
     have h := hent 1 1
     simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
-      Matrix.cons_val_fin_one, smul_eq_mul] at h
+      Matrix.cons_val_fin_one] at h
     norm_num at h
     linear_combination h
   have h10 : y * s = (s : ℤ) * (δ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 := by
     have h := hent 1 0
     simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.mul_apply, Fin.sum_univ_two,
-      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+      Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
       Matrix.cons_val_fin_one, smul_eq_mul] at h
     norm_num at h
     linear_combination h
   have h00 : x + y * (t - l) = (δ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 := by
     have h := hent 0 0
     simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.mul_apply, Fin.sum_univ_two,
-      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
-      Matrix.cons_val_fin_one, smul_eq_mul] at h
+      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, smul_eq_mul] at h
     norm_num at h
     linear_combination h
   have h01 : -(y * b) = (δ : Matrix (Fin 2) (Fin 2) ℤ) 0 1 := by
     have h := hent 0 1
     simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.mul_apply, Fin.sum_univ_two,
-      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
-      Matrix.cons_val_fin_one, smul_eq_mul] at h
+      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, smul_eq_mul] at h
     norm_num at h
     linear_combination h
   refine ⟨x, y, ?_, ⟨(δ : Matrix (Fin 2) (Fin 2) ℤ) 1 1, by linear_combination h11⟩⟩
@@ -630,7 +613,7 @@ private theorem stabEnd_mem_rationalHomSet (E : WeierstrassCurve k) (γ : MulAct
           Polynomial.C (γ : VariableChange k).s * (Polynomial.X - Polynomial.C (γ : VariableChange k).r))),
     1, ∅, Set.finite_empty, fun x y h _ => ?_⟩
   have e0 : evalEvalBC k (1 : Polynomial (Polynomial k)) x y = 1 := by
-    simp [evalEvalBC, Polynomial.evalEval]
+    simp [evalEvalBC]
   refine ⟨by rw [e0]; exact one_ne_zero, by rw [e0]; exact one_ne_zero, ?_⟩
   rw [e0, div_one, div_one]
   suffices H : ∀ a b : k, a = vcXInv (γ : VariableChange k) x → b = vcYInv (γ : VariableChange k) x y →
@@ -650,7 +633,7 @@ private theorem neg_id_mem_rationalHomSet (E : WeierstrassCurve k) :
     -Polynomial.X - Polynomial.C (Polynomial.C E.a₁ * Polynomial.X + Polynomial.C E.a₃), 1, ∅, Set.finite_empty,
     fun x y h _ => ?_⟩
   have e0 : evalEvalBC k (1 : Polynomial (Polynomial k)) x y = 1 := by
-    simp [evalEvalBC, Polynomial.evalEval]
+    simp [evalEvalBC]
   refine ⟨by rw [e0]; exact one_ne_zero, by rw [e0]; exact one_ne_zero, ?_⟩
   rw [e0, div_one, div_one]
   suffices H : ∀ a b : k, a = x → b = -y - E.a₁ * x - E.a₃ →
@@ -837,7 +820,7 @@ private theorem exists_variableChange_veluQuotient_of_two_lt_natCard_pairStabili
     obtain ⟨T, hT⟩ := WeierstrassCurve.exists_addOrderOf_eq_prime_of_isAlgClosed E₀ r hrp hrk
     have h1 : c • T = 0 := by
       have h := congrArg (fun f : AddMonoid.End E₀.toAffine.Point => f T) hc
-      simpa using h
+      exact h
     rw [← addOrderOf_dvd_iff_zsmul_eq_zero, hT] at h1
     exact hrc h1
 
@@ -925,7 +908,7 @@ private theorem exists_variableChange_veluQuotient_of_two_lt_natCard_pairStabili
   have hquad : Polynomial.aeval βA
       (Polynomial.X ^ 2 - Polynomial.C t * Polynomial.X + Polynomial.C 1 : Polynomial ℤ) = 0 := by
     rw [aeval_quad]
-    simpa using hrel
+    exact hrel
   have hπrel : πA * πA + (((2 * n + 1 : ℕ) : ℤ) : AddMonoid.End E₀.toAffine.Point) =
       ((2 * x + t * y : ℤ) : AddMonoid.End E₀.toAffine.Point) * πA := by
     have hid2 : (Polynomial.C x + Polynomial.C y * Polynomial.X : Polynomial ℤ) *
@@ -1124,7 +1107,7 @@ private theorem exists_variableChange_fullKernelQuotient_two_of_two_lt_natCard_p
     obtain ⟨T, hT⟩ := WeierstrassCurve.exists_addOrderOf_eq_prime_of_isAlgClosed E₀ r hrp hrk
     have h1 : c • T = 0 := by
       have h := congrArg (fun f : AddMonoid.End E₀.toAffine.Point => f T) hc
-      simpa using h
+      exact h
     rw [← addOrderOf_dvd_iff_zsmul_eq_zero, hT] at h1
     exact hrc h1
 
@@ -1213,7 +1196,7 @@ private theorem exists_variableChange_fullKernelQuotient_two_of_two_lt_natCard_p
     show π (π P) + (2 : ℤ) • P = (2 : ℤ) • π P
     rw [hπapply, hπapply, map_add, hββ]
     abel
-  have hirr : ∀ z : ℤ, z ^ 2 - 2 * z + 2 ≠ 0 := fun z hz => by nlinarith [sq_nonneg (z - 1)]
+  have hirr : ∀ z : ℤ, z ^ 2 - 2 * z + 2 ≠ 0 := fun z hz => by linarith [sq_nonneg (z - 1)]
 
   have h1k : ((0 + 1 : ℕ) : k) ≠ 0 := by norm_num
   have hord2 : addOrderOf (2 • Q) = 0 + 1 := by rw [hQ2, addOrderOf_zero]
@@ -1245,7 +1228,7 @@ private theorem exists_variableChange_fullKernelQuotient_two_of_two_lt_natCard_p
       rw [hQ2, zsmul_zero] at hd
       exact hP hd.symm
     have hco := hρ P hPn
-    simp only [hI, Finset.sum_empty, add_zero, Prod.mk.eta] at hco
+    simp only [hI, Finset.sum_empty, add_zero] at hco
     rw [ptCoords_eq_some_coordsOrZero (fun h => hP (hρ0 P h)), ptCoords_eq_some_coordsOrZero hP, hco]
   obtain ⟨h₁', hgy', hΔ'', hE', hQpt, hφ'⟩ :=
     fullKernel_seam h2k hV ρ hρc h₁ hgy₁ hΔ₁ E hE φ hφE Q hρQ
@@ -1350,8 +1333,7 @@ private theorem smul_modelTwo_eq_iff [CharP K 2] (γ : VariableChange K) :
       linear_combination (-(((γ.u⁻¹ : Kˣ) : K)) ^ 3) * hu3
         + (((γ.u⁻¹ : Kˣ) : K) ^ 2 * ((γ.u : K)) ^ 2 + ((γ.u⁻¹ : Kˣ) : K) * (γ.u : K) + 1) * hw
     rw [WeierstrassCurve.ext_iff]
-    simp only [variableChange_a₁, variableChange_a₂, variableChange_a₃, variableChange_a₄, variableChange_a₆,
-      modelTwo]
+    simp only [variableChange_a₁, variableChange_a₂, variableChange_a₃, variableChange_a₄, variableChange_a₆]
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
     · linear_combination ((γ.u⁻¹ : Kˣ) : K) * γ.s * h2
     · linear_combination ((γ.u⁻¹ : Kˣ) : K) ^ 2 * (hr + γ.r * h2)
@@ -1370,7 +1352,7 @@ private theorem natCard_cubeRoots_dvd : Nat.card {u : Kˣ // ((u : K)) ^ 3 = 1} 
   rw [Nat.card_congr (cubeRootsEquiv (K := K))]
   have hexp : Monoid.exponent (rootsOfUnity 3 K) ∣ 3 :=
     Monoid.exponent_dvd_of_forall_pow_eq_one fun ζ =>
-      Subtype.ext (by simpa using (mem_rootsOfUnity 3 ζ.1).mp ζ.2)
+      Subtype.ext ((mem_rootsOfUnity 3 ζ.1).mp ζ.2)
   exact (IsCyclic.exponent_eq_card (α := rootsOfUnity 3 K)) ▸ hexp
 
 private def fourthFixedEquiv : {r : K // r ^ 4 = r} ≃ {u : Kˣ // ((u : K)) ^ 3 = 1} ⊕ Unit where
@@ -1551,7 +1533,7 @@ private theorem smul_modelThree_eq_iff [CharP K 3] (γ : VariableChange K) :
   simp only [variableChange_a₁, variableChange_a₂, variableChange_a₃, variableChange_a₄, variableChange_a₆,
     Units.val_inv_eq_inv_val, h3]
 
-  simp only [zero_add, add_zero, mul_zero, zero_mul, sub_zero, zero_sub, mul_one, mul_neg]
+  simp only [zero_add, add_zero, mul_zero, zero_mul, sub_zero, mul_one, mul_neg]
   constructor
   · rintro ⟨h₁, h₂, h₃, h₄, h₆⟩
     have hs : γ.s = 0 := by
@@ -1609,7 +1591,7 @@ private theorem natCard_fourthRoots_dvd : Nat.card {u : Kˣ // ((u : K)) ^ 4 = 1
   rw [Nat.card_congr e]
   have hexp : Monoid.exponent (rootsOfUnity 4 K) ∣ 4 :=
     Monoid.exponent_dvd_of_forall_pow_eq_one fun ζ =>
-      Subtype.ext (by simpa using (mem_rootsOfUnity 4 ζ.1).mp ζ.2)
+      Subtype.ext ((mem_rootsOfUnity 4 ζ.1).mp ζ.2)
   exact (IsCyclic.exponent_eq_card (α := rootsOfUnity 4 K)) ▸ hexp
 
 omit [DecidableEq K] in
@@ -1674,7 +1656,7 @@ variable {K : Type*} [Field K]
 
 private theorem modelTwo_Δ [CharP K 2] : (modelTwo K).Δ = 1 := by
   have h2 : (2 : K) = 0 := CharP.cast_eq_zero K 2
-  simp only [WeierstrassCurve.Δ, b₂, b₄, b₆, b₈]
+  simp only [WeierstrassCurve.Δ, b₂, b₄, b₆]
   linear_combination (-14 : K) * h2
 
 private scoped instance instIsEllipticModelTwo [CharP K 2] : (modelTwo K).IsElliptic :=
@@ -1685,7 +1667,7 @@ private theorem modelTwo_j [CharP K 2] : (modelTwo K).j = 0 := by
 
 private theorem modelThree_Δ [CharP K 3] : (modelThree K).Δ = 1 := by
   have h3 : (3 : K) = 0 := CharP.cast_eq_zero K 3
-  simp only [WeierstrassCurve.Δ, b₂, b₄, b₆, b₈]
+  simp only [WeierstrassCurve.Δ, b₂, b₄, b₆]
   linear_combination (21 : K) * h3
 
 private scoped instance instIsEllipticModelThree [CharP K 3] : (modelThree K).IsElliptic :=
@@ -1694,7 +1676,7 @@ private scoped instance instIsEllipticModelThree [CharP K 3] : (modelThree K).Is
 private theorem modelThree_j [CharP K 3] : (modelThree K).j = 0 := by
   have h3 : (3 : K) = 0 := CharP.cast_eq_zero K 3
   have h24 : (24 : K) = 0 := by linear_combination (8 : K) * h3
-  simp [WeierstrassCurve.j, c₄, b₂, b₄, h24]
+  simp [WeierstrassCurve.j, c₄, b₂, h24]
 
 private theorem natCard_stabilizer_eq_of_smul_eq {W W' : WeierstrassCurve K} (γ : VariableChange K)
     (h : γ • W = W') :

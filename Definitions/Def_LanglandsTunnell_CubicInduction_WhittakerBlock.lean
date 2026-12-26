@@ -1,7 +1,12 @@
-import Definitions.Def_HaarQuotient
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
+module
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -61,7 +66,7 @@ variable {A : Type*} [CommRing A]
 private theorem upperUnipotent3_mul (x y z x' y' z' : A) :
     upperUnipotent3 x y z * upperUnipotent3 x' y' z' = upperUnipotent3 (x + x') (y + y') (z + z' + x * y') := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
   all_goals ring
 
 private theorem upperUnipotent3_inv (x y z : A) :

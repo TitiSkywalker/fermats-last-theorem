@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isReduced_of_flat_of_isReduced_pullback_of_isFractionRing
 
 set_option autoImplicit false
@@ -17,7 +23,7 @@ theorem isReduced_of_flat_of_isReduced_tensor
   refine ⟨fun a ha => ?_⟩
   have h1 : IsNilpotent ((1 : K) ⊗ₜ[R] a) := by
     have := ha.map (Algebra.TensorProduct.includeRight (R := R) (A := K) (B := A))
-    simpa [Algebra.TensorProduct.includeRight_apply] using this
+    simpa using this
   have h2 : ((1 : K) ⊗ₜ[R] a) = 0 := h1.eq_zero
   have h3 : (TensorProduct.mk R K A 1) a = 0 := h2
   obtain ⟨s, hs⟩ := (IsLocalizedModule.eq_zero_iff (nonZeroDivisors R) (TensorProduct.mk R K A 1)).mp h3

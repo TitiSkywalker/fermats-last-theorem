@@ -1,7 +1,12 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_exists_norm_apply_eq_ideleNorm_rpow
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -24,7 +29,7 @@ private theorem expUnit_add (s s' : ℝ) : expUnit (s + s') = expUnit s * expUni
 
 private theorem continuous_expUnit : Continuous expUnit := by
   refine Units.continuous_iff.2 ⟨Real.continuous_exp, ?_⟩
-  simp only [expUnit, Units.val_inv_eq_inv_val, Units.val_mk0]
+  simp only [Units.val_inv_eq_inv_val, Units.val_mk0]
   exact Real.continuous_exp.inv₀ fun s => Real.exp_ne_zero s
 
 private theorem eq_expUnit_log (r : ℝˣ) (hr : 0 < (r : ℝ)) : r = expUnit (Real.log r) :=

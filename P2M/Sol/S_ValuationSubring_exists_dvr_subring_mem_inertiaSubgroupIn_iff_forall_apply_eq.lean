@@ -1,11 +1,16 @@
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.FieldTheory.Galois.Infinite
-import Theorems.Thm_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_mem_inertiaSubgroupIn_of_valuation_sub_lt_one
-import Theorems.Thm_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Theorems.Thm_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_mem_inertiaSubgroupIn_of_valuation_sub_lt_one
+public import Theorems.Thm_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_dvr_subring_mem_inertiaSubgroupIn_iff_forall_apply_eq
 
 set_option autoImplicit false
@@ -245,7 +250,7 @@ theorem isClosed_setOf_apply_eq (a b : AlgebraicClosure ℚ) :
           Set (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) := by
       ext σ
       rw [Set.mem_smul_set_iff_inv_smul_mem]
-      simp only [Set.mem_setOf_eq, SetLike.mem_coe, MulAction.mem_stabilizer_iff]
+      simp only [SetLike.mem_coe, MulAction.mem_stabilizer_iff]
       constructor
       · intro hσ
         show (τ⁻¹ * σ) • a = a
@@ -278,7 +283,7 @@ theorem isClosed_setOf_apply_prop (a : AlgebraicClosure ℚ) (P : AlgebraicClosu
       ⋃ b ∈ {b ∈ (minpoly ℚ a).rootSet (AlgebraicClosure ℚ) | P b},
         {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ | σ a = b} := by
     ext σ
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+    simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
     constructor
     · intro hP
       exact ⟨σ a, ⟨apply_mem_rootSet_minpoly a σ, hP⟩, rfl⟩
@@ -439,7 +444,7 @@ theorem natCast_not_mem_under_sq (F : Type*) [Field F] [NumberField F] [IsGalois
   classical
   have hℓ0 : ((ℓ : ℕ) : ℤ) ≠ 0 := by exact_mod_cast hℓ.out.ne_zero
   have hp0 : Ideal.span {((ℓ : ℕ) : ℤ)} ≠ ⊥ := by
-    simpa [Ideal.span_singleton_eq_bot] using hℓ0
+    simpa using hℓ0
   haveI hpmax : (Ideal.span {((ℓ : ℕ) : ℤ)}).IsMaximal :=
     ((Ideal.span_singleton_prime hℓ0).mpr (Nat.prime_iff_prime_int.mp hℓ.out)).isMaximal hp0
   haveI hQp : Q.LiesOver (Ideal.span {((ℓ : ℕ) : ℤ)}) := by
@@ -831,10 +836,10 @@ theorem solution
       refine ⟨⟨⟨x, hxA⟩, ⟨y, hyA⟩, ?_, ?_⟩, rfl⟩
       · exact Subtype.ext (show x * y = 1 by
           have := congrArg (Subtype.val (p := (· ∈ O))) u.mul_inv
-          simpa [y, hu] using this)
+          simpa [hu] using this)
       · exact Subtype.ext (show y * x = 1 by
           have := congrArg (Subtype.val (p := (· ∈ O))) u.inv_mul
-          simpa [y, hu] using this)
+          simpa [hu] using this)
     have hval1 : A.valuation (↑(⟨x, hxA⟩ : A) : AlgebraicClosure ℚ) = 1 :=
       (A.valuation_eq_one_iff ⟨x, hxA⟩).mp hxunitA
     exact absurd hval1 (ne_of_lt hvx)

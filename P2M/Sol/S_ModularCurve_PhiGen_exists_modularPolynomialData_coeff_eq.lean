@@ -1,15 +1,18 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_PhiGen_PhiGenDescends_c_top
-import Theorems.Thm_ModularCurve_PhiGen_PhiGenDescends_c_eq_zero
-import Theorems.Thm_ModularCurve_PhiGen_PhiGenDescends_poleOrderLE
-import Theorems.Thm_ModularCurve_PhiGen_PhiGenDescends_sum_mul_jqN_pow_eq_zero
-import Theorems.Thm_ModularCurve_PhiGen_evalAtJ_injective
-import Theorems.Thm_ModularCurve_PhiGen_aeval_jq_intCoeffs_descent
-import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_PhiGen_PhiGenDescends_c_top
+public import Theorems.Thm_ModularCurve_PhiGen_PhiGenDescends_c_eq_zero
+public import Theorems.Thm_ModularCurve_PhiGen_PhiGenDescends_poleOrderLE
+public import Theorems.Thm_ModularCurve_PhiGen_PhiGenDescends_sum_mul_jqN_pow_eq_zero
+public import Theorems.Thm_ModularCurve_PhiGen_evalAtJ_injective
+public import Theorems.Thm_ModularCurve_PhiGen_aeval_jq_intCoeffs_descent
+public import Theorems.Thm_ModularCurve_dedekindPsi_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PhiGen_exists_modularPolynomialData_coeff_eq
 
 noncomputable section
@@ -44,7 +47,7 @@ private theorem coeff_aeval_jq_neg (P : Polynomial ℚ) {m : ℕ} (hm : P.natDeg
   · intro hm'
     rw [algebraMap_apply_eq_single, HahnSeries.coeff_single_zero_mul,
       Polynomial.coeff_eq_zero_of_natDegree_lt
-        (by simp only [Finset.mem_range, not_lt] at hm'; omega),
+        (by simp only [Finset.mem_range] at hm'; omega),
       zero_mul]
 
 theorem natDegree_le_of_poleOrderLE_aeval (P : Polynomial ℚ) {n : ℕ}

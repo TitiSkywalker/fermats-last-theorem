@@ -1,10 +1,14 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_kw_lrChart_gen_ne_zero
-import Theorems.Thm_WeierstrassProjModel_nontrivial_chart_of_isElliptic
-import Theorems.Thm_WeierstrassProjModel_kwYChartEval_gen_eq
-import Theorems.Thm_WeierstrassProjModel_kw_lr_chartTensor_genProd_ne_genTensOne_xzCase
-import Mathlib.RingTheory.TensorProduct.Basic
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_kw_lrChart_gen_ne_zero
+public import Theorems.Thm_WeierstrassProjModel_nontrivial_chart_of_isElliptic
+public import Theorems.Thm_WeierstrassProjModel_kwYChartEval_gen_eq
+public import Theorems.Thm_WeierstrassProjModel_kw_lr_chartTensor_genProd_ne_genTensOne_xzCase
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_lr_chartTensor_genProd_ne_genTensOne
 
 set_option autoImplicit false
@@ -65,7 +69,7 @@ theorem solution [IsDomain R] [IsNoetherianRing R] [W.IsElliptic] (i j : Fin 3) 
         · exact absurd rfl hj
         · rfl
       rw [hj0] at hφ
-      simp only [map_zero, zero_mul, Matrix.cons_val_one, Matrix.head_cons,
+      simp only [map_zero, zero_mul, Matrix.head_cons,
         map_one, mul_one] at hφ
       exact hφ.symm
     ·

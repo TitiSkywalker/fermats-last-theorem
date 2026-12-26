@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_pow_mul_mem_chartAlgFin_of_forall_place
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_place_forall_mem_and_forall_mem_nonunits_of_forall_mul_eq_zero_imp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_pow_mul_mem_chartAlgFin_of_forall_place
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_place_forall_mem_and_forall_mem_nonunits_of_forall_mul_eq_zero_imp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_divisor_degree_pos_lSpaceOn_nsmul_le_of_branchData
 
 set_option autoImplicit false
@@ -191,7 +196,7 @@ theorem main
 
     have hF : (c : F) * f = (s : F) * (a : F) := by
       have := congrArg (fun x : ↥(chartAlgFin R F f) => (x : F)) hc
-      simpa using this
+      exact this
     have : v₀.adicValuation ((s : F) * (a : F)) = v₀.adicValuation (c : F) * v₀.adicValuation f := by
       rw [← hF, map_mul]
     rw [map_mul, hunit s hs, one_mul] at this

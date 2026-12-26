@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_finset_edgeRegion_eq_tube_and_pmoebius_inv_eq_of_coe_eq_affine
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_polynomial_ne_zero_mul_mem_holOn_of_forall_mem_holOn_mul_eq_linearPiece_cover
-import Theorems.Thm_CerednikDrinfeld_finite_affinoid_toOmega_eval_eq_zero_of_ne_zero_of_cerednikDrinfeld_quotient
-import Theorems.Thm_CerednikDrinfeld_eval_app_pullback_fst_eq_algebraMap_eval_app
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_surjOn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_finset_edgeRegion_eq_tube_and_pmoebius_inv_eq_of_coe_eq_affine
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_polynomial_ne_zero_mul_mem_holOn_of_forall_mem_holOn_mul_eq_linearPiece_cover
+public import Theorems.Thm_CerednikDrinfeld_finite_affinoid_toOmega_eval_eq_zero_of_ne_zero_of_cerednikDrinfeld_quotient
+public import Theorems.Thm_CerednikDrinfeld_eval_app_pullback_fst_eq_algebraMap_eval_app
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_surjOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_polynomial_ne_zero_mul_pullback_mem_holOn_edgeRegion_of_cover_clearing_of_cerednikDrinfeld_quotient
 
 set_option autoImplicit false
@@ -411,7 +415,7 @@ theorem solution
     intro z hz hzE a x hx q h1 h2
     by_contra hcon
     apply hzE
-    simp only [E, Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_image, Set.Finite.mem_toFinset, Set.mem_setOf_eq]
+    simp only [E, Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_image, Set.Finite.mem_toFinset]
     exact ⟨a, ⟨z, hEn hz⟩, ⟨x, hx, q, h1, h2, hcon⟩, rfl⟩
 
   have hev : ∀ (a : Fin ℓ) (x : AdicPoint K₀ π R) (hxV : (⊤ : (Spec (CommRingCat.of R)).Opens) ≤ ((Φ x).1) ⁻¹ᵁ (V a))
@@ -447,7 +451,7 @@ theorem solution
     have hz0' : gI idx z = 0 := hz0
     obtain ⟨x, hx⟩ := hsurj z z.2.1
     have hxV := hxVof idx z z.2 x hx
-    simp only [Set.mem_preimage, Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_setOf_eq]
     by_cases hqW : (⊤ : (Spec (CommRingCat.of C)).Opens) ≤ (qx x) ⁻¹ᵁ (W idx.1)
     · left
       refine ⟨x, hx, qx x, hq1 x, hq2 x, hqW, ?_⟩

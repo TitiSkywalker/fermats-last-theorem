@@ -1,23 +1,24 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_FrobeniusEndo
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_RiemannRochRows
-import Theorems.Thm_AlgebraicCurve_IsFrobeniusEndo_ramificationIndexAlong_eq
-import Theorems.Thm_AlgebraicCurve_IsFrobeniusEndo_restrictAlong_injective
-import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_degree_canonicalDivisor_eq_of_riemannRoch
-import Theorems.Thm_AlgebraicCurve_functionFieldRiemannRoch_of_isAlgClosed_of_transcendental
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import Theorems.Thm_AlgebraicCurve_stichtenothGenusExists_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_weilDualityAdelic_of_functionFieldRiemannRoch_of_stichtenothGenusExists
-import Theorems.Thm_AlgebraicCurve_genus_eq_genusFF
-import Theorems.Thm_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_ell_eq_zero_of_degree_neg
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_FrobeniusEndo
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_RiemannRochRows
+public import Theorems.Thm_AlgebraicCurve_IsFrobeniusEndo_ramificationIndexAlong_eq
+public import Theorems.Thm_AlgebraicCurve_IsFrobeniusEndo_restrictAlong_injective
+public import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_deg_eq_one
+public import Theorems.Thm_AlgebraicCurve_degree_canonicalDivisor_eq_of_riemannRoch
+public import Theorems.Thm_AlgebraicCurve_functionFieldRiemannRoch_of_isAlgClosed_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_stichtenothGenusExists_of_isCurveOver
+public import Theorems.Thm_AlgebraicCurve_weilDualityAdelic_of_functionFieldRiemannRoch_of_stichtenothGenusExists
+public import Theorems.Thm_AlgebraicCurve_genus_eq_genusFF
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_natCard_fixedPoints_restrictAlong_lt_of_isFrobeniusEndo_sq
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
 attribute [-simp] AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.aeval_heckeGen ModularCurve.coe_mTorsionGaloisRep_apply
@@ -62,7 +63,7 @@ theorem adicValuation_algebraMap_eq_one {c : K} (hc : c ≠ 0) :
     v.adicValuation (algebraMap K F c) = 1 := by
   have hu : IsUnit (algebraMap K v.toValuationSubring c) := (IsUnit.mk0 c hc).map _
   have := (v.adicValuation_coe_eq_one_iff (algebraMap K v.toValuationSubring c)).mpr hu
-  simpa using this
+  exact this
 
 theorem algebraMap_eq_zero_of_adicValuation_lt_one {c : K}
     (h : v.adicValuation (algebraMap K F c) < 1) : c = 0 := by
@@ -87,7 +88,7 @@ theorem exists_algebraMap_sub_lt_one
     rw [← IsLocalRing.residue_eq_zero_iff, map_sub, ← hc, sub_eq_zero]
     rfl
   have := (adicValuation_lt_one_iff_mem_maximalIdeal v _).mpr hmem
-  simpa using this
+  exact this
 
 end SinglePlace
 
@@ -230,8 +231,8 @@ theorem natCast_choose_eq_zero_of_fixed {ℓ : ℕ} (h : IsFrobeniusEndo ℓ φ)
   obtain ⟨c, hc⟩ := exists_algebraMap_sub_lt_one P hsurj hymem
 
   have hc' : P.adicValuation (y - algebraMap K F c) ≤ exp (-1) := by
-    have := (adicValuation_lt_exp_iff_le P _ 0).mp (by simpa using hc)
-    simpa using this
+    have := (adicValuation_lt_exp_iff_le P _ 0).mp (hc)
+    exact this
   have hmain : P.adicValuation ((π + 1) ^ ℓ - algebraMap K F c) ≤ exp (-(ℓ : ℤ)) := by
     have := adicValuation_map_of_fixed h hℓ hP (y - algebraMap K F c)
     rw [map_sub, hy, AlgHom.commutes] at this
@@ -244,7 +245,7 @@ theorem natCast_choose_eq_zero_of_fixed {ℓ : ℕ} (h : IsFrobeniusEndo ℓ φ)
   set S : F := ∑ m ∈ Finset.range ℓ', algebraMap K F (a m) * π ^ (m + 0 + 1) with hS
   have hexp : (π + 1) ^ (ℓ' + 1) = 1 + S + π ^ (ℓ' + 1) := by
     rw [add_pow, Finset.sum_range_succ, Finset.sum_range_succ']
-    simp only [one_pow, mul_one, Nat.choose_self, Nat.cast_one, pow_zero, Nat.choose_zero_right,
+    simp only [one_pow, mul_one, Nat.choose_self, Nat.cast_one, Nat.choose_zero_right,
       Nat.sub_self, hS, ha, map_natCast, add_zero]
     have : ∀ m ∈ Finset.range ℓ',
         π ^ (m + 1) * (((ℓ' + 1).choose (m + 1) : ℕ) : F) =
@@ -288,7 +289,7 @@ theorem natCast_choose_eq_zero_of_fixed {ℓ : ℕ} (h : IsFrobeniusEndo ℓ φ)
   have hall := coeff_eq_zero_of_adicValuation_sum_le P hπ ℓ' 0 a hSle'
   obtain ⟨m, rfl⟩ : ∃ m, j = m + 1 := Nat.exists_eq_succ_of_ne_zero hj0.ne'
   have := hall m (by omega)
-  simpa [ha] using this
+  simpa using this
 
 theorem choose_pow_mul_modEq (p a m : ℕ) [hp : Fact p.Prime] :
     (p ^ a * m).choose (p ^ a) ≡ m [MOD p] := by
@@ -383,10 +384,10 @@ theorem exists_adapted_span (hC : ConstantsAreBase K F) (P₀ : Place K F)
   classical
   induction k with
   | zero =>
-    refine ⟨{1}, ?_, by simp [Set.InjOn], ?_⟩
+    refine ⟨{1}, ?_, by simp, ?_⟩
     · intro u hu
       rw [Finset.mem_singleton] at hu; subst hu
-      refine ⟨one_ne_zero, ?_, by simp [P₀.ord_one], by simp [P₀.ord_one]⟩
+      refine ⟨one_ne_zero, ?_, by simp, by simp [P₀.ord_one]⟩
       rw [Nat.cast_zero, Finsupp.single_zero]; exact one_mem_lSpace_zero
     · intro f hf
       rw [Nat.cast_zero, Finsupp.single_zero, show LSpace (0 : Divisor K F) = _ from hC] at hf
@@ -585,7 +586,7 @@ theorem dimension_package (hfg : ∃ s : Finset E, IntermediateField.adjoin K (s
       rw [map_sub, hdegK, hdegD, hgen]; omega
     have := hRRk k
     rw [h0] at this
-    simpa using this
+    exact this
 
 end RR
 
@@ -748,7 +749,7 @@ theorem main_bound
   have hdim : Module.finrank K (LSpace (Finsupp.single P₀ (N₁ : ℤ))) <
       Module.finrank K (↥s → LSpace (Finsupp.single P₀ (n : ℤ))) := by
     rw [Module.finrank_pi_fintype]
-    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_coe, smul_eq_mul]
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_coe]
     have key : (ell (Finsupp.single P₀ (N₁ : ℤ)) : ℤ) <
         s.card * ell (Finsupp.single P₀ (n : ℤ)) := by
       have h1 : ((m : ℤ) + 1 - genusFF K E) * (n + 1 - genusFF K E) ≤
@@ -757,7 +758,7 @@ theorem main_bound
       have hgm' : ((genusFF K E : ℤ) + 1) ^ 2 < m + 1 := by exact_mod_cast hgm
       rw [hW]
       rw [hn] at h1; rw [hN₁, hn]; push_cast at h1 ⊢
-      nlinarith
+      linarith
     exact_mod_cast key
   obtain ⟨y, hy_mem, hy_ne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot
     (LinearMap.ker_ne_bot_of_finrank_lt (f := lamW) hdim)
@@ -783,7 +784,7 @@ theorem main_bound
     push Not at hall
     apply hy_ne
     funext u
-    exact Subtype.ext (by simpa using hall u)
+    exact Subtype.ext (hall u)
   have hroot0 : ∀ z : E, root hψ z = 0 ↔ z = 0 := root_eq_zero_iff hψ hq0
   have hx0 : x ≠ 0 := by
     have hxt : x = ∑ u ∈ Finset.univ.filter (fun u : ↥s => ((y u : _) : E) ≠ 0),
@@ -819,13 +820,13 @@ theorem main_bound
           have := mul_le_mul_of_nonneg_left (show P₀.ord ((y u₁ : _) : E) + 1 ≤
             P₀.ord ((y u₂ : _) : E) by omega) (show (0 : ℤ) ≤ (m + 1 : ℕ) by positivity)
           push_cast at this heq
-          nlinarith
+          linarith
         · rw [hAB] at heq; push_cast at heq; linarith
         · exfalso
           have := mul_le_mul_of_nonneg_left (show P₀.ord ((y u₂ : _) : E) + 1 ≤
             P₀.ord ((y u₁ : _) : E) by omega) (show (0 : ℤ) ≤ (m + 1 : ℕ) by positivity)
           push_cast at this heq
-          nlinarith
+          linarith
       exact Subtype.ext (hsinj u₁.2 u₂.2 hord)
 
   have hfixlt : ∀ P : Place K E, Function.IsFixedPt (Place.restrictAlong ψ hψi) P →

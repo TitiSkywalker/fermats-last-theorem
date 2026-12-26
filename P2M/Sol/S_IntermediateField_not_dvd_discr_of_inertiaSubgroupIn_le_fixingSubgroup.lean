@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_GlobalUnramifiedAt
-import Theorems.Thm_GlobalGaloisRep_IsUnramifiedAt_algebraIsUnramifiedAt_of_ker_le_fixingSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_GaloisRep_GlobalUnramifiedAt
+public import Theorems.Thm_GlobalGaloisRep_IsUnramifiedAt_algebraIsUnramifiedAt_of_ker_le_fixingSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_not_dvd_discr_of_inertiaSubgroupIn_le_fixingSubgroup
 
 set_option autoImplicit false

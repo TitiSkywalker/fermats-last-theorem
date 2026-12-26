@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
-import Theorems.Thm_Algebra_TensorProduct_specialFibre_coordinates_sumElim_tmul
-import Theorems.Thm_PDivisibleGroup_exists_surjective_mvPowerSeries_comp_eq_of_isLocalRing_zmodp
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import Theorems.Thm_PDivisibleGroup_Hopf_exists_forall_comp_transition_surjective_ker_eq_torsionIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
+public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+public import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
+public import Theorems.Thm_Algebra_TensorProduct_specialFibre_coordinates_sumElim_tmul
+public import Theorems.Thm_PDivisibleGroup_exists_surjective_mvPowerSeries_comp_eq_of_isLocalRing_zmodp
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+public import Theorems.Thm_PDivisibleGroup_Hopf_exists_forall_comp_transition_surjective_ker_eq_torsionIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_exists_mvFormalGroup_ker_eq_span_nthSeries_jointly_injective_surjective_of_isLocalRing_zmodp
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra HopfAlgebra.IsHopfTower.refl
 attribute [-simp] CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.HopfTower.quotientMap_mk HopfAlgebra.IsHopfSubalgebra.ι₂_comulK HopfAlgebra.IsHopfTower.toBialgHom_apply HopfAlgebra.IsHopfTower.reprMap_right HopfAlgebra.IsHopfSubalgebra.counitK_apply HopfAlgebra.IsHopfSubalgebra.coe_antipodeK HopfAlgebra.HopfTower.galoisInv_tmul HopfAlgebra.HopfTower.galoisFwd_tmul HopfAlgebra.mem_augIdeal HopfAlgebra.IsHopfTower.reprMap_index HopfAlgebra.HopfTower.antipodeAlgHom_apply HopfAlgebra.IsHopfTower.reprMap_left HopfAlgebra.IsHopfSubalgebra.ι₂_tmul HopfAlgebra.HopfTower.θ₁_tmul HopfAlgebra.HopfTower.fwdB_apply HopfAlgebra.HopfTower.invQuot_mk HopfAlgebra.HopfTower.translateEquiv_apply HopfAlgebra.HopfTower.θ₂_tmul HopfAlgebra.IsHopfSubalgebra.ι₃_tmul
@@ -986,7 +991,7 @@ private theorem hasSubst_αL : HasSubst (Sum.elim (fun j => subst (β 𝓞 d) (F
   rintro (j | j)
   · rw [Sum.elim_inl]
     exact constantCoeff_subst_eq_zero (hasSubst_β (𝓞 := 𝓞) (d := d))
-      (by rintro (l | l) <;> simp [constantCoeff_X]) (hF0 j)
+      (by rintro (l | l) <;> simp) (hF0 j)
   · rw [Sum.elim_inr, constantCoeff_X]
 
 include hF0 in
@@ -999,7 +1004,7 @@ private theorem hasSubst_αR : HasSubst (Sum.elim
   · rw [Sum.elim_inl, constantCoeff_X]
   · rw [Sum.elim_inr]
     exact constantCoeff_subst_eq_zero (hasSubst_γ (𝓞 := 𝓞) (d := d))
-      (by rintro (l | l) <;> simp [constantCoeff_X]) (hF0 j)
+      (by rintro (l | l) <;> simp) (hF0 j)
 
 include hxrad hπ₂X hπ₃X in
 
@@ -1294,7 +1299,7 @@ theorem CoordLaw.law
     rw [← hcomm i, MvFormalGroup.coeff_single_subst hc0 (F i) (Sum.inr j), Fintype.sum_sum_type]
     simp only [Sum.elim_inl, Sum.elim_inr, coeff_index_single_X, Sum.inr.injEq, reduceCtorEq,
       if_false, mul_zero, Finset.sum_const_zero, add_zero, mul_ite, mul_one,
-      Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      Finset.sum_ite_eq, Finset.mem_univ]
     exact hinl i j
 
   let Flaw : MvFormalGroup d 𝓞 :=
@@ -1762,7 +1767,7 @@ theorem ker_eq_span_nthSeries_and_finrank
           Ideal.comap (κ (v + w)) (RingHom.ker (T v w : G (v + w) →ₐc[ZMod p] G v)) := by
         rw [← hTκ w]
         ext F
-        simp only [RingHom.mem_ker, Ideal.mem_comap, AlgHom.comp_apply]
+        simp only [Ideal.mem_comap, AlgHom.comp_apply]
         rfl
       rw [h1, hTker, TorsionLevelLemmas.torsionIdeal_eq_map_span_nthSeries p (G (v + w)) (κ (v + w))
         (hκrad (v + w)) Φ (hκcomul (v + w)) (hκsurj (v + w)) (hκε (v + w)) (p ^ v),
@@ -1822,7 +1827,7 @@ theorem ker_algebraMap_zmodp (p : ℕ) :
     RingHom.ker (algebraMap (ZMod p) (ZMod p)) = Ideal.span {(p : ZMod p)} := by
   rw [ZMod.natCast_self, Ideal.span_singleton_eq_bot.mpr rfl]
   ext x
-  simp [RingHom.mem_ker]
+  simp
 
 theorem solutionPlus
     (p : ℕ) [Fact p.Prime] (h : ℕ)

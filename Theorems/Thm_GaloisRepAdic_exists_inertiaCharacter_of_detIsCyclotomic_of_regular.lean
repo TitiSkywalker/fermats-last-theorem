@@ -1,10 +1,14 @@
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.Data.ZMod.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import P2M.Util
-import P2M.Sol.S_GaloisRepAdic_exists_inertiaCharacter_of_detIsCyclotomic_of_regular
+module
+public import Definitions.Def_GaloisRep_Adic
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import P2M.Util
+public import P2M.Sol.S_GaloisRepAdic_exists_inertiaCharacter_of_detIsCyclotomic_of_regular
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open IsLocalRing Polynomial

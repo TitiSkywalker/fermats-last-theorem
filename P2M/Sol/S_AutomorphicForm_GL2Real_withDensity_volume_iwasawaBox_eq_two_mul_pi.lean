@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_withDensity_volume_iwasawaBox_eq_two_mul_pi
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem rotAB_mem (a b : ℝ) (h : a ^ 2 + b ^ 2 = 1) : rotAB a b h ∈ rowIsome
   · rw [rotAB_val, Matrix.det_fin_two_of]
     rw [show a * a - b * -b = 1 by linear_combination h, norm_one]
   · intro x y
-    simp only [rotAB_val, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [rotAB_val, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.empty_val', Real.norm_eq_abs, sq_abs]
     linear_combination (x ^ 2 + y ^ 2) * h
 
@@ -47,7 +53,7 @@ theorem exists_angle {a b : ℝ} (h : a ^ 2 + b ^ 2 = 1) :
   have hz1 : ‖z‖ = 1 := by
     have h2 : ‖z‖ ^ 2 = 1 := by
       rw [Complex.sq_norm, Complex.normSq_mk]
-      nlinarith [h]
+      linarith [h]
     have h0 : 0 ≤ ‖z‖ := norm_nonneg z
     nlinarith [h2, h0]
   have hz0 : z ≠ 0 := by
@@ -224,9 +230,9 @@ theorem rot_eq (a b : ℝ) :
     rot a b = (MeasurableEquiv.finTwoArrow : (Fin 2 → ℝ) ≃ᵐ ℝ × ℝ) ∘ (Matrix.toLin' (rotM a b)) ∘
       (MeasurableEquiv.finTwoArrow : (Fin 2 → ℝ) ≃ᵐ ℝ × ℝ).symm := by
   funext u
-  simp only [Function.comp_apply, MeasurableEquiv.finTwoArrow_apply, MeasurableEquiv.finTwoArrow_symm_apply,
+  simp only [Function.comp_apply, MeasurableEquiv.finTwoArrow_symm_apply,
     Matrix.toLin'_apply, rotM, rot]
-  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simp [dotProduct, Fin.sum_univ_two]
   constructor <;> ring
 
 theorem measurePreserving_rot {a b : ℝ} (hab : a ^ 2 + b ^ 2 = 1) :
@@ -333,7 +339,7 @@ theorem lintegral_annulus :
   have hrad_int : ∫⁻ t in Set.Ioi (0 : ℝ), g t = 1 := by
     rw [hg, lintegral_indicator measurableSet_Icc, Measure.restrict_restrict measurableSet_Icc]
     have : Set.Icc (1 : ℝ) (Real.exp 1) ∩ Set.Ioi 0 = Set.Icc (1 : ℝ) (Real.exp 1) := by
-      ext t; simp only [Set.mem_inter_iff, Set.mem_Icc, Set.mem_Ioi]
+      ext t; simp only [Set.mem_inter_iff, Set.mem_Ioi]
       constructor
       · exact fun h => h.1
       · exact fun h => ⟨h, lt_of_lt_of_le one_pos h.1⟩
@@ -428,7 +434,7 @@ theorem mem_boxSet_iff (q : Ent) : q ∈ boxSet ↔ Ψ q ∈ Bset := by
     have e01 := congrFun (congrFun hq 0) 1
     have e10 := congrFun (congrFun hq 1) 0
     have e11 := congrFun (congrFun hq 1) 1
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at e00 e01 e10 e11
+    simp [Matrix.mul_apply] at e00 e01 e10 e11
     refine ⟨b₁, hb₁, b₂, hb₂, x, hx, a, b, hsq, ?_⟩
     simp only [Prod.mk.injEq]
     exact ⟨⟨by linear_combination e00, by linear_combination e01⟩, by linear_combination e10,

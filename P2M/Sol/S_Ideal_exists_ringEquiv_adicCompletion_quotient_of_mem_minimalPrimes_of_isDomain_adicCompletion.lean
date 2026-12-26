@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_exists_ringEquiv_adicCompletion_quotient_of_mem_minimalPrimes_of_isDomain_adicCompletion
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem evalA_factorPow {R : Type*} [CommRing R] (I : Ideal R) {m n : ℕ} (hle 
   change Ideal.Quotient.factorPow I hle (Ideal.Quotient.factor hn (Ideal.Quotient.mk (I ^ n • ⊤) s)) =
     Ideal.Quotient.factor hm (Ideal.Quotient.mk (I ^ m • ⊤) s)
   rw [Ideal.Quotient.factor_mk, Ideal.Quotient.factor_mk]
-  simp [Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk]
+  simp [Ideal.Quotient.factor_mk]
 
 theorem solution
     (S : Type) [CommRing S] [IsNoetherianRing S]
@@ -106,7 +112,7 @@ theorem solution
     ext z
     obtain ⟨s, hs⟩ := hsurjQ n (AdicCompletion.evalₐ xq n z)
     have hm : AdicCompletion.evalₐ xq m z = Ideal.Quotient.mk (xq ^ m) (mq s) := by
-      rw [← evalA_factorPow xq hle z, ← hs]; simp [Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk]
+      rw [← evalA_factorPow xq hle z, ← hs]; simp [Ideal.Quotient.factorPow]
     show Ideal.Quotient.factorPow x hle ((τ n) (AdicCompletion.evalₐ xq n z)) = (τ m) (AdicCompletion.evalₐ xq m z)
     rw [← hs, hm, hτ, hτ]
     simp [Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk]

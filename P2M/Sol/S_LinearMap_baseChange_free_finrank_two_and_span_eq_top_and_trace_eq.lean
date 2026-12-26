@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_baseChange_free_finrank_two_and_span_eq_top_and_trace_eq
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem solution
   haveI : Nontrivial R := by
     rcases subsingleton_or_nontrivial R with h | h
     · exfalso
-      have : Module.finrank R V = 1 := by simp [Module.finrank]
+      have : Module.finrank R V = 1 := by simp
       omega
     · exact h
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
@@ -61,6 +67,6 @@ theorem solution
     have h2 : Function.Injective (TensorProduct.lid R V).symm := (TensorProduct.lid R V).symm.injective
     have h3 : (fun v : V => (1 : k) ⊗ₜ[R] v) = ((Algebra.linearMap R k).rTensor V) ∘ (TensorProduct.lid R V).symm := by
       funext v
-      simp [LinearMap.rTensor_tmul]
+      simp
     rw [h3]
     exact h1.comp h2

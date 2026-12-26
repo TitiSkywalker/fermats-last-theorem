@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_eq_zero_of_slash_heckeDiagMatrix_slash_eq_of_mem_Gamma1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_CuspForm_eq_zero_of_slash_heckeDiagMatrix_slash_eq_of_mem_Gamma1
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_gamma1_eq_zero_of_prime_not_dvd_of_qCoeff_eq_zero
 attribute [-instance] Ihara.instGroupIharaAmalgam
 attribute [-simp] Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.coe_iota1 Ihara.coe_iota1SL Ihara.iota1Mat_apply_one_zero Ihara.iota1Mat_apply_zero_zero Ihara.iota1Mat_apply_zero_one Ihara.iota1Mat_apply_one_one Ihara.coe_iota0 Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway
@@ -92,14 +97,14 @@ theorem slash_lowGL_slash_heckeDiagMatrix (hp : p ≠ 0) (f : ℍ → ℂ) :
     apply UpperHalfPlane.ext
     rw [UpperHalfPlane.coe_smul_of_det_pos (by rw [hdet]; exact hdetpos)]
     have hp' : (p : ℂ) ≠ 0 := by exact_mod_cast hp
-    simp [UpperHalfPlane.num, UpperHalfPlane.denom, Matrix.smul_apply]
+    simp [UpperHalfPlane.num, UpperHalfPlane.denom]
     field_simp
   rw [hσ, hdet, hsmul]
   simp only [ContinuousAlgEquiv.refl_apply]
   have hden : UpperHalfPlane.denom (Matrix.GeneralLinearGroup.mkOfDetNeZero
       ((p : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℝ))
       (by rw [Matrix.det_smul, Matrix.det_one, mul_one, Fintype.card_fin]; positivity)) (τ : ℂ) = p := by
-    simp [UpperHalfPlane.denom, Matrix.smul_apply]
+    simp [UpperHalfPlane.denom]
   rw [hden]
   have hp' : (p : ℂ) ≠ 0 := by exact_mod_cast hp
   rw [abs_of_pos hdetpos]
@@ -114,7 +119,7 @@ section Trans
 variable [NeZero N]
 
 theorem T_mem_Gamma1 (N : ℕ) : ModularGroup.T ∈ Gamma1 N := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem periodic_of_slash_T {F : ℍ → ℂ}
     (h : F ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ ModularGroup.T) = F) :

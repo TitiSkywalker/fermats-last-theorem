@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import Definitions.Def_ModularCurve_UVCrossingDominantIndices
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import Definitions.Def_ModularCurve_UVCrossingDominantIndices
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_repGaussOrder_normalForm_eq_iInf_termOrder
 
 set_option maxHeartbeats 800000
@@ -98,13 +104,13 @@ theorem coeff_nfExponent (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries
   cases n with
   | ofNat i =>
     rw [Int.ofNat_eq_natCast, nfExponent_natCast, nfCoeff_natCast, coeff_inU_add_inV]
-    simp only [Finsupp.single_apply, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, if_false, if_true]
+    simp only [Finsupp.single_apply, Fin.one_eq_zero_iff, if_false, if_true]
     by_cases hi : i = 0
     · subst hi; simp [hb]
     · simp [hi]
   | negSucc j =>
     rw [nfExponent_negSucc, nfCoeff_negSucc, coeff_inU_add_inV]
-    simp [Finsupp.single_apply]
+    simp
 
 theorem repGaussOrder_normalForm_eq_iInf_termOrder
     (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E t : ℕ) (ab : PowerSeries W × PowerSeries W)

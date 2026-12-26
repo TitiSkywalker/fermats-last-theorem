@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import Definitions.Def_AlgebraicCurve_KaehlerToFunctionField
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_kaehlerToFunctionField_mem_regularDifferentials
-import Theorems.Thm_AlgebraicCurve_exists_place_range_stalk_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+public import Definitions.Def_AlgebraicCurve_KaehlerToFunctionField
+public import Definitions.Def_AlgebraicCurve_RegularDifferentials
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_kaehlerToFunctionField_mem_regularDifferentials
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_kaehlerSectionsH0_regularDifferentials_apply_eq_kaehlerToFunctionField
 
 set_option autoImplicit false
@@ -110,7 +114,7 @@ theorem AlgebraicCurve.exists_kaehlerToFunctionField_eq_of_forall_mem_placesOf_e
     rw [map_sub, kaehlerToFunctionField_smul_D, kaehlerToFunctionField_smul_D, hηf, hdπ, ← hφ]
     simp only [map_mul, map_pow]
     rw [← hfs, ← hπt]
-    simp only [Derivation.leibniz, smul_add, smul_smul]
+    simp only [Derivation.leibniz, smul_smul]
     module
 
   have hstP : s * t ^ 2 ∈ P := hIP hmem
@@ -138,7 +142,7 @@ theorem kaehlerDifferential_map_injective_of_isFractionRing_of_flat
     intro m m' hmm'
     have : (Algebra.linearMap A K).rTensor Ω[A⁄R] ((1 : A) ⊗ₜ[A] m) =
         (Algebra.linearMap A K).rTensor Ω[A⁄R] ((1 : A) ⊗ₜ[A] m') := by
-      simpa [LinearMap.rTensor_tmul] using hmm'
+      simpa using hmm'
     have h2 := h this
     simpa using (TensorProduct.lid A Ω[A⁄R]).congr_arg h2
   intro m m' hmm'

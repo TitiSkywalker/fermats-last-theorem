@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_GradedOAlgebraToProj
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_GradedOAlgebraToProj
+public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_comp_of_commSq
 
 set_option autoImplicit false
@@ -28,7 +33,7 @@ theorem app_naturality {M N : X.Modules} (φ : M ⟶ N) {U V : X.Opens} (i : U �
     N.presheaf.map i.op (φ.app V m) = φ.app U (M.presheaf.map i.op m) := by
   have h := PresheafOfModules.Hom.naturality φ.val i.op
   have h' := LinearMap.congr_fun (congrArg ModuleCat.Hom.hom h) m
-  simp only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply] at h'
+  simp only [ModuleCat.hom_comp, Function.comp_apply] at h'
   exact h'.symm
 
 variable (p : X' ⟶ X) (M : X.Modules)

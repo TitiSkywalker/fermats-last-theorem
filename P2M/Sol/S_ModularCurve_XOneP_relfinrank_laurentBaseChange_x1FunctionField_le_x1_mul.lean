@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_exists_basis_gamma1_qCoeff_slash_mem_range_intCast
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_CuspForm_exists_basis_gamma1_qCoeff_slash_mem_range_intCast
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_relfinrank_laurentBaseChange_x1FunctionField_le_x1_mul
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ private theorem one_mem_strictPeriods {Δ : Subgroup SL(2, ℤ)} (hT : ModularGr
   rw [Subgroup.mem_strictPeriods_iff]
   refine ⟨ModularGroup.T, hT, ?_⟩
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]
+  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T]
 
 section Linear
 
@@ -274,7 +279,7 @@ theorem sum_qExpansion_coeffForm_mul_pow_eq_zero
       (g : ℍ → ℂ) ^ (Nat.card (Cos Γ Γ') - i) with hR
   have hR0 : R = 0 := by
     funext τ
-    simp only [hR, Finset.sum_apply, Pi.mul_apply, Pi.pow_apply, Pi.zero_apply]
+    simp only [hR, Finset.sum_apply, Pi.pow_apply, Pi.zero_apply]
     exact sum_coeffForm_mul_pow_eq_zero f g τ
   have hnice : ∀ i ∈ Finset.range (Nat.card (Cos Γ Γ') + 1),
       Nice ((coeffForm (Γ' := Γ') f g i : ℍ → ℂ) * (f : ℍ → ℂ) ^ i *
@@ -297,7 +302,7 @@ theorem qExpansion_coeffForm_card_ne_zero (hT' : ModularGroup.T ∈ Γ')
   intro h
   rw [ModularForm.qExpansion_eq_zero_iff one_pos (one_mem_strictPeriods hT')] at h
   exact ModularForm.norm_ne_zero (Γ' : Subgroup (GL (Fin 2) ℝ)) (f := g) (by
-    intro h0; exact hg (DFunLike.coe_injective (by simpa using h0))) h
+    intro h0; exact hg (DFunLike.coe_injective (h0))) h
 
 end RelNormPoly
 
@@ -325,7 +330,7 @@ theorem exists_coords_of_sum_smul_map_eq_zero {K L : Type*} [Field K] [Field L] 
     have h1 := b.sum_repr ⟨c i, hcW i⟩
     have h2 := congrArg (Submodule.subtype W) h1
     rw [map_sum] at h2
-    simp only [Submodule.subtype_apply, Submodule.coe_smul] at h2
+    simp only [Submodule.subtype_apply] at h2
     exact h2.symm
   refine ⟨Module.finrank K W, fun l => (b l : L), a, hca, ?_⟩
   have hcoeff : ∀ n : ℤ, ∑ i, c i * algebraMap K L ((v i).coeff n) = 0 := by
@@ -446,7 +451,7 @@ theorem exists_polynomial_of_relation (F₀ : IntermediateField ℚ (LaurentSeri
     have hc : P.coeff μ = d (Fin.last μ) := by
       simp only [P, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial]
       rw [Finset.sum_eq_single (Fin.last μ)]
-      · simp [Fin.val_last]
+      · simp
       · intro i _ hi
         simp only [ite_eq_right_iff]
         intro h
@@ -454,7 +459,7 @@ theorem exists_polynomial_of_relation (F₀ : IntermediateField ℚ (LaurentSeri
       · intro h; exact absurd (Finset.mem_univ _) h
     rw [hP, Polynomial.coeff_zero] at hc
     have hc' := congrArg (fun x : F₀ => (x : LaurentSeries ℚ)) hc
-    simp only [d, ZeroMemClass.coe_zero] at hc'
+    simp only [d] at hc'
     exact (div_ne_zero hl₀ hj₀) hc'.symm
   ·
     refine Polynomial.natDegree_sum_le_of_forall_le _ _ fun i _ => ?_
@@ -614,7 +619,7 @@ private theorem one_mem_strictPeriods (hT : ModularGroup.T ∈ Γ) :
   rw [Subgroup.mem_strictPeriods_iff]
   refine ⟨ModularGroup.T, hT, ?_⟩
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]
+  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T]
 
 private theorem intSeriesC_add' {K : Type*} [Field K] (p p' : PowerSeries ℤ) :
     intSeriesC K (p + p') = intSeriesC K p + intSeriesC K p' := by
@@ -723,7 +728,7 @@ section Element
 
 private theorem T_mem_Gamma1 (N : ℕ) : ModularGroup.T ∈ Gamma1 N := by
   rw [Gamma1_mem]
-  simp [ModularGroup.coe_T]
+  simp
 
 private theorem coeffEmb_intSeriesC (p : PowerSeries ℤ) :
     coeffEmb ℂ (intSeriesC ℚ p) = HahnSeries.ofPowerSeries ℤ ℂ (p.map (Int.castRingHom ℂ)) := by
@@ -895,8 +900,8 @@ private theorem cast_eq_of_coprime {M p : ℕ} (h : M.Coprime p) {a b : ℤ}
     (hM : (a : ZMod M) = b) (hp : (a : ZMod p) = b) : (a : ZMod (M * p)) = b := by
   rw [ZMod.intCast_eq_intCast_iff] at hM hp ⊢
   have := (Int.modEq_and_modEq_iff_modEq_mul (a := a) (b := b) (m := M) (n := p)
-    (by simpa using h)).mp ⟨hM, hp⟩
-  simpa [Nat.cast_mul] using this
+    (h)).mp ⟨hM, hp⟩
+  simpa using this
 
 private theorem Gamma1_inf_le (M p : ℕ) (h : M.Coprime p) : Gamma1 p ⊓ Gamma1 M ≤ Gamma1 (M * p) := by
   intro A hA
@@ -929,7 +934,7 @@ private theorem index_Gamma1_le (p : ℕ) [Fact p.Prime] : (Gamma1 p).index ≤ 
     intro A
     rw [hsmul]
     funext i
-    simp [e₁, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    simp [e₁, dotProduct, Fin.sum_univ_two]
   have hstab : MulAction.stabilizer SL(2, ℤ) e₁ = Gamma1 p := by
     ext A
     rw [MulAction.mem_stabilizer_iff, Gamma1_mem, hcol]
@@ -958,8 +963,8 @@ private theorem index_Gamma1_le (p : ℕ) [Fact p.Prime] : (Gamma1 p).index ≤ 
     have hc := hcol A
     simp only [] at h0
     rw [h0] at hc
-    have h00 : ((A 0 0 : ℤ) : ZMod p) = 0 := by simpa using (congrFun hc 0).symm
-    have h10 : ((A 1 0 : ℤ) : ZMod p) = 0 := by simpa using (congrFun hc 1).symm
+    have h00 : ((A 0 0 : ℤ) : ZMod p) = 0 := (congrFun hc 0).symm
+    have h10 : ((A 1 0 : ℤ) : ZMod p) = 0 := (congrFun hc 1).symm
     have := congrArg (fun x : ℤ => (x : ZMod p)) hdet
     simp only [Int.cast_sub, Int.cast_mul, Int.cast_one, h00, h10, zero_mul, mul_zero, sub_zero] at this
     exact zero_ne_one this

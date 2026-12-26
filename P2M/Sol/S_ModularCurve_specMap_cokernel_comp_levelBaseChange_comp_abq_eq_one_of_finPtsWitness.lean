@@ -1,21 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PDivisibleGroup_BaseChange
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_bialgEquiv_comp_toricLift_eq_of_isClosedImmersion_of_flat_of_forall_mem_toricPts_iff
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_LevelData_exists_bialgHom_specMap_comp_eq_of_isHom_baseChange_level
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_PDivisibleGroup_BaseChange
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_bialgEquiv_comp_toricLift_eq_of_isClosedImmersion_of_flat_of_forall_mem_toricPts_iff
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_LevelData_exists_bialgHom_specMap_comp_eq_of_isHom_baseChange_level
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_specMap_cokernel_comp_levelBaseChange_comp_abq_eq_one_of_finPtsWitness
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra
 attribute [-simp] CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply
@@ -59,7 +61,7 @@ theorem ringHom_ratLocalizedAt_ext (p : ℕ) (Pl : ValuationSubring (AlgebraicCl
   apply Subtype.val_injective
   have hf := ringHom_subring_rat_apply (GaloisRep.ratLocalizedAt p) (Pl.subtype.comp f) x
   have hg := ringHom_subring_rat_apply (GaloisRep.ratLocalizedAt p) (Pl.subtype.comp g) x
-  simp only [RingHom.coe_comp, Function.comp_apply] at hf hg
+  simp only [RingHom.coe_comp] at hf hg
   exact hf.trans hg.symm
 
 end T1Geom
@@ -217,7 +219,7 @@ theorem resPt_convMul (χ χ' : WithConv (S ⊗[R] C →ₐ[S] L)) :
   intro c
   let 𝓡 := Coalgebra.Repr.arbitrary R c
   have hc : Coalgebra.comul (R := R) c = 𝓡.index.sum fun i => 𝓡.left i ⊗ₜ[R] 𝓡.right i := 𝓡.eq.symm
-  simp only [resPt_apply, AlgHom.convMul_def, WithConv.ofConv_toConv, AlgHom.coe_comp, Function.comp_apply,
+  simp only [resPt_apply, AlgHom.convMul_def, AlgHom.coe_comp, Function.comp_apply,
     Bialgebra.comulAlgHom_apply, TensorProduct.comul_tmul, CommSemiring.comul_apply, hc, TensorProduct.tmul_sum,
     map_sum, TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul, Algebra.TensorProduct.map_tmul,
     Algebra.TensorProduct.lmul'_apply_tmul, resPt_apply]
@@ -226,7 +228,7 @@ theorem resPt_lift (χ₀ : C →ₐ[R] L) :
     resPt (Algebra.TensorProduct.lift (Algebra.ofId S L) χ₀ (fun _ _ => .all _ _)) = χ₀ := by
   apply AlgHom.ext
   intro c
-  simp [resPt_apply, Algebra.TensorProduct.lift_tmul]
+  simp [Algebra.TensorProduct.lift_tmul]
 
 end CONV
 
@@ -241,7 +243,7 @@ include hkerq in
 
 theorem q_psi_apply (b : B) : q (ψ b) = algebraMap R K (Coalgebra.counit b) := by
   have hb : b - algebraMap R B (Coalgebra.counit b) ∈ RingHom.ker (Bialgebra.counitAlgHom R B) := by
-    simp [RingHom.mem_ker, Bialgebra.counitAlgHom_apply, Bialgebra.counit_algebraMap]
+    simp [RingHom.mem_ker, Bialgebra.counit_algebraMap]
   have h1 : ψ (b - algebraMap R B (Coalgebra.counit b)) ∈ RingHom.ker (q : C →+* K) := by
     rw [hkerq]
     exact Ideal.mem_map_of_mem _ hb
@@ -763,9 +765,9 @@ theorem exists_torusPt_comp_eq :
       change cbc.symm (IsLocalRing.residue ↥Pl b • τ₁ (e.symm x)) = IsLocalRing.residue ↥Pl b • cbc.symm (τ₁ (e.symm x))
       rw [map_smul]
     · intro k
-      simp only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe, AlgHom.toRingHom_eq_coe]
+      simp only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe]
       rw [AlgEquiv.symm_apply_apply]
-      simp only [τ₁, Algebra.TensorProduct.map_tmul, AlgHom.id_apply, map_one]
+      simp only [τ₁, AlgHom.id_apply, map_one]
       exact Algebra.TensorProduct.cancelBaseChange_symm_tmul Rh (ZMod p) (ResidueField ↥Pl) (ResidueField ↥Pl) K 1 k
 
   obtain ⟨θ, hθτ⟩ : ∃ θ : AddMonoidAlgebra (ResidueField ↥Pl) (Fin O.toricRank → ZMod m) →ₐ[ResidueField ↥Pl] (ResidueField ↥Pl ⊗[ZMod p] (ZMod p ⊗[Rh] K)),
@@ -782,8 +784,8 @@ theorem exists_torusPt_comp_eq :
       change AddMonoidAlgebra.lift _ _ _ _ (algebraMap _ _ (IsLocalRing.residue ↥Pl b)) = _
       rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one]
     · intro a
-      simp only [RingHom.coe_comp, Function.comp_apply, AddMonoidAlgebra.mapRingHom_single, map_one]
-      simp [AddMonoidAlgebra.lift_single]
+      simp only [RingHom.coe_comp, Function.comp_apply, map_one]
+      simp
 
   have hcompat : ∀ c : 𝒢.level v,
       θ.toRingHom (AddMonoidAlgebra.mapRingHom (Fin O.toricRank → ZMod m) (IsLocalRing.residue ↥Pl)
@@ -797,7 +799,7 @@ theorem exists_torusPt_comp_eq :
   have hy2 : (Spec.map (CommRingCat.ofHom θ.toRingHom) ≫ JZeroNeronObjectAtP.muToTorus (ResidueField ↥Pl) O.toricRank m) ≫
       JZeroNeronObjectAtP.torusStr (ResidueField ↥Pl) O.toricRank =
       Spec.map (CommRingCat.ofHom (algebraMap (ResidueField ↥Pl) (ResidueField ↥Pl ⊗[ZMod p] (ZMod p ⊗[Rh] K)))) := by
-    simp only [JZeroNeronObjectAtP.muToTorus, JZeroNeronObjectAtP.torusStr, Category.assoc, ← Spec.map_comp,
+    simp only [JZeroNeronObjectAtP.torusStr, Category.assoc, ← Spec.map_comp,
       ← CommRingCat.ofHom_comp]
     congr 2
     ext c
@@ -1135,7 +1137,7 @@ theorem solution
     (Algebra.TensorProduct.includeRight.toRingHom : 𝒢.level v →+* ZMod p ⊗[Rh] 𝒢.level v))
   have hgK : ∀ c : 𝒢.level v, gK c = (1 : ResidueField ↥Pl) ⊗ₜ[ZMod p] ((1 : ZMod p) ⊗ₜ[Rh] qK c) := by
     intro c
-    simp only [gK, RingHom.coe_comp, Function.comp_apply, hqK']
+    simp only [gK, RingHom.coe_comp, Function.comp_apply]
     rfl
   obtain ⟨y, hy⟩ := N1b.exists_torusPt_comp_eq O hRκ ρh 𝒢 v ι hιbase (qK : 𝒢.level v →ₐ[Rh] K) hm
     (e : ↥Pl ⊗[Rh] K ≃ₐc[↥Pl] AddMonoidAlgebra ↥Pl (Fin O.toricRank → ZMod (p ^ v))).toAlgEquiv htl gK hgK
@@ -1182,7 +1184,7 @@ theorem solution
       𝟙 _ ≫ σp = sκ ≫ JZeroNeronObjectAtP.resPt Pl ≫ Λ.σA := by
     rw [Category.id_comp, hsκ, Category.assoc, hfac]
   apply pullback.hom_ext
-  · simp only [Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, Category.comp_id,
+  · simp only [Category.assoc, pullback.lift_fst, Category.comp_id,
       RelativeGroupLaw.baseChange_one, RelativeGroupLaw.baseChangePointOfBase_coe]
     have h1 := Λ.L.one_natural (𝟙 _ ≫ σp) _
       ((Spec.map (CommRingCat.ofHom jκ.toRingHom) : Spec (CommRingCat.of (ResidueField ↥Pl ⊗[ZMod p] (ZMod p ⊗[Rh] K))) ⟶ Spec (CommRingCat.of (ZMod p ⊗[Rh] K))) ≫

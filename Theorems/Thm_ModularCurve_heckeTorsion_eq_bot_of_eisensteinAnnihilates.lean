@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_AtPPackage
-import P2M.Util
-import P2M.Sol.S_ModularCurve_heckeTorsion_eq_bot_of_eisensteinAnnihilates
+module
+public import Definitions.Def_ModularCurve_AtPPackage
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_heckeTorsion_eq_bot_of_eisensteinAnnihilates
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace ModularCurve
 theorem heckeTorsion_eq_bot_of_eisensteinAnnihilates

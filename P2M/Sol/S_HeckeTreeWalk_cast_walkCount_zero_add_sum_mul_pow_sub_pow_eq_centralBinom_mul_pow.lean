@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeTreeWalk_cast_walkCount_zero_add_sum_mul_pow_sub_pow_eq_centralBinom_mul_pow
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem bal_succ (k j : ℕ) : (bal k (j + 1) : R) = (k.choose (j + 1) : R) - (k
 
 theorem bal_succ_succ (k j : ℕ) : (bal (k + 1) (j + 1) : R) = bal k (j + 1) + bal k j := by
   rcases j with _ | j
-  · simp [bal_succ, bal_zero, Nat.choose_succ_succ]
+  · simp [bal_succ, bal_zero]
   · rw [bal_succ, bal_succ, bal_succ, Nat.choose_succ_succ k (j + 1), Nat.choose_succ_succ k j]
     push_cast
     ring
@@ -90,7 +96,7 @@ theorem W_pos_eq : ∀ k d i : ℕ, k = d + 1 + 2 * i → W q k (d + 1) = P q k 
       rcases i with _ | i
       · have hk0 : k = 0 := by omega
         subst hk0
-        simp [P_zero, W_eq_zero_of_lt]
+        simp [P_zero]
       · have hk' : k = 2 * i + 2 := by omega
         subst hk'
         rw [show 2 * i + 2 = (2 * i + 1) + 1 from rfl, W_succ_zero]
@@ -115,7 +121,7 @@ theorem delta_eq (n m : ℕ) (hm : m ≤ n) :
     q ^ m * (W q (2 * n) (2 * m) - W q (2 * n) (2 * m + 2)) = bal (2 * n) (n - m) * q ^ n := by
   rcases m with _ | m
   · rcases n with _ | n
-    · simp [W_eq_zero_of_lt]
+    · simp
     · rw [show 2 * (n + 1) = 2 * n + 2 by ring, W_base_eq,
         show 2 * 0 + 2 = 1 + 1 from rfl, W_pos_eq q (2 * n + 2) 1 n (by ring), P_succ]
       simp

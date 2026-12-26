@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import Definitions.Def_ModularCurve_SpecializeModuli
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Theorems.Thm_ModularCurve_eq_charLGeomPlaceOfPoint_of_ord_pos
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_X_sub_C
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+public import Definitions.Def_ModularCurve_SpecializeModuli
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Theorems.Thm_ModularCurve_eq_charLGeomPlaceOfPoint_of_ord_pos
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_X_sub_C
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_frobOnPlacesGeomLevel_charLGeomPlaceOfPoint
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -21,7 +26,7 @@ p2m_open "ModularCurve"
 private theorem pinN_ratFuncEquivCharLOneC_X (k : Type*) [Field k] :
     ratFuncEquivCharLOneC k RatFunc.X = ⟨jqModC k, jqModC_mem k 1⟩ := by
   apply Subtype.ext
-  simp only [ratFuncEquivCharLOneC, AlgEquiv.trans_apply]
+  simp only [AlgEquiv.trans_apply]
   exact RatFunc.algEquivOfTranscendental_X (f := jqModC k) (h := transcendental_jqModC k)
 
 private theorem pinN_ord_charLGeomPlaceEquiv (k : Type*) [Field k] (v₀ : Place k (RatFunc k)) (f : RatFunc k) :

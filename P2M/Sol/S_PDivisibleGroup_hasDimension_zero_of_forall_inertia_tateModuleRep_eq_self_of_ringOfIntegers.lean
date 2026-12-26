@@ -1,18 +1,19 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PDivisibleGroup_Dimension
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_PadicComplex_GaloisAction
-import Theorems.Thm_PDivisibleGroup_exists_basis_padicComplex_tateModule_eq_cyclotomicCharacter_pow_smul_of_hasDimension_of_ringOfIntegers
-import Theorems.Thm_PDivisibleGroup_nonempty_basis_tateModule_points
-import Theorems.Thm_PDivisibleGroup_isOpen_setOf_restrictScalars_smul_points_eq
-import Theorems.Thm_PDivisibleGroup_natCard_torsionBy_points_eq_pow
-import Theorems.Thm_PDivisibleGroup_exists_hasDimension
-import Theorems.Thm_PadicAlgCl_ringOfIntegers_finite_and_isDiscreteValuationRing_and_isAdicComplete
-import Theorems.Thm_PadicComplex_eq_zero_of_forall_mem_fixingSubgroup_smul_eq_cyclotomicCharacter_zpow_mul
-import Theorems.Thm_PadicComplex_exists_ne_zero_forall_smul_eq_det_mul_of_forall_inertia_eq_one_of_ringOfIntegers
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_PDivisibleGroup_Dimension
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_PadicComplex_GaloisAction
+public import Theorems.Thm_PDivisibleGroup_exists_basis_padicComplex_tateModule_eq_cyclotomicCharacter_pow_smul_of_hasDimension_of_ringOfIntegers
+public import Theorems.Thm_PDivisibleGroup_natCard_torsionBy_points_eq_pow
+public import Theorems.Thm_PadicComplex_eq_zero_of_forall_mem_fixingSubgroup_smul_eq_cyclotomicCharacter_zpow_mul
+public import Theorems.Thm_PadicComplex_exists_ne_zero_forall_smul_eq_det_mul_of_forall_inertia_eq_one_of_ringOfIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_hasDimension_zero_of_forall_inertia_tateModuleRep_eq_self_of_ringOfIntegers
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra CartierDual.instAlgebraBaseChangeDual CartierDual.instRingBaseChangeDual CartierDual.instModuleRestrictBaseChange CartierDual.instIsScalarTowerRestrictBaseChange instIsScalarTowerTensorProduct_definitions PDivisibleGroup.CPoints.instDistribMulAction PrimaryTorsion.instSMul PrimaryTorsion.instModule ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal
 attribute [-instance] ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm JacobiSumStickelberger.instModuleZModModP instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
@@ -47,7 +48,7 @@ theorem toMatrix_mul_map_eq_mul_diagonal {F V ι : Type*} [Field F] [AddCommGrou
   have c1 : v.repr (g (b i)) j = ∑ k, M j k * φ (v.toMatrix b k i) := by
     rw [h1, map_sum]
     simp only [map_smul, map_sum, Module.Basis.repr_self, Finsupp.coe_finsetSum, Finsupp.coe_smul,
-      Finset.sum_apply, Pi.smul_apply, Finsupp.smul_single, smul_eq_mul, mul_one, Finsupp.single_apply]
+      Finset.sum_apply, Pi.smul_apply, Finsupp.smul_single, smul_eq_mul, mul_one]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [Finset.sum_eq_single j]
     · simp [mul_comm]
@@ -56,7 +57,7 @@ theorem toMatrix_mul_map_eq_mul_diagonal {F V ι : Type*} [Field F] [AddCommGrou
   have c2 : v.repr (g (b i)) j = D i * v.toMatrix b j i := by
     rw [h2, map_sum]
     simp only [map_smul, Module.Basis.repr_self, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.coe_smul,
-      Pi.smul_apply, Finsupp.single_apply, smul_eq_mul]
+      Pi.smul_apply, smul_eq_mul]
     rw [Finset.sum_eq_single j]
     · simp
     · intro j' _ hj'; simp [hj']
@@ -125,7 +126,7 @@ noncomputable def basisC (t : Module.Basis ι ℤ_[p] T) :
 omit [Fintype ι] [DecidableEq ι] in
 theorem basisC_apply (t : Module.Basis ι ℤ_[p] T) (k : ι) :
     basisC p t k = (1 : ℂ_[p]) ⊗ₜ[ℚ_[p]] ((1 : ℚ_[p]) ⊗ₜ[ℤ_[p]] t k) := by
-  simp [basisC, Algebra.TensorProduct.basis_apply]
+  simp [basisC]
 
 theorem map_galAlgHom_basisC (t : Module.Basis ι ℤ_[p] T) (θ : T →ₗ[ℤ_[p]] T) (σ : PadicComplex.Gal p) (k : ι) :
     TensorProduct.map (PadicComplex.galAlgHom p σ).toLinearMap (θ.baseChange ℚ_[p]) (basisC p t k) =
@@ -253,7 +254,7 @@ theorem solution
     rw [Finset.sum_boole]
     have : (Finset.univ.filter fun i : Fin h => (i : ℕ) < n) = Finset.univ.map (Fin.castLEEmb hnh) := by
       ext i
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_map, Fin.castLEEmb_apply]
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_map]
       constructor
       · intro hi; exact ⟨⟨i, hi⟩, Fin.ext rfl⟩
       · rintro ⟨j, rfl⟩; exact j.2

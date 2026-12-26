@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VeluOrderTwo
-import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
-import Theorems.Thm_WeierstrassCurve_veluQuotient2_Delta_eq
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_veluQuotient2_j
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VeluOrderTwo
+public import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
+public import P2M.Sol.S_WeierstrassCurve_veluQuotient2_j
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4
 attribute [-simp] WeierstrassCurve.veluX_empty
 

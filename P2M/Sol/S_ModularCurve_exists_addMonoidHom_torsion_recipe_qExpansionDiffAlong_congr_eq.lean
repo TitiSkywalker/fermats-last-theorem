@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Pic0Congr
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_DifferentialPushPull
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Theorems.Thm_ModularCurve_eq_qExpansionDiffAlong_of_isQExpansionDiffAlong
-import Theorems.Thm_ModularCurve_isQExpansionDiffAlong_qExpansionDiffAlong
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Pic0Congr
+public import Definitions.Def_AlgebraicCurve_DifferentialPushPull
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Theorems.Thm_ModularCurve_eq_qExpansionDiffAlong_of_isQExpansionDiffAlong
+public import Theorems.Thm_ModularCurve_isQExpansionDiffAlong_qExpansionDiffAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_addMonoidHom_torsion_recipe_qExpansionDiffAlong_congr_eq
 
 set_option autoImplicit false
@@ -73,7 +77,7 @@ theorem solution
       rw [hτs, ← hEy]
       apply cg.injective
       rw [AddEquiv.apply_symm_apply, hcg_mk, hE₁, AddEquiv.apply_symm_apply]
-    have hg1 : e.symm g ≠ 0 := fun h0 => hg0 (by simpa using congrArg e h0)
+    have hg1 : e.symm g ≠ 0 := fun h0 => hg0 (congrArg e h0)
     have hpE₁ : ∀ v : Place K F₁, (p : ℤ) * (E₁ : Divisor K F₁) v = v.ord (e.symm g) := by
       intro v
       rw [hE₁, Pic0.coe_degZeroCongr_symm, Divisor.congr_symm_apply_place,
@@ -99,6 +103,6 @@ theorem solution
       · rw [LinearMap.comp_apply, Differential.pullbackAlong_smul, hsm]
         rfl
     have := congrArg (fun φ => φ (δ₁ (τ.symm (τ x)))) hcomp
-    simp only [LinearMap.comp_apply, AddEquiv.symm_apply_apply] at this
+    simp only [AddEquiv.symm_apply_apply] at this
     rw [AddEquiv.symm_apply_apply]
     exact this

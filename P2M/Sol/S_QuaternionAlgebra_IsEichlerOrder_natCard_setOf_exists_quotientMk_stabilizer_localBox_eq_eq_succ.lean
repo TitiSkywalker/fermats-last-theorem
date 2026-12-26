@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_ringEquiv_mem_localBox_iff_of_notMem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_ringEquiv_mem_localBox_iff_of_notMem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsEichlerOrder_natCard_setOf_exists_quotientMk_stabilizer_localBox_eq_eq_succ
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -113,7 +117,7 @@ def residue : 𝓞v →+* ZMod q :=
 
 theorem residue_natCast (n : ℕ) : residue q hq (n : 𝓞v) = n := by
   haveI : Fact q.Prime := ⟨hq⟩
-  simp [residue]
+  simp
 
 theorem residue_eq_zero_iff (c : 𝓞v) :
     residue q hq c = 0 ↔ ∃ y : 𝓞v, c = ((q : ℕ) : 𝓞v) * y := by
@@ -141,7 +145,7 @@ theorem q_inv_mul_mem_integers_iff (c : 𝕂) (hc : c ∈ 𝓞v) :
     rw [← mul_assoc, mul_inv_cancel₀ (q_ne_zero' q hq), one_mul]
   · rintro ⟨y, hy⟩
     have : c = ((q : ℕ) : 𝕂) * (y : 𝕂) := by
-      have := congrArg Subtype.val hy; simpa using this
+      have := congrArg Subtype.val hy; exact this
     rw [this, ← mul_assoc, inv_mul_cancel₀ (q_ne_zero' q hq), one_mul]
     exact y.2
 
@@ -226,17 +230,17 @@ theorem repInv_mul_rep (o : Option (Fin q)) : repInv q hq o * rep q hq o = 1 := 
   cases o with
   | none =>
     refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;>
-      simp [rep, repInv, Matrix.mul_apply, Fin.sum_univ_two, inv_mul_cancel₀ hq0]
+      simp [rep, repInv, Matrix.mul_apply, inv_mul_cancel₀ hq0]
   | some t =>
     refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;>
       simp [rep, repInv, Matrix.mul_apply, Fin.sum_univ_two, inv_mul_cancel₀ hq0]
 
 theorem rep_mem_intMat (o : Option (Fin q)) : rep q hq o ∈ intMat q hq := by
   cases o with
-  | none => intro i j; fin_cases i <;> fin_cases j <;> simp [rep, one_mem, zero_mem, q_mem_integers q hq]
+  | none => intro i j; fin_cases i <;> fin_cases j <;> simp [rep, one_mem, zero_mem]
   | some t =>
     intro i j; fin_cases i <;> fin_cases j <;>
-      simp [rep, one_mem, zero_mem, q_mem_integers q hq, natCast_mem_integers]
+      simp [rep, one_mem, zero_mem, q_mem_integers q hq]
 
 theorem smul_repInv_mem_intMat (o : Option (Fin q)) : ϖ • repInv q hq o ∈ intMat q hq := by
   have hq0 := q_ne_zero' q hq
@@ -277,21 +281,21 @@ theorem eq_of_repInv_mul_rep_mem (o o' : Option (Fin q)) (h : repInv q hq o * re
     | some t' =>
       exfalso
       have := h 0 0
-      simp [rep, repInv, Matrix.mul_apply, Fin.sum_univ_two] at this
+      simp [rep, repInv, Matrix.mul_apply] at this
       exact q_inv_notMem_integers q hq this
   | some t =>
     cases o' with
     | none =>
       exfalso
       have := h 1 1
-      simp [rep, repInv, Matrix.mul_apply, Fin.sum_univ_two] at this
+      simp [rep, Matrix.mul_apply, Fin.sum_univ_two] at this
       exact q_inv_notMem_integers q hq this
     | some t' =>
       congr 1
       have h10 := h 1 0
       simp only [rep, repInv, Matrix.mul_apply, Fin.sum_univ_two] at h10
       simp only [Fin.isValue, of_apply, cons_val', cons_val_zero, cons_val_fin_one, cons_val_one,
-        Fin.mk_one, Fin.zero_eta] at h10
+        Fin.mk_one] at h10
 
       have hmem : ((q : ℕ) : 𝕂)⁻¹ * (((t' : ℕ) : 𝕂) - ((t : ℕ) : 𝕂)) ∈ 𝓞v := by
         have : ((q : ℕ) : 𝕂)⁻¹ * (((t' : ℕ) : 𝕂) - ((t : ℕ) : 𝕂)) =
@@ -453,10 +457,10 @@ theorem exists_rep (X Y : M₂) (hX : X ∈ intMat q hq) (hY : Y ∈ intMat q hq
         exact ht j
       intro i j
       fin_cases i <;> fin_cases j
-      · simpa using hX 0 0
-      · simpa using hX 0 1
-      · simpa using hrow 0
-      · simpa using hrow 1
+      · exact hX 0 0
+      · exact hX 0 1
+      · exact hrow 0
+      · exact hrow 1
     · rw [smul_mul_rep_some]
       have hT : red q hq ((t.val : ℕ) : 𝕂) = t := red_natCast_val q hq t
       have hcol : ∀ i, ϖ⁻¹ * (Y i 0 + ((t.val : ℕ) : 𝕂) * Y i 1) ∈ 𝓞v := fun i => by
@@ -466,10 +470,10 @@ theorem exists_rep (X Y : M₂) (hX : X ∈ intMat q hq) (hY : Y ∈ intMat q hq
         exact hty i
       intro i j
       fin_cases i <;> fin_cases j
-      · simpa using hcol 0
-      · simpa using hY 0 1
-      · simpa using hcol 1
-      · simpa using hY 1 1
+      · exact hcol 0
+      · exact hY 0 1
+      · exact hcol 1
+      · exact hY 1 1
   ·
     refine ⟨none, ?_, ?_⟩
     · rw [repInv_none_mul]
@@ -477,19 +481,19 @@ theorem exists_rep (X Y : M₂) (hX : X ∈ intMat q hq) (hY : Y ∈ intMat q hq
         rw [q_inv_mul_mem_iff_red q hq (hX 0 j)]; exact hx0 j
       intro i j
       fin_cases i <;> fin_cases j
-      · simpa using hrow 0
-      · simpa using hrow 1
-      · simpa using hX 1 0
-      · simpa using hX 1 1
+      · exact hrow 0
+      · exact hrow 1
+      · exact hX 1 0
+      · exact hX 1 1
     · rw [smul_mul_rep_none]
       have hcol : ∀ i, ϖ⁻¹ * Y i 1 ∈ 𝓞v := fun i => by
         rw [q_inv_mul_mem_iff_red q hq (hY i 1)]; exact hy1 i
       intro i j
       fin_cases i <;> fin_cases j
-      · simpa using hY 0 0
-      · simpa using hcol 0
-      · simpa using hY 1 0
-      · simpa using hcol 1
+      · exact hY 0 0
+      · exact hcol 0
+      · exact hY 1 0
+      · exact hcol 1
 
 end Local
 

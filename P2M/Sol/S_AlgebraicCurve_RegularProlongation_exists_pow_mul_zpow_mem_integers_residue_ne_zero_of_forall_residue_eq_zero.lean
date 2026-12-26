@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Theorems.Thm_ValuationSubring_exists_eq_pow_mul_of_forall_mem_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Theorems.Thm_ValuationSubring_exists_eq_pow_mul_of_forall_mem_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_pow_mul_zpow_mem_integers_residue_ne_zero_of_forall_residue_eq_zero
 
 set_option synthInstance.maxHeartbeats 1600000
@@ -348,7 +353,7 @@ theorem solution
       (fun x : Fˣ => (x : F))
       (map_zpow (Units.map (R.integers.subtype : R.integers →* F))
         wu j)
-    simp only [Units.coe_map, Units.val_zpow_eq_zpow_val] at this
+    simp only [Units.val_zpow_eq_zpow_val] at this
     rw [← hwu_val]
     exact this
   have hmem_pow : (cf • f) ^ m ∈ R.integers := pow_mem hcf m

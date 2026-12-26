@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
-import Theorems.Thm_IsDiscreteValuationRing_addVal_coe_eq_lowerRamificationCard_zero_mul_addVal_fixedPoints
-import Theorems.Thm_FixedPoints_isDiscreteValuationRing_subring
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
+public import Theorems.Thm_IsDiscreteValuationRing_addVal_coe_eq_lowerRamificationCard_zero_mul_addVal_fixedPoints
+public import Theorems.Thm_FixedPoints_isDiscreteValuationRing_subring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_exists_sub_finprod_smul_mem_pow_succ_of_lowerRamificationGroup_zero_eq_bot
 
 set_option autoImplicit false
@@ -182,7 +187,7 @@ theorem solution
       mk_prod_smul_eq_algebraMap_norm h0, hb, ← hc]
     congr 1
     have := congrArg (fun u : kAˣ => (u : kA)) hx
-    simpa using this.symm
+    exact this.symm
   ·
 
     haveI : IsDiscreteValuationRing (FixedPoints.subring B G) := FixedPoints.isDiscreteValuationRing_subring

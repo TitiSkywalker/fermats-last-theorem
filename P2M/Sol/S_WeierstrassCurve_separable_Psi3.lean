@@ -1,8 +1,13 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Mathlib.FieldTheory.Separable
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Algebra.Rat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_separable_Psi3
 
 set_option autoImplicit false
@@ -15,8 +20,8 @@ theorem derivative_Ψ₃ {R : Type*} [CommRing R] (W : WeierstrassCurve R) :
     derivative W.Ψ₃ = 12 * X ^ 3 + 3 * C W.b₂ * X ^ 2 + 6 * C W.b₄ * X + 3 * C W.b₆ := by
   rw [WeierstrassCurve.Ψ₃]
   simp only [derivative_add, derivative_mul, derivative_ofNat, derivative_C, derivative_X_pow,
-    derivative_X, zero_mul, zero_add, mul_one, add_zero]
-  simp only [Nat.cast_ofNat, map_ofNat, Nat.add_one_sub_one, pow_one]
+    derivative_X, zero_mul, zero_add, add_zero]
+  simp only [Nat.cast_ofNat, map_ofNat, Nat.add_one_sub_one]
   ring
 
 theorem psi3_bezout {R : Type*} [CommRing R] (W : WeierstrassCurve R) :

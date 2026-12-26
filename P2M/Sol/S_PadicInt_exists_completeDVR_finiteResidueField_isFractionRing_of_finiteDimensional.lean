@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
-import Theorems.Thm_ExtCitation_LocalLevel_isAdicComplete_Rw
-import Theorems.Thm_ExtCitation_LocalLevel_finite_residueField_Rw
-import Theorems.Thm_ExtCitation_LocalLevel_mem_Rw_iff_isIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
+public import Theorems.Thm_ExtCitation_LocalLevel_isAdicComplete_Rw
+public import Theorems.Thm_ExtCitation_LocalLevel_finite_residueField_Rw
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicInt_exists_completeDVR_finiteResidueField_isFractionRing_of_finiteDimensional
 
 set_option autoImplicit false
@@ -115,11 +119,11 @@ theorem clause3 : ((p : ℕ) : O p K) ∈ IsLocalRing.maximalIdeal (O p K) := by
   have ho' : (o : Kw p K) = ((p : ℕ) : Kw p K)⁻¹ := by
     have h := congrArg (fun x : O p K => (x : Kw p K)) ho
     simp only [OneMemClass.coe_one] at h
-    exact eq_inv_of_mul_eq_one_left (by simpa using h)
+    exact eq_inv_of_mul_eq_one_left (h)
   have hint : IsIntegral ℤ_[p] (((p : ℕ) : PadicAlgCl p)⁻¹) := by
     have h2 := (mem_Rw_iff_isIntegral p (Kw p K) (o : Kw p K)).mp o.2
     rw [ho'] at h2
-    simpa using h2
+    exact h2
 
   have hint' : IsIntegral ℤ_[p] ((p : ℚ_[p])⁻¹) := by
     have h3 : algebraMap ℚ_[p] (PadicAlgCl p) ((p : ℚ_[p])⁻¹) = ((p : ℕ) : PadicAlgCl p)⁻¹ := by

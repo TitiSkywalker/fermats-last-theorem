@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_hom_comp_eq_id_tangent_map_eq_of_isUnit_det
 
 set_option autoImplicit false
@@ -144,7 +150,7 @@ theorem coeff_inr_ev_mv (k j : Fin d) :
     Finset.sum_ite_eq, Finset.mem_univ, if_true]
   rw [coeff_mv, coeff_mv]
   simp only [coeff_X, Finsupp.single_eq_single_iff, Sum.inr.injEq, and_true, one_ne_zero, false_and, or_false,
-    reduceCtorEq, false_or, mul_ite, mul_one, mul_zero, Finset.sum_const_zero, zero_add]
+    reduceCtorEq, false_or, mul_ite, mul_one, mul_zero, zero_add]
   rw [Finset.sum_ite_eq]; simp
 
 def conjLaw : MvFormalGroup d R where

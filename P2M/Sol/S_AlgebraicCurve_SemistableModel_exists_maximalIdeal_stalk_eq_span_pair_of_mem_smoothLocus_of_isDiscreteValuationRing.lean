@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicGeometry_KwSmoothIrredRelDimConstantEngine
-import Definitions.Def_SmoothOfClosedPoints
-import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
-import Theorems.Thm_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace
-import Theorems.Thm_AlgebraicCurve_SemistableModel_finrank_kaehlerDifferential_eq_of_smoothOfRelativeDimension
-import Theorems.Thm_IsLocalRing_exists_ofList_pair_eq_maximalIdeal_and_isRegular_of_isDiscreteValuationRing_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicGeometry_KwSmoothIrredRelDimConstantEngine
+public import Definitions.Def_SmoothOfClosedPoints
+public import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
+public import Theorems.Thm_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace
+public import Theorems.Thm_AlgebraicCurve_SemistableModel_finrank_kaehlerDifferential_eq_of_smoothOfRelativeDimension
+public import Theorems.Thm_IsLocalRing_exists_ofList_pair_eq_maximalIdeal_and_isRegular_of_isDiscreteValuationRing_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemistableModel_exists_maximalIdeal_stalk_eq_span_pair_of_mem_smoothLocus_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -367,7 +372,7 @@ theorem solution
     have ha' : a ∉ maximalIdeal A := by
       have : (toBase.base x).asIdeal = maximalIdeal A := by rw [hx]; rfl
       rw [← this]; exact ha
-    simp [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at ha'
+    simp [mem_nonunits_iff] at ha'
     exact ha'
   let eA : A ≃ₐ[A] Sp := IsLocalization.atUnits A (toBase.base x).asIdeal.primeCompl (S := Sp) hunits
   have heA : eA.toRingEquiv.toRingHom = e₀ := by

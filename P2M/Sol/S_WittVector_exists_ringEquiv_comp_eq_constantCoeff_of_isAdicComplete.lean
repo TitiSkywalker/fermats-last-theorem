@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WittVector_exists_ringEquiv_comp_eq_constantCoeff_of_isAdicComplete
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ omit hp in
 theorem resEquiv_symm_mk (hk : Surjective (algebraMap 𝓞 k))
     (hker : RingHom.ker (algebraMap 𝓞 k) = Ideal.span {(p : 𝓞)}) (x : 𝓞) :
     (resEquiv hk hker).symm (Ideal.Quotient.mk _ x) = algebraMap 𝓞 k x := by
-  simp [resEquiv, RingEquiv.symm_trans_apply]
+  simp [resEquiv]
 
 theorem not_isUnit_natCast [CharP k p]
     (hker : RingHom.ker (algebraMap 𝓞 k) = Ideal.span {(p : 𝓞)}) : ¬ IsUnit (p : 𝓞) := by

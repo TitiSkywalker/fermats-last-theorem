@@ -1,37 +1,37 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_prod_norm_one_sub_norm_pow_mult_mul_lintegral_enorm_twistedConj_mul_eq_mul_lintegral_torus_unipotentGL2_rowIsometry
-import Theorems.Thm_AutomorphicForm_exists_measurable_forall_integral_toTensorGL_diagUnits2_mul_diagUnits2_eq_one
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_lintegral_lintegral_enorm_diagUnits2_unipotentGL2_sigmaGL_le_indicator
-import Theorems.Thm_AutomorphicForm_exists_forall_prod_norm_norm_pow_mult_le_mul_of_mem_of_isCompact
-import Theorems.Thm_AutomorphicForm_twistedCentralizer_scalar_mul
-import Theorems.Thm_AutomorphicForm_isTwistedOrbitalIntegralOn_comp_scalar_mul_iff
-import Theorems.Thm_AutomorphicForm_normString_tensorArch_eq_toTensorGL_diagUnits2_of_baseChangeGL_eq_globalPoints
-import Theorems.Thm_NumberField_InfiniteAdeleRing_norm_algebraMap_apply_eq_and_prod_pow_mult_eq_norm
-import Theorems.Thm_AutomorphicForm_norm_tensorPlace_apply_eq_algebraMap_norm_of_baseChangeGL_eq_globalPoints
-import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_mem_borelSubgroup_mul_eq_and_isCompact_iInf_rowIsometrySubgroup
-import Theorems.Thm_AutomorphicForm_exists_forall_lintegral_mul_indicator_mul_sigmaTensor_mul_inv_le_of_isCompact
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_prod_norm_one_sub_norm_pow_mult_mul_lintegral_enorm_twistedConj_mul_eq_mul_lintegral_torus_unipotentGL2_rowIsometry
+public import Theorems.Thm_AutomorphicForm_exists_measurable_forall_integral_toTensorGL_diagUnits2_mul_diagUnits2_eq_one
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_lintegral_lintegral_enorm_diagUnits2_unipotentGL2_sigmaGL_le_indicator
+public import Theorems.Thm_AutomorphicForm_exists_forall_prod_norm_norm_pow_mult_le_mul_of_mem_of_isCompact
+public import Theorems.Thm_AutomorphicForm_twistedCentralizer_scalar_mul
+public import Theorems.Thm_AutomorphicForm_isTwistedOrbitalIntegralOn_comp_scalar_mul_iff
+public import Theorems.Thm_AutomorphicForm_normString_tensorArch_eq_toTensorGL_diagUnits2_of_baseChangeGL_eq_globalPoints
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_norm_algebraMap_apply_eq_and_prod_pow_mult_eq_norm
+public import Theorems.Thm_AutomorphicForm_norm_tensorPlace_apply_eq_algebraMap_norm_of_baseChangeGL_eq_globalPoints
+public import Theorems.Thm_AutomorphicForm_exists_forall_lintegral_mul_indicator_mul_sigmaTensor_mul_inv_le_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_prod_infinitePlace_norm_sub_norm_mul_le_of_isTwistedOrbitalIntegralOn_tensorArch_scalar_mul
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -77,7 +77,7 @@ theorem isCompact_Kc : IsCompact ((Kc K L : Subgroup (GL (Fin 2) (L ⊗[K] Infin
   have himg := hc.image (AutomorphicForm.archIdentGLEquiv K L).symm.continuous
   convert himg using 1
   ext g
-  simp only [Subgroup.coe_comap, Set.mem_preimage, Set.mem_image, SetLike.mem_coe]
+  simp only [Subgroup.coe_comap, Set.mem_preimage, SetLike.mem_coe]
   constructor
   · intro hg
     exact ⟨AutomorphicForm.archIdentGL K L g, hg, by
@@ -422,7 +422,7 @@ theorem solution
       AutomorphicForm.archIdentGL K L) =
       fun g => φ (Matrix.GeneralLinearGroup.scalar (Fin 2) c' * g) := by
     funext g
-    simp only [Function.comp_apply, hφdef, hc']
+    simp only [Function.comp_apply, hφdef]
     rw [B5alg.archIdentGL_scalar_mul]
   rw [hfun] at hI
   have hI' := (AutomorphicForm.isTwistedOrbitalIntegralOn_comp_scalar_mul_iff K L (InfiniteAdeleRing K) σ ν c' (AutomorphicForm.tensorArch K L δ) τa φ I
@@ -449,7 +449,7 @@ theorem solution
          0, ((c' * βu : (L ⊗[K] InfiniteAdeleRing K)ˣ) : L ⊗[K] InfiniteAdeleRing K)] := by
     ext i j
     rw [B5w.val_scalar_mul, hδmat]
-    fin_cases i <;> fin_cases j <;> simp [Units.val_mul]
+    fin_cases i <;> fin_cases j <;> simp
   have hunit : IsUnit (1 - Algebra.norm (InfiniteAdeleRing K)
       (((c' * βu) * (c' * αu)⁻¹ : (L ⊗[K] InfiniteAdeleRing K)ˣ) : L ⊗[K] InfiniteAdeleRing K)) := by
     rw [hq]; exact (isUnit_iff_ne_zero.mpr hq0).map _

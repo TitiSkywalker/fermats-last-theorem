@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_Residual
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_residualGaloisRepOf_isIrreducible_iff
+module
+public import Definitions.Def_GaloisRep_Residual
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_residualGaloisRepOf_isIrreducible_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
 theorem WeierstrassCurve.residualGaloisRepOf_isIrreducible_iff (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime]

@@ -1,6 +1,11 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Theorems.Thm_NumberField_Idele_apply_eq_apply_partAt_mul_prod_apply_det_heckeGen_zpow_ord_of_mem_unitIdelesOutside
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Theorems.Thm_NumberField_Idele_apply_eq_apply_partAt_mul_prod_apply_det_heckeGen_zpow_ord_of_mem_unitIdelesOutside
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_integral_mul_indicator_unitIdelesOutside_mul_prod_translate_eq_mul_integral_mul_prod_tsum
 
 set_option autoImplicit false
@@ -73,7 +78,7 @@ theorem solution
     simp only [hU]
     congr 2
     ext v
-    simp [hL, Finset.mem_toList]
+    simp [hL]
   have hUm : MeasurableSet U := hUL ▸ PZ.measurableSet L hLS hLn
   set f : (AdeleRing (𝓞 K) K)ˣ → ℂ := fun z => ξ' z * Φ z with hf
   set ψ : HeightOneSpectrum (𝓞 K) → ℤ → ℂ := fun v e =>
@@ -99,7 +104,7 @@ theorem solution
       rw [hsplit, Units.val_mul, Units.coe_prod]
       simp only [Units.val_zpow_eq_zpow_val]
     rw [hsplitC]
-    simp only [hf, hψ, Finset.prod_mul_distrib]
+    simp only [hψ, Finset.prod_mul_distrib]
     ring
   rw [h2]
 

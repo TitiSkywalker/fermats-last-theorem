@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Theorems.Thm_AutomorphicForm_exists_chart_map_val_eq_smul_withDensity_of_gram_conjAe_of_neg
-import Theorems.Thm_MeasureTheory_lintegral_inv_sq_quadForm_shell_eq
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Theorems.Thm_AutomorphicForm_exists_chart_map_val_eq_smul_withDensity_of_gram_conjAe_of_neg
+public import Theorems.Thm_MeasureTheory_lintegral_inv_sq_quadForm_shell_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_twistedCentralizer_detShell_eq_of_gram_conjAe_of_neg
 
 set_option autoImplicit false
@@ -33,7 +38,7 @@ def ρr : TT ≃+* ℂ :=
   @AlgEquiv.toRingEquiv ℝ (ℂ ⊗[ℝ] ℝ) ℂ _ _ _ Algebra.TensorProduct.leftAlgebra _ (Algebra.TensorProduct.rid ℝ ℝ ℂ)
 
 theorem ρr_tmul (z : ℂ) (s : ℝ) : ρr (z ⊗ₜ s) = (s : ℂ) * z := by
-  simp [ρr, Algebra.TensorProduct.rid_tmul, Algebra.smul_def]
+  simp [ρr, Algebra.TensorProduct.rid_tmul]
 
 def ρrLin : TT →ₗ[ℝ] ℂ where
   toFun := ρr
@@ -85,7 +90,7 @@ theorem band_iff (e : TT) :
   constructor
   · rintro ⟨d, hd, rfl⟩
     rw [ρr_one_tmul]
-    exact ⟨Complex.ofReal_im d, by simpa using hd⟩
+    exact ⟨Complex.ofReal_im d, hd⟩
   · rintro ⟨him, hre⟩
     refine ⟨(ρr e).re, hre, ?_⟩
     apply ρr.injective

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import Theorems.Thm_AutomorphicForm_GL2Twisted_exists_isHaarMeasure_eq_smul_map_normSq_det_sq_inv
-import Theorems.Thm_AutomorphicForm_GL2Twisted_map_splitProductChart
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
+public import Theorems.Thm_AutomorphicForm_GL2Twisted_exists_isHaarMeasure_eq_smul_map_normSq_det_sq_inv
+public import Theorems.Thm_AutomorphicForm_GL2Twisted_map_splitProductChart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Twisted_exists_pos_forall_integral_eq_mul_setIntegral_iwasawaChart
 
 set_option autoImplicit false
@@ -66,7 +71,7 @@ def regSet : Set (Fin 2 → Fin 2 → ℂ) := {A | (Matrix.of A).det ≠ 0}
 theorem isOpen_regSet : IsOpen regSet := by
   have h : regSet = {A : Fin 2 → Fin 2 → ℂ | A 0 0 * A 1 1 - A 0 1 * A 1 0 ≠ 0} := by
     ext A
-    simp only [regSet, Set.mem_setOf_eq, det_of_apply]
+    simp only [regSet, det_of_apply]
   rw [h]
   exact isOpen_ne_fun (by fun_prop) continuous_const
 
@@ -93,8 +98,8 @@ theorem measurable_of_continuousOn_of_eq_one {X : Type*} [TopologicalSpace X] [M
   have h : P = D.piecewise P (fun _ => 1) := by
     funext x
     by_cases hx : x ∈ D
-    · simp [Set.piecewise, hx]
-    · simp [Set.piecewise, hx, hP1 x hx]
+    · simp [hx]
+    · simp [hx, hP1 x hx]
   rw [h]
   exact hPD.measurable_piecewise continuousOn_const hD.measurableSet
 
@@ -317,7 +322,7 @@ def Lset : Set (Fin 2 → Fin 2 → ℂ) := {m | m 0 0 * m 1 1 - m 0 1 * m 1 0 �
 
 theorem Lset_eq_regSet : Lset = regSet := by
   ext m
-  simp only [Lset, regSet, Set.mem_setOf_eq, det_of_apply]
+  simp only [Lset, regSet, det_of_apply]
 
 def chartGL (p : Fin 2 → Fin 2 → ℂ) : GL (Fin 2) ℂ :=
   if h : 0 < (p 1 0).re ∧ 0 < (p 1 0).im then
@@ -494,8 +499,7 @@ theorem isOpen_Qpos : IsOpen Qpos := by
 
 theorem Dwin_eq : Dwin = eqv ⁻¹' ((W₀ ×ˢ W₁) ×ˢ (Qpos ×ˢ (Set.univ : Set ℂ))) := by
   ext p
-  simp only [Dwin, Set.mem_setOf_eq, Set.mem_preimage, eqv_apply, Set.mem_prod, W₀, W₁, Qpos, Set.mem_univ,
-    and_true]
+  simp only [Dwin, Set.mem_setOf_eq, Set.mem_preimage, eqv_apply, Set.mem_prod, W₀, W₁, Qpos, Set.mem_univ]
   tauto
 
 theorem measurableSet_Dwin : MeasurableSet Dwin := by

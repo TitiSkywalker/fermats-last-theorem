@@ -1,5 +1,11 @@
-import Definitions.Def_ModularCurve_QAdicPlace
-import Definitions.Def_ModularCurve_ArithmeticGalois
+module
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

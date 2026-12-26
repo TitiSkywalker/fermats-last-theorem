@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2KernelCasimir
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2KernelCasimir
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_SlabL2_casimir_apply_eq_kernelCasimir_archChart
 
 set_option autoImplicit false
@@ -382,7 +388,7 @@ theorem fderiv3_chart_symm₂₃ {F : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hF : W
   rw [(hsc w u).fderiv, (hsc u w).fderiv] at h
   have h2 := congrArg (fun T : E33 →L[ℝ] ℂ => T v) h
   simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.zero_apply,
-    map_zero, zero_add, ContinuousLinearMap.flip_apply] at h2
+    map_zero, zero_add] at h2
   exact h2
 
 theorem casimir3_eq_neg_omega3T_chart {F : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hF : WhittakerBlock.IsArchSmooth3 F)
@@ -460,7 +466,7 @@ theorem casimir3_eq_neg_omega3T_chart {F : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (h
     rw [hev.deriv_eq, show (fun s : ℝ => g₂ (idE + s • stdE i j)) = g₂ ∘ (fun s : ℝ => idE + s • stdE i j) from rfl,
       (hg.comp_hasDerivAt_of_eq (0 : ℝ) hc (by simp)).deriv]
     simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply,
-      colDirL_apply, colDir_eq_mulE, mulE_idE_left, ← hD2]
+      colDirL_apply, colDir_eq_mulE, mulE_idE_left]
     abel
 
   have hL2 : ∀ (j k i j' : Fin 3) {m : E33}, m ∈ invLocus →
@@ -499,7 +505,7 @@ theorem casimir3_eq_neg_omega3T_chart {F : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (h
     have hg : HasFDerivAt h₂ _ idE := h1.add h2
     rw [leftDeriv_apply, hEq.fderiv_eq, hg.fderiv]
     simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply,
-      rowDirL_apply, rowDir_eq_mulE, mulE_idE_right, ← hD2]
+      rowDirL_apply, rowDir_eq_mulE, mulE_idE_right]
     abel
 
   show ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,

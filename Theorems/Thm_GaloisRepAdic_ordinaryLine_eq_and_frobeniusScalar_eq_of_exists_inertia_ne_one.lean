@@ -1,7 +1,12 @@
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_Residual
-import P2M.Util
-import P2M.Sol.S_GaloisRepAdic_ordinaryLine_eq_and_frobeniusScalar_eq_of_exists_inertia_ne_one
+module
+public import Definitions.Def_GaloisRep_LocalConditions
+public import P2M.Util
+public import P2M.Sol.S_GaloisRepAdic_ordinaryLine_eq_and_frobeniusScalar_eq_of_exists_inertia_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

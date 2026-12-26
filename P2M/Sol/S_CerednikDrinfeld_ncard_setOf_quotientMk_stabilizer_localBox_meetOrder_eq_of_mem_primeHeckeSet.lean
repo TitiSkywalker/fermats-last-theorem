@@ -1,20 +1,21 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
-import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_Matrix_GeneralLinearGroup_exists_forall_inv_mul_apply_mem_and_mul_inv_apply_mem_of_forall_conj_apply_mem
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_localBox_iff_generalLinearGroup_conj_mem_adicCompletionIntegers
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_localBox_eq_localBox_of_isMaximalOrder_of_le_of_not_dvd
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_natCard_adicCompletionIntegers_rat_quotient_span_natCast_eq_prime_pow_factorization
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
+public import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
+public import Theorems.Thm_Matrix_GeneralLinearGroup_exists_forall_inv_mul_apply_mem_and_mul_inv_apply_mem_of_forall_conj_apply_mem
+public import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
+public import Theorems.Thm_Submodule_localBox_inf
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_localBox_iff_generalLinearGroup_conj_mem_adicCompletionIntegers
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_localBox_eq_localBox_of_isMaximalOrder_of_le_of_not_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_ncard_setOf_quotientMk_stabilizer_localBox_meetOrder_eq_of_mem_primeHeckeSet
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
@@ -113,7 +114,7 @@ theorem finiteAdeleEvalAt_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : 
   | mem x hx' =>
     obtain ⟨z, hz, c, hc, rfl⟩ := hx'
     refine Submodule.subset_span ⟨z, hz, c v, hc v, ?_⟩
-    simp [Submodule.finiteAdeleEvalAt, Submodule.finiteAdeleEvalAlgHom_apply]
+    simp [Submodule.finiteAdeleEvalAlgHom_apply]
   | zero => rw [map_zero]; exact zero_mem _
   | add x₁ x₂ _ _ h₁ h₂ => rw [map_add]; exact add_mem h₁ h₂
   | smul m x₁ _ h₁ => rw [map_zsmul]; exact Submodule.smul_mem _ _ h₁
@@ -294,7 +295,7 @@ theorem IsInt.mul {y z : Matrix (Fin 2) (Fin 2) K} (hy : IsInt 𝒪 y) (hz : IsI
   exact add_mem (mul_mem (hy i 0) (hz 0 j)) (mul_mem (hy i 1) (hz 1 j))
 
 theorem IsInt.one : IsInt 𝒪 (1 : Matrix (Fin 2) (Fin 2) K) := by
-  intro i j; rw [Matrix.one_apply]; split_ifs <;> simp [one_mem, zero_mem]
+  intro i j; rw [Matrix.one_apply]; split_ifs <;> simp [zero_mem]
 
 theorem IsInt.smul {y : Matrix (Fin 2) (Fin 2) K} (hy : IsInt 𝒪 y) {c : K} (hc : c ∈ 𝒪) : IsInt 𝒪 (c • y) :=
   fun i j => by rw [Matrix.smul_apply, smul_eq_mul]; exact mul_mem hc (hy i j)
@@ -361,47 +362,47 @@ theorem Dm_inv (hϖ0 : ϖ ≠ 0) : (Dm ϖ)⁻¹ = Matrix.diagonal ![(1 : K), ϖ�
 theorem Dm'_inv (hϖ0 : ϖ ≠ 0) : (Dm' ϖ)⁻¹ = Matrix.diagonal ![ϖ⁻¹, (1 : K)] :=
   Matrix.inv_eq_right_inv (by rw [Dm', Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]; congr 1; ext i; fin_cases i <;> simp [hϖ0])
 
-theorem det_Dm (hϖ0 : ϖ ≠ 0) : (Dm ϖ).det = ϖ := by simp [Dm, Matrix.det_diagonal]
-theorem det_Dm' (hϖ0 : ϖ ≠ 0) : (Dm' ϖ).det = ϖ := by simp [Dm', Matrix.det_diagonal]
+theorem det_Dm (hϖ0 : ϖ ≠ 0) : (Dm ϖ).det = ϖ := by simp [Dm]
+theorem det_Dm' (hϖ0 : ϖ ≠ 0) : (Dm' ϖ).det = ϖ := by simp [Dm']
 
 theorem smul_Dm_inv (hϖ0 : ϖ ≠ 0) : ϖ • (Dm ϖ)⁻¹ = Dm' ϖ := by
-  rw [Dm_inv hϖ0, Dm']; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, hϖ0]
+  rw [Dm_inv hϖ0, Dm']; ext i j; fin_cases i <;> fin_cases j <;> simp [hϖ0]
 
 theorem Dm_inv_conj (hϖ0 : ϖ ≠ 0) (Y : Matrix (Fin 2) (Fin 2) K) :
     (Dm ϖ)⁻¹ * Y * Dm ϖ = !![Y 0 0, ϖ * Y 0 1; ϖ⁻¹ * Y 1 0, Y 1 1] := by
-  rw [Dm_inv hϖ0, Dm]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal, mul_comm, hϖ0]
+  rw [Dm_inv hϖ0, Dm]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm, hϖ0]
 
 theorem Dm'_inv_conj (hϖ0 : ϖ ≠ 0) (Y : Matrix (Fin 2) (Fin 2) K) :
     (Dm' ϖ)⁻¹ * Y * Dm' ϖ = !![Y 0 0, ϖ⁻¹ * Y 0 1; ϖ * Y 1 0, Y 1 1] := by
-  rw [Dm'_inv hϖ0, Dm']; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal, mul_comm, hϖ0]
+  rw [Dm'_inv hϖ0, Dm']; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm, hϖ0]
 
 theorem Dm_inv_mul_mul_Dm' (hϖ0 : ϖ ≠ 0) (k : Matrix (Fin 2) (Fin 2) K) :
     (Dm ϖ)⁻¹ * k * Dm' ϖ = !![ϖ * k 0 0, k 0 1; k 1 0, ϖ⁻¹ * k 1 1] := by
-  rw [Dm_inv hϖ0, Dm']; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal, mul_comm, hϖ0]
+  rw [Dm_inv hϖ0, Dm']; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm, hϖ0]
 
 theorem Dm'_inv_mul_mul_Dm (hϖ0 : ϖ ≠ 0) (k : Matrix (Fin 2) (Fin 2) K) :
     (Dm' ϖ)⁻¹ * k * Dm ϖ = !![ϖ⁻¹ * k 0 0, k 0 1; k 1 0, ϖ * k 1 1] := by
-  rw [Dm'_inv hϖ0, Dm]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal, mul_comm, hϖ0]
+  rw [Dm'_inv hϖ0, Dm]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm, hϖ0]
 
 theorem mul_Dm' (hϖ0 : ϖ ≠ 0) (k : Matrix (Fin 2) (Fin 2) K) : k * Dm' ϖ = !![ϖ * k 0 0, k 0 1; ϖ * k 1 0, k 1 1] := by
-  rw [Dm']; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal, mul_comm]
+  rw [Dm']; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm]
 
 theorem mul_Dm_inv (hϖ0 : ϖ ≠ 0) (k : Matrix (Fin 2) (Fin 2) K) : k * (Dm ϖ)⁻¹ = !![k 0 0, ϖ⁻¹ * k 0 1; k 1 0, ϖ⁻¹ * k 1 1] := by
-  rw [Dm_inv hϖ0]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal, mul_comm]
+  rw [Dm_inv hϖ0]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm]
 
 theorem Dm_mul (hϖ0 : ϖ ≠ 0) (k : Matrix (Fin 2) (Fin 2) K) : Dm ϖ * k = !![k 0 0, k 0 1; ϖ * k 1 0, ϖ * k 1 1] := by
-  rw [Dm]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal]
+  rw [Dm]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 def IsIw (𝒪 : ValuationSubring K) (ϖ : K) (y : Matrix (Fin 2) (Fin 2) K) : Prop := IsInt 𝒪 y ∧ ϖ⁻¹ * y 1 0 ∈ 𝒪
 
 theorem isIw_iff_isInt_and (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) {y : Matrix (Fin 2) (Fin 2) K} : IsIw 𝒪 ϖ y ↔ IsInt 𝒪 y ∧ IsInt 𝒪 ((Dm ϖ)⁻¹ * y * Dm ϖ) := by
   rw [IsIw, Dm_inv_conj hϖ0]
-  refine and_congr_right fun hy => ⟨fun h i j => ?_, fun h => by simpa using h 1 0⟩
+  refine and_congr_right fun hy => ⟨fun h i j => ?_, fun h => h 1 0⟩
   fin_cases i <;> fin_cases j
-  · simpa using hy 0 0
-  · simpa using mul_mem hϖ (hy 0 1)
-  · simpa using h
-  · simpa using hy 1 1
+  · exact hy 0 0
+  · exact mul_mem hϖ (hy 0 1)
+  · exact h
+  · exact hy 1 1
 
 theorem normalForm (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) (hmax : ∀ x : K, x ∈ 𝒪 → ¬ IsU 𝒪 x → ϖ⁻¹ * x ∈ 𝒪) (y : Matrix (Fin 2) (Fin 2) K) (hy : IsUnit y.det)
     (h1 : IsIw 𝒪 ϖ y) (h2 : IsIw 𝒪 ϖ (ϖ • y⁻¹))
@@ -426,7 +427,7 @@ theorem normalForm (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) (hmax : ∀ x : K, x �
   obtain ⟨c, hc1, hc2⟩ :=
     Matrix.GeneralLinearGroup.exists_forall_inv_mul_apply_mem_and_mul_inv_apply_mem_of_forall_conj_apply_mem 𝒪 G
       (fun M hM i j => by rw [hGcoe, hGinv]; exact hgconj M hM i j)
-  simp only [hGcoe, hGinv] at hc1 hc2
+  simp only [hGinv] at hc1 hc2
 
   have hc0 : (c : K) ≠ 0 := c.ne_zero
   have hk₀ : IsIntU 𝒪 ((c : K) • g) := by
@@ -443,7 +444,7 @@ theorem normalForm (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) (hmax : ∀ x : K, x �
   have ha : (c : K)⁻¹ * ϖ⁻¹ ∈ 𝒪 := by
     have hcol : ∀ i, y i 1 = (c : K)⁻¹ * ϖ⁻¹ * k₀ i 1 := by
       intro i; rw [hyeq, Matrix.smul_apply, smul_eq_mul, mul_Dm_inv hϖ0]
-      fin_cases i <;> simp [mul_assoc, mul_comm, mul_left_comm]
+      fin_cases i <;> simp [mul_assoc, mul_left_comm]
     rcases hk₀.exists_isU_col 1 with hu | hu
     · have := mul_mem (h1.1 0 1) hu.inv.mem
       rwa [hcol 0, mul_assoc, mul_inv_cancel₀ hu.ne_zero, mul_one] at this
@@ -487,19 +488,19 @@ theorem normalForm (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) (hmax : ∀ x : K, x �
     have hZint : IsInt 𝒪 Z := by
       rw [hZ, Dm_inv_mul_mul_Dm' hϖ0]
       intro i j; fin_cases i <;> fin_cases j
-      · simpa using mul_mem hϖ (hk.1 0 0)
-      · simpa using hk.1 0 1
-      · simpa using hk.1 1 0
+      · exact mul_mem hϖ (hk.1 0 0)
+      · exact hk.1 0 1
+      · exact hk.1 1 0
       · simpa using hdiv
     have hZinv : Z⁻¹ = (Dm' ϖ)⁻¹ * k⁻¹ * Dm ϖ := by
       rw [hZ, Matrix.mul_inv_rev, Matrix.mul_inv_rev, Matrix.nonsing_inv_nonsing_inv _ hDdet, mul_assoc]
     have hZinvint : IsInt 𝒪 Z⁻¹ := by
       rw [hZinv, Dm'_inv_mul_mul_Dm hϖ0, inv_fin_two k hk.2.1]
       intro i j; fin_cases i <;> fin_cases j
-      · simpa [mul_comm, mul_left_comm, mul_assoc] using mul_mem hdiv hkdet.inv.mem
-      · simpa using mul_mem hkdet.inv.mem (neg_mem (hk.1 0 1))
-      · simpa using mul_mem hkdet.inv.mem (neg_mem (hk.1 1 0))
-      · simpa [mul_comm, mul_left_comm] using mul_mem hϖ (mul_mem hkdet.inv.mem (hk.1 0 0))
+      · simpa [mul_comm, mul_assoc] using mul_mem hdiv hkdet.inv.mem
+      · exact mul_mem hkdet.inv.mem (neg_mem (hk.1 0 1))
+      · exact mul_mem hkdet.inv.mem (neg_mem (hk.1 1 0))
+      · simpa [mul_left_comm] using mul_mem hϖ (mul_mem hkdet.inv.mem (hk.1 0 0))
     have hZU : IsIntU 𝒪 Z := ⟨hZint, hZdet, hZinvint⟩
 
     have hyZ : y = Dm ϖ * Z := by rw [hZ, ← mul_assoc, ← mul_assoc, Matrix.mul_nonsing_inv _ hDdet, one_mul, hyk]
@@ -512,7 +513,7 @@ def IsB (𝒪 : ValuationSubring K) (ϖ : K) (z : Matrix (Fin 2) (Fin 2) K) : Pr
 
 def yRep (ϖ t : K) : Matrix (Fin 2) (Fin 2) K := !![ϖ, t; 0, 1]
 
-theorem det_yRep (hϖ0 : ϖ ≠ 0) (t : K) : (yRep ϖ t).det = ϖ := by simp [yRep, Matrix.det_fin_two]
+theorem det_yRep (hϖ0 : ϖ ≠ 0) (t : K) : (yRep ϖ t).det = ϖ := by simp [yRep]
 
 theorem yRep_inv (hϖ0 : ϖ ≠ 0) (t : K) : (yRep ϖ t)⁻¹ = !![ϖ⁻¹, -(ϖ⁻¹ * t); 0, 1] := by
   rw [inv_fin_two _ (by rw [det_yRep hϖ0]; exact hϖ0.isUnit), det_yRep hϖ0]
@@ -523,12 +524,12 @@ theorem yRep_eq (hϖ0 : ϖ ≠ 0) (t : K) : yRep ϖ t = !![1, t; 0, 1] * Dm' ϖ 
 
 theorem isIw_yRep (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) {t : K} (ht : t ∈ 𝒪) : IsIw 𝒪 ϖ (yRep ϖ t) := by
   refine ⟨fun i j => ?_, by simp [yRep]⟩
-  fin_cases i <;> fin_cases j <;> simp [yRep, hϖ, ht, one_mem, zero_mem]
+  fin_cases i <;> fin_cases j <;> simp [yRep, hϖ, ht, one_mem]
 
 theorem isIw_smul_yRep_inv (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) {t : K} (ht : t ∈ 𝒪) : IsIw 𝒪 ϖ (ϖ • (yRep ϖ t)⁻¹) := by
   rw [yRep_inv hϖ0]
   refine ⟨fun i j => ?_, by simp⟩
-  fin_cases i <;> fin_cases j <;> simp [hϖ0, hϖ, ht, neg_mem, one_mem, zero_mem]
+  fin_cases i <;> fin_cases j <;> simp [hϖ0, hϖ, ht, neg_mem, one_mem]
 
 theorem not_isIw_yRep_inv (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) (hϖu : ¬ IsU 𝒪 ϖ) (t : K) : ¬ IsIw 𝒪 ϖ (yRep ϖ t)⁻¹ := by
   rw [yRep_inv hϖ0]; intro h
@@ -544,12 +545,12 @@ theorem isInt_conj_yRep_Dm_iff (hϖ0 : ϖ ≠ 0) {t : K} (ht : t ∈ 𝒪) (Y : 
     IsInt 𝒪 ((Dm ϖ)⁻¹ * ((yRep ϖ t)⁻¹ * Y * yRep ϖ t) * Dm ϖ) ↔ IsInt 𝒪 Y := by
 
   have hU : IsIntU 𝒪 !![(1 : K), t; 0, 1] := by
-    refine ⟨fun i j => ?_, by simp [Matrix.det_fin_two], ?_⟩
-    · fin_cases i <;> fin_cases j <;> simp [ht, one_mem, zero_mem]
-    · rw [inv_fin_two _ (by simp [Matrix.det_fin_two])]
-      intro i j; fin_cases i <;> fin_cases j <;> simp [Matrix.det_fin_two, ht, neg_mem, one_mem, zero_mem]
+    refine ⟨fun i j => ?_, by simp, ?_⟩
+    · fin_cases i <;> fin_cases j <;> simp [ht, zero_mem]
+    · rw [inv_fin_two _ (by simp)]
+      intro i j; fin_cases i <;> fin_cases j <;> simp [Matrix.det_fin_two, ht, one_mem, zero_mem]
   have hyD : yRep ϖ t * Dm ϖ = ϖ • !![(1 : K), t; 0, 1] := by
-    rw [yRep, Dm]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal, mul_comm]
+    rw [yRep, Dm]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm]
   have e : (Dm ϖ)⁻¹ * ((yRep ϖ t)⁻¹ * Y * yRep ϖ t) * Dm ϖ = (!![(1 : K), t; 0, 1])⁻¹ * Y * !![(1 : K), t; 0, 1] := by
     have h1 : (Dm ϖ)⁻¹ * (yRep ϖ t)⁻¹ = (yRep ϖ t * Dm ϖ)⁻¹ := by rw [Matrix.mul_inv_rev]
     calc (Dm ϖ)⁻¹ * ((yRep ϖ t)⁻¹ * Y * yRep ϖ t) * Dm ϖ
@@ -564,27 +565,27 @@ theorem not_forall_isInt_conj_yRep_iff (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) (h�
     ¬ ∀ Y : Matrix (Fin 2) (Fin 2) K, IsInt 𝒪 ((yRep ϖ t)⁻¹ * Y * yRep ϖ t) ↔ IsInt 𝒪 ((Dm ϖ)⁻¹ * Y * Dm ϖ) := by
   intro h
   have h1 := (h !![(0 : K), 1; 0, 0]).mpr (by
-    rw [Dm_inv_conj hϖ0]; intro i j; fin_cases i <;> fin_cases j <;> simp [hϖ, one_mem, zero_mem])
+    rw [Dm_inv_conj hϖ0]; intro i j; fin_cases i <;> fin_cases j <;> simp [hϖ, one_mem])
   have := h1 0 1
   rw [yRep_inv hϖ0, yRep] at this
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at this
+  simp [Matrix.mul_apply] at this
   exact hϖu (isU_of_mem_of_inv_mem hϖ this hϖ0)
 
 theorem isB_conj_unipotent_iff (hϖ0 : ϖ ≠ 0) {s : K} (hs : s ∈ 𝒪) :
     IsB 𝒪 ϖ ((Dm' ϖ)⁻¹ * !![(1 : K), s; 0, 1] * Dm' ϖ) ↔ ϖ⁻¹ * s ∈ 𝒪 := by
   rw [Dm'_inv_conj hϖ0]
-  have hdet : (!![(1 : K), ϖ⁻¹ * s; (ϖ * 0 : K), 1]).det = 1 := by simp [Matrix.det_fin_two]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+  have hdet : (!![(1 : K), ϖ⁻¹ * s; (ϖ * 0 : K), 1]).det = 1 := by simp
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
     Matrix.cons_val_fin_one]
   constructor
-  · intro h; simpa using h.1.1 0 1
+  · intro h; exact h.1.1 0 1
   · intro h
     have hinv : (!![(1 : K), ϖ⁻¹ * s; ϖ * 0, 1])⁻¹ = !![(1 : K), -(ϖ⁻¹ * s); 0, 1] := by
       rw [inv_fin_two _ (by rw [hdet]; exact isUnit_one), hdet]; ext i j; fin_cases i <;> fin_cases j <;> simp
     refine ⟨⟨fun i j => ?_, by simp⟩, by rw [hdet]; exact isUnit_one, ?_⟩
-    · fin_cases i <;> fin_cases j <;> simp [h, one_mem, zero_mem]
+    · fin_cases i <;> fin_cases j <;> simp [h, zero_mem]
     · rw [hinv]; refine ⟨fun i j => ?_, by simp⟩
-      fin_cases i <;> fin_cases j <;> simp [h, neg_mem, one_mem, zero_mem]
+      fin_cases i <;> fin_cases j <;> simp [h, one_mem, zero_mem]
 
 theorem isB_yRep_inv_mul (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) {k : Matrix (Fin 2) (Fin 2) K} (hk : IsIntU 𝒪 k) (hk11 : IsU 𝒪 (k 1 1)) :
     IsB 𝒪 ϖ ((yRep ϖ (k 0 1 * (k 1 1)⁻¹))⁻¹ * (k * Dm' ϖ)) := by
@@ -594,9 +595,9 @@ theorem isB_yRep_inv_mul (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) {k : Matrix (Fin 
   have hkdet := hk.isU_det
   set k' : Matrix (Fin 2) (Fin 2) K := !![k 0 0 - t * k 1 0, 0; k 1 0, k 1 1] with hk'
   have hUk : !![(1 : K), -t; 0, 1] * k = k' := by
-    rw [hk']; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, ht, hk11.ne_zero] <;> ring
+    rw [hk']; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, ht, hk11.ne_zero] <;> ring
   have hk'det : k'.det = k.det := by
-    rw [← hUk, Matrix.det_mul]; simp [Matrix.det_fin_two]
+    rw [← hUk, Matrix.det_mul]; simp
   have hk'00 : IsU 𝒪 (k 0 0 - t * k 1 0) := by
 
     have e : (k 0 0 - t * k 1 0) = k.det * (k 1 1)⁻¹ := by
@@ -605,30 +606,30 @@ theorem isB_yRep_inv_mul (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) {k : Matrix (Fin 
   have hz : (yRep ϖ t)⁻¹ * (k * Dm' ϖ) = (Dm' ϖ)⁻¹ * k' * Dm' ϖ := by
     rw [yRep_eq hϖ0, Matrix.mul_inv_rev, ← hUk]
     have : (!![(1 : K), t; 0, 1])⁻¹ = !![(1 : K), -t; 0, 1] := by
-      rw [inv_fin_two _ (by simp [Matrix.det_fin_two])]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.det_fin_two]
+      rw [inv_fin_two _ (by simp)]; ext i j; fin_cases i <;> fin_cases j <;> simp
     rw [this]; simp only [mul_assoc]
   rw [hz]
   have hconj : (Dm' ϖ)⁻¹ * k' * Dm' ϖ = !![k 0 0 - t * k 1 0, 0; ϖ * k 1 0, k 1 1] := by
     rw [Dm'_inv_conj hϖ0, hk']; ext i j; fin_cases i <;> fin_cases j <;> simp
   have hdetZ : (!![k 0 0 - t * k 1 0, 0; ϖ * k 1 0, k 1 1]).det = k.det := by
-    rw [← hk'det, hk']; simp [Matrix.det_fin_two]
+    rw [← hk'det, hk']; simp
   rw [hconj]
-  refine ⟨⟨fun i j => ?_, by simpa using mul_mem hϖ (hk.1 1 0) |> fun h => by simpa [mul_comm, ← mul_assoc, hϖ0] using hk.1 1 0⟩,
+  refine ⟨⟨fun i j => ?_, mul_mem hϖ (hk.1 1 0) |> fun h => by simpa [mul_comm, ← mul_assoc, hϖ0] using hk.1 1 0⟩,
     by rw [hdetZ]; exact hk.2.1, ?_⟩
   · fin_cases i <;> fin_cases j
-    · simpa using hk'00.mem
-    · simp [zero_mem]
-    · simpa using mul_mem hϖ (hk.1 1 0)
-    · simpa using hk.1 1 1
+    · exact hk'00.mem
+    · simp
+    · exact mul_mem hϖ (hk.1 1 0)
+    · exact hk.1 1 1
   · rw [inv_fin_two _ (by rw [hdetZ]; exact hk.2.1), hdetZ]
     refine ⟨fun i j => ?_, ?_⟩
     · fin_cases i <;> fin_cases j
-      · simpa using mul_mem hkdet.inv.mem (hk.1 1 1)
-      · simp [zero_mem]
-      · simpa using mul_mem hkdet.inv.mem (neg_mem (mul_mem hϖ (hk.1 1 0)))
-      · simpa using mul_mem hkdet.inv.mem hk'00.mem
+      · exact mul_mem hkdet.inv.mem (hk.1 1 1)
+      · simp
+      · exact mul_mem hkdet.inv.mem (neg_mem (mul_mem hϖ (hk.1 1 0)))
+      · exact mul_mem hkdet.inv.mem hk'00.mem
     · simp only [Matrix.smul_apply, smul_eq_mul, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_zero,
-        Matrix.empty_val', Matrix.cons_val_fin_one]
+        Matrix.cons_val_fin_one]
       have : ϖ⁻¹ * (k.det⁻¹ * -(ϖ * k 1 0)) = -(k.det⁻¹ * k 1 0) := by field_simp
       rw [this]; exact neg_mem (mul_mem hkdet.inv.mem (hk.1 1 0))
 
@@ -638,37 +639,37 @@ theorem IsIntU.mul' {y z : Matrix (Fin 2) (Fin 2) K} (hy : IsIntU 𝒪 y) (hz : 
 
 theorem IsIntU.inv' {y : Matrix (Fin 2) (Fin 2) K} (hy : IsIntU 𝒪 y) : IsIntU 𝒪 y⁻¹ := by
   refine ⟨hy.2.2, ?_, by rw [Matrix.nonsing_inv_nonsing_inv _ hy.2.1]; exact hy.1⟩
-  rw [Matrix.det_nonsing_inv, Ring.inverse_eq_inv']; exact hy.2.1.ne_zero.isUnit.inv |> fun h => by simpa using h
+  rw [Matrix.det_nonsing_inv, Ring.inverse_eq_inv']; exact hy.2.1.ne_zero.isUnit.inv |> fun h => h
 
 theorem isIntU_upper {s : K} (hs : s ∈ 𝒪) : IsIntU 𝒪 !![(1 : K), s; 0, 1] := by
-  refine ⟨fun i j => ?_, by simp [Matrix.det_fin_two], ?_⟩
-  · fin_cases i <;> fin_cases j <;> simp [hs, one_mem, zero_mem]
-  · rw [inv_fin_two _ (by simp [Matrix.det_fin_two])]
-    intro i j; fin_cases i <;> fin_cases j <;> simp [Matrix.det_fin_two, hs, neg_mem, one_mem, zero_mem]
+  refine ⟨fun i j => ?_, by simp, ?_⟩
+  · fin_cases i <;> fin_cases j <;> simp [hs, one_mem]
+  · rw [inv_fin_two _ (by simp)]
+    intro i j; fin_cases i <;> fin_cases j <;> simp [Matrix.det_fin_two, hs, one_mem, zero_mem]
 
 theorem isIntU_lower {s : K} (hs : s ∈ 𝒪) : IsIntU 𝒪 !![(1 : K), 0; s, 1] := by
-  refine ⟨fun i j => ?_, by simp [Matrix.det_fin_two], ?_⟩
-  · fin_cases i <;> fin_cases j <;> simp [hs, one_mem, zero_mem]
-  · rw [inv_fin_two _ (by simp [Matrix.det_fin_two])]
-    intro i j; fin_cases i <;> fin_cases j <;> simp [Matrix.det_fin_two, hs, neg_mem, one_mem, zero_mem]
+  refine ⟨fun i j => ?_, by simp, ?_⟩
+  · fin_cases i <;> fin_cases j <;> simp [hs, one_mem]
+  · rw [inv_fin_two _ (by simp)]
+    intro i j; fin_cases i <;> fin_cases j <;> simp [hs, neg_mem, one_mem, zero_mem]
 
 theorem isIntU_diag {a d : K} (ha : IsU 𝒪 a) (hd : IsU 𝒪 d) : IsIntU 𝒪 (Matrix.diagonal ![a, d]) := by
   refine ⟨fun i j => ?_, ?_, ?_⟩
-  · fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, ha.mem, hd.mem, zero_mem]
+  · fin_cases i <;> fin_cases j <;> simp [ha.mem, hd.mem, zero_mem]
   · rw [Matrix.det_diagonal]; simpa using (ha.ne_zero.isUnit.mul hd.ne_zero.isUnit)
   · rw [show (Matrix.diagonal ![a, d])⁻¹ = Matrix.diagonal ![a⁻¹, d⁻¹] from
       Matrix.inv_eq_right_inv (by rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]; congr 1; ext i; fin_cases i <;> simp [ha.ne_zero, hd.ne_zero])]
-    intro i j; fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, ha.inv.mem, hd.inv.mem, zero_mem]
+    intro i j; fin_cases i <;> fin_cases j <;> simp [ha.inv.mem, hd.inv.mem, zero_mem]
 
 theorem isIntU_swap : IsIntU 𝒪 !![(0 : K), 1; 1, 0] := by
-  have hdet : (!![(0 : K), 1; 1, 0]).det = -1 := by simp [Matrix.det_fin_two]
+  have hdet : (!![(0 : K), 1; 1, 0]).det = -1 := by simp
   refine ⟨fun i j => ?_, by rw [hdet]; exact isUnit_one.neg, ?_⟩
   · fin_cases i <;> fin_cases j <;> simp [one_mem, zero_mem]
   · rw [inv_fin_two _ (by rw [hdet]; exact isUnit_one.neg), hdet]
-    intro i j; fin_cases i <;> fin_cases j <;> simp [one_mem, zero_mem]
+    intro i j; fin_cases i <;> fin_cases j <;> simp [one_mem]
 
 theorem swap_mul_swap : !![(0 : K), 1; 1, 0] * !![(0 : K), 1; 1, 0] = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem snf_of_isU00 (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) (hmax : ∀ x : K, x ∈ 𝒪 → ¬ IsU 𝒪 x → ϖ⁻¹ * x ∈ 𝒪)
     (m : Matrix (Fin 2) (Fin 2) K) (hmdet : IsUnit m.det)
@@ -688,7 +689,7 @@ theorem snf_of_isU00 (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) (hmax : ∀ x : K, x 
     ext i j
     rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two, Fin.sum_univ_two]
     fin_cases i <;> fin_cases j <;>
-      simp [hL, hRt, Matrix.diagonal, ← ha, hd] <;> (try field_simp [h00.ne_zero]) <;> (try ring)
+      simp [hL, hRt, ← ha, hd] <;> (try field_simp [h00.ne_zero]) <;> (try ring)
 
   have hdu : ¬ IsU 𝒪 d := by
     intro hdu
@@ -705,7 +706,7 @@ theorem snf_of_isU00 (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) (hmax : ∀ x : K, x 
       rw [Matrix.mul_inv_rev, Matrix.mul_inv_rev, Matrix.mul_smul, Matrix.smul_mul, mul_assoc]
     rw [e, hLmR, show (Matrix.diagonal ![a, d])⁻¹ = Matrix.diagonal ![a⁻¹, d⁻¹] from
       Matrix.inv_eq_right_inv (by rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]; congr 1; ext i; fin_cases i <;> simp [h00.ne_zero, hd0])] at hint
-    simpa [Matrix.diagonal] using hint 1 1
+    simpa using hint 1 1
   have hu : IsU 𝒪 (ϖ⁻¹ * d) :=
     isU_of_mem_of_inv_mem (hmax d hdO hdu) (by rw [_root_.mul_inv_rev, inv_inv, mul_comm]; exact hϖd) (mul_ne_zero (inv_ne_zero hϖ0) hd0)
 
@@ -917,7 +918,7 @@ private theorem _root_.F3LOC.mem_stabilizer_iff (u : (Dv)ˣ) :
       have : (1 : Dv) ∈ u • ((Sv : AddSubgroup (Dv)) : Set (Dv)) := by rw [h]; exact HeckeLocal.one_mem_localBox hS v
       obtain ⟨s, hs, hs1⟩ := this
       have : s = ((u⁻¹ : (Dv)ˣ) : Dv) := by
-        simp only [Units.smul_def, smul_eq_mul] at hs1
+        simp only [smul_eq_mul] at hs1
         calc s = ((u⁻¹ : (Dv)ˣ) : Dv) * ((u : Dv) * s) := by rw [← mul_assoc, Units.inv_mul, one_mul]
           _ = _ := by rw [hs1, mul_one]
       rw [← this]; exact hs
@@ -925,10 +926,10 @@ private theorem _root_.F3LOC.mem_stabilizer_iff (u : (Dv)ˣ) :
   · rintro ⟨h1, h2⟩
     apply Set.Subset.antisymm
     · rintro _ ⟨s, hs, rfl⟩
-      simp only [Units.smul_def, smul_eq_mul]; exact HeckeLocal.localBox_mul_mem hS v h1 hs
+      simp only [Units.smul_def]; exact HeckeLocal.localBox_mul_mem hS v h1 hs
     · intro s hs
       refine ⟨((u⁻¹ : (Dv)ˣ) : Dv) * s, HeckeLocal.localBox_mul_mem hS v h2 hs, ?_⟩
-      simp only [Units.smul_def, smul_eq_mul]; rw [← mul_assoc, Units.mul_inv, one_mul]
+      simp only [smul_eq_mul]; rw [← mul_assoc, Units.mul_inv, one_mul]
 
 p2m_export "F3LOC" "mem_stabilizer_iff"
 include hR hq0 hq hRv hR'v hP in
@@ -1041,7 +1042,7 @@ theorem local_clauses_of_mem_primeHeckeSet {R : Submodule ℤ ℍ[ℚ, a, b]} (h
     by_cases hw : w = v
     · subst hw; exact hv
     · have := (Submodule.mem_localBoxUnits_iff _ _ _).mp (hunit w hw)
-      simpa [Units.coe_map_inv] using this.2
+      simpa using this.2
   · intro hv; apply h4; intro w
     rw [map_smul]
     by_cases hw : w = v
@@ -1049,7 +1050,7 @@ theorem local_clauses_of_mem_primeHeckeSet {R : Submodule ℤ ℍ[ℚ, a, b]} (h
     · have hu := (Submodule.mem_localBoxUnits_iff _ _ _).mp (hunit w hw)
       have hqw : algebraMap ℚ (w.adicCompletion ℚ) ((q : ℚ)⁻¹) ∈ w.adicCompletionIntegers ℚ :=
         Nat.inv_natCast_mem_adicCompletionIntegers_of_not_mem_placesOf hq.ne_zero (huniq w hw)
-      have := GOODEQ.smul_mem_localBox w hqw (by simpa [Units.coe_map] using hu.1)
+      have := GOODEQ.smul_mem_localBox w hqw (by simpa using hu.1)
       exact this
 
 theorem main {q' : ℕ} (hq' : q'.Prime) (hB : IsDefiniteRamifiedExactlyAt a b q')
@@ -1138,7 +1139,7 @@ theorem main {q' : ℕ} (hq' : q'.Prime) (hB : IsDefiniteRamifiedExactlyAt a b q
       show (Dm' ((q : ℕ) : Kv))⁻¹ * (!![(1 : Kv), (s : Kv); 0, 1])⁻¹ * (!![(1 : Kv), (t : Kv); 0, 1] * Dm' ((q : ℕ) : Kv))
         = (Dm' ((q : ℕ) : Kv))⁻¹ * ((!![(1 : Kv), (s : Kv); 0, 1])⁻¹ * !![(1 : Kv), (t : Kv); 0, 1]) * Dm' ((q : ℕ) : Kv) by simp only [mul_assoc],
       show (!![(1 : Kv), (s : Kv); 0, 1])⁻¹ * !![(1 : Kv), (t : Kv); 0, 1] = !![(1 : Kv), (t : Kv) - (s : Kv); 0, 1] by
-        rw [inv_fin_two _ (by simp [Matrix.det_fin_two])]; ext i j : 1; fin_cases i <;> fin_cases j <;> simp [Matrix.det_fin_two, Matrix.mul_apply] <;> ring]
+        rw [inv_fin_two _ (by simp)]; ext i j : 1; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring]
     exact isB_conj_unipotent_iff hϖ0 (sub_mem t.2 s.2)
 
   have hclause_i := clause_i_iff v φ hP hφ hRo n q hϖ0 hϖO hRv hR'v

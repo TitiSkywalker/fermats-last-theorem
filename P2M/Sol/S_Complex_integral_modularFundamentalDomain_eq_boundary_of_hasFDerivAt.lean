@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt
 
 open MeasureTheory Set Filter Topology
@@ -40,7 +46,7 @@ lemma h_pos {x : ℝ} (hx : |x| ≤ 1 / 2) : 0 < h x := lt_of_lt_of_le sqrt3_pos
 lemma h_le_one (x : ℝ) : h x ≤ 1 := by
   unfold h
   rw [Real.sqrt_le_left zero_le_one]
-  nlinarith [sq_nonneg x]
+  linarith [sq_nonneg x]
 
 lemma mem_D_iff {x y : ℝ} : (⟨x, y⟩ : ℂ) ∈ D ↔ |x| ≤ 1 / 2 ∧ h x ≤ y := by
   simp only [D, mem_setOf_eq, Complex.norm_def, Complex.normSq_mk, Real.one_le_sqrt]
@@ -49,20 +55,20 @@ lemma mem_D_iff {x y : ℝ} : (⟨x, y⟩ : ℂ) ∈ D ↔ |x| ≤ 1 / 2 ∧ h x
     refine ⟨hx, ?_⟩
     unfold h
     rw [Real.sqrt_le_iff]
-    exact ⟨hy.le, by nlinarith⟩
+    exact ⟨hy.le, by linarith⟩
   · rintro ⟨hx, hy⟩
     have hpos := h_pos hx
     have hy' := hy
     unfold h at hy'
     rw [Real.sqrt_le_iff] at hy'
-    exact ⟨hx, by nlinarith [hy'.2], lt_of_lt_of_le hpos hy⟩
+    exact ⟨hx, by linarith [hy'.2], lt_of_lt_of_le hpos hy⟩
 
 lemma mk_mem_D {x y : ℝ} (hx : |x| ≤ 1 / 2) (hy : h x ≤ y) : (⟨x, y⟩ : ℂ) ∈ D :=
   mem_D_iff.mpr ⟨hx, hy⟩
 
 lemma preimage_D : (measurableEquivRealProd.symm : ℝ × ℝ → ℂ) ⁻¹' D = T := by
   ext ⟨x, y⟩
-  simp only [mem_preimage, measurableEquivRealProd_symm_apply, T, mem_setOf_eq]
+  simp only [mem_preimage, measurableEquivRealProd_symm_apply, T]
   exact mem_D_iff
 
 lemma isClosed_T : IsClosed T := by
@@ -160,8 +166,7 @@ lemma hasDerivAt_vert {x y : ℝ} (hz : (⟨x, y⟩ : ℂ) ∈ U)
 lemma hasDerivAt_horiz {x y : ℝ} (hz : (⟨x, y⟩ : ℂ) ∈ U)
     (hd : ∀ z ∈ U, HasFDerivAt Φ (Φ' z) z) :
     HasDerivAt (fun t : ℝ => Φ ⟨t, y⟩) (Φ' ⟨x, y⟩ 1) x := by
-  have h1 : HasDerivAt (fun t : ℝ => (t : ℂ) + (y : ℂ) * I) 1 x := by
-    simpa using (Complex.ofRealCLM.hasDerivAt (x := x)).add_const ((y : ℂ) * I)
+  have h1 : HasDerivAt (fun t : ℝ => (t : ℂ) + (y : ℂ) * I) 1 x := (Complex.ofRealCLM.hasDerivAt (x := x)).add_const ((y : ℂ) * I)
   have h2 : (fun t : ℝ => Φ ⟨t, y⟩) = Φ ∘ fun t : ℝ => (t : ℂ) + (y : ℂ) * I := by
     ext t; simp [mk_eq]
   rw [h2]
@@ -268,14 +273,14 @@ lemma h_le_iff {x y : ℝ} (hy : 0 ≤ y) : h x ≤ y ↔ r y ≤ |x| := by
 lemma slice_of_one_le {y : ℝ} (hy : 1 ≤ y) :
     {x : ℝ | |x| ≤ 1 / 2 ∧ h x ≤ y} = Icc (-(1 / 2)) (1 / 2) := by
   ext x
-  simp only [mem_setOf_eq, mem_Icc, abs_le]
+  simp only [mem_Icc, abs_le]
   exact ⟨fun h => h.1, fun h => ⟨h, (h_le_one x).trans hy⟩⟩
 
 lemma slice_of_lt_one {y : ℝ} (hy0 : 0 ≤ y) (hy : y < 1) :
     {x : ℝ | |x| ≤ 1 / 2 ∧ h x ≤ y} = Icc (-(1 / 2)) (-r y) ∪ Icc (r y) (1 / 2) := by
   have hr := r_pos hy0 hy
   ext x
-  simp only [mem_setOf_eq, mem_union, mem_Icc, h_le_iff hy0, abs_le, le_abs']
+  simp only [mem_setOf_eq, mem_union, h_le_iff hy0, abs_le, le_abs']
   constructor
   · rintro ⟨⟨h1, h2⟩, h3 | h3⟩
     · exact Or.inl ⟨h1, h3⟩

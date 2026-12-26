@@ -1,19 +1,15 @@
-import Theorems.Thm_Ihara_exists_pow_prime_pow_eq_one_of_sl2_stem
-import Definitions.Def_SchurMultiplierTrivial
-import Mathlib.GroupTheory.Transfer
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Tactic.Group
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.Data.Int.GCD
-import P2M.Util
+module
+public import Theorems.Thm_Ihara_exists_pow_prime_pow_eq_one_of_sl2_stem
+public import Definitions.Def_SchurMultiplierTrivial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_prime
 
 set_option Elab.async false
+set_option Elab.async true
 
 section Inl_P2B_TransferSubgroup
 
@@ -57,7 +53,7 @@ private lemma det_GL_two_surjective :
   have hmul : ∀ x y : F, !![x, 0; 0, 1] * !![y, 0; 0, 1] = !![x * y, 0; 0, 1] := by
     intro x y
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   have hone : (1 : Matrix (Fin 2) (Fin 2) F) = !![1, 0; 0, 1] := by
     ext i j
     fin_cases i <;> fin_cases j <;> simp

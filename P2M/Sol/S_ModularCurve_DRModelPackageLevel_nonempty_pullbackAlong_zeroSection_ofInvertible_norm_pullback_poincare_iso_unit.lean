@@ -1,21 +1,17 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_existsUnique_pullback_map_eq_of_isIntegrallyClosed_stalk
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_normModule_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_normModule_unit_iso
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_ModulesRigidify
-import Definitions.Def_AlgebraicGeometry_RigidifiedLineBundleOfInvertible
-import Definitions.Def_AlgebraicGeometry_ModulesNormModule
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_existsUnique_pullback_map_eq_of_isIntegrallyClosed_stalk
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_normModule_iso
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_normModule_unit_iso
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_nonempty_pullbackAlong_zeroSection_ofInvertible_norm_pullback_poincare_iso_unit
 attribute [-instance] TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add PresheafOfModules.pushforwardCongr_inv_app_app_apply PresheafOfModules.pushforwardNatTrans_app_app_apply PresheafOfModules.pushforwardCongr_hom_app_app_apply AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0 TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app TwoChartCech.Mumford.dK_apply TwoChartCech.Mumford.ι0_apply TwoChartCech.Mumford.ι1_apply TwoChartCech.KerCoprod.dK_apply TwoChartCech.KerCoprod.ι1_apply TwoChartCech.KerCoprod.ι0_apply AlgebraicGeometry.Scheme.Modules.toUnitSection_ofUnitSection AlgebraicGeometry.Scheme.Modules.pullbackSection_def AlgebraicGeometry.Scheme.Modules.ofUnitSection_toUnitSection AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_ofRelEffDivisor AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_I
@@ -139,7 +135,7 @@ theorem isLocalization_ratLocalizedAt (p : ℕ) [hp : Fact p.Prime] :
       intro h
       have : s = 0 := by exact_mod_cast h
       subst this
-      simp [Nat.coprime_zero_left, hp.out.ne_one] at hs
+      simp [hp.out.ne_one] at hs
     have hmem : ((s : ℚ)⁻¹) ∈ GaloisRep.ratLocalizedAt p := by
       show ((s : ℚ)⁻¹).den.Coprime p
       rw [Rat.inv_intCast_den, if_neg (by exact_mod_cast hs0)]
@@ -150,7 +146,7 @@ theorem isLocalization_ratLocalizedAt (p : ℕ) [hp : Fact p.Prime] :
   ·
     intro z
     have hz : (z : ℚ).den.Coprime p := z.2
-    refine ⟨⟨(z : ℚ).num, ⟨((z : ℚ).den : ℤ), (hcomp _).mpr (by simpa using hz)⟩⟩, Subtype.ext ?_⟩
+    refine ⟨⟨(z : ℚ).num, ⟨((z : ℚ).den : ℤ), (hcomp _).mpr (hz)⟩⟩, Subtype.ext ?_⟩
     show (z : ℚ) * ((algebraMap ℤ (GaloisRep.ratLocalizedAt p) ((z : ℚ).den : ℤ) : GaloisRep.ratLocalizedAt p) : ℚ) =
       ((algebraMap ℤ (GaloisRep.ratLocalizedAt p) (z : ℚ).num : GaloisRep.ratLocalizedAt p) : ℚ)
     rw [hcoe, hcoe, Int.cast_natCast, Rat.mul_den_eq_num]
@@ -268,7 +264,7 @@ theorem nonempty_iso_unit_of_slice
   have φV : Nonempty ((Scheme.Modules.pullback V.ι).obj ((Scheme.Modules.pullback (ZeroSectionTriv.sliceAt (c := (toBase N₀ p)) D.toBase D.zeroSection D.zeroSection_toBase)).obj (Nm (curveChange π₂.1 π₂.2 D.toBase) ((Scheme.Modules.pullback (curveChange π₁.1 π₁.2 D.toBase)).obj hD.poincare.L))) ≅
       (Scheme.Modules.pullback V.ι).obj (𝟙_ (X N₀ p).Modules)) :=
     ⟨pbComp _ _ _ ≪≫ pbCongr hcomm'.symm _ ≪≫ (pbComp _ _ _).symm ≪≫ (Scheme.Modules.pullback _).mapIso e₁ ≪≫ e₂ ≪≫
-      (by exact e₅) ≪≫ (Scheme.Modules.pullbackUnitIso V.ι).symm⟩
+      (e₅) ≪≫ (Scheme.Modules.pullbackUnitIso V.ι).symm⟩
 
   haveI : IsLocallyNoetherian (X N₀ p) := by
     haveI := isNoetherianRing_R p

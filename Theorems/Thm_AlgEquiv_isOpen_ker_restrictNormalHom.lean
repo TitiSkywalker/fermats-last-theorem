@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AlgEquiv_isOpen_ker_restrictNormalHom
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AlgEquiv_isOpen_ker_restrictNormalHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AlgEquiv.isOpen_ker_restrictNormalHom (K L : Type*) [Field K] [Field L] [Algebra K L]
     (E : Type*) [Field E] [Algebra K E] [Algebra E L] [IsScalarTower K E L] [Normal K E]

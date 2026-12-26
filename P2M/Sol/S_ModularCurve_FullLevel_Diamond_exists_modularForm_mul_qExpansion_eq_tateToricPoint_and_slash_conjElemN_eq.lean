@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Theorems.Thm_ModularCurve_exists_modularForm_gamma1_inf_gamma0_mul_qExpansion_eq_tateToricPoint_fst_and_slash_conjElemN_eq
-import Theorems.Thm_ModularCurve_exists_modularForm_gamma1_inf_gamma0_mul_weight_three_qExpansion_eq_tateToricPoint_and_slash_conjElemN_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Theorems.Thm_ModularCurve_exists_modularForm_gamma1_inf_gamma0_mul_qExpansion_eq_tateToricPoint_fst_and_slash_conjElemN_eq
+public import Theorems.Thm_ModularCurve_exists_modularForm_gamma1_inf_gamma0_mul_weight_three_qExpansion_eq_tateToricPoint_and_slash_conjElemN_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_exists_modularForm_mul_qExpansion_eq_tateToricPoint_and_slash_conjElemN_eq
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -129,7 +134,7 @@ theorem gammaH_le_gamma1_inf_gamma0 (M ℓ m : ℕ) (hℓ : ℓ ∣ M) (hm : m �
     have h1 := hH hAH
     rw [MonoidHom.mem_ker] at h1
     have h2 := congrArg (fun u : (ZMod ℓ)ˣ => (u : ZMod ℓ)) h1
-    simp only [ZMod.unitsMap_val, Units.val_one, CohCarrier.val_gamma0Units] at h2
+    simp only [ZMod.unitsMap_val, Units.val_one] at h2
     change ZMod.cast ((((A : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℤ) : ZMod M)) = (1 : ZMod ℓ) at h2
     rwa [ZMod.cast_intCast hℓ] at h2
   have ha : (((A : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℤ) : ZMod ℓ) = 1 := by
@@ -164,9 +169,9 @@ def Dr : GL (Fin 2) ℝ :=
 theorem Dr_mul_conjElem (γ : SL(2, ℤ)) :
     Dr m * ModularCurve.FullLevel.conjElemN m γ = (γ : GL (Fin 2) ℝ) * Dr m := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe, conjElemN_coe]
+  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, mul_div_assoc', mul_div_cancel_left₀ _ (mne m), mul_comm]
+    simp [Matrix.mul_apply, mul_div_assoc', mul_div_cancel_left₀ _ (mne m), mul_comm]
 
 theorem conjElemN_eq (γ : SL(2, ℤ)) :
     ModularCurve.FullLevel.conjElemN m γ = (Dr m)⁻¹ * (γ : GL (Fin 2) ℝ) * Dr m := by

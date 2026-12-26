@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_etale_isIdempotentElem_finite_away_forall_liesOver_notMem
 
 set_option autoImplicit false
@@ -93,7 +99,7 @@ theorem finite_quot_join (A : Type*) [CommRing A] [Algebra A T] {e f : T}
     Submodule.liftQ ((Ideal.span {compl f}).restrictScalars A)
       (((Ideal.Quotient.mkₐ A J).toLinearMap).comp (LinearMap.mulRight A (f * (1 - e))))
       (fun y hy => by
-        simp only [LinearMap.mem_ker, LinearMap.comp_apply, LinearMap.mulRight_apply, AlgHom.toLinearMap_apply,
+        simp only [LinearMap.mem_ker, LinearMap.mulRight_apply, AlgHom.toLinearMap_apply,
           Ideal.Quotient.mkₐ_eq_mk]
         exact hwd2 y hy)
   let φ : (T ⧸ Ideal.span {compl e}) × (T ⧸ Ideal.span {compl f}) →ₗ[A] (T ⧸ J) := φ₁.coprod φ₂

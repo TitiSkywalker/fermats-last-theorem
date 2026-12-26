@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isGalois_functionField_of_quotient_of_finite
 
 set_option autoImplicit false
@@ -46,7 +52,7 @@ lemma ffPull_id : ffPull (𝟙 C) rfl = 𝟙 C.functionField := by
   apply TopCat.Presheaf.stalk_hom_ext
   intro U hU
   rw [germ_ffPull (𝟙 C) rfl U hU (show genericPoint C ∈ U from hU)]
-  simp only [Scheme.Hom.id_app, Category.comp_id]
+  simp only [Category.comp_id]
   erw [Category.id_comp]
   rfl
 

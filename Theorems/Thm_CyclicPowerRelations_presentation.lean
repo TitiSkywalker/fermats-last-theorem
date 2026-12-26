@@ -1,9 +1,14 @@
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.RingTheory.Ideal.Maps
-import P2M.Util
-import P2M.Sol.S_CyclicPowerRelations_presentation
+module
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.RingTheory.Ideal.Maps
+public import P2M.Util
+public import P2M.Sol.S_CyclicPowerRelations_presentation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v
 

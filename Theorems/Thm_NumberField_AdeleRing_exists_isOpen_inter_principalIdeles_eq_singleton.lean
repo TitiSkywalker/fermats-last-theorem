@@ -1,6 +1,12 @@
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
-import P2M.Sol.S_NumberField_AdeleRing_exists_isOpen_inter_principalIdeles_eq_singleton
+module
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdeleRing_exists_isOpen_inter_principalIdeles_eq_singleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_exists_torusPt_residue_toricLift_and_torusFibre_injective
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ theorem exists_eq_torusPt (y : SchemeHomOver (𝟙 (Spec (CommRingCat.of κ))) (
     { (Spec.preimage y.1).hom with
       commutes' := fun c => by
         have := congrArg (fun g => (CommRingCat.Hom.hom g) c) hcomp
-        simpa using this }
+        exact this }
   refine ⟨ψ, Subtype.ext ?_⟩
   change y.1 = Spec.map (CommRingCat.ofHom ψ.toRingHom)
   rw [← hy]
@@ -61,7 +66,7 @@ def charRed (χ : muCoord ↥A t m →ₐ[↥A] ↥A) : Multiplicative (Fin t �
 
 theorem charRed_apply (χ : muCoord ↥A t m →ₐ[↥A] ↥A) (v : Fin t → ZMod m) :
     charRed A χ (Multiplicative.ofAdd v) = residue ↥A (χ (AddMonoidAlgebra.single v 1)) := by
-  simp [charRed, AddMonoidAlgebra.of_apply]
+  simp [charRed]
 
 def chiRes (χ : muCoord ↥A t m →ₐ[↥A] ↥A) :
     muCoord (ResidueField ↥A) t m →ₐ[ResidueField ↥A] ResidueField ↥A :=

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
 set_option autoImplicit false
 universe u
@@ -34,7 +39,7 @@ theorem solution
   have hunit : IsUnit (algebraMap S Sₚ f) := IsLocalization.map_units Sₚ (⟨f, hf⟩ : p.primeCompl)
   letI : Algebra Sf Sₚ := (IsLocalization.Away.lift f hunit).toAlgebra
   haveI : IsScalarTower S Sf Sₚ := IsScalarTower.of_algebraMap_eq fun s => by
-    simp [RingHom.algebraMap_toAlgebra, IsLocalization.Away.lift_eq]
+    simp [RingHom.algebraMap_toAlgebra]
   have hle : Submonoid.powers f ≤ p.primeCompl := by
     rintro _ ⟨k, rfl⟩
     exact fun h => hf (hp.mem_of_pow_mem k h)

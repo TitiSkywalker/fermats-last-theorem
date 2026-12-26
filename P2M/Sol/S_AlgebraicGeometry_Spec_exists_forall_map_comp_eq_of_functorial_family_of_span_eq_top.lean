@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Spec_exists_forall_map_comp_eq_of_functorial_family_of_span_eq_top
 
 set_option autoImplicit false
@@ -86,7 +92,7 @@ theorem solution
     obtain ⟨r, hrR⟩ := j
     let χ : Localization.Away ((RingHom.id S) r) →+* Localization.Away (ψ r) :=
       IsLocalization.Away.lift ((RingHom.id S) r) (g := (algebraMap S' (Localization.Away (ψ r))).comp ψ)
-        (by simpa using IsLocalization.Away.algebraMap_isUnit (S := Localization.Away (ψ r)) (ψ r))
+        (IsLocalization.Away.algebraMap_isUnit (S := Localization.Away (ψ r)) (ψ r))
     have hχ : χ.comp (algebraMap S (Localization.Away ((RingHom.id S) r))) = (algebraMap S' (Localization.Away (ψ r))).comp ψ :=
       IsLocalization.Away.lift_comp _ _
     have e1 : Spec.map (CommRingCat.ofHom (algebraMap S' (Localization.Away (ψ r)))) ≫ Spec.map (CommRingCat.ofHom ψ) =

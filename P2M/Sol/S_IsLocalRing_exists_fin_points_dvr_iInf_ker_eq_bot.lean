@@ -1,17 +1,15 @@
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.DiscreteValuationRing.TFAE
-import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
-import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
-import Mathlib.Algebra.CharP.Algebra
-import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
-import Mathlib.RingTheory.AdicCompletion.Algebra
-import Mathlib.RingTheory.LocalRing.Quotient
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Ideal.Over
-import Mathlib.RingTheory.Artinian.Module
-import Theorems.Thm_IsLocalRing_of_isDomain_of_module_finite_of_isAdicComplete
-import P2M.Util
+module
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
+public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
+public import Mathlib.RingTheory.LocalRing.Quotient
+public import Theorems.Thm_IsLocalRing_of_isDomain_of_module_finite_of_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
 
 set_option autoImplicit false
@@ -83,7 +81,7 @@ theorem isAdicComplete_of_finite (M : Type u) [AddCommGroup M] [Module R M]
     show AdicCompletion.of I R 1 = 1
     have : algebraMap R (AdicCompletion I R) 1 = AdicCompletion.of I R (algebraMap R R 1) :=
       AdicCompletion.algebraMap_apply I 1
-    simpa using this.symm
+    exact this.symm
   have key : ∀ x : M, AdicCompletion.ofTensorProduct I M (e2 x) = AdicCompletion.of I M x := by
     intro x
     show AdicCompletion.ofTensorProduct I M

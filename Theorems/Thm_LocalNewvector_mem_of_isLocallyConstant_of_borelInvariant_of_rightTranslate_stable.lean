@@ -1,6 +1,12 @@
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import P2M.Util
-import P2M.Sol.S_LocalNewvector_mem_of_isLocallyConstant_of_borelInvariant_of_rightTranslate_stable
+module
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import P2M.Util
+public import P2M.Sol.S_LocalNewvector_mem_of_isLocallyConstant_of_borelInvariant_of_rightTranslate_stable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FLT.SpectralSide.instCompactSpaceMatrix
 attribute [-simp] LocalNewvector.unitValuation_apply LocalNewvector.valChar_apply LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv
 

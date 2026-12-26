@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_integrable_mul_comp_neg_div_div_of_integrable_prod_Iio_prod_Ioi
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ lemma lintegral_comp_div (u : ℝ) (hu : 0 < u) (g : ℝ → ENNReal) :
     have hv0 : v ≠ 0 := ne_of_gt hv
     have hw0 : w ≠ 0 := ne_of_gt hw
     field_simp at h
-    nlinarith [h, hu]
+    linarith [h, hu]
   have key := lintegral_image_eq_lintegral_abs_deriv_mul measurableSet_Ioi hderiv hinj g
   rw [image_div u hu] at key
   rw [key]

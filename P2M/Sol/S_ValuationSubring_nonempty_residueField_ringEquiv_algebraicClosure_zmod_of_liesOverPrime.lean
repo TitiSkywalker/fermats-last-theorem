@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_integral_mul_eq_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_exists_integral_mul_eq_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_nonempty_residueField_ringEquiv_algebraicClosure_zmod_of_liesOverPrime
 
 set_option autoImplicit false
@@ -19,7 +24,7 @@ theorem solution
     exact (A.mem_nonunits_iff).mp (by simp at hA ⊢; exact hA)
   have hq0 : ((q : ℕ) : IsLocalRing.ResidueField A) = 0 := by
     have h := (IsLocalRing.residue_eq_zero_iff ((q : ℕ) : A)).mpr hqmax
-    simpa using h
+    exact h
   haveI : CharP (IsLocalRing.ResidueField A) q := (CharP.charP_iff_prime_eq_zero hq).mpr hq0
 
   letI : Algebra (ZMod q) (IsLocalRing.ResidueField A) := ZMod.algebra _ q

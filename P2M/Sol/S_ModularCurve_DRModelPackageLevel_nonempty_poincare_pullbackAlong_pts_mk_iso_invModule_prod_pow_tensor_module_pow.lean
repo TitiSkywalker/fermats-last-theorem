@@ -1,38 +1,30 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_ModulesRigidify
-import Definitions.Def_AlgebraicGeometry_ModulesNormModule
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_LevelModel
-import Definitions.Def_ModularCurve_ToricDescentData
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_ModularCurve_DegeneracyVp
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_nonempty_poincare_pullbackAlong_iso_ofPoint_tensor_ofPoint_idealModule_of_eq_comp_ajbar
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_nonempty_poincare_pullbackAlong_mul_iso
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_nonempty_poincare_pullbackAlong_one_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_invModule_iso_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_module_iso_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_module_tensor_invModule_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_ModulesRigidify
+public import Definitions.Def_AlgebraicGeometry_ModulesNormModule
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_LevelModel
+public import Definitions.Def_ModularCurve_DegeneracyVp
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_nonempty_poincare_pullbackAlong_iso_ofPoint_tensor_ofPoint_idealModule_of_eq_comp_ajbar
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_nonempty_poincare_pullbackAlong_mul_iso
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_nonempty_poincare_pullbackAlong_one_iso
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_invModule_iso_tensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_module_tensor_invModule_iso
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_nonempty_poincare_pullbackAlong_pts_mk_iso_invModule_prod_pow_tensor_module_pow
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.toUnitSection_ofUnitSection AlgebraicGeometry.Scheme.Modules.pullbackSection_def AlgebraicGeometry.Scheme.Modules.ofUnitSection_toUnitSection
 
@@ -54,7 +46,7 @@ theorem isInvertible_prod {Y : Scheme.{u}} {ι : Type*} (s : Finset ι) (J : ι 
     (hJ : ∀ i ∈ s, (J i).IsInvertible) : (∏ i ∈ s, J i).IsInvertible := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using (isInvertible_top : (⊤ : Y.IdealSheafData).IsInvertible)
+  | empty => exact (isInvertible_top : (⊤ : Y.IdealSheafData).IsInvertible)
   | insert a s ha ih =>
     rw [Finset.prod_insert ha]
     exact (hJ a (Finset.mem_insert_self a s)).mul (ih fun i hi => hJ i (Finset.mem_insert_of_mem hi))
@@ -243,7 +235,7 @@ theorem solution
     rw [hDv]
     simp only [AddSubmonoidClass.coe_finset_sum, AddSubmonoidClass.coe_nsmul, hd₁, smul_sub, Finset.sum_sub_distrib,
       ← Finset.sum_smul]
-    simp only [← natCast_zsmul, Nat.cast_sum]
+    simp only [← natCast_zsmul]
   have hmk : ∀ (t : Finset (Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N₀ * p)))),
       Pic0.mk (∑ w ∈ t, m w • d w) = ∑ w ∈ t, m w • Pic0.mk (d w) := by
     intro t

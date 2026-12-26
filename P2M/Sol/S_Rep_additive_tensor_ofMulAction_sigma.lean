@@ -1,12 +1,19 @@
-import Mathlib
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import P2M.Util
+public import Definitions.Def_Compat_Mathlib430
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_additive_tensor_ofMulAction_sigma
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory Module"
 open scoped Classical
@@ -24,22 +31,22 @@ variable (X Y : Type) [MulAction G X] [MulAction G Y]
 lemma lcomapDomain_inl_single_inl (x : X) (r : k) :
     Finsupp.lcomapDomain (M := k) (R := k) (Sum.inl : X → X ⊕ Y) Sum.inl_injective
       (Finsupp.single (Sum.inl x) r) = Finsupp.single x r := by
-  ext a; simp [Finsupp.lcomapDomain, Finsupp.comapDomain_apply, Finsupp.single_apply]
+  ext a; simp [Finsupp.comapDomain_apply, Finsupp.single_apply]
 
 lemma lcomapDomain_inl_single_inr (y : Y) (r : k) :
     Finsupp.lcomapDomain (M := k) (R := k) (Sum.inl : X → X ⊕ Y) Sum.inl_injective
       (Finsupp.single (Sum.inr y) r) = 0 := by
-  ext a; simp [Finsupp.lcomapDomain, Finsupp.comapDomain_apply, Finsupp.single_apply]
+  ext a; simp [Finsupp.comapDomain_apply, Finsupp.single_apply]
 
 lemma lcomapDomain_inr_single_inr (y : Y) (r : k) :
     Finsupp.lcomapDomain (M := k) (R := k) (Sum.inr : Y → X ⊕ Y) Sum.inr_injective
       (Finsupp.single (Sum.inr y) r) = Finsupp.single y r := by
-  ext a; simp [Finsupp.lcomapDomain, Finsupp.comapDomain_apply, Finsupp.single_apply]
+  ext a; simp [Finsupp.comapDomain_apply, Finsupp.single_apply]
 
 lemma lcomapDomain_inr_single_inl (x : X) (r : k) :
     Finsupp.lcomapDomain (M := k) (R := k) (Sum.inr : Y → X ⊕ Y) Sum.inr_injective
       (Finsupp.single (Sum.inl x) r) = 0 := by
-  ext a; simp [Finsupp.lcomapDomain, Finsupp.comapDomain_apply, Finsupp.single_apply]
+  ext a; simp [Finsupp.comapDomain_apply, Finsupp.single_apply]
 
 noncomputable def inlH : Rep.ofMulActionFinsupp k G X ⟶ Rep.ofMulActionFinsupp k G (X ⊕ Y) :=
   Rep.ofHom ⟨Finsupp.lmapDomain k k Sum.inl, fun g => by

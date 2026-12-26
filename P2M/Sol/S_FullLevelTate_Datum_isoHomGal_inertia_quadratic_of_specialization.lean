@@ -1,10 +1,14 @@
-import Definitions.Def_FullLevelTate_IsoHom
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_GaloisRep_TameCharacter
-import Mathlib.FieldTheory.Finite.Trace
-import Mathlib.RingTheory.Norm.Defs
-import Mathlib.Tactic.Module
-import P2M.Util
+module
+public import Definitions.Def_FullLevelTate_IsoHom
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Mathlib.FieldTheory.Finite.Trace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FullLevelTate_Datum_isoHomGal_inertia_quadratic_of_specialization
 
 set_option autoImplicit false
@@ -28,7 +32,7 @@ private theorem exists_mem_hSubgroup (q : ℕ) [Fact q.Prime] (α : (GaloisField
         (Algebra.norm (ZMod q) ((α⁻¹ : (GaloisField q 2)ˣ) : GaloisField q 2)) =
       ((α⁻¹ : (GaloisField q 2)ˣ) : GaloisField q 2) ^ (q + 1) := by
     rw [FiniteField.algebraMap_norm_eq_pow_sum, GaloisField.finrank q two_ne_zero]
-    simp [Finset.sum_range_succ, add_comm]
+    simp [add_comm]
   rw [hdet, hnorm, Units.val_inv_eq_inv_val, inv_pow, inv_mul_cancel₀ (pow_ne_zero _ α.ne_zero)]
 
 end DrinfeldCurve
@@ -152,7 +156,7 @@ theorem solution
     exact hq)
   have hcoe := congrArg
     (fun x : ↥(D.isoHom K (σ.comp (⊤ : Subgroup (CuspidalType.GL2 q)).subtype)) => (x : W →ₗ[K] K ⊗[O'] D.V)) hE0
-  simp only [Submodule.coe_add, Submodule.coe_smul, Submodule.coe_zero] at hcoe
+  simp only [Submodule.coe_smul, Submodule.coe_zero] at hcoe
 
   have key : ∀ (a b c : W →ₗ[K] K ⊗[O'] D.V) (r s : K), a + -r • b + s • c = 0 → a - r • b + s • c = 0 := by
     intro a b c r s h

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_isGreatest_opens_difference_extension_of_dense
 
 set_option maxHeartbeats 1600000
@@ -300,12 +305,12 @@ theorem main (G : RelativeGroupLaw k f) [IsSeparated f]
       constructor
       · have e : (pullback.fst t t).base (u.domain.ι.base (a.base s)) = V.ι.base (b.base s) := by
           have e0 := congrArg (fun k => k.base s) hb
-          simpa using e0
+          exact e0
         show (pullback.fst t t).base (u.domain.ι.base (a.base s)) ∈ V
         rw [e]; exact mem_opens_of_base V _
       · have e : (pullback.snd t t).base (u.domain.ι.base (a.base s)) = V.ι.base (c.base s) := by
           have e0 := congrArg (fun k => k.base s) hc
-          simpa using e0
+          exact e0
         show (pullback.snd t t).base (u.domain.ι.base (a.base s)) ∈ V
         rw [e]; exact mem_opens_of_base V _
     let a' := IsOpenImmersion.lift (prodOpen t V).ι (a ≫ u.domain.ι) hrange

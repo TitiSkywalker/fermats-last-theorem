@@ -1,19 +1,17 @@
-import Mathlib
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_CerednikDrinfeld_Ribbon
-import Definitions.Def_ModularCurve_ComponentGroup
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Data.PNat.Defs
-import Mathlib.Algebra.Module.Submodule.LinearMap
-import Mathlib.LinearAlgebra.Quotient.Defs
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.RingTheory.Finiteness.Basic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_CerednikDrinfeld_Ribbon
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_ribbon_kernelEquiv
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -98,7 +96,7 @@ private theorem ribbon_kernelEquiv (H₁ : HeckeData D₁) (H₂ : HeckeData D�
     · intro y hy
       refine ⟨y ∘ M.eE, comp_mem_ribbonKernel M hy, ?_⟩
       funext i
-      simp [hRval, Function.comp_apply]
+      simp [hRval]
   refine ⟨(R.submoduleMap (ribbonKernel D₁)).trans (LinearEquiv.ofEq _ _ hmap), ?_, ?_⟩
   · intro ℓ x
     apply Subtype.ext

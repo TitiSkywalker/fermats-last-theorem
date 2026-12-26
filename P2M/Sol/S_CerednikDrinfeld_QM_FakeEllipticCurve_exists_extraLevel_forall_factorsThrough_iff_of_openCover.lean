@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Theorems.Thm_AlgebraicGeometry_exists_isClosedImmersion_isPullback_of_forall_iff_of_openCover
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_equiv_schemeHomOver_of_isPullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_AlgebraicGeometry_exists_isClosedImmersion_isPullback_of_forall_iff_of_openCover
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_equiv_schemeHomOver_of_isPullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_forall_factorsThrough_iff_of_openCover
 
 set_option autoImplicit false
@@ -343,7 +348,7 @@ theorem solution
       change FactorsThrough (K i).levK P ↔ FactorsThrough k0 (σ P)
       rw [h7, Equiv.symm_apply_apply]
     refine ⟨eᵢ.trans (τ.subtypeEquiv hτ), fun x y => ?_⟩
-    simp only [Equiv.trans_apply, Equiv.subtypeEquiv_apply]
+    simp only [Equiv.trans_apply]
     change τ (eᵢ (x + y)).1 = E.L.mul (geomPoint k sk) (τ (eᵢ x).1) (τ (eᵢ y).1)
     rw [heᵢ]
     change L2bAsm.castPt (f := E.f) heq (σ _) =

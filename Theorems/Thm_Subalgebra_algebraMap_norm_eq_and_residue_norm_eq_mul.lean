@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Subalgebra_algebraMap_norm_eq_and_residue_norm_eq_mul
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Subalgebra_algebraMap_norm_eq_and_residue_norm_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

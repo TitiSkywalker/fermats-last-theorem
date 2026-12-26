@@ -1,16 +1,21 @@
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
-import Theorems.Thm_UpperHalfPlane_qCoeff_heckeT
-import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_ModularForm_mdifferentiable_heckeU
-import Theorems.Thm_ModularForm_isBoundedAtImInfty_heckeU
-import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
-import Theorems.Thm_ModularForm_mdifferentiable_heckeT
-import Theorems.Thm_ModularForm_isBoundedAtImInfty_heckeT
-import Theorems.Thm_ModularForm_periodic_heckeT_comp_ofComplex
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
+public import Theorems.Thm_UpperHalfPlane_qCoeff_heckeT
+public import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
+public import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_ModularForm_mdifferentiable_heckeU
+public import Theorems.Thm_ModularForm_isBoundedAtImInfty_heckeU
+public import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
+public import Theorems.Thm_ModularForm_mdifferentiable_heckeT
+public import Theorems.Thm_ModularForm_isBoundedAtImInfty_heckeT
+public import Theorems.Thm_ModularForm_periodic_heckeT_comp_ofComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsEigenformWith_heckeU_add_smul_slash_heckeDiagMatrix_degeneracy_eq_qCoeff_smul
 
 set_option autoImplicit false
@@ -50,8 +55,7 @@ private theorem qCoeff_sub {f g : ℍ → ℂ} (hfper : Periodic (f ∘ ofComple
   simp
 
 private theorem periodic_const_smul {f : ℍ → ℂ} (hper : Periodic (f ∘ ofComplex) 1) (c : ℂ) :
-    Periodic ((c • f) ∘ ofComplex) 1 := fun z ↦ by
-  simpa using congrArg (c * ·) (hper z)
+    Periodic ((c • f) ∘ ofComplex) 1 := fun z ↦ congrArg (c * ·) (hper z)
 
 private theorem periodic_add {f g : ℍ → ℂ} (hf : Periodic (f ∘ ofComplex) 1) (hg : Periodic (g ∘ ofComplex) 1) :
     Periodic ((f + g) ∘ ofComplex) 1 := fun z ↦ by

@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_RankinSelberg_exists_forall_mem_span_apply_eq_sum_mul_setIntegral_translate_of_invariant_of_admissible
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_RankinSelberg_exists_forall_mem_span_apply_eq_sum_mul_setIntegral_translate_of_invariant_of_admissible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

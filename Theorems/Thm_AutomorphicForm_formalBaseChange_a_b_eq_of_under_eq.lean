@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_formalBaseChange_a_b_eq_of_under_eq
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_formalBaseChange_a_b_eq_of_under_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

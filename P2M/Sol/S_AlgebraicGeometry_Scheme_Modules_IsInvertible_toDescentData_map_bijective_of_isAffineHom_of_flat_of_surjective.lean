@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_unit_of_flat_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_unit_of_flat_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_toDescentData_map_bijective_of_isAffineHom_of_flat_of_surjective
 
 set_option autoImplicit false
@@ -89,7 +94,7 @@ theorem pullback_sieve_eq (Z : Over Y) (f : Z ⟶ Over.mk (𝟙 Y)) :
     refine ⟨Over.mk q, Over.homMk (h.left ≫ m.left ≫ pullback.fst q Z.hom) (key.trans hkw), Over.homMk q,
       ⟨()⟩, ?_⟩
     ext
-    simp only [Over.comp_left, Over.homMk_left]
+    simp only [Over.comp_left]
     erw [key, hf]
     try rfl
   · rintro ⟨Y₃, b, f', ⟨i⟩, fac⟩
@@ -170,7 +175,7 @@ theorem isSeparatedFor_pullback_cover {ι : Type u} (W : ι → Y.Opens) (hW : �
   refine ⟨Over.mk (W i).ι, Over.homMk (h.left ≫ m.left ≫ (Z.hom ∣_ (W i))) (key.trans hkw),
     Over.homMk (W i).ι, ⟨i⟩, ?_⟩
   ext
-  simp only [Over.comp_left, Over.homMk_left]
+  simp only [Over.comp_left]
   erw [key, hf]
   try rfl
 

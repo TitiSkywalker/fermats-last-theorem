@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.LSeries.Convergence
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import P2M.Util
-import P2M.Sol.S_LSeries_abscissaOfAbsConv_le_of_forall_analyticAt_ofReal_of_exp_lseries_eq
+module
+public import Mathlib.NumberTheory.LSeries.Convergence
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import P2M.Util
+public import P2M.Sol.S_LSeries_abscissaOfAbsConv_le_of_forall_analyticAt_ofReal_of_exp_lseries_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

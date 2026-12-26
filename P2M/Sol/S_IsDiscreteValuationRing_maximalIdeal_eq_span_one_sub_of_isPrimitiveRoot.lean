@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_maximalIdeal_eq_span_one_sub_of_isPrimitiveRoot
 
 set_option autoImplicit false
@@ -54,7 +60,7 @@ theorem solution
   set φ : O →+* A := Maxid.emb A with hφdef
   have hφ : ∀ x : O, algebraMap A L (φ x) = (x : L) := Maxid.algebraMap_emb A
   set π : O := hζ.toInteger - 1 with hπdef
-  have hπL : (π : L) = ζ - 1 := by simp [hπdef, IsPrimitiveRoot.toInteger]
+  have hπL : (π : L) = ζ - 1 := by simp [hπdef]
   have hφπ : φ π = z - 1 := IsFractionRing.injective A L (by rw [hφ, map_sub, hz, map_one, hπL])
   have hπ0 : π ≠ 0 := fun h => hζ.ne_one hp.one_lt (by
     have h' : (π : L) = 0 := by rw [h]; rfl

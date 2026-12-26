@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_latticeMap_scalarGL_eq_of_edgeNondegAt_of_edgeNondegAt
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_latticeMap_scalarGL_eq_or_of_vertexNondegAt_of_edgeNondegAt
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_latticeMap_scalarGL_eq_self_of_hasDetIndex
-import Theorems.Thm_Module_Invertible_bijective_localizedModule_map_of_not_range_le
-import Theorems.Thm_Module_Invertible_range_le_smul_top_or_of_comp_eq_smul
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_vertexNondegAt_act_scalarGL_iff
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_HasDetIndex_even_sub_of_latticeMap_scalarGL
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_latticeMap_scalarGL_eq_of_edgeNondegAt_of_edgeNondegAt
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_latticeMap_scalarGL_eq_self_of_hasDetIndex
+public import Theorems.Thm_Module_Invertible_bijective_localizedModule_map_of_not_range_le
+public import Theorems.Thm_Module_Invertible_range_le_smul_top_or_of_comp_eq_smul
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_vertexNondegAt_act_scalarGL_iff
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_HasDetIndex_even_sub_of_latticeMap_scalarGL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_isQuadrupleOf_iff_of_line_act_eq_span_of_pow_ne
 
 set_option autoImplicit false
@@ -617,12 +620,12 @@ theorem mem_Lg_iff (v : Fin 2 → ℚ_[p]) :
     obtain ⟨s, rfl⟩ := (mem_act_g_iff p g hg w).mp hw
     refine ⟨s, ?_⟩
     funext i; fin_cases i
-    · simp [← coe_pu, Units.val_inv_eq_inv_val, ← mul_assoc, inv_mul_cancel₀ (pu p).ne_zero]
+    · simp [← coe_pu, Units.val_inv_eq_inv_val, ← mul_assoc]
     · simp
   · rintro ⟨s, rfl⟩
     refine ⟨_, (mem_act_g_iff p g hg _).mpr ⟨s, rfl⟩, ?_⟩
     funext i; fin_cases i
-    · simp [← coe_pu, Units.val_inv_eq_inv_val, ← mul_assoc, inv_mul_cancel₀ (pu p).ne_zero]
+    · simp [← coe_pu, Units.val_inv_eq_inv_val, ← mul_assoc]
     · simp
 
 end Node
@@ -810,7 +813,7 @@ theorem vertexNondegAt_Lg (x : PrimeSpectrum κ) : d.VertexNondegAt (p : ℤ_[p]
   · show (v : Fin 2 → ℚ_[p]) = _
     rw [hvw, hws, scalarGL_mulVec, g_mulVec p g hg, coe_eq_intCoord p s]
     funext i; fin_cases i <;>
-      simp [hc0, hc1, map_mul, Units.val_inv_eq_inv_val, coe_pu, inv_mul_cancel_left₀ hp0, mul_inv_cancel_left₀ hp0, mul_left_comm]
+      simp [hc0, hc1, map_mul, Units.val_inv_eq_inv_val, coe_pu, inv_mul_cancel_left₀ hp0, mul_inv_cancel_left₀ hp0]
 
 include hg hc' hd1 in
 

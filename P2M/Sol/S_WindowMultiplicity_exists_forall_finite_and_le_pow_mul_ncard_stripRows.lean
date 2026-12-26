@@ -1,19 +1,13 @@
-import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
-import Mathlib.NumberTheory.NumberField.Ideal.Asymptotics
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Data.Int.Interval
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.Data.Set.Card
-import Mathlib.NumberTheory.NumberField.Norm
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Definitions.Def_NumberField_AdelicTraceProducer
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
+public import Mathlib.NumberTheory.NumberField.Ideal.Asymptotics
+public import Definitions.Def_NumberField_AdelicTraceProducer
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WindowMultiplicity_exists_forall_finite_and_le_pow_mul_ncard_stripRows
 
 set_option autoImplicit false
@@ -142,7 +136,7 @@ private theorem exists_forall_pow_le_ncard_cosetPt (b : Module.Basis ι ℝ E) :
       rw [le_div_iff₀ hm'] at h2'
       rw [div_le_iff₀ hm'] at h1'
       rw [abs_le]
-      constructor <;> nlinarith
+      constructor <;> linarith
     calc ‖∑ i, (a i + (m : ℝ) * (n i : ℝ)) • b i‖
         ≤ ∑ i, ‖(a i + (m : ℝ) * (n i : ℝ)) • b i‖ := norm_sum_le _ _
       _ = ∑ i, |a i + (m : ℝ) * (n i : ℝ)| * ‖b i‖ := by
@@ -150,7 +144,7 @@ private theorem exists_forall_pow_le_ncard_cosetPt (b : Module.Basis ι ℝ E) :
       _ ≤ ∑ i, ρ * ‖b i‖ :=
           Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (hcoord i) (norm_nonneg _)
       _ = ρ * K₀ := by rw [← Finset.mul_sum]
-      _ ≤ ρ * (K₀ + 1) := by nlinarith
+      _ ≤ ρ * (K₀ + 1) := by linarith
       _ = R := by rw [hρ]; field_simp
 
   have hcard : (ρ / m) ^ Fintype.card ι ≤ (S.card : ℝ) := by
@@ -263,7 +257,7 @@ private theorem absNorm_le_prod_of_mem {𝔟 : Ideal (𝓞 K)} {x : 𝓞 K} (hx 
   have h := Int.le_of_dvd (abs_pos.mpr hne) ((dvd_abs _ _).mpr hdvd)
   have h' : ((Ideal.absNorm 𝔟 : ℤ) : ℝ) ≤ ((|Algebra.norm ℤ x| : ℤ) : ℝ) := by exact_mod_cast h
   push_cast at h' ⊢
-  simpa using h'
+  exact h'
 
 private theorem absNorm_le_pow_finrank_of_mem {𝔟 : Ideal (𝓞 K)} {x : 𝓞 K} (hx : x ∈ 𝔟) (hx0 : x ≠ 0)
     {M : ℝ} (hM : ∀ w : InfinitePlace K, w (algebraMap (𝓞 K) K x) ≤ M) :
@@ -779,7 +773,7 @@ private theorem finite_setOf_embPair_mem_closedBall
     calc ‖embPair K (a, b)‖ = ‖(embPair K (a, b) - centre) + centre‖ := by rw [sub_add_cancel]
       _ ≤ ‖embPair K (a, b) - centre‖ + ‖centre‖ := norm_add_le _ _
       _ ≤ ‖centre‖ + r := by linarith
-  simp only [embPair, Prod.norm_def] at h1
+  simp only [Prod.norm_def] at h1
   exact ⟨(le_max_left _ _).trans h1, (le_max_right _ _).trans h1⟩
 
 private theorem fam_injective (𝔞 : Ideal (𝓞 K)) (h𝔞 : 𝔞 ≠ ⊥) (r₀ : 𝓞 K × 𝓞 K) {m : ℕ} (hm : 1 ≤ m) :
@@ -1143,14 +1137,14 @@ private theorem exists_forall_norm_le_mul_add {𝕜 : Type*} [NormedField 𝕜] 
     fin_cases i
     · calc ‖Matrix.vecMul (Matrix.vecMul z G) H 0‖
           = ‖Matrix.vecMul z G 0 * H 0 0 + Matrix.vecMul z G 1 * H 1 0‖ := by
-            simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two]
+            simp [Matrix.vecMul, Fin.sum_univ_two]
         _ ≤ ‖Matrix.vecMul z G 0‖ * ‖H 0 0‖ + ‖Matrix.vecMul z G 1‖ * ‖H 1 0‖ := by
             refine (norm_add_le _ _).trans ?_
             rw [norm_mul, norm_mul]
         _ ≤ _ := by nlinarith
     · calc ‖Matrix.vecMul (Matrix.vecMul z G) H 1‖
           = ‖Matrix.vecMul z G 0 * H 0 1 + Matrix.vecMul z G 1 * H 1 1‖ := by
-            simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two]
+            simp [Matrix.vecMul, Fin.sum_univ_two]
         _ ≤ ‖Matrix.vecMul z G 0‖ * ‖H 0 1‖ + ‖Matrix.vecMul z G 1‖ * ‖H 1 1‖ := by
             refine (norm_add_le _ _).trans ?_
             rw [norm_mul, norm_mul]
@@ -1244,10 +1238,10 @@ private theorem normAtPlace_le_of_det_ne_zero (w : InfinitePlace K) (g : Matrix 
 
   have h0 : ‖Matrix.vecMul z (g.map e) 0‖ ≤ Real.sqrt (rowSq K w g p) := by
     rw [hrow]
-    exact Real.le_sqrt_of_sq_le (by nlinarith [sq_nonneg ‖Matrix.vecMul z (g.map e) 1‖])
+    exact Real.le_sqrt_of_sq_le (by linarith [sq_nonneg ‖Matrix.vecMul z (g.map e) 1‖])
   have h1 : ‖Matrix.vecMul z (g.map e) 1‖ ≤ Real.sqrt (rowSq K w g p) := by
     rw [hrow]
-    exact Real.le_sqrt_of_sq_le (by nlinarith [sq_nonneg ‖Matrix.vecMul z (g.map e) 0‖])
+    exact Real.le_sqrt_of_sq_le (by linarith [sq_nonneg ‖Matrix.vecMul z (g.map e) 0‖])
   have hsum : ‖Matrix.vecMul z (g.map e) 0‖ + ‖Matrix.vecMul z (g.map e) 1‖ ≤ 2 * Real.sqrt (rowSq K w g p) := by
     linarith
   have hcoord : ∀ x : 𝓞 K, mixedEmbedding.normAtPlace w (mixedEmbedding K (x : K)) =
@@ -1353,7 +1347,7 @@ private theorem exists_forall_le_pow_mul_ncard_stripRows (𝔞 : Ideal (𝓞 K))
     have h1 : R₁ ^ 2 ≤ θ ^ 2 * (dmin * lam / η) := by
       rw [le_div_iff₀ (by positivity)] at hηη₀
       rw [mul_div_assoc', le_div_iff₀ hη]
-      nlinarith [hηη₀]
+      linarith [hηη₀]
     have h2 : R₁ ≤ Real.sqrt (θ ^ 2 * (dmin * lam / η)) := Real.le_sqrt_of_sq_le h1
     rwa [Real.sqrt_mul (by positivity), Real.sqrt_sq hθ.le] at h2
 

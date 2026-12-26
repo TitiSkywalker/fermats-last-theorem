@@ -1,10 +1,16 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_AlgebraicGeometry_ProjectiveWeierstrassPolynomialPrime
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_exists_genericPoint_projModelCR_of_field
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 universe u
 

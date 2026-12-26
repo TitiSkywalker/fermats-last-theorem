@@ -1,11 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicLevel
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_WhittakerModel_exists_finset_span_mod_unipotentCoinvariants_of_irreducible_admissible
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_WhittakerModel_exists_finset_span_mod_unipotentCoinvariants_of_irreducible_admissible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

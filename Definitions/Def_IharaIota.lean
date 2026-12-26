@@ -1,4 +1,10 @@
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+module
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace Ihara
 
@@ -57,11 +63,11 @@ theorem w_mul_iota1Mat {q : ℕ} {g : Matrix (Fin 2) (Fin 2) ℤ} (hg : (q : ℤ
     !![(1 : ℤ), 0; 0, (q : ℤ)] * iota1Mat q g = g * !![(1 : ℤ), 0; 0, (q : ℤ)] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [iota1Mat, Matrix.mul_apply, Fin.sum_univ_two, Int.mul_ediv_cancel' hg, mul_comm]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Int.mul_ediv_cancel' hg, mul_comm]
 
 theorem iota1Mat_one (q : ℕ) : iota1Mat q (1 : Matrix (Fin 2) (Fin 2) ℤ) = 1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [iota1Mat]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem det_iota1Mat {q : ℕ} {g : Matrix (Fin 2) (Fin 2) ℤ} (hg : (q : ℤ) ∣ g 1 0) :
     (iota1Mat q g).det = g.det := by
@@ -75,7 +81,7 @@ theorem iota1Mat_mul {q : ℕ} {g h : Matrix (Fin 2) (Fin 2) ℤ}
   obtain ⟨k', hk'⟩ := hh
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [iota1Mat, Matrix.mul_apply, Fin.sum_univ_two, of_apply, cons_val', cons_val_zero,
+    simp only [iota1Mat, Matrix.mul_apply, Fin.sum_univ_two, of_apply, cons_val_zero,
       cons_val_one, empty_val', cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue, hk, hk'] <;>
     by_cases hq : (q : ℤ) = 0
   · simp [hq]
@@ -137,7 +143,7 @@ theorem iota1_injective (N : ℕ) {q : ℕ} (hq : q ≠ 0) : Function.Injective 
   refine Subtype.ext (Subtype.ext ?_)
   ext i j
   fin_cases i <;> fin_cases j
-  · simpa using congrFun (congrFun hmat 0) 0
+  · exact congrFun (congrFun hmat 0) 0
   · simpa [hq] using congrFun (congrFun hmat 0) 1
   · have h10 := congrFun (congrFun hmat 1) 0
     simp only [iota1Mat_apply_one_zero, Fin.isValue] at h10
@@ -145,7 +151,7 @@ theorem iota1_injective (N : ℕ) {q : ℕ} (hq : q ≠ 0) : Function.Injective 
     simp only [Int.mul_ediv_cancel' (q_dvd_entry N q γ), Int.mul_ediv_cancel' (q_dvd_entry N q δ)]
       at this
     exact this
-  · simpa using congrFun (congrFun hmat 1) 1
+  · exact congrFun (congrFun hmat 1) 1
 
 theorem mem_range_iota1_iff (N : ℕ) {q : ℕ} (hq : q ≠ 0) (δ : Gamma0 N) :
     δ ∈ (ι₁ N q).range ↔ (q : ℤ) ∣ (δ : SL(2, ℤ)) 0 1 := by
@@ -164,7 +170,7 @@ theorem mem_range_iota1_iff (N : ℕ) {q : ℕ} (hq : q ≠ 0) (δ : Gamma0 N) :
     have hdet : M.det = 1 := by
       have h1 := (δ : SL(2, ℤ)).det_coe
       rw [Matrix.det_fin_two] at h1 ⊢
-      simp only [M, of_apply, cons_val', cons_val_zero, cons_val_one, empty_val', cons_val_fin_one,
+      simp only [M, of_apply, cons_val_zero, cons_val_one, empty_val', cons_val_fin_one,
         Fin.isValue]
       rw [hb] at h1
       linear_combination h1
@@ -177,11 +183,11 @@ theorem mem_range_iota1_iff (N : ℕ) {q : ℕ} (hq : q ≠ 0) (δ : Gamma0 N) :
     refine ⟨⟨⟨M, hdet⟩, hmem⟩, Subtype.ext (Subtype.ext ?_)⟩
     ext i j
     fin_cases i <;> fin_cases j
-    · simp [iota1Mat, M]
-    · simp [iota1Mat, M, hb, mul_comm]
+    · simp [M]
+    · simp [M, hb, mul_comm]
     · show (δ : SL(2, ℤ)) 1 0 * (q : ℤ) / (q : ℤ) = (δ : SL(2, ℤ)) 1 0
       exact Int.mul_ediv_cancel _ hq'
-    · simp [iota1Mat, M]
+    · simp [M]
 
 end Conjugation
 

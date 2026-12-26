@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_ModularCurve_JZeroHeightFormPositivity
-import P2M.Util
-import P2M.Sol.S_ModularCurve_JZero_heightForm_eq_genusFF_mul_baseMass_of_offBaseMass_le_one
+module
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Definitions.Def_ModularCurve_JZeroHeightFormPositivity
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_JZero_heightForm_eq_genusFF_mul_baseMass_of_offBaseMass_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Theorems.Thm_AlgebraicGeometry_Scheme_Opens_finite_preimage_singleton_toSpecPolynomial
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Opens_finite_preimage_singleton_toSpecPolynomial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Opens_isAffineOpen_and_finite_aeval_of_twoChart_right
 
 set_option autoImplicit false
@@ -36,7 +41,7 @@ p2m_open_scoped "AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Opens" in
 theorem Scheme.Opens.toSpecPolynomial_comp_C (U : C.Opens) (s : Γ(C, U)) :
     Scheme.Opens.toSpecPolynomial c U s ≫ Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X])) =
       U.ι ≫ c := by
-  simp only [Scheme.Opens.toSpecPolynomial, Category.assoc, ← Spec.map_comp]
+  simp only [Category.assoc, ← Spec.map_comp]
   have h1 : CommRingCat.ofHom (Polynomial.C : k →+* k[X]) ≫ CommRingCat.ofHom
       (Polynomial.eval₂RingHom (Scheme.Opens.baseRingHom c U) (U.topIso.inv s)) =
       (Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ (U.ι ≫ c).appTop := by
@@ -71,7 +76,7 @@ p2m_open_scoped "AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Opens" in
 
 theorem Scheme.Opens.ι_app_self_apply {X : Scheme.{u}} (U : X.Opens) (s : Γ(X, U)) :
     U.ι.app U s = (U : Scheme.{u}).presheaf.map (eqToHom U.ι_preimage_self).op (U.topIso.inv s) := by
-  simp only [Scheme.Opens.ι_app_self, Scheme.Opens.topIso_inv, Scheme.Opens.toScheme_presheaf_map]
+  simp only [Scheme.Opens.topIso_inv, Scheme.Opens.toScheme_presheaf_map]
   erw [← CommRingCat.comp_apply, ← X.presheaf.map_comp]
   rfl
 
@@ -214,7 +219,7 @@ theorem Scheme.Opens.valuativeCriterion_existence_toSpecPolynomial_of_twoChart
   refine CommRingCat.hom_ext (RingHom.ext fun p => ?_)
   apply IsFractionRing.injective R K
   have := congrArg (fun g => g.hom p) key'
-  simpa using this
+  exact this
 
 p2m_open_scoped "AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Opens" in
 
@@ -382,7 +387,7 @@ theorem Scheme.Opens.resLE_toSpecPolynomial (U : C.Opens) (f : Γ(C, U)) :
         ((ι ⁻¹ᵁ U).topIso.inv.hom (Scheme.Opens.bcSection c ρ U f))).comp (Polynomial.mapRingHom ρ) by
     congr 2
     apply CommRingCat.hom_ext
-    simp [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at key ⊢
+    simp [CommRingCat.hom_comp] at key ⊢
     exact key
   refine Polynomial.ringHom_ext (fun a => ?_) ?_
   ·
@@ -393,7 +398,7 @@ theorem Scheme.Opens.resLE_toSpecPolynomial (U : C.Opens) (f : Γ(C, U)) :
     have hnat : (Scheme.ΓSpecIso (.of k')).inv.hom (ρ a) =
         (Spec.map (CommRingCat.ofHom ρ)).appTop.hom ((Scheme.ΓSpecIso (.of k)).inv.hom a) := by
       have := congrArg (fun φ => φ.hom a) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom ρ))
-      simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at this
+      simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at this
       exact this
     rw [hnat]
     change ((U.ι ≫ c).appTop ≫ r.appTop).hom ((Scheme.ΓSpecIso (.of k)).inv.hom a) =
@@ -573,7 +578,7 @@ theorem Scheme.Opens.isAffineOpen_and_finite_aeval_of_twoChart_of_le [IsNoetheri
     ·
       convert Set.finite_empty
       ext u
-      simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_preimage, Set.mem_empty_iff_false, iff_false]
       intro hu
       obtain ⟨u', -⟩ := hlift u hu
       exact hne ⟨⟨u'.1, u'.2⟩⟩

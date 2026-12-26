@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_exists_finrank_cotangent_chart_eq_of_smoothOfRelativeDimension
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_exists_finrank_cotangent_chart_eq_of_smoothOfRelativeDimension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

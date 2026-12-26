@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_eq_gammaH_of_gamma1_le_of_le_gamma0
 
 set_option autoImplicit false
@@ -21,13 +27,13 @@ theorem solution
     rw [CongruenceSubgroup.Gamma1_mem]
     have hd : (((δ : SL(2, ℤ)) 1 1 : ℤ) : ZMod M) = 1 := by
       have := congrArg (fun u : (ZMod M)ˣ => (u : ZMod M)) hδ
-      simp [CohCarrier.val_gamma0Units] at this
+      simp at this
       exact this
     have hc : (((δ : SL(2, ℤ)) 1 0 : ℤ) : ZMod M) = 0 := (CongruenceSubgroup.Gamma0_mem).mp δ.2
     have ha : (((δ : SL(2, ℤ)) 0 0 : ℤ) : ZMod M) = 1 := by
       have h := CohCarrier.Gamma0_d_mul_a M δ
 
-      have h' : (((δ : SL(2, ℤ)) 1 1 : ℤ) : ZMod M) * (((δ : SL(2, ℤ)) 0 0 : ℤ) : ZMod M) = 1 := by simpa using h
+      have h' : (((δ : SL(2, ℤ)) 1 1 : ℤ) : ZMod M) * (((δ : SL(2, ℤ)) 0 0 : ℤ) : ZMod M) = 1 := h
       rwa [hd, one_mul] at h'
     exact ⟨ha, hd, hc⟩
   apply le_antisymm

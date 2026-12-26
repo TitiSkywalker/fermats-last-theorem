@@ -1,7 +1,13 @@
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
-import P2M.Sol.S_M4aHerbrand_IdeleGaloisDescent_measurePreserving_act_adelicAddHaar
+module
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_NumberField_AdelicHaar
+public import P2M.Util
+public import P2M.Sol.S_M4aHerbrand_IdeleGaloisDescent_measurePreserving_act_adelicAddHaar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] FLT.HaarFiniteOrderGates.negContinuousAddEquiv_apply FLT.HaarFiniteOrderGates.doublingContinuousAddEquiv_apply FLT.HaarFiniteOrderGates.invContinuousMulEquiv_apply
 
 set_option autoImplicit false

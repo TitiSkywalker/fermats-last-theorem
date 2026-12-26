@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ThetaLevel_eq_one_of_mem_gam_of_forall_schrodMat_apply_eq
 
 set_option autoImplicit false
@@ -120,7 +126,7 @@ theorem pow_theta_like (a : ZMod (2 * d)) (h : HH δ) (m : ℕ) :
   | zero => rw [pow_zero]; exact Heis.ext (by simp) (by simp) (by simp)
   | succ m ih =>
     rw [pow_succ, ih]
-    exact Heis.ext (by simp [pair_zero_left, add_smul, add_comm]) (by simp [add_smul, add_comm]) (by simp)
+    exact Heis.ext (by simp [pair_zero_left, add_smul]) (by simp [add_smul]) (by simp)
 
 omit [∀ i, NeZero (δ i)] [NeZero d] in
 theorem pow_eta_like (a : ZMod (2 * d)) (k : HH δ) (m : ℕ) :
@@ -129,7 +135,7 @@ theorem pow_eta_like (a : ZMod (2 * d)) (k : HH δ) (m : ℕ) :
   | zero => rw [pow_zero]; exact Heis.ext (by simp) (by simp) (by simp)
   | succ m ih =>
     rw [pow_succ, ih]
-    exact Heis.ext (by simp [pair_zero_right, add_smul, add_comm]) (by simp) (by simp [add_smul, add_comm])
+    exact Heis.ext (by simp [pair_zero_right, add_smul]) (by simp) (by simp [add_smul])
 
 theorem d_nsmul_eq_zero (hδd : ∏ i, δ i = d) (h : HH δ) : d • h = 0 := by
   funext i
@@ -150,7 +156,7 @@ theorem solution
   have hθ : ∀ x : HH δ, γ (Heis.theta x) = Heis.theta x := by
     intro x
     obtain ⟨c1, c2, c3⟩ := comp (Heis.theta x)
-    simp only [Heis.theta_h, Heis.theta_k, Heis.theta_a, omegaPow_zero] at c1 c2 c3
+    simp only [Heis.theta_h, Heis.theta_a, omegaPow_zero] at c1 c2 c3
     have hshape : γ (Heis.theta x) = ⟨(γ (Heis.theta x)).a, x, 0⟩ := Heis.ext rfl c1 c2
 
     have hpow : (γ (Heis.theta x)) ^ d = 1 := by
@@ -166,7 +172,7 @@ theorem solution
   have hη : ∀ x : HH δ, γ (Heis.eta x) = Heis.eta x := by
     intro x
     obtain ⟨c1, c2, c3⟩ := comp (Heis.eta x)
-    simp only [Heis.eta_h, Heis.eta_k, Heis.eta_a, omegaPow_zero] at c1 c2 c3
+    simp only [Heis.eta_k, Heis.eta_a, omegaPow_zero] at c1 c2 c3
     have hshape : γ (Heis.eta x) = ⟨(γ (Heis.eta x)).a, 0, x⟩ := Heis.ext rfl c1 c2
     have hpow : (γ (Heis.eta x)) ^ d = 1 := by
       rw [← map_pow, show Heis.eta x = (⟨0, 0, x⟩ : Heis δ d) from rfl, pow_eta_like, smul_zero,
@@ -174,7 +180,7 @@ theorem solution
     rw [hshape, pow_eta_like, d_nsmul_eq_zero δ d hδd] at hpow
     have hda : (d : ZMod (2 * d)) * (γ (Heis.eta x)).a = 0 := by
       have := congrArg Heis.a hpow
-      simpa [nsmul_eq_mul] using this
+      simpa using this
     have ha0 := eq_zero_of_omegaPow_eq_one d B ω ζ hζu hω _ hda c3
     rw [hshape, ha0]; rfl
   refine MulEquiv.ext fun z => ?_

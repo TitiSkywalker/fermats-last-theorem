@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_eq_algebraMap_of_forall_valuationSubring_mul_aeval_mem
 
 open Polynomial
@@ -278,7 +284,7 @@ theorem exists_eq_algebraMap_of_forall_mem [IsAlgClosed L] {x : F}
     exact h2
   have hintL : IsIntegral L x := by
     have := hint.map_of_comp_eq φ₀ (RingHom.id F) hcomp
-    simpa using this
+    exact this
 
   have h1 : (minpoly L x).degree = 1 :=
     IsAlgClosed.degree_eq_one_of_irreducible L (minpoly.irreducible hintL)

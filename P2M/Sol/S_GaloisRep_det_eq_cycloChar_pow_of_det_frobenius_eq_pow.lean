@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_MonoidHom_isOpen_ker_of_cycloCharSpec
-import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
-import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_of_isOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_MonoidHom_isOpen_ker_of_cycloCharSpec
+public import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
+public import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_of_isOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_det_eq_cycloChar_pow_of_det_frobenius_eq_pow
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -59,7 +63,7 @@ theorem solution
   suffices hΦσ : Φ σ = 1 by
     rw [hΦ_apply, mul_inv_eq_one] at hΦσ
     have := congrArg (fun u : Fˣ => (u : F)) hΦσ
-    simpa [hψ₁_val, hψ₂_val, Units.val_pow_eq_pow_val] using this
+    simpa [hψ₁_val, hψ₂_val] using this
 
   have hopen : IsOpen ((Φ.ker : Subgroup (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) :
       Set (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) := by
@@ -67,7 +71,7 @@ theorem solution
     have h2 := MonoidHom.isOpen_ker_of_cycloCharSpec p cyc hcyc
     refine Subgroup.isOpen_mono (H₁ := ρ.ker ⊓ cyc.ker) ?_ ?_
     · intro τ hτ
-      simp only [SetLike.mem_coe, Subgroup.mem_inf, MonoidHom.mem_ker] at hτ ⊢
+      simp only [Subgroup.mem_inf, MonoidHom.mem_ker] at hτ ⊢
       obtain ⟨hτ1, hτ2⟩ := hτ
       rw [hΦ_apply]
       have e1 : ψ₁ τ = 1 := by rw [hψ₁]; simp [hτ1]

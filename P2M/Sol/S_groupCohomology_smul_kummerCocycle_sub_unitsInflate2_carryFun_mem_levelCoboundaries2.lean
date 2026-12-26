@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_Kummer
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Definitions.Def_GroupCohomology_CyclicCarry
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_Kummer
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Definitions.Def_GroupCohomology_CyclicCarry
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_smul_kummerCocycle_sub_unitsInflate2_carryFun_mem_levelCoboundaries2
 
 set_option autoImplicit false
@@ -226,7 +232,7 @@ theorem solution
           rw [← ofAdd_add, ← Int.cast_add]
           congr 1
           rw [ZMod.intCast_eq_intCast_iff_dvd_sub]
-          simpa using hχ σ τ }
+          exact hχ σ τ }
     have hker : χb.ker = Kχ.fixingSubgroup := by
       ext σ
       rw [MonoidHom.mem_ker, hKχ]

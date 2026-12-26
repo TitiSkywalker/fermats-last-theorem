@@ -1,8 +1,14 @@
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_PadicHeckeCosetSystem
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicLevel_isHeckeCosetSystem_padicToAdelic_of_isHeckeCosetSystem_integralSubgroup
+module
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_PadicHeckeCosetSystem
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicLevel_isHeckeCosetSystem_padicToAdelic_of_isHeckeCosetSystem_integralSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

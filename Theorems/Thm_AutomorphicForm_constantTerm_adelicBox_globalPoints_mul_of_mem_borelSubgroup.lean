@@ -1,9 +1,15 @@
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_constantTerm_adelicBox_globalPoints_mul_of_mem_borelSubgroup
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_constantTerm_adelicBox_globalPoints_mul_of_mem_borelSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField
 attribute [local instance] NumberField.AdelicHaar.adeleBorel

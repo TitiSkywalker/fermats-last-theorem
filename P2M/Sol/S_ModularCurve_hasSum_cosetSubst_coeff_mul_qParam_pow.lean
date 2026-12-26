@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_PrimCosetReps
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_PrimCosetReps
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_hasSum_cosetSubst_coeff_mul_qParam_pow
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem qParam_coset {N a b d : ℕ} (hN : N ≠ 0) (had : a * d = N) (τ : ℂ)
     Function.Periodic.qParam 1 ((a * τ + b) / d)
       = Complex.exp (2 * Real.pi * Complex.I / N) ^ (a * b) * Function.Periodic.qParam N τ ^ (a * a) := by
   have hd0 : (d : ℂ) ≠ 0 := by
-    have : d ≠ 0 := by rintro rfl; exact hN (by simpa using had.symm)
+    have : d ≠ 0 := by rintro rfl; exact hN (had.symm)
     exact_mod_cast this
   have hN0 : (N : ℂ) ≠ 0 := by exact_mod_cast hN
   unfold Function.Periodic.qParam

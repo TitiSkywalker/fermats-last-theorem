@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_RingHom_formallySmooth_and_formallyUnramified_eval2RingHom_of_existsUnique_eq_smul_D
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_RingHom_formallySmooth_and_formallyUnramified_eval2RingHom_of_existsUnique_eq_smul_D
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FormallySmooth_quotient_span_singleton_of_existsUnique_eq_smul_D
 
 set_option autoImplicit false
@@ -26,10 +31,10 @@ theorem solution
   letI algXS : Algebra (Polynomial A) S := e.toAlgebra
   haveI : IsScalarTower A (Polynomial A) S := IsScalarTower.of_algebraMap_eq (fun a => by
     show algebraMap A S a = e (Polynomial.C a)
-    simp [e, Polynomial.eval₂RingHom])
+    simp [e])
   haveI hFS : Algebra.FormallySmooth (Polynomial A) S := hfs
   have heX : algebraMap (Polynomial A) S Polynomial.X = t := by
-    show e Polynomial.X = t; simp [e, Polynomial.eval₂RingHom]
+    show e Polynomial.X = t; simp [e]
 
   refine Algebra.FormallySmooth.of_comp_surjective ?_
   intro B _ _ I hI g

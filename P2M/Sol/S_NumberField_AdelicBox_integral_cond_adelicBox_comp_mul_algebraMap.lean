@@ -1,9 +1,11 @@
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
-import Theorems.Thm_NumberField_AdelicBox_isAddFundamentalDomain_preimage_mul_algebraMap_adelicBox
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Probability.ConditionalProbability
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
 
 set_option autoImplicit false

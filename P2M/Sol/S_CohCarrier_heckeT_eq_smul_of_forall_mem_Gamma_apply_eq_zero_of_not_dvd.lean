@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import Theorems.Thm_CohCarrier_coresAdd_comp_subtype
-import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import Theorems.Thm_CohCarrier_coresAdd_comp_subtype
+public import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_heckeT_eq_smul_of_forall_mem_Gamma_apply_eq_zero_of_not_dvd
 
 set_option autoImplicit false
@@ -209,16 +214,16 @@ def dZ (α w : ZMod M) (h : α * w = 1) : SL(2, ZMod M) :=
 
 theorem SL_mul_apply (X Y : SL(2, ZMod M)) (i j : Fin 2) :
     (X * Y) i j = X i 0 * Y 0 j + X i 1 * Y 1 j := by
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 theorem SL_inv_apply_00 (X : SL(2, ZMod M)) : (X⁻¹) 0 0 = X 1 1 := by
-  simp [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
+  simp [Matrix.adjugate_fin_two]
 theorem SL_inv_apply_01 (X : SL(2, ZMod M)) : (X⁻¹) 0 1 = - X 0 1 := by
-  simp [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
+  simp [Matrix.adjugate_fin_two]
 theorem SL_inv_apply_10 (X : SL(2, ZMod M)) : (X⁻¹) 1 0 = - X 1 0 := by
-  simp [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
+  simp [Matrix.adjugate_fin_two]
 theorem SL_inv_apply_11 (X : SL(2, ZMod M)) : (X⁻¹) 1 1 = X 0 0 := by
-  simp [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
+  simp [Matrix.adjugate_fin_two]
 
 def uG (N : ℕ) (b : ℤ) : ↥(GammaH N ⊤) :=
   ⟨⟨!![1, b; 0, 1], by rw [Matrix.det_fin_two_of]; ring⟩, by
@@ -259,7 +264,7 @@ theorem uG_add (b b' : ℤ) : uG N (b + b') = uG N b * uG N b' := by
   intro i j
   rw [Subgroup.coe_mul]
   fin_cases i <;> fin_cases j <;>
-    simp [uG, Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+    simp [uG, Matrix.mul_apply, add_comm]
 
 theorem vG_add (x x' : ℤ) : vG N (x + x') = vG N x * vG N x' := by
   apply Subtype.ext
@@ -267,19 +272,19 @@ theorem vG_add (x x' : ℤ) : vG N (x + x') = vG N x * vG N x' := by
   intro i j
   rw [Subgroup.coe_mul]
   fin_cases i <;> fin_cases j <;>
-    simp [vG, Matrix.mul_apply, Fin.sum_univ_two, mul_add, add_comm]
+    simp [vG, Matrix.mul_apply, Fin.sum_univ_two, mul_add]
 
 theorem uG_zero : uG N 0 = 1 := by
   apply Subtype.ext
   apply Matrix.SpecialLinearGroup.ext
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [uG]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem vG_zero : vG N 0 = 1 := by
   apply Subtype.ext
   apply Matrix.SpecialLinearGroup.ext
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [vG]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem uG_mem_Gamma (k : ℤ) : ((uG N ((M : ℤ) * k) : ↥(GammaH N ⊤)) : SL(2, ℤ)) ∈ Gamma M := by
   rw [Gamma_mem]
@@ -476,7 +481,7 @@ theorem smul_psi_eq_zero (hNM : N ∣ M) (hφ : Vanish M φ) (ℓi mi : ℤ) (h�
     fin_cases i <;> fin_cases j <;>
       simp only [SL_mul_apply, uZ_apply_00, uZ_apply_01, uZ_apply_10, uZ_apply_11, vZ_apply_00,
         vZ_apply_01, vZ_apply_10, vZ_apply_11, dZ_apply_00, dZ_apply_01, dZ_apply_10, dZ_apply_11,
-        red_apply, Fin.zero_eta, Fin.mk_one, Fin.isValue, one_mul, mul_one, mul_zero, zero_mul,
+        red_apply, Fin.zero_eta, Fin.mk_one, Fin.isValue, one_mul, mul_zero, zero_mul,
         add_zero, zero_add] <;>
       simp only [← ha, ← hb, ← hc, ← hd] <;> try push_cast
     · rw [hα]; push_cast; ring
@@ -520,7 +525,7 @@ theorem red_conjL (hu : (u : ZMod M) = (ℓ : ZMod M)) (k : ↥(GammaHUpper N �
       = conjUpperMat ℓ ((k : ↥(GammaH N ⊤)) : SL(2, ℤ)) hdvd := rfl
   fin_cases i <;> fin_cases j <;>
     simp only [red_apply, hcoe, tw_apply_00, tw_apply_01, tw_apply_10, tw_apply_11,
-      Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
+      Fin.zero_eta, Fin.mk_one] <;>
     simp [conjUpperMat]
   · rw [he, Int.mul_ediv_cancel_left _ hℓ0]
     push_cast

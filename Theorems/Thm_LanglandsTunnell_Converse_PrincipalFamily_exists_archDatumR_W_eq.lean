@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_Converse_ExplicitWhittakerFunctions
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_Converse_PrincipalFamily_exists_archDatumR_W_eq
+module
+public import Definitions.Def_LanglandsTunnell_Converse_ExplicitWhittakerFunctions
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_Converse_PrincipalFamily_exists_archDatumR_W_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] LanglandsTunnell.ArchPlace.complexTestFun_zero_apply LanglandsTunnell.ArchPlace.norm_anglePhase LanglandsTunnell.ArchPlace.realTestFun_zero_apply
 
 set_option autoImplicit false

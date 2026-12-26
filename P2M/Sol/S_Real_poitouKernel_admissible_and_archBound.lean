@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Real_poitouKernel_admissible_and_archBound
 
 set_option autoImplicit false
@@ -303,7 +309,7 @@ theorem gapsw80_t75_linear_sub_sq_le {a b t : ℝ} (hb : 0 < b) :
   have _em := Classical.em
   have hsq : (0:ℝ) ≤ (a - 2*b*t)^2 := sq_nonneg _
   rw [le_div_iff₀ (by positivity : (0:ℝ) < 4*b)]
-  nlinarith [hsq]
+  linarith [hsq]
 
 set_option maxHeartbeats 3200000 in
 
@@ -338,7 +344,7 @@ theorem gapsw80_t75_bourbakiKernel_decay :
   rw [mul_assoc, ← Real.exp_add]
   gcongr
   have hsq : (0:ℝ) ≤ (11/100) * (|x| - 25/22)^2 := by positivity
-  nlinarith [sq_abs x, hsq]
+  linarith [sq_abs x, hsq]
 
 set_option maxHeartbeats 3200000 in
 
@@ -435,8 +441,8 @@ theorem gapsw80_t75_g1_bound (x : ℝ) :
   have habs := abs_le.mp htanh
   rw [abs_le]
   rcases le_or_gt 0 x with hx | hx
-  · rw [abs_of_nonneg hx]; constructor <;> nlinarith [habs.1, habs.2]
-  · rw [abs_of_neg hx]; constructor <;> nlinarith [habs.1, habs.2]
+  · rw [abs_of_nonneg hx]; constructor <;> linarith [habs.1, habs.2]
+  · rw [abs_of_neg hx]; constructor <;> linarith [habs.1, habs.2]
 
 set_option maxHeartbeats 3200000 in
 
@@ -521,7 +527,7 @@ theorem gapsw80_t75_g1'_bound (x : ℝ) :
   have _em := Classical.em
   have hc : (0:ℝ) < (Real.cosh (x/2))^2 := pow_pos (Real.cosh_pos _) 2
   have h1 : (1:ℝ) ≤ (Real.cosh (x/2))^2 := by
-    nlinarith [Real.cosh_sq_sub_sinh_sq (x/2), sq_nonneg (Real.sinh (x/2))]
+    linarith [Real.cosh_sq_sub_sinh_sq (x/2), sq_nonneg (Real.sinh (x/2))]
   have hinv : (1/4:ℝ) / (Real.cosh (x/2))^2 ≤ 1/4 := by
     rw [div_le_iff₀ hc]; linarith
   have hpos : (0:ℝ) ≤ (1/4) / (Real.cosh (x/2))^2 := by positivity
@@ -652,7 +658,7 @@ theorem gapsw80_t75_bourbakiKernel_iterDeriv_decay :
           Real.exp_le_exp.mpr (by norm_num)
       _ ≤ 2 * Real.exp (7/2) := by linarith [Real.exp_pos (7/2:ℝ)]
   ·
-    simp only [iteratedDeriv_succ, iteratedDeriv_one]
+    simp only [iteratedDeriv_succ]
     exact gapsw80_t75_abs_deriv2_decay x
 
 set_option maxHeartbeats 6400000 in
@@ -749,9 +755,9 @@ theorem gapsw80_t76_re_mul_ofReal (ρ : ℂ) (x : ℝ) :
     ((ρ - 1/2) * (x:ℂ)).re = (ρ.re - 1/2) * x := by
   have _em := Classical.em
   simp only [Complex.mul_re, Complex.sub_re, Complex.ofReal_re,
-    Complex.ofReal_im, Complex.one_re, mul_zero, sub_zero]
+    Complex.ofReal_im, mul_zero, sub_zero]
   congr 1
-  simp [Complex.div_ofNat_re, Complex.one_re]
+  simp [Complex.one_re]
 
 set_option maxHeartbeats 6400000 in
 
@@ -806,10 +812,10 @@ theorem gapsw80_t76_zKT_eq_re_bourbakiLaplace (ρ : ℂ) (hρ : |ρ.re - 1/2| �
     rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
       Complex.exp_re, gapsw80_t76_re_mul_ofReal]
     have him : ((ρ - 1/2) * (x:ℂ)).im = ρ.im * x := by
-      simp only [Complex.mul_im, Complex.sub_im, Complex.ofReal_re,
+      simp only [Complex.mul_im, Complex.ofReal_re,
         Complex.ofReal_im, mul_zero, add_zero]
       congr 1
-      simp [Complex.div_ofNat_im, Complex.one_im]
+      simp [Complex.div_ofNat_im]
     rw [him]; ring
   rw [gapsw80_t21_zeroKernelTransform, gapsw80_t76_bourbakiLaplace]
   simp_rw [hptwise]
@@ -956,9 +962,9 @@ theorem gapsw80_t76_zKT_even_symm (ρ : ℂ) :
   have _em := Classical.em
   rw [gapsw80_t21_zeroKernelTransform, gapsw80_t21_zeroKernelTransform]
   have hρ' : (1 - (starRingEnd ℂ) ρ).re = 1 - ρ.re := by
-    simp [Complex.sub_re, Complex.one_re, Complex.conj_re]
+    simp [Complex.sub_re, Complex.conj_re]
   have hρ'' : (1 - (starRingEnd ℂ) ρ).im = ρ.im := by
-    simp [Complex.sub_im, Complex.one_im, Complex.conj_im]
+    simp [Complex.sub_im, Complex.one_im]
   rw [hρ', hρ'', ← integral_neg_eq_self
     (fun x => gapsw80_t75_bourbakiKernel x * Real.exp ((1 - ρ.re - 1/2) * x)
       * Real.cos (ρ.im * x)) volume]
@@ -1038,13 +1044,12 @@ theorem gapsw80_t76_gaussian_cos_integral (t : ℝ) :
       rw [show ((x:ℂ)^2) = (((x^2:ℝ)):ℂ) by push_cast; ring]
       simp only [Complex.add_re, Complex.mul_re, Complex.ofReal_re,
         Complex.ofReal_im, Complex.I_re, Complex.I_im, Complex.zero_re,
-        mul_zero, zero_mul, sub_zero, add_zero, mul_one, hbre, hbim]
+        mul_zero, zero_mul, sub_zero, add_zero, mul_one, hbre]
       ring
     have him : ((-11/100 : ℂ) * (x:ℂ)^2 + (t:ℂ)*I * x + 0).im = t * x := by
       rw [show ((x:ℂ)^2) = (((x^2:ℝ)):ℂ) by push_cast; ring]
       simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_re,
-        Complex.ofReal_im, Complex.I_re, Complex.I_im, Complex.zero_im,
-        mul_zero, zero_mul, add_zero, zero_add, mul_one, hbre, hbim]
+        Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, zero_mul, add_zero, zero_add, mul_one, hbre, hbim]
     rw [hre, him]
   simp_rw [hptwise]
   have hint := integrable_cexp_quadratic' hb ((t:ℂ)*I) 0
@@ -1081,8 +1086,8 @@ theorem gapsw80_t76_zKT_boundary_value (z : ℂ) (hz : z.re = 0 ∨ z.re = 1) :
     · congr 1; exact Complex.ext_iff.mpr ⟨h0, rfl⟩
     · rw [gapsw80_t76_zKT_even_symm z]; congr 1
       exact Complex.ext_iff.mpr
-        ⟨by simp [Complex.sub_re, Complex.one_re, Complex.conj_re, h1],
-         by simp [Complex.sub_im, Complex.one_im, Complex.conj_im, t]⟩
+        ⟨by simp [Complex.sub_re, Complex.one_re, h1],
+         by simp [Complex.sub_im, Complex.conj_im, t]⟩
   rw [heq0]
 
   have hre0 : (⟨0, t⟩ : ℂ).re = 0 := rfl
@@ -1095,7 +1100,7 @@ theorem gapsw80_t76_zKT_boundary_value (z : ℂ) (hz : z.re = 0 ∨ z.re = 1) :
       + gapsw80_t21_zeroKernelTransform gapsw80_t75_bourbakiKernel ⟨1, t⟩
       = 2 * ∫ x, Real.exp (-(11/100) * x^2) * Real.cos (t * x) := by
     rw [gapsw80_t21_zeroKernelTransform, gapsw80_t21_zeroKernelTransform]
-    simp only [hre0, hre1, him0, him1]
+    simp only [hre0, hre1, him1]
     rw [← integral_add hint0 hint1, ← integral_const_mul]
     congr 1; funext x
     have hcancel := gapsw80_t76_bourbaki_cosh_cancel x
@@ -1115,7 +1120,7 @@ theorem gapsw80_t76_zKT_boundary_value (z : ℂ) (hz : z.re = 0 ∨ z.re = 1) :
     have h := gapsw80_t76_zKT_even_symm (⟨0, t⟩ : ℂ)
     rw [h]; congr 1
     exact Complex.ext_iff.mpr
-      ⟨by simp [Complex.sub_re, Complex.one_re, Complex.conj_re],
+      ⟨by simp [Complex.sub_re, Complex.one_re],
        by simp [Complex.sub_im, Complex.one_im, Complex.conj_im]⟩
   have h2x : 2 * gapsw80_t21_zeroKernelTransform gapsw80_t75_bourbakiKernel ⟨0,t⟩
       = 2 * ∫ x, Real.exp (-(11/100)*x^2) * Real.cos (t*x) := by linarith [hsum, hsymm]
@@ -1264,7 +1269,7 @@ theorem gapsw80_t77_sinh_ge_cubic {x : ℝ} (hx : 0 ≤ x) :
       (p := fun s => Real.cosh s - 1) ht
       (Real.continuous_cosh.sub continuous_const)
       (fun s => ((gapsw80_t77_hasDerivAt_sinh s).sub (hasDerivAt_id s)))
-      (by simp [Real.sinh_zero])
+      (by simp)
       (fun s _ => sub_nonneg.mpr (gapsw80_t77_one_le_cosh s))
     linarith
   have hs2 : ∀ t, 0 ≤ t → 1 + t^2/2 ≤ Real.cosh t := by
@@ -1279,7 +1284,7 @@ theorem gapsw80_t77_sinh_ge_cubic {x : ℝ} (hx : 0 ≤ x) :
     have h := gapsw80_t77_nonneg_of_deriv_nonneg
       (P := fun s => Real.cosh s - 1 - s^2/2) (p := fun s => Real.sinh s - s) ht
       (Real.continuous_sinh.sub continuous_id) hd
-      (by simp [Real.cosh_zero])
+      (by simp)
       (fun s hs => sub_nonneg.mpr (hs1 s hs.1))
     linarith
   have hd3 : ∀ s, HasDerivAt (fun r => Real.sinh r - r - r^3/6)
@@ -1293,7 +1298,7 @@ theorem gapsw80_t77_sinh_ge_cubic {x : ℝ} (hx : 0 ≤ x) :
   have h := gapsw80_t77_nonneg_of_deriv_nonneg
     (P := fun s => Real.sinh s - s - s^3/6) (p := fun s => Real.cosh s - 1 - s^2/2) hx
     ((Real.continuous_cosh.sub continuous_const).sub ((continuous_pow 2).div_const 2)) hd3
-    (by simp [Real.sinh_zero])
+    (by simp)
     (fun s hs => by linarith [hs2 s hs.1])
   linarith
 
@@ -1433,7 +1438,7 @@ theorem gapsw80_t77_part1_nonneg {x : ℝ} (hx : 0 < x) :
   have h1 : (0:ℝ) < Real.exp (x/2) + 1 := by positivity
   have h2 : (0:ℝ) < Real.exp x + 1 := by positivity
   rw [div_sub_div _ _ h1.ne' h2.ne', div_nonneg_iff]
-  left; exact ⟨by nlinarith, by positivity⟩
+  left; exact ⟨by linarith, by positivity⟩
 
 set_option maxHeartbeats 6400000 in
 
@@ -1444,7 +1449,7 @@ theorem gapsw80_t77_integral_part1_eq_log_two :
   set G : ℝ → ℝ :=
     fun y => Real.log (1 + Real.exp (-y)) - 2 * Real.log (1 + Real.exp (-(y/2)))
   have hG0 : G 0 = -Real.log 2 := by
-    simp only [G, _root_.neg_zero, Real.exp_zero]
+    simp only [G, _root_.neg_zero]
     rw [show -((0:ℝ)/2) = 0 by norm_num, Real.exp_zero,
       show (1:ℝ)+1 = 2 by norm_num]
     ring
@@ -1459,7 +1464,7 @@ theorem gapsw80_t77_integral_part1_eq_log_two :
     have hcL : ContinuousAt Real.log (1+0) :=
       Real.continuousAt_log (by norm_num)
     have := (hcL.tendsto.comp h1).sub ((hcL.tendsto.comp h2).const_mul 2)
-    simpa [G, Real.log_one] using this
+    simpa [Real.log_one] using this
   have hcont : ContinuousWithinAt G (Set.Ici (0:ℝ)) 0 :=
     (gapsw80_t77_part1_hasDerivAt 0).continuousAt.continuousWithinAt
   have hint : IntegrableOn
@@ -1477,7 +1482,7 @@ theorem gapsw80_t77_exp_three_gt_twenty : (20:ℝ) < Real.exp 3 := by
   have _em := Classical.em
   have h := Real.sum_le_exp_of_nonneg (x := (3:ℝ)) (by norm_num) 12
   refine lt_of_lt_of_le ?_ h
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial]
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero]
   norm_num
 
 set_option maxHeartbeats 3200000 in
@@ -1504,7 +1509,7 @@ theorem gapsw80_t77_J_integrand_bound {x : ℝ} (hx : 0 < x) :
   have hden : (0:ℝ) < 6 + x^2 := by positivity
   have hx3 : (0:ℝ) < x + x^3/6 := by positivity
   have hcnn : (0:ℝ) ≤ 1 - (11/100)*x^2/2 + ((11/100)*x^2)^2/6 := by
-    nlinarith [sq_nonneg ((11/100:ℝ)*x^2 - 3/2), sq_nonneg x]
+    linarith [sq_nonneg ((11/100:ℝ)*x^2 - 3/2), sq_nonneg x]
   have hrep : (6:ℝ)*x/(6+x^2)*(x+x^3/6) = x^2 := by
     rw [div_mul_eq_mul_div, div_eq_iff hden.ne']; ring
   rw [div_le_iff₀ hsinh_pos]
@@ -1576,7 +1581,7 @@ theorem gapsw80_t77_inv_sinh_Ioi_three :
       have := hnum.div hden (by norm_num)
       simpa [Pi.div_def] using this
     have := (Real.continuousAt_log one_ne_zero).tendsto.comp h1
-    simpa [Real.log_one, G, Function.comp_def] using this
+    simpa [Real.log_one, Function.comp_def] using this
   have hcont : ContinuousWithinAt G (Set.Ici (3:ℝ)) 3 :=
     (hderiv 3 Set.self_mem_Ici).continuousAt.continuousWithinAt
   have hnn : ∀ x ∈ Set.Ioi (3:ℝ), (0:ℝ) ≤ 1/Real.sinh x := fun x hx => by
@@ -1749,9 +1754,9 @@ theorem gapsw80_t77_J_lt :
     rw [Real.log_lt_iff_lt_exp (by norm_num)]
     have h := Real.sum_le_exp_of_nonneg (x := (917:ℝ)/1000) (by norm_num) 8
     refine lt_of_lt_of_le ?_ h
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial]; norm_num
+    simp only [Finset.sum_range_succ, Nat.factorial]; norm_num
   have htailb := gapsw80_t77_J_tail_bound
-  nlinarith [hH, hT, hlog52, htailb]
+  linarith [hH, hT, hlog52, htailb]
 
 set_option maxHeartbeats 12800000 in
 
@@ -1773,7 +1778,7 @@ theorem gapsw80_t77_sqrt_100pi_div_11_lt :
     Real.sqrt (100 * Real.pi / 11) < (5345:ℝ)/1000 := by
   have _em := Classical.em
   have hpi := Real.pi_lt_d6
-  have h1 : 100 * Real.pi / 11 < (5345/1000:ℝ)^2 := by nlinarith
+  have h1 : 100 * Real.pi / 11 < (5345/1000:ℝ)^2 := by linarith
   calc Real.sqrt (100*Real.pi/11) < Real.sqrt ((5345/1000)^2) :=
         Real.sqrt_lt_sqrt (by positivity) h1
     _ = 5345/1000 := Real.sqrt_sq (by norm_num)
@@ -1795,11 +1800,11 @@ theorem gapsw80_t77_log_4000pi_div_9805_gt :
         norm_num [Nat.factorial]
       linarith [h1, h2]
     refine lt_of_le_of_lt habs ?_
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial,
+    simp only [Finset.sum_range_zero, Nat.factorial,
       abs_of_nonneg (show (0:ℝ) ≤ 248/1000 by norm_num)]
     norm_num
   calc Real.exp ((248:ℝ)/1000) < 12566368/9805000 := hexp
-    _ < 4000 * Real.pi / 9805 := by nlinarith
+    _ < 4000 * Real.pi / 9805 := by linarith
 
 set_option maxHeartbeats 6400000 in
 
@@ -1820,7 +1825,7 @@ theorem gapsw80_t77_part1_integrableOn :
           (Tendsto.atTop_div_const (by norm_num) tendsto_id))
       have hcL := (Real.continuousAt_log (show (1:ℝ)+0 ≠ 0 by norm_num)).tendsto
       have := (hcL.comp h1).sub ((hcL.comp h2).const_mul 2)
-      simpa [Real.log_one] using this)
+      simpa using this)
 
 set_option maxHeartbeats 6400000 in
 
@@ -1855,7 +1860,7 @@ theorem gapsw80_t77_bourbakiArchDerivedLowerBound :
   have hnum : (290774257297357:ℝ)/72201776446800 - 5*(6931471808/10^10)
       + 248/1000 - ((231429/500000)*(917/1000) + (-689337/4000000) + 2/19)
       - (5345/1000)/12 > 0 := by norm_num
-  nlinarith [hγ, hL, hJ, hS, hlog2, hrew, hnum]
+  linarith [hγ, hL, hJ, hS, hlog2, hrew, hnum]
 
 end FLT.Gapsw80T77BourbakiArchDerivedLowerBoundProof
 

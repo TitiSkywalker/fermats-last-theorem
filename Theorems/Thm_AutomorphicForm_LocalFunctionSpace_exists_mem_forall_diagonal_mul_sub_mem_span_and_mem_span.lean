@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_LocalFunctionSpace_exists_mem_forall_diagonal_mul_sub_mem_span_and_mem_span
+module
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_LocalFunctionSpace_exists_mem_forall_diagonal_mul_sub_mem_span_and_mem_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

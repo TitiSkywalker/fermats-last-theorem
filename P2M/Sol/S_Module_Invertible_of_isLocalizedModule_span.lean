@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Invertible_of_isLocalizedModule_span
 
 set_option autoImplicit false
@@ -96,7 +102,7 @@ theorem inv_descent_core
     rw [IsLocalizedModule.map_comp]
     apply TensorProduct.ext'
     intro ξ m
-    simp only [LinearMap.comp_apply, T, TensorProduct.map_tmul, evalT_tmul, contractLeft_apply, Algebra.linearMap_apply]
+    simp only [LinearMap.comp_apply, T, TensorProduct.map_tmul, evalT_tmul, contractLeft_apply]
     exact (IsLocalizedModule.map_apply (Submonoid.powers (r.1 : R)) (φ r) (Algebra.linearMap R (Rₚ r)) ξ m).symm
   rw [hmap]
   exact evalT_bijective (Submonoid.powers (r.1 : R)) (Rₚ r) (Mₚ r)

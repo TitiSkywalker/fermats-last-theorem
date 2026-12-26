@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_CartierDuality
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
-import P2M.Sol.S_PDivisibleGroup_CartierDuality_tateModule_pairing_rep_eq_cyclotomicCharacter_smul_pairing_of_isFrobeniusAt_of_comp_transition_of_forall_comp_eq_of_forall_valuation_sub_pow_lt_one
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_CartierDuality
+public import P2M.Util
+public import P2M.Sol.S_PDivisibleGroup_CartierDuality_tateModule_pairing_rep_eq_cyclotomicCharacter_smul_pairing_of_isFrobeniusAt_of_comp_transition_of_forall_comp_eq_of_forall_valuation_sub_pow_lt_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

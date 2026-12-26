@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_iso_forall_pullback_mapIso_eq_of_iSup_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_iso_forall_pullback_mapIso_eq_of_iSup_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_nonempty_iso_unit_of_forall_pullback_piEvalRingHom
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
@@ -47,9 +52,8 @@ theorem pullbackComp_id_app {X : Scheme.{u}} (V : X.Opens) (M : X.Modules) (hg :
   have h' := congrArg (fun t => (Scheme.Modules.pullbackComp (𝟙 _) V.ι).hom ≫ t) h
   simp only [Iso.hom_inv_id_assoc] at h'
   have h'' := NatTrans.congr_app h' M
-  simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.rightUnitor_hom_app,
-    eqToHom_app] at h''
-  simp only [Iso.trans_hom, Iso.app_hom, Scheme.Modules.pullbackCongr, eqToIso.hom, eqToHom_app]
+  simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.rightUnitor_hom_app] at h''
+  simp only [Iso.trans_hom, Iso.app_hom, Scheme.Modules.pullbackCongr, eqToHom_app]
   erw [Category.comp_id] at h''
   exact h''.symm
 
@@ -62,7 +66,7 @@ theorem key {X : Scheme.{u}} (V : X.Opens) (M M' : X.Modules) (g : (V : Scheme.{
   subst hg1
   rw [pullbackComp_id_app, pullbackComp_id_app]
   ext : 1
-  simp only [Functor.mapIso_hom, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv]
+  simp only [Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv]
   have nat := (Scheme.Modules.pullbackId (V : Scheme.{u})).hom.naturality e.hom
 
   rw [Functor.id_map] at nat

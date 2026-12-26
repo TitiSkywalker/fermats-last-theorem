@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Mathlib.RingTheory.Finiteness.Basic
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_iff_of_cochain_equiv
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem map_comap_range (q : ℕ) :
         ((LinearMap.range (F.d K q)).comap (LinearMap.ker (F.d K (q + 1))).subtype)
       = (LinearMap.range (G.d K' q)).comap (LinearMap.ker (G.d K' (q + 1))).subtype := by
   ext y
-  simp only [Submodule.mem_map, Submodule.mem_comap, Submodule.coe_subtype, LinearMap.mem_range]
+  simp only [Submodule.mem_map, Submodule.mem_comap, Submodule.coe_subtype]
   constructor
   · rintro ⟨x, ⟨z, hz⟩, rfl⟩
     exact ⟨e q z, by show G.d K' q (e q z) = e (q + 1) x.1; rw [← he, hz]⟩

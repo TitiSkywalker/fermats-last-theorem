@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_Dieudonne_ModpRealization
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_Dieudonne_ModpRealization
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_apply_apply_mk_eq_apply_mk_subst_of_forall_apply_eq_nilEval
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ variable {C : Type} [CommRing C] [Algebra B C]
 noncomputable abbrev bnd (σ : Type) [Fintype σ] [DecidableEq σ] (n : ℕ) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun _ => n
 
 theorem le_bnd_iff (n : ℕ) (m : σ →₀ ℕ) : m ≤ bnd σ n ↔ ∀ i, m i ≤ n := by
-  simp [bnd, Finsupp.le_def]
+  simp [Finsupp.le_def]
 
 theorem prod_pow_eq_zero (J : Ideal C) (n : ℕ) (hJ : J ^ (n + 1) = ⊥) (a : σ → C) (ha : ∀ i, a i ∈ J)
     (m : σ →₀ ℕ) (hm : ¬ m ≤ bnd σ n) : (m.prod fun i k => a i ^ k) = 0 := by

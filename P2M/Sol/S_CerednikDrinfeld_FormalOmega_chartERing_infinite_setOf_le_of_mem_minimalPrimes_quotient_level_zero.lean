@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_chartERing_infinite_setOf_le_of_mem_minimalPrimes_quotient_level_zero
 
 set_option autoImplicit false
@@ -68,7 +74,7 @@ noncomputable def χ₀ : MvPolynomial (Fin 2) 𝒪 →+* T 𝒪 π :=
 theorem χ₀_C_π : χ₀ 𝒪 π (MvPolynomial.C π) = 0 := by
   simp only [χ₀, RingHom.coe_comp, Function.comp_apply, MvPolynomial.map_C,
     Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span rfl : π ∈ Ideal.span ({π} : Set 𝒪)),
-    MvPolynomial.C_0, map_zero]
+    map_zero]
 
 theorem χ₀_edgeRel : χ₀ 𝒪 π (edgeRel 𝒪 π) = 0 := by
   rw [edgeRel, map_sub, χ₀_C_π, sub_zero]
@@ -192,11 +198,11 @@ theorem φ_surjective (i : Fin 2) : Function.Surjective (φ k i) := by
   obtain ⟨j, hj⟩ : ∃ j : Fin 2, j ≠ i := ⟨i + 1, by fin_cases i <;> decide⟩
   have hcomp : (φ k i).comp (Polynomial.eval₂RingHom (MvPolynomial.C) (MvPolynomial.X j)) = RingHom.id _ := by
     apply Polynomial.ringHom_ext
-    · intro a; simp [Polynomial.eval₂RingHom, φ_C]
-    · simp [Polynomial.eval₂RingHom, φ_X_of_ne k hj]
+    · intro a; simp [φ_C]
+    · simp [φ_X_of_ne k hj]
   intro g
   exact ⟨Polynomial.eval₂RingHom (MvPolynomial.C) (MvPolynomial.X j) g, by
-    have := congrArg (fun f => f g) hcomp; simpa using this⟩
+    have := congrArg (fun f => f g) hcomp; exact this⟩
 
 theorem φ_discr_ne_zero [IsDomain k] (i : Fin 2) (r : ℕ) (hr : 2 ≤ r) :
     φ k i ((MvPolynomial.X 0 ^ (r - 1) - 1) * (MvPolynomial.X 1 ^ (r - 1) - 1)) ≠ 0 := by
@@ -262,7 +268,7 @@ theorem solution
     (MvPolynomial.X 0 ^ (r - 1) - 1) * (MvPolynomial.X 1 ^ (r - 1) - 1) with hdk
   have hψd : ψ 𝒪 π dk = d₁ := by
     have h1 : MvPolynomial.map (Ideal.Quotient.mk (Ideal.span ({π} : Set 𝒪))) (edgeDiscr 𝒪 r) = dk := by
-      simp [edgeDiscr, hdk, map_mul, map_sub, map_pow, MvPolynomial.map_X, map_one]
+      simp [hdk, map_mul, map_sub, map_pow, MvPolynomial.map_X, map_one]
     have h2 := congrArg (fun f => f (edgeDiscr 𝒪 r)) (ψ_comp_map 𝒪 π)
     simp only [RingHom.coe_comp, Function.comp_apply, h1] at h2
     exact h2

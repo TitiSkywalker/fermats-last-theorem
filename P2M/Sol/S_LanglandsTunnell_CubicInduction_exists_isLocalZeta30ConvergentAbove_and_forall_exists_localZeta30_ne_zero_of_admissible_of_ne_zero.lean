@@ -1,20 +1,21 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Theorems.Thm_LanglandsTunnell_CubicInduction_setIntegral_valuationShell_eq_zero_of_forall_integral_mul_modulus_cpow_eq_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_apply_iotaGL_diagUnitGL2_mul_upperUnipotent3_mul_of_isGL3PsiWhittakerFn
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_forall_setIntegral_valuationShell_addChar_mul_eq_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_diagUnitGL2_mul_eq_zero_of_lt_valued_of_isGL3PsiWhittakerFn
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_polynomial_mul_localZeta30_eq_and_dual_of_isGL3PsiWhittakerFn
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_setIntegral_valuationShell_eq_zero_of_forall_integral_mul_modulus_cpow_eq_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_apply_iotaGL_diagUnitGL2_mul_upperUnipotent3_mul_of_isGL3PsiWhittakerFn
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_forall_setIntegral_valuationShell_addChar_mul_eq_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_diagUnitGL2_mul_eq_zero_of_lt_valued_of_isGL3PsiWhittakerFn
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_polynomial_mul_localZeta30_eq_and_dual_of_isGL3PsiWhittakerFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_isLocalZeta30ConvergentAbove_and_forall_exists_localZeta30_ne_zero_of_admissible_of_ne_zero
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -169,7 +170,7 @@ theorem coe_iotaGL_diagUnitGL2 (u : (v.adicCompletion ℚ)ˣ) :
     ((iotaGL (diagUnitGL2 u) : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) =
       Matrix.diagonal ![(u : v.adicCompletion ℚ), 1, 1] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, diagUnitGL2]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 end LocalZetaRational
 
@@ -272,7 +273,7 @@ theorem solution
     let U' : Subgroup (LocalGL3 v) := Uv.map (MulAut.conj g₀).toMonoidHom
     have hU'o : IsOpen (U' : Set (LocalGL3 v)) := by
       have : (U' : Set (LocalGL3 v)) = (Homeomorph.mulLeft g₀).trans (Homeomorph.mulRight g₀⁻¹) '' (Uv : Set (LocalGL3 v)) := by
-        ext k; simp [U', Subgroup.mem_map, MulAut.conj_apply]
+        ext k; simp [U', MulAut.conj_apply]
       rw [this]; exact (Homeomorph.isOpenMap _) _ hUo
     obtain ⟨m, hm⟩ := LocalZetaRational.exists_principalCongruence3_le_of_isOpen v U' hU'o
     refine ⟨-(m : ℤ), fun x hx => ?_⟩
@@ -312,7 +313,7 @@ theorem solution
     let U' : Subgroup (LocalGL3 v) := Uv.map (MulAut.conj g).toMonoidHom
     have hU'o : IsOpen (U' : Set (LocalGL3 v)) := by
       have : (U' : Set (LocalGL3 v)) = (Homeomorph.mulLeft g).trans (Homeomorph.mulRight g⁻¹) '' (Uv : Set (LocalGL3 v)) := by
-        ext k'; simp [U', MulAut.conj_apply]
+        ext k'; simp [U']
       rw [this]; exact (Homeomorph.isOpenMap _) _ hUo
     obtain ⟨m₁, hm₁⟩ := LocalZetaRational.exists_principalCongruence3_le_of_isOpen v U' hU'o
     obtain ⟨c, hc⟩ := hχ
@@ -330,14 +331,14 @@ theorem solution
     have hdmul : ∀ a' b' : (v.adicCompletion ℚ)ˣ, diagUnitGL2 (a' * b') = diagUnitGL2 a' * diagUnitGL2 b' := by
       intro a' b'
       apply Units.ext
-      simp only [diagUnitGL2, Units.val_mul]
+      simp only [Units.val_mul]
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
     have hdinv : ∀ b' : (v.adicCompletion ℚ)ˣ, (diagUnitGL2 b')⁻¹ = diagUnitGL2 b'⁻¹ := by
       intro b'
       rw [inv_eq_iff_mul_eq_one, ← hdmul, mul_inv_cancel]
       apply Units.ext
-      simp only [diagUnitGL2, Units.val_one]
+      simp only [Units.val_one]
       ext i j
       fin_cases i <;> fin_cases j <;> simp
 
@@ -345,13 +346,13 @@ theorem solution
       refine ⟨(mem_localMaximalCompact3_iff (𝓞 ℚ) ℚ v).mpr ⟨?_, ?_⟩, ?_⟩
       · intro i j
         rw [LocalZetaRational.coe_iotaGL_diagUnitGL2]
-        fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, hbv]
+        fin_cases i <;> fin_cases j <;> simp [hbv]
       · intro i j
         rw [← map_inv, hdinv, LocalZetaRational.coe_iotaGL_diagUnitGL2]
-        fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, hbvi, hbv]
+        fin_cases i <;> fin_cases j <;> simp [hbvi, hbv]
       · intro i j
         rw [LocalZetaRational.coe_iotaGL_diagUnitGL2]
-        fin_cases i <;> fin_cases j <;> (try simp [Matrix.diagonal]) <;> first | exact hbm | (simpa using hbm)
+        fin_cases i <;> fin_cases j <;> (try simp) <;> first | exact hbm | (simpa using hbm)
     have hmem : g⁻¹ * iotaGL (diagUnitGL2 b) * g ∈ Uv := by
       have := hm₁ hdb
       simp only [U', Subgroup.mem_map, MulEquiv.coe_toMonoidHom, MulAut.conj_apply] at this

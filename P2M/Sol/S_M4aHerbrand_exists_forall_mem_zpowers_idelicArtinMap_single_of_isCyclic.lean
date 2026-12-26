@@ -1,23 +1,20 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_NormIndex_AdmissibleExpOfDegree
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Definitions.Def_GroupCohomology_CyclicCarry
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Theorems.Thm_M4aHerbrand_exists_localCoordinate_carry_eq_zsmul_and_div_natCard_decomp_eq_of_idelicArtinMap
-import Theorems.Thm_NumberField_PlaceDecomp_exists_carryClassHom_surjective_ker_eq_norms_adicCompletion
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_forall_exists_pow_eq_of_valued_sub_one_le
-import Theorems.Thm_M4aHerbrand_exists_hom_res_decomp_ideles_adicCompletion_apply
-import Theorems.Thm_M4aHerbrand_idelicArtinMap_single_mul_zpow_inv_mem_inertia_of_isArithFrobAt
-import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
-import Theorems.Thm_groupCohomology_map_carry_H2pi_eq_smul_carry
-import Theorems.Thm_NumberField_PlaceDecomp_exists_localLevel_ringEquiv_adicCompletion
-import Theorems.Thm_ExtCitation_LocalLevel_existsUnique_isLocalFundamentalClass
-import Theorems.Thm_ExtCitation_LocalLevel_isZero_H1_and_natCard_H2_and_span_res_of_isLocalFundamentalClass
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_NormIndex_AdmissibleExpOfDegree
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Theorems.Thm_M4aHerbrand_exists_localCoordinate_carry_eq_zsmul_and_div_natCard_decomp_eq_of_idelicArtinMap
+public import Theorems.Thm_NumberField_PlaceDecomp_exists_carryClassHom_surjective_ker_eq_norms_adicCompletion
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_forall_exists_pow_eq_of_valued_sub_one_le
+public import Theorems.Thm_M4aHerbrand_exists_hom_res_decomp_ideles_adicCompletion_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_exists_forall_mem_zpowers_idelicArtinMap_single_of_isCyclic
 attribute [-instance] LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 FrobeniusDensity.isMaximal_ratPrimeIdeal LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
 attribute [-simp] AutomorphicForm.CuspidalityNotion.mk.injEq AutomorphicForm.HeckeEigensystem.twist_b AutomorphicForm.satakePow_zero AutomorphicForm.HeckeEigensystem.twist_a AutomorphicForm.HeckeEigensystem.mk.injEq AutomorphicForm.HeckeEigensystem.mk.sizeOf_spec AutomorphicForm.DescentPackage.mk.injEq AutomorphicForm.DescentPackage.mk.sizeOf_spec AutomorphicForm.CuspidalityNotion.mk.sizeOf_spec AutomorphicForm.satakePow_one TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec Rep.coe_invariantsMap_apply Rep.tateH0Map_mk Rep.coe_tateHneg1Map_apply Representation.coe_normToInvariants_apply Representation.normBar_mk NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent IsLocalRing.principalUnits_zero groupCohomology.Cores.Transversal.mk.sizeOf_spec groupCohomology.Cores.Transversal.mk.injEq
@@ -66,7 +63,7 @@ theorem exists_pow_index_generates {G : Type*} [Group G] [Finite G] (s : G) (hs 
     have hg : (g : G) ∈ Subgroup.zpowers (s ^ D.index) := by rw [heq]; exact g.2
     obtain ⟨z, hz⟩ := hg
     refine ⟨z, Subtype.ext ?_⟩
-    simp only [SubgroupClass.coe_zpow]
+    simp only
     exact hz
   · rw [mul_comm]
     exact Subgroup.card_mul_index D
@@ -246,7 +243,7 @@ theorem map_top_subtype_injective (B : Rep ℤ G) :
         ((groupCohomology.map (⊤ : Subgroup G).subtype (𝟙 (Rep.res (⊤ : Subgroup G).subtype B)) 2).hom y) = y := by
     intro y
     have hy := congrArg (fun T => (ModuleCat.Hom.hom T) y) key
-    simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at hy
+    simp only [ModuleCat.hom_comp] at hy
     exact hy
   exact Function.LeftInverse.injective hleft
 
@@ -260,7 +257,7 @@ theorem exists_eq_zsmul_map_of_span (hθ'θ : θ' ≫ θ = 𝟙 A)
       (groupCohomology.map (MonoidHom.id G) θ 2).hom ((groupCohomology.map (MonoidHom.id G) θ' 2).hom y) = y := by
     intro y
     have hc' := congrArg (fun T => (ModuleCat.Hom.hom T) y) (groupCohomology.map_id_comp θ' θ 2)
-    simp only [hθ'θ, groupCohomology.map_id, ModuleCat.hom_comp, ModuleCat.hom_id, LinearMap.comp_apply,
+    simp only [hθ'θ, groupCohomology.map_id, ModuleCat.hom_comp, LinearMap.comp_apply,
       LinearMap.id_apply] at hc'
     exact hc'.symm
   set X' := (groupCohomology.map (MonoidHom.id G) θ' 2).hom c with hX'
@@ -285,8 +282,7 @@ theorem natCard_dvd_of_zsmul_map_eq_zero [Finite G] (hθθ' : θ ≫ θ' = 𝟙 
       (groupCohomology.map (MonoidHom.id G) θ' 2).hom ((groupCohomology.map (MonoidHom.id G) θ 2).hom y) = y := by
     intro y
     have hc' := congrArg (fun T => (ModuleCat.Hom.hom T) y) (groupCohomology.map_id_comp θ θ' 2)
-    simp only [hθθ', groupCohomology.map_id, ModuleCat.hom_comp, ModuleCat.hom_id, LinearMap.comp_apply,
-      LinearMap.id_apply] at hc'
+    simp only [hθθ', groupCohomology.map_id, ModuleCat.hom_comp, ModuleCat.hom_id, LinearMap.id_apply] at hc'
     exact hc'.symm
   have hm' : m • u = 0 := by
     have h := congrArg ((groupCohomology.map (MonoidHom.id G) θ' 2).hom) hm

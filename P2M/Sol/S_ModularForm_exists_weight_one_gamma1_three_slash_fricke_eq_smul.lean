@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_HexagonalLattice_summable_thetaTerm_and_tsum_neg_inv_three_mul
-import Theorems.Thm_CongruenceSubgroup_closure_T_U_neg_one_eq_Gamma0_three
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HexagonalLattice_summable_thetaTerm_and_tsum_neg_inv_three_mul
+public import Theorems.Thm_CongruenceSubgroup_closure_T_U_neg_one_eq_Gamma0_three
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul
 
 set_option autoImplicit false
@@ -21,7 +26,7 @@ def hexForm (v : ℤ × ℤ) : ℤ :=
 lemma hexForm_nonneg (v : ℤ × ℤ) : 0 ≤ hexForm v := by
   obtain ⟨a, b⟩ := v
   simp only [hexForm_mk]
-  nlinarith [sq_nonneg (a + b), sq_nonneg a, sq_nonneg b]
+  linarith [sq_nonneg (a + b), sq_nonneg a, sq_nonneg b]
 
 lemma hexForm_eq_zero_iff (v : ℤ × ℤ) : hexForm v = 0 ↔ v = (0, 0) := by
   obtain ⟨a, b⟩ := v
@@ -35,7 +40,7 @@ lemma sq_add_sq_le_two_mul_hexForm (v : ℤ × ℤ) :
     v.1 ^ 2 + v.2 ^ 2 ≤ 2 * hexForm v := by
   obtain ⟨a, b⟩ := v
   simp only [hexForm_mk]
-  nlinarith [sq_nonneg (a + b)]
+  linarith [sq_nonneg (a + b)]
 
 def hexFormNat (v : ℤ × ℤ) : ℕ :=
   (hexForm v).toNat
@@ -67,7 +72,7 @@ lemma norm_latticeTerm_le_of_le_im {T : ℝ} (hT : 0 < T) {τ : ℂ} (hτ : T �
     have h2 : ((2 * hexForm v : ℤ) : ℝ) = 2 * (hexFormNat v : ℝ) := by
       push_cast [coe_hexFormNat]; ring_nf
       norm_cast
-      simp [coe_hexFormNat]
+      simp
     calc (v.1 : ℝ) ^ 2 + (v.2 : ℝ) ^ 2 = ((v.1 ^ 2 + v.2 ^ 2 : ℤ) : ℝ) := by push_cast; ring
       _ ≤ ((2 * hexForm v : ℤ) : ℝ) := by exact_mod_cast this
       _ = 2 * (hexFormNat v : ℝ) := h2
@@ -142,7 +147,7 @@ lemma ne_zero_of_im_pos {σ : ℂ} (hσ : 0 < σ.im) : σ ≠ 0 := by
 lemma im_neg_one_div_three_mul_pos {σ : ℂ} (hσ : 0 < σ.im) : 0 < (-1 / (3 * σ)).im := by
   have h3σ : (3 : ℂ) * σ ≠ 0 := mul_ne_zero (by norm_num) (ne_zero_of_im_pos hσ)
   have him : ((3 : ℂ) * σ).im = 3 * σ.im := by
-    simp [Complex.mul_im]
+    simp
   rw [show (-1 / (3 * σ) : ℂ) = -((3 : ℂ) * σ)⁻¹ by rw [neg_div, one_div]]
   rw [Complex.neg_im, Complex.inv_im, neg_div, neg_neg, him]
   exact div_pos (by linarith) (Complex.normSq_pos.mpr h3σ)
@@ -481,10 +486,10 @@ lemma sqrt_three_mul_sqrt_three : ((Real.sqrt 3 : ℝ) : ℂ) * ((Real.sqrt 3 : 
 lemma U_denom_ne_zero {z : ℂ} (hz : 0 < z.im) : (-3 : ℂ) * z + 1 ≠ 0 := by
   intro h
   have him : ((-3 : ℂ) * z + 1).im = -3 * z.im := by
-    simp [Complex.add_im, Complex.mul_im]
+    simp [Complex.add_im]
   rw [h] at him
   simp only [Complex.zero_im] at him
-  nlinarith
+  linarith
 
 lemma U_smul_eq_fricke_translate_fricke {z : ℂ} (hz : 0 < z.im) :
     z / ((-3) * z + 1) = -1 / (3 * (-1 / (3 * z) + 1)) := by
@@ -565,11 +570,11 @@ theorem norm_latticeSum_le_of_one_le_im {τ : ℂ} (hτ : 1 ≤ τ.im) :
       ≤ Real.exp (-(π * (v.1 : ℝ) ^ 2)) * Real.exp (-(π * (v.2 : ℝ) ^ 2)) := by
     intro v
     have h := norm_latticeTerm_le_of_le_im one_pos hτ v
-    simpa only [mul_one, one_mul] using h
+    simpa only [mul_one] using h
 
   have hgauss : Summable fun v : ℤ × ℤ =>
       Real.exp (-(π * (v.1 : ℝ) ^ 2)) * Real.exp (-(π * (v.2 : ℝ) ^ 2)) := by
-    simpa only [mul_one, one_mul] using summable_gaussian_prod one_pos
+    simpa only [mul_one] using summable_gaussian_prod one_pos
   have hsum_norm : Summable fun v : ℤ × ℤ => ‖latticeTerm τ v‖ :=
     Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hdom hgauss
   calc ‖latticeSum τ‖ ≤ ∑' v : ℤ × ℤ, ‖latticeTerm τ v‖ := norm_tsum_le_tsum_norm hsum_norm
@@ -583,7 +588,7 @@ theorem isBoundedAtImInfty_hexThetaH : IsBoundedAtImInfty hexThetaH := by
 
 lemma im_add_natCast_div_three (w : ℂ) (n : ℕ) : ((w + (n : ℂ)) / 3).im = w.im / 3 := by
   rw [show (3 : ℂ) = ((3 : ℝ) : ℂ) by norm_num, Complex.div_ofReal_im]
-  simp [Complex.add_im]
+  simp
 
 lemma norm_neg_I_div_sqrt_three_le_one :
     ‖(-Complex.I / ((Real.sqrt 3 : ℝ) : ℂ))‖ ≤ 1 := by
@@ -615,7 +620,7 @@ theorem hexThetaH_slash_repOfLabel_apply (k : ZMod 3) (z : ℍ) :
     simp only [show Gamma0Three.repOfLabel (some k) 0 0 = 0 from rfl,
       show Gamma0Three.repOfLabel (some k) 0 1 = -1 from rfl,
       show Gamma0Three.repOfLabel (some k) 1 0 = 1 from rfl,
-      show Gamma0Three.repOfLabel (some k) 1 1 = (k.val : ℤ) from rfl, eq_intCast]
+      show Gamma0Three.repOfLabel (some k) 1 1 = (k.val : ℤ) from rfl]
     push_cast
     rw [zero_mul, zero_add, one_mul]
 
@@ -737,7 +742,7 @@ theorem mdifferentiable_hexThetaH : MDiff hexThetaH := by
   rw [UpperHalfPlane.mdifferentiable_iff]
   refine DifferentiableOn.congr (f := latticeSum) differentiableOn_latticeSum
     (fun z hz => ?_)
-  simp [hexThetaH, Function.comp_apply, UpperHalfPlane.ofComplex_apply_of_im_pos hz]
+  simp [hexThetaH, UpperHalfPlane.ofComplex_apply_of_im_pos hz]
 
 end
 p2m_reactivate "P2MW.S_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul.A2Theta3 P2MW.S_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul.A2Theta3.LatticeSum P2MW.S_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul.A2Theta3.Gamma0Three"

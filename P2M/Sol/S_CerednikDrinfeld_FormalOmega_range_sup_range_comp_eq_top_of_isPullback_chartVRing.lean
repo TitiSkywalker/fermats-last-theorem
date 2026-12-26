@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_range_sup_range_comp_eq_top_of_isPullback_chartVRing
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
@@ -83,7 +88,7 @@ theorem coord_tmul (i : Fin 2) (b : B) (w : ↥(stdFullLattice (𝒪 := 𝒪) K)
     coord B i (b ⊗ₜ[𝒪] w) = b * algebraMap 𝒪 B (coordEquiv w i) := by
   show (Algebra.TensorProduct.basis B stdBasis).repr (b ⊗ₜ[𝒪] w) i = _
   rw [Algebra.TensorProduct.basis_repr_tmul]
-  simp [stdBasis, Module.Basis.ofEquivFun_repr_apply]
+  simp [Module.Basis.ofEquivFun_repr_apply]
   rfl
 
 theorem coord_tmul_stdBasisVec (i j : Fin 2) (b : B) :
@@ -112,7 +117,7 @@ theorem eq_of_span_tmul_add_one_tmul_eq (a a' : B)
   obtain ⟨t, ht⟩ := Submodule.mem_span_singleton.mp hmem
   have h1 := congrArg (coord B 1) ht
   have h0 := congrArg (coord B 0) ht
-  simp only [map_smul, map_add, coord_tmul_stdBasisVec, smul_eq_mul] at h0 h1
+  simp only [map_smul, map_add, coord_tmul_stdBasisVec] at h0 h1
   simp at h0 h1
   rw [h1, one_mul] at h0
   exact h0.symm
@@ -246,8 +251,8 @@ theorem act_g₁_le : (FullLattice.act g₁ (stdFullLattice (𝒪 := 𝒪) K)).1
   rw [g₁_mulVec π g₁ hg₁]
   intro i; fin_cases i
   · obtain ⟨a, ha⟩ := hw 0
-    exact ⟨π * a, by simp [← ha, map_mul]⟩
-  · simpa using hw 1
+    exact ⟨π * a, by simp [← ha]⟩
+  · exact hw 1
 
 include hg₁ in
 
@@ -258,9 +263,9 @@ theorem act_pi_le_act_g₁ :
   obtain ⟨w, hw, rfl⟩ := mem_latticeMap.mp hv
   refine mem_latticeMap.mpr ⟨![w 0, algebraMap 𝒪 K π * w 1], ?_, ?_⟩
   · intro i; fin_cases i
-    · simpa using hw 0
+    · exact hw 0
     · obtain ⟨a, ha⟩ := hw 1
-      exact ⟨π * a, by simp [← ha, map_mul]⟩
+      exact ⟨π * a, by simp [← ha]⟩
   · rw [g₁_mulVec π g₁ hg₁, scalarGL_mulVec, unitK_coe]
     ext i
     fin_cases i <;> simp
@@ -673,7 +678,7 @@ theorem ofEq_latticeMapEquiv_eq (g : GL (Fin 2) K) (c : Kˣ)
   congr 1
   ext i
   fin_cases i <;> fin_cases j <;>
-    simp [stdBasisVec, Matrix.mulVec, Matrix.GeneralLinearGroup.map_apply, Algebra.smul_def]
+    simp [stdBasisVec, Matrix.mulVec, Algebra.smul_def]
 
 omit [IsFractionRing 𝒪 K] in
 
@@ -849,14 +854,14 @@ theorem mem_act_g₁_iff' (v : Fin 2 → K) :
     obtain ⟨w, hw, rfl⟩ := mem_latticeMap.mp hv
     obtain ⟨a, ha⟩ := hw 0
     refine ⟨⟨a, ?_⟩, ?_⟩
-    · rw [g₁_mulVec π g₁ hg₁]; simp [← ha, map_mul]
-    · rw [g₁_mulVec π g₁ hg₁]; simpa using hw 1
+    · rw [g₁_mulVec π g₁ hg₁]; simp [← ha]
+    · rw [g₁_mulVec π g₁ hg₁]; exact hw 1
   · rintro ⟨⟨a, ha⟩, ⟨c, hc⟩⟩
     refine mem_latticeMap.mpr ⟨![algebraMap 𝒪 K a, algebraMap 𝒪 K c], ?_, ?_⟩
     · intro i; fin_cases i; exacts [⟨a, rfl⟩, ⟨c, rfl⟩]
     · rw [g₁_mulVec π g₁ hg₁]
       ext i; fin_cases i
-      · simp [ha, map_mul]
+      · simp [ha]
       · simp [hc]
 
 include hg₁ in
@@ -870,7 +875,7 @@ theorem latticeMap_act_g₁_le_of_entry_mem (m : Matrix (Fin 2) (Fin 2) 𝒪) (u
   obtain ⟨t, ht⟩ := Ideal.mem_span_singleton'.mp h01
   have hcoord : ∀ i, ((u : Matrix (Fin 2) (Fin 2) K).mulVec w) i =
       algebraMap 𝒪 K (m i 0) * w 0 + algebraMap 𝒪 K (m i 1) * w 1 := by
-    intro i; rw [hu]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply]
+    intro i; rw [hu]; simp [Matrix.mulVec, Fin.sum_univ_two, Matrix.map_apply]
   refine (mem_act_g₁_iff' π g₁ hg₁ _).mpr ⟨⟨m 0 0 * a + t * b, ?_⟩, ?_⟩
   · rw [hcoord, ha, ← hb, ← ht]; simp only [map_mul, map_add]; ring
   · rw [hcoord, ha, ← hb, ← map_mul, ← map_mul, ← map_add]; exact ⟨_, rfl⟩
@@ -894,8 +899,7 @@ theorem entry_not_mem_of_vertex_act_ne (k : GL (Fin 2) K) (c : Kˣ)
     rw [← map_inv]; ext i j; exact Matrix.GeneralLinearGroup.map_apply _ i j hO⁻¹
   have h01' : ((hO⁻¹ : GL (Fin 2) 𝒪) : Matrix (Fin 2) (Fin 2) 𝒪) 0 1 ∈ Ideal.span {π} := by
     rw [Matrix.coe_units_inv, Matrix.inv_def, Matrix.adjugate_fin_two, Matrix.smul_apply]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-      Matrix.empty_val', Matrix.cons_val_fin_one, smul_eq_mul, mul_neg]
+    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, smul_eq_mul, mul_neg]
     exact (Ideal.span {π}).neg_mem (Ideal.mul_mem_left _ _ h01)
   have hle := latticeMap_act_g₁_le_of_entry_mem π g₁ hg₁ (hO : Matrix (Fin 2) (Fin 2) 𝒪) _ hcoe h01
   have hle' := latticeMap_act_g₁_le_of_entry_mem π g₁ hg₁ ((hO⁻¹ : GL (Fin 2) 𝒪) : Matrix (Fin 2) (Fin 2) 𝒪) _ hcoe' h01'
@@ -1162,7 +1166,7 @@ theorem solution
 
   obtain ⟨hO, hb, -, hw, -, -⟩ := exists_moebius hdvr π hπ hres g₁ hg₁ n k hk₀ hk₁ τ
     (fun B _ _ y d d' hd hd' => hτ B y d d' hd hd')
-  simp only [F2AlphaE.num, F2AlphaE.den] at hw
+  simp only [F2AlphaE.den] at hw
   set S : Subalgebra 𝒪 (Avn 𝒪 r π n) := ι.range ⊔ (τ.toAlgHom.comp ι).range with hS
 
   have hζS : zetaA 𝒪 r π n ∈ S := by

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_EMD
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_EMD
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_place_eq_of_induces
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ theorem induces_unique
   apply Place.ext
   ext x
   rcases eq_or_ne x 0 with rfl | hx
-  · simp [zero_mem]
+  · simp
   · rw [mem_iff_ord_nonneg N w hx, mem_iff_ord_nonneg N w' hx, key]
 
 end S12Q

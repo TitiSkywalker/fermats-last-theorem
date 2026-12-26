@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Theorems.Thm_groupCohomology_unitsInflate2_mem_levelCocycles2
-import Theorems.Thm_groupCohomology_unitsInflate2_mem_levelCoboundaries2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Theorems.Thm_groupCohomology_unitsInflate2_mem_levelCocycles2
+public import Theorems.Thm_groupCohomology_unitsInflate2_mem_levelCoboundaries2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_linearMap_H2_continuousH2_ofAlgebraAutOnUnits
 
 set_option autoImplicit false

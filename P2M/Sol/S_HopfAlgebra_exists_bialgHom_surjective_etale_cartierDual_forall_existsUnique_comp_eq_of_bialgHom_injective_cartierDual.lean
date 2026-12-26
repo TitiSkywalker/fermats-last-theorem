@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
-import Theorems.Thm_CartierDual_exists_bialgEquiv_baseChange_forall_pairing_symm_tmul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
+public import Theorems.Thm_CartierDual_exists_bialgEquiv_baseChange_forall_pairing_symm_tmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_bialgHom_surjective_etale_cartierDual_forall_existsUnique_comp_eq_of_bialgHom_injective_cartierDual
 attribute [-instance] CartierDual.instAlgebraBaseChangeDual CartierDual.instRingBaseChangeDual CartierDual.instModuleRestrictBaseChange CartierDual.instIsScalarTowerRestrictBaseChange instIsScalarTowerTensorProduct_definitions
 attribute [-simp] HopfAlgebra.mem_vanishingIdealOfPoints_iff HopfAlgebra.liftPoint_mk HopfAlgebra.mem_ptSet_iff CartierDual.dualBaseChangeLin_tmul CartierDual.dualBaseChange_tmul mem_flatClosure_iff
@@ -89,10 +94,10 @@ theorem h_coassoc :
   have key := congrArg (TensorProduct.map e.symm.toLinearEquiv.toLinearMap
     (TensorProduct.map e.symm.toLinearEquiv.toLinearMap e.symm.toLinearEquiv.toLinearMap))
     (Coalgebra.sum_tmul_tmul_eq repr a₁ a₂)
-  simp only [map_sum, TensorProduct.map_tmul, LinearEquiv.coe_coe, AlgEquiv.toLinearEquiv_apply] at key
+  simp only [map_sum, LinearEquiv.coe_coe, AlgEquiv.toLinearEquiv_apply] at key
   rw [AlgHom.comp_apply, AlgHom.comp_apply, AlgHom.comp_apply, comulAlgHom_eq_sum e q repr, map_sum, map_sum,
     map_sum]
-  simp only [Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq, comulAlgHom_symm_eq_sum e _ (a₁ _),
+  simp only [Algebra.TensorProduct.map_tmul, AlgHom.coe_id, comulAlgHom_symm_eq_sum e _ (a₁ _),
     comulAlgHom_symm_eq_sum e _ (a₂ _), TensorProduct.sum_tmul, TensorProduct.tmul_sum, map_sum]
   exact key
 
@@ -155,7 +160,7 @@ theorem isCocomm (e : Q ≃ₐ[R] D) [Coalgebra.IsCocomm R D] : letI := bialgebr
   have key := congrArg (TensorProduct.map e.symm.toLinearEquiv.toLinearMap e.symm.toLinearEquiv.toLinearMap)
     (Coalgebra.comm_comul R (e q))
   rw [← repr.eq, map_sum, map_sum, map_sum] at key
-  simp only [TensorProduct.comm_tmul, TensorProduct.map_tmul, LinearEquiv.coe_coe, AlgEquiv.toLinearEquiv_apply] at key
+  simp only [TensorProduct.comm_tmul, TensorProduct.map_tmul, AlgEquiv.toLinearEquiv_apply] at key
   rw [comulAlgHom_eq_sum e q repr, map_sum]
   simp only [TensorProduct.comm_tmul]
   exact key
@@ -200,7 +205,7 @@ theorem map_surjective_of_free_quotient {R : Type u} [CommRing R]
   rw [CartierDual.map_apply]
   change (CartierDual.toDual R E ψ) (r (ι x)) = ψ x
   have := LinearMap.congr_fun hr x
-  simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, LinearMap.id_apply] at this
+  simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply] at this
   change (CartierDual.toDual R E ψ) (r ((ι : E →ₐ[R] L) x)) = ψ x
   rw [this]
   rfl

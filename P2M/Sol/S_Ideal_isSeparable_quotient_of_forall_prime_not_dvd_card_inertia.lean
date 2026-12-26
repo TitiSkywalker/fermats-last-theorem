@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_isSeparable_quotient_of_forall_prime_not_dvd_card_inertia
 
 set_option autoImplicit false
@@ -61,7 +67,7 @@ theorem solution
   · haveI : ExpChar (R ⧸ p) c := ExpChar.prime hprime
     obtain ⟨n, hn⟩ := finInsepDegree_eq_pow (R ⧸ p) (S ⧸ P) c
     rcases n with _ | m
-    · simpa using hn
+    · exact hn
     · exfalso
       apply hI c hprime (CharP.cast_eq_zero (R ⧸ p) c)
       exact dvd_trans (hn ▸ dvd_pow_self c (Nat.succ_ne_zero m) : c ∣ Field.finInsepDegree (R ⧸ p) (S ⧸ P)) hdvd

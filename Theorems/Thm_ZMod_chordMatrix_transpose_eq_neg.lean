@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ZMod_chordMatrix_transpose_eq_neg
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ZMod_chordMatrix_transpose_eq_neg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ZMod.chordMatrix_transpose_eq_neg {m : ℕ} [NeZero m]
     (a b : Fin m → ZMod (2 * m))

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_ringHom_laurentSeries_zmod_of_gaussValuationSubring
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_ringHom_laurentSeries_zmod_of_gaussValuationSubring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve
 

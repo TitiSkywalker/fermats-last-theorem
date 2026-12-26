@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_CuspidalConstituent_exists_forall_le_archTypeSubmoduleAt_of_isSimple_of_le_iSup
+module
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_CuspidalConstituent_exists_forall_le_archTypeSubmoduleAt_of_isSimple_of_le_iSup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

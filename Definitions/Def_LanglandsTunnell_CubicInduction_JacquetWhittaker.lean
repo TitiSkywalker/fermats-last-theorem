@@ -1,5 +1,10 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -30,7 +35,7 @@ theorem unipotentBall3_mono {c c' : ℤ} (h : c ≤ c') : unipotentBall3 v c ⊆
 theorem upperUnipotent3_mul_upperUnipotent3 {A : Type*} [CommRing A] (x y z x' y' z' : A) :
     upperUnipotent3 x y z * upperUnipotent3 x' y' z' = upperUnipotent3 (x + x') (y + y') (z + z' + x * y') := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
   all_goals ring
 
 theorem upperUnipotent3_inv_eq {A : Type*} [CommRing A] (x y z : A) :
@@ -130,7 +135,7 @@ theorem mem_bigCell3_iff (g : LocalGL3 v) : g ∈ bigCell3 v ↔ cornerEntry v g
 
 theorem cellCutoff_subset_bigCell3 : cellCutoff v ⊆ bigCell3 v := by
   intro g h
-  simp only [cellCutoff, Set.mem_setOf_eq] at h
+  simp only [cellCutoff] at h
   exact (mem_bigCell3_iff v g).mpr ⟨h.1, h.2.1⟩
 
 def cellSectionOf (χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) (Φ : (Fin 3 → v.adicCompletion ℚ) → ℂ) :

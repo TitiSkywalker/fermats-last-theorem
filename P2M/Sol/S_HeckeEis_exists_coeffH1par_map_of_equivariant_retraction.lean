@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_coeffH1par_map_of_equivariant_retraction
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ def post (i : V →ₗ[K] V') : (Γ → V) →ₗ[K] (Γ → V') where
 include hi in
 theorem hi_apply (g : Γ) (v : V) : i (ρ g v) = ρ' g (i v) := by
   have := LinearMap.congr_fun (hi g) v
-  simpa using this
+  exact this
 
 include hi in
 theorem post_mem_coeffCocycles {z : Γ → V} (hz : z ∈ coeffCocycles ρ) : i ∘ z ∈ coeffCocycles ρ' := by
@@ -96,7 +102,7 @@ theorem comp_coeffHeckeFun (ℓ : ℕ) [NeZero ℓ] (a : V →ₗ[K] V) (a' : V'
     i ∘ coeffHeckeFun N ℓ ρ a z = coeffHeckeFun N ℓ ρ' a' (i ∘ z) := by
   have hia' : ∀ v, i (a v) = a' (i v) := fun v => by
     have := LinearMap.congr_fun hia v
-    simpa using this
+    exact this
   funext g
   simp only [Function.comp_apply, coeffHeckeFun_apply, map_sum, hi_apply ρ ρ' i hi, hia']
 
@@ -154,7 +160,7 @@ theorem solution
     rw [coe_push, coe_push]
     funext g
     have := LinearMap.congr_fun hri ((z : CongruenceSubgroup.Gamma0 N → V) g)
-    simpa using this
+    exact this
   · intro z
     exact ⟨push ρ ρ' i hi z, coe_push ρ ρ' i hi z, mapH1par_mk ρ ρ' i hi z⟩
   · intro z'

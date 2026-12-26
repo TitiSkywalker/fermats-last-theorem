@@ -1,19 +1,21 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_KernelIdeal
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_ModularCurve_SSDegeneracyHecke
-import Definitions.Def_ModularCurve_ModuliPlace
-import Definitions.Def_ModularCurve_ModuliPointMap
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
-import Theorems.Thm_ModularCurve_eq_of_isModuliPlaceOf
-import Theorems.Thm_ModularCurve_isModuliPlaceOf_nonempty
-import Theorems.Thm_ModularCurve_isModuliPlaceOf_map_frobenius_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_KernelIdeal
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_ModularCurve_SSDegeneracyHecke
+public import Definitions.Def_ModularCurve_ModuliPlace
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
+public import Theorems.Thm_ModularCurve_eq_of_isModuliPlaceOf
+public import Theorems.Thm_ModularCurve_isModuliPlaceOf_nonempty
+public import Theorems.Thm_ModularCurve_isModuliPlaceOf_map_frobenius_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_frobOnPlacesGeomLevel_toValuationSubring_eq_comap_moduliPlace_map_frobenius
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 CyclotomicUniv.instCharZeroR₀ CyclotomicUniv.instIsDomain CyclotomicUniv.instIsDomainR₀ CyclotomicUniv.instCharZero ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero
 attribute [-instance] ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul
@@ -135,7 +137,7 @@ theorem solution
     have hCg : C = AddSubgroup.zmultiples (gC : W.toAffine.Point) := by
       refine le_antisymm (fun y hy => ?_) (AddSubgroup.zmultiples_le_of_mem gC.2)
       obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.mp (hgC ⟨y, hy⟩)
-      exact AddSubgroup.mem_zmultiples_iff.mpr ⟨n, by simpa using congrArg Subtype.val hn⟩
+      exact AddSubgroup.mem_zmultiples_iff.mpr ⟨n, congrArg Subtype.val hn⟩
     have hg : addOrderOf (gC : W.toAffine.Point) = N := by
       rw [← Nat.card_zmultiples (gC : W.toAffine.Point), ← hCg, hCN]
 

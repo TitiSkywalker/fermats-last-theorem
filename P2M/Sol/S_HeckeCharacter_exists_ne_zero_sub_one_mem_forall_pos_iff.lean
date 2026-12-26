@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCharacter_exists_ne_zero_sub_one_mem_forall_pos_iff
 
 set_option autoImplicit false
@@ -47,7 +53,7 @@ theorem exists_forall_abs_sub_lt_one (s : (K →+* ℝ) → ℝ) :
     have := ringEquivRealOfIsReal_algebraMap_infiniteAdeleRing K τ y
     rw [InfiniteAdeleRing.algebraMap_apply, InfinitePlace.Completion.ringEquivRealOfIsReal_apply,
       InfinitePlace.Completion.extensionEmbeddingOfIsReal_coe] at this
-    simpa using this
+    exact this
   rw [hτ, Real.dist_eq] at h
   exact h
 
@@ -128,7 +134,7 @@ theorem solution
           _ ≤ (m : ℝ) * ((N : ℝ) * ((τ b) ^ 2 * -τ x)) := mul_le_mul_of_nonneg_right hm1 h4
           _ = (N : ℝ) * m * ((τ b) ^ 2 * -τ x) := by ring
       intro hpos
-      nlinarith
+      linarith
   ·
     obtain ⟨τ₀⟩ := hE
     intro h0
@@ -151,4 +157,4 @@ theorem solution
         calc (N : ℝ) * ((τ₀ b) ^ 2 * -τ₀ x) = 1 * ((N : ℝ) * ((τ₀ b) ^ 2 * -τ₀ x)) := by ring
           _ ≤ (m : ℝ) * ((N : ℝ) * ((τ₀ b) ^ 2 * -τ₀ x)) := mul_le_mul_of_nonneg_right hm1 h4
           _ = (N : ℝ) * m * ((τ₀ b) ^ 2 * -τ₀ x) := by ring
-      nlinarith
+      linarith

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_ker_counit_eq_sq_of_pow_eq_one_of_isUnit
 
 universe u v
@@ -56,7 +62,7 @@ theorem ofConv_toConv_pow_apply_of_counit_eq_zero
   | succ k ih =>
     rw [pow_succ, AlgHom.convMul_apply,
       comul_eq_tmul_one_add_one_tmul_add_sum x (Coalgebra.Repr.arbitrary R x) hx]
-    simp only [map_add, map_sum, Algebra.TensorProduct.lift_tmul, map_one, mul_one, one_mul]
+    simp only [map_add, map_sum, Algebra.TensorProduct.lift_tmul, map_one, mul_one]
     have hvan : ∀ i ∈ (Coalgebra.Repr.arbitrary R x).index,
         (WithConv.ofConv ((WithConv.toConv π : WithConv (H →ₐ[R] T)) ^ k))
             ((Coalgebra.Repr.arbitrary R x).left i -

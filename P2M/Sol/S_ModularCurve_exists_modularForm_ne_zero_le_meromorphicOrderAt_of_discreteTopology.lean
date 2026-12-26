@@ -1,8 +1,11 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_exists_modularForm_separate_and_localParameter_of_discreteTopology
-import Theorems.Thm_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
-import Theorems.Thm_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_exists_modularForm_separate_and_localParameter_of_discreteTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_modularForm_ne_zero_le_meromorphicOrderAt_of_discreteTopology
 
 set_option autoImplicit false
@@ -154,7 +157,7 @@ theorem solution
   obtain ⟨K, hK⟩ : ∃ K : ℤ, K = kf UpperHalfPlane.I + ∑ τ ∈ S, (n τ : ℤ) * kf τ := ⟨_, rfl⟩
   obtain ⟨F, hF⟩ : ∃ F : ℍ → ℂ, F = fun z => hf UpperHalfPlane.I z * ∏ τ ∈ S, (gf τ z) ^ (n τ) := ⟨_, rfl⟩
   have hF' : F = (hf UpperHalfPlane.I : ℍ → ℂ) * ∏ τ ∈ S, ((gf τ : ℍ → ℂ) ^ (n τ)) := by
-    rw [hF]; funext z; simp [Finset.prod_apply]
+    rw [hF]; funext z; simp
   have hPmd : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (∏ τ ∈ S, ((gf τ : ℍ → ℂ) ^ (n τ))) :=
     mdifferentiable_finset_prod S _ fun τ _ => (gf τ).holo'.pow (n τ)
   have hFmd : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) F := by
@@ -183,7 +186,7 @@ theorem solution
     rw [hP, hF']
     intro h0
     rcases (UpperHalfPlane.mul_eq_zero_iff (hf UpperHalfPlane.I).holo' hPmd).1 h0 with h | h
-    · exact hh0 UpperHalfPlane.I (by simpa using congrFun h UpperHalfPlane.I)
+    · exact hh0 UpperHalfPlane.I (congrFun h UpperHalfPlane.I)
     · obtain ⟨σ, hσ, hσ0⟩ :=
         (UpperHalfPlane.prod_eq_zero_iff fun τ _ => (gf τ).holo'.pow (n τ)).1 h
       exact pow_ne_zero_of_mdifferentiable (gf σ).holo' (hg0 σ) (n σ) hσ0
@@ -193,7 +196,7 @@ theorem solution
     have hfun : (fun z : ℂ => F (ofComplex z)) =
         (fun z : ℂ => hf UpperHalfPlane.I (ofComplex z)) *
           ∏ σ ∈ S, (fun z : ℂ => gf σ (ofComplex z)) ^ (n σ) := by
-      rw [hF]; funext z; simp [Finset.prod_apply]
+      rw [hF]; funext z; simp
     rw [hfun, meromorphicOrderAt_mul (hhan UpperHalfPlane.I τ).meromorphicAt
         (MeromorphicAt.prod fun σ _ => ((hgan σ τ).meromorphicAt).pow (n σ)),
       meromorphicOrderAt_prod fun σ _ => ((hgan σ τ).meromorphicAt).pow (n σ)]

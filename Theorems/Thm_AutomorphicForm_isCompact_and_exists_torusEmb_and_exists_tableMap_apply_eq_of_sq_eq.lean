@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_isCompact_and_exists_torusEmb_and_exists_tableMap_apply_eq_of_sq_eq
+module
+public import Mathlib
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_isCompact_and_exists_torusEmb_and_exists_tableMap_apply_eq_of_sq_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import Theorems.Thm_FrobeniusDensity_idealSum_ne_top
-import Definitions.Def_FrobeniusDensity_PrimeSums
-import Mathlib.NumberTheory.NumberField.DedekindZeta
-import P2M.Util
+module
+public import Theorems.Thm_FrobeniusDensity_idealSum_ne_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusDensity_tendsto_sub_one_mul_idealSum_test
 
 set_option autoImplicit false
@@ -59,13 +62,13 @@ private lemma isBigO_sum_of_tendsto_div :
 private lemma LSeriesSummable_idealCount {s : ℝ} (hs : 1 < s) :
     LSeriesSummable (fun n => (idealCount K n : ℂ)) s := by
   refine LSeriesSummable_of_sum_norm_bigO_and_nonneg (f := fun n => (idealCount K n : ℝ))
-    ?_ (fun n => Nat.cast_nonneg _) zero_le_one (by simpa using hs)
+    ?_ (fun n => Nat.cast_nonneg _) zero_le_one (hs)
   exact isBigO_sum_of_tendsto_div K
 
 private lemma term_eq_ofReal_zetaTerm (s : ℝ) (n : ℕ) :
     LSeries.term (fun n => (idealCount K n : ℂ)) s n = (zetaTerm K s n : ℂ) := by
   rcases eq_or_ne n 0 with rfl | hn
-  · simp [zetaTerm, LSeries.term_zero]
+  · simp [zetaTerm]
   · rw [LSeries.term_of_ne_zero hn, zetaTerm, if_neg hn]
     have hpos : (0:ℝ) < (n : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hn
     rw [Complex.ofReal_mul, Complex.ofReal_natCast, Complex.ofReal_cpow hpos.le,
@@ -106,7 +109,7 @@ private lemma tsum_normFiber (s : ℝ) (n : ℕ) :
     have hfin' : Finite (NormFiber K n) := Finite.of_equiv _ hequiv.symm
     rw [zetaTerm, if_neg hn, ENNReal.ofReal_mul (by positivity),
       ← ENNReal.ofReal_rpow_of_pos hpos, ENat.card_eq_coe_natCard, Nat.card_congr hequiv]
-    simp only [ENNReal.ofReal_natCast, idealCount]
+    simp only [idealCount]
     norm_cast
 
 private lemma tsum_equiv' {α β : Type*} (e : α ≃ β) (f : β → ℝ≥0∞) :

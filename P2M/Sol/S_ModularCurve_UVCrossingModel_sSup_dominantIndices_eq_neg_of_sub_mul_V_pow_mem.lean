@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import Definitions.Def_ModularCurve_UVCrossingDominantIndices
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import Definitions.Def_ModularCurve_UVCrossingDominantIndices
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_sSup_dominantIndices_eq_neg_of_sub_mul_V_pow_mem
 
 set_option autoImplicit false
@@ -87,7 +93,7 @@ theorem constantCoeff_mul_eq_of_isUnit_mk (π : W) (G : MvPowerSeries (Fin 2) W)
   obtain ⟨Q, hQ⟩ := hmem
   have hc := congrArg MvPowerSeries.constantCoeff hQ
   simp only [map_mul, map_sub, map_one, MvPowerSeries.constantCoeff_X, MvPowerSeries.constantCoeff_C,
-    mul_zero, zero_sub] at hc
+    zero_sub] at hc
   exact ⟨D, Q, by linear_combination -hc⟩
 
 section DVR
@@ -103,7 +109,7 @@ theorem addVal_eq_zero_of_isUnit {ϖ : W} (hϖ : Irreducible ϖ) {c : W} (hc : I
     IsDiscreteValuationRing.addVal W c = 0 := by
   obtain ⟨u, rfl⟩ := hc
   have := IsDiscreteValuationRing.addVal_def (u : W) u hϖ 0 (by simp)
-  simpa using this
+  exact this
 
 theorem isUnit_add_mul {ϖ : W} (hϖ : Irreducible ϖ) {g z : W} (hg : IsUnit g) : IsUnit (g + ϖ * z) := by
   by_contra h

@@ -1,20 +1,25 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_mem_sigmaConjClassOrbit_and_existsUnique_and_transport_of_leftCosetRepresentatives
 
 set_option autoImplicit false
@@ -39,8 +44,7 @@ theorem sigmaAdelicAct_centralScalar (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L
   ext i j
   simp only [AutomorphicForm.sigmaAdelicAct, AutomorphicForm.centralScalar]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar, M4aHerbrand.IdeleGaloisDescent.unitsAct,
-      Matrix.diagonal]
+    simp [Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar, M4aHerbrand.IdeleGaloisDescent.unitsAct]
 
 theorem globalPoints_eq_centralScalar_of_val_eq_scalar (ζ : GL (Fin 2) L) (u : Lˣ)
     (h : (ζ : Matrix (Fin 2) (Fin 2) L) = Matrix.scalar (Fin 2) (u : L)) :
@@ -50,7 +54,7 @@ theorem globalPoints_eq_centralScalar_of_val_eq_scalar (ζ : GL (Fin 2) L) (u : 
   simp only [AutomorphicForm.globalPoints, AutomorphicForm.centralScalar]
   have hij := congrFun (congrFun h i) j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal, Matrix.scalar_apply] at hij ⊢ <;>
+    simp [Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar, Matrix.scalar_apply] at hij ⊢ <;>
     simp [hij]
 
 theorem centralScalar_mem_center (z : (AdeleRing (𝓞 L) L)ˣ) :
@@ -77,7 +81,7 @@ theorem scalar_injective :
   intro a b h
   have h00 := congrArg (fun g : GL (Fin 2) L => (g : Matrix (Fin 2) (Fin 2) L) 0 0) h
   apply Units.ext
-  simpa [Matrix.GeneralLinearGroup.scalar, Matrix.scalar_apply] using h00
+  simpa [Matrix.scalar_apply] using h00
 
 end AutomorphicForm.C1CP
 

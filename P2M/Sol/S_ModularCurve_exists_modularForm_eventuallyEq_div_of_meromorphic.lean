@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_modularForm_eventuallyEq_div_of_meromorphic
 
 set_option autoImplicit false
@@ -111,7 +117,7 @@ theorem levelOne_smul {k : ℤ} (f : ModularForm 𝒮ℒ k) (g : SL(2, ℤ)) (τ
     f (g • τ) = denom (g : GL (Fin 2) ℝ) τ ^ k * f τ := by
   have := SlashInvariantForm.slash_action_eqn'' f (γ := (g : GL (Fin 2) ℝ))
     (MonoidHom.mem_range.mpr ⟨g, rfl⟩) τ
-  simpa using this
+  exact this
 
 theorem P_smul_self (t : ℍ) (g : SL(2, ℤ)) : P t (g • t) = 0 := by
   rw [levelOne_smul, P_self, mul_zero]
@@ -141,7 +147,7 @@ theorem analyticAt_comp_ofComplex {k : ℤ} (f : ModularForm 𝒮ℒ k) (τ : �
 theorem coe_eq_zero_iff {k : ℤ} (f : ModularForm 𝒮ℒ k) : (f : ℍ → ℂ) = 0 ↔ f = 0 := by
   constructor
   · intro h
-    exact DFunLike.coe_injective (by simpa using h)
+    exact DFunLike.coe_injective (h)
   · rintro rfl
     rfl
 
@@ -149,7 +155,7 @@ theorem eventually_ne_zero {k : ℤ} (f : ModularForm 𝒮ℒ k) (hf : f ≠ 0) 
     ∀ᶠ w in 𝓝[≠] τ, (f : ℍ → ℂ) w ≠ 0 := by
   by_contra hcon
   have hfr : ∃ᶠ w in 𝓝[≠] τ, (f : ℍ → ℂ) w = 0 := by
-    simpa [Filter.not_eventually] using hcon
+    simpa using hcon
   exact hf ((coe_eq_zero_iff f).mp (eq_zero_of_frequently (ModularFormClass.holo f) hfr))
 
 theorem D_bound : ∃ cD AD : ℝ, 0 ≤ cD ∧
@@ -277,7 +283,7 @@ theorem ord_smul_nonneg (σ : SL(2, ℤ)) (τ : ℍ) (hτ : X.A σ < τ.im) : 0 
     (isOpen_lt continuous_const Complex.continuous_im).inter
       (isOpen_lt Complex.continuous_im continuous_const)
   have hev : ∀ᶠ z : ℂ in 𝓝[≠] (τ : ℂ), X.A σ < z.im ∧ z.im < τ.im + 1 :=
-    mem_nhdsWithin_of_mem_nhds (hopen.mem_nhds ⟨by simpa using hτ, by simp⟩)
+    mem_nhdsWithin_of_mem_nhds (hopen.mem_nhds ⟨hτ, by simp⟩)
   refine ⟨X.c σ * Real.exp (X.C σ * (τ.im + 1)), ?_⟩
   rw [Filter.eventually_map]
   filter_upwards [hev] with z hz
@@ -341,7 +347,7 @@ theorem exists_mem_Tf (τ : ℍ) (hτ : X.ord τ < 0) :
     with hq
   obtain ⟨h, hh⟩ := QuotientGroup.mk_out_eq_mul (CongruenceSubgroup.Gamma0 N) g
   have hρ : ρ q = ((h : SL(2, ℤ)))⁻¹ * g⁻¹ := by
-    simp [ρ, hq, hh, mul_inv_rev]
+    simp [ρ, hq, hh]
   have ht : ρ q • (g • τ) = ((h : SL(2, ℤ)))⁻¹ • τ := by
     rw [hρ, mul_smul, inv_smul_smul]
   have hmem : ((h : SL(2, ℤ)))⁻¹ ∈ CongruenceSubgroup.Gamma0 N := inv_mem h.2
@@ -367,7 +373,7 @@ theorem coe_Pf : (⇑X.Pf : ℍ → ℂ) = ∏ t ∈ X.Tf, ⇑(P t) := by
 def Ψ : ModularForm 𝒮ℒ (12 + (X.Tf.card : ℤ) * 12) := D.mul X.Pf
 
 theorem Ψ_apply (τ : ℍ) : X.Ψ τ = D τ * X.Pf τ := by
-  simp [Ψ, coe_mul]
+  simp [Ψ]
 
 def negord (t : ℍ) : ℕ := Int.toNat (-(WithTop.untopD 0 (X.ord t)))
 
@@ -505,7 +511,7 @@ theorem g₀_continuous : Continuous X.g₀ := X.g₀_mdifferentiable.continuous
 theorem g₀_eventuallyEq (τ : ℍ) : ∀ᶠ w in 𝓝[≠] τ, X.g₀ w = X.F w * X.Φ w := by
   have h := (tendsto_coe_nhdsNE τ).eventually (X.G_eventuallyEq τ)
   filter_upwards [h] with w hw
-  simpa [g₀, g₁, ofComplex_apply] using hw
+  simpa [g₀, g₁] using hw
 
 theorem g₀_slash (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 N) (τ : ℍ) :
     X.g₀ (γ • τ) * denom (γ : GL (Fin 2) ℝ) τ ^ (-X.k) = X.g₀ τ := by

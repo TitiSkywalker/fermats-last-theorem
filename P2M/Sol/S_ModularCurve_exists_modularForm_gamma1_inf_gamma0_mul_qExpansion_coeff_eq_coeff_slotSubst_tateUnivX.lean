@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_TateSlots
-import Theorems.Thm_PeriodPair_weierstrassP_torsion_modularForm_slash_tendsto_atImInfty
-import Theorems.Thm_WLight_weierstrassP_qExpansion_package
-import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_TateSlots
+public import Theorems.Thm_PeriodPair_weierstrassP_torsion_modularForm_slash_tendsto_atImInfty
+public import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_modularForm_gamma1_inf_gamma0_mul_qExpansion_coeff_eq_coeff_slotSubst_tateUnivX
 
 set_option autoImplicit false
@@ -107,7 +111,7 @@ theorem vecMul_eq_of_cocycle {N n k : ℕ} [NeZero n] (hk : n = N * k) (b s : �
   funext j
   rw [Matrix.vecMul, dotProduct, Fin.sum_univ_two, hij, hij]
   fin_cases j
-  · simp only [Matrix.cons_val_zero, Fin.zero_eta, Fin.isValue]
+  · simp only [Matrix.cons_val_zero, Fin.zero_eta]
     rw [h00, h10]; ring
   · simp only [Matrix.cons_val_one, Fin.mk_one, Matrix.cons_val_zero, Fin.isValue, Matrix.head_cons]
     rw [h11, h01', ← mul_assoc, hbkN]; ring
@@ -146,7 +150,7 @@ theorem isArithmetic_conj (N n : ℕ) [NeZero N] [NeZero n] :
     apply Units.ext
     rw [val_heckeDiagMatrix hN]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.map]
   have := Subgroup.IsArithmetic.conj ((CongruenceSubgroup.Gamma n : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) gq
   rwa [hmap] at this
 
@@ -243,7 +247,7 @@ theorem exists_modularForm_pointwise (N nn k s b : ℕ) [NeZero N] [NeZero nn] (
   have e3 : ∀ p₁ p₂ : ℕ, E ^ (p₁ * nn * p₂) = q ^ (p₁ * N * p₂) := by
     intro p₁ p₂; rw [← hEk]; congr 1; rw [hk]; ring
   have h2pi : ((2 * π * I) ^ 2 : ℂ) ≠ 0 := by
-    apply pow_ne_zero; simp [Real.pi_ne_zero, I_ne_zero]
+    apply pow_ne_zero; simp [Real.pi_ne_zero]
   rw [← mul_assoc, inv_mul_cancel₀ h2pi, one_mul, e0]
   congr 1
   refine tsum_congr fun p => ?_
@@ -335,7 +339,7 @@ theorem sum_divisors_eq_sum_window (Φ : ℕ → ℕ → ℂ) :
     simp only [Finset.mem_sigma, Finset.mem_range, Nat.mem_divisors]
     exact ⟨Nat.lt_succ_of_le hp, Dvd.intro_left _ rfl, by positivity⟩
   · rintro ⟨M, e⟩ hx
-    simp only [Finset.mem_sigma, Finset.mem_range, Nat.mem_divisors] at hx
+    simp only [Finset.mem_sigma, Nat.mem_divisors] at hx
     obtain ⟨hM, ⟨k, rfl⟩, hM0⟩ := hx
     have he : 0 < e := Nat.pos_of_ne_zero (fun h => hM0 (by simp [h]))
     have hk : 0 < k := Nat.pos_of_ne_zero (fun h => hM0 (by simp [h]))
@@ -568,7 +572,7 @@ theorem main (N nn : ℕ) [NeZero N] [NeZero nn] (hNn : N ∣ nn) (c : ℂˣ) (h
   have hval : F τ = u / (1 - u) ^ 2 + 1 / 12 +
       ((∑' p, g₁ p) + (∑' p, g₂ p) - 2 * ∑' p : ℕ × ℕ, ((p.2 + 1 : ℕ) : ℂ) * q ^ E₃ N p) := by
     rw [hF τ]
-    simp only [← hq_def, ← hζ_def]
+    simp only [← hζ_def]
     have hxa : ζ ^ a = x := hax
     have hz1 : ∀ m : ℕ, ζ ^ (a * m) = x ^ m := fun m => by rw [pow_mul, hxa]
     have hz2 : ∀ m : ℕ, ζ⁻¹ ^ (a * m) = x⁻¹ ^ m := fun m => by rw [inv_pow, pow_mul, hxa, inv_pow]

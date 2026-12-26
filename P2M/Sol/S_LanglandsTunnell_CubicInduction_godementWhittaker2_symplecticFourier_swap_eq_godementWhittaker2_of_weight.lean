@@ -1,15 +1,16 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_LanglandsTunnell_TateLocal_integral_symplecticFourier_mul_psiLocal_eq_integral_swap_mul_psiLocal
-import Theorems.Thm_LanglandsTunnell_TateLocal_symplecticFourier_comp_rowAction_eq_inv_modulus_det_mul_symplecticFourier
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_LanglandsTunnell_TateLocal_integral_symplecticFourier_mul_psiLocal_eq_integral_swap_mul_psiLocal
+public import Theorems.Thm_LanglandsTunnell_TateLocal_symplecticFourier_comp_rowAction_eq_inv_modulus_det_mul_symplecticFourier
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_godementWhittaker2_symplecticFourier_swap_eq_godementWhittaker2_of_weight
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul
@@ -63,7 +64,7 @@ theorem locallyCompactSpace_units : LocallyCompactSpace (F)ˣ := by
   refine (⟨Units.isEmbedding_val₀, ?_⟩ : Topology.IsOpenEmbedding (Units.val : (F)ˣ → F)).locallyCompactSpace
   have : Set.range (Units.val : (F)ˣ → F) = {x | x ≠ 0} := by
     ext x
-    simp only [Set.mem_range, Set.mem_setOf_eq]
+    simp only [Set.mem_range]
     exact ⟨by rintro ⟨u, rfl⟩; exact u.ne_zero, fun hx => ⟨Units.mk0 x hx, rfl⟩⟩
   rw [this]; exact isOpen_ne
 
@@ -140,7 +141,7 @@ theorem rho_eq_comp (Φ : (Fin 2 → F) → ℂ) : rho p g Φ = Φ ∘ (rowHomeo
   show Φ _ = Φ (Matrix.vecMul u (g : Matrix (Fin 2) (Fin 2) F))
   congr 1
   funext j
-  simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two]
+  simp [Matrix.vecMul, Fin.sum_univ_two]
 
 theorem rho_lc_cs (Φ : (Fin 2 → F) → ℂ) (hΦ : IsLocallyConstant Φ ∧ HasCompactSupport Φ) :
     IsLocallyConstant (rho p g Φ) ∧ HasCompactSupport (rho p g Φ) := by
@@ -234,7 +235,7 @@ theorem main (χ : Fin 2 → ((F)ˣ →* ℂˣ)) (Φ : (Fin 2 → F) → ℂ) (h
   have hv : (Valued.v (((d * s)⁻¹ : (F)ˣ) : F))⁻¹ = Valued.v (s : F) * Valued.v (d : F) := by
     rw [Units.val_inv_eq_inv_val, map_inv₀, inv_inv, Units.val_mul, map_mul, mul_comm]
   rw [hv, map_inv, map_mul, map_inv, map_mul]
-  simp only [Units.val_inv_eq_inv_val, Units.val_mul, mul_inv, inv_inv]
+  simp only [Units.val_inv_eq_inv_val, Units.val_mul, inv_inv]
   have h0 : ((χ 0 d : ℂˣ) : ℂ) ≠ 0 := Units.ne_zero _
   have h0s : ((χ 0 s : ℂˣ) : ℂ) ≠ 0 := Units.ne_zero _
   have h1s : ((χ 1 s : ℂˣ) : ℂ) ≠ 0 := Units.ne_zero _

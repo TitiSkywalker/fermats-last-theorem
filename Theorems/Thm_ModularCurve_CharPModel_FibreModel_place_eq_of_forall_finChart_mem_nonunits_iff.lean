@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_SpecializationMap
-import P2M.Util
-import P2M.Sol.S_ModularCurve_CharPModel_FibreModel_place_eq_of_forall_finChart_mem_nonunits_iff
+module
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import P2M.Sol.S_ModularCurve_CharPModel_FibreModel_place_eq_of_forall_finChart_mem_nonunits_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicCurve ModularCurve CharPModel
 

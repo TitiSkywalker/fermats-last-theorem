@@ -1,5 +1,11 @@
-import Definitions.Def_DrinfeldCurve_FunctionField
-import P2M.Util
+module
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_exists_ringEquiv_drinfeldFunctionField_algebraMap_eq_and_hFunctionFieldAction_eq_of_algEquiv
 
 set_option autoImplicit false
@@ -14,7 +20,7 @@ variable (q : ℕ) {k k' : Type} [Field k] [Field k']
 
 private theorem mapEquiv_drinfeldPoly_sub_one (e : k ≃+* k') :
     MvPolynomial.mapEquiv (Fin 2) e (drinfeldPoly q k - 1) = drinfeldPoly q k' - 1 := by
-  simp [MvPolynomial.mapEquiv_apply, drinfeldPoly, map_sub, map_mul, map_pow, MvPolynomial.map_X, map_one]
+  simp [MvPolynomial.mapEquiv_apply, drinfeldPoly, map_mul, map_pow, MvPolynomial.map_X, map_one]
 
 private theorem drinfeldIdeal_eq_map (e : k ≃+* k') :
     drinfeldIdeal q k' = (drinfeldIdeal q k).map (MvPolynomial.mapEquiv (Fin 2) e : MvPolynomial (Fin 2) k →+* MvPolynomial (Fin 2) k') := by
@@ -70,7 +76,7 @@ private theorem map_substPoly (e : k ≃ₐ[GaloisField q 2] k') (g : Matrix (Fi
       simp only [RingHom.comp_apply, RingHom.coe_coe, MvPolynomial.algHom_C, MvPolynomial.algebraMap_eq,
         MvPolynomial.map_C]
     · intro j
-      simp only [RingHom.comp_apply, RingHom.coe_coe, MvPolynomial.map_X, substPoly_X, map_sum, map_mul,
+      simp only [RingHom.comp_apply, RingHom.coe_coe, substPoly_X, map_sum, map_mul,
         MvPolynomial.map_C, MvPolynomial.map_X, RingHom.coe_coe]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [algEquiv_ofZMod]

@@ -1,18 +1,21 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_NumberField_SIdeleModule
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_M4aHerbrand_exists_map_prG_eq_zsmul_of_map_prG_eq_zsmul_of_under_eq
-import Theorems.Thm_ExtCitation_LocalLevel_isLocalFundamentalClass_map_subtype
-import Theorems.Thm_ExtCitation_LocalLevel_isSolvable_of_faithfulSMul_of_padic
-import Theorems.Thm_NumberField_PlaceDecomp_map_eq_map_of_isLocalFundamentalClass_of_ringEquiv_adicCompletion
-import Theorems.Thm_NumberField_PlaceDecomp_faithfulSMul_decomp
-import Theorems.Thm_NumberField_PlaceDecomp_mem_adicCompletionIntegers_iff_norm_le_one_and_natCast_mem_asIdeal_of_ringEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_ArchimedeanIdeleModule
+public import Definitions.Def_NumberField_SIdeleModule
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_M4aHerbrand_exists_map_prG_eq_zsmul_of_map_prG_eq_zsmul_of_under_eq
+public import Theorems.Thm_ExtCitation_LocalLevel_isLocalFundamentalClass_map_subtype
+public import Theorems.Thm_ExtCitation_LocalLevel_isSolvable_of_faithfulSMul_of_padic
+public import Theorems.Thm_NumberField_PlaceDecomp_map_eq_map_of_isLocalFundamentalClass_of_ringEquiv_adicCompletion
+public import Theorems.Thm_NumberField_PlaceDecomp_faithfulSMul_decomp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_M4aHerbrand_map_prG_eq_smul_fixedField_of_map_prG_eq_smul
 attribute [-instance] ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
@@ -314,7 +317,7 @@ theorem isLocalFundamentalClass_map :
       invFun := fun z => e (e'.symm z)
       left_inv := fun h => by simp
       right_inv := fun z => by simp
-      map_mul' := fun a b => by simp [map_mul] }
+      map_mul' := fun a b => by simp }
 
   have d'' : IsUnramOverlayerDatum q L H K M hLM H' NL Nn e'' φF π :=
     { smul_algebraMap := d.smul_algebraMap

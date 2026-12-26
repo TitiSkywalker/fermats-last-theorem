@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_mul_measure_localIntegralSet_eq_apply_of_isOrbitalIntegral_scalar
 
 set_option autoImplicit false

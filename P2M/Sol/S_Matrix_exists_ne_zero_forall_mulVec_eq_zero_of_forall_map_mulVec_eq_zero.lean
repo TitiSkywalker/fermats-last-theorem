@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_ne_zero_forall_mulVec_eq_zero_of_forall_map_mulVec_eq_zero
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem main {k K : Type*} [Field k] [Field K] [Algebra k K] {ι : Type*} [Finty
     by_contra h
     push Not at h
     exact hrepr (Finsupp.ext h)
-  refine ⟨fun y => b.repr (v y) t, fun h => ht (by simpa using congrFun h y₀), fun j => ?_⟩
+  refine ⟨fun y => b.repr (v y) t, fun h => ht (congrFun h y₀), fun j => ?_⟩
 
   funext x
   have hx := congrFun (hAv j) x

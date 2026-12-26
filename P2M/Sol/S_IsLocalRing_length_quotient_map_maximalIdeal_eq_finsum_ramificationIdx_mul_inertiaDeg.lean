@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsDiscreteValuationRing_exists_finite_locallyPrincipalOverring
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsDiscreteValuationRing_exists_finite_locallyPrincipalOverring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_length_quotient_map_maximalIdeal_eq_finsum_ramificationIdx_mul_inertiaDeg
 
 set_option autoImplicit false
@@ -21,7 +26,7 @@ theorem isUnit_iff_inv_mem {L : Type*} [Field L] (B : ValuationSubring L) (x : B
   · obtain ⟨y, hy⟩ := hx.exists_left_inv
     have hyx : (y : L) * (x : L) = 1 := by
       have := congrArg (Subtype.val) hy
-      simpa using this
+      exact this
     rw [← eq_inv_of_mul_eq_one_left hyx]
     exact y.2
   · exact isUnit_iff_exists_inv.mpr ⟨⟨_, hx⟩, Subtype.ext (mul_inv_cancel₀ hx0)⟩
@@ -362,7 +367,7 @@ theorem isFractionRing_subalgebra (D₁ : Subalgebra D κ) : IsFractionRing ↥D
     (map_ne_zero_iff _ (IsFractionRing.injective D κ)).mpr (nonZeroDivisors.ne_zero s.2)
   show z = algebraMap D κ a / algebraMap D κ s
   rw [eq_div_iff hs]
-  simpa using h
+  exact h
 
 variable {κ}
 
@@ -487,7 +492,7 @@ theorem length_quotient_span_singleton_smul_top_eq (x : R) (hx : ∀ m : M, x �
       Submodule.ideal_span_singleton_smul, Submodule.mem_smul_pointwise_iff_exists]
     constructor
     · rintro ⟨m, hm, h⟩
-      exact ⟨⟨m, hm⟩, Submodule.mem_top, Subtype.ext (by simpa using h.symm)⟩
+      exact ⟨⟨m, hm⟩, Submodule.mem_top, Subtype.ext (h.symm)⟩
     · rintro ⟨m, -, h⟩
       exact ⟨m, m.2, by rw [← h]; rfl⟩
   have e₁ : (↥N ⧸ ((Ideal.span {x} : Ideal R) • (⊤ : Submodule R ↥N))) ≃ₗ[R] ↥(N.map xN.mkQ) :=

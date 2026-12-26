@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
-import Theorems.Thm_AlgebraicGeometry_ThetaLevel_exists_eq_smul_one_of_forall_mul_schrodMat_eq_schrodMat_mul
-import Theorems.Thm_AlgebraicGeometry_ThetaLevel_schrodMat_one_and_schrodMat_mul
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+public import Theorems.Thm_AlgebraicGeometry_ThetaLevel_exists_eq_smul_one_of_forall_mul_schrodMat_eq_schrodMat_mul
+public import Theorems.Thm_AlgebraicGeometry_ThetaLevel_schrodMat_one_and_schrodMat_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ThetaLevel_exists_completeOrthogonalIdempotents_smul_eq_smul_schrodMat_of_forall_mul_schrodMat_eq_smul
 
 set_option autoImplicit false
@@ -46,7 +51,7 @@ theorem thetaChar_neg_right (k a : HH δ) : thetaChar δ d B ω k (-a) = thetaCh
 
 theorem card_HH (hδd : ∏ i, δ i = d) : Fintype.card (HH δ) = d := by
   rw [← hδd]
-  simp [HH, Fintype.card_pi, ZMod.card]
+  simp [HH, Fintype.card_pi]
 
 theorem exists_isUnit_one_sub_thetaChar (hδd : ∏ i, δ i = d) (ζ : B) (hζ : ζ ^ d = 1)
     (hζu : ∀ j : ℕ, 0 < j → j < d → IsUnit (1 - ζ ^ j)) (hω : ω ^ 2 = ζ) (x : HH δ) (hx : x ≠ 0) :
@@ -138,7 +143,7 @@ theorem sum_four (hδd : ∏ i, δ i = d) (ζ : B) (hζ : ζ ^ d = 1)
     exact Finset.sum_congr rfl fun k _ => thetaChar_comm δ d B ω k (-a)
   simp_rw [inner]
   rw [Finset.sum_eq_single (0 : HH δ)]
-  · simp [h0, mul_comm, hdinv]
+  · simp [h0, hdinv]
   · intro a _ ha
     rw [if_neg (by simpa using ha), mul_zero]
   · intro hh; exact absurd (Finset.mem_univ _) hh
@@ -235,19 +240,19 @@ theorem piece_comm (ζ : B) (hζ : ζ ^ d = 1) (hω : ω ^ 2 = ζ)
     rw [← HM.2, ← HM.2, schrodMat_smul_base δ d B ω e h2d (Heis.theta h' * w⁻¹),
       schrodMat_smul_base δ d B ω e h2d (w⁻¹ * Heis.theta h'), smul_smul, ← omegaPow_add d B ω h2d]
     congr 2
-    · simp only [Heis.mul_a, Heis.inv_a, Heis.theta_a, Heis.theta_k, Heis.theta_h, Heis.inv_k, Heis.inv_h, hw,
+    · simp only [Heis.mul_a, Heis.theta_a, Heis.theta_k, Heis.theta_h, Heis.inv_k, Heis.inv_h, hw,
         pair_zero_left, pair_neg_left]; abel
     · refine Heis.ext rfl ?_ ?_ <;>
-        simp only [Heis.mul_h, Heis.mul_k, Heis.inv_h, Heis.inv_k, Heis.theta_h, Heis.theta_k] <;> abel
+        simp only [Heis.mul_h, Heis.mul_k, Heis.inv_h, Heis.theta_h, Heis.theta_k] <;> abel
   have R2 : ∀ k', schrodMat δ d B ω e w⁻¹ * schrodMat δ d B ω e (Heis.eta k') = omegaPow d B ω (pair δ d k' h) • (schrodMat δ d B ω e (Heis.eta k') * schrodMat δ d B ω e w⁻¹) := by
     intro k'
     rw [← HM.2, ← HM.2, schrodMat_smul_base δ d B ω e h2d (Heis.eta k' * w⁻¹),
       schrodMat_smul_base δ d B ω e h2d (w⁻¹ * Heis.eta k'), smul_smul, ← omegaPow_add d B ω h2d]
     congr 2
-    · simp only [Heis.mul_a, Heis.inv_a, Heis.eta_a, Heis.eta_k, Heis.eta_h, Heis.inv_k, Heis.inv_h, hw,
+    · simp only [Heis.mul_a, Heis.eta_a, Heis.eta_k, Heis.eta_h, Heis.inv_k, Heis.inv_h, hw,
         pair_zero_right, pair_neg_right]; abel
     · refine Heis.ext rfl ?_ ?_ <;>
-        simp only [Heis.mul_h, Heis.mul_k, Heis.inv_h, Heis.inv_k, Heis.eta_h, Heis.eta_k] <;> abel
+        simp only [Heis.mul_h, Heis.mul_k, Heis.inv_h, Heis.eta_h, Heis.eta_k] <;> abel
 
   have Cθ : ∀ h', (ε • (T * schrodMat δ d B ω e w⁻¹)) * schrodMat δ d B ω e (Heis.theta h') = schrodMat δ d B ω e (Heis.theta h') * (ε • (T * schrodMat δ d B ω e w⁻¹)) := by
     intro h'

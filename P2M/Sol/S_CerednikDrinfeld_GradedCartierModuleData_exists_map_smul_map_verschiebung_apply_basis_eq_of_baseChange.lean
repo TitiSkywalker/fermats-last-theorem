@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_GradedCartierModuleData_exists_map_smul_map_verschiebung_apply_basis_eq_of_baseChange
 
 set_option autoImplicit false
@@ -35,7 +41,7 @@ theorem witt_split {R : Type} [CommRing R] (u : WittVector p R) :
   have hw0 : w.coeff 0 = 0 := by
     have : WittVector.constantCoeff w = 0 := by
       simp only [hw, map_sub, WittVector.constantCoeff_apply, WittVector.teichmuller_coeff_zero, sub_self]
-    simpa [WittVector.constantCoeff_apply] using this
+    simpa using this
   refine ⟨u.coeff 0, w.shift 1, ?_⟩
   have key := WittVector.eq_iterate_verschiebung (x := w) (n := 1) (by
     intro i hi
@@ -300,7 +306,7 @@ theorem sync (N : ℕ) : ∀ (x : C.DT.M) (y : C.D'.M), C.Rel x y →
     ∃ y' : C.D'.M, C.Rel (rest C.DT C.hgγ x N) y' ∧
       y = (∑ m ∈ Finset.range N, (⇑C.D'.verschiebung)^[m] (C.dser x m)) + (⇑C.D'.verschiebung)^[N] y' := by
   induction N with
-  | zero => intro x y h; exact ⟨y, h, by simp [rest]⟩
+  | zero => intro x y h; exact ⟨y, h, by simp⟩
   | succ N ih =>
     intro x y h
     obtain ⟨t, x', y', hrel, ex, ey⟩ := C.key h

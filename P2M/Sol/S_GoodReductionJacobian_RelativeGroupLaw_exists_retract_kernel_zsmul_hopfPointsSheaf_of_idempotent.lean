@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_equiv_obj_kernel_zsmul_schemeHomOver_fst_schemeNsmul
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_retract_kernel_zsmul_of_idempotent
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_sheaf_smallFppfTopology_sectionsEquiv_of_isCommutative
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_equiv_schemeHomOver_withConv_algHom_of_isAffineHom
-import Theorems.Thm_CategoryTheory_Sheaf_exists_iso_of_addEquiv_obj_natural
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_equiv_obj_kernel_zsmul_schemeHomOver_fst_schemeNsmul
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_retract_kernel_zsmul_of_idempotent
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_sheaf_smallFppfTopology_sectionsEquiv_of_isCommutative
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_equiv_schemeHomOver_withConv_algHom_of_isAffineHom
+public import Theorems.Thm_CategoryTheory_Sheaf_exists_iso_of_addEquiv_obj_natural
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_retract_kernel_zsmul_hopfPointsSheaf_of_idempotent
 
 set_option autoImplicit false
@@ -187,7 +192,7 @@ theorem solution
       rw [hθf]
       refine (heU U.left U.hom ((eU U.left U.hom).symm (Additive.toMul (sE U x)))).trans ?_
       rw [Equiv.apply_symm_apply]
-    simp only [NeronModelInfra.schemeHomOverComp_coe] at eA eB
+    simp only at eA eB
     calc (e U ((kernel.ι ((n • 𝟙 𝒢 : 𝒢 ⟶ 𝒢))).1.app (op U) (ι₀.1.app (op U) (θf U x)))).1
         = (eK U (ι₀.1.app (op U) (θf U x))).1 ≫ pullback.fst (G.schemeNsmul k) (G.one (𝟙 (Spec (CommRingCat.of ℤ)))).1 := eA.symm
       _ = ((eE U (θf U x)).1 ≫ j) ≫ pullback.fst (G.schemeNsmul k) (G.one (𝟙 (Spec (CommRingCat.of ℤ)))).1 :=

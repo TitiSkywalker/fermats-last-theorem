@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_exists_prod_bialgHom_bijective_points
 
 set_option autoImplicit false
@@ -71,10 +77,10 @@ theorem nsmulAlgHom_tensorProduct (n : ℕ) :
   intro a b
   have ha : nsmulAlgHom R (A ⊗[R] B) n (a ⊗ₜ[R] 1) = nsmulAlgHom R A n a ⊗ₜ[R] 1 := by
     have := nsmulAlgHom_bialgHom_apply (R := R) (A := A ⊗[R] B) (inclLeftBialgHom R A B) n a
-    simpa using this
+    exact this
   have hb : nsmulAlgHom R (A ⊗[R] B) n (1 ⊗ₜ[R] b) = 1 ⊗ₜ[R] nsmulAlgHom R B n b := by
     have := nsmulAlgHom_bialgHom_apply (R := R) (A := A ⊗[R] B) (inclRightBialgHom R A B) n b
-    simpa using this
+    exact this
   have hab : a ⊗ₜ[R] b = (a ⊗ₜ[R] (1 : B)) * ((1 : A) ⊗ₜ[R] b) := by
     rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
   rw [hab, map_mul, map_mul, ha, hb, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul,

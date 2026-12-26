@@ -1,7 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_isAlgClosed_typePoints_thetaPt_of_idempotent_ne_zero
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
+public import P2M.Sol.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_isAlgClosed_typePoints_thetaPt_of_idempotent_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left
 
 set_option autoImplicit false

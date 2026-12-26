@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import Theorems.Thm_ModularCurve_IsInfReductionMap_exists_algEquiv_pair_intertwines_heckeAlphaModLH_heckeBetaModLH_and_diffQExp_pullbackAlong_eq
-import Theorems.Thm_CuspForm_exists_not_dvd_and_algInt_qExpansion_smul_alSlash_diamond_of_mem_twoCuspIntegralSet_of_ker_le
-import Theorems.Thm_ModularCurve_coeff_diffQExp_heckeDiffModLH_of_dvd
-import Theorems.Thm_ModularCurve_heckeBetaModLHDefined
-import Theorems.Thm_ModularCurve_diffQExp_qExpFunctionFieldC_injective
-import Theorems.Thm_AlgebraicCurve_Differential_pullbackAlong_traceAlong_eq_traceAlong_pullbackAlong_of_algEquiv
-import Theorems.Thm_AlgebraicCurve_Differential_pullbackAlong_comp
-import Theorems.Thm_ModularCurve_exists_ringHom_integralClosure_int_complex_apply_natCast_eq_zero
-import Theorems.Thm_CuspForm_exists_not_dvd_and_coe_eq_smul_sum_slash_transpose_and_heckeU_eq_of_mem_twoCuspIntegralSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+public import Theorems.Thm_ModularCurve_IsInfReductionMap_exists_algEquiv_pair_intertwines_heckeAlphaModLH_heckeBetaModLH_and_diffQExp_pullbackAlong_eq
+public import Theorems.Thm_CuspForm_exists_not_dvd_and_algInt_qExpansion_smul_alSlash_diamond_of_mem_twoCuspIntegralSet_of_ker_le
+public import Theorems.Thm_ModularCurve_coeff_diffQExp_heckeDiffModLH_of_dvd
+public import Theorems.Thm_AlgebraicCurve_Differential_pullbackAlong_traceAlong_eq_traceAlong_pullbackAlong_of_algEquiv
+public import Theorems.Thm_AlgebraicCurve_Differential_pullbackAlong_comp
+public import Theorems.Thm_ModularCurve_exists_ringHom_integralClosure_int_complex_apply_natCast_eq_zero
+public import Theorems.Thm_CuspForm_exists_not_dvd_and_coe_eq_smul_sum_slash_transpose_and_heckeU_eq_of_mem_twoCuspIntegralSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IsInfReductionMap_exists_smul_correspondence_heckeAlphaModLH_heckeBetaModLH_apply_eq_of_ne
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange
 attribute [-instance] WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 Ihara.instGroupIharaAmalgam CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions
@@ -44,7 +47,7 @@ theorem T_mem_GammaH (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) : ModularGro
   rw [Subgroup.mem_comap]
   have : CohCarrier.gamma0Units M ⟨ModularGroup.T, hT0⟩ = 1 := by
     ext
-    simp [CohCarrier.gamma0Units, CongruenceSubgroup.Gamma0Map, ModularGroup.T]
+    simp [CongruenceSubgroup.Gamma0Map, ModularGroup.T]
   rw [this]; exact one_mem H
 
 theorem Gamma1_le_GammaH (M : ℕ) (H : Subgroup (ZMod M)ˣ) : CongruenceSubgroup.Gamma1 M ≤ CohCarrier.GammaH M H := by
@@ -56,7 +59,7 @@ theorem Gamma1_le_GammaH (M : ℕ) (H : Subgroup (ZMod M)ˣ) : CongruenceSubgrou
   refine ⟨hA0, ?_⟩
   have : CohCarrier.gamma0Units M ⟨A, hA0⟩ = 1 := by
     ext
-    simp only [CohCarrier.gamma0Units, MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, CongruenceSubgroup.Gamma0Map]
+    simp only [MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, CongruenceSubgroup.Gamma0Map]
     exact h11
   rw [this]
   exact one_mem H
@@ -174,7 +177,7 @@ theorem solution
   have hcp := hcompat D₀ pfW₀ hP₀ D₁ pfW₁ hP₁
 
   have hmapU : ∀ P : PowerSeries ↥(integralClosure ℤ ℂ), (PowerSeries.heckeU q P).map φ = PowerSeries.heckeU q (P.map φ) := by
-    intro P; ext n; simp [PowerSeries.coeff_map, PowerSeries.coeff_heckeU]
+    intro P; ext n; simp [PowerSeries.coeff_heckeU]
   have hcoef : ∀ m : ℕ, ((D * D₁ : ℕ) : K) * PowerSeries.coeff (q * m) (pfW₀.map φ) = ((D₀ : ℕ) : K) * PowerSeries.coeff m (pfW₁.map φ) := by
     intro m
     have h := congrArg (fun P : PowerSeries ↥(integralClosure ℤ ℂ) => φ (PowerSeries.coeff m P)) hcp

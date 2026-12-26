@@ -1,9 +1,15 @@
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.RingTheory.Nilpotent.Defs
-import Mathlib.RingTheory.Noetherian.Defs
-import P2M.Util
-import P2M.Sol.S_AlgHom_congruenceIdeal_ne_bot_of_isReduced
+module
+public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.RingTheory.Nilpotent.Defs
+public import Mathlib.RingTheory.Noetherian.Defs
+public import P2M.Util
+public import P2M.Sol.S_AlgHom_congruenceIdeal_ne_bot_of_isReduced
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v
 

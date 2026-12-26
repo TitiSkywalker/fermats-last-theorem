@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_glued_of_overlap_isos_of_forall_base_eq
 
 set_option autoImplicit false
@@ -99,7 +105,7 @@ include hτpt in
 theorem τOinv_apply {i j : 𝒰.ι} (h : i < j) (x : ↑(O 𝒰 i j)) : (τO 𝒰 τ h).inv.base x = x := by
   have h1 := τO_apply 𝒰 τ hτpt h ((τO 𝒰 τ h).inv.base x)
   rw [← Scheme.Hom.comp_apply, Iso.inv_hom_id] at h1
-  simpa using h1.symm
+  exact h1.symm
 
 include hτpt in
 theorem T_apply (i j : 𝒰.ι) (x : ↑(O 𝒰 i j)) : (T 𝒰 τ i j).hom.base x = x := by
@@ -154,7 +160,7 @@ theorem R_R_symm {C : X₀.Opens} {i j : 𝒰.ι} (h : C ≤ O 𝒰 i j) (h' : C
         rw [R_fac]; simp only [Category.assoc]
     _ = X₀.homOfLE h := by
         rw [T_symm_hom 𝒰 τ i j]
-        simp only [Category.assoc, κ_hom_inv_id_assoc, κ_hom_inv_id, Iso.hom_inv_id_assoc, Iso.hom_inv_id,
+        simp only [Category.assoc, κ_hom_inv_id_assoc, κ_hom_inv_id, Iso.hom_inv_id,
           Category.comp_id]
 
 variable (hcoc : ∀ r : 𝒰.Idx 2, ∃ ρ : Fin 3 → ((↑(𝒰.inter r) : Scheme.{0}) ⟶ ↑(𝒰.inter r)),
@@ -172,21 +178,21 @@ def tr {a b c : 𝒰.ι} (hab : a < b) (hbc : b < c) : 𝒰.Idx 2 := ⟨![a, b, 
 theorem face_tr_0 {a b c : 𝒰.ι} (hab : a < b) (hbc : b < c) : 𝒰.face (tr 𝒰 hab hbc) 0 = pr 𝒰 hbc := by
   apply Subtype.ext; funext k
   refine Fin.cases ?_ (fun k => Fin.cases ?_ (fun k => k.elim0) k) k
-  · simp only [Scheme.OrderedAffineCover.face_val, Function.comp_apply, sa00]; rfl
-  · simp only [Scheme.OrderedAffineCover.face_val, Function.comp_apply]; rfl
+  · simp only [Scheme.OrderedAffineCover.face_val, sa00]; rfl
+  · simp only [Scheme.OrderedAffineCover.face_val]; rfl
 
 theorem face_tr_1 {a b c : 𝒰.ι} (hab : a < b) (hbc : b < c) :
     𝒰.face (tr 𝒰 hab hbc) 1 = pr 𝒰 (hab.trans hbc) := by
   apply Subtype.ext; funext k
   refine Fin.cases ?_ (fun k => Fin.cases ?_ (fun k => k.elim0) k) k
-  · simp only [Scheme.OrderedAffineCover.face_val, Function.comp_apply, sa10]; rfl
-  · simp only [Scheme.OrderedAffineCover.face_val, Function.comp_apply]; rfl
+  · simp only [Scheme.OrderedAffineCover.face_val, sa10]; rfl
+  · simp only [Scheme.OrderedAffineCover.face_val]; rfl
 
 theorem face_tr_2 {a b c : 𝒰.ι} (hab : a < b) (hbc : b < c) : 𝒰.face (tr 𝒰 hab hbc) 2 = pr 𝒰 hab := by
   apply Subtype.ext; funext k
   refine Fin.cases ?_ (fun k => Fin.cases ?_ (fun k => k.elim0) k) k
-  · simp only [Scheme.OrderedAffineCover.face_val, Function.comp_apply, sa20]; rfl
-  · simp only [Scheme.OrderedAffineCover.face_val, Function.comp_apply]; rfl
+  · simp only [Scheme.OrderedAffineCover.face_val, sa20]; rfl
+  · simp only [Scheme.OrderedAffineCover.face_val]; rfl
 
 theorem transport_face {s s' : 𝒰.Idx 1} (e : s = s') {W : X₀.Opens} (hW : W ≤ 𝒰.inter s)
     (hW' : W ≤ 𝒰.inter s') (ρ : (↑W : Scheme.{0}) ⟶ ↑W)

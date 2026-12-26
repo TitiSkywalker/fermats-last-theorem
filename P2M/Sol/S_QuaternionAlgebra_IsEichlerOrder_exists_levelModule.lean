@@ -1,9 +1,14 @@
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_isMaximalOrder_and_eq_inf_and_relIndex_eq_of_squarefree_of_le
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_relIndex_inf_eq_and_relIndex_mul_eq_sq
-import P2M.Util
+module
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_isMaximalOrder_and_eq_inf_and_relIndex_eq_of_squarefree_of_le
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_relIndex_inf_eq_and_relIndex_mul_eq_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsEichlerOrder_exists_levelModule
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] LocalGL2.swapUnit_val QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
@@ -64,7 +69,7 @@ theorem relIndex_zsmul_mem {G : Type*} [AddCommGroup G] (H K : AddSubgroup G) {n
   rw [AddSubgroup.mem_addSubgroupOf] at h1
   have h2 : ((H.relIndex K • (⟨g, hg⟩ : ↥K) : ↥K) : G) ∈ H := h1
   rw [hn, AddSubgroup.coe_nsmul] at h2
-  simpa [natCast_zsmul] using h2
+  simpa using h2
 
 end LevelModuleSol
 

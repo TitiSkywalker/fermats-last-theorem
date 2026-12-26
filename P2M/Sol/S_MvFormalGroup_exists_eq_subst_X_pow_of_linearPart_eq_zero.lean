@@ -1,9 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_FormalGroup_NSeries
-import Theorems.Thm_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_FormalGroup_NSeries
+public import Theorems.Thm_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
+import all Mathlib.Algebra.MvPolynomial.Rename
+import all Mathlib.RingTheory.MvPowerSeries.Rename
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_eq_subst_X_pow_of_linearPart_eq_zero
 
 set_option autoImplicit false
@@ -109,7 +116,7 @@ theorem coeff_subst_elim_X_zero [Fintype α] [Fintype β] (f : MvPowerSeries (α
       rintro ⟨a, ha⟩
       exact Sum.inl_ne_inr ha
   have hs : HasSubst (Sum.elim (fun a => (X a : MvPowerSeries α R)) fun (_ : β) => (0 : MvPowerSeries α R)) :=
-    hasSubst_of_constantCoeff_zero (by rintro (a | b) <;> simp [constantCoeff_X])
+    hasSubst_of_constantCoeff_zero (by rintro (a | b) <;> simp)
   have key := aeval_unique hcont
   have haev : ∀ {a b : α ⊕ β → MvPowerSeries α R} (ha : HasEval a) (hb : HasEval b),
       a = b → (aeval (R := R) ha : MvPowerSeries (α ⊕ β) R →ₐ[R] MvPowerSeries α R) = aeval (R := R) hb := by
@@ -229,7 +236,7 @@ theorem coeff_sumElim_X_inr_mul (h : MvPowerSeries (Fin n ⊕ Fin n) R) (κ : Fi
       m.sumElim (y - Finsupp.single κ 1) := by
     ext s
     rcases s with a | b
-    · simp [Finsupp.sumElim_inl, Finsupp.single_apply]
+    · simp [Finsupp.sumElim_inl]
     · simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.sumElim_inr, Finsupp.single_apply,
         Sum.inr.injEq]
   by_cases h1 : 1 ≤ y κ
@@ -349,7 +356,7 @@ theorem coeff_eq_zero_of_pderiv (p : ℕ) [Fact p.Prime] [CharP k p] (g : MvPowe
   rw [MvPowerSeries.kw_coeff_pderiv, nsmul_eq_mul, hmd] at h
   have hmi : ((d - Finsupp.single i 1 : Fin n →₀ ℕ) i) + 1 = d i := by
     have := congrArg (fun f => f i) hmd
-    simpa [Finsupp.add_apply, Finsupp.single_apply] using this
+    simpa [Finsupp.add_apply] using this
   rw [hmi] at h
   have hne : ((d i : ℕ) : k) ≠ 0 := by
     rw [Ne, CharP.cast_eq_zero_iff k p]
@@ -380,7 +387,7 @@ theorem factor_frob (F : MvFormalGroup n k)
   have hlin' : ∀ j κ, coeff (Finsupp.single κ 1) (φ j) = 0 := by
     intro j κ
     have := congrFun (congrFun hlin j) κ
-    simpa [MvFormalGroup.linearPart, Matrix.of_apply] using this
+    simpa [MvFormalGroup.linearPart] using this
 
   have hinL0 : ∀ j, (subst (fun l => (X (Sum.inl l) : MvPowerSeries (Fin n ⊕ Fin n) k)) (φ j)).constantCoeff = 0 :=
     fun j => constantCoeff_subst_eq_zero (hasSubst_of_constantCoeff_zero fun _ => constantCoeff_X _)
@@ -481,5 +488,4 @@ theorem solution
         (F.toPowerSeries i))
     (hlin : MvFormalGroup.linearPart φ = 0) :
     ∃ ψ : Fin n → MvPowerSeries (Fin n) k, (∀ i, MvPowerSeries.constantCoeff (ψ i) = 0) ∧
-      ∀ i, φ i = MvPowerSeries.subst (fun j => (MvPowerSeries.X j : MvPowerSeries (Fin n) k) ^ p) (ψ i) := by
-  exact P2mOSPrim.factor_frob p F φ hφ0 hφF hlin
+      ∀ i, φ i = MvPowerSeries.subst (fun j => (MvPowerSeries.X j : MvPowerSeries (Fin n) k) ^ p) (ψ i) := P2mOSPrim.factor_frob p F φ hφ0 hφF hlin

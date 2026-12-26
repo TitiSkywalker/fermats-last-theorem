@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_exists_subst_X_add_sum_mul_X_pow_sub_X_coeff_mem_span_of_isNilpotent
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ private theorem iterate_T_eq_zero {N : ℕ} (hN : Cb ^ N = 0) (v : Fin d → MvP
 private theorem algHom_T (ψ : MvPolynomial (Fin d) (ZMod p) →ₐ[ZMod p] MvPolynomial (Fin d) (ZMod p))
     (v : Fin d → MvPolynomial (Fin d) (ZMod p)) (i : Fin d) :
     ψ (T p Cb v i) = T p Cb (fun j => ψ (v j)) i := by
-  simp [T_apply, map_sum, map_mul, map_pow, MvPolynomial.algHom_C]
+  simp [T_apply, map_sum, map_mul, MvPolynomial.algHom_C]
 
 private theorem algHom_iterate_T (ψ : MvPolynomial (Fin d) (ZMod p) →ₐ[ZMod p] MvPolynomial (Fin d) (ZMod p))
     (r : ℕ) (v : Fin d → MvPolynomial (Fin d) (ZMod p)) (i : Fin d) :

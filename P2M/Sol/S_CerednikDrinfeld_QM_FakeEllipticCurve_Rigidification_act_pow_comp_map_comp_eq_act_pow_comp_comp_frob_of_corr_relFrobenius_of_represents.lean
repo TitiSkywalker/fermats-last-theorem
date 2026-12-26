@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
-import Theorems.Thm_MvPowerSeries_existsUnique_apply_eq_adicEval_of_natural_of_isNilpotent
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_IsFormalCoordinates_val_apply_pow_eq_specMap_frobenius_comp_val_apply
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
+public import Theorems.Thm_MvPowerSeries_existsUnique_apply_eq_adicEval_of_natural_of_isNilpotent
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_IsFormalCoordinates_val_apply_pow_eq_specMap_frobenius_comp_val_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_act_pow_comp_map_comp_eq_act_pow_comp_comp_frob_of_corr_relFrobenius_of_represents
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ theorem isAdicComplete_of_pow_eq_bot {C : Type*} [CommRing C] (J : Ideal C) {M :
   haveI : IsHausdorff J C := ⟨fun x hx => by
     have := hx M
     rw [hM] at this
-    simpa [SModEq.zero] using this⟩
+    simpa using this⟩
   haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f M, fun m => by
     by_cases hm : m ≤ M
     · exact hf hm
@@ -315,7 +320,7 @@ theorem act_zn_one (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (
   have h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ := by
     have := (zn hΛℤ 1).2
     rw [zn_coe] at this
-    simpa using this
+    exact this
   have e : zn hΛℤ 1 = ⟨1, h1⟩ := Subtype.ext (by rw [zn_coe]; simp)
   rw [e, E.act_one h1]
 
@@ -454,7 +459,7 @@ theorem solution
       show (ψ.comp (Fr : Onr →ₐ[𝒪] Onr)) x - ψ x ^ r ∈ Ideal.span {algebraMap 𝒪 L π}
       rw [AlgHom.comp_apply, ← map_pow, ← map_sub, AlgEquiv.coe_algHom, ← hy, map_mul, AlgHom.commutes]
       exact Ideal.mem_span_singleton'.mpr ⟨ψ y, rfl⟩
-    simp only [RingHom.comp_apply, FakeEllipticCurve.Rigidification.residueLeg, Ideal.quotientMap_mk, frobenius_def,
+    simp only [RingHom.comp_apply, Ideal.quotientMap_mk, frobenius_def,
       e1, map_pow]
 
   funext i0

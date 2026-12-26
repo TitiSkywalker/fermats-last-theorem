@@ -1,8 +1,14 @@
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_CuspForm_IntegralStructure
-import P2M.Util
-import P2M.Sol.S_CuspForm_exists_mem_intLattice_weight_succ_qCoeff_congr_heckeU_of_alSlash_integral
+module
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_CuspForm_IntegralStructure
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_exists_mem_intLattice_weight_succ_qCoeff_congr_heckeU_of_alSlash_integral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply
 
 theorem CuspForm.exists_mem_intLattice_weight_succ_qCoeff_congr_heckeU_of_alSlash_integral

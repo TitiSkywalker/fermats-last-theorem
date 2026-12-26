@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_MeasureTheory_Measure_exists_haar_eq_smul_map_mul_prod_of_homeomorph
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_MeasureTheory_Measure_exists_haar_eq_smul_map_mul_prod_of_homeomorph
+public import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integral_conj_affineChart_eq_zero_of_forall_isOrbitalIntegral_eq_zero
 
 set_option autoImplicit false
@@ -189,7 +194,7 @@ theorem eq_one_of_mem_Tsub_of_mem_Ssub {g : GL (Fin 2) F} (hT : g ∈ Tsub ϖ h�
   obtain ⟨h0, h01⟩ := hS
   apply Units.ext
   ext i j; fin_cases i <;> fin_cases j
-  · simpa using h0
+  · exact h0
   · simpa using h01
   · simp [h2, h01]
   · simp [h1, h0]
@@ -227,12 +232,12 @@ theorem tp_sq_sub_ne_zero (g : GL (Fin 2) F) : tp ϖ g ^ 2 - ϖ * tr' ϖ g ^ 2 �
 theorem torusGL_inv_mul_apply_00 (p r : F) (h : p ^ 2 - ϖ * r ^ 2 ≠ 0) (M : Matrix (Fin 2) (Fin 2) F) :
     ((((torusGL ϖ p r h)⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) * M) 0 0 =
       (p * M 0 0 - r * M 1 0) / (p ^ 2 - ϖ * r ^ 2) := by
-  rw [torusGL_inv_coe]; simp [Matrix.mul_apply, Fin.sum_univ_two]; ring
+  rw [torusGL_inv_coe]; simp [Matrix.mul_apply]; ring
 
 theorem torusGL_inv_mul_apply_01 (p r : F) (h : p ^ 2 - ϖ * r ^ 2 ≠ 0) (M : Matrix (Fin 2) (Fin 2) F) :
     ((((torusGL ϖ p r h)⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) * M) 0 1 =
       (p * M 0 1 - r * M 1 1) / (p ^ 2 - ϖ * r ^ 2) := by
-  rw [torusGL_inv_coe]; simp [Matrix.mul_apply, Fin.sum_univ_two]; ring
+  rw [torusGL_inv_coe]; simp [Matrix.mul_apply]; ring
 
 def tpart (g : GL (Fin 2) F) : GL (Fin 2) F := torusGL ϖ (tp ϖ g) (tr' ϖ g) (tp_sq_sub_ne_zero ϖ hns g)
 
@@ -251,7 +256,7 @@ theorem spart_mem (g : GL (Fin 2) F) : spart ϖ hns g ∈ (Ssub : Subgroup (GL (
   rw [mem_Ssub_iff, spart, Units.val_mul, tpart, torusGL_inv_mul_apply_00, torusGL_inv_mul_apply_01, hDeq]
   constructor
   · rw [div_eq_one_iff_eq (by rwa [← hDeq])]
-    simp only [tp, tr', colNorm] at hN ⊢
+    simp only [tp, tr'] at hN ⊢
     rw [Matrix.det_fin_two]
     field_simp
   · rw [div_eq_zero_iff]
@@ -366,7 +371,7 @@ theorem continuous_tpart : Continuous fun g : GL (Fin 2) F => tpart ϖ hns g := 
     · exact hr
     · exact continuous_const.mul hr
     · exact hp
-  · simp only [tpart, torusGL_inv_coe]
+  · simp only [tpart]
     fin_cases i <;> fin_cases j
     · exact hp.div hD hD0
     · exact hr.neg.div hD hD0
@@ -418,7 +423,7 @@ theorem coe_scalar (c : Fˣ) :
       (c : F) • (1 : Matrix (Fin 2) (Fin 2) F) := by
   change Matrix.scalar (Fin 2) (c : F) = _
   rw [Matrix.scalar_apply]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem coe_scalar_mul (c : Fˣ) (g : GL (Fin 2) F) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) c * g : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) =
@@ -469,7 +474,7 @@ theorem coe_conj_gammaPR (c : Fˣ) {p r : F} (hD : p ^ 2 - ϖ * r ^ 2 ≠ 0) (α
     (((sGL α β)⁻¹ * gammaPR ϖ c p r hD * sGL α β : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) =
       (c : F) • (p • (1 : Matrix (Fin 2) (Fin 2) F) + r • !![α, (β : F); (ϖ - α ^ 2) / β, -α]) := by
   rw [Units.val_mul, Units.val_mul, coe_gammaPR, torusMat_eq_smul_add, ← sGL_inv_Xmat_sGL ϖ α β, sGL_coe]
-  simp only [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, smul_add]
+  simp only [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one]
   congr 1
   have : (((sGL α β)⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) * sMat α (β : F) = 1 := by
     rw [← sGL_coe α β, ← Units.val_mul, inv_mul_cancel, Units.val_one]
@@ -685,7 +690,7 @@ theorem isCompact_units_annulus {r₁ : ℝ} (r₂ : ℝ) (hr₁ : 0 < r₁) :
       {b : (v.adicCompletion K)ˣ | r₁ ≤ ‖(b : v.adicCompletion K)‖ ∧ ‖(b : v.adicCompletion K)‖ ≤ r₂} =
       {x : v.adicCompletion K | r₁ ≤ ‖x‖} ∩ Metric.closedBall (0 : v.adicCompletion K) r₂ := by
     ext x
-    simp only [Set.mem_image, Set.mem_setOf_eq, Set.mem_inter_iff, Metric.mem_closedBall, dist_zero_right]
+    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Metric.mem_closedBall, dist_zero_right]
     constructor
     · rintro ⟨b, ⟨h1, h2⟩, rfl⟩; exact ⟨h1, h2⟩
     · rintro ⟨h1, h2⟩
@@ -732,11 +737,11 @@ theorem exists_bound_conj (fv : GL (Fin 2) (v.adicCompletion K) → ℂ) (hfv : 
   have hβn : 0 < ‖(β : v.adicCompletion K)‖ := norm_pos_iff.2 β.ne_zero
 
   have e01 : ‖(c : v.adicCompletion K)‖ * (‖r‖ * ‖(β : v.adicCompletion K)‖) ≤ B' := by
-    simpa [Matrix.add_apply, Matrix.smul_apply, norm_mul] using hE01
+    simpa [Matrix.smul_apply, norm_mul] using hE01
   have e00 : ‖(c : v.adicCompletion K)‖ * ‖p + r * α‖ ≤ B' := by
-    simpa [Matrix.add_apply, Matrix.smul_apply, norm_mul] using hE00
+    simpa [Matrix.add_apply, norm_mul] using hE00
   have e10 : ‖(c : v.adicCompletion K)‖ * (‖r‖ * (‖ϖ - α ^ 2‖ / ‖(β : v.adicCompletion K)‖)) ≤ B' := by
-    simpa [Matrix.add_apply, Matrix.smul_apply, norm_mul, norm_div] using hE10
+    simpa [Matrix.add_apply, Matrix.smul_apply, norm_mul] using hE10
   refine ⟨?_, ?_, ?_⟩
   ·
     have h1 : ‖(c : v.adicCompletion K)‖ * (‖r‖ * (‖ϖ‖ / ‖(β : v.adicCompletion K)‖)) ≤ B' :=
@@ -754,11 +759,11 @@ theorem exists_bound_conj (fv : GL (Fin 2) (v.adicCompletion K) → ℂ) (hfv : 
       _ ≤ _ := h2'
   ·
     have : ‖(β : v.adicCompletion K)‖ ≤ B' / (‖(c : v.adicCompletion K)‖ * ‖r‖) := by
-      rw [le_div_iff₀ (mul_pos hcn hrn)]; nlinarith [e01]
+      rw [le_div_iff₀ (mul_pos hcn hrn)]; linarith [e01]
     exact this.trans ((le_max_right _ _).trans (le_max_left _ _))
   ·
     have hpα : ‖p + r * α‖ ≤ B' / ‖(c : v.adicCompletion K)‖ := by
-      rw [le_div_iff₀ hcn]; nlinarith [e00]
+      rw [le_div_iff₀ hcn]; linarith [e00]
     have hrα : ‖r * α‖ ≤ max (B' / ‖(c : v.adicCompletion K)‖) ‖p‖ := by
       have : r * α = (p + r * α) - p := by ring
       rw [this, sub_eq_add_neg]
@@ -879,7 +884,7 @@ theorem integral_conj_eq_zero (hright : (localHaar K v).IsMulRightInvariant)
           (((↑) : localCentralizer K v γ → GL (Fin 2) (v.adicCompletion K)) ⁻¹' localIntegralSet K v) := by
       ext t
       have ht : (t : GL (Fin 2) (v.adicCompletion K)) ∈ Tsub ϖ hϖ := (hTγ _).1 t.2
-      simp only [Set.mem_setOf_eq, Set.mem_preimage, hW, tpart_mul ϖ hϖ hns _ _ ht, qpart_mul ϖ hϖ hns _ _ ht, hqx,
+      simp only [Set.mem_setOf_eq, hW, tpart_mul ϖ hϖ hns _ _ ht, qpart_mul ϖ hϖ hns _ _ ht, hqx,
         and_true]
       rfl
     have hind : (fun t : localCentralizer K v γ => w ((t : GL (Fin 2) (v.adicCompletion K)) * x)) =

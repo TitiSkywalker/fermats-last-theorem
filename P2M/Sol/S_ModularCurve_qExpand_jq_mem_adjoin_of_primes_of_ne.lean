@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpand_jq_mem_adjoin_of_primes_of_ne
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -133,7 +136,7 @@ theorem slotMultiset_nodup (p q d : ℕ) [hp : Fact p.Prime] [NeZero q] [NeZero 
   have hp2 : 1 < p * p := one_lt_sq_of_prime hp.out
   refine Multiset.nodup_cons.mpr ⟨?_, ?_⟩
   ·
-    simp only [Multiset.mem_map, Finset.mem_val, Finset.mem_range, not_exists, not_and]
+    simp only [Multiset.mem_map, Finset.mem_val, not_exists, not_and]
     intro b _ heq
     apply_fun (·.coeff (-((d * (p * p) : ℕ) : ℤ))) at heq
     rw [coeff_twistStretch_deep d _ hp2] at heq
@@ -283,7 +286,7 @@ theorem map_map_specialize {S L E : Type*} [CommRing S] [CommRing L] [CommRing E
   congr 1
   refine Polynomial.ringHom_ext (fun n => ?_) ?_
   · simp
-  · simp [Polynomial.eval₂_X]
+  · simp
 
 end Key1
 p2m_reactivate "P2MW.S_ModularCurve_qExpand_jq_mem_adjoin_of_primes_of_ne.Key1"

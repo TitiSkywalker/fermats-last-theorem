@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_LocalRing_PrincipalUnits
-import Theorems.Thm_IsLocalRing_exists_mem_principalUnits_coe_sub_one_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LocalRing_PrincipalUnits
+public import Theorems.Thm_IsLocalRing_exists_mem_principalUnits_coe_sub_one_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_relIndex_principalUnits_succ
 
 set_option autoImplicit false

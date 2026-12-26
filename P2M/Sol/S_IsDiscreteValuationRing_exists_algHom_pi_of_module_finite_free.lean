@@ -1,12 +1,13 @@
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.Algebra.Algebra.Pi
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import Theorems.Thm_IsLocalRing_of_isDomain_of_moduleFinite_of_isAdicComplete
-import P2M.Util
+module
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
+public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+public import Theorems.Thm_IsLocalRing_of_isDomain_of_moduleFinite_of_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_exists_algHom_pi_of_module_finite_free
 
 set_option autoImplicit false
@@ -33,7 +34,7 @@ private theorem eq_zero_or_eq_zero_of_smul_eq_zero_of_free {x : 𝒪} {t : T} (h
       ext i
       have hi := DFunLike.congr_fun hrepr i
       rw [Finsupp.smul_apply, smul_eq_mul] at hi
-      simpa using (mul_eq_zero.mp hi).resolve_left hx
+      exact (mul_eq_zero.mp hi).resolve_left hx
     exact b.repr.map_eq_zero_iff.mp ht
 
 private theorem algebraMap_quotient_injective_of_mem_minimalPrimes

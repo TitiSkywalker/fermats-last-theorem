@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_coe_eq_correspondence_and_mk_eq_heckeOperatorHAlong_mk_and_smul_norm_ne_zero_and_forall_mul_smul_eq_ord
 
 set_option autoImplicit false

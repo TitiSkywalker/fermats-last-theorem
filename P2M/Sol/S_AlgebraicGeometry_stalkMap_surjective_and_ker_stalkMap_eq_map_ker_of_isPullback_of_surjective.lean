@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_map_germ_ker_ideal_eq_ker_stalkMap
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_map_germ_ker_ideal_eq_ker_stalkMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_stalkMap_surjective_and_ker_stalkMap_eq_map_ker_of_isPullback_of_surjective
 
 set_option autoImplicit false
@@ -82,13 +87,13 @@ theorem solution
             ((Scheme.ΓSpecIso (CommRingCat.of (Γ(X, U) ⧸ J))).inv.hom (πJ a)) := by
         show ((Spec.map (CommRingCat.ofHom πJ) ≫ hU.fromSpec).app U).hom a = _
         rw [Scheme.Hom.comp_app, hε]
-        simp only [CommRingCat.hom_comp, RingHom.comp_apply]
+        simp only [RingHom.comp_apply]
         have h4 := congrArg (fun φ => φ.hom ((Scheme.ΓSpecIso Γ(X, U)).inv.hom a)) hnat2
         simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h4
         erw [h4]
         congr 1
         have h5 := congrArg (fun φ => φ.hom a) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom πJ))
-        simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h5
+        simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at h5
         exact h5.symm
 
       have htop : (Spec.map (CommRingCat.ofHom πJ)) ⁻¹ᵁ (hU.fromSpec ⁻¹ᵁ U) = ⊤ := by
@@ -130,6 +135,6 @@ theorem solution
   have hcomp : (X.presheaf.germ U (g.base y) hxU).hom.comp φU =
       (X.presheaf.germ ⊤ (g.base y) trivial).hom.comp ((f.appTop).hom.comp (Scheme.ΓSpecIso (CommRingCat.of O)).inv.hom) := by
     ext a
-    simp only [hφU, RingHom.comp_apply]
+    simp only [hφU]
     exact TopCat.Presheaf.germ_res_apply X.presheaf _ _ _ _
   rw [show (Scheme.Hom.app g U) = g.app U from rfl, hKJ, Ideal.map_map, hcomp]

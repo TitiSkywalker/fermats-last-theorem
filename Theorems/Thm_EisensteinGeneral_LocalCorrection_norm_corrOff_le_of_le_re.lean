@@ -1,7 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Definitions.Def_EisensteinGeneral_LocalCorrection
-import P2M.Util
-import P2M.Sol.S_EisensteinGeneral_LocalCorrection_norm_corrOff_le_of_le_re
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Definitions.Def_EisensteinGeneral_LocalCorrection
+public import P2M.Util
+public import P2M.Sol.S_EisensteinGeneral_LocalCorrection_norm_corrOff_le_of_le_re
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

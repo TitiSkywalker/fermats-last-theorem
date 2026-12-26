@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_degeneracy_gamma1_hasNebentypus
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ theorem exists_cocycle (hd : d ≠ 0) (hdMN : d * M ∣ N) {γ : SL(2, ℤ)} (h�
   have e00 := key 0 0
   have e11 := key 1 1
   have e10 := key 1 0
-  simp [diagMatInt, Matrix.mul_apply, Fin.sum_univ_two] at e00 e11 e10
+  simp [diagMatInt, Matrix.mul_apply] at e00 e11 e10
   have hd' : (d : ℤ) ≠ 0 := by exact_mod_cast hd
   refine ⟨γ', hγ', hconj, ?_, ?_, ?_⟩
   ·
@@ -48,7 +53,7 @@ theorem mem_Gamma1_of_cocycle (hMN : M ∣ N) {γ γ' : SL(2, ℤ)} (hγ : γ �
     (hγ' : γ' ∈ Gamma0 M) (h00 : γ' 0 0 = γ 0 0) (h11 : γ' 1 1 = γ 1 1) : γ' ∈ Gamma1 M := by
   rw [Gamma1_mem] at hγ ⊢
   obtain ⟨ha, he, -⟩ := hγ
-  refine ⟨?_, ?_, by simpa using Gamma0_mem.mp hγ'⟩
+  refine ⟨?_, ?_, Gamma0_mem.mp hγ'⟩
   · rw [h00]
     have := (ZMod.castHom hMN (ZMod M)).congr_arg ha
     simpa only [map_intCast, map_one] using this
@@ -83,7 +88,7 @@ theorem neZero_of_dvd (hMN : M ∣ N) : NeZero M :=
   ⟨fun h0 => (NeZero.ne N) (Nat.eq_zero_of_zero_dvd (h0 ▸ hMN))⟩
 
 theorem T_mem_Gamma1 (N : ℕ) : ModularGroup.T ∈ Gamma1 N := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem periodic_of_slash_T {F : ℍ → ℂ}
     (h : F ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ ModularGroup.T) = F) :
@@ -173,7 +178,7 @@ theorem hasNebentypus_stretch (hd : d ≠ 0) (hdMN : d * M ∣ N) (g : CuspForm 
   rw [hsm, hg γ' hγ'0 (heckeDiagMatrix d • τ)]
 
   have hunit : IsUnit ((γ 1 1 : ℤ) : ZMod N) := by
-    have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := by simpa using Gamma0_mem.mp hγ
+    have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := Gamma0_mem.mp hγ
     have hdet : γ 0 0 * γ 1 1 - γ 0 1 * γ 1 0 = 1 := by
       have h := γ.det_coe; rwa [Matrix.det_fin_two] at h
     have := congrArg (Int.cast : ℤ → ZMod N) hdet
@@ -212,7 +217,7 @@ theorem solution
   have hdMN : d * M ∣ N := by rwa [mul_comm] at hd
   have hd0 : d ≠ 0 := by
     rintro rfl
-    exact (NeZero.ne N) (Nat.eq_zero_of_zero_dvd (by simpa using hd))
+    exact (NeZero.ne N) (Nat.eq_zero_of_zero_dvd (hd))
   exact ⟨DegeneracyGamma1.stretch hd0 hdMN g, DegeneracyGamma1.stretch_apply hd0 hdMN g,
     DegeneracyGamma1.qCoeff_stretch hd0 hdMN g,
     fun ε hε => DegeneracyGamma1.hasNebentypus_stretch hd0 hdMN g ε hε⟩

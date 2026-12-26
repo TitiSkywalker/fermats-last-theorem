@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_GradedOAlgebra_ringHom_apply_eq_of_apply_eq_pullback
 
 set_option autoImplicit false

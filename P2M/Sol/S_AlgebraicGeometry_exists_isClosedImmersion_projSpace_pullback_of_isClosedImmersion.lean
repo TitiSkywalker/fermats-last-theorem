@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion
 
 set_option autoImplicit false
@@ -255,7 +261,7 @@ theorem prodCover_fst (ij : Fin (n + 1) × Fin (p + 1)) :
     (prodCover R n p).f ij ≫ pullback.fst _ _
       = (pullback.fst _ _ : (prodCover R n p).X ij ⟶ _)
         ≫ Proj.awayι 𝒜ˣ (X ij.1) (ProjSpace.X_mem_one R n ij.1) one_pos := by
-  dsimp only [prodCover, Scheme.Pullback.openCoverOfLeftRight_f]
+  dsimp only [prodCover]
   erw [pullback.lift_fst]; rfl
 
 @[reassoc]
@@ -263,7 +269,7 @@ theorem prodCover_snd (ij : Fin (n + 1) × Fin (p + 1)) :
     (prodCover R n p).f ij ≫ pullback.snd _ _
       = (pullback.snd _ _ : (prodCover R n p).X ij ⟶ _)
         ≫ Proj.awayι 𝒜ʸ (X ij.2) (ProjSpace.X_mem_one R p ij.2) one_pos := by
-  dsimp only [prodCover, Scheme.Pullback.openCoverOfLeftRight_f]
+  dsimp only [prodCover]
   erw [pullback.lift_snd]; rfl
 
 @[reassoc]
@@ -294,7 +300,7 @@ theorem isLocElem_ratio (i k : Fin (n + 1)) :
       = ProjSpace.ratio R n i k := by
   apply HomogeneousLocalization.val_injective
   simp only [HomogeneousLocalization.Away.isLocalizationElem,
-    HomogeneousLocalization.Away.val_mk, ProjSpace.ratio, pow_one]
+    ProjSpace.ratio, pow_one]
 
 theorem range_SpecMap_awayMap (i k : Fin (n + 1)) :
     Set.range (Spec.map (CommRingCat.ofHom (HomogeneousLocalization.awayMap 𝒜ˣ
@@ -340,7 +346,7 @@ theorem awayMap_ratio_transition (i k a : Fin (n + 1)) :
   apply HomogeneousLocalization.val_injective
   simp only [HomogeneousLocalization.val_mul, ProjSpace.ratio,
     HomogeneousLocalization.awayMap_mk, HomogeneousLocalization.Away.val_mk,
-    pow_one, Localization.mk_mul]
+    Localization.mk_mul]
   rw [Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   exact ⟨1, by push_cast; ring⟩
 
@@ -387,7 +393,7 @@ theorem chartMap_compat (ij kl : Fin (n + 1) × Fin (p + 1)) :
   change Fin (n + 1) at i; change Fin (n + 1) at k
   change Fin (p + 1) at j; change Fin (p + 1) at l
 
-  simp only [chartMap, ← Category.assoc]
+  simp only [← Category.assoc]
 
   set fstW := pullback.fst ((prodCover R n p).f (i, j))
     ((prodCover R n p).f (k, l)) with hfstW

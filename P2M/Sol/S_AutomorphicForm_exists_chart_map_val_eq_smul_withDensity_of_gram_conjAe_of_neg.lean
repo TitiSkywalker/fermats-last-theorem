@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_chart_map_val_eq_smul_withDensity_of_gram_conjAe_of_neg
 
 set_option autoImplicit false
@@ -63,7 +69,7 @@ theorem coordMap_eq_comp {n : ℕ} (e e' : Fin n → V) (P : Matrix (Fin n) (Fin
     (hP : ∀ j, e' j = ∑ i, P i j • e i) :
     coordMap e' = coordMap e ∘ (Matrix.toLin' P) := by
   funext c
-  simp only [coordMap, Function.comp_apply, Matrix.toLin'_apply]
+  simp only [coordMap, Function.comp_apply]
   calc ∑ j, c j • e' j = ∑ j, ∑ i, (c j * P i j) • e i := by
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [hP j, Finset.smul_sum]
@@ -257,7 +263,7 @@ theorem conj_eq : D * cjGL (xD c hc D hD) = xD c hc D hD * D0 c hc.ne := by
   have h00 := normEq c D hD 0 0
   have h10 := normEq c D hD 1 0
   rw [Fin.sum_univ_two] at h00 h10
-  simp only [if_pos, if_neg, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, not_false_eq_true, reduceIte] at h00 h10
+  simp only [if_pos, if_neg, Fin.one_eq_zero_iff, not_false_eq_true, reduceIte] at h00 h10
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply]
@@ -281,7 +287,7 @@ def ρr : TT ≃+* ℂ :=
   @AlgEquiv.toRingEquiv ℝ (ℂ ⊗[ℝ] ℝ) ℂ _ _ _ Algebra.TensorProduct.leftAlgebra _ (Algebra.TensorProduct.rid ℝ ℝ ℂ)
 
 theorem ρr_tmul (z : ℂ) (s : ℝ) : ρr (z ⊗ₜ s) = (s : ℂ) * z := by
-  simp [ρr, Algebra.TensorProduct.rid_tmul, Algebra.smul_def]
+  simp [ρr, Algebra.TensorProduct.rid_tmul]
 
 def ρrLin : TT →ₗ[ℝ] ℂ where
   toFun := ρr
@@ -635,7 +641,7 @@ theorem coord_single (i : Fin 4) :
 theorem two_mul_re_trace_qM (c : ℝ) (i j : Fin 4) :
     2 * (Matrix.trace (qM c (bp i) * qM c (bp j))).re = Matrix.diagonal ![4, -4, 4 * c, 4 * c] i j := by
   fin_cases i <;> fin_cases j <;>
-    simp [qM, bp, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal,
+    simp [qM, bp, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal,
       Complex.conj_I] <;> ring
 
 theorem gram_chart (c : ℝˣ) (hc : (c : ℝ) < 0) (δ y : GL (Fin 2) (ℂ ⊗[ℝ] ℝ))

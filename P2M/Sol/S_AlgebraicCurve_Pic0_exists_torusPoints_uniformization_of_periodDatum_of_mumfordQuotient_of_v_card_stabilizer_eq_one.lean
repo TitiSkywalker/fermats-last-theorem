@@ -1,35 +1,22 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Mathlib.GroupTheory.Abelianization.Defs
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_prod_theta_of_forall_isOfFinOrder_of_colouring
-import Theorems.Thm_CerednikDrinfeld_Mumford_existsUnique_ribbonKernel_hom_comp_eq_of_forall_mem_stabilizer
-import Theorems.Thm_AlgebraicCurve_Pic0_isPrincipal_sum_sub_sum_of_prod_theta_eq_of_v_card_stabilizer_eq_one
-import Theorems.Thm_AlgebraicCurve_Pic0_exists_prod_theta_eq_period_of_isPrincipal_of_v_card_stabilizer_eq_one
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_monoidHom_fracAct_thetaMer_eq
-import Theorems.Thm_CerednikDrinfeld_Omega_theta_apply_pmoebius_basePoint_eq_one_of_isOfFinOrder
-import Theorems.Thm_CerednikDrinfeld_Mumford_surjective_and_apply_eq_zero_iff_mem_closure_stabilizer_of_apply_eq_pathCycle
-import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
-import Theorems.Thm_ValuationSubring_valuation_completion_ratClosure_natCast_pos_and_lt_one_and_rankOne_of_liesOverPrime
-import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_isTree
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import Theorems.Thm_ValuationSubring_isAlgClosed_completion_of_liesOverPrime
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_adj_min_le_v_apply_le_max_of_isUnit
-import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_pmoebius_mem_affinoid
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_stabilizer_vertex_of_finite_stabilizer_dart
-import Mathlib.GroupTheory.OrderOfElement
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
+public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_prod_theta_of_forall_isOfFinOrder_of_colouring
+public import Theorems.Thm_CerednikDrinfeld_Mumford_existsUnique_ribbonKernel_hom_comp_eq_of_forall_mem_stabilizer
+public import Theorems.Thm_AlgebraicCurve_Pic0_isPrincipal_sum_sub_sum_of_prod_theta_eq_of_v_card_stabilizer_eq_one
+public import Theorems.Thm_AlgebraicCurve_Pic0_exists_prod_theta_eq_period_of_isPrincipal_of_v_card_stabilizer_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Pic0_exists_torusPoints_uniformization_of_periodDatum_of_mumfordQuotient_of_v_card_stabilizer_eq_one
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq CerednikDrinfeld.Mumford.walkOverlap_nil_right CerednikDrinfeld.Mumford.walkOverlap_nil_left LocalGL2.swapUnit_val CerednikDrinfeld.Omega.coordSub_apply CerednikDrinfeld.Omega.coord_apply
 
@@ -356,14 +343,14 @@ def charOf (Φ : Additive (Abelianization H) →+ ↥(ribbonKernel D)) (u : ↥(
 theorem charOf_add (Φ : Additive (Abelianization H) →+ ↥(ribbonKernel D))
     (u v : ↥(ribbonKernel D) →ₗ[ℤ] Additive Lˣ) (γ : H) :
     charOf Φ (u + v) γ = charOf Φ u γ * charOf Φ v γ := by
-  simp [toMul_add]
+  simp
 
 theorem ribbonKernel_eq_zero_of_isOfFinAddOrder (x : ↥(ribbonKernel D)) (hx : IsOfFinAddOrder x) : x = 0 := by
   obtain ⟨n, hn, hnx⟩ := hx.exists_nsmul_eq_zero
   apply Subtype.ext
   funext e
   have h := congrArg (fun y : ↥(ribbonKernel D) => (y : E → ℤ) e) hnx
-  simp only [AddSubmonoidClass.coe_nsmul, Pi.smul_apply, nsmul_eq_mul, ZeroMemClass.coe_zero, Pi.zero_apply] at h
+  simp only [AddSubmonoidClass.coe_nsmul, Pi.smul_apply, ZeroMemClass.coe_zero, Pi.zero_apply] at h
   rcases mul_eq_zero.mp h with h | h
   · exact absurd (by exact_mod_cast h : n = 0) hn.ne'
   · rw [ZeroMemClass.coe_zero, Pi.zero_apply]; exact h

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_modularForm_coe_eq_atkinLehnerSlash_gamma1_mul
 
 set_option autoImplicit false
@@ -54,12 +60,12 @@ theorem exists_conj (hpM : ¬ p ∣ M) (γ : SL(2, ℤ)) (hγ : γ ∈ Congruenc
   let e10 : ℤ := p * (d' * ((M * c') * α + d' * (M * p * κ')) - (M * c') * (M * c') * β - (M * c') * d' * l)
   let e11 : ℤ := -b * (M * c') * α - b * d' * (M * p * κ') + a * (M * c') * p * β + a * (p * d') * l
   have hdet' : e00 * e11 - e01 * e10 = 1 := by
-    simp only [e00, e01, e10, e11]
+    simp only [e00, e01, e10]
     linear_combination (a * (p * d') - b * (M * c')) ^ 2 * hδ' + ((a * (p * d') - b * (M * c')) + 1) * hu
   refine ⟨⟨!![e00, e01; e10, e11], by rw [Matrix.det_fin_two_of]; exact hdet'⟩, ?_, ?_⟩
   ·
     rw [CongruenceSubgroup.Gamma1_mem]
-    simp only [Matrix.SpecialLinearGroup.coe_mk, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [Matrix.SpecialLinearGroup.coe_mk, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val']
     refine ⟨?_, ?_, ?_⟩
     · rw [intCast_zmod_eq_one_iff]; push_cast
@@ -132,8 +138,7 @@ theorem exists_opposite (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma
       rw [show ((p : ℝ) * d' : ℝ) = ((p * d' : ℤ) : ℝ) by push_cast; ring, ← hd']; simp
     have huR : ((γ 0 0 : ℤ) : ℝ) * (p * d') - (γ 0 1 : ℤ) * (γ 1 0 : ℤ) = 1 := by exact_mod_cast hu
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, ModularForm.val_heckeDiagMatrix hp0, Matrix.SpecialLinearGroup.toGL,
-        Matrix.SpecialLinearGroup.map, Units.val_mul, Matrix.natCast_apply, hd'] <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two, ModularForm.val_heckeDiagMatrix hp0, Matrix.SpecialLinearGroup.map, Units.val_mul, Matrix.natCast_apply, hd'] <;>
       first | ring1 | linear_combination (p : ℝ) * huR
 
 variable (p M) in

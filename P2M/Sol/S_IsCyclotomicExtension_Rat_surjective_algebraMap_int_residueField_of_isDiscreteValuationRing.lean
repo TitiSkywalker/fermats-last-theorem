@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsCyclotomicExtension_Rat_surjective_algebraMap_int_residueField_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -184,7 +190,7 @@ theorem exists_int_sub_mem (z : 𝓞 L) : ∃ k : ℤ, z - k ∈ 𝔮 L A := by
   obtain ⟨k, rfl⟩ := Ideal.Quotient.mk_surjective c
   refine ⟨k, ?_⟩
   rw [Ideal.Quotient.algebraMap_mk_of_liesOver] at hc
-  simpa using Ideal.Quotient.eq.mp hc.symm
+  exact Ideal.Quotient.eq.mp hc.symm
 
 end Cyc
 

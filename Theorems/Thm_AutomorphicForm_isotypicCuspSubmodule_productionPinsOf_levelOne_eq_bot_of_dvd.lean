@@ -1,11 +1,15 @@
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicLevel
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_isotypicCuspSubmodule_productionPinsOf_levelOne_eq_bot_of_dvd
+module
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_AutomorphicForm_CarrierPins
+public import Definitions.Def_AutomorphicForm_HeckeEigensystem
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_isotypicCuspSubmodule_productionPinsOf_levelOne_eq_bot_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
 
 set_option autoImplicit false

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_internalHom_ext_of_apply_self_eq
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_internalHom_ext_of_apply_self_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero
 attribute [-simp] AlgebraicGeometry.OModulePresheaf.prod_obj AlgebraicGeometry.OModulePresheaf.restrOpen_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.injEq AlgebraicGeometry.OModulePresheaf.pushforward_obj AlgebraicGeometry.OModulePresheaf.im_obj AlgebraicGeometry.OModulePresheaf.pow_obj AlgebraicGeometry.OModulePresheaf.fstHom_app AlgebraicGeometry.OModulePresheaf.ker_obj AlgebraicGeometry.OModulePresheaf.coker_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.preimage_U AlgebraicGeometry.OModulePresheaf.sndHom_app
 

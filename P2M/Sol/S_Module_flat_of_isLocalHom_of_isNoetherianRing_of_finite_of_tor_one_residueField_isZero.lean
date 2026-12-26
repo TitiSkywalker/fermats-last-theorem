@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_flat_of_isLocalHom_of_isNoetherianRing_of_finite_of_tor_one_residueField_isZero
 
 set_option autoImplicit false
@@ -80,8 +86,7 @@ theorem torLES_torMap_comp_eq_zero (S : ShortComplex (ModuleCat.{0} R)) (n : ℕ
       HomologicalComplex.homologyMap (torLES_resolutionTensorSES S P).g n = 0 := by
     rw [← HomologicalComplex.homologyMap_comp, (torLES_resolutionTensorSES S P).zero,
       HomologicalComplex.homologyMap_zero]
-  simp only [torLES_resolutionTensorSES_X₁, torLES_resolutionTensorSES_X₂,
-    torLES_resolutionTensorSES_X₃] at hz
+  simp only [torLES_resolutionTensorSES_X₁, torLES_resolutionTensorSES_X₂] at hz
   rw [torLES_torMap_app_eq P S.f n, torLES_torMap_app_eq P S.g n]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
   slice_lhs 2 3 => rw [hz]
@@ -91,8 +96,7 @@ theorem torLES_torDelta_comp_eq_zero (S : ShortComplex (ModuleCat.{0} R))
     (hS : S.ShortExact) (n : ℕ) :
     torLES_torDelta P S hS n ≫ ((Tor (ModuleCat.{0} R) n).map S.f).app Y = 0 := by
   have hz := (torLES_resolutionTensorSES_shortExact S hS P).δ_comp (n + 1) n (by simp)
-  simp only [torLES_resolutionTensorSES_X₁, torLES_resolutionTensorSES_X₂,
-    torLES_resolutionTensorSES_X₃] at hz
+  simp only [torLES_resolutionTensorSES_X₁, torLES_resolutionTensorSES_X₂] at hz
   dsimp only [torLES_torDelta]
   rw [torLES_torMap_app_eq P S.f n]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
@@ -253,7 +257,7 @@ theorem ar_rTensor_injective_of_tor1_isZero
     (ModuleCat.ofHom (LinearMap.range e).mkQ)
     (by
       have hz : (LinearMap.range e).mkQ ∘ₗ e = 0 := LinearMap.ext fun a => by
-        simpa [Submodule.Quotient.mk_eq_zero] using LinearMap.mem_range_self e a
+        simpa using LinearMap.mem_range_self e a
       rw [← ModuleCat.ofHom_comp, hz]
       rfl) with hS₀def
   have hS : S₀.ShortExact := by
@@ -554,7 +558,7 @@ theorem ar_flat_of_finiteLength_tor1_isZero (R' S M : Type) [CommRing R']
     have hmem : y ∈ (⨅ k : ℕ, (IsLocalRing.maximalIdeal S ^ k : Ideal S) • ⊤ :
         Submodule S (M ⊗[R'] ↥I)) := Submodule.mem_iInf _ |>.mpr hyk
     rw [hbot] at hmem
-    simpa using hmem
+    exact hmem
   have := (LinearEquiv.map_eq_zero_iff (TensorProduct.comm R' (↥I) M)).mp
     (by rw [← hydef]; exact hy0)
   exact this

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_mvFormalGroup_kernelOfReduction_of_smooth
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_mvFormalGroup_kernelOfReduction_of_smooth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_trace_eq_of_smooth_of_isCommutative_of_forall_exists_ker_le_trace_eq
 
 set_option autoImplicit false
@@ -125,7 +130,7 @@ theorem adicEval_sqZero {σ : Type} [Fintype σ] [DecidableEq σ] (J : Ideal C) 
     have : ∃ s, 2 < d s := by
       by_contra h
       push Not at h
-      exact hd fun s => by simpa using h s
+      exact hd fun s => h s
     obtain ⟨s, hs⟩ := this
     calc 2 ≤ d s := hs.le
       _ ≤ d.degree := by

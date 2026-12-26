@@ -1,7 +1,13 @@
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_SwdAlgebra
-import P2M.Util
-import P2M.Sol.S_ModPForms_smul_thetaPS_sub_smul_mem_modPMod_add_two
+module
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_SwdAlgebra
+public import P2M.Util
+public import P2M.Sol.S_ModPForms_smul_thetaPS_sub_smul_mem_modPMod_add_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 theorem ModPForms.smul_thetaPS_sub_smul_mem_modPMod_add_two (N' : ℕ) [NeZero N'] (F : Type) [Field F] (k : ℤ)

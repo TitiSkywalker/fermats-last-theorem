@@ -1,9 +1,15 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.FieldTheory.IntermediateField.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import P2M.Util
-import P2M.Sol.S_NumberField_FinitePlace_exists_finitePlace_inclusion_eq_rpow
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.FieldTheory.IntermediateField.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+public import P2M.Util
+public import P2M.Sol.S_NumberField_FinitePlace_exists_finitePlace_inclusion_eq_rpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

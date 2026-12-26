@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsFractionRing_exists_pow_mul_mem_colon_and_surjective_restrict_of_branchData
 
 set_option autoImplicit false
@@ -270,7 +276,7 @@ theorem solution
         · have ht0' : φ (t i) ≠ 0 := hφ0.mpr (ht0 i)
           apply mul_left_cancel₀ (pow_ne_zero (n + 1) ht0')
           calc φ (t i) ^ (n + 1) * (φ (s ^ n * s * si) * (g * φ a))
-              = φ s * φ (s ^ n * a) * (g * φ (t i) ^ (n + 1) * φ si) := by simp only [map_mul, map_pow]; ring
+              = φ s * φ (s ^ n * a) * (g * φ (t i) ^ (n + 1) * φ si) := by simp only [map_mul]; ring
             _ = φ s * φ (β * t i ^ n) * φ ci := by rw [← hβ, hgi]
             _ = φ (β * t i ^ n) * φ (s * ci) := by rw [map_mul φ s ci]; ring
             _ = φ (β * t i ^ n) * φ (γ * t i) := by rw [← hγ]

@@ -1,8 +1,12 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeT
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_mem_heckeAlgebra_qCoeff_one_eq_qCoeff_of_one_le
 
 set_option autoImplicit false

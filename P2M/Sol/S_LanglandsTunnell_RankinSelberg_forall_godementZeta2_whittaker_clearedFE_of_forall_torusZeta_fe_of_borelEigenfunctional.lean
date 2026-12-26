@@ -1,41 +1,31 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_schwartz_godementZeta2_whittaker_eq_godementZeta2_section_and_dual_of_equivariant_embedding
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_gamma_forall_rational_godementZeta2_principalSeries2_and_clearedFE
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_exists_integrable_godementZeta2_whittaker_transposeInvN_shift
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_linearMap_principalSeries2_of_jacquet_ne_top
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_mem_span_forall_torusZeta_twist_eq_const_and_dual_of_irreducible_admissible
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isSchwartzBruhat_matFourier22
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_eval_mul_cpow_eq_mul_cpow_mul_eval_of_laurent_fe_of_rational_fe
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_schwartz_godementZeta2_whittaker_eq_mul_torusZeta_and_dual_of_integrable
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_schwartz_godementZeta2_whittaker_eq_godementZeta2_section_and_dual_of_equivariant_embedding
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_gamma_forall_rational_godementZeta2_principalSeries2_and_clearedFE
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_exists_integrable_godementZeta2_whittaker_transposeInvN_shift
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_linearMap_principalSeries2_of_jacquet_ne_top
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_mem_span_forall_torusZeta_twist_eq_const_and_dual_of_irreducible_admissible
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_eval_mul_cpow_eq_mul_cpow_mul_eval_of_laurent_fe_of_rational_fe
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_schwartz_godementZeta2_whittaker_eq_mul_torusZeta_and_dual_of_integrable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_forall_godementZeta2_whittaker_clearedFE_of_forall_torusZeta_fe_of_borelEigenfunctional
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.IsStableLinearOn.coe_toEnd_apply AutomorphicForm.ArchRepAt.mk.sizeOf_spec AutomorphicForm.IsIsotypicCuspFormAt.toRealization_toFun AutomorphicForm.ArchTypeFamily.mk.sizeOf_spec AutomorphicForm.charRep_apply AutomorphicForm.ArchRepAt.mk.injEq AutomorphicForm.ArchTypeFamily.mk.injEq AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one AutomorphicForm.finIdeleExponentAt_one AutomorphicForm.classRepFinIdele_one AutomorphicForm.productionPinsGeneralOf_D AutomorphicForm.productionPinsGeneral_D AutomorphicForm.productionPinsGeneralOf_μ AutomorphicForm.productionPinsGeneralOf_U AutomorphicForm.productionPinsCompact_ν AutomorphicForm.productionPinsCompact_U AutomorphicForm.productionPinsCompact_D AutomorphicForm.productionPinsCompact_nS AutomorphicForm.productionPinsCompact_gen AutomorphicForm.productionPinsCompact_Z AutomorphicForm.productionPinsCompact_mS AutomorphicForm.productionPinsCompact_μ AutomorphicForm.productionPins_nS AutomorphicForm.productionPins_mS AutomorphicForm.productionPins_ν AutomorphicForm.productionPins_Z AutomorphicForm.productionPins_U AutomorphicForm.productionPins_μ AutomorphicForm.productionPins_gen AutomorphicForm.productionPins_D AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one AutomorphicForm.HeckeEigensystem.ofRawCentral_toRawCentral AutomorphicForm.HeckeEigensystem.toRawCentral_ofRawCentral AutomorphicForm.HeckeEigensystem.ofRawCentral_a AutomorphicForm.HeckeEigensystem.ofRawCentral_b AutomorphicForm.HeckeEigensystem.toRawCentral_level
@@ -173,7 +163,7 @@ theorem cancel_identity (N : ℕ) (hN : 1 < N) (Γ A B : ℂ[X]) (hΓ : Γ ≠ 0
   have hpoly := GammaUniq.poly_form_eq N hN (Set.univ : Set ℝ) Set.infinite_univ
     (fun t => Γ.eval ((N : ℂ) ^ (-(t : ℂ))) * (A.eval ((N : ℂ) ^ (-(t : ℂ))) * (N : ℂ) ^ ((a : ℂ) * (t : ℂ))))
     (Γ * A) 1 (Γ * B) 1 a b
-    (fun t _ => by simp only [Polynomial.eval_one, Polynomial.eval_mul, mul_one]; ring)
+    (fun t _ => by simp only [Polynomial.eval_one, Polynomial.eval_mul]; ring)
     (fun t _ => by simp only [Polynomial.eval_one, Polynomial.eval_mul, mul_one]; rw [h (t : ℂ)]; ring)
   simp only [mul_one] at hpoly
   have hc : Polynomial.X ^ (b - a).toNat * A = Polynomial.X ^ (a - b).toNat * B := by
@@ -259,7 +249,7 @@ theorem transport (N : ℕ) (hN : 1 < N)
 
   intro s
   have := h3 s
-  simp only [eval_mul, eval_smul, smul_eq_mul, hNa s, hNb s] at this
+  simp only [eval_mul, eval_smul, hNa s, hNb s] at this
   rw [rQ s, rP s]
   apply mul_right_cancel₀ (cpow_N_ne_zero N hN ((dA : ℂ) * s))
   linear_combination this
@@ -318,7 +308,7 @@ theorem gamma_pin (N : ℕ) (hN : 1 < N) (Z Zd : ℂ → ℂ) (E₀ : ℂ) (e₀
     intro s hs; simp only [hZdt, hZd s hs, eval_smul, smul_eq_mul]; ring
   have tE : ∀ s : ℂ, (N : ℂ) ^ ((md₀ : ℂ) * s) * (C • Pd₀).eval ((N : ℂ) ^ (-s)) =
       (E₀ * (N : ℂ) ^ ((e₀ : ℂ) * s)) * ((N : ℂ) ^ ((m₀ : ℂ) * s) * (C • P₀).eval ((N : ℂ) ^ (-s))) := by
-    intro s; simp only [eval_smul, smul_eq_mul]; linear_combination C * hE s
+    intro s; simp only [eval_smul]; linear_combination C * hE s
   have tP : C • P₀ ≠ 0 := smul_ne_zero hC hP₀
   have gZ' : ∀ s : ℂ, ρ < s.re → Zt s * QA.eval ((N : ℂ) ^ (-s)) = (N : ℂ) ^ ((mA : ℂ) * s) * PA.eval ((N : ℂ) ^ (-s)) :=
     fun s hs => by simp only [hZt]; exact hZ' s hs
@@ -395,7 +385,7 @@ theorem fe_monomial_of_gamma_pin (N : ℕ) (hN : 1 < N) (E₀ : ℂ) (e₀ : ℤ
   have h3 := cancel_identity N hN _ _ _ hΓd a b h2
   intro s
   have := h3 s
-  simp only [eval_mul, eval_smul, smul_eq_mul, hNa s, hNb s] at this
+  simp only [eval_mul, eval_smul, hNa s, hNb s] at this
   rw [rA s, rP s]
   linear_combination this
 
@@ -436,7 +426,7 @@ theorem isOpen_vball (m : ℤ) : IsOpen {x : F | Valued.v x ≤ WithZero.exp m} 
       (fun x => ϖ ^ m * x) ⁻¹' (HeightOneSpectrum.adicCompletionIntegers ℚ p : Set F) := by
     ext x
     simp only [Set.mem_setOf_eq, Set.mem_preimage, SetLike.mem_coe,
-      HeightOneSpectrum.mem_adicCompletionIntegers, Valuation.map_mul, v_uniformizer_zpow p hϖ, WithZero.exp_neg]
+      HeightOneSpectrum.mem_adicCompletionIntegers, Valuation.map_mul, v_uniformizer_zpow p hϖ]
     constructor
     · intro h
       calc (WithZero.exp m)⁻¹ * Valued.v x ≤ (WithZero.exp m)⁻¹ * WithZero.exp m := mul_le_mul_right h _
@@ -498,7 +488,7 @@ theorem psi_level_zero :
   have hk : ∃ k : ℤ, ∀ x : F, Valued.v x ≤ WithZero.exp k → NumberField.StandardAddChar.psiLocal ℚ p x = 1 := by
     refine ⟨0, fun x hx => LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers ℚ p x ?_⟩
     rw [HeightOneSpectrum.mem_adicCompletionIntegers]
-    simpa using hx
+    exact hx
   have h := LanglandsTunnell.TateLocal.forall_eq_one_and_exists_ne_one_of_addCharLevel ℚ p
     (NumberField.StandardAddChar.psiLocal ℚ p) hk (LanglandsTunnell.TateLocal.psiLocal_ne_one ℚ p)
   rwa [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat p] at h
@@ -688,7 +678,7 @@ theorem solution
     have e1 := hii _ h2
     have e2 := hAii _ hτ2
     rw [hKeq] at e1
-    simp only [Polynomial.eval_mul, hNn]
+    simp only [Polynomial.eval_mul]
     linear_combination (-(QA.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-(r : ℂ))))) * e1 +
       (Q.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-(r : ℂ)))) * e2
   have R1all := LanglandsTunnell.RankinSelberg.R2Alg.extend_identity Nn hN1 (Set.Ioi ρ) (Set.Ioi_infinite ρ) (P * QA) (PA * Q) m mA R1half
@@ -709,7 +699,7 @@ theorem solution
     have e1 := hiv _ h3
     have e2 := hAiv _ hτ3
     rw [hKeq] at e1
-    simp only [Polynomial.eval_mul, hNn]
+    simp only [Polynomial.eval_mul]
     linear_combination (-(QdA.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-(r : ℂ))))) * e1 +
       (Qd.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-(r : ℂ)))) * e2
   have R2all := LanglandsTunnell.RankinSelberg.R2Alg.extend_identity Nn hN1 (Set.Ioi ρd) (Set.Ioi_infinite ρd) (Pd * QdA) (PdA * Qd) md mdA R2half
@@ -774,7 +764,7 @@ theorem solution
     have hKeq := (hKS₀ (s + 1 / 2)).1 hIgj (fun t ht => hτg t _ (hS t ht))
     have e2 := hBii s hκ
     rw [← hKeq, hZeq] at e2
-    simp only [hZ, hNn]
+    simp only [hNn]
     linear_combination e2
   have gZd' : ∀ s : ℂ, s.re < -ρ₀' → C * Zd s * QdB.eval ((Nn : ℂ) ^ s) = (Nn : ℂ) ^ ((mdB : ℂ) * (-s)) * PdB.eval ((Nn : ℂ) ^ s) := by
     intro s hs
@@ -795,10 +785,10 @@ theorem solution
         ((modulus (y : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (1 / 2 - s) := by
       funext y; rw [← sub_eq_add_neg]
     rw [hexp] at e2
-    simp only [hZd, hNn]
+    simp only [hNn]
     linear_combination e2
   have hpin := LanglandsTunnell.RankinSelberg.R2Alg.gamma_pin Nn hN1 Z Zd E₀ e₀ P₁ Pd₁ m₁ md₁ σ₀₁ σ₁₁
-    (fun s hs => by simp only [hZ, hNn]; exact h1ii s hs) (fun s hs => by simp only [hZd, hNn]; exact h1iv s hs)
+    (fun s hs => by simp only [hZ]; exact h1ii s hs) (fun s hs => by simp only [hZd]; exact h1iv s hs)
     (fun s => by simp only [hNn]; exact h1v s) hP₁
     C hC PB PdB QB QdB Γn Γd mB mdB eΓ ρ₀ (-ρ₀') hQB hQdB gZ' gZd' (fun s => by simp only [hNn]; exact hBv s)
 
@@ -809,7 +799,7 @@ theorem solution
   intro s
   have := hfin s
   simp only [hNn] at this
-  simp only [Polynomial.eval_one, Polynomial.eval_C, one_mul]
+  simp only [Polynomial.eval_one, Polynomial.eval_C]
   push_cast at this ⊢
   linear_combination this
 

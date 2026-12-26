@@ -1,30 +1,35 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_HeckeEis_EichlerIntegral
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
-import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_exists_coeffH1_map_ringHom_binaryFormRepSL
-import Theorems.Thm_HeckeEis_span_coeffCocycles_binaryFormRepSL_map_intCast_eq_top
-import Theorems.Thm_HeckeEis_exists_injective_baseChange_coeffH1_binaryFormRepSL
-import Theorems.Thm_HeckeEis_modularForm_eq_zero_of_coeffH1Mk_cocycle_eq_zero
-import Theorems.Thm_HeckeEis_coeffH1Mk_cocycle_heckeTLin_modularForm
-import Theorems.Thm_HeckeEis_exists_isEichlerIntegral
-import Theorems.Thm_HeckeEis_isEquivariantPrimitiveWith_of_isEichlerIntegral
-import Theorems.Thm_ModularForm_finiteDimensional_Gamma0
-import Theorems.Thm_ModularForm_heckeTLin_comm
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import Theorems.Thm_Module_exists_ne_zero_forall_baseChange_eq_smul_of_algHom
-import Theorems.Thm_Module_End_isNilpotent_of_mem_adjoin_of_forall_eigenvector_apply_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_HeckeEis_EichlerIntegral
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_exists_coeffH1_map_ringHom_binaryFormRepSL
+public import Theorems.Thm_HeckeEis_span_coeffCocycles_binaryFormRepSL_map_intCast_eq_top
+public import Theorems.Thm_HeckeEis_exists_injective_baseChange_coeffH1_binaryFormRepSL
+public import Theorems.Thm_HeckeEis_modularForm_eq_zero_of_coeffH1Mk_cocycle_eq_zero
+public import Theorems.Thm_HeckeEis_coeffH1Mk_cocycle_heckeTLin_modularForm
+public import Theorems.Thm_HeckeEis_exists_isEichlerIntegral
+public import Theorems.Thm_HeckeEis_isEquivariantPrimitiveWith_of_isEichlerIntegral
+public import Theorems.Thm_ModularForm_finiteDimensional_Gamma0
+public import Theorems.Thm_ModularForm_heckeTLin_comm
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeT
+public import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
+public import Theorems.Thm_Module_exists_ne_zero_forall_baseChange_eq_smul_of_algHom
+public import Theorems.Thm_Module_End_isNilpotent_of_mem_adjoin_of_forall_eigenvector_apply_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_exists_isEigensystemH1_binaryFormRepSL_of_isModPEigen
 
 set_option autoImplicit false
@@ -378,7 +383,7 @@ theorem exists_finset_ker_eq_bot [NeZero N] :
     (Set.range K) ⟨K ∅, ∅, rfl⟩
   refine ⟨s₀, fun f hf => ?_⟩
   have hfK : f ∈ K s₀ := by
-    simp only [K, Submodule.mem_iInf, LinearMap.mem_ker, qCoeffLin_apply]
+    simp only [K, Submodule.mem_iInf, qCoeffLin_apply]
     exact hf
   have hle : ∀ m, K s₀ ≤ LinearMap.ker (qCoeffLin N k m) := by
     intro m
@@ -731,7 +736,7 @@ theorem ev_lam_eq_zero [NeZero N] {F : Type} [Field F] (lam : ℕ → F)
     have h := map_ev_apply (tL N S₀ n) (tM N S₀ n) (intForms N (wt n)).subtype.toAddMonoidHom
       (fun i x => rfl) (w ^ m) f
     rw [hm'] at h
-    simpa using h
+    exact h
 
   have h4 : ev (fun i : GoodPrime N S₀ => (tL N S₀ n i).baseChange F) (w ^ m) y = 0 := by
     rw [← baseChange_ev, hL, LinearMap.baseChange_zero, LinearMap.zero_apply]

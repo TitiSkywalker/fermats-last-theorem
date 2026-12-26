@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_infiniteAdeleRing_and_continuous_of_isRegularSemisimple_normString_of_hasCompactSupport
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_infiniteAdeleRing_and_continuous_of_isRegularSemisimple_normString_of_hasCompactSupport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isSectionFnOn_infiniteAdeleRing_and_continuous_of_isRegularSemisimple_of_hasCompactSupport
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ private theorem isRegularSemisimple_map (f : R →+* R') {g : GL (Fin 2) R}
   have hm : ((Matrix.GeneralLinearGroup.map (n := Fin 2) f g : GL (Fin 2) R') : Matrix (Fin 2) (Fin 2) R')
       = ((g : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).map f := rfl
   have h := hg.map f
-  simp only [AutomorphicForm.IsRegularSemisimple, Matrix.trace_fin_two, Matrix.det_fin_two, map_sub, map_mul,
+  simp only [Matrix.trace_fin_two, Matrix.det_fin_two, map_sub, map_mul,
     map_pow, map_add, map_ofNat] at h
   simpa only [AutomorphicForm.IsRegularSemisimple, hm, Matrix.trace_fin_two, Matrix.det_fin_two,
     Matrix.map_apply] using h
@@ -61,14 +66,14 @@ private noncomputable def lidEquiv : (K ⊗[K] InfiniteAdeleRing K) ≃+* Infini
 
 private theorem lidEquiv_symm_apply (a : InfiniteAdeleRing K) :
     (lidEquiv K).symm a = algebraMap (InfiniteAdeleRing K) (K ⊗[K] InfiniteAdeleRing K) a := by
-  simp [lidEquiv, Algebra.TensorProduct.algebraMap_apply]
+  simp [lidEquiv]
 
 private theorem continuous_lidEquiv : Continuous (lidEquiv K) := by
   refine IsModuleTopology.continuous_of_ringHom (R := InfiniteAdeleRing K) (lidEquiv K).toRingHom ?_
   have h : ⇑((lidEquiv K).toRingHom.comp (algebraMap (InfiniteAdeleRing K) (K ⊗[K] InfiniteAdeleRing K)))
       = fun a : InfiniteAdeleRing K => a := by
     funext a
-    simp [lidEquiv, Algebra.TensorProduct.algebraMap_apply]
+    simp [lidEquiv]
   rw [h]
   exact continuous_id
 
@@ -98,17 +103,16 @@ private theorem twistedCentralizer_refl_eq (γ : GL (Fin 2) (InfiniteAdeleRing K
       = (Subgroup.centralizer ({γ} : Set (GL (Fin 2) (InfiniteAdeleRing K)))).map
           (glLid K).symm.toMulEquiv.toMonoidHom := by
   ext t
-  simp only [Subgroup.mem_map_equiv, Subgroup.mem_centralizer_iff, AutomorphicForm.twistedCentralizer,
-    AutomorphicForm.mem_sigmaCentralizer_iff, sigmaGL_refl, mul_inv_eq_iff_eq_mul, Set.mem_singleton_iff, forall_eq]
+  simp only [Subgroup.mem_map_equiv, Subgroup.mem_centralizer_iff, AutomorphicForm.mem_sigmaCentralizer_iff, sigmaGL_refl, mul_inv_eq_iff_eq_mul, Set.mem_singleton_iff, forall_eq]
   constructor
   · intro h
     have h' := congrArg (glLid K) h
     have h__af := h'.symm
-    simp [map_mul] at h__af
+    simp at h__af
     exact h__af
   · intro h
     have h' := congrArg (glLid K).symm h
-    simpa [map_mul] using h'.symm
+    simpa using h'.symm
 
 end Carrier
 

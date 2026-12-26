@@ -1,15 +1,19 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_action_scalarGL
-import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordTower
-import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_frobTwo_frobTwo_and_exists_generator
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_algHom_eq_or_eq_comp_frobTwo_of_isLocalRing
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_MumfordTower_exists_q_eq_of_isAlgClosed
-import Theorems.Thm_CerednikDrinfeld_OmegaNr_exists_isTwistedAct_iff_exists_even_isPullback
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_action_scalarGL
+public import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+public import Definitions.Def_CerednikDrinfeld_MumfordTower
+public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_frobTwo_frobTwo_and_exists_generator
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_algHom_eq_or_eq_comp_frobTwo_of_isLocalRing
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_MumfordTower_exists_q_eq_of_isAlgClosed
+public import Theorems.Thm_CerednikDrinfeld_OmegaNr_exists_isTwistedAct_iff_exists_even_isPullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_descendedQuotientMap_fib
 
 set_option autoImplicit false
@@ -51,7 +55,7 @@ theorem isPullback_trans (g₁ g₂ : Matrix.GeneralLinearGroup (Fin 2) K) (d d'
 
 theorem scalarGL_eq_scalar (c : Kˣ) : scalarGL c = Matrix.GeneralLinearGroup.scalar (Fin 2) c := by
   apply Units.ext
-  simp [scalarGL, Matrix.GeneralLinearGroup.scalar, Matrix.smul_one_eq_diagonal, Matrix.scalar_apply]
+  simp [Matrix.GeneralLinearGroup.scalar, Matrix.smul_one_eq_diagonal, Matrix.scalar_apply]
 
 theorem act_of_mem_center (z : Matrix.GeneralLinearGroup (Fin 2) K) (hz : z ∈ Subgroup.center (Matrix.GeneralLinearGroup (Fin 2) K))
     (d : (Omega K π).obj B) : (Omega.action K π).act B z d = d := by
@@ -249,12 +253,12 @@ theorem solution
       rw [← Category.assoc, ← hεr, ← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp] at e1
       have e2 := Spec.map_injective e1
       have e3 := congrArg CommRingCat.Hom.hom e2
-      simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at e3
+      simp only [CommRingCat.hom_ofHom] at e3
       rw [← hqm, ← RingHom.comp_assoc]
       exact e3
     let ε : (↥O₂ ⧸ I₂) →ₐ[𝒪] k :=
       { toRingHom := εr.hom, commutes' := fun c => by
-          have := congrArg (fun φ : 𝒪 →+* k => φ c) hεO; simpa using this }
+          have := congrArg (fun φ : 𝒪 →+* k => φ c) hεO; exact this }
     have hxε : x ≫ pr₂ n = Spec.map (CommRingCat.ofHom ε.toRingHom) := by rw [← hεr]; rfl
     obtain ⟨x₁, hx₁p, hx₁pr₂⟩ : ∃ x₁ : Spec (CommRingCat.of k) ⟶ X n,
         x₁ ≫ DQ.p n = η ∧ x₁ ≫ pr₂ n = Spec.map (CommRingCat.ofHom ψ₂.toRingHom) := by
@@ -296,7 +300,7 @@ theorem solution
       rw [← hg, xOf_pr₂ P'] at h2
       have hcomp : ψ₂ = ψ₂.comp ((Fr₂ n) ^ (- Multiplicative.toAdd (vdet (σ (γ : G))))).toAlgHom := by
         have e3 := congrArg CommRingCat.Hom.hom (Spec.map_injective h2)
-        simp only [CommRingCat.hom_ofHom] at e3
+        simp only at e3
         exact AlgHom.ext fun z => congrArg (fun φ : _ →+* k => φ z) e3
       have heven : Even (Multiplicative.toAdd (vdet (σ (γ : G)))) := by
         by_contra hne

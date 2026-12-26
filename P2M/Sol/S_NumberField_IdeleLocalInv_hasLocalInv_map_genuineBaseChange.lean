@@ -1,20 +1,23 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Definitions.Def_NumberField_SUnitsModule
-import Definitions.Def_NumberField_IdeleLocalInvariant
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_PlaceAbove
-import Theorems.Thm_NumberField_PlaceDecomp_exists_localLevel_ringEquiv_adicCompletion
-import Theorems.Thm_ExtCitation_LocalLevel_existsUnique_isLocalFundamentalClass
-import Theorems.Thm_ExtCitation_LocalLevel_finrank_eq_natCard_mul_finrank_of_forall_mem_iff_smul_eq
-import Theorems.Thm_IntermediateField_isSolvable_algEquiv_of_padic
-import Theorems.Thm_ExtCitation_LocalLevel_isZero_H1_and_natCard_H2_and_span_res_of_isLocalFundamentalClass
-import Theorems.Thm_M4aHerbrand_exists_hom_res_decomp_ideles_adicCompletion_apply
-import Theorems.Thm_M4aHerbrand_div_natCard_decomp_eq_div_natCard_decomp_under_of_map_map_eq_zsmul_of_isScalarTower
-import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_unitsAct_map_genuineBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Definitions.Def_NumberField_SUnitsModule
+public import Definitions.Def_NumberField_IdeleLocalInvariant
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_NumberField_PlaceDecomp_exists_localLevel_ringEquiv_adicCompletion
+public import Theorems.Thm_ExtCitation_LocalLevel_existsUnique_isLocalFundamentalClass
+public import Theorems.Thm_IntermediateField_isSolvable_algEquiv_of_padic
+public import Theorems.Thm_ExtCitation_LocalLevel_isZero_H1_and_natCard_H2_and_span_res_of_isLocalFundamentalClass
+public import Theorems.Thm_M4aHerbrand_exists_hom_res_decomp_ideles_adicCompletion_apply
+public import Theorems.Thm_M4aHerbrand_div_natCard_decomp_eq_div_natCard_decomp_under_of_map_map_eq_zsmul_of_isScalarTower
+public import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_unitsAct_map_genuineBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_IdeleLocalInv_hasLocalInv_map_genuineBaseChange
 attribute [-instance] ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
 attribute [-simp] IsLocalRing.principalUnits_zero groupCohomology.Cores.Transversal.mk.sizeOf_spec groupCohomology.Cores.Transversal.mk.injEq
@@ -219,7 +222,7 @@ theorem exists_eq_zsmul_map
           ((groupCohomology.map (⊤ : Subgroup (↥(NumberField.PlaceDecomp.decomp E K w))).subtype (𝟙 (Rep.res (⊤ : Subgroup (↥(NumberField.PlaceDecomp.decomp E K w))).subtype (Rep.ofMulDistribMulAction (↥(NumberField.PlaceDecomp.decomp E K w)) (↥L)ˣ))) 2).hom y) = y := by
       intro y
       have hy := congrArg (fun T => (ModuleCat.Hom.hom T) y) key
-      simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at hy
+      simp only [ModuleCat.hom_comp] at hy
       exact hy
     exact Function.LeftInverse.injective hleft
 
@@ -251,7 +254,7 @@ theorem exists_eq_zsmul_map
       (groupCohomology.map (MonoidHom.id (↥(NumberField.PlaceDecomp.decomp E K w))) θ 2).hom ((groupCohomology.map (MonoidHom.id (↥(NumberField.PlaceDecomp.decomp E K w))) θ' 2).hom y) = y := by
     intro y
     have hc' := congrArg (fun T => (ModuleCat.Hom.hom T) y) (groupCohomology.map_id_comp θ' θ 2)
-    simp only [hθ', groupCohomology.map_id, ModuleCat.hom_comp, ModuleCat.hom_id, LinearMap.comp_apply,
+    simp only [hθ', groupCohomology.map_id, ModuleCat.hom_id, LinearMap.comp_apply,
       LinearMap.id_apply] at hc'
     exact hc'.symm
   set X' := (groupCohomology.map (MonoidHom.id (↥(NumberField.PlaceDecomp.decomp E K w))) θ' 2).hom X with hX'

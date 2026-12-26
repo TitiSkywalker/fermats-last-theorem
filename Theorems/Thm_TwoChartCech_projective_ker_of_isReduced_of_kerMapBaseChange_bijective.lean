@@ -1,9 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Algebra.Module.Projective
-import Mathlib.RingTheory.Nilpotent.Defs
-import P2M.Util
-import P2M.Sol.S_TwoChartCech_projective_ker_of_isReduced_of_kerMapBaseChange_bijective
+module
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import P2M.Util
+public import P2M.Sol.S_TwoChartCech_projective_ker_of_isReduced_of_kerMapBaseChange_bijective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

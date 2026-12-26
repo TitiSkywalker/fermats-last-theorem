@@ -1,6 +1,12 @@
-import Definitions.Def_FullLevelTate_IsoHom
-import P2M.Util
-import P2M.Sol.S_FullLevelTate_Datum_exists_injective_equivariant_of_eigenIsoHom_ne_bot
+module
+public import Definitions.Def_FullLevelTate_IsoHom
+public import P2M.Util
+public import P2M.Sol.S_FullLevelTate_Datum_exists_injective_equivariant_of_eigenIsoHom_ne_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
 

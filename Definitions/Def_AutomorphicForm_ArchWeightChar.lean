@@ -1,4 +1,10 @@
-import Definitions.Def_AutomorphicForm_ArchType
+module
+public import Definitions.Def_AutomorphicForm_ArchType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AutomorphicForm AutomorphicForm.WindowedSiegel NumberField IsDedekindDomain Matrix
 
@@ -66,7 +72,7 @@ theorem entries_of_mem_rowIsometrySubgroup₀ {k : GL (Fin 2) ℝ}
   have h11 : a * c + b * d = 0 := by
     have h1 := hiso 1 1
     simp only [one_mul, Real.norm_eq_abs, sq_abs, norm_one, one_pow] at h1
-    nlinarith [h10, h01]
+    linarith [h10, h01]
   have hdet : a * d - b * c = 1 := by
     have := hd; rw [Matrix.det_fin_two] at this; linarith
 
@@ -82,7 +88,7 @@ theorem normSq_firstRowℂ_of_mem {k : GL (Fin 2) ℝ}
     Complex.normSq (firstRowℂ k) = 1 := by
   obtain ⟨_, _, hab⟩ := entries_of_mem_rowIsometrySubgroup₀ hk
   simp only [firstRowℂ, Complex.normSq_mk]
-  nlinarith
+  linarith
 
 theorem firstRowℂ_ne_zero_of_mem {k : GL (Fin 2) ℝ}
     (hk : k ∈ rowIsometrySubgroup₀ ℝ) :

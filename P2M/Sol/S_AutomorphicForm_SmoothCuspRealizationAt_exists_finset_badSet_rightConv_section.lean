@@ -1,24 +1,25 @@
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
-import Definitions.Def_NumberField_IdeleBox
-import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import Theorems.Thm_AdelicDock_finEmbed_localEmbed_mem_levelOne_inf_finiteAdelicGL2Subgroup
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import Theorems.Thm_AutomorphicForm_exists_localComponents_of_isGlobalAddChar
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_NumberField_TateGlobal_apply_eq_one_of_forall_isUnramifiedCharAt_of_continuous
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_SmoothCuspRealization
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
+public import Theorems.Thm_AdelicDock_finEmbed_localEmbed_mem_levelOne_inf_finiteAdelicGL2Subgroup
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+public import Theorems.Thm_AutomorphicForm_exists_localComponents_of_isGlobalAddChar
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+public import Theorems.Thm_NumberField_TateGlobal_apply_eq_one_of_forall_isUnramifiedCharAt_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_SmoothCuspRealizationAt_exists_finset_badSet_rightConv_section
 attribute [-instance] instCountableOfNumberField_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one AutomorphicForm.finIdeleExponentAt_one AutomorphicForm.classRepFinIdele_one AutomorphicForm.productionPinsGeneralOf_D AutomorphicForm.productionPinsGeneral_D AutomorphicForm.productionPinsGeneralOf_μ AutomorphicForm.productionPinsGeneralOf_U AutomorphicForm.productionPinsCompact_ν AutomorphicForm.productionPinsCompact_U AutomorphicForm.productionPinsCompact_D AutomorphicForm.productionPinsCompact_nS AutomorphicForm.productionPinsCompact_gen AutomorphicForm.productionPinsCompact_Z AutomorphicForm.productionPinsCompact_mS AutomorphicForm.productionPinsCompact_μ AutomorphicForm.productionPins_nS AutomorphicForm.productionPins_mS AutomorphicForm.productionPins_ν AutomorphicForm.productionPins_Z AutomorphicForm.productionPins_U AutomorphicForm.productionPins_μ AutomorphicForm.productionPins_gen AutomorphicForm.productionPins_D NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply LanglandsTunnell.TateLocal.conductorExponentAt_one LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero SemialgHom.baseChange_of_algebraMap_tmul_left
@@ -70,18 +71,18 @@ theorem placeEmbed_unipotent (v : HeightOneSpectrum (𝓞 F)) (x : v.adicComplet
     exact this
   fin_cases i <;> fin_cases j
   · show (((1 : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) 0 0, splice (𝓞 F) F v ((1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 0 0) ((!![(1 : v.adicCompletion F), x; 0, 1]) 0 0)) : AdeleRing (𝓞 F) F) = !![(1 : AdeleRing (𝓞 F) F), adeleAt F v x; 0, 1] 0 0
-    simp only [Matrix.one_apply_eq, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+    simp only [Matrix.one_apply_eq, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
     rw [h1]
     rfl
   · show (((1 : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) 0 1, splice (𝓞 F) F v ((1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 0 1) ((!![(1 : v.adicCompletion F), x; 0, 1]) 0 1)) : AdeleRing (𝓞 F) F) = !![(1 : AdeleRing (𝓞 F) F), adeleAt F v x; 0, 1] 0 1
-    simp only [Matrix.one_apply_ne (show (0 : Fin 2) ≠ 1 by decide), Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    simp only [Matrix.one_apply_ne (show (0 : Fin 2) ≠ 1 by decide), Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
     rfl
   · show (((1 : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) 1 0, splice (𝓞 F) F v ((1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 1 0) ((!![(1 : v.adicCompletion F), x; 0, 1]) 1 0)) : AdeleRing (𝓞 F) F) = !![(1 : AdeleRing (𝓞 F) F), adeleAt F v x; 0, 1] 1 0
-    simp only [Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide), Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    simp only [Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide), Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
     rw [h0]
     rfl
   · show (((1 : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) 1 1, splice (𝓞 F) F v ((1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 1 1) ((!![(1 : v.adicCompletion F), x; 0, 1]) 1 1)) : AdeleRing (𝓞 F) F) = !![(1 : AdeleRing (𝓞 F) F), adeleAt F v x; 0, 1] 1 1
-    simp only [Matrix.one_apply_eq, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    simp only [Matrix.one_apply_eq, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one]
     rw [h1]
     rfl
 
@@ -242,7 +243,7 @@ theorem solution
       exact Or.inr hne
     rw [hn]
     have hr : Valued.v (algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F) r) ≤ 1 := r.2
-    simpa using hr
+    exact hr
   · intro v hv
     have hn : nψ v = 0 := by
       by_contra hne

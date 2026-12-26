@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_span_tmul_intTwoCuspReduce_eq_top
 
 set_option autoImplicit false
@@ -36,7 +41,7 @@ theorem span_intTwoCuspReduce_eq_top :
   | add y z _ _ hy hz => rw [map_add]; exact Submodule.add_mem _ hy hz
   | smul a y _ hy =>
       obtain ⟨n, hn⟩ := Subring.mem_bot.mp a.2
-      have ha : a = (n : (⊥ : Subring ℂ)) := Subtype.ext (by exact hn.symm)
+      have ha : a = (n : (⊥ : Subring ℂ)) := Subtype.ext (hn.symm)
       rw [ha, Int.cast_smul_eq_zsmul, map_zsmul]
       exact zsmul_mem hy n
 

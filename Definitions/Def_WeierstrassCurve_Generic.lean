@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -57,7 +63,7 @@ def classify (W : WeierstrassCurve A) : MvPolynomial (Fin 5) K →ₐ[K] A :=
 @[simp] theorem poly_map_classify (W : WeierstrassCurve A) :
     (poly K).map (classify K W : MvPolynomial (Fin 5) K →+* A) = W := by
   rcases W with ⟨a₁, a₂, a₃, a₄, a₆⟩
-  simp [poly, WeierstrassCurve.map, coeffs]
+  simp [poly, WeierstrassCurve.map]
 
 variable (K) in
 
@@ -70,8 +76,7 @@ theorem Δ_poly_ne_zero [Nontrivial K] : (poly K).Δ ≠ 0 := by
   have h₂ : (⟨0, 0, 1, 0, 0⟩ : WeierstrassCurve K).Δ = 0 := by
     rw [← poly_map_classify (K := K) (⟨0, 0, 1, 0, 0⟩ : WeierstrassCurve K), Δ_poly_map, h,
       map_zero]
-  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈] at h₁ h₂
+  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆] at h₁ h₂
   have e : (1 : K) = 0 := by linear_combination (-11) * h₂ - 8 * h₁
   exact one_ne_zero e
 

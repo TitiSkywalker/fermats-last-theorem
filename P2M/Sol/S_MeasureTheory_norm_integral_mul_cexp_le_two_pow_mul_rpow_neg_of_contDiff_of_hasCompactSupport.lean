@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_norm_integral_mul_cexp_le_two_pow_mul_rpow_neg_of_contDiff_of_hasCompactSupport
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem hasDerivAt_osc (l u : ℝ) :
   have h1 : HasDerivAt (fun y : ℝ => ((id y : ℝ) : ℂ)) ((1 : ℝ) : ℂ) u := (hasDerivAt_id u).ofReal_comp
   have h2 := (h1.const_mul (Complex.I * (l : ℂ))).cexp
   refine (h2.congr_deriv ?_)
-  simp only [id, Complex.ofReal_one, mul_one, osc]
+  simp only [id, Complex.ofReal_one, osc]
   ring
 
 theorem tendsto_atTop_zero_of_hasCompactSupport (f : ℝ → ℂ) (hf : HasCompactSupport f) :
@@ -68,10 +74,10 @@ theorem ibp_iter (l : ℝ) : ∀ (n : ℕ) (G : ℝ → ℂ), ContDiff ℝ n G �
     (Complex.I * (l : ℂ)) ^ n * ∫ u : ℝ, G u * osc l u = (-1) ^ n * ∫ u : ℝ, iteratedDeriv n G u * osc l u := by
   intro n
   induction n with
-  | zero => intro G _ _; simp [iteratedDeriv_zero]
+  | zero => intro G _ _; simp
   | succ n ih =>
     intro G hG hGc
-    have hG' : ContDiff ℝ ((n : WithTop ℕ∞) + 1) G := by simpa using hG
+    have hG' : ContDiff ℝ ((n : WithTop ℕ∞) + 1) G := hG
     have h1 : ContDiff ℝ 1 G := hG'.of_le (by simp)
     have hdG : ContDiff ℝ n (deriv G) := (contDiff_succ_iff_deriv.mp hG').2.2
     have step := ibp_step l G h1 hGc

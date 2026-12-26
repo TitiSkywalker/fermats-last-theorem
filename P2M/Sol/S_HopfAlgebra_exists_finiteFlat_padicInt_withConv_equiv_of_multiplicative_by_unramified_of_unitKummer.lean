@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_HopfAlgebra_exists_hopf_points_subquotient_of_unitKummer_over_etale_level
-import Theorems.Thm_HopfAlgebra_exists_weilRestriction_of_etale
-import Theorems.Thm_HopfAlgebra_exists_distribMulAction_withConv_equiv_of_weilRestriction_points_padic
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_padicInt_withConv_equiv_subquotient
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Theorems.Thm_HopfAlgebra_exists_hopf_points_subquotient_of_unitKummer_over_etale_level
+public import Theorems.Thm_HopfAlgebra_exists_weilRestriction_of_etale
+public import Theorems.Thm_HopfAlgebra_exists_distribMulAction_withConv_equiv_of_weilRestriction_points_padic
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_padicInt_withConv_equiv_subquotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_padicInt_withConv_equiv_of_multiplicative_by_unramified_of_unitKummer
 attribute [-instance] GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy WeierstrassCurve.Affine.Point.instFinite instIsScalarTowerTensorProduct_definitions
 attribute [-simp] GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq closureCounit_apply genericFibreAlgHom_tmul tensorInclusion_closureComul coe_closureAntipode_apply tensorToGenericFibre_tmul tensorInclusion_tmul mem_flatClosure_iff
@@ -215,7 +220,7 @@ theorem C7aAux.exists_stable_subquotient_of_induced_points
     · exact hone _ ((hout _).mpr rfl)
     · intro c _ hc
       have hc' : c.out ∉ K := fun h => hc ((hout c).mp h)
-      have hc'' : c.out⁻¹ ∉ K := fun h => hc' (by simpa using K.inv_mem h)
+      have hc'' : c.out⁻¹ ∉ K := fun h => hc' (K.inv_mem h)
       obtain ⟨b, hb⟩ := not_forall.mp hc''
       show c.out • ρ ⟨π₀ (c.out⁻¹ • x), _⟩ = 0
       rw [hρ_congr _ _ _ Q'.zero_mem (hxδ _ ⟨b, hb⟩)]

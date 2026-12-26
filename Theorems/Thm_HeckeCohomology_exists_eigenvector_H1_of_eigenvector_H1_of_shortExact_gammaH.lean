@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_GroupCohomology_TransferHecke
-import P2M.Util
-import P2M.Sol.S_HeckeCohomology_exists_eigenvector_H1_of_eigenvector_H1_of_shortExact_gammaH
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_GroupCohomology_TransferHecke
+public import P2M.Util
+public import P2M.Sol.S_HeckeCohomology_exists_eigenvector_H1_of_eigenvector_H1_of_shortExact_gammaH
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,13 @@
-import Definitions.Def_LatticeTreeBaseChange
-import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
-import Theorems.Thm_LT_LatticeTree_Vertex_isWithin_add_of_isWithin_of_isWithin
-import Theorems.Thm_LT_LatticeTree_Vertex_exists_isWithin_one_and_isWithin_and_forall_not_isWithin_succ_of_isWithin_succ_of_not_isWithin
-import P2M.Util
+module
+public import Definitions.Def_LatticeTreeBaseChange
+public import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
+public import Theorems.Thm_LT_LatticeTree_Vertex_isWithin_add_of_isWithin_of_isWithin
+public import Theorems.Thm_LT_LatticeTree_Vertex_exists_isWithin_one_and_isWithin_and_forall_not_isWithin_succ_of_isWithin_succ_of_not_isWithin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_twistedOrbitalBall_odd_eq_and_even_eq_setOf_exists_isWithin_of_nonempty
 
 set_option autoImplicit false
@@ -333,7 +338,7 @@ private theorem displacement_of_dist (n : ℕ) :
       hane (twistedAct_injective hϖ δ σ (h.trans (mem_twistedFixedVertexSet.1 hf).symm))
     by_cases hga : Vertex.twistedAct δ σ a = a
     · exact hmin a hga ((Vertex.isWithin_zero_iff _ _ _).2 rfl)
-    · exact (hother _ hgx_nb hgx_ne_f hga) (by simpa using hx.symm)
+    · exact (hother _ hgx_nb hgx_ne_f hga) (hx.symm)
   | succ n ih =>
     intro x f hf hfx hmin hx
 
@@ -341,7 +346,7 @@ private theorem displacement_of_dist (n : ℕ) :
       exists_step hϖ x f (n + 1) hfx.symm (fun h => hmin f hf h.symm)
     have hmin' : ∀ f' ∈ twistedFixedVertexSet δ σ,
         ¬ Vertex.IsWithin (unitOfNeZero (K := K) hϖ.ne_zero) n f' x' := fun f' hf' h =>
-      hmin f' hf' (by simpa [add_comm] using isWithin_trans hϖ h hxx'.symm)
+      hmin f' hf' (by simpa using isWithin_trans hϖ h hxx'.symm)
     have hfx' : Vertex.IsWithin (unitOfNeZero (K := K) hϖ.ne_zero) (n + 1) f x' := hx'f.symm
     have hndisp := ih x' f hf hfx' hmin'
     have hdisp : Vertex.IsWithin (unitOfNeZero (K := K) hϖ.ne_zero) (2 * n + 2) x' (Vertex.twistedAct δ σ x') :=
@@ -355,7 +360,7 @@ private theorem displacement_of_dist (n : ℕ) :
 
     have hx_gx' : ¬ Vertex.IsWithin (unitOfNeZero (K := K) hϖ.ne_zero) (2 * n + 2) x (Vertex.twistedAct δ σ x') := by
       obtain ⟨y, -, -, -, hyother⟩ := exists_step hϖ x' (Vertex.twistedAct δ σ x') (2 * n + 1)
-        (by simpa using hdisp) (by simpa using hndisp)
+        (hdisp) (hndisp)
 
       have hx₃_near : Vertex.IsWithin (unitOfNeZero (K := K) hϖ.ne_zero) (2 * n + 1)
           x₃ (Vertex.twistedAct δ σ x') := by
@@ -369,7 +374,7 @@ private theorem displacement_of_dist (n : ℕ) :
     have hx_gx'_le : Vertex.IsWithin (unitOfNeZero (K := K) hϖ.ne_zero) (2 * n + 2 + 1)
         x (Vertex.twistedAct δ σ x') := by
       have := isWithin_trans hϖ hxx' hdisp
-      simpa [add_comm, add_left_comm, add_assoc] using this
+      simpa [add_comm, add_assoc] using this
 
     obtain ⟨z, -, -, -, hzother⟩ := exists_step hϖ (Vertex.twistedAct δ σ x') x (2 * n + 2) hx_gx'_le.symm
       (fun h => hx_gx' h.symm)
@@ -392,7 +397,7 @@ private theorem displacement_of_dist (n : ℕ) :
       hx'x (twistedAct_injective hϖ δ σ h).symm
     have hgx_ne_z : Vertex.twistedAct δ σ x ≠ z := fun h =>
       hx_ne_x₃ (twistedAct_injective hϖ δ σ (h.trans hgx₃z.symm))
-    exact (hzother _ hgx_nb hgx_ne hgx_ne_z) (by simpa [Nat.mul_succ, add_assoc] using hx.symm)
+    exact (hzother _ hgx_nb hgx_ne hgx_ne_z) (by simpa [Nat.mul_succ] using hx.symm)
 
 private theorem isWithin_twistedAct_iff_exists (hne : (twistedFixedVertexSet δ σ).Nonempty) (m : ℕ) (x : Vertex R K) :
     (Vertex.IsWithin (unitOfNeZero (K := K) hϖ.ne_zero) (2 * m + 1) x (Vertex.twistedAct δ σ x) ↔

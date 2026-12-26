@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_QAdicPlaceMod
-import Theorems.Thm_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_QAdicPlaceMod
+public import Theorems.Thm_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_coe_ffEquiv_symm_germToFunctionField_app_iotaInf_eq_coeffMap_of_mfib
 
 set_option autoImplicit false
@@ -56,7 +61,7 @@ theorem AlgebraicGeometry.Scheme.appIso_hom_res_app_appIso_inv_apply
   rw [CategoryTheory.comp_apply, CategoryTheory.comp_apply] at e6
   erw [← e6]
 
-  simp only [← CategoryTheory.comp_apply]
+  simp only
   rfl
 
 namespace MfibPin
@@ -143,7 +148,7 @@ theorem main
   have hjbar : coeffMap toκ yj = jqModC (IsLocalRing.ResidueField ↥A) := by
     ext k
     have hk := congrArg (fun s : LaurentSeries ℚ => s.coeff k) hyj
-    simp only [coeffMap_coeff, TwoChartIntegralModel.coe_jChartFin] at hk
+    simp only [TwoChartIntegralModel.coe_jChartFin] at hk
     rw [show ((jj : ↥(qExpFunctionFieldC ℚ (ΓN p M H hpM))) : LaurentSeries ℚ) = jqModC ℚ from coe_jAt (ΓN p M H hpM) hj,
       jqModC_eq_map_intCast, HahnSeries.map_coeff] at hk
     have hcoef : yj.coeff k = (((jqModC ℤ).coeff k : ℤ) : R p) := by
@@ -220,7 +225,7 @@ theorem main
       hfacI hWI η hηG (f ⁻¹ᵁ ((𝟙 (X p (ΓN p M H hpM) hj)) ⁻¹ᵁ (ιI ''ᵁ ⊤))) hηI' le_rfl c
     refine Eq.trans ?_ (h.trans ?_)
     · rfl
-    · simp only [Scheme.Hom.id_app, CategoryTheory.id_apply, homOfLE_refl, op_id, CategoryTheory.Functor.map_id]
+    · simp only [CategoryTheory.id_apply, homOfLE_refl, op_id, CategoryTheory.Functor.map_id]
       rfl
   have germF : ∀ c : ↥(chartAlgFin p (ΓN p M H hpM) hj),
       (Mf.C.presheaf.germ (f ⁻¹ᵁ (G ''ᵁ ⊤)) η hηG').hom ((f.app _).hom (secM (TwoChartIntegralModel.inclFin (R p) ↥(qExpFunctionFieldC ℚ (ΓN p M H hpM)) jj c))) =
@@ -230,7 +235,7 @@ theorem main
       hfacF hWF η hηG (f ⁻¹ᵁ ((𝟙 (X p (ΓN p M H hpM) hj)) ⁻¹ᵁ (ιF ''ᵁ ⊤))) hηF le_rfl c
     refine Eq.trans ?_ (h.trans ?_)
     · rfl
-    · simp only [Scheme.Hom.id_app, CategoryTheory.id_apply, homOfLE_refl, op_id, CategoryTheory.Functor.map_id]
+    · simp only [Scheme.Hom.id_app, homOfLE_refl, op_id, CategoryTheory.Functor.map_id]
       rfl
 
   let ψ : ↥(TwoChartIntegralModel.chartAlgMid (R p) ↥(qExpFunctionFieldC ℚ (ΓN p M H hpM)) (jAt (ΓN p M H hpM) hj)) →+* ↥(qExpFunctionFieldC (IsLocalRing.ResidueField ↥A) (ΓN p M H hpM)) :=
@@ -255,7 +260,7 @@ theorem main
   refine ⟨hneI, fun y hy => ?_⟩
 
   have e2 := congrArg (fun z : ↥(TwoChartIntegralModel.chartAlgMid (R p) ↥(qExpFunctionFieldC ℚ (ΓN p M H hpM)) (jAt (ΓN p M H hpM) hj)) => ((z : ↥(qExpFunctionFieldC ℚ (ΓN p M H hpM))) : LaurentSeries ℚ)) hnc
-  simp only [map_mul, RingHom.algebraMap_toAlgebra, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
+  simp only [RingHom.algebraMap_toAlgebra, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
     TwoChartIntegralModel.coe_chartIncl, MulMemClass.coe_mul, SubmonoidClass.coe_pow] at e2
   have hyc : coeffMap (algebraMap (R p) ℚ) (y * yj ^ n) = ((c : ↥(qExpFunctionFieldC ℚ (ΓN p M H hpM))) : LaurentSeries ℚ) := by
     rw [map_mul, map_pow, hy, hyj, ← e2]

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Theorems.Thm_QuaternionAlgebra_IsOrder_finrank_eq_four
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_finrank_eq_four
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_basis_span_eq
 
 set_option autoImplicit false
@@ -19,6 +24,6 @@ theorem solution {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]}
   · rw [Module.Basis.extendOfIsLattice_apply]; exact (Bz i).2
   · have hrng : Set.range (Bz.extendOfIsLattice ℚ) = Λ.subtype '' Set.range Bz := by
       ext y
-      simp only [Set.mem_range, Set.mem_image, Module.Basis.extendOfIsLattice_apply]
+      simp only [Set.mem_range, Module.Basis.extendOfIsLattice_apply]
       exact ⟨fun ⟨i, hi⟩ => ⟨Bz i, ⟨i, rfl⟩, hi⟩, fun ⟨z, ⟨i, hi⟩, hz⟩ => ⟨i, hi ▸ hz⟩⟩
     rw [hrng, ← Submodule.map_span, Bz.span_eq, Submodule.map_top, Submodule.range_subtype]

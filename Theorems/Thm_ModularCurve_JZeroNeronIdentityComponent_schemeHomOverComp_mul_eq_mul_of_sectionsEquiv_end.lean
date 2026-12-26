@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import P2M.Util
-import P2M.Sol.S_ModularCurve_JZeroNeronIdentityComponent_schemeHomOverComp_mul_eq_mul_of_sectionsEquiv_end
+module
+public import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_JZeroNeronIdentityComponent_schemeHomOverComp_mul_eq_mul_of_sectionsEquiv_end
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry AlgebraicGeometry.Scheme NeronModelInfra GoodReductionJacobian ModularCurve
 

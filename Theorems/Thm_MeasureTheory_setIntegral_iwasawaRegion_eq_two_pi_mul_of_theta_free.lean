@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import P2M.Util
-import P2M.Sol.S_MeasureTheory_setIntegral_iwasawaRegion_eq_two_pi_mul_of_theta_free
+module
+public import Mathlib.MeasureTheory.Integral.Prod
+public import P2M.Util
+public import P2M.Sol.S_MeasureTheory_setIntegral_iwasawaRegion_eq_two_pi_mul_of_theta_free
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

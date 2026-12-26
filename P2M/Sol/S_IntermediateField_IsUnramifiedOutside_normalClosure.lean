@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_IsUnramifiedOutside_normalClosure
 
 set_option autoImplicit false
@@ -56,5 +61,5 @@ theorem solution
     obtain ⟨x, hx, rfl⟩ := (IntermediateField.mem_map F).1 hy
     have hgx := congrArg g (hmem x hx)
     simp only [AlgEquiv.mul_apply, AlgEquiv.aut_inv, AlgEquiv.apply_symm_apply] at hgx
-    simpa using hgx
+    exact hgx
   exact key.trans (IntermediateField.fixingSubgroup_antitone (IntermediateField.normalClosure_def'' F).le)

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
-import P2M.Sol.S_NumberField_finrank_eq_index_and_ker_eq_and_ramificationIdx_eq_one_of_restrictNormalHom_ker_eq_map
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import P2M.Util
+public import P2M.Sol.S_NumberField_finrank_eq_index_and_ker_eq_and_ramificationIdx_eq_one_of_restrictNormalHom_ker_eq_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open NumberField IsDedekindDomain M4aHerbrand

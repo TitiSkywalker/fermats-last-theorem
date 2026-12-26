@@ -1,21 +1,22 @@
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Theorems.Thm_ModularCurve_hasSum_modularUnitSeries_qParam
-import Theorems.Thm_ModularCurve_hasSum_modularUnitSeries_inv_qParam
-import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
-import Theorems.Thm_ModularCurve_hasSum_qParam_heckeMatrix_smul
-import Theorems.Thm_ModularCurve_multiset_map_cosetReps_smul
-import Theorems.Thm_ModularCurve_discriminant_div_discriminant_heckeDiagMatrix_smul
-import Theorems.Thm_ModularCurve_mem_adjoin_jq_of_hasSum_of_slash_invariant
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Theorems.Thm_ModularCurve_hasSum_modularUnitSeries_qParam
+public import Theorems.Thm_ModularCurve_hasSum_modularUnitSeries_inv_qParam
+public import Theorems.Thm_ModularCurve_hasSum_qParam_heckeMatrix_smul
+public import Theorems.Thm_ModularCurve_multiset_map_cosetReps_smul
+public import Theorems.Thm_ModularCurve_discriminant_div_discriminant_heckeDiagMatrix_smul
+public import Theorems.Thm_ModularCurve_mem_adjoin_jq_of_hasSum_of_slash_invariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PhiGen_mem_adjoin_jq_of_qExpand_descent_phiProd_modularUnit
 set_option autoImplicit false
 noncomputable section
@@ -38,7 +39,7 @@ namespace RealL
 variable {h : ℝ} {A B : LaurentSeries ℂ} {F G : ℍ → ℂ}
 
 lemma neg (hA : RealL h A F) : RealL h (-A) (-F) := fun τ => by
-  simpa [neg_mul] using (hA τ).neg
+  simpa using (hA τ).neg
 
 lemma sub (hA : RealL h A F) (hB : RealL h B G) : RealL h (A - B) (F - G) := fun τ => by
   simpa [sub_mul] using (hA τ).sub (hB τ)
@@ -51,7 +52,7 @@ lemma single (h : ℝ) (a : ℂ) (n : ℤ) :
   refine (hasSum_ite_eq n (a * 𝕢 h (τ : ℂ) ^ n)).congr_fun fun m => ?_
   by_cases hm : m = n
   · subst hm; simp
-  · simp [HahnSeries.coeff_single_of_ne hm, hm]
+  · simp [hm]
 
 lemma C (h : ℝ) (a : ℂ) : RealL h (HahnSeries.C a) (fun _ => a) := by
   simpa using single h a 0
@@ -59,7 +60,7 @@ lemma C (h : ℝ) (a : ℂ) : RealL h (HahnSeries.C a) (fun _ => a) := by
 lemma one (h : ℝ) : RealL h 1 1 := by
   first | simpa using C h 1 | (have h' := C h 1; simp at h'; exact h') | exact C h 1
 
-lemma zero (h : ℝ) : RealL h 0 0 := fun τ => by simp [hasSum_zero]
+lemma zero (h : ℝ) : RealL h 0 0 := fun τ => by simp
 
 lemma congr {A' : LaurentSeries ℂ} {F' : ℍ → ℂ} (hA : RealL h A F) (h1 : A = A') (h2 : ∀ τ, F τ = F' τ) :
     RealL h A' F' := fun τ => by rw [← h1, ← h2]; exact hA τ
@@ -73,8 +74,8 @@ lemma coeff_prod_X_sub_C (hh : 0 < h) {ι : Type} (s : Finset ι) {a : ι → La
   | empty =>
     simp only [Finset.prod_empty, Polynomial.coeff_one]
     by_cases hk : k = 0
-    · subst hk; first | simpa using one h | exact one h
-    · simp only [hk, if_false]
+    · subst hk; first | exact one h | exact one h
+    · simp only [hk]
       exact zero h
   | insert b s hb ih =>
     have ih' := fun k => ih (fun i hi => haα i (Finset.mem_insert_of_mem hi)) k
@@ -173,7 +174,7 @@ lemma realL_qExpand_of_realL_one (x : LaurentSeries ℂ) (F : ℍ → ℂ) (hx :
     congr 1
     rw [zpow_mul, zpow_natCast]
     congr 1
-    simp only [Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
+    simp only [Periodic.qParam, Complex.ofReal_one, Complex.ofReal_natCast]
     rw [← Complex.exp_nat_mul]
     congr 1
     field_simp [(Nat.cast_ne_zero.mpr hp.out.ne_zero : (p : ℂ) ≠ 0)]
@@ -192,7 +193,7 @@ lemma realL_one_of_realL_qExpand (x : LaurentSeries ℂ) (F : ℍ → ℂ) (hx :
     congr 1
     rw [zpow_mul, zpow_natCast]
     congr 1
-    simp only [Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
+    simp only [Periodic.qParam, Complex.ofReal_one, Complex.ofReal_natCast]
     rw [← Complex.exp_nat_mul]
     congr 1
     field_simp [(Nat.cast_ne_zero.mpr hp.out.ne_zero : (p : ℂ) ≠ 0)]
@@ -375,7 +376,7 @@ theorem discriminant_sl_smul (γ : SL(2, ℤ)) (τ : ℍ) :
       = denom (mapGL ℝ γ) τ ^ (12 : ℤ) * ModularForm.discriminant τ := by
   have hγ : (mapGL ℝ γ : GL (Fin 2) ℝ) ∈ 𝒮ℒ := ⟨γ, rfl⟩
   have := SlashInvariantForm.slash_action_eqn'' CuspForm.discriminant hγ τ
-  first | simpa [CuspForm.coe_discriminant] using this | (have h' := this; simp [CuspForm.coe_discriminant] at h'; exact h') | exact this
+  first | simpa using this | (have h' := this; simp at h'; exact h') | exact this
 
 theorem denom_mapGL (g : SL(2, ℤ)) (τ : ℍ) :
     denom (mapGL ℝ g) τ = ((g 1 0 : ℤ) : ℂ) * (τ : ℂ) + ((g 1 1 : ℤ) : ℂ) := by
@@ -390,9 +391,9 @@ theorem coe_ne_zero' (z : ℍ) : (z : ℂ) ≠ 0 := by
 theorem denom_S (τ : ℍ) : denom (mapGL ℝ ModularGroup.S) τ = (τ : ℂ) := by
   rw [denom_mapGL]
   have h10 : ModularGroup.S 1 0 = 1 := by
-    have := congrFun (congrFun ModularGroup.coe_S 1) 0; simpa using this
+    have := congrFun (congrFun ModularGroup.coe_S 1) 0; exact this
   have h11 : ModularGroup.S 1 1 = 0 := by
-    have := congrFun (congrFun ModularGroup.coe_S 1) 1; simpa using this
+    have := congrFun (congrFun ModularGroup.coe_S 1) 1; exact this
   rw [h10, h11]
   push_cast
   ring
@@ -403,9 +404,9 @@ theorem T_pow_eq_zpow (j : ℕ) :
 theorem denom_T_pow (j : ℕ) (τ : ℍ) : denom (mapGL ℝ (ModularGroup.T ^ j)) τ = 1 := by
   rw [T_pow_eq_zpow, denom_mapGL]
   have h10 : (ModularGroup.T ^ (j : ℤ)) 1 0 = 0 := by
-    have := congrFun (congrFun (ModularGroup.coe_T_zpow (j : ℤ)) 1) 0; simpa using this
+    have := congrFun (congrFun (ModularGroup.coe_T_zpow (j : ℤ)) 1) 0; exact this
   have h11 : (ModularGroup.T ^ (j : ℤ)) 1 1 = 1 := by
-    have := congrFun (congrFun (ModularGroup.coe_T_zpow (j : ℤ)) 1) 1; simpa using this
+    have := congrFun (congrFun (ModularGroup.coe_T_zpow (j : ℤ)) 1) 1; exact this
   rw [h10, h11]
   push_cast
   ring
@@ -440,7 +441,7 @@ theorem heckeDiag_st_smul {p : ℕ} (hp' : p ≠ 0) (j : ℕ) (τ : ℍ) :
   have hMne : ((ModularForm.heckeMatrix p j • τ : ℍ) : ℂ) ≠ 0 := coe_ne_zero' _
   apply UpperHalfPlane.ext
   rw [ModularForm.coe_heckeDiagMatrix_smul hp', mul_smul]
-  simp only [modular_S_smul, UpperHalfPlane.coe_mk]
+  simp only [modular_S_smul]
   simp only [coe_T_pow_smul, ModularForm.coe_heckeMatrix_smul hp']
   field_simp
 

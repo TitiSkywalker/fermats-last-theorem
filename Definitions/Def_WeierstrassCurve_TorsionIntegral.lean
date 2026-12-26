@@ -1,4 +1,10 @@
-import Definitions.Def_WeierstrassCurve_ReductionMap
+module
+public import Definitions.Def_WeierstrassCurve_ReductionMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -197,7 +203,7 @@ theorem Affine.addX_notMem_of_sub_mem_nonunits (hΔ : (W.map (residue A)).Δ ≠
   rw [show (W.map A.subtype).toAffine.addX x₁ x₂ ℓ =
     ℓ * (ℓ + (W.map A.subtype).toAffine.a₁) +
       (-(W.map A.subtype).toAffine.a₂ - x₁ - x₂) from by rw [Affine.addX]; ring]
-  exact A.add_notMem (A.mul_notMem hℓ (by simpa [add_comm] using A.add_notMem hℓ ha₁))
+  exact A.add_notMem (A.mul_notMem hℓ (by simpa using A.add_notMem hℓ ha₁))
     (A.toSubring.sub_mem (A.toSubring.sub_mem (A.toSubring.neg_mem ha₂) hx₁) hx₂)
 
 end Slope
@@ -1050,8 +1056,7 @@ theorem formal_param_nsmul {x y : L} (h : (W.map A.subtype).toAffine.Nonsingular
       obtain ⟨hxj, hcong⟩ := hIH
       have htj : (xj / yj) / -(x / y) ∈ A := by
         have h1 : -(xj / yj) / -(x / y) ∈ A := by
-          have := add_mem (A.nonunits_subset hcong) (show ((j : L)) ∈ A from by
-            simpa using SetLike.coe_mem ((j : ℕ) : A))
+          have := add_mem (A.nonunits_subset hcong) (show ((j : L)) ∈ A from SetLike.coe_mem ((j : ℕ) : A))
           simpa using this
         simpa [neg_div] using A.toSubring.neg_mem h1
       by_cases hcond : xj = x ∧ yj = (W.map A.subtype).toAffine.negY x y

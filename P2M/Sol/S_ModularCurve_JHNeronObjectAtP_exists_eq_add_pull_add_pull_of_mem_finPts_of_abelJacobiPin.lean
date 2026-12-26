@@ -1,29 +1,27 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_CharacterLatticePairings
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_WeilDatum
-import Definitions.Def_ModularCurve_XHDiamondModL
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_LevelData_exists_pts_eq_barPt_comp_and_ptsSp_symm_eq_of_smul_eq_zero_of_abelianScheme
-import Theorems.Thm_AlgebraicCurve_GluedPic0_eq_zero_of_pow_char_smul_eq_zero_of_toPic0Pair_eq_zero
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_section_mul_inv_one_and_ptsSp_symm_eq
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_hasPrincipalDivisors_and_constantsAreBase_and_surjective_residueField_fbar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_ModularCurve_CharacterLatticePairings
+public import Definitions.Def_AlgebraicCurve_WeilDatum
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_LevelData_exists_pts_eq_barPt_comp_and_ptsSp_symm_eq_of_smul_eq_zero_of_abelianScheme
+public import Theorems.Thm_AlgebraicCurve_GluedPic0_eq_zero_of_pow_char_smul_eq_zero_of_toPic0Pair_eq_zero
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_section_mul_inv_one_and_ptsSp_symm_eq
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_hasPrincipalDivisors_and_constantsAreBase_and_surjective_residueField_fbar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_exists_eq_add_pull_add_pull_of_mem_finPts_of_abelJacobiPin
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000
@@ -202,7 +200,7 @@ theorem finish
     · rw [hw.2, hw1.2, hnegS0.2, hnegS1.2, (GluedPic0.toPic0Pair O.ssFinset).map_add, (GluedPic0.toPic0Pair O.ssFinset).map_add,
         (GluedPic0.toPic0Pair O.ssFinset).map_neg, (GluedPic0.toPic0Pair O.ssFinset).map_neg, hS0s, hS1s]
       refine Prod.ext ?_ ?_
-      · simp only [Prod.fst_add, Prod.fst_neg, Prod.fst_zero, neg_zero, add_zero, add_neg_cancel]
+      · simp only [Prod.fst_add, Prod.fst_neg, Prod.fst_zero, add_zero, add_neg_cancel]
       · simp only [Prod.snd_add, Prod.snd_neg, Prod.snd_zero, neg_zero, add_zero, add_neg_cancel]
 
 set_option maxHeartbeats 16000000 in

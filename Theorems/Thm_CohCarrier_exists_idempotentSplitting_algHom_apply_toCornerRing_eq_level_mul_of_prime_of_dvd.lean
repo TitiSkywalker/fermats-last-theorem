@@ -1,9 +1,15 @@
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import P2M.Util
-import P2M.Sol.S_CohCarrier_exists_idempotentSplitting_algHom_apply_toCornerRing_eq_level_mul_of_prime_of_dvd
+module
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_exists_idempotentSplitting_algHom_apply_toCornerRing_eq_level_mul_of_prime_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex
 attribute [-simp] CohCarrier.uMat_apply_10 CohCarrier.rightQuotEquivOfDvd_apply CohCarrier.uMat_apply_11 CohCarrier.uMat_apply_01 CohCarrier.uMat_apply_00 CohCarrier.coe_uElt
 

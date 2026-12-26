@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Definitions.Def_GroupCohomology_ContinuousH1
-import Definitions.Def_GroupCohomology_Selmer
-import P2M.Util
-import P2M.Sol.S_groupCohomology_euler_poincare_identity_of_hypotheses
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Definitions.Def_GroupCohomology_Selmer
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_euler_poincare_identity_of_hypotheses
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

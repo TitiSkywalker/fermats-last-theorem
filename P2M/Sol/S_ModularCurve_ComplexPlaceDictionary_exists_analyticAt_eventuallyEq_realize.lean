@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Theorems.Thm_ModularCurve_exists_modularForm_realize_eventuallyEq_div
-import Theorems.Thm_ModularCurve_realize_eq_div
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Theorems.Thm_ModularCurve_exists_modularForm_realize_eventuallyEq_div
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ComplexPlaceDictionary_exists_analyticAt_eventuallyEq_realize
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] ModularCurve.jqNModC_one ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint
@@ -43,7 +47,7 @@ theorem solution {N : ℕ} [NeZero N]
       ext w
       have hw := hzero w.im_pos
       simp only [Function.comp_apply, UpperHalfPlane.ofComplex_apply, Pi.zero_apply] at hw
-      simpa using hw
+      exact hw
     · exact hne
 
   have htend : Filter.Tendsto (ofComplex : ℂ → ℍ) (𝓝[≠] (τ : ℂ)) (𝓝[≠] τ) := by
@@ -136,7 +140,7 @@ theorem solution {N : ℕ} [NeZero N]
         rw [hh'def, ModularForm.coe_mul, Pi.mul_apply, hc1, Pi.one_apply, one_mul]
         exact hHz
       rw [ModularCurve.realize_eq_div N g' h' (y : LaurentSeries ℂ) hyq (ofComplex z) hh'z, hg₀q z hzne]
-      simp only [hg'def, hh'def, hq, ModularForm.coe_mul, ModularForm.coe_sub, Pi.mul_apply, Pi.sub_apply,
+      simp only [hg'def, hh'def, ModularForm.coe_mul, ModularForm.coe_sub, Pi.mul_apply, Pi.sub_apply,
         ModularForm.const_apply, one_mul]
       rw [sub_div, mul_div_cancel_right₀ _ hHz]
 

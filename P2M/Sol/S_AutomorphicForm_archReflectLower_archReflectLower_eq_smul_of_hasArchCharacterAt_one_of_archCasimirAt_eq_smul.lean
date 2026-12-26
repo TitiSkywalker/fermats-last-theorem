@@ -1,23 +1,20 @@
-import Theorems.Thm_AutomorphicForm_isArchSmoothAt_reflectedLowering_and_archCasimirAt_eq_and_reflectedLowering_reflectedLowering_eq_smul
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Mathlib.Analysis.MellinTransform
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_WhittakerModelLocal
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_isArchSmoothAt_reflectedLowering_and_archCasimirAt_eq_and_reflectedLowering_reflectedLowering_eq_smul
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Definitions.Def_AutomorphicForm_WhittakerModelLocal
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archReflectLower_archReflectLower_eq_smul_of_hasArchCharacterAt_one_of_archCasimirAt_eq_smul
 
 open IsDedekindDomain NumberField AutomorphicForm LanglandsTunnell LanglandsTunnell.Converse
@@ -33,7 +30,7 @@ theorem Ws47.JSPLIT.archRealGLAt_J_mul_J {F : Type} [Field F] [NumberField F] {w
   have : (UpperHalfPlane.J : GL (Fin 2) ℝ) * UpperHalfPlane.J = 1 := by
     ext i j
     rw [Units.val_mul]
-    fin_cases i <;> fin_cases j <;> simp [UpperHalfPlane.J, Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
   rw [this, map_one]
 
 theorem solution
@@ -72,5 +69,5 @@ theorem solution
   have e2 := hL (T x) g
   rw [h1] at e2
   rw [hadd ArchDir.H, hadd ArchDir.E, hadd ArchDir.Fm]
-  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at e1 e2 ⊢
+  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply] at e1 e2 ⊢
   linear_combination (-κ) * e1 + (-(κ ^ 2)) * e2 - (x (g * archRealGLAt hw UpperHalfPlane.J)) * hκ

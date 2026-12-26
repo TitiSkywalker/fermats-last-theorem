@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TorsionCharacter
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TorsionCharacter
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_TorsionCharacter_exists_equiv_algHom_cartierDual_of_torsionSubset_equiv
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ noncomputable def Φ : R' ⊗[R] H ≃ₗ[R] (CartierDual R H →ₗ[R] R') :=
     ((TensorProduct.congr (evalC R H) (LinearEquiv.refl R R')).trans (dualTensorHomEquiv R (CartierDual R H) R'))
 
 @[scoped simp] theorem Φ_tmul (r' : R') (h : H) (δ : CartierDual R H) : Φ R H R' (r' ⊗ₜ[R] h) δ = δ h • r' := by
-  simp [Φ, dualTensorHomEquiv, dualTensorHom_apply]
+  simp [Φ, dualTensorHomEquiv]
 
 noncomputable def pair₂ (δ₁ δ₂ : CartierDual R H) : R' ⊗[R] (H ⊗[R] H) →ₗ[R] R' :=
   (TensorProduct.rid R R').toLinearMap ∘ₗ
@@ -57,7 +63,7 @@ theorem Φ_mul (u : R' ⊗[R] H) (δ₁ δ₂ : CartierDual R H) :
 
     induction (Coalgebra.comul (R := R) h) using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [TensorProduct.dualDistrib_apply]
+    | tmul a b => simp
     | add x y hx hy => simp only [map_add, tmul_add, add_smul] at hx hy ⊢; rw [hx, hy]
   | add x y hx hy => simp only [map_add, LinearMap.add_apply, hx, hy]
 
@@ -90,7 +96,7 @@ theorem Φ_one (u : R' ⊗[R] H) :
     Φ R H R' u 1 = TensorProduct.rid R R' (LinearMap.lTensor R' (Coalgebra.counit (R := R) (A := H)) u) := by
   induction u using TensorProduct.induction_on with
   | zero => simp
-  | tmul r' h => simp [CartierDual.one_apply]
+  | tmul r' h => simp
   | add x y hx hy => simp only [map_add, LinearMap.add_apply, hx, hy]
 
 noncomputable def algHomOfGrouplike (u : R' ⊗[R] H) (hu : IsGrouplike R H R' u) : CartierDual R H →ₐ[R] R' :=
@@ -201,7 +207,7 @@ theorem evPair_eq_dualDistrib (h k : H) (w : CartierDual R H ⊗[R] CartierDual 
         (TensorProduct.map (CartierDual.toDual R H).toLinearMap (CartierDual.toDual R H).toLinearMap w) (h ⊗ₜ[R] k) := by
   induction w using TensorProduct.induction_on with
   | zero => simp
-  | tmul α β => simp [TensorProduct.dualDistrib_apply]
+  | tmul α β => simp
   | add x y hx hy => simp only [map_add, LinearMap.add_apply, hx, hy]
 
 theorem evPair_comul (h k : H) (δ : CartierDual R H) :
@@ -454,7 +460,7 @@ theorem liftPt_coord₂ :
           (Algebra.TensorProduct.includeRight : H →ₐ[R] H ⊗[R] H)) =
       Algebra.TensorProduct.map (AlgHom.id R R') (Algebra.TensorProduct.includeRight : H →ₐ[R] H ⊗[R] H) := by
   ext x
-  · simp [liftPt, Algebra.TensorProduct.one_def]
+  · simp [liftPt]
   · simp [liftPt]
 
 omit [Module.Finite R H] [Module.Free R H] [Coalgebra.IsCocomm R H] in
@@ -479,7 +485,7 @@ theorem liftPt_convOne_apply (v : R' ⊗[R] H) :
   | zero => simp
   | tmul r h =>
     rw [LinearMap.lTensor_tmul, Algebra.TensorProduct.rid_tmul]
-    simp [liftPt, AlgHom.convOne_apply, Algebra.smul_def, mul_comm]
+    simp [liftPt, Algebra.smul_def, mul_comm]
   | add x y hx hy => simp only [map_add, hx, hy]
 
 include he_mul he_nat in
@@ -531,7 +537,7 @@ theorem convMul_invPt (φ : H →ₐ[R] T) : WithConv.toConv φ * WithConv.toCon
   show (WithConv.toConv φ * WithConv.toConv (invPt H φ)) h = (1 : WithConv (H →ₐ[R] T)) h
   rw [AlgHom.convMul_apply, AlgHom.convOne_apply, ← ℛ.eq, map_sum]
   simp only [Algebra.TensorProduct.lift_tmul, invPt_apply, ← map_mul, ← map_sum,
-    HopfAlgebra.sum_mul_antipode_eq_smul ℛ, map_smul, map_one, Algebra.smul_def, mul_one, AlgHom.commutes]
+    HopfAlgebra.sum_mul_antipode_eq_smul ℛ, map_smul, Algebra.smul_def, mul_one, AlgHom.commutes]
 
 end InvPt
 p2m_reactivate "P2MW.S_GoodReductionJacobian_RelativeGroupLaw_TorsionCharacter_exists_equiv_algHom_cartierDual_of_torsionSubset_equiv.CharYonedaAux"
@@ -869,8 +875,7 @@ theorem Ψ_natural (R'' : Type u) [CommRing R''] [Algebra R R''] (g : R' →ₐ[
       · ext r
         show liftPt H R' (R'' ⊗[R] H) Algebra.TensorProduct.includeRight (r ⊗ₜ[R] 1) =
           Algebra.TensorProduct.map g (AlgHom.id R H) (r ⊗ₜ[R] 1)
-        simp only [liftPt, Algebra.TensorProduct.lift_tmul, map_one, mul_one, Algebra.TensorProduct.map_tmul,
-          AlgHom.id_apply, IsScalarTower.toAlgHom_apply]
+        simp only [liftPt, Algebra.TensorProduct.lift_tmul, map_one, mul_one, AlgHom.id_apply, IsScalarTower.toAlgHom_apply]
         rfl
       · ext h
         simp [liftPt]

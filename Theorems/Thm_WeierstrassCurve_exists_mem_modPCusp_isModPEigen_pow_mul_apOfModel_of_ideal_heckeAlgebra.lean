@@ -1,8 +1,13 @@
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_IntegralStructure
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_mem_modPCusp_isModPEigen_pow_mul_apOfModel_of_ideal_heckeAlgebra
+module
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_IntegralStructure
+public import P2M.Sol.S_WeierstrassCurve_exists_mem_modPCusp_isModPEigen_pow_mul_apOfModel_of_ideal_heckeAlgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open CuspForm ModPForms
 

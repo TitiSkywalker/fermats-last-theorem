@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Theorems.Thm_MvPowerSeries_exists_C_add_sum_X_sub_C_mul_of_mem_radical_of_isAdicComplete
-import Theorems.Thm_FormalGroup_LawIso_exists_symm_subst_eq_X
-import Theorems.Thm_FormalGroup_LawHom_subst_nthSeries_series_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Theorems.Thm_MvPowerSeries_exists_C_add_sum_X_sub_C_mul_of_mem_radical_of_isAdicComplete
+public import Theorems.Thm_FormalGroup_LawIso_exists_symm_subst_eq_X
+public import Theorems.Thm_FormalGroup_LawHom_subst_nthSeries_series_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_IsDrinfeldBasisAdic_map_iso
 
 set_option autoImplicit false

@@ -1,15 +1,18 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_LanglandsTunnell_CubicInduction_continuous_and_norm_iterate_archDeriv_sum_translate_le_of_isCentreFinite
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_continuous_coeff_foldr_archDeriv_mul_right_eq_sum
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isCuspidalAlong_foldr_archDeriv_sum_translate
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isArchSmooth3_mul_right
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
-import Theorems.Thm_LanglandsTunnell_CubicInduction_gauge3_mul_le_of_isCompact_and_norm_smoothingOperator_le_gauge3_pow
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_continuous_and_norm_iterate_archDeriv_sum_translate_le_of_isCentreFinite
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_continuous_coeff_foldr_archDeriv_mul_right_eq_sum
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isCuspidalAlong_foldr_archDeriv_sum_translate
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isArchSmooth3_mul_right
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_gauge3_mul_le_of_isCompact_and_norm_smoothingOperator_le_gauge3_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_seed_package_of_mem_span_archDeriv_translate
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions WhittakerBlock.sigmaCompactSpace_adelicGL3 M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply LanglandsTunnell.CubicInduction.WhittakerBlock.coe_archDerivₗ_apply
@@ -233,7 +236,7 @@ theorem archDeriv_slice_eq (hΦ : WhittakerBlock.IsArchSmooth3 Φ) (g : AdelicGL
     have hnb : ball (0 : ℝ) 1 ∈ 𝓝 (0 : ℝ) := isOpen_ball.mem_nhds (by simp)
     filter_upwards [hnb] with τ hτ
     have hτ' : |τ| < 1 := by simpa [Real.dist_eq] using hτ
-    simp only [Function.comp_apply, L]
+    simp only [L]
     rw [mul_assoc, ← archRealLift3_mul e (cfun i j τ) he (det_cfun_ne i j hτ'), of_mul_of_cfun]
     rfl
   rw [hev.deriv_eq]
@@ -464,7 +467,7 @@ theorem UP.main
         ∑ fw : Fin w.length → Fin 3 × Fin 3, coeff h fw • (fun g => Dw v (List.ofFn fw) (g * h)) := by
       funext g
       have h1 : (fun g => ∑ i, c i * f (g * h * t i)) = fun x => v (x * h) := by
-        funext x; simp only [hv, mul_assoc]
+        funext x; simp only [hv]
       rw [h1, hcoeff v hvsa h g]
       simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     rw [heq]
@@ -491,7 +494,7 @@ theorem UP.main
       exact Submodule.sum_mem _ fun p _ => Submodule.sum_mem _ fun q _ =>
         Submodule.smul_mem _ _ (Submodule.subset_span ⟨(p, q) :: w, h, rfl⟩)
     | zero =>
-      refine ⟨fun g => by simpa using contDiffOn_const, ?_⟩
+      refine ⟨fun g => contDiffOn_const, ?_⟩
       have : WhittakerBlock.archDeriv i j (0 : GA → ℂ) = 0 := by
         have h := hDsmul 0 (0 : GA → ℂ) i j
         simpa using h

@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_forall_factorsThrough_lev_imp_eq_one_iff_of_isTwist
 
 set_option autoImplicit false
@@ -107,7 +113,7 @@ theorem solution
     intro Q Q' hQ
     apply Subtype.ext
     have := congrArg Subtype.val hQ
-    simp only [F, mapPt_coe] at this
+    simp only [F] at this
     exact (cancel_mono e.hom).mp this
   have F_mul : ∀ Q Q', F (u.1.L.mul t Q Q') = u'.1.L.mul t (F Q) (F Q') := fun Q Q' => hmul t Q Q'
   have F_one : F (u.1.L.one t) = u'.1.L.one t :=
@@ -128,8 +134,8 @@ theorem solution
       FakeEllipticCurve.sectionAt u'.2.P k sk := by
     apply Subtype.ext
     have hP1 : ((u.2.P).1 ≫ u.1.act c) ≫ e.hom = (u'.2.P).1 := by
-      have := congrArg Subtype.val hP; simpa only [mapPt_coe, pushPt] using this
-    simp only [F, mapPt_coe, pushPt, FakeEllipticCurve.sectionAt, schemeHomOverComp_coe, Category.assoc]
+      have := congrArg Subtype.val hP; simpa only [mapPt_coe] using this
+    simp only [F, mapPt_coe, FakeEllipticCurve.sectionAt, schemeHomOverComp_coe, Category.assoc]
     rw [← ht, ← hP1, Category.assoc]
 
   let pt : ↥Λ → SchemeHomOver t u.1.f := fun y =>
@@ -141,7 +147,7 @@ theorem solution
         (nsmulPt u'.1.L t (m / ℓ) (FakeEllipticCurve.sectionAt u'.2.P k sk)) = F (pt (xc x)) := by
     intro x
     rw [← F_sec, ← F_nsmul, ← F_act]
-    simp only [pt, xc]
+    simp only [pt]
     rw [TwistCondAux.act_mul_pt u.1 t hΛ x c, TwistCondAux.act_nsmulPt u.1 t c]
 
   have htors : ∀ z : ↥Λ, pt (ℓ • z) = u.1.L.one t := by

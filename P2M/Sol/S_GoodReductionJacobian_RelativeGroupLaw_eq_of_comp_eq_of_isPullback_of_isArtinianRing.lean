@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Theorems.Thm_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isNoetherianRing_of_isLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Theorems.Thm_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isNoetherianRing_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_eq_of_comp_eq_of_isPullback_of_isArtinianRing
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 
@@ -123,7 +128,7 @@ theorem eq_of_comp_eq_of_surjective_of_bijective_appTop {R : Type u} [CommRing R
     obtain ⟨a₀, rfl⟩ := hi a
     have : d.1.base (i.base a₀) = e'.base (f.base (i.base a₀)) := by
       have h1 := congrArg (fun φ : A₀ ⟶ A' => φ.base a₀) hdi'
-      simpa using h1
+      exact h1
     rw [this]
     exact hsec _
 
@@ -140,7 +145,7 @@ theorem eq_of_comp_eq_of_surjective_of_bijective_appTop {R : Type u} [CommRing R
 
   have hx : x₁ = x₂ := eq_of_mul_inv_eq_one L' f x₁ x₂ (by rw [← hd]; exact hdone)
   have := congrArg Subtype.val hx
-  simpa [hx₁, hx₂] using this
+  simpa [hx₂] using this
 
 section Artin
 

@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Mumford_EquivariantUniformization_eFull_restrict_U_torsion_and_equiv
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Mumford_EquivariantUniformization_eFull_restrict_U_torsion_and_equiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

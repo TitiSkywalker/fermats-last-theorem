@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_AdelicLevel
-import Mathlib.Topology.Algebra.Valued.WithZeroMulInt
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Mathlib.Topology.Algebra.Valued.WithZeroMulInt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_sigmaAdelicAct_localEmbed_range_and_heckeGen_of_asIdeal_eq_smul
 
 set_option autoImplicit false
@@ -202,7 +207,7 @@ private theorem tendsto_atPlace_pow (w : HeightOneSpectrum (𝓞 L)) (c : w.adic
   simp_rw [h1]
   have hpow : Tendsto (fun n : ℕ => ci ^ n) atTop (𝓝 0) := by
     rw [tendsto_subtype_rng]
-    simp only [SubmonoidClass.coe_pow, ZeroMemClass.coe_zero]
+    simp only [ZeroMemClass.coe_zero]
     exact Valued.tendsto_zero_pow_of_v_lt_one hc
   have hpi : Tendsto (fun n : ℕ => (Pi.single w (ci ^ n) : Π v, v.adicCompletionIntegers L)) atTop (𝓝 0) := by
     have hcs := continuous_single (A := fun v : HeightOneSpectrum (𝓞 L) => ↥(v.adicCompletionIntegers L)) w

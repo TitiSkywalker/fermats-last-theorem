@@ -1,15 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Theorems.Thm_AlgebraicGeometry_RelPicard_preimage_smoothLocus_eq_compl_range_and_openImmersion_of_twoGluedSmoothCurves
-import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
-import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_preimage_smoothLocus_eq_compl_range_and_openImmersion_of_twoGluedSmoothCurves
+public import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
+public import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_exists_index_forall_mem_range_comp_zero_of_not_le
 attribute [-instance] TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0 TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq
@@ -101,7 +104,7 @@ private theorem xpt_mem_T_iff (Q : PrimeSpectrum (A N₀ q)) : xpt N₀ q Q ∈ 
   · intro h
     have : ((q : ℕ) : DRLevel.R q) ∈ Ideal.comap (algebraMap (DRLevel.R q) (A N₀ q)) Q.asIdeal := by
       rw [h]; exact Ideal.mem_span_singleton_self _
-    simpa [Ideal.mem_comap] using this
+    simpa using this
   · intro h
     symm
     refine (isMaximal_span_q q).eq_of_le (Ideal.IsPrime.ne_top inferInstance) ?_
@@ -446,7 +449,7 @@ theorem solution
   have hii' : i = i' := by
     have h1 : xpt N₀ q ⟨P i, hP i⟩ = xpt N₀ q ⟨P i', hP i'⟩ := by
       rw [← hiK, ← hi', fk_η0_eq 𝔓 (hP := hP) hmin hne toκ]
-    have h2 : P i = P i' := by simpa using congrArg PrimeSpectrum.asIdeal (xpt_injective N₀ q h1)
+    have h2 : P i = P i' := congrArg PrimeSpectrum.asIdeal (xpt_injective N₀ q h1)
     by_contra hc
     apply hne
     fin_cases i <;> fin_cases i' <;> simp_all

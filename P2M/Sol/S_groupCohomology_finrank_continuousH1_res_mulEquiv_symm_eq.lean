@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Definitions.Def_GroupCohomology_ContinuousH1
-import Definitions.Def_GroupCohomology_Selmer
-import Theorems.Thm_groupCohomology_nonempty_continuous_linearEquiv_of_mulEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Definitions.Def_GroupCohomology_Selmer
+public import Theorems.Thm_groupCohomology_nonempty_continuous_linearEquiv_of_mulEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finrank_continuousH1_res_mulEquiv_symm_eq
 
 set_option autoImplicit false

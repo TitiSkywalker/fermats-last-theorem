@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_forall_eq_zero_of_sum_mul_trace_eq_zero_of_isIrreducible
 
 set_option autoImplicit false
@@ -151,7 +157,7 @@ theorem exists_smul_eq_self_and_smul_eq_zero (hS : ∀ i, (S i).ρ.IsIrreducible
     simpa using this
   · have := congr_fun (ha' (Pi.single j v)) j
     change a • (Pi.single j v : M) j = (Pi.single i₀ ((Pi.single j v : M) i₀) : M) j at this
-    simpa [Pi.single_apply, hj, Ne.symm hj] using this
+    simpa [Pi.single_apply, hj] using this
 
 end family
 

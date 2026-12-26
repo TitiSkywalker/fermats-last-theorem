@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_NumberField_denseRange_algebraMap_adicCompletion_pi_prod_infinitePlace_pi
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_NumberField_denseRange_algebraMap_adicCompletion_pi_prod_infinitePlace_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem NumberField.denseRange_algebraMap_adicCompletion_pi_prod_infinitePlace_pi {K : Type*} [Field K] [NumberField K]

@@ -1,7 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_PicDualNumberDeformationClassSpec
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverH1BaseChange
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_H1StructureSheaf_symm_eq_H1baseChangeMap_self
+module
+public import Definitions.Def_AlgebraicGeometry_PicDualNumberDeformationClassSpec
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_H1StructureSheaf_symm_eq_H1baseChangeMap_self
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

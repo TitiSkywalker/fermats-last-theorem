@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_finset_slab_covering_of_coversModCentre
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -52,7 +56,7 @@ private theorem archDetNorm_centralScalar (v : InfinitePlace F) (w : (AdeleRing 
     · rw [centralScalar_apply_ne _ h, if_neg h]
       rfl
   rw [Matrix.det_fin_two, hs, hs, hs, hs]
-  simp [norm_mul]
+  simp
 
 private theorem archDetNorm_centralScalar_mul' (v : InfinitePlace F) (w : (AdeleRing (𝓞 F) F)ˣ)
     (g : AdelicGL2 (𝓞 F) F) :
@@ -753,10 +757,8 @@ private theorem globalPoints_scalar (a : Fˣ) :
   ext i j
   by_cases h : i = j
   · subst h
-    simp [globalPoints, centralScalar, Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar,
-      Matrix.scalar_apply]
-  · simp [globalPoints, centralScalar, Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar,
-      Matrix.scalar_apply, Matrix.diagonal_apply_ne _ h]
+    simp [globalPoints, centralScalar, Matrix.GeneralLinearGroup.map, Matrix.scalar_apply]
+  · simp [globalPoints, centralScalar, Matrix.GeneralLinearGroup.map, Matrix.scalar_apply, Matrix.diagonal_apply_ne _ h]
 
 end AutomorphicForm
 
@@ -901,8 +903,7 @@ theorem _root_.P2MW.S_AutomorphicForm_exists_finset_slab_covering_of_coversModCe
     ∃ T' : Finset (AdelicGL2 (𝓞 F) F), ∀ g : AdelicGL2 (𝓞 F) F,
       NumberField.TateGlobal.ideleNorm F (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc α β →
         ∃ γ : GL (Fin 2) F,
-          globalPoints (𝓞 F) F γ * g ∈ ⋃ x ∈ T', (· * x) '' centreCutSiegelSet F c u d₁ d₂ := by
-  exact SiegelCovering.SlabCover.e2a_assembled c u d₁ d₂ T hd hcov α β hα
+          globalPoints (𝓞 F) F γ * g ∈ ⋃ x ∈ T', (· * x) '' centreCutSiegelSet F c u d₁ d₂ := SiegelCovering.SlabCover.e2a_assembled c u d₁ d₂ T hd hcov α β hα
 
 end AutomorphicForm
 

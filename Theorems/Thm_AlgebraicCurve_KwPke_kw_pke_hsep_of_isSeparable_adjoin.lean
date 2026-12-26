@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_KwPthPowerKerDExpansionEngine
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_KwPke_kw_pke_hsep_of_isSeparable_adjoin
+module
+public import Definitions.Def_AlgebraicGeometry_KwPthPowerKerDExpansionEngine
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_KwPke_kw_pke_hsep_of_isSeparable_adjoin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AlgebraicCurve.KwPke.kw_pke_hsep_of_isSeparable_adjoin
     {K F : Type*} [Field K] [Field F] [Algebra K F] {ℓ : ℕ} [Fact ℓ.Prime] [CharP F ℓ]

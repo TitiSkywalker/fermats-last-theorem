@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
-import Mathlib.Tactic.FieldSimp
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_crossRatio_pmoebius_eq_div_symp
 
 set_option autoImplicit false
@@ -25,7 +30,7 @@ theorem solution
   have h₃ := moebius_denom_ne_zero_of_mem K₀ hw₃ g₃
   have h₄ := moebius_denom_ne_zero_of_mem K₀ hw₄ g₄
   rw [pmoebius_mk K₀ g₁ w₁ h₁, pmoebius_mk K₀ g₂ w₂ h₂, pmoebius_mk K₀ g₃ w₃ h₃, pmoebius_mk K₀ g₄ w₄ h₄]
-  simp only [moebius, crossRatio, P, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+  simp only [moebius, crossRatio, P, Matrix.cons_val_zero, Matrix.cons_val_one]
 
   set n₁ := algebraMap K₀ K (g₁ 0 0) * w₁ + algebraMap K₀ K (g₁ 0 1)
   set d₁ := algebraMap K₀ K (g₁ 1 0) * w₁ + algebraMap K₀ K (g₁ 1 1)

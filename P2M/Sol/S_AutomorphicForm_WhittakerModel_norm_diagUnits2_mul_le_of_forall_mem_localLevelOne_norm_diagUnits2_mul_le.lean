@@ -1,30 +1,25 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_WhittakerModel_norm_diagUnits2_mul_le_of_forall_mem_localLevelOne_norm_diagUnits2_mul_le
 
 set_option autoImplicit false
@@ -77,11 +72,11 @@ theorem diagUnits2_mul_unipotent (a₁ a₂ : (F)ˣ) (x : F) :
     (diagUnits2 a₁ a₂ : G2) * UnramifiedWhittaker.unipotent x =
       UnramifiedWhittaker.unipotent ((a₁ : F) * x * (a₂ : F)⁻¹) * diagUnits2 a₁ a₂ := by
   have h₂ : (a₂ : F) ≠ 0 := a₂.ne_zero
-  apply gl_eq_of_entries <;> simp [mul_coe_apply, unipotent_coe, coe_diagUnits2] <;> field_simp
+  apply gl_eq_of_entries <;> simp [mul_coe_apply, unipotent_coe] <;> field_simp
 
 theorem diagUnits2_mul_diagUnits2 (a₁ a₂ b₁ b₂ : (F)ˣ) :
     (diagUnits2 a₁ a₂ : G2) * diagUnits2 b₁ b₂ = diagUnits2 (a₁ * b₁) (a₂ * b₂) := by
-  apply gl_eq_of_entries <;> simp [mul_coe_apply, coe_diagUnits2]
+  apply gl_eq_of_entries <;> simp [mul_coe_apply]
 
 theorem v_le_one_iff_norm_le_one (x : F) : Valued.v x ≤ 1 ↔ ‖x‖ ≤ 1 :=
   Valued.toNormedField.norm_le_one_iff.symm
@@ -133,8 +128,8 @@ theorem iwasawa (g : G2) :
     refine ⟨b / d, Units.mk0 _ hα0, Units.mk0 d hd0, gl2 p 1 0 (c / d) 1 hk, ?_, ?_, ?_, ?_⟩
     · refine mem_localLevelOne_of_norm_le p _ (fun i j => ?_) (fun i j => ?_)
       · fin_cases i <;> fin_cases j <;> simp [hcd1]
-      · rw [hinv]; fin_cases i <;> fin_cases j <;> simp [norm_neg, hcd1]
-    · apply gl_eq_of_entries <;> simp [mul_coe_apply, unipotent_coe, coe_diagUnits2, ← ha, ← hb, ← hc, ← hd] <;>
+      · rw [hinv]; fin_cases i <;> fin_cases j <;> simp [hcd1]
+    · apply gl_eq_of_entries <;> simp [mul_coe_apply, unipotent_coe, coe_diagUnits2, ← ha, ← hc, ← hd] <;>
         field_simp <;> ring
     · simp [max_eq_right hcd]
     · simp only [Units.val_mk0, hdetv, norm_div]
@@ -154,8 +149,8 @@ theorem iwasawa (g : G2) :
     refine ⟨a / c, Units.mk0 _ hα0, Units.mk0 c hc0, gl2 p 0 1 1 (d / c) hk, ?_, ?_, ?_, ?_⟩
     · refine mem_localLevelOne_of_norm_le p _ (fun i j => ?_) (fun i j => ?_)
       · fin_cases i <;> fin_cases j <;> simp [hdc1]
-      · rw [hinv]; fin_cases i <;> fin_cases j <;> simp [norm_neg, hdc1]
-    · apply gl_eq_of_entries <;> simp [mul_coe_apply, unipotent_coe, coe_diagUnits2, ← ha, ← hb, ← hc, ← hd] <;>
+      · rw [hinv]; fin_cases i <;> fin_cases j <;> simp [hdc1]
+    · apply gl_eq_of_entries <;> simp [mul_coe_apply, unipotent_coe, coe_diagUnits2, ← ha, ← hb, ← hc] <;>
         field_simp <;> ring
     · simp [max_eq_left hcd.le]
     · simp only [Units.val_mk0, hdetv, norm_div]

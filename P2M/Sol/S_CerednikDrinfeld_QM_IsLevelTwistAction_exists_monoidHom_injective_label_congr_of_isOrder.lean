@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsLevelTwistAction_exists_monoidHom_injective_label_congr_of_isOrder
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem Cong.mul (hΛ : IsOrder Λ) {x x' y y' : ℍ[ℚ, a, b]} (hx : x ∈ Λ)
   refine ⟨⟨x * t' + t * y', Λ.add_mem (hΛ.mul_mem hx t'.2) (hΛ.mul_mem t.2 hy')⟩, ?_⟩
   have e : x * y - x' * y' = x * (y - y') + (x - x') * y' := by rw [mul_sub, sub_mul]; abel
   rw [e, ht, ht']
-  simp only [Submodule.coe_mk, smul_add, mul_smul_comm, smul_mul_assoc]
+  simp only [smul_add, mul_smul_comm, smul_mul_assoc]
 
 end LabelIso10
 

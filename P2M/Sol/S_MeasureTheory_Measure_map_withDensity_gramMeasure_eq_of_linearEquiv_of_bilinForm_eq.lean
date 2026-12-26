@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_Measure_map_withDensity_gramMeasure_eq_of_linearEquiv_of_bilinForm_eq
 
 set_option autoImplicit false
@@ -122,7 +128,7 @@ theorem solution
     rw [← hspan, Submodule.map_span]
     congr 1
     ext v
-    simp [hf, Set.mem_range, Set.mem_image]
+    simp [hf, Set.mem_range]
 
   set W : Submodule ℝ V := Submodule.span ℝ (Set.range e₁) with hW
   set b₁ : Module.Basis (Fin n₁) ℝ W := Module.Basis.span h₁ with hb₁

@@ -1,6 +1,11 @@
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.Set.Card
-import P2M.Util
+module
+public import Mathlib.GroupTheory.OrderOfElement
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusDensity_ncard_conj_gen_ne_zero_iff
 
 set_option autoImplicit false

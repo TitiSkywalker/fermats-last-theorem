@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_ModularCurve_exists_sum_smul_eq_of_qExpansion_coeff_mem
-import Theorems.Thm_ModularCurve_exists_slash_fricke_eq_sum_smul_of_ratCast_qExpansion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_ModularCurve_exists_sum_smul_eq_of_qExpansion_coeff_mem
+public import Theorems.Thm_ModularCurve_exists_slash_fricke_eq_sum_smul_of_ratCast_qExpansion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_ne_zero_isIntegral_mul_qExpansion_slash_fricke_coeff
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime
 attribute [-simp] ModularCurve.JH.torsionGaloisRep_apply TateModule.smul_apply TateModule.coe_mulP TateModule.proj_apply TateModule.coe_add TateModule.coe_sub WeierstrassCurve.tateModuleRepOfBasis_V TateModule.coe_zero TateModule.rep_apply WeierstrassCurve.tateModuleRep_V WeierstrassCurve.tateModuleRepOfBasis_ρ_apply GaloisRep.padicIntToRingLevel_apply TateModule.coe_neg WeierstrassCurve.tateModuleRep_ρ_apply GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq CohCarrier.Gen.dia.sizeOf_spec CohCarrier.Gen.U.injEq CohCarrier.Gen.T.sizeOf_spec CohCarrier.Gen.U.sizeOf_spec CohCarrier.Gen.T.injEq CohCarrier.Gen.dia.injEq CohCarrier.HeckeData.mk.sizeOf_spec CohCarrier.HeckeData.opAlgHom_X CohCarrier.HeckeData.toMLₒ_apply CohCarrier.HeckeData.mk.injEq CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom
@@ -31,7 +36,7 @@ theorem GammaH_bot_le_Gamma1 : CohCarrier.GammaH N ⊥ ≤ Gamma1 N := by
   rw [Subgroup.mem_bot] at hH
   have hd : ((A 1 1 : ℤ) : ZMod N) = 1 := by
     have h := congrArg (fun u : (ZMod N)ˣ => (u : ZMod N)) hH
-    simpa [CohCarrier.gamma0Units, Gamma0Map] using h
+    simpa [Gamma0Map] using h
   have ha : ((A 0 0 : ℤ) : ZMod N) = 1 := by
     have h := congrArg (fun u : (ZMod N)ˣ => ((u⁻¹ : (ZMod N)ˣ) : ZMod N)) hH
     simpa [CohCarrier.gamma0Units] using h
@@ -42,7 +47,7 @@ theorem T_mem_GammaH_bot : ModularGroup.T ∈ CohCarrier.GammaH N ⊥ := by
   refine ⟨by simp [Gamma0_mem, ModularGroup.T], ?_⟩
   rw [Subgroup.mem_bot]
   ext
-  simp [CohCarrier.gamma0Units, Gamma0Map, ModularGroup.T]
+  simp [Gamma0Map, ModularGroup.T]
 
 theorem one_mem_strictPeriods (N : ℕ) : (1 : ℝ) ∈ (ΓB N).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem T_mem_GammaH_bot]

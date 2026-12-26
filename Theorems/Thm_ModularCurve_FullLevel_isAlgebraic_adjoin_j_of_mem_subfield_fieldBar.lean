@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import P2M.Util
-import P2M.Sol.S_ModularCurve_FullLevel_isAlgebraic_adjoin_j_of_mem_subfield_fieldBar
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_FullLevel_isAlgebraic_adjoin_j_of_mem_subfield_fieldBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

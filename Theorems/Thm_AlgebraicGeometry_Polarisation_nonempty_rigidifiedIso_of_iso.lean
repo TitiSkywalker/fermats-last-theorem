@@ -1,8 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Polarisation_nonempty_rigidifiedIso_of_iso
+module
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import P2M.Sol.S_AlgebraicGeometry_Polarisation_nonempty_rigidifiedIso_of_iso
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

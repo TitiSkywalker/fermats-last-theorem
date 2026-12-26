@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Definitions.Def_GroupCohomology_ContinuousH1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_nonempty_continuous_linearEquiv_of_mulEquiv
 
 set_option autoImplicit false
@@ -126,7 +132,7 @@ theorem solution {k G H : Type u} [CommRing k] [Group G] [Group H]
       apply Subtype.ext
       funext p
       change φ (φ.symm ((x : H × H → NH) (e (e.symm p.1), e (e.symm p.2)))) = (x : H × H → NH) p
-      simp only [LinearEquiv.apply_symm_apply, MulEquiv.apply_symm_apply, Prod.mk.eta]
+      simp only [LinearEquiv.apply_symm_apply, MulEquiv.apply_symm_apply]
     have h2 : ∀ z, Ψ (Φ z) = z := by
       intro z
       induction z using Submodule.Quotient.induction_on with | _ x =>

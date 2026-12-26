@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_PlacesOf
-import Theorems.Thm_AlgebraicCurve_exists_closedPoint_range_stalk_eq
-import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
-import Theorems.Thm_AlgebraicCurve_exists_place_range_stalk_eq
-import Theorems.Thm_AlgebraicCurve_eq_of_range_stalk_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_PlacesOf
+public import Theorems.Thm_AlgebraicCurve_exists_closedPoint_range_stalk_eq
+public import Theorems.Thm_AlgebraicCurve_exists_place_range_stalk_eq
+public import Theorems.Thm_AlgebraicCurve_eq_of_range_stalk_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_placesOf_union_eq_univ_of_sup_eq_top
 
 set_option autoImplicit false

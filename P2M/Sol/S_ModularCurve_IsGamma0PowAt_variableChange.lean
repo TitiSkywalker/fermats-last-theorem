@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_ModularCurve_WeierstrassGamma0Sqf
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Theorems.Thm_WeierstrassCurve_IsCyclicGenKernel_variableChange
-import Theorems.Thm_WeierstrassCurve_IsTwoKernel_variableChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Sqf
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Theorems.Thm_WeierstrassCurve_IsCyclicGenKernel_variableChange
+public import Theorems.Thm_WeierstrassCurve_IsTwoKernel_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IsGamma0PowAt_variableChange
 
 set_option autoImplicit false

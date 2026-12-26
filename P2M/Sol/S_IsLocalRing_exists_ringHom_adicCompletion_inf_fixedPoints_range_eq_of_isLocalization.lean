@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AdicCompletionGaloisAction
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_Algebra_IsInvariant_isInvariant_adicCompletion_stabilizer_and_injective_and_finite
-import Theorems.Thm_AdicCompletion_exists_ringEquiv_of_isLocalization_atPrime_of_isMaximal
-import Theorems.Thm_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AdicCompletionGaloisAction
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_Algebra_IsInvariant_isInvariant_adicCompletion_stabilizer_and_injective_and_finite
+public import Theorems.Thm_AdicCompletion_exists_ringEquiv_of_isLocalization_atPrime_of_isMaximal
+public import Theorems.Thm_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_ringHom_adicCompletion_inf_fixedPoints_range_eq_of_isLocalization
 attribute [-simp] AdicCompletion.tensorRingEquiv_tmul AdicCompletion.completionOfAlgHom_apply AdicCompletion.completionBaseChangeHom_of AdicCompletion.tensorRingHom_tmul
 
@@ -38,7 +43,7 @@ theorem isUnit_iff (f : ↥O₀) : IsUnit f ↔ IsUnit (Subring.inclusion (O₀_
     have hfg : (f : K) * (g : K) = 1 := by
       have := congrArg (fun z : ↥Õ => (z : K)) u.mul_inv
       rw [hu] at this
-      simpa using this
+      exact this
     have hf0 : (f : K) ≠ 0 := fun h0 => by rw [h0, zero_mul] at hfg; exact zero_ne_one hfg
     have hgeq : (g : K) = (f : K)⁻¹ := by
       calc (g : K) = (f : K)⁻¹ * ((f : K) * (g : K)) := by rw [← mul_assoc, inv_mul_cancel₀ hf0, one_mul]
@@ -48,7 +53,7 @@ theorem isUnit_iff (f : ↥O₀) : IsUnit f ↔ IsUnit (Subring.inclusion (O₀_
       rw [hgeq, map_inv₀, ((hO₀ f).mp f.2).2 σ hσ]
     have hgO₀ : (g : K) ∈ O₀ := (hO₀ _).mpr ⟨g.2, hginv⟩
     refine isUnit_iff_exists_inv.mpr ⟨⟨(g : K), hgO₀⟩, Subtype.ext ?_⟩
-    simpa using hfg
+    exact hfg
 
 theorem isLocalRing_O₀ : IsLocalRing ↥O₀ := by
   haveI : Nontrivial ↥O₀ := ⟨⟨0, 1, fun h => zero_ne_one (congrArg (fun z : ↥O₀ => (z : K)) h)⟩⟩
@@ -57,7 +62,7 @@ theorem isLocalRing_O₀ : IsLocalRing ↥O₀ := by
   · exact Or.inl ((isUnit_iff G Õ O₀ hO₀ a).mpr h)
   · right
     rw [isUnit_iff G Õ O₀ hO₀]
-    simpa [map_sub] using h
+    simpa using h
 
 end PartA
 

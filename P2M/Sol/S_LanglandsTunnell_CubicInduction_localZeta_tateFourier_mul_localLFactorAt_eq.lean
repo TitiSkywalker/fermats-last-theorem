@@ -1,22 +1,19 @@
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_tateFourier
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_fourier_mul_symm
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_eq_of_unramified
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_eq_real_image_higherUnitsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_ne_zero_of_unramified
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_tateFourier_stdTestFunAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_image_higherUnitsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_eq_one_of_hasConductorExponentAt_zero
-import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.MeasureTheory.Integral.Prod
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_tateFourier
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_fourier_mul_symm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_eq_of_unramified
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_eq_real_image_higherUnitsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_ne_zero_of_unramified
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_tateFourier_stdTestFunAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_image_higherUnitsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_eq_one_of_hasConductorExponentAt_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_localZeta_tateFourier_mul_localLFactorAt_eq
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul
@@ -129,7 +126,7 @@ private theorem map_mul_left_mulMeasure (u : (v.adicCompletion K)ˣ) :
         intro h
         refine hx ⟨h.1, ?_⟩
         intro h0
-        exact h.2 (by simp [mul_eq_zero, u.ne_zero] at h0; simp [h0])
+        exact h.2 (by simp [u.ne_zero] at h0; simp [h0])
       rw [Set.indicator_of_notMem hx', Set.indicator_of_notMem hx, mul_zero]
   simp only [hpt]
   rw [lintegral_const_mul' _ _ ENNReal.coe_ne_top, lintegral_mul_left_selfDualHaarAt,
@@ -280,7 +277,7 @@ private theorem isClopen_shell (j : ℤ) : IsClopen (shell v j) := by
   obtain ⟨x₀, hx₀⟩ := HeightOneSpectrum.valuedAdicCompletion_surjective ℚ v (WithZero.exp (-j))
   have hset : shell v j = {x | Valued.v.restrict x = Valued.v.restrict x₀} := by
     ext x
-    simp only [shell, Set.mem_setOf_eq, Valuation.restrict_inj, hx₀]
+    simp only [shell, Valuation.restrict_inj, hx₀]
   have hne : Valued.v.restrict x₀ ≠ 0 := by
     intro h0
     have h1 : Valued.v x₀ = Valued.v (0 : v.adicCompletion ℚ) :=
@@ -379,7 +376,7 @@ private theorem mulMeasure_shell (j : ℤ) :
   have hvu : Valued.v (u : v.adicCompletion ℚ) = WithZero.exp (-j) := valued_uniformizerUnit_zpow v j
   have hpre : (fun x : v.adicCompletion ℚ => (u : v.adicCompletion ℚ) * x) ⁻¹' shell v j = unitShell v := by
     ext x
-    simp only [Set.mem_preimage, shell, unitShell, Set.mem_setOf_eq, map_mul, hvu]
+    simp only [Set.mem_preimage, shell, Set.mem_setOf_eq, map_mul, hvu]
     exact mul_eq_left₀ WithZero.exp_ne_zero
   conv_lhs => rw [← map_mul_left_mulMeasure' v u]
   rw [Measure.map_apply (measurable_const_mul _) (measurableSet_shell v j), hpre]
@@ -724,7 +721,7 @@ private theorem isClopen_setOf_valued_le_valued {x₀ : v.adicCompletion ℚ} (h
   have hset : {x : v.adicCompletion ℚ | Valued.v x ≤ Valued.v x₀}
       = {x | Valued.v.restrict x ≤ Valued.v.restrict x₀} := by
     ext x
-    simp only [Set.mem_setOf_eq, Valuation.restrict_le_iff]
+    simp only [Valuation.restrict_le_iff]
   have hne : Valued.v.restrict x₀ ≠ 0 := by
     intro h0
     have h1 : Valued.v x₀ = Valued.v (0 : v.adicCompletion ℚ) :=
@@ -780,7 +777,7 @@ private theorem image_higherUnitsAt_eq_setOf {a : ℕ} (ha : 1 ≤ a) :
       intro h0
       rw [h0, map_zero] at hv1
       exact zero_ne_one hv1
-    refine ⟨Units.mk0 x hx0, (mem_higherUnitsAt_iff ℚ v).mpr ⟨by simpa using hv1, Or.inr (by simpa using hx)⟩,
+    refine ⟨Units.mk0 x hx0, (mem_higherUnitsAt_iff ℚ v).mpr ⟨hv1, Or.inr (hx)⟩,
       Units.val_mk0 hx0⟩
 
 private theorem isClopen_and_isCompact_ball_one {a : ℕ} (ha : 1 ≤ a) :
@@ -958,7 +955,7 @@ private theorem psiLocal_eq_one_of_valued_le (x : v.adicCompletion ℚ) (hx : Va
     NumberField.StandardAddChar.psiLocal ℚ v x = 1 := by
   apply psiLocal_eq_one_of_mem_integers ℚ v
   rw [HeightOneSpectrum.mem_adicCompletionIntegers]
-  simpa using hx
+  exact hx
 
 private theorem exists_valued_le_exp_one_and_psiLocal_ne_one :
     ∃ x : v.adicCompletion ℚ, Valued.v x ≤ WithZero.exp ((0 : ℤ) + 1)
@@ -985,7 +982,7 @@ private theorem exists_valued_le_exp_one_and_psiLocal_ne_one :
     rw [← WithZero.exp_log ((Valuation.ne_zero_iff Valued.v).mpr hx₀0)]
     exact WithZero.exp_le_exp.mpr hlt.le
   have hmem : (1 : ℤ) ∈ {n : ℤ | ∀ x : v.adicCompletion ℚ, Valued.v x ≤ WithZero.exp n
-      → NumberField.StandardAddChar.psiLocal ℚ v x = 1} := fun x hx => hcon x (by simpa using hx)
+      → NumberField.StandardAddChar.psiLocal ℚ v x = 1} := fun x hx => hcon x (hx)
   have hle : (1 : ℤ) ≤ addCharLevel (NumberField.StandardAddChar.psiLocal ℚ v) := by
     rw [addCharLevel_def]
     exact le_csSup hbdd hmem
@@ -1234,5 +1231,4 @@ theorem solution
           (tateFourier (NumberField.StandardAddChar.psiLocal ℚ v) (selfDualHaarAt ℚ v) f) η⁻¹ (1 - s) *
         localLFactorAt ℚ v η s =
       stdRootNumberAt ℚ v η * (Ideal.absNorm v.asIdeal : ℂ) ^ ((a : ℂ) * (1 / 2 - s)) *
-        (localLFactorAt ℚ v η⁻¹ (1 - s) * localZeta (selfDualHaarAt ℚ v) f η s) := by
-  exact localZeta_tateFourier_mul_localLFactorAt_eq_of_isSchwartzBruhat v η hη hη1 a ha f hf s hs hs'
+        (localLFactorAt ℚ v η⁻¹ (1 - s) * localZeta (selfDualHaarAt ℚ v) f η s) := localZeta_tateFourier_mul_localLFactorAt_eq_of_isSchwartzBruhat v η hη hη1 a ha f hf s hs hs'

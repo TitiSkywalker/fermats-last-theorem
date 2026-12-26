@@ -1,57 +1,34 @@
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Mathlib.Tactic.Linarith
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Algebra.Order.Ring.Int
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Theorems.Thm_CuspForm_hasIntegralStructure_of_two_le
-import Theorems.Thm_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra
-import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Theorems.Thm_WeierstrassCurve_exists_inertia_eigenvector_tameCharacter_residualGaloisRepOf_of_supersingular
-import Definitions.Def_ValuationSubring_ReduceAt
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Theorems.Thm_WeierstrassCurve_exists_deligneOrdinaryShape_residualGaloisRepOf_of_ordinary_or_multiplicative
-import Definitions.Def_GaloisRep_DeligneOrdinaryShape
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Span.Basic
-import Theorems.Thm_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_galoisRepModuleEnd_factorsThroughFiniteLevel
-import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isIrreducible_iff
-import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isOdd
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isIrreducible_of_isOdd
-import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Theorems.Thm_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel
-import Theorems.Thm_WeierstrassCurve_det_galoisRep_frobenius_eq_prime
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.RingTheory.Ideal.Span
-import Theorems.Thm_WeierstrassCurve_ofResidualGaloisRep_residualGaloisRepOf_detIsCyclotomic
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_isPrimitiveRoot_tameCharacter
-import Theorems.Thm_GaloisRep_deligneOrdinaryShape_of_theta_T_ne_zero_of_det_eq_pow_of_eq_three
-import Theorems.Thm_GaloisRep_exists_inertia_eigenvector_tameCharacter_pow_of_theta_heckeT_eq_zero_of_det_eq_pow_of_katz_of_eq_three
-import Theorems.Thm_CuspForm_heckeAlgebra_natCast_pow_twist_eq_natCast_pow_weight_sub_one_of_twist_mem
-import Theorems.Thm_ValuationSubring_tameCharacter_pow_succ_eq_natCast_of_pow_eq_of_mem_inertiaSubgroupIn
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Theorems.Thm_CuspForm_hasIntegralStructure_of_two_le
+public import Theorems.Thm_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra
+public import Theorems.Thm_WeierstrassCurve_exists_inertia_eigenvector_tameCharacter_residualGaloisRepOf_of_supersingular
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import Theorems.Thm_WeierstrassCurve_exists_deligneOrdinaryShape_residualGaloisRepOf_of_ordinary_or_multiplicative
+public import Theorems.Thm_WeierstrassCurve_galoisRepModuleEnd_factorsThroughFiniteLevel
+public import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isIrreducible_iff
+public import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isOdd
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isIrreducible_of_isOdd
+public import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
+public import Theorems.Thm_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel
+public import Theorems.Thm_WeierstrassCurve_det_galoisRep_frobenius_eq_prime
+public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_isPrimitiveRoot_tameCharacter
+public import Theorems.Thm_GaloisRep_deligneOrdinaryShape_of_theta_T_ne_zero_of_det_eq_pow_of_eq_three
+public import Theorems.Thm_GaloisRep_exists_inertia_eigenvector_tameCharacter_pow_of_theta_heckeT_eq_zero_of_det_eq_pow_of_katz_of_eq_three
+public import Theorems.Thm_CuspForm_heckeAlgebra_natCast_pow_twist_eq_natCast_pow_weight_sub_one_of_twist_mem
+public import Theorems.Thm_ValuationSubring_tameCharacter_pow_succ_eq_natCast_of_pow_eq_of_mem_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_ideal_heckeAlgebra_two_or_succ_of_ideal_heckeAlgebra_pow_mul_apOfModel_of_inertia_moves_torsion_of_katz_of_eq_three
 attribute [-instance] HeckeEis.instFiniteProjLineCusps ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par HeckeEis.instFiniteIndexHeckeUpper FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.Gamma0Pair.isElliptic AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.instIsScalarTowerJAdjoin ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.numberField_of_finiteDimensional AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions
@@ -111,6 +88,7 @@ attribute [-simp] CohCarrier.mem_Gamma0Upper CohCarrier.val_gamma0Units CohCarri
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -341,8 +319,8 @@ private theorem shape_A (h : P ^ 2 - 1 ∣ K - 2 - I * (P + 1)) : I = 0 ∧ K = 
   have hprod : I * (P + 1) ≤ (P - 2) * (P + 1) := by nlinarith
   have hprod0 : 0 ≤ I * (P + 1) := by nlinarith
   have hc0 : c = 0 :=
-    cofactor_eq_zero (P ^ 2 - 1) c (K - 2 - I * (P + 1)) (by nlinarith) hc.symm
-      (by nlinarith) (by nlinarith)
+    cofactor_eq_zero (P ^ 2 - 1) c (K - 2 - I * (P + 1)) (by linarith) hc.symm
+      (by linarith) (by linarith)
   subst hc0
   have heq : K - 2 = I * (P + 1) := by linarith
   have hI : I = 0 := by
@@ -359,8 +337,8 @@ private theorem shape_B (h : P ^ 2 - 1 ∣ K - 1 - P - I * (P + 1)) : I = 0 ∧ 
   have hprod : I * (P + 1) ≤ (P - 2) * (P + 1) := by nlinarith
   have hprod0 : 0 ≤ I * (P + 1) := by nlinarith
   have hc0 : c = 0 :=
-    cofactor_eq_zero (P ^ 2 - 1) c (K - 1 - P - I * (P + 1)) (by nlinarith) hc.symm
-      (by nlinarith) (by nlinarith)
+    cofactor_eq_zero (P ^ 2 - 1) c (K - 1 - P - I * (P + 1)) (by linarith) hc.symm
+      (by linarith) (by linarith)
   subst hc0
   have heq : K - 1 - P = I * (P + 1) := by linarith
   have hI : I = 0 := by
@@ -378,8 +356,8 @@ private theorem shape_C (h : P ^ 2 - 1 ∣ P * (K - 1) - 1 - I * (P + 1)) : I = 
   have hprod0 : 0 ≤ I * (P + 1) := by nlinarith
   have hPK : P * (K - 1) ≤ P * P := by nlinarith
   have hPK1 : P ≤ P * (K - 1) := by nlinarith
-  rcases cofactor_eq_zero_or_one (P ^ 2 - 1) c (P * (K - 1) - 1 - I * (P + 1)) (by nlinarith)
-      hc.symm (by nlinarith) (by nlinarith) with hc0 | hc1
+  rcases cofactor_eq_zero_or_one (P ^ 2 - 1) c (P * (K - 1) - 1 - I * (P + 1)) (by linarith)
+      hc.symm (by linarith) (by linarith) with hc0 | hc1
   · subst hc0
     exfalso
 
@@ -412,8 +390,8 @@ private theorem shape_E (h : P ^ 2 - 1 ∣ P * (K - 2) - I * (P + 1)) : I = 0 �
   have hPK : P * (K - 2) ≤ P * (P - 1) := by nlinarith
   have hPK0 : 0 ≤ P * (K - 2) := by nlinarith
   have hc0 : c = 0 :=
-    cofactor_eq_zero (P ^ 2 - 1) c (P * (K - 2) - I * (P + 1)) (by nlinarith) hc.symm
-      (by nlinarith) (by nlinarith)
+    cofactor_eq_zero (P ^ 2 - 1) c (P * (K - 2) - I * (P + 1)) (by linarith) hc.symm
+      (by linarith) (by linarith)
   subst hc0
 
   have heq : P * (K - 2 - I) = I := by linarith
@@ -540,7 +518,7 @@ private theorem eigenvalue_pair_dichotomy (M : ι → Matrix (Fin 2) (Fin 2) F) 
       fin_cases c
       · have h1 := congrFun (hva σ) r
         simp only [mulVec, dotProduct, Pi.smul_apply, smul_eq_mul] at h1
-        simp only [Fin.zero_eta, Fin.isValue, hB0, Matrix.cons_val_zero]
+        simp only [Fin.zero_eta, hB0, Matrix.cons_val_zero]
         rw [h1, mul_comm]
       · have h1 := congrFun (hwb σ) r
         simp only [mulVec, dotProduct, Pi.smul_apply, smul_eq_mul] at h1
@@ -548,7 +526,7 @@ private theorem eigenvalue_pair_dichotomy (M : ι → Matrix (Fin 2) (Fin 2) F) 
         rw [h1, mul_comm]
     have h := congrArg det hMB
     rw [det_mul, det_mul, det_diagonal, Fin.prod_univ_two] at h
-    simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h
 
     have hBne : B.det ≠ 0 := by rw [hdetB]; exact hdet
     have h' : B.det * (a σ * b σ) = B.det * (M σ).det := by rw [← h, mul_comm]
@@ -770,7 +748,7 @@ private theorem exists_mulVec_eq_self_of_split_detTwist (ρ : G →* GeneralLine
         _ = (g.val * (g⁻¹).val).mulVec ((Pi.single 0 1 : Fin 2 → F)) := by rw [Units.mul_inv]
         _ = g.val.mulVec ((g⁻¹).val.mulVec ((Pi.single 0 1 : Fin 2 → F))) := (mulVec_mulVec _ _ _).symm
         _ = 0 := by rw [h, mulVec_zero]
-    have h2 : (1 : F) = 0 := by simpa using congr_fun h1 0
+    have h2 : (1 : F) = 0 := congr_fun h1 0
     exact one_ne_zero h2
   · intro σ hσ
     obtain ⟨h10, h01, h11⟩ := hg σ hσ
@@ -785,7 +763,7 @@ private theorem exists_mulVec_eq_self_of_split_detTwist (ρ : G →* GeneralLine
 
     have hDe : D.val.mulVec ((Pi.single 0 1 : Fin 2 → F)) = D.val 0 0 • (Pi.single 0 1 : Fin 2 → F) := by
       ext j
-      fin_cases j <;> simp [mulVec, dotProduct, Pi.single_apply, h10]
+      fin_cases j <;> simp [mulVec, Pi.single_apply, h10]
 
     have htw : (detTwist ρ r σ).val.mulVec ((g⁻¹).val.mulVec ((Pi.single 0 1 : Fin 2 → F))) =
         (ρ σ).val.det ^ (2 * r + 1) • (g⁻¹).val.mulVec ((Pi.single 0 1 : Fin 2 → F)) := by
@@ -926,13 +904,13 @@ private theorem exponent_congruence_of_eigenpair (M : ι → Matrix (Fin 2) (Fin
     with h | h
   · left
     have h0 : t σ₀ ^ e₁ = t σ₀ ^ e₂ := h σ₀
-    have h0u : hu.unit ^ e₁ = hu.unit ^ e₂ := Units.ext (by simpa using h0)
+    have h0u : hu.unit ^ e₁ = hu.unit ^ e₂ := Units.ext (h0)
     have hmod : e₁ ≡ e₂ [MOD orderOf hu.unit] := (pow_eq_pow_iff_modEq (x := hu.unit)).mp h0u
     rw [hou] at hmod
     exact dvd_sub_comm.mp (Nat.modEq_iff_dvd.mp hmod)
   · right
     have h0 : t σ₀ ^ (e₁ + e₂) = t σ₀ ^ d := by rw [pow_add, h σ₀, hdet σ₀]
-    have h0u : hu.unit ^ (e₁ + e₂) = hu.unit ^ d := Units.ext (by simpa using h0)
+    have h0u : hu.unit ^ (e₁ + e₂) = hu.unit ^ d := Units.ext (h0)
     have hmod : e₁ + e₂ ≡ d [MOD orderOf hu.unit] := (pow_eq_pow_iff_modEq (x := hu.unit)).mp h0u
     rw [hou] at hmod
     have h1 := dvd_sub_comm.mp (Nat.modEq_iff_dvd.mp hmod)
@@ -1039,7 +1017,7 @@ private theorem int_dvd_sub_of_pow_eq {ζ : F} {m : ℕ} (hm : m ≠ 0) (hζ : I
   have hu : IsUnit ζ := hζ.isUnit hm
   have hpu : IsPrimitiveRoot hu.unit m := hζ.isUnit_unit hm
   have hou : orderOf hu.unit = m := hpu.eq_orderOf.symm
-  have h0u : hu.unit ^ a = hu.unit ^ b := Units.ext (by simpa using h)
+  have h0u : hu.unit ^ a = hu.unit ^ b := Units.ext (h)
   have hmod : a ≡ b [MOD orderOf hu.unit] := (pow_eq_pow_iff_modEq (x := hu.unit)).mp h0u
   rw [hou] at hmod
   exact dvd_sub_comm.mp (Nat.modEq_iff_dvd.mp hmod)
@@ -1090,7 +1068,7 @@ private theorem exists_common_eigenvector_of_triangular (M : ι → GeneralLinea
       have hg' := hg σ
       generalize (g * M σ * g⁻¹).val = T at hg' ⊢
       ext j
-      fin_cases j <;> simp [mulVec, dotProduct, hg']
+      fin_cases j <;> simp [mulVec, hg']
     rw [hM, ← mulVec_mulVec, ← mulVec_mulVec, hgu, hTe, mulVec_smul]
 
 private theorem false_of_niveau_two_and_niveau_one (p : ℕ) (hp : 3 ≤ p)
@@ -1333,7 +1311,7 @@ private def colMat (u w : Fin 2 → F) : Matrix (Fin 2) (Fin 2) F := !![u 0, w 0
 
 private theorem colMat_mulVec_single_zero (u w : Fin 2 → F) :
     (colMat u w).mulVec (Pi.single 0 1) = u := by
-  ext j; fin_cases j <;> simp [colMat, mulVec, dotProduct]
+  ext j; fin_cases j <;> simp [colMat, mulVec]
 
 private theorem colMat_mulVec_single_one (u w : Fin 2 → F) :
     (colMat u w).mulVec (Pi.single 1 1) = w := by
@@ -1355,7 +1333,7 @@ private theorem det_colMat_ne_zero (u w : Fin 2 → F) (hu : u ≠ 0) (hw : w �
     have e0 : w 1 / u 1 * u 0 = w 0 := by rw [h0, hw0, mul_zero]
     have e1 : w 1 / u 1 * u 1 = w 1 := div_mul_cancel₀ _ h1
     ext j; fin_cases j
-    · simpa using e0
+    · exact e0
     · simpa using e1
   · refine ⟨w 0 / u 0, ?_⟩
     have e0 : w 0 / u 0 * u 0 = w 0 := div_mul_cancel₀ _ h0
@@ -1364,7 +1342,7 @@ private theorem det_colMat_ne_zero (u w : Fin 2 → F) (hu : u ≠ 0) (hw : w �
       linear_combination -hdet
     ext j; fin_cases j
     · simpa using e0
-    · simpa using e1
+    · exact e1
 
 private theorem exists_conj_diagonal_of_two_eigenvectors (M : ι → GeneralLinearGroup (Fin 2) F)
     (u w : Fin 2 → F) (hu : u ≠ 0) (hw : w ∉ F ∙ u) (a c : ι → F)

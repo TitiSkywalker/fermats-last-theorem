@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_MeasureTheory_integral_mul_eq_integral_mul_of_integral_subgroup_translate_eq_one
-import Theorems.Thm_MeasureTheory_Measure_isMulRightInvariant_of_forall_exists_eq_mul_of_isCompact
-import Theorems.Thm_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_twistedCentralizer_eq_scalar_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
-import Theorems.Thm_AutomorphicForm_exists_nhds_isCompact_forall_twistedCentralizer_sigmaConj_mul_mem_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_MeasureTheory_integral_mul_eq_integral_mul_of_integral_subgroup_translate_eq_one
+public import Theorems.Thm_MeasureTheory_Measure_isMulRightInvariant_of_forall_exists_eq_mul_of_isCompact
+public import Theorems.Thm_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_twistedCentralizer_eq_scalar_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
+public import Theorems.Thm_AutomorphicForm_exists_nhds_isCompact_forall_twistedCentralizer_sigmaConj_mul_mem_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_pos_forall_integral_eq_and_forall_nhds_isTwistedOrbitalIntegral_mul_eq_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -128,7 +133,7 @@ theorem exists_pos_forall_integral_eq (S : Subgroup G) (hS : IsClosed (S : Set G
 
   set m₀ : ℝ≥0∞ := τ {s : S | (s : G) ∈ W} with hm₀_def
   have hm₀pos : 0 < m₀ :=
-    (hWo.preimage continuous_subtype_val).measure_pos τ ⟨1, by simpa using h1W⟩
+    (hWo.preimage continuous_subtype_val).measure_pos τ ⟨1, h1W⟩
   have hm₀top : m₀ < ⊤ := by
     have hK : IsCompact (((↑) : S → G) ⁻¹' closure W₁) := hSemb.isCompact_preimage hW₁c
     have hsub : {s : S | (s : G) ∈ W} ⊆ ((↑) : S → G) ⁻¹' closure W₁ := fun s hs => subset_closure hs.2

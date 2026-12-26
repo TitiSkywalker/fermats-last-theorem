@@ -1,7 +1,11 @@
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_X0
-import P2M.Util
-import P2M.Sol.S_ModularCurve_isSupersingularPlace_of_forall_mem_iff_of_coe_eq_qExpand
+module
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import P2M.Sol.S_ModularCurve_isSupersingularPlace_of_forall_mem_iff_of_coe_eq_qExpand
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

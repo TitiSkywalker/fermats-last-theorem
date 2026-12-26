@@ -1,42 +1,39 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_AutomorphicForm_WhittakerModelLocal
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_AutomorphicForm_UnipotentQuotient
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_WhittakerModelLocal
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_whittakerArch_scalar_mul_eq_centralChar_mul_of_isCubicInductionDataOn
 
 set_option autoImplicit false
@@ -58,7 +55,7 @@ noncomputable def archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) 
 theorem mapMatrix_arch_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (NumberField.AdelicLevel.adeleArch (𝓞 ℚ) ℚ).mapMatrix (archMat3 g) = g := by
   ext i j
-  simp [archMat3, Matrix.of_apply, RingHom.mapMatrix_apply, Matrix.map_apply, NumberField.AdelicLevel.adeleArch_apply]
+  simp [archMat3, Matrix.of_apply, Matrix.map_apply, NumberField.AdelicLevel.adeleArch_apply]
 
 theorem mapMatrix_fin_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (NumberField.AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix (archMat3 g) = 1 := by
@@ -143,7 +140,7 @@ theorem componentAt3_centralScalarGL (E : (InfiniteAdeleRing ℚ)ˣ →* (AdeleR
   rw [coe_centralScalarGL, mapMatrix_scalar, RingHom.comp_apply, NumberField.AdelicLevel.adeleFin_apply, hz, map_one,
     Units.val_one]
   ext i j
-  simp [Matrix.scalar_apply, Matrix.one_apply]
+  simp [Matrix.scalar_apply]
 
 theorem centralScalarGL_mul_comm (z : (AdeleRing (𝓞 ℚ) ℚ)ˣ) (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
     g * centralScalarGL 3 (𝓞 ℚ) ℚ z = centralScalarGL 3 (𝓞 ℚ) ℚ z * g := by
@@ -154,7 +151,7 @@ theorem centralScalarGL_mul_comm (z : (AdeleRing (𝓞 ℚ) ℚ)ˣ) (g : AdelicG
   have hs : Matrix.scalar (Fin 3) (z : AdeleRing (𝓞 ℚ) ℚ) = (z : AdeleRing (𝓞 ℚ) ℚ) • (1 : Matrix (Fin 3) (Fin 3) _) := by
     ext i j
     by_cases h : i = j
-    · subst h; simp [Matrix.scalar_apply]
+    · subst h; simp
     · simp [Matrix.scalar_apply, h, Matrix.one_apply_ne h]
   rw [hc, hs, Matrix.mul_smul, Matrix.smul_mul, mul_one, one_mul]
 

@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_HeckeInputsAll
-import Definitions.Def_ModularCurve_ToricDescentData
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_finrankAlong_heckeBetaBar
-import Theorems.Thm_ModularCurve_qExpand_jq_mem_adjoin_of_gcd_eq_one
-import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pushforwardAlong_eq_pushforwardAlong_pullbackAlong
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ModularCurve_HeckeInputsAll
+public import Definitions.Def_ModularCurve_ToricDescentData
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_finrankAlong_heckeBetaBar
+public import Theorems.Thm_ModularCurve_qExpand_jq_mem_adjoin_of_gcd_eq_one
+public import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pushforwardAlong_eq_pushforwardAlong_pullbackAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_degeneracyPushforwardPair_heckeOperatorBar_of_not_dvd
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.jqNModC_one ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero
@@ -427,9 +432,9 @@ theorem eq_of_leg (ℓ : Nat.Primes) (hℓp : ¬ (ℓ : ℕ) ∣ p)
   rw [heckeOperatorBar_apply, heckeOperatorBar_apply]
   rw [heckeOperatorAlong_eq hαU hβU hFIU hfinU hNU, heckeOperatorAlong_eq hαL hβL hFIL hfinL hNL]
   obtain ⟨D, rfl⟩ := Pic0.mk_surjective y
-  simp only [heckePic0Bar, Pic0.correspondence_mk, Pic0.pushforwardAlongHom_mk]
+  simp only [heckePic0Bar, Pic0.pushforwardAlongHom_mk]
   refine congrArg Pic0.mk (Subtype.ext ?_)
-  simp only [Pic0.coe_pushforwardAlongDegZero, Pic0.coe_degZeroCorrespondence]
+  simp only [Pic0.coe_degZeroCorrespondence]
   exact pushforward_correspondence_of_leg N₀ p ℓ hℓp ψ' u hψ' hψ'fin hsq hpush hgen hαU hβU hαL hβL _
 
 theorem eq_main (ℓ : Nat.Primes) (hℓp : ¬ (ℓ : ℕ) ∣ p)
@@ -444,7 +449,7 @@ theorem eq_main (ℓ : Nat.Primes) (hℓp : ¬ (ℓ : ℕ) ∣ p)
   rw [degeneracyPushforwardPair_eq hα₁ hβ₁ hfinα₁ hNα₁ hfinβ₁ hNβ₁]
   haveI : NeZero (ℓ : ℕ) := ⟨ℓ.2.ne_zero⟩
   fin_cases i
-  · simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero]
+  · simp only [Fin.zero_eta, Matrix.cons_val_zero]
     exact eq_of_leg N₀ p ℓ hℓp hinUp hinLow (heckeAlphaBar Qb N₀ p) hα₁ hfinα₁ hNα₁
       (liftIncl N₀ p ℓ) (liftIncl_comp_beta N₀ p ℓ)
       (alpha_comp_alpha_eq_liftIncl_comp_alpha N₀ p ℓ) (adjoin_liftIncl_beta_eq_top N₀ p ℓ) y

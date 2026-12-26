@@ -1,9 +1,13 @@
-import Mathlib.FieldTheory.Relrank
-import Mathlib.FieldTheory.Galois.IsGaloisGroup
-import Mathlib.Algebra.Ring.Action.End
-import Mathlib.Tactic.Group
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import P2M.Util
+module
+public import Mathlib.FieldTheory.Relrank
+public import Mathlib.FieldTheory.Galois.IsGaloisGroup
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotient
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_invariantFieldOf_sup_map_conj_eq_inf_and_relfinrank_eq_relIndex
 
 set_option autoImplicit false

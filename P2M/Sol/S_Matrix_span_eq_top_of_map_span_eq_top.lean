@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_span_eq_top_of_map_span_eq_top
 
 open IsLocalRing
@@ -36,7 +42,7 @@ theorem w2aux_exists_map_eq
     obtain ⟨c', rfl⟩ := hπ c
     refine ⟨c' • Y, Submodule.smul_mem _ _ hY, ?_⟩
     ext i j
-    simp [Matrix.map_apply]
+    simp
 
 theorem solution
     {n : Type*} [Fintype n] [DecidableEq n] {A : Type*} [CommRing A] [IsLocalRing A]

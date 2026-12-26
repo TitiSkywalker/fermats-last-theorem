@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
-import Theorems.Thm_ModularCurve_realizeOf_eq_div
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
+public import Theorems.Thm_ModularCurve_realizeOf_eq_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_tendsto_div_smul_of_eventuallyEq_realizeOf_of_tendsto
 
 set_option autoImplicit false
@@ -51,7 +56,7 @@ private theorem mapGL_T_zpow (N : ℕ) :
   rw [hval]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.upperRightHom]
+    simp
 
 theorem natCast_mem_strictPeriods_translate (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
     (σ : SL(2, ℤ)) :
@@ -128,7 +133,7 @@ private theorem exists_chart {N : ℕ} [NeZero N] {F : ℍ → ℂ}
     · exact (continuous_const.mul (continuous_pow j)).continuousOn
     · rw [norm_mul, norm_pow]
       gcongr
-      exact le_of_lt (by simpa [Metric.mem_ball, dist_zero_right] using hz)
+      exact le_of_lt (by simpa [dist_zero_right] using hz)
   have huCA : ContinuousAt u 0 :=
     hucont.continuousAt (Metric.ball_mem_nhds _ (by norm_num))
   have hu0 : u 0 = P.coeff (P.order.toNat) := by
@@ -215,7 +220,7 @@ theorem qExpansion_slash_ne_zero
   apply hh
   have h1 : ⇑h = (0 : ℍ → ℂ) := by
     have h2 := congrArg (· ∣[k] (σ⁻¹ : SL(2, ℤ))) h0
-    simpa only [SL_slash, ← SlashAction.slash_mul, ← map_mul, mul_inv_cancel, map_one,
+    simpa only [← SlashAction.slash_mul, ← map_mul, mul_inv_cancel, map_one,
       SlashAction.slash_one, SlashAction.zero_slash] using h2
   ext τ
   rw [h1]

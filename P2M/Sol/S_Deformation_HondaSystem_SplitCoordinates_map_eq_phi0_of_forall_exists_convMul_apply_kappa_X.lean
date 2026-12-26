@@ -1,24 +1,32 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_Dieudonne_FontaineHodge
-import Definitions.Def_Dieudonne_UnipotentWittCovector
-import Definitions.Def_Dieudonne_FontaineFunctor
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_Deformation_SplitCoordinates
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_Dieudonne_FontaineHodge
+public import Definitions.Def_Dieudonne_UnipotentWittCovector
+public import Definitions.Def_Dieudonne_FontaineFunctor
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_Deformation_SplitCoordinates
+public import P2M.Util
+import all Mathlib.RingTheory.MvPowerSeries.Evaluation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_HondaSystem_SplitCoordinates_map_eq_phi0_of_forall_exists_convMul_apply_kappa_X
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 open MvPowerSeries

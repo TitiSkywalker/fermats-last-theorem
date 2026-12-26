@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_XHDiamondModL
-import Definitions.Def_ModularCurve_TateSlots
-import Theorems.Thm_ModularCurve_exists_gamma1_isIntegralQExp_fourier_and_toricPoint_eq_sum
-import Theorems.Thm_ModularCurve_c4_tateLaurent
-import Theorems.Thm_ModularCurve_c6_tatePowerSeries
-import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
-import Theorems.Thm_ModularCurve_qExpansion_E6_eq_map_mk
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_XHDiamondModL
+public import Definitions.Def_ModularCurve_TateSlots
+public import Theorems.Thm_ModularCurve_exists_gamma1_isIntegralQExp_fourier_and_toricPoint_eq_sum
+public import Theorems.Thm_ModularCurve_c4_tateLaurent
+public import Theorems.Thm_ModularCurve_c6_tatePowerSeries
+public import Theorems.Thm_ModularCurve_qExpansion_E6_eq_map_mk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_qExpFunctionFieldC_gammaH_bot_coe_eq_toricPoint_pow_and_diamondPullbackModL_apply_eq
 
 set_option autoImplicit false
@@ -133,7 +137,7 @@ theorem intSeriesC_eisenstein6 : intSeriesC K eisenstein6 = -(tateLaurent K).câ‚
 
 omit X in
 theorem constantCoeff_eisenstein4 : PowerSeries.constantCoeff eisenstein4 = 1 := by
-  simp [eisenstein4]
+  simp
 
 omit X in
 theorem intSeriesC_ne_zero_of_constantCoeff {p : PowerSeries â„¤}

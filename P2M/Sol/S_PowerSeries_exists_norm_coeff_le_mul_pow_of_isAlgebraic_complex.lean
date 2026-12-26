@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_exists_norm_coeff_le_mul_pow_of_isAlgebraic_complex
 
 open Polynomial PowerSeries Finset
@@ -111,7 +117,7 @@ theorem pn_one_le (x : ℝ) (N : ℕ) : pn N x (1 : ℂ⟦X⟧) ≤ 1 := by
 theorem pn_pow_le {x : ℝ} (hx : 0 ≤ x) (N : ℕ) (f : ℂ⟦X⟧) (j : ℕ) :
     pn N x (f ^ j) ≤ pn N x f ^ j := by
   induction j with
-  | zero => simpa using pn_one_le x N
+  | zero => exact pn_one_le x N
   | succ j ih =>
     rw [pow_succ, pow_succ]
     exact (pn_mul_le hx N _ _).trans
@@ -285,7 +291,7 @@ theorem exists_prepared_tail {φ : ℂ⟦X⟧} {P : ℂ[X][X]} (hP : aeval φ P 
   have hexa : ∃ n, PowerSeries.coeff n g ≠ 0 := by
     by_contra h
     push Not at h
-    exact hD (PowerSeries.ext fun n => by simpa using h n)
+    exact hD (PowerSeries.ext fun n => h n)
   set a : ℕ := Nat.find hexa with ha_def
   have ha : PowerSeries.coeff a g ≠ 0 := Nat.find_spec hexa
   have hlt : ∀ i < a, PowerSeries.coeff i g = 0 := fun i hi => by

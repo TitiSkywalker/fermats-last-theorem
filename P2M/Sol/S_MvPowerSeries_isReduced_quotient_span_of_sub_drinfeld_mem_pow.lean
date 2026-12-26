@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_exists_powerSeries_subst_eq_zero_of_sub_drinfeld_mem_pow
-import Theorems.Thm_MvPowerSeries_exists_eq_X_sub_subst_mul_add_subst_of_constantCoeff_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_exists_powerSeries_subst_eq_zero_of_sub_drinfeld_mem_pow
+public import Theorems.Thm_MvPowerSeries_exists_eq_X_sub_subst_mul_add_subst_of_constantCoeff_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_isReduced_quotient_span_of_sub_drinfeld_mem_pow
 
 set_option autoImplicit false
@@ -103,10 +108,10 @@ lemma ker_ev_eq (φ : PowerSeries k) (hφ : PowerSeries.constantCoeff φ = 0) :
       congr 1
       funext s
       fin_cases s
-      · simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero]
+      · simp only [Fin.zero_eta, Matrix.cons_val_zero]
         symm
         exact MvPowerSeries.subst_X (hasSubst_const_X 0) ()
-      · simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero]
+      · simp only [Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero]
         rfl
     rw [hrem, hG] at hQ
     have h0 : PowerSeries.subst (X 0 : MvPowerSeries (Fin 2) k) (0 : PowerSeries k) = 0 := by
@@ -187,7 +192,7 @@ lemma order_finset_prod {ι : Type*} (s : Finset ι) (p : ι → MvPowerSeries (
   classical
   induction s using Finset.induction_on with
   | empty =>
-    simp only [Finset.prod_empty, Finset.sum_empty]
+    simp only [Finset.sum_empty]
     by_contra h
     rw [← ne_eq, MvPowerSeries.order_ne_zero_iff_constCoeff_eq_zero] at h
     simp at h
@@ -478,7 +483,7 @@ theorem solution
     rw [hc, MvPowerSeries.order_mul, hProd_order] at this
     have h2 : ((q + 1 : ℕ) : ℕ∞) + 1 ≤ ((q + 1 : ℕ) : ℕ∞) + c.order := add_le_add le_rfl h1
     rw [this] at h2
-    have h3 : ((q + 1 : ℕ) : ℕ∞) + 1 ≤ ((q + 1 : ℕ) : ℕ∞) + 0 := by simpa using h2
+    have h3 : ((q + 1 : ℕ) : ℕ∞) + 1 ≤ ((q + 1 : ℕ) : ℕ∞) + 0 := h2
     have h4 := (WithTop.add_le_add_iff_left (WithTop.natCast_ne_top (q + 1))).mp h3
     have h5 : (1 : ℕ∞) ≤ 0 := h4
     exact absurd h5 (by decide)

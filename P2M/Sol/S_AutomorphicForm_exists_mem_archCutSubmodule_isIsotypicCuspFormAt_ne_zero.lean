@@ -1,17 +1,17 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_rightConv_of_isUnitFactorizableAt_of_forall_isHeckeCosetEigenfunctionAt
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Topology.ContinuousMap.Algebra
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+public import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_rightConv_of_isUnitFactorizableAt_of_forall_isHeckeCosetEigenfunctionAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_mem_archCutSubmodule_isIsotypicCuspFormAt_ne_zero
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions IsDedekindDomain.HeightOneSpectrum.instSeparableSpaceAdicCompletionOfCountable_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.whittakerCoefficient_zero NumberField.StandardAddChar.ratArchLine_apply
@@ -46,7 +46,7 @@ private
 theorem entrySq_adjugate (m : Matrix (Fin 2) (Fin 2) K) : entrySq m.adjugate = entrySq m := by
   rw [Matrix.adjugate_fin_two]
   simp only [entrySq, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one, norm_neg]
+    Matrix.cons_val_fin_one, norm_neg]
   ring
 
 private
@@ -121,7 +121,7 @@ theorem sq_norm_entry_le (m : Matrix (Fin 2) (Fin 2) K) (i j : Fin 2) : ‖m i j
   have h01 := sq_nonneg ‖m 0 1‖
   have h10 := sq_nonneg ‖m 1 0‖
   have h11 := sq_nonneg ‖m 1 1‖
-  fin_cases i <;> fin_cases j <;> simp only [entrySq, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;> linarith
+  fin_cases i <;> fin_cases j <;> simp only [entrySq, Fin.zero_eta, Fin.mk_one] <;> linarith
 
 private
 theorem norm_entry_le_sqrt {m : Matrix (Fin 2) (Fin 2) K} {A : ℝ} (hm : entrySq m ≤ A) (i j : Fin 2) :
@@ -221,7 +221,7 @@ theorem contDiff_localBump_of {E 𝕂 : Type*} [NormedAddCommGroup E] [NormedSpa
     (hd : ContDiff ℝ (⊤ : ℕ∞) d) :
     ContDiff ℝ (⊤ : ℕ∞) fun x => localBump β₁ β₂ (Matrix.of ![![a x, b x], ![c x, d x]]) := by
   have hsq : ContDiff ℝ (⊤ : ℕ∞) fun x => entrySq (Matrix.of ![![a x, b x], ![c x, d x]]) := by
-    simp only [entrySq, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [entrySq, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one]
     exact ((ha.norm_sq (𝕜 := 𝕂)).add (hb.norm_sq (𝕜 := 𝕂))).add
       ((hc.norm_sq (𝕜 := 𝕂)).add (hd.norm_sq (𝕜 := 𝕂)))
@@ -332,7 +332,7 @@ private
 theorem mem_entryBall {r : ℝ} {m : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)}
     (h : ∀ (i j : Fin 2) (w : InfinitePlace F), ‖m i j w‖ ≤ r) : m ∈ entryBall F r :=
   Set.mem_univ_pi.mpr fun i => Set.mem_univ_pi.mpr fun j => Set.mem_univ_pi.mpr fun w => by
-    simpa [Metric.mem_closedBall, dist_zero_right] using h i j w
+    simpa [Metric.mem_closedBall] using h i j w
 
 omit [NumberField F] in
 private
@@ -362,12 +362,12 @@ theorem isCompact_boundedSet {A a : ℝ} (ha : 0 < a) : IsCompact (boundedSet F 
     · rintro ⟨g, hg, rfl⟩
       refine ⟨?_, ?_, fun w => ?_⟩
       · simp [Units.embedProduct_apply]
-      · simp [Units.embedProduct_apply]
+      · simp
       · simpa [Units.embedProduct_apply, compMat_coe] using hg w
     · rintro ⟨h₁, h₂, hw⟩
       refine ⟨⟨p.1, MulOpposite.unop p.2, h₁, h₂⟩, fun w => ?_, ?_⟩
       · simpa [← compMat_coe] using hw w
-      · simp [Units.embedProduct_apply]
+      · simp
   rw [himage]
   have hclosed : IsClosed C := by
     have h1 : IsClosed {p : M × Mᵐᵒᵖ | p.1 * MulOpposite.unop p.2 = 1} :=
@@ -392,7 +392,7 @@ theorem isCompact_boundedSet {A a : ℝ} (ha : 0 < a) : IsCompact (boundedSet F 
     refine ⟨mem_entryBall F fun i j w => ?_, MulOpposite.unop y, mem_entryBall F fun i j w => ?_,
       MulOpposite.op_unop y⟩
     · have := norm_entry_le_sqrt (hw w).1 i j
-      simpa [compMat, Matrix.map_apply] using this
+      simpa [compMat] using this
     · have hinv : compMat F w (MulOpposite.unop y) = (compMat F w x)⁻¹ := by
         have hmul : compMat F w x * compMat F w (MulOpposite.unop y) = 1 := by
           calc compMat F w x * compMat F w (MulOpposite.unop y)
@@ -429,7 +429,7 @@ variable {K : Type*} [NormedField K] in
 private
 theorem entrySq_of_sub_one (a b c d : K) :
     entrySq (Matrix.of ![![a, b], ![c, d]] - 1) = ‖a - 1‖ ^ 2 + ‖b‖ ^ 2 + (‖c‖ ^ 2 + ‖d - 1‖ ^ 2) := by
-  simp [entrySq, Matrix.one_fin_two]
+  simp [entrySq]
 
 private
 noncomputable def dispArch (g : GL (Fin 2) (InfiniteAdeleRing F)) : ℂ :=
@@ -722,7 +722,7 @@ private theorem wc_mem {N : Ideal (𝓞 F)} {w : HeightOneSpectrum (𝓞 F)} (hw
 private theorem comp_conj (w : HeightOneSpectrum (𝓞 F)) (h : GL (Fin 2) (AdeleRing (𝓞 F) F)) :
     finComponent (𝓞 F) F w (glFin (𝓞 F) F ((weyl (𝓞 F) F)⁻¹ * h * weyl (𝓞 F) F))
       = (wc F w)⁻¹ * finComponent (𝓞 F) F w (glFin (𝓞 F) F h) * wc F w := by
-  simp only [wc, map_mul, map_inv]
+  simp only [map_mul, map_inv]
 
 private theorem isOpen_setOf_isLocalLevelOne {N : Ideal (𝓞 F)} (hN : N ≠ ⊥) {X : Type*} [TopologicalSpace X]
     {φ : X → Matrix (Fin 2) (Fin 2) (v.adicCompletion F)} (hφ : Continuous φ) :
@@ -736,7 +736,7 @@ private theorem isOpen_setOf_isLocalLevelOne {N : Ideal (𝓞 F)} (hN : N ≠ �
         ((fun x => φ x 1 0) ⁻¹' {y | Valued.v y ≤ idealBound (𝓞 F) N v} ∩
           (fun x => φ x 1 1 - 1) ⁻¹' {y | Valued.v y ≤ idealBound (𝓞 F) N v}) := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage, SetLike.mem_coe]
+    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage]
     exact ⟨fun h => ⟨h.integral, h.lowerLeft, h.lowerRight⟩, fun h => ⟨h.1, h.2.1, h.2.2⟩⟩
   rw [hset]
   refine (isOpen_iInter_of_finite fun i => isOpen_iInter_of_finite fun j => hO.preimage (hφ.matrix_elem i j)).inter
@@ -861,7 +861,7 @@ private theorem mem_finiteLevelOne_iff_components {N : Ideal (𝓞 F)} (h : GL (
 private theorem mem_finPrincipal_iff_components {N : Ideal (𝓞 F)} (h : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F)) :
     h ∈ finPrincipal F N ↔ ∀ w : HeightOneSpectrum (𝓞 F), finComponent (𝓞 F) F w h ∈ localPrincipal F w N := by
   rw [mem_finPrincipal_iff, mem_finiteLevelOne_iff_components, mem_finiteLevelOne_iff_components]
-  simp only [map_mul, map_inv, ← wc_eq]
+  simp only [map_mul, map_inv]
   exact ⟨fun hh w => ⟨hh.1 w, hh.2 w⟩, fun hh => ⟨fun w => (hh w).1, fun w => (hh w).2⟩⟩
 
 private noncomputable def ff (N : Ideal (𝓞 F)) : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F) → ℂ :=
@@ -943,7 +943,7 @@ private theorem exists_notMem (SK : Finset (HeightOneSpectrum (𝓞 F))) :
     have h := hf p
     rw [hpq, hf q] at h
     have h' := Int.associated_iff_natAbs.mp (Ideal.span_singleton_eq_span_singleton.mp h)
-    exact Subtype.ext (by simpa using h'.symm)
+    exact Subtype.ext (h'.symm)
   haveI : Infinite (HeightOneSpectrum (𝓞 F)) := Infinite.of_injective f hinj
   exact Infinite.exists_notMem_finset SK
 
@@ -1418,8 +1418,7 @@ theorem shift_mem (w : InfinitePlace F) (B : Matrix (Fin 2) (Fin 2) w.Completion
                   (starRingEnd ℂ) (Completion.extensionEmbedding w ((1 : Matrix (Fin 2) (Fin 2) w.Completion) i j))) •
               (1 : AdelicGL2 (𝓞 F) F → ℂ))) := by
     funext y
-    simp only [entrySq, Matrix.sub_apply, Complex.ofReal_add, ofReal_norm_sub_sq, map_sub, Finset.sum_apply,
-      Fin.sum_univ_two, Pi.add_apply, Pi.smul_apply, Pi.one_apply, smul_eq_mul, mul_one, coordBar, coord]
+    simp only [entrySq, Matrix.sub_apply, Complex.ofReal_add, ofReal_norm_sub_sq, map_sub, Fin.sum_univ_two, Pi.add_apply, Pi.smul_apply, Pi.one_apply, smul_eq_mul, mul_one, coordBar, coord]
     ring
   rw [key]
   refine Submodule.sum_mem _ fun i _ => Submodule.sum_mem _ fun j _ => ?_
@@ -1684,7 +1683,7 @@ theorem exists_rightConv_ne_zero {u : AdelicGL2 (𝓞 F) F → ℂ} (hu : Contin
     rw [hrδ, mul_pow]
     ring
   have h3 : 0 < (R - δ / 2) ^ m * (ε * c - M * C₁ * r ^ m) := mul_pos (pow_pos hRδ2 m) (by linarith)
-  nlinarith [h1, h2, h3, hEbound, hnorm]
+  linarith [h1, h2, h3, hEbound, hnorm]
 
 end IsotypicArchCut.NonVanishing
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_mem_archCutSubmodule_isIsotypicCuspFormAt_ne_zero.IsotypicArchCut P2MW.S_AutomorphicForm_exists_mem_archCutSubmodule_isIsotypicCuspFormAt_ne_zero.IsotypicArchCut.KernelSpace"
@@ -1784,7 +1783,7 @@ private theorem weyl_mul_self : weyl (𝓞 F) F * weyl (𝓞 F) F = 1 :=
   Units.ext (by simp [weyl, Matrix.one_fin_two])
 
 private theorem wc_mul_self (w : HeightOneSpectrum (𝓞 F)) : wc F w * wc F w = 1 := by
-  simp only [wc, ← map_mul, weyl_mul_self, map_one]
+  simp only [← map_mul, weyl_mul_self, map_one]
 
 private theorem weyl_entry_mem (w : HeightOneSpectrum (𝓞 F)) (i j : Fin 2) :
     (wc F w : Matrix (Fin 2) (Fin 2) (w.adicCompletion F)) i j ∈ w.adicCompletionIntegers F := by
@@ -1803,7 +1802,7 @@ private theorem wc_mem {N : Ideal (𝓞 F)} {w : HeightOneSpectrum (𝓞 F)} (hw
 private theorem comp_conj (w : HeightOneSpectrum (𝓞 F)) (h : GL (Fin 2) (AdeleRing (𝓞 F) F)) :
     finComponent (𝓞 F) F w (glFin (𝓞 F) F ((weyl (𝓞 F) F)⁻¹ * h * weyl (𝓞 F) F))
       = (wc F w)⁻¹ * finComponent (𝓞 F) F w (glFin (𝓞 F) F h) * wc F w := by
-  simp only [wc, map_mul, map_inv]
+  simp only [map_mul, map_inv]
 
 private theorem mem_P_of_components {N : Ideal (𝓞 F)} {h : GL (Fin 2) (AdeleRing (𝓞 F) F)}
     (hU : h ∈ levelOne (𝓞 F) F N ⊓ finiteAdelicGL2Subgroup F)
@@ -2389,8 +2388,7 @@ private theorem main
   have hP2 : P = ((R : ℂ) • (1 : AdelicGL2 (𝓞 K) K → ℂ) - disp K) ^ m * F₀ K N' := by
     funext x
     rw [hPdef]
-    simp only [Pi.mul_apply, Pi.pow_apply, Pi.sub_apply, Pi.smul_apply, Pi.one_apply, smul_eq_mul, mul_one,
-      testFn, kernelFactor_apply, disp_eq_dispArch, F₀]
+    simp only [Pi.mul_apply, Pi.pow_apply, Pi.sub_apply, Pi.smul_apply, Pi.one_apply, smul_eq_mul, testFn, kernelFactor_apply, disp_eq_dispArch, F₀]
     ring
   have hne' : rightConv K u P x₀ ≠ 0 := by
     rw [hP1]
@@ -2450,6 +2448,5 @@ theorem solution
         (productionPinsOf K (⋃ x ∈ TK, (· * x) '' centreCutSiegelSet K cK uK d₁K d₂K)
           (fun N => principalLevel (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) (fun v => heckeGen (𝓞 K) K v)
           (adelicBox K)) ξ N' SK π u' ∧
-      u' ∈ archCutSubmodule K tys ∧ u' ≠ 0 := by
-  exact IsotypicArchCut.Main.main K cK uK d₁K d₂K TK hcK hd₁K hdK hcovK SK ξ N' hN' π u hu hu0
+      u' ∈ archCutSubmodule K tys ∧ u' ≠ 0 := IsotypicArchCut.Main.main K cK uK d₁K d₂K TK hcK hd₁K hdK hcovK SK ξ N' hN' π u hu hu0
 

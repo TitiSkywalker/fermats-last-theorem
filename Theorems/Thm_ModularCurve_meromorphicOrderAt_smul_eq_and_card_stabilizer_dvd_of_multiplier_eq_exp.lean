@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodLattice
-import P2M.Util
-import P2M.Sol.S_ModularCurve_meromorphicOrderAt_smul_eq_and_card_stabilizer_dvd_of_multiplier_eq_exp
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import P2M.Sol.S_ModularCurve_meromorphicOrderAt_smul_eq_and_card_stabilizer_dvd_of_multiplier_eq_exp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularCurve.Period.IsEquivariantPrimitive.periodHom_apply ModularCurve.Period.IsEquivariantPrimitive.period_one
 
 open UpperHalfPlane

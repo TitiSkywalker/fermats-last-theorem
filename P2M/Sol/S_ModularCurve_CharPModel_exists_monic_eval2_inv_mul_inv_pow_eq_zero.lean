@@ -1,9 +1,13 @@
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Polynomial.Monic
-import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.Algebra.BigOperators.Fin
-import P2M.Util
+module
+public import Mathlib.Algebra.Polynomial.Reverse
+public import Mathlib.Algebra.Polynomial.Monic
+public import Mathlib.Algebra.Polynomial.Bivariate
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_exists_monic_eval2_inv_mul_inv_pow_eq_zero
 
 open Polynomial
@@ -62,7 +66,7 @@ theorem exists_monic_eval₂_inv_mul_inv_pow_eq_zero {R K : Type*} [CommRing R] 
       · rw [show P.coeff n = 1 from hP.coeff_natDegree, natDegree_one]
         exact Nat.zero_le _
     have h1 : φ' (c i) = φ (P.coeff i) * x⁻¹ ^ (m * (n - i)) := by
-      simp only [hφ', hφ, coe_eval₂RingHom, c]
+      simp only [hφ', hφ, c]
       exact eval₂_reflect_inv f hx _ _ hdi
     rw [h1, hz, mul_pow, ← pow_mul]
     have hexp : m * (n - i) + m * i = m * n := by

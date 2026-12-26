@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_AdicCompletionGaloisAction
-import Definitions.Def_AdicCompletionRingFunctoriality
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AdicCompletionGaloisAction
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_isLocalRing_and_ringKrullDim_le_two_of_liesOver
 
 set_option autoImplicit false

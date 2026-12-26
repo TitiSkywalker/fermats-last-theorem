@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_IsSeparable_isReduced_and_isSeparable_and_finite_tensorProduct
 
 set_option autoImplicit false
@@ -59,7 +65,7 @@ theorem Ws44.SepBC.isSeparable_of_finite_of_isReduced_of_formallyUnramified
     refine ⟨n, ?_⟩
     have : aeval x P ^ n ∈ (⊥ : Ideal A).jacobson ^ n := Ideal.pow_mem_pow hjac n
     rw [hn] at this
-    simpa using this
+    exact this
   exact hPsep.of_dvd (minpoly.dvd E x hnil.eq_zero)
 
 theorem solution

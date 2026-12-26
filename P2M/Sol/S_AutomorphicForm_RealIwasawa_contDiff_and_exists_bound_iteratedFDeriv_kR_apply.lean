@@ -1,6 +1,12 @@
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib
-import P2M.Util
+module
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_RealIwasawa_contDiff_and_exists_bound_iteratedFDeriv_kR_apply
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem rot_zero : rot 0 = 1 := by
 theorem rot_add (s t : ℝ) : rot (s + t) = rot s * rot t := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rot, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_add, Real.sin_add] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Real.cos_add, Real.sin_add] <;> ring
 
 theorem rot_mul_rot_neg (θ : ℝ) : rot θ * rot (-θ) = 1 := by
   rw [← rot_add, add_neg_cancel, rot_zero]

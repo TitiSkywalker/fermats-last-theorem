@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_hasWhittakerMultOne_of_mem_gl3CyclicSubspace_of_isOpen
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_hasWhittakerMultOne_of_mem_gl3CyclicSubspace_of_isOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply LanglandsTunnell.CubicInduction.diagonal3_coe LanglandsTunnell.CubicInduction.halfModulus3_one LanglandsTunnell.CubicInduction.torusChar3_one
 
 set_option autoImplicit false

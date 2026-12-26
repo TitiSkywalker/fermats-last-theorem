@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_vanishingIdeal_closure_eq_branchIdeal
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem vanishingIdeal_closure_ideal_eq (U : X.affineOpens) (ξ : X) (hξ : ξ �
     rw [hU.fromSpec.isOpenEmbedding.isOpenMap.preimage_closure_eq_closure_preimage hU.fromSpec.continuous]
     congr 1
     ext q
-    simp only [Set.mem_preimage, Set.mem_singleton_iff]
+    simp only [Set.mem_singleton_iff]
     constructor
     · intro hq
       apply hU.fromSpec.isOpenEmbedding.injective

@@ -1,26 +1,23 @@
-import Mathlib.Algebra.Module.Projective
-import Mathlib.RingTheory.Nilpotent.Defs
-import Definitions.Def_AlgebraicGeometry_CoherentBaseChange
-import Mathlib.Algebra.Module.FinitePresentation
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.RankNullity
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.LinearAlgebra.TensorProduct.Pi
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.Support
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.RingTheory.LocalProperties.Projective
-import Mathlib.RingTheory.LocalProperties.Reduced
-import Mathlib.RingTheory.Localization.Integer
-import Mathlib.RingTheory.Localization.Ideal
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.RingTheory.Nilpotent.Lemmas
-import Mathlib.RingTheory.Noetherian.Basic
-import P2M.Util
+module
+public import Mathlib.Algebra.Module.Projective
+public import Mathlib.RingTheory.Nilpotent.Defs
+public import Definitions.Def_AlgebraicGeometry_CoherentBaseChange
+public import Mathlib.Algebra.Module.FinitePresentation
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.RingTheory.Support
+public import Mathlib.RingTheory.LocalRing.Module
+public import Mathlib.RingTheory.LocalProperties.Projective
+public import Mathlib.RingTheory.LocalProperties.Reduced
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CoherentBaseChange_TwoTermComplex_projective_ker_of_isReduced_of_fibreH0_const
 
 set_option autoImplicit false
@@ -87,7 +84,7 @@ theorem kerBaseChangeHomOf_bijective [Module.Projective R N] (d : M →ₗ[R] N)
       rwa [LinearMap.mem_ker, ← d.baseChange_eq_ltensor, ← LinearMap.mem_ker]
     obtain ⟨x, hx⟩ := (lTensor_exact A (LinearMap.exact_subtype_ker_map d) hd y).mp hyk
     refine ⟨x, Subtype.ext ?_⟩
-    simp only [kerBaseChangeHomOf_apply_coe, LinearMap.baseChange_eq_ltensor]
+    simp only [LinearMap.baseChange_eq_ltensor]
     exact hx
 
 theorem projective_ker_of_surjective_of_projective
@@ -252,7 +249,7 @@ theorem free_localizedModule_of_isReduced [IsReduced R] [Module.Finite R M] {e :
     refine IsLocalRing.span_eq_top_of_tmul_eq_basis (R := Rp) bv (b.map E.symm) ?_
     intro i
     rw [Module.Basis.map_apply, LinearEquiv.eq_symm_apply, hb i]
-    simp only [E, bv, f, LinearEquiv.trans_apply, TensorProduct.AlgebraTensorModule.congr_tmul,
+    simp only [E, bv, LinearEquiv.trans_apply, TensorProduct.AlgebraTensorModule.congr_tmul,
       LinearEquiv.refl_apply]
     have hsymm : ebc.symm (LocalizedModule.mkLinearMap S M (m i)) = (1 : Rp) ⊗ₜ[R] m i := by
       rw [LinearEquiv.symm_apply_eq, IsBaseChange.equiv_tmul, one_smul]
@@ -269,7 +266,7 @@ theorem free_localizedModule_of_isReduced [IsReduced R] [Module.Finite R M] {e :
         rw [hr j, smul_assoc]
       rw [hc, smul_zero] at this
       rw [map_sum]
-      simpa only [bv, map_smul, algebraMap_smul] using this
+      simpa only [map_smul, algebraMap_smul] using this
     obtain ⟨t, ht⟩ := (IsLocalizedModule.eq_zero_iff S f).mp hrel
     have hx : Fintype.linearCombination R m (fun j => (t : R) * r j) = 0 := by
       rw [Fintype.linearCombination_apply]
@@ -403,7 +400,7 @@ private theorem _root_.CoherentBaseChange.TwoTermComplex.exists_retraction_range
   rintro ⟨x, hx⟩
   apply Subtype.ext
   have hx0 : (LinearMap.range G.d).mkQ x = 0 := (Submodule.Quotient.mk_eq_zero _).mpr hx
-  simp [r, LinearMap.codRestrict_apply, hx0]
+  simp [r, hx0]
 
 p2m_export "CoherentBaseChange.TwoTermComplex" "exists_retraction_range"
 

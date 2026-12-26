@@ -1,20 +1,20 @@
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Dual.Defs
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Quotient.Pi
-import Mathlib.Algebra.Module.Projective
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.RingTheory.Length
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.Quotient.Pi
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_length_quotient_torsionBySet_sup_eq_add_of_map_torsionBySet_eq
 
 set_option autoImplicit false
@@ -62,7 +62,7 @@ theorem length_quotient_smul_top (F : Type*) [AddCommGroup F] [Module 𝒪 F] [M
     _ = ∑ _i : Fin n, Module.length 𝒪 (𝒪 ⧸ Ideal.span ({c} : Set 𝒪)) :=
         Module.length_pi_of_fintype 𝒪 _
     _ = (n : ℕ∞) * Module.length 𝒪 (𝒪 ⧸ Ideal.span ({c} : Set 𝒪)) := by
-        simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+        simp [Finset.sum_const, Fintype.card_fin, nsmul_eq_mul]
 
 end PID
 
@@ -118,7 +118,7 @@ theorem range_gram_eq_map :
         ((Submodule.torsionBySet T M ↑(RingHom.ker πT)).subtype.restrictScalars 𝒪)) =
       ((Submodule.torsionBySet T M ↑(RingHom.ker πT)).restrictScalars 𝒪).map (Φ πT B) := by
   ext f
-  simp only [LinearMap.mem_range, Submodule.mem_map, Submodule.restrictScalars_mem]
+  simp only [Submodule.mem_map, Submodule.restrictScalars_mem]
   constructor
   · rintro ⟨y, rfl⟩
     exact ⟨y, y.2, by ext x; rfl⟩
@@ -220,7 +220,7 @@ theorem exists_retraction :
     rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at this
     exact this
   refine ⟨{ toFun := fun m => ⟨m - s (N₀.mkQ m), hmem m⟩
-            map_add' := fun m m' => by ext; simp [map_add]; abel
+            map_add' := fun m m' => by ext; simp; abel
             map_smul' := fun c m => by ext; simp [map_smul, smul_sub] }, fun x => ?_⟩
   ext
   have hx0 : N₀.mkQ (x : M) = 0 := by
@@ -323,7 +323,7 @@ theorem map_dualMap_range_gram :
         ((Submodule.torsionBySet T M ↑(RingHom.ker πT)).subtype.restrictScalars 𝒪)) := by
   set e := eRes πT πT' i j Δ hji hΔ h℘ with he
   ext f
-  simp only [Submodule.mem_map, LinearMap.mem_range]
+  simp only [LinearMap.mem_range]
   constructor
   · rintro ⟨f', ⟨y', rfl⟩, rfl⟩
     obtain ⟨y, rfl⟩ := e.surjective y'

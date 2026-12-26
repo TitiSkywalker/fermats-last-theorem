@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Set_ncard_pairing_annihilator_mul_ncard_eq_ncard_mul_ncard_radical
 
 set_option autoImplicit false
@@ -58,7 +64,7 @@ theorem solution
     rw [← Set.ncard_coe_finset]
     congr 1
     ext a
-    simp only [Set.mem_setOf_eq, Finset.coe_filter, memA]
+    simp only [Finset.coe_filter, memA]
   have hXc : Set.ncard X' = sX.card := by rw [hsX, Set.ncard_eq_toFinset_card X' hX']
   have hAc : Set.ncard A = sA.card := by rw [hsA, Set.ncard_eq_toFinset_card A hA]
   have hrow : ∀ a ∈ sA, ∑ x ∈ sX, B a x = if (∀ y ∈ X', B a y = 1) then (sX.card : L) else 0 := by

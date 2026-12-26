@@ -1,14 +1,16 @@
-import Definitions.Def_NumberField_IsSplitPrime
-import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.NumberTheory.NumberField.DedekindZeta
-import Mathlib.GroupTheory.FiniteAbelian.Duality
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Theorems.Thm_NumberField_tsum_split_degOne_le
-import Mathlib.NumberTheory.NumberField.ClassNumber
-import Theorems.Thm_NumberField_exists_isBigO_card_absNorm_le_mk_eq_sub
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IsSplitPrime
+public import Mathlib.NumberTheory.NumberField.DedekindZeta
+public import Mathlib.GroupTheory.FiniteAbelian.Duality
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Theorems.Thm_NumberField_tsum_split_degOne_le
+public import Theorems.Thm_NumberField_exists_isBigO_card_absNorm_le_mk_eq_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_classGroup_eq_closure_nonSplit_degOne
 
 set_option autoImplicit false
@@ -119,8 +121,7 @@ private lemma tsum_memSupp_mul_ennreal {T S : Set (Ideal R)} (hd : Disjoint T S)
     _ = ∑' I : {I : Ideal R // MemSupp T I}, ∑' J : {J : Ideal R // MemSupp S J},
           f I.1 * f J.1 := ENNReal.tsum_prod'
     _ = ∑' I : {I : Ideal R // MemSupp T I}, f I.1 *
-          ∑' J : {J : Ideal R // MemSupp S J}, f J.1 := by
-          exact tsum_congr fun I => ENNReal.tsum_mul_left
+          ∑' J : {J : Ideal R // MemSupp S J}, f J.1 := tsum_congr fun I => ENNReal.tsum_mul_left
     _ = _ := ENNReal.tsum_mul_right
 
 private lemma tsum_memSupp_mul_complex {T S : Set (Ideal R)} (hd : Disjoint T S)
@@ -224,7 +225,7 @@ private lemma tsum_memSupp_peel_complex (W : Ideal R → ℂ)
     have hmul' : ∀ I J : Ideal R, MemSupp {v} I → MemSupp (S \ {v}) J →
         W (I * J) = W I * W J := fun I J hI hJ => hmul I J hI.1 hJ.1
     have hS1 : Summable fun I : {I : Ideal R // MemSupp {v} I} => ‖W I.1‖ :=
-      summable_norm_restrict (by simpa using Set.singleton_subset_iff.mpr hvS) hsum
+      summable_norm_restrict (Set.singleton_subset_iff.mpr hvS) hsum
     have hS2 : Summable fun I : {I : Ideal R // MemSupp (S \ {v}) I} => ‖W I.1‖ :=
       summable_norm_restrict Set.diff_subset hsum
     have hstep := tsum_memSupp_mul_complex (R := R) hdisj W hmul' hS1 hS2
@@ -281,7 +282,7 @@ private lemma tsum_memSupp_eq_iSup (S : Set (Ideal R)) (f : Ideal R → ℝ≥0�
         rw [Finset.sum_image ?_]
         · rw [← Finset.sum_attach u fun I => f I.1]
         · rintro ⟨⟨I, hI⟩, hIu⟩ - ⟨⟨J, hJ⟩, hJu⟩ - hIJ
-          simpa [Subtype.ext_iff] using hIJ
+          simpa using hIJ
     _ ≤ _ := ENNReal.sum_le_tsum _
 
 private lemma tsum_memSupp_peel_ennreal (f : Ideal R → ℝ≥0∞)
@@ -399,7 +400,7 @@ private lemma nsg_term_eq (s : ℝ) (n : ℕ) :
     LSeries.term (fun n ↦ (Nat.card {I : Ideal (𝓞 M) // absNorm I = n} : ℂ)) (s : ℂ) n =
       (nsgRTerm M s n : ℂ) := by
   rcases eq_or_ne n 0 with rfl | hn
-  · simp [LSeries.term_zero, nsgRTerm]
+  · simp [nsgRTerm]
   · rw [LSeries.term_of_ne_zero hn, nsgRTerm, if_neg hn, Complex.ofReal_div,
       Complex.ofReal_natCast, Complex.ofReal_cpow (Nat.cast_nonneg n), Complex.ofReal_natCast]
 
@@ -495,7 +496,7 @@ omit [NumberField M] in
 private lemma nsg_prod_injOn (S : Finset (Ideal (𝓞 M))) (hS : ∀ P ∈ S, P.IsMaximal) :
     Set.InjOn (fun T : Finset (Ideal (𝓞 M)) ↦ ∏ P ∈ T, P) (S.powerset : Set (Finset _)) := by
   intro T₁ h₁ T₂ h₂ h
-  simp only [Finset.coe_powerset, Set.mem_preimage, Set.mem_powerset_iff, Finset.coe_subset] at h₁ h₂
+  simp only [Finset.coe_powerset, Set.mem_preimage, Finset.coe_subset] at h₁ h₂
   ext Q
   constructor
   · intro hQ
@@ -533,7 +534,7 @@ private lemma nsg_sub_sq_le_log {x : ℝ} (hx : 0 ≤ x) : x - x ^ 2 ≤ Real.lo
   have h2 := Real.one_sub_inv_le_log_of_pos h1
   have key : (1 + x)⁻¹ ≤ 1 - x + x ^ 2 := by
     rw [inv_eq_one_div, div_le_iff₀ h1]
-    nlinarith [pow_nonneg hx 3]
+    linarith [pow_nonneg hx 3]
   linarith
 
 private lemma nsg_sum_primes_le_log (S : Finset (Ideal (𝓞 M))) (hS : ∀ P ∈ S, P.IsMaximal)
@@ -555,7 +556,7 @@ private lemma nsg_sum_primes_le_log (S : Finset (Ideal (𝓞 M))) (hS : ∀ P �
       (nsg_sum_absNorm_le_norm_zeta M one_lt_two S)
 
     rcases Nat.eq_zero_or_pos (absNorm P) with h0 | hpos
-    · simp [h0, Real.zero_rpow (by linarith : s ≠ 0), Real.zero_rpow (two_ne_zero)]
+    · simp [h0, Real.zero_rpow (by linarith : s ≠ 0)]
     · have hN : (1 : ℝ) ≤ (absNorm P : ℝ) := by exact_mod_cast hpos
       rw [← Real.rpow_natCast, ← Real.inv_rpow (by positivity), ← Real.rpow_mul (by positivity),
         Real.inv_rpow (by positivity)]
@@ -723,7 +724,7 @@ omit [NumberField M] [IsGalois K M] in
 
 private lemma nsg_mem_S1_iff (P : Ideal (𝓞 K)) :
     P ∈ nsgS1 K M ↔ P.IsMaximal ∧ (IsSplitPrime K M P ∨ ¬ (absNorm P).Prime) := by
-  simp only [nsgS1, nsgPrimes, nsgT1, Set.mem_diff, Set.mem_setOf_eq, not_and, not_not]
+  simp only [nsgS1, nsgT1, Set.mem_diff, Set.mem_setOf_eq, not_and, not_not]
   constructor
   · rintro ⟨hmax, h⟩
     refine ⟨hmax, ?_⟩
@@ -1083,7 +1084,7 @@ section CharGeneral
 variable {G : Type*} [CommGroup G] [Fintype G]
 
 private lemma nsg_sum_char_eq_zero (χ : G →* ℂ) (hχ : χ ≠ 1) : ∑ c, χ c = 0 := by
-  have hne : ¬ ∀ y, χ y = 1 := fun h ↦ hχ (MonoidHom.ext fun c ↦ by simpa using h c)
+  have hne : ¬ ∀ y, χ y = 1 := fun h ↦ hχ (MonoidHom.ext fun c ↦ h c)
   obtain ⟨y, hy⟩ := not_forall.mp hne
   have hS : ∑ c, χ c = χ y * ∑ c, χ c := by
     rw [Finset.mul_sum]
@@ -1115,7 +1116,7 @@ private lemma nsg_exists_char_of_ne_top (H : Subgroup G) (hH : H ≠ ⊤) :
   · intro h1
     apply hφ
     have := DFunLike.congr_fun h1 g
-    simp only [MonoidHom.coe_comp, Function.comp_apply, Units.coeHom_apply,
+    simp only [Function.comp_apply, Units.coeHom_apply,
       MonoidHom.one_apply] at this
     exact Units.val_eq_one.mp this
   · intro c hc
@@ -1326,7 +1327,7 @@ private theorem achi_partial_bigO (χ : ClassGroup (𝓞 K) →* ℂ)
           = {I : (Ideal (𝓞 K))⁰ | (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≤ (n : ℝ)
               ∧ ClassGroup.mk0 I = c} := by
       ext I
-      simp only [Finset.mem_filter, Set.mem_setOf_eq, nsg_mem_fibLe, Nat.cast_le]
+      simp only [Finset.mem_filter, nsg_mem_fibLe, Nat.cast_le]
     have hcard : ((nsgFibLe K n).filter (fun I => ClassGroup.mk0 I = c)).card
         = Nat.card {I : (Ideal (𝓞 K))⁰ //
             (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≤ (n : ℝ) ∧ ClassGroup.mk0 I = c} := by
@@ -1372,7 +1373,7 @@ private theorem nsg_LSeries_bounded_of_partial_bigO {f : ℕ → ℂ} {θ : ℝ}
     fun k => ‖Sf k‖) with hC₁
   have hCpos : 0 ≤ C₁ :=
     le_max_of_le_right (Finset.le_sup'_of_le _ (Finset.mem_range.mpr N₀.succ_pos)
-      (by simp [Sf]))
+      (by simp))
   have h_unif : ∀ n, 1 ≤ n → ‖Sf n‖ ≤ C₁ * (n : ℝ) ^ θ := by
     intro n hn
     rcases le_or_gt N₀ n with hle | hlt
@@ -1430,7 +1431,7 @@ private theorem nsg_LSeries_bounded_of_partial_bigO {f : ℕ → ℂ} {θ : ℝ}
         show ‖Sf ⌊t⌋₊ * (t : ℂ) ^ (-((s : ℂ) + 1))‖ ≤ C₁ * t ^ (θ - 2)
         rw [norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos (zero_lt_one.trans_le ht1)]
         have hre : (-((s : ℂ) + 1)).re = -(s + 1) := by
-          simp [Complex.add_re, Complex.neg_re, Complex.ofReal_re, Complex.one_re]
+          simp [Complex.add_re, Complex.neg_re, Complex.ofReal_re]
         rw [hre]
         calc ‖Sf ⌊t⌋₊‖ * t ^ (-(s + 1))
             ≤ (C₁ * (⌊t⌋₊ : ℝ) ^ θ) * t ^ (-(s + 1)) :=
@@ -1546,7 +1547,7 @@ private lemma nsgWc_mul (χ : ClassGroup (𝓞 K) →* ℂ) {I J : Ideal (𝓞 K
 
 private lemma nsgWr_one (s : ℝ) : nsgWr K s 1 = 1 := by
   unfold nsgWr
-  simp [Ideal.absNorm_top]
+  simp
 
 private lemma nsgWc_one (χ : ClassGroup (𝓞 K) →* ℂ) (s : ℝ) : nsgWc K χ s 1 = 1 := by
   unfold nsgWc nsgChi
@@ -1610,7 +1611,7 @@ private lemma nsg_one_sub_inv_le_exp {x : ℝ} (_ : 0 ≤ x) (h2 : x ≤ 1 / 2) 
     ring
   have hdiv : x / (1 - x) ≤ x + 2 * x ^ 2 := by
     rw [div_le_iff₀ h1x]
-    nlinarith [mul_nonneg (sq_nonneg x) (by linarith : (0:ℝ) ≤ 1 - 2 * x)]
+    linarith [mul_nonneg (sq_nonneg x) (by linarith : (0:ℝ) ≤ 1 - 2 * x)]
   calc (1 - x)⁻¹ = x / (1 - x) + 1 := by rw [hkey]; ring
     _ ≤ Real.exp (x / (1 - x)) := Real.add_one_le_exp _
     _ ≤ Real.exp (x + 2 * x ^ 2) := Real.exp_le_exp.mpr hdiv
@@ -1638,7 +1639,7 @@ private lemma nsg_summable_subset {S : Set (Ideal (𝓞 K))} (hS : S ⊆ nsgPrim
   have hinj : Function.Injective
       (fun v : S => (⟨v.1, nsg_maximal_ne_bot K (hS v.2)⟩ : {I : Ideal (𝓞 K) // I ≠ 0})) := by
     rintro ⟨v, hv⟩ ⟨w, hw⟩ h
-    simpa [Subtype.ext_iff] using h
+    simpa using h
   have := hmaster.comp_injective hinj
   simpa only [Function.comp_def] using this
 
@@ -1656,7 +1657,7 @@ private lemma nsg_sum_le_tail {S : Set (Ideal (𝓞 K))} (hS : S ⊆ nsgPrimes K
   have hinj : ∀ v ∈ F.attach, ∀ w ∈ F.attach,
       (⟨v.1, hF v.2⟩ : S) = ⟨w.1, hF w.2⟩ → v = w := by
     rintro ⟨v, hv⟩ - ⟨w, hw⟩ - h
-    simpa [Subtype.ext_iff] using h
+    simpa using h
   calc ∑ v ∈ F, g v
       = ∑ w ∈ F', g w.1 := by
         rw [Finset.sum_image hinj, ← Finset.sum_attach F g]
@@ -1676,7 +1677,7 @@ private lemma nsg_sum_le_master {F : Finset (Ideal (𝓞 K))} (hF : ∀ v ∈ F,
   have hinj : ∀ v ∈ F.attach, ∀ w ∈ F.attach,
       (⟨v.1, hF v.1 v.2⟩ : {I : Ideal (𝓞 K) // I ≠ 0}) = ⟨w.1, hF w.1 w.2⟩ → v = w := by
     rintro ⟨v, hv⟩ - ⟨w, hw⟩ - h
-    simpa [Subtype.ext_iff] using h
+    simpa using h
   calc ∑ v ∈ F, g v
       = ∑ w ∈ F', g w.1 := by
         rw [Finset.sum_image hinj, ← Finset.sum_attach F g]
@@ -1894,7 +1895,7 @@ private lemma nsg_summable_wc_norm (χ : ClassGroup (𝓞 K) →* ℂ)
       (fun B : {B : Ideal (𝓞 K) // MemSupp S B} =>
         (⟨B.1, B.2.1⟩ : {I : Ideal (𝓞 K) // I ≠ 0})) := by
     rintro ⟨B, hB⟩ ⟨C, hC⟩ h
-    simpa [Subtype.ext_iff] using h
+    simpa using h
   have hbig : Summable fun B : {B : Ideal (𝓞 K) // MemSupp S B} => nsgWr K s B.1 := by
     have := hmaster.comp_injective hinj
     simpa only [Function.comp_def] using this
@@ -1996,7 +1997,7 @@ private lemma nsg_mk0_mem_closure_of_multiset (m : Multiset (Ideal (𝓞 K)))
         ⟨P, mem_nonZeroDivisors_of_ne_zero hP0⟩ *
           ⟨m.prod, mem_nonZeroDivisors_of_ne_zero hm0⟩ := by
       ext
-      simp [Multiset.prod_cons]
+      simp
     rw [hsplit, _root_.map_mul]
     refine Subgroup.mul_mem _ (Subgroup.subset_closure ?_)
       (ih (fun Q hQ => hm Q (Multiset.mem_cons_of_mem hQ)) hm0)
@@ -2113,7 +2114,7 @@ private lemma nsg_B_lower (χ : ClassGroup (𝓞 K) →* ℂ) (hnorm : ∀ c, �
   set F : Finset (Ideal (𝓞 K)) := u.image Subtype.val with hF
   have hFS1 : ↑F ⊆ nsgS1 K M := by
     intro P hP
-    simp only [hF, Finset.coe_image, Set.mem_image, Finset.mem_coe] at hP
+    simp only [hF, Finset.coe_image, Set.mem_image] at hP
     obtain ⟨w, _, rfl⟩ := hP
     exact w.2
 
@@ -2134,7 +2135,7 @@ private lemma nsg_B_lower (χ : ClassGroup (𝓞 K) →* ℂ) (hnorm : ∀ c, �
         (fun A : {A : Ideal (𝓞 K) // MemSupp S A} =>
           (⟨A.1, A.2.1⟩ : {I : Ideal (𝓞 K) // I ≠ 0})) := by
       rintro ⟨A, hA⟩ ⟨B, hB⟩ h
-      simpa [Subtype.ext_iff] using h
+      simpa using h
     exact ((nsg_summable_master K hs1').comp_injective hinj).congr fun A => rfl
 
   have hSprime : ∀ v ∈ nsgS1 K M, Prime v :=
@@ -2168,7 +2169,7 @@ private lemma nsg_B_lower (χ : ClassGroup (𝓞 K) →* ℂ) (hnorm : ∀ c, �
       have hsum_iten : Summable fun A : {A : Ideal (𝓞 K) //
           MemSupp (nsgS1 K M \ ↑F) A} => ‖ite (A = e1) 0 (nsgWc K χ s A.1)‖ := by
         refine Summable.of_nonneg_of_le (fun A => norm_nonneg _) (fun A => ?_) hsumCn
-        by_cases h : A = e1 <;> simp [h, norm_nonneg]
+        by_cases h : A = e1 <;> simp [h]
       refine le_trans (norm_tsum_le_tsum_norm hsum_iten) ?_
       have hsum_iter : Summable fun A : {A : Ideal (𝓞 K) //
           MemSupp (nsgS1 K M \ ↑F) A} => ite (A = e1) 0 (nsgWr K s A.1) := by

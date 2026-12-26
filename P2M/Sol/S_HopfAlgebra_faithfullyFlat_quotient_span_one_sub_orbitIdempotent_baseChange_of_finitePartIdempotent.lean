@@ -1,11 +1,15 @@
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_span_one_sub_of_finitePartIdempotent
-import Theorems.Thm_BialgHom_exists_comp_eq_comp_of_surjective_of_ker_le
-import Theorems.Thm_HopfAlgebra_map_hopfKer_eq_hopfKer_of_finitePartIdempotent
-import Theorems.Thm_HopfAlgebra_faithfullyFlat_hopfKer_of_surjective_of_isPrincipalIdealRing_of_moduleFinite
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import Theorems.Thm_Module_Flat_of_module_fractionRing_of_isReduced_baseChange
-import P2M.Util
+module
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_span_one_sub_of_finitePartIdempotent
+public import Theorems.Thm_BialgHom_exists_comp_eq_comp_of_surjective_of_ker_le
+public import Theorems.Thm_HopfAlgebra_map_hopfKer_eq_hopfKer_of_finitePartIdempotent
+public import Theorems.Thm_HopfAlgebra_faithfullyFlat_hopfKer_of_surjective_of_isPrincipalIdealRing_of_moduleFinite
+public import Theorems.Thm_Module_Flat_of_module_fractionRing_of_isReduced_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_faithfullyFlat_quotient_span_one_sub_orbitIdempotent_baseChange_of_finitePartIdempotent
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul
@@ -13,6 +17,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 
@@ -248,7 +253,7 @@ theorem faithfullyFlat_baseChange_of_corner
 
   let Λ : ((B ⧸ Ideal.span {1 - fB}) ⊗[B] H) →ₐ[(B ⧸ Ideal.span {1 - fB})] Hf := Algebra.TensorProduct.lift (Algebra.ofId (B ⧸ Ideal.span {1 - fB}) Hf) π (fun _ _ => Commute.all _ _)
   have hΛ : ∀ (q : (B ⧸ Ideal.span {1 - fB})) (h : H), Λ (q ⊗ₜ[B] h) = algebraMap (B ⧸ Ideal.span {1 - fB}) Hf q * π h := fun q h => by
-    simp only [Λ, Algebra.TensorProduct.lift_tmul]; rfl
+    simp only [Λ]; rfl
   have hΛ1 : ∀ h : H, Λ ((1 : (B ⧸ Ideal.span {1 - fB})) ⊗ₜ[B] h) = π h := fun h => by rw [hΛ, map_one, one_mul]
   have hΛsurj : Function.Surjective Λ := fun y => by
     obtain ⟨h, rfl⟩ := hπ y
@@ -350,7 +355,7 @@ theorem solution
     BialgHom.exists_comp_eq_comp_of_surjective_of_ker_le πf' πf hπf qc hkerle
   have hcomm : ∀ x : H, qcf (πf x) = πf' (qc x) := fun x => by
     have := congrArg (fun g : H →ₐc[R] Hf' => g x) hqcf
-    simpa using this
+    exact this
   have hqcf_surj : Function.Surjective qcf := hqcfsurj hπf' hqc
 
   have hQS := HopfAlgebra.map_hopfKer_eq_hopfKer_of_finitePartIdempotent R K H H' qc hqc e he hfin hgen e' he' hfin'
@@ -456,7 +461,7 @@ theorem solution
     obtain ⟨φ'R, hφ'R, -⟩ := huniv T (φ.restrictScalars R) hφe
     have hφ'Rπ : ∀ h : H, φ'R (πf h) = φ h := fun h => by
       have := congrArg (fun g : H →ₐ[R] T => g h) hφ'R
-      simpa using this
+      exact this
     refine ⟨{ (φ'R : Hf →+* T) with commutes' := fun b => ?_ }, ?_⟩
     · change φ'R (πf (b : H)) = algebraMap ↥B T b
       rw [hφ'Rπ]

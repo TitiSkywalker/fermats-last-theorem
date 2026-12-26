@@ -1,8 +1,14 @@
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Complex.Basic
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
-import P2M.Sol.S_ModularForm_coeffHecke_eigenvalue_eq_apply_of_apply_one_eq_one
+module
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Complex.Basic
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_coeffHecke_eigenvalue_eq_apply_of_apply_one_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularForm.coeffHecke_eigenvalue_eq_apply_of_apply_one_eq_one (k : ℤ) (N : ℕ) (a c : ℕ → ℂ)
     (hT : ∀ p : ℕ, p.Prime → ¬ p ∣ N → ∀ n : ℕ, ModularForm.coeffHeckeT k p a n = c p * a n)

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_HopfAlgebra_antipode_antipode
-import Theorems.Thm_Coalgebra_exists_finiteDimensional_le_comul_mem_span
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Theorems.Thm_HopfAlgebra_antipode_antipode
+public import Theorems.Thm_Coalgebra_exists_finiteDimensional_le_comul_mem_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_fg_subalgebra_comul_mem_antipode_mem_of_finset_subset
 
 set_option autoImplicit false

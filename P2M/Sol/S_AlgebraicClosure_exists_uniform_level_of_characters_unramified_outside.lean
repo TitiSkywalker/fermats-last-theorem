@@ -1,26 +1,19 @@
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.FieldTheory.KummerExtension
-import Mathlib.RingTheory.DedekindDomain.SelmerGroup
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.Ideal.NatInt
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.GroupTheory.Index
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.Algebra.NoZeroSMulDivisors.Basic
-import Mathlib.NumberTheory.NumberField.ClassNumber
-import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-import Theorems.Thm_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_fixing_ne_of_not_dvd_valuation
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Ramification
+public import Mathlib.FieldTheory.KummerExtension
+public import Mathlib.RingTheory.DedekindDomain.SelmerGroup
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+public import Mathlib.RingTheory.Ideal.NatInt
+public import Mathlib.NumberTheory.NumberField.ClassNumber
+public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+public import Theorems.Thm_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_fixing_ne_of_not_dvd_valuation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicClosure_exists_uniform_level_of_characters_unramified_outside
 
 set_option autoImplicit false
@@ -88,7 +81,7 @@ theorem exists_nat_prime_mem (K : IntermediateField ℚ ℚ̄) [NumberField K]
   have hmem : ((q : ℤ)) ∈ Ideal.comap (algebraMap ℤ (𝓞 K)) v.asIdeal := by
     rw [hspan]; exact Ideal.mem_span_singleton_self _
   rw [Ideal.mem_comap] at hmem
-  simpa using hmem
+  exact hmem
 
 theorem finite_liesOver (K : IntermediateField ℚ ℚ̄) [NumberField K] (S : Finset ℕ) :
     {v : HeightOneSpectrum (𝓞 K) | ∃ q ∈ S, q.Prime ∧ (q : 𝓞 K) ∈ v.asIdeal}.Finite := by
@@ -327,7 +320,7 @@ theorem exists_uniform_level_of_characters
       (fun g => Multiplicative.ofAdd
         (χ ((K.fixingSubgroupEquiv.symm g : K.fixingSubgroup) : ℚ̄ ≃ₐ[ℚ] ℚ̄))) (by
       intro a b
-      simp only [map_mul, Subgroup.coe_mul, ← ofAdd_add]
+      simp only [Subgroup.coe_mul, ← ofAdd_add]
       exact congrArg Multiplicative.ofAdd
         (hhom _ _
           (IntermediateField.fixingSubgroup_le hL'K (K.fixingSubgroupEquiv.symm a).2)

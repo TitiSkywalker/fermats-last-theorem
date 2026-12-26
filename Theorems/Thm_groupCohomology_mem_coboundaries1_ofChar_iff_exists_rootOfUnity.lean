@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_DualSelmer_ExtConditions
-import P2M.Util
-import P2M.Sol.S_groupCohomology_mem_coboundaries1_ofChar_iff_exists_rootOfUnity
+module
+public import Mathlib
+public import Definitions.Def_DualSelmer_ExtConditions
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_mem_coboundaries1_ofChar_iff_exists_rootOfUnity
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 universe u

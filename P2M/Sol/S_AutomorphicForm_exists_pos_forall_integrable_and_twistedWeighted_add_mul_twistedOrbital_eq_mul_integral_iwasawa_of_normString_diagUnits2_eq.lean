@@ -1,13 +1,16 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_integral_semiLocalHaar_eq_mul_integral_integral_setIntegral_iwasawa
-import Theorems.Thm_AutomorphicForm_exists_forall_lintegral_semiLocalHaar_eq_mul_lintegral_torus_unipotentGL2_setLIntegral_semiLocalIntegralSet
-import Theorems.Thm_AutomorphicForm_semiLocalWeight_diagUnits2_mul_mul_eq_of_mem_semiLocalIntegralSet
-import Theorems.Thm_AutomorphicForm_lintegral_norm_inv_mul_torusSection_mul_eq_of_forall_mul_eq
-import Theorems.Thm_AutomorphicForm_inv_mul_diagUnits2_mul_sigmaGL_of_diagUnits2_mul_unipotentGL2_mul
-import Theorems.Thm_AutomorphicForm_IsTwistedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_integral_semiLocalHaar_eq_mul_integral_integral_setIntegral_iwasawa
+public import Theorems.Thm_AutomorphicForm_semiLocalWeight_diagUnits2_mul_mul_eq_of_mem_semiLocalIntegralSet
+public import Theorems.Thm_AutomorphicForm_lintegral_norm_inv_mul_torusSection_mul_eq_of_forall_mul_eq
+public import Theorems.Thm_AutomorphicForm_inv_mul_diagUnits2_mul_sigmaGL_of_diagUnits2_mul_unipotentGL2_mul
+public import Theorems.Thm_AutomorphicForm_IsTwistedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_pos_forall_integrable_and_twistedWeighted_add_mul_twistedOrbital_eq_mul_integral_iwasawa_of_normString_diagUnits2_eq
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed
@@ -79,11 +82,11 @@ theorem diag_comm {x y : GL (Fin 2) R} (hx : IsDiag x) (hy : IsDiag y) : x * y =
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j
-  · simp only [Fin.zero_eta, Fin.isValue, val_mul_apply, hx.1, hy.1, hx.2, hy.2, mul_zero, zero_mul, add_zero]
+  · simp only [Fin.zero_eta, Fin.isValue, val_mul_apply, hx.1, hy.1, hx.2, hy.2, zero_mul, add_zero]
     exact mul_comm _ _
-  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, val_mul_apply, hx.1, hy.1, mul_zero, zero_mul, add_zero]
+  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, val_mul_apply, hx.1, hy.1, mul_zero, zero_mul]
   · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, val_mul_apply, hx.2, hy.2, mul_zero, zero_mul, add_zero]
-  · simp only [Fin.isValue, Fin.mk_one, val_mul_apply, hx.1, hy.1, hx.2, hy.2, mul_zero, zero_mul, zero_add]
+  · simp only [Fin.isValue, Fin.mk_one, val_mul_apply, hx.1, hy.1, hx.2, mul_zero, zero_mul, zero_add]
     exact mul_comm _ _
 
 theorem isUnit_diag_entries {x : GL (Fin 2) R} (hx : IsDiag x) :
@@ -561,7 +564,7 @@ theorem lintegral_enorm_mul_lt_top (F : G → ℂ) (hFm : Measurable F) {C : ℝ
           refine lintegral_congr fun x => ?_
           have hF : F ((t : G)⁻¹ * x) = F x := by
             have := hFT t⁻¹ x
-            simpa using this
+            exact this
           rw [hF]
       _ = ∫⁻ t : T, ∫⁻ x, ‖F x‖ₑ * ENNReal.ofReal (w ((t : G) * x)) * U.indicator 1 x ∂μ ∂τ := by
           rw [← lintegral_inv_eq_self]
@@ -903,7 +906,7 @@ theorem measurable_uGL : Measurable (uGL : Q → G) := by
   · have : (goodTᶜ : Set Q).domRestrict (uGL : Q → G) = fun _ => 1 := by
       funext x
       have hx : ¬ IsUnit (tm (x : Q)).det := x.2
-      simp [Set.domRestrict_apply, uGL, hx]
+      simp [uGL, hx]
     rw [this]; exact measurable_const
 
 theorem measurable_nGL : Measurable (nGL : E → G) := continuous_nGL.measurable
@@ -939,7 +942,7 @@ theorem uGL_eq_diagUnits2 {a : Q} (ha : a ∈ goodT) :
   apply Units.ext
   rw [coe_uGL_of_mem ha, LanglandsTunnell.CubicInduction.coe_diagUnits2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [tm, IsUnit.unit_spec]
+  fin_cases i <;> fin_cases j <;> simp [tm]
 
 end A1extra
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_pos_forall_integrable_and_twistedWeighted_add_mul_twistedOrbital_eq_mul_integral_iwasawa_of_normString_diagUnits2_eq.A1TwIwasawa.C3 P2MW.S_AutomorphicForm_exists_pos_forall_integrable_and_twistedWeighted_add_mul_twistedOrbital_eq_mul_integral_iwasawa_of_normString_diagUnits2_eq.A1TwIwasawa"
@@ -1163,7 +1166,7 @@ theorem uGL_tQ {t : G} (ht : A1TwIwasawa.C3.IsDiag t) {p : Q} (hp : p ∈ goodT)
     coe_uGL_of_mem (show IsUnit (tm p).det from hp)]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [tm, tQ, Matrix.mul_apply, Fin.sum_univ_two, ht.1, ht.2]
+    simp [tm, tQ, Matrix.mul_apply, ht.1, ht.2]
 
 theorem ιK_tQ {t : G} (ht : A1TwIwasawa.C3.IsDiag t) {p : Q} (hp : p ∈ goodT) (y : E × G) :
     ιK ((tQ t p, y) : Q × (E × G)) = t * ιK (p, y) := by
@@ -1275,8 +1278,8 @@ theorem mainA [FiniteDimensional K L] [IsGalois K L]
     rw [e]
     exact (IsUnit.pow 2 (sub_ne_zero.2 hab').isUnit)
   obtain ⟨-, hTdiag, hregN⟩ := A1TwIwasawa.C3.lift_facts K L σ v (diagUnits2 a b) hreg
-    (by simp [LanglandsTunnell.CubicInduction.coe_diagUnits2])
-    (by simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]) (diagUnits2 α β) hN
+    (by simp)
+    (by simp) (diagUnits2 α β) hN
   have hTc : IsClosed ((AutomorphicForm.twistedCentralizer K L F σ (diagUnits2 α β) : Subgroup G) : Set G) :=
     A1TwIwasawa.C3.isClosed_twistedCentralizer K L F σ (diagUnits2 α β)
   have hcomm : ∀ s t : AutomorphicForm.twistedCentralizer K L F σ (diagUnits2 α β), s * t = t * s :=
@@ -1402,7 +1405,7 @@ theorem mainA [FiniteDimensional K L] [IsGalois K L]
         have e1 : Matrix.GeneralLinearGroup.mk'' _ h * AutomorphicForm.unipotentGL2 ξ * k = uGL p * nGL ξ * k := by
           rw [uGL_of_mem h]; rfl
         rw [e1, hΦchart hp ξ hk, enorm_mul, A1MT.enorm_real_of_nonneg (hs0 _)]
-        simp only [hw₁, Dr_of_mem hp, ιK_apply]
+        simp only [hw₁, Dr_of_mem hp]
         rw [A1MT.ofReal_mul_nonneg _ (hs0 _)]
         ring
       · have h : ¬ IsUnit (!![p.1, 0; 0, p.2] : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)).det := hp
@@ -1517,7 +1520,7 @@ theorem mainA [FiniteDimensional K L] [IsGalois K L]
       have e1 : diagUnits2 h.1.unit h.2.unit * AutomorphicForm.unipotentGL2 ξ * k = uGL p * nGL ξ * k := by
         rw [uGL_eq_diagUnits2 hp]; rfl
       rw [e1, hΦchart hp ξ hk]
-      simp only [hw₁, Dr_of_mem hp, ιK_apply]
+      simp only [hw₁, Dr_of_mem hp]
       push_cast
       ring
     · have h : ¬ (IsUnit p.1 ∧ IsUnit p.2) := fun h => hp ((mem_goodT_iff p).2 h)
@@ -1625,5 +1628,4 @@ theorem solution
                     AutomorphicForm.sigmaGL K L (v.adicCompletion K) σ k)
                       ∂(AutomorphicForm.semiLocalHaar K L v)) *
                     ((AutomorphicForm.semiLocalWeight K L v (AutomorphicForm.unipotentGL2 ξ) + c : ℝ) : ℂ) ∂ν
-               else 0) ∂(ν.prod ν) := by
-  exact KcSemiLocalIwasawaHaar.mainA σ hgen ν φ hφ
+               else 0) ∂(ν.prod ν) := KcSemiLocalIwasawaHaar.mainA σ hgen ν φ hφ

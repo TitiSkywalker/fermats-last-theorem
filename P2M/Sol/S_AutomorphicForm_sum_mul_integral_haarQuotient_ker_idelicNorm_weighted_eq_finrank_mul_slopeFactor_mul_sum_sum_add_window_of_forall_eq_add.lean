@@ -1,8 +1,13 @@
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_NumberField_sum_integral_mul_eq_card_div_mul_integral_haarQuotient_ker_idelicNorm_of_forall_eq_zero_of_not_mem_range
-import P2M.Util
+module
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_NumberField_sum_integral_mul_eq_card_div_mul_integral_haarQuotient_ker_idelicNorm_of_forall_eq_zero_of_not_mem_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_sum_mul_integral_haarQuotient_ker_idelicNorm_weighted_eq_finrank_mul_slopeFactor_mul_sum_sum_add_window_of_forall_eq_add
 
 set_option autoImplicit false
@@ -126,7 +131,7 @@ theorem solution
         ((ξL ⟨(wq.out : (AdeleRing (𝓞 L) L)ˣ), Subgroup.mem_top _⟩ : ℂˣ) : ℂ) * JL t wq.out) =
         fun wq => (ℓ * ρ) * P wq + c' * Q wq := by
       funext wq
-      simp only [hP, hQ]
+      simp only [hP]
       rw [hwin t ht]
       ring
     have hJi := hJLi t ht

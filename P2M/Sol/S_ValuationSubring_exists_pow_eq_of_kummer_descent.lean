@@ -1,17 +1,15 @@
-import Mathlib.RingTheory.Henselian
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.RingTheory.Valuation.Integral
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.RingTheory.Valuation.Basic
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.RingTheory.Valuation.Integral
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.Algebra.Algebra.Rat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_pow_eq_of_kummer_descent
 
 set_option autoImplicit false
@@ -28,7 +26,7 @@ theorem isUnit_iff_inv_mem (P : ValuationSubring L) (y : P) (hy : (y : L) ≠ 0)
   · rintro ⟨u, hu⟩
     have h1 : ((u⁻¹ : Pˣ) : P) * y = 1 := by rw [← hu, Units.inv_mul]
     have h1' := congrArg ((↑) : P → L) h1
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h1'
+    simp only [MulMemClass.coe_mul] at h1'
     have h2 : (((u⁻¹ : Pˣ) : P) : L) = (y : L)⁻¹ := eq_inv_of_mul_eq_one_left h1'
     rw [← h2]; exact SetLike.coe_mem _
   · intro h
@@ -190,7 +188,7 @@ theorem hensel_of_stable [IsAlgClosed L] [IsGalois K L] (P : ValuationSubring L)
       have h3 : (⟨σ (b₁ : L), hσP⟩ : P) - ψ a₀ ∈ IsLocalRing.maximalIdeal P := by
         convert h2 using 1
         apply Subtype.ext
-        simp [hψ, map_sub]
+        simp [hψ]
       exact (Ideal.Quotient.eq.mpr h3)
     have hmemT : (⟨σ (b₁ : L), hσP⟩ : P) ∈ SP.filter (fun b => abar = π b) := by
       rw [Multiset.mem_filter]
@@ -277,7 +275,7 @@ theorem valuation_natCast_eq_one (P : ValuationSubring L) (q : ℕ)
     rw [Ideal.eq_top_iff_one, ← hab]
     exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ hm) (Ideal.mul_mem_left _ _ hq)
   have := (P.valuation_eq_one_iff _).mp hunit
-  simpa using this
+  exact this
 
 theorem valuation_intCast (P : ValuationSubring L) (q : ℕ) (hqp : q.Prime)
     (hq : ((q : ℕ) : P) ∈ IsLocalRing.maximalIdeal P) (z : ℤ) (hz : z ≠ 0) :
@@ -333,7 +331,7 @@ theorem exists_valuation_pow_eq [CharZero L] (P : ValuationSubring L) (q : ℕ) 
   let f : ℕ → L := fun i => (p.coeff i : L) * x ^ i
   have hsum : ∑ i ∈ p.support, f i = 0 := by
     rw [aeval_def, eval₂_eq_sum, Polynomial.sum_def] at hpx
-    simpa [f] using hpx
+    simpa using hpx
   have hs : p.support.Nonempty :=
     Finset.nonempty_of_ne_empty (by rwa [Ne, Polynomial.support_eq_empty])
   obtain ⟨j, hj, hjmax⟩ := Finset.exists_max_image p.support (fun i => v (f i)) hs
@@ -358,7 +356,7 @@ theorem exists_valuation_pow_eq [CharZero L] (P : ValuationSubring L) (q : ℕ) 
   obtain ⟨mj, hmj⟩ := valuation_ratCast P q hqp hq _ hcj
   rw [← hv] at hmi hmj
   have hvij' : v (q : L) ^ mi * v x ^ i = v (q : L) ^ mj * v x ^ j := by
-    simpa [f, map_mul, map_pow, hmi, hmj] using hvij
+    simpa [f, map_pow, hmi, hmj] using hvij
   rcases lt_or_gt_of_ne hij with h | h
   · exact key i j mi mj h hvij'
   · exact key j i mj mi h hvij'.symm
@@ -490,7 +488,7 @@ theorem exists_pow_eq [IsAlgClosed L] [IsGalois K L] [CharZero L] (P : Valuation
   refine ⟨b₀ * (w : K), ?_⟩
   have hwK : (w : K) ^ p = u := by
     have := congrArg ((↑) : R → K) hw
-    simpa using this
+    exact this
   rw [mul_pow, hwK, ← hau]
 
 end WCOTTameJd
@@ -504,5 +502,4 @@ theorem solution
     (hroot : ∀ k : ℕ, ∃ r : K, r ^ (p ^ k) = (q : K))
     (hres : ∀ u : P.comap (algebraMap K L), IsUnit u →
       ∃ z : P.comap (algebraMap K L), z ^ p - u ∈ IsLocalRing.maximalIdeal (P.comap (algebraMap K L)))
-    (a : K) (ha : a ≠ 0) : ∃ b : K, b ^ p = a := by
-  exact WCOTTameJd.exists_pow_eq P hstab p q hp hqp hpq hq halg hroot hres a ha
+    (a : K) (ha : a ≠ 0) : ∃ b : K, b ^ p = a := WCOTTameJd.exists_pow_eq P hstab p q hp hqp hpq hq halg hroot hres a ha

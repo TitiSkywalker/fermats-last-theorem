@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
-import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
+public import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_exists_sec_shift_twistGradedModule_equiv
 
 set_option autoImplicit false
@@ -50,21 +56,21 @@ theorem proj_basicOpen_awayMk (j : Fin (N + 1)) {d : ℕ}
     have hxj' : (MvPolynomial.X j : MvPolynomial (Fin (N + 1)) A) ∈ x.asHomogeneousIdeal.toIdeal.primeCompl := hxj
     have hgerm := congrArg (fun ψ => CommRingCat.Hom.hom ψ z)
       (ProjectiveSpectrum.Proj.awayToSection_germ 𝒜 (MvPolynomial.X j) x hxj)
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hgerm
+    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at hgerm
     erw [hgerm]
     haveI : IsLocalHom (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom := isLocalHom_of_isIso _
     refine (isUnit_map_iff (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom _).trans ?_
     rw [← HomogeneousLocalization.isUnit_iff_isUnit_val]
     have hval : (HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr hxj') z).val
         = Localization.mk g ⟨(MvPolynomial.X j : MvPolynomial (Fin (N + 1)) A) ^ d, pow_mem hxj' d⟩ := by
-      simp only [hz, HomogeneousLocalization.Away.mk, HomogeneousLocalization.mapId,
+      simp only [hz, HomogeneousLocalization.mapId,
         HomogeneousLocalization.map_mk, HomogeneousLocalization.val_mk]
       rfl
     rw [show Submonoid.powers_le.mpr hxj = Submonoid.powers_le.mpr hxj' from rfl, hval,
       Localization.mk_eq_mk', IsLocalization.AtPrime.isUnit_mk'_iff]
     exact Iff.rfl
   ext x
-  simp only [SetLike.mem_coe, Proj.basicOpen_mul, Proj.mem_basicOpen, Opens.mem_inf]
+  simp only [SetLike.mem_coe, Proj.basicOpen_mul, Opens.mem_inf]
   refine ⟨fun hx => ?_, fun ⟨hxj, hxg⟩ => ?_⟩
   · have hxj : x ∈ Proj.basicOpen 𝒜 (MvPolynomial.X j) := Scheme.basicOpen_le _ _ hx
     exact ⟨hxj, (hkey x hxj).mp ((Scheme.mem_basicOpen _ _ x hxj).mp hx)⟩
@@ -269,7 +275,7 @@ theorem twistMonMul_apply (b : Fin (N + 1) → ℕ) (f : (twistGradedModule φ �
       (ProjSpaceCech.GradedModule.monMul (twistGradedModule φ π) (∑ j ∈ s, Pi.single j (b j)) f) d i
         = (∏ j ∈ s, uTop φ i j ^ b j) * f (d - ∑ j ∈ s, (b j : ℤ)) i by
     have hb : (∑ j ∈ Finset.univ, Pi.single j (b j) : Fin (N + 1) → ℕ) = b := by
-      funext j; simp [Finset.sum_apply, Pi.single_apply]
+      funext j; simp [Pi.single_apply]
     simpa [hb] using h Finset.univ d
   intro s
   induction s using Finset.induction_on with
@@ -364,8 +370,8 @@ theorem PsiNum_eq_of_rel {x y : ProjSpaceCech.GradedModule.Frac ((twistGradedMod
 
   have key' := congrArg (fun t => restrictFun (Wop_le_top φ (I := I)) t * invProd φ I i₀ (c + x.denExp + y.denExp)) key
   simp only [map_mul] at key'
-  rw [restrictFun_prod_uTop φ (fun j hj => by simp [Pi.add_apply, hc j hj, y.hden j hj]),
-    restrictFun_prod_uTop φ (fun j hj => by simp [Pi.add_apply, hc j hj, x.hden j hj])] at key'
+  rw [restrictFun_prod_uTop φ (fun j hj => by simp [hc j hj, y.hden j hj]),
+    restrictFun_prod_uTop φ (fun j hj => by simp [hc j hj, x.hden j hj])] at key'
 
   have e1 : dirProd φ I i₀ (c + y.denExp) * invProd φ I i₀ (c + x.denExp + y.denExp) = invProd φ I i₀ x.denExp := by
     rw [show c + x.denExp + y.denExp = (c + y.denExp) + x.denExp by abel, invProd_add, ← mul_assoc, dirProd_mul_invProd, one_mul]
@@ -579,7 +585,7 @@ theorem stepB_restrict (e : ℕ) (g : ∀ i, Γ(X, (⊤ : X.Opens) ⊓ pullbackC
           * restrictFun (inf_le_right : ((⊤ : X.Opens) ⊓ pullbackChart φ i) ⊓ pullbackChart φ i₀ ≤ pullbackChart φ i₀) (frameUnit φ i₀ j)) ^ n := by
     intro j
     rw [map_pow, uTop, restrictFun_restrictFun, frameUnit_cocycle_of_le φ i i₀ j]
-  simp only [hcoc, mul_pow, Finset.prod_mul_distrib, Finset.prod_const, Finset.prod_pow]
+  simp only [hcoc, Finset.prod_mul_distrib, Finset.prod_const, Finset.prod_pow]
   ring
 
 theorem stepB (e : ℕ) (g : ∀ i, Γ(X, (⊤ : X.Opens) ⊓ pullbackChart φ i)) (hg : TwistCompat φ e ⊤ g) (n : ℕ)
@@ -803,7 +809,7 @@ theorem surj_step3a [IsAffineHom φ] (E : ℕ) (t : Γ(X, Vt φ i₀)) (F : ∀ 
     (inf_le_left : Ot φ i j ⊓ pullbackChart φ i₀ ≤ Ot φ i j) ?_ ?_
   · rw [show restrictFun (Ot_le_Vt φ i j) (uTop φ i i₀)
         = (X.presheaf.map (homOfLE (Ot_le_chart_left φ i j)).op).hom (frameUnit φ i i₀) from by
-          simp only [uTop, restrictFun_restrictFun],
+          simp only [restrictFun_restrictFun],
       Scheme.basicOpen_res, ← inf_pullbackChart_eq_basicOpen]
     exact le_inf inf_le_left (inf_le_right.trans inf_le_right)
   ·
@@ -839,9 +845,9 @@ theorem surj_step3b [IsAffineHom φ] (E : ℕ) (t : Γ(X, Vt φ i₀)) (F : ∀ 
 
   have hc := frameUnit_cocycle_of_le φ i j i₀ (Ot_le_chart_left φ i j) (Ot_le_chart_right φ i j)
   have hu : restrictFun (Ot_le_Vt_right φ i j) (uTop φ j i₀) = restrictFun (Ot_le_chart_right φ i j) (frameUnit φ j i₀) := by
-    simp only [uTop, restrictFun_restrictFun]
+    simp only [restrictFun_restrictFun]
   have hu' : restrictFun (Ot_le_Vt φ i j) (uTop φ i i₀) = restrictFun (Ot_le_chart_left φ i j) (frameUnit φ i i₀) := by
-    simp only [uTop, restrictFun_restrictFun]
+    simp only [restrictFun_restrictFun]
   rw [hu, hu', ← hc]
   ring
 
@@ -897,7 +903,7 @@ theorem PsiNum_surjective (h : Γ(X, Wop φ I i₀)) :
       = restrictFun (Ot_le_chart_left φ i i₀) (frameUnit φ i i₀) ^ (K + e₁) * restrictFun (Ot_le_Vt_right φ i i₀) t := by
     intro i
     have hKi : k i ≤ K := Finset.le_sup (f := k) (Finset.mem_univ i)
-    simp only [hFdef, map_mul, map_pow, hf i, uTop, restrictFun_restrictFun]
+    simp only [hFdef, map_mul, map_pow, hf i, restrictFun_restrictFun]
     rw [← mul_assoc, ← pow_add, show K - k i + (k i + e₁) = K + e₁ by omega]
   obtain ⟨R, hG⟩ := surj_step3b φ (K + e₁) t F hF
 
@@ -907,7 +913,7 @@ theorem PsiNum_surjective (h : Γ(X, Wop φ I i₀)) :
     simp [ha_def, hc₁, hj, show j ≠ i₀ from fun h => hj (h ▸ hi₀)]
   have hdeg : (∑ j, (a j : ℤ)) + m = ((R + (K + e₁) : ℕ) : ℤ) := by
     have h1 : (∑ j, (c₁ j : ℤ)) = n * I.card := by
-      simp only [hc₁, Nat.cast_ite, Nat.cast_zero, Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_const, nsmul_eq_mul]
+      simp only [hc₁, Nat.cast_ite, Nat.cast_zero, Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_const]
       ring
     have h2 : (∑ j, ((Pi.single i₀ (K + R) : Fin (N + 1) → ℕ) j : ℤ)) = K + R := by
       rw [Finset.sum_eq_single i₀ (fun j _ hj => by simp [Pi.single_apply, hj]) (fun h => absurd (Finset.mem_univ _) h)]
@@ -922,18 +928,18 @@ theorem PsiNum_surjective (h : Γ(X, Wop φ I i₀)) :
     · simp only [hnum_def, if_neg hd']
     · exfalso; rw [hdeg] at hd; omega
     · show TwistCompat φ _ ⊤ (num ((∑ j, (a j : ℤ)) + m))
-      simp only [hnum_def, if_pos rfl, hdeg, Int.toNat_natCast]
+      simp only [hnum_def, if_pos rfl, hdeg]
       exact hG
   refine ⟨⟨a, ha, num, hnum⟩, ?_⟩
 
   have hnum_at : num ((∑ j, (a j : ℤ)) + m) = fun i => uTop φ i i₀ ^ R * F i := by simp only [hnum_def, if_pos rfl]
   have hfi₀ : restrictFun (Wop_le_top φ (I := I)) (f i₀) = restrictFun (Wop_le_top φ) t := by
     have := congrArg (restrictFun (le_inf (Wop_le_top φ (I := I)) inf_le_right : Wop φ I i₀ ≤ Ot φ i₀ i₀)) (hf i₀)
-    simp only [map_mul, map_pow, restrictFun_restrictFun, frameUnit_self, map_one, one_pow, one_mul] at this
+    simp only [map_pow, restrictFun_restrictFun, frameUnit_self, map_one, one_pow, one_mul] at this
     exact this
   show restrictFun (Wop_le_top φ) (num ((∑ j, (a j : ℤ)) + m) i₀) * invProd φ I i₀ a = h
   rw [hnum_at]
-  simp only [hFdef, map_mul, map_pow, uTop, frameUnit_self, map_one, one_pow, one_mul]
+  simp only [hFdef, map_mul, uTop, frameUnit_self, map_one, one_pow, one_mul]
   rw [hfi₀, ht, ha_def, invProd_add, invProd_single_self φ hi₀, mul_one, restrictFun_frameProd_pow φ hi₀]
   calc dirProd φ I i₀ c₁ * h * invProd φ I i₀ c₁ = h * (dirProd φ I i₀ c₁ * invProd φ I i₀ c₁) := by ring
     _ = h := by rw [dirProd_mul_invProd, mul_one]

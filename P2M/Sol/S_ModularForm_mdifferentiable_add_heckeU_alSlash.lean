@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_mdifferentiable_add_heckeU_alSlash
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ def repMat (ℓ : ℕ) : Option (Fin ℓ) → Matrix (Fin 2) (Fin 2) ℤ
   rfl
 
 lemma det_repMat (ℓ : ℕ) (i : Option (Fin ℓ)) : (repMat ℓ i).det = (ℓ : ℤ) := by
-  cases i <;> simp [repMat, Matrix.det_fin_two_of]
+  cases i <;> simp [Matrix.det_fin_two_of]
 
 lemma repMat_unique {ℓ : ℕ} (hℓ : 1 < ℓ) {E : Matrix (Fin 2) (Fin 2) ℤ} {m m' : Option (Fin ℓ)}
     (h : repMat ℓ m' = E * repMat ℓ m) : m' = m := by
@@ -40,7 +46,7 @@ lemma repMat_unique {ℓ : ℕ} (hℓ : 1 < ℓ) {E : Matrix (Fin 2) (Fin 2) ℤ
 
       exfalso
       have h00 := congrFun (congrFun h 0) 0
-      simp [repMat, Matrix.mul_apply, Fin.sum_univ_two] at h00
+      simp [Matrix.mul_apply, Fin.sum_univ_two] at h00
       have hdvd : (ℓ : ℤ) ∣ 1 := ⟨E 0 0, by linarith⟩
       have := Int.le_of_dvd one_pos hdvd
       omega
@@ -51,7 +57,7 @@ lemma repMat_unique {ℓ : ℕ} (hℓ : 1 < ℓ) {E : Matrix (Fin 2) (Fin 2) ℤ
       exfalso
       have h10 := congrFun (congrFun h 1) 0
       have h11 := congrFun (congrFun h 1) 1
-      simp [repMat, Matrix.mul_apply, Fin.sum_univ_two] at h10 h11
+      simp [repMat, Matrix.mul_apply] at h10 h11
       rw [← h10, zero_mul, zero_add] at h11
       have hdvd : (ℓ : ℤ) ∣ 1 := ⟨E 1 1, by linear_combination h11⟩
       have := Int.le_of_dvd one_pos hdvd
@@ -60,7 +66,7 @@ lemma repMat_unique {ℓ : ℕ} (hℓ : 1 < ℓ) {E : Matrix (Fin 2) (Fin 2) ℤ
 
       have h00 := congrFun (congrFun h 0) 0
       have h01 := congrFun (congrFun h 0) 1
-      simp [repMat, Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
+      simp [repMat, Matrix.mul_apply] at h00 h01
 
       have hcast : ((j' : ℕ) : ZMod ℓ) = ((j : ℕ) : ZMod ℓ) := by
         have : ((j' : ℤ) : ZMod ℓ) = ((E 0 0 * (j : ℤ) + E 0 1 * (ℓ : ℤ) : ℤ) : ZMod ℓ) := by
@@ -130,7 +136,7 @@ lemma exists_cocycle {N : ℕ} {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓN : ¬ ℓ �
         show ((c' : ℤ) : ZMod N) = 0
         have hcopN : Nat.Coprime N ℓ := ((Nat.Prime.coprime_iff_not_dvd hℓ).mpr hℓN).symm
         have hcop : IsCoprime (N : ℤ) (ℓ : ℤ) := Int.isCoprime_iff_gcd_eq_one.mpr (by
-          simpa [Int.gcd_natCast_natCast] using hcopN)
+          simpa using hcopN)
         have hNc' : (N : ℤ) ∣ c' := by
           refine hcop.dvd_of_dvd_mul_left ?_
           rw [← hc']
@@ -393,7 +399,7 @@ private lemma isBoundedAt_finsetSum {ι : Type*} (s : Finset ι) {F : ι → ℍ
     IsBoundedAt c (∑ i ∈ s, F i) k := by
   classical
   induction s using Finset.cons_induction with
-  | empty => simpa using isBoundedAt_zero
+  | empty => exact isBoundedAt_zero
   | cons a s ha ih =>
     rw [Finset.sum_cons]
     exact (h a (Finset.mem_cons_self ..)).add (ih fun i hi => h i (Finset.mem_cons_of_mem hi))
@@ -403,7 +409,7 @@ private lemma isZeroAt_finsetSum {ι : Type*} (s : Finset ι) {F : ι → ℍ �
     IsZeroAt c (∑ i ∈ s, F i) k := by
   classical
   induction s using Finset.cons_induction with
-  | empty => simpa using isZeroAt_zero
+  | empty => exact isZeroAt_zero
   | cons a s ha ih =>
     rw [Finset.sum_cons]
     exact (h a (Finset.mem_cons_self ..)).add (ih fun i hi => h i (Finset.mem_cons_of_mem hi))
@@ -773,7 +779,7 @@ lemma heckeU_add (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ℓ ∣ N) (f g : Modul
       = ModularForm.heckeU ℓ hℓ hℓN f + ModularForm.heckeU ℓ hℓ hℓN g := by
   haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
   ext τ
-  simp only [heckeU_coe, ModularForm.coe_add, Pi.add_apply, heckeUSlashSum_add]
+  simp only [heckeU_coe, ModularForm.coe_add, heckeUSlashSum_add]
 
 lemma heckeU_smul (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ℓ ∣ N) (c : ℂ)
     (f : ModularForm (Gamma0 N) k) :
@@ -822,7 +828,7 @@ lemma heckeU_add (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ℓ ∣ N) (f g : CuspF
       = CuspForm.heckeU ℓ hℓ hℓN f + CuspForm.heckeU ℓ hℓ hℓN g := by
   haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
   ext τ
-  simp only [heckeU_coe, CuspForm.coe_add, Pi.add_apply, heckeUSlashSum_add]
+  simp only [heckeU_coe, CuspForm.coe_add, heckeUSlashSum_add]
 
 lemma heckeU_smul (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ℓ ∣ N) (c : ℂ) (f : CuspForm (Gamma0 N) k) :
     CuspForm.heckeU ℓ hℓ hℓN (c • f) = c • CuspForm.heckeU ℓ hℓ hℓN f := by
@@ -1150,7 +1156,7 @@ private lemma denom_scalarGL (hq : 0 < q) (z : ℂ) : denom (scalarGL q hq) z = 
   simp [UpperHalfPlane.denom, scalarGL_coe]
 
 private lemma num_scalarGL (hq : 0 < q) (z : ℂ) : num (scalarGL q hq) z = (q : ℝ) * z := by
-  simp [UpperHalfPlane.num, scalarGL_coe]
+  simp [UpperHalfPlane.num]
 
 private lemma det_scalarGL_pos (hq : 0 < q) : 0 < ((scalarGL q hq).det : ℝ) := by
   rw [val_det_scalarGL]
@@ -1194,7 +1200,7 @@ private lemma alGL_mul_alGL [NeZero M] :
 
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.natCast_apply]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.natCast_apply]
 
 theorem alSlash_alSlash (k : ℤ) [NeZero M] {f : ℍ → ℂ}
     (hf : ∀ γ ∈ ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)), f ∣[k] γ = f) :
@@ -1818,7 +1824,7 @@ theorem repGL_some_eq_heckeMatrix (ℓ : ℕ) [NeZero ℓ] (j : Fin ℓ) :
   apply Units.ext
   rw [repGL_coe, val_heckeMatrix (NeZero.ne ℓ)]
   ext a b
-  fin_cases a <;> fin_cases b <;> simp [repMat]
+  fin_cases a <;> fin_cases b <;> simp
 
 open _root_.ModularForm in
 theorem heckeUSlashSum_eq_heckeU (k : ℤ) (ℓ : ℕ) [NeZero ℓ] (f : ℍ → ℂ) :

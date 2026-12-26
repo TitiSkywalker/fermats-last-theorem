@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import P2M.Util
-import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_exists_hom_lift_nsmul_pow_of_isFormalCoordinates
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import P2M.Util
+public import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_exists_hom_lift_nsmul_pow_of_isFormalCoordinates
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ
 
 set_option autoImplicit false

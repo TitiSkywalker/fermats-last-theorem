@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_FullLevel_exists_levelField_coeff_mem_sup_eq_top_levelAutBar_stable_linearDisjoint
-import Theorems.Thm_ModularCurve_FullLevel_exists_ringEquiv_laurentBaseChange_levelField_coe_eq_coeffMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Theorems.Thm_ModularCurve_FullLevel_exists_levelField_coeff_mem_sup_eq_top_levelAutBar_stable_linearDisjoint
+public import Theorems.Thm_ModularCurve_FullLevel_exists_ringEquiv_laurentBaseChange_levelField_coe_eq_coeffMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_ringEquiv_laurentBaseChange_coe_eq_coeffMap_of_forall_mem_iff_forall_coeff_mem
 
 set_option autoImplicit false
@@ -184,7 +187,7 @@ theorem solution
     RingEquiv.ofBijective
       ({ toFun := fun g => ⟨g.1, (hcar _).mp g.2⟩, map_one' := rfl, map_mul' := fun _ _ => rfl,
          map_zero' := rfl, map_add' := fun _ _ => rfl } : ↥F₀' →+* ↥F₀)
-      ⟨fun a b h => Subtype.ext (by exact congrArg (fun y : ↥F₀ => (y : ↥(fieldBar q M'))) h),
+      ⟨fun a b h => Subtype.ext (congrArg (fun y : ↥F₀ => (y : ↥(fieldBar q M'))) h),
         fun y => ⟨⟨y.1, (hcar _).mpr y.2⟩, rfl⟩⟩
 
   let e₀ := laurentBaseChangeCongr (botCongr K₀) (xHFunctionField (q ^ 2 * M') (levelH q M'))

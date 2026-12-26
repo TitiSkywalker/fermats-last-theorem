@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal_and_le_ker
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal_and_le_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isIrreducible_topologicalKrullDim_le_add_of_apply_eq_of_isClosed_singleton
 
 set_option autoImplicit false
@@ -35,9 +40,9 @@ theorem ringKrullDim_le_ringKrullDim_localization (k : Type u) [Field k] {A : Ty
 
   have hjac : (⊥ : Ideal A).jacobson = ⊥ := by
     rw [← Ideal.radical_eq_jacobson, Ideal.radical_bot_of_noZeroDivisors]
-  have hg' : g ∉ (⊥ : Ideal A).jacobson := by rw [hjac]; simpa using hg
+  have hg' : g ∉ (⊥ : Ideal A).jacobson := by rw [hjac]; exact hg
   rw [Ideal.jacobson, Ideal.mem_sInf] at hg'
-  simp only [Set.mem_setOf_eq, not_forall, exists_prop] at hg'
+  simp only [not_forall, exists_prop] at hg'
   obtain ⟨M, ⟨-, hM⟩, hgM⟩ := hg'
   haveI : M.IsMaximal := hM
 
@@ -318,7 +323,7 @@ theorem main_integral {X Y : Scheme.{u}}
         refine ⟨ι p, ?_⟩
         have hsq := congrArg (fun f => f p) (congrArg (fun f : Spec Γ(X, U) ⟶ Y => (f : _ → Y))
           (IsAffineOpen.SpecMap_appLE_fromSpec o hV hU hUV'))
-        simp only [Scheme.Hom.comp_apply] at hsq
+        simp only at hsq
         exact hsq.symm
     calc topologicalKrullDim X ≤ ringKrullDim Γ(X, U) := hX
       _ ≤ ringKrullDim (Γ(X, U) ⧸ Q) +
@@ -377,7 +382,7 @@ theorem main {X Y : Scheme.{u}}
     have h3 : closure (Set.range (ι ≫ o)) = closure (Set.range o) := by
       congr 1
       ext z
-      simp only [Set.mem_range, Scheme.Hom.comp_apply]
+      simp only [Scheme.Hom.comp_apply]
       constructor
       · rintro ⟨w, rfl⟩; exact ⟨_, rfl⟩
       · rintro ⟨w, rfl⟩

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_sectionsOf_baseChange_equiv_of_locallyTrivial
-import Theorems.Thm_TwoChartCech_finrank_ker_baseChange_eq_of_field_extension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_sectionsOf_baseChange_equiv_of_locallyTrivial
+public import Theorems.Thm_TwoChartCech_finrank_ker_baseChange_eq_of_field_extension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finrank_H0_sectionsOf_baseChange_eq_and_subsingleton_H1_iff
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
@@ -69,7 +74,7 @@ theorem main
         (TensorProduct.lid k (P0 × P1) : k ⊗[k] (P0 × P1) →ₗ[k] P0 × P1) := by
       apply TensorProduct.ext'
       intro a p
-      simp [LinearMap.baseChange_tmul, TensorProduct.lid_tmul, map_smul, TensorProduct.smul_tmul', smul_eq_mul]
+      simp [LinearMap.baseChange_tmul, map_smul, TensorProduct.smul_tmul', smul_eq_mul]
     rw [hcomp', LinearMap.ker_comp_of_ker_eq_bot _ (TensorProduct.lid k P01).symm.ker, LinearMap.ker_comp,
       Submodule.comap_equiv_eq_map_symm]
   have hfin3 : Module.finrank k (LinearMap.ker (d.baseChange k)) = Module.finrank k (LinearMap.ker d) := by

@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LambdaSeries
-import Definitions.Def_ModularCurve_LambdaModularPolynomialData
-import Definitions.Def_ModularCurve_KroneckerTransport
-import Theorems.Thm_ModularCurve_LambdaModularPolynomialData_eval2_swap_eq_zero
-import Theorems.Thm_ModularCurve_frobenius_identity_lambda
-import Theorems.Thm_ModularCurve_transcendental_lambdaModC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LambdaSeries
+public import Definitions.Def_ModularCurve_LambdaModularPolynomialData
+public import Theorems.Thm_ModularCurve_LambdaModularPolynomialData_eval2_swap_eq_zero
+public import Theorems.Thm_ModularCurve_frobenius_identity_lambda
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_kroneckerCongruence_lambda
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat
 attribute [-instance] WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
@@ -43,9 +46,9 @@ theorem swap_swap (P : Polynomial (Polynomial R)) : swap R (swap R P) = P := by
   have h : (swap R).comp (swap R) = RingHom.id _ := by
     refine Polynomial.ringHom_ext' ?_ ?_
     · refine Polynomial.ringHom_ext' ?_ ?_
-      · ext r; simp [swap_C_C]
-      · simp [swap_C_X]
-    · simp [swap_X, swap_C_X]
+      · ext r; simp
+      · simp
+    · simp [swap_X]
   exact congrArg (fun φ => φ P) h
 
 theorem eval₂_swap {A : Type*} [CommRing A] (φ : R →+* A) (P : Polynomial (Polynomial R)) (x y : A) :
@@ -55,7 +58,7 @@ theorem eval₂_swap {A : Type*} [CommRing A] (φ : R →+* A) (P : Polynomial (
     refine Polynomial.ringHom_ext' ?_ ?_
     · refine Polynomial.ringHom_ext' ?_ ?_
       · ext r; simp [swap_C_C]
-      · simp [swap_C_X]
+      · simp
     · simp [swap_X]
   exact congrArg (fun ψ => ψ P) h
 
@@ -178,7 +181,7 @@ theorem kron (hq2 : q ≠ 2) (data : LambdaModularPolynomialData q) :
   have hMdvd : M ∣ reduceModBivar q data.Ψ := by
     refine ⟨-H₂, ?_⟩
     rw [hH₁, hH₂]
-    simp only [hM_def, ha_def, hb_def, map_pow]
+    simp only [ha_def, hb_def, map_pow]
     ring
 
   have hΨm : (reduceModBivar q data.Ψ).Monic := by

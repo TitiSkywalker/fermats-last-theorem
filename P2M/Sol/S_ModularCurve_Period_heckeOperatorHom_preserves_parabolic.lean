@@ -1,8 +1,12 @@
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.GroupTheory.GroupAction.Quotient
-import P2M.Util
+module
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_ModularCurve_PeriodMap
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_Period_heckeOperatorHom_preserves_parabolic
 
 set_option autoImplicit false
@@ -94,7 +98,7 @@ private lemma sum_zmod_cast {B : Type*} [AddCommMonoid B] (m : ℕ) [NeZero m] (
     intro x hx
   · exact Finset.mem_range.mpr (ZMod.val_lt x)
   · exact Finset.mem_univ _
-  · simp [ZMod.natCast_val, ZMod.cast_id]
+  · simp [ZMod.natCast_val]
   · exact ZMod.val_natCast_of_lt (Finset.mem_range.mp hx)
   · rw [← ZMod.natCast_val]
 

@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_internalHom_cochain_lam_comp_eval_comp_eq_sub_of_chartData
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isCoherent_internalHom_and_existsUnique_eval_eq
-import Theorems.Thm_LinearMap_exists_forall_mem_pow_smul_top_of_range_le_pow_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_internalHom_cochain_lam_comp_eval_comp_eq_sub_of_chartData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_internalHom_cochain_lam_comp_eval_comp_eq_sub_of_chartData_of_cocycle
 
 set_option autoImplicit false
@@ -157,7 +160,7 @@ theorem d_one_apply (H : OModulePresheaf π) (K : V.OrderedAffineCover) (c : H.c
       H.res (K.inter_le_inter_face t 1) (c (K.face t 1)) +
       H.res (K.inter_le_inter_face t 2) (c (K.face t 2)) := by
   rw [OModulePresheaf.d_apply, Fin.sum_univ_three]
-  simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_one, pow_one, neg_smul, one_smul, Fin.val_two,
+  simp only [Fin.val_zero, pow_zero, Fin.val_one, pow_one, neg_smul, one_smul, Fin.val_two,
     neg_one_sq]
   rw [sub_eq_add_neg]
 

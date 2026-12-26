@@ -1,14 +1,19 @@
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setLIntegral_mul_tsum_apply_mulVec_eq_mul_measure_mul_lintegral_mul_setLIntegral_of_isFundamentalDomain_op
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -35,15 +40,15 @@ def col (M : Matrix (Fin 2) (Fin 2) R) : Fin 2 → R := fun i => M i 0
 
 theorem col_mul (M N : Matrix (Fin 2) (Fin 2) R) : col (M * N) = M.mulVec (col N) := by
   funext i
-  simp [col, Matrix.mul_apply, Matrix.mulVec, dotProduct]
+  simp [col, Matrix.mul_apply, Matrix.mulVec]
 
 theorem mulVec_e1 (M : Matrix (Fin 2) (Fin 2) R) : M.mulVec ![1, 0] = col M := by
   funext i
-  simp [col, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simp [col, Matrix.mulVec, dotProduct]
 
 theorem col_unipotentGL2 (x : R) : col ((unipotentGL2 x : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) = ![1, 0] := by
   funext i
-  fin_cases i <;> simp [col, unipotentGL2_coe]
+  fin_cases i <;> simp [col]
 
 theorem unipotentGL2_neg_mul (x : R) : unipotentGL2 (-x) * unipotentGL2 x = 1 := by
   rw [← unipotentGL2_add, neg_add_cancel, unipotentGL2_zero]
@@ -115,7 +120,7 @@ theorem dOf_mul_unipotentGL2_coe (α : Lˣ) (b : L) :
     ((dOf α * unipotentGL2 b : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) = !![1, b; 0, (α : L)] := by
   rw [Matrix.GeneralLinearGroup.coe_mul, dOf_coe, unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 abbrev Param (L : Type*) [Field L] : Type _ := L × (NZ L × Lˣ)
 
@@ -145,10 +150,10 @@ theorem param_injective : Function.Injective (param (L := L)) := by
   simp only [dOf_mul_unipotentGL2_coe] at h3
   have hk : -k = -k' := by
     have := congr_fun (congr_fun h3 0) 1
-    simpa using this
+    exact this
   have hα : (α : L) = α' := by
     have := congr_fun (congr_fun h3 1) 1
-    simpa using this
+    exact this
   have hk' : k = k' := neg_injective hk
   have hα' : α = α' := Units.ext hα
   subst hk' hα'
@@ -184,9 +189,9 @@ theorem param_surjective : Function.Surjective (param (L := L)) := by
     refine Matrix.GeneralLinearGroup.ext fun i j => ?_
     rw [neg_neg, dOf_mul_unipotentGL2_coe]
     fin_cases i <;> fin_cases j
-    · simpa using hp00
+    · exact hp00
     · rfl
-    · simpa using hp10
+    · exact hp10
     · rfl
   show gammaOf ξ * (dOf (Units.mk0 _ hd) * unipotentGL2 (-(-(p : Matrix (Fin 2) (Fin 2) L) 0 1))) = γ
   rw [← hpe, hp, mul_inv_cancel_left]
@@ -249,7 +254,7 @@ theorem ιK_injective : Function.Injective (ιK K) := by
   intro γ γ' h
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   have := congrArg (fun g : G => (g : Matrix (Fin 2) (Fin 2) 𝔸) i j) h
-  simp only [ιK, globalPoints, Matrix.GeneralLinearGroup.map_apply] at this
+  simp only [ιK, Matrix.GeneralLinearGroup.map_apply] at this
   exact NumberField.AdeleRing.algebraMap_injective (𝓞 K) K this
 
 theorem uK_injective : Function.Injective (uK K) := by
@@ -526,7 +531,7 @@ theorem lintegral_cW_mul_unipotent (τ : Measure G) [τ.IsMulRightInvariant] [SF
   have hZ0 : τ Z = 0 := by
     have h := ae_Ncount_eq_one τ hD
     rw [ae_iff] at h
-    simpa [hZ] using h
+    simpa using h
   filter_upwards [ae_lintegral_indicator_mul_unipotent_eq_zero τ μ hZm hZ0] with g hg
 
   have hgood : ∀ᵐ x ∂μ, Ncount K D (g * unipotentGL2 x) = 1 := by
@@ -663,7 +668,7 @@ theorem lintegral_c0_mul_eq_mul_Mcount (τ : Measure G) [τ.IsMulRightInvariant]
   have hZ'0 : ν Z' = 0 := by
     have h := ae_Mcount_eq_one ν hΩ
     rw [ae_iff] at h
-    simpa [hZ'] using h
+    simpa using h
   have hΨ : Measurable fun q : (Fin 2 → 𝔸) × (𝔸)ˣ => Z'.indicator (1 : (𝔸)ˣ → ℝ≥0∞) q.2 :=
     (measurable_one.indicator hZ'm).comp measurable_snd
   have h := hfib w (fun q => Z'.indicator (1 : (𝔸)ˣ → ℝ≥0∞) q.2) hw hΨ hw1

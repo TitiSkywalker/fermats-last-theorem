@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff
-import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_HopfAlgebra_rational_separating_dense_algHom_algebraicClosure_of_forall_ringEquiv_apply_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff
+public import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Theorems.Thm_HopfAlgebra_rational_separating_dense_algHom_algebraicClosure_of_forall_ringEquiv_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_ringHom_ratLocalizedAt_eq_of_forall_sub_mem_span_of_natCard_algHom_eq_of_ne_two
 
 open scoped TensorProduct
@@ -93,10 +98,10 @@ theorem pt_injective : Function.Injective (pt (K := K) hq) := (pt_bijective hq).
 
 theorem toConv_pt_add (a b : ZMod q) :
     toConv (pt hq (a + b)) = toConv (pt hq a) * toConv (pt (K := K) hq b) := by
-  simp only [pt, unitsEquivPt, Equiv.coe_fn_mk, toConv_ofConv, ofAdd_add, map_mul, Units.val_mul]
+  simp only [pt, unitsEquivPt, Equiv.coe_fn_mk, ofAdd_add, map_mul, Units.val_mul]
 
 theorem toConv_pt_zero : toConv (pt (K := K) hq 0) = 1 := by
-  simp only [pt, unitsEquivPt, Equiv.coe_fn_mk, toConv_ofConv, ofAdd_zero, map_one, Units.val_one]
+  simp only [pt, unitsEquivPt, Equiv.coe_fn_mk, ofAdd_zero, map_one, Units.val_one]
 
 def idxPt (ψ : Pt K) : ZMod q := (Equiv.ofBijective _ (pt_bijective hq)).symm ψ
 
@@ -139,7 +144,7 @@ def pairChar (ψ ψ' : Pt K) : KK K →ₐ[ℤ] ℚ :=
 
 theorem pairChar_tmul (ψ ψ' : Pt K) (k k' : K) :
     pairChar hrat ψ ψ' (tmulKK k k') = ψ₀ hrat ψ k * ψ₀ hrat ψ' k' := by
-  simp [pairChar, tmulKK]
+  simp [pairChar]
 
 theorem convMul_χQ_apply (ψ ψ' : Pt K) (k : K) :
     (χQ hrat ψ * χQ hrat ψ') k = pairChar hrat ψ ψ' (Coalgebra.comul (R := ℤ) k) :=
@@ -340,7 +345,7 @@ theorem D_mul_D_sub_mem (x y : K) (a b : ZMod q) :
   have key : D hrat hq hint x a * D hrat hq hint y b -
       (a.val * b.val : ℕ) • (D hrat hq hint x 1 * D hrat hq hint y 1) =
       (a.val : A ℓ) * (D hrat hq hint x 1 * s) + (b.val : A ℓ) * (r * D hrat hq hint y 1) + r * s := by
-    simp only [hr, hs, nsmul_eq_mul, Nat.cast_mul]; ring
+    simp only [hr, hs, Nat.cast_mul]; ring
   rw [key]
   refine add_mem (add_mem (Ideal.mul_mem_left _ _ ?_) (Ideal.mul_mem_left _ _ ?_)) ?_
   · rw [show 2 * m + 1 = m + (m + 1) by ring, pow_add]
@@ -392,7 +397,7 @@ theorem D_mem_pow_succ (hq2 : q ≠ 2) (k : K) (a : ZMod q) : D hrat hq hint k a
         simpa only [hW, Nat.cast_succ, Nat.cast_one, Nat.cast_zero, zero_add] using hstep
       have : W (n + 1) - (n + 1) • W 1 - (∑ j ∈ Finset.range (n + 1), j) • C =
           (W (n + 1) - W n - W 1 - n • C) + (W n - n • W 1 - (∑ j ∈ Finset.range n, j) • C) := by
-        simp only [Finset.sum_range_succ, nsmul_eq_mul, Nat.cast_add, Nat.cast_succ]; ring
+        simp only [Finset.sum_range_succ, Nat.cast_add, Nat.cast_succ]; ring
       rw [this]
       exact add_mem hstep' (ih hn'.le)
   have hq0 : W q = 0 := by simp [hW, D_zero]
@@ -432,7 +437,7 @@ theorem D_mem_pow_succ (hq2 : q ≠ 2) (k : K) (a : ZMod q) : D hrat hq hint k a
         exact hℓq ((Nat.prime_dvd_prime_iff_eq hℓ hqp).mp hdvd)
       have hqq : (⟨(q : ℚ)⁻¹, hqinv⟩ : A ℓ) * (q : A ℓ) = 1 := by
         apply Subtype.ext
-        simp only [Subring.coe_mul, Subring.coe_natCast, Subring.coe_one]
+        simp only [Subring.coe_mul, Subring.coe_one]
         exact inv_mul_cancel₀ (by exact_mod_cast hqp.ne_zero)
       have := Ideal.mul_mem_left _ (⟨(q : ℚ)⁻¹, hqinv⟩ : A ℓ) hy
       rw [← mul_assoc, hqq, one_mul] at this
@@ -459,7 +464,7 @@ theorem eq_zero_of_forall_mem_pow (hℓ : ℓ.Prime) (x : A ℓ) (hx : ∀ n, x 
       have : (u⁻¹ : (A ℓ)ˣ).val.val = (ℓ : ℚ)⁻¹ := by
         have h1 : (u⁻¹ : (A ℓ)ˣ).val.val * ℓ = 1 := by
           have := congrArg (fun v : A ℓ => (v : ℚ)) (u.inv_val)
-          simp only [Subring.coe_mul, Subring.coe_one] at this
+          simp only [Subring.coe_mul] at this
           rw [hu] at this; exact_mod_cast this
         exact (eq_inv_of_mul_eq_one_left h1)
       rw [← this]; exact (u⁻¹ : (A ℓ)ˣ).val.2
@@ -491,7 +496,7 @@ theorem false_of_cong_all (hq2 : q ≠ 2) (hcong : ∀ b : ZMod q, Cong hrat ℓ
       apply eq_of_ψ₀_eq hrat
       intro k
       have := congrArg (fun v : A ℓ => (v : ℚ)) (hzero k 1)
-      simp only [D, AddSubgroupClass.coe_sub, coe_χA, ZeroMemClass.coe_zero] at this
+      simp only [AddSubgroupClass.coe_sub, coe_χA, ZeroMemClass.coe_zero] at this
       exact sub_eq_zero.mp this
     haveI : Fact (1 < q) := ⟨hqp.one_lt⟩
     exact one_ne_zero (pt_injective hq hpt)

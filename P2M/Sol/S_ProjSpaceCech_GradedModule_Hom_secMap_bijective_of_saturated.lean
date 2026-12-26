@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
-import Theorems.Thm_ProjSpaceCech_GradedModule_Hom_secMap_injective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
+public import Theorems.Thm_ProjSpaceCech_GradedModule_Hom_secMap_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ProjSpaceCech_GradedModule_Hom_secMap_bijective_of_saturated
 
 set_option autoImplicit false

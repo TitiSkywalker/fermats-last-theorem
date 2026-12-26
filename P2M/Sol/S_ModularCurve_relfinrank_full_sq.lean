@@ -1,20 +1,20 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Theorems.Thm_ModularCurve_full_sq_eq_adjoin
-import Theorems.Thm_ModularCurve_full_sq_mul_prime_eq_adjoin
-import Theorems.Thm_ModularCurve_relfinrank_adjoin_primes
-import Theorems.Thm_ModularCurve_jqN_sq_not_mem_adjoin
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_sq_of_not_mem
-import Theorems.Thm_ModularCurve_dedekindPsi_prime_pow
-import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
-import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import Mathlib.FieldTheory.Relrank
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_coeffMap_qExpand
+public import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
+public import Theorems.Thm_ModularCurve_full_sq_eq_adjoin
+public import Theorems.Thm_ModularCurve_full_sq_mul_prime_eq_adjoin
+public import Theorems.Thm_ModularCurve_relfinrank_adjoin_primes
+public import Theorems.Thm_ModularCurve_jqN_sq_not_mem_adjoin
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_sq_of_not_mem
+public import Theorems.Thm_ModularCurve_dedekindPsi_prime_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_relfinrank_full_sq
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -262,7 +262,7 @@ private theorem ModularCurve.relfinrank_full_sq_mul_prime (p ℓ : ℕ) [hp : Fa
         {x : LaurentSeries ℚ | ∃ q ∈ ({ℓ} : Finset ℕ), ∃ _ : NeZero q, x = jqN q}))
         = ({jq, jqN ℓ, jqN p} : Set (LaurentSeries ℚ)) := by
       ext x
-      simp only [Set.mem_insert_iff, Set.mem_setOf_eq, Finset.mem_singleton,
+      simp only [Set.mem_insert_iff, Finset.mem_singleton,
         Set.mem_singleton_iff]
       constructor
       · rintro (rfl | rfl | ⟨q, rfl, hne, rfl⟩)

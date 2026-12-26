@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import Theorems.Thm_KummerO_exists_units_of_block
-import Theorems.Thm_HopfAlgebra_exists_surjective_bialgHom_monoidAlgebra_of_inertiaCyclotomic_submonoid
-import Theorems.Thm_KummerO_exists_blockIdempotents_of_quotient_inertiaTrivial
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import Theorems.Thm_KummerO_exists_units_of_block
+public import Theorems.Thm_HopfAlgebra_exists_surjective_bialgHom_monoidAlgebra_of_inertiaCyclotomic_submonoid
+public import Theorems.Thm_KummerO_exists_blockIdempotents_of_quotient_inertiaTrivial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WRay_forall_eq_of_finiteFreeHopf_of_inertiaCyclotomic_of_quotient_inertiaTrivial
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra
 attribute [-simp] CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply
@@ -378,7 +382,7 @@ theorem solution
     have hβi : ∀ g' : Fin a → ZMod q, σ (β i g') = β i g' := by
       intro g'
       have := hσβ (eqv (i, g'))
-      simp only [eqv, Equiv.symm_apply_apply] at this
+      simp only [Equiv.symm_apply_apply] at this
       exact this
     have hfix := hfixblk i σ hσ hσμ hβi f hi hi0
     apply WithConv.ext

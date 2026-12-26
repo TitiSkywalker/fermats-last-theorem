@@ -1,9 +1,13 @@
-import Definitions.Def_IharaMennickeCarrier
-import Definitions.Def_SchurMultiplierTrivial
-import Theorems.Thm_Ihara_mennickeLemma21
-import Theorems.Thm_Ihara_normalClosure_mennickeA_eq_top
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import P2M.Util
+module
+public import Definitions.Def_IharaMennickeCarrier
+public import Definitions.Def_SchurMultiplierTrivial
+public import Theorems.Thm_Ihara_mennickeLemma21
+public import Theorems.Thm_Ihara_normalClosure_mennickeA_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_mennickeCSP_of_coprime_of_stem
 
 set_option autoImplicit false
@@ -33,7 +37,7 @@ theorem slToAway_mennickeA_coe :
       !![1, 0; 1, 1] := by
   rw [coe_slToAway, mennickeA_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem slToAway_mennickeA_pow_coe (k : ℕ) :
     (((slToAway q mennickeA) ^ k : SL(2, ZAway q)) :
@@ -41,7 +45,7 @@ theorem slToAway_mennickeA_pow_coe (k : ℕ) :
       !![1, 0; ((k : ℕ) : ZAway q), 1] := by
   rw [← map_pow, coe_slToAway, mennickeA_pow_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem mennickeU_mul_mennickeA_pow_sq :
     mennickeU q * (slToAway q mennickeA) ^ (q ^ 2) =

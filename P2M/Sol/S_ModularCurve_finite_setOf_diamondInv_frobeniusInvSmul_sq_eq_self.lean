@@ -1,29 +1,23 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_isOfFinAddOrder_pic0_fbar_of_forall_pow_eq_self
-import Theorems.Thm_ModularCurve_finite_fixedPoints_iterate_qExpFrobeniusPushforwardModL
-import Theorems.Thm_ModularCurve_exists_iterate_diamond_eq_self_pic0_fbar
-import Theorems.Thm_AddMonoidHom_natCard_ker_eq_natCard_ker_of_pairing_adjoint
-import Theorems.Thm_ModularCurve_qExpFrobeniusPushforwardModL_ofAlgAut_diamondActionModL_smul
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_QExpFrobeniusModL
-import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
-import Definitions.Def_AlgebraicCurve_FunctionFieldWeilPairingDivisorial
-import Theorems.Thm_AlgebraicCurve_DivisorialWeilPairingData_pair_pullbackAlong_eq_pair_pushforwardAlongHom_of_isPurelyInseparable
-import Theorems.Thm_ModularCurve_qExpFrobeniusPullbackModL_qExpFrobeniusPushforwardModL_of_transcendental
-import Theorems.Thm_ModularCurve_qExpFrobeniusInputsModL_and_finrankAlong_of_transcendental
-import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_of_isAlgClosed
-import Theorems.Thm_ModularCurve_isCurveOver_qExpFunctionFieldC_of_isAlgClosed
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_Pic0_nonempty_divisorialWeilPairingData_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_DivisorialWeilPairingData_perfect_of_divisible_coprime_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_Pic0_exists_zsmul_eq_of_finiteDimensional_ratFunc_of_forall_pow_eq_self
-import Theorems.Thm_AlgebraicCurve_Pic0_finite_and_card_torsion_le_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_hasPrincipalDivisors_and_constantsAreBase_and_surjective_residueField_fbar
-import Theorems.Thm_IntermediateField_exists_algEquiv_adjoin_simple_ratFunc_of_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_isOfFinAddOrder_pic0_fbar_of_forall_pow_eq_self
+public import Theorems.Thm_ModularCurve_exists_iterate_diamond_eq_self_pic0_fbar
+public import Theorems.Thm_AddMonoidHom_natCard_ker_eq_natCard_ker_of_pairing_adjoint
+public import Theorems.Thm_ModularCurve_qExpFrobeniusPushforwardModL_ofAlgAut_diamondActionModL_smul
+public import Definitions.Def_AlgebraicCurve_FunctionFieldWeilPairingDivisorial
+public import Theorems.Thm_AlgebraicCurve_DivisorialWeilPairingData_pair_pullbackAlong_eq_pair_pushforwardAlongHom_of_isPurelyInseparable
+public import Theorems.Thm_ModularCurve_qExpFrobeniusPullbackModL_qExpFrobeniusPushforwardModL_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_Pic0_nonempty_divisorialWeilPairingData_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_DivisorialWeilPairingData_perfect_of_divisible_coprime_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_Pic0_exists_zsmul_eq_of_finiteDimensional_ratFunc_of_forall_pow_eq_self
+public import Theorems.Thm_AlgebraicCurve_Pic0_finite_and_card_torsion_le_of_natCast_ne_zero
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_hasPrincipalDivisors_and_constantsAreBase_and_surjective_residueField_fbar
+public import Theorems.Thm_IntermediateField_exists_algEquiv_adjoin_simple_ratFunc_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finite_setOf_diamondInv_frobeniusInvSmul_sq_eq_self
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal
 attribute [-instance] PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd
@@ -91,7 +85,7 @@ theorem s3b
 
   have hFinv1 : ∀ z, F (Finv z) = z := fun z => by
     have := congrArg (fun f : Pic0 κ (Fbar p M H hpM κ) →+ Pic0 κ (Fbar p M H hpM κ) => f z) hFinv.1
-    simpa using this
+    exact this
   have hFstar_pull : ∀ D : Divisor.degZero (K := κ) (F := Fbar p M H hpM κ),
       Fstar (Pic0.mk D) = Pic0.mk ⟨Divisor.pullbackAlong u hui (D : Divisor κ (Fbar p M H hpM κ)),
         Divisor.pullbackAlong_mem_degZero u hui hFI D.2⟩ := by
@@ -155,8 +149,8 @@ theorem NoEig2.natCard_fixed_eq_of_perfect_of_adjoint
   classical
   set P := Pic0.torsion K F n with hPdef
 
-  let Sr : ↥P →+ ↥P := AddMonoidHom.mk' (fun x => ⟨S x, hS x x.2⟩) (fun a b => Subtype.ext (by simp [map_add]))
-  let Sr' : ↥P →+ ↥P := AddMonoidHom.mk' (fun y => ⟨S' y, hS' y y.2⟩) (fun a b => Subtype.ext (by simp [map_add]))
+  let Sr : ↥P →+ ↥P := AddMonoidHom.mk' (fun x => ⟨S x, hS x x.2⟩) (fun a b => Subtype.ext (by simp))
+  let Sr' : ↥P →+ ↥P := AddMonoidHom.mk' (fun y => ⟨S' y, hS' y y.2⟩) (fun a b => Subtype.ext (by simp))
   let T : ↥P →+ ↥P := Sr - AddMonoidHom.id _
   let T' : ↥P →+ ↥P := Sr' - AddMonoidHom.id _
 
@@ -195,7 +189,7 @@ theorem NoEig2.natCard_fixed_eq_of_perfect_of_adjoint
     refine ⟨z, fun x => ?_⟩
     have h1 : e.pair z x = ψ x := by
       have := congrArg (fun φ : Additive (HomPic0Gm K F n) => (Additive.toMul φ) x) hz
-      simpa [DivisorialWeilPairingData.toHom_apply_apply] using this
+      simpa using this
     have h2 : ψ x = (((χ (Multiplicative.ofAdd x))⁻¹ : Kˣ) : K) := rfl
     ext
     rw [hu, e.pair_swap_eq_inv, h1, h2, ← Units.val_inv_eq_inv_val, inv_inv]
@@ -295,7 +289,7 @@ theorem iterHom_apply {A : Type*} [AddZeroClass A] (f : A →+ A) (k : ℕ) (x :
 theorem iterate_mem_torsion {K F : Type*} [Field K] [Field F] [Algebra K F] (f : Pic0 K F →+ Pic0 K F) {n : ℕ}
     (k : ℕ) (x : Pic0 K F) (hx : x ∈ Pic0.torsion K F n) : (⇑f)^[k] x ∈ Pic0.torsion K F n := by
   induction k generalizing x with
-  | zero => simpa using hx
+  | zero => exact hx
   | succ k ih => rw [Function.iterate_succ_apply]; exact ih _ (NoEig2S3.map_mem_torsion f hx)
 
 theorem exists_algebra_ratFunc_of_transcendental {K F : Type*} [Field K] [Field F] [Algebra K F]
@@ -458,10 +452,10 @@ theorem solution
 
   have hδδ'1 : ∀ z, δ (δ' z) = z := fun z => by
     have := congrArg (fun f : Pic0 κ (Fbar p M H hpM κ) →+ Pic0 κ (Fbar p M H hpM κ) => f z) hδδ'.1
-    simpa using this
+    exact this
   have hδ'δ1 : ∀ z, δ' (δ z) = z := fun z => by
     have := congrArg (fun f : Pic0 κ (Fbar p M H hpM κ) →+ Pic0 κ (Fbar p M H hpM κ) => f z) hδδ'.2
-    simpa using this
+    exact this
   have hδ'm : ∀ z, (⇑δ')^[m] z = z := by
 
     have key : ∀ (k : ℕ), Function.LeftInverse (⇑δ')^[k] (⇑δ)^[k] := fun k => Function.LeftInverse.iterate hδ'δ1 k
@@ -479,9 +473,9 @@ theorem solution
     exact (ModularCurve.qExpFrobeniusPushforwardModL_ofAlgAut_diamondActionModL_smul κ p (M / p) hpN
       (infSubgroup p M H hpM) pb z).symm
   have hFinv1 : ∀ z, F (Finv z) = z := fun z => by
-    have := congrArg (fun f : Pic0 κ (Fbar p M H hpM κ) →+ Pic0 κ (Fbar p M H hpM κ) => f z) hFinv.1; simpa using this
+    have := congrArg (fun f : Pic0 κ (Fbar p M H hpM κ) →+ Pic0 κ (Fbar p M H hpM κ) => f z) hFinv.1; exact this
   have hFinv2 : ∀ z, Finv (F z) = z := fun z => by
-    have := congrArg (fun f : Pic0 κ (Fbar p M H hpM κ) →+ Pic0 κ (Fbar p M H hpM κ) => f z) hFinv.2; simpa using this
+    have := congrArg (fun f : Pic0 κ (Fbar p M H hpM κ) →+ Pic0 κ (Fbar p M H hpM κ) => f z) hFinv.2; exact this
   have hδ'Finv : ∀ z, δ' (Finv z) = Finv (δ' z) := fun z => by
 
     have h1 : δ (F (δ' (Finv z))) = z := by rw [hδF, hδδ'1, hFinv1]

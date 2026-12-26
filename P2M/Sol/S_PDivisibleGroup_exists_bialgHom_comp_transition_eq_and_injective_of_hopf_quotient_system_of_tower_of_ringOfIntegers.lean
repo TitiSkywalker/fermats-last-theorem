@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import Definitions.Def_PDivisibleGroup_Tower
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_HopfAlgebra_exists_restriction_points_hopfKer_mul_and_eq_one_iff_and_surjective_of_isAlgClosed
-import Theorems.Thm_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed_of_moduleFinite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import Definitions.Def_PDivisibleGroup_Tower
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Theorems.Thm_HopfAlgebra_exists_restriction_points_hopfKer_mul_and_eq_one_iff_and_surjective_of_isAlgClosed
+public import Theorems.Thm_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed_of_moduleFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_exists_bialgHom_comp_transition_eq_and_injective_of_hopf_quotient_system_of_tower_of_ringOfIntegers
 
 set_option autoImplicit false
@@ -40,7 +45,7 @@ theorem nsmulAlgHom_pow_mem_hopfKer_transitionLE
   have hΔ : Coalgebra.comul (R := R) (N b) =
       Algebra.TensorProduct.map N N (Coalgebra.comul (R := R) b) := by
     have h := DFunLike.congr_fun (map_comp_comulAlgHom_nsmulAlgHom R (B (i₀ + v)) (p ^ i₀)) b
-    simpa using h.symm
+    exact h.symm
   rw [hΔ]
 
   have key : ∀ x : B (i₀ + v) ⊗[R] B (i₀ + v),
@@ -52,7 +57,7 @@ theorem nsmulAlgHom_pow_mem_hopfKer_transitionLE
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul c d =>
       simp only [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, LinearMap.lTensor_tmul, TensorProduct.map_tmul,
-        Algebra.linearMap_apply, AlgHom.toLinearMap_apply]
+        Algebra.linearMap_apply]
       show N c ⊗ₜ[R] T (N d) = N c ⊗ₜ[R] algebraMap R (B i₀) (Coalgebra.counit (R := R) d)
       rw [hTN]
   rw [key, Coalgebra.lTensor_counit_comul, TensorProduct.map_tmul, Algebra.linearMap_apply, map_one]
@@ -253,7 +258,7 @@ theorem exists_algHom_hdef
     apply hιinj v
     rw [hψ, map_zero]
     have := ker_transitionOfLE_le_ker p K G B π i₀ v ha
-    simpa using this
+    exact this
   choose φ hφ using hφ
   exact ⟨φ, fun v a' => by rw [hφ, hψ]⟩
 
@@ -307,7 +312,7 @@ theorem comp_transition_eq_of_hdef
     have h2 : transitionOfLE G.transition v (i₀ + v + 1) (by omega) =
         (G.transition v).comp (T (v + 1)) := transitionOfLE_eq_comp_left G.transition v (i₀ + v + 1) (by omega)
     have := DFunLike.congr_fun (h1.symm.trans h2) a''
-    simpa using this
+    exact this
   refine BialgHom.ext fun x => ?_
   obtain ⟨a'', rfl⟩ := hTs x
   apply hιinj v
@@ -358,7 +363,7 @@ theorem key_apply {p h i₀ v : ℕ} (G : PDivisibleGroup R p h)
       (φv (PDivisibleGroup.Tower.transitionOfLE G.transition v (i₀ + v) (Nat.le_add_left v i₀) a')) =
       g (π (i₀ + v) (PDivisibleGroup.Hopf.nsmulAlgHom R (G.level (i₀ + v)) (p ^ i₀) a')) := by
   rw [← hdef]
-  simp only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgEquiv.coe_algHom, Subalgebra.coe_val]
+  simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom, Subalgebra.coe_val]
   rw [coe_equivOfRange]
   rfl
 
@@ -748,7 +753,7 @@ theorem image_iff_of_hdef
       show g (π (i₀ + v) (nsmulAlgHom (PadicAlgCl.ringOfIntegers p K) (G.level (i₀ + v)) (p ^ i₀) a')) =
         y (transitionOfLE G.transition v (i₀ + v) (Nat.le_add_left v i₀) a')
       rw [← hkey g a', ← hγ]
-      simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom, Subalgebra.coe_val]
+      simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom]
       exact hγe _
     have hc := TateModule.compat_pow x v i₀
     rw [Nat.add_comm v i₀] at hc

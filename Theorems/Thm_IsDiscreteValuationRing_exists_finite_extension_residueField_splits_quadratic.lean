@@ -1,11 +1,13 @@
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.Algebra.CharZero.Defs
-import P2M.Util
-import P2M.Sol.S_IsDiscreteValuationRing_exists_finite_extension_residueField_splits_quadratic
+module
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import P2M.Util
+public import P2M.Sol.S_IsDiscreteValuationRing_exists_finite_extension_residueField_splits_quadratic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

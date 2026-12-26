@@ -1,7 +1,13 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FiniteFlat_ClosureHopf
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_FiniteFlat_ClosureHopf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_padicInt_quotient_of_equivariant_surjection
 
 open scoped TensorProduct

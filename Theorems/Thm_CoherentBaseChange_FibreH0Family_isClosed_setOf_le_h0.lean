@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_CoherentBaseChangeFamily
-import P2M.Util
-import P2M.Sol.S_CoherentBaseChange_FibreH0Family_isClosed_setOf_le_h0
+module
+public import Definitions.Def_AlgebraicGeometry_CoherentBaseChangeFamily
+public import P2M.Util
+public import P2M.Sol.S_CoherentBaseChange_FibreH0Family_isClosed_setOf_le_h0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

@@ -1,7 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AddAut_exists_mem_apply_eq_of_addOrderOf_eq_of_transvection_mem
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AddAut_exists_mem_apply_eq_of_addOrderOf_eq_of_transvection_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AddAut.exists_mem_apply_eq_of_addOrderOf_eq_of_transvection_mem
     (M : ℕ) [NeZero M] (H : Subgroup (AddAut (ZMod M × ZMod M)))

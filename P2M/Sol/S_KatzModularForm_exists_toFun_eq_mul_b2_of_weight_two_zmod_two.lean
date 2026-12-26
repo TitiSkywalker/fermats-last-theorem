@@ -1,5 +1,11 @@
-import Definitions.Def_ModularForm_KatzLevelOne
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_KatzLevelOne
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_KatzModularForm_exists_toFun_eq_mul_b2_of_weight_two_zmod_two
 
 set_option autoImplicit false
@@ -151,7 +157,7 @@ theorem map_sig0_eq : (WP R).map (sig0 R).toRingHom = Cee R • WΛ R := by
       Cee_u, Cee_r, Cee_s, Cee_t, Uu_inv_val, WΛ, WL, WP, AlgHom.toRingHom_eq_coe,
       RingHom.coe_coe, sig0_X, mul_zero, zero_mul, add_zero, sub_zero,
       zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, wt_zero, wt_one, wt_two,
-      wt_three, wt_four, LaurentPolynomial.T_pow, LaurentPolynomial.T_mul, mul_one,
+      wt_three, wt_four, LaurentPolynomial.T_pow, mul_one,
       Nat.cast_ofNat, Nat.cast_one]
 
 theorem isUnit_sig0_Du : IsUnit (sig0 R (Du R)) := by
@@ -345,7 +351,7 @@ theorem aeval_cW_Du (W : WeierstrassCurve A) :
     refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_ <;>
       simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃,
         WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, WP, AlgHom.toRingHom_eq_coe,
-        RingHom.coe_coe, MvPolynomial.aeval_X, cW, Matrix.cons_val_zero, Matrix.cons_val_one,
+        RingHom.coe_coe, MvPolynomial.aeval_X, cW, Matrix.cons_val_one,
         Matrix.cons_val, Fin.isValue]
   have h2 : MvPolynomial.aeval (cW W) (Du R)
       = ((WP R).map ((MvPolynomial.aeval (cW W) :
@@ -389,7 +395,7 @@ theorem map_evW_eq (W : WeierstrassCurve A) (hW : IsUnit W.Δ) :
   refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_ <;>
     simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃,
       WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, WP, AlgHom.toRingHom_eq_coe,
-      RingHom.coe_coe, MvPolynomial.aeval_X, cW, Matrix.cons_val_zero, Matrix.cons_val_one,
+      RingHom.coe_coe, MvPolynomial.aeval_X, cW, Matrix.cons_val_one,
       Matrix.cons_val, Fin.isValue]
 
 theorem toFun_eq_evW (φ : KatzModularForm R 2) (W : WeierstrassCurve A) (hW : IsUnit W.Δ) :
@@ -441,8 +447,7 @@ theorem map_trh_eq : (WP R).map (trh R).toRingHom = C3 R • W3 R := by
   refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_ <;>
     simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃,
       WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, WP, trh, AlgHom.toRingHom_eq_coe,
-      RingHom.coe_coe, MvPolynomial.aeval_X, trCoeffs, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val, Fin.isValue]
+      RingHom.coe_coe, MvPolynomial.aeval_X, trCoeffs, Matrix.cons_val_zero, Matrix.cons_val, Fin.isValue]
 
 theorem trh_Du : trh R (Du R) = MvPolynomial.C (Du R) := by
   have h1 : trh R (Du R) = ((WP R).map (trh R).toRingHom).Δ := by
@@ -526,8 +531,7 @@ theorem map_tauΛ_eq :
       WeierstrassCurve.variableChange_a₂, WeierstrassCurve.variableChange_a₃,
       WeierstrassCurve.variableChange_a₄, WeierstrassCurve.variableChange_a₆,
       tau0, AlgHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-      trh, MvPolynomial.aeval_X, trCoeffs, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val, Fin.isValue, mB_apply, map_add, map_sub, map_mul, map_pow,
+      trh, MvPolynomial.aeval_X, trCoeffs, Matrix.cons_val_zero, Matrix.cons_val, Fin.isValue, mB_apply, map_add, map_sub, map_mul, map_pow,
       map_ofNat, MvPolynomial.map_X, MvPolynomial.map_C, W3, W3', WP,
       WL_a₁, WL_a₂, WL_a₃, WL_a₄, WL_a₆,
       C3, C3', inv_one, Units.val_one, one_pow, one_mul]
@@ -718,7 +722,7 @@ theorem D2_eq : D2 = MvPolynomial.X 1 := by
   simp only [Du, WP, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
     WeierstrassCurve.b₆, WeierstrassCurve.b₈, map_add, map_sub, map_mul, map_pow, map_neg,
     map_ofNat, MvPolynomial.aeval_X, nf2, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val, Fin.isValue]
+    Matrix.cons_val]
   linear_combination
     (-(MvPolynomial.X (1 : Fin 2)) - 6 * MvPolynomial.X (0 : Fin 2) * MvPolynomial.X 1
       - 24 * MvPolynomial.X (0 : Fin 2) ^ 2 * MvPolynomial.X 1
@@ -839,13 +843,13 @@ theorem WN₂_a₁ : WN₂.a₁ = 1 := by
 theorem WN₂_a₃ : WN₂.a₃ = 0 := by
   have h2 := two_eq_zero_qr
   rw [WN₂, WeierstrassCurve.variableChange_a₃]
-  simp only [Ct₂_u, Ct₂_r, Ct₂_t, inv_one, Units.val_one, one_pow, one_mul, WS1_a₁, mul_one]
+  simp only [Ct₂_u, Ct₂_r, Ct₂_t, inv_one, Units.val_one, one_mul, WS1_a₁, mul_one]
   linear_combination (WS1.a₃ + tT) * h2
 
 theorem WN₂_a₄ : WN₂.a₄ = 0 := by
   rw [WN₂, WeierstrassCurve.variableChange_a₄]
   simp only [Ct₂_u, Ct₂_r, Ct₂_s, Ct₂_t, inv_one, Units.val_one, one_pow, one_mul, WS1_a₁,
-    mul_one, mul_zero, zero_mul, add_zero, sub_zero]
+    mul_one, mul_zero, zero_mul, add_zero]
   rw [tT]
   ring
 
@@ -947,31 +951,30 @@ def CresW : WeierstrassCurve.VariableChange Sς := ⟨1, 0, Polynomial.X, 0⟩
 theorem CresW_a₁ : (CresW • WC2).a₁ = 1 := by
   have h2 := two_eq_zero_sς
   rw [WeierstrassCurve.variableChange_a₁]
-  simp only [CresW_u, CresW_s, WC2_a₁, inv_one, Units.val_one, one_mul]
+  simp only [CresW_u, CresW_s, WC2_a₁, inv_one, Units.val_one]
   linear_combination Polynomial.X * h2
 
 theorem CresW_a₂ : (CresW • WC2).a₂ = σγ := by
   have h2 := two_eq_zero_sς
   rw [WeierstrassCurve.variableChange_a₂]
   simp only [CresW_u, CresW_s, CresW_r, WC2_a₁, WC2_a₂, inv_one, Units.val_one, one_pow,
-    one_mul, mul_one, mul_zero, add_zero]
+    one_mul, mul_zero, add_zero]
   rw [σγ]
   linear_combination (-Polynomial.X - Polynomial.X ^ 2 : Sς) * h2
 
 theorem CresW_a₃ : (CresW • WC2).a₃ = 0 := by
   rw [WeierstrassCurve.variableChange_a₃]
-  simp only [CresW_u, CresW_r, CresW_t, WC2_a₁, WC2_a₃, inv_one, Units.val_one, one_pow,
+  simp only [CresW_r, CresW_t, WC2_a₁, WC2_a₃, inv_one, Units.val_one, one_pow,
     mul_one, mul_zero, add_zero]
 
 theorem CresW_a₄ : (CresW • WC2).a₄ = 0 := by
   rw [WeierstrassCurve.variableChange_a₄]
-  simp only [CresW_u, CresW_r, CresW_s, CresW_t, WC2_a₁, WC2_a₂, WC2_a₃, WC2_a₄, inv_one,
-    Units.val_one, one_pow, mul_one, zero_mul, mul_zero, add_zero,
+  simp only [CresW_u, CresW_r, CresW_s, CresW_t, WC2_a₁, WC2_a₂, WC2_a₃, WC2_a₄, Units.val_one, one_pow, mul_one, zero_mul, mul_zero, add_zero,
     sub_zero, zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true]
 
 theorem CresW_a₆ : (CresW • WC2).a₆ = Polynomial.C (MvPolynomial.X 1) := by
   rw [WeierstrassCurve.variableChange_a₆]
-  simp only [CresW_u, CresW_r, CresW_t, WC2_a₁, WC2_a₂, WC2_a₃, WC2_a₄, WC2_a₆,
+  simp only [CresW_u, CresW_r, CresW_t, WC2_a₁, WC2_a₂, WC2_a₄, WC2_a₆,
     inv_one, Units.val_one, one_pow, one_mul, mul_one, zero_mul, mul_zero, add_zero,
     sub_zero, zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true]
 
@@ -1208,8 +1211,7 @@ theorem tateΔ_factor : ∃ u : PowerSeries ℤ,
     ring
   have hc0 : PowerSeries.constantCoeff ModularCurve.tatePowerSeries.Δ = 0 := by
     rw [hΔeq]
-    simp only [map_add, map_sub, map_neg, map_mul, map_pow, PowerSeries.constantCoeff_C,
-      ModularCurve.constantCoeff_tateA4, ModularCurve.constantCoeff_tateA6]
+    simp only [map_add, map_sub, map_neg, map_mul, map_pow, ModularCurve.constantCoeff_tateA4, ModularCurve.constantCoeff_tateA6]
     ring
   have hmul1 : ∀ f g : PowerSeries ℤ, PowerSeries.coeff 1 (f * g) =
       PowerSeries.coeff 0 f * PowerSeries.coeff 1 g +

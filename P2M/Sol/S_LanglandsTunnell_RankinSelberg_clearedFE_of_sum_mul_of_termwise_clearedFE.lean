@@ -1,11 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Polynomial.Laurent
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Algebra.Polynomial.Laurent
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_clearedFE_of_sum_mul_of_termwise_clearedFE
 
 set_option autoImplicit false
@@ -60,7 +63,7 @@ theorem eq_zero_of_ev (hN1 : 1 < N) (g : ℂ[T;T⁻¹]) (σ : ℝ)
   obtain ⟨n, g', hg'⟩ := exists_T_pow g
   have hroot : ∀ z ∈ (fun t : ℝ => (N : ℂ) ^ ((t : ℝ) : ℂ)) '' Set.Ioi σ, g'.IsRoot z := by
     rintro z ⟨t, ht, rfl⟩
-    rw [Polynomial.IsRoot, ← ev_pos N hN, hg', map_mul, h (t : ℂ) (by simpa using ht), zero_mul]
+    rw [Polynomial.IsRoot, ← ev_pos N hN, hg', map_mul, h (t : ℂ) (ht), zero_mul]
   have hinf : Set.Infinite {z : ℂ | g'.IsRoot z} := (infinite_image_cpow N hN1 σ).mono hroot
   have hg'0 : g' = 0 := Polynomial.eq_zero_of_infinite_isRoot g' hinf
   have : g * T n = 0 := by rw [← hg', hg'0, map_zero]

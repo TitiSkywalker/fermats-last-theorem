@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_JWidth
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_ModularCurve_KroneckerTransport
-import Definitions.Def_ModularCurve_ModularUnit
-import Theorems.Thm_ModularCurve_thetaL_jq_pow_six
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_JWidth
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Definitions.Def_ModularCurve_KroneckerTransport
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Theorems.Thm_ModularCurve_thetaL_jq_pow_six
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_jWidth_mul_ord_eq_ord_aeval_of_coe_eq_hasseRootFn_pow
 attribute [-instance] ModularCurve.instIsElliptic_tateLaurent ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.tateLaurent_a₆ ModularCurve.tatePowerSeries_a₄ ModularCurve.tatePowerSeries_a₆ ModularCurve.tateLaurent_a₄ ModularCurve.tatePowerSeries_a₁ ModularCurve.tatePowerSeries_a₂ ModularCurve.tatePowerSeries_a₃ ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.coe_heckeBetaBarRingHom ModularCurve.coe_heckeBetaBar ModularCurve.coe_heckeAlphaBar ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -156,7 +160,7 @@ theorem theta_pow_six :
 
 theorem intSeriesC_pow (q : PowerSeries ℤ) (n : ℕ) : intSeriesC κ (q ^ n) = intSeriesC κ q ^ n := by
   induction n with
-  | zero => simp [intSeriesC]
+  | zero => simp
   | succ n ih => rw [pow_succ, intSeriesC_mul, ih, pow_succ]
 
 theorem intSeriesC_X : intSeriesC κ PowerSeries.X = HahnSeries.single 1 1 := by
@@ -189,7 +193,7 @@ theorem eisenstein4_ne_zero : intSeriesC κ eisenstein4 ≠ 0 :=
 theorem eisenstein4_eq_mk_sigma :
     eisenstein4 = PowerSeries.mk fun n => if n = 0 then (1 : ℤ) else 240 * (ArithmeticFunction.sigma 3 n : ℤ) := by
   ext n
-  simp only [eisenstein4, PowerSeries.coeff_mk, ArithmeticFunction.sigma_apply, Nat.cast_sum, Nat.cast_pow]
+  simp only [eisenstein4, ArithmeticFunction.sigma_apply, Nat.cast_sum, Nat.cast_pow]
 
 theorem aeval_jqModC_ne_zero {Q : κ[X]} (hQ : Q ≠ 0) : aeval (jqModC κ) Q ≠ 0 :=
   fun h => ModularCurve.transcendental_jqModC κ ⟨Q, hQ, h⟩

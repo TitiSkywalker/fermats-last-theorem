@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_TwoGluedProjectiveLinesNodeUnitModule
-import Theorems.Thm_AlgebraicGeometry_TwoGluedProjectiveLines_isNodeUnitModule_one_unit
-import Theorems.Thm_AlgebraicGeometry_TwoGluedProjectiveLines_pointAt_comp_eq_pointAt_comp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_TwoGluedProjectiveLinesNodeUnitModule
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedProjectiveLines_isNodeUnitModule_one_unit
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedProjectiveLines_pointAt_comp_eq_pointAt_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_isInvertible_isNodeUnitModule
 
 set_option autoImplicit false
@@ -676,7 +681,7 @@ lemma appLE_sndFun (i : Fin s) (W : (XT).Opens) (c : Γ(T, ⊤)) :
   unfold sndFun
   rw [← ConcreteCategory.comp_apply, Scheme.Hom.appLE_comp_appLE]
   rw [appLE_congr_hom (nodeSectionSnd_snd i) ⊤ (nl i W) _ le_top]
-  simp only [Scheme.Hom.appLE, Scheme.Hom.id_app]
+  simp only [Scheme.Hom.id_app]
   rfl
 
 section Frame
@@ -790,7 +795,7 @@ def awayFrom (S : Set (Fin s)) : X.Opens :=
 omit [IsAlgClosed κ] in
 lemma mem_awayFrom_iff (S : Set (Fin s)) (q : X) : q ∈ awayFrom (i₁ := i₁) (a := a) S ↔ ∀ j ∈ S, q ≠ nodePt i₁ a j := by
   change q ∈ (⋃ j : S, {nodePt i₁ a j.1})ᶜ ↔ _
-  simp only [Set.mem_compl_iff, Set.mem_iUnion, Set.mem_singleton_iff, not_exists]
+  simp only [Set.mem_compl_iff, Set.mem_iUnion, not_exists]
   exact ⟨fun H j hj => H ⟨j, hj⟩, fun H j => H j.1 j.2⟩
 
 include ha in

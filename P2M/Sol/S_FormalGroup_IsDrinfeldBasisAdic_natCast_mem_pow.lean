@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Theorems.Thm_FormalGroup_coeff_one_nthSeries
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Theorems.Thm_FormalGroup_coeff_one_nthSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_IsDrinfeldBasisAdic_natCast_mem_pow
 
 set_option autoImplicit false
@@ -72,8 +77,7 @@ theorem linCombAdic_mem {T : Type*} [CommRing T] (I : Ideal T) [IsAdicComplete I
   exact eval_mem I F _ _ (evalNSMul_mem I F a x₀ hx₀) (evalNSMul_mem I F b x₁ hx₁)
 
 theorem coeff_one_mul_X {T : Type*} [CommRing T] (p : PowerSeries T) :
-    PowerSeries.coeff 1 (p * PowerSeries.X) = PowerSeries.coeff 0 p := by
-  simpa using PowerSeries.coeff_succ_mul_X 0 p
+    PowerSeries.coeff 1 (p * PowerSeries.X) = PowerSeries.coeff 0 p := PowerSeries.coeff_succ_mul_X 0 p
 
 theorem coeff_mul_prod_mem {T : Type*} [CommRing T] (I : Ideal T) {ι : Type*} (s : Finset ι) (c : ι → T)
     (hc : ∀ i ∈ s, c i ∈ I) (u : PowerSeries T) :

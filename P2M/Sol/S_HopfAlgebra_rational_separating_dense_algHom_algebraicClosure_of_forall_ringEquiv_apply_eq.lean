@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_rational_separating_dense_algHom_algebraicClosure_of_forall_ringEquiv_apply_eq
 
 open scoped TensorProduct
@@ -43,7 +48,7 @@ def extendQ (φ : Pt K) : KQ K →ₐ[ℚ] L :=
 
 @[scoped simp] theorem extendQ_tmul (φ : Pt K) (r : ℚ) (k : K) :
     extendQ K φ (tmulQ r k) = algebraMap ℚ L r * φ k := by
-  simp [extendQ, tmulQ]
+  simp [extendQ]
 
 def restrictQ (Φ : KQ K →ₐ[ℚ] L) : Pt K :=
   intAlgHom ((Φ : KQ K →+* L).comp
@@ -156,7 +161,7 @@ def ΨQ (ψ : Pt K) : KQ K →ₐ[ℚ] ℚ :=
   Algebra.TensorProduct.lift (Algebra.ofId ℚ ℚ) (intAlgHom (ψ₀ hrat ψ)) (fun _ _ => Commute.all _ _)
 
 theorem ΨQ_tmul (ψ : Pt K) (r : ℚ) (k : K) : ΨQ hrat ψ (tmulQ r k) = r * ψ₀ hrat ψ k := by
-  simp [ΨQ, tmulQ]
+  simp [ΨQ]
 
 theorem ΨQ_toKQ (ψ : Pt K) (k : K) : ΨQ hrat ψ (toKQ K k) = ψ₀ hrat ψ k := by
   rw [toKQ_apply, ΨQ_tmul, one_mul]
@@ -229,7 +234,7 @@ theorem evQ_surjective : Function.Surjective (evQ hrat (K := K)) := by
   rw [map_sum]
   simp_rw [map_smul, hz]
   ext ψ
-  simp [Finset.sum_apply, Pi.single_apply]
+  simp [Pi.single_apply]
 
 theorem evQ_bijective [Module.Finite ℚ (KQ K)] : Function.Bijective (evQ hrat (K := K)) := by
   haveI := Fintype.ofFinite (Pt K)

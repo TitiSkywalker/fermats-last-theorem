@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import Definitions.Def_WeierstrassCurve_VeluQuotientMap
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_veluX_mem_and_residue_veluX_eq_of_forall_fst_ne_residue
 
 set_option autoImplicit false
@@ -132,7 +138,7 @@ theorem main {E : WeierstrassCurve A} (hΔ : (E.map (residue A)).Δ ≠ 0) {n : 
       push_cast
       rfl
     have huL : (uA : L) = (E.map A.subtype).veluU xj yj := by
-      simp only [veluU, veluGy, map_a₁, map_a₃]
+      simp only [veluU, veluGy, map_a₁]
       show (((-(2 * yA + E.a₁ * xA + E.a₃)) ^ 2 : A) : L) = _
       push_cast
       rfl
@@ -140,12 +146,12 @@ theorem main {E : WeierstrassCurve A} (hΔ : (E.map (residue A)).Δ ≠ 0) {n : 
         (E.map (residue A)).veluT (residue A ⟨xj, hxj⟩) (residue A ⟨yj, hyj⟩) := by
       rw [veluT_eq, map_b₂, map_b₄]
       show residue A (6 * xA ^ 2 + E.b₂ * xA + E.b₄) = _
-      simp only [map_add, map_mul, map_pow, map_ofNat]
+      simp only [map_add, map_pow, map_ofNat]
       rfl
     have hures : residue A uA =
         (E.map (residue A)).veluU (residue A ⟨xj, hxj⟩) (residue A ⟨yj, hyj⟩) := by
       show residue A ((-(2 * yA + E.a₁ * xA + E.a₃)) ^ 2) = _
-      simp only [veluU, veluGy, map_a₁, map_a₃, map_pow, map_neg, map_add, map_mul, map_ofNat]
+      simp only [veluU, veluGy, map_a₁, map_a₃, map_neg, map_add, map_mul, map_ofNat]
       rfl
 
     refine ⟨tA * iA + uA * iA ^ 2, ?_, ?_⟩

@@ -1,121 +1,18 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
-import Mathlib.Algebra.BigOperators.Group.Finset.Indicator
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Algebra.Exact
-import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
-import Mathlib.Algebra.Group.Action.Pretransitive
-import Mathlib.Algebra.Group.Conj
-import Mathlib.Algebra.Group.Pointwise.Set.Scalar
-import Mathlib.Algebra.Group.Semiconj.Units
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Algebra.Group.Submonoid.BigOperators
-import Mathlib.Algebra.Module.Basic
-import Mathlib.Algebra.Module.BigOperators
-import Mathlib.Algebra.Module.Equiv.Basic
-import Mathlib.Algebra.Module.LinearMap.Defs
-import Mathlib.Algebra.Module.Submodule.LinearMap
-import Mathlib.Algebra.Module.Submodule.Union
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Ring.Action.ConjAct
-import Mathlib.Algebra.Ring.Commute
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.NNReal.Defs
-import Mathlib.Data.Rat.BigOperators
-import Mathlib.Data.Rat.Cast.CharZero
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.GroupTheory.GroupAction.Basic
-import Mathlib.GroupTheory.GroupAction.ConjAct
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.GroupAction.SubMulAction
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Dual.Defs
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Eigenspace.Charpoly
-import Mathlib.LinearAlgebra.Eigenspace.Minpoly
-import Mathlib.LinearAlgebra.Eigenspace.Zero
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.LinearAlgebra.Matrix.Basis
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Univ
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.LinearAlgebra.Prod
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.Logic.Equiv.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Group.ModularCharacter
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.NoncommRing
-import Mathlib.Topology.Algebra.ConstMulAction
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Algebra.Group.OpenMapping
-import Mathlib.Topology.Algebra.Group.Quotient
-import Mathlib.Topology.Algebra.MulAction
-import Mathlib.Topology.Algebra.MvPolynomial
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Topology.Algebra.Ring.Basic
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Topology.Algebra.Valued.ValuationTopology
-import Mathlib.Topology.Baire.LocallyCompactRegular
-import Mathlib.Topology.Bases
-import Mathlib.Topology.Basic
-import Mathlib.Topology.Clopen
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.LocallyConstant.Basic
-import Mathlib.Topology.Separation.Hausdorff
-import Theorems.Thm_BrauerNesbitt_case_irreducible_irreducible
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Residual
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
+public import Theorems.Thm_BrauerNesbitt_case_irreducible_irreducible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_pairing_transposeInv3_of_isIrreducibleRep
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -963,7 +860,7 @@ private theorem exact_extendByZero_restrictTo [T2Space G] (hZX : Z ⊆ X) (hZ : 
     Function.Exact (extendByZero (R := R) hZ hU) (restrictTo hZX hZ) := by
   refine LinearMap.exact_of_comp_eq_zero_of_ker_le_range ?_ ?_
   · ext f z
-    simp only [LinearMap.comp_apply, LinearMap.zero_apply, restrictTo_apply, extendByZero_apply,
+    simp only [LinearMap.comp_apply, restrictTo_apply, extendByZero_apply,
       ZeroMemClass.coe_zero, Pi.zero_apply]
     exact extendFun_of_notMem hU _ (x := inclusion hZX z) (notMem_of_mem_of_eq_diff hU z.2)
   · intro f hf
@@ -2929,7 +2826,7 @@ private theorem isSmoothRep_twistTransposeInv3_of {π : GL (Fin 3) F →* Module
   have hset : ((repStabilizer (twistTransposeInv3 π) v : Subgroup (GL (Fin 3) F)) : Set (GL (Fin 3) F)) =
       transposeInv3 ⁻¹' ((repStabilizer π v : Subgroup (GL (Fin 3) F)) : Set (GL (Fin 3) F)) := by
     ext g
-    simp only [SetLike.mem_coe, mem_repStabilizer, Set.mem_preimage]
+    simp only [mem_repStabilizer, Set.mem_preimage]
     exact Iff.rfl
   rw [hset]
   exact (hsm v).preimage continuous_transposeInv3
@@ -3072,9 +2969,9 @@ private theorem minpoly_natDegree_le_two_iff (A : Matrix (Fin 3) (Fin 3) F) :
       apply hi
       have h0' : ∀ k, q.coeff k = 0 := fun k => by rw [h0, coeff_zero]
       fin_cases i
-      · simpa [hq, coeff_X, coeff_C, coeff_X_pow] using h0' 0
-      · simpa [hq, coeff_X, coeff_C, coeff_X_pow] using h0' 1
-      · simpa [hq, coeff_X, coeff_C, coeff_X_pow] using h0' 2
+      · simpa [hq, coeff_C, coeff_X_pow] using h0' 0
+      · simpa [hq, coeff_C, coeff_X_pow] using h0' 1
+      · simpa [hq, coeff_X, coeff_C] using h0' 2
     have hqA : aeval A q = 0 := by
       have : ∑ j : Fin 3, g j • ![(1 : Matrix (Fin 3) (Fin 3) F), A, A ^ 2] j = 0 := hg
       rw [Fin.sum_univ_three] at this
@@ -3250,7 +3147,7 @@ private theorem isConj_companion_of_minpoly_natDegree_eq_three [Infinite F] (A :
       have := (minpoly.monic (IsIntegral.of_finite (R := F) A)).coeff_natDegree
       rwa [h3] at this
     simp only [aeval_eq_sum_range, h3, Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero, pow_succ,
-      one_mul, hc3, one_smul, add_mulVec, smul_mulVec, one_mulVec, zero_mulVec, ← mulVec_mulVec] at h
+      hc3, one_smul, add_mulVec, smul_mulVec, one_mulVec, zero_mulVec, ← mulVec_mulVec] at h
     exact h
   refine isConj_of_toMatrix_eq b ?_
   ext i j
@@ -3458,7 +3355,7 @@ private theorem isConj_canonTwo_of_minpoly_natDegree_eq_two [Infinite F] (A : Ma
       have h' := hmonic.coeff_natDegree
       rwa [h2] at h'
     simp only [aeval_eq_sum_range, h2, Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero, pow_succ,
-      one_mul, hc2, one_smul, add_mulVec, smul_mulVec, one_mulVec, zero_mulVec, ← mulVec_mulVec] at h
+      hc2, one_smul, add_mulVec, smul_mulVec, one_mulVec, zero_mulVec, ← mulVec_mulVec] at h
     exact h
   refine isConj_of_toMatrix_eq bb ?_
   ext i j
@@ -4891,7 +4788,7 @@ private theorem swapUnit₀₁_mul_coordinateUnit_mul_inv (x : Fˣ) :
   rw [Units.val_mul, Units.val_mul, swapUnit₀₁_val, coordinateUnit, coordinateUnit, diagonalUnit_val,
     diagonalUnit_val]
   fin_cases i <;> fin_cases j <;>
-    simp [swapMatrix₀₁, Matrix.mul_apply, Fin.sum_univ_three, Matrix.vecMul_diagonal, Function.update_apply]
+    simp [swapMatrix₀₁, Matrix.mul_apply, Fin.sum_univ_three, Matrix.vecMul_diagonal]
 
 private theorem swapUnit₀₂_mul_coordinateUnit_mul_inv (x : Fˣ) :
     swapUnit₀₂ * coordinateUnit 0 x * swapUnit₀₂⁻¹ = coordinateUnit 2 x := by
@@ -4901,7 +4798,7 @@ private theorem swapUnit₀₂_mul_coordinateUnit_mul_inv (x : Fˣ) :
   rw [Units.val_mul, Units.val_mul, swapUnit₀₂_val, coordinateUnit, coordinateUnit, diagonalUnit_val,
     diagonalUnit_val]
   fin_cases i <;> fin_cases j <;>
-    simp [swapMatrix₀₂, Matrix.mul_apply, Fin.sum_univ_three, Matrix.vecMul_diagonal, Function.update_apply]
+    simp [swapMatrix₀₂, Matrix.mul_apply, Fin.sum_univ_three, Matrix.vecMul_diagonal]
 
 variable {N : Type*} [CommMonoid N]
 
@@ -6854,7 +6751,7 @@ private theorem exists_eq_pairing_of_comp_level_eq (L : IsLevelFamily H e) (P : 
   obtain ⟨y, hy⟩ := hsurj ((LinearMap.range (H (e i))).subtype.dualMap l)
   refine ⟨y, fun x => ?_⟩
   have h := LinearMap.congr_fun hy ⟨H (e i) x, LinearMap.mem_range_self _ x⟩
-  simp only [pairingToLevelDual_apply, LinearMap.dualMap_apply, Submodule.subtype_apply] at h
+  simp only [pairingToLevelDual_apply, Submodule.subtype_apply] at h
   calc l x = l (H (e i) x) := (LinearMap.congr_fun hl x).symm
     _ = P (H (e i) x) y := h.symm
     _ = P x y := by rw [hadj, level_apply_of_mem_range L i y.2]
@@ -7892,7 +7789,7 @@ private theorem augmentationSubmodule_le_ker {K : Subgroup G} {W : Type*} [AddCo
     augmentationSubmodule 𝕜 K ≤ LinearMap.ker ℓ := by
   refine Submodule.span_le.2 ?_
   rintro _ ⟨k, hk, u, rfl⟩
-  simp [LinearMap.mem_ker, hℓ k hk u]
+  simp [hℓ k hk u]
 
 private theorem apply_heckeSmul_heckeIdempotent_of_forall_apply_smul_eq [OpensMeasurableSpace G]
     (μ : Measure G) [IsFiniteMeasureOnCompacts μ] {K : Subgroup G}

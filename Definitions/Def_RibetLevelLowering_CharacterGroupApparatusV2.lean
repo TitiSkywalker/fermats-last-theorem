@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_FreyPackage_LevelRaising
-import Definitions.Def_RibetLevelLowering_ExchangeData
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_FreyPackage_LevelRaising
+public import Definitions.Def_RibetLevelLowering_ExchangeData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open WeierstrassCurve CuspForm
 open scoped CongruenceSubgroup

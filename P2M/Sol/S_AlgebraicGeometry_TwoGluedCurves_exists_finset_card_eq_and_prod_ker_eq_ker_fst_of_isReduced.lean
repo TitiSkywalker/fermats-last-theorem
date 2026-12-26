@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicCurve_RelCartier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicCurve_RelCartier
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TwoGluedCurves_exists_finset_card_eq_and_prod_ker_eq_ker_fst_of_isReduced
 
 set_option autoImplicit false
@@ -64,7 +69,7 @@ theorem mul_eq_inf_of_disjoint_support {X : Scheme.{u}} (I J : X.IdealSheafData)
   apply Ideal.mul_eq_inf_of_isCoprime
   rw [Ideal.isCoprime_iff_sup_eq]
   have := congrArg (fun K : X.IdealSheafData => K.ideal U) hsup
-  simpa [ideal_sup] using this
+  simpa using this
 
 end AlgebraicGeometry.K7Impl
 
@@ -152,7 +157,7 @@ theorem solution
     show (↑(⨆ z, (⟨{f.base z}, hclpt _ ⟨z, rfl⟩⟩ : Closeds ↥C₁)) : Set ↥C₁) = closure (Set.range f.base)
     rw [hRclosed.closure_eq, ← Finset.sup_univ_eq_iSup, Closeds.coe_finset_sup]
     ext y
-    simp only [Finset.sup_set_eq_biUnion, Set.mem_iUnion, Set.mem_range]
+    simp only [Finset.sup_set_eq_biUnion, Set.mem_iUnion]
     constructor
     · rintro ⟨z, -, hz⟩
       have hz' : y ∈ ({f.base z} : Set ↥C₁) := hz

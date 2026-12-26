@@ -1,7 +1,11 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Theorems.Thm_AutomorphicForm_exists_finset_mem_nhds_forall_tensorPlace_mem_semiLocalIntegralSet
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Theorems.Thm_AutomorphicForm_exists_finset_mem_nhds_forall_tensorPlace_mem_semiLocalIntegralSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isSemiLocalFactorization_comp_centralScalar_mul
 
 set_option autoImplicit false
@@ -143,14 +147,14 @@ theorem solution
     Matrix.GeneralLinearGroup.scalar (Fin 2)
       (Units.map (semiLocalEval K L v).toMonoidHom (Units.map (AdelicLevel.adeleFin (𝓞 L) L).toMonoidHom z)) with hsv
   have hglArch : AdelicLevel.glArch (𝓞 L) L (centralScalar (𝓞 L) L z) = sa := by
-    simp only [hsa, AdelicLevel.glArch, centralScalar]
+    simp only [hsa, centralScalar]
     exact map_scalar _ z
   have hglFin : AdelicLevel.glFin (𝓞 L) L (centralScalar (𝓞 L) L z) = sf := by
-    simp only [hsf, AdelicLevel.glFin, centralScalar]
+    simp only [AdelicLevel.glFin, centralScalar]
     exact map_scalar _ z
   have hcomp_sf : ∀ v, semiLocalComponent K L v sf = sv v := by
     intro v
-    simp only [hsf, hsv, semiLocalComponent]
+    simp only [hsf, hsv]
     exact map_scalar _ _
   have hcomp_mul : ∀ v (h : GL (Fin 2) (FiniteAdeleRing (𝓞 L) L)),
       semiLocalComponent K L v (sf * h) = sv v * semiLocalComponent K L v h := by

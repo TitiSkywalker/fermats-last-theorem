@@ -1,14 +1,14 @@
-import Mathlib.RingTheory.Etale.StandardEtale
-import Mathlib.RingTheory.Unramified.LocalRing
-import Mathlib.RingTheory.DiscreteValuationRing.TFAE
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.Filtration
-import Mathlib.RingTheory.Localization.Submodule
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.FiniteType
-import Mathlib.Algebra.Polynomial.Bivariate
-import P2M.Util
+module
+public import Mathlib.RingTheory.Etale.StandardEtale
+public import Mathlib.RingTheory.Unramified.LocalRing
+public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_isDiscreteValuationRing_localizationAtPrime_of_derivative_evalEval_ne_zero
 
 open Polynomial IsLocalRing
@@ -32,7 +32,7 @@ theorem exists_isUnit_mul_pow_eq_of_maximalIdeal_eq_span
       simp only [Submodule.mem_iInf, Ideal.smul_eq_mul, Ideal.mul_top]
       exact h
     rw [hKrull] at hmem
-    simpa using hmem
+    exact hmem
   have hn : a ∉ maximalIdeal T ^ Nat.find hex := Nat.find_spec hex
   have hn0 : Nat.find hex ≠ 0 := by
     intro h0
@@ -153,7 +153,7 @@ theorem sub_CC_evalEval_mem_span (F : k[X][Y]) (a b : k) :
   have h1 : Y - CC b ∣ F - C (F.eval (C b)) := X_sub_C_dvd_sub_C_eval
   have h2 : C (X - C a) ∣ C (F.eval (C b)) - CC (F.evalEval a b) := by
     have h := map_dvd (C : k[X] →+* k[X][Y]) (X_sub_C_dvd_sub_C_eval (p := F.eval (C b)) (a := a))
-    simpa [CC, evalEval, map_sub] using h
+    simpa [CC, map_sub] using h
   have hsplit : F - CC (F.evalEval a b) =
       (F - C (F.eval (C b))) + (C (F.eval (C b)) - CC (F.evalEval a b)) := by ring
   rw [hsplit]
@@ -209,7 +209,7 @@ theorem isDiscreteValuationRing_localizationAtPrime_of_derivative_evalEval_ne_ze
     · rw [SetLike.mem_coe, RingHom.mem_ker, hev]
       simp [evalEval]
     · rw [SetLike.mem_coe, RingHom.mem_ker, hev]
-      simp [evalEval, CC]
+      simp [evalEval]
   have hd : AdjoinRoot.mk P (derivative P) ∉ 𝔪 := fun h ↦ hder (by
     have h' := hker h
     rwa [RingHom.mem_ker, hev] at h')

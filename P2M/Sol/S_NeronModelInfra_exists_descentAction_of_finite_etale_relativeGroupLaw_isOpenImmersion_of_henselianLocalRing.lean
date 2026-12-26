@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_DescentAction
-import Theorems.Thm_NeronModelInfra_exists_opens_extension_of_forall_nhds_extension
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_opens_diagonal_difference_extension
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_extension_of_diagonal_difference_extension
-import Theorems.Thm_NeronModelInfra_genericFibreRestrict_injective_of_flat_of_isSeparated
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_AlgebraicGeometry_DescentAction
+public import Theorems.Thm_NeronModelInfra_exists_opens_extension_of_forall_nhds_extension
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_opens_diagonal_difference_extension
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_extension_of_diagonal_difference_extension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_descentAction_of_finite_etale_relativeGroupLaw_isOpenImmersion_of_henselianLocalRing
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -745,7 +749,7 @@ theorem mul_actP
     simp only [τ₀, qP, q, qx]
     rw [pullback.lift_fst_assoc, pullback.lift_snd]
   have hqt : q ≫ t₀ = t' := by
-    simp only [t₀, qP, q, qx]
+    simp only [t₀, qP, q]
     rw [pullback.lift_fst_assoc, pullback.lift_fst_assoc, x.2]
   have hx : GoodReductionJacobian.schemeHomOverComp q hqt x₀ = x := by
     apply Subtype.ext

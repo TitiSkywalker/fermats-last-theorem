@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Mumford_EquivariantUniformization_exists_coeffMap_eq_and_eFull_eq_of_forall_inertia_gal_eq
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Mumford_EquivariantUniformization_exists_coeffMap_eq_and_eFull_eq_of_forall_inertia_gal_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

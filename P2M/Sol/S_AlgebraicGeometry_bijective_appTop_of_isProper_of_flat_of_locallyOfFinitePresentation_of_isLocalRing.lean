@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SubalgebraStages
-import Theorems.Thm_AlgebraicGeometry_SubalgebraStages_nonempty_isLimit_cone
-import Theorems.Thm_AlgebraicGeometry_exists_fg_subalgebra_isProper_flat_isPullback_of_isProper_of_flat_of_locallyOfFinitePresentation
-import Theorems.Thm_IsLocalRing_exists_subalgebra_coe_eq_isNoetherianRing_isLocalRing_isUnit_iff
-import Theorems.Thm_AlgebraicGeometry_bijective_appTop_of_bijective_appTop_pullback_snd_of_faithfullyFlat
-import Theorems.Thm_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isNoetherianRing_of_isLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SubalgebraStages
+public import Theorems.Thm_AlgebraicGeometry_SubalgebraStages_nonempty_isLimit_cone
+public import Theorems.Thm_AlgebraicGeometry_exists_fg_subalgebra_isProper_flat_isPullback_of_isProper_of_flat_of_locallyOfFinitePresentation
+public import Theorems.Thm_IsLocalRing_exists_subalgebra_coe_eq_isNoetherianRing_isLocalRing_isUnit_iff
+public import Theorems.Thm_AlgebraicGeometry_bijective_appTop_of_bijective_appTop_pullback_snd_of_faithfullyFlat
+public import Theorems.Thm_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isNoetherianRing_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_locallyOfFinitePresentation_of_isLocalRing
 attribute [-instance] IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial AdicCompletion.instIsLocalRingMaximalIdeal
 attribute [-simp] IsDirectLimit.Module.linearEquiv_symm_apply IsDirectLimit.linearEquiv_symm_apply IsDirectLimit.lift_of IsDirectLimit.Module.linearEquiv_apply IsDirectLimit.Module.lift_of IsDirectLimit.Equiv_apply AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq
@@ -201,7 +206,7 @@ theorem NewLocalAux.main {X : Scheme.{u}} {R : Type u} [CommRing R] [IsLocalRing
     have n1 : _ = _ ≫ (specLeg So i).appTop :=
       Scheme.ΓSpecIso_inv_naturality (R := CommRingCat.of ↥(So i)) (S := CommRingCat.of R) _
     have e1 := congrArg (fun φ => φ.hom a) n1
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at e1
+    simp only [RingHom.comp_apply] at e1
 
     have n2 := congrArg Scheme.Hom.appTop (cone_π_app_snd So f₀ (op i))
     rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop] at n2
@@ -219,7 +224,7 @@ theorem NewLocalAux.main {X : Scheme.{u}} {R : Type u} [CommRing R] [IsLocalRing
     have n1 : _ = _ ≫ (specTrans So φ.unop.le).appTop :=
       Scheme.ΓSpecIso_inv_naturality (R := CommRingCat.of ↥(So i.unop)) (S := CommRingCat.of ↥(So j.unop)) _
     have e1 := congrArg (fun ψ => ψ.hom a) n1
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at e1
+    simp only [RingHom.comp_apply] at e1
 
     have n2 := congrArg Scheme.Hom.appTop (diagram_map_snd So f₀ φ)
     rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop] at n2

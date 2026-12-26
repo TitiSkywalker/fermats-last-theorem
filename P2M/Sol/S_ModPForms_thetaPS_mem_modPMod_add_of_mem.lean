@@ -1,10 +1,12 @@
-import Definitions.Def_CuspForm_ModPForms
-import Theorems.Thm_ModularForm_exists_gamma0_qCoeff_intCast_and_dvd_sub_one_of_five_le
-import Theorems.Thm_ModularForm_exists_gamma0_coe_eq_serreDerivative
-import Mathlib.NumberTheory.ModularForms.Derivative
-import Mathlib.Analysis.Complex.TaylorSeries
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_ModPForms
+public import Theorems.Thm_ModularForm_exists_gamma0_qCoeff_intCast_and_dvd_sub_one_of_five_le
+public import Theorems.Thm_ModularForm_exists_gamma0_coe_eq_serreDerivative
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_thetaPS_mem_modPMod_add_of_mem
 set_option autoImplicit false
 
@@ -164,7 +166,7 @@ private theorem qExpansion_coeff_normalizedDeriv (n : ℕ) :
       (FormalMultilinearSeries.ofScalars ℂ fun m ↦ (qExpansion 1 (D f)).coeff m) 0 := by
     simpa [UpperHalfPlane.qExpansion_coeff, div_eq_mul_inv, mul_comm] using han.hasFPowerSeriesAt
   have h3 := congr_arg (FormalMultilinearSeries.coeff · n) (h1.eq_formalMultilinearSeries h2)
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using h3.symm
+  simpa using h3.symm
 
 end ThetaAn
 
@@ -205,7 +207,7 @@ private lemma thetaPS_add (φ ψ : PowerSeries F) : thetaPS (φ + ψ) = thetaPS 
 
 private lemma thetaPS_smul (c : F) (φ : PowerSeries F) : thetaPS (c • φ) = c • thetaPS φ := by
   ext n
-  simp only [thetaPS, PowerSeries.coeff_mk, PowerSeries.coeff_smul, smul_eq_mul]
+  simp only [thetaPS, PowerSeries.coeff_mk, PowerSeries.coeff_smul]
   ring
 
 private lemma thetaPS_zero : thetaPS (0 : PowerSeries F) = 0 := by
@@ -222,7 +224,7 @@ section Furniture
 variable {N' : ℕ} {k : ℤ}
 
 private lemma T_mem_Gamma0 (N : ℕ) : ModularGroup.T ∈ Gamma0 N := by
-  simp [Gamma0_mem, ModularGroup.coe_T]
+  simp [ModularGroup.coe_T]
 
 private lemma one_mem_strictPeriods_Gamma0 (N : ℕ) :
     (1 : ℝ) ∈ ((Gamma0 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
@@ -269,7 +271,7 @@ private theorem exists_form_qCoeff_thetaCoeff (hD : DerivRow) (hS : SerreRow N')
     ext z
     rw [hGdef]
     simp only [ModularForm.coe_sub, Pi.sub_apply, ModularForm.coe_mcast, ModularForm.IsGLPos.coe_smul, Pi.smul_apply,
-      ModularForm.coe_mul, Pi.mul_apply, hgf, hgA, serreDerivative_apply, smul_eq_mul]
+      ModularForm.coe_mul, Pi.mul_apply, hgf, hgA, serreDerivative_apply]
     push_cast
     ring
 

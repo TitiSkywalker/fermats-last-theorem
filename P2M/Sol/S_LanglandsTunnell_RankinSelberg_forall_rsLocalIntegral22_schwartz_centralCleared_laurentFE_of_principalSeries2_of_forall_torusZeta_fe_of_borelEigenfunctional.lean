@@ -1,80 +1,55 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_integral_mul_jacquetIntegral_godementSection_mul_row_eq_mul_integral_row_mul_row_mul_torusZeta
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_integral_dual_jacquetIntegral_godementSection_mul_row_eq_mul_integral_rot_row_mul_row_mul_dualTorusZeta
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_integral_haar_eq_mul_integral_pi_det_inv_sq
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_matFourier22_mul_eq_integral_mul_matFourier22
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_kirillov_vanish_near_zero_or_exists_borelEigenfunctional_of_irreducible_admissible
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_godementDatum_primitive_of_mem_principalSeries2
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_mul_eq_integral_mul_setAverage_of_forall_mul_left_eq
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_integral_weightedGodementWhittaker2_mul_row_eq_mul_integral_row_mul_row_mul_weightedTorusZeta
-import Theorems.Thm_LanglandsTunnell_CubicInduction_godementWhittaker2_symplecticFourier_swap_eq_godementWhittaker2_of_weight
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_godementSection_antidiagonal_mul_unipotentGL2_mul_psiLocal_eq_godementWhittaker2_of_chamber
-import Theorems.Thm_LanglandsTunnell_CubicInduction_conj_transposeInvN_mem_principalSeries2
-import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_mem_span_forall_diagOne_eq_of_shell_window_of_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_sum_coeff_mul_sqrt_zpow_mul_setIntegral_units_eq_coeff_of_mellin_mul_eval_eq_cpow_mul_eval
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_sum_coeff_mul_sqrt_zpow_mul_setIntegral_units_eq_coeff_of_mellin_mul_eval_eq_cpow_mul_eval_of_re_lt
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_godementZeta2_whittaker_clearedFE_of_forall_torusZeta_fe_of_borelEigenfunctional
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_exists_laurent_godementZeta2_whittaker_of_forall_torusZeta_fe
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_prod_row_mul_row_mul_cpow_mul_whittaker_diagOne_mul_cpow_of_chamber
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_exists_forall_integrable_godementZeta2_whittaker_shift_of_isLocallyConstant
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_exists_forall_integrable_godementZeta2_whittaker_transposeInvN_shift_of_isLocallyConstant
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Mathlib
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_apply_diagOne_mul_weylJ_eq_of_apply_diagOne_eq_inv_mul_indicator_shell_of_cuspidal
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_finset_forall_eq_sum_mul_prod_indicator_ball_of_isLocallyConstant_of_hasCompactSupport
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_AutomorphicForm_secondCountableTopology_and_locallyCompactSpace_gl_two_and_isClosed_range_unipotentGL2Hom
-import Theorems.Thm_HaarQuotient_exists_forall_integrable_comp_mul_right_iff_and_integral_eq_smul
-import Theorems.Thm_HaarQuotient_integral_comp_mulEquiv_withDensity_density_eq_of_involutive
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_psiLocal_mul_transposeInvN_eq_mul_integral_psiLocal_mul_dual
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetIntegral_principalSeries2_smooth_law_central_flip
-import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_prodFourier_and_prodFourier_prodFourier_selfDualHaarAt_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_RatFunc_X_zpow_mul_div_eq_of_forall_lt_re_mul_eval_cpow_neg_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
-import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_forall_diagZ_mul_eq_zero_and_norm_le_mul_zpow_of_admissible
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_matFourier22_kirillov_det_mul_coefficient_eq_of_cuspidal
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_dual_rsIntegrand22_withDensity_of_admissible_of_chamber
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Theorems.Thm_LanglandsTunnell_CubicInduction_matFourier22_matFourier22_psiLocal_eq_comp_neg_of_isSchwartzBruhat
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isSchwartzBruhat_matFourier22
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_integral_mul_modulus_det_cpow_eq_finsum_of_eqOn_of_forall_integrable
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_prod_row_mul_row_mul_cpow_mul_whittaker_diagOne_mul_cpow_of_admissible_of_chamber
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_dualPartner_block_of_admissible
-import Theorems.Thm_AutomorphicForm_isMulRightInvariant_of_isHaarMeasure_generalLinearGroup_of_finite_maximalSpectrum
-import Theorems.Thm_AutomorphicForm_WhittakerModel_forall_mem_span_smooth_and_law_and_central_and_growth_and_shellRecurrence
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_jacquetIntegral_mul_whittaker_mul_row_withDensity_of_admissible_of_chamber
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_integral_mul_jacquetIntegral_godementSection_mul_row_eq_mul_integral_row_mul_row_mul_torusZeta
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_integral_dual_jacquetIntegral_godementSection_mul_row_eq_mul_integral_rot_row_mul_row_mul_dualTorusZeta
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_integral_haar_eq_mul_integral_pi_det_inv_sq
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_matFourier22_mul_eq_integral_mul_matFourier22
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_kirillov_vanish_near_zero_or_exists_borelEigenfunctional_of_irreducible_admissible
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_godementDatum_primitive_of_mem_principalSeries2
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_mul_eq_integral_mul_setAverage_of_forall_mul_left_eq
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_integral_weightedGodementWhittaker2_mul_row_eq_mul_integral_row_mul_row_mul_weightedTorusZeta
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_godementWhittaker2_symplecticFourier_swap_eq_godementWhittaker2_of_weight
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_godementSection_antidiagonal_mul_unipotentGL2_mul_psiLocal_eq_godementWhittaker2_of_chamber
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_conj_transposeInvN_mem_principalSeries2
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_mem_span_forall_diagOne_eq_of_shell_window_of_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_sum_coeff_mul_sqrt_zpow_mul_setIntegral_units_eq_coeff_of_mellin_mul_eval_eq_cpow_mul_eval
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_sum_coeff_mul_sqrt_zpow_mul_setIntegral_units_eq_coeff_of_mellin_mul_eval_eq_cpow_mul_eval_of_re_lt
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_godementZeta2_whittaker_clearedFE_of_forall_torusZeta_fe_of_borelEigenfunctional
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_exists_laurent_godementZeta2_whittaker_of_forall_torusZeta_fe
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_prod_row_mul_row_mul_cpow_mul_whittaker_diagOne_mul_cpow_of_chamber
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_exists_forall_integrable_godementZeta2_whittaker_shift_of_isLocallyConstant
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_exists_forall_integrable_godementZeta2_whittaker_transposeInvN_shift_of_isLocallyConstant
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_apply_diagOne_mul_weylJ_eq_of_apply_diagOne_eq_inv_mul_indicator_shell_of_cuspidal
+public import Theorems.Thm_HaarQuotient_exists_forall_integrable_comp_mul_right_iff_and_integral_eq_smul
+public import Theorems.Thm_HaarQuotient_integral_comp_mulEquiv_withDensity_density_eq_of_involutive
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_psiLocal_mul_transposeInvN_eq_mul_integral_psiLocal_mul_dual
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetIntegral_principalSeries2_smooth_law_central_flip
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_prodFourier_and_prodFourier_prodFourier_selfDualHaarAt_eq
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_matFourier22_kirillov_det_mul_coefficient_eq_of_cuspidal
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_dual_rsIntegrand22_withDensity_of_admissible_of_chamber
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_integral_mul_modulus_det_cpow_eq_finsum_of_eqOn_of_forall_integrable
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_prod_row_mul_row_mul_cpow_mul_whittaker_diagOne_mul_cpow_of_admissible_of_chamber
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_dualPartner_block_of_admissible
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_forall_mem_span_smooth_and_law_and_central_and_growth_and_shellRecurrence
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_jacquetIntegral_mul_whittaker_mul_row_withDensity_of_admissible_of_chamber
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional
@@ -1660,7 +1635,7 @@ theorem conj_mem_unip_iff (g : G) :
     simpa using this
   rw [key, key]
   simp only [Units.val_mul, WflatD2R.coe_diag']
-  simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct]
+  simp [Matrix.mul_apply, Matrix.vecMul, dotProduct]
 
 theorem antidiag_mul_diag'_pow_four (w₀p : G) (hw₀p : (w₀p : Mat) = !![0, 1; 1, 0]) :
     (w₀p * diagonal2 p ![1, -1]) ^ 4 = 1 := by
@@ -3301,7 +3276,7 @@ theorem kw0_ps
 
     have hrel : (∫ u in {u : (F)ˣ | Valued.v (u : F) = 1}, (fun y : (F)ˣ => w (diagOne y) * ((η y : ℂˣ) : ℂ)) (π ^ k * u) ∂μ) =
         (((η π : ℂˣ) : ℂ)) ^ k * A w k := by
-      simp only [hA]
+      simp only
       rw [← integral_const_mul]
       refine setIntegral_congr_fun (TSE.measurableSet_USet p) fun u hu => ?_
       show w (diagOne (π ^ k * u)) * ((η (π ^ k * u) : ℂˣ) : ℂ) = _
@@ -3338,7 +3313,7 @@ theorem kw0_ps
     have hrel : (∫ u in {u : (F)ˣ | Valued.v (u : F) = 1},
         (fun y : (F)ˣ => w (diagOne y * wJ) * (((η y : ℂˣ) : ℂ))⁻¹ * (((θ₀ y : ℂˣ) : ℂ))⁻¹) (π ^ n * u) ∂μ) =
         (((((η π : ℂˣ) : ℂ)) * (((θ₀ π : ℂˣ) : ℂ)))⁻¹) ^ n * B w n := by
-      simp only [hB]
+      simp only
       rw [← integral_const_mul]
       refine setIntegral_congr_fun (TSE.measurableSet_USet p) fun u hu => ?_
       show w (diagOne (π ^ n * u) * wJ) * (((η (π ^ n * u) : ℂˣ) : ℂ))⁻¹ * (((θ₀ (π ^ n * u) : ℂˣ) : ℂ))⁻¹ = _
@@ -3366,7 +3341,7 @@ theorem kw0_ps
       rw [this]
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [cpow_shell_primal q hq0]
-      simp only [hγ, hA]
+      simp only [hγ]
       ring
     · refine RepL.laurent hN1 σ₁ _ (1 - lo₂ - d₂) d₂ (γd w) (fun s hs => ?_)
       have hint := h3 s hs
@@ -4708,7 +4683,7 @@ theorem step_primal_sum_ps
     have h := (HU w₂ hwlc hlaw μ hμ Φ₁ ⟨hΦ₁lc, hΦ₁cs⟩ Φ₂r hΦ₂r_lc ω1 s
       (by simpa only [hKw, hν'] using hKw1_int)).2
     rw [← hGJ ω1 hKw1_int, ← h]
-    simp only [hω1, one_mul, hΦ₂r, hWD, hν']
+    simp only [hω1, one_mul, hΦ₂r, hν']
     have e : (fun g : G₂ =>
           (∫ x : F, NumberField.StandardAddChar.psiLocal ℚ p x *
               φ (antidiagonal2 p * upperUnipotent2 p x * g) ∂(selfDualHaarAt ℚ p)) *

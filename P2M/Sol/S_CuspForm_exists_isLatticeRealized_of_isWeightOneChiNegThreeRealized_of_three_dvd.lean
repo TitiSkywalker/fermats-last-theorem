@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_WeightOneRealizationCarriers
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_EisensteinWeightOne_e1Chi3IsModular
-import Theorems.Thm_EisensteinWeightOne_chiNegThree_mul
-import Theorems.Thm_EisensteinWeightOne_coeff_e1Chi3
-import Theorems.Thm_CuspForm_slash_eq_dirichlet_smul_of_qCoeff_hecke_eigen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_WeightOneRealizationCarriers
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_EisensteinWeightOne_e1Chi3IsModular
+public import Theorems.Thm_EisensteinWeightOne_chiNegThree_mul
+public import Theorems.Thm_EisensteinWeightOne_coeff_e1Chi3
+public import Theorems.Thm_CuspForm_slash_eq_dirichlet_smul_of_qCoeff_hecke_eigen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_isLatticeRealized_of_isWeightOneChiNegThreeRealized_of_three_dvd
 attribute [-instance] Ihara.instGroupIharaAmalgam
 attribute [-simp] Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.coe_iota1 Ihara.coe_iota1SL Ihara.iota1Mat_apply_one_zero Ihara.iota1Mat_apply_zero_zero Ihara.iota1Mat_apply_zero_one Ihara.iota1Mat_apply_one_one Ihara.coe_iota0 Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway
@@ -37,7 +42,7 @@ variable (e c : ℕ → R)
 
 theorem ext_zero : ext e c 0 = 0 := by simp [ext]
 
-theorem ext_one : ext e c 1 = 1 := by simp [ext, Nat.factorization_one]
+theorem ext_one : ext e c 1 = 1 := by simp [ext]
 
 theorem ext_pow {p : ℕ} (hp : p.Prime) (k : ℕ) : ext e c (p ^ k) = ppow e c p k := by
   have hne : p ^ k ≠ 0 := pow_ne_zero k hp.pos.ne'
@@ -221,7 +226,7 @@ theorem embedding_sqrtd_re (ι : ℤ√(-2) →+* ℂ) : (ι sqrtd).re = 0 := by
     rw [← map_mul, Zsqrtd.dmuld]; simp [map_ofNat]
   have hre := congrArg Complex.re h
   have him := congrArg Complex.im h
-  simp only [Complex.mul_re, Complex.mul_im] at hre him
+  simp only [Complex.mul_re] at hre him
   norm_num at hre him
 
   by_contra hne
@@ -231,7 +236,7 @@ theorem embedding_sqrtd_re (ι : ℤ√(-2) →+* ℂ) : (ι sqrtd).re = 0 := by
     · norm_num at h2
     · exact (mul_eq_zero.mp h2).resolve_left hne
   rw [him0, mul_zero, sub_zero] at hre
-  nlinarith [mul_self_nonneg (ι sqrtd).re]
+  linarith [mul_self_nonneg (ι sqrtd).re]
 
 theorem embedding_sqrtd_im_ne (ι : ℤ√(-2) →+* ℂ) : (ι sqrtd).im ≠ 0 := by
   intro h0
@@ -240,12 +245,12 @@ theorem embedding_sqrtd_im_ne (ι : ℤ√(-2) →+* ℂ) : (ι sqrtd).im ≠ 0 
   have hre := congrArg Complex.re h
   simp only [Complex.mul_re, h0, mul_zero, sub_zero] at hre
   norm_num at hre
-  nlinarith [mul_self_nonneg (ι sqrtd).re]
+  linarith [mul_self_nonneg (ι sqrtd).re]
 
 theorem embedding_injective (ι : ℤ√(-2) →+* ℂ) : Function.Injective ι := by
   rw [show ι = Zsqrtd.lift (Zsqrtd.lift.symm ι) from (Equiv.apply_symm_apply _ _).symm]
   refine Zsqrtd.lift_injective _ fun n hn => ?_
-  nlinarith [mul_self_nonneg n]
+  linarith [mul_self_nonneg n]
 
 def theta (ι : ℤ√(-2) →+* ℂ) : ℂ →ₗ[ℝ] ℂ :=
   Complex.ofRealCLM.toLinearMap ∘ₗ
@@ -283,14 +288,14 @@ local notation "Γ₁(" M ")" => ((Gamma1 M : Subgroup SL(2, ℤ)) : Subgroup (G
 local notation "Γ₀(" M ")" => ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))
 
 theorem T_mem_Gamma1 : ModularGroup.T ∈ Gamma1 M := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem one_mem_strictPeriods_Gamma1 : (1 : ℝ) ∈ (Γ₁(M)).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (T_mem_Gamma1 M)]
   exact AddSubgroup.mem_zmultiples 1
 
 theorem T_mem_Gamma0 : ModularGroup.T ∈ Gamma0 M := by
-  simp [Gamma0_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem one_mem_strictPeriods_Gamma0 : (1 : ℝ) ∈ (Γ₀(M)).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (T_mem_Gamma0 M)]
@@ -332,7 +337,7 @@ theorem det_mod {N : ℕ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 N) :
     ((γ 0 0 : ℤ) : ZMod N) * ((γ 1 1 : ℤ) : ZMod N) = 1 := by
   have hdet := γ.det_coe
   rw [Matrix.det_fin_two] at hdet
-  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := by simpa using Gamma0_mem.mp hγ
+  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := Gamma0_mem.mp hγ
   have := congrArg (Int.cast : ℤ → ZMod N) hdet
   push_cast at this
   rw [hc] at this
@@ -341,13 +346,13 @@ theorem det_mod {N : ℕ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 N) :
 theorem gamma0_three_dichotomy (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 3) :
     (γ ∈ Gamma1 3 ∧ sgn γ = 1) ∨ (-γ ∈ Gamma1 3 ∧ sgn γ = -1) := by
   have hprod := det_mod γ hγ
-  have hc : ((γ 1 0 : ℤ) : ZMod 3) = 0 := by simpa using Gamma0_mem.mp hγ
+  have hc : ((γ 1 0 : ℤ) : ZMod 3) = 0 := Gamma0_mem.mp hγ
   have hd0 : ((γ 1 1 : ℤ) : ZMod 3) ≠ 0 := by
     intro h; rw [h, mul_zero] at hprod; exact zero_ne_one hprod
   rcases zmod3_cases _ hd0 with hd | hd
   · left
     have ha : ((γ 0 0 : ℤ) : ZMod 3) = 1 := by rw [hd, mul_one] at hprod; exact hprod
-    refine ⟨(Gamma1_mem 3 γ).mpr ⟨by simpa using ha, by simpa using hd, by simpa using hc⟩, ?_⟩
+    refine ⟨(Gamma1_mem 3 γ).mpr ⟨ha, hd, hc⟩, ?_⟩
     rw [sgn_def, hd]
     simp [ZMod.val_one, chiNegThree]
   · right
@@ -664,7 +669,7 @@ theorem isLatticeRealized_of_form (h3 : 3 ∣ M) (hbasis : HasIntegralBasis M)
     rw [hc', map_coeff_mk_mul_e1 red c n]
     congr 2
     ext m
-    simp only [PowerSeries.coeff_mk, ha]
+    simp only [ha]
   have hB : (((bridgeProduct a).coeff n : ℤ) : ZMod 3) = PowerSeries.coeff n
       (PowerSeries.mk (fun m => ((a m : ℤ) : ZMod 3)) * e1Chi3In (ZMod 3)) := by
     have := map_coeff_mk_mul_e1 (Int.castRingHom (ZMod 3)) a n

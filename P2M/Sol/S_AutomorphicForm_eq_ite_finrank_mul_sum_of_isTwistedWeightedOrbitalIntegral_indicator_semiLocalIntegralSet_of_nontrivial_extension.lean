@@ -1,12 +1,17 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Definitions.Def_AutomorphicForm_SplitFibreIntegral
-import Theorems.Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
-import Theorems.Thm_AutomorphicForm_twistedCentralizer_diagUnits2_eq_map_toTensorGL_centralizer_of_normString_eq_of_prime
-import Theorems.Thm_AutomorphicForm_eq_ite_sum_of_isWeightedOrbitalIntegral_indicator_localIntegralSet_diagUnits2
-import Theorems.Thm_AutomorphicForm_mem_semiLocalIntegers_iff_forall_mem_and_semiLocalWeight_eq_sum_weight_of_algEquiv_pi
-import Theorems.Thm_AutomorphicForm_integral_indicator_shiftTwistedConj_mul_sum_weight_mul_eq_mul_of_forall_isWeightedOrbitalIntegral_eq
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Definitions.Def_AutomorphicForm_SplitFibreIntegral
+public import Theorems.Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
+public import Theorems.Thm_AutomorphicForm_twistedCentralizer_diagUnits2_eq_map_toTensorGL_centralizer_of_normString_eq_of_prime
+public import Theorems.Thm_AutomorphicForm_eq_ite_sum_of_isWeightedOrbitalIntegral_indicator_localIntegralSet_diagUnits2
+public import Theorems.Thm_AutomorphicForm_mem_semiLocalIntegers_iff_forall_mem_and_semiLocalWeight_eq_sum_weight_of_algEquiv_pi
+public import Theorems.Thm_AutomorphicForm_integral_indicator_shiftTwistedConj_mul_sum_weight_mul_eq_mul_of_forall_isWeightedOrbitalIntegral_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_eq_ite_finrank_mul_sum_of_isTwistedWeightedOrbitalIntegral_indicator_semiLocalIntegralSet_of_nontrivial_extension
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
 
@@ -176,7 +181,7 @@ theorem mem_semiLocalIntegralSet_iff (g : GL (Fin 2) (L ⊗[K] Kv)) :
   · intro h
     refine ⟨fun p q => (hS _).2 fun i => ?_, fun p q => (hS _).2 fun i => ?_⟩
     · simpa using (h (Fin.cast (finrank_eq_succ K L) i)).1 p q
-    · simpa using (h (Fin.cast (finrank_eq_succ K L) i)).2 p q
+    · exact (h (Fin.cast (finrank_eq_succ K L) i)).2 p q
 
 theorem mem_semiLocalIntegralSet_iff_mem_pi (g : GL (Fin 2) (L ⊗[K] Kv)) :
     g ∈ semiLocalIntegralSet K L v ↔
@@ -276,7 +281,7 @@ theorem psi_sigmaTensor (hℓ : σ ^ Module.finrank K L = 1) (z : L ⊗[K] A)
   | tmul x b =>
       have hs : sigmaTensor K L A σ (x ⊗ₜ[K] b) = σ x ⊗ₜ[K] b := rfl
       rw [hs, psi_tmul, psi_tmul, val_finRotate, pow_mod_apply σ hℓ, pow_succ, AlgEquiv.mul_apply]
-  | add z w hz hw => simp [map_add, hz, hw]
+  | add z w hz hw => simp [hz, hw]
 
 theorem coords_sigmaGL (g : GL (Fin 2) (L ⊗[K] A)) :
     coords A σ ι hdeg hσ (sigmaGL K L A σ g) = shift _ (coords A σ ι hdeg hσ g) := by
@@ -339,7 +344,7 @@ theorem coords_diagUnits2 (α β : (L ⊗[K] A)ˣ) (j : Fin (Module.finrank K L 
     coords A σ ι hdeg hσ (diagUnits2 α β) j = diagUnits2 (unitCoord A σ ι α j) (unitCoord A σ ι β j) := by
   ext p q
   rw [coords_apply_val]
-  fin_cases p <;> fin_cases q <;> simp [diagUnits2, map_zero]
+  fin_cases p <;> fin_cases q <;> simp [map_zero]
 
 omit [FiniteDimensional K L] in
 theorem diagUnits2_mul (a₁ b₁ a₂ b₂ : Aˣ) :
@@ -347,7 +352,7 @@ theorem diagUnits2_mul (a₁ b₁ a₂ b₂ : Aˣ) :
   ext i j
   push_cast
   simp only [LanglandsTunnell.CubicInduction.coe_diagUnits2, Units.val_mul]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 omit [FiniteDimensional K L] in
 
@@ -376,10 +381,10 @@ theorem diagUnits2_injective {a₁ b₁ a₂ b₂ : Aˣ} (h : diagUnits2 a₁ b�
   constructor
   · apply Units.ext
     have := congrFun (congrFun h' 0) 0
-    simpa using this
+    exact this
   · apply Units.ext
     have := congrFun (congrFun h' 1) 1
-    simpa using this
+    exact this
 
 include hdeg hσ in
 

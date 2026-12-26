@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_Deformations_MatrixRepresentation
-import Theorems.Thm_ModularCurve_SerreImage_contains_SL2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Theorems.Thm_ModularCurve_SerreImage_contains_SL2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_GeneralLinearGroup_exists_natCard_le_of_isSemisimpleRepresentation_of_card_image_charpoly_le
 
 set_option autoImplicit false
@@ -64,7 +69,7 @@ lemma arith3 (n a b c ea eb ec : ℕ) (ha : a * ea = n) (hb : b * eb = n) (hc : 
     have h2 : b * 3 ≤ b * eb := Nat.mul_le_mul_left b h3.2.1
     have h3 : c * 3 ≤ c * ec := Nat.mul_le_mul_left c h3.2.2
     omega
-  simp only [not_and_or, not_le] at h3
+  simp only [not_and_or] at h3
   rcases h3 with h | h | h
   · have hea2 : ea = 2 := by omega
     subst hea2
@@ -134,7 +139,7 @@ lemma pair_of_fixed {p q : Omega G X} (hpq : p ≠ q)
     (hp : ∀ g : G, g • p = p) (hq : ∀ g : G, g • q = q) :
     ∃ x y : X, x ≠ y ∧ ∀ g : G, (g • x = x ∧ g • y = y) ∨ (g • x = y ∧ g • y = x) := by
   refine ⟨p, q, fun e => hpq (Subtype.ext e), fun g => Or.inl ⟨?_, ?_⟩⟩
-  · simpa [val_smul'] using congrArg (fun r : Omega G X => (r : X)) (hp g)
+  · simpa using congrArg (fun r : Omega G X => (r : X)) (hp g)
   · simpa [val_smul'] using congrArg (fun r : Omega G X => (r : X)) (hq g)
 
 lemma pair_of_orbit {x₀ p q : Omega G X} (hpq : p ≠ q) (horb : orbit G x₀ = {p, q}) :
@@ -147,7 +152,7 @@ lemma pair_of_orbit {x₀ p q : Omega G X} (hpq : p ≠ q) (horb : orbit G x₀ 
       rw [← orbit_eq_iff.mpr hr]
       exact mem_orbit r g
     rw [horb] at h1
-    simpa using h1
+    exact h1
   refine ⟨p, q, fun e => hpq (Subtype.ext e), fun g => ?_⟩
   have hinj : g • p ≠ g • q := fun e => hpq (smul_left_cancel g e)
   rcases hstab g p hp with h1 | h1
@@ -156,15 +161,15 @@ lemma pair_of_orbit {x₀ p q : Omega G X} (hpq : p ≠ q) (horb : orbit G x₀ 
       · exact absurd (h1.trans h2.symm) hinj
       · exact h2
     left
-    exact ⟨by simpa [val_smul'] using congrArg (fun r : Omega G X => (r : X)) h1,
-      by simpa [val_smul'] using congrArg (fun r : Omega G X => (r : X)) h2⟩
+    exact ⟨by simpa using congrArg (fun r : Omega G X => (r : X)) h1,
+      by simpa using congrArg (fun r : Omega G X => (r : X)) h2⟩
   · have h2 : g • q = p := by
       rcases hstab g q hq with h2 | h2
       · exact h2
       · exact absurd (h1.trans h2.symm) hinj
     right
-    exact ⟨by simpa [val_smul'] using congrArg (fun r : Omega G X => (r : X)) h1,
-      by simpa [val_smul'] using congrArg (fun r : Omega G X => (r : X)) h2⟩
+    exact ⟨by simpa using congrArg (fun r : Omega G X => (r : X)) h1,
+      by simpa using congrArg (fun r : Omega G X => (r : X)) h2⟩
 
 end Pair
 
@@ -206,10 +211,10 @@ private theorem _root_.KleinFixedPointCount.main [Finite G]
     obtain ⟨g, hg1, hgx⟩ := x.2
     have hg : g ∈ stabilizer G x := by
       rw [mem_stabilizer_iff]
-      exact Subtype.ext (by simpa [val_smul'] using hgx)
+      exact Subtype.ext (by simpa using hgx)
     have : stabilizer G x ≠ ⊥ := by
       rw [Subgroup.ne_bot_iff_exists_ne_one]
-      exact ⟨⟨g, hg⟩, fun e => hg1 (by simpa using congrArg Subtype.val e)⟩
+      exact ⟨⟨g, hg⟩, fun e => hg1 (congrArg Subtype.val e)⟩
     have := (Subgroup.one_lt_card_iff_ne_bot _).mpr this
     omega
   have hidx : ∀ x : Ω, (stabilizer G x).index * Nat.card (stabilizer G x) = n := fun x =>
@@ -343,7 +348,7 @@ lemma exists_eigenvector_of_isRoot (M : Matrix (Fin 2) (Fin 2) F) (a : F)
   rw [Matrix.sub_mulVec, sub_eq_zero] at hMv
   rw [← hMv, Matrix.scalar_apply]
   ext i
-  simp [Matrix.mulVec_diagonal]
+  simp
 
 lemma smul_one_add_pow {R : Type*} [CommRing R] (N : Matrix (Fin 2) (Fin 2) R) (hN : N * N = 0)
     (a : R) (k : ℕ) :
@@ -353,8 +358,7 @@ lemma smul_one_add_pow {R : Type*} [CommRing R] (N : Matrix (Fin 2) (Fin 2) R) (
   | zero => simp
   | succ k ih =>
     rw [pow_succ, ih]
-    simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, hN, smul_zero,
-      add_zero, Nat.cast_succ]
+    simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, hN, add_zero, Nat.cast_succ]
     module
 
 theorem exists_fixedBy_eq_pair [IsAlgClosed F] (A : GL (Fin 2) F) (m : ℕ) (hm : (m : F) ≠ 0)
@@ -387,7 +391,7 @@ theorem exists_fixedBy_eq_pair [IsAlgClosed F] (A : GL (Fin 2) F) (m : ℕ) (hm 
     have hNN : N * N = 0 := by
       have hCH := Matrix.aeval_self_charpoly M
       rw [hchar, ← hαβ] at hCH
-      simpa [hN, sub_mul, mul_sub, Algebra.algebraMap_eq_smul_one, smul_sub] using hCH
+      simpa [hN, mul_sub, Algebra.algebraMap_eq_smul_one, smul_sub] using hCH
     have hMdec : M = α • 1 + N := by rw [hN]; abel
     obtain ⟨m, rfl⟩ : ∃ m' : ℕ, m = m' + 1 :=
       Nat.exists_eq_add_one_of_ne_zero (by rintro rfl; exact hm (by simp))
@@ -399,7 +403,7 @@ theorem exists_fixedBy_eq_pair [IsAlgClosed F] (A : GL (Fin 2) F) (m : ℕ) (hm 
       exact eq_sub_of_add_eq' hpow
     have hN1 : (1 - α ^ (m + 1)) • N = 0 := by
       have := congrArg (· * N) hE
-      simpa [smul_mul_assoc, hNN] using this.symm
+      simpa [hNN] using this.symm
     have hα0 : α ≠ 0 := by
       intro h0
       have : M.det = 0 := by rw [hdetαβ, h0, zero_mul]
@@ -429,10 +433,10 @@ theorem exists_fixedBy_eq_pair [IsAlgClosed F] (A : GL (Fin 2) F) (m : ℕ) (hm 
     intro s t hst
     have h1 : (s * α) • v + (t * β) • w = 0 := by
       have := congrArg (M *ᵥ ·) hst
-      simpa [Matrix.mulVec_add, Matrix.mulVec_smul, hv, hw, smul_smul, Matrix.mulVec_zero] using this
+      simpa [Matrix.mulVec_add, Matrix.mulVec_smul, hv, hw, smul_smul] using this
     have h2 : (s * α) • v + (t * α) • w = 0 := by
       have := congrArg (α • ·) hst
-      simpa [smul_add, smul_smul, mul_comm] using this
+      simpa [smul_smul, mul_comm] using this
     have h3 : (t * (β - α)) • w = 0 := by
       have := sub_eq_zero.mpr (h1.trans h2.symm)
       rw [add_sub_add_left_eq_sub, ← sub_smul] at this
@@ -451,7 +455,7 @@ theorem exists_fixedBy_eq_pair [IsAlgClosed F] (A : GL (Fin 2) F) (m : ℕ) (hm 
     have := (LinearIndependent.pair_iff.mp hvw) 1 (-(c : F)) (by rw [← hc]; simp [Units.smul_def])
     exact one_ne_zero this.1
   ext x
-  simp only [MulAction.mem_fixedBy, Set.mem_insert_iff, Set.mem_singleton_iff]
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
   constructor
   · intro hx
     induction x using Projectivization.ind with
@@ -528,7 +532,7 @@ lemma mem_center_of_forall_smul_eq (g : GL (Fin 2) (ZMod ℓ))
   have hb1 := congrFun hb 1
   have hc0 := congrFun hc 0
   have hc1 := congrFun hc 1
-  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at ha0 ha1 hb0 hb1 hc0 hc1
+  simp [dotProduct, Fin.sum_univ_two] at ha0 ha1 hb0 hb1 hc0 hc1
 
   have h10 : g 1 0 = 0 := hinj (by rw [← hMe, ha1, map_zero])
   have h01 : g 0 1 = 0 := hinj (by rw [← hMe, hb0, map_zero])
@@ -543,7 +547,7 @@ lemma mem_center_of_forall_smul_eq (g : GL (Fin 2) (ZMod ℓ))
   refine ⟨Units.mk0 _ hg00, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.scalar, h10, h01, h00]
+    simp [h10, h01, h00]
 
 lemma forall_smul_eq_of_mem_center (g : GL (Fin 2) (ZMod ℓ))
     (hg : g ∈ Subgroup.center (GL (Fin 2) (ZMod ℓ))) (x : PL F) : ι F g • x = x := by
@@ -555,7 +559,7 @@ lemma forall_smul_eq_of_mem_center (g : GL (Fin 2) (ZMod ℓ))
     rw [ι_val]
     ext i
     fin_cases i <;>
-      simp [Matrix.GeneralLinearGroup.scalar, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+      simp [Matrix.GeneralLinearGroup.scalar, dotProduct, Fin.sum_univ_two]
 
 end Reduction
 
@@ -682,7 +686,7 @@ private theorem _root_.DicksonPrimeToCharacteristic.main (G : Subgroup (GL (Fin 
       have hne : Projectivization.mk F ![1, 0] e0 ≠ Projectivization.mk F ![0, 1] e1 := by
         rw [Ne, Projectivization.mk_eq_mk_iff]
         rintro ⟨a, ha⟩
-        simpa [Units.smul_def] using congrFun ha 0
+        simpa using congrFun ha 0
       exact hstab _ _ hne fun g => Or.inl ⟨htriv g _, htriv g _⟩
     · left
       simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using h
@@ -718,7 +722,7 @@ lemma eq_zero_of_mulVec_pair (N : Matrix (Fin 2) (Fin 2) F) {v w : Fin 2 → F}
   ext i j
   have := congrFun (hall (Pi.single j 1)) i
   rw [Matrix.mulVec_single_one] at this
-  simpa using this
+  exact this
 
 lemma linearIndependent_pair_of_not_mem_span {v y : Fin 2 → F} (hv : v ≠ 0)
     (hy : y ∉ Submodule.span F {v}) : LinearIndependent F ![v, y] := by
@@ -855,7 +859,7 @@ lemma cell_val (t : ZMod ℓ × ZMod ℓ × ZMod ℓ) :
   rw [cell, Matrix.SpecialLinearGroup.coe_GL_coe_matrix, Matrix.SpecialLinearGroup.coe_mul,
     Matrix.SpecialLinearGroup.coe_mul, upper, lower, upper]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 lemma card_ge_of_SL2_le (G : Subgroup (GL (Fin 2) (ZMod ℓ))) [Finite G]
     (hSL : (Matrix.SpecialLinearGroup.toGL (n := Fin 2) (R := ZMod ℓ)).range ≤ G) :
@@ -894,7 +898,7 @@ lemma card_filter_charpoly_le (H : Finset (GL (Fin 2) (ZMod ℓ))) (f : (ZMod �
   have hTcard : T.card ≤ 2 * ℓ ^ 2 := by
     refine (Finset.card_union_le _ _).trans ?_
     simp only [Finset.card_product, Finset.card_univ, ZMod.card, Finset.card_singleton]
-    nlinarith
+    linarith
   refine le_trans (Finset.card_le_card_of_injOn tau ?_ ?_) hTcard
   · intro g _
     simp only [tau, hT, Finset.coe_union, Finset.coe_product, Finset.coe_univ, Finset.coe_singleton,
@@ -903,7 +907,7 @@ lemma card_filter_charpoly_le (H : Finset (GL (Fin 2) (ZMod ℓ))) (f : (ZMod �
     · right; exact ⟨h, trivial⟩
     · left; simp [h]
   · intro g hg g' hg' hgg'
-    simp only [Finset.coe_filter, Set.mem_setOf_eq] at hg hg'
+    simp only [Finset.coe_filter] at hg hg'
     have hcp : (g : Matrix (Fin 2) (Fin 2) (ZMod ℓ)).charpoly =
         (g' : Matrix (Fin 2) (Fin 2) (ZMod ℓ)).charpoly := hg.2.trans hg'.2.symm
     have hdet : (g : Matrix (Fin 2) (Fin 2) (ZMod ℓ)).det = (g' : Matrix (Fin 2) (Fin 2) (ZMod ℓ)).det := by
@@ -1104,7 +1108,7 @@ theorem caseB2 (η : ℝ) (hη : η < 1 / 2) (M : ℕ) (G : Subgroup (GL (Fin 2)
   set cp : GL (Fin 2) (ZMod ℓ) → (ZMod ℓ)[X] :=
     fun h => (h : Matrix (Fin 2) (Fin 2) (ZMod ℓ)).charpoly with hcpdef
   have hv0 : v ≠ 0 := by simpa using hvw.ne_zero 0
-  have hw0 : w ≠ 0 := by simpa using hvw.ne_zero 1
+  have hw0 : w ≠ 0 := hvw.ne_zero 1
 
   let ev : (Fin 2 → F) → GL (Fin 2) (ZMod ℓ) → F := fun z k =>
     if h : ∃ a : F, ((k : Matrix (Fin 2) (Fin 2) (ZMod ℓ)).map ι) *ᵥ z = a • z then h.choose else 0
@@ -1123,7 +1127,7 @@ theorem caseB2 (η : ℝ) (hη : η < 1 / 2) (M : ℕ) (G : Subgroup (GL (Fin 2)
     · obtain ⟨h, -, rfl⟩ := Finset.mem_image.mp hf
       refine (Multiset.toFinset_card_le _).trans ((Polynomial.card_roots' _).trans ?_)
       rw [Polynomial.natDegree_map, hcpdef]
-      simp [Matrix.charpoly_natDegree_eq_dim]
+      simp
     · rw [smul_eq_mul]
       exact Nat.mul_le_mul_right _ hM
 
@@ -1178,7 +1182,7 @@ theorem caseB2 (η : ℝ) (hη : η < 1 / 2) (M : ℕ) (G : Subgroup (GL (Fin 2)
         rw [Finset.mem_coe, hHKdef, Finset.mem_filter]
         exact ⟨hhH, hK⟩
       have := Set.ncard_le_ncard hsub ((Set.toFinite _).diff)
-      rwa [Set.ncard_coe_finset, Set.ncard_diff (by exact hKG) (Set.toFinite _),
+      rwa [Set.ncard_coe_finset, Set.ncard_diff (hKG) (Set.toFinite _),
         ← Nat.card_coe_set_eq, ← Nat.card_coe_set_eq] at this
     have h3 : Nat.card K ≤ Nat.card G := Subgroup.card_le_of_le hKG
     omega
@@ -1188,7 +1192,7 @@ theorem caseB2 (η : ℝ) (hη : η < 1 / 2) (M : ℕ) (G : Subgroup (GL (Fin 2)
     have e1 : (H.card : ℝ) + Nat.card K ≤ HK.card + Nat.card G := by exact_mod_cast hsplit
     have e2 : (HK.card : ℝ) ≤ (M * 2) * (M * 2) := by exact_mod_cast hHK
     have e3 : (Nat.card G : ℝ) ≤ 2 * Nat.card K := by exact_mod_cast hidx
-    nlinarith
+    linarith
   have h2 : (Nat.card G : ℝ) ≤ 8 * (M : ℝ) ^ 2 / (1 - 2 * η) := by
     rw [le_div_iff₀ hη']; linarith
   exact_mod_cast (h2.trans (Nat.le_ceil _))

@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_eq_one_of_factorsThrough_lev_of_level_one
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_eq_one_of_factorsThrough_lev_of_level_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullbackVia_id_comp_eq_of_isPullbackVia_of_bijective_of_level_one
 
 set_option autoImplicit false
@@ -85,7 +90,7 @@ theorem solution
       · simp only [Category.assoc, IsIso.inv_hom_id, Category.comp_id]
     rw [A', Category.assoc, IsIso.hom_inv_id_assoc, B]
     apply DPS.mul_val_congr
-    · simp only [t₀, hid, Category.assoc, IsIso.inv_hom_id, Category.comp_id]
+    · simp only [t₀, hid, Category.assoc, IsIso.inv_hom_id]
     · simp only [Category.assoc]
     · simp only [Category.assoc]
   refine ⟨inv g ≫ g', ⟨IsPullback.of_horiz_isIso ⟨hw⟩, hmulh, ?_, ?_⟩, by rw [IsIso.hom_inv_id_assoc]⟩

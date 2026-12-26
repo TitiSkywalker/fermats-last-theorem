@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_map_eq_of_directed_of_injective
 
 set_option autoImplicit false
@@ -61,7 +67,7 @@ theorem exists_map_eq [Finite G] {I : Type v} [Preorder I] [IsDirected I (· ≤
     rw [HomologicalComplex.iCycles_d, ModuleCat.hom_zero, LinearMap.zero_apply]
   obtain ⟨u', hu', hdu'⟩ := exists_cocycle_lift (ι i) (hι i) n u hvals hdu
   refine ⟨i, hi₀, groupCohomology.π (A i) n (groupCohomology.cocyclesMk u' ?_), ?_⟩
-  · simpa [groupCohomology.inhomogeneousCochains.d_def] using hdu'
+  · simpa using hdu'
 
   have hπ := HomologicalComplex.homologyπ_naturality (groupCohomology.cochainsMap (MonoidHom.id G) (ι i)) n
 

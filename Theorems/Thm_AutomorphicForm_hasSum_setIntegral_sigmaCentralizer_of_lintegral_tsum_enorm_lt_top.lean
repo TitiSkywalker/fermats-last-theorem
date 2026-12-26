@@ -1,8 +1,14 @@
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_hasSum_setIntegral_sigmaCentralizer_of_lintegral_tsum_enorm_lt_top
+module
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AutomorphicForm_SigmaCentralizer
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_hasSum_setIntegral_sigmaCentralizer_of_lintegral_tsum_enorm_lt_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

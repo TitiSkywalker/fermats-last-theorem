@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Theorems.Thm_ModularCurve_thetaL_jqModC_pow_mul_prod_sq_eq
-import Theorems.Thm_ModularCurve_ssJSet_finite
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_theta_coeff
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Theorems.Thm_ModularCurve_coeff_jqModC_pow_self
-import Theorems.Thm_ModularCurve_coeff_jqModC_pow_of_lt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Theorems.Thm_ModularCurve_thetaL_jqModC_pow_mul_prod_sq_eq
+public import Theorems.Thm_ModularCurve_ssJSet_finite
+public import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
+public import Theorems.Thm_ModularCurve_coeff_jqModC_pow_self
+public import Theorems.Thm_ModularCurve_coeff_jqModC_pow_of_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_separable_thetaL_jqModC_pow_mul_aeval_eq
 attribute [-instance] ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange
 attribute [-simp] ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularCurve.tateLaurent_a₆ ModularCurve.tatePowerSeries_a₄ ModularCurve.tatePowerSeries_a₆ ModularCurve.tateLaurent_a₄ ModularCurve.tatePowerSeries_a₁ ModularCurve.tatePowerSeries_a₂ ModularCurve.tatePowerSeries_a₃ ModularCurve.tateUnivCurve_a₂ ModularCurve.tateUnivCurve_a₃ ModularCurve.tateUnivCurve_a₆ ModularCurve.nonToricPoint_fst ModularCurve.toricPoint_snd ModularCurve.tateUnivCurve_a₁ ModularCurve.nonToricPoint_snd ModularCurve.tateUnivCurve_a₄ ModularCurve.toricPoint_fst TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ TateCurve.yfun_zero TateCurve.xfun_zero
@@ -58,7 +61,7 @@ theorem leadingCoeff_pow' (f : LaurentSeries K) (n : ℕ) :
   | succ n ih => rw [pow_succ, HahnSeries.leadingCoeff_mul, ih, pow_succ]
 
 theorem coeff_jqModC_of_lt {n : ℤ} (hn : n < -1) : (jqModC K).coeff n = 0 := by
-  have h := ModularCurve.coeff_jqModC_pow_of_lt K (b := 1) (m := n) (by simpa using hn)
+  have h := ModularCurve.coeff_jqModC_pow_of_lt K (b := 1) (m := n) (hn)
   rwa [pow_one] at h
 
 theorem jqModC_ne_zero' : jqModC K ≠ 0 := by
@@ -376,7 +379,7 @@ theorem main :
     (LinearMap.ker_eq_bot.mpr (algebraMap K k).injective)
   have hπ₀ : ∀ c : K, π₀ (algebraMap K k c) = c := fun c => by
     have := LinearMap.congr_fun hπ₀' c
-    simpa using this
+    exact this
 
   set S : Polynomial K := descPoly π₀ Pk with hSdef
   have hTS : T ^ s * aeval J S = σ * R :=
@@ -415,7 +418,7 @@ theorem main :
     ring
   have hordL : (T ^ s * aeval J S).order = -(s : ℤ) - (S.natDegree : ℤ) := by
     rw [HahnSeries.order_mul (pow_ne_zero _ hT0) hA0, HahnSeries.order_pow, hoT, hoA]
-    simp only [nsmul_eq_mul, mul_neg, mul_one]
+    simp only [nsmul_eq_mul, mul_neg]
     ring
   have hdeg : S.natDegree = m := by
     have h := congrArg HahnSeries.order hTS

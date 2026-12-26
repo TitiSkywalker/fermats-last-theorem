@@ -1,27 +1,27 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_ModularCurve_exists_coe_eq_jqModC_and_transcendental_and_finiteDimensional_and_isSeparable_x1FunctionFieldC
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental
-import Theorems.Thm_ModularCurve_nonempty_integralWeightOneForm
-import Theorems.Thm_ModularCurve_exists_coe_eq_div_pow_and_mul_min_ord_le_ord_x1FunctionFieldC
-import Theorems.Thm_AlgebraicCurve_exists_divisor_eq_floor_and_mul_degree_le_of_min_ord_le
-import Theorems.Thm_AlgebraicCurve_mul_apply_eq_mul_sub_min_ord_of_eq_floor_of_mul_degree_eq_finrank
-import Theorems.Thm_AlgebraicCurve_ell_eq_degree_add_one_sub_genusFF_of_isAlgClosed_of_isSeparable
-import Theorems.Thm_AlgebraicCurve_ell_le_degree_add_ellZero
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace_zero_and_ell_zero_eq_one_of_isAlgClosed_of_transcendental
-import Theorems.Thm_ModularCurve_two_mul_genusFF_x1FunctionFieldC_add_natCard_doubleCoset_eq_index_add_two
-import Theorems.Thm_ModularCurve_finrank_adjoin_x1FunctionFieldC_eq_index_gamma1_sup_of_isAlgClosed
-import Theorems.Thm_CongruenceSubgroup_index_gamma1_sup_zpowers_neg_one_eq_three_mul_natCard_doubleCoset_and_eq_two_mul
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_linearIndependent_intSeriesC_gamma1_of_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_ModularCurve_exists_coe_eq_jqModC_and_transcendental_and_finiteDimensional_and_isSeparable_x1FunctionFieldC
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental
+public import Theorems.Thm_ModularCurve_nonempty_integralWeightOneForm
+public import Theorems.Thm_ModularCurve_exists_coe_eq_div_pow_and_mul_min_ord_le_ord_x1FunctionFieldC
+public import Theorems.Thm_AlgebraicCurve_exists_divisor_eq_floor_and_mul_degree_le_of_min_ord_le
+public import Theorems.Thm_AlgebraicCurve_mul_apply_eq_mul_sub_min_ord_of_eq_floor_of_mul_degree_eq_finrank
+public import Theorems.Thm_AlgebraicCurve_ell_eq_degree_add_one_sub_genusFF_of_isAlgClosed_of_isSeparable
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace_zero_and_ell_zero_eq_one_of_isAlgClosed_of_transcendental
+public import Theorems.Thm_ModularCurve_two_mul_genusFF_x1FunctionFieldC_add_natCard_doubleCoset_eq_index_add_two
+public import Theorems.Thm_ModularCurve_finrank_adjoin_x1FunctionFieldC_eq_index_gamma1_sup_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_linearIndependent_intSeriesC_gamma1_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_twelve_dvd_ord_sub_ord_of_coe_eq_div_of_ord_neg_x1FunctionFieldC
 attribute [-instance] CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instFinite CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap
 attribute [-instance] AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg
@@ -50,7 +50,7 @@ namespace E97cCover
 theorem intSeriesC_pow (K : Type) [Field K] (q : PowerSeries ℤ) (n : ℕ) :
     intSeriesC K (q ^ n) = intSeriesC K q ^ n := by
   induction n with
-  | zero => simp [intSeriesC]
+  | zero => simp
   | succ n ih => rw [pow_succ, intSeriesC_mul, ih, pow_succ]
 
 theorem intSeriesC_delta_ne_zero (κ : Type) [Field κ] : intSeriesC κ (PowerSeries.X * dedekindEtaUnit) ≠ 0 := by
@@ -156,12 +156,12 @@ theorem twelve_dvd
     ModularCurve.exists_isIntegralQExp_linearIndependent_intSeriesC_gamma1_of_le p κ M hM hpM 7 (by norm_num)
 
   have hTmem : ModularGroup.T ∈ Gamma1 M := by
-    rw [Gamma1_mem]; simp [ModularGroup.T]
+    rw [Gamma1_mem]; simp
   have h1per : (1 : ℝ) ∈ ((Gamma1 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
     rw [Subgroup.mem_strictPeriods_iff]
     refine ⟨ModularGroup.T, hTmem, ?_⟩
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]
+    fin_cases i <;> fin_cases j <;> simp [ModularGroup.T]
   have hpow7 : IsIntegralQExp (w.form.pow 7) (w.series ^ 7) := by
     have hf := w.isIntegralQExp
     unfold IsIntegralQExp at hf ⊢
@@ -189,7 +189,7 @@ theorem twelve_dvd
     intro i
     apply Subtype.ext
     rw [MulMemClass.coe_mul, SubmonoidClass.coe_pow, SubmonoidClass.coe_pow, hfexp, hTexp, hTgexp]
-    simp only [intSeriesC_pow, pow_one]
+    simp only [intSeriesC_pow]
     have hb := w.intSeriesC_ne_zero
     have hD := intSeriesC_delta_ne_zero κ
     field_simp
@@ -208,7 +208,7 @@ theorem twelve_dvd
     have h2 := hTgord i v
     apply neg_ediv_le_of_mul_ge 12 (by norm_num)
     push_cast at h1 h2 ⊢
-    nlinarith [h1, h2, min_le_left (0 : ℤ) (v.ord t), hTord' v]
+    linarith [h1, h2, min_le_left (0 : ℤ) (v.ord t), hTord' v]
 
   have hfli : LinearIndependent κ f := by
     rw [linearIndependent_iff']
@@ -219,7 +219,7 @@ theorem twelve_dvd
       rw [← hs]; exact Finset.sum_congr rfl fun j _ => (Algebra.smul_def _ _).symm
     have h1 : ∑ j ∈ s, algebraMap κ (LaurentSeries κ) (cf j) * ((f j : ↥(ModularCurve.x1FunctionFieldC κ M)) : LaurentSeries κ) = 0 := by
       have := congrArg (fun u : ↥(ModularCurve.x1FunctionFieldC κ M) => (u : LaurentSeries κ)) hs'
-      simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, ZeroMemClass.coe_zero] at this
+      simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul] at this
       exact this
     have h2 := congrArg (fun z : LaurentSeries κ => z * intSeriesC κ (w.series ^ 7)) h1
     simp only [Finset.sum_mul, zero_mul, mul_assoc] at h2
@@ -231,27 +231,27 @@ theorem twelve_dvd
   haveI : ∀ D : Divisor κ ↥(ModularCurve.x1FunctionFieldC κ M), FiniteDimensional κ ↥(LSpace D) := fun D => AlgebraicCurve.finiteDimensional_lSpace D
   have hdle : d ≤ ell E := by
     have hli' : LinearIndependent κ (fun i => (⟨f i, hfL i⟩ : ↥(LSpace E))) :=
-      (LinearIndependent.of_comp (LSpace E).subtype (by exact hfli))
+      (LinearIndependent.of_comp (LSpace E).subtype (hfli))
     simpa using hli'.fintype_card_le_finrank
   have hub : (ell E : ℤ) ≤ E.degree + 1 := by
     have := AlgebraicCurve.ell_le_degree_add_ellZero (K := κ) (F := ↥(ModularCurve.x1FunctionFieldC κ M)) hE0
     rw [hell0] at this; exact_mod_cast this
   have hdimZ : 6 * (idx : ℤ) + 6 * c ≤ 12 * d := by
-    have := hdim; zify at this; simpa using this
+    have := hdim; zify at this; exact this
   have hEdegZ : 12 * E.degree ≤ 7 * (idx : ℤ) := by
     have h := hEdeg
     rw [hDEGK] at h
     exact_mod_cast h
   have hdegge : 2 * (gκ : ℤ) - 1 ≤ E.degree - 1 := by
     have hdle' : (d : ℤ) ≤ ell E := by exact_mod_cast hdle
-    nlinarith [hdle', hub, hdimZ, hgen, hslack]
+    linarith [hdle', hub, hdimZ, hgen, hslack]
 
   have hRRE := AlgebraicCurve.ell_eq_degree_add_one_sub_genusFF_of_isAlgClosed_of_isSeparable κ
     (t : ↥(ModularCurve.x1FunctionFieldC κ M)) htr hfd hsep E (by linarith)
 
   have hsq : (ell E : ℤ) = d ∧ 12 * E.degree = 7 * (idx : ℤ) := by
     have hdle' : (d : ℤ) ≤ ell E := by exact_mod_cast hdle
-    constructor <;> nlinarith [hRRE, hEdegZ, hdimZ, hgen, hdle']
+    constructor <;> linarith [hRRE, hEdegZ, hdimZ, hgen, hdle']
 
   have hexact := AlgebraicCurve.mul_apply_eq_mul_sub_min_ord_of_eq_floor_of_mul_degree_eq_finrank κ
     (t : ↥(ModularCurve.x1FunctionFieldC κ M)) htr hfd T hT0 hTord' 7 12 (by norm_num) E hE (by rw [hDEGK]; exact_mod_cast hsq.2)

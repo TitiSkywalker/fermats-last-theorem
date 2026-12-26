@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_nonempty_continuousH1S_coind_equiv_continuousH1Sr
 
 set_option autoImplicit false
@@ -36,7 +41,7 @@ private lemma gwRep_mul_of_mem {s : Γ} (hs : s ∈ Δ) (x : Γ) : gwRep Δ (s *
     rw [if_neg hx, if_neg hsx]
     congr 1
     apply Quotient.sound
-    exact QuotientGroup.rightRel_apply.mpr (by simpa [mul_inv_rev, ← mul_assoc] using Δ.inv_mem hs)
+    exact QuotientGroup.rightRel_apply.mpr (by simpa [mul_inv_rev] using Δ.inv_mem hs)
 
 private noncomputable def gwDec (x : Γ) : ↥Δ := ⟨x * (gwRep Δ x)⁻¹, gw_mul_gwRep_inv_mem Δ x⟩
 
@@ -153,8 +158,7 @@ private lemma gw_sh1_injective : Function.Injective (gwSh1 S N) := by
     have := congrFun hn s
     rwa [d₀₁_hom_apply, coe_mapCocycles₁_apply] at this
   have hs1 : ∀ (s : ↥K.fixingSubgroup) (y : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ),
-      (c y).1 (s : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) = N.ρ s ((c y).1 1) := fun s y => by
-    simpa using gw_coind_apply_smul N (c y) s 1
+      (c y).1 (s : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) = N.ρ s ((c y).1 1) := fun s y => gw_coind_apply_smul N (c y) s 1
 
   have hFmem : (fun y => (c y).1 1 + n) ∈ Representation.coindV K.fixingSubgroup.subtype N.ρ := fun s y => by
     show (c ((s : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) * y)).1 1 + n = N.ρ s ((c y).1 1 + n)

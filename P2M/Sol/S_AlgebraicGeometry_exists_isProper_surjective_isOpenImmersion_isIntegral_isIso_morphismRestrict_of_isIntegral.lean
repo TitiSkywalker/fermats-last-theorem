@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_algHom_away_apply_ratio_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_algHom_away_apply_ratio_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_isIntegral_isIso_morphismRestrict_of_isIntegral
 
 set_option autoImplicit false
@@ -328,7 +333,7 @@ theorem ak_eq_bk (k : Fin D.m) : D.ak k = D.bk k := by
 lemma pr_ιι_apply (k : Fin D.m) (x : D.X') (hx : x ∈ D.V k) :
     D.pr k (D.ιι x) = D.ι k (D.πk k ⟨x, hx⟩) := by
   have := congrArg (fun h => h ⟨x, hx⟩) (D.ak_eq_bk k)
-  simp only [ak, bk, Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply,
+  simp only [ak, bk, TopCat.coe_comp, Function.comp_apply,
     Scheme.Opens.ι_apply] at this
   exact this.symm
 

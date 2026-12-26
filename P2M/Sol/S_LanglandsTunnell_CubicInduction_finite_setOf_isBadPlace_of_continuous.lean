@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
-import Theorems.Thm_NumberField_exists_finset_forall_ramificationIdx_eq_one
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
+public import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
+public import Theorems.Thm_NumberField_exists_finset_forall_ramificationIdx_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_finite_setOf_isBadPlace_of_continuous
 
 set_option autoImplicit false
@@ -40,8 +45,8 @@ theorem solution
   · obtain rfl : 𝔓.under (𝓞 ℚ) = v := h𝔓
     refine Or.inl ?_
     by_contra hv
-    exact he (hS₀ 𝔓 (by simpa using hv))
+    exact he (hS₀ 𝔓 (hv))
   · obtain rfl : 𝔓.under (𝓞 ℚ) = v := h𝔓
     refine Or.inr ⟨𝔓, ?_, rfl⟩
     by_contra hn
-    exact hr (hT 𝔓 (by simpa using hn))
+    exact hr (hT 𝔓 (hn))

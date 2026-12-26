@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgHom_exists_ringHom_comp_eq_of_closure_range_union_eq_top_of_forall_sum_mul_eq_zero
 
 set_option autoImplicit false
@@ -33,9 +39,8 @@ theorem solution
   have hβk : ∀ c : k, β₁ (algebraMap k L c) = β₀ (algebraMap k L c) := by
     intro c
     have h := hrel 2 ![algebraMap k L c, 1] ![1, -(algebraMap k L c)] (by
-      simp [Fin.sum_univ_two, AlgHom.commutes])
-    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
-      map_one, map_neg, mul_one, one_mul] at h
+      simp [Fin.sum_univ_two])
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, map_one, map_neg, mul_one, one_mul] at h
     linear_combination -h
 
   letI : Algebra k E := (β₀.comp (algebraMap k L)).toAlgebra

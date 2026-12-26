@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Tower
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
-import Theorems.Thm_CohCarrier_heckeT_comp_coeff
-import Theorems.Thm_CohCarrier_H1_moduleFinite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Tower
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
+public import Theorems.Thm_CohCarrier_heckeT_comp_coeff
+public import Theorems.Thm_CohCarrier_H1_moduleFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_mvPolynomial_aeval_eq_zero_and_aeval_notMem_of_forall_eq_zero
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex
 attribute [-simp] CohCarrier.uMat_apply_10 CohCarrier.rightQuotEquivOfDvd_apply CohCarrier.uMat_apply_11 CohCarrier.uMat_apply_01 CohCarrier.uMat_apply_00 CohCarrier.coe_uElt
@@ -88,7 +93,7 @@ theorem aeval_mem_of_forall_mem (f : Module.End k V) (W : Submodule k V)
       Module.algebraMap_end_apply]
     refine W.smul_mem a ?_
     induction n generalizing w with
-    | zero => simpa using hw
+    | zero => exact hw
     | succ n ih =>
       rw [pow_succ, Module.End.mul_apply]
       exact ih (f w) (hW w hw)
@@ -530,7 +535,7 @@ theorem main
     exact (IsLocalRing.residue_eq_zero_iff a).mpr hmem
   have hPc : MvPolynomial.aeval (R := 𝒪) c P = abar := by
     rw [mvAeval_listProd c Lt]
-    simp only [abar, Lt, List.map_map]
+    simp only [Lt, List.map_map]
     refine congrArg List.prod (List.map_congr_left fun p _ => ?_)
     simp only [Function.comp_apply]
     rw [Polynomial.aeval_def, ← Polynomial.eval_map, hlift]

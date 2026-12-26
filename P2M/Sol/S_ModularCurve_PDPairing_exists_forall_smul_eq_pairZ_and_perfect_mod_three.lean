@@ -1,59 +1,20 @@
-import Definitions.Def_ModularCurve_PDPairing
-import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Logic.Equiv.Fin.Rotate
-import Mathlib.Dynamics.PeriodicPts.Defs
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.LinearAlgebra.BilinearMap
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.Algebra.EuclideanDomain.Int
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.LinearAlgebra.Dual.Basis
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.StdBasis
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.GroupTheory.Perm.Cycle.Basic
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Tactic.FinCases
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.GroupTheory.Schreier
-import Mathlib.Tactic.FieldSimp
-import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
-import Mathlib.GroupTheory.Transfer
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.Algebra.Ring.Int.Parity
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
-import Mathlib.Dynamics.PeriodicPts.Lemmas
-import Mathlib.Algebra.Module.Hom
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.GroupTheory.CoprodI
-import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
-import Mathlib.Data.ZMod.Basic
-import Mathlib.GroupTheory.Coset.Basic
-import Mathlib.GroupTheory.SemidirectProduct
-import Mathlib.Algebra.Group.Action.End
-import Mathlib.GroupTheory.GroupAction.Defs
-import Mathlib.Algebra.Group.TypeTags.Hom
-import Mathlib.Tactic.Group
-import Mathlib.Data.Nat.Find
-import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
-import Theorems.Thm_ModularCurve_PDPairing_index_Gamma_four
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PDPairing
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.GroupTheory.Schreier
+public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+public import Mathlib.GroupTheory.CoprodI
+public import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
+public import Theorems.Thm_ModularCurve_PDPairing_index_Gamma_four
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PDPairing_exists_forall_smul_eq_pairZ_and_perfect_mod_three
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -726,7 +687,7 @@ private theorem _root_.PDPairing.Chord.ChordDiagram.dart_collapse (d : Fin (2 * 
       rfl
     have hsum : (∑ i, D.dartVec d i * D.eps i j) = D.eps c j := by
       rw [hdv]
-      simp [Pi.single_apply, ite_mul, zero_mul]
+      simp [Pi.single_apply, zero_mul]
     rw [hsum, hd, partner_pos]
     rfl
   · have hd : d = D.neg c := by rw [neg, ← hsym, Equiv.apply_symm_apply]
@@ -735,7 +696,7 @@ private theorem _root_.PDPairing.Chord.ChordDiagram.dart_collapse (d : Fin (2 * 
       rfl
     have hsum : (∑ i, D.dartVec d i * D.eps i j) = -D.eps c j := by
       rw [hdv]
-      simp [Pi.single_apply, ite_mul, zero_mul]
+      simp [Pi.single_apply, zero_mul]
     rw [hsum, hd, partner_neg]
     rcases eq_or_ne c j with rfl | hcj
     · have h1 : ¬ArcMem (D.neg c) (D.pos c) (D.pos c) := fun h => absurd h.2 (lt_irrefl _)
@@ -1163,7 +1124,7 @@ private theorem _root_.PDPairing.Chord.ChordDiagram.cycInd_orth (C : DualCycle D
     rw [hpush, Finset.sum_comm]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [Finset.sum_ite_eq]
-    simp [mul_comm]
+    simp
 
   have h2 : ∀ k, (if C.sgn k then (1 : ℤ) else -1) * D.faceVecAt p (C.chord k)
       = (if D.exitDart (C.chord k) (C.sgn k) ∈ D.orbitFinset p then (1 : ℤ) else 0)
@@ -1503,10 +1464,10 @@ private theorem _root_.PDPairing.Chord.ChordDiagram.exists_dualCycle (w : Fin n 
         rcases lt_or_gt_of_ne hwi with hneg | hpos
         · rw [hk₀e, flowSgn_false hneg]
           simp only [Bool.false_eq_true, if_false]
-          nlinarith
+          linarith
         · rw [hk₀e, flowSgn_true hpos]
           simp only [if_true]
-          nlinarith
+          linarith
       · exfalso
         exact hi (Finset.sum_eq_zero fun k hk => if_neg fun he => hhit ⟨k, hk, he⟩)
     ·
@@ -2213,7 +2174,7 @@ private theorem dotProduct_perfect {ι : Type*} [Fintype ι] [DecidableEq ι]
     (l : (ι → R) →ₗ[R] R) : ∃! v : ι → R, ∀ w : ι → R, (∑ i, v i * w i) = l w := by
   refine ⟨fun i => l (Pi.single i 1), fun w => ?_, fun v' hv' => ?_⟩
   · have hw : w = ∑ i, w i • Pi.single i (1 : R) := by
-      ext j; simp [Finset.sum_apply, Pi.single_apply]
+      ext j; simp [Pi.single_apply]
     conv_rhs => rw [hw, map_sum]
     simp only [map_smul, smul_eq_mul]
     exact Finset.sum_congr rfl fun i _ => mul_comm _ _
@@ -2272,7 +2233,7 @@ private theorem perfect_of_eval
       rw [h1, hEval]; rfl
     intro c
     have hc : c = ∑ j, c j • Pi.single j (1 : R) := by
-      ext i; simp [Finset.sum_apply, Pi.single_apply]
+      ext i; simp [Pi.single_apply]
     rw [hc, map_sum, map_sum, map_sum]
     simp only [map_smul, hF, smul_eq_mul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
@@ -2649,7 +2610,7 @@ private theorem _root_.PDPairing.Chord.ChordDiagram.vecCoordR_mem_faceKer (f : H
         congr 1
         show D.faceLattice.mkQ _ = D.faceLattice.mkQ _
         congr 1; ext i
-        simp [Finset.sum_apply, Pi.single_apply]
+        simp [Pi.single_apply]
     _ = 0 := by rw [key, map_zero]
 
 p2m_export "PDPairing.Chord.ChordDiagram" "vecCoordR_mem_faceKer"
@@ -3493,7 +3454,7 @@ private theorem Fatgraph.chordFace_minimalPeriod {t : Finset D} (H : Fatgraph t)
   simp only [Function.IsPeriodicPt, Function.IsFixedPt]
   rw [← perm_pow_apply', ← perm_pow_apply',
     ← H.chordFace_equivariant_pow Dg φ hrot hpart]
-  exact ⟨fun h => by simpa using φ.injective h, fun h => by rw [h]⟩
+  exact ⟨fun h => φ.injective h, fun h => by rw [h]⟩
 
 private theorem Fatgraph.chordFace_sameCycle_iff {t : Finset D} (H : Fatgraph t) {n : ℕ}
     (Dg : PDPairing.Chord.ChordDiagram n) (φ : ↥t ≃ Fin (2 * n))
@@ -4820,7 +4781,7 @@ private theorem cusp_tower_abstract (hle : K' ≤ K) [K'.FiniteIndex] [K.FiniteI
               (c' : G)⁻¹ := by
   refine ⟨(towerEquiv g hle).symm, ?_⟩
   intro q o
-  simpa using acuspGen_towerEquiv_conj g hle q o
+  exact acuspGen_towerEquiv_conj g hle q o
 
 end ModularCurve.PDPairing.CuspTower
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_exists_forall_smul_eq_pairZ_and_perfect_mod_three.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_exists_forall_smul_eq_pairZ_and_perfect_mod_three.PDPairing P2MW.S_ModularCurve_PDPairing_exists_forall_smul_eq_pairZ_and_perfect_mod_three.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_exists_forall_smul_eq_pairZ_and_perfect_mod_three.PDPairing.ChordDual P2MW.S_ModularCurve_PDPairing_exists_forall_smul_eq_pairZ_and_perfect_mod_three.PDPairing.ChordPerfect P2MW.S_ModularCurve_PDPairing_exists_forall_smul_eq_pairZ_and_perfect_mod_three.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_exists_forall_smul_eq_pairZ_and_perfect_mod_three.PDPairing.Cover"
@@ -4874,7 +4835,7 @@ private theorem map_E_val (x : ZMod 4) :
 
 private theorem map_neg_one :
     ((SLMOD(4) (-1 : SL(2, ℤ))) : Matrix (Fin 2) (Fin 2) (ZMod 4)) = !![-1, 0; 0, -1] := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.SpecialLinearGroup.map]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 private def liftFn (a b c : ZMod 4) : SL(2, ℤ) :=
   U ((c * a).val : ℤ) * (if a = 1 then 1 else -1) * E ((a * b).val : ℤ)
@@ -5166,7 +5127,7 @@ private theorem HFun_secChange (sec' : G ⧸ K → G) (hsec' : ∀ q : G ⧸ K, 
 
   have h1 : h' 1 = 0 := by
     have h := hh' 1 1
-    simp only [mul_one, ofMul_one, map_zero, OneMemClass.coe_one, mul_zero, sub_zero, sub_self] at h
+    simp only [mul_one, ofMul_one, map_zero, mul_zero, sub_zero, sub_self] at h
     linear_combination -h
   have hinv : ∀ k : K, h' k⁻¹ = - h' k := by
     intro k
@@ -5201,7 +5162,7 @@ private theorem HFun_secChange (sec' : G ⧸ K → G) (hsec' : ∀ q : G ⧸ K, 
         - y (Additive.ofMul (sec q)) + y (Additive.ofMul g) + y (Additive.ofMul (sec (g⁻¹ • q))) := by
       simp only [coe_gam, ofMul_mul, ofMul_inv, map_add, map_neg]
     rw [gam_secChange K sec hsec sec' hsec' q g, hh', hh', hinv, hs' q, hs' (g⁻¹ • q)]
-    simp only [ofMul_mul, ofMul_inv, map_add, map_neg, Subgroup.coe_mul, Subgroup.coe_inv, hyγ, hD]
+    simp only [ofMul_mul, ofMul_inv, map_add, map_neg, Subgroup.coe_mul, Subgroup.coe_inv, hyγ]
     ring
   calc HFun K sec' hsec' h' x y g
       = ∑ q : G ⧸ K, ((h' (gam K sec hsec q g) + x (Additive.ofMul (gam K sec hsec q g)) *
@@ -5237,7 +5198,7 @@ private theorem HFun_transferFunction_eq [K.FiniteIndex] (u : G)
   classical
   have h1 : h' 1 = 0 := by
     have h := hh' 1 1
-    simp only [mul_one, ofMul_one, map_zero, OneMemClass.coe_one, mul_zero, sub_zero, sub_self] at h
+    simp only [mul_one, ofMul_one, OneMemClass.coe_one, mul_zero, sub_zero, sub_self] at h
     linear_combination -h
 
   have hval : ∀ (o : Quotient (orbitRel (Subgroup.zpowers u) (G ⧸ K)))
@@ -8466,7 +8427,7 @@ private theorem rot_letter_eq_zero (X : Model ℤ N)
     set r := letter X (ModularGroup.T * ModularGroup.S) z with hr
     have hxr : (x : Additive (Gamma0 N) →+ ℤ) (Additive.ofMul r) = 0 := by
       have h := congrArg (fun g => (x : Additive (Gamma0 N) →+ ℤ) (Additive.ofMul g)) hcube
-      simp only [ofMul_pow, map_nsmul, nsmul_eq_mul, Nat.cast_ofNat, parabolic_negOne hx] at h
+      simp only [ofMul_pow, map_nsmul, nsmul_eq_mul, parabolic_negOne hx] at h
       omega
     have hyr : (y : Additive (Gamma0 N) →+ ℤ) (Additive.ofMul r) = 0 := by
       have h := congrArg (fun g => (y : Additive (Gamma0 N) →+ ℤ) (Additive.ofMul g)) hcube

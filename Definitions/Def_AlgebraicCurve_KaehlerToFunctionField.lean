@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_PlacesOf
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_PlacesOf
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,7 +24,7 @@ theorem germToFunctionField_algebraMap (U : X.Opens) [Nonempty U] (r : k) :
     (X.germToFunctionField U).hom ((Scheme.TwoAffineOpenCover.algebraOfHom c U).algebraMap r)
       = baseToFunctionField c r := by
   rw [Scheme.TwoAffineOpenCover.algebraMap_algebraOfHom]
-  simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply]
+  simp only [RingHom.coe_comp, Function.comp_apply]
   change (c.appLE ⊤ U le_top ≫ X.germToFunctionField U).hom _
     = (c.appTop ≫ X.presheaf.germ ⊤ (genericPoint X) trivial).hom _
   congr 2

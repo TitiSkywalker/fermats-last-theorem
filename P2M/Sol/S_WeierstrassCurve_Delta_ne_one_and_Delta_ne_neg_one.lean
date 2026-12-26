@@ -1,10 +1,13 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Positivity
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.Data.ZMod.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Delta_ne_one_and_Delta_ne_neg_one
 
 namespace M4cP4TateZ
@@ -42,8 +45,8 @@ theorem exists_prime_ne_three_odd_factorization {n : ℕ} (h5 : n % 8 = 5) :
     have hk := (Nat.squarefree_iff_factorization_le_one ha0).mp hsq 3
     generalize hk' : a.factorization 3 = k at hk ha3
     interval_cases k
-    · exact Or.inl (by simpa using ha3)
-    · exact Or.inr (by simpa using ha3)
+    · exact Or.inl (ha3)
+    · exact Or.inr (ha3)
 
   have hb8 : b ^ 2 % 8 = 0 ∨ b ^ 2 % 8 = 1 ∨ b ^ 2 % 8 = 4 := by
     rw [Nat.pow_mod]

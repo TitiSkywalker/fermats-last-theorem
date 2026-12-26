@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_integral_indicator_pi_twistedShift_mul_eq_integral_indicator_mul_of_forall_integral_eq_one
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SigmaCentralizer
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_integral_indicator_pi_twistedShift_mul_eq_integral_indicator_mul_of_forall_integral_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

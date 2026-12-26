@@ -1,12 +1,16 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawProd
-import Definitions.Def_QuaternionAlgebra_Order
-import Theorems.Thm_CerednikDrinfeld_QM_exists_act_prod_of_algHom_matrix_of_isOrder
-import Theorems.Thm_CerednikDrinfeld_QM_trace_eq_intCast_of_isTangentVector_prod_of_smoothOfRelativeDimension_one
-import Theorems.Thm_GoodReductionJacobian_abelianSchemePropertyBundle_prodStr
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawProd
+public import Theorems.Thm_CerednikDrinfeld_QM_exists_act_prod_of_algHom_matrix_of_isOrder
+public import Theorems.Thm_CerednikDrinfeld_QM_trace_eq_intCast_of_isTangentVector_prod_of_smoothOfRelativeDimension_one
+public import Theorems.Thm_GoodReductionJacobian_abelianSchemePropertyBundle_prodStr
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_nonempty_fakeEllipticCurve_one_of_act_of_algHom_matrix_of_trace
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -79,7 +83,7 @@ theorem topologicalKrullDim_fibre_eq {K : Type} [Field K] {X : Scheme.{0}} (g : 
   haveI : Subsingleton ↥(Spec (CommRingCat.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
   have huniv : g.base ⁻¹' {s} = Set.univ := by
     ext x
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_univ, iff_true]
+    simp only [Set.mem_preimage, Set.mem_univ, iff_true]
     exact Subsingleton.elim _ _
   rw [huniv, IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ X).isHomeomorph]
   haveI : Nonempty X := ⟨e.base (IsLocalRing.closedPoint K)⟩

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_GalRep
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_exists_galoisTower_of_continuous_surjective
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_GalRep
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_exists_galoisTower_of_continuous_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped MatrixGroups
 

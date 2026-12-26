@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_KaehlerDifferential_D_ne_zero_of_forall_pow_ne
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_KaehlerDifferential_D_ne_zero_of_forall_pow_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FormallySmooth_linearIndepOn_pow_of_linearIndepOn_id
 
 set_option autoImplicit false
@@ -70,7 +75,7 @@ theorem Algebra.FormallySmooth.linearIndepOn_pow_aux29
       have hcoord : ∀ j, ∑ x ∈ s, (B.repr (KaehlerDifferential.D k₀ k (c x)) j) • x ^ p = 0 := by
         intro j
         have := congrArg (fun t => BK.repr t j) hT0
-        simp only [hT, map_sum, map_zero, Finsupp.coe_zero, Pi.zero_apply, Finsupp.coe_finsetSum, Finset.sum_apply,
+        simp only [hT, map_sum, Finsupp.coe_zero, Pi.zero_apply, Finsupp.coe_finsetSum, Finset.sum_apply,
           Module.Basis.baseChange_repr_tmul, BK] at this
         exact this
 
@@ -107,7 +112,7 @@ theorem Algebra.FormallySmooth.linearIndepOn_pow_aux29
       rw [Algebra.smul_def, Algebra.smul_def, mul_pow, ← map_pow, hb x hx]
     have hsum0 : ∑ x ∈ s, b x • x = 0 := pow_eq_zero_iff hp.ne_zero |>.mp hsum
     rw [linearIndepOn_finset_iff] at hs
-    have hb0 := hs b (by simpa using hsum0) x₀ hx₀
+    have hb0 := hs b (hsum0) x₀ hx₀
     have : c x₀ = 0 := by rw [← hb x₀ hx₀, hb0, zero_pow hp.ne_zero]
     rw [hc₀] at this
     exact one_ne_zero this
@@ -116,5 +121,4 @@ theorem solution
     {k K : Type u} [Field k] [Field K] [Algebra k K] [Algebra.FormallySmooth k K]
     (p : ℕ) (hp : p.Prime) [ExpChar k p]
     (s : Finset K) (hs : LinearIndepOn k _root_.id (s : Set K)) :
-    LinearIndepOn k (· ^ p) (s : Set K) := by
-  exact Algebra.FormallySmooth.linearIndepOn_pow_aux29 p hp s hs
+    LinearIndepOn k (· ^ p) (s : Set K) := Algebra.FormallySmooth.linearIndepOn_pow_aux29 p hp s hs

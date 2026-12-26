@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_continuousAddEquiv_measurePreserving_act_sub_algebraMap_mul_of_norm_ne_one
-import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_bijective_act_sub_algebraMap_mul_of_norm_ne_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_continuousAddEquiv_measurePreserving_act_sub_algebraMap_mul_of_norm_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integrable_and_integral_finsum_borel_div_mem_inv_unipotentGL2_mul_eq_integral_finsum_of_norm_ne_one
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -107,7 +110,7 @@ theorem unipotent_mul_diag2 (p q : Rˣ) (u : R) :
     unipotentGL2 u * diag2 p q = diag2 p q * unipotentGL2 (((p⁻¹ : Rˣ) : R) * (q : R) * u) := by
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, diag2_val, unipotentGL2_coe, unipotentGL2_coe]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   rw [← mul_assoc, ← mul_assoc, Units.mul_inv, one_mul, mul_comm]
 
 theorem val_diag2_mul_unipotent (p q : Rˣ) (s : R) :
@@ -129,11 +132,11 @@ theorem continuous_matrix_two {X : Type*} [TopologicalSpace X] {f : X → Matrix
 theorem continuous_unipotentGL2' [IsTopologicalRing R] : Continuous fun v : R => (unipotentGL2 v : GL (Fin 2) R) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · show Continuous fun v : R => !![(1 : R), v; 0, 1]
-    exact continuous_matrix_two (by simpa using continuous_const) (by simp; exact continuous_id)
-      (by simpa using continuous_const) (by simpa using continuous_const)
+    exact continuous_matrix_two (continuous_const) (by simp; exact continuous_id)
+      (continuous_const) (continuous_const)
   · show Continuous fun v : R => !![(1 : R), -v; 0, 1]
-    exact continuous_matrix_two (by simpa using continuous_const) (by simpa using continuous_neg)
-      (by simpa using continuous_const) (by simpa using continuous_const)
+    exact continuous_matrix_two (continuous_const) (continuous_neg)
+      (continuous_const) (continuous_const)
 
 end GL2
 
@@ -168,7 +171,7 @@ theorem eq_diag2_mul_unipotent_of_upper (b : GL (Fin 2) L) (h10 : (b : Matrix (F
   rw [val_diag2_mul_unipotent]
   fin_cases i <;> fin_cases j
   · simp
-  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val', coe_e0]
     rw [mul_div_cancel₀ _ h0]
   · simp [h10]
@@ -195,7 +198,7 @@ theorem param_injective : Function.Injective (param (L := L)) := by
   have h00 := congrFun (congrFun hv 0) 0
   have h01 := congrFun (congrFun hv 0) 1
   have h11 := congrFun (congrFun hv 1) 1
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, Matrix.empty_val'] at h00 h01 h11
   have hp : p = p' := Units.ext h00
   have hq : q = q' := Units.ext h11
@@ -212,12 +215,12 @@ theorem param_bijOn : Set.BijOn (param (L := L)) (dom A) (BA A) := by
       simp [param]
     · show ((param ((p, q), s) : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 0 /
           ((param ((p, q), s) : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 1 ∈ A
-      simp [param, val_diag2_mul_unipotent] at hc ⊢
+      simp [param] at hc ⊢
       exact hc
   · rintro γ ⟨h10, hA⟩
     refine ⟨((e0 γ h10, e1 γ h10), (γ : Matrix (Fin 2) (Fin 2) L) 0 1 / (γ : Matrix (Fin 2) (Fin 2) L) 0 0), ?_, ?_⟩
     · show ((e0 γ h10 : Lˣ) : L) / ((e1 γ h10 : Lˣ) : L) ∈ A
-      simpa using hA
+      exact hA
     · exact (eq_diag2_mul_unipotent_of_upper γ h10).symm
 
 end Param
@@ -371,7 +374,7 @@ theorem exists_isCompact_support_Psi (hφs : HasCompactSupport φ) (pq : Lˣ × 
   show ιA L ((pq.1⁻¹ : Lˣ) : L) * ((globalPoints (𝓞 L) L (diag2 pq.1 pq.2) * unipotentGL2 v : AdelicGL2 (𝓞 L) L) :
       Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 1 = v
   rw [globalPoints_diag2, val_diag2_mul_unipotent]
-  simp only [Units.coe_map, MonoidHom.coe_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one,
+  simp only [Units.coe_map, MonoidHom.coe_coe, Matrix.of_apply, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, Matrix.cons_val_zero]
   rw [← mul_assoc, ← map_mul, Units.inv_mul, map_one, one_mul]
 
@@ -523,7 +526,7 @@ theorem sub_mem_iff [FiniteDimensional K L] [IsGalois K L]
     θ K L D σ v - ιA L c * v ∈ Λ L ↔ v ∈ Λ L := by
   set TL : L →ₗ[K] L := (σ : L ≃ₐ[K] L).toLinearMap - c • LinearMap.id with hTL
   have hTL_apply : ∀ y : L, TL y = σ y - c * y := fun y => by
-    simp [hTL, smul_eq_mul]
+    simp [hTL]
   have hcompat : ∀ y : L, θ K L D σ (ιA L y) - ιA L c * ιA L y = ιA L (TL y) := fun y => by
     rw [hTL_apply, map_sub, map_mul, θ_ιA]
   have hbij := M4aHerbrand.IdeleGaloisDescent.bijective_act_sub_algebraMap_mul_of_norm_ne_one D hgen c hc

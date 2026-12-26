@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_WeilPairingFun
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_WeilPairingFun
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_map_transEquiv_eq_transEquiv_map_of_algHom
 
 set_option autoImplicit false

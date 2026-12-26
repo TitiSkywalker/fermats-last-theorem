@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_GaloisRep_CompletionBridge
-import P2M.Util
-import P2M.Sol.S_GaloisRepAdic_false_of_residual_tresRamifiee_of_root_one_add_prime_inertia_sub_mem
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import P2M.Util
+public import P2M.Sol.S_GaloisRepAdic_false_of_residual_tresRamifiee_of_root_one_add_prime_inertia_sub_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem GaloisRepAdic.false_of_residual_tresRamifiee_of_root_one_add_prime_inertia_sub_mem

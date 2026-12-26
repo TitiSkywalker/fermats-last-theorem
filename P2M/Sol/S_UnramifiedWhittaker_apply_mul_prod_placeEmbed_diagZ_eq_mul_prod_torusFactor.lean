@@ -1,5 +1,11 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UnramifiedWhittaker_apply_mul_prod_placeEmbed_diagZ_eq_mul_prod_torusFactor
 
 set_option autoImplicit false
@@ -87,7 +93,7 @@ private theorem tsum_heckeRecursionSeq_mul_heckePoly (hN : N ≠ 0) {Y : ℂ}
   have e1 : 1 + ∑' m, heckeRecursionSeq N lam om (m + 1) * Y ^ (m + 1) =
       ∑' m, heckeRecursionSeq N lam om m * Y ^ m := by
     have h := hs.sum_add_tsum_nat_add 1
-    simpa [Finset.sum_range_one] using h
+    simpa using h
   have e2 : (1 + lam / N * Y) + ∑' m, heckeRecursionSeq N lam om (m + 2) * Y ^ (m + 2) =
       ∑' m, heckeRecursionSeq N lam om m * Y ^ m := by
     have h := hs.sum_add_tsum_nat_add 2
@@ -149,13 +155,13 @@ private theorem diagZ_mul_repSome (m : ℤ) (β : K) :
     diagZ π hπ m * repSome π hπ β = unipotent (π ^ m * β) * diagZ π hπ (m + 1) := by
   refine GeneralLinearGroup.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [diagZ, repSome, unipotent, Matrix.mul_apply, Fin.sum_univ_two, zpow_add_one₀ hπ]
+    simp [diagZ, repSome, unipotent, Matrix.mul_apply, zpow_add_one₀ hπ]
 
 private theorem diagZ_succ_mul_repInf (m : ℤ) :
     diagZ π hπ (m + 1) * repInf π hπ = diagZ π hπ m * scalarPi π hπ := by
   refine GeneralLinearGroup.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [diagZ, repInf, scalarPi, Matrix.mul_apply, Fin.sum_univ_two, zpow_add_one₀ hπ]
+    simp [diagZ, repInf, scalarPi, Matrix.mul_apply, zpow_add_one₀ hπ]
 
 private theorem diagZ_mul_unipotent (m : ℤ) (x : K) :
     diagZ π hπ m * unipotent x = unipotent (π ^ m * x) * diagZ π hπ m := by
@@ -261,7 +267,7 @@ private theorem torusValue_eq_mul_heckeRecursionSeq {I : Type*} [Fintype I] [Non
     have k0 := key 0
     rw [torusValue_eq_zero_of_neg hN hK hψ1 hg₀ (by norm_num : ((0 : ℕ) : ℤ) - 1 < 0), mul_zero,
       add_zero] at k0
-    simpa using k0.symm
+    exact k0.symm
   · intro k
     have k1 := key (k + 1)
     have e1 : (((k + 1 : ℕ) : ℤ) - 1) = (k : ℤ) := by push_cast; ring

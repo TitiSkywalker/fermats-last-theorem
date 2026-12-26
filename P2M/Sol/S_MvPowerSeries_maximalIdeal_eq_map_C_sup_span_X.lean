@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.AdicCompletion.Noetherian
-import P2M.Util
+module
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.AdicCompletion.Noetherian
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_maximalIdeal_eq_map_C_sup_span_X
 
 set_option autoImplicit false
@@ -41,12 +47,12 @@ theorem mem_span_X_of_constantCoeff_eq_zero [Finite σ] (φ : MvPowerSeries σ R
     have : ψ = 0 := by
       ext m
       by_cases hm : m = 0
-      · subst hm; simpa using h0
+      · subst hm; exact h0
       · rw [map_zero]
         refine hs m fun hsub => hm ?_
         ext j
         have : j ∉ m.support := fun hj => by simpa using hsub hj
-        simpa [Finsupp.mem_support_iff] using this
+        simpa using this
     rw [this]; exact Ideal.zero_mem _
   | insert i s hi ih =>
     intro ψ h0 hs
@@ -66,7 +72,7 @@ theorem mem_span_X_of_constantCoeff_eq_zero [Finite σ] (φ : MvPowerSeries σ R
         · refine hs m fun hsub => hm fun j hj => ?_
           have hj' := hsub hj
           rcases Finset.mem_insert.mp hj' with rfl | h
-          · exact absurd hmi (by simpa [Finsupp.mem_support_iff] using hj)
+          · exact absurd hmi (by simpa using hj)
           · exact h
         · rfl
     have : ψ = dropVar i ψ + X i * q := by rw [← hq]; ring

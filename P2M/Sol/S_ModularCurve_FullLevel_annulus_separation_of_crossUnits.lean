@@ -1,11 +1,16 @@
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_integers_le_of_annulus_attached_of_forall_mem_of_param_mem_units
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_integers_le_of_annulus_attached_of_forall_mem_of_param_mem_units
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_annulus_separation_of_crossUnits
 
 set_option autoImplicit false
@@ -47,14 +52,14 @@ theorem isUnit_of_evalAt_ne_zero (v : Place K F) (hv : v.IsRational) {f : F}
 theorem evalAt_pow (v : Place K F) (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring)
     (n : ℕ) : v.evalAt (f ^ n) = v.evalAt f ^ n := by
   induction n with
-  | zero => simp [Place.evalAt_one]
+  | zero => simp
   | succ n ih => rw [pow_succ, pow_succ, v.evalAt_mul hv (pow_mem hf n) hf, ih]
 
 theorem inv_mem_of_isUnit (V : ValuationSubring F) {u : F} (hu : u ∈ V) (h : IsUnit (⟨u, hu⟩ : V)) :
     u⁻¹ ∈ V := by
   obtain ⟨w, hw⟩ := h.exists_right_inv
   have hw' : u * (w : F) = 1 := by
-    have := congrArg Subtype.val hw; simpa using this
+    have := congrArg Subtype.val hw; exact this
   have : u⁻¹ = (w : F) := inv_eq_of_mul_eq_one_right hw'
   rw [this]; exact w.2
 

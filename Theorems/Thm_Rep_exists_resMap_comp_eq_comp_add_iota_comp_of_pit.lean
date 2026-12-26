@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_RelationModule
-import Definitions.Def_GroupCohomology_RelationModuleRes
-import P2M.Util
-import P2M.Sol.S_Rep_exists_resMap_comp_eq_comp_add_iota_comp_of_pit
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_RelationModule
+public import Definitions.Def_GroupCohomology_RelationModuleRes
+public import P2M.Util
+public import P2M.Sol.S_Rep_exists_resMap_comp_eq_comp_add_iota_comp_of_pit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory

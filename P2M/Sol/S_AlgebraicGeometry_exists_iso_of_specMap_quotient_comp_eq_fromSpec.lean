@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_AlgHom_bijective_and_comap_eq_of_forall_sub_mem_map_of_mul_eq_bot
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_AlgHom_bijective_and_comap_eq_of_forall_sub_mem_map_of_mul_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_iso_of_specMap_quotient_comp_eq_fromSpec
 
 set_option autoImplicit false

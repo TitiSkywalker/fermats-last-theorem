@@ -1,15 +1,16 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_existsUnique_eq_prod_zpow_of_forall_comm_of_forall_endDegree_ne_zero
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_endDegree_ne_zero_of_forall_act_comp_eq_of_ne_one
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_eq_pow_of_forall_isTorsionPoint_schemeHomOverComp_eq_one
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_natCard_isTorsionPoint_eq_pow_of_natCast_ne_zero
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_smoothOfRelativeDimension_two
-import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_surjective_of_isAlgClosed_of_connectedSpace
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_point_of_isReduced_of_locallyOfFiniteType
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_existsUnique_eq_prod_zpow_of_forall_comm_of_forall_endDegree_ne_zero
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_endDegree_ne_zero_of_forall_act_comp_eq_of_ne_one
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_natCard_isTorsionPoint_eq_pow_of_natCast_ne_zero
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_smoothOfRelativeDimension_two
+public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_forall_mapPt_mapPt_mul_zpow_eq_zpow_of_forall_act_comp_eq
 attribute [-instance] AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing
 attribute [-instance] TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral
@@ -102,7 +103,7 @@ theorem exists_eq_smul_one_of_forall (h2 : finrank F W = 2) (x : Module.End F W)
   obtain ⟨u', huu'⟩ := exists_linearIndependent_pair_of_one_lt_finrank h1 hu
   have hu' : u' ≠ 0 := by
     have := huu'.ne_zero 1
-    simpa using this
+    exact this
   have hsum : u + u' ≠ 0 := by
     intro h0
     have := (LinearIndependent.pair_iff.mp huu') 1 1 (by simpa using h0)
@@ -154,7 +155,7 @@ theorem exists_apply_eq_imp_eq (h2 : finrank F W = 2) {ι : Type*} (c : ι → M
     obtain ⟨a, ha⟩ := hs i
     obtain ⟨b, hb⟩ := hs j
     rw [ha, hb] at hij ⊢
-    have : a = b := smul_left_injective F hv (by simpa using hij)
+    have : a = b := smul_left_injective F hv (hij)
     rw [this]
 
 end CyclicVector
@@ -323,7 +324,7 @@ def ptHom : EndR L →+ Additive (Pts L f) where
 
 theorem pt_zsmul (n : ℤ) (β : EndR L) : (n • β).pt = β.pt ^ n := by
   have := map_zsmul (ptHom (L := L)) n β
-  simpa using congrArg Additive.toMul this
+  exact congrArg Additive.toMul this
 
 theorem pt_nsmul (n : ℕ) (β : EndR L) : (n • β).pt = β.pt ^ n := by
   have := pt_zsmul (n : ℤ) β
@@ -794,7 +795,7 @@ theorem finrank_sat_le_two (hB : IsIndefiniteRamifiedExactlyAt a b q q') (hΛ : 
       left_inv := fun v => by
         show e v + w (e (w v)) = v
         have := LinearMap.congr_fun hdec v
-        simpa using this
+        exact this
       right_inv := fun p => by
         obtain ⟨⟨x, hx⟩, ⟨y, hy⟩⟩ := p
         rw [hWmem] at hx hy
@@ -841,12 +842,12 @@ theorem finrank_sat_le_two (hB : IsIndefiniteRamifiedExactlyAt a b q q') (hΛ : 
     rw [this]; exact hβ)
   have hW0 : ∀ v ∈ W, ρ E.L ℓ ((β : ↥(Cring E)) : EndR E.L) v = 0 := fun v hv => by
     have := congrArg Subtype.val (LinearMap.congr_fun hc0 ⟨v, hv⟩)
-    simpa [c, LinearMap.restrict_apply] using this
+    simpa [c] using this
   have hV0 : ρ E.L ℓ ((β : ↥(Cring E)) : EndR E.L) = 0 := by
     refine LinearMap.ext fun v => ?_
     have hv : v = e v + w (e (w v)) := by
       have := LinearMap.congr_fun hdec v
-      simpa using this.symm
+      exact this.symm
     rw [hv, map_add, hW0 _ (heW v), ← Module.End.mul_apply, (hcw β).eq, Module.End.mul_apply,
       hW0 _ (heW _), map_zero, LinearMap.zero_apply, add_zero]
   obtain ⟨γ, hγ⟩ := exists_eq_smul_of_ρ_eq_zero hA hℓk hV0
@@ -865,7 +866,7 @@ theorem exists_quadratic (hqq' : q' ≠ q) (hB : IsIndefiniteRamifiedExactlyAt a
   obtain ⟨t, n, h⟩ := exists_mul_self_add_zsmul_one_eq hrank ⟨Φc, self_mem_sat Φc⟩
   refine ⟨t, n, ?_⟩
   have h1 := congrArg (fun x : ↥(sat Φc) => (Cring E).subtype (x : ↥(Cring E))) h
-  simpa [Φc] using h1
+  simpa using h1
 
 end QM
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_forall_mapPt_mapPt_mul_zpow_eq_zpow_of_forall_act_comp_eq.P2mKcQuadIntV2.EndR P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_forall_mapPt_mapPt_mul_zpow_eq_zpow_of_forall_act_comp_eq.P2mKcQuadIntV2"
@@ -895,7 +896,7 @@ theorem solution
   refine ⟨t, n, fun s P => ?_⟩
   have h1 := congrArg (fun β => Additive.toMul
     (P2mKcQuadIntV2.EndR.evalAt (L := E.L) (show P2mKcQuadIntV2.Pts E.L s from P) β)) h
-  simp only [map_add, map_zsmul, toMul_add, toMul_zsmul, P2mKcQuadIntV2.EndR.evalAt_apply] at h1
+  simp only [map_add, map_zsmul, toMul_add, toMul_zsmul] at h1
   exact h1
 
 end

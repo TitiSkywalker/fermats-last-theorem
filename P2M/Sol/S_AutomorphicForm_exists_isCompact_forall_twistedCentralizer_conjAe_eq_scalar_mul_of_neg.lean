@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isCompact_forall_twistedCentralizer_conjAe_eq_scalar_mul_of_neg
 
 set_option autoImplicit false
@@ -107,7 +113,7 @@ theorem isCompact_S (c : ℝ) (hc : c < 0) : IsCompact (S c) := by
     have ha : ‖p.1‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg p.2, sq_nonneg ‖p.2‖]
     have he : ‖p.2‖ ^ 2 ≤ 1 / -c := by
       rw [div_eq_mul_inv, le_mul_inv_iff₀ hc']
-      nlinarith [sq_nonneg ‖p.1‖]
+      linarith [sq_nonneg ‖p.1‖]
     constructor
     · exact le_trans (by nlinarith [norm_nonneg p.1]) (le_max_left _ _)
     · refine le_trans ?_ (le_max_right _ _)
@@ -156,7 +162,7 @@ theorem twRel_qU (c : ℝ) (hc : c ≠ 0) (p : S c) : TwRel (D0 c hc) (qU c p) :
   refine Units.ext ?_
   rw [Units.val_mul, Units.val_mul, qU_val, D0_val, cjGL_val, qU_val, qM]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 section NormalForm
 
@@ -169,7 +175,7 @@ theorem normEq (i j : Fin 2) :
       if i = j then (c : ℂ) else 0 := by
   have h := congrFun (congrFun hD i) j
   rw [Units.val_mul, Matrix.mul_apply, cjGL_val] at h
-  simp only [Matrix.map_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_ite, mul_one, mul_zero] at h
+  simp only [Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_ite, mul_one, mul_zero] at h
   exact h
 
 include hc hD in
@@ -199,10 +205,10 @@ theorem conj_eq : D * cjGL (xD c hc D hD) = xD c hc D hD * D0 c hc.ne := by
   have h00 := normEq c D hD 0 0
   have h10 := normEq c D hD 1 0
   rw [Fin.sum_univ_two] at h00 h10
-  simp only [if_pos, if_neg, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, not_false_eq_true, reduceIte] at h00 h10
+  simp only [if_pos, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, not_false_eq_true, reduceIte] at h00 h10
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply]
+    simp [Matrix.mul_apply, Matrix.map_apply]
   · exact h00
   · exact h10
 
@@ -278,7 +284,7 @@ theorem core (c : ℝ) (hc : c < 0) (D : GL (Fin 2) ℂ)
       rw [Matrix.eta_fin_two ((s : GL (Fin 2) ℂ) : M2), h01, h11, qM]
       have hene : (e : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hepos.ne'
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [ha, hf, Matrix.smul_apply] <;> field_simp
+      fin_cases i <;> fin_cases j <;> simp [ha, hf] <;> field_simp
     have hsu : s = rs e hepos.ne' * qU c ⟨(a, f), hp⟩ := by
       refine Units.ext ?_
       show ((s : GL (Fin 2) ℂ) : M2) = _
@@ -302,7 +308,7 @@ def ρr : TT ≃+* ℂ :=
   @AlgEquiv.toRingEquiv ℝ (ℂ ⊗[ℝ] ℝ) ℂ _ _ _ Algebra.TensorProduct.leftAlgebra _ (Algebra.TensorProduct.rid ℝ ℝ ℂ)
 
 theorem ρr_tmul (z : ℂ) (s : ℝ) : ρr (z ⊗ₜ s) = (s : ℂ) * z := by
-  simp [ρr, Algebra.TensorProduct.rid_tmul, Algebra.smul_def]
+  simp [ρr, Algebra.TensorProduct.rid_tmul]
 
 theorem ρr_symm_apply (z : ℂ) : ρr.symm z = z ⊗ₜ 1 := by
   simp [ρr]
@@ -371,7 +377,7 @@ theorem ρr_sigma (e : TT) :
       rw [AutomorphicForm.sigmaTensor]
       simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq,
         ρr_tmul]
-      simp [Complex.conj_ofReal]
+      simp
   | add x y hx hy => simp only [map_add, hx, hy]
 
 theorem ρ_sigmaGL (x : GL (Fin 2) TT) : ρ (AutomorphicForm.sigmaGL ℝ ℂ ℝ Complex.conjAe x) = cjGL (ρ x) := by
@@ -400,7 +406,7 @@ theorem solution
 
   have hN : AutomorphicForm.normString ℝ ℂ ℝ Complex.conjAe δ = δ * AutomorphicForm.sigmaGL ℝ ℂ ℝ Complex.conjAe δ := by
     rw [AutomorphicForm.normString, Complex.finrank_real_complex]
-    simp [List.range_succ, Function.iterate_succ, Function.iterate_zero]
+    simp [List.range_succ, Function.iterate_succ]
   have hδ' : δ * AutomorphicForm.sigmaGL ℝ ℂ ℝ Complex.conjAe δ =
       y * AutomorphicForm.toTensorGL ℝ ℂ ℝ (Matrix.GeneralLinearGroup.scalar (Fin 2) c) * y⁻¹ := by
     rw [AutomorphicForm.IsNormConjugator, hN] at hδ

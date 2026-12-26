@@ -1,8 +1,14 @@
-import Definitions.Def_CohCarrier_Level
-import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.NumberTheory.DirichletCharacter.Basic
-import P2M.Util
-import P2M.Sol.S_CuspForm_exists_finset_dirichlet_sum_eq_and_independent_of_gammaH
+module
+public import Definitions.Def_CohCarrier_Level
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import Mathlib.NumberTheory.DirichletCharacter.Basic
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_exists_finset_dirichlet_sum_eq_and_independent_of_gammaH
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

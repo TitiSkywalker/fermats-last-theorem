@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_exists_algHom_finiteAlong_pointEquivPlace_restrictAlong_of_isFinite
 
 set_option autoImplicit false
@@ -57,7 +63,7 @@ theorem pull_baseToFunctionField {K : Type u} [Field K] (f : X ⟶ Y)
     (a : K) :
     pull f h (baseToFunctionField cY a) = baseToFunctionField cX a := by
   subst hf
-  simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply]
+  simp only [RingHom.coe_comp, Function.comp_apply]
   change pull f h (Y.presheaf.germ ⊤ (genericPoint Y) trivial _) =
     X.presheaf.germ ⊤ (genericPoint X) trivial _
   rw [pull_germ]

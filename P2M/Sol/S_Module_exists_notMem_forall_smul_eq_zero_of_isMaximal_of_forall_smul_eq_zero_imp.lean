@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_notMem_forall_smul_eq_zero_of_isMaximal_of_forall_smul_eq_zero_imp
 
 set_option autoImplicit false
@@ -69,7 +75,7 @@ theorem exists_not_mem_and_forall_smul_eq_zero_of_finite_of_noTorsion
         rw [Submodule.map_smul'']
       rw [h1]
       rintro x ⟨y, hy, rfl⟩
-      simp only [LinearMap.smul_apply, LinearMap.id_coe, id_eq, Submodule.mem_bot]
+      simp only [LinearMap.id_coe, id_eq, Submodule.mem_bot]
       exact hr y hy
     have := eq_bot_of_pow_smul_eq_bot P htors n _ hbot
     have hm : r • m ∈ (Submodule.map (r • LinearMap.id) ⊤ : Submodule R M) := ⟨m, trivial, rfl⟩

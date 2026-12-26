@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_AlgebraicCurve_PlaceDepth
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_AlgebraicCurve_PlaceDepth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValuation_jQFun_pow_of_isInftySide
 set_option autoImplicit false
 

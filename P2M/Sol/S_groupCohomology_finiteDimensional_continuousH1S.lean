@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
 
-import Theorems.Thm_AlgebraicClosure_exists_uniform_level_of_characters_unramified_outside
-import P2M.Util
+public import Theorems.Thm_AlgebraicClosure_exists_uniform_level_of_characters_unramified_outside
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finiteDimensional_continuousH1S
 
 set_option autoImplicit false

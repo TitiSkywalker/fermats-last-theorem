@@ -1,21 +1,24 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAtVia
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAtVia
 
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_isTangentCoordsOfPairAtVia
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_add
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_comp_of_flat
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_comp_of_homOfLE_comp_eq
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_of_isPullback_of_comp_mono
-import Theorems.Thm_AlgebraicGeometry_exists_isPullback_homOfLE_morphismRestrict_comp_openCover_lift
-import P2M.Util
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_isTangentCoordsOfPairAtVia
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_add
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_comp_of_flat
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_comp_of_homOfLE_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_of_isPullback_of_comp_mono
+public import Theorems.Thm_AlgebraicGeometry_exists_isPullback_homOfLE_morphismRestrict_comp_openCover_lift
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_defect_eq_sign_smul_of_pin
 
 set_option autoImplicit false
@@ -467,15 +470,15 @@ theorem solution
       · rcases lt_trichotomy (f 0) (f 2) with h02 | h02 | h20
         ·
           have hτ : Tuple.sort f = Equiv.swap 1 2 :=
-            hsort _ (mono3 (fun j => f (Equiv.swap (1 : Fin 3) 2 j)) (by simpa [Equiv.swap_apply_of_ne_of_ne] using h02) (by simpa using h21))
+            hsort _ (mono3 (fun j => f (Equiv.swap (1 : Fin 3) 2 j)) (by simpa [Equiv.swap_apply_of_ne_of_ne] using h02) (h21))
           have hv := hval _ hτ
-          refine finish_neg (c3 ⟨by simpa [Equiv.swap_apply_of_ne_of_ne] using hv 0, by simpa using hv 1, by simpa using hv 2⟩) ?_
+          refine finish_neg (c3 ⟨by simpa [Equiv.swap_apply_of_ne_of_ne] using hv 0, hv 1, hv 2⟩) ?_
           rw [hτ]; exact Equiv.Perm.sign_swap (by decide)
         · exact absurd h02 hne02
         ·
           have hτ : Tuple.sort f = Equiv.swap 1 2 * Equiv.swap 0 1 :=
             hsort _ (mono3 (fun j => f ((Equiv.swap (1 : Fin 3) 2 * Equiv.swap 0 1 : Equiv.Perm (Fin 3)) j))
-              (by simpa [Equiv.Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne, Equiv.swap_apply_left, Equiv.swap_apply_right] using h20)
+              (by simpa [Equiv.Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne, Equiv.swap_apply_right] using h20)
               (by simpa [Equiv.Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne, Equiv.swap_apply_left, Equiv.swap_apply_right] using h01))
           have hv := hval _ hτ
           refine finish_pos (c5 ⟨by simpa [Equiv.Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne] using hv 0,
@@ -487,16 +490,16 @@ theorem solution
       · rcases lt_trichotomy (f 0) (f 2) with h02 | h02 | h20
         ·
           have hτ : Tuple.sort f = Equiv.swap 0 1 :=
-            hsort _ (mono3 (fun j => f (Equiv.swap (0 : Fin 3) 1 j)) (by simpa using h10) (by simpa [Equiv.swap_apply_of_ne_of_ne] using h02))
+            hsort _ (mono3 (fun j => f (Equiv.swap (0 : Fin 3) 1 j)) (h10) (by simpa [Equiv.swap_apply_of_ne_of_ne] using h02))
           have hv := hval _ hτ
-          refine finish_neg (c2 ⟨by simpa using hv 0, by simpa using hv 1, by simpa [Equiv.swap_apply_of_ne_of_ne] using hv 2⟩) ?_
+          refine finish_neg (c2 ⟨hv 0, hv 1, by simpa [Equiv.swap_apply_of_ne_of_ne] using hv 2⟩) ?_
           rw [hτ]; exact Equiv.Perm.sign_swap (by decide)
         · exact absurd h02 hne02
         ·
           have hτ : Tuple.sort f = Equiv.swap 0 1 * Equiv.swap 1 2 :=
             hsort _ (mono3 (fun j => f ((Equiv.swap (0 : Fin 3) 1 * Equiv.swap 1 2 : Equiv.Perm (Fin 3)) j))
               (by simpa [Equiv.Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne, Equiv.swap_apply_left, Equiv.swap_apply_right] using h12)
-              (by simpa [Equiv.Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne, Equiv.swap_apply_left, Equiv.swap_apply_right] using h20))
+              (by simpa [Equiv.Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne, Equiv.swap_apply_right] using h20))
           have hv := hval _ hτ
           refine finish_pos (c4 ⟨by simpa [Equiv.Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne] using hv 0,
             by simpa [Equiv.Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne] using hv 1,
@@ -507,5 +510,5 @@ theorem solution
         have hτ : Tuple.sort f = Equiv.swap 0 2 :=
           hsort _ (mono3 (fun j => f (Equiv.swap (0 : Fin 3) 2 j)) (by simpa [Equiv.swap_apply_of_ne_of_ne] using h21) (by simpa [Equiv.swap_apply_of_ne_of_ne] using h10))
         have hv := hval _ hτ
-        refine finish_neg (c6 ⟨by simpa using hv 0, by simpa [Equiv.swap_apply_of_ne_of_ne] using hv 1, by simpa using hv 2⟩) ?_
+        refine finish_neg (c6 ⟨hv 0, by simpa [Equiv.swap_apply_of_ne_of_ne] using hv 1, hv 2⟩) ?_
         rw [hτ]; exact Equiv.Perm.sign_swap (by decide)

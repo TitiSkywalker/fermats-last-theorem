@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_etale_algHom_equiv_isIdempotentElem_tensorProduct_of_projective
 
 set_option autoImplicit false
@@ -97,8 +103,7 @@ lemma rel₁_mem (k : Fin n) :
     MvPolynomial.X k - ∑ l, MvPolynomial.C (ι (b ρ l) k) * MvPolynomial.X l ∈ J ρ ι := by
   classical
   apply Ideal.subset_span
-  simp only [rels, Finset.coe_union, Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_union,
-    Set.mem_range]
+  simp only [rels, Finset.coe_union, Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range]
   exact Or.inl ⟨k, rfl⟩
 
 omit hρι in
@@ -107,8 +112,7 @@ lemma rel₂_mem (k : Fin n) :
       J ρ ι := by
   classical
   apply Ideal.subset_span
-  simp only [rels, Finset.coe_union, Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_union,
-    Set.mem_range]
+  simp only [rels, Finset.coe_union, Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range]
   exact Or.inr ⟨k, rfl⟩
 
 omit hρι in
@@ -207,7 +211,7 @@ lemma η_natural (S T : Type u) [CommRing S] [CommRing T] [Algebra R S] [Algebra
     ((η ρ ι hρι T (g.comp c) : {e : T ⊗[R] Q // IsIdempotentElem e}) : T ⊗[R] Q) =
       Algebra.TensorProduct.map g (AlgHom.id R Q) ((η ρ ι hρι S c : {e : S ⊗[R] Q // IsIdempotentElem e}) : S ⊗[R] Q) := by
   rw [η_apply_val, η_apply_val]
-  simp only [toB, map_sum, Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
+  simp only [toB, map_sum, AlgHom.id_apply]
   rfl
 
 omit hρι in

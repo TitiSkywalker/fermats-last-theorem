@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_Measure_gram_smul_map_volume_eq_of_span_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_Measure_gram_smul_map_volume_eq_of_span_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_Measure_gram_trace_matrix_smul_map_volume_eq_pow_smul_map_of_pi_pi
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ theorem measurePreserving_curry (ι κ X : Type) [Fintype ι] [Fintype κ] [Meas
     rw [this, Measure.pi_pi]
     simp_rw [Measure.pi_pi]
     rw [Fintype.prod_prod_type]
-  simpa using hsymm.symm
+  exact hsymm.symm
 
 variable {R : Type} [NormedCommRing R] [NormedAlgebra ℝ R] [MeasurableSpace R] [BorelSpace R]
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -141,7 +146,7 @@ def P (ι : Type) [DecidableEq ι] : Matrix (ι × ι) (ι × ι) ℝ :=
 
 theorem P_eq_permMatrix : P ι = Equiv.Perm.permMatrix ℝ (Equiv.prodComm ι ι) := by
   ext x y
-  simp [P, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply, Equiv.toPEquiv, Option.mem_def, eq_comm,
+  simp [P, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply, Option.mem_def, eq_comm,
     Prod.swap]
 
 theorem abs_det_P : |(P ι).det| = 1 := by
@@ -207,7 +212,7 @@ theorem coordR_eq {m : ℕ} (b : Fin m → R) (hb : LinearIndependent ℝ b)
   funext c
   change coordR b c = (basisR b hb hbsp).equivFun.symm c
   rw [Module.Basis.equivFun_symm_apply]
-  simp [coordR, basisR, Module.Basis.coe_mk]
+  simp [coordR, basisR]
 
 theorem continuous_coordR {m : ℕ} (b : Fin m → R) : Continuous (coordR b) := by
   unfold coordR

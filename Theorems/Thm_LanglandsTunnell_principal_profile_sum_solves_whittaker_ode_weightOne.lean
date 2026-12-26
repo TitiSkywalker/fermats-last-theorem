@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.MellinTransform
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_principal_profile_sum_solves_whittaker_ode_weightOne
+module
+public import Definitions.Def_LanglandsTunnell_ArchParam
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_principal_profile_sum_solves_whittaker_ode_weightOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_residue_injOn_pow_eq_one_and_exists_residue_eq_of_isAlgClosed
 
 set_option autoImplicit false
@@ -52,7 +58,7 @@ theorem solution
     apply hm
     have hA : (m : ↥A) = 0 := by
       apply Subtype.ext
-      simpa using h0
+      exact h0
     rw [← map_natCast (residue ↥A), hA, map_zero]
   haveI : NeZero (m : K) := ⟨hmK⟩
 

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_exists_isAffineOpen_le_etaleCoordinates_cons_algebraMap_of_point
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_exists_isAffineOpen_le_etaleCoordinates_cons_algebraMap_of_point
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 set_option autoImplicit false

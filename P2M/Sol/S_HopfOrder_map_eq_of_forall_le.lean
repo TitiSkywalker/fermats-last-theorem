@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfOrderData
-import Definitions.Def_HopfAlgebra_FVectStructure
-import Theorems.Thm_HopfOrder_isHopfOrder_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfOrderData
+public import Definitions.Def_HopfAlgebra_FVectStructure
+public import Theorems.Thm_HopfOrder_isHopfOrder_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfOrder_map_eq_of_forall_le
 
 set_option autoImplicit false
@@ -46,7 +51,7 @@ theorem solution
         (((τ : A →ₐc[K] A) : A →ₐ[K] A).restrictScalars R) := by
     intro τ τ' x hx hinv
     refine Subalgebra.mem_map.mpr ⟨τ' x, Subalgebra.mem_map.mpr ⟨x, hx, rfl⟩, ?_⟩
-    simpa using hinv x
+    exact hinv x
   apply le_antisymm
   · exact hmax _ (himg σ)
   ·

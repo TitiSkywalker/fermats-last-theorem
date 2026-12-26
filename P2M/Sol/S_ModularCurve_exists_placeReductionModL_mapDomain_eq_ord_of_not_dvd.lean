@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_AlgebraicCurve_exists_placeMap_mapDomain_eq_ord_of_good_constantReduction
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_genusFF_modularFunctionFieldFullC_eq_genusFF_modularFunctionFieldBar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_AlgebraicCurve_exists_placeMap_mapDomain_eq_ord_of_good_constantReduction
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldFullC
+public import Theorems.Thm_ModularCurve_genusFF_modularFunctionFieldFullC_eq_genusFF_modularFunctionFieldBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_placeReductionModL_mapDomain_eq_ord_of_not_dvd
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
 attribute [-instance] ModularCurve.Gamma0Pair.isElliptic WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
@@ -57,11 +62,11 @@ theorem ϖ_eq_zero_iff (y : LaurentSeries A) :
   constructor
   · intro h n
     have h1 := congrArg (fun s : LaurentSeries (IsLocalRing.ResidueField A) => s.coeff n) h
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h1
+    simp only [HahnSeries.coeff_zero] at h1
     exact (IsLocalRing.residue_eq_zero_iff _).mp h1
   · intro h
     ext n
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero]
+    simp only [HahnSeries.coeff_zero]
     exact (IsLocalRing.residue_eq_zero_iff _).mpr (h n)
 
 theorem ι_C (a : A) : ι A (HahnSeries.C a) = algebraMap L (LaurentSeries L) (a : L) := by
@@ -168,7 +173,7 @@ theorem exists_primitive_scaling {x : LaurentSeries L} (hx : x ≠ 0) (M : Submo
   obtain ⟨n₁, hn₁⟩ : ∃ n, x.coeff n ≠ 0 := by
     by_contra h
     push Not at h
-    exact hx (by ext n; simpa using h n)
+    exact hx (by ext n; exact h n)
   have hcoeffN' : ∀ n, x.coeff n ∈ Submodule.span ℤ (T : Set L) := fun n => by
     rw [hTspan]; exact Submodule.subset_span ⟨n, rfl⟩
   have hTne : T.Nonempty := by
@@ -206,9 +211,9 @@ theorem exists_primitive_form {x : LaurentSeries L} (hx : x ≠ 0) (M : Submodul
     simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h1
     have h2 : (y.coeff n₀ : L) = 1 := by
       have := congrArg (fun s : LaurentSeries L => s.coeff n₀) hy
-      simp only [coeffMap_coeff, hcoeff] at this
+      simp only [hcoeff] at this
       rw [← hn₀]; exact this
-    have h3 : y.coeff n₀ = 1 := Subtype.ext (by simpa using h2)
+    have h3 : y.coeff n₀ = 1 := Subtype.ext (h2)
     rw [h3, map_one] at h1
     exact one_ne_zero h1
   · rw [hy, ← mul_assoc, ← map_mul, mul_inv_cancel₀ hc0, map_one, one_mul]
@@ -556,7 +561,7 @@ theorem exists_primitive_poly {r : L[X]} (hr : r ≠ 0) :
       have := congrArg (fun p : L[X] => p.coeff n₀) hr₀
       simp only [Polynomial.coeff_map, Polynomial.coeff_C_mul, inv_mul_cancel₀ hc0] at this
       exact this
-    have h3 : r₀.coeff n₀ = 1 := Subtype.ext (by simpa using h2)
+    have h3 : r₀.coeff n₀ = 1 := Subtype.ext (h2)
     rw [h3, map_one] at h1
     exact one_ne_zero h1
 
@@ -810,7 +815,7 @@ theorem resHom_mem_fullC
     have hsum' : (∑ i, t (some i) • bbar i : Fb) = 0 := by
       apply Subtype.ext
       rw [AddSubmonoidClass.coe_finsetSum]
-      first | simpa only [IntermediateField.smul_def, smul_eq_mul, IntermediateField.coe_mul] using hsum | (simp only [IntermediateField.smul_def, smul_eq_mul, IntermediateField.coe_mul] at hsum; exact hsum) | exact hsum
+      first | simpa only [smul_eq_mul, IntermediateField.coe_mul] using hsum | (simp only [IntermediateField.smul_def, smul_eq_mul, IntermediateField.coe_mul] at hsum; exact hsum) | exact hsum
     have hall := Fintype.linearIndependent_iff.mp bbar.linearIndependent (fun i => t (some i)) hsum'
     have : t i₀ = 0 := by
       rcases i₀ with _ | i
@@ -820,7 +825,7 @@ theorem resHom_mem_fullC
     exact one_ne_zero this
   · have htn' : ((t none : Fb) : LaurentSeries kk) ≠ 0 := by
       intro h; apply htn
-      exact Subtype.ext (Subtype.ext (by simpa using h))
+      exact Subtype.ext (Subtype.ext (h))
     have key : resHom A N f =
         -(∑ i, ((t (some i) : Fb) : LaurentSeries kk) * ((bbar i : Fb) : LaurentSeries kk)) /
           ((t none : Fb) : LaurentSeries kk) := by
@@ -948,7 +953,7 @@ theorem natCast_residueField_ne_zero {L : Type*} [Field L] (A : ValuationSubring
     [Fact ℓ.Prime] (hA : A.LiesOverPrime ℓ) {m : ℕ} (hm : ¬ ℓ ∣ m) :
     (m : IsLocalRing.ResidueField A) ≠ 0 := by
   intro h0
-  have hℓ : ((ℓ : A) : L) ∈ A.nonunits := by first | simpa using hA | exact hA
+  have hℓ : ((ℓ : A) : L) ∈ A.nonunits := by first | exact hA | exact hA
   rw [ValuationSubring.coe_mem_nonunits_iff] at hℓ
   have hmA : (m : A) ∈ IsLocalRing.maximalIdeal A := by
     rw [← IsLocalRing.residue_eq_zero_iff, map_natCast]; exact h0

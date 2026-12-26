@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
-import P2M.Sol.S_CohCarrier_exists_surjective_doubleCoset_gammaH_zpowers_of_addOrderOf_eq
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_exists_surjective_doubleCoset_gammaH_zpowers_of_addOrderOf_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped MatrixGroups
 

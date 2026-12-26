@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory UpperHalfPlane Set
 open scoped MatrixGroups ENNReal RealInnerProductSpace
@@ -12,7 +18,7 @@ abbrev AutomorphicL2 (D : Set ℍ) : Type :=
 
 theorem isFiniteMeasure_restrict_of_lt_top {D : Set ℍ} (hD : volume D < ∞) :
     IsFiniteMeasure ((volume : Measure ℍ).restrict D) :=
-  ⟨by simpa [Measure.restrict_apply_univ] using hD⟩
+  ⟨by simpa using hD⟩
 
 theorem memLp_two_restrict_of_bound_on {D : Set ℍ} (hD : volume D < ∞)
     (hDm : MeasurableSet D) {f : ℍ → ℂ} (hf : Continuous f) (C : ℝ)

@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -230,7 +236,7 @@ theorem d_mul {γ₁ γ₂ : SL(2, ℤ)} (h₁ : γ₁ ∈ CongruenceSubgroup.Ga
 
 theorem det_mod (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 N) :
     ((γ 0 0 : ℤ) : ZMod N) * ((γ 1 1 : ℤ) : ZMod N) = 1 := by
-  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := by simpa using CongruenceSubgroup.Gamma0_mem.mp hγ
+  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := CongruenceSubgroup.Gamma0_mem.mp hγ
   have := congrArg (Int.cast : ℤ → ZMod N) (det_eq γ)
   push_cast at this
   rw [hc] at this
@@ -241,7 +247,7 @@ theorem mem_Gamma1_of_d_eq_one {γ : SL(2, ℤ)} (hγ : γ ∈ CongruenceSubgrou
   rw [CongruenceSubgroup.Gamma1_mem]
   have ha : ((γ 0 0 : ℤ) : ZMod N) = 1 := by
     have := det_mod γ hγ; rw [hd, mul_one] at this; exact this
-  exact ⟨by simpa using ha, by simpa using hd, by simpa using CongruenceSubgroup.Gamma0_mem.mp hγ⟩
+  exact ⟨ha, hd, CongruenceSubgroup.Gamma0_mem.mp hγ⟩
 
 end reps
 
@@ -284,7 +290,7 @@ theorem heckeRep_mul {N : ℕ} (hpN : ¬ p ∣ N) (g : SL(2, ℤ)) (hg : g ∈ C
       ((g' 1 1 : ℤ) : ZMod N) * wt N p x = ((g 1 1 : ℤ) : ZMod N) * wt N p (redMatrix p g • x) ∧
       heckeRep p x * mapGL ℝ g = mapGL ℝ g' * heckeRep p (redMatrix p g • x) := by
   have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
-  have hgC' : ((g 1 0 : ℤ) : ZMod N) = 0 := by simpa using CongruenceSubgroup.Gamma0_mem.mp hg
+  have hgC' : ((g 1 0 : ℤ) : ZMod N) = 0 := CongruenceSubgroup.Gamma0_mem.mp hg
   have hgN : (N : ℤ) ∣ g 1 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hgC'
   induction x using OnePoint.rec with
   | infty =>
@@ -577,9 +583,9 @@ theorem slash_eq_slash_of_isDiamondLift {d : ℕ} {γ γ' : SL(2, ℤ)} (hγ : I
     rw [Gamma1_mem, Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.SL2_inv_expl]
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.cons_val', Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Int.cast_add, Int.cast_mul,
-      Int.cast_neg, hc, hc', hδ, hδ', neg_zero, mul_zero, zero_mul, add_zero, zero_add, mul_neg]
+      Int.cast_neg, hc, hc', hδ, hδ', neg_zero, mul_zero, zero_mul, add_zero, zero_add]
     refine ⟨?_, ?_, trivial⟩
-    · simpa only [mul_comm] using ha'
+    · simpa only using ha'
     · linear_combination ha
   have hinv := SlashInvariantFormClass.slash_action_eq f _ (Subgroup.mem_map_of_mem _ hmem)
   calc ⇑f ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ γ)

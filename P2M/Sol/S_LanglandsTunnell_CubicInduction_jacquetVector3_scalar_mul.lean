@@ -1,9 +1,14 @@
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_apply_of_infPart_eq_of_isArchCompAt
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_apply_of_infPart_eq_of_isArchCompAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_jacquetVector3_scalar_mul
 attribute [-instance] LanglandsTunnell.CubicInduction.countable_GL2 LanglandsTunnell.CubicInduction.countable_mirabolicIndex
 attribute [-simp] LanglandsTunnell.CubicInduction.longWeyl3_coe LanglandsTunnell.CubicInduction.lowerUnipotent21_coe LanglandsTunnell.CubicInduction.weylPrime3_coe LanglandsTunnell.CubicInduction.gl3AmbientRightTranslate_apply LanglandsTunnell.CubicInduction.CubicInductionForm.mk.injEq LanglandsTunnell.CubicInduction.CubicInductionForm.mk.sizeOf_spec LanglandsTunnell.RankinSelberg.mem_primeFibre LanglandsTunnell.CubicInduction.coe_diagUnitGL2 LanglandsTunnell.CubicInduction.iotaTorusLocal_zero LanglandsTunnell.CubicInduction.coe_diagUnits2 UnramifiedWhittaker.ProductMeasureData.mk.injEq UnramifiedWhittaker.ProductMeasureData.mk.sizeOf_spec NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent LanglandsTunnell.CubicLambda.ResolventDatum.s3.injEq LanglandsTunnell.CubicLambda.ResolventDatum.s3.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.injEq
@@ -99,7 +104,7 @@ private theorem realMat_scalar_mul (z : (InfiniteAdeleRing ℚ)ˣ) (g : GL (Fin 
       Matrix.diagonal fun _ => realCoord (z : InfiniteAdeleRing ℚ) := by
     rw [realMat_eq]
     ext i j
-    simp [Matrix.GeneralLinearGroup.scalar, Matrix.scalar_apply, Matrix.diagonal_apply]
+    simp [Matrix.scalar_apply, Matrix.diagonal_apply]
     split_ifs <;> simp
   rw [hs, ← Matrix.smul_eq_diagonal_mul]
 
@@ -119,7 +124,7 @@ private theorem godementInner3_smul (ψ : AddChar (InfiniteAdeleRing ℚ) ℂ) (
   rw [Matrix.smul_mul, ← Matrix.mul_smul]
   congr 1
   ext i b
-  fin_cases i <;> simp [Matrix.smul_apply] <;> ring
+  fin_cases i <;> simp <;> ring
 
 private theorem of_smul (c : ℝ) (e : Fin 2 → Fin 2 → ℝ) : Matrix.of (c • e) = c • Matrix.of e := by
   ext i j

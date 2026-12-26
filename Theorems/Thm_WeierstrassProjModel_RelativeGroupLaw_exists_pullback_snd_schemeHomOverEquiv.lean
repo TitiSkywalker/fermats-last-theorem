@@ -1,6 +1,12 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import P2M.Util
-import P2M.Sol.S_WeierstrassProjModel_RelativeGroupLaw_exists_pullback_snd_schemeHomOverEquiv
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassProjModel_RelativeGroupLaw_exists_pullback_snd_schemeHomOverEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NeronModelInfra WeierstrassProjModel
 

@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_HopfAlgebra_blockPieces_torsor_core
-import Theorems.Thm_HopfAlgebra_exists_unit_pow_of_torsor_grading_nsmul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_blockPieces_torsor_core
+public import Theorems.Thm_HopfAlgebra_exists_unit_pow_of_torsor_grading_nsmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_KummerO_exists_units_of_block
 
 local notation "Γℚ" => (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)

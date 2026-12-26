@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_ModularCurve_ReductionOfPointsAgreesModL
-import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
-import Definitions.Def_ModularCurve_JZeroNeronData
-import Definitions.Def_ModularCurve_ToricDescentData
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_JacJ1Iface
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_ModularCurve_ReductionOfPointsAgreesModL
+public import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
+public import Definitions.Def_ModularCurve_ToricDescentData
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_JacJ1Iface
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

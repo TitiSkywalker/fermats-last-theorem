@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_exists_isVariableChangeHom_isIso_projMap
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ lemma awayMap_comp_fromZeroRingHom (s : A) :
     (Away.map f s).comp (fromZeroRingHom 𝒜 (.powers s)) =
       (fromZeroRingHom ℬ (.powers (f s))).comp f.gradedZeroRingHom := by
   ext a
-  simp [fromZeroRingHom, Away.map, HomogeneousLocalization.map_mk, GradedRingHom.gradedZeroRingHom]
+  simp [fromZeroRingHom, Away.map, HomogeneousLocalization.map_mk]
 
 set_option backward.isDefEq.respectTransparency false in
 
@@ -130,7 +136,7 @@ lemma aeval_vcSubst_inv_vcSubst_zero (vc : WeierstrassCurve.VariableChange T) :
   have h : (C (vc.u : T) : MvPolynomial (Fin 3) T) * C ((vc.u⁻¹ : Tˣ) : T) = 1 := by
     rw [← C_mul, Units.mul_inv, C_1]
   simp only [vcSubst_zero, map_add, map_mul, map_pow, aeval_X, aeval_C, algebraMap_eq,
-    vcSubst_two, inv_u, inv_r, map_neg]
+    vcSubst_two, inv_r, map_neg]
   linear_combination ((C (vc.u : T)) * C ((vc.u⁻¹ : Tˣ) : T) + 1) * (X 0 - C vc.r * X 2) * h
 
 lemma aeval_vcSubst_inv_vcSubst_one (vc : WeierstrassCurve.VariableChange T) :

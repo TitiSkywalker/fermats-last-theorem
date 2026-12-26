@@ -1,11 +1,17 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Theorems.Thm_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
-import Theorems.Thm_AutomorphicForm_hasSum_whittakerCoefficient
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Theorems.Thm_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
+public import Theorems.Thm_AutomorphicForm_hasSum_whittakerCoefficient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_hasSum_whittaker3_mirabolicTranslate_mul_of_summable_of_isCuspidalAlong
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -35,7 +41,7 @@ private theorem upperUnipotent3_mul (a b c x y z : A) :
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, upperUnipotent3_coe, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+    simp [upperUnipotent3_coe, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 private theorem radicalP21_eq (z y : A) : radicalP21 ![z, y] = upperUnipotent3 0 y z := rfl
 
@@ -63,7 +69,7 @@ private theorem iotaGL_mul_upperUnipotent3_zero (h : GL (Fin 2) A) (y z : A) :
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, coe_iotaGL, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
+    simp [coe_iotaGL, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
 private def diagLeft (t : Aˣ) : GL (Fin 2) A where
   val := !![(t : A), 0; 0, 1]
@@ -84,7 +90,7 @@ private theorem iotaGL_diagLeft_mul_upperUnipotent3 (t : Aˣ) (x y z : A) :
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, coe_iotaGL, embedMat2, upperUnipotent3_coe, Matrix.mul_apply, Fin.sum_univ_three]
+    simp [coe_iotaGL, embedMat2, upperUnipotent3_coe, Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem iotaGL_unipotentGL2' (x : A) : iotaGL (unipotentGL2 x) = upperUnipotent3 x 0 0 :=
   iotaGL_unipotentGL2 x
@@ -120,14 +126,14 @@ private theorem globalPointsGL_upperUnipotent3 (x y z : ℚ) :
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [globalPointsGL, Matrix.GeneralLinearGroup.map_apply, upperUnipotent3_coe]
+    simp [globalPointsGL, upperUnipotent3_coe]
 
 private theorem globalPointsGL_iotaGL (h : GL (Fin 2) ℚ) :
     globalPointsGL 3 (𝓞 ℚ) ℚ (iotaGL h) = iota (𝓞 ℚ) ℚ (globalPoints (𝓞 ℚ) ℚ h) := by
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [globalPointsGL, globalPoints, iota, Matrix.GeneralLinearGroup.map_apply, coe_iotaGL, embedMat2]
+    simp [globalPointsGL, globalPoints, iota, coe_iotaGL, embedMat2]
 
 variable {Φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ}
   (hΦ : ∀ (x y z : ℚ) (g : AdelicGL 3 (𝓞 ℚ) ℚ),
@@ -350,7 +356,7 @@ private theorem hasSum_boxCoeff {ψ : AddChar 𝔸 ℂ} (hψ : IsGlobalAddChar �
     (fun m : AdelicGL2 (𝓞 ℚ) ℚ => f ((m : Matrix (Fin 2) (Fin 2) 𝔸) 0 1)) 1
     (by simpa only [hentry] using hf) (by simpa only [hcoeff] using hs)
   simp only [hcoeff] at h
-  simpa using h
+  exact h
 
 end Inversion
 
@@ -394,7 +400,7 @@ private theorem hasSum_radCoeff (hψ : IsGlobalAddChar ℚ ψ) (hc : Continuous 
     (hs : Summable fun a : ℚ => radCoeff ψ Φ a b h) :
     HasSum (fun a : ℚ => radCoeff ψ Φ a b h) (midCoeff ψ Φ b h) := by
   have hcont : Continuous fun z : 𝔸 => midCoeff ψ Φ b (upperUnipotent3 0 0 z * h) := by
-    simp only [midCoeff, boxCoeff]
+    simp only [midCoeff]
     haveI := secondCountableTopology_adeleRing
     refine continuous_integral_of_continuous
       (G := fun z y => Φ (upperUnipotent3 0 y 0 * (upperUnipotent3 0 0 z * h)) * ψ (-(algebraMap ℚ 𝔸 b * y))) ?_
@@ -475,8 +481,8 @@ private theorem det_orbitMat_ne_zero {ξ : ℚ × ℚ} (hξ : ξ ≠ 0) : (orbit
   unfold orbitMat
   split_ifs with hb
   · have ha : ξ.1 ≠ 0 := fun ha => hξ (Prod.ext ha hb)
-    simp [Matrix.det_fin_two_of, ha]
-  · simp [Matrix.det_fin_two_of, hb]
+    simp [ha]
+  · simp [hb]
 
 private noncomputable def orbitRep (ξ : {ξ : ℚ × ℚ // ξ ≠ 0}) : GL (Fin 2) ℚ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero (orbitMat ξ.1) (det_orbitMat_ne_zero ξ.2)
@@ -647,7 +653,7 @@ private theorem iota_globalPoints_diagLeft_mul (t : ℚˣ) (x y z : 𝔸) :
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [globalPoints, coe_iotaGL, embedMat2, upperUnipotent3_coe, Units.val_mul, Matrix.mul_apply,
+    simp [globalPoints, coe_iotaGL, embedMat2, Units.val_mul, Matrix.mul_apply,
       Fin.sum_univ_three]
 
 private theorem lineCoeff_eq_whittaker3 (hψ : IsGlobalAddChar ℚ ψ) (hc : Continuous Φ)
@@ -681,7 +687,7 @@ private theorem lineCoeff_eq_whittaker3 (hψ : IsGlobalAddChar ℚ ψ) (hc : Con
     dsimp only
     rw [← mul_assoc (upperUnipotent3 _ _ _), ← hconj, mul_assoc d, hinv, addChar_neg_add]
     ring
-  simp only [h2, integral_mul_const]
+  simp only [h2]
 
   rw [integral_integral_swap_of_continuous (G := fun z y => Φ (upperUnipotent3 x y z * k) * ψ (-y)) (by
     simp only [Function.uncurry_def]
@@ -698,7 +704,7 @@ private noncomputable def classOf (p : {ξ : ℚ × ℚ // ξ ≠ 0} × ℚˣ) :
 
 private theorem diagLeft_mul_apply_one (t : ℚˣ) (M : GL (Fin 2) ℚ) (j : Fin 2) :
     ((diagLeft t * M : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) 1 j = (M : Matrix (Fin 2) (Fin 2) ℚ) 1 j := by
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem det_diagLeft_mul (t : ℚˣ) (M : GL (Fin 2) ℚ) :
     ((diagLeft t * M : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ).det =
@@ -708,7 +714,7 @@ private theorem det_diagLeft_mul (t : ℚˣ) (M : GL (Fin 2) ℚ) :
 
 private theorem unipotentGL2_mul_apply_one (x : ℚ) (g : GL (Fin 2) ℚ) (j : Fin 2) :
     ((unipotentGL2 x * g : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) 1 j = (g : Matrix (Fin 2) (Fin 2) ℚ) 1 j := by
-  fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply]
 
 private theorem det_unipotentGL2_mul (x : ℚ) (g : GL (Fin 2) ℚ) :
     ((unipotentGL2 x * g : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ).det = (g : Matrix (Fin 2) (Fin 2) ℚ).det := by
@@ -787,7 +793,7 @@ private theorem exists_unipotentGL2_mul_eq_of_row_eq (M N : GL (Fin 2) ℚ)
         ring
   refine ⟨x, Units.ext ?_⟩
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hx0, hx1, h10, h11]
+  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, hx0, hx1, h10, h11]
 
 private theorem classOf_injective : Function.Injective classOf := by
   rintro ⟨ξ, t⟩ ⟨ξ', t'⟩ hp
@@ -940,7 +946,7 @@ private theorem hasSum_expansion (hψ : IsGlobalAddChar ℚ ψ) (hc : Continuous
     show ξ ≠ 0
     rintro rfl
     apply hξ
-    simp only [Prod.fst_zero, Prod.snd_zero]
+    simp only [Prod.fst_zero]
     exact radCoeff_zero_zero D U gen hP21 g
   have hRfull : HasSum (fun ξ : ℚ × ℚ => radCoeff ψ Φ ξ.1 ξ.2 g)
       (∑' p : {ξ : ℚ × ℚ // ξ ≠ 0} × ℚˣ,

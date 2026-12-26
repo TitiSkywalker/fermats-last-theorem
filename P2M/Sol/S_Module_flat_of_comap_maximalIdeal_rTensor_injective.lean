@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_flat_of_comap_maximalIdeal_rTensor_injective
 
 open TensorProduct LinearMap
@@ -127,7 +133,7 @@ theorem lTensor_mapRange_injective (I : Ideal R)
     | zero => simp
     | tmul m z =>
       ext i
-      simp [e₁, e₂, TensorProduct.finsuppRight_apply_tmul_apply]
+      simp [e₁, e₂]
     | add x y hx hy => simp [map_add, hx, hy]
   intro x y hxy
   have := congrArg e₂ hxy
@@ -174,7 +180,7 @@ theorem torVanish_of_torsion (I : Ideal R)
     rw [map_finsuppSum]
     apply Finset.sum_eq_zero
     intro n _
-    simp only [id_eq, Submodule.coe_subtype, map_smul]
+    simp only [id_eq, map_smul]
     exact hN (a := ⟨_, (z n).2⟩)
   let κ' : (N₂ →₀ I) →ₗ[R] L := LinearMap.codRestrict L κ hκv
   have hκ' : ∀ z, (κ' z : FreeCover R N₂) = κ z := fun z => rfl
@@ -490,8 +496,7 @@ theorem finite_lTensor_ideal [IsNoetherianRing R] [Module.Finite S M] (𝔞 : Id
       induction ha using Submodule.span_induction with
       | mem a ha =>
         apply Submodule.subset_span
-        simp only [Finset.coe_image, Finset.coe_product, Set.mem_image, Set.mem_prod,
-          Prod.exists]
+        simp only [Finset.coe_image, Finset.coe_product, Set.mem_image, Prod.exists]
         exact ⟨m, a, ⟨hm, ha⟩, rfl⟩
       | zero => simp
       | add a b _ _ iha ihb => rw [TensorProduct.tmul_add]; exact Submodule.add_mem _ iha ihb
@@ -659,7 +664,7 @@ theorem lTensor_injective_of_torsion (p : Ideal R) [p.IsPrime]
       induction y using TensorProduct.induction_on with
       | zero => simp
       | tmul a q =>
-        simp [c₁, c₂, gp, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
+        simp [c₁, c₂, gp]
       | add y z hy hz => simp only [TensorProduct.tmul_add, map_add, hy, hz]
     | add x y hx hy => simp only [map_add, hx, hy]
   intro x y hxy

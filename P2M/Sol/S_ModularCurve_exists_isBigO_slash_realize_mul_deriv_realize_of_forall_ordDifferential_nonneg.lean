@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
-import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange
-import Theorems.Thm_ModularCurve_realize_eq_div
-import Theorems.Thm_AlgebraicCurve_Place_exists_of_orderMap
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
+public import Definitions.Def_ModularCurve_CanonicalDivisor
+public import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
+public import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange
+public import Theorems.Thm_ModularCurve_realize_eq_div
+public import Theorems.Thm_AlgebraicCurve_Place_exists_of_orderMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_isBigO_slash_realize_mul_deriv_realize_of_forall_ordDifferential_nonneg
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -186,7 +190,7 @@ section CuspGeneral
 variable {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ}
 
 theorem norm_qParam_lt_one' {h : ℝ} (hh : 0 < h) (τ : ℍ) : ‖Periodic.qParam h (τ : ℂ)‖ < 1 := by
-  have := (Periodic.norm_qParam_lt_iff hh 0 (τ : ℂ)).mpr (by simpa using τ.im_pos)
+  have := (Periodic.norm_qParam_lt_iff hh 0 (τ : ℂ)).mpr (τ.im_pos)
   simpa using this
 
 theorem eq_zero_of_cuspFunction_eventually_eq_zero {h : ℝ} (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods)
@@ -203,7 +207,7 @@ theorem eq_zero_of_cuspFunction_eventually_eq_zero {h : ℝ} (hh : 0 < h) (hΓ :
     simpa using norm_qParam_lt_one' hh τ
   have := hz hq
   rw [eq_cuspFunction τ hh.ne' hper] at this
-  simpa using this
+  exact this
 
 end CuspGeneral
 

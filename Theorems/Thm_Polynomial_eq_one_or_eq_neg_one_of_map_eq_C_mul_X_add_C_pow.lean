@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Polynomial_eq_one_or_eq_neg_one_of_map_eq_C_mul_X_add_C_pow
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Polynomial_eq_one_or_eq_neg_one_of_map_eq_C_mul_X_add_C_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

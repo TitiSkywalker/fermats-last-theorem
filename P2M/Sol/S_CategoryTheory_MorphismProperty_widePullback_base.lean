@@ -1,7 +1,11 @@
-import Mathlib.CategoryTheory.MorphismProperty.Limits
-import Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks
-import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
-import P2M.Util
+module
+public import Mathlib.CategoryTheory.MorphismProperty.Limits
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CategoryTheory_MorphismProperty_widePullback_base
 
 set_option autoImplicit false

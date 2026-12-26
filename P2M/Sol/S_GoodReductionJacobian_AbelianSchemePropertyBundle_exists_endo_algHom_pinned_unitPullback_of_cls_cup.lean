@@ -1,19 +1,23 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_gradedMonoid_cls_cup_unit
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_algHom_cls_eq_cls_unitPullback
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_HSucc_equiv_unitPullback_id_of_isSeparated
-import Theorems.Thm_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_forall_le_preimage_of_compactSpace
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_unitPullback_sub_unitPullback_mem_of_d_eq_zero
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_unitPullback_sub_unitPullback_mem_of_mem_refinement
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_unitPullback_comp_sub_unitPullback_id_mem
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_sub_sub_mem_range_d_zero_of_unitPullback_pinned_of_pointwise_mul
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_unitPullback_unitPullback_sub_mem_of_comp_eq_comp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_gradedMonoid_cls_cup_unit
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_algHom_cls_eq_cls_unitPullback
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_HSucc_equiv_unitPullback_id_of_isSeparated
+public import Theorems.Thm_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_forall_le_preimage_of_compactSpace
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_unitPullback_sub_unitPullback_mem_of_d_eq_zero
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_unitPullback_sub_unitPullback_mem_of_mem_refinement
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_unitPullback_comp_sub_unitPullback_id_mem
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_sub_sub_mem_range_d_zero_of_unitPullback_pinned_of_pointwise_mul
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_unitPullback_unitPullback_sub_mem_of_comp_eq_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_endo_algHom_pinned_unitPullback_of_cls_cup
 attribute [-instance] AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableOSub AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx
 attribute [-simp] AlgebraicGeometry.OModulePresheaf.Leray.restrictToPreimage_U AlgebraicGeometry.Scheme.OrderedAffineCover.toCoverOf_U AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.restrict_U AlgebraicGeometry.OModulePresheaf.Hom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.id_app AlgebraicGeometry.OModulePresheaf.AffHom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffHom.comp_app AlgebraicGeometry.OModulePresheaf.AffSES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.kerMap_coe AlgebraicGeometry.OModulePresheaf.AffHom.id_app AlgebraicGeometry.OModulePresheaf.Hom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.toAffHom_app AlgebraicGeometry.OModulePresheaf.SES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.comp_app AlgebraicGeometry.OModulePresheaf.SES.mk.injEq AlgebraicGeometry.OModulePresheaf.AffHom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffSES.mk.injEq RegularLocalRingQuotientAscent.dualNumberFst_apply GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst
@@ -98,8 +102,8 @@ theorem exists_endo {R : Type u} [CommRing R] {X : Scheme.{u}} (π : X ⟶ Spec 
   obtain ⟨𝒱, lamv, hlamv⟩ :=
     AlgebraicGeometry.Scheme.OrderedAffineCover.exists_forall_le_preimage_of_compactSpace (Y := X)
       (fun _ : Fin 2 => X) (fun j => if j = 0 then φ else 𝟙 X) (fun _ => 𝒦)
-  have hl0 : ∀ v, 𝒱.U v ≤ φ ⁻¹ᵁ 𝒦.U (lamv 0 v) := fun v => by simpa using hlamv 0 v
-  have hl1 : ∀ v, 𝒱.U v ≤ (𝟙 X) ⁻¹ᵁ 𝒦.U (lamv 1 v) := fun v => by simpa using hlamv 1 v
+  have hl0 : ∀ v, 𝒱.U v ≤ φ ⁻¹ᵁ 𝒦.U (lamv 0 v) := fun v => hlamv 0 v
+  have hl1 : ∀ v, 𝒱.U v ≤ (𝟙 X) ⁻¹ᵁ 𝒦.U (lamv 1 v) := fun v => hlamv 1 v
 
   obtain ⟨Hb, iRb, iAb, 𝒜b, iGb, clsb, hrb, hintb, h0b, hsb, hmulb, honeb⟩ :=
     AlgebraicGeometry.OModulePresheaf.exists_gradedMonoid_cls_cup_unit π 𝒱
@@ -137,7 +141,7 @@ theorem exists_endo {R : Type u} [CommRing R] {X : Scheme.{u}} (π : X ⟶ Spec 
       rw [heu', ← sub_eq_zero, ← map_sub, hsb m]
       rw [heu] at hq
       have := (Submodule.Quotient.eq _).1 hq
-      simpa using this
+      exact this
 
   have hinjn : ∀ n : ℕ, ∀ x ∈ 𝒜 n, e x = 0 → x = 0 := by
     intro n x hx hex
@@ -159,12 +163,12 @@ theorem exists_endo {R : Type u} [CommRing R] {X : Scheme.{u}} (π : X ⟶ Spec 
       obtain ⟨hu'', hq'⟩ := hen m u
       have hq : (en m) (Submodule.Quotient.mk u) = 0 := by
         rw [hq']
-        exact (Submodule.Quotient.mk_eq_zero _).2 (by simpa using hex)
+        exact (Submodule.Quotient.mk_eq_zero _).2 (hex)
       have h2 : (Submodule.Quotient.mk u : (OModulePresheaf.unit π).HSucc 𝒦 m) = 0 :=
         (en m).injective (by rw [hq, map_zero])
       rw [hcls m]
       have := (Submodule.Quotient.mk_eq_zero _).1 h2
-      simpa using this
+      exact this
 
   have hbij : Function.Bijective e := by
     constructor
@@ -189,7 +193,7 @@ theorem exists_endo {R : Type u} [CommRing R] {X : Scheme.{u}} (π : X ⟶ Spec 
             ext j
             rw [DirectSum.lmap_apply]
             by_cases hij : i = j
-            · subst hij; simp [DirectSum.of_eq_same]
+            · subst hij; simp
             · rw [DirectSum.of_eq_of_ne i j _ (Ne.symm hij), DirectSum.of_eq_of_ne i j _ (Ne.symm hij), map_zero]
           rw [this, DirectSum.coeAddMonoidHom_of]
           rfl
@@ -200,10 +204,10 @@ theorem exists_endo {R : Type u} [CommRing R] {X : Scheme.{u}} (π : X ⟶ Spec 
       have : c = 0 := by
         ext i
         have := congrArg (fun d => ((d i : ↥(𝒜b i)) : Hb)) hc0
-        simp only [DirectSum.lmap_apply, DirectSum.zero_apply, Submodule.coe_zero] at this
+        simp only [DirectSum.zero_apply, Submodule.coe_zero] at this
         have hci : ((c i : ↥(𝒜 i)) : H) = 0 := hinjn i _ (c i).2 this
         rw [DirectSum.zero_apply]
-        simpa using hci
+        exact hci
       rw [this, map_zero]
     · intro y
       have hy : y ∈ ⨆ n, 𝒜b n := by rw [hintb.submodule_iSup_eq_top]; trivial
@@ -234,7 +238,7 @@ theorem exists_endo {R : Type u} [CommRing R] {X : Scheme.{u}} (π : X ⟶ Spec 
     rw [← heEs (cls (n + 1) z'), h1, h2]
     congr 1
     rw [← sub_eq_zero, ← map_sub, hsb n]
-    simpa using htr
+    exact htr
   ·
     intro 𝒱₂ lam lam' hl hl' z z' hzz
     have htr := AlgebraicGeometry.OModulePresheaf.unitPullback_sub_unitPullback_mem_of_mem_refinement π π φ (𝟙 X) 𝒦
@@ -261,7 +265,7 @@ theorem exists_endo {R : Type u} [CommRing R] {X : Scheme.{u}} (π : X ⟶ Spec 
       obtain ⟨hz₂, h2'⟩ := hpe (n + 1) z'
       rw [h1', h2'] at hex₀
       have := (hsb n _).1 (show clsb (n + 1) (⟨_, hz₁⟩ - ⟨_, hz₂⟩) = 0 by rw [map_sub, hex₀, sub_self])
-      simpa using this
+      exact this
     · show eE.symm (pφ (cls (n + 1) z)) = cls (n + 1) z'
       rw [← hex₀, heEs]
   ·
@@ -436,8 +440,8 @@ theorem solution
     obtain ⟨𝒱₃, lam3, hlam3⟩ :=
       AlgebraicGeometry.Scheme.OrderedAffineCover.exists_forall_le_preimage_of_compactSpace (Y := A)
         (fun _ : Fin 2 => A) (fun j => if j = 0 then φ ≫ ψ else 𝟙 A) (fun _ => 𝒦)
-    have hl30 : ∀ v, 𝒱₃.U v ≤ (φ ≫ ψ) ⁻¹ᵁ 𝒦.U (lam3 0 v) := fun v => by simpa using hlam3 0 v
-    have hl31 : ∀ v, 𝒱₃.U v ≤ (𝟙 A) ⁻¹ᵁ 𝒦.U (lam3 1 v) := fun v => by simpa using hlam3 1 v
+    have hl30 : ∀ v, 𝒱₃.U v ≤ (φ ≫ ψ) ⁻¹ᵁ 𝒦.U (lam3 0 v) := fun v => hlam3 0 v
+    have hl31 : ∀ v, 𝒱₃.U v ≤ (𝟙 A) ⁻¹ᵁ 𝒦.U (lam3 1 v) := fun v => hlam3 1 v
     cases n with
     | zero =>
       obtain ⟨z', hz', hρψ⟩ := dψ0 z
@@ -477,7 +481,7 @@ theorem solution
       z.1 z₁.1 z₂.1 z₃.1 (LinearMap.mem_ker.1 z.2) (LinearMap.mem_ker.1 z₁.2) (LinearMap.mem_ker.1 z₂.2)
       (LinearMap.mem_ker.1 z₃.2) h₁ h₂ h₃
     rw [← sub_eq_zero, ← sub_sub, ← map_sub, ← map_sub, hcls 0]
-    simpa using hE
+    exact hE
   ·
     intro φ hφ x
 
@@ -485,14 +489,14 @@ theorem solution
       AlgebraicGeometry.Scheme.OrderedAffineCover.exists_forall_le_preimage_of_compactSpace (Y := pullback f f)
         (fun _ : Fin 2 => pullback f f)
         (fun j => if j = 0 then (pullback.lift (pullback.fst f f ≫ φ) (pullback.snd f f) (by rw [Category.assoc, hφ]; exact pullback.condition)) else 𝟙 (pullback f f)) (fun _ => 𝒲)
-    have hm10 : ∀ v, 𝒱₁'.U v ≤ (pullback.lift (pullback.fst f f ≫ φ) (pullback.snd f f) (by rw [Category.assoc, hφ]; exact pullback.condition)) ⁻¹ᵁ 𝒲.U (mu1 0 v) := fun v => by simpa using hmu1 0 v
-    have hm11 : ∀ v, 𝒱₁'.U v ≤ (𝟙 (pullback f f)) ⁻¹ᵁ 𝒲.U (mu1 1 v) := fun v => by simpa using hmu1 1 v
+    have hm10 : ∀ v, 𝒱₁'.U v ≤ (pullback.lift (pullback.fst f f ≫ φ) (pullback.snd f f) (by rw [Category.assoc, hφ]; exact pullback.condition)) ⁻¹ᵁ 𝒲.U (mu1 0 v) := fun v => hmu1 0 v
+    have hm11 : ∀ v, 𝒱₁'.U v ≤ (𝟙 (pullback f f)) ⁻¹ᵁ 𝒲.U (mu1 1 v) := fun v => hmu1 1 v
     obtain ⟨𝒱₂', mu2, hmu2⟩ :=
       AlgebraicGeometry.Scheme.OrderedAffineCover.exists_forall_le_preimage_of_compactSpace (Y := pullback f f)
         (fun _ : Fin 2 => pullback f f)
         (fun j => if j = 0 then (pullback.lift (pullback.fst f f) (pullback.snd f f ≫ φ) (by rw [Category.assoc, hφ]; exact pullback.condition.trans rfl)) else 𝟙 (pullback f f)) (fun _ => 𝒲)
-    have hm20 : ∀ v, 𝒱₂'.U v ≤ (pullback.lift (pullback.fst f f) (pullback.snd f f ≫ φ) (by rw [Category.assoc, hφ]; exact pullback.condition.trans rfl)) ⁻¹ᵁ 𝒲.U (mu2 0 v) := fun v => by simpa using hmu2 0 v
-    have hm21 : ∀ v, 𝒱₂'.U v ≤ (𝟙 (pullback f f)) ⁻¹ᵁ 𝒲.U (mu2 1 v) := fun v => by simpa using hmu2 1 v
+    have hm20 : ∀ v, 𝒱₂'.U v ≤ (pullback.lift (pullback.fst f f) (pullback.snd f f ≫ φ) (by rw [Category.assoc, hφ]; exact pullback.condition.trans rfl)) ⁻¹ᵁ 𝒲.U (mu2 0 v) := fun v => hmu2 0 v
+    have hm21 : ∀ v, 𝒱₂'.U v ≤ (𝟙 (pullback f f)) ⁻¹ᵁ 𝒲.U (mu2 1 v) := fun v => hmu2 1 v
     obtain ⟨𝒱φ, lφ, lφ', hlφ, hlφ', dφ, dφ0⟩ := hρdata φ hφ
 
     have sq1 : (pullback.lift (pullback.fst f f ≫ φ) (pullback.snd f f) (by rw [Category.assoc, hφ]; exact pullback.condition)) ≫ pullback.fst f f = pullback.fst f f ≫ φ := pullback.lift_fst _ _ _
@@ -524,8 +528,8 @@ theorem solution
         T (p x) = p (S x) := by
       intro T p S hTS
       have := ext_on_classes 𝒦 𝒜 cls hrange hint (T.toLinearMap ∘ₗ p.toLinearMap) (p.toLinearMap ∘ₗ S.toLinearMap)
-        (fun n z => by simpa using hTS n z)
-      simpa using LinearMap.congr_fun this x
+        (fun n z => hTS n z)
+      exact LinearMap.congr_fun this x
     refine ⟨?_, ?_, ?_, ?_⟩
     ·
       refine key (ρ₁ φ hφ) p₁ (ρ φ hφ) fun n z => ?_

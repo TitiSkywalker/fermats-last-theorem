@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Definitions.Def_ModularCurve_SpecializeModuli
-import Theorems.Thm_ModularCurve_eq_charLGeomPlaceEquiv_placeInfty_of_ord_neg
-import Theorems.Thm_ModularCurve_eq_charLGeomPlaceOfPoint_of_ord_pos
-import Theorems.Thm_ModularCurve_ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap
-import Theorems.Thm_ModularCurve_mem_ssPlaces_one_iff_exists_charLGeomPlaceOfPoint_eq
-import Theorems.Thm_ModularCurve_arithFrobC_smul_charLGeomPlaceOfPoint
-import Theorems.Thm_ModularCurve_smul_charLGeomPlaceEquiv_placeInfty_of_smul_jqModC
-import Theorems.Thm_ModularCurve_ord_charLGeomPlaceEquiv_placeInfty_eq_order
-import Theorems.Thm_ModularCurve_isRational_place_modularFunctionFieldC_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Theorems.Thm_ModularCurve_eq_charLGeomPlaceEquiv_placeInfty_of_ord_neg
+public import Theorems.Thm_ModularCurve_eq_charLGeomPlaceOfPoint_of_ord_pos
+public import Theorems.Thm_ModularCurve_ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap
+public import Theorems.Thm_ModularCurve_mem_ssPlaces_one_iff_exists_charLGeomPlaceOfPoint_eq
+public import Theorems.Thm_ModularCurve_arithFrobC_smul_charLGeomPlaceOfPoint
+public import Theorems.Thm_ModularCurve_smul_charLGeomPlaceEquiv_placeInfty_of_smul_jqModC
+public import Theorems.Thm_ModularCurve_ord_charLGeomPlaceEquiv_placeInfty_eq_order
+public import Theorems.Thm_ModularCurve_isRational_place_modularFunctionFieldC_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_cusp_notMem_smul_eq_and_unif_divisor_laws_levelOne
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -65,7 +69,7 @@ theorem solution
     · exact HahnSeries.order_le_of_coeff_ne_zero (by rw [h1]; exact one_ne_zero)
     · have h2 := HahnSeries.min_order_le_order_add (x := jqModC k) (y := -HahnSeries.C c) (by rwa [← sub_eq_add_neg])
       rw [← sub_eq_add_neg, HahnSeries.order_neg, ModularCurve.order_jqModC_def, HahnSeries.order_C] at h2
-      simpa using h2
+      exact h2
 
   have hpt_ne_cusp : ∀ a : k, charLGeomPlaceOfPoint k a ≠ cusp := by
     intro a h

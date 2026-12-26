@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_restrict_action_quotient_clauses_of_isClopen_of_isConnected
 
 set_option autoImplicit false
@@ -165,7 +171,7 @@ theorem exists_mem_translate {C X : Scheme.{0}} [ConnectedSpace X] {G : Type} [G
   obtain ⟨u, hu⟩ := hx
   have hu' : π.base (U.ι.base u) = π.base x := hu
   obtain ⟨g, hg⟩ := (horbit _ _).mp hu'.symm
-  exact ⟨g, by rw [hg]; simp [Scheme.Opens.ι_apply]⟩
+  exact ⟨g, by rw [hg]; simp⟩
 
 theorem iSup_preimage_inf_eq {C X : Scheme.{0}} [ConnectedSpace X] {G : Type} [Group G] [Finite G] (ρ : G →* Aut C)
     (π : C ⟶ X) [IsFinite π] (hπ : ∀ g : G, (ρ g).hom ≫ π = π) (hsurj : Function.Surjective π.base)
@@ -263,7 +269,7 @@ theorem solution
       have h' : π.base (U.ι.base u) = π.base (U.ι.base u') := h
       obtain ⟨g, hg⟩ := (horbit _ _).mp h'
       have hgU : (ρ g).hom ⁻¹ᵁ U = U :=
-        preimage_eq_of_mem ρ U hUcl hUconn g (U.ι.base u) (by simp [Scheme.Opens.ι_apply]) (by rw [hg]; simp [Scheme.Opens.ι_apply])
+        preimage_eq_of_mem ρ U hUcl hUconn g (U.ι.base u) (by simp [Scheme.Opens.ι_apply]) (by rw [hg]; simp)
       refine ⟨⟨g, (hG₀ g).mpr hgU⟩, ?_⟩
       apply U.ι.isOpenEmbedding.injective
       show (((rho0 ρ U G₀ hG₀ ⟨g, _⟩).hom ≫ U.ι).base u) = U.ι.base u'

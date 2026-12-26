@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_TateModule
-import Theorems.Thm_TateModule_natCard_primaryComponent_ker_eq_pow_valuation_det
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_TateModule
+public import Theorems.Thm_TateModule_natCard_primaryComponent_ker_eq_pow_valuation_det
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateModule_charpoly_toMatrix_rep_eq_map_of_natCard_primaryComponent_ker_aeval
 
 set_option autoImplicit false
@@ -388,7 +393,7 @@ theorem det_aeval_eq (B : Matrix (Fin r) (Fin r) ℤ_[p]) (G : ℤ_[p][X]) (hG :
     have hcomp : (algebraMap L (Matrix (Fin r) (Fin r) L)).comp ι =
         (ι.mapMatrix).comp (algebraMap ℤ_[p] (Matrix (Fin r) (Fin r) ℤ_[p])) := by
       ext c i j
-      simp [Matrix.algebraMap_matrix_apply, RingHom.mapMatrix_apply, Matrix.map_apply]
+      simp [Matrix.algebraMap_matrix_apply, RingHom.mapMatrix_apply]
       split_ifs <;> simp
     have := Polynomial.map_aeval_eq_aeval_map hcomp G B
     rw [RingHom.mapMatrix_apply] at this
@@ -463,7 +468,7 @@ theorem not_finite_primaryComponent_of_rep_apply_eq_zero (β : M →+ M)
   have hlev : ∀ n, β ((x : ℕ → M) n) = 0 := by
     intro n
     have := congrArg (fun y : TateModule p M => (y : ℕ → M) n) hβx
-    simpa [TateModule.rep_apply, Module.End.smul_def] using this
+    simpa [Module.End.smul_def] using this
   have hmem : ∀ n, (⟨(x : ℕ → M) n, (AddMonoidHom.mem_ker).mpr (hlev n)⟩ : β.ker) ∈
       AddCommGroup.primaryComponent β.ker p := by
     intro n
@@ -524,7 +529,7 @@ theorem not_finite_primaryComponent_of_det_eq_zero {r : ℕ}
   have hrepr : b.repr x = Finsupp.equivFunOnFinite.symm v := by
     rw [hxdef, Module.Basis.equivFun_symm_apply, map_sum]
     ext i
-    simp [Finsupp.single_apply, Finset.sum_ite_eq']
+    simp [Finsupp.single_apply]
   have hx : x ≠ 0 := by
     intro h0
     apply hv
@@ -537,7 +542,7 @@ theorem not_finite_primaryComponent_of_det_eq_zero {r : ℕ}
     have : b.repr (A x) = 0 := by
       ext i
       have := congrFun h i
-      simpa using this.symm
+      exact this.symm
     exact b.repr.map_eq_zero_iff.mp this
   exact not_finite_primaryComponent_of_rep_apply_eq_zero β x hx hAx
 

@@ -1,40 +1,24 @@
-import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_le_mul_rpow_mul_eLpNorm_of_mem_isotypicCuspSubmodule_principal_of_archCasimir_eq_smul_of_isCompact
-import Theorems.Thm_AutomorphicForm_integrableOn_convOp_mul_conj_and_summable_setIntegral_norm_finsum_convOp_mul_conj_of_orthonormal_principalLevel_of_isFundamentalDomain_slab
-import Theorems.Thm_AutomorphicForm_exists_forall_sum_rpow_mul_sqrt_sum_eLpNorm_convOp_sq_le_of_orthonormal_isotypicCuspSubmodule_principal_of_archCasimir_eq_smul
-import Theorems.Thm_AutomorphicForm_forall_mem_cuspClasses_exists_forall_isArchSmoothAt_and_archCasimirAt_eq_smul_of_mem_isotypicCuspSubmodule_principal_inf_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_convOp_mem_isotypicCuspSubmodule_inf_archCutSubmodule_principalLevel_of_isBiInvariantUnder_of_isFundamentalDomain_slab
-import Theorems.Thm_AutomorphicForm_isotypicCuspSubmodule_inf_archCutSubmodule_principalLevel_le_of_isFundamentalDomain_of_pos
-import Theorems.Thm_AutomorphicForm_isotypicCuspSubmodule_le_of_coversModCentre_of_isFundamentalDomain_slab
-import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
-import Theorems.Thm_AutomorphicForm_SiegelCovering_exists_finset_coversModCentre_iUnion_mul_centreCutSiegelSet
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_AutomorphicForm_isIdeleClassChar_and_continuous_of_isLsXiFunction_of_continuous
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_le_mul_rpow_mul_eLpNorm_of_mem_isotypicCuspSubmodule_principal_of_archCasimir_eq_smul_of_isCompact
+public import Theorems.Thm_AutomorphicForm_integrableOn_convOp_mul_conj_and_summable_setIntegral_norm_finsum_convOp_mul_conj_of_orthonormal_principalLevel_of_isFundamentalDomain_slab
+public import Theorems.Thm_AutomorphicForm_exists_forall_sum_rpow_mul_sqrt_sum_eLpNorm_convOp_sq_le_of_orthonormal_isotypicCuspSubmodule_principal_of_archCasimir_eq_smul
+public import Theorems.Thm_AutomorphicForm_forall_mem_cuspClasses_exists_forall_isArchSmoothAt_and_archCasimirAt_eq_smul_of_mem_isotypicCuspSubmodule_principal_inf_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_isotypicCuspSubmodule_le_of_coversModCentre_of_isFundamentalDomain_slab
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_forall_isCompact_exists_summable_forall_finsum_norm_convOp_mul_conj_le_of_orthonormal_isotypicCuspSubmodule
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing
 attribute [-simp] AutomorphicForm.CuspidalConstituent.rightRegular_apply AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff
@@ -225,7 +209,7 @@ theorem isLsXiFunction_of_mem_Vcut {b : AdelicGL2 (𝓞 K) K → ℂ} (hb : b �
       fun z g => by simp only [Pi.add_apply, hu.central_transform, hw.central_transform, mul_add]⟩
   · intro c u _ hu
     exact ⟨fun γ g => by simp only [Pi.smul_apply, hu.left_invariant],
-      fun z g => by simp only [Pi.smul_apply, smul_eq_mul, hu.central_transform]; ring⟩
+      fun z g => by simp only [Pi.smul_apply, hu.central_transform]; ring⟩
 
 theorem memLp_two_of_mem_Vcut {b : AdelicGL2 (𝓞 K) K → ℂ} (hb : b ∈ Vcut K D ξ N S tys π) :
     MemLp b 2 ((μ K).restrict D) := by
@@ -279,7 +263,7 @@ theorem integrable_mul_of_memLp_two (hu : MemLp u 2 ν) (hv : MemLp v 2 ν) :
   have hb' := (memLp_two_iff_integrable_sq_norm hv.1).1 hv
   have hpt : ∀ x, ‖u x * v x‖ ≤ (‖u x‖ ^ 2 + ‖v x‖ ^ 2) / 2 := fun x => by
     rw [norm_mul]
-    nlinarith [sq_nonneg (‖u x‖ - ‖v x‖)]
+    linarith [sq_nonneg (‖u x‖ - ‖v x‖)]
   exact Integrable.mono' ((ha'.add hb').div_const 2) (hu.1.mul hv.1)
       (Filter.Eventually.of_forall fun x => hpt x)
 
@@ -388,7 +372,7 @@ theorem sqrt_sum_normSq_apply_le (hO : IsOrthoOn D b) (hL2 : ∀ i, MemLp (b i) 
     simp_rw [hc]
   have hval : ‖Kx x‖ = ∑ i ∈ s, ‖b i x‖ ^ 2 := by
     have : Kx x = ((∑ i ∈ s, ‖b i x‖ ^ 2 : ℝ) : ℂ) := by
-      simp only [Kx, c]
+      simp only [Kx]
       push_cast
       exact Finset.sum_congr rfl fun i _ => by rw [mul_comm]; exact mul_conj_eq_cast_norm_sq' _
     rw [this, Complex.norm_real, Real.norm_of_nonneg (Finset.sum_nonneg fun i _ => by positivity)]
@@ -602,7 +586,7 @@ theorem mtest_core
     · exact (hbs π hπ).1
     · convert Set.finite_empty
       ext i
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_empty_iff_false, iff_false]
       rintro rfl
       exact hπ (hb i).1
   set fib : HeckeEigensystem K ℂ → Finset ι := fun π => (hfin π).toFinset with hfibdef
@@ -713,7 +697,7 @@ theorem mtest_core
         K α β hα hαβ ξ hξc hξt S N hN tys f hf hfc hff hfU s hs
     refine ⟨M, fun F => ?_⟩
     have := hM ι b cls (fun i => ⟨hcls₀ i, hbV₀ i⟩) hortho₀.1 hortho₀.2 lamR lamC lamC' hHShypR hHShypC F
-    simpa only [hΛdef, hTdef] using this
+    simpa only [hΛdef] using this
 
   have fib_sub : ∀ (F : Finset ι), F ⊆ (F.image cls).biUnion fib := fun F i hi =>
     Finset.mem_biUnion.2 ⟨cls i, Finset.mem_image_of_mem _ hi, mem_fib.2 rfl⟩

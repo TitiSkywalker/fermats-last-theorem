@@ -1,17 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_exists_linearMap_prod_norm_pow_mul_integral_comp_sigmaTensor_sub_mul_twistedLogWeight_eq_add_sum
-import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
-import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_integral_ker_norm_integral_mul_log_sq_add_norm_resolvent_sq_eq_add_norm_sq_mul_log_mul_of_isComplex_isComplex
-import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_linearMap_prod_norm_pow_mul_integral_comp_sigmaTensor_sub_mul_twistedLogWeight_eq_add_sum
+public import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_integral_ker_norm_integral_mul_log_sq_add_norm_resolvent_sq_eq_add_norm_sq_mul_log_mul_of_isComplex_isComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_contDiff_hasCompactSupport_prod_norm_pow_mul_integral_ker_norm_integral_twistedLogWeight_eq_add_norm_sq_mul_log_mul_of_isComplex
 
 set_option autoImplicit false
@@ -271,7 +267,7 @@ theorem diagUnits2_isDiag {A : Type} [CommRing A] (α β : Aˣ) :
     ((diagUnits2 α β : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 1 0 = 0 ∧
     ((diagUnits2 α β : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 0 0 = α ∧
     ((diagUnits2 α β : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 1 1 = β := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [diagUnits2]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp
 
 theorem norm_eq_of_normString_diagUnits2 (σ : L ≃ₐ[K] L) (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
     (α β : (L ⊗[K] InfiniteAdeleRing K)ˣ) (a b : (InfiniteAdeleRing K)ˣ)
@@ -308,7 +304,7 @@ theorem norm_inv_mul_eq (σ : L ≃ₐ[K] L) (hgen : ∀ τ : L ≃ₐ[K] L, τ 
     intro v
     have h := congrArg Units.val (v.2 : Units.map (Algebra.norm (InfiniteAdeleRing K) :
       (L ⊗[K] InfiniteAdeleRing K) →* InfiniteAdeleRing K) (v : (L ⊗[K] InfiniteAdeleRing K)ˣ) = 1)
-    simpa [Units.coe_map] using h
+    simpa using h
   have hαu : Algebra.norm (InfiniteAdeleRing K) (((α * (u.1 : (L ⊗[K] InfiniteAdeleRing K)ˣ)) : (L ⊗[K] InfiniteAdeleRing K)ˣ) :
       L ⊗[K] InfiniteAdeleRing K) = a := by
     rw [Units.val_mul, map_mul, hα, hu, mul_one]
@@ -648,7 +644,7 @@ theorem solution
     integral_const_mul, integral_finsetSum _ fun w' hw' => (hLay w' hw').1.const_mul _]
   simp_rw [integral_const_mul]
   rw [Finset.sum_congr rfl fun w' hw' => by rw [(hLay w' hw').2]]
-  simp only [hA, hB, Finset.mul_sum, mul_add, Finset.sum_add_distrib]
+  simp only [hB, Finset.mul_sum, mul_add, Finset.sum_add_distrib]
   have hcomm : ∀ x ∈ S, ((‖NumberField.AdelicLevel.archEval K w ((1 : InfiniteAdeleRing K) - (t : InfiniteAdeleRing K))‖ ^ 2 *
               Real.log ‖NumberField.AdelicLevel.archEval K w ((1 : InfiniteAdeleRing K) - (t : InfiniteAdeleRing K))‖ : ℝ) : ℂ) *
       ((x.mult : ℂ) * Bw x ![NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace K (t : InfiniteAdeleRing K), NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace K (a : InfiniteAdeleRing K)]) =

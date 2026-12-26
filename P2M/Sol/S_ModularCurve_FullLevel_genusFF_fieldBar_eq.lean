@@ -1,20 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_ModularCurve_GenusNumerics
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_ModularCurve_two_mul_genusFF_add_card_fibres_eq_finrank_add_two_of_gamma1_le
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_CongruenceSubgroup_eq_one_or_eq_neg_one_of_mem_Gamma1_of_smul_eq
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_laurentBaseChange_qExpFunctionFieldC_gammaH_eq_index
-import Theorems.Thm_ModularCurve_natCard_fibres_jqModC_eq_natCard_doubleCoset_of_finrank_eq_index
-import Theorems.Thm_Matrix_SpecialLinearGroup_three_mul_natCard_doubleCoset_eq_index_and_two_mul_of_forall_smul_eq
-import Theorems.Thm_ModularCurve_FullLevel_two_mul_index_gammaH_levelH_sup_zpowers_neg_one_eq
-import Theorems.Thm_ModularCurve_FullLevel_two_mul_natCard_doubleCoset_gammaH_levelH_zpowers_T_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_two_mul_genusFF_add_card_fibres_eq_finrank_add_two_of_gamma1_le
+public import Theorems.Thm_CongruenceSubgroup_eq_one_or_eq_neg_one_of_mem_Gamma1_of_smul_eq
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_laurentBaseChange_qExpFunctionFieldC_gammaH_eq_index
+public import Theorems.Thm_ModularCurve_natCard_fibres_jqModC_eq_natCard_doubleCoset_of_finrank_eq_index
+public import Theorems.Thm_Matrix_SpecialLinearGroup_three_mul_natCard_doubleCoset_eq_index_and_two_mul_of_forall_smul_eq
+public import Theorems.Thm_ModularCurve_FullLevel_two_mul_index_gammaH_levelH_sup_zpowers_neg_one_eq
+public import Theorems.Thm_ModularCurve_FullLevel_two_mul_natCard_doubleCoset_gammaH_levelH_zpowers_T_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_genusFF_fieldBar_eq
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-instance] ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite
@@ -61,8 +62,7 @@ theorem mem_gamma1_q_of_mem {A : SL(2, ℤ)} (hA : A ∈ Γ q M') : A ∈ Congru
 
   have hd : ((A 1 1 : ℤ) : ZMod q) = 1 := by
     have := congrArg (fun u : (ZMod q)ˣ => (u : ZMod q)) hH
-    simpa [ZMod.unitsMap, CohCarrier.val_gamma0Units, CongruenceSubgroup.Gamma0Map, ZMod.castHom_apply,
-      ZMod.cast_intCast (dvd_sq_mul q M')] using this
+    simpa [ZMod.unitsMap, CohCarrier.val_gamma0Units, CongruenceSubgroup.Gamma0Map, ZMod.castHom_apply] using this
 
   have hc : ((A 1 0 : ℤ) : ZMod q) = 0 := by
     have hc' : ((A 1 0 : ℤ) : ZMod (q ^ 2 * M')) = 0 := (CongruenceSubgroup.Gamma0_mem).mp h0
@@ -135,7 +135,7 @@ theorem main (hq : 5 ≤ q) (hqM' : ¬ q ∣ M') :
   have e6 := congrArg (fun n : ℕ => (n : ℚ)) h2
   have e7 := congrArg (fun n : ℕ => (n : ℚ)) hidx
   have e8 := congrArg (fun n : ℕ => (n : ℚ)) hdc
-  simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, hq1] at e1 e2 e3 e4 e5 e6 e7 e8
+  simp only [Nat.cast_add, Nat.cast_mul, hq1] at e1 e2 e3 e4 e5 e6 e7 e8
   linear_combination (1 / 2 : ℚ) * e1 - (1 / 2 : ℚ) * e2 - (1 / 2 : ℚ) * e3 - (1 / 2 : ℚ) * e4
     - (1 / 6 : ℚ) * e5 - (1 / 4 : ℚ) * e6 + (1 / 24 : ℚ) * e7 - (1 / 4 : ℚ) * e8
 

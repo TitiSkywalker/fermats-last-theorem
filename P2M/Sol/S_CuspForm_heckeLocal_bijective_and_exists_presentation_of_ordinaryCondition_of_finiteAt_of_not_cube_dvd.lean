@@ -1,136 +1,100 @@
-import Definitions.Def_GaloisRep_DeformationRingData
-import Definitions.Def_WeierstrassCurve_PeuRamifiee
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Definitions.Def_Algebra_PatchingDatum
-import Mathlib.RingTheory.Ideal.Cotangent
-import Theorems.Thm_CuspForm_heckeLocal_exists_heckeModules_levelRaising_and_taylorWiles_of_index_two_irreducible_strictOrdinary_of_not_cube_dvd
-import Theorems.Thm_ResidualGaloisRep_exists_taylorWilesPrimes_mvPowerSeries_surjective_strictOrdinary
-import Theorems.Thm_WeierstrassCurve_ofResidualGaloisRep_residualGaloisRepOf_isFlatAt_of_semistable_of_isPeuRamifieeAt
-import Theorems.Thm_GaloisRepAdic_isOrdinaryAt_of_isFlatAt_of_isOrdinaryAt_ofResidualGaloisRep_residual
-import Theorems.Thm_GaloisRep_DeformationRingData_length_cotangent_le_add_of_ordinaryCondition_of_flatCondition
-import Theorems.Thm_AlgHom_length_cotangent_mul_eq_length_quotient_of_free
-import Theorems.Thm_AlgHom_bijective_and_free_of_length_le_of_levelChange
-import Theorems.Thm_Algebra_PatchingDatum_bijective_and_free_of_surjective
-import Theorems.Thm_GaloisRepAdic_ordinaryCondition_of_isEquiv
-import Mathlib.RingTheory.Length
-import Theorems.Thm_GaloisRep_DeformationRingData_exists_patchingDatum_of_ladder
-import Theorems.Thm_CuspForm_heckeLocal_exists_heckeGaloisRepDatum_localConditions
-import Theorems.Thm_Algebra_nonempty_patchingDatum_of_flatLevelTower
-import Theorems.Thm_GaloisRep_DeformationRingData_exists_surjective_algHom_of_heckeGaloisRepDatum
-import Theorems.Thm_GaloisRepAdic_IsEquiv_isUnipotentOnInertiaAt
-import Theorems.Thm_CuspForm_heckeLocal_exists_surjective_algHom_of_dvd
-import Theorems.Thm_CuspForm_hasIntegralStructure_of_two_le
-import Theorems.Thm_AlgHom_congruenceIdeal_ne_bot_of_isReduced
-import Theorems.Thm_CuspForm_isReduced_heckeLocal_of_primeFactors_subset
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isIrreducible_of_isOdd
-import Theorems.Thm_WeierstrassCurve_det_galoisRep_frobenius_eq_prime
-import Theorems.Thm_WeierstrassCurve_ofResidualGaloisRep_residualGaloisRepOf_ordinaryCondition
-import Theorems.Thm_WeierstrassCurve_ofResidualGaloisRep_residualGaloisRepOf_isUnipotentOnInertiaAt
+module
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Definitions.Def_WeierstrassCurve_PeuRamifiee
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_Algebra_PatchingDatum
+public import Theorems.Thm_CuspForm_heckeLocal_exists_heckeModules_levelRaising_and_taylorWiles_of_index_two_irreducible_strictOrdinary_of_not_cube_dvd
+public import Theorems.Thm_ResidualGaloisRep_exists_taylorWilesPrimes_mvPowerSeries_surjective_strictOrdinary
+public import Theorems.Thm_WeierstrassCurve_ofResidualGaloisRep_residualGaloisRepOf_isFlatAt_of_semistable_of_isPeuRamifieeAt
+public import Theorems.Thm_GaloisRep_DeformationRingData_length_cotangent_le_add_of_ordinaryCondition_of_flatCondition
+public import Theorems.Thm_AlgHom_length_cotangent_mul_eq_length_quotient_of_free
+public import Theorems.Thm_AlgHom_bijective_and_free_of_length_le_of_levelChange
+public import Theorems.Thm_Algebra_PatchingDatum_bijective_and_free_of_surjective
+public import Theorems.Thm_GaloisRepAdic_ordinaryCondition_of_isEquiv
+public import Theorems.Thm_GaloisRep_DeformationRingData_exists_patchingDatum_of_ladder
+public import Theorems.Thm_CuspForm_heckeLocal_exists_heckeGaloisRepDatum_localConditions
+public import Theorems.Thm_Algebra_nonempty_patchingDatum_of_flatLevelTower
+public import Theorems.Thm_GaloisRep_DeformationRingData_exists_surjective_algHom_of_heckeGaloisRepDatum
+public import Theorems.Thm_GaloisRepAdic_IsEquiv_isUnipotentOnInertiaAt
+public import Theorems.Thm_AlgHom_congruenceIdeal_ne_bot_of_isReduced
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isIrreducible_of_isOdd
+public import Theorems.Thm_WeierstrassCurve_det_galoisRep_frobenius_eq_prime
+public import Theorems.Thm_WeierstrassCurve_ofResidualGaloisRep_residualGaloisRepOf_ordinaryCondition
+public import Theorems.Thm_WeierstrassCurve_ofResidualGaloisRep_residualGaloisRepOf_isUnipotentOnInertiaAt
 
-import Theorems.Thm_WeierstrassCurve_exists_residual_eigensystem_of_isResiduallyModularOfLevel
+public import Theorems.Thm_WeierstrassCurve_exists_residual_eigensystem_of_isResiduallyModularOfLevel
 
-import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isIrreducible_iff
-import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isOdd
-import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
-import Theorems.Thm_ResidualGaloisRep_charpoly_baseChangeAlong
-import Theorems.Thm_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel
+public import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isIrreducible_iff
+public import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isOdd
+public import Theorems.Thm_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel
 
-import Theorems.Thm_WeierstrassCurve_isResiduallyModularOfLevel_of_dvd
+public import Theorems.Thm_WeierstrassCurve_isResiduallyModularOfLevel_of_dvd
 
-import Theorems.Thm_GaloisRepAdic_isUnipotentOnInertiaAt_baseChangeAlong
-import Theorems.Thm_CuspForm_heckeLocal_residue_pi
-import Theorems.Thm_GaloisRepAdic_isUnramifiedAt_baseChangeAlong
 
-import Theorems.Thm_GaloisRep_DeformationRingData_length_cotangent_eq_of_forall_iff
+public import Theorems.Thm_GaloisRep_DeformationRingData_length_cotangent_eq_of_forall_iff
 
-import Theorems.Thm_GaloisRep_DeformationRingData_surjective_of_isEquiv_baseChangeAlong_of_isOfType_quotient
+public import Theorems.Thm_GaloisRep_DeformationRingData_surjective_of_isEquiv_baseChangeAlong_of_isOfType_quotient
 
-import Theorems.Thm_GaloisRepAdic_charpoly_eq_of_isEquiv
 
-import Theorems.Thm_GaloisRepAdic_residual_baseChangeAlong_isEquiv
 
-import Theorems.Thm_GaloisRepAdic_isUnramifiedAt_of_isEquiv
+public import Theorems.Thm_GaloisRepAdic_isUnramifiedAt_of_isEquiv
 
-import Theorems.Thm_GaloisRepAdic_isEquiv_of_charpoly_frobenius_eq
 
-import Theorems.Thm_GaloisRep_DeformationRingData_algHom_eq_of_isEquiv
 
-import Theorems.Thm_GaloisRepAdic_isEquiv_baseChangeAlong_baseChangeAlong
 
-import Theorems.Thm_ResidualGaloisRep_isEquiv_baseChangeAlong_baseChangeAlong
 
-import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_of_isEquiv
 
-import Theorems.Thm_GaloisRepAdic_ordinaryCondition_baseChangeAlong
 
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
 
-import Theorems.Thm_AlgebraicClosure_exists_cycloChar_family
+public import Theorems.Thm_AlgebraicClosure_exists_cycloChar_family
 
-import Theorems.Thm_ZMod_exists_surjective_units_to_multiplicative_padic_family
+public import Theorems.Thm_ZMod_exists_surjective_units_to_multiplicative_padic_family
 
-import Theorems.Thm_MonoidAlgebra_quotient_mk_eq_zero_iff_mem_map_augmentation_smul_top
+public import Theorems.Thm_MonoidAlgebra_quotient_mk_eq_zero_iff_mem_map_augmentation_smul_top
 
-import Theorems.Thm_WeierstrassCurve_ofResidualGaloisRep_residualGaloisRepOf_flatCondition_of_ne_two
+public import Theorems.Thm_WeierstrassCurve_ofResidualGaloisRep_residualGaloisRepOf_flatCondition_of_ne_two
 
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
 
-import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
 
-import Theorems.Thm_GaloisRep_DeformationRingData_length_cotangent_le_add_of_flatCondition_insert_isUnipotentOnInertiaAt
+public import Theorems.Thm_GaloisRep_DeformationRingData_length_cotangent_le_add_of_flatCondition_insert_isUnipotentOnInertiaAt
 
-import Theorems.Thm_GaloisRep_DeformationRingData_length_cotangent_le_add_of_flatCondition_isUnipotentOnInertiaAt_erase
+public import Theorems.Thm_GaloisRep_DeformationRingData_length_cotangent_le_add_of_flatCondition_isUnipotentOnInertiaAt_erase
 
-import Theorems.Thm_GaloisRepAdic_flatCondition_baseChangeAlong_of_finite_residueField
 
-import Theorems.Thm_GaloisRep_nonempty_deformationRingData_flatCondition_and_isUnipotentOnInertiaAt
+public import Theorems.Thm_GaloisRep_nonempty_deformationRingData_flatCondition_and_isUnipotentOnInertiaAt
 
-import Theorems.Thm_GaloisRep_DeformationRingData_exists_algHom_of_forall_imp
+public import Theorems.Thm_GaloisRep_DeformationRingData_exists_algHom_of_forall_imp
 
-import Theorems.Thm_GaloisRep_DeformationRingData_algHom_inertiaCharacter_eq_one_of_forall_isUnramifiedAt
+public import Theorems.Thm_GaloisRep_DeformationRingData_algHom_inertiaCharacter_eq_one_of_forall_isUnramifiedAt
 
-import Theorems.Thm_GaloisRep_DeformationRingData_ker_algHom_eq_span_of_relaxed_flat
+public import Theorems.Thm_GaloisRep_DeformationRingData_ker_algHom_eq_span_of_relaxed_flat
 
-import Theorems.Thm_GaloisRepAdic_exists_inertiaCharacter_of_detIsCyclotomic_of_regular
+public import Theorems.Thm_GaloisRepAdic_exists_inertiaCharacter_of_detIsCyclotomic_of_regular
 
-import Theorems.Thm_CuspForm_HeckeGaloisRepDatum_detIsCyclotomic
 
-import Theorems.Thm_CuspForm_HeckeGaloisRepDatum_isUnramifiedAt_of_notMem
+public import Theorems.Thm_CuspForm_HeckeGaloisRepDatum_isUnramifiedAt_of_notMem
 
-import Theorems.Thm_CuspForm_HeckeGaloisRepDatum_isFlatAt_of_primeFactors_subset
 
-import Theorems.Thm_ResidualGaloisRep_isEquiv_of_isAbsolutelyIrreducible_of_charpoly_eq
 
-import Theorems.Thm_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
 
-import Theorems.Thm_FrobeniusDensity_statement
 
-import Theorems.Thm_GaloisRepAdic_charpoly_residual
 
-import Theorems.Thm_GaloisRepAdic_isOrdinaryAt_of_isEquiv
 
-import Theorems.Thm_GaloisRepAdic_isOrdinaryAt_baseChangeAlong
 
-import Theorems.Thm_ResidualGaloisRep_exists_prime_not_dvd_sub_one_trace_frobenius_sq_ne
-import Theorems.Thm_CohCarrier_isEis_kernel_pair_of_prime
-import Theorems.Thm_ResidualGaloisRep_isEquiv_baseChangeAlong_id
-import Theorems.Thm_CuspForm_heckeLocal_exists_heckeModule_rung_at_residueChar_unitRoot_of_cornerData_of_fullCorner_of_not_cube_dvd
-import Theorems.Thm_CuspForm_heckeLocal_exists_h1CornerData_fullCorner_sigmaPin_pairing_eq_bfam_and_free
-import Theorems.Thm_CuspForm_heckeLocal_unitRoot_sq_ne_one_of_point
-import Definitions.Def_CuspForm_CornerPairingFamily
-import Theorems.Thm_CuspForm_Bfam_levelBlock
-import Theorems.Thm_CuspForm_Bfam_degeneracyBlock
-import Mathlib.RingTheory.FiniteType
-import Mathlib.RingTheory.OrzechProperty
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import P2M.Util
+public import Theorems.Thm_ResidualGaloisRep_isEquiv_baseChangeAlong_id
+public import Theorems.Thm_CuspForm_heckeLocal_exists_heckeModule_rung_at_residueChar_unitRoot_of_cornerData_of_fullCorner_of_not_cube_dvd
+public import Theorems.Thm_CuspForm_heckeLocal_exists_h1CornerData_fullCorner_sigmaPin_pairing_eq_bfam_and_free
+public import Theorems.Thm_CuspForm_heckeLocal_unitRoot_sq_ne_one_of_point
+public import Theorems.Thm_CuspForm_Bfam_degeneracyBlock
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_heckeLocal_bijective_and_exists_presentation_of_ordinaryCondition_of_finiteAt_of_not_cube_dvd
 attribute [-instance] CuspForm.AuxLevel.instModuleFreeAlgCarrier CuspForm.AuxLevel.instModuleFreeAlgBaseCarrier HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup
 attribute [-instance] ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion
@@ -368,7 +332,7 @@ theorem LadderBridge.isUnramifiedAt_baseChangeAlong_iff {k k' : Type} [Field k] 
       have := congrArg (fun f : k' ⊗[k] ρ.V →ₗ[k'] k' ⊗[k] ρ.V => f ((1 : k') ⊗ₜ[k] v)) h1
       first
         | simpa [LinearMap.baseChange_tmul, Module.End.one_apply, LinearMap.one_apply] using this
-        | (simp [LinearMap.baseChange_tmul] at this; exact this)
+        | (simp at this; exact this)
         | simpa [LinearMap.baseChange_tmul] using this
 
     have h3 := congrArg (fun x => TensorProduct.lid k ρ.V (g.rTensor ρ.V x)) h2
@@ -399,7 +363,7 @@ theorem LadderBridge.trace_eq_of_charpoly_eq {R : Type*} [CommRing R] [Nontrivia
   rw [LadderBridge.charpoly_eq_of_finrank_two' hrk] at h
   have := congrArg (fun P : Polynomial R => P.coeff 1) h
   simp only [Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul,
-    Polynomial.coeff_X_one, Polynomial.coeff_C, if_neg (one_ne_zero), if_neg (show (1 : ℕ) ≠ 2 by decide)] at this
+    Polynomial.coeff_X_one, if_neg (one_ne_zero), if_neg (show (1 : ℕ) ≠ 2 by decide)] at this
   simpa using this
 
 namespace LadderBridge
@@ -556,7 +520,7 @@ theorem lev_succ_mul (N : ℕ) (L : List (ℕ × Fin 3)) (hdvd : (L.map dv).prod
   rcases Nat.eq_zero_or_pos (pd L k) with h0 | hpk
   · simp [h0]
   rcases Nat.eq_zero_or_pos (dv (L.getD k (1, 2))) with h0 | hd
-  · simp only [h0, mul_zero, zero_mul] at hc ⊢
+  · simp only [h0, mul_zero] at hc ⊢
     simp [hc]
   rw [hc, Nat.mul_div_cancel_left _ (Nat.mul_pos hpk hd), mul_assoc, Nat.mul_div_cancel_left _ hpk, mul_comm]
 
@@ -581,7 +545,7 @@ theorem prod_map_flatMap {α β : Type*} (l : List α) (f : α → List β) (g :
     ((l.flatMap f).map g).prod = (l.map (fun a => ((f a).map g).prod)).prod := by
   induction l with
   | nil => simp
-  | cons a l ih => simp [List.flatMap_cons, ih]
+  | cons a l ih => simp [ih]
 
 def rungs (p : ℕ) (S : Finset ℕ) (N Nmin : ℕ) : List (ℕ × Fin 3) :=
   ((S.erase p).sort (· ≤ ·)).flatMap (blk N Nmin)
@@ -1038,7 +1002,7 @@ theorem hole_TW_flat
     have hq1 : ∀ i, qv i - 1 ≠ 0 := fun i => Nat.sub_ne_zero_of_lt (hqv i).1.one_lt
     have hkm : ∀ i, m ≤ padicValNat p (qv i - 1) := fun i =>
       Nat.le_of_succ_le ((padicValNat_dvd_iff_le (hq1 i)).1 (hqv i).2.2)
-    have hmemQ : ∀ {q}, q ∈ Finset.univ.image qv ↔ ∃ i, qv i = q := fun {q} => by simp [Finset.mem_image]
+    have hmemQ : ∀ {q}, q ∈ Finset.univ.image qv ↔ ∃ i, qv i = q := fun {q} => by simp
 
     have hbarQ : GaloisRep.flatCondition 𝒪 p (Smin ∪ Finset.univ.image qv) (GaloisRepAdic.ofResidualGaloisRep ρbar) := by
       refine ⟨hbarS.1, hbarS.2.1, fun q hq hqSQ => ?_⟩
@@ -1158,7 +1122,7 @@ theorem hole_TW_flat
     have hrange : (Set.range fun h : GQ => ιQ (MonoidAlgebra.of 𝒪 GQ h) - 1) = Set.range fun g : G => ι (MonoidAlgebra.of 𝒪 G g) - 1 := by
       have h1 : (fun h : GQ => ιQ (MonoidAlgebra.of 𝒪 GQ h) - 1) = (fun g : G => ι (MonoidAlgebra.of 𝒪 G g) - 1) ∘ Θ.symm := by
         funext h
-        simp only [Function.comp_apply, hιQ, hι, hΘsymm]
+        simp only [hιQ, hι, hΘsymm]
         congr 1
         exact (Fintype.prod_equiv eQ (fun i => ((χq (qv i) (h (eQ i)) : DQ.Rˣ) : DQ.R)) (fun q => ((χq q (h q) : DQ.Rˣ) : DQ.R))
           (fun i => rfl)).symm

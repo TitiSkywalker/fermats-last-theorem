@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Definitions.Def_Nat_MacaulayPow
-import P2M.Util
-import P2M.Sol.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Definitions.Def_Nat_MacaulayPow
+public import P2M.Util
+public import P2M.Sol.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

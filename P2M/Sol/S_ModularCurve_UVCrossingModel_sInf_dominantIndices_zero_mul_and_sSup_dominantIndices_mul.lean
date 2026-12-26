@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import Definitions.Def_ModularCurve_UVCrossingDominantIndices
-import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_mul_scale
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_forall_factorial_dvd_sInf_dominantIndices_mem_succ
-import Theorems.Thm_ModularCurve_UVCrossingModel_dominantIndices_scale
-import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_succ_sub_eq_sInf_dominantIndices
-import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_sub_pred_eq_sSup_dominantIndices
-import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_scaled_eq_repGaussOrder_normalForm
-import Theorems.Thm_ModularCurve_UVCrossingModel_repGaussOrder_normalForm_eq_iInf_termOrder
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import Definitions.Def_ModularCurve_UVCrossingDominantIndices
+public import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_mul_scale
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_forall_factorial_dvd_sInf_dominantIndices_mem_succ
+public import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_succ_sub_eq_sInf_dominantIndices
+public import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_sub_pred_eq_sSup_dominantIndices
+public import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_scaled_eq_repGaussOrder_normalForm
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_sInf_dominantIndices_zero_mul_and_sSup_dominantIndices_mul
 
 set_option maxHeartbeats 800000
@@ -51,12 +54,12 @@ theorem iInf_termOrder_lt_top (v : W → ℕ∞) (hv : ∀ c, v c = ⊤ → c = 
     rw [termOrder] at this
     exact (WithTop.add_eq_top.mp this).resolve_right (ENat.coe_ne_top _)
   have ha : ab.1 = 0 := by
-    ext i; simpa using hcoef (i : ℤ)
+    ext i; exact hcoef (i : ℤ)
   have hb' : ab.2 = 0 := by
     ext j
     cases j with
     | zero => simpa using hb
-    | succ j => simpa using hcoef (Int.negSucc j)
+    | succ j => exact hcoef (Int.negSucc j)
   have h0 : inU ab.1 + inV ab.2 = 0 := by
     ext d; rw [coeff_inU_add_inV, ha, hb']; simp
   rw [h0, map_zero]
@@ -144,8 +147,7 @@ theorem solution_core
   have G1 := gaussOrder_mul_scale ϖ hϖ e he q hq x y (0 + 1) hqe
 
   have S0 : ∀ ab₀ : PowerSeries W × PowerSeries W,
-      dominantIndices (fun w => (q : ℕ∞) * v w) (q * e) 0 ab₀ = dominantIndices v e 0 ab₀ := fun ab₀ => by
-    simpa using dominantIndices_scale (v : W → ℕ∞) e 0 q hq ab₀
+      dominantIndices (fun w => (q : ℕ∞) * v w) (q * e) 0 ab₀ = dominantIndices v e 0 ab₀ := fun ab₀ => dominantIndices_scale (v : W → ℕ∞) e 0 q hq ab₀
   have Se : ∀ ab₀ : PowerSeries W × PowerSeries W,
       dominantIndices (fun w => (q : ℕ∞) * v w) (q * e) (q * e) ab₀ = dominantIndices v e e ab₀ := fun ab₀ =>
     dominantIndices_scale (v : W → ℕ∞) e e q hq ab₀

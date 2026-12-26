@@ -1,5 +1,11 @@
-import Definitions.Def_MvPolynomial_LogMahlerMeasure
-import P2M.Util
+module
+public import Definitions.Def_MvPolynomial_LogMahlerMeasure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_ae_restrict_torusBox_eval_circleMap_ne_zero
 
 open MeasureTheory Real
@@ -93,7 +99,7 @@ theorem ae_eval_circleMap_ne_zero :
     set S := {θ : Fin (n + 1) → ℝ | eval (fun i ↦ circleMap 0 1 (θ i)) P = 0} with hS_def
     have hS : MeasurableSet S := measurableSet_setOf_eval_circleMap_eq_zero P
     rw [ae_iff]
-    simp only [ne_eq, not_not]
+    simp only [not_not]
     change torusMeasure (n + 1) S = 0
     have hpre : MeasurableSet ((torusSplit n).symm ⁻¹' S) := hS.preimage (torusSplit n).symm.measurable
     rw [← (measurePreserving_torusSplit n).symm.measure_preimage hS.nullMeasurableSet,

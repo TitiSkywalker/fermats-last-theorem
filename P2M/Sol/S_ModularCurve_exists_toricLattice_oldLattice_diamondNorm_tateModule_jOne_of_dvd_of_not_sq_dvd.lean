@@ -1,55 +1,40 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_X1DegeneracyPullback
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_ModularCurve_finiteAlong_inclusion_xHFunctionFieldBar_x1FunctionFieldBar
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_levelData_representsRelSubPic_dictionary_of_xHDRModelAtP_torusCoords
-import Theorems.Thm_ModularCurve_exists_xHDRModelAtP_atkinLehner_generic
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_LevelData_abelianSchemePropertyBundle_of_nonempty_representsRelSubPic
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_toricFiniteFiltration_tateModule_jH_self
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_oldLattice_inf_toricLattice_eq_bot_and_finiteLattice_le_sup_tateModule_jH_self
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_tateGenOpH_U_comp_tateGaloisRep_frobenius_eq_cyclotomicCharacter_smul_of_mem_toricLattice_of_eq
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_ptsSp_symm_eq_nodeUnit_pow_comp_frobPerm_of_isFrobeniusAt
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_ptsSp_symm_hecke_U_nodeUnit_eq_nodeUnit_comp
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_genOpH_U_add_ofAlgAut_smul_eq_pull_degPts_of_coe_eq_qExpand
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_levelData_pts_add_and_ptsSp_add_of_surjective_degPts
-import Theorems.Thm_ModularCurve_heckeDiamondInputsHAll
-import Theorems.Thm_ModularCurve_heckeDiamondInputsAll
-import Theorems.Thm_ModularCurve_heckeDiamondCommuteBar
-import Theorems.Thm_ValuationSubring_charP_residueField_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import Theorems.Thm_ModularCurve_JH_exists_pullback_pushforward_jOne_galois_and_comp_eq_nsmul_and_sum_diamondOneBar_eq
-import Theorems.Thm_ModularCurve_pullbackAlongHom_heckeOperatorHAlong_eq_heckeOperatorOneBar_pullbackAlongHom
-import Theorems.Thm_ModularCurve_JH_pullbackAlongHom_heckeOperatorHAlong_eq_heckeOperatorOneBar_and_pullbackAlongHom_diamondHBar_eq_diamondOneBar
-import Theorems.Thm_ModularCurve_JH_pullbackAlongHom_pullbackAlongHom_eq_degeneracyPullbackPair_pullbackAlongHom
-import Theorems.Thm_ModularCurve_JOne_degeneracyPullbackPair_comm_heckeOperatorOneBar_diamondOneBar
-import Theorems.Thm_ModularCurve_JOne_degeneracyPullbackPair_galois_smul
-import Theorems.Thm_ModularCurve_JOne_degeneracyPullbackInputs
-import Theorems.Thm_AlgebraicCurve_fundamentalIdentityAlong
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_xHFunctionFieldBar
-import Theorems.Thm_ModularCurve_exists_algHom_xHFunctionFieldBar_div_coe_eq_and_isIntegral_and_finrankAlong_eq
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_X1DegeneracyPullback
+public import Theorems.Thm_ModularCurve_finiteAlong_inclusion_xHFunctionFieldBar_x1FunctionFieldBar
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_levelData_representsRelSubPic_dictionary_of_xHDRModelAtP_torusCoords
+public import Theorems.Thm_ModularCurve_exists_xHDRModelAtP_atkinLehner_generic
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_toricFiniteFiltration_tateModule_jH_self
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_oldLattice_inf_toricLattice_eq_bot_and_finiteLattice_le_sup_tateModule_jH_self
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_tateGenOpH_U_comp_tateGaloisRep_frobenius_eq_cyclotomicCharacter_smul_of_mem_toricLattice_of_eq
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_ptsSp_symm_eq_nodeUnit_pow_comp_frobPerm_of_isFrobeniusAt
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_ptsSp_symm_hecke_U_nodeUnit_eq_nodeUnit_comp
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_genOpH_U_add_ofAlgAut_smul_eq_pull_degPts_of_coe_eq_qExpand
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_levelData_pts_add_and_ptsSp_add_of_surjective_degPts
+public import Theorems.Thm_ModularCurve_heckeDiamondInputsAll
+public import Theorems.Thm_ModularCurve_heckeDiamondCommuteBar
+public import Theorems.Thm_ModularCurve_JH_exists_pullback_pushforward_jOne_galois_and_comp_eq_nsmul_and_sum_diamondOneBar_eq
+public import Theorems.Thm_ModularCurve_pullbackAlongHom_heckeOperatorHAlong_eq_heckeOperatorOneBar_pullbackAlongHom
+public import Theorems.Thm_ModularCurve_JH_pullbackAlongHom_heckeOperatorHAlong_eq_heckeOperatorOneBar_and_pullbackAlongHom_diamondHBar_eq_diamondOneBar
+public import Theorems.Thm_ModularCurve_JH_pullbackAlongHom_pullbackAlongHom_eq_degeneracyPullbackPair_pullbackAlongHom
+public import Theorems.Thm_ModularCurve_JOne_degeneracyPullbackPair_comm_heckeOperatorOneBar_diamondOneBar
+public import Theorems.Thm_ModularCurve_JOne_degeneracyPullbackPair_galois_smul
+public import Theorems.Thm_ModularCurve_JOne_degeneracyPullbackInputs
+public import Theorems.Thm_ModularCurve_exists_algHom_xHFunctionFieldBar_div_coe_eq_and_isIntegral_and_finrankAlong_eq
 
-import Definitions.Def_ModularCurve_X1Diamond
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_degPts_zero_surjective_of_pushforwardAlong
-import Theorems.Thm_ModularCurve_finrankAlong_eq_add_one_and_finrankAlong_eq_add_one_of_coe_eq_qExpand
-import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
-import Theorems.Thm_ModularCurve_diamondOneBar_eq_id_of_not_coprime
-import Theorems.Thm_ModularCurve_exists_equiv_forall_apply_fst_snd_eq_fst_fst_of_forall_mem_iff_mem_ssNodePairsQExp
-import P2M.Util
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_degPts_zero_surjective_of_pushforwardAlong
+public import Theorems.Thm_ModularCurve_diamondOneBar_eq_id_of_not_coprime
+public import Theorems.Thm_ModularCurve_exists_equiv_forall_apply_fst_snd_eq_fst_fst_of_forall_mem_iff_mem_ssNodePairsQExp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_toricLattice_oldLattice_diamondNorm_tateModule_jOne_of_dvd_of_not_sq_dvd
 attribute [-instance] PresheafOfModules.ExteriorPower.instModulePresheafAb TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.DRModelPackageLevel.Mfib_chart_nonempty
 attribute [-instance] ModularCurve.DRModelPackageLevel.eeta_iso ModularCurve.DRModelPackageLevel.efib_iso ModularCurve.DRModelPackageLevel.smoothLocus_relDim AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper
@@ -712,8 +697,8 @@ theorem b1_clause (hpM : p ∣ M) [NeZero (M / p)]
     refine Submodule.mem_map.2 ⟨tmap p (αpull i) w, ?_, ?_⟩
     · rw [hToldH]
       fin_cases i
-      · exact ⟨w, 0, fun n => by simp [TateModule.proj, tmap_apply]⟩
-      · exact ⟨0, w, fun n => by simp [TateModule.proj, tmap_apply]⟩
+      · exact ⟨w, 0, fun n => by simp [TateModule.proj]⟩
+      · exact ⟨0, w, fun n => by simp [TateModule.proj]⟩
     · exact Subtype.ext (funext fun n => hDC i _)
   have hTold : LinearMap.range (tmap p (JOne.degeneracyPullbackPair (M / p) M p 0)) ⊔
       LinearMap.range (tmap p (JOne.degeneracyPullbackPair (M / p) M p 1)) ≤ ToldH.map (tmap p pull) :=
@@ -988,7 +973,7 @@ theorem C1Body.assemble (M p : ℕ) [NeZero M] [Fact p.Prime] (hpM : p ∣ M) (h
   obtain ⟨TtH, TfH, hTt, hTf, hTtTf, hHeckeH, hDecH, hInFinH, hInTorH⟩ := hfilt
 
   have hLADD := C1v2Glue.degPts_surjective_and_pts_add_and_ptsSp_add p M H hpM hp2 hHp P hP Λ O αH hαq hαint instPDH
-    hdeg0 (degPull 0) (hpull_mul 0) Fstar (fun x => by simpa using hpullsp 0 x)
+    hdeg0 (degPull 0) (hpull_mul 0) Fstar (fun x => hpullsp 0 x)
   obtain ⟨hsurj0, hΛpts_add, hΛptsSp_add⟩ := hLADD
 
   have hB := ModularCurve.JHNeronObjectAtP.exists_oldLattice_inf_toricLattice_eq_bot_and_finiteLattice_le_sup_tateModule_jH_self
@@ -1136,5 +1121,4 @@ theorem solution
           ModularCurve.tateHeckeRepOne p (ModularCurve.JOne M) (ModularCurve.diamondGen ℓ) ((if i = 0 then π₀ else π₁) y)) ∧
       Told = LinearMap.range π₀ ⊔ LinearMap.range π₁ ∧
 
-      Told ⊓ Tt = ⊥ := by
-  exact C1Body.assemble M p hpM hp2 P hP
+      Told ⊓ Tt = ⊥ := C1Body.assemble M p hpM hp2 P hP

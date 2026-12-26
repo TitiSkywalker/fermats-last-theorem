@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import P2M.Util
-import P2M.Sol.S_ModularCurve_FullLevel_exists_integralForms_levelH_coeff_zero_eq_zero_isIntegralElem_slash_isUnit
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_FullLevel_exists_integralForms_levelH_coeff_zero_eq_zero_isIntegralElem_slash_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularCurve.jqNModC_one ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.CharPReduction.coeffRed_coeff ModularCurve.CharPReduction.redLocHom_apply
 
 set_option autoImplicit false

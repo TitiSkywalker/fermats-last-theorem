@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AbstractHeckeOperator
+module
+public import Definitions.Def_AutomorphicForm_CarrierPins
+public import Definitions.Def_AutomorphicForm_HeckeEigensystem
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_AbstractHeckeOperator
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

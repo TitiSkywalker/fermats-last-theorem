@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_ordinaryLine_quotientScalar_sq_eq_one_of_liesOverPrime_of_liesOverPrime
 
 set_option autoImplicit false

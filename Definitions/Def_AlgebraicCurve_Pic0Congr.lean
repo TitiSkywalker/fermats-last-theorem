@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -105,7 +111,7 @@ theorem map_principal_degZeroCongr :
       = (Divisor.principal (K := K) (F := F')).addSubgroupOf
           (Divisor.degZero (K := K) (F := F')) := by
   ext y
-  simp only [AddSubgroup.mem_map, AddSubgroup.mem_addSubgroupOf, AddEquiv.coe_toAddMonoidHom]
+  simp only [AddSubgroup.mem_map, AddSubgroup.mem_addSubgroupOf]
   constructor
   · rintro ⟨x, hx, rfl⟩
     exact Divisor.congr_mem_principal e he hx

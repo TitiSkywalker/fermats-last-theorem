@@ -1,8 +1,13 @@
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Theorems.Thm_MvFormalGroup_nilEval_X_of_mem
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Theorems.Thm_MvFormalGroup_nilEval_X_of_mem
+public import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_nilEval_nthSeries_eq_iterate_nilMul
 
 set_option autoImplicit false
@@ -17,7 +22,7 @@ theorem solution
   classical
   induction m generalizing i with
   | zero =>
-    simp only [MvFormalGroup.nthSeries_zero, Function.iterate_zero, id_eq, Pi.zero_apply]
+    simp only [MvFormalGroup.nthSeries_zero, Function.iterate_zero, id_eq]
     simp [MvFormalGroup.nilEval]
   | succ m ih =>
     rw [Function.iterate_succ_apply', MvFormalGroup.nthSeries_succ]

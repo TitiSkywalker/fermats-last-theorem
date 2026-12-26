@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mem_iff_map_mem_and_mem_nonunits_iff_of_gaussPresentation_of_coe_eq_coeffMap
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem coeff_ofPowerSeries_of_neg {R : Type*} [CommSemiring R] (p : PowerSeries
   rw [HahnSeries.ofPowerSeries_apply]
   apply HahnSeries.embDomain_notin_range
   rintro ⟨m, hm⟩
-  have : ((m : ℕ) : ℤ) = n := by simpa using hm
+  have : ((m : ℕ) : ℤ) = n := hm
   omega
 
 theorem coeffMap_ofPowerSeries {R S : Type*} [CommRing R] [CommRing S] (g : R →+* S) (p : PowerSeries R) :
@@ -34,7 +40,7 @@ theorem coeffMap_injective {R S : Type*} [CommRing R] [CommRing S] (g : R →+* 
   ext n
   apply hg
   have := congrArg (fun z => HahnSeries.coeff z n) h
-  simpa [coeffMap_coeff] using this
+  simpa using this
 
 def inclA {k₀ : IntermediateField ℚ (AlgebraicClosure ℚ)} (K₁ : IntermediateField ↥k₀ (AlgebraicClosure ℚ))
     (A : ValuationSubring (AlgebraicClosure ℚ)) (A₁ : ValuationSubring ↥K₁)
@@ -99,7 +105,7 @@ theorem solution
       intro hinv
       apply ha
       rw [hA₁]
-      simpa using hinv
+      exact hinv
 
   have hlift : ∀ p : PowerSeries ↥A₁,
       coeffMap A.subtype (HahnSeries.ofPowerSeries ℤ ↥A (p.map (inclA K₁ A A₁ hA₁A))) =

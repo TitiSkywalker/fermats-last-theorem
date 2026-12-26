@@ -1,6 +1,12 @@
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import P2M.Util
-import P2M.Sol.S_LocalNewvector_AdelicSpan_exists_hasNewvectorConductor_le_factorization
+module
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import P2M.Util
+public import P2M.Sol.S_LocalNewvector_AdelicSpan_exists_hasNewvectorConductor_le_factorization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem LocalNewvector.AdelicSpan.exists_hasNewvectorConductor_le_factorization
     (φ : AutomorphicForm.AdelicGL2 (NumberField.RingOfIntegers ℚ) ℚ → ℂ) (hφ : φ ≠ 0) {N : ℕ} (hN : N ≠ 0)

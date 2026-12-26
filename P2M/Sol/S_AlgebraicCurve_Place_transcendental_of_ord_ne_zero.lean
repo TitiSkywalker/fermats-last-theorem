@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Mathlib.RingTheory.Algebraic.Basic
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_transcendental_of_ord_ne_zero
 
 noncomputable section
@@ -24,7 +29,7 @@ private theorem mem_of_isAlgebraic {x : F} (hx : IsAlgebraic K x) : x ∈ v.toVa
 
 theorem ord_eq_zero_of_isAlgebraic' {x : F} (hx : IsAlgebraic K x) : v.ord x = 0 := by
   by_cases hx0 : x = 0
-  · simp [hx0, v.ord_zero]
+  · simp [hx0]
   · let u : v.toValuationSubringˣ :=
       { val := ⟨x, mem_of_isAlgebraic v hx⟩
         inv := ⟨x⁻¹, mem_of_isAlgebraic v hx.inv⟩

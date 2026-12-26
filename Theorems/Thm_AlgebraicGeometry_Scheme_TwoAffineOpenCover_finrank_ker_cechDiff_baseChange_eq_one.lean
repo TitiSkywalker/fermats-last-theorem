@@ -1,9 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Mathlib.AlgebraicGeometry.Properties
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finrank_ker_cechDiff_baseChange_eq_one
+module
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Mathlib.AlgebraicGeometry.Properties
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finrank_ker_cechDiff_baseChange_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

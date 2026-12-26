@@ -1,18 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_of_mem_minimalPrimes_chartAlgFin
-import Theorems.Thm_ModularCurve_transcendental_jq
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_jFull_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_modularUnitSeries_mem_chartAlgFin_mul
-import Theorems.Thm_ModularCurve_modularUnitSeries_mem_valuationSubring_pair_of_not_dvd
-import Theorems.Thm_ModularCurve_modularUnitSeries_mem_modularFunctionFieldFull
-import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_of_mem_minimalPrimes_chartAlgFin
+public import Theorems.Thm_ModularCurve_transcendental_jq
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_jFull_modularFunctionFieldFull
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_modularUnitSeries_mem_chartAlgFin_mul
+public import Theorems.Thm_ModularCurve_modularUnitSeries_mem_valuationSubring_pair_of_not_dvd
+public import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_exists_minimalPrimes_chartAlgFin_span_eq_pair_of_valuationSubring_pair
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.coe_frobeniusModL ModularCurve.coe_frobeniusDegZeroPullbackModL ModularCurve.coe_frobeniusDegZeroPushforwardModL ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe
@@ -139,7 +143,7 @@ theorem solution
     rw [hx, ← Rat.num_div_den (x : ℚ), map_div₀, map_intCast, map_natCast, div_eq_mul_inv]
     refine mul_mem (intCast_mem (W i) _) ?_
     have := hinvW (W i) (hqW i) ((x : ℚ).den : ℤ) hden'
-    simpa using this
+    exact this
 
   have hadjW : ∀ i, ∀ y ∈ Algebra.adjoin ↥(GaloisRep.ratLocalizedAt q) ({IgusaScheme.jFull (N₀ * q)} : Set ↥(modularFunctionFieldFull (N₀ * q))), y ∈ W i := by
     intro i y hy
@@ -186,7 +190,7 @@ theorem solution
     intro h
     have := congrArg (fun x : ↥(modularFunctionFieldFull (N₀ * q)) => (x : LaurentSeries ℚ)) h
     simp only [huF] at this
-    exact (ModularCurve.modularUnitSeries_ne_zero q) (by simpa using this)
+    exact (ModularCurve.modularUnitSeries_ne_zero q) (this)
   have hq0 : ((q : ℕ) : ↥(modularFunctionFieldFull (N₀ * q))) ≠ 0 := by exact_mod_cast hqprime.ne_zero
   have hu0 : uA ∉ P 0 := by
     intro h
@@ -258,7 +262,7 @@ theorem solution
         (IgusaScheme.jFull (N₀ * q)) htj hFD hsep ((q : ℕ) : ↥(GaloisRep.ratLocalizedAt q)) hϖ 𝔮 h𝔮
     have hV : V = W 0 ∨ V = W 1 := by
       apply hcomplete V
-      · simpa [map_natCast] using hqV
+      · simpa using hqV
       · intro Q hQ
         have := hgenV (Q.map (algebraMap ℤ ↥(GaloisRep.ratLocalizedAt q))) (hbridge Q hQ)
         rwa [haevalZ] at this
@@ -268,9 +272,9 @@ theorem solution
 
   refine ⟨P, hPmem, hPprime, hne, ?_⟩
   have hqP : ∀ i, ((q : ℕ) : ↥(IgusaScheme.chartAlgFin (N₀ * q) q)) ∈ P i := fun i =>
-    (hPmem i _).mpr (by simpa using (habove i).1)
+    (hPmem i _).mpr ((habove i).1)
   ext 𝔮
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+  simp only [Set.mem_insert_iff]
   constructor
   · exact hS0 𝔮
   · rintro (rfl | rfl)

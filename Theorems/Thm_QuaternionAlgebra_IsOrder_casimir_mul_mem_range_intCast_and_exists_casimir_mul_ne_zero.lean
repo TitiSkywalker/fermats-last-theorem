@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import P2M.Util
-import P2M.Sol.S_QuaternionAlgebra_IsOrder_casimir_mul_mem_range_intCast_and_exists_casimir_mul_ne_zero
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import P2M.Util
+public import P2M.Sol.S_QuaternionAlgebra_IsOrder_casimir_mul_mem_range_intCast_and_exists_casimir_mul_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.instAlgebraRatAdicCompletion IsDedekindDomain.HeightOneSpectrum.instModuleRatAdicCompletion
 attribute [-simp] QuaternionAlgebra.nrd_coe QuaternionAlgebra.nrd_one QuaternionAlgebra.trd_mk QuaternionAlgebra.nrd_mk QuaternionAlgebra.nrd_neg QuaternionAlgebra.nrd_zero QuaternionAlgebra.nrd_star Submodule.finiteAdeleEvalAt_tmul Submodule.val_finiteIdeleDiagonal_apply
 

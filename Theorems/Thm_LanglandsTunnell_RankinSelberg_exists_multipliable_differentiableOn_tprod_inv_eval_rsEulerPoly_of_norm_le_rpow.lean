@@ -1,9 +1,15 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_RankinSelberg_exists_multipliable_differentiableOn_tprod_inv_eval_rsEulerPoly_of_norm_le_rpow
+module
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_RankinSelberg_exists_multipliable_differentiableOn_tprod_inv_eval_rsEulerPoly_of_norm_le_rpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

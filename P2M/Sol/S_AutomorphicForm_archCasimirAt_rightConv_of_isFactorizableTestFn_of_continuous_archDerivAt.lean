@@ -1,14 +1,16 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Theorems.Thm_AutomorphicForm_archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_IsFactorizableTestFn_isArchSmoothAt_and_archDerivAt_eq_tensor
-import Theorems.Thm_AutomorphicForm_leftCasimir_eq_archCasimirAt_of_isArchSmoothAt
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Theorems.Thm_AutomorphicForm_archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_IsFactorizableTestFn_isArchSmoothAt_and_archDerivAt_eq_tensor
+public import Theorems.Thm_AutomorphicForm_leftCasimir_eq_archCasimirAt_of_isArchSmoothAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archCasimirAt_rightConv_of_isFactorizableTestFn_of_continuous_archDerivAt
 
 set_option autoImplicit false
@@ -33,7 +35,7 @@ theorem archRealGLAt_eq_archRealLiftAt (M : GL (Fin 2) ℝ) :
   rw [archRealLiftAt_of_det_ne_zero hw hdet]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 def chart (φ : AdelicGL2 (𝓞 F) F → ℂ) (g : AdelicGL2 (𝓞 F) F) : (Fin 2 → Fin 2 → ℝ) → ℂ :=
   fun e => φ (g * archRealLiftAt hw e)
@@ -187,7 +189,7 @@ variable {F : Type} [Field F] [NumberField F] {w : InfinitePlace F} (hw : w.IsRe
 
 omit hw in
 theorem bracket_E_Fm : archDirMatrix .E * archDirMatrix .Fm - archDirMatrix .Fm * archDirMatrix .E = (1 : ℝ) • archDirMatrix .H := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [archDirMatrix, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [archDirMatrix, Matrix.mul_apply]
 
 theorem rel_Fm_E {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAt hw φ) (g : AdelicGL2 (𝓞 F) F) :
     archDerivAt hw .Fm (archDerivAt hw .E φ) g = archDerivAt hw .E (archDerivAt hw .Fm φ) g - archDerivAt hw .H φ g := by
@@ -349,7 +351,7 @@ theorem main (x : AdelicGL2 (𝓞 F) F → ℂ) (hxc : Continuous x) (hxs : IsAr
 
   have hLR : -((1 / 4 : ℂ) • Lf hw .H (Lf hw .H α) - (1 / 2 : ℂ) • Lf hw .H α + Lf hw .E (Lf hw .Fm α)) = archCasimirAt hw α := by
     funext y
-    simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.neg_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
     exact AutomorphicForm.leftCasimir_eq_archCasimirAt_of_isArchSmoothAt F w hw α hαs y
 
   have hIBP : ∀ (d : ArchDir) {φ γ : AdelicGL2 (𝓞 F) F → ℂ}, Continuous φ → IsArchSmoothAt hw φ → Continuous (archDerivAt hw d φ) →

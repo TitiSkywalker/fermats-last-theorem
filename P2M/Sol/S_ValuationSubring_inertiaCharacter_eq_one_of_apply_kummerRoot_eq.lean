@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_inertiaCharacter_eq_one_of_apply_kummerRoot_eq
 
 set_option maxHeartbeats 0
@@ -277,7 +283,7 @@ private theorem _root_.ValuationSubring.dvd_ramificationIdx_of_valuation_pow_eq 
 
   have hval' : w (z ^ m) = w ((p : L) ^ a) := by
     refine (hequiv.eq_iff).mp ?_
-    simp only [Valuation.comap_apply, map_pow, map_natCast]
+    simp only [map_pow, map_natCast]
     exact hval
   rw [map_pow, map_pow, hw, A.adicValuation_natCast_eq_exp_neg_ramificationIdx L hp hA,
     ← he, ← WithZero.exp_nsmul] at hval'
@@ -672,7 +678,7 @@ private theorem _root_.ValuationSubring.exists_lift_valuation_sub_lt_one_of_mem_
         Ideal.Quotient.mk 𝔔 ((rsh g * σ₀) • b) := by
     intro b
     have h := congrArg (fun e => e (Ideal.Quotient.mk 𝔔 b)) ht
-    simp only [Ideal.Quotient.stabilizerHom_apply, hφ] at h
+    simp only [hφ] at h
     exact h
 
   refine ⟨(rsh (t : AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ))⁻¹ * (rsh g * σ₀), ?_, ?_⟩
@@ -756,7 +762,7 @@ private theorem _root_.ValuationSubring.card_inertia_primeBelow_eq_ramificationI
     Ideal.ramificationIdxIn_eq_ramificationIdx (Ideal.span {(p : ℤ)}) (A.primeBelow L)
       (L ≃ₐ[ℚ] L),
     ← Ideal.ramificationIdx'_eq_ramificationIdx (Ideal.span {(p : ℤ)}) (A.primeBelow L)
-      (by simpa [Ideal.span_singleton_eq_bot] using hp.ne_zero)]
+      (by simpa using hp.ne_zero)]
 
 p2m_export "ValuationSubring" "card_inertia_primeBelow_eq_ramificationIdx"
 

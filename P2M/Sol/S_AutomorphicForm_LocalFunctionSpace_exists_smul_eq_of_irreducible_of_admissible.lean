@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalFunctionSpace_exists_smul_eq_of_irreducible_of_admissible
 
 set_option autoImplicit false
@@ -46,7 +52,7 @@ theorem solution
   haveI : FiniteDimensional ℂ (fixedMembers S K) := hadm K hKopen _ hTS fun _ hW => hW.2
   have hW₀T : W₀ ∈ fixedMembers S K := ⟨hW₀S, hKfix⟩
   haveI : Nontrivial (fixedMembers S K) :=
-    ⟨⟨⟨W₀, hW₀T⟩, 0, fun h => hW₀ (by simpa using congrArg Subtype.val h)⟩⟩
+    ⟨⟨⟨W₀, hW₀T⟩, 0, fun h => hW₀ (congrArg Subtype.val h)⟩⟩
   have hΦT : ∀ W ∈ fixedMembers S K, Φ W ∈ fixedMembers S K := by
     intro W hW
     refine ⟨hΦS W hW.1, fun k hk => ?_⟩
@@ -58,7 +64,7 @@ theorem solution
   obtain ⟨v, hv⟩ := hc.exists_hasEigenvector
   have hv1 : Φ (v : GL (Fin 2) (p.adicCompletion ℚ) → ℂ) = c • (v : GL (Fin 2) (p.adicCompletion ℚ) → ℂ) := by
     have h := congrArg Subtype.val (Module.End.mem_eigenspace_iff.mp hv.1)
-    simpa using h
+    exact h
   refine ⟨c, ?_⟩
 
   have hUS : S ⊓ LinearMap.ker (Φ - c • LinearMap.id) ≤ S := inf_le_left

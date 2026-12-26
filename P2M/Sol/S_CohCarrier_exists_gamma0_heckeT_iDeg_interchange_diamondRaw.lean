@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Lower
-import Theorems.Thm_CohCarrier_heckeT_apply_eq_sumEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Lower
+public import Theorems.Thm_CohCarrier_heckeT_apply_eq_sumEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_gamma0_heckeT_iDeg_interchange_diamondRaw
 
 set_option autoImplicit false
@@ -64,14 +69,14 @@ theorem sum_slip_eq_sum_of_reps (ψ : Additive S →+ V) (γ : Γ)
     apply Finset.sum_nbij (fun c => cls S (rep S c * γ)) hX
     ·
       intro c₁ h₁ c₂ h₂ h
-      have e1 : cls S (rep S c₁) = c₁ := by simp [rep, cls]
+      have e1 : cls S (rep S c₁) = c₁ := by simp [rep]
       have e2 : cls S (rep S c₂) = c₂ := by simp [rep, cls]
       rw [← e1, ← e2]
       apply Quotient.sound'
       have h' : QuotientGroup.rightRel S (rep S c₁ * γ) (rep S c₂ * γ) := Quotient.exact' h
       rw [QuotientGroup.rightRel_apply] at h' ⊢
-      simpa [mul_assoc] using h'
-    · exact fun c hc => by simpa using hXsurj c hc
+      simpa using h'
+    · exact fun c hc => hXsurj c hc
     · intro c _; rfl
   rw [hbij]
   abel
@@ -115,7 +120,7 @@ theorem conjUpperMat_conj_eq (w γ : SL(2, ℤ)) (hw : (q : ℤ) ∣ w 0 0) (hγ
   intro i j
   simp only [conjUpperMat, conjLowerMat, sigmaMat, Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv,
     Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const]
+    Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const]
   rw [ha', hc'] at *
   have e1 : (q : ℤ) * a' / q = a' := by rw [mul_comm]; exact Int.mul_ediv_cancel a' hq
   have e2 : (q : ℤ) * c' / q = c' := by rw [mul_comm]; exact Int.mul_ediv_cancel c' hq
@@ -241,7 +246,7 @@ theorem mk_wElt_mul_iotaDeg (γ' : ↥(GammaH (N * q) H')) :
       Quotient (QuotientGroup.rightRel (GammaHUpper N H q))) = Quotient.mk'' (wElt N H q hcop) := by
   rw [mk_eq_mk_wElt_iff N H q hcop (Fact.out : q.Prime).ne_one]
   simp only [Subgroup.coe_mul, coe_wElt, coe_iotaDeg_one, Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply,
-    Fin.sum_univ_two, wMat_apply_00, wMat_apply_01]
+    Fin.sum_univ_two, wMat_apply_00]
   have hc : ((((γ' : SL(2, ℤ)) 1 0 : ℤ)) : ZMod q) = 0 := by
     rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
     have hg0 : ((γ' : SL(2, ℤ)) : SL(2, ℤ)) ∈ Gamma0 (N * q) := (mem_GammaH_iff.mp γ'.2).1
@@ -290,7 +295,7 @@ theorem cls_mul_eq_of_cls_eq {g g' : Γ} (h : cls S g = cls S g') (γ : Γ) : cl
   apply Quotient.sound'
   have h' : QuotientGroup.rightRel S g g' := Quotient.exact' h
   rw [QuotientGroup.rightRel_apply] at h' ⊢
-  simpa [mul_assoc] using h'
+  simpa using h'
 
 theorem cls_rep_mul (g γ : Γ) : cls S (rep S (cls S g) * γ) = cls S (g * γ) :=
   cls_mul_eq_of_cls_eq S (cls_rep S _) γ
@@ -320,7 +325,7 @@ theorem solution
   have hw : (q : ℤ) ∣ (wMat N q hcop) 0 0 := ⟨Nat.gcdB N q, rfl⟩
   have hw0 : wMat N q hcop ∈ Gamma0 N := GammaH_le_Gamma0 H (wMat_mem_GammaH N H q hcop)
   let σ : Gamma0 N := ⟨sigmaMat q (wMat N q hcop) hw, sigmaMat_mem_Gamma0 q _ hw hw0⟩
-  refine ⟨σ, by simp [σ, sigmaMat], fun φ => ?_⟩
+  refine ⟨σ, by simp [σ], fun φ => ?_⟩
 
   refine AddMonoidHom.ext fun x => ?_
   obtain ⟨γ', rfl⟩ : ∃ γ', Additive.ofMul γ' = x := ⟨Additive.toMul x, rfl⟩
@@ -389,7 +394,7 @@ theorem solution
       have := dvd_of_mem_GammaHUpper N H q ⟨_, hmem⟩
       simpa [Subgroup.coe_mul, Subgroup.coe_inv, hγcoe] using this
     convert conjUpperMat_conj_eq q (wMat N q hcop) (γ' : SL(2, ℤ)) hw (hq.dvd_entry γ') hb using 2
-    · simp [Subgroup.coe_mul, Subgroup.coe_inv, hγcoe]
+    · simp [Subgroup.coe_mul, hγcoe]
 
   have hconj : ∀ (X Y : SL(2, ℤ)) (hX : (q : ℤ) ∣ X 0 1) (hY : (q : ℤ) ∣ Y 0 1), X = Y →
       conjUpperMat q X hX = conjUpperMat q Y hY := by
@@ -413,7 +418,7 @@ theorem solution
     have ht : ∀ c, cls S (t c) = c := fun c => by
       rcases hoc : (optEquiv h₁ hcop).symm c with _ | c'
       · have hc : c = Quotient.mk'' (wElt N H q hcop) := by
-          have := ((optEquiv h₁ hcop).symm_apply_eq.mp hoc); simpa using this
+          have := ((optEquiv h₁ hcop).symm_apply_eq.mp hoc); exact this
         simp only [t, hoc]
         exact hc.symm
       · have hc : c = πCoset h₁ q c' := by

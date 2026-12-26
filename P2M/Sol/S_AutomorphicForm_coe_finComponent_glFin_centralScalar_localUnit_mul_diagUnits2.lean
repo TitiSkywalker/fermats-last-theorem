@@ -1,7 +1,13 @@
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_coe_finComponent_glFin_centralScalar_localUnit_mul_diagUnits2
 
@@ -41,19 +47,19 @@ theorem solution
     show ((localUnit (𝓞 K) K v t : (FiniteAdeleRing (𝓞 K) K)ˣ) : FiniteAdeleRing (𝓞 K) K) v = (t : v.adicCompletion K)
     exact Function.update_self v (t : v.adicCompletion K) 1
   have hu : (algebraMap K (AdeleRing (𝓞 K) K) (u : K)).2 v = algebraMap K (v.adicCompletion K) (u : K) := rfl
-  simp only [hz, hd]
+  simp only [hz]
   fin_cases i <;> fin_cases j
-  · simp only [Fin.isValue, if_true, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one,
+  · simp only [Fin.isValue, if_true, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one,
       Matrix.diagonal_apply_eq, Matrix.cons_val_zero]
     show ((finIncl (𝓞 K) K (localUnit (𝓞 K) K v t : FiniteAdeleRing (𝓞 K) K) : AdeleRing (𝓞 K) K)).2 v *
         (algebraMap K (AdeleRing (𝓞 K) K) (u : K)).2 v + (0 : AdeleRing (𝓞 K) K).2 v * (0 : AdeleRing (𝓞 K) K).2 v = _
     rw [ht, hu, h0, zero_mul, add_zero]
     rfl
-  · simp [Matrix.diagonal]
+  · simp
     rfl
-  · simp [Matrix.diagonal]
+  · simp
     rfl
-  · simp only [Fin.isValue, if_true, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
+  · simp only [Fin.isValue, if_true, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
       Matrix.diagonal_apply_eq, Matrix.cons_val_zero, Matrix.head_cons]
     show (0 : AdeleRing (𝓞 K) K).2 v * (0 : AdeleRing (𝓞 K) K).2 v +
       ((finIncl (𝓞 K) K (localUnit (𝓞 K) K v t : FiniteAdeleRing (𝓞 K) K) : AdeleRing (𝓞 K) K)).2 v * (1 : AdeleRing (𝓞 K) K).2 v = _

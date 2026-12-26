@@ -1,9 +1,13 @@
-import Mathlib.RingTheory.WittVector.DiscreteValuationRing
-import Mathlib.RingTheory.WittVector.Complete
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.FieldTheory.Perfect
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import P2M.Util
+module
+public import Mathlib.RingTheory.WittVector.DiscreteValuationRing
+public import Mathlib.RingTheory.WittVector.Complete
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WittVector_isDiscreteValuationRing_and_isAdicComplete_and_charZero_and_finite_residueField_and_nonempty_residueField_equiv
 
 set_option autoImplicit false

@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_hasKernelOfDegree_of_X_pow_mem_span_of_field
-import Theorems.Thm_MvFormalGroup_Hom_exists_finrank_quotient_span_range_eq_pow_of_finite
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_eq_four_of_basis_cartierModule_of_finrank_eq_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_hasKernelOfDegree_of_X_pow_mem_span_of_field
+public import Theorems.Thm_MvFormalGroup_Hom_exists_finrank_quotient_span_range_eq_pow_of_finite
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_eq_four_of_basis_cartierModule_of_finrank_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_hasHeight_four_of_basis_cartierModule_of_X_pow_mem_span
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
@@ -35,7 +40,7 @@ theorem solution
   have hfk : Module.finrank k (FormalODModule.KerAlgebra (X.act (p : Zp2 p))) = d := by
     have hmap : (X.act (p : Zp2 p)).map (RingHom.id k) = X.act (p : Zp2 p) := by
       funext i
-      simp [Series.map]
+      simp
     have h1 := hfib k (RingHom.id k)
     rwa [hmap] at h1
   haveI : X.F.IsComm := X.isComm

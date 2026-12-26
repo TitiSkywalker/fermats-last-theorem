@@ -1,14 +1,13 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.Complex.RealDeriv
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_su2Derivs_stable_and_hasDerivAt_and_exists_sum_hasCircleWeightAt_of_finiteDimensional
 
 set_option autoImplicit false
@@ -170,7 +169,7 @@ theorem maxGenEigenspace_le_eigenspace (μ : ℂ) :
       (A - μ • (1 : Module.End ℂ Y)) y = 0 := by
     intro k
     induction k with
-    | zero => intro y hy; simpa using hy
+    | zero => intro y hy; exact hy
     | succ k ih =>
       intro y hy
       rw [pow_succ, Module.End.mul_apply] at hy
@@ -187,7 +186,7 @@ theorem maxGenEigenspace_le_eigenspace (μ : ℂ) :
       rw [hk, map_zero]
     | succ k => exact key k y hk
   rw [LinearMap.sub_apply, sub_eq_zero] at h0
-  simpa using h0
+  exact h0
 
 variable [FiniteDimensional ℂ Y]
 
@@ -343,7 +342,7 @@ theorem hasDerivAt_rotR (s : ℝ) :
   have hs : HasDerivAt (fun t : ℝ => (Real.sin t : ℂ)) (Real.cos s : ℂ) s := (Real.hasDerivAt_sin s).ofReal_comp
   rw [hasDerivAt_pi]; intro i; rw [hasDerivAt_pi]; intro j
   fin_cases i <;> fin_cases j <;>
-    simp only [rotR, rotR', Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [rotR, rotR', Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
     first | exact hc | exact hs | exact hs.neg
 
@@ -356,7 +355,7 @@ theorem hasDerivAt_rotS (s : ℝ) :
     (Real.hasDerivAt_sin s).ofReal_comp.mul_const Complex.I
   rw [hasDerivAt_pi]; intro i; rw [hasDerivAt_pi]; intro j
   fin_cases i <;> fin_cases j <;>
-    simp only [rotS, rotS', Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [rotS, rotS', Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
     first | exact hc | exact hs
 
@@ -434,7 +433,7 @@ theorem hasDerivAt_flow {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothA
   have h0 : HasDerivAt (fun s : ℝ => φ ((g * archFlowAtComplex hw d t) * archFlowAtComplex hw d s))
       (archDerivAtComplex hw d φ (g * archFlowAtComplex hw d t)) 0 :=
     (hφ.differentiableAt_flow d (g * archFlowAtComplex hw d t)).hasDerivAt
-  have hsub : HasDerivAt (fun s : ℝ => s - t) 1 t := by simpa using (hasDerivAt_id t).sub_const t
+  have hsub : HasDerivAt (fun s : ℝ => s - t) 1 t := (hasDerivAt_id t).sub_const t
   have h0' : HasDerivAt (fun s : ℝ => φ ((g * archFlowAtComplex hw d t) * archFlowAtComplex hw d s))
       (archDerivAtComplex hw d φ (g * archFlowAtComplex hw d t)) ((fun s : ℝ => s - t) t) := by
     simp only [sub_self]; exact h0
@@ -515,7 +514,7 @@ theorem comp_Mrot_mem {Y : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)}
     {y : AdelicGL2 (𝓞 F) F → ℂ} (hy : y ∈ Y) (s : ℝ) :
     (fun g => y (g * archFlowAtComplex hw .iH s)) ∈ Y := by
   have h := comp_archComplexGLAt_mem hw hYK (splitTorusGL2Complex ((s : ℂ) * Complex.I)) (det_splitTorus _)
-    (fun x y => by rw [splitTorusGL2Complex_coe]; simpa using row_splitTorus s x y) hy
+    (fun x y => by rw [splitTorusGL2Complex_coe]; exact row_splitTorus s x y) hy
   exact h
 
 theorem comp_Rrot_mem {Y : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)}
@@ -525,7 +524,7 @@ theorem comp_Rrot_mem {Y : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)}
     (fun g => y (g * archComplexLiftAt hw (rotR s))) ∈ Y := by
   rw [archComplexLiftAt_of_det_ne_zero hw (det_rotR_ne s)]
   refine comp_archComplexGLAt_mem hw hYK _ ?_ (fun x y => ?_) hy
-  · simpa using det_rotR s
+  · exact det_rotR s
   · simpa [rotR] using row_rotR s x y
 
 theorem comp_Srot_mem {Y : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)}
@@ -535,7 +534,7 @@ theorem comp_Srot_mem {Y : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)}
     (fun g => y (g * archComplexLiftAt hw (rotS s))) ∈ Y := by
   rw [archComplexLiftAt_of_det_ne_zero hw (det_rotS_ne s)]
   refine comp_archComplexGLAt_mem hw hYK _ ?_ (fun x y => ?_) hy
-  · simpa using det_rotS s
+  · exact det_rotS s
   · simpa [rotS] using row_rotS s x y
 
 omit hw in

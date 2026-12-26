@@ -1,18 +1,13 @@
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.Analysis.Normed.Ring.Lemmas
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.Algebra.Group.OpenMapping
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Topology.Algebra.Group.OpenMapping
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isArchTestFactor_of_forall_eq_integral_snoc
 
 set_option autoImplicit false
@@ -264,8 +259,7 @@ private theorem isOpen_detOk [NumberField K] : IsOpen {m : EntrySpace K | DetOk 
 private theorem detOk_archEntries (g : GL (Fin 2) (InfiniteAdeleRing K)) : DetOk K (archEntries K g) := by
   have hof : Matrix.of (archEntries K g) =
       (InfiniteAdeleRing.ringEquiv_mixedSpace K : InfiniteAdeleRing K →+* mixedEmbedding.mixedSpace K).mapMatrix
-        (g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) := by
-    exact Matrix.ext fun i j => rfl
+        (g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) := Matrix.ext fun i j => rfl
   have hunit : IsUnit (Matrix.of (archEntries K g)).det := by
     rw [hof, ← RingHom.map_det]
     exact ((Matrix.isUnit_iff_isUnit_det _).1 g.isUnit).map _
@@ -333,7 +327,7 @@ private theorem exists_smooth_cutoff {E : Type} [NormedAddCommGroup E] [NormedSp
     apply Real.smoothTransition.one_of_one_le
     have h1 : ε ≤ g t := hεC t ht
     have h2 : 2 / ε * ε = 2 := by field_simp
-    nlinarith [mul_le_mul_of_nonneg_left h1 (le_of_lt (div_pos two_pos hε))]
+    linarith [mul_le_mul_of_nonneg_left h1 (le_of_lt (div_pos two_pos hε))]
 
 private theorem exists_smooth_rep_generic {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {X : Type} [TopologicalSpace X] {e : X → E} (he : Continuous e) {U : Set E} (hU : IsOpen U)
@@ -433,7 +427,7 @@ private theorem continuous_glOfEntries (hEinv : Continuous (InfiniteAdeleRing.ri
     · exact ((continuous_apply w).comp (continuous_snd.comp hdet)).inv₀ fun m => m.2.2 w
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · show Continuous fun m : DetOkSet K => toMat K m.1
-    simp only [toMat, RingHom.mapMatrix_apply]
+    simp only [toMat]
     exact hof.matrix_map hEinv
   · show Continuous fun m : DetOkSet K => invMat K m.1
     simp only [invMat, RingHom.mapMatrix_apply]

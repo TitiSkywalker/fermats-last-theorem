@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul
 
 set_option autoImplicit false
@@ -100,7 +106,7 @@ lemma res_eta {U U' : X.Opens} (h : U' ≤ U) (m : Γ(M, U)) :
     res (F p M) (p.preimage_mono h) (eta p M U m) = eta p M U' (res M h m) := by
   have hnat := ((pullbackPushforwardAdjunction p).unit.app M).mapPresheaf.naturality (homOfLE h).op
   have hx := ConcreteCategory.congr_hom hnat m
-  simp only [ConcreteCategory.comp_apply, mapPresheaf_app] at hx
+  simp only [mapPresheaf_app] at hx
   exact ((res_eq_map (F p M) ((Opens.map p.base).map (homOfLE h)) _).symm).trans hx.symm
 
 lemma isIso_pullback_pullback_smulHom (s : Γ(M, ⊤)) {V : X.Opens}

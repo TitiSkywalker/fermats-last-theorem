@@ -1,8 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Mathlib.FieldTheory.Fixed
-import Mathlib.Topology.Algebra.Field
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_ValuationSubring_CompletionRatClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

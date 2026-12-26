@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_gamma0_forall_tendsto_slash_atImInfty_of_three_le
 
 set_option autoImplicit false
@@ -17,7 +23,7 @@ abbrev redN (N : ℕ) (γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) (ZMod N) := ((�
 theorem redN_apply (γ : SL(2, ℤ)) (i j : Fin 2) : redN N γ i j = ((γ i j : ℤ) : ZMod N) := rfl
 
 theorem redN_mul (γ δ : SL(2, ℤ)) : redN N (γ * δ) = redN N γ * redN N δ := by
-  simp [redN, Matrix.SpecialLinearGroup.coe_mul]
+  simp [redN]
 
 theorem redN_one : redN N 1 = 1 := by simp [redN]
 
@@ -41,7 +47,7 @@ theorem redN_T_zpow (m : ℤ) : redN N (ModularGroup.T ^ m) = !![1, (m : ZMod N)
 
 theorem vecMul_zero_s (s : ZMod N) (M : Matrix (Fin 2) (Fin 2) (ZMod N)) : ![0, s] ᵥ* M = ![s * M 1 0, s * M 1 1] := by
   funext j
-  fin_cases j <;> simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two]
+  fin_cases j <;> simp [Matrix.vecMul, dotProduct]
 
 theorem vecMul_zero_s_T_zpow (s : ZMod N) (m : ℤ) : ![0, s] ᵥ* redN N (ModularGroup.T ^ m) = ![0, s] := by
   rw [redN_T_zpow, vecMul_zero_s]
@@ -72,7 +78,7 @@ theorem tendsto_eisSummand (hk : 3 ≤ k) (v : Fin 2 → ℤ) :
     have him : (z.im : ℝ) ≤ ‖(v 0 : ℂ) * (z : ℂ) + v 1‖ := by
       calc (z.im : ℝ) ≤ |(v 0 : ℝ)| * z.im := le_mul_of_one_le_left z.im_pos.le hv1
         _ = |((v 0 : ℂ) * (z : ℂ) + v 1).im| := by
-            simp [Complex.add_im, Complex.mul_im, abs_mul, abs_of_pos z.im_pos]
+            simp [Complex.add_im, abs_mul, abs_of_pos z.im_pos]
         _ ≤ ‖(v 0 : ℂ) * (z : ℂ) + v 1‖ := Complex.abs_im_le_norm _
     have hk' : 0 ≤ k := by omega
     rw [zpow_neg, zpow_neg]
@@ -394,12 +400,12 @@ theorem exists_mem_Gamma_of_vecMul_eq (δ : SL(2, ℤ)) (s : ℤ) (hs : s = 1 �
     have h0 := congrFun h 0
     have h1 := congrFun h 1
     rw [vecMul_zero_s] at h0 h1
-    simp only [one_mul, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, redN_apply] at h0 h1
+    simp only [one_mul, Matrix.cons_val_zero, Matrix.cons_val_one, redN_apply] at h0 h1
     rcases hs with rfl | rfl
     · refine ⟨1, Or.inl rfl, δ, by rw [one_mul], h0, ?_⟩
       simpa using h1
     · refine ⟨-1, Or.inr rfl, -δ, by simp, ?_, ?_⟩
-      · simp [Matrix.SpecialLinearGroup.coe_neg, h0]
+      · simp [h0]
       · simp [Matrix.SpecialLinearGroup.coe_neg, h1]
 
   have hδ'0 : δ' ∈ Gamma0 N := by rw [Gamma0_mem]; exact h10
@@ -422,13 +428,13 @@ theorem exists_mem_Gamma_of_vecMul_eq (δ : SL(2, ℤ)) (s : ℤ) (hs : s = 1 �
       rw [hm]; simp [Matrix.mul_apply, Fin.sum_univ_two]
     have e01 : ((δ' * ModularGroup.T ^ (-b) : SL(2, ℤ)) 0 1 : ℤ) = -(δ' 0 0 * b) + δ' 0 1 := by
       change ((δ' * ModularGroup.T ^ (-b) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 0 1 = _
-      rw [hm]; simp [Matrix.mul_apply, Fin.sum_univ_two]
+      rw [hm]; simp [Matrix.mul_apply]
     have e10 : ((δ' * ModularGroup.T ^ (-b) : SL(2, ℤ)) 1 0 : ℤ) = δ' 1 0 := by
       change ((δ' * ModularGroup.T ^ (-b) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = _
       rw [hm]; simp [Matrix.mul_apply, Fin.sum_univ_two]
     have e11 : ((δ' * ModularGroup.T ^ (-b) : SL(2, ℤ)) 1 1 : ℤ) = -(δ' 1 0 * b) + δ' 1 1 := by
       change ((δ' * ModularGroup.T ^ (-b) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 = _
-      rw [hm]; simp [Matrix.mul_apply, Fin.sum_univ_two]
+      rw [hm]; simp [Matrix.mul_apply]
     refine ⟨?_, ?_, ?_, ?_⟩
     · rw [e00]; exact h00
     · rw [e01]; push_cast; rw [h00, hb]; ring
@@ -543,7 +549,7 @@ theorem main (hk : 3 ≤ k) (hke : Even k) (v : SL(2, ℤ) → ℂ)
     rw [hslash]
     have : (fun τ => (∑ q : SL(2, ℤ) ⧸ Gamma0 N, c q • (FO k (orb N (rep N q)) ∣[k] σ)) τ)
         = fun τ => ∑ q : SL(2, ℤ) ⧸ Gamma0 N, c q * (FO k (orb N (rep N q)) ∣[k] σ) τ := by
-      funext τ; simp [Finset.sum_apply]
+      funext τ; simp
     rw [this]
     refine tendsto_finsetSum _ fun q _ => ?_
     have h := (tendsto_FO_slash hk (O := orb N (rep N q)) σ).const_mul (c q)

@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_exists_gaussValuationSubring_laurentBaseChange_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_laurentBaseChange_qExpFunctionFieldC_eq
-import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Theorems.Thm_ModularCurve_exists_gaussValuationSubring_laurentBaseChange_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_laurentBaseChange_qExpFunctionFieldC_eq
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRLevel_exists_valuationSubring_gauss_qExpFunctionFieldC
 
 set_option autoImplicit false
@@ -50,7 +54,7 @@ theorem residue_eq_zero_iff' (p : ℕ) [hp : Fact p.Prime] (r : ↥(GaloisRep.ra
 theorem map_residue_eq_zero_iff (p : ℕ) [hp : Fact p.Prime] (y : PowerSeries ↥(GaloisRep.ratLocalizedAt p)) :
     y.map (IsLocalRing.residue ↥(GaloisRep.ratLocalizedAt p)) = 0 ↔ y.map (GaloisRep.ratLocalizedAtResidue p) = 0 := by
   constructor <;> intro h <;> ext n <;> have hn := congrArg (PowerSeries.coeff n) h <;>
-    simp only [PowerSeries.coeff_map, map_zero] at hn ⊢
+    simp only [PowerSeries.coeff_map] at hn ⊢
   · exact (residue_eq_zero_iff' p _).mp hn
   · exact (residue_eq_zero_iff' p _).mpr hn
 

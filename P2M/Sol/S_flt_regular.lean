@@ -1,40 +1,26 @@
-import Mathlib.NumberTheory.NumberField.ClassNumber
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.NumberTheory.NumberField.Cyclotomic.PID
-import Mathlib.NumberTheory.FLT.Basic
-import Mathlib.Data.Int.ModEq
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.GCDMonoid.Finset
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.NumberTheory.NumberField.CMField
-import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
-import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
-import Mathlib.NumberTheory.NumberField.Units.Basic
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.NumberTheory.FLT.Three
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
-import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-import Mathlib.RingTheory.Henselian
-import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
-import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
-import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.RingTheory.DedekindDomain.Different
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.Unramified.Locus
-import Mathlib.RingTheory.Ideal.Norm.RelNorm
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
-import Mathlib.FieldTheory.KummerExtension
-import Mathlib.RingTheory.NormTrace
-import Mathlib.RingTheory.Unramified.Basic
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.RingTheory.ClassGroup
-import Mathlib.RingTheory.FractionalIdeal.Operations
-import Mathlib.Tactic.NormNum.Prime
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.ClassNumber
+public import Mathlib.NumberTheory.Cyclotomic.Basic
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.PID
+public import Mathlib.NumberTheory.FLT.Basic
+public import Mathlib.NumberTheory.NumberField.CMField
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+public import Mathlib.NumberTheory.FLT.Three
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
+public import Mathlib.FieldTheory.KummerExtension
+public import Mathlib.RingTheory.NormTrace
+public import Mathlib.RingTheory.ClassGroup
+public import Mathlib.Tactic.NormNum.Prime
+public import P2M.Util
+import all Mathlib.Algebra.Polynomial.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_flt_regular
 
 section Port_FLT_Deep_RegularPrimes_lean
@@ -788,12 +774,12 @@ private theorem unit_inv_conj_not_neg_zeta_runity_aux (u : (𝓞 K)ˣ) (_hp : 2 
       ⟨ζ⁻¹, hζ.inv.isIntegral (NeZero.pos p)⟩ ^ (x : ℕ) := by
     intro x
     ext
-    simp only [map_pow, coe_ringOfIntegersComplexConj, RingOfIntegers.map_mk, inv_pow]
+    simp only [coe_ringOfIntegersComplexConj, RingOfIntegers.map_mk, inv_pow]
     suffices ηu ∈ NumberField.Units.torsion K by
       have H := RingOfIntegers.ext_iff.1 <|
         Units.ext_iff.1 <| unitsComplexConj_torsion K ⟨ηu, ‹_›⟩
       have hcoe : ↑↑ηu = ζ := rfl
-      simp only [Units.coe_mapEquiv, RingEquiv.coe_toMulEquiv, RingOfIntegers.mapRingEquiv_apply,
+      simp only [Units.coe_mapEquiv, RingOfIntegers.mapRingEquiv_apply,
         hcoe, InvMemClass.coe_inv, map_units_inv] at H
       simp [show (complexConj K) ζ = ζ⁻¹ from H]
     refine (CommGroup.mem_torsion _).2 (isOfFinOrder_iff_pow_eq_one.2
@@ -851,7 +837,7 @@ theorem unit_inv_conj_is_root_of_unity (u : (𝓞 K)ˣ) (hp : 2 < p) :
     · simp only [hk.neg_one_pow, one_mul] at hz
       have hz' : u * (unitsComplexConj K u)⁻¹ = ηu ^ n := by
         ext
-        simpa using hz
+        exact hz
       rw [hz']
       refine ⟨n * ((p + 1) / 2), ?_⟩
       have hord : (ηu : (𝓞 K)ˣ) ^ p = 1 := by
@@ -864,7 +850,7 @@ theorem unit_inv_conj_is_root_of_unity (u : (𝓞 K)ˣ) (hp : 2 < p) :
     · simp only [hk.neg_one_pow, neg_mul, one_mul] at hz
       have hz' : u * (unitsComplexConj K u)⁻¹ = -ηu ^ n := by
         ext
-        simpa using hz
+        exact hz
       exact absurd hz' (unit_inv_conj_not_neg_zeta_runity hζ u n hp)
   · apply RingHom.IsIntegralElem.mul
     · exact NumberField.RingOfIntegers.isIntegral_coe _
@@ -1262,7 +1248,7 @@ theorem ex_fin_div {a b c : ℤ} {ζ : R} (hp5 : 5 ≤ p) (hreg : IsRegularPrime
     simp only [natAbs_of_nonneg (emod_nonneg _ hpcoe), ← ZMod.intCast_zmod_eq_zero_iff_dvd,
       Int.cast_sub, ZMod.intCast_mod, Int.cast_mul, sub_self]
   · ext
-    simp only [map_pow, _root_.map_mul, NumberField.Units.coe_zpow, map_units_inv, hζ_map]
+    simp only [_root_.map_mul, NumberField.Units.coe_zpow, map_units_inv, hζ_map]
     change ζ' ^ ↑((2 * k - 1) % ↑p).natAbs = ζ' ^ (2 * k) * ζ'⁻¹
     refine eq_of_div_eq_one ?_
     rw [← zpow_natCast, ← zpow_sub_one₀ (hζ'.ne_zero hpri.out.ne_zero), ←
@@ -1295,7 +1281,7 @@ theorem caseI_easier {a b c : ℤ} (hreg : IsRegularPrime p) (hp5 : 5 ≤ p)
     simp_rw [f, ite_smul, sum_ite, filter_filter, ← Ne.eq_def, ne_and_eq_iff_right h01, and_assoc,
       ne_and_eq_iff_right h1k₁, ne_and_eq_iff_right h0k₁, ne_and_eq_iff_right hk₁k₂,
       ne_and_eq_iff_right h1k₂, ne_and_eq_iff_right h0k₂, Finset.range_filter_eq]
-    simp only [hpri.out.pos, hpri.out.one_lt, if_true, zsmul_eq_mul, sum_singleton,
+    simp only [hpri.out.pos, hpri.out.one_lt, if_true, sum_singleton,
       _root_.pow_zero, mul_one, pow_one, Fin.is_lt, neg_smul, sum_neg_distrib, Ne, zero_smul,
       sum_const_zero, add_zero]
     ring
@@ -1622,7 +1608,7 @@ private lemma NumberField.Units.finrank_eq (F : Type*) [Field F] [NumberField F]
     refine ⟨⟨(n : ℤ), mem_nonZeroDivisors_of_ne_zero (Int.natCast_ne_zero.mpr hn.ne')⟩, ?_⟩
     show (n : ℤ) • x = 0
     rw [natCast_zsmul]
-    exact Additive.toMul.injective (by simpa using hxn)
+    exact Additive.toMul.injective (hxn)
   rw [← _root_.NumberField.Units.rank_modTorsion F]
   exact (congr_arg Cardinal.toNat (rank_quotient_eq_of_le_torsion h)).symm
 
@@ -2019,8 +2005,7 @@ lemma lh_pow_free' {M} [CommGroup M] [Module.Finite ℤ (Additive M)] (ν : M)
       · subst hν'
         simp only [Function.comp_apply, ofMul_one, smul_zero] at e₁ ⊢
         rw [← e₁]
-        simp [Fin.sum_univ_castSucc, (Fin.castSucc_injective r).extend_apply,
-          (Fin.castSucc_lt_last _).ne]
+        simp [Fin.sum_univ_castSucc, (Fin.castSucc_injective r).extend_apply]
       · rintro -; simp [(Fin.is_lt _).ne]
     by_cases ha₁ : ↑p ∣ a₁
     · obtain ⟨b, hb⟩ := ha₁
@@ -2043,8 +2028,7 @@ lemma lh_pow_free' {M} [CommGroup M] [Module.Finite ℤ (Additive M)] (ν : M)
         β₂ • Function.extend (Fin.succAbove i₁.castSucc) ι₂ 0,
       i₁.castSucc, ?_, ?_, fun H ↦ (hν' H).elim⟩
     · rw [sub_mul, eq_sub_iff_add_eq.mpr h₁, eq_sub_iff_add_eq.mpr h₂]
-      simp only [zsmul_eq_mul, Pi.intCast_def, Int.cast_id, Pi.sub_apply, Pi.mul_apply,
-        sub_sub_sub_cancel_left]
+      simp only [zsmul_eq_mul, Pi.intCast_def, Int.cast_id, Pi.sub_apply, Pi.mul_apply]
       simp only [sub_smul, mul_smul, ← e₁, ← e₂, sum_sub_distrib]
       rw [Fin.sum_univ_castSucc, Fin.sum_univ_succAbove _ i₁.castSucc]
       simp [(Fin.castSucc_injective r).extend_apply, Fin.succAbove_right_injective.extend_apply,
@@ -2085,7 +2069,7 @@ lemma Hilbert92_aux1 (n : ℕ) (H : Fin n → Additive (𝓞 K)ˣ) (ν : (𝓞 k
   have hcoe : ((algebraMap (𝓞 K) K) ((algebraMap (𝓞 k) (𝓞 K)) ((ν ^ a)⁻¹).1)) =
     algebraMap (𝓞 k) (𝓞 K) ((ν ^ a)⁻¹).1 := rfl
   simp only [toMul_sum, toMul_zsmul, zpow_neg, Units.val_mul, Units.coe_prod, map_mul, map_prod,
-    Units.coe_zpow, map_mul, map_prod, Algebra.norm_zpow]
+    Units.coe_zpow, map_mul, Algebra.norm_zpow]
   rw [← map_zpow, Units.coe_map_inv]
   simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
   have hcoe1 :
@@ -2101,7 +2085,7 @@ lemma Hilbert92_aux1 (n : ℕ) (H : Fin n → Additive (𝓞 K)ˣ) (ν : (𝓞 k
   apply_fun Additive.toMul at ha
   apply_fun ((↑) : (𝓞 k)ˣ → k) at ha
   simp only [toMul_sum, toMul_zsmul, Units.coe_prod, map_prod, hη,
-    Units.coe_zpow, toMul_ofMul] at ha
+    Units.coe_zpow] at ha
   rwa [← zpow_natCast, ← zpow_mul, mul_comm _ a, mul_inv_eq_one₀]
   simp [← Units.coe_zpow]
 
@@ -2326,8 +2310,7 @@ lemma almostHilbert92 (hpodd : p ≠ 2) :
                 ← mul_pow] at NE_p_pow
               apply_fun (fun u : (𝓞 K)ˣ => algebraMap (𝓞 K) K (u : 𝓞 K)) at NE_p_pow
               simp only [RingHom.toMonoidHom_eq_coe, Units.val_pow_eq_pow_val, Units.val_mul,
-                Units.coe_map_inv, MonoidHom.coe_coe, Units.val_one, map_pow, map_mul, map_one,
-                map_units_inv] at NE_p_pow
+                Units.coe_map_inv, MonoidHom.coe_coe, Units.val_one, map_pow, map_mul, map_one] at NE_p_pow
               have : NeZero p := ⟨hp.pos.ne'⟩
               obtain ⟨i, -, e⟩ := hν''.eq_pow_of_pow_eq_one NE_p_pow
               use ((ν ^ p ^ h) ^ i * ε')
@@ -2339,7 +2322,7 @@ lemma almostHilbert92 (hpodd : p ≠ 2) :
           have hε''coe :
               ((algebraMap (𝓞 k) (𝓞 K) (ε'' : 𝓞 k) : 𝓞 K) : K) =
                 algebraMap k K (ε'' : k) := rfl
-          simp only [Nat.succ_sub_succ_eq_sub, tsub_zero, ← map_pow, hε'',
+          simp only [tsub_zero, ← map_pow, hε'',
             RingHom.toMonoidHom_eq_coe, Units.coe_map, MonoidHom.coe_coe,
             hε''coe, AlgEquiv.commutes] at hE
           replace hE : (algebraMap k K) (((ν : 𝓞 k) : k) ^ p ^ h) = 1 := by
@@ -2776,7 +2759,7 @@ lemma poly_spec :
 lemma monic_poly : Monic (poly hp hζ u hcong) := by
   haveI : Fact (Nat.Prime p) := hpri
   have := congr_arg leadingCoeff (poly_spec hp hζ u hcong)
-  simp only [map_pow, leadingCoeff_mul, leadingCoeff_pow, leadingCoeff_C,
+  simp only [leadingCoeff_mul, leadingCoeff_pow, leadingCoeff_C,
     monic_poly_aux hζ] at this
   refine mul_right_injective₀ ?_ (this.trans (mul_one _).symm)
   exact pow_ne_zero _ (hζ.toInteger_isPrimitiveRoot.sub_one_ne_zero hpri.out.one_lt)
@@ -2798,7 +2781,7 @@ lemma map_poly : (poly hp hζ u hcong).map (algebraMap (𝓞 K) K) =
     (C ((algebraMap ((𝓞 K)) K) ↑u)).coeff i := by
       simp only [map_pow, map_sub, map_one, Polynomial.map_add, Polynomial.map_pow,
         Polynomial.map_sub, Polynomial.map_mul, map_C,
-        Polynomial.map_one, map_X, coeff_add] at this
+        Polynomial.map_one, map_X] at this
       convert this
       all_goals try rfl
       · simp only [← Polynomial.coeff_map]
@@ -2874,7 +2857,7 @@ theorem roots_poly {L : Type*} [Field L] [Algebra K L] (α : L)
       apply (hζ.map_of_injective (algebraMap K L).injective).injOn_pow_mul hα hi hj
       apply_fun (1 - · * (algebraMap K L ζ - 1)) at e
       dsimp only at e
-      simpa only [Nat.cast_one, map_sub, map_one, Algebra.smul_def, map_pow,
+      simpa only [map_sub, map_one, Algebra.smul_def, map_pow,
         div_mul_cancel₀ _ hζ', sub_sub_cancel] using e
   · simp only [Finset.range_val, Multiset.card_map, Multiset.card_range]
     refine (Polynomial.card_roots' _).trans ?_
@@ -2967,7 +2950,7 @@ lemma separable_poly_aux {L : Type*} [Field L] [Algebra K L] (α : L)
     exact (algebraMap (𝓞 K) (𝓞 L)).isUnit_map u.isUnit
   convert ((algebraMap (𝓞 K) (𝓞 L)).isUnit_map v.isUnit).mul this using 1
   ext
-  simp only [polyRoot, map_sub, map_one, sub_div, one_div, map_sub,
+  simp only [polyRoot, map_sub, sub_div, one_div, map_sub,
     sub_sub_sub_cancel_left, map_mul, NumberField.RingOfIntegers.map_mk]
   rw [← sub_div, ← sub_smul, ← hv, Algebra.smul_def, map_mul, map_sub, map_one, mul_assoc,
     mul_div_cancel_left₀ _ hζ']
@@ -3246,7 +3229,7 @@ theorem eq_pow_prime_of_unit_of_congruent (u : (𝓞 K)ˣ)
       hp x (by rw [nsmul_eq_mul, ← hx]; exact Units.isUnit _)
     have := H ▸ zeta_sub_one_pow_dvd_norm_sub_pow hζ' x
     simpa [ge_iff_le, Int.cast_one, sub_self, nsmul_eq_mul, Nat.cast_mul, PNat.pos,
-      Nat.cast_pred, zero_sub, IsUnit.mul_iff, ne_eq, tsub_eq_zero_iff_le, not_le, dvd_neg,
+      Nat.cast_pred, IsUnit.mul_iff, ne_eq, tsub_eq_zero_iff_le, not_le, dvd_neg,
       Units.isUnit, and_true, zero_add] using this
   obtain ⟨v, hv⟩ := exists_pow_eq_of_zeta_sub_one_pow_dvd_sub_one hp hreg hζ' this
   have hv' : IsIntegral ℤ v :=

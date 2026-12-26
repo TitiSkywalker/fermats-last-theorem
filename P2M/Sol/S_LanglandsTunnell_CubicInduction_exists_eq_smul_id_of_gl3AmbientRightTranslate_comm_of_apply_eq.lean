@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_card_le_one_of_linearIndependent_of_upperUnipotent3_of_diagonal3_one
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_card_le_one_of_linearIndependent_of_upperUnipotent3_of_diagonal3_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_eq_smul_id_of_gl3AmbientRightTranslate_comm_of_apply_eq
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply
 
@@ -27,7 +32,7 @@ private theorem continuous_diagonal3 : Continuous (diagonal3 v) := by
   · exact (continuous_pi fun i : Fin 3 => Units.continuous_coe_inv.comp (continuous_apply i)).matrix_diagonal
 
 private theorem halfModulus3_ne_zero (a : Fin 3 → (v.adicCompletion ℚ)ˣ) : halfModulus3 v a ≠ 0 := by
-  simp [halfModulus3, (a 0).ne_zero, (a 2).ne_zero]
+  simp [halfModulus3, (a 0).ne_zero]
 
 private theorem isLocallyConstant_halfModulus3 : IsLocallyConstant (halfModulus3 v) := by
   rw [IsLocallyConstant.iff_eventually_eq]
@@ -44,7 +49,7 @@ private theorem isLocallyConstant_halfModulus3 : IsLocallyConstant (halfModulus3
       ‖(b 2 : v.adicCompletion ℚ)‖ = ‖(a 2 : v.adicCompletion ℚ)‖ :=
     (hc2.continuousAt (x := a)).eventually (eventually_norm_eq v (a 2).ne_zero)
   filter_upwards [h0, h2] with b hb0 hb2
-  simp only [halfModulus3, Function.comp_apply, hb0, hb2]
+  simp only [halfModulus3, hb0, hb2]
 
 private theorem torusChar3_update_one (χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) (i : Fin 3)
     (u : (v.adicCompletion ℚ)ˣ) :
@@ -196,7 +201,7 @@ private theorem gl3AmbientRightTranslate_gl3DetTwist
     gl3AmbientRightTranslate (R := ℂ) g (gl3DetTwist v η f) =
       (η (Matrix.GeneralLinearGroup.det g) : ℂ) • gl3DetTwist v η (gl3AmbientRightTranslate (R := ℂ) g f) := by
   funext h
-  simp only [gl3AmbientRightTranslate_apply, gl3DetTwist, map_mul, Units.val_mul, Pi.smul_apply, smul_eq_mul]
+  simp only [gl3AmbientRightTranslate_apply, gl3DetTwist, map_mul, Units.val_mul, Pi.smul_apply]
   ring
 
 private theorem exists_pair_finset_linearIndependent_of_not_exists_smul {M : Type*} [AddCommGroup M] [Module ℂ M]

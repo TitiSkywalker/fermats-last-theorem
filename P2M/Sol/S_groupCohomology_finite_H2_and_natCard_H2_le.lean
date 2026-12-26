@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_groupCohomology_H2res_comp_H2inf_eq_zero
-import Theorems.Thm_groupCohomology_exists_H2inf_eq_of_H2res_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_groupCohomology_H2res_comp_H2inf_eq_zero
+public import Theorems.Thm_groupCohomology_exists_H2inf_eq_of_H2res_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finite_H2_and_natCard_H2_le
 
 set_option autoImplicit false
@@ -25,7 +30,7 @@ theorem solution
     · rintro _ ⟨y, rfl⟩
       rw [LinearMap.mem_ker]
       have h := congrArg (fun f => (ModuleCat.Hom.hom f) y) (H2res_comp_H2inf_eq_zero A S)
-      simpa [ModuleCat.hom_comp] using h
+      simpa using h
     · intro x hx
       obtain ⟨y, hy⟩ := exists_H2inf_eq_of_H2res_eq_zero A S x (LinearMap.mem_ker.1 hx)
       exact ⟨y, hy⟩

@@ -1,8 +1,12 @@
-import Definitions.Def_NumberField_StandardGlobalAddChar
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_mixedEmbedding_trace_mixedEmbedding
-import Mathlib.Analysis.Fourier.FourierTransform
-import P2M.Util
+module
+public import Definitions.Def_NumberField_StandardGlobalAddChar
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_NumberField_mixedEmbedding_trace_mixedEmbedding
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_StandardAddChar_AdelicTraceData_psiK_apply_mk_zero_eq_fourierChar_trace
 
 set_option autoImplicit false

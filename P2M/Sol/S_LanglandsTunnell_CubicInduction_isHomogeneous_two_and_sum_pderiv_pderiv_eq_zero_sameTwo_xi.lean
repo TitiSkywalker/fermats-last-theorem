@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isHomogeneous_two_and_sum_pderiv_pderiv_eq_zero_sameTwo_xi
 
 set_option autoImplicit false
@@ -37,8 +43,7 @@ def rsq : R3 := ∑ i : Fin 3, MvPolynomial.X i ^ 2
 theorem Lap_rsq : Lap rsq = C 6 := by
   simp only [rsq, Lap_eq, Fin.sum_univ_three, pow_two, map_add, pderiv_mul, pderiv_X_self,
     pderiv_X_of_ne ne01, pderiv_X_of_ne ne10, pderiv_X_of_ne ne02, pderiv_X_of_ne ne20,
-    pderiv_X_of_ne ne12, pderiv_X_of_ne ne21, pderiv_one, Derivation.map_one_eq_zero,
-    mul_one, one_mul, mul_zero, zero_mul, add_zero, zero_add, map_ofNat]
+    pderiv_X_of_ne ne12, pderiv_X_of_ne ne21, pderiv_one, mul_one, one_mul, mul_zero, zero_mul, add_zero, zero_add, map_ofNat]
   norm_num
 
 theorem rsq_isHomogeneous : rsq.IsHomogeneous 2 := by
@@ -134,5 +139,4 @@ theorem solution
           (∑ i : Fin 3, MvPolynomial.pderiv i (MvPolynomial.pderiv i
             (∑ c : Fin 3, ∑ d : Fin 3, MvPolynomial.X c * MvPolynomial.pderiv d (M c d))))
     (same₂ (Ξ ν p)).IsHomogeneous 2 ∧
-      (∑ i : Fin 3, MvPolynomial.pderiv i (MvPolynomial.pderiv i (same₂ (Ξ ν p)))) = 0 := by
-  exact WsC.S2H.main ν p hp hharm
+      (∑ i : Fin 3, MvPolynomial.pderiv i (MvPolynomial.pderiv i (same₂ (Ξ ν p)))) = 0 := WsC.S2H.main ν p hp hharm

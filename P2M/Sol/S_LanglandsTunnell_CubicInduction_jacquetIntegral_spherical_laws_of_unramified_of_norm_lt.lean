@@ -1,21 +1,20 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_HaarQuotient
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integrable_apply_antidiagonal_mul_unipotentGL2_mul_addChar_of_mem_principalSeries2
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integrable_apply_antidiagonal_mul_unipotentGL2_mul_addChar_of_mem_principalSeries2
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_jacquetIntegral_spherical_laws_of_unramified_of_norm_lt
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
@@ -151,7 +150,7 @@ theorem unipotentGL2_mem_kzero {x : F} (hx : Valued.v x ≤ 1) : (unipotentGL2 x
     rw [eq_comm, ← mul_eq_one_iff_eq_inv, ← unipotentGL2_add, neg_add_cancel, unipotentGL2_zero]
   refine mem_kzero_of_integral (fun i j => ?_) (fun i j => ?_)
   · rw [unipotentGL2_coe]; fin_cases i <;> fin_cases j <;> simp [hx]
-  · rw [hinv, unipotentGL2_coe]; fin_cases i <;> fin_cases j <;> simp [Valuation.map_neg, hx]
+  · rw [hinv, unipotentGL2_coe]; fin_cases i <;> fin_cases j <;> simp [hx]
 
 variable (p)
 
@@ -327,7 +326,7 @@ theorem coe_weyl_unip_diagZ (m : ℤ) (y : F) :
     ((antidiagonal2 p * unipotentGL2 y * diagZ π hπ m : G) : Mat) = !![0, 1; π ^ m, y] := by
   rw [Units.val_mul, Units.val_mul, antidiagonal2_coe, unipotentGL2_coe]
   rw [show ((diagZ π hπ m : G) : Mat) = !![π ^ m, 0; 0, 1] from rfl]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 include hvπ in
 theorem v_pi_zpow (m : ℤ) : Valued.v (π ^ m) = WithZero.exp (-m) := by
@@ -532,7 +531,7 @@ theorem scalarPi_comm (h : G) : h * scalarPi π hπ = scalarPi π hπ * h := by
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, show ((scalarPi π hπ : G) : Mat) = !![π, 0; 0, π] from rfl]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 theorem scalarPi_eq_diagonal2 : scalarPi π hπ = diagonal2 p ![Units.mk0 π hπ, Units.mk0 π hπ] := by
   apply Units.ext
@@ -752,7 +751,7 @@ theorem Im_eq (z₀ z₁ : ℂˣ) (hz : ‖(z₀ : ℂ)‖ < ‖(z₁ : ℂ)‖)
   have hqR : ((qR p : ℝ) : ℂ) = ((sR p : ℝ) : ℂ) ^ 2 := by rw [← qC_eq, qC_eq_sC_sq]
   induction n with
   | zero =>
-      simp only [Nat.cast_zero, zero_sub, pow_zero, sub_self, mul_zero, zero_div]
+      simp only [zero_sub, pow_zero, sub_self, mul_zero, zero_div]
       exact Im_neg_one p π hπ hvπ z₀ z₁ θ hθ1 ν
   | succ n ih =>
       rw [show ((n + 1 : ℕ) : ℤ) - 1 = ((n : ℤ) - 1) + 1 by push_cast; ring,
@@ -806,7 +805,7 @@ theorem diagZ_mul_unipotentGL2 (m : ℤ) (x : F) :
   rw [Units.val_mul, Units.val_mul, unipotent_eq, unipotentGL2_coe, unipotentGL2_coe,
     show ((diagZ π hπ m : G) : Mat) = !![π ^ m, 0; 0, 1] from rfl]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem jac_one_eq_integral (z₀ z₁ : ℂˣ) (θ : AddChar F ℂ) (ν : Measure F) :
     ∫ y : F, sph p z₀ z₁ (antidiagonal2 p * unipotentGL2 y) * θ y ∂ν = jac p z₀ z₁ θ ν 1 := by
@@ -915,7 +914,7 @@ variable (p)
 theorem antidiagonal2_mul_self : antidiagonal2 p * antidiagonal2 p = (1 : G) := by
   apply Units.ext
   rw [Units.val_mul, antidiagonal2_coe, Units.val_one]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem antidiagonal2_inv : (antidiagonal2 p)⁻¹ = antidiagonal2 p :=
   inv_eq_of_mul_eq_one_right (antidiagonal2_mul_self p)
@@ -963,7 +962,7 @@ theorem iwasawa_of_le (g : G) (h : Valued.v ((g : Mat) 1 0) ≤ Valued.v ((g : M
   rw [Units.val_mul, lowerUnip_coe, Units.val_mul, diagonal2_coe, upperUnipotent2_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal] <;> (try field_simp) <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp) <;> ring
 
 theorem iwasawa (g : G) :
     ∃ k ∈ kzero p, ∃ (a : Fin 2 → Fˣ) (x : F), g * k = diagonal2 p a * upperUnipotent2 p x := by

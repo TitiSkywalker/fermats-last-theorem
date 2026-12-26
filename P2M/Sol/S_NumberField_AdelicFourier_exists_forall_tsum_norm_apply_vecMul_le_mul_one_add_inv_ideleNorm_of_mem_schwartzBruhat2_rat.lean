@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_GodementSection
-import Theorems.Thm_NumberField_mixedEmbedding_exists_sum_inv_one_add_norm_pow_mul_inv_one_add_norm_add_mul_pow_le_mul_one_add_inv_rat
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Theorems.Thm_NumberField_mixedEmbedding_exists_sum_inv_one_add_norm_pow_mul_inv_one_add_norm_add_mul_pow_le_mul_one_add_inv_rat
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_exists_forall_tsum_norm_apply_vecMul_le_mul_one_add_inv_ideleNorm_of_mem_schwartzBruhat2_rat
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -110,7 +115,7 @@ theorem archHom_comp_rowVec (x a b : AdeleRing (𝓞 F) F) (ξ : Fin 2 → F) :
   funext j
   fin_cases j
   · simp [rowVec, archRow, map_mul, archHom_algebraMap]
-  · simp [rowVec, archRow, map_mul, map_add, archHom_algebraMap]
+  · simp [rowVec, archRow, map_add, archHom_algebraMap]
 
 theorem sndHom_comp_rowVec (x a b : AdeleRing (𝓞 F) F) (ha : a.2 = 1) (hb : b.2 = 1)
     (ξ : Fin 2 → F) : (sndHom F) ∘ rowVec x a b ξ = finRow x.2 ξ := by
@@ -226,7 +231,7 @@ theorem arch_majorant (g : SchwartzMap (Fin 2 → mixedSpace F) ℂ) {K : Set (A
   set y := Matrix.vecMul u (archMat (m : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F))) with hy
   have hu : ‖u‖ ≤ β * ‖y‖ :=
     (norm_le_entryBound_mul m u).trans (mul_le_mul_of_nonneg_right (hβ m hm) (norm_nonneg _))
-  have h1 : 1 + ‖u‖ ≤ (1 + β) * (1 + ‖y‖) := by nlinarith [norm_nonneg y, norm_nonneg u]
+  have h1 : 1 + ‖u‖ ≤ (1 + β) * (1 + ‖y‖) := by linarith [norm_nonneg y, norm_nonneg u]
   have h2 : (1 + ‖u‖) ^ (2 * k) ≤ (1 + β) ^ (2 * k) * (1 + ‖y‖) ^ (2 * k) := by
     rw [← mul_pow]
     exact pow_le_pow_left₀ (by positivity) h1 _

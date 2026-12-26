@@ -1,13 +1,16 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_ModularCurve_SpecializationMap
-import Theorems.Thm_ModularCurve_finiteDimensional_and_isSeparable_adjoin_jGeomGen_of_isSeparable_jqNModC
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_separable_phi_map
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_coe_piFin_eq_coeffRed
-import Theorems.Thm_ModularCurve_mem_integralCoeffs_of_integral_affineBaseFin
-import Theorems.Thm_ModularCurve_exists_forall_mem_jIntegralClosure_of_integral_affineBaseFin
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Theorems.Thm_ModularCurve_finiteDimensional_and_isSeparable_adjoin_jGeomGen_of_isSeparable_jqNModC
+public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_separable_phi_map
+public import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_coe_piFin_eq_coeffRed
+public import Theorems.Thm_ModularCurve_exists_forall_mem_jIntegralClosure_of_integral_affineBaseFin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_forall_reduceFst_eq_of_forall_hasValue_of_sp_eq_spPlace
 attribute [-simp] ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -121,7 +124,7 @@ theorem exists_mem_forall_isMaximal_mem_imp_eq {R : Type*} [CommRing R] [IsDedek
     ∃ u ∈ m, ∀ P : Ideal R, P.IsMaximal → r₀ ∈ P → u ∈ P → P = m := by
   classical
   have hfin : {v : IsDedekindDomain.HeightOneSpectrum R | v.asIdeal ∣ Ideal.span {r₀}}.Finite :=
-    Ideal.finite_factors (by simpa [Ideal.span_singleton_eq_bot] using hr₀)
+    Ideal.finite_factors (by simpa using hr₀)
   let T : Finset (IsDedekindDomain.HeightOneSpectrum R) := hfin.toFinset.filter fun v => v.asIdeal ≠ m
   have hnot : ¬ ((m : Set R) ⊆ ⋃ v ∈ (↑T : Set (IsDedekindDomain.HeightOneSpectrum R)), (v.asIdeal : Set R)) := by
     intro hsub
@@ -145,7 +148,7 @@ theorem exists_mem_forall_isMaximal_mem_imp_eq {R : Type*} [CommRing R] [IsDedek
     rw [Ideal.dvd_span_singleton]
     exact hr₀P
   apply hu
-  simp only [Set.mem_iUnion, Finset.mem_coe]
+  simp only [Set.mem_iUnion]
   exact ⟨v, hvT, huP⟩
 
 theorem exists_separator (hj : Transcendental K j)
@@ -342,7 +345,7 @@ theorem sub_mem_nonunits_restrictAlong_of_hasValue
     have := (ValuationSubring.coe_mem_nonunits_iff
       (a := (0 : (W.restrictAlong (heckeAlphaBar (AlgebraicClosure ℚ) N q) hα).toValuationSubring))).mpr
       (zero_mem _)
-    simpa using this
+    exact this
 
   have hsubW : (heckeAlphaBar (AlgebraicClosure ℚ) N q g
       - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)) c) ∈ W.toValuationSubring :=

@@ -1,6 +1,11 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_eval_Psi2Sq_of_two_nsmul_eq_zero
 
 open WeierstrassCurve
@@ -14,7 +19,7 @@ private lemma evalEval_ψ₂_sq_of_equation' {R : Type*} [CommRing R] (W : Weier
     {x y : R} (h : W.toAffine.Equation x y) :
     W.ψ₂.evalEval x y ^ 2 = W.Ψ₂Sq.eval x := by
   have key := congrArg (Polynomial.evalEvalRingHom x y) W.ψ₂_sq
-  simp only [map_add, map_mul, map_pow, map_ofNat, coe_evalEvalRingHom] at key
+  simp only [map_add, map_mul, map_pow, coe_evalEvalRingHom] at key
   rwa [show W.toAffine.polynomial.evalEval x y = 0 from h, mul_zero, add_zero, evalEval_C] at key
 
 theorem solution {F : Type*} [Field F] [DecidableEq F]

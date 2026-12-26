@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_HopfAlgebra_KummerRadicands
-import Theorems.Thm_HopfAlgebra_exists_unramified_unitKummer_surjection_of_multiplicative_by_unramified_of_unitKummer
-import Theorems.Thm_IntermediateField_exists_etale_padicInt_integers_of_inertia_le_fixingSubgroup
-import Theorems.Thm_HopfAlgebra_exists_kummerCarrier_withConv_equiv_of_kummerCocycle
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_HopfAlgebra_KummerRadicands
+public import Theorems.Thm_HopfAlgebra_exists_unramified_unitKummer_surjection_of_multiplicative_by_unramified_of_unitKummer
+public import Theorems.Thm_IntermediateField_exists_etale_padicInt_integers_of_inertia_le_fixingSubgroup
+public import Theorems.Thm_HopfAlgebra_exists_kummerCarrier_withConv_equiv_of_kummerCocycle
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_hopf_points_subquotient_of_unitKummer_over_etale_level
 
 set_option autoImplicit false
@@ -123,7 +128,7 @@ theorem tens_mul (fg fg' : WithConv (A →ₐ[R] L) × WithConv (B →ₐ[R] L))
   conv_lhs => rw [← 𝓡.eq, ← 𝓢.eq]
   conv_rhs => rw [← 𝓡.eq, ← 𝓢.eq]
   simp only [map_sum, TensorProduct.sum_tmul, TensorProduct.tmul_sum, Algebra.TensorProduct.lift_tmul,
-    TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul, ofConv_toConv]
+    TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul]
   rw [Finset.sum_mul_sum, Finset.sum_comm]
   refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => ?_
   rw [tens_tmul, tens_tmul]

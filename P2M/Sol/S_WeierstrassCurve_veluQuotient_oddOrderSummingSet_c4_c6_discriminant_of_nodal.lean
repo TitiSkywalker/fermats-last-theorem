@@ -1,13 +1,19 @@
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Theorems.Thm_WeierstrassCurve_exists_addEquiv_point_variableChange
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import Theorems.Thm_WeierstrassCurve_exists_addEquiv_point_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_veluQuotient_oddOrderSummingSet_c4_c6_discriminant_of_nodal
 
 p2m_open "WeierstrassCurve P2MW.S_WeierstrassCurve_veluQuotient_oddOrderSummingSet_c4_c6_discriminant_of_nodal.WeierstrassCurve WeierstrassCurve.Affine Polynomial"
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 section Expansions
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve R) (S : Finset (R × R))
@@ -22,7 +28,7 @@ private lemma veluQuotient_c₆ :
 
 private lemma Ψ₂Sq_eval_eq (W : WeierstrassCurve R) (x : R) :
     W.Ψ₂Sq.eval x = 4 * x ^ 3 + W.b₂ * x ^ 2 + 2 * W.b₄ * x + W.b₆ := by
-  simp only [Ψ₂Sq, eval_add, eval_mul, eval_pow, eval_C, eval_X, eval_ofNat, map_ofNat]
+  simp only [Ψ₂Sq, eval_add, eval_mul, eval_pow, eval_C, eval_X, eval_ofNat]
 
 end Expansions
 
@@ -489,7 +495,7 @@ private theorem isNodalNormalForm_variableChange {x₀ y₀ w : k}
     simp only [variableChange_a₁, inv_one, Units.val_one, one_mul]
     ring
   ha₂ := by
-    simp only [variableChange_a₂, inv_one, Units.val_one, one_pow, one_mul]
+    simp only [variableChange_a₂, inv_one, Units.val_one, one_pow]
     linear_combination -hw
   ha₃ := by
     simp only [variableChange_a₃, inv_one, Units.val_one, one_pow, one_mul]
@@ -723,7 +729,7 @@ private theorem _root_.WeierstrassCurve.nodal_frame (hΔ : W.Δ = 0) (hc₄ : W.
   rw [hb₄K] at vb₄ vb₆ vb₈
   rw [hb₆K] at vb₆ vb₈
   rw [hb₈K] at vb₈
-  simp only [hC, inv_one, Units.val_one, one_pow, one_mul] at vb₂ vb₄ vb₆ vb₈ nb₂ nb₄ nb₆ nb₈
+  simp only [hC, inv_one, Units.val_one, one_mul] at vb₂ vb₄ vb₆ vb₈ nb₂ nb₄ nb₆ nb₈
   have hb₂ : φ W.b₂ = δ ^ 2 - 12 * φ x₀ := by linear_combination nb₂ - vb₂
   have hb₄ : φ W.b₄ = 6 * φ x₀ ^ 2 - δ ^ 2 * φ x₀ := by
     linear_combination nb₄ - vb₄ - φ x₀ * hb₂
@@ -871,7 +877,7 @@ private lemma prod_one_sub_pow (hu : IsPrimitiveRoot u n) (hn : 0 < n) :
           exact hcn
       have hroot : ∀ j ∈ range n, IsRoot d (u ^ j) := by
         intro j hj
-        simp only [IsRoot, hdd, eval_sub, eval_pow, eval_X, eval_one, eval_prod, eval_sub,
+        simp only [IsRoot, hdd, eval_pow, eval_X, eval_one, eval_prod, eval_sub,
           eval_C]
         have h1 : (u ^ j) ^ n = 1 := by
           rw [← pow_mul, mul_comm, pow_mul, hu.pow_eq_one, one_pow]
@@ -900,13 +906,12 @@ private lemma prod_one_sub_pow (hu : IsPrimitiveRoot u n) (hn : 0 < n) :
     have h := geom_sum_mul (X : K[X]) n
     linear_combination h
   have hcancel : ∏ k ∈ Ico 1 n, (X - C (u ^ k)) = ∑ i ∈ range n, X ^ i := by
-    have hX1 : (X - 1 : K[X]) ≠ 0 := by
-      simpa using X_sub_C_ne_zero (1 : K)
+    have hX1 : (X - 1 : K[X]) ≠ 0 := X_sub_C_ne_zero (1 : K)
     apply mul_left_cancel₀ hX1
     rw [hsplit, hstep1, hgeom]
 
   have := congrArg (eval 1) hcancel
-  simpa [eval_prod, eval_geom_sum] using this
+  simpa [eval_prod] using this
 
 private lemma prod_tau_eq (hu : IsPrimitiveRoot u n) (hn : Odd n) :
     ∏ l ∈ Icc 1 (n / 2), tau u n l = (n : K) := by
@@ -986,7 +991,7 @@ private lemma eq_of_roots {p q : K[X]} {d : ℕ} (hp : p.natDegree ≤ d) (hq : 
       intro x hx
       rw [Multiset.mem_toFinset, mem_roots hD0]
       have h := hroots x hx
-      simp [IsRoot, hD, h.1, h.2]
+      simp [hD, h.1, h.2]
     have : S.card ≤ D.natDegree :=
       le_trans (le_trans (Finset.card_le_card hsub) (Multiset.toFinset_card_le _))
         (card_roots' D)
@@ -1071,7 +1076,7 @@ private lemma star (hu : IsPrimitiveRoot u n) (hn : Odd n) :
         (C (tau u n l) * X ^ 2 + C (-(tau u n l)) * X + C 1 : K[X]).natDegree = 2 :=
       fun l hl => natDegree_quadratic (hfac_ne l hl)
     rw [Finset.sum_congr rfl h8, Finset.sum_const, Nat.card_Icc]
-    simpa using hm2
+    exact hm2
   have hPcoeff :
       (∏ l ∈ Icc 1 (n / 2), (1 + C (tau u n l) * (X ^ 2 - X)) : K[X]).coeff (n - 1)
         = (n : K) := by
@@ -1180,7 +1185,7 @@ private lemma sub_one_pow_coeff (j i : ℕ) :
       ring
     rw [h1, add_pow]
     refine Finset.sum_congr rfl fun k _ => ?_
-    simp only [map_mul, map_pow, map_neg, map_one, map_natCast]
+    simp only [map_mul, map_pow, map_one, map_natCast]
     ring
   rw [hexp, finsetSum_coeff]
   have h4 : ∀ k ∈ range (j + 1),
@@ -1681,7 +1686,7 @@ private lemma E1_q (m : ℕ) :
   rw [hm2]
   push_cast
   rw [choose_q (2 * m + 1) 3, choose_q m 2]
-  simp only [Finset.prod_range_succ, Finset.prod_range_zero, one_mul]
+  simp only [Finset.prod_range_succ, Finset.prod_range_zero]
   norm_num [Nat.factorial]
   field_simp
   ring
@@ -1697,7 +1702,7 @@ private lemma E2_q (m : ℕ) :
     rw [choose_q (2 * m + 1) 5, choose_q (2 * m + 1) 3, choose_q m 2, choose_q m 4,
       choose_q (m - 1) 2]
     push_cast [Nat.cast_sub hm]
-    simp only [Finset.prod_range_succ, Finset.prod_range_zero, one_mul]
+    simp only [Finset.prod_range_succ, Finset.prod_range_zero]
     norm_num [Nat.factorial]
     field_simp
     ring

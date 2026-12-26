@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_PadicInt_KummerCarrier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicInt_KummerCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicInt_KummerCarrier_comul_coassoc
 
 open scoped TensorProduct
@@ -106,7 +112,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
       μ p u a' b' h = AdjoinRoot.liftAlgHom (kpoly p u j) (Algebra.ofId _ _)
         (cfac p u a' b' • (z p u a' ⊗ₜ z p u b'))
         (by
-          simp only [kpoly, eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero,
+          simp only [eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero,
             _root_.smul_pow, Algebra.TensorProduct.tmul_pow, z_pow_p, hj]
           rw [Algebra.algebraMap_eq_smul_one (R := ℤ_[p]) (A := A p u a'),
             Algebra.algebraMap_eq_smul_one (R := ℤ_[p]) (A := A p u b'),
@@ -118,7 +124,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
     rfl
 
   apply AlgHom.ext; intro h
-  simp only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe]
+  simp only [AlgHom.comp_apply, AlgHom.coe_coe]
   apply E3.injective
   funext a b c
   rw [hE3, hE3]
@@ -185,8 +191,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
       induction xy using TensorProduct.induction_on with
       | zero => simp only [TensorProduct.zero_tmul, map_zero]
       | tmul xx yy =>
-        simp only [Algebra.TensorProduct.assoc_tmul, Algebra.TensorProduct.map_tmul,
-          Pi.evalAlgHom_apply]
+        simp only [Algebra.TensorProduct.assoc_tmul, Algebra.TensorProduct.map_tmul]
       | add x1 x2 hx1 hx2 =>
         simp only [TensorProduct.add_tmul, map_add, hx1, hx2]
     | add y1 y2 hy1 hy2 => simp only [map_add, hy1, hy2]
@@ -223,8 +228,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
     intro y
     induction y using TensorProduct.induction_on with
     | zero => simp only [map_zero]
-    | tmul f g => simp only [Algebra.TensorProduct.map_tmul, AlgHom.id_apply,
-        Pi.evalAlgHom_apply]; rfl
+    | tmul f g => simp only [Algebra.TensorProduct.map_tmul, AlgHom.id_apply]; rfl
     | add x y hx hy => simp only [map_add, hx, hy]
   conv_rhs => rw [hR1, hR2, hmap_eval, hΔ_comp]
   conv_lhs => rw [hL1, hL2, hL3, hmap_eval, hΔ_comp]
@@ -247,7 +251,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
     AdjoinRoot.liftAlgHom (kpoly p u j) (Algebra.ofId _ _)
       (cfac p u a (b+c) • (z p u a ⊗ₜ z p u (b+c)))
       (by
-        simp only [kpoly, eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero,
+        simp only [eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero,
           _root_.smul_pow, Algebra.TensorProduct.tmul_pow, z_pow_p, hj_R]
         rw [Algebra.algebraMap_eq_smul_one (R := ℤ_[p]) (A := A p u a),
           Algebra.algebraMap_eq_smul_one (R := ℤ_[p]) (A := A p u (b+c)),

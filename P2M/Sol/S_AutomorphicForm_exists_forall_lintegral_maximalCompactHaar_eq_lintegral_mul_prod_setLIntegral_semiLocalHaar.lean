@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_forall_lintegral_maximalCompactHaar_eq_lintegral_mul_prod_setLIntegral_semiLocalHaar
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
@@ -29,7 +33,7 @@ private theorem preimage_preimage_mul_inter {G P : Type*} [Group G] [Group P] (�
     (hh : h ∈ H) (A : Set P) :
     π ⁻¹' ((fun x => π h * x) ⁻¹' A) ∩ (H : Set G) = (fun g => h * g) ⁻¹' (π ⁻¹' A ∩ (H : Set G)) := by
   ext g
-  simp only [mem_inter_iff, mem_preimage, map_mul, SetLike.mem_coe]
+  simp only [mem_inter_iff, mem_preimage, map_mul]
   constructor
   · rintro ⟨h1, h2⟩
     exact ⟨h1, H.mul_mem hh h2⟩
@@ -462,8 +466,7 @@ private theorem forall_semiLocalComponent_mem_iff (h : GL (Fin 2) (FiniteAdeleRi
       h ∈ AdelicLevel.finiteIntegralGL2 (𝓞 L) L := by
   rw [AdelicLevel.mem_finiteIntegralGL2_iff]
   simp only [semiLocalIntegralSet, mem_integralUnitsSet, ← map_inv, semiLocalComponent,
-    Matrix.GeneralLinearGroup.map_apply, semiLocalEval_mem_semiLocalIntegers_iff, AdelicLevel.integralFiniteAdeles,
-    Set.mem_setOf_eq]
+    Matrix.GeneralLinearGroup.map_apply, semiLocalEval_mem_semiLocalIntegers_iff, Set.mem_setOf_eq]
   constructor
   · intro H
     exact ⟨fun i j w => (H (HeightOneSpectrum.under (𝓞 K) w)).1 i j ⟨w, rfl⟩,

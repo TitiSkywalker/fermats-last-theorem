@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ModularForm_etaProductEleven_eq_qParam_mul_tprod
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_etaProductEleven_eq_qParam_mul_tprod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
 theorem ModularForm.etaProductEleven_eq_qParam_mul_tprod (z : ℂ) :

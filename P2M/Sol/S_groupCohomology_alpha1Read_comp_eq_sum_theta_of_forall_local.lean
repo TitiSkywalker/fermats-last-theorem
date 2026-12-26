@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_RepPi
-import Definitions.Def_GroupCohomology_RelationModule
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Theorems.Thm_groupCohomology_exists_corestriction_map_map_res_eq_map_norm
-import Theorems.Thm_groupCohomology_map_delta_eq_delta_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_RepPi
+public import Definitions.Def_GroupCohomology_RelationModule
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Theorems.Thm_groupCohomology_exists_corestriction_map_map_res_eq_map_norm
+public import Theorems.Thm_groupCohomology_map_delta_eq_delta_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_alpha1Read_comp_eq_sum_theta_of_forall_local
 
 set_option autoImplicit false
@@ -99,7 +104,7 @@ lemma indRes_counit_mk (C : Rep.{0} k G) (h : G) (b : C) :
   change (Rep.Hom.hom ((Rep.indResHomEquiv S.subtype (Rep.res S.subtype C) C).symm (𝟙 _)))
     (Representation.IndV.mk S.subtype (Rep.res S.subtype C).ρ h b) = C.ρ h⁻¹ b
   rw [Rep.indResHomEquiv_symm_apply]
-  simp [Representation.IndV.mk, Representation.Coinvariants.lift_mk, TensorProduct.lift.tmul]
+  simp [Representation.IndV.mk, TensorProduct.lift.tmul]
 
 lemma coindRes_counit_apply (C : Rep.{0} k G) (f : Rep.coind S.subtype (Rep.res S.subtype C)) :
     ((Rep.coindResAdjunction k S).counit.app C).hom f =

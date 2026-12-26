@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_LocalLanglands_CartanDecomposition
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckePair
-import Theorems.Thm_LocalGL2_exists_cartanRel_cartanDiag
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LocalLanglands_CartanDecomposition
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_LocalGL2_exists_cartanRel_cartanDiag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalGL2_mem_doubleCoset_diagPi_zpow_mul_localRepInf_zpow_iff_of_upperTriangular
 
 set_option autoImplicit false
@@ -34,7 +38,7 @@ theorem entryIdeal_gU_le_iff (u₁ u₂ : Rˣ) {ϖ : R} (hϖ : Irreducible ϖ) (
     entryIdeal (gU u₁ u₂ ϖ a b y) ≤ Ideal.span {ϖ ^ c} ↔ c ≤ a ∧ c ≤ b ∧ ϖ ^ c ∣ y := by
   rw [entryIdeal_le_iff]
   simp only [Fin.forall_fin_two, gU, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Ideal.mem_span_singleton]
+    Matrix.cons_val_one, Matrix.empty_val', Ideal.mem_span_singleton]
   rw [Units.dvd_mul_left, Units.dvd_mul_left, pow_irreducible_dvd_pow_iff hϖ, pow_irreducible_dvd_pow_iff hϖ]
   constructor
   · rintro ⟨⟨ha, hy⟩, -, hb⟩
@@ -106,7 +110,7 @@ theorem coe_z :
     ((P * Q : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) = π • (1 : Matrix (Fin 2) (Fin 2) K) := by
   rw [Units.val_mul, coe_diagPi, coe_localRepInf]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem coe_z_pow (n : ℕ) :
     (((P * Q) ^ n : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) = π ^ n • (1 : Matrix (Fin 2) (Fin 2) K) := by
@@ -122,7 +126,7 @@ theorem coe_diagPi_pow (n : ℕ) :
   | succ n ih =>
     rw [pow_succ, Units.val_mul, ih, coe_diagPi]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, pow_succ]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, pow_succ]
 
 theorem coe_localRepInf_pow (n : ℕ) :
     ((Q ^ n : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) = !![1, 0; 0, π ^ n] := by
@@ -131,13 +135,13 @@ theorem coe_localRepInf_pow (n : ℕ) :
   | succ n ih =>
     rw [pow_succ, Units.val_mul, ih, coe_localRepInf]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, pow_succ]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, pow_succ]
 
 theorem coe_D_nat (c d : ℕ) :
     ((P ^ c * Q ^ d : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) = (cartanDiag ϖ c d).map (algebraMap R K) := by
   rw [Units.val_mul, coe_diagPi_pow, coe_localRepInf_pow, cartanDiag]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem z_central (g : GL (Fin 2) K) : (P * Q) * g = g * (P * Q) := by
   apply Units.ext

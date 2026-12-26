@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_InnerProductSpace_exists_mem_norm_sub_lt_of_exists_mem_span_orbit_of_average
 
 set_option autoImplicit false
@@ -175,7 +181,7 @@ theorem approx_smul (a : ℂ) {ψ : L} (hψS : ψ ∈ X.S) (h : X.Approx ψ) : X
 
 theorem approx_zero : X.Approx 0 := by
   intro ε hε
-  exact ⟨0, Submodule.zero_mem _, by simpa [X.ι_zero] using hε⟩
+  exact ⟨0, Submodule.zero_mem _, by simpa using hε⟩
 
 theorem approx_sub {ψ₁ ψ₂ : L} (h₁S : ψ₁ ∈ X.S) (h₂S : ψ₂ ∈ X.S) (h₁ : X.Approx ψ₁)
     (h₂ : X.Approx ψ₂) : X.Approx (ψ₁ - ψ₂) := by
@@ -347,7 +353,7 @@ theorem norm_ι_ψ_sub_sq_le (n m : ℕ) :
     pow_le_pow_left₀ (by linarith) hge 2
   have h1 := X.sq_norm_ι_ψ_sub_le n
   have h2 := X.sq_norm_ι_ψ_sub_le m
-  nlinarith [hpar, hge2, h1, h2, sq_nonneg ‖X.ι (X.ψ n) - X.ι (X.ψ m)‖]
+  linarith [hpar, hge2, h1, h2, sq_nonneg ‖X.ι (X.ψ n) - X.ι (X.ψ m)‖]
 
 theorem E_ρ_ψ_mem (g : G) (n : ℕ) : X.E (X.ρ g (X.ψ n)) ∈ X.W := by
   have h : X.ρ g (X.ψ n) = X.ρ g X.φ' - X.ρ g (X.wseq n : L) := by
@@ -374,7 +380,7 @@ theorem norm_ι_E_ρ_ψ_le (g : G) (n : ℕ) :
   have h4 : ‖X.ι (X.ρ g⁻¹ u)‖ = Real.sqrt (X.c g⁻¹) * ‖X.ι u‖ := X.norm_ι_ρ g⁻¹ huS
   have hsq : ‖X.ι u‖ ^ 2 ≤ X.c g * (X.r n * (Real.sqrt (X.c g⁻¹) * ‖X.ι u‖)) := by
     have : ‖X.ι u‖ ^ 2 = ‖⟪X.ι u, X.ι u⟫_ℂ‖ := by
-      rw [inner_self_eq_norm_sq_to_K]; norm_cast; simp [abs_of_nonneg]
+      rw [inner_self_eq_norm_sq_to_K]; norm_cast; simp
     rw [this, h1, h2, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (X.hc g)]
     apply mul_le_mul_of_nonneg_left _ (X.hc g).le
     rw [← h4]; exact h3
@@ -384,7 +390,7 @@ theorem norm_ι_E_ρ_ψ_le (g : G) (n : ℕ) :
   by_cases h0 : ‖X.ι u‖ = 0
   · rw [h0]; positivity
   · have hpos : 0 < ‖X.ι u‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm h0)
-    have : ‖X.ι u‖ * ‖X.ι u‖ ≤ (X.c g * Real.sqrt (X.c g⁻¹) * X.r n) * ‖X.ι u‖ := by nlinarith
+    have : ‖X.ι u‖ * ‖X.ι u‖ ≤ (X.c g * Real.sqrt (X.c g⁻¹) * X.r n) * ‖X.ι u‖ := by linarith
     exact le_of_mul_le_mul_right this hpos
 
 def Small (v : L) : Prop := ∃ C : ℝ, ∀ n : ℕ, ‖⟪X.ι v, X.ι (X.ψ n)⟫_ℂ‖ ≤ C * X.r n
@@ -495,7 +501,7 @@ theorem δ_sq_le (η : ℝ) (hη : 0 < η) : X.δ ^ 2 ≤ (2 * (X.δ + 1) + 1) *
     rw [inner_conj_symm, ← inner_add_right, ← inner_add_right]
     congr 1; abel
   have hnorm : ‖a‖ ^ 2 = ‖⟪a, a⟫_ℂ‖ := by
-    rw [inner_self_eq_norm_sq_to_K]; norm_cast; simp [abs_of_nonneg]
+    rw [inner_self_eq_norm_sq_to_K]; norm_cast; simp
   have hpair : ‖⟪X.ι v, a⟫_ℂ‖ ≤ η := by
     calc ‖⟪X.ι v, a⟫_ℂ‖ ≤ C * X.r n := hC n
       _ ≤ |C| * X.r n := mul_le_mul_of_nonneg_right (le_abs_self C) (X.r_nonneg n)

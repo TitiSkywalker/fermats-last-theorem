@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Algebra_PointDerivations
-import P2M.Util
-import P2M.Sol.S_Algebra_PointDerivations_exists_eq_and_map_eq_map_of_forall_apply_eq
+module
+public import Mathlib
+public import Definitions.Def_Algebra_PointDerivations
+public import P2M.Util
+public import P2M.Sol.S_Algebra_PointDerivations_exists_eq_and_map_eq_map_of_forall_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

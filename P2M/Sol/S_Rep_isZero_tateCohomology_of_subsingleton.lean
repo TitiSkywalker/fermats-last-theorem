@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_isZero_tateCohomology_of_subsingleton
 
 set_option autoImplicit false
@@ -14,7 +20,7 @@ theorem solution {k G : Type u} [CommRing k] [Group G] [Fintype G] [Subsingleton
 
   have hnorm : ∀ v : A, A.ρ.norm v = v := by
     intro v
-    simp only [Representation.norm, LinearMap.coe_sum, Finset.sum_apply]
+    simp only [Representation.norm, Finset.sum_apply]
     rw [Finset.sum_eq_single (1 : G) (fun g _ hg => absurd (Subsingleton.elim g 1) hg) (fun h => absurd (Finset.mem_univ _) h),
       map_one, Module.End.one_apply]
   rcases q with (_ | n) | (_ | n)

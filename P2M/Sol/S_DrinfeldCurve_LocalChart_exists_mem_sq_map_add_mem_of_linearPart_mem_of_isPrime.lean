@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_MvPowerSeries_exists_isUnit_mul_prod_eq_of_sub_prod_linear_mem_pow
-import Theorems.Thm_DrinfeldCurve_LocalChart_card_eq_and_prod_linear_eq_drinfeldForm_and_isUnit_det_of_prod_X_sub_C_eq
-import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Theorems.Thm_MvPowerSeries_exists_isUnit_mul_prod_eq_of_sub_prod_linear_mem_pow
+public import Theorems.Thm_DrinfeldCurve_LocalChart_card_eq_and_prod_linear_eq_drinfeldForm_and_isUnit_det_of_prod_X_sub_C_eq
+public import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_exists_mem_sq_map_add_mem_of_linearPart_mem_of_isPrime
 
 set_option autoImplicit false
@@ -19,7 +24,7 @@ theorem constantCoeff_eq_zero_of_mem_span_X {R : Type} [CommRing R] {h : MvPower
   have hle : Ideal.span {(X 0 : MvPowerSeries (Fin 2) R), X 1} ≤ RingHom.ker (constantCoeff (σ := Fin 2) (R := R)) := by
     rw [Ideal.span_le]
     intro x hx
-    rcases hx with rfl | rfl <;> simp [RingHom.mem_ker]
+    rcases hx with rfl | rfl <;> simp
   exact hle hh
 
 theorem exists_eq_X_mul_add_of_mem_sq {R : Type} [CommRing R] {h : MvPowerSeries (Fin 2) R}
@@ -297,12 +302,12 @@ theorem main
         obtain ⟨m, hm⟩ := hdiv
         refine ⟨a, 0, -m, ?_, ?_⟩
         · simp [hAdef]
-        · simp only [hBdef, hAdef, Option.elim] at hm ⊢
+        · simp only [hAdef, Option.elim] at hm ⊢
           linarith
       | some t =>
         obtain ⟨m, hm⟩ := hdiv
         refine ⟨b, m, 0, ?_, ?_⟩
-        · simp only [hBdef, hAdef, Option.elim] at hm ⊢
+        · simp only [hBdef, Option.elim] at hm ⊢
           linarith
         · simp [hBdef]
     obtain ⟨lam, m₀, m₁, hlam_a, hlam_b⟩ := hlin

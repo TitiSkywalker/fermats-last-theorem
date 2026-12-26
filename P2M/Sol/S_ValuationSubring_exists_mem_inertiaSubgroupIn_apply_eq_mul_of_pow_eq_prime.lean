@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
-import Theorems.Thm_ValuationSubring_exists_dvr_subring_mem_inertiaSubgroupIn_iff_forall_apply_eq
-import Theorems.Thm_KummerTheory_powerSubgroup_eq_closure_sup_range_of_isSplittingField
-import Theorems.Thm_ValuationSubring_exists_forall_mem_inertiaSubgroupIn_apply_eq_and_pow_eq_pow_of_isPrimitiveRoot
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
+public import Theorems.Thm_ValuationSubring_exists_dvr_subring_mem_inertiaSubgroupIn_iff_forall_apply_eq
+public import Theorems.Thm_KummerTheory_powerSubgroup_eq_closure_sup_range_of_isSplittingField
+public import Theorems.Thm_ValuationSubring_exists_forall_mem_inertiaSubgroupIn_apply_eq_and_pow_eq_pow_of_isPrimitiveRoot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_mul_of_pow_eq_prime
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
@@ -80,7 +85,7 @@ lemma exists_prod_zpow_mul_pow_eq_of_mem_adjoin (hn : 0 < p ^ N) (K₀ : Interme
 
   have h := congrArg (fun v : (↥K₀)ˣ => ((v : ↥K₀) : ℚ̄)) hyz
   simp only [powMonoidHom_apply, Units.val_mul, Units.val_pow_eq_pow_val, Units.coe_prod,
-    Units.val_zpow_eq_zpow_val, SubmonoidClass.coe_pow, MulMemClass.coe_mul] at h
+    Units.val_zpow_eq_zpow_val, MulMemClass.coe_mul] at h
   have huK' : ∀ i, (((uK i : (↥K₀)ˣ) : ↥K₀) : ℚ̄) = u i := fun _ => rfl
   have hxK' : (((xK : (↥K₀)ˣ) : ↥K₀) : ℚ̄) = x := rfl
   rw [hxK'] at h
@@ -191,7 +196,7 @@ lemma exists_apply_eq_mul_of_exists_apply_ne (hn : 0 < p ^ N) {ζ : ℚ̄} (hζ 
     rcases Nat.eq_zero_or_pos N with h0 | hpos
     · exfalso; apply hτγ
       subst h0
-      simp only [pow_zero, Nat.zero_sub, pow_one] at hϖ ⊢
+      simp only [Nat.zero_sub, pow_one] at hϖ ⊢
       rw [hϖ, map_natCast]
     · exact ⟨N - 1, (Nat.succ_pred_eq_of_pos hpos).symm⟩
   rw [Nat.add_sub_cancel] at hτγ

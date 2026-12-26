@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_modPMod_eq_bot_of_odd
 set_option autoImplicit false
 set_option maxHeartbeats 6400000
@@ -14,9 +20,9 @@ open scoped MatrixGroups
 theorem neg_one_mem_Gamma0 (N : ℕ) :
     (-1 : GL (Fin 2) ℝ) ∈ ((CongruenceSubgroup.Gamma0 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) := by
   refine ⟨-1, ?_, ?_⟩
-  · simp [CongruenceSubgroup.Gamma0_mem]
+  · simp
   · ext i j
-    simp [Matrix.SpecialLinearGroup.coe_int_neg]
+    simp
 
 theorem modularForm_eq_zero_of_odd (N : ℕ) (k : ℤ) (hk : Odd k)
     (f : ModularForm (CongruenceSubgroup.Gamma0 N) k) : f = 0 := by

@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_AlgebraicGeometry_AffineLimit
-import Definitions.Def_AlgebraicGeometry_FGSubalgebraTensorStage
-import Definitions.Def_AlgebraicGeometry_RelPicardStageHom
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_stage_baseChangeIsos_structureSheaf
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_stage_sectionsOf_baseChange_equiv_of_locallyTrivial
-import Theorems.Thm_Module_IsDirectLimit_exists_linearEquiv_of_finitePresentation
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_sectionsOf_isInvertible_projective_finite_finrank
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_nonempty_iso_of_sectionsOf_linearEquiv_of_isInvertible
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_AlgebraicGeometry_AffineLimit
+public import Definitions.Def_AlgebraicGeometry_FGSubalgebraTensorStage
+public import Definitions.Def_AlgebraicGeometry_RelPicardStageHom
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_stage_baseChangeIsos_structureSheaf
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_stage_sectionsOf_baseChange_equiv_of_locallyTrivial
+public import Theorems.Thm_Module_IsDirectLimit_exists_linearEquiv_of_finitePresentation
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_sectionsOf_isInvertible_projective_finite_finrank
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_nonempty_iso_of_sectionsOf_linearEquiv_of_isInvertible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_isLFPInj_relPicardPresheaf
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
 attribute [-simp] AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_hom_app_coe AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_inv_app_coe AlgebraicGeometry.RelPicard.BaseChange.restrict_P AlgebraicGeometry.RelPicard.RepresentsRelSubPic.mk.injEq AlgebraicGeometry.RelPicard.SubPicCondition.mk.injEq AlgebraicGeometry.RelPicard.SubPicCondition.mk.sizeOf_spec AlgebraicGeometry.RelPicard.RepresentsRelSubPic.mk.sizeOf_spec GoodReductionJacobian.RelativePic0Designation.mk.sizeOf_spec GoodReductionJacobian.AvatarSchemeBridge.mk.injEq MilneJVScheme.JacobianSchemeData.mk.injEq GoodReductionJacobian.AvatarSchemeBridge.mk.sizeOf_spec MilneJVScheme.JacobianSchemeData.mk.sizeOf_spec GoodReductionJacobian.RelativePic0Designation.mk.injEq GoodReductionJacobian.schemeHomOverComp_coe NeronModelInfra.schemeHomOverEquivOverHom_apply GoodReductionJacobian.RelativeGroupLaw.mk.sizeOf_spec NeronModelInfra.schemeHomOverEquivOverHom_symm_apply NeronModelInfra.overHomToSchemeHomOver_coe GoodReductionJacobian.RelativeGroupLaw.mk.injEq NeronModelInfra.overHomToSchemeHomOver_schemeHomOverToOverHom NeronModelInfra.schemeHomOverToOverHom_left NeronModelInfra.schemeHomOverToOverHom_overHomToSchemeHomOver AlgebraicGeometry.RelPicard.SubPicCondition.onClasses_mk AlgebraicGeometry.RelPicard.relSubPicPresheaf_map_coe AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_snd AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_fst AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
@@ -85,7 +90,7 @@ noncomputable def actR (s : Γ) : A' ⊗[k] P →ₗ[A'] A' ⊗[k] P :=
 
 @[scoped simp] theorem actR_tmul (s : Γ) (a : A') (m : P) :
     actR k A' s (a ⊗ₜ[k] m) = a ⊗ₜ[k] (s • m) := by
-  simp [actR, DistribSMul.toLinearMap_apply]
+  simp [actR]
 
 theorem actR_one : actR k A' (1 : Γ) = (LinearMap.id : A' ⊗[k] P →ₗ[A'] A' ⊗[k] P) := by
   ext m; simp
@@ -712,7 +717,7 @@ theorem exists_fg_descent
           Intertwines.baseChange 𝒰.ρ0 S'.r0 S'.r0_smul]
         rfl
       · have := hsep (Sum.inl m) (Finset.inl_mem_disjSum.mpr hm)
-        simp only [t, t', Sum.elim_inl, LinearMap.baseChange_tmul] at this
+        simp only [t', Sum.elim_inl, LinearMap.baseChange_tmul] at this
         rw [LinearMap.comp_apply, LinearMap.comp_apply, coe_pushEquiv, coe_pushEquiv, LinearMap.baseChange_tmul,
           push_tmul, one_smul, push_tmul, one_smul, ← rTensor_baseChange]
         exact this
@@ -728,7 +733,7 @@ theorem exists_fg_descent
           Intertwines.baseChange 𝒰.ρ1 S'.r1 S'.r1_smul]
         rfl
       · have := hsep (Sum.inr m) (Finset.inr_mem_disjSum.mpr hm)
-        simp only [t, t', Sum.elim_inr, LinearMap.baseChange_tmul] at this
+        simp only [t, t', LinearMap.baseChange_tmul] at this
         rw [LinearMap.comp_apply, LinearMap.comp_apply, coe_pushEquiv, coe_pushEquiv, LinearMap.baseChange_tmul,
           push_tmul, one_smul, push_tmul, one_smul, ← rTensor_baseChange]
         exact this

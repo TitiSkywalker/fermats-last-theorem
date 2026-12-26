@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Bialgebra_counit_comp_algEquiv_of_comul_compat
 
 open scoped TensorProduct
@@ -27,14 +33,14 @@ theorem solution
       intro z
       induction z using TensorProduct.induction_on with
       | zero => simp
-      | tmul r b => simp [TensorProduct.lid_tmul, map_smul]
-      | add u v hu hv => simp [map_add, hu, hv]
+      | tmul r b => simp [map_smul]
+      | add u v hu hv => simp [hu, hv]
     rw [hnat]
     have hcomp2 : φ.toLinearMap.lTensor K ∘ₗ η.rTensor B₁
         = (Coalgebra.counit (R := K) (A := B₂)).rTensor B₂
           ∘ₗ _root_.TensorProduct.map φ.toLinearMap φ.toLinearMap := by
       ext a b
-      simp [η, TensorProduct.map_tmul, LinearMap.rTensor_tmul, LinearMap.lTensor_tmul]
+      simp [η, LinearMap.rTensor_tmul, LinearMap.lTensor_tmul]
     rw [show φ.toLinearMap.lTensor K (η.rTensor B₁ (Coalgebra.comul y))
           = (Coalgebra.counit (R := K) (A := B₂)).rTensor B₂
               ((_root_.TensorProduct.map φ.toLinearMap φ.toLinearMap) (Coalgebra.comul y)) from
@@ -44,7 +50,7 @@ theorem solution
     have hax' := congrFun (congrArg DFunLike.coe hax) (φ y)
     simp only [LinearMap.comp_apply] at hax'
     rw [hax']
-    simp [TensorProduct.lid_tmul]
+    simp
 
   have A' : Coalgebra.counit (R := K)
       ((TensorProduct.lid K B₁) ((η.rTensor B₁) (Coalgebra.comul (R := K) x)))
@@ -58,12 +64,12 @@ theorem solution
       intro z
       induction z using TensorProduct.induction_on with
       | zero => simp
-      | tmul r b => simp [TensorProduct.lid_tmul, map_smul]
+      | tmul r b => simp [TensorProduct.lid_tmul]
       | add u v hu hv => simp [map_add, hu, hv]
     rw [hnat2]
     have hswap : (Coalgebra.counit (R := K) (A := B₁)).lTensor K ∘ₗ η.rTensor B₁
         = η.rTensor K ∘ₗ (Coalgebra.counit (R := K) (A := B₁)).lTensor B₁ := by
-      ext a b; simp [LinearMap.lTensor_tmul, LinearMap.rTensor_tmul]
+      ext a b; simp [LinearMap.lTensor_tmul]
     rw [show (Coalgebra.counit (R := K) (A := B₁)).lTensor K (η.rTensor B₁ (Coalgebra.comul x))
           = η.rTensor K ((Coalgebra.counit (R := K) (A := B₁)).lTensor B₁ (Coalgebra.comul x)) from
         congrFun (congrArg DFunLike.coe hswap) _]
@@ -71,5 +77,5 @@ theorem solution
     have hax1' := congrFun (congrArg DFunLike.coe hax1) x
     simp only [LinearMap.comp_apply] at hax1'
     rw [hax1']
-    simp [LinearMap.rTensor_tmul, TensorProduct.lid_tmul]
+    simp [TensorProduct.lid_tmul]
   rw [← hG_eq]; exact A'

@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_PolarisationPicZero
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_PolarisationPicZero
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_inPicZero_tensorUnit
 
 set_option autoImplicit false

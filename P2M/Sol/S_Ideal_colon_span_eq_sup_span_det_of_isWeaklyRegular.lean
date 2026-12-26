@@ -1,33 +1,21 @@
-import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
-import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-import Mathlib.Algebra.Category.ModuleCat.Abelian
-import Mathlib.Order.Hom.Basic
-import Mathlib.RingTheory.Ideal.Span
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.Data.Finset.Preimage
-import Mathlib.Data.Sum.Order
-import Mathlib.Algebra.Homology.HomologySequence
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
-import Mathlib.LinearAlgebra.ExteriorPower.Basis
-import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.RingTheory.Ideal.Colon
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Algebra.FiveLemma
-import Mathlib.Order.Hom.Set
+module
+public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.RingTheory.Ideal.Span
+public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.Algebra.Homology.HomologySequence
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
+public import Mathlib.LinearAlgebra.ExteriorPower.Basis
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import Mathlib.Algebra.FiveLemma
 
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.Algebra.Module.Pi
-import Mathlib.Algebra.Module.Submodule.Ker
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.RingTheory.Ideal.Defs
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Tactic.Ring
-import P2M.Util
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular
 
 open Finset
@@ -228,7 +216,7 @@ theorem map_kerEquivZ_range (p : ℕ) :
       (B x M p).comap (Z x M p).subtype := by
   ext z
   simp only [Submodule.mem_map, LinearMap.mem_range, Submodule.mem_comap, Submodule.subtype_apply,
-    B, exists_exists_eq_and]
+    exists_exists_eq_and]
   constructor
   · rintro ⟨m, rfl⟩
     exact ⟨(X₁toC x M m).1, (X₁toC x M m).2, rfl⟩
@@ -1850,7 +1838,7 @@ theorem peel_mapH_bijective_step (hIH : ∀ q, Function.Bijective ((peel y (shor
         ((coneMap (concat y (shorten x e)) (x (e (top I' U))) M (peel y (shorten x e) M) (U := U)).toHMap.comp
           ((castHMap M (concat_comp_liftIso y x e)).comp
             (reindex M (liftIso J e) (concat y x)).toHMap))).toLinearMap := by
-    simp only [HMap.comp_toLinearMap, ChainMap.toHMap_toLinearMap, castHMap_toLinearMap, LinearMap.id_comp]
+    simp only [HMap.comp_toLinearMap, ChainMap.toHMap_toLinearMap, castHMap_toLinearMap]
     exact LinearMap.ext fun m => reindexLin_peel y x M e m
   have hH := HMap.mapH_congr key p
   simp only [HMap.mapH_comp] at hH
@@ -1998,7 +1986,7 @@ theorem peelTop_bijective (hy : ∀ p, 0 < p → Subsingleton (H y M p)) (p : �
         ((castHMap_bijective M _ p).comp
           ((reindex_mapH_bijective M _ _ p).comp (reverseH M (concat x y) p).symm.bijective)))
   have key : (peelTop x y M).toHMap.toLinearMap = big.toLinearMap := by
-    simp only [big, HMap.comp_toLinearMap, ChainMap.toHMap_toLinearMap, castHMap_toLinearMap, LinearMap.id_comp]
+    simp only [HMap.comp_toLinearMap, ChainMap.toHMap_toLinearMap, castHMap_toLinearMap, LinearMap.id_comp]
     exact LinearMap.ext fun m => peelTop_eq_reverse x y M m
   show Function.Bijective ((peelTop x y M).toHMap.mapH p)
   rw [HMap.mapH_congr key p]
@@ -2122,7 +2110,7 @@ theorem card_filter_lt_ofFinEmbEquiv_symm (s : Set.powersetCard I n) (k : Fin n)
   rw [hS, Finset.filter_map, Finset.card_map]
   have : (Finset.univ.filter ((· < ofFinEmbEquiv.symm s k) ∘ (ofFinEmbEquiv.symm s).toEmbedding)) =
       Finset.Iio k := by
-    ext j; simp [(ofFinEmbEquiv.symm s).lt_iff_lt]
+    ext j; simp
   rw [this, Fin.card_Iio]
 
 theorem koszulD_basis (b : Module.Basis I R M) (d : Module.Dual R M) (s : Set.powersetCard I (n + 1)) :
@@ -2426,7 +2414,7 @@ theorem subsingleton_H_of_isWeaklyRegular_of_step
     (hreg : RingTheory.Sequence.IsWeaklyRegular M rs) (hrs : ∀ r ∈ rs, r ∈ Ideal.span (Set.range x))
     (p : ℕ) (hp : Fintype.card I < p + rs.length) : Subsingleton (H x M p) := by
   induction rs generalizing M p with
-  | nil => exact subsingleton_H_of_card_lt x M (by simpa using hp)
+  | nil => exact subsingleton_H_of_card_lt x M (hp)
   | cons r rs ih =>
     rw [RingTheory.Sequence.isWeaklyRegular_cons_iff] at hreg
     refine step M r (hrs r List.mem_cons_self) hreg.1 p

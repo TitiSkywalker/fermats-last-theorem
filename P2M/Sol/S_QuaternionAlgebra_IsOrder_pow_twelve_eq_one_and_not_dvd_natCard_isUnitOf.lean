@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Theorems.Thm_QuaternionAlgebra_IsOrder_finite_isUnitOf_and_nrd_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_finite_isUnitOf_and_nrd_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_pow_twelve_eq_one_and_not_dvd_natCard_isUnitOf
 
 set_option autoImplicit false
@@ -158,9 +163,9 @@ theorem trd_mem_range_int_or {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder 
     refine ⟨-(g'.coeff 1), ?_⟩
     have hc := congrArg (fun f : ℚ[X] => f.coeff 1) hg'
     simp only [coeff_map] at hc
-    have hq1 : q.coeff 1 = -t := by rw [hqdef]; simp [coeff_X_pow, coeff_C, coeff_one]
+    have hq1 : q.coeff 1 = -t := by rw [hqdef]; simp [coeff_C, coeff_one]
     rw [hq1] at hc
-    have hc' : ((g'.coeff 1 : ℤ) : ℚ) = -t := by simpa using hc
+    have hc' : ((g'.coeff 1 : ℤ) : ℚ) = -t := hc
     rw [Int.cast_neg, hc', neg_neg]
   ·
     right
@@ -198,7 +203,7 @@ theorem pow_twelve_eq_one (ha : a < 0) (hb : b < 0) {Λ : Submodule ℤ ℍ[ℚ,
   rcases trd_mem_range_int_or hΛ hu.1 hn with ⟨m, hm⟩ | h1 | h1
   ·
     have hre : u.re ^ 2 ≤ 1 := hn ▸ re_sq_le_nrd ha hb u
-    have ht2 : (trd u) ^ 2 ≤ 4 := by rw [show trd u = 2 * u.re from rfl]; nlinarith
+    have ht2 : (trd u) ^ 2 ≤ 4 := by rw [show trd u = 2 * u.re from rfl]; linarith
     rw [hm] at ht2 hq
     have hm2 : m ^ 2 ≤ 4 := by exact_mod_cast ht2
     have hmle : m ≤ 2 := by nlinarith

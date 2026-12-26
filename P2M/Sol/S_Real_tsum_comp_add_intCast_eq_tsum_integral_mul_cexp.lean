@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Real_tsum_comp_add_intCast_eq_tsum_integral_mul_cexp
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ def ιZ (n : d → ℤ) : d → ℝ := fun i => (n i : ℝ)
 @[scoped simp] lemma ιZ_apply (n : d → ℤ) (i : d) : ιZ n i = (n i : ℝ) := rfl
 
 lemma ιZ_add (m n : d → ℤ) : ιZ (m + n) = ιZ m + ιZ n := by
-  funext i; simp [ιZ]
+  funext i; simp
 
 def proj (y : d → ℝ) : UnitAddTorus d := fun i => ((y i : ℝ) : UnitAddCircle)
 
@@ -49,7 +55,7 @@ lemma echN_add_ιZ (m n : d → ℤ) (y : d → ℝ) : echN m (y + ιZ n) = echN
     push_cast
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
-    simp [ιZ, mul_add]
+    simp [mul_add]
   rw [hsum]
   have h2 : -(2 * (Real.pi : ℂ) * Complex.I * (((∑ i, (m i : ℝ) * y i) + ((∑ i, m i * n i : ℤ) : ℝ) : ℝ) : ℂ)) =
       -(2 * (Real.pi : ℂ) * Complex.I * (((∑ i, (m i : ℝ) * y i : ℝ)) : ℂ)) +
@@ -58,7 +64,7 @@ lemma echN_add_ιZ (m n : d → ℤ) (y : d → ℝ) : echN m (y + ιZ n) = echN
   rw [h2, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
 
 lemma mFourier_proj (m : d → ℤ) (y : d → ℝ) : UnitAddTorus.mFourier m (proj y) = ech m y := by
-  simp only [UnitAddTorus.mFourier, proj, ContinuousMap.coe_mk, fourier_coe_apply, ech]
+  simp only [UnitAddTorus.mFourier, proj, ContinuousMap.coe_mk, fourier_coe_apply]
   rw [← Complex.exp_sum]
   congr 1
   push_cast
@@ -80,7 +86,7 @@ lemma cubeI_eq_pi (n : d → ℤ) : cubeI n = Set.pi Set.univ (fun i => Ioc (n i
   ext y; simp [cubeI]
 
 lemma mem_cubeI_iff (n : d → ℤ) (y : d → ℝ) : y ∈ cubeI n ↔ ∀ i, ⌈y i⌉ = n i + 1 := by
-  simp only [cubeI, mem_setOf_eq, mem_Ioc, Int.ceil_eq_iff]
+  simp only [mem_setOf_eq, mem_Ioc, Int.ceil_eq_iff]
   refine forall_congr' fun i => ?_
   push_cast
   constructor <;> intro h <;> constructor <;> linarith [h.1, h.2]
@@ -104,11 +110,11 @@ lemma iUnion_cubeI : (⋃ n : d → ℤ, cubeI n) = Set.univ := by
 
 lemma volume_cubeI (n : d → ℤ) : volume (cubeI n) = 1 := by
   rw [cubeI_eq_pi, volume_pi, Measure.pi_pi]
-  simp [Real.volume_Ioc]
+  simp
 
 lemma preimage_cubeI (n : d → ℤ) : (fun y : d → ℝ => y + ιZ n) ⁻¹' cubeI n = cubeI 0 := by
   ext y
-  simp only [mem_preimage, cubeI, mem_setOf_eq, Pi.add_apply, ιZ_apply, mem_Ioc, Pi.zero_apply, Int.cast_zero,
+  simp only [mem_preimage, cubeI, mem_setOf_eq, Pi.add_apply, ιZ_apply, Pi.zero_apply, Int.cast_zero,
     zero_add]
   refine forall_congr' fun i => ?_
   constructor <;> intro h <;> constructor <;> linarith [h.1, h.2]
@@ -163,10 +169,10 @@ theorem main (f : C(d → ℝ, ℂ))
     with hK
   have hC0K : cubeI (0 : d → ℤ) ⊆ (K : Set (d → ℝ)) := by
     intro y hy
-    simp only [hK, Compacts.coe_mk, mem_univ_pi, mem_Icc]
+    simp only [hK, Compacts.coe_mk, mem_univ_pi]
     intro i
     have := hy i
-    simp only [Pi.zero_apply, Int.cast_zero, zero_add, mem_Ioc] at this
+    simp only [Pi.zero_apply, Int.cast_zero, zero_add] at this
     exact ⟨this.1.le, this.2⟩
   have hT_apply : ∀ (n : d → ℤ) (z : d → ℝ), T n z = f (z + ιZ n) := fun n z => rfl
 
@@ -257,7 +263,7 @@ theorem main (f : C(d → ℝ, ℂ))
     show G (proj x) = _
     rw [hGπ, hF₀_apply]
   rw [hGx] at hS
-  simp only [hcoef, mFourier_proj, smul_eq_mul] at hS
+  simp only [hcoef, mFourier_proj] at hS
   exact hS.tsum_eq.symm
 
 end PoissonPiSol

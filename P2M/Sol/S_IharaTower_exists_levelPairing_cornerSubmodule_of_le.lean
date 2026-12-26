@@ -1,6 +1,12 @@
-import Definitions.Def_HeckeModule_IharaRungDatum
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import P2M.Util
+module
+public import Definitions.Def_HeckeModule_IharaRungDatum
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaTower_exists_levelPairing_cornerSubmodule_of_le
 
 set_option autoImplicit false

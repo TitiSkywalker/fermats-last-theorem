@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -221,7 +227,7 @@ theorem kernelIntegralCLM_indicatorConst_prod {A : Set α} {B : Set β} (hA : Me
       A.indicator (fun _ => c) x * B.indicator (fun y => f y) y := by
     intro y
     by_cases hxA : x ∈ A <;> by_cases hyB : y ∈ B <;>
-      simp [Set.mem_prod, hxA, hyB]
+      simp [hxA, hyB]
   simp only [step2]
   rw [integral_const_mul, integral_indicator hB]
   rw [Pi.smul_apply, hAx]
@@ -401,7 +407,7 @@ theorem indicatorConst_mem_compactKernels {S : Set (α × β)} (hS : MeasurableS
     · exact ⟨{Set.univ ×ˢ Set.univ}, Set.countable_singleton _,
         by rintro _ rfl; exact ⟨Set.univ, MeasurableSet.univ, Set.univ,
           MeasurableSet.univ, rfl⟩, by simp⟩
-    · simp [ENNReal.inv_pos, ENNReal.natCast_ne_top]
+    · simp [ENNReal.natCast_ne_top]
   choose T hTmem hTlt using happrox
   have hTmeas : ∀ n, MeasurableSet (T n) := by
     intro n

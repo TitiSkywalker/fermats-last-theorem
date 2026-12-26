@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rat_exists_sq_eq_adicCompletion_of_isSquare_zmod_of_odd
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem exists_sq_eq_padicInt (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2) (u :
   have hF' : ∀ a : ℤ_[p], F.derivative.aeval a = 2 * a := by
     intro a
     have hd : F.derivative = C (2 : ℤ) * X := by
-      simp only [F, derivative_sub, derivative_X_pow, derivative_C, sub_zero, Nat.cast_ofNat, pow_one]
+      simp only [F, derivative_sub, derivative_X_pow, derivative_C, sub_zero, pow_one]
       norm_num
     rw [hd, map_mul, aeval_C, aeval_X, eq_intCast]
     push_cast

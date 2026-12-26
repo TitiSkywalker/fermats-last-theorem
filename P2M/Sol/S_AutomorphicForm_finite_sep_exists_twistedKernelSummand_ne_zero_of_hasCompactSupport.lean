@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_LT_TwistedNorm_sigmaConjClasses_mk_eq_of_normClassMap_eq_mk_of_mem_ellipticCell
-import Theorems.Thm_LT_TwistedNorm_sigmaConjClasses_mk_eq_of_normClassMap_eq_mk_of_mem_centralCell
-import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
-import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_LT_TwistedNorm_sigmaConjClasses_mk_eq_of_normClassMap_eq_mk_of_mem_ellipticCell
+public import Theorems.Thm_LT_TwistedNorm_sigmaConjClasses_mk_eq_of_normClassMap_eq_mk_of_mem_centralCell
+public import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
+public import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_finite_sep_exists_twistedKernelSummand_ne_zero_of_hasCompactSupport
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero
@@ -160,7 +165,7 @@ theorem scalar_mul_mem_cells {γ : GL (Fin 2) F} (a : Fˣ)
     intro b hb
     apply hγ (b / a)
     rw [Polynomial.IsRoot, Matrix.charpoly_fin_two] at hb ⊢
-    simp only [Matrix.smul_apply, smul_eq_mul, Matrix.trace_fin_two, Matrix.det_fin_two,
+    simp only [Matrix.smul_apply, Matrix.trace_fin_two, Matrix.det_fin_two,
       Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X,
       Polynomial.eval_mul, Polynomial.eval_C] at hb ⊢
     have ha : (a : F) ≠ 0 := a.ne_zero
@@ -361,7 +366,7 @@ theorem ideleNorm_unitsMap_act (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L)
     rw [hmap]
     congr 1
     ext a
-    simp only [Set.mem_preimage, Set.mem_image]
+    simp only [Set.mem_preimage]
     constructor
     · rintro ⟨b, hb, rfl⟩
       rwa [θ.symm_apply_apply]
@@ -417,7 +422,7 @@ theorem mul_cs_left (g y : AutomorphicForm.AdelicGL2 (𝓞 L) L) (w : (AdeleRing
 theorem globalPoints_sc (u : Lˣ) :
     AutomorphicForm.globalPoints (𝓞 L) L (sc u) = AutomorphicForm.centralScalar (𝓞 L) L (princ L u) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [AutomorphicForm.globalPoints, AutomorphicForm.centralScalar,
+  simp only [AutomorphicForm.centralScalar,
     Matrix.GeneralLinearGroup.map_apply]
   change algebraMap L (AdeleRing (𝓞 L) L) (Matrix.scalar (Fin 2) (u : L) i j) =
     Matrix.scalar (Fin 2) (algebraMap L (AdeleRing (𝓞 L) L) (u : L)) i j
@@ -430,7 +435,7 @@ theorem sigmaAdelicAct_centralScalar (z : (AdeleRing (𝓞 L) L)ˣ) :
     AutomorphicForm.sigmaAdelicAct K L D σ (AutomorphicForm.centralScalar (𝓞 L) L z) =
       AutomorphicForm.centralScalar (𝓞 L) L (actU K L D σ z) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [AutomorphicForm.sigmaAdelicAct, AutomorphicForm.centralScalar,
+  simp only [AutomorphicForm.centralScalar,
     Matrix.GeneralLinearGroup.map_apply]
   change ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom)
       (Matrix.scalar (Fin 2) (z : AdeleRing (𝓞 L) L) i j) =
@@ -457,7 +462,7 @@ theorem continuous_centralScalar :
     refine continuous_matrix fun i j => ?_
     by_cases hij : i = j
     · subst hij; simpa [Matrix.scalar_apply] using continuous_id'
-    · simpa [Matrix.scalar_apply, hij] using continuous_const
+    · simpa [hij] using continuous_const
   exact Continuous.units_map _ hsc
 
 theorem det_sigmaAdelicAct (y : AutomorphicForm.AdelicGL2 (𝓞 L) L) :

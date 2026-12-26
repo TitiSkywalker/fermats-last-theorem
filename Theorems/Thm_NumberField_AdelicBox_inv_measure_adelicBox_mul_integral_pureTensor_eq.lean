@@ -1,7 +1,13 @@
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicBox_inv_measure_adelicBox_mul_integral_pureTensor_eq
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicBox_inv_measure_adelicBox_mul_integral_pureTensor_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instCountableOfNumberField_definitions
 
 set_option autoImplicit false

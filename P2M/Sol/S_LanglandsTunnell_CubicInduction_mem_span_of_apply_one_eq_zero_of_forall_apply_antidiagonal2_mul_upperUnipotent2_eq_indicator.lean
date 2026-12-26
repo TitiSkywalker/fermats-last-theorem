@@ -1,9 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_mem_span_of_apply_one_eq_zero_of_forall_apply_antidiagonal2_mul_upperUnipotent2_eq_indicator
 
@@ -179,14 +182,14 @@ theorem lowerUnipotent2_zero : lowerUnipotent2 v 0 = 1 := by
 theorem continuous_lowerUnipotent2 : Continuous (lowerUnipotent2 v) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [lowerUnipotent2] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [lowerUnipotent2] <;> fun_prop
 
 theorem continuous_upperUnipotent2 : Continuous (upperUnipotent2 v) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent2] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [upperUnipotent2] <;> fun_prop
 
@@ -201,9 +204,9 @@ theorem antidiagonal2_mul_upperUnipotent2_eq {x : Fv v} (hx : x ≠ 0) :
       upperUnipotent2 v x⁻¹ * diagonal2 v ![Units.mk0 (-x⁻¹) (neg_ne_zero.2 (inv_ne_zero hx)), Units.mk0 x hx] *
         lowerUnipotent2 v x⁻¹ := by
   apply Units.ext
-  simp only [Units.val_mul, lowerUnipotent2_coe, upperUnipotent2_coe, diagonal2_coe', antidiagonal2_coe]
+  simp only [Units.val_mul, upperUnipotent2_coe, diagonal2_coe', antidiagonal2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp <;> ring
 
 theorem eq_of_corner_eq_zero (g : G2 v) (hc : (g : Matrix (Fin 2) (Fin 2) (Fv v)) 1 0 = 0) :
     ∃ (y : Fv v) (a : Fin 2 → (Fv v)ˣ), g = upperUnipotent2 v y * diagonal2 v a := by
@@ -216,9 +219,9 @@ theorem eq_of_corner_eq_zero (g : G2 v) (hc : (g : Matrix (Fin 2) (Fin 2) (Fv v)
   refine ⟨(g : Matrix (Fin 2) (Fin 2) (Fv v)) 0 1 / (g : Matrix (Fin 2) (Fin 2) (Fv v)) 1 1,
     ![Units.mk0 _ h00, Units.mk0 _ h11], ?_⟩
   apply Units.ext
-  simp only [Units.val_mul, upperUnipotent2_coe, diagonal2_coe']
+  simp only [Units.val_mul, diagonal2_coe']
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hc] <;> field_simp
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hc] <;> field_simp
 
 theorem eq_of_corner_ne_zero (g : G2 v) (hc : (g : Matrix (Fin 2) (Fin 2) (Fv v)) 1 0 ≠ 0) :
     ∃ (y : Fv v) (a : Fin 2 → (Fv v)ˣ) (x : Fv v),
@@ -234,7 +237,7 @@ theorem eq_of_corner_ne_zero (g : G2 v) (hc : (g : Matrix (Fin 2) (Fin 2) (Fv v)
   simp only [Units.val_mul, upperUnipotent2_coe, diagonal2_coe', antidiagonal2_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two] <;> field_simp <;> ring
+    simp [Matrix.mul_apply, Matrix.det_fin_two] <;> field_simp <;> ring
 
 variable {v}
 variable (θ : Fin 2 → ((Fv v)ˣ →* ℂˣ))

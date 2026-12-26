@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_transitions_any_pair
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_transitions_any_pair
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import P2M.Util
-import P2M.Sol.S_ResidualGaloisRep_exists_taylorWilesPrime_notMem_of_isAbsolutelyIrreducible
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import P2M.Util
+public import P2M.Sol.S_ResidualGaloisRep_exists_taylorWilesPrime_notMem_of_isAbsolutelyIrreducible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec TaylorWiles.CyclotomicLevelStructure.mk.sizeOf_spec TaylorWiles.CyclotomicLevelStructure.mk.injEq ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq
 

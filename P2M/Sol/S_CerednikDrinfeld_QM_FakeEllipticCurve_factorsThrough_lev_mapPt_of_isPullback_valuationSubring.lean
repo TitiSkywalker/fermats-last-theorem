@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
-import Theorems.Thm_AlgebraicGeometry_existsUnique_comp_eq_of_isClosedImmersion_of_flat_of_genericFibre_comp_eq
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
+public import Theorems.Thm_AlgebraicGeometry_existsUnique_comp_eq_of_isClosedImmersion_of_flat_of_genericFibre_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_mapPt_of_isPullback_valuationSubring
 
 set_option autoImplicit false

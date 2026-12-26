@@ -1,7 +1,12 @@
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
-import P2M.Util
+module
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Mathlib.RingTheory.Int.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_heckeOperatorHom_commute
 
 set_option autoImplicit false
@@ -281,7 +286,7 @@ theorem heckeConjMat_heckeConjMat {g : Matrix (Fin 2) (Fin 2) ℤ}
   obtain ⟨k, hk⟩ := hg
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [heckeConjMat, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [heckeConjMat, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.of_apply, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one,
       Fin.isValue, Nat.cast_mul]
   · rw [hk, mul_assoc, Int.mul_ediv_cancel_left _ hℓ, Int.mul_ediv_cancel_left _ hℓ',
@@ -382,7 +387,7 @@ private theorem heckeConj_inv_mul_apply (h : heckeUpper N ℓ) (γ : Gamma0 N) :
   rw [h1]
   simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv,
     Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
-    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.empty_val', Matrix.cons_val_fin_one, coe_heckeConjSL, heckeConjMat_apply_one_one,
     heckeConjMat_apply_zero_one]
   ring

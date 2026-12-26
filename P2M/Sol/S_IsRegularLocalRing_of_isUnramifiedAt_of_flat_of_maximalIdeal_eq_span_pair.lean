@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_of_ringKrullDim_le_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsRegularLocalRing_isDomain
+public import Theorems.Thm_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_of_ringKrullDim_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_of_isUnramifiedAt_of_flat_of_maximalIdeal_eq_span_pair
 
 set_option autoImplicit false
@@ -62,7 +67,7 @@ theorem solution
     rw [hdim] at this; exact absurd this (by decide)
 
   haveI hlocz : IsLocalization.AtPrime O' (maximalIdeal O') :=
-    IsLocalization.of_le_isUnit (fun x hx => by simp [mem_nonunits_iff] at hx; exact hx)
+    IsLocalization.of_le_isUnit (fun x hx => by simp at hx; exact hx)
   haveI : Algebra.FormallyUnramified O O' := by
     have hU : Algebra.FormallyUnramified O (Localization.AtPrime (maximalIdeal O')) :=
       ‹Algebra.IsUnramifiedAt O (maximalIdeal O')›
@@ -122,7 +127,7 @@ theorem solution
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective b
     have h1 : Ideal.Quotient.mk J (ϖ * a) = Ideal.Quotient.mk J (ϖ * b) := by
-      simpa [Algebra.smul_def, Ideal.Quotient.algebraMap_eq] using hab
+      simpa [Algebra.smul_def] using hab
     have h2 := congrArg eD h1
     rw [heD, heD, map_mul, map_mul] at h2
     have h3 : π a = π b := mul_left_cancel₀ hπϖ h2
@@ -142,7 +147,7 @@ theorem solution
   have hϖreg : Ideal.Quotient.mk I (φ ϖ) ∈ nonZeroDivisors (O' ⧸ I) := by
     apply L1BP3.toNZD
     intro a b hab
-    exact hregQ (by simpa [Algebra.smul_def, Ideal.Quotient.algebraMap_eq, smul_eq_mul] using hab)
+    exact hregQ (by simpa [Algebra.smul_def, smul_eq_mul] using hab)
 
   have hϖne : Ideal.span {Ideal.Quotient.mk I (φ ϖ)} ≠ (⊤ : Ideal (O' ⧸ I)) := by
     intro htop

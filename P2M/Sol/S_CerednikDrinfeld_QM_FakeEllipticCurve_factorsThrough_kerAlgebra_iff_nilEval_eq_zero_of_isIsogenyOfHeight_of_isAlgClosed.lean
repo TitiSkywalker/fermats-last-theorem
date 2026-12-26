@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
-import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_QMIsogeny
+public import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_kerAlgebra_iff_nilEval_eq_zero_of_isIsogenyOfHeight_of_isAlgClosed
 
 set_option autoImplicit false
@@ -201,7 +206,7 @@ theorem solution
           (fa.comp (Ideal.Quotient.mkₐ k (Ideal.span (Set.range γ)))).comp (MvPolynomial.coeToMvPowerSeries.algHom k) := by
         apply MvPolynomial.algHom_ext
         intro j
-        simp [fa, hs', MvPolynomial.coeToMvPowerSeries.algHom_apply]
+        simp [fa, hs']
       exact congrFun (congrArg DFunLike.coe this) q
     obtain ⟨q₀, q₁, hq⟩ := exists_sub_trunc'_eq (γ i) n
     have hγmk : Ideal.Quotient.mk (Ideal.span (Set.range γ)) (γ i) = 0 :=

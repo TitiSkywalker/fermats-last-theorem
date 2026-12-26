@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_WeakNeronModel
-import Definitions.Def_NeronModelInfra_SmoothnessDefect
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_WeakNeronModel
+public import Definitions.Def_NeronModelInfra_SmoothnessDefect
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_isSmoothAt_and_mem_freeLocus_basicOpen_of_isSmoothAt_of_mem_freeLocus
 
 set_option autoImplicit false
@@ -141,7 +147,7 @@ theorem algebraMap_mem_primeIdealOf_of_mem_maximalIdeal
   rw [PrimeSpectrum.comap_asIdeal, PrimeSpectrum.comap_asIdeal, Ideal.mem_comap, Ideal.mem_comap] at h2
   have happ : (f.appLE ⊤ U le_top).hom = (X.presheaf.map (homOfLE le_top).op).hom.comp f.appTop.hom := by
     have : f.appLE ⊤ U le_top = f.appTop ≫ X.presheaf.map (homOfLE le_top).op := by
-      simp [Scheme.Hom.appLE, Scheme.Hom.appTop]
+      simp [Scheme.Hom.appLE]
     rw [this, CommRingCat.hom_comp]
   rw [happ] at h2
   exact h2

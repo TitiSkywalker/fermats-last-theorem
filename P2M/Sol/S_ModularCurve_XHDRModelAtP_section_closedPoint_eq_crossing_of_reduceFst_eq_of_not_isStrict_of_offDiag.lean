@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_ComponentGroup
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Theorems.Thm_ModularCurve_qExpFrobeniusPlaceModL_bijective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Theorems.Thm_ModularCurve_qExpFrobeniusPlaceModL_bijective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_section_closedPoint_eq_crossing_of_reduceFst_eq_of_not_isStrict_of_offDiag
 attribute [-simp] ModularCurve.baseAut_x1ArithFrobC_apply ModularCurve.coe_qExpCoeffRingAut_apply ModularCurve.qExpCoeffSemilinearAutHom_apply ModularCurve.baseAut_x1x0ArithFrobC_apply ModularCurve.baseAut_qExpArithFrobC_apply ModularCurve.baseAut_qExpCoeffSemilinearAut ModularCurve.toRingAut_qExpCoeffSemilinearAut
 
@@ -154,7 +157,7 @@ theorem solution
   have hc_closed : IsClosed ({c} : Set (fibre (Γ := ΓM M H) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))) := by
     have hr : Set.range uκ.base = {c} := by
       ext z
-      simp only [Set.mem_range, Set.mem_singleton_iff]
+      simp only [Set.mem_singleton_iff]
       constructor
       · rintro ⟨t, rfl⟩
         rw [hc, Subsingleton.elim t (IsLocalRing.closedPoint (ResidueField ↥A))]
@@ -179,7 +182,7 @@ theorem solution
     have hxc : IsClosed ({x} : Set (fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))) := by
       have : ({x} : Set _) = (𝔛.comp A hA ρ hρ i).base ⁻¹' {c} := by
         ext z
-        simp only [Set.mem_singleton_iff, Set.mem_preimage]
+        simp only [Set.mem_singleton_iff]
         constructor
         · rintro rfl; exact hx
         · intro hz; exact (𝔛.comp A hA ρ hρ i).isClosedEmbedding.injective (hz.trans hx.symm)
@@ -188,7 +191,7 @@ theorem solution
     show IsClosed ({(inv (𝔛.efib A hA ρ hρ)).base x} : Set _)
     have : ({(inv (𝔛.efib A hA ρ hρ)).base x} : Set _) = (𝔛.efib A hA ρ hρ).base ⁻¹' {x} := by
       ext z
-      simp only [Set.mem_singleton_iff, Set.mem_preimage]
+      simp only [Set.mem_singleton_iff]
       constructor
       · rintro rfl; exact hinv x
       · intro hz; rw [← hz, hinv']

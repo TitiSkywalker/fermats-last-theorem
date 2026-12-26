@@ -1,7 +1,12 @@
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.Data.ZMod.Basic
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_inertiaCharacter_eq_one_of_cyclotomic_eq_one
+module
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_inertiaCharacter_eq_one_of_cyclotomic_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open IsLocalRing Polynomial

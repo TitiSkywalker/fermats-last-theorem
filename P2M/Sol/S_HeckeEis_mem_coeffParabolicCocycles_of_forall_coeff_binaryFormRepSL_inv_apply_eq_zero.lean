@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Theorems.Thm_HeckeEis_coeff_single_one_eq_eval_of_mem_binaryForm
-import Theorems.Thm_HeckeEis_mem_range_binaryFormRepSL_T_zpow_sub_one
-import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Theorems.Thm_HeckeEis_coeff_single_one_eq_eval_of_mem_binaryForm
+public import Theorems.Thm_HeckeEis_mem_range_binaryFormRepSL_T_zpow_sub_one
+public import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_mem_coeffParabolicCocycles_of_forall_coeff_binaryFormRepSL_inv_apply_eq_zero
 
 set_option autoImplicit false
@@ -72,7 +77,7 @@ omit [Field K] in
 theorem sum_support_eq_of_isHomogeneous {K : Type*} [CommRing K] {φ : MvPolynomial (Fin 2) K} {m : ℕ}
     (hφ : φ.IsHomogeneous m) {d : Fin 2 →₀ ℕ} (hd : d ∈ φ.support) : ∑ i ∈ d.support, d i = m := by
   have h := hφ (MvPolynomial.mem_support_iff.mp hd)
-  simpa [Finsupp.degree, Finsupp.weight, Finsupp.sum, Finsupp.linearCombination, Finsupp.lsum] using h
+  simpa [Finsupp.degree, Finsupp.weight, Finsupp.sum, Finsupp.linearCombination] using h
 
 theorem aeval_neg_X_of_isHomogeneous {φ : MvPolynomial (Fin 2) K} (hφ : φ.IsHomogeneous n) :
     MvPolynomial.aeval (fun j => -X j) φ = (-1 : K) ^ n • φ := by

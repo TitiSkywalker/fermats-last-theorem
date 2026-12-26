@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_IsDrinfeldBasis_exists_isUnit_mul_nthSeries_eq_prod_X_sub_C_originParam
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_reducesToOrigin_linComb_and_originParam_eq_linCombAdic
-import Theorems.Thm_WeierstrassCurve_exists_isUnit_map_residue_nthSeries_eq_mul_X_pow_of_isDrinfeldBasisAdic_zero
-import Theorems.Thm_PowerSeries_card_eq_of_isUnit_mul_eq_prod_X_sub_C_of_map_residue_eq_mul_X_pow
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_IsOriginChartSection_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_IsDrinfeldBasis_exists_isUnit_mul_nthSeries_eq_prod_X_sub_C_originParam
+public import Theorems.Thm_WeierstrassCurve_exists_isUnit_map_residue_nthSeries_eq_mul_X_pow_of_isDrinfeldBasisAdic_zero
+public import Theorems.Thm_PowerSeries_card_eq_of_isUnit_mul_eq_prod_X_sub_C_of_map_residue_eq_mul_X_pow
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_IsOriginChartSection_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_IsDrinfeldBasis_exists_reducesToOrigin_isDrinfeldBasisAdic_of_toPowerSeries_eq_typeZero
 attribute [-instance] WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing MvFormalGroup.End.instMonoid MvFormalGroup.End.instSemiring MvFormalGroup.End.instAddCommMonoid MvFormalGroup.Hom.instZero MvFormalGroup.Hom.instAdd MvFormalGroup.Hom.instAddCommMonoid MvFormalGroup.instIsCommAddMv MvFormalGroup.instIsCommOfFormalGroup
 attribute [-simp] WeierstrassProjModel.kw_lrAdd_substHom_X WeierstrassProjModel.kw_lrSym_substHom_X WeierstrassCurve.DrinfeldGlobal.LevelTransport.mk.injEq WeierstrassCurve.DrinfeldGlobal.LevelTransport.mk.sizeOf_spec FormalGroup.LawIso.mk.sizeOf_spec FormalGroup.LawHom.mk.sizeOf_spec FormalGroup.LawHom.mk.injEq FormalGroup.LawIso.mk.injEq WeierstrassProjModel.kw_lrThird_substHom_X MvFormalGroup.Hom.toPowerSeries_sub MvFormalGroup.linearPartHom_intCast MvFormalGroup.constantCoeff_negSeries MvFormalGroup.toPowerSeries_invHom MvFormalGroup.linearPartHom_neg MvFormalGroup.End.toPowerSeries_sub MvFormalGroup.End.toPowerSeries_neg MvFormalGroup.constantCoeff_invSeries MvFormalGroup.negApprox_zero MvFormalGroup.Hom.toPowerSeries_neg MvFormalGroup.Hom.toPowerSeries_neg' MvFormalGroup.linearPartHom_apply MvFormalGroup.linearPart_zero MvFormalGroup.linearPart_X MvFormalGroup.End.toPowerSeries_mul MvFormalGroup.Hom.toPowerSeries_add MvFormalGroup.End.toPowerSeries_add MvFormalGroup.End.toPowerSeries_one MvFormalGroup.End.toPowerSeries_zero MvFormalGroup.Hom.toPowerSeries_zero MvFormalGroup.linearPartHom_natCast MvFormalGroup.Hom.toPowerSeries_zero' MvFormalGroup.End.toPowerSeries_natCast MvFormalGroup.mk.injEq MvFormalGroup.nthSeries_zero MvFormalGroup.Hom.mk.sizeOf_spec MvFormalGroup.Hom.mk.injEq MvFormalGroup.mk.sizeOf_spec MvFormalGroup.e3_one MvFormalGroup.e3_zero MvFormalGroup.e3_two
@@ -34,11 +38,11 @@ theorem drinfeldDivisorAdic_eq {T : Type} [CommRing T] (F : FormalGroup T) (I : 
 
 theorem linComb_one_zero {T : Type} [CommRing T] {W : WeierstrassCurve.Projective T}
     (G : RelativeGroupLaw T (projModelStrCR W)) (P Q : Section W) : linComb G P Q 1 0 = P := by
-  simp [linComb, RelativeGroupLaw.nsmul_one_apply, RelativeGroupLaw.nsmul_zero, G.mul_one, G.one_mul]
+  simp [linComb, RelativeGroupLaw.nsmul_zero, G.mul_one, G.one_mul]
 
 theorem linComb_zero_one {T : Type} [CommRing T] {W : WeierstrassCurve.Projective T}
     (G : RelativeGroupLaw T (projModelStrCR W)) (P Q : Section W) : linComb G P Q 0 1 = Q := by
-  simp [linComb, RelativeGroupLaw.nsmul_one_apply, RelativeGroupLaw.nsmul_zero, G.one_mul, G.mul_one]
+  simp [linComb, RelativeGroupLaw.nsmul_one_apply, RelativeGroupLaw.nsmul_zero, G.one_mul]
 
 end BridgeAux
 
@@ -92,8 +96,8 @@ theorem solution
   have hall : ∀ ab ∈ (Finset.range q ×ˢ Finset.range q), ReducesToOrigin (linComb G P Q ab.1 ab.2) (χ ab) (maximalIdeal T) := by
     intro ab hab; exact hχ ab (hSeq ▸ hab)
 
-  have h10 : ((1, 0) : ℕ × ℕ) ∈ (Finset.range q ×ˢ Finset.range q) := by simp [Finset.mem_product]; omega
-  have h01 : ((0, 1) : ℕ × ℕ) ∈ (Finset.range q ×ˢ Finset.range q) := by simp [Finset.mem_product]; omega
+  have h10 : ((1, 0) : ℕ × ℕ) ∈ (Finset.range q ×ˢ Finset.range q) := by simp; omega
+  have h01 : ((0, 1) : ℕ × ℕ) ∈ (Finset.range q ×ˢ Finset.range q) := by simp; omega
   have hP : ReducesToOrigin P (χ (1, 0)) (maximalIdeal T) := by
     have := hall (1, 0) h10; rwa [linComb_one_zero] at this
   have hQ : ReducesToOrigin Q (χ (0, 1)) (maximalIdeal T) := by

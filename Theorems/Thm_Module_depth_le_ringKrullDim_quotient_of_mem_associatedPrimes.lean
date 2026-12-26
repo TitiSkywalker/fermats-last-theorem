@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Patching_SystemTypes
-import P2M.Util
-import P2M.Sol.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes
+module
+public import Mathlib
+public import Definitions.Def_Patching_SystemTypes
+public import P2M.Util
+public import P2M.Sol.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open IsLocalRing RingTheory
 theorem Module.depth_le_ringKrullDim_quotient_of_mem_associatedPrimes

@@ -1,14 +1,16 @@
-import Definitions.Def_AutomorphicForm_GL2TwistedMonomialFibres
-import Mathlib.RingTheory.Polynomial.Chebyshev
-import Mathlib.Analysis.SpecialFunctions.Arcosh
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2TwistedMonomialFibres
+public import Mathlib.RingTheory.Polynomial.Chebyshev
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Twisted_ellipticFibreTerm_pairing_eq_splitFibreTerm_pairing
 
 set_option autoImplicit false
@@ -24,7 +26,7 @@ private noncomputable def M (ρ m : ℝ) : ℝ := ∫ θ in (0:ℝ)..Real.pi, Re
 private theorem den_pos {ρ : ℝ} (h0 : 0 ≤ ρ) (h1 : ρ < 1) (θ : ℝ) :
     0 < 1 - 2 * ρ * Real.cos θ + ρ ^ 2 := by
   have hc : Real.cos θ ≤ 1 := Real.cos_le_one θ
-  nlinarith [mul_nonneg h0 (sub_nonneg.mpr hc), mul_pos (sub_pos.mpr h1) (sub_pos.mpr h1)]
+  linarith [mul_nonneg h0 (sub_nonneg.mpr hc), mul_pos (sub_pos.mpr h1) (sub_pos.mpr h1)]
 
 private theorem continuous_P {ρ : ℝ} (h0 : 0 ≤ ρ) (h1 : ρ < 1) : Continuous fun θ => P ρ θ := by
   unfold P
@@ -310,7 +312,7 @@ private theorem monomialFactor_zero (T d x : ℝ) : fibreMonomialFactor 0 0 T d 
 
 private theorem arcIntegral_zero (Ψ : ℝ) : fibreArcIntegral 0 0 Ψ = Ψ := by
   unfold fibreArcIntegral
-  simp only [Nat.mul_zero, pow_zero, mul_one, intervalIntegral.integral_const, smul_eq_mul, sub_neg_eq_add]
+  simp only [Nat.mul_zero, pow_zero, mul_one, intervalIntegral.integral_const, smul_eq_mul]
   ring
 
 private theorem splitTerm_zero (T a₁ a₂ : ℝ) : splitFibreTerm 0 0 T a₁ a₂ = (Real.pi : ℂ) := by
@@ -376,7 +378,7 @@ private theorem arcLength_level_self_mul {r : ℝ} (hr : 0 < r) {θ : ℝ} (hθ 
   · have hθ0 : θ = 0 := Real.injOn_cos hθ ⟨le_rfl, Real.pi_pos.le⟩ (by rw [h, Real.cos_zero])
     rw [hθ0, mul_zero, Real.sin_zero, mul_zero]
   · have hcos : Real.cos θ < 1 := lt_of_le_of_ne (Real.cos_le_one θ) h
-    have hpos : 0 < 2 * r - 2 * r * Real.cos θ := by nlinarith [mul_pos hr (sub_pos.mpr hcos)]
+    have hpos : 0 < 2 * r - 2 * r * Real.cos θ := by linarith [mul_pos hr (sub_pos.mpr hcos)]
     unfold ellipticArcLength
     rw [div_self hpos.ne', Real.arccos_one, zero_mul]
 

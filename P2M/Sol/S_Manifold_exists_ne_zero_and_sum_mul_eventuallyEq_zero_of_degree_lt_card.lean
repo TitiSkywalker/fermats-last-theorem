@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Manifold_exists_forall_eventuallyEq_const_of_meromorphicOrderAt_nonneg
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Manifold_exists_forall_eventuallyEq_const_of_meromorphicOrderAt_nonneg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Manifold_exists_ne_zero_and_sum_mul_eventuallyEq_zero_of_degree_lt_card
 
 set_option autoImplicit false
@@ -50,7 +55,7 @@ theorem meromorphicOrderAt_pow_sub (k : ℕ) (c : ℂ) :
     meromorphicOrderAt (fun z : ℂ => (z - c) ^ k) c = (k : ℤ) := by
   refine (meromorphicOrderAt_eq_int_iff (meromorphicAt_pow_sub k c)).2 ⟨1, analyticAt_const,
     one_ne_zero, Eventually.of_forall fun z => ?_⟩
-  simp [zpow_natCast]
+  simp
 
 theorem meromorphicAt_wt (k : ℕ) (hf : MeromorphicAt f c) : MeromorphicAt (wt k c f) c :=
   (meromorphicAt_pow_sub k c).mul hf
@@ -168,7 +173,7 @@ theorem Bdd.smul {ψ : M → ℂ} (a : ℂ) (h : Bdd D ψ) : Bdd D (a • ψ) :=
   by_cases ha : a = 0
   · rw [ha, zero_smul]; exact Bdd.zero x
   have e : rd (a • ψ) x = (fun _ => a) * rd ψ x := by
-    funext z; simp [rd, smul_eq_mul]
+    funext z; simp [rd]
   have hc : MeromorphicAt (fun _ : ℂ => a) (ctr x) := MeromorphicAt.const a _
   refine ⟨by rw [e]; exact hc.mul (h x).1, ?_⟩
   rw [e, meromorphicOrderAt_mul hc (h x).1, meromorphicOrderAt_const, if_neg ha, zero_add]
@@ -262,7 +267,7 @@ theorem base {ι : Type*} [Fintype ι] (ψ : ι → M → ℂ) (hψ : ∀ i, Bdd
           Finset.sum_ite_eq', Finset.mem_univ, if_true]
       rw [this]
       filter_upwards [hC i₁ x, hC i₂ x] with z h₁ h₂
-      simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, h₁, h₂, Pi.zero_apply]
+      simp only [Pi.sub_apply, Pi.smul_apply, h₁, h₂, Pi.zero_apply]
       ring
 
 theorem bound (n : ℕ) : ∀ (D : M →₀ ℕ), degN D = n → ∀ {ι : Type*} [Fintype ι] (ψ : ι → M → ℂ),
@@ -281,7 +286,7 @@ theorem bound (n : ℕ) : ∀ (D : M →₀ ℕ), degN D = n → ∀ {ι : Type*
     obtain ⟨x₀, hx₀⟩ : ∃ x₀, 1 ≤ D x₀ := by
       by_contra hcon
       push Not at hcon
-      have : D = 0 := by ext x; have := hcon x; simpa using Nat.lt_one_iff.1 this
+      have : D = 0 := by ext x; have := hcon x; exact Nat.lt_one_iff.1 this
       rw [this] at hD; simp [degN] at hD
     have hdeg' : degN (D - Finsupp.single x₀ 1) = n := by
       have := degN_sub_single hx₀
@@ -305,7 +310,7 @@ theorem bound (n : ℕ) : ∀ (D : M →₀ ℕ), degN D = n → ∀ {ι : Type*
         have ho : ((-(D x₀ : ℤ) : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt (a • rd (ψ i₀) x₀) (ctr x₀) :=
           (((hψ i₀).smul a) x₀).2
         have e : rd (ψ' i) x₀ = rd (ψ i) x₀ + a • rd (ψ i₀) x₀ := by
-          funext z; simp [ψ', rd, smul_eq_mul, ha]; ring
+          funext z; simp [ψ', rd, smul_eq_mul]; ring
         rw [e, lead_add (hψ i x₀).1 (hψ i x₀).2 hm ho, lead_smul a (hψ i₀ x₀).1 (hψ i₀ x₀).2]
         show lam i + -(lam i / lam i₀) * lam i₀ = 0
         field_simp

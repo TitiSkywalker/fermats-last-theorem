@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_P_eq_pushPt_act_and_isTwist
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_P_eq_pushPt_act_and_isTwist
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_forall_factorsThrough_iff_of_mul_mem
 
 set_option autoImplicit false
@@ -153,7 +158,7 @@ theorem solution
   have hsecP : FakeEllipticCurve.sectionAt P.P k' sk = pushPt (E.act c) (E.act_over c) R₁ := by
     apply Subtype.ext
     show geomPoint k' sk ≫ P.P.1 = (geomPoint k' sk ≫ P₁.P.1) ≫ E.act c
-    rw [hPP]; simp [pushPt, mapPt, Category.assoc]
+    rw [hPP]; simp [pushPt, Category.assoc]
   have hW' : nsmulPt E.L (geomPoint k' sk) (m / ℓ) (FakeEllipticCurve.sectionAt P.P k' sk) = pushPt (E.act c) (E.act_over c) W := by
     rw [hsecP]; simp only [pushPt]
     exact (GLUEaux.map_nsmulPt_of_hom E.L E.L (E.act c) (E.act_over c) (E.act_hom c) _ (m / ℓ) R₁).symm

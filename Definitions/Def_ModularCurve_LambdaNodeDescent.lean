@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LambdaNodeLocalized
-import Definitions.Def_ModularCurve_NodeDescent
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LambdaNodeLocalized
+public import Definitions.Def_ModularCurve_NodeDescent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

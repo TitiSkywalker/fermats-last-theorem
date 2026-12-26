@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import Definitions.Def_AlgebraicCurve_GluedPic0Pushforward
-import Definitions.Def_ModularCurve_CharacterLatticePairings
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
+public import Definitions.Def_AlgebraicCurve_GluedPic0Pushforward
+public import Definitions.Def_ModularCurve_CharacterLatticePairings
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

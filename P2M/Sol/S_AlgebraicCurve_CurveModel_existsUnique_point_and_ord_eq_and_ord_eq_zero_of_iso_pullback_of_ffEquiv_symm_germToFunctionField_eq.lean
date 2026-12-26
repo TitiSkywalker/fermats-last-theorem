@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_existsUnique_point_and_ord_eq_and_ord_eq_zero_of_iso_pullback_of_ffEquiv_symm_germToFunctionField_eq
 
 set_option autoImplicit false
@@ -225,7 +229,7 @@ theorem eq_map_of_le
     intro q
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective q
     induction x using TensorProduct.induction_on with
-    | zero => exact ⟨0, by simp [f]⟩
+    | zero => exact ⟨0, by simp⟩
     | tmul a b =>
       obtain ⟨c, hb⟩ := hκ b
       refine ⟨c • a, ?_⟩
@@ -731,7 +735,7 @@ theorem solution
         obtain ⟨n, u, hgu⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hg0' hϖ
         have hgF : g = ((u : (M₀.pointEquivPlace y₀).toValuationSubring) : F₀) * (ϖ : F₀) ^ n := by
           have := congrArg Subtype.val hgu
-          simpa using this
+          exact this
         have hψne : ∀ x : F₀, x ≠ 0 → ψ x ≠ 0 := fun x hx h => hx ((map_eq_zero ψ).mp h)
         have huF0 : ((u : (M₀.pointEquivPlace y₀).toValuationSubring) : F₀) ≠ 0 := fun h => (u.isUnit.ne_zero) (Subtype.ext h)
         have hϖF0 : (ϖ : F₀) ≠ 0 := fun h => hϖ.ne_zero (Subtype.ext h)

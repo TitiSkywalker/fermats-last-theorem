@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_nonempty_groupCohomology_res_iso_res_range
 
 set_option autoImplicit false
@@ -27,14 +33,14 @@ theorem solution {k G P : Type u} [CommRing k] [Group G] [Group P]
       inv := groupCohomology.cochainsMap (e.symm : f.range →* P) φ
       hom_inv_id := by
         refine HomologicalComplex.hom_ext _ _ fun i => ModuleCat.hom_ext (LinearMap.ext fun x => funext fun h => ?_)
-        simp only [HomologicalComplex.comp_f, HomologicalComplex.id_f, groupCohomology.cochainsMap_f, ModuleCat.hom_comp,
+        simp only [HomologicalComplex.id_f, groupCohomology.cochainsMap_f, ModuleCat.hom_comp,
           ModuleCat.hom_ofHom, ModuleCat.hom_id, LinearMap.comp_apply, LinearMap.id_apply, LinearMap.funLeft_apply,
           LinearMap.compLeft_apply, Function.comp_def]
         change x (fun j => e (e.symm (h j))) = x h
         simp only [MulEquiv.apply_symm_apply]
       inv_hom_id := by
         refine HomologicalComplex.hom_ext _ _ fun i => ModuleCat.hom_ext (LinearMap.ext fun x => funext fun h => ?_)
-        simp only [HomologicalComplex.comp_f, HomologicalComplex.id_f, groupCohomology.cochainsMap_f, ModuleCat.hom_comp,
+        simp only [HomologicalComplex.id_f, groupCohomology.cochainsMap_f, ModuleCat.hom_comp,
           ModuleCat.hom_ofHom, ModuleCat.hom_id, LinearMap.comp_apply, LinearMap.id_apply, LinearMap.funLeft_apply,
           LinearMap.compLeft_apply, Function.comp_def]
         change x (fun j => e.symm (e (h j))) = x h

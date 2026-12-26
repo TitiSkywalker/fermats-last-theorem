@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_LocalLanglands_CartanDecomposition
-import Theorems.Thm_LocalGL2_exists_cartanRel_cartanDiag
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LocalLanglands_CartanDecomposition
+public import Theorems.Thm_LocalGL2_exists_cartanRel_cartanDiag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_eq_mul_diagonal_mul_of_forall_mem_adicCompletionIntegers
 
 set_option autoImplicit false
@@ -176,7 +181,7 @@ theorem adjugate_mem_intMat {M : M₂} (hM : M ∈ intMat v) : M.adjugate ∈ in
   rw [Matrix.adjugate_fin_two]
   intro i j
   fin_cases i <;> fin_cases j
-  · simpa using hM 1 1
+  · exact hM 1 1
   · simpa using neg_mem (hM 0 1)
   · simpa using neg_mem (hM 1 0)
   · simpa using hM 0 0
@@ -231,7 +236,7 @@ theorem valued_det_bounds {Y Yi : M₂} (h1 : Y * Yi = 1) (hY : Y ∈ intMat v) 
     exact eq_inv_of_mul_eq_one_right h'
   rw [hYi, hm, ← WithZero.exp_nsmul, ← WithZero.exp_neg, ← WithZero.exp_add, ← WithZero.exp_zero,
     WithZero.exp_le_exp] at h2
-  simp only [smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat] at h2
+  simp only [nsmul_eq_mul, Nat.cast_ofNat] at h2
   omega
 
 variable {v} in

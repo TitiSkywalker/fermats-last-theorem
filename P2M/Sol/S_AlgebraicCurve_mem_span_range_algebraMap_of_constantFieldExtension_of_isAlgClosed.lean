@@ -1,12 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_Place_exists_comap_algebraMap_eq_of_constantFieldExtension_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_Place_exists_toValuationSubring_eq_comap_ringHom_of_isSeparable
-import Theorems.Thm_AlgebraicCurve_exists_separating_transcendental_of_perfectField
-import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_Place_exists_comap_algebraMap_eq_of_constantFieldExtension_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_mem_span_range_algebraMap_of_constantFieldExtension_of_isAlgClosed
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint
@@ -32,7 +34,7 @@ theorem ord_nonneg_of_mem {f : L} (hf : f ∈ w.toValuationSubring) : 0 ≤ w.or
     exact IsDedekindDomain.HeightOneSpectrum.intValuation_le_one _ _
   have hne := w.adicValuation_ne_zero hf0
   have h2 : WithZero.log (w.adicValuation f) ≤ 0 :=
-    (WithZero.log_le_iff_le_exp hne).2 (by simpa using h1)
+    (WithZero.log_le_iff_le_exp hne).2 (h1)
   simp only [Place.ord]
   omega
 
@@ -87,9 +89,9 @@ theorem ord_algebraMap_add_eq_zero {a : k} (ha : a ≠ 0) {f : L} (hf : 0 < w.or
   have hfmem : f ∈ w.toValuationSubring := mem_of_ord_nonneg w hf.le
   have hX : IsUnit (algebraMap k w.toValuationSubring a) := (IsUnit.mk0 a ha).map _
   have hY : (⟨f, hfmem⟩ : w.toValuationSubring) ∈ IsLocalRing.maximalIdeal w.toValuationSubring :=
-    mem_maximalIdeal_of_ord_pos w (by simpa using hf)
+    mem_maximalIdeal_of_ord_pos w (hf)
   have h := ord_coe_isUnit w (isUnit_add_of_mem_maximalIdeal w hX hY)
-  simpa using h
+  exact h
 
 theorem exists_sub_algebraMap_mem_maximalIdeal [IsAlgClosed k] [IsCurveOver k L]
     (X : w.toValuationSubring) :
@@ -186,7 +188,7 @@ theorem isIntegral_of_forall_mem_valuationSubring {R L : Type*} [CommRing R] [Fi
     obtain ⟨f, hf⟩ := haS
     have haw : (a : L) * w⁻¹ = 1 := by
       have := congrArg Subtype.val ha
-      simpa using this
+      exact this
 
     set n := f.natDegree with hn
     apply hni
@@ -417,9 +419,9 @@ theorem trace_mem [IsAlgClosed K] [IsAlgClosed K'] [IsCurveOver K F] [IsCurveOve
     haveI := hfin; haveI := hsep_j
     obtain ⟨W, hW₀⟩ :=
       Place.exists_toValuationSubring_eq_comap_ringHom_of_isSeparable
-        (K := K') j (RingHom.id F') B (by simpa using hBK) ⟨w, by simpa using hwB⟩
+        (K := K') j (RingHom.id F') B (hBK) ⟨w, hwB⟩
     have hW : W.toValuationSubring = B := by
-      rw [hW₀]; ext g; simp [ValuationSubring.mem_comap]
+      rw [hW₀]; ext g; simp
     have hWnew := hnew W (fun g hg1 hg2 => by rw [hW]; exact hB' g hg1 hg2)
     exact hwB (hW ▸ hw W hWnew)
   have htr : IsIntegral R (Algebra.trace kx' F' w) := Algebra.isIntegral_trace hint

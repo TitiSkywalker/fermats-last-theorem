@@ -1,8 +1,13 @@
-import Definitions.Def_LatticeTreeBaseChange
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Theorems.Thm_LT_LatticeTree_Vertex_isWithin_iff_dist_le
-import Theorems.Thm_LT_LatticeTree_Vertex_isWithin_stdVertex_act_of_isInteger_of_det_eq
-import P2M.Util
+module
+public import Definitions.Def_LatticeTreeBaseChange
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Theorems.Thm_LT_LatticeTree_Vertex_isWithin_iff_dist_le
+public import Theorems.Thm_LT_LatticeTree_Vertex_isWithin_stdVertex_act_of_isInteger_of_det_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_dist_stdVertex_smul_stdVertex_le_of_isInteger_of_det_eq
 
 set_option autoImplicit false

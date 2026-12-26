@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Theorems.Thm_MvPowerSeries_exists_map_padicInt_eq_of_subst_log_eq_of_functionalEquation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Theorems.Thm_MvPowerSeries_exists_map_padicInt_eq_of_subst_log_eq_of_functionalEquation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_CartierModule_exists_baseChange_eq_of_coeff_subst_eq_ghost_of_functionalEquation
 
 set_option autoImplicit false
@@ -189,7 +194,7 @@ theorem hFE_ghost (i : Fin d) (e : ℕ →₀ ℕ) :
       have hcoe : (⇑(MvPolynomial.aeval fun v => MvPolynomial.X v ^ p :
           MvPolynomial (ℕ × Fin d × Fin d) (Padic p) →ₐ[Padic p] MvPolynomial (ℕ × Fin d × Fin d) (Padic p)))
             = ⇑(sigK p d) := rfl
-      simp only [hcoe, ← RingHom.coe_pow] at hr₀
+      simp only [hcoe] at hr₀
 
       rw [← Finset.sum_range_add_sum_Ico _ (show n' + 1 ≤ k + n' + 1 by omega)] at hr₀
       have hr₀' : (p : Krat p d) * c (k + n' + 1) i

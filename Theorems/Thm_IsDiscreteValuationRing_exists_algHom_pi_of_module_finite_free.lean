@@ -1,11 +1,13 @@
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.Algebra.Algebra.Pi
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import P2M.Util
-import P2M.Sol.S_IsDiscreteValuationRing_exists_algHom_pi_of_module_finite_free
+module
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
+public import P2M.Util
+public import P2M.Sol.S_IsDiscreteValuationRing_exists_algHom_pi_of_module_finite_free
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem IsDiscreteValuationRing.exists_algHom_pi_of_module_finite_free
     {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪]

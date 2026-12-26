@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_self_of_wild
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Theorems.Thm_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_self_of_wild
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_apply_eq_one_of_mem_inertiaSubgroupIn_of_wild
 
 set_option autoImplicit false
@@ -99,7 +103,7 @@ theorem range_sub_one_le_of_pow_of_pow {R : Type} [CommRing R] {V : Type} [AddCo
   rintro _ ⟨v, rfl⟩
   have hv : fq (Submodule.Quotient.mk v) = Submodule.Quotient.mk v := by rw [h1, Module.End.one_apply]
   rw [Submodule.mapQ_apply, Submodule.Quotient.eq] at hv
-  simpa using hv
+  exact hv
 
 end GaloisRep.Sol4fb1
 
@@ -123,7 +127,7 @@ theorem solution
     have hv' : ((Ideal.Quotient.mk (maximalIdeal R) 1) ⊗ₜ[R] (ρ.ρ σ v - v) : (R ⧸ maximalIdeal R) ⊗[R] ρ.V) = 0 := hv
     have h := congrArg (TensorProduct.quotTensorEquivQuotSMul ρ.V (maximalIdeal R)) hv'
     rw [LinearEquiv.map_zero, TensorProduct.quotTensorEquivQuotSMul_mk_tmul, one_smul, Submodule.Quotient.mk_eq_zero] at h
-    simpa using h
+    exact h
 
   have hn : ∀ n : ℕ, LinearMap.range (ρ.ρ σ - 1) ≤ (maximalIdeal R) ^ (n + 1) • (⊤ : Submodule R ρ.V) := by
     intro n
@@ -149,7 +153,7 @@ theorem solution
     ·
       intro x hx
       rw [Submodule.mem_comap]
-      exact map_smul_top_le (ρ.ρ σ) _ ⊤ (by simp) ⟨x, hx, rfl⟩ |> fun h => by simpa [Ideal.mul_top] using h
+      exact map_smul_top_le (ρ.ρ σ) _ ⊤ (by simp) ⟨x, hx, rfl⟩ |> fun h => by simpa using h
     · exact Nat.Coprime.pow _ _ ((Nat.coprime_primes hq hp).mpr hqp)
 
   have h0 : ρ.ρ σ - 1 = 0 := eq_zero_of_forall_range_le_pow_smul (ρ.ρ σ - 1) (fun n => by

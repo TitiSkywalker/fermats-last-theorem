@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_NumberField_SIdeleModule
-import P2M.Util
-import P2M.Sol.S_M4aHerbrand_map_prInf_eq_zero_of_pow_smul_eq_zero
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_ArchimedeanIdeleModule
+public import Definitions.Def_NumberField_SIdeleModule
+public import P2M.Util
+public import P2M.Sol.S_M4aHerbrand_map_prInf_eq_zero_of_pow_smul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

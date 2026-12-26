@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_of_isOpen
-import Theorems.Thm_WeierstrassCurve_finrank_zmod_torsionBy_point_eq_two
-import Theorems.Thm_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel_of_isIntegralModelOf
-import Theorems.Thm_WeierstrassCurve_det_galoisRepModuleEnd_frobenius_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_of_isOpen
+public import Theorems.Thm_WeierstrassCurve_finrank_zmod_torsionBy_point_eq_two
+public import Theorems.Thm_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel_of_isIntegralModelOf
+public import Theorems.Thm_WeierstrassCurve_det_galoisRepModuleEnd_frobenius_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_isGoodPrimeFor_not_dvd_apOfModel_sub_of_galoisRepIsIrreducible
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two FrobeniusEndo.linePencil_apply WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two
@@ -94,13 +99,13 @@ lemma matrix_rel_of_fixed (b : Basis (Fin 2) k V) (f : V →ₗ[k] V) {v : V} (h
     refine ⟨b.repr v, ?_, ?_⟩
     · intro h0
       apply hv
-      have : b.repr v = 0 := Finsupp.ext fun i => by simpa using congrFun h0 i
+      have : b.repr v = 0 := Finsupp.ext fun i => congrFun h0 i
       simpa using this
     · rw [LinearMap.toMatrix_mulVec_repr]
       ext i
       simp [hfv]
   rw [map_sub, LinearMap.toMatrix_one, Matrix.det_fin_two] at hd
-  simpa [Matrix.sub_apply, Matrix.one_apply] using hd
+  simpa [Matrix.one_apply] using hd
 
 theorem exists_stable_line (h2 : finrank k V = 2) {G : Type*} [Group G]
     (ρ : G →* Module.End k V) (hfix : ∀ g, ∃ v : V, v ≠ 0 ∧ ρ g v = v) :
@@ -184,9 +189,9 @@ theorem exists_stable_line (h2 : finrank k V = 2) {G : Type*} [Group G]
       have p11 : Am (g₀ * g) 1 1 = Am g 1 1 := by
         rw [Amul]; simp [Matrix.mul_apply, Fin.sum_univ_two, h10, h11]
       have p01 : Am (g₀ * g) 0 1 = Am g 0 1 + Am g₀ 0 1 * Am g 1 1 := by
-        rw [Amul]; simp [Matrix.mul_apply, Fin.sum_univ_two, h00]
+        rw [Amul]; simp [Matrix.mul_apply, h00]
       have p10 : Am (g₀ * g) 1 0 = Am g 1 0 := by
-        rw [Amul]; simp [Matrix.mul_apply, Fin.sum_univ_two, h10, h11]
+        rw [Amul]; simp [Matrix.mul_apply, h10, h11]
       rw [p00, p11, p01, p10] at e3 e4
 
       have htr1 : Am g 0 0 + Am g 1 1 = 2 := by linear_combination e2 - e1
@@ -216,8 +221,7 @@ theorem exists_stable_line (h2 : finrank k V = 2) {G : Type*} [Group G]
         congr 1
         group
       have := congrFun (congrFun hprod 1) 1
-      simp only [Matrix.mul_apply, Fin.sum_univ_two, k10, k11, h11, zero_mul, one_mul,
-        zero_add, mul_one] at this
+      simp only [Matrix.mul_apply, Fin.sum_univ_two, k10, k11, h11, zero_mul, zero_add, mul_one] at this
 
       have h0 : Am g 1 0 * Am g₀ 0 1 = 0 := by linear_combination -this
       rcases mul_eq_zero.mp h0 with h | h
@@ -251,7 +255,7 @@ theorem exists_stable_line (h2 : finrank k V = 2) {G : Type*} [Group G]
     by_cases htriv : ∀ g, ρ g = 1
     · obtain ⟨v, hv, -⟩ := hfix 1
       refine ⟨k ∙ v, line_ne_bot v hv, line_ne_top v hv, fun g x hx => ?_⟩
-      rw [htriv g]; simpa using hx
+      rw [htriv g]; exact hx
     · push Not at htriv
       obtain ⟨g₁, hg₁⟩ := htriv
       refine ⟨LinearMap.ker (ρ g₁ - 1), ?_, ?_, ?_⟩
@@ -291,7 +295,7 @@ theorem isOpen_stabilizer_point (E : WeierstrassCurve ℚ)
     have : (MulAction.stabilizer (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
         (Point.zero : (E.baseChange (AlgebraicClosure ℚ)).toAffine.Point)) = ⊤ := by
       ext σ
-      simp only [MulAction.mem_stabilizer_iff, Subgroup.mem_top, iff_true]
+      simp only [Subgroup.mem_top, iff_true]
       exact smul_zero (A := (E.baseChange (AlgebraicClosure ℚ)).toAffine.Point) σ
     rw [this]
     exact isOpen_univ
@@ -318,16 +322,16 @@ theorem isOpen_ker_galoisRepModuleEnd (E : WeierstrassCurve ℚ) (p : ℕ)
         ((MulAction.stabilizer (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
           (x : (E.baseChange (AlgebraicClosure ℚ)).toAffine.Point) : Subgroup _) : Set _) := by
     ext σ
-    simp only [SetLike.mem_coe, MonoidHom.mem_ker, Set.mem_iInter, MulAction.mem_stabilizer_iff]
+    simp only [MonoidHom.mem_ker, Set.mem_iInter, MulAction.mem_stabilizer_iff]
     constructor
     · intro h x
       have := LinearMap.congr_fun h x
-      simp only [galoisRepModuleEnd_apply, Module.End.one_apply] at this
+      simp only [Module.End.one_apply] at this
       exact congrArg Subtype.val this
     · intro h
       apply LinearMap.ext
       intro x
-      simp only [galoisRepModuleEnd_apply, Module.End.one_apply]
+      simp only [Module.End.one_apply]
       exact Subtype.ext (h x)
   rw [hset]
   exact isOpen_iInter_of_finite fun x => isOpen_stabilizer_point E _

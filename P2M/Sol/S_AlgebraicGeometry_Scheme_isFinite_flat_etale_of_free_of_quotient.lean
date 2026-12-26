@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_ringAut_galois_sections_of_free_of_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_ringAut_galois_sections_of_free_of_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient
 
 set_option autoImplicit false
@@ -54,7 +59,7 @@ theorem exists_sep (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = a
     refine ⟨∑ i, u i ⊗ₜ[A₀] a i - (∑ i, u i * a i - 1) ⊗ₜ[A₀] (1 : A), ?_, ?_⟩
     · simp only [map_sub, map_sum, m_tmul, σ_one_apply, mul_one]
       ring
-    · simp only [map_sub, map_sum, m_tmul, map_one, mul_one]
+    · simp only [map_sub, map_sum, m_tmul, map_one]
       have this : ∑ i, u i * (a i - σ g (a i)) = 1 := by
         rw [← huv]
         exact Finset.sum_congr rfl fun i _ => (congrArg (u i * ·) (ha i)).trans (smul_eq_mul _ _).symm
@@ -128,7 +133,7 @@ noncomputable def cocoord (S : Finset (A × A)) : (S → A₀) →ₗ[A₀] A :=
 
 theorem cocoord_coord (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (hinj : Function.Injective (algebraMap A₀ A)) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) : (cocoord A₀ S).comp (coord σ hσ S hinj hfix) = LinearMap.id := by
   ext b
-  simp only [LinearMap.comp_apply, cocoord, coord, LinearMap.coe_sum, Finset.sum_apply, LinearMap.proj_apply,
+  simp only [LinearMap.comp_apply, cocoord, LinearMap.coe_sum, Finset.sum_apply, LinearMap.proj_apply,
     LinearMap.pi_apply, LinearMap.toSpanSingleton_apply, trₗ_apply, LinearMap.mulRight_apply, LinearMap.id_apply,
     Algebra.smul_def]
   conv_rhs => rw [← recon σ S hS hfix b]
@@ -137,7 +142,7 @@ theorem cocoord_coord (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) 
 theorem finite (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (hinj : Function.Injective (algebraMap A₀ A)) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) : Module.Finite A₀ A :=
   Module.Finite.of_surjective (cocoord A₀ S) (fun b =>
     ⟨coord σ hσ S hinj hfix b, by
-      have := congrArg (fun f => f b) (cocoord_coord σ hσ S hS hinj hfix); simpa using this⟩)
+      have := congrArg (fun f => f b) (cocoord_coord σ hσ S hS hinj hfix); exact this⟩)
 
 theorem projective (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (hinj : Function.Injective (algebraMap A₀ A)) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) : Module.Projective A₀ A :=
   Module.Projective.of_split (coord σ hσ S hinj hfix) (cocoord A₀ S) (cocoord_coord σ hσ S hS hinj hfix)
@@ -146,7 +151,7 @@ noncomputable def ψ (S : Finset (A × A)) : (G → A) →ₗ[A₀] A ⊗[A₀] 
   ∑ g : G, ∑ p ∈ S, ((TensorProduct.mk A₀ A A).flip p.2).comp ((LinearMap.mulRight A₀ (σ g p.1)).comp (LinearMap.proj g))
 
 theorem ψ_apply (S : Finset (A × A)) (c : G → A) : ψ σ S c = ∑ g : G, ∑ p ∈ S, (c g * σ g p.1) ⊗ₜ[A₀] p.2 := by
-  simp [ψ, LinearMap.coe_sum]
+  simp [ψ]
 
 theorem φ_ψ (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (c : G → A) : φ σ hσ (ψ σ S c) = c := by
   funext k
@@ -249,14 +254,14 @@ theorem CHRAux.main
       · apply φ_injective σ hσ S hS hfix
         rw [map_mul, map_zero]
         funext k
-        simp only [Pi.mul_apply, Pi.zero_apply, map_sub, Pi.sub_apply, φ_apply, m_tmul, he k, one_mul, map_one,
+        simp only [Pi.mul_apply, Pi.zero_apply, Pi.sub_apply, φ_apply, m_tmul, he k, one_mul, map_one,
           mul_one]
         split_ifs with hk
         · subst hk; simp [σ_one_apply]
         · rw [mul_zero]
       · rw [hSe, map_sum]
         simp only [Algebra.TensorProduct.lmul'_apply_tmul]
-        simpa [σ_one_apply] using hS 1
+        simpa using hS 1
     exact Algebra.Etale.of_formallyUnramified_of_flat
   refine ⟨hfin, hproj, hff, het, ⟨galois σ hσ S hS hfix, fun a b => ?_⟩⟩
   rw [galois_apply]

@@ -1,24 +1,25 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import Definitions.Def_ModularCurve_UVCrossingDominantIndices
-import Definitions.Def_ModularCurve_UVCrossingChart
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_range_chartHom_eq_fixedSubring
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_mem_fixedSubring_eq_add_mul_U
-import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_C
-import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
-import Theorems.Thm_ModularCurve_UVCrossingModel_free_finite_finrank_quotient_span_of_isUnit_coeff
-import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_mul
-import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_mul_scale
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_forall_factorial_dvd_sInf_dominantIndices_mem_succ
-import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_succ_sub_eq_sInf_dominantIndices
-import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_sub_pred_eq_sSup_dominantIndices
-import Theorems.Thm_ModularCurve_UVCrossingModel_sInf_dominantIndices_mul_and_sSup_dominantIndices_mul
-import Theorems.Thm_ModularCurve_UVCrossingModel_setOf_horizontal_mem_finite
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_sInf_sSup_dominantIndices_charpoly_eq_add
-import Theorems.Thm_IsDiscreteValuationRing_charpoly_mulLeft_quotient_eq_finprod_single_slope
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import Definitions.Def_ModularCurve_UVCrossingDominantIndices
+public import Definitions.Def_ModularCurve_UVCrossingChart
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
+public import Theorems.Thm_ModularCurve_UVCrossingModel_free_finite_finrank_quotient_span_of_isUnit_coeff
+public import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_mul
+public import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_mul_scale
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_forall_factorial_dvd_sInf_dominantIndices_mem_succ
+public import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_succ_sub_eq_sInf_dominantIndices
+public import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_sub_pred_eq_sSup_dominantIndices
+public import Theorems.Thm_ModularCurve_UVCrossingModel_sInf_dominantIndices_mul_and_sSup_dominantIndices_mul
+public import Theorems.Thm_ModularCurve_UVCrossingModel_setOf_horizontal_mem_finite
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_sInf_sSup_dominantIndices_charpoly_eq_add
+public import Theorems.Thm_IsDiscreteValuationRing_charpoly_mulLeft_quotient_eq_finprod_single_slope
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_circleIndexDrop
 
 set_option maxHeartbeats 800000
@@ -134,12 +135,12 @@ theorem coeff_X_mul_X_mul (G : MvPowerSeries (Fin 2) W) (d : Fin 2 →₀ ℕ) :
   have hle : ij 1 1 ≤ d ↔ 1 ≤ d 0 ∧ 1 ≤ d 1 := by
     constructor
     · intro h; exact ⟨by simpa [ij] using h 0, by simpa [ij] using h 1⟩
-    · rintro ⟨h0, h1⟩ k; fin_cases k <;> simp [ij, h0, h1]
+    · rintro ⟨h0, h1⟩ k; fin_cases k <;> simp [h0, h1]
   by_cases h : 1 ≤ d 0 ∧ 1 ≤ d 1
   · rw [if_pos (hle.2 h), if_pos h, one_mul]
     congr 1
     rw [eq_ij (d - ij 1 1)]
-    simp [ij]
+    simp
   · rw [if_neg (fun h' => h (hle.1 h')), if_neg h]
 
 theorem exists_normalForm (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ) (he : 1 ≤ e)
@@ -225,7 +226,7 @@ theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ
       (fun k => by
         have := hoff (i + k) (j + k)
         simpa [Nat.add_assoc] using this) 0
-    simpa using this
+    exact this
   have hGzero : G = 0 := by
     ext d; rw [eq_ij d, hG0, map_zero]
   rw [hGzero, mul_zero] at hG
@@ -236,7 +237,7 @@ theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ
   · ext i
     rcases Nat.eq_zero_or_pos i with rfl | hi
     · have h00 := hz (ij 0 0)
-      simp only [map_sub, map_add, coeff_inU, coeff_inV, ij_apply_zero, ij_apply_one, if_true] at h00
+      simp only [map_sub, map_add, coeff_inU, coeff_inV, ij_apply_zero, ij_apply_one] at h00
       have hb0 : PowerSeries.coeff 0 b = 0 := by simpa using hb
       have hb0' : PowerSeries.coeff 0 b' = 0 := by simpa using hb'
       rw [hb0, hb0'] at h00
@@ -355,13 +356,13 @@ theorem annulusWeight_diag_U (e t : ℕ) (ht : t ≤ e) (i k : ℕ) :
     annulusWeight e t (ij (i + k) k) = i * t + k * e := by
   simp only [annulusWeight, ij_apply_zero, ij_apply_one]
   have : k * (e - t) + k * t = k * e := by rw [← mul_add, Nat.sub_add_cancel ht]
-  nlinarith [this]
+  linarith [this]
 
 theorem annulusWeight_diag_V (e t : ℕ) (ht : t ≤ e) (j k : ℕ) :
     annulusWeight e t (ij k (j + k)) = j * (e - t) + k * e := by
   simp only [annulusWeight, ij_apply_zero, ij_apply_one]
   have : k * (e - t) + k * t = k * e := by rw [← mul_add, Nat.sub_add_cancel ht]
-  nlinarith [this]
+  linarith [this]
 
 theorem min_le_v_H_U (v : AddValuation W ℕ∞) (π : W) (e t : ℕ) (ht : t ≤ e) (hπ : ((e : ℕ) : ℕ∞) ≤ v π)
     (F : MvPowerSeries (Fin 2) W) {H : ℕ → ℕ → W}
@@ -516,7 +517,7 @@ theorem exists_eq_mul_C_pow_of_ne_zero (ϖ : W) (hϖ : Irreducible ϖ) (g : Powe
     obtain ⟨k, hk⟩ : ∃ k, PowerSeries.coeff k g ≠ 0 := by
       by_contra h
       push_neg at h
-      exact hg (PowerSeries.ext fun k => by simpa using h k)
+      exact hg (PowerSeries.ext fun k => h k)
     obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.mp
       (mt IsDiscreteValuationRing.addVal_eq_top_iff.mp hk)
     exact ⟨m, k, hm.symm⟩
@@ -784,12 +785,12 @@ private theorem _root_.ModularCurve.UVCrossingModel.iInf_termOrder_lt_top (v : W
     rw [termOrder] at this
     exact (WithTop.add_eq_top.mp this).resolve_right (ENat.coe_ne_top _)
   have ha : ab.1 = 0 := by
-    ext i; simpa using hcoef (i : ℤ)
+    ext i; exact hcoef (i : ℤ)
   have hb' : ab.2 = 0 := by
     ext j
     cases j with
     | zero => simpa using hb
-    | succ j => simpa using hcoef (Int.negSucc j)
+    | succ j => exact hcoef (Int.negSucc j)
   have h0 : inU ab.1 + inV ab.2 = 0 := by
     ext d; rw [coeff_inU_add_inV, ha, hb']; simp
   rw [h0, map_zero]
@@ -1373,7 +1374,7 @@ theorem coeff_nfExponent (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries
     · simp [hi]
   | negSucc j =>
     rw [nfExponent_negSucc, nfCoeff_negSucc, coeff_inU_add_inV]
-    simp [Finsupp.single_apply]
+    simp
 
 theorem termOrder_natCast (v : W → ℕ∞) (E t : ℕ) (ab : PowerSeries W × PowerSeries W) (i : ℕ) :
     termOrder v E t ab (i : ℤ) = v (PowerSeries.coeff i ab.1) + ((i * t : ℕ) : ℕ∞) := by
@@ -1468,12 +1469,12 @@ theorem iInf_termOrder_lt_top (v : W → ℕ∞) (hv : ∀ c, v c = ⊤ → c = 
     rw [termOrder] at this
     exact (WithTop.add_eq_top.mp this).resolve_right (ENat.coe_ne_top _)
   have ha : ab.1 = 0 := by
-    ext i; simpa using hcoef (i : ℤ)
+    ext i; exact hcoef (i : ℤ)
   have hb' : ab.2 = 0 := by
     ext j
     cases j with
     | zero => simpa using hb
-    | succ j => simpa using hcoef (Int.negSucc j)
+    | succ j => exact hcoef (Int.negSucc j)
   have h0 : inU ab.1 + inV ab.2 = 0 := by
     ext d; rw [coeff_inU_add_inV, ha, hb']; simp
   rw [h0, map_zero]
@@ -1600,11 +1601,11 @@ variable {W : Type u} [CommRing W]
 noncomputable abbrev ij (i j : ℕ) : Fin 2 →₀ ℕ := Finsupp.single 0 i + Finsupp.single 1 j
 
 theorem ij_apply_zero (i j : ℕ) : ij i j 0 = i := by simp [ij]
-theorem ij_apply_one (i j : ℕ) : ij i j 1 = j := by simp [ij]
+theorem ij_apply_one (i j : ℕ) : ij i j 1 = j := by simp
 
 theorem eq_ij (d : Fin 2 →₀ ℕ) : d = ij (d 0) (d 1) := by
   ext k
-  fin_cases k <;> simp [ij]
+  fin_cases k <;> simp
 
 theorem coeff_X_mul_X_mul (G : MvPowerSeries (Fin 2) W) (d : Fin 2 →₀ ℕ) :
     MvPowerSeries.coeff d ((MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * MvPowerSeries.X 1 * G) =
@@ -1621,7 +1622,7 @@ theorem coeff_X_mul_X_mul (G : MvPowerSeries (Fin 2) W) (d : Fin 2 →₀ ℕ) :
   · rw [if_pos (hle.2 h), if_pos h, one_mul]
     congr 1
     rw [eq_ij (d - ij 1 1)]
-    simp [ij]
+    simp
   · rw [if_neg (fun h' => h (hle.1 h')), if_neg h]
 
 theorem coeff_X_zero_mul (F : MvPowerSeries (Fin 2) W) (d : Fin 2 →₀ ℕ) :
@@ -1638,7 +1639,7 @@ theorem coeff_X_zero_mul (F : MvPowerSeries (Fin 2) W) (d : Fin 2 →₀ ℕ) :
   · rw [if_pos (hle.2 h), if_pos h, one_mul]
     congr 1
     rw [eq_ij (d - ij 1 0)]
-    simp [ij]
+    simp
   · rw [if_neg (fun h' => h (hle.1 h')), if_neg h]
 
 theorem coeff_ij_inU_add_inV (a b : PowerSeries W) (i j : ℕ) :
@@ -1675,7 +1676,7 @@ theorem X_zero_mul_normalForm_sub (π : W) (ab : PowerSeries W × PowerSeries W)
     by_cases h1 : d 1 = 0
     · simp [h0a, h0b, h0c, h1]
     · have : 1 ≤ d 1 := Nat.one_le_iff_ne_zero.mpr h1
-      simp [h0a, h0b, h0c, h1, this]
+      simp [h0a, h0b, h0c, h1]
 
 end NFmul
 p2m_reactivate "P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_circleIndexDrop.ModularCurve P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_circleIndexDrop.ModularCurve.UVCrossingModel P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_circleIndexDrop.P1Branch P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_circleIndexDrop.SlopeLawSol"
@@ -1723,9 +1724,9 @@ theorem X_one_mul_normalForm_sub (π : W) (ab : PowerSeries W × PowerSeries W)
     · simp [h0, h1', mul_comm]
     · simp [h0, h1', mul_comm]
   · by_cases h0 : d 0 = 0
-    · simp [h0, h1, hb, hb0]
+    · simp [h0, h1, hb0]
     · have : 1 ≤ d 0 := Nat.one_le_iff_ne_zero.mpr h0
-      simp [h0, h1, this, Nat.sub_add_cancel this]
+      simp [h0, h1, this]
   · have h1a : 1 ≤ d 1 := by omega
     have h1b : d 1 ≠ 0 := by omega
     have h1c : d 1 - 1 ≠ 0 := by omega
@@ -1733,7 +1734,7 @@ theorem X_one_mul_normalForm_sub (π : W) (ab : PowerSeries W × PowerSeries W)
     by_cases h0 : d 0 = 0
     · simp [h1a, h1b, h1c, h1d, h0]
     · have : 1 ≤ d 0 := Nat.one_le_iff_ne_zero.mpr h0
-      simp [h1a, h1b, h1c, h1d, h0, this]
+      simp [h1a, h1b, h1c, h0, this]
 
 end NFmulV
 p2m_reactivate "P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_circleIndexDrop.ModularCurve P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_circleIndexDrop.ModularCurve.UVCrossingModel P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_circleIndexDrop.P1Branch P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_circleIndexDrop.SlopeLawSol"
@@ -1799,7 +1800,7 @@ theorem termOrder_V_mul_shift (ϖ : W) (hϖ : Irreducible ϖ) (e t : ℕ) (ht : 
   ·
     have h : Int.negSucc 0 + 1 = ((0 : ℕ) : ℤ) := by decide
     rw [h, termOrder_negSucc, termOrder_natCast]
-    simp [PowerSeries.coeff_mk, PowerSeries.coeff_zero_eq_constantCoeff]
+    simp [PowerSeries.coeff_mk]
   ·
     have h : Int.negSucc (k + 1) + 1 = Int.negSucc k := by rfl
     rw [h, termOrder_negSucc, termOrder_negSucc]
@@ -2697,7 +2698,7 @@ theorem coeff_X_zero_mul (F : MvPowerSeries (Fin 2) W) (d : Fin 2 →₀ ℕ) :
   · rw [if_pos (hle.2 h), if_pos h, one_mul]
     congr 1
     rw [eq_ij (d - ij 1 0)]
-    simp [ij]
+    simp
   · rw [if_neg (fun h' => h (hle.1 h')), if_neg h]
 
 theorem coeff_ij_inU_add_inV (a b : PowerSeries W) (i j : ℕ) :
@@ -2750,7 +2751,7 @@ theorem coeff_X_one_mul (F : MvPowerSeries (Fin 2) W) (d : Fin 2 →₀ ℕ) :
   · rw [if_pos (hle.2 h), if_pos h, one_mul]
     congr 1
     rw [eq_ij (d - ij 0 1)]
-    simp [ij]
+    simp
   · rw [if_neg (fun h' => h (hle.1 h')), if_neg h]
 
 theorem X_one_mul_normalForm_sub (π : W) (ab : PowerSeries W × PowerSeries W)
@@ -2789,7 +2790,7 @@ theorem X_one_mul_normalForm_sub (π : W) (ab : PowerSeries W × PowerSeries W)
       simp [h1a, h1b, h1c, h1d, h0, this]
 
 theorem inU_C_mul (w : W) (a : PowerSeries W) : inU (PowerSeries.C w * a) = MvPowerSeries.C w * inU a := by
-  ext d; rw [coeff_inU, MvPowerSeries.coeff_C_mul, coeff_inU]; split_ifs <;> simp [PowerSeries.coeff_C_mul]
+  ext d; rw [coeff_inU, MvPowerSeries.coeff_C_mul, coeff_inU]; split_ifs <;> simp
 
 theorem inV_C_mul (w : W) (b : PowerSeries W) : inV (PowerSeries.C w * b) = MvPowerSeries.C w * inV b := by
   ext d; rw [coeff_inV, MvPowerSeries.coeff_C_mul, coeff_inV]; split_ifs <;> simp [PowerSeries.coeff_C_mul]
@@ -2933,12 +2934,12 @@ theorem iInf_comp_sub_int (f : ℤ → ℕ∞) (k : ℤ) : (⨅ m : ℤ, f (m - 
 theorem csInf_image_add_int (s : Set ℤ) (hs : s.Nonempty) (hb : BddBelow s) (k : ℤ) :
     sInf ((· + k) '' s) = sInf s + k := by
   have := (OrderIso.addRight k).map_csInf' hs hb
-  simpa using this.symm
+  exact this.symm
 
 theorem csSup_image_add_int (s : Set ℤ) (hs : s.Nonempty) (hb : BddAbove s) (k : ℤ) :
     sSup ((· + k) '' s) = sSup s + k := by
   have := (OrderIso.addRight k).map_csSup' hs hb
-  simpa using this.symm
+  exact this.symm
 
 theorem enat_add_natCast_right_cancel {a b : ℕ∞} (n : ℕ) (h : a + (n : ℕ∞) = b + (n : ℕ∞)) : a = b := by
   exact ENat.add_left_injective_of_ne_top (ENat.coe_ne_top n) h
@@ -3413,7 +3414,7 @@ theorem min_termOrder_le_of_pure (hp : P1Arch.IsPureSlope r N d p) (hN : N ≠ 0
           push Not at hcase
           have h1 : q * (k * ν) ≤ q * (r * w) := Nat.mul_le_mul_left q hpur
           have h2 : k * (r * t) ≤ k * (q * ν) := Nat.mul_le_mul_left k hcase.le
-          have : r * ((i + k) * t) ≤ r * (q * w + i * t) := by nlinarith
+          have : r * ((i + k) * t) ≤ r * (q * w + i * t) := by linarith
           exact_mod_cast Nat.le_of_mul_le_mul_left this (by omega)
     · rw [termOrder_polynomial_of_natDegree_lt _ (SlopeLawSol.vq_zero q hq) E t p i (by rw [hp.2.1]; omega)]
       exact le_top
@@ -3521,7 +3522,7 @@ theorem dominantIndices_polynomial_pure (hp : P1Arch.IsPureSlope r N d p) (hN : 
         have h1 : q * (k * ν) ≤ q * (r * w) := Nat.mul_le_mul_left q hpur
         have h2 : k * (t * r) < k * (q * ν) := (Nat.mul_lt_mul_left (by omega)).mpr hlt
         have h3 : r * (q * w + i * t) ≤ r * ((i + k) * t) := Nat.mul_le_mul_left r hle
-        nlinarith
+        linarith
   ·
     rw [hν', ← Nat.cast_mul, Nat.cast_lt] at hgt
     refine Set.eq_singleton_iff_unique_mem.mpr ⟨?_, fun n hn => ?_⟩
@@ -3544,7 +3545,7 @@ theorem dominantIndices_polynomial_pure (hp : P1Arch.IsPureSlope r N d p) (hN : 
         have h4 : r * (q * w₀) = q * ((i + k) * ν) := by
           calc r * (q * w₀) = q * (r * w₀) := by ring
             _ = q * ((i + k) * ν) := by rw [hw₀]
-        nlinarith
+        linarith
 
 theorem sInf_sSup_dominantIndices_polynomial_pure_at (hp : P1Arch.IsPureSlope r N d p) (hN : N ≠ 0) (hr : 1 ≤ r)
     (q : ℕ) (hq : 1 ≤ q) (E t : ℕ) (h : ((t * r : ℕ) : ℕ∞) = (q : ℕ∞) * IsDiscreteValuationRing.addVal W N) :

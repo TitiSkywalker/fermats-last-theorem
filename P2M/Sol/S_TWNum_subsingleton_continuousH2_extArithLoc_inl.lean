@@ -1,7 +1,13 @@
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import P2M.Util
+module
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TWNum_subsingleton_continuousH2_extArithLoc_inl
 
 set_option autoImplicit false
@@ -62,8 +68,8 @@ theorem finrank_h1_add_finrank
     ext x
     rw [Representation.mem_invariants_iff_of_forall_mem_zpowers A.ρ g hg x]
     have hbridge : (A.applyAsHom g - 𝟙 A).hom.toLinearMap x = A.ρ g x - x := by
-      simp [Rep.sub_hom, Rep.applyAsHom]
-    simp [LinearMap.mem_ker, hbridge, sub_eq_zero]
+      simp [Rep.sub_hom]
+    simp [hbridge, sub_eq_zero]
   rw [← h1', ← h4]
   omega
 
@@ -89,8 +95,8 @@ theorem finrank_h2_add_finrank
     ext x
     rw [Representation.mem_invariants_iff_of_forall_mem_zpowers A.ρ g hg x]
     have hbridge : (A.applyAsHom g - 𝟙 A).hom.toLinearMap x = A.ρ g x - x := by
-      simp [Rep.sub_hom, Rep.applyAsHom]
-    simp [LinearMap.mem_ker, hbridge, sub_eq_zero]
+      simp [Rep.sub_hom]
+    simp [hbridge, sub_eq_zero]
   have hrange_le : LinearMap.range A.norm.hom.toLinearMap
       ≤ LinearMap.ker (A.applyAsHom g - 𝟙 A).hom.toLinearMap := by
     rw [h4]
@@ -153,8 +159,8 @@ theorem complexConjugation_apply_ne_of_sq_eq_neg_one
   have h2 : (complexEmbedding ι) ^ 2 = -1 := by
     rw [← map_pow, hι, map_neg, map_one]
   have h3 := congrArg Complex.re h2
-  simp only [sq, Complex.mul_re, him, mul_zero, sub_zero, Complex.neg_re, Complex.one_re] at h3
-  nlinarith [mul_self_nonneg (complexEmbedding ι).re]
+  simp only [sq, Complex.mul_re, him, mul_zero, Complex.neg_re, Complex.one_re] at h3
+  linarith [mul_self_nonneg (complexEmbedding ι).re]
 
 theorem complexConjugation_zpow (n : ℤ) :
     complexConjugation ^ n = 1 ∨ complexConjugation ^ n = complexConjugation := by
@@ -247,5 +253,4 @@ theorem solution
     (M : Rep k (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) [FiniteDimensional k M]
     (hinf : Subsingleton (H1 (Rep.res (extArithLoc S (Sum.inl ())) M))) :
     Subsingleton
-      (continuousH2 (extArithLoc S (Sum.inl ())) (Rep.res (extArithLoc S (Sum.inl ())) M)) := by
-  exact WnumArchH2.subsingleton_continuousH2_archimedean S M hinf
+      (continuousH2 (extArithLoc S (Sum.inl ())) (Rep.res (extArithLoc S (Sum.inl ())) M)) := WnumArchH2.subsingleton_continuousH2_archimedean S M hinf

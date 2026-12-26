@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Theorems.Thm_HeckeEis_exists_basis_coeffH1par_int_complex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Theorems.Thm_HeckeEis_exists_basis_coeffH1par_int_complex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_span_range_coeffH1par_map_int_complex_eq_top
 
 set_option autoImplicit false

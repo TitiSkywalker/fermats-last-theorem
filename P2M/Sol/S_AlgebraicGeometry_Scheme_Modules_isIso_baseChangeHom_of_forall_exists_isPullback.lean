@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesBaseChangeHom
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_baseChangeHom_comp_horizontal
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_iff_of_isPullback
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_of_isOpenImmersion
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_Hom_isIso_of_isIso_app_of_iSup_eq_top
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesBaseChangeHom
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_baseChangeHom_comp_horizontal
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_iff_of_isPullback
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_of_isOpenImmersion
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_Hom_isIso_of_isIso_app_of_iSup_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_of_forall_exists_isPullback
 
 set_option autoImplicit false
@@ -32,7 +36,7 @@ theorem n2E5_isIso_app_of_isIso_pullback_map {T' S' : Scheme.{u}} (j : S' ⟶ T'
     {M N : T'.Modules} (β : M ⟶ N) (hβ : IsIso ((pullback j).map β)) (V : T'.Opens) (hV : V ≤ j.opensRange) :
     IsIso (β.app V) := by
   have n := congrArg (fun t => Scheme.Modules.Hom.app t V) ((pullbackPushforwardAdjunction j).unit.naturality β)
-  simp only [Functor.id_map, Functor.comp_map, Functor.id_obj, Functor.comp_obj, Scheme.Modules.Hom.comp_app] at n
+  simp only [Functor.id_map, Functor.comp_map, Functor.id_obj, Scheme.Modules.Hom.comp_app] at n
 
   have i1 : IsIso (((pullbackPushforwardAdjunction j).unit.app M).app V) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr (bijective_unit_app_of_le_opensRange j M V hV)

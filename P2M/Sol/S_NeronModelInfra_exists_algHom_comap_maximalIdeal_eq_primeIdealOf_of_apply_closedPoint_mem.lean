@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_WeakNeronModel
-import Definitions.Def_NeronModelInfra_SmoothnessDefect
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_WeakNeronModel
+public import Definitions.Def_NeronModelInfra_SmoothnessDefect
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_algHom_comap_maximalIdeal_eq_primeIdealOf_of_apply_closedPoint_mem
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem ΓSpecIso_nat_apply {R S : Type u} [CommRing R] [CommRing S] (g : R →+
 
 theorem topIso_inv_map {X : Scheme.{u}} (U : X.Opens) (s : Γ(X, ⊤)) :
     U.topIso.inv.hom ((X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op).hom s) = U.ι.appTop.hom s := by
-  simp only [Scheme.Opens.ι_appTop, Scheme.Opens.topIso_inv, ← CommRingCat.comp_apply]
+  simp only [Scheme.Opens.topIso_inv, ← CommRingCat.comp_apply]
   erw [← X.presheaf.map_comp]
   rfl
 

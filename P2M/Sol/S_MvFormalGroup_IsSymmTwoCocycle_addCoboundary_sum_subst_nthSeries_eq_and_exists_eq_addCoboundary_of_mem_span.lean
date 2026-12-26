@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Theorems.Thm_MvFormalGroup_existsUnique_eq_subst_nthSeries_of_sub_mem_span
-import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Theorems.Thm_MvFormalGroup_existsUnique_eq_subst_nthSeries_of_sub_mem_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_IsSymmTwoCocycle_addCoboundary_sum_subst_nthSeries_eq_and_exists_eq_addCoboundary_of_mem_span
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -262,11 +266,11 @@ theorem ev_cocycle (hΓ : F.IsSymmTwoCocycle Γ) {a b c : Fin n → MvPowerSerie
   have hzB : ∀ s : Fin n ⊕ Fin n, ((Sum.elim
       (fun l => (X (Sum.inl l) : MvPowerSeries (Fin n ⊕ (Fin n ⊕ Fin n)) k))
       fun l => X (Sum.inr (Sum.inl l))) s).constantCoeff = 0 := by
-    rintro (l | l) <;> simp [constantCoeff_X]
+    rintro (l | l) <;> simp
   have hzC : ∀ s : Fin n ⊕ Fin n, ((Sum.elim
       (fun l => (X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin n ⊕ (Fin n ⊕ Fin n)) k))
       fun l => X (Sum.inr (Sum.inr l))) s).constantCoeff = 0 := by
-    rintro (l | l) <;> simp [constantCoeff_X]
+    rintro (l | l) <;> simp
   have hB := hasSubst_of_constantCoeff_zero hzB
   have hC := hasSubst_of_constantCoeff_zero hzC
   have hA : HasSubst (Sum.elim
@@ -338,7 +342,7 @@ theorem ev_symm (hΓ : F.IsSymmTwoCocycle Γ) {a b : Fin n → MvPowerSeries τ 
   have hswap : HasSubst (Sum.elim
       (fun j => (X (Sum.inr j) : MvPowerSeries (Fin n ⊕ Fin n) k))
       fun j => X (Sum.inl j)) :=
-    hasSubst_of_constantCoeff_zero (by rintro (j | j) <;> simp [constantCoeff_X])
+    hasSubst_of_constantCoeff_zero (by rintro (j | j) <;> simp)
   have key := congrArg (subst (R := k) (Sum.elim b a)) hΓ.symm
   rw [subst_comp_subst_apply hswap hT] at key
   have hfam : (fun s => subst (Sum.elim b a) ((Sum.elim

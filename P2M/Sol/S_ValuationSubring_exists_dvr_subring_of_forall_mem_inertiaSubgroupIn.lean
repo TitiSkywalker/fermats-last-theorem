@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_dvr_subring_of_forall_mem_inertiaSubgroupIn
 
 set_option autoImplicit false
@@ -89,7 +94,7 @@ theorem mem_of_isIntegral_int {Kf : Type*} [Field Kf] (A : ValuationSubring Kf) 
     calc A.valuation (algebraMap ℤ Kf (p.coeff i)) * A.valuation r⁻¹ ^ (n - i)
         ≤ 1 * A.valuation r⁻¹ ^ (n - i) := by
           gcongr
-          exact (A.valuation_le_one_iff _).mpr (by simpa using intCast_mem A.toSubring (p.coeff i))
+          exact (A.valuation_le_one_iff _).mpr (intCast_mem A.toSubring (p.coeff i))
       _ < 1 := by rw [one_mul]; exact pow_lt_one₀ zero_le' hy (by omega)
   have : A.valuation (1 : Kf) < 1 := by rw [key, Valuation.map_neg]; exact hlt
   simp at this
@@ -226,7 +231,7 @@ theorem isDiscreteValuationRing_comap (ℓ : ℕ) [Fact ℓ.Prime] (A : Valuatio
     apply hℓW'
     have : ((ℓ : ℕ) : F)⁻¹ = (y : F) := by
       have hy' := congrArg Subtype.val hy
-      simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at hy'
+      simp only [MulMemClass.coe_mul] at hy'
       exact inv_eq_of_mul_eq_one_right hy'
     rw [this]; exact y.2
   exact ((IsDiscreteValuationRing.TFAE W hnf).out 0 2).mpr (inferInstance : IsDedekindDomain W)
@@ -525,7 +530,7 @@ theorem B3_inertia (N : IntermediateField ℚ Qb) [FiniteDimensional ℚ N] [IsG
       apply hℓWinv
       have hy' : ((ℓ : ℕ) : E) * (y : E) = 1 := by
         have := congrArg Subtype.val hy
-        simpa using this
+        exact this
       rw [← eq_inv_of_mul_eq_one_right hy']
       exact y.2
     have hdd : IsDedekindDomain W := by rw [hWv]; infer_instance

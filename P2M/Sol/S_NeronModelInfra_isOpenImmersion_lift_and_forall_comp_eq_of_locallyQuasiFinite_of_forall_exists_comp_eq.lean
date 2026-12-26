@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
-import Theorems.Thm_AlgebraicGeometry_isOpenImmersion_of_locallyQuasiFinite_of_isIntegrallyClosed_stalk_of_denseRange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
+public import Theorems.Thm_AlgebraicGeometry_isOpenImmersion_of_locallyQuasiFinite_of_isIntegrallyClosed_stalk_of_denseRange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_isOpenImmersion_lift_and_forall_comp_eq_of_locallyQuasiFinite_of_forall_exists_comp_eq
 
 set_option autoImplicit false
@@ -373,22 +378,22 @@ theorem FF_eq_GG [IsDomain R] [IsDiscreteValuationRing R] [Smooth y] [IsSeparate
 
   have hr₁ : Set.range ((L y D M U).ι ≫ (A y D M).ι ≫ Q12 y D ≫ D.ι).base ⊆ Set.range U.ι.base := by
     rw [hrU]; rintro _ ⟨x, rfl⟩
-    simp only [Scheme.Hom.comp_apply, Scheme.Opens.ι_apply]
+    simp only [Scheme.Opens.ι_apply]
     have := (memL x).1
     rwa [Scheme.Opens.ι_apply, Scheme.Opens.ι_apply] at this
   have hr₂ : Set.range ((L y D M U).ι ≫ (A y D M).ι ≫ Q23 y D ≫ D.ι).base ⊆ Set.range U.ι.base := by
     rw [hrU]; rintro _ ⟨x, rfl⟩
-    simp only [Scheme.Hom.comp_apply, Scheme.Opens.ι_apply]
+    simp only [Scheme.Opens.ι_apply]
     have := (memL x).2.1
     rwa [Scheme.Opens.ι_apply, Scheme.Opens.ι_apply] at this
   have hr₃ : Set.range ((L y D M U).ι ≫ (A y D M).ι ≫ mulFst y D M).base ⊆ Set.range U.ι.base := by
     rw [hrU]; rintro _ ⟨x, rfl⟩
-    simp only [Scheme.Hom.comp_apply, Scheme.Opens.ι_apply]
+    simp only [Scheme.Opens.ι_apply]
     have := (memL x).2.2.1
     rwa [Scheme.Opens.ι_apply] at this
   have hr₄ : Set.range ((L y D M U).ι ≫ (A y D M).ι ≫ mulSnd y D M).base ⊆ Set.range U.ι.base := by
     rw [hrU]; rintro _ ⟨x, rfl⟩
-    simp only [Scheme.Hom.comp_apply, Scheme.Opens.ι_apply]
+    simp only [Scheme.Opens.ι_apply]
     have := (memL x).2.2.2
     rwa [Scheme.Opens.ι_apply] at this
   let t : (L y D M U : Scheme.{u}) ⟶ Spec (CommRingCat.of R) :=
@@ -460,7 +465,7 @@ theorem assoc_ext [IsDomain R] [IsDiscreteValuationRing R] [Smooth y] [IsSeparat
   have hq : q.1 = τ ≫ dG y D M := by
     rw [← cancel_mono D.ι, Category.assoc, dG_ι, reassoc_of% hτ, hG]
   have key := congrArg (fun φ => τ ≫ φ) (FF_eq_GG y D M U m hUD hM hassoc hU)
-  simp only [FF, GG] at key
+  simp only [GG] at key
   rw [hp, hq, Category.assoc, Category.assoc]
   exact key
 
@@ -671,7 +676,7 @@ theorem hassoc_m0
     (by simpa only [u', v', Category.assoc] using h₁) (by simpa only [u', p', Category.assoc] using h₂)
     (by simpa only [v', p', Category.assoc] using h₃) (by simpa only [u', q', Category.assoc] using h₄)
     (by simpa only [v', q', Category.assoc] using h₅)
-  simp only [p', q', Category.assoc] at key
+  simp only [p', q'] at key
   simp only [Category.assoc]
   rw [reassoc_of% key]
 

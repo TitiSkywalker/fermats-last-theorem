@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_FibrePoly
-import Definitions.Def_ModularCurve_TatePoint
-import Definitions.Def_WeierstrassCurve_FullKernelQuotient
-import Definitions.Def_WeierstrassCurve_VeluVariableChange
-import Definitions.Def_ModularCurve_SpecialisationBridge
-import Theorems.Thm_ModularCurve_TatePoint_fullKernelIsRootAt
-import Theorems.Thm_ModularCurve_TatePoint_fullKernelInjAt
-import Theorems.Thm_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_variableChange_veluQuotientOfSums_asymWeights
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_FibrePoly
+public import Definitions.Def_ModularCurve_TatePoint
+public import Definitions.Def_WeierstrassCurve_FullKernelQuotient
+public import Definitions.Def_WeierstrassCurve_VeluVariableChange
+public import Definitions.Def_ModularCurve_SpecialisationBridge
+public import Theorems.Thm_ModularCurve_TatePoint_fullKernelIsRootAt
+public import Theorems.Thm_ModularCurve_TatePoint_fullKernelInjAt
+public import Theorems.Thm_WeierstrassCurve_variableChange_veluQuotientOfSums_asymWeights
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ModularPolynomialData_fibrePoly_j_eq_prod_fullKernelQuotient_j_of_transcendental_of_charZero
 attribute [-simp] WeierstrassCurve.veluPointMap2_zero
 
@@ -309,10 +313,10 @@ private theorem oddOrderSummingSet_vcAddEquiv (C : VariableChange K) (W : Weiers
   rw [Finset.map_eq_image, Finset.image_image]
   refine Finset.image_congr ?_
   intro k hk
-  simp only [Finset.coe_Icc, Set.mem_Icc] at hk
+  simp only [Finset.coe_Icc] at hk
   have hsm : k • (ModularCurve.B3.vcAddEquiv C W Q) = ModularCurve.B3.vcAddEquiv C W (k • Q) := by
     rw [← map_nsmul]
-  simp only [Function.comp_apply, hsm]
+  simp only [hsm]
   exact coordsOrZero_vcAddEquiv C W (nsmul_ne_zero_of_lt_addOrderOf Q hQ hk.1 hk.2)
 
 private theorem variableChange_fullKernelQuotient (C : VariableChange K) (W : WeierstrassCurve K)

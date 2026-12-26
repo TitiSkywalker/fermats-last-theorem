@@ -1,11 +1,13 @@
-import Theorems.Thm_DoubleComplex_nonempty_HTot_equiv_prod_of_levelwise_equiv_prod
-import Theorems.Thm_DoubleComplex_subsingleton_HTot_of_rowContraction
-import Theorems.Thm_DoubleComplex_subsingleton_HTot_of_colContraction
-import Theorems.Thm_CochainCx_Bounded_exists_contractible_levelwise_equiv_prod
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import Definitions.Def_AlgebraicGeometry_BoundedCochainTensor
-import P2M.Util
+module
+public import Theorems.Thm_DoubleComplex_nonempty_HTot_equiv_prod_of_levelwise_equiv_prod
+public import Theorems.Thm_DoubleComplex_subsingleton_HTot_of_rowContraction
+public import Theorems.Thm_DoubleComplex_subsingleton_HTot_of_colContraction
+public import Theorems.Thm_CochainCx_Bounded_exists_contractible_levelwise_equiv_prod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CochainCx_Bounded_finrank_HTot_tensor_eq_sum_mul
 
 set_option autoImplicit false
@@ -70,7 +72,7 @@ theorem HTot_zero (C D : CochainCx.Bounded k) (hC : ∀ p, C.d p = 0) (hD : ∀ 
   have hz : ∀ m, dTot (C.tensor D) m = 0 := by
     intro m
     refine LinearMap.ext fun c => funext fun ⟨⟨pp, q⟩, h⟩ => ?_
-    simp only [LinearMap.zero_apply, Pi.zero_apply]
+    simp only [LinearMap.zero_apply]
     match pp, q, h with
     | 0, 0, h => omega
     | 0, q' + 1, h =>

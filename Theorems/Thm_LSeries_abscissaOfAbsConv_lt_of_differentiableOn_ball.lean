@@ -1,8 +1,13 @@
-import Mathlib.NumberTheory.LSeries.Convergence
-import Mathlib.NumberTheory.LSeries.Positivity
-import Mathlib.Analysis.Complex.Basic
-import P2M.Util
-import P2M.Sol.S_LSeries_abscissaOfAbsConv_lt_of_differentiableOn_ball
+module
+public import Mathlib.NumberTheory.LSeries.Convergence
+public import Mathlib.NumberTheory.LSeries.Positivity
+public import P2M.Util
+public import P2M.Sol.S_LSeries_abscissaOfAbsConv_lt_of_differentiableOn_ball
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open scoped ComplexOrder
 open Complex Set Metric LSeries
 namespace LSeries

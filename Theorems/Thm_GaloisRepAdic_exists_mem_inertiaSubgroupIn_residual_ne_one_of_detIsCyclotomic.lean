@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
-import P2M.Sol.S_GaloisRepAdic_exists_mem_inertiaSubgroupIn_residual_ne_one_of_detIsCyclotomic
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_LocalConditions
+public import P2M.Util
+public import P2M.Sol.S_GaloisRepAdic_exists_mem_inertiaSubgroupIn_residual_ne_one_of_detIsCyclotomic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem GaloisRepAdic.exists_mem_inertiaSubgroupIn_residual_ne_one_of_detIsCyclotomic

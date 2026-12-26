@@ -1,6 +1,12 @@
-import Mathlib.GroupTheory.Transfer
-import Definitions.Def_CohCarrier_Inst
-import P2M.Util
+module
+public import Mathlib.GroupTheory.Transfer
+public import Definitions.Def_CohCarrier_Inst
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_jDeg_iDeg_one_eq_iDeg_one_jDeg_of_comap
 
 set_option autoImplicit false
@@ -109,7 +115,7 @@ theorem coe_iotaDeg_one_iotaDeg [NeZero d] (h : LevelLE M M' H H' d) (ht : Level
   apply Matrix.SpecialLinearGroup.ext
   intro i j
   have e : ((iotaDeg M' M' ⊤ H' 1 h₁' γ' : ↥(GammaH M' ⊤)) : SL(2, ℤ)) = γ' := coe_iotaDeg_one h₁' γ'
-  fin_cases i <;> fin_cases j <;> simp [conjLowerMat, e]
+  fin_cases i <;> fin_cases j <;> simp [e]
 
 theorem pushChar_apply [NeZero d] (h : LevelLE M M' H H' d) {A : Type} [AddCommGroup A] (φ : H1 M' H' A)
     (x : ↥((iotaDeg M M' H H' d h).range)) (γ' : ↥(GammaH M' H'))
@@ -128,7 +134,7 @@ theorem gamma0Units_iotaDeg [NeZero d] (ht : LevelLE M M' ⊤ ⊤ d) (g₀ : ↥
     (hg₀ : (g₀ : SL(2, ℤ)) ∈ Gamma0 M') :
     gamma0Units M ⟨_, hg⟩ = ZMod.unitsMap ht.dvd (gamma0Units M' ⟨_, hg₀⟩) := by
   ext
-  simp [gamma0Units, Gamma0Map, coe_iotaDeg, conjLowerMat, ZMod.unitsMap]
+  simp [Gamma0Map, coe_iotaDeg, conjLowerMat, ZMod.unitsMap]
 
 end CohL2.JTransport
 

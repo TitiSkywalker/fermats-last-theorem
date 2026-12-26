@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Submodule_natCard_quotient_pow_smul_top_linear_of_finite_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Submodule_natCard_quotient_pow_smul_top_linear_of_finite_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_card_quotient_pow_hilbertSamuel_linear_of_moduleFinite
 
 set_option autoImplicit false

@@ -1,8 +1,12 @@
-import Definitions.Def_ModularCurve_UVCrossingChart
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_C_mul_of_chartHom_eq_zero
-import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_C
-import Theorems.Thm_ModularCurve_UVCrossingModel_const_mem_nonZeroDivisors
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_UVCrossingChart
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_C_mul_of_chartHom_eq_zero
+public import Theorems.Thm_ModularCurve_UVCrossingModel_const_mem_nonZeroDivisors
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_chartHom_injective
 
 open ModularCurve ModularCurve.UVCrossingModel in

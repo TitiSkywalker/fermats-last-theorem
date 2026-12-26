@@ -1,7 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_apply_iotaGL_diagUnits2_mul_longWeyl3_upperUnipotent3_weylPrime3_eq_central_mul_of_isGL3PsiWhittakerFn
 
 set_option autoImplicit false
@@ -24,7 +28,7 @@ theorem key {K : Type*} [Field K] (t a u : Kˣ) :
   simp only [Units.val_mul, coe_iotaGL, coe_diagUnits2, Units.val_neg, Units.val_inv_eq_inv_val]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, longWeyl3, upperUnipotent3, weylPrime3, Matrix.mul_apply, Fin.sum_univ_three,
+    simp [embedMat2, longWeyl3, weylPrime3, Matrix.mul_apply, Fin.sum_univ_three,
       Matrix.GeneralLinearGroup.scalar, hu] <;> field_simp <;> ring
 
 end Ws1.MidPt

@@ -1,15 +1,21 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PDivisibleGroup_CartierDuality
-import Theorems.Thm_PDivisibleGroup_CartierDuality_bijective_tateModule_pairing_of_isAlgClosed
-import Theorems.Thm_PDivisibleGroup_nonempty_basis_tateModule_points
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_PDivisibleGroup_CartierDuality
+public import Theorems.Thm_PDivisibleGroup_CartierDuality_bijective_tateModule_pairing_of_isAlgClosed
+public import Theorems.Thm_PDivisibleGroup_nonempty_basis_tateModule_points
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_CartierDuality_tateModule_pairing_adjoint_and_ker_iff_and_surjective_of_pair_comp_eq
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 namespace LinearMap p2m_export "LinearMap" "range sub_apply id codRestrict_apply module codRestrict zero_apply flip mk id_apply ext comp flip_apply ker comp_apply mem_range_self" end LinearMap
 p2m_open_scoped "LinearMap" in

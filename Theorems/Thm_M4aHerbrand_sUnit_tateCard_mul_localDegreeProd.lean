@@ -1,14 +1,15 @@
-import Mathlib.RingTheory.DedekindDomain.SInteger
-import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
-import Mathlib.NumberTheory.NumberField.Units.Basic
-import Mathlib.NumberTheory.Divisors
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.GroupTheory.Torsion
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.GroupTheory.Perm.Cycle.Basic
-import P2M.Util
-import P2M.Sol.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd
+module
+public import Mathlib.RingTheory.DedekindDomain.SInteger
+public import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
+public import Mathlib.NumberTheory.NumberField.Units.Basic
+public import P2M.Util
+public import P2M.Sol.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq
 
 set_option autoImplicit false

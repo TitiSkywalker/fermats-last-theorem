@@ -1,30 +1,30 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Definitions.Def_AutomorphicForm_AdelicTracePushforward
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_isCompact_setOf_archSemiLocalIdele_mem_and_semiLocalIdele_mem
 
 set_option autoImplicit false
@@ -233,7 +233,7 @@ theorem E_subset_preimage :
     E K L A Sf B ⊆ Units.embedProduct (AdeleRing (𝓞 L) L) ⁻¹'
       (box K L A Sf B ×ˢ (MulOpposite.op '' box K L (fun v => (A v)⁻¹) Sf (fun v => (B v)⁻¹))) := by
   intro t ht
-  simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image]
+  simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_image]
   exact ⟨val_mem_box K L ht, ⟨_, val_mem_box K L (inv_mem_E K L ht), rfl⟩⟩
 
 theorem isClosed_integralUnits (v : HeightOneSpectrum (𝓞 K)) :
@@ -246,7 +246,7 @@ theorem isClosed_integralUnits (v : HeightOneSpectrum (𝓞 K)) :
         ((fun u : (L ⊗[K] v.adicCompletion K)ˣ => ((u⁻¹ : (L ⊗[K] v.adicCompletion K)ˣ) : L ⊗[K] v.adicCompletion K)) ⁻¹'
           AutomorphicForm.semiLocalIntegers K L v) := by
     ext u
-    simp only [SetLike.mem_coe, Set.mem_inter_iff, Set.mem_preimage]
+    simp only [Set.mem_inter_iff, Set.mem_preimage]
     show (u : L ⊗[K] v.adicCompletion K) ∈ (HeightOneSpectrum.tensorAdicCompletionIntegersTo K L (𝓞 L) v).range ∧
         ((u⁻¹ : (L ⊗[K] v.adicCompletion K)ˣ) : L ⊗[K] v.adicCompletion K) ∈
           (HeightOneSpectrum.tensorAdicCompletionIntegersTo K L (𝓞 L) v).range ↔ _

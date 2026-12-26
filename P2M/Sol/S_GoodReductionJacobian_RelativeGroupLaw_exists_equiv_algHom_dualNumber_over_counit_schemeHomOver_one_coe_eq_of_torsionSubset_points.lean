@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_eq_one_of_sqZero_of_natCast_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_eq_one_of_sqZero_of_natCast_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_equiv_algHom_dualNumber_over_counit_schemeHomOver_one_coe_eq_of_torsionSubset_points
 
 set_option autoImplicit false
@@ -139,7 +143,7 @@ theorem fst_comp_eq_one_iff_forall_fst_eq_counit (p : ℕ)
         WithConv (H →ₐ[R₀] k)) = 1 := by
       apply WithConv.ext
       ext h
-      simpa [AlgHom.convOne_apply] using hD h
+      simpa using hD h
     rw [h3, hone]
 
 end Points
@@ -249,7 +253,7 @@ theorem solution
   have hinj : Function.Injective c := by
     intro D D' h
     have h1 : ((e (DualNumber k) D.1).val : SchemeHomOver _ f) = (e (DualNumber k) D'.1).val := by
-      simpa [c] using congrArg Subtype.val h
+      simpa using congrArg Subtype.val h
     exact Subtype.ext ((e (DualNumber k)).injective (Subtype.ext h1))
   have hsurj : Function.Surjective c := by
     intro x

@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_existsUnique_bialgHom_forall_apply_comp_eq_of_charZero
-import Theorems.Thm_HopfAlgebra_convPow_finrank_eq_one_of_isCocomm
-import Theorems.Thm_HopfAlgebra_existsUnique_bialgHom_baseChange_eq_of_pow_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_existsUnique_bialgHom_forall_apply_comp_eq_of_charZero
+public import Theorems.Thm_HopfAlgebra_convPow_finrank_eq_one_of_isCocomm
+public import Theorems.Thm_HopfAlgebra_existsUnique_bialgHom_baseChange_eq_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_existsUnique_bialgHom_forall_apply_comp_eq_of_finrank_eq_prime_pow_of_irreducible
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra CartierDual.instAlgebraBaseChangeDual CartierDual.instRingBaseChangeDual CartierDual.instModuleRestrictBaseChange CartierDual.instIsScalarTowerRestrictBaseChange MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra instIsScalarTowerTensorProduct_definitions
 attribute [-simp] HopfOrder.doubleCmp_tmul HopfOrder.tensorSqHom_tmul HopfOrder.baseChangeHom_tmul HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.FVectStructure.addChar_apply HopfAlgebra.FVectStructure.mk.sizeOf_spec HopfAlgebra.FVectStructure.mk.injEq HopfAlgebra.FVectStructure.unitsAct_apply HopfAlgebra.mem_vanishingIdealOfPoints_iff HopfAlgebra.liftPoint_mk HopfAlgebra.mem_ptSet_iff CartierDual.dualBaseChangeLin_tmul CartierDual.dualBaseChange_tmul CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply mem_flatClosure_iff
@@ -120,7 +125,7 @@ theorem ptsK_comp (H₁ : Type) [CommRing H₁] [HopfAlgebra R H₁] (H₂ : Typ
   rw [ptsK_apply, AlgHom.comp_apply, AlgHom.comp_apply, ptsK_apply]
   congr 1
   have := congrArg (fun Φ => Φ ((1 : K) ⊗ₜ[R] h)) hg
-  simp only [LinearMap.baseChange_tmul, AlgHom.toLinearMap_apply] at this
+  simp only [LinearMap.baseChange_tmul] at this
   exact this.symm
 
 theorem main [IsDomain R] [IsDiscreteValuationRing R] [CharZero R] [IsFractionRing R K]
@@ -169,10 +174,10 @@ theorem main [IsDomain R] [IsDiscreteValuationRing R] [CharZero R] [IsFractionRi
   · intro f
     have key := hψ (WithConv.toConv ((ptsK R K L H₁).symm f.ofConv))
     rw [eK_apply, eK_apply] at key
-    simp only [WithConv.ofConv_toConv, Equiv.apply_symm_apply] at key
+    simp only [Equiv.apply_symm_apply] at key
     rw [ptsK_comp R K L H₁ H₂ (g : H₂ →ₐ[R] H₁) (ψ : (K ⊗[R] H₂) →ₐ[K] (K ⊗[R] H₁)) hg,
       Equiv.apply_symm_apply] at key
-    simpa using key
+    exact key
   · intro g' hg'
 
     let ψ' : (K ⊗[R] H₂) →ₐc[K] (K ⊗[R] H₁) :=
@@ -181,14 +186,14 @@ theorem main [IsDomain R] [IsDiscreteValuationRing R] [CharZero R] [IsFractionRi
         = (ψ' : (K ⊗[R] H₂) →ₐ[K] (K ⊗[R] H₁)).toLinearMap := by
       apply TensorProduct.AlgebraTensorModule.ext
       intro a h
-      simp [ψ', LinearMap.baseChange_tmul, Bialgebra.TensorProduct.map_tmul]
+      simp [ψ', LinearMap.baseChange_tmul]
     have hψ' : ∀ F : WithConv ((K ⊗[R] H₁) →ₐ[K] L),
         eK R K L H₂ e₂ (WithConv.toConv ((WithConv.ofConv F).comp (ψ' : _ →ₐ[K] _))) = φ (eK R K L H₁ e₁ F) := by
       intro F
       rw [eK_apply, eK_apply, WithConv.ofConv_toConv,
         ptsK_comp R K L H₁ H₂ (g' : H₂ →ₐ[R] H₁) (ψ' : _ →ₐ[K] _) hbc]
       have := hg' (WithConv.toConv (ptsK R K L H₁ F.ofConv))
-      simpa using this
+      exact this
     have hψψ : ψ' = ψ := hψu ψ' hψ'
     apply hgu
     rw [hbc, hψψ]

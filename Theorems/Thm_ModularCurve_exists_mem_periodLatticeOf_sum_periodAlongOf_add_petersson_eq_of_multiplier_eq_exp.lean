@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_mem_periodLatticeOf_sum_periodAlongOf_add_petersson_eq_of_multiplier_eq_exp
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import P2M.Sol.S_ModularCurve_exists_mem_periodLatticeOf_sum_periodAlongOf_add_petersson_eq_of_multiplier_eq_exp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero
 

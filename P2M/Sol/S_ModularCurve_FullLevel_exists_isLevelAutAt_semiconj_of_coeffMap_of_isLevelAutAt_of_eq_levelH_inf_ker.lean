@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_conj_of_isLevelAutAt_of_isPrimitiveRoot_of_eq_levelH_inf_ker
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_conj_of_isLevelAutAt_of_isPrimitiveRoot_of_eq_levelH_inf_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_isLevelAutAt_semiconj_of_coeffMap_of_isLevelAutAt_of_eq_levelH_inf_ker
 
 set_option autoImplicit false
@@ -78,7 +83,7 @@ theorem isLevelAutAt_conj [CharZero L] (σ : L ≃+* L) (τ : ↥K ≃+* ↥K)
       ModularCurve.coeffMap σ.symm.toRingHom ((g x : ↥K) : LaurentSeries L) := by
     rw [conj_apply, hτx, coe_symm_apply σ τ hτ]
   rw [h1, ModularCurve.coeffMap_coeffMap]
-  exact hg k f₁ f₂ pf pg hf₁ hf₂ hg0 x hx (ι.comp σ.symm.toRingHom) (by simpa using hι)
+  exact hg k f₁ f₂ pf pg hf₁ hf₂ hg0 x hx (ι.comp σ.symm.toRingHom) (hι)
 
 end SemiconjKit
 

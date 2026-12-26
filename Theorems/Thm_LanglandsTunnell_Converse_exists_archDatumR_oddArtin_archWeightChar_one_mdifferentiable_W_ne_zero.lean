@@ -1,8 +1,14 @@
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_Converse_exists_archDatumR_oddArtin_archWeightChar_one_mdifferentiable_W_ne_zero
+module
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_Converse_exists_archDatumR_oddArtin_archWeightChar_one_mdifferentiable_W_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

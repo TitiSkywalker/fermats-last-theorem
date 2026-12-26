@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_isPullback_refl_comp_cancel_iso_symm_trans
 
 set_option autoImplicit false
@@ -143,7 +149,7 @@ theorem isPullback_id_of_isPullback_of_isPullback {S S' : Type u} [CommRing S] [
     (u : PolarisedAbelianScheme g d n S) (u'₁ u'₂ : PolarisedAbelianScheme g d n S')
     (h₁ : PolarisedAbelianScheme.IsPullback φ u u'₁) (h₂ : PolarisedAbelianScheme.IsPullback φ u u'₂) :
     PolarisedAbelianScheme.IsPullback (RingHom.id S') u'₁ u'₂ :=
-  isPullback_cancel φ (RingHom.id S') u u'₁ u'₂ h₁ (by simpa using h₂)
+  isPullback_cancel φ (RingHom.id S') u u'₁ u'₂ h₁ (h₂)
 
 theorem iso_of_isPullback_id {S : Type u} [CommRing S] (u u' : PolarisedAbelianScheme g d n S)
     (h : PolarisedAbelianScheme.IsPullback (RingHom.id S) u u') : PolarisedAbelianScheme.Iso u u' := by

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_mem_nonZeroDivisors_forall_mul_apply_mem_adicCompletionIntegers
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Submodule_FiniteAdeleBox
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_mem_nonZeroDivisors_forall_mul_apply_mem_adicCompletionIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_exists_ne_zero_natCast_smul_mem_finiteAdeleBox
 
 open scoped TensorProduct Pointwise

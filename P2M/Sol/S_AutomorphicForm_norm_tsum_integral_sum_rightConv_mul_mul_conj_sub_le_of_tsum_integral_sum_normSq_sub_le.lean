@@ -1,31 +1,27 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ResidualSpan
-import Theorems.Thm_AutomorphicForm_continuous_integral_rightConv_axis_mul_conj_of_isArchKFinite_family
-import Theorems.Thm_AutomorphicForm_continuous_rightConv_of_continuous_of_hasCompactSupport
-import Theorems.Thm_AutomorphicForm_integral_maximalCompact_comp_mul_eq_integral_of_forall_borel_mul_eq_modulus_mul
-import Mathlib.MeasureTheory.Integral.Prod
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_ResidualSpan
+public import Theorems.Thm_AutomorphicForm_continuous_integral_rightConv_axis_mul_conj_of_isArchKFinite_family
+public import Theorems.Thm_AutomorphicForm_continuous_rightConv_of_continuous_of_hasCompactSupport
+public import Theorems.Thm_AutomorphicForm_integral_maximalCompact_comp_mul_eq_integral_of_forall_borel_mul_eq_modulus_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_norm_tsum_integral_sum_rightConv_mul_mul_conj_sub_le_of_tsum_integral_sum_normSq_sub_le
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply UnramifiedWhittaker.ProductMeasureData.mk.injEq UnramifiedWhittaker.ProductMeasureData.mk.sizeOf_spec
@@ -150,7 +146,7 @@ theorem good_of_sub (X Y : ∀ e : ιE, Fin (n e) → ℝ → ℂ) (hY : ((∀ (
       rwa [add_sub_cancel] at this
     calc ‖X e j t‖ ^ (2 : ℕ) ≤ (‖Y e j t‖ + ‖X e j t - Y e j t‖) ^ (2 : ℕ) := pow_le_pow_left₀ (norm_nonneg _) h1 2
       _ ≤ 2 * ‖Y e j t‖ ^ (2 : ℕ) + 2 * ‖X e j t - Y e j t‖ ^ (2 : ℕ) := by
-          nlinarith [sq_nonneg (‖Y e j t‖ - ‖X e j t - Y e j t‖)]
+          linarith [sq_nonneg (‖Y e j t‖ - ‖X e j t - Y e j t‖)]
   have hle : ∀ e : ιE, (∫ t : ℝ, (∑ j : Fin (n e), ‖X e j t‖ ^ (2 : ℕ))) ≤ 2 * (∫ t : ℝ, (∑ j : Fin (n e), ‖Y e j t‖ ^ (2 : ℕ))) + 2 * (∫ t : ℝ, (∑ j : Fin (n e), ‖X e j t - Y e j t‖ ^ (2 : ℕ))) := by
     intro e
     have hI2 : Integrable (fun t : ℝ => 2 * (∑ j : Fin (n e), ‖Y e j t‖ ^ (2 : ℕ)) + 2 * (∑ j : Fin (n e), ‖X e j t - Y e j t‖ ^ (2 : ℕ))) :=
@@ -201,7 +197,7 @@ theorem abstract_stability (a : ∀ e : ιE, ℝ → Fin (n e) → Fin (n e) →
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun j _ => ?_
-    simp only [hD₁def, hD₂def, map_sub]
+    simp only [hD₁def, map_sub]
     ring
   have hint : ∀ e : ιE, (∫ t : ℝ, (∑ i : Fin (n e), ∑ j : Fin (n e), a e t i j * (X₂ e j t * conj (X₁ e i t)))) - (∫ t : ℝ, (∑ i : Fin (n e), ∑ j : Fin (n e), a e t i j * (Y₂ e j t * conj (Y₁ e i t)))) =
       (∫ t : ℝ, (∑ i : Fin (n e), ∑ j : Fin (n e), a e t i j * (X₂ e j t * conj (D₁ e i t)))) + (∫ t : ℝ, (∑ i : Fin (n e), ∑ j : Fin (n e), a e t i j * (D₂ e j t * conj (X₁ e i t)))) - (∫ t : ℝ, (∑ i : Fin (n e), ∑ j : Fin (n e), a e t i j * (D₂ e j t * conj (D₁ e i t)))) := by
@@ -375,7 +371,7 @@ theorem MatrixNormAx.pairing_bound
     rintro ⟨k, y⟩ hky
     have hy : y ∉ tsupport f := fun hy => hky ⟨Set.mem_univ _, hy⟩
     have : f y = 0 := image_eq_zero_of_notMem_tsupport hy
-    simp [Function.uncurry, hFdef, this]
+    simp [hFdef, this]
   have hswap := integral_integral_swap_of_hasCompactSupport (μ := maximalCompactHaar K)
     (ν := adelicGLHaar (Fin 2) (𝓞 K) K) hFc hFs
   have hLHS : (∫ k, rightConv K φ f (k : AdelicGL2 (𝓞 K) K) * conj (ψ (k : AdelicGL2 (𝓞 K) K))

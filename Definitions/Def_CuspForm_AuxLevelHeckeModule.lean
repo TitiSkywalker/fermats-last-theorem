@@ -1,6 +1,11 @@
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+module
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_CuspForm_HeckeAlgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

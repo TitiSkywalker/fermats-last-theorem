@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_surjective_doubleCoset_gammaH_zpowers_of_addOrderOf_eq
 
 set_option autoImplicit false
@@ -202,7 +207,7 @@ theorem mk_inv_eq_mk_inv_iff (γ γ' : SL(2, ℤ)) :
     have hyH : y ∈ CohCarrier.GammaH M H := (mem_GammaH_iff_col H y).mpr ⟨h, hh, hycol⟩
     refine ⟨y⁻¹, (CohCarrier.GammaH M H).inv_mem hyH, g ^ (-k), Subgroup.zpow_mem_zpowers g (-k), ?_⟩
     rw [hy]
-    simp only [mul_inv_rev, inv_inv, zpow_neg]
+    simp only [mul_inv_rev, inv_inv]
     group
 
 noncomputable def lift (v : {v : Fin 2 → ZMod M // addOrderOf v = M}) : SL(2, ℤ) :=

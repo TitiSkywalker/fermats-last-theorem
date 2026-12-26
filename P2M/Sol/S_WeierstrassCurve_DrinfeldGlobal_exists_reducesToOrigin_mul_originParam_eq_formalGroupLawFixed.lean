@@ -1,23 +1,28 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_exists_isPointsEval_apply_eq_some_of_eq_comp_zChartInclusion_of_isDomain
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_section_eq_of_specMap_comp_eq_of_injective
-import Theorems.Thm_WeierstrassCurve_exists_genericPoint_formalGroupLawFixed_eq_add
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_ringHom_originChartRing_eq
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originChart_rel
-import Theorems.Thm_WeierstrassProjModel_RelativeGroupLaw_exists_isOriginChartSection_iff_one_eq_kwZeroSect
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originChart_rel_unique_of_constantCoeff_eq_zero
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_eq_comp_zChartInclusion_of_eq_comp_originChartInclusion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_exists_isPointsEval_apply_eq_some_of_eq_comp_zChartInclusion_of_isDomain
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_section_eq_of_specMap_comp_eq_of_injective
+public import Theorems.Thm_WeierstrassCurve_exists_genericPoint_formalGroupLawFixed_eq_add
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_ringHom_originChartRing_eq
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originChart_rel
+public import Theorems.Thm_WeierstrassProjModel_RelativeGroupLaw_exists_isOriginChartSection_iff_one_eq_kwZeroSect
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originChart_rel_unique_of_constantCoeff_eq_zero
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_eq_comp_zChartInclusion_of_eq_comp_originChartInclusion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_exists_reducesToOrigin_mul_originParam_eq_formalGroupLawFixed
 attribute [-simp] WeierstrassProjModel.kw_lrThird_substHom_X WeierstrassCurve.DrinfeldGlobal.LevelTransport.mk.injEq WeierstrassCurve.DrinfeldGlobal.LevelTransport.mk.sizeOf_spec
 
@@ -99,7 +104,7 @@ theorem apply_sc_eq (W : WeierstrassCurve T) (P : Section W) (χ : OriginChartRi
       Spec.map (𝟙 _) := by rw [Spec.map_id]; exact h
   have h3 := Spec.map_injective h2
   have h4 := congrArg (fun g : CommRingCat.of T ⟶ CommRingCat.of T ↦ g.hom t) h3
-  simpa using h4
+  exact h4
 
 noncomputable def sectionOfChart (W : WeierstrassCurve T) (χ : OriginChartRing W →+* T)
     (hsc : ∀ t : T, χ (fromZeroRingHom (projModelGradingCR W) _ (algebraMap T ((projModelGradingCR W) 0) t)) = t) :
@@ -249,7 +254,7 @@ theorem solution
       intro t; rw [Algebra.algebraMap_self, RingHom.id_apply]; exact apply_sc_eq (W.map (algebraMap A (MvPowerSeries (Fin 2) A))) P χ hsec t
     have hrel := WeierstrassCurve.DrinfeldGlobal.originChart_rel (W.map (algebraMap A (MvPowerSeries (Fin 2) A))) χ hsc
     simp only [Algebra.algebraMap_self, RingHom.id_apply, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂,
-      WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, hu] at hrel
+      WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, hu] at hrel
     have hrel' := neg_fgGenW_rel W z hz
     have hv0 : MvPowerSeries.constantCoeff (χ (zOverY (W.map (algebraMap A (MvPowerSeries (Fin 2) A))))) = 0 := by
       have : originW χ = -χ (zOverY (W.map (algebraMap A (MvPowerSeries (Fin 2) A)))) := rfl

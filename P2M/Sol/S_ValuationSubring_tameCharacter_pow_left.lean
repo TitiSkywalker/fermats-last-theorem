@@ -1,15 +1,13 @@
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.FieldTheory.Minpoly.Basic
-import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Algebra.Group.Submonoid.BigOperators
-import Mathlib.Algebra.GroupWithZero.Units.Lemmas
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_tameCharacter_pow_left
 
 namespace DichTameRows
@@ -38,7 +36,7 @@ private theorem tameCharacter_pow_left_of_mem (π : AlgebraicClosure ℚ) {σ : 
     exact pow_mem hσπ m
   rw [tameCharacter_of_mem P _ _ hmem, tameCharacter_of_mem P _ _ hσπ, ← map_pow]
   congr 1
-  exact Subtype.ext (by simp only [SubmonoidClass.coe_pow]; exact hq)
+  exact Subtype.ext (by simp only; exact hq)
 
 private theorem pow_not_mem {u : AlgebraicClosure ℚ} (hu : u ∉ P) {m : ℕ} (hm : 0 < m) : u ^ m ∉ P := by
   have hu0 : u ≠ 0 := by

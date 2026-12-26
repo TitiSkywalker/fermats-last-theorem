@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_IsMaximal_of_isPrime_of_ne_bot_of_isIntegral_adjoin_singleton
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ theorem solution
   haveI hintR' : Algebra.IsIntegral R' D := by
     refine ⟨fun d => ?_⟩
     have h := (hint d).map_of_comp_eq incl (RingHom.id D) (by ext a; rfl)
-    simpa using h
+    exact h
 
   let Q : Ideal R' := P.comap (algebraMap R' D)
   haveI hQp : Q.IsPrime := Ideal.comap_isPrime _ P

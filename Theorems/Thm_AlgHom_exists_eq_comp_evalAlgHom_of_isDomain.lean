@@ -1,10 +1,14 @@
-import Mathlib.RingTheory.Etale.Field
-import Mathlib.RingTheory.Etale.Pi
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.FieldTheory.AbsoluteGaloisGroup
-import P2M.Util
-import P2M.Sol.S_AlgHom_exists_eq_comp_evalAlgHom_of_isDomain
+module
+public import Mathlib.RingTheory.Etale.Field
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.FieldTheory.AbsoluteGaloisGroup
+public import P2M.Util
+public import P2M.Sol.S_AlgHom_exists_eq_comp_evalAlgHom_of_isDomain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AlgHom.exists_eq_comp_evalAlgHom_of_isDomain
     {K : Type*} [Field K] {Ω : Type*} [CommRing Ω] [Algebra K Ω] [IsDomain Ω]

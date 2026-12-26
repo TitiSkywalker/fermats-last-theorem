@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_MvPowerSeries_exists_algEquiv_apply_X_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_MvPowerSeries_exists_algEquiv_apply_X_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_algEquiv_apply_U_eq_mul
 
 set_option autoImplicit false
@@ -49,9 +54,9 @@ theorem solution
     · rw [if_neg, if_neg hij]
       intro hle
       have := hle i
-      simp [Finsupp.single_apply, hij, Ne.symm hij] at this
+      simp [Finsupp.single_apply, hij] at this
   obtain ⟨e, he⟩ := MvPowerSeries.exists_algEquiv_apply_X_eq f
-    (by intro i; fin_cases i <;> simp [f, constantCoeff_X])
+    (by intro i; fin_cases i <;> simp [f])
     (by
       rw [Matrix.det_fin_two]
       simp only [Matrix.of_apply, hf0, hf1, hcoeff]
@@ -69,7 +74,7 @@ theorem solution
     ring
   have hu : IsUnit (1 + κ * (X 0 * X 1) : MvPowerSeries (Fin 2) Ô) := by
     rw [isUnit_iff_constantCoeff]
-    simp [constantCoeff_X]
+    simp
   have hmap : I = I.map (e : MvPowerSeries (Fin 2) Ô →+* MvPowerSeries (Fin 2) Ô) := by
     rw [hI, Ideal.map_span, Set.image_singleton]
     show Ideal.span {P} = Ideal.span {e P}

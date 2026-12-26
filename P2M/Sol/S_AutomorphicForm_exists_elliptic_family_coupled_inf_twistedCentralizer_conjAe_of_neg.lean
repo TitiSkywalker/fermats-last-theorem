@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_centralizer_twistedCentralizer_of_isNormConjugator
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_centralizer_twistedCentralizer_of_isNormConjugator
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_elliptic_family_coupled_inf_twistedCentralizer_conjAe_of_neg
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
 
@@ -122,8 +127,8 @@ theorem coe_Zof (u : ℝˣ) : ((Zof u : Gcx) : Mcx) = scM (iotaE (u : ℝ)) := b
   ext i j
   by_cases h : i = j
   · subst h
-    simp [iotaM_apply, scM, Matrix.GeneralLinearGroup.scalar, iotaE]
-  · simp [iotaM_apply, scM, Matrix.diagonal_apply_ne _ h, Matrix.GeneralLinearGroup.scalar, iotaE]
+    simp [iotaM_apply, scM, iotaE]
+  · simp [iotaM_apply, scM, Matrix.diagonal_apply_ne _ h, iotaE]
 
 theorem Zof_comm (u : ℝˣ) (g : Gcx) : Zof u * g = g * Zof u := by
   apply Units.ext
@@ -135,7 +140,7 @@ theorem coe_mul_sigma (δ : Gcx) :
 
 theorem normString_two (δ : Gcx) :
     normString ℝ ℂ ℝ Complex.conjAe δ = δ * sigmaGL ℝ ℂ ℝ Complex.conjAe δ := by
-  simp [normString, Complex.finrank_real_complex, List.range_succ]
+  simp [normString, Complex.finrank_real_complex]
 
 theorem toTensorGL_scalar (c : ℝˣ) :
     toTensorGL ℝ ℂ ℝ (Matrix.GeneralLinearGroup.scalar (Fin 2) c) = Zof c := rfl
@@ -176,7 +181,7 @@ def rot (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![Real.cos θ, -Real.sin θ;
 
 theorem rot_mul_rot_neg (θ : ℝ) : rot θ * rot (-θ) = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [rot, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_neg, Real.sin_neg] <;> nlinarith [Real.sin_sq_add_cos_sq θ]
+    simp [rot, Matrix.mul_apply, Fin.sum_univ_two, Real.sin_neg] <;> linarith [Real.sin_sq_add_cos_sq θ]
 
 theorem rot_neg_mul_rot (θ : ℝ) : rot (-θ) * rot θ = 1 := by
   have := rot_mul_rot_neg (-θ); rwa [neg_neg] at this
@@ -225,7 +230,7 @@ theorem sigmaGL_dU (φ : ℝ) : sigmaGL ℝ ℂ ℝ Complex.conjAe (dU φ) = (dU
   show _ = Matrix.diagonal ![lamE (Complex.exp (-(Complex.I * φ))), lamE (Complex.exp (Complex.I * φ))]
   ext i j
   by_cases h : i = j
-  · subst h; fin_cases i <;> simp [sigE_lamE, ← Complex.exp_conj, Complex.conj_I]
+  · subst h; fin_cases i <;> simp [sigE_lamE, ← Complex.exp_conj]
   · simp [Matrix.diagonal_apply_ne _ h]
 
 theorem continuous_dU : Continuous dU := by
@@ -235,7 +240,7 @@ theorem continuous_dU : Continuous dU := by
     continuous_lamE.comp (Complex.continuous_exp.comp (continuous_const.mul Complex.continuous_ofReal).neg)
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [coe_dU, Matrix.diagonal] <;> first | exact hc _ | exact hc' _ | exact continuous_const
+    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;> first | exact hc _ | exact hc' _ | exact continuous_const
   · have : (fun φ : ℝ => ((dU φ)⁻¹ : Gcx).val) = fun φ : ℝ =>
         Matrix.diagonal ![lamE (Complex.exp (-(Complex.I * (φ : ℂ)))), lamE (Complex.exp (Complex.I * (φ : ℂ)))] := rfl
     rw [this]
@@ -287,7 +292,7 @@ theorem Q0_mul_rot (θ : ℝ) : Q0 * toTensorGL ℝ ℂ ℝ (rotU θ) = dU θ * 
   show RM (mkL 1 Complex.I 1 (-Complex.I)) * _ = _ * RM (mkL 1 Complex.I 1 (-Complex.I))
   rw [RM_mkL, exp_I_mul, exp_neg_I_mul]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, rotU, rot] <;> ring_nf <;> simp [Complex.I_sq] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two, rotU, rot] <;> ring_nf <;> simp <;> ring
 
 def m0 (c : ℝˣ) : GL (Fin 2) ℝ :=
   ⟨!![0, (c : ℝ); 1, 0], !![0, 1; (c : ℝ)⁻¹, 0],
@@ -307,7 +312,7 @@ theorem dU_M_dU (c : ℝˣ) (φ : ℝ) : dU φ * toTensorGL ℝ ℂ ℝ (m0 c) *
     rw [← Complex.exp_add, add_neg_cancel, Complex.exp_zero]
   have h2 : Complex.exp (-(Complex.I * φ)) * Complex.exp (Complex.I * φ) = 1 := by rw [mul_comm, h1]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
   · rw [mul_comm, ← mul_assoc, mul_comm (Complex.exp _), h1, one_mul]
   · rw [h2]
 
@@ -321,10 +326,10 @@ theorem hilbert90_neg (c : ℝˣ) (hc : (c : ℝ) < 0) (δ : Gcx)
     exact h
   have h00 : D 0 0 * conj (D 0 0) + D 0 1 * conj (D 1 0) = c := by
     have := congrFun (congrFun hDD 0) 0
-    simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    simpa [Matrix.mul_apply] using this
   have h10 : D 1 0 * conj (D 0 0) + D 1 1 * conj (D 1 0) = 0 := by
     have := congrFun (congrFun hDD 1) 0
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide)] using this
+    simpa [Matrix.mul_apply, Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide)] using this
   have hd10 : D 1 0 ≠ 0 := by
     intro h0
     rw [h0, map_zero, mul_zero, add_zero, Complex.mul_conj] at h00
@@ -343,7 +348,7 @@ theorem hilbert90_neg (c : ℝˣ) (hc : (c : ℝ) < 0) (δ : Gcx)
   apply RM_injective
   rw [RM_mul, RM_mul, RM_sigM, hRP, RM_coe_M, ← hD]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   · exact h00
   · exact h10
 
@@ -425,7 +430,7 @@ def rot (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![Real.cos θ, -Real.sin θ;
 
 theorem rot_mul_rot_neg (θ : ℝ) : rot θ * rot (-θ) = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [rot, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_neg, Real.sin_neg] <;> nlinarith [Real.sin_sq_add_cos_sq θ]
+    simp [rot, Matrix.mul_apply, Fin.sum_univ_two, Real.sin_neg] <;> linarith [Real.sin_sq_add_cos_sq θ]
 
 theorem rot_neg_mul_rot (θ : ℝ) : rot (-θ) * rot θ = 1 := by
   have := rot_mul_rot_neg (-θ); rwa [neg_neg] at this
@@ -441,8 +446,8 @@ theorem coe_gam (c : ℝˣ) (θ : ℝ) : ((gam c θ : GL (Fin 2) ℝ) : Matrix (
 theorem gam_regular (c : ℝˣ) {θ : ℝ} (hθ : Real.sin θ ≠ 0) : IsRegularSemisimple (gam c θ) := by
   rw [isRegularSemisimple_iff_ne_zero, coe_gam]
   have : Matrix.trace ((c : ℝ) • rot θ) ^ 2 - 4 * Matrix.det ((c : ℝ) • rot θ) = -(4 * (c : ℝ) ^ 2 * Real.sin θ ^ 2) := by
-    simp [rot, Matrix.trace_fin_two, Matrix.det_fin_two, Matrix.smul_apply]
-    nlinarith [Real.sin_sq_add_cos_sq θ]
+    simp [rot, Matrix.trace_fin_two, Matrix.smul_apply]
+    linarith [Real.sin_sq_add_cos_sq θ]
   rw [this, neg_ne_zero]
   exact mul_ne_zero (mul_ne_zero four_ne_zero (pow_ne_zero _ c.ne_zero)) (pow_ne_zero _ hθ)
 
@@ -463,12 +468,12 @@ theorem mem_centralizer_gam_iff (c : ℝˣ) {θ : ℝ} (hθ : Real.sin θ ≠ 0)
     have hc0 : (c : ℝ) ≠ 0 := c.ne_zero
     constructor
     · have : (c : ℝ) * Real.sin θ * ((x : Matrix (Fin 2) (Fin 2) ℝ) 1 1 - (x : Matrix (Fin 2) (Fin 2) ℝ) 0 0) = 0 := by
-        nlinarith [h00, h01]
+        linarith [h00, h01]
       rcases mul_eq_zero.1 this with h | h
       · exact absurd h (mul_ne_zero hc0 hθ)
       · linarith
     · have : (c : ℝ) * Real.sin θ * ((x : Matrix (Fin 2) (Fin 2) ℝ) 0 1 + (x : Matrix (Fin 2) (Fin 2) ℝ) 1 0) = 0 := by
-        nlinarith [h00, h01]
+        linarith [h00, h01]
       rcases mul_eq_zero.1 this with h | h
       · exact absurd h (mul_ne_zero hc0 hθ)
       · linarith
@@ -506,7 +511,7 @@ theorem tendsto_gam (c : ℝˣ) :
     Tendsto (gam c) (nhdsWithin 0 (Set.Ioi 0)) (nhds (Matrix.GeneralLinearGroup.scalar (Fin 2) c)) := by
   have h0 : gam c 0 = Matrix.GeneralLinearGroup.scalar (Fin 2) c := by
     apply Units.ext; rw [coe_gam]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [rot, Matrix.GeneralLinearGroup.scalar, Matrix.scalar_apply, Matrix.diagonal]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [rot, Matrix.scalar_apply, Matrix.diagonal]
   rw [← h0]
   exact ((continuous_gam c).tendsto 0).mono_left nhdsWithin_le_nhds
 
@@ -590,12 +595,12 @@ theorem conjAe_generates : ∀ θ : ℂ ≃ₐ[ℝ] ℂ, θ ∈ Subgroup.zpowers
   rcases Complex.real_algHom_eq_id_or_conj (θ : ℂ →ₐ[ℝ] ℂ) with h | h
   · have hθ : θ = 1 := AlgEquiv.ext fun x => by
       have := AlgHom.congr_fun h x
-      simpa using this
+      exact this
     rw [hθ]
     exact one_mem _
   · have hθ : θ = Complex.conjAe := AlgEquiv.ext fun x => by
       have := AlgHom.congr_fun h x
-      simpa using this
+      exact this
     rw [hθ]
     exact Subgroup.mem_zpowers _
 

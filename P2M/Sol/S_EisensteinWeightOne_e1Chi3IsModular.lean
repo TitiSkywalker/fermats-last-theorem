@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_EisensteinChiNegThree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinWeightOne_e1Chi3IsModular
 
 namespace S17E1
@@ -133,7 +139,7 @@ def hexForm (v : ℤ × ℤ) : ℤ :=
 lemma hexForm_nonneg (v : ℤ × ℤ) : 0 ≤ hexForm v := by
   obtain ⟨a, b⟩ := v
   simp only [hexForm_mk]
-  nlinarith [sq_nonneg (a + b), sq_nonneg a, sq_nonneg b]
+  linarith [sq_nonneg (a + b), sq_nonneg a, sq_nonneg b]
 
 lemma hexForm_eq_zero_iff (v : ℤ × ℤ) : hexForm v = 0 ↔ v = (0, 0) := by
   obtain ⟨a, b⟩ := v
@@ -147,7 +153,7 @@ lemma sq_add_sq_le_two_mul_hexForm (v : ℤ × ℤ) :
     v.1 ^ 2 + v.2 ^ 2 ≤ 2 * hexForm v := by
   obtain ⟨a, b⟩ := v
   simp only [hexForm_mk]
-  nlinarith [sq_nonneg (a + b)]
+  linarith [sq_nonneg (a + b)]
 
 def hexFormNat (v : ℤ × ℤ) : ℕ :=
   (hexForm v).toNat
@@ -301,7 +307,7 @@ lemma norm_hexThetaTerm (σ : ℂ) (p : ℤ × ℤ) :
 
 lemma sq_add_sq_le_two_mul_form (x y : ℝ) :
     x ^ 2 + y ^ 2 ≤ 2 * (x ^ 2 + x * y + y ^ 2) := by
-  nlinarith [sq_nonneg (x + y)]
+  linarith [sq_nonneg (x + y)]
 
 lemma summable_norm_cexp_neg_quadratic {a : ℂ} (ha : 0 < a.re) (b : ℂ) :
     Summable fun n : ℤ => ‖cexp (-π * a * (n : ℂ) ^ 2 + 2 * π * b * (n : ℂ))‖ := by
@@ -923,7 +929,7 @@ theorem slash_neg_one :
   rw [hsmul, hden]
   have hpow : ((-1 : ℂ)) ^ (-(1 : ℤ)) = -1 := by norm_num
   rw [hpow]
-  simp only [Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.smul_apply]
   push_cast
   ring
 
@@ -1096,10 +1102,10 @@ lemma sqrt_three_mul_sqrt_three : ((Real.sqrt 3 : ℝ) : ℂ) * ((Real.sqrt 3 : 
 lemma U_denom_ne_zero {z : ℂ} (hz : 0 < z.im) : (-3 : ℂ) * z + 1 ≠ 0 := by
   intro h
   have him : ((-3 : ℂ) * z + 1).im = -3 * z.im := by
-    simp [Complex.add_im, Complex.mul_im]
+    simp [Complex.mul_im]
   rw [h] at him
   simp only [Complex.zero_im] at him
-  nlinarith
+  linarith
 
 lemma U_smul_eq_fricke_translate_fricke {z : ℂ} (hz : 0 < z.im) :
     z / ((-3) * z + 1) = -1 / (3 * (-1 / (3 * z) + 1)) := by
@@ -1184,7 +1190,7 @@ theorem norm_latticeSum_le_of_one_le_im {τ : ℂ} (hτ : 1 ≤ τ.im) :
 
   have hgauss : Summable fun v : ℤ × ℤ =>
       Real.exp (-(π * (v.1 : ℝ) ^ 2)) * Real.exp (-(π * (v.2 : ℝ) ^ 2)) := by
-    simpa only [mul_one, one_mul] using summable_gaussian_prod one_pos
+    simpa only [mul_one] using summable_gaussian_prod one_pos
   have hsum_norm : Summable fun v : ℤ × ℤ => ‖latticeTerm τ v‖ :=
     Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hdom hgauss
   calc ‖latticeSum τ‖ ≤ ∑' v : ℤ × ℤ, ‖latticeTerm τ v‖ := norm_tsum_le_tsum_norm hsum_norm
@@ -1371,7 +1377,7 @@ theorem mdifferentiable_hexThetaH : MDiff hexThetaH := by
   rw [UpperHalfPlane.mdifferentiable_iff]
   refine DifferentiableOn.congr (f := latticeSum) differentiableOn_latticeSum
     (fun z hz => ?_)
-  simp [hexThetaH, Function.comp_apply, UpperHalfPlane.ofComplex_apply_of_im_pos hz]
+  simp [hexThetaH, UpperHalfPlane.ofComplex_apply_of_im_pos hz]
 
 theorem e1Chi3IsModular_of_repCount (hW1 : RepresentationCountAgrees) :
     E1Chi3IsModular :=
@@ -1403,7 +1409,7 @@ theorem four_mul_hexForm (x y : ℤ) :
   unfold hexForm; ring
 
 theorem hexForm_nonneg (x y : ℤ) : 0 ≤ hexForm x y := by
-  nlinarith [four_mul_hexForm x y, sq_nonneg (2 * x + y), sq_nonneg y]
+  linarith [four_mul_hexForm x y, sq_nonneg (2 * x + y), sq_nonneg y]
 
 theorem hexForm_eq_zero_iff {x y : ℤ} : hexForm x y = 0 ↔ x = 0 ∧ y = 0 := by
   constructor
@@ -1431,7 +1437,7 @@ theorem snd_abs_le_of_hexForm_eq {x y : ℤ} {n : ℕ} (h : hexForm x y = (n : �
     -(n : ℤ) ≤ y ∧ y ≤ (n : ℤ) := by
   have h4 : (2 * x + y) ^ 2 + 3 * y ^ 2 = 4 * (n : ℤ) := by
     rw [← four_mul_hexForm, h]
-  have h3 : 3 * y ^ 2 ≤ 4 * (n : ℤ) := by nlinarith [sq_nonneg (2 * x + y)]
+  have h3 : 3 * y ^ 2 ≤ 4 * (n : ℤ) := by linarith [sq_nonneg (2 * x + y)]
   have hn : (0 : ℤ) ≤ (n : ℤ) := Int.natCast_nonneg n
   constructor
   · nlinarith [sq_nonneg (y + (n : ℤ)), sq_nonneg y]
@@ -1450,7 +1456,7 @@ theorem mem_reprSols_iff {p : ℤ × ℤ} {n : ℕ} :
   · intro hp
     exact (Finset.mem_filter.mp hp).2
   · intro hp
-    exact Finset.mem_filter.mpr ⟨by simpa using mem_reprBox_of_hexForm_eq hp, hp⟩
+    exact Finset.mem_filter.mpr ⟨mem_reprBox_of_hexForm_eq hp, hp⟩
 
 theorem reprCount_zero : reprCount 0 = 1 := by decide
 
@@ -1693,7 +1699,7 @@ theorem sigmaChi_inert_pow {p : ℕ} (hp : p.Prime) (h2 : p % 3 = 2) (k : ℕ) :
 
 theorem reprCount_three_pow (k : ℕ) : reprCount (3 ^ k) = 6 := by
   induction k with
-  | zero => simpa using reprCount_one
+  | zero => exact reprCount_one
   | succ k ih => rw [pow_succ, mul_comm, reprCount_three_mul, ih]
 
 theorem reprCount_inert_pow {p : ℕ} (hp : p.Prime) (h2 : p % 3 = 2) (k : ℕ) :
@@ -1701,7 +1707,7 @@ theorem reprCount_inert_pow {p : ℕ} (hp : p.Prime) (h2 : p % 3 = 2) (k : ℕ) 
   have heven : ∀ j : ℕ, reprCount (p ^ (2 * j)) = 6 := by
     intro j
     induction j with
-    | zero => simpa using reprCount_one
+    | zero => exact reprCount_one
     | succ j ih =>
       have hstep : p ^ (2 * (j + 1)) = p ^ 2 * p ^ (2 * j) := by ring
       rw [hstep, reprCount_sq_mul_of_inert hp h2, ih]
@@ -1877,7 +1883,7 @@ def conj (z : HexInt) : HexInt := ⟨z.re + z.im, -z.im⟩
 @[scoped simp] theorem re_conj (z : HexInt) : z.conj.re = z.re + z.im := rfl
 @[scoped simp] theorem im_conj (z : HexInt) : z.conj.im = -z.im := rfl
 
-@[scoped simp] theorem conj_zero : (0 : HexInt).conj = 0 := by ext <;> simp [conj]
+@[scoped simp] theorem conj_zero : (0 : HexInt).conj = 0 := by ext <;> simp
 
 def norm (z : HexInt) : ℤ := hexForm z.re z.im
 
@@ -1968,12 +1974,12 @@ theorem norm_mod_lt (x : HexInt) {y : HexInt} (hy : y ≠ 0) : (x % y).norm < y.
   have hre : ((x % y) * y.conj).re
       = (x * y.conj).re - y.norm * nearestDiv (x * y.conj).re y.norm := by
     rw [hkey]
-    simp only [re_sub, re_mul, im_mul, im_intCast, re_intCast, div_def]
+    simp only [re_sub, re_mul, im_intCast, re_intCast, div_def]
     ring
   have him : ((x % y) * y.conj).im
       = (x * y.conj).im - y.norm * nearestDiv (x * y.conj).im y.norm := by
     rw [hkey]
-    simp only [im_sub, re_mul, im_mul, im_intCast, re_intCast, div_def]
+    simp only [im_sub, im_mul, im_intCast, re_intCast, div_def]
     ring
 
   obtain ⟨hA1, hA2⟩ := nearestDiv_bound hn (x * y.conj).re
@@ -1989,7 +1995,7 @@ theorem norm_mod_lt (x : HexInt) {y : HexInt} (hy : y ≠ 0) : (x % y).norm < y.
     have h3 : (0 : ℤ) ≤ (y.norm - 2 * A) * (y.norm + 2 * B) := by nlinarith
     have h4 : (0 : ℤ) ≤ (y.norm + 2 * A) * (y.norm - 2 * B) := by nlinarith
     simp only [hexForm]
-    nlinarith
+    linarith
 
   have hprod : hexForm A B = (x % y).norm * y.norm := by
     rw [hA_def, hB_def]
@@ -2052,7 +2058,7 @@ private theorem exists_nat_prime_dvd_of_dvd_natCast {π : HexInt} (hπ : Prime �
   | _ k ih =>
     intro hk0 hπk
     rcases eq_or_ne k 1 with rfl | hk1
-    · exact absurd (isUnit_of_dvd_one (by simpa using hπk)) hπ.not_unit
+    · exact absurd (isUnit_of_dvd_one (hπk)) hπ.not_unit
     have hkp : k.minFac.Prime := Nat.minFac_prime hk1
     have hkd : k.minFac ∣ k := Nat.minFac_dvd k
     have hsplit : (k : HexInt) = (k.minFac : HexInt) * ((k / k.minFac : ℕ) : HexInt) := by
@@ -2143,7 +2149,7 @@ theorem exists_factorization :
     rcases Nat.eq_zero_or_pos m with rfl | hm0
     · have hn1 : n = 1 := by simpa using hmn
       subst hn1
-      have hγ0 : γ = 0 := norm_eq_zero_iff.mp (by simpa using hγ)
+      have hγ0 : γ = 0 := norm_eq_zero_iff.mp (hγ)
       exact ⟨0, 1, by simp [hγ0], by simp, by simp⟩
     rcases eq_or_ne m 1 with rfl | hm1
     · exact ⟨1, γ, by simp, by simp, by simpa using hγ⟩
@@ -2223,10 +2229,10 @@ theorem dvd_of_mul_eq_mul {α β α' β' : HexInt} {m n : ℕ} (hmn : Nat.Coprim
     have hd2 : d.norm ∣ (n : ℤ) := hβ' ▸ norm_dvd_norm (EuclideanDomain.gcd_dvd_right α β')
     have hdnat1 : d.norm.natAbs ∣ m := by
       have := Int.natAbs_dvd_natAbs.mpr hd1
-      simpa using this
+      exact this
     have hdnat2 : d.norm.natAbs ∣ n := by
       have := Int.natAbs_dvd_natAbs.mpr hd2
-      simpa using this
+      exact this
     have hd1' : d.norm.natAbs = 1 := Nat.eq_one_of_dvd_one (hmn ▸ Nat.dvd_gcd hdnat1 hdnat2)
     refine isUnit_iff_norm_eq_one.mpr ?_
     have := norm_nonneg d
@@ -2348,7 +2354,7 @@ theorem orbitCountMultiplicative_holds : OrbitCountMultiplicative := by
   rcases eq_or_ne n 0 with rfl | hn
   · have hm1 : m = 1 := by simpa using hmn
     subst hm1
-    simp [reprCount_zero, reprCount_one]
+    simp [reprCount_one]
 
   have hcount : (reprSols m ×ˢ reprSols n).card
       = ∑ γp ∈ reprSols (m * n), ((reprSols m ×ˢ reprSols n).filter
@@ -2543,13 +2549,13 @@ theorem exists_hexForm_eq_prime {p : ℕ} (hp : p.Prime) (h1 : p % 3 = 1) :
     mul_nonneg (by omega) (by omega)
   have hlt : hexForm x y < 3 * (p : ℤ) := by
     simp only [hexForm]
-    nlinarith
+    linarith
 
   obtain ⟨m, hm⟩ := hdvd
   have hppos : (0 : ℤ) < (p : ℤ) := by exact_mod_cast hp.pos
   have hm1 : 0 < m := by
     rcases lt_trichotomy m 0 with h | h | h
-    · nlinarith [mul_neg_of_pos_of_neg hppos h]
+    · linarith [mul_neg_of_pos_of_neg hppos h]
     · subst h
       rw [mul_zero] at hm
       omega
@@ -2570,7 +2576,7 @@ theorem exists_hexForm_eq_prime {p : ℕ} (hp : p.Prime) (h1 : p % 3 = 1) :
     have h2p : ((2 : ℕ) : ℤ) ∣ (p : ℤ) := by
       refine ⟨hexForm x' y', ?_⟩
       push_cast at hm ⊢
-      nlinarith [hm]
+      linarith [hm]
     have hpeq : p = 2 :=
       ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).mp (by exact_mod_cast h2p)).symm
     omega

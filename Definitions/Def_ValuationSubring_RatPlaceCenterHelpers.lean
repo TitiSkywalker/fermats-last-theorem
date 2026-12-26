@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import Definitions.Def_Deformations_ContinuousSMulDiscrete
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_WeierstrassCurve_ReductionMap
+public import Definitions.Def_Deformations_ContinuousSMulDiscrete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

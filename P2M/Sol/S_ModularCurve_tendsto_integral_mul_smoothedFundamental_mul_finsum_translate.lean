@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SmoothedFundamental
-import Theorems.Thm_ModularCurve_contDiff_and_finsum_smoothedFundamental_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SmoothedFundamental
+public import Theorems.Thm_ModularCurve_contDiff_and_finsum_smoothedFundamental_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_tendsto_integral_mul_smoothedFundamental_mul_finsum_translate
 attribute [-instance] FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions
 
@@ -67,7 +72,7 @@ theorem continuousAt_ofComplex' {z : ℂ} (hz : 0 < z.im) : ContinuousAt ofCompl
 theorem hasFDerivAt_sm (σ : SL(2, ℤ)) {z : ℂ} (hz : 0 < z.im) :
     HasFDerivAt (sm σ) (UpperHalfPlane.smulFDeriv (σ : GL (Fin 2) ℝ) z) z := by
   have := (UpperHalfPlane.hasStrictFDerivAt_smul (σ : GL (Fin 2) ℝ) ⟨z, hz⟩).hasFDerivAt
-  simp [sm, ModularGroup.sl_moeb] at this
+  simp [ModularGroup.sl_moeb] at this
   exact this
 
 theorem continuousOn_sm (σ : SL(2, ℤ)) : ContinuousOn (sm σ) 𝕌 := fun z hz =>
@@ -156,7 +161,7 @@ theorem det_identity (γ : SL(2, ℤ)) {z : ℂ} (hz : 0 < z.im) :
   have hn : (0 : ℝ) < ‖d‖ ^ 4 := by positivity
   have h1 : |(UpperHalfPlane.smulFDeriv (γ : GL (Fin 2) ℝ) z).det| = (‖d‖ ^ 4)⁻¹ := by
     rw [UpperHalfPlane.det_smulFDeriv, hdet, ← hd]
-    simp [abs_of_pos hn]
+    simp
   rw [h1, hdsm]
   have hkey : ((‖d‖ : ℝ) : ℂ) ^ 4 = d ^ 2 * conj d ^ 2 := by
     have : (d * conj d) = ((‖d‖ : ℝ) : ℂ) ^ 2 := by
@@ -332,7 +337,7 @@ theorem main (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
     simp only [hh, sm]
     have key := AddMonoidHom.map_finsum (Complex.ofRealHom : ℝ →+* ℂ).toAddMonoidHom
       ((hS T).2.2.2.2.1 (ofComplex w))
-    simpa using key.symm
+    exact key.symm
   have hH01 : ∀ T w, ‖H T w‖ ≤ 1 := by
     intro T w
     rw [hHreal, Complex.norm_real, Real.norm_eq_abs, abs_le]

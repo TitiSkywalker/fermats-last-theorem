@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_qExpansion_coeff_eq_zero_of_isBigO_exp_neg
 
 set_option autoImplicit false
@@ -17,7 +23,7 @@ theorem norm_integrand_le (f : ℍ → ℂ) (n : ℕ) {C L t A : ℝ} (ht : 0 < 
         f ⟨u + t * (UpperHalfPlane.I : ℂ), by simpa using ht⟩‖ ≤
       max C 0 * Real.exp (2 * Real.pi * ((n : ℝ) - L) * t) := by
   set τ : ℍ := ⟨u + t * (UpperHalfPlane.I : ℂ), by simpa using ht⟩ with hτ
-  have hI : (u + t * (UpperHalfPlane.I : ℂ)).im = t := by simp [UpperHalfPlane.I]
+  have hI : (u + t * (UpperHalfPlane.I : ℂ)).im = t := by simp
   have him : τ.im = t := by rw [hτ]; exact hI
   rw [norm_mul, norm_div, norm_one, norm_pow, Periodic.norm_qParam]
   have h1 : (1 : ℝ) / Real.exp (-2 * Real.pi * (u + t * (UpperHalfPlane.I : ℂ)).im / 1) ^ n =
@@ -51,7 +57,7 @@ theorem main (f : ℍ → ℂ)
     intro t hAt
     have ht : 0 < t := lt_of_lt_of_le one_pos ((le_max_right A 1).trans hAt)
     have hint := qExpansion_coeff_eq_intervalIntegral one_pos hper hhol hbdd n ht
-    simp only [Complex.ofReal_one, div_one, one_mul] at hint
+    simp only [Complex.ofReal_one, div_one] at hint
     rw [ha, hint]
     have := intervalIntegral.norm_integral_le_of_norm_le_const (a := (0 : ℝ)) (b := 1)
       (f := fun u : ℝ => 1 / Periodic.qParam 1 (u + t * (UpperHalfPlane.I : ℂ)) ^ n *

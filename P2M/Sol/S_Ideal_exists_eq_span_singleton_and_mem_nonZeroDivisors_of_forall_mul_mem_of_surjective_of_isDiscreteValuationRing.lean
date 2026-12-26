@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Ideal_isPrincipal_of_surjective_of_isDiscreteValuationRing_of_ker_eq_span_singleton_of_forall_mul_mem
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_isPrincipal_of_surjective_of_isDiscreteValuationRing_of_ker_eq_span_singleton_of_forall_mul_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_exists_eq_span_singleton_and_mem_nonZeroDivisors_of_forall_mul_mem_of_surjective_of_isDiscreteValuationRing
 
 set_option autoImplicit false

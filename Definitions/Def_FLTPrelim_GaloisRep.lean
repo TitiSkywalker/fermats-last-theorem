@@ -1,14 +1,18 @@
+module
 /-
 Copyright (c) 2024 Imperial College London FLT project contributors.
 Released under Apache 2.0 license.
 Adapted from the Imperial College London FLT formalization
 (https://github.com/ImperialCollegeLondon/FLT).
 -/
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.Algebra.GroupWithZero.Action.Basic
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

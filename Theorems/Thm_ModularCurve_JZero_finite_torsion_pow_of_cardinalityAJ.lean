@@ -1,8 +1,14 @@
-import Definitions.Def_ModularCurve_EichlerShimuraData
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_Repartitions
-import P2M.Util
-import P2M.Sol.S_ModularCurve_JZero_finite_torsion_pow_of_cardinalityAJ
+module
+public import Definitions.Def_ModularCurve_EichlerShimuraData
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_JZero_finite_torsion_pow_of_cardinalityAJ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicCurve ModularCurve
 

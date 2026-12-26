@@ -1,18 +1,22 @@
-import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
-import Theorems.Thm_ModularCurve_FullLevel_Idx_smul_eq_pow_of_tameCharacter_eq_of_algebraMap_eq_pow_succ
-import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_pow_inv_eq_levelAutBar_of_diag_conj
-import Theorems.Thm_ModularCurve_FullLevel_arithmeticGalois_mul_ofAlgAut_levelAutBar_inv_smul
-import Theorems.Thm_ValuationSubring_tameCharacter_eq_one_iff_apply_eq_and_conj_mem_and_exists_apply_eq_of_pow_sq_sub_one_eq
-import Theorems.Thm_ValuationSubring_tameCharacter_pow_sq_sub_one_eq_one_of_mem_inertiaSubgroupIn
-import Definitions.Def_AlgebraicCurve_SemistableChartsComap
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringTelescope
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringGuards
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringNaturality
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_DrinfeldCurve_TateRep
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringInertiaIgusa
-import P2M.Util
+module
+public import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_Idx_smul_eq_pow_of_tameCharacter_eq_of_algebraMap_eq_pow_succ
+public import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_pow_inv_eq_levelAutBar_of_diag_conj
+public import Theorems.Thm_ModularCurve_FullLevel_arithmeticGalois_mul_ofAlgAut_levelAutBar_inv_smul
+public import Theorems.Thm_ValuationSubring_tameCharacter_eq_one_iff_apply_eq_and_conj_mem_and_exists_apply_eq_of_pow_sq_sub_one_eq
+public import Theorems.Thm_ValuationSubring_tameCharacter_pow_sq_sub_one_eq_one_of_mem_inertiaSubgroupIn
+public import Definitions.Def_AlgebraicCurve_SemistableChartsComap
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringTelescope
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringGuards
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringNaturality
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_DrinfeldCurve_TateRep
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringInertiaIgusa
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_forall_mem_dom_teleChart_eIg_arithmeticGalois_smul_of_inertiaIgusaInftyClause_of_eq_three
 
 set_option autoImplicit false
@@ -53,12 +57,12 @@ theorem RedNat.exists_mem_Gamma0_redQ_inv_smul_lineInfty_eq (q : ℕ) [Fact q.Pr
         rw [Projectivization.smul_mk]
         show Projectivization.mk (ZMod q) (Matrix.mulVec !![0, (v 1)⁻¹; -(v 1), 0] v) _ = _
         congr 1
-        ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail, ha, hb, ModularCurve.FullLevel.lineInfty]
+        ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail, ha, hb]
       · refine ⟨⟨!![(v 0)⁻¹, 0; -(v 1), v 0], by rw [Matrix.det_fin_two_of, zero_mul, sub_zero, inv_mul_cancel₀ ha]⟩, ?_⟩
         rw [Projectivization.smul_mk]
         show Projectivization.mk (ZMod q) (Matrix.mulVec !![(v 0)⁻¹, 0; -(v 1), v 0] v) _ = _
         congr 1
-        ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail, ha, ModularCurve.FullLevel.lineInfty]; ring
+        ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail, ha]; ring
   obtain ⟨g, hg⟩ := key
   obtain ⟨γ, hγ, hmap⟩ := (CongruenceSubgroup.exists_mem_Gamma_map_eq_of_not_dvd M' q hqM').1 g
   refine ⟨γ, ?_, ?_⟩
@@ -78,11 +82,11 @@ theorem RedNat.exists_mem_Gamma0_diag_conj (q : ℕ) [Fact q.Prime] (M' : ℕ) [
   set D' : Matrix (Fin 2) (Fin 2) (ZMod q) := !![(1 : ZMod q), 0; 0, ((d⁻¹ : (ZMod q)ˣ) : ZMod q)] with hD'
   have hDD' : D' * D = 1 := by
     rw [hD, hD']
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, -ZMod.inv_coe_unit]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, -ZMod.inv_coe_unit]
   set A : Matrix (Fin 2) (Fin 2) (ZMod q) := (α : Matrix (Fin 2) (Fin 2) ℤ).map (Int.cast : ℤ → ZMod q) with hA
   have hAdet : A.det = 1 := by
     have := Matrix.SpecialLinearGroup.det_coe (Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod q)) α)
-    simpa using this
+    exact this
   have hdet : (D * A * D').det = 1 := by
     rw [Matrix.det_mul, Matrix.det_mul, hAdet, hD, hD', Matrix.det_fin_two_of, Matrix.det_fin_two_of]
     simp [-ZMod.inv_coe_unit]
@@ -92,7 +96,7 @@ theorem RedNat.exists_mem_Gamma0_diag_conj (q : ℕ) [Fact q.Prime] (M' : ℕ) [
     exact (CongruenceSubgroup.Gamma_mem.mp hα').2.2.1
   · have h' : (α' : Matrix (Fin 2) (Fin 2) ℤ).map (Int.cast : ℤ → ZMod q) = D * A * D' := by
       have := congrArg (fun g : SL(2, ZMod q) => (g : Matrix (Fin 2) (Fin 2) (ZMod q))) hmap
-      simpa using this
+      exact this
     rw [h', Matrix.mul_assoc, Matrix.mul_assoc, hDD', Matrix.mul_one]
 
 theorem RedNat.exists_unit_algebraMap_eq_pow_succ (q : ℕ) [Fact q.Prime] (α : (GaloisField q 2)ˣ) :
@@ -119,7 +123,7 @@ theorem RedNat.exists_unit_algebraMap_eq_pow_succ (q : ℕ) [Fact q.Prime] (α :
     rwa [ZMod.card] at this
   have hdeg : f.natDegree = q := FiniteField.X_pow_card_sub_X_natDegree_eq (ZMod q) hq.one_lt
   have hcardroots : f.roots.card = f.natDegree := by
-    rw [hroots, hdeg]; simp [ZMod.card]
+    rw [hroots, hdeg]; simp
   have hmaproots := Polynomial.roots_map_of_injective_of_card_eq_natDegree (algebraMap (ZMod q) (GaloisField q 2)).injective hcardroots
   have hxroot : x ∈ (f.map (algebraMap (ZMod q) (GaloisField q 2))).roots := by
     rw [Polynomial.mem_roots', Polynomial.IsRoot]
@@ -131,7 +135,7 @@ theorem RedNat.exists_unit_algebraMap_eq_pow_succ (q : ℕ) [Fact q.Prime] (α :
   obtain ⟨d₀, -, hd₀⟩ := hxroot
   have hd₀ne : d₀ ≠ 0 := by
     rintro rfl; rw [map_zero] at hd₀; exact pow_ne_zero _ α.ne_zero hd₀.symm
-  exact ⟨Units.mk0 d₀ hd₀ne, by simpa using hd₀⟩
+  exact ⟨Units.mk0 d₀ hd₀ne, hd₀⟩
 
 end Helpers
 

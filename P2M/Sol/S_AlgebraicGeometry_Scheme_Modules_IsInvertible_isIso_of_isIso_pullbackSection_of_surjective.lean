@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullbackSection_eq_zero_iff_mem_support_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top_monoidalV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullbackSection_eq_zero_iff_mem_support_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top_monoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_of_isIso_pullbackSection_of_surjective
 
 set_option autoImplicit false
@@ -33,7 +38,7 @@ theorem isIso_pullbackSection_comp {X Y Z : Scheme.{0}} (a : Z ⟶ Y) (g : Y ⟶
   haveI i0 : IsIso (Scheme.Modules.pullbackSection g s) := hs
   have h1 : (Scheme.Modules.pullback g).map s =
       (Scheme.Modules.pullbackUnitIso g).hom ≫ Scheme.Modules.pullbackSection g s := by
-    simp [Scheme.Modules.pullbackSection_def]
+    simp
   haveI i1 : IsIso ((Scheme.Modules.pullback g).map s) := by
     rw [h1]; exact @IsIso.comp_isIso _ _ _ _ _ _ _ inferInstance i0
   haveI i2 : IsIso ((Scheme.Modules.pullback a).map ((Scheme.Modules.pullback g).map s)) := Functor.map_isIso _ _

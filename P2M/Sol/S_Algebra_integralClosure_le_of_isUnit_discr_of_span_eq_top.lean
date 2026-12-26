@@ -1,12 +1,18 @@
-import Mathlib
-import Theorems.Thm_Algebra_isIntegral_trace_of_finiteDimensional
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_isIntegral_trace_of_finiteDimensional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_integralClosure_le_of_isUnit_discr_of_span_eq_top
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open Matrix
 open scoped nonZeroDivisors

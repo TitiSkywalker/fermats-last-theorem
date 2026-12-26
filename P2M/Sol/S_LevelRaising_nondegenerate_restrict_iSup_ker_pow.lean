@@ -1,11 +1,17 @@
-import Mathlib.LinearAlgebra.BilinearForm.Properties
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.Algebra.Lie.OfAssociative
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+public import Mathlib.RingTheory.Artinian.Module
+public import Mathlib.Algebra.Lie.OfAssociative
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LevelRaising_nondegenerate_restrict_iSup_ker_pow
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 namespace LevelRaisingAux
@@ -26,9 +32,9 @@ private theorem bilin_pow_apply (B : LinearMap.BilinForm F V) (g : Module.End F 
 private theorem mem_iSup_ker_pow_iff (g : Module.End F V) (x : V) :
     x ∈ (⨆ n : ℕ, LinearMap.ker (g ^ n)) ↔ ∃ n : ℕ, (g ^ n) x = 0 := by
   have hdir : Directed (· ≤ ·) (fun n : ℕ => LinearMap.ker (g ^ n)) :=
-    Monotone.directed_le fun m n h => by simpa using g.iterateKer.monotone h
+    Monotone.directed_le fun m n h => g.iterateKer.monotone h
   rw [Submodule.mem_iSup_of_directed _ hdir]
-  simp [LinearMap.mem_ker]
+  simp
 
 private theorem bilin_eq_zero_of_mem_iSup_ker_of_mem_iInf_range (B : LinearMap.BilinForm F V)
     (g : Module.End F V) (hadj : ∀ x y, B (g x) y = B x (g y))

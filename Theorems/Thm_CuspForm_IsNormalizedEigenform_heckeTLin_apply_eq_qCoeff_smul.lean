@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
-import P2M.Sol.S_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import P2M.Sol.S_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem CuspForm.IsNormalizedEigenform.heckeTLin_apply_eq_qCoeff_smul (N : ℕ)
     (f : CuspForm (CongruenceSubgroup.Gamma0 N) 2) (hf : f.IsNormalizedEigenform)

@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKerHopf
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -73,7 +79,7 @@ variable {A} in
 variable {A} in
 theorem sub_algebraMap_counit_mem_augIdeal (a : A) :
     a - algebraMap k A (counit (R := k) a) ∈ augIdeal k A := by
-  simp [mem_augIdeal, Bialgebra.counit_algebraMap]
+  simp [Bialgebra.counit_algebraMap]
 
 theorem sum_counit_right_smul {a : A} {ι : Type*} (𝓡 : Coalgebra.Repr k a ι) :
     ∑ i ∈ 𝓡.index, counit (R := k) (𝓡.right i) • 𝓡.left i = a := by
@@ -113,7 +119,7 @@ theorem range_ι₂ : LinearMap.range (ι₂ K) =
   congr 1
   ext t
   simp only [Set.mem_image2, SetLike.mem_coe, LinearMap.mem_range, AlgHom.toLinearMap_apply,
-    Subalgebra.coe_val, Subtype.exists, exists_prop, TensorProduct.mk_apply, Set.mem_setOf_eq]
+    Subalgebra.coe_val, Subtype.exists, exists_prop, TensorProduct.mk_apply]
   constructor
   · rintro ⟨a, ⟨a', ha', rfl⟩, b, ⟨b', hb', rfl⟩, rfl⟩
     exact ⟨a', ha', b', hb', rfl⟩
@@ -202,7 +208,7 @@ theorem ι₃_assoc_rTensor_comulK (z : ↥K ⊗[k] ↥K) :
       induction hK.comulK x with
       | zero => simp only [LinearMap.map_zero, TensorProduct.zero_tmul]
       | add c d hc hd => simp only [TensorProduct.add_tmul, map_add, hc, hd]
-      | tmul c d => simp [LinearEquiv.coe_coe]
+      | tmul c d => simp
 
 @[reducible] noncomputable def coalgebra : Coalgebra k ↥K where
   comul := hK.comulK
@@ -323,7 +329,7 @@ theorem convMul_comp_antipodeAlgHom (φ : C →ₐ[k] L) :
     induction z with
     | zero => simp
     | tmul x y => simp [LinearMap.lTensor_tmul]
-    | add x y hx hy => simp [map_add, hx, hy]
+    | add x y hx hy => simp [hx, hy]
   rw [h, mul_antipode_lTensor_comul_apply, AlgHom.commutes]
 
 theorem comp_antipodeAlgHom_convMul (φ : C →ₐ[k] L) :
@@ -336,8 +342,8 @@ theorem comp_antipodeAlgHom_convMul (φ : C →ₐ[k] L) :
     intro z
     induction z with
     | zero => simp
-    | tmul x y => simp [LinearMap.rTensor_tmul]
-    | add x y hx hy => simp [map_add, hx, hy]
+    | tmul x y => simp
+    | add x y hx hy => simp [hx, hy]
   rw [h, mul_antipode_rTensor_comul_apply, AlgHom.commutes]
 
 end AntipodeAlgHom
@@ -371,8 +377,7 @@ noncomputable def fwdAux : B →ₐ[k] C ⊗[k] (B ⧸ augIdealMap k A B) :=
 theorem fwdAux_apply {b : B} {ι : Type*} (𝓡 : Coalgebra.Repr k b ι) :
     fwdAux k A B C b = ∑ i ∈ 𝓡.index,
       algebraMap B C (𝓡.left i) ⊗ₜ[k] Ideal.Quotient.mk (augIdealMap k A B) (𝓡.right i) := by
-  simp only [fwdAux, AlgHom.comp_apply, Bialgebra.comulAlgHom_apply, ← 𝓡.eq, map_sum,
-    Algebra.TensorProduct.map_tmul]
+  simp only [fwdAux, AlgHom.comp_apply, Bialgebra.comulAlgHom_apply, ← 𝓡.eq, map_sum]
   rfl
 
 theorem fwdAux_algebraMap_eq_sum {a : A} {ι : Type*} (𝓡 : Coalgebra.Repr k a ι) :
@@ -380,7 +385,7 @@ theorem fwdAux_algebraMap_eq_sum {a : A} {ι : Type*} (𝓡 : Coalgebra.Repr k a
       algebraMap A C (𝓡.left i) ⊗ₜ[k]
         Ideal.Quotient.mkₐ k (augIdealMap k A B) (algebraMap A B (𝓡.right i)) := by
   rw [fwdAux_apply k A B C (IsHopfTower.reprMap k A B 𝓡)]
-  simp only [IsHopfTower.reprMap_index, IsHopfTower.reprMap_left, IsHopfTower.reprMap_right,
+  simp only [IsHopfTower.reprMap_left, IsHopfTower.reprMap_right,
     ← IsScalarTower.algebraMap_apply]
   rfl
 
@@ -410,7 +415,7 @@ noncomputable def galoisFwd : C ⊗[A] B →ₐ[C] C ⊗[k] (B ⧸ augIdealMap k
 
 @[simp] theorem galoisFwd_tmul (c : C) (b : B) :
     galoisFwd k A B C (c ⊗ₜ[A] b) = (c ⊗ₜ[k] (1 : B ⧸ augIdealMap k A B)) * fwdAux k A B C b := by
-  simp [galoisFwd, Algebra.ofId_apply, Algebra.TensorProduct.algebraMap_apply]
+  simp [galoisFwd, Algebra.ofId_apply]
 
 noncomputable def invAux : B →ₐ[k] C ⊗[A] B :=
   (Algebra.TensorProduct.lift
@@ -423,9 +428,9 @@ noncomputable def invAux : B →ₐ[k] C ⊗[A] B :=
 theorem invAux_apply {b : B} {ι : Type*} (𝓡 : Coalgebra.Repr k b ι) :
     invAux k A B C b = ∑ i ∈ 𝓡.index, antipode k (algebraMap B C (𝓡.left i)) ⊗ₜ[A] 𝓡.right i := by
   simp only [invAux, AlgHom.comp_apply, Bialgebra.comulAlgHom_apply, ← 𝓡.eq, map_sum,
-    Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.lift_tmul]
+    Algebra.TensorProduct.lift_tmul]
   refine Finset.sum_congr rfl fun i _ => ?_
-  simp [Algebra.TensorProduct.tmul_mul_tmul]
+  simp
 
 omit [HopfAlgebra k B] [IsScalarTower k A B] [IsScalarTower k B C] [IsHopfTower k A B]
   [IsHopfTower k B C] [IsHopfTower k A C] in
@@ -475,7 +480,7 @@ noncomputable def galoisInv : C ⊗[k] (B ⧸ augIdealMap k A B) →ₐ[C] C ⊗
 
 @[simp] theorem galoisInv_tmul (c : C) (q : B ⧸ augIdealMap k A B) :
     galoisInv k A B C (c ⊗ₜ[k] q) = (c ⊗ₜ[A] (1 : B)) * invQuot k A B C q := by
-  simp [galoisInv, Algebra.ofId_apply, Algebra.TensorProduct.algebraMap_apply]
+  simp [galoisInv, Algebra.ofId_apply]
 
 noncomputable def θ₁ : B ⊗[k] (B ⊗[k] B) →ₗ[k] C ⊗[A] B :=
   (Algebra.TensorProduct.lift
@@ -492,7 +497,7 @@ noncomputable def θ₁ : B ⊗[k] (B ⊗[k] B) →ₗ[k] C ⊗[A] B :=
 @[simp] theorem θ₁_tmul (u v w : B) :
     θ₁ k A B C (u ⊗ₜ[k] (v ⊗ₜ[k] w)) =
       (algebraMap B C u * antipode k (algebraMap B C v)) ⊗ₜ[A] w := by
-  simp [θ₁, Algebra.TensorProduct.tmul_mul_tmul]
+  simp [θ₁]
 
 noncomputable def θ₂ : B ⊗[k] (B ⊗[k] B) →ₗ[k] C ⊗[k] (B ⧸ augIdealMap k A B) :=
   (Algebra.TensorProduct.lift
@@ -656,7 +661,7 @@ variable {k C}
 theorem translate_apply {x : C} (φ : C →ₐ[k] k) {ι : Type*} (𝓡 : Coalgebra.Repr k x ι) :
     translate k C φ x = ∑ i ∈ 𝓡.index, φ (𝓡.right i) • 𝓡.left i := by
   simp only [translate, AlgHom.comp_apply, Bialgebra.comulAlgHom_apply, ← 𝓡.eq, map_sum,
-    Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq]
+    Algebra.TensorProduct.map_tmul, AlgHom.coe_id]
   refine Finset.sum_congr rfl fun i _ => ?_
   change Algebra.TensorProduct.rid k k C (𝓡.left i ⊗ₜ[k] φ (𝓡.right i)) = _
   rw [Algebra.TensorProduct.rid_tmul]
@@ -667,20 +672,19 @@ theorem counit_translate (φ : C →ₐ[k] k) (x : C) :
   simp only [map_smul, smul_eq_mul, mul_comm (φ _)]
   have h := congr(TensorProduct.lid k k (TensorProduct.map LinearMap.id φ.toLinearMap
     $(sum_counit_tmul_eq (R := k) (ℛ k x))))
-  simp only [map_sum, TensorProduct.map_tmul, LinearMap.id_coe, id_eq, AlgHom.toLinearMap_apply,
-    TensorProduct.lid_tmul, smul_eq_mul, one_mul] at h
+  simp only [map_sum, TensorProduct.map_tmul, LinearMap.id_coe, id_eq, TensorProduct.lid_tmul, smul_eq_mul, one_mul] at h
   exact h
 
 theorem translate_one : translate k C (Bialgebra.counitAlgHom k C) = AlgHom.id k C := by
   ext x
   rw [translate_apply _ (ℛ k x)]
-  simpa using sum_counit_right_smul k C (ℛ k x)
+  exact sum_counit_right_smul k C (ℛ k x)
 
 theorem convMul_apply' (φ ψ : C →ₐ[k] k) {x : C} {ι : Type*} (𝓡 : Coalgebra.Repr k x ι) :
     ofConv (toConv φ * toConv ψ) x = ∑ i ∈ 𝓡.index, φ (𝓡.left i) * ψ (𝓡.right i) := by
   rw [show ofConv (toConv φ * toConv ψ) x = (toConv φ * toConv ψ) x from rfl,
     AlgHom.convMul_apply, ofConv_toConv, ofConv_toConv, ← 𝓡.eq, map_sum]
-  simp [Algebra.TensorProduct.lift_tmul]
+  simp
 
 theorem translate_translate (φ ψ : C →ₐ[k] k) (x : C) :
     translate k C φ (translate k C ψ x) = translate k C (ofConv (toConv φ * toConv ψ)) x := by

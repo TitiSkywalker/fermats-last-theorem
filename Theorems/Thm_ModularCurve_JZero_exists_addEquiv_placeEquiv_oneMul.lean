@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_ModularUnit
-import P2M.Util
-import P2M.Sol.S_ModularCurve_JZero_exists_addEquiv_placeEquiv_oneMul
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_ModularCurve_ModularUnit
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_JZero_exists_addEquiv_placeEquiv_oneMul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open AlgebraicCurve ModularCurve

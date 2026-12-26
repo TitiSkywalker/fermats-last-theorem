@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_specMap_comp_eq_of_directed_colimit_of_locallyOfFinitePresentation
 
 set_option autoImplicit false
@@ -106,7 +112,7 @@ theorem exists_ringHom_comp_eq (i : ι) {A : Type u} [CommRing A] (a : S i →+*
     obtain ⟨p, rfl⟩ := hfs x
     rw [RingHom.comp_apply]
     erw [RingHom.liftOfSurjective_comp_apply]
-    simp only [ψ₁]
+    simp only
     rw [RingHom.comp_apply, ← RingHom.comp_apply (c j'), hc]
     exact congrArg (fun h : MvPolynomial (Fin n) (S i) →+* L => h p) hψ₀
 

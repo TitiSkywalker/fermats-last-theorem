@@ -1,6 +1,11 @@
-import Theorems.Thm_ModularCurve_SiegelUnit_exists_gamma1_peaked_auxiliary_form_twelve_dvd
-import Theorems.Thm_ModularCurve_SiegelUnit_exists_modularForm_gamma1_weight_three_isIntegral_qExpansion
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_SiegelUnit_exists_gamma1_peaked_auxiliary_form_twelve_dvd
+public import Theorems.Thm_ModularCurve_SiegelUnit_exists_modularForm_gamma1_weight_three_isIntegral_qExpansion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_gamma1_peaked_auxiliary_form
 attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
 
@@ -20,7 +25,7 @@ section Group
 variable {N : ℕ}
 
 theorem T_mem_Gamma1 (N : ℕ) : ModularGroup.T ∈ Gamma1 N := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem one_mem_strictPeriods (N : ℕ) : (1 : ℝ) ∈ (Γ₁(N)).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (T_mem_Gamma1 N)]
@@ -84,7 +89,7 @@ theorem natCast_mem_strictPeriods_GammaS (N : ℕ) :
   ext i j
   rw [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe,
     ← zpow_natCast, ModularGroup.coe_T_zpow]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.upperRightHom_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem GammaS_le_conjS (N : ℕ) :
     ((GammaS N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) ≤

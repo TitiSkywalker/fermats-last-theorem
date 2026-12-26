@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_of_forall_isPullback_away
 
 set_option autoImplicit false
@@ -50,7 +56,7 @@ include r hr hg in
 
 theorem of_pieces (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtTarget P] (h : ∀ i, P (f' i)) : P f := by
   refine IsZariskiLocalAtTarget.of_openCover (P := P) (cov r hr B) fun i => ?_
-  dsimp only [Scheme.Cover.pullbackHom, cov, Scheme.Cover.mkOfCovers_X, Scheme.Cover.mkOfCovers_f]
+  dsimp only [Scheme.Cover.pullbackHom, Scheme.Cover.mkOfCovers_X, Scheme.Cover.mkOfCovers_f]
   erw [← (hg i).isoPullback_inv_snd]
   exact (MorphismProperty.cancel_left_of_respectsIso P _ _).mpr (h i)
 

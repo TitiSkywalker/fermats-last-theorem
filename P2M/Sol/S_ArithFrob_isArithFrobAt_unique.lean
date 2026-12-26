@@ -1,9 +1,14 @@
-import Mathlib.RingTheory.Frobenius
-import Mathlib.RingTheory.Ideal.Pointwise
-import Mathlib.FieldTheory.Galois.IsGaloisGroup
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Definitions.Def_ArithFrobResidue
-import P2M.Util
+module
+public import Mathlib.RingTheory.Frobenius
+public import Mathlib.FieldTheory.Galois.IsGaloisGroup
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Definitions.Def_ArithFrobResidue
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArithFrob_isArithFrobAt_unique
 
 set_option autoImplicit false
@@ -50,5 +55,4 @@ theorem solution {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     {P : Ideal B} [P.IsMaximal] [(P.under A).IsMaximal]
     [Fintype (A ⧸ P.under A)] [Finite (B ⧸ P)]
     {σ₁ σ₂ : G} (h₁ : IsArithFrobAt A σ₁ P) (h₂ : IsArithFrobAt A σ₂ P)
-    (hin : P.inertia G = ⊥) : σ₁ = σ₂ := by
-  exact LanglandsTunnell.P0RowsLabel.isArithFrobAt_unique_impl h₁ h₂ hin
+    (hin : P.inertia G = ⊥) : σ₁ = σ₂ := LanglandsTunnell.P0RowsLabel.isArithFrobAt_unique_impl h₁ h₂ hin

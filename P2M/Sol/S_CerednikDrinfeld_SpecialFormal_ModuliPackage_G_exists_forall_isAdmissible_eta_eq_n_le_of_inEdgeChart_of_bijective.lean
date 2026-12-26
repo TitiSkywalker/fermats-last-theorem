@@ -1,20 +1,24 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_id
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_map_of_bijective
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_exists_isAdmissible_eta_eq_of_isLocalRing
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsAdmissible_map_ringHom
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_inEdgeChart_iff_of_isBaseChange_of_isLocalHom
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_existsUnique_algHom_chartERing_line_eq_and_natural_of_inEdgeChart
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_act_stdFullLattice_eq_and_act_act_eq_of_lt_of_lt
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_inEdgeChart_act_of_isPullback
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_edgeNondegAt_map_iff_edgeNondegAt_comap
-import Theorems.Thm_LT_LatticeTree_exists_eq_latticeMap_scalarGL_mul_triangular_stdLattice
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_id
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_map_of_bijective
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_exists_isAdmissible_eta_eq_of_isLocalRing
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsAdmissible_map_ringHom
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_inEdgeChart_iff_of_isBaseChange_of_isLocalHom
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_existsUnique_algHom_chartERing_line_eq_and_natural_of_inEdgeChart
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_act_stdFullLattice_eq_and_act_act_eq_of_lt_of_lt
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_inEdgeChart_act_of_isPullback
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_edgeNondegAt_map_iff_edgeNondegAt_comap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_ModuliPackage_G_exists_forall_isAdmissible_eta_eq_n_le_of_inEdgeChart_of_bijective
 attribute [-instance] instTopologicallyFGOfFiniteType CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
@@ -639,7 +643,7 @@ theorem solution
     · intro z
       obtain ⟨w, rfl⟩ := Ideal.Quotient.mk_surjective z
       obtain ⟨b, rfl⟩ := Ideal.Quotient.mkₐ_surjective 𝒪 I w
-      exact ⟨Ideal.Quotient.mk _ b, by simp only [reduceMap, residueMap, Ideal.quotientMap_mk]; rfl⟩
+      exact ⟨Ideal.Quotient.mk _ b, by simp only [reduceMap, Ideal.quotientMap_mk]; rfl⟩
   obtain ⟨t', ht'adm, ht'iso, ht'n⟩ :=
     step10_represent ι (red : B →+* B ⧸ I) hred_bij (y.ψ : Onr →+* B) t₀ ht₀adm ((t i).map lam)
       (by have h__af := hmember.1; simp only [hybar_ψ, AlgHom.coe_comp] at h__af; exact h__af) hiso

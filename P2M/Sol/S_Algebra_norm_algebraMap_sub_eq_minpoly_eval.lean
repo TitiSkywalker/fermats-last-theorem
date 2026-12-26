@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.Norm.Transitivity
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import P2M.Util
+module
+public import Mathlib.RingTheory.Norm.Transitivity
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_norm_algebraMap_sub_eq_minpoly_eval
 
 set_option autoImplicit false
@@ -51,5 +57,4 @@ end Ord
 
 end S09NR
 
-theorem solution {F F' : Type*} [Field F] [Field F'] [Algebra F F'] [Module.Finite F F'] (x : F') (hdeg : (minpoly F x).natDegree = Module.finrank F F') (c : F) : Algebra.norm F (algebraMap F F' c - x) = (minpoly F x).eval c := by
-  exact S09NR.norm_algebraMap_sub x hdeg c
+theorem solution {F F' : Type*} [Field F] [Field F'] [Algebra F F'] [Module.Finite F F'] (x : F') (hdeg : (minpoly F x).natDegree = Module.finrank F F') (c : F) : Algebra.norm F (algebraMap F F' c - x) = (minpoly F x).eval c := S09NR.norm_algebraMap_sub x hdeg c

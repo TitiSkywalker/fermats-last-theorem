@@ -1,75 +1,56 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Theorems.Thm_NumberField_AdelicFourier_isLocallyConstant_and_hasCompactSupport_fourierIntegral_finiteAdeleRing
-import Theorems.Thm_NumberField_mixedEmbedding_exists_bound_tsum_norm_vectorFourierIntegral_comp_mul_inv
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import Theorems.Thm_NumberField_AdelicFourier_exists_ne_zero_apply_eq_fourierChar_trace_of_isGlobalAddChar
-import Theorems.Thm_NumberField_AdelicFourier_tsum_sub_inv_measure_mul_integral_eq_inv_measure_mul_tsum_fourierIntegral_ne_zero
-import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_pureTensor_eq
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.LinearAlgebra.Countable
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
-import Theorems.Thm_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_apply_one_zero_eq_zero
-import Theorems.Thm_NumberField_AdelicBox_setIntegral_adelicBox_tsum_add_algebraMap
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSetAmple
-import Mathlib.GroupTheory.NoncommPiCoprod
-import Mathlib.Data.Int.Cast.Lemmas
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Algebra.Group.Commute.Basic
-import Mathlib.Topology.Algebra.Group.Basic
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
-import Theorems.Thm_AutomorphicForm_exists_forall_mem_centreCutSiegelSet_globalPoints_mul_mem_centreCutSiegelSetAmple
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_AutomorphicForm_WindowedSiegel_exists_forall_apply_one_zero_eq_zero_of_inv_mul_globalPoints_mul_mul_centralScalar_mem
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_sigmaAdelicAct
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
-import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
-import Theorems.Thm_AutomorphicForm_WindowedSiegel_exists_forall_adelicHeight_globalPoints_mul_le_of_subset_iUnion_mul_centreCutSiegelSet
-import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_mem_centreCutSiegelSet_archHeight_le_mem
-import Theorems.Thm_AutomorphicForm_SiegelCovering_exists_finset_coversModCentre_iUnion_mul_centreCutSiegelSet
-import Theorems.Thm_AutomorphicForm_exists_measurableSet_isFundamentalDomain_subset_iUnion_centreCutSiegelSet_of_coversModCentre
-import Definitions.Def_NumberField_SiegelVolume
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
+public import Theorems.Thm_NumberField_AdelicFourier_isLocallyConstant_and_hasCompactSupport_fourierIntegral_finiteAdeleRing
+public import Theorems.Thm_NumberField_mixedEmbedding_exists_bound_tsum_norm_vectorFourierIntegral_comp_mul_inv
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+public import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
+public import Theorems.Thm_NumberField_AdelicFourier_exists_ne_zero_apply_eq_fourierChar_trace_of_isGlobalAddChar
+public import Theorems.Thm_NumberField_AdelicFourier_tsum_sub_inv_measure_mul_integral_eq_inv_measure_mul_tsum_fourierIntegral_ne_zero
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_apply_one_zero_eq_zero
+public import Theorems.Thm_NumberField_AdelicBox_setIntegral_adelicBox_tsum_add_algebraMap
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSetAmple
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
+public import Theorems.Thm_AutomorphicForm_exists_forall_mem_centreCutSiegelSet_globalPoints_mul_mem_centreCutSiegelSetAmple
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+public import Theorems.Thm_AutomorphicForm_WindowedSiegel_exists_forall_apply_one_zero_eq_zero_of_inv_mul_globalPoints_mul_mul_centralScalar_mem
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_sigmaAdelicAct
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+public import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
+public import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
+public import Theorems.Thm_AutomorphicForm_WindowedSiegel_exists_forall_adelicHeight_globalPoints_mul_le_of_subset_iUnion_mul_centreCutSiegelSet
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_mem_centreCutSiegelSet_archHeight_le_mem
+public import Theorems.Thm_AutomorphicForm_SiegelCovering_exists_finset_coversModCentre_iUnion_mul_centreCutSiegelSet
+public import Theorems.Thm_AutomorphicForm_exists_measurableSet_isFundamentalDomain_subset_iUnion_centreCutSiegelSet_of_coversModCentre
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_UnipotentTermCuspBound_exists_forall_setLIntegral_tsum_setLIntegral_enorm_mul_tsum_tsum_enorm_sub_ne_top
@@ -342,7 +323,7 @@ private theorem fourierIntegral_inv_smul (f : E → ℂ) {r : ℝ} (hr : 0 < r) 
     (Measure.integral_comp_inv_smul_of_nonneg μ (fun z => Real.fourierChar (-(B z y)) • f (r • z)) hr.le)
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   beta_reduce
-  simp only [smul_inv_smul₀ hr.ne', map_smul, LinearMap.smul_apply, smul_eq_mul]
+  simp only [smul_inv_smul₀ hr.ne', map_smul, LinearMap.smul_apply]
 
 end Dilation
 p2m_reactivate "P2MW.S_UnipotentTermCuspBound_exists_forall_setLIntegral_tsum_setLIntegral_enorm_mul_tsum_tsum_enorm_sub_ne_top.UnipotentEntries"
@@ -466,7 +447,7 @@ private theorem norm_inv_col_zero_le (g : GL (Fin 2) K) (i : Fin 2) :
   rw [inv_apply, norm_mul, norm_inv, div_eq_inv_mul]
   gcongr
   fin_cases i
-  · simpa using norm_row_le (g : Matrix (Fin 2) (Fin 2) K) 1
+  · exact norm_row_le (g : Matrix (Fin 2) (Fin 2) K) 1
   · simpa using norm_row_le (g : Matrix (Fin 2) (Fin 2) K) 0
 
 private theorem norm_inv_col_one_le (g : GL (Fin 2) K) (i : Fin 2) :
@@ -476,7 +457,7 @@ private theorem norm_inv_col_one_le (g : GL (Fin 2) K) (i : Fin 2) :
   gcongr
   fin_cases i
   · simpa using norm_top_le (g : Matrix (Fin 2) (Fin 2) K) 1
-  · simpa using norm_top_le (g : Matrix (Fin 2) (Fin 2) K) 0
+  · exact norm_top_le (g : Matrix (Fin 2) (Fin 2) K) 0
 
 private theorem det_norm_pos (g : GL (Fin 2) K) : 0 < ‖(g : Matrix (Fin 2) (Fin 2) K).det‖ :=
   norm_pos_iff.mpr (Matrix.GeneralLinearGroup.det_ne_zero g)
@@ -543,7 +524,7 @@ private theorem norm_inv_mul_norm_top_le
         (|u| + localHeight g) / localHeight g := by
     unfold localHeight
     field_simp
-    nlinarith [hsq]
+    linarith [hsq]
   calc ‖((g⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) i 0‖ * ‖(g : Matrix (Fin 2) (Fin 2) K) 0 k‖
         ≤ Real.sqrt (rowNormSq (g : Matrix (Fin 2) (Fin 2) K)) / ‖(g : Matrix (Fin 2) (Fin 2) K).det‖ *
             ((|u| + localHeight g) * Real.sqrt (rowNormSq (g : Matrix (Fin 2) (Fin 2) K))) := by
@@ -583,7 +564,7 @@ private theorem norm_top_mul_norm_inv_le
       rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity)]
       have : c ^ 2 ≤ localHeight g ^ 2 := by gcongr
       nlinarith [sq_nonneg u]
-    nlinarith [this]
+    linarith [this]
   calc ‖(g : Matrix (Fin 2) (Fin 2) K) 0 a‖ * ‖((g⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) b 1‖
         ≤ Real.sqrt (topNormSq (g : Matrix (Fin 2) (Fin 2) K)) *
             (Real.sqrt (topNormSq (g : Matrix (Fin 2) (Fin 2) K)) / ‖(g : Matrix (Fin 2) (Fin 2) K).det‖) := by gcongr
@@ -603,7 +584,7 @@ private theorem norm_inv_col_one_mul_norm_row_le (g : GL (Fin 2) K) (hr : 0 < ro
         (|u| + localHeight g) / localHeight g := by
     unfold localHeight
     field_simp
-    nlinarith [hsq]
+    linarith [hsq]
   calc ‖((g⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) i 1‖ * ‖(g : Matrix (Fin 2) (Fin 2) K) 1 k‖
         ≤ (|u| + localHeight g) * Real.sqrt (rowNormSq (g : Matrix (Fin 2) (Fin 2) K)) /
             ‖(g : Matrix (Fin 2) (Fin 2) K).det‖ * Real.sqrt (rowNormSq (g : Matrix (Fin 2) (Fin 2) K)) := by
@@ -647,7 +628,7 @@ private theorem norm_inv_mul_diagonal_mul_mul_apply_le
   have f01 := mul_le_mul_of_nonneg_left k01 (mul_nonneg hd0 hWm0)
   have f10 := mul_le_mul_of_nonneg_left k10 (mul_nonneg hd1 hWm0)
   have f11 := mul_le_mul_of_nonneg_left k11 (mul_nonneg hd1 hWm0)
-  nlinarith [e0, e1, f00, f01, f10, f11]
+  linarith [e0, e1, f00, f01, f10, f11]
 
 private theorem norm_mul_apply_le_of_forall_le (P Q : Matrix (Fin 2) (Fin 2) K) {Pm Qm : ℝ} (hPm : 0 ≤ Pm)
     (hP : ∀ a b, ‖P a b‖ ≤ Pm) (hQ : ∀ a b, ‖Q a b‖ ≤ Qm) (a b : Fin 2) : ‖(P * Q) a b‖ ≤ 2 * (Pm * Qm) := by
@@ -685,7 +666,7 @@ private theorem norm_diagonal_mul_mul_mul_inv_apply_le
       Fin.sum_univ_two, mul_add, mul_add]
     refine (norm_add_le _ _).trans ?_
     refine (add_le_add (norm_add_le _ _) (norm_add_le _ _)).trans ?_
-    simp only [norm_mul, ← mul_assoc]
+    simp only [norm_mul]
     have h00 := hb 0 0
     have h01 := hb 0 1
     have h10 := hb 1 0
@@ -707,7 +688,7 @@ private theorem coe_inv_eq_diagonal_of_diagonal {F : Type*} [Field F] (δ : GL (
   have h1 : (δ : Matrix (Fin 2) (Fin 2) F) 1 1 ≠ 0 := fun h => hne (by rw [hdet, h, mul_zero])
   rw [Matrix.coe_units_inv, Matrix.inv_def, Ring.inverse_eq_inv, Matrix.adjugate_fin_two, hdet]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [h10, h01, Matrix.diagonal] <;> field_simp
+  fin_cases i <;> fin_cases j <;> simp [h10, h01] <;> field_simp
 
 end PlaceBounds
 p2m_reactivate "P2MW.S_UnipotentTermCuspBound_exists_forall_setLIntegral_tsum_setLIntegral_enorm_mul_tsum_tsum_enorm_sub_ne_top.UnipotentEntries"
@@ -913,7 +894,7 @@ private theorem mem_range_divNat (m : ℕ) (hm : 0 < m) (ξ : {ξ : F // ξ ≠ 
   have hm' : (m : F) ≠ 0 := Nat.cast_ne_zero.mpr hm.ne'
   have hη0 : η ≠ 0 := by
     rintro rfl
-    exact ξ.2 ((mul_eq_zero.mp (by simpa using hη)).resolve_left hm')
+    exact ξ.2 ((mul_eq_zero.mp (hη)).resolve_left hm')
   refine ⟨⟨η, hη0⟩, Subtype.ext ?_⟩
   show (η : F) / m = (ξ : F)
   rw [← hη, mul_div_cancel_left₀ _ hm']
@@ -1008,12 +989,12 @@ private theorem trace_map_mul_unipotent (ι : F →+* A) (δ : Diag F) (t : A) :
     trace (((δ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F).map ι * !![1, t; 0, 1]) =
       ι (entry δ 0 0 + entry δ 1 1) := by
   rw [trace_fin_two, map_add]
-  simp [entry, Matrix.mul_apply, Fin.sum_univ_two, δ.2.1]
+  simp [entry, Matrix.mul_apply, δ.2.1]
 
 private theorem det_map_mul_unipotent (ι : F →+* A) (δ : Diag F) (t : A) :
     det (((δ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F).map ι * !![1, t; 0, 1]) = ι (entry δ 0 0 * entry δ 1 1) := by
   rw [det_mul, det_fin_two, det_fin_two, map_mul]
-  simp [entry, δ.2.1, δ.2.2]
+  simp [δ.2.1, δ.2.2]
 
 variable [TopologicalSpace A] [IsTopologicalRing A]
 
@@ -1621,7 +1602,7 @@ private theorem normAtPlace_scaledCoeff_le {c u d₁ d₂ : ℝ} (hc : 0 < c) {g
   have e2 := mul_le_mul_of_nonneg_left h0 (by positivity : 0 ≤ σ v * dd * Wm)
   have e3 := mul_le_mul_of_nonneg_left h1 (by positivity : 0 ≤ σ v * dd * Wm)
   rw [div_eq_mul_inv]
-  nlinarith [e1, e2, e3]
+  linarith [e1, e2, e3]
 
 end CuspBoundSlices
 p2m_reactivate "P2MW.S_UnipotentTermCuspBound_exists_forall_setLIntegral_tsum_setLIntegral_enorm_mul_tsum_tsum_enorm_sub_ne_top.UnipotentEntries"
@@ -2608,7 +2589,7 @@ private theorem finset_card_le {E : Type} [NormedAddCommGroup E] [NormedSpace �
     (T.card : ℝ) ≤ (3 / ε + 1) ^ m * r ^ m := by
   refine (card_le_of_separated V hε (zero_le_one.trans hr) T (fun x hx => ?_) fun x hx y hy hxy => ?_).trans
     (pow_bound hε hr hV)
-  · simpa using (hT x hx).2
+  · exact (hT x hx).2
   · have hxy' : (x : E) ≠ y := fun h => hxy (Subtype.ext h)
     simpa [Subtype.dist_eq] using le_dist_of_separation Λ hsep (hT x hx).1 (hT y hy).1 hxy'
 
@@ -2752,8 +2733,8 @@ private theorem max_one_mul_le {c t a : ℝ} (hc : 0 < c) (hct : c ≤ t) (ha : 
     rw [mul_one_div, le_div_iff₀ hc, one_mul]
     exact hct
   refine max_le ?_ ?_
-  · nlinarith [mul_nonneg ht ha]
-  · nlinarith [mul_nonneg ht (one_div_nonneg.mpr hc.le)]
+  · linarith [mul_nonneg ht ha]
+  · linarith [mul_nonneg ht (one_div_nonneg.mpr hc.le)]
 
 private theorem natCast_mul_coe_mul_eq_coe (F : Type) [Field F] [NumberField F] {m : ℕ} {y : F} {η e : 𝓞 F}
     (hη : (m : F) * y = (η : F)) : (m : F) * (e : F) * y = ((e * η : 𝓞 F) : F) := by
@@ -4114,7 +4095,7 @@ private theorem partialNorm_of_coe_eq (σ : L ≃ₐ[K] L) (δ : GL (Fin 2) L) (
     rw [LT.TwistedNorm.sigmaPartialNorm_succ, Units.val_mul, ih, hiter, Finset.prod_range_succ,
       Finset.sum_range_succ]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
     field_simp
     ring
 
@@ -4402,7 +4383,7 @@ private theorem map_diagUnit_coe (σ : L ≃ₐ[K] L) (b : Lˣ) :
     ((Matrix.GeneralLinearGroup.map (σ : L →+* L) (diagUnit b) : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) =
       Matrix.diagonal ![σ (b : L), 1] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.map, diagUnit, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [diagUnit, Matrix.diagonal]
 
 private theorem coe_conj_diagOf_mul_unipotent (σ : L ≃ₐ[K] L) (s : Lˣ) (a : NormOne K L) (b : Lˣ)
     (hb : (b : L) / σ (b : L) = ((a : Lˣ) : L)) (y : L) :
@@ -4820,7 +4801,7 @@ private theorem unipotentGL2_mul_globalPoints {b : GL (Fin 2) L} (hb : (b : Matr
     rw [← map_mul, hmul]
   ext i j
   rw [Units.val_mul, Units.val_mul, AutomorphicForm.unipotentGL2_coe, AutomorphicForm.unipotentGL2_coe]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, AutomorphicForm.globalPoints_apply, hb]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, AutomorphicForm.globalPoints_apply, hb]
   linear_combination (-t) * hα
 
 section Slices
@@ -4850,7 +4831,7 @@ private theorem sliceSum_mul_globalPoints_unipotentGL2 (S : Set (GL (Fin 2) L)) 
   have hmap : Matrix.GeneralLinearGroup.map (σ : L →+* L) (AutomorphicForm.unipotentGL2 k) =
       AutomorphicForm.unipotentGL2 (σ k) := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.map, AutomorphicForm.unipotentGL2]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.map]
   rw [hmap]
   congr 1
   group
@@ -5025,7 +5006,7 @@ private noncomputable def par (s : Lˣ) (a : CuspBoundReindex.NormOne K L) (y : 
 
 private theorem par_coe_zero_one (s : Lˣ) (a : CuspBoundReindex.NormOne K L) (y : L) :
     ((par s a y : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 1 = (s : L) * ((a : Lˣ) : L) * y := by
-  simp [par, diagOf_coe, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [par, diagOf_coe, Fin.sum_univ_two]
 
 private theorem par_injective (s : Lˣ) (a : CuspBoundReindex.NormOne K L) : Function.Injective (par s a) := by
   intro y₁ y₂ h
@@ -5034,7 +5015,7 @@ private theorem par_injective (s : Lˣ) (a : CuspBoundReindex.NormOne K L) : Fun
   exact mul_left_cancel₀ (mul_ne_zero s.ne_zero (a : Lˣ).ne_zero) h'
 
 private theorem par_mem_fullFibre (s : Lˣ) (a : CuspBoundReindex.NormOne K L) (y : L) : par s a y ∈ fullFibre s a := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [par, diagOf_coe, Matrix.mul_apply, Fin.sum_univ_two]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [par, diagOf_coe, Fin.sum_univ_two]
 
 private theorem exists_par_eq_of_mem_fullFibre (s : Lˣ) (a : CuspBoundReindex.NormOne K L) {δ : GL (Fin 2) L}
     (hδ : δ ∈ fullFibre s a) :
@@ -5044,7 +5025,7 @@ private theorem exists_par_eq_of_mem_fullFibre (s : Lˣ) (a : CuspBoundReindex.N
   have hsa : (s : L) * ((a : Lˣ) : L) ≠ 0 := mul_ne_zero s.ne_zero (a : Lˣ).ne_zero
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [par, diagOf_coe, Matrix.mul_apply, Fin.sum_univ_two, h10, h11, h00, mul_div_cancel₀ _ hsa]
+    simp [par, diagOf_coe, Fin.sum_univ_two, h10, h11, h00, mul_div_cancel₀ _ hsa]
 
 private theorem fullFibre_eq_range
     (s : Lˣ) (a : CuspBoundReindex.NormOne K L) : fullFibre s a = Set.range (par s a) := by
@@ -5103,7 +5084,7 @@ private theorem sigmaAdelicAct_unipotentGL2 (t : AdeleRing (𝓞 L) L) :
   have _ := ‹FiniteDimensional K L›
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [AutomorphicForm.sigmaAdelicAct, Matrix.GeneralLinearGroup.map, AutomorphicForm.unipotentGL2]
+    simp [AutomorphicForm.sigmaAdelicAct, AutomorphicForm.unipotentGL2]
 
 private noncomputable def profile (δ₀ : GL (Fin 2) L) (A B : AdelicGL2 (𝓞 L) L) (t : AdeleRing (𝓞 L) L) : ℂ :=
   φ (A * AutomorphicForm.globalPoints (𝓞 L) L δ₀ * AutomorphicForm.unipotentGL2 t * B)
@@ -5921,7 +5902,7 @@ private theorem sigmaPartialNorm_apply_eq_zero_of_diag
   | zero => simp
   | succ r ih =>
     rw [LT.TwistedNorm.sigmaPartialNorm_succ', Units.val_mul, LT.TwistedNorm.coe_generalLinearGroup_map]
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, h10, h01, ih.1, ih.2]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, h10, h01, ih.1, ih.2]
 
 private theorem coe_inv_unipotentGL2_mul_mul_map_unipotentGL2
     {δ : GL (Fin 2) L} (hδ : (δ : Matrix (Fin 2) (Fin 2) L) 1 0 = 0)
@@ -5973,7 +5954,7 @@ private theorem notMem_normUnipotentSet_of_apply_one_zero_eq_zero {g δ : GL (Fi
       mul_inv_cancel_left]
   have h10 := congrFun (congrFun hP 1) 0
   have h00 := congrFun (congrFun hP 0) 0
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, h, hδ, mul_zero, add_zero, zero_mul, zero_add]
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, h, hδ, add_zero, zero_mul, zero_add]
     at h10 h00
   set x₀ : L := (g : Matrix (Fin 2) (Fin 2) L) 0 0 / (g : Matrix (Fin 2) (Fin 2) L) 1 0 with hx₀
   have hx : (δ : Matrix (Fin 2) (Fin 2) L) 0 0 * (σ : L →+* L) x₀ + (δ : Matrix (Fin 2) (Fin 2) L) 0 1 =

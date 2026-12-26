@@ -1,11 +1,14 @@
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_JZeroTorsionFinite
-import Definitions.Def_ModularCurve_EisensteinIdeal
-import Mathlib.Algebra.Ring.Action.Submonoid
-import Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ModularCurve_JZeroTorsionFinite
+public import Definitions.Def_ModularCurve_EisensteinIdeal
+public import Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eisensteinQuotientRational_isTorsion_heckeModuleBar_of_perPrimeFinite
 open ModularCurve AlgebraicCurve
 

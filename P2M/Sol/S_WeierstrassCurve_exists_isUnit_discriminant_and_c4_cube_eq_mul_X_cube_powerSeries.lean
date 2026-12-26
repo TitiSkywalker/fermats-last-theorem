@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_isUnit_discriminant_and_c4_cube_eq_mul_X_cube_powerSeries
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem isUnit_1728_sub_X_cube (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
 theorem isUnit_const (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (a b : ℕ) :
     IsUnit ((2 : PowerSeries K) ^ a * 3 ^ b) := by
   refine PowerSeries.isUnit_iff_constantCoeff.mpr (isUnit_iff_ne_zero.mpr ?_)
-  simp only [map_mul, map_pow, map_ofNat]
+  simp only [map_mul, map_pow]
   exact mul_ne_zero (pow_ne_zero _ h2) (pow_ne_zero _ h3)
 
 end P2MWs13.GoodRedModels
@@ -35,7 +41,7 @@ theorem solution
   let E : WeierstrassCurve (PowerSeries K) := ⟨0, 0, 0, 3 * PowerSeries.X * s, 2 * s ^ 2⟩
   have hΔ : E.Δ = -(2 ^ 12 * 3 ^ 6) * s ^ 3 := by
     simp only [E, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
-      WeierstrassCurve.b₆, WeierstrassCurve.b₈]
+      WeierstrassCurve.b₆]
     rw [hs]; ring
   have hc₄ : E.c₄ = -144 * PowerSeries.X * s := by
     simp only [E, WeierstrassCurve.c₄, WeierstrassCurve.b₂, WeierstrassCurve.b₄]; ring

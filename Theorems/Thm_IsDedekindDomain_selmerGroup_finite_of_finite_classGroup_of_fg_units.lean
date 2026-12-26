@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.DedekindDomain.SelmerGroup
-import Mathlib.RingTheory.ClassGroup
-import P2M.Util
-import P2M.Sol.S_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units
+module
+public import Mathlib.RingTheory.DedekindDomain.SelmerGroup
+public import Mathlib.RingTheory.ClassGroup
+public import P2M.Util
+public import P2M.Sol.S_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open IsDedekindDomain
 

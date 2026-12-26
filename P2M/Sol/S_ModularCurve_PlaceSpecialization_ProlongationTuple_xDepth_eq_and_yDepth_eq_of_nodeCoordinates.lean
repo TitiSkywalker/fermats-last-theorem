@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_NodeDepth
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_valuation_pow_crossingExponent_eq
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_valuation_pow_crossingExponent_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_xDepth_eq_and_yDepth_eq_of_nodeCoordinates
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar
@@ -18,7 +23,7 @@ private theorem inv_mem_of_isUnit {F : Type*} [Field F] {S : ValuationSubring F}
   obtain ⟨v, hv⟩ := hu.exists_right_inv
   have hvF : y * (v : F) = 1 := by
     have h := congrArg Subtype.val hv
-    simpa using h
+    exact h
   have hv' : (v : F) = y⁻¹ := eq_inv_of_mul_eq_one_right hvF
   exact hv' ▸ v.2
 
@@ -27,7 +32,7 @@ private theorem inv_mem_subring_of_isUnit {F : Type*} [Field F] {S : Subring F} 
   obtain ⟨v, hv⟩ := hu.exists_right_inv
   have hvF : y * (v : F) = 1 := by
     have h := congrArg Subtype.val hv
-    simpa using h
+    exact h
   have hv' : (v : F) = y⁻¹ := eq_inv_of_mul_eq_one_right hvF
   exact hv' ▸ v.2
 
@@ -182,7 +187,7 @@ omit [PerfectField k] in
 
 private theorem inv_mem_nodeIntegers_of_isUnit {u : ↥(R.nodeIntegersOver K w)} (hu : IsUnit u) :
     (u : ↥(modularFunctionFieldBar (N * q)))⁻¹ ∈ R.nodeIntegers w :=
-  R.nodeIntegersOver_le K w (inv_mem_subring_of_isUnit u.2 (by simpa using hu))
+  R.nodeIntegersOver_le K w (inv_mem_subring_of_isUnit u.2 (hu))
 
 private theorem nodeEquation (ϖ : ↥(NodeLocalized.coeffSubring A K)) (E : ℕ) (u : ↥(R.nodeIntegersOver K w))
     (hxy : c.x * c.y = R.nodeConst K w ϖ ^ E * u) :
@@ -250,7 +255,7 @@ theorem solution
   have hva' : A.valuation ((((q : ℕ) : ↥(NodeLocalized.coeffSubring A K₀)) : AlgebraicClosure ℚ) ^ E₀) ≠ 0 := (map_ne_zero _).mpr (pow_ne_zero _ hq0)
   have hvt : A.valuation ((ϖ : AlgebraicClosure ℚ) ^ E / (((q : ℕ) : ↥(NodeLocalized.coeffSubring A K₀)) : AlgebraicClosure ℚ) ^ E₀) = 1 := by
     rw [map_div₀, div_eq_one_iff_eq hva', map_pow, map_pow]
-    simpa using hE
+    exact hE
   have hva : A.valuation ((ϖ : AlgebraicClosure ℚ) ^ E) ≠ 0 := by
     intro h0; rw [map_div₀, h0, zero_div] at hvt; exact zero_ne_one hvt
   have hvt' : A.valuation ((((q : ℕ) : ↥(NodeLocalized.coeffSubring A K₀)) : AlgebraicClosure ℚ) ^ E₀ / (ϖ : AlgebraicClosure ℚ) ^ E) = 1 := by

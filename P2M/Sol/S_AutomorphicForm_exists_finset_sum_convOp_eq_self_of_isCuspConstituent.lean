@@ -1,11 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Theorems.Thm_AutomorphicForm_finiteDimensional_inf_levelInvariantSubmodule_inf_archCutSubmodule_of_isCuspConstituent
-import Theorems.Thm_AutomorphicForm_exists_isUnitFactorizableAboveOfType_tendsto_rightConv_of_mem_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_convOp_convOp_eq_convOp_of_eq_integral_mul_comp_inv_mul
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Theorems.Thm_AutomorphicForm_finiteDimensional_inf_levelInvariantSubmodule_inf_archCutSubmodule_of_isCuspConstituent
+public import Theorems.Thm_AutomorphicForm_exists_isUnitFactorizableAboveOfType_tendsto_rightConv_of_mem_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_convOp_convOp_eq_convOp_of_eq_integral_mul_comp_inv_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_finset_sum_convOp_eq_self_of_isCuspConstituent
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableOfNumberField_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.whittakerCoefficient_zero NumberField.StandardAddChar.ratArchLine_apply
@@ -248,7 +251,7 @@ private theorem aux_exists_mem_forall_mem_apply_eq_self (A : Submodule 𝕜 (Mod
             sub_self]
         · intro h
           apply hw0
-          simpa using congrArg (fun v : LinearMap.ker ((1 - t₁ : Module.End 𝕜 E).domRestrict W) => ((v : W) : E)) h
+          exact congrArg (fun v : LinearMap.ker ((1 - t₁ : Module.End 𝕜 E).domRestrict W) => ((v : W) : E)) h
       have hlt : Module.finrank 𝕜 (W.map (1 - t₁ : Module.End 𝕜 E)) < n := by omega
       obtain ⟨t₂, ht₂, ht₂W₁⟩ := ih _ hlt (W.map (1 - t₁ : Module.End 𝕜 E)) rfl
       refine ⟨t₁ + t₂ - t₂ * t₁, A.sub_mem (A.add_mem ht₁ ht₂) (hmul t₁ ht₁ t₂ ht₂), fun y hy => ?_⟩
@@ -352,8 +355,8 @@ private theorem aux_exists_archTypeFamily_mem_archCutSubmodule_of_mem_cuspKFinit
 
 private theorem aux_exists_finset_forall_dvd (N : Ideal (𝓞 F)) (hN : N ≠ ⊥) :
     ∃ SK : Finset (HeightOneSpectrum (𝓞 F)), ∀ p : HeightOneSpectrum (𝓞 F), p.asIdeal ∣ N → p ∈ SK :=
-  ⟨(Ideal.finite_factors (I := N) (by simpa using hN)).toFinset,
-    fun _ hp => (Ideal.finite_factors (I := N) (by simpa using hN)).mem_toFinset.mpr hp⟩
+  ⟨(Ideal.finite_factors (I := N) (hN)).toFinset,
+    fun _ hp => (Ideal.finite_factors (I := N) (hN)).mem_toFinset.mpr hp⟩
 
 private abbrev pinsAt (D : Set (AdelicGL2 (𝓞 F) F)) : CarrierPins F :=
   productionPinsOf F D (fun M => levelOne (𝓞 F) F M ⊓ finiteAdelicGL2Subgroup F) (fun v => heckeGen (𝓞 F) F v)
@@ -856,7 +859,7 @@ theorem solution
     have hyE : y ∈ Ecut K L (⋃ x ∈ T, (· * x) '' centreCutSiegelSet L c u d₁ d₂) NK tys V := hy
     have h1 : (t ⟨y, hyE⟩).1 = y := congrArg Subtype.val (hty ⟨y, hyE⟩)
     rw [← hsum] at h1
-    simp only [← hgt, LinearMap.sum_apply, LinearMap.smul_apply, Submodule.coe_sum, Submodule.coe_smul,
+    simp only [← hgt, LinearMap.sum_apply, Submodule.coe_sum, Submodule.coe_smul,
       opOf_apply_coe] at h1
     rw [Finset.sum_image' (fun i => f i • convOp L (gt i).1 y) (fun i _ => ?_)]
     · exact h1

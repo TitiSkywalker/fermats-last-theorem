@@ -1,6 +1,11 @@
-import Definitions.Def_CohCarrier_Level
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeT
 
 set_option autoImplicit false
@@ -70,8 +75,7 @@ theorem quotientEquivProdOfLE_smul (K L : Subgroup G) (hKL : K ≤ L)
       = g⁻¹ • (Subgroup.quotientEquivProdOfLE hKL q).1 := by
   induction q using Quotient.inductionOn' with
   | h a =>
-    simp only [Subgroup.quotientEquivProdOfLE, Subgroup.quotientEquivProdOfLE'_apply,
-      Quotient.map'_mk'', id]
+    simp only [Subgroup.quotientEquivProdOfLE, Quotient.map'_mk'', id]
     rfl
 
 theorem diffElt_mem_aux (L : Subgroup G) (g : G) (p : G ⧸ L) :
@@ -99,7 +103,7 @@ theorem quotientEquivProdOfLE_smul_snd (K L : Subgroup G) (hKL : K ≤ L) (g : G
       Quotient.map'_mk'', id, hp]
   rw [h1]
   simp only [Subgroup.quotientEquivProdOfLE, Subgroup.quotientEquivProdOfLE'_apply,
-    MulAction.Quotient.smul_mk, Quotient.map'_mk'', id, smul_eq_mul]
+    MulAction.Quotient.smul_mk, Quotient.map'_mk'', smul_eq_mul]
   refine congrArg Quotient.mk'' (Subtype.ext ?_)
   simp only [Subgroup.coe_mul, Subgroup.coe_inv, diffElt_coe, _root_.mul_inv_rev, inv_inv]
   have hL : (Quotient.mk'' (g⁻¹ * a) : G ⧸ L) = g⁻¹ • p := by
@@ -136,8 +140,7 @@ theorem transfer_transitive' (K L : Subgroup G) (hKL : K ≤ L)
   simp only [ψ', MonoidHom.comp_apply, MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_coe]
   congr 1
   refine Subtype.ext ?_
-  simp only [Subgroup.subgroupOfEquivOfLe_apply_coe, Subgroup.coe_mul, Subgroup.coe_inv,
-    _root_.mul_inv_rev]
+  simp only [Subgroup.subgroupOfEquivOfLe_apply_coe, Subgroup.coe_mul, Subgroup.coe_inv]
   group
 
 end SolAux
@@ -173,7 +176,7 @@ theorem coresAdd_comp_inclusion_impl {G : Type*} [Group G] {B : Type*} [AddCommG
   ext g
   simp only [coresAdd, key, AddMonoidHom.nsmul_apply,
     MonoidHom.toAdditiveLeft_apply_apply, MonoidHom.pow_apply,
-    AddMonoidHom.toMultiplicativeRight_apply_apply, toAdd_pow, toAdd_ofAdd]
+    AddMonoidHom.toMultiplicativeRight_apply_apply, toAdd_pow]
 
 theorem conjUpperMat_conjLowerMat_impl (q d' : ℕ) [NeZero q] [NeZero d'] (γ : SL(2, ℤ))
     (hd : ((d' * q : ℕ) : ℤ) ∣ γ 1 0) :
@@ -185,7 +188,7 @@ theorem conjUpperMat_conjLowerMat_impl (q d' : ℕ) [NeZero q] [NeZero d'] (γ :
   refine Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_
   fin_cases i <;> fin_cases j <;>
     simp only [conjUpperMat, conjLowerMat, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Fin.isValue]
+      Matrix.cons_val_one]
   · rfl
   · push_cast; rw [← mul_assoc, Int.mul_ediv_cancel _ hq0]
   · obtain ⟨k, hk⟩ := hd; rw [hk]; push_cast

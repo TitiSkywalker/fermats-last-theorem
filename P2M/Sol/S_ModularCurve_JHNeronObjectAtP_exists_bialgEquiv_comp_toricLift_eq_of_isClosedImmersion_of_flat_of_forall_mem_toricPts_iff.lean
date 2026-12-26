@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Theorems.Thm_AlgebraicGeometry_exists_iso_hom_comp_eq_of_isClosedImmersion_of_flat_of_iso_generic
-import Theorems.Thm_AlgebraicGeometry_exists_iso_hom_comp_eq_of_isClosedImmersion_of_isReduced_of_forall_rationalPoint
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_toricPoint_convMul_and_injective_and_mem_toricPts_iff_and_natCard
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Theorems.Thm_AlgebraicGeometry_exists_iso_hom_comp_eq_of_isClosedImmersion_of_flat_of_iso_generic
+public import Theorems.Thm_AlgebraicGeometry_exists_iso_hom_comp_eq_of_isClosedImmersion_of_isReduced_of_forall_rationalPoint
+public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_toricPoint_convMul_and_injective_and_mem_toricPts_iff_and_natCard
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_exists_bialgEquiv_comp_toricLift_eq_of_isClosedImmersion_of_flat_of_forall_mem_toricPts_iff
 
 set_option autoImplicit false
@@ -74,8 +79,7 @@ theorem exists_comp_genLift_iff (i₁ : Spec (CommRingCat.of A₁) ⟶ Y)
     have hφ : (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom : K →+* K ⊗[R] A₁)) ≫ φ = 𝟙 _ := by
       apply Spec.map_injective
       rw [Spec.map_comp, Spec.map_id, ← genLift_snd i₁ h₁, ← Category.assoc, hz, hy]
-    have hφ' : ∀ k : K, φ.hom (k ⊗ₜ 1) = k := fun k => by
-      simpa using congr_arg (fun g => g.hom k) hφ
+    have hφ' : ∀ k : K, φ.hom (k ⊗ₜ 1) = k := fun k => congr_arg (fun g => g.hom k) hφ
     refine ⟨⟨φ.hom.comp (Algebra.TensorProduct.includeRight.toRingHom : A₁ →+* K ⊗[R] A₁), fun r => ?_⟩, ?_⟩
     · simp only [AlgHom.toRingHom_eq_coe, RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
         MonoidHom.coe_coe, RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply,
@@ -164,7 +168,7 @@ theorem eq_of_forall_algHom_apply_eq_of_flat (R K E : Type*) [CommRing R] [Field
     have h2 : (Algebra.TensorProduct.includeRight : E →ₐ[R] K ⊗[R] E) =
         ((Algebra.linearMap R K).rTensor E) ∘ (TensorProduct.lid R E).symm := by
       ext e
-      simp [Algebra.TensorProduct.includeRight_apply, LinearMap.rTensor_tmul]
+      simp [Algebra.TensorProduct.includeRight_apply]
     rw [h2]
     exact h1.comp (TensorProduct.lid R E).symm.injective
   apply hinj
@@ -210,7 +214,7 @@ theorem toricPoint_pts_fst (m : ℕ) (hm : 0 < m) (χ : muCoord ↥A O.toricRank
       Spec.map (CommRingCat.ofHom (χ : muCoord ↥A O.toricRank m →+* AlgebraicClosure ℚ)) ≫ (O.toricLift m hm).1 ≫
         pullback.fst O.g Λ.σA := by
   simp only [JHNeronObjectAtP.toricPoint, Equiv.apply_symm_apply, genOfBaseChangePt, castOver,
-    RelativeGroupLaw.baseChangePointToBase_coe, NeronModelInfra.schemeHomOverComp_coe, muPt, Category.assoc]
+    RelativeGroupLaw.baseChangePointToBase_coe, NeronModelInfra.schemeHomOverComp_coe, Category.assoc]
   rfl
 
 theorem specMap_algHom_comp_algebraMap {B : Type} [CommRing B] [Algebra ↥A B] (χ : B →ₐ[↥A] AlgebraicClosure ℚ) :
@@ -325,8 +329,8 @@ theorem exists_algEquiv (e₀ : Spec (CommRingCat.of B) ≅ muScheme ↥A O.tori
     rw [Spec.map_comp, hψ, Spec.map_preimage, ← i.2, ← he₀, Category.assoc, (O.toricLift m hm).2]
   let eR : muCoord ↥A O.toricRank m ≃+* B :=
     { toFun := ψ.hom, invFun := ψ'.hom,
-      left_inv := fun c => by simpa using congr_arg (fun g => g.hom c) h1,
-      right_inv := fun b => by simpa using congr_arg (fun g => g.hom b) h2,
+      left_inv := fun c => congr_arg (fun g => g.hom c) h1,
+      right_inv := fun b => congr_arg (fun g => g.hom b) h2,
       map_mul' := map_mul _, map_add' := map_add _ }
   let α : muCoord ↥A O.toricRank m ≃ₐ[↥A] B :=
     AlgEquiv.ofRingEquiv (f := eR) (fun a => by have h__af := (congr_arg (fun g => g.hom a) hstr); simp at h__af; exact h__af)
@@ -373,8 +377,8 @@ theorem comp_convMul (hcl : IsClosedImmersion i.1) (φ : B ≃ₐ[↥A] muCoord 
     (NeronModelInfra.schemeHomOverComp (muPt A O.toricRank m θ.ofConv) (O.toricLift m hm))
     (NeronModelInfra.schemeHomOverComp (muPt A O.toricRank m θ'.ofConv) (O.toricLift m hm))
     (ptOver O B i (χ * χ').ofConv)
-    (by simpa [muPt, χ] using (hpt θ.ofConv).symm)
-    (by simpa [muPt, χ'] using (hpt θ'.ofConv).symm)
+    (by simpa [muPt] using (hpt θ.ofConv).symm)
+    (by simpa [muPt] using (hpt θ'.ofConv).symm)
     rfl
   rw [← O.toricLift_mul m hm θ θ'] at H
   have H1 := congr_arg Subtype.val H
@@ -383,8 +387,7 @@ theorem comp_convMul (hcl : IsClosedImmersion i.1) (φ : B ≃ₐ[↥A] muCoord 
   have H2 := Spec.map_injective H1
   have H3 : ((χ * χ').ofConv : B →+* AlgebraicClosure ℚ) =
       (((θ * θ').ofConv.comp (φ : B →ₐ[↥A] muCoord ↥A O.toricRank m) : B →ₐ[↥A] AlgebraicClosure ℚ) :
-        B →+* AlgebraicClosure ℚ) := by
-    simpa using congr_arg CommRingCat.Hom.hom H2
+        B →+* AlgebraicClosure ℚ) := congr_arg CommRingCat.Hom.hom H2
   exact (AlgHom.coe_ringHom_injective H3).symm
 
 end MAIN
@@ -439,7 +442,7 @@ theorem map_comp_comul :
   have Hc := comp_convMul O m hm B i hmul hcl φ e₀ he₀ hφ
     (WithConv.toConv (ω.comp Algebra.TensorProduct.includeLeft)) (WithConv.toConv (ω.comp Algebra.TensorProduct.includeRight))
   have Hb := DFunLike.congr_fun Hc b
-  simp only [AlgHom.convMul_def, WithConv.ofConv_toConv, AlgHom.coe_comp, Function.comp_apply,
+  simp only [AlgHom.convMul_def, AlgHom.coe_comp, Function.comp_apply,
     Bialgebra.comulAlgHom_apply, AlgEquiv.coe_algHom] at Hb
   conv_rhs at Hb => rw [Algebra.TensorProduct.map_comp, AlgHom.comp_apply]
   rw [← lmul'_comp_map_eq ω]
@@ -471,7 +474,7 @@ theorem counit_comp :
   intro b
   apply FaithfulSMul.algebraMap_injective ↥A (AlgebraicClosure ℚ)
   have := DFunLike.congr_fun (congr_arg WithConv.ofConv hu1) b
-  simpa [hu, AlgHom.convOne_def, Algebra.ofId_apply] using this
+  simpa [hu, Algebra.ofId_apply] using this
 
 include hmul hcl e₀ he₀ hφ in
 
@@ -609,4 +612,4 @@ theorem solution
       h3, hincl, O.toricLift_compat m m' hm hm' hmm']
   have H : Spec.map (CommRingCat.ofHom f₁) = Spec.map (CommRingCat.ofHom f₂) := by
     rw [← cancel_mono j, H1, H2]
-  simpa using congr_arg CommRingCat.Hom.hom (Spec.map_injective H)
+  exact congr_arg CommRingCat.Hom.hom (Spec.map_injective H)

@@ -1,26 +1,26 @@
-import Mathlib.RingTheory.MvPowerSeries.Equiv
-import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
-import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Noetherian
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.SimpleModule.Basic
-import Mathlib.RingTheory.FiniteLength
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Theorems.Thm_MvPowerSeries_exists_algEquiv_quotient_map_C
-import Theorems.Thm_MvPowerSeries_maximalIdeal_eq_comap_constantCoeff
-import Theorems.Thm_MvPowerSeries_maximalIdeal_eq_map_C_sup_span_X
-import Theorems.Thm_MvPowerSeries_isRegular_C_cons_X
-import Theorems.Thm_MvPowerSeries_ofList_C_cons_X_eq_maximalIdeal
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
-import Theorems.Thm_Module_free_of_isWeaklyRegular_of_isRegular_ofList_eq_maximalIdeal
-import Theorems.Thm_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span
-import Theorems.Thm_Module_Finite_of_finite_quotient_map_maximalIdeal
-import P2M.Util
+module
+public import Mathlib.RingTheory.MvPowerSeries.Equiv
+public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import Mathlib.LinearAlgebra.Charpoly.Basic
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.AdicCompletion.Noetherian
+public import Theorems.Thm_MvPowerSeries_exists_algEquiv_quotient_map_C
+public import Theorems.Thm_MvPowerSeries_maximalIdeal_eq_comap_constantCoeff
+public import Theorems.Thm_MvPowerSeries_maximalIdeal_eq_map_C_sup_span_X
+public import Theorems.Thm_MvPowerSeries_isRegular_C_cons_X
+public import Theorems.Thm_MvPowerSeries_ofList_C_cons_X_eq_maximalIdeal
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
+public import Theorems.Thm_Module_free_of_isWeaklyRegular_of_isRegular_ofList_eq_maximalIdeal
+public import Theorems.Thm_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span
+public import Theorems.Thm_Module_Finite_of_finite_quotient_map_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_exists_coords_of_quotient_span_finite_free
 
 universe u v
@@ -263,7 +263,7 @@ theorem map_maximalIdeal_le_of_apply_X [Nontrivial (B ⧸ 𝔣)] (φ : B →ₐ[
     change φ (MvPowerSeries.C a) ∈ maximalIdeal B
     rw [MvPowerSeries.c_eq_algebraMap, AlgHom.commutes, ← MvPowerSeries.c_eq_algebraMap,
       MvPowerSeries.maximalIdeal_eq_comap_constantCoeff, Ideal.mem_comap]
-    simpa using ha
+    exact ha
   · rw [Ideal.map_span, Ideal.span_le]
     rintro _ ⟨_, ⟨i, rfl⟩, rfl⟩
     change φ (MvPowerSeries.X i) ∈ maximalIdeal B
@@ -276,7 +276,7 @@ theorem mem_maximalIdeal_of_algHom [IsLocalRing 𝒪] (φ : B →ₐ[𝒪] B) (h
     f i ∈ maximalIdeal B := by
   rw [MvPowerSeries.maximalIdeal_eq_comap_constantCoeff, Ideal.mem_comap]
   by_contra hc
-  obtain ⟨c, hc'⟩ : IsUnit (MvPowerSeries.constantCoeff (f i)) := by simpa [mem_nonunits_iff] using hc
+  obtain ⟨c, hc'⟩ : IsUnit (MvPowerSeries.constantCoeff (f i)) := by simpa using hc
   have hu : IsUnit (1 - MvPowerSeries.C ((c⁻¹ : 𝒪ˣ) : 𝒪) * MvPowerSeries.X i : B) := by
     rw [MvPowerSeries.isUnit_iff_constantCoeff]
     simp

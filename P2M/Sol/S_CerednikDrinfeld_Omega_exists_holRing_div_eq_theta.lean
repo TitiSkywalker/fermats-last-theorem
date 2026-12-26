@@ -1,12 +1,16 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_mem_holOn_hasProd_evalAt
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_blaschke_denominators
-import Theorems.Thm_CerednikDrinfeld_Omega_eventually_cofinite_forall_mem_affinoid_v_thetaFactor_sub_one_lt
-import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_pmoebius_mem_affinoid
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_forall_v_sub_lt_imp_ne_zero_of_mem_holOn
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_mem_holOn_hasProd_evalAt
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_blaschke_denominators
+public import Theorems.Thm_CerednikDrinfeld_Omega_eventually_cofinite_forall_mem_affinoid_v_thetaFactor_sub_one_lt
+public import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_pmoebius_mem_affinoid
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_forall_v_sub_lt_imp_ne_zero_of_mem_holOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_holRing_div_eq_theta
 
 set_option autoImplicit false
@@ -234,7 +238,7 @@ theorem main [CompleteSpace K]
     have hpt : ∀ w : ↥(upperHalfPlane K₀ K),
         (g : ↥(upperHalfPlane K₀ K) → K) w * (H : ↥(upperHalfPlane K₀ K) → K) w = 0 := fun w => by
       have := congrArg (fun h : ↥(holRing ϖ) => (h : ↥(upperHalfPlane K₀ K) → K) w) hgH
-      simpa using this
+      exact this
     have horb : ∀ w : K, ∀ hw : w ∈ affinoid ϖ n, Valued.v (w - z) < Valued.v cc →
         ∃ γ : G, pmoebius K₀ (ρ γ) b = w := fun w hw hlt => by
       have hgw : gn ⟨w, hw⟩ ≠ 0 := hball ⟨w, hw⟩ hlt

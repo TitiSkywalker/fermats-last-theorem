@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularForm_exists_qExpansion_eq_aeval_mul_pow_levelOne
-import Theorems.Thm_omegaRow_T2
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularForm_exists_qExpansion_eq_aeval_mul_pow_levelOne
+public import Theorems.Thm_omegaRow_T2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isIntegral_adjoin_coeffEmb_jq_inv_of_mul_thetaL_eq_qExpansion
 
 noncomputable section
@@ -181,7 +185,7 @@ theorem An.one : An (1 : ℍ → ℂ) := by
 
 theorem An.zero : An (0 : ℍ → ℂ) := by
   have := An.of_mf (0 : ModularForm 𝒮ℒ 0) one_mem_strictPeriods_SL
-  simpa using this
+  exact this
 
 theorem An.mul {F₁ F₂ : ℍ → ℂ} (h₁ : An F₁) (h₂ : An F₂) : An (F₁ * F₂) := by
   unfold An at *
@@ -204,7 +208,7 @@ theorem An.neg {F₁ : ℍ → ℂ} (h₁ : An F₁) : An (-F₁) := by
   exact h₁.neg
 
 theorem An.pow {F₁ : ℍ → ℂ} (h₁ : An F₁) : ∀ m : ℕ, An (F₁ ^ m)
-  | 0 => by simpa using An.one
+  | 0 => An.one
   | m + 1 => by
     rw [pow_succ]
     exact (An.pow h₁ m).mul h₁
@@ -245,7 +249,7 @@ theorem sum_bfun_eq_zero :
     ∑ m ∈ Finset.range (Fintype.card (Q Γ) + 1),
       bfun G m * (⇑G) ^ m * ((⇑E₄) ^ n) ^ (Fintype.card (Q Γ) - m) = 0 := by
   ext τ
-  simp only [Finset.sum_apply, Pi.mul_apply, Pi.pow_apply, Pi.zero_apply, bfun]
+  simp only [Finset.sum_apply, Pi.pow_apply, Pi.zero_apply, bfun]
   exact sum_coeff_mul_pow_eq_zero G τ
 
 theorem An_bfun (m : ℕ) : An (bfun G m) := by
@@ -432,8 +436,7 @@ variable (N : ℕ)
 
 theorem conj_T_pow_mem_Gamma0 (γ : SL(2, ℤ)) :
     γ * ModularGroup.T ^ (N : ℤ) * γ⁻¹ ∈ Gamma0 N := by
-  have hT : ModularGroup.T ^ (N : ℤ) ∈ Gamma N := by
-    simpa using ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
+  have hT : ModularGroup.T ^ (N : ℤ) ∈ Gamma N := ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
   have hconj : γ * ModularGroup.T ^ (N : ℤ) * γ⁻¹ ∈ Gamma N :=
     (Gamma_normal N).conj_mem _ hT γ
   rw [Gamma_mem] at hconj
@@ -573,7 +576,7 @@ theorem qL_Gform_mul (f : CuspForm (Gamma0 N) 2) :
     qL ⇑(Gform N f) * qL Δ = qL ⇑f ^ (2 * N) * qL ⇑E₄ ^ 3 := by
   have hfun : (⇑(Gform N f)) * (Δ : ℍ → ℂ) = (⇑f) ^ (2 * N) * (⇑E₄) ^ 3 := by
     ext τ
-    simp only [Pi.mul_apply, Pi.pow_apply]
+    simp only [Pi.mul_apply]
     show f τ ^ (2 * N) * E₄ τ ^ 3 / Δ τ * Δ τ = _
     exact div_mul_cancel₀ _ (discriminant_ne_zero τ)
   have hG : An ⇑(Gform N f) := An.of_mf (Gform N f) (one_mem_strictPeriods_Gamma0 N)

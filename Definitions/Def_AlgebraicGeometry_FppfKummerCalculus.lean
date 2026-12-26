@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_FppfH0Identification
-import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
+module
+public import Definitions.Def_AlgebraicGeometry_FppfH0Identification
+public import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe w' w v u
 

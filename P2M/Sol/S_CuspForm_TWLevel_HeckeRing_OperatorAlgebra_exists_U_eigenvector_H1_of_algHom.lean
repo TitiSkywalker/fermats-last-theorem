@@ -1,9 +1,14 @@
-import Definitions.Def_CuspForm_TWLevelHeckeRing
-import Theorems.Thm_CohCarrier_H1_moduleFinite
-import Theorems.Thm_CohCarrier_heckeT_comp_coeff
-import Theorems.Thm_CohCarrier_HeckeData_finite_ML_and_free_ML
-import Theorems.Thm_DeligneSerre_OperatorAlgebra_exists_eigenvector_baseChange_of_algHom
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_TWLevelHeckeRing
+public import Theorems.Thm_CohCarrier_H1_moduleFinite
+public import Theorems.Thm_CohCarrier_heckeT_comp_coeff
+public import Theorems.Thm_CohCarrier_HeckeData_finite_ML_and_free_ML
+public import Theorems.Thm_DeligneSerre_OperatorAlgebra_exists_eigenvector_baseChange_of_algHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_TWLevel_HeckeRing_OperatorAlgebra_exists_U_eigenvector_H1_of_algHom
 attribute [-instance] IharaLemma.IdempotentSplitting.isScalarTower_base_cornerModule IharaLemma.IdempotentSplitting.isScalarTower_base_cornerRing IharaLemma.IdempotentSplitting.algebraBaseCornerRing IharaLemma.IdempotentSplitting.smulCornerModule IharaLemma.IdempotentSplitting.moduleCornerModule IharaLemma.IdempotentSplitting.isLocalRing_cornerRing IharaLemma.IdempotentSplitting.coeOutCornerRing IharaLemma.IdempotentSplitting.isMaximal_𝔪 IharaLemma.IdempotentSplitting.isScalarTower_cornerModule IharaLemma.IdempotentSplitting.isLocalization_cornerRing
 attribute [-simp] IharaLemma.IdempotentSplitting.cornerRingLinearEquiv_apply IharaLemma.IdempotentSplitting.cornerRingLinearEquiv_symm_apply IharaLemma.IdempotentSplitting.coe_cornerSmul IharaLemma.IdempotentSplitting.mk.injEq IharaLemma.IdempotentSplitting.mk.sizeOf_spec IharaLemma.IdempotentSplitting.coe_toCornerRing IharaLemma.toCorner_apply
@@ -181,9 +186,9 @@ theorem coeffMap_injective [NeZero M] [IsDomain 𝒪] [IsPrincipalIdealRing 𝒪
       apply H1_eq_of_eqOn (s : Set ↥(CohCarrier.GammaH M H)) hs
       intro g hg
       have := congr_fun hy ⟨g, hg⟩
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, v] at this
+      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, v] at this
       rw [AddMonoidHom.finsetSum_apply, AddMonoidHom.zero_apply]
-      simpa [AddMonoidHom.smul_apply] using this
+      simpa using this
     exact (Fintype.linearIndependent_iff.mp b.linearIndependent) y hzero
   have hli := (linearIndependent_algebraMap_comp_iff (S := F)).mpr hv
   rw [injective_iff_map_eq_zero]
@@ -197,7 +202,7 @@ theorem coeffMap_injective [NeZero M] [IsDomain 𝒪] [IsPrincipalIdealRing 𝒪
     have h1 := congrArg (fun ψ : CohCarrier.H1 M H F => ψ (Additive.ofMul g)) hx
     simp only [AddMonoidHom.zero_apply] at h1
     rw [hxrepr, map_sum, AddMonoidHom.finsetSum_apply] at h1
-    simp only [Finset.sum_apply, Pi.smul_apply, Function.comp_apply, smul_eq_mul, Pi.zero_apply]
+    simp only [Finset.sum_apply, Pi.smul_apply, Function.comp_apply, Pi.zero_apply]
     rw [← h1]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [map_smul, AddMonoidHom.smul_apply, coeffMap_tmul, coeffBil_apply, one_mul, smul_eq_mul]

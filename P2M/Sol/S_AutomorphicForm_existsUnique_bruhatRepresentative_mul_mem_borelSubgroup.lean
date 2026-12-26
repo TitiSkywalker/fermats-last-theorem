@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_existsUnique_bruhatRepresentative_mul_mem_borelSubgroup
 
 set_option autoImplicit false
@@ -14,7 +20,7 @@ variable {K : Type*} [Field K]
 theorem entry_weyl_unipotent_mul (ξ : K) (γ : GL (Fin 2) K) :
     ((((gl2Weyl : GL (Fin 2) K) * unipotentGL2 ξ) * γ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 0 =
       (γ : Matrix (Fin 2) (Fin 2) K) 0 0 + ξ * (γ : Matrix (Fin 2) (Fin 2) K) 1 0 := by
-  simp [Matrix.mul_apply, Fin.sum_univ_two, gl2Weyl_val, unipotentGL2_coe]
+  simp [Matrix.mul_apply, Fin.sum_univ_two, gl2Weyl_val]
 
 theorem det_ne_zero (γ : GL (Fin 2) K) : (γ : Matrix (Fin 2) (Fin 2) K).det ≠ 0 := by
   rw [← Matrix.GeneralLinearGroup.val_det_apply]
@@ -31,7 +37,7 @@ theorem solution
   by_cases h10 : (γ : Matrix (Fin 2) (Fin 2) K) 1 0 = 0
   · refine ⟨none, ?_, ?_⟩
     · show (Option.elim none 1 fun ξ => (gl2Weyl : GL (Fin 2) K) * unipotentGL2 ξ) * γ ∈ borelSubgroup K
-      simp only [Option.elim, one_mul, mem_borelSubgroup_iff]
+      simp only [Option.elim, one_mul]
       exact h10
     · intro o ho
       cases o with
@@ -54,7 +60,7 @@ theorem solution
       | none =>
         exfalso
         have h := ho
-        simp only [Option.elim, one_mul, mem_borelSubgroup_iff] at h
+        simp only [Option.elim, one_mul] at h
         exact h10 h
       | some ξ =>
         have h := ho

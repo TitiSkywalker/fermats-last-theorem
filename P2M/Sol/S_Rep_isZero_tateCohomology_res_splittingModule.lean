@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_SplittingModule
-import Definitions.Def_GroupCohomology_TateDimensionShift
-import Theorems.Thm_Rep_nonempty_augShortComplex_iso_dimShiftDown
-import Theorems.Thm_Rep_splittingShortComplex_shortExact
-import Theorems.Thm_Rep_map_splittingModuleIota_H2pi_eq_zero
-import Theorems.Thm_Rep_shortExact_map_resFunctor
-import Theorems.Thm_Rep_nonempty_tateCohomology_res_iso_res_dimShiftDownObj
-import Theorems.Thm_Rep_natCard_tateCohomology_zero_trivial_int
-import Theorems.Thm_groupCohomology_subsingleton_H1_trivial_int
-import Theorems.Thm_Rep_isZero_tateCohomology_res_of_forall_isPGroup
-import Theorems.Thm_Rep_nonempty_groupCohomology_res_iso_res_range
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_SplittingModule
+public import Definitions.Def_GroupCohomology_TateDimensionShift
+public import Theorems.Thm_Rep_nonempty_augShortComplex_iso_dimShiftDown
+public import Theorems.Thm_Rep_splittingShortComplex_shortExact
+public import Theorems.Thm_Rep_map_splittingModuleIota_H2pi_eq_zero
+public import Theorems.Thm_Rep_shortExact_map_resFunctor
+public import Theorems.Thm_Rep_nonempty_tateCohomology_res_iso_res_dimShiftDownObj
+public import Theorems.Thm_Rep_natCard_tateCohomology_zero_trivial_int
+public import Theorems.Thm_groupCohomology_subsingleton_H1_trivial_int
+public import Theorems.Thm_Rep_isZero_tateCohomology_res_of_forall_isPGroup
+public import Theorems.Thm_Rep_nonempty_groupCohomology_res_iso_res_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_isZero_tateCohomology_res_splittingModule
 attribute [-simp] Rep.coe_tateδneg2_apply Representation.TateResCor.cosetDecomp_apply Rep.coe_tateHneg1Res_apply Representation.TateResCor.coe_tateHneg1Cores_apply Representation.TateResCor.tateH0Res_mk Rep.coe_tateHneg1Cores_apply Rep.tateH0Res_mk Representation.TateResCor.coe_cosetNormInvariants_apply Rep.tateH0Cores_mk Representation.TateResCor.coinvariantsCores_mk Representation.TateResCor.coinvariantsTransfer_mk Representation.TateResCor.tateH0Cores_mk Representation.TateResCor.coe_tateHneg1Res_apply
 
@@ -45,10 +50,8 @@ theorem vanish {k S : Type u} [CommRing k] [Group S] {X : ShortComplex (Rep.{u} 
       LinearMap.ker (groupCohomology.map (MonoidHom.id S) X.g 2).hom :=
     (groupCohomology.mapShortComplex₂_exact hX 2).moduleCat_range_eq_ker
 
-  have zC : ∀ c : groupCohomology X.X₁ 1, c = 0 := fun c => by
-    simpa using congrArg (fun φ => φ.hom c) (hC1.eq_of_src (𝟙 _) 0)
-  have zI : ∀ c : groupCohomology X.X₃ 2, c = 0 := fun c => by
-    simpa using congrArg (fun φ => φ.hom c) (hI2.eq_of_src (𝟙 _) 0)
+  have zC : ∀ c : groupCohomology X.X₁ 1, c = 0 := fun c => congrArg (fun φ => φ.hom c) (hC1.eq_of_src (𝟙 _) 0)
+  have zI : ∀ c : groupCohomology X.X₃ 2, c = 0 := fun c => congrArg (fun φ => φ.hom c) (hI2.eq_of_src (𝟙 _) 0)
 
   have hδsurj : Function.Surjective (groupCohomology.δ hX 1 2 rfl).hom := by
     rw [← LinearMap.range_eq_top, eq_top_iff, ← hrgen, Submodule.span_le, Set.singleton_subset_iff, SetLike.mem_coe, e3]

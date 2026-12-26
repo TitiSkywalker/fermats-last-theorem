@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_of_forall_mem_iff_gaussPresentation
 
 set_option autoImplicit false
@@ -17,7 +23,7 @@ noncomputable def hat (x : PowerSeries A) : LaurentSeries L :=
   HahnSeries.ofPowerSeries ℤ L (x.map (algebraMap A L))
 
 theorem hat_mul (x y : PowerSeries A) : hat (L := L) (x * y) = hat x * hat y := by
-  simp [hat, map_mul]
+  simp [hat]
 
 theorem hat_one : hat (L := L) (1 : PowerSeries A) = 1 := by simp [hat]
 
@@ -63,7 +69,7 @@ variable (ϖ : A) (hϖ : Irreducible ϖ)
 
 include hϖ in
 theorem hatC_ne_zero : hat (L := L) (PowerSeries.C ϖ) ≠ 0 :=
-  hat_ne_zero (fun h => hϖ.ne_zero (by simpa [PowerSeries.ext_iff, PowerSeries.coeff_C] using congrArg (PowerSeries.coeff 0) h))
+  hat_ne_zero (fun h => hϖ.ne_zero (by simpa [PowerSeries.ext_iff] using congrArg (PowerSeries.coeff 0) h))
 
 theorem G_hatC : G A (hat (L := L) (PowerSeries.C ϖ)) :=
   (G_iff _).mpr ⟨PowerSeries.C ϖ, 1, by simp, by rw [hat_one, mul_one]⟩
@@ -124,7 +130,7 @@ theorem exists_eq_pow_mul_GU {s : LaurentSeries L} (hs : G A s) (hs0 : s ≠ 0) 
     rw [this] at hxy
     exact (mul_eq_zero.mp hxy).resolve_right (hat_ne_zero (ne_zero_of_map_residue_ne_zero hy))
   obtain ⟨n₀, hn₀⟩ : ∃ n, PowerSeries.coeff n x ≠ 0 := by
-    by_contra h; push Not at h; exact hx0 (PowerSeries.ext (by simpa using h))
+    by_contra h; push Not at h; exact hx0 (PowerSeries.ext (h))
 
   suffices key : ∀ (m : ℕ) (x : PowerSeries A) (s : LaurentSeries L), s * hat (L := L) y = hat x →
       PowerSeries.coeff n₀ x ≠ 0 → IsDiscreteValuationRing.addVal A (PowerSeries.coeff n₀ x) ≤ m →
@@ -152,7 +158,7 @@ theorem exists_eq_pow_mul_GU {s : LaurentSeries L} (hs : G A s) (hs0 : s ≠ 0) 
       intro n
       have h1 : IsLocalRing.residue A (PowerSeries.coeff n x) = 0 := by
         have := congrArg (PowerSeries.coeff n) hxres
-        simpa [PowerSeries.coeff_map] using this
+        simpa using this
       have h2 : PowerSeries.coeff n x ∈ maximalIdeal A := (IsLocalRing.residue_eq_zero_iff _).mp h1
       rw [(IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).mp hϖ, Ideal.mem_span_singleton'] at h2
       obtain ⟨c, hc⟩ := h2

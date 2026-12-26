@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Theorems.Thm_Deformation_DieudonneDatum_exists_free_cover_of_isNilpotent_V
-import Theorems.Thm_LinearMap_exists_injective_range_eq_ker_of_isTorsion
-import Theorems.Thm_Deformation_HondaSystem_comap_L_eq_of_injective_of_map_L_le
-import Theorems.Thm_Deformation_HondaSystem_exists_hondaSystem_lifts_of_equivariant_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Theorems.Thm_Deformation_DieudonneDatum_exists_free_cover_of_isNilpotent_V
+public import Theorems.Thm_LinearMap_exists_injective_range_eq_ker_of_isTorsion
+public import Theorems.Thm_Deformation_HondaSystem_comap_L_eq_of_injective_of_map_L_le
+public import Theorems.Thm_Deformation_HondaSystem_exists_hondaSystem_lifts_of_equivariant_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_HondaSystem_exists_free_resolution_of_isNilpotent
 
 universe u v
@@ -22,7 +27,7 @@ private theorem exists_pow_smul_eq_zero [IsLocalRing A] (hℓ : maximalIdeal A =
     ∃ n : ℕ, ∀ x : D, ℓ ^ n • x = 0 := by
   let N : ℕ → Submodule A D := fun n => LinearMap.range (ℓ ^ n • (LinearMap.id : D →ₗ[A] D))
   have hmem : ∀ n x, x ∈ N n ↔ ∃ y, ℓ ^ n • y = x := fun n x => by
-    simp [N, LinearMap.mem_range]
+    simp [N]
   have hanti : ∀ n, N (n + 1) ≤ N n := fun n x hx => by
     obtain ⟨y, rfl⟩ := (hmem _ _).1 hx
     exact (hmem _ _).2 ⟨ℓ • y, by rw [pow_succ, mul_smul]⟩

@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Theorems.Thm_AlgebraicCurve_finite_compl_of_isOpen
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
-import Theorems.Thm_AlgebraicCurve_CurveModel_isRational_pointEquivPlace
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_eq_zero_iff_one_le_ord
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Theorems.Thm_AlgebraicCurve_finite_compl_of_isOpen
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
+public import Theorems.Thm_AlgebraicCurve_CurveModel_isRational_pointEquivPlace
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_eq_zero_iff_one_le_ord
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_isOpen_and_differentiableAt_appLE_pointEquivPlace_symm_of_meromorphicOrderAt_eq_ord
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.Gamma0Pair.isElliptic
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint ModularCurve.coe_nodeEquivOfPlaces_apply ModularCurve.widthOfPlaces_mk ModularCurve.smulNodePairEmb_apply ModularCurve.card_nodePairsOfPlaces ModularCurve.smulNodePair_snd ModularCurve.smulNodePair_fst ModularCurve.coe_nodeEquivOfPlaces_symm_apply ModularCurve.coe_jGeomGen ModularCurve.coe_jNGeomGen ModularCurve.coe_uniformizerMod ModularCurve.qSeriesBar_jModElt ModularCurve.qInftyPlaceMod_toValuationSubring ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X
@@ -90,14 +95,14 @@ theorem solution
       have hcf : ({v : Place ℂ F | ⊤ ≤ (M.pointEquivPlace.symm v).1 ⁻¹ᵁ U}ᶜ).Finite := by
         have : {v : Place ℂ F | ⊤ ≤ (M.pointEquivPlace.symm v).1 ⁻¹ᵁ U}ᶜ =
             (fun v : Place ℂ F => (M.pointEquivPlace.symm v).1.base (IsLocalRing.closedPoint ℂ)) ⁻¹' ((U : Set M.C)ᶜ) := by
-          ext v; simp only [Set.mem_compl_iff, Set.mem_setOf_eq, Set.mem_preimage, hS v]; rfl
+          ext v; simp only [Set.mem_compl_iff, Set.mem_setOf_eq, hS v]; rfl
         rw [this]
         exact hfin.preimage (hinj.injOn)
       have : IsClosed ({v : Place ℂ F | ⊤ ≤ (M.pointEquivPlace.symm v).1 ⁻¹ᵁ U}ᶜ) := hcf.isClosed
       simpa using this
     · have : {v : Place ℂ F | ⊤ ≤ (M.pointEquivPlace.symm v).1 ⁻¹ᵁ U} = ∅ := by
         ext v
-        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+        simp only [Set.mem_empty_iff_false, iff_false]
         intro h
         exact hU ⟨_, (hS v).1 h⟩
       rw [this]; exact isOpen_empty
@@ -134,7 +139,7 @@ theorem solution
       simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at this
       rw [show (M.C.presheaf.germ U _ hxU t) = (M.C.presheaf.germ U _ hxU).hom t from rfl] at *
       rw [this]
-      simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Scheme.Hom.appLE]
+      simp only [Functor.mapIso_hom, Iso.op_hom, eqToIso.hom, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Scheme.Hom.appLE]
       rfl
 
     have heval_const : ∀ (v : Place ℂ F) (c : ℂ), v.evalAt (algebraMap ℂ F c) = c := by

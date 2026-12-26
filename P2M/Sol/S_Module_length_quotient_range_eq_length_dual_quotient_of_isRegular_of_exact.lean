@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Module_exists_surjective_linearMap_ext_of_exact_of_free
-import Theorems.Thm_Module_subsingleton_ext_and_length_ext_eq_length_of_isWeaklyRegular_of_ofList_eq_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_exists_surjective_linearMap_ext_of_exact_of_free
+public import Theorems.Thm_Module_subsingleton_ext_and_length_ext_eq_length_of_isWeaklyRegular_of_ofList_eq_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_length_quotient_range_eq_length_dual_quotient_of_isRegular_of_exact
 
 set_option autoImplicit false

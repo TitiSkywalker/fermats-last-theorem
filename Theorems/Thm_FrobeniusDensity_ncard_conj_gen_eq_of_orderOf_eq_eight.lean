@@ -1,10 +1,14 @@
-import Mathlib.Algebra.Group.Conj
-import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.Data.Set.Card
-import P2M.Util
-import P2M.Sol.S_FrobeniusDensity_ncard_conj_gen_eq_of_orderOf_eq_eight
+module
+public import Mathlib.Algebra.Group.Conj
+public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import P2M.Util
+public import P2M.Sol.S_FrobeniusDensity_ncard_conj_gen_eq_of_orderOf_eq_eight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped Classical in
 

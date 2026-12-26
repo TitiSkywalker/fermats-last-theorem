@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_mul_extension_isIso_lift_of_forall_dense_preimage_fibre_of_forall_mem_opens_of_section
 
 set_option autoImplicit false
@@ -90,7 +95,7 @@ theorem fibMax_fst_of_isPullback {P X Y Z : Scheme.{u}} {fst : P ⟶ X} {snd : P
   have h2 : snd.base ((snd.fiberι (snd.base ω)).base ξ') = snd.base ω := by
     have : (snd.fiberι (snd.base ω)).base ξ' ∈ snd.base ⁻¹' {snd.base ω} := by
       rw [← Scheme.Hom.range_fiberι]; exact ⟨ξ', rfl⟩
-    simpa using this
+    exact this
   have h3 : (snd.fiberι (snd.base ω)).base ξ' = (snd.fiberι (snd.base ω)).base ξ := (hω _ h1 h2).trans hξ.symm
   have h4 : ξ' = ξ := (snd.fiberι (snd.base ω)).isEmbedding.injective h3
   rw [← hξ'χ, h4]
@@ -99,7 +104,7 @@ theorem exists_fibMax {X Y : Scheme.{u}} (f : X ⟶ Y) (t : Y) (ht : t ∈ Set.r
     ∃ ω : X, f.base ω = t ∧ FibMax f ω := by
   have hne : Nonempty ↥(f.fiber t) := by
     obtain ⟨x, hx⟩ := ht
-    have : x ∈ Set.range (f.fiberι t).base := by rw [Scheme.Hom.range_fiberι]; simpa using hx
+    have : x ∈ Set.range (f.fiberι t).base := by rw [Scheme.Hom.range_fiberι]; exact hx
     obtain ⟨ξ, _⟩ := this
     exact ⟨ξ⟩
   obtain ⟨ξ₀⟩ := hne
@@ -114,7 +119,7 @@ theorem exists_fibMax {X Y : Scheme.{u}} (f : X ⟶ Y) (t : Y) (ht : t ∈ Set.r
     exact IsGenericPoint.eq (isGenericPoint_def.mpr h2) hξ
   refine ⟨(f.fiberι t).base ξ, ?_, ?_⟩
   · have : (f.fiberι t).base ξ ∈ f.base ⁻¹' {t} := by rw [← Scheme.Hom.range_fiberι]; exact ⟨ξ, rfl⟩
-    simpa using this
+    exact this
   · intro ω' hω' hfω'
     have hmem : ω' ∈ Set.range (f.fiberι t).base := by
       rw [Scheme.Hom.range_fiberι]
@@ -159,7 +164,7 @@ theorem mem_of_dense_fibre_of_fibMax {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOf
   haveI : IsLocallyNoetherian F := by
     change IsLocallyNoetherian (pullback f (Y.fromSpecResidueField x₀)); infer_instance
   have hrange : Set.range ι.base = f.base ⁻¹' {x₀} := Scheme.Hom.range_fiberι f x₀
-  obtain ⟨ξ, hξ⟩ : q ∈ Set.range ι.base := by rw [hrange]; simpa using hq
+  obtain ⟨ξ, hξ⟩ : q ∈ Set.range ι.base := by rw [hrange]; exact hq
 
   have hξmax : ∀ x : F, x ⤳ ξ → x = ξ := by
     intro x hx
@@ -167,7 +172,7 @@ theorem mem_of_dense_fibre_of_fibMax {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOf
     rw [hξ]
     refine hmax _ (hξ ▸ hx.map ι.continuous) ?_
     have : ι.base x ∈ f.base ⁻¹' {x₀} := hrange ▸ ⟨x, rfl⟩
-    rw [hq]; simpa using this
+    rw [hq]; exact this
 
   have hO : Dense ((ι ⁻¹ᵁ S : F.Opens) : Set F) := by
     rw [ι.isEmbedding.isInducing.dense_iff]
@@ -236,7 +241,7 @@ theorem exists_extension_of_descent {S Z Z' Yt : Scheme.{u}} (s : Z ⟶ S) (yS :
     haveI : IsDominant Ω₂.ι := by
       refine ⟨?_⟩
       rw [DenseRange, Scheme.Opens.range_ι]
-      simp only [Ω₂, TopologicalSpace.Opens.coe_inf]
+      simp only [Ω₂]
       exact (hΩ.preimage (pullback.fst p p).isOpenMap).inter_of_isOpen_left
         (hΩ.preimage (pullback.snd p p).isOpenMap) (pullback.fst p p ⁻¹ᵁ Ω).isOpen
     refine ext_of_isDominant_of_isSeparated yS ?_ Ω₂.ι ?_
@@ -539,19 +544,19 @@ theorem fM_agree (hassoc : D.Assoc) :
       rw [reassoc_of% hcond]⟩
   let pp : NeronModelInfra.SchemeHomOver t (D.U.ι ≫ D.π₁ ≫ D.y) :=
     ⟨Ω'.ι ≫ D.ppM, by
-      simp only [t, Category.assoc]
+      simp only [Category.assoc]
       rw [D.ppM_ι_assoc, FM_fst_assoc, D.hm]⟩
   let qq : NeronModelInfra.SchemeHomOver t (D.U.ι ≫ D.π₁ ≫ D.y) :=
     ⟨D.pM.resLE D.U _ le_rfl, by
-      simp only [t, Category.assoc]
+      simp only [t]
       rw [Scheme.Hom.resLE_comp_ι_assoc, pM_fst_assoc]⟩
   have key := hassoc t uu vv pp qq
     (by simp only [uu, vv, Category.assoc]; rw [D.linv_fst, hcond])
     (by simp only [pp, uu, Category.assoc]; rw [D.ppM_ι_assoc, FM_fst])
     (by simp only [pp, vv, Category.assoc]; rw [D.ppM_ι_assoc, FM_snd, divl])
     (by simp only [qq, uu, Category.assoc]; rw [Scheme.Hom.resLE_comp_ι_assoc, pM_fst])
-    (by simp only [qq, vv, Category.assoc]; rw [Scheme.Hom.resLE_comp_ι_assoc, pM_snd, D.linv_m])
-  simpa only [pp, qq, fM, Category.assoc] using key
+    (by simp only [vv, Category.assoc]; rw [Scheme.Hom.resLE_comp_ι_assoc, pM_snd, D.linv_m])
+  simpa only [pp, fM, Category.assoc] using key
 
 theorem exists_M [IsDomain R] [IsDiscreteValuationRing R] (hassoc : D.Assoc) (hU₁ : D.FibDense D.π₁ D.U)
     (hV₂ : D.FibDense D.π₂ (Set.range D.Φ.base)) (Y₀ : D.Y.Opens) (hY₀ : D.MaxMem Y₀) (hY₀U : D.SqSub Y₀) :
@@ -681,21 +686,21 @@ theorem fD_agree (hassoc : D.Assoc) :
     ⟨Ω'.ι ≫ D.ΩD.ι ≫ pullback.fst _ _, by simp only [t, Category.assoc]⟩
   let vv : NeronModelInfra.SchemeHomOver t (D.U.ι ≫ D.π₁ ≫ D.y) :=
     ⟨Ω'.ι ≫ D.ppD, by
-      simp only [t, Category.assoc]
+      simp only [Category.assoc]
       rw [D.ppD_ι_assoc, FD_fst_assoc, ← D.hP.w]⟩
   let pp : NeronModelInfra.SchemeHomOver t (D.U.ι ≫ D.π₁ ≫ D.y) :=
     ⟨Ω'.ι ≫ D.ΩD.ι ≫ pullback.snd _ _, by
-      simp only [t, Category.assoc]
+      simp only [Category.assoc]
       rw [← reassoc_of% hcond, D.hm]⟩
   let qq : NeronModelInfra.SchemeHomOver t (D.U.ι ≫ D.π₁ ≫ D.y) :=
     ⟨D.GD.resLE D.U _ inf_le_right, by
-      simp only [t, Category.assoc]
+      simp only [t]
       rw [Scheme.Hom.resLE_comp_ι_assoc, GD_fst_assoc, pD_fst_assoc]⟩
   have key := hassoc t uu vv pp qq
     (by simp only [uu, vv, Category.assoc]; rw [D.ppD_ι_assoc, FD_fst])
     (by simp only [pp, uu, Category.assoc]; rw [hcond])
     (by simp only [pp, vv, Category.assoc]; rw [D.ppD_ι_assoc, FD_snd])
-    (by simp only [qq, uu, Category.assoc]; rw [Scheme.Hom.resLE_comp_ι_assoc, GD_fst, pD_fst])
+    (by simp only [uu, Category.assoc]; rw [Scheme.Hom.resLE_comp_ι_assoc, GD_fst, pD_fst])
     (by simp only [qq, vv, Category.assoc]; rw [Scheme.Hom.resLE_comp_ι_assoc, GD_snd, fD])
 
   have hqΦ : qq.1 ≫ D.Φ = Ω'.ι ≫ D.pD := by

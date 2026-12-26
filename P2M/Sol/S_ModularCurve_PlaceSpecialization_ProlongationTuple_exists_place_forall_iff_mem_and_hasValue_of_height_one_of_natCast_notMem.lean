@@ -1,31 +1,31 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_NodeDescentTower
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ValuationSubring_ReduceAt
-import Theorems.Thm_AlgHom_exists_algEquiv_comp_eq_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_Place_exists_forgetConstants_restrict_eq_of_isConstantFieldExtension
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_isSeparable
-import Theorems.Thm_IsIntegrallyClosed_exists_valuationSubring_mem_iff_of_height_eq_one
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import Theorems.Thm_ModularCurve_NodeLocalized_jqModC_mem_jIntegralClosure_and_jqNModC_mem
-import Theorems.Thm_ModularCurve_exists_phiIrreducible
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
-import Theorems.Thm_ModularCurve_jIntegralClosure_isNoetherianRing_and_isIntegrallyClosed_level
-import Theorems.Thm_ModularCurve_minpoly_jqNModC_eq
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC_of_charZero
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ValuationSubring_exists_algEquiv_forall_mem_iff_of_nonunits
-import Theorems.Thm_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Definitions.Def_ModularCurve_NodeDescentTower
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import Theorems.Thm_AlgHom_exists_algEquiv_comp_eq_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_Place_exists_forgetConstants_restrict_eq_of_isConstantFieldExtension
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_isSeparable
+public import Theorems.Thm_IsIntegrallyClosed_exists_valuationSubring_mem_iff_of_height_eq_one
+public import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
+public import Theorems.Thm_ModularCurve_NodeLocalized_jqModC_mem_jIntegralClosure_and_jqNModC_mem
+public import Theorems.Thm_ModularCurve_exists_phiIrreducible
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
+public import Theorems.Thm_ModularCurve_jIntegralClosure_isNoetherianRing_and_isIntegrallyClosed_level
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC_of_charZero
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_forall_mem_iff_of_nonunits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_place_forall_iff_mem_and_hasValue_of_height_one_of_natCast_notMem
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar
@@ -150,7 +150,7 @@ theorem ker_evalHom_eq (W : Place Qbar ↥(modularFunctionFieldBar (N * q))) (hW
       have hval : (((u⁻¹ : W.toValuationSubringˣ) : W.toValuationSubring) : ↥(modularFunctionFieldBar (N * q))) =
           (ιC K c)⁻¹ := by
         have h1 := congrArg (fun z : W.toValuationSubring => (z : ↥(modularFunctionFieldBar (N * q)))) u.mul_inv
-        simp only [Subring.coe_mul, hu, OneMemClass.coe_one] at h1
+        simp only [Subring.coe_mul, hu] at h1
         exact eq_inv_of_mul_eq_one_right h1
       rw [← hval]
       exact ((u⁻¹ : W.toValuationSubringˣ) : W.toValuationSubring).2
@@ -877,7 +877,7 @@ theorem isIntegral_jRing_jqNModC' (N : ℕ) [NeZero N] (data : ModularPolynomial
   convert h0 using 2 <;> try rfl
   refine Polynomial.ringHom_ext' ?_ ?_
   · exact RingHom.ext_int _ _
-  simp [jR, jF]
+  simp [jF]
   rfl
 
 end NodeLocalized

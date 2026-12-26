@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Theorems.Thm_AlgebraicGeometry_existsUnique_hom_comp_eq_specMap_and_specMap_comp_eq_of_isProper_of_valuationSubring
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Theorems.Thm_AlgebraicGeometry_existsUnique_hom_comp_eq_specMap_and_specMap_comp_eq_of_isProper_of_valuationSubring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_schemeHomOver_barPt_eq_and_fibre_lift_and_comp_base_closedPoint_eq
 
 set_option autoImplicit false
@@ -65,7 +70,7 @@ theorem solution
     haveI := 𝔛.comp_isClosedImmersion A hA ρ hρ i
     have hinj := (𝔛.comp A hA ρ hρ i).isClosedEmbedding.injective
     have : ({z} : Set _) = (𝔛.comp A hA ρ hρ i).base ⁻¹' {pt} := by
-      ext w; simp only [Set.mem_singleton_iff, Set.mem_preimage]
+      ext w; simp only [Set.mem_singleton_iff]
       exact ⟨fun h => h ▸ hz, fun h => hinj (h.trans hz.symm)⟩
     rw [this]
     exact hpt.preimage (𝔛.comp A hA ρ hρ i).base.hom.continuous
@@ -82,7 +87,7 @@ theorem solution
       change ((𝔛.efib A hA ρ hρ) ≫ inv (𝔛.efib A hA ρ hρ)).base a = ((𝔛.efib A hA ρ hρ) ≫ inv (𝔛.efib A hA ρ hρ)).base b at this
       rwa [IsIso.hom_inv_id] at this
     have : ({P0} : Set _) = (𝔛.efib A hA ρ hρ).base ⁻¹' {z} := by
-      ext w; simp only [Set.mem_singleton_iff, Set.mem_preimage]
+      ext w; simp only [Set.mem_singleton_iff]
       exact ⟨fun h => h ▸ hP0, fun h => hinj (h.trans hP0.symm)⟩
     rw [this]
     exact hzcl.preimage (𝔛.efib A hA ρ hρ).base.hom.continuous

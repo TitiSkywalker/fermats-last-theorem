@@ -1,8 +1,13 @@
-import Definitions.Def_LatticeTreeBaseChange
-import Theorems.Thm_LT_LatticeTree_finite_setOf_isWithin_and_card_eq
-import Theorems.Thm_LT_LatticeTree_Vertex_exists_isWithin_one_and_isWithin_and_forall_not_isWithin_succ_of_isWithin_succ_of_not_isWithin
-import Theorems.Thm_LT_LatticeTree_Vertex_isWithin_add_of_isWithin_of_isWithin
-import P2M.Util
+module
+public import Definitions.Def_LatticeTreeBaseChange
+public import Theorems.Thm_LT_LatticeTree_finite_setOf_isWithin_and_card_eq
+public import Theorems.Thm_LT_LatticeTree_Vertex_exists_isWithin_one_and_isWithin_and_forall_not_isWithin_succ_of_isWithin_succ_of_not_isWithin
+public import Theorems.Thm_LT_LatticeTree_Vertex_isWithin_add_of_isWithin_of_isWithin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_finite_setOf_isWithin_or_isWithin_and_card_eq_of_isWithin_one
 
 set_option autoImplicit false
@@ -33,7 +38,7 @@ variable {W}
 private theorem setOf_zero_inter_eq_empty (hzero : ∀ a b : V, W 0 a b ↔ a = b) {x₀ x₁ : V} (hne : x₀ ≠ x₁) :
     {x : V | W 0 x₀ x} ∩ {x : V | W 0 x₁ x} = ∅ := by
   ext x
-  simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and, hzero]
+  simp only [Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false, not_and, hzero]
   rintro rfl h
   exact hne h.symm
 
@@ -42,7 +47,7 @@ private theorem setOf_succ_inter_eq (hmono : ∀ {m n : ℕ}, m ≤ n → ∀ {a
     (hstep : ∀ (x : V) (r : ℕ), W (r + 1) x₀ x → W (r + 1) x₁ x → W r x₀ x ∨ W r x₁ x) (r : ℕ) :
     {x : V | W (r + 1) x₀ x} ∩ {x : V | W (r + 1) x₁ x} = {x : V | W r x₀ x ∨ W r x₁ x} := by
   ext x
-  simp only [Set.mem_inter_iff, Set.mem_setOf_eq]
+  simp only [Set.mem_inter_iff]
   constructor
   · rintro ⟨h₀, h₁⟩
     exact hstep x r h₀ h₁
@@ -73,7 +78,7 @@ private theorem finite_setOf_or_and_ncard_eq (q : ℕ) (hmono : ∀ {m n : ℕ},
   | zero =>
       have h := hie 0
       rw [setOf_zero_inter_eq_empty hzero hne, Set.ncard_empty, add_zero] at h
-      simpa using h
+      exact h
   | succ r ih =>
       have h := hie (r + 1)
       rw [setOf_succ_inter_eq hmono hedge hstep r, ih, one_add_sum_regular_eq, mul_add] at h
@@ -155,5 +160,4 @@ theorem solution
     Nat.card ↥({x : LT.LatticeTree.Vertex R K |
         LT.LatticeTree.Vertex.IsWithin (LT.LatticeTree.unitOfNeZero (K := K) hϖ.ne_zero) r x₀ x ∨
           LT.LatticeTree.Vertex.IsWithin (LT.LatticeTree.unitOfNeZero (K := K) hϖ.ne_zero) r x₁ x}) =
-      2 * ∑ i ∈ Finset.range (r + 1), Nat.card (R ⧸ Ideal.span {ϖ}) ^ i := by
-  exact LT.LatticeTree.finite_setOf_isWithin_or_and_card_eq hϖ x₀ x₁ hadj hne r
+      2 * ∑ i ∈ Finset.range (r + 1), Nat.card (R ⧸ Ideal.span {ϖ}) ^ i := LT.LatticeTree.finite_setOf_isWithin_or_and_card_eq hϖ x₀ x₁ hadj hne r

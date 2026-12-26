@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringFamily
-import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_chartFst_residue_of_forall_coeff_mem
-import Theorems.Thm_ValuationSubring_algebraMap_rat_mem_iff_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringFamily
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_chartFst_residue_of_forall_coeff_mem
+public import Theorems.Thm_ValuationSubring_algebraMap_rat_mem_iff_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_FamData_linearIndependent_zeroChart_residue_goodFamilyZero
 
 set_option maxHeartbeats 3200000
@@ -33,7 +38,7 @@ theorem linearIndependent_of_natRel {k : Type*} [Field k] (p : ℕ) [Fact p.Prim
     choose σ hσ using fun j => hrange j m
     have hgm : ∑ j, g j * (σ j : k) = 0 := by
       have := congrFun hg m
-      simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, hσ] using this
+      simpa [Pi.smul_apply, smul_eq_mul, hσ] using this
 
     have hθ : ∑ j, ((σ j : ℕ) : ZMod p) * θ (g j) = 0 := by
       have h1 : θ (∑ j, ((σ j : ℕ) : ZMod p) • g j) = 0 := by
@@ -103,7 +108,7 @@ theorem exists_eq_p_mul_of_red_eq_zero (x : ↥(Zp p)) (hx : red p A hmem x = 0)
   have hv : 0 ≤ padicValRat p (x : ℚ) := (mem_Zp_iff p _).mp x.2
   rcases hv.lt_or_eq with hpos | hzero
   · obtain ⟨y, hy, hxy⟩ := p_dvd_of_pos p hx0 hpos
-    exact ⟨⟨y, hy⟩, Subtype.ext (by simpa using hxy)⟩
+    exact ⟨⟨y, hy⟩, Subtype.ext (hxy)⟩
   ·
     exfalso
     have hxinv : (x : ℚ)⁻¹ ∈ Zp p := inv_mem_Zp p hzero.symm
@@ -200,7 +205,7 @@ theorem resc_mem_Zp (i : ι) (m : ℤ) : resc p F n i m ∈ Zp p := by
   · have e : (∑ j, (Pi.single i (((p : ℚ) ^ (n i))⁻¹) : ι → ℚ) j • F j).coeff m = resc p F n i m := by
       rw [HahnSeries.coeff_sum]
       simp only [HahnSeries.coeff_smul, Pi.single_apply, smul_eq_mul, ite_mul, zero_mul,
-        Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        Finset.sum_ite_eq', Finset.mem_univ]
       rfl
     rw [e] at h; exact h
   · intro j
@@ -220,7 +225,7 @@ theorem resc_saturated (d : ι → ℤ)
     obtain ⟨y, hy, hsum⟩ := hd m
     have e : (∑ i, c i • F i).coeff m = y := by
       rw [HahnSeries.coeff_sum]
-      simp only [HahnSeries.coeff_smul, smul_eq_mul, hc]
+      simp only [HahnSeries.coeff_smul, smul_eq_mul]
       have : ∑ i, (d i : ℚ) * ((p : ℚ) ^ (n i))⁻¹ / p * (F i).coeff m
           = (∑ i, (d i : ℚ) * resc p F n i m) / p := by
         rw [Finset.sum_div]
@@ -279,7 +284,7 @@ open AlgebraicCurve IsLocalRing ModularCurve ModularCurve.MultCovering P2MZ5
 
 theorem algebraMap_LS_eq_C {k : Type*} [Field k] (c : k) : algebraMap k (LaurentSeries k) c = HahnSeries.C c := by
   rw [HahnSeries.algebraMap_apply']
-  rw [show algebraMap k (PowerSeries k) c = PowerSeries.C c from by simp [PowerSeries.C_eq_algebraMap]]
+  rw [show algebraMap k (PowerSeries k) c = PowerSeries.C c from by simp]
   exact HahnSeries.ofPowerSeries_C c
 
 variable {p : ℕ} [Fact p.Prime]

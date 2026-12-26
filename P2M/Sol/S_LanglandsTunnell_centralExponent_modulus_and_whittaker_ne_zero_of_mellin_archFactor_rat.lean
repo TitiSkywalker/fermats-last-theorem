@@ -1,31 +1,24 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerModelLocal
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Mathlib.Analysis.MellinTransform
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_WhittakerModelLocal
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
 
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import P2M.Util
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_centralExponent_modulus_and_whittaker_ne_zero_of_mellin_archFactor_rat
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -188,4 +181,4 @@ theorem solution
       NumberField.AdelicVolume.archCentralUnit_fst_self, Units.val_mk0,
       ← NumberField.InfinitePlace.Completion.extensionEmbeddingOfIsReal_apply hw,
       ← NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal_apply hw, ← he, RingEquiv.apply_symm_apply] at h
-    exact mul_ne_zero ht hC (by simpa using h.symm)
+    exact mul_ne_zero ht hC (h.symm)

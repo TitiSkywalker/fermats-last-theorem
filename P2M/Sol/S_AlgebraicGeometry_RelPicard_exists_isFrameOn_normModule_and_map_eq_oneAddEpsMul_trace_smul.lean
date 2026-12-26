@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_ModulesNormModule
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_normModule_map_eq_norm_smul_of_isFrameOn_preimage
-import Theorems.Thm_Algebra_norm_one_add_eps_tmul
-import Definitions.Def_AlgebraicGeometry_PicDualNumberDeformationClassSpec
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_stage_baseChangeIsos_structureSheaf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_ModulesNormModule
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_normModule_map_eq_norm_smul_of_isFrameOn_preimage
+public import Theorems.Thm_Algebra_norm_one_add_eps_tmul
+public import Definitions.Def_AlgebraicGeometry_PicDualNumberDeformationClassSpec
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_stage_baseChangeIsos_structureSheaf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_exists_isFrameOn_normModule_and_map_eq_oneAddEpsMul_trace_smul
 attribute [-instance] SheafOfModules.isIso_ihomModelToIhom AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
 attribute [-simp] PresheafOfModules.InternalHom.IsSheafAux.appAt_toPresheafHom SheafOfModules.ihomSectionsEquivFamily_unit AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_apply SheafOfModules.ihomEval_unit_app AlgebraicGeometry.Scheme.Modules.ihomEval_zero_right AlgebraicGeometry.Scheme.Modules.ihomEval_zero_left AlgebraicGeometry.Scheme.Modules.homOfFamily_app_apply SheafOfModules.unit_ihomSectionsEquivFamily AlgebraicGeometry.Scheme.Modules.familyOfHom_app AlgebraicGeometry.Scheme.Modules.restrictUnitIso_hom_app_apply AlgebraicGeometry.Scheme.Modules.restrictUnitIso_inv_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomOfFamily_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_symm_apply AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_hom_app_coe AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_inv_app_coe AlgebraicGeometry.RelPicard.BaseChange.restrict_P AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_snd AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_fst
@@ -360,7 +365,7 @@ theorem mu_lam (y : DualNumber P ⊗[P] Q) : mu P Q (lam P Q y) = y := by
       TensorProduct.tmul_zero, add_zero, zero_add]
     rw [← TensorProduct.smul_tmul, ← TensorProduct.smul_tmul, ← TensorProduct.add_tmul]
     congr 1
-    ext <;> simp [Algebra.smul_def, TrivSqZeroExt.algebraMap_eq_inl']
+    ext <;> simp [TrivSqZeroExt.algebraMap_eq_inl']
   | add y y' hy hy' => rw [map_add, mu_add, hy, hy']
 
 theorem lam_bijective : Function.Bijective (lam P Q) :=
@@ -539,8 +544,8 @@ theorem norm_oneAddEpsMul_eq
     (algebraMap (DualNumber A) _ DualNumber.eps) (algebraMap (DualNumber A) _ DualNumber.eps)
     hι he θP (fun p => hθP p) hθPe θQ (fun q => hθQ q) hθQe g
   first
-    | simpa [oneAddEpsMul] using core
-    | (have h' := core; simp [oneAddEpsMul] at h' ⊢; exact h')
+    | simpa using core
+    | (have h' := core; simp at h' ⊢; exact h')
     | (have h' := core; simp [oneAddEpsMul] at h'; exact h')
     | exact core
 

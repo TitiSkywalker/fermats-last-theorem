@@ -1,15 +1,19 @@
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_span_heckeTLin_eigen_eq_top
-import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_of_forall_heckeTLin_eq_smul
-import Theorems.Thm_CuspForm_exists_isNewform_descent
-import Theorems.Thm_CuspForm_heckeTLin_rescaleLin
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
-import Theorems.Thm_CuspForm_qCoeff_eq_zero_of_coprime_of_forall_heckeTLin_eq_smul_of_qCoeff_one_eq_zero
-import Theorems.Thm_CuspForm_mem_span_rescaleLin_prime_of_forall_coprime_qCoeff_eq_zero
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_CuspForm_span_heckeTLin_eigen_eq_top
+public import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_of_forall_heckeTLin_eq_smul
+public import Theorems.Thm_CuspForm_exists_isNewform_descent
+public import Theorems.Thm_CuspForm_heckeTLin_rescaleLin
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
+public import Theorems.Thm_CuspForm_qCoeff_eq_zero_of_coprime_of_forall_heckeTLin_eq_smul_of_qCoeff_one_eq_zero
+public import Theorems.Thm_CuspForm_mem_span_rescaleLin_prime_of_forall_coprime_qCoeff_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_span_rescaleLin_isNewform_eq_top
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero CuspForm.coe_traceLin_apply ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply
@@ -34,7 +38,7 @@ theorem heckeDiagMatrix_mul {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) :
   rw [Units.val_mul, val_heckeDiagMatrix ha, val_heckeDiagMatrix hb,
     val_heckeDiagMatrix (Nat.mul_ne_zero ha hb)]
   ext i k; fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Nat.cast_mul]
+    simp [Matrix.mul_apply, Nat.cast_mul]
 
 theorem coe_rescaleLin_one {R M : ℕ} [NeZero M] (h1 : 1 * R ∣ M)
     (f : CuspForm (CongruenceSubgroup.Gamma0 R) 2) :

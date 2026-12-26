@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_specialLinearGroup_mul_upperTriangular
 
 p2m_open "Matrix P2MW.S_Matrix_exists_specialLinearGroup_mul_upperTriangular.Matrix"
@@ -45,7 +49,7 @@ theorem S06W2.exists_specialLinearGroup_mul_upperTriangular (M : Matrix (Fin 2) 
   have hkey : (B₀ : Matrix (Fin 2) (Fin 2) ℤ) * M = !![g, b'; 0, d] := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [B₀, Matrix.mul_apply, Fin.sum_univ_two, ← hx, ← hy, hx', hy', hb', hd] <;> ring_nf
+      simp [B₀, Matrix.mul_apply, ← hx, ← hy, hx', hy', hb', hd] <;> ring_nf
     · linear_combination (g : ℤ) * hbez'
 
   have hdet : g * d = M.det := by
@@ -64,7 +68,7 @@ theorem S06W2.exists_specialLinearGroup_mul_upperTriangular (M : Matrix (Fin 2) 
   let T : SpecialLinearGroup (Fin 2) ℤ := ⟨!![1, q; 0, 1], by rw [det_fin_two_of]; ring⟩
   have hT : (T : Matrix (Fin 2) (Fin 2) ℤ) * !![g, r; 0, d] = !![g, b'; 0, d] := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [T, Matrix.mul_apply, Fin.sum_univ_two, hbqr]
+    fin_cases i <;> fin_cases j <;> simp [T, Matrix.mul_apply, hbqr]
     ring
   refine ⟨B₀⁻¹ * T, g, r, d, hg0, hr0, hrd, hdet, ?_⟩
   rw [SpecialLinearGroup.coe_mul, Matrix.mul_assoc, hT, ← hkey, ← Matrix.mul_assoc,

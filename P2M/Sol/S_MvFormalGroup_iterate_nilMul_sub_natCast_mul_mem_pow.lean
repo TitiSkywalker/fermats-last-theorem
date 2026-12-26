@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_iterate_nilMul_sub_natCast_mul_mem_pow
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem finsupp_trichotomy {σ : Type} [Fintype σ] [DecidableEq σ] (d : σ →
   · exact Or.inl h0
   right
   obtain ⟨j, hj⟩ : ∃ j, d j ≠ 0 := by
-    by_contra h; push_neg at h; exact h0 (Finsupp.ext fun i => by simpa using h i)
+    by_contra h; push_neg at h; exact h0 (Finsupp.ext fun i => h i)
   by_cases h1 : d = Finsupp.single j 1
   · exact Or.inl ⟨j, h1⟩
   right
@@ -119,7 +125,7 @@ theorem nilEval_sub_linear_mem {σ : Type} [Fintype σ] [DecidableEq σ] (J : Id
     rw [zero_add, pow_one] at hJ
     have hJk : J ^ k = ⊥ := by rw [hJ, ← Ideal.zero_eq_bot, zero_pow (by omega)]
     have ha0 : ∀ j, a j = 0 := fun j => by simpa [hJk] using ha j
-    simp only [ha0, mul_zero, Finset.sum_const_zero, sub_zero] at main ⊢
+    simp only [ha0, mul_zero, sub_zero] at main ⊢
     exact main
   · have h1 : ∀ j, (MvPowerSeries.trunc' B (Finsupp.equivFunOnFinite.symm fun _ : σ => ν) φ).coeff (Finsupp.single j 1) =
         MvPowerSeries.coeff (Finsupp.single j 1) φ := fun j => by
@@ -143,8 +149,8 @@ theorem nilMul_sub_add_mem (F : MvFormalGroup g B) (J : Ideal B') (ν : ℕ) (hJ
   have hlin : ∑ x : Fin g ⊕ Fin g, algebraMap B B' (MvPowerSeries.coeff (Finsupp.single x 1) (F.toPowerSeries i)) *
       Sum.elim s t x = s i + t i := by
     rw [Fintype.sum_sum_type]
-    simp only [Sum.elim_inl, Sum.elim_inr, F.coeff_single_inl, F.coeff_single_inr]
-    simp [apply_ite (algebraMap B B'), Finset.sum_ite_eq, ite_mul]
+    simp only [Sum.elim_inr, F.coeff_single_inl, F.coeff_single_inr]
+    simp [Finset.sum_ite_eq, ite_mul]
   rw [hlin] at key
   exact key
 
@@ -189,5 +195,4 @@ theorem solution
     {B : Type} [CommRing B] {g : ℕ} (F : MvFormalGroup g B)
     {B' : Type} [CommRing B'] [Algebra B B'] (J : Ideal B') (ν : ℕ) (hJ : J ^ (ν + 1) = ⊥)
     (k : ℕ) (hk : 1 ≤ k) (s : Fin g → B') (hs : ∀ i, s i ∈ J ^ k) (m : ℕ) (i : Fin g) :
-    ((fun t : Fin g → B' => F.nilMul ν t s)^[m] 0) i - (m : B') * s i ∈ J ^ (k + 1) := by
-  exact (iterate_mem_and_sub_mem F J ν hJ k hk s hs m).2 i
+    ((fun t : Fin g → B' => F.nilMul ν t s)^[m] 0) i - (m : B') * s i ∈ J ^ (k + 1) := (iterate_mem_and_sub_mem F J ν hJ k hk s hs m).2 i

@@ -1,8 +1,12 @@
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Theorems.Thm_NumberField_AdeleRing_measurePreserving_mul_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
+public import Theorems.Thm_NumberField_AdeleRing_measurePreserving_mul_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdeleRing_distribHaarChar_algebraMap
 
 set_option autoImplicit false
@@ -49,7 +53,7 @@ theorem distribHaarChar_algebraMap_impl [MeasurableSpace 𝔸] [BorelSpace 𝔸]
   have hsf : addHaarScalarFactor (DomMulAct.mk u⁻¹ • μ : Measure 𝔸) μ = 1 := by
     refine addHaarScalarFactor_eq_one_of_integral_eq _ μ fun f hf hfc => ?_
     rw [integral_domSMul]
-    simp only [Equiv.symm_apply_apply, inv_inv]
+    simp only [Equiv.symm_apply_apply]
     have hme : MeasurableEmbedding (fun x => (u : 𝔸) * x) :=
       (ContinuousAddEquiv.mulLeft u).toHomeomorph.measurableEmbedding
     exact hmp.integral_comp hme f

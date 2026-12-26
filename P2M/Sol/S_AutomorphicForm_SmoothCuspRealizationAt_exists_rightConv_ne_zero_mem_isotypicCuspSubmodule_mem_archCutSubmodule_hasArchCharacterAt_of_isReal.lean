@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_isCuspidalFn_isKfSmooth_levelInvariant_isHeckeCosetEigenfunctionAt_rightConv_of_isFactorizableTestFn_of_support_subset
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_rightConv_le_mul_eLpNorm_of_isSmoothCuspAutomorphicFnAt_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_exists_finset_central_slab_covering_of_coversModCentre
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_isCuspidalFn_isKfSmooth_levelInvariant_isHeckeCosetEigenfunctionAt_rightConv_of_isFactorizableTestFn_of_support_subset
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_rightConv_le_mul_eLpNorm_of_isSmoothCuspAutomorphicFnAt_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_exists_finset_central_slab_covering_of_coversModCentre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_SmoothCuspRealizationAt_exists_rightConv_ne_zero_mem_isotypicCuspSubmodule_mem_archCutSubmodule_hasArchCharacterAt_of_isReal
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.whittakerCoefficient_zero NumberField.StandardAddChar.ratArchLine_apply
@@ -208,7 +212,7 @@ private theorem rightConv_mem_span {n : ℕ} (φ : AdelicGL2 (𝓞 F) F → ℂ)
         rw [Pi.smul_apply, smul_eq_mul, rightConv_apply, rightConv_apply, ← MeasureTheory.integral_const_mul]
         congr 1
         funext x
-        simp only [Pi.smul_apply, smul_eq_mul]
+        simp only [Pi.smul_apply]
         ring
       rw [e]
       exact Submodule.smul_mem _ a m₁
@@ -553,7 +557,7 @@ def rotMat (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 theorem det_rotMat (θ : ℝ) : (rotMat θ).det = 1 := by
   have h : Real.cos θ * Real.cos θ + Real.sin θ * Real.sin θ = 1 := by
     rw [← sq, ← sq]; exact Real.cos_sq_add_sin_sq θ
-  simp [rotMat, Matrix.det_fin_two]
+  simp [rotMat]
   linarith
 
 def rotGL (θ : ℝ) : GL (Fin 2) ℝ :=
@@ -622,7 +626,7 @@ theorem exists_rotSO_eq (k : rowIsometrySubgroup₀ ℝ) : ∃ θ : ℝ, rotSO �
   set b := ((k : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) 0 1 with hb
   set z : ℂ := ⟨a, b⟩ with hz
   have hz1 : ‖z‖ = 1 := by
-    have : Complex.normSq z = 1 := by rw [Complex.normSq_mk]; nlinarith [hab]
+    have : Complex.normSq z = 1 := by rw [Complex.normSq_mk]; linarith [hab]
     rw [Complex.norm_def, this, Real.sqrt_one]
   have hz0 : z ≠ 0 := by
     intro h; rw [h, norm_zero] at hz1; exact zero_ne_one hz1
@@ -1412,7 +1416,7 @@ private theorem IsSubstFinite.exists_smooth_span {p : E → ℝ} (hs : IsSubstFi
   have hsum : (p ∘ L : E → ℝ) = ∑ i, bW.repr ⟨precomp L p, hmem⟩ i • (bW i : E → ℝ) := by
     have h := congrArg (W.subtype) hrepr
     rw [map_sum] at h
-    simp only [map_smul, Submodule.subtype_apply] at h
+    simp only [Submodule.subtype_apply] at h
     exact h.symm
   rw [hsum]
   exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
@@ -1477,7 +1481,7 @@ private theorem exists_poly_pair_near (K : Set E) (hK : IsCompact K) (Φ : E →
   obtain ⟨q, hq1, hq2, hq3⟩ := exists_poly_near E K hK (fun x => (Φ x).im)
     (Complex.continuous_im.comp hΦ) (ε / 2) (half_pos hε)
   refine ⟨p, q, hp1, hp2, hq1, hq2, fun x hx => ?_⟩
-  have hre : |p x - (Φ x).re| < ε / 2 := by simpa [Real.norm_eq_abs] using hp3 x hx
+  have hre : |p x - (Φ x).re| < ε / 2 := by simpa using hp3 x hx
   have him : |q x - (Φ x).im| < ε / 2 := by simpa [Real.norm_eq_abs] using hq3 x hx
   set z : ℂ := ((p x : ℂ) + (q x : ℂ) * Complex.I) - Φ x with hz
   have hzre : z.re = p x - (Φ x).re := by simp [hz]
@@ -1495,7 +1499,7 @@ private theorem isSep_of_mem_polyAlg {L : ℝ → E →ₗ[ℝ] E} (hL : ∀ v :
   · intro c
     have h : ((algebraMap ℝ C(E, ℝ) c : C(E, ℝ)) : E → ℝ) = fun _ => c := by
       funext x
-      simp [Algebra.algebraMap_eq_smul_one]
+      simp
     rw [h]
     exact Ws23.SMinf.Sep.IsSep.const c
   · intro u v _ _ hu hv
@@ -1526,7 +1530,7 @@ private theorem exists_poly_pair_near' (K : Set E) (hK : IsCompact K) (Φ : E �
   obtain ⟨q, hq1, hq2, hq4, hq3⟩ := exists_poly_near' E K hK (fun x => (Φ x).im)
     (Complex.continuous_im.comp hΦ) (ε / 2) (half_pos hε)
   refine ⟨p, q, hp1, hp2, hp4, hq1, hq2, hq4, fun x hx => ?_⟩
-  have hre : |p x - (Φ x).re| < ε / 2 := by simpa [Real.norm_eq_abs] using hp3 x hx
+  have hre : |p x - (Φ x).re| < ε / 2 := by simpa using hp3 x hx
   have him : |q x - (Φ x).im| < ε / 2 := by simpa [Real.norm_eq_abs] using hq3 x hx
   set z : ℂ := ((p x : ℂ) + (q x : ℂ) * Complex.I) - Φ x with hz
   have hzre : z.re = p x - (Φ x).re := by simp [hz]
@@ -1618,7 +1622,7 @@ private theorem HS_eq (g : GL (Fin 2) K) :
     rw [Matrix.coe_units_inv, Matrix.inv_def, Ring.inverse_eq_inv]
   have hn : ‖(g : Matrix (Fin 2) (Fin 2) K).det‖ ≠ 0 := norm_ne_zero_iff.mpr hdet
   rw [hinv, Matrix.adjugate_fin_two, HS_eq_four]
-  simp [topNormSq, rowNormSq, Matrix.smul_apply, norm_mul, norm_inv, norm_neg]
+  simp [topNormSq, rowNormSq, Matrix.smul_apply, norm_mul, norm_neg]
   field_simp
   ring
 
@@ -2924,7 +2928,7 @@ private theorem exists_archFiniteVector_uniformOn (φ : AdelicGL2 (𝓞 F) F →
       _ ≤ η / (Bst * Ir + 1) * (Bst * Ir) := mul_le_mul_of_nonneg_right hδle₂ hBI0
       _ ≤ η := by
           rw [div_mul_eq_mul_div, div_le_iff₀ (by linarith)]
-          nlinarith
+          linarith
 
 open scoped Pointwise in
 
@@ -3106,7 +3110,7 @@ private theorem exists_archFiniteVector_rot {w : InfinitePlace F} (hw : w.IsReal
           (Complex.I * (Ψ₀ (archEntries F z) : ℂ)) := by
       intro θ
       rw [afun_mul_left Ψ₀ p q hΨinv w _ (Ws23.SMinf.Rot.isRowIsometry_rotAt (-θ)) z, TfixA_apply, TfixA_apply]
-      simp only [rA, hLfam, Function.comp_apply]
+      simp only [rA, Function.comp_apply]
       ring
     simp_rw [hint]
     have hi1 : IntervalIntegrable (fun θ : ℝ => (Complex.exp (-(Complex.I * nn * θ)) *
@@ -3231,7 +3235,7 @@ private theorem exists_archFiniteVector_rot {w : InfinitePlace F} (hw : w.IsReal
       _ ≤ η / (Bst * Ir + 1) * (Bst * Ir) := mul_le_mul_of_nonneg_right hδle₂ hBI0
       _ ≤ η := by
           rw [div_mul_eq_mul_div, div_le_iff₀ (by linarith)]
-          nlinarith
+          linarith
 
 end BiFinite
 p2m_reactivate "P2MW.S_AutomorphicForm_SmoothCuspRealizationAt_exists_rightConv_ne_zero_mem_isotypicCuspSubmodule_mem_archCutSubmodule_hasArchCharacterAt_of_isReal.ArchFiniteVector P2MW.S_AutomorphicForm_SmoothCuspRealizationAt_exists_rightConv_ne_zero_mem_isotypicCuspSubmodule_mem_archCutSubmodule_hasArchCharacterAt_of_isReal.ArchFiniteVector.Poly"
@@ -3970,7 +3974,7 @@ private theorem rightConv_ne_zero_of_bound (φ : AdelicGL2 (𝓞 F) F → ℂ) (
   rw [hint, norm_neg, norm_mul, Complex.norm_real, Real.norm_of_nonneg hIpos.le,
     integral_const_mul] at hle
   have hc : 0 < ‖φ g₀‖ := norm_pos_iff.2 hg₀
-  nlinarith [mul_pos hc hIpos]
+  linarith [mul_pos hc hIpos]
 
 end TestFnNearIdentity
 p2m_reactivate "P2MW.S_AutomorphicForm_SmoothCuspRealizationAt_exists_rightConv_ne_zero_mem_isotypicCuspSubmodule_mem_archCutSubmodule_hasArchCharacterAt_of_isReal.ArchFiniteVector P2MW.S_AutomorphicForm_SmoothCuspRealizationAt_exists_rightConv_ne_zero_mem_isotypicCuspSubmodule_mem_archCutSubmodule_hasArchCharacterAt_of_isReal.ArchFiniteVector.Poly"
@@ -4183,7 +4187,7 @@ theorem Ws23.SMinf.typed
     intro h0
     have h := hb₁ g₀ hg₀C
     rw [h0, zero_sub, norm_neg, norm_mul, Complex.norm_real, Real.norm_of_nonneg hc₀.le] at h
-    nlinarith [mul_pos hc₀ hφpos]
+    linarith [mul_pos hc₀ hφpos]
   obtain ⟨fa₀, ff, hfa₀, hff, hf₀eq⟩ := hf₀
   have hf₀fun : (fun g => fa₀ (glArch (𝓞 F) F g) * ff (glFin (𝓞 F) F g)) = f₀ := funext fun g => (hf₀eq g).symm
   have hne₀ : ∃ y₀, f₀ y₀ ≠ 0 := G1PrimeRat.ConvHalf.exists_ne_zero_of_rightConv_ne_zero F φ f₀ ⟨g₀, hg₀'⟩
@@ -4241,7 +4245,7 @@ theorem Ws23.SMinf.typed
       rw [show (2 * Real.pi : ℂ) = ((2 * Real.pi : ℝ) : ℂ) by push_cast; ring, Complex.norm_real,
         Real.norm_of_nonneg Real.two_pi_pos.le]
     rw [h2π] at hPnE
-    nlinarith [mul_pos (mul_pos hc₀ hφpos) Real.two_pi_pos, Real.pi_pos]
+    linarith [mul_pos (mul_pos hc₀ hφpos) Real.two_pi_pos, Real.pi_pos]
 
   letI : MeasurableSpace (AdelicGL2 (𝓞 F) F) := glBorel (Fin 2) (𝓞 F) F
   have hiso := G1PrimeRat.ConvHalf.isIsotypicCuspFormAt_rightConv_of_memLp F c u d₁ d₂ T Θ R hR f' hfact' hsupp'

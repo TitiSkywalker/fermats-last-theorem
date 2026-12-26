@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechOrdered
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechOrdered
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +31,7 @@ def olin {M : Type*} [AddCommGroup M] (n : ℕ) (f : K.OIdx n → M) : K.OCh n �
 
 theorem olin_single {M : Type*} [AddCommGroup M] (n : ℕ) (f : K.OIdx n → M) (u : K.OIdx n) :
     K.olin n f (Finsupp.single u 1) = f u := by
-  simp [olin, Finsupp.lift_apply, Finsupp.sum_single_index]
+  simp [olin, Finsupp.sum_single_index]
 
 def obd (n : ℕ) : K.OCh (n + 1) →ₗ[ℤ] K.OCh n :=
   K.olin (n + 1) fun u => ∑ j : Fin (n + 2), ((-1 : ℤ) ^ (j : ℕ)) • Finsupp.single (K.oface u j) (1 : ℤ)

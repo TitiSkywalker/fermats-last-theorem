@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_U_mul_V
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_quotient_span_V_powerSeries
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_prime_V_sub_const_pow_mem
 
 set_option autoImplicit false
@@ -280,7 +283,7 @@ theorem ker_le_branchIdeal (ϖ : W) (hϖ : ϖ ∈ maximalIdeal W) (e d : ℕ) (h
       simp at h0 h1
       omega
     · rintro ⟨h0, h1⟩ i
-      fin_cases i <;> simp [N, Finsupp.single_apply] <;> omega
+      fin_cases i <;> simp [N] <;> omega
   let p : MvPolynomial (Fin 2) W := MvPowerSeries.trunc' W N G
 
   have hH : ∀ m : Fin 2 →₀ ℕ, m 0 < n → m 1 < n → MvPowerSeries.coeff m (G - (p : MvPowerSeries (Fin 2) W)) = 0 := by
@@ -370,7 +373,7 @@ theorem ker_le_branchIdeal (ϖ : W) (hϖ : ϖ ∈ maximalIdeal W) (e d : ℕ) (h
   have hGR : mk (ϖ ^ e) G = mk (ϖ ^ e) (p : MvPowerSeries (Fin 2) W) + U (ϖ ^ e) ^ n * mk (ϖ ^ e) K₁ +
       V (ϖ ^ e) ^ n * mk (ϖ ^ e) K₂ := by
     conv_lhs => rw [hG]
-    simp only [map_add, map_mul, map_pow]
+    simp only [map_add, map_pow]
     rfl
   have hFX : Ideal.Quotient.mk (branchIdeal ϖ e d) (mk (ϖ ^ e) G) = Ideal.Quotient.mk (branchIdeal ϖ e d) X := by
     rw [hGR, hXdef]

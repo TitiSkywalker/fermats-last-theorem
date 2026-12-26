@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
-import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_exists_isAffineOpen_smooth_rank_eq_etaleCoordinates_of_point
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -70,7 +74,7 @@ theorem exists_notMem_isDomain_away
       rw [minimalPrimes, Ideal.sInf_minimalPrimes]
       simpa [nilradical] using nilradical_eq_zero R
     rw [h0] at hmem
-    simpa using hmem
+    exact hmem
   have hfQ₀ : f ∉ Q₀ := fun h ↦ hfP (hQ₀P h)
   refine ⟨f, hfP, fun Rf _ _ _ ↦ ?_⟩
   have hpowQ : ∀ (m : Submonoid.powers f) (r : R), (m : R) * r ∈ Q₀ → r ∈ Q₀ := by
@@ -222,17 +226,17 @@ theorem solution
     have : (fun i : Fin n => KaehlerDifferential.D k Γ(M, M.basicOpen f) (t₀ i)) =
         ⇑(P.basisKaehler.reindex eι) := by
       funext i
-      simp [t₀, Module.Basis.reindex_apply, Algebra.SubmersivePresentation.basisKaehler_apply]
+      simp [t₀, Module.Basis.reindex_apply]
     rw [this]
     exact (P.basisKaehler.reindex eι).span_eq
   let t : Fin n → Γ(M, M.basicOpen f) := fun i => t₀ i - algebraMap k _ (σ₀ (t₀ i))
   have hDt : ∀ i, KaehlerDifferential.D k Γ(M, M.basicOpen f) (t i) =
       KaehlerDifferential.D k Γ(M, M.basicOpen f) (t₀ i) := by
     intro i
-    simp [t, map_sub, Derivation.map_algebraMap]
+    simp [t, Derivation.map_algebraMap]
   refine ⟨M.basicOpen f, hV.basicOpen f, hσU, hdomU, inferInstance, inferInstance, hrank, σ₀, t,
     fun s => rfl, fun i => ?_, ?_⟩
-  · simp [t, σ₀.commutes]
+  · simp [t]
   · have : (fun i : Fin n => KaehlerDifferential.D k Γ(M, M.basicOpen f) (t i)) =
         fun i : Fin n => KaehlerDifferential.D k Γ(M, M.basicOpen f) (t₀ i) := funext hDt
     rw [this, hspan]

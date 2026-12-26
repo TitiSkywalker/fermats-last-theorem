@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_bijective_algHom_truncated_of_forall_exists_sub_mem_sq
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem ker_constantCoeff_eq_span : (𝔫 : Ideal P) = Ideal.span (Set.range (X 
   · intro h m hm
     by_contra hne
     push Not at hne
-    have : m = 0 := Finsupp.ext fun i => by simpa using hne i (Set.mem_univ i)
+    have : m = 0 := Finsupp.ext fun i => hne i (Set.mem_univ i)
     exact h (this ▸ hm)
   · intro h h0
     obtain ⟨i, -, hi⟩ := h 0 h0
@@ -80,7 +86,7 @@ theorem eq_top_of_forall_X (S : Subalgebra k T)
     | succ n ih =>
       intro t ht
       rcases Nat.eq_zero_or_pos n with rfl | hnpos
-      · simpa using hA t (by simpa using ht)
+      · exact hA t (by simpa using ht)
       rw [show (𝔱 : Ideal T) ^ (n + 1) = (𝔱 : Ideal T) * (𝔱 : Ideal T) ^ n from Ideal.IsTwoSided.pow_succ _] at ht
       refine Submodule.mul_induction_on ht (fun a ha b hb => ?_) (fun x y hx hy => Submodule.add_mem _ hx hy)
       obtain ⟨v, hv, a', ha', rfl⟩ := Submodule.mem_sup.mp (hA a ha)

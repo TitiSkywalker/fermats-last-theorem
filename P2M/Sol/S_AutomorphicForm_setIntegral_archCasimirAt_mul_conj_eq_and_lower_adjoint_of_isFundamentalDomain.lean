@@ -1,12 +1,14 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_WindowedSiegelSet
-import Definitions.Def_NumberField_TateGlobalZeta
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Theorems.Thm_AutomorphicForm_setIntegral_archDerivAt_mul_conj_add_eq_zero_of_isFundamentalDomain
-import Theorems.Thm_AutomorphicForm_archDerivAt_commutator_of_isArchSmoothAt
-import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_AutomorphicForm_setIntegral_archDerivAt_mul_conj_add_eq_zero_of_isFundamentalDomain
+public import Theorems.Thm_AutomorphicForm_archDerivAt_commutator_of_isArchSmoothAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setIntegral_archCasimirAt_mul_conj_eq_and_lower_adjoint_of_isFundamentalDomain
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq
@@ -175,7 +177,7 @@ theorem main
     rw [← integral_lincomb _ I_HHx I_Hx I_EFx]
     congr 1
     funext g
-    simp only [archCasimirAt, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [archCasimirAt, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
     ring
   have ER1 : ∫ g in 𝓕, x g * conj (archCasimirAt hw x' g) ∂(adelicGLHaar (Fin 2) (𝓞 K) K) =
       (-1/4 : ℂ) * ∫ g in 𝓕, x g * conj (archDerivAt hw .H (archDerivAt hw .H x') g) ∂(adelicGLHaar (Fin 2) (𝓞 K) K) +
@@ -194,7 +196,7 @@ theorem main
     rw [← integral_lincomb _ I_Hx I_Ex I_Fx]
     congr 1
     funext g
-    simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
     ring
   have EL3 : ∫ g in 𝓕, ((archDerivAt hw .H x) + Complex.I • ((archDerivAt hw .E x) + (archDerivAt hw .Fm x))) g * conj (x' g) ∂(adelicGLHaar (Fin 2) (𝓞 K) K) =
       (1 : ℂ) * ∫ g in 𝓕, (archDerivAt hw .H x) g * conj (x' g) ∂(adelicGLHaar (Fin 2) (𝓞 K) K) +
@@ -203,7 +205,7 @@ theorem main
     rw [← integral_lincomb _ I_Hx I_Ex I_Fx]
     congr 1
     funext g
-    simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     ring
   have ER2 : ∫ g in 𝓕, x g * conj (((archDerivAt hw .H x') + Complex.I • ((archDerivAt hw .E x') + (archDerivAt hw .Fm x'))) g) ∂(adelicGLHaar (Fin 2) (𝓞 K) K) =
       (1 : ℂ) * ∫ g in 𝓕, x g * conj ((archDerivAt hw .H x') g) ∂(adelicGLHaar (Fin 2) (𝓞 K) K) +
@@ -212,7 +214,7 @@ theorem main
     rw [← integral_lincomb _ I_Hx' I_Ex' I_Fx']
     congr 1
     funext g
-    simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, map_add, map_mul, Complex.conj_I]
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, map_add, map_mul, Complex.conj_I]
     ring
   have ER3 : ∫ g in 𝓕, x g * conj (((archDerivAt hw .H x') - Complex.I • ((archDerivAt hw .E x') + (archDerivAt hw .Fm x'))) g) ∂(adelicGLHaar (Fin 2) (𝓞 K) K) =
       (1 : ℂ) * ∫ g in 𝓕, x g * conj ((archDerivAt hw .H x') g) ∂(adelicGLHaar (Fin 2) (𝓞 K) K) +
@@ -221,7 +223,7 @@ theorem main
     rw [← integral_lincomb _ I_Hx' I_Ex' I_Fx']
     congr 1
     funext g
-    simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, map_add, map_sub, map_neg, map_mul,
+    simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, map_add, map_sub, map_mul,
       Complex.conj_I]
     ring
   refine ⟨?_, ?_, ?_⟩

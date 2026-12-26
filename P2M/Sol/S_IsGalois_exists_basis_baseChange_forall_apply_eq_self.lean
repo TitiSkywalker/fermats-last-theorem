@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsGalois_exists_basis_baseChange_forall_apply_eq_self
 
 set_option autoImplicit false
@@ -75,7 +81,7 @@ theorem one_tmul_mem_span [IsGalois K L] (u : U) :
       refine Finset.sum_eq_zero fun j _ => ?_
       have hj : ∑ k', d k' * (e.symm k') (lam j) = 0 := by
         have := congrFun hd j
-        simpa [Matrix.row, hA, Finset.sum_apply] using this
+        simpa [Matrix.row, Finset.sum_apply] using this
       have : ∑ k', d k' * ((Module.finBasis K L).repr y j • (e.symm k') ((Module.finBasis K L) j)) =
           (Module.finBasis K L).repr y j • ∑ k', d k' * (e.symm k') (lam j) := by
         rw [Finset.smul_sum]

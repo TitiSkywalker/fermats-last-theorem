@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_OctahedralDatum
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Definitions.Def_LanglandsTunnell_RealizationDictionary
-import Definitions.Def_EllipticCurve_FrobeniusTrace
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_OctahedralDatum
+public import Definitions.Def_LanglandsTunnell_RealizationDictionary
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

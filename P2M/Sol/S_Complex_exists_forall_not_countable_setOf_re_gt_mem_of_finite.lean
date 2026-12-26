@@ -1,9 +1,14 @@
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Set.Countable
-import Mathlib.Order.Bounds.Basic
-import Mathlib.Data.Fintype.Lattice
-import Mathlib.Data.Set.Finite.Lattice
-import P2M.Util
+module
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Data.Set.Countable
+public import Mathlib.Data.Fintype.Lattice
+public import Mathlib.Data.Set.Finite.Lattice
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_exists_forall_not_countable_setOf_re_gt_mem_of_finite
 
 theorem solution

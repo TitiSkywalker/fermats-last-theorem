@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Theorems.Thm_LanglandsTunnell_CubicInduction_colFourier23_comp_colwise_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_colFourier22_colFourier22_comm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_colFourier23_comp_colwise_eq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_colFourier22_colFourier22_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_matFourier22_comp_mul_right_eq
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -241,7 +246,7 @@ theorem mul_transvection_apply (Y : M22) (i j : Fin 2) (c : F) (a b : Fin 2) :
     (Y * Matrix.transvection i j c) a b = Y a b + (if b = j then c * Y a i else 0) := by
   rw [Matrix.transvection, Matrix.mul_add, Matrix.mul_one, Matrix.add_apply]
   congr 1
-  simp only [Matrix.mul_apply, Matrix.single_apply]
+  simp only [Matrix.mul_apply]
   by_cases hb : b = j
   · subst hb
     rw [if_pos rfl, Finset.sum_eq_single i]
@@ -263,7 +268,7 @@ theorem col_j_twist {i j : Fin 2} (hij : i ≠ j) (c : F) (ρ : M22 → ℂ) (X 
     simp only [mul_transvection_apply, setCol22_apply]
     by_cases hb : b = j
     · subst hb
-      simp only [if_true, if_neg hij, ht, Prod.fst_add, Prod.snd_add]
+      simp only [if_true, if_neg hij, ht, Prod.snd_add]
       fin_cases a <;> simp
     · simp only [if_neg hb, add_zero]
   simp_rw [hsub]

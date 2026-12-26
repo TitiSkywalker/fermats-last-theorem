@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_hasModulus_of_isAutomorphicFnAt_of_continuous
-import Theorems.Thm_AutomorphicForm_rightTranslate_adjoint_weightedPairing_of_isLsXiFunction
-import Theorems.Thm_AutomorphicForm_IsCuspidalFn_rightTranslate
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_hasModulus_of_isAutomorphicFnAt_of_continuous
+public import Theorems.Thm_AutomorphicForm_rightTranslate_adjoint_weightedPairing_of_isLsXiFunction
+public import Theorems.Thm_AutomorphicForm_IsCuspidalFn_rightTranslate
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalSpectrum_rightTranslate_mem_cuspMemberSubmodule
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.fnTwist_zero AutomorphicForm.fnTwist_apply
@@ -59,8 +63,7 @@ theorem solution
       unfold finiteAdelicGL2Subgroup
       infer_instance
 
-    have hmemc : ∀ k : K, y⁻¹ * (k : AdelicGL2 (𝓞 F) F) * y ∈ K := fun k => by
-      simpa using hKn.conj_mem (k : AdelicGL2 (𝓞 F) F) k.2 y⁻¹
+    have hmemc : ∀ k : K, y⁻¹ * (k : AdelicGL2 (𝓞 F) F) * y ∈ K := fun k => hKn.conj_mem (k : AdelicGL2 (𝓞 F) F) k.2 y⁻¹
     let c : K → K := fun k => ⟨y⁻¹ * (k : AdelicGL2 (𝓞 F) F) * y, hmemc k⟩
     have hc : Continuous c :=
       (((continuous_const.mul continuous_subtype_val).mul continuous_const)).subtype_mk _
@@ -77,7 +80,7 @@ theorem solution
         (FLT.SmoothVectors.RightTranslationFn.mk (rightTranslate F y φ) :
           FLT.SmoothVectors.RightTranslationFn (AdelicGL2 (𝓞 F) F) ℂ) : Subgroup K) : Set K) := by
       intro k hk
-      simp only [Set.mem_preimage, SetLike.mem_coe, MulAction.mem_stabilizer_iff] at hk ⊢
+      simp only [SetLike.mem_coe, MulAction.mem_stabilizer_iff] at hk ⊢
       refine FLT.SmoothVectors.RightTranslationFn.ext fun x => ?_
       have h1 := congrArg (fun f => FLT.SmoothVectors.RightTranslationFn.toFun f (x * y)) hk
       simp only [Subgroup.smul_def, FLT.SmoothVectors.RightTranslationFn.toFun_smul,

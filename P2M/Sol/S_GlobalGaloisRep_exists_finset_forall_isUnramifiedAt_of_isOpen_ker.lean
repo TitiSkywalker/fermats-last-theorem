@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_GlobalUnramifiedAt
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ValuationSubring_exists_inertiaSubgroup_restrictNormal_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_GlobalUnramifiedAt
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Theorems.Thm_ValuationSubring_exists_inertiaSubgroup_restrictNormal_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GlobalGaloisRep_exists_finset_forall_isUnramifiedAt_of_isOpen_ker
 
 open scoped Pointwise NumberField
@@ -42,7 +47,7 @@ theorem isUnramifiedAt_of_not_dvd_discr (K : Type*) [Field K] [NumberField K] {p
   haveI : P.LiesOver (Ideal.span {(p : ℤ)}) := by
     refine ⟨hspmax.eq_of_le (Ideal.comap_ne_top _ hPmax.ne_top) ?_⟩
     rw [Ideal.span_le, Set.singleton_subset_iff]
-    exact Ideal.mem_comap.mpr (by simpa using hpP)
+    exact Ideal.mem_comap.mpr (hpP)
   have hN := Ideal.absNorm_dvd_absNorm_of_le (Ideal.le_of_dvd hdvd)
   rw [NumberField.absNorm_differentIdeal (K := K) (𝒪 := 𝓞 K), Ideal.absNorm_eq_pow_inertiaDeg' P hp] at hN
   have hf : 0 < (Ideal.span {(p : ℤ)}).inertiaDeg' P := Ideal.inertiaDeg'_pos _ _

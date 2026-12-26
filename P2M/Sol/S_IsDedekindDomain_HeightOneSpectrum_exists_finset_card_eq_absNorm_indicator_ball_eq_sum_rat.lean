@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_natCard_adicCompletionIntegers_quot_span_eq_absNorm
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_natCard_adicCompletionIntegers_quot_span_eq_absNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_exists_finset_card_eq_absNorm_indicator_ball_eq_sum_rat
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ theorem mem_span_of_valued_le {ϖ : O} (hϖ : Valued.v (ϖ : F) = WithZero.exp (
   refine ⟨⟨(z : F) * (ϖ : F)⁻¹, ?_⟩, ?_⟩
   · rw [HeightOneSpectrum.mem_adicCompletionIntegers, map_mul, map_inv₀, hϖ, ← WithZero.exp_neg, neg_neg,
       mul_comm, ← WithZero.exp_zero, exp_mul_le_exp_iff]
-    simpa using hz
+    exact hz
   · apply Subtype.ext
     show (z : F) * (ϖ : F)⁻¹ * ϖ = z
     rw [inv_mul_cancel_right₀ hϖ0]
@@ -80,7 +85,7 @@ theorem main (n : ℤ) (t : F) :
     intro c c' h
     have : (rep c : F) = rep c' := by
       have := congrArg (fun y => (y - t) * πn⁻¹) h
-      simpa [ctr, mul_comm πn, mul_assoc, mul_inv_cancel₀ hπn0] using this
+      simpa [ctr, mul_comm πn, mul_assoc] using this
     rw [← hrep c, ← hrep c', Subtype.ext this]
   refine ⟨Finset.univ.image ctr, ?_, fun x => ?_⟩
   · rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, ← Nat.card_eq_fintype_card, hcard]

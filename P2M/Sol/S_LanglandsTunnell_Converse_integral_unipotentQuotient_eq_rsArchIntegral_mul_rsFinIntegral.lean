@@ -1,16 +1,16 @@
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Theorems.Thm_AutomorphicForm_isHaarMeasure_and_isMulRightInvariant_unipotentHaar
-import Theorems.Thm_LanglandsTunnell_Converse_isHaarMeasure_and_isMulRightInvariant_archMeasure
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+public import Theorems.Thm_AutomorphicForm_isHaarMeasure_and_isMulRightInvariant_unipotentHaar
+public import Theorems.Thm_LanglandsTunnell_Converse_isHaarMeasure_and_isMulRightInvariant_archMeasure
+public import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_integral_unipotentQuotient_eq_rsArchIntegral_mul_rsFinIntegral
 
 open MeasureTheory NumberField NumberField.AdelicHaar AutomorphicForm LanglandsTunnell RSCarrier
@@ -287,7 +287,7 @@ private theorem coe_range_unipotentGL2Hom :
   · rintro ⟨y, rfl⟩
     change Units.val (unipotentGL2 y.toAdd) 0 0 = 1 ∧ Units.val (unipotentGL2 y.toAdd) 1 0 = 0 ∧
       Units.val (unipotentGL2 y.toAdd) 1 1 = 1
-    simp [unipotentGL2]
+    simp
   · rintro ⟨h00, h10, h11⟩
     refine ⟨Multiplicative.ofAdd (Units.val g 0 1), ?_⟩
     change unipotentGL2 (Units.val g 0 1) = g
@@ -346,7 +346,7 @@ private theorem subgroupOf_mul_comm {G : Type*} [Group G] (H K : Subgroup G) (hc
   have ha : ((a : K) : G) ∈ H := Subgroup.mem_subgroupOf.mp a.2
   have hb : ((b : K) : G) ∈ H := Subgroup.mem_subgroupOf.mp b.2
   have := congrArg Subtype.val (hcomm ⟨_, ha⟩ ⟨_, hb⟩)
-  simpa using this
+  exact this
 
 private theorem map_prodMap_prod {X₁ X₂ Y₁ Y₂ : Type*} [MeasurableSpace X₁] [MeasurableSpace X₂] [MeasurableSpace Y₁]
     [MeasurableSpace Y₂] (μ₁ : Measure X₁) (μ₂ : Measure X₂) [SFinite μ₁] [SFinite μ₂] {f : X₁ → Y₁}
@@ -556,7 +556,7 @@ private theorem lintegral_term_le [μH.IsMulRightInvariant] (n : ℕ) (g : G) :
   have hsub : U ⊆ (fun x : H => x * x₀⁻¹) ⁻¹' (((↑) : H → G) ⁻¹' (E * E⁻¹)) := by
     intro x hx
     refine ⟨(x : G) * g, interior_subset hx, ((x₀ : G) * g)⁻¹, Set.inv_mem_inv.mpr (interior_subset hx₀), ?_⟩
-    simp [mul_assoc]
+    simp
   calc coeff H μH n * μH U ≤ coeff H μH n * μH ((fun x : H => x * x₀⁻¹) ⁻¹' (((↑) : H → G) ⁻¹' (E * E⁻¹))) :=
         mul_le_mul_right (measure_mono hsub) _
     _ = coeff H μH n * μH (((↑) : H → G) ⁻¹' (E * E⁻¹)) := by rw [measure_preimage_mul_right]

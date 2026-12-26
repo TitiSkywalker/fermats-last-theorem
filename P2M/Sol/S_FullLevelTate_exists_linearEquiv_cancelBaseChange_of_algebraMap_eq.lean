@@ -1,6 +1,11 @@
-import Mathlib.NumberTheory.Padics.PadicIntegers
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import P2M.Util
+module
+public import Mathlib.NumberTheory.Padics.PadicIntegers
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FullLevelTate_exists_linearEquiv_cancelBaseChange_of_algebraMap_eq
 
 set_option autoImplicit false

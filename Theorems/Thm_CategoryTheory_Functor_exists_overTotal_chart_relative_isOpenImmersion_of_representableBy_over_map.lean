@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CategoryTheory_OverTotalPresheaf
-import P2M.Util
-import P2M.Sol.S_CategoryTheory_Functor_exists_overTotal_chart_relative_isOpenImmersion_of_representableBy_over_map
+module
+public import Mathlib
+public import Definitions.Def_CategoryTheory_OverTotalPresheaf
+public import P2M.Util
+public import P2M.Sol.S_CategoryTheory_Functor_exists_overTotal_chart_relative_isOpenImmersion_of_representableBy_over_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

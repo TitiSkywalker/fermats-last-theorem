@@ -1,28 +1,20 @@
-import Theorems.Thm_exists_isCompact_tsupport_subset_and_norm_pow_mul_norm_iteratedFDeriv_comp_le_of_hasCompactSupport
-import Theorems.Thm_NumberField_InfinitePlace_exists_sum_prod_inv_one_add_mul_pow_le
-import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_comp_mul_left
-import Theorems.Thm_NumberField_AdelicFourier_summable_translate_of_mem_schwartzBruhat
-import Theorems.Thm_IsLocallyConstant_isLocallyConstant_fun_mul_apply_mul_of_hasCompactSupport
-import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_mem_schwartzBruhat
-import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_pureTensor_eq
-import Theorems.Thm_NumberField_AdelicFourier_tsum_eq_inv_measure_mul_tsum_fourierIntegral
-import Theorems.Thm_NumberField_AdelicFourier_integrable_of_mem_schwartzBruhat
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Theorems.Thm_NumberField_AdelicFourier_exists_ne_zero_apply_eq_fourierChar_trace_of_isGlobalAddChar
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
-import Theorems.Thm_AutomorphicForm_IsFactorizableTestFn_comp_mul_unipotentGL2_mul_mem_pureTensorSet
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicTraceFin
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib.RingTheory.Complex
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import P2M.Util
+module
+public import Theorems.Thm_exists_isCompact_tsupport_subset_and_norm_pow_mul_norm_iteratedFDeriv_comp_le_of_hasCompactSupport
+public import Theorems.Thm_NumberField_InfinitePlace_exists_sum_prod_inv_one_add_mul_pow_le
+public import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_comp_mul_left
+public import Theorems.Thm_NumberField_AdelicFourier_summable_translate_of_mem_schwartzBruhat
+public import Theorems.Thm_IsLocallyConstant_isLocallyConstant_fun_mul_apply_mul_of_hasCompactSupport
+public import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_mem_schwartzBruhat
+public import Theorems.Thm_NumberField_AdelicFourier_tsum_eq_inv_measure_mul_tsum_fourierIntegral
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
+public import Theorems.Thm_AutomorphicForm_IsFactorizableTestFn_comp_mul_unipotentGL2_mul_mem_pureTensorSet
+public import Definitions.Def_NumberField_AdelicTraceFin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_norm_tsum_sub_inv_measure_mul_integral_comp_unipotentGL2_le_of_isCompact
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -97,7 +89,7 @@ theorem unipotentGL2_mul_eq_conj (a : Rˣ) (v : R) :
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, diagFst, unipotentGL2_coe, mul_comm]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, diagFst, mul_comm]
 
 end Matrices
 
@@ -417,7 +409,7 @@ theorem traceForm_coercive {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂]
   have h2 : ‖w.2‖ ≤ Real.sqrt S := by
     refine (pi_norm_le_iff_of_nonneg (Real.sqrt_nonneg S)).2 fun c => ?_
     refine Real.le_sqrt_of_sq_le ?_
-    calc ‖w.2 c‖ ^ 2 ≤ 2 * ‖w.2 c‖ ^ 2 := by nlinarith [sq_nonneg ‖w.2 c‖]
+    calc ‖w.2 c‖ ^ 2 ≤ 2 * ‖w.2 c‖ ^ 2 := by linarith [sq_nonneg ‖w.2 c‖]
       _ ≤ ∑ c, 2 * ‖w.2 c‖ ^ 2 :=
           Finset.single_le_sum (f := fun c => 2 * ‖w.2 c‖ ^ 2)
             (fun i _ => mul_nonneg zero_le_two (sq_nonneg _)) (mem_univ c)

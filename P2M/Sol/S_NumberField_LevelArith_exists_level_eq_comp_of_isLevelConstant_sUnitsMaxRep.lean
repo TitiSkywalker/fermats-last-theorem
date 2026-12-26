@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_NumberField_SUnitsMax
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
-import Theorems.Thm_NumberField_LevelArith_normal_levelField_of_isNormalLevel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_NumberField_SUnitsMax
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
+public import Theorems.Thm_NumberField_LevelArith_normal_levelField_of_isNormalLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_exists_level_eq_comp_of_isLevelConstant_sUnitsMaxRep
 
 set_option autoImplicit false
@@ -82,13 +86,13 @@ theorem solution
     have hs : ∀ i, (r i)⁻¹ * ((r i : ↥L.fixingSubgroup ⧸ U₂)).out ∈ U₂ := fun i => by
       rw [← QuotientGroup.eq, QuotientGroup.out_eq']
     have := hinv₂ r (fun i => (r i)⁻¹ * ((r i : ↥L.fixingSubgroup ⧸ U₂)).out) hs
-    simpa [Pi.mul_def, mul_inv_cancel_left] using this
+    simpa [Pi.mul_def] using this
   have hrepF : ∀ g : Fin n → ↥L.fixingSubgroup,
       u (fun i => ((g i : ↥L.fixingSubgroup ⧸ UF)).out) = u g := fun g => by
     have hs : ∀ i, (g i)⁻¹ * ((g i : ↥L.fixingSubgroup ⧸ UF)).out ∈ U₂ := fun i => hUF₂ (by
       rw [← QuotientGroup.eq, QuotientGroup.out_eq'])
     have := hinv₂ g (fun i => (g i)⁻¹ * ((g i : ↥L.fixingSubgroup ⧸ UF)).out) hs
-    simpa [Pi.mul_def, mul_inv_cancel_left] using this
+    simpa [Pi.mul_def] using this
 
   have hmemF : ∀ r : Fin n → ↥L.fixingSubgroup,
       ((sUnitsMaxRep.val S L (u r) : (AlgebraicClosure ℚ)ˣ) : AlgebraicClosure ℚ) ∈ F := fun r => by
@@ -107,5 +111,5 @@ theorem solution
       sUnitsMaxRep.val S L (u (fun i => (x i).out)) := by
     rw [MonoidHom.comp_apply, sUnitsMaxRep.val_ρ]
     ext
-    simpa using hfix
+    exact hfix
   exact Subtype.ext (Additive.toMul.injective key)

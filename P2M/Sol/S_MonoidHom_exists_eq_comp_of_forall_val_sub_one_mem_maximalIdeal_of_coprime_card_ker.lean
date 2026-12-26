@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_Deformations_TameDescent
-import Theorems.Thm_TaylorWiles_tameDescentChar_comp_eq
-import Theorems.Thm_MonoidHom_apply_eq_one_of_sub_one_mem_maximalIdeal_of_pow_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Deformations_TameDescent
+public import Theorems.Thm_TaylorWiles_tameDescentChar_comp_eq
+public import Theorems.Thm_MonoidHom_apply_eq_one_of_sub_one_mem_maximalIdeal_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MonoidHom_exists_eq_comp_of_forall_val_sub_one_mem_maximalIdeal_of_coprime_card_ker
 
 set_option autoImplicit false

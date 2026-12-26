@@ -1,19 +1,25 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_map_hopfKer_eq_hopfKer_of_comul_mul_tmul_eq
-import Theorems.Thm_Algebra_TensorProduct_exists_eq_one_tmul_of_map_eq_one_tmul_of_mul_one_tmul_eq
-import Theorems.Thm_HopfAlgebra_mem_hopfKer_iff_one_tmul_mem_hopfKer_baseChange_fractionRing
-import Theorems.Thm_IsLocalRing_exists_smul_mul_one_sub_eq_of_map_maximalIdeal_eq_top
-import Theorems.Thm_HopfAlgebra_hopfKer_baseChange_toSubmodule_eq_range_baseChange
-import Theorems.Thm_HopfAlgebra_comul_finitePartIdempotent_mul
-import Theorems.Thm_HopfAlgebra_counit_finitePartIdempotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_map_hopfKer_eq_hopfKer_of_comul_mul_tmul_eq
+public import Theorems.Thm_Algebra_TensorProduct_exists_eq_one_tmul_of_map_eq_one_tmul_of_mul_one_tmul_eq
+public import Theorems.Thm_HopfAlgebra_mem_hopfKer_iff_one_tmul_mem_hopfKer_baseChange_fractionRing
+public import Theorems.Thm_IsLocalRing_exists_smul_mul_one_sub_eq_of_map_maximalIdeal_eq_top
+public import Theorems.Thm_HopfAlgebra_hopfKer_baseChange_toSubmodule_eq_range_baseChange
+public import Theorems.Thm_HopfAlgebra_comul_finitePartIdempotent_mul
+public import Theorems.Thm_HopfAlgebra_counit_finitePartIdempotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_map_hopfKer_eq_hopfKer_of_finitePartIdempotent
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 
@@ -103,7 +109,7 @@ theorem coaction_one_tmul (qc : H →ₐc[R] H') (x : H) :
   induction (Coalgebra.comul (R := R) x) using TensorProduct.induction_on with
   | zero => simp
   | tmul u v =>
-    simp only [bcPair_tmul, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq]
+    simp only [bcPair_tmul, Algebra.TensorProduct.map_tmul, id_eq]
     rfl
   | add x y hx hy => simp only [map_add, hx, hy]
 

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isFinite_and_finrank_subschemeIota_comp_eq_of_map_germ_eq_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isFinite_and_finrank_subschemeIota_comp_eq_of_map_germ_eq_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_isInvertible_comap_ker_and_finrank_eq_one_of_mul_eq_span_natCast
 
 set_option autoImplicit false
@@ -228,11 +233,11 @@ theorem maximalIdeal_stalk_closedPoint_eq {O : Type u} [CommRing O] [IsLocalRing
   let e₁ : O ≃ₐ[O] Localization.AtPrime t₀.asIdeal :=
     IsLocalization.atUnits O t₀.asIdeal.primeCompl (fun x hx => by
       change x ∉ IsLocalRing.maximalIdeal O at hx
-      simp [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at hx
+      simp [mem_nonunits_iff] at hx
       exact hx)
   let e : O ≃+* (Spec (CommRingCat.of O)).presheaf.stalk t₀ :=
     e₁.toRingEquiv.trans (StructureSheaf.stalkIso O t₀).toRingEquiv
-  haveI : IsLocalHom e.toRingHom := ⟨fun a ha => by simpa using (isLocalHom_equiv e).1 a ha⟩
+  haveI : IsLocalHom e.toRingHom := ⟨fun a ha => (isLocalHom_equiv e).1 a ha⟩
   have h := map_maximalIdeal_of_surjective e.toRingHom e.surjective
   rw [← h, h𝔪, Ideal.map_span, Set.image_singleton]
   simp

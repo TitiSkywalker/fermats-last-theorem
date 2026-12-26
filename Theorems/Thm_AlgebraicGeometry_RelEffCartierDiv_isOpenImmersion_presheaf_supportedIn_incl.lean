@@ -1,7 +1,13 @@
-import Mathlib.AlgebraicGeometry.Sites.Representability
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_RelEffCartierDiv_isOpenImmersion_presheaf_supportedIn_incl
+module
+public import Mathlib.AlgebraicGeometry.Sites.Representability
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_RelEffCartierDiv_isOpenImmersion_presheaf_supportedIn_incl
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

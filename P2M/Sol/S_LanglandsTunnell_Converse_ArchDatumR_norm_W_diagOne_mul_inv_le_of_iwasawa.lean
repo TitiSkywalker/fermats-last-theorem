@@ -1,17 +1,22 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_norm_W_diagOne_mul_inv_le_of_iwasawa
 
 set_option autoImplicit false
@@ -64,13 +69,13 @@ theorem solution
     rw [Matrix.mem_orthogonalGroup_iff]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [k, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;> field_simp <;> nlinarith [hρsq]
+      simp [k, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;> field_simp <;> linarith [hρsq]
   set r' : ℝ := a * t * g.det / ρ ^ 2 with hr'
   set xu : ℝ := a * t * (g 0 0 * c + g 0 1 * d) / ρ ^ 2 with hxu
   have hmat : ArchR.diagOne (a * t) * g = ArchR.unip xu * (ρ • (ArchR.diagOne r' * k)) := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [ArchR.diagOne, ArchR.unip, k, Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, hr', hxu, hdet2,
+      simp [ArchR.diagOne, ArchR.unip, k, Matrix.mul_apply, Matrix.smul_apply, hr', hxu, hdet2,
         ← hc, ← hd] <;> field_simp <;>
       first
         | linear_combination (g 0 0) * hρsq

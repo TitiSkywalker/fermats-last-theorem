@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList
-import Theorems.Thm_Module_flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField
-import Theorems.Thm_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
-import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList
+public import Theorems.Thm_Module_flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField
+public import Theorems.Thm_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
+public import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_free_of_isIntegrallyClosed_of_finite_of_isRegularLocalRing_of_ringKrullDim_le_two
 
 set_option autoImplicit false
@@ -74,7 +79,7 @@ theorem mem_span_of_mul_mem_span
     rw [Ideal.span_le]
     rintro r (rfl | rfl)
     · exact haQ
-    · simpa using hbQ
+    · exact hbQ
 
   have h1 : Q.height = 1 := IsIntegrallyClosed.height_eq_one_of_mem_associatedPrimes haB Q hQass
   have h2 := two_le_height_of_under_eq_maximalIdeal R hdim B Q hunder

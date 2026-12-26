@@ -1,7 +1,13 @@
-import Definitions.Def_CohCarrier_Level
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-import P2M.Util
-import P2M.Sol.S_CohCarrier_subsingleton_H2_GammaH
+module
+public import Definitions.Def_CohCarrier_Level
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_subsingleton_H2_GammaH
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

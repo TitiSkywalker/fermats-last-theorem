@@ -1,9 +1,14 @@
-import Mathlib.FieldTheory.KrullTopology
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.Convolution
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_withConv_equiv_of_isOpen_stabilizer
+module
+public import Mathlib.FieldTheory.KrullTopology
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.Convolution
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_withConv_equiv_of_isOpen_stabilizer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

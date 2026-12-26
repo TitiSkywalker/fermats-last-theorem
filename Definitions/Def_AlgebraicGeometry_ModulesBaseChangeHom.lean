@@ -1,5 +1,10 @@
-import Mathlib.AlgebraicGeometry.Modules.Sheaf
-import Mathlib.CategoryTheory.Adjunction.Mates
+module
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -59,7 +64,7 @@ theorem conjugateEquiv_pullbackCongr_hom {Y Z : Scheme.{u}} {f g : Y ⟶ Z} (e :
 theorem pushforwardCongr_symm_inv {Y Z : Scheme.{u}} {f g : Y ⟶ Z} (e : f = g) :
     (pushforwardCongr e.symm).inv = (pushforwardCongr e).hom := by
   ext M U : 3
-  simp [pushforwardCongr_inv_app_app, pushforwardCongr_hom_app_app]
+  simp [pushforwardCongr_hom_app_app]
 
 theorem conjugateEquiv_pullbackComp_hom {W Y Z : Scheme.{u}} (f : W ⟶ Y) (g : Y ⟶ Z) :
     conjugateEquiv (pullbackPushforwardAdjunction (f ≫ g))
@@ -110,7 +115,7 @@ theorem unit_app_app_comp_baseChangeHom_app (h : g' ≫ π = π' ≫ ψ) (F : X.
         ((pullback g').obj F).presheaf.map
           (eqToHom (show (π' ≫ ψ) ⁻¹ᵁ U = (g' ≫ π) ⁻¹ᵁ U by rw [h])).op := by
   have e := congrArg (fun t => Scheme.Modules.Hom.app t U) (pullbackPushforwardAdjunction_homEquiv_baseChangeHom π ψ π' g' h F)
-  simp only [Adjunction.homEquiv_unit, Scheme.Modules.Hom.comp_app] at e
+  simp only [Adjunction.homEquiv_unit] at e
 
   exact e
 

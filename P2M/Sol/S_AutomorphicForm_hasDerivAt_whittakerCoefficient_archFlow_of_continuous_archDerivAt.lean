@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_hasDerivAt_whittakerCoefficient_archFlow_of_continuous_archDerivAt
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ theorem continuous_unipotentGL2 (A : Type*) [CommRing A] [TopologicalSpace A] [I
   rw [Units.continuous_iff]
   constructor
   · have h__af := hmat id continuous_id
-    simp [unipotentGL2_coe] at h__af
+    simp at h__af
     exact h__af
   · have hinv : ∀ x : A, ((unipotentGL2 x : GL (Fin 2) A)⁻¹ : GL (Fin 2) A) = unipotentGL2 (-x) := by
       intro x
@@ -39,7 +44,7 @@ theorem continuous_archFlowMatrix_apply (d : ArchDir) (i j : Fin 2) :
     Continuous fun t : ℝ => (archFlowMatrix d t : Matrix (Fin 2) (Fin 2) ℝ) i j := by
   cases d <;> fin_cases i <;> fin_cases j <;>
     simp [archFlowMatrix, splitTorusGL2_coe, unipotentGL2_coe, lowerUnipotentGL2_coe,
-      Real.continuous_exp, continuous_id, continuous_const] <;>
+      Real.continuous_exp, continuous_const] <;>
     first
       | exact Real.continuous_exp.comp continuous_neg
       | exact continuous_id
@@ -88,7 +93,7 @@ theorem hasDerivAt_flow_of_isArchSmoothAt {w : InfinitePlace F} {hw : w.IsReal} 
   have h0 : HasDerivAt (fun s : ℝ => φ ((g * archFlowAt hw d t) * archFlowAt hw d s))
       (archDerivAt hw d φ (g * archFlowAt hw d t)) 0 :=
     (hφ.differentiableAt_flow d (g * archFlowAt hw d t)).hasDerivAt
-  have hsub : HasDerivAt (fun s : ℝ => s - t) 1 t := by simpa using (hasDerivAt_id t).sub_const t
+  have hsub : HasDerivAt (fun s : ℝ => s - t) 1 t := (hasDerivAt_id t).sub_const t
   have h0' : HasDerivAt (fun s : ℝ => φ ((g * archFlowAt hw d t) * archFlowAt hw d s))
       (archDerivAt hw d φ (g * archFlowAt hw d t)) ((fun s : ℝ => s - t) t) := by simp only [sub_self]; exact h0
   have h1 := HasDerivAt.scomp (𝕜 := ℝ) t (h := fun s : ℝ => s - t) h0' hsub

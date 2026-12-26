@@ -1,14 +1,19 @@
-import Mathlib
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_WLight_qExpansion_sigmaTransport_package
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
-import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_frickeFunction_intBaseChange
-import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
-import Theorems.Thm_IntermediateField_coe_mem_adjoin_exp_of_forall_ringHom_apply_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WLight_frickeFunction_modularity_package
+public import Theorems.Thm_WLight_qExpansion_sigmaTransport_package
+public import Theorems.Thm_WLight_levelN_structure_package
+public import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
+public import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
+public import Theorems.Thm_WLight_frickeFunction_intBaseChange
+public import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
+public import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
+public import Theorems.Thm_IntermediateField_coe_mem_adjoin_exp_of_forall_ringHom_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpansion_coeff_comp_smul_mem_adjoin_exp_of_gamma1_mul
 
 set_option autoImplicit false
@@ -1179,7 +1184,7 @@ theorem exists_series_fixed {M p : ℕ} [NeZero M] [NeZero p] [NeZero (M * p)] {
       periodic_mul hperγ (by
         have := periodic_pow (periodic_ofComplex_natCast periodic_disc_one (M * p)) m
         push_cast at this ⊢; exact this)
-    simpa using h1
+    exact h1
   have hanγ : AnalyticAt ℂ (cuspFunction (M * p : ℕ) (cw G γ * Δ ^ m)) 0 :=
     analyticAt_cuspFunction_zero (natCast_pos (M * p)) hperγm hmdγ (hpb γ)
   have hQR : RatAt (M * p) (kN (M * p)) MQ (ev (M * p) (vm (M * p) γ) Q) := hQr.of_le (Nat.le_add_right _ _)

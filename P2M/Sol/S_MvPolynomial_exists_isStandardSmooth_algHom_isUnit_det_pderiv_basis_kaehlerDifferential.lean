@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_exists_isStandardSmooth_algHom_isUnit_det_pderiv_basis_kaehlerDifferential
 
 set_option autoImplicit false
@@ -136,12 +142,12 @@ theorem jacobiMatrix_eq :
     simp only [Matrix.fromBlocks_apply₁₂, Matrix.of_apply]
     rfl
   ·
-    simp only [Matrix.fromBlocks_apply₂₁, Matrix.zero_apply]
+    simp only [Matrix.fromBlocks_apply₂₁]
     change pderiv (Sum.inr x) (emb (h b)) = 0
     cases x
     exact pderiv_inr_emb _
   ·
-    simp only [Matrix.fromBlocks_apply₂₂, Matrix.of_apply]
+    simp only [Matrix.fromBlocks_apply₂₂]
     change pderiv (Sum.inr x) (emb (Δ h) * X (Sum.inr ()) - 1) = emb (Δ h)
     cases x
     rw [map_sub, Derivation.map_one_eq_zero, sub_zero, Derivation.leibniz, pderiv_X_self, pderiv_inr_emb, smul_zero,

@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_SemistableCovering_inducesOnChart_refl_of_drinfeldClause_of_tameCharacter_eq_one
 
 set_option autoImplicit false
@@ -47,7 +51,7 @@ theorem solution
 
     have hx' : (e (φ x) : ↥(DrinfeldCurve.quotField q (ResidueField A) C)) = e x := by
       apply Subtype.ext
-      simpa using hx
+      exact hx
     exact e.injective hx'
   obtain ⟨hst, hres⟩ := hφ
   exact ⟨hst, fun f hf => by rw [hres f hf, key]; rfl⟩

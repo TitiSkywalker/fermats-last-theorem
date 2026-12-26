@@ -1,9 +1,11 @@
-import Theorems.Thm_GaloisRep_finiteFlat_point_eq_of_decomposition_fixed_of_valuation_sub_lt_one_of_pow_eq_one
-import Definitions.Def_ModularCurve_StepThreeDoorPredicates
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
+module
+public import Theorems.Thm_GaloisRep_finiteFlat_point_eq_of_decomposition_fixed_of_valuation_sub_lt_one_of_pow_eq_one
+public import Definitions.Def_ModularCurve_StepThreeDoorPredicates
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_raynaudFor_of_le_finiteFlat_model_eisensteinQuotient
 
 set_option autoImplicit false

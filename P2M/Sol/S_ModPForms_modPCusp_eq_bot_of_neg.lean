@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import Theorems.Thm_CuspForm_qCoeffLinear_apply
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import Theorems.Thm_CuspForm_qCoeffLinear_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_modPCusp_eq_bot_of_neg
 
 set_option autoImplicit false
@@ -16,7 +21,7 @@ theorem solution (N : ℕ) [NeZero N] (k : ℤ) (hk : k < 0) (F : Type) [Field F
   have hf : (f : ModularForm (CongruenceSubgroup.Gamma0 N) k) = 0 := ModularForm.isZero_of_neg_weight hk _
   have hcoe : (f : UpperHalfPlane → ℂ) = 0 := by
     have := congrArg (fun g : ModularForm (CongruenceSubgroup.Gamma0 N) k => (g : UpperHalfPlane → ℂ)) hf
-    simpa using this
+    exact this
   have h0 : ∀ n, ModularFormClass.qCoeff (f : UpperHalfPlane → ℂ) n = 0 := by
     intro n
     have e : (f : UpperHalfPlane → ℂ) = ((0 : CuspForm (CongruenceSubgroup.Gamma0 N) k) : UpperHalfPlane → ℂ) := by
@@ -27,4 +32,4 @@ theorem solution (N : ℕ) [NeZero N] (k : ℤ) (hk : k < 0) (F : Type) [Field F
     rw [h0 n] at h
     exact_mod_cast h.symm
   ext n
-  simp [PowerSeries.coeff_mk, han]
+  simp [han]

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_mem_upperHalfPlane_forall_pmoebius_ne_and_of_countable_of_archimedean
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ noncomputable def u (ϖ : PseudoUniformizer K₀ K) (ε : ℕ → Bool) (n : ℕ
 theorem v_term_le (ϖ : PseudoUniformizer K₀ K) (ε ε' : ℕ → Bool) (k : ℕ) :
     Valued.v ((if ε k then algebraMap K₀ K ϖ.ϖ ^ k else 0) - (if ε' k then algebraMap K₀ K ϖ.ϖ ^ k else 0)) ≤
       Valued.v (algebraMap K₀ K ϖ.ϖ) ^ k := by
-  split_ifs <;> simp [map_pow]
+  split_ifs <;> simp
 
 theorem v_u_sub_u_self_le (ϖ : PseudoUniformizer K₀ K) (ε : ℕ → Bool) {m n : ℕ} (hmn : m ≤ n) :
     Valued.v (u ϖ ε n - u ϖ ε m) ≤ Valued.v (algebraMap K₀ K ϖ.ϖ) ^ m := by
@@ -100,7 +106,7 @@ theorem L_injective [CompleteSpace K] (ϖ : PseudoUniformizer K₀ K)
     have hlead : Valued.v ((if ε k₀ then π ^ k₀ else 0) - (if ε' k₀ then π ^ k₀ else 0)) = Valued.v π ^ k₀ := by
       rcases Bool.eq_false_or_eq_true (ε k₀) with h1 | h1 <;>
         rcases Bool.eq_false_or_eq_true (ε' k₀) with h2 | h2 <;>
-        simp_all [map_pow]
+        simp_all
     have htail : Valued.v (∑ k ∈ Finset.Ico (k₀ + 1) n,
         ((if ε k then π ^ k else 0) - (if ε' k then π ^ k else 0))) < Valued.v π ^ k₀ := by
       refine Valuation.map_sum_lt _ (pow_ne_zero _ ϖ.pos.ne') fun k hk => ?_
@@ -151,7 +157,7 @@ theorem not_countable_upperHalfPlane [CompleteSpace K] (ϖ : PseudoUniformizer K
     exact hz (s - t) (by rw [map_sub, hs]; ring)
   have huniv : (Set.univ : Set K) = upperHalfPlane K₀ K ∪ Set.range (algebraMap K₀ K) := by
     ext x
-    simp only [Set.mem_univ, Set.mem_union, true_iff]
+    simp only [Set.mem_univ, true_iff]
     by_cases hx : x ∈ Set.range (algebraMap K₀ K)
     · exact Or.inr hx
     · exact Or.inl hx

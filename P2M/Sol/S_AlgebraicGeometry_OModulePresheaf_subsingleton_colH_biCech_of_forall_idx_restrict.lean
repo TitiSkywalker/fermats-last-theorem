@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_BiCech
-import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ofModules_restrict
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_nonempty_cechEquiv_ofModules_of_isQuasicoherent_of_isSeparated
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_BiCech
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ofModules_restrict
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_nonempty_cechEquiv_ofModules_of_isQuasicoherent_of_isSeparated
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_subsingleton_colH_biCech_of_forall_idx_restrict
 attribute [-instance] AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx
 attribute [-simp] AlgebraicGeometry.OModulePresheaf.Hom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.id_app AlgebraicGeometry.OModulePresheaf.AffHom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffHom.comp_app AlgebraicGeometry.OModulePresheaf.AffSES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.kerMap_coe AlgebraicGeometry.OModulePresheaf.AffHom.id_app AlgebraicGeometry.OModulePresheaf.Hom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.toAffHom_app AlgebraicGeometry.OModulePresheaf.SES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.comp_app AlgebraicGeometry.OModulePresheaf.SES.mk.injEq AlgebraicGeometry.OModulePresheaf.AffHom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffSES.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.toCoverOf_U AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.restrict_U
@@ -225,7 +230,7 @@ theorem main
   cases q with
   | zero =>
 
-    simp only [DoubleComplex.colB, Submodule.mem_bot]
+    simp only [Submodule.mem_bot]
     refine Subtype.ext (funext fun st => ?_)
     obtain ⟨s, t⟩ := st
     show x.1 (s, t) = 0
@@ -242,7 +247,7 @@ theorem main
     exact h1
   | succ q' =>
 
-    simp only [DoubleComplex.colB, Submodule.mem_comap, LinearMap.mem_range, Submodule.subtype_apply]
+    simp only [Submodule.mem_comap, LinearMap.mem_range, Submodule.subtype_apply]
     have hb : ∀ s : 𝔄.Idx p, ∃ b' : (ofModules ((𝔄.inter s).ι ≫ π) (N.restrict (𝔄.inter s).ι)).cochain (coverW (𝔄.inter s) 𝔅 (hUaff s) (hcovW s)) q',
         (ofModules ((𝔄.inter s).ι ≫ π) (N.restrict (𝔄.inter s).ι)).d (coverW (𝔄.inter s) 𝔅 (hUaff s) (hcovW s)) q' b' = fun t => eSlot π N (𝔄.inter s) 𝔅 (fun q t => 𝔄.inter s ⊓ 𝔅.inter t) (hUaff s) (hcovW s) (hO₁ s) (hO₂ s) (q' + 1) t (x.1 (s, t)) := by
       intro s
@@ -250,7 +255,7 @@ theorem main
       have htop := (Submodule.Quotient.subsingleton_iff).mp
         (inferInstance : Subsingleton ((ofModules ((𝔄.inter s).ι ≫ π) (N.restrict (𝔄.inter s).ι)).HSucc (coverW (𝔄.inter s) 𝔅 (hUaff s) (hcovW s)) q'))
       have hmem := Submodule.eq_top_iff'.mp htop ⟨_, LinearMap.mem_ker.mpr (hcyc s)⟩
-      simp only [Submodule.mem_comap, LinearMap.mem_range, Submodule.subtype_apply] at hmem
+      simp only [LinearMap.mem_range, Submodule.subtype_apply] at hmem
       exact hmem
     choose b hb using hb
     refine ⟨fun st => (eSlot π N (𝔄.inter st.1) 𝔅 (fun q t => 𝔄.inter st.1 ⊓ 𝔅.inter t)

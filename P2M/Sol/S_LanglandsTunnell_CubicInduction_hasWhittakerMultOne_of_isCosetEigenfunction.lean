@@ -1,10 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Theorems.Thm_LanglandsTunnell_CubicInduction_sphericalTorusValue_eq_of_isCosetEigenfunction_of_isGL3PsiWhittakerFn
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zpow_mul_twoRowPointLocal_of_coe_eq_diagonal_of_isRightInvariant
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_valued_eq_exp_of_coe_eq_diagonal_of_not_valued_lt
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_sphericalTorusValue_eq_of_isCosetEigenfunction_of_isGL3PsiWhittakerFn
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zpow_mul_twoRowPointLocal_of_coe_eq_diagonal_of_isRightInvariant
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_valued_eq_exp_of_coe_eq_diagonal_of_not_valued_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_hasWhittakerMultOne_of_isCosetEigenfunction
 
 set_option autoImplicit false
@@ -85,7 +89,7 @@ private theorem isCosetEigenfunction_whittakerFnOfFunctional (U : Subgroup (GL (
     exact hg
   have hL := congrArg L key
   rw [map_sum, map_smul, smul_eq_mul] at hL
-  simp only [cosetSum, whittakerFnOfFunctional]
+  simp only [cosetSum]
   exact hL
 
 private theorem whittakerFnOfFunctional_central_mul (W : GL (Fin 3) F → ℂ) (z : GL (Fin 3) F)

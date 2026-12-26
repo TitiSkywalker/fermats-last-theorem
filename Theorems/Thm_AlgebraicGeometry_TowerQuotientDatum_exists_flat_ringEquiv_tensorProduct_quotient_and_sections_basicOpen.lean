@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_TowerQuotientDatum_exists_flat_ringEquiv_tensorProduct_quotient_and_sections_basicOpen
+module
+public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_TowerQuotientDatum_exists_flat_ringEquiv_tensorProduct_quotient_and_sections_basicOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

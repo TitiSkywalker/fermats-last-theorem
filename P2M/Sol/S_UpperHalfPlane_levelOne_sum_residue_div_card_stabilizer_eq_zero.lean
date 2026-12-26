@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_Complex_integral_mul_dbar_eq_neg_pi_mul_finsum_residue
-import Theorems.Thm_Complex_locallyIntegrableOn_of_simplePoles
-import Theorems.Thm_UpperHalfPlane_integral_mul_eq_zero_of_periodic_of_tendsto_atImInfty
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_integral_mul_dbar_eq_neg_pi_mul_finsum_residue
+public import Theorems.Thm_Complex_locallyIntegrableOn_of_simplePoles
+public import Theorems.Thm_UpperHalfPlane_integral_mul_eq_zero_of_periodic_of_tendsto_atImInfty
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_levelOne_sum_residue_div_card_stabilizer_eq_zero
 
 open UpperHalfPlane Filter Complex MulAction MeasureTheory Set
@@ -21,7 +26,7 @@ theorem num_mul_denom_sub (γ : SL(2, ℤ)) (z w : ℂ) :
   have h' := det_entries γ
   simp only [num, denom, Matrix.SpecialLinearGroup.coe_GL_coe_matrix,
     Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply,
-    Int.coe_castRingHom, Complex.ofReal_intCast]
+    Int.coe_castRingHom]
   linear_combination (z - w) * h'
 
 theorem denom_eq (γ : SL(2, ℤ)) (z : ℂ) :
@@ -140,7 +145,7 @@ theorem finite_moving (K L : Set ℍ) (hK : IsCompact K) (hL : IsCompact L) :
 theorem finite_stabilizer (x : ℍ) : (stabilizer SL(2, ℤ) x : Set SL(2, ℤ)).Finite := by
   refine (finite_moving {x} {x} isCompact_singleton isCompact_singleton).subset ?_
   intro γ hγ
-  simp only [SetLike.mem_coe, mem_stabilizer_iff] at hγ
+  simp only [SetLike.mem_coe] at hγ
   exact ⟨x, ⟨x, mem_singleton _, hγ⟩, mem_singleton _⟩
 
 scoped instance (x : ℍ) : Finite (stabilizer SL(2, ℤ) x) := (finite_stabilizer x).to_subtype
@@ -513,7 +518,7 @@ theorem cover_eventuallyEq_sum (T : ℝ) {z₀ : ℂ} (hz₀ : 0 < z₀.im) :
   filter_upwards [Metric.closedBall_mem_nhds z₀ (by positivity : 0 < z₀.im / 2)] with z hz
   apply finsum_eq_sum_of_support_subset
   intro γ hγ
-  simp only [Set.Finite.coe_toFinset, mem_setOf_eq]
+  simp only [Set.Finite.coe_toFinset]
   refine ⟨γ • ⟨z, hN hz⟩, ⟨⟨z, hN hz⟩, hz, rfl⟩, ?_⟩
   show ((γ • (⟨z, hN hz⟩ : ℍ) : ℍ) : ℂ) ∈ box T
   rw [coe_smul]
@@ -752,7 +757,7 @@ theorem dbarR_comp {u : ℂ → ℝ} {m : ℂ → ℂ} {m' z : ℂ} (hm : HasDer
   have hconj : (starRingEnd ℂ) m' = (m'.re : ℂ) - (m'.im : ℂ) * Complex.I := by
     apply Complex.ext <;> simp
   rw [hconj]
-  simp only [Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, zero_mul, one_mul,
+  simp only [Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, one_mul,
     zero_sub, zero_add]
   push_cast
   ring_nf
@@ -791,7 +796,7 @@ theorem integral_comp_mob (γ : SL(2, ℤ)) (f : ℂ → ℂ) :
     intro z hz w hw he
     simp only [m, ofComplex_apply_of_im_pos hz, ofComplex_apply_of_im_pos hw] at he
     have := smul_left_cancel _ (UpperHalfPlane.ext he)
-    simpa using congrArg UpperHalfPlane.coe this
+    exact congrArg UpperHalfPlane.coe this
   have hderiv : ∀ z ∈ 𝕌, HasFDerivWithinAt m (smulFDeriv (γ : GL (Fin 2) ℝ) z) 𝕌 z :=
     fun z hz => (hasStrictFDerivAt_smul _ ⟨z, hz⟩).hasFDerivAt.hasFDerivWithinAt
   have himage : m '' 𝕌 = 𝕌 := by
@@ -835,7 +840,7 @@ def gammaOne (T : ℝ) : Finset SL(2, ℤ) :=
 
 theorem mem_gammaOne {T : ℝ} {γ : SL(2, ℤ)} {z : ℂ} (hz : z ∈ box T)
     (hγz : mob γ z ∈ box T) : γ ∈ gammaOne T := by
-  simp only [gammaOne, Set.Finite.mem_toFinset, Set.mem_setOf_eq]
+  simp only [gammaOne, Set.Finite.mem_toFinset]
   have hz0 := im_pos_of_mem_box hz
   refine ⟨γ • ⟨z, hz0⟩, ⟨⟨z, hz0⟩, hz, rfl⟩, ?_⟩
   show ((γ • (⟨z, hz0⟩ : ℍ) : ℍ) : ℂ) ∈ box T
@@ -1081,7 +1086,7 @@ theorem exists_iota_eq (γ : SL(2, ℤ)) (hc : (γ 1 0 : ℤ) = 0) : ∃ q : ℤ
     refine ⟨(-(γ 0 1), false), ?_⟩
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [iota, ModularGroup.coe_T_zpow, Matrix.SpecialLinearGroup.coe_neg, ha, h1, hc]
+      simp [iota, ModularGroup.coe_T_zpow, ha, h1, hc]
 
 theorem cover_eq_two {T : ℝ} (hT : 2 ≤ T) (τ : ℍ) (h1 : T ≤ τ.im) (h2 : τ.im ≤ T + 3) :
     cover T τ = 2 := by
@@ -1161,7 +1166,7 @@ theorem tendsto_zero_of_isBigO_exp {ω : ℍ → ℂ} {δ : ℝ} (hδ : 0 < δ)
   refine hO.trans_tendsto ?_
   have him : Tendsto UpperHalfPlane.im atImInfty atTop := Filter.tendsto_comap
   refine (Real.tendsto_exp_neg_atTop_nhds_zero.comp (him.const_mul_atTop hδ)).congr fun τ => ?_
-  simp [neg_mul]
+  simp
 
 theorem main (ω : ℍ → ℂ) (c : ℍ → ℂ) (S : Finset ℍ)
     (hΓ : ∀ γ : SL(2, ℤ), ω ∣[(2 : ℤ)] γ = ω)

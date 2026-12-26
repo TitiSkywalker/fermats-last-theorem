@@ -1,24 +1,16 @@
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Theorems.Thm_CerednikDrinfeld_classSet_mk_eq_mk_mul_of_finiteAdeleEvalAt_eq_inv_mul
-import Theorems.Thm_CerednikDrinfeld_mem_primeHeckeSet_of_nrd_eq_of_forall_finiteAdeleEvalAt_eq
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_primeHeckeSet_eq_and_heckeKernel_eq_of_ramified
-import Theorems.Thm_CerednikDrinfeld_classSetShift_mk_of_conjByFiniteIdele_eq
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import Theorems.Thm_QuaternionAlgebra_IsOrder_finiteAdeleBox_inf_conjByFiniteIdele_eq_and_finiteIdeleStabilizer_le
-import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_localBox_iff_evalAt_eq_diagonal_mul_of_mem_primeHeckeSet
-import Theorems.Thm_Matrix_GeneralLinearGroup_exists_eq_mul_diagonal_natCast_pow_mul_of_forall_mem_adicCompletionIntegers
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Theorems.Thm_CerednikDrinfeld_classSet_mk_eq_mk_mul_of_finiteAdeleEvalAt_eq_inv_mul
+public import Theorems.Thm_CerednikDrinfeld_mem_primeHeckeSet_of_nrd_eq_of_forall_finiteAdeleEvalAt_eq
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_primeHeckeSet_eq_and_heckeKernel_eq_of_ramified
+public import Theorems.Thm_CerednikDrinfeld_classSetShift_mk_of_conjByFiniteIdele_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_classSet_mk_eq_classSetShift_mk_of_finiteAdeleEvalAt_eq_mul_of_nrd_eq
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
 
@@ -123,7 +115,7 @@ theorem finiteAdeleEvalAt_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : 
   | mem x hx' =>
     obtain ⟨z, hz, c, hc, rfl⟩ := hx'
     refine Submodule.subset_span ⟨z, hz, c v, hc v, ?_⟩
-    simp [Submodule.finiteAdeleEvalAt, Submodule.finiteAdeleEvalAlgHom_apply]
+    simp [Submodule.finiteAdeleEvalAlgHom_apply]
   | zero => rw [map_zero]; exact zero_mem _
   | add x₁ x₂ _ _ h₁ h₂ => rw [map_add]; exact add_mem h₁ h₂
   | smul m x₁ _ h₁ => rw [map_zsmul]; exact Submodule.smul_mem _ _ h₁
@@ -266,11 +258,11 @@ theorem mem_localBoxUnits_meetOrder_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR :
     RingHom.coe_coe, RingHom.toMonoidHom_eq_coe, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
   constructor
   · rintro ⟨⟨h1, h2⟩, h3, h4⟩
-    exact ⟨⟨h1, h3⟩, by simpa only [mul_assoc, MonoidHom.coe_coe, RingHom.coe_coe, AlgHom.coe_toRingHom] using h2,
-      by simpa only [mul_assoc, MonoidHom.coe_coe, RingHom.coe_coe, AlgHom.coe_toRingHom] using h4⟩
+    exact ⟨⟨h1, h3⟩, by simpa only [mul_assoc, MonoidHom.coe_coe, AlgHom.coe_toRingHom] using h2,
+      by simpa only [mul_assoc, RingHom.coe_coe, AlgHom.coe_toRingHom] using h4⟩
   · rintro ⟨⟨h1, h3⟩, h2, h4⟩
-    exact ⟨⟨h1, by simpa only [mul_assoc, MonoidHom.coe_coe, RingHom.coe_coe, AlgHom.coe_toRingHom] using h2⟩, h3,
-      by simpa only [mul_assoc, MonoidHom.coe_coe, RingHom.coe_coe, AlgHom.coe_toRingHom] using h4⟩
+    exact ⟨⟨h1, by simpa only [MonoidHom.coe_coe, RingHom.coe_coe, AlgHom.coe_toRingHom] using h2⟩, h3,
+      by simpa only [mul_assoc, MonoidHom.coe_coe, AlgHom.coe_toRingHom] using h4⟩
 
 private theorem _root_.CSTowerT21.Stab.eq_of_natCast_prime_mem {ℓ : ℕ} (hℓ : ℓ.Prime) {v w : HeightOneSpectrum (𝓞 ℚ)}
     (hv : ((ℓ : ℕ) : 𝓞 ℚ) ∈ v.asIdeal) (hw : ((ℓ : ℕ) : 𝓞 ℚ) ∈ w.asIdeal) : v = w := by
@@ -504,14 +496,14 @@ theorem solution
     intro u hu
     have e : CSTowerT21.Stab.evU (a := a) (b := b) u t = CSTowerT21.Stab.evU (a := a) (b := b) u g := by rw [htdef, map_mul, hcw u (hne' u hu), mul_one]
     have := congrArg (fun z : (ℍ[ℚ, a, b] ⊗[ℚ] u.adicCompletion ℚ)ˣ => (z : ℍ[ℚ, a, b] ⊗[ℚ] u.adicCompletion ℚ)) e
-    simpa [CSTowerT21.Stab.evU, hgw u] using this
+    simpa [hgw u] using this
   have htv : ∀ u : HeightOneSpectrum (𝓞 ℚ), ((r : ℕ) : 𝓞 ℚ) ∈ u.asIdeal → Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] u (t : ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) = 1 := by
     intro u hu
     have huv : u = v := CSTowerT21.Stab.eq_of_natCast_prime_mem hr hu hv
     subst huv
     have e : CSTowerT21.Stab.evU (a := a) (b := b) u t = 1 := by rw [htdef, map_mul, hcv, mul_inv_cancel]
     have := congrArg (fun z : (ℍ[ℚ, a, b] ⊗[ℚ] u.adicCompletion ℚ)ˣ => (z : ℍ[ℚ, a, b] ⊗[ℚ] u.adicCompletion ℚ)) e
-    simpa [CSTowerT21.Stab.evU] using this
+    simpa using this
 
   have h1 : ClassSet.mk (Submodule.finiteIdeleStabilizer (meetOrder R n)) y =
       ClassSet.mk (Submodule.finiteIdeleStabilizer (meetOrder R n)) (x * t⁻¹) := by
@@ -528,7 +520,7 @@ theorem solution
       subst huv
       have e : CSTowerT21.Stab.evU (a := a) (b := b) u t⁻¹ = 1 := by rw [map_inv, htdef, map_mul, hcv, mul_inv_cancel, inv_one]
       have := congrArg (fun z : (ℍ[ℚ, a, b] ⊗[ℚ] u.adicCompletion ℚ)ˣ => (z : ℍ[ℚ, a, b] ⊗[ℚ] u.adicCompletion ℚ)) e
-      simpa [CSTowerT21.Stab.evU] using this
+      simpa using this
     · rw [map_inv, inv_inv]; exact hyv
 
   have hq'Nr : ¬ q' ∣ N * r := by

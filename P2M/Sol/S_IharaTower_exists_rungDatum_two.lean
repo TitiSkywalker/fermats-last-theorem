@@ -1,14 +1,16 @@
-import Definitions.Def_CohCarrier_LevelPairing
-import Definitions.Def_CohCarrier_Lower
-import Theorems.Thm_CohCarrier_jDeg_comp_iDegP_self
-import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeT
-import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower
-import Theorems.Thm_IharaTower_exists_degeneracyDescent_iDegL_jDegL_two
-import Theorems.Thm_IharaTower_RungAssembly_deltaComb_two
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.BigOperators.Fin
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_LevelPairing
+public import Definitions.Def_CohCarrier_Lower
+public import Theorems.Thm_CohCarrier_jDeg_comp_iDegP_self
+public import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeT
+public import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower
+public import Theorems.Thm_IharaTower_exists_degeneracyDescent_iDegL_jDegL_two
+public import Theorems.Thm_IharaTower_RungAssembly_deltaComb_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaTower_exists_rungDatum_two
 
 set_option autoImplicit false
@@ -75,7 +77,7 @@ theorem solution (N q : ℕ) [NeZero N] [NeZero q]
     have hj0 : D.jLeg 0 m' = ⟨jDegL N (N * q) Hs Hs' q A 𝒪 hq' m', hcj 0 _ m'.2⟩ :=
       Subtype.ext (by simp [hDj])
     have hj1 : (D.jLeg 1 m' : H1 N Hs A) = jDegL N (N * q) Hs Hs' 1 A 𝒪 h1 m' := by simp [hDj]
-    simp only [rungDatumOfLegs_j, jComb, Fin.sum_univ_two, Fin.isValue, LinearMap.add_apply, LinearMap.comp_apply,
+    simp only [rungDatumOfLegs_j, jComb, Fin.sum_univ_two, LinearMap.add_apply, LinearMap.comp_apply,
       smulLinear_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Submodule.coe_add,
       neg_smul, one_smul, Submodule.coe_neg, sub_eq_add_neg]
     rw [show L.jLeg = D.jLeg from rfl, hj0, hj1]

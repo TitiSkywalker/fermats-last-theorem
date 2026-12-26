@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_mul_of_isHopfGalois
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_mul_of_isHopfGalois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_natCard_algHom_eq_mul_of_surjective
 
 universe u v w x

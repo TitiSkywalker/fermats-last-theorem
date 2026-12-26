@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_subsingleton_H1_trivial_int
 
 set_option autoImplicit false
@@ -17,7 +23,7 @@ theorem solution
     have h : ∀ f : Additive G →+ ℤ, f x = 0 := fun f => by
       have h1 : (Nat.card (Additive G)) • f x = 0 := by
         rw [← map_nsmul, card_nsmul_eq_zero', map_zero]
-      rcases (by simpa [nsmul_eq_mul] using h1 : Nat.card (Additive G) = 0 ∨ f x = 0) with h2 | h2
+      rcases (by simpa using h1 : Nat.card (Additive G) = 0 ∨ f x = 0) with h2 | h2
       · exact absurd h2 Nat.card_pos.ne'
       · exact h2
     rw [h f₁, h f₂]

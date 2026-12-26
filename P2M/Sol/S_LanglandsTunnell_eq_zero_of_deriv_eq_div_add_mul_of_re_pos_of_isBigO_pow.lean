@@ -1,8 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_eq_zero_of_deriv_eq_div_add_mul_of_re_pos_of_isBigO_pow
 
 set_option autoImplicit false
@@ -19,9 +24,8 @@ private theorem hasDerivAt_sol (α β : ℂ) {t : ℝ} (ht : t ≠ 0) :
     HasDerivAt (sol α β) ((α / t + β) * sol α β t) t := by
   have h1 : HasDerivAt (fun s : ℝ => (Real.log s : ℂ)) ((t : ℂ)⁻¹) t := by
     have h := (Real.hasDerivAt_log ht).ofReal_comp
-    simpa [Complex.ofReal_inv] using h
-  have h2 : HasDerivAt (fun s : ℝ => (s : ℂ)) 1 t := by
-    simpa using (hasDerivAt_id t).ofReal_comp
+    simpa using h
+  have h2 : HasDerivAt (fun s : ℝ => (s : ℂ)) 1 t := (hasDerivAt_id t).ofReal_comp
   have h3 : HasDerivAt (fun s : ℝ => α * (Real.log s : ℂ) + β * (s : ℂ)) (α * (t : ℂ)⁻¹ + β * 1) t :=
     (h1.const_mul α).add (h2.const_mul β)
   have h4 := h3.cexp
@@ -88,7 +92,7 @@ private theorem main (α β : ℂ) (hβ : 0 < β.re) (f : ℝ → ℂ)
     have hsplit : x ^ (N : ℝ) = x ^ ((N : ℝ) - α.re) * x ^ α.re := by
       rw [← Real.rpow_add hxpos]; ring_nf
     rw [hsplit]
-    nlinarith [h3]
+    linarith [h3]
   linarith
 
 end OsOde17

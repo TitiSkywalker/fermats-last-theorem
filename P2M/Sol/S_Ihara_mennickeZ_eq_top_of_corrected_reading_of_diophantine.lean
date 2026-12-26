@@ -1,11 +1,14 @@
-import Theorems.Thm_Ihara_mennickeLemma21
-import Definitions.Def_IharaMennickeCarrier
-import Mathlib.NumberTheory.LSeries.PrimesInAP
-import Mathlib.Data.Nat.Totient
-import P2M.Util
+module
+public import Theorems.Thm_Ihara_mennickeLemma21
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_mennickeZ_eq_top_of_corrected_reading_of_diophantine
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 set_option autoImplicit false
@@ -84,14 +87,14 @@ theorem slToAway_mennickeB_coe :
     ((slToAway q mennickeB : SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) =
       !![0, 1; -1, 0] := by
   rw [coe_slToAway, mennickeB_coe]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem slToAway_mennickeB_inv_coe :
     (((slToAway q mennickeB)⁻¹ : SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) =
       !![0, -1; 1, 0] := by
   rw [← map_inv, mennickeB_inv_eq, coe_slToAway]
   show ((!![0, -1; 1, 0] : Matrix (Fin 2) (Fin 2) ℤ).map (algebraMap ℤ (ZAway q))) = _
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem mennickeB_conj_lowerUnip (x : ZAway q) :
     slToAway q mennickeB * lowerUnip q x * (slToAway q mennickeB)⁻¹ =
@@ -119,7 +122,7 @@ theorem mennickeU_inv_coe :
     (((mennickeU q)⁻¹ : SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) =
       !![qInv q, 0; 0, ((q : ℕ) : ZAway q)] := by
   rw [Matrix.SpecialLinearGroup.SL2_inv_expl (mennickeU q)]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [mennickeU]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem natCast_q_pow_mul_qInv_pow (k : ℕ) :
     ((q : ℕ) : ZAway q) ^ k * qInv q ^ k = 1 := by
@@ -206,13 +209,13 @@ theorem slToAway_mennickeA_eq_lowerUnip_one :
     slToAway q mennickeA = lowerUnip q 1 := by
   apply Subtype.ext
   rw [coe_slToAway, mennickeA_coe, lowerUnip_coe]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem slToAway_mennickeA_pow_eq_lowerUnip (k : ℕ) :
     (slToAway q mennickeA) ^ k = lowerUnip q ((k : ℕ) : ZAway q) := by
   apply Subtype.ext
   rw [← map_pow, coe_slToAway, mennickeA_pow_coe, lowerUnip_coe]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem slToAway_mennickeA_zpow_eq_lowerUnip (a : ℤ) :
     (slToAway q mennickeA) ^ a = lowerUnip q (algebraMap ℤ (ZAway q) a) := by
@@ -591,13 +594,13 @@ theorem mem_principalCongruenceAway_iff_entries (hmq : Nat.Coprime m q)
       rw [← hcoe, h, Matrix.SpecialLinearGroup.coe_one]
     refine ⟨?_, ?_, ?_, ?_⟩
     · have h00 := congrFun (congrFun h' 0) 0
-      simpa [Matrix.map_apply, Matrix.one_apply] using h00
+      simpa [Matrix.map_apply] using h00
     · have h01 := congrFun (congrFun h' 0) 1
-      simpa [Matrix.map_apply, Matrix.one_apply] using h01
+      simpa [Matrix.one_apply] using h01
     · have h10 := congrFun (congrFun h' 1) 0
-      simpa [Matrix.map_apply, Matrix.one_apply] using h10
+      simpa [Matrix.map_apply] using h10
     · have h11 := congrFun (congrFun h' 1) 1
-      simpa [Matrix.map_apply, Matrix.one_apply] using h11
+      simpa [Matrix.one_apply] using h11
   · rintro ⟨h00, h01, h10, h11⟩
     apply Subtype.ext
     show ((X : Matrix (Fin 2) (Fin 2) (ZAway q))).map (zAwayToZMod m q hmq) =
@@ -605,7 +608,7 @@ theorem mem_principalCongruenceAway_iff_entries (hmq : Nat.Coprime m q)
     rw [Matrix.SpecialLinearGroup.coe_one]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.map_apply, h00, h01, h10, h11]
+      simp [h00, h01, h10, h11]
 
 end KernelCharacterization
 p2m_reactivate "P2MW.S_Ihara_mennickeZ_eq_top_of_corrected_reading_of_diophantine.Ihara"
@@ -1194,12 +1197,12 @@ theorem mennicke_two_nineteen (s : ℕ) (t : ℤ) (X : SL(2, ZAway q))
   rw [h17] at hW00
   constructor
   · rw [mennickeU_pow_inv_sandwich_coe]
-    simp only [Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [Matrix.cons_val_zero,
       Matrix.empty_val', Matrix.cons_val_fin_one,
       Matrix.of_apply]
     rw [hW00, mul_assoc, natCast_q_pow_mul_qInv_pow, mul_one]
   · rw [mennickeU_pow_inv_sandwich_coe]
-    simp only [Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one,
       Matrix.of_apply]
     rw [hW01]
@@ -1661,7 +1664,7 @@ theorem mennickeZ_eq_top_of_dvd_of_diophantine (hmq : Nat.Coprime m q) (u : ℕ)
           SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) 0 0 =
           algebraMap ℤ (ZAway q) a * v := by
         rw [mul_upperUnip_coe]
-        simp only [Matrix.cons_val', Matrix.cons_val_zero,
+        simp only [Matrix.cons_val_zero,
           Matrix.empty_val',
           Matrix.cons_val_fin_one, Matrix.of_apply]
         exact hX00v
@@ -1670,7 +1673,7 @@ theorem mennickeZ_eq_top_of_dvd_of_diophantine (hmq : Nat.Coprime m q) (u : ℕ)
           algebraMap ℤ (ZAway q) a * v * ((m : ZAway q) * algebraMap ℤ (ZAway q) y) +
             algebraMap ℤ (ZAway q) ((m : ℤ) * b) * v := by
         rw [mul_upperUnip_coe]
-        simp only [Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+        simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.empty_val',
           Matrix.cons_val_fin_one, Matrix.of_apply]
         rw [hX00v, hX01v]

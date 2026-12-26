@@ -1,14 +1,19 @@
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Theorems.Thm_WeierstrassCurve_exists_criticalCentre_of_multiplicativeReduction
-import Theorems.Thm_WeierstrassCurve_not_inZeroComponentAt_some_iff_of_criticalCentre
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_sub
-import Theorems.Thm_WeierstrassCurve_torsion_integral_of_not_dvd
-import Theorems.Thm_WeierstrassCurve_exists_reduction_inZeroComponentAt
-import Theorems.Thm_WeierstrassCurve_veluQuotient_oddOrderSummingSet_c4_c6_discriminant_of_nodal
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_ZeroComponentAt
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import Theorems.Thm_WeierstrassCurve_exists_criticalCentre_of_multiplicativeReduction
+public import Theorems.Thm_WeierstrassCurve_not_inZeroComponentAt_some_iff_of_criticalCentre
+public import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_sub
+public import Theorems.Thm_WeierstrassCurve_torsion_integral_of_not_dvd
+public import Theorems.Thm_WeierstrassCurve_exists_reduction_inZeroComponentAt
+public import Theorems.Thm_WeierstrassCurve_veluQuotient_oddOrderSummingSet_c4_c6_discriminant_of_nodal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_valuation_veluQuotient_oddOrderSummingSet_c4_of_multiplicative
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -33,7 +38,7 @@ private lemma negMem {P : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ
 private lemma addMem {P Q : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point}
     (hP : W.InZeroComponentAt A P) (hQ : W.InZeroComponentAt A Q) :
     W.InZeroComponentAt A (P + Q) := by
-  simpa [sub_neg_eq_add] using W.inZeroComponentAt_sub A hP (negMem W A hQ)
+  simpa using W.inZeroComponentAt_sub A hP (negMem W A hQ)
 
 private lemma nsmulMem (n : ℕ) {P : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point}
     (hP : W.InZeroComponentAt A P) : W.InZeroComponentAt A (n • P) := by
@@ -44,7 +49,7 @@ private lemma nsmulMem (n : ℕ) {P : ((W.map (Int.castRingHom ℚ))⁄(Algebrai
 private lemma zsmulMem (a : ℤ) {P : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point}
     (hP : W.InZeroComponentAt A P) : W.InZeroComponentAt A (a • P) := by
   cases a with
-  | ofNat n => simpa using nsmulMem W A n hP
+  | ofNat n => exact nsmulMem W A n hP
   | negSucc n => rw [negSucc_zsmul]; exact negMem W A (nsmulMem W A (n + 1) hP)
 
 private lemma mem_of_nsmul_mem {p : ℕ} (hp : p.Prime)
@@ -135,7 +140,7 @@ private lemma valuation_intCast_eq_one (A : ValuationSubring Kb) {ℓ : ℕ} (h�
     A.valuation (m : Kb) = 1 := by
   have hℓK : ((ℓ : ℕ) : Kb) ∈ A.nonunits := hA
   have hℓmem : ((ℓ : ℕ) : A) ∈ IsLocalRing.maximalIdeal A :=
-    A.coe_mem_nonunits_iff.mp (by simpa using hℓK)
+    A.coe_mem_nonunits_iff.mp (hℓK)
   have hunit : IsUnit ((m : ℤ) : A) := by
     by_contra hunit
     have hmem : ((m : ℤ) : A) ∈ IsLocalRing.maximalIdeal A := by
@@ -149,11 +154,11 @@ private lemma valuation_intCast_eq_one (A : ValuationSubring Kb) {ℓ : ℕ} (h�
       exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ hℓmem) (Ideal.mul_mem_left _ _ hmem)
     exact (IsLocalRing.maximalIdeal.isMaximal A).ne_top ((Ideal.eq_top_iff_one _).mpr h1)
   have h := (A.valuation_eq_one_iff _).mp hunit
-  simpa using h
+  exact h
 
 private lemma baseChange_c₄ (W : WeierstrassCurve ℤ) :
     ((W.map (Int.castRingHom ℚ))⁄Kb).c₄ = (W.c₄ : Kb) := by
-  simp [Affine.baseChange, WeierstrassCurve.baseChange, map_c₄, eq_intCast, map_intCast]
+  simp [Affine.baseChange, WeierstrassCurve.baseChange, map_c₄, map_intCast]
 
 end ValGlue
 
@@ -255,7 +260,7 @@ variable {ℓ : ℕ} (A : ValuationSubring Kb)
 private lemma natCast_mem_maximalIdeal (hA : A.LiesOverPrime ℓ) :
     ((ℓ : ℕ) : A) ∈ IsLocalRing.maximalIdeal A := by
   have hℓK : ((ℓ : ℕ) : Kb) ∈ A.nonunits := hA
-  exact A.coe_mem_nonunits_iff.mp (by simpa using hℓK)
+  exact A.coe_mem_nonunits_iff.mp (hℓK)
 
 private lemma isUnit_intCast_of_not_dvd (hℓ : ℓ.Prime) (hA : A.LiesOverPrime ℓ)
     {m : ℤ} (hm : ¬ (ℓ : ℤ) ∣ m) : IsUnit ((m : ℤ) : A) := by
@@ -279,7 +284,7 @@ private lemma intCast_residueField_ne_zero (hℓ : ℓ.Prime) (hA : A.LiesOverPr
     have hm' : ((m : ℤ) : A) ∈ _root_.nonunits A :=
       (IsLocalRing.mem_maximalIdeal _).mp ((IsLocalRing.residue_eq_zero_iff _).mp h0)
     exact hm' hunit
-  simpa [map_intCast] using hres
+  simpa using hres
 
 private lemma intCast_residueField_eq_zero_of_dvd (hA : A.LiesOverPrime ℓ)
     {m : ℤ} (hm : (ℓ : ℤ) ∣ m) : ((m : ℤ) : IsLocalRing.ResidueField A) = 0 := by
@@ -288,7 +293,7 @@ private lemma intCast_residueField_eq_zero_of_dvd (hA : A.LiesOverPrime ℓ)
     rw [hc, Int.cast_mul, Int.cast_natCast]
     exact Ideal.mul_mem_right _ _ (natCast_mem_maximalIdeal A hA)
   have := (IsLocalRing.residue_eq_zero_iff _).mpr hmem
-  simpa [map_intCast] using this
+  simpa using this
 
 end IntegerUnits
 
@@ -297,27 +302,27 @@ section Casts
 variable (W : WeierstrassCurve ℤ)
 
 private lemma Wb_b₂ : ((W.map (Int.castRingHom ℚ))⁄Kb).b₂ = (W.b₂ : Kb) := by
-  simp [WeierstrassCurve.baseChange, map_b₂, eq_intCast, map_intCast]
+  simp [WeierstrassCurve.baseChange, map_b₂, map_intCast]
 
 private lemma Wb_b₄ : ((W.map (Int.castRingHom ℚ))⁄Kb).b₄ = (W.b₄ : Kb) := by
-  simp [WeierstrassCurve.baseChange, map_b₄, eq_intCast, map_intCast]
+  simp [WeierstrassCurve.baseChange, map_b₄, map_intCast]
 
 private lemma Wb_c₄ : ((W.map (Int.castRingHom ℚ))⁄Kb).c₄ = (W.c₄ : Kb) := by
-  simp [WeierstrassCurve.baseChange, map_c₄, eq_intCast, map_intCast]
+  simp [WeierstrassCurve.baseChange, eq_intCast, map_intCast]
 
 variable {K : Type*} [CommRing K]
 
 private lemma Wmap_b₂ : (W.map (Int.castRingHom K)).b₂ = (W.b₂ : K) := by
-  simp [map_b₂, eq_intCast]
+  simp [map_b₂]
 
 private lemma Wmap_b₄ : (W.map (Int.castRingHom K)).b₄ = (W.b₄ : K) := by
-  simp [map_b₄, eq_intCast]
+  simp [map_b₄]
 
 private lemma Wmap_c₄ : (W.map (Int.castRingHom K)).c₄ = (W.c₄ : K) := by
-  simp [map_c₄, eq_intCast]
+  simp [eq_intCast]
 
 private lemma Wmap_Δ : (W.map (Int.castRingHom K)).Δ = (W.Δ : K) := by
-  simp [map_Δ, eq_intCast]
+  simp [eq_intCast]
 
 end Casts
 
@@ -336,7 +341,7 @@ private lemma negMem {P : ((W.map (Int.castRingHom ℚ))⁄Kb).Point}
 private lemma addMem {P Q : ((W.map (Int.castRingHom ℚ))⁄Kb).Point}
     (hP : W.InZeroComponentAt A P) (hQ : W.InZeroComponentAt A Q) :
     W.InZeroComponentAt A (P + Q) := by
-  simpa [sub_neg_eq_add] using W.inZeroComponentAt_sub A hP (negMem W A hQ)
+  simpa using W.inZeroComponentAt_sub A hP (negMem W A hQ)
 
 private lemma nsmulMem (n : ℕ) {P : ((W.map (Int.castRingHom ℚ))⁄Kb).Point}
     (hP : W.InZeroComponentAt A P) : W.InZeroComponentAt A (n • P) := by
@@ -484,7 +489,7 @@ private theorem toric_c₄ (W : WeierstrassCurve ℤ)
   have hrednsmul : ∀ m : ℕ, red (m • Q) = m • red Q := by
     intro m
     induction m with
-    | zero => simpa using hred0
+    | zero => exact hred0
     | succ m ih =>
       calc red ((m + 1) • Q) = red (m • Q + Q) := by rw [succ_nsmul]
         _ = red (m • Q) + red Q := hredadd _ _ (nsmulMem W A m hmem) hmem
@@ -588,7 +593,7 @@ private theorem toric_c₄ (W : WeierstrassCurve ℤ)
       rw [Int.natCast_dvd_natCast]
       exact fun hd => hℓp ((Nat.prime_dvd_prime_iff_eq hℓ hp).mp hd)
     have := intCast_residueField_ne_zero A hℓ hA hnd
-    simpa using this
+    exact this
   have hRb := ((W.map (Int.castRingHom
       (IsLocalRing.ResidueField A))).veluQuotient_oddOrderSummingSet_c4_c6_discriminant_of_nodal
     hΔbar hc₄bar (hp.odd_of_ne_two hp2) (red Q) hQbar_ord).1
@@ -607,7 +612,7 @@ private theorem toric_c₄ (W : WeierstrassCurve ℤ)
       ((IsLocalRing.mem_maximalIdeal _).mpr hnu))
   have hv1 := (A.valuation_eq_one_iff cA).mp hunit
   rw [← hcoe]
-  simpa using hv1
+  exact hv1
 
 end Toric
 

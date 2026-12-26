@@ -1,10 +1,17 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_ModularCurve_PeriodHomPair
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_ModularCurve_PeriodHomPair
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_Period_charInvolution_heckeOperatorHom
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 p2m_open "Subgroup Matrix CongruenceSubgroup HeckeEis ModularCurve.Period P2MW.S_ModularCurve_Period_charInvolution_heckeOperatorHom.ModularCurve.Period"
@@ -24,7 +31,7 @@ theorem heckeConjMat_jConjMat {ℓ : ℕ} (hℓ : (ℓ : ℤ) ≠ 0) {A : Matrix
   have hdiv : -A 0 1 / (ℓ : ℤ) = -(A 0 1 / (ℓ : ℤ)) := by
     rw [hk, ← mul_neg, Int.mul_ediv_cancel_left _ hℓ, Int.mul_ediv_cancel_left _ hℓ]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [heckeConjMat, jConjMat, hdiv]
+  fin_cases i <;> fin_cases j <;> simp [jConjMat, hdiv]
 
 variable {N ℓ : ℕ}
 
@@ -151,8 +158,7 @@ theorem sum_commutes {A : Type*} [AddCommGroup A] (φ : Additive (Gamma0 N) →+
           - φ (Additive.ofMul ((heckeConj N ℓ (delta q) : Gamma0 N))) := by
     intro q
     rw [transferAux_jConj]
-    simp only [map_mul, map_inv, MulMemClass.coe_mul, InvMemClass.coe_inv,
-      heckeConj_jConjHeckeUpper, ofMul_mul, ofMul_inv, map_add, map_neg]
+    simp only [map_mul, map_inv, MulMemClass.coe_mul, heckeConj_jConjHeckeUpper, ofMul_mul, ofMul_inv, map_add, map_neg]
     abel
   rw [Finset.sum_congr rfl (fun q _ => hterm q)]
 

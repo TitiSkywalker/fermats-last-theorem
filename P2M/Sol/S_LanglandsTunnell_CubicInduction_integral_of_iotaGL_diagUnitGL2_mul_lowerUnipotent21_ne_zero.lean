@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_of_iotaGL_diagUnits2_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_of_iotaGL_diagUnits2_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integral_of_iotaGL_diagUnitGL2_mul_lowerUnipotent21_ne_zero
 
@@ -23,7 +28,7 @@ local notation "Kv" => v.adicCompletion K
 theorem upperUnipotent3_entry_le (x y z : Kv) (hx : Valued.v x ≤ 1) (hy : Valued.v y ≤ 1)
     (hz : Valued.v z ≤ 1) (i j : Fin 3) :
     Valued.v ((upperUnipotent3 x y z : Matrix (Fin 3) (Fin 3) Kv) i j) ≤ 1 := by
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, hx, hy, hz]
+  fin_cases i <;> fin_cases j <;> simp [hx, hy, hz]
 
 theorem upperUnipotent3_mem (x y z : Kv) (hx : Valued.v x ≤ 1) (hy : Valued.v y ≤ 1) (hz : Valued.v z ≤ 1) :
     upperUnipotent3 x y z ∈ localMaximalCompact3 R K v := by
@@ -31,7 +36,7 @@ theorem upperUnipotent3_mem (x y z : Kv) (hx : Valued.v x ≤ 1) (hy : Valued.v 
     rw [inv_eq_iff_mul_eq_one]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+      simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
     all_goals ring
   have hxy : Valued.v (x * y - z) ≤ 1 := by
     refine le_trans (Valuation.map_sub _ _ _) (max_le ?_ hz)
@@ -66,10 +71,10 @@ theorem kZero_mem (x : Kvˣ) (hx : 1 ≤ Valued.v (x : Kv)) : kZero v x ∈ loca
   refine ⟨?_, ?_⟩
   · intro i j
     rw [kZero_coe]
-    fin_cases i <;> fin_cases j <;> simp [Valuation.map_neg, hxi]
+    fin_cases i <;> fin_cases j <;> simp [hxi]
   · intro i j
     rw [kZero_inv_coe]
-    fin_cases i <;> fin_cases j <;> simp [Valuation.map_neg, hxi]
+    fin_cases i <;> fin_cases j <;> simp [hxi]
 
 theorem diag_mul_lowerUnipotent21 (a x : Kvˣ) :
     iotaGL (diagUnitGL2 a) * lowerUnipotent21 (x : Kv) =

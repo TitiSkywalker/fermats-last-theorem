@@ -1,20 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
-import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_frickeInvolutionBar
-import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
-import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
-import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_ModularCurve_CharPReduction
+public import Definitions.Def_ModularCurve_LevelOneProlongationPair
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
+public import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_qExpand
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_frickeInvolutionBar
+public import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_exists_levelOneProlongationPair
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -56,11 +58,11 @@ theorem ϖ_eq_zero_iff (y : LaurentSeries A) :
   constructor
   · intro h n
     have h1 := congrArg (fun s : LaurentSeries (IsLocalRing.ResidueField A) => s.coeff n) h
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h1
+    simp only [coeffMap_coeff] at h1
     exact (IsLocalRing.residue_eq_zero_iff _).mp h1
   · intro h
     ext n
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero]
+    simp only [coeffMap_coeff]
     exact (IsLocalRing.residue_eq_zero_iff _).mpr (h n)
 
 theorem ι_C (a : A) : ι A (HahnSeries.C a) = algebraMap L (LaurentSeries L) (a : L) := by
@@ -167,7 +169,7 @@ theorem exists_primitive_scaling {x : LaurentSeries L} (hx : x ≠ 0) (M : Submo
   obtain ⟨n₁, hn₁⟩ : ∃ n, x.coeff n ≠ 0 := by
     by_contra h
     push Not at h
-    exact hx (by ext n; simpa using h n)
+    exact hx (by ext n; exact h n)
   have hcoeffN' : ∀ n, x.coeff n ∈ Submodule.span ℤ (T : Set L) := fun n => by
     rw [hTspan]; exact Submodule.subset_span ⟨n, rfl⟩
   have hTne : T.Nonempty := by
@@ -202,12 +204,12 @@ theorem exists_primitive_form {x : LaurentSeries L} (hx : x ≠ 0) (M : Submodul
   refine ⟨c, hc0, y, ?_, ?_⟩
   · intro h
     have h1 := congrArg (fun s : LaurentSeries (IsLocalRing.ResidueField A) => s.coeff n₀) h
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h1
+    simp only [coeffMap_coeff] at h1
     have h2 : (y.coeff n₀ : L) = 1 := by
       have := congrArg (fun s : LaurentSeries L => s.coeff n₀) hy
-      simp only [coeffMap_coeff, hcoeff] at this
+      simp only [hcoeff] at this
       rw [← hn₀]; exact this
-    have h3 : y.coeff n₀ = 1 := Subtype.ext (by simpa using h2)
+    have h3 : y.coeff n₀ = 1 := Subtype.ext (h2)
     rw [h3, map_one] at h1
     exact one_ne_zero h1
   · rw [hy, ← mul_assoc, ← map_mul, mul_inv_cancel₀ hc0, map_one, one_mul]
@@ -577,7 +579,7 @@ local notation "Fb" => modularFunctionFieldFullC (IsLocalRing.ResidueField A) N
 
 theorem dedekindPsi_pos : 0 < dedekindPsi N := by
   have h1 : (1 : ℕ) ∈ N.divisors.filter Squarefree := by
-    simp [Nat.mem_divisors, NeZero.ne N]
+    simp [NeZero.ne N]
   calc 0 < N / 1 := by simpa using Nat.pos_of_ne_zero (NeZero.ne N)
     _ ≤ dedekindPsi N := Finset.single_le_sum (f := fun d => N / d) (fun _ _ => Nat.zero_le _) h1
 
@@ -1204,10 +1206,10 @@ theorem gaussComap_frickeInvolutionBar_ne (hp : N.Prime) (hA : A.LiesOverPrime N
 
   have hg_non : (g : FF) ∈ (gaussRing A N).nonunits :=
     ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mpr
-      ⟨g.2, by simpa using (resHom_eq_zero_iff A N g).mp hres⟩
+      ⟨g.2, (resHom_eq_zero_iff A N g).mp hres⟩
   have hg'_non : (g' : FF) ∉ (gaussRing A N).nonunits := fun h => by
     obtain ⟨hm, hmax⟩ := ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mp h
-    have hmax' : g' ∈ IsLocalRing.maximalIdeal (gaussRing A N) := by simpa using hmax
+    have hmax' : g' ∈ IsLocalRing.maximalIdeal (gaussRing A N) := hmax
     exact (IsLocalRing.mem_maximalIdeal _).mp hmax' (isUnit_of_resHom_ne_zero A N hres')
 
   have hσg : frickeInvolutionBar N (g : FF) = (g' : FF) := by

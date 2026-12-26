@@ -1,13 +1,18 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_continuous_hasCompactSupport_isUnitFactorization_and_union_of_isArchTestFactor_of_isLocalTestFn
 
 set_option autoImplicit false
@@ -91,7 +96,7 @@ theorem mem_unitsOutside_iff {g : GL (Fin 2) (FiniteAdeleRing (𝓞 K) K)} :
     g ∈ unitsOutside K S ↔ ∀ v, v ∉ S → AdelicLevel.finComponent (𝓞 K) K v g ∈ AutomorphicForm.localIntegralSet K v := by
   show g ∈ AutomorphicForm.integralUnitsSet _ ↔ _
   simp only [AutomorphicForm.mem_integralUnitsSet, SetLike.mem_coe, mem_intOutside,
-    AutomorphicForm.mem_localIntegralSet, AdelicLevel.finComponent_apply, ← map_inv]
+    AutomorphicForm.mem_localIntegralSet, AdelicLevel.finComponent_apply]
   exact ⟨fun h v hv => ⟨fun i j => h.1 i j v hv, fun i j => h.2 i j v hv⟩,
     fun h => ⟨fun i j v hv => (h v hv).1 i j, fun i j v hv => (h v hv).2 i j⟩⟩
 
@@ -266,7 +271,7 @@ theorem hasCompactSupport_gluedFin {fS : ∀ v : HeightOneSpectrum (𝓞 K), GL 
       refine Set.mem_iUnion.mpr ⟨(i, j), Set.mem_union_right _ ⟨_, hsupp v hv, ?_⟩⟩
       have e1 : (AdelicLevel.finComponent (𝓞 K) K v h)⁻¹ = AdelicLevel.finComponent (𝓞 K) K v h⁻¹ :=
         (map_inv _ _).symm
-      simp only [e1]
+      simp only
       exact AdelicLevel.finComponent_apply (𝓞 K) K v h⁻¹ i j
     · simp only [D, if_neg hv]
       have := (AutomorphicForm.mem_localIntegralSet K v).mp (hmem v hv)

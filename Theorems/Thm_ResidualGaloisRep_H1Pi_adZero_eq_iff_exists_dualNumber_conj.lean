@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
-import P2M.Util
-import P2M.Sol.S_ResidualGaloisRep_H1Pi_adZero_eq_iff_exists_dualNumber_conj
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import P2M.Util
+public import P2M.Sol.S_ResidualGaloisRep_H1Pi_adZero_eq_iff_exists_dualNumber_conj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

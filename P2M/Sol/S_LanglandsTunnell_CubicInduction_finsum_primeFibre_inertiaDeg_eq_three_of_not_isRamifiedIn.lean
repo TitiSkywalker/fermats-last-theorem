@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_finsum_primeFibre_inertiaDeg_eq_three_of_not_isRamifiedIn
 
 set_option autoImplicit false

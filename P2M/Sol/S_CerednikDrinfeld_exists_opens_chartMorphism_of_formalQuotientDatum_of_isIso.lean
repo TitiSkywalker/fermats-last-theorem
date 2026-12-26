@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_opens_chartMorphism_of_formalQuotientDatum_of_isIso
 
 set_option autoImplicit false
@@ -377,7 +383,7 @@ theorem solution
       show _ ≫ (D.κ h n).appLE (D.U h n) ⊤ hle₀ = (D.κ h n ≫ (E n).hom).appLE ((E n).inv ⁻¹ᵁ (D.U h n)) ⊤ hle
       rw [Scheme.Hom.appLE_comp_appLE]
     have key' := congrArg (fun φ => φ.hom s) key
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at key'
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp] at key'
     exact congrArg _ key'
   ·
     intro h n y
@@ -391,7 +397,7 @@ theorem solution
     have k' := congrArg (fun φ => φ.hom (((pullback.snd f (sn n)).appTop).hom
       ((Scheme.ΓSpecIso (CommRingCat.of (Onr ⧸ Ideal.span {(algebraMap 𝒪 Onr π) ^ (n + 1)}))).inv.hom
         (Ideal.Quotient.mk (Ideal.span {(algebraMap 𝒪 Onr π) ^ (n + 1)}) y)))) k
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at k'
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp] at k'
     exact congrArg (D.c h n) k'
   ·
     intro h n

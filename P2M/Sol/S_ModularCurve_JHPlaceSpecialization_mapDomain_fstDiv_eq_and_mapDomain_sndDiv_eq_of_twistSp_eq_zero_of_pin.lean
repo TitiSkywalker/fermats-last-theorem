@@ -1,21 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_ComponentGroup
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_JHNodeDepth
-import Definitions.Def_ModularCurve_JHNodeDepthInf
-import Definitions.Def_ModularCurve_JHTwistType
-import Definitions.Def_ModularCurve_JHTwistedDatum
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_exists_endOrder_ineq_and_coupledScalings_hasValue_of_isTwistOf_of_twistSp_eq_zero_of_annulus
-import Theorems.Thm_AlgebraicCurve_exists_eq_algebraMap_of_hasValue_pair_of_generalPosition
-import Theorems.Thm_AlgebraicCurve_carrier_hypotheses_of_endSlopes_of_nodePairs
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_oneSidedDivisorLaw_and_oneSidedCuspLaw_of_isModel_of_unit
-import Theorems.Thm_ModularCurve_qExpFrobeniusPlaceModL_bijective
-import Theorems.Thm_ModularCurve_qExpFrobeniusPlaceModL_ofAlgAut_diamondActionModL_smul
-import Theorems.Thm_ModularCurve_image_qExpFrobeniusPlaceModL_ssPlacesQExp_eq
-import Theorems.Thm_ModularCurve_nonempty_ssPlacesQExp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_ModularCurve_JHNodeDepth
+public import Definitions.Def_ModularCurve_JHNodeDepthInf
+public import Definitions.Def_ModularCurve_JHTwistType
+public import Definitions.Def_ModularCurve_JHTwistedDatum
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_exists_endOrder_ineq_and_coupledScalings_hasValue_of_isTwistOf_of_twistSp_eq_zero_of_annulus
+public import Theorems.Thm_AlgebraicCurve_exists_eq_algebraMap_of_hasValue_pair_of_generalPosition
+public import Theorems.Thm_AlgebraicCurve_carrier_hypotheses_of_endSlopes_of_nodePairs
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_oneSidedDivisorLaw_and_oneSidedCuspLaw_of_isModel_of_unit
+public import Theorems.Thm_ModularCurve_qExpFrobeniusPlaceModL_ofAlgAut_diamondActionModL_smul
+public import Theorems.Thm_ModularCurve_image_qExpFrobeniusPlaceModL_ssPlacesQExp_eq
+public import Theorems.Thm_ModularCurve_nonempty_ssPlacesQExp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_mapDomain_fstDiv_eq_and_mapDomain_sndDiv_eq_of_twistSp_eq_zero_of_pin
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] ModularCurve.baseAut_x1ArithFrobC_apply ModularCurve.coe_qExpCoeffRingAut_apply ModularCurve.qExpCoeffSemilinearAutHom_apply ModularCurve.baseAut_x1x0ArithFrobC_apply ModularCurve.baseAut_qExpArithFrobC_apply ModularCurve.baseAut_qExpCoeffSemilinearAut ModularCurve.toRingAut_qExpCoeffSemilinearAut AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero
@@ -86,7 +89,7 @@ theorem residue_bounds_offNodes
   obtain ⟨E₁, hE₁⟩ : ∃ E₁ : Divisor (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H), E₁ = ∑ i, Finsupp.single (Q₁ i) (1 : ℤ) := ⟨_, rfl⟩
   obtain ⟨E₂, hE₂⟩ : ∃ E₂ : Divisor (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H), E₂ = ∑ j, Finsupp.single (Q₂ j) (1 : ℤ) := ⟨_, rfl⟩
   rw [← hE₁, ← hE₂] at hdiv ⊢
-  have hE' : ∀ W, 0 ≤ E W := fun W => by simpa using Finsupp.le_def.mp hE W
+  have hE' : ∀ W, 0 ≤ E W := fun W => Finsupp.le_def.mp hE W
 
   have hnf₁ : ∀ V, Psp.IsStrictFst α β hα hβ δ V ∨ Psp.IsStrictSnd α β hα hβ δ V → ¬ JHPlaceSpecialization.Fixed (p := p) (M := M) (H := H) (hpM := hpM) (A := A) δ (Psp.reduceFst α hα V) := by
     rintro V (hV | hV)
@@ -1084,7 +1087,7 @@ theorem pin_harness
   obtain ⟨Ebar₂, hEbar₂⟩ : ∃ Eb : Place (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A)) → ℤ, Eb = fun v => if v ∈ T₂ then 1 else 0 := ⟨_, rfl⟩
   obtain ⟨EE₁, hEE₁⟩ : ∃ EE : Place (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A)) → ℤ, EE = fun v => Finsupp.mapDomain (Psp.reduceFst α hα) (Psp.fstDiv α (θ.toAlgHom.comp α) hα hβ δ E) v := ⟨_, rfl⟩
   obtain ⟨EE₂, hEE₂⟩ : ∃ EE : Place (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A)) → ℤ, EE = fun v => Finsupp.mapDomain (Psp.reduceSnd (θ.toAlgHom.comp α) hβ δ) (Psp.sndDiv α (θ.toAlgHom.comp α) hα hβ δ E) v := ⟨_, rfl⟩
-  have hE' : ∀ V, 0 ≤ E V := fun V => by simpa using Finsupp.le_def.mp hE0 V
+  have hE' : ∀ V, 0 ≤ E V := fun V => Finsupp.le_def.mp hE0 V
   have hEE₁nn : ∀ v, 0 ≤ EE₁ v := fun v => by
     rw [hEE₁]; exact ChartOkO4.mapDomain_apply_nonneg _ _ (ChartOkO4.filter_apply_nonneg _ _ hE') v
   have hEE₂nn : ∀ v, 0 ≤ EE₂ v := fun v => by

@@ -1,24 +1,15 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_iotaGL_diagUnitGL2_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_integrable_majorant_jacquetIntegrand3_and_aestronglyMeasurable_prod
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Topology.Algebra.MvPolynomial
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_iotaGL_diagUnitGL2_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_integrable_majorant_jacquetIntegrand3_and_aestronglyMeasurable_prod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_forall_pow_mul_norm_archZeta30_jacquetVector3_le
 attribute [-simp] LanglandsTunnell.CubicLambda.ResolventDatum.s3.injEq LanglandsTunnell.CubicLambda.ResolventDatum.s3.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.injEq
 
@@ -120,7 +111,7 @@ private theorem ideleChar_section_eq_quasiChar_realCoord
   obtain ⟨h1, h2⟩ := hE z
   have h1' : ((E z : (AdeleRing (𝓞 ℚ) ℚ)ˣ) : AdeleRing (𝓞 ℚ) ℚ).1 = (z : InfiniteAdeleRing ℚ) := by
     have h := congrArg Units.val h1
-    simp [M4aHerbrand.infPart, RingHom.coe_fst, RingHom.coe_snd] at h
+    simp [RingHom.coe_fst, RingHom.coe_snd] at h
     exact h
   have h2' : ((E z : (AdeleRing (𝓞 ℚ) ℚ)ˣ) : AdeleRing (𝓞 ℚ) ℚ).2 = 1 := by
     have h := congrArg Units.val h2
@@ -412,7 +403,7 @@ private theorem measurable_quasiChar (u : ℂ) (a : ZMod 2) : Measurable (ArchR.
   unfold ArchR.quasiChar
   by_cases ha : a = 0
   · simp only [ha, if_true, mul_one]; exact measurable_absCpow u
-  · simp only [ha, if_false]; exact (measurable_absCpow u).mul measurable_signCast
+  · simp only [ha]; exact (measurable_absCpow u).mul measurable_signCast
 
 private theorem norm_absCpow (u : ℂ) {y : ℝ} (hy : y ≠ 0) : ‖((|y| : ℝ) : ℂ) ^ u‖ = |y| ^ u.re :=
   Complex.norm_cpow_eq_rpow_re_of_pos (abs_pos.mpr hy) u
@@ -443,7 +434,7 @@ private theorem integrableOn_abs_rpow_Icc {r : ℝ} (hr : -1 < r) :
     have := (hmp.integrableOn_comp_preimage (Homeomorph.neg ℝ).measurableEmbedding).mpr h01
     simpa only [Function.comp_def, abs_neg] using this
   have hU : Icc (-1 : ℝ) 1 = Icc (-1) 0 ∪ Icc 0 1 := by
-    ext y; simp only [mem_Icc, mem_union]; constructor
+    ext y; simp only [mem_Icc]; constructor
     · intro h; rcases le_total y 0 with hy | hy
       · exact Or.inl ⟨h.1, hy⟩
       · exact Or.inr ⟨hy, h.2⟩
@@ -688,7 +679,7 @@ private theorem half {f f₁ w : ℝ → ℂ} {c : ℂ}
         | simpa [Complex.ofRealCLM_apply] using (Complex.ofRealCLM.hasDerivAt (x := y))
     have h := ((hf y hy).mul (hw y hy)).mul hid
     refine h.congr_deriv ?_
-    simp only [hG'def, Pi.mul_apply]
+    simp only [Pi.mul_apply]
     field_simp
     ring
   have hG'int : IntegrableOn G' (Ioi 0) := hf₁w.add (hfw.const_mul (c + 1))
@@ -739,7 +730,7 @@ private theorem whole {f f₁ w : ℝ → ℂ} {c : ℂ}
     intro F hF
     rw [← intervalIntegral.integral_Iic_add_Ioi hF.integrableOn hF.integrableOn (b := 0), add_comm,
       integral_comp_neg_Ioi]
-    simp [integral_Iic_eq_integral_Iio]
+    simp
   rw [split _ hfw, split _ hf₁w, mul_add, hp, hn]
   ring
 
@@ -784,8 +775,8 @@ private theorem decay {f : ℕ → ℝ → ℂ} {w : ℂ → ℝ → ℂ} {c : �
   set I₂ : ℝ := ∫ y, ‖f N y * w (σ₂ : ℂ) y‖ with hI₂
   have hI : ∀ s : ℂ, σ₁ ≤ s.re → s.re ≤ σ₂ → ‖∫ y, f N y * w s y‖ ≤ I₁ + I₂ := by
     intro s h₁ h₂
-    have hi₁ := (hint N le_rfl (σ₁ : ℂ) (by simp) (by simpa using hσ)).norm
-    have hi₂ := (hint N le_rfl (σ₂ : ℂ) (by simpa using hσ) (by simp)).norm
+    have hi₁ := (hint N le_rfl (σ₁ : ℂ) (by simp) (hσ)).norm
+    have hi₂ := (hint N le_rfl (σ₂ : ℂ) (hσ) (by simp)).norm
     refine (norm_integral_le_integral_norm _).trans ?_
     rw [hI₁, hI₂, ← integral_add hi₁ hi₂]
     refine integral_mono_of_nonneg (Eventually.of_forall fun y => norm_nonneg _) (hi₁.add hi₂) ?_
@@ -959,7 +950,7 @@ private theorem hasDerivAt_gaussian3_line (A D : Mat) (t₀ : ℝ) :
       HasDerivAt (fun t : ℝ => (A + t • D) i b ^ 2) (2 * ((A + t₀ • D) i b * D i b)) t₀ := by
     intro i b
     have h1 : HasDerivAt (fun t : ℝ => (A + t • D) i b) (D i b) t₀ := by
-      simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+      simp only [Matrix.add_apply, Matrix.smul_apply]
       simpa using ((hasDerivAt_id t₀).mul_const (D i b)).const_add (A i b)
     convert h1.mul h1 using 1
     all_goals try rfl
@@ -1005,7 +996,7 @@ private theorem hasDerivAt_pg_line (p : MvPolynomial (Fin 2 × Fin 3) ℂ) (A D 
   set S₁ : ℂ := ∑ w, eval (ent M) (pderiv w p) * ent D w with hS₁
   set S₂ : ℂ := ∑ w, ent M w * ent D w with hS₂
   have e1 : ∑ w, ent D w * eval (ent M) (rPoly p w) = S₁ - 2 * Real.pi * eval (ent M) p * S₂ := by
-    simp only [rPoly, map_sub, map_mul, eval_C, eval_X, mul_sub, Finset.sum_sub_distrib, hS₁, hS₂,
+    simp only [rPoly, map_sub, map_mul, eval_C, eval_X, mul_sub, Finset.sum_sub_distrib, hS₂,
       Finset.mul_sum]
     congr 1
     · exact Finset.sum_congr rfl fun w _ => by ring
@@ -1031,7 +1022,7 @@ private theorem exists_eval_le (q : MvPolynomial (Fin 2 × Fin 3) ℂ) :
     refine (norm_add_le _ _).trans ?_
     have e₁ := pow_le_pow_right₀ h1 (le_max_left d₁ d₂)
     have e₂ := pow_le_pow_right₀ h1 (le_max_right d₁ d₂)
-    nlinarith [h₁ M, h₂ M, mul_le_mul_of_nonneg_left e₁ hC₁, mul_le_mul_of_nonneg_left e₂ hC₂]
+    linarith [h₁ M, h₂ M, mul_le_mul_of_nonneg_left e₁ hC₁, mul_le_mul_of_nonneg_left e₂ hC₂]
   | mul_X p w hp =>
     obtain ⟨C, hC, d, h⟩ := hp
     refine ⟨C, hC, d + 1, fun M => ?_⟩
@@ -1236,7 +1227,7 @@ private def derivedPoly (Y : Matrix (Fin 3) (Fin 3) ℝ) (p : MvPolynomial (Fin 
 
 private theorem pg_derivedPoly (p : MvPolynomial (Fin 2 × Fin 3) ℂ) (Y : Matrix (Fin 3) (Fin 3) ℝ) (M : Mat) :
     pg (derivedPoly Y p) M = pgDir p M (M * Y) := by
-  simp only [pg, pgDir, derivedPoly, map_sum, map_mul, eval_entryMulPoly]
+  simp only [pg, derivedPoly, map_sum, map_mul, eval_entryMulPoly]
   congr 1
   exact sum_congr rfl fun w _ => by ring
 
@@ -1317,7 +1308,7 @@ private theorem realMat_iotaGL_diagUnitGL2 (α : (InfiniteAdeleRing ℚ)ˣ) :
     realMat (iotaGL (diagUnitGL2 α)) = Matrix.diagonal ![realCoord (α : InfiniteAdeleRing ℚ), 1, 1] := by
   rw [realMat_eq, coe_iotaGL, coe_diagUnitGL2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 private def E11 : Matrix (Fin 3) (Fin 3) ℝ := Matrix.of ![![1, 0, 0], ![0, 0, 0], ![0, 0, 0]]
 
@@ -1410,14 +1401,14 @@ private theorem continuous_iotaGL_diagUnitGL2 :
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · show Continuous fun α : (InfiniteAdeleRing ℚ)ˣ => embedMat2 !![(α : InfiniteAdeleRing ℚ), 0; 0, 1]
     refine continuous_pi fun i => continuous_pi fun j => ?_
-    fin_cases i <;> fin_cases j <;> simp only [embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one,
       Fin.reduceFinMk, Matrix.cons_val_two, Matrix.tail_cons] <;>
       first | exact Units.continuous_val | exact continuous_const
   · show Continuous fun α : (InfiniteAdeleRing ℚ)ˣ =>
       embedMat2 !![((α⁻¹ : (InfiniteAdeleRing ℚ)ˣ) : InfiniteAdeleRing ℚ), 0; 0, 1]
     refine continuous_pi fun i => continuous_pi fun j => ?_
-    fin_cases i <;> fin_cases j <;> simp only [embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one,
       Fin.reduceFinMk, Matrix.cons_val_two, Matrix.tail_cons] <;>
       first | exact Units.continuous_coe_inv | exact continuous_const
@@ -1446,7 +1437,7 @@ private theorem eventually_pointCurve_mem (L G : GL (Fin 3) (InfiniteAdeleRing �
     {U : Set (GL (Fin 3) (InfiniteAdeleRing ℚ))}
     (hU : U ∈ 𝓝 ((L * G) * (G⁻¹ * iotaGL (diagUnitGL2 (unitCurve y₀)⁻¹) * G))) :
     ∀ᶠ y in 𝓝 y₀, (L * G) * (G⁻¹ * iotaGL (diagUnitGL2 (unitCurve y)⁻¹) * G) ∈ U := by
-  have hopen : ({0} : Set ℝ)ᶜ ∈ 𝓝 y₀ := isOpen_compl_singleton.mem_nhds (by simpa using hy₀)
+  have hopen : ({0} : Set ℝ)ᶜ ∈ 𝓝 y₀ := isOpen_compl_singleton.mem_nhds (hy₀)
   have hc := (continuousOn_pointCurve L G).continuousAt hopen
   exact hc.preimage_mem_nhds hU
 
@@ -1595,7 +1586,7 @@ private theorem abs_apply_le_norm (v : Fin 2 → ℝ) (i : Fin 2) : |v i| ≤ �
   rwa [Real.norm_eq_abs] at this
 
 private theorem norm_le_one_add_sq (v : Fin 2 → ℝ) : ‖v‖ ≤ 1 + ‖v‖ ^ 2 := by
-  nlinarith [norm_nonneg v, sq_nonneg (‖v‖ - 1)]
+  linarith [norm_nonneg v, sq_nonneg (‖v‖ - 1)]
 
 private theorem exists_abs_sliceMat_le (h : Matrix (Fin 2) (Fin 2) ℝ) (m : Matrix (Fin 3) (Fin 3) ℝ) :
     ∃ C₁ : ℝ, ∀ (v : Fin 2 → ℝ) (i : Fin 2) (b : Fin 3), |sliceMat h m v i b| ≤ C₁ * (1 + ‖v‖ ^ 2) := by
@@ -1641,7 +1632,7 @@ private theorem exists_abs_sliceMat_le (h : Matrix (Fin 2) (Fin 2) ℝ) (m : Mat
     (fun _ _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => by positivity) (Finset.mem_univ i)
 
 private theorem qf_mul_le (A : Matrix (Fin 2) (Fin 2) ℝ) (X : Mat) : qf (A * X) ≤ qf2 A * qf X := by
-  simp only [qf, qf2, Matrix.mul_apply]
+  simp only [qf, qf2]
 
   have hentry : ∀ (i : Fin 2) (b : Fin 3),
       (∑ k : Fin 2, A i k * X k b) ^ 2 ≤ (∑ k : Fin 2, A i k ^ 2) * ∑ k : Fin 2, X k b ^ 2 := fun i b =>
@@ -1660,7 +1651,7 @@ private theorem qf_le_of_det_ne_zero (h : Matrix (Fin 2) (Fin 2) ℝ) (hdet : h.
   have hq : 0 ≤ qf (h * X) := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
   calc qf X = qf (h⁻¹ * (h * X)) := by rw [← hX]
     _ ≤ qf2 h⁻¹ * qf (h * X) := qf_mul_le _ _
-    _ ≤ (qf2 h⁻¹ + 1) * qf (h * X) := by nlinarith
+    _ ≤ (qf2 h⁻¹ + 1) * qf (h * X) := by linarith
 
 private theorem qf_slice0_ge (m : Matrix (Fin 3) (Fin 3) ℝ) (v : Fin 2 → ℝ) :
     rs (m 2) / 2 * (v 0 ^ 2 + v 1 ^ 2) - (rs (m 0) + rs (m 1)) ≤ qf (slice0 m v) := by
@@ -1684,7 +1675,7 @@ private theorem sq_norm_le (v : Fin 2 → ℝ) : ‖v‖ ^ 2 ≤ v 0 ^ 2 + v 1 ^
     refine (pi_norm_le_iff_of_nonneg (Real.sqrt_nonneg _)).mpr fun i => ?_
     rw [Real.norm_eq_abs]
     refine Real.abs_le_sqrt ?_
-    fin_cases i <;> (try simp) <;> nlinarith [sq_nonneg (v 0), sq_nonneg (v 1)]
+    fin_cases i <;> (try simp) <;> linarith [sq_nonneg (v 0), sq_nonneg (v 1)]
   calc ‖v‖ ^ 2 ≤ Real.sqrt (v 0 ^ 2 + v 1 ^ 2) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) h0 2
     _ = v 0 ^ 2 + v 1 ^ 2 := Real.sq_sqrt (by positivity)
 
@@ -1776,7 +1767,7 @@ private theorem hasDerivAt_inner (hχ : Continuous fun v : Fin 2 → ℝ => ψ (
   rw [hfun]
   refine hasDerivAt_integral_pg_line p hχ hχ1 (continuous_sliceMat h M₀) (continuous_sliceMat h M₁) (C₁ := C₁)
     (fun v w => ?_) hδ hc hgrow
-  simp only [ent, Complex.norm_real, Real.norm_eq_abs]
+  simp only [ent, Complex.norm_real]
   exact hC₁ v w.1 w.2
 
 private theorem mul_inner_deriv_eq (p : MvPolynomial (Fin 2 × Fin 3) ℂ) (h : Matrix (Fin 2) (Fin 2) ℝ)
@@ -1872,8 +1863,8 @@ private theorem hasDerivAt_integral_jacquetIntegrand3_line {P : RealArchParam} (
 
     have hev : (fun t' : ℝ => jacquetIntegrand3 D u₃ a₃ a ψ (pg p) (γ t') e) =ᶠ[𝓝 t]
         fun t' : ℝ => godementInner3 ψ (pg p) (Matrix.of e) (M₀ + t' • M₁) * wFactor D u₃ a₃ a e := by
-      filter_upwards [isOpen_compl_singleton.mem_nhds (by simpa using htne : t ∈ ({0} : Set ℝ)ᶜ)] with t' ht'
-      rw [jacquetIntegrand3_eq, hγ t' (by simpa using ht')]
+      filter_upwards [isOpen_compl_singleton.mem_nhds (htne : t ∈ ({0} : Set ℝ)ᶜ)] with t' ht'
+      rw [jacquetIntegrand3_eq, hγ t' (ht')]
     refine (hin.congr_of_eventuallyEq hev).congr_deriv ?_
 
     simp only [hF'_def]
@@ -1984,8 +1975,8 @@ private theorem realMat_pointAt_inv (L G : GL (Fin 3) (InfiniteAdeleRing ℚ)) {
 private theorem continuousOn_pointAt_inv (L G : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
     ContinuousOn (fun t : ℝ => pointAt L G t⁻¹) ({0} : Set ℝ)ᶜ := by
   refine (continuousOn_pointCurve L G).comp continuousOn_inv₀ fun t ht => ?_
-  have ht' : t ≠ 0 := by simpa using ht
-  simpa using inv_ne_zero ht'
+  have ht' : t ≠ 0 := ht
+  exact inv_ne_zero ht'
 
 private theorem hasDerivAt_integral_pointAt {P : RealArchParam} (D : ArchDatumR P) (u₃ : ℂ) (a₃ : ZMod 2) (a : ℝ)
     (ψ : AddChar (InfiniteAdeleRing ℚ) ℂ) (hχ : Continuous fun v : Fin 2 → ℝ => ψ (ofReal (-(v 1))))
@@ -2079,7 +2070,7 @@ private theorem core {G : Type*} [MeasurableSpace G] (μ : Measure G) (T : G →
 
   have hae : ∀ᵐ y : ℝ, y ≠ 0 := by
     rw [ae_iff]
-    simp only [ne_eq, not_not, setOf_eq_eq_singleton, Real.volume_singleton]
+    simp only [not_not, setOf_eq_eq_singleton, Real.volume_singleton]
 
   have hcongr : ∀ k ≤ N, ∀ s : ℂ, (fun y => f k y * weight t u₃ a₃ ē s y) =ᵐ[volume]
       fun y => I k (a * y) * (quasiChar t ē y * ((|y| : ℝ) : ℂ) ^ (s - 1) * ((|y| : ℝ) : ℂ)⁻¹) := by
@@ -2164,7 +2155,7 @@ private theorem volume_setOf_det_eq_zero :
   have hpre : {x : Fin 2 → Fin 2 → ℝ | (Matrix.of x).det = 0} =
       MeasurableEquiv.piFinTwo (fun _ => Fin 2 → ℝ) ⁻¹' S := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, hdet, hS]
+    simp only [Set.mem_setOf_eq, Set.mem_preimage, hdet]
     rfl
   rw [hpre, ← (MeasurableEquiv.piFinTwo (fun _ : Fin 2 => Fin 2 → ℝ)).measurableEmbedding.map_apply,
     (volume_preserving_piFinTwo (fun _ : Fin 2 => Fin 2 → ℝ)).map_eq]
@@ -2240,7 +2231,7 @@ private theorem realMat_iotaGL_diagUnitGL2_mul (z : (InfiniteAdeleRing ℚ)ˣ) (
   congr 1
   rw [StandardKernel.realMat_eq, coe_iotaGL, coe_diagUnitGL2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 private theorem quasiChar_ne_zero (u : ℂ) (b : ZMod 2) {x : ℝ} (hx : x ≠ 0) : quasiChar u b x ≠ 0 := by
   unfold quasiChar
@@ -2267,7 +2258,7 @@ private theorem line_eq (M : Matrix (Fin 3) (Fin 3) ℝ) (t : ℝ) :
   rw [lineM₀, lineM₁, ← Matrix.smul_mul, ← Matrix.add_mul]
   congr 1
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem line_mul_Y (M : Matrix (Fin 3) (Fin 3) ℝ) (hM : M.det ≠ 0) (t : ℝ) :
     (lineM₀ M + t • lineM₁ M) * lineY M = t • lineM₁ M := by

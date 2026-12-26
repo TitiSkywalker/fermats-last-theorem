@@ -1,14 +1,18 @@
-import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Filtration
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.Localization.Submodule
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import P2M.Util
+module
+public import Mathlib.Algebra.Polynomial.Bivariate
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.Filtration
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+public import Mathlib.RingTheory.Localization.Submodule
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_place_eq_of_ord_pos_of_derivative_swapBivar_evalEval_ne_zero
 
 set_option autoImplicit false
@@ -112,7 +116,7 @@ private def swapK : k[X][Y] →+* k[X][Y] :=
   eval₂RingHom (eval₂RingHom (C.comp C) (Polynomial.X : k[X][Y])) (C Polynomial.X)
 
 @[scoped simp] private theorem swapK_CC (c : k) : swapK (CC c : k[X][Y]) = CC c := by simp [swapK, CC]
-@[scoped simp] private theorem swapK_C_C (c : k) : swapK (C (C c) : k[X][Y]) = C (C c) := by simp [swapK]
+@[scoped simp] private theorem swapK_C_C (c : k) : swapK (C (C c) : k[X][Y]) = C (C c) := by simp
 @[scoped simp] private theorem swapK_C_X : swapK (C X : k[X][Y]) = Polynomial.X := by simp [swapK]
 @[scoped simp] private theorem swapK_Y : swapK (Polynomial.X : k[X][Y]) = C X := by simp [swapK]
 
@@ -124,7 +128,7 @@ private theorem evalEval_swapK (f : k[X][Y]) (a b : k) : (swapK f).evalEval b a 
         apply Polynomial.ringHom_ext
         · intro c
           show (swapK (CC c)).evalEval b a = (CC c).evalEval a b
-          rw [swapK_CC]; simp [evalEval]
+          rw [swapK_CC]; simp
         · show (swapK (C X : k[X][Y])).evalEval b a = (C X : k[X][Y]).evalEval a b
           rw [swapK_C_X]; simp [evalEval]
       exact DFunLike.congr_fun hin p
@@ -149,8 +153,8 @@ private lemma ker_evalEvalRingHom' (a b : k) :
   · rintro x hx
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
     rcases hx with rfl | rfl
-    · simp [RingHom.mem_ker]
-    · simp [RingHom.mem_ker]
+    · simp
+    · simp
 
 private theorem exists_taylor (P : k[X][Y]) (a b : k) (hroot : P.evalEval a b = 0) :
     ∃ A B : k[X][Y], P = C (X - C a) * A + (Y - CC b) * B ∧
@@ -206,7 +210,7 @@ private theorem not_dvd_mul_pow (P : k[X][Y]) (hP0 : P ≠ 0) (a b : k) (hroot :
     obtain ⟨P₁, hP₁⟩ := hYP
     apply hder
     rw [hP₁, map_mul, map_sub, swapK_Y, swapK_CC, derivative_mul]
-    simp only [CC, ← C_sub, derivative_C, zero_mul, zero_add]
+    simp only [CC, derivative_C, zero_mul, zero_add]
     simp [evalEval]
 
 variable (P : k[X][Y]) (a b : k)
@@ -334,10 +338,10 @@ private theorem swapK_map_intCast {k : Type*} [Field k] (Φ : Polynomial (Polyno
           = ((Polynomial.mapRingHom (Polynomial.mapRingHom (Int.castRingHom k))).comp ModularCurve.swapBivar).comp C := by
         apply Polynomial.ringHom_ext
         · intro n
-          simp [ModularCurve.swapBivar, ModularCurve.swapInner, swapK]
-        · simp [ModularCurve.swapBivar, ModularCurve.swapInner, swapK]
+          simp [ModularCurve.swapInner, swapK]
+        · simp [ModularCurve.swapInner, swapK]
       exact DFunLike.congr_fun hin p
-    · simp [ModularCurve.swapBivar, swapK]
+    · simp [ModularCurve.swapBivar]
   exact DFunLike.congr_fun key Φ
 
 end SmoothPlanePoint
@@ -449,7 +453,7 @@ private theorem lmap_eval₂ {K K' : Type*} [CommRing K] [CommRing K'] (f : K �
   congr 1
   apply Polynomial.ringHom_ext
   · intro a
-    simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, map_intCast,
+    simp only [RingHom.comp_apply, AlgHom.coe_toRingHom, map_intCast,
       eq_intCast]
   · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
       Polynomial.aeval_X]
@@ -516,7 +520,7 @@ private theorem ψ_map_Φ (data : ModularPolynomialData N) :
     apply Polynomial.ringHom_ext
     · intro a
       simp only [RingHom.comp_apply, Polynomial.coe_mapRingHom, Polynomial.map_C,
-        coe_eval₂RingHom, Polynomial.eval₂_C, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
+        coe_eval₂RingHom, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
         map_intCast, eq_intCast]
     · simp only [RingHom.comp_apply, Polynomial.coe_mapRingHom, Polynomial.map_X,
         coe_eval₂RingHom, Polynomial.eval₂_X, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
@@ -593,7 +597,7 @@ private theorem coe_ψv (s t : k)
     (hvjN : 0 < v.ord (JNel k N - algebraMap k (M k N) t)) (c : k) :
     ψv N v s t hvj hvjN (CC c)
       = (algebraMap k (M k N)).codRestrict _ (fun a => v.algebraMap_mem' a) c := by
-  simp [ψv, CC]
+  simp [ψv]
 
 set_option maxHeartbeats 4000000 in
 @[scoped simp] private theorem ψv_C_X (s t : k)
@@ -610,14 +614,14 @@ set_option maxHeartbeats 4000000 in
   simp [ψv]
 
 @[scoped simp] private theorem evalEval_CC' (s t c : k) : (CC c).evalEval s t = c := by
-  simp [CC, Polynomial.evalEval]
+  simp [CC]
 
 @[scoped simp] private theorem evalEval_C_X' (s t : k) : (C X : Polynomial (Polynomial k)).evalEval s t = s := by
   simp [Polynomial.evalEval]
 
 @[scoped simp] private theorem evalEval_Y' (s t : k) :
     (Polynomial.X (R := Polynomial k)).evalEval s t = t := by
-  simp [Polynomial.evalEval]
+  simp
 
 private def ctr (s t : k)
     (hvj : 0 < v.ord (Jel k N - algebraMap k (M k N) s))
@@ -742,7 +746,7 @@ private theorem ord_pos_of_mem_ctr (s t : k)
       v.mem_of_ord_nonneg (inv_ne_zero hx0) (by rw [v.ord_inv]; omega)
     have hux : IsUnit x := by
       refine isUnit_iff_exists_inv.mpr ⟨⟨(x : M k N)⁻¹, hinv⟩, ?_⟩
-      exact Subtype.ext (by simpa using mul_inv_cancel₀ hx0)
+      exact Subtype.ext (mul_inv_cancel₀ hx0)
     exact (IsLocalRing.mem_maximalIdeal _).mp hmax hux
 
 private theorem ord_algebraMap_eq_zero (c : k) :
@@ -803,8 +807,8 @@ private lemma ker_evalEvalRingHom {k : Type*} [Field k] (a b : k) :
   · rintro x hx
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
     rcases hx with rfl | rfl
-    · simp [RingHom.mem_ker]
-    · simp [RingHom.mem_ker]
+    · simp
+    · simp
 
 private theorem isMaximal_span_residue {k : Type*} [Field k] (P : k[X][Y]) (a b : k)
     (hroot : P.evalEval a b = 0) :

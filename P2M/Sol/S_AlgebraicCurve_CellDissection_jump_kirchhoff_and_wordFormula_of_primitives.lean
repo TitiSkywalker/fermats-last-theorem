@@ -1,15 +1,15 @@
-import Definitions.Def_AlgebraicCurve_CellDissection
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
-import Theorems.Thm_AlgebraicCurve_coeffIn_local_calculus
-import Theorems.Thm_AlgebraicCurve_CellDissection_intervalIntegral_bdryIntegrand_neg_eq_neg_edgeInt
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_CellDissection
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_AlgebraicCurve_coeffIn_local_calculus
+public import Theorems.Thm_AlgebraicCurve_CellDissection_intervalIntegral_bdryIntegrand_neg_eq_neg_edgeInt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CellDissection_jump_kirchhoff_and_wordFormula_of_primitives
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom
@@ -794,12 +794,12 @@ theorem jump_eq_Bvec_sub_Avec {J : 𝒟.ιE → κ → ℂ} (hJ : IsJump 𝒟 Ψ
 
   have hx : Cp.bdry (Cp.R.φs kp.succ) = 𝒟.vert (𝒟.ends j).2 := by
     have := (𝒟.arc_ends (arcOf 𝒟 (j, true)).1 (arcOf 𝒟 (j, true)).2).2
-    rw [side_arcOf] at this; simpa using this
+    rw [side_arcOf] at this; exact this
   have hx' : (𝒟.cell (arcOf 𝒟 (j, false)).1).bdry
       ((𝒟.cell (arcOf 𝒟 (j, false)).1).R.φs (arcOf 𝒟 (j, false)).2.castSucc) =
         𝒟.vert (𝒟.ends j).2 := by
     have := (𝒟.arc_ends (arcOf 𝒟 (j, false)).1 (arcOf 𝒟 (j, false)).2).1
-    rw [side_arcOf] at this; simpa using this
+    rw [side_arcOf] at this; exact this
   have hζ : (𝒟.cell (arcOf 𝒟 (j, false)).1).ζ (Cp.bdry (Cp.R.φs kp.succ)) =
       (𝒟.cell (arcOf 𝒟 (j, false)).1).R.loop
         ((𝒟.cell (arcOf 𝒟 (j, false)).1).R.φs (arcOf 𝒟 (j, false)).2.castSucc) := by
@@ -824,7 +824,7 @@ theorem gvec_eq_of_link {J : 𝒟.ιE → κ → ℂ} (hJ : IsJump 𝒟 Ψ J) {�
       Cp.bdry s = 𝒟.vert v := by
     have he := 𝒟.arc_ends (arcOf 𝒟 (g, true)).1 (arcOf 𝒟 (g, true)).2
     rw [side_arcOf] at he
-    simp only [if_true] at he
+    simp only at he
     rcases hv with rfl | rfl
     · exact ⟨_, left_mem_Icc.2 (arc_lt Cp.R kp).le, he.1⟩
     · exact ⟨_, right_mem_Icc.2 (arc_lt Cp.R kp).le, he.2⟩
@@ -1292,7 +1292,7 @@ theorem solution
       refine ⟨fun l => if hl : l ∈ (𝒯 ∪ 𝒯s)ᶜ then c ⟨l, hl⟩ else 0, ?_⟩
       rw [← hc, ← Finset.sum_coe_sort ((𝒯 ∪ 𝒯s)ᶜ)]
       refine Finset.sum_congr rfl fun l _ => ?_
-      simp only [dif_pos l.2, Int.cast_smul_eq_zsmul, CellPeriods.zv, Subtype.coe_eta]
+      simp only [dif_pos l.2, Int.cast_smul_eq_zsmul, CellPeriods.zv]
       rfl
     · refine ⟨0, ?_⟩
       have hf := hZ' J hkir f

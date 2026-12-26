@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Theorems.Thm_AutomorphicForm_GL2Real_setIntegral_image_ellipticCoords_eq_integral_jacobian_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Theorems.Thm_AutomorphicForm_GL2Real_setIntegral_image_ellipticCoords_eq_integral_jacobian_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_contDiff_integral_ellipticTransform_entrySlice_mul_chebyshevU
 
 set_option autoImplicit false
@@ -63,7 +68,7 @@ lemma coe_conj (x y : ℝ) (hy : 0 < y) (r θ : ℝ) (hr : 0 < r) :
   have hy0 : y ≠ 0 := hy.ne'
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, eent] <;> field_simp <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
 
 lemma entrySlice_conj {P : Type*} (Φ : (Fin 2 → Fin 2 → ℝ) × P → ℂ) (p : P)
     (x y : ℝ) (hy : 0 < y) (r θ : ℝ) (hr : 0 < r) :
@@ -152,18 +157,18 @@ lemma ell_conseq {Φ : (Fin 2 → Fin 2 → ℝ) × P → ℂ} {B : ℝ} (hBpos 
   have hrs : 0 < r * |Real.sin θ| := lt_trans hc hcr
   have hy1 : c / B < y := by
     rw [div_lt_iff₀ hBpos]
-    nlinarith
+    linarith
   have hsum : x ^ 2 + y ^ 2 < B * y / c := by
     have : x ^ 2 + y ^ 2 ≤ B * y / (r * |Real.sin θ|) := by
       rw [le_div_iff₀ hrs]
-      nlinarith
+      linarith
     refine lt_of_le_of_lt this ?_
     apply div_lt_div_of_pos_left (by positivity) hc hcr
   have hy2 : y < B / c := by
-    have hy2' : y ^ 2 < B * y / c := lt_of_le_of_lt (by nlinarith [sq_nonneg x]) hsum
+    have hy2' : y ^ 2 < B * y / c := lt_of_le_of_lt (by linarith [sq_nonneg x]) hsum
     have : y * y < (B / c) * y := by
       have e : B * y / c = (B / c) * y := by ring
-      nlinarith [e]
+      linarith [e]
     exact lt_of_mul_lt_mul_right this hy.le
   have hx : |x| < B / c := by
     have hx2 : x ^ 2 < (B / c) ^ 2 := by
@@ -171,7 +176,7 @@ lemma ell_conseq {Φ : (Fin 2 → Fin 2 → ℝ) × P → ℂ} {B : ℝ} (hBpos 
         have e : (B / c) ^ 2 = (B / c) * (B / c) := by ring
         rw [e, show B * y / c = (B / c) * y by ring]
         exact mul_lt_mul_of_pos_left hy2 (by positivity)
-      nlinarith [sq_nonneg y]
+      linarith [sq_nonneg y]
     have hBc : 0 ≤ B / c := by positivity
     calc |x| = Real.sqrt (x ^ 2) := (Real.sqrt_sq_eq_abs x).symm
       _ < Real.sqrt ((B / c) ^ 2) := Real.sqrt_lt_sqrt (sq_nonneg _) hx2
@@ -515,7 +520,7 @@ lemma norm_le_of_gk_ne_zero (Φ : (Fin 2 → Fin 2 → ℝ) × P → ℂ) {B : �
   have h01 := hent 0 1
   have h10 := hent 1 0
   have h11 := hent 1 1
-  simp only [toMat, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, Matrix.cons_val_zero,
+  simp only [toMat, Prod.smul_fst, smul_eq_mul, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_fin_one] at h00 h01 h10 h11
   rw [Prod.norm_def, Prod.norm_def, Prod.norm_def]
   simp only [Real.norm_eq_abs]
@@ -565,7 +570,7 @@ lemma jac_smul_gk_Ψc (Φ : (Fin 2 → Fin 2 → ℝ) × P → ℂ) (j : ℕ) (q
   have hmat : toMat ((q.1 / v.1.1) • Ψc v) = eent q.1 v.1.2 v.2.1 v.2.2 := by
     funext i j
     fin_cases i <;> fin_cases j <;>
-      simp [toMat, Ψc, eent] <;> field_simp
+      simp [toMat, Ψc] <;> field_simp
   unfold gk scal
   rw [hsq, htr, hdt, hmat, Complex.real_smul]
   have hρC : ((v.1.1 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hρ0

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroupGenerator
-import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroupGenerator
+public import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_iInf_addVal_smul_sub_eq_sum_ramificationDepth_of_adjoin_singleton_eq_top
 
 set_option autoImplicit false

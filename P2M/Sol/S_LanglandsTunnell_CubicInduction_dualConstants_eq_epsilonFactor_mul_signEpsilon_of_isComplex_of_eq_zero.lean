@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_ArchEpsilon
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_dualConstants_eq_epsilonFactor_mul_signEpsilon_of_isComplex_of_eq_zero
 
 set_option autoImplicit false
@@ -106,7 +111,7 @@ theorem solution
   have hL :
       ((RealArchParam.principal (uC wC hC) 0 (uC wC hC) 1).twist t (e : ZMod 2)).epsilonFactor =
         Complex.I := by
-    simp only [RealArchParam.twist, RealArchParam.epsilonFactor_principal, zero_add]
+    simp only [RealArchParam.twist, zero_add]
     exact CubicPlaceProducts.signEpsilon_mul_signEpsilon_one_add _
   rw [hL, h1, h2, h3]
   ring

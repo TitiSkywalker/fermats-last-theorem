@@ -1,15 +1,17 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_finiteDimensional_span_rightTranslate_of_mem_iSup_archTypeSubmoduleAt
-import Theorems.Thm_AutomorphicForm_exists_continuous_forall_typeSubmodule_le_iSup_and_range_eq_span_translates
-import Theorems.Thm_AutomorphicForm_su2Derivs_stable_and_hasDerivAt_and_exists_sum_hasCircleWeightAt_of_finiteDimensional
-import Theorems.Thm_AutomorphicForm_isCompact_rowIsometrySubgroup_detOne
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_finiteDimensional_span_rightTranslate_of_mem_iSup_archTypeSubmoduleAt
+public import Theorems.Thm_AutomorphicForm_exists_continuous_forall_typeSubmodule_le_iSup_and_range_eq_span_translates
+public import Theorems.Thm_AutomorphicForm_su2Derivs_stable_and_hasDerivAt_and_exists_sum_hasCircleWeightAt_of_finiteDimensional
+public import Theorems.Thm_AutomorphicForm_isCompact_rowIsometrySubgroup_detOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_exists_forall_eq_sum_hasCircleWeightAt_mem_span_rightTranslate_of_mem_archCutSubmodule_of_isArchSmoothAtComplex
@@ -111,7 +113,7 @@ theorem archComplexLiftAt_mul_archComplexGLAt {e : Fin 2 → Fin 2 → ℂ}
   rw [archComplexLiftAt_of_det_ne_zero hw h, archComplexLiftAt_of_det_ne_zero hw h', ← map_mul]
   congr 1
   ext i j
-  simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 theorem contDiff_of_symm_mul_const_complex (A : Matrix (Fin 2) (Fin 2) ℂ) :
     ContDiff ℝ (⊤ : ℕ∞) fun e : Fin 2 → Fin 2 → ℂ => (Matrix.of.symm (Matrix.of e * A) : Fin 2 → Fin 2 → ℂ) := by
@@ -205,7 +207,7 @@ theorem exp_I_ne_one : Complex.exp Complex.I ≠ 1 := by
   intro h
   obtain ⟨n, hn⟩ := Complex.exp_eq_one_iff.1 h
   have him := congrArg Complex.im hn
-  simp only [Complex.I_im, Complex.mul_im, Complex.mul_re, Complex.intCast_re, Complex.intCast_im, Complex.I_re,
+  simp only [Complex.I_im, Complex.mul_im, Complex.mul_re, Complex.intCast_re, Complex.I_re,
     Complex.ofReal_re, Complex.ofReal_im, Complex.re_ofNat, Complex.im_ofNat, mul_zero, zero_mul, sub_zero,
     add_zero, mul_one, zero_add] at him
   have hpos : (0 : ℝ) < (n : ℝ) := by nlinarith [Real.pi_pos]
@@ -242,13 +244,13 @@ theorem mulVec_family_eq_sum {r n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (u : F
     (fun j => A.mulVec (u j)) = ∑ ab : Fin n × Fin n, A ab.1 ab.2 • (fun j a' => if a' = ab.1 then u j ab.2 else 0) := by
   funext j a'
   rw [Finset.sum_apply, Finset.sum_apply]
-  simp only [Matrix.mulVec, dotProduct, Pi.smul_apply, smul_eq_mul, mul_ite, mul_zero]
+  simp only [Matrix.mulVec, Pi.smul_apply, smul_eq_mul, mul_ite, mul_zero]
   rw [← Finset.sum_filter, show (Finset.univ.filter fun ab : Fin n × Fin n => a' = ab.1) =
     (Finset.univ : Finset (Fin n)).map ⟨fun b => (a', b), fun b b' h => by simpa using h⟩ from ?_]
   · rw [Finset.sum_map]
     rfl
   · ext ⟨a, b⟩
-    simp [eq_comm]
+    simp
 
 theorem exists_finset_weights (m₀ : ℕ) (ρs : Fin m₀ → ArchRepAt F w) :
     ∃ Λ : Finset ℤ, ∀ f : AdelicGL2 (𝓞 F) F → ℂ, Continuous f → f ∈ ⨆ i, archTypeSubmoduleAt F w (ρs i) →

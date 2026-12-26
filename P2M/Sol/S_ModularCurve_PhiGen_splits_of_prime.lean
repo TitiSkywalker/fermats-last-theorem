@@ -1,16 +1,14 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eq_of_prime
-import Theorems.Thm_ModularCurve_PhiGen_exists_phiGenDescends
-import Theorems.Thm_ModularCurve_PhiGen_PhiGenDescends_intCoeffs
-import Theorems.Thm_ModularCurve_PhiGen_mem_adjoin_jq_of_phiGenDescends
-import Theorems.Thm_ModularCurve_PhiGen_exists_modularPolynomialData_coeff_eq
-import Theorems.Thm_ModularCurve_PhiGen_splits_of_coeff_evalAtJ_eq
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_coeffMap_qExpand
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eq_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PhiGen_splits_of_prime
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -170,7 +168,7 @@ private theorem ModularCurve.PhiGen.splits_of_prime {K : Type*} [Field K] [Algeb
   rw [map_coeffMap_phiProd, hσu, Polynomial.map_map] at h
   convert h using 2 <;> try rfl
   refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-  simp only [RingHom.comp_apply, evalAtJ_X]
+  simp only [RingHom.comp_apply]
   rw [coeffMap_coeffEmb_algHom]
 
 p2m_open "ModularCurve~coeffEmb_qExpand" in open _root_.P2MW.S_ModularCurve_PhiGen_splits_of_prime.ModularCurve _root_.ModularCurve.PhiGen _root_.P2MW.S_ModularCurve_PhiGen_splits_of_prime.ModularCurve.PhiGen in

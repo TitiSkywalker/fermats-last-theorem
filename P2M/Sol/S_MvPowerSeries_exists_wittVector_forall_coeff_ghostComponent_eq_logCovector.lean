@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_WittVector_exists_forall_ghostComponent_eq_of_sub_frobeniusLift_mem
-import Theorems.Thm_MvPowerSeries_expand_sub_pow_mem_span_natCast
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WittVector_exists_forall_ghostComponent_eq_of_sub_frobeniusLift_mem
+public import Theorems.Thm_MvPowerSeries_expand_sub_pow_mem_span_natCast
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_exists_wittVector_forall_coeff_ghostComponent_eq_logCovector
 
 set_option autoImplicit false

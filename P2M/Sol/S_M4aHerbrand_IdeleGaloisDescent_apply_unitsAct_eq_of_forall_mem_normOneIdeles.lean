@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_IdeleGaloisDescent_apply_unitsAct_eq_of_forall_mem_normOneIdeles
 attribute [-simp] LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero
 
@@ -80,7 +85,7 @@ theorem distribHaarChar_unitsMap_act (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L
     rw [hmap]
     congr 1
     ext a
-    simp only [Set.mem_preimage, Set.mem_image]
+    simp only [Set.mem_preimage]
     constructor
     · rintro ⟨b, hb, rfl⟩
       rwa [θ.symm_apply_apply]
@@ -126,7 +131,7 @@ theorem cobd_mul (θ : MulAut (AdeleRing (𝓞 L) L)ˣ) (ξ : (AdeleRing (𝓞 L
     cobd L θ ξ (a * b) = cobd L θ ξ a * cobd L θ ξ b := by
   unfold cobd
   rw [map_mul, map_mul, map_mul, mul_inv]
-  simp only [mul_assoc, mul_left_comm, mul_comm]
+  simp only [mul_assoc, mul_left_comm]
 
 theorem cobd_pow (θ : MulAut (AdeleRing (𝓞 L) L)ˣ) (ξ : (AdeleRing (𝓞 L) L)ˣ →* M)
     (a : (AdeleRing (𝓞 L) L)ˣ) (k : ℕ) :
@@ -149,7 +154,7 @@ theorem prod_range_cobd (θ : MulAut (AdeleRing (𝓞 L) L)ˣ) (ξ : (AdeleRing 
 
       have : ξ ((θ ^ k) z) * (ξ z)⁻¹ * (ξ (θ ((θ ^ k) z)) * (ξ ((θ ^ k) z))⁻¹) =
           ξ (θ ((θ ^ k) z)) * (ξ z)⁻¹ * (ξ ((θ ^ k) z) * (ξ ((θ ^ k) z))⁻¹) := by
-        simp only [mul_assoc, mul_left_comm, mul_comm]
+        simp only [mul_assoc, mul_left_comm]
       rw [this, mul_inv_cancel, mul_one]
 
 variable (K : Type) [Field K] [NumberField K] [Algebra K L]

@@ -1,9 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_polynomial_forall_integral_diagUnitGL2_mul_eq_of_forall_setIntegral_diagUnitGL2_mul_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_polynomial_forall_integral_diagUnitGL2_mul_eq_of_forall_setIntegral_diagUnitGL2_mul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_polynomial_forall_localZeta31_iotaGL_eq_of_forall_setIntegral_iotaGL_diagUnitGL2_mul_eq_zero
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -28,26 +31,26 @@ theorem iotaGL_mul_lowerUnipotent21_mul_upperUnipotent3 (a : Aˣ) (x y : A) :
     (iotaGL (diagUnitGL2 a) : GL (Fin 3) A) * lowerUnipotent21 x * upperUnipotent3 0 0 y =
       upperUnipotent3 0 (x * y) ((a : A) * y) * (iotaGL (diagUnitGL2 a) * lowerUnipotent21 x) := by
   refine Units.ext ?_
-  simp only [Units.val_mul, coe_iotaGL, coe_diagUnitGL2, lowerUnipotent21_coe, upperUnipotent3_coe]
+  simp only [Units.val_mul, coe_iotaGL, coe_diagUnitGL2, lowerUnipotent21_coe]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem upperUnipotent3_zero : (upperUnipotent3 0 0 0 : GL (Fin 3) A) = 1 := by
   refine Units.ext ?_
-  simp only [upperUnipotent3_coe, Units.val_one]
+  simp only [Units.val_one]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
 theorem lowerUnipotent21_zero : (lowerUnipotent21 0 : GL (Fin 3) A) = 1 := by
   refine Units.ext ?_
-  simp only [lowerUnipotent21_coe, Units.val_one]
+  simp only [Units.val_one]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
 theorem lowerUnipotent21_add (x y : A) :
     (lowerUnipotent21 (x + y) : GL (Fin 3) A) = lowerUnipotent21 x * lowerUnipotent21 y := by
   refine Units.ext ?_
-  simp only [lowerUnipotent21_coe, Units.val_mul]
+  simp only [Units.val_mul]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
@@ -378,7 +381,7 @@ theorem avg_apply_eq_sum (ν : Measure (v.adicCompletion K)) [ν.IsAddHaarMeasur
       show transl K v W h x g = f g
       rw [show transl K v W h x = f from hx]
     rw [setIntegral_congr_fun (measurableSet_piece hW h m f) hcongr, setIntegral_const, measureReal_def]
-    simp [Complex.real_smul]
+    simp
   · intro f hf
     have hcongr : Set.EqOn (fun _ => f g) (fun x => transl K v W h x g) (piece W h m f) := by
       rintro x ⟨_, hx⟩

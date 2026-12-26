@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isFinite_to_proj_of_completeOrthogonalIdempotents
 
 universe u
@@ -211,7 +217,7 @@ lemma chart_ne {k j : ι'} (hjk : j ≠ k) {d : ℕ} (hd : 0 < d) (t : A j) (ht 
   have hz := Set.mem_range_self (f := ⇑(pullback.fst (incl A σ 𝒜 k)
     (Proj.awayι (grading A σ 𝒜) (Pi.single j t) (single_mem_grading A σ 𝒜 j ht) hd))) z
   rw [IsOpenImmersion.range_pullbackFst, Proj.opensRange_awayι] at hz
-  dsimp only [incl] at hz
+  dsimp only at hz
   rw [Proj.map_preimage_basicOpen] at hz
   simp [Pi.single_eq_of_ne (Ne.symm hjk)] at hz
 
@@ -249,7 +255,7 @@ lemma eq_of_incl_eq {k l : ι'} (q : Proj (𝒜 k)) (q' : Proj (𝒜 l))
   rw [Proj.mem_basicOpen] at h1
   apply h1
   rw [← Finset.univ_sum_single (1 : Π i, A i)]
-  exact sum_mem fun j _ => by simpa using hmem j
+  exact sum_mem fun j _ => hmem j
 
 end PiGradedAux
 p2m_reactivate "P2MW.S_AlgebraicGeometry_exists_isFinite_to_proj_of_completeOrthogonalIdempotents.PiGradedAux"

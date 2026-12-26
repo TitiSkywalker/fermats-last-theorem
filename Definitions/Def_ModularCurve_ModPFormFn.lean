@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PlaceWidth
-import Definitions.Def_ModularCurve_QExpansionDiff
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PlaceWidth
+public import Definitions.Def_ModularCurve_QExpansionDiff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 noncomputable section

@@ -1,21 +1,25 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_laws_and_torus_ode_of_archWeightChar_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_eq_zero_of_det_neg_of_discrete_of_archWeightChar_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_discrete_profile_solves_whittaker_ode
-import Theorems.Thm_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_laws_and_torus_ode_of_archWeightChar_of_isCasimirEigen
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_eq_zero_of_det_neg_of_discrete_of_archWeightChar_of_isCasimirEigen
+public import Theorems.Thm_LanglandsTunnell_discrete_profile_solves_whittaker_ode
+public import Theorems.Thm_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_archDatumR_W_diagOne_eq_mul_exp_and_eq_zero_of_discrete
 
 set_option autoImplicit false
@@ -85,7 +89,7 @@ theorem solution
     intro τ hτ
     refine LanglandsTunnell.Converse.ArchDatumR.W_eq_zero_of_det_neg_of_discrete_of_archWeightChar_of_isCasimirEigen
       u k hk D k₀ (by rw [hk₀]) hDW hDE _ ?_
-    simp [ArchR.diagOne, Matrix.det_fin_two_of, hτ]
+    simp [ArchR.diagOne, hτ]
 
   have hν : ((k : ℂ) / 2) ^ 2 = 1 / 4 - (RealArchParam.discrete u k hk).laplaceEigenvalue := by
     simp [RealArchParam.laplaceEigenvalue]; ring
@@ -102,7 +106,7 @@ theorem solution
     have hmat : ArchR.diagOne t = Real.sqrt t • !![1 * Real.sqrt t, 0; 0, (Real.sqrt t)⁻¹] := by
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp [ArchR.diagOne, Matrix.smul_apply, Real.mul_self_sqrt ht.le, hs.ne']
+        simp [ArchR.diagOne, Real.mul_self_sqrt ht.le, hs.ne']
     have hdet : (!![1 * Real.sqrt t, 0; 0, (Real.sqrt t)⁻¹] : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
       rw [Matrix.det_fin_two_of]; simp [hs.ne']
     have hf₀t : f₀ t = D.W !![1 * Real.sqrt t, 0; 0, (Real.sqrt t)⁻¹] := by
@@ -150,7 +154,7 @@ theorem solution
           mul_le_mul_of_nonneg_left hexp (by positivity)
       _ = 2 * y ^ (1 / 2 + (k : ℝ) / 2) := by rw [mul_one, ← Real.rpow_add hy0]
   have hφ1 : φ 1 ≠ 0 := by
-    simp only [hφ, Real.one_rpow, one_mul, mul_one, ne_eq, Complex.ofReal_eq_zero]
+    simp only [hφ, Real.one_rpow, one_mul, ne_eq, Complex.ofReal_eq_zero]
     positivity
 
   obtain ⟨c₁, c₂, hc, hdep⟩ := LanglandsTunnell.linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam

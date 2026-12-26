@@ -1,8 +1,12 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Y
-import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Z
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Y
+public import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Z
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_bc_awayIsPushoutAll
 
 set_option autoImplicit false

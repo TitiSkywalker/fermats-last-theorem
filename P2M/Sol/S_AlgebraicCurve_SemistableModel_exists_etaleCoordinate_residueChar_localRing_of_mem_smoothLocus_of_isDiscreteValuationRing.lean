@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_SemistableModel_exists_maximalIdeal_stalk_eq_span_pair_of_mem_smoothLocus_of_isDiscreteValuationRing
-import Theorems.Thm_RingHom_formallySmooth_and_formallyUnramified_eval2RingHom_of_maximalIdeal_eq_span_pair
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_SemistableModel_exists_maximalIdeal_stalk_eq_span_pair_of_mem_smoothLocus_of_isDiscreteValuationRing
+public import Theorems.Thm_RingHom_formallySmooth_and_formallyUnramified_eval2RingHom_of_maximalIdeal_eq_span_pair
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemistableModel_exists_etaleCoordinate_residueChar_localRing_of_mem_smoothLocus_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -98,7 +103,7 @@ theorem solution
   have hφTC : ∀ a : A, φT (Polynomial.C a) = e (c a) := by
     intro a; show e (ψ (Polynomial.C a)) = e (c a); rw [hψ]; simp [Polynomial.eval₂RingHom]
   have hφTX : φT Polynomial.X = e t := by
-    show e (ψ Polynomial.X) = e t; rw [hψ]; simp [Polynomial.eval₂RingHom]
+    show e (ψ Polynomial.X) = e t; rw [hψ]; simp
   have hχe : ∀ s : O, χ (e s) = ιe.symm (IsLocalRing.residue O s) := by
     intro s; show ιe.symm (IsLocalRing.residue O (e.symm (e s))) = _; rw [RingEquiv.symm_apply_apply]
 
@@ -150,7 +155,7 @@ theorem solution
     rw [hmaxS, hm, Ideal.map_span, hφTC, hφTX]
     congr 1
     ext y
-    simp only [Set.mem_image, Set.mem_insert_iff, Set.mem_singleton_iff]
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
     constructor
     · rintro ⟨z, (rfl | rfl), rfl⟩
       · exact Or.inl rfl

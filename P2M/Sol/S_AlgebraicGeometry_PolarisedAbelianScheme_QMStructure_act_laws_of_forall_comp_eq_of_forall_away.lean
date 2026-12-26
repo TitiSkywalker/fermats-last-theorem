@@ -1,5 +1,10 @@
-import Definitions.Def_CerednikDrinfeld_QMStructureOnPolarised
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMStructureOnPolarised
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_QMStructure_act_laws_of_forall_comp_eq_of_forall_away
 
 set_option autoImplicit false
@@ -53,7 +58,7 @@ theorem tangentScale_tangentBase {S : Type} [CommRing S] (k : Type) [Field k] (s
   show Spec.map _ ≫ Spec.map _ = Spec.map _
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 2
-  ext s <;> simp [TrivSqZeroExt.algebraMap_eq_inl, TrivSqZeroExt.map]
+  ext s <;> simp [TrivSqZeroExt.algebraMap_eq_inl]
 
 end C7LAWS
 

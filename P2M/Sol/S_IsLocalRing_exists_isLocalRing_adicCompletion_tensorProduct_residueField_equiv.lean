@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_exists_adicCompletion_ringHom_finite_of_moduleFinite
-import Theorems.Thm_IsLocalRing_exists_isLocalRing_adicCompletion_isAdicComplete_map_maximalIdeal_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_exists_adicCompletion_ringHom_finite_of_moduleFinite
+public import Theorems.Thm_IsLocalRing_exists_isLocalRing_adicCompletion_isAdicComplete_map_maximalIdeal_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_isLocalRing_adicCompletion_tensorProduct_residueField_equiv
 
 set_option autoImplicit false

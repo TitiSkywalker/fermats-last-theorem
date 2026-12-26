@@ -1,19 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_ModularCurve_exists_point_tateLaurent_nsmul_eq_toricPoint_of_isPrimitiveRoot
-import Theorems.Thm_ModularCurve_c4_mul_toricPoint_fst_div_c6_mem_qExpFunctionFieldC_gamma1
-import Theorems.Thm_WeierstrassCurve_exists_algEquiv_map_eq_of_addOrderOf_eq_of_transcendental_j
-import Theorems.Thm_ModularCurve_finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index
-import Theorems.Thm_AddCommGroup_natCard_torsionOrbit_gammaH_eq_index
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_ModularCurve_j_tateLaurent
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_ModularCurve_exists_point_tateLaurent_nsmul_eq_toricPoint_of_isPrimitiveRoot
+public import Theorems.Thm_ModularCurve_c4_mul_toricPoint_fst_div_c6_mem_qExpFunctionFieldC_gamma1
+public import Theorems.Thm_WeierstrassCurve_exists_algEquiv_map_eq_of_addOrderOf_eq_of_transcendental_j
+public import Theorems.Thm_ModularCurve_finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index
+public import Theorems.Thm_AddCommGroup_natCard_torsionOrbit_gammaH_eq_index
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algHom_qExpFunctionFieldC_gamma1_comp_eq_of_map_eq_or_eq_neg
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler
 attribute [-instance] AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
@@ -339,7 +340,7 @@ theorem orbb_eq_orbb_iff {P Q : Pt} (hP : M • P = 0) (hQ : M • Q = 0) :
 theorem image_orbb {B : Type*} [AddCommGroup B] (m : Pt →+ B) (P : Pt) :
     m '' orbb M P = orbb M (m P) := by
   ext W
-  simp only [Set.mem_image, Set.mem_setOf_eq]
+  simp only [Set.mem_image]
   constructor
   · rintro ⟨T, ⟨u, hu, rfl⟩, rfl⟩
     exact ⟨u, hu, by rw [map_nsmul]⟩
@@ -416,7 +417,7 @@ theorem tateLaurent_a₃ (K : Type*) [CommRing K] : (tateLaurent K).a₃ = 0 := 
 
 theorem T_mem_Gamma1 (M : ℕ) : ModularGroup.T ∈ CongruenceSubgroup.Gamma1 M := by
   rw [CongruenceSubgroup.Gamma1_mem]
-  simp [ModularGroup.T]
+  simp
 
 theorem Gamma1_one_eq_top : CongruenceSubgroup.Gamma1 1 = ⊤ := by
   refine eq_top_iff.2 fun A _ => ?_
@@ -708,7 +709,7 @@ theorem main :
   have hTb₂ : TL.b₂ = 1 := by
     simp only [WeierstrassCurve.b₂, hTa₁, hTa₂]; ring
   have hTb₄ : TL.b₄ = 2 * TL.a₄ := by
-    simp only [WeierstrassCurve.b₄, hTa₁, hTa₃]; ring
+    simp only [WeierstrassCurve.b₄, hTa₃]; ring
   have hTa₄ : TL.a₄ = algebraMap F L T.a₄ := by
     change (T.map (algebraMap F L)).a₄ = _
     rw [WeierstrassCurve.map_a₄]
@@ -901,7 +902,7 @@ theorem main :
     have hσψ : ((σ : Ω →ₐ[k] Ω).restrictScalars K).comp ψ₀ = ψ₀ := (hstabψ σ).1 hσ
     have hσx₀ : σ x₀ = x₀ := by
       have := congrArg (fun φ : Fb →ₐ[K] Ω => φ w) hσψ
-      simp only [AlgHom.comp_apply, AlgHom.restrictScalars_apply] at this
+      simp only [AlgHom.comp_apply] at this
       rw [hψ₀w] at this
       exact this
     rw [hP₀xy, Point.map_some]

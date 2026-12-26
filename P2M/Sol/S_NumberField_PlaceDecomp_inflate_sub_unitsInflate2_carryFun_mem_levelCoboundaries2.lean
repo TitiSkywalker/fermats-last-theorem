@@ -1,29 +1,25 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_LocalInvariant
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Theorems.Thm_NumberField_PlaceDecomp_map_eq_map_of_isLocalFundamentalClass_of_ringEquiv_adicCompletion
-import Theorems.Thm_NumberField_PlaceDecomp_mem_adicCompletionIntegers_iff_norm_le_one_and_natCast_mem_asIdeal_of_ringEquiv
-import Theorems.Thm_IntermediateField_apply_algebraMap_eq_and_norm_apply_eq_of_ringEquiv_of_padic
-import Theorems.Thm_ExtCitation_LocalLevel_existsUnique_isLocalFundamentalClass
-import Theorems.Thm_ExtCitation_LocalLevel_isSolvable_of_faithfulSMul_of_padic
-import Theorems.Thm_ExtCitation_LocalLevel_finrank_eq_natCard_mul_finrank_of_forall_mem_iff_smul_eq
-import Theorems.Thm_ExtCitation_LocalLevel_map_eq_natCard_smul_of_isLocalFundamentalClass
-import Theorems.Thm_ExtCitation_LocalLevel_isLocalFundamentalClass_of_pin
-import Theorems.Thm_PadicAlgCl_finrank_adjoin_rootsOfUnity_eq_and_forall_norm_eq_zpow
-import Theorems.Thm_PadicAlgCl_exists_apply_eq_pow_pow_of_pow_eq_one_of_not_dvd
-import Theorems.Thm_PadicAlgCl_exists_algEquiv_apply_eq_pow_of_pow_eq_one
-import Theorems.Thm_groupCohomology_infNatTrans_app_H2pi_carryFun_eq_card_nsmul
-import Theorems.Thm_ExtCitation_LocalLevel_isZero_groupCohomology_one_res_units
-import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
-import Theorems.Thm_ExtCitation_LocalLevel_exists_ramification_inertia_Rw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_LocalInvariant
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Theorems.Thm_NumberField_PlaceDecomp_map_eq_map_of_isLocalFundamentalClass_of_ringEquiv_adicCompletion
+public import Theorems.Thm_IntermediateField_apply_algebraMap_eq_and_norm_apply_eq_of_ringEquiv_of_padic
+public import Theorems.Thm_ExtCitation_LocalLevel_isSolvable_of_faithfulSMul_of_padic
+public import Theorems.Thm_ExtCitation_LocalLevel_map_eq_natCard_smul_of_isLocalFundamentalClass
+public import Theorems.Thm_PadicAlgCl_finrank_adjoin_rootsOfUnity_eq_and_forall_norm_eq_zpow
+public import Theorems.Thm_PadicAlgCl_exists_apply_eq_pow_pow_of_pow_eq_one_of_not_dvd
+public import Theorems.Thm_PadicAlgCl_exists_algEquiv_apply_eq_pow_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_PlaceDecomp_inflate_sub_unitsInflate2_carryFun_mem_levelCoboundaries2
 attribute [-instance] ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
 attribute [-simp] IsLocalRing.principalUnits_zero
@@ -239,7 +235,7 @@ theorem ed_isLocalFundamentalClass_L0 (q : Nat.Primes) [Fact ((q : ℕ)).Prime] 
     rw [show ((q : ℕ) : PadicAlgCl q) = ((q : ℕ) : ℚ_[q]) from by push_cast; rfl, PadicAlgCl.norm_extends, Padic.norm_p]
   have hπ₀' : ((π₀ : L0 q p) : PadicAlgCl q) = ((q : ℕ) : PadicAlgCl q) := by rw [hπ₀, map_natCast]
   have hsubmax : ∀ a b : PadicAlgCl q, ‖a - b‖ ≤ max ‖a‖ ‖b‖ := fun a b => by
-    simpa [sub_eq_add_neg, norm_neg] using IsUltrametricDist.norm_add_le_max a (-b)
+    simpa [sub_eq_add_neg] using IsUltrametricDist.norm_add_le_max a (-b)
 
   have hiso : ∀ x : L0 q p, ‖((φ x : L0 q p) : PadicAlgCl q)‖ = ‖(x : PadicAlgCl q)‖ :=
     (IntermediateField.apply_algebraMap_eq_and_norm_apply_eq_of_ringEquiv_of_padic q (L0 q p) (L0 q p) φ.toRingEquiv).2
@@ -481,7 +477,7 @@ lemma unitsInflate₂_d₁₂ (b : (L ≃ₐ[ℚ_[q]] L) → Additive (L)ˣ) :
       (Additive.ofMul (σ • Additive.toMul (unitsInflate₁ L b τ)) - unitsInflate₁ L b (σ * τ) +
         unitsInflate₁ L b σ : Additive (PadicAlgCl q)ˣ)
   simp only [map_mul, toMul_sub, toMul_add, toMul_ofMul, ofMul_mul, unitsInflate₁_apply,
-    div_eq_mul_inv, map_inv, ofMul_inv, RingHom.toMonoidHom_eq_coe]
+    div_eq_mul_inv, ofMul_inv, RingHom.toMonoidHom_eq_coe]
   congr 3
   apply Units.ext
   rw [Units.coe_map, AlgEquiv.smul_units_def, AlgEquiv.smul_units_def, Units.coe_map, Units.coe_map,
@@ -730,7 +726,7 @@ theorem stageC (q : Nat.Primes) [Fact ((q : ℕ)).Prime] (p : ℕ) [Fact p.Prime
     have e₂ := congrArg (fun f => (ConcreteCategory.hom f) x₂) (H2π_comp_map (A := Rep.ofMulDistribMulAction G (↥L₂)ˣ) r₂ ι₂)
     have e₀ := congrArg (fun f => (ConcreteCategory.hom f) ⟨carryFun φ hs hfin (A := Rep.ofAlgebraAutOnUnits ℚ_[q] (L0 q p)) (Additive.ofMul α), hc⟩)
       (H2π_comp_map (A := Rep.ofAlgebraAutOnUnits ℚ_[q] ↥(L0 q p)) r₀ ι₀)
-    simp only [ConcreteCategory.comp_apply] at e₂ e₀
+    simp only at e₂ e₀
     exact e₂.symm.trans (key.trans e₀)
 
   have hq2 : 2 ≤ (q : ℕ) := (Fact.out : ((q : ℕ)).Prime).two_le
@@ -1120,7 +1116,7 @@ theorem stageA {p : ℕ} [Fact p.Prime] (q : Nat.Primes) [Fact ((q : ℕ)).Prime
       have := groupCohomology.map_id_comp θ₂ ΦU 2
       rw [hcomp, groupCohomology.map_id] at this
       have := congrArg (fun f => (ModuleCat.Hom.hom f) u₂) this
-      simpa using this.symm
+      exact this.symm
     change (H2π _).hom x₂ = _
     rw [← e1, hx, hz, map_zsmul, map_nsmul, h92, e2]
   have hX₂ : ∀ g h : primeLocalGaloisGroup ⟨A.qOf ↥F w, hqn⟩,

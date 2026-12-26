@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Matrix Matrix.SpecialLinearGroup OnePoint CongruenceSubgroup
 
@@ -49,7 +55,7 @@ lemma exists_ratPoint_eq (x : OnePoint ℚ) : ∃ a c : ℤ, IsCoprime a c ∧ r
 
 @[simp] lemma mapGL_apply_coe (γ : SL(2, ℤ)) (i j : Fin 2) :
     (mapGL ℚ γ) i j = ((γ i j : ℤ) : ℚ) := by
-  simp [mapGL]
+  simp
 
 lemma mapGL_smul_infty (γ : SL(2, ℤ)) :
     mapGL ℚ γ • (∞ : OnePoint ℚ) = ratPoint (γ 0 0) (γ 1 0) := by
@@ -90,7 +96,7 @@ lemma mapGL_smul_ratPoint (γ : SL(2, ℤ)) {a c : ℤ} (h : a ≠ 0 ∨ c ≠ 0
 
 lemma isCoprime_smul_pair (γ : SL(2, ℤ)) {a c : ℤ} (h : IsCoprime a c) :
     IsCoprime (γ 0 0 * a + γ 0 1 * c) (γ 1 0 * a + γ 1 1 * c) := by
-  have := IsCoprime.mulVecSL (v := ![a, c]) (by simpa using h) γ
+  have := IsCoprime.mulVecSL (v := ![a, c]) (h) γ
   simpa [Matrix.mulVec_fin_two] using this
 
 variable (N : ℕ)
@@ -176,7 +182,7 @@ variable {N}
 lemma cuspDenomAux_ratPoint {a c : ℤ} (h : IsCoprime a c) :
     cuspDenomAux N (ratPoint a c) = Int.gcd c N := by
   rcases eq_or_ne c 0 with rfl | hc
-  · simp [Int.gcd]
+  · simp
   · rw [ratPoint_of_ne_zero _ hc, cuspDenomAux_coe]
     have hcop : Nat.Coprime a.natAbs c.natAbs := Int.isCoprime_iff_gcd_eq_one.mp h
     have hden : (((a : ℚ) / (c : ℚ)).den : ℤ) = (c.natAbs : ℤ) := by
@@ -232,13 +238,13 @@ lemma cuspDenom_mk_ratPoint {a c : ℤ} (h : IsCoprime a c) :
 
 @[simp] lemma cuspDenom_mk_zero : cuspDenom N (mk N ((0 : ℚ) : OnePoint ℚ)) = 1 := by
   rw [← ratPoint_zero_one, cuspDenom_mk_ratPoint (isCoprime_zero_left.mpr isUnit_one)]
-  simp [Int.gcd]
+  simp
 
 lemma cuspDenom_dvd (x : CuspSpace N) : cuspDenom N x ∣ N := by
   obtain ⟨y, rfl⟩ := mk_surjective N x
   obtain ⟨a, c, hac, rfl⟩ := exists_ratPoint_eq y
   rw [cuspDenom_mk_ratPoint hac]
-  simpa using Int.gcd_dvd_natAbs_right c (N : ℤ)
+  exact Int.gcd_dvd_natAbs_right c (N : ℤ)
 
 def NormalFormCriterion (N : ℕ) : Prop :=
   ∀ (a a' : ℤ) (e : ℕ), e ∣ N → IsCoprime a (e : ℤ) → IsCoprime a' (e : ℤ) →

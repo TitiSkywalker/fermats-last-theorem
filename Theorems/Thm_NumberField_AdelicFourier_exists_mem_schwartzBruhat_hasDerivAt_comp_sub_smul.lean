@@ -1,9 +1,15 @@
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicFourier_exists_mem_schwartzBruhat_hasDerivAt_comp_sub_smul
+module
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicFourier_exists_mem_schwartzBruhat_hasDerivAt_comp_sub_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

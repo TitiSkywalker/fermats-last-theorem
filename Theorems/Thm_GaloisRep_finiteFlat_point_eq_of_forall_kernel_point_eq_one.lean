@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
-import P2M.Sol.S_GaloisRep_finiteFlat_point_eq_of_forall_kernel_point_eq_one
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_finiteFlat_point_eq_of_forall_kernel_point_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem GaloisRep.finiteFlat_point_eq_of_forall_kernel_point_eq_one
     (ℓ : ℕ) [Fact ℓ.Prime] (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime ℓ)

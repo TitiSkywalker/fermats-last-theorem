@@ -1,7 +1,13 @@
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Complex.Basic
-import P2M.Util
-import P2M.Sol.S_exists_linear_contDiff_hasCompactSupport_apply_sq_eq_of_even_of_odd
+module
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import P2M.Util
+public import P2M.Sol.S_exists_linear_contDiff_hasCompactSupport_apply_sq_eq_of_even_of_odd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

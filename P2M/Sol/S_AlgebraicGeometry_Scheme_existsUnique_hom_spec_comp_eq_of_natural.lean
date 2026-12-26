@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_existsUnique_hom_spec_comp_eq_of_natural
 
 set_option autoImplicit false
@@ -53,7 +59,7 @@ theorem solution
     rw [← Spec.map_comp, Spec.map_inj] at h
     ext r
     have h' := congrArg (fun χ => CommRingCat.Hom.hom χ r) h
-    simpa only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply] using h'
+    simpa only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] using h'
 
   have mkAlg : ∀ (S : CommRingCat.{u}) (w : Spec S ⟶ Z),
       ∃ inst : Algebra R S, w ≫ fZ = Spec.map (CommRingCat.ofHom (algebraMap (R := R) (A := S))) := by

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_isCoprime_and_wronskian_ne_zero_comp_of_wronskian_ne_zero
 
 p2m_open "Polynomial P2MW.S_Polynomial_isCoprime_and_wronskian_ne_zero_comp_of_wronskian_ne_zero.Polynomial"
@@ -192,14 +198,14 @@ include huv hu hU in
 theorem U_eq : U = hom (max s.natDegree t.natDegree) u v s := by
   refine eq_of_eval_eq_off_finite (finite_setOf_isRoot (ne_zero_of_isCoprime_of_pos huv hu).2)
     fun x hx => ?_
-  simp only [Set.mem_setOf_eq, IsRoot.def] at hx
+  simp only [Set.mem_setOf_eq] at hx
   rw [hU x hx, eval_hom_div (le_max_left _ _) hx]
 
 include huv hu hV in
 theorem V_eq : V = hom (max s.natDegree t.natDegree) u v t := by
   refine eq_of_eval_eq_off_finite (finite_setOf_isRoot (ne_zero_of_isCoprime_of_pos huv hu).2)
     fun x hx => ?_
-  simp only [Set.mem_setOf_eq, IsRoot.def] at hx
+  simp only [Set.mem_setOf_eq] at hx
   rw [hV x hx, eval_hom_div (le_max_right _ _) hx]
 
 include huv hu hst hs hU hV in

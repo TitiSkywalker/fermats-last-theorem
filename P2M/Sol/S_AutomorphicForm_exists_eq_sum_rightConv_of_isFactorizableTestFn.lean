@@ -1,21 +1,15 @@
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Theorems.Thm_AutomorphicForm_exists_integral_archEntries_mul_indicator_eq_mul_integral_of_isCompact_of_isOpen
-import Theorems.Thm_DixmierMalliavin_exists_eq_sum_integral_mul_comp_mul
-import Theorems.Thm_AutomorphicForm_IsFinTestFactor_exists_isCompact_isOpen_forall_mul_eq
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.Algebra.Group.Pi.Units
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Theorems.Thm_AutomorphicForm_exists_integral_archEntries_mul_indicator_eq_mul_integral_of_isCompact_of_isOpen
+public import Theorems.Thm_DixmierMalliavin_exists_eq_sum_integral_mul_comp_mul
+public import Theorems.Thm_AutomorphicForm_IsFinTestFactor_exists_isCompact_isOpen_forall_mul_eq
+public import Mathlib.Analysis.Matrix.Normed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_eq_sum_rightConv_of_isFactorizableTestFn
 
 set_option autoImplicit false
@@ -82,7 +76,7 @@ private theorem contDiff_norm_det_sq :
   refine contDiff_prod (fun w _ => ContDiff.pow ?_ _)
   by_cases hw : w.IsReal
   · simp only [mixedEmbedding.normAtPlace_apply_of_isReal hw, Matrix.det_fin_two, Matrix.of_apply, Prod.fst_sub,
-      Prod.fst_mul, Pi.sub_apply, Pi.mul_apply]
+      Pi.sub_apply, Pi.mul_apply]
     exact (show ContDiff ℝ (⊤ : ℕ∞) (fun E : Fin 2 → Fin 2 → mixedEmbedding.mixedSpace K =>
       (E 0 0).1 ⟨w, hw⟩ * (E 1 1).1 ⟨w, hw⟩ - (E 0 1).1 ⟨w, hw⟩ * (E 1 0).1 ⟨w, hw⟩) by fun_prop).norm_sq (𝕜 := ℝ)
   · have hw' : w.IsComplex := InfinitePlace.not_isReal_iff_isComplex.mp hw
@@ -163,7 +157,7 @@ private theorem contDiffAt_comp_inverse_of_mem {E : Fin 2 → Fin 2 → mixedEmb
       Matrix (Fin 2) (Fin 2) (mixedEmbedding.mixedSpace K)) (Matrix.of E) := by
     haveI : HasSummableGeomSeries (Matrix (Fin 2) (Fin 2) (mixedEmbedding.mixedSpace K)) :=
       @instHasSummableGeomSeriesOfCompleteSpace _ _
-        (by exact (inferInstance : CompleteSpace (Fin 2 → Fin 2 → mixedEmbedding.mixedSpace K)))
+        ((inferInstance : CompleteSpace (Fin 2 → Fin 2 → mixedEmbedding.mixedSpace K)))
     have := contDiffAt_ringInverse (𝕜 := ℝ) (n := (⊤ : ℕ∞)) hu.unit
     rwa [hu.unit_spec] at this
   have h2 : ContDiffAt ℝ (⊤ : ℕ∞) (fun A : Matrix (Fin 2) (Fin 2) (mixedEmbedding.mixedSpace K) =>
@@ -486,7 +480,7 @@ private theorem indicator_inv_eq (U' : Subgroup (GL (Fin 2) (FiniteAdeleRing (�
   by_cases hy : y ∈ U'
   · rw [Set.indicator_of_mem (show y⁻¹ ∈ (U' : Set _) from U'.inv_mem hy),
       Set.indicator_of_mem (show y ∈ (U' : Set _) from hy)]
-  · have hy' : y⁻¹ ∉ (U' : Set (GL (Fin 2) (FiniteAdeleRing (𝓞 K) K))) := fun h => hy (by simpa using U'.inv_mem h)
+  · have hy' : y⁻¹ ∉ (U' : Set (GL (Fin 2) (FiniteAdeleRing (𝓞 K) K))) := fun h => hy (U'.inv_mem h)
     rw [Set.indicator_of_notMem hy', Set.indicator_of_notMem (show y ∉ (U' : Set _) from hy)]
 
 private theorem isLocallyConstant_indicator {U' : Subgroup (GL (Fin 2) (FiniteAdeleRing (𝓞 K) K))}
@@ -623,7 +617,7 @@ private theorem main (f : GL (Fin 2) (AdeleRing (𝓞 K) K) → ℂ) (hf : IsFac
           rw [← Complex.ofReal_mul, ← Complex.ofReal_inv]
           congr 1
           rw [div_mul_eq_mul_div, mul_comm, h1, one_div]
-        simp only [Θ, Ψs, w2]
+        simp only [Θ, w2]
         linear_combination (Φ' k (X * Matrix.of E) * ΨV k E) * h2
       · have h0 : ΨV k E = 0 := image_eq_zero_of_notMem_tsupport fun h' => hE (hΨVS k h')
         simp only [Θ, Ψs, h0, zero_mul, mul_zero]
@@ -653,5 +647,4 @@ theorem solution (K : Type) [Field K] [NumberField K]
     (f : GL (Fin 2) (AdeleRing (𝓞 K) K) → ℂ) (hf : IsFactorizableTestFn K f) :
     ∃ n : ℕ, ∃ g h : Fin n → GL (Fin 2) (AdeleRing (𝓞 K) K) → ℂ,
       (∀ k, IsFactorizableTestFn K (g k)) ∧ (∀ k, IsFactorizableTestFn K (h k)) ∧
-        ∀ x : GL (Fin 2) (AdeleRing (𝓞 K) K), f x = ∑ k, rightConv K (g k) (fun y => h k y⁻¹) x := by
-  exact TestFunctionFactorization.main K f hf
+        ∀ x : GL (Fin 2) (AdeleRing (𝓞 K) K), f x = ∑ k, rightConv K (g k) (fun y => h k y⁻¹) x := TestFunctionFactorization.main K f hf

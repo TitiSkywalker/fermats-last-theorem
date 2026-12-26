@@ -1,6 +1,12 @@
-import Definitions.Def_MeasureTheory_ScalingDichotomy
-import Definitions.Def_AutomorphicForm_WindowedSiegelTopology
-import Definitions.Def_NumberField_AdelicCentre
+module
+public import Definitions.Def_MeasureTheory_ScalingDichotomy
+public import Definitions.Def_AutomorphicForm_WindowedSiegelTopology
+public import Definitions.Def_NumberField_AdelicCentre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory Set IsDedekindDomain NumberField MeasureTheory.ScalingDichotomy
 open scoped ENNReal
@@ -121,7 +127,7 @@ theorem archDetNorm_centralScalar_mul (v₀ : InfinitePlace F) (a : (v₀.Comple
     · rw [centralScalar_apply_ne _ h, if_neg h]
       rfl
   rw [Matrix.det_fin_two, hs, hs, hs, hs]
-  simp [norm_mul]
+  simp
 
 theorem centralScalar_mul_mem_integralWindowedSiegelSet {c u : ℝ} {w : (AdeleRing (𝓞 F) F)ˣ}
     (hwf : (w : AdeleRing (𝓞 F) F).2 = 1) (hwa : ∀ v : InfinitePlace F, (w : AdeleRing (𝓞 F) F).1 v ≠ 0)

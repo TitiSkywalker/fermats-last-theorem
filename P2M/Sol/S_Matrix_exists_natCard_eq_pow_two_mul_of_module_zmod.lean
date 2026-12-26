@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_natCard_eq_pow_two_mul_of_module_zmod
 
 set_option autoImplicit false
@@ -20,9 +26,9 @@ def w (ℓ : ℕ) : Matrix (Fin 2) (Fin 2) (ZMod ℓ) := !![0, 1; 1, 0]
 theorem e_add_f : e ℓ + f ℓ = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [e, f]
 theorem e_mul_e : e ℓ * e ℓ = e ℓ := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [e, Matrix.mul_apply]
 theorem f_mul_e : f ℓ * e ℓ = 0 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e, f, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [e, f, Matrix.mul_apply]
 theorem w_mul_w : w ℓ * w ℓ = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [w, Matrix.mul_apply, Fin.sum_univ_two]
 theorem e_mul_w : e ℓ * w ℓ = w ℓ * f ℓ := by

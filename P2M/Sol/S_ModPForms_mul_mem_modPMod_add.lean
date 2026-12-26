@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_mul_mem_modPMod_add
 
 set_option autoImplicit false
@@ -11,7 +17,7 @@ namespace FltWs24
 namespace ModPMul
 
 theorem T_mem_Gamma0 (N : ℕ) : ModularGroup.T ∈ CongruenceSubgroup.Gamma0 N := by
-  simp [CongruenceSubgroup.Gamma0_mem, ModularGroup.coe_T]
+  simp [ModularGroup.coe_T]
 
 theorem one_mem_strictPeriods_Gamma0 (N : ℕ) :
     (1 : ℝ) ∈ ((CongruenceSubgroup.Gamma0 N : Subgroup SL(2, ℤ)) :

@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ProjSpaceLinMap
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceLinMap
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_linMap_map_comp_map
 
 set_option autoImplicit false

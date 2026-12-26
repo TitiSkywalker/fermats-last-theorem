@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_RelativeGroupLaw_comap_ker_schemeKer_eq_of_isPullback
 
 set_option autoImplicit false

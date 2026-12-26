@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_NumberField_mixedEmbedding_exists_bound_tsum_norm_vectorFourierIntegral_mul_ringOfIntegers
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_NumberField_mixedEmbedding_exists_bound_tsum_norm_vectorFourierIntegral_mul_ringOfIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_mixedEmbedding_exists_bound_tsum_norm_vectorFourierIntegral_comp_mul_inv
 
 p2m_open "NumberField P2MW.S_NumberField_mixedEmbedding_exists_bound_tsum_norm_vectorFourierIntegral_comp_mul_inv.NumberField NumberField.InfinitePlace NumberField.mixedEmbedding P2MW.S_NumberField_mixedEmbedding_exists_bound_tsum_norm_vectorFourierIntegral_comp_mul_inv.NumberField.mixedEmbedding"
@@ -74,7 +79,7 @@ theorem vectorFourierIntegral_comp_mul_inv (K : Type*) [Field K] [NumberField K]
   congr 1
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun y ↦ ?_)
   simp only [hF_def, hf_def, LinearMap.mulLeft_apply, Units.inv_mul_cancel_left, Algebra.traceForm_apply,
-    Circle.smul_def, smul_eq_mul]
+    smul_eq_mul]
   congr 4
   ring_nf
 

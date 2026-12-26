@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_BigWittLaw
-import Definitions.Def_MvFormalGroup_ArtinHasse
-import Theorems.Thm_MvFormalGroup_ArtinHasse_subst_addFam_map_coord
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_BigWittLaw
+public import Definitions.Def_MvFormalGroup_ArtinHasse
+public import Theorems.Thm_MvFormalGroup_ArtinHasse_subst_addFam_map_coord
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_BigWittLaw_exists_proj_trunc_genSeries_eq_trunc_prod_of_algebra_padicInt
 
 set_option autoImplicit false

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_point_eq_one_of_pow_prime_pow_eq_one_of_sub_counit_mem_maximalIdeal
 
 namespace CRe38c79ac
@@ -20,7 +26,7 @@ private theorem D_zero_left (F : A) : D ev ℓ 0 F := fun i => by simp
 private theorem D_zero (N : ℕ) : D ev ℓ N (0 : A) := fun i => by simp
 
 private theorem D_add {N : ℕ} {F G : A} (hF : D ev ℓ N F) (hG : D ev ℓ N G) : D ev ℓ N (F + G) :=
-  fun i => by simpa [map_add] using dvd_add (hF i) (hG i)
+  fun i => by simpa using dvd_add (hF i) (hG i)
 
 private theorem D_neg {N : ℕ} {F : A} (hF : D ev ℓ N F) : D ev ℓ N (-F) :=
   fun i => by simpa [map_neg] using (hF i)
@@ -35,7 +41,7 @@ private theorem D_sum {N : ℕ} {κ : Type*} (s : Finset κ) (f : κ → A)
     (hf : ∀ j ∈ s, D ev ℓ N (f j)) : D ev ℓ N (∑ j ∈ s, f j) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using D_zero N
+  | empty => exact D_zero N
   | insert a s ha ih =>
     rw [Finset.sum_insert ha]
     exact D_add (hf a (by simp)) (ih fun j hj => hf j (by simp [hj]))
@@ -43,7 +49,7 @@ private theorem D_sum {N : ℕ} {κ : Type*} (s : Finset κ) (f : κ → A)
 private theorem ev_mul_natCast (F : A) (c : ℕ) (i : ι) : ev (F * (c : A)) i = (c : O) * ev F i := by
   induction c with
   | zero => simp
-  | succ c ih => simp [Nat.cast_succ, mul_add, add_mul, ih, map_add]
+  | succ c ih => simp [Nat.cast_succ, mul_add, add_mul, ih]
 
 private theorem D_mul_natCast_of_dvd {N : ℕ} {F : A} (hF : D ev ℓ N F) {c : ℕ} (hc : ℓ ∣ c) :
     D ev ℓ (N + 1) (F * (c : A)) := fun i => by
@@ -95,9 +101,9 @@ private theorem level (hp : ℓ.Prime) (h3 : 3 ≤ ℓ) {n : ℕ} (hn : 1 ≤ n)
       hp.dvd_choose_self (by omega) (by omega)
     have h1 := D_mul_natCast_of_dvd (D_pow hmul hY (j + 1 + 1)) hdvd
     refine D_mono ?_ h1
-    nlinarith [Nat.zero_le (n * j)]
+    linarith [Nat.zero_le (n * j)]
   · refine D_mono ?_ (D_pow hmul hY (m + 1 + 1 + 1))
-    nlinarith [Nat.zero_le (n * m)]
+    linarith [Nat.zero_le (n * m)]
 
 private theorem iter (hp : ℓ.Prime) (h3 : 3 ≤ ℓ) {n : ℕ} (hn : 1 ≤ n) {Y : A} (hY : D ev ℓ n Y) (m : ℕ) :
     D ev ℓ (n + m + 1) ((1 + Y) ^ (ℓ ^ m) - 1 - Y * (ℓ : A) ^ m) := by
@@ -116,7 +122,7 @@ private theorem iter (hp : ℓ.Prime) (h3 : 3 ≤ ℓ) {n : ℕ} (hn : 1 ≤ n) 
         = ((1 + ((1 + Y) ^ (ℓ ^ m) - 1)) ^ ℓ - 1 - ((1 + Y) ^ (ℓ ^ m) - 1) * (ℓ : A))
           + ((1 + Y) ^ (ℓ ^ m) - 1 - Y * (ℓ : A) ^ m) * (ℓ : A) := by
       rw [e1, ← pow_mul, ← pow_succ]
-      simp only [sub_mul, one_mul, e2]
+      simp only [sub_mul, e2]
       abel
     rw [key]
     exact D_add (D_mono (by omega) hlev) (D_mono (by omega) hrest)
@@ -199,7 +205,7 @@ private theorem core [IsDomain O] [IsDiscreteValuationRing O]
     have hdiv : ∀ N, ((ℓ : ℕ) : O) ^ N ∣ X.ofConv h - algebraMap O O (Coalgebra.counit h) := by
       intro N
       first
-      | simpa using hall N h
+      | exact hall N h
       | (have hN := hall N h
          change ((ℓ : ℕ) : O) ^ N ∣ (X - 1).ofConv h at hN
          rw [WithConv.ofConv_sub, LinearMap.sub_apply] at hN

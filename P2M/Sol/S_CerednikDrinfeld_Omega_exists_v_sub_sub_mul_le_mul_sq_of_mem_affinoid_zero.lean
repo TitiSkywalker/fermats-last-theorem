@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_v_sub_sub_mul_le_mul_sq_of_mem_affinoid_zero
 
 set_option autoImplicit false
@@ -536,7 +541,7 @@ theorem solution
       Valued.mem_nhds.2 ⟨Units.mk0 _ hwy, subset_rfl⟩
     obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 (hd hmem)
     refine ⟨N, fun k hk => ?_⟩
-    have h1 : vRestrict K (dk k - d) < vRestrict K y := by simpa using hN k hk
+    have h1 : vRestrict K (dk k - d) < vRestrict K y := hN k hk
     exact (v_lt_iff_vRestrict_lt K _ _).2 h1
   have hpconv : ∀ y : K, y ≠ 0 → ∃ N : ℕ, ∀ k ≥ N, ∀ w : ↥(affinoid ϖ 0),
       Valued.v ((p k).evalAt w - F w) < Valued.v y := by
@@ -544,7 +549,7 @@ theorem solution
     have hwy : vRestrict K y ≠ 0 := by rwa [ne_eq, map_eq_zero]
     obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 (hlim (Units.mk0 _ hwy))
     refine ⟨N, fun k hk w => (v_lt_iff_vRestrict_lt K _ _).2 ?_⟩
-    simpa using hN k hk w
+    exact hN k hk w
 
   have hpM : ∀ (y : K) (k : ℕ), (∀ w : ↥(affinoid ϖ 0), Valued.v ((p k).evalAt w - F w) < Valued.v y) →
       ∀ w ∈ affinoid ϖ 0, Valued.v ((p k).evalAt w) ≤ max M (Valued.v y) := by

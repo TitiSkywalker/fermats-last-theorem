@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+module
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

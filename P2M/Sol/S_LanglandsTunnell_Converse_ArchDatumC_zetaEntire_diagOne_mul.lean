@@ -1,12 +1,11 @@
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Analysis.Complex.Isometry
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumC_zetaEntire_diagOne_mul
 
 set_option autoImplicit false

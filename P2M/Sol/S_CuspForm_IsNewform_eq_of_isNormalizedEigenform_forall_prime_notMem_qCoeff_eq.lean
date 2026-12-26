@@ -1,14 +1,14 @@
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspForm_Petersson
-import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
-import Theorems.Thm_CuspForm_IsNewform_finrank_iInf_eigenspace_dualMap_heckeTLin_eq_one
-import Theorems.Thm_CuspForm_petersson_heckeTLin
-import Theorems.Thm_CuspForm_petersson_self_eq_zero_iff
-import Theorems.Thm_CuspForm_petersson_conj_symm
-import Theorems.Thm_CuspForm_petersson_smul_left
-import Theorems.Thm_CuspForm_petersson_add_left
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_CuspForm_Petersson
+public import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
+public import Theorems.Thm_CuspForm_IsNewform_finrank_iInf_eigenspace_dualMap_heckeTLin_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_eq_of_isNormalizedEigenform_forall_prime_notMem_qCoeff_eq
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero CuspForm.coe_traceLin_apply ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply FreyPackage.ModMCarrier.coe_levelInclusionLin FreyPackage.ModMCarrier.atkinLehnerDatumOfPrimeNotDvd_R FreyPackage.ModMCarrier.latticeRed.mk_eq_tmul CuspForm.coe_heckeULowerLin_apply
@@ -92,7 +92,7 @@ theorem solution
     have h1 : qCoeff g 1 = 1 := hg.1.qCoeff_one
     rw [hg0, show ((0 : CuspForm (CongruenceSubgroup.Gamma0 M) 2) : UpperHalfPlane → ℂ) = 0
         from CuspForm.coe_zero] at h1
-    simp only [qCoeff, UpperHalfPlane.qExpansion_zero, map_zero] at h1
+    simp only [qCoeff, UpperHalfPlane.qExpansion_zero] at h1
     exact one_ne_zero h1.symm
   have hgg_ne : CuspForm.petersson g g ≠ 0 := by
     rwa [Ne, CuspForm.petersson_self_eq_zero_iff]
@@ -113,7 +113,7 @@ theorem solution
     intro ℓ
     rw [Module.End.mem_eigenspace_iff]
     ext x
-    simp only [LinearMap.dualMap_apply, CuspForm.peterssonLinR_apply, LinearMap.smul_apply,
+    simp only [CuspForm.peterssonLinR_apply, LinearMap.smul_apply,
       smul_eq_mul]
     have haℓ_real : starRingEnd ℂ (qCoeff g ℓ) = qCoeff g ℓ :=
       CuspForm.qCoeff_conj_eq_self_of_isNormalizedEigenform hg.1 hg_ne ℓ.2.1 ℓ.2.2.1
@@ -203,7 +203,7 @@ theorem solution
       unfold qCoeff
       rw [hcoe_fun, UpperHalfPlane.qExpansion_smul
         (ModularFormClass.analyticAt_cuspFunction_zero g one_pos hΓ) c]
-      simp [smul_eq_mul]
+      simp
     rw [h1, hg1, mul_one] at hcoe; exact hcoe.symm
   rw [hfc, hc_one, one_smul]
 

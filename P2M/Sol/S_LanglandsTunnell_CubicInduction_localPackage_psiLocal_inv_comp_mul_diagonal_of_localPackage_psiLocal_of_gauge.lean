@@ -1,16 +1,16 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalWhittakerDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalWhittakerDatum
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_localPackage_psiLocal_inv_comp_mul_diagonal_of_localPackage_psiLocal_of_gauge
 
 set_option autoImplicit false
@@ -30,21 +30,21 @@ def d : LocalGL3 v :=
   iotaGL (Matrix.GeneralLinearGroup.scalar (Fin 2) (-1 : (v.adicCompletion ℚ)ˣ) * diagOne (-1 : (v.adicCompletion ℚ)ˣ))
 
 theorem coe_d : ((d v : G3) : M3) = !![1, 0, 0; 0, -1, 0; 0, 0, 1] := by
-  simp only [d, coe_iotaGL, Units.val_mul, embedMat2]
+  simp only [d, coe_iotaGL, embedMat2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [diagOne, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [diagOne, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal]
 
 theorem d_mul_d : d v * d v = 1 := by
   apply Units.ext
   rw [Units.val_mul, coe_d, Units.val_one, Matrix.mul_fin_three]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem d_inv : (d v)⁻¹ = d v := inv_eq_of_mul_eq_one_right (d_mul_d v)
 
 theorem coe_scalar (t : (v.adicCompletion ℚ)ˣ) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 3) t : G3) : M3) = !![(t : Kv), 0, 0; 0, (t : Kv), 0; 0, 0, (t : Kv)] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
 
 theorem coe_transposeInv3 (g : G3) : ((transposeInv3 g : G3) : M3) = (((g⁻¹ : G3) : M3)).transpose := rfl
 
@@ -52,7 +52,7 @@ theorem coe_iota_diagUnit (a : (v.adicCompletion ℚ)ˣ) :
     ((iotaGL (diagUnitGL2 a) : G3) : M3) = !![(a : Kv), 0, 0; 0, 1, 0; 0, 0, 1] := by
   rw [coe_iotaGL]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, diagUnitGL2]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 theorem d_upper (x y z : Kv) : d v * upperUnipotent3 x y z * d v = upperUnipotent3 (-x) (-y) z := by
   apply Units.ext
@@ -99,14 +99,14 @@ theorem transposeInv3_scalar (t : (v.adicCompletion ℚ)ˣ) :
     transposeInv3 (Matrix.GeneralLinearGroup.scalar (Fin 3) t) = Matrix.GeneralLinearGroup.scalar (Fin 3) t⁻¹ := by
   apply Units.ext
   rw [coe_transposeInv3, ← map_inv, coe_scalar]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.transpose_apply]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem d_key (a : (v.adicCompletion ℚ)ˣ) (x : Kv) :
     d v * iotaGL (diagUnitGL2 a) * lowerUnipotent21 x * weylPrime3 * d v =
       Matrix.GeneralLinearGroup.scalar (Fin 3) (-1 : (v.adicCompletion ℚ)ˣ) *
         iotaGL (diagUnitGL2 ((-1 : (v.adicCompletion ℚ)ˣ) * a)) * lowerUnipotent21 x * weylPrime3 := by
   apply Units.ext
-  simp only [Units.val_mul, coe_d, coe_iota_diagUnit, lowerUnipotent21_coe, weylPrime3_coe, coe_scalar,
+  simp only [Units.val_mul, coe_d, coe_iota_diagUnit, weylPrime3_coe, coe_scalar,
     Matrix.mul_fin_three, Units.val_neg, Units.val_one, Units.val_mul]
   ext i j; fin_cases i <;> fin_cases j <;> simp
 
@@ -200,7 +200,7 @@ theorem localZetaDual31_conj [SFinite μ] [SFinite ν] (W : G3 → ℂ) (ω : (v
       LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm ℚ v, Units.val_mul, Units.val_neg, Units.val_one,
       neg_one_mul, nnnorm_neg]
   rw [h1, hmod, integral_const_mul]
-  simp only [MonoidHom.inv_apply, MonoidHom.one_apply, inv_one]
+  simp only [MonoidHom.inv_apply, MonoidHom.one_apply]
   ring
 
 theorem isLocalZeta31ConvergentAbove_conj [SFinite μ] [SFinite ν] (W : G3 → ℂ) (ω : (v.adicCompletion ℚ)ˣ →* ℂˣ)
@@ -217,7 +217,7 @@ theorem isLocalZeta31ConvergentAbove_conj [SFinite μ] [SFinite ν] (W : G3 → 
   have h2 := (hT.integrable_comp hint.aestronglyMeasurable).mpr hint
   refine ((h2.const_mul ((ω (-1 : (v.adicCompletion ℚ)ˣ)⁻¹ : ℂˣ) : ℂ)).congr ?_)
   refine Filter.Eventually.of_forall fun p => ?_
-  simp only [Function.comp_apply, dual_conj_integrand v W ω hω, MonoidHom.one_apply, inv_one]
+  simp only [Function.comp_apply, dual_conj_integrand v W ω hω, MonoidHom.one_apply]
   have hmod : (modulus (((-1 : (v.adicCompletion ℚ)ˣ) * p.1 : (v.adicCompletion ℚ)ˣ) : Kv) : ℝ) =
       (modulus ((p.1 : (v.adicCompletion ℚ)ˣ) : Kv) : ℝ) := by
     rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm ℚ v,
@@ -259,7 +259,7 @@ theorem map_conj_cyclic (F : G3 → ℂ) : (gl3CyclicSubspace F).map (conjₗ v)
   rw [Submodule.map_span]
   congr 1
   ext G
-  simp only [Set.mem_image, Set.mem_range, conjₗ_apply]
+  simp only [Set.mem_image, conjₗ_apply]
   constructor
   · rintro ⟨_, ⟨h, rfl⟩, rfl⟩
     exact ⟨d v * h * d v, (conj_translate v h F).symm⟩
@@ -341,7 +341,7 @@ theorem conj_entry (k : G3) (i j : Fin 3) :
 theorem v_conj_entry (k : G3) (i j : Fin 3) :
     Valued.v (((d v * k * d v : G3) : M3) i j) = Valued.v ((k : M3) i j) := by
   rw [conj_entry]
-  fin_cases i <;> fin_cases j <;> simp [Valuation.map_neg]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem conj_inv (k : G3) : (d v * k * d v)⁻¹ = d v * k⁻¹ * d v := by
   rw [mul_inv_rev, mul_inv_rev, d_inv, mul_assoc]
@@ -375,7 +375,7 @@ theorem coe_iota_diagUnits2 (a b : (v.adicCompletion ℚ)ˣ) :
     ((iotaGL (diagUnits2 a b) : G3) : M3) = !![(a : Kv), 0, 0; 0, (b : Kv), 0; 0, 0, 1] := by
   rw [coe_iotaGL]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, diagUnits2]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 theorem d_twoRow (k₁ k₂ : ℕ) : d v * twoRowPointLocal v k₁ k₂ = twoRowPointLocal v k₁ k₂ * d v := by
   unfold twoRowPointLocal

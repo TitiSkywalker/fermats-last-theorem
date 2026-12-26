@@ -1,7 +1,12 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Theorems.Thm_UnramifiedWhittaker_apply_mul_placeEmbed_diagZ_eq_mul_torusFactor
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Theorems.Thm_UnramifiedWhittaker_apply_mul_placeEmbed_diagZ_eq_mul_torusFactor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UnramifiedWhittaker_mul_conj_apply_heckeGen_pow_mul_eq_of_shell_zero
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ theorem conj_heckeRecursionSeq (N : ℕ) (lam om : ℂ) (m : ℕ) :
   | zero =>
     constructor
     · simp [heckeRecursionSeq]
-    · simp [heckeRecursionSeq, map_div₀]
+    · simp [heckeRecursionSeq]
   | succ m ih =>
     refine ⟨ih.2, ?_⟩
     show (starRingEnd ℂ) (heckeRecursionSeq (N : ℂ) lam om (m + 2)) =
@@ -46,7 +51,7 @@ theorem diagZ_add (π : F) (hπ : π ≠ 0) (a b : ℤ) :
     diagZ π hπ (a + b) = diagZ π hπ a * diagZ π hπ b := by
   refine GeneralLinearGroup.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [diagZ, Matrix.mul_apply, Fin.sum_univ_two, zpow_add₀ hπ]
+    simp [diagZ, Matrix.mul_apply, zpow_add₀ hπ]
 
 theorem diagZ_zero' (π : F) (hπ : π ≠ 0) : diagZ π hπ 0 = 1 := by
   refine GeneralLinearGroup.ext fun i j => ?_
@@ -245,7 +250,7 @@ theorem local_iwasawa_of_le (π : v.adicCompletionIntegers K)
   rw [Units.val_mul, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, Matrix.mul_apply, Matrix.mul_apply,
     Fin.sum_univ_two, Fin.sum_univ_two]
   simp only [unipotent_coe_apply, hS, hkFij, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.cons_val_one, Matrix.cons_val_fin_one]
   fin_cases i <;> fin_cases j
   · show a = _
     simp
@@ -427,7 +432,7 @@ theorem diagZ_mul_unipotent' {F : Type*} [Field F] (π : F) (hπ : π ≠ 0) (m 
     diagZ π hπ m * unipotent x = unipotent (π ^ m * x) * diagZ π hπ m := by
   refine GeneralLinearGroup.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [diagZ, unipotent, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [diagZ, unipotent, Matrix.mul_apply]
 
 section Key
 

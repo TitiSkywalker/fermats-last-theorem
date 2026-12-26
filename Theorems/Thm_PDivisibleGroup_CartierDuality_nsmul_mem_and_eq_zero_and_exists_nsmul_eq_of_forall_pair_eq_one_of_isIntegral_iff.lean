@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_CartierDuality
-import Definitions.Def_PDivisibleGroup_CompletedPoints
-import P2M.Util
-import P2M.Sol.S_PDivisibleGroup_CartierDuality_nsmul_mem_and_eq_zero_and_exists_nsmul_eq_of_forall_pair_eq_one_of_isIntegral_iff
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_CartierDuality
+public import Definitions.Def_PDivisibleGroup_CompletedPoints
+public import P2M.Util
+public import P2M.Sol.S_PDivisibleGroup_CartierDuality_nsmul_mem_and_eq_zero_and_exists_nsmul_eq_of_forall_pair_eq_one_of_isIntegral_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] PrimaryTorsion.instSMul PrimaryTorsion.instModule
 attribute [-simp] PrimaryTorsion.coe_ofTateModule PrimaryTorsion.coe_map HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul
 

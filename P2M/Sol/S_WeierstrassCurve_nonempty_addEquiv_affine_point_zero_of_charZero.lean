@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_nonempty_addEquiv_affine_point_zero_of_charZero
 
 set_option maxHeartbeats 12800000
@@ -168,7 +174,7 @@ theorem psi_add (s t : L) : psi (s + t) = psi s + psi t := by
               = (s⁻¹ - t⁻¹) * (s⁻¹ ^ 2 + s⁻¹ * t⁻¹ + t⁻¹ ^ 2) from by ring,
             show (s⁻¹ ^ 2 - t⁻¹ ^ 2 : L) = (s⁻¹ - t⁻¹) * (s⁻¹ + t⁻¹) from by ring,
             mul_div_mul_left _ _ hdiff]]
-    simp only [addX, addY, negAddY, negY, W₀_a₁, W₀_a₂, W₀_a₃,
+    simp only [addX, addY, negAddY, negY, W₀_a₂, W₀_a₃,
       zero_mul, mul_zero, sub_zero, add_zero]
     refine ⟨?_, ?_⟩
     all_goals

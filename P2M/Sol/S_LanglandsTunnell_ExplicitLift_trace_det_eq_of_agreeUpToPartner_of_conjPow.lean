@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_Lift48
-import Definitions.Def_TaylorWiles_Primes
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_Lift48
+public import Definitions.Def_TaylorWiles_Primes
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_ExplicitLift_trace_det_eq_of_agreeUpToPartner_of_conjPow
 
 set_option autoImplicit false
@@ -48,7 +54,7 @@ theorem pow_scalar_add_nilpotent (x : F) (N : Matrix (Fin 2) (Fin 2) F) (hN : N 
   | succ m ih =>
     rw [pow_succ, ih]
     simp only [add_mul, mul_add, Matrix.mul_smul, one_mul, mul_one, smul_smul,
-      smul_mul_assoc, hN, smul_zero, add_zero]
+      smul_mul_assoc, hN, add_zero]
     match_scalars <;> ring
 
 theorem eq_scalar_of_isOfFinOrder (A : Matrix (Fin 2) (Fin 2) F) (hA : IsOfFinOrder A) (x : F)
@@ -62,7 +68,7 @@ theorem eq_scalar_of_isOfFinOrder (A : Matrix (Fin 2) (Fin 2) F) (hA : IsOfFinOr
     rw [htr, hdet] at hCH
     have : N * N = A ^ 2 - (2 * x) • A + (x ^ 2) • (1 : Matrix (Fin 2) (Fin 2) F) := by
       rw [hNdef]
-      simp only [sub_mul, mul_sub, Matrix.smul_mul, Matrix.mul_smul, one_mul, mul_one, smul_smul, sq]
+      simp only [sub_mul, mul_sub, Matrix.smul_mul, Matrix.mul_smul, one_mul, mul_one, sq]
       module
     rw [this, hCH]; module
   have hpow := pow_scalar_add_nilpotent x N hN m

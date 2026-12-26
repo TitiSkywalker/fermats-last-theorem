@@ -1,12 +1,17 @@
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
-import Theorems.Thm_ModularForm_mdifferentiable_heckeU
-import Theorems.Thm_ModularForm_isBoundedAtImInfty_heckeU
-import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
-import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import Theorems.Thm_ModularForm_coeffHeckeU_comm
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
+public import Theorems.Thm_ModularForm_mdifferentiable_heckeU
+public import Theorems.Thm_ModularForm_isBoundedAtImInfty_heckeU
+public import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
+public import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
+public import Theorems.Thm_ModularForm_coeffHeckeU_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularFormClass_heckeU_heckeU_comm
 
 set_option autoImplicit false

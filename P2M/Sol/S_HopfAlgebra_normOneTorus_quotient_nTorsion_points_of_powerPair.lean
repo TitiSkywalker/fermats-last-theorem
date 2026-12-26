@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_normOneTorus_quotient_nTorsion_points_of_powerPair
 
 open scoped TensorProduct
@@ -43,9 +49,9 @@ theorem solution
     have ha : a ∈ Algebra.adjoin K {u', v'} := hgen' ▸ Algebra.mem_top
     induction ha using Algebra.adjoin_induction with
     | mem x hx => rcases hx with rfl | rfl; exacts [hu, hv]
-    | algebraMap r => simp [AlgHom.commutes]
+    | algebraMap r => simp
     | add x y _ _ hx hy => simp [map_add, hx, hy]
-    | mul x y _ _ hx hy => simp [map_mul, hx, hy]
+    | mul x y _ _ hx hy => simp [hx, hy]
   refine ⟨?_, ?_⟩
   ·
     intro f

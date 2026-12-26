@@ -1,11 +1,11 @@
-import Definitions.Def_M4aLocalCFT_VocabDefs
-import Theorems.Thm_M4aLocalCFT_unitsDecomp_herbrandQuotient_eq_one
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Definitions.Def_M4aLocalCFT_VocabDefs
+public import Theorems.Thm_M4aLocalCFT_unitsDecomp_herbrandQuotient_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aLocalCFT_fieldUnitsDecomp_herbrandQuotient_eq_card
 
 set_option autoImplicit false
@@ -392,7 +392,7 @@ theorem tateCard₁_trivPair_int {n : ℕ} (hn : n ≠ 0) :
     rw [toAdd_pow, toAdd_one, nsmul_eq_mul, mul_eq_zero] at h'
     rcases h' with h' | h'
     · exact absurd (by exact_mod_cast h') hn
-    · simpa using h'
+    · exact h'
   have hy : y = 1 := by
     apply Subtype.ext
     have h := MonoidHom.mem_ker.mp y.2
@@ -402,7 +402,7 @@ theorem tateCard₁_trivPair_int {n : ℕ} (hn : n ≠ 0) :
     rw [toAdd_pow, toAdd_one, nsmul_eq_mul, mul_eq_zero] at h'
     rcases h' with h' | h'
     · exact absurd (by exact_mod_cast h') hn
-    · simpa using h'
+    · exact h'
   rw [hx, hy]
 
 noncomputable def reduceModN (n : ℕ) :
@@ -599,7 +599,7 @@ theorem unif_irreducible : Irreducible (unif A) :=
   (IsDiscreteValuationRing.exists_irreducible A).choose_spec
 
 theorem unif_coe_ne_zero : ((unif A : A) : L) ≠ 0 := fun h =>
-  (unif_irreducible A).ne_zero (Subtype.coe_injective (by simpa using h))
+  (unif_irreducible A).ne_zero (Subtype.coe_injective (h))
 
 noncomputable def unifUnit : Lˣ := Units.mk0 _ (unif_coe_ne_zero A)
 

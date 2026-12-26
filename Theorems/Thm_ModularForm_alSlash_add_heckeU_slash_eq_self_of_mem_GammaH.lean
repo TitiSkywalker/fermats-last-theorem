@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import P2M.Util
-import P2M.Sol.S_ModularForm_alSlash_add_heckeU_slash_eq_self_of_mem_GammaH
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_alSlash_add_heckeU_slash_eq_self_of_mem_GammaH
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

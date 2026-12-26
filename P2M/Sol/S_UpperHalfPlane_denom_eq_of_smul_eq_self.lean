@@ -1,6 +1,11 @@
-import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.Analysis.Meromorphic.Order
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_denom_eq_of_smul_eq_self
 
 set_option autoImplicit false
@@ -56,7 +61,7 @@ theorem solution
     have hτ : 0 < τ₀.im := τ₀.im_pos
     rw [hε]
     field_simp at him
-    nlinarith [him, hpos, hτ]
+    linarith [him, hpos, hτ]
   have hnorm : ‖ε‖ = 1 := by
     rw [Complex.norm_def, hnormSq, Real.sqrt_one]
   have hεconj : ε * (starRingEnd ℂ) ε = 1 := by
@@ -86,16 +91,15 @@ theorem solution
 
     have hc0 : ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 0) = 0 := by
       have := congrArg Complex.im (hε'.symm.trans h1)
-      simp only [Complex.add_im, Complex.mul_im, Complex.one_im] at this
+      simp only [Complex.add_im, Complex.mul_im] at this
       rw [hc, hd, hz₀] at this
-      simp only [Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero, UpperHalfPlane.coe_im,
-        UpperHalfPlane.coe_re] at this
+      simp only [Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero, UpperHalfPlane.coe_im] at this
       rcases mul_eq_zero.1 this with h | h
       · exact h
       · exact absurd h τ₀.im_pos.ne'
     have hd1 : ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 1) = 1 := by
       have := congrArg Complex.re (hε'.symm.trans h1)
-      simp only [Complex.add_re, Complex.mul_re, Complex.one_re] at this
+      simp only [Complex.mul_re, Complex.one_re] at this
       rw [hc, hd, hc0] at this
       simpa using this
     have ha1 : ((g : Matrix (Fin 2) (Fin 2) ℝ) 0 0) = 1 := by
@@ -107,7 +111,7 @@ theorem solution
       have := hE
       rw [ha, hb, hc, hd, hc0, hd1, ha1] at this
       have : (((g : Matrix (Fin 2) (Fin 2) ℝ) 0 1 : ℝ) : ℂ) = 0 := by
-        simp only [Complex.ofReal_one, one_mul, Complex.ofReal_zero, zero_mul, zero_add, mul_one] at this
+        simp only [Complex.ofReal_one, one_mul, Complex.ofReal_zero, zero_add, mul_one] at this
         linear_combination this
       exact_mod_cast this
     ext i j

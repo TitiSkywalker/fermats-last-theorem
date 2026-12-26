@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodLattice
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Definitions.Def_ModularCurve_SmoothedFundamental
-import Theorems.Thm_UpperHalfPlane_exists_localModel_pair_integral_mul_dbarLogDeriv_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Definitions.Def_ModularCurve_SmoothedFundamental
+public import Theorems.Thm_UpperHalfPlane_exists_localModel_pair_integral_mul_dbarLogDeriv_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_invariant_localModel_dbarLogDeriv_eq_sum_finsum_translate
 
 set_option linter.unusedSectionVars false
@@ -110,7 +115,7 @@ theorem im_smul_le_max (σ : SL(2, ℤ)) (τ : ℍ) : (σ • τ).im ≤ max τ.
         simp
       have hre := mul_self_nonneg ((((σ 1 0 : ℤ) : ℂ) * τ + ((σ 1 1 : ℤ) : ℂ)).re)
       rw [him]
-      nlinarith [sq_nonneg τ.im, mul_nonneg (sub_nonneg.2 hc2) (sq_nonneg τ.im)]
+      linarith [sq_nonneg τ.im, mul_nonneg (sub_nonneg.2 hc2) (sq_nonneg τ.im)]
     calc τ.im / Complex.normSq (denom (σ : GL (Fin 2) ℝ) τ) ≤ τ.im / τ.im ^ 2 :=
           div_le_div_of_nonneg_left hy.le (pow_pos hy 2) hns
       _ = τ.im⁻¹ := by field_simp
@@ -241,7 +246,7 @@ def negG (δ : Γ) : Γ := ⟨-δ, by simpa using Γ.mul_mem hΓ δ.2⟩
 @[scoped simp] theorem coe_negG (δ : Γ) : ((negG hΓ δ : Γ) : SL(2, ℤ)) = -δ := rfl
 
 theorem negG_negG (δ : Γ) : negG hΓ (negG hΓ δ) = δ := by
-  apply Subtype.ext; simp [negG]
+  apply Subtype.ext; simp
 
 theorem negG_mul (δ γ : Γ) : negG hΓ (δ * γ) = negG hΓ δ * γ := by
   apply Subtype.ext; simp [negG]
@@ -627,8 +632,7 @@ theorem finsum_eq_two_mul (u : Γ → ℂ) (hu : ∀ δ, u (negG hΓ δ) = u δ)
     exact not_pos_neg_of_pos δ'.2 hp
   have hsupp : Function.support u ⊆ ↑(A ∪ B) := by
     intro γ hγ
-    simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe, hA, hB, Finset.mem_map,
-      Function.Embedding.coeFn_mk]
+    simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe, hA, hB, Finset.mem_map]
     by_cases h : Pos ((γ : Γ) : SL(2, ℤ))
     · left; refine ⟨⟨γ, h⟩, ?_, rfl⟩
       rw [hT, Set.Finite.mem_toFinset]; exact hγ

@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Theorems.Thm_ModularCurve_exists_monoidHom_gamma0_algEquiv_qExpFunctionFieldC_gammaH_of_charZero
-import Theorems.Thm_ModularCurve_exists_intSeriesC_mul_ne_of_gamma0Units_not_mem
-import Theorems.Thm_ModularCurve_relfinrank_qExpFunctionFieldC_gamma0_gammaH_eq_index_of_charZero
-import Theorems.Thm_ModularCurve_laurentBaseChange_qExpFunctionFieldC_eq
-import Theorems.Thm_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Theorems.Thm_ModularCurve_exists_monoidHom_gamma0_algEquiv_qExpFunctionFieldC_gammaH_of_charZero
+public import Theorems.Thm_ModularCurve_exists_intSeriesC_mul_ne_of_gamma0Units_not_mem
+public import Theorems.Thm_ModularCurve_relfinrank_qExpFunctionFieldC_gamma0_gammaH_eq_index_of_charZero
+public import Theorems.Thm_ModularCurve_laurentBaseChange_qExpFunctionFieldC_eq
+public import Theorems.Thm_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_monoidHom_gamma0_algEquiv_slash_floor_enum_ker_xH_of_eq_three
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.jqNModC_one ModularCurve.qExpandAlgHomC_apply WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero
@@ -115,15 +120,15 @@ theorem core (L : Type) [Field L] [CharZero L] (M : ℕ) [NeZero M] (H : Subgrou
       · have hneg0 : (-(γ : SL(2, ℤ))) ∈ CongruenceSubgroup.Gamma0 M := by
           have := CongruenceSubgroup.Gamma0_mem.mp γ.2
           rw [CongruenceSubgroup.Gamma0_mem]
-          simp [Matrix.SpecialLinearGroup.coe_neg, this]
+          simp [this]
         have hunits : CohCarrier.gamma0Units M ⟨-(γ : SL(2, ℤ)), hneg0⟩ =
             -CohCarrier.gamma0Units M γ := by
           ext
-          simp [CohCarrier.gamma0Units, CongruenceSubgroup.Gamma0Map, Matrix.SpecialLinearGroup.coe_neg]
+          simp [CongruenceSubgroup.Gamma0Map, Matrix.SpecialLinearGroup.coe_neg]
         have hnegH : (-(γ : SL(2, ℤ))) ∈ CohCarrier.GammaH M H :=
           CohCarrier.mem_GammaH_iff.mpr ⟨hneg0, by rw [hunits]; exact h⟩
         have hm1 : (-1 : SL(2, ℤ)) ∈ CongruenceSubgroup.Gamma0 M := by
-          rw [CongruenceSubgroup.Gamma0_mem]; simp [Matrix.SpecialLinearGroup.coe_neg]
+          rw [CongruenceSubgroup.Gamma0_mem]; simp
         have e1 : γ = ⟨-1, hm1⟩ * ⟨-(γ : SL(2, ℤ)), hneg0⟩ := by
           ext1; simp
         rw [e1, map_mul, hρneg ⟨-1, hm1⟩ rfl, hρH ⟨-(γ : SL(2, ℤ)), hneg0⟩ hnegH, mul_one]
@@ -201,7 +206,7 @@ theorem core (L : Type) [Field L] [CharZero L] (M : ℕ) [NeZero M] (H : Subgrou
     apply AlgEquiv.ext
     intro x
     have h1 := congrArg (fun e => e x) hg
-    simp only [MulSemiringAction.toAlgAut_apply, MulSemiringAction.toAlgEquiv_apply] at h1
+    simp only [MulSemiringAction.toAlgAut_apply] at h1
 
     rw [hγ]
     change g₁ x = σ x at h1

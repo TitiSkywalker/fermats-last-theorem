@@ -1,11 +1,13 @@
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_rsEulerPoly_induced_eq_finprod_twist_formalBaseChange
-import Mathlib.NumberTheory.RamificationInertia.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Topology.Algebra.InfiniteSum.Constructions
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_rsEulerPoly_induced_eq_finprod_twist_formalBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_isNicePinned_twistedDatum_formalBaseChange_of_isNicePinned_rsDatum
 
 set_option autoImplicit false
@@ -22,7 +24,7 @@ private theorem quad_coeff_degree (x y : ℂ) :
     (Polynomial.C 1 - Polynomial.C x * Polynomial.X + Polynomial.C y * Polynomial.X ^ 2).coeff 0 = 1 ∧
     (Polynomial.C 1 - Polynomial.C x * Polynomial.X + Polynomial.C y * Polynomial.X ^ 2).natDegree ≤ 2 := by
   constructor
-  · simp [Polynomial.coeff_X_pow, Polynomial.coeff_X_zero]
+  · simp [Polynomial.coeff_X_pow]
   · refine (Polynomial.natDegree_add_le _ _).trans (max_le ?_ ?_)
     · refine (Polynomial.natDegree_sub_le _ _).trans (max_le (by simp) ?_)
       exact (Polynomial.natDegree_C_mul_le _ _).trans (Polynomial.natDegree_X_le.trans one_le_two)
@@ -74,7 +76,7 @@ private theorem norm_satakePow_le (a b : ℂ) (hb : ‖b‖ = 1) :
         _ ≤ ‖a‖ * (2 * (‖a‖ + 1) ^ (n + 1)) + 2 * (‖a‖ + 1) ^ n := by gcongr
         _ ≤ 2 * (‖a‖ + 1) ^ (n + 2) := by
             rw [e1, e2]
-            nlinarith [mul_nonneg hA hp]
+            linarith [mul_nonneg hA hp]
 
 private theorem norm_eval_quadratic_sub_one_le (m m' A B x : ℂ) (hm : ‖m‖ = 1) (hm' : ‖m'‖ = 1) :
     ‖(Polynomial.C 1 - Polynomial.C (m * A) * Polynomial.X
@@ -92,7 +94,7 @@ private theorem norm_eval_quadratic_sub_one_le (m m' A B x : ℂ) (hm : ‖m‖ 
 
 private theorem pow_le_mul_sq (w : ℝ) (hw : 0 ≤ w) (f : ℕ) (hf1 : 1 ≤ f) (hf3 : f ≤ 3) :
     w ^ f ≤ w * (1 + w) ^ 2 := by
-  interval_cases f <;> nlinarith [mul_nonneg hw hw, mul_nonneg (mul_nonneg hw hw) hw]
+  interval_cases f <;> linarith [mul_nonneg hw hw, mul_nonneg (mul_nonneg hw hw) hw]
 
 private theorem bound_chain (α t : ℝ) (hα : 0 ≤ α) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (f : ℕ) (hf1 : 1 ≤ f)
     (hf3 : f ≤ 3) :
@@ -136,7 +138,7 @@ private theorem norm_inv_sub_one_le (z : ℂ) (hz : ‖z - 1‖ ≤ 1 / 2) : ‖
   have h2 : z⁻¹ - 1 = (1 - z) / z := by
     rw [sub_div, div_self hz0, one_div]
   rw [h2, norm_div, norm_sub_rev (1 : ℂ) z, div_le_iff₀ (by linarith)]
-  nlinarith [norm_nonneg (z - 1), mul_le_mul_of_nonneg_left h1 (norm_nonneg (z - 1))]
+  linarith [norm_nonneg (z - 1), mul_le_mul_of_nonneg_left h1 (norm_nonneg (z - 1))]
 
 private theorem multipliable_inv_of_summable {ι : Type*} (F : ι → ℂ)
     (hF : Summable fun i => ‖F i - 1‖) : Multipliable fun i => (F i)⁻¹ := by
@@ -356,7 +358,7 @@ private theorem norm_twFactor_sub_one_le (Φ : HeckeEigensystem ℚ ℂ) (μ : (
     rw [formalBaseChange_b, norm_pow, hb𝔓, one_pow]
   by_cases hu : IsUnramifiedCharAt μ 𝔓
   · constructor
-    · simp only [twFactor, hu, ↓reduceIte]
+    · simp only [twFactor, hu]
       refine (norm_eval_quadratic_sub_one_le _ _ _ _ x (hμ _) (by simp [hμ])).trans ?_
       rw [hB, one_mul]
       gcongr

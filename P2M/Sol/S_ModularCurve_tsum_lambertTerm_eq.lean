@@ -1,9 +1,14 @@
-import Definitions.Def_ModularCurve_TateSlots
-import Mathlib.Topology.Algebra.Valued.NormedValued
-import Mathlib.RingTheory.Valuation.Discrete.RankOne
-import Mathlib.RingTheory.MvPowerSeries.Substitution
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_TateSlots
+public import Mathlib.Topology.Algebra.Valued.NormedValued
+public import Mathlib.RingTheory.Valuation.Discrete.RankOne
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_tsum_lambertTerm_eq
 
 set_option autoImplicit false
@@ -555,7 +560,7 @@ variable {K : Type*} [CommRing K] (c : Kˣ)
 
 theorem hasSubst_slotFamily_two : MvPowerSeries.HasSubst (slotFamily K 2 c 1) :=
   MvPowerSeries.hasSubst_of_constantCoeff_zero (fun s => by
-    fin_cases s <;> simp [slotFamily, PowerSeries.C, PowerSeries.X])
+    fin_cases s <;> simp [slotFamily, PowerSeries.X])
 
 theorem prod_slotFamily_two (d : Fin 2 →₀ ℕ) :
     (d.prod fun s e => (slotFamily K 2 c 1 s) ^ e)
@@ -603,7 +608,7 @@ def genR : (LaurentSeries ℚ)ˣ :=
 
 @[scoped simp] theorem genR_inv_val :
     ((genR⁻¹ : (LaurentSeries ℚ)ˣ) : LaurentSeries ℚ) = HahnSeries.single (-1 : ℤ) (1 : ℚ) := by
-  simp [genR, HahnSeries.inv_single]
+  simp [HahnSeries.inv_single]
 
 theorem genR_pow_mul_inv_pow (i j : ℕ) :
     (genR : LaurentSeries ℚ) ^ i * ((genR⁻¹ : (LaurentSeries ℚ)ˣ) : LaurentSeries ℚ) ^ j
@@ -711,7 +716,7 @@ def pairF (ab : ℕ × ℕ) : Fin 2 →₀ ℕ :=
 
 theorem eq_pairF (d : Fin 2 →₀ ℕ) : d = pairF (d 0, d 1) := by
   ext i
-  fin_cases i <;> simp [pairF]
+  fin_cases i <;> simp
 
 theorem coeff_slotSubst_eq_boxSum (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p)
     (φ : MvPowerSeries (Fin 2) ℤ) (E : ℕ → ℕ → ℤ)
@@ -1209,7 +1214,7 @@ theorem headY_mul_eq (j : ℕ) (hj : 0 < j) (c : K) :
       have c2 : (k + 2).choose 2 = (k + 1) + (k + 1).choose 2 := by
         simpa [Nat.choose_one_right] using Nat.choose_succ_succ' (k + 1) 1
       have c1 : (k + 1).choose 2 = k + k.choose 2 := by
-        simpa [Nat.choose_one_right] using Nat.choose_succ_succ' k 1
+        simpa using Nat.choose_succ_succ' k 1
       rw [c3, c2, c1]
       push_cast
       ring

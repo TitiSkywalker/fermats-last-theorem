@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import Theorems.Thm_CerednikDrinfeld_QM_IsCoarseModuli_existsUnique_comp_eq_and_isIso
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import Theorems.Thm_CerednikDrinfeld_QM_IsCoarseModuli_existsUnique_comp_eq_and_isIso
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsCoarseModuli_exists_iso_comp_eq_of_isCoarseModuli
 
 set_option autoImplicit false

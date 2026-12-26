@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_CubicInductionForm_whittakerLoc_ne_zero
 
 set_option autoImplicit false

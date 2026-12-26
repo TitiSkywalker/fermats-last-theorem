@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +26,7 @@ lemma map_op_apply_eq_of_left_eq {A B : Over S} (k k' : A ⟶ B) (h : k.left = k
 
 lemma map_op_apply_eq_self {A : Over S} (k : A ⟶ A) (h : k.left = 𝟙 _) (x : G.obj (op A)) :
     G.map k.op x = x := by
-  rw [show k = 𝟙 A from Over.OverMorphism.ext (by simpa using h), op_id, Functor.map_id_apply]
+  rw [show k = 𝟙 A from Over.OverMorphism.ext (h), op_id, Functor.map_id_apply]
 
 lemma map_op_map_op_apply {A B B' : Over S} (k : A ⟶ B) (k' : B ⟶ B') (x : G.obj (op B')) :
     G.map k.op (G.map k'.op x) = G.map (k ≫ k').op x := by
@@ -87,7 +93,7 @@ lemma OverTotal.toFibre_ofFibre (T : Over S) (x : G.obj (op T)) :
 
 lemma OverTotal.ofFibre_toFibre (T : Over S) (b : G.OverTotal T.left) (hb : b.1 = T.hom) :
     OverTotal.ofFibre T (OverTotal.toFibre T b hb) = b :=
-  OverTotal.ext' (by simpa using hb.symm) (map_op_map_op_map_op_apply_eq_self _ _ _ (by simp) _)
+  OverTotal.ext' (hb.symm) (map_op_map_op_map_op_apply_eq_self _ _ _ (by simp) _)
 
 lemma OverTotal.toFibre_naturality {T T' : Over S} (φ : T ⟶ T') (b : G.OverTotal T'.left) (hb : b.1 = T'.hom)
     (hb' : (G.overTotal.map φ.left.op b).1 = T.hom) :

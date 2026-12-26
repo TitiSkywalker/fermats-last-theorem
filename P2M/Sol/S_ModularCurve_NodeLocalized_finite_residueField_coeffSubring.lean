@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeDescent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeDescent
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_NodeLocalized_finite_residueField_coeffSubring
 
 set_option autoImplicit false
@@ -76,9 +82,9 @@ theorem isUnit_A_of_isUnit_V (x : ↥(V A K)) (hx : IsUnit x) :
     IsUnit (⟨((x : ↥K) : AlgebraicClosure ℚ), (mem_V A K).mp x.2⟩ : A) := by
   obtain ⟨g, hg⟩ := hx.exists_right_inv
   have hg' : (x : ↥K) * (g : ↥K) = 1 := by
-    have := congrArg Subtype.val hg; simpa using this
+    have := congrArg Subtype.val hg; exact this
   have hg'' : ((x : ↥K) : AlgebraicClosure ℚ) * ((g : ↥K) : AlgebraicClosure ℚ) = 1 := by
-    have := congrArg (fun t : ↥K => (t : AlgebraicClosure ℚ)) hg'; simpa using this
+    have := congrArg (fun t : ↥K => (t : AlgebraicClosure ℚ)) hg'; exact this
   exact isUnit_iff_exists_inv.mpr ⟨⟨((g : ↥K) : AlgebraicClosure ℚ), (mem_V A K).mp g.2⟩, Subtype.ext hg''⟩
 
 theorem 𝔭_ne_bot (hq𝔭 : ((q : ℕ) : 𝓞 ↥K) ∈ 𝔭 A K) : 𝔭 A K ≠ ⊥ := by
@@ -105,7 +111,7 @@ theorem mem_V_of_mem_D (x : ↥K) (hx : x ∈ D A K) : x ∈ V A K := by
     rw [this, zero_mul] at hg
     exact zero_ne_one hg
   have hg' : (s : ↥K) * (g : ↥K) = 1 := by
-    have := congrArg Subtype.val hg; simpa using this
+    have := congrArg Subtype.val hg; exact this
   have : (g : ↥K) = ((algebraMap (𝓞 ↥K) ↥K) s)⁻¹ := eq_inv_of_mul_eq_one_right hg'
   rw [← this]; exact g.2
 
@@ -131,7 +137,7 @@ theorem inv_uniformizer_mem (hq𝔭 : ((q : ℕ) : 𝓞 ↥K) ∈ 𝔭 A K) (x :
     obtain ⟨y', hy'⟩ := hu.exists_right_inv
     apply hxD
     have h1 : x⁻¹ * (y' : ↥K) = 1 := by
-      have := congrArg Subtype.val hy'; simpa using this
+      have := congrArg Subtype.val hy'; exact this
     have : (y' : ↥K) = x := by
       have := eq_inv_of_mul_eq_one_right h1
       rw [this, inv_inv]
@@ -147,7 +153,7 @@ theorem inv_uniformizer_mem (hq𝔭 : ((q : ℕ) : 𝓞 ↥K) ∈ 𝔭 A K) (x :
 
   have hyK : (x⁻¹ : ↥K) = ((u : ↥(D A K)) : ↥K) * ((π : ↥K)) ^ n := by
     have := congrArg Subtype.val hyu
-    simpa using this
+    exact this
   have hπ0 : ((π : ↥K)) ≠ 0 := fun h => hπ.ne_zero (Subtype.ext h)
   have key : ((π : ↥K))⁻¹ = x * ((u : ↥(D A K)) : ↥K) * ((π : ↥K)) ^ (n - 1) := by
     have h2 : x * ((u : ↥(D A K)) : ↥K) * ((π : ↥K)) ^ (n - 1) * (π : ↥K) = 1 := by
@@ -167,7 +173,7 @@ theorem mem_D_of_mem_V (hq𝔭 : ((q : ℕ) : 𝓞 ↥K) ∈ 𝔭 A K) (hqV : ¬
   obtain ⟨m, w, hqw⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hqD0 hπ
   have hqK : ((q : ℕ) : ↥K) = ((w : ↥(D A K)) : ↥K) * ((π : ↥K)) ^ m := by
     have := congrArg Subtype.val hqw
-    simpa using this
+    exact this
   have hqinv : (((q : ℕ) : ↥K))⁻¹ ∈ V A K := by
     rw [hqK, mul_inv, ← inv_pow]
     refine mul_mem ?_ (pow_mem hπinv _)
@@ -175,7 +181,7 @@ theorem mem_D_of_mem_V (hq𝔭 : ((q : ℕ) : 𝓞 ↥K) ∈ 𝔭 A K) (hqV : ¬
     have hprod : (((w : ↥(D A K)) : ↥K)) * (((w⁻¹ : (↥(D A K))ˣ) : ↥(D A K)) : ↥K) = 1 := by
       have h := w.mul_inv
       have := congrArg (fun t : ↥(D A K) => (t : ↥K)) h
-      simp only [Subalgebra.coe_mul, Subalgebra.coe_one] at this
+      simp only [Subalgebra.coe_one] at this
       exact this
     have hwinv : (((w : ↥(D A K)) : ↥K))⁻¹ = (((w⁻¹ : (↥(D A K))ˣ) : ↥(D A K)) : ↥K) :=
       (eq_inv_of_mul_eq_one_right hprod).symm

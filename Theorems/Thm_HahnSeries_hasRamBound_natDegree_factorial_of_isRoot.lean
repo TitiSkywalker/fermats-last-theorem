@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HahnSeries_RamificationBound
-import P2M.Util
-import P2M.Sol.S_HahnSeries_hasRamBound_natDegree_factorial_of_isRoot
+module
+public import Mathlib
+public import Definitions.Def_HahnSeries_RamificationBound
+public import P2M.Util
+public import P2M.Sol.S_HahnSeries_hasRamBound_natDegree_factorial_of_isRoot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem HahnSeries.hasRamBound_natDegree_factorial_of_isRoot
     {K : Type*} [Field K] [IsAlgClosed K] [CharZero K]

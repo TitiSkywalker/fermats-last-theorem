@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_Matrix_exists_eq_iwahori_mul_diagonal_mul_iwahori_or_eq_atkinLehner_mul_of_mem_iwahori
 
@@ -133,7 +139,7 @@ theorem adjugate_mem_intMat {M : M₂} (hM : M ∈ intMat v) : M.adjugate ∈ in
   rw [Matrix.adjugate_fin_two]
   intro i j
   fin_cases i <;> fin_cases j
-  · simpa using hM 1 1
+  · exact hM 1 1
   · simpa using neg_mem (hM 0 1)
   · simpa using neg_mem (hM 1 0)
   · simpa using hM 0 0
@@ -180,13 +186,13 @@ theorem tMi_mul_mul_tM_mem_iff {Y : M₂} (hY : Y ∈ intMat v) :
     tMi v * Y * tM v ∈ intMat v ↔ Valued.v (Y 1 0) < 1 := by
   rw [← pr_inv_mul_mem_integers_iff v (hY 1 0), tMi_mul_mul_tM, mem_intMat_iff]
   constructor
-  · intro h; simpa using h 1 0
+  · intro h; exact h 1 0
   · intro h i j
     fin_cases i <;> fin_cases j
-    · simpa using hY 0 0
+    · exact hY 0 0
     · simpa using mul_mem (pr_mem_integers v) (hY 0 1)
-    · simpa using h
-    · simpa using hY 1 1
+    · exact h
+    · exact hY 1 1
 
 theorem exists_exp_valued_det {Y : M₂} (hY : Y ∈ intMat v) (hdet : Y.det ≠ 0) :
     ∃ m : ℤ, m ≤ 0 ∧ Valued.v Y.det = WithZero.exp m := by
@@ -285,10 +291,10 @@ theorem exists_iwahori_mul_tbM_mul {Y : M₂} (hY : Y ∈ intMat v) (h00 : ϖ⁻
   have hy : -(β * α'⁻¹ * δ⁻¹) ∈ 𝓞v := neg_mem (mul_mem (mul_mem hβO hα'i) hδi)
   refine ⟨!![α', β; 0, δ], !![α'⁻¹, -(β * α'⁻¹ * δ⁻¹); 0, δ⁻¹], !![1, 0; ϖ * γ * δ⁻¹, 1], !![1, 0; -(ϖ * γ * δ⁻¹), 1],
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [hα'O, hβO, zero_mem, hδO]
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [hα'O, hβO, hδO]
   · intro i j; fin_cases i <;> fin_cases j <;> simp [hα'i, hδi, zero_mem, hy]
   · intro i j; fin_cases i <;> fin_cases j <;> simp [one_mem, zero_mem, hx]
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [one_mem, zero_mem, hnx]
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [zero_mem, hnx]
   · ext i j : 1; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp) <;> ring
   · ext i j : 1; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp) <;> ring
   · ext i j : 1; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
@@ -367,7 +373,7 @@ def alMi : M₂ := !![0, ϖ⁻¹; 1, 0]
 
 theorem alM_mul_alMi : alM v * alMi v = 1 := by
   have hp0 := pr_ne_zero' v
-  ext i j : 1; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, alM, alMi, mul_inv_cancel₀ hp0]
+  ext i j : 1; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, alM, alMi, mul_inv_cancel₀ hp0]
 theorem alMi_mul_alM : alMi v * alM v = 1 := by
   have hp0 := pr_ne_zero' v
   ext i j : 1; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, alM, alMi, inv_mul_cancel₀ hp0]

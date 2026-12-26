@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_NormPowChar
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_NumberField_NormPowChar
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_eq_of_archLocalChar_eq_ideleNorm_cpow_of_archLocalChar_eq_ideleNorm_cpow
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -48,7 +52,7 @@ theorem exists_unit_of_rat (v : InfinitePlace K) (q : ℚ) (hq : 0 < q) :
     rw [hy, extensionEmbedding_coe, hxK, map_ratCast, map_ratCast]
     norm_cast
   have hnorm : ‖y‖ = q := by
-    rw [← norm_ext, hemb]; simp [abs_of_pos hq, hq.le]
+    rw [← norm_ext, hemb]; simp [hq.le]
   have hy0 : y ≠ 0 := by
     intro h; rw [h, norm_zero] at hnorm; exact absurd hnorm (by exact_mod_cast hq.ne)
   exact ⟨Units.mk0 y hy0, hemb, hnorm⟩
@@ -85,7 +89,7 @@ theorem main (χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (v : InfinitePlace K) (�
     push_cast at this
     simp only [Complex.add_im, Complex.mul_im, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
       Complex.I_re, Complex.I_im, Complex.natCast_re, Complex.natCast_im, Complex.intCast_re, Complex.intCast_im,
-      Complex.re_ofNat, Complex.im_ofNat, mul_zero, zero_mul, add_zero, sub_zero, mul_one, zero_add] at this
+      Complex.re_ofNat, mul_zero, zero_mul, add_zero, sub_zero, mul_one, zero_add] at this
     linarith
   by_contra hne
   have hΔ : τ - τ' ≠ 0 := sub_ne_zero.mpr hne

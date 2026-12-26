@@ -1,20 +1,25 @@
-import Mathlib
-import Definitions.Def_CohCarrier_HeckeData
-import Definitions.Def_CuspForm_TWLevelHeckeModule
-import Definitions.Def_CuspForm_TWLevelHeckeRing
-import Theorems.Thm_CohCarrier_exists_atkinLehnerOp_iDegL_jDegL_five_identities_of_prime
-import Theorems.Thm_CohCarrier_HeckeData_exists_linearEquiv_ML_of_degeneracy_atkinLehner_identities
-import Theorems.Thm_CohCarrier_HeckeData_exists_linearEquiv_ML_of_toML_op_sub_opAlgHom_pow_mem
-import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
-import Theorems.Thm_CohCarrier_heckeT_diamondRaw_comm
-import Theorems.Thm_CohCarrier_exists_gamma0_lift_dvd
-import Theorems.Thm_CohCarrier_H1_moduleFinite
-import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
-import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_dvd
-import Theorems.Thm_CohCarrier_jDeg_heckeT_comm_flat
-import Theorems.Thm_CohCarrier_jDeg_heckeT_comm_of_dvd_of_coprime
-import Theorems.Thm_CohCarrier_jDeg_diamondRaw_comm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_HeckeData
+public import Definitions.Def_CuspForm_TWLevelHeckeModule
+public import Definitions.Def_CuspForm_TWLevelHeckeRing
+public import Theorems.Thm_CohCarrier_exists_atkinLehnerOp_iDegL_jDegL_five_identities_of_prime
+public import Theorems.Thm_CohCarrier_HeckeData_exists_linearEquiv_ML_of_degeneracy_atkinLehner_identities
+public import Theorems.Thm_CohCarrier_HeckeData_exists_linearEquiv_ML_of_toML_op_sub_opAlgHom_pow_mem
+public import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
+public import Theorems.Thm_CohCarrier_heckeT_diamondRaw_comm
+public import Theorems.Thm_CohCarrier_exists_gamma0_lift_dvd
+public import Theorems.Thm_CohCarrier_H1_moduleFinite
+public import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
+public import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_dvd
+public import Theorems.Thm_CohCarrier_jDeg_heckeT_comm_flat
+public import Theorems.Thm_CohCarrier_jDeg_heckeT_comm_of_dvd_of_coprime
+public import Theorems.Thm_CohCarrier_jDeg_diamondRaw_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_TWLevel_exists_linearEquiv_ML_HR_init_of_toML_diamondL_eq
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex IharaLemma.IdempotentSplitting.isScalarTower_base_cornerModule IharaLemma.IdempotentSplitting.isScalarTower_base_cornerRing IharaLemma.IdempotentSplitting.algebraBaseCornerRing IharaLemma.IdempotentSplitting.smulCornerModule IharaLemma.IdempotentSplitting.moduleCornerModule IharaLemma.IdempotentSplitting.isLocalRing_cornerRing IharaLemma.IdempotentSplitting.coeOutCornerRing IharaLemma.IdempotentSplitting.isMaximal_𝔪 IharaLemma.IdempotentSplitting.isScalarTower_cornerModule IharaLemma.IdempotentSplitting.isLocalization_cornerRing
 attribute [-simp] CohCarrier.uMat_apply_10 CohCarrier.rightQuotEquivOfDvd_apply CohCarrier.uMat_apply_11 CohCarrier.uMat_apply_01 CohCarrier.uMat_apply_00 CohCarrier.coe_uElt CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply IharaLemma.IdempotentSplitting.cornerRingLinearEquiv_apply IharaLemma.IdempotentSplitting.cornerRingLinearEquiv_symm_apply IharaLemma.IdempotentSplitting.coe_cornerSmul IharaLemma.IdempotentSplitting.mk.injEq IharaLemma.IdempotentSplitting.mk.sizeOf_spec IharaLemma.IdempotentSplitting.coe_toCornerRing IharaLemma.toCorner_apply
@@ -68,7 +73,7 @@ def toGamma0 (σ : Gamma0 (M * q)) : Gamma0 M :=
 theorem gamma0Units_toGamma0 (σ : Gamma0 (M * q)) :
     gamma0Units M (toGamma0 M q σ) = ZMod.unitsMap (dvd_mul_right M q) (gamma0Units (M * q) σ) := by
   apply Units.ext
-  simp [gamma0Units, Gamma0Map, toGamma0, ZMod.unitsMap]
+  simp [Gamma0Map, toGamma0, ZMod.unitsMap]
 
 theorem iDegL_diamondRaw (𝒪 : Type) [CommRing 𝒪] (σ : Gamma0 (M * q)) (φ : H1 M H 𝒪) :
     iDegL M (M * q) H H' 1 𝒪 𝒪 h1 (diamondRaw M H 𝒪 (toGamma0 M q σ) φ) =
@@ -395,7 +400,7 @@ variable {𝒪 : Type} [CommRing 𝒪] {k : Type} [Field k] [Algebra 𝒪 k]
 def R : D₁.FreeAlg →ₐ[𝒪] D₂.FreeAlg := MvPolynomial.rename eG
 
 @[scoped simp] theorem R_X (g : D₁.Gen) : R D₁ D₂ eG (MvPolynomial.X g) = MvPolynomial.X (eG g) := by
-  simp [R, MvPolynomial.rename_X]
+  simp [R]
 
 theorem thetaTilde_R (hθ : ∀ g, D₂.θbar (eG g) = D₁.θbar g) (f : D₁.FreeAlg) :
     D₂.thetaTilde (R D₁ D₂ eG f) = D₁.thetaTilde f := by
@@ -407,10 +412,10 @@ theorem R_mem_primeCompl (hθ : ∀ g, D₂.θbar (eG g) = D₁.θbar g) (s : D�
   intro h
   apply hs
   have h' : D₂.thetaTilde (R D₁ D₂ eG (s : D₁.FreeAlg)) = 0 := by
-    simp only [HeckeData.mTheta, RingHom.mem_ker] at h
+    simp only [HeckeData.mTheta] at h
     exact h
   rw [thetaTilde_R D₁ D₂ eG hθ] at h'
-  simp only [HeckeData.mTheta, RingHom.mem_ker] at h'
+  simp only [HeckeData.mTheta] at h'
   exact h'
 
 def RS (hθ : ∀ g, D₂.θbar (eG g) = D₁.θbar g) (s : D₁.mTheta.primeCompl) : D₂.mTheta.primeCompl :=

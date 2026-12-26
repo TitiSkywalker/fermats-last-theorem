@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_card_stabilizer_sup_zpowers_negOne_mul_card_inf_eq_two_mul_card_stabilizer
 
 set_option autoImplicit false
@@ -68,7 +74,7 @@ private theorem card_fiber (q : orbitRel.Quotient H (orbit G a)) :
     rw [QuotientGroup.rightRel_apply, Subgroup.mem_subgroupOf, Subtype.ext_iff]
     show Quotient.mk (QuotientGroup.rightRel H) ((k : G) * g₀) = Quotient.mk _ ((k' : G) * g₀) ↔ _
     rw [Quotient.eq, QuotientGroup.rightRel_apply]
-    simp [mul_assoc]
+    simp
   let ψ : Quotient (QuotientGroup.rightRel (H.subgroupOf K)) → {c // fib H a c = q} :=
     Quotient.lift φ (fun k k' h => (hφ k k').mpr h)
   have hψ : Function.Bijective ψ := by
@@ -92,7 +98,7 @@ private theorem card_fiber (q : orbitRel.Quotient H (orbit G a)) :
         · apply Subtype.ext
           show Quotient.mk (QuotientGroup.rightRel H) (((h : G)⁻¹ * g * g₀⁻¹) * g₀) = Quotient.mk _ g
           refine Quotient.sound (QuotientGroup.rightRel_apply.mpr ?_)
-          simp [mul_assoc]
+          simp
   rw [← Nat.card_eq_of_bijective ψ hψ, Subgroup.relIndex, Subgroup.index,
     Nat.card_congr (QuotientGroup.quotientRightRelEquivQuotientLeftRel (H.subgroupOf K))]
 

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
-import Theorems.Thm_Module_free_and_finrank_tensorProduct_quot_span_tmul_pow_sub_eq_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
+public import Theorems.Thm_Module_free_and_finrank_tensorProduct_quot_span_tmul_pow_sub_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_forall_exists_le_m_of_one_le
 
 set_option autoImplicit false
@@ -44,8 +49,7 @@ theorem finite_expand (n : ℕ) (hn : 1 ≤ n) : (Polynomial.expand R n : R[X] �
       rw [pow_succ, ← mul_assoc]
       exact h.mul φ hX
   ·
-    have : φ.comp (algebraMap R R[X]) = algebraMap R R[X] := by
-      exact RingHom.ext fun r => hφC r
+    have : φ.comp (algebraMap R R[X]) = algebraMap R R[X] := RingHom.ext fun r => hφC r
     exact RingHom.FiniteType.of_comp_finiteType (f := algebraMap R R[X])
       (by rw [this, RingHom.finiteType_algebraMap]; infer_instance)
 

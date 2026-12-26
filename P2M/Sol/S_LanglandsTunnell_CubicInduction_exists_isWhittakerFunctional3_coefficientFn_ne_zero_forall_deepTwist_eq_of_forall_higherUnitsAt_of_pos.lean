@@ -1,31 +1,26 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isWhittakerFunctional3_psiLocal_and_inv_eq_jacquetValue_and_eq_sum
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isWhittakerFunctional3_psiLocal_and_inv_eq_jacquetValue_and_eq_sum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_isWhittakerFunctional3_coefficientFn_ne_zero_forall_deepTwist_eq_of_forall_higherUnitsAt_of_pos
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply
 
@@ -78,7 +73,7 @@ theorem continuous_det3 : Continuous (Matrix.GeneralLinearGroup.det : LocalGL3 p
     rw [this]; exact Units.continuous_val.matrix_det
   · have : (fun g : LocalGL3 p => (((Matrix.GeneralLinearGroup.det g)⁻¹ : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ)) =
         fun g : LocalGL3 p => (((g⁻¹ : LocalGL3 p) : Matrix (Fin 3) (Fin 3) (p.adicCompletion ℚ))).det := by
-      funext g; rw [← map_inv]; simp [Matrix.GeneralLinearGroup.val_det_apply]
+      funext g; rw [← map_inv]; simp
     refine (continuous_congr (fun g => congrFun this g)).2 ?_
     exact Units.continuous_coe_inv.matrix_det
 
@@ -268,7 +263,7 @@ theorem cubeFun_apply (d : ℕ) (r : Fin 3 → p.adicCompletion ℚ) :
   simp only [cubeFun, Set.indicator_apply, Set.mem_setOf_eq, Pi.one_apply]
 
 theorem cube_eq_pi (d : ℕ) : {r : Fin 3 → p.adicCompletion ℚ | ∀ i, r i ∈ sball p d} = Set.pi Set.univ (fun _ => sball p d) := by
-  ext r; simp [Set.mem_pi]
+  ext r; simp
 
 theorem isClopen_cube (d : ℕ) : IsClopen {r : Fin 3 → p.adicCompletion ℚ | ∀ i, r i ∈ sball p d} := by
   have : {r : Fin 3 → p.adicCompletion ℚ | ∀ i, r i ∈ sball p d} = ⋂ i, (fun r => r i) ⁻¹' sball p d := by
@@ -317,7 +312,7 @@ theorem selfDualHaarAt_sball_ne_top (d : ℕ) : selfDualHaarAt ℚ p (sball p d)
   refine ne_top_of_le_ne_top ?_ (measure_mono (sball_subset_integers p d))
   simp only [selfDualHaarAt, Measure.smul_apply]
   rw [← coe_integersPositiveCompacts, Measure.addHaarMeasure_self]
-  simp [ENNReal.smul_def]
+  simp
 
 theorem selfDualHaarAt_sball_toReal_pos (d : ℕ) : 0 < (selfDualHaarAt ℚ p (sball p d)).toReal :=
   ENNReal.toReal_pos (selfDualHaarAt_sball_ne_zero p d) (selfDualHaarAt_sball_ne_top p d)
@@ -358,7 +353,7 @@ theorem jacquetTruncated3_cellSectionOf_cubeFun (χ : Fin 3 → ((p.adicCompleti
       rw [if_pos hall, Set.indicator_of_mem hq, Pi.one_apply, psiLocal_eq_one_of_mem_integers ℚ p _ hmem]; ring
     · have hnall : ¬ ∀ i, ![q.1, q.2.2, q.2.1] i ∈ sball p d := by
         intro h; apply hq
-        exact Set.mem_prod.2 ⟨by simpa using h 0, Set.mem_prod.2 ⟨by simpa using h 2, by simpa using h 1⟩⟩
+        exact Set.mem_prod.2 ⟨h 0, Set.mem_prod.2 ⟨by simpa using h 2, by simpa using h 1⟩⟩
       rw [if_neg hnall, Set.indicator_of_notMem hq]; ring
   have hsub : T ⊆ unipotentBall3 p c := by
     rintro q hq
@@ -564,7 +559,7 @@ theorem small_mul (χ : Fin 3 → ((p.adicCompletion ℚ)ˣ →* ℂˣ)) {d : �
     have hpl := plucker p g
     have : n / m = b₁ / c * (o / m) - b₂ / c := by
       field_simp
-      simp only [← hcdef, ← hndef, ← hodef, ← hmdef, ← hb₁, ← hb₂] at hpl ⊢
+      simp only [← hcdef, ← hndef, ← hodef, ← hmdef, ← hb₁] at hpl ⊢
       linear_combination hpl
     rw [this]
     exact v_sub_le p (v_mul_le p hr₁ (hr₃.trans he.le)) hr₂
@@ -761,7 +756,7 @@ theorem main
     rw [Pi.zero_apply, hcoefg, hcoef₀, mul_inv_cancel, jacquetWhittaker3_apply] at h1
     have h2 : gl3AmbientRightTranslate (R := ℂ) (1 : LocalGL3 p) (cellSectionOf p lam' (cubeFun p d)) =
         cellSectionOf p lam' (cubeFun p d) := by
-      funext x; simp [gl3AmbientRightTranslate]
+      funext x; simp
     rw [h2] at h1
     exact (mul_ne_zero (tw_ne_zero p χ _) (jacquetValue_cellSectionOf_cubeFun_ne_zero p lam' d)) h1
   ·

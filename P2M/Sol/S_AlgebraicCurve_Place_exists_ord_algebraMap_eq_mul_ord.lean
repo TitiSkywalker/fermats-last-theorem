@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_exists_ord_algebraMap_eq_mul_ord
 
 set_option autoImplicit false
@@ -52,7 +58,7 @@ private theorem mem_iff_ord_nonneg' {f : F} (hf : f ≠ 0) :
 private theorem exists_ord_pos_mem' : ∃ f : F, f ≠ 0 ∧ 0 < v.ord f ∧ f ∈ v.toValuationSubring := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
   refine ⟨(π : F), ?_, ?_, π.2⟩
-  · simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+  · simpa [ne_eq] using hπ.ne_zero
   · rw [v.ord_coe_irreducible hπ]
     exact one_pos
 
@@ -76,7 +82,7 @@ theorem rowMain (w : Place K F') (v : Place K F)
       exact (ValuationSubring.mem_comap).mpr h
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
   have hπF : (π : F) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ZeroMemClass.coe_eq_zero] using hπ.ne_zero
   have hπF' : algebraMap F F' (π : F) ≠ 0 := by simpa using hπF
 
   have he0 : 0 ≤ w.ord (algebraMap F F' (π : F)) := w.ord_nonneg_of_mem' (hmem π.2)
@@ -99,9 +105,9 @@ theorem rowMain (w : Place K F') (v : Place K F)
     have h2 : 0 ≤ w.ord (algebraMap F F' ((↑(u⁻¹) : v.toValuationSubring) : F)) :=
       w.ord_nonneg_of_mem' (hmem (↑(u⁻¹) : v.toValuationSubring).2)
     have hu0 : ((u : v.toValuationSubring) : F) ≠ 0 := by
-      simp [ne_eq, ZeroMemClass.coe_eq_zero]
+      simp [ZeroMemClass.coe_eq_zero]
     have hu0' : ((↑(u⁻¹) : v.toValuationSubring) : F) ≠ 0 := by
-      simp [ne_eq, ZeroMemClass.coe_eq_zero]
+      simp [ne_eq]
     have hprod : ((u : v.toValuationSubring) : F) * ((↑(u⁻¹) : v.toValuationSubring) : F) = 1 := by
       have := u.mul_inv
       rw [Subtype.ext_iff] at this
@@ -118,7 +124,7 @@ theorem rowMain (w : Place K F') (v : Place K F)
   · simp
   obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
   have hu0 : ((u : v.toValuationSubring) : F) ≠ 0 := by
-    simp [ne_eq, ZeroMemClass.coe_eq_zero]
+    simp [ne_eq]
   conv_lhs => rw [hu]
   rw [map_mul, map_zpow₀, w.ord_mul ((map_ne_zero (algebraMap F F')).mpr hu0) (zpow_ne_zero _ hπF'),
     hunit u, zero_add, w.ord_zpow, mul_comm]

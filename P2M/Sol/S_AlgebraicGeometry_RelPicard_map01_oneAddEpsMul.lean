@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_PicDualNumberDeformationClassSpec
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_PicDualNumberDeformationClassSpec
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_map01_oneAddEpsMul
 
 set_option autoImplicit false

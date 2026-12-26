@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_MazurAdmissible_GaloisModule
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_MazurAdmissible_GaloisModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MazurAdmissible_filtAlpha_eq_filtAlpha
 
 set_option autoImplicit false
@@ -137,7 +142,7 @@ theorem isSimpleModule_of_natCard_prime {R N : Type*} [Ring R] [AddCommGroup N] 
       intro x hx
       have hs : Subsingleton P := (Nat.card_eq_one_iff_unique.mp h1).1
       have : (⟨x, hx⟩ : P) = 0 := Subsingleton.elim _ _
-      simpa using congrArg Subtype.val this
+      exact congrArg Subtype.val this
     · right
       apply Submodule.toAddSubgroup_injective
       rw [Submodule.top_toAddSubgroup]

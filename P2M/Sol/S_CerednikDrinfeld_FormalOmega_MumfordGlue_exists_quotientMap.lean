@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_MumfordGlue
-import Definitions.Def_CerednikDrinfeld_MumfordTower
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_finite_cover_isPullback_inEdgeChart_of_finite
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_algHom_chartERing_line_eq_of_inEdgeChart_of_finite
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_MumfordGlue
+public import Definitions.Def_CerednikDrinfeld_MumfordTower
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_finite_cover_isPullback_inEdgeChart_of_finite
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_algHom_chartERing_line_eq_of_inEdgeChart_of_finite
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_MumfordGlue_exists_quotientMap
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
@@ -403,7 +407,7 @@ noncomputable def locLift {B C : Type} [CommRing B] [CommRing C] [Algebra 𝒪 B
 
 theorem locLift_algebraMap {B C : Type} [CommRing B] [CommRing C] [Algebra 𝒪 B] [Algebra 𝒪 C] (ψ : B →ₐ[𝒪] C) (b x : B) :
     locLift ψ b (algebraMap B (Localization.Away b) x) = algebraMap C (Localization.Away (ψ b)) (ψ x) :=
-  IsLocalization.Away.lift_eq b (hg := by exact IsLocalization.Away.algebraMap_isUnit (S := Localization.Away (ψ b)) (ψ b)) x
+  IsLocalization.Away.lift_eq b (hg := IsLocalization.Away.algebraMap_isUnit (S := Localization.Away (ψ b)) (ψ b)) x
 
 theorem locLift_comp_toAlgHom {B C : Type} [CommRing B] [CommRing C] [Algebra 𝒪 B] [Algebra 𝒪 C] (ψ : B →ₐ[𝒪] C) (b : B) :
     (locLift ψ b).comp (IsScalarTower.toAlgHom 𝒪 B (Localization.Away b)) =

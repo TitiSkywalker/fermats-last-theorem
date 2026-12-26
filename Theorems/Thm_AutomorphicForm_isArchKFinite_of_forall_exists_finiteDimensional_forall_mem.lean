@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_isArchKFinite_of_forall_exists_finiteDimensional_forall_mem
+module
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_isArchKFinite_of_forall_exists_finiteDimensional_forall_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

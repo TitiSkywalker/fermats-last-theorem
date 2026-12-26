@@ -1,6 +1,11 @@
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_decompositionSubgroup_padicPlace_le_closure_range_localGaloisToGlobal
 
 set_option autoImplicit false
@@ -92,8 +97,7 @@ private theorem mem_topologicalClosure_of_forall_exists_apply_eq
   rw [mem_closure_iff]
   intro U hU hσU
   have hV : IsOpen ((fun g => σ * g) ⁻¹' U) := hU.preimage (continuous_const_mul σ)
-  have h1V : (1 : L ≃ₐ[K] L) ∈ (fun g => σ * g) ⁻¹' U := by
-    simpa using hσU
+  have h1V : (1 : L ≃ₐ[K] L) ∈ (fun g => σ * g) ⁻¹' U := hσU
   obtain ⟨E, hfin, hE⟩ := (krullTopology_mem_nhds_one_iff K L _).mp (hV.mem_nhds h1V)
   haveI : FiniteDimensional K E := hfin
   obtain ⟨α, hα⟩ := Field.exists_primitive_element K E

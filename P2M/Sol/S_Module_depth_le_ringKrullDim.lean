@@ -1,10 +1,14 @@
-import Definitions.Def_Patching_SystemTypes
-import Mathlib.RingTheory.KrullDimension.Basic
-import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
-import Mathlib.RingTheory.Support
-import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import P2M.Util
+module
+public import Definitions.Def_Patching_SystemTypes
+public import Mathlib.RingTheory.KrullDimension.Basic
+public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+public import Mathlib.RingTheory.Support
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_depth_le_ringKrullDim
 
 set_option autoImplicit false
@@ -72,7 +76,7 @@ private lemma depth_le_krullDim_support' [Nontrivial M] [Module.Finite R M] :
         Module.mem_annihilator] at hz ⊢
       intro m
       apply hl.1
-      simpa [smul_comm x, mul_smul] using hz m)
+      simpa [mul_smul] using hz m)
     rw [h] at this
     replace this := (add_le_add (ringKrullDim_le_of_surjective f hf) le_rfl).trans this
     cases h2 : ringKrullDim (R ⧸ annihilator R (QuotSMulTop x M)) with
@@ -98,7 +102,7 @@ private lemma depth_le_krullDim_support' [Nontrivial M] [Module.Finite R M] :
         le_sSup ⟨l, hl.2, fun r hr => hl' r (List.mem_cons_of_mem _ hr), rfl⟩
       exact hld.trans IH
     replace hlen := WithTop.coe_le_coe.mp hlen
-    simp only [List.length_cons, ge_iff_le]
+    simp only [List.length_cons]
     omega
 
 private lemma depth_le_dim_annihilator' [Nontrivial M] [Module.Finite R M] :

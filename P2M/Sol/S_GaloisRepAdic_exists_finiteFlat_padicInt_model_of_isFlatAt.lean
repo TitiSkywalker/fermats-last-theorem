@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_CompletionBridge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_exists_finiteFlat_padicInt_model_of_isFlatAt
 
 set_option autoImplicit false
@@ -231,7 +237,7 @@ theorem ptsQbar_symm_mul (f g : WithConv (H →ₐ[Rp] K)) :
   have hext : ∀ (F G : WithConv (H →ₐ[Rp] Q)), (∀ h : H, F h = G h) → F = G := by
     intro F G hFG
     have : WithConv.ofConv F = WithConv.ofConv G := AlgHom.ext hFG
-    simpa using congrArg WithConv.toConv this
+    exact congrArg WithConv.toConv this
   apply hext
   intro h
   let 𝓡 := Coalgebra.Repr.arbitrary Rp h

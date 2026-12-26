@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ContinuousLinearMap_apply_comp_comp_torusEmb_eq_sum_laurentCoeff_mul_of_apply_fourier_eq
 
 set_option autoImplicit false
@@ -59,7 +65,7 @@ private lemma TT_pow_eval (k : ℕ) (θ : AddCircle (1 : ℝ)) :
     intro f
     show AddMonoidAlgebra.lift ℂ ℂ ℤ χ f = _
     rw [AddMonoidAlgebra.lift_apply]
-    simp only [Finsupp.sum, smul_eq_mul]
+    simp only [smul_eq_mul]
     rfl
   calc ((fourier 1 θ : ℂ) + fourier (-1) θ) ^ k = φ ((T 1 + T (-1)) ^ k) := by
           rw [map_pow, map_add, hφT, hφT]

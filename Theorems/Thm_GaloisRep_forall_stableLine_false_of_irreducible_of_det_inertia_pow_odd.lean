@@ -1,7 +1,12 @@
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
-import P2M.Sol.S_GaloisRep_forall_stableLine_false_of_irreducible_of_det_inertia_pow_odd
+module
+public import Definitions.Def_GaloisRep_Residual
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_forall_stableLine_false_of_irreducible_of_det_inertia_pow_odd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

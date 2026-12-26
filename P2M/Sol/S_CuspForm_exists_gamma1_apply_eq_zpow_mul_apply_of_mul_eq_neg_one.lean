@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_gamma1_apply_eq_zpow_mul_apply_of_mul_eq_neg_one
 
 set_option autoImplicit false
@@ -67,16 +73,14 @@ theorem frickeGL_mul_coe (γ : SL(2, ℤ)) (hγ : (M : ℤ) ∣ γ 1 0) :
   obtain ⟨c', hc'⟩ := hγ
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.SpecialLinearGroup.coe_GL_coe_matrix,
-      coe_frickeConj γ c' hc', hc'] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two, coe_frickeConj γ c' hc', hc'] <;> ring
 
 theorem coe_mul_frickeGL (γ : SL(2, ℤ)) (hγ : (M : ℤ) ∣ γ 1 0) :
     (γ : GL (Fin 2) ℝ) * frickeGL M = frickeGL M * ((frickeConj γ hγ : SL(2, ℤ)) : GL (Fin 2) ℝ) := by
   obtain ⟨c', hc'⟩ := hγ
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.SpecialLinearGroup.coe_GL_coe_matrix,
-      coe_frickeConj γ c' hc', hc'] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two, coe_frickeConj γ c' hc', hc'] <;> ring
 
 variable {M : ℕ} [NeZero M]
 

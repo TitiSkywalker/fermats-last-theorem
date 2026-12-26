@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_TateModule
-import Theorems.Thm_Module_End_sub_one_pow_eq_zero_of_pow_sub_one_pow_eq_zero_of_eq_one_add_pow_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_TateModule
+public import Theorems.Thm_Module_End_sub_one_pow_eq_zero_of_pow_sub_one_pow_eq_zero_of_eq_one_add_pow_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateModule_sub_one_pow_rep_eq_zero_of_pow_sub_one_pow_eq_zero_of_forall_torsionBy_smul_eq
 
 set_option autoImplicit false
@@ -16,7 +21,7 @@ theorem eq_zero_of_p_smul_eq_zero (x : TateModule p M) (hx : (p : ℤ_[p]) • x
   refine Subtype.ext (funext fun n => ?_)
   have h := congrArg (fun z : TateModule p M => (z : ℕ → M) (n + 1)) hx
   rw [natCast_padicInt_smul_apply, compat] at h
-  simpa using h
+  exact h
 
 theorem eq_zero_of_pow_smul_eq_zero (k : ℕ) (x : TateModule p M) (hx : (p : ℤ_[p]) ^ k • x = 0) :
     x = 0 := by
@@ -75,7 +80,7 @@ theorem exists_rep_eq_one_add_smul (g : G) (a : ℕ)
       map_smul' := hsmul }
   refine ⟨y, ?_⟩
   ext x : 1
-  simp only [LinearMap.add_apply, Module.End.one_apply, LinearMap.smul_apply]
+  simp only [LinearMap.add_apply, Module.End.one_apply]
   show rep p M G g x = x + (p : ℤ_[p]) ^ a • f x
   rw [hf]
   abel

@@ -1,23 +1,26 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_KatzLevelOne
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_KatzBaseChange
-import Definitions.Def_ModularCurve_EisensteinTwoCoeff
-import Theorems.Thm_ModularCurve_exists_modularForm_qCoeff_eq_eisensteinTwoCoeff
-import Theorems.Thm_ModularCurve_eisensteinTwoCoeff_mul_level
-import Theorems.Thm_ModularForm_sturm_bound_Gamma0
-import Theorems.Thm_ModularCurve_Gamma0_index
-import Theorems.Thm_ModularForm_exists_katzGamma0Form_evalCusp_eq_of_five_le
-import Theorems.Thm_ModularCurve_KatzGamma0Form_exists_pullbackLevelP_eq_of_qTwist_qExpansion_eq_of_even_of_five_le
-import Theorems.Thm_ModularCurve_isLevelPStructure_tateBase_cuspData_mazurCusp_of_five_le
-import Theorems.Thm_KatzModularForm_toFun_tateBase_eq_qExpand_coeffMap_qExpansion
-import Theorems.Thm_KatzModularForm_exists_twelve_mul_eq_zero_and_toFun_eq_mul_b2_of_weight_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_KatzLevelOne
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularCurve_KatzBaseChange
+public import Definitions.Def_ModularCurve_EisensteinTwoCoeff
+public import Theorems.Thm_ModularCurve_exists_modularForm_qCoeff_eq_eisensteinTwoCoeff
+public import Theorems.Thm_ModularCurve_eisensteinTwoCoeff_mul_level
+public import Theorems.Thm_ModularForm_sturm_bound_Gamma0
+public import Theorems.Thm_ModularCurve_Gamma0_index
+public import Theorems.Thm_ModularForm_exists_katzGamma0Form_evalCusp_eq_of_five_le
+public import Theorems.Thm_ModularCurve_KatzGamma0Form_exists_pullbackLevelP_eq_of_qTwist_qExpansion_eq_of_even_of_five_le
+public import Theorems.Thm_KatzModularForm_toFun_tateBase_eq_qExpand_coeffMap_qExpansion
+public import Theorems.Thm_KatzModularForm_exists_twelve_mul_eq_zero_and_toFun_eq_mul_b2_of_weight_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_dvd_twelve_mul_qCoeff_zero_and_dvd_qCoeff_mul_of_dvd_qCoeff
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.LevelP.instCommRingUnivBase ModularCurve.LevelP.instAwayMvPolynomialFinOfNatNatIntPDeltaUnivBase ModularCurve.LevelP.instCommRingTorsionPointRing ModularCurve.LevelP.instCommRingPsiRoot ModularCurve.LevelP.instIsScalarTowerTwoPointRingBasisRing ModularCurve.LevelP.instAlgebraPsiRoot ModularCurve.LevelP.instIsScalarTowerPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraMvPolynomialFinOfNatNatIntUnivBase ModularCurve.LevelP.instAlgebraTwoPointRing ModularCurve.LevelP.instIsScalarTowerTorsionPointRingTwoPointRing ModularCurve.LevelP.instAwayTwoPointRingIndepDenomBasisRing ModularCurve.LevelP.instCommRingBasisRing ModularCurve.LevelP.instAlgebraTorsionPointRing ModularCurve.LevelP.instAlgebraPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraBasisRing ModularCurve.LevelP.instAlgebraTwoPointRingBasisRing ModularCurve.LevelP.instCommRingVCRing ModularCurve.LevelP.instCommRingBorelRing ModularCurve.LevelP.instAlgebraUnivBasisRingBorelPRing ModularCurve.LevelP.instAlgebraUnivBasisRingBorelRing ModularCurve.LevelP.instIsScalarTowerUnivBasisRingBorelQRingBorelPRing ModularCurve.LevelP.instIsScalarTowerUnivBasisRingVCPolyVCRing ModularCurve.LevelP.instAwayMvPolynomialFinOfNatNatUnivBasisRingXVCRing ModularCurve.LevelP.instIsScalarTowerUnivBasisRingBorelPRingBorelRing ModularCurve.LevelP.instAlgebraUnivBasisRingVCRing ModularCurve.LevelP.instAlgebraVCPolyVCRing ModularCurve.LevelP.instAlgebraBorelPRingBorelRing ModularCurve.LevelP.instAwayBorelPRingBorelDenomBorelRing WeierstrassCurve.Generic.isElliptic_curve instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve
 attribute [-instance] WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite
@@ -59,7 +62,7 @@ theorem coeffMap_injective {R S : Type} [CommRing R] [CommRing S] {f : R →+* S
 
 theorem b₂_tateLaurent {R : Type*} [CommRing R] : (ModularCurve.tateLaurent R).b₂ = 1 := by
   rw [ModularCurve.tateLaurent, WeierstrassCurve.map_b₂]
-  simp [WeierstrassCurve.b₂, ModularCurve.tatePowerSeries]
+  simp [WeierstrassCurve.b₂]
 
 theorem dedekindPsi_prime (p : ℕ) [Fact p.Prime] : ModularCurve.dedekindPsi p = p + 1 := by
   have hp : p.Prime := Fact.out
@@ -219,8 +222,7 @@ theorem of_five_le (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (M : ℕ) (hM : Nat.
         ModularCurve.algebraMap_laurentSeries_apply (ZMod M),
         ← IsScalarTower.algebraMap_apply (Localization.Away (p : ℤ)) (ZMod M) (cyclRing (ZMod M) p) r]
 
-  have hpR : IsUnit ((p : ℕ) : cyclRing (ZMod M) p) := by
-    simpa using hpK.map (algebraMap (ZMod M) (cyclRing (ZMod M) p))
+  have hpR : IsUnit ((p : ℕ) : cyclRing (ZMod M) p) := hpK.map (algebraMap (ZMod M) (cyclRing (ZMod M) p))
   have hc : IsLevelPStructure (tateBase (cyclRing (ZMod M) p) p) p
       (cuspData (cyclRing (ZMod M) p) p (cyclZeta (ZMod M) p) ![1, 0] ![0, 1]) :=
     ModularCurve.isLevelPStructure_tateBase_cuspData_mazurCusp_of_five_le hp5 hpR (cyclZeta (ZMod M) p)

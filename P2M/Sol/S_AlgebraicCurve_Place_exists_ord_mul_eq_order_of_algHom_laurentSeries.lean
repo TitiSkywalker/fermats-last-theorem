@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_AtkinLehner
-import Theorems.Thm_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_hasRamBound
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Theorems.Thm_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_hasRamBound
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_algHom_laurentSeries
 
 set_option autoImplicit false
@@ -19,7 +24,7 @@ theorem hasRamBound_puiseuxRamEmb {e : ℕ} (he : 0 < e) (x : LaurentSeries K) :
     HahnSeries.HasRamBound e (HahnSeries.puiseuxRamEmb he x) := by
   intro q hq
   have hq' : q ∈ ⇑(HahnSeries.ramScale e) '' x.support := by
-    simpa [HahnSeries.puiseuxRamEmb, HahnSeries.embDomainRingHom] using
+    simpa [HahnSeries.puiseuxRamEmb] using
       HahnSeries.support_embDomain_subset hq
   obtain ⟨k, -, rfl⟩ := hq'
   exact ⟨k, rfl⟩
@@ -46,7 +51,7 @@ theorem laurentAlgebraMap_eq_C (c : K) :
 theorem hahnQAlgebraMap_eq_C (c : K) :
     algebraMap K (HahnSeries ℚ K) c = HahnSeries.C c := by
   rw [HahnSeries.algebraMap_apply']
-  simp [HahnSeries.ofPowerSeries_C]
+  simp
 
 end Transport
 

@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Mathlib.Algebra.Module.ZLattice.Summable
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import Mathlib.Algebra.Module.ZLattice.Summable
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_mixedEmbedding_summable_norm_schwartzMap_ringOfIntegers_translate
 
 open NumberField NumberField.mixedEmbedding

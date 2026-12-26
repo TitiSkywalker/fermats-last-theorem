@@ -1,42 +1,30 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_QAdicPlace
-import Theorems.Thm_ModularCurve_FullLevel_forall_mem_iff_mem_gauss_gamma0_mul_of_forall_mem_nonunits_of_not_mem_ssJSet_xH_of_isAlgebraic
-import Theorems.Thm_ModularCurve_FullLevel_exists_comap_eq_and_ramificationIdx_eq_one_and_isSeparable_of_over_gauss_gamma0_mul_xH
-import Theorems.Thm_ModularCurve_FullLevel_algebraMap_mem_comap_gauss_iff_of_isLevelAutAt
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_le_and_height_eq_one_and_exists_div_of_valuationSubring_of_transcendental
-import Theorems.Thm_ModularCurve_qExpand_coeffEmb_mem_laurentBaseChange_xHFunctionField_of_mem_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_mem_ssJSet_of_pow_mem_ssJSet
-import Theorems.Thm_ModularCurve_FullLevel_exists_qExpand_mem_gauss_xor_mem_comap_gauss_of_dvd_of_not_dvd_of_isLevelAutAt
-import Theorems.Thm_ModularCurve_exists_gaussPresentation_qExpand_iff
-import Theorems.Thm_ModularCurve_FullLevel_map_jChartFin_mem_ssJSet_of_exists_two_minimalPrimes_span_le_chartAlgFin_of_algEquiv_laurentBaseChange_gamma0_mul
-import Theorems.Thm_ModularCurve_laurentBaseChange_qExpFunctionFieldC_gamma0_le_laurentBaseChange_xHFunctionField
-import Theorems.Thm_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_FullLevel_forall_isLevelAutAt_apply_eq_of_dvd_iff_mem_laurentBaseChange_gamma0_mul
-import Theorems.Thm_ModularCurve_FullLevel_exists_subgroup_finite_mem_iff_exists_eq_of_isLevelAutAt
-import Theorems.Thm_ModularCurve_FullLevel_forall_isLevelAutAt_apply_eq_iff_exists_eq_qExpand
-import Theorems.Thm_ModularCurve_FullLevel_comap_gauss_eq_comap_gauss_iff_redQ_inv_smul_lineInfty_eq_of_isLevelAutAt_of_isAlgebraic
-import Theorems.Thm_ModularCurve_FullLevel_dvd_of_redQ_smul_lineInfty_eq
-import Theorems.Thm_ModularCurve_FullLevel_exists_ringHom_fieldBar_comap_gauss_iff_of_isAlgebraic
-import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_apply_eq_of_isLevelAutAt_of_coe_eq_coeffMap
-import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_mul
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
-import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
-import Theorems.Thm_ModularCurve_exists_gaussValuationSubring_laurentBaseChange_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_mem_chartAlgFin_and_forall_mem_chartAlgInf_exists_mul_mem_of_coe_eq_coeffEmb_jq_qExpand
-import Theorems.Thm_ModularCurve_FullLevel_map_jChartFin_mem_ssJSet_of_exists_two_minimalPrimes_span_le_chartAlgFin_laurentBaseChange_gamma0_mul
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_exists_powerSeries_coeffEmb_jq_mul_eq_and_div_eq_jqModC_and_qExpand
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Theorems.Thm_ModularCurve_FullLevel_forall_mem_iff_mem_gauss_gamma0_mul_of_forall_mem_nonunits_of_not_mem_ssJSet_xH_of_isAlgebraic
+public import Theorems.Thm_ModularCurve_FullLevel_exists_comap_eq_and_ramificationIdx_eq_one_and_isSeparable_of_over_gauss_gamma0_mul_xH
+public import Theorems.Thm_ModularCurve_FullLevel_algebraMap_mem_comap_gauss_iff_of_isLevelAutAt
+public import Theorems.Thm_ModularCurve_qExpand_coeffEmb_mem_laurentBaseChange_xHFunctionField_of_mem_modularFunctionFieldFull
+public import Theorems.Thm_ModularCurve_mem_ssJSet_of_pow_mem_ssJSet
+public import Theorems.Thm_ModularCurve_FullLevel_exists_qExpand_mem_gauss_xor_mem_comap_gauss_of_dvd_of_not_dvd_of_isLevelAutAt
+public import Theorems.Thm_ModularCurve_exists_gaussPresentation_qExpand_iff
+public import Theorems.Thm_ModularCurve_FullLevel_map_jChartFin_mem_ssJSet_of_exists_two_minimalPrimes_span_le_chartAlgFin_of_algEquiv_laurentBaseChange_gamma0_mul
+public import Theorems.Thm_ModularCurve_laurentBaseChange_qExpFunctionFieldC_gamma0_le_laurentBaseChange_xHFunctionField
+public import Theorems.Thm_ModularCurve_FullLevel_comap_gauss_eq_comap_gauss_iff_redQ_inv_smul_lineInfty_eq_of_isLevelAutAt_of_isAlgebraic
+public import Theorems.Thm_ModularCurve_mem_chartAlgFin_and_forall_mem_chartAlgInf_exists_mul_mem_of_coe_eq_coeffEmb_jq_qExpand
+public import Theorems.Thm_ModularCurve_exists_powerSeries_coeffEmb_jq_mul_eq_and_div_eq_jqModC_and_qExpand
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_map_jChartFin_mem_ssJSet_of_comap_gauss_ne_gauss_of_forall_mem_nonunits_xH
 attribute [-instance] ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf
 attribute [-instance] AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.chartRing_finitePresentation TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions instIsScalarTowerIntegralClosure instNeZeroIdealUnderOfNontrivialOfIsDomainOfIsIntegral_definitions instAlgebraIntegralClosure_1
@@ -87,21 +75,21 @@ def Pres (f : LaurentSeries L) (x y : PowerSeries A) : Prop :=
   y.map (IsLocalRing.residue A) ≠ 0 ∧ f * toL L y = toL L x
 
 omit [IsDomain A] [IsDiscreteValuationRing A] [IsFractionRing A L] in
-@[scoped simp] theorem toL_mul (x y : PowerSeries A) : toL L (x * y) = toL L x * toL L y := by simp [toL, map_mul]
+@[scoped simp] theorem toL_mul (x y : PowerSeries A) : toL L (x * y) = toL L x * toL L y := by simp [toL]
 omit [IsDomain A] [IsDiscreteValuationRing A] [IsFractionRing A L] in
-@[scoped simp] theorem toL_sub (x y : PowerSeries A) : toL L (x - y) = toL L x - toL L y := by simp [toL, map_sub]
+@[scoped simp] theorem toL_sub (x y : PowerSeries A) : toL L (x - y) = toL L x - toL L y := by simp [toL]
 omit [IsDomain A] [IsDiscreteValuationRing A] [IsFractionRing A L] in
 @[scoped simp] theorem toL_one : toL L (1 : PowerSeries A) = 1 := by simp [toL]
 omit [IsDomain A] [IsDiscreteValuationRing A] [IsFractionRing A L] in
 @[scoped simp] theorem toL_zero : toL L (0 : PowerSeries A) = 0 := by simp [toL]
 omit [IsDomain A] [IsDiscreteValuationRing A] [IsFractionRing A L] in
-@[scoped simp] theorem toL_pow (x : PowerSeries A) (n : ℕ) : toL L (x ^ n) = toL L x ^ n := by simp [toL, map_pow]
+@[scoped simp] theorem toL_pow (x : PowerSeries A) (n : ℕ) : toL L (x ^ n) = toL L x ^ n := by simp [toL]
 omit [IsFractionRing A L] in
-@[scoped simp] theorem toκ_mul (x y : PowerSeries A) : toκ (x * y) = toκ x * toκ y := by simp [toκ, map_mul]
+@[scoped simp] theorem toκ_mul (x y : PowerSeries A) : toκ (x * y) = toκ x * toκ y := by simp [toκ]
 omit [IsFractionRing A L] in
-@[scoped simp] theorem toκ_sub (x y : PowerSeries A) : toκ (x - y) = toκ x - toκ y := by simp [toκ, map_sub]
+@[scoped simp] theorem toκ_sub (x y : PowerSeries A) : toκ (x - y) = toκ x - toκ y := by simp [toκ]
 omit [IsFractionRing A L] in
-@[scoped simp] theorem toκ_pow (x : PowerSeries A) (n : ℕ) : toκ (x ^ n) = toκ x ^ n := by simp [toκ, map_pow]
+@[scoped simp] theorem toκ_pow (x : PowerSeries A) (n : ℕ) : toκ (x ^ n) = toκ x ^ n := by simp [toκ]
 omit [IsFractionRing A L] in
 @[scoped simp] theorem toκ_zero : toκ (0 : PowerSeries A) = 0 := by simp [toκ]
 omit [IsFractionRing A L] in
@@ -347,7 +335,7 @@ theorem exists_jChart_qExpand_mem_ssJSet
   have hj₀' : ((j₀' : ↥K₀') : LaurentSeries L) = coeffEmb L jq := rfl
   haveI hj₀'ne : Fact (j₀' ≠ 0) := ⟨fun h => coeffEmb_jq_ne_zero L (congrArg Subtype.val h)⟩
   have hT₀' : ModularGroup.T ∈ Gamma0 (q * M') := by
-    rw [CongruenceSubgroup.Gamma0_mem]; simp [ModularGroup.T]
+    rw [CongruenceSubgroup.Gamma0_mem]; simp
   haveI hFD₀' := ModularCurve.finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
     (Gamma0 (q * M')) hT₀' L K₀' hK₀' j₀' hj₀'
   have htj₀' : Transcendental A j₀' := ModularCurve.transcendental_of_coe_eq_coeffEmb_jq L K₀' A j₀' hj₀'
@@ -491,7 +479,7 @@ theorem exists_jChart_qExpand_mem_ssJSet
     intro h0
     have : (algebraMap A ↥K₀' ϖ : ↥K₀') = 0 := by
       have := congrArg (fun w : ↥(chartAlgFin A (↥K₀') j₀') => (w : ↥K₀')) h0
-      simpa using this
+      exact this
     rw [IsScalarTower.algebraMap_apply A L ↥K₀', map_eq_zero] at this
     have hirr : Irreducible ϖ := (IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).mpr hϖ
     exact hirr.ne_zero ((map_eq_zero_iff _ (IsFractionRing.injective A L)).mp this)
@@ -530,7 +518,7 @@ p2m_open "ModularCurve~coeffMap_qExpand~coeffEmb_qExpand ModularCurve.FullLevel 
 
 theorem coe_redQ_apply (q : ℕ) [Fact q.Prime] (δ : SL(2, ℤ)) (i j : Fin 2) :
     ((redQ q δ : CuspidalType.GL2 q) : Matrix (Fin 2) (Fin 2) (ZMod q)) i j = ((δ i j : ℤ) : ZMod q) := by
-  simp [redQ, Matrix.SpecialLinearGroup.coe_GL_coe_matrix]
+  simp [redQ]
 
 theorem redQ_smul_lineInfty_eq_iff (q : ℕ) [Fact q.Prime] (δ : SL(2, ℤ)) :
     redQ q δ • lineInfty q = lineInfty q ↔ ((δ 1 0 : ℤ) : ZMod q) = 0 := by
@@ -538,7 +526,7 @@ theorem redQ_smul_lineInfty_eq_iff (q : ℕ) [Fact q.Prime] (δ : SL(2, ℤ)) :
     show ((redQ q δ : CuspidalType.GL2 q) : Matrix (Fin 2) (Fin 2) (ZMod q)) • (![1, 0] : Fin 2 → ZMod q) = _
     ext i
     rw [Matrix.smul_eq_mulVec]
-    fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, coe_redQ_apply]
+    fin_cases i <;> simp [dotProduct, Fin.sum_univ_two, coe_redQ_apply]
   rw [lineInfty, Projectivization.smul_mk, Projectivization.mk_eq_mk_iff]
   simp only [hsm]
   constructor
@@ -671,7 +659,7 @@ theorem solution
     rintro σ' ⟨γ', hγ', -, rfl⟩
     exact (hGmem _).mpr ⟨γ', hγ', rfl⟩
   haveI : Finite ↥GB := Finite.of_injective (fun g : ↥GB => (⟨g.1, hGBle g.2⟩ : ↥Gfull))
-    (fun a b h => Subtype.ext (by simpa using congrArg (fun x : ↥Gfull => (x : ↥K ≃ₐ[L] ↥K)) h))
+    (fun a b h => Subtype.ext (congrArg (fun x : ↥Gfull => (x : ↥K ≃ₐ[L] ↥K)) h))
   haveI : FaithfulSMul ↥GB ↥K := ⟨fun {g h} hgh => by
     apply Subtype.ext; apply AlgEquiv.ext; intro x; exact hgh x⟩
   have hFFB := ModularCurve.FullLevel.forall_isLevelAutAt_apply_eq_of_dvd_iff_mem_laurentBaseChange_gamma0_mul

@@ -1,6 +1,12 @@
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import P2M.Util
-import P2M.Sol.S_TwistedUnipotentTerm_setIntegral_integral_semiLocalCharacter_mul_wordIndicator_eq_integral_mul_setIntegral
+module
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import P2M.Util
+public import P2M.Sol.S_TwistedUnipotentTerm_setIntegral_integral_semiLocalCharacter_mul_wordIndicator_eq_integral_mul_setIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

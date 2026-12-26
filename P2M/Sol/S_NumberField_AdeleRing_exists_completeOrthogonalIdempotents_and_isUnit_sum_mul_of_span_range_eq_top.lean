@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdeleRing_exists_completeOrthogonalIdempotents_and_isUnit_sum_mul_of_span_range_eq_top
 
 set_option autoImplicit false
@@ -53,16 +59,16 @@ theorem unitSelect_pi {ι : Type*} (R : ι → Type*) [∀ k, CommRing (R k)]
     intro k
     refine h k n (fun i => t i k) (fun i => c i k) ?_
     have := congrFun hsum k
-    simpa [Finset.sum_apply] using this
+    simpa using this
   choose e w he hw using H
   refine ⟨fun i k => e k i, fun k => w k, ⟨⟨fun i => ?_, fun i j hij => ?_⟩, ?_⟩, ?_⟩
   · funext k; exact (he k).idem i
   · funext k; exact (he k).ortho hij
   · funext k
-    simp only [Finset.sum_apply, Pi.one_apply]
+    simp only [Finset.sum_apply]
     exact (he k).complete
   · funext k
-    simp only [Pi.mul_apply, Finset.sum_apply, Pi.one_apply]
+    simp only [Pi.mul_apply, Finset.sum_apply]
     exact hw k
 
 theorem unitSelect_prod (R S : Type*) [CommRing R] [CommRing S]
@@ -103,7 +109,7 @@ theorem unitSelect_restrictedProduct
   let φ : ∀ i, (Πʳ i, [R i, B i]) →+* R i := fun i => RestrictedProduct.evalRingHom R i
   have hφsum : ∀ i, ∑ k, c k i * t k i = 1 := fun i => by
     have := congrArg (φ i) hsum
-    simpa [φ, map_sum, map_mul] using this
+    simpa [φ, map_sum] using this
   have H : ∀ i, ∃ (e : Fin n → R i) (w : R i),
       CompleteOrthogonalIdempotents e ∧ (∑ k, e k * t k i) * w = 1 ∧
         (good i → (∀ k, e k ∈ B i) ∧ w ∈ B i) := by
@@ -124,7 +130,7 @@ theorem unitSelect_restrictedProduct
       refine ⟨fun k => (e₀ k : R i), (w₀ : R i), ?_, ?_, fun _ => ⟨fun k => (e₀ k).2, w₀.2⟩⟩
       · exact he₀.map (SubringClass.subtype (B i))
       · have := congrArg (SubringClass.subtype (B i)) hw₀
-        simpa [map_sum, map_mul] using this
+        simpa [map_sum] using this
     · obtain ⟨e, w, he, hw⟩ := hR i n (fun k => t k i) (fun k => c k i) (hφsum i)
       exact ⟨e, w, he, hw, fun hg' => absurd hg' hg⟩
   choose e w he hw hint using H

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_add_typed_of_primitive_mod_nthSeries
 
 set_option autoImplicit false
@@ -267,7 +272,7 @@ theorem exists_natCast_of_pow_eq {K : Type*} [Field K] [CharP K q] (a : K) (ha :
   have hq1 : 1 < q := hq.out.one_lt
   have hPdeg : P.natDegree = q := by
     rw [hP, Polynomial.natDegree_sub_eq_left_of_natDegree_lt] <;>
-      simp [Polynomial.natDegree_X_pow, Polynomial.natDegree_X, hq1]
+      simp [Polynomial.natDegree_X_pow, hq1]
   have hP0 : P ≠ 0 := by
     intro h; rw [h, Polynomial.natDegree_zero] at hPdeg; exact hq.out.ne_zero hPdeg.symm
   have hroot : ∀ b : K, b ^ q = b → b ∈ P.roots := by

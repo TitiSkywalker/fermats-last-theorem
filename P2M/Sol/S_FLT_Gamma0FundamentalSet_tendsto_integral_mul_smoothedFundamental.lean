@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
-import Definitions.Def_ModularCurve_SmoothedFundamental
-import Theorems.Thm_ModularCurve_contDiff_and_finsum_smoothedFundamental_eq_one
-import Theorems.Thm_FLT_Gamma0FundamentalSet_integral_gammaFundamentalSet_eq_finsum_integral_fd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
+public import Definitions.Def_ModularCurve_SmoothedFundamental
+public import Theorems.Thm_ModularCurve_contDiff_and_finsum_smoothedFundamental_eq_one
+public import Theorems.Thm_FLT_Gamma0FundamentalSet_integral_gammaFundamentalSet_eq_finsum_integral_fd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FLT_Gamma0FundamentalSet_tendsto_integral_mul_smoothedFundamental
 
 noncomputable section
@@ -237,7 +242,7 @@ theorem two_mul_eq_sum (P : ℍ → ℂ) {τ : ℍ} (hgood : τ ∈ FLT.ModularF
   have hmem : ∀ δ : SL(2, ℤ), δ • τ ∈ 𝒟 ↔ δ = δ₀ ∨ δ = -δ₀ := by
     intro δ
     have := Set.ext_iff.1 hpair δ
-    simpa using this
+    exact this
   have hind : ∀ δ : SL(2, ℤ), (δ⁻¹ • (𝒟 : Set ℍ)).indicator (fun τ => P τ * (hT Γ T τ : ℂ)) τ =
       if δ • τ ∈ 𝒟 then P τ * (hT Γ T τ : ℂ) else 0 := by
     intro δ

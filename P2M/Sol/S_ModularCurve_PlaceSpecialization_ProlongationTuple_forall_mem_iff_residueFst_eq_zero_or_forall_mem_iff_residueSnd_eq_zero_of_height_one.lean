@@ -1,14 +1,18 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_jIntegralClosure_isNoetherianRing_and_isIntegrallyClosed_level
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_jFun_sub_jQFun_sub
-import Theorems.Thm_ModularCurve_exists_regularProlongation_pair_valuationSubring_eq_or_eq_of_not_dvd
-import Theorems.Thm_ValuationSubring_exists_integral_mul_eq_of_liesOverPrime
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Theorems.Thm_ModularCurve_jIntegralClosure_isNoetherianRing_and_isIntegrallyClosed_level
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
+public import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_jFun_sub_jQFun_sub
+public import Theorems.Thm_ModularCurve_exists_regularProlongation_pair_valuationSubring_eq_or_eq_of_not_dvd
+public import Theorems.Thm_ValuationSubring_exists_integral_mul_eq_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_forall_mem_iff_residueFst_eq_zero_or_forall_mem_iff_residueSnd_eq_zero_of_height_one
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instFinite AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin
 attribute [-instance] AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation
@@ -414,9 +418,9 @@ theorem exists_rescale (r s : Polynomial L) (h : r ≠ 0 ∨ s ≠ 0) :
   have hb0 : b ≠ 0 := by
     rcases Finset.mem_union.mp ht₀ with h1 | h1
     · obtain ⟨n, hn, rfl⟩ := Finset.mem_map.mp h1
-      simpa [hb, f, Polynomial.mem_support_iff] using hn
+      simpa [hb, f] using hn
     · obtain ⟨n, hn, rfl⟩ := Finset.mem_map.mp h1
-      simpa [hb, f, Polynomial.mem_support_iff] using hn
+      simpa [hb, f] using hn
 
   have hr : ∀ n, A.valuation (r.coeff n) ≤ A.valuation b := by
     intro n
@@ -530,7 +534,7 @@ theorem mem_iff_mem_of_mem_adjoin {U U' : ValuationSubring E} (hU : GaussLike A 
   obtain ⟨r, s, rfl⟩ := (IntermediateField.mem_adjoin_simple_iff (F := L) e).mp he
   by_cases h0 : r = 0 ∧ s = 0
   · obtain ⟨rfl, rfl⟩ := h0
-    simp [U.zero_mem, U'.zero_mem]
+    simp [U'.zero_mem]
   have h : r ≠ 0 ∨ s ≠ 0 := by tauto
   obtain ⟨c, r', s', hc, hr', hs', hprim⟩ := exists_rescale A r s h
 
@@ -643,7 +647,7 @@ theorem jGeomGen_sub_pow_ne_zero' : jGeomGen k N - (jGeomGen k N ^ q) ^ q ≠ 0 
   apply FiniteField.X_pow_card_sub_X_ne_zero k hq
   refine transcendental_iff.mp (transcendental_jqModC k) _ ?_
   have hc := congrArg (fun z : ↥(modularFunctionFieldC k N) => (z : LaurentSeries k)) h
-  simp only [AddSubgroupClass.coe_sub, SubmonoidClass.coe_pow, coe_jGeomGen, ZeroMemClass.coe_zero] at hc
+  simp only [SubmonoidClass.coe_pow, coe_jGeomGen, ZeroMemClass.coe_zero] at hc
   have hc' : (jqModC k ^ q) ^ q = jqModC k := (sub_eq_zero.mp hc).symm
   rw [map_sub, map_pow, Polynomial.aeval_X, pow_two, pow_mul, hc', sub_self]
 
@@ -721,7 +725,7 @@ theorem liesOverPrime : A.LiesOverPrime q := by
     rw [← IsLocalRing.residue_eq_zero_iff, ← map_eq_zero_iff _ R.redBar.injective, R.redBar_residue, map_natCast]
     exact CharP.cast_eq_zero k q
   have := (ValuationSubring.coe_mem_nonunits_iff (a := ((q : ℕ) : ↥A))).mpr hq
-  simpa using this
+  exact this
 
 include hqN in
 theorem integersFst_ne_integersSnd : R.R₁.integers ≠ R.R₂.integers := by
@@ -852,7 +856,7 @@ theorem gaussLike_of_forall_mem_iff_integralExpansion
       have : y = 0 := by
         apply HahnSeries.ext; funext n
         have := congrArg (fun z : LaurentSeries Lb => z.coeff n) h0
-        simp only [coeffMap_coeff, HahnSeries.coeff_zero] at this
+        simp only [coeffMap_coeff] at this
         exact Subtype.ext this
       rw [this, map_zero]
     have hf0 : f ≠ 0 := fun h => hy0 (by rw [← hcoe, h]; rfl)
@@ -930,7 +934,7 @@ theorem aeval_mem_nonunits (hJ : J ∈ U) (p : Polynomial ↥(consts U)) (hp : p
     have hc : (p.coeff n) ∈ IsLocalRing.maximalIdeal ↥(consts U) := by
       rw [← IsLocalRing.residue_eq_zero_iff]
       have := congrArg (fun z => Polynomial.coeff z n) hp
-      simpa [Polynomial.coeff_map] using this
+      simpa using this
     have h1 : algebraMap Lb E (p.coeff n : Lb) ∈ U.nonunits :=
       (mem_nonunits_consts_iff U _).mp (ValuationSubring.coe_mem_nonunits_iff.mpr hc)
     rw [Algebra.smul_def, IsScalarTower.algebraMap_apply ↥(consts U) Lb E, ValuationSubring.mem_nonunits_iff, map_mul]
@@ -1222,7 +1226,7 @@ theorem exists_rescale (r s : Polynomial L) (h : r ≠ 0 ∨ s ≠ 0) :
     · obtain ⟨n, hn, rfl⟩ := Finset.mem_map.mp h1
       simpa [hb, f, Polynomial.mem_support_iff] using hn
     · obtain ⟨n, hn, rfl⟩ := Finset.mem_map.mp h1
-      simpa [hb, f, Polynomial.mem_support_iff] using hn
+      simpa [hb, f] using hn
 
   have hr : ∀ n, A.valuation (r.coeff n) ≤ A.valuation b := by
     intro n
@@ -1884,7 +1888,7 @@ theorem W₀_eq_V₁_or_V₂ (R : ProlongationTuple P) (hqN : ¬ q ∣ N)
       rw [show ((q : ℕ) : ℚ̄) = (((q : ℕ) : ↥A) : ℚ̄) by simp, ValuationSubring.coe_mem_nonunits_iff] at hqn
       exact hqn this
     have := hnonunit _ hqA
-    simpa using this
+    exact this
   obtain ⟨σ, hσK, hσB⟩ := exists_algEquiv_smul_eq_of_forall_mem_iff (Fact.out : q.Prime) K A B hA hBq hBK
 
   set W' := RoadA.twist (N * q) σ W with hW'
@@ -1913,7 +1917,7 @@ theorem W₀_eq_V₁_or_V₂ (R : ProlongationTuple P) (hqN : ¬ q ∣ N)
       set p' : Polynomial ↥B := p.map e with hp'
       have hp'prim : p'.map (IsLocalRing.residue ↥B) ≠ 0 := by
         obtain ⟨n, hn⟩ : ∃ n, (p.map (IsLocalRing.residue ↥A)).coeff n ≠ 0 := by
-          by_contra h; push Not at h; exact hp (Polynomial.ext (fun n => by simpa using h n))
+          by_contra h; push Not at h; exact hp (Polynomial.ext (fun n => h n))
         rw [Polynomial.coeff_map] at hn
         intro h0
         have h1 := congrArg (fun r => Polynomial.coeff r n) h0

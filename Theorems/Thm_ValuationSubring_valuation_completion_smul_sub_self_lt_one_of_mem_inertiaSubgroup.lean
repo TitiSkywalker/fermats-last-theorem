@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_valuation_completion_smul_sub_self_lt_one_of_mem_inertiaSubgroup
+module
+public import Mathlib
+public import Definitions.Def_ValuationSubring_CompletionDecompositionAction
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_valuation_completion_smul_sub_self_lt_one_of_mem_inertiaSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ValuationSubring.valuation_completion_smul_sub_self_lt_one_of_mem_inertiaSubgroup
     {F K : Type*} [Field F] [Field K] [Algebra F K] (A : ValuationSubring K)

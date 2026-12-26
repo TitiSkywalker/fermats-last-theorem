@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_NumberField_odlyzko_bound_9805_of_isTotallyComplex_of_twentyfour_le_finrank
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_NumberField_odlyzko_bound_9805_of_isTotallyComplex_of_twentyfour_le_finrank
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem NumberField.odlyzko_bound_9805_of_isTotallyComplex_of_twentyfour_le_finrank
     (K : Type) [Field K] [NumberField K] [NumberField.IsTotallyComplex K]

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularForm_KatzLevelOne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_KatzLevelOne
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_KatzModularForm_exists_qExpansion_eq_C_of_dvd
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ def b₂Scaled (d : R) (hd : (12 : R) * d = 0) : KatzModularForm R 2 where
 
 theorem b₂_tateLaurent : (ModularCurve.tateLaurent R).b₂ = 1 := by
   rw [ModularCurve.tateLaurent, WeierstrassCurve.map_b₂]
-  simp [WeierstrassCurve.b₂, ModularCurve.tatePowerSeries]
+  simp [WeierstrassCurve.b₂]
 
 theorem qExpansion_b₂Scaled (d : R) (hd : (12 : R) * d = 0) :
     (b₂Scaled R d hd).qExpansion = HahnSeries.C d := by

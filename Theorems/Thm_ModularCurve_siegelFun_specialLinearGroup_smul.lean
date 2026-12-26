@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_SiegelFunction
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import P2M.Util
-import P2M.Sol.S_ModularCurve_siegelFun_specialLinearGroup_smul
+module
+public import Definitions.Def_ModularCurve_SiegelFunction
+public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_siegelFun_specialLinearGroup_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open ModularCurve
 theorem ModularCurve.siegelFun_specialLinearGroup_smul (N : ℕ)
     (α : Matrix.SpecialLinearGroup (Fin 2) ℤ) :

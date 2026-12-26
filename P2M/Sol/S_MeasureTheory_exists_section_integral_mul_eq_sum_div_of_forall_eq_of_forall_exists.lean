@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_section_integral_mul_eq_sum_div_of_forall_eq_of_forall_exists
 
 set_option autoImplicit false
@@ -75,14 +81,14 @@ theorem exists_section (μ : Measure G) [μ.IsMulLeftInvariant] (U : Set G)
           rw [Set.mem_setOf_eq, e]
           exact hUmul _ h _ hu₀
         rw [Set.indicator_of_mem h', Set.indicator_of_mem]
-        simpa using h
+        exact h
       · have h' : (t : G) * (t₀ * s₀ * u₀) ∉ {y : G | s₀⁻¹ * y ∈ U} :=
           fun (h' : s₀⁻¹ * ((t : G) * (t₀ * s₀ * u₀)) ∈ U) => h (by
             have e : s₀⁻¹ * ((t : G) * t₀) * s₀ = s₀⁻¹ * ((t : G) * (t₀ * s₀ * u₀)) * u₀⁻¹ := by group
             rw [e]
             exact hUmul _ h' _ (hUinv _ hu₀))
         rw [Set.indicator_of_notMem h', Set.indicator_of_notMem]
-        simpa using h
+        exact h
     have hmeas : MeasurableSet
         ((fun t' : T => t' * ⟨t₀, ht₀⟩) ⁻¹' {t' : T | s₀⁻¹ * (t' : G) * s₀ ∈ U}) :=
       (hst s₀).1.measurableSet.preimage (measurable_mul_const _)

@@ -1,42 +1,32 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_LevelOneAnnulusSpecializationOrbit
-import Definitions.Def_ModularCurve_JWidth
-import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_exists_weilCanonical_riemannRoch
-import Theorems.Thm_Finsupp_exists_eq_sum_single_of_mapDomain_eq_sum_single
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_cuspLawInfty_oneSided_levelOne
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_cuspLawZero_oneSided_levelOne
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_divisorLawFst_oneSided_levelOne
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_divisorLawSnd_oneSided_levelOne
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_regularityLawFst_oneSided_levelOne
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_regularityLawSnd_oneSided_levelOne
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_isInftySide_reduceFst_eq_and_isZeroSide_reduceSnd_eq_of_not_isAffineGeomPlace
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_isStrictFst_isStrictSnd_general_position_disjoint_forall_inertia_smul_eq
-import Theorems.Thm_ModularCurve_PlaceSpecialization_not_fixed_reduceFst_of_isStrictSnd
-import Theorems.Thm_ModularCurve_arithFrobC_smul_arithFrobC_smul_eq_self_of_mem_ssPlaces
-import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_essFiniteType_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_exists_effective_pic0Mk_sub_eq_of_genusFF_le_degree
-import Theorems.Thm_ModularCurve_exists_eq_algebraMap_of_hasValue_smul_of_generalPosition
-import Theorems.Thm_ModularCurve_finite_setOf_ord_jGeomGen_sub_pos
-import Theorems.Thm_ModularCurve_frobOnPlacesGeomLevel_charLGeomPlaceOfPoint
-import Theorems.Thm_ModularCurve_genusFF_modularFunctionFieldBar_mul_add_one_eq_of_ssPlaces
-import Theorems.Thm_ModularCurve_isAffineGeomPlace_frobOnPlacesGeomLevel
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_mem_ssPlaces_one_iff_exists_charLGeomPlaceOfPoint_eq
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_pow_mem_ssJSet_iff_of_perfectField
-import Theorems.Thm_ModularCurve_ssPlaces_nonempty
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_AnnulusDatumQ_exists_endOrder_ineq_and_coupledScalings_hasValue_of_isTwistOf_of_mk_spData_eq_zero_of_inertiaStable
-import Theorems.Thm_ModularCurve_genusFF_modularFunctionFieldC_one_eq_zero
-import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_two
-import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_three
-import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_ModularCurve_LevelOneAnnulusSpecializationOrbit
+public import Definitions.Def_ModularCurve_JWidth
+public import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_deg_eq_one
+public import Theorems.Thm_AlgebraicCurve_exists_weilCanonical_riemannRoch
+public import Theorems.Thm_Finsupp_exists_eq_sum_single_of_mapDomain_eq_sum_single
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_cuspLawInfty_oneSided_levelOne
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_cuspLawZero_oneSided_levelOne
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_divisorLawFst_oneSided_levelOne
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_divisorLawSnd_oneSided_levelOne
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_regularityLawFst_oneSided_levelOne
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_regularityLawSnd_oneSided_levelOne
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_isInftySide_reduceFst_eq_and_isZeroSide_reduceSnd_eq_of_not_isAffineGeomPlace
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_isStrictFst_isStrictSnd_general_position_disjoint_forall_inertia_smul_eq
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_not_fixed_reduceFst_of_isStrictSnd
+public import Theorems.Thm_ModularCurve_arithFrobC_smul_arithFrobC_smul_eq_self_of_mem_ssPlaces
+public import Theorems.Thm_ModularCurve_essFiniteType_modularFunctionFieldFullC
+public import Theorems.Thm_ModularCurve_exists_effective_pic0Mk_sub_eq_of_genusFF_le_degree
+public import Theorems.Thm_ModularCurve_exists_eq_algebraMap_of_hasValue_smul_of_generalPosition
+public import Theorems.Thm_ModularCurve_genusFF_modularFunctionFieldBar_mul_add_one_eq_of_ssPlaces
+public import Theorems.Thm_ModularCurve_ssPlaces_nonempty
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_AnnulusDatumQ_exists_endOrder_ineq_and_coupledScalings_hasValue_of_isTwistOf_of_mk_spData_eq_zero_of_inertiaStable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_AnnulusDatumQ_exists_isGoodDiv_pic0Mk_eq_of_isTwistOf_of_mk_spData_eq_zero_of_inertiaStable
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint ValuationSubring.instIsAlgClosedResidueField ModularCurve.TatePoint.instIsElliptic_nearCurve WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.B3.instIsElliptic_goodModel ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.numberField_of_finiteDimensional AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.NodeLocalized.isScalarTower_K_fieldOver_bar ModularCurve.NodeLocalized.algebraFieldOverBar ModularCurve.NodeLocalized.algebra_isIntegral_fieldOver_bar ModularCurve.NodeLocalized.isScalarTower_fieldOver_bar_laurent ModularCurve.NodeLocalized.charZero_fieldOver ModularCurve.NodeLocalized.algebraFieldOver ModularCurve.NodeLocalized.charZero_laurentSeries_algClosure instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal instFieldLaurentSeriesAlgClosureRat instAlgebraModularFunctionFieldBar ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instAlgebraResidueFieldSubtypeMemValuationSubringGaussBaseResOne ModularCurve.PlaceSpecialization.LevelOneProlongationPair.algGaussBase instAlgebraModularFunctionFieldFullC ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instAlgebraSubtypeMemValuationSubringGaussBaseResOne ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instAlgebraSubtypeMemValuationSubringGaussBaseResTwo instFieldModularFunctionFieldC ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isScalarTower_resOne instFieldLaurentSeries' ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isScalarTower_resTwo instModuleModularFunctionFieldBar ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isLocalHom_resBase₁ instAlgebraModularFunctionFieldC ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isLocalHom_constToGaussBase
@@ -1290,7 +1280,7 @@ theorem ModularCurve.PlaceSpecialization.chartOk_pin_harness
   let Ebar₂ : Place k ↥(modularFunctionFieldC k 1) → ℤ := fun v => if v ∈ T₂ then 1 else 0
   let EE₁ : Place k ↥(modularFunctionFieldC k 1) → ℤ := fun v => Finsupp.mapDomain P.reduceFst (P.fstDiv E) v
   let EE₂ : Place k ↥(modularFunctionFieldC k 1) → ℤ := fun v => Finsupp.mapDomain P.reduceSnd (P.sndDiv E) v
-  have hE' : ∀ V, 0 ≤ E V := fun V => by simpa using Finsupp.le_def.mp hE0 V
+  have hE' : ∀ V, 0 ≤ E V := fun V => Finsupp.le_def.mp hE0 V
   have mapDomain_nonneg : ∀ (r : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)) →
         Place k ↥(modularFunctionFieldC k 1))
       (X : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))), (∀ V, 0 ≤ X V) →
@@ -1403,7 +1393,7 @@ theorem ModularCurve.PlaceSpecialization.chartOk_pin_harness
     have hρ := hA1₁ v hvW
     rw [hEbar₁eq v, ChartOkO4.mapDomain_reduceFst_fstDiv_apply_eq_zero_of_fixed P _ v hv] at hρ
     have hvT : v ∉ T₁ := fun h => hT₁nf v h hv
-    simp only [Ebar₁, if_neg hvT, neg_zero, sub_zero] at hρ
+    simp only [Ebar₁, if_neg hvT, sub_zero] at hρ
 
     have hg : v.ord g₁ = -(Divisor.degree (Finsupp.mapDomain P.reduceFst (P.fstDiv (D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)))))
         * (if dat.cusp = v then 1 else 0)) := by
@@ -1427,7 +1417,7 @@ theorem ModularCurve.PlaceSpecialization.chartOk_pin_harness
     have hρ := hA1₂ v hvW
     rw [hEbar₂eq v, ChartOkO4.mapDomain_reduceSnd_sndDiv_apply_eq_zero_of_fixed P _ v hv] at hρ
     have hvT : v ∉ T₂ := fun h => hT₂nf v h hv
-    simp only [Ebar₂, if_neg hvT, neg_zero, sub_zero] at hρ
+    simp only [Ebar₂, if_neg hvT, sub_zero] at hρ
     have hg : v.ord g₂ = -(Divisor.degree (Finsupp.mapDomain P.reduceSnd (P.sndDiv (D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)))))
         * (if dat.cusp = v then 1 else 0)) := by
       rw [← hdivg₂ v]
@@ -1472,8 +1462,8 @@ theorem ModularCurve.PlaceSpecialization.chartOk_pin_harness
     rw [hs₂ w hw, hρ₂, ← hphiσ] at h2
     obtain ⟨h1, c, hv₁, hv₂⟩ := hB' g₁ g₂ av bv hdivg₁ hdivg₂ hgvals hgratio w hw hδ h2
     refine ⟨by rw [hs₁ w hw, hρ₁]; exact h1, (c : k), ?_, ?_⟩
-    · simp only [hu₁def, hρ₁, hπ₁] at hv₁ ⊢; exact hv₁
-    · rw [← hphiσ]; simp only [hu₂def, hρ₂, hπ₂] at hv₂ ⊢; exact hv₂
+    · simp only [hu₁def, hρ₁] at hv₁ ⊢; exact hv₁
+    · rw [← hphiσ]; simp only [hu₂def, hρ₂] at hv₂ ⊢; exact hv₂
 
   obtain ⟨hh₁, hh₁', hh₂, hh₂', hval⟩ := ChartOkA2.carrier_hypotheses_of_endSlopes (frobOnPlacesGeomLevel k 1 data hKr) hφinj W T₁ T₂ hWne hWfix hWφ hT₁nf hT₂nf
     Ebar₁ Ebar₂ EE₁ EE₂ (fun v => rfl) (fun v => rfl) hEE₁ hEE₂ u₁ u₂ hu₁0 hu₂0 O1₁ O1₂ O2₁ O2₂
@@ -1681,7 +1671,7 @@ p2m_export "ModularCurve.PlaceSpecialization" "fstDiv_nonneg"
 private theorem _root_.ModularCurve.PlaceSpecialization.sndDiv_nonneg {E : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))} (hE : 0 ≤ E) :
     0 ≤ P.sndDiv E := by
   intro W
-  simp only [sndDiv, Finsupp.filter_apply, Finsupp.coe_zero, Pi.zero_apply]
+  simp only [sndDiv, Finsupp.filter_apply, Pi.zero_apply]
   split_ifs
   · exact hE W
   · exact le_rfl
@@ -1773,7 +1763,7 @@ private theorem _root_.ModularCurve.PlaceSpecialization.exists_eq_sum_add_sum_of
       ← Finsupp.sum_finset_sum_index (fun _ => rfl) (fun _ _ _ => rfl),
       ← Finsupp.sum_finset_sum_index (fun _ => rfl) (fun _ _ _ => rfl)] at h
     simp only [Finsupp.sum_single_index, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-      smul_eq_mul, nsmul_eq_mul, mul_one] at h
+      smul_eq_mul, nsmul_eq_mul] at h
     push_cast at h
     omega
   have hE₃0 : E₃ = 0 := by
@@ -1923,7 +1913,7 @@ theorem exists_isGoodDiv_mk_glueData_eq_zero_pic0Mk_eq_of_pin
       = ((d₁ + d₂ : ℕ) : ℤ) := by
     rw [hE₀, map_add, map_sum, map_sum]
     simp only [Divisor.degree_single, ModularCurve.deg_eq_one_modularFunctionFieldBar, Nat.cast_one,
-      mul_one, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, nsmul_eq_mul]
+      Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, nsmul_eq_mul]
     push_cast
     ring
   obtain ⟨E, hE0, hEdeg, hEdz, hEx⟩ :=

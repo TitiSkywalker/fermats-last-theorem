@@ -1,12 +1,16 @@
-import Theorems.Thm_CerednikDrinfeld_Onr_algHom_eq_of_comp_eq_of_sq_zero
-import Theorems.Thm_AlgebraicGeometry_Etale_of_forall_existsUnique_lift
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_algHom_chartERing_line_eq_of_inEdgeChart_of_finite
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
-import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import P2M.Util
+module
+public import Theorems.Thm_CerednikDrinfeld_Onr_algHom_eq_of_comp_eq_of_sq_zero
+public import Theorems.Thm_AlgebraicGeometry_Etale_of_forall_existsUnique_lift
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_algHom_chartERing_line_eq_of_inEdgeChart_of_finite
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
+public import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
+public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_etale_edgeChartMorphism_of_cerednikDrinfeld_uniformization_fine
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
@@ -528,7 +532,7 @@ theorem locallyOfFinitePresentation_theta [LocallyOfFiniteType p₂] : LocallyOf
           (Spec (.of (Rch π r C))).presheaf.map (homOfLE le_top).op := by
       rw [h1, h2, ← Category.assoc, h3, Category.assoc]
     have h5 := congrArg (fun f : CommRingCat.of C ⟶ Γ(Spec (.of (Rch π r C)), (Spec (.of (Rch π r C))).basicOpen s) => f.hom) h4
-    simp only [CommRingCat.hom_comp] at h5
+    simp only at h5
     change (φ.hom.comp (p₂.appLE ⊤ U le_top).hom).comp (Scheme.ΓSpecIso (.of C)).inv.hom =
       ((((Spec (.of (Rch π r C))).presheaf.map (homOfLE le_top).op).hom.comp (Scheme.ΓSpecIso (.of (Rch π r C))).inv.hom).comp
         (algebraMap C (Rch π r C)))

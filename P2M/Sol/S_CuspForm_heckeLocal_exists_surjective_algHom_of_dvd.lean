@@ -1,9 +1,14 @@
-import Definitions.Def_CuspForm_HeckeLocal
-import Theorems.Thm_CuspForm_heckeAlgebra_exists_surjective_ringHom_of_dvd
-import Theorems.Thm_CuspForm_heckeLocal_exists_factor_algHom
-import Theorems.Thm_CuspForm_heckeLocal_adjoin_range_pi
-import Theorems.Thm_CuspForm_heckeLocal_residue_pi
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Theorems.Thm_CuspForm_heckeAlgebra_exists_surjective_ringHom_of_dvd
+public import Theorems.Thm_CuspForm_heckeLocal_exists_factor_algHom
+public import Theorems.Thm_CuspForm_heckeLocal_adjoin_range_pi
+public import Theorems.Thm_CuspForm_heckeLocal_residue_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_heckeLocal_exists_surjective_algHom_of_dvd
 
 set_option autoImplicit false

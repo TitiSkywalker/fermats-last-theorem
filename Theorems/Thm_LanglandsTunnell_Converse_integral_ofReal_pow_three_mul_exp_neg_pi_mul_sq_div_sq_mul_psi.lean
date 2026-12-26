@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_Converse_integral_ofReal_pow_three_mul_exp_neg_pi_mul_sq_div_sq_mul_psi
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_Converse_integral_ofReal_pow_three_mul_exp_neg_pi_mul_sq_div_sq_mul_psi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

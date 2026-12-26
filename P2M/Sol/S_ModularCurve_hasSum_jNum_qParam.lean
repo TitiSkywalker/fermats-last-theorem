@@ -1,9 +1,12 @@
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
+public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_hasSum_jNum_qParam
 
 set_option autoImplicit false
@@ -198,7 +201,7 @@ private lemma mdiff_qJ : MDifferentiable (modelWithCornersSelf ℂ ℂ) (modelWi
     simpa only [CuspForm.coe_discriminant] using h
   have hq : DifferentiableOn ℂ (fun z : ℂ => 𝕢 1 ((ofComplex z : ℍ) : ℂ)) {z : ℂ | 0 < z.im} :=
     (Function.Periodic.differentiable_qParam (h := (1 : ℝ))).differentiableOn.congr
-      fun z hz => by simp only [ofComplex_apply_of_im_pos hz, UpperHalfPlane.coe_mk]
+      fun z hz => by simp only [ofComplex_apply_of_im_pos hz]
   have h : DifferentiableOn ℂ (fun z : ℂ => 𝕢 1 ((ofComplex z : ℍ) : ℂ) *
       ((⇑ModularForm.E₄ ∘ ofComplex) z ^ 3 / (ModularForm.discriminant ∘ ofComplex) z))
       {z : ℂ | 0 < z.im} :=

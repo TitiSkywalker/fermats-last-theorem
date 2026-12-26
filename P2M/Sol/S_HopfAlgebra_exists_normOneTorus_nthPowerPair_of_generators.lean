@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_normOneTorus_nthPowerPair_of_generators
 
 open scoped TensorProduct
@@ -55,7 +61,7 @@ theorem solution
       have := congrArg g₁ eq1
       simp only [map_add, map_smul, hgu, hgv, smul_zero, add_zero] at this
       rw [Algebra.smul_def, mul_one] at this
-      simpa using this
+      exact this
     · apply inj
       have := congrArg g₁ eq2
       simp only [map_add, map_smul, hgu, hgv, smul_zero, add_zero] at this
@@ -97,7 +103,7 @@ theorem solution
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
       · rw [hP0, hQ0]; ring
       · rw [hP0, hQ0]; simp [map_one, Algebra.TensorProduct.one_def]
-      · rw [hP0, hQ0]; simp [map_zero]
+      · rw [hP0, hQ0]; simp
       · rw [hP0]; exact map_one ε
       · rw [hQ0]; exact map_zero ε
       · intro f; rw [hP0, hQ0]; simp [map_one, map_zero, pow_zero]
@@ -111,15 +117,15 @@ theorem solution
         linear_combination (P k ^ 2 - cB * Q k ^ 2) * hrel₀' + ihrel
       · rw [hPsucc, hQsucc]
         simp only [map_add, map_mul, ihcP, ihcQ, hΔu, hΔv, hΔc, hLR, Algebra.smul_def,
-          hLcB, hRcB, map_one]
+          hLcB, hRcB]
         ring
       · rw [hPsucc, hQsucc]
-        simp only [map_add, map_mul, ihcP, ihcQ, hΔu, hΔv, hΔc, hLR, Algebra.smul_def,
+        simp only [map_add, map_mul, ihcP, ihcQ, hΔu, hΔv, hLR, Algebra.smul_def,
           hLcB, hRcB, map_one]
         ring
-      · simp only [hPsucc, map_add, map_mul, ihεP, ihεQ, hεu₀, hεv₀, hcB, AlgHom.commutes,
+      · simp only [hPsucc, map_add, map_mul, ihεP, ihεQ, hεu₀, hεv₀, AlgHom.commutes,
           mul_zero, mul_one, add_zero]
-      · simp only [hQsucc, map_add, map_mul, ihεP, ihεQ, hεu₀, hεv₀, mul_zero, zero_mul,
+      · simp only [hQsucc, map_add, map_mul, ihεP, ihεQ, hεv₀, mul_zero, zero_mul,
           mul_one, one_mul, add_zero, zero_add]
       · intro f
         obtain ⟨ihpow1, ihpow2⟩ := ihpow f

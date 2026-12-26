@@ -1,15 +1,19 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
-import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
+public import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_sum_apply_padicToAdelic_eq_mul_of_mem_span_fnTwist
@@ -124,13 +128,13 @@ private theorem exists_repZ_eq (m : Matrix (Fin 2) (Fin 2) ℤ_[p]) (hdet : ‖m
       have e2 : (p : ℤ_[p]) * y₂ = d - c * (j : ℤ_[p]) := hy₂.symm
       linear_combination a * e2 - c * e1)
     refine ⟨⟨j, by omega⟩, u, ?_⟩
-    rw [hu, repZ_of_lt p (by simpa using hjp), hm]
+    rw [hu, repZ_of_lt p (hjp), hm]
     ext i l
     fin_cases i <;> fin_cases l
     · simp [Matrix.mul_apply, Fin.sum_univ_two]
     · simp [Matrix.mul_apply, Fin.sum_univ_two]; linear_combination -hy₁
     · simp [Matrix.mul_apply, Fin.sum_univ_two]
-    · simp [Matrix.mul_apply, Fin.sum_univ_two]; linear_combination -hy₂
+    · simp [Matrix.mul_apply]; linear_combination -hy₂
   ·
     rw [not_or] at hprim
     have ha1 : ‖a‖ < 1 := lt_of_le_of_ne (PadicInt.norm_le_one a) hprim.1
@@ -165,7 +169,7 @@ private theorem repZ_injective_mod_units {i j : Fin (p + 1)} (k : GL (Fin 2) ℤ
         _ < 1 := by rw [one_mul]; exact inv_lt_one_of_one_lt₀ (by exact_mod_cast hp.out.one_lt)
     have hz : ((j : ℕ) : ℤ) - ((i : ℕ) : ℤ) = 0 := by
       have hd : (p : ℤ) ∣ ((j : ℕ) : ℤ) - ((i : ℕ) : ℤ) :=
-        (PadicInt.norm_int_lt_one_iff_dvd _).mp (by push_cast; simpa using hdvd)
+        (PadicInt.norm_int_lt_one_iff_dvd _).mp (by push_cast; exact hdvd)
       exact Int.eq_zero_of_abs_lt_dvd hd (by rw [abs_sub_lt_iff]; omega)
     exact Fin.ext (by omega)
   ·
@@ -391,7 +395,7 @@ private theorem exists_perm_mul_ρA_inv {N : ℕ} (hN : N ≠ 0) (hpN : ¬ p ∣
     rw [map_inv] at hk
 
     have := congrArg (fun x : GL (Fin 2) ℚ_[p] => x⁻¹) hk
-    simp only [mul_inv_rev, inv_inv] at this
+    simp only [mul_inv_rev] at this
     exact this
   refine ⟨(padicToFinAdelic p (ι p k))⁻¹ * w, mul_mem (inv_mem (padicToFinAdelic_ι_mem p hN hpN k)) hw_mem, ?_⟩
 
@@ -698,7 +702,7 @@ omit hp in
 private theorem isPShape_repInvMat_entry (i : Fin (p + 1)) (a b : Fin 2) : IsPShape p (repInvMat p i a b) := by
   unfold repInvMat IsPShape
   split_ifs <;> fin_cases a <;> fin_cases b <;> simp only [Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.isValue, Fin.mk_one, Fin.zero_eta]
+    Matrix.cons_val_one, Fin.isValue, Fin.mk_one, Fin.zero_eta]
   · exact Or.inl ⟨1, by simp⟩
   · exact Or.inr ⟨_, rfl⟩
   · exact Or.inl ⟨0, by simp⟩
@@ -1190,7 +1194,7 @@ private theorem apply_finIncl_localUnit_eq_one {q : ℕ} [Fact q.Prime] {b : ℕ
       rw [localUnit_apply_self]
       exact ht
     · rw [localUnit_apply_of_ne _ _ _ _ hv, Valuation.map_one]
-  · simp only [Units.coe_map, finIncl_apply_snd]
+  · simp only [Units.coe_map]
     exact localUnit_apply_of_ne _ _ _ _ (padicPlace_ne_of_ne hpq).symm
 
 private theorem apply_finIncl_localUnit_natUnitAt {q : ℕ} [Fact q.Prime] {b : ℕ}
@@ -1225,7 +1229,7 @@ private theorem det_padicToAdelic (p : ℕ) [Fact p.Prime] (k : GL (Fin 2) ℚ_[
     have e1 : glFin (𝓞 ℚ) ℚ (padicToAdelic p k) = padicToFinAdelic p k := glFin_finEmbed _ _ _
     have e2 := congrArg (fun g : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ) =>
       ((finComponent (𝓞 ℚ) ℚ w g).det : w.adicCompletion ℚ)) e1
-    simp only [glFin, finComponent, Matrix.GeneralLinearGroup.map_det, Units.coe_map] at e2 ⊢
+    simp only [glFin, finComponent, Matrix.GeneralLinearGroup.map_det] at e2 ⊢
     exact e2
   have harch : ((padicToAdelic p k).det : AdeleRing (𝓞 ℚ) ℚ).1 = 1 := by
     have e1 : glArch (𝓞 ℚ) ℚ (padicToAdelic p k) = 1 := glArch_finEmbed _ _ _

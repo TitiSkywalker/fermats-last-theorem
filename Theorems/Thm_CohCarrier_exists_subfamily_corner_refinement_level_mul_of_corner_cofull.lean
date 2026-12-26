@@ -1,13 +1,16 @@
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_CohCarrier_LevelPairing
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_CohCarrier_Lower
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_LocalConditions
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import P2M.Util
-import P2M.Sol.S_CohCarrier_exists_subfamily_corner_refinement_level_mul_of_corner_cofull
+module
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_CohCarrier_LevelPairing
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_CohCarrier_Lower
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_GaloisRep_LocalConditions
+public import P2M.Sol.S_CohCarrier_exists_subfamily_corner_refinement_level_mul_of_corner_cofull
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] Ihara.instGroupIharaAmalgam Ihara.instNormalSpecialLinearGroupFinOfNatNatZAwayPrincipalCongruenceAway FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow
 attribute [-simp] Ihara.coe_iota1 Ihara.coe_iota1SL Ihara.iota1Mat_apply_one_zero Ihara.iota1Mat_apply_zero_zero Ihara.iota1Mat_apply_zero_one Ihara.iota1Mat_apply_one_one Ihara.coe_iota0 Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.zAwayToZMod_algebraMap Ihara.gamma0AwayUnitsChar_coe Ihara.gamma0UnitsHom_coe Ihara.gamma0UnitsChar_apply Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.mennickeA_coe Ihara.mennickeU_coe Ihara.gamma0FinUnitsChar_coe Ihara.gamma0FinMap_apply TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
 

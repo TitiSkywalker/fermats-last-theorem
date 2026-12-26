@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
-import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_realizeOf_eq_div
-import Theorems.Thm_AlgebraicCurve_Place_exists_of_orderMap
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_CanonicalDivisor
+public import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
+public import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_realizeOf_eq_div
+public import Theorems.Thm_AlgebraicCurve_Place_exists_of_orderMap
+public import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_isBigO_slash_realizeOf_mul_deriv_realizeOf_of_forall_ordDifferential_nonneg
 
 set_option autoImplicit false
@@ -56,7 +61,7 @@ theorem mapGL_T_zpow (N : ℕ) :
   rw [hval]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.upperRightHom]
+    simp
 
 theorem natCast_mem_strictPeriods_translate (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
     (σ : SL(2, ℤ)) :
@@ -86,7 +91,7 @@ theorem one_mem_strictPeriods (Γ : Subgroup SL(2, ℤ)) [hTΓ : Fact (ModularGr
   refine ⟨ModularGroup.T, hTΓ.out, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom_apply]
+    simp [ModularGroup.T]
 
 private theorem _root_.ModularCurve.CuspDecayOfAux.coe_eq_zero_iff {k : ℤ} (f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k) :
     (f : ℍ → ℂ) = 0 ↔ f = 0 := by
@@ -103,7 +108,7 @@ theorem qL_ne_zero {k : ℤ} (f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k
   apply hf
   rw [← ModularForm.qExpansion_eq_zero_iff one_pos (one_mem_strictPeriods Γ)]
   apply (HahnSeries.ofPowerSeries_injective (Γ := ℤ) (R := ℂ))
-  simpa [qL] using h
+  simpa using h
 
 theorem qL_zero {k : ℤ} : qL (0 : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k) = 0 := by
   simp [qL, UpperHalfPlane.qExpansion_zero]
@@ -214,7 +219,7 @@ section CuspGeneral
 variable {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ}
 
 theorem norm_qParam_lt_one' {h : ℝ} (hh : 0 < h) (τ : ℍ) : ‖Periodic.qParam h (τ : ℂ)‖ < 1 := by
-  have := (Periodic.norm_qParam_lt_iff hh 0 (τ : ℂ)).mpr (by simpa using τ.im_pos)
+  have := (Periodic.norm_qParam_lt_iff hh 0 (τ : ℂ)).mpr (τ.im_pos)
   simpa using this
 
 theorem eq_zero_of_cuspFunction_eventually_eq_zero {h : ℝ} (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods)
@@ -231,7 +236,7 @@ theorem eq_zero_of_cuspFunction_eventually_eq_zero {h : ℝ} (hh : 0 < h) (hΓ :
     simpa using norm_qParam_lt_one' hh τ
   have := hz hq
   rw [eq_cuspFunction τ hh.ne' hper] at this
-  simpa using this
+  exact this
 
 end CuspGeneral
 
@@ -485,7 +490,7 @@ theorem coe_H : ((H Γ : ModularForm _ 12) : ℍ → ℂ) = ModularForm.discrimi
 theorem H_ne_zero : H Γ ≠ 0 := by
   intro h
   have := congrArg (fun f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 => (f : ℍ → ℂ) I) h
-  simp only [coe_H, ModularForm.coe_zero, Pi.zero_apply] at this
+  simp only [coe_H, ModularForm.coe_zero] at this
   exact ModularForm.discriminant_ne_zero I this
 
 theorem qL_G : qL (G Γ) =
@@ -623,7 +628,7 @@ theorem differentiableAt_rz {x : LaurentSeries ℂ} (P : Pres Γ x) (w : ℍ) (h
 def moeb (g : SL(2, ℤ)) (z : ℂ) : ℂ := ((g • ofComplex z : ℍ) : ℂ)
 
 theorem moeb_coe (g : SL(2, ℤ)) (τ : ℍ) : moeb g τ = ((g • τ : ℍ) : ℂ) := by
-  simp [moeb, ofComplex_apply]
+  simp [moeb]
 
 theorem hasDerivAt_moeb (γ : SL(2, ℤ)) (τ : ℍ) :
     HasDerivAt (moeb γ) (denom (Matrix.SpecialLinearGroup.mapGL ℝ γ) ↑τ ^ (-2 : ℤ)) ↑τ := by
@@ -653,7 +658,7 @@ theorem hasDerivAt_qParam (h : ℝ) (z : ℂ) :
   have qdiff : HasStrictDerivAt (Periodic.qParam h)
       (Periodic.qParam h z * (2 * ↑Real.pi * Complex.I / h)) z := by
     have := (((hasStrictDerivAt_id z).const_mul (2 * ↑Real.pi * Complex.I)).div_const (h : ℂ)).cexp
-    simp only [id_eq, mul_one] at this
+    simp only [mul_one] at this
     exact this
   exact qdiff.hasDerivAt
 
@@ -719,7 +724,7 @@ theorem slash_eventuallyEq {a x : LaurentSeries ℂ} (Pa : Pres Γ a) (Px : Pres
     have hoc : ofComplex z = ⟨z, hz0⟩ := ofComplex_apply_of_im_pos hz0
     have hz' : Px.h (σ • ofComplex z) ≠ 0 := hA (ofComplex z) (by rw [hoc]; exact hzA.le)
     have hcoe : ((ofComplex z : ℍ) : ℂ) = z := by rw [hoc]
-    simp only [comp_apply, rz, moeb, ofComplex_apply, Psi]
+    simp only [comp_apply, rz, moeb, ofComplex_apply]
     rw [ModularCurve.realizeOf_eq_div Γ Fact.out Px.g Px.h x Px.eq (σ • ofComplex z) hz',
       ← div_slash_eq Γ Px.g Px.h σ (ofComplex z), ← Phi_qParam Γ Px.g σ (ofComplex z),
       ← Phi_qParam Γ Px.h σ (ofComplex z), hcoe]

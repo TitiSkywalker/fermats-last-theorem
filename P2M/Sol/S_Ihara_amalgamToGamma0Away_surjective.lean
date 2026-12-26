@@ -1,13 +1,15 @@
-import Definitions.Def_Gamma0Away
-import Definitions.Def_IharaIota
-import Definitions.Def_IharaAmalgam
-import Definitions.Def_IharaAmalgamMap
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import P2M.Util
+module
+public import Definitions.Def_Gamma0Away
+public import Definitions.Def_IharaIota
+public import Definitions.Def_IharaAmalgam
+public import Definitions.Def_IharaAmalgamMap
+public import Mathlib.Algebra.Field.ZMod
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_amalgamToGamma0Away_surjective
 
 namespace SolA1
@@ -63,7 +65,7 @@ theorem exists_isClearedBy (M : Matrix (Fin 2) (Fin 2) (ZAway q)) :
   refine ⟨n, !![b00 * ((q : ℕ) : ℤ) ^ (n - k00), b01 * ((q : ℕ) : ℤ) ^ (n - k01);
     b10 * ((q : ℕ) : ℤ) ^ (n - k10), b11 * ((q : ℕ) : ℤ) ^ (n - k11)], fun i j => ?_⟩
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.cons_val', Matrix.of_apply, Matrix.cons_val_fin_one]
+    simp only [Matrix.of_apply, Matrix.cons_val_fin_one]
   · exact key 0 0 k00 b00 h00 (le_max_of_le_left (le_max_left _ _))
   · exact key 0 1 k01 b01 h01 (le_max_of_le_left (le_max_right _ _))
   · exact key 1 0 k10 b10 h10 (le_max_of_le_right (le_max_left _ _))
@@ -329,7 +331,7 @@ theorem vertexOne_colReducer_mul_row_zero (p' : ℤ) (hp' : (N : ℤ) ∣ p' - 1
   have e00 : (colReducerGamma0 N p' hp' : SL(2, ℤ)) 0 0 = p' := rfl
   have e01 : (colReducerGamma0 N p' hp' : SL(2, ℤ)) 0 1 = 1 := rfl
   rw [Matrix.SpecialLinearGroup.coe_mul, coe_vertexOne_eq, Matrix.mul_apply, Fin.sum_univ_two]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.empty_val', Matrix.cons_val_fin_one]
   rw [e00, e01, map_one, one_mul, add_mul, mul_assoc, hB₁ 0 j, mul_assoc, hB₁ 1 j, hD j]
   simp only [map_mul, map_add]
@@ -346,7 +348,7 @@ theorem vertexOne_colReducer_mul_row_one (p' : ℤ) (hp' : (N : ℤ) ∣ p' - 1)
   have e11 : (colReducerGamma0 N p' hp' : SL(2, ℤ)) 1 1 = 1 := rfl
   have hqcast : ((q : ℕ) : ZAway q) = algebraMap ℤ (ZAway q) ((q : ℕ) : ℤ) := by simp
   rw [Matrix.SpecialLinearGroup.coe_mul, coe_vertexOne_eq, Matrix.mul_apply, Fin.sum_univ_two]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.empty_val', Matrix.cons_val_fin_one]
   rw [e10, e11, map_one, one_mul, hqcast, add_mul, mul_assoc, mul_assoc, hB₁ 0 j, hB₁ 1 j,
     hD j]
@@ -369,7 +371,7 @@ theorem vertexOne_colReducer_mul_cleared (p' : ℤ) (hp' : (N : ℤ) ∣ p' - 1)
     else ((q : ℕ) : ℤ) * ((p' - 1) * B₁ 0 j + D j), fun i j => ?_, fun i j => ?_⟩
   · rw [Matrix.of_apply]
     fin_cases i
-    · simp only [Fin.zero_eta, Fin.isValue, reduceIte]
+    · simp only [Fin.zero_eta, reduceIte]
       exact vertexOne_colReducer_mul_row_zero N q p' hp' hB₁ D hD j
     · simp only [Fin.mk_one, Fin.isValue, if_neg (by decide : (1 : Fin 2) ≠ 0)]
       exact vertexOne_colReducer_mul_row_one N q p' hp' hB₁ D hD j
@@ -383,7 +385,7 @@ theorem vertexOne_colReducer_mul_cleared (p' : ℤ) (hp' : (N : ℤ) ∣ p' - 1)
       fin_cases j
       · exact hκ0
       · exact hκ1
-    · simp only [Fin.mk_one, Fin.isValue, if_neg (by decide : (1 : Fin 2) ≠ 0)]
+    · simp only [Fin.mk_one, Fin.isValue]
       exact Dvd.intro _ rfl
 
 end VertexOneAway
@@ -487,10 +489,9 @@ theorem exists_range_mul_isClearedBy (hNq : Nat.Coprime N q) (hq : q.Prime)
         rw [Matrix.det_fin_two_of, mul_neg, ← pow_succ']
         linarith [hdetD]
       have hrow0' : ¬(((q : ℕ) : ℤ) ∣ (!![D 0, D 1; B₁ 0 0, B₁ 0 1]) 1 0 ∧
-          ((q : ℕ) : ℤ) ∣ (!![D 0, D 1; B₁ 0 0, B₁ 0 1]) 1 1) := by
-        simpa using hrow0
+          ((q : ℕ) : ℤ) ∣ (!![D 0, D 1; B₁ 0 0, B₁ 0 1]) 1 1) := hrow0
       obtain ⟨κ, hκ0, hκ1⟩ := exists_row_scalar q hq hqdetD hrow0'
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.empty_val',
+      simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.empty_val',
         Matrix.cons_val_fin_one, Matrix.cons_val_one] at hκ0 hκ1
       obtain ⟨p', hp'N, hp'q⟩ := exists_colReducer_scalar N q hNq κ
       obtain ⟨B₂, hB₂, hB₂dvd⟩ :=
@@ -541,10 +542,9 @@ theorem exists_range_mul_isClearedBy (hNq : Nat.Coprime N q) (hq : q.Prime)
         rw [Matrix.det_fin_two_of, mul_neg, ← pow_succ']
         linarith [hdetD]
       have hrow0' : ¬(((q : ℕ) : ℤ) ∣ (!![D 0, D 1; B₁ 0 0, B₁ 0 1]) 1 0 ∧
-          ((q : ℕ) : ℤ) ∣ (!![D 0, D 1; B₁ 0 0, B₁ 0 1]) 1 1) := by
-        simpa using hrow0
+          ((q : ℕ) : ℤ) ∣ (!![D 0, D 1; B₁ 0 0, B₁ 0 1]) 1 1) := hrow0
       obtain ⟨κ, hκ0, hκ1⟩ := exists_row_scalar q hq hqdetD hrow0'
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.empty_val',
+      simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.empty_val',
         Matrix.cons_val_fin_one, Matrix.cons_val_one] at hκ0 hκ1
       obtain ⟨p', hp'N, hp'q⟩ := exists_colReducer_scalar N q hNq κ
       obtain ⟨B₂, hB₂, hB₂dvd⟩ :=

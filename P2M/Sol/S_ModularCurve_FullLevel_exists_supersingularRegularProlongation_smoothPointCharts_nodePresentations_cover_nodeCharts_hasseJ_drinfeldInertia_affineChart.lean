@@ -1,25 +1,19 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_FullLevel_exists_klevel_supersingularDVR_smoothPointPackages_nodePresentations_nodeCharts_hasseJ_drinfeldInertia_affineChart
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_smoothPointPackage_of_directed_subfieldTower_of_discPlaces
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_smoothPointPackage_of_directed_subfieldTower_and_forall_disc_eq
-import Theorems.Thm_ValuationSubring_exists_admissible_smallConstants_tameFixed
-import Theorems.Thm_ValuationSubring_exists_constantsTower_of_totallyRamified_of_isIntegral
-import Theorems.Thm_ValuationSubring_isIntegral_and_exists_totallyRamified_layers_of_henselian
-import Theorems.Thm_ValuationSubring_eq_of_constantsTower_of_forall_mem_iff
-import Theorems.Thm_ModularCurve_exists_sum_smul_coeffEmb_of_mem_integers_of_cuspRegular
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_FullLevel_exists_klevel_supersingularDVR_smoothPointPackages_nodePresentations_nodeCharts_hasseJ_drinfeldInertia_affineChart
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_smoothPointPackage_of_directed_subfieldTower_of_discPlaces
+public import Theorems.Thm_ValuationSubring_exists_admissible_smallConstants_tameFixed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_supersingularRegularProlongation_smoothPointCharts_nodePresentations_cover_nodeCharts_hasseJ_drinfeldInertia_affineChart
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.GaussReduction.isLocalHom_constToGauss AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal CuspForm.GammaH_finiteIndex ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul
 attribute [-instance] ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul ModularCurve.LevelModuliDatum.Twist.instCommRing ModularCurve.LevelModuliDatum.Twist.instAlgebra ModularCurve.LevelModuliPackageAbs.instCommRing ModularCurve.LevelModuliPackageAbs.instAlgebra HomogeneousIdealQuotientGrading.quotGradingSubmoduleGradedMonoid HomogeneousIdealQuotientGrading.quotGradingGradedMonoid HomogeneousIdealQuotientGrading.quotGradingSubmoduleGradedAlgebraOfHomogeneous HomogeneousIdealQuotientGrading.quotGradingGradedRingOfHomogeneous AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType ModularCurve.LevelP.instCommRingUnivBase ModularCurve.LevelP.instAwayMvPolynomialFinOfNatNatIntPDeltaUnivBase ModularCurve.LevelP.instCommRingTorsionPointRing
@@ -98,7 +92,7 @@ theorem isUnit_of_isUnit_toW (a : A) (h : IsUnit (toW A W hA a)) : IsUnit a := b
   have hinv : (algebraMap L F a)⁻¹ ∈ W := by
     have : ((u : W) : F) = (algebraMap L F a)⁻¹ := by
       have h1 : algebraMap L F a * (u : F) = 1 := by
-        have := congrArg Subtype.val hu; simpa using this
+        have := congrArg Subtype.val hu; exact this
       exact (eq_inv_of_mul_eq_one_right h1)
     rw [← this]; exact u.2
   rw [← map_inv₀, hA] at hinv
@@ -312,7 +306,7 @@ theorem mem_maximalIdeal_of_W₀
   intro hu; apply hx
   obtain ⟨y, hy⟩ := isUnit_iff_exists_inv.mp hu
   have hy' : ((x : ↥F₀) : ↥(fieldBar q M')) * (y : ↥(fieldBar q M')) = 1 := by
-    have := congrArg Subtype.val hy; simpa using this
+    have := congrArg Subtype.val hy; exact this
   have hx0 : ((x : ↥F₀) : ↥(fieldBar q M')) ≠ 0 := left_ne_zero_of_mul_eq_one hy'
   have hyinv : ((y : ↥O) : ↥(fieldBar q M')) = ((x : ↥F₀) : ↥(fieldBar q M'))⁻¹ := eq_inv_of_mul_eq_one_right hy'
   have hx0' : (x : ↥F₀) ≠ 0 := fun h => hx0 (by rw [h]; rfl)
@@ -520,7 +514,7 @@ theorem glob1
     apply Subtype.ext
     rw [map_sub, map_sum]
     push_cast
-    simp only [map_mul, hcoe]
+    simp only [hcoe]
     push_cast
     exact hFB
   rw [hkey]
@@ -932,7 +926,7 @@ theorem solution
       obtain ⟨y, hy⟩ := isUnit_iff_exists_inv.mp hu
       refine isUnit_iff_exists_inv.mpr ⟨⟨_, hW₀O y⟩, Subtype.ext ?_⟩
       have := congrArg (fun z : ↥W₀ => ((z : ↥F₀) : FB q M')) hy
-      simpa using this
+      exact this
     have hmaxA : ∀ c : ↥k₀, (c : AlgebraicClosure ℚ) ∈ A →
         (∃ hc : algebraMap ↥k₀ ↥F₀ c ∈ W₀, (⟨_, hc⟩ : ↥W₀) ∈ maximalIdeal ↥W₀) →
         ∃ hA : (c : AlgebraicClosure ℚ) ∈ A, (⟨_, hA⟩ : A) ∈ maximalIdeal A := by
@@ -942,7 +936,7 @@ theorem solution
       intro hu; apply hm
       obtain ⟨y, hy⟩ := isUnit_iff_exists_inv.mp hu
       have hy' : (c : AlgebraicClosure ℚ) * (y : AlgebraicClosure ℚ) = 1 := by
-        have := congrArg Subtype.val hy; simpa using this
+        have := congrArg Subtype.val hy; exact this
       have hc0 : (c : AlgebraicClosure ℚ) ≠ 0 := left_ne_zero_of_mul_eq_one hy'
       have hyinv : ((y : A) : AlgebraicClosure ℚ) = (c : AlgebraicClosure ℚ)⁻¹ := eq_inv_of_mul_eq_one_right hy'
 

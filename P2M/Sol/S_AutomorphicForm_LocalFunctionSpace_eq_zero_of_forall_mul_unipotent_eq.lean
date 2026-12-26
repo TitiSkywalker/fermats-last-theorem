@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalFunctionSpace_eq_zero_of_forall_mul_unipotent_eq
 
 set_option autoImplicit false
@@ -36,9 +42,9 @@ private def antiDiag (a : F) (ha : a ≠ 0) : GL (Fin 2) F where
 private theorem unip_mul_lowerUnip_mul_unip (a : F) (ha : a ≠ 0) :
     unipotentGL2 a * lowerUnip (-a⁻¹) * unipotentGL2 a = antiDiag a ha := by
   apply Units.ext
-  simp only [Units.val_mul, unipotentGL2_coe, lowerUnip_coe, antiDiag_coe]
+  simp only [Units.val_mul, lowerUnip_coe, antiDiag_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, ha]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, ha]
 
 private theorem lowerUnip_eq_conj (a : F) (ha : a ≠ 0) (z : F) :
     lowerUnip z = antiDiag a ha * unipotentGL2 (-(a ^ 2) * z) * (antiDiag a ha)⁻¹ := by
@@ -77,7 +83,7 @@ private theorem mem_of_det_eq_one (H : Subgroup (GL (Fin 2) F))
     have hdecomp : g = unipotentGL2 ((g : Matrix (Fin 2) (Fin 2) F) 0 1 * (g : Matrix (Fin 2) (Fin 2) F) 0 0) *
         (antiDiag _ hα * (antiDiag (1 : F) one_ne_zero)⁻¹) := by
       apply Units.ext
-      simp only [Units.val_mul, unipotentGL2_coe, antiDiag_coe, antiDiag_inv_coe]
+      simp only [Units.val_mul, antiDiag_coe, antiDiag_inv_coe]
       ext i j
       have hδ : (g : Matrix (Fin 2) (Fin 2) F) 1 1 = ((g : Matrix (Fin 2) (Fin 2) F) 0 0)⁻¹ :=
         eq_inv_of_mul_eq_one_right hg
@@ -89,9 +95,9 @@ private theorem mem_of_det_eq_one (H : Subgroup (GL (Fin 2) F))
     have hdecomp : g = unipotentGL2 ((g : Matrix (Fin 2) (Fin 2) F) 0 0 / (g : Matrix (Fin 2) (Fin 2) F) 1 0) *
         antiDiag _ hγ' * unipotentGL2 ((g : Matrix (Fin 2) (Fin 2) F) 1 1 / (g : Matrix (Fin 2) (Fin 2) F) 1 0) := by
       apply Units.ext
-      simp only [Units.val_mul, unipotentGL2_coe, antiDiag_coe]
+      simp only [Units.val_mul, unipotentGL2_coe]
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp
       linear_combination -hg
     rw [hdecomp]
     exact H.mul_mem (H.mul_mem (hN _) (hs _ hγ')) (hN _)
@@ -121,7 +127,7 @@ private theorem mem_rightStabilizer {G : Type*} [Group G] (W : G → ℂ) (k : G
 
 private theorem lowerUnip_zero : (lowerUnip (0 : F) : GL (Fin 2) F) = 1 := by
   apply Units.ext
-  simp only [lowerUnip_coe, Units.val_one]
+  simp only [Units.val_one]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
@@ -153,7 +159,7 @@ private theorem valueGroupWithZero_exists_pow_lt {a b : WithZero (Multiplicative
   obtain ⟨c, rfl⟩ := WithZero.ne_zero_iff_exists.mp hb
   have hu : Multiplicative.toAdd u < 0 := by
     rw [← WithZero.coe_one, WithZero.coe_lt_coe] at ha
-    simpa using Multiplicative.toAdd_lt.mpr ha
+    exact Multiplicative.toAdd_lt.mpr ha
   refine ⟨(Multiplicative.toAdd c).natAbs + 1, ?_⟩
   rw [← WithZero.coe_pow, WithZero.coe_lt_coe, ← Multiplicative.toAdd_lt, toAdd_pow, nsmul_eq_mul]
   have h1 : Multiplicative.toAdd u ≤ -1 := by omega
@@ -168,7 +174,7 @@ private theorem continuous_lowerUnip (p : HeightOneSpectrum (NumberField.RingOfI
   rw [Units.continuous_iff]
   constructor
   · refine continuous_pi fun i => continuous_pi fun j => ?_
-    fin_cases i <;> fin_cases j <;> simp [lowerUnip_coe] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_pi fun i => continuous_pi fun j => ?_
     fin_cases i <;> fin_cases j <;> simp [lowerUnip] <;> fun_prop
 
@@ -225,7 +231,7 @@ theorem solution
   have hdet_u : Matrix.GeneralLinearGroup.det
       (AutomorphicForm.unipotentGL2 x₀ : GL (Fin 2) (p.adicCompletion ℚ)) = 1 := by
     apply Units.ext
-    simp [Matrix.GeneralLinearGroup.val_det_apply, AutomorphicForm.unipotentGL2_coe, Matrix.det_fin_two_of]
+    simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two_of]
   have hconj : ((g⁻¹ * AutomorphicForm.unipotentGL2 x₀ * g : GL (Fin 2) (p.adicCompletion ℚ)) :
       Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)).det = 1 := by
     rw [← Matrix.GeneralLinearGroup.val_det_apply, map_mul, map_mul, hdet_u, mul_one, map_inv, inv_mul_cancel,

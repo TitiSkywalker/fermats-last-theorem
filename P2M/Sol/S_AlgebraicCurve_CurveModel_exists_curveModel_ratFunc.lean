@@ -1,13 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import Theorems.Thm_AlgebraicCurve_CurveModel_isProper_smooth_places_affineCover_glued
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
+public import Theorems.Thm_AlgebraicCurve_CurveModel_isProper_smooth_places_affineCover_glued
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_exists_curveModel_ratFunc
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 

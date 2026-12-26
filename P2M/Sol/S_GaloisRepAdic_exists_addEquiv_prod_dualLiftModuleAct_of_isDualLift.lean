@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GaloisRep_LocalFlatClasses
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GaloisRep_LocalFlatClasses
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_exists_addEquiv_prod_dualLiftModuleAct_of_isDualLift
 
 set_option autoImplicit false
@@ -54,8 +60,7 @@ theorem solution
       left_inv := hleft
       right_inv := hright
       map_add' := fun x y => by
-        simp only [toPair, map_add, Pi.add_apply, TrivSqZeroExt.fst_add, TrivSqZeroExt.snd_add,
-          Prod.mk_add_mk]
+        simp only [toPair, map_add, Pi.add_apply, TrivSqZeroExt.fst_add, TrivSqZeroExt.snd_add]
         congr 1 <;> (rw [← map_add]; rfl) }
   refine ⟨φ, fun σ x => ?_⟩
 
@@ -107,7 +112,7 @@ theorem solution
         ((ρd g : DualNumber (Module.End k ρbar.V)).snd) := by
       rw [h1, mul_assoc, Units.inv_mul, mul_one]
     have h3 := congrArg (fun (T : Module.End k ρbar.V) => T v) h2
-    simp only [Module.End.mul_apply, MonoidHom.coe_toHomUnits] at h3
+    simp only [MonoidHom.coe_toHomUnits] at h3
     exact h3.symm
 
   have hc' : ((mapCocycles₁ (primeLocalToGlobal (pPrime p))

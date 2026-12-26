@@ -1,8 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_rootSize_bound_of_isGL3PsiWhittakerFn
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_rootSize_bound_of_isGL3PsiWhittakerFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_isLocalZeta30ConvergentAbove_and_dual_of_isGL3PsiWhittakerFn
 
 set_option autoImplicit false
@@ -24,7 +28,7 @@ private theorem lastRowSup_torus_mul (a : Lˣ) (g : GL (Fin 3) L) :
 
 private theorem bottomMinor_torus_mul (a : Lˣ) (g : GL (Fin 3) L) (j j' : Fin 3) :
     bottomMinor (iotaGL (diagUnitGL2 a) * g) j j' = bottomMinor g j j' := by
-  simp [bottomMinor, Units.val_mul, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
+  simp [bottomMinor, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem minorSup_torus_mul (a : Lˣ) (g : GL (Fin 3) L) :
     minorSup (iotaGL (diagUnitGL2 a) * g) = minorSup g := by
@@ -121,7 +125,7 @@ private theorem detSize_dual (h : GL (Fin 3) L) : detSize (longWeyl3 * transpose
   unfold detSize
   rw [Units.val_mul, Matrix.det_mul, longWeyl3_coe, coe_transposeInv3, Matrix.det_transpose,
     Matrix.det_smul, Matrix.det_adjugate, Matrix.det_fin_three]
-  simp [norm_mul, norm_inv, pow_succ]
+  simp [norm_mul, norm_inv]
   field_simp
 
 private theorem max3_rotate (x y z : ℝ) : max (max z y) x = max (max x y) z := by
@@ -229,7 +233,7 @@ private theorem lastRowSup_torus_unip_mul (a : Lˣ) (x : L) (k : GL (Fin 3) L) :
 
 private theorem detSize_torus_unip_mul (a : Lˣ) (x : L) (k : GL (Fin 3) L) :
     detSize (iotaGL (diagUnitGL2 a) * lowerUnipotent21 x * k) = ‖(a : L)‖ * detSize k := by
-  simp only [detSize, Units.val_mul, Matrix.det_mul, norm_mul, lowerUnipotent21_coe]
+  simp only [detSize, Units.val_mul, Matrix.det_mul, lowerUnipotent21_coe]
   rw [Matrix.det_fin_three]
   simp [embedMat2, Matrix.det_fin_three]
 
@@ -238,7 +242,7 @@ private theorem bottomMinor_torus_unip_mul (a : Lˣ) (x : L) (k : GL (Fin 3) L) 
       bottomMinor k j j' +
         x * ((k : Matrix (Fin 3) (Fin 3) L) 0 j * (k : Matrix (Fin 3) (Fin 3) L) 2 j' -
           (k : Matrix (Fin 3) (Fin 3) L) 0 j' * (k : Matrix (Fin 3) (Fin 3) L) 2 j) := by
-  simp [bottomMinor, Units.val_mul, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
+  simp [bottomMinor, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
   ring
 
 private theorem det_eq_expansion_middle (k : GL (Fin 3) L) :
@@ -400,7 +404,7 @@ private noncomputable def unitsExt {X : Type*} [Zero X] (g : Kˣ → X) (x : K) 
 
 omit [MeasurableSpace K] in
 private theorem unitsExt_coe {X : Type*} [Zero X] (g : Kˣ → X) (u : Kˣ) : unitsExt g (u : K) = g u := by
-  simp [unitsExt, u.ne_zero]
+  simp [unitsExt]
 
 omit [MeasurableSpace K] in
 private theorem unitsExt_comp_val {X : Type*} [Zero X] (g : Kˣ → X) : unitsExt g ∘ Units.val = g :=
@@ -427,7 +431,7 @@ private theorem measurableEmbedding_units_val [MeasurableSingletonClass K] :
       · rintro ⟨u, hu, rfl⟩
         exact ⟨hu, u.ne_zero⟩
       · rintro ⟨hxt, hx0⟩
-        exact ⟨Units.mk0 x hx0, by simpa using hxt, rfl⟩
+        exact ⟨Units.mk0 x hx0, hxt, rfl⟩
     rw [himg]
     exact ht.inter (measurableSet_singleton (0 : K)).compl
 
@@ -479,7 +483,7 @@ private theorem valShell_eq_smul (n : ℤ) :
   · intro h
     rw [h, ← WithZero.exp_add, add_neg_cancel, WithZero.exp_zero]
   · intro h
-    simpa using eq_inv_of_mul_eq_one_right h
+    exact eq_inv_of_mul_eq_one_right h
 
 private theorem weight_eq_on_valShell {M : Type*} [CommGroupWithZero M] (w : v.adicCompletion ℚ → M) (hw0 : w 0 = 0)
     (hw1 : w 1 = 1) (hw : ∀ x y, w (x * y) = w x * w y) (h1 : ∀ x ∈ valShell v 0, w x = 1) {n : ℤ}
@@ -562,7 +566,7 @@ private theorem modulus_eq_one_of_mem_valShell_zero
     (selfDualHaarAt_valBall_ne_zero v) (selfDualHaarAt_valBall_ne_top v) ?_
   rw [ENNReal.coe_one, one_mul, smul_valBall_of_valued_eq_one]
   rw [mem_valShell, neg_zero, WithZero.exp_zero] at hx
-  simpa using hx
+  exact hx
 
 private theorem modulus_varpi_lt_one : modulus (LanglandsTunnell.CubicInduction.varpi v) < 1 := by
   letI := localBorel ℚ v
@@ -717,7 +721,7 @@ private theorem valShell'_pairwise_disjoint : Pairwise (Function.onFun Disjoint 
 
 private theorem iUnion_valShell' : ⋃ n : ℤ, valShell' v n = {x : v.adicCompletion ℚ | x ≠ 0} := by
   ext x
-  simp only [mem_iUnion, mem_setOf_eq]
+  simp only [mem_iUnion]
   constructor
   · rintro ⟨n, hn⟩ rfl
     exact WithZero.exp_ne_zero
@@ -793,7 +797,7 @@ private noncomputable def unitsExt' (G : (v.adicCompletion ℚ)ˣ → ℂ) (x : 
 
 private theorem unitsExt'_comp_val (G : (v.adicCompletion ℚ)ˣ → ℂ) : unitsExt' v G ∘ Units.val = G := by
   funext u
-  simp [unitsExt', u.ne_zero]
+  simp [unitsExt']
 
 variable (hcomap : ∀ F : v.adicCompletion ℚ → ℂ,
     letI := localBorel ℚ v
@@ -828,7 +832,7 @@ private theorem integrable_comap_of_shell_bound (ρ : ℝ≥0) (hρ0 : ρ ≠ 0)
       simp [unitsExt']
     · have : unitsExt' v G x = G (Units.mk0 x hx0) := by simp [unitsExt', hx0]
       rw [this]
-      exact hbound m _ (by simpa using hx)
+      exact hbound m _ (hx)
 
 private theorem integral_eq_tsum_valShell' (G : (v.adicCompletion ℚ)ˣ → ℂ) :
     letI := localBorel ℚ v
@@ -888,7 +892,7 @@ private theorem isCompact_unitShell : IsCompact (unitShell v) := by
   have hsub : unitShell v = (v.adicCompletionIntegers ℚ : Set (v.adicCompletion ℚ)) ∩
       {x : v.adicCompletion ℚ | Valued.v x < 1}ᶜ := by
     ext x
-    simp only [unitShell, mem_setOf_eq, mem_inter_iff, SetLike.mem_coe, mem_adicCompletionIntegers, mem_compl_iff,
+    simp only [unitShell, mem_setOf_eq, mem_inter_iff, mem_adicCompletionIntegers, mem_compl_iff,
       not_lt]
     exact ⟨fun h => ⟨h.le, h.ge⟩, fun h => le_antisymm h.1 h.2⟩
   rw [hsub]
@@ -920,7 +924,7 @@ private theorem exists_forall_valued_eq_one_nnnorm_le (τ : (v.adicCompletion �
     simp at hx1
   set w : (v.adicCompletion ℚ)ˣ := u * (Units.mk0 x hx0)⁻¹ with hw
   have hw1 : Valued.v (w : v.adicCompletion ℚ) = 1 := by
-    simp [hw, map_mul, map_inv₀, hu, hx1]
+    simp [hw, map_mul, hu, hx1]
   have hwU : w ∈ higherUnitsAt ℚ v c := by
     refine ⟨hw1, Or.inr ?_⟩
     have hcalc : (w : v.adicCompletion ℚ) - 1 = ((u : v.adicCompletion ℚ) - x) * x⁻¹ := by
@@ -1053,7 +1057,7 @@ private theorem isLocallyConstant_of_unitBall_invariant {T : Type*} (F : (v.adic
     (hopen : IsOpen (unitBall v n)) (hinv : ∀ k ∈ unitBall v n, ∀ a, F (a * k) = F a) : IsLocallyConstant F := by
   have := isLocallyConstant_of_right_invariant F (unitBall v n) hopen hinv id (fun a₀ a => a₀⁻¹ * a)
     (fun a₀ => continuous_const.mul continuous_id) (fun a₀ a => by simp) (fun a₀ => by simpa using one_mem_unitBall n)
-  simpa using this
+  exact this
 
 private theorem isLocallyConstant_char (τ : (v.adicCompletion ℚ)ˣ →* ℂˣ) (c : ℕ)
     (hτ : ∀ u ∈ LanglandsTunnell.TateLocal.higherUnitsAt ℚ v c, τ u = 1) (hopen : IsOpen (unitBall v (c + 1))) :
@@ -1062,7 +1066,7 @@ private theorem isLocallyConstant_char (τ : (v.adicCompletion ℚ)ˣ →* ℂˣ
   have hkU : k ∈ LanglandsTunnell.TateLocal.higherUnitsAt ℚ v c := by
     refine ⟨valued_eq_one_of_mem_unitBall hk, Or.inr (le_trans hk ?_)⟩
     exact WithZero.exp_le_exp.2 (by omega)
-  simp [map_mul, hτ k hkU]
+  simp [hτ k hkU]
 
 private theorem isLocallyConstant_weight (w : v.adicCompletion ℚ → ℝ≥0) (hmul : ∀ x y, w (x * y) = w x * w y)
     (hone : ∀ x : v.adicCompletion ℚ, Valued.v x = 1 → w x = 1) (hopen : IsOpen (unitBall v 1)) :
@@ -1088,7 +1092,7 @@ private theorem coe_torus (a : (v.adicCompletion ℚ)ˣ) :
     ((iotaGL (diagUnitGL2 a) : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) =
       Matrix.diagonal ![(a : v.adicCompletion ℚ), 1, 1] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 private theorem coe_torus_inv (a : (v.adicCompletion ℚ)ˣ) :
     (((iotaGL (diagUnitGL2 a))⁻¹ : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) =
@@ -1096,7 +1100,7 @@ private theorem coe_torus_inv (a : (v.adicCompletion ℚ)ˣ) :
   rw [← map_inv]
   show embedMat2 !![((a⁻¹ : (v.adicCompletion ℚ)ˣ) : v.adicCompletion ℚ), 0; 0, 1] = _
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 private theorem continuous_torus
     : Continuous fun a : (v.adicCompletion ℚ)ˣ => (iotaGL (diagUnitGL2 a) : LocalGL3 v) := by
@@ -1122,7 +1126,7 @@ private theorem coe_lowerUnipotent21_inv (x : v.adicCompletion ℚ) :
 private theorem continuous_lowerUnipotent21
     : Continuous fun x : v.adicCompletion ℚ => (lowerUnipotent21 x : LocalGL3 v) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
-  · simp only [Function.comp_def, lowerUnipotent21_coe]
+  · simp only [Function.comp_def]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · simp_rw [coe_lowerUnipotent21_inv]
@@ -1243,7 +1247,7 @@ private theorem exists_abscissa (ρM : ℝ≥0) (hρ0 : 0 < ρM) (hρ1 : ρM < 1
 
 private theorem nnnorm_ofReal_cpow (x : ℝ≥0) (hx : 0 < x) (w : ℂ) : ‖((x : ℝ) : ℂ) ^ w‖₊ = x ^ w.re := by
   ext
-  simp only [coe_nnnorm, NNReal.coe_rpow]
+  simp only [coe_nnnorm]
   exact Complex.norm_cpow_eq_rpow_re_of_pos hx w
 
 private theorem nnnorm_integrand_le_on_shell (ρN ρM : ℝ≥0) (hρN : 0 < ρN) (hρM : 0 < ρM)
@@ -1656,7 +1660,7 @@ private theorem dual_clause (W : LocalGL3 v → ℂ) (Uv : Subgroup (LocalGL3 v)
     · rw [hne, nnnorm_zero]
       positivity
     · have ha := ((hdata a x).1 hne).2
-      simp only [hKf, ha, if_true]
+      simp only [hKf, ha]
       exact (hdata a x).2
   have hσ₁' := integrable_of_abscissa Fm hFlc A₀ C₁ t hsuppF hFb τ⁻¹ c hτi σ₁ hσ₁
   intro s hs

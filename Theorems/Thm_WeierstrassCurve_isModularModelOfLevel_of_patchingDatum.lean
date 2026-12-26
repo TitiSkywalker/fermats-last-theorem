@@ -1,10 +1,15 @@
-import Definitions.Def_GaloisRep_DeformationRingData
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_Algebra_PatchingDatum
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_FLTPrelim_ModularRep
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_isModularModelOfLevel_of_patchingDatum
+module
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_Algebra_PatchingDatum
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_FLTPrelim_ModularRep
+public import P2M.Sol.S_WeierstrassCurve_isModularModelOfLevel_of_patchingDatum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Polynomial
 

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodOf
-import P2M.Util
-import P2M.Sol.S_ModularCurve_periodAlongOf_eq_neg_conj_periodAlongOf_J_smul
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodOf
+public import P2M.Sol.S_ModularCurve_periodAlongOf_eq_neg_conj_periodAlongOf_J_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularCurve.Period.jConjMat_apply_zero_one ModularCurve.Period.jConjSL_coe ModularCurve.Period.jConjMat_apply_one_zero ModularCurve.Period.jConjMat_apply_one_one ModularCurve.Period.jConjGamma0_coe ModularCurve.Period.charInvolution_apply ModularCurve.Period.jConjMat_apply_zero_zero
 
 set_option autoImplicit false

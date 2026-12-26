@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import Theorems.Thm_WeierstrassCurve_exists_xCoord_rep_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
-import Theorems.Thm_ValuationSubring_exists_eval_eq_zero_and_residue_eq
-import Theorems.Thm_ValuationSubring_exists_root_mem_of_monic
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import Theorems.Thm_WeierstrassCurve_exists_xCoord_rep_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
+public import Theorems.Thm_ValuationSubring_exists_eval_eq_zero_and_residue_eq
+public import Theorems.Thm_ValuationSubring_exists_root_mem_of_monic
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_mem_rationalHomSet_reduceHom_comp_eq_comp_reduceHom
 
 open Polynomial IsLocalRing
@@ -97,7 +101,7 @@ theorem finite_setOf_X_mem {B : Set k} (hB : B.Finite) :
     rfl
   refine hfin.subset ?_
   rintro P ⟨x, y, h, rfl, hx⟩
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+  simp only [Set.mem_iUnion]
   exact ⟨x, hx, y, h.left, h, rfl⟩
 
 variable {V}
@@ -436,7 +440,7 @@ theorem exists_generic_notMem (hΔ : (E.map (residue A)).Δ ≠ 0) {F : Set (Res
   haveI : IsAlgClosed (ResidueField A) := ValuationSubring.isAlgClosed_residueField A
   obtain ⟨xb, hxb⟩ :=
     (((hF.union (hB.image (resFun A))).union (hX.image (xres E)))).infinite_compl.nonempty
-  simp only [Set.compl_union, Set.mem_inter_iff, Set.mem_compl_iff] at hxb
+  simp only [Set.compl_union, Set.mem_compl_iff] at hxb
   obtain ⟨⟨hxF, hxB⟩, hxX⟩ := hxb
   obtain ⟨x, rfl⟩ := residue_surjective xb
   obtain ⟨y, hy⟩ := exists_Y E x
@@ -445,7 +449,7 @@ theorem exists_generic_notMem (hΔ : (E.map (residue A)).Δ ≠ 0) {F : Set (Res
   refine ⟨.some x y hns, ⟨x, y, hns, rfl, ?_, x.2, ?_⟩, ?_⟩
   · intro hxb
     exact hxB ⟨x, hxb, by rw [resFun_of_mem x.2]⟩
-  · simpa using hxF
+  · exact hxF
   · intro hP
     exact hxX ⟨_, hP, by show resFun A (x : L) = residue A x; rw [resFun_of_mem x.2]⟩
 
@@ -579,7 +583,7 @@ theorem rep_mem {x : A} {y : L} (h : (E₁.map A.subtype).toAffine.Nonsingular (
       ∃ h', μ (.some x y h) = .some (((D.U.eval x : A) : L) / (D.V.eval x : A))
         ((((D.P.eval x : A) : L) + (D.Q.eval x : A) * y) / (D.R.eval x : A)) h' := by
   have := D.rep x y h hxB
-  simp only [eval_map_subtype _ x.2, Subtype.coe_eta] at this
+  simp only [eval_map_subtype _ x.2] at this
   exact this
 
 theorem map_residue_V_ne_zero (hΔ₁ : (E₁.map (residue A)).Δ ≠ 0)
@@ -816,14 +820,13 @@ theorem exists_reduction (hΔ₁ : (E₁.map (residue A)).Δ ≠ 0) (hΔ₂ : (E
       Affine.equation_iff_nonsingular.mp hy
     have hred : reduceHom hΔ₁ (.some x y hns) = .some (residue A x) (residue A y) hb' := by
       rw [reduceHom_apply, reducePoint_some_of_mem hΔ₁ hns x.2]
-    obtain ⟨h', H⟩ := D.reduce_apply hΔ₂ hns x.2 hxB' (by simpa using hxV) (by simpa using hxR)
+    obtain ⟨h', H⟩ := D.reduce_apply hΔ₂ hns x.2 hxB' (hxV) (hxR)
     have hνP := (congr_arg ν hred).symm.trans ((hν _).trans H)
     refine ⟨by rw [evalEvalBC_self, evalEval_C]; exact hxV,
       by rw [evalEvalBC_self, evalEval_C]; exact hxR, ?_⟩
     exact exists_some_of_eq
-      (by simp only [evalEvalBC_self, evalEval_C, Subtype.coe_eta])
-      (by simp only [evalEvalBC_self, evalEval_C, evalEval_add, evalEval_mul, evalEval_X,
-        Subtype.coe_eta])
+      (by simp only [evalEvalBC_self, evalEval_C])
+      (by simp only [evalEvalBC_self, evalEval_C, evalEval_add, evalEval_mul, evalEval_X])
       hνP
   · intro hν0
     apply comp_ne_zero hΔ₁ hΔ₂ hμ hμ0

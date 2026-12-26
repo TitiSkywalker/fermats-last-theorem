@@ -1,9 +1,15 @@
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.LinearAlgebra.Prod
-import P2M.Util
-import P2M.Sol.S_LevelRaising_exists_ker_pair_castAddHom_comp_ne_zero
+module
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.LinearAlgebra.Prod
+public import P2M.Util
+public import P2M.Sol.S_LevelRaising_exists_ker_pair_castAddHom_comp_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem LevelRaising.exists_ker_pair_castAddHom_comp_ne_zero

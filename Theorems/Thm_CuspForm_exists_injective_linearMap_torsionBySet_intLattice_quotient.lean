@@ -1,6 +1,11 @@
-import Definitions.Def_CuspForm_LatticeHeckeFamily
-import P2M.Util
-import P2M.Sol.S_CuspForm_exists_injective_linearMap_torsionBySet_intLattice_quotient
+module
+public import Definitions.Def_CuspForm_LatticeHeckeFamily
+public import P2M.Sol.S_CuspForm_exists_injective_linearMap_torsionBySet_intLattice_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem CuspForm.exists_injective_linearMap_torsionBySet_intLattice_quotient (N p : ℕ) [NeZero N]
     (m : Ideal ModularCurve.HeckeAlg) [m.IsMaximal] (hpm : ((p : ℕ) : ModularCurve.HeckeAlg) ∈ m) :

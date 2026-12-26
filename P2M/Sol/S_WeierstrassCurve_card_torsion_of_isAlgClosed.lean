@@ -1,32 +1,29 @@
-import Mathlib.NumberTheory.EllipticDivisibilitySequence
-import Mathlib.Algebra.Ring.NegOnePow
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.FieldSimp
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Point
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.FieldTheory.Separable
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.Logic.Embedding.Set
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Data.Set.Card
-import Mathlib.Algebra.Module.Torsion.Basic
-import Definitions.Def_WeierstrassCurve_EDSEngine
-import P2M.Util
+module
+public import Mathlib.NumberTheory.EllipticDivisibilitySequence
+public import Mathlib.Algebra.Ring.NegOnePow
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Sign
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import Mathlib.Algebra.Polynomial.Bivariate
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Point
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Definitions.Def_WeierstrassCurve_EDSEngine
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_card_torsion_of_isAlgClosed
 
 section PortTorsionSmulFormulaEngine
@@ -228,7 +225,7 @@ theorem isCoprime_Φ_ΨSq [IsAlgClosed K] [W.IsElliptic] {n : ℕ} (hn : 0 < n) 
     have h1 := congrArg (Polynomial.eval x₀) hΦdef
     rw [hΦ0] at h1
     simp only [eval_sub, eval_mul, eval_X, apply_ite (Polynomial.eval x₀), eval_one, hΨ0,
-      mul_zero, zero_sub] at h1
+      zero_sub] at h1
     linear_combination h1
   rcases mul_eq_zero.mp h0 with h12 | hG
   · rcases mul_eq_zero.mp h12 with hE | hF
@@ -316,13 +313,12 @@ theorem wronskian_Φ_ΨSq_ne_zero [W.IsElliptic] {n : ℕ} (hn : (n : K) ≠ 0) 
       (W.baseChange K).Φ n * derivative ((W.baseChange K).ΨSq n) ≠ 0 := by
   have hn0 : n ≠ 0 := by rintro rfl; simp at hn
   obtain rfl | h2 : n = 1 ∨ 2 ≤ n := by omega
-  · simp [Φ_one, ΨSq_one]
+  · simp [ΨSq_one]
   · set E := W.baseChange K with hE
     have hnQ : ((n : ℕ) : K) ≠ 0 := hn
     have hm4 : 4 ≤ n ^ 2 := by nlinarith
 
-    have hFlc : (E.Φ n).coeff (n ^ 2) = 1 := by
-      simpa using WeierstrassCurve.coeff_Φ E (n : ℤ)
+    have hFlc : (E.Φ n).coeff (n ^ 2) = 1 := WeierstrassCurve.coeff_Φ E (n : ℤ)
     have hGlc : (E.ΨSq n).coeff (n ^ 2 - 1) = (n : K) ^ 2 := by
       simpa using WeierstrassCurve.coeff_ΨSq E (n : ℤ)
     have hF'c : (derivative (E.Φ n)).coeff (n ^ 2 - 1) =
@@ -389,7 +385,7 @@ theorem finite_not_squarefree_fiber [IsAlgClosed K] [W.IsElliptic] {n : ℕ}
   have hpx : (F' - C c * G).eval x = 0 := by rw [hr]; simp
   have hp'x : (derivative (F' - C c * G)).eval x = 0 := by
     rw [hr]
-    simp [derivative_mul, derivative_sub, derivative_X, derivative_C]
+    simp [derivative_mul, derivative_sub, derivative_X]
   have hFx : F'.eval x = c * G.eval x := by
     have h := hpx
     simp only [eval_sub, eval_mul, eval_C] at h
@@ -475,7 +471,7 @@ theorem smul_surjective [W.IsElliptic] {n : ℕ} (hodd : Odd n) (hn : (n : K) �
       (by rw [degree_quadratic one_ne_zero]; norm_num)
     refine ⟨y, ?_⟩
     rw [WeierstrassCurve.Affine.equation_iff]
-    simp only [IsRoot, eval_add, eval_mul, eval_pow, eval_C, eval_X, one_mul] at hy
+    simp only [IsRoot, eval_add, eval_mul, eval_pow, eval_C, eval_X] at hy
     linear_combination hy
   have h₀ : (W.baseChange K).toAffine.Nonsingular x₀ y₀ :=
     WeierstrassCurve.Affine.equation_iff_nonsingular.mp hy₀
@@ -977,7 +973,7 @@ theorem smul_surjective_all [W.IsElliptic] {n : ℕ} (hn : (n : K) ≠ 0) :
       (by rw [degree_quadratic one_ne_zero]; norm_num)
     refine ⟨y, ?_⟩
     rw [WeierstrassCurve.Affine.equation_iff]
-    simp only [IsRoot, eval_add, eval_mul, eval_pow, eval_C, eval_X, one_mul] at hy
+    simp only [IsRoot, eval_add, eval_mul, eval_pow, eval_C, eval_X] at hy
     linear_combination hy
   have h₀ : (W.baseChange K).toAffine.Nonsingular x₀ y₀ :=
     WeierstrassCurve.Affine.equation_iff_nonsingular.mp hy₀
@@ -1140,7 +1136,7 @@ theorem card_nTorsion_prime_pow [W.IsElliptic] {p : ℕ} (hp : p.Prime)
     (hn : (p : K) ≠ 0) (k : ℕ) :
     Nat.card (nTorsion W (K := K) (p ^ k)) = p ^ (2 * k) := by
   induction k with
-  | zero => simpa using card_nTorsion_one W (K := K)
+  | zero => exact card_nTorsion_one W (K := K)
   | succ k ih =>
     have hpk : ((p ^ k : ℕ) : K) ≠ 0 := by push_cast; exact pow_ne_zero _ hn
     have hpfin : Finite (nTorsion W (K := K) p) := by
@@ -1281,7 +1277,7 @@ theorem card_nTorsion [IsAlgClosed K] [W.IsElliptic] (n : ℕ) (hn : (n : K) ≠
     simp at hn
   | one =>
     intro _
-    simpa using card_nTorsion_one W (K := K)
+    exact card_nTorsion_one W (K := K)
   | coprime a b ha hb hab iha ihb =>
     intro hn
     have haK : (a : K) ≠ 0 := by

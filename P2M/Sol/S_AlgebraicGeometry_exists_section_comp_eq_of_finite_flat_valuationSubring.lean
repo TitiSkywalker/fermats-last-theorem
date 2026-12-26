@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_section_comp_eq_of_finite_flat_valuationSubring
 
 set_option autoImplicit false
@@ -135,7 +141,7 @@ theorem solution
     have h3 : (ιO.inv ≫ f.appTop ≫ zbar.appTop ≫ ιk.hom) = CommRingCat.ofHom (IsLocalRing.residue ↥O) := by
       rw [← Category.assoc f.appTop, h1, h2, Iso.inv_hom_id_assoc]
     have := congrArg CommRingCat.Hom.hom h3
-    simp [CommRingCat.hom_comp, RingHom.comp_assoc] at this
+    simp [CommRingCat.hom_comp] at this
     exact this
 
   obtain ⟨s, hs1, hs2⟩ := LiftPts.exists_retraction_residue_comp_eq O φ hfin hflat χ hχ

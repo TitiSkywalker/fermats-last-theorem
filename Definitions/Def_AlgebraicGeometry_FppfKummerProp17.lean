@@ -1,12 +1,18 @@
-import Mathlib.Algebra.Exact
-import Mathlib.Algebra.Category.Grp.Ulift
-import Mathlib.CategoryTheory.Sites.LocallySurjective
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.RingTheory.Flat.Rank
-import Mathlib.AlgebraicGeometry.Morphisms.Flat
-import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
-import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
-import Definitions.Def_AlgebraicGeometry_FppfGmRepresentable
+module
+public import Mathlib.Algebra.Exact
+public import Mathlib.Algebra.Category.Grp.Ulift
+public import Mathlib.CategoryTheory.Sites.LocallySurjective
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.RingTheory.Flat.Rank
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+public import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
+public import Definitions.Def_AlgebraicGeometry_FppfGmRepresentable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace ModularCurve
 
@@ -376,7 +382,7 @@ theorem imageSieve_gmPowSelf_mem_affine (hp : p ≠ 0) (R : CommRingCat.{u})
       ((kummerCover R u₀ p).appTop).hom ((gmLiftedSectionUnit s : (Γ(Spec R, ⊤) : Type u)ˣ) :
         (Γ(Spec R, ⊤) : Type u))
     rw [kummerCover_appTop]
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply]
+    simp only [CommRingCat.hom_comp]
     rfl
   exact congrArg (fun w => ULift.up (Additive.ofMul w)) key
 

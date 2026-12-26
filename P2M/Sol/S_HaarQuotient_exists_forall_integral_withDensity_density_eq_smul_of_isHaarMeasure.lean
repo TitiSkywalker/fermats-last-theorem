@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_HaarQuotient_map_mk_withDensity_eq_smul_measure
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_HaarQuotient_map_mk_withDensity_eq_smul_measure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HaarQuotient_exists_forall_integral_withDensity_density_eq_smul_of_isHaarMeasure
 
 set_option autoImplicit false
@@ -155,14 +159,14 @@ theorem exists_invariant_measurable_ae_eq
       measurable_measure_prodMk_left hTm
     have hchar : {x | P x} = (fun x : G => (μH.prod μH) (Prod.mk x ⁻¹' T)) ⁻¹' {0} := by
       ext x
-      simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_singleton_iff]
+      simp only [Set.mem_preimage, Set.mem_singleton_iff]
       rw [Measure.measure_prod_null (measurable_prodMk_left hTm)]
       constructor
       · rintro ⟨e, he⟩
         filter_upwards [he] with h hh
         show μH (Prod.mk h ⁻¹' (Prod.mk x ⁻¹' T)) = 0
         refine measure_mono_null (fun k hk => ?_) (ae_iff.1 he)
-        simp only [Set.mem_preimage, hT, Set.mem_setOf_eq] at hk
+        simp only [Set.mem_preimage, Set.mem_setOf_eq] at hk
         simp only [Set.mem_setOf_eq]
         intro hk'
         exact hk (by rw [hh, hk'])
@@ -172,7 +176,7 @@ theorem exists_invariant_measurable_ae_eq
           rw [ae_iff]
           have hset : {k : H | ¬ g ((k : G) * x) = g ((h : G) * x)} = Prod.mk h ⁻¹' (Prod.mk x ⁻¹' T) := by
             ext k
-            simp only [Set.mem_setOf_eq, Set.mem_preimage, hT]
+            simp only [Set.mem_setOf_eq, Set.mem_preimage]
             exact ⟨fun h1 h2 => h1 h2.symm, fun h1 h2 => h1 h2.symm⟩
           rw [hset]
           exact hh
@@ -189,15 +193,14 @@ theorem exists_invariant_measurable_ae_eq
     have hset : Ψ ⁻¹' A =
         ({x | P x} ∩ (fun x : G => μH (Prod.mk x ⁻¹' TA)) ⁻¹' {0}) ∪ ({x | P x}ᶜ ∩ {_x | (0 : E) ∈ A}) := by
       ext x
-      simp only [Set.mem_preimage, Set.mem_union, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_compl_iff,
-        Set.mem_singleton_iff]
+      simp only [Set.mem_preimage, Set.mem_union, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_compl_iff]
       by_cases hx : P x
       · have he := hΨP x hx
         simp only [hx, not_true_eq_false, false_and, or_false, true_and]
         constructor
         · intro heA
           refine measure_mono_null (fun h hh => ?_) (ae_iff.1 he)
-          simp only [Set.mem_preimage, hTA, Set.mem_setOf_eq] at hh
+          simp only [Set.mem_preimage, Set.mem_setOf_eq] at hh
           simp only [Set.mem_setOf_eq]
           intro hgh
           exact hh (by rw [hgh]; exact heA)

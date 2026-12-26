@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_LaurentSeries_XAdic
-import Definitions.Def_TateCurve_PointSeries
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LaurentSeries_XAdic
+public import Definitions.Def_TateCurve_PointSeries
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_tateCurve_curve_X_pow_eq_tateBase
 
 set_option autoImplicit false
@@ -315,11 +321,11 @@ theorem curve_X_pow_eq_tateBase (p : ℕ) [NeZero p] :
     TateCurve.curve ((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) = tateBase F p := by
   ext
   · rw [TateCurve.curve_a₁, tateBase, WeierstrassCurve.map_a₁]
-    simp [tateLaurent, tatePowerSeries, WeierstrassCurve.map]
+    simp [tateLaurent, tatePowerSeries]
   · rw [TateCurve.curve_a₂, tateBase, WeierstrassCurve.map_a₂]
-    simp [tateLaurent, tatePowerSeries, WeierstrassCurve.map]
+    simp [tateLaurent, tatePowerSeries]
   · rw [TateCurve.curve_a₃, tateBase, WeierstrassCurve.map_a₃]
-    simp [tateLaurent, tatePowerSeries, WeierstrassCurve.map]
+    simp [tateLaurent, tatePowerSeries]
   · rw [TateCurve.curve_a₄, a₄_X_pow]
   · rw [TateCurve.curve_a₆, a₆_X_pow]
 

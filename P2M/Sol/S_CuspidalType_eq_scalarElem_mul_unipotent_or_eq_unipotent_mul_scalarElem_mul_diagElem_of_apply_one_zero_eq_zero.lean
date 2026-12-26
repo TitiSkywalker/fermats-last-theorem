@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_eq_scalarElem_mul_unipotent_or_eq_unipotent_mul_scalarElem_mul_diagElem_of_apply_one_zero_eq_zero
 
 set_option autoImplicit false
@@ -30,22 +36,22 @@ theorem solution
     rw [Units.val_mul, CuspidalType.coe_scalarElem']
     ext i j
     fin_cases i <;> fin_cases j
-    · simp [Matrix.mul_apply, Fin.sum_univ_two]
-    · simp [Matrix.mul_apply, Fin.sum_univ_two]
+    · simp [Fin.sum_univ_two]
+    · simp [Fin.sum_univ_two]
       field_simp
-    · simp [Matrix.mul_apply, Fin.sum_univ_two, hb']
-    · simp [Matrix.mul_apply, Fin.sum_univ_two, hxw]
+    · simp [Fin.sum_univ_two, hb']
+    · simp [Fin.sum_univ_two, hxw]
   · right
     refine ⟨Units.mk0 (b.val 0 0) hx, Units.mk0 (b.val 1 1) hw, b.val 0 1 * (b.val 1 1)⁻¹, fun h => hxw ?_, ?_⟩
     · have := congrArg (fun u : (ZMod q)ˣ => (u : ZMod q)) h
-      simpa using this
+      exact this
     apply Units.ext
     rw [Units.val_mul, Units.val_mul, CuspidalType.coe_scalarElem']
     ext i j
     fin_cases i <;> fin_cases j
-    · simp [Matrix.mul_apply, Fin.sum_univ_two]
+    · simp [Matrix.mul_apply]
       field_simp
-    · simp [Matrix.mul_apply, Fin.sum_univ_two]
+    · simp [Matrix.mul_apply]
       field_simp
-    · simp [Matrix.mul_apply, Fin.sum_univ_two, hb']
+    · simp [Matrix.mul_apply, hb']
     · simp [Matrix.mul_apply, Fin.sum_univ_two]

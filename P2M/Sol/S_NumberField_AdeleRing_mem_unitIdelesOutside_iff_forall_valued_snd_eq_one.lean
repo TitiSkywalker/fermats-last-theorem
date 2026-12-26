@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_PlaceTransport
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_NumberField_PlaceTransport
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdeleRing_mem_unitIdelesOutside_iff_forall_valued_snd_eq_one
 
 set_option autoImplicit false

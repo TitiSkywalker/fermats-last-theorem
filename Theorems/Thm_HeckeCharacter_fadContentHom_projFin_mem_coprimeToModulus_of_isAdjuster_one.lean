@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import P2M.Util
-import P2M.Sol.S_HeckeCharacter_fadContentHom_projFin_mem_coprimeToModulus_of_isAdjuster_one
+module
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import P2M.Util
+public import P2M.Sol.S_HeckeCharacter_fadContentHom_projFin_mem_coprimeToModulus_of_isAdjuster_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open NumberField IsDedekindDomain Deep.NTSupply HeckeCharacter

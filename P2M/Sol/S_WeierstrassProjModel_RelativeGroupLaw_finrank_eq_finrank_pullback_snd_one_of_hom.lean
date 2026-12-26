@@ -1,6 +1,12 @@
-import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
-import Definitions.Def_WeierstrassCurve_ProjModel
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_RelativeGroupLaw_finrank_eq_finrank_pullback_snd_one_of_hom
 
 set_option autoImplicit false

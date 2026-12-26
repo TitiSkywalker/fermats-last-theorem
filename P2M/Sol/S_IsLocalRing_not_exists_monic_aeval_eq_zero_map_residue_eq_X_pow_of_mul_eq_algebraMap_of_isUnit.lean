@@ -1,10 +1,15 @@
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.RingTheory.Nakayama
-import Mathlib.RingTheory.Ideal.GoingUp
-import P2M.Util
+module
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+public import Mathlib.RingTheory.Nakayama
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_not_exists_monic_aeval_eq_zero_map_residue_eq_X_pow_of_mul_eq_algebraMap_of_isUnit
 
 set_option autoImplicit false
@@ -60,7 +65,7 @@ theorem solution
     rw [aeval_def, hom_eval₂, ← eval_map] at h1
     change eval (π x') (R.map ψ) = 0 at h1
     rw [← hψbar, ← Polynomial.map_map, hRmap] at h1
-    simpa only [Polynomial.map_pow, Polynomial.map_sub, map_X, map_C, map_zero, sub_zero, eval_pow,
+    simpa only [Polynomial.map_pow, Polynomial.map_sub, map_X, map_zero, sub_zero, eval_pow,
       eval_X] using h1
   have hx0 : π x' = 0 := eq_zero_of_pow_eq_zero hpow
 

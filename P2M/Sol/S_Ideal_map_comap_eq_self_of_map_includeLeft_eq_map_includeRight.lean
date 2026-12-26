@@ -1,6 +1,11 @@
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import Mathlib.RingTheory.TensorProduct.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_map_comap_eq_self_of_map_includeLeft_eq_map_includeRight
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ theorem map_comap_eq_self_of_descentCondition_of_section (σ : B →ₐ[A] A) (I
       (Algebra.TensorProduct.includeLeftRingHom : B →+* B ⊗[A] B) =
       (algebraMap A B).comp (σ : B →+* A) := by
     ext b
-    simp [θ, Algebra.TensorProduct.includeLeftRingHom]
+    simp [θ]
   have hθR : (θ : B ⊗[A] B →+* B).comp
       ((Algebra.TensorProduct.includeRight : B →ₐ[A] B ⊗[A] B) : B →+* B ⊗[A] B) = RingHom.id B := by
     ext b
@@ -91,7 +96,7 @@ theorem comap_includeLeft_map_includeRight [Module.Flat A B] (I : Ideal B) :
         Ideal.Quotient.eq_zero_iff_mem.mpr hi, TensorProduct.tmul_zero]
     have hb0 : b ⊗ₜ[A] (1 : B ⧸ I) = 0 := by
       have := hker hb
-      simpa [g, Algebra.TensorProduct.includeLeftRingHom] using this
+      simpa [g] using this
 
     have hH : I₀ ≤ I.comap (Algebra.ofId A B : A →+* B) := le_of_eq hI₀
     let ι : (A ⧸ I₀) →ₐ[A] (B ⧸ I) := Ideal.quotientMapₐ I (Algebra.ofId A B) hH
@@ -113,8 +118,7 @@ theorem comap_includeLeft_map_includeRight [Module.Flat A B] (I : Ideal B) :
     rw [Ideal.mem_comap, Ideal.mem_comap]
     have : Algebra.TensorProduct.includeLeftRingHom (algebraMap A B a) =
         (Algebra.TensorProduct.includeRight : B →ₐ[A] B ⊗[A] B) (algebraMap A B a) := by
-      simp [Algebra.TensorProduct.includeLeftRingHom, Algebra.algebraMap_eq_smul_one,
-        TensorProduct.smul_tmul]
+      simp [Algebra.TensorProduct.includeLeftRingHom, TensorProduct.smul_tmul]
     rw [this]
     exact Ideal.mem_map_of_mem _ ha
 
@@ -141,11 +145,11 @@ theorem map_comap_eq_self_of_descentCondition [Module.FaithfullyFlat A B] (I : I
     Algebra.TensorProduct.lift χ₁ χ₂ fun x y => Commute.all (χ₁ x) (χ₂ y)
   have hχL : (χ : B ⊗[A] B →+* (B ⊗[A] B) ⊗[B] (B ⊗[A] B)).comp iL = jL.comp iR := by
     ext b
-    simp [χ, χ₁, χ₂, iL, iR, jL, Algebra.TensorProduct.includeLeftRingHom]
+    simp [χ, χ₁, χ₂, iL, iR, jL]
     rfl
   have hχR : (χ : B ⊗[A] B →+* (B ⊗[A] B) ⊗[B] (B ⊗[A] B)).comp iR = jR.comp iR := by
     ext b
-    simp [χ, χ₁, χ₂, iR, jR]
+    simp [χ, χ₁, χ₂, iR]
     rfl
   have hDC : DescentCondition (A := B) (I.map iR) := by
     change (I.map iR).map jL = (I.map iR).map jR

@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_PDivisibleGroup_Basic
-import P2M.Util
-import P2M.Sol.S_Deformation_DieudonneModule_exists_coe_eq_nsmulAlgHom_and_map_eq_nsmul
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_PDivisibleGroup_Basic
+public import P2M.Util
+public import P2M.Sol.S_Deformation_DieudonneModule_exists_coe_eq_nsmulAlgHom_and_map_eq_nsmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v
 

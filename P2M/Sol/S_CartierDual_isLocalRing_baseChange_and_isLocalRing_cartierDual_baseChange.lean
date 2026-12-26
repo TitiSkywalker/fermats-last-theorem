@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective_integral
-import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
-import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective_integral
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CartierDual_isLocalRing_baseChange_and_isLocalRing_cartierDual_baseChange
 
 set_option autoImplicit false
@@ -78,7 +83,7 @@ theorem isLocalRing_baseChange_of_retraction {O : Type*} [CommRing O] [IsLocalRi
       rwa [AlgHom.commutes]
     have := hle h1
     rw [Ideal.mem_comap] at this
-    simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, map_one] at this
+    simp only [RingHom.coe_coe, map_one] at this
     exact (maximalIdeal.isMaximal O).ne_top ((Ideal.eq_top_iff_one _).mpr this)
   haveI : Nontrivial (H ⧸ mOH) := Ideal.Quotient.nontrivial_iff.mpr hmOH_ne_top
   haveI : IsLocalRing (H ⧸ mOH) := IsLocalRing.of_surjective' (Ideal.Quotient.mk mOH) Ideal.Quotient.mk_surjective

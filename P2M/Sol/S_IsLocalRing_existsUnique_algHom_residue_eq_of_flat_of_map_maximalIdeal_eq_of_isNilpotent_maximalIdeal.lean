@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_Etale_quotient_tensorProduct_of_flat_of_map_maximalIdeal_eq_of_isSeparable
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Etale_quotient_tensorProduct_of_flat_of_map_maximalIdeal_eq_of_isSeparable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_existsUnique_algHom_residue_eq_of_flat_of_map_maximalIdeal_eq_of_isNilpotent_maximalIdeal
 
 set_option autoImplicit false

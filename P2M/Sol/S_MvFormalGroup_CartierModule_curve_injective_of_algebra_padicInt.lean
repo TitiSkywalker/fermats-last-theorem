@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_CartierModule_curve_injective_of_algebra_padicInt
 
 set_option autoImplicit false
@@ -111,10 +117,10 @@ theorem aeval_splitPolyZ_wittAdd (n : ℕ) :
     · show (WittVector.select (fun i => i = 0) x).coeff m = teichPolyZ m
       cases m with
       | zero => simp [WittVector.select, x, teichPolyZ]
-      | succ m => simp [WittVector.select, x, teichPolyZ]
+      | succ m => simp [WittVector.select, teichPolyZ]
     · show (WittVector.select (fun i => ¬ i = 0) x).coeff m = shiftPolyZ m
       cases m with
-      | zero => simp [WittVector.select, x, shiftPolyZ]
+      | zero => simp [WittVector.select, shiftPolyZ]
       | succ m => simp [WittVector.select, x, shiftPolyZ]
   unfold WittVector.peval at h
   rw [hG] at h
@@ -132,7 +138,7 @@ def shiftX : ℕ → MvPowerSeries ℕ R := fun n =>
 
 omit hp in
 @[scoped simp] theorem teichX_zero : teichX R 0 = X 0 := by
-  simp [teichX, teichPolyZ, MvPolynomial.coe_X]
+  simp [teichX, teichPolyZ]
 
 omit hp in
 @[scoped simp] theorem teichX_succ (m : ℕ) : teichX R (m + 1) = 0 := by
@@ -144,7 +150,7 @@ omit hp in
 
 omit hp in
 @[scoped simp] theorem shiftX_succ (m : ℕ) : shiftX R (m + 1) = X (m + 1) := by
-  simp [shiftX, shiftPolyZ, MvPolynomial.coe_X]
+  simp [shiftX, shiftPolyZ]
 
 omit hp in
 theorem hasSubst_teichX : HasSubst (teichX R) := by
@@ -285,7 +291,7 @@ theorem eq_zero_of_forall_curve_frobenius_iterate [Φ.IsComm] (f : CartierModule
   refine CartierModule.ext (funext fun j => ?_)
   ext e
   rw [CartierModule.toPowerSeries_zero]
-  simp only [map_zero]
+  simp only
   by_cases he : e = 0
   · subst he
     rw [MvPowerSeries.coeff_zero_eq_constantCoeff_apply]

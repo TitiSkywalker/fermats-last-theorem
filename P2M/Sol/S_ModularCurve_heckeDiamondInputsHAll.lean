@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_AlgebraicCurve_hasPrincipalDivisors_of_transcendental
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
-import Theorems.Thm_AlgebraicCurve_fundamentalIdentityAlong
-import Theorems.Thm_AlgebraicCurve_normFormulaAlong
-import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_slash_of_mem_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
+public import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_AlgebraicCurve_hasPrincipalDivisors_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_fundamentalIdentityAlong
+public import Theorems.Thm_AlgebraicCurve_normFormulaAlong
+public import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_slash_of_mem_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_heckeDiamondInputsHAll
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.aeval_heckeGen ModularCurve.coe_mTorsionGaloisRep_apply ModularCurve.eisensteinSystem_of_dvd ModularCurve.eisensteinSystem_of_not_dvd
@@ -50,7 +55,7 @@ theorem coe_slashForm {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (f : M
 theorem slashForm_mul_apply {k₁ k₂ : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M)
     (f : ModularForm (Γ M H) k₁) (g : ModularForm (Γ M H) k₂) :
     ⇑(slashForm γ hγ (f.mul g)) = ⇑(slashForm γ hγ f) * ⇑(slashForm γ hγ g) := by
-  simp only [coe_slashForm, ModularForm.coe_mul, ← ModularForm.SL_slash]
+  simp only [coe_slashForm, ModularForm.coe_mul]
   exact ModularForm.mul_slash_SL2 k₁ k₂ γ f g
 
 theorem slashForm_add {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (f g : ModularForm (Γ M H) k) :
@@ -106,7 +111,7 @@ theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQE
   simp only [intSeriesC, coeffMap_coeff, PowerSeries.coeff_coe]
   split_ifs
   · exact map_zero _
-  · simp [PowerSeries.coeff_map]
+  · simp
 
 theorem qC_ιC_ne_zero {k : ℤ} {g : ModularForm (Γ M H) k} {pg : PowerSeries ℤ} (hg : IsIntegralQExp g pg)
     (hg0 : intSeriesC ℚ pg ≠ 0) : qC g ≠ 0 := by
@@ -251,7 +256,7 @@ theorem slashForm_ne_zero {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) {f
   apply hf
   rw [← slashForm_inv_slashForm γ hγ f, h]
   ext τ
-  simp [coe_slashForm]
+  simp
 
 theorem qC_slashForm_ne_zero {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) {g : ModularForm (Γ M H) k}
     {pg : PowerSeries ℤ} (hg : IsIntegralQExp g pg) (hg0 : intSeriesC ℚ pg ≠ 0) :
@@ -352,7 +357,7 @@ theorem IsImg.zero : IsImg H γ hγ 0 0 := by
   · rw [ModularForm.coe_zero]; exact isIntegralQExp_zero
   · rw [map_zero, zero_mul]
     have : slashForm γ hγ (0 : ModularForm (Γ M H) 0) = 0 := by
-      ext τ; simp [coe_slashForm]
+      ext τ; simp
     rw [this, ModularForm.coe_zero, qC_zero]
 
 theorem IsImg.symm {x y : LaurentSeries ℚ} (h : IsImg H γ hγ x y) (hyS : y ∈ S M H) :
@@ -564,10 +569,10 @@ theorem det_conjMat (γ : SL(2, ℤ)) (h : (ℓ : ℤ) ∣ γ 1 0) : (conjMat �
   rcases eq_or_ne (ℓ : ℤ) 0 with h0 | h0
   · simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h0, zero_mul, Int.zero_ediv,
-      mul_zero, sub_zero] at hdet ⊢
+      sub_zero] at hdet ⊢
     linear_combination hdet
   · have h1 : (ℓ : ℤ) * c / ℓ = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c h0
-    simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
     linear_combination hdet
 
@@ -621,7 +626,7 @@ theorem heckeDiag_mul_mul_inv {γ : SL(2, ℤ)} (h : (ℓ : ℤ) ∣ γ 1 0) (h�
     rw [hc]; exact Int.mul_ediv_cancel_left _ hℓ'
   simp only [Matrix.GeneralLinearGroup.coe_mul, ModularForm.val_heckeDiagMatrix hℓ]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, h10, hc] <;> ring
+    simp [Matrix.mul_apply, h10, hc] <;> ring
 
 theorem inf_le_conj (hℓ : ℓ ≠ 0) :
     ((CohCarrier.GammaH M H ⊓ Gamma0 (M * ℓ) : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) ≤
@@ -636,7 +641,7 @@ theorem inf_le_conj (hℓ : ℓ ≠ 0) :
 theorem T_mem_inf : ModularGroup.T ∈ CohCarrier.GammaH M H ⊓ Gamma0 (M * ℓ) := by
   refine Subgroup.mem_inf.mpr ⟨translation_mem_GammaH M H, ?_⟩
   rw [Gamma0_mem]
-  simp [ModularGroup.T]
+  simp
 
 theorem one_mem_strictPeriods : (1 : ℝ) ∈ ((CohCarrier.GammaH M H : Subgroup SL(2, ℤ)) :
     Subgroup (GL (Fin 2) ℝ)).strictPeriods := by

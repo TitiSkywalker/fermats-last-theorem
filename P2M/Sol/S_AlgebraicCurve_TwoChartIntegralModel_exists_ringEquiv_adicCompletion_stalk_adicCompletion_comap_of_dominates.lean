@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_IsLocalization_AtPrime_exists_ringEquiv_adicCompletion_maximalIdeal
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_IsLocalization_AtPrime_exists_ringEquiv_adicCompletion_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_ringEquiv_adicCompletion_stalk_adicCompletion_comap_of_dominates
 
 set_option autoImplicit false

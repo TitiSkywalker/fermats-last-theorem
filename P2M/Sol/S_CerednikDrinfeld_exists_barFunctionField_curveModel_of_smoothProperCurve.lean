@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Theorems.Thm_AlgebraicGeometry_SmoothProperCurve_exists_curveModel_iso_pullback_germToFunctionField_eq_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_forall_isAlgClosed_isIntegral_pullback
-import Theorems.Thm_AlgebraicGeometry_genericPoint_mem_preimage_comp_pullback_fst_of_injective_algebraMap
-import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
-import Theorems.Thm_AlgebraicCurve_CurveModel_exists_semilinearAut_baseAut_eq_and_pointEquivPlace_eq_smul
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_isIntegral_of_smoothOfRelativeDimension_one
-import Theorems.Thm_AlgebraicCurve_essFiniteType_functionField
-import Theorems.Thm_AlgebraicGeometry_exists_algEquiv_tensorProduct_functionField_pullback_of_isAlgebraic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Theorems.Thm_AlgebraicGeometry_SmoothProperCurve_exists_curveModel_iso_pullback_germToFunctionField_eq_of_isAlgClosed
+public import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_forall_isAlgClosed_isIntegral_pullback
+public import Theorems.Thm_AlgebraicGeometry_genericPoint_mem_preimage_comp_pullback_fst_of_injective_algebraMap
+public import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
+public import Theorems.Thm_AlgebraicCurve_CurveModel_exists_semilinearAut_baseAut_eq_and_pointEquivPlace_eq_smul
+public import Theorems.Thm_AlgebraicGeometry_exists_algEquiv_tensorProduct_functionField_pullback_of_isAlgebraic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_barFunctionField_curveModel_of_smoothProperCurve
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free
 attribute [-simp] AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero
@@ -106,7 +109,7 @@ theorem map_equivOfIso_range_stalk (e : X ≅ Y) (x : X) :
       (algebraMap (X.presheaf.stalk x) X.functionField).range := by
   haveI : IsIso (e.hom.stalkMap x) := inferInstance
   ext b
-  simp only [Subring.mem_map, RingHom.mem_range, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
+  simp only [RingHom.mem_range, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
   constructor
   · rintro ⟨_, ⟨a, rfl⟩, rfl⟩
     exact ⟨e.hom.stalkMap x a, (pull_algebraMap e.hom (specializes_of_iso e) x a).symm⟩
@@ -122,7 +125,7 @@ theorem image_equivOfIso_range_stalk (e : X ≅ Y) (x : X) :
       ((algebraMap (X.presheaf.stalk x) X.functionField).range : Set _) := by
   have h := congrArg (fun S : Subring X.functionField => (S : Set X.functionField))
     (map_equivOfIso_range_stalk e x)
-  simpa [Subring.coe_map] using h
+  simpa using h
 
 theorem image_equivOfIso_symm_range_stalk (e : X ≅ Y) (x : X) :
     (equivOfIso e).symm '' ((algebraMap (X.presheaf.stalk x) X.functionField).range : Set _) =
@@ -136,7 +139,7 @@ theorem pull_baseToFunctionField {K : Type u} [Field K] (f : X ⟶ Y)
     (a : K) :
     pull f h (baseToFunctionField cY a) = baseToFunctionField cX a := by
   subst hf
-  simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply]
+  simp only [baseToFunctionField, Function.comp_apply]
   change pull f h (Y.presheaf.germ ⊤ (genericPoint Y) trivial _) =
     X.presheaf.germ ⊤ (genericPoint X) trivial _
   rw [pull_germ]
@@ -154,7 +157,7 @@ theorem pull_baseToFunctionField_twist [IsIntegral X] [IsIntegral Y] {K : Type u
     (cX : X ⟶ Spec (CommRingCat.of K)) (cY : Y ⟶ Spec (CommRingCat.of K)) (τ : K ≃+* K)
     (hf : f ≫ cY = cX ≫ Spec.map (CommRingCat.ofHom (τ : K →+* K))) (a : K) :
     pull f h (baseToFunctionField cY a) = baseToFunctionField cX (τ a) := by
-  simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply]
+  simp only [baseToFunctionField, Function.comp_apply]
   change pull f h (Y.presheaf.germ ⊤ (genericPoint Y) trivial _) = X.presheaf.germ ⊤ (genericPoint X) trivial _
   rw [pull_germ]
   have key : (f.app ⊤).hom (cY.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a)) =
@@ -243,7 +246,7 @@ theorem fst_base_genericPoint {R₀ : Type} [CommRing R₀] [Algebra R₀ ℚ]
   have hmem : ∀ U : X.Opens, (U : Set X).Nonempty → z ∈ U := by
     intro U hU
     have := genericPoint_mem_preimage_comp_pullback_fst_of_injective_algebraMap hinj πX (Y := Y) (𝟙 _) U hU
-    simpa using this
+    exact this
   have hgen : IsGenericPoint z (Set.univ : Set X) := by
     rw [isGenericPoint_iff_specializes]
     intro y
@@ -395,7 +398,7 @@ theorem core {R₀ : Type} [CommRing R₀] [Algebra R₀ ℚ]
     rw [injective_iff_map_eq_zero]
     intro t ht
     obtain ⟨c, rfl⟩ := exists_finsupp_sum_tmul (R₀ := R₀) bs eFl eF.surjective t
-    simp only [eFl_apply] at ht ⊢
+    simp only at ht ⊢
     rw [key c ht, Finsupp.sum_zero_index]
   let ΨE : (X.presheaf.stalk ((pullback.fst πX (Spec.map (CommRingCat.ofHom (algebraMap R₀ ℚ)))).base (genericPoint ↑(pullback πX (Spec.map (CommRingCat.ofHom (algebraMap R₀ ℚ))))))) ⊗[R₀] ℚ ≃+* Fbar := RingEquiv.ofBijective Ψ.toRingHom ⟨Ψ_inj, Ψ_surj⟩
   have ΨE_apply : ∀ t, ΨE t = Ψ t := fun _ => rfl
@@ -453,7 +456,7 @@ theorem RatFF.ratFibreEquiv
     intro x _
     exact Subfield.subset_closure (Or.inr ⟨x, rfl⟩)
   obtain ⟨φ, h1, h2⟩ := RatFF.core πX hinj (genericPoint X) hz.symm (RingEquiv.refl X.functionField) (RingHom.id _)
-    (fun r => by simp) hcl (fun s hs => hs) (fun r => by simpa using hgerm r) 𝔮 h𝔮 e he1 he2
+    (fun r => by simp) hcl (fun s hs => hs) (fun r => hgerm r) 𝔮 h𝔮 e he1 he2
   refine ⟨φ, h1, fun U hU _ t => ?_⟩
   have hmem : genericPoint X ∈ U :=
     ((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr (by obtain ⟨x⟩ := hU; exact ⟨x.1, trivial, x.2⟩)

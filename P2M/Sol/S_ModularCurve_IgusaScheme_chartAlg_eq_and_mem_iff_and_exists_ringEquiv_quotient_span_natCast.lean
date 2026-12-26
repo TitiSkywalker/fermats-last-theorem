@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isLocalization_chartAlg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isLocalization_chartAlg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_chartAlg_eq_and_mem_iff_and_exists_ringEquiv_quotient_span_natCast
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ theorem isScalarTower_int : IsScalarTower ℤ ↥(GaloisRep.ratLocalizedAt ℓ) 
 theorem span_isPrime : (Ideal.span {(ℓ : ℤ)}).IsPrime := by
   have hq : Prime (ℓ : ℤ) := by
     rw [Int.prime_iff_natAbs_prime]
-    simpa using (Fact.out : ℓ.Prime)
+    exact (Fact.out : ℓ.Prime)
   exact (Ideal.span_singleton_prime hq.ne_zero).mpr hq
 
 theorem chartAlg_eq (S : Set ↥(modularFunctionFieldFull N)) :
@@ -110,7 +115,7 @@ theorem exists_mul_add_mul_eq_one {s : ℤ} (hs : ¬ ((ℓ : ℤ) ∣ s)) : ∃ 
     rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_comm]
     have h1 : ¬ ℓ ∣ s.natAbs := fun h => hs (Int.natCast_dvd.mpr h)
     have h2 : Nat.Coprime ℓ s.natAbs := (Nat.Prime.coprime_iff_not_dvd hp).mpr h1
-    simpa [Int.gcd, Int.natAbs_natCast] using h2
+    simpa [Int.gcd] using h2
   obtain ⟨u, v, huv⟩ := hcop
   exact ⟨u, v, huv⟩
 
@@ -140,7 +145,7 @@ theorem redMap_surjective (S : Set ↥(modularFunctionFieldFull N)) : Function.S
       _ = (u : ↥(modularFunctionFieldFull N)) * ((s : ↥(modularFunctionFieldFull N)) * (y : ↥(modularFunctionFieldFull N))) + (v : ↥(modularFunctionFieldFull N)) * (ℓ : ↥(modularFunctionFieldFull N)) * (y : ↥(modularFunctionFieldFull N)) := by push_cast; ring
       _ = (u : ↥(modularFunctionFieldFull N)) * a + (v : ↥(modularFunctionFieldFull N)) * (ℓ : ↥(modularFunctionFieldFull N)) * (y : ↥(modularFunctionFieldFull N)) := by rw [h]
 
-  simp only [Subalgebra.coe_sub, Subalgebra.coe_mul, Subalgebra.coe_neg, coe_natCast_chartAlg, coe_intCast_chartAlg]
+  simp only [Subalgebra.coe_sub, Subalgebra.coe_neg, coe_natCast_chartAlg, coe_intCast_chartAlg]
 
   change (((u : ↥(TwoChartIntegralModel.chartAlg ℤ ↥(modularFunctionFieldFull N) S)) * ⟨a, ha⟩ : ↥(TwoChartIntegralModel.chartAlg ℤ ↥(modularFunctionFieldFull N) S)) : ↥(modularFunctionFieldFull N)) - (y : ↥(modularFunctionFieldFull N)) = (ℓ : ↥(modularFunctionFieldFull N)) * -((v : ↥(modularFunctionFieldFull N)) * (y : ↥(modularFunctionFieldFull N)))
   rw [Subalgebra.coe_mul, coe_intCast_chartAlg_int]

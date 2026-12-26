@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coeff_slotSubst_tateUnivX_mul_sub_coeff_mem_span_sub_one
 
 set_option autoImplicit false
@@ -22,6 +27,6 @@ theorem solution
     rwa [hζ, mul_one] at h
   rw [ModularCurve.coeff_slotSubst_tateUnivX p (ζ * c) j hj hjp n,
     ModularCurve.coeff_slotSubst_tateUnivX p c j hj hjp n]
-  simp only [map_add, map_sub, map_mul, map_sum, map_pow, map_natCast, map_ofNat, apply_ite π, map_zero,
+  simp only [map_add, map_sub, map_mul, map_sum, map_pow, map_natCast, apply_ite π, map_zero,
     Units.val_mul, mul_inv, mul_pow, hζ, hζi, one_pow, one_mul]
 

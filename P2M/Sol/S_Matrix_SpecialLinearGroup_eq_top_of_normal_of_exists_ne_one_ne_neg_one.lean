@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_SpecialLinearGroup_eq_top_of_normal_of_exists_ne_one_ne_neg_one
 
 set_option autoImplicit false
@@ -34,20 +40,20 @@ theorem coe_mul_fin_two (A B : SL(2, K)) :
          A 1 0 * B 0 0 + A 1 1 * B 1 0, A 1 0 * B 0 1 + A 1 1 * B 1 1] := by
   rw [Matrix.SpecialLinearGroup.coe_mul]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem mul_apply00 (A B : SL(2, K)) : (A * B) 0 0 = A 0 0 * B 0 0 + A 0 1 * B 1 0 := by
   have := congrArg (fun M : Matrix (Fin 2) (Fin 2) K => M 0 0) (coe_mul_fin_two A B)
-  simpa using this
+  exact this
 theorem mul_apply01 (A B : SL(2, K)) : (A * B) 0 1 = A 0 0 * B 0 1 + A 0 1 * B 1 1 := by
   have := congrArg (fun M : Matrix (Fin 2) (Fin 2) K => M 0 1) (coe_mul_fin_two A B)
-  simpa using this
+  exact this
 theorem mul_apply10 (A B : SL(2, K)) : (A * B) 1 0 = A 1 0 * B 0 0 + A 1 1 * B 1 0 := by
   have := congrArg (fun M : Matrix (Fin 2) (Fin 2) K => M 1 0) (coe_mul_fin_two A B)
-  simpa using this
+  exact this
 theorem mul_apply11 (A B : SL(2, K)) : (A * B) 1 1 = A 1 0 * B 0 1 + A 1 1 * B 1 1 := by
   have := congrArg (fun M : Matrix (Fin 2) (Fin 2) K => M 1 1) (coe_mul_fin_two A B)
-  simpa using this
+  exact this
 
 theorem det_expl (A : SL(2, K)) : A 0 0 * A 1 1 - A 0 1 * A 1 0 = 1 := by
   have h := A.2

@@ -1,16 +1,18 @@
-import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import Mathlib.LinearAlgebra.Complex.Determinant
-import Mathlib.RingTheory.Complex
-import Mathlib.RingTheory.Norm.Transitivity
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.MeasureTheory.Integral.Prod
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.LinearAlgebra.Complex.Determinant
+public import Mathlib.RingTheory.Complex
+public import Mathlib.RingTheory.Norm.Transitivity
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.MeasureTheory.Integral.Prod
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Twisted_unitaryAverage_translate
 
 set_option autoImplicit false
@@ -53,8 +55,8 @@ private theorem sq_chartRow (η ξ₁ ξ₂ : ℝ) : sq (chartRow η ξ₁ ξ₂
   have h₂ : Complex.normSq (Complex.exp (ξ₂ * Complex.I)) = 1 := by
     rw [Complex.normSq_eq_norm_sq, Complex.norm_exp_ofReal_mul_I]; norm_num
   simp only [sq, chartRow, Matrix.cons_val_zero, Matrix.cons_val_one, Complex.normSq_mul,
-    Complex.normSq_ofReal, h₁, h₂, mul_one]
-  nlinarith [Real.cos_sq_add_sin_sq η]
+    Complex.normSq_ofReal, h₁, h₂]
+  linarith [Real.cos_sq_add_sin_sq η]
 
 private theorem det_smul_rowElt (c : ℂ) (z : Fin 2 → ℂ) : (c • rowElt z).det = c ^ 2 * (sq z : ℝ) := by
   rw [Matrix.det_smul, det_rowElt, Fintype.card_fin]
@@ -70,7 +72,7 @@ private theorem coe_unitaryElt (ψ η ξ₁ ξ₂ : ℝ) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [-Complex.ofReal_sin, -Complex.ofReal_cos, unitaryElt, rowElt, chartRow, ← Complex.exp_conj,
-      Complex.conj_ofReal, Complex.conj_I]
+      Complex.conj_ofReal]
 
 private theorem unitaryAverage_eq (F : GL (Fin 2) ℂ → ℂ) :
     unitaryAverage F =
@@ -99,13 +101,13 @@ private theorem eq_rowElt_of_unitary_of_det (N : Matrix (Fin 2) (Fin 2) ℂ) (hN
   rw [Matrix.adjugate_fin_two, Matrix.star_eq_conjTranspose] at h
   have h00 := congrFun (congrFun h 1) 1
   have h10 := congrFun (congrFun h 0) 1
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.empty_val',
+  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
     Matrix.cons_val_fin_one, Matrix.cons_val_zero, Matrix.conjTranspose_apply] at h00 h10
   ext i j
   fin_cases i <;> fin_cases j <;> simp [rowElt]
   ·
     have := congrArg (starRingEnd ℂ) h10
-    simp only [map_neg, Complex.star_def, Complex.conj_conj] at this
+    simp only [Complex.star_def, Complex.conj_conj] at this
     exact this.symm
   ·
     have := congrArg (starRingEnd ℂ) h00
@@ -164,7 +166,7 @@ private theorem rowElt_mul_rowElt (z w : Fin 2 → ℂ) :
     rowElt z * rowElt w = rowElt (Matrix.vecMul z (rowElt w)) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rowElt, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_two, map_add, map_mul, map_neg]
+    simp [rowElt, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_two, map_mul, map_neg]
   ring
 
 private def rightMap (w : Fin 2 → ℂ) : (Fin 2 → ℂ) →ₗ[ℝ] (Fin 2 → ℂ) :=
@@ -190,7 +192,7 @@ private theorem rowElt_mul_rowElt' (w z : Fin 2 → ℂ) : rowElt w * rowElt z =
   simp only [leftMap, LinearMap.comp_apply, rightMap_apply, flipMap_apply]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rowElt, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_two, map_add, map_mul, map_neg] <;>
+    simp [rowElt, Matrix.mul_apply, Matrix.vecMul, Fin.sum_univ_two, map_add, map_mul, map_neg] <;>
     ring
 
 private theorem det_rightMap (w : Fin 2 → ℂ) (hw : sq w = 1) : LinearMap.det (rightMap w) = 1 := by
@@ -207,7 +209,7 @@ private theorem flipMap_comp_flipMap : flipMap.comp flipMap = LinearMap.id := by
 
 private theorem det_leftMap (w : Fin 2 → ℂ) (hw : sq w = 1) : LinearMap.det (leftMap w) = 1 := by
   have hw' : sq (flipMap w) = 1 := by
-    simpa [sq, flipMap_apply, Complex.normSq_conj] using hw
+    simpa [sq, flipMap_apply] using hw
   have hff : LinearMap.det flipMap * LinearMap.det flipMap = 1 := by
     rw [← LinearMap.det_comp, flipMap_comp_flipMap, LinearMap.det_id]
   rw [leftMap, LinearMap.det_comp, LinearMap.det_comp, det_rightMap _ hw', one_mul]
@@ -228,7 +230,7 @@ private theorem continuousOn_onRow (F : GL (Fin 2) ℂ → ℂ) (hF : Continuous
     ContinuousOn (onRow F c) {z | sq z ≠ 0} := by
   have hrow : Continuous rowElt := by
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp only [rowElt, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    fin_cases i <;> fin_cases j <;> simp only [rowElt, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one]
     · exact continuous_apply 0
     · exact continuous_apply 1
@@ -411,7 +413,7 @@ private theorem polarFn_point (G : (Fin 2 → ℂ) → ℂ) {ρ η : ℝ} (hρ :
   have hmem : ((fun i => ((![ρ * Real.cos η, ρ * Real.sin η] : Fin 2 → ℝ) i, (![θ.1, θ.2] : Fin 2 → ℝ) i)) ∈
       Set.univ.pi fun _ : Fin 2 => Complex.polarCoord.target) ↔ (η, θ) ∈ angBox := by
     rw [Set.mem_univ_pi, Fin.forall_fin_two]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Complex.polarCoord_target, angBox,
+    simp only [Matrix.cons_val_one, Complex.polarCoord_target, angBox,
       Set.mem_prod, Set.mem_Ioi, ← quadrant_iff hρ hη]
     tauto
   have hsq : sq (fun i => Complex.polarCoord.symm
@@ -429,7 +431,7 @@ private theorem polarFn_point (G : (Fin 2 → ℂ) → ℂ) {ρ η : ℝ} (hρ :
   unfold polarFn
   by_cases hbox : (η, θ) ∈ angBox
   · rw [Set.indicator_of_mem (hmem.2 hbox), Set.indicator_of_mem hbox]
-    simp only [Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+    simp only [Fin.prod_univ_two, Matrix.cons_val_zero]
     simp only [shellFn]
     rw [hsq, Real.sqrt_sq hρ.le, hrow]
     simp only [radFn, angFn]
@@ -573,7 +575,7 @@ private theorem chartIntegral_comp (Λ : (Fin 2 → ℂ) →ₗ[ℝ] (Fin 2 → 
   have hGΛ : ContinuousOn (fun z => G (Λ z)) {z | sq z ≠ 0} := by
     refine hG.comp Λ.continuous_of_finiteDimensional.continuousOn ?_
     intro z hz
-    simpa [Set.mem_setOf_eq, hsq] using hz
+    simpa [hsq] using hz
   have h1 := hshell _ hGΛ
   have h2 := hshell G hG
   rw [shellIntegral_comp Λ hdet hsq G hG, h2] at h1
@@ -657,6 +659,6 @@ theorem solution (F : GL (Fin 2) ℂ → ℂ) (hF : Continuous F)
     _ = chartIntegral (fun z => onRow F (Complex.exp ((ψ + (α + β : ℝ)) * Complex.I)) (rightMap w₁ z)) :=
         chartIntegral_comp (leftMap w₀) (Or.inl (det_leftMap w₀ hw₀)) (sq_leftMap w₀ hw₀) _
           (hcont.comp (rightMap w₁).continuous_of_finiteDimensional.continuousOn
-            (fun z hz => by simpa [Set.mem_setOf_eq, sq_rightMap w₁ hw₁] using hz))
+            (fun z hz => by simpa [sq_rightMap w₁ hw₁] using hz))
     _ = chartIntegral (onRow F (Complex.exp ((ψ + (α + β : ℝ)) * Complex.I))) :=
         chartIntegral_comp (rightMap w₁) (Or.inl (det_rightMap w₁ hw₁)) (sq_rightMap w₁ hw₁) _ hcont

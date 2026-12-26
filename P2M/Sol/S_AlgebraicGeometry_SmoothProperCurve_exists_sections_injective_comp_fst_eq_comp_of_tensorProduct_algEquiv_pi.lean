@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmoothProperCurve_exists_sections_injective_comp_fst_eq_comp_of_tensorProduct_algEquiv_pi
 
 set_option autoImplicit false
@@ -78,7 +84,7 @@ theorem splitSection_injective [Nontrivial R'] [Mono z] : Function.Injective (sp
   have h3 : CommRingCat.ofHom (coordHom φ m) = CommRingCat.ofHom (coordHom φ m') := Spec.map_injective h2
   exact coordHom_injective φ (by
     have := congrArg CommRingCat.Hom.hom h3
-    simpa using this)
+    exact this)
 
 end AlgebraicGeometry.SmoothProperCurve.SplitSections
 p2m_reactivate "P2MW.S_AlgebraicGeometry_SmoothProperCurve_exists_sections_injective_comp_fst_eq_comp_of_tensorProduct_algEquiv_pi.AlgebraicGeometry P2MW.S_AlgebraicGeometry_SmoothProperCurve_exists_sections_injective_comp_fst_eq_comp_of_tensorProduct_algEquiv_pi.AlgebraicGeometry.SmoothProperCurve P2MW.S_AlgebraicGeometry_SmoothProperCurve_exists_sections_injective_comp_fst_eq_comp_of_tensorProduct_algEquiv_pi.AlgebraicGeometry.SmoothProperCurve.SplitSections"

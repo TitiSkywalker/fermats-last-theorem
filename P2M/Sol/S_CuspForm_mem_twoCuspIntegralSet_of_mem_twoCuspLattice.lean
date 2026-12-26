@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_mem_twoCuspIntegralSet_of_mem_twoCuspLattice
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem T_mem_GammaH (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) :
     ModularGroup.T ∈ CohCarrier.GammaH M H := by
   rw [CohCarrier.mem_GammaH_iff]
   have hT : ModularGroup.T ∈ CongruenceSubgroup.Gamma0 M := by
-    simp [CongruenceSubgroup.Gamma0_mem, ModularGroup.T]
+    simp [ModularGroup.T]
   refine ⟨hT, ?_⟩
   have h1 : CohCarrier.gamma0Units M ⟨ModularGroup.T, hT⟩ = 1 := by
     ext

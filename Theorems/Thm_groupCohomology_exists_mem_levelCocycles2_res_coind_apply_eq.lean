@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import P2M.Util
-import P2M.Sol.S_groupCohomology_exists_mem_levelCocycles2_res_coind_apply_eq
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_exists_mem_levelCocycles2_res_coind_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] groupCohomology.normal_comap_fixingSubgroup groupCohomology.finiteIndex_comap_fixingSubgroup
 attribute [-simp] groupCohomology.cochainsPullPush₁_apply groupCohomology.cochainsPullPush₂_apply groupCohomology.coe_levelCocycles₂Map groupCohomology.continuousH2Map_continuousH2π
 

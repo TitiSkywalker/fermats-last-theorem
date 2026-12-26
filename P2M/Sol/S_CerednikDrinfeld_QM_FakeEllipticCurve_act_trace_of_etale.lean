@@ -1,7 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Mathlib.AlgebraicGeometry.Morphisms.Etale
-import Theorems.Thm_AlgebraicGeometry_existsUnique_comp_eq_of_etale_of_isLocalRing_of_surjective_of_isNilpotent
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Theorems.Thm_AlgebraicGeometry_existsUnique_comp_eq_of_etale_of_isLocalRing_of_surjective_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_act_trace_of_etale
 
 set_option autoImplicit false
@@ -39,7 +43,7 @@ section Tangent
 variable {S : Type u} [CommRing S] (k : Type u) [Field k] (sk : S →+* k)
 
 theorem tangentZero_tangentBase : tangentZero k ≫ tangentBase k sk = geomPoint k sk := by
-  simp only [tangentZero, tangentBase, geomPoint, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [tangentZero, tangentBase, geomPoint, ← Spec.map_comp]
   congr 2
 
 theorem tangentScale_tangentBase (c : k) : tangentScale k c ≫ tangentBase k sk = tangentBase k sk := by

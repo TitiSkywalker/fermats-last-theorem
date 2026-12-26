@@ -1,6 +1,12 @@
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import P2M.Util
-import P2M.Sol.S_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
+module
+public import Definitions.Def_LocalLanglands_HeckeCosetSystem
+public import P2M.Util
+public import P2M.Sol.S_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem HeckeIntegralSeam.heckeCosetSum_eq_of_isHeckeCosetSystem
     {G : Type*} [Group G] {n : ℕ} {U : Subgroup G} {gv : G}

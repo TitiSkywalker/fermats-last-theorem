@@ -1,17 +1,21 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_NumberField_TateGlobalZeta
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Definitions.Def_NumberField_IdeleBox
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_su2String_gl2Complex_whittaker_system_hypotheses
-import Theorems.Thm_AutomorphicForm_gl2Complex_whittaker_system_of_casimir_pair_of_unipotent_covariant_of_circleWeight_of_ktype
-import Theorems.Thm_LanglandsTunnell_linearDependent_string_of_gl2Complex_whittaker_system_of_moderateGrowth
-import Theorems.Thm_AutomorphicForm_exists_whittakerCoefficient_diagOne_eq_mul_whittakerCoefficient_splitTorusGL2Complex_of_hasCircleWeightAt
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import Definitions.Def_NumberField_IdeleBox
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_su2String_gl2Complex_whittaker_system_hypotheses
+public import Theorems.Thm_AutomorphicForm_gl2Complex_whittaker_system_of_casimir_pair_of_unipotent_covariant_of_circleWeight_of_ktype
+public import Theorems.Thm_LanglandsTunnell_linearDependent_string_of_gl2Complex_whittaker_system_of_moderateGrowth
+public import Theorems.Thm_AutomorphicForm_exists_whittakerCoefficient_diagOne_eq_mul_whittakerCoefficient_splitTorusGL2Complex_of_hasCircleWeightAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_exists_forall_whittakerCoefficient_diagOne_eq_mul_of_isComplex_of_su2String
 attribute [-instance] instCountableOfNumberField_definitions
@@ -102,14 +106,14 @@ theorem archComponent_glArch_g0 (w : InfinitePlace K) (b : (AdeleRing (𝓞 K) K
   rw [archComponent_apply, glArch_apply]
   show ((Matrix.diagonal ![((bprime w b : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K), 1] i j).1 w) =
     (1 : Matrix (Fin 2) (Fin 2) (w.Completion)) i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, bprime_fst_self] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp [bprime_fst_self] <;> rfl
 
 theorem det_diagOne (a : (AdeleRing (𝓞 K) K)ˣ) : Matrix.GeneralLinearGroup.det (diagOne a : AdelicGL2 (𝓞 K) K) = a := by
   apply Units.ext
   rw [Matrix.GeneralLinearGroup.val_det_apply]
   show (Matrix.diagonal ![(a : AdeleRing (𝓞 K) K), 1]).det = a
   rw [Matrix.det_diagonal]
-  simp [Fin.prod_univ_two]
+  simp
 
 theorem ideleNorm_eq_norm_pow_mul_of_eq_off (w : InfinitePlace K) (b a : (AdeleRing (𝓞 K) K)ˣ)
     (ha : ((a : AdeleRing (𝓞 K) K)).2 = 1)
@@ -212,7 +216,7 @@ theorem fstr_eq (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw : w.I
         (NumberField.StandardAddChar.stdAddChar K) (x p) 1
         (diagOne (b * (NumberField.TateGlobal.archUnitHom w (NumberField.AdeleRing.infiniteUnitsComponent (𝓞 K) K w b))⁻¹) *
           archComplexGLAt hw (splitTorusGL2Complex ((Real.log y / 2 : ℝ) : ℂ))) := by
-  simp only [fstr, dif_pos p.isLt, Fstr, Fin.eta]
+  simp only [fstr, dif_pos p.isLt, Fin.eta]
   rfl
 
 theorem fstr_system (D : Set (AdelicGL2 (𝓞 K) K)) (w : InfinitePlace K) (hw : w.IsComplex)

@@ -1,24 +1,14 @@
-import Mathlib.RingTheory.IntegralClosure.GoingDown
-import Mathlib.RingTheory.Polynomial.IsIntegral
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.RingTheory.Algebraic.Basic
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Algebra.CharP.Basic
-import Mathlib.Data.Int.CharZero
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.RingTheory.Ideal.Maximal
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.IntegralClosure.GoingDown
+public import Mathlib.RingTheory.Polynomial.IsIntegral
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_exists_of_isPrime_over_valuationSubring
 
 set_option autoImplicit false
@@ -38,8 +28,7 @@ private theorem closureConstantsAdjoin_eq_range_aeval (x : F) :
   · rw [Subring.closure_le]
     rintro y (⟨a, rfl⟩ | rfl)
     · refine ⟨C a, ?_⟩
-      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_C, RingHom.coe_comp,
-        Function.comp_apply]
+      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_C, Function.comp_apply]
       rfl
     · exact ⟨X, by simp⟩
   · rintro y ⟨p, rfl⟩
@@ -225,7 +214,7 @@ private theorem _root_.AlgebraicCurve.Place.hasValueAt_of_ord_pos {f : F} {a : K
 p2m_export "AlgebraicCurve.Place" "hasValueAt_of_ord_pos"
 
 private theorem _root_.AlgebraicCurve.Place.hasValueAt_algebraMap (a : K) : w.HasValueAt (algebraMap K F a) a := by
-  simp [HasValueAt, ZeroMemClass.zero_mem]
+  simp [HasValueAt]
 
 p2m_export "AlgebraicCurve.Place" "hasValueAt_algebraMap"
 
@@ -313,7 +302,7 @@ private theorem _root_.AlgebraicCurve.Place.HasValueAt.inv {f : F} {a : K} (hf :
     ha (hf.unique ((w.hasValueAt_zero_iff f).mpr hfn))
   have hfinv : f⁻¹ ∈ w.toValuationSubring := by
     by_contra hne
-    exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (by simpa using hne)))
+    exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (hne)))
   have hprod : (f - algebraMap K F a) * (f⁻¹ * algebraMap K F a⁻¹)
       ∈ w.toValuationSubring.nonunits :=
     w.mul_mem_nonunits hf (mul_mem hfinv (w.algebraMap_mem _))
@@ -535,7 +524,7 @@ private theorem _root_.AlgebraicCurve.Place.mem_compSubring_or_inv_mem (hw : Fun
         exact hc0 (hc.unique ((w.hasValueAt_zero_iff f).mpr hfn))
       have hfinv : f⁻¹ ∈ w.toValuationSubring := by
         by_contra hne
-        exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (by simpa using hne)))
+        exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (hne)))
       refine ⟨⟨c⁻¹, hcA'⟩, ?_⟩
 
       have hprod : (f - algebraMap K F c) * (f⁻¹ * algebraMap K F c⁻¹)
@@ -941,7 +930,7 @@ private theorem algebraMap_mem_of_dominating {K : Type*} [Field K] [Algebra K F]
     have hc0 : c ≠ 0 := fun h => hc (h ▸ A.zero_mem)
 
     have hnot : (⟨algebraMap K F (c⁻¹ : K), hconst ⟨c⁻¹, hcinv⟩⟩ : B) ∉ 𝔭 := fun h =>
-      inv_ne_zero hc0 (by simpa using congrArg Subtype.val (hbot ⟨c⁻¹, hcinv⟩ h))
+      inv_ne_zero hc0 (congrArg Subtype.val (hbot ⟨c⁻¹, hcinv⟩ h))
     have hnu : algebraMap K F c⁻¹ ∉ O.nonunits := fun h => hnot ((hdom _).mp h)
     rw [map_inv₀, ValuationSubring.inv_mem_nonunits_iff, not_or] at hnu
     exact not_not.mp hnu.2
@@ -1564,7 +1553,7 @@ private theorem exists_place_centre_comap_eq [IsAlgClosed K] (A : ValuationSubri
   have h𝔭ne : 𝔭 ≠ ⊥ := by
     intro h
     rw [h, Ideal.mem_bot] at hj𝔭
-    exact hj_ne (by simpa using congrArg Subtype.val hj𝔭)
+    exact hj_ne (congrArg Subtype.val hj𝔭)
 
   obtain ⟨O, hle, hdom⟩ := Subring.exists_valuationSubring_dominating 𝔭
   have hne : O ≠ ⊤ := Subring.ne_top_of_dominating hdom h𝔭ne

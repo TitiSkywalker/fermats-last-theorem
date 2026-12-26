@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_isIntegralQExp_smul_atkinLehnerSlash_of_even
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_isIntegralQExp_smul_atkinLehnerSlash_of_even
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite
 
 open scoped MatrixGroups ModularForm in

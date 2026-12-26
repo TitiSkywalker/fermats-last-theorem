@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

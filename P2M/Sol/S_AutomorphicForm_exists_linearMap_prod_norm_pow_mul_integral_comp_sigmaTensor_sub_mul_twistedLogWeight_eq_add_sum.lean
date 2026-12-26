@@ -1,16 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_sum_mult_mul_log_one_add_norm_archEval_archIdent_smul_inv_eq_and_sum_mult_eq_finrank_mul
-import Theorems.Thm_AutomorphicForm_exists_linearMap_resolvent_integral_comp_sigmaTensor_sub_mul_eq_integral_mul_comp_smul
-import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_sum_mult_mul_log_one_add_norm_archEval_archIdent_smul_inv_eq_and_sum_mult_eq_finrank_mul
+public import Theorems.Thm_AutomorphicForm_exists_linearMap_resolvent_integral_comp_sigmaTensor_sub_mul_eq_integral_mul_comp_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_linearMap_prod_norm_pow_mul_integral_comp_sigmaTensor_sub_mul_twistedLogWeight_eq_add_sum
 
 set_option autoImplicit false
@@ -136,7 +133,7 @@ theorem solution
         ((w'.mult : ℝ) : ℂ) * ((Aw w' y : ℂ) - 2 * (Real.log cw : ℂ)) := by
     intro y
     obtain ⟨hsum, -⟩ := hR1 (M y)
-    simp only [hω, hAw, hcw]
+    simp only [hω, hcw]
     rw [hsum]
     push_cast
     rfl
@@ -173,6 +170,6 @@ theorem solution
   rw [Finset.sum_congr rfl hsplit, Finset.sum_sub_distrib, ← Finset.sum_mul, ← Finset.sum_mul]
   rw [show (∑ w' ∈ Finset.univ.filter (fun w' : NumberField.InfinitePlace L => w'.comap (algebraMap K L) = w),
       ((w'.mult : ℝ) : ℂ)) = (Module.finrank K L : ℂ) * (w.mult : ℂ) from by rw [← hcard]; push_cast; rfl]
-  simp only [hf, hAw, hcw]
+  simp only [hf, hcw]
   push_cast
   ring

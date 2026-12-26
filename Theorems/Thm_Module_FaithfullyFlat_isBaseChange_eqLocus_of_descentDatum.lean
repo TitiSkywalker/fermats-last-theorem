@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v w
 theorem Module.FaithfullyFlat.isBaseChange_eqLocus_of_descentDatum

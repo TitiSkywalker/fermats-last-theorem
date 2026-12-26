@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
-import P2M.Sol.S_PadicGaloisModule_exists_prime_notMem_finset_sub_eq_natCast_mul_of_frobenius_relation
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import P2M.Util
+public import P2M.Sol.S_PadicGaloisModule_exists_prime_notMem_finset_sub_eq_natCast_mul_of_frobenius_relation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicClosure.Rat.isGalois FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
 

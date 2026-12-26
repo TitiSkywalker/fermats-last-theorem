@@ -1,8 +1,11 @@
-import Definitions.Def_ModularCurve_X0
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.NumberTheory.Divisors
-import Mathlib.Tactic.IntervalCases
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_dedekindPsi_prime_pow
 
 p2m_open "ModularCurve Finset Nat Finset.Nat"

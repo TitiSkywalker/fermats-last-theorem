@@ -1,22 +1,27 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_AutomorphicForm_exists_glArch_eq_one_and_semiLocalComponent_glFin_eq_of_mem_semiLocalIntegralSet
-import Theorems.Thm_AutomorphicForm_exists_doubleCoset_semiLocalIntegralSet_eq_iUnion_smul_and_semiLocalHaar_eq_card
-import Theorems.Thm_AutomorphicForm_lintegral_orbital_comp_inv_mul_eq_and_weightedOrbital_eq_of_glArch_eq_one_of_isSemiLocalFactorization
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_AutomorphicForm_exists_glArch_eq_one_and_semiLocalComponent_glFin_eq_of_mem_semiLocalIntegralSet
+public import Theorems.Thm_AutomorphicForm_exists_doubleCoset_semiLocalIntegralSet_eq_iUnion_smul_and_semiLocalHaar_eq_card
+public import Theorems.Thm_AutomorphicForm_lintegral_orbital_comp_inv_mul_eq_and_weightedOrbital_eq_of_glArch_eq_one_of_isSemiLocalFactorization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_sum_lintegral_orbital_add_weightedOrbital_indicator_translate_mul_prod_measure_doubleCoset_le
 attribute [-instance] AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -147,7 +152,7 @@ theorem mem_unitsOutside_iff {g : GL (Fin 2) (FiniteAdeleRing (𝓞 L) L)} :
     g ∈ unitsOutside K L S ↔
       ∀ w, w ∉ above K L S → AdelicLevel.finComponent (𝓞 L) L w g ∈ AutomorphicForm.localIntegralSet L w := by
   show g ∈ AutomorphicForm.integralUnitsSet _ ↔ _
-  simp only [AutomorphicForm.mem_integralUnitsSet, SetLike.mem_coe, mem_intOutside,
+  simp only [AutomorphicForm.mem_integralUnitsSet, mem_intOutside,
     AutomorphicForm.mem_localIntegralSet, AdelicLevel.finComponent_apply, ← map_inv]
   exact ⟨fun h w hw => ⟨fun i j => h.1 i j w hw, fun i j => h.2 i j w hw⟩,
     fun h => ⟨fun i j w hw => (h w hw).1 i j, fun i j w hw => (h w hw).2 i j⟩⟩
@@ -192,7 +197,7 @@ def semiLocalIntegersSubring : Subring (L ⊗[K] v.adicCompletion K) :=
 theorem coe_semiLocalIntegersSubring :
     (semiLocalIntegersSubring K L v : Set (L ⊗[K] v.adicCompletion K)) = AutomorphicForm.semiLocalIntegers K L v := by
   ext x
-  simp only [semiLocalIntegersSubring, AutomorphicForm.semiLocalIntegers, Set.mem_range, SetLike.mem_coe,
+  simp only [AutomorphicForm.semiLocalIntegers, Set.mem_range, SetLike.mem_coe,
     RingHom.mem_range]
   exact Iff.rfl
 

@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_X1
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_gaussFracForm_mem_laurentBaseChange_qExpFunctionFieldC
+module
+public import Definitions.Def_ModularCurve_X1
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_gaussFracForm_mem_laurentBaseChange_qExpFunctionFieldC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-simp] FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq
 

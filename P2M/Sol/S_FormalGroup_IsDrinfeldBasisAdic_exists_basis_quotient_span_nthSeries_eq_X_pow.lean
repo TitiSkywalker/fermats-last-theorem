@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_IsDrinfeldBasisAdic_exists_basis_quotient_span_nthSeries_eq_X_pow
 
 set_option autoImplicit false
@@ -51,7 +57,7 @@ theorem adic_eval₂_mem (J : Ideal S) [IsAdicComplete J S] {σ : Type*} [Finite
     refine Ideal.mul_mem_left _ _ ?_
     rw [Finsupp.prod]
     refine Ideal.prod_mem _ (Finsupp.mem_support_iff.mpr hs) ?_
-    exact Ideal.pow_mem_of_mem J (hx s) _ (Nat.pos_of_ne_zero (by simpa using hs))
+    exact Ideal.pow_mem_of_mem J (hx s) _ (Nat.pos_of_ne_zero (hs))
 
 end AdicMem
 

@@ -1,10 +1,12 @@
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Data.Nat.Prime.Int
-import P2M.Util
+module
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Mathlib.Data.Nat.Prime.Int
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_index_heckeUpper
 
 set_option autoImplicit false
@@ -81,7 +83,7 @@ lemma exists_cocycle {N : ℕ} {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓN : ¬ ℓ �
         show ((c' : ℤ) : ZMod N) = 0
         have hcopN : Nat.Coprime N ℓ := ((Nat.Prime.coprime_iff_not_dvd hℓ).mpr hℓN).symm
         have hcop : IsCoprime (N : ℤ) (ℓ : ℤ) := Int.isCoprime_iff_gcd_eq_one.mpr (by
-          simpa [Int.gcd_natCast_natCast] using hcopN)
+          simpa using hcopN)
         have hNc' : (N : ℤ) ∣ c' := by
           refine hcop.dvd_of_dvd_mul_left ?_
           rw [← hc']
@@ -436,5 +438,5 @@ p2m_reactivate "P2MW.S_ModularCurve_index_heckeUpper.ModularCurve"
 theorem solution {N ℓ : ℕ} (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) :
     (HeckeEis.heckeUpper N ℓ).index = ℓ + 1 := by
   rw [Subgroup.index_eq_card, ← Nat.card_congr (ModularCurve.IndexHeckeUpper.heckeCosetEquiv hℓ hℓN)]
-  simp [Nat.card_eq_fintype_card]
+  simp
 

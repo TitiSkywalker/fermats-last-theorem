@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_exists_valuation_mul_eq_one_of_forall_sup_eq_top
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_exists_valuation_mul_eq_one_of_forall_sup_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ValuationSubring.exists_valuation_mul_eq_one_of_forall_sup_eq_top
     {F F' : Type*} [Field F] [Field F'] [Algebra F F'] [FiniteDimensional F F']

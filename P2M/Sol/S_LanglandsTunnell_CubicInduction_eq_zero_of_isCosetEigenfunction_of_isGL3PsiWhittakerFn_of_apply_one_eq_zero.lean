@@ -1,9 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Theorems.Thm_LanglandsTunnell_CubicInduction_sphericalTorusValue_eq_of_isCosetEigenfunction_of_isGL3PsiWhittakerFn
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zpow_mul_twoRowPointLocal_of_coe_eq_diagonal_of_isRightInvariant
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_sphericalTorusValue_eq_of_isCosetEigenfunction_of_isGL3PsiWhittakerFn
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zpow_mul_twoRowPointLocal_of_coe_eq_diagonal_of_isRightInvariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_eq_zero_of_isCosetEigenfunction_of_isGL3PsiWhittakerFn_of_apply_one_eq_zero
 
@@ -45,7 +49,7 @@ private theorem level_dichotomy (v : HeightOneSpectrum (𝓞 ℚ)) (ψv : AddCha
       omega
     rw [h0] at hsup
     left
-    refine ⟨fun x hx => hsup x (by simpa using hx), ?_⟩
+    refine ⟨fun x hx => hsup x (hx), ?_⟩
     have hy : ∃ y : v.adicCompletion ℚ, Valued.v y ≤ WithZero.exp (1 : ℤ) ∧ ψv y ≠ 1 := by
       by_contra hcon
       push Not at hcon
@@ -77,7 +81,7 @@ private theorem diagonal_mul_upperUnipotent3 (v : HeightOneSpectrum (𝓞 ℚ)) 
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, ht, upperUnipotent3_coe, upperUnipotent3_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal_mul, Matrix.mul_diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal_mul]
   field_simp
 
 private theorem eq_zero_of_coe_eq_diagonal_of_forall_exists_ne_one (v : HeightOneSpectrum (𝓞 ℚ))

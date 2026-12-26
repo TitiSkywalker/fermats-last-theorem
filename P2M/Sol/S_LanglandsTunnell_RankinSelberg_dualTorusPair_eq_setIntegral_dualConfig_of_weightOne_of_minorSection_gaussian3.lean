@@ -1,21 +1,25 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
 
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_archWhittaker_w0R_mul_transposeInv_upperUnit_eq_mul_archProfile
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_longWeyl3_transposeInv3_iota_upperUnit_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_dualConfig_eq_of_minorSection_gaussian3
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_archWhittaker_w0R_mul_transposeInv_upperUnit_eq_mul_archProfile
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_longWeyl3_transposeInv3_iota_upperUnit_eq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_dualConfig_eq_of_minorSection_gaussian3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_dualTorusPair_eq_setIntegral_dualConfig_of_weightOne_of_minorSection_gaussian3
 
 set_option autoImplicit false
@@ -197,5 +201,5 @@ theorem solution
       ring
   have hdet : Matrix.GeneralLinearGroup.det (AutomorphicForm.SiegelCoordinates.upperUnit a₁ 0 a₂ hq.1 hq.2.ne') = a₁ * a₂ := by
     rw [Matrix.GeneralLinearGroup.val_det_apply]
-    simp [AutomorphicForm.SiegelCoordinates.upperUnit, Matrix.det_fin_two_of]
+    simp [AutomorphicForm.SiegelCoordinates.upperUnit]
   rw [hdet, hD1, dualWhittakerFn3_apply, hD2, MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall hD3)]

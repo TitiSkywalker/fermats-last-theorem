@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_IsRegluingBy
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_IsRegluingBy
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_isIso_of_isRegluingBy_of_forall_comp_hom_eq
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem surjective_specMap (hπ : Function.Surjective (algebraMap B B₁))
     intro x hx
     obtain ⟨n, hn⟩ := hker
     rw [mem_nilradical]
-    exact ⟨n, by simpa [hn, Submodule.zero_eq_bot, Submodule.mem_bot] using Ideal.pow_mem_pow hx n⟩
+    exact ⟨n, by simpa [hn, Submodule.zero_eq_bot] using Ideal.pow_mem_pow hx n⟩
   have H : ∀ x : B₁, ∃ n > 0, x ^ n ∈ (algebraMap B B₁).range := fun x => by
     obtain ⟨b, hb⟩ := hπ x
     exact ⟨1, one_pos, b, by rw [pow_one, hb]⟩

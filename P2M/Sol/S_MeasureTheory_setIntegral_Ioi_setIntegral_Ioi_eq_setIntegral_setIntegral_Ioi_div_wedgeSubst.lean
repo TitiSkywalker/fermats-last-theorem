@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_setIntegral_Ioi_setIntegral_Ioi_eq_setIntegral_setIntegral_Ioi_div_wedgeSubst
 
 set_option autoImplicit false
@@ -69,7 +75,7 @@ theorem solution
     have hb0 : 0 < b := lt_trans (div_pos hv hσ) hb
     have h' : v / a = v / b := h
     field_simp at h'
-    nlinarith [h', hv]
+    linarith [h', hv]
 
   have sub1 : ∀ u : ℝ, 0 < u → ∀ G : ℝ → ℂ,
       ∫ t in Ioi (0 : ℝ), G t = ∫ σ in Ioi u, u • G (u * (σ - u)) := by

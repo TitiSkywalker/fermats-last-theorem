@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
-import Theorems.Thm_Submodule_mem_localBox_iff_exists_eq_sum_basis_tmul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
+public import Theorems.Thm_Submodule_mem_localBox_iff_exists_eq_sum_basis_tmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_mem_localBox_iff_forall_rTensor_entryLinearMap_comp_mem_localBox
 
 set_option autoImplicit false
@@ -361,5 +365,4 @@ theorem solution
     x ∈ Submodule.localBox R w ↔
       ∀ i l : n,
         ((Matrix.entryLinearMap ℚ ℍ[ℚ, c, d] i l ∘ₗ τ.toLinearMap).rTensor (w.adicCompletion ℚ)) x ∈
-          Submodule.localBox O w := by
-  exact LocalisePreimage.main τ hτ O hO R hRiff w x
+          Submodule.localBox O w := LocalisePreimage.main τ hτ O hO R hRiff w x

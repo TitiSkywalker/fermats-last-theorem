@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_OfFormalGroupV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_OfFormalGroupV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_IsDrinfeldBasisAdic_evalSeries_nthSeries_eq_zero
 
 set_option autoImplicit false
@@ -77,7 +83,7 @@ theorem eval₂_pair_zero {R₀ : Type*} [CommRing R₀] [UniformSpace R₀] [Di
     congr 1
     funext s; fin_cases s
     · simpa using hbX.symm
-    · simpa using hb0.symm
+    · exact hb0.symm
   · have hX0 : MvPowerSeries.constantCoeff (PowerSeries.X : PowerSeries R₀) = 0 := MvPowerSeries.constantCoeff_X _
     have ha : MvPowerSeries.HasSubst (![0, PowerSeries.X] : Fin 2 → PowerSeries R₀) :=
       MvPowerSeries.hasSubst_of_constantCoeff_zero (fun s => by
@@ -89,8 +95,8 @@ theorem eval₂_pair_zero {R₀ : Type*} [CommRing R₀] [UniformSpace R₀] [Di
     refine Eq.trans ?_ key.symm
     congr 1
     funext s; fin_cases s
-    · simpa using hb0.symm
-    · simpa using hbX.symm
+    · exact hb0.symm
+    · exact hbX.symm
 
 theorem exists_evalHom {R₀ : Type*} [CommRing R₀] [UniformSpace R₀] [DiscreteUniformity R₀]
     {A : Type*} [CommRing A] [Algebra R₀ A] (I : Ideal A) [IsAdicComplete I A] (x : A) (hx : x ∈ I) :

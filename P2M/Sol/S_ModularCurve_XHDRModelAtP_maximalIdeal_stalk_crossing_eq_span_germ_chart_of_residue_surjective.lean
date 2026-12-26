@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_maximalIdeal_stalk_crossing_eq_span_germ_chart_of_residue_surjective
 
 set_option autoImplicit false

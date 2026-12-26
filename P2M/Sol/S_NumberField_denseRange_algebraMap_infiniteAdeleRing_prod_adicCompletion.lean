@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_denseRange_algebraMap_infiniteAdeleRing_prod_adicCompletion
 
 set_option autoImplicit false
@@ -106,7 +112,7 @@ theorem denseRange_algebraMap_pi_withAbs (S : Finset (HeightOneSpectrum (𝓞 K)
     by_cases hw : u = w
     · rw [← hw, Pi.single_eq_same]
       have : absFamily K S u (a u)⁻¹ < 1 := by
-        simpa [← inv_pow, inv_lt_one_iff₀] using .inr (hx u).1
+        simpa [inv_lt_one_iff₀] using .inr (hx u).1
       simpa using (WithAbs.tendsto_one_div_one_add_pow_nhds_one this).mul_const (z u)
     · rw [Pi.single_eq_of_ne (M := fun i ↦ WithAbs (absFamily K S i)) hw (z w)]
       have hpos : 0 < absFamily K S u (a w) := by

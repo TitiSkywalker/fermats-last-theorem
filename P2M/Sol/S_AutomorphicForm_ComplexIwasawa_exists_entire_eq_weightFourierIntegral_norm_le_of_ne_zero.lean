@@ -1,13 +1,11 @@
-import Mathlib
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Theorems.Thm_AutomorphicForm_ComplexIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AutomorphicForm_ComplexIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ComplexIwasawa_exists_entire_eq_weightFourierIntegral_norm_le_of_ne_zero
 
 open Set MeasureTheory
@@ -137,14 +135,13 @@ theorem Bc_mk (x y : ℝ) : Bc ⟨x, y⟩ = (((1 + (x ^ 2 + y ^ 2)) : ℝ) : ℂ
   rw [Bc, norm_sq_mk]
 
 theorem re_mul_mk (ζ : ℂ) (x y : ℝ) : (ζ * ⟨x, y⟩).re = ζ.re * x - ζ.im * y := by
-  simp [Complex.mul_re]
+  simp
 
 theorem Ec_mk (ζ : ℂ) (x y : ℝ) :
     Ec ζ ⟨x, y⟩ = Complex.exp (-(((4 * Real.pi * (ζ.re * x - ζ.im * y) : ℝ) : ℂ) * Complex.I)) := by
   rw [Ec, re_mul_mk]
 
-theorem hasDerivAt_ofReal (x : ℝ) : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 x := by
-  simpa using (hasDerivAt_id x).ofReal_comp
+theorem hasDerivAt_ofReal (x : ℝ) : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 x := (hasDerivAt_id x).ofReal_comp
 
 theorem one_add_sq_sq_pos (x y : ℝ) : 0 < 1 + (x ^ 2 + y ^ 2) := by positivity
 
@@ -243,14 +240,14 @@ theorem GxEc_eq (a b : ℕ) (w ζ z : ℂ) : Gx a b w z * Ec ζ z =
     (a : ℂ) * F (a - 1) b w ζ z + (b : ℂ) * F a (b - 1) w ζ z
       - w * (F (a + 1) b (w + 1) ζ z + F a (b + 1) (w + 1) ζ z) := by
   have hre := two_re_eq z
-  simp only [Gx, F, Bc_cpow_neg_add_one, pow_succ]
+  simp only [Gx, F, Bc_cpow_neg_add_one]
   linear_combination (-w * z ^ a * conj z ^ b * Bc z ^ (-w - 1) * Ec ζ z) * hre
 
 theorem GyEc_eq (a b : ℕ) (w ζ z : ℂ) : Gy a b w z * Ec ζ z =
     Complex.I * (a : ℂ) * F (a - 1) b w ζ z - Complex.I * (b : ℂ) * F a (b - 1) w ζ z
       + Complex.I * w * (F (a + 1) b (w + 1) ζ z - F a (b + 1) (w + 1) ζ z) := by
   have him := two_im_eq z
-  simp only [Gy, F, Bc_cpow_neg_add_one, pow_succ]
+  simp only [Gy, F, Bc_cpow_neg_add_one]
   linear_combination (-w * z ^ a * conj z ^ b * Bc z ^ (-w - 1) * Ec ζ z) * him
 
 theorem comb_eq (a b : ℕ) (w ζ z : ℂ) : (Gx a b w z + Complex.I * Gy a b w z) * Ec ζ z =
@@ -319,7 +316,7 @@ theorem tendsto_F_x (a b : ℕ) {w : ℂ} (hw : ((a + b : ℕ) : ℝ) / 2 + 1 < 
       (Filter.tendsto_atTop_add_const_right Filter.atBot (y ^ 2)
         ((Filter.tendsto_pow_atTop two_ne_zero).comp Filter.tendsto_abs_atBot_atTop))
     refine h.congr' (Filter.Eventually.of_forall fun x => ?_)
-    simp [sq_abs]
+    simp
   constructor
   · refine squeeze_zero_norm (fun x => (norm_F_mk_le a b w ζ x y).trans (le_of_eq (e x))) ?_
     exact hr.comp hbot
@@ -364,7 +361,7 @@ theorem integrable_prod_iff (g : ℂ → ℂ) :
     Integrable (fun p : ℝ × ℝ => g ⟨p.1, p.2⟩) ↔ Integrable g := by
   have h := mp_symm.integrable_comp_emb Complex.measurableEquivRealProd.symm.measurableEmbedding (g := g)
   have e : (g ∘ ⇑Complex.measurableEquivRealProd.symm) = fun p : ℝ × ℝ => g ⟨p.1, p.2⟩ := by
-    funext p; simp [Complex.measurableEquivRealProd_symm_apply]
+    funext p; simp
   rw [e] at h
   exact h
 
@@ -626,7 +623,7 @@ theorem J_bound (n : ℕ) : ∀ (a b : ℕ) (K : Set ℂ), IsCompact K → K ⊆
       cases b with
       | zero =>
         refine ⟨0, fun N => ⟨1, one_pos, fun w _ ζ _ => ?_⟩⟩
-        simp only [Nat.cast_zero, zero_mul, norm_zero, pow_zero, mul_one, one_mul]
+        simp only [Nat.cast_zero, zero_mul, norm_zero, pow_zero, one_mul]
         exact Real.rpow_nonneg (by positivity) _
       | succ b' =>
         have hKH' : K ⊆ H n a b' := fun w hw => pred_mem_H (hKH hw)
@@ -673,7 +670,7 @@ theorem J_bound (n : ℕ) : ∀ (a b : ℕ) (K : Set ℂ), IsCompact K → K ⊆
       have hwC : ‖w * J n (a + 1) b (w + 1) ζ‖ ≤ R * (C₂ * (M ^ A * D)) := by
         rw [norm_mul]
         exact mul_le_mul hw' e2 (norm_nonneg _) hR0
-      nlinarith [e1, hwC, hMA, hC₁.le, hC₂.le]
+      linarith [e1, hwC, hMA, hC₁.le, hC₂.le]
     calc ‖(cZ ζ)⁻¹‖ * ‖(b : ℂ) * J n a (b - 1) w ζ - w * J n (a + 1) b (w + 1) ζ‖
         ≤ M * ((C₁ + R * C₂ + 1) * (M ^ A * D)) :=
           mul_le_mul (norm_inv_cZ_le hζ) step (norm_nonneg _) (zero_le_one.trans hM)

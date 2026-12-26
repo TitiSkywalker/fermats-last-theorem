@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Theorems.Thm_groupCohomology_exists_eq_smul_div_of_isMulCocycle1_fixingSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Theorems.Thm_groupCohomology_exists_eq_smul_div_of_isMulCocycle1_fixingSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_mem_coboundaries2_of_unitsInflate2_mem_levelCoboundaries2
 
 set_option autoImplicit false

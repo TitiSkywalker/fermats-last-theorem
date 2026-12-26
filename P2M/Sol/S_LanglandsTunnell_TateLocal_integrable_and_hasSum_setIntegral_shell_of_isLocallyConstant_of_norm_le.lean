@@ -1,7 +1,11 @@
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_integrable_and_hasSum_setIntegral_shell_of_isLocallyConstant_of_norm_le
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
 
@@ -133,7 +137,7 @@ theorem shell_zero : shell v 0 = USet v := by
 
 theorem image_val_USet : Units.val '' USet v = {u : (v.adicCompletion K) | Valued.v u = 1} := by
   ext x
-  simp only [Set.mem_image, USet, Set.mem_setOf_eq]
+  simp only [Set.mem_image, USet]
   constructor
   · rintro ⟨u, hu, rfl⟩; exact hu
   · intro hx
@@ -165,7 +169,7 @@ theorem iUnion_shell : (⋃ n, shell v n) = Set.univ := by
 theorem preimage_shell (n : ℤ) :
     (fun u : (v.adicCompletion K)ˣ => uniformizerUnit K v ^ n * u) ⁻¹' shell v n = USet v := by
   ext u
-  simp only [Set.mem_preimage, shell, USet, Set.mem_setOf_eq, Units.val_mul, map_mul,
+  simp only [Set.mem_preimage, shell, Set.mem_setOf_eq, Units.val_mul, map_mul,
     valued_uniformizerUnit_zpow]
   constructor
   · intro h
@@ -315,7 +319,7 @@ theorem solution
     ring
   have hfg : ∀ (n : ℤ) (u : (v.adicCompletion K)ˣ), u ∈ USet v → f (ϖ ^ n * u) = cst n * g n u := by
     intro n u hu
-    simp only [hf, hg, hcst]
+    simp only [hf, hg]
     rw [hmodC n u hu, map_mul, map_zpow, Units.val_mul, Units.val_zpow_eq_zpow_val]
     ring
 
@@ -387,7 +391,7 @@ theorem solution
         exact mul_le_mul_of_nonneg_left (hg_bound n u hu) (Real.rpow_nonneg hNpos.le _)
     refine h2.trans ?_
     rw [setIntegral_const, smul_eq_mul, hV]
-    nlinarith [hR_nonneg n, hV_nonneg, Real.rpow_nonneg hNpos.le (-(n : ℝ) * σ)]
+    linarith [hR_nonneg n, hV_nonneg, Real.rpow_nonneg hNpos.le (-(n : ℝ) * σ)]
 
   set K₀ : ℕ := ⌈c₀⌉₊ with hK₀
   have hfar : ∀ k : ℕ, K₀ ≤ k → ∫ y in shell v (-((k : ℤ) + 1)), ‖f y‖ ∂μx = 0 := by

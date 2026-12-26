@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_LevelData_exists_ringHom_comp_eq_algebraMap_and_sigmaA_eq_specMap
 
 set_option autoImplicit false
@@ -20,5 +25,5 @@ theorem solution
     rw [← Spec.map_comp] at h
     have h2 := Spec.map_injective h
     have h3 := congrArg CommRingCat.Hom.hom h2
-    simpa using h3
+    exact h3
   · rw [CommRingCat.ofHom_hom, Spec.map_preimage]

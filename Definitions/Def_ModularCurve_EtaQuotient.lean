@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.Discriminant
+module
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

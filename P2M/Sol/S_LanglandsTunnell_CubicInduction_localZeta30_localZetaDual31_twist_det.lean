@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_localZeta30_localZetaDual31_twist_det
 
 set_option autoImplicit false
@@ -20,26 +25,26 @@ theorem det_embedMat2 (M : Matrix (Fin 2) (Fin 2) A) : (embedMat2 M).det = M.det
 theorem det_iotaGL (h : GL (Fin 2) A) :
     Matrix.GeneralLinearGroup.det (iotaGL h) = Matrix.GeneralLinearGroup.det h := by
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, coe_iotaGL, det_embedMat2]
+  simp [Matrix.GeneralLinearGroup.val_det_apply, det_embedMat2]
 
 theorem det_diagUnitGL2 (a : Aˣ) : Matrix.GeneralLinearGroup.det (diagUnitGL2 a) = a := by
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, coe_diagUnitGL2, Matrix.det_fin_two]
+  simp [Matrix.GeneralLinearGroup.val_det_apply, coe_diagUnitGL2]
 
 theorem det_iotaGL_diagUnitGL2 (a : Aˣ) : Matrix.GeneralLinearGroup.det (iotaGL (diagUnitGL2 a)) = a := by
   rw [det_iotaGL, det_diagUnitGL2]
 
 theorem det_lowerUnipotent21 (x : A) : Matrix.GeneralLinearGroup.det (lowerUnipotent21 x) = 1 := by
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, lowerUnipotent21_coe, Matrix.det_fin_three]
+  simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_three]
 
 theorem det_longWeyl3 : Matrix.GeneralLinearGroup.det (longWeyl3 : GL (Fin 3) A) = -1 := by
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, longWeyl3_coe, Matrix.det_fin_three]
+  simp [longWeyl3_coe, Matrix.det_fin_three]
 
 theorem det_weylPrime3 : Matrix.GeneralLinearGroup.det (weylPrime3 : GL (Fin 3) A) = -1 := by
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, weylPrime3_coe, Matrix.det_fin_three]
+  simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_three]
 
 theorem det_transposeInv3 (g : GL (Fin 3) A) :
     Matrix.GeneralLinearGroup.det (transposeInv3 g) = (Matrix.GeneralLinearGroup.det g)⁻¹ := by
@@ -91,7 +96,7 @@ theorem solution
       fun a => c * (W (iotaGL (diagUnitGL2 a) * g) * (((η * χv) a : ℂˣ) : ℂ) *
         ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1)) := by
     intro s; funext a
-    simp only [map_mul, det_iotaGL_diagUnitGL2, MonoidHom.mul_apply, Units.val_mul, hc]
+    simp only [map_mul, det_iotaGL_diagUnitGL2, MonoidHom.mul_apply, Units.val_mul]
     ring
 
   have hdual : ∀ s : ℂ, (fun p : (v.adicCompletion ℚ)ˣ × v.adicCompletion ℚ =>
@@ -102,7 +107,7 @@ theorem solution
         (((η * χv)⁻¹ p.1 : ℂˣ) : ℂ) * ((LanglandsTunnell.TateLocal.modulus (p.1 : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1)) := by
     intro s; funext p
     rw [dualWhittakerFn3_apply, dualWhittakerFn3_apply, det_dual_arg]
-    simp only [map_mul, map_inv, MonoidHom.inv_apply, MonoidHom.mul_apply, mul_inv, Units.val_mul,
+    simp only [map_mul, map_inv, MonoidHom.inv_apply, MonoidHom.mul_apply, Units.val_mul,
       Units.val_inv_eq_inv_val, hc]
     ring
   refine ⟨fun s => ?_, fun σ₀ => ?_, fun s => ?_, fun σ₁ => ?_⟩
@@ -134,7 +139,7 @@ theorem solution
         simp only [map_mul, map_inv, Units.val_mul, Units.val_inv_eq_inv_val, hc]
         ring
       rw [hx, integral_const_mul]
-      simp only [MonoidHom.inv_apply, MonoidHom.mul_apply, mul_inv, Units.val_mul, Units.val_inv_eq_inv_val, hc]
+      simp only [MonoidHom.inv_apply, MonoidHom.mul_apply, Units.val_mul, Units.val_inv_eq_inv_val, hc]
       ring
     rw [← integral_const_mul]
     exact congrArg _ (funext fun a => hin a)

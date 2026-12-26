@@ -1,27 +1,28 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_PolarisationPicZero
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_forall_nonempty_pullback_translate_tensor_iso_monoidalV2
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullbackSection_eq_zero_iff_mem_support_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_zeroSchemeIdeal_tensorHom_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_comap_zeroSchemeIdeal_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_eq_of_isIso_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensorPow_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_tensorPow_iso_monoidalV2
-import Theorems.Thm_TrivSqZeroExt_isLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_PolarisationPicZero
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import Definitions.Def_SheafOfModules_MonoidalV2
+public import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_forall_nonempty_pullback_translate_tensor_iso_monoidalV2
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullbackSection_eq_zero_iff_mem_support_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_zeroSchemeIdeal_tensorHom_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_eq_of_isIso_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensorPow_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_tensorPow_iso_monoidalV2
+public import Theorems.Thm_TrivSqZeroExt_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_exists_hom_forall_pullbackSection_eq_zero_iff_and_forall_dualNumber_of_finComb_eq_one
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup
 attribute [-instance] CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsLocallyInjectiveFunUliftYonedaGluedToSheaf AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsLocallySurjectiveFunUliftYonedaGluedToSheafOfIsLocallySurjectiveZariskiTopologyDescFunctorOppositeType AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsOpenImmersionToGlued AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsIsoSheafZariskiTopologyTypeUliftYonedaGluedToSheaf AlgebraicGeometry.RelPicard.instIsOpenImmersionToGlued AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
@@ -91,7 +92,7 @@ theorem pullbackSection_pullbackSection_eq_zero_iff {X' X'' : Scheme.{u}} (G : X
       ((Scheme.Modules.pullbackComp G F).hom.app _ ≫ (Scheme.Modules.pullback (G ≫ F)).map s) ≫
         (Scheme.Modules.pullbackComp G F).inv.app M := by
     rw [← h]
-    simp [Functor.comp_map]
+    simp
   rw [h', comp_iso_eq_zero_iff, iso_comp_eq_zero_iff]
 
 theorem hom_ne_zero_of_isIso [Nonempty X] {M : X.Modules} (e : 𝟙_ X.Modules ⟶ M) [IsIso e] : e ≠ 0 := by
@@ -158,7 +159,7 @@ theorem pullbackSection_tensor_eq_zero_iff {X' : Scheme.{u}} (F : X' ⟶ X) {M N
     simp [Scheme.Modules.pullbackSection]
   have hτ : (Scheme.Modules.pullback F).map τ =
       (Scheme.Modules.pullbackUnitIso F).hom ≫ Scheme.Modules.pullbackSection F τ := by
-    simp [Scheme.Modules.pullbackSection]
+    simp
   rw [hσ, hτ, ← MonoidalCategory.tensorHom_comp_tensorHom, iso_comp_eq_zero_iff]
 
 end generic
@@ -366,7 +367,7 @@ theorem support_Sprod : ∀ (m : ℕ) (c : Fin m → ℕ) (p : Fin m → Pt f) (
     rw [support_zeroSchemeIdeal_tensor ((h𝓜.tensorPow_monoidalV2 (c 0)).pullback _) (isInvertible_Nprod L 𝓜 h𝓜 m _ _),
       support_zeroSchemeIdeal_pullbackSection _ (h𝓜.tensorPow_monoidalV2 (c 0)), ih]
     ext a
-    simp only [Set.mem_union, Set.mem_iUnion, Set.mem_preimage]
+    simp only [Set.mem_union, Set.mem_iUnion]
     rw [Fin.exists_fin_succ]
 
 include h𝓜 in
@@ -392,11 +393,11 @@ theorem dualNumber_Sprod : ∀ (m : ℕ) (c : Fin m → ℕ) (p : Fin m → Pt f
         intro h0
         rw [(isInvertible_Nprod L 𝓜 h𝓜 m _ _).pullbackSection_eq_zero_iff_mem_support_monoidalV2, ← SetLike.mem_coe,
           support_Sprod L 𝓜 h𝓜] at h0
-        simp only [Set.mem_iUnion, Set.mem_preimage] at h0
+        simp only [Set.mem_iUnion] at h0
         obtain ⟨j, hj⟩ := h0
         apply hunit j.succ (Fin.succ_ne_zero j)
         rw [(h𝓜.tensorPow_monoidalV2 _).pullbackSection_eq_zero_iff_mem_support_monoidalV2]
-        simpa [Scheme.Hom.comp_base] using hj
+        simpa using hj
       haveI : IsIso (Scheme.Modules.pullbackSection T
           (Sprod L 𝓜 m (fun i => c i.succ) (fun i => p i.succ) (fun i => θ i.succ))) := by
         apply isIso_of_pullbackSection_oPt_ne_zero ((isInvertible_Nprod L 𝓜 h𝓜 m _ _).pullback T)
@@ -447,9 +448,9 @@ theorem solution
   · rw [pullbackSection_comp_eq_zero_iff,
       (isInvertible_Nprod L 𝓜 h𝓜 m c p).pullbackSection_eq_zero_iff_mem_support_monoidalV2, ← SetLike.mem_coe,
       support_Sprod L 𝓜 h𝓜]
-    simp only [Set.mem_iUnion, Set.mem_preimage]
+    simp only [Set.mem_iUnion]
     refine exists_congr fun i => ?_
     rw [(h𝓜.tensorPow_monoidalV2 (c i)).pullbackSection_eq_zero_iff_mem_support_monoidalV2]
-    simp [Scheme.Hom.comp_base]
+    simp
   · rw [pullbackSection_comp_eq_zero_iff]
     exact dualNumber_Sprod L 𝓜 h𝓜 m c p θ T i₀ hunit

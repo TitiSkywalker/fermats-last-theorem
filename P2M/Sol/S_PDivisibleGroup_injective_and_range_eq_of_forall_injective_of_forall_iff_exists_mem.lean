@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import Theorems.Thm_PDivisibleGroup_nonempty_basis_tateModule_points
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import Theorems.Thm_PDivisibleGroup_nonempty_basis_tateModule_points
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_injective_and_range_eq_of_forall_injective_of_forall_iff_exists_mem
 
 set_option autoImplicit false
@@ -10,6 +15,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 160000
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -184,5 +190,4 @@ theorem solution
         (∃ g : Γ.Point L v, PDivisibleGroup.Point.ofAlgHom
             ((PDivisibleGroup.Point.toAlgHom g).comp (φ v : G.level v →ₐ[R] Γ.level v)) = y) ↔
           ∃ x ∈ M, G.pointsMkAdd L v (Additive.ofMul y) = (x : ℕ → G.Points L) v) :
-    Function.Injective Tφ ∧ LinearMap.range Tφ = M := by
-  exact Ws47.IMG.main (G := G) (Γ := Γ) (φ := φ) hφ Tφ hTφ M hinj himg
+    Function.Injective Tφ ∧ LinearMap.range Tφ = M := Ws47.IMG.main (G := G) (Γ := Γ) (φ := φ) hφ Tφ hTφ M hinj himg

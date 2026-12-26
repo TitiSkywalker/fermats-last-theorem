@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Definitions.Def_Deformations_MatrixRepresentation
-import Definitions.Def_GaloisRep_ModThreeCyclotomic
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Definitions.Def_LanglandsTunnell_WeightOneRealizationCarriers
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_LanglandsTunnell_exists_isWeightOneChiNegThreeRealized_eq_trace_lift_cuspForm
-import Theorems.Thm_DeligneSerre_exists_weightOne_cuspForm_tameConductor_of_qCoeff_eq_trace
-import Theorems.Thm_LanglandsTunnell_exists_isWeightOneChiNegThreeRealized_of_deligneSerre_output
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Definitions.Def_GaloisRep_ModThreeCyclotomic
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Definitions.Def_LanglandsTunnell_WeightOneRealizationCarriers
+public import Theorems.Thm_LanglandsTunnell_exists_isWeightOneChiNegThreeRealized_eq_trace_lift_cuspForm
+public import Theorems.Thm_DeligneSerre_exists_weightOne_cuspForm_tameConductor_of_qCoeff_eq_trace
+public import Theorems.Thm_LanglandsTunnell_exists_isWeightOneChiNegThreeRealized_of_deligneSerre_output
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_isWeightOneChiNegThreeRealized_three_dvd_not_cube_dvd_of_coprime
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal NumberField.AdelicHaar.locallyCompactSpace_adeleRing NumberField.AdelicHaar.finite_residueField_adicCompletionIntegers NumberField.AdelicHaar.locallyCompactSpace_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_finiteAdeleRing NumberField.AdelicHaar.compactSpace_adicCompletionIntegers NumberField.AdelicHaar.t2Space_finiteAdeleRing NumberField.AdelicHaar.t2Space_matrix_adeleRing NumberField.AdelicHaar.t2Space_adeleRing NumberField.AdelicHaar.fact_isOpen_adicCompletionIntegers NumberField.AdelicHaar.t2Space_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_matrix_adeleRing NumberField.AdelicHaar.t2Space_infiniteAdeleRing NumberField.AdelicHaar.properSpace_adicCompletion FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions NumberField.AdelicCentre.locallyCompactSpace_adelicPGL2 NumberField.AdelicCentre.isTopologicalGroup_adelicPGL2 NumberField.AdelicCentre.t2Space_adelicPGL2 NumberField.AdelicCentre.isClosed_center LanglandsTunnell.isScalarTower_fixFldDetKer_fixFldQuatH_L LanglandsTunnell.isScalarTower_rat_fixFldSylowH_fixFldQuatH LanglandsTunnell.detKer_normal LanglandsTunnell.isScalarTower_rat_fixFldDetKer_fixFldQuatH LanglandsTunnell.algebra_fixFldDetKer_fixFldQuatH LanglandsTunnell.isScalarTower_fixFldSylowH_fixFldQuatH_L LanglandsTunnell.algebra_fixFldSylowH_fixFldQuatH LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder
 attribute [-instance] LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal Deep.NTSupply.instNormalRayClassSubgroup LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE
@@ -70,7 +74,7 @@ p2m_open "LanglandsTunnell"
 theorem iota_injective (ι : ℤ√(-2) →+* ℂ) : Function.Injective ι := by
   have h : ι = Zsqrtd.lift (Zsqrtd.lift.symm ι) := (Equiv.apply_symm_apply _ _).symm
   rw [h]
-  exact Zsqrtd.lift_injective _ (fun n h => by nlinarith [mul_self_nonneg n])
+  exact Zsqrtd.lift_injective _ (fun n h => by linarith [mul_self_nonneg n])
 
 theorem factorsThroughFiniteLevel_of_continuous
     {M : Type} [Monoid M]
@@ -78,7 +82,7 @@ theorem factorsThroughFiniteLevel_of_continuous
     GaloisFactorsThroughFiniteLevel (F.comp ρ) := by
   have hopen : IsOpen ((ρ.ker : Subgroup Γℚ) : Set Γℚ) := by
     have : ((ρ.ker : Subgroup Γℚ) : Set Γℚ) = ρ ⁻¹' {1} := by
-      ext σ; simp [MonoidHom.mem_ker]
+      ext σ; simp
     rw [this]
     exact (isOpen_discrete _).preimage hρ
   have hmem : ((ρ.ker : Subgroup Γℚ) : Set Γℚ) ∈ nhds (1 : Γℚ) :=
@@ -133,7 +137,7 @@ theorem modThreeCyclotomicChar_complexConjugation :
 
   have h3 : ((t : (AlgebraicClosure ℚ)ˣ) : AlgebraicClosure ℚ) ^ 3 = 1 := by
     have := congrArg Units.val ((mem_rootsOfUnity 3 t).mp ht)
-    simpa using this
+    exact this
   set z : AlgebraicClosure ℚ := (t : AlgebraicClosure ℚ) with hz
 
   apply complexEmbedding.toRingHom.injective
@@ -167,7 +171,7 @@ theorem sub_one_mul_sub_one_eq_zero {C : Matrix (Fin 2) (Fin 2) ℂ} (hdet : C.d
     linear_combination hdet - hker
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.one_apply]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply]
   · linear_combination (C 0 0) * htr - hdet
   · linear_combination (C 0 1) * htr
   · linear_combination (C 1 0) * htr
@@ -222,7 +226,7 @@ theorem exists_common_eigenvector {G : Type} [Group G] (ρ : G →* GL (Fin 2) �
     have := W.apply_mem_toSubmodule g w.2
     simpa [Deformation.matrixRepresentation_apply] using this
   obtain ⟨c, hc⟩ := hw ⟨_, hmem⟩
-  exact ⟨c, by simpa using (congrArg Subtype.val hc).symm⟩
+  exact ⟨c, (congrArg Subtype.val hc).symm⟩
 
 theorem map_commutator_eq_one {G : Type} [Group G] [Finite G] (F : G →* GL (Fin 2) ℂ)
     {v : Fin 2 → ℂ} (hv : v ≠ 0)
@@ -262,7 +266,7 @@ theorem map_commutator_eq_one {G : Type} [Group G] [Finite G] (F : G →* GL (Fi
       rw [hk, map_mul, map_mul, map_mul, map_inv, map_inv, map_mul, map_mul, map_mul, map_inv,
         map_inv, mul_inv_cancel_comm, mul_inv_cancel]
     have := congrArg (fun u : ℂˣ => (u : ℂ)) this
-    simpa [Matrix.GeneralLinearGroup.val_det_apply] using this
+    simpa using this
   have hm : orderOf k ≠ 0 := (orderOf_pos k).ne'
   have hpow : (F k : Matrix (Fin 2) (Fin 2) ℂ) ^ orderOf k = 1 := by
     rw [← Units.val_pow_eq_pow_val, ← map_pow, pow_orderOf_eq_one, map_one, Units.val_one]
@@ -272,7 +276,7 @@ theorem exists_mul_ne_mul : ∃ g h : GL (Fin 2) (ZMod 3), g * h ≠ h * g := by
   refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![1, 1; 0, 1] (by decide),
     Matrix.GeneralLinearGroup.mkOfDetNeZero !![1, 0; 1, 1] (by decide), fun h => ?_⟩
   have h' := congrArg (fun g : GL (Fin 2) (ZMod 3) => (g : Matrix (Fin 2) (Fin 2) (ZMod 3)) 0 0) h
-  simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_two] at h'
+  simp [Matrix.mul_apply, Fin.sum_univ_two] at h'
 
 section Lift
 

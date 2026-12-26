@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_AutomorphicForm_exists_mvPolynomial_apply_eq_mul_eval_bottomRow_of_rightTranslatesSpanFinite_of_isReal
-import Theorems.Thm_AutomorphicForm_exists_mvPolynomial_apply_eq_mul_eval_bottomRow_of_rightTranslatesSpanFinite_of_isComplex
-import Theorems.Thm_AutomorphicForm_exists_sum_mul_localZeta_line_polynomial_mul_gaussian_eq_eval
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Theorems.Thm_AutomorphicForm_exists_mvPolynomial_apply_eq_mul_eval_bottomRow_of_rightTranslatesSpanFinite_of_isReal
+public import Theorems.Thm_AutomorphicForm_exists_mvPolynomial_apply_eq_mul_eval_bottomRow_of_rightTranslatesSpanFinite_of_isComplex
+public import Theorems.Thm_AutomorphicForm_exists_sum_mul_localZeta_line_polynomial_mul_gaussian_eq_eval
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_sum_mul_localZeta_bottomRow_eq_of_rightTranslatesSpanFinite
 
 set_option autoImplicit false
@@ -41,7 +46,7 @@ theorem diagU_mem_borel (u : Kˣ) : diagU u ∈ borelSubgroup K := by
 
 theorem isRowIsometry_diagU (u : Kˣ) (hu : ‖(u : K)‖ = 1) : IsRowIsometry (diagU u) := by
   constructor
-  · simp [Matrix.det_fin_two, hu]
+  · simp [hu]
   · intro x y
     simp [hu]
 
@@ -59,7 +64,7 @@ theorem borelDiagSnd_diagU (u : Kˣ) :
 
 theorem det_diagU (u : Kˣ) : Matrix.GeneralLinearGroup.det (diagU u) = u := by
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two]
+  simp [Matrix.GeneralLinearGroup.val_det_apply]
 
 theorem diagU_mul_bottomRow (u : Kˣ) (k : GL (Fin 2) K) (i : Fin 2) :
     ((diagU u * k : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 i

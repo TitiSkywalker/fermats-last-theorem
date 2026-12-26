@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PhragmenLindelof_exists_norm_le_mul_one_add_abs_im_rpow_of_vertical_strip
 
 set_option autoImplicit false
@@ -77,7 +83,7 @@ theorem main (a b α : ℝ) (hab : a < b) (hα : 0 ≤ α) :
     refine DifferentiableOn.diffContOnCl (hg_diff.mono ?_)
     rw [hclosure]
     intro w hw
-    simp only [mem_preimage, mem_Icc] at hw
+    simp only [mem_preimage] at hw
     show a - 1 < w.re
     linarith [hw.1]
   have hF_dc : DiffContOnCl ℂ F (Complex.re ⁻¹' Set.Ioo a b) := hg_dc.smul hfd
@@ -119,7 +125,7 @@ theorem main (a b α : ℝ) (hab : a < b) (hα : 0 ≤ α) :
     obtain ⟨c, hc, B, hB⟩ := hgrowth
     refine ⟨c, hc, B, Asymptotics.IsBigO.of_bound 1 ?_⟩
     refine eventually_inf_principal.2 (Eventually.of_forall fun w hw => ?_)
-    simp only [mem_preimage, mem_Ioo] at hw
+    simp only [mem_preimage] at hw
     rw [one_mul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), hF, norm_mul]
     calc ‖g w‖ * ‖f w‖ ≤ 1 * ‖f w‖ :=
           mul_le_mul_of_nonneg_right (hg_le_one w hw.1.le) (norm_nonneg _)

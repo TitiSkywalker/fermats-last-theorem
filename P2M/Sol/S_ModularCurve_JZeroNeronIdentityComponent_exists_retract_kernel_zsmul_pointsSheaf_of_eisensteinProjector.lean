@@ -1,14 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_retract_kernel_zsmul_hopfPointsSheaf_of_idempotent
-import Theorems.Thm_ModularCurve_JZeroNeronIdentityComponent_exists_notMem_forall_zsmul_eq_zero_imp_app_eq
-import Theorems.Thm_Module_bijective_smul_of_notMem_of_isMaximal_of_pow_smul_eq_bot
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
-import Theorems.Thm_ModularCurve_JZeroNeronIdentityComponent_isReduced_schemeKer_pow
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_schemeKer_forall_mem_torsionSubset_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_retract_kernel_zsmul_hopfPointsSheaf_of_idempotent
+public import Theorems.Thm_ModularCurve_JZeroNeronIdentityComponent_exists_notMem_forall_zsmul_eq_zero_imp_app_eq
+public import Theorems.Thm_Module_bijective_smul_of_notMem_of_isMaximal_of_pow_smul_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronIdentityComponent_exists_retract_kernel_zsmul_pointsSheaf_of_eisensteinProjector
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd_assoc NeronSpecialFibreInfra.genericFibreRestrict_neronEndExtension NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe GoodReductionJacobian.RelativePic0Designation.mk.sizeOf_spec GoodReductionJacobian.AvatarSchemeBridge.mk.injEq MilneJVScheme.JacobianSchemeData.mk.injEq GoodReductionJacobian.AvatarSchemeBridge.mk.sizeOf_spec MilneJVScheme.JacobianSchemeData.mk.sizeOf_spec GoodReductionJacobian.RelativePic0Designation.mk.injEq
 set_option autoImplicit false
@@ -125,7 +125,7 @@ theorem zsmul_kernel_ι_app (n : ℤ) (U : specInt.Fppf) (x : (kernel (n • �
   have h := congrArg (fun φ => φ.1.app (op U) x) (kernel.condition (n • 𝟙 𝒢))
   simp only at h
   rw [comp_app, zsmul_app] at h
-  simpa using h
+  exact h
 
 end secs
 
@@ -227,7 +227,7 @@ theorem exists_forall_mem_sub_one_smul_eq_zero (m : ℕ) (hfin : Finite ↥(jZer
   obtain ⟨t', ht'⟩ := exists_mul_smul_eq_self_of_bijective (M := ↥Vs) t hbij
   refine ⟨t', fun v hv => ?_⟩
   have := congrArg Subtype.val (ht' ⟨v, (hVmem v).mp hv⟩)
-  simp only [SetLike.val_smul] at this
+  simp only at this
   rw [sub_smul, one_smul, sub_eq_zero]
   exact this
 

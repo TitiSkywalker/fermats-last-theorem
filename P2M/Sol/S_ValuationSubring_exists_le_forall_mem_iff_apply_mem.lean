@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_le_forall_mem_iff_apply_mem
 
 namespace ValuationSubring
@@ -114,12 +120,12 @@ theorem coe_mem_nonunits_composite_iff (x : O) :
       · exact Or.inl h0
       · right
         intro hW
-        obtain ⟨hx', hres⟩ := exists_inv_mem O res hker (x : F) x.2 (by simpa using h0)
+        obtain ⟨hx', hres⟩ := exists_inv_mem O res hker (x : F) x.2 (h0)
         apply h
         rw [mem_composite_iff]
         refine ⟨hx', ?_⟩
         rw [hres]
-        simpa using hW
+        exact hW
   · rintro (h | h)
     ·
       by_cases hx0 : (x : F) = 0
@@ -148,10 +154,10 @@ theorem coe_mem_nonunits_composite_iff (x : O) :
           apply Subtype.ext
           simp [hx0]
         exact (hu.map res).ne_zero
-      obtain ⟨hx', hres⟩ := exists_inv_mem O res hker (x : F) x.2 (by simpa using h0)
+      obtain ⟨hx', hres⟩ := exists_inv_mem O res hker (x : F) x.2 (h0)
       have := (coe_mem_composite_iff O res hker W ⟨(x : F)⁻¹, hx'⟩).mp hmem
       rw [hres] at this
-      simpa using this
+      exact this
 
 end ValuationSubring.W9OComposite
 

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_IsUnramifiedOutside_sup_adjoin_simple_of_pow_mem
 
 set_option autoImplicit false

@@ -1,9 +1,13 @@
-import Definitions.Def_CohCarrier_Level
-import Mathlib.Algebra.Module.Hom
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
-import Mathlib.GroupTheory.Schreier
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+public import Mathlib.GroupTheory.Schreier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_H1_moduleFinite
 
 set_option autoImplicit false

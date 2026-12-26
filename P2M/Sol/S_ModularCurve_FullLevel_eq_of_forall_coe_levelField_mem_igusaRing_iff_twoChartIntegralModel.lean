@@ -1,17 +1,19 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 
-import Theorems.Thm_ValuationSubring_eq_of_constantsTower_of_forall_mem_iff
-import Theorems.Thm_ValuationSubring_isIntegral_and_exists_totallyRamified_layers_of_henselian
-import Theorems.Thm_ModularCurve_FullLevel_exists_smul_mem_and_inv_mem_gauss_levelField
-import P2M.Util
+public import Theorems.Thm_ValuationSubring_eq_of_constantsTower_of_forall_mem_iff
+public import Theorems.Thm_ValuationSubring_isIntegral_and_exists_totallyRamified_layers_of_henselian
+public import Theorems.Thm_ModularCurve_FullLevel_exists_smul_mem_and_inv_mem_gauss_levelField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_eq_of_forall_coe_levelField_mem_igusaRing_iff_twoChartIntegralModel
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularCurve.ProjectiveLine.map_mk ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ
@@ -61,7 +63,7 @@ theorem isDiscreteValuationRing_and_maximalIdeal_eq_of_forall_exists_mul_mem
     apply hπ.not_isUnit
     obtain ⟨b, hb⟩ := hu.exists_right_inv
     have hbT : ((b : ↥W₀) : T) = (algebraMap K T (π : K))⁻¹ :=
-      eq_inv_of_mul_eq_one_right (by simpa using congrArg Subtype.val hb)
+      eq_inv_of_mul_eq_one_right (congrArg Subtype.val hb)
     have hinv : (π : K)⁻¹ ∈ O := by rw [← hO, map_inv₀, ← hbT]; exact b.2
     exact IsUnit.of_mul_eq_one ⟨(π : K)⁻¹, hinv⟩ (Subtype.ext (mul_inv_cancel₀ hπ0))
   have hPinv_nmem : ∀ m : ℕ, 1 ≤ m → (algebraMap K T (π : K))⁻¹ ^ m ∉ W₀ := by
@@ -85,7 +87,7 @@ theorem isDiscreteValuationRing_and_maximalIdeal_eq_of_forall_exists_mul_mem
       have hc0' : (⟨c, hc⟩ : ↥O) ≠ 0 := fun h => hc0 (congrArg Subtype.val h)
       obtain ⟨m, v, hv⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hc0' hπ
       have hcK : c = ((v : ↥O) : K) * (π : K) ^ m := by
-        have := congrArg Subtype.val hv; simpa using this
+        have := congrArg Subtype.val hv; exact this
       rcases Nat.eq_zero_or_pos m with hm | hm
       ·
         refine ⟨0, x, ?_, by simp⟩
@@ -110,7 +112,7 @@ theorem isDiscreteValuationRing_and_maximalIdeal_eq_of_forall_exists_mul_mem
       have hc0' : (⟨c⁻¹, hc⟩ : ↥O) ≠ 0 := fun h => (inv_ne_zero hc0) (congrArg Subtype.val h)
       obtain ⟨m, v, hv⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hc0' hπ
       have hcK : c⁻¹ = ((v : ↥O) : K) * (π : K) ^ m := by
-        have := congrArg Subtype.val hv; simpa using this
+        have := congrArg Subtype.val hv; exact this
       refine ⟨m, ⟨_, hcW⟩ * ⟨algebraMap K T ((v : ↥O) : K), hOmem v⟩, hw₁.mul (hOunit v), ?_⟩
       have hcT0 : algebraMap K T c ≠ 0 := (map_ne_zero _).mpr hc0
       apply Subtype.ext

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_ArchParam
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_prod_gammaR_mul_prod_gammaC_infinitePlace_induced_eq_of_finrank_eq_two
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_ArchParam
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_prod_gammaR_mul_prod_gammaC_infinitePlace_induced_eq_of_finrank_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

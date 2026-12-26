@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_IsIntegral_ringKrullDim_le_of_injective
 
 set_option autoImplicit false
@@ -28,11 +34,11 @@ theorem solution
       intro l hl
       obtain ⟨Q, -, hQ, hQc⟩ :=
         Ideal.exists_ideal_over_prime_of_isIntegral l.last.asIdeal (⊥ : Ideal S) (hbot _)
-      exact ⟨RelSeries.singleton _ ⟨Q, hQ⟩, rfl, by simpa using hQc⟩
+      exact ⟨RelSeries.singleton _ ⟨Q, hQ⟩, rfl, hQc⟩
     | succ n ih =>
       intro l hl
       have hne : l.length ≠ 0 := by omega
-      obtain ⟨l'', hl'', hc⟩ := ih l.eraseLast (by simp [RelSeries.eraseLast_length, hl])
+      obtain ⟨l'', hl'', hc⟩ := ih l.eraseLast (by simp [hl])
       have hrel : l.eraseLast.last < l.last := l.eraseLast_last_rel_last hne
       obtain ⟨Q, hQge, hQ, hQc⟩ :=
         Ideal.exists_ideal_over_prime_of_isIntegral l.last.asIdeal l''.last.asIdeal
@@ -43,8 +49,8 @@ theorem solution
         have h1 : l''.last.asIdeal = Q := by rw [heq]
         have h2 : l.eraseLast.last.asIdeal = l.last.asIdeal := by rw [← hc, ← hQc, h1]
         exact (ne_of_lt hrel) (PrimeSpectrum.ext h2)
-      refine ⟨l''.snoc ⟨Q, hQ⟩ hlt, by simp [RelSeries.snoc_length, hl''], ?_⟩
-      simpa [RelSeries.last_snoc] using hQc
+      refine ⟨l''.snoc ⟨Q, hQ⟩ hlt, by simp [hl''], ?_⟩
+      simpa using hQc
   rw [ringKrullDim, ringKrullDim, Order.krullDim_eq_iSup_length, Order.krullDim_eq_iSup_length]
   refine WithBot.coe_le_coe.mpr (iSup_le fun l => ?_)
   obtain ⟨l', hl', -⟩ := key l.length l rfl

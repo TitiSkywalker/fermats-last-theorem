@@ -1,8 +1,12 @@
-import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_forall_quotient
-import Theorems.Thm_GaloisRepAdic_isUnramifiedAt_of_forall_quotient
-import Theorems.Thm_GaloisRepAdic_isFlatAt_of_forall_quotient
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
+module
+public import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_forall_quotient
+public import Theorems.Thm_GaloisRepAdic_isUnramifiedAt_of_forall_quotient
+public import Theorems.Thm_GaloisRepAdic_isFlatAt_of_forall_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_flatCondition_of_forall_quotient
 
 theorem solution

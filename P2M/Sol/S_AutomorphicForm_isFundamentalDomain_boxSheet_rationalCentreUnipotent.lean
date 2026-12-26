@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isFundamentalDomain_boxSheet_rationalCentreUnipotent
 
 set_option autoImplicit false
@@ -121,7 +126,7 @@ theorem continuous_unipotentGL2 :
     Continuous (fun y : AdeleRing (𝓞 K) K => (unipotentGL2 y : AdelicGL2 (𝓞 K) K)) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_pi fun i => continuous_pi fun j => ?_
-    simp only [Function.comp_apply, unipotentGL2_coe]
+    simp only [Function.comp_apply]
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · have : ∀ y : AdeleRing (𝓞 K) K, (↑((unipotentGL2 y : AdelicGL2 (𝓞 K) K)⁻¹) :
         Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) = !![1, -y; 0, 1] := fun y => rfl
@@ -181,7 +186,7 @@ theorem boxSheet_eq :
     · show ((unipotentGL2 u : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 0 0 = 1
       simp [unipotentGL2_coe]
     · show ((unipotentGL2 u : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 0 1 ∈ adelicBox K
-      simpa [unipotentGL2_coe] using hu
+      simpa using hu
   · rintro ⟨h00, h01⟩
     obtain ⟨a, y, hay⟩ := exists_eq K h h.2
     have ha : algebraMap K (AdeleRing (𝓞 K) K) a = 1 := by rw [← (sheet_entries K a y).1, ← hay]; exact h00

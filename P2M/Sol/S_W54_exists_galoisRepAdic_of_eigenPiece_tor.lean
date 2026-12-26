@@ -1,17 +1,12 @@
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_GaloisRep_LocalConditions
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.LinearAlgebra.Dimension.Localization
-import Mathlib.LinearAlgebra.Dimension.RankNullity
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.Algebra.Module.Torsion.Field
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_GaloisRep_LocalConditions
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_W54_exists_galoisRepAdic_of_eigenPiece_tor
 
 set_option autoImplicit false
@@ -44,7 +39,7 @@ abbrev toK : M →ₗ[𝒪'] K ⊗[𝒪'] M := TensorProduct.mk 𝒪' K M 1
 
 lemma toK_apply_end (f : Module.End 𝒪' M) (m : M) :
     toK K (f m) = f.baseChange K (toK K m) := by
-  simp [LinearMap.baseChange_tmul]
+  simp
 
 def eigenLattice (W : Submodule K (K ⊗[𝒪'] M)) : Submodule 𝒪' M :=
   (W.restrictScalars 𝒪').comap (toK K)
@@ -196,7 +191,7 @@ lemma isAdicContinuous_restrictRep (hcont : GaloisActionIsAdicContinuous 𝒪' �
     exact (eigenLattice K W).sub_mem (map_mem_eigenLattice K W (ρM σ) (hW σ) v.2) v.2
   refine (key _).mpr ⟨⟨y, hyΛ⟩, ?_⟩
   apply Subtype.ext
-  simpa using hy
+  exact hy
 
 end Lattice
 
@@ -303,7 +298,7 @@ lemma quadratic_on_plane
   apply Subtype.ext
   have h1 := hop (w : K ⊗[𝒪'] M)
   rw [heig _ (hW σ _ w.2)] at h1
-  simpa [planeEnd, LinearMap.restrict_apply, Submodule.coe_smul_of_tower] using h1
+  simpa [planeEnd, LinearMap.restrict_apply] using h1
 
 theorem charpoly_restrictRep
     (hW2 : Module.finrank K W = 2)
@@ -321,7 +316,7 @@ theorem charpoly_restrictRep
   rw [charpoly_restrictRep_map K W ρM hW σ,
     charpoly_eq_of_quadratic_of_trace K hW2 _ _ _
       (quadratic_on_plane K W ρM hW N S TM χ hℓ hℓN hℓS heig σ hquad) htr]
-  simp [Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow]
+  simp [Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul]
 
 end Charpoly
 
@@ -426,9 +421,9 @@ lemma charpoly_eq_of_line (hV : Module.finrank K V = 2) (g : V →ₗ[K] V)
   obtain ⟨l, hlL, hl0⟩ := (Submodule.ne_bot_iff L).mp hLne
   have hgen : ∀ v ∈ L, ∃ t : K, t • l = v := by
     intro v hv
-    have hl0' : (⟨l, hlL⟩ : L) ≠ 0 := fun h => hl0 (by simpa using congrArg Subtype.val h)
+    have hl0' : (⟨l, hlL⟩ : L) ≠ 0 := fun h => hl0 (congrArg Subtype.val h)
     obtain ⟨t, ht⟩ := (finrank_eq_one_iff_of_nonzero' (⟨l, hlL⟩ : L) hl0').mp hL ⟨v, hv⟩
-    exact ⟨t, by simpa using congrArg Subtype.val ht⟩
+    exact ⟨t, congrArg Subtype.val ht⟩
 
   obtain ⟨w, hlw⟩ :=
     exists_linearIndependent_pair_of_one_lt_finrank (by omega : 1 < Module.finrank K V) hl0

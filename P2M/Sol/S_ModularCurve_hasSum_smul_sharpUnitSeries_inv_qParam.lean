@@ -1,16 +1,15 @@
-import Definitions.Def_ModularCurve_EtaQuotient
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.Analysis.Complex.TaylorSeries
-import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
-import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
-import Theorems.Thm_ModularCurve_hasSum_modularUnitSeries_qParam
-import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
-import Theorems.Thm_ModularCurve_laurent_qParam_coeff_unique
-import Theorems.Thm_ModularCurve_sharpUnitSeries_pow_sharpIndex
-import Theorems.Thm_ModularCurve_isMonicOfOrder_sharpUnitSeries
-import Theorems.Thm_ModularCurve_discriminant_div_discriminant_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EtaQuotient
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Theorems.Thm_ModularCurve_hasSum_modularUnitSeries_qParam
+public import Theorems.Thm_ModularCurve_sharpUnitSeries_pow_sharpIndex
+public import Theorems.Thm_ModularCurve_isMonicOfOrder_sharpUnitSeries
+public import Theorems.Thm_ModularCurve_discriminant_div_discriminant_heckeDiagMatrix_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_hasSum_smul_sharpUnitSeries_inv_qParam
 
 set_option autoImplicit false
@@ -249,7 +248,7 @@ lemma eq_of_pow_eq_pow {b s : PowerSeries ℂ} {k : ℕ} (hk : 0 < k)
     intro h0
     have := congrArg PowerSeries.constantCoeff h0
     rw [map_sum, map_zero] at this
-    simp only [map_mul, map_pow, hb, hs, one_pow, mul_one, Finset.sum_const, Finset.card_range,
+    simp only [map_mul, map_pow, hb, hs, one_pow, Finset.sum_const, Finset.card_range,
       nsmul_eq_mul, mul_one] at this
     exact (Nat.cast_ne_zero.mpr hk.ne') this
   exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_left hne)

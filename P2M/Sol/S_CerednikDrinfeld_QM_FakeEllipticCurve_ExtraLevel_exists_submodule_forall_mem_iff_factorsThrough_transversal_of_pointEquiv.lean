@@ -1,10 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_ExtraLevel_exists_submodule_forall_mem_iff_factorsThrough_transversal_of_pointEquiv
 
 set_option autoImplicit false
@@ -177,7 +182,7 @@ theorem relIndex_natCast_smul_span (b₀ : Module.Basis (Fin 4) ℝ (Fin 2 → �
         rw [← hyx, ← Int.cast_smul_eq_zsmul ℂ, Int.cast_natCast]
       rw [hx', map_zsmul]
       ext i
-      simp [g]
+      simp
   change (((n : ℂ) • L).toAddSubgroup.addSubgroupOf L.toAddSubgroup).index = n ^ 4
   rw [← hker, AddSubgroup.index_ker, AddMonoidHom.range_eq_top.2 hsurj, AddSubgroup.card_top, Nat.card_fun,
     Nat.card_zmod, Nat.card_eq_fintype_card, Fintype.card_fin]

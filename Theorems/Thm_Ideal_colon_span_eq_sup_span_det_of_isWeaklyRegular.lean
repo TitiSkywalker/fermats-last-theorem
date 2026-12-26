@@ -1,9 +1,14 @@
-import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.RingTheory.Ideal.Colon
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import P2M.Util
-import P2M.Sol.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular
+module
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import P2M.Util
+public import P2M.Sol.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 theorem Ideal.colon_span_eq_sup_span_det_of_isWeaklyRegular

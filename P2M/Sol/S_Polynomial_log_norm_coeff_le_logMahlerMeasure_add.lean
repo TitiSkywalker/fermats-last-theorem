@@ -1,5 +1,11 @@
-import Mathlib.Analysis.Polynomial.MahlerMeasure
-import P2M.Util
+module
+public import Mathlib.Analysis.Polynomial.MahlerMeasure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_log_norm_coeff_le_logMahlerMeasure_add
 
 namespace Polynomial p2m_export "Polynomial" "logMahlerMeasure_eq_log_MahlerMeasure coeff natDegree logMahlerMeasure mahlerMeasure_pos_of_ne_zero le_natDegree_of_ne_zero mahlerMeasure norm_coeff_le_choose_mul_mahlerMeasure" end Polynomial

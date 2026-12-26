@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_eq_of_infinite_setOf_equation
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_eq_of_infinite_setOf_equation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem WeierstrassCurve.eq_of_infinite_setOf_equation
     {F : Type*} [Field F] {W V : WeierstrassCurve F}

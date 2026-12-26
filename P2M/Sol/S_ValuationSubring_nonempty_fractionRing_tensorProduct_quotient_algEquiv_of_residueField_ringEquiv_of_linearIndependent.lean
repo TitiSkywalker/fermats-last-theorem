@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_nonempty_fractionRing_tensorProduct_quotient_algEquiv_of_residueField_ringEquiv_of_linearIndependent
 
 set_option autoImplicit false
@@ -63,8 +69,8 @@ theorem solution
       = HahnSeries.C (algebraMap (IsLocalRing.ResidueField A) k x) := fun x => by
     ext n
     by_cases hn : n = 0
-    · subst hn; simp [ModularCurve.coeffMap]
-    · simp [ModularCurve.coeffMap, hn]
+    · subst hn; simp
+    · simp [hn]
   have hψ₀A : ∀ a : A, ψ₀ (algebraMap A ↥V a) = algebraMap A ↥E' a := by
     intro a
     apply Subtype.ext

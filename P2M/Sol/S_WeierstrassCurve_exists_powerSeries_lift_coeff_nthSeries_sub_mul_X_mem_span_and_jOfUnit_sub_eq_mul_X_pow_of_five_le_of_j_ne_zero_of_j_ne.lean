@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Theorems.Thm_WeierstrassCurve_exists_map_fstHom_eq_and_snd_hasseInvariant_ne_zero
-import Theorems.Thm_WeierstrassCurve_hasseInvariant_variableChange
-import Theorems.Thm_WeierstrassCurve_exists_coeff_nthSeries_eq_mul_hasseInvariant
-import Theorems.Thm_FormalGroup_isDrinfeldBasisAdic_zero_zero_iff
-import Theorems.Thm_WeierstrassCurve_exists_powerSeries_lift_coeff_nthSeries_sub_mul_X_mem_span_and_jOfUnit_sub_eq_mul_X_pow_of_coeff_hasseInvariant_map_variableChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Theorems.Thm_WeierstrassCurve_exists_map_fstHom_eq_and_snd_hasseInvariant_ne_zero
+public import Theorems.Thm_WeierstrassCurve_exists_coeff_nthSeries_eq_mul_hasseInvariant
+public import Theorems.Thm_FormalGroup_isDrinfeldBasisAdic_zero_zero_iff
+public import Theorems.Thm_WeierstrassCurve_exists_powerSeries_lift_coeff_nthSeries_sub_mul_X_mem_span_and_jOfUnit_sub_eq_mul_X_pow_of_coeff_hasseInvariant_map_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_powerSeries_lift_coeff_nthSeries_sub_mul_X_mem_span_and_jOfUnit_sub_eq_mul_X_pow_of_five_le_of_j_ne_zero_of_j_ne
 attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
 
@@ -185,7 +189,7 @@ def Ec {k : Type} [Field k] (A B : k) : WeierstrassCurve (DualNumber k) :=
 
 theorem Ec_eq_map {k : Type} [Field k] (A B : k) :
     Ec A B = (⟨0, 0, 0, A, B⟩ : WeierstrassCurve k).map (algebraMap k (DualNumber k)) := by
-  ext <;> simp [WeierstrassCurve.map, TrivSqZeroExt.algebraMap_eq_inl]
+  ext <;> simp [TrivSqZeroExt.algebraMap_eq_inl]
 
 theorem snd_hasseInvariant_a₆_ne_zero {k : Type} [Field k] (q : ℕ) [Fact q.Prime] [CharP k q]
     (h2 : (2 : k) ≠ 0) (h3 : (3 : k) ≠ 0)
@@ -199,7 +203,7 @@ theorem snd_hasseInvariant_a₆_ne_zero {k : Type} [Field k] (q : ℕ) [Fact q.P
     charP_of_injective_algebraMap (algebraMap k (DualNumber k)).injective q
   have hq2 : q ≠ 2 := by
     rintro rfl
-    exact h2 (by simpa using CharP.cast_eq_zero k 2)
+    exact h2 (CharP.cast_eq_zero k 2)
   obtain ⟨c, hc⟩ := snd_hasseInvariant_eq_sum q (⟨0, 0, 0, A, B⟩ : WeierstrassCurve k)
 
   have hck : ∀ (d0 d1 d2 d3 d4 : k) (E' : WeierstrassCurve (DualNumber k)),
@@ -226,85 +230,85 @@ theorem snd_hasseInvariant_a₆_ne_zero {k : Type} [Field k] (q : ℕ) [Fact q.P
     key ⟨1, 0, inr 1, 0⟩ 2 0 0 0 0
       (by
         rw [WeierstrassCurve.variableChange_a₁]
-        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
+        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
           Units.val_one, one_pow, one_mul, inr_pow_succ_succ]
-        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, fst_three, snd_three] <;> ring)
+        ext <;> simp [fst_two, snd_two, fst_three, snd_three] <;> ring)
       (by
         rw [WeierstrassCurve.variableChange_a₂]
-        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
+        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, _root_.zero_add, inv_one,
           Units.val_one, one_pow, one_mul, inr_pow_succ_succ]
-        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, fst_three, snd_three] <;> ring)
+        ext <;> simp [DualNumber.snd_mul, fst_two, fst_three, snd_three] <;> ring)
       (by
         rw [WeierstrassCurve.variableChange_a₃]
         simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
-          Units.val_one, one_pow, one_mul, inr_pow_succ_succ]
-        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, fst_three, snd_three] <;> ring)
+          one_pow, one_mul, inr_pow_succ_succ]
+        ext <;> simp [DualNumber.snd_mul, fst_two, fst_three, snd_three] <;> ring)
       (by
         rw [WeierstrassCurve.variableChange_a₄]
-        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
+        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
           Units.val_one, one_pow, one_mul, inr_pow_succ_succ]
-        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, fst_three, snd_three] <;> ring)
+        ext <;> simp [DualNumber.snd_mul, snd_two, fst_three, snd_three] <;> ring)
       (by
         rw [WeierstrassCurve.variableChange_a₆]
-        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
+        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
           Units.val_one, one_pow, one_mul, inr_pow_succ_succ]
-        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, fst_three, snd_three] <;> ring)
+        ext <;> simp [fst_two, snd_two, fst_three, snd_three] <;> ring)
 
   have Rt : c 0 * 0 + c 1 * 0 + c 2 * 2 + c 3 * 0 + c 4 * 0 = 0 :=
     key ⟨1, 0, 0, inr 1⟩ 0 0 2 0 0
       (by
         rw [WeierstrassCurve.variableChange_a₁]
-        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
+        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
           Units.val_one, one_pow, one_mul, inr_pow_succ_succ]
-        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, fst_three, snd_three] <;> ring)
+        ext <;> simp [fst_two, snd_two, fst_three, snd_three] <;> ring)
       (by
         rw [WeierstrassCurve.variableChange_a₂]
-        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
+        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, sub_zero, _root_.zero_add, inv_one,
           Units.val_one, one_pow, one_mul, inr_pow_succ_succ]
-        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, fst_three, snd_three] <;> ring)
+        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, snd_three] <;> ring)
       (by
         rw [WeierstrassCurve.variableChange_a₃]
-        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
+        simp only [Ec_a₁, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
           Units.val_one, one_pow, one_mul, inr_pow_succ_succ]
-        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, fst_three, snd_three] <;> ring)
+        ext <;> simp [DualNumber.snd_mul, fst_two, fst_three, snd_three] <;> ring)
       (by
         rw [WeierstrassCurve.variableChange_a₄]
-        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
+        simp only [Ec_a₁, Ec_a₂, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
           Units.val_one, one_pow, one_mul, inr_pow_succ_succ]
-        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, fst_three, snd_three] <;> ring)
+        ext <;> simp [fst_two, snd_two, fst_three, snd_three] <;> ring)
       (by
         rw [WeierstrassCurve.variableChange_a₆]
-        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
+        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
           Units.val_one, one_pow, one_mul, inr_pow_succ_succ]
-        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, fst_three, snd_three] <;> ring)
+        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, snd_three] <;> ring)
 
   have Rr : c 0 * 0 + c 1 * 3 + c 2 * 0 + c 3 * 0 + c 4 * A = 0 :=
     key ⟨1, inr 1, 0, 0⟩ 0 3 0 0 A
       (by
         rw [WeierstrassCurve.variableChange_a₁]
         simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
-          Units.val_one, one_pow, one_mul, inr_pow_succ_succ]
-        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, fst_three, snd_three] <;> ring)
+          one_pow, one_mul, inr_pow_succ_succ]
+        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, snd_three] <;> ring)
       (by
         rw [WeierstrassCurve.variableChange_a₂]
         simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
-          Units.val_one, one_pow, one_mul, inr_pow_succ_succ]
-        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, fst_three, snd_three] <;> ring)
+          Units.val_one, one_pow, one_mul]
+        ext <;> simp [DualNumber.snd_mul, snd_two, fst_three, snd_three] <;> ring)
       (by
         rw [WeierstrassCurve.variableChange_a₃]
         simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
-          Units.val_one, one_pow, one_mul, inr_pow_succ_succ]
-        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, fst_three, snd_three] <;> ring)
+          one_pow, one_mul, inr_pow_succ_succ]
+        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, snd_three] <;> ring)
       (by
         rw [WeierstrassCurve.variableChange_a₄]
-        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
+        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
           Units.val_one, one_pow, one_mul, inr_pow_succ_succ]
-        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, fst_three, snd_three] <;> ring)
+        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, snd_three] <;> ring)
       (by
         rw [WeierstrassCurve.variableChange_a₆]
-        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
+        simp only [Ec_a₁, Ec_a₂, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, inv_one,
           Units.val_one, one_pow, one_mul, inr_pow_succ_succ]
-        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, fst_three, snd_three] <;> ring)
+        ext <;> simp [DualNumber.snd_mul, fst_two, snd_two, fst_three] <;> ring)
 
   have hmul : ((1 : DualNumber k) - DualNumber.eps) * (1 + DualNumber.eps) = 1 := by
     linear_combination (-1 : DualNumber k) * (DualNumber.eps_mul_eps (R := k))
@@ -314,27 +318,27 @@ theorem snd_hasseInvariant_a₆_ne_zero {k : Type} [Field k] (q : ℕ) [Fact q.P
     key ⟨u, 0, 0, 0⟩ 0 0 0 (4 * A) (6 * B)
       (by
         rw [WeierstrassCurve.variableChange_a₁]
-        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add]
+        simp only [Ec_a₁, Ec_a₂, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add]
         ext <;> simp)
       (by
         rw [WeierstrassCurve.variableChange_a₂]
-        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add,
+        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, sub_zero, _root_.zero_add,
           zero_pow two_ne_zero]
         ext <;> simp)
       (by
         rw [WeierstrassCurve.variableChange_a₃]
-        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add]
+        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, sub_zero, _root_.zero_add]
         ext <;> simp)
       (by
         rw [WeierstrassCurve.variableChange_a₄, show (⟨u, 0, 0, 0⟩ : VariableChange (DualNumber k)).u = u from rfl,
           huinv]
-        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, zero_pow two_ne_zero]
-        ext <;> simp [DualNumber.snd_mul, TrivSqZeroExt.snd_pow, TrivSqZeroExt.fst_pow])
+        simp only [Ec_a₁, Ec_a₃, Ec_a₄, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add, zero_pow two_ne_zero]
+        ext <;> simp [DualNumber.snd_mul, TrivSqZeroExt.snd_pow])
       (by
         rw [WeierstrassCurve.variableChange_a₆, show (⟨u, 0, 0, 0⟩ : VariableChange (DualNumber k)).u = u from rfl,
           huinv]
-        simp only [Ec_a₁, Ec_a₂, Ec_a₃, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add]
-        ext <;> simp [DualNumber.snd_mul, TrivSqZeroExt.snd_pow, TrivSqZeroExt.fst_pow])
+        simp only [Ec_a₁, Ec_a₂, Ec_a₄, Ec_a₆, mul_zero, zero_mul, _root_.add_zero, sub_zero, _root_.zero_add]
+        ext <;> simp [TrivSqZeroExt.snd_pow, TrivSqZeroExt.fst_pow])
 
   obtain ⟨E₁, hE₁, hne⟩ :=
     WeierstrassCurve.exists_map_fstHom_eq_and_snd_hasseInvariant_ne_zero q hq2 k ⟨0, 0, 0, A, B⟩ hH
@@ -388,8 +392,7 @@ theorem c₄_short {R : Type} [CommRing R] (A B : R) :
 
 theorem Δ_short {R : Type} [CommRing R] (A B : R) :
     (⟨0, 0, 0, A, B⟩ : WeierstrassCurve R).Δ = -64 * A ^ 3 - 432 * B ^ 2 := by
-  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈]; ring
+  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]; ring
 
 theorem jOfUnit_sub_of_Δ_eq {W : Type} [CommRing W] (W₀ : WeierstrassCurve W)
     (Wt : WeierstrassCurve (PowerSeries W)) (hΔ₀ : IsUnit W₀.Δ) (hΔ : IsUnit Wt.Δ)
@@ -430,7 +433,7 @@ theorem jOfUnit_shortFamily_sub
   have hΔ : IsUnit (⟨0, 0, 0, PowerSeries.C A, PowerSeries.C B + PowerSeries.X⟩ :
       WeierstrassCurve (PowerSeries W)).Δ := by
     rw [PowerSeries.isUnit_iff_constantCoeff, hΔt]
-    simpa [PowerSeries.constantCoeff_C, PowerSeries.constantCoeff_X] using hΔ₀
+    simpa [PowerSeries.constantCoeff_X] using hΔ₀
 
   have h2' : IsUnit (2 : PowerSeries W) := by
     have h := h2.map (PowerSeries.C (R := W))
@@ -448,7 +451,7 @@ theorem jOfUnit_shortFamily_sub
   have hlin : IsUnit (2 * PowerSeries.C B + PowerSeries.X : PowerSeries W) := by
     rw [PowerSeries.isUnit_iff_constantCoeff]
     first
-      | simpa [PowerSeries.constantCoeff_C, PowerSeries.constantCoeff_X, map_ofNat] using h2.mul hB
+      | simpa [PowerSeries.constantCoeff_X, map_ofNat] using h2.mul hB
       | (simp [PowerSeries.constantCoeff_C, PowerSeries.constantCoeff_X]; rw [map_ofNat]; exact h2.mul hB)
   exact ⟨hΔ, _, ((hc3.mul (Units.isUnit _)).mul ((Units.isUnit _).map _)).mul (h432.mul hlin),
     jOfUnit_sub_of_Δ_eq _ _ hΔ₀ hΔ hct _ hΔt⟩
@@ -535,7 +538,7 @@ theorem solution
   have h2u : IsUnit (2 : W₀) := hunit 2 (by rw [map_ofNat]; exact h2k)
   have h3u : IsUnit (3 : W₀) := hunit 3 (by rw [map_ofNat]; exact h3k)
   have hmap0 : (⟨0, 0, 0, At, Bt⟩ : WeierstrassCurve W₀).map res₀ = ⟨0, 0, 0, A, B⟩ := by
-    ext <;> simp [WeierstrassCurve.map, hAt, hBt]
+    ext <;> simp [hAt, hBt]
   have hΔ0 : IsUnit (⟨0, 0, 0, At, Bt⟩ : WeierstrassCurve W₀).Δ := hunit _ (by
     rw [← WeierstrassCurve.map_Δ, hmap0]; exact hΔs.ne_zero)
 
@@ -543,23 +546,23 @@ theorem solution
 
   have h𝓔₀ : (⟨0, 0, 0, PowerSeries.C At, PowerSeries.C Bt + PowerSeries.X⟩ : WeierstrassCurve (PowerSeries W₀)).map
       (res₀.comp (PowerSeries.constantCoeff : PowerSeries W₀ →+* W₀)) = C₀ • E₀ := by
-    rw [hEs]; ext <;> simp [WeierstrassCurve.map, hAt, hBt]
+    rw [hEs]; ext <;> simp [hAt, hBt]
 
   haveI : CharP (PowerSeries k) q := charP_of_injective_ringHom PowerSeries.C_injective q
   have hfam : (⟨0, 0, 0, PowerSeries.C At, PowerSeries.C Bt + PowerSeries.X⟩ : WeierstrassCurve (PowerSeries W₀)).map
       (PowerSeries.map res₀) =
       (⟨0, 0, 0, PowerSeries.C A, PowerSeries.C B + PowerSeries.X⟩ : WeierstrassCurve (PowerSeries k)) := by
-    ext <;> simp [WeierstrassCurve.map, hAt, hBt]
+    ext <;> simp [hAt, hBt]
   have htr : (⟨0, 0, 0, PowerSeries.C A, PowerSeries.C B + PowerSeries.X⟩ : WeierstrassCurve (PowerSeries k)).map
       (AGenAux.trunc (RingHom.id k)) =
       ⟨0, 0, 0, TrivSqZeroExt.inl A, TrivSqZeroExt.inl B + TrivSqZeroExt.inr 1⟩ := by
-    ext <;> simp [WeierstrassCurve.map, AGenAux.trunc_C, AGenAux.trunc_X]
+    ext <;> simp [AGenAux.trunc_C, AGenAux.trunc_X]
   have hHtr := AGenAux.hasseInvariant_map (AGenAux.trunc (RingHom.id k)) q
     (⟨0, 0, 0, PowerSeries.C A, PowerSeries.C B + PowerSeries.X⟩ : WeierstrassCurve (PowerSeries k))
   rw [htr] at hHtr
   have hred : (⟨0, 0, 0, TrivSqZeroExt.inl A, TrivSqZeroExt.inl B + TrivSqZeroExt.inr 1⟩ :
       WeierstrassCurve (DualNumber k)).map (TrivSqZeroExt.fstHom k k k).toRingHom = ⟨0, 0, 0, A, B⟩ := by
-    ext <;> simp [WeierstrassCurve.map]
+    ext <;> simp
   have hfst := AGenAux.hasseInvariant_map (TrivSqZeroExt.fstHom k k k).toRingHom q
     (⟨0, 0, 0, TrivSqZeroExt.inl A, TrivSqZeroExt.inl B + TrivSqZeroExt.inr 1⟩ : WeierstrassCurve (DualNumber k))
   rw [hred, hHs] at hfst

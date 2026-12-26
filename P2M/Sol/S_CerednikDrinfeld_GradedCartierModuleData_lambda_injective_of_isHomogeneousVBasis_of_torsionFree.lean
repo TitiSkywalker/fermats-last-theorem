@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_GradedCartierModuleData_lambda_injective_of_isHomogeneousVBasis_of_torsionFree
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem solution
       obtain rfl : i = 0 := by omega
       have := (WittVector.constantCoeff (p := p) (R := B)).map_sub w
         (WittVector.teichmuller p (w.coeff 0))
-      simpa [WittVector.teichmuller_coeff_zero] using this
+      simpa using this
     have h1 := WittVector.eq_iterate_verschiebung h0
     refine ⟨(w - WittVector.teichmuller p (w.coeff 0)).shift 1, ?_⟩
     simp only [Function.iterate_one] at h1
@@ -65,7 +71,7 @@ theorem solution
       intro i
       apply hB
       have := congrArg (fun q : (Fin 2 → B) × D.M => q.1 i) (e1.trans e2.symm)
-      simpa using this
+      exact this
     refine ⟨y, ?_⟩
     rw [hcy]
     simp [hc0]

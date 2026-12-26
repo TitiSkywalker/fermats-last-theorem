@@ -1,8 +1,11 @@
-import Definitions.Def_ModularCurve_SpecializationMap
-import Theorems.Thm_ModularCurve_CharPModel_chart_dichotomy_jBar
-import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Theorems.Thm_ModularCurve_CharPModel_chart_dichotomy_jBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_spPlace_d0_j_pole
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularCurve.coe_cuspidalDivisor₀ ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -41,7 +44,7 @@ private theorem _root_.AlgebraicCurve.Place.algebraMap_mem_nonunits_iff (a : K) 
     · exact (map_eq_zero _).mp h0
     · exact absurd (by simpa using w.algebraMap_mem a⁻¹) hinv
   · rintro rfl
-    simp [ZeroMemClass.zero_mem]
+    simp
 
 p2m_export "AlgebraicCurve.Place" "algebraMap_mem_nonunits_iff"
 
@@ -102,7 +105,7 @@ private theorem hasValueAt_of_ord_pos {f : F} {a : K} (h : 0 < w.ord (f - algebr
   exact (w.hasValueAt_iff_ord_pos hne).mpr h
 
 private theorem _root_.AlgebraicCurve.Place.hasValueAt_algebraMap (a : K) : w.HasValueAt (algebraMap K F a) a := by
-  simp [HasValueAt, ZeroMemClass.zero_mem]
+  simp [HasValueAt]
 
 p2m_export "AlgebraicCurve.Place" "hasValueAt_algebraMap"
 
@@ -182,7 +185,7 @@ private theorem _root_.AlgebraicCurve.Place.HasValueAt.inv {f : F} {a : K} (hf :
     ha (hf.unique ((w.hasValueAt_zero_iff f).mpr hfn))
   have hfinv : f⁻¹ ∈ w.toValuationSubring := by
     by_contra hne
-    exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (by simpa using hne)))
+    exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (hne)))
   have hprod : (f - algebraMap K F a) * (f⁻¹ * algebraMap K F a⁻¹)
       ∈ w.toValuationSubring.nonunits :=
     w.mul_mem_nonunits hf (mul_mem hfinv (w.algebraMap_mem _))
@@ -331,7 +334,7 @@ theorem solution (N : ℕ) [NeZero N]
             ((ModularCurve.CharPModel.jBar N : laurentBaseChange (AlgebraicClosure ℚ)
               (modularFunctionFieldFull N))⁻¹) (a : AlgebraicClosure ℚ) := ha
         have := hv.inv hane
-        simpa [inv_inv] using this
+        simpa using this
       have hne := jBar_sub_const_ne N ((a : AlgebraicClosure ℚ))⁻¹
       have hpos := (w.mem_nonunits_iff_ord_pos hne).mp hval
       exact absurd hpos (not_lt.mpr (hpole ⟨_, hinv_mem⟩))

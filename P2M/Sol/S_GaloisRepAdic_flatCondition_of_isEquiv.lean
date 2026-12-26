@@ -1,8 +1,13 @@
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRepAdic_isFlatAt_of_isEquiv
-import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_isEquiv
-import Theorems.Thm_GaloisRepAdic_isUnramifiedAt_of_isEquiv
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRepAdic_isFlatAt_of_isEquiv
+public import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_isEquiv
+public import Theorems.Thm_GaloisRepAdic_isUnramifiedAt_of_isEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_flatCondition_of_isEquiv
 
 theorem solution

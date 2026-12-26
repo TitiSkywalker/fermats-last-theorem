@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_ComplexIwasawa
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib.Topology.Compactness.Compact
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_ComplexIwasawa_exists_forall_integrable_integral_rpow_neg_radC_le_of_isCompact
+module
+public import Definitions.Def_AutomorphicForm_ComplexIwasawa
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_ComplexIwasawa_exists_forall_integrable_integral_rpow_neg_radC_le_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,13 @@
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Theorems.Thm_Representation_exists_isGalois_level_forall_apply_eq_self
-import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
-import P2M.Util
+module
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Theorems.Thm_Representation_exists_isGalois_level_forall_apply_eq_self
+public import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_exists_padicLevel_fixingSubgroup_le_of_smooth
 
 set_option autoImplicit false

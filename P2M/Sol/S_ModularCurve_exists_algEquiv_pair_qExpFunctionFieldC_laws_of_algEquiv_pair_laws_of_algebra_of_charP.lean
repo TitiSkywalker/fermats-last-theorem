@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algEquiv_pair_qExpFunctionFieldC_laws_of_algEquiv_pair_laws_of_algebra_of_charP
 
 set_option autoImplicit false
@@ -193,8 +198,7 @@ noncomputable def gW : ↥(Algebra.adjoin K (ι κ K '' S)) →ₐ[K] LaurentSer
   ((ψ κ K S W).comp ((eμ κ K S).symm : ↥(μ κ K S).range →ₐ[K] K ⊗[κ] ↥(Eκ κ S))).comp
     (Subalgebra.inclusion (adjoin_le_range κ K S))
 
-theorem gW_injective : Function.Injective (gW κ K S W) := by
-  exact ((ψ_injective κ K S W).comp (eμ κ K S).symm.injective).comp (Subalgebra.inclusion_injective (adjoin_le_range κ K S))
+theorem gW_injective : Function.Injective (gW κ K S W) := ((ψ_injective κ K S W).comp (eμ κ K S).symm.injective).comp (Subalgebra.inclusion_injective (adjoin_le_range κ K S))
 
 theorem gW_gen {s : LaurentSeries κ} (hs : s ∈ S) :
     gW κ K S W ⟨ι κ K s, Algebra.subset_adjoin ⟨s, hs, rfl⟩⟩ =

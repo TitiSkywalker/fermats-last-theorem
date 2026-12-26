@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_bijective_rTensor_residueField_appLE_of_isIso_pullbackMap_fromSpecResidueField
 
 set_option autoImplicit false
@@ -112,7 +118,7 @@ theorem solution
         pullbackSpecIso_inv_snd, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
       congr 3
       ext k
-      simp [hT, Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.map_tmul]
+      simp [hT, Algebra.TensorProduct.includeRight_apply]
   have hSpecT : IsIso (Spec.map (CommRingCat.ofHom T.toRingHom)) := by
     have : Spec.map (CommRingCat.ofHom T.toRingHom) =
         (pullbackSpecIso Γ(Y, W) Γ(Z, h ⁻¹ᵁ U) (Y.residueField y)).inv ≫ g ≫
@@ -124,8 +130,7 @@ theorem solution
     haveI : IsIso (Scheme.Spec.map (CommRingCat.ofHom T.toRingHom).op) := hSpecT
     haveI := Spec.fullyFaithful.isIso_of_isIso_map (CommRingCat.ofHom T.toRingHom).op
     exact isIso_unop (CommRingCat.ofHom T.toRingHom).op
-  have hTbij : Function.Bijective T.toRingHom := by
-    simpa using ConcreteCategory.bijective_of_isIso (CommRingCat.ofHom T.toRingHom)
+  have hTbij : Function.Bijective T.toRingHom := ConcreteCategory.bijective_of_isIso (CommRingCat.ofHom T.toRingHom)
   have hfun : ⇑(ψ.toLinearMap.rTensor (Y.residueField y)) = ⇑T := by
     funext x
     induction x using TensorProduct.induction_on with

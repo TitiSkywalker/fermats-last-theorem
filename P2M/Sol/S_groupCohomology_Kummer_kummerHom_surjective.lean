@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_Kummer
-import Theorems.Thm_groupCohomology_Kummer_exists_kummerClass_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_Kummer
+public import Theorems.Thm_groupCohomology_Kummer_exists_kummerClass_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_Kummer_kummerHom_surjective
 
 set_option autoImplicit false

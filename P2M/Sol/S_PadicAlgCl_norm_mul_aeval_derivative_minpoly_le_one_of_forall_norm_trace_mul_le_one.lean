@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicAlgCl_norm_mul_aeval_derivative_minpoly_le_one_of_forall_norm_trace_mul_le_one
 
 set_option autoImplicit false

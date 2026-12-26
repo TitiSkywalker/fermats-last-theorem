@@ -1,31 +1,28 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import Definitions.Def_TwoChartCech_GluedLines
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_SheafOfModules_Monoidal
-import Theorems.Thm_AlgebraicGeometry_TwoGluedProjectiveLines_exists_linearEquiv_sectionsOf_gluedLinesSections_and_eulerChar_pullback_of_isAlgClosed
-import Theorems.Thm_TwoChartCech_finrank_H0_sub_finrank_H1_gluedLinesSections
-import Theorems.Thm_TwoChartCech_finrank_H0_gluedLinesSections_zero_zero_le_one
-import Theorems.Thm_AlgebraicCurve_CurveModel_finrank_H1_sectionsOf_unit_eq_zero_and_finrank_H0_eq_one_of_ratFunc
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_comap_zeroSchemeIdeal
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_zeroSchemeIdeal_of_eulerChar_eq
-import Theorems.Thm_AlgebraicGeometry_GeometricallyIrreducible_of_irreducibleSpace_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_of_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_genericPoint_notMem_support_zeroSchemeIdeal
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_ideal_zeroSchemeIdeal_eq_span_of_app_eq_smul
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_H0
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_eq_zero_of_pullback_map_eq_zero_of_isReduced
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_zeroSchemeIdeal_and_supportedIn_of_support_subset_of_isOpenImmersion
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_card_le_of_subset_support
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+public import Definitions.Def_TwoChartCech_GluedLines
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedProjectiveLines_exists_linearEquiv_sectionsOf_gluedLinesSections_and_eulerChar_pullback_of_isAlgClosed
+public import Theorems.Thm_TwoChartCech_finrank_H0_sub_finrank_H1_gluedLinesSections
+public import Theorems.Thm_TwoChartCech_finrank_H0_gluedLinesSections_zero_zero_le_one
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_comap_zeroSchemeIdeal
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_ideal_zeroSchemeIdeal_eq_span_of_app_eq_smul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_eq_zero_of_pullback_map_eq_zero_of_isReduced
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_zeroSchemeIdeal_and_supportedIn_of_support_subset_of_isOpenImmersion
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_card_le_of_subset_support
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_relEffCartierDiv_I_eq_zeroSchemeIdeal_and_supportedIn_of_ne_zero_of_pos
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion
 attribute [-instance] instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulNat AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instZero AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal
@@ -53,8 +50,7 @@ namespace M16G1
 variable {X : Scheme.{u}} {M : X.Modules}
 
 theorem app_map {N : X.Modules} (φ : M ⟶ N) {U V : X.Opens} (i : V ⟶ U) (x : Γ(M, U)) :
-    φ.app V (M.presheaf.map i.op x) = N.presheaf.map i.op (φ.app U x) := by
-  simpa using ConcreteCategory.congr_hom (φ.mapPresheaf.naturality i.op) x
+    φ.app V (M.presheaf.map i.op x) = N.presheaf.map i.op (φ.app U x) := ConcreteCategory.congr_hom (φ.mapPresheaf.naturality i.op) x
 
 theorem map_toUnitSection_one {U V : X.Opens} (i : V ⟶ U) :
     (𝟙_ X.Modules).presheaf.map i.op (Scheme.Modules.toUnitSection U 1) = Scheme.Modules.toUnitSection V 1 := by
@@ -114,7 +110,7 @@ theorem eq_zero_or_support_zeroSchemeIdeal_eq_empty {Y : Scheme.{u}} {N : Y.Modu
   set Ω : Γ(N, ⊤) := e.inv.app ⊤ (Scheme.Modules.toUnitSection ⊤ 1) with hΩdef
   have hΩ : Scheme.Modules.IsFrameOn Ω (⊤ : Y.Opens) := by
     have := isFrameOn_app_of_iso e.symm (U := ⊤) (Scheme.Modules.isFrameOn_unitSection (U := (⊤ : Y.Opens)) (⊤ : Y.Opens))
-    simp [unitSection_eq_toUnitSection] at this
+    simp at this
     exact this
   set f : Γ(Y, ⊤) := Scheme.Modules.ofUnitSection ⊤ (e.hom.app ⊤ (τ.app ⊤ (Scheme.Modules.toUnitSection ⊤ 1))) with hfdef
   have hτ : τ.app ⊤ (Scheme.Modules.toUnitSection ⊤ 1) = f • Ω := by
@@ -222,8 +218,8 @@ theorem finrank_H0_eq_and_finrank_H1_eq_of_equiv {k : Type u} [Field k]
           apply e₀₁.injective; rw [hd, LinearEquiv.apply_symm_apply, hp, map_zero]⟩
         map_add' := fun p q => by ext <;> simp
         map_smul' := fun c p => by ext <;> simp
-        left_inv := fun p => by ext <;> simp [LinearEquiv.prodCongr_symm, LinearEquiv.prodCongr_apply]
-        right_inv := fun p => by ext <;> simp [LinearEquiv.prodCongr_symm, LinearEquiv.prodCongr_apply] }
+        left_inv := fun p => by ext <;> simp [LinearEquiv.prodCongr_symm]
+        right_inv := fun p => by ext <;> simp [LinearEquiv.prodCongr_apply] }
     exact f.finrank_eq
   ·
     have hrange : (LinearMap.range S.cechDiff).map (e₀₁ : S.M01 →ₗ[k] S'.M01) = LinearMap.range S'.cechDiff := by
@@ -277,10 +273,10 @@ theorem support_zeroSchemeIdeal_zero {X : Scheme.{u}} (N : X.Modules) :
     intro U
     rw [Scheme.Modules.coeffIdeal, Ideal.span_le]
     rintro _ ⟨φ, rfl⟩
-    simp only [SetLike.mem_coe, Scheme.IdealSheafData.ideal_bot, Ideal.mem_bot]
+    simp only [Scheme.IdealSheafData.ideal_bot, Ideal.mem_bot]
     have hz : ∀ (V : X.Opens) (m : Γ(𝟙_ X.Modules, V)), (0 : 𝟙_ X.Modules ⟶ N).app V m = 0 := fun V m => by
       rw [Scheme.Modules.Hom.zero_app]; rfl
-    simp only [Scheme.Modules.coeff, Scheme.Modules.restrictSection, hz]
+    simp only [Scheme.Modules.coeff, hz]
     show (U.1.topIso.hom (Scheme.Modules.ofUnitSection ⊤ (φ.app ⊤ 0))) ∈ ((⊥ : X.IdealSheafData).ideal U)
     rw [map_zero]
     show U.1.topIso.hom 0 ∈ _
@@ -302,7 +298,7 @@ theorem step3 {k : Type u} [Field k] [IsAlgClosed k] (M₁ : AlgebraicCurve.Curv
   haveI : IsIso π := inferInstance
   let φ : Y' ≅ M₁.C := asIso π
   have hφ : φ.hom ≫ M₁.toBase = pullback.snd M₁.toBase (𝟙 _) := by
-    simp only [φ, asIso_hom, π]; rw [pullback.condition, Category.comp_id]
+    simp only [φ, asIso_hom]; rw [pullback.condition, Category.comp_id]
   let N' : Y'.Modules := (Scheme.Modules.pullback π).obj N
   have hN' : Scheme.Modules.IsInvertible N' := hN.pullback π
   let τ' : 𝟙_ Y'.Modules ⟶ N' := Scheme.Modules.pullbackSection π τ
@@ -347,7 +343,7 @@ theorem step3 {k : Type u} [Field k] [IsAlgClosed k] (M₁ : AlgebraicCurve.Curv
     show π.base (φ.inv.base (p i)) ∈ ((Scheme.Modules.zeroSchemeIdeal τ).support : Set M₁.C)
     rw [hπφ]; exact hpz i
   have hinj : Function.Injective fun i => φ.inv.base (p i) :=
-    fun i j h => hp (φ.inv.homeomorph.injective h |> fun h' => by simpa using h')
+    fun i j h => hp (φ.inv.homeomorph.injective h |> fun h' => h')
   have hcard := RelEffCartierDiv.card_le_of_subset_support D (Finset.univ.image fun i => φ.inv.base (p i))
     (by simpa using fun i => hmem i)
   rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, Fintype.card_fin] at hcard

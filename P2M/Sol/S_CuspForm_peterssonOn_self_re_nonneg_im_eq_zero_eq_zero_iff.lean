@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CuspForm_PeterssonOn
-import Definitions.Def_AutomorphicForm_FundamentalDomainVolume
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_PeterssonOn
+public import Definitions.Def_AutomorphicForm_FundamentalDomainVolume
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_peterssonOn_self_re_nonneg_im_eq_zero_eq_zero_iff
 
 set_option autoImplicit false
@@ -183,7 +189,7 @@ theorem eq_zero_of_peterssonOn_self_eq_zero (f : CuspForm Γᴳᴸ k) (h : CuspF
   intro y
   have := hzero y.im_pos
   simp only [hF, Function.comp_apply, ofComplex_apply, Pi.zero_apply] at this
-  simpa using this
+  exact this
 
 theorem peterssonOn_self_eq_zero_iff (f : CuspForm Γᴳᴸ k) : CuspForm.peterssonOn Γ k f f = 0 ↔ f = 0 := by
   constructor

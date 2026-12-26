@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsAlgClosed_exists_algEquiv_apply_eq_add_algebraMap_of_transcendental
 
 open MvPolynomial
@@ -17,7 +23,7 @@ noncomputable def shift (c : ι → K) : MvPolynomial ι K →ₐ[K] MvPolynomia
 theorem shift_comp_shift_neg (c : ι → K) : (shift c).comp (shift (-c)) = AlgHom.id K _ := by
   apply MvPolynomial.algHom_ext
   intro i
-  simp [shift, add_assoc]
+  simp [add_assoc]
 
 theorem shift_neg_comp_shift (c : ι → K) : (shift (-c)).comp (shift c) = AlgHom.id K _ := by
   simpa using shift_comp_shift_neg (-c)
@@ -29,7 +35,7 @@ noncomputable def shiftEquiv (c : ι → K) : MvPolynomial ι K ≃ₐ[K] MvPoly
   simp [shiftEquiv]
 
 @[scoped simp] theorem shiftEquiv_C (c : ι → K) (k : K) : shiftEquiv c (C k) = C k := by
-  simp [shiftEquiv, shift]
+  simp [shiftEquiv]
 
 end TranslateTranscendental
 p2m_reactivate "P2MW.S_IsAlgClosed_exists_algEquiv_apply_eq_add_algebraMap_of_transcendental.TranslateTranscendental"

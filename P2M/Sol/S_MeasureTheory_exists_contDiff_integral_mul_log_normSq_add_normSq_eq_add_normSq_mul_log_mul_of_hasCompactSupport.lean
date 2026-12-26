@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_exists_contDiff_iteratedFDeriv_eq_iteratedFDerivWithin_halfSpace
-import Theorems.Thm_MeasureTheory_contDiff_comp_abs_of_contDiffOn_halfSpace_of_iteratedFDerivWithin_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_exists_contDiff_iteratedFDeriv_eq_iteratedFDerivWithin_halfSpace
+public import Theorems.Thm_MeasureTheory_contDiff_comp_abs_of_contDiffOn_halfSpace_of_iteratedFDerivWithin_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_contDiff_integral_mul_log_normSq_add_normSq_eq_add_normSq_mul_log_mul_of_hasCompactSupport
 
 set_option autoImplicit false
@@ -197,7 +202,7 @@ theorem dρ_eq_smul_hq {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F] [
     have hF := ((h1.differentiable (by simp)) (e, u)).hasFDerivAt
     have hc : HasDerivAt (fun u : ℝ => ((e, u) : E × ℝ)) ((0 : E), (1 : ℝ)) u := by
       have := (hasFDerivAt_prodMk_right (𝕜 := ℝ) e u).hasDerivAt (x := u)
-      simpa using this
+      exact this
     exact hF.comp_hasDerivAt u hc
   have hFTC : ∫ u in (0 : ℝ)..ρ, dρ (dρ f) (e, u) = dρ f (e, ρ) - dρ f (e, 0) :=
     intervalIntegral.integral_eq_sub_of_hasDerivAt (fun u _ => hderiv u)
@@ -252,8 +257,7 @@ theorem hasFDerivAt_comp_sqrt {F : Type u} [NormedAddCommGroup F] [NormedSpace �
   have hspos : 0 < √s := Real.sqrt_pos.2 hp
   simp only [ContinuousLinearMap.coe_comp', Function.comp_apply, ContinuousLinearMap.prod_apply,
     ContinuousLinearMap.coe_fst', ContinuousLinearMap.smulRight_apply,
-    ContinuousLinearMap.coe_snd', ContinuousLinearMap.one_apply, smul_eq_mul, Dsqrt, dX,
-    ContinuousLinearMap.add_apply, ContinuousLinearMap.inl_apply]
+    ContinuousLinearMap.coe_snd', ContinuousLinearMap.one_apply, smul_eq_mul, Dsqrt, ContinuousLinearMap.add_apply, ContinuousLinearMap.inl_apply]
   rw [hsplit, map_add, map_smul, hρ, smul_smul]
   congr 1
   rw [show τ * (1 / (2 * √s)) * √s = τ * (1 / 2) by field_simp]

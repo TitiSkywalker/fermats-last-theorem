@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_TwistedNormClasses
-import Theorems.Thm_AutomorphicForm_exists_finset_forall_eq_and_forall_exists_of_isRegularSemisimple
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_TwistedNormClasses
+public import Theorems.Thm_AutomorphicForm_exists_finset_forall_eq_and_forall_exists_of_isRegularSemisimple
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_finset_forall_eq_and_forall_exists_of_isRegularSemisimple_normString
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ private theorem exists_eq_smul_one_add_smul_of_commute (g m : Matrix (Fin 2) (Fi
     (↑u⁻¹ : R) * ((g 0 0 - g 1 1) * (m 0 0 - m 1 1) + 2 * (g 0 1 * m 1 0 + g 1 0 * m 0 1)), ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;> simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul,
-    Fin.zero_eta, Fin.mk_one, Fin.isValue, if_true, if_false, mul_one, mul_zero, zero_add, one_ne_zero,
+    Fin.zero_eta, Fin.mk_one, if_true, if_false, mul_one, mul_zero, zero_add, one_ne_zero,
     zero_ne_one]
   · ring
   · linear_combination (-(m 0 1)) * hinv + (-((↑u⁻¹ : R) * (g 0 0 - g 1 1))) * h01 + (2 * (↑u⁻¹ : R) * g 0 1) * h00
@@ -84,7 +89,7 @@ variable {K L : Type} [Field K] [Field L] [Algebra K L] {A : Type} [CommRing A] 
 
 private theorem sigmaTensor_tmul (σ : L ≃ₐ[K] L) (ℓ : L) (a : A) :
     AutomorphicForm.sigmaTensor K L A σ (ℓ ⊗ₜ[K] a) = σ ℓ ⊗ₜ[K] a := by
-  simp [AutomorphicForm.sigmaTensor, Algebra.TensorProduct.map_tmul]
+  simp [AutomorphicForm.sigmaTensor]
 
 private theorem sigmaTensor_mul_apply (σ σ' : L ≃ₐ[K] L) (z : L ⊗[K] A) :
     AutomorphicForm.sigmaTensor K L A (σ * σ') z =
@@ -173,7 +178,7 @@ private theorem continuous_sigmaTensor : Continuous (sigmaTensor K L (v.adicComp
     | zero => simp only [map_zero]
     | tmul ℓ a =>
       rw [sigmaTensor_tmul]
-      simp [TensorProduct.RightActions.LinearMap.baseChange, LinearMap.baseChange_tmul]
+      simp [TensorProduct.RightActions.LinearMap.baseChange]
     | add z₁ z₂ h₁ h₂ => simp only [map_add, h₁, h₂]
   rw [h]
   exact IsModuleTopology.continuous_of_linearMap _
@@ -560,10 +565,10 @@ private theorem exists_mem_semiLocalIntegralSet_coe_eq
     intro i j
     rw [Matrix.adjugate_fin_two]
     fin_cases i <;> fin_cases j
-    · simpa using hO 1 1
-    · simpa using neg_mem_semiLocalIntegers K L v (hO 0 1)
-    · simpa using neg_mem_semiLocalIntegers K L v (hO 1 0)
-    · simpa using hO 0 0
+    · exact hO 1 1
+    · exact neg_mem_semiLocalIntegers K L v (hO 0 1)
+    · exact neg_mem_semiLocalIntegers K L v (hO 1 0)
+    · exact hO 0 0
   refine ⟨hmU.unit, ⟨fun i j => ?_, fun i j => ?_⟩, hmU.unit_spec⟩
   · rw [hmU.unit_spec]
     exact hO i j

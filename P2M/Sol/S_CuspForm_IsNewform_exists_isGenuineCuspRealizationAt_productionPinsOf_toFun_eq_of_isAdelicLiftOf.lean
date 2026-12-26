@@ -1,12 +1,17 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_isIsotypicCuspFormAt_one_of_isAdelicLiftOf
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_isBoundedGenuineFn_productionPinsGeneral_stdAddChar
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_isIsotypicCuspFormAt_one_of_isAdelicLiftOf
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_isBoundedGenuineFn_productionPinsGeneral_stdAddChar
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_exists_isGenuineCuspRealizationAt_productionPinsOf_toFun_eq_of_isAdelicLiftOf
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
@@ -31,7 +36,7 @@ private theorem memLp_two_restrict_iUnion_of_continuous_of_bound
   have hmeas : MeasurableSet (⋃ x ∈ T, (· * x) '' centreCutSiegelSet ℚ c u d₁ d₂) := by
     refine Finset.measurableSet_biUnion T fun x _ => ?_
     have himg : (· * x) '' centreCutSiegelSet ℚ c u d₁ d₂ = (· * x⁻¹) ⁻¹' centreCutSiegelSet ℚ c u d₁ d₂ := by
-      ext g; simp [Set.mem_preimage]
+      ext g; simp
     rw [himg]
     exact measurable_mul_const x⁻¹ (measurableSet_centreCutSiegelSet c u d₁ d₂)
   have hfin : adelicGLHaar (Fin 2) (𝓞 ℚ) ℚ (⋃ x ∈ T, (· * x) '' centreCutSiegelSet ℚ c u d₁ d₂) < ⊤ :=

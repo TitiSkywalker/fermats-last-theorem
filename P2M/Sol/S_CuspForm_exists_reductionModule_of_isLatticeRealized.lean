@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_CuspForm_IntegralLattice
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import Theorems.Thm_CuspForm_mem_intLattice_of_mem_heckeAlgebra
-import Theorems.Thm_CuspForm_mem_intLattice_iff
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_CuspForm_IntegralLattice
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+public import Theorems.Thm_CuspForm_mem_intLattice_of_mem_heckeAlgebra
+public import Theorems.Thm_CuspForm_mem_intLattice_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_reductionModule_of_isLatticeRealized
 
 set_option autoImplicit false
@@ -74,7 +77,7 @@ theorem intQExpansion_zero : intQExpansion (0 : Lat N) = 0 := by
     rw [intQExpansion_cast]
     exact qCoeff_zero' n
   have : PowerSeries.coeff n (intQExpansion (0 : Lat N)) = 0 := by exact_mod_cast h0
-  simpa using this
+  exact this
 
 theorem intQExpansion_add (f g : Lat N) :
     intQExpansion (f + g) = intQExpansion f + intQExpansion g := by
@@ -86,7 +89,7 @@ theorem intQExpansion_add (f g : Lat N) :
     rw [intQExpansion_cast, intQExpansion_cast]
     exact qCoeff_add (f : CuspForm Γ₀(N) 2) (g : CuspForm Γ₀(N) 2) n
   have h' := Int.cast_injective (α := ℂ) h
-  simpa using h'
+  exact h'
 
 theorem intQExpansion_sub (f g : Lat N) :
     intQExpansion (f - g) = intQExpansion f - intQExpansion g := by
@@ -296,7 +299,7 @@ theorem coeff_one_bridgeProduct (a : ℕ → ℤ) :
     PowerSeries.coeff 1 (bridgeProduct a) = a 1 + a 0 * (6 * sigmaChi 1) := by
   rw [bridgeProduct, PowerSeries.coeff_mul, Finset.Nat.antidiagonal_succ, Finset.sum_cons,
     Finset.Nat.antidiagonal_zero, Finset.map_singleton, Finset.sum_singleton]
-  simp [e1Chi3In, e1Chi3, PowerSeries.coeff_mk]
+  simp [e1Chi3In, e1Chi3]
   ring
 
 theorem not_three_dvd_coeff_one_bridgeProduct {a : ℕ → ℤ} (ha : a 1 = 1) :
@@ -372,9 +375,9 @@ theorem heckeSMul_latticeReduction {a : ℕ → ℤ} {f : Lat N}
       - PowerSeries.coeff n (PowerSeries.heckeT ℓ 2 (bridgeProduct a)) := by
     rw [← map_sub, ← map_sub, PowerSeries.coeff_heckeT]
     refine dvd_add ?_ (Dvd.dvd.mul_left ?_ _)
-    · simpa using hf (ℓ * n)
+    · exact hf (ℓ * n)
     · split_ifs
-      · simpa using hf (n / ℓ)
+      · exact hf (n / ℓ)
       · simp
   have hS : (3 : ℤ) ∣ a ℓ * PowerSeries.coeff n (intQExpansion f) - a ℓ * PowerSeries.coeff n (bridgeProduct a) := by
     rw [← mul_sub]

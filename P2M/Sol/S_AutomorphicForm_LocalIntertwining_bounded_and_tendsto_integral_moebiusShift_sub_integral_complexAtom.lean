@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_integral_normSq_det_div_mul_comp_moebius_complex
-import Theorems.Thm_AutomorphicForm_LocalIntertwining_tendsto_integral_normSq_rpow_sub_one_mul_complexAtom_nhdsGT_one_half
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_integral_normSq_det_div_mul_comp_moebius_complex
+public import Theorems.Thm_AutomorphicForm_LocalIntertwining_tendsto_integral_normSq_rpow_sub_one_mul_complexAtom_nhdsGT_one_half
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalIntertwining_bounded_and_tendsto_integral_moebiusShift_sub_integral_complexAtom
 
 set_option autoImplicit false
@@ -75,7 +80,7 @@ theorem normSq_le (c' d' z : ℂ) : ‖c' * z + d'‖ ^ 2 ≤ (‖c'‖ ^ 2 + �
     refine (norm_add_le _ _).trans ?_; rw [norm_mul]
   have h2 : 0 ≤ ‖c'‖ * ‖z‖ + ‖d'‖ := by positivity
   calc ‖c' * z + d'‖ ^ 2 ≤ (‖c'‖ * ‖z‖ + ‖d'‖) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
-    _ ≤ (‖c'‖ ^ 2 + ‖d'‖ ^ 2) * (1 + ‖z‖ ^ 2) := by nlinarith [sq_nonneg (‖c'‖ - ‖d'‖ * ‖z‖)]
+    _ ≤ (‖c'‖ ^ 2 + ‖d'‖ ^ 2) * (1 + ‖z‖ ^ 2) := by linarith [sq_nonneg (‖c'‖ - ‖d'‖ * ‖z‖)]
 
 theorem integrable_weighted (c' d' : ℂ) (a b m : ℕ) (habm : a + b ≤ m) {σ : ℝ} (hσ : 1 / 2 < σ) :
     Integrable fun z : ℂ => ((((‖c' * z + d'‖ ^ 2) ^ (2 * σ - 1) : ℝ)) : ℂ) * atom a b m σ z := by
@@ -202,5 +207,4 @@ theorem solution
         (∫ z : ℂ, (((‖a * d - b * c‖ ^ 2 : ℝ) : ℂ) ^ ((σ : ℂ) + 1 / 2) * ((‖a + z * c‖ ^ 2 : ℝ) : ℂ) ^ (-(2 * (σ : ℂ) + 1)))
             * atom σ ((b + z * d) / (a + z * c)))
           - ∫ z : ℂ, atom σ z)
-      (𝓝[>] (1 / 2 : ℝ)) (𝓝 0) := by
-  exact ARCHW3C.main a b c d _hdet a₀ b₀ m _habm
+      (𝓝[>] (1 / 2 : ℝ)) (𝓝 0) := ARCHW3C.main a b c d _hdet a₀ b₀ m _habm

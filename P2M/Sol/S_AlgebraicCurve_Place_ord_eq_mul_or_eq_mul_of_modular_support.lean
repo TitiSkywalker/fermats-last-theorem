@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_ord_eq_mul_or_eq_mul_of_modular_support
 set_option autoImplicit false
 p2m_open "AlgebraicCurve P2MW.S_AlgebraicCurve_Place_ord_eq_mul_or_eq_mul_of_modular_support.AlgebraicCurve Polynomial WithZero"

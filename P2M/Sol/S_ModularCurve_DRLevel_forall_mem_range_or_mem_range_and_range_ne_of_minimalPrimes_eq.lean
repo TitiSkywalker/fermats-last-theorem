@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRLevel_forall_mem_range_or_mem_range_and_range_ne_of_minimalPrimes_eq
 
 set_option autoImplicit false
@@ -63,11 +68,11 @@ theorem thetaκ_toAlgHom (theta : ↥(chartAlgFin (N₀ * q) q) ≃ₐ[R q] ↥(
     (thetaκ N₀ q κ theta : (κ ⊗[R q] ↥(chartAlgFin (N₀ * q) q)) →ₐ[κ] (κ ⊗[R q] ↥(chartAlgFin (N₀ * q) q))) = Algebra.TensorProduct.map (AlgHom.id κ κ) (theta : ↥(chartAlgFin (N₀ * q) q) →ₐ[R q] ↥(chartAlgFin (N₀ * q) q)) := by
   apply Algebra.TensorProduct.ext'
   intro a b
-  simp [thetaκ, Algebra.TensorProduct.congr]
+  simp [thetaκ]
 
 theorem thetaκ_tmul (theta : ↥(chartAlgFin (N₀ * q) q) ≃ₐ[R q] ↥(chartAlgFin (N₀ * q) q)) (a : κ) (b) :
     thetaκ N₀ q κ theta (a ⊗ₜ b) = a ⊗ₜ theta b := by
-  simp [thetaκ, Algebra.TensorProduct.congr]
+  simp [thetaκ]
 
 theorem chart_fibreMap
     (w : X N₀ q ≅ X N₀ q) (hw : w.hom ≫ toBase N₀ q = toBase N₀ q)
@@ -92,7 +97,7 @@ theorem chart_fibreMap
       simp only [fibreMap, pullback.lift_snd, Category.comp_id]
     rw [Category.assoc, e2, hcsnd, Category.assoc, hcsnd, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
-    exact RingHom.ext fun a => by simp [Algebra.TensorProduct.includeLeftRingHom_apply, thetaκ_tmul]
+    exact RingHom.ext fun a => by simp [thetaκ_tmul]
 
 end Invol
 

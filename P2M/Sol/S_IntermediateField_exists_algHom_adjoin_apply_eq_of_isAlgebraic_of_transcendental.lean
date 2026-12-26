@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_exists_algHom_adjoin_apply_eq_of_isAlgebraic_of_transcendental
 
 set_option autoImplicit false
@@ -187,7 +193,7 @@ theorem main {L L' : Type*} [Field L] [Algebra K L] [Field L'] [Algebra K L']
         IsLocalization.integerNormalization_aeval_eq_zero _ (minpoly E y) (minpoly.aeval E y)⟩
       intro h0
       have hc := congrArg (fun p => Polynomial.coeff p 0) hbq
-      simp only [Polynomial.coeff_map, Polynomial.coeff_smul, h0, map_zero] at hc
+      simp only [Polynomial.coeff_map, Polynomial.coeff_smul, h0] at hc
       rw [Algebra.smul_def] at hc
       exact mul_ne_zero ((map_ne_zero_iff _ (IsFractionRing.injective R₀ E)).mpr (nonZeroDivisors.ne_zero hb))
         hq0 hc.symm

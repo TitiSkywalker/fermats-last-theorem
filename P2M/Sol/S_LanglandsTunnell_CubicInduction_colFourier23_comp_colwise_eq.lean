@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_NumberField_AdicCompletion_map_matrix_mulVec_pi_eq_smul_pi
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_NumberField_AdicCompletion_map_matrix_mulVec_pi_eq_smul_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_colFourier23_comp_colwise_eq
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -50,7 +55,7 @@ theorem rowAct_apply (g : G) (q : F × F) :
 
 theorem vec2_rowAct (g : G) (q : F × F) : vec2 p (rowAct p g q) = Matrix.vecMul (vec2 p q) (g : Mat) := by
   funext j
-  fin_cases j <;> simp [vec2, rowAct, Matrix.vecMul, dotProduct, Fin.sum_univ_two]
+  fin_cases j <;> simp [rowAct, Matrix.vecMul, dotProduct, Fin.sum_univ_two]
 
 theorem continuous_rowAct (g : G) : Continuous (rowAct p g) := by
   refine Continuous.prodMk ?_ ?_
@@ -76,7 +81,7 @@ theorem rowAct_eq_comp (g : G) :
         (MeasurableEquiv.finTwoArrow : (Fin 2 → F) ≃ᵐ F × F).symm := by
   funext q
   simp only [Function.comp_apply, MeasurableEquiv.finTwoArrow_symm_apply, MeasurableEquiv.finTwoArrow_apply,
-    rowAct, rowActMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+    rowAct, rowActMatrix, dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one, Fin.isValue]
   refine Prod.ext ?_ ?_ <;> simp <;> ring
 
@@ -128,13 +133,13 @@ theorem integral_eq_norm_det_mul_integral_comp_rowAct (g : G) (K : F × F → �
     have h : vec2 p (rowAct p g⁻¹ (rowAct p g q)) = vec2 p q := by
       rw [vec2_rowAct, vec2_rowAct, Matrix.vecMul_vecMul, ← Units.val_mul, mul_inv_cancel, Units.val_one,
         Matrix.vecMul_one]
-    exact Prod.ext (by simpa using congr_fun h 0) (by simpa using congr_fun h 1)
+    exact Prod.ext (congr_fun h 0) (congr_fun h 1)
   have hinv2 : ∀ q, rowAct p g (rowAct p g⁻¹ q) = q := by
     intro q
     have h : vec2 p (rowAct p g (rowAct p g⁻¹ q)) = vec2 p q := by
       rw [vec2_rowAct, vec2_rowAct, Matrix.vecMul_vecMul, ← Units.val_mul, inv_mul_cancel, Units.val_one,
         Matrix.vecMul_one]
-    exact Prod.ext (by simpa using congr_fun h 0) (by simpa using congr_fun h 1)
+    exact Prod.ext (congr_fun h 0) (congr_fun h 1)
   let e : F × F ≃ₜ F × F :=
     { toFun := rowAct p g, invFun := rowAct p g⁻¹, left_inv := hinv1, right_inv := hinv2,
       continuous_toFun := continuous_rowAct p g, continuous_invFun := continuous_rowAct p g⁻¹ }
@@ -210,7 +215,7 @@ theorem solution
     by_cases hk : k = j
     · subst hk
       simp only [setCol23_apply, if_true, Fin.sum_univ_two, hB,
-        show ((0 : Fin 2) = 0) = True from by decide, show ((1 : Fin 2) = 0) = False from by decide, if_false]
+        show ((1 : Fin 2) = 0) = False from by decide, if_false]
       fin_cases i
       · simp
       · simp

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Theorems.Thm_AutomorphicForm_GL2Real_orbitalIntegral_eq_splitTransform_div_and_eq_ellipticTransform_div
-import Theorems.Thm_AutomorphicForm_GL2Real_exists_ne_zero_tendsto_ellipticTransform_entrySlice_div_sin_sub_div_nhdsWithin_Ioi
-import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_forall_isOrbitalIntegralOn_slice_of_isRegularSemisimple
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Theorems.Thm_AutomorphicForm_GL2Real_orbitalIntegral_eq_splitTransform_div_and_eq_ellipticTransform_div
+public import Theorems.Thm_AutomorphicForm_GL2Real_exists_ne_zero_tendsto_ellipticTransform_entrySlice_div_sin_sub_div_nhdsWithin_Ioi
+public import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_forall_isOrbitalIntegralOn_slice_of_isRegularSemisimple
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_apply_scalar_eq_zero_of_nhds_forall_isRegularSemisimple_isOrbitalIntegralOn_real_eq_zero
 
 set_option autoImplicit false
@@ -73,12 +78,12 @@ theorem apply_eq_zero_of_notMem (hΦ : Continuous Φ) {E : Ent} (hE : E ∉ Kf f
   set tr : ℝ := E 0 0 + E 1 1 with htr
   have hdet0 : E 0 0 * E 1 1 - E 0 1 * E 1 0 = 0 := by
     rw [Matrix.det_fin_two] at hdet
-    simpa using hdet
+    exact hdet
   have hdetf : ∀ t : ℝ, Matrix.det (Matrix.of (Et t)) = t * (t + tr) := by
     intro t
     rw [Matrix.det_fin_two]
     simp only [Matrix.of_apply, hEt, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-      Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), mul_one, mul_zero, add_zero, htr]
+      Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), mul_one, mul_zero, htr]
     linear_combination hdet0
   set δ : ℝ := if tr = 0 then 1 else |tr| with hδ
   have hδpos : 0 < δ := by
@@ -171,7 +176,7 @@ theorem rotAB_mem (a b : ℝ) (h : a ^ 2 + b ^ 2 = 1) : rotAB a b h ∈ rowIsome
   · rw [rotAB_val, Matrix.det_fin_two_of]
     rw [show a * a - b * -b = 1 by linear_combination h, norm_one]
   · intro x y
-    simp only [rotAB_val, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [rotAB_val, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.empty_val', Real.norm_eq_abs, sq_abs]
     linear_combination (x ^ 2 + y ^ 2) * h
 
@@ -230,22 +235,22 @@ theorem continuous_triU : Continuous triU := by
     rw [this]
     refine continuous_pi fun i => continuous_pi fun j => ?_
     fin_cases i <;> fin_cases j
-    · simpa using c1
+    · exact c1
     · have h__af := c1.mul c3
       simp at h__af ⊢
       exact h__af
-    · simpa using continuous_const
-    · simpa using c2
+    · exact continuous_const
+    · exact c2
   · have : (fun q => (((triU q)⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)) =
         fun q : ℝ × ℝ × ℝ => !![(max q.1 1)⁻¹, -(q.2.2 * (max q.2.1 1)⁻¹); 0, (max q.2.1 1)⁻¹] := rfl
     rw [this]
     refine continuous_pi fun i => continuous_pi fun j => ?_
     fin_cases i <;> fin_cases j
-    · simpa using c1i
+    · exact c1i
     · simp
       exact (c3.mul c2i).neg
-    · simpa using continuous_const
-    · simpa using c2i
+    · exact continuous_const
+    · exact c2i
 
 theorem exists_angle {a b : ℝ} (h : a ^ 2 + b ^ 2 = 1) :
     ∃ θ ∈ Set.Icc (-Real.pi) Real.pi, Real.cos θ = a ∧ Real.sin θ = b := by
@@ -253,7 +258,7 @@ theorem exists_angle {a b : ℝ} (h : a ^ 2 + b ^ 2 = 1) :
   have hz1 : ‖z‖ = 1 := by
     have h2 : ‖z‖ ^ 2 = 1 := by
       rw [Complex.sq_norm, Complex.normSq_mk]
-      nlinarith [h]
+      linarith [h]
     have h0 : 0 ≤ ‖z‖ := norm_nonneg z
     nlinarith [h2, h0]
   have hz0 : z ≠ 0 := by
@@ -280,7 +285,7 @@ theorem ellipticElt_eq (r θ : ℝ) (hr : 0 < r) (cu : ℝˣ) (hcu : (cu : ℝ) 
   refine Units.ext ?_
   rw [Units.val_mul, ellipticElt_val, val_scalar_two, rotGL_val, hcu]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem continuous_ellipticElt (r : ℝ) (hr : 0 < r) : Continuous fun θ => ellipticElt r θ hr := by
   have : (fun θ => ellipticElt r θ hr) =
@@ -350,10 +355,10 @@ theorem nf_pos (g : GL (Fin 2) ℝ) : 0 < nf g := by
   push Not at h
   have ha : (g : Matrix (Fin 2) (Fin 2) ℝ) 1 0 ^ 2 = 0 := by
     unfold nf at h
-    nlinarith [sq_nonneg ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 0), sq_nonneg ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 1)]
+    linarith [sq_nonneg ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 0), sq_nonneg ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 1)]
   have hb : (g : Matrix (Fin 2) (Fin 2) ℝ) 1 1 ^ 2 = 0 := by
     unfold nf at h
-    nlinarith [sq_nonneg ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 0), sq_nonneg ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 1)]
+    linarith [sq_nonneg ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 0), sq_nonneg ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 1)]
   have ha' := pow_eq_zero_iff two_ne_zero |>.1 ha
   have hb' := pow_eq_zero_iff two_ne_zero |>.1 hb
   apply hdet
@@ -427,7 +432,7 @@ theorem openV_nonempty : openV.Nonempty := by
 
 theorem openV_subset_boxS : openV ⊆ boxS := by
   rintro g ⟨⟨⟨hd, hb2⟩, hb1⟩, hx⟩
-  simp only [Set.mem_setOf_eq, Set.mem_preimage] at hd hb2 hb1 hx
+  simp only [Set.mem_setOf_eq] at hd hb2 hb1 hx
 
   set g00 : ℝ := (g : Matrix (Fin 2) (Fin 2) ℝ) 0 0 with hg00
   set g01 : ℝ := (g : Matrix (Fin 2) (Fin 2) ℝ) 0 1 with hg01
@@ -456,23 +461,23 @@ theorem openV_subset_boxS : openV ⊆ boxS := by
   ext i j
   fin_cases i <;> fin_cases j
   ·
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
     rw [← hg00, ha, hb]
     field_simp
     rw [hdeq]
     linear_combination g00 * hBsq
   ·
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
     rw [← hg01, ha, hb]
     field_simp
     rw [hdeq]
     linear_combination g01 * hBsq
   ·
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
     rw [← hg10, hb]
     field_simp
   ·
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
     rw [← hg11, ha]
     field_simp
 
@@ -501,7 +506,7 @@ theorem centralizer_entries {r θ : ℝ} (hr : 0 < r) (hs : Real.sin θ ≠ 0) {
   simp only [Units.val_mul, ellipticElt_val] at hm
   have h00 := congrFun (congrFun hm 0) 0
   have h01 := congrFun (congrFun hm 0) 1
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
+  simp [Matrix.mul_apply] at h00 h01
   have hrs : r * Real.sin θ ≠ 0 := mul_ne_zero hr.ne' hs
   constructor
   · apply mul_left_cancel₀ hrs
@@ -560,7 +565,7 @@ theorem centralizerBox_subset {r θ : ℝ} (hr : 0 < r) (hs : Real.sin θ ≠ 0)
     hcos, hsin, ← hg00, ← hg01]
   simp only [max_eq_left hρ1]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, ha, hb] <;> field_simp
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, ha, hb] <;> field_simp
 
 theorem isCompact_centralizerBox {r θ : ℝ} (hr : 0 < r) (hs : Real.sin θ ≠ 0) :
     IsCompact {t : Subgroup.centralizer ({ellipticElt r θ hr} : Set (GL (Fin 2) ℝ)) |
@@ -593,7 +598,7 @@ theorem triU_mem_centralizer {r θ : ℝ} (hr : 0 < r) :
   have hm : max (6 / 5 : ℝ) 1 = 6 / 5 := max_eq_left (by norm_num)
   simp only [hm]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 theorem centralizerBox_pos {r θ : ℝ} (hr : 0 < r) (hs : Real.sin θ ≠ 0)
     [MeasurableSpace (Subgroup.centralizer ({ellipticElt r θ hr} : Set (GL (Fin 2) ℝ)))]

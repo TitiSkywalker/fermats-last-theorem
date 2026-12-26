@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_PeriodPair_Uniformization
-import Theorems.Thm_PeriodPair_jLattice_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PeriodPair_Uniformization
+public import Theorems.Thm_PeriodPair_jLattice_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PeriodPair_exists_variableChange_smul_weierstrassCurve_eq
 
 set_option autoImplicit false

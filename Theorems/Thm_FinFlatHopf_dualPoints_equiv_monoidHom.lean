@@ -1,9 +1,16 @@
-import Definitions.Def_HopfAlgebra_CartierDual
-import P2M.Util
-import P2M.Sol.S_FinFlatHopf_dualPoints_equiv_monoidHom
+module
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import P2M.Util
+public import P2M.Sol.S_FinFlatHopf_dualPoints_equiv_monoidHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 theorem FinFlatHopf.dualPoints_equiv_monoidHom
     (B : Type) [CommRing B] (H : Type) [CommRing H] [HopfAlgebra B H]

@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_JLConverse
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_Converse_ArchDatumR_exists_norm_zetaEntire_le_mul_pow_mul_exp_and_continuousOn
+module
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_Converse_ArchDatumR_exists_norm_zetaEntire_le_mul_pow_mul_exp_and_continuousOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

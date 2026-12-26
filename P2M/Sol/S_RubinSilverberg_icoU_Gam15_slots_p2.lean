@@ -1,15 +1,20 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RubinSilverberg_icoU_Gam15_slots_p2
 
 p2m_open "RubinSilverberg P2MW.S_RubinSilverberg_icoU_Gam15_slots_p2.RubinSilverberg"
 
 set_option maxRecDepth 20000
 set_option Elab.async false
+set_option Elab.async true
 
 namespace RubinSilverberg
 p2m_open "RubinSilverberg"

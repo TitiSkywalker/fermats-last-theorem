@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ClassFunction_Induced
-import P2M.Util
-import P2M.Sol.S_ClassFunction_exists_one_eq_sum_zsmul_induced_one_of_hyperelementary
+module
+public import Mathlib
+public import Definitions.Def_ClassFunction_Induced
+public import P2M.Util
+public import P2M.Sol.S_ClassFunction_exists_one_eq_sum_zsmul_induced_one_of_hyperelementary
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

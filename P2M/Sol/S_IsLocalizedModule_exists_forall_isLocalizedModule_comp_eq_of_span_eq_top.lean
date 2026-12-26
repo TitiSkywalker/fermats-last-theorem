@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalizedModule_exists_forall_isLocalizedModule_comp_eq_of_span_eq_top
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ theorem solution
   refine ⟨N, inferInstance, inferInstance, π, fun i => ?_, fun i j => ?_⟩
   swap
   · ext n
-    simp only [LinearMap.comp_apply, hπ]
+    simp only [LinearMap.comp_apply]
     exact (hN n).1 n.2 i j
 
   refine ⟨fun s => ?_, fun y => ?_, fun {n n'} h => ?_⟩

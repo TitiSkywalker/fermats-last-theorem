@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_HeckeEis_EichlerIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_HeckeEis_EichlerIntegral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_pairing_binaryForm_linePow
 
 set_option autoImplicit false
@@ -202,7 +208,7 @@ def node (j : Fin (n + 1)) : ℍ := ⟨(j : ℂ) + Complex.I, by simp⟩
 
 theorem node_injective : Function.Injective (fun j : Fin (n + 1) => ((node n j : ℍ) : ℂ)) := by
   intro j j' h
-  simp only [coe_node, add_left_inj, Nat.cast_inj] at h
+  simp only [coe_node, add_left_inj] at h
   exact Fin.ext (by exact_mod_cast h)
 
 def lineSpan : Submodule ℂ ↥(BinaryForm ℂ n) :=

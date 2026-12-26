@@ -1,6 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalIntertwining_integral_one_add_sq_cpow_neg_eq_GammaReal_div
 
 set_option autoImplicit false
@@ -148,13 +153,13 @@ theorem integrable_one_add_sq_rpow_neg {c : ℝ} (hc : 1 / 2 < c) :
     have : IntegrableOn (fun x : ℝ => (1 + (-x) ^ 2) ^ (-c)) (Ioi 1) := by
       simpa [neg_sq] using hright
     have hneg := this.comp_neg
-    simpa [neg_sq, Set.neg_Ioi] using hneg
+    simpa [neg_sq] using hneg
 
   have hunion : IntegrableOn (fun x : ℝ => (1 + x ^ 2) ^ (-c))
       (Iio (-1) ∪ Icc (-1) 1 ∪ Ioi 1) := (hleft.union hmid).union hright
   have hcover : Iio (-1 : ℝ) ∪ Icc (-1) 1 ∪ Ioi 1 = Set.univ := by
     ext x
-    simp only [Set.mem_union, Set.mem_Iio, Set.mem_Icc, Set.mem_Ioi, Set.mem_univ, iff_true]
+    simp only [Set.mem_union, Set.mem_Iio, Set.mem_Icc, Set.mem_univ, iff_true]
     rcases lt_trichotomy x (-1) with h | h | h
     · exact Or.inl (Or.inl h)
     · exact Or.inl (Or.inr ⟨le_of_eq h.symm, by linarith⟩)
@@ -203,7 +208,7 @@ theorem integrable_uncurry_kernel {a : ℂ} (ha : 1 / 2 < a.re) :
       rw [MeasureTheory.integral_congr_ae (hnorm x)]
       have := Real.integral_rpow_mul_exp_neg_mul_Ioi (a := a.re) (r := 1 + x ^ 2)
         ha0 (hpt x)
-      simpa [sub_re, one_re] using this
+      simpa [sub_re] using this
     refine MeasureTheory.Integrable.congr
       ((integrable_one_add_sq_rpow_neg ha).const_mul (Real.Gamma a.re)) ?_
     refine Filter.Eventually.of_forall fun x => ?_
@@ -228,8 +233,7 @@ theorem integral_cpow_neg_one_add_sq {a : ℂ} (ha : 1 / 2 < a.re) :
       = (Complex.Gamma a)⁻¹ * ∫ x : ℝ, ∫ t in Ioi (0 : ℝ),
           ((Real.exp (-((1 + x ^ 2) * t)) : ℝ) : ℂ) * ((t : ℝ) : ℂ) ^ (a - 1) := by
     rw [← MeasureTheory.integral_const_mul]
-    exact MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => by
-      simpa using cpow_neg_eq_gamma_inv_mul_integral ha0 x)
+    exact MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => cpow_neg_eq_gamma_inv_mul_integral ha0 x)
 
   have h2 : ∫ x : ℝ, ∫ t in Ioi (0 : ℝ),
         ((Real.exp (-((1 + x ^ 2) * t)) : ℝ) : ℂ) * ((t : ℝ) : ℂ) ^ (a - 1)
@@ -255,7 +259,7 @@ theorem integral_cpow_neg_one_add_sq {a : ℂ} (ha : 1 / 2 < a.re) :
       push_cast
       ring_nf
     rw [MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall hsplit),
-      MeasureTheory.integral_const_mul, integral_gaussian_complex (by simpa using htC)]
+      MeasureTheory.integral_const_mul, integral_gaussian_complex (htC)]
 
   have h4 : ∫ t in Ioi (0 : ℝ), ((Real.exp (-t) : ℝ) : ℂ) * ((t : ℝ) : ℂ) ^ (a - 1)
         * ((Real.pi : ℂ) / ((t : ℝ) : ℂ)) ^ (1 / 2 : ℂ)

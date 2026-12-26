@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -27,8 +33,7 @@ theorem toConv_includeLeft_comp_antipode_mul_toConv_includeLeft :
         * toConv (Algebra.TensorProduct.includeLeft : A →ₐ[R] A ⊗[R] A).toLinearMap
       = (1 : WithConv (A →ₗ[R] A ⊗[R] A)) := by
   refine WithConv.ext (LinearMap.ext fun a => ?_)
-  simp only [LinearMap.convMul_def, LinearMap.convOne_def, WithConv.ofConv_toConv,
-    LinearMap.comp_apply, Algebra.linearMap_apply]
+  simp only [LinearMap.convMul_def, LinearMap.convOne_def, LinearMap.comp_apply, Algebra.linearMap_apply]
   rw [← (ℛ R a).eq]
   simp only [map_sum, TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.comp_apply,
     AlgHom.toLinearMap_apply, Algebra.TensorProduct.includeLeft_apply,
@@ -41,8 +46,7 @@ theorem toConv_includeRight_comp_antipode_mul_toConv_includeRight :
         * toConv (Algebra.TensorProduct.includeRight : A →ₐ[R] A ⊗[R] A).toLinearMap
       = (1 : WithConv (A →ₗ[R] A ⊗[R] A)) := by
   refine WithConv.ext (LinearMap.ext fun a => ?_)
-  simp only [LinearMap.convMul_def, LinearMap.convOne_def, WithConv.ofConv_toConv,
-    LinearMap.comp_apply, Algebra.linearMap_apply]
+  simp only [LinearMap.convMul_def, LinearMap.convOne_def, LinearMap.comp_apply, Algebra.linearMap_apply]
   rw [← (ℛ R a).eq]
   simp only [map_sum, TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.comp_apply,
     AlgHom.toLinearMap_apply, Algebra.TensorProduct.includeRight_apply,
@@ -445,7 +449,7 @@ theorem ι₃_assoc_rTensor_comulK (z : ↥(hopfKer π) ⊗[R] ↥(hopfKer π)) 
       induction comulK π x with
       | zero => simp
       | add c d hc hd => simp only [TensorProduct.add_tmul, map_add, hc, hd]
-      | tmul c d => simp [LinearEquiv.coe_coe]
+      | tmul c d => simp
 
 noncomputable instance instCoalgebra : Coalgebra R ↥(hopfKer π) where
   comul := comulK π

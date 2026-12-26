@@ -1,26 +1,20 @@
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_twistedBorelKernel_sub_constantTerm_centralScalar_mul_le_inv_adelicHeight_pow
-import Theorems.Thm_AutomorphicForm_WindowedSiegel_exists_forall_apply_one_zero_eq_zero_of_inv_mul_globalPoints_mul_mem
-import Theorems.Thm_AutomorphicForm_archHeight_glArch_sigmaAdelicAct_and_glFin_sigmaAdelicAct_mem_finiteIntegralGL2
-import Theorems.Thm_AutomorphicForm_WindowedSiegel_exists_isCompact_cover_of_archHeight_le
-import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
-import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
-import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_twistedBorelKernel_sub_constantTerm_centralScalar_mul_le_inv_adelicHeight_pow
+public import Theorems.Thm_AutomorphicForm_WindowedSiegel_exists_forall_apply_one_zero_eq_zero_of_inv_mul_globalPoints_mul_mem
+public import Theorems.Thm_AutomorphicForm_archHeight_glArch_sigmaAdelicAct_and_glFin_sigmaAdelicAct_mem_finiteIntegralGL2
+public import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
+public import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
+public import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_norm_lambdaT_twistedAdelicKernel_centralScalar_mul_le_of_subset_centreCutSiegelSet_translates
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero
@@ -55,7 +49,7 @@ theorem continuous_centralScalar :
   have hsc : Continuous (Matrix.scalar (Fin 2) : AdeleRing (𝓞 L) L → Matrix (Fin 2) (Fin 2) _) := by
     refine continuous_matrix fun i j => ?_
     by_cases hij : i = j
-    · subst hij; simpa [Matrix.scalar_apply] using continuous_id'
+    · subst hij; simpa using continuous_id'
     · simpa [Matrix.scalar_apply, hij] using continuous_const
   exact Continuous.units_map _ hsc
 
@@ -171,7 +165,7 @@ theorem ideleNorm_unitsMap_act (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L)
     rw [hmap]
     congr 1
     ext a
-    simp only [Set.mem_preimage, Set.mem_image]
+    simp only [Set.mem_preimage]
     constructor
     · rintro ⟨b, hb, rfl⟩
       rwa [θ.symm_apply_apply]
@@ -271,7 +265,7 @@ theorem finite_karg_mem_of_isCompact {P : Type*} [TopologicalSpace P] {a b : P �
   have hC' : IsCompact (ψ '' (N ×ˢ C)) := (hN.prod hC).image hψc
   refine (finite_karg_mem L hC' 1 1).subset ?_
   rintro γ ⟨p, hp, hmem⟩
-  simp only [Set.mem_setOf_eq, inv_one, one_mul, mul_one]
+  simp only [Set.mem_setOf_eq, inv_one, one_mul]
   refine ⟨(p, (a p)⁻¹ * globalPoints (𝓞 L) L γ * b p), ⟨hp, hmem⟩, ?_⟩
   simp only [hψ]
   group
@@ -347,11 +341,10 @@ theorem actU_symm_apply (σ : L ≃ₐ[K] L) (w : (AdeleRing (𝓞 L) L)ˣ) :
     ext y
     exact σ.symm_apply_apply y
   have := congrArg (fun f : RingAut (AdeleRing (𝓞 L) L) => f (w : AdeleRing (𝓞 L) L)) h
-  simpa using this
+  exact this
 
 theorem actU_apply_symm (σ : L ≃ₐ[K] L) (w : (AdeleRing (𝓞 L) L)ˣ) :
-    actU K L D σ (actU K L D σ.symm w) = w := by
-  simpa using actU_symm_apply K L D σ.symm w
+    actU K L D σ (actU K L D σ.symm w) = w := actU_symm_apply K L D σ.symm w
 
 theorem ideleNorm_actU (σ : L ≃ₐ[K] L) (w : (AdeleRing (𝓞 L) L)ˣ) : ideleNorm L (actU K L D σ w) = ideleNorm L w :=
   ideleNorm_unitsMap_act K L D σ w
@@ -635,7 +628,7 @@ theorem exists_bound_Afun_of_adelicHeight_le
 
   obtain ⟨y, hy, s, hs, rfl⟩ : ∃ y ∈ Tc, ∃ s ∈ centreCutSiegelSet L c u d₁ d₂, s * y = x := by
     have := hS hx
-    simp only [Set.mem_iUnion, Set.mem_image] at this
+    simp only [Set.mem_iUnion] at this
     obtain ⟨y, hy, s, hs, hsx⟩ := this
     exact ⟨y, hy, s, hs, hsx⟩
 
@@ -686,7 +679,7 @@ theorem karg_rearrange (s y w : AdelicGL2 (𝓞 L) L) (γ : GL (Fin 2) L) (z : (
     (s * y)⁻¹ * globalPoints (𝓞 L) L γ * sigmaAdelicAct K L D σ (w * (centralScalar (𝓞 L) L z * (s * y))) =
       y⁻¹ * (s⁻¹ * globalPoints (𝓞 L) L γ * sigmaAdelicAct K L D σ (w * s)) *
         sigmaAdelicAct K L D σ (centralScalar (𝓞 L) L z * y) := by
-  simp only [map_mul, mul_inv_rev, sigmaAdelicAct_centralScalar, mul_assoc, centralScalar_mul_mul]
+  simp only [map_mul, mul_inv_rev, mul_assoc, centralScalar_mul_mul]
 
 theorem exists_forall_eq_borel
     (c u d₁ d₂ : ℝ)

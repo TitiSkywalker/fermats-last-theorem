@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ofModules_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isCoherent_ofModules_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ofModules_of_locallyTrivial
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isCoherent_ofModules_of_locallyTrivial
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_idealSheafData_tensor_linearEquiv_of_presentation
 
 set_option autoImplicit false
@@ -193,7 +198,7 @@ theorem denom_le_map [Module.Finite A P] : denom φQ ≤ (denom φP).map (algebr
       ← hr p]
     simp only [map_mul, map_pow, ← hd p, ← ha₀]
     rw [hk]
-    simp only [hc p, pow_add]
+    simp only [hc p]
     ring
 
   have hunit : (u ^ m * (u ^ N * (u ^ (m + N))⁻¹) : Bˣ) = 1 := by
@@ -475,8 +480,7 @@ theorem algebraMap_ePos_tmul (U : X.affineOpens) [Nonempty (U : X.Opens)] (a : �
     algebraMap Γ(X, U) X.functionField (ePos M hM φ hφ₂ hφ₃ U (a ⊗ₜ m) : Γ(X, U)) =
       algebraMap Γ(X, U) X.functionField a * φ U m := by
   haveI := flat_sections M hM U
-  simp only [ePos, LinearEquiv.trans_apply, TensorProduct.congr_tmul, LinearEquiv.refl_apply,
-    LinearEquiv.ofEq_symm, LinearEquiv.coe_ofEq_apply]
+  simp only [ePos, LinearEquiv.trans_apply, TensorProduct.congr_tmul, LinearEquiv.ofEq_symm, LinearEquiv.coe_ofEq_apply]
   rw [algebraMap_equiv, mulMap_tmul]
   rfl
 

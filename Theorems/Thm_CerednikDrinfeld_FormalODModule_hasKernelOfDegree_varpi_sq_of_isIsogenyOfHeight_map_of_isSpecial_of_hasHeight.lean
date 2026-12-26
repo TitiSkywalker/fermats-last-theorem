@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_varpi_sq_of_isIsogenyOfHeight_map_of_isSpecial_of_hasHeight
+module
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_varpi_sq_of_isIsogenyOfHeight_map_of_isSpecial_of_hasHeight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instTopologicallyFGOfFiniteType
 
 set_option autoImplicit false

@@ -1,41 +1,37 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ResidualSpan
-import Definitions.Def_NumberField_NormPowChar
-import Theorems.Thm_AutomorphicForm_axis_continuation_bruhatEisenstein_globalPoints_mul_eq_of_isArchKFinite_family
-import Theorems.Thm_AutomorphicForm_axis_continuation_bruhatEisenstein_centralScalar_mul_eq_of_isArchKFinite_family
-import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_le_adelicHeight_and_adelicHeight_globalPoints_mul_le_inv_of_mem_canonicalTruncationDomain
-import Theorems.Thm_AutomorphicForm_axis_continuation_bruhatEisenstein_mul_principalLevel_eq_of_isArchKFinite_family
-import Theorems.Thm_AutomorphicForm_isKfSmooth_axis_continuation_bruhatEisenstein_of_principalLevel_of_isArchKFinite_family
-import Theorems.Thm_AutomorphicForm_axis_continuation_bruhatEisenstein_mem_archCutSubmodule_of_forall_mem_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_forall_exists_forall_norm_le_mul_inv_adelicHeight_pow_of_mem_isotypicCuspSubmodule_principal_inf_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_exists_norm_constantTerm_axis_continuation_le_mul_adelicHeight_rpow_of_mem_of_mem_canonicalTruncationDomain
-import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
-import Theorems.Thm_AutomorphicForm_exists_norm_lambdaT_axis_continuation_le_mul_adelicHeight_rpow_neg_of_mem_of_mem_canonicalTruncationDomain
-import Theorems.Thm_AutomorphicForm_setIntegral_axis_continuation_mul_conj_cuspBasis_eq_zero_of_mem
-import Theorems.Thm_AutomorphicForm_forall_eq_zero_of_ae_prod_restrict_eq_zero_of_apply_globalPoints_mul_of_apply_centralScalar_mul_of_isFundamentalDomain_slab
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_ResidualSpan
+public import Definitions.Def_NumberField_NormPowChar
+public import Theorems.Thm_AutomorphicForm_axis_continuation_bruhatEisenstein_globalPoints_mul_eq_of_isArchKFinite_family
+public import Theorems.Thm_AutomorphicForm_axis_continuation_bruhatEisenstein_centralScalar_mul_eq_of_isArchKFinite_family
+public import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_le_adelicHeight_and_adelicHeight_globalPoints_mul_le_inv_of_mem_canonicalTruncationDomain
+public import Theorems.Thm_AutomorphicForm_axis_continuation_bruhatEisenstein_mul_principalLevel_eq_of_isArchKFinite_family
+public import Theorems.Thm_AutomorphicForm_isKfSmooth_axis_continuation_bruhatEisenstein_of_principalLevel_of_isArchKFinite_family
+public import Theorems.Thm_AutomorphicForm_axis_continuation_bruhatEisenstein_mem_archCutSubmodule_of_forall_mem_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_forall_exists_forall_norm_le_mul_inv_adelicHeight_pow_of_mem_isotypicCuspSubmodule_principal_inf_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_exists_norm_constantTerm_axis_continuation_le_mul_adelicHeight_rpow_of_mem_of_mem_canonicalTruncationDomain
+public import Theorems.Thm_AutomorphicForm_exists_norm_lambdaT_axis_continuation_le_mul_adelicHeight_rpow_neg_of_mem_of_mem_canonicalTruncationDomain
+public import Theorems.Thm_AutomorphicForm_setIntegral_axis_continuation_mul_conj_cuspBasis_eq_zero_of_mem
+public import Theorems.Thm_AutomorphicForm_forall_eq_zero_of_ae_prod_restrict_eq_zero_of_apply_globalPoints_mul_of_apply_centralScalar_mul_of_isFundamentalDomain_slab
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_forall_axis_continuation_sub_sum_mul_axis_continuation_eq_zero_of_forall_constantTerm_eq_zero
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions
 attribute [-simp] AutomorphicForm.CuspidalSpectrum.fdPins_μ AutomorphicForm.CuspidalSpectrum.fdPins_nS AutomorphicForm.CuspidalSpectrum.fdPins_ν AutomorphicForm.CuspidalSpectrum.fdPins_gen AutomorphicForm.CuspidalSpectrum.fdPins_U AutomorphicForm.CuspidalSpectrum.fdPins_D AutomorphicForm.CuspidalSpectrum.fdPins_Z AutomorphicForm.CuspidalSpectrum.mem_detNormSlab AutomorphicForm.CuspidalSpectrum.fdPins_eq AutomorphicForm.CuspidalSpectrum.fdPins_mS AutomorphicForm.CuspidalConstituent.rightRegular_apply AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed AutomorphicForm.fnTwist_zero AutomorphicForm.fnTwist_apply ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply
@@ -261,7 +257,7 @@ theorem solution
       intro p q hpq
       have h := hf p
       rw [hpq, hf q, Ideal.span_singleton_eq_span_singleton, Int.associated_iff_natAbs] at h
-      exact Subtype.ext (by simpa using h.symm)
+      exact Subtype.ext (h.symm)
     haveI : Infinite {p : ℕ // p.Prime} := Nat.infinite_setOf_prime.to_subtype
     exact (Set.infinite_of_injective_forall_mem hfinj (fun p => (Finset.mem_coe.2 (hall (f p)))))
       (Finset.finite_toSet SK)
@@ -331,7 +327,7 @@ theorem solution
     refine Units.continuous_iff.2 ⟨?_, ?_⟩
     · refine continuous_matrix fun i j => ?_
       fin_cases i <;> fin_cases j <;>
-        simp [AutomorphicForm.unipotentGL2] <;> first | exact continuous_const | exact continuous_id
+        simp <;> first | exact continuous_const | exact continuous_id
     · have h : ∀ q : AdeleRing (𝓞 K) K,
           (((AutomorphicForm.unipotentGL2 q)⁻¹ : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) =
             !![1, -q; 0, 1] := fun q => rfl
@@ -427,13 +423,13 @@ theorem solution
     choose Mb hMb using fun j' : Fin (nE ē) => h44 ē j' _ hre2
     have hDb : ∀ x ∈ AutomorphicForm.canonicalTruncationDomain K α β, ‖D x‖ ≤ M₁ + ∑ j' : Fin (nE ē), ‖c j'‖ * Mb j' := by
       intro x hx
-      have h0 : AutomorphicForm.constantTerm (ProbabilityTheory.cond (adelicAddHaar (𝓞 K) K) (adelicBox K)) (fun u => AutomorphicForm.unipotentGL2 u) D x = 0 := by simpa only [hD] using hCT x
+      have h0 : AutomorphicForm.constantTerm (ProbabilityTheory.cond (adelicAddHaar (𝓞 K) K) (adelicBox K)) (fun u => AutomorphicForm.unipotentGL2 u) D x = 0 := by simpa only using hCT x
       have hDx : D x = (EE e j ((t : ℂ) * Complex.I) x - AutomorphicForm.constantTerm (ProbabilityTheory.cond (adelicAddHaar (𝓞 K) K) (adelicBox K)) (fun u => AutomorphicForm.unipotentGL2 u) (EE e j ((t : ℂ) * Complex.I)) x) -
           ∑ j' : Fin (nE ē), c j' * (EE ē j' (-((((t + σ : ℝ) : ℂ)) * Complex.I)) x - AutomorphicForm.constantTerm (ProbabilityTheory.cond (adelicAddHaar (𝓞 K) K) (adelicBox K)) (fun u => AutomorphicForm.unipotentGL2 u) (EE ē j' (-((((t + σ : ℝ) : ℂ)) * Complex.I))) x) := by
         calc D x = D x - AutomorphicForm.constantTerm (ProbabilityTheory.cond (adelicAddHaar (𝓞 K) K) (adelicBox K)) (fun u => AutomorphicForm.unipotentGL2 u) D x := by rw [h0, sub_zero]
           _ = _ := by
             rw [hCTlin x]
-            simp only [hD, mul_sub, Finset.sum_sub_distrib]
+            simp only [mul_sub, Finset.sum_sub_distrib]
             ring
       rw [hDx]
       refine (norm_sub_le _ _).trans (add_le_add (hM₁ x hx) ((norm_sum_le _ _).trans ?_))
@@ -506,7 +502,7 @@ theorem solution
       intro j'
       have := (hint_orth ē j' (-((((t + σ : ℝ) : ℂ)) * Complex.I)) hre2 i).const_mul (c j')
       refine this.congr (Filter.Eventually.of_forall fun x => ?_)
-      simp only [Pi.mul_apply]; ring
+      simp only; ring
     have hexp : (fun x => D x * conj (b i x)) = fun x => EE e j ((t : ℂ) * Complex.I) x * conj (b i x) -
         ∑ j' : Fin (nE ē), c j' * EE ē j' (-((((t + σ : ℝ) : ℂ)) * Complex.I)) x * conj (b i x) := by
       funext x; rw [hD]; simp only [Finset.sum_mul, sub_mul]

@@ -1,6 +1,12 @@
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
+module
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_diagElem_comp_comp_red_heckeConj_eq_comp_red_comp_diagElem_of_ne_zero
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem solution
       CuspidalType.diagElem_val, Matrix.SpecialLinearGroup.coe_GL_coe_matrix]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, HeckeEis.heckeConjMat, Matrix.map_apply, mul_comm]
+      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, mul_comm]
     exact (mul_comm _ _).trans (hb2 _ hb)
   have hW := congrArg W key
   rw [map_mul, map_mul] at hW

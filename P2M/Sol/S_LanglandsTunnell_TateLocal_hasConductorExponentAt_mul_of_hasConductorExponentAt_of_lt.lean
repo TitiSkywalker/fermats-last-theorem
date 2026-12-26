@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_hasConductorExponentAt_mul_of_hasConductorExponentAt_of_lt
 
 set_option autoImplicit false

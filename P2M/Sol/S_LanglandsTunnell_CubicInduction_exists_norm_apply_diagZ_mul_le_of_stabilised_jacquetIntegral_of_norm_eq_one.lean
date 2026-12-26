@@ -1,12 +1,14 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_norm_apply_diagZ_mul_le_of_stabilised_jacquetIntegral_of_norm_eq_one
 
@@ -114,7 +116,7 @@ theorem continuous_lowerUnip : Continuous (lowerUnip p) := by
   rw [Units.continuous_iff]
   constructor
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [lowerUnip] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [lowerUnip] <;> fun_prop
 
@@ -158,7 +160,7 @@ theorem weyl_upper_diag (y : F) (t₁ t₂ : Fˣ) :
     antidiagonal2 p * upperUnipotent2 p y * diagonal2 p ![t₁, t₂] =
       diagonal2 p ![t₂, t₁] * (antidiagonal2 p * upperUnipotent2 p (((t₂ * t₁⁻¹ : Fˣ) : F) * y)) := by
   apply Units.ext
-  simp only [Units.val_mul, upperUnipotent2_coe, antidiagonal2_coe, diagonal2_coe', Units.val_inv_eq_inv_val]
+  simp only [Units.val_mul, upperUnipotent2_coe, antidiagonal2_coe, Units.val_inv_eq_inv_val]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
   field_simp
@@ -166,7 +168,7 @@ theorem weyl_upper_diag (y : F) (t₁ t₂ : Fˣ) :
 theorem lowerUnip_mul_diag (t : F) (a : Fˣ) :
     lowerUnip p t * diagonal2 p ![a, 1] = diagonal2 p ![a, 1] * lowerUnip p ((a : F) * t) := by
   apply Units.ext
-  simp only [Units.val_mul, lowerUnip_coe, diagonal2_coe']
+  simp only [Units.val_mul, diagonal2_coe']
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
 
@@ -176,13 +178,13 @@ theorem diagZ_eq_diagonal2 (π : F) (hπ : π ≠ 0) (m : ℤ) :
   rw [diagonal2_coe']
   show !![π ^ m, 0; 0, 1] = _
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_zpow_eq_zpow_val]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem antidiagonal2_mul_self : antidiagonal2 p * antidiagonal2 p = 1 := by
   apply Units.ext
   rw [Units.val_mul, antidiagonal2_coe, Units.val_one]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem antidiagonal2_inv : (antidiagonal2 p)⁻¹ = antidiagonal2 p :=
   inv_eq_of_mul_eq_one_right (antidiagonal2_mul_self p)
@@ -508,8 +510,7 @@ theorem main
     _ ≤ ‖nearPart p f ψ ν n₁ (diagonal2 p ![u ^ m, 1] * k)‖ + ‖f (diagonal2 p ![u ^ m, 1] * k)‖ * ‖Φ₀‖ := by
         rw [← norm_mul]; exact norm_add_le _ _
     _ ≤ qR p ^ m * S * Bψ * V + S * ‖Φ₀‖ := add_le_add hnear (mul_le_mul_of_nonneg_right hfDk (norm_nonneg _))
-    _ ≤ qR p ^ m * S * Bψ * V + qR p ^ m * (S * ‖Φ₀‖) := by
-        exact add_le_add le_rfl (le_mul_of_one_le_left (mul_nonneg hS0 (norm_nonneg Φ₀)) hq1)
+    _ ≤ qR p ^ m * S * Bψ * V + qR p ^ m * (S * ‖Φ₀‖) := add_le_add le_rfl (le_mul_of_one_le_left (mul_nonneg hS0 (norm_nonneg Φ₀)) hq1)
     _ = (S * Bψ * V + S * ‖Φ₀‖) * qR p ^ m := by ring
 
 end LTJacquetGrowth

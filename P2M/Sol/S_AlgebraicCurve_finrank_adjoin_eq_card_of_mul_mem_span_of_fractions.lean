@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_finrank_adjoin_eq_card_of_mul_mem_span_of_fractions
 
 set_option autoImplicit false
@@ -61,7 +67,7 @@ theorem mul_mem_span
   rw [Finset.mul_sum]
   refine Submodule.sum_mem _ fun j _ => ?_
   have : α i • s i * (β j • s j) = (α i * β j) • (s i * s j) := by
-    simp only [IntermediateField.smul_def, smul_eq_mul, IntermediateField.coe_mul]
+    simp only [IntermediateField.smul_def, IntermediateField.coe_mul]
     ring
   rw [this]
   refine Submodule.smul_mem _ _ ?_
@@ -100,7 +106,7 @@ theorem span_eq_top
           simp [mul_add]
         map_smul' := fun c a => by
           apply Subtype.ext
-          simp [IntermediateField.smul_def, smul_eq_mul, mul_left_comm] }
+          simp [smul_eq_mul, mul_left_comm] }
     have hinj : Function.Injective φ := by
       intro a b hab
       have : v * (a : E) = v * (b : E) := congrArg (fun z : W => (z : E)) hab

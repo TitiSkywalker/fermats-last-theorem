@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Bialgebra_nonempty_bialgEquiv_monoidAlgebra_of_basis_pow_of_comul_eq_tmul_self
 
 set_option autoImplicit false
@@ -71,4 +77,4 @@ theorem solution
     simp [hf, hθ1, hεk]
   · apply MonoidAlgebra.algHom_ext _ (Subsingleton.elim _ _)
     intro g
-    simp [hf, hθ1, hΔk, CommSemiring.comul_apply]
+    simp [hf, hθ1, hΔk]

@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.LinearAlgebra.Prod
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+module
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+public import Mathlib.Topology.Algebra.OpenSubgroup
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -38,7 +42,7 @@ theorem apply_mem_fixedVectors_of_commute {T : Module.End k V}
   intro u hu
   have h1 : π u (T x) = T (π u x) := by
     have h := congrArg (fun S : Module.End k V => S x) (hT u)
-    simpa [Module.End.mul_apply] using h
+    simpa using h
   rw [h1, hx u hu]
 
 def repStabilizer (v : V) : Subgroup G where
@@ -108,7 +112,7 @@ theorem exists_forall_eq_smul_of_commute_of_fixed [IsAlgClosed k]
   haveI : Nontrivial (fixedVectors π K) := by
     refine nontrivial_of_ne ⟨v, hvmem⟩ 0 ?_
     intro h
-    exact hv (by simpa using congrArg Subtype.val h)
+    exact hv (congrArg Subtype.val h)
 
   have hres : ∀ x ∈ fixedVectors π K, T x ∈ fixedVectors π K := fun x hx =>
     apply_mem_fixedVectors_of_commute π hcomm hx
@@ -121,10 +125,10 @@ theorem exists_forall_eq_smul_of_commute_of_fixed [IsAlgClosed k]
   have hwV : T (w : V) = c • (w : V) := by
     have h := congrArg Subtype.val hw_eq
     rw [LinearMap.coe_restrict_apply] at h
-    simpa using h
+    exact h
   have hwV_ne : (w : V) ≠ 0 := by
     intro h
-    exact hw_ne (Subtype.ext (by simpa using h))
+    exact hw_ne (Subtype.ext (h))
 
   refine ⟨c, ?_⟩
   set E : Submodule k V := LinearMap.ker (T - c • (1 : Module.End k V)) with hE
@@ -137,7 +141,7 @@ theorem exists_forall_eq_smul_of_commute_of_fixed [IsAlgClosed k]
     rw [hmemE] at hx ⊢
     have h1 : T (π g x) = π g (T x) := by
       have h := congrArg (fun S : Module.End k V => S x) (hcomm g)
-      simpa [Module.End.mul_apply] using h.symm
+      simpa using h.symm
     rw [h1, hx, map_smul]
   have hEne : E ≠ ⊥ := by
     intro h
@@ -157,7 +161,7 @@ theorem exists_eq_smul_one_of_commute_of_fixed [IsAlgClosed k]
   obtain ⟨c, hc⟩ := exists_forall_eq_smul_of_commute_of_fixed π hirr hcomm hv hvK hfd
   refine ⟨c, ?_⟩
   ext x
-  simpa [LinearMap.smul_apply, Module.End.one_apply] using hc x
+  simpa [Module.End.one_apply] using hc x
 
 end Master
 
@@ -207,7 +211,7 @@ theorem exists_forall_eq_smul_of_smooth_admissible [IsAlgClosed k] [SeparatelyCo
     exists_eq_smul_one_of_smooth_admissible π hK₀ hsm hadm hirr hcomm
   exact ⟨c, fun x => by
     rw [hc]
-    simp [LinearMap.smul_apply, Module.End.one_apply]⟩
+    simp [Module.End.one_apply]⟩
 
 end Topological
 

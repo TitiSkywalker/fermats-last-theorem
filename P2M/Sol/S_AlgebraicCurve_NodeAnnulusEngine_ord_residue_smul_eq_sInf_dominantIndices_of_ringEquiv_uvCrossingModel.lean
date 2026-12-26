@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import Definitions.Def_ModularCurve_UVCrossingDominantIndices
-import Theorems.Thm_ModularCurve_UVCrossingModel_existsUnique_normalForm
-import Theorems.Thm_ModularCurve_UVCrossingModel_sSup_dominantIndices_eq_neg_of_sub_mul_V_pow_mem
-import Theorems.Thm_ModularCurve_UVCrossingModel_sInf_dominantIndices_eq_of_sub_mul_U_pow_mem
-import Theorems.Thm_ModularCurve_UVCrossingModel_sInf_dominantIndices_zero_mul_and_sSup_dominantIndices_mul
-import Theorems.Thm_ModularCurve_UVCrossingModel_dominantIndices_scale
-import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import Definitions.Def_ModularCurve_UVCrossingDominantIndices
+public import Theorems.Thm_ModularCurve_UVCrossingModel_existsUnique_normalForm
+public import Theorems.Thm_ModularCurve_UVCrossingModel_sSup_dominantIndices_eq_neg_of_sub_mul_V_pow_mem
+public import Theorems.Thm_ModularCurve_UVCrossingModel_sInf_dominantIndices_eq_of_sub_mul_U_pow_mem
+public import Theorems.Thm_ModularCurve_UVCrossingModel_sInf_dominantIndices_zero_mul_and_sSup_dominantIndices_mul
+public import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_NodeAnnulusEngine_ord_residue_smul_eq_sInf_dominantIndices_of_ringEquiv_uvCrossingModel
 
 set_option autoImplicit false
@@ -49,7 +53,7 @@ theorem coeff_nfExponent (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries
   cases n with
   | ofNat i =>
     rw [Int.ofNat_eq_natCast, nfExponent_natCast, nfCoeff_natCast, coeff_inU_add_inV]
-    simp only [Finsupp.single_apply, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, if_false, if_true]
+    simp only [Finsupp.single_apply, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, if_true]
     by_cases hi : i = 0
     · subst hi; simp [hb]
     · simp [hi]
@@ -236,8 +240,8 @@ theorem keepHom_one_inU_add_inV (a b : PowerSeries W) (hb : PowerSeries.constant
   rw [coeff_keepHom, map_add, coeff_inU, coeff_inV, map_add]
   simp only [Finsupp.single_apply]
   by_cases hn : n = 0
-  · subst hn; simp [hb]
-  · simp [hn, PowerSeries.coeff_C]
+  · subst hn; simp
+  · simp [PowerSeries.coeff_C]
 
 variable [IsLocalRing W]
 
@@ -270,10 +274,10 @@ p2m_open "AlgebraicCurve"
 variable {W : Type u} [CommRing W]
 
 theorem inU_C_mul (w : W) (a : PowerSeries W) : inU (PowerSeries.C w * a) = MvPowerSeries.C w * inU a := by
-  ext d; rw [coeff_inU, MvPowerSeries.coeff_C_mul, coeff_inU]; split_ifs <;> simp [PowerSeries.coeff_C_mul]
+  ext d; rw [coeff_inU, MvPowerSeries.coeff_C_mul, coeff_inU]; split_ifs <;> simp
 
 theorem inV_C_mul (w : W) (b : PowerSeries W) : inV (PowerSeries.C w * b) = MvPowerSeries.C w * inV b := by
-  ext d; rw [coeff_inV, MvPowerSeries.coeff_C_mul, coeff_inV]; split_ifs <;> simp [PowerSeries.coeff_C_mul]
+  ext d; rw [coeff_inV, MvPowerSeries.coeff_C_mul, coeff_inV]; split_ifs <;> simp
 
 theorem mk_C_mul (π w : W) (F : MvPowerSeries (Fin 2) W) : mk π (MvPowerSeries.C w * F) = const π w * mk π F := by
   rw [map_mul]; rfl
@@ -625,7 +629,7 @@ theorem exists_mul_pow_eq_pow_mul (a : ↥B) (ha : a ≠ 0) :
     intro k r hk
     have hkF : (a : F) * yy ^ k = (ϖB : F) ^ k * (r : F) := by
       have := congrArg (fun z : ↥B => (z : F)) hk
-      simpa using this
+      exact this
     have hq : algebraMap L F (c⁻¹ / (ϖA : L) ^ k) = (r : F) * (yy ^ k)⁻¹ * (c • (a : F))⁻¹ := by
       rw [map_div₀, map_pow, hϖAB, Algebra.smul_def, map_inv₀]
       have hc' : algebraMap L F c ≠ 0 := (map_ne_zero _).mpr hc0
@@ -693,12 +697,12 @@ theorem inV_zero' : inV (0 : PowerSeries W) = 0 := by ext d; simp [coeff_inV]
 omit [IsDomain W] [IsDiscreteValuationRing W] [IsAdicComplete (maximalIdeal W) W] in
 theorem termOrder_C_zero_natCast (v : W → ℕ∞) (w : W) (E t i : ℕ) :
     termOrder v E t (PowerSeries.C w, 0) (i : ℤ) = v (if i = 0 then w else 0) + ((i * t : ℕ) : ℕ∞) := by
-  simp [termOrder, annulusWeight, nfCoeff, nfExponent, PowerSeries.coeff_C]
+  simp [termOrder, annulusWeight, nfExponent, PowerSeries.coeff_C]
 
 omit [IsDomain W] [IsDiscreteValuationRing W] [IsAdicComplete (maximalIdeal W) W] in
 theorem termOrder_C_zero_negSucc (v : W → ℕ∞) (w : W) (E t j : ℕ) :
     termOrder v E t (PowerSeries.C w, 0) (Int.negSucc j) = v 0 + ((((j + 1) * (E - t)) : ℕ) : ℕ∞) := by
-  simp [termOrder, annulusWeight, nfCoeff, nfExponent]
+  simp [termOrder, annulusWeight, nfExponent]
 
 omit [IsDomain W] [IsDiscreteValuationRing W] [IsAdicComplete (maximalIdeal W) W] in
 
@@ -958,7 +962,7 @@ theorem ord_residue_smul_snd (a : ↥B) (e : L) (h : e • (a : F) ∈ R₂.inte
   rw [hab]
   have hkF : (a : F) * x ^ k = ((ϖB : F) ^ k * (r : F)) := by
     have := congrArg (fun z : ↥B => (z : F)) hk
-    simpa using this
+    exact this
   have hϖF0 : (ϖB : F) ≠ 0 := fun h0 => hϖB0 (Subtype.ext h0)
   have hc_eq : ((ϖA : L) ^ k)⁻¹ • ((ϖB : F) ^ k * (r : F)) = (r : F) := by
     rw [Algebra.smul_def, map_inv₀, map_pow, hϖAB]

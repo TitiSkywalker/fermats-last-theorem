@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_comul_finitePartIdempotent_mul
 set_option maxHeartbeats 1600000
 
@@ -263,7 +269,7 @@ theorem toConv_includeLeft_comp_antipode_mul :
     (toConv_antipode_mul_toConv_id (R := R) (H := H))
   rw [comp_convMul_ofConv, WithConv.toConv_ofConv, WithConv.ofConv_toConv, WithConv.ofConv_toConv,
     comp_convOne_ofConv, WithConv.toConv_ofConv] at h
-  simpa using h
+  exact h
 
 theorem toConv_includeRight_mul_comp_antipode :
     WithConv.toConv Rg * WithConv.toConv ((Rg).comp Sₐ) = 1 := by
@@ -271,7 +277,7 @@ theorem toConv_includeRight_mul_comp_antipode :
     (FinitePart.toConv_id_mul_toConv_antipode (R := R) (H := H))
   rw [comp_convMul_ofConv, WithConv.toConv_ofConv, WithConv.ofConv_toConv, WithConv.ofConv_toConv,
     comp_convOne_ofConv, WithConv.toConv_ofConv] at h
-  simpa using h
+  exact h
 
 noncomputable def gal₁ : H ⊗[R] H →ₐ[R] H ⊗[R] H :=
   Algebra.TensorProduct.lift L (Bialgebra.comulAlgHom R H) (fun _ _ => Commute.all _ _)

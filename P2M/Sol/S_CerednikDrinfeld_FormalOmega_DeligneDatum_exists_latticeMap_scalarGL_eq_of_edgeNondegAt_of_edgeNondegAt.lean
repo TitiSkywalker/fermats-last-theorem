@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_latticeMap_scalarGL_eq_or_of_vertexNondegAt_of_edgeNondegAt
-import Theorems.Thm_LT_LatticeTree_FullLattice_eq_of_forall_smul_mem_of_le_of_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_latticeMap_scalarGL_eq_or_of_vertexNondegAt_of_edgeNondegAt
+public import Theorems.Thm_LT_LatticeTree_FullLattice_eq_of_forall_smul_mem_of_le_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_latticeMap_scalarGL_eq_of_edgeNondegAt_of_edgeNondegAt
 
 set_option autoImplicit false
@@ -288,7 +293,7 @@ theorem exists_unit_normalize (hπ : Irreducible π) (L M : FullLattice 𝒪 K) 
         (algebraMap 𝒪 K (π ^ a) * v 0) • (algebraMap 𝒪 K (π ^ b) • (Pi.single 0 1 : Fin 2 → K)) +
           (algebraMap 𝒪 K (π ^ a) * v 1) • (algebraMap 𝒪 K (π ^ b) • (Pi.single 1 1 : Fin 2 → K)) := by
       funext i
-      simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul, pow_add, map_mul]
+      simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul, map_mul]
       fin_cases i <;> simp <;> ring
     have e0 : algebraMap 𝒪 K r0 • (algebraMap 𝒪 K (π ^ b) • (Pi.single 0 1 : Fin 2 → K)) =
         r0 • (algebraMap 𝒪 K (π ^ b) • (Pi.single 0 1 : Fin 2 → K)) := algebraMap_smul K r0 _
@@ -313,7 +318,7 @@ theorem exists_unit_normalize (hπ : Irreducible π) (L M : FullLattice 𝒪 K) 
       refine ⟨(-( (a' : ℤ) + (j + (b' : ℤ)))).toNat, ?_, ?_⟩
       · rw [Int.toNat_of_nonneg (by push_cast at hlt; omega)]; ring
       · have : ( -((a' : ℤ) + (j + (b' : ℤ)))) > 0 := by push_cast at hlt; omega
-        exact (Int.lt_toNat.2 (by simpa using this))
+        exact (Int.lt_toNat.2 (this))
     rw [hm.1] at hint
     exact not_isInteger_zpow_neg hπ m hm.2 hint
   obtain ⟨j₀, hj₀, hmin⟩ := Int.exists_least_of_bdd hbdd hne
@@ -345,7 +350,7 @@ theorem exists_pow_smul_mem (hπ : Irreducible π) (X Z : FullLattice 𝒪 K) :
       (algebraMap 𝒪 K (π ^ a) * v 0) • (algebraMap 𝒪 K (π ^ max b0 b1) • (Pi.single 0 1 : Fin 2 → K)) +
         (algebraMap 𝒪 K (π ^ a) * v 1) • (algebraMap 𝒪 K (π ^ max b0 b1) • (Pi.single 1 1 : Fin 2 → K)) := by
     funext i
-    simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul, pow_add, map_mul]
+    simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul, map_mul]
     fin_cases i <;> simp <;> ring
   have e0 : algebraMap 𝒪 K r0 • (algebraMap 𝒪 K (π ^ max b0 b1) • (Pi.single 0 1 : Fin 2 → K)) =
       r0 • (algebraMap 𝒪 K (π ^ max b0 b1) • (Pi.single 0 1 : Fin 2 → K)) := algebraMap_smul K r0 _

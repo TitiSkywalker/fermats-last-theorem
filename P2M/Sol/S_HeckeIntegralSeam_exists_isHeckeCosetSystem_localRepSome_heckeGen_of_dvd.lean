@@ -1,15 +1,20 @@
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
+module
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_LocalLanglands_HeckeCosetSystem
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
 
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import P2M.Util
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRepSome_heckeGen_of_dvd
 
@@ -181,7 +186,7 @@ private theorem resMap_surjective : Function.Surjective (resMap F v) := by
         · rw [valued_algebraMap]
           have h2 := (intValuation_le_pow_iff_mem v ((s : 𝓞 F) * b - 1) 1).mpr
             (by rw [pow_one]; exact hsb)
-          simpa using h2
+          exact h2
     _ = WithZero.exp (-1 : ℤ) := one_mul _
 
 private theorem resMap_surj : Function.Surjective (resMap F v) := resMap_surjective F v
@@ -266,7 +271,7 @@ private theorem irreducible_piLoc : Irreducible (piLoc F v) := by
         = ((a : v.adicCompletionIntegers F) : v.adicCompletion F)
           * ((b : v.adicCompletionIntegers F) : v.adicCompletion F) := by
       have := congrArg (fun t : v.adicCompletionIntegers F => (t : v.adicCompletion F)) hab
-      simpa using this
+      exact this
     have hval := congrArg Valued.v hcoe
     rw [valued_piLoc, Valuation.map_mul] at hval
     have ha1 := (mem_adicCompletionIntegers _ _ _).mp a.2
@@ -568,7 +573,7 @@ private theorem heckeGen_inv_mul_docked_mem_U {N : Ideal (𝓞 F)} :
       (valued_uniformizerUnit F v) N
   · show _ ∈ finiteAdelicGL2Subgroup F
     rw [finiteAdelicGL2Subgroup, MonoidHom.mem_ker, map_mul, map_inv]
-    simp [heckeGen, glArch_heckeGenAt]
+    simp [heckeGen]
 
 section Generic
 
@@ -641,10 +646,10 @@ private theorem isLocalLevelOne_unipotentInt (N : Ideal (𝓞 F)) (b : v.adicCom
   rw [coe_unipotentInt]
   refine ⟨fun i j => ?_, ?_, ?_⟩
   · fin_cases i <;> fin_cases j
-    · simpa using one_mem (v.adicCompletionIntegers F)
-    · simpa using b.2
-    · simpa using zero_mem (v.adicCompletionIntegers F)
-    · simpa using one_mem (v.adicCompletionIntegers F)
+    · exact one_mem (v.adicCompletionIntegers F)
+    · exact b.2
+    · exact zero_mem (v.adicCompletionIntegers F)
+    · exact one_mem (v.adicCompletionIntegers F)
   · simp
   · simp
 
@@ -770,12 +775,12 @@ private theorem exists_localRepSome_inv_mul_mem {N : Ideal (𝓞 F)} (hN : N ≠
   · have e00 : (k' : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 0 0 = (y : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 0 0 - ((b' : (v.adicCompletionIntegers F)) : (v.adicCompletion F)) * (y : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 1 0 := by
       have hh := hk'val
       have := congrFun (congrFun hh 0) 0
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.head_fin_const, Matrix.empty_val', Matrix.cons_val_fin_one] at this
+      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val', Matrix.cons_val_fin_one] at this
       exact this
     have e01 : (k' : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 0 1 = ((q : (v.adicCompletionIntegers F)) : (v.adicCompletion F)) * (y : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 1 1 := by
       have hh := hk'val
       have := congrFun (congrFun hh 0) 1
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.head_fin_const, Matrix.empty_val', Matrix.cons_val_fin_one] at this
+      simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.head_fin_const, Matrix.empty_val', Matrix.cons_val_fin_one] at this
       exact this
     have e10 : (k' : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 1 0 = ϖ * (y : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 1 0 := by
       have hh := hk'val
@@ -785,7 +790,7 @@ private theorem exists_localRepSome_inv_mul_mem {N : Ideal (𝓞 F)} (hN : N ≠
     have e11 : (k' : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 1 1 = (y : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 1 1 := by
       have hh := hk'val
       have := congrFun (congrFun hh 1) 1
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.head_fin_const, Matrix.empty_val', Matrix.cons_val_fin_one] at this
+      simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.head_fin_const, Matrix.empty_val', Matrix.cons_val_fin_one] at this
       exact this
     exact isLocalLevelOne_of_entries F v
       (by rw [e00]; exact sub_mem (h1.integral 0 0) (mul_mem b'.2 (h1.integral 1 0)))
@@ -797,7 +802,7 @@ private theorem exists_localRepSome_inv_mul_mem {N : Ideal (𝓞 F)} (hN : N ≠
   · have f00 : ((k'⁻¹ : GL (Fin 2) (v.adicCompletion F)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 0 0 = ((y⁻¹ : GL (Fin 2) (v.adicCompletion F)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 0 0 := by
       have hh := hk'inv
       have := congrFun (congrFun hh 0) 0
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.head_fin_const, Matrix.empty_val', Matrix.cons_val_fin_one] at this
+      simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.head_fin_const, Matrix.empty_val', Matrix.cons_val_fin_one] at this
       exact this
     have f01 : ((k'⁻¹ : GL (Fin 2) (v.adicCompletion F)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 0 1 = -(((y⁻¹ : GL (Fin 2) (v.adicCompletion F)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 0 0 * ((q : (v.adicCompletionIntegers F)) : (v.adicCompletion F))) := by
       have hh := hk'inv
@@ -807,7 +812,7 @@ private theorem exists_localRepSome_inv_mul_mem {N : Ideal (𝓞 F)} (hN : N ≠
     have f10 : ((k'⁻¹ : GL (Fin 2) (v.adicCompletion F)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 1 0 = ϖ * ((y⁻¹ : GL (Fin 2) (v.adicCompletion F)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 1 0 := by
       have hh := hk'inv
       have := congrFun (congrFun hh 1) 0
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.head_fin_const, Matrix.empty_val', Matrix.cons_val_fin_one] at this
+      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_fin_const, Matrix.empty_val', Matrix.cons_val_fin_one] at this
       exact this
     have f11 : ((k'⁻¹ : GL (Fin 2) (v.adicCompletion F)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 1 1 = ((y⁻¹ : GL (Fin 2) (v.adicCompletion F)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 1 0 * ((b' : (v.adicCompletionIntegers F)) : (v.adicCompletion F)) + ((y⁻¹ : GL (Fin 2) (v.adicCompletion F)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 1 1 := by
       have hh := hk'inv
@@ -873,7 +878,7 @@ private theorem isHeckeCosetSystem_docked_dvd {N : Ideal (𝓞 F)} (hN : N ≠ �
         * adicToAdelic F v (localRepSome (piLoc F v) (algebraMap_piLoc_ne_zero F v)
             (toLocInt F v (Quotient.out c)))) ∈ (productionPinsGeneral F).U N := by
       refine mem_generalU_of_components F ?_ ?_
-      · simp only [map_mul, map_inv, mul_inv_rev, glArch_adicToAdelic, harch₁]
+      · simp only [map_mul, map_inv, glArch_adicToAdelic, harch₁]
         simp
       · intro w
         by_cases hw : w = v
@@ -884,7 +889,7 @@ private theorem isHeckeCosetSystem_docked_dvd {N : Ideal (𝓞 F)} (hN : N ≠ �
                     (toLocInt F w (Quotient.out c)))))
               = (y₁ * diagPi (piLoc F w) (algebraMap_piLoc_ne_zero F w))⁻¹
                 * localRepSome (piLoc F w) (algebraMap_piLoc_ne_zero F w) (toLocInt F w (Quotient.out c)) := by
-            simp only [map_mul, map_inv, mul_inv_rev, finComponent_glFin_adicToAdelic, hy₁def]
+            simp only [map_mul, map_inv, finComponent_glFin_adicToAdelic, hy₁def]
           rw [hgoal_eq]
           exact hloc
         · have hgone : finComponent (𝓞 F) F w (glFin (𝓞 F) F
@@ -892,8 +897,7 @@ private theorem isHeckeCosetSystem_docked_dvd {N : Ideal (𝓞 F)} (hN : N ≠ �
                 * adicToAdelic F v (localRepSome (piLoc F v) (algebraMap_piLoc_ne_zero F v)
                     (toLocInt F v (Quotient.out c)))))
               = (finComponent (𝓞 F) F w (glFin (𝓞 F) F u₁))⁻¹ := by
-            simp only [map_mul, map_inv, mul_inv_rev,
-              finComponent_glFin_adicToAdelic_of_ne F v _ hw]
+            simp only [map_mul, map_inv, finComponent_glFin_adicToAdelic_of_ne F v _ hw]
             simp
           rw [hgone]
           exact Subgroup.inv_mem _ (hfin₁ w)

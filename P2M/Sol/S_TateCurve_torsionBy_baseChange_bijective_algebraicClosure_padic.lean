@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_TateCurve_TorsionParametrization
-import Definitions.Def_FLTPrelim_GaloisRep
-import Theorems.Thm_WeierstrassCurve_Affine_Point_isIntegral_of_smul_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_TorsionParametrization
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_isIntegral_of_smul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_torsionBy_baseChange_bijective_algebraicClosure_padic
 attribute [-simp] WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four WeierstrassCurve.Universal.coeff_halveX WeierstrassCurve.Universal.specialize_X_three WeierstrassCurve.Universal.specialize_X_zero
 
@@ -47,7 +51,7 @@ theorem map_a₆₂ (σ : K₁ →+* K₂) (hσ : Isometry ⇑σ) {q : K₁} (hq
 
 theorem map_curve₂ (σ : K₁ →+* K₂) (hσ : Isometry ⇑σ) {q : K₁} (hq : ‖q‖₊ < 1) :
     (curve q).map σ = curve (σ q) := by
-  ext <;> simp [curve, WeierstrassCurve.map, map_a₄₂ σ hσ hq, map_a₆₂ σ hσ hq]
+  ext <;> simp [curve, map_a₄₂ σ hσ hq, map_a₆₂ σ hσ hq]
 
 theorem ps_congr {K : Type*} [CommRing K] {W : WeierstrassCurve.Affine K} {x x' y y' : K}
     (hx : x = x') (hy : y = y')

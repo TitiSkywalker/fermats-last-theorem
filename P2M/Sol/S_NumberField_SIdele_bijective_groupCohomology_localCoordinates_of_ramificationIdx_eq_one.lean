@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_SIdeleModule
-import Theorems.Thm_GroupCohomology_RepPi_bijective_pi_map_proj
-import Theorems.Thm_NumberField_PlaceDecomp_subsingleton_tateCohomology_integerUnits_of_ramificationIdx_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_SIdeleModule
+public import Theorems.Thm_GroupCohomology_RepPi_bijective_pi_map_proj
+public import Theorems.Thm_NumberField_PlaceDecomp_subsingleton_tateCohomology_integerUnits_of_ramificationIdx_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_SIdele_bijective_groupCohomology_localCoordinates_of_ramificationIdx_eq_one
 
 set_option autoImplicit false
@@ -12,6 +17,7 @@ open scoped NumberField.PlaceDecomp NumberField.InfPlaceDecomp
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped NumberField.PlaceDecomp
 open scoped NumberField.InfPlaceDecomp

@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Theorems.Thm_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_map
-import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
-import Theorems.Thm_WeierstrassCurve_exists_map_fstHom_eq_and_snd_coeff_nthSeries_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Theorems.Thm_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_map
+public import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
+public import Theorems.Thm_WeierstrassCurve_exists_map_fstHom_eq_and_snd_coeff_nthSeries_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_isComm_lift_powerSeries_formalGroup_coeff_nthSeries
 attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
 
@@ -69,7 +74,7 @@ theorem solution
     · simp [hρ, hb]
     · apply TrivSqZeroExt.ext
       · rw [DW2ELL.trunc_apply_fst]; simp [hb]
-      · rw [DW2ELL.trunc_apply_snd]; simp [PowerSeries.coeff_C, hd]
+      · rw [DW2ELL.trunc_apply_snd]; simp [hd]
   choose L hLρ hLπ using lift
   let E : WeierstrassCurve (PowerSeries W₀) := ⟨L E₁.a₁, L E₁.a₂, L E₁.a₃, L E₁.a₄, L E₁.a₆⟩
   have hfst : ∀ {a : DualNumber k} {b : k}, (TrivSqZeroExt.fstHom k k k).toRingHom a = b → TrivSqZeroExt.fst a = b :=

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Polynomial_valuation_root_dichotomy_of_kroneckerShape
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Polynomial_valuation_root_dichotomy_of_kroneckerShape
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_valuation_div_sub_one_lt_one_of_kroneckerShape
 
 set_option autoImplicit false

@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
-import Theorems.Thm_GaloisRep_exists_finiteFlat_pi_of_forall_smul_eq_of_not_dvd_discr
-import Theorems.Thm_GaloisRep_exists_finiteFlat_of_subalgebra_pi_algebraicClosure
-import Theorems.Thm_IntermediateField_not_dvd_discr_of_inertiaSubgroupIn_le_fixingSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
+public import Theorems.Thm_GaloisRep_exists_finiteFlat_pi_of_forall_smul_eq_of_not_dvd_discr
+public import Theorems.Thm_IntermediateField_not_dvd_discr_of_inertiaSubgroupIn_le_fixingSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_isFlatAt_ofResidualGaloisRep_of_isUnramifiedAt
 
 set_option autoImplicit false
@@ -256,7 +260,7 @@ theorem main {k : Type} [Field k] [Finite k] (ρ : ResidualGaloisRep k) {p : ℕ
     | H τ =>
       rw [MulAction.Quotient.smul_mk, smul_eq_mul, QuotientGroup.eq]
       have hmem : τ⁻¹ * σ⁻¹ * τ⁻¹⁻¹ ∈ Δ := hΔn.conj_mem _ (inv_mem (hKΔ σ hσ)) τ⁻¹
-      simpa only [inv_inv, mul_inv_rev, mul_assoc] using hmem
+      simpa only [inv_inv, mul_inv_rev] using hmem
 
   obtain ⟨G, _, _, hGfin, hGflat, hGcomm, e, he_add, he_act⟩ :=
     exists_constant_model p hp (Lvl ρA I)

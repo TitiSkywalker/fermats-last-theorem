@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_FrobeniusPowerDense
-import P2M.Util
-import P2M.Sol.S_MonoidHom_det_eq_of_trace_eq_of_exists_isFrobeniusAt_conj
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_FrobeniusPowerDense
+public import P2M.Util
+public import P2M.Sol.S_MonoidHom_det_eq_of_trace_eq_of_exists_isFrobeniusAt_conj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 theorem MonoidHom.det_eq_of_trace_eq_of_exists_isFrobeniusAt_conj

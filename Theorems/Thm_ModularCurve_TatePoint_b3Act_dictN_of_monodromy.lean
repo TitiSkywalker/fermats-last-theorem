@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_CycSubRootBridgeN
-import Definitions.Def_ModularCurve_SpecialisationBridge
-import P2M.Util
-import P2M.Sol.S_ModularCurve_TatePoint_b3Act_dictN_of_monodromy
+module
+public import Definitions.Def_ModularCurve_CycSubRootBridgeN
+public import Definitions.Def_ModularCurve_SpecialisationBridge
+public import P2M.Sol.S_ModularCurve_TatePoint_b3Act_dictN_of_monodromy
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped Classical
 theorem ModularCurve.TatePoint.b3Act_dictN_of_monodromy (N : ℕ) [NeZero N] (j₀ : Qbar)

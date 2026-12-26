@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComponentGroup
-import Definitions.Def_ModularCurve_CharacterLatticePairings
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComponentGroup
+public import Definitions.Def_ModularCurve_CharacterLatticePairings
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_characterLattice_evalHom_surjective_and_trivial_iff_const
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem sum_smul_dzlE (s₀ : S) (a : characterLattice S) :
   funext t
   simp only [Finset.sum_apply, Submodule.coe_smul_of_tower, coe_dzlE, Pi.smul_apply, Pi.sub_apply,
     smul_eq_mul, mul_sub, Finset.sum_sub_distrib, Pi.single_apply, mul_ite, mul_one, mul_zero,
-    Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    Finset.sum_ite_eq, if_true]
   by_cases ht : t = s₀ <;> simp [ht, ha]
 
 variable {G : Type*} [CommGroup G]

@@ -1,7 +1,13 @@
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.Finiteness.Nakayama
-import P2M.Util
+module
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Mathlib.RingTheory.Artinian.Module
+public import Mathlib.RingTheory.Finiteness.Nakayama
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MTorsionNeBot_of_surjective_of_finite
 
 set_option autoImplicit false

@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Theorems.Thm_M4aHerbrand_ideleClass_herbrandQuotient_eq_finrank
-import Theorems.Thm_M4aHerbrand_idelicNormCoset_index_eq_ideleClassTateCard
-import Theorems.Thm_M4aHerbrand_ideleClass_normCoset_index_ne_zero_and_finrank_dvd
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Theorems.Thm_NumberField_ideleClass_normCoset_index_dvd_finrank
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Theorems.Thm_M4aHerbrand_ideleClass_herbrandQuotient_eq_finrank
+public import Theorems.Thm_M4aHerbrand_idelicNormCoset_index_eq_ideleClassTateCard
+public import Theorems.Thm_M4aHerbrand_ideleClass_normCoset_index_ne_zero_and_finrank_dvd
+public import Theorems.Thm_NumberField_ideleClass_normCoset_index_dvd_finrank
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_ideleClassNorm_ker_eq_ideleClassDerive_range
 attribute [-instance] FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE
 attribute [-instance] LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN LanglandsTunnell.P2.Artin.primeAbove_liesOver LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal LanglandsTunnell.P2.Artin.primeAbove_finite Deep.NTSupply.instNormalRayClassSubgroup instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 FrobeniusDensity.isMaximal_ratPrimeIdeal LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal
@@ -28,7 +32,7 @@ noncomputable abbrev conj (τ : L ≃ₐ[K] L) : (A ⊗[K] L) ≃ₐ[A] (A ⊗[K
 
 omit [FiniteDimensional K L] [IsGalois K L] in
 theorem conj_tmul (τ : L ≃ₐ[K] L) (a : A) (l : L) : conj A τ (a ⊗ₜ[K] l) = a ⊗ₜ[K] τ l := by
-  simp [Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.map_tmul]
+  simp [Algebra.TensorProduct.congr_apply]
 
 private theorem _root_.R3HC1.main (z : A ⊗[K] L) :
     algebraMap A (A ⊗[K] L) (Algebra.norm A z) = ∏ τ : L ≃ₐ[K] L, conj A τ z := by
@@ -320,7 +324,7 @@ private theorem _root_.R3HC3.main (K L : Type) [Field K] [NumberField K] [Field 
       QuotientGroup.mk 1 := by
     rw [hx0 (QuotientGroup.mk _), hx0 (QuotientGroup.mk 1)]
   rw [QuotientGroup.eq, mul_one, Subgroup.mem_subgroupOf] at hq
-  simpa using (Subgroup.inv_mem_iff _).mp hq
+  exact (Subgroup.inv_mem_iff _).mp hq
 
 p2m_export "R3HC3" "main"
 end R3HC3

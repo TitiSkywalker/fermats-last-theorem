@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_IsCurveOver
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
 
-import Definitions.Def_AlgebraicCurve_StandardAnnulus
-import Theorems.Thm_AlgebraicCurve_Place_exists_forall_mem_iff_adjoin_sup_of_linearDisjoint
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import P2M.Util
+public import Definitions.Def_AlgebraicCurve_StandardAnnulus
+public import Theorems.Thm_AlgebraicCurve_Place_exists_forall_mem_iff_adjoin_sup_of_linearDisjoint
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_mem_disc_forall_evalAt_eq_zero_iff_dvd_of_prime
 
 set_option autoImplicit false
@@ -283,7 +288,7 @@ theorem solution
       have hinvV : (⟨(f : F), hS₁F₁ _ f.2⟩ : ↥(IntermediateField.adjoin k₀ (⇑(algebraMap L F) '' (↑K₁ : Set L)) ⊔ F₀))⁻¹ ∈ V :=
         ⟨1, f, hpf, by push_cast; rw [inv_mul_cancel₀ hf0]⟩
       have hinvP : ((f : F))⁻¹ ∈ P.toValuationSubring := by
-        have := (hP _).mpr hinvV; simpa using this
+        have := (hP _).mpr hinvV; exact this
       exact IsUnit.of_mul_eq_one (b := ⟨_, hinvP⟩) (Subtype.ext (mul_inv_cancel₀ hf0))
     · intro hpf hu
 
@@ -300,7 +305,7 @@ theorem solution
           exact eq_inv_of_mul_eq_one_left h2
         rw [← h1]; exact SetLike.coe_mem _
       have hinvV : (⟨(f : F), hS₁F₁ _ f.2⟩ : ↥(IntermediateField.adjoin k₀ (⇑(algebraMap L F) '' (↑K₁ : Set L)) ⊔ F₀))⁻¹ ∈ V := by
-        apply (hP _).mp; simpa using hinvP
+        apply (hP _).mp; exact hinvP
       obtain ⟨g, h, hh, e⟩ := hinvV
       apply hh
       have hhfg : h = f * g := by

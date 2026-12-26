@@ -1,35 +1,33 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_DedekindDomain_IntegralClosure
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finprod_eq_finprod_prod_extension
-import Theorems.Thm_LanglandsTunnell_Converse_conductorExponentAt_localChar_eq_zero_of_isUnramifiedCharAt
-import Theorems.Thm_LanglandsTunnell_Converse_finite_setOf_pinnedExp_ne_zero_of_continuous
-import Theorems.Thm_LanglandsTunnell_Converse_hasConductorExponentAt_localChar_zero_of_isUnramifiedCharAt
-import Theorems.Thm_LanglandsTunnell_HeckeTate_exists_archRootNumber_induced_of_finrank_eq_two
-import Theorems.Thm_LanglandsTunnell_HeckeTate_finite_setOf_stdRootNumberAt_ne_one_and_finite_setOf_pinnedExp_ne_zero
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_of_ramificationIdx_eq_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasConductorExponentAt_comp_norm_zero
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasConductorExponentAt_mul_of_hasConductorExponentAt_zero
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_comp_norm_of_inertiaDeg_eq_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_comp_norm_of_inertiaDeg_eq_two
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_eq_one_of_hasConductorExponentAt_zero
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_mul_of_hasConductorExponentAt_zero
-import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
-import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
-import Theorems.Thm_M4aHerbrand_exists_idelicNorm_uniformizerIdele_eq_pow_inertiaDeg_mul_localUnit
-import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
-import Theorems.Thm_NumberField_TateGlobal_localChar_mul_comp_idelicNorm_genuineBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finprod_eq_finprod_prod_extension
+public import Theorems.Thm_LanglandsTunnell_Converse_conductorExponentAt_localChar_eq_zero_of_isUnramifiedCharAt
+public import Theorems.Thm_LanglandsTunnell_Converse_finite_setOf_pinnedExp_ne_zero_of_continuous
+public import Theorems.Thm_LanglandsTunnell_Converse_hasConductorExponentAt_localChar_zero_of_isUnramifiedCharAt
+public import Theorems.Thm_LanglandsTunnell_HeckeTate_exists_archRootNumber_induced_of_finrank_eq_two
+public import Theorems.Thm_LanglandsTunnell_HeckeTate_finite_setOf_stdRootNumberAt_ne_one_and_finite_setOf_pinnedExp_ne_zero
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_of_ramificationIdx_eq_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
+public import Theorems.Thm_LanglandsTunnell_TateLocal_hasConductorExponentAt_comp_norm_zero
+public import Theorems.Thm_LanglandsTunnell_TateLocal_hasConductorExponentAt_mul_of_hasConductorExponentAt_zero
+public import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_comp_norm_of_inertiaDeg_eq_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_comp_norm_of_inertiaDeg_eq_two
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
+public import Theorems.Thm_M4aHerbrand_exists_idelicNorm_uniformizerIdele_eq_pow_inertiaDeg_mul_localUnit
+public import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
+public import Theorems.Thm_NumberField_TateGlobal_localChar_mul_comp_idelicNorm_genuineBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_heckeRootNumber_eq_mul_pinnedRootNumber_and_heckeConductor_eq_induced_of_finrank_eq_two
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers
 
@@ -257,7 +255,7 @@ theorem LanglandsTunnell.P2ind.heckeConductor_eq
     have hfinA : (Function.mulSupport A).Finite := by
       refine (LanglandsTunnell.Converse.finite_setOf_pinnedExp_ne_zero_of_continuous E μ hμ.2.1).subset ?_
       intro v hv
-      simp only [Function.mem_mulSupport, hA] at hv
+      simp only [hA] at hv
       simp only [Set.mem_setOf_eq]
       intro h0; apply hv
       by_cases hvS : v ∈ S
@@ -266,7 +264,7 @@ theorem LanglandsTunnell.P2ind.heckeConductor_eq
     have hfinB : (Function.mulSupport B).Finite := by
       refine (S.finite_toSet).subset ?_
       intro v hv
-      simp only [Function.mem_mulSupport, hB] at hv
+      simp only [hB] at hv
       by_contra hvS
       exact hv (by simp [Finset.mem_coe.not.mp hvS])
     have h1 : finiteConductor E μ S = ∏ᶠ v, A v := by
@@ -276,12 +274,12 @@ theorem LanglandsTunnell.P2ind.heckeConductor_eq
     have h2' : ∏ v : ↥S, (Ideal.absNorm v.1.asIdeal : ℝ) ^ (kOf E M ξ S v) = ∏ᶠ v, B v := by
       rw [finprod_eq_prod_of_mulSupport_subset B (s := S) (by
         intro v hv
-        simp only [Function.mem_mulSupport, hB] at hv
+        simp only [hB] at hv
         by_contra hvS
         exact hv (by simp [Finset.mem_coe.not.mp hvS]))]
       rw [← Finset.prod_coe_sort S]
       refine Finset.prod_congr rfl (fun v _ => ?_)
-      simp [hB, hq, dif_pos v.2]
+      simp [hB, hq]
     rw [h1, h2', ← finprod_mul_distrib hfinA hfinB]
     refine finprod_congr (fun v => ?_)
     by_cases hvS : v ∈ S <;> simp [hA, hB, hF, hvS]
@@ -371,7 +369,7 @@ private theorem _root_.LanglandsTunnell.P2ind.OffSAux.norm_apply_eq_one_of_isOfF
   obtain ⟨n, hn, hχn⟩ := hχ.exists_pow_eq_one
   have h1 : ((χ x : ℂˣ) : ℂ) ^ n = 1 := by
     have := congrArg (fun f : G →* ℂˣ => ((f x : ℂˣ) : ℂ)) hχn
-    simpa using this
+    exact this
   have h2 : ‖((χ x : ℂˣ) : ℂ)‖ ^ n = 1 := by rw [← norm_pow, h1, norm_one]
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) hn.ne').mp h2
 
@@ -513,7 +511,7 @@ theorem LanglandsTunnell.P2ind.localChar_comp_norm_uniformizerUnit
   have h2 : ∀ x, ((localChar μ v).comp (Units.map (Algebra.norm (v.adicCompletion E)))) x =
       μ ((genuineBaseChange E M).idelicNorm (Units.map (NumberField.AdelicLevel.finIncl (𝓞 M) M) (NumberField.AdelicLevel.localUnit (𝓞 M) M w.1 x))) := fun x => by
     have hx := congrArg (fun φ : (w.1.adicCompletion M)ˣ →* ℂˣ => φ x) h1
-    simp only [MonoidHom.mul_apply, localChar_apply, MonoidHom.one_apply, one_mul, MonoidHom.comp_apply] at hx
+    simp only [MonoidHom.mul_apply, localChar_apply, MonoidHom.one_apply, one_mul] at hx
     simp only [MonoidHom.comp_apply]
     exact hx.symm
   rw [h2]
@@ -759,7 +757,7 @@ theorem LanglandsTunnell.P2ind.heckeRootNumber_eq
         intro v
         split_ifs with hv
         · simp
-        · simp only [hG, hIv]; exact hgood v hv
+        · simp only [hIv]; exact hgood v hv
 
       have hlev : {v : HeightOneSpectrum (𝓞 E) | LanglandsTunnell.TateLocal.addCharLevel (NumberField.StandardAddChar.psiLocal E v) ≠ 0}.Finite := by
         have h := LanglandsTunnell.Converse.finite_setOf_pinnedExp_ne_zero_of_continuous E 1 continuous_const
@@ -775,7 +773,7 @@ theorem LanglandsTunnell.P2ind.heckeRootNumber_eq
         simp only [Set.mem_setOf_eq]
         intro h0
         apply hv
-        simp only [hIv, h0, Int.natAbs_zero, pow_zero, ite_self, ite_self]
+        simp only [hIv, h0, Int.natAbs_zero, pow_zero, ite_self]
       have hεfin := (LanglandsTunnell.HeckeTate.finite_setOf_stdRootNumberAt_ne_one_and_finite_setOf_pinnedExp_ne_zero E μ hμ)
       have hfg : (Function.mulSupport fun v => if v ∈ S then (1 : ℂ) else goodPlaceRootNumber E Pi μ v).Finite := by
         refine (hεfin.1.union hεfin.2).subset fun v hv => ?_

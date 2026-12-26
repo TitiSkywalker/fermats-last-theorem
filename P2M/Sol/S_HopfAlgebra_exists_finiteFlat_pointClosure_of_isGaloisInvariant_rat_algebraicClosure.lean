@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_quotientFlag_of_galoisStableChain
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_exists_quotientFlag_of_galoisStableChain
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_pointClosure_of_isGaloisInvariant_rat_algebraicClosure
 
 set_option autoImplicit false
@@ -43,9 +48,9 @@ theorem algHom_eq_of_ker_eq {S : Type} [CommRing S] [Algebra K S] (χ χ' : S �
     (h : RingHom.ker χ = RingHom.ker χ') : χ = χ' := by
   ext x
   have hx : x - algebraMap K S (χ x) ∈ RingHom.ker χ := by
-    simp [RingHom.mem_ker]
+    simp
   rw [h, RingHom.mem_ker, map_sub, AlgHom.commutes, sub_eq_zero] at hx
-  simpa using hx.symm
+  exact hx.symm
 
 theorem eq_zero_of_forall_algHom (hRK : Function.Injective (algebraMap R K)) (y : A)
     (hy : ∀ g : A →ₐ[R] K, g y = 0) : y = 0 := by
@@ -63,7 +68,7 @@ theorem eq_zero_of_forall_algHom (hRK : Function.Injective (algebraMap R K)) (y 
       (fun _ _ => Commute.all _ _)
   have hΦ : ∀ (k : K) (a : A) (g : X), Φ (k ⊗ₜ a) g = k * g a := by
     intro k a g
-    simp [Φ, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply, Pi.algHom_apply]
+    simp [Φ, Algebra.ofId_apply, Pi.algHom_apply]
 
   let G : X → (K ⊗[R] A →ₐ[K] K) := fun g => (Pi.evalAlgHom K (fun _ : X => K) g).comp Φ
   have hG : ∀ (g : X) (k : K) (a : A), G g (k ⊗ₜ a) = k * g a := fun g k a => hΦ k a g
@@ -105,7 +110,7 @@ theorem eq_zero_of_forall_algHom (hRK : Function.Injective (algebraMap R K)) (y 
     rw [AlgHom.toLinearMap_apply, map_sum]
     simp_rw [map_smul, hΦb]
     ext g'
-    simp [Finset.sum_apply, Pi.single_apply]
+    simp [Pi.single_apply]
   have hdim : Module.finrank K (K ⊗[R] A) = Module.finrank K (X → K) := by
     rw [Module.finrank_baseChange, Module.finrank_fintype_fun_eq_card, hcard]
   have hinj : Function.Injective Φ.toLinearMap :=
@@ -202,7 +207,7 @@ theorem solution
       (f g : WithConv (H →ₐ[R] AlgebraicClosure ℚ)),
       (∀ h : H, g h = σ (f h)) → e g = act σ (e f) := by
     intro σ f g hfg
-    simp only [act, Equiv.symm_apply_apply]
+    simp only [act]
     congr 1
     rw [← WithConv.toConv_ofConv g]
     congr 1
@@ -237,7 +242,7 @@ theorem solution
     · intro hx0
       change act σ x ∈ N0
       rw [hN0]
-      simp only [act, Equiv.symm_apply_apply]
+      simp only [act]
       exact hgal σ (e.symm x) hx0
     · intro _
       obtain rfl : j = 0 := Subsingleton.elim _ _

@@ -1,11 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_PresheafOfModules_InternalHom
-import Theorems.Thm_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
-import Definitions.Def_SheafOfModules_Monoidal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicCurve_RelCartier
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_module_iso_tensor
 
 set_option autoImplicit false
@@ -115,7 +117,7 @@ lemma mem_sectionsIdeal_of_locally {U : X.Opens} (s : Γ(X, U))
   obtain ⟨hVU, hV⟩ := V.2
   rw [mem_sectionsIdeal_iff] at hV
   have nat := ConcreteCategory.congr_hom (I.subschemeι.naturality (homOfLE hVU).op) s
-  simp only [CommRingCat.comp_apply] at nat
+  simp only at nat
   rw [map_zero]
   erw [← nat]
   exact hV

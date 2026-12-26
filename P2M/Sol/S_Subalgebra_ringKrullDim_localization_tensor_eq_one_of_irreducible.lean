@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsIntegrallyClosed_ringKrullDim_localization_tensor_eq_one_of_irreducible
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsIntegrallyClosed_ringKrullDim_localization_tensor_eq_one_of_irreducible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subalgebra_ringKrullDim_localization_tensor_eq_one_of_irreducible
 
 open scoped TensorProduct Polynomial

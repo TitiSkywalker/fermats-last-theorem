@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_smoothCuspRealizationAt_productionPinsOf_toFun_eq_of_isBoundedOnSiegelWindows_of_coversModCentre
 
 set_option autoImplicit false

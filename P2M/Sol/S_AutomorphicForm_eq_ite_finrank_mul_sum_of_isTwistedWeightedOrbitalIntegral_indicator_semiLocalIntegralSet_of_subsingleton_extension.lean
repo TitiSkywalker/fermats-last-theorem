@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Theorems.Thm_AutomorphicForm_twistedCentralizer_diagUnits2_eq_map_toTensorGL_centralizer_of_normString_eq_of_prime
-import Theorems.Thm_AutomorphicForm_relIndex_semiLocalIntegers_comap_sigmaTensor_sub_mulLeft_eq_absNorm_pow_min_of_subsingleton_extension
-import Theorems.Thm_AutomorphicForm_eq_ite_finrank_mul_sum_of_isTwistedWeightedOrbitalIntegral_indicator_semiLocalIntegralSet_of_relIndex_eq_of_subsingleton_extension
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Theorems.Thm_AutomorphicForm_twistedCentralizer_diagUnits2_eq_map_toTensorGL_centralizer_of_normString_eq_of_prime
+public import Theorems.Thm_AutomorphicForm_relIndex_semiLocalIntegers_comap_sigmaTensor_sub_mulLeft_eq_absNorm_pow_min_of_subsingleton_extension
+public import Theorems.Thm_AutomorphicForm_eq_ite_finrank_mul_sum_of_isTwistedWeightedOrbitalIntegral_indicator_semiLocalIntegralSet_of_relIndex_eq_of_subsingleton_extension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_eq_ite_finrank_mul_sum_of_isTwistedWeightedOrbitalIntegral_indicator_semiLocalIntegralSet_of_subsingleton_extension
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
 
@@ -45,11 +50,11 @@ theorem diagUnits2_mul (x y x' y' : (L ⊗[K] A)ˣ) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Units.val_mul]
   fin_cases i <;> fin_cases j <;>
-    simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.mul_apply]
 
 theorem diagUnits2_one : (diagUnits2 1 1 : GL (Fin 2) (L ⊗[K] A)) = 1 := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem list_prod_map_diagUnits2 (n : ℕ) (f g : ℕ → (L ⊗[K] A)ˣ) :
     ((List.range n).map fun i => diagUnits2 (f i) (g i)).prod =
@@ -112,13 +117,13 @@ theorem toTensorGL_diagUnits2 (a b : Aˣ) :
   change (Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A)
       ((diagUnits2 a b : GL (Fin 2) A) i j) = _
   fin_cases i <;> fin_cases j <;>
-    simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
+    simp
 
 theorem diagUnits2_injective {x y x' y' : (L ⊗[K] A)ˣ} (h : diagUnits2 x y = diagUnits2 x' y') :
     x = x' ∧ y = y' := by
   have h00 := congrArg (fun g : GL (Fin 2) (L ⊗[K] A) => (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) 0 0) h
   have h11 := congrArg (fun g : GL (Fin 2) (L ⊗[K] A) => (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) 1 1) h
-  simp only [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.of_apply, Matrix.cons_val',
+  simp only [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.cons_val',
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h00 h11
   exact ⟨Units.ext h00, Units.ext h11⟩
 

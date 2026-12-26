@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TatePoint
-import Definitions.Def_ModularCurve_SpecialisationVocab
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TatePoint
+public import Definitions.Def_ModularCurve_SpecialisationVocab
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_B3_goodModel_1728_spec
 
 set_option maxHeartbeats 6400000
@@ -113,7 +119,7 @@ theorem goodModel_1728_a₄ : (goodModel 1728).a₄ = -36 := by
 
 theorem goodModel_1728_a₆ : (goodModel 1728).a₆ = -HahnSeries.single (1 / 2 : ℚ) (1 : Qbar) := by
   rw [goodModel, scaleVC_1728, nearCurve_eq, variableChange_a₆]
-  simp only [ofJNe0Or1728, jNear_1728_sub, val_inv_sU, mul_zero, zero_mul, sub_zero, add_zero,
+  simp only [ofJNe0Or1728, jNear_1728_sub, val_inv_sU, zero_mul, sub_zero, add_zero,
     zero_pow (by norm_num : (2:ℕ) ≠ 0), zero_pow (by norm_num : (3:ℕ) ≠ 0)]
   rw [mul_neg, HahnSeries.single_pow, HahnSeries.single_pow, HahnSeries.single_mul_single]
   norm_num

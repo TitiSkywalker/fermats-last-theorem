@@ -1,16 +1,18 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_AutomorphicForm_exists_sesqForm_eq_peterssonIntegral_of_isGenuineCuspRealizationAt_of_isFundamentalDomain
-import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range_restrict_ideleNorm_det_Icc
-import Theorems.Thm_AutomorphicForm_SiegelCovering_coversModCentre_productionPinsGeneral_D_rat
-import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_isIdeleClassChar_and_admitsModulus_level_and_continuous_of_genuine
-import Theorems.Thm_RatIdele_exists_norm_apply_eq_ideleNorm_rpow
-import Definitions.Def_AutomorphicForm_PeterssonIntegral
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_not_exists_forall_apply_mul_heckeGen_eq_of_continuous
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_AutomorphicForm_exists_sesqForm_eq_peterssonIntegral_of_isGenuineCuspRealizationAt_of_isFundamentalDomain
+public import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range_restrict_ideleNorm_det_Icc
+public import Theorems.Thm_AutomorphicForm_SiegelCovering_coversModCentre_productionPinsGeneral_D_rat
+public import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_isIdeleClassChar_and_admitsModulus_level_and_continuous_of_genuine
+public import Theorems.Thm_RatIdele_exists_norm_apply_eq_ideleNorm_rpow
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+public import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_not_exists_forall_apply_mul_heckeGen_eq_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_Converse_exists_finset_sq_eq_real_mul_b_and_norm_sq_lt_of_isArithGenuineCuspRealizable
@@ -81,11 +83,11 @@ private theorem heckeGen_eq_E (v : HeightOneSpectrum (𝓞 ℚ)) :
     · subst hw
       rw [AdelicDock.mapMatrix_localMat_self]
       ext i j
-      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleFin_apply, finAdeleEval_apply]
+      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, finAdeleEval_apply]
       exact heckeGenAt_snd_apply_self (uniformizerUnit ℚ w) i j
     · rw [AdelicDock.mapMatrix_localMat_of_ne (𝓞 ℚ) ℚ v _ hw]
       ext i j
-      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleFin_apply, finAdeleEval_apply]
+      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleFin_apply]
       exact heckeGenAt_snd_apply_of_ne (uniformizerUnit ℚ v) hw i j
 
 private theorem mapMatrix_scalar {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (r : A) :
@@ -93,7 +95,7 @@ private theorem mapMatrix_scalar {A B : Type*} [CommRing A] [CommRing B] (f : A 
   ext i j
   by_cases hij : i = j
   · subst hij; simp
-  · simp [Matrix.scalar_apply, Matrix.diagonal_apply_ne _ hij]
+  · simp [Matrix.diagonal_apply_ne _ hij]
 
 private theorem centralScalar_det_E (v : HeightOneSpectrum (𝓞 ℚ)) (k : GL (Fin 2) (v.adicCompletion ℚ)) :
     centralScalar (𝓞 ℚ) ℚ (Matrix.GeneralLinearGroup.det (E v k)) =
@@ -166,7 +168,7 @@ private theorem local_identity (v : HeightOneSpectrum (𝓞 ℚ)) :
   rw [h1, h2, h3, Matrix.det_diagonal]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply, Matrix.diagonal_apply, Matrix.vecMul_diagonal]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply, Matrix.vecMul_diagonal]
 
 private theorem centralScalar_det_gen_mul_inv_mem_doubleCoset {N : Ideal (𝓞 ℚ)} (hN : N ≠ ⊥)
     {v : HeightOneSpectrum (𝓞 ℚ)} (hv : ¬ v.asIdeal ∣ N) :
@@ -339,7 +341,7 @@ private theorem sum_tr_eq_smul {n : ℕ} {a : ℂ} {reps : Fin n → AdelicGL2 (
     (heig : ∀ g : AdelicGL2 (𝓞 ℚ) ℚ, ∑ i, D.R.toFun (g * reps i) = a * D.R.toFun g) :
     (∑ i, tr D.R.toFun (reps i)) = a • D.R.toFun := by
   funext g
-  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, tr_apply]
+  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   exact heig g
 
 private theorem cov_factor_gen_eq_norm_b {v : HeightOneSpectrum (𝓞 ℚ)} (hv : v ∉ D.R.exceptionalSet) :
@@ -558,7 +560,7 @@ private theorem span_props {φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ} (hc : Continu
   | smul c y _ hy =>
     refine ⟨hy.1.const_smul c, fun γ g => ?_, fun z g => ?_⟩
     · simp only [Pi.smul_apply, hy.2.1]
-    · simp only [Pi.smul_apply, smul_eq_mul, hy.2.2]
+    · simp only [Pi.smul_apply, hy.2.2]
       ring
 
 private theorem integrand_self_eq (x : AdelicGL2 (𝓞 ℚ) ℚ → ℂ) (s : ℝ) (g : AdelicGL2 (𝓞 ℚ) ℚ) :

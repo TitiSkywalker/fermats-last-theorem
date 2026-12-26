@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_existsUnique_algHom_residue_eq_of_flat_of_map_maximalIdeal_eq_of_isSeparable_of_isAdicComplete
-import Theorems.Thm_IsLocalRing_exists_isLocalRing_etale_free_residueField_algEquiv
-import Theorems.Thm_AdicCompletion_exists_isLocalRing_and_existsUnique_lift_of_isArtinianRing
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_existsUnique_algHom_residue_eq_of_flat_of_map_maximalIdeal_eq_of_isSeparable_of_isAdicComplete
+public import Theorems.Thm_IsLocalRing_exists_isLocalRing_etale_free_residueField_algEquiv
+public import Theorems.Thm_AdicCompletion_exists_isLocalRing_and_existsUnique_lift_of_isArtinianRing
+public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_exists_moduleFinite_etale_adicCompletion_tensorProduct_of_flat_of_map_maximalIdeal_eq
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 
@@ -96,7 +101,7 @@ theorem exists_lift_ringHom (f : B →+* T) (hf : x.map f ≤ J) :
         ext b
         simp
       rw [h2, Ideal.map_quotient_self] at h1
-      simpa using h1
+      exact h1
     rw [this, map_zero]
 
 end Lift
@@ -113,10 +118,9 @@ theorem ringHom_ext_of_le (F₁ F₂ : AdicCompletion x B →+* T)
   ext s
   refine IsHausdorff.eq_iff_smodEq (I := J) |>.mpr fun n => ?_
   obtain ⟨b, hb⟩ := exists_sub_mem_pow x s n
-  have e1 : F₁ (algebraMap B _ b) = F₂ (algebraMap B _ b) := by
-    simpa using congrArg (fun φ : B →+* T => φ b) h
+  have e1 : F₁ (algebraMap B _ b) = F₂ (algebraMap B _ b) := congrArg (fun φ : B →+* T => φ b) h
   have : F₁ s - F₂ s = F₁ (s - algebraMap B _ b) - F₂ (s - algebraMap B _ b) := by
-    simp [map_sub, e1]
+    simp [e1]
   rw [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top, this]
   exact Submodule.sub_mem _ (Ideal.map_le_iff_le_comap.mp (h₁ n) hb) (Ideal.map_le_iff_le_comap.mp (h₂ n) hb)
 
@@ -168,7 +172,7 @@ theorem residueField_finite_and_isSeparable
     rintro _ ⟨d, rfl⟩
     refine ⟨(1 : ResidueField R₀) ⊗ₜ residue D d, ?_⟩
     change θ (1 ⊗ₜ residue D d) = residue S (jD d)
-    simp [θ, bD, Algebra.TensorProduct.lift_tmul, ResidueField.map_residue]
+    simp [θ, bD, ResidueField.map_residue]
   refine ⟨Module.Finite.of_surjective θ.toLinearMap hθ, ?_⟩
   haveI : Algebra.FormallyUnramified (ResidueField V) (ResidueField D) :=
     Algebra.FormallyUnramified.of_isSeparable _ _
@@ -303,7 +307,7 @@ theorem core
     have hθn : (maximalIdeal S ^ n).map ((ψ : E →+* S).comp (φ : S →+* E)) ≤ maximalIdeal S ^ n := by
       rw [Ideal.map_pow]; exact Ideal.pow_right_mono hθ n
     have := Ideal.map_le_iff_le_comap.mp hθn hst
-    simpa using this
+    exact this
 
   let e : E ≃ₐ[R₀] S := AlgEquiv.ofAlgHom ψ φ hψφ hφψ
   refine ⟨Module.Finite.equiv e.toLinearEquiv, Algebra.Etale.of_equiv e, ?_⟩
@@ -311,7 +315,7 @@ theorem core
   · exact ((IsLocalRing.local_hom_TFAE (algebraMap R₀ S)).out 0 2).mp ‹_›
   · intro s hs
     have h1 : φ s ∈ (maximalIdeal R₀).map (algebraMap R₀ E) := by rw [h𝔪E]; exact hφloc s hs
-    have h2 : ψ (φ s) = s := by simpa using congrArg (fun h : S →ₐ[R₀] S => h s) hψφ
+    have h2 : ψ (φ s) = s := congrArg (fun h : S →ₐ[R₀] S => h s) hψφ
     rw [← h2]
     have : ((maximalIdeal R₀).map (algebraMap R₀ E)).map (ψ : E →+* S) =
         (maximalIdeal R₀).map (algebraMap R₀ S) := by
@@ -392,7 +396,7 @@ theorem solution
     | tmul c d =>
       have : (c ⊗ₜ[V] d : B) = algebraMap C B c * ((1 : C) ⊗ₜ d) := by
         change (c ⊗ₜ[V] d : C ⊗[V] D) = algebraMap C (C ⊗[V] D) c * ((1 : C) ⊗ₜ[V] d)
-        simp [Algebra.TensorProduct.algebraMap_apply, Algebra.TensorProduct.tmul_mul_tmul]
+        simp [Algebra.TensorProduct.tmul_mul_tmul]
       rw [this, map_mul, ← hCS, ← hFC, ← hjD]
       exact Subalgebra.mul_mem _ (Subalgebra.algebraMap_mem _ _) (Algebra.subset_adjoin ⟨d, rfl⟩)
     | add b₁ b₂ h₁ h₂ => rw [map_add]; exact Subalgebra.add_mem _ h₁ h₂
@@ -410,7 +414,7 @@ theorem solution
     intro T _ _ _ _ _ _ _ τ hτ gD hgD
     have htmul : ∀ (c : C) (d : D), (c ⊗ₜ[V] d : B) = algebraMap C B c * ((1 : C) ⊗ₜ d) := fun c d => by
       change (c ⊗ₜ[V] d : C ⊗[V] D) = algebraMap C (C ⊗[V] D) c * ((1 : C) ⊗ₜ[V] d)
-      simp [Algebra.TensorProduct.algebraMap_apply, Algebra.TensorProduct.tmul_mul_tmul]
+      simp [Algebra.TensorProduct.tmul_mul_tmul]
 
     let f₁ : C →ₐ[V] T := (IsScalarTower.toAlgHom V R₀ T).comp (IsScalarTower.toAlgHom V C R₀)
     let f₀ : B →ₐ[V] T := Algebra.TensorProduct.lift f₁ gD (fun _ _ => Commute.all _ _)

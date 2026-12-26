@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_C4Character
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_liftTraceSeed_quatH_table_eq_artinValue4
+module
+public import Definitions.Def_LanglandsTunnell_C4Character
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_liftTraceSeed_quatH_table_eq_artinValue4
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
 

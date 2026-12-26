@@ -1,18 +1,18 @@
-import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import Definitions.Def_AutomorphicForm_GL2TwistedMonomialFibres
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import Mathlib.MeasureTheory.Function.JacobianOneDim
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
+public import Definitions.Def_AutomorphicForm_GL2TwistedMonomialFibres
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Twisted_twistedTransforms_monomialInput_eq_fibreSides
 
 set_option autoImplicit false
@@ -167,7 +167,7 @@ private theorem unitaryElt_unitary (ψ η ξ₁ ξ₂ : ℝ) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
       Matrix.one_apply, Fin.zero_eta, Fin.mk_one, Fin.isValue, Complex.star_def, map_mul, map_neg,
       Complex.conj_ofReal, h₁, h₁', h₂, h₂', if_true, if_false, one_ne_zero, zero_ne_one]
   · linear_combination ((Real.cos η : ℂ) ^ 2 * (Complex.exp (-(ξ₁ * Complex.I)) * Complex.exp (ξ₁ * Complex.I)) +
@@ -185,7 +185,7 @@ private theorem unitaryAverage_one : unitaryAverage (fun _ => (1 : ℂ)) = 1 := 
     intro η
     simp only [mul_one, ← Complex.ofReal_mul]
     rw [intervalIntegral.integral_ofReal, intervalIntegral.integral_ofReal]
-    simp only [intervalIntegral.integral_const, smul_eq_mul, sub_zero]
+    simp only [intervalIntegral.integral_const, sub_zero]
     congr 1
     ring
   have h3 : (∫ η in (0 : ℝ)..(Real.pi / 2), (((2 * Real.pi) ^ 2 * (Real.sin η * Real.cos η) : ℝ) : ℂ)) =
@@ -274,7 +274,7 @@ private theorem conjEntries_splitElt_coe (a₁ a₂ : ℝ) (v : ℂ) (h : 0 < a�
       !![(Real.sqrt a₁ : ℂ), (starRingEnd ℂ) v; 0, (Real.sqrt a₂ : ℂ)] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [conjEntries, Matrix.GeneralLinearGroup.map, splitElt_coe, Complex.conj_ofReal]
+    simp [conjEntries, splitElt_coe, Complex.conj_ofReal]
 
 private theorem invFrobSq_splitElt (a₁ a₂ : ℝ) (v : ℂ) (h : 0 < a₁ ∧ 0 < a₂) :
     invFrobSq (twistedSplitElt a₁ a₂ v h) = a₁ + a₂ + (v.re ^ 2 + v.im ^ 2) := by
@@ -282,7 +282,7 @@ private theorem invFrobSq_splitElt (a₁ a₂ : ℝ) (v : ℂ) (h : 0 < a₁ ∧
   have h2 : Real.sqrt a₂ * Real.sqrt a₂ = a₂ := Real.mul_self_sqrt h.2.le
   simp only [invFrobSq, splitElt_coe, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two,
     Matrix.conjTranspose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one, Complex.star_def, Complex.conj_ofReal, Complex.add_re, Complex.mul_re,
+    Matrix.cons_val_fin_one, Complex.star_def, Complex.conj_ofReal, Complex.add_re, Complex.mul_re,
     Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re, Complex.conj_im, map_zero, Complex.zero_re, Complex.zero_im]
   linear_combination h1 + h2
 
@@ -293,7 +293,7 @@ private theorem invTraceNorm_re_splitElt (a₁ a₂ : ℝ) (v : ℂ) (h : 0 < a�
   simp only [invTraceNorm, Units.val_mul, splitElt_coe, conjEntries_splitElt_coe, Matrix.trace_fin_two,
     Matrix.mul_apply,
     Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
-    Matrix.cons_val_fin_one, Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re,
+    Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re,
     Complex.conj_im, Complex.zero_re, Complex.zero_im]
   linear_combination h1 + h2
 
@@ -312,7 +312,7 @@ private theorem invSecondRe_splitElt (a₁ a₂ : ℝ) (v : ℂ) (h : 0 < a₁ �
   simp only [invSecondRe, Units.val_mul, splitElt_coe, conjEntries_splitElt_coe, Matrix.trace_fin_two,
     Matrix.mul_apply,
     Fin.sum_univ_two, Matrix.conjTranspose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Complex.star_def, Complex.conj_ofReal,
+    Matrix.cons_val_one, Matrix.cons_val_fin_one, Complex.star_def, Complex.conj_ofReal,
     Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
     Complex.conj_re,
     Complex.conj_im, map_zero, Complex.zero_re, Complex.zero_im]
@@ -350,9 +350,9 @@ private theorem input_polar (i l : ℕ) (c : ℝ → ℂ) (a₁ a₂ : ℝ) (h :
         ((monomialInput i l (twistedSplitElt a₁ a₂ (Complex.polarCoord.symm p) h) : ℝ) : ℂ) =
       radial i l c a₁ a₂ (a₁ + a₂ + p.1 ^ 2) * ((Real.cos p.2 ^ (2 * i) * Real.sin p.2 ^ (2 * l) : ℝ) : ℂ) := by
   have hre : (Complex.polarCoord.symm p).re = p.1 * Real.cos p.2 := by
-    simp [Complex.polarCoord_symm_apply, Complex.cos_ofReal_re, Complex.sin_ofReal_re]
+    simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re]
   have him : (Complex.polarCoord.symm p).im = p.1 * Real.sin p.2 := by
-    simp [Complex.polarCoord_symm_apply, Complex.cos_ofReal_re, Complex.sin_ofReal_re]
+    simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re]
   have hsq : (p.1 * Real.cos p.2) ^ 2 + (p.1 * Real.sin p.2) ^ 2 = p.1 ^ 2 := by
     linear_combination p.1 ^ 2 * Real.cos_sq_add_sin_sq p.2
   rw [invFrobSq_splitElt, monomialInput_splitElt, hre, him, hsq, radial, fibreMonomialFactor, add_sub_cancel_left,
@@ -389,7 +389,7 @@ private theorem two_sqrt_le (a₁ a₂ : ℝ) (h : 0 < a₁ ∧ 0 < a₂) : 2 * 
   have h1 : Real.sqrt a₁ * Real.sqrt a₁ = a₁ := Real.mul_self_sqrt h.1.le
   have h2 : Real.sqrt a₂ * Real.sqrt a₂ = a₂ := Real.mul_self_sqrt h.2.le
   rw [Real.sqrt_mul h.1.le]
-  nlinarith [sq_nonneg (Real.sqrt a₁ - Real.sqrt a₂)]
+  linarith [sq_nonneg (Real.sqrt a₁ - Real.sqrt a₂)]
 
 private theorem measurable_monomialFactor (i l : ℕ) (d x : ℝ) :
     Measurable fun T : ℝ => ((fibreMonomialFactor i l T d x : ℝ) : ℂ) := by
@@ -429,7 +429,7 @@ private theorem level_hasCompactSupport (c : ℝ → ℂ) (hcs : HasCompactSuppo
   refine HasCompactSupport.intro (isCompact_Icc (a := -Real.sqrt (max R 0)) (b := Real.sqrt (max R 0))) fun s hs => ?_
   apply image_eq_zero_of_notMem_tsupport
   intro hmem
-  have hb : |x + s ^ 2| ≤ R := by simpa [Real.dist_eq] using hR hmem
+  have hb : |x + s ^ 2| ≤ R := by simpa using hR hmem
   have hs' : max R 0 < s ^ 2 := by
     rcases lt_or_ge s (-Real.sqrt (max R 0)) with h1 | h1
     · nlinarith [Real.sq_sqrt (le_max_right R 0), Real.sqrt_nonneg (max R 0)]
@@ -535,7 +535,7 @@ private theorem Q_pos {θ : ℝ} (hθ : θ ∈ Set.Ioo 0 Real.pi) (A : ℝ) : 0 
   have hsin : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi hθ.1 hθ.2
   have h := Real.sin_sq_add_cos_sq θ
   unfold Q
-  nlinarith [sq_nonneg (A - Real.cos θ), pow_pos hsin 2]
+  linarith [sq_nonneg (A - Real.cos θ), pow_pos hsin 2]
 
 private noncomputable def fibreAngle (θ A : ℝ) : ℝ :=
   Real.arctan (Real.cos (θ / 2) / Real.sin (θ / 2) * ((A - 1) / (A + 1)))
@@ -647,11 +647,11 @@ private theorem arcLength_eq_two_mul {r ρ₀ θ : ℝ} (hr : 0 < r) (hρ0 : 0 <
   have hcos1 : Real.cos θ < 1 := by
     have hs := half_sin_pos hθ
     rw [cos_eq_half θ]
-    nlinarith [pow_pos hs 2]
+    linarith [pow_pos hs 2]
   have hden : r * (ρ₀ + ρ₀⁻¹) - 2 * r * Real.cos θ ≠ 0 := by
     have h2 : 2 ≤ ρ₀ + ρ₀⁻¹ := by nlinarith [sq_nonneg (ρ₀ - 1), hρA, hρ0]
     have h3 : 0 < r * (ρ₀ + ρ₀⁻¹) - 2 * r * Real.cos θ := by
-      nlinarith [mul_le_mul_of_nonneg_left h2 hr.le, mul_lt_mul_of_pos_left hcos1 hr]
+      linarith [mul_le_mul_of_nonneg_left h2 hr.le, mul_lt_mul_of_pos_left hcos1 hr]
     exact h3.ne'
   have h2s : 2 * Real.sin (θ / 2) ^ 2 = 1 - Real.cos θ := by
     rw [cos_eq_half θ]
@@ -974,7 +974,7 @@ private theorem monomial_of_bases (i l : ℕ) (T x E d : ℝ) {b₁ b₂ : ℝ} 
     ((T - x + E) / (2 * (T + 2 * d))) ^ i * ((T - x - E) / (2 * (T - 2 * d))) ^ l =
       fibreMonomialFactor i l T d x * b₁ ^ i * b₂ ^ l := by
   rw [← div_div, h₁, ← div_div, h₂]
-  simp only [fibreMonomialFactor, mul_pow, pow_add, div_eq_mul_inv, mul_inv]
+  simp only [fibreMonomialFactor, mul_pow, pow_add, div_eq_mul_inv]
   ring
 
 private theorem monomialInput_ellipticElt_of_ne (i l : ℕ) (r θ ρ : ℝ) (u : ℂ) (hr : 0 < r) (hρ : 0 < ρ)
@@ -1168,7 +1168,7 @@ private theorem integral_level_subst (K : ℝ → ℂ) {r θ A : ℝ} (hr : 0 < 
 private theorem sin_sq_le_Q (θ A : ℝ) : Real.sin θ ^ 2 ≤ Q θ A := by
   have h := Real.sin_sq_add_cos_sq θ
   unfold Q
-  nlinarith [sq_nonneg (A - Real.cos θ)]
+  linarith [sq_nonneg (A - Real.cos θ)]
 
 private theorem two_mul_lt_of_threshold {r A T : ℝ} (hr : 0 < r) (hA : 0 < A) (hT : r * (A + A⁻¹) < T) :
     2 * r < T := by
@@ -1412,7 +1412,7 @@ private theorem swap_radius (i l : ℕ) {c : ℝ → ℂ} (hc : Continuous c) (h
       simp only [F₁, Set.indicator_apply, Set.mem_setOf_eq]
     have h2 : Set.Ioi (0 : ℝ) ∩ {ρ : ℝ | 0 < ρ ∧ ρ ^ 2 < A} = Set.Ioo 0 (Real.sqrt A) := by
       ext ρ
-      simp only [Set.mem_inter_iff, Set.mem_Ioi, Set.mem_setOf_eq, Set.mem_Ioo]
+      simp only [Set.mem_inter_iff, Set.mem_Ioi, Set.mem_setOf_eq]
       constructor
       · rintro ⟨h0, -, h2⟩
         exact ⟨h0, (Real.lt_sqrt h0.le).2 h2⟩
@@ -1510,7 +1510,7 @@ private theorem swap_level (i l : ℕ) {c : ℝ → ℂ} (hc : Continuous c) (hc
       simp only [F₂, Set.indicator_apply, Set.mem_setOf_eq]
     have h2 : Set.Ioi (0 : ℝ) ∩ {A : ℝ | 0 < A ∧ r * (A + A⁻¹) < T} = {A : ℝ | 0 < A ∧ r * (A + A⁻¹) < T} := by
       ext A
-      simp only [Set.mem_inter_iff, Set.mem_Ioi, Set.mem_setOf_eq]
+      simp only [Set.mem_inter_iff, Set.mem_setOf_eq]
       tauto
     have hmeas : MeasurableSet {A : ℝ | 0 < A ∧ r * (A + A⁻¹) < T} :=
       (measurableSet_lt measurable_const measurable_id).inter
@@ -1532,11 +1532,11 @@ private theorem rootLevel_props {r T : ℝ} (hr : 0 < r) (hT : 2 * r < T) :
     0 < rootLevel r T ∧ rootLevel r T < 1 ∧ r * (rootLevel r T + (rootLevel r T)⁻¹) = T := by
   have hT0 : 0 < T := by linarith
   have hprod : 0 < (T - 2 * r) * (T + 2 * r) := mul_pos (by linarith) (by linarith)
-  have hD2 : Real.sqrt (T ^ 2 - 4 * r ^ 2) ^ 2 = T ^ 2 - 4 * r ^ 2 := Real.sq_sqrt (by nlinarith [hprod])
+  have hD2 : Real.sqrt (T ^ 2 - 4 * r ^ 2) ^ 2 = T ^ 2 - 4 * r ^ 2 := Real.sq_sqrt (by linarith [hprod])
   have hD0 : 0 ≤ Real.sqrt (T ^ 2 - 4 * r ^ 2) := Real.sqrt_nonneg _
-  have hDT : Real.sqrt (T ^ 2 - 4 * r ^ 2) < T := (Real.sqrt_lt' hT0).2 (by nlinarith [mul_pos hr hr])
+  have hDT : Real.sqrt (T ^ 2 - 4 * r ^ 2) < T := (Real.sqrt_lt' hT0).2 (by linarith [mul_pos hr hr])
   have hDr : T - 2 * r < Real.sqrt (T ^ 2 - 4 * r ^ 2) :=
-    (Real.lt_sqrt (by linarith)).2 (by nlinarith [mul_pos hr (sub_pos.2 hT)])
+    (Real.lt_sqrt (by linarith)).2 (by linarith [mul_pos hr (sub_pos.2 hT)])
   have h0 : 0 < rootLevel r T := div_pos (by linarith) (by linarith)
   have hinv : (rootLevel r T)⁻¹ = (T + Real.sqrt (T ^ 2 - 4 * r ^ 2)) / (2 * r) := by
     refine inv_eq_of_mul_eq_one_right ?_
@@ -1563,7 +1563,7 @@ private theorem dom_eq_Ioo {r T : ℝ} (hr : 0 < r) (hT : 2 * r < T) :
     have hAi : A * A⁻¹ = 1 := mul_inv_cancel₀ hA.ne'
     linear_combination (-A) * hlev + r * hprod - r * hAi
   ext A
-  simp only [Set.mem_setOf_eq, Set.mem_Ioo]
+  simp only [Set.mem_setOf_eq]
   constructor
   · rintro ⟨hA, hAT⟩
     have key : r * ((A - rootLevel r T) * (A - (rootLevel r T)⁻¹)) < 0 := by
@@ -1738,5 +1738,4 @@ theorem solution
     twistedSplitTransform (fun g : GL (Fin 2) ℂ => c (invFrobSq g) * ((monomialInput i l g : ℝ) : ℂ)) a₁ a₂ =
         splitFibreSide i l c a₁ a₂ ∧
     twistedEllipticTransform (fun g : GL (Fin 2) ℂ => c (invFrobSq g) * ((monomialInput i l g : ℝ) : ℂ)) r θ =
-        ellipticFibreSide i l c r θ := by
-  exact ⟨SplitFibre.split_side i l c hc hcs a₁ a₂ ha₁ ha₂, EllipticFibreArc.elliptic_conjunct i l hc hcs hr hθ⟩
+        ellipticFibreSide i l c r θ := ⟨SplitFibre.split_side i l c hc hcs a₁ a₂ ha₁ ha₂, EllipticFibreArc.elliptic_conjunct i l hc hcs hr hθ⟩

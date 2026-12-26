@@ -1,18 +1,18 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_kw_a2_sixU_class_eq_addMap_of_delta_ne_zero
-import Theorems.Thm_WeierstrassProjModel_sixU_toE_over
-import Mathlib.AlgebraicGeometry.FunctionField
-import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
-import Mathlib.AlgebraicGeometry.Geometrically.Integral
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
-import Mathlib.AlgebraicGeometry.Limits
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_kw_a2_sixU_class_eq_addMap_of_delta_ne_zero
+public import Theorems.Thm_WeierstrassProjModel_sixU_toE_over
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_perChartCompat_of_smooth
 
 set_option Elab.async false
+set_option Elab.async true
 
 section MEGA_prelude_pcc_lean
 
@@ -628,7 +628,7 @@ theorem kw_lrDcp_eval (K : Type u) [Field K] [Algebra R K] (i j : Fin 3) (l : Fi
         = kw_lrAptb_tF (R := R) K := by
       rw [← ha]
       simp only [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, kw_lrSixU_locMap]
-    simpa using congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
+    exact congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
   let ψ : ((𝒜 i) ⊗[R] (𝒜 j)) →ₐ[R] K :=
     { ρl.comp (algebraMap ((𝒜 i) ⊗[R] (𝒜 j)) (Localization.Away (kw_lrSixU W i j l))) with
       commutes' := fun r => RingHom.congr_fun hρalg r }

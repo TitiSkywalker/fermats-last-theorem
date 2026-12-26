@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_NumberField_AdelicLevel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_AdelicLevel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_finite_forall_localFamily_eq_on_units_of_trivial_on_congruenceUnits
 
 set_option autoImplicit false
@@ -85,7 +91,7 @@ theorem isOpen_U' (v : HeightOneSpectrum (𝓞 K)) (hN : N ≠ ⊥) : IsOpen ((U
       (fun x : O K v => (((x : (v.adicCompletion K)ˣ)) : v.adicCompletion K) - 1) ⁻¹'
         {y : v.adicCompletion K | Valued.v y ≤ idealBound (𝓞 K) N v} := by
     ext x
-    simp only [U', Subgroup.coe_subgroupOf, Set.mem_preimage, SetLike.mem_coe, mem_U, Set.mem_setOf_eq]
+    simp only [Subgroup.coe_subgroupOf, Set.mem_preimage, SetLike.mem_coe, mem_U, Set.mem_setOf_eq]
     exact ⟨fun h => h.2, fun h => ⟨x.2, h⟩⟩
   rw [h1]
   exact (isOpen_setOf_valued_le_idealBound (K := K) v hN).preimage

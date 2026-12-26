@@ -1,8 +1,13 @@
-import Definitions.Def_GaloisRep_DeformationRingData
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
-import P2M.Util
-import P2M.Sol.S_GaloisRep_DeformationRingData_length_cotangent_eq_of_forall_iff
+module
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_DeformationRingData_length_cotangent_eq_of_forall_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

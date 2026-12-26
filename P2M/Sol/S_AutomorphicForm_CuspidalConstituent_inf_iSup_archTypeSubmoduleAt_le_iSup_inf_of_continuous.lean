@@ -1,10 +1,13 @@
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_finiteDimensional_span_rightTranslate_of_mem_iSup_archTypeSubmoduleAt
-import Theorems.Thm_Representation_exists_isCompl_forall_mem_of_compactSpace_of_continuous
-import Theorems.Thm_AutomorphicForm_isCompact_rowIsometrySubgroup_detOne
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_finiteDimensional_span_rightTranslate_of_mem_iSup_archTypeSubmoduleAt
+public import Theorems.Thm_Representation_exists_isCompl_forall_mem_of_compactSpace_of_continuous
+public import Theorems.Thm_AutomorphicForm_isCompact_rowIsometrySubgroup_detOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_inf_iSup_archTypeSubmoduleAt_le_iSup_inf_of_continuous
 attribute [-instance] AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar
 
@@ -167,7 +170,7 @@ private theorem key (m : ℕ) (ρs : Fin m → ArchRepAt F w) (r : ℕ) (σs : F
         rw [hS₂eq]
         exact v.2
       obtain ⟨u, hu, huv⟩ := Submodule.mem_map.mp hvS₂
-      have : u = v := Subtype.ext (by simpa using huv)
+      have : u = v := Subtype.ext (huv)
       exact this ▸ hu
     have hPbot : P = ⊥ := by
       have := hcompl.inf_eq_bot

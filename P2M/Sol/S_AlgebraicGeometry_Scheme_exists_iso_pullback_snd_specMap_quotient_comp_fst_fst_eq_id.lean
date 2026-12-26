@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_iso_pullback_snd_specMap_quotient_comp_fst_fst_eq_id
 
 set_option autoImplicit false
@@ -114,7 +120,7 @@ theorem solution
               show χ.toRingHom.comp (algebraMap k B) = RingHom.id k from RingHom.ext fun x => χ.commutes x,
               CommRingCat.ofHom_id, Spec.map_id, Category.comp_id]) := by
     apply pullback.hom_ext
-    · simp only [Φ, Φ₁, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, Category.comp_id]
-    · simp only [Φ, Φ₁, Category.assoc, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+    · simp only [Φ, Φ₁, Category.assoc, pullback.lift_fst, Category.comp_id]
+    · simp only [Φ, Φ₁, Category.assoc, pullback.lift_fst, pullback.lift_snd, pullback.lift_snd_assoc]
   exact ⟨(Scheme.Modules.pullbackComp Φ (pullback.fst ϖ σ)).app _ ≪≫
     (Scheme.Modules.pullbackComp (Φ ≫ pullback.fst ϖ σ) _).app N ≪≫ (Scheme.Modules.pullbackCongr hs).app N⟩

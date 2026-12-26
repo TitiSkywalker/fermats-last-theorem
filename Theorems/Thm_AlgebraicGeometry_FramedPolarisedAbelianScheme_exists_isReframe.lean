@@ -1,8 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_ThetaReframe
-import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_isReframe
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaReframe
+public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+public import P2M.Sol.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_isReframe
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left
 
 set_option autoImplicit false

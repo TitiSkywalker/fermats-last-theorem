@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_IsQuadrupleOf_pullback_of_isTranslateEven
 
 set_option autoImplicit false
@@ -51,7 +57,7 @@ theorem line_pullback_act (d : DeligneDatum (K := K) π C) (L : FullLattice 𝒪
   show (d.line (FullLattice.act γ (FullLattice.act h L))).comap (actBaseChange C γ (FullLattice.act h L)).toLinearMap = _
   rw [DeligneDatum.line_transport π d (act_act_val γ h hγh L), Psi]
   ext z
-  simp only [Submodule.mem_comap, Submodule.mem_map, LinearEquiv.coe_coe, LinearEquiv.trans_apply]
+  simp only [Submodule.mem_comap, LinearEquiv.coe_coe, LinearEquiv.trans_apply]
   constructor
   · intro hz; exact ⟨_, hz, rfl⟩
   · rintro ⟨y, hy, hyz⟩
@@ -170,7 +176,7 @@ theorem pullback_scalarGL (c : Kˣ) (d : DeligneDatum (K := K) π B) : DeligneDa
   show (d.line (FullLattice.act (scalarGL c) M)).comap (actBaseChange B (scalarGL c) M).toLinearMap = d.line M
   rw [d.homothety c M]
   ext z
-  simp only [Submodule.mem_comap, Submodule.mem_map, LinearEquiv.coe_coe]
+  simp only [Submodule.mem_comap, LinearEquiv.coe_coe]
   constructor
   · rintro ⟨y, hy, hyz⟩
     rwa [← (actBaseChange B (scalarGL c) M).injective hyz]

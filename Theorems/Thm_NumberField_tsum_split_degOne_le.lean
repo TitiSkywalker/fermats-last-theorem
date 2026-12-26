@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.NumberField.DedekindZeta
-import Definitions.Def_NumberField_IsSplitPrime
-import P2M.Util
-import P2M.Sol.S_NumberField_tsum_split_degOne_le
+module
+public import Mathlib.NumberTheory.NumberField.DedekindZeta
+public import Definitions.Def_NumberField_IsSplitPrime
+public import P2M.Util
+public import P2M.Sol.S_NumberField_tsum_split_degOne_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 namespace NumberField
 open scoped NumberField nonZeroDivisors

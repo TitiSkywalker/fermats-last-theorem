@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Real_norm_le_and_norm_integral_cexp_sum_mul_le_mul_prod_inv_one_add_abs_sq_of_contDiff
 
 set_option autoImplicit false
@@ -58,7 +64,7 @@ theorem iteratedFDeriv_eq_zero (hsupp : ∀ x : Fin r → ℝ, (∃ k, R < |x k|
     {x : Fin r → ℝ} (hx : x ∉ box r R) : iteratedFDeriv ℝ n g x = 0 := by
   have h : x ∉ Function.support (iteratedFDeriv ℝ n g) := fun h =>
     hx (tsupport_subset hsupp (support_iteratedFDeriv_subset n h))
-  simpa [Function.mem_support] using h
+  simpa using h
 
 theorem norm_iteratedFDeriv_le_indicator (hsupp : ∀ x : Fin r → ℝ, (∃ k, R < |x k|) → g x = 0)
     {n : ℕ} (hM : ∀ x, ‖iteratedFDeriv ℝ n g x‖ ≤ M) (x : Fin r → ℝ) :
@@ -92,12 +98,12 @@ noncomputable def dotL (r : ℕ) : (Fin r → ℝ) →L[ℝ] (Fin r → ℝ) →
     (ContinuousLinearMap.proj k : (Fin r → ℝ) →L[ℝ] ℝ)
 
 theorem dotL_apply (v w : Fin r → ℝ) : dotL r v w = ∑ k, v k * w k := by
-  simp [dotL, ContinuousLinearMap.sum_apply]
+  simp [dotL]
 
 theorem dotL_single (k : Fin r) (w : Fin r → ℝ) : dotL r (Pi.single k 1) w = w k := by
   classical
   rw [dotL_apply]
-  simp [Pi.single_apply, Finset.sum_ite_eq']
+  simp [Pi.single_apply]
 
 noncomputable abbrev four (g : (Fin r → ℝ) → ℂ) : (Fin r → ℝ) → ℂ :=
   VectorFourier.fourierIntegral 𝐞 volume (dotL r).toLinearMap₁₂ g
@@ -233,7 +239,7 @@ theorem main (hR : 0 ≤ R) (hg : ContDiff ℝ ((2 * r : ℕ) : ℕ∞) g)
     fun y => Finset.prod_nonneg fun k _ => by positivity
   refine ⟨fun x => ?_, fun ξ => ?_⟩
   ·
-    have hgx : ‖g x‖ ≤ M := by simpa [norm_iteratedFDeriv_zero] using hM 0 (Nat.zero_le _) x
+    have hgx : ‖g x‖ ≤ M := by simpa using hM 0 (Nat.zero_le _) x
     by_cases hx : x ∈ box r R
     · calc ‖g x‖ ≤ M * 1 := by rw [mul_one]; exact hgx
         _ ≤ M * ((1 + R) ^ (2 * r) * ∏ k, (1 + |x k|)⁻¹ ^ 2) :=
@@ -242,7 +248,7 @@ theorem main (hR : 0 ≤ R) (hg : ContDiff ℝ ((2 * r : ℕ) : ℕ∞) g)
         _ ≤ (M * ((1 + R) ^ (2 * r) + (8 * R) ^ r)) * ∏ k, (1 + |x k|)⁻¹ ^ 2 := by
             apply mul_le_mul_of_nonneg_right _ (hprod_nonneg x)
             have : 0 ≤ M * (8 * R) ^ r := by positivity
-            nlinarith
+            linarith
     · rw [eq_zero_of_not_mem hsupp hx, norm_zero]
       exact mul_nonneg (by positivity) (hprod_nonneg x)
   ·
@@ -263,7 +269,7 @@ theorem main (hR : 0 ≤ R) (hg : ContDiff ℝ ((2 * r : ℕ) : ℕ∞) g)
       _ ≤ (M * ((1 + R) ^ (2 * r) + (8 * R) ^ r)) * ∏ k, (1 + |ξ k|)⁻¹ ^ 2 := by
           apply mul_le_mul_of_nonneg_right _ (hprod_nonneg ξ)
           have : 0 ≤ M * (1 + R) ^ (2 * r) := by positivity
-          nlinarith
+          linarith
 
 end R4WinBox
 

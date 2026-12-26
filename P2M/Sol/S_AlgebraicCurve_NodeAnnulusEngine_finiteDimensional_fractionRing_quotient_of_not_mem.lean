@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_finiteDimensional_adjoin_simple_of_transcendental_of_essFiniteType
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_IsCurveOver_finiteDimensional_adjoin_simple_of_transcendental_of_essFiniteType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_NodeAnnulusEngine_finiteDimensional_fractionRing_quotient_of_not_mem
 
 set_option autoImplicit false
@@ -436,7 +441,7 @@ theorem transcendental_K [𝔭.IsPrime] (t : N) (ht : t ∈ 𝔭) (ht0 : t ≠ 0
     exact (Ideal.neg_mem_iff _).mp h2
   have hQ0 : Q.coeff 0 = 0 := hC𝔭 _ hmem
   have := congrArg (fun R : (KC C)[X] => R.coeff 0) hZQ
-  simp only [coeff_C_mul, coeff_map, hQ0, map_zero] at this
+  simp only [coeff_C_mul, coeff_map, hQ0] at this
   rcases mul_eq_zero.mp this with h | h
   · exact hZ ((map_eq_zero_iff _ (algebraMap_CK_injective C)).mp h)
   · exact hq0 h
@@ -462,7 +467,7 @@ theorem transcendental_L
       refine Finset.sum_congr rfl fun m _ => ?_
       rw [aeval_monomial, Algebra.smul_def]
     have := congrArg (fun z : (KC C)[X] => z.coeff (i : ℕ)) hpoly
-    simp only [finsetSum_coeff, coeff_monomial, coeff_zero] at this
+    simp only [finsetSum_coeff, coeff_monomial] at this
     rw [Finset.sum_eq_single i] at this
     · simpa using this
     · intro m _ hm

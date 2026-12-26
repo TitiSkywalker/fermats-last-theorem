@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subring_exists_isLocalRing_isNoetherianRing_faithfullyFlat_of_directed_of_flat_of_map_maximalIdeal_eq
 
 set_option autoImplicit false
@@ -409,7 +415,7 @@ lemma isLocalRing [Nonempty ι] (S : ι → Subring A) [∀ i, IsLocalRing (S i)
   obtain ⟨j, hj⟩ := hcov a
   rcases IsLocalRing.isUnit_or_isUnit_one_sub_self (⟨a, hj⟩ : S j) with h | h
   · exact Or.inl (h.map (S j).subtype)
-  · exact Or.inr (by simpa using h.map (S j).subtype)
+  · exact Or.inr (h.map (S j).subtype)
 
 lemma map_maximalIdeal_eq [IsDirected ι (· ≤ ·)] (hcov : ∀ x : A, ∃ i, x ∈ S i) [IsLocalRing A]
     (hmax : ∀ ⦃i j : ι⦄ (h : i ≤ j),

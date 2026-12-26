@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Theorems.Thm_AlgebraicGeometry_RiemannForm_translation_comp_schemeNsmul_of_nsmul_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_SheafOfModules_MonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_RiemannForm_translation_comp_schemeNsmul_of_nsmul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_isRiemannForm_tensorUnit_zero
 
 set_option autoImplicit false
@@ -18,7 +23,7 @@ open _root_.AlgebraicGeometry.Scheme.Modules in
 theorem transport_conj {A : Scheme.{0}} {T g : A ⟶ A} (h : T ≫ g = g) {M M' : A.Modules} (α : M ≅ M') :
     (((Scheme.Modules.pullback g).mapIso α).symm ≪≫ (transportIso h M).symm ≪≫
       (Scheme.Modules.pullback T).mapIso ((Scheme.Modules.pullback g).mapIso α) ≪≫ transportIso h M').hom = 𝟙 _ := by
-  simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Functor.mapIso_inv, transportIso, Iso.trans_inv,
+  simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_inv, transportIso, Iso.trans_inv,
     Iso.app_hom, Iso.app_inv, Category.assoc]
   have n1 := (Scheme.Modules.pullbackComp T g).inv.naturality α.hom
   have n2 := (Scheme.Modules.pullbackCongr h).hom.naturality α.hom
@@ -33,7 +38,7 @@ theorem transport_conj {A : Scheme.{0}} {T g : A ⟶ A} (h : T ≫ g = g) {M M' 
 theorem isConstScalar_id {k : Type} [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k))
     (M : A.Modules) : IsConstScalar f (𝟙 M) (1 : k) := by
   intro U s
-  simp [map_one, one_smul]
+  simp [map_one]
 
 end Law4Unit
 
@@ -47,7 +52,7 @@ theorem solution
   intro n a b
   have hta : (ℓ ^ n) • ((a : ℕ → L.AlgPoints hc k) n) = 0 := by
     have h__af := TateModule.torsion a n
-    simp [Nat.cast_smul_eq_nsmul] at h__af
+    simp at h__af
     exact h__af
   have hx := AlgebraicGeometry.RiemannForm.translation_comp_schemeNsmul_of_nsmul_eq_zero k f L hc ((a : ℕ → L.AlgPoints hc k) n) (ℓ ^ n) hta
   have h0 : ζ n ^ ((0 : TateModule ℓ (L.AlgPoints hc k) →ₗ[ℤ_[ℓ]] TateModule ℓ (L.AlgPoints hc k) →ₗ[ℤ_[ℓ]] ℤ_[ℓ]) a b).appr n = 1 := by

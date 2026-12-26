@@ -1,8 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.GroupTheory.Transfer
-import Mathlib.Algebra.Module.Hom
-import Mathlib.Data.ZMod.Units
-import Mathlib.Algebra.BigOperators.GroupWithZero.Action
+module
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.GroupTheory.Transfer
+public import Mathlib.Data.ZMod.Units
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -188,11 +192,11 @@ theorem conjUpperMat_mul (A B : SL(2, ℤ)) (hA : (ℓ : ℤ) ∣ A 0 1) (hB : (
   have h3 : A 1 0 * ℓ * (B 0 1 / ℓ) = A 1 0 * B 0 1 := by
     rw [mul_assoc, Int.mul_ediv_cancel' hB]
   have hmul : ∀ i j, (A * B) i j = A i 0 * B 0 j + A i 1 * B 1 j := fun i j => by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   apply Matrix.SpecialLinearGroup.ext
   intro i j
   fin_cases i <;> fin_cases j <;>
-    simp [conjUpperMat, Matrix.mul_apply, Fin.sum_univ_two, hmul, h2]
+    simp [conjUpperMat, Matrix.mul_apply, hmul, h2]
   · exact h1.symm
   · ring
   · exact h3.symm
@@ -365,7 +369,7 @@ theorem LevelLE.conjLowerMat_mem [NeZero d] (h : LevelLE M M' H H' d) (γ : ↥(
     rw [Gamma0_mem]
     show (((!![(γ : SL(2, ℤ)) 0 0, (γ : SL(2, ℤ)) 0 1 * d; (γ : SL(2, ℤ)) 1 0 / d, (γ : SL(2, ℤ)) 1 1]
       : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ℤ) : ZMod M) = 0
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one]
     rw [hquot]
     push_cast
@@ -374,7 +378,7 @@ theorem LevelLE.conjLowerMat_mem [NeZero d] (h : LevelLE M M' H H' d) (γ : ↥(
   refine ⟨h0, ?_⟩
   have hred := h.red _ hγH
   convert hred using 1
-  all_goals (ext; simp [gamma0Units, Gamma0Map, conjLowerMat, ZMod.unitsMap])
+  all_goals (ext; simp [Gamma0Map, conjLowerMat, ZMod.unitsMap])
 
 variable (M M' H H' d)
 
@@ -422,17 +426,17 @@ theorem Gamma_subgroupOf_le_range_iotaDeg [NeZero M'] [NeZero d] (h : LevelLE M 
 
   have hA0 : A ∈ Gamma0 M' := by
     rw [Gamma0_mem]
-    have : A 1 0 = (γ : SL(2, ℤ)) 1 0 * d := by simp [hAdef, conjUpperMat]
+    have : A 1 0 = (γ : SL(2, ℤ)) 1 0 * d := by simp [hAdef]
     rw [this, ZMod.intCast_zmod_eq_zero_iff_dvd]
     exact Dvd.dvd.mul_right (dvd_trans (by push_cast; exact Dvd.intro _ rfl) hMd') _
 
   have hA11 : ((A 1 1 : ℤ) : ZMod M') = 1 := by
-    have hA : A 1 1 = (γ : SL(2, ℤ)) 1 1 := by simp [hAdef, conjUpperMat]
+    have hA : A 1 1 = (γ : SL(2, ℤ)) 1 1 := by simp [hAdef]
     rw [hA, ← map_intCast (ZMod.castHom (dvd_mul_right M' d) (ZMod M')), h11, map_one]
   have hAH : gamma0Units M' ⟨A, hA0⟩ ∈ H' := by
     have : gamma0Units M' ⟨A, hA0⟩ = 1 := by
       ext
-      simp only [gamma0Units, MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
+      simp only [MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
       exact hA11
     rw [this]
     exact one_mem H'
@@ -461,11 +465,11 @@ theorem iotaDeg_injective [NeZero d] (h : LevelLE M M' H H' d) :
   fin_cases i <;> fin_cases j
   · simpa [conjLowerMat] using e 0 0
   · have h01 := e 0 1
-    simp only [conjLowerMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [conjLowerMat, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one] at h01
     exact mul_right_cancel₀ hd h01
   · have h10 := e 1 0
-    simp only [conjLowerMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [conjLowerMat, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one] at h10
     calc (γ : SL(2, ℤ)) 1 0 = d * ((γ : SL(2, ℤ)) 1 0 / d) := (Int.mul_ediv_cancel' (h.dvd_entry γ)).symm
       _ = d * ((δ : SL(2, ℤ)) 1 0 / d) := by rw [h10]

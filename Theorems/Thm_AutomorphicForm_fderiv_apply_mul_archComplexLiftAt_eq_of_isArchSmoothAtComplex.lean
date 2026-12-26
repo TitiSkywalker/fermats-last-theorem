@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_fderiv_apply_mul_archComplexLiftAt_eq_of_isArchSmoothAtComplex
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_fderiv_apply_mul_archComplexLiftAt_eq_of_isArchSmoothAtComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

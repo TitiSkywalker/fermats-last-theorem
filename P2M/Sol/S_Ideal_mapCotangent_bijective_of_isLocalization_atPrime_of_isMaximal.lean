@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_mapCotangent_bijective_of_isLocalization_atPrime_of_isMaximal
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem solution
     have hxm : x ∈ 𝔪 := 𝔪.sub_mem x₁.2 x₂.2
     have hv' : algebraMap A B x ∈ Ideal.map (algebraMap A B) (𝔪 ^ 2) := by
       rw [← hmap2]
-      simpa [hxdef, map_sub] using hv
+      simpa [hxdef] using hv
     obtain ⟨⟨i, s⟩, e⟩ := (IsLocalization.mem_map_algebraMap_iff 𝔪.primeCompl B).mp hv'
 
     have e' : algebraMap A B (x * (s : A)) = algebraMap A B (i : A) := by rw [map_mul]; exact e

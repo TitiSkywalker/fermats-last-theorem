@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
-import Theorems.Thm_AlgebraicCurve_Place_analyticAt_evalAt_extChartAt_symm_of_mem
-import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_RegularDifferentials
+public import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
+public import Theorems.Thm_AlgebraicCurve_Place_analyticAt_evalAt_extChartAt_symm_of_mem
+public import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
+public import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_isPrimitiveAlong_of_forall_ordDifferential_nonneg
 
 set_option autoImplicit false
@@ -55,12 +60,12 @@ theorem ord_neg_of_not_mem (v : Place K F) {f : F} (hf : f ∉ v.toValuationSubr
         have := congrArg (fun a : v.toValuationSubring => (a : F)) (u.inv_mul)
         simpa [hu] using this
       have := congrArg (· * f) h1
-      simpa [inv_mul_cancel_right₀ hf0, mul_assoc, inv_mul_cancel₀ hf0] using this
+      simpa [inv_mul_cancel_right₀ hf0, mul_assoc] using this
     rw [← this]
     exact SetLike.coe_mem _
   have ha : (⟨f⁻¹, hinv⟩ : v.toValuationSubring) ≠ 0 := by
     intro h
-    exact inv_ne_zero hf0 (by simpa using congrArg Subtype.val h)
+    exact inv_ne_zero hf0 (congrArg Subtype.val h)
   have := ord_pos_of_not_isUnit v ha hu
   rw [show ((⟨f⁻¹, hinv⟩ : v.toValuationSubring) : F) = f⁻¹ from rfl, v.ord_inv] at this
   omega
@@ -76,7 +81,7 @@ theorem finite_setOf_not_mem [HasPrincipalDivisors K F] {f : F} (hf0 : f ≠ 0) 
   refine (D.support.finite_toSet).subset fun w hw => ?_
   have h := ord_neg_of_not_mem w hw
   rw [← hD w] at h
-  simpa [Finsupp.mem_support_iff] using h.ne
+  simpa using h.ne
 
 theorem isRational_of_isAlgClosed [IsAlgClosed K] (w : Place K F) [w.FiniteResidue] :
     w.IsRational := by
@@ -562,7 +567,7 @@ theorem exists_isPrimOn_Icc (hk : ∀ t₀, ContinuousAt (k t₀) t₀)
       refine ⟨G₀, isPrimOn_of_isPrimNear fun t₀ ht₀ => hG₀ t₀ ?_⟩
       rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg ht₀.1]
       have h2 := ht₀.2
-      simp only [Nat.cast_zero, zero_add, one_mul] at h2
+      simp only [Nat.cast_zero, zero_add] at h2
       linarith
     | succ n ih =>
       intro hn
@@ -576,7 +581,7 @@ theorem exists_isPrimOn_Icc (hk : ∀ t₀, ContinuousAt (k t₀) t₀)
         (mul_le_mul_of_nonneg_right (by linarith) hd0.le)⟩
       rw [Metric.mem_ball, Real.dist_eq, abs_of_nonneg (sub_nonneg.2 ht₀.1)]
       have h2 := ht₀.2
-      nlinarith
+      linarith
   obtain ⟨N, hN1, hN2⟩ : ∃ N : ℕ, (N : ℝ) * d ≤ 1 ∧ 1 ≤ ((N : ℝ) + 1) * d := by
     refine ⟨⌊1 / d⌋₊, ?_, ?_⟩
     · calc (⌊1 / d⌋₊ : ℝ) * d ≤ (1 / d) * d :=

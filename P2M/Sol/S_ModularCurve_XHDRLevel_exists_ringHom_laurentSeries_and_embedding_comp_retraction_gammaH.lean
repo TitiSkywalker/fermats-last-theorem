@@ -1,16 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Theorems.Thm_ModularCurve_XHDRLevel_exists_ringHom_laurentSeries_zmod_pair_chartAlgFin_gammaH
-import Theorems.Thm_ModularCurve_XHDRLevel_isReduced_chartAlgFin_quotient_and_chartAlgInf_quotient_span_natCast_gammaH
-import Theorems.Thm_ModularCurve_isIntegral_pullback_toBase_twoChartIntegralModel_qExpFunctionFieldC_of_charP
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_isOpenImmersion_spec_tensor_chartAlgFin
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_ModularCurve_order_jqModC
-import Theorems.Thm_ModularCurve_jqModC_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Theorems.Thm_ModularCurve_XHDRLevel_exists_ringHom_laurentSeries_zmod_pair_chartAlgFin_gammaH
+public import Theorems.Thm_ModularCurve_XHDRLevel_isReduced_chartAlgFin_quotient_and_chartAlgInf_quotient_span_natCast_gammaH
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_isOpenImmersion_spec_tensor_chartAlgFin
+public import Theorems.Thm_ModularCurve_jqModC_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRLevel_exists_ringHom_laurentSeries_and_embedding_comp_retraction_gammaH
 attribute [-instance] AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf
 attribute [-instance] AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.chartRing_finitePresentation
@@ -350,13 +351,13 @@ theorem eq_zero_of_forall_lift_apply_eq_zero
     simp only [hterm] at h
     ext n
     have hn := congrArg (fun z : LaurentSeries κ => z.coeff n) h
-    simp only [HahnSeries.coeff_sum, HahnSeries.coeff_single_zero_mul, HahnSeries.map_coeff, HahnSeries.coeff_zero] at hn
+    simp only [HahnSeries.coeff_sum, HahnSeries.coeff_single_zero_mul, HahnSeries.coeff_zero] at hn
     have hn' : ∑ t ∈ f.support, ((θ i (f t)).coeff n) • B t = 0 := by
       rw [← hn]
       refine Finset.sum_congr rfl (fun t _ => ?_)
       rw [Algebra.smul_def, ← hι]; exact mul_comm _ _
     have hli := (linearIndependent_iff'.mp B.linearIndependent) f.support (fun t => (θ i (f t)).coeff n) hn' s hs
-    simpa using hli
+    exact hli
   rw [Finsupp.sum]
   refine Finset.sum_eq_zero (fun s hs => ?_)
   obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp (hker (f s) (hzero s hs))
@@ -711,5 +712,4 @@ theorem solution
       Function.Injective emb ∧
       (∀ (a : κ) (c : ↥(chartAlgFin p (ΓM M H) hj)), emb (σ₀ (a ⊗ₜ[R p] c)) = HahnSeries.C a * Θ c) ∧
       (∀ (c : ↥(chartAlgFin p (ΓM M H) hj)) (y : LaurentSeries ℤ), coeffMap (Int.castRingHom ℚ) y = (((c : ↥(chartAlgFin p (ΓM M H) hj)) : ↥(qExpFunctionFieldC ℚ (ΓM M H))) : LaurentSeries ℚ) →
-        Θ c = coeffMap (Int.castRingHom κ) y) := by
-  exact RetrMinH.main p M H hpM hpM2 hHp hj iota0 iota0_spec theta htheta κ σ₀ h0
+        Θ c = coeffMap (Int.castRingHom κ) y) := RetrMinH.main p M H hpM hpM2 hHp hj iota0 iota0_spec theta htheta κ σ₀ h0

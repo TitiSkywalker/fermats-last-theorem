@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
-import Theorems.Thm_AutomorphicForm_integral_twistedConj_mul_eq_integral_conj_fibreIntegral_mul
-import Theorems.Thm_AutomorphicForm_integral_mul_eq_integral_mul_of_forall_integral_subgroup_mul_eq_one
-import Theorems.Thm_AutomorphicForm_exists_isSectionFn_and_isLocallyConstant_of_isRegularSemisimple_of_isLocalTestFn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LocalLanglands_LocalHeckeInstance
+public import Theorems.Thm_AutomorphicForm_integral_twistedConj_mul_eq_integral_conj_fibreIntegral_mul
+public import Theorems.Thm_AutomorphicForm_integral_mul_eq_integral_mul_of_forall_integral_subgroup_mul_eq_one
+public import Theorems.Thm_AutomorphicForm_exists_isSectionFn_and_isLocallyConstant_of_isRegularSemisimple_of_isLocalTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_areMatchingLocal_splitFactor_heckeAlgebra_of_prime
 
@@ -32,7 +37,7 @@ private noncomputable def fib {n : ℕ} (Φ : (Fin (n + 1) → G) → ℂ) (h : 
 
 omit [MeasurableInv G] in
 private theorem measurable_ofFn_prod : ∀ m : ℕ, Measurable fun c : Fin m → G => (List.ofFn c).prod
-  | 0 => by simp only [List.ofFn_zero, List.prod_nil]; exact measurable_const
+  | 0 => by simp only [List.ofFn_zero]; exact measurable_const
   | m + 1 => by
     have htail : Measurable fun c : Fin (m + 1) → G => Fin.tail c :=
       measurable_pi_iff.2 fun i => measurable_pi_apply i.succ
@@ -391,7 +396,7 @@ private noncomputable def psiL : F ⊗[K] L →ₐ[F] (Fin (n + 1) → F) :=
 private theorem psiL_tmul (a : F) (x : L) :
     psiL K L F ι σ n (a ⊗ₜ x) = fun i : Fin (n + 1) => a * ι ((σ ^ (i : ℕ)) x) := by
   funext i
-  simp [psiL, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply, chiAlg_apply]
+  simp [psiL, Algebra.ofId_apply, chiAlg_apply]
 
 private theorem psiL_tmul_apply (a : F) (x : L) (i : Fin (n + 1)) :
     psiL K L F ι σ n (a ⊗ₜ x) i = a * ι ((σ ^ (i : ℕ)) x) := by
@@ -847,7 +852,7 @@ private theorem sigmaTensor_mul_apply (σ σ' : L ≃ₐ[K] L) (z : L ⊗[K] A) 
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.mul_apply]
+    simp [sigmaTensor, AlgEquiv.mul_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -855,7 +860,7 @@ private theorem sigmaTensor_one_apply (z : L ⊗[K] A) : sigmaTensor K L A 1 z =
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.one_apply]
+    simp [sigmaTensor, AlgEquiv.one_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -1277,7 +1282,7 @@ private theorem coe_toTensorGL (g : GL (Fin 2) A) :
     ((toTensorGL K L A g : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A))
       = (g : Matrix (Fin 2) (Fin 2) A).map (algebraMap A (L ⊗[K] A)) := by
   ext i j
-  simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply, TensorProduct.RightActions.algebraMap_eval]
+  simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply]
 
 private theorem continuous_toTensorGL : Continuous (toTensorGL K L A) := by
   rw [Units.continuous_iff]
@@ -1540,13 +1545,13 @@ private theorem fib_norm_ne_zero_of_continuous [SecondCountableTopology G] [Open
     have hopen : IsOpen (Function.support g) := by
       have : Function.support g = g ⁻¹' {0}ᶜ := by
         ext c
-        simp [Function.mem_support]
+        simp
       rw [this]
       exact isOpen_compl_singleton.preimage hgcont
     have hc₀ : g c₀ ≠ 0 := norm_ne_zero_iff.2 hne
     exact hopen.measure_pos _ ⟨c₀, Function.mem_support.2 hc₀⟩
   have hcast : fib μ (fun y => (‖Φ y‖ : ℂ)) h = ((∫ c, g c ∂(Measure.pi fun _ : Fin n => μ) : ℝ) : ℂ) := by
-    simp only [fib, hg]
+    simp only [fib]
     exact integral_complex_ofReal
   rw [hcast]
   exact_mod_cast hpos.ne'
@@ -1741,7 +1746,7 @@ private theorem mem_semiLocalIntegers_iff (z : L ⊗[K] v.adicCompletion K) :
       have himg : (P : Set (L ⊗[K] v.adicCompletion K)) =
           e.symm '' ((piIntegersSubring K v m : Subring _) : Set (Fin m → v.adicCompletion K)) := by
         ext y
-        simp only [P, Subring.coe_comap, Set.mem_preimage, SetLike.mem_coe, Set.mem_image]
+        simp only [P, Subring.coe_comap, Set.mem_preimage, SetLike.mem_coe]
         constructor
         · intro hy
           exact ⟨e y, hy, e.symm_apply_apply y⟩
@@ -1771,7 +1776,7 @@ omit [NumberField L] in
 private theorem slot_apply (i : Fin m) (g : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) (a b : Fin 2) :
     (slot K L v e i g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) a b =
       e ((g : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) a b) i := by
-  simp [slot, Matrix.GeneralLinearGroup.map_apply]
+  simp [slot]
 
 private theorem mem_semiLocalIntegralSet_iff (g : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
     g ∈ AutomorphicForm.semiLocalIntegralSet K L v ↔
@@ -2039,12 +2044,12 @@ variable {F : Type} [Field F] {m : ℕ}
 private theorem single_mul_single (i k : Fin m) :
     (Pi.single i (1 : F) : Fin m → F) * Pi.single k 1 = if i = k then Pi.single i (1 : F) else 0 := by
   ext j
-  by_cases hji : j = i <;> by_cases hjk : j = k <;> simp [Pi.single_apply, hji, hjk] <;> aesop
+  by_cases hji : j = i <;> by_cases hjk : j = k <;> simp [hji, hjk] <;> aesop
 
 private theorem exists_eq_eval (χ : (Fin m → F) →ₐ[F] F) : ∃ i : Fin m, ∀ y : Fin m → F, χ y = y i := by
   have hone : (∑ k : Fin m, (Pi.single k (1 : F) : Fin m → F)) = 1 := by
     ext j
-    simp [Finset.sum_apply, Pi.single_apply]
+    simp [Pi.single_apply]
   have hsum : ∑ k : Fin m, χ (Pi.single k (1 : F)) = 1 := by
     rw [← map_sum, hone, map_one]
   obtain ⟨i, hi⟩ : ∃ i : Fin m, χ (Pi.single i (1 : F)) ≠ 0 := by
@@ -2063,7 +2068,7 @@ private theorem exists_eq_eval (χ : (Fin m → F) →ₐ[F] F) : ∃ i : Fin m,
   refine ⟨i, fun y => ?_⟩
   have hy : y = ∑ k : Fin m, y k • (Pi.single k (1 : F) : Fin m → F) := by
     ext j
-    simp [Finset.sum_apply, Pi.single_apply]
+    simp [Pi.single_apply]
   conv_lhs => rw [hy]
   rw [map_sum, Finset.sum_eq_single i]
   · rw [map_smul, hidem, smul_eq_mul, mul_one]
@@ -2138,7 +2143,7 @@ private theorem exists_factorModel (hdeg : (Module.finrank K L).Prime) (hσ : σ
     | tmul x a =>
       have hx : σ ((σ ^ n) x) = x := by
         have h := congrArg (fun φ : L ≃ₐ[K] L => φ x) hσ1
-        simpa [pow_succ', AlgEquiv.mul_apply] using h
+        simpa [pow_succ'] using h
       rw [hΨ_tmul, apply_tmul_coord, hι, Fin.val_last, hx]
     | add y w hy hw => simp only [map_add, Pi.add_apply, hy, hw]
   have hτ_last : τ (Fin.last n) = i₀ := by
@@ -2331,7 +2336,7 @@ private theorem isLocallyConstant_productSide (hUo : IsOpen (U : Set (GL (Fin 2)
       ⋂ j, ⋂ (_ : j ≠ Fin.last n), (fun y : Fin (n + 1) → GL (Fin 2) (v.adicCompletion K) => y j) ⁻¹'
         (U : Set (GL (Fin 2) (v.adicCompletion K))) := by
     ext y
-    simp [Set.mem_iInter]
+    simp
   have hSo : IsOpen {y : Fin (n + 1) → GL (Fin 2) (v.adicCompletion K) | ∀ j, j ≠ Fin.last n → y j ∈ U} := by
     rw [hS]
     exact isOpen_iInter_of_finite fun j => isOpen_iInter_of_finite fun _ => hUo.preimage (continuous_apply j)
@@ -2575,5 +2580,4 @@ theorem solution
                 Matrix.GeneralLinearGroup.map
                     ((Pi.evalAlgHom (v.adicCompletion K) (fun _ => v.adicCompletion K) i).comp
                       e.toAlgHom).toRingHom h ∈ U}.indicator (fun _ => (1 : ℂ)) g))
-      (f₁ : GL (Fin 2) (v.adicCompletion K) → ℂ) := by
-  exact SplitMatching.areMatchingLocal_phiSP K L hdeg σ hσ v e i₀ U hU f₁
+      (f₁ : GL (Fin 2) (v.adicCompletion K) → ℂ) := SplitMatching.areMatchingLocal_phiSP K L hdeg σ hσ v e i₀ U hU f₁

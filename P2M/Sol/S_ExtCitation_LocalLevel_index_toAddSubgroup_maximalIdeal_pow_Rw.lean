@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
-import Theorems.Thm_ExtCitation_LocalLevel_finite_residueField_Rw
-import Theorems.Thm_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
+public import Theorems.Thm_ExtCitation_LocalLevel_finite_residueField_Rw
+public import Theorems.Thm_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_LocalLevel_index_toAddSubgroup_maximalIdeal_pow_Rw
 
 set_option autoImplicit false

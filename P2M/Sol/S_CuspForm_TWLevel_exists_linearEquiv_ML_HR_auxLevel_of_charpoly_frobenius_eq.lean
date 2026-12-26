@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_CohCarrier_HeckeData
-import Definitions.Def_CuspForm_TWLevelHeckeModule
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_CuspForm_TWLevel_toML_diamondL_eq_toML
-import Theorems.Thm_CuspForm_TWLevel_exists_linearEquiv_ML_HR_init_of_toML_diamondL_eq
-import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_HeckeData
+public import Definitions.Def_CuspForm_TWLevelHeckeModule
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_CuspForm_TWLevel_toML_diamondL_eq_toML
+public import Theorems.Thm_CuspForm_TWLevel_exists_linearEquiv_ML_HR_init_of_toML_diamondL_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_TWLevel_exists_linearEquiv_ML_HR_auxLevel_of_charpoly_frobenius_eq
 attribute [-instance] CuspForm.TWLevel.HeckeRing.instAlgebra CuspForm.TWLevel.heckeSubalgebra_isMulCommutative CuspForm.TWLevel.HeckeRing.instInhabited CuspForm.TWLevel.HeckeRing.instCommRing GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule CohCarrier.GammaHLower_finiteIndex FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G CuspForm.GammaH_finiteIndex ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 HeckeEis.instFiniteIndexHeckeUpper AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion
 attribute [-instance] AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion TateModule.instModule TateModule.instSMul
@@ -51,7 +55,7 @@ variable {𝒪 : Type} [CommRing 𝒪] {k : Type} [Field k] [Algebra 𝒪 k]
 def R : D₁.FreeAlg →ₐ[𝒪] D₂.FreeAlg := MvPolynomial.rename eG
 
 @[scoped simp] theorem R_X (g : D₁.Gen) : R D₁ D₂ eG (MvPolynomial.X g) = MvPolynomial.X (eG g) := by
-  simp [R, MvPolynomial.rename_X]
+  simp [R]
 
 theorem thetaTilde_R (hθ : ∀ g, D₂.θbar (eG g) = D₁.θbar g) (f : D₁.FreeAlg) :
     D₂.thetaTilde (R D₁ D₂ eG f) = D₁.thetaTilde f := by
@@ -63,10 +67,10 @@ theorem R_mem_primeCompl (hθ : ∀ g, D₂.θbar (eG g) = D₁.θbar g) (s : D�
   intro h
   apply hs
   have h' : D₂.thetaTilde (R D₁ D₂ eG (s : D₁.FreeAlg)) = 0 := by
-    simp only [HeckeData.mTheta, RingHom.mem_ker] at h
+    simp only [HeckeData.mTheta] at h
     exact h
   rw [thetaTilde_R D₁ D₂ eG hθ] at h'
-  simp only [HeckeData.mTheta, RingHom.mem_ker] at h'
+  simp only [HeckeData.mTheta] at h'
   exact h'
 
 def RS (hθ : ∀ g, D₂.θbar (eG g) = D₁.θbar g) (s : D₁.mTheta.primeCompl) :

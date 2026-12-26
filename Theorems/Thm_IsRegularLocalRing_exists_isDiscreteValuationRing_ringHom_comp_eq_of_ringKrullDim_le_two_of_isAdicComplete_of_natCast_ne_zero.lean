@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_IsRegularLocalRing_exists_isDiscreteValuationRing_ringHom_comp_eq_of_ringKrullDim_le_two_of_isAdicComplete_of_natCast_ne_zero
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_IsRegularLocalRing_exists_isDiscreteValuationRing_ringHom_comp_eq_of_ringKrullDim_le_two_of_isAdicComplete_of_natCast_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal
 
 set_option autoImplicit false

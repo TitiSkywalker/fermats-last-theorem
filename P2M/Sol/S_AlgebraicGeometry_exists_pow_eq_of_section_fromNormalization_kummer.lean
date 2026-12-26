@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_pow_eq_of_section_fromNormalization_kummer
 
 set_option autoImplicit false
@@ -160,7 +166,7 @@ theorem solution
   have hnat := congrArg (fun ψ => ψ.hom (X.presheaf.germ V (genericPoint X) hηV c))
     (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap X.functionField
       (AdjoinRoot (Polynomial.X ^ k - Polynomial.C g : Polynomial X.functionField)))))
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at hnat
-  simp only [RingHom.coe_comp, Function.comp_apply]
+  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at hnat
+  simp only [Function.comp_apply]
   erw [← hnat]
   exact map_op_congr _ _ _

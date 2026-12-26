@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_restrict_eq_of_forall_mem
 
 noncomputable section

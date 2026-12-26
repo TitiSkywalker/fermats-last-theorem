@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_ringEquiv_apply_eq_pow_of_isPrimitiveRoot_of_pow_sq_sub_one_eq_of_apply_eq_mul
 
 set_option autoImplicit false
@@ -105,7 +111,7 @@ theorem solution
     have : residue A u = 0 := (Ideal.Quotient.eq_zero_iff_mem).mpr hu𝔪
     rw [hu, map_sub, map_one, sub_eq_zero] at this; exact this
   have hGres : residue A G = (m : ResidueField A) := by
-    rw [hG, map_sum]; simp [map_pow, hζres]
+    rw [hG, map_sum]; simp [hζres]
   have hwres : residue A (σ (w : A) * (w⁻¹ : Aˣ)) = 1 := by
     have h1 : residue A (σ (w : A)) = residue A w := by
       rw [← sub_eq_zero, ← map_sub]; exact (Ideal.Quotient.eq_zero_iff_mem).mpr (hσ w)

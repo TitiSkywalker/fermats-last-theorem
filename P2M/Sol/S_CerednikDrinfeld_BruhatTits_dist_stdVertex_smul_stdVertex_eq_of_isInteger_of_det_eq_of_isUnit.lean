@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_LatticeTreeBaseChange
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_LocalLanglands_CartanDecomposition
-import Theorems.Thm_LocalGL2_exists_cartanRel_cartanDiag
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_dist_stdVertex_smul_stdVertex_le_of_isInteger_of_det_eq
-import Theorems.Thm_LT_LatticeTree_Vertex_isWithin_iff_dist_le
-import Theorems.Thm_CerednikDrinfeld_Mumford_GraphAction_dist_smul_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LatticeTreeBaseChange
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_LocalLanglands_CartanDecomposition
+public import Theorems.Thm_LocalGL2_exists_cartanRel_cartanDiag
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_dist_stdVertex_smul_stdVertex_le_of_isInteger_of_det_eq
+public import Theorems.Thm_CerednikDrinfeld_Mumford_GraphAction_dist_smul_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_dist_stdVertex_smul_stdVertex_eq_of_isInteger_of_det_eq_of_isUnit
 
 set_option autoImplicit false
@@ -84,7 +88,7 @@ theorem map_cartanDiag_zero (k : ℕ) :
   rw [diagSnd_coe, cartanDiag]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.diagonal, Units.val_pow_eq_pow_val, unitOfNeZero_coe]
+    simp [Units.val_pow_eq_pow_val, unitOfNeZero_coe]
 
 theorem coe_mapGL (M : Matrix.GeneralLinearGroup (Fin 2) R) :
     ((mapGL M : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) = (M : Matrix (Fin 2) (Fin 2) R).map (algebraMap R K) := by

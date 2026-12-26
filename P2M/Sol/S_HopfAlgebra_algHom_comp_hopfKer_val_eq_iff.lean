@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_algHom_comp_hopfKer_val_eq_iff
 
 set_option autoImplicit false
@@ -55,7 +61,7 @@ theorem act_injective (hsurj : Function.Surjective (canMap π)) (ψ : A →ₐ[R
     rw [canMap_apply, e1, e2, h]
   apply AlgHom.ext; intro b
   have := congrArg (fun F : A ⊗[R] B →ₐ[R] k => F (1 ⊗ₜ[R] b)) hl
-  simpa [Algebra.TensorProduct.lift_tmul] using this
+  simpa using this
 
 theorem exists_act_eq (hHG : IsHopfGalois π) (ψ ψ' : A →ₐ[R] k) (hres : res π ψ = res π ψ') :
     ∃ χ : B →ₐ[R] k, act π ψ χ = ψ' := by

@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_SpecializeModuli
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_SupersingularNodes
-import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
-import Theorems.Thm_ModularCurve_exists_isFrickeAutFull
-import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_mem
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_self_collapse_unconditional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CharPReduction
+public import Definitions.Def_ModularCurve_NodeLocalized
+public import Definitions.Def_ModularCurve_SpecializeModuli
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_ModularCurve_SupersingularNodes
+public import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
+public import Theorems.Thm_ModularCurve_exists_isFrickeAutFull
+public import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_mem
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_self_collapse_unconditional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_hasValue_frobNodePair_of_mem_modularLocalizedAtPoint
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -388,7 +392,7 @@ theorem frickeInvolutionBar_modularEvalF (A : Subring Qb) (p : MvPolynomial (Fin
     refine MvPolynomial.ringHom_ext (fun c => ?_) (fun i => ?_)
     · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, AlgEquiv.coe_algHom, MvPolynomial.rename_C]
       rw [modularEvalF_C, AlgEquiv.commutes]
-    · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, AlgEquiv.coe_algHom, MvPolynomial.rename_X]
+    · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, MvPolynomial.rename_X]
       fin_cases i
       · show frickeInvolutionBar (1 * q) (modularEvalF q A (MvPolynomial.X 0)) = modularEvalF q A (MvPolynomial.X (Equiv.swap 0 1 0))
         rw [Equiv.swap_apply_left, modularEvalF_X0, modularEvalF_X1]; exact (frickeInvolutionBar_genJ q).1
@@ -435,13 +439,13 @@ theorem exists_hasValue_of_presentation (g : LaurentSeries (AlgebraicClosure ℚ
       redKer A.toSubring red (modularRing (1 * q) A.toSubring) (modularRing_le_integralCoeffs (1 * q) A.toSubring) := by
     rw [notMem_redKer_iff, redRes_modularEvalRing]; exact hsK
   have h₁ : g ∈ modularLocalized (1 * q) A.toSubring red :=
-    ⟨modularEvalRing (1 * q) A.toSubring r, modularEvalRing (1 * q) A.toSubring s, hs_notin, by simpa using hgs⟩
+    ⟨modularEvalRing (1 * q) A.toSubring r, modularEvalRing (1 * q) A.toSubring s, hs_notin, hgs⟩
   have hπ : modularRedLocHom (1 * q) A.toSubring red ⟨g, h₁⟩
       = modularEvalRed (1 * q) A.toSubring red r / modularEvalRed (1 * q) A.toSubring red s := by
     rw [eq_div_iff hsK]
     have := redLoc_spec (A := A.toSubring) (red := red) (R := modularRing (1 * q) A.toSubring)
       (hR := modularRing_le_integralCoeffs (1 * q) A.toSubring) ⟨g, h₁⟩
-      (r := modularEvalRing (1 * q) A.toSubring r) (s := modularEvalRing (1 * q) A.toSubring s) (by simpa using hgs)
+      (r := modularEvalRing (1 * q) A.toSubring r) (s := modularEvalRing (1 * q) A.toSubring s) (hgs)
     rw [redRes_modularEvalRing, redRes_modularEvalRing] at this
     exact this
   have h₁F := modularRedLocHom_mem_one A.toSubring red ⟨g, h₁⟩

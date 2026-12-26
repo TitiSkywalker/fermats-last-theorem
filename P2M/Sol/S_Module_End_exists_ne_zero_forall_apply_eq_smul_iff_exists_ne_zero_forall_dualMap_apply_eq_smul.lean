@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_exists_ne_zero_forall_smul_eq_smul_of_algHom
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_exists_ne_zero_forall_smul_eq_smul_of_algHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_exists_ne_zero_forall_apply_eq_smul_iff_exists_ne_zero_forall_dualMap_apply_eq_smul
 
 set_option autoImplicit false
@@ -33,10 +38,10 @@ theorem dualMap_eq_smul_of_mem {ι : Type*} (T : ι → Module.End K V) (μ : ι
     exact this.symm
   | algebraMap c =>
     ext v
-    simp [Algebra.algebraMap_eq_smul_one, LinearMap.dualMap_apply, hv₀]
+    simp [LinearMap.dualMap_apply, hv₀]
   | add a b _ _ ha hb =>
     have hadd : (a + b).dualMap φ = a.dualMap φ + b.dualMap φ := by
-      ext v; simp [LinearMap.dualMap_apply, map_add]
+      ext v; simp [map_add]
     rw [hadd, LinearMap.add_apply, map_add, add_smul, ← ha, ← hb]
   | mul a b _ _ ha hb =>
 
@@ -93,7 +98,7 @@ theorem exists_of_dual {ι : Type*} [FiniteDimensional K V] (T : ι → Module.E
       map_zero' := by simp
       map_add' := fun a b => by simp
       commutes' := fun c => by
-        simp [Algebra.algebraMap_eq_smul_one, hv₀] }
+        simp [hv₀] }
   obtain ⟨v, hv0, hv⟩ := @Module.exists_ne_zero_forall_smul_eq_smul_of_algHom K A V _ _ (Subalgebra.algebra A) _ _ _ hst _ hfs χ
   refine ⟨v, hv0, fun i => ?_⟩
   have h := hv ⟨T i, T_mem T i⟩
@@ -129,7 +134,7 @@ theorem solution
     have hev : ∀ i, ((T i).dualMap).dualMap (Module.Dual.eval K V v) = μ i • Module.Dual.eval K V v := by
       intro i
       ext ψ
-      simp [LinearMap.dualMap_apply, hv i]
+      simp [hv i]
     obtain ⟨φ, hφ0, hφ⟩ := exists_of_dual (V := Module.Dual K V) (fun i => (T i).dualMap) hT' μ
       (Module.Dual.eval K V v) hev0 hev
     exact ⟨φ, hφ0, hφ⟩

@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_HopfAlgebra_CartierDual
-import Theorems.Thm_GaloisRep_exists_bialgEquiv_monoidAlgebra_of_finiteFlatHopf_of_galoisCyclotomic
-import Theorems.Thm_GaloisRep_cartierDual_points_of_galoisCyclotomic
-import Theorems.Thm_HopfAlgebra_isCocomm_of_isReduced_baseChange_of_withConv_equiv
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import Theorems.Thm_GaloisRep_bijective_lift_pi_algHom_of_finiteFlatHopf
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Theorems.Thm_GaloisRep_exists_bialgEquiv_monoidAlgebra_of_finiteFlatHopf_of_galoisCyclotomic
+public import Theorems.Thm_HopfAlgebra_isCocomm_of_isReduced_baseChange_of_withConv_equiv
+public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+public import Theorems.Thm_GaloisRep_bijective_lift_pi_algHom_of_finiteFlatHopf
+public import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_ratLocalizedAt_eq_of_convPow_of_ne_two
 attribute [-instance] instIsScalarTowerTensorProduct_definitions
 attribute [-simp] CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply closureCounit_apply genericFibreAlgHom_tmul tensorInclusion_closureComul coe_closureAntipode_apply tensorToGenericFibre_tmul tensorInclusion_tmul mem_flatClosure_iff
@@ -171,7 +175,7 @@ theorem main
       (Additive.toMul m).ofConv) = (Additive.toMul m) ^ n σ
     refine WithConv.ext (AlgHom.ext fun h => ?_)
     have := hgal (σ : ℚ̄ ≃+* ℚ̄) (n σ) (fun ζ hζ => hn1 σ ζ hζ) (Additive.toMul m).ofConv h
-    simpa using this
+    exact this
   have htors : ∀ m : Additive Pts[q, H], q ^ 1 • m = 0 := by
     intro m
     rw [pow_one]

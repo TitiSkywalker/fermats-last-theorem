@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2KernelCasimir
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Theorems.Thm_LanglandsTunnell_CubicInduction_SlabL2_casimir_archConvN_and_eq_of_forall_integral_kernelCasimir
-import Theorems.Thm_LanglandsTunnell_CubicInduction_SlabL2_casimir_apply_eq_kernelCasimir_archChart
-import Theorems.Thm_LanglandsTunnell_CubicInduction_SlabL2_smoothingOperator_eq_archConvN_and_exists_levelSet_subset
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2KernelCasimir
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_SlabL2_casimir_archConvN_and_eq_of_forall_integral_kernelCasimir
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_SlabL2_casimir_apply_eq_kernelCasimir_archChart
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_SlabL2_smoothingOperator_eq_archConvN_and_exists_levelSet_subset
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_SlabL2_casimir_eq_smul_of_forall_isSmoothingKernel_casimir_smoothingOperator_eq_smul
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -112,8 +117,7 @@ theorem continuous_liftE_subtype {T : Set E33} (hTloc : T ⊆ {m | (Matrix.of m)
     rw [hfun]
     refine continuous_iff_continuousAt.mpr fun x => ?_
     have hdet : IsUnit (Matrix.of x.1).det := isUnit_iff_ne_zero.mpr (hTloc x.2)
-    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := by
-      simpa using NormedRing.inverse_continuousAt hdet.unit
+    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := NormedRing.inverse_continuousAt hdet.unit
     exact (continuousAt_matrix_inv (Matrix.of x.1) hc).comp (f := fun x : T => Matrix.of x.1)
       continuous_subtype_val.continuousAt
 
@@ -341,7 +345,7 @@ theorem weak_eq_of_forall_isSmoothingKernel
   have := hbound (ε / (∫ h, ‖g (ent h)‖ ∂muInf + 1)) (by positivity)
   refine this.trans ?_
   rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
-  nlinarith
+  linarith
 
 theorem archChart_kernelEnt (F : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (x : AdelicGL 3 (𝓞 ℚ) ℚ) (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
     SlabL2.archChart F x (SlabL2.kernelEnt h) = F (x * archInclN (Fin 3) ℚ h) := by

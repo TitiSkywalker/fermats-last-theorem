@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import P2M.Util
-import P2M.Sol.S_ExtCitation_LocalLevel_finrank_le_of_forall_resw_pow_eq
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import P2M.Util
+public import P2M.Sol.S_ExtCitation_LocalLevel_finrank_le_of_forall_resw_pow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ExtCitation ExtCitation.LocalLevel
 open scoped NNReal

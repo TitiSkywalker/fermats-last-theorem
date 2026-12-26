@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_natCard_stabilizer_variableChange_eq_two_of_j_ne_zero_of_j_ne_1728
 
 set_option autoImplicit false
@@ -133,9 +139,9 @@ theorem natCard_sqEqOne (h2 : (2 : F) ≠ 0) : Nat.card {u : Fˣ // (u : F) ^ 2 
         have hu' : (u : F) = 1 ∨ (u : F) = -1 := by
           rw [← mul_self_eq_one_iff, ← sq]; exact hu
         rcases hu' with h | h
-        · have : u = 1 := Units.ext (by simpa using h)
+        · have : u = 1 := Units.ext (h)
           subst this; simp
-        · have : u = -1 := Units.ext (by simpa using h)
+        · have : u = -1 := Units.ext (h)
           subst this
           simp [hne.symm]
       right_inv := by

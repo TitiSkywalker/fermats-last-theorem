@@ -1,12 +1,12 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Algebra.CharP.Algebra
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic.ComputeDegree
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_Point_eq_zero_of_prime_smul_eq_zero_of_isNode
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
@@ -91,7 +91,7 @@ lemma eq_zero_of_tc_eq_one (hαβ : α ≠ -W.a₁ - α) (P : W.toAffine.Point)
       · exact sub_eq_zero.mp h0
     have hfac := factor_eq hd h.left
     rw [hx, sub_self] at hfac h1
-    simp only [mul_zero, sub_zero, ne_eq] at hfac h1
+    simp only [mul_zero, sub_zero] at hfac h1
     have : (y - y₀) * (y - y₀) = 0 := by simpa using hfac
     exact h1 (mul_self_eq_zero.mp this)
 
@@ -176,7 +176,7 @@ lemma tc_add (P Q : W.toAffine.Point) :
         + ((L - (-W.a₁ - α)) * ν ^ 2) * hs₁ + (ν ^ 2 * (L - (-W.a₁ - α))) * hβ
 
     have hy₁ : y₁ = L * x₁ + μ := by rw [hμ]; ring
-    simp only [addY, negY, negAddY, e₁, e₃]
+    simp only [addY, negY, negAddY, e₁]
     rw [← hx₃, hy₂, hy₁]
     rw [hy₁] at hA₁ hB₁
     rw [hy₂] at hA₂ hB₂

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_prod_one_add_smul_eq_one_add_finsum_add_finprod_add_finsum_smul_of_prime_card
 
 set_option autoImplicit false
@@ -84,7 +90,7 @@ theorem smul_sub_free (hℓ : (Nat.card G).Prime) {j : ℕ} (hj0 : 0 < j) (hjℓ
     refine Finset.eq_univ_of_forall fun ρ => ?_
     have hmem : (ρ * σ₀⁻¹) • σ₀ ∈ (ρ * σ₀⁻¹) • (t : Finset G) := Finset.smul_mem_smul_finset hσ₀
     rw [hstab] at hmem
-    simpa [mul_smul] using hmem
+    simpa using hmem
   have : j = Nat.card G := by
     rw [← t.2, hall, Finset.card_univ, Nat.card_eq_fintype_card]
   omega

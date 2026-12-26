@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRLevel_isClosed_singleton_bcMap_residue_apply
 
 set_option autoImplicit false
@@ -49,7 +54,7 @@ theorem solution
       {(DRLevel.bcMap ρO (IsLocalRing.residue O)).base
         (s.base (IsLocalRing.closedPoint (IsLocalRing.ResidueField O)))} := by
     ext x
-    simp only [Set.mem_range, Set.mem_singleton_iff]
+    simp only [Set.mem_singleton_iff]
     constructor
     · rintro ⟨q', rfl⟩
       rw [Subsingleton.elim q' (IsLocalRing.closedPoint (IsLocalRing.ResidueField O))]

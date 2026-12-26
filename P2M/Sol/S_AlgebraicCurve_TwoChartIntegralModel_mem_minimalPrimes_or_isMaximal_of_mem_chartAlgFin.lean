@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_mem_minimalPrimes_or_isMaximal_of_mem_chartAlgFin
 
 set_option autoImplicit false
@@ -106,7 +112,7 @@ theorem solution
   have h23 : P2 < P3 := by
     rw [← PrimeSpectrum.asIdeal_lt_asIdeal]; exact lt_of_le_of_ne h𝔮le h𝔮ne
   let s : LTSeries (PrimeSpectrum ↥(chartAlgFin R F j)) :=
-    (((RelSeries.singleton _ P0).snoc P1 h01).snoc P2 (by simpa using h12)).snoc P3 (by simpa using h23)
+    (((RelSeries.singleton _ P0).snoc P1 h01).snoc P2 (h12)).snoc P3 (by simpa using h23)
   have hs : s.length = 3 := rfl
   have hlow : (3 : WithBot ℕ∞) ≤ ringKrullDim ↥(chartAlgFin R F j) := by
     have := Order.LTSeries.length_le_krullDim s

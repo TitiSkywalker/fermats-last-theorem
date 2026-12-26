@@ -1,35 +1,34 @@
-import Definitions.Def_LanglandsTunnell_QuatH
-import Definitions.Def_LanglandsTunnell_LiftTraceSeed
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_AutomorphicForm_ViaGeneralCuspNotion
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_LanglandsTunnell_C8Character
-import Definitions.Def_LanglandsTunnell_GalRep
-import Definitions.Def_LanglandsTunnell_Lift48
-import Definitions.Def_LanglandsTunnell_RealizationDictionary
-import Definitions.Def_TaylorWiles_Primes
-import Definitions.Def_ArithFrobResidue
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_FrobeniusDensity_DegOneAsymptotic
-import Definitions.Def_GaloisRep_ModThreeCyclotomic
-import Definitions.Def_LanglandsTunnell_DetDictionaryRow
-import Definitions.Def_LanglandsTunnell_OctahedralDatum
-import Definitions.Def_LanglandsTunnell_P52Interface
+module
+public import Definitions.Def_LanglandsTunnell_QuatH
+public import Definitions.Def_LanglandsTunnell_LiftTraceSeed
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import Definitions.Def_AutomorphicForm_ViaGeneralCuspNotion
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_LanglandsTunnell_C8Character
+public import Definitions.Def_LanglandsTunnell_GalRep
+public import Definitions.Def_LanglandsTunnell_RealizationDictionary
+public import Definitions.Def_TaylorWiles_Primes
+public import Definitions.Def_ArithFrobResidue
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_FrobeniusDensity_DegOneAsymptotic
+public import Definitions.Def_GaloisRep_ModThreeCyclotomic
+public import Definitions.Def_LanglandsTunnell_DetDictionaryRow
+public import Definitions.Def_LanglandsTunnell_OctahedralDatum
+public import Definitions.Def_LanglandsTunnell_P52Interface
 
-import Theorems.Thm_LanglandsTunnell_exists_isFiniteOrderHeckeChar_det_heckeGen_eq_b_of_isArithGenuineCuspRealizable
-import Definitions.Def_LanglandsTunnell_ArtinFrobenius
-import Theorems.Thm_AutomorphicForm_exists_isArithBoundedGenuineCuspRealizable_eq_comap_galRestrict
-import Theorems.Thm_LanglandsTunnell_exists_isArithBoundedGenuineCuspRealizable_twist_centreCut
-import Theorems.Thm_AutomorphicForm_HeckeEigensystem_exists_char_twist_artinFrob_of_formalBaseChange_agreesAwayFromFinite_of_finrank_eq_three_of_coversModCentre_of_pos
-import Theorems.Thm_AutomorphicForm_exists_isArithBoundedGenuineCuspRealizable_formalBaseChange_of_isConstantOnFibers_of_finrank_two_or_three_of_coversModCentre
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_exists_isFiniteOrderHeckeChar_det_heckeGen_eq_b_of_isArithGenuineCuspRealizable
+public import Definitions.Def_LanglandsTunnell_ArtinFrobenius
+public import Theorems.Thm_AutomorphicForm_exists_isArithBoundedGenuineCuspRealizable_eq_comap_galRestrict
+public import Theorems.Thm_LanglandsTunnell_exists_isArithBoundedGenuineCuspRealizable_twist_centreCut
+public import Theorems.Thm_AutomorphicForm_HeckeEigensystem_exists_char_twist_artinFrob_of_formalBaseChange_agreesAwayFromFinite_of_finrank_eq_three_of_coversModCentre_of_pos
+public import Theorems.Thm_AutomorphicForm_exists_isArithBoundedGenuineCuspRealizable_formalBaseChange_of_isConstantOnFibers_of_finrank_two_or_three_of_coversModCentre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_isConstantOnFibers_b_formalBaseChange_arithBoundedGenuineCuspRealizable_detKer_of_quatH
 attribute [-instance] ContinuousSemialgHom.instCoeTC ContinuousSemialgHom.instContinuousSemialgHomClass IsDedekindDomain.FiniteAdeleRing.instFiniteOfFiniteDimensional_definitions ContinuousSemialgHomClass.toSemialgHomClass IsDedekindDomain.FiniteAdeleRing.instAlgebraRestrictedProductHeightOneSpectrumAdicCompletionCoeValuationSubringAdicCompletionIntegersCofinite_definitions RestrictedProduct.instSMulCoe_definitions IsDedekindDomain.FiniteAdeleRing.instIsModuleTopologyOfFiniteDimensional_definitions RestrictedProduct.instContinuousSMulCoePrincipal_definitions RestrictedProduct.instContinuousSMulCoeCofinite_definitions ContinuousSemialgHom.instCoeOutSemialgHom IsDedekindDomain.FiniteAdeleRing.ComapFiberwiseSMul.toFiberwiseSMul ContinuousSemialgHom.instFunLike RestrictedProduct.instModuleCoe_fLT IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass
 attribute [-instance] SemialgHomClass.instSemialgHom IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions AutomorphicForm.GaussTwist.instFiniteLocalGaussFactorValHeightOneSpectrumRingOfIntegersMemFinsetModulusPrimes AutomorphicForm.GaussTwist.instFintypeGaussIndex AutomorphicForm.GaussTwist.instCommGroupGaussIndex instCountableOfNumberField_definitions LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE
@@ -86,10 +85,10 @@ private def redc (z : ℤ√(-2)) : ZMod 3 := ((z.re - z.im : ℤ) : ZMod 3)
 
 private theorem red_eq_redc (z : ℤ√(-2)) : red z = redc z := by
   rw [show z = ⟨z.re, z.im⟩ from rfl]
-  simp [red, redc, Zsqrtd.lift, sub_eq_add_neg]
+  simp [red, redc, sub_eq_add_neg]
 
 private theorem map_red_eq_map_redc (m : Mat) : m.map red = m.map redc := by
-  ext i j; simp [Matrix.map_apply, red_eq_redc]
+  ext i j; simp [red_eq_redc]
 
 private theorem mem_map_redc_K48_of_det_ne_zero :
     ∀ m : Matrix (Fin 2) (Fin 2) (ZMod 3), m.det ≠ 0 → m ∈ Lift48.K48.map (·.map redc) := by decide
@@ -718,8 +717,7 @@ private theorem card_quot_ratPrime (ℓ : ℕ) (hℓ : ℓ.Prime) :
   haveI : Fact ℓ.Prime := ⟨hℓ⟩
   have hid : (ratPrime ⟨ℓ, hℓ⟩).asIdeal
       = (Ideal.span {((ℓ : ℕ) : ℤ)}).map (Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)).symm := by
-    simp [ratPrime, Rat.HeightOneSpectrum.primesEquiv,
-      IsDedekindDomain.HeightOneSpectrum.ofPrime_asIdeal]
+    simp [ratPrime, Rat.HeightOneSpectrum.primesEquiv]
   rw [hid]
   have hequiv := Ideal.quotientEquiv (Ideal.span {((ℓ : ℕ) : ℤ)})
     ((Ideal.span {((ℓ : ℕ) : ℤ)}).map (Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)).symm)
@@ -1044,8 +1042,7 @@ private theorem natCast_mem_ratPrime_asIdeal (ℓ : ℕ) (hℓ : ℓ.Prime) :
     ((ℓ : ℕ) : 𝓞 ℚ) ∈ (ratPrime ⟨ℓ, hℓ⟩).asIdeal := by
   have hid : (ratPrime ⟨ℓ, hℓ⟩).asIdeal
       = (Ideal.span {((ℓ : ℕ) : ℤ)}).comap (Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)) := by
-    simp [ratPrime, Rat.HeightOneSpectrum.primesEquiv,
-      IsDedekindDomain.HeightOneSpectrum.ofPrime_asIdeal]
+    simp [ratPrime, Rat.HeightOneSpectrum.primesEquiv]
   rw [hid, Ideal.mem_comap, map_natCast]
   exact Ideal.mem_span_singleton_self _
 
@@ -1360,7 +1357,7 @@ private theorem _finite_setOf_ratOfE_eq {L : Type} [Field L] [NumberField L] [Is
       (_ratOfE_prime e u) u (_under_eq_ratPrime_ratOfE e u), hu]
   · convert Set.finite_empty
     ext u
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+    simp only [Set.mem_empty_iff_false, iff_false]
     exact fun h => hℓ (h ▸ _ratOfE_prime e u)
 
 private theorem _finite_setOf_ratOfE_mem {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -1579,7 +1576,7 @@ private theorem _b_cube_of_agrees_seed_quatH {L : Type} [Field L] [NumberField L
   have hBCb := (hS₂ 𝔓 (fun h => hv₂ 𝔓 h h𝔓v)).2
   rw [formalBaseChange_b, AutomorphicForm.HeckeEigensystem.map_b, _seed_quatH_b, map_one, h𝔓v] at hBCb
 
-  simp only [Set.Finite.mem_toFinset, Set.mem_setOf_eq] at h𝔓
+  simp only [Set.Finite.mem_toFinset] at h𝔓
   have hℓ : (LanglandsTunnell.P4.ratOfE 𝔓).Prime := _ratOfE_prime e 𝔓
   haveI hQℓ := LanglandsTunnell.SeedAgreeRat.primeOver_liesOver_ratPrimeIdeal
     (LanglandsTunnell.quatH e) hℓ 𝔓 (_under_eq_ratPrime_ratOfE e 𝔓)
@@ -1633,7 +1630,7 @@ private theorem _satakePow_smul (c s t : ℂ) (n : ℕ) :
         = c ^ (n + 1) * AutomorphicForm.satakePow (n + 1) s t := by
   induction n with
   | zero =>
-    exact ⟨by simp [AutomorphicForm.satakePow_zero], by simp [AutomorphicForm.satakePow_one]⟩
+    exact ⟨by simp, by simp⟩
   | succ n ih =>
     obtain ⟨h₀, h₁⟩ := ih
     refine ⟨h₁, ?_⟩
@@ -1854,7 +1851,7 @@ private theorem _bc_of_conj {L : Type} [Field L] [NumberField L] [IsGalois ℚ L
         (𝓞 ↥(LanglandsTunnell.fixFld (LanglandsTunnell.detKer e))) σ) := by
     intro w
     ext x
-    simp [vOf, Ideal.mem_comap]
+    simp [vOf]
   have hinj : Function.Injective vOf := fun w₁ w₂ h => by
     apply HeightOneSpectrum.ext
     rw [hvw w₁, hvw w₂, h]
@@ -1895,13 +1892,13 @@ private theorem _bc_of_conj {L : Type} [Field L] [NumberField L] [IsGalois ℚ L
     intro h
     apply h𝔓
     apply Finset.mem_union_right
-    simp only [Set.Finite.mem_toFinset, Set.mem_setOf_eq]
+    simp only [Set.Finite.mem_toFinset]
     exact h
   have hvX : vOf (𝔓.under (𝓞 ↥(LanglandsTunnell.fixFld (LanglandsTunnell.detKer e)))) ∉ S₂.image
       (fun 𝔔 => 𝔔.under (𝓞 ↥(LanglandsTunnell.fixFld (LanglandsTunnell.detKer e)))) := by
     intro h
     apply h𝔓W
-    simp only [Set.Finite.mem_toFinset, Set.mem_setOf_eq, Set.mem_preimage, Finset.mem_coe]
+    simp only [Set.Finite.mem_toFinset, Set.mem_setOf_eq, Set.mem_preimage]
     exact h
 
   obtain ⟨𝔔, h𝔔⟩ := _exists_place_over e (vOf (𝔓.under (𝓞 ↥(LanglandsTunnell.fixFld (LanglandsTunnell.detKer e)))))

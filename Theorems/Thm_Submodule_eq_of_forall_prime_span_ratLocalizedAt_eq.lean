@@ -1,11 +1,15 @@
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Algebra.Module.Submodule.Ker
-import Mathlib.Algebra.Module.Rat
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
-import P2M.Sol.S_Submodule_eq_of_forall_prime_span_ratLocalizedAt_eq
+module
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.RingTheory.Int.Basic
+public import Mathlib.Algebra.Module.Rat
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_Submodule_eq_of_forall_prime_span_ratLocalizedAt_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Submodule.eq_of_forall_prime_span_ratLocalizedAt_eq
     {V : Type*} [AddCommGroup V] [Module ℚ V] (M N : Submodule ℤ V)

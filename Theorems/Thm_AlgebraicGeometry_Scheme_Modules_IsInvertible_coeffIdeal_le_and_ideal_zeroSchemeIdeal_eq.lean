@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq
+module
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

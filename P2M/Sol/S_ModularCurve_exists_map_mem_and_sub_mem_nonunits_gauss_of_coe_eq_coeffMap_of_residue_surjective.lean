@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC_residue_mul_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC_residue_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_map_mem_and_sub_mem_nonunits_gauss_of_coe_eq_coeffMap_of_residue_surjective
 
 set_option autoImplicit false
@@ -39,7 +43,7 @@ theorem isLocalHom_inclA {k₀ : IntermediateField ℚ (AlgebraicClosure ℚ)} (
   push Not at ha'
   rcases hlt with h0 | hinv
   · exact ha'.1 (by rw [h0]; simp)
-  · exact hinv ((hA₁ _).mpr (by simpa using ha'.2))
+  · exact hinv ((hA₁ _).mpr (ha'.2))
 
 theorem coeffMap_injective {R S : Type*} [CommRing R] [CommRing S] (g : R →+* S) (hg : Function.Injective g) :
     Function.Injective (ModularCurve.coeffMap g) := by
@@ -47,7 +51,7 @@ theorem coeffMap_injective {R S : Type*} [CommRing R] [CommRing S] (g : R →+* 
   ext n
   apply hg
   have := congrArg (fun z => HahnSeries.coeff z n) h
-  simpa [ModularCurve.coeffMap_coeff] using this
+  simpa using this
 
 theorem coeffMap_ofPowerSeries {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (x : PowerSeries R) :
     coeffMap f (HahnSeries.ofPowerSeries ℤ R x) = HahnSeries.ofPowerSeries ℤ S (x.map f) := by

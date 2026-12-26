@@ -1,6 +1,12 @@
-import Mathlib.Analysis.MellinTransform
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_mellinConvergent_integral_mul_comp_mul_and_mellin_eq_mellin_mul_mellin
+module
+public import Mathlib.Analysis.MellinTransform
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_mellinConvergent_integral_mul_comp_mul_and_mellin_eq_mellin_mul_mellin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

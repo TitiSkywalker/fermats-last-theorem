@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_TwoGluedProjectiveLinesNodeUnitModule
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_TwoGluedProjectiveLines_isNodeUnitModule_one_unit
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isInvertible_of_forall_exists_isFrameOn
-import Theorems.Thm_AlgebraicGeometry_TwoGluedProjectiveLines_pointAt_comp_eq_pointAt_comp
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_pullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_TwoGluedProjectiveLinesNodeUnitModule
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedProjectiveLines_isNodeUnitModule_one_unit
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isInvertible_of_forall_exists_isFrameOn
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedProjectiveLines_pointAt_comp_eq_pointAt_comp
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_pullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_isNodeUnitModule_pullback_of_pullback_iso_unit
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
 attribute [-simp] PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app
@@ -94,7 +99,7 @@ theorem nodeSectionFst_curveChange_fst (j : Fin s) (t : T) :
   have hcomp : nodeSectionFst M₁ a h j ≫ curveChange i₁ hi₁ h ≫ p x h = h ≫ (pointAt M₁ (a j : κ)).1 ≫ i₁ := by
     simp only [nodeSectionFst, rigSection, curveChange, p, pullback.lift_fst, pullback.lift_fst_assoc, Category.assoc]
   have := congrArg (fun φ => φ.base t) hcomp
-  simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
+  simp only [Scheme.Hom.comp_base] at this
   change (nodeSectionFst M₁ a h j ≫ curveChange i₁ hi₁ h ≫ p x h).base t = node M₁ i₁ a j
   rw [hcomp]
   show i₁.base ((pointAt M₁ (a j : κ)).1.base (h.base t)) = node M₁ i₁ a j
@@ -157,7 +162,7 @@ theorem nodeSection_comp_curveChange (i : Fin s) :
       pullback.lift_fst_assoc]
     rw [H]
   · simp only [nodeSectionFst, nodeSectionSnd, rigSection, curveChange, Category.assoc, pullback.lift_snd,
-      pullback.lift_snd_assoc, Category.comp_id]
+      pullback.lift_snd_assoc]
 
 end AlgebraicGeometry.TwoGluedProjectiveLines.CoverTK1
 
@@ -343,7 +348,7 @@ theorem nodeLocus_eq_top {T' : Scheme.{u}} [Subsingleton T'] (h' : T' ⟶ Spec (
   refine ⟨hU, ?_⟩
   show (curveChange i₂ hi₂ h').base ((nodeSectionSnd M₂ b h' i).base t) ∈ U
   have := congrArg (fun φ => φ.base t) (nodeSection_comp_curveChange x M₁ M₂ i₁ i₂ hi₁ hi₂ a b hnode h' i)
-  simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
+  simp only [Scheme.Hom.comp_base] at this
   change ((nodeSectionSnd M₂ b h' i ≫ curveChange i₂ hi₂ h').base t) ∈ U
   rw [← nodeSection_comp_curveChange x M₁ M₂ i₁ i₂ hi₁ hi₂ a b hnode h' i]
   exact hU
@@ -683,15 +688,15 @@ theorem mul (W : (pullback x h).Opens) (i : Fin s)
   have e₁ : (nodeSectionFst M₁ a h i).appLE ((curveChange i₁ hi₁ h) ⁻¹ᵁ W)
         (nodeLocus x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h i W) inf_le_left ((curveChange i₁ hi₁ h).app W r) =
       (nodeSectionFst M₁ a h i ≫ curveChange i₁ hi₁ h).appLE W
-        (nodeLocus x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h i W) (by exact inf_le_left) r := by
+        (nodeLocus x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h i W) (inf_le_left) r := by
     rw [Scheme.Hom.comp_appLE]; rfl
   have e₂ : (nodeSectionSnd M₂ b h i).appLE ((curveChange i₂ hi₂ h) ⁻¹ᵁ W)
         (nodeLocus x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h i W) inf_le_right ((curveChange i₂ hi₂ h).app W r) =
       (nodeSectionSnd M₂ b h i ≫ curveChange i₂ hi₂ h).appLE W
-        (nodeLocus x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h i W) (by exact inf_le_right) r := by
+        (nodeLocus x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h i W) (inf_le_right) r := by
     rw [Scheme.Hom.comp_appLE]; rfl
   have e : (nodeSectionFst M₁ a h i ≫ curveChange i₁ hi₁ h).appLE W
-        (nodeLocus x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h i W) (by exact inf_le_left) r =
+        (nodeLocus x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h i W) (inf_le_left) r =
       (nodeSectionSnd M₂ b h i ≫ curveChange i₂ hi₂ h).appLE W
         (nodeLocus x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h i W) (by exact inf_le_right) r := by
     rw [Scheme.Hom.appLE, Scheme.Hom.appLE, Scheme.Hom.congr_app hK W, Category.assoc, ← Functor.map_comp]

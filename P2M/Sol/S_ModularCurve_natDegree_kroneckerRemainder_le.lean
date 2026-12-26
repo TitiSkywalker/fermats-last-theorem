@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularCurve_ModularPolynomialData_weighted_support_le
-import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_weighted_support_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_natDegree_kroneckerRemainder_le
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -22,7 +26,7 @@ p2m_export "DegShape" "two_le"
 theorem coeff_cmp₁ (i k : ℕ) :
     (((X : Polynomial (Polynomial ℤ)) ^ (q + 1) - C (X ^ q) * X ^ q).coeff k).coeff i
       = (if k = q + 1 ∧ i = 0 then 1 else 0) - (if k = q ∧ i = q then 1 else 0) := by
-  simp only [coeff_sub, coeff_X_pow, coeff_C_mul, mul_ite, mul_one, mul_zero]
+  simp only [coeff_sub, coeff_X_pow, coeff_C_mul, mul_one, mul_zero]
   by_cases hk : k = q + 1
   · subst hk
     simp [coeff_one]
@@ -34,14 +38,14 @@ theorem coeff_cmp₁ (i k : ℕ) :
 theorem coeff_cmp₂ (i k : ℕ) :
     ((C ((X : Polynomial ℤ) ^ (q + 1)) - C (X ^ q) * (X : Polynomial (Polynomial ℤ)) ^ q).coeff k).coeff i
       = (if k = 0 ∧ i = q + 1 then 1 else 0) - (if k = q ∧ i = q then 1 else 0) := by
-  simp only [coeff_sub, coeff_C, coeff_C_mul, coeff_X_pow, mul_ite, mul_one, mul_zero]
+  simp only [coeff_sub, coeff_C, coeff_C_mul, coeff_X_pow, mul_one, mul_zero]
   by_cases hk : k = 0
   · subst hk
     have : ¬ (0 = q) := by have := two_le q; omega
-    simp [this, coeff_X_pow]
+    simp [this]
   · by_cases hk' : k = q
     · subst hk'
-      simp [hk, coeff_X_pow]
+      simp [hk]
     · simp [hk, hk']
 
 theorem shape {i k : ℕ} (h : (data.Φ.coeff k).coeff i ≠ 0) :
@@ -67,7 +71,7 @@ theorem le_of_bound₂ {i k : ℕ} (h₂ : q * i + k ≤ q ^ 2 + q - 1) : i ≤ 
   rw [not_le] at hlt
   have : q * (q + 1) ≤ q * i := Nat.mul_le_mul_left _ hlt
   have hsq : q ^ 2 + q - 1 + 1 = q ^ 2 + q := Nat.sub_add_cancel (by nlinarith)
-  nlinarith
+  linarith
 
 theorem coeff_q_q : (data.Φ.coeff q).coeff q = -1 := by
   have hw := (ModularCurve.ModularPolynomialData.weighted_support_le q data).1 q q
@@ -76,7 +80,7 @@ theorem coeff_q_q : (data.Φ.coeff q).coeff q = -1 := by
   have : ¬ (1 * q + q * q ≤ q ^ 2 + q - 1) := by
     intro hle
     have hsq : q ^ 2 + q - 1 + 1 = q ^ 2 + q := Nat.sub_add_cancel (by nlinarith)
-    nlinarith
+    linarith
   have h0 : (data.Φ.coeff q).coeff q + 1 = 0 := by
     by_contra hne
     exact this (hw hne)
@@ -89,7 +93,7 @@ theorem coeff_succ_zero : (data.Φ.coeff 0).coeff (q + 1) = 1 := by
   have : ¬ (q * (q + 1) + 1 * 0 ≤ q ^ 2 + q - 1) := by
     intro hle
     have hsq : q ^ 2 + q - 1 + 1 = q ^ 2 + q := Nat.sub_add_cancel (by nlinarith)
-    nlinarith
+    linarith
   have h0 : (data.Φ.coeff 0).coeff (q + 1) - (1 - 0) = 0 := by
     by_contra hne
     exact this (hw hne)
@@ -134,8 +138,8 @@ theorem cc_mono (a b i k : ℕ) :
   by_cases hk : k = b
   · subst hk
     by_cases hi : i = a
-    · subst hi; simp [coeff_X_pow]
-    · simp [coeff_X_pow, hi]
+    · subst hi; simp
+    · simp [hi]
   · simp [hk]
 
 omit hq in
@@ -144,7 +148,7 @@ theorem kroneckerMain_eq :
     ((C X ^ q - X) * (C X - X ^ q) : Polynomial (Polynomial ℤ))
       = C (X ^ (q + 1)) * X ^ 0 + C (X ^ 0) * X ^ (q + 1)
           - C (X ^ q) * X ^ q - C (X ^ 1) * X ^ 1 := by
-  simp only [map_pow, pow_zero, pow_one, map_one, one_mul, mul_one]
+  simp only [map_pow, pow_one, map_one, one_mul, mul_one]
   ring
 
 omit hq in

@@ -1,12 +1,14 @@
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Theorems.Thm_EisensteinGeneral_LocalRam_integrable_twisted_smooth
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_integral_comp_inv_eq_integral_modulus_inv_sq_mul_adicCompletion
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Theorems.Thm_EisensteinGeneral_LocalRam_integrable_twisted_smooth
+public import Theorems.Thm_LanglandsTunnell_TateLocal_integral_comp_inv_eq_integral_modulus_inv_sq_mul_adicCompletion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalIntertwining_bounded_and_tendsto_integral_weylShift_sub_integral_smoothAtom_adicCompletion
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
@@ -248,7 +250,7 @@ theorem main
     Complex.measurable_ofReal.comp (NNReal.continuous_coe.measurable.comp (continuous_modulus F v).measurable)
 
   have ha_int : ∀ σ : ℝ, 0 < σ → Integrable (a σ) μ := fun σ hσ =>
-    integrable_atom F v μ m hm A B hAint hB (σ : ℂ) (by simpa using hσ)
+    integrable_atom F v μ m hm A B hAint hB (σ : ℂ) (hσ)
 
   have htail : Integrable (fun x => (v.adicCompletionIntegers F : Set (v.adicCompletion F)).indicator (fun _ => (0 : ℂ)) x + (v.adicCompletionIntegers F : Set (v.adicCompletion F))ᶜ.indicator
       (fun y => (((LanglandsTunnell.TateLocal.modulus y : ℝ≥0) : ℝ) : ℂ) ^ (-(2 * (((1 / 2 : ℝ) : ℂ)) + 1)) *
@@ -420,7 +422,7 @@ theorem main
       exact hlin.const_cpow (Or.inl hne)
     have hca : Continuous fun σ : ℝ => a σ u := by
       by_cases hu : u ∈ (v.adicCompletionIntegers F : Set (v.adicCompletion F))
-      · simp only [a, Set.indicator_of_mem hu, Set.indicator_of_notMem (Set.notMem_compl_iff.mpr hu), add_zero]
+      · simp only [a, Set.indicator_of_notMem (Set.notMem_compl_iff.mpr hu), add_zero]
         exact continuous_const
       · simp only [a, Set.indicator_of_notMem hu, Set.indicator_of_mem (Set.mem_compl hu), zero_add]
         exact (hlin'.const_cpow (Or.inl hne)).mul continuous_const

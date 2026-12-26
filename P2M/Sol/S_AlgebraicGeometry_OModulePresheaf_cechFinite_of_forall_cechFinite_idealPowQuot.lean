@@ -1,11 +1,15 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import Mathlib.AlgebraicGeometry.Noetherian
-import Mathlib.RingTheory.Localization.Away.Basic
-import Definitions.Def_AlgebraicGeometry_OModulePresheafIdealFiltration
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_idealPowSub_eq_bot
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cechFinite_of_affSES_mid
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cechFinite_of_affSES_right
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafIdealFiltration
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_idealPowSub_eq_bot
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cechFinite_of_affSES_mid
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cechFinite_of_affSES_right
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_forall_cechFinite_idealPowQuot
 
 set_option maxHeartbeats 6400000
@@ -99,7 +103,7 @@ theorem cechFinite_of_forall_cechFinite_idealPowQuot [IsNoetherianRing R] [IsSep
   have hSmul : ∀ j, OModulePresheaf.CechFinite (K := K)
       (idealPow π I F (N - j)) := fun j => by
     induction j with
-    | zero => simpa using hN
+    | zero => exact hN
     | succ j ih =>
       rcases Nat.lt_or_ge j N with hj | hj
       · have heq : N - j = (N - (j + 1)) + 1 := by omega

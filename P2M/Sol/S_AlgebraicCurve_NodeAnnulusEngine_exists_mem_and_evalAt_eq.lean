@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_NodeAnnulusEngine_exists_mem_and_evalAt_eq
 
 set_option autoImplicit false
@@ -422,7 +428,7 @@ theorem finsum_mem_neg' (f : Place L F → ℤ) (T : Set (Place L F)) : ∑ᶠ P
 
 theorem adm_root {c d : ↥A} (hc : Adm A ϖL E₀ c) {n : ℕ} (hn1 : 1 ≤ n) (hdn : (d : L) ^ n = (c : L)) :
     Adm A ϖL E₀ d := by
-  have hdn' : d ^ n = c := Subtype.ext (by simpa using hdn)
+  have hdn' : d ^ n = c := Subtype.ext (hdn)
   have hd : d ∈ maximalIdeal ↥A := by
     have : d ^ n ∈ maximalIdeal ↥A := hdn' ▸ hc.mem
     exact (IsLocalRing.maximalIdeal.isMaximal ↥A).isPrime.mem_of_pow_mem n this
@@ -451,7 +457,7 @@ theorem relation {c d : ↥A} (hc : Adm A ϖL E₀ c) {n : ℕ} (hn : 2 ≤ n) (
       have : (c : L) ^ k * (c : L) = 1 * (c : L) := by rw [one_mul, ← pow_succ, ← hk, hdn]
       exact mul_right_cancel₀ hc.ne0 this
     have hcu : IsUnit (c : ↥A) := by
-      have h1' : c ^ k = 1 := Subtype.ext (by simpa using h1)
+      have h1' : c ^ k = 1 := Subtype.ext (h1)
       exact IsUnit.of_pow_eq_one h1' (by omega)
     exact (IsLocalRing.mem_maximalIdeal _).mp hc.mem hcu
 

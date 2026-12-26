@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_one_iff_isInvertible
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_one_iff_isInvertible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

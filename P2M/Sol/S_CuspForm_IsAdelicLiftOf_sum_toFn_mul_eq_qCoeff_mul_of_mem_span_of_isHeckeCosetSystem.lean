@@ -1,18 +1,19 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_PadicHeckeCosetSystem
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_NumberField_AdelicLevel_isHeckeCosetSystem_padicToAdelic_of_isHeckeCosetSystem_integralSubgroup
-import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
-import Theorems.Thm_AutomorphicForm_ext_of_invariant_of_forall_glFin_eq_one_rat
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalLanglands_PadicHeckeCosetSystem
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_NumberField_AdelicLevel_isHeckeCosetSystem_padicToAdelic_of_isHeckeCosetSystem_integralSubgroup
+public import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
+public import Theorems.Thm_AutomorphicForm_ext_of_invariant_of_forall_glFin_eq_one_rat
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_sum_toFn_mul_eq_qCoeff_mul_of_mem_span_of_isHeckeCosetSystem
 
 set_option autoImplicit false
@@ -255,8 +256,7 @@ theorem coe_βQ_mul_βinvMat {ℓ : ℕ} (hℓ : ℓ.Prime) (B : Matrix (Fin 2) 
   ext i j
   fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two, βinvMat, coe_βQ_apply, Matrix.one_apply_eq,
     Matrix.one_apply_ne, ne_eq, zero_ne_one, one_ne_zero, not_false_eq_true,
-    Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
-    Fin.zero_eta, Fin.mk_one, Fin.isValue]
+    Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Fin.zero_eta, Fin.mk_one, Fin.isValue]
   · linear_combination (ℓ : ℚ)⁻¹ * hdet + hℓinv
   · ring
   · ring
@@ -270,8 +270,8 @@ theorem βinvMat_apply_eq (ℓ : ℕ) (B : Matrix (Fin 2) (Fin 2) ℤ) (i j : Fi
     ∃ n : ℤ, βinvMat ℓ B i j = ((n : ℚ) / (ℓ : ℚ) : ℚ) := by
   fin_cases i <;> fin_cases j
   · exact ⟨B 1 1, by simp [βinvMat]⟩
-  · exact ⟨-B 0 1, by simp [βinvMat, neg_div]⟩
-  · exact ⟨-B 1 0, by simp [βinvMat, neg_div]⟩
+  · exact ⟨-B 0 1, by simp [βinvMat]⟩
+  · exact ⟨-B 1 0, by simp [βinvMat]⟩
   · exact ⟨B 0 0, by simp [βinvMat]⟩
 
 theorem βinvMat_one_zero_of_eq_zero (ℓ : ℕ) (B : Matrix (Fin 2) (Fin 2) ℤ) (h10 : B 1 0 = 0) :
@@ -476,7 +476,7 @@ theorem apply_mul_padicToAdelic_eq_slash (hN : N ≠ 0) (hℓN : ¬ ℓ ∣ N) (
           rw [hT, ← map_mul, hfinId]
       _ = h * padicToAdelic ℓ r := by rw [padicToAdelic_apply]
   have hT' : A * T = A * finEmbed (𝓞 ℚ) ℚ (padicToFinAdelic ℓ k) * finEmbed (𝓞 ℚ) ℚ W⁻¹ := by
-    simp only [hT, map_mul, map_inv, mul_assoc]
+    simp only [hT, map_mul, mul_assoc]
 
   have hAarch : LanglandsTunnell.ratArchGL2 A
       = Matrix.GeneralLinearGroup.map (Rat.castHom ℝ) β⁻¹ * LanglandsTunnell.ratArchGL2 h := by
@@ -507,7 +507,7 @@ theorem det_Bsome (c : ZMod ℓ) : (Bsome ℓ c).det = ℓ := by
 
 omit hℓF in
 theorem det_Bnone : (Bnone ℓ).det = ℓ := by
-  simp [Bnone, Matrix.det_fin_two_of]
+  simp [Bnone]
 
 theorem Bsome_one_zero (c : ZMod ℓ) : Bsome ℓ c 1 0 = 0 := by simp [Bsome]
 
@@ -605,7 +605,7 @@ theorem slash_map_βQ_Bnone_inv (f : ℍ → ℂ) :
   refine slash_two_eq_of_coe_eq_smul (inv_ne_zero hℓ0) ?_ f
   ext i j
   rw [coe_map_βQ_inv_apply, ModularForm.val_heckeDiagMatrix hℓF.out.ne_zero]
-  fin_cases i <;> fin_cases j <;> simp [βinvMat, Bnone, div_eq_mul_inv, mul_comm, hℓ0]
+  fin_cases i <;> fin_cases j <;> simp [βinvMat, Bnone, mul_comm, hℓ0]
 
 theorem val_finEquiv : ∀ (n : ℕ) [NeZero n] (i : Fin n), (ZMod.finEquiv n i).val = (i : ℕ)
   | 0, h, _ => (h.out rfl).elim
@@ -654,7 +654,7 @@ theorem isHeckeCosetSystem_comp_equiv {G : Type*} [Group G] {U : Subgroup G} {g 
   refine ⟨fun k => h.mem_doubleCoset (e k), fun x hx => ?_, fun k k' hkk' => ?_⟩
   · obtain ⟨i, hi⟩ := h.covers x hx
     exact ⟨e.symm i, by simpa using hi⟩
-  · exact e.injective (h.mk_injective (by simpa using hkk'))
+  · exact e.injective (h.mk_injective (hkk'))
 
 theorem isHeckeCosetSystem_mul_left {G : Type*} [Group G] {U : Subgroup G} {g : G}
     {ι : Type*} {reps : ι → G} (h : IsHeckeCosetSystem U g reps) {u : G} (hu : u ∈ U) :

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Padic_exists_ternary_isotropic_of_norm_eq_one_of_ne_two
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Padic_exists_ternary_isotropic_of_norm_eq_one_of_ne_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rat_exists_ternary_isotropic_adicCompletion_of_intCast_notMem
 
 set_option autoImplicit false
@@ -47,7 +52,7 @@ theorem solution
     intro h
     apply h2
     have : ((2 : ℤ) : 𝓞 ℚ) ∈ v.asIdeal := (hmem 2).mp (by rw [h]; norm_num)
-    simpa using this
+    exact this
 
   have hnorm : ∀ k : ℤ, ((k : ℤ) : 𝓞 ℚ) ∉ v.asIdeal → ‖((k : ℤ) : ℚ_[p])‖ = 1 := by
     intro k hk

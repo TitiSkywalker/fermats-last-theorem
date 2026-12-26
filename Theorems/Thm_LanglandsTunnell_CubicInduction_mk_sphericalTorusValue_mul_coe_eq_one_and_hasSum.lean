@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_mk_sphericalTorusValue_mul_coe_eq_one_and_hasSum
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_mk_sphericalTorusValue_mul_coe_eq_one_and_hasSum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

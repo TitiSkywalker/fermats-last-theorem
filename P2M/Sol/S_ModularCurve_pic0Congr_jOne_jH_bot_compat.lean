@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_AlgebraicCurve_Pic0Congr
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_AlgebraicCurve_Pic0Congr
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_pic0Congr_jOne_jH_bot_compat
 
 set_option autoImplicit false
@@ -253,7 +259,7 @@ theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQE
   simp only [intSeriesC, coeffMap_coeff, PowerSeries.coeff_coe]
   split_ifs
   · exact map_zero _
-  · simp [PowerSeries.coeff_map]
+  · simp
 
 theorem qC_ιC_ne_zero {k : ℤ} {g : ModularForm (Γ1 M) k} {pg : PowerSeries ℤ} (hg : IsIntegralQExp g pg)
     (hg0 : intSeriesC ℚ pg ≠ 0) : qC g ≠ 0 := by

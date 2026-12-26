@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_localExp_differentiableOn_appLE_of_smoothOfRelativeDimension
-import Theorems.Thm_exists_unique_monoidHom_multiplicative_eq_of_forall_norm_lt_map_add
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_tendsto_appLE_complex
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_surjective_of_isAlgClosed_of_connectedSpace
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_smoothOfRelativeDimension_of_smooth_of_isLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_localExp_differentiableOn_appLE_of_smoothOfRelativeDimension
+public import Theorems.Thm_exists_unique_monoidHom_multiplicative_eq_of_forall_norm_lt_map_add
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_tendsto_appLE_complex
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_surjective_of_isAlgClosed_of_connectedSpace
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_smoothOfRelativeDimension_of_smooth_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_submodule_pointEquiv_quotient_differentiableOn_appLE
 attribute [-instance] PresheafOfModules.ExteriorPower.instModulePresheafAb TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField
 attribute [-instance] AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype
@@ -208,7 +212,7 @@ theorem smoothOfRelativeDimension : SmoothOfRelativeDimension g f := by
   let s₀ : ↥(Spec (CommRingCat.of ℂ)) := IsLocalRing.closedPoint ℂ
   have hfib : f.base ⁻¹' {s₀} = Set.univ := by
     ext x
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_univ, iff_true]
+    simp only [Set.mem_singleton_iff, Set.mem_univ, iff_true]
     exact Subsingleton.elim _ _
   have hdim' : topologicalKrullDim ↥(f.base ⁻¹' {s₀}) = topologicalKrullDim G := by
     rw [hfib]
@@ -223,7 +227,7 @@ theorem connectedSpace : ConnectedSpace G := by
   let s₀ : ↥(Spec (CommRingCat.of ℂ)) := IsLocalRing.closedPoint ℂ
   have hfib : f.base ⁻¹' {s₀} = Set.univ := by
     ext x
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_univ, iff_true]
+    simp only [Set.mem_singleton_iff, Set.mem_univ, iff_true]
     exact Subsingleton.elim _ _
   have h := hA.connectedFibres s₀
   rw [hfib] at h
@@ -373,7 +377,7 @@ theorem cov_ex (v₀ : Fin g → ℂ) :
   obtain ⟨D, F₀, hF₀, hD⟩ := E.cov
   set τ := transl L (ex L hc E (-v₀)) with hτ
   have hmem : ∀ v ∈ Metric.ball v₀ E.r, v - v₀ ∈ Metric.ball (0 : Fin g → ℂ) E.r := fun v hv => by
-    simpa [mem_ball_zero_iff, Metric.mem_ball, dist_eq_norm] using hv
+    simpa [mem_ball_zero_iff, dist_eq_norm] using hv
   refine ⟨τ ⁻¹ᵁ E.U, fun i => (transl L (ex L hc E (-v₀))).app E.U (E.t i), E.r, D,
     fun v => F₀ (v - v₀), E.hr, fun v hv => ?_, fun v h hv => ?_, ?_⟩
   · rw [← le_preimage_mul_iff, mul_neg_add, ex_eq L hc E _ (hmem v hv)]
@@ -519,7 +523,7 @@ theorem span_Λ_eq_top : Submodule.span ℝ ((Λ L hc E : Set (Fin g → ℂ))) 
     have hlm : l m = 0 := by
       have : m ∈ Submodule.span ℝ ((Λ L hc E : Set (Fin g → ℂ))) := Submodule.subset_span hm
       exact LinearMap.mem_ker.1 (hle this)
-    have : l v = lc (v - m) := by simp [lc, map_sub, hlm]
+    have : l v = lc (v - m) := by simp [lc, hlm]
     rw [this]
     exact (lc.le_opNorm _).trans (by gcongr)
   obtain ⟨x, hx⟩ : ∃ x, l x ≠ 0 := by

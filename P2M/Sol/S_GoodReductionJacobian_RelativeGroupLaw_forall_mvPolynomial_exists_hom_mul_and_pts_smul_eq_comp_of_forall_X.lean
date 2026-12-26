@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_forall_mvPolynomial_exists_hom_mul_and_pts_smul_eq_comp_of_forall_X
 
 set_option autoImplicit false
@@ -148,7 +154,7 @@ theorem solution
     obtain ⟨ψ, hψ, hψx⟩ := hX i
     refine ⟨ψ, fun s x y => ?_, fun x => Subtype.ext (hψx x)⟩
     have := hψ s x y
-    exact Subtype.ext (by have h__af := congrArg Subtype.val this; simp only [NeronModelInfra.schemeHomOverComp_coe, compPt_coe] at h__af; exact h__af)
+    exact Subtype.ext (by have h__af := congrArg Subtype.val this; simp only [NeronModelInfra.schemeHomOverComp_coe] at h__af; exact h__af)
 
   have key : ∀ t : MvPolynomial σ ℤ, ∃ φ : SchemeHomOver f f, IsHom G φ ∧
       ∀ x : J, pts (t • x) = compPt (pts x) φ := by
@@ -184,4 +190,4 @@ theorem solution
   intro t
   obtain ⟨φ, hφ, hφx⟩ := key t
   refine ⟨φ, fun s x y => ?_, fun x => congrArg Subtype.val (hφx x)⟩
-  exact Subtype.ext (by have h__af := congrArg Subtype.val (hφ s x y); simp only [NeronModelInfra.schemeHomOverComp_coe, compPt_coe] at h__af; exact h__af)
+  exact Subtype.ext (by have h__af := congrArg Subtype.val (hφ s x y); simp only [compPt_coe] at h__af; exact h__af)

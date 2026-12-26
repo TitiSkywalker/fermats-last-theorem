@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_baseChange_submodule_eq_bot_or_eq_top_of_forall_apply_eq_self
 
 set_option autoImplicit false
@@ -29,8 +34,8 @@ lemma forall_mem_of_forall_baseChange (W : Submodule K (K ⊗[k] V))
   let P : Submodule K (Module.End K (K ⊗[k] V)) :=
     { carrier := {g | ∀ x ∈ W, g x ∈ W}
       zero_mem' := fun x _ => by simp
-      add_mem' := fun hf hg x hx => by simpa using W.add_mem (hf x hx) (hg x hx)
-      smul_mem' := fun c f hf x hx => by simpa using W.smul_mem c (hf x hx) }
+      add_mem' := fun hf hg x hx => W.add_mem (hf x hx) (hg x hx)
+      smul_mem' := fun c f hf x hx => W.smul_mem c (hf x hx) }
   have hbasis : ∀ ij, (bK.linearMap bK) ij ∈ P := by
     intro ij x hx
     have := hW (b.linearMap b ij) x hx
@@ -55,7 +60,7 @@ lemma eq_bot_or_eq_top_of_forall_mem {L : Type} [Field L] {M : Type} [AddCommGro
     push Not at h
     exact hx0 ((Module.forall_dual_apply_eq_zero_iff L x).1 h)
   have hmem := hW ((φ x)⁻¹ • φ.smulRight y) x hxW
-  simpa [LinearMap.smulRight_apply, smul_smul, inv_mul_cancel₀ hφ] using hmem
+  simpa [smul_smul, inv_mul_cancel₀ hφ] using hmem
 
 lemma forall_baseChange_of_span_eq_top {S : Set (Module.End k V)}
     (hS : Submodule.span k S = ⊤) (W : Submodule K (K ⊗[k] V))

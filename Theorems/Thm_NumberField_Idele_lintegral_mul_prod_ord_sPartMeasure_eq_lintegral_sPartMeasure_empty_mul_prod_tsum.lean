@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import P2M.Util
-import P2M.Sol.S_NumberField_Idele_lintegral_mul_prod_ord_sPartMeasure_eq_lintegral_sPartMeasure_empty_mul_prod_tsum
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import P2M.Util
+public import P2M.Sol.S_NumberField_Idele_lintegral_mul_prod_ord_sPartMeasure_eq_lintegral_sPartMeasure_empty_mul_prod_tsum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

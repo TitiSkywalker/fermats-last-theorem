@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_AtkinLehner
-import Theorems.Thm_ModularCurve_order_coeffMap
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Theorems.Thm_ModularCurve_order_coeffMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_arithmeticGalois_smul_mem_qIntegersBar_iff
 
 open ModularCurve AlgebraicCurve

@@ -1,7 +1,13 @@
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.NumberTheory.NumberField.Basic
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_isFrobeniusAt_of_forall_smul_sub_pow_mem
+module
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Mathlib.NumberTheory.NumberField.Basic
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_isFrobeniusAt_of_forall_smul_sub_pow_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped NumberField Pointwise
 theorem ValuationSubring.isFrobeniusAt_of_forall_smul_sub_pow_mem

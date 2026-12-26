@@ -1,31 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_ModularCurve_PlaceWidth
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_KroneckerTransport
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_ModularCurve_NodeDepth
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mem_nodeIntegersOver_of_mem_modularLocalizedAtPoint
-import Theorems.Thm_ModularCurve_coeffEmb_jq
-import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
-import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidth_of_mem_ssPlaces
-import Theorems.Thm_ModularCurve_qExpand_jqNModC_eq_pow_unconditional
-import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
-import Theorems.Thm_ModularCurve_exists_crossingPresentation_modularLocalizedAtPoint_coeffSubring
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_valueIntegralityLaw_of_orderLawFixed
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValue_nodeResidueFst_red_evalAt_of_orderLawFixed
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValue_nodeResidueSnd_red_evalAt_of_orderLawFixed
-import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_surjective
-import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_prime
-import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Definitions.Def_ModularCurve_PlaceWidth
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mem_nodeIntegersOver_of_mem_modularLocalizedAtPoint
+public import Theorems.Thm_ModularCurve_coeffEmb_jq
+public import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
+public import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidth_of_mem_ssPlaces
+public import Theorems.Thm_ModularCurve_qExpand_jqNModC_eq_pow_unconditional
+public import Theorems.Thm_ModularCurve_exists_crossingPresentation_modularLocalizedAtPoint_coeffSubring
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_valueIntegralityLaw_of_orderLawFixed
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValue_nodeResidueFst_red_evalAt_of_orderLawFixed
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValue_nodeResidueSnd_red_evalAt_of_orderLawFixed
+public import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_crossingExponent_eq_placeWidth_mul_of_orderLawFixed_of_one_lt_placeRamificationJ
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.B3.instIsElliptic_goodModel
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero
@@ -86,7 +78,7 @@ private theorem inv_mem_of_isUnit {F : Type*} [Field F] {S : ValuationSubring F}
   obtain ⟨v, hv⟩ := hu.exists_right_inv
   have hvF : y * (v : F) = 1 := by
     have h := congrArg Subtype.val hv
-    simpa using h
+    exact h
   have hv' : (v : F) = y⁻¹ := eq_inv_of_mul_eq_one_right hvF
   exact hv' ▸ v.2
 
@@ -95,7 +87,7 @@ private theorem inv_mem_subring_of_isUnit {F : Type*} [Field F] {S : Subring F} 
   obtain ⟨v, hv⟩ := hu.exists_right_inv
   have hvF : y * (v : F) = 1 := by
     have h := congrArg Subtype.val hv
-    simpa using h
+    exact h
   have hv' : (v : F) = y⁻¹ := eq_inv_of_mul_eq_one_right hvF
   exact hv' ▸ v.2
 
@@ -128,7 +120,7 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} 
 private theorem ord_pow_of_ne_zero (v : Place k (modularFunctionFieldC k N)) {g : ↥(modularFunctionFieldC k N)}
     (hg : g ≠ 0) (n : ℕ) : v.ord (g ^ n) = n * v.ord g := by
   induction n with
-  | zero => simp [v.ord_one]
+  | zero => simp
   | succ n ih => rw [pow_succ, v.ord_mul (pow_ne_zero n hg) hg, ih]; push_cast; ring
 
 variable (R : ProlongationTuple P) [PerfectField k] {w : Place k (modularFunctionFieldC k N)}
@@ -292,7 +284,7 @@ omit [PerfectField k] in
 
 private theorem inv_mem_nodeIntegers_of_isUnit {u : ↥(R.nodeIntegersOver K w)} (hu : IsUnit u) :
     (u : ↥(modularFunctionFieldBar (N * q)))⁻¹ ∈ R.nodeIntegers w :=
-  R.nodeIntegersOver_le K w (inv_mem_subring_of_isUnit u.2 (by simpa using hu))
+  R.nodeIntegersOver_le K w (inv_mem_subring_of_isUnit u.2 (hu))
 
 private theorem residue₂_x_ne_zero (c : R.NodeCoordinates K w) :
     R.residue₂ ⟨c.x, R.mem_integersSnd_of_mem_nodeIntegers c.x.2.1⟩ ≠ 0 := by
@@ -349,7 +341,7 @@ private theorem coe_eq_of_eq (x y u : ↥(R.nodeIntegersOver K w)) (z : ↥(Node
     (x : ↥(modularFunctionFieldBar (N * q))) * y
       = algebraMap (AlgebraicClosure ℚ) _ ((z : AlgebraicClosure ℚ) ^ m) * u := by
   have h' := congrArg Subtype.val h
-  simp only [Subring.coe_mul, SubmonoidClass.coe_pow, coe_nodeConst] at h'
+  simp only [Subring.coe_mul, coe_nodeConst] at h'
   rw [map_pow]
   exact h'
 
@@ -418,7 +410,7 @@ private theorem modularEval_X0 (M : ℕ) [NeZero M] {L : Type*} [CommRing L] (S 
 
 private theorem modularEval_X1 (M : ℕ) [NeZero M] {L : Type*} [CommRing L] (S : Subring L) :
     NodeLocalized.modularEval M S (MvPolynomial.X 1) = jqNModC L M := by
-  simp [NodeLocalized.modularEval, Matrix.cons_val_one]
+  simp [NodeLocalized.modularEval]
 
 variable {q : ℕ} [Fact q.Prime] {N : ℕ} [NeZero N]
 
@@ -1146,7 +1138,7 @@ private theorem main_rr (R : ProlongationTuple P) [IsAlgClosed k] [DecidableEq k
     have hprod : A.valuation (ε : AlgebraicClosure ℚ) * A.valuation (εj : AlgebraicClosure ℚ) = 1 := by
       rw [← map_mul]
       have h := congrArg (fun z : ↥(NodeLocalized.coeffSubring A K) => A.valuation (z : AlgebraicClosure ℚ)) hεj
-      simpa using h
+      exact h
     have hle1 : A.valuation (ε : AlgebraicClosure ℚ) ≤ 1 := (A.valuation_le_one_iff _).mpr ε.2.1
     have hle2 : A.valuation (εj : AlgebraicClosure ℚ) ≤ 1 := (A.valuation_le_one_iff _).mpr εj.2.1
     refine le_antisymm hle1 ?_

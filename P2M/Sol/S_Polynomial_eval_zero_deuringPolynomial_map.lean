@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Polynomial_DeuringPolynomial
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Polynomial_DeuringPolynomial
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_eval_zero_deuringPolynomial_map
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ variable {F : Type*} [Field F] (q : ℕ)
 
 theorem coeff_deuringPolynomial_map (n : ℕ) :
     ((deuringPolynomial q).map (Int.castRingHom F)).coeff n = ((((q - 1) / 2).choose n : F)) ^ 2 := by
-  simp [coeff_map, coeff_deuringPolynomial]
+  simp [coeff_deuringPolynomial]
 
 theorem eval_zero_deuringPolynomial_map' :
     ((deuringPolynomial q).map (Int.castRingHom F)).eval 0 = 1 := by

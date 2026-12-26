@@ -1,23 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_PlaceWidth
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import Definitions.Def_ModularCurve_GenusNumerics
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_ModularCurve_EichlerMass
-import Theorems.Thm_ModularCurve_card_eq_ssCountFormula_of_ssPlaces_of_lt_five
-import Theorems.Thm_ModularCurve_sum_ord_jGeomGen_sub_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidthChar_three_of_mem_ssPlaces
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_good
-import Theorems.Thm_ModularCurve_finite_setOf_ord_jGeomGen_sub_pos
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
-import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
-import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_three
-import Theorems.Thm_ModularCurve_zero_mem_ssJSet_of_lt_five
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_ModularCurve_EichlerMass
+public import Theorems.Thm_ModularCurve_card_eq_ssCountFormula_of_ssPlaces_of_lt_five
+public import Theorems.Thm_ModularCurve_sum_ord_jGeomGen_sub_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidthChar_three_of_mem_ssPlaces
+public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_good
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_placeWidthChar_eq_one_of_mem_ssPlaces_of_eq_three_of_dvd
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL WeierstrassCurve.twoVeluCurve_a₁ WeierstrassCurve.twoVeluCurve_a₂ WeierstrassCurve.twoVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₂ WeierstrassCurve.xVeluCurve_a₁ WeierstrassCurve.veluWSum_empty WeierstrassCurve.veluQuotient_a₁ WeierstrassCurve.veluQuotient_a₃ WeierstrassCurve.veluQuotient_empty WeierstrassCurve.veluTSum_empty WeierstrassCurve.veluQuotient_a₂ WeierstrassCurve.veluQuotient2_a₂ WeierstrassCurve.veluQuotient2_a₃ WeierstrassCurve.veluQuotient2_a₁ WeierstrassCurve.veluPointMap2_zero WeierstrassCurve.Affine.Point.coordsOrZero_some WeierstrassCurve.Affine.Point.coordsOrZero_zero WeierstrassCurve.veluY_empty WeierstrassCurve.veluX_empty WeierstrassCurve.map_veluU WeierstrassCurve.map_veluT WeierstrassCurve.map_veluW WeierstrassCurve.map_veluGy WeierstrassCurve.map_veluGx WeierstrassCurve.map_veluWSum_singleton WeierstrassCurve.map_veluTSum_singleton WeierstrassCurve.veluPointMap3_zero WeierstrassCurve.vcInvEmbedding_apply compl₂EDSAux_neg_two
@@ -48,7 +43,7 @@ theorem noRoot_of_mod_twelve (ℓ : ℕ) (hℓ : ℓ.Prime) (h12 : ℓ % 12 = 11
     have hord : orderOf (Units.mk0 x hx0) = 3 := by
       refine orderOf_eq_prime ?_ ?_
       · ext; simp [hx3]
-      · intro h; apply hx1; have := congrArg Units.val h; simpa using this
+      · intro h; apply hx1; have := congrArg Units.val h; exact this
     have hdvd : 3 ∣ Fintype.card (ZMod ℓ)ˣ := hord ▸ orderOf_dvd_card
     rw [ZMod.card_units_eq_totient, Nat.totient_prime hℓ] at hdvd
     omega
@@ -63,7 +58,7 @@ theorem noRoot_of_mod_twelve (ℓ : ℕ) (hℓ : ℓ.Prime) (h12 : ℓ % 12 = 11
     have hx4 : x ^ 4 = 1 := by rw [show x ^ 4 = (x ^ 2) ^ 2 by ring, hx2]; ring
     have hord : orderOf (Units.mk0 x hx0) = 4 := by
       refine (orderOf_eq_iff (by norm_num)).2 ⟨by ext; simp [hx4], fun m hm hm0 h => ?_⟩
-      have hm' : (x : ZMod ℓ) ^ m = 1 := by have := congrArg Units.val h; simpa using this
+      have hm' : (x : ZMod ℓ) ^ m = 1 := by have := congrArg Units.val h; exact this
       interval_cases m
       · apply hx1; rw [pow_one] at hm'; rw [hm']; ring
       · exact hx1 hm'

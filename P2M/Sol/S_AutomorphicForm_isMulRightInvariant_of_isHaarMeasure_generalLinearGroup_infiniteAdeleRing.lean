@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AutomorphicForm_exists_integral_eq_mul_integral_mul_prod_integral_localHaar_of_isHaarMeasure
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_integral_eq_mul_integral_mul_prod_integral_localHaar_of_isHaarMeasure
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isMulRightInvariant_of_isHaarMeasure_generalLinearGroup_infiniteAdeleRing
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -79,7 +83,7 @@ theorem matrix_eq_of_arch_fin_eq {M N : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 
   ext i j
   have hw₁ := congrFun (congrFun h₁ i) j
   have hw₂ := congrFun (congrFun h₂ i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
+  simp only [RingHom.mapMatrix_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
   exact Prod.ext hw₁ hw₂
 
 def pairMat (a : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) (b : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) :
@@ -153,7 +157,7 @@ theorem main (ν : Measure (Garch K)) [hν : ν.IsHaarMeasure] : ν.IsMulRightIn
         (fun x => if x ∈ B then (1 : ℂ) else 0) (fun _ _ => 1)
         (aestronglyMeasurable_ite hB _) (fun v hv => absurd hv (Finset.notMem_empty v))
         (fun g hg => by
-          simp only [Finset.notMem_empty, not_false_eq_true, forall_const] at hg
+          simp only [Finset.notMem_empty, not_false_eq_true] at hg
           simp only [hg, implies_true, and_true, Finset.prod_empty, mul_one])
         (fun g ⟨v, _, hv⟩ => by
           beta_reduce
@@ -197,7 +201,7 @@ theorem main (ν : Measure (Garch K)) [hν : ν.IsHaarMeasure] : ν.IsMulRightIn
     rw [hν', Measure.map_apply (measurable_mul_const x) hkA, henn]
   have hc1 : haarScalarFactor ν' ν = 1 := by
     have h := congrArg (fun m : Measure (Garch K) => m (k : Set (Garch K))) hνeq
-    simp only [Measure.smul_apply, hνk] at h
+    simp only [hνk] at h
     have h' : (haarScalarFactor ν' ν : ℝ≥0∞) * ν (k : Set (Garch K)) = 1 * ν (k : Set (Garch K)) := by
       rw [one_mul]; exact h.symm
     exact_mod_cast (ENNReal.mul_left_inj hk0 hktop).1 h'

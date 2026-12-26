@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_exists_algHom_adjoin_pair_of_transcendental_of_minpoly_eq_map
 set_option autoImplicit false
 
@@ -44,7 +50,7 @@ theorem solution
     rw [hmin, Polynomial.map_map]
     congr 1
     refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-    simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, hamap]
+    simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X]
     exact hφ₀x
   have hzroots : z ∈ (minpoly K y).aroots A := by
     rw [Polynomial.mem_aroots', Polynomial.aeval_def, ← Polynomial.eval_map, hminmap]

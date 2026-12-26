@@ -1,14 +1,18 @@
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_LevelLoweringTrace
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Theorems.Thm_ModularForm_alSlash_alSlash
-import Theorems.Thm_CuspForm_traceLin_atkinLehnerLin_eq_zero_of_isNewform
-import Theorems.Thm_CuspForm_atkinLehnerLin_eq_neg_qCoeff_smul_of_isNewform
-import Theorems.Thm_CuspForm_newformBadPrimeCoeff
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Definitions.Def_CuspForm_LevelLoweringTrace
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Theorems.Thm_ModularForm_alSlash_alSlash
+public import Theorems.Thm_CuspForm_traceLin_atkinLehnerLin_eq_zero_of_isNewform
+public import Theorems.Thm_CuspForm_atkinLehnerLin_eq_neg_qCoeff_smul_of_isNewform
+public import Theorems.Thm_CuspForm_newformBadPrimeCoeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_sum_range_slash_heckeDiagMatrix_conj_eq_qCoeff_smul
 attribute [-simp] CuspForm.coe_heckeULowerLin_apply
 
@@ -25,7 +29,7 @@ theorem sum_slash {ι : Type*} (s : Finset ι) (f : ι → ℍ → ℂ) (k : ℤ
     (∑ i ∈ s, f i) ∣[k] g = ∑ i ∈ s, (f i ∣[k] g) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [SlashAction.zero_slash]
+  | empty => simp
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, SlashAction.add_slash, ih]
 
 section perm
@@ -292,7 +296,7 @@ theorem diag_mul_β {q R M : ℕ} (hq : q ≠ 0) (h : q * R = M) (j : ℕ) :
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, val_heckeDiagMatrix hq, β_val, β_val]
   have hM : (M : ℝ) = (q : ℝ) * R := by exact_mod_cast h.symm
-  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hM] <;> ring
+  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, hM] <;> ring
 
 def Sc (p : ℕ) (hp : p ≠ 0) : GL (Fin 2) ℝ :=
   upperTriangularGL p 0 p (by exact_mod_cast Nat.mul_ne_zero hp hp)
@@ -301,7 +305,7 @@ theorem slash_Sc {p : ℕ} (hp : p ≠ 0) (f : ℍ → ℂ) : f ∣[(2 : ℤ)] S
   have hpC : (p : ℂ) ≠ 0 := by exact_mod_cast hp
   have hdet : ((Sc p hp).det : ℝ) = ((p * p : ℕ) : ℝ) := by
     push_cast
-    simp [Sc, Matrix.det_fin_two_of]
+    simp [Sc]
   have hdetpos : 0 < ((Sc p hp).det : ℝ) := by rw [hdet]; positivity
   have hσ : UpperHalfPlane.σ (Sc p hp) = .refl ℝ ℂ := by
     rw [UpperHalfPlane.σ, if_pos hdetpos]
@@ -348,7 +352,7 @@ theorem alGL_mul_heckeMatrix [NeZero m] (hp : p ≠ 0) (j : ℕ) :
   unfold Sc
   rw [val_upperTriangularGL]
   ext i k; fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply] <;> push_cast <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> push_cast <;> ring
 
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedTactic false in
@@ -358,7 +362,7 @@ theorem δSL_zero_mul_heckeDiagMatrix [NeZero m] (hp : p ≠ 0) :
   apply Units.ext
   rw [Units.val_mul, W.alGL_coe, val_heckeDiagMatrix hp, mapGL_coe_eq, δSL_coe, mat_eq]
   ext i k; fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply] <;> push_cast <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> push_cast <;> ring
 
 theorem not_dvd_R (hp : p.Prime) : ¬ p ∣ W.R := by
   rintro ⟨t, ht⟩
@@ -433,7 +437,7 @@ theorem exists_ε (hp : p.Prime) {j : ℕ} (hj : j ∈ Finset.Ico 1 p) :
       = _
     rw [δSL_coe, lowSL_coe, Matrix.mul_fin_two]
     simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_fin_one, Matrix.empty_val']
+      Matrix.cons_val_fin_one]
     ring
   rw [hentry, ZMod.intCast_zmod_eq_zero_iff_dvd]
 
@@ -504,7 +508,7 @@ theorem lowSL_mul_S (c : ℤ) : lowSL c * ModularGroup.S = ModularGroup.S * Modu
   show (lowSL c : Matrix (Fin 2) (Fin 2) ℤ) * (ModularGroup.S : Matrix (Fin 2) (Fin 2) ℤ)
     = (ModularGroup.S : Matrix (Fin 2) (Fin 2) ℤ) * ((ModularGroup.T ^ (-c) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)
   rw [lowSL_coe, ModularGroup.coe_S, ModularGroup.coe_T_zpow]
-  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply]
 
 theorem lowSL_eq (c : ℤ) : lowSL c = ModularGroup.S * ModularGroup.T ^ (-c) * ModularGroup.S⁻¹ := by
   rw [eq_mul_inv_iff_mul_eq, lowSL_mul_S]
@@ -563,8 +567,7 @@ theorem solution
   haveI : NeZero (N * q) := ⟨Nat.mul_ne_zero (NeZero.ne N) hq.ne_zero⟩
   have h := congrArg (fun F : CuspForm (CongruenceSubgroup.Gamma0 N) 2 => (⇑F : ℍ → ℂ))
     (NewformPartialTrace.main hf hq hqN hqN₀)
-  simp only [NewformPartialTrace.coe_trd, FreyPackage.ModMCarrier.coe_rescaleLin_apply,
-    CuspForm.IsGLPos.coe_smul] at h
+  simp only [NewformPartialTrace.coe_trd, FreyPackage.ModMCarrier.coe_rescaleLin_apply] at h
   refine Eq.trans ?_ h
   refine Finset.sum_congr rfl fun j _ => ?_
   have hc : (-((N * j : ℕ) : ℤ)) = -((N : ℤ) * j) := by push_cast; ring

@@ -1,23 +1,22 @@
-import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import Mathlib.LinearAlgebra.Complex.Determinant
-import Mathlib.RingTheory.Complex
-import Mathlib.RingTheory.Norm.Transitivity
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.LinearAlgebra.Complex.Determinant
+public import Mathlib.RingTheory.Complex
+public import Mathlib.RingTheory.Norm.Transitivity
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Twisted_contDiff_twistedSplitTransform
 
 set_option autoImplicit false
@@ -83,7 +82,7 @@ private theorem kInv_mul_kMat (ψ η ξ₁ ξ₂ : ℝ) : kInv ψ η ξ₁ ξ₂
   congr 1
   ext i j
   fin_cases i <;> fin_cases j <;> simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
-    Fin.zero_eta, Fin.mk_one, Fin.isValue]
+    Fin.zero_eta, Fin.mk_one]
   · linear_combination ((Real.cos η : ℂ) ^ 2 * (Complex.exp (ξ₁ * Complex.I) * Complex.exp (-(ξ₁ * Complex.I))) +
         (Real.sin η : ℂ) ^ 2 * (Complex.exp (ξ₂ * Complex.I) * Complex.exp (-(ξ₂ * Complex.I)))) * hψ +
       (Real.cos η : ℂ) ^ 2 * h₁ + (Real.sin η : ℂ) ^ 2 * h₂ + h₃
@@ -138,7 +137,7 @@ private theorem kInv_entry_norm_le (ψ η ξ₁ ξ₂ : ℝ) (i j : Fin 2) : ‖
     assumption
 
 private theorem kBarInv_entry_norm_le (ψ η ξ₁ ξ₂ : ℝ) (i j : Fin 2) : ‖kBarInv ψ η ξ₁ ξ₂ i j‖ ≤ 1 := by
-  simpa [kBarInv, Matrix.map_apply, Complex.norm_conj] using kInv_entry_norm_le ψ η ξ₁ ξ₂ i j
+  simpa [kBarInv, Matrix.map_apply] using kInv_entry_norm_le ψ η ξ₁ ξ₂ i j
 
 private theorem unitaryElt_val (ψ η ξ₁ ξ₂ : ℝ) :
     ((unitaryElt ψ η ξ₁ ξ₂ : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) = kMat ψ η ξ₁ ξ₂ := rfl
@@ -255,7 +254,7 @@ private theorem norm_fst_le_of_entryTriple (ω : Dom) (B : ℝ) (h : ‖entryTri
   have hent : ∀ i j, ‖conjugateAt ω.2 !![0, ω.1; 0, 0] i j‖ ≤ B := fun i j =>
     (entry_norm_le_norm _ i j).trans h3
   have := entry_norm_le_of_conjugateAt ω.2 _ B hent 0 1
-  simpa using this
+  exact this
 
 private theorem continuous_entryTriple : Continuous entryTriple := by
   have hexp : Continuous fun z : ℂ => Complex.exp z := Complex.continuous_exp
@@ -264,8 +263,7 @@ private theorem continuous_entryTriple : Continuous entryTriple := by
   refine Continuous.prodMk ?_ (Continuous.prodMk ?_ ?_) <;>
     refine continuous_pi fun i => continuous_pi fun k => ?_ <;>
     fin_cases i <;> fin_cases k <;>
-    simp only [conjugateAt, kInv, kBar, kMat, Matrix.map_apply, Matrix.mul_apply, Fin.sum_univ_two,
-      Matrix.of_symm_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Fin.zero_eta, Fin.mk_one,
+    simp only [conjugateAt, kInv, kBar, kMat, Matrix.map_apply, Matrix.mul_apply, Matrix.of_symm_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Fin.zero_eta, Fin.mk_one,
       Fin.isValue] <;>
     fun_prop
 
@@ -404,7 +402,7 @@ private theorem norm_fst_le_of_combine (a₁ a₂ : ℝ) (v : ℂ) (b : Box) (B 
   have hent : ∀ i j, ‖conjugateAt b !![(Real.sqrt a₁ : ℂ), v; 0, (Real.sqrt a₂ : ℂ)] i j‖ ≤ B := fun i j =>
     (entry_norm_le_norm _ i j).trans h
   have := entry_norm_le_of_conjugateAt b _ B hent 0 1
-  simpa using this
+  exact this
 
 private theorem sqrt_le_of_combine (a₁ a₂ : ℝ) (v : ℂ) (b : Box) (B : ℝ)
     (h : ‖combine (entryTriple (v, b)) (a₁, a₂)‖ ≤ B) : Real.sqrt a₁ ≤ 4 * B ∧ Real.sqrt a₂ ≤ 4 * B := by
@@ -840,7 +838,7 @@ private theorem exists_cutoff (hΦ : ContDiff ℝ (⊤ : ℕ∞) Φ) (hΦc : Has
           (isOpen_lt (continuous_fst.comp (continuous_snd.comp continuous_snd)) continuous_const)
       have hmem : z ∈ {w : (Ent × Ent × Ent) × (ℝ × ℝ × P) | w.2.1 < q₀.1 / 2 ∨ w.2.2.1 < q₀.2.1 / 2} := by
         by_contra hcon
-        simp only [Set.mem_setOf_eq, not_or, not_lt] at hcon
+        simp only [Set.mem_setOf_eq, not_or] at hcon
         exact hz ⟨by linarith [hcon.1], by linarith [hcon.2]⟩
       have hev : (fun z : (Ent × Ent × Ent) × (ℝ × ℝ × P) =>
           (χ₁ z.2.1 * χ₂ z.2.2.1 * χ₀ (sqSum z.1)) • Φ (combine z.1 (z.2.1, z.2.2.1), z.2.2.2)) =ᶠ[nhds z]
@@ -992,7 +990,7 @@ private theorem sq_chartRow (η ξ₁ ξ₂ : ℝ) : sq (chartRow η ξ₁ ξ₂
     rw [Complex.normSq_eq_norm_sq, Complex.norm_exp_ofReal_mul_I]; norm_num
   simp only [sq, chartRow, Matrix.cons_val_zero, Matrix.cons_val_one, Complex.normSq_mul,
     Complex.normSq_ofReal, h₁, h₂, mul_one]
-  nlinarith [Real.cos_sq_add_sin_sq η]
+  linarith [Real.cos_sq_add_sin_sq η]
 
 private theorem det_smul_rowElt (c : ℂ) (z : Fin 2 → ℂ) : (c • rowElt z).det = c ^ 2 * (sq z : ℝ) := by
   rw [Matrix.det_smul, det_rowElt, Fintype.card_fin]
@@ -1038,7 +1036,7 @@ private theorem eq_rowElt_of_unitary_of_det (N : Matrix (Fin 2) (Fin 2) ℂ) (hN
   have h00 := congrFun (congrFun h 1) 1
   have h10 := congrFun (congrFun h 0) 1
   simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.empty_val',
-    Matrix.cons_val_fin_one, Matrix.cons_val_zero, Matrix.conjTranspose_apply] at h00 h10
+    Matrix.cons_val_fin_one, Matrix.conjTranspose_apply] at h00 h10
   ext i j
   fin_cases i <;> fin_cases j <;> simp [rowElt]
   ·
@@ -1128,7 +1126,7 @@ private theorem rowElt_mul_rowElt' (w z : Fin 2 → ℂ) : rowElt w * rowElt z =
   simp only [leftMap, LinearMap.comp_apply, rightMap_apply, flipMap_apply]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rowElt, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_two, map_add, map_mul, map_neg] <;>
+    simp [rowElt, Matrix.mul_apply, Matrix.vecMul, Fin.sum_univ_two, map_add, map_mul, map_neg] <;>
     ring
 
 private theorem det_rightMap (w : Fin 2 → ℂ) (hw : sq w = 1) : LinearMap.det (rightMap w) = 1 := by
@@ -1166,7 +1164,7 @@ private theorem continuousOn_onRow (F : GL (Fin 2) ℂ → ℂ) (hF : Continuous
     ContinuousOn (onRow F c) {z | sq z ≠ 0} := by
   have hrow : Continuous rowElt := by
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp only [rowElt, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    fin_cases i <;> fin_cases j <;> simp only [rowElt, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one]
     · exact continuous_apply 0
     · exact continuous_apply 1
@@ -1511,7 +1509,7 @@ private theorem chartIntegral_comp (Λ : (Fin 2 → ℂ) →ₗ[ℝ] (Fin 2 → 
   have hGΛ : ContinuousOn (fun z => G (Λ z)) {z | sq z ≠ 0} := by
     refine hG.comp Λ.continuous_of_finiteDimensional.continuousOn ?_
     intro z hz
-    simpa [Set.mem_setOf_eq, hsq] using hz
+    simpa [hsq] using hz
   have h1 := hshell _ hGΛ
   have h2 := hshell G hG
   rw [shellIntegral_comp Λ hdet hsq G hG, h2] at h1

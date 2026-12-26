@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsArtinianRing_finite_of_isLocalRing_of_finite_residueField
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsArtinianRing_finite_of_isLocalRing_of_finite_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsArtinianRing_isAlgClosed_residueField_of_isMaximal_tensorProduct_int_of_isAlgClosed_residueField
 
 set_option autoImplicit false

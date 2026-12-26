@@ -1,7 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.LinearAlgebra.Matrix.Notation
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_smul_one_add_smul_eq_diagonal_mul_of_mem_Gamma0
+module
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_smul_one_add_smul_eq_diagonal_mul_of_mem_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

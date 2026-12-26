@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_exists_localZeta30_selfDual_ne_zero_of_isGL3PsiWhittakerFn_of_ne_zero
 
 set_option autoImplicit false
@@ -58,8 +63,7 @@ theorem isOpen_ballSub (m : ℤ) : IsOpen (ballSub v m : Set F) := by
       (fun x => ϖ ^ m * x) ⁻¹' (v.adicCompletionIntegers K : Set F) := by
     ext x
     simp only [coe_ballSub, Set.mem_setOf_eq, Set.mem_preimage, SetLike.mem_coe,
-      HeightOneSpectrum.mem_adicCompletionIntegers, Valuation.map_mul, v_uniformizer_zpow hϖ,
-      WithZero.exp_neg]
+      HeightOneSpectrum.mem_adicCompletionIntegers, Valuation.map_mul, v_uniformizer_zpow hϖ]
     constructor
     · intro h
       calc (WithZero.exp m)⁻¹ * Valued.v x ≤ (WithZero.exp m)⁻¹ * WithZero.exp m :=

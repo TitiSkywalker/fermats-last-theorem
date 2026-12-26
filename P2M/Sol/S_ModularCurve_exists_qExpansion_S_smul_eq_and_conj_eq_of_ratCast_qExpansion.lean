@@ -1,14 +1,19 @@
-import Mathlib
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
-import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_frickeFunction_intBaseChange
-import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import Theorems.Thm_ModularFunction_exists_mdifferentiable_sigmaTransport_of_frickeQuotient
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WLight_frickeFunction_modularity_package
+public import Theorems.Thm_WLight_levelN_structure_package
+public import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
+public import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
+public import Theorems.Thm_WLight_frickeFunction_intBaseChange
+public import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
+public import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import Theorems.Thm_ModularFunction_exists_mdifferentiable_sigmaTransport_of_frickeQuotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_qExpansion_S_smul_eq_and_conj_eq_of_ratCast_qExpansion
 
 set_option autoImplicit false
@@ -101,17 +106,17 @@ theorem eq_zero_of_mul_eq_zero {u v : ℍ → ℂ} (hu : MDifferentiable 𝓘(�
     (hv : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) v) (huv : ∀ τ : ℍ, u τ * v τ = 0) {τ₀ : ℍ} (hv0 : v τ₀ ≠ 0) :
     u = 0 := by
   have hvc : ContinuousAt (v ∘ ofComplex) (τ₀ : ℂ) := (differentiableAt_comp_ofComplex hv τ₀).continuousAt
-  have hv0' : (v ∘ ofComplex) (τ₀ : ℂ) ≠ 0 := by simpa [Function.comp, ofComplex_apply] using hv0
+  have hv0' : (v ∘ ofComplex) (τ₀ : ℂ) ≠ 0 := by simpa [ofComplex_apply] using hv0
   have hu0 : (u ∘ ofComplex) =ᶠ[𝓝 (τ₀ : ℂ)] 0 := by
     filter_upwards [hvc.eventually_ne hv0'] with z hz
     have := huv (ofComplex z)
-    simp only [Function.comp_apply, Pi.zero_apply] at hz ⊢
+    simp only [Pi.zero_apply] at hz ⊢
     exact (mul_eq_zero.1 this).resolve_right hz
   have hEq := ((UpperHalfPlane.mdifferentiable_iff.1 hu).analyticOnNhd
     isOpen_upperHalfPlaneSet).eqOn_zero_of_preconnected_of_eventuallyEq_zero
     (convex_halfSpace_im_gt 0).isPreconnected τ₀.im_pos hu0
   funext τ
-  simpa [Function.comp, ofComplex_apply] using hEq τ.im_pos
+  simpa [Function.comp] using hEq τ.im_pos
 
 theorem exists_ne_zero {v : ℍ → ℂ} (hv : v ≠ 0) : ∃ τ, v τ ≠ 0 := by
   by_contra h
@@ -173,7 +178,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
   have h2 : HasFPowerSeriesAt (cuspFunction h g)
       (FormalMultilinearSeries.ofScalars ℂ fun m => (qExpansion h g).coeff m) 0 := by
     simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using hg.hasFPowerSeriesAt
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using
+  simpa using
     congr_arg (FormalMultilinearSeries.coeff · m) (h1.eq_formalMultilinearSeries h2)
 
 variable (N : ℕ) [NeZero N]
@@ -325,7 +330,7 @@ theorem RatAt.succ {m : ℕ} {g : ℍ → ℂ} (h : RatAt N K m g) : RatAt N K (
 theorem RatAt.of_le {m m' : ℕ} (hm : m ≤ m') {g : ℍ → ℂ} (h : RatAt N K m g) : RatAt N K m' g := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hm
   induction d with
-  | zero => simpa using h
+  | zero => exact h
   | succ d ih => exact (ih (Nat.le_add_right m d)).succ
 
 theorem RatAt.exists_map {m : ℕ} {g : ℍ → ℂ} (h : RatAt N K m g) :
@@ -499,7 +504,7 @@ theorem ds_ne_zero {s : ℕ} (hs : s.Coprime N) {v : Fin 2 → ZMod N} (hv : v �
   have h0 : v 0 = 0 := by simpa [ds] using congrFun h 0
   have h1 : (s : ZMod N) * v 1 = 0 := by simpa [ds] using congrFun h 1
   have hu : IsUnit (s : ZMod N) := (ZMod.unitOfCoprime s hs).isUnit
-  have h1' : v 1 = 0 := by simpa using hu.mul_left_cancel (h1.trans (mul_zero _).symm)
+  have h1' : v 1 = 0 := hu.mul_left_cancel (h1.trans (mul_zero _).symm)
   funext i; fin_cases i <;> simp [h0, h1']
 
 def ev (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) (ψ : kN N →+* ℂ) (R : MvPolynomial (Idx N) (kN N)) : ℍ → ℂ :=
@@ -763,7 +768,7 @@ theorem eq_of_TD {φ : kN N →+* ℂ} {u F₁ F₂ : ℍ → ℂ} (h₁ : MDiff
     at hzero
   funext τ
   have := congrFun hzero τ
-  simp only [Pi.sub_apply, Pi.mul_apply, Pi.pow_apply, Pi.zero_apply] at this
+  simp only [Pi.mul_apply, Pi.pow_apply, Pi.zero_apply] at this
   have hΔ : Δ τ ^ M ≠ 0 := pow_ne_zero _ (disc_ne_zero τ)
   have : (F₁ τ - F₂ τ) * Δ τ ^ M = 0 := by rw [sub_mul]; exact this
   exact sub_eq_zero.1 ((mul_eq_zero.1 this).resolve_right hΔ)
@@ -883,7 +888,7 @@ theorem vm_S_diag {c : ℕ} (hc : c.Coprime N) {γ₀ : SL(2, ℤ)}
   fin_cases i
   · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, Matrix.mul_apply]
     rw [mul_comm ((c : ZMod N))  , mul_assoc, mul_comm (c : ZMod N) t, htc, mul_one]
-  · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, Matrix.mul_apply, mul_comm]
+  · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, mul_comm]
 
 theorem conj_mem_Gamma1 {c : ℕ} (hc : c.Coprime N) {γ₀ : SL(2, ℤ)}
     (hγ₀ : redN N γ₀ = !![(((ZMod.unitOfCoprime c hc)⁻¹ : (ZMod N)ˣ) : ZMod N), 0; 0, (c : ZMod N)])
@@ -915,15 +920,15 @@ theorem conj_mem_Gamma1 {c : ℕ} (hc : c.Coprime N) {γ₀ : SL(2, ℤ)}
   have hred : redN N (ModularGroup.S * γ * γ₀⁻¹ * ModularGroup.S⁻¹) = !![1, -(x * (c : ZMod N)); 0, 1] := by
     rw [redN_mul, redN_mul, redN_mul, redN_S, hγred, hγ₀inv, hSinv]
     ext i j; fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, hct, hac, mul_comm]
+      simp [Matrix.mul_apply, Fin.sum_univ_two, hct, hac]
   rw [Gamma1_mem]
   refine ⟨?_, ?_, ?_⟩
   · have := congrFun (congrFun hred 0) 0
-    rw [redN_apply] at this; simpa using this
+    rw [redN_apply] at this; exact this
   · have := congrFun (congrFun hred 1) 1
-    rw [redN_apply] at this; simpa using this
+    rw [redN_apply] at this; exact this
   · have := congrFun (congrFun hred 1) 0
-    rw [redN_apply] at this; simpa using this
+    rw [redN_apply] at this; exact this
 
 end Matrices
 

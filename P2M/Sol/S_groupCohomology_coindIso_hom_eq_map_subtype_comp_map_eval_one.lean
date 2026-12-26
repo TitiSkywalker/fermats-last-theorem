@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
 
 set_option autoImplicit false
@@ -37,12 +43,12 @@ theorem isoExt_inv_comp_isoExt_hom_gen {X : C} (P Q : ProjectiveResolution X) (�
     erw [Category.assoc, Iso.inv_hom_id, Category.comp_id]
     rfl
   have h3 := HomologicalComplex.homologyOp_hom_naturality (precompGen (R := R) P Q φ Y) n
-  dsimp only [ProjectiveResolution.isoExt, Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv,
+  dsimp only [ProjectiveResolution.isoExt, Iso.trans_hom, Iso.symm_hom, Iso.symm_inv,
     Iso.unop_hom, Iso.unop_inv]
   erw [Category.assoc, ← Category.assoc (Q.isoLeftDerivedObj ((linearYoneda R C).obj Y).rightOp n).hom.unop,
     ← unop_comp, h2]
   apply Quiver.Hom.op_inj
-  simp only [op_comp, Quiver.Hom.op_unop, Category.assoc]
+  simp only [op_comp, Quiver.Hom.op_unop]
   exact (Iso.inv_comp_eq _).mpr h3
 
 end General
@@ -88,13 +94,13 @@ set_option backward.isDefEq.respectTransparency false in
 theorem diagonalSuccIsoFree_inv_hom_single_single (n : ℕ) (f : Fin n → G) (g : G) (r : k) :
     (Rep.diagonalSuccIsoFree k G n).inv.hom (single f (MonoidAlgebra.single g r)) =
       MonoidAlgebra.single (g • Fin.partialProd f) r := by
-  simp only [Rep.diagonalSuccIsoFree, Rep.diagonalSuccIsoTensorTrivial, Iso.trans_inv, Rep.hom_comp,
+  simp only [Rep.diagonalSuccIsoTensorTrivial, Iso.trans_inv, Rep.hom_comp,
     Representation.IntertwiningMap.comp_apply]
   have step1 : (Rep.Hom.hom (Rep.leftRegularTensorTrivialIsoFree k G (Fin n → G)).inv)
       (single f (.single g r)) = .single g 1 ⊗ₜ[k] .single f r :=
     Representation.leftRegularTensorTrivialIsoFree_symm_apply_single_single f g r
   rw [step1]
-  simp only [Rep.mkIso_inv, Representation.linearizeOfMulActionIso, Representation.Equiv.mk_symm,
+  simp only [Representation.linearizeOfMulActionIso, Representation.Equiv.mk_symm,
     LinearEquiv.refl_symm, ConcreteCategory.hom_ofHom, Action.tensorObj_V, Action.trivial_V,
     Functor.mapIso_inv, Rep.tensor_V, Rep.tensor_ρ, Iso.symm_inv, Functor.Monoidal.μIso_hom, Rep.μ_hom,
     MonoidalCategory.tensorIso_inv, Representation.linearizeTrivialIso, Rep.hom_tensorHom,
@@ -139,7 +145,7 @@ theorem barInclusionF_comm (n : ℕ) :
     barInclusionF k G S (n + 1) ≫ (Rep.resFunctor S.subtype).map (Rep.barComplex.d k G n) =
       Rep.barComplex.d k S n ≫ barInclusionF k G S n := by
   refine Rep.free_ext k S _ _ _ fun x => ?_
-  simp only [Rep.hom_comp]
+  simp only
   show (Rep.barComplex.d k G n).hom ((barInclusionF k G S (n + 1)).hom (Finsupp.single x (MonoidAlgebra.single 1 1))) =
     (barInclusionF k G S n).hom ((Rep.barComplex.d k S n).hom (Finsupp.single x (MonoidAlgebra.single 1 1)))
   rw [barInclusionF_single_single, OneMemClass.coe_one, Rep.barComplex.d_single, Rep.barComplex.d_single, map_add,
@@ -183,11 +189,11 @@ theorem cochain_identity (A : Rep.{u} k S) (ev : Rep.res S.subtype (Rep.coind S.
   refine ModuleCat.hom_ext (LinearMap.ext fun f => funext fun y => ?_)
 
   rw [groupCohomology.cochainsMap_f]
-  simp only [HomologicalComplex.comp_f, ModuleCat.hom_comp, ModuleCat.hom_ofHom, LinearMap.coe_comp, Function.comp_apply,
+  simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, LinearMap.coe_comp, Function.comp_apply,
     LinearMap.funLeft_apply, LinearMap.compLeft_apply]
 
   simp only [groupCohomology.inhomogeneousCochainsIso, groupCohomology.linearYonedaObjResProjectiveResolutionIso,
-    HomologicalComplex.Hom.isoOfComponents_hom_f, HomologicalComplex.Hom.isoOfComponents_inv_f, Iso.symm_hom, Iso.symm_inv,
+    HomologicalComplex.Hom.isoOfComponents_hom_f, Iso.symm_hom, Iso.symm_inv,
     LinearEquiv.toModuleIso_hom, LinearEquiv.toModuleIso_inv, precomp_f_apply]
   show (Rep.freeLiftLEquiv k S (Fin n → S) A) ((barInclusion k G S).f n ≫
       (Rep.resCoindHomEquiv S.subtype _ A).symm ((Rep.freeLiftLEquiv k G (Fin n → G) (Rep.coind S.subtype A)).symm f)) y =
@@ -205,7 +211,7 @@ theorem barResolution_π_f_zero_hom_single_single {H : Type u} [Group H] (x : Fi
   dsimp only
   rw [HomologicalComplex.comp_f]
   erw [Rep.hom_comp, Representation.IntertwiningMap.comp_apply]
-  simp only [Rep.barComplex.isoStandardComplex, HomologicalComplex.Hom.isoOfComponents_hom_f, Iso.symm_hom]
+  simp only [HomologicalComplex.Hom.isoOfComponents_hom_f, Iso.symm_hom]
   erw [diagonalSuccIsoFree_zero_inv_hom_single_single]
   rw [Rep.standardComplex.εToSingle₀]
   erw [ChainComplex.toSingle₀Equiv_symm_apply_f_zero]
@@ -247,7 +253,7 @@ theorem coindIso_hom_eq (A : Rep.{u} k S) (n : ℕ)
     rw [← HomologicalComplex.homologyMap_comp, Iso.hom_inv_id, HomologicalComplex.homologyMap_id]
 
   dsimp only [groupCohomology.coindIso, groupCohomologyIso, groupCohomologyIsoExt, Rep.barResolution.extIso,
-    Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv, Functor.mapIso_hom, Functor.mapIso_inv]
+    Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Functor.mapIso_hom, Functor.mapIso_inv]
   rw [HomologicalComplex.homologyFunctor_map, hq]
   erw [reassoc_of% (isoExt_inv_comp_isoExt_hom A n (barInclusion k G S) (barInclusion_comp_π k G S))]
   change HomologicalComplex.homologyMap

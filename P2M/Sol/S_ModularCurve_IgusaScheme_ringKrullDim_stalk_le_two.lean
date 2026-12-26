@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_ringKrullDim_stalk_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_ringKrullDim_stalk_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_ringKrullDim_stalk_le_two
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ theorem ringKrullDim_le_of_isIntegral (R S : Type*) [CommRing R] [CommRing S] [A
   intro P Q hPQ
   have h : P.asIdeal < Q.asIdeal := hPQ
   show (PrimeSpectrum.comap (algebraMap R S) P).asIdeal < (PrimeSpectrum.comap (algebraMap R S) Q).asIdeal
-  simpa using Ideal.IsIntegral.comap_lt_comap (R := R) h
+  exact Ideal.IsIntegral.comap_lt_comap (R := R) h
 
 theorem isLocalization_ratLocalizedAt (p : ℕ) [hp : Fact p.Prime] :
     IsLocalization ((Ideal.span {(p : ℤ)}).primeCompl) (GaloisRep.ratLocalizedAt p) := by
@@ -41,7 +46,7 @@ theorem isLocalization_ratLocalizedAt (p : ℕ) [hp : Fact p.Prime] :
       intro h
       have : s = 0 := by exact_mod_cast h
       subst this
-      simp [Nat.coprime_zero_left, hp.out.ne_one] at hs
+      simp [hp.out.ne_one] at hs
     have hmem : ((s : ℚ)⁻¹) ∈ GaloisRep.ratLocalizedAt p := by
       show ((s : ℚ)⁻¹).den.Coprime p
       rw [Rat.inv_intCast_den, if_neg (by exact_mod_cast hs0)]
@@ -51,7 +56,7 @@ theorem isLocalization_ratLocalizedAt (p : ℕ) [hp : Fact p.Prime] :
     rw [hcoe, mul_inv_cancel₀ hs0]
   · intro z
     have hz : (z : ℚ).den.Coprime p := z.2
-    refine ⟨⟨(z : ℚ).num, ⟨((z : ℚ).den : ℤ), (hcomp _).mpr (by simpa using hz)⟩⟩, Subtype.ext ?_⟩
+    refine ⟨⟨(z : ℚ).num, ⟨((z : ℚ).den : ℤ), (hcomp _).mpr (hz)⟩⟩, Subtype.ext ?_⟩
     show (z : ℚ) * ((algebraMap ℤ (GaloisRep.ratLocalizedAt p) ((z : ℚ).den : ℤ) : GaloisRep.ratLocalizedAt p) : ℚ) =
       ((algebraMap ℤ (GaloisRep.ratLocalizedAt p) (z : ℚ).num : GaloisRep.ratLocalizedAt p) : ℚ)
     rw [hcoe, hcoe, Int.cast_natCast, Rat.mul_den_eq_num]

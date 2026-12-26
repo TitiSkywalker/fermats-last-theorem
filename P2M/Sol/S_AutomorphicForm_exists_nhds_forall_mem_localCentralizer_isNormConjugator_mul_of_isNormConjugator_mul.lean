@@ -1,7 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Theorems.Thm_AutomorphicForm_exists_nhds_forall_exists_pow_eq_of_isRegularSemisimple
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_nhds_forall_exists_pow_eq_of_isRegularSemisimple
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_nhds_forall_mem_localCentralizer_isNormConjugator_mul_of_isNormConjugator_mul
 
 set_option autoImplicit false
@@ -36,7 +40,7 @@ theorem pns_zero (δ : GE) : pns K L σ v δ 0 = 1 := by simp [pns]
 
 theorem pns_succ (δ : GE) (k : ℕ) :
     pns K L σ v δ (k + 1) = pns K L σ v δ k * (⇑(AutomorphicForm.sigmaGL K L F σ))^[k] δ := by
-  simp [pns, List.range_succ, List.map_append, List.prod_append]
+  simp [pns, List.range_succ, List.prod_append]
 
 theorem normString_eq_pns (δ : GE) : AutomorphicForm.normString K L F σ δ = pns K L σ v δ (Module.finrank K L) := rfl
 

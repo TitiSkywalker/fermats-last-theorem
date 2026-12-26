@@ -1,21 +1,24 @@
-import Mathlib.AlgebraicGeometry.Limits
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isRigTransport_comp_frobSeries_of_isRigTransport_frobTwist_one_of_X_eq
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_add_eq_one_and_two_mul_n_add_eq_of_isRigTransport_of_comp_frobSeries_eq_act_comp
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_isTranslate_id_zero_zero_of_isRigTransport_zero_of_comp_frobSeries_eq_act_comp
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_isTranslate_act_zero_two_of_isRigTransport_one_of_comp_frobSeries_eq_act_comp
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isPullbackVia_rebase_of_isPullbackVia
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsTranslate_map_ringHom_of_constantCoeff_eq_zero
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_id
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_cover_connected_isPullbackVia_isFormalModuleVia
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_levelIff
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsAdmissible_map_ringHom
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_le_one_rigidifiedToG_leg_eq_frobTwist_neg_of_forall_isIdempotentElem
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_eq_of_frobTwist_eq_frobTwist_of_isNilpotent_of_nontrivial
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Limits
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isRigTransport_comp_frobSeries_of_isRigTransport_frobTwist_one_of_X_eq
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_add_eq_one_and_two_mul_n_add_eq_of_isRigTransport_of_comp_frobSeries_eq_act_comp
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_isTranslate_id_zero_zero_of_isRigTransport_zero_of_comp_frobSeries_eq_act_comp
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_isTranslate_act_zero_two_of_isRigTransport_one_of_comp_frobSeries_eq_act_comp
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isPullbackVia_rebase_of_isPullbackVia
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsTranslate_map_ringHom_of_constantCoeff_eq_zero
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_id
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_cover_connected_isPullbackVia_isFormalModuleVia
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsAdmissible_map_ringHom
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_le_one_rigidifiedToG_leg_eq_frobTwist_neg_of_forall_isIdempotentElem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isActBy_scalar_zpow_rigidifiedToG_frobTwist_one_of_comp_relFrobenius
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup instTopologicallyFGOfFiniteType AlgebraicGeometry.SquareZero.isLocalRing' AlgebraicGeometry.SquareZero.isLocalRing AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd_assoc NeronSpecialFibreInfra.genericFibreRestrict_neronEndExtension NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe
@@ -173,7 +176,7 @@ theorem solution
         frobTwist Onr Fr a (frobTwist Onr Fr b χ) = frobTwist Onr Fr (b + a) χ := by
       intro a b C _ _ χ
       apply AlgHom.ext; intro o
-      simp only [frobTwist, AlgHom.comp_apply, zpow_add]
+      simp only [frobTwist, zpow_add]
       rfl
     have ftw_comp : ∀ (a : ℤ) {C C' : Type} [CommRing C] [Algebra 𝒪 C] [CommRing C'] [Algebra 𝒪 C'] (g : C →ₐ[𝒪] C') (χ : Onr →ₐ[𝒪] C),
         g.comp (frobTwist Onr Fr a χ) = frobTwist Onr Fr a (g.comp χ) := by
@@ -282,7 +285,7 @@ theorem solution
       have hsm : Ideal.span (s : Set B) ≤ m := Ideal.span_le.2 fun c hc => by
         by_cases hcn : IsNilpotent c
         · exact hnil (mem_nilradical.2 hcn)
-        · exact hle (Ideal.subset_span (by simpa [Finset.mem_filter] using And.intro hc hcn))
+        · exact hle (Ideal.subset_span (by simpa using And.intro hc hcn))
       rw [hs] at hsm
       exact hm.ne_top (top_le_iff.1 hsm)
     let f : Fin (s.filter fun c => ¬ IsNilpotent c).card → B := fun k => (((s.filter fun c => ¬ IsNilpotent c).equivFin.symm k : ↥(s.filter fun c => ¬ IsNilpotent c)) : B)
@@ -356,7 +359,7 @@ theorem solution
                 η L (g.comp (((IsScalarTower.toAlgHom 𝒪 B (Localization.Away (f i))).comp (frobTwist Onr Fr (-((0 : ℕ) : ℤ)) ψ)) : Onr →+* (Localization.Away (f i)))) hL (t.map g)⟩ := by
             refine ModuliPackage.GPoint.ext' ?_ ?_
             · rfl
-            simp only [ModuliPackage.GPoint.map_pt]
+            simp only
             exact heq_of_eq (hηg _ t hadm).symm
           rw [e2] at e1
           simp only [ModuliPackage.GPoint.map] at e1

@@ -1,32 +1,20 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Theorems.Thm_LanglandsTunnell_Converse_exists_lintegral_mul_density_archMeasure_le_lintegral_iwasawa
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_lintegral_mul_density_archMeasure_le_lintegral_iwasawa
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_integrable_archWhittaker_gaussian_rpow_det_rat
 
 set_option autoImplicit false
@@ -168,7 +156,7 @@ end Generic
 private def unipCoord (g : GL (Fin 2) ℝ) : ℝ := ((g : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) 0 1
 
 private theorem unipCoord_unipotentGL2 (x : ℝ) : unipCoord (unipotentGL2 x) = x := by
-  simp [unipCoord, unipotentGL2]
+  simp [unipCoord]
 
 private theorem continuous_unipCoord : Continuous unipCoord := by
   unfold unipCoord
@@ -570,7 +558,7 @@ theorem solution
               (mul_nonneg (_hP0 _) (Real.rpow_nonneg (abs_nonneg _) _)),
             abs_neg, abs_of_pos hy']
           apply ENNReal.ofReal_le_ofReal
-          nlinarith [_hP0 y, _hP0 (-y), Real.rpow_nonneg hy'.le (σ - 2)]
+          linarith [_hP0 y, _hP0 (-y), Real.rpow_nonneg hy'.le (σ - 2)]
         · rw [Set.indicator_of_notMem hy]; exact bot_le
       calc ∫⁻ y, (Set.Ioi (0 : ℝ)).indicator g₁ y
           ≤ ∫⁻ y, (‖P y * |y| ^ (σ - 2)‖ₑ + ‖P (-y) * |-y| ^ (σ - 2)‖ₑ) := lintegral_mono hb
@@ -593,8 +581,7 @@ theorem solution
             (fun g => ‖f g‖ₑ) (upperUnit (q.2 * q.1) 0 q.2 (mul_pos h.2 h.1).ne' h.2.ne' * (k : GL (Fin 2) ℝ)) *
               ENNReal.ofReal ((q.1 ^ 2)⁻¹ * q.2⁻¹)
           else 0) ∂(volume : Measure (ℝ × ℝ)) ∂ν
-      ≤ C₀ * ∫⁻ k, ∫⁻ q, G q ∂(volume : Measure (ℝ × ℝ)) ∂ν := by
-        exact mul_le_mul_right (lintegral_mono fun k => lintegral_mono fun q => hpt k q) _
+      ≤ C₀ * ∫⁻ k, ∫⁻ q, G q ∂(volume : Measure (ℝ × ℝ)) ∂ν := mul_le_mul_right (lintegral_mono fun k => lintegral_mono fun q => hpt k q) _
     _ = C₀ * ((∫⁻ q, G q ∂(volume : Measure (ℝ × ℝ))) * ν Set.univ) := by rw [lintegral_const]
     _ < ⊤ := by
         refine ENNReal.mul_lt_top hC₀.lt_top (ENNReal.mul_lt_top hG_lt hνfin)

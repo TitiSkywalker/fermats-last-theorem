@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+public import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
+public import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_lintegral_mul_density_eq_tsum_torusShells_localGL2
 
 set_option autoImplicit false
@@ -194,7 +199,7 @@ theorem setOf_mul_mem_shellCell_self (H K₀ : Subgroup G) {ι : Type*} (a : ι 
     {x : H | (x : G) * ((x₀ : G) * a i * k) ∈ shellCell K₀ (a i)} =
       (fun x : H => x * x₀) ⁻¹' shellSlice H K₀ (a i) := by
   ext x
-  simp only [shellCell, shellSlice, Set.mem_setOf_eq, Set.mem_preimage, Subgroup.coe_mul]
+  simp only [shellCell, Set.mem_setOf_eq, Set.mem_preimage, Subgroup.coe_mul]
   have hrw : (a i)⁻¹ * ((x : G) * ((x₀ : G) * a i * (k : G))) = (a i)⁻¹ * ((x : G) * (x₀ : G)) * a i * k := by
     group
   rw [hrw]
@@ -213,7 +218,7 @@ theorem setOf_mul_mem_shellCell_of_ne (H K₀ : Subgroup G) {ι : Type*} (a : ι
     {i j : ι} (hij : j ≠ i) (x₀ : H) (k : K₀) :
     {x : H | (x : G) * ((x₀ : G) * a i * k) ∈ shellCell K₀ (a j)} = ∅ := by
   ext x
-  simp only [shellCell, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+  simp only [shellCell, Set.mem_empty_iff_false, iff_false]
   intro h
   apply hij
   refine (hU i j (x * x₀) k ⟨_, h⟩ ?_).symm
@@ -283,13 +288,13 @@ theorem shellSlice_ne_zero_and_ne_top (H : Subgroup G) (hH : IsClosed (H : Set G
     (continuous_const.mul continuous_subtype_val).mul continuous_const
   constructor
   · refine (hKo.preimage hcont).measure_ne_zero μH ⟨1, ?_⟩
-    simp [K₀.one_mem]
+    simp
   · refine ne_of_lt (IsCompact.measure_lt_top ?_)
 
     have hce : Topology.IsClosedEmbedding ((↑) : H → G) := hH.isClosedEmbedding_subtypeVal
     have heq : shellSlice H K₀ a = ((↑) : H → G) ⁻¹' ((fun g : G => a * g * a⁻¹) '' (K₀ : Set G)) := by
       ext x
-      simp only [shellSlice, Set.mem_setOf_eq, Set.mem_preimage, Set.mem_image, SetLike.mem_coe]
+      simp only [shellSlice, Set.mem_setOf_eq, Set.mem_preimage, SetLike.mem_coe]
       constructor
       · intro h; exact ⟨_, h, by group⟩
       · rintro ⟨k, hk, hkx⟩
@@ -338,7 +343,7 @@ theorem diagU_inv (a b : (HeightOneSpectrum.adicCompletion K v)ˣ) :
     (diagU K v a b)⁻¹ = diagU K v a⁻¹ b⁻¹ := by
   refine inv_eq_of_mul_eq_one_right (Units.ext ?_)
   change ((diagU K v a b : G) : Mat) * ((diagU K v a⁻¹ b⁻¹ : G) : Mat) = 1
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem diagU_mul (a b a' b' : (HeightOneSpectrum.adicCompletion K v)ˣ) :
     diagU K v a b * diagU K v a' b' = diagU K v (a * a') (b * b') := by
@@ -361,7 +366,7 @@ theorem coe_unip_eq :
     ((unip K v : Subgroup G) : Set G) =
       {g : G | (g : Mat) 0 0 = 1 ∧ (g : Mat) 1 0 = 0 ∧ (g : Mat) 1 1 = 1} := by
   ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
+  simp only [MonoidHom.mem_range, Set.mem_setOf_eq]
   constructor
   · rintro ⟨x, rfl⟩
     simp [unipotentGL2Hom, unipotentGL2_coe]
@@ -641,7 +646,7 @@ theorem diagZ_eq_diagU (ϖ : HeightOneSpectrum.adicCompletionIntegers K v)
     diagZ (algebraMap _ (HeightOneSpectrum.adicCompletion K v) ϖ) hπ d = diagU K v (piUnit K v ϖ hϖ ^ d) 1 := by
   refine Units.ext ?_
   rw [coe_diagU]
-  simp [diagZ, piUnit, Units.val_zpow_eq_zpow_val]
+  simp [diagZ, piUnit]
 
 theorem scalarPi_zpow_mul_diagZ_eq_shellRep (ϖ : HeightOneSpectrum.adicCompletionIntegers K v)
     (hπ : algebraMap (HeightOneSpectrum.adicCompletionIntegers K v) (HeightOneSpectrum.adicCompletion K v) ϖ ≠ 0)

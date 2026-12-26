@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_iso_pullback_map_hom_eq_of_pullback_section_trivial
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ abbrev Glob (X : Scheme.{u}) : Type u := (RR X).obj (op ⊤)
 abbrev res (s : Glob X) (U : (X.Opens)ᵒᵖ) : (RR X).obj U := (RR X).map (homOfLE (le_top (a := U.unop))).op s
 
 lemma res_map (s : Glob X) {U V : (X.Opens)ᵒᵖ} (i : U ⟶ V) : (RR X).map i (res s U) = res s V := by
-  simp only [res, ← CategoryTheory.comp_apply, ← Functor.map_comp]
+  simp only [← CategoryTheory.comp_apply, ← Functor.map_comp]
   rfl
 
 lemma res_top (s : Glob X) : res s (op ⊤) = s := by
@@ -31,8 +37,7 @@ lemma res_top (s : Glob X) : res s (op ⊤) = s := by
   rw [this, CategoryTheory.Functor.map_id]
   rfl
 
-lemma mul_comm_RR (U : (X.Opens)ᵒᵖ) (a b : (RR X).obj U) : a * b = b * a := by
-  exact @mul_comm (X.presheaf.obj U) _ a b
+lemma mul_comm_RR (U : (X.Opens)ᵒᵖ) (a b : (RR X).obj U) : a * b = b * a := @mul_comm (X.presheaf.obj U) _ a b
 
 abbrev OO (X : Scheme.{u}) : X.Modules := SheafOfModules.unit X.ringCatSheaf
 
@@ -118,7 +123,7 @@ lemma pushforward_smulHom {Y : Scheme.{u}} (e : Y ⟶ X) (P : Y.Modules) (s : Gl
   change _ = cY (e ⁻¹ᵁ U) ((e.app U).hom (res s (op U))) • cv P (e ⁻¹ᵁ U) x
   congr 1
   have nat := congrArg (fun φ => φ.hom (gl s)) (e.naturality (homOfLE (le_top (a := U))).op)
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at nat
+  simp only [CommRingCat.hom_comp, RingHom.coe_comp] at nat
   refine Eq.trans ?_ (congrArg (cY (e ⁻¹ᵁ U)) nat).symm
   exact congrArg (fun (k : op (⊤ : Y.Opens) ⟶ op (e ⁻¹ᵁ U)) => cY (e ⁻¹ᵁ U) ((Y.presheaf.map k).hom (e.appTop (gl s))))
     (Subsingleton.elim _ _)
@@ -131,7 +136,7 @@ lemma pullback_smulHom {Y : Scheme.{u}} (e : Y ⟶ X) (N : X.Modules) (s : Glob 
   have h1 : adj.homEquiv N _ ((Scheme.Modules.pullback e).map (smulHom N s)) = smulHom N s ≫ adj.unit.app N := by
     rw [adj.homEquiv_unit]
     have := adj.unit.naturality (smulHom N s)
-    simp only [Functor.id_map, Functor.comp_map, Functor.id_obj, Functor.comp_obj] at this
+    simp only [Functor.id_map, Functor.comp_map, Functor.id_obj] at this
     exact this.symm
   have h2 : adj.homEquiv N _ (smulHom ((Scheme.Modules.pullback e).obj N) (lg (e.appTop (gl s)))) =
       adj.unit.app N ≫ smulHom ((Scheme.Modules.pushforward e).obj ((Scheme.Modules.pullback e).obj N)) s := by

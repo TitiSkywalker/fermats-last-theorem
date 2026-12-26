@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_AdelicBox_exists_eq_sum_indicator_pi_image_integralFiniteAdeles
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_NumberField_AdelicBox_exists_eq_sum_indicator_pi_image_integralFiniteAdeles
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_exists_norm_le_mul_inv_one_add_norm_sq_pow_mul_indicator_integralFiniteAdeles_of_mem_schwartzBruhat2
 
 set_option autoImplicit false
@@ -110,7 +115,7 @@ theorem schwartz_decay (g : 𝓢((Fin 2 → mixedEmbedding.mixedSpace F), ℂ)) 
   have h1 : (1 + ‖y‖ ^ 2) ^ M ≤ (1 + ‖y‖) ^ (2 * M) := by
     rw [pow_mul]
     have h0 : (0 : ℝ) ≤ 1 + ‖y‖ ^ 2 := by positivity
-    have h2 : 1 + ‖y‖ ^ 2 ≤ (1 + ‖y‖) ^ 2 := by nlinarith [norm_nonneg y]
+    have h2 : 1 + ‖y‖ ^ 2 ≤ (1 + ‖y‖) ^ 2 := by linarith [norm_nonneg y]
     exact pow_le_pow_left₀ h0 h2 M
   rw [← div_eq_mul_inv, le_div_iff₀ hpos]
   calc ‖g y‖ * (1 + ‖y‖ ^ 2) ^ M ≤ ‖g y‖ * (1 + ‖y‖) ^ (2 * M) := by gcongr

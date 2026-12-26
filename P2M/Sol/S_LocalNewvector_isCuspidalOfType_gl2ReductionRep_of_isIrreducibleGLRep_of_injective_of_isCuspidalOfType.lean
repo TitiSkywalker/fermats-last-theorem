@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_LocalNewvector_ReductionFunctor
-import Theorems.Thm_CuspidalType_IsCuspidalOfType_of_linearEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Definitions.Def_LocalNewvector_ConductorDatum
+public import Definitions.Def_LocalNewvector_ReductionFunctor
+public import Theorems.Thm_CuspidalType_IsCuspidalOfType_of_linearEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalNewvector_isCuspidalOfType_gl2ReductionRep_of_isIrreducibleGLRep_of_injective_of_isCuspidalOfType
 
 set_option autoImplicit false
@@ -103,7 +108,7 @@ private theorem uu_comm (x y : ℚ_[q]) : uu q x * uu q y = uu q y * uu q x := b
 private theorem ul_mul_ul (x y : ℚ_[q]) : ul q x * ul q y = ul q (x + y) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem ul_comm (x y : ℚ_[q]) : ul q x * ul q y = ul q y * ul q x := by
   rw [ul_mul_ul, ul_mul_ul, add_comm]
@@ -125,7 +130,7 @@ private theorem uu_mul_dg (j : ℚ_[q]) (c : ℚ_[q]ˣ) :
     uu q j * dg q c = dg q c * uu q (((c⁻¹ : ℚ_[q]ˣ) : ℚ_[q]) * j) := by
   refine Matrix.GeneralLinearGroup.ext fun i k => ?_
   fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
 
 private theorem ul_mul_dg (j : ℚ_[q]) (c : ℚ_[q]ˣ) : ul q j * dg q c = dg q c * ul q ((c : ℚ_[q]) * j) := by
   refine Matrix.GeneralLinearGroup.ext fun i k => ?_
@@ -134,7 +139,7 @@ private theorem ul_mul_dg (j : ℚ_[q]) (c : ℚ_[q]ˣ) : ul q j * dg q c = dg q
 
 private theorem w0_mul_w0 : w0 q * w0 q = 1 := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private theorem w0_inv : (w0 q)⁻¹ = w0 q :=
   inv_eq_of_mul_eq_one_right (w0_mul_w0 q)
@@ -305,7 +310,7 @@ private theorem exists_iwasawa (g : GL (Fin 2) ℚ_[q]) :
       exact div_le_one_of_le₀ hcd (norm_nonneg _)
     have hT : ((g * (ul q t)⁻¹ : GL (Fin 2) ℚ_[q]) : Matrix (Fin 2) (Fin 2) ℚ_[q]) 1 0 = 0 := by
       rw [Matrix.GeneralLinearGroup.coe_mul, coe_ul_inv]
-      simp [Matrix.mul_apply, Fin.sum_univ_two, ht]
+      simp [Matrix.mul_apply, ht]
       field_simp
       ring
     obtain ⟨x, z, m, k, hk, hgk⟩ := exists_iwasawa_of_apply_one_zero_eq_zero q _ hT
@@ -826,13 +831,13 @@ theorem unipotent_add (s t : ZMod q) :
     unipotent q (s + t) = unipotent q s * unipotent q t := by
   apply Units.ext
   ext i j
-  simp only [Units.val_mul, unipotent_val]
+  simp only [Units.val_mul]
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
 
 theorem unipotent_zero : unipotent q 0 = 1 := by
   apply Units.ext
   ext i j
-  simp only [unipotent_val, Units.val_one]
+  simp only [Units.val_one]
   fin_cases i <;> fin_cases j <;> simp
 
 theorem unipotent_nsmul (n : ℕ) (t : ZMod q) :

@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularForm_exists_polynomial_aeval_qExpansion_div_eq_zero_of_isArithmetic
-import Theorems.Thm_ModularCurve_exists_gamma0_qExpansion_div_eq_jqNModC
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import Theorems.Thm_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
-import Theorems.Thm_LaurentSeries_eq_C_coeff_zero_of_isAlgebraic
-import Theorems.Thm_ModularCurve_Gamma0_index
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqNModC_eq_dedekindPsi_of_charZero
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularForm_exists_polynomial_aeval_qExpansion_div_eq_zero_of_isArithmetic
+public import Theorems.Thm_ModularCurve_exists_gamma0_qExpansion_div_eq_jqNModC
+public import Theorems.Thm_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
+public import Theorems.Thm_LaurentSeries_eq_C_coeff_zero_of_isAlgebraic
+public import Theorems.Thm_ModularCurve_Gamma0_index
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqNModC_eq_dedekindPsi_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mem_laurentBaseChange_of_coeffMap_eq_qExpansion_div
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.ProjectiveLine.map_mk
@@ -51,7 +54,7 @@ theorem qL_add {a : ℤ} (f g : ModularForm (CongruenceSubgroup.Gamma0 N) a) :
 
 theorem qL_mcast {a b : ℤ} (h : a = b) (f : ModularForm (CongruenceSubgroup.Gamma0 N) a) :
     qL (ModularForm.mcast h f) = qL f := by
-  simp only [qL, ModularForm.coe_mcast]
+  simp only [ModularForm.coe_mcast]
 
 theorem qL_zero' {a : ℤ} : qL (⇑(0 : ModularForm (CongruenceSubgroup.Gamma0 N) a)) = 0 := by
   simp only [qL, ModularForm.coe_zero, UpperHalfPlane.qExpansion_zero (1 : ℝ), PowerSeries.coe_zero]
@@ -72,13 +75,13 @@ theorem qL_ne_zero {k : ℤ} (f : ModularForm (CongruenceSubgroup.Gamma0 N) k) (
   apply hf
   rw [← ModularForm.qExpansion_eq_zero_iff one_pos (one_mem_strictPeriods N)]
   apply HahnSeries.ofPowerSeries_injective (Γ := ℤ) (R := ℂ)
-  simpa [qL] using h
+  simpa using h
 
 theorem one_ne_zero' : (1 : ModularForm (CongruenceSubgroup.Gamma0 N) 0) ≠ 0 := by
   intro h
   have := congrArg
     (fun F : ModularForm (CongruenceSubgroup.Gamma0 N) 0 => (F : ℍ → ℂ) UpperHalfPlane.I) h
-  simp [ModularForm.one_coe_eq_one] at this
+  simp at this
 
 theorem mul_ne_zero' {a b : ℤ} (f : ModularForm (CongruenceSubgroup.Gamma0 N) a)
     (g : ModularForm (CongruenceSubgroup.Gamma0 N) b) (hf : f ≠ 0) (hg : g ≠ 0) :

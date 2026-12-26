@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
-import P2M.Sol.S_DihedralWeightOne_sum_weightOneLift_mul_padicToAdelic_inv_eq_mul_slash_apply_I_mul_det
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+public import P2M.Sol.S_DihedralWeightOne_sum_weightOneLift_mul_padicToAdelic_inv_eq_mul_slash_apply_I_mul_det
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

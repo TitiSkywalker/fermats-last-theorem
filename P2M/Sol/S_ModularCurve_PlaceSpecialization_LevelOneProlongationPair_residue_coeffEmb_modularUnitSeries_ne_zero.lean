@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Definitions.Def_ModularCurve_ModularUnit
-import Theorems.Thm_ModularCurve_modularUnitSeries_mem_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_coeffEmb_modularUnitSeries_mem_integersFst
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelOneProlongationPair
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Theorems.Thm_ModularCurve_modularUnitSeries_mem_modularFunctionFieldFull
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_coeffEmb_modularUnitSeries_mem_integersFst
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_residue_coeffEmb_modularUnitSeries_ne_zero
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ
@@ -31,7 +36,7 @@ theorem solution
   have hcoeff : ∀ n : ℤ, ((y.coeff n : A) : AlgebraicClosure ℚ)
       = algebraMap ℚ (AlgebraicClosure ℚ) ((modularUnitSeries (1 * q)).coeff n) := fun n => by
     have := congrArg (fun z : LaurentSeries (AlgebraicClosure ℚ) => z.coeff n) hy
-    simp only [coeffMap_coeff, coeffEmb_coeff] at this
+    simp only [coeffEmb_coeff] at this
     exact this
   have hc : (modularUnitSeries (1 * q)).coeff (1 - (q : ℤ)) = 1 := by
     have := coeff_modularUnitSeries_self (1 * q)

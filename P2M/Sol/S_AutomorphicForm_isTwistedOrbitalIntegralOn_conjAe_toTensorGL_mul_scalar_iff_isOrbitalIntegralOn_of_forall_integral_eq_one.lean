@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_MeasureTheory_exists_continuous_hasCompactSupport_forall_integral_comp_mul_eq_one
-import Theorems.Thm_AutomorphicForm_exists_continuous_isSectionFnOn_and_isOrbitalIntegralOn_iff_of_isRegularSemisimple_of_field
-import Theorems.Thm_AutomorphicForm_integral_mul_eq_integral_mul_of_forall_integral_subgroup_mul_eq_one
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_MeasureTheory_exists_continuous_hasCompactSupport_forall_integral_comp_mul_eq_one
+public import Theorems.Thm_AutomorphicForm_exists_continuous_isSectionFnOn_and_isOrbitalIntegralOn_iff_of_isRegularSemisimple_of_field
+public import Theorems.Thm_AutomorphicForm_integral_mul_eq_integral_mul_of_forall_integral_subgroup_mul_eq_one
+public import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isTwistedOrbitalIntegralOn_conjAe_toTensorGL_mul_scalar_iff_isOrbitalIntegralOn_of_forall_integral_eq_one
 
 set_option autoImplicit false
@@ -37,7 +42,7 @@ theorem toTensorGL_conj (h t : GL (Fin 2) ℝ) (d : ℝˣ) :
     have : ((Matrix.GeneralLinearGroup.scalar (Fin 2) d : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
         (d : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
       ext i j
-      simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal, Matrix.one_apply, Matrix.smul_apply]
+      simp [Matrix.diagonal, Matrix.one_apply, Matrix.smul_apply]
     rw [this, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one]
   rw [mul_assoc h⁻¹, mul_assoc t, hc, ← mul_assoc, ← mul_assoc]
 
@@ -47,14 +52,14 @@ noncomputable def ridRH : (ℂ ⊗[ℝ] ℝ) →+* ℂ :=
 
 theorem ridRH_tmul (c : ℂ) (r : ℝ) : ridRH (c ⊗ₜ r) = r • c := by
   show (Algebra.TensorProduct.rid ℝ ℝ ℂ) (c ⊗ₜ r) = r • c
-  simp [Algebra.TensorProduct.rid_tmul]
+  simp
 
 noncomputable def ridLin : (ℂ ⊗[ℝ] ℝ) →ₗ[ℝ] ℂ :=
   (TensorProduct.lid ℝ ℂ).toLinearMap ∘ₗ (TensorProduct.RightActions.Module.TensorProduct.comm ℝ ℝ ℂ).symm.toLinearMap
 
 theorem ridLin_eq (x : ℂ ⊗[ℝ] ℝ) : ridLin x = ridRH x := by
   induction x using TensorProduct.induction_on with
-  | zero => simp [ridLin]
+  | zero => simp
   | tmul c s => rw [ridRH_tmul]; simp [ridLin]
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
@@ -84,9 +89,9 @@ noncomputable def sigmaLin : (ℂ ⊗[ℝ] ℝ) →ₗ[ℝ] (ℂ ⊗[ℝ] ℝ) :
 
 theorem sigmaLin_eq (x : ℂ ⊗[ℝ] ℝ) : sigmaLin x = sigmaTensor ℝ ℂ ℝ Complex.conjAe x := by
   induction x using TensorProduct.induction_on with
-  | zero => simp [sigmaLin, sigmaTensor]
+  | zero => simp [sigmaTensor]
   | tmul c s =>
-      simp [sigmaLin, sigmaTensor, TensorProduct.RightActions.LinearMap.baseChange, Algebra.TensorProduct.map_tmul]
+      simp [sigmaLin, sigmaTensor, Algebra.TensorProduct.map_tmul]
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
 theorem continuous_sigmaTensor : Continuous (sigmaTensor ℝ ℂ ℝ Complex.conjAe) := by
@@ -130,8 +135,8 @@ theorem exists_eq_smul_one_add_smul_of_mul_comm {F : Type} [Field F] (T M : Matr
       ext i j
       fin_cases i <;> fin_cases j
       · simp [Matrix.add_apply, Matrix.smul_apply]
-      · simp [Matrix.add_apply, Matrix.smul_apply, hq, hb]
-      · simp [Matrix.add_apply, Matrix.smul_apply, hr, hc]
+      · simp [Matrix.add_apply, hq, hb]
+      · simp [Matrix.add_apply, hr, hc]
       · simp [Matrix.add_apply, Matrix.smul_apply]
         field_simp
         ring
@@ -142,24 +147,24 @@ theorem exists_eq_smul_one_add_smul_of_mul_comm {F : Type} [Field F] (T M : Matr
       · simp [Matrix.add_apply, Matrix.smul_apply]
         field_simp
         linear_combination (-1 : F) * e10
-      · simp [Matrix.add_apply, Matrix.smul_apply]
+      · simp [Matrix.smul_apply]
         field_simp
         linear_combination e00
-      · simp [Matrix.add_apply, Matrix.smul_apply]
+      · simp [Matrix.add_apply]
         field_simp
-      · simp [Matrix.add_apply, Matrix.smul_apply]
+      · simp [Matrix.add_apply]
         field_simp
         ring
   ·
     refine ⟨M 1 1 - M 0 1 * T 1 1 / T 0 1, M 0 1 / T 0 1, ?_⟩
     ext i j
     fin_cases i <;> fin_cases j
-    · simp [Matrix.add_apply, Matrix.smul_apply]
+    · simp [Matrix.add_apply]
       field_simp
       linear_combination e01
     · simp [Matrix.add_apply, Matrix.smul_apply]
       field_simp
-    · simp [Matrix.add_apply, Matrix.smul_apply]
+    · simp [Matrix.add_apply]
       field_simp
       linear_combination (-1 : F) * e00
     · simp [Matrix.add_apply, Matrix.smul_apply]
@@ -191,7 +196,7 @@ theorem isMulRightInvariant_and_isInvInvariant_of_mulEquiv {S : Type} [Group S] 
     (ν : Measure S) [ν.IsHaarMeasure] : ν.IsMulRightInvariant ∧ ν.IsInvInvariant := by
   have hem : Measurable e := he.measurable
   have hesm : Measurable e.symm := hes.measurable
-  haveI : (Measure.map e.symm ν).IsHaarMeasure := MulEquiv.isHaarMeasure_map ν e.symm hes (by simpa using he)
+  haveI : (Measure.map e.symm ν).IsHaarMeasure := MulEquiv.isHaarMeasure_map ν e.symm hes (he)
   obtain ⟨hR, hI⟩ :=
     Matrix.GeneralLinearGroup.isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two (Measure.map e.symm ν)
   have hback : Measure.map e (Measure.map e.symm ν) = ν := by
@@ -204,7 +209,7 @@ theorem isMulRightInvariant_and_isInvInvariant_of_mulEquiv {S : Type} [Group S] 
   · refine ⟨fun s => ?_⟩
     rw [← hback, Measure.map_map (measurable_mul_const s) hem]
     have : (fun x : S => x * s) ∘ (e : GL (Fin 2) ℝ → S) = (e : GL (Fin 2) ℝ → S) ∘ fun g => g * e.symm s := by
-      funext g; simp [map_mul]
+      funext g; simp
     rw [this, ← Measure.map_map hem (measurable_mul_const _), map_mul_right_eq_self]
   · refine ⟨?_⟩
     show Measure.map Inv.inv ν = ν
@@ -241,9 +246,9 @@ theorem isClosedEmbedding_map_ridRH :
     { toFun := Matrix.GeneralLinearGroup.map ridRH
       invFun := Matrix.GeneralLinearGroup.map j
       left_inv := fun x => by
-        apply Units.ext; ext a b; simp [Matrix.GeneralLinearGroup.map_apply, hji]
+        apply Units.ext; ext a b; simp [hji]
       right_inv := fun x => by
-        apply Units.ext; ext a b; simp [Matrix.GeneralLinearGroup.map_apply, hij]
+        apply Units.ext; ext a b; simp [hij]
       continuous_toFun := by
         unfold Matrix.GeneralLinearGroup.map
         exact Continuous.units_map _ (Continuous.matrix_map continuous_id continuous_ridRH)
@@ -486,7 +491,7 @@ theorem integral_F_mul_W (w : GL (Fin 2) ℝ → ℝ) (hwc : Continuous w) (hws 
   set G : GL (Fin 2) (ℂ ⊗[ℝ] ℝ) → GL (Fin 2) ℝ → ℂ :=
     fun x h => F φ d t x * ((w h : ℂ) * (α ((toTensorGL ℝ ℂ ℝ h)⁻¹ * x) : ℂ)) with hG
   have hGc : Continuous (Function.uncurry G) := by
-    simp only [hG, Function.uncurry_def]
+    simp only [hG]
     refine (hFc.comp continuous_fst).mul ((Complex.continuous_ofReal.comp (hwc.comp continuous_snd)).mul
       (Complex.continuous_ofReal.comp (hαc.comp ?_)))
     exact ((hιc.comp continuous_snd).inv).mul continuous_fst
@@ -504,12 +509,12 @@ theorem integral_F_mul_W (w : GL (Fin 2) ℝ → ℝ) (hwc : Continuous w) (hws 
     exfalso
     apply hp
     refine ⟨((toTensorGL ℝ ℂ ℝ h)⁻¹ * x, h), ⟨subset_tsupport _ ha, subset_tsupport _ hw⟩, ?_⟩
-    simp [e, mul_inv_cancel_left]
+    simp [e]
   have hGi : Integrable (Function.uncurry G) (μL.prod μA) := hGc.integrable_of_hasCompactSupport hGs
   calc ∫ x, F φ d t x * (W μA α w x : ℂ) ∂μL
       = ∫ x, ∫ h, G x h ∂μA ∂μL := by
         congr 1; funext x
-        simp only [hG, W]
+        simp only [W]
         rw [← integral_complex_ofReal, ← integral_const_mul]
         congr 1; funext h
         push_cast; ring
@@ -767,7 +772,7 @@ theorem orbital_value_eq (w : GL (Fin 2) ℝ → ℝ) (hwc : Continuous w) (hws 
       intro h; apply hsec.2.2.2; simpa using hψ1
     set ν : Measure (GL (Fin 2) ℝ) := Measure.map equivCentralizerOne.symm τ with hν
     haveI : ν.IsHaarMeasure := MulEquiv.isHaarMeasure_map τ equivCentralizerOne.symm
-      continuous_equivCentralizerOne_symm (by simpa using continuous_equivCentralizerOne)
+      continuous_equivCentralizerOne_symm (continuous_equivCentralizerOne)
     have hμν : μA = μA.haarScalarFactor ν • ν := Measure.isMulLeftInvariant_eq_smul μA ν
     have key : ∀ u : GL (Fin 2) ℝ → ℝ, Measurable u →
         (∀ h : GL (Fin 2) ℝ, ∫ z : Subgroup.centralizer ({1} : Set (GL (Fin 2) ℝ)), u ((z : GL (Fin 2) ℝ) * h) ∂τ = 1) →
@@ -1080,5 +1085,4 @@ theorem solution
         (fun z => φ (Matrix.GeneralLinearGroup.map
               (@AlgEquiv.toRingEquiv ℝ (ℂ ⊗[ℝ] ℝ) ℂ _ _ _ Algebra.TensorProduct.leftAlgebra _
                 (Algebra.TensorProduct.rid ℝ ℝ ℂ)).toRingHom z : GL (Fin 2) ℂ)) I' ↔
-      IsOrbitalIntegralOn ℝ μA t τ ψ I' := by
-  exact DI.main μA μL hμA hμL φ hφ d hι t ht hT α hαc hαs hα0 hαn ψ hψc hψ τ τ' hτ hτ' hcpl I'
+      IsOrbitalIntegralOn ℝ μA t τ ψ I' := DI.main μA μL hμA hμL φ hφ d hι t ht hT α hαc hαs hα0 hαn ψ hψc hψ τ τ' hτ hτ' hcpl I'

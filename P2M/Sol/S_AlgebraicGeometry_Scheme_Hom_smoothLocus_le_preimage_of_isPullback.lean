@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_smoothLocus_le_preimage_of_isPullback
 
 set_option autoImplicit false
@@ -210,7 +216,7 @@ theorem isSmoothAt_comap_algEquiv {R A B : Type*} [CommRing R] [CommRing A] [Com
     (h : Algebra.IsSmoothAt R Q) : Algebra.IsSmoothAt R (Q.comap e.toRingHom) := by
   have H : (Q.comap e.toRingHom).primeCompl.map e.toRingEquiv.toMonoidHom = Q.primeCompl := by
     ext x
-    simp only [Submonoid.mem_map, Ideal.mem_primeCompl_iff, Ideal.mem_comap]
+    simp only [Submonoid.mem_map, Ideal.mem_primeCompl_iff]
     constructor
     · rintro ⟨y, hy, rfl⟩; exact hy
     · intro hx; exact ⟨e.symm x, by simpa using hx, by simp⟩

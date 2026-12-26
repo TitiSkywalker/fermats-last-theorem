@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GaloisRep_ComplexConjugation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_KummerBridge
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_cycloChar_complexConjugation_eq_neg_one
 open ExtCitation
 

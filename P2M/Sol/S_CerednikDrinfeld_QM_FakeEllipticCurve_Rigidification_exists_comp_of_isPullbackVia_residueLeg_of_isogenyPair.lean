@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_levelIff
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_levelIff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_comp_of_isPullbackVia_residueLeg_of_isogenyPair
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd_assoc NeronSpecialFibreInfra.genericFibreRestrict_neronEndExtension NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -69,7 +74,7 @@ theorem act_natCast (h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ) (n : ℕ) (hn : ((n : ℚ
     pushPt (E.act ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩) (E.act_over _) P = nsmulPt E.L t n P := by
   have he : (⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩ : ↥Λ) = n • (⟨1, h1⟩ : ↥Λ) := by
     apply Subtype.ext
-    simp [nsmul_eq_mul, QuaternionAlgebra.coe_natCast]
+    simp [QuaternionAlgebra.coe_natCast]
   rw [he, act_nsmul]
   congr 1
   apply Subtype.ext
@@ -122,17 +127,17 @@ theorem solution
         ρp.d = ρ.d + 1 ∧ ub ≫ ρp.φ = ρ.φ ≫ Fb ∧ ρp.φ' = Vb ≫ ρ.φ' ≫ ub := by
   intro B _ _ ψ E ρ
 
-  have h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ := by simpa using hΛℤ 1
-  have hr : (((r : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by simpa using hΛℤ (r : ℕ)
-  have hrd : (((r ^ ρ.d : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by simpa using hΛℤ (r ^ ρ.d : ℕ)
-  have hrd1 : (((r ^ (ρ.d + 1) : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by simpa using hΛℤ (r ^ (ρ.d + 1) : ℕ)
+  have h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ 1
+  have hr : (((r : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ (r : ℕ)
+  have hrd : (((r ^ ρ.d : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ (r ^ ρ.d : ℕ)
+  have hrd1 : (((r ^ (ρ.d + 1) : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ (r ^ (ρ.d + 1) : ℕ)
   set χ := FakeEllipticCurve.Rigidification.residueLeg π ψ with hχdef
   set Frb := FakeEllipticCurve.Rigidification.residueLeg π σ with hFrbdef
 
   have hχp : FakeEllipticCurve.Rigidification.residueLeg π (ψ.comp σ) = χ.comp Frb := by
     apply Ideal.Quotient.ringHom_ext
     ext x
-    simp [hχdef, hFrbdef, FakeEllipticCurve.Rigidification.residueLeg, Ideal.quotientMap_mk]
+    simp [hχdef, hFrbdef, Ideal.quotientMap_mk]
 
   have hFV : F ≫ V = A₀.act ⟨_, hr⟩ :=
     eq_act_natCast_of_forall A₀ h1 r hr (F ≫ V) (by rw [Category.assoc, hV, hF])

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_ker_mul_ker_eq_bot
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_ker_mul_ker_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_isNilpotent_ker
 
 set_option autoImplicit false
@@ -22,7 +27,7 @@ theorem isEmpty_of_top_eq_bot (X : Scheme.{u}) (h : (⊤ : X.IdealSheafData) = �
   rw [Scheme.IdealSheafData.support_top, Scheme.IdealSheafData.support_bot] at this
   have h' : (Set.univ : Set X) = ∅ := by
     have := congr((($this) : Set X))
-    simpa using this.symm
+    exact this.symm
   exact Set.univ_eq_empty_iff.mp h'
 
 theorem pow_antitone {X : Scheme.{u}} (I : X.IdealSheafData) {m n : ℕ} (h : m ≤ n) : I ^ n ≤ I ^ m := by
@@ -51,7 +56,7 @@ theorem ker_lift_ideal_pow_eq_bot {X₀ X : Scheme.{u}} (i : X₀ ⟶ X) [IsClos
       rw [hfac]
     rw [this]
     ext x
-    simp only [RingHom.mem_ker, Ideal.mem_comap, Scheme.Hom.comp_app, hφ]
+    simp only [RingHom.mem_ker, Scheme.Hom.comp_app, hφ]
     rfl
   rw [Scheme.Hom.ker_apply]
   change RingHom.ker (i'.app (J.subschemeι ⁻¹ᵁ U)).hom ^ n = ⊥
@@ -111,7 +116,7 @@ theorem p_all : ∀ n : ℕ, P.{u} n := by
 theorem isAffine_of_isNilpotent_ker {X₀ X : Scheme.{u}} (i : X₀ ⟶ X)
     [IsClosedImmersion i] [IsAffine X₀] (h : IsNilpotent i.ker) : IsAffine X := by
   obtain ⟨n, hn⟩ := h
-  exact p_all n i inferInstance inferInstance (by simpa using hn)
+  exact p_all n i inferInstance inferInstance (hn)
 
 end ThickAffNilp
 

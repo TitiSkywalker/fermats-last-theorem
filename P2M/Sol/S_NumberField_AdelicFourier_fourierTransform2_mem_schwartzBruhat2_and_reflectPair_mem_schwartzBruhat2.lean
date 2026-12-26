@@ -1,18 +1,20 @@
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_AdelicBox_exists_eq_sum_indicator_pi_image_integralFiniteAdeles
-import Theorems.Thm_NumberField_AdelicBox_map_ringEquiv_mixedSpace_eq_smul_volume_prod
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdelicBox_isLocallyConstant_and_hasCompactSupport_indicator_image_integralFiniteAdeles
-import Theorems.Thm_SchwartzMap_exists_coe_eq_vectorFourierIntegral
-import Theorems.Thm_NumberField_mixedEmbedding_traceForm_mixedSpace_nondegenerate
-import Theorems.Thm_NumberField_AdelicFourier_exists_ne_zero_apply_eq_fourierChar_trace_of_isGlobalAddChar
-import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_mem_schwartzBruhat
-import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_pureTensor_eq
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Theorems.Thm_NumberField_AdelicFourier_continuous_integrable_comp_vecMul_mem_and_bottomRowVec_mem_schwartzBruhat_of_mem_schwartzBruhat2
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_NumberField_AdelicBox_exists_eq_sum_indicator_pi_image_integralFiniteAdeles
+public import Theorems.Thm_NumberField_AdelicBox_map_ringEquiv_mixedSpace_eq_smul_volume_prod
+public import Theorems.Thm_NumberField_AdelicBox_isLocallyConstant_and_hasCompactSupport_indicator_image_integralFiniteAdeles
+public import Theorems.Thm_SchwartzMap_exists_coe_eq_vectorFourierIntegral
+public import Theorems.Thm_NumberField_mixedEmbedding_traceForm_mixedSpace_nondegenerate
+public import Theorems.Thm_NumberField_AdelicFourier_exists_ne_zero_apply_eq_fourierChar_trace_of_isGlobalAddChar
+public import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_mem_schwartzBruhat
+public import Theorems.Thm_NumberField_AdelicFourier_continuous_integrable_comp_vecMul_mem_and_bottomRowVec_mem_schwartzBruhat_of_mem_schwartzBruhat2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_fourierTransform2_mem_schwartzBruhat2_and_reflectPair_mem_schwartzBruhat2
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -156,7 +158,7 @@ def B2 : LinearMap.BilinForm ℝ (Fin 2 → mixedEmbedding.mixedSpace F) :=
 
 theorem B2_apply (v w : Fin 2 → mixedEmbedding.mixedSpace F) :
     B2 F v w = ∑ i : Fin 2, Algebra.trace ℝ (mixedEmbedding.mixedSpace F) (v i * w i) := by
-  simp [B2, Algebra.traceForm_apply]
+  simp [B2]
 
 theorem B2_nondegenerate : (B2 F).Nondegenerate := by
   have hT := mixedEmbedding.traceForm_mixedSpace_nondegenerate F
@@ -286,7 +288,7 @@ theorem fourierTransform2_boxTensor_eq
     congr 1
     funext v
     rw [pairChar_neg_mul_eq hψ_inf v w]
-    simp only [hG, hH]
+    simp only [hH]
     ring
   rw [hint]
 
@@ -425,7 +427,7 @@ theorem finite_transform_regular
       (ψ.compAddMonoidHom ((AddMonoidHom.inl _ _).comp e.symm.toAddMonoidHom))
       MeasureTheory.volume (g₁ : mixedEmbedding.mixedSpace F → ℂ) 0 = ((∫ x, b x : ℝ) : ℂ) := by
     rw [fourierIntegral_def]
-    simp only [mul_zero, neg_zero, AddChar.map_zero_eq_one, one_mul, hg₁]
+    simp only [mul_zero, neg_zero, AddChar.map_zero_eq_one, one_mul]
     exact integral_ofReal
   have hpos : (0 : ℝ) < ∫ x, b x := b.integral_pos
   have hC : ((μ (adelicBox F)).toReal /
@@ -546,7 +548,7 @@ theorem fourierTransform2_sum (hψc : Continuous ψ) (hψu : ∀ x, ‖ψ x‖ =
     fourierTransform2 ψ μ (∑ i ∈ s, c i • Φ i) = ∑ i ∈ s, c i • fourierTransform2 ψ μ (Φ i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using fourierTransform2_zero μ (ψ := ψ)
+  | empty => exact fourierTransform2_zero μ (ψ := ψ)
   | insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
     have hint : Integrable (∑ i ∈ s, c i • Φ i) (pairHaar μ) :=
@@ -572,7 +574,7 @@ theorem pureTensor_transform_mem (hψ : IsGlobalAddChar F ψ)
       = ∑ k ∈ s, c k • box k := by
     funext x
     rw [hh]
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, coset, hbox]
+    simp only [Finset.sum_apply, Pi.smul_apply, Finset.mul_sum, coset, hbox]
     refine Finset.sum_congr rfl fun k _ => ?_
     ring
   have hmem : ∀ k, box k ∈ schwartzBruhat2 F := fun k => by
@@ -692,7 +694,7 @@ theorem vecMul_wInv (x : Fin 2 → AdeleRing (𝓞 F) F) :
     Matrix.vecMul x ((wInv : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F))
       = ![x 1, -x 0] := by
   funext i
-  fin_cases i <;> simp [wInv, Matrix.vecMul, dotProduct, Fin.sum_univ_two]
+  fin_cases i <;> simp [wInv, Matrix.vecMul, dotProduct]
 
 theorem reflectPair_eq_comp [MeasurableSpace (AdeleRing (𝓞 F) F)] (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ)
     (μ : Measure (AdeleRing (𝓞 F) F)) (Φ : (Fin 2 → AdeleRing (𝓞 F) F) → ℂ) :

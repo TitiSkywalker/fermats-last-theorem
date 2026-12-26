@@ -1,10 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Theorems.Thm_AutomorphicForm_GL2Real_tendsto_ellipticTransform_div_two_mul_sin_nhdsWithin_Ioi_zero
-import Theorems.Thm_AutomorphicForm_GL2Real_tendsto_sin_mul_integral_fderiv_entrySlice_one_div_nhdsWithin_Ioi_zero
-import Theorems.Thm_AutomorphicForm_GL2Real_tendsto_sin_mul_integral_fderiv_entrySlice_sub_div_nhdsWithin_Ioi_zero
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Theorems.Thm_AutomorphicForm_GL2Real_tendsto_ellipticTransform_div_two_mul_sin_nhdsWithin_Ioi_zero
+public import Theorems.Thm_AutomorphicForm_GL2Real_tendsto_sin_mul_integral_fderiv_entrySlice_one_div_nhdsWithin_Ioi_zero
+public import Theorems.Thm_AutomorphicForm_GL2Real_tendsto_sin_mul_integral_fderiv_entrySlice_sub_div_nhdsWithin_Ioi_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_eq_neg_eight_mul_pi_of_forall_tendsto_ellipticTransform_entrySlice
 
 set_option autoImplicit false
@@ -73,7 +77,7 @@ theorem conj_ellipticElt_eq (f : GL (Fin 2) ℝ → ℂ) (r θ x y : ℝ) (hr : 
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [upperHalfPlaneElt, ellipticElt, Mm, Matrix.mul_apply, Fin.sum_univ_two,
-        Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Real.sin_neg, Real.cos_neg] <;> field_simp <;> ring
+        Real.sin_neg, Real.cos_neg] <;> field_simp <;> ring
 
 def Ψ (s : ℝ) (q : ℝ × ℝ) : ℝ × ℝ := (s / q.1, q.2 / q.1)
 
@@ -139,8 +143,7 @@ theorem continuous_chartP (r θ : ℝ) (hr : 0 < r) :
     fin_cases i <;> fin_cases j <;>
       simp [Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Mp] <;>
       fun_prop (disch := exact hne)
-  · simp only [Matrix.coe_units_inv, Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Matrix.inv_def, hdet,
-      Ring.inverse_eq_inv']
+  · simp only [Matrix.coe_units_inv, Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Matrix.inv_def, hdet]
     refine Continuous.fun_const_smul (continuous_matrix fun i j => ?_) _
     fin_cases i <;> fin_cases j <;>
       simp [Mp, Matrix.adjugate_fin_two_of] <;>
@@ -162,7 +165,7 @@ theorem continuous_chartM (r θ : ℝ) (hr : 0 < r) :
       Ring.inverse_eq_inv']
     refine Continuous.fun_const_smul (continuous_matrix fun i j => ?_) _
     fin_cases i <;> fin_cases j <;>
-      simp [Mm, Matrix.adjugate_fin_two_of] <;>
+      simp [Mm] <;>
       fun_prop (disch := exact hne)
 
 theorem continuousOn_G (f : GL (Fin 2) ℝ → ℂ) (hf : Continuous f) (r θ : ℝ) (hr : 0 < r) :
@@ -1352,7 +1355,7 @@ theorem integral_u_deriv_eq_zero (hψ : TestFn ψ) (r θ : ℝ) (hr : 0 < r) (hs
         exact_mod_cast (inv_pos.2 this).ne'
       have : F' = fun t => ((((Real.sin θ ^ 2 + v ^ 2)⁻¹ : ℝ) : ℂ))⁻¹ * Kint ψ r θ (t, v) := by
         funext t
-        simp only [hF', Kint]
+        simp only [Kint]
         rw [← mul_assoc, inv_mul_cancel₀ hw, one_mul]
       rw [this]
       exact (continuousAt_const.mul hA)

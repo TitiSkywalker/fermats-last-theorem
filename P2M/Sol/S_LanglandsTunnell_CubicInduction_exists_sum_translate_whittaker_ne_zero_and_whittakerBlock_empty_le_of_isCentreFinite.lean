@@ -1,27 +1,29 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicFourier
-import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_whittaker3_mul_iotaGL_zpow_eq_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
-import Theorems.Thm_NumberField_AdelicFourier_integrable_of_mem_schwartzBruhat
-import Theorems.Thm_NumberField_AdelicFourier_isLocallyConstant_and_hasCompactSupport_prod_mul_ite_forall_mem_adicCompletionIntegers
-import Theorems.Thm_LanglandsTunnell_CubicInduction_lintegral_box_norm_sq_radicalP21_eq_tsum_norm_sq_radicalCoefficient
-import Theorems.Thm_LanglandsTunnell_CubicInduction_radicalCoefficient_eq_radicalCoefficient_psi_neg_iotaGL_globalPoints_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_lintegral_box_norm_sq_radicalCoefficient_eq_tsum_norm_sq_whittaker3_diag
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_Idele_exists_lintegral_prod_norm_sPartMeasure_empty_eq_mul_prod_lintegral
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_setLIntegral_zerothShell_eq_mul_lintegral_torus
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_contDiff_hasCompactSupport_eq_integral_archRealLift3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_one_half_lt_forall_rayOrder_whittaker3_of_isCentreFinite_of_isRightInvariant
-import Theorems.Thm_LanglandsTunnell_CubicInduction_norm_whittaker3_sum_translate_diag_le_of_forall_rayOrder
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_whittaker3_mul_iotaGL_zpow_eq_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
+public import Theorems.Thm_NumberField_AdelicFourier_integrable_of_mem_schwartzBruhat
+public import Theorems.Thm_NumberField_AdelicFourier_isLocallyConstant_and_hasCompactSupport_prod_mul_ite_forall_mem_adicCompletionIntegers
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_lintegral_box_norm_sq_radicalP21_eq_tsum_norm_sq_radicalCoefficient
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_radicalCoefficient_eq_radicalCoefficient_psi_neg_iotaGL_globalPoints_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_lintegral_box_norm_sq_radicalCoefficient_eq_tsum_norm_sq_whittaker3_diag
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_Idele_exists_lintegral_prod_norm_sPartMeasure_empty_eq_mul_prod_lintegral
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_setLIntegral_zerothShell_eq_mul_lintegral_torus
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_contDiff_hasCompactSupport_eq_integral_archRealLift3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_one_half_lt_forall_rayOrder_whittaker3_of_isCentreFinite_of_isRightInvariant
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_norm_whittaker3_sum_translate_diag_le_of_forall_rayOrder
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_sum_translate_whittaker_ne_zero_and_whittakerBlock_empty_le_of_isCentreFinite
@@ -31,6 +33,7 @@ attribute [-simp] IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleT
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -851,7 +854,7 @@ private theorem abs_pow_mul_exp_neg_sq_half_le (m : ℕ) (x : ℝ) :
   have h3 : Real.exp |x| * Real.exp (-(x ^ 2 / 2)) ≤ Real.exp (1 / 2) := by
     rw [← Real.exp_add]
     apply Real.exp_le_exp.mpr
-    nlinarith [sq_nonneg (|x| - 1), sq_abs x]
+    linarith [sq_nonneg (|x| - 1), sq_abs x]
   calc |x| ^ m * Real.exp (-(x ^ 2 / 2))
       ≤ (Nat.factorial m : ℝ) * Real.exp |x| * Real.exp (-(x ^ 2 / 2)) := by
         gcongr
@@ -1291,7 +1294,7 @@ private theorem zfin_C3_sum {G : Type*} [Monoid G]
       ∑ l ∈ s, c l • zfin_D L i j (zfin_D L j k (zfin_D L k i (φ l))) := fun i j k => by
     rw [zfin_D_sum L s c hφ, zfin_D_sum L s c fun l hl => zfin_S_D L hmul (hφ l hl) k i,
       zfin_D_sum L s c fun l hl => zfin_S_D L hmul (zfin_S_D L hmul (hφ l hl) k i) j k]
-  simp only [h1, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+  simp only [h1, Finset.sum_apply, Pi.smul_apply, Finset.mul_sum]
   symm
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -1662,7 +1665,7 @@ private theorem archRealMat3_rootMat01 (r : ℝ) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [archRealMat3_eq, AutomorphicForm.archMatrixInclN, rootMat, archAdele,
-      LanglandsTunnell.CubicInduction.upperUnipotent3, Matrix.one_apply] <;> rfl
+      Matrix.one_apply] <;> rfl
 
 private theorem archRealMat3_rootMat12 (r : ℝ) :
     WhittakerBlock.archRealMat3 (rootMat 1 2 r) =
@@ -1671,7 +1674,7 @@ private theorem archRealMat3_rootMat12 (r : ℝ) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [archRealMat3_eq, AutomorphicForm.archMatrixInclN, rootMat, archAdele,
-      LanglandsTunnell.CubicInduction.upperUnipotent3, Matrix.one_apply] <;> rfl
+      Matrix.one_apply] <;> rfl
 
 private theorem archRealLift3_rootMat01 (r : ℝ) :
     WhittakerBlock.archRealLift3 (rootMat 0 1 r) =
@@ -2321,7 +2324,7 @@ private theorem chamber_algebra (a0 a1 a2 : ℝ) (h0 : 0 < a0) (h1 : 0 < a1) (h2
     have h2i : 0 < a2⁻¹ := inv_pos.2 h2
     have hle : a2 * a2⁻¹ ≤ a0 * a2⁻¹ := mul_le_mul_of_nonneg_right h20 h2i.le
     rw [div_mul_eq_mul_div, le_div_iff₀ h2]
-    nlinarith [hi, hle]
+    linarith [hi, hle]
   have hsplit : a0 / a2 = a0 / a1 * (a1 / a2) := by
     field_simp
   have hB : (a0 + a2⁻¹) ^ N ≤ (a0 / a1) ^ N * (a1 / a2) ^ N * (2 ^ (N - 1) * (a2 ^ N + a2⁻¹ ^ N)) := by
@@ -2573,7 +2576,7 @@ private theorem gaugeMatrixSize_mul_le {L : Type*} [NormedField L] (k₁ k₂ : 
   have n₂ := gaugeEntrySum_nonneg (k₂ : Matrix (Fin 3) (Fin 3) L)
   have n₃ := gaugeEntrySum_nonneg ((k₁⁻¹ : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L)
   have n₄ := gaugeEntrySum_nonneg ((k₂⁻¹ : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L)
-  nlinarith [mul_nonneg n₁ n₄, mul_nonneg n₃ n₂]
+  linarith [mul_nonneg n₁ n₄, mul_nonneg n₃ n₂]
 
 private theorem gaugeMatrixSize_le_of_forall_le {L : Type*} [NormedField L] (k : GL (Fin 3) L) {C C' : ℝ}
     (hC : ∀ i j, ‖(k : Matrix (Fin 3) (Fin 3) L) i j‖ ≤ C)
@@ -2612,7 +2615,7 @@ private theorem gaugeArch_mul_le (g h : AdelicGL 3 (𝓞 ℚ) ℚ) :
       (LanglandsTunnell.CubicInduction.archPlaceComponent3 ℚ w' h))
       (fun _ _ => LanglandsTunnell.CubicInduction.matrixSize_nonneg _) (Finset.mem_univ w)
   rw [← Finset.sum_mul] at h1
-  nlinarith [mul_nonneg hA hB]
+  linarith [mul_nonneg hA hB]
 
 private theorem gaugeSupSize_mul_le {L : Type*} [NormedField L] [IsUltrametricDist L] (m k : GL (Fin 3) L)
     (hm : ∀ i j, ‖(m : Matrix (Fin 3) (Fin 3) L) i j‖₊ ≤ 1)
@@ -2908,7 +2911,7 @@ private theorem exists_gauge3_box_torusPoint_le (k : AdelicGL 3 (𝓞 ℚ) ℚ)
       have h1 : a 2 * (a 2)⁻¹ = 1 := mul_inv_cancel₀ (ha 2)
       have h4 : a 2 ^ 2 * (a 2)⁻¹ = a 2 := by
         rw [sq, _root_.mul_assoc, h1, _root_.mul_one]
-      nlinarith [mul_nonneg (sq_nonneg (a 2 - 1)) (inv_pos.mpr (hpos 2)).le, h1, h4]
+      linarith [mul_nonneg (sq_nonneg (a 2 - 1)) (inv_pos.mpr (hpos 2)).le, h1, h4]
     linarith
   have hS : 0 ≤ a 0 + (a 2)⁻¹ := by linarith
   have hfin : LanglandsTunnell.CubicInduction.finGauge3 ℚ
@@ -3157,7 +3160,7 @@ private theorem exists_kernel_hasDerivAt {E : Type*} [NormedAddCommGroup E] [Nor
     simp [hG, this]
   ·
     have hmain := hasDerivAt_integral_mul_kernel μ hU hF hKc hKU (by norm_num : (0 : ℝ) < 1 / 2) β β'
-      (hβc.mono (by simpa using hhalfD)) (hβ'c.mono (by simpa using hhalfD))
+      (hβc.mono (hhalfD)) (hβ'c.mono (hhalfD))
       (fun s hs e => hd s (hhalf s hs) e) hsupp hsupp'
     refine hmain.congr_of_eventuallyEq ?_
     filter_upwards [hIopen.mem_nhds h0I] with s hs
@@ -4848,7 +4851,7 @@ private theorem exists_gauge3_box_torusPoint_le_of_isCompact (K : Set (AdelicGL 
       have h1 : a 2 * (a 2)⁻¹ = 1 := mul_inv_cancel₀ (ha 2)
       have h4 : a 2 ^ 2 * (a 2)⁻¹ = a 2 := by
         rw [sq, _root_.mul_assoc, h1, _root_.mul_one]
-      nlinarith [mul_nonneg (sq_nonneg (a 2 - 1)) (inv_pos.mpr (hpos 2)).le, h1, h4]
+      linarith [mul_nonneg (sq_nonneg (a 2 - 1)) (inv_pos.mpr (hpos 2)).le, h1, h4]
     linarith
   have hS : 0 ≤ a 0 + (a 2)⁻¹ := by linarith
   have hfin : LanglandsTunnell.CubicInduction.finGauge3 ℚ
@@ -5856,13 +5859,12 @@ private theorem whittaker3_archDeriv_eq_archDeriv_whittaker3_of_isArchSmooth3 (�
         NumberField.StandardAddChar.psiQ φ (g * WhittakerBlock.archRealLift3 e')) ∘ fun s : ℝ =>
           Matrix.of.symm (1 : Matrix (Fin 3) (Fin 3) ℝ) +
             s • (Pi.single i (Pi.single j (1 : ℝ)) : Fin 3 → Fin 3 → ℝ) from rfl, hcomp.deriv]
-  simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply, entryFunctional_apply, smul_eq_mul]
+  simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply, entryFunctional_apply]
   have hinv : (Matrix.of (Matrix.of.symm (1 : Matrix (Fin 3) (Fin 3) ℝ)))⁻¹ = 1 := by
     rw [Equiv.apply_symm_apply, inv_one]
   have hone : WhittakerBlock.archRealLift3 (Matrix.of.symm (1 : Matrix (Fin 3) (Fin 3) ℝ)) = 1 :=
     archRealLift3_one_array
-  simp only [hinv, hone, mul_one, Matrix.one_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ,
-    if_true]
+  simp only [hinv, hone, mul_one, Matrix.one_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ]
   fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_three, Pi.single_apply]
 
 private theorem isArchSmooth3_foldr_archDeriv (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hsa : WhittakerBlock.IsArchSmooth3 φ)

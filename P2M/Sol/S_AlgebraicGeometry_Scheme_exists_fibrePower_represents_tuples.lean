@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_fibrePower_represents_tuples
 
 set_option autoImplicit false
@@ -128,6 +134,6 @@ theorem solution
                 rw [IsOpenImmersion.isoOfRangeEq_inv_fac]
             _ = (IsOpenImmersion.isoOfRangeEq j _ hrange).inv ≫
                   pullback.fst (V.ι ≫ πP) ((U (Fin.last n)).ι ≫ πY) ≫ (V.ι ≫ πP) := by
-                simp only [j, pullback.map, pullback.lift_fst_assoc, Category.assoc]
+                simp only [j, pullback.lift_fst_assoc, Category.assoc]
         rw [hfac]
         infer_instance

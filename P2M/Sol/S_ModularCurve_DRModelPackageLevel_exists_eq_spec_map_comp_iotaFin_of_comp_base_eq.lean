@@ -1,17 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_ValuationSubring_ReduceAt
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_PlaceSpecialization
-import Definitions.Def_ModularCurve_GlueData
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_ModularCurve_CharPReduction
-import Theorems.Thm_ModularCurve_IgusaScheme_exists_eq_spec_map_comp_iotaFin_or_iotaInf_of_mem_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_ModularCurve_PlaceSpecialization
+public import Definitions.Def_ModularCurve_GlueData
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Theorems.Thm_ModularCurve_IgusaScheme_exists_eq_spec_map_comp_iotaFin_or_iotaInf_of_mem_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_exists_eq_spec_map_comp_iotaFin_of_comp_base_eq
 
 set_option autoImplicit false
@@ -254,7 +256,7 @@ theorem exists_eq_spec_map_comp_ιFin_of_crossing (𝔓 : DRModelPackageLevel N�
     have e4 : uκ ≫ fibreMap0 𝔓.π toκ ≫ pullback.fst _ _ = Spec.map (CommRingCat.ofHom β) ≫ ιInf N₀ p := by
       rw [show fibreMap0 𝔓.π toκ ≫ pullback.fst _ _ = pullback.fst _ _ ≫ 𝔓.π.1 from pullback.lift_fst _ _ _,
         reassoc_of% h₁, hf, Category.assoc, 𝔓.pi_chartInf]
-      simp only [hβ, CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, AlgHom.toRingHom_eq_coe]
+      simp only [hβ, CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
     rw [e1, ← e3]
     show (fibreMap0 𝔓.π toκ ≫ pullback.fst _ _).base ((𝔓.comp κ toκ 0).base P) = _
     rw [e2]

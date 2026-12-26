@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_polynomial_mul_aeval_eq_aeval_of_coeffMap
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -114,7 +120,7 @@ theorem exists_polynomial_mul_aeval_eq_aeval (t r : LaurentSeries K₀) (ht : Tr
     have hlead : Q.coeff Q.natDegree ≠ 0 := by
       rw [coeff_natDegree]; exact leadingCoeff_ne_zero.mpr hQ0
     have := congrFun h0 (Sum.inl ⟨Q.natDegree, by omega⟩)
-    simp only [c, Sum.elim_inl, Pi.zero_apply] at this
+    simp only [c, Sum.elim_inl] at this
     exact hlead this
   obtain ⟨d, hd0, hd⟩ := exists_rel_of_rel_coeffMap ι v c hc hc0
   let Qb : Polynomial K₀ := ∑ i : Fin (n + 1), monomial (i : ℕ) (d (Sum.inl i))

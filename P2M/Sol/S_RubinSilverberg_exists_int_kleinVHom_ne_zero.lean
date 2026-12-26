@@ -1,7 +1,12 @@
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Data.Fintype.Pigeonhole
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import P2M.Util
+module
+public import Mathlib.Algebra.Polynomial.Roots
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RubinSilverberg_exists_int_kleinVHom_ne_zero
 
 open Polynomial RubinSilverberg
@@ -12,7 +17,7 @@ variable {K : Type*} [Field K] [CharZero K]
 
 theorem map_kleinVHom {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (n d : R) :
     f (kleinVHom n d) = kleinVHom (f n) (f d) := by
-  simp [kleinVHom, map_sub, map_add, map_mul, map_pow, map_ofNat]
+  simp [kleinVHom, map_add, map_mul, map_pow, map_ofNat]
 
 theorem kleinVHom_smul_row {R : Type*} [CommRing R] (c n d : R) : kleinVHom (c * n) (c * d) = c ^ 12 * kleinVHom n d := by
   unfold kleinVHom; ring

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_finitePart_schemeKer_of_henselianLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_finitePart_schemeKer_of_henselianLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_iso_of_isClosedImmersion_of_isFinite_of_subgroup
 attribute [-simp] NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
@@ -169,9 +174,9 @@ theorem exists_algHom_of_over {H T : Type u} [CommRing H] [Algebra k H] [CommRin
     rw [Spec.map_comp, hψ, hy]
   refine ⟨{ toRingHom := ψ.hom, commutes' := fun c => ?_ }, ?_⟩
   · have := congrArg (fun g => (CommRingCat.Hom.hom g) c) hcomp
-    simpa using this
+    exact this
   · change Spec.map (CommRingCat.ofHom ψ.hom) = y
-    simpa using hψ
+    exact hψ
 
 theorem main {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of k)}
     (L : RelativeGroupLaw k f)
@@ -216,7 +221,7 @@ theorem main {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of k)}
   haveI : IsIso j := by
     apply isIso_of_isOpenImmersion_of_opensRange_eq_top
     ext x
-    simp only [Scheme.Hom.opensRange, TopologicalSpace.Opens.coe_mk, Set.mem_range, TopologicalSpace.Opens.coe_top,
+    simp only [TopologicalSpace.Opens.coe_mk, Set.mem_range, TopologicalSpace.Opens.coe_top,
       Set.mem_univ, iff_true]
     exact hjsurj x
   haveI hfst : IsIso (pullback.fst (LC.schemeNsmul 0) (LC.one (𝟙 (Spec (CommRingCat.of k)))).1) :=
@@ -261,7 +266,7 @@ theorem main {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of k)}
       apply Subtype.ext
       show ((e T (WithConv.toConv φ)).val).1 ≫ ι = P.1
       rw [hpts T, ← hP₀]
-      simp only [hφ, y, Category.assoc, IsIso.inv_hom_id_assoc, IsIso.inv_hom_id, Category.comp_id]
+      simp only [hφ, y, Category.assoc, IsIso.inv_hom_id_assoc, Category.comp_id]
   ·
     intro T _ _ φ ψ
     show toA ι (e T (φ * ψ)).val = L.mul _ (toA ι (e T φ).val) (toA ι (e T ψ).val)

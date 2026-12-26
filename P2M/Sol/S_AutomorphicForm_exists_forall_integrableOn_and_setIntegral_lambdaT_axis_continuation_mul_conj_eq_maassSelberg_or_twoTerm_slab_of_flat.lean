@@ -1,22 +1,22 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_AutomorphicForm_exists_forall_setIntegral_lambdaT_axis_continuation_mul_conj_eq_maassSelberg_and_eq_twoTerm_slab_of_ne
-import Theorems.Thm_AutomorphicForm_integral_axis_continuation_weylIntertwiningIntegral_mul_conj_eq_integral_mul_conj_of_isUnitaryChar
-import Theorems.Thm_AutomorphicForm_memLp_two_lambdaT_and_tendsto_eLpNorm_lambdaT_sub_restrict_canonicalTruncationDomain_of_axis_continuation_family
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_AutomorphicForm_exists_forall_setIntegral_lambdaT_axis_continuation_mul_conj_eq_maassSelberg_and_eq_twoTerm_slab_of_ne
+public import Theorems.Thm_AutomorphicForm_integral_axis_continuation_weylIntertwiningIntegral_mul_conj_eq_integral_mul_conj_of_isUnitaryChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_integrableOn_and_setIntegral_lambdaT_axis_continuation_mul_conj_eq_maassSelberg_or_twoTerm_slab_of_flat
 attribute [-instance] FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions
 attribute [-instance] instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
@@ -46,7 +46,7 @@ theorem continuous_integral_of_continuous {Y : Type*} [TopologicalSpace Y] [Comp
     Continuous fun x => ∫ y, f x y ∂μ := by
   have hf' : Continuous f.uncurry := hf
   have := continuous_parametric_integral_of_continuous (μ := μ) hf' (isCompact_univ (X := Y))
-  simpa [MeasureTheory.setIntegral_univ] using this
+  simpa using this
 
 end UnitAux
 end
@@ -432,7 +432,7 @@ theorem solution
     congr 1; funext k
     rw [hψflat ((b : ℂ) * Complex.I) k, hψflat ((t : ℂ) * Complex.I) k]
 
-  have hP2t : P2 t = P1 t := by simp only [hP2, hP1, hvC]; exact hU
+  have hP2t : P2 t = P1 t := by simp only [hP1, hvC]; exact hU
 
   have hP2d : HasDerivAt P2 (-Complex.I * Q) t := by
     set a : ↥(adelicMaximalCompact F) → ℂ := fun k => vC⁻¹ * Nφ ((t : ℂ) * Complex.I) (k : AdelicGL2 (𝓞 F) F) * conj vC⁻¹ with ha
@@ -442,10 +442,10 @@ theorem solution
       (hNψjc.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).continuousOn
         (fun p hp => ⟨hp.1, Set.mem_univ _⟩)) t (hOψax (by simp))
     have hfun : P2 = fun b : ℝ => ∫ k, a k * conj (Nψ ((b : ℂ) * Complex.I) (k : AdelicGL2 (𝓞 F) F)) ∂(AutomorphicForm.maximalCompactHaar F) := by
-      funext b; simp only [hP2, ha]; congr 1; funext k; rw [map_mul]; ring
+      funext b; simp only [hP2]; congr 1; funext k; rw [map_mul]; ring
     have hval : (∫ k, a k * conj (deriv (fun s => Nψ s (k : AdelicGL2 (𝓞 F) F)) ((t : ℂ) * Complex.I) * Complex.I)
         ∂(AutomorphicForm.maximalCompactHaar F)) = -Complex.I * Q := by
-      simp only [hQ, ha]
+      simp only [hQ]
       rw [← integral_const_mul]
       congr 1; funext k; rw [map_mul, map_mul, Complex.conj_I]; ring
     rw [hfun, ← hval]
@@ -480,7 +480,7 @@ theorem solution
       intro b
       have hi : ∀ b' : ℝ, Integrable (fun x => Lφ x * conj (Lψ b' x)) μΦ := fun b' => hmemφ.integrable_mul (hmemψc b')
       have hsub : Ib b - Ib t = ∫ x, Lφ x * conj ((Lψ b - Lψ t) x) ∂μΦ := by
-        simp only [hIb, hμΦ]
+        simp only [hIb]
         rw [← integral_sub (hi b) (hi t)]
         congr 1; funext x; simp only [Pi.sub_apply, map_sub]; ring
       rw [hsub]
@@ -525,13 +525,13 @@ theorem solution
         Oφ Eφ Nφ ⟨hOφ, hOφc, hOφax, hOφhalf, hEφa, hNφa, hEφjc, hNφjc, hEφE, hNφN⟩
         Oψ Eψ Nψ ⟨hOψ, hOψc, hOψax, hOψhalf, hEψa, hNψa, hEψjc, hNψjc, hEψE, hNψN⟩ t b hb R hR).1 hμν hbb).2
       rw [hsum, hdiff] at h
-      simp only [hIb, hLφ, hLψ, hP1, hP2, hP3, hP4, hvC]
+      simp only [hIb, hLφ, hLψ, hP1, hP2, hP3, hP4]
       exact h
 
     set N : ℝ → ℂ := fun b => P1 t * Complex.exp ((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I)) -
       P2 b * Complex.exp (-((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I))) with hN
     have hN0 : N t = 0 := by
-      simp only [hN, sub_self, Complex.ofReal_zero, zero_mul, mul_zero, neg_zero, Complex.exp_zero, mul_one, hP2t]
+      simp only [hN, sub_self, Complex.ofReal_zero, zero_mul, mul_zero, neg_zero, mul_one, hP2t]
     have hlin : HasDerivAt (fun b : ℝ => (((t - b : ℝ) : ℂ) * Complex.I)) (-Complex.I) t := by
       have h1 : HasDerivAt (fun b : ℝ => ((t - b : ℝ) : ℂ)) (-1) t := by
         have := ((hasDerivAt_const t t).sub (hasDerivAt_id t)).ofReal_comp
@@ -539,7 +539,7 @@ theorem solution
       simpa using h1.mul_const Complex.I
     have hexp1 : HasDerivAt (fun b : ℝ => Complex.exp ((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I))) (-(R : ℂ) * Complex.I) t := by
       have := (hlin.const_mul (R : ℂ)).cexp
-      simp only [sub_self, Complex.ofReal_zero, zero_mul, mul_zero, Complex.exp_zero, one_mul] at this
+      simp only [sub_self, Complex.ofReal_zero, zero_mul, mul_zero, Complex.exp_zero] at this
       convert this using 1 <;> first | with_reducible_and_instances rfl | rfl | ring
     have hexp2 : HasDerivAt (fun b : ℝ => Complex.exp (-((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I)))) ((R : ℂ) * Complex.I) t := by
       have hlin2 : HasDerivAt (fun b : ℝ => -((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I))) ((R : ℂ) * Complex.I) t := by
@@ -609,7 +609,7 @@ theorem solution
       field_simp
       ring_nf
       all_goals (simp only [Complex.I_sq]; ring_nf)
-    simp only [hIb, hLφ, hLψ, hP1, hP3, hP4, hQ, hvC] at hfinal
+    simp only [hIb, hLφ, hLψ, hP1, hP3, hP4, hQ] at hfinal
     exact hfinal
   ·
     have hMSb : ∀ b : ℝ, t ≠ b →
@@ -621,7 +621,7 @@ theorem solution
         Oφ Eφ Nφ ⟨hOφ, hOφc, hOφax, hOφhalf, hEφa, hNφa, hEφjc, hNφjc, hEφE, hNφN⟩
         Oψ Eψ Nψ ⟨hOψ, hOψc, hOψax, hOψhalf, hEψa, hNψa, hEψjc, hNψjc, hEψE, hNψN⟩ t b hb R hR).2 hoff).2
       rw [hsum] at h
-      simp only [hIb, hLφ, hLψ, hP1, hP2, hvC]
+      simp only [hIb, hLφ, hLψ, hP1, hvC]
       exact h
     set N : ℝ → ℂ := fun b => P1 t * Complex.exp ((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I)) -
       P2 b * Complex.exp (-((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I))) with hN
@@ -634,7 +634,7 @@ theorem solution
       simpa using h1.mul_const Complex.I
     have hexp1 : HasDerivAt (fun b : ℝ => Complex.exp ((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I))) (-(R : ℂ) * Complex.I) t := by
       have := (hlin.const_mul (R : ℂ)).cexp
-      simp only [sub_self, Complex.ofReal_zero, zero_mul, mul_zero, Complex.exp_zero, one_mul] at this
+      simp only [sub_self, Complex.ofReal_zero, zero_mul, mul_zero, Complex.exp_zero] at this
       convert this using 1 <;> first | with_reducible_and_instances rfl | rfl | ring
     have hexp2 : HasDerivAt (fun b : ℝ => Complex.exp (-((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I)))) ((R : ℂ) * Complex.I) t := by
       have hlin2 : HasDerivAt (fun b : ℝ => -((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I))) ((R : ℂ) * Complex.I) t := by
@@ -673,5 +673,5 @@ theorem solution
       field_simp
       ring_nf
       all_goals (simp only [Complex.I_sq]; ring_nf)
-    simp only [hIb, hLφ, hLψ, hP1, hQ, hvC] at hfinal
+    simp only [hIb, hLφ, hLψ, hP1, hvC] at hfinal
     exact hfinal

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import P2M.Util
-import P2M.Sol.S_ModularCurve_TwoChart_exists_eq_spec_map_comp_iotaFin_of_apply_closedPoint_mem_range
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_TwoChart_exists_eq_spec_map_comp_iotaFin_of_apply_closedPoint_mem_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

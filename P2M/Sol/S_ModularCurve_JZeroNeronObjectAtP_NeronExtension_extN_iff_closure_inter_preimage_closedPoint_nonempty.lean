@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_NeronExtension
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_section_comp_eq_of_exists_mem_closure_range
-import Theorems.Thm_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_henselianLocalRing_comap_fixedField_inertiaSubgroupIn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_NeronExtension
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_section_comp_eq_of_exists_mem_closure_range
+public import Theorems.Thm_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_henselianLocalRing_comap_fixedField_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_NeronExtension_extN_iff_closure_inter_preimage_closedPoint_nonempty
 
 set_option autoImplicit false
@@ -322,7 +327,7 @@ theorem valuationSubring_eq_integralClosure_of_henselian
       · obtain ⟨d, hd⟩ := hcu.exists_right_inv
         have h2 : y⁻¹ * (d : F) = 1 := by
           have h3 := congrArg (fun z : integralClosure O F => (z : F)) hd
-          simp only [Subalgebra.coe_mul, hcF, Subalgebra.coe_one] at h3
+          simp only [Subalgebra.coe_mul, hcF] at h3
           exact h3
         have : (d : F) = y := by
           calc (d : F) = y * (y⁻¹ * d) := by rw [← mul_assoc, mul_inv_cancel₀ hy0, one_mul]

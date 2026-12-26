@@ -1,48 +1,18 @@
-import Definitions.Def_GaloisRep_Adic
-import Theorems.Thm_Representation_isAbsolutelyIrreducible_iff_isIrreducible_and_surjective_algebraMap_end
-import Theorems.Thm_Representation_span_range_eq_top_of_isAbsolutelyIrreducible
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.FieldTheory.KrullTopology
-import Mathlib.RingTheory.Polynomial.Dickson
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Tactic.Module
-import Mathlib.RepresentationTheory.Basic
-import Theorems.Thm_ValuationSubring_exists_algEquiv_conj_mul_pow_inv_wild_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_self_of_wild
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Mathlib.GroupTheory.PGroup
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Data.Fintype.Units
-import Theorems.Thm_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
-import Theorems.Thm_AlgebraicClosure_monoidHom_eq_one_of_inertiaSubgroupIn_le_ker
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Finiteness.Quotient
-import Mathlib.RingTheory.Finiteness.Cardinality
-import Mathlib.RingTheory.Ideal.Over
-import Mathlib.RepresentationTheory.Irreducible
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.LinearAlgebra.Eigenspace.Charpoly
-import Mathlib.FieldTheory.SplittingField.Construction
-import Mathlib.Algebra.Polynomial.SpecificDegree
-import Mathlib.FieldTheory.Perfect
-import Definitions.Def_Representation_AbsolutelyIrreducible
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Adic
+public import Theorems.Thm_Representation_isAbsolutelyIrreducible_iff_isIrreducible_and_surjective_algebraMap_end
+public import Theorems.Thm_Representation_span_range_eq_top_of_isAbsolutelyIrreducible
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_conj_mul_pow_inv_wild_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_self_of_wild
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Theorems.Thm_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
+public import Theorems.Thm_AlgebraicClosure_monoidHom_eq_one_of_inertiaSubgroupIn_le_ker
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RibetIrr_exists_dickson_eval_eq_of_span_ne_top
 attribute [-simp] Deformation.matrixRepresentation_apply
 
@@ -119,7 +89,7 @@ theorem exists_faces_of_stable_line (hV : finrank F V = 2) (W : Submodule F V) (
     have : bs.repr v 0 • a • w₀ + bs.repr v 1 • (c • w₀ + b • v₁) -
         b • (bs.repr v 0 • w₀ + bs.repr v 1 • v₁) =
         (bs.repr v 0 * a + bs.repr v 1 * c - b * bs.repr v 0) • w₀ := by
-      simp only [smul_add, smul_smul, sub_smul, add_smul]
+      simp only [smul_smul, sub_smul, add_smul]
       module
     rw [this]
     exact W.smul_mem _ hw₀W
@@ -277,8 +247,7 @@ theorem trace_sub_two_mem_and_det_sub_one_mem {A : Type*} [CommRing A] {V : Type
     simp [eq_comm]
   set M := LinearMap.toMatrix b b f with hM
   have h00 := hent 0 0; have h01 := hent 0 1; have h10 := hent 1 0; have h11 := hent 1 1
-  simp only [Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-    Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), sub_zero] at h00 h01 h10 h11
+  simp only [Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), sub_zero] at h00 h01 h10 h11
   constructor
   · rw [LinearMap.trace_eq_matrix_trace A b, ← hM, Matrix.trace_fin_two]
     have : M 0 0 + M 1 1 - 2 = (M 0 0 - 1) + (M 1 1 - 1) := by ring
@@ -300,8 +269,8 @@ variable {R : Type*} [CommRing R]
 
 theorem dickson_one_eval_add (a x y : R) (h : x * y = a) :
     ∀ n : ℕ, (dickson 1 a n).eval (x + y) = x ^ n + y ^ n
-  | 0 => by simp [dickson_zero]; norm_num
-  | 1 => by simp [dickson_one]
+  | 0 => by simp; norm_num
+  | 1 => by simp
   | n + 2 => by
     have h₁ := dickson_one_eval_add a x y h (n + 1)
     have h₀ := dickson_one_eval_add a x y h n
@@ -375,14 +344,14 @@ theorem exists_commuting_of_not_surjective
     ext v
     have hv : v ∈ W := hWtop ▸ Submodule.mem_top
     rw [Module.End.mem_eigenspace_iff] at hv
-    simpa using hv
+    exact hv
 
   refine hc ⟨t, ?_⟩
   ext m
   have hinj : Function.Injective (⇑ρ.asModuleEquiv) := ρ.asModuleEquiv.injective
   apply hinj
   have := congrArg (· (ρ.asModuleEquiv m)) hTeq
-  simp only [toEndK, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
     LinearMap.coe_restrictScalars, LinearEquiv.symm_apply_apply,
     LinearMap.smul_apply, Module.End.one_apply] at this
   rw [Module.algebraMap_end_apply, map_smul]
@@ -402,7 +371,7 @@ theorem pow_index_eq_one_of_coprime {U : Type*} [CommGroup U] (U₁ : Subgroup U
   obtain ⟨k, hk⟩ := hU₁ ⟨x ^ U₁.index, hmem⟩
   have hk' : (x ^ U₁.index) ^ p ^ k = 1 := by
     have := congrArg Subtype.val hk
-    simpa using this
+    exact this
   have h1 : orderOf (x ^ U₁.index) ∣ p ^ k := orderOf_dvd_of_pow_eq_one hk'
   have h2 : orderOf (x ^ U₁.index) ∣ orderOf x := orderOf_pow_dvd U₁.index
   have hcop : (orderOf x).Coprime (p ^ k) := hx.pow_right k
@@ -594,7 +563,7 @@ theorem finite_residueField_of_module_finite
   have hcomap : (IsLocalRing.maximalIdeal S).comap (algebraMap R S) =
       IsLocalRing.maximalIdeal R := by
     ext x
-    simp only [Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
+    simp only [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
     constructor
     · intro h hx
       exact h (hx.map (algebraMap R S))
@@ -636,7 +605,7 @@ theorem pow_eq_one_of_forall_inertia {𝒪' : Type} [CommRing 𝒪'] [IsDomain �
     have hker : φk.ker ≤ χk.ker := by
       intro x hx
       simp only [MonoidHom.mem_ker] at hx ⊢
-      simp [hχk, MonoidHom.comp_apply, powMonoidHom_apply, hx]
+      simp [hχk, powMonoidHom_apply, hx]
     have hopen' : IsOpen (χk.ker : Set (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) :=
       Subgroup.isOpen_mono hker (hopen k)
     have hunr' : ∀ q : ℕ, q.Prime → ∀ A : ValuationSubring (AlgebraicClosure ℚ),
@@ -651,14 +620,14 @@ theorem pow_eq_one_of_forall_inertia {𝒪' : Type} [CommRing 𝒪'] [IsDomain �
         ((((η σ) ^ m : 𝒪'ˣ) : 𝒪')) = 1 := by
       have h2 : (Units.map (Ideal.Quotient.mk
           (IsLocalRing.maximalIdeal 𝒪' ^ k)).toMonoidHom) ((η σ) ^ m) = 1 := by
-        simpa [hχk, hφk, MonoidHom.comp_apply, powMonoidHom_apply, map_pow] using hσ1
+        simpa [hχk, hφk, MonoidHom.comp_apply, powMonoidHom_apply] using hσ1
       have := congrArg Units.val h2
-      simpa [Units.coe_map] using this
+      simpa using this
     have h3 : Ideal.Quotient.mk (IsLocalRing.maximalIdeal 𝒪' ^ k)
         ((((η σ) ^ m : 𝒪'ˣ) : 𝒪')) =
         Ideal.Quotient.mk (IsLocalRing.maximalIdeal 𝒪' ^ k) 1 := by
       rw [hval, map_one]
-    simpa using Ideal.Quotient.eq.mp h3
+    exact Ideal.Quotient.eq.mp h3
   have hhaus : IsHausdorff (IsLocalRing.maximalIdeal 𝒪') 𝒪' := inferInstance
   have hzero : ((((η σ) ^ m : 𝒪'ˣ) : 𝒪') - 1) = 0 := by
     refine hhaus.haus _ fun n => ?_
@@ -988,7 +957,7 @@ theorem exists_stable_line_of_span_ne_top
       intro σ x
       induction x using TensorProduct.induction_on with
       | zero => simp
-      | add x y hx hy => simp [map_add, hx, hy]
+      | add x y hx hy => simp [hx, hy]
       | tmul l y =>
         induction y using TensorProduct.induction_on with
         | zero => simp
@@ -996,7 +965,7 @@ theorem exists_stable_line_of_span_ne_top
           simp only [LinearMap.baseChange_tmul] at hx hy ⊢
           simp only [map_add, TensorProduct.tmul_add, hx, hy]
         | tmul k v =>
-          simp [e, LinearMap.baseChange_tmul, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
+          simp [e, LinearMap.baseChange_tmul]
     refine ⟨L, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
       W.map e.toLinearMap, ?_, ?_, ?_⟩
     · intro h
@@ -1089,7 +1058,7 @@ theorem isOpen_ker_liftUnits_level
 
   rw [MonoidHom.mem_ker, MonoidHom.comp_apply, ← hu]
   apply Units.ext
-  simp only [Units.coe_map, Units.val_one]
+  simp only [Units.val_one]
   show Ideal.Quotient.mk (IsLocalRing.maximalIdeal A ^ k) (u : A) = 1
   rw [← (Ideal.Quotient.mk _).map_one, Ideal.Quotient.mk_eq_mk_iff_sub_mem]
   exact hmem
@@ -1109,7 +1078,7 @@ theorem units_eq_one_of_forall_level {A : Type} [CommRing A] [IsLocalRing A]
   have hlevel : ∀ k, (u : A) - 1 ∈ maximalIdeal A ^ k := by
     intro k
     have h1 := congrArg Units.val (h k)
-    simp only [Units.coe_map, Units.val_one] at h1
+    simp only [Units.val_one] at h1
     change Ideal.Quotient.mk (maximalIdeal A ^ k) (u : A) =
       Ideal.Quotient.mk (maximalIdeal A ^ k) 1 at h1
     exact (Ideal.Quotient.mk_eq_mk_iff_sub_mem _ _).mp h1
@@ -1132,9 +1101,9 @@ theorem trace_det_of_charpoly_eq {A : Type} [CommRing A] [Nontrivial A] {V : Typ
     rw [LinearMap.charpoly_toMatrix, h]
   constructor
   · rw [LinearMap.trace_eq_matrix_trace A b, Matrix.trace_eq_neg_charpoly_coeff, hM]
-    simp [Fintype.card_fin, coeff_C, coeff_X_pow]
+    simp [Fintype.card_fin, coeff_X_pow]
   · rw [← LinearMap.det_toMatrix b, Matrix.det_eq_sign_charpoly_coeff, hM]
-    simp [Fintype.card_fin, coeff_X, coeff_C, coeff_X_pow]
+    simp [Fintype.card_fin, coeff_C, coeff_X_pow]
 
 theorem exists_dickson_eval_eq_of_faces {A : Type} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [IsAdicComplete (maximalIdeal A) A] [Finite (ResidueField A)]
@@ -1257,7 +1226,7 @@ theorem exists_genericFibre_equiv {A : Type} [CommRing A] [IsLocalRing A] {B : T
     intro σ x
     induction x using TensorProduct.induction_on with
     | zero => simp
-    | add x y hx hy => simp [map_add, hx, hy]
+    | add x y hx hy => simp [hx, hy]
     | tmul l y =>
       induction y using TensorProduct.induction_on with
       | zero => simp
@@ -1265,7 +1234,7 @@ theorem exists_genericFibre_equiv {A : Type} [CommRing A] [IsLocalRing A] {B : T
         simp only [LinearMap.baseChange_tmul] at hx hy ⊢
         simp only [map_add, TensorProduct.tmul_add, hx, hy]
       | tmul b v =>
-        simp [e, LinearMap.baseChange_tmul, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
+        simp [e, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
   exact ⟨e, key⟩
 
 theorem exists_facePair {A : Type} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
@@ -1319,7 +1288,7 @@ theorem exists_facePair {A : Type} [CommRing A] [IsDomain A] [IsDiscreteValuatio
       apply IsFractionRing.injective A F
       rw [map_mul, hu, hbQ, ← LinearMap.det_baseChange, ← hτgσ, hdet']
     have hbU : IsUnit b := isUnit_of_mul_isUnit_right (hub ▸ hunit σ)
-    exact ⟨hbU.unit, by simpa using hbQ⟩
+    exact ⟨hbU.unit, hbQ⟩
   rcases hloc with ⟨n, hn, hsub⟩ | ⟨n, hn, hquot⟩
   · refine ⟨faceSub τg W' hW'sg, faceQuot τg W' hW'sg, fun σ => ?_, fun σ => ?_, hintS,
       n, hn, ?_⟩
@@ -1401,7 +1370,7 @@ theorem exists_dickson_eval_eq_of_span_ne_top
             X ^ 2 - C (aL ℓ) * X + C ((ℓ : integralClosure 𝒪 L)) := by
     intro ℓ hℓ hℓE A hA σ hσ
     rw [hchL σ, hfrob ℓ hℓ hℓE A hA σ hσ, haL]
-    simp [Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow]
+    simp [Polynomial.map_sub, Polynomial.map_add, Polynomial.map_pow]
   set W' : Submodule L (L ⊗[integralClosure 𝒪 L] ρL.V) := W.map e.symm.toLinearMap with hW'
   have heW : ∀ w, w ∈ W' ↔ e w ∈ W := by
     intro w

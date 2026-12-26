@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_PlaceDecomp_lowerRamificationGroup_valuationSubring_eq_adicCompletionIntegers
 
 set_option autoImplicit false
@@ -98,7 +104,7 @@ theorem exists_valued_sub_coe_lt_one (x : w.adicCompletion F) :
     refine ⟨1, fun z hz => ?_⟩
     have hz' : Valued.v (z - y) < 1 := by
       have h := hz
-      simp only [Set.mem_setOf_eq, Units.val_one] at h
+      simp only [Units.val_one] at h
       exact (Valuation.restrict_lt_one_iff Valued.v).1 h
     show Valued.v (z - x) < 1
     calc Valued.v (z - x) = Valued.v (z - y + (y - x)) := by rw [sub_add_sub_cancel]
@@ -205,5 +211,4 @@ theorem solution
     (E F : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F]
     (w : HeightOneSpectrum (𝓞 F)) (i : ℕ) :
     ValuationSubring.lowerRamificationGroup E ((w.valuation F).valuationSubring) i =
-      IsLocalRing.lowerRamificationGroup ↥(w.adicCompletionIntegers F) ↥(NumberField.PlaceDecomp.decomp E F w) i := by
-  exact CompFiltBody.lowerRamificationGroup_eq E F w i
+      IsLocalRing.lowerRamificationGroup ↥(w.adicCompletionIntegers F) ↥(NumberField.PlaceDecomp.decomp E F w) i := CompFiltBody.lowerRamificationGroup_eq E F w i

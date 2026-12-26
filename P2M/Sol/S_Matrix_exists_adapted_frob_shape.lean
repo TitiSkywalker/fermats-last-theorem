@@ -1,8 +1,13 @@
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import P2M.Util
+module
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_adapted_frob_shape
 
 set_option autoImplicit false
@@ -15,11 +20,11 @@ private theorem frob_shape_of_line {R : Type} [CommRing R] (F : Matrix (Fin 2) (
     (hFN : F * sl2M 0 t 0 = q • (sl2M 0 t 0 * F)) : F 1 0 = 0 ∧ F 0 0 = q * F 1 1 := by
   have hL : F * sl2M 0 t 0 = Matrix.of ![![0, F 0 0 * t], ![0, F 1 0 * t]] := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [sl2M, Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [sl2M, Matrix.mul_apply]
   have hR : q • (sl2M 0 t 0 * F) = Matrix.of ![![q * (t * F 1 0), q * (t * F 1 1)], ![0, 0]] := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp only [Matrix.smul_apply, Matrix.mul_apply, Fin.sum_univ_two, smul_eq_mul] <;> simp [sl2M]
+      simp only [Matrix.smul_apply, Matrix.mul_apply, Fin.sum_univ_two] <;> simp [sl2M]
   rw [hL, hR] at hFN
   have h11 : F 1 0 * t = 0 := congrFun (congrFun hFN 1) 1
   have h01 : F 0 0 * t = q * (t * F 1 1) := congrFun (congrFun hFN 0) 1

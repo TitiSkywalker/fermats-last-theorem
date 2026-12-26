@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_MazurRapoportAppendixPicNeronCarriers
-import Definitions.Def_ModularCurve_X0MqResolvedTable
-import P2M.Util
-import P2M.Sol.S_ModularCurve_x0MqResolvedTable_inter_equiv_of_swap_of_rev
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_MazurRapoportAppendixPicNeronCarriers
+public import Definitions.Def_ModularCurve_X0MqResolvedTable
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_x0MqResolvedTable_inter_equiv_of_swap_of_rev
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

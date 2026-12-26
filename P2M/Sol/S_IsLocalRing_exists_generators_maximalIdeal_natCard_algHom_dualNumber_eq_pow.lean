@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_generators_maximalIdeal_natCard_algHom_dualNumber_eq_pow
 
 set_option autoImplicit false
@@ -269,7 +275,7 @@ lemma mul_eq_mul_of_fst_eq {x₁ x₂ w : DualNumber k} (hx : x₁.fst = x₂.fs
     x₁ * w = x₂ * w := by
   refine TrivSqZeroExt.ext ?_ ?_
   · rw [fst_mul, fst_mul, hx]
-  · simp only [snd_mul, hw, hx, smul_eq_mul, MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op,
+  · simp only [snd_mul, hw, hx, MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op,
       mul_zero]
 
 include hres in

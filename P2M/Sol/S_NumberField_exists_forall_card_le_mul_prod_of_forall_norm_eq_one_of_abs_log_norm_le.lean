@@ -1,21 +1,26 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_NumberField_exists_forall_finite_and_ncard_le_setOf_forall_valuation_eq_of_forall_apply_mem_Icc
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_NumberField_exists_forall_finite_and_ncard_le_setOf_forall_valuation_eq_of_forall_apply_mem_Icc
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_forall_card_le_mul_prod_of_forall_norm_eq_one_of_abs_log_norm_le
 
 set_option autoImplicit false
@@ -116,7 +121,7 @@ theorem two_mul_floor_add_one_le {c : ℝ} (hc : 0 ≤ c) :
     rw [div_le_iff₀ hlog2]
     nlinarith
   push_cast
-  nlinarith
+  linarith
 
 omit [NumberField K] in
 
@@ -188,7 +193,7 @@ theorem main (S : Finset (HeightOneSpectrum (𝓞 K))) (cinf : ℝ) :
       by_cases hv : v ∈ S
       · have hcomp : vexp v x = vexp v x₀ := by
           have := congrFun hfx ⟨v, hv⟩
-          simpa [hf] using this
+          simpa using this
         rw [valuation_eq_exp_vexp v hx0, valuation_eq_exp_vexp v hx₀0, hcomp]
       · rw [valuation_eq_one_of_norm_eq_one v (hxout v hv),
           valuation_eq_one_of_norm_eq_one v (hx₀out v hv)]
@@ -209,7 +214,7 @@ theorem main (S : Finset (HeightOneSpectrum (𝓞 K))) (cinf : ℝ) :
     refine Finset.prod_le_prod (fun v _ => by positivity) fun v _ => ?_
     have := two_mul_floor_add_one_le (hc v.1)
     push_cast at this
-    simpa [hN] using this
+    simpa using this
   have h3 : ∏ v : S, (3 * (1 + c v.1)) = 3 ^ S.card * ∏ v ∈ S, (1 + c v) := by
     rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_coe,
       Finset.prod_coe_sort S (fun v => 1 + c v)]

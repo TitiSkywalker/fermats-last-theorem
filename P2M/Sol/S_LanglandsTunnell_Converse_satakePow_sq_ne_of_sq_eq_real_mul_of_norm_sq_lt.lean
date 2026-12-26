@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Theorems.Thm_AutomorphicForm_satakePow_add_pow
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_HeckeEigensystem
+public import Theorems.Thm_AutomorphicForm_satakePow_add_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_satakePow_sq_ne_of_sq_eq_real_mul_of_norm_sq_lt
 
 set_option autoImplicit false
@@ -16,7 +21,7 @@ private theorem im_eq_zero_or_normSq_eq_one (r : ℂ) (c : ℝ) (hr : r * r + 1 
     r.im = 0 ∨ Complex.normSq r = 1 := by
   have h1 := congrArg Complex.re hr
   have h2 := congrArg Complex.im hr
-  simp only [Complex.add_re, Complex.mul_re, Complex.one_re, Complex.ofReal_re, Complex.ofReal_im,
+  simp only [Complex.add_re, Complex.mul_re, Complex.one_re, Complex.ofReal_im,
     Complex.add_im, Complex.mul_im, Complex.one_im] at h1 h2
   rcases mul_eq_zero.mp (show r.im * (2 * r.re - c) = 0 by linear_combination h2) with h | h
   · exact Or.inl h
@@ -43,7 +48,7 @@ private theorem real_leg (x q t : ℝ) (hq : 1 < q) (ht0 : 0 ≤ t) (htq : t < q
   · left
     have h1 : t * x = (x + 1) ^ 2 := by linear_combination (-1 : ℝ) * hx
     have h2 : t * x ≤ 0 := by nlinarith
-    have h3 : (x + 1) ^ 2 = 0 := by nlinarith [sq_nonneg (x + 1)]
+    have h3 : (x + 1) ^ 2 = 0 := by linarith [sq_nonneg (x + 1)]
     have h4 : x + 1 = 0 := (pow_eq_zero_iff two_ne_zero).mp h3
     linarith
   · exfalso
@@ -58,7 +63,7 @@ private theorem real_leg (x q t : ℝ) (hq : 1 < q) (ht0 : 0 ≤ t) (htq : t < q
     have h2 : q * (x * x + 1) < q * ((q + q⁻¹) * x) := mul_lt_mul_of_pos_left h1 hq0
     have h3 : q * ((q + q⁻¹) * x) = q * q * x + x := by
       rw [show q * ((q + q⁻¹) * x) = q * q * x + (q * q⁻¹) * x by ring, hinv, one_mul]
-    have hkey : (q * x - 1) * (x - q) < 0 := by nlinarith [h2, h3]
+    have hkey : (q * x - 1) * (x - q) < 0 := by linarith [h2, h3]
     have hxlt : x < q := by
       by_contra hcon
       have h : q ≤ x := not_lt.mp hcon

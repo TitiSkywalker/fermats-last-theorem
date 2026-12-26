@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_lintegral_rationalCentreUnipotentHaar_comp_heckeGen_mul_centralScalar_conj
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -68,7 +73,7 @@ theorem conj_ratCentral_mul_unipotentGL2 (τ u : (AdeleRing (𝓞 K) K)ˣ) (a : 
 theorem continuous_unipotentGL2 : Continuous (fun y : AdeleRing (𝓞 K) K => (unipotentGL2 y : AdelicGL2 (𝓞 K) K)) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_pi fun i => continuous_pi fun j => ?_
-    simp only [Function.comp_apply, unipotentGL2_coe]
+    simp only [Function.comp_apply]
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · have : ∀ y : AdeleRing (𝓞 K) K, (↑((unipotentGL2 y : AdelicGL2 (𝓞 K) K)⁻¹) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) =
         !![1, -y; 0, 1] := fun y => rfl
@@ -150,7 +155,7 @@ theorem lintegral_rationalCentreUnipotentHaar_comp_heckeGen_mul_centralScalar_co
   have hGΦ : ∀ y : AdeleRing (𝓞 K) K,
       G ⟨ratCentral K a * unipotentGL2 y, ratCentral_mul_unipotentGL2_mem K a y⟩ = Φ ((τ : AdeleRing (𝓞 K) K) * y) := by
     intro y
-    simp only [hG_def, hΦ_def]
+    simp only [hG_def]
     refine congrArg F (Subtype.ext ?_)
     change b * (ratCentral K a * unipotentGL2 y) * b⁻¹ = ratCentral K a * unipotentGL2 ((τ : AdeleRing (𝓞 K) K) * y)
     rw [hbτ]

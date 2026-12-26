@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsOrder_apply_add_pow_eq_intCast_of_add_star_eq_of_forall_isUnit
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_matrix_forall_mem_iff_forall_mulVec_mem
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_eq_natCast_smul_of_two_le_padicValRat_nrd
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_mem_padicValRat_nrd_eq_one_of_isDefiniteRamifiedExactlyAt
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_leftIdeal_eq_or_eq_or_eq_of_isIndefiniteRamifiedExactlyAt_of_eq_or_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_apply_add_pow_eq_intCast_of_add_star_eq_of_forall_isUnit
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_matrix_forall_mem_iff_forall_mulVec_mem
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_eq_natCast_smul_of_two_le_padicValRat_nrd
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_mem_padicValRat_nrd_eq_one_of_isDefiniteRamifiedExactlyAt
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_leftIdeal_eq_or_eq_or_eq_of_isIndefiniteRamifiedExactlyAt_of_eq_or_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_algHom_matrix_apply_mem_and_trace_of_apply_mem_of_isIndefiniteRamifiedExactlyAt
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val QuaternionAlgebra.ClassSet.map_mk
 
@@ -63,7 +67,7 @@ theorem nrd_mul (x y : ℍ[R, a, b]) : nrd (x * y) = nrd x * nrd y := by
 
 theorem nrd_smul (r : R) (x : ℍ[R, a, b]) : nrd (r ⋇ x) = r ^ 2 * nrd x := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  simp [nrd]
+  simp
   ring
 
 theorem star_eq_trd_sub (x : ℍ[R, a, b]) : star x = ((trd x : R) : ℍ[R, a, b]) - x := by
@@ -90,12 +94,12 @@ theorem nrd_eq_zero_iff {c d : ℚ} (hc : c < 0) (hd : d < 0) (x : ℍ[ℚ, c, d
     have h1 : 0 ≤ -c * x₁ ^ 2 := mul_nonneg (by linarith) (sq_nonneg _)
     have h2 : 0 ≤ -d * x₂ ^ 2 := mul_nonneg (by linarith) (sq_nonneg _)
     have h3 : 0 ≤ c * d * x₃ ^ 2 := mul_nonneg (le_of_lt (mul_pos_of_neg_of_neg hc hd)) (sq_nonneg _)
-    have e0 : x₀ ^ 2 = 0 := by nlinarith
-    have e1 : -c * x₁ ^ 2 = 0 := by nlinarith
-    have e2 : -d * x₂ ^ 2 = 0 := by nlinarith
-    have e3 : c * d * x₃ ^ 2 = 0 := by nlinarith
+    have e0 : x₀ ^ 2 = 0 := by linarith
+    have e1 : -c * x₁ ^ 2 = 0 := by linarith
+    have e2 : -d * x₂ ^ 2 = 0 := by linarith
+    have e3 : c * d * x₃ ^ 2 = 0 := by linarith
     have hcd : c * d ≠ 0 := (mul_pos_of_neg_of_neg hc hd).ne'
-    ext <;> simp_all [pow_eq_zero_iff, hc.ne, hd.ne]
+    ext <;> simp_all [hc.ne, hd.ne]
   · rintro rfl; exact nrd_zero
 
 end Quat
@@ -189,14 +193,14 @@ theorem rho_one : rho j Λ O hj χ ⟨1, hΛ.one_mem⟩ = 1 := by
   have h1 : j ((⟨1, hΛ.one_mem⟩ : ↥Λ) : ℍ[ℚ, a, b]) i l = (1 : Matrix (Fin 2) (Fin 2) ℍ[ℚ, c, d]) i l := by
     simp
   fin_cases i <;> fin_cases l
-  · simpa [hχ.congr h1] using hχ.one hO.one_mem
+  · simpa using hχ.one hO.one_mem
   · have h__af := hχ.map_zero
-    simp [hχ.congr h1] at h__af ⊢
+    simp at h__af ⊢
     exact h__af
   · have h__af := hχ.map_zero
-    simp [hχ.congr h1] at h__af ⊢
+    simp at h__af ⊢
     exact h__af
-  · simpa [hχ.congr h1] using hχ.one hO.one_mem
+  · simpa using hχ.one hO.one_mem
 
 include hχ in
 theorem rho_add (m m' : ↥Λ) : rho j Λ O hj χ (m + m') = rho j Λ O hj χ m + rho j Λ O hj χ m' := by
@@ -752,7 +756,7 @@ theorem transport_identity (g0 g1 a' b' c' d' v0 v1 : A) :
 
 theorem mulVec_two_apply (M : Matrix (Fin 2) (Fin 2) A) (v : Fin 2 → A) (i : Fin 2) :
     (M.mulVec v) i = M i 0 * v 0 + M i 1 * v 1 := by
-  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simp [Matrix.mulVec, Fin.sum_univ_two]
 
 theorem mulVec_single_one_apply (M : Matrix (Fin 2) (Fin 2) A) (i l : Fin 2) :
     (M.mulVec (Pi.single l 1)) i = M i l := by
@@ -989,7 +993,7 @@ theorem solution
     · intro x y h
       have e : j₀ ((⟨(x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]), h⟩ : ↥Λ) : ℍ[ℚ, a, b]) 0 0 =
           j₀ (x : ℍ[ℚ, a, b]) 0 0 * j₀ (y : ℍ[ℚ, a, b]) 0 0 + j₀ (x : ℍ[ℚ, a, b]) 0 1 * j₀ (y : ℍ[ℚ, a, b]) 1 0 := by
-        simp [Matrix.mul_apply, Fin.sum_univ_two]
+        simp [Matrix.mul_apply]
       have hm00 := hOo.mul_mem (hj₀' x 0 0) (hj₀' y 0 0)
       have hm01 := hOo.mul_mem (hj₀' x 0 1) (hj₀' y 1 0)
       show χ ⟨j₀ ((⟨(x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]), h⟩ : ↥Λ) : ℍ[ℚ, a, b]) 0 0, hj₀' _ 0 0⟩ =

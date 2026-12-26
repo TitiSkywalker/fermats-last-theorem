@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_iso_forall_pullback_mapIso_eq_of_iSup_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_iso_forall_pullback_mapIso_eq_of_iSup_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_iso_forall_unitAutSection_eq_one_of_forall_transition_eq_one
 
 set_option autoImplicit false
@@ -429,10 +434,9 @@ theorem genRestrict_id (𝓜 : Y.Modules) (ι : V ⟶ Y) (e : 𝟙 V ≫ ι = ι
     (τa : (Scheme.Modules.pullback ι).obj 𝓜 ≅ SheafOfModules.unit V.ringCatSheaf) :
     genRestrict 𝓜 ι ι (𝟙 V) e τa = τa := by
   have ru := NatTrans.congr_app (pseudofunctor_right_unitality ι) 𝓜
-  simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.rightUnitor_hom_app, eqToHom_app] at ru
+  simp only [Functor.whiskerLeft_app, Functor.rightUnitor_hom_app, eqToHom_app] at ru
   apply Iso.ext
-  simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.app_inv, Functor.mapIso_hom, pullbackCongr_inv_app_eq,
-    pullbackUnitIso_id]
+  simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.app_inv, Functor.mapIso_hom, pullbackUnitIso_id]
   erw [(pullbackId V).hom.naturality τa.hom]
   erw [Functor.id_map]
   erw [reassoc_of% ru]

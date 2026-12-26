@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_exists_isRoot_and_valued_sub_mul_le_of_valued_eval_lt
 set_option autoImplicit false
 p2m_open "NumberField IsDedekindDomain P2MW.S_IsDedekindDomain_HeightOneSpectrum_exists_isRoot_and_valued_sub_mul_le_of_valued_eval_lt.IsDedekindDomain Topology"
@@ -35,7 +41,7 @@ theorem norm_coe_sub_eval_le (g : Polynomial (v.adicCompletionIntegers K)) (x y 
   obtain ⟨c, hc⟩ := Polynomial.sub_dvd_eval_sub x y g
   have : ((g.eval x : (v.adicCompletionIntegers K)) : (v.adicCompletion K)) - ((g.eval y : (v.adicCompletionIntegers K)) : (v.adicCompletion K)) = ((x : (v.adicCompletion K)) - (y : (v.adicCompletion K))) * (c : (v.adicCompletion K)) := by
     have := congrArg (fun z : (v.adicCompletionIntegers K) => (z : (v.adicCompletion K))) hc
-    simpa using this
+    exact this
   rw [this, norm_mul]
   exact mul_le_of_le_one_right (norm_nonneg _) (norm_coe_le_one c)
 
@@ -121,7 +127,7 @@ theorem seq_spec (h0 : ‖((f.eval a₀ : (v.adicCompletionIntegers K)) : (v.adi
   have ht0 : 0 ≤ t := by positivity
   have ht1 : t < 1 := (div_lt_one (by positivity)).mpr h0
   have hAD : A / D < D := by
-    rw [div_lt_iff₀ hD0]; nlinarith
+    rw [div_lt_iff₀ hD0]; linarith
 
   have main : ∀ k, ‖((seq f a₀ k : (v.adicCompletionIntegers K)) : (v.adicCompletion K)) - (a₀ : (v.adicCompletion K))‖ ≤ A / D ∧ ‖((f.eval (seq f a₀ k) : (v.adicCompletionIntegers K)) : (v.adicCompletion K))‖ ≤ A * t ^ k := by
     intro k

@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_IsLocalRing_exists_forall_algHom_bijective_of_forall_pullback_bijective_of_tangent_injective
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_map_eq_and_exists_isIso_of_pullback_of_surjective
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_isProrepresentedBy_deformations_of_forall_bijective_algHom
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_injective_deformations_dualNumber_of_charP
-import Theorems.Thm_MvFormalGroup_charP_of_finrank_quotient_span_nthSeries_eq_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_IsLocalRing_exists_forall_algHom_bijective_of_forall_pullback_bijective_of_tangent_injective
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_map_eq_and_exists_isIso_of_pullback_of_surjective
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_isProrepresentedBy_deformations_of_forall_bijective_algHom
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_injective_deformations_dualNumber_of_charP
+public import Theorems.Thm_MvFormalGroup_charP_of_finrank_quotient_span_nthSeries_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_isProrepresentedBy_deformations
 attribute [-instance] instTopologicallyFGOfFiniteType MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec ModpDieudonneRealization.mk.sizeOf_spec ModpDieudonneRealization.mk.injEq Deformation.DieudonneDatum.mk.sizeOf_spec Deformation.HondaSystem.mk.injEq Deformation.DieudonneDatum.mk.injEq Deformation.HondaSystem.mk.sizeOf_spec CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul
@@ -155,7 +160,7 @@ theorem rel_mapPair {A' : Type} [CommRing A'] {res' : A' →+* k} (f : A →+* A
     Rel (P.mapPair f hf) (Q.mapPair f hf) := by
   obtain ⟨v, hv, hc⟩ := h
   refine ⟨v.map f, isIso_map f hv, ?_⟩
-  simp only [Pair.mapPair_w_toSeries, Pair.mapPair_X, map_toSeries]
+  simp only [Pair.mapPair_w_toSeries, map_toSeries]
   rw [Series.map_map, hf, hc]
 
 theorem rel_mapPair_id (P : Pair X₀ A res) (h : res.comp (RingHom.id A) = res) :
@@ -315,7 +320,7 @@ theorem solution
       (by
         intro B _ _ _ _ resB hsB hcB p₁ p₂ σ hp₁ hp₂ hσ _ _ hsndσ P
         have hloc : IsLocalHom resB :=
-          isLocalHom_of_comp_eq resB hsB (RingHom.id _) (fun a ha => by simpa using ha.ne_zero)
+          isLocalHom_of_comp_eq resB hsB (RingHom.id _) (fun a ha => ha.ne_zero)
             resB (RingHom.id_comp _)
         exact he_add B resB hsB hloc p₁.toRingHom p₂.toRingHom σ.toRingHom hp₁ hp₂ hσ hsndσ
           P.X P.w P.hw _ _ _ _ _ _ rfl rfl rfl)

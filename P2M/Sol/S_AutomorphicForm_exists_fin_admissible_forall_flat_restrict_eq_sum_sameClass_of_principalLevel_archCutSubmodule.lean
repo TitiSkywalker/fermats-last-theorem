@@ -1,40 +1,33 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_NormPowChar
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_NormPowChar
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
 
-import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
-import Definitions.Def_NumberField_IdeleBox
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
-import Theorems.Thm_AutomorphicForm_exists_forall_abs_weight_le_of_isInducedSection_ne_zero_archCutSubmodule
-import Theorems.Thm_NumberField_TateGlobal_exists_archParam_weight_archLocalChar_eq_of_isUnitaryChar
-import Theorems.Thm_AutomorphicForm_exists_finite_forall_isUnramifiedCharAt_and_localChar_eq_of_isInducedSection_etaFst_etaSnd_of_ne_zero_of_principalLevel
-import Theorems.Thm_NumberField_TateGlobal_apply_eq_one_of_forall_isUnramifiedCharAt_of_continuous
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Theorems.Thm_AutomorphicForm_IsInducedSection_eq_of_eqOn_maximalCompact
-import Theorems.Thm_AutomorphicForm_isOpen_principalLevel
-import Theorems.Thm_AutomorphicForm_exists_admissible_flat_family_restrict_eq_of_sameClass_of_principalLevel_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
+public import Definitions.Def_NumberField_IdeleBox
+public import Theorems.Thm_AutomorphicForm_exists_forall_abs_weight_le_of_isInducedSection_ne_zero_archCutSubmodule
+public import Theorems.Thm_NumberField_TateGlobal_exists_archParam_weight_archLocalChar_eq_of_isUnitaryChar
+public import Theorems.Thm_AutomorphicForm_exists_finite_forall_isUnramifiedCharAt_and_localChar_eq_of_isInducedSection_etaFst_etaSnd_of_ne_zero_of_principalLevel
+public import Theorems.Thm_NumberField_TateGlobal_apply_eq_one_of_forall_isUnramifiedCharAt_of_continuous
+public import Theorems.Thm_AutomorphicForm_IsInducedSection_eq_of_eqOn_maximalCompact
+public import Theorems.Thm_AutomorphicForm_isOpen_principalLevel
+public import Theorems.Thm_AutomorphicForm_exists_admissible_flat_family_restrict_eq_of_sameClass_of_principalLevel_archCutSubmodule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_fin_admissible_forall_flat_restrict_eq_sum_sameClass_of_principalLevel_archCutSubmodule
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] AutomorphicForm.ArchDirComplex.iH.sizeOf_spec AutomorphicForm.ArchDirComplex.H.sizeOf_spec AutomorphicForm.ArchDirComplex.Fm.sizeOf_spec AutomorphicForm.ArchDirComplex.iFm.sizeOf_spec AutomorphicForm.ArchDirComplex.iE.sizeOf_spec AutomorphicForm.ArchDirComplex.E.sizeOf_spec AutomorphicForm.ArchDir.E.sizeOf_spec AutomorphicForm.ArchDir.H.sizeOf_spec AutomorphicForm.ArchDir.Fm.sizeOf_spec AutomorphicForm.CuspidalConstituent.rightRegular_apply AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed AutomorphicForm.fnTwist_zero AutomorphicForm.fnTwist_apply
@@ -77,7 +70,7 @@ theorem exists_finset_forall_eq_zero_of_forall_apply_eq_zero {X : Type*} (U : Su
     have hsum := b.sum_repr ⟨u, hu⟩
     have hx := congrArg (fun w : U => ((w : U) : X → ℂ) x) hsum
     simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at hx
-    simpa [hc, vec] using hx.symm
+    simpa [hc] using hx.symm
 
   have hLt : ∀ v ∈ (t : Set (Fin d → ℂ)), ∑ i, c i * v i = 0 := by
     intro v hv
@@ -89,8 +82,8 @@ theorem exists_finset_forall_eq_zero_of_forall_apply_eq_zero {X : Type*} (U : Su
     induction hv using Submodule.span_induction with
     | mem v hv => exact hLt v hv
     | zero => simp
-    | add v w _ _ hv hw => simp [Pi.add_apply, mul_add, Finset.sum_add_distrib, hv, hw]
-    | smul a v _ hv => simp [Pi.smul_apply, smul_eq_mul, Finset.mul_sum, mul_left_comm _ a, ← Finset.mul_sum, hv] <;>
+    | add v w _ _ hv hw => simp [mul_add, Finset.sum_add_distrib, hv, hw]
+    | smul a v _ hv => simp [Pi.smul_apply, smul_eq_mul, mul_left_comm _ a, ← Finset.mul_sum, hv] <;>
         (rw [show ∑ i, c i * (a * v i) = a * ∑ i, c i * v i from by rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring, hv, mul_zero])
   funext x
   have hx : vec x ∈ Submodule.span ℂ (t : Set (Fin d → ℂ)) := by
@@ -112,20 +105,20 @@ theorem apply_rep_mem_matrixCoeffSubmodule {n : ℕ} (ρ : Representation ℂ H 
     (fun k : H => lam (ρ k v)) ∈ matrixCoeffSubmodule ρ := by
   classical
   have hbasis : ∀ w : Fin n → ℂ, w = ∑ j, w j • (Pi.single j 1 : Fin n → ℂ) := by
-    intro w; ext i; simp [Finset.sum_apply, Pi.single_apply]
+    intro w; ext i; simp [Pi.single_apply]
   have h2 : ∀ j, (fun k : H => lam (ρ k (Pi.single j 1))) ∈ matrixCoeffSubmodule ρ := by
     intro j
     have heq : (fun k : H => lam (ρ k (Pi.single j 1))) =
         ∑ i, lam (Pi.single i 1) • fun k : H => ρ k (Pi.single j 1) i := by
       funext k
       conv_lhs => rw [hbasis (ρ k (Pi.single j 1))]
-      simp [map_sum, map_smul, Finset.sum_apply, smul_eq_mul, mul_comm]
+      simp [map_sum, map_smul, Finset.sum_apply, mul_comm]
     rw [heq]
     exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨(i, j), rfl⟩)
   have h1 : (fun k : H => lam (ρ k v)) = ∑ j, v j • fun k : H => lam (ρ k (Pi.single j 1)) := by
     funext k
     conv_lhs => rw [hbasis v]
-    simp [map_sum, map_smul, Finset.sum_apply, smul_eq_mul]
+    simp [map_sum, map_smul, Finset.sum_apply]
   rw [h1]
   exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (h2 j)
 
@@ -335,7 +328,7 @@ theorem diagDetLoc_inv_val (k : GL (Fin 2) L) :
   rw [Matrix.coe_units_inv]
   have hD : ((diagDetLoc k : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) = !![1, 0; 0, (k : Matrix (Fin 2) (Fin 2) L).det] := rfl
   rw [hD, Matrix.inv_def, Matrix.det_fin_two_of, Matrix.adjugate_fin_two_of]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [hd, Ring.inverse_eq_inv']
+  ext i j; fin_cases i <;> fin_cases j <;> simp [hd]
 
 theorem diagDetLoc_inv_mul_mem_rowIsometrySubgroup₀ {k : GL (Fin 2) L} (hk : IsRowIsometry k) :
     (diagDetLoc k)⁻¹ * k ∈ rowIsometrySubgroup₀ L := by
@@ -348,7 +341,7 @@ theorem diagDetLoc_inv_mul_mem_rowIsometrySubgroup₀ {k : GL (Fin 2) L} (hk : I
          ((k : Matrix (Fin 2) (Fin 2) L).det)⁻¹ * (k : Matrix (Fin 2) (Fin 2) L) 1 0,
          ((k : Matrix (Fin 2) (Fin 2) L).det)⁻¹ * (k : Matrix (Fin 2) (Fin 2) L) 1 1] := by
     rw [Units.val_mul, diagDetLoc_inv_val]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   rw [mem_rowIsometrySubgroup₀_iff]
   refine ⟨?_, ?_, ?_⟩
   · rw [hval, Matrix.det_fin_two_of]
@@ -364,7 +357,7 @@ theorem diagDetLoc_inv_mul_mem_rowIsometrySubgroup₀ {k : GL (Fin 2) L} (hk : I
     have h := hk.2 x (y * ((k : Matrix (Fin 2) (Fin 2) L).det)⁻¹)
     rw [hval]
     simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_fin_one, Matrix.empty_val']
+      Matrix.empty_val']
     rw [norm_mul, norm_inv, hnorm, inv_one, mul_one] at h
     calc ‖x * (k : Matrix (Fin 2) (Fin 2) L) 0 0 + y * (((k : Matrix (Fin 2) (Fin 2) L).det)⁻¹ * (k : Matrix (Fin 2) (Fin 2) L) 1 0)‖ ^ 2 +
           ‖x * (k : Matrix (Fin 2) (Fin 2) L) 0 1 + y * (((k : Matrix (Fin 2) (Fin 2) L).det)⁻¹ * (k : Matrix (Fin 2) (Fin 2) L) 1 1)‖ ^ 2
@@ -396,7 +389,7 @@ theorem archComponent_diagDet (g : GL (Fin 2) (InfiniteAdeleRing F)) (w : Infini
     rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two, Matrix.det_fin_two]
     simp only [archComponent_apply]
     rfl
-  fin_cases i <;> fin_cases j <;> simp [diagDet, diagDetLoc, hdet] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp [diagDetLoc, hdet] <;> rfl
 
 theorem adelicArchGLIncl_diagDet_mem_adelicBorel (g : GL (Fin 2) (InfiniteAdeleRing F)) :
     adelicArchGLIncl F (diagDet F g) ∈ adelicBorel (𝓞 F) F := by
@@ -599,7 +592,7 @@ theorem card_le_of_linearIndependent_restrict (K : Type) [Field K] [NumberField 
     have hψz : ∀ t ∈ T, ψ t = 0 := by
       intro t ht
       have h := congrFun hc ⟨t, ht⟩
-      simp only [Finset.sum_apply, Pi.smul_apply, hL, Pi.zero_apply, smul_eq_mul] at h
+      simp only [Finset.sum_apply, Pi.smul_apply, hL, Pi.zero_apply] at h
       rw [hψ]
       simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using h
     have hψ0 : ψ = 0 := hT χ₁ χ₂ ψ hψI hψU hψT hψz
@@ -607,7 +600,7 @@ theorem card_le_of_linearIndependent_restrict (K : Type) [Field K] [NumberField 
       funext k
       have := congrFun hψ0 (k : AdelicGL2 (𝓞 K) K)
       rw [hψ] at this
-      simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] using this
+      simpa only [Finset.sum_apply, Pi.smul_apply, Pi.zero_apply] using this
     exact (Fintype.linearIndependent_iff.mp hli) c hres
   have hcard := hliL.fintype_card_le_finrank
   rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin, Fintype.card_coe] at hcard
@@ -654,7 +647,7 @@ theorem infinite_heightOneSpectrum (K : Type) [Field K] [NumberField K] :
   refine Infinite.of_injective f fun p q h => ?_
   have h1 : Ideal.span {((p : ℕ) : ℤ)} = Ideal.span {((q : ℕ) : ℤ)} := by rw [← hf p, ← hf q, h]
   have h2 := Int.associated_iff_natAbs.mp (Ideal.span_singleton_eq_span_singleton.mp h1)
-  exact Subtype.ext (by simpa using h2)
+  exact Subtype.ext (h2)
 
 theorem ne_bot_of_forall_dvd_mem_finset (K : Type) [Field K] [NumberField K]
     (SK : Finset (HeightOneSpectrum (𝓞 K))) (N : Ideal (𝓞 K))
@@ -685,7 +678,7 @@ theorem norm_diag_eq_one_of_isRowIsometry {L : Type*} [NormedField L] (k : GL (F
   have h11 : ‖(k : Matrix (Fin 2) (Fin 2) L) 1 1‖ = 1 := by
     have := hrow 0 1
     rw [h10] at this
-    simp only [zero_mul, one_mul, zero_add, mul_zero, norm_zero, norm_one] at this
+    simp only [zero_mul, one_mul, zero_add, norm_zero, norm_one] at this
     have h0 : 0 ≤ ‖(k : Matrix (Fin 2) (Fin 2) L) 1 1‖ := norm_nonneg _
     nlinarith
   refine ⟨?_, h11⟩
@@ -751,7 +744,7 @@ theorem distribHaarChar_borelDiag_eq_one (β : AdelicGL2 (𝓞 K) K) (hβ : β �
         (((β⁻¹ : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i i).2 v = 1 := by
       have := congrArg (fun a : AdeleRing (𝓞 K) K => a.2 v) hprod
       first
-        | simpa using this
+        | exact this
         | (have h' := this; simp at h' ⊢; exact h')
         | (have h' := this; simp at h'; exact h')
         | exact this
@@ -824,7 +817,7 @@ theorem eq_zero_of_sum_character_mul_eq_zero {H X : Type*} [Monoid H] {n : ℕ}
   have key := (Fintype.linearIndependent_iff.mp hli) (fun i => g i x) ?_ j
   · simpa using key
   · funext t
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
+    simp only [Finset.sum_apply, Pi.smul_apply, Pi.zero_apply]
     rw [← h t x]
     refine Finset.sum_congr rfl fun i _ => ?_
     ring
@@ -868,7 +861,7 @@ theorem eq_zero_of_integral_norm_sq_sum_eq_zero {X : Type*} [TopologicalSpace X]
     have := hGc.continuousOn.integrableOn_compact' isCompact_univ MeasurableSet.univ (μ := μ)
     simpa using this
   have hG0 : (fun x => ‖F x‖ ^ 2) =ᵐ[μ] 0 :=
-    (integral_eq_zero_iff_of_nonneg (fun x => by positivity) hGi).mp (by simpa [hF] using h)
+    (integral_eq_zero_iff_of_nonneg (fun x => by positivity) hGi).mp (by simpa using h)
   have hG0' : (fun x => ‖F x‖ ^ 2) = (fun _ => (0 : ℝ)) :=
     (Continuous.ae_eq_iff_eq μ hGc continuous_const).mp hG0
   have hF0 : F = 0 := by
@@ -883,8 +876,8 @@ theorem eq_zero_of_integral_norm_sq_sum_eq_zero {X : Type*} [TopologicalSpace X]
   have hsum : ∑ j, a j • b j = 0 := by
     funext x
     have := congrFun hF0 x
-    simp only [hF, Pi.zero_apply] at this
-    simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using this
+    simp only [Pi.zero_apply] at this
+    simpa [Finset.sum_apply, Pi.smul_apply] using this
   funext j
   exact (Fintype.linearIndependent_iff.mp hli) a hsum j
 
@@ -980,7 +973,7 @@ theorem norm_diag_eq_one_of_isRowIsometry_arch {L : Type*} [NormedField L] (k : 
   have h11 : ‖(k : Matrix (Fin 2) (Fin 2) L) 1 1‖ = 1 := by
     have := hrow 0 1
     rw [h10] at this
-    simp only [zero_mul, one_mul, zero_add, mul_zero, norm_zero, norm_one] at this
+    simp only [zero_mul, one_mul, zero_add, norm_zero, norm_one] at this
     have h0 : 0 ≤ ‖(k : Matrix (Fin 2) (Fin 2) L) 1 1‖ := norm_nonneg _
     nlinarith
   refine ⟨?_, h11⟩
@@ -1204,7 +1197,7 @@ theorem Ws31.VDimB.archClassFinite
   have hn := Ws31.VDimB.norm_extensionEmbedding_archUnitAt_borelDiag_eq_one (β : AdelicGL2 (𝓞 K) K)
     (Subgroup.mem_inf.mp β.2).1 (Subgroup.mem_inf.mp β.2).2
   show F p β = _
-  simp only [F, p, e]
+  simp only [F, p]
   rw [Ws31.VDimB.apply_archPart_eq_prod μ, Ws31.VDimB.apply_archPart_eq_prod ν]
   congr 1
   · exact Finset.prod_congr rfl fun w' _ => (hpinμ w' _ (hn w').1).symm
@@ -1655,7 +1648,7 @@ theorem solution
         intro j hj g hg hgK
         have h1 : cl j = cl j₀ := by rw [(Finset.mem_filter.mp hj).2, (Finset.mem_filter.mp hj₀).2]
         have h2 := congrArg (fun (f : ↥C) => (f : ↥(adelicBorel (𝓞 K) K ⊓ adelicMaximalCompact K) → ℂ) ⟨g, Subgroup.mem_inf.mpr ⟨hg, hgK⟩⟩) h1
-        simp only [cl, Ws31.SectionExt.classHom_apply, Ws31.SectionExt.bchar] at h2
+        simp only [cl, Ws31.SectionExt.bchar] at h2
         exact h2.symm
 
       have hext : ∀ j ∈ J, ∃ φ : ℂ → AdelicGL2 (𝓞 K) K → ℂ, Adm hαm₀ μ₀ ν₀ φ ∧
@@ -1682,7 +1675,7 @@ theorem solution
         (fun l g u hu => (hφadm l).2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 0 g u hu)
         (fun l => (hφadm l).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 0)
         hliφ
-      simpa [hJ] using hcard
+      simpa using hcard
 
     calc m = (Finset.univ : Finset (Fin m)).card := by simp
       _ = ∑ c ∈ (Finset.univ : Finset ↥C), (Finset.univ.filter (fun j => cl j = c)).card :=
@@ -1711,7 +1704,7 @@ theorem solution
     obtain ⟨a, haD⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).mp (hspan D)
     refine ⟨a, fun k => ?_, fun i hi => ?_⟩
     · have := congrFun haD k
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at this
+      simp only [Finset.sum_apply, smul_eq_mul] at this
       exact this.symm
     ·
       by_contra hne
@@ -1723,7 +1716,7 @@ theorem solution
         apply hne
         intro g hg hgK
         have := congrArg (fun f : ↥(adelicBorel (𝓞 K) K ⊓ adelicMaximalCompact K) →* ℂ => f ⟨g, Subgroup.mem_inf.mpr ⟨hg, hgK⟩⟩) h
-        simp only [χ, χD, Ws31.SectionExt.classHom_apply, Ws31.SectionExt.bchar] at this
+        simp only [χD, Ws31.SectionExt.classHom_apply, Ws31.SectionExt.bchar] at this
         exact this.symm
 
       let S : Finset (↥(adelicBorel (𝓞 K) K ⊓ adelicMaximalCompact K) →* ℂ) := insert χD (Finset.univ.image χ)
@@ -1747,7 +1740,7 @@ theorem solution
           · rw [← Finset.sum_fiberwise_of_maps_to (s := Finset.univ) (t := S) (g := χ) (fun j _ => hχS j)]
             refine Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun j hj => ?_
             rw [(Finset.mem_filter.mp hj).2]; ring
-          · simp only [mul_ite, mul_zero, Finset.sum_ite_eq', Finset.sum_ite_eq, if_pos hDS]
+          · simp only [mul_ite, mul_zero, Finset.sum_ite_eq', if_pos hDS]
         rw [hre, sub_eq_zero]
         calc ∑ j, a j * (χ j t * R (e j) k) = ∑ j, a j * (Ws31.SectionExt.classHom K (e j).1.1.1 (e j).1.1.2 t * R (e j) k) := rfl
           _ = Ws31.SectionExt.classHom K μ ν t * R D k := hpt
@@ -1766,7 +1759,7 @@ theorem solution
       have hpart : ∑ j, (if χ j = χ i then a j else 0) • R (e j) = 0 := by
         funext k
         have := congrFun hgi k
-        simp only [g, if_neg hχi, sub_zero, Pi.zero_apply] at this
+        simp only [g, if_neg hχi, sub_zero] at this
         simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
         have key : ∑ x, (if χ x = χ i then a x else 0) * R (e x) k =
             ∑ j ∈ Finset.univ.filter (fun j => χ j = χ i), a j * R (e j) k := by
@@ -1774,5 +1767,5 @@ theorem solution
           exact Finset.sum_congr rfl fun j _ => by split_ifs <;> simp
         rw [key]; exact this
       have hzero := (Fintype.linearIndependent_iff.mp hli) (fun j => if χ j = χ i then a j else 0) hpart i
-      simp only [if_pos rfl] at hzero
+      simp only at hzero
       exact hi hzero

@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_DrinfeldGlobal_exists_sub_map_mem_maximalIdeal_pow_of_originChart_powerSeries
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_DrinfeldGlobal_exists_sub_map_mem_maximalIdeal_pow_of_originChart_powerSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

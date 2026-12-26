@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_mem_range_binaryFormRepSL_T_zpow_sub_one
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem binaryFormRepSL_T_zpow_mono (h : ℤ) {b : ℕ} (hb : b ≤ n) :
   apply Subtype.ext
   rw [binaryFormRepSL_apply_coe, coe_mono K n hb, Submodule.coe_sum, map_mul, map_pow, map_pow, binarySubst_X,
     binarySubst_X, Fin.sum_univ_two, Fin.sum_univ_two]
-  simp only [ModularGroup.coe_T_zpow, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [ModularGroup.coe_T_zpow, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, Matrix.empty_val', Int.cast_one, Int.cast_zero, map_one, map_zero, one_mul, zero_mul,
     add_zero]
   rw [add_comm (C (h : K) * X 0) (X 1), add_pow, Finset.mul_sum]

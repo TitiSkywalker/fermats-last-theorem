@@ -1,6 +1,11 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
-import P2M.Sol.S_CuspForm_heckeAlgebra_ringHom_ext_of_primeFactors_subset
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import P2M.Sol.S_CuspForm_heckeAlgebra_ringHom_ext_of_primeFactors_subset
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem CuspForm.heckeAlgebra_ringHom_ext_of_primeFactors_subset {N : ℕ} [NeZero N] {S : Set ℕ}
     (hNS : ∀ q : ℕ, q.Prime → q ∣ N → q ∈ S)

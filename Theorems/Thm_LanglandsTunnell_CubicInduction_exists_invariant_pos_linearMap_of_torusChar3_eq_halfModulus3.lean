@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_exists_invariant_pos_linearMap_of_torusChar3_eq_halfModulus3
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_exists_invariant_pos_linearMap_of_torusChar3_eq_halfModulus3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply
 
 set_option autoImplicit false

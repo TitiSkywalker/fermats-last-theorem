@@ -1,17 +1,18 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_EllipticCurve_ValuationInfty
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_smul_eq_of_functionField_algEquiv
-import Theorems.Thm_WeierstrassCurve_Affine_algebraMap_mk_C_X_notMem_toValuationSubring_placeOfPoint_zero
-import Theorems.Thm_WeierstrassCurve_Affine_FunctionField_eq_valuationSubring_of_X_not_mem
-import Theorems.Thm_AlgebraicCurve_Place_eq_ofHeightOneSpectrum_of_XClass_mem_nonunits_of_YClass_mem_nonunits
-import Theorems.Thm_WeierstrassCurve_Affine_placeOfPoint_some_eq_ofHeightOneSpectrum
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_isMaximal
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_ne_bot
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_EllipticCurve_ValuationInfty
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_smul_eq_of_functionField_algEquiv
+public import Theorems.Thm_WeierstrassCurve_Affine_algebraMap_mk_C_X_notMem_toValuationSubring_placeOfPoint_zero
+public import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_isMaximal
+public import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_ne_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_exists_variableChange_forall_restrictAlong_placeOfPoint_eq_of_algEquiv
 attribute [-instance] WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral
 attribute [-simp] WeierstrassCurve.Affine.ratFuncToFunctionField_algebraMap WeierstrassCurve.Affine.pointHom_mk_C_C WeierstrassCurve.Affine.Point.yc_some WeierstrassCurve.Affine.Point.xc_some WeierstrassCurve.Affine.pointPull_algebraMap WeierstrassCurve.Affine.pointHom_mk_C_X WeierstrassCurve.Affine.pointHom_mk_Y WeierstrassCurve.Affine.placeOf_asIdeal
@@ -40,8 +41,7 @@ theorem mem_restrictAlong_iff {K L L' : Type*} [Field K] [Field L] [Field L'] [A
 theorem mem_nonunits_restrictAlong_iff {K L L' : Type*} [Field K] [Field L] [Field L'] [Algebra K L] [Algebra K L']
     (e : L ≃ₐ[K] L') (he : e.toAlgHom.toRingHom.IsIntegral) (w : Place K L') (f : L) :
     f ∈ (w.restrictAlong e.toAlgHom he).toValuationSubring.nonunits ↔ e f ∈ w.toValuationSubring.nonunits := by
-  simp only [ValuationSubring.mem_nonunits_iff_or, mem_restrictAlong_iff, AlgEquiv.toAlgHom_eq_coe,
-    AlgEquiv.coe_algHom, map_inv₀, EmbeddingLike.map_eq_zero_iff]
+  simp only [ValuationSubring.mem_nonunits_iff_or, mem_restrictAlong_iff, AlgEquiv.coe_algHom, map_inv₀, EmbeddingLike.map_eq_zero_iff]
 
 theorem const_mul_mem_nonunits {K L : Type*} [Field K] [Field L] [Algebra K L] (v : Place K L)
     (c : K) {g : L} (hg : g ∈ v.toValuationSubring.nonunits) :
@@ -125,7 +125,7 @@ theorem main {W₁ W₂ : WeierstrassCurve.Affine F} [W₁.IsElliptic] [W₂.IsE
             algebraMap (D • W₂).toAffine.CoordinateRing (D • W₂).toAffine.FunctionField
               (CoordinateRing.XClass (D • W₂).toAffine x₁) := by
         rw [algebraMap_XClass, algebraMap_XClass, map_sub, hx, AlgEquiv.commutes, vcX]
-        simp only [map_add, map_mul, map_pow]
+        simp only [map_add, map_mul]
         ring
       rw [key]
       exact const_mul_mem_nonunits _ _ (GenusOnePlaceGate.IsCentred.XClass_mem_nonunits x₁ y₁ h₁)
@@ -139,7 +139,7 @@ theorem main {W₁ W₂ : WeierstrassCurve.Affine F} [W₁.IsElliptic] [W₂.IsE
               algebraMap (D • W₂).toAffine.CoordinateRing (D • W₂).toAffine.FunctionField
                 (CoordinateRing.XClass (D • W₂).toAffine x₁) := by
         rw [algebraMap_YClass, algebraMap_YClass, algebraMap_XClass, map_sub, hy, AlgEquiv.commutes, vcY]
-        simp only [map_add, map_mul, map_pow]
+        simp only [map_add, map_mul]
         ring
       rw [key]
       exact add_mem_nonunits _ (const_mul_mem_nonunits _ _ (GenusOnePlaceGate.IsCentred.YClass_mem_nonunits x₁ y₁ h₁))

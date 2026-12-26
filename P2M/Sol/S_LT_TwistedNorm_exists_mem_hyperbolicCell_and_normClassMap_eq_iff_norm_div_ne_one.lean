@@ -1,6 +1,12 @@
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import P2M.Util
+module
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_TwistedNorm_exists_mem_hyperbolicCell_and_normClassMap_eq_iff_norm_div_ne_one
 
 set_option autoImplicit false
@@ -60,7 +66,7 @@ theorem mul_apply_of_upper (P Q : GL (Fin 2) L)
     ((P * Q : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 1 =
         (P : Matrix (Fin 2) (Fin 2) L) 1 1 * (Q : Matrix (Fin 2) (Fin 2) L) 1 1 := by
   refine ⟨?_, ?_, ?_⟩ <;>
-    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hP, hQ]
+    simp [Units.val_mul, Matrix.mul_apply, hP, hQ]
 
 theorem map_apply_entries (δ : GL (Fin 2) L) (i j : Fin 2) (k : ℕ) :
     (((Matrix.GeneralLinearGroup.map (n := Fin 2) τ)^[k] δ : GL (Fin 2) L) :

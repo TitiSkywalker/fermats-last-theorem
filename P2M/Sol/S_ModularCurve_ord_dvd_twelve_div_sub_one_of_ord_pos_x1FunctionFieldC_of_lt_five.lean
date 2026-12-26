@@ -1,15 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_ModularCurve_exists_isGalois_ord_dvd_six_qExpFunctionFieldC_gammaH_of_char_three
-import Theorems.Thm_ModularCurve_exists_isGalois_ord_dvd_twelve_qExpFunctionFieldC_gammaH_of_char_two
-import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Theorems.Thm_ModularCurve_exists_isGalois_ord_dvd_six_qExpFunctionFieldC_gammaH_of_char_three
+public import Theorems.Thm_ModularCurve_exists_isGalois_ord_dvd_twelve_qExpFunctionFieldC_gammaH_of_char_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ord_dvd_twelve_div_sub_one_of_ord_pos_x1FunctionFieldC_of_lt_five
 attribute [-instance] ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors
 attribute [-instance] AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
@@ -41,7 +43,7 @@ theorem gammaH_bot (M : ℕ) [NeZero M] :
     rw [Subgroup.mem_bot] at h
     have hd : ((A 1 1 : ℤ) : ZMod M) = 1 := by
       have := congrArg (fun u : (ZMod M)ˣ => (u : ZMod M)) h
-      simpa [CohCarrier.val_gamma0Units, Gamma0Map] using this
+      simpa [Gamma0Map] using this
     have hc : ((A 1 0 : ℤ) : ZMod M) = 0 := Gamma0_mem.mp hA
     have hda := CohCarrier.Gamma0_d_mul_a M ⟨A, hA⟩
     simp only [hd, one_mul] at hda
@@ -51,7 +53,7 @@ theorem gammaH_bot (M : ℕ) [NeZero M] :
     refine ⟨hA, ?_⟩
     rw [Subgroup.mem_bot]
     ext
-    simp [CohCarrier.val_gamma0Units, Gamma0Map, hd]
+    simp [Gamma0Map, hd]
 
 variable {κ : Type*} [Field κ] {K₀ L : Type*} [Field K₀] [Field L] [Algebra κ K₀] [Algebra κ L]
 

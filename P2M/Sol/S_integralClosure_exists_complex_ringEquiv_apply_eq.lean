@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_integralClosure_exists_complex_ringEquiv_apply_eq
 
 open scoped Pointwise
@@ -139,7 +145,7 @@ theorem core {B F : Type*} [CommRing B] [IsDomain B] [Field F] [CharZero F] [IsA
   haveI hPp : P.IsPrime := RingHom.ker_isPrime φ
   haveI hQp : Q.IsPrime := RingHom.ker_isPrime ψ
   have hunder : P.under ℤ = Q.under ℤ := by
-    simp only [Ideal.under, hP, hQ, RingHom.comap_ker]
+    simp only [hP, hQ, RingHom.comap_ker]
     rw [RingHom.ext_int (φ.comp (algebraMap ℤ B)) (ψ.comp (algebraMap ℤ B))]
   obtain ⟨g, hg⟩ :=
     Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite (A := ℤ) (G := Gal(F/ℚ)) P Q hunder

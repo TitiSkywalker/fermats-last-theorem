@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
 
 set_option autoImplicit false
@@ -281,7 +287,7 @@ theorem piRight_lTensor_resPi {ι : Type u} [Fintype ι] [DecidableEq ι] {V : X
   induction x using TensorProduct.induction_on with
   | zero => simp
   | add x y hx hy => simp only [map_add, Pi.add_apply, hx, hy]
-  | tmul a s => simp [TensorProduct.piRight_apply]
+  | tmul a s => simp
 
 theorem injective_baseChangeSections [Module.Flat k A] {V : X.Opens} (hV : IsCompact (V : Set X)) :
     Function.Injective (baseChangeSections k X A V) := by
@@ -354,7 +360,7 @@ theorem exact_resPi_cechDiff {ι : Type u} {V : X.Opens} (U : ι → X.Opens) (h
 theorem bijective_baseChangeSections_top [CompactSpace X] [QuasiSeparatedSpace X] [Module.Flat k A] :
     Function.Bijective (baseChangeSections k X A ⊤) := by
   classical
-  obtain ⟨ι, hfin, U, hUaff, -, hXU⟩ := exists_finite_affine_cover X (V := ⊤) (by simpa using isCompact_univ)
+  obtain ⟨ι, hfin, U, hUaff, -, hXU⟩ := exists_finite_affine_cover X (V := ⊤) (isCompact_univ)
   haveI := hfin
 
   let U' : ι → (XA k X A).Opens := fun i => (fstA k X A) ⁻¹ᵁ (U i)
@@ -398,7 +404,7 @@ theorem bijective_baseChangeSections_top [CompactSpace X] [QuasiSeparatedSpace X
       res A (XA k X A) _ (baseChangeSections k X A (U ij.1) (eP (a ⊗ₜ p) ij.1)) -
         res A (XA k X A) _ (baseChangeSections k X A (U ij.2) (eP (a ⊗ₜ p) ij.2))
     rw [res_baseChangeSections, res_baseChangeSections]
-    simp only [eP, eQ, TensorProduct.piRight_apply, TensorProduct.piRightHom_tmul]
+    simp only [eP, TensorProduct.piRight_apply, TensorProduct.piRightHom_tmul]
     change baseChangeSections k X A _ (a ⊗ₜ (res k X _ (p ij.1) - res k X _ (p ij.2))) = _
     rw [TensorProduct.tmul_sub, map_sub]
     rfl

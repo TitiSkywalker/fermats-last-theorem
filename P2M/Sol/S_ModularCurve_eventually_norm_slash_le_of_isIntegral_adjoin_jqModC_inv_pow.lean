@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import Theorems.Thm_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant
-import Theorems.Thm_ModularForm_levelOne_weight_four_qCoeff_one
-import Theorems.Thm_ModularForm_levelOne_weight_six_qCoeff_one
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Theorems.Thm_ModularCurve_tendsto_atImInfty_of_hasSum_qParam
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
+public import Theorems.Thm_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant
+public import Theorems.Thm_ModularForm_levelOne_weight_four_qCoeff_one
+public import Theorems.Thm_ModularForm_levelOne_weight_six_qCoeff_one
+public import Theorems.Thm_ModularCurve_tendsto_atImInfty_of_hasSum_qParam
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eventually_norm_slash_le_of_isIntegral_adjoin_jqModC_inv_pow
 
 p2m_open "UpperHalfPlane ModularCurve~coeffEmb_jq"
@@ -85,7 +89,7 @@ theorem nice_of_modularForm {F : Type*} {Γ : Subgroup (GL (Fin 2) ℝ)} {k : �
     [ModularFormClass F Γ k] (f : F) (h1 : (1 : ℝ) ∈ Γ.strictPeriods) : Nice (f : ℍ → ℂ) := by
   haveI : Fact (IsCusp OnePoint.infty Γ) := ⟨Subgroup.isCusp_of_mem_strictPeriods one_pos h1⟩
   refine ⟨?_, ModularFormClass.holo f, ModularFormClass.bdd_at_infty f⟩
-  simpa using SlashInvariantFormClass.periodic_comp_ofComplex (h := 1) f h1
+  exact SlashInvariantFormClass.periodic_comp_ofComplex (h := 1) f h1
 
 def ofMF {F : Type*} {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} [FunLike F ℍ ℂ]
     [ModularFormClass F Γ k] (f : F) (h1 : (1 : ℝ) ∈ Γ.strictPeriods) : 𝒩 :=
@@ -411,7 +415,7 @@ theorem solution
     rw [Subgroup.mem_strictPeriods_iff]
     refine ⟨ModularGroup.T, hT, ?_⟩
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]
+    fin_cases i <;> fin_cases j <;> simp [ModularGroup.T]
   obtain ⟨n, μ, K, hK, hE⟩ := ANb.coreC (ANb.ofMF g h1) (ANb.ofMF h h1) X hX M m h₂
 
   let κ0 : ℕ → ℝ := fun i => ‖PowerSeries.coeff 0 (qExpansion 1 (K i : ℍ → ℂ))‖ + 1
@@ -488,7 +492,7 @@ theorem solution
   have hid : u ^ n * ModularForm.E₄ z ^ (3 * μ) +
       ∑ i ∈ Finset.range n, (K i : ℍ → ℂ) z * (u ^ i * v ^ (n - i)) = 0 := by
     have := congrArg (ANb.ev z) hE
-    simp only [map_add, map_sum, map_mul, map_pow, map_zero, ANb.ev_apply] at this
+    simp only [map_add, map_sum, map_pow, map_zero, ANb.ev_apply] at this
     exact this
   clear_value u v
 
@@ -515,7 +519,7 @@ theorem solution
       · exact pow_eq_zero_iff' |>.mp h1 |>.1
       · exact absurd (pow_eq_zero_iff' |>.mp h1 |>.1) hE4z0
     have hg0 : g z = 0 := by
-      simp only [hu, mul_eq_zero, pow_eq_zero_iff', ne_eq] at hu0
+      simp only [hu, mul_eq_zero, pow_eq_zero_iff'] at hu0
       rcases hu0 with (⟨h1, _⟩ | ⟨h1, _⟩) | ⟨h1, _⟩
       · exact h1
       · exact absurd h1 hE4z0
@@ -600,7 +604,7 @@ theorem solution
     have h1 : (1 / 2 : ℝ) ^ 3 < ‖a‖ ^ 3 := pow_lt_pow_left₀ ha_lo (by norm_num) three_ne_zero
     have h2 : ‖U‖ * ‖d‖ ≤ C * η₀ := mul_le_mul hUC hd.le (norm_nonneg _) hC0
     rw [← hT] at h2
-    nlinarith
+    linarith
   · have h2M : 2 * M ≠ 0 := by omega
     have hrhs : ‖U‖ * Q ^ (2 * M) * ‖d‖ * ‖a‖ ^ (4 * (m * M)) ≤ C * Q ^ (2 * M) * η₀ * (3 / 2) ^ (4 * (m * M)) := by
       refine mul_le_mul ?_ (pow_le_pow_left₀ (norm_nonneg _) ha_hi.le _) (by positivity) ?_

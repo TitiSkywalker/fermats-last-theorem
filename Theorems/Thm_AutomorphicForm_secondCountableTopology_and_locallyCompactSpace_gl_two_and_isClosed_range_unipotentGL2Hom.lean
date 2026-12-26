@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_Completion_Finite
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_secondCountableTopology_and_locallyCompactSpace_gl_two_and_isClosed_range_unipotentGL2Hom
+module
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_Completion_Finite
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_secondCountableTopology_and_locallyCompactSpace_gl_two_and_isClosed_range_unipotentGL2Hom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

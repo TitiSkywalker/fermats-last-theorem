@@ -1,6 +1,12 @@
-import Mathlib.Algebra.Module.ZLattice.Summable
-import P2M.Util
-import P2M.Sol.S_ZLattice_summable_and_tsum_inv_norm_pow_le_of_separated
+module
+public import Mathlib.Algebra.Module.ZLattice.Summable
+public import P2M.Util
+public import P2M.Sol.S_ZLattice_summable_and_tsum_inv_norm_pow_le_of_separated
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ZLattice.summable_and_tsum_inv_norm_pow_le_of_separated
     {W : Type} [Fintype W] {ι : Type} {r : ℝ} (hr : 0 < r) {v : ι → W → ℝ}

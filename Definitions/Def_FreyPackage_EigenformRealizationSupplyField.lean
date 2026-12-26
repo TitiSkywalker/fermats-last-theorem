@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_ResidualRealization
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_FLTPrelim_ModularRep
+module
+public import Definitions.Def_ModularCurve_ResidualRealization
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_FLTPrelim_ModularRep
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import Definitions.Def_ModularCurve_SpecializeModuli
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Theorems.Thm_ModularCurve_eq_charLGeomPlaceEquiv_placeInfty_of_ord_neg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+public import Definitions.Def_ModularCurve_SpecializeModuli
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Theorems.Thm_ModularCurve_eq_charLGeomPlaceEquiv_placeInfty_of_ord_neg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_frobOnPlacesGeomLevel_charLGeomPlaceEquiv_placeInfty
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one
@@ -21,7 +26,7 @@ variable (k : Type*) [Field k]
 private theorem pin_ratFuncEquivCharLOneC_X :
     ratFuncEquivCharLOneC k RatFunc.X = ⟨jqModC k, jqModC_mem k 1⟩ := by
   apply Subtype.ext
-  simp only [ratFuncEquivCharLOneC, AlgEquiv.trans_apply]
+  simp only [AlgEquiv.trans_apply]
   exact RatFunc.algEquivOfTranscendental_X (f := jqModC k) (h := transcendental_jqModC k)
 
 private theorem pin_ord_charLGeomPlaceEquiv (v₀ : Place k (RatFunc k)) (f : RatFunc k) :
@@ -64,5 +69,5 @@ theorem solution
   have h2 : 0 ≤ inf.ord (J ^ q) := Place.ord_nonneg_of_mem _ hmem
   rw [← zpow_natCast, Place.ord_zpow] at h2
   have hq : (0 : ℤ) < (q : ℤ) := by exact_mod_cast (Fact.out : q.Prime).pos
-  have h3 : 0 ≤ inf.ord J := le_of_mul_le_mul_left (by simpa using h2) hq
+  have h3 : 0 ≤ inf.ord J := le_of_mul_le_mul_left (h2) hq
   exact absurd hneg (not_lt.mpr h3)

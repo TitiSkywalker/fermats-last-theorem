@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_FunctionFieldWeilPairingDivisorial
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_FunctionFieldWeilPairingDivisorial
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_DivisorialWeilPairingData_pair_semilinearSmul
 set_option autoImplicit false
 

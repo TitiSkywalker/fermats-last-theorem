@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_ModularCurve_exists_orbitMap_torsionOrbit_places_qExpFunctionFieldC_gammaH
-import Theorems.Thm_WeierstrassCurve_natCard_torsionOrbit_and_exists_surjective_doubleCoset_of_char_two
-import Theorems.Thm_MulAction_natCard_fixedBy_of_isPretransitive_of_card_eq_twelve
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_ModularCurve_exists_orbitMap_torsionOrbit_places_qExpFunctionFieldC_gammaH
+public import Theorems.Thm_WeierstrassCurve_natCard_torsionOrbit_and_exists_surjective_doubleCoset_of_char_two
+public import Theorems.Thm_MulAction_natCard_fixedBy_of_isPretransitive_of_card_eq_twelve
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ord_census_qExpFunctionFieldC_gammaH_of_char_two
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation
 attribute [-instance] AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
@@ -34,8 +38,7 @@ section CharTwo
 
 variable {K : Type*} [Field K] [CharP K 2]
 
-theorem two_eq_zero : (2 : K) = 0 := by
-  simpa using CharP.cast_eq_zero K 2
+theorem two_eq_zero : (2 : K) = 0 := CharP.cast_eq_zero K 2
 
 theorem three_eq_one : (3 : K) = 1 := by
   have : (3 : K) = 2 + 1 := by norm_num
@@ -115,7 +118,7 @@ def E₀ : WeierstrassCurve K := ⟨0, 0, 1, 0, 0⟩
 
 theorem E₀_Δ : (E₀ K).Δ = 1 := by
   simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈, E₀_a₁, E₀_a₂, E₀_a₃, E₀_a₄, E₀_a₆]
+    E₀_a₁, E₀_a₂, E₀_a₃, E₀_a₄, E₀_a₆]
   have h2 := two_eq_zero (K := K)
   linear_combination (-14 : K) * h2
 
@@ -252,7 +255,7 @@ theorem ε_mul_ε : (ε : VariableChange K) * ε = 1 := by
   · simp [mul_u]
   · simp [mul_r]
   · simp [mul_s]
-  · simp only [mul_t, ε_t, ε_u, ε_r, one_t, Units.val_one]; simpa using add_self (1 : K)
+  · simp only [mul_t, ε_u, ε_r, one_t, Units.val_one]; simpa using add_self (1 : K)
 
 theorem ε_sq : (ε : VariableChange K) ^ 2 = 1 := by rw [sq, ε_mul_ε]
 
@@ -284,7 +287,7 @@ theorem αv_sq : αv ω ^ 2 = ε := by
   ext
   · simp [mul_u]
   · simp only [mul_r, αv_r, αv_u, Units.val_one, ε_r]; simpa using add_self (1 : K)
-  · simp only [mul_s, αv_s, αv_u, Units.val_one, ε_s]; simpa using add_self (1 : K)
+  · simp only [mul_s, αv_s, αv_u, ε_s]; simpa using add_self (1 : K)
   · simp only [mul_t, αv_t, αv_u, αv_r, αv_s, Units.val_one, ε_t]
     have := add_self ω
     linear_combination this
@@ -297,11 +300,11 @@ theorem αv_ne_ε : αv ω ≠ ε := by
 
 omit hω in
 theorem βv_smul (u : Kˣ) (hu : (u : K) ^ 3 = 1) : βv u • E₀ K = E₀ K :=
-  (smul_E₀_eq_iff _).2 ⟨by simpa using hu, by simp, by simp, by simp⟩
+  (smul_E₀_eq_iff _).2 ⟨hu, by simp, by simp, by simp⟩
 
 omit hω in
 theorem βv_pow_three (u : Kˣ) (hu : (u : K) ^ 3 = 1) : βv u ^ 3 = 1 := by
-  have hu' : u ^ 3 = 1 := Units.ext (by simpa using hu)
+  have hu' : u ^ 3 = 1 := Units.ext (hu)
   rw [pow_succ, sq]
   ext
   · simp only [mul_u, βv_u, one_u]; rw [← hu']; simp [pow_succ]
@@ -354,7 +357,7 @@ theorem sq_or_cube_mem {γ : VariableChange K} (hγ : γ • E₀ K = E₀ K) :
       rcases mul_eq_zero.mp this with h0 | h0
       · exact absurd (sub_eq_zero.mp h0) hu1
       · exact h0
-    have hU3 : γ.u ^ 3 = 1 := Units.ext (by simpa using hu3)
+    have hU3 : γ.u ^ 3 = 1 := Units.ext (hu3)
 
     set c : K := γ.s ^ 3 * (γ.u : K) + γ.t with hc
     have hcc : c ^ 2 + c = 0 := by
@@ -440,7 +443,7 @@ theorem natCard_units_cube : Nat.card {u : Kˣ // (u : K) ^ 3 = 1} = 3 := by
       rw [mem_rootsOfUnity]
       constructor
       · intro h; exact Units.ext (by simpa using h)
-      · intro h; have := congrArg Units.val h; simpa using this)
+      · intro h; have := congrArg Units.val h; exact this)
   rw [Nat.card_congr e]
   exact (isPrimitiveRoot_omega ω hω).card_rootsOfUnity
 
@@ -481,13 +484,13 @@ theorem natCard_st [DecidableEq K] :
         rintro ⟨⟨s, t⟩, hs, ht⟩
         dsimp only at hs ht
         apply Subtype.ext
-        simp only [Prod.mk.injEq, true_and]
+        simp only [true_and]
         rcases (t_values ω hω hs).1 ht with h | h
         · have hne : ¬ (t = base s + 1) := by
             rw [h]; intro h'
             have : (1 : K) = 0 := by linear_combination -h'
             exact one_ne_zero this
-          simp only [hne, decide_false]
+          simp only [hne]
           rw [h]; simp [hbase]
         · simp only [h, decide_true]
           simp [hbase]
@@ -592,7 +595,7 @@ theorem G_sq_or_cube (g : G K) : g ^ 2 = 1 ∨ g ^ 3 = 1 := by
         ((γ : G K)) ^ n = 1 := by
       intro n hn
       rw [← QuotientGroup.mk_pow, QuotientGroup.eq_one_iff, mem_Zε_iff]
-      simpa using hn
+      exact hn
     rcases sq_or_cube_mem hγ with h | h | h | h
     · exact Or.inl (key 2 (Or.inl h))
     · exact Or.inl (key 2 (Or.inr h))
@@ -801,7 +804,7 @@ theorem neg_mem_orbH {A : Type*} [AddCommGroup A] {P T : A} (hP : M • P = 0)
 theorem image_orbH {A B : Type*} [AddCommGroup A] [AddCommGroup B] (φ : A →+ B) (P : A) :
     φ '' orbH H P = orbH H (φ P) := by
   ext Q
-  simp only [Set.mem_image, mem_orbH_iff, usmul_def]
+  simp only [mem_orbH_iff, usmul_def]
   constructor
   · rintro ⟨T, ⟨u, hu, rfl⟩, rfl⟩
     exact ⟨u, hu, by rw [map_nsmul]⟩
@@ -956,11 +959,11 @@ theorem mk_αΓ_sq : (QuotientGroup.mk (αΓ ω hω) : G K) ^ 2 = 1 := by
 
 theorem mk_βΓ_ne_one : (QuotientGroup.mk (βΓ ω hω) : G K) ≠ 1 := by
   rw [Ne, QuotientGroup.eq_one_iff, mem_Zε_iff, not_or]
-  exact ⟨βv_ne_one _ (by simpa using omega_ne_one ω hω), βv_ne_ε _ (by simpa using omega_ne_one ω hω)⟩
+  exact ⟨βv_ne_one _ (omega_ne_one ω hω), βv_ne_ε _ (by simpa using omega_ne_one ω hω)⟩
 
 theorem mk_βΓ_pow_three : (QuotientGroup.mk (βΓ ω hω) : G K) ^ 3 = 1 := by
   rw [← QuotientGroup.mk_pow, QuotientGroup.eq_one_iff, mem_Zε_iff]
-  left; exact βv_pow_three _ (by simpa using omega_pow_three ω hω)
+  left; exact βv_pow_three _ (omega_pow_three ω hω)
 
 theorem natCard_fixedBy_orbit (γ : Γ K) (s : XH K M H) :
     Nat.card (fixedBy (orbit (G K) s) (QuotientGroup.mk γ : G K)) =
@@ -1291,8 +1294,8 @@ theorem census (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) (hM : ¬ 2 ∣ M)
 
   obtain ⟨hcardX, ⟨c₃, hc₃s, hc₃⟩, ⟨c₂, hc₂s, hc₂⟩⟩ :=
     WeierstrassCurve.natCard_torsionOrbit_and_exists_surjective_doubleCoset_of_char_two
-      (Units.mk0 ω (omega_ne_zero ω hω)) (by simpa using omega_pow_three ω hω)
-      (by simpa using omega_ne_one ω hω) M hMK H
+      (Units.mk0 ω (omega_ne_zero ω hω)) (omega_pow_three ω hω)
+      (omega_ne_one ω hω) M hMK H
 
   have hc₃' : ∀ s s' : XH K M H, c₃ s = c₃ s' ↔ ∃ k : ℕ, βΓ ω hω ^ k • s = s' := by
     intro s s'

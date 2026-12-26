@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Valued_multipliable_one_add_of_tendsto_cofinite_zero
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Valued_multipliable_one_add_of_tendsto_cofinite_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

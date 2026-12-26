@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Theorems.Thm_Representation_exists_extend_forall_apply_mul_of_injective
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Theorems.Thm_Representation_exists_extend_forall_apply_mul_of_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_le_iSup_typeSubmodule_dual_of_invariant_pairing
 
 set_option autoImplicit false
@@ -86,7 +91,7 @@ theorem solution
   have hρJ : ∀ (k : K) (x : WJ) (j : J), ρJ k x j = (ρ j.1.1) k (x j) := fun k x j => rfl
   let TJ : WJ →ₗ[ℂ] (G → ℂ) := ∑ j : J, (j.1.2.1) ∘ₗ LinearMap.proj j
   have hTJ_apply : ∀ x : WJ, TJ x = ∑ j : J, j.1.2.1 (x j) := fun x => by
-    simp only [TJ, LinearMap.sum_apply, LinearMap.comp_apply]
+    simp only [TJ, LinearMap.sum_apply]
     rfl
   have hTJ : ∀ (k : K) (x : WJ) (y : G), TJ (ρJ k x) y = TJ x (y * ι k) := by
     intro k x y
@@ -205,7 +210,7 @@ theorem solution
     apply LinearMap.ext
     intro x
     conv_lhs => rw [show x = ∑ j : J, Pi.single j (x j) from (Finset.univ_sum_single x).symm]
-    simp only [map_sum, LinearMap.sum_apply, LinearMap.comp_apply]
+    simp only [map_sum, LinearMap.sum_apply]
     rfl
   rw [ht_eq, hsplit, map_sum]
   refine Submodule.sum_mem _ fun j _ => Submodule.mem_iSup_of_mem j.1.1 (Submodule.subset_span ?_)

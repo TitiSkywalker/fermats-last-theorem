@@ -1,9 +1,16 @@
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_DedekindDomain_FiniteAdeleRing_TensorRestrictedProduct
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+module
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_DedekindDomain_FiniteAdeleRing_TensorRestrictedProduct
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option maxSynthPendingDepth 3
 set_option Elab.async false
+set_option Elab.async true
 
 /-- A `SemialgHom` (i.e., `ψ` such that `ψ (r • a) = φ r • ψ a` for some `φ : R →+* S`) that
 is also continuous. -/
@@ -537,7 +544,6 @@ lemma baseChangeLinearEquiv_tmul [FiniteDimensional K L] (b : B) (x : 𝔸ᶠ[A,
   simp [baseChangeLinearEquiv, restrictedProduct_prod_equiv_apply, tensorEquivTensor_tmul,
     restrictedProduct_tensorProduct_equiv_restrictedProduct_prod_apply,
     tensorEquivRestrictedProduct_tmul, BaseChange.algebraMap_apply,
-    IsScalarTower.algebraMap_apply B L 𝔸ᶠ[B, L],
     IsScalarTower.algebraMap_apply B L (w.adicCompletion L), -Submodule.coe_pi]
   rfl
 
@@ -562,7 +568,7 @@ theorem baseChange_bijective [FiniteDimensional K L] :
     rw [LinearEquiv.coe_coe, ← IsUnit.smul_left_cancel <| IsLocalization.map_units L s]
     simp only [Algebra.smul_def, ← algebraMap_apply_eq_algebraMap, ← mul_apply]
     simp only [← Algebra.smul_def, ← map_smul]
-    simp [hl, baseChangeLinearEquiv_tmul, BaseChange.algebraMap_apply, mapSemialgHom_apply,
+    simp [hl, BaseChange.algebraMap_apply, mapSemialgHom_apply,
       SemialgHom.baseChange_of_algebraMap_tmul, Algebra.compHom_algebraMap_apply,
       TensorProduct.smul_tmul']
   | add => simp_all
@@ -667,7 +673,7 @@ lemma restrictedProduct_pi_isModuleTopology [FiniteDimensional K L] : IsModuleTo
   refine @RestrictedProduct.isModuleTopology _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ this ?_ ?_
   · exact fun v ↦ Valued.isOpen_integer (adicCompletion K v)
   · intro v
-    simp only [piAdicIntegerSubmodule, Submodule.coe_pi, Submodule.coe_restrictScalars]
+    simp only [piAdicIntegerSubmodule, Submodule.coe_restrictScalars]
     apply isOpen_set_pi _ (fun _ _ ↦ Valued.isOpen_integer _)
     rw [Set.finite_univ_iff]
     exact Extension.finite A K L B v

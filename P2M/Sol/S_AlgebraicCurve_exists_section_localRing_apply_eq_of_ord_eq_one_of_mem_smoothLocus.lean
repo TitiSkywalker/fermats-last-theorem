@@ -1,15 +1,17 @@
-import Theorems.Thm_Algebra_IsSmoothAt_flat_localization_atPrime
-import Theorems.Thm_RingHom_existsUnique_eq_smul_kaehlerDifferential_D_of_formallySmooth_of_maximalIdeal_eq_map_sup_span
-import Theorems.Thm_AlgebraicCurve_exists_finitePresentation_isLocalizationAtPrime_localRing_of_mem_smoothLocus
-import Theorems.Thm_HenselianLocalRing_moduleFinite_quotient_span_and_exists_pow_mem_of_isLocalizationAtPrime_of_mem_nonZeroDivisors
-import Theorems.Thm_Algebra_FormallySmooth_quotient_span_singleton_of_existsUnique_eq_smul_D
-import Theorems.Thm_IsLocalRing_exists_ringHom_comp_algebraMap_eq_and_ker_eq_span_of_injective_of_finite
-import Theorems.Thm_AlgebraicCurve_exists_formallySmooth_isLocalizationAtPrime_localRing_of_mem_smoothLocus
-import Theorems.Thm_AlgebraicCurve_exists_maximalIdeal_localRing_eq_map_sup_span_of_ord_eq_one_of_mem_smoothLocus
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import P2M.Util
+module
+public import Theorems.Thm_Algebra_IsSmoothAt_flat_localization_atPrime
+public import Theorems.Thm_RingHom_existsUnique_eq_smul_kaehlerDifferential_D_of_formallySmooth_of_maximalIdeal_eq_map_sup_span
+public import Theorems.Thm_AlgebraicCurve_exists_finitePresentation_isLocalizationAtPrime_localRing_of_mem_smoothLocus
+public import Theorems.Thm_HenselianLocalRing_moduleFinite_quotient_span_and_exists_pow_mem_of_isLocalizationAtPrime_of_mem_nonZeroDivisors
+public import Theorems.Thm_Algebra_FormallySmooth_quotient_span_singleton_of_existsUnique_eq_smul_D
+public import Theorems.Thm_IsLocalRing_exists_ringHom_comp_algebraMap_eq_and_ker_eq_span_of_injective_of_finite
+public import Theorems.Thm_AlgebraicCurve_exists_formallySmooth_isLocalizationAtPrime_localRing_of_mem_smoothLocus
+public import Theorems.Thm_AlgebraicCurve_exists_maximalIdeal_localRing_eq_map_sup_span_of_ord_eq_one_of_mem_smoothLocus
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_section_localRing_apply_eq_of_ord_eq_one_of_mem_smoothLocus
 
 set_option autoImplicit false
@@ -134,7 +136,7 @@ theorem solution
     have hlocQ : IsLocalization (𝔫.primeCompl.map (Ideal.Quotient.mk I)) (↥S ⧸ Ideal.span ({t} : Set ↥S)) := by
       refine IsLocalization.of_surjective 𝔫.primeCompl ↥S (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
         (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective ?_ ?_
-      · ext y; simp [algQ, RingHom.algebraMap_toAlgebra, Ideal.quotientMap_mk]
+      · ext y; simp [RingHom.algebraMap_toAlgebra, Ideal.quotientMap_mk]
       · rw [Ideal.mk_ker, Ideal.mk_ker, hImap]
     have hsub : 𝔫.primeCompl.map (Ideal.Quotient.mk I) = 𝔭.primeCompl := by
       ext y
@@ -198,7 +200,7 @@ theorem solution
     have htinv : ((t : ↥S) : F)⁻¹ ∈ R.integers := by
       obtain ⟨w, hw⟩ := hunit.exists_right_inv
       have hw' : ((t : ↥S) : F) * (w : F) = 1 := by
-        have := congrArg Subtype.val hw; simpa using this
+        have := congrArg Subtype.val hw; exact this
       rw [← eq_inv_of_mul_eq_one_right hw'] at *
       simpa [inv_inv] using w.2
     obtain ⟨ι₃, hι₃, B₃, _, _, _, 𝔫₃, _, hmain₃⟩ :=

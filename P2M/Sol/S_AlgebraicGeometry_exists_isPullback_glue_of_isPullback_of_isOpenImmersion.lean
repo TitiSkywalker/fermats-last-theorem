@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isPullback_glue_of_isPullback_of_isOpenImmersion
 
 set_option autoImplicit false
@@ -139,10 +145,8 @@ theorem quasiCompact_δ_self {P : Scheme.{u}} (j : P ⟶ Y') [Mono j] [QuasiSepa
   have h : δ f' j j = inv (pullback.diagonal j) ≫ pullback.diagonal (j ≫ f') := by
     rw [IsIso.eq_inv_comp]
     apply pullback.hom_ext
-    · simp only [δ, Category.assoc, pullback.lift_fst, pullback.diagonal_fst, pullback.diagonal_fst_assoc,
-        Category.comp_id]
-    · simp only [δ, Category.assoc, pullback.lift_snd, pullback.diagonal_snd, pullback.diagonal_snd_assoc,
-        Category.comp_id]
+    · simp only [δ, Category.assoc, pullback.lift_fst, pullback.diagonal_fst, Category.comp_id]
+    · simp only [δ, Category.assoc, pullback.lift_snd, pullback.diagonal_snd, Category.comp_id]
   rw [h]; infer_instance
 
 theorem quasiCompact_δ_of_isPullback {P Q U : Scheme.{u}} (jA : P ⟶ Y') (jB : Q ⟶ Y')
@@ -164,10 +168,8 @@ theorem quasiCompact_δ_symm {P Q : Scheme.{u}} (jA : P ⟶ Y') (jB : Q ⟶ Y')
     [QuasiCompact (δ f' jA jB)] : QuasiCompact (δ f' jB jA) := by
   have h : δ f' jB jA = (pullbackSymmetry jB jA).hom ≫ δ f' jA jB ≫ (pullbackSymmetry (jA ≫ f') (jB ≫ f')).hom := by
     apply pullback.hom_ext
-    · simp only [δ, Category.assoc, pullback.lift_fst, pullback.lift_snd, Category.comp_id,
-        pullbackSymmetry_hom_comp_fst, pullbackSymmetry_hom_comp_snd, pullbackSymmetry_hom_comp_snd_assoc]
-    · simp only [δ, Category.assoc, pullback.lift_fst, pullback.lift_snd, Category.comp_id,
-        pullbackSymmetry_hom_comp_fst, pullbackSymmetry_hom_comp_snd, pullbackSymmetry_hom_comp_fst_assoc]
+    · simp only [δ, Category.assoc, pullback.lift_fst, pullback.lift_snd, pullbackSymmetry_hom_comp_fst, pullbackSymmetry_hom_comp_snd, pullbackSymmetry_hom_comp_snd_assoc]
+    · simp only [δ, Category.assoc, pullback.lift_fst, pullback.lift_snd, pullbackSymmetry_hom_comp_fst, pullbackSymmetry_hom_comp_snd, pullbackSymmetry_hom_comp_fst_assoc]
   rw [h]; infer_instance
 
 theorem quasiSeparated_glue {P Q U : Scheme.{u}}

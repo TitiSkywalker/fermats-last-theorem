@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_MeasureTheory_exists_isLocallyConstant_integral_subgroup_mul_eq_one
-import Mathlib.Topology.Algebra.Group.OpenMapping
-import Mathlib.Topology.Baire.LocallyCompactRegular
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_MeasureTheory_exists_isLocallyConstant_integral_subgroup_mul_eq_one
+public import Mathlib.Topology.Algebra.Group.OpenMapping
+public import Mathlib.Topology.Baire.LocallyCompactRegular
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isSectionFn_and_isLocallyConstant_of_isRegularSemisimple_of_isLocalTestFn
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ private theorem mul_cycMat (a : Matrix (Fin 2) (Fin 2) F) (e0 e1 : F) :
     a * cycMat a e0 e1 = cycMat a e0 e1 * comp a.trace a.det := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [cycMat, comp, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;>
+    simp [cycMat, comp, Matrix.mul_apply, Matrix.trace_fin_two, Matrix.det_fin_two] <;>
     ring
 
 private theorem det_cycMat_e1 (a : Matrix (Fin 2) (Fin 2) F) : (cycMat a 1 0).det = a 1 0 := by
@@ -85,7 +90,7 @@ private theorem shape_mul_comm (t d α β α' β' : F) :
     !![α, -(d * β); β, α + t * β] * !![α', -(d * β'); β', α' + t * β'] =
       !![α', -(d * β'); β', α' + t * β'] * !![α, -(d * β); β, α + t * β] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 private theorem mul_comm_of_mul_comp_eq (t d : F) (x y : Matrix (Fin 2) (Fin 2) F)
     (hx : x * comp t d = comp t d * x) (hy : y * comp t d = comp t d * y) : x * y = y * x := by

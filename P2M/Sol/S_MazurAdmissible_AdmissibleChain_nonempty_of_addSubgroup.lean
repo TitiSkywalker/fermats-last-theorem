@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_MazurAdmissible_GaloisModule
-import Theorems.Thm_MazurAdmissible_AdmissibleChain_exists_map_addEquiv
-import Theorems.Thm_MazurAdmissible_exists_admissibleChain_filtAlpha_eq_add
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_MazurAdmissible_GaloisModule
+public import Theorems.Thm_MazurAdmissible_AdmissibleChain_exists_map_addEquiv
+public import Theorems.Thm_MazurAdmissible_exists_admissibleChain_filtAlpha_eq_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MazurAdmissible_AdmissibleChain_nonempty_of_addSubgroup
 
 set_option autoImplicit false
@@ -184,7 +188,7 @@ private theorem _root_.MazurAdmissible.AdmissibleChain.step_stable {p : ℕ} (hp
       have hle := c.hmono i
       have hact := c.hact i
       rcases htag : c.tag i with _ | _
-      · simp only [htag, Bool.false_eq_true, if_false] at hact
+      · simp only [htag, if_false] at hact
         obtain ⟨a, ha⟩ := hσζ
         have h1 : Φ.φ σ x - a • x ∈ c.step i.castSucc := hact σ ζ hζ a ha x hx
         have : Φ.φ σ x = (Φ.φ σ x - a • x) + a • x := (sub_add_cancel _ _).symm
@@ -274,7 +278,7 @@ theorem AdmissibleChain.nonempty_of_addSubgroup_impl
               else IsCyclotomicStep p (Φ'.quotient N₂ hN₂) ⊥ ⊤ := by
             have hact := c.hact i
             rcases htag : c.tag i with _ | _
-            · simp only [htag, Bool.false_eq_true, if_false] at hact ⊢
+            · simp only [htag, if_false] at hact ⊢
               intro σ ζ hζ a ha x _
               induction x using QuotientAddGroup.induction_on with
               | H y =>

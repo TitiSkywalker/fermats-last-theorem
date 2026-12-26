@@ -1,7 +1,12 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import P2M.Util
-import P2M.Sol.S_NumberField_Idele_exists_lintegral_ite_ball_comp_partAt_sPartMeasure_eq_mul_lintegral_sPartMeasure_empty
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import P2M.Util
+public import P2M.Sol.S_NumberField_Idele_exists_lintegral_ite_ball_comp_partAt_sPartMeasure_eq_mul_lintegral_sPartMeasure_empty
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

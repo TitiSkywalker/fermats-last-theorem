@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LocalLanglands_HeckeCosetSystem
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_measure_setOf_integral_valuation_det_eq_geom_sum_absNorm_mul_measure_localIntegralSet
 
@@ -157,10 +163,10 @@ theorem mem_unitGrp_iff (g : GL (Fin 2) 𝕂) :
     refine mul_mem (inv_mem_of_v_eq_one K v hdet) ?_
     rw [Matrix.eta_fin_two (g : Matrix (Fin 2) (Fin 2) 𝕂), Matrix.adjugate_fin_two_of]
     fin_cases i <;> fin_cases j
-    · simpa using hg 1 1
-    · simpa using neg_mem (hg 0 1)
+    · exact hg 1 1
+    · exact neg_mem (hg 0 1)
     · simpa using neg_mem (hg 1 0)
-    · simpa using hg 0 0
+    · exact hg 0 0
 
 def shell (k : ℕ) : Set (GL (Fin 2) 𝕂) :=
   {g | (∀ i j, (g : Matrix (Fin 2) (Fin 2) 𝕂) i j ∈ 𝓸) ∧
@@ -323,7 +329,7 @@ theorem exists_lowRep {k : ℕ} {g : GL (Fin 2) 𝕂} (hg : g ∈ shell K v k) :
       · rw [vdet_mul, hdet, ((mem_unitGrp_iff K v _).mp (swapCol_mem K v)).2, mul_one]
     have hle' : Valued.v (((g * swapCol K v : GL (Fin 2) 𝕂) : Matrix (Fin 2) (Fin 2) 𝕂) 0 1) ≤
         Valued.v (((g * swapCol K v : GL (Fin 2) 𝕂) : Matrix (Fin 2) (Fin 2) 𝕂) 0 0) := by
-      rw [hgs]; simpa using hlt.le
+      rw [hgs]; exact hlt.le
     obtain ⟨a, d, c, u, had, hc, hu, hgu⟩ := exists_lowRep_of_le K v hg' hle'
     exact ⟨a, d, c, swapCol K v * u, had, hc, mul_mem (swapCol_mem K v) hu, by rw [← mul_assoc, hgu]⟩
 
@@ -361,14 +367,14 @@ theorem sub_div_unif_mem_of_residue_eq {c c' : 𝓸}
   have hmem : c - c' ∈ IsLocalRing.maximalIdeal 𝓸 := by
     rw [← IsLocalRing.residue_eq_zero_iff, map_sub, h, sub_self]
   have := (NumberField.AdelicHaar.mem_maximalIdeal_iff_valued_lt_one (𝓞 K) K v (c - c')).mp hmem
-  simpa using this
+  exact this
 
 theorem residue_eq_of_sub_eq_unif_mul {c c' : 𝓸} {m : 𝕂} (hm : m ∈ 𝓸)
     (h : (c : 𝕂) - c' = unif K v * m) :
     IsLocalRing.residue 𝓸 c = IsLocalRing.residue 𝓸 c' := by
   rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff,
     NumberField.AdelicHaar.mem_maximalIdeal_iff_valued_lt_one]
-  have hcoe : ((c - c' : 𝓸) : 𝕂) = unif K v * m := by simpa using h
+  have hcoe : ((c - c' : 𝓸) : 𝕂) = unif K v * m := h
   rw [hcoe, map_mul, v_unif]
   have hm1 : Valued.v m ≤ 1 := hm
   calc WithZero.exp (-1 : ℤ) * Valued.v m ≤ WithZero.exp (-1 : ℤ) * 1 := mul_le_mul_right hm1 _

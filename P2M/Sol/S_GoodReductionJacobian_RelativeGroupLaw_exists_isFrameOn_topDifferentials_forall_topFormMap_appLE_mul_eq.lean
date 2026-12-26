@@ -1,32 +1,24 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_unit_app_comp_pullbackComp_inv
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_bijective_smul_topFormMap_of_isFrameOn_of_isPullback
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_exists_hom_pullback_topDifferentials_map_pullbackLocalSection_topToSections_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_eq_of_map_pullbackLocalSection_topToSections_eq
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isPullback_mul_fst
-import Theorems.Thm_NeronModelInfra_TopFormOrder_topFormMap_topFormMap
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isLocallyFreeOfRank_kaehler_and_topDifferentials_of_smoothOfRelativeDimension
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_one_iff_isInvertible
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_pullback
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_pullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_exists_isUnit_smul_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_of_iSup
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_eq_pullbackComp_inv_app_comp_map_comp_of_map_pullbackLocalSection_topToSections_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_forall_map_eq_of_forall_affineOpens
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_pullbackLocalSection_opensInclusion_and_isFrameOn_iff
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_hom_app_eq_of_iSup_eq_top
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_iso_forall_pullback_mapIso_eq_of_iSup_eq_top
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isIso_of_map_pullbackLocalSection_topToSections_eq_of_isPullback_of_smoothOfRelativeDimension
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_topToSections_bijective_of_isAffineOpen
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_PresheafOfModules_ExteriorPower
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import Definitions.Def_NeronModelInfra_TopFormOrder
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_unit_app_comp_pullbackComp_inv
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_bijective_smul_topFormMap_of_isFrameOn_of_isPullback
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_eq_of_map_pullbackLocalSection_topToSections_eq
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isPullback_mul_fst
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isLocallyFreeOfRank_kaehler_and_topDifferentials_of_smoothOfRelativeDimension
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_pullback
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_exists_isUnit_smul_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_of_iSup
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_eq_pullbackComp_inv_app_comp_map_comp_of_map_pullbackLocalSection_topToSections_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_forall_map_eq_of_forall_affineOpens
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_pullbackLocalSection_opensInclusion_and_isFrameOn_iff
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_hom_app_eq_of_iSup_eq_top
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_iso_forall_pullback_mapIso_eq_of_iSup_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_isFrameOn_topDifferentials_forall_topFormMap_appLE_mul_eq
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
 attribute [-simp] PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app PresheafOfModules.pushforwardCongr_inv_app_app_apply PresheafOfModules.pushforwardNatTrans_app_app_apply PresheafOfModules.pushforwardCongr_hom_app_app_apply
@@ -308,9 +300,9 @@ lemma pullback_map_pullbackComp_hom_app {X' X P S : Scheme.{u}} (j : X' ⟶ X) (
   simp only [NatTrans.comp_app, Functor.isoWhiskerRight_hom, Functor.whiskerRight_app, Functor.whiskerLeft_app,
     Functor.associator_hom_app, Functor.comp_obj, eqToHom_app, Category.id_comp] at hL
   simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.app_hom, Iso.app_inv, eqToIso.inv, eqToHom_app,
-    Iso.refl_hom, NatTrans.id_app, Category.id_comp, Functor.comp_obj]
+    Iso.refl_hom, NatTrans.id_app, Category.id_comp]
   rw [← Category.assoc, hL]
-  simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
+  simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl]
   erw [Iso.hom_inv_id_app, Category.comp_id]
 
 lemma ΨV'_compat_assembly {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
@@ -343,7 +335,7 @@ lemma ΨV'_compat_assembly {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
   have E2' : θj = (F.map (inv θ₂) ≫ F.map cV2K.inv) ≫ compL₂K.hom ≫ congrL₂K.hom ≫ cV2K'.hom ≫ θ₂' := by
     rw [← E2]; simp
   ext
-  simp only [Functor.mapIso_hom, Iso.trans_hom, Iso.symm_hom, asIso_hom, asIso_inv, Functor.map_comp,
+  simp only [Functor.mapIso_hom, Iso.trans_hom, Iso.symm_hom, asIso_hom, Functor.map_comp,
     Category.assoc]
   rw [← reassoc_of% Em, E2']
   simp
@@ -671,7 +663,7 @@ lemma frame_cancel [Smooth g] [SmoothOfRelativeDimension d g] (r₁ r₂ : Γ(�
     r₁ = r₂ := by
   have hfr := ((ωglob'_frame g LG d).pullbackLocalSection ((V.ι ≫ g) ≫ e₀ g LG)).bijective
     (W := ((V.ι ≫ g) ≫ e₀ g LG) ⁻¹ᵁ ⊤) le_rfl le_rfl
-  simp only [CategoryTheory.homOfLE_refl, op_id, CategoryTheory.Functor.map_id, CategoryTheory.id_apply] at hfr
+  simp only [CategoryTheory.homOfLE_refl, op_id, CategoryTheory.Functor.map_id] at hfr
   exact hfr.1 h
 
 set_option maxHeartbeats 4000000 in
@@ -1704,7 +1696,7 @@ theorem appLE_appLE {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (U : Z.Open
     (e₁ : V ≤ g ⁻¹ᵁ U) (e₂ : W ≤ f ⁻¹ᵁ V) (e₃ : W ≤ (f ≫ g) ⁻¹ᵁ U) (x : Γ(Z, U)) :
     f.appLE V W e₂ (g.appLE U V e₁ x) = (f ≫ g).appLE U W e₃ x := by
   have := congrArg (fun k => (k : Γ(Z, U) ⟶ Γ(X, W)).hom x) (Scheme.Hom.appLE_comp_appLE f g U V W e₁ e₂)
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at this
+  simp only [CommRingCat.hom_comp, Function.comp_apply] at this
   exact this
 
 theorem appLE_congr {X Y : Scheme.{u}} {f f' : X ⟶ Y} (hf : f = f') (U : Y.Opens) (W : X.Opens)

@@ -1,5 +1,11 @@
-import Mathlib.RingTheory.HahnSeries.PowerSeries
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+module
+public import Mathlib.RingTheory.HahnSeries.PowerSeries
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 

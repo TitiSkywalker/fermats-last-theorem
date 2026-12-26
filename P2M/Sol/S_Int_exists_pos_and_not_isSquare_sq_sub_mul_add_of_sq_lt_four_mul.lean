@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Int_exists_pos_and_not_isSquare_sq_sub_mul_add_of_sq_lt_four_mul
 
 set_option autoImplicit false
@@ -11,7 +17,7 @@ theorem exists_shift (t n : ℤ) (htn : t ^ 2 < 4 * n) :
   set D : ℤ := 4 * n - t ^ 2 with hD
   have hD0 : 0 < D := by omega
   refine ⟨D + |t|, ?_, ?_, ?_⟩
-  · nlinarith [abs_nonneg t, sq_abs t, sq_nonneg (2 * (D + |t|) - t)]
+  · linarith [abs_nonneg t, sq_abs t, sq_nonneg (2 * (D + |t|) - t)]
   · rintro ⟨s, hs⟩
     set m : ℤ := 2 * (D + |t|) - t with hm
     have hmD : D < m := by
@@ -20,7 +26,7 @@ theorem exists_shift (t n : ℤ) (htn : t ^ 2 < 4 * n) :
     rcases le_or_gt (2 * |s|) m with h | h
     · nlinarith [sq_abs s, abs_nonneg s]
     · nlinarith [sq_abs s, abs_nonneg s]
-  · nlinarith [abs_nonneg t, sq_abs t]
+  · linarith [abs_nonneg t, sq_abs t]
 
 end U1a_8
 

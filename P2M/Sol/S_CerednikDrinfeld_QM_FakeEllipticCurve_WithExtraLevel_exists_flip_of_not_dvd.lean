@@ -1,13 +1,16 @@
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_quotient_core_of_isAlgClosed
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_isLevelIsogeny_of_finrank_kernel_eq
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isFinite_and_finrank_kernel_eq_of_comp_eq_nsmulPt_of_finrank_eq
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_zmod_prod_equiv_factorsThrough_kernel_dual_of_not_dvd
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isIso_of_forall_mapPt_eq_one_imp_eq_one
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_iff_exists_mapPt_eq_of_coprime
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_surjective_of_isAlgClosed_of_connectedSpace
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_quotient_core_of_isAlgClosed
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_isLevelIsogeny_of_finrank_kernel_eq
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isFinite_and_finrank_kernel_eq_of_comp_eq_nsmulPt_of_finrank_eq
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_zmod_prod_equiv_factorsThrough_kernel_dual_of_not_dvd
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isIso_of_forall_mapPt_eq_one_imp_eq_one
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_iff_exists_mapPt_eq_of_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_exists_flip_of_not_dvd
 attribute [-instance] GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup
 attribute [-instance] TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
@@ -86,7 +89,7 @@ theorem isClosedImmersion [IsClosedImmersion ι] [IsFinite (ι ≫ p)] : IsClose
   have ht : c₂ ≫ ι ≫ f₀ = c₁ ≫ ι ≫ f₀ := by
     rw [← hp, ← Category.assoc ι, ← Category.assoc, ← hc, Category.assoc, Category.assoc]
   have h := inj L₀ L p hp hp_hom ι hsub hdisj (c₁ ≫ ι ≫ f₀) ⟨c₁ ≫ ι, by rw [Category.assoc]⟩ ⟨c₂ ≫ ι, by rw [Category.assoc, ht]⟩
-    ⟨c₁, rfl⟩ ⟨c₂, rfl⟩ (by apply Subtype.ext; simp only [mapPt, Category.assoc]; simpa [Category.assoc] using hc)
+    ⟨c₁, rfl⟩ ⟨c₂, rfl⟩ (by apply Subtype.ext; simp only [mapPt]; simpa using hc)
   have := congrArg Subtype.val h
   exact (cancel_mono ι).1 this
 
@@ -95,7 +98,7 @@ theorem factorsThrough_iff {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) 
   constructor
   · rintro ⟨c, hc⟩
     refine ⟨⟨c ≫ ι, by rw [← hp, Category.assoc, ← Category.assoc ι, ← Category.assoc, hc]; exact Q.2⟩, ⟨c, rfl⟩, ?_⟩
-    apply Subtype.ext; simp only [mapPt, Category.assoc]; simpa [Category.assoc] using hc
+    apply Subtype.ext; simp only [mapPt]; simpa [Category.assoc] using hc
   · rintro ⟨P, ⟨c, hc⟩, rfl⟩
     exact ⟨c, by simp only [mapPt, ← Category.assoc, hc]⟩
 
@@ -165,7 +168,7 @@ theorem mapPt_comp {A A' A'' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {
     {f'' : A'' ⟶ Spec (CommRingCat.of R)} (φ : A ⟶ A') (hφ : φ ≫ f' = f) (ψ : A' ⟶ A'') (hψ : ψ ≫ f'' = f')
     {h : (φ ≫ ψ) ≫ f'' = f} {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) :
     mapPt (φ ≫ ψ) h P = mapPt ψ hψ (mapPt φ hφ P) := by
-  apply Subtype.ext; simp [mapPt, Category.assoc]
+  apply Subtype.ext; simp [mapPt]
 
 theorem mapPt_id {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {h : 𝟙 A ≫ f = f}
     {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) : mapPt (𝟙 A) h P = P := by
@@ -175,7 +178,7 @@ theorem eq_of_mapPt_id_eq {A A' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)
     {φ ψ : A ⟶ A'} {hφ : φ ≫ f' = f} {hψ : ψ ≫ f' = f}
     (h : mapPt φ hφ (⟨𝟙 A, Category.id_comp f⟩ : SchemeHomOver f f) = mapPt ψ hψ ⟨𝟙 A, Category.id_comp f⟩) : φ = ψ := by
   have := congrArg Subtype.val h
-  simpa [mapPt] using this
+  simpa using this
 
 def IsHom {X Y : Scheme.{0}} {gX : X ⟶ Spec (CommRingCat.of R)} {gY : Y ⟶ Spec (CommRingCat.of R)}
     (LX : RelativeGroupLaw R gX) (LY : RelativeGroupLaw R gY) (α : X ⟶ Y) (hα : α ≫ gY = gX) : Prop :=
@@ -337,10 +340,10 @@ theorem iso_compat {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} {k 
   have he' : e.inv ≫ u.1.f = v.1.f := by rw [← he, ← Category.assoc, e.inv_hom_id, Category.id_comp]
   have hee' : ∀ {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of k)} (P : SchemeHomOver t v.1.f),
       mapPt e.hom he (mapPt e.inv he' P) = P := by
-    intro T t P; apply Subtype.ext; simp [mapPt]
+    intro T t P; apply Subtype.ext; simp
   have he'e : ∀ {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of k)} (P : SchemeHomOver t u.1.f),
       mapPt e.inv he' (mapPt e.hom he P) = P := by
-    intro T t P; apply Subtype.ext; simp [mapPt]
+    intro T t P; apply Subtype.ext; simp
   have hehom : IsHom u.1.L v.1.L e.hom he := fun _ t P Q => he_hom t P Q
   have he'hom : IsHom v.1.L u.1.L e.inv he' := by
     intro T t P Q
@@ -451,7 +454,7 @@ theorem iso_compat {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} {k 
     show FactorsThrough Ku.levK Q ↔ FactorsThrough Kv.levK (mapPt θ.1 θ.2 Q)
     rw [hKu, hKv, ← mapPt_comp θ.1 θ.2 ψv hψv (h := by rw [Category.assoc, hψv, θ.2])]
     rw [show mapPt (θ.1 ≫ ψv) _ Q = mapPt (ψu ≫ e.hom) (by rw [Category.assoc, he, hψu]) Q from by
-      apply Subtype.ext; simp only [mapPt, hψθ]]
+      apply Subtype.ext; simp only [hψθ]]
     rw [mapPt_comp ψu hψu e.hom he, ← hehom.map_one t, mapPt_iso_eq_iff]
 
 end FLIP
@@ -499,11 +502,11 @@ theorem flip_flip {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} [NeZ
   have hψp₁ : ψ₁ ≫ p₁ = E₁.act ⟨_, hℓΛ⟩ := by
     have h := congrArg Subtype.val ((hQ₁.pψ E₁.f ⟨𝟙 _, Category.id_comp _⟩).trans
       (CerednikDrinfeld.QM.FakeEllipticCurve.pushPt_act_natCast_eq_nsmulPt E₁ hO.one_mem ℓ hℓΛ E₁.f ⟨𝟙 _, Category.id_comp _⟩).symm)
-    simpa [mapPt, pushPt] using h
+    simpa [pushPt] using h
   have hpψ₂ : p₂ ≫ ψ₂ = E₁.act ⟨_, hℓΛ⟩ := by
     have h := congrArg Subtype.val ((hQ₂.ψp E₁.f ⟨𝟙 _, Category.id_comp _⟩).trans
       (CerednikDrinfeld.QM.FakeEllipticCurve.pushPt_act_natCast_eq_nsmulPt E₁ hO.one_mem ℓ hℓΛ E₁.f ⟨𝟙 _, Category.id_comp _⟩).symm)
-    simpa [mapPt, pushPt] using h
+    simpa [mapPt] using h
   have hactℓhom : IsHom E₁.L E₁.L (E₁.act ⟨_, hℓΛ⟩) (E₁.act_over _) := fun _ t P Q => E₁.act_hom _ t P Q
   have hactℓK : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (Q : SchemeHomOver t E₁.f),
       FactorsThrough K₁.levK Q → mapPt (E₁.act ⟨_, hℓΛ⟩) (E₁.act_over _) Q = E₁.L.one t := by
@@ -553,12 +556,12 @@ theorem flip_flip {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} [NeZ
       (fun t R => by
         rw [← mapPt_comp θ.1 θ.2 (p₁ ≫ p₂) hpp (h := by rw [Category.assoc, hpp, θ.2])]
         rw [show mapPt (θ.1 ≫ p₁ ≫ p₂) _ R = pushPt (E₂.act ⟨_, hℓΛ⟩) (E₂.act_over _) R from by
-          apply Subtype.ext; simp only [mapPt, pushPt, hθpp]]
+          apply Subtype.ext; simp only [mapPt, hθpp]]
         exact CerednikDrinfeld.QM.FakeEllipticCurve.pushPt_act_natCast_eq_nsmulPt E₂ hO.one_mem ℓ hℓΛ t R)
       (fun t P => by
         rw [mapPt_comp p₁ hp₁ p₂ hp₂, ← mapPt_comp p₂ hp₂ θ.1 θ.2 (h := by rw [Category.assoc, θ.2, hp₂])]
         rw [show mapPt (p₂ ≫ θ.1) _ (mapPt p₁ hp₁ P) = mapPt ψ₁ hψ₁ (mapPt p₁ hp₁ P) from by
-          apply Subtype.ext; simp only [mapPt, hθp]]
+          apply Subtype.ext; simp only [hθp]]
         exact hQ₁.ψp t P)
       (fun R hR => by
 
@@ -581,7 +584,7 @@ theorem flip_flip {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} [NeZ
         set Q := mapPt p₁ hp₁ (mapPt θ.1 θ.2 R₀) with hQdef
         have h1 : mapPt ψ₁ hψ₁ Q = u.1.L.one _ := by
           rw [← hR, hRQ, ← mapPt_comp p₂ hp₂ θ.1 θ.2 (h := by rw [Category.assoc, θ.2, hp₂])]
-          apply Subtype.ext; simp only [mapPt, hθp]
+          apply Subtype.ext; simp only [hθp]
         rw [hRQ]
         exact (hQ₂.ker _ Q).2 ((hK₁ _ Q).2 h1))
   let eθ : E₂.A ≅ u.1.A := asIso θ.1
@@ -590,7 +593,7 @@ theorem flip_flip {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} [NeZ
       mapPt θ.1 θ.2 (mapPt p₂ hp₂ (mapPt p₁ hp₁ P)) = nsmulPt u.1.L t ℓ P := by
     intro T t P
     rw [← hQ₁.ψp t P, ← mapPt_comp p₂ hp₂ θ.1 θ.2 (h := by rw [Category.assoc, θ.2, hp₂])]
-    apply Subtype.ext; simp only [mapPt, hθp]
+    apply Subtype.ext; simp only [hθp]
   refine ⟨eθ, θ.2, hθhom, hθact, ?_, ?_⟩
   ·
     intro T t R
@@ -694,7 +697,7 @@ theorem solution
       simpa [mapPt, pushPt] using h
     · have h := congrArg Subtype.val (((hQ u).pψ (E' u).f ⟨𝟙 _, Category.id_comp _⟩).trans
         (CerednikDrinfeld.QM.FakeEllipticCurve.pushPt_act_natCast_eq_nsmulPt (E' u) hO.one_mem ℓ hℓ' (E' u).f ⟨𝟙 _, Category.id_comp _⟩).symm)
-      simpa [mapPt, pushPt] using h
+      simpa [pushPt] using h
   ·
     intro u v huv
     haveI : NeZero ℓ := ⟨hℓP.ne_zero⟩

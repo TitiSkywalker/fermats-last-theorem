@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_finiteDimensional_of_isCompactOperator_of_forall_apply_eq
 
 set_option autoImplicit false
@@ -34,5 +40,5 @@ theorem solution
     refine hK.of_isClosed_subset (hemb.isClosedMap _ Metric.isClosed_closedBall) ?_
     rintro _ ⟨w, hw, rfl⟩
     refine subset_closure ⟨(w : E), ?_, ((hWmem w).mp w.2)⟩
-    simpa using hw
+    exact hw
   exact Submodule.finiteDimensional_of_le hVW

@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isSigmaConjugate_scalar_iff_algebraMap_mem_range_norm_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -169,7 +175,7 @@ def bE (h2 : Module.finrank K L = 2) : Module.Basis (Fin 2) F (E K L F) :=
   TensorProduct.RightActions.Algebra.TensorProduct.basis F (bL g h2)
 
 theorem bE_apply (h2 : Module.finrank K L = 2) (i : Fin 2) : bE F g h2 i = bL g h2 i ⊗ₜ (1 : F) := by
-  simp [bE, TensorProduct.RightActions.Algebra.TensorProduct.basis, Algebra.TensorProduct.basis_apply]
+  simp [bE, TensorProduct.RightActions.Algebra.TensorProduct.basis]
 
 theorem bE_zero (h2 : Module.finrank K L = 2) : bE F g h2 0 = 1 := by
   rw [bE_apply, bL_zero]; rfl
@@ -234,7 +240,7 @@ theorem scalar_mul_comm {R : Type*} [CommRing R] (c : Rˣ) (x : GL (Fin 2) R) : 
 
 theorem sc_apply_zero_zero {R : Type*} [CommRing R] (c : Rˣ) :
     ((sc c : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 0 0 = c := by
-  simp [Matrix.diagonal]
+  simp
 
 theorem sc_injective {R : Type*} [CommRing R] {c d : Rˣ} (h : (sc c : GL (Fin 2) R) = sc d) : c = d := by
   have := congrArg (fun x : GL (Fin 2) R => (x : Matrix (Fin 2) (Fin 2) R) 0 0) h
@@ -474,7 +480,7 @@ theorem exists_mul_σGL_eq (g : MovedGen K L σ) (hσσ : σ * σ = 1) (hc : c *
   have hyv : ∀ e : Fin 2 → E K L F, y.mulVec e = ∑ j, e j • w j := by
     intro e
     funext i
-    simp only [y, Matrix.mulVec, dotProduct, Matrix.of_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [y, Matrix.mulVec, Matrix.of_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     exact Finset.sum_congr rfl fun j _ => mul_comm _ _
 
   have hWspan : ∀ x : W σ F c, ∃ e : Fin 2 → E K L F, y.mulVec e = (x : Fin 2 → E K L F) := by
@@ -482,7 +488,7 @@ theorem exists_mul_σGL_eq (g : MovedGen K L σ) (hσσ : σ * σ = 1) (hc : c *
     refine ⟨fun j => algebraMap F (E K L F) (bW.repr x j), ?_⟩
     rw [hyv]
     conv_rhs => rw [← bW.sum_repr x]
-    simp only [Submodule.coe_sum, Submodule.coe_smul, algebraMap_smul]
+    simp only [Submodule.coe_sum, algebraMap_smul]
     rfl
 
   have hsurj : Function.Surjective y.mulVec := by
@@ -500,7 +506,7 @@ theorem exists_mul_σGL_eq (g : MovedGen K L σ) (hσσ : σ * σ = 1) (hc : c *
   have := congrFun hθ i
   simp only [θ, σV, Matrix.mulVec, dotProduct] at this
   rw [Matrix.mul_apply]
-  simpa [y, Matrix.map_apply] using this
+  simpa [y] using this
 
 theorem isSigmaConjugate_of_norm_eq (g : MovedGen K L σ) (hσσ : σ * σ = 1) (h2 : Module.finrank K L = 2)
     (δ₀ : GL (Fin 2) L) (a : Kˣ)

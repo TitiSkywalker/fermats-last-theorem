@@ -1,7 +1,11 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_map_ringEquiv_mixedSpace_pi_eq_volume
 
 set_option autoImplicit false

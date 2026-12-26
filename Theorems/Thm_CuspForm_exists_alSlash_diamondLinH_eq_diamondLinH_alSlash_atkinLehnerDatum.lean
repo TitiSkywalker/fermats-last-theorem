@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import P2M.Util
-import P2M.Sol.S_CuspForm_exists_alSlash_diamondLinH_eq_diamondLinH_alSlash_atkinLehnerDatum
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_exists_alSlash_diamondLinH_eq_diamondLinH_alSlash_atkinLehnerDatum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped MatrixGroups
 

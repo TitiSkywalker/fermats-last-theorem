@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isArchKFinite_of_forall_exists_finiteDimensional_forall_mem
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem rightTranslatesSpanFinite_of_forall_mem {G : Type*} [Group G] (H : Subgr
     intro x
     have h := b.sum_repr (v x)
     have h' := congrArg (fun w : W => ((w : ↥H → ℂ)) ⟨k, hk⟩) h
-    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h'
+    simp only [Submodule.coe_sum, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h'
     exact h'.symm
   have hfun : (fun x => U (x * k)) = ∑ i, (((b i : W) : ↥H → ℂ) ⟨k, hk⟩) • c i := by
     funext x
@@ -31,7 +37,7 @@ theorem rightTranslatesSpanFinite_of_forall_mem {G : Type*} [Group G] (H : Subgr
     rw [Pi.smul_apply, smul_eq_mul, mul_comm]
   rw [hfun]
   refine Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ?_)
-  simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range]
+  simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ]
   exact ⟨i, rfl⟩
 
 end Ws31.KU

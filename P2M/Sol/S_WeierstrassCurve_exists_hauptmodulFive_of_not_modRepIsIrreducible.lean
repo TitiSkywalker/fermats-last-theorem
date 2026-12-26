@@ -1,21 +1,21 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import Definitions.Def_FLTPrelim_ModularRep
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-import Theorems.Thm_WeierstrassCurve_Affine_Point_two_smul_some_eq_zero_iff
-import Theorems.Thm_Submodule_eq_span_singleton_of_card_eq_sq
-import Theorems.Thm_ModularCurve_exists_hauptmodulFive_of_kernelQuadratic
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Algebra.Rat
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_two_smul_some_eq_zero_iff
+public import Theorems.Thm_Submodule_eq_span_singleton_of_card_eq_sq
+public import Theorems.Thm_ModularCurve_exists_hauptmodulFive_of_kernelQuadratic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_hauptmodulFive_of_not_modRepIsIrreducible
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -78,7 +78,7 @@ section GaloisHalf
 
 theorem toShortNF_u (V : WeierstrassCurve ℚ) [Invertible (2 : ℚ)] [Invertible (3 : ℚ)] :
     V.toShortNF.u = 1 := by
-  simp [toShortNF, toCharNeTwoNF, VariableChange.mul_def]
+  simp [toShortNF, VariableChange.mul_def]
 
 local notation "Qb" => AlgebraicClosure ℚ
 

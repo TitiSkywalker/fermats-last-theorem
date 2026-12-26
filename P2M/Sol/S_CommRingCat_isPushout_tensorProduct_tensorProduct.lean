@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CommRingCat_isPushout_tensorProduct_tensorProduct
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ theorem solution
       show algebraMap B (A ⊗[R] B) b = (1 : A) ⊗ₜ[R] b from rfl, Algebra.TensorProduct.assoc_tmul]
   refine IsPushout.of_iso h0 (Iso.refl _) (Iso.refl _) (Iso.refl _) e.toCommRingCatIso ?_ ?_ ?_ ?_
   · simp only [Iso.refl_hom, Category.comp_id, Category.id_comp]
-  · simp only [Iso.refl_hom, Category.comp_id, Category.id_comp]
+  · simp only [Iso.refl_hom, Category.comp_id]
     refine CommRingCat.hom_ext (RingHom.ext fun b => ?_)
     show algebraMap B (B ⊗[R] C) b = b ⊗ₜ[R] (1 : C)
     rfl

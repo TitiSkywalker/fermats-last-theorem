@@ -1,12 +1,13 @@
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_unramifiedWeylIntegrand_adicCompletion
-import Theorems.Thm_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_unramifiedWeylIntegrand_adicCompletion
+public import Theorems.Thm_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalIntertwining_integral_finiteAdeleRing_prod_mul_finprod_unramifiedWeylIntegrand_mul_tprod
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000
@@ -274,7 +275,7 @@ theorem incl_sub (T : Finset (HeightOneSpectrum (𝓞 F))) (x y : Stratum F T) :
 
 theorem split_add_symm (T : Finset (HeightOneSpectrum (𝓞 F))) (a : GT F T) (p : GT F T × YT F T) :
     split F T ((split F T).symm (a, 0) + (split F T).symm p) = (a + p.1, p.2) := by
-  simp only [split_apply, split_symm_apply]
+  simp only [split_symm_apply]
   refine Prod.ext (funext fun i => ?_) (funext fun i => Subtype.ext ?_)
   · show (splitInv F T (a, 0) + splitInv F T p) i.1 = a i + p.1 i
     rw [RestrictedProduct.add_apply, splitInv_apply, splitInv_apply, glue_of_mem T _ i.2, glue_of_mem T _ i.2]
@@ -360,7 +361,7 @@ theorem rhoT_map_add_left (T : Finset (HeightOneSpectrum (𝓞 F))) (a : GT F T)
   have hconj : (fun p : GT F T × YT F T => (a + p.1, p.2)) ∘ (split F T).toMeasurableEquiv
       = (split F T).toMeasurableEquiv ∘ fun x => (split F T).symm (a, 0) + x := by
     funext x
-    simp only [Function.comp_apply, Homeomorph.toMeasurableEquiv_coe]
+    simp only [Homeomorph.toMeasurableEquiv_coe]
     have h := split_add_symm F T a (split F T x)
     rw [Homeomorph.symm_apply_apply] at h
     exact h.symm
@@ -398,12 +399,10 @@ theorem exists_rhoT_eq_prod (T : Finset (HeightOneSpectrum (𝓞 F)))
         exact fun v _ => hy v
       obtain ⟨x, rfl⟩ := hy'
       refine ⟨x, ?_, rfl⟩
-      simp only [Set.mem_preimage, Set.mem_prod, Set.mem_univ, and_true, Set.mem_univ_pi, split_apply,
-        splitFun_fst]
+      simp only [Set.mem_preimage, Set.mem_prod, Set.mem_univ, and_true, Set.mem_univ_pi, split_apply]
       exact fun i => hy i.1
     · rintro ⟨x, hx, rfl⟩ v
-      simp only [Set.mem_preimage, Set.mem_prod, Set.mem_univ, and_true, Set.mem_univ_pi, split_apply,
-        splitFun_fst] at hx
+      simp only [Set.mem_preimage, Set.mem_prod, Set.mem_univ, and_true, Set.mem_univ_pi, splitFun_fst] at hx
       by_cases hv : v ∈ T
       · exact hx ⟨v, hv⟩
       · exact mem_of_not_mem x hv
@@ -661,7 +660,7 @@ theorem stratum_identity {S T : Finset (HeightOneSpectrum (𝓞 F))} (hST : S �
   have hPa : (∏ v ∈ T \ S, (1 - eul F χ ϖ (-(2 * s)) v)) ≠ 0 := by
     refine Finset.prod_ne_zero_iff.mpr fun v hv => one_sub_ne_zero_of_norm_lt_one ?_
     have hz : (-(2 * s)).re < 0 := by
-      simp only [Complex.neg_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero]
+      simp only [Complex.neg_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, sub_zero]
       linarith
     exact norm_eul_lt_one (F := F) hz (hχ₁ v (Finset.mem_sdiff.mp hv).2)
   push_cast
@@ -802,7 +801,7 @@ variable {F} in
 theorem alpha_lt_one (χ : ∀ v : HeightOneSpectrum (𝓞 F), (v.adicCompletion F)ˣ →* ℂˣ)
     (ϖ : ∀ v : HeightOneSpectrum (𝓞 F), (v.adicCompletion F)ˣ) {r : ℝ} (hr : r < 0) {v : HeightOneSpectrum (𝓞 F)}
     (hχ₁ : ‖((χ v (ϖ v) : ℂˣ) : ℂ)‖ ≤ 1) : alpha F χ ϖ r v < 1 := by
-  have h := norm_eul_lt_one (F := F) (χ := chiAbs F χ) (ϖ := ϖ) (z := (r : ℂ)) (by simpa using hr)
+  have h := norm_eul_lt_one (F := F) (χ := chiAbs F χ) (ϖ := ϖ) (z := (r : ℂ)) (hr)
     (norm_chiAbs_le χ hχ₁)
   rwa [eul_chiAbs_ofReal, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (alpha_nonneg χ ϖ r v)] at h
 
@@ -902,7 +901,7 @@ theorem integral_phi0_eq {S : Finset (HeightOneSpectrum (𝓞 F))}
           * ((1 - eul F χ ϖ (-(2 * s + 1)) v) * (1 - eul F χ ϖ (-(2 * s)) v)⁻¹) := by
   have hsv : ‖((χ v (ϖ v) : ℂˣ) : ℂ) * ((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-(2 * s))‖ < 1 := by
     have hz : (-(2 * s)).re < 0 := by
-      simp only [Complex.neg_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero]
+      simp only [Complex.neg_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul]
       linarith
     exact norm_eul_lt_one (F := F) hz (hχ₁ v hvS)
   rw [← mul_assoc]
@@ -923,7 +922,7 @@ theorem integral_phi0_ne_zero {S : Finset (HeightOneSpectrum (𝓞 F))}
       sub_zero, Complex.one_re]
     linarith
   have hz : (-(2 * s)).re < 0 := by
-    simp only [Complex.neg_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero]
+    simp only [Complex.neg_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, sub_zero]
     linarith
   refine mul_ne_zero (by exact_mod_cast measureReal_integers_ne_zero F μ v) (mul_ne_zero ?_ (inv_ne_zero ?_))
   · exact one_sub_ne_zero_of_norm_lt_one (norm_eul_lt_one (F := F) hz1 (hχ₁ v hvS))
@@ -944,7 +943,7 @@ theorem integral_norm_phi0_eq {S : Finset (HeightOneSpectrum (𝓞 F))}
   have hχ' : ∀ w ∉ S, ∀ u : (w.adicCompletion F)ˣ, Valued.v (u : w.adicCompletion F) = 1 → chiAbs F χ w u = 1 :=
     fun w hw u hu => chiAbs_units χ (hχ w hw u hu)
   have hχ₁' : ∀ w ∉ S, ‖((chiAbs F χ w (ϖ w) : ℂˣ) : ℂ)‖ ≤ 1 := fun w hw => norm_chiAbs_le χ (hχ₁ w hw)
-  rw [integral_phi0_eq F μ ϖ hϖ (chiAbs F χ) hχ' hχ₁' ((s.re : ℝ) : ℂ) (by simpa using hs) hvS]
+  rw [integral_phi0_eq F μ ϖ hϖ (chiAbs F χ) hχ' hχ₁' ((s.re : ℝ) : ℂ) (hs) hvS]
   have h1 : (-(2 * ((s.re : ℝ) : ℂ) + 1)) = (((-(2 * s.re + 1)) : ℝ) : ℂ) := by push_cast; ring
   have h2 : (-(2 * ((s.re : ℝ) : ℂ))) = (((-(2 * s.re)) : ℝ) : ℂ) := by push_cast; ring
   rw [h1, h2, eul_chiAbs_ofReal, eul_chiAbs_ofReal, beta]
@@ -1209,7 +1208,7 @@ theorem integral_finiteAdeleRing_impl
       linarith
     have hzA' : (-(2 * s + 1)).re < -1 := by
       simp only [Complex.neg_re, Complex.add_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul,
-        sub_zero, Complex.one_re]
+        Complex.one_re]
       linarith
     have hmultA := multipliable_one_sub_eul χ ϖ hzA S hχ₁
     have hmultA' := multipliable_one_sub_eul χ ϖ hzA' S hχ₁

@@ -1,13 +1,15 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_TwistedNormClasses
-import Theorems.Thm_AutomorphicForm_map_genuineRingEquiv_sigmaGL_and_toTensorGL_and_includeLeft
-import Theorems.Thm_M4aHerbrand_GenuineDescent_injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_TwistedNormClasses
+public import Theorems.Thm_AutomorphicForm_map_genuineRingEquiv_sigmaGL_and_toTensorGL_and_includeLeft
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_mem_range_idelicNorm_of_isNormOf_centralScalar_mul_globalPoints_diagUnits2_of_mem_range_norm
 
 set_option autoImplicit false
@@ -36,7 +38,7 @@ theorem scalar_injective :
   intro a b h
   have := congrArg (fun g : GL (Fin 2) A => (g : Matrix (Fin 2) (Fin 2) A) 0 0) h
   refine Units.ext ?_
-  simpa [Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply] using this
+  simpa [Matrix.GeneralLinearGroup.coe_scalar] using this
 
 end Scalars
 
@@ -260,7 +262,7 @@ theorem mem_range_idelicNorm_of_includeRight_eq_galNorm
     exact congrArg Eu hgal
   refine ⟨Eu e, ?_⟩
   have h1 := congrArg (fun z : (AdeleRing (𝓞 L) L)ˣ => (z : AdeleRing (𝓞 L) L)) hfinal
-  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe] at h1
+  simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe] at h1
   exact Units.ext (hβinj h1).symm
 
 theorem unitsMap_algebraMap_mem_range_idelicNorm_of_norm_eq

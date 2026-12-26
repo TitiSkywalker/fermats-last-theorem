@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_FiniteSIdeleModule
-import P2M.Util
-import P2M.Sol.S_NumberField_FiniteSIdele_isZero_groupCohomology_pi_coind_localIntegerUnits_of_ramificationIdx_eq_one
+module
+public import Mathlib
+public import Definitions.Def_NumberField_FiniteSIdeleModule
+public import P2M.Util
+public import P2M.Sol.S_NumberField_FiniteSIdele_isZero_groupCohomology_pi_coind_localIntegerUnits_of_ramificationIdx_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] Rep.coe_invariantsMap_apply Rep.tateH0Map_mk Rep.coe_tateHneg1Map_apply Representation.coe_normToInvariants_apply Representation.normBar_mk
 
 set_option autoImplicit false

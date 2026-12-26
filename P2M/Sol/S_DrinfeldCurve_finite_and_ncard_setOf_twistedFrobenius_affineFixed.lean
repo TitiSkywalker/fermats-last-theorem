@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_finite_and_ncard_setOf_twistedFrobenius_affineFixed
 
 set_option autoImplicit false
@@ -92,7 +98,7 @@ theorem card_filter_B_eq_zero {ε : F2 q} (hε : ε ≠ 0) : (univ.filter fun δ
     exact (div_left_inj' hε).mp h
   · intro l hl
     rw [mem_filter] at hl
-    refine ⟨l * ε, ?_, by exact mul_div_cancel_right₀ l hε⟩
+    refine ⟨l * ε, ?_, mul_div_cancel_right₀ l hε⟩
     rw [mem_filter]
     refine ⟨mem_univ _, ?_⟩
     rw [B, mul_pow, hl.2]; ring

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LatticeTreeBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LatticeTreeBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_Vertex_isWithin_stdVertex_act_of_isInteger_of_det_eq
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem coe_scalarGL_det_mul_inv (g : Matrix.GeneralLinearGroup (Fin 2) K) :
     ((scalarGL (Matrix.GeneralLinearGroup.det g) * g⁻¹ : Matrix.GeneralLinearGroup (Fin 2) K) :
         Matrix (Fin 2) (Fin 2) K) = (g : Matrix (Fin 2) (Fin 2) K).adjugate := by
   have hdet : ((Matrix.GeneralLinearGroup.det g : Kˣ) : K) = (g : Matrix (Fin 2) (Fin 2) K).det := by
-    simp [Matrix.GeneralLinearGroup.val_det_apply]
+    simp
   have hunit : IsUnit (g : Matrix (Fin 2) (Fin 2) K).det := by
     rw [← hdet]; exact Units.isUnit _
   rw [Units.val_mul, scalarGL_coe, Matrix.smul_mul, Matrix.one_mul, Matrix.coe_units_inv, Matrix.inv_def,
@@ -61,7 +67,7 @@ theorem isWithin_stdVertex_act {ϖ : R} (hϖ0 : ϖ ≠ 0) (g : Matrix.GeneralLin
     rw [Units.val_mul, Units.val_pow_eq_pow_val, unitOfNeZero_coe]
     show ((Matrix.GeneralLinearGroup.det g : Kˣ) : K) = algebraMap R K u * algebraMap R K ϖ ^ k
     rw [← hdet]
-    simp [Matrix.GeneralLinearGroup.val_det_apply]
+    simp
   have hlow : latticeMap (scalarGL (unitOfNeZero (K := K) hϖ0 ^ k)) (stdLattice R K) ≤ latticeMap g (stdLattice R K) := by
     have h := latticeMap_scalarGL_det_le (R := R) g hint
     rwa [hsplit, scalarGL_mul, latticeMap_mul, latticeMap_scalarGL_eq_self_of_isUnit u.isUnit rfl] at h

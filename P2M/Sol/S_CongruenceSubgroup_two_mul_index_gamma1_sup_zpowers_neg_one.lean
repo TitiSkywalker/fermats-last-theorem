@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_two_mul_index_gamma1_sup_zpowers_neg_one
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem neg_one_not_mem_gamma1 (N : ℕ) [NeZero N] (hN : 3 ≤ N) : (-1 : SL(2,
 theorem mem_zpowers_neg_one {z : SL(2, ℤ)} (hz : z ∈ Subgroup.zpowers (-1 : SL(2, ℤ))) : z = 1 ∨ z = -1 := by
   rw [Subgroup.zpowers_eq_closure] at hz
   induction hz using Subgroup.closure_induction with
-  | mem x hx => right; simpa using hx
+  | mem x hx => right; exact hx
   | one => left; rfl
   | mul x y _ _ hx hy =>
     rcases hx with rfl | rfl <;> rcases hy with rfl | rfl

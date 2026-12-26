@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_leftIdeal_eq_or_eq_or_eq_of_isIndefiniteRamifiedExactlyAt_of_eq_or_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_leftIdeal_eq_or_eq_or_eq_of_isIndefiniteRamifiedExactlyAt_of_eq_or_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_forall_exists_mul_eq_mul_of_forall_dvd_nrd_iff_of_isIndefiniteRamifiedExactlyAt
 attribute [-simp] QuaternionAlgebra.ClassSet.map_mk QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -66,7 +71,7 @@ theorem solution
 
   have hunit : n = 1 ∨ n = -1 := by
 
-    have hrΛ : ((r : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by have := intCast_mem hO r; simpa using this
+    have hrΛ : ((r : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by have := intCast_mem hO r; exact this
     obtain ⟨l, hl, hlπ⟩ := (hgen _ hrΛ).1 ⟨r, by rw [nrd_coe]; push_cast; ring⟩
     obtain ⟨k, hk⟩ := nrd_int hO hl
     have e1 : ((r : ℚ)) ^ 2 = k * ((r : ℚ) * n) := by rw [← hn, ← hk, ← nrd_mul, ← hlπ, nrd_coe]
@@ -77,7 +82,7 @@ theorem solution
 
     have hndvd : n ∣ (r : ℤ) := ⟨k, by rw [e3, mul_comm]⟩
     rcases Int.natAbs_dvd_natAbs.mpr hndvd |> (Nat.dvd_prime hrp).mp with h1 | h2
-    · rcases Int.natAbs_eq_iff.mp h1 with h | h <;> [exact Or.inl (by simpa using h); exact Or.inr (by simpa using h)]
+    · rcases Int.natAbs_eq_iff.mp h1 with h | h <;> [exact Or.inl (h); exact Or.inr (h)]
     ·
       exfalso
       have hk1 : k * k = 1 := by

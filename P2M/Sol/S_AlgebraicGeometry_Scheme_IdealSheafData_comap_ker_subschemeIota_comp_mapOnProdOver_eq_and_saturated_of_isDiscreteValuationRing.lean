@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_ker_subschemeIota_comp_mapOnProdOver_eq_and_saturated_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -128,7 +134,7 @@ theorem solution
           (Scheme.ΓSpecIso (CommRingCat.of T')).inv (algebraMap O T' ϖ) := by
         have e3 := congrArg (fun k => (CommRingCat.Hom.hom k) ϖ)
           (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap O T')))
-        simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at e3
+        simp only [RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at e3
         exact e3.symm
       erw [hψϖ]
       refine IsUnit.map _ ?_

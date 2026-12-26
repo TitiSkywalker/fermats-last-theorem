@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isClosed_rationalCentreUnipotent
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ def scalarUnipotentSet : Set (AdelicGL2 (𝓞 K) K) :=
 theorem isClosed_scalarUnipotentSet : IsClosed (scalarUnipotentSet K) := by
   have hent : ∀ i j : Fin 2, Continuous fun g : AdelicGL2 (𝓞 K) K => (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j :=
     fun i j => (Units.continuous_val (M := Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K))).matrix_elem i j
-  simp only [scalarUnipotentSet, Set.setOf_and]
+  simp only [scalarUnipotentSet]
   refine (isClosed_eq (hent 1 0) continuous_const).inter ((isClosed_eq (hent 0 0) (hent 1 1)).inter ?_)
   exact (isClosed_range_algebraMap_adeleRing K).preimage (hent 0 0)
 
@@ -64,11 +69,11 @@ theorem globalPoints_scalar_mem_scalarUnipotentSet (a : Kˣ) :
       scalarUnipotentSet K := by
   refine ⟨?_, ?_, (a : K), ?_⟩ <;>
     change _ = _ <;>
-    simp [globalPoints, Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.scalar_apply]
+    simp [globalPoints, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.scalar_apply]
 
 theorem unipotentGL2_mem_scalarUnipotentSet (x : AdeleRing (𝓞 K) K) :
     (unipotentGL2 x : AdelicGL2 (𝓞 K) K) ∈ scalarUnipotentSet K := by
-  refine ⟨?_, ?_, 1, ?_⟩ <;> simp [unipotentGL2_coe]
+  refine ⟨?_, ?_, 1, ?_⟩ <;> simp
 
 theorem coe_rationalCentreUnipotent_eq : (rationalCentreUnipotent K : Set (AdelicGL2 (𝓞 K) K)) = scalarUnipotentSet K := by
   apply Set.Subset.antisymm

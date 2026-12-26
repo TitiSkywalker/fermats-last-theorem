@@ -1,8 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_exists_forall_ne_zero_of_hasProd_inducedEulerPoly_eval_inv
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_exists_forall_ne_zero_of_hasProd_inducedEulerPoly_eval_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

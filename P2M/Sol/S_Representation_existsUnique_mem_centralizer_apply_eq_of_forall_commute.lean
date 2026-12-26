@@ -1,5 +1,11 @@
-import Mathlib.RepresentationTheory.Basic
-import P2M.Util
+module
+public import Mathlib.RepresentationTheory.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_existsUnique_mem_centralizer_apply_eq_of_forall_commute
 
 set_option autoImplicit false
@@ -53,10 +59,10 @@ theorem solution
     rw [LinearMap.mem_ker] at hx ⊢
     have e1 : φ' (ρ d x) = ρ d (φ' x) := by
       have := congrArg (fun f : Module.End k V => f x) (h1 d)
-      simpa [Module.End.mul_apply] using this
+      simpa using this
     have e2 : φ (ρ d x) = ρ d (φ x) := by
       have := congrArg (fun f : Module.End k V => f x) (hφcomm d)
-      simpa [Module.End.mul_apply] using this
+      simpa using this
     rw [LinearMap.sub_apply] at hx ⊢
     rw [e1, e2, ← map_sub, hx, map_zero]
   rcases hsimple _ hker with h | h

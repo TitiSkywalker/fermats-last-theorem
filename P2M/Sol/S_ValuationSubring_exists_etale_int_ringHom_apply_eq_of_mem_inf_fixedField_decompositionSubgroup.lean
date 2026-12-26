@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_inf_fixedField_decompositionSubgroup
-import Theorems.Thm_ValuationSubring_henselianLocalRing_and_exists_residue_zmod_inf_fixedField_decompositionSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_inf_fixedField_decompositionSubgroup
+public import Theorems.Thm_ValuationSubring_henselianLocalRing_and_exists_residue_zmod_inf_fixedField_decompositionSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_etale_int_ringHom_apply_eq_of_mem_inf_fixedField_decompositionSubgroup
 
 set_option autoImplicit false
@@ -159,7 +164,7 @@ include hx in
 theorem isUnramifiedAt_𝔮 (hPl : Pl.LiesOverPrime p) : Algebra.IsUnramifiedAt ℤ (𝔮 Pl x) := by
   have hp0 : (𝔮 Pl x).under ℤ ≠ ⊥ := by
     rw [Ideal.under_def, comap_𝔮_eq p Pl hPl]
-    simpa [Ideal.span_singleton_eq_bot] using (Fact.out : p.Prime).ne_zero
+    simpa using (Fact.out : p.Prime).ne_zero
   rw [Algebra.isUnramifiedAt_iff_of_isDedekindDomain (R := ℤ), ← not_ne_iff,
     ← Ideal.ramificationIdx'_eq_ramificationIdx ((𝔮 Pl x).under ℤ) (𝔮 Pl x) hp0, Ideal.under_def,
     Ideal.ramificationIdx_ne_one_iff Ideal.map_comap_le]

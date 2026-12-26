@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_forall_app_eq_smul
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ lemma map_irrel {O₁ O₂ : X.Opens} (f g : O₂ ⟶ O₁) (c : Γ(X, O₁)) :
 lemma app_map {M N : X.Modules} (φ : M ⟶ N) {O O' : X.Opens} (i : O' ⟶ O) (s : Γ(M, O)) :
     φ.app O' (M.presheaf.map i.op s) = N.presheaf.map i.op (φ.app O s) := by
   have h := ConcreteCategory.congr_hom (φ.mapPresheaf.naturality i.op) s
-  simpa using h
+  exact h
 
 def ActsBy {L : X.Modules} (γ : L ⟶ L) (O : X.Opens) (c : Γ(X, O)) : Prop :=
   ∀ s : Γ(L, O), γ.app O s = c • s

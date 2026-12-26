@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
-import Theorems.Thm_AlgebraicGeometry_genericPoint_mem_preimage_comp_pullback_fst_of_injective_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
+public import Theorems.Thm_AlgebraicGeometry_genericPoint_mem_preimage_comp_pullback_fst_of_injective_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_ringEquiv_functionField_pullback_of_closure_eq_top_of_linearIndependent
 
 set_option autoImplicit false
@@ -66,7 +71,7 @@ theorem fst_base_genericPoint {R₀ : Type} [CommRing R₀] [Algebra R₀ ℚ]
   have hmem : ∀ U : X.Opens, (U : Set X).Nonempty → z ∈ U := by
     intro U hU
     have := genericPoint_mem_preimage_comp_pullback_fst_of_injective_algebraMap hinj πX (Y := Y) (𝟙 _) U hU
-    simpa using this
+    exact this
   have hgen : IsGenericPoint z (Set.univ : Set X) := by
     rw [isGenericPoint_iff_specializes]
     intro y
@@ -219,7 +224,7 @@ theorem core {R₀ : Type} [CommRing R₀] [Algebra R₀ ℚ]
     rw [injective_iff_map_eq_zero]
     intro t ht
     obtain ⟨c, rfl⟩ := exists_finsupp_sum_tmul (R₀ := R₀) bs eFl eF.surjective t
-    simp only [eFl_apply] at ht ⊢
+    simp only at ht ⊢
     rw [key c ht, Finsupp.sum_zero_index]
   let ΨE : (X.presheaf.stalk ((pullback.fst πX (Spec.map (CommRingCat.ofHom (algebraMap R₀ (AlgebraicClosure ℚ))))).base (genericPoint ↑(pullback πX (Spec.map (CommRingCat.ofHom (algebraMap R₀ (AlgebraicClosure ℚ)))))))) ⊗[R₀] (AlgebraicClosure ℚ) ≃+* Fbar := RingEquiv.ofBijective Ψ.toRingHom ⟨Ψ_inj, Ψ_surj⟩
   have ΨE_apply : ∀ t, ΨE t = Ψ t := fun _ => rfl

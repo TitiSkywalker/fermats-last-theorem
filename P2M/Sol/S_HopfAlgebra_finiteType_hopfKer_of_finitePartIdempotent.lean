@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_finiteType_hopfKer_of_finitePartIdempotent
 
 set_option autoImplicit false
@@ -15,7 +21,7 @@ theorem one_tmul_injective (R : Type) [CommRing R] (K : Type) [Field K] [Algebra
   have hRK : Function.Injective (algebraMap R K) := IsFractionRing.injective R K
   have hfact : (fun m : M => (1 : K) ⊗ₜ[R] m) =
       (LinearMap.rTensor M (Algebra.linearMap R K)) ∘ (TensorProduct.lid R M).symm := by
-    ext m; simp [TensorProduct.lid_symm_apply, Algebra.linearMap_apply]
+    ext m; simp [Algebra.linearMap_apply]
   rw [hfact]
   exact (Module.Flat.rTensor_preserves_injective_linearMap _ hRK).comp
     (TensorProduct.lid R M).symm.injective

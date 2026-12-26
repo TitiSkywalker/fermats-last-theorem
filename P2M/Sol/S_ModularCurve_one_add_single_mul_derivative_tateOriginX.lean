@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateOrigin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateOrigin
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_one_add_single_mul_derivative_tateOriginX
 
 set_option autoImplicit false
@@ -114,9 +120,9 @@ theorem keysum (k M : ℕ) (hM : M ≠ 0) :
     linear_combination binom1 (K := K) e k + binom2 (K := K) e k he1
   by_cases hk : k = 0
   · subst hk
-    simp only [if_true, sub_zero, Nat.cast_zero, zero_mul, add_zero] at hcore ⊢
+    simp only [if_true, sub_zero, zero_mul, add_zero] at hcore ⊢
     linear_combination hcore
-  · simp only [if_neg hk, sub_zero, add_zero]
+  · simp only [if_neg hk, sub_zero]
     linear_combination hcore
 
 theorem main : (1 + HahnSeries.single (1 : ℤ) (1 : PowerSeries K)) * LaurentSeries.derivative (PowerSeries K) (tateOriginX K)

@@ -1,7 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_RankinSelberg_forall_rsLocal_fe32_of_rsLocal_fe32_of_eq_rational
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_RankinSelberg_forall_rsLocal_fe32_of_rsLocal_fe32_of_eq_rational
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_SpecialFormalODModule_exists_forall_nsmul_eq_zero_imp_and_exists_ringHom_centralizer_injective
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_SpecialFormalODModule_exists_forall_nsmul_eq_zero_imp_and_exists_ringHom_centralizer_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] CerednikDrinfeld.LubinTate.instIsCommMap CerednikDrinfeld.LubinTate.instFintypeGaloisFieldTwo CerednikDrinfeld.LubinTate.sigma_isComm CerednikDrinfeld.LubinTate.sigmaBar_isComm CerednikDrinfeld.BoxBasisLemma.instDecidableInBox CerednikDrinfeld.Standard.law_isComm
 attribute [-simp] CerednikDrinfeld.Standard.emb_inr CerednikDrinfeld.BoxBasisLemma.toFinsupp_apply CerednikDrinfeld.Standard.chi_zero CerednikDrinfeld.Standard.emb_inl CerednikDrinfeld.Standard.chi_one
 

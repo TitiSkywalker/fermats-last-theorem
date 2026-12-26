@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Definitions.Def_Nat_MacaulayPow
-import Theorems.Thm_Nat_macaulayPow_lt_macaulayPow_of_lt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Definitions.Def_Nat_MacaulayPow
+public import Theorems.Thm_Nat_macaulayPow_lt_macaulayPow_of_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_finrank_piece_span_sup_linearForm_eq_macaulayPow_and_lt
 
 set_option autoImplicit false
@@ -51,7 +56,7 @@ theorem solution
       rw [Finsupp.degree_eq_weight_one]; exact hc (MvPolynomial.mem_support_iff.1 hd)
     have hd0 : d ≠ 0 := fun h0 => by rw [h0, map_zero] at hdeg; omega
     obtain ⟨i, hi⟩ := Finsupp.ne_iff.1 hd0
-    have hi' : 1 ≤ d i := Nat.one_le_iff_ne_zero.2 (by simpa using hi)
+    have hi' : 1 ≤ d i := Nat.one_le_iff_ne_zero.2 (hi)
     have hsplit : d = Finsupp.single i 1 + (d - Finsupp.single i 1) := by
       ext j
       simp only [Finsupp.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply, Finsupp.single_apply]
@@ -117,7 +122,7 @@ theorem solution
     apply LinearEquiv.finrank_eq
     apply Submodule.quotEquivOfEq
     ext ⟨F, hF⟩
-    simp only [Submodule.mem_comap, Submodule.coe_subtype, Submodule.restrictScalars_mem]
+    simp only [Submodule.mem_comap, Submodule.coe_subtype]
     exact h F ((MvPolynomial.mem_homogeneousSubmodule d F).1 hF)
   have hm_iff : ∀ F : MvPolynomial (Fin (n + 1)) k, F.IsHomogeneous m → (F ∈ J' ↔ F ∈ Ideal.span s ⊔ Ideal.span {ℓ}) :=
     fun F hF => ⟨fun h => hJ'le h, fun h => Ideal.subset_span ⟨h, hF⟩⟩

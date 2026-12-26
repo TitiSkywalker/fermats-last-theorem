@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FormallySmooth_isDiscreteValuationRing_localizationAtPrime_of_krullDimLE_one
 
 set_option autoImplicit false
@@ -79,9 +84,9 @@ theorem exists_ltSeries_of_forall_X_sub_C_mem {k : Type} [Field k] (n : ℕ) (a 
       MvPolynomial.X (⟨j, hj⟩ : Fin n) - MvPolynomial.C (a ⟨j, hj⟩) ∉ P j := by
     intro j hj h
     rw [hmemP, map_sub, hφX, hφC] at h
-    simp only [lt_self_iff_false, if_false] at h
+    simp only [if_false] at h
     have := congrArg (MvPolynomial.eval (Function.update (fun _ : Fin n => (0 : k)) ⟨j, hj⟩ (a ⟨j, hj⟩ + 1))) h
-    simp [MvPolynomial.eval_X, MvPolynomial.eval_C, Function.update_self] at this
+    simp [MvPolynomial.eval_C, Function.update_self] at this
   have hPle : ∀ j, P j ≤ 𝔮 := by
     intro j p hp
     rw [hmemP] at hp
@@ -93,7 +98,7 @@ theorem exists_ltSeries_of_forall_X_sub_C_mem {k : Type} [Field k] (n : ℕ) (a 
       · exact ((Ideal.Quotient.eq).mpr (h𝔮 i)).symm
       · rfl
     have := congrArg (fun g => g p) (congrArg DFunLike.coe hagree)
-    simp only [AlgHom.comp_apply, hp, map_zero] at this
+    simp only [AlgHom.comp_apply, hp] at this
     rw [Ideal.Quotient.mkₐ_eq_mk] at this
     exact Ideal.Quotient.eq_zero_iff_mem.mp this.symm
   let f : Fin (n + 1) → PrimeSpectrum (MvPolynomial (Fin n) k) := fun i =>
@@ -256,7 +261,7 @@ theorem solution
   haveI : Algebra.IsStandardSmoothOfRelativeDimension 1 k Rf := by
     have := Algebra.IsStandardSmoothOfRelativeDimension.trans (n := 1) (m := 0)
       (R := k) (S := MvPolynomial (Fin 1) k) (T := Rf)
-    simpa using this
+    exact this
 
   let 𝔫' : Ideal Rf := 𝔫.map (algebraMap R Rf)
   have hdisj : Disjoint (↑(Submonoid.powers f) : Set R) (↑𝔫 : Set R) :=

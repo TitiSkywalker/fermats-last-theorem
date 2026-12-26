@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Onr_algHom_eq_of_comp_eq_of_sq_zero
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem exists_iterate_eq_self_of_root {R : Type} [CommRing R] [IsDomain R] (F :
   have horb : ∀ n : ℕ, P.eval (F^[n] y) = 0 := by
     intro n
     induction n with
-    | zero => simpa using hy
+    | zero => exact hy
     | succ n ih =>
       rw [Function.iterate_succ_apply']
       have h1 : (P.map F).eval (F (F^[n] y)) = F (P.eval (F^[n] y)) := by
@@ -123,7 +129,7 @@ theorem solution
     have hPbar_fix : (P.map φ).map F = P.map φ := by
       rw [Polynomial.map_map]
       refine Polynomial.ext fun i => ?_
-      simp only [Polynomial.coeff_map, RingHom.comp_apply]
+      simp only [Polynomial.coeff_map]
       exact hφfix _
     have hroot : (P.map φ).eval (Ideal.Quotient.mk I x) = 0 := by
       rw [Polynomial.eval_map]

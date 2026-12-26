@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_SpecialLinearGroup_exists_map_eq_and_map_eq_of_coprime
 
 open scoped MatrixGroups

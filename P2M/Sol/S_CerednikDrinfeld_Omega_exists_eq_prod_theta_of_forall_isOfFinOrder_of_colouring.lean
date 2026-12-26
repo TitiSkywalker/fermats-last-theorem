@@ -1,15 +1,19 @@
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_monoidHom_fracAct_thetaMer_eq
-import Theorems.Thm_CerednikDrinfeld_Omega_theta_apply_pmoebius_basePoint_eq_one_of_isOfFinOrder
-import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_pairs_v_prod_theta_eq
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_pairs_v_prod_theta_div_sub_one_lt
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_points_prod_theta_eq_of_v_sub_one_lt
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_monoidHom_fracAct_thetaMer_eq
+public import Theorems.Thm_CerednikDrinfeld_Omega_theta_apply_pmoebius_basePoint_eq_one_of_isOfFinOrder
+public import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_pairs_v_prod_theta_eq
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_pairs_v_prod_theta_div_sub_one_lt
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_points_prod_theta_eq_of_v_sub_one_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_eq_prod_theta_of_forall_isOfFinOrder_of_colouring
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq CerednikDrinfeld.Mumford.walkOverlap_nil_right CerednikDrinfeld.Mumford.walkOverlap_nil_left LocalGL2.swapUnit_val
 
@@ -172,7 +176,7 @@ theorem solution
       ((∏ i, theta ρ (a₁ i) (b₁ i) z₀ (pmoebius K₀ (ρ β) z₀)) * ∏ i, theta ρ (a₂ i) (b₂ i) z₀ (pmoebius K₀ (ρ β) z₀)) *
         ∏ i, theta ρ (a₃ i) (b₃ i) z₀ (pmoebius K₀ (ρ β) z₀) := by
     rw [Fin.prod_univ_add]
-    simp only [Fin.append_left, Fin.append_right]
+    simp only [Fin.append_right]
     rw [Fin.prod_univ_add]
     simp only [Fin.append_left, Fin.append_right]
   rw [hsplit, ← hc₁ β, ← hc₂ β, ← h₃ β, hθβ, hηβ]

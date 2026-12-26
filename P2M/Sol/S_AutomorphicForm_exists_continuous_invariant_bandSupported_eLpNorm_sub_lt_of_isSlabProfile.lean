@@ -1,31 +1,17 @@
-import Theorems.Thm_NumberField_Idele_aestronglyMeasurable_of_continuous_prod_maximalCompact
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_diagOne_mul
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_mul_of_mem_adelicMaximalCompact
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_Idele_idelicHaar_inter_setOf_ideleNorm_mem_Icc_pos_and_lt_top
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_one_of_isCompact_of_mem
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_AutomorphicForm_exists_continuous_forall_principalIdeles_eLpNorm_sub_lt_of_memLp_withDensity_ideleNorm_inv_prod_maximalCompactHaar
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_ResidualSpan
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Mathlib.Analysis.Meromorphic.NormalForm
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_Idele_aestronglyMeasurable_of_continuous_prod_maximalCompact
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_diagOne_mul
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_mul_of_mem_adelicMaximalCompact
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_Idele_idelicHaar_inter_setOf_ideleNorm_mem_Icc_pos_and_lt_top
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_one_of_isCompact_of_mem
+public import Theorems.Thm_AutomorphicForm_exists_continuous_forall_principalIdeles_eLpNorm_sub_lt_of_memLp_withDensity_ideleNorm_inv_prod_maximalCompactHaar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_continuous_invariant_bandSupported_eLpNorm_sub_lt_of_isSlabProfile
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one
@@ -97,10 +83,10 @@ theorem solution
       rw [h]
       refine continuous_matrix fun i j => ?_
       fin_cases i <;> fin_cases j
-      · simpa [Matrix.diagonal] using Units.continuous_coe_inv
-      · simpa [Matrix.diagonal] using continuous_const
-      · simpa [Matrix.diagonal] using continuous_const
-      · simpa [Matrix.diagonal] using continuous_const
+      · simpa using Units.continuous_coe_inv
+      · simpa using continuous_const
+      · simpa using continuous_const
+      · simpa using continuous_const
   have hmapc : Continuous (fun p : (AdeleRing (𝓞 F) F)ˣ × ↥(adelicMaximalCompact F) => NumberField.AdelicLevel.diagOne p.1 * (p.2 : AdelicGL2 (𝓞 F) F)) :=
     (hdiagc.comp continuous_fst).mul (continuous_subtype_val.comp continuous_snd)
 
@@ -130,7 +116,7 @@ theorem solution
         (AutomorphicForm.isCompact_adelicMaximalCompact F) _ p.2.2, mul_one]
     have : Matrix.GeneralLinearGroup.det (NumberField.AdelicLevel.diagOne p.1) = p.1 := by
       apply Units.ext
-      simp [Matrix.GeneralLinearGroup.val_det_apply, NumberField.AdelicLevel.diagOne]
+      simp [NumberField.AdelicLevel.diagOne]
     rw [this]
   obtain ⟨C₀, hC₀⟩ := hφ.bounded_on_slab a b ha
   have hC : ∀ p : (AdeleRing (𝓞 F) F)ˣ × ↥(adelicMaximalCompact F), ‖f p‖ ≤ max C₀ 0 := by
@@ -143,7 +129,7 @@ theorem solution
 
   have hdetdiag : ∀ t : (AdeleRing (𝓞 F) F)ˣ, Matrix.GeneralLinearGroup.det (NumberField.AdelicLevel.diagOne t) = t := by
     intro t; apply Units.ext
-    simp [Matrix.GeneralLinearGroup.val_det_apply, NumberField.AdelicLevel.diagOne]
+    simp [NumberField.AdelicLevel.diagOne]
   have hglob : ∀ γ₀ : Fˣ, NumberField.AdelicLevel.diagOne
       (Units.map (algebraMap F (AdeleRing (𝓞 F) F) : F →* AdeleRing (𝓞 F) F) γ₀) =
         AutomorphicForm.globalPoints (𝓞 F) F (NumberField.AdelicLevel.diagOne γ₀) := by
@@ -154,10 +140,10 @@ theorem solution
         Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j =
       algebraMap F (AdeleRing (𝓞 F) F) ((NumberField.AdelicLevel.diagOne γ₀ : Matrix (Fin 2) (Fin 2) F) i j)
     fin_cases i <;> fin_cases j <;>
-      simp [NumberField.AdelicLevel.diagOne_coe_apply, Matrix.diagonal]
+      simp [NumberField.AdelicLevel.diagOne_coe_apply]
   have hBorel : ∀ γ₀ : Fˣ, NumberField.AdelicLevel.diagOne γ₀ ∈ AutomorphicForm.borelSubgroup F := by
     intro γ₀
-    simp [AutomorphicForm.mem_borelSubgroup_iff, NumberField.AdelicLevel.diagOne_coe_apply, Matrix.diagonal]
+    simp [NumberField.AdelicLevel.diagOne_coe_apply, Matrix.diagonal]
   have hnorm_principal : ∀ γ ∈ M4aHerbrand.principalIdeles (𝓞 F) F, NumberField.TateGlobal.ideleNorm F γ = 1 := by
     intro γ hγ
     obtain ⟨γ₀, rfl⟩ := MonoidHom.mem_range.mp hγ

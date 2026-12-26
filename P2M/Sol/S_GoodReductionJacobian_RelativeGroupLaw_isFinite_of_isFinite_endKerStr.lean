@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_of_isFinite_endKerStr
 
 set_option autoImplicit false
@@ -235,7 +240,7 @@ private theorem _root_.P2mIsogFin.finite_preimage_singleton [IsFinite (L.endKerS
     rwa [hr] at h
   · have h : β.1 ⁻¹' {y} = ∅ := by
       ext a
-      simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_preimage, Set.mem_empty_iff_false, iff_false]
       rintro rfl
       exact hy ⟨a, rfl⟩
     rw [h]

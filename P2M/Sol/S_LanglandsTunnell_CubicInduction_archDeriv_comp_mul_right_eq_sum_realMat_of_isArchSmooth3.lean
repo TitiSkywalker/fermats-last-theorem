@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_archRealLift3_mul_eq_mul_archRealLift3_conj
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_archRealLift3_one_and_ideleNorm_det_archRealLift3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_archRealLift3_mul_eq_mul_archRealLift3_conj
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_archRealLift3_one_and_ideleNorm_det_archRealLift3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_archDeriv_comp_mul_right_eq_sum_realMat_of_isArchSmooth3
 attribute [-instance] FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one AutomorphicForm.finIdeleExponentAt_one AutomorphicForm.classRepFinIdele_one AutomorphicForm.productionPinsGeneralOf_D AutomorphicForm.productionPinsGeneral_D AutomorphicForm.productionPinsGeneralOf_μ AutomorphicForm.productionPinsGeneralOf_U AutomorphicForm.productionPinsCompact_ν AutomorphicForm.productionPinsCompact_U AutomorphicForm.productionPinsCompact_D AutomorphicForm.productionPinsCompact_nS AutomorphicForm.productionPinsCompact_gen AutomorphicForm.productionPinsCompact_Z AutomorphicForm.productionPinsCompact_mS AutomorphicForm.productionPinsCompact_μ AutomorphicForm.productionPins_nS AutomorphicForm.productionPins_mS AutomorphicForm.productionPins_ν AutomorphicForm.productionPins_Z AutomorphicForm.productionPins_U AutomorphicForm.productionPins_μ AutomorphicForm.productionPins_gen AutomorphicForm.productionPins_D AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one FLT.SmoothVectors.RightTranslationFn.toFun_smul FLT.SmoothVectors.RightTranslationFn.mk_toFun FLT.SmoothVectors.RightTranslationFn.toFun_mk FLT.SmoothVectors.mem_smoothVectors_iff AutomorphicForm.HeckeEigensystem.ofRawCentral_toRawCentral AutomorphicForm.HeckeEigensystem.toRawCentral_ofRawCentral AutomorphicForm.HeckeEigensystem.ofRawCentral_a AutomorphicForm.HeckeEigensystem.ofRawCentral_b AutomorphicForm.HeckeEigensystem.toRawCentral_level AutomorphicForm.HeckeEigensystem.toRawCentral_a AutomorphicForm.HeckeEigensystem.ofRawCentral_level AutomorphicForm.HeckeEigensystem.toRawCentral_b
@@ -47,7 +52,7 @@ theorem continuous_uni (i j : Fin 3) : Continuous (uni i j) := by
   refine continuous_pi fun a => continuous_pi fun b => ?_
   show Continuous fun s : ℝ => (if a = b then (1 : ℝ) else 0) + if a = i ∧ b = j then s else 0
   by_cases h : a = i ∧ b = j
-  · simp only [h, and_self, if_true]; exact continuous_const.add continuous_id
+  · simp only [h, and_self]; exact continuous_const.add continuous_id
   · simp only [h, if_false]; exact continuous_const
 
 theorem eventually_det_uni (i j : Fin 3) : ∀ᶠ s in 𝓝 (0 : ℝ), (Matrix.of (uni i j s)).det ≠ 0 := by
@@ -72,13 +77,12 @@ theorem conj_uni (R : Matrix (Fin 3) (Fin 3) ℝ) (hR : R.det ≠ 0) (i j : Fin 
   have hRR : R⁻¹ * R = 1 := Matrix.nonsing_inv_mul R (isUnit_iff_ne_zero.mpr hR)
   funext a b
   rw [of_uni, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, hRR, Matrix.mul_smul, Matrix.smul_mul]
-  simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-    one33, Dir]
+  simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, Pi.add_apply, Pi.smul_apply, one33, Dir]
 
 theorem Dir_eq_sum (R : Matrix (Fin 3) (Fin 3) ℝ) (i j : Fin 3) :
     Dir R i j = ∑ a : Fin 3, ∑ b : Fin 3, Dir R i j a b • E1 a b := by
   funext a' b'
-  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, E1, mul_ite, mul_one, mul_zero]
+  simp only [Finset.sum_apply, Pi.smul_apply, E1, mul_ite, mul_one, mul_zero]
   rw [Fintype.sum_eq_single a' (fun a ha => by simp [Ne.symm ha])]
   rw [Fintype.sum_eq_single b' (fun b hb => by simp [Ne.symm hb])]
   simp
@@ -86,7 +90,7 @@ theorem Dir_eq_sum (R : Matrix (Fin 3) (Fin 3) ℝ) (i j : Fin 3) :
 theorem dir_one33 (a b : Fin 3) : (fun a' b' : Fin 3 => if b' = b then one33 a' a else 0) = E1 a b := by
   funext a' b'
   simp only [one33, E1]
-  by_cases h1 : b' = b <;> by_cases h2 : a' = a <;> simp [h1, h2]
+  by_cases h1 : b' = b <;> by_cases h2 : a' = a <;> simp [h1]
 
 theorem archDeriv_translate (φ : G3 → ℂ) (hφ : WhittakerBlock.IsArchSmooth3 φ) (k : G3) (i j : Fin 3) (g : G3) :
     WhittakerBlock.archDeriv i j (fun x => φ (x * k)) g =

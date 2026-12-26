@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isNormConjugator_and_coupled_smul_of_isSigmaConjugate_scalar_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -174,7 +180,7 @@ theorem normString_of_finrank_eq_two (h2 : Module.finrank K L = 2) (δ : GL (Fin
     normString K L A σ δ = δ * sigmaGL K L A σ δ := by
   unfold normString
   rw [h2]
-  simp [List.range_succ]
+  simp
 
 theorem mul_scalar_comm {R : Type*} [CommRing R] (c : Rˣ) (g : GL (Fin 2) R) :
     g * Matrix.GeneralLinearGroup.scalar (Fin 2) c = Matrix.GeneralLinearGroup.scalar (Fin 2) c * g := by

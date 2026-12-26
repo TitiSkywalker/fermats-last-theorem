@@ -1,11 +1,15 @@
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_LocalGL2_sum_indicator_integralSubgroup_ofFn_prod_inv_mul_eq_walkCount_of_mem_doubleCoset_zpow
-import Theorems.Thm_LocalGL2_unipotentGL2_mem_doubleCoset_diagPi_zpow_neg_mul_localRepInf_zpow
-import P2M.Util
+module
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_LocalLanglands_HeckeCosetSystem
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Theorems.Thm_LocalGL2_sum_indicator_integralSubgroup_ofFn_prod_inv_mul_eq_walkCount_of_mem_doubleCoset_zpow
+public import Theorems.Thm_LocalGL2_unipotentGL2_mem_doubleCoset_diagPi_zpow_neg_mul_localRepInf_zpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalGL2_sum_indicator_word_inv_mul_scalar_mul_unipotentGL2_mem_localIntegralSet_eq_walkCount
 
 set_option autoImplicit false
@@ -40,14 +44,14 @@ theorem coe_diagPi_mul_localRepInf :
       algebraMap R K ϖ • (1 : Matrix (Fin 2) (Fin 2) K) := by
   rw [Units.val_mul, coe_diagPi, coe_localRepInf]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem commute_diagPi_localRepInf : Commute (diagPi ϖ hϖ0) (localRepInf ϖ hϖ0 : GL (Fin 2) K) := by
   show diagPi ϖ hϖ0 * localRepInf ϖ hϖ0 = localRepInf ϖ hϖ0 * diagPi ϖ hϖ0
   apply Matrix.GeneralLinearGroup.ext
   intro i j
   simp only [Units.val_mul, coe_diagPi, coe_localRepInf]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem eq_diagPi_mul_localRepInf_of_coe {z : GL (Fin 2) K}
     (hz : (z : Matrix (Fin 2) (Fin 2) K) = algebraMap R K ϖ • (1 : Matrix (Fin 2) (Fin 2) K)) :
@@ -66,7 +70,7 @@ theorem sc_mem_integralSubgroup_of_eq {e : Rˣ} {t : Kˣ} (he : algebraMap R K (
   rw [coe_sc]
   show (algebraMap R K).mapMatrix (Matrix.scalar (Fin 2) (e : R)) = _
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply, he]
+  fin_cases i <;> fin_cases j <;> simp [he]
 
 theorem mul_zpow_mul_mem_doubleCoset {G : Type*} [Group G] (U : Subgroup G) {P Q c e x : G}
     (hc : ∀ g : G, Commute c g) (hPQ : Commute P Q) (hcPQ : c = P * Q) (he : e ∈ U)

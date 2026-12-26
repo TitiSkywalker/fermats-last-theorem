@@ -1,9 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine
-import Theorems.Thm_AlgebraicCurve_exists_D_ne_zero
-import Theorems.Thm_AlgebraicCurve_kw_cart_C_pow_smul_D_eq_zero
-import Theorems.Thm_AlgebraicCurve_kw_cart_C_pow_pred_smul_D
-import Theorems.Thm_AlgebraicCurve_pDigits_existsUnique
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine
+public import Theorems.Thm_AlgebraicCurve_exists_D_ne_zero
+public import Theorems.Thm_AlgebraicCurve_kw_cart_C_pow_smul_D_eq_zero
+public import Theorems.Thm_AlgebraicCurve_kw_cart_C_pow_pred_smul_D
+public import Theorems.Thm_AlgebraicCurve_pDigits_existsUnique
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_cartierOperator_existsUnique
 attribute [-simp] AlgebraicCurve.KwCfx.kw_cfx_tau_coe AlgebraicCurve.kw_hwcd_dlog_zero AlgebraicCurve.kw_hwcd_mem_regularDifferentials_iff AlgebraicCurve.kw_hwcd_dlog_one
 

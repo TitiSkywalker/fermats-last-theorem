@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AlgHom_injective_of_trdeg_le_one_of_exists_transcendental
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AlgHom_injective_of_trdeg_le_one_of_exists_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AlgHom.injective_of_trdeg_le_one_of_exists_transcendental
     {k D L E : Type*} [Field k] [CommRing D] [IsDomain D] [Algebra k D]

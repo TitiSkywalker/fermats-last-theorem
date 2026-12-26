@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_isComm_comp_substAlgHom_of_isUnit_matrix
 
 open scoped TensorProduct
@@ -253,7 +259,7 @@ private theorem coeff_single_inl_ev (m j : Fin d) :
     · exact constantCoeff_mv_X_inl Q s
     · exact constantCoeff_mv_X_inr Q s
   rw [ev, MvFormalGroup.coeff_single_subst hc0, Fintype.sum_sum_type]
-  simp only [Sum.elim_inl, Sum.elim_inr, Φ.coeff_single_inl, Φ.coeff_single_inr, ite_mul, one_mul, zero_mul,
+  simp only [Sum.elim_inl, Sum.elim_inr, Φ.coeff_single_inl, ite_mul, one_mul, zero_mul,
     Finset.sum_ite_eq, Finset.mem_univ, if_true, coeff_single_mv, coeff_single_inl_X_inl, coeff_single_inl_X_inr,
     mul_ite, mul_one, mul_zero, Finset.sum_const_zero, add_zero, Finset.sum_ite_eq']
 
@@ -268,7 +274,7 @@ private theorem coeff_single_inr_ev (m j : Fin d) :
     · exact constantCoeff_mv_X_inl Q s
     · exact constantCoeff_mv_X_inr Q s
   rw [ev, MvFormalGroup.coeff_single_subst hc0, Fintype.sum_sum_type]
-  simp only [Sum.elim_inl, Sum.elim_inr, Φ.coeff_single_inl, Φ.coeff_single_inr, ite_mul, one_mul, zero_mul,
+  simp only [Sum.elim_inl, Sum.elim_inr, Φ.coeff_single_inr, ite_mul, one_mul, zero_mul,
     Finset.sum_ite_eq, Finset.mem_univ, if_true, coeff_single_mv, coeff_single_inr_X_inr, coeff_single_inr_X_inl,
     mul_ite, mul_one, mul_zero, Finset.sum_const_zero, zero_add, Finset.sum_ite_eq']
 

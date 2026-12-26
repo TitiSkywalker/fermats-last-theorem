@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_SUnitsModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceAbove
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_SUnitsModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_SUnits_sUnits_eq_unit
 
 set_option autoImplicit false
@@ -90,7 +96,7 @@ theorem solution (E K : Type) [Field E] [Field K] [NumberField K] [Algebra E K]
   apply le_antisymm
   · intro x hx w hw
     have := (NumberField.SUnits.mem_sUnits_iff E K S x).1 hx 1 w hw
-    simpa using this
+    exact this
   · intro x hx
     rw [NumberField.SUnits.mem_sUnits_iff]
     intro σ w hw

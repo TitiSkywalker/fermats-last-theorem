@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +27,7 @@ theorem smulX_mul_ΨSq {a : ℤ} {x : A} (h : IsUnit ((W.ΨSq a).eval x)) :
   rw [smulX, mul_assoc, Ring.inverse_mul_cancel _ h, mul_one]
 
 @[simp] theorem smulX_one (x : A) : smulX W 1 x = x := by
-  simp [smulX, WeierstrassCurve.Φ_one, WeierstrassCurve.ΨSq_one]
+  simp [smulX, WeierstrassCurve.ΨSq_one]
 
 theorem map_smulX (f : A →+* B) {a : ℤ} {x : A} (h : IsUnit ((W.ΨSq a).eval x)) :
     f (smulX W a x) = smulX (W.map f) a (f x) := by
@@ -74,9 +80,9 @@ theorem quotientByLine_map (f : A →+* B)
       map_ofNat, WeierstrassCurve.Ψ₂Sq, WeierstrassCurve.map_b₆, eval_add, eval_mul, eval_pow,
       eval_C, eval_X, eval_ofNat]
   ext
-  · simp [quotientByLine]
-  · simp [quotientByLine]
-  · simp [quotientByLine]
+  · simp
+  · simp
+  · simp
   · simp [quotientByLine, hT, map_ofNat]
   · simp [quotientByLine, hT, hW, map_ofNat]
 

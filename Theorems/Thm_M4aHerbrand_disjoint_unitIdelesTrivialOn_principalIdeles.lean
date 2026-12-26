@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import P2M.Util
-import P2M.Sol.S_M4aHerbrand_disjoint_unitIdelesTrivialOn_principalIdeles
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import P2M.Util
+public import P2M.Sol.S_M4aHerbrand_disjoint_unitIdelesTrivialOn_principalIdeles
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open NumberField IsDedekindDomain M4aHerbrand CategoryTheory

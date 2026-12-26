@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_crossingChart_of_crossingPresentation_stalk
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_crossingChart_of_crossingPresentation_stalk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

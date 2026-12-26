@@ -1,21 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_XHDiamondModL
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_ModularCurve_exists_natural_diamond_algHom_qExpFunctionFieldC_gammaH_of_transcendental_j
-import Theorems.Thm_ModularCurve_coe_mem_modularFunctionFieldFullC_of_forall_diamondPullbackModL_apply_eq
-import Theorems.Thm_WeierstrassCurve_exists_j_eq_zero_torsion_basis_heq_vcInvFun_of_order_three
-import Theorems.Thm_WeierstrassCurve_exists_j_eq_1728_torsion_basis_heq_vcInvFun_of_order_four
-import Theorems.Thm_CohCarrier_exists_bottomRow_eq_and_torsionOrbit_bottomRow_eq_iff
-import Theorems.Thm_ModularCurve_exists_equiv_algHom_modularFunctionFieldFullC_of_transcendental_j
-import Theorems.Thm_ModularCurve_exists_equivariant_torsion_reduction_ofJ
-import Theorems.Thm_AlgebraicCurve_Place_ord_restrictAlong_eq_natCard_algHom_of_isGalois
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_XHDiamondModL
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_ModularCurve_exists_natural_diamond_algHom_qExpFunctionFieldC_gammaH_of_transcendental_j
+public import Theorems.Thm_ModularCurve_coe_mem_modularFunctionFieldFullC_of_forall_diamondPullbackModL_apply_eq
+public import Theorems.Thm_WeierstrassCurve_exists_j_eq_zero_torsion_basis_heq_vcInvFun_of_order_three
+public import Theorems.Thm_WeierstrassCurve_exists_j_eq_1728_torsion_basis_heq_vcInvFun_of_order_four
+public import Theorems.Thm_ModularCurve_exists_equiv_algHom_modularFunctionFieldFullC_of_transcendental_j
+public import Theorems.Thm_ModularCurve_exists_equivariant_torsion_reduction_ofJ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_injective_doubleCoset_forall_diamondPullbackModL_smul_place_eq_of_ord_pos
 attribute [-instance] ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors
 attribute [-instance] AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
@@ -459,7 +459,7 @@ theorem cyc_surjective : Function.Surjective (cyc (M := M) (Pt := Pt)) := by
   · rw [AddSubgroup.zmultiples_le]; exact g.2
   · intro x hx
     obtain ⟨k, hk⟩ := AddSubgroup.mem_zmultiples_iff.mp (hg ⟨x, hx⟩)
-    exact AddSubgroup.mem_zmultiples_iff.mpr ⟨k, by simpa using congrArg Subtype.val hk⟩
+    exact AddSubgroup.mem_zmultiples_iff.mpr ⟨k, congrArg Subtype.val hk⟩
 
 theorem finite_cyc (hfin : Finite {P : Pt // M • P = 0}) : Finite (Cyc Pt M) := by
   haveI := hfin
@@ -927,7 +927,7 @@ theorem main_at (hℓM : ¬ ℓ ∣ M)
   have hEtr : Transcendental K E.j := by
     rw [hEj]
     intro halg
-    exact ht (by simpa using halg.algebraMap (A := 𝕄))
+    exact ht (halg.algebraMap (A := 𝕄))
 
   let xH : Fb K M H := incl hle (jF0 K M)
   have hxH : (xH : LaurentSeries K) = jqModC K := coe_incl hle _
@@ -1151,7 +1151,7 @@ variable (M : ℕ) [NeZero M]
 theorem red_ST : red M (ModularGroup.S * ModularGroup.T) = !![0, -1; 1, 1] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [red, ModularGroup.S, ModularGroup.T, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [red, ModularGroup.S, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem red_S : red M ModularGroup.S = !![0, -1; 1, 0] := by
   ext i j
@@ -1161,24 +1161,24 @@ theorem vecMul_red_ST (v : Fin 2 → ZMod M) :
     Matrix.vecMul v (red M (ModularGroup.S * ModularGroup.T)) = ![v 1, -v 0 + v 1] := by
   rw [red_ST]
   ext i
-  fin_cases i <;> simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two]
+  fin_cases i <;> simp [Matrix.vecMul, dotProduct]
 
 theorem vecMul_red_S (v : Fin 2 → ZMod M) :
     Matrix.vecMul v (red M ModularGroup.S) = ![v 1, -v 0] := by
   rw [red_S]
   ext i
-  fin_cases i <;> simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two]
+  fin_cases i <;> simp [Matrix.vecMul, dotProduct]
 
 theorem isOfFinOrder_ST : IsOfFinOrder (ModularGroup.S * ModularGroup.T) := by
   refine isOfFinOrder_iff_pow_eq_one.mpr ⟨6, by norm_num, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [ModularGroup.S, ModularGroup.T, pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [ModularGroup.S, ModularGroup.T, pow_succ, Fin.sum_univ_two]
 
 theorem isOfFinOrder_S : IsOfFinOrder ModularGroup.S := by
   refine isOfFinOrder_iff_pow_eq_one.mpr ⟨4, by norm_num, ?_⟩
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ModularGroup.S, pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [ModularGroup.S, pow_succ, Fin.sum_univ_two]
 
 variable {M}
 variable {L : Type*} [Field L] [DecidableEq L] {E₀ : WeierstrassCurve L} (σv : VariableChange L) (hσv : σv • E₀ = E₀)
@@ -1200,7 +1200,7 @@ theorem autPt_ιbOf_S (h1 : HEq (Point.vcInvFun σv E₀.toAffine Pb) Qb)
   have e1 : autPt σv hσv Pb = Qb := (autPt_eq_iff_heq σv hσv Pb Qb).mpr h1
   have e2 : autPt σv hσv Qb = -Pb := (autPt_eq_iff_heq σv hσv Qb _).mpr h2
   rw [vecMul_red_S, ιbOf_apply, ιbOf_apply, map_add, map_nsmul, map_nsmul, e1, e2]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [val_neg_nsmul hQb, smul_neg]
   abel
 

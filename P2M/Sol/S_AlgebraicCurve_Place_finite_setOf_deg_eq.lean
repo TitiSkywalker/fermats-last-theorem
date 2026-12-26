@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_subsingleton_setOf_forall_ne_ofHeightOneSpectrum
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_subsingleton_setOf_forall_ne_ofHeightOneSpectrum
+public import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_finite_setOf_deg_eq
 
 set_option autoImplicit false
@@ -54,7 +59,7 @@ theorem finite_setOf_ratFunc_place_deg_eq (K : Type*) [Field K] [Finite K] (d : 
         (RationalFunctionField.subsingleton_setOf_forall_ne_ofHeightOneSpectrum (K := K))))
     fun v hv => ?_
   rw [Set.mem_setOf_eq] at hv
-  simp only [Set.mem_union, Set.mem_image, Set.mem_setOf_eq]
+  simp only [Set.mem_union, Set.mem_setOf_eq]
   by_cases hcase : ∃ w : HeightOneSpectrum K[X], v = Place.ofHeightOneSpectrum (K := K) w
   · obtain ⟨w, rfl⟩ := hcase
     exact Or.inl ⟨w, hv, rfl⟩

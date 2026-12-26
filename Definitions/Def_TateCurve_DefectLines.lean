@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_TateCurve_Defect
-import Definitions.Def_NumberTheory_DivisorConvolution
-import Theorems.Thm_TateCurve_defectCoeff_one
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_Defect
+public import Definitions.Def_NumberTheory_DivisorConvolution
+public import Theorems.Thm_TateCurve_defectCoeff_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -170,7 +176,7 @@ theorem cauchyMul_eq_boundary_add_int (c d : ℕ → K) {N : ℕ} (hN : 0 < N) :
     cauchyMul c d N = c 0 * d N + c N * d 0 + cauchyMulInt c d N := by
   rw [cauchyMul_eq_sum_range, Finset.range_eq_Ico,
     Finset.sum_eq_sum_Ico_succ_bot (Nat.succ_pos N)]
-  simp only [Nat.zero_add, Nat.sub_zero]
+  simp only [Nat.sub_zero]
   rw [Finset.sum_Ico_succ_top hN, Nat.sub_self, cauchyMulInt]
   ring
 
@@ -895,14 +901,14 @@ theorem tent_eq_sq_add_sum [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (m : ℕ
   have hC := sum_cubic_eq_div (K := K) (m : K) (-1) 0 0 m
 
   rw [← xfun_mul_Fz_eq_tent hu0 hu1 m, hsplit, hA, hB, hC, Fz_natCast]
-  simp only [xfun, inv_pow]
+  simp only [xfun]
   field_simp
   ring
 
 theorem tent_eq_sq_add_sum_Ico [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (m : ℕ) :
     tent u m = (m : K) ^ 2 + ∑ j ∈ Finset.Ico 1 m, ((m - j : ℕ) : K) * Fz u (j : ℤ) := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
-  · simp [tent]
+  · simp
   · rw [tent_eq_sq_add_sum hu0 hu1 m]
     congr 1
     rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot hm]

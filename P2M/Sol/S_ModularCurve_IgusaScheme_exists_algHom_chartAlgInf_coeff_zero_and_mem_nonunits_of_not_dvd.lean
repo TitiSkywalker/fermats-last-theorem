@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Theorems.Thm_ModularCurve_ModularPolynomialData_weighted_support_le
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
-import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_weighted_support_le
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
+public import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_exists_algHom_chartAlgInf_coeff_zero_and_mem_nonunits_of_not_dvd
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -30,7 +34,7 @@ def 𝒪 : Subring (LaurentSeries ℚ) := (Valued.v : Valuation (LaurentSeries �
 theorem mem_𝒪_iff (f : LaurentSeries ℚ) : f ∈ 𝒪 ↔ ∀ n : ℤ, n < 0 → f.coeff n = 0 := by
   rw [𝒪, Valuation.mem_integer_iff]
   have h := LaurentSeries.valuation_le_iff_coeff_lt_eq_zero (K := ℚ) (D := 0) (f := f)
-  simpa using h
+  exact h
 
 theorem exists_powerSeries_of_mem_𝒪 {f : LaurentSeries ℚ} (hf : f ∈ 𝒪) :
     ∃ F : PowerSeries ℚ, (F : LaurentSeries ℚ) = f :=
@@ -107,7 +111,7 @@ theorem mem_ratLocalizedAt_iff (x : ℚ) :
 
     have hnum : ¬ (ℓ : ℤ) ∣ x.num := by
       intro hn
-      have h1 : ℓ ∣ x.num.natAbs := Int.natCast_dvd.mp (by simpa using hn)
+      have h1 : ℓ ∣ x.num.natAbs := Int.natCast_dvd.mp (hn)
       have h2 := Nat.Coprime.eq_one_of_dvd (Nat.Coprime.coprime_dvd_left h1 x.reduced) hd
       exact hℓ.one_lt.ne' h2
     rw [padicValInt.eq_zero_of_not_dvd hnum] at hval
@@ -357,7 +361,7 @@ theorem t_series_mem_𝒪_and_coeff :
   have hA : (𝔮 * jq) ^ p ∈ 𝒪 := Subring.pow_mem _ 𝔮_mul_jq_mem_𝒪 p
   have hA0 : ((𝔮 * jq) ^ p).coeff 0 = 1 := by
     have := map_pow ρ ⟨_, 𝔮_mul_jq_mem_𝒪⟩ p
-    simp only [ρ_apply, SubmonoidClass.mk_pow, coeff_zero_𝔮_mul_jq, one_pow] at this
+    simp only [ρ_apply, coeff_zero_𝔮_mul_jq, one_pow] at this
     exact this
   have hAi := inv_mem_𝒪_and_coeff hA (by rw [hA0]; exact one_ne_zero)
   rw [t_series_eq]
@@ -385,7 +389,7 @@ theorem wt_series_mem_𝒪_and_coeff :
   have hEp : (𝔮 ^ p * qExpand ℚ p jq) ^ p ∈ 𝒪 := Subring.pow_mem _ (E_mem_𝒪 p) p
   have hEp0 : ((𝔮 ^ p * qExpand ℚ p jq) ^ p).coeff 0 = 1 := by
     have := map_pow ρ ⟨_, E_mem_𝒪 p⟩ p
-    simp only [ρ_apply, SubmonoidClass.mk_pow, coeff_zero_E, one_pow] at this
+    simp only [ρ_apply, coeff_zero_E, one_pow] at this
     exact this
   have hEi := inv_mem_𝒪_and_coeff hEp (by rw [hEp0]; exact one_ne_zero)
   have hin : (𝔮 * jq) * ((𝔮 ^ p * qExpand ℚ p jq) ^ p)⁻¹ ∈ 𝒪 :=
@@ -473,7 +477,7 @@ def tF : F := jpF N p * uF N p ^ p
 
 theorem uF_ne_zero : uF N p ≠ 0 := inv_ne_zero (jFull_ne_zero (N * p))
 theorem jpF_ne_zero : jpF N p ≠ 0 := fun h =>
-  jp_ne_zero p (by simpa using congrArg (fun z : F => (z : LaurentSeries ℚ)) h)
+  jp_ne_zero p (congrArg (fun z : F => (z : LaurentSeries ℚ)) h)
 theorem uF_mul_jF : uF N p * jF N p = 1 := inv_mul_cancel₀ (jFull_ne_zero (N * p))
 theorem uF_eq_inv : uF N p = (jF N p)⁻¹ := rfl
 
@@ -589,7 +593,7 @@ theorem hPoly_eval (data : ModularPolynomialData p) :
     obtain ⟨a, ha⟩ : ∃ a, (D.coeff b).coeff a ≠ 0 := by
       by_contra hall
       push Not at hall
-      exact (Polynomial.mem_support_iff.mp hb) (Polynomial.ext fun a => by simpa using hall a)
+      exact (Polynomial.mem_support_iff.mp hb) (Polynomial.ext fun a => hall a)
     have hd : dcoef p data.Φ a b ≠ 0 := by rw [dcoef, ← hD]; exact ha
     have := dcoef_bound data hd
     have hp := (Fact.out : p.Prime).one_lt
@@ -881,7 +885,7 @@ theorem main (hpN : ¬ p ∣ N) :
         (ϖ_Jp_sub_J_pow p) (pres_t_sub_one N p)
     · have h1 := map_sub ρ ⟨_, by rw [← coe_w_tF N p hpN] at hwt; exact hwt.1⟩ 1
       rw [map_sub, map_one]
-      simp only [ρ_apply, map_one] at h1
+      simp only [ρ_apply] at h1
       rw [AddSubgroupClass.coe_sub, IntermediateField.coe_one]
       rw [← coe_w_tF N p hpN] at hwt
       have : (((w (tF N p) : F) : LaurentSeries ℚ) - 1).coeff 0 = ((w (tF N p) : F) : LaurentSeries ℚ).coeff 0 - 1 := by

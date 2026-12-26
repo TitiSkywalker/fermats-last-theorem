@@ -1,35 +1,34 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_ModulesRigidify
-import Definitions.Def_AlgebraicGeometry_ModulesNormModule
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_AlgebraicGeometry_NeronSpecialFibreRestriction
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_exists_representsRelSubPic_torus_abq_specialFibre
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_baseChange_normHom_eq_restrict_mul_frob_restrict_points
-import Theorems.Thm_AlgebraicGeometry_ext_of_forall_comp_eq_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_isReduced_pullback_of_etale_of_forall_isReduced_pullback
-import Theorems.Thm_AlgebraicGeometry_etale_of_forall_dualNumber_eq_comp
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_schemeHomOverComp_frob_eq_of_dualNumber
-import Theorems.Thm_ModularCurve_IgusaScheme_isProper_igusaTo
-import Theorems.Thm_ModularCurve_IgusaScheme_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_isFinite_flat_finrank_comp_one_pi
-import Theorems.Thm_ModularCurve_IgusaScheme_smoothOfRelativeDimension_one_pullback_residue
-import Theorems.Thm_ModularCurve_IgusaScheme_geometricallyIntegral_igusaTo
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_exists_frobHom_classifies_normModule_baseChange
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_fibreRestrictAlong_normHom_eq_lift_abq_comp_ribetMatrix
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_dualNumber_eq_comp_of_ker_ribetMatrix
-import Theorems.Thm_AlgebraicGeometry_isReduced_pullback_lift_of_forall_iff_exists_torus
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_nonempty_poincare_pullbackAlong_schemeHomOverComp_pullbackHom_iso_rigidify
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_ModulesRigidify
+public import Definitions.Def_AlgebraicGeometry_ModulesNormModule
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_exists_representsRelSubPic_torus_abq_specialFibre
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_baseChange_normHom_eq_restrict_mul_frob_restrict_points
+public import Theorems.Thm_AlgebraicGeometry_ext_of_forall_comp_eq_of_isAlgClosed
+public import Theorems.Thm_AlgebraicGeometry_isReduced_pullback_of_etale_of_forall_isReduced_pullback
+public import Theorems.Thm_AlgebraicGeometry_etale_of_forall_dualNumber_eq_comp
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_schemeHomOverComp_frob_eq_of_dualNumber
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_isFinite_flat_finrank_comp_one_pi
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_exists_frobHom_classifies_normModule_baseChange
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_fibreRestrictAlong_normHom_eq_lift_abq_comp_ribetMatrix
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_dualNumber_eq_comp_of_ker_ribetMatrix
+public import Theorems.Thm_AlgebraicGeometry_isReduced_pullback_lift_of_forall_iff_exists_torus
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_nonempty_poincare_pullbackAlong_schemeHomOverComp_pullbackHom_iso_rigidify
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_isReduced_pullback_ker_fibreRestrictAlong_normHom_of_comp_eq
 attribute [-instance] SheafOfModules.isIso_ihomModelToIhom WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free instIsScalarTowerIntegralClosure instNeZeroIdealUnderOfNontrivialOfIsDomainOfIsIntegral_definitions instAlgebraIntegralClosure_1
 attribute [-instance] isInvariant_integralClosure instAlgebraIntegralClosure continuousSMulDiscrete_integralClosure mulSemiringActionIntegralClosure smulCommClass_integralClosure instIsDomainIntegralClosure instIsIntegralIntegralClosure instCommRingIntegralClosure instFaithfulSMulIntegralClosure instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue
@@ -92,7 +91,7 @@ theorem nonempty_iso {X B S : Scheme.{u}} (sB : B ⟶ S) (u : X ⟶ pullback sB 
     rw [hd₁, ← Category.assoc, this, Category.assoc, pullback.lift_snd]
   · rw [pullback.lift_fst, pullback.lift_fst]
   · apply pullback.hom_ext <;> apply pullback.hom_ext <;>
-      simp only [Category.assoc, Category.id_comp, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
+      simp only [Category.assoc, Category.id_comp, pullback.lift_fst, pullback.lift_snd]
     · exact cout
     · exact hS
   · apply pullback.hom_ext <;>
@@ -175,7 +174,7 @@ theorem solution
           pullback.lift_fst_assoc]
         rw [hcusp]
       · rw [hε₀κ₂]
-        simp only [DRModelPackageLevel.εinf0, fibreMap0, sectionFibre, Category.assoc, pullback.lift_snd,
+        simp only [fibreMap0, sectionFibre, Category.assoc, pullback.lift_snd,
           pullback.lift_snd_assoc, Category.comp_id]
     rw [hε]
     exact 𝔓.εinf0_comp0 κ (algebraMap (R p) κ)
@@ -188,7 +187,7 @@ theorem solution
     𝔓.comp κ (algebraMap (R p) κ) 1 ≫ fibreMap0 𝔓.π (algebraMap (R p) κ)
   have hφκ : φκ = 𝔓.comp κ (algebraMap (R p) κ) 1 ≫ fibreMap0 𝔓.π (algebraMap (R p) κ) := rfl
   have hφκ_over : φκ ≫ baseChange (R p) (toBase0 N₀ p) κ = baseChange (R p) (toBase0 N₀ p) κ := by
-    simp only [φκ, fibreMap0, SmoothProperCurve.baseChange, Category.assoc, pullback.lift_snd, Category.comp_id]
+    simp only [φκ, fibreMap0, Category.assoc, pullback.lift_snd, Category.comp_id]
     exact 𝔓.comp_over κ (algebraMap (R p) κ) 1
   obtain ⟨hφfin, hφlfp, hφflat, hφ_rk⟩ :=
     ModularCurve.DRModelPackageLevel.isFinite_flat_finrank_comp_one_pi N₀ p hpN₀ 𝔓 κ (algebraMap (R p) κ)
@@ -250,7 +249,7 @@ theorem solution
     exact m₀.2
   haveI : LocallyOfFiniteType (Mx ≫ tBB) := by rw [hMx_over]; infer_instance
   haveI : LocallyOfFiniteType Mx := locallyOfFiniteType_of_comp Mx tBB
-  haveI : LocallyOfFiniteType fK := by dsimp only [fK]; infer_instance
+  haveI : LocallyOfFiniteType fK := by dsimp only; infer_instance
   have hNFD := ModularCurve.DRModelPackageLevel.schemeHomOverComp_frob_eq_of_dualNumber N₀ p hpN₀ 𝔓 ε₀ D₀ hD₀ κ hD₀κ
     φκ hφκ hφκ_over hφ_rk F hF
   haveI : Etale fK := by
@@ -265,7 +264,7 @@ theorem solution
     exact (congrArg (fK ≫ ·) heB).trans (Category.comp_id fK)
   let lawD := (RepresentsRelSubPic.relativeGroupLaw (P := algEquivZeroGroupCut _ _) hD).baseChange (specMap (R p) κ)
   have hsmκ : Smooth (D.baseChange κ).toBase := by
-    dsimp only [RelativePic0Designation.baseChange]
+    dsimp only
     exact MorphismProperty.pullback_snd (P := @Smooth) _ _ hsm
   have hfib : ∀ y : Spec (CommRingCat.of κ) ⟶ pullback Mx eBB, y ≫ fK = 𝟙 _ → IsReduced (pullback q (y ≫ gK)) := by
     intro y hy

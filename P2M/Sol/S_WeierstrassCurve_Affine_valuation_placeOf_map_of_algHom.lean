@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_WeilPairingFun
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_WeilPairingFun
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_valuation_placeOf_map_of_algHom
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ theorem map_XYIdeal (x y : K) :
     (CoordinateRing.XYIdeal (W⁄K) x (C y)).map (bcHom W f) = CoordinateRing.XYIdeal (W⁄K') (f x) (C (f y)) := by
   rw [CoordinateRing.XYIdeal, Ideal.map_span, Set.image_pair, CoordinateRing.XClass,
     CoordinateRing.YClass, bcHom_mk, bcHom_mk]
-  simp only [Polynomial.map_sub, Polynomial.map_C, Polynomial.map_X, coe_mapRingHom, RingHom.coe_coe]
+  simp only [Polynomial.map_sub, Polynomial.map_C, Polynomial.map_X, coe_mapRingHom]
   rfl
 
 variable [DecidableEq K] [DecidableEq K']

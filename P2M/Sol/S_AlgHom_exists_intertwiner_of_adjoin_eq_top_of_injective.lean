@@ -1,6 +1,11 @@
-import Mathlib.RingTheory.Adjoin.Basic
-import Mathlib.Algebra.Algebra.Tower
-import P2M.Util
+module
+public import Mathlib.RingTheory.Adjoin.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgHom_exists_intertwiner_of_adjoin_eq_top_of_injective
 
 set_option autoImplicit false

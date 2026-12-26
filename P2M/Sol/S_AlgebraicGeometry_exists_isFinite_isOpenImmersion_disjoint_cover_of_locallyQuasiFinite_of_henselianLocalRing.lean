@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HenselianLocalRing_exists_isIdempotentElem_moduleFinite_quotient_of_quasiFinite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HenselianLocalRing_exists_isIdempotentElem_moduleFinite_quotient_of_quasiFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isFinite_isOpenImmersion_disjoint_cover_of_locallyQuasiFinite_of_henselianLocalRing
 
 set_option autoImplicit false
@@ -46,7 +51,7 @@ theorem universallyClosed_of_finite_cover {X Y : Scheme.{u}} (f : X ⟶ Y) {ι :
   intro C hC
   have : f' '' C = ⋃ i, ((i₁ ⁻¹ᵁ U i).ι ≫ f') '' (((i₁ ⁻¹ᵁ U i).ι) ⁻¹' C) := by
     ext y
-    simp only [Set.mem_image, Set.mem_iUnion, Set.mem_preimage, Scheme.Hom.comp_apply,
+    simp only [Set.mem_iUnion, Set.mem_preimage, Scheme.Hom.comp_apply,
       Scheme.Opens.ι_apply]
     constructor
     · rintro ⟨x, hxC, rfl⟩
@@ -160,7 +165,7 @@ theorem solution
           X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
         exact Set.mem_iUnion.mpr ⟨⟨W, hW⟩, hxW⟩)
     refine ⟨t, fun x ↦ ?_⟩
-    simpa [Set.mem_iUnion] using ht (Set.mem_univ x)
+    simpa using ht (Set.mem_univ x)
   choose V hVle hVfin hVcl hVmem using fun W : X.affineOpens ↦ QFHens.affine_piece g W.2
   let Xf : X.Opens := ⨆ W : t, V W.1
   have hXfcl : IsClosed (Xf : Set X) := by

@@ -1,13 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Definitions.Def_NumberField_AdelicLevel
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_map_bigCellWeyl_withDensity_eq_pi_selfDualHaarAt
 
 set_option linter.unusedSectionVars false
@@ -122,7 +122,7 @@ theorem measure_zero_singleton (ν : Measure F) [ν.IsAddHaarMeasure] : ν {0} =
       simp only [ENNReal.toNNReal_coe, ENNReal.toNNReal_one] at this
       rw [modulus_eq_nnnorm] at this
       have := congrArg (fun t : ℝ≥0 => (t : ℝ)) this
-      simpa using this
+      exact this
     rw [norm_eq_zpow_of_valued p hvu, zpow_neg_one] at h'
     have : (Ideal.absNorm p.asIdeal : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ hN1
     exact absurd h' this.ne
@@ -130,7 +130,7 @@ theorem measure_zero_singleton (ν : Measure F) [ν.IsAddHaarMeasure] : ν {0} =
     ext x; simp [u.ne_zero]
   have h1 : ν {0} = ((modulus (u : F) : ℝ≥0∞))⁻¹ * ν {0} := by
     have := congrArg (fun μ : Measure F => μ {0}) (map_mul_left_eq_smul p ν u)
-    simp only [Measure.smul_apply, smul_eq_mul] at this
+    simp only [Measure.smul_apply] at this
     rwa [Measure.map_apply (measurable_const_mul _) (measurableSet_singleton 0), hpre] at this
   have hfin : ν {0} ≠ ⊤ := (isCompact_singleton.measure_lt_top).ne
   by_contra h0
@@ -202,7 +202,7 @@ theorem measurable_M4_of {α : Type*} [MeasurableSpace α] {t y u s : α → F}
     (ht : Measurable t) (hy : Measurable y) (hu : Measurable u) (hs : Measurable s) :
     Measurable fun v => M4 p (t v) (y v) (u v) (s v) := by
   refine measurable_pi_iff.mpr fun i => measurable_pi_iff.mpr fun j => ?_
-  fin_cases i <;> fin_cases j <;> simpa [M4]
+  fin_cases i <;> fin_cases j <;> simpa
 
 theorem modulusE_neg (t : F) : (modulus (-t) : ℝ≥0∞) = (modulus t : ℝ≥0∞) := by
   rw [modulus_eq_nnnorm, modulus_eq_nnnorm, nnnorm_neg]

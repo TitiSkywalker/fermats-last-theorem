@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_GaloisRep_DeformationCondition
-import Definitions.Def_GaloisRep_ConditionLifts
-import Definitions.Def_Deformations_ConjQuotSubfunctor
-import Definitions.Def_Deformations_ProartinianCompact
-import Theorems.Thm_Deformation_reflectedByInjective_liftFunctor
-import Theorems.Thm_IsProartinian_finite_quotient_of_isOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_DeformationCondition
+public import Definitions.Def_GaloisRep_ConditionLifts
+public import Definitions.Def_Deformations_ConjQuotSubfunctor
+public import Definitions.Def_Deformations_ProartinianCompact
+public import Theorems.Thm_Deformation_reflectedByInjective_liftFunctor
+public import Theorems.Thm_IsProartinian_finite_quotient_of_isOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_reflectedByInjective_conditionSubfunctor
 
 set_option autoImplicit false
@@ -52,7 +57,7 @@ theorem discreteTopology_of_isArtinianRing (B : ProartinianCat 𝒪) [IsArtinian
     exact hJsub (hle J hJopen hx) rfl
 
   rw [hbot] at hI₀open
-  have h0 : IsOpen ({0} : Set B) := by simpa using hI₀open
+  have h0 : IsOpen ({0} : Set B) := hI₀open
   exact discreteTopology_iff_isOpen_singleton_zero.mpr h0 |> fun h => h
 
 noncomputable def stdRep (B : ProartinianCat 𝒪) [IsArtinianRing B] (τ : Γℚ →ₜ* GL (Fin 2) B) :
@@ -341,7 +346,7 @@ theorem reflectedByInjective_conditionSubfunctor [Finite (ResidueField 𝒪)]
   haveI : DiscreteTopology C := discreteTopology_of_isArtinianRing C
   have hKopen : IsOpen ((RingHom.ker g.hom.toRingHom : Ideal T) : Set T) := by
     have : ((RingHom.ker g.hom.toRingHom : Ideal T) : Set T) = g.hom ⁻¹' {0} := by
-      ext x; simp [RingHom.mem_ker]
+      ext x; simp
     rw [this]
     exact (isOpen_discrete _).preimage g.hom.cont
   obtain ⟨J', hJ'⟩ := exists_openIdx_comap_le ι hι _ hKopen

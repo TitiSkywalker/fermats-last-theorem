@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
-import P2M.Sol.S_NumberField_TateGlobal_exists_pos_forall_sub_one_mul_partialDedekindZeta_continuation_ne_zero_of_one_sub_div_log_le_re
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import P2M.Util
+public import P2M.Sol.S_NumberField_TateGlobal_exists_pos_forall_sub_one_mul_partialDedekindZeta_continuation_ne_zero_of_one_sub_div_log_le_re
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

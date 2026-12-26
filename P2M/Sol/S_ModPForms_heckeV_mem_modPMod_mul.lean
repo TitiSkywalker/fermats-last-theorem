@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_ModularForm_rescaleSlash_slash_eq_self_of_mem_Gamma0
-import Theorems.Thm_ModularForm_mdifferentiable_slash_heckeDiagMatrix
-import Theorems.Thm_ModularFormClass_isBoundedAt_slash_ratCast
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_ModularForm_rescaleSlash_slash_eq_self_of_mem_Gamma0
+public import Theorems.Thm_ModularForm_mdifferentiable_slash_heckeDiagMatrix
+public import Theorems.Thm_ModularFormClass_isBoundedAt_slash_ratCast
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_heckeV_mem_modPMod_mul
 attribute [-simp] FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat
 
@@ -44,7 +49,7 @@ theorem map_ratDiag_eq_heckeDiagMatrix {ℓ : ℕ} (hℓ : ℓ ≠ 0) :
         (by rw [Matrix.det_fin_two_of]; simp [hℓ])) = ModularForm.heckeDiagMatrix ℓ := by
   ext i j
   rw [Matrix.GeneralLinearGroup.map_apply, ModularForm.val_heckeDiagMatrix hℓ]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  fin_cases i <;> fin_cases j <;> simp
 
 noncomputable def vOp {N : ℕ} [NeZero N] (k : ℤ) {ℓ : ℕ} (hℓ : ℓ ≠ 0)
     (f : ModularForm (CongruenceSubgroup.Gamma0 N) k) :

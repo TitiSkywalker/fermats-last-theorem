@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_AdelicTracePushforward
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicTracePushforward
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_AdelicTracePushforward_trace_traceFibre
 
 set_option autoImplicit false

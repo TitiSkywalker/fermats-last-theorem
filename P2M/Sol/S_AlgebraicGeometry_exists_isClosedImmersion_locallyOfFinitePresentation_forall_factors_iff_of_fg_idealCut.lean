@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_exists_isClosedImmersion_forall_factors_iff_of_idealCut
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_exists_isClosedImmersion_forall_factors_iff_of_idealCut
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isClosedImmersion_locallyOfFinitePresentation_forall_factors_iff_of_fg_idealCut
 
 set_option autoImplicit false
@@ -53,7 +58,7 @@ theorem finitePresentation_map_of_isAffineOpen {C : Scheme.{u}} (V W : C.Opens)
     (hV : IsAffineOpen V) (hW : IsAffineOpen W) (e : V ≤ W) :
     (C.presheaf.map (homOfLE e).op).hom.FinitePresentation := by
   have := HasRingHomProperty.appLE @LocallyOfFinitePresentation (𝟙 C) inferInstance ⟨W, hW⟩ ⟨V, hV⟩ e
-  simp [Scheme.Hom.appLE] at this
+  simp at this
   exact this
 
 end P2mWs11CS1p

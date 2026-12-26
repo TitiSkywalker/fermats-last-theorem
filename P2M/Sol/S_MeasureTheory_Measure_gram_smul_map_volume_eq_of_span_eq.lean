@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_Measure_gram_smul_map_volume_eq_of_span_eq
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem coordMap_eq_comp {n : ℕ} (e e' : Fin n → V) (P : Matrix (Fin n) (Fin
     (hP : ∀ j, e' j = ∑ i, P i j • e i) :
     coordMap e' = coordMap e ∘ (Matrix.toLin' P) := by
   funext c
-  simp only [coordMap, Function.comp_apply, Matrix.toLin'_apply]
+  simp only [Function.comp_apply, Matrix.toLin'_apply]
   calc ∑ j, c j • e' j = ∑ j, ∑ i, (c j * P i j) • e i := by
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [hP j, Finset.smul_sum]

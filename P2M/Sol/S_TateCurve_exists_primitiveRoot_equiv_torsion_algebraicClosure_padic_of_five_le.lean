@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_TateCurve_TateParameter
-import Definitions.Def_TateCurve_TorsionParametrization
-import Definitions.Def_FLTPrelim_GaloisRep
-import Theorems.Thm_TateCurve_tateTorsionEquiv_add
-import Theorems.Thm_Padic_exists_complete_algClosed_isometry_algebraicClosure
-import Theorems.Thm_TateCurve_tateTorsionPoint_map
-import Theorems.Thm_TateCurve_torsionBy_baseChange_bijective_algebraicClosure_padic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_TateCurve_TateParameter
+public import Definitions.Def_TateCurve_TorsionParametrization
+public import Theorems.Thm_TateCurve_tateTorsionEquiv_add
+public import Theorems.Thm_Padic_exists_complete_algClosed_isometry_algebraicClosure
+public import Theorems.Thm_TateCurve_tateTorsionPoint_map
+public import Theorems.Thm_TateCurve_torsionBy_baseChange_bijective_algebraicClosure_padic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_exists_primitiveRoot_equiv_torsion_algebraicClosure_padic_of_five_le
 attribute [-simp] WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four WeierstrassCurve.Universal.coeff_halveX WeierstrassCurve.Universal.specialize_X_three WeierstrassCurve.Universal.specialize_X_zero
 
@@ -136,11 +140,11 @@ theorem solution
   let zm : (ZMod p × ZMod p) ≃+ (Fin p × Fin p) :=
     { toFun := fun a => (⟨a.1.val, a.1.val_lt⟩, ⟨a.2.val, a.2.val_lt⟩)
       invFun := fun i => ((i.1 : ZMod p), (i.2 : ZMod p))
-      left_inv := fun a => by ext <;> simp [ZMod.natCast_val, ZMod.cast_id']
+      left_inv := fun a => by ext <;> simp [ZMod.cast_id']
       right_inv := fun i => by
         ext <;> simp only [ZMod.val_natCast_of_lt (Fin.isLt _)] <;> rfl
       map_add' := fun a b => by
-        ext <;> simp only [Prod.fst_add, Prod.snd_add, Fin.add_def, Fin.mk.injEq, ZMod.val_add] }
+        ext <;> simp only [Prod.fst_add, Prod.snd_add, Fin.add_def, ZMod.val_add] }
 
   let φAdd : (ZMod p × ZMod p) ≃+
       Submodule.torsionBy ℤ ((TateCurve.curve qT)⁄(AlgebraicClosure ℚ_[p])).Point p :=
@@ -157,7 +161,7 @@ theorem solution
       have step1 : ∀ x, (↑(tte_K_add x) : (TateCurve.curve q_K).toAffine.Point)
           = (↑(tte_K x) : (TateCurve.curve q_K).toAffine.Point) := fun _ => rfl
       rw [step1]
-      simp only [tte_K, tateTorsionEquiv, Equiv.ofBijective_apply]
+      simp only [tte_K, Equiv.ofBijective_apply]
       rfl
     have h0 : br₁ (φAdd (a, b)) = br₂.symm (tte_K_add (zm (a, b))) := br₁.apply_symm_apply _
     have h1 : (↑(br₁ (φAdd (a, b))) : ((TateCurve.curve qT)⁄K).Point)
@@ -215,7 +219,7 @@ theorem solution
     have hnsmul_val : ∀ (n : ℕ) (x : ZMod p), (n • x).val = (n * x.val) % p := by
       intro n x
       induction n with
-      | zero => simp [Nat.zero_mod]
+      | zero => simp
       | succ m ih =>
         rw [succ_nsmul, ZMod.val_add, ih, Nat.succ_mul, Nat.mod_add_mod]
     have hval : (e • i + c • j).val = (e * i.val + c * j.val) % p := by

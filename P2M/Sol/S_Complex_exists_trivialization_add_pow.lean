@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_exists_trivialization_add_pow
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem mem_slitPlane_of_ray_avoid {b z : ℂ} {θ : ℝ}
   have hwre : w = (w.re : ℂ) := by
     apply Complex.ext
     · rfl
-    · simpa using him
+    · exact him
   have hw0 : (z - b) * Complex.exp ((↑Real.pi - ↑θ) * I) = (w.re : ℂ) := by
     rw [← hw]
     exact hwre
@@ -161,7 +167,7 @@ theorem exists_evenlyCovered_data {b : ℂ} {θ : ℝ} {e : ℕ} (he : e ≠ 0)
     intro j
     ext ζ
     simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_compl_iff, Set.mem_diff,
-      Set.mem_range, not_and, not_not]
+      not_and, not_not]
     constructor
     · intro hj hrange
       rw [hq_eq ζ, show idx ζ = j from hj]

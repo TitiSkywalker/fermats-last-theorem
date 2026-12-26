@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_Mathlib_Topology_Algebra_Module_Quotient
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_Topology_Algebra_Module_Quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 section
 

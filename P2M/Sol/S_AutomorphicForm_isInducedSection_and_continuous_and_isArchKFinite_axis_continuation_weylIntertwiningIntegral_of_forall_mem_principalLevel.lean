@@ -1,22 +1,22 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_PrincipalLevel
-import Theorems.Thm_AutomorphicForm_isInducedSection_etaFst_etaSnd_neg_weylIntertwiningIntegral
-import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_AutomorphicForm_isInducedSection_etaFst_etaSnd_neg_weylIntertwiningIntegral
+public import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isInducedSection_and_continuous_and_isArchKFinite_axis_continuation_weylIntertwiningIntegral_of_forall_mem_principalLevel
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.productionPins_nS AutomorphicForm.productionPins_mS AutomorphicForm.productionPins_ν AutomorphicForm.productionPins_Z AutomorphicForm.productionPins_U AutomorphicForm.productionPins_μ AutomorphicForm.productionPins_gen AutomorphicForm.productionPins_D LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero LanglandsTunnell.TateLocal.conductorExponentAt_one
@@ -52,7 +52,7 @@ theorem exists_eq_sum_apply_smul {X : Type} (W : Submodule ℂ (X → ℂ)) [Fin
     funext x
     have h := hw (ev x) (Submodule.subset_span ⟨x, rfl⟩)
     rw [hev] at h
-    simpa using h
+    exact h
   have hΦtop : Φ = ⊤ := by
     have h1 := Subspace.finrank_add_finrank_dualCoannihilator_eq Φ
     rw [hΦbot, finrank_bot, add_zero] at h1
@@ -77,7 +77,7 @@ theorem exists_eq_sum_apply_smul {X : Type} (W : Submodule ℂ (X → ℂ)) [Fin
     exact Finset.sum_subset (hsupp j) (fun x _ hx => by rw [Finsupp.notMem_support_iff.mp hx, zero_mul])
   have hrepr : f = ∑ j, b.repr ⟨f, hf⟩ j • ((b j : W) : X → ℂ) := by
     have h := congrArg (fun w : W => (w : X → ℂ)) (b.sum_repr ⟨f, hf⟩).symm
-    simp only [Submodule.coe_sum, Submodule.coe_smul] at h
+    simp only [Submodule.coe_sum] at h
     exact h
   calc f = ∑ j, b.repr ⟨f, hf⟩ j • ((b j : W) : X → ℂ) := hrepr
     _ = ∑ j, ∑ x ∈ S, f x • (c j x • ((b j : W) : X → ℂ)) := by

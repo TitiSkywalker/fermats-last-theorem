@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import Theorems.Thm_HopfAlgebra_lift_liftPoint_bijective_of_forall_exists_comp_eq
-import Theorems.Thm_HopfAlgebra_map_mk_comul_eq_zero_and_counit_eq_zero_and_antipode_mem_of_mem_vanishingIdealOfPoints_ptSet
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal
-import Theorems.Thm_HopfAlgebra_toConv_comp_hopfKer_val_mul_and_eq_iff_existsUnique
-import Theorems.Thm_HopfAlgebra_exists_algHom_comp_hopfKer_val_eq_of_surjective_of_isAlgClosed
-import Theorems.Thm_Algebra_TensorProduct_eq_zero_of_forall_lift_apply_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import Theorems.Thm_HopfAlgebra_lift_liftPoint_bijective_of_forall_exists_comp_eq
+public import Theorems.Thm_HopfAlgebra_map_mk_comul_eq_zero_and_counit_eq_zero_and_antipode_mem_of_mem_vanishingIdealOfPoints_ptSet
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal
+public import Theorems.Thm_HopfAlgebra_toConv_comp_hopfKer_val_mul_and_eq_iff_existsUnique
+public import Theorems.Thm_HopfAlgebra_exists_algHom_comp_hopfKer_val_eq_of_surjective_of_isAlgClosed
+public import Theorems.Thm_Algebra_TensorProduct_eq_zero_of_forall_lift_apply_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_bialgHom_surjective_points_eq_of_submonoid_of_bijective_evalPoints_of_perfectField
 
 set_option autoImplicit false
@@ -78,7 +83,7 @@ theorem exists_inv_point
         ν.toLinearMap ∘ₗ LinearMap.mul' K A ∘ₗ (HopfAlgebraStruct.antipode (R := K)).lTensor A := by
       apply TensorProduct.ext'
       intro x y
-      simp [Algebra.TensorProduct.lift_tmul, LinearMap.lTensor_tmul, antipodeAlgHom'_apply]
+      simp [Algebra.TensorProduct.lift_tmul, antipodeAlgHom'_apply]
     have h := LinearMap.congr_fun key (Coalgebra.comul (R := K) a)
     simp only [AlgHom.toLinearMap_apply, LinearMap.comp_apply] at h
     change Algebra.TensorProduct.lift ν (ν.comp (antipodeAlgHom' K A)) _ (Coalgebra.comul (R := K) a) = _
@@ -90,7 +95,7 @@ theorem mul_right_injective_point
     Function.Injective (fun μ : WithConv (A →ₐ[K] L) => ν * μ) := by
   intro μ₁ μ₂ h
   obtain ⟨ν', -, hl, -⟩ := exists_inv_point (K := K) ν.ofConv
-  have hl' : WithConv.toConv ν' * ν = 1 := by simpa using hl
+  have hl' : WithConv.toConv ν' * ν = 1 := hl
   simp only at h
   calc μ₁ = (WithConv.toConv ν' * ν) * μ₁ := by rw [hl', one_mul]
     _ = WithConv.toConv ν' * (ν * μ₁) := by rw [mul_assoc]
@@ -162,7 +167,7 @@ theorem exists_eq_apply_of_algHom_pi {L : Type*} [Field L] {ι : Type*} [Finite 
   have hsum : ∑ i, ψ (Pi.single i 1) = 1 := by
     rw [← map_sum]
     have : (∑ i : ι, (Pi.single i (1 : L) : ι → L)) = 1 := by
-      ext j; simp [Finset.sum_apply, Pi.single_apply]
+      ext j; simp [Finset.sum_apply]
     rw [this, map_one]
 
   obtain ⟨i, hi⟩ : ∃ i, ψ (Pi.single i 1) = 1 := by
@@ -297,7 +302,7 @@ theorem finrank_eq_natCard_algHom_of_forall_exists_comp_val_eq
   classical
   haveI : Finite (A →ₐ[K] L) :=
     Finite.of_injective (fun ν : A →ₐ[K] L => (WithConv.toConv ν : WithConv (A →ₐ[K] L)))
-      (fun a b h => by simpa using congrArg WithConv.ofConv h)
+      (fun a b h => congrArg WithConv.ofConv h)
   let res : (A →ₐ[K] L) → (↥S →ₐ[K] L) := fun ν => ν.comp S.val
   have hres : Function.Surjective res := fun h => hext h
   haveI hfinS : Finite (↥S →ₐ[K] L) := Finite.of_surjective res hres
@@ -319,7 +324,7 @@ theorem finrank_eq_natCard_algHom_of_forall_exists_comp_val_eq
     apply TensorProduct.AlgebraTensorModule.ext
     intro c s
     funext ν
-    simp only [LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply, LinearMap.coe_mk,
+    simp only [Function.comp_apply, AlgHom.toLinearMap_apply, LinearMap.coe_mk,
       AddHom.coe_mk, incl, LinearMap.baseChange_tmul, evS, hevMap, pull,
       Algebra.TensorProduct.lift_tmul, Pi.mul_apply, Pi.algHom_apply]
     rfl
@@ -354,9 +359,9 @@ theorem evalQuot_bijective_of_bijective_lift_liftPoint_image
     Function.Bijective (HopfAlgebra.evalQuot W) := by
   have hS : WithConv.ofConv '' (W : Set (WithConv (A →ₐ[K] L))) = HopfAlgebra.ptSet W := by
     ext ν
-    simp only [Set.mem_image, SetLike.mem_coe, HopfAlgebra.mem_ptSet_iff]
+    simp only [SetLike.mem_coe, HopfAlgebra.mem_ptSet_iff]
     constructor
-    · rintro ⟨s, hs, rfl⟩; simpa using hs
+    · rintro ⟨s, hs, rfl⟩; exact hs
     · intro hν; exact ⟨WithConv.toConv ν, hν, rfl⟩
 
   suffices key : ∀ (S : Set (A →ₐ[K] L))

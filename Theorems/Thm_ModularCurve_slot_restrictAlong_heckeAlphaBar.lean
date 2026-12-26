@@ -1,9 +1,15 @@
-import Definitions.Def_ModularCurve_HeckeOperator
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_QAdicPlace
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import P2M.Util
-import P2M.Sol.S_ModularCurve_slot_restrictAlong_heckeAlphaBar
+module
+public import Definitions.Def_ModularCurve_HeckeOperator
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_slot_restrictAlong_heckeAlphaBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.jqNModC_one ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
 open ModularCurve AlgebraicCurve

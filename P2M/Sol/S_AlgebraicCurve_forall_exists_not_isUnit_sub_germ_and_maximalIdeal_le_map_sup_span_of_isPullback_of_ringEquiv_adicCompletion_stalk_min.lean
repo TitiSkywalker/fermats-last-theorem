@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_sub_const_mem_maximalIdeal
-import Theorems.Thm_ModularCurve_UVCrossingModel_maximalIdeal_eq_map_maximalIdeal_sup_span_pair
-import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_sub_const_mem_maximalIdeal
+public import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_forall_exists_not_isUnit_sub_germ_and_maximalIdeal_le_map_sup_span_of_isPullback_of_ringEquiv_adicCompletion_stalk_min
 
 set_option autoImplicit false
@@ -72,10 +76,10 @@ theorem main
     constructor
     · intro ha
       by_contra hna
-      have hu : IsUnit a := by simpa [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] using hna
+      have hu : IsUnit a := by simpa [mem_nonunits_iff] using hna
       have : IsUnit ((1 : O₀) ⊗ₜ[A₀] a) := by
         have := hu.map (Algebra.TensorProduct.includeRight : A₁ →ₐ[A₀] O₀ ⊗[A₀] A₁)
-        simpa using this
+        exact this
       exact ‹𝔮.IsPrime›.ne_top (Ideal.eq_top_of_isUnit_mem _ ha this)
     · intro ha
       rw [hϖ₁, Ideal.mem_span_singleton] at ha

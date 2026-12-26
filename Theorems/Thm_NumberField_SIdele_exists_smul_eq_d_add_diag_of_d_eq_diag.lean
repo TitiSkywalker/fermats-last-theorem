@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_NumberField_SIdeleModule
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
-import P2M.Sol.S_NumberField_SIdele_exists_smul_eq_d_add_diag_of_d_eq_diag
+module
+public import Mathlib
+public import Definitions.Def_NumberField_SIdeleModule
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import P2M.Util
+public import P2M.Sol.S_NumberField_SIdele_exists_smul_eq_d_add_diag_of_d_eq_diag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open IsDedekindDomain NumberField CategoryTheory

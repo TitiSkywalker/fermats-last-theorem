@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_exists_level_dvd_of_frobenius_pow_mem_inertia_sup
 
 set_option autoImplicit false
@@ -60,7 +66,7 @@ theorem mem_inertiaPullback_iff (q : Nat.Primes) (g : primeLocalGaloisGroup q) :
     rw [ValuationSubring.inertiaSubgroup, MonoidHom.mem_ker]
     apply RingEquiv.ext
     intro x
-    simpa using h x
+    exact h x
 
 theorem eq_one_of_residue_eq_one_of_pow_eq_one {A : Type*} [CommRing A] [IsDomain A] [IsLocalRing A]
     {u : A} {m : ℕ} (hum : u ^ m = 1) (hm : (m : IsLocalRing.ResidueField A) ≠ 0)
@@ -71,7 +77,7 @@ theorem eq_one_of_residue_eq_one_of_pow_eq_one {A : Type*} [CommRing A] [IsDomai
   apply hm
   have := congrArg (IsLocalRing.residue A) h2
   rw [map_sum, map_zero] at this
-  simpa [map_pow, hres] using this
+  simpa [hres] using this
 
 theorem dvd_of_pow_sub_one_dvd_pow_sub_one {a n j : ℕ} (ha : 2 ≤ a) (h : a ^ n - 1 ∣ a ^ j - 1) : n ∣ j := by
   have hg := Nat.pow_sub_one_gcd_pow_sub_one a n j
@@ -182,6 +188,6 @@ theorem solution (q : Nat.Primes)
   have hdvd : m ∣ (q : ℕ) ^ j - 1 := by
     rw [← hζ.pow_eq_one_iff_dvd]
     have := congrArg Subtype.val hu
-    simpa [ζA] using this
+    simpa using this
 
   exact dvd_of_pow_sub_one_dvd_pow_sub_one hq2 hdvd

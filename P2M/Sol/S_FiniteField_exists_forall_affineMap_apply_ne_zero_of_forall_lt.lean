@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_FiniteField_exists_forall_affineMap_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_FiniteField_exists_forall_affineMap_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FiniteField_exists_forall_affineMap_apply_ne_zero_of_forall_lt
 
 set_option autoImplicit false

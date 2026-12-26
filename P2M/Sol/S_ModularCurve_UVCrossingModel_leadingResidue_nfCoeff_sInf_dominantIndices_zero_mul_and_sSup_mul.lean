@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import Definitions.Def_ModularCurve_UVCrossingDominantIndices
-import Definitions.Def_ModularCurve_UVCrossingInitialForm
-import Theorems.Thm_ModularCurve_UVCrossingModel_sInf_dominantIndices_zero_mul_and_sSup_dominantIndices_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import Definitions.Def_ModularCurve_UVCrossingDominantIndices
+public import Definitions.Def_ModularCurve_UVCrossingInitialForm
+public import Theorems.Thm_ModularCurve_UVCrossingModel_sInf_dominantIndices_zero_mul_and_sSup_dominantIndices_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_leadingResidue_nfCoeff_sInf_dominantIndices_zero_mul_and_sSup_mul
 
 set_option autoImplicit false
@@ -123,7 +128,7 @@ theorem coeff_X_mul_X_mul (G : MvPowerSeries (Fin 2) W) (d : Fin 2 →₀ ℕ) :
   · rw [if_pos (hle.2 h), if_pos h, one_mul]
     congr 1
     rw [eq_ij (d - ij 1 1)]
-    simp [ij]
+    simp
   · rw [if_neg (fun h' => h (hle.1 h')), if_neg h]
 
 theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ) (he : 1 ≤ e)
@@ -155,7 +160,7 @@ theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ
       (fun k => by
         have := hoff (i + k) (j + k)
         simpa [Nat.add_assoc] using this) 0
-    simpa using this
+    exact this
   have hGzero : G = 0 := by
     ext d; rw [eq_ij d, hG0, map_zero]
   rw [hGzero, mul_zero] at hG
@@ -500,10 +505,10 @@ theorem extreme_coeff_decomp (v : AddValuation W ℕ∞) (π : W) (e t : ℕ) (h
   set μ : ℕ := min ((dx + dy) 0) ((dx + dy) 1) with hμ
   set i₀ : ℕ := (dx + dy) 0 - μ with hi₀
   set j₀ : ℕ := (dx + dy) 1 - μ with hj₀
-  have hij₀ : i₀ = 0 ∨ j₀ = 0 := by simp only [hi₀, hj₀, hμ]; omega
+  have hij₀ : i₀ = 0 ∨ j₀ = 0 := by simp only [hi₀, hj₀]; omega
   have hs_eq : dx + dy = ij (i₀ + μ) (j₀ + μ) := by
     have h0 : i₀ + μ = (dx + dy) 0 := by simp only [hi₀, hμ]; omega
-    have h1 : j₀ + μ = (dx + dy) 1 := by simp only [hj₀, hμ]; omega
+    have h1 : j₀ + μ = (dx + dy) 1 := by simp only [hj₀]; omega
     rw [h0, h1]; exact eq_ij _
   refine ⟨i₀, j₀, μ, hij₀, hs_eq, ?_⟩
   set w₀ : ℕ∞ := (annulusWeight e t (ij i₀ j₀) : ℕ∞) with hw₀

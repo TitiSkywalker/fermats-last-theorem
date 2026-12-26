@@ -1,30 +1,25 @@
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
-import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+public import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
+public import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_resKernel_twist_and_lambdaT_resKernel_diag
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -173,7 +168,7 @@ theorem solution
                       Continuous fun z : (AdeleRing (𝓞 K) K)ˣ => ((χ z : ℂˣ) : ℂ)} with hSξ₀
   have hmem : ∀ χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ, χ ∈ Sξ ↔ χ * τ ∈ Sξ₀ := by
     intro χ
-    simp only [hSξ, hSξ₀, Set.mem_setOf_eq, SquaresToXi, MonoidHom.mul_apply]
+    simp only [hSξ₀, Set.mem_setOf_eq, SquaresToXi, MonoidHom.mul_apply]
     constructor
     · rintro ⟨h1, h2, h3⟩
       refine ⟨fun z => ?_, fun z hz => ?_, ?_⟩
@@ -197,12 +192,12 @@ theorem solution
     refine ⟨fun χ hχ => (hmem χ).1 hχ, fun χ _ χ' _ h => mul_right_cancel h, fun χ₀ hχ₀ => ?_⟩
     have hcancel : χ₀ * τ⁻¹ * τ = χ₀ := by
       ext1 z
-      simp [MonoidHom.mul_apply, mul_assoc]
+      simp [MonoidHom.mul_apply]
     refine ⟨χ₀ * τ⁻¹, ?_, hcancel⟩
     show χ₀ * τ⁻¹ ∈ Sξ
     rw [hmem, hcancel]; exact hχ₀
   have hdetu : ∀ q : AdeleRing (𝓞 K) K, Matrix.GeneralLinearGroup.det (AutomorphicForm.unipotentGL2 q) = 1 := by
-    intro q; ext; simp [Matrix.det_fin_two_of]
+    intro q; ext; simp
   have hNg : ∀ g : AdelicGL2 (𝓞 K) K, (((NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det g)) ^ (w / 2) : ℝ) : ℂ) ≠ 0 := fun g => hNz _
 
   have h1 : ∀ x y : AdelicGL2 (𝓞 K) K,

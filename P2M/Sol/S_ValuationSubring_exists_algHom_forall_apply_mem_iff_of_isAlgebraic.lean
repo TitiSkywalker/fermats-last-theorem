@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_exists_algEquiv_forall_mem_iff_of_isGalois_infinite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_forall_mem_iff_of_isGalois_infinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_algHom_forall_apply_mem_iff_of_isAlgebraic
 
 set_option autoImplicit false

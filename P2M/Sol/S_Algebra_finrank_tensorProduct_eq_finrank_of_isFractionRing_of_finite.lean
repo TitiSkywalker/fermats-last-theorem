@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_finrank_tensorProduct_eq_finrank_of_isFractionRing_of_finite
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ private noncomputable def toFrac : K ⊗[A] B →ₐ[K] L :=
 
 omit [IsDomain B] [IsFractionRing A K] [IsFractionRing B L] in
 private theorem toFrac_tmul (k : K) (b : B) : toFrac A B K L (k ⊗ₜ b) = algebraMap K L k * algebraMap B L b := by
-  simp [toFrac, Algebra.ofId_apply]
+  simp [toFrac]
 
 omit [IsDomain B] in
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in

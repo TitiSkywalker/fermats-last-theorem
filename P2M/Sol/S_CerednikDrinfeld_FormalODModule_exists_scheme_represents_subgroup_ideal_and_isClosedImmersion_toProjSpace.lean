@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_HopfAlgebra_HopfIdealQuotient
-import Theorems.Thm_Module_Grassmannian_exists_scheme_represents_isHopfIdeal_and_isClosedImmersion_toProjSpace
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_hopfAlgebra_ker_eq_span_act_pow_and_forall_bialgHom_subst_act
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_family_algHom_tensorProduct_adicEval_surjective_ker_eq_span_act_pow_natural
-import Theorems.Thm_MvFormalGroup_map_mkQ_adicEval_sumElim_tmul_eq_zero_iff_mem_span_image_subst
-import Theorems.Thm_MvPowerSeries_exists_algEquiv_tensorProduct_quotient_span_map_of_X_pow_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_HopfAlgebra_HopfIdealQuotient
+public import Theorems.Thm_Module_Grassmannian_exists_scheme_represents_isHopfIdeal_and_isClosedImmersion_toProjSpace
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_hopfAlgebra_ker_eq_span_act_pow_and_forall_bialgHom_subst_act
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_family_algHom_tensorProduct_adicEval_surjective_ker_eq_span_act_pow_natural
+public import Theorems.Thm_MvFormalGroup_map_mkQ_adicEval_sumElim_tmul_eq_zero_iff_mem_span_image_subst
+import all Mathlib.RingTheory.Grassmannian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_scheme_represents_subgroup_ideal_and_isClosedImmersion_toProjSpace
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
@@ -291,7 +296,7 @@ theorem exists_quotEquiv (hsurj : Function.Surjective (θ S)) (I : Ideal (MvPowe
       have := Ideal.mem_comap.mpr hx'
       rw [Ideal.comap_map_of_surjective _ hsurj] at this
       rcases Submodule.mem_sup.mp this with ⟨y, hy, z, hz, rfl⟩
-      exact I.add_mem hy (hI (by simpa [Ideal.mem_comap] using hz))
+      exact I.add_mem hy (hI (by simpa using hz))
   let e₁ := (AlgEquiv.ofBijective q ⟨hqi, hqs⟩).toLinearEquiv
   let e₂ := (Submodule.Quotient.restrictScalarsEquiv S (I.map (θ S))).symm
   refine ⟨e₁ ≪≫ₗ e₂, fun x => ?_⟩

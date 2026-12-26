@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Complex_volume_ball_inter_exists_sum_mul_eq_zero_le_mul_volume
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Complex_volume_ball_inter_exists_sum_mul_eq_zero_le_mul_volume
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory Metric
 open scoped ENNReal NNReal

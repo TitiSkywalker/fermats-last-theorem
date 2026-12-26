@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_genericFibreIso_twoChartIntegralModel_chartPin_and_galoisCompat
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry ModularCurve AlgebraicCurve
@@ -13,6 +19,7 @@ open scoped TensorProduct
 noncomputable section
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
 

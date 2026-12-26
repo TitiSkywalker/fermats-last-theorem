@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_SchwartzBruhatSpace
-import Definitions.Def_RepTheory_MulConvolution
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
+module
+public import Definitions.Def_LanglandsTunnell_SchwartzBruhatSpace
+public import Definitions.Def_RepTheory_MulConvolution
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

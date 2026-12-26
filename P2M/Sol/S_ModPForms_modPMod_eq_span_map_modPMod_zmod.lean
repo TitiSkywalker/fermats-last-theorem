@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_modPMod_eq_span_map_modPMod_zmod
 set_option autoImplicit false
 set_option maxHeartbeats 6400000
@@ -19,7 +25,7 @@ noncomputable abbrev ι : PowerSeries (ZMod p) →+* PowerSeries F :=
 theorem ι_mk_intCast (a : ℕ → ℤ) :
     ι p F (PowerSeries.mk fun n => ((a n : ℤ) : ZMod p)) = PowerSeries.mk fun n => ((a n : ℤ) : F) := by
   ext n
-  simp [PowerSeries.coeff_map, PowerSeries.coeff_mk, map_intCast]
+  simp [PowerSeries.coeff_mk, map_intCast]
 
 theorem span_image_span (S : Set (PowerSeries (ZMod p))) :
     Submodule.span F (ι p F '' (Submodule.span (ZMod p) S : Set (PowerSeries (ZMod p)))) =

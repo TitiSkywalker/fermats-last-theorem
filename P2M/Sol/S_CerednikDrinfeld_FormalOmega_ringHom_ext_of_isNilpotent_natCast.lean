@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_ringHom_ext_of_isNilpotent_natCast
 
 set_option autoImplicit false
@@ -53,4 +59,4 @@ theorem solution
   apply RingHom.ext
   intro x
   obtain ⟨n, y, rfl⟩ := digits N x
-  simp only [map_add, map_natCast, map_mul, map_pow, hN, zero_mul, add_zero]
+  simp only [map_add, map_natCast, map_mul, map_pow, hN, zero_mul]

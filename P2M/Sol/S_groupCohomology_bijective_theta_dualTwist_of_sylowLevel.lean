@@ -1,24 +1,26 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Definitions.Def_GroupCohomology_ContinuousH1
-import Definitions.Def_GroupCohomology_CupProduct
-import Definitions.Def_GroupCohomology_ContinuousDuality
-import Definitions.Def_GroupCohomology_Selmer
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Theorems.Thm_Representation_exists_ne_zero_forall_apply_eq_of_isPGroup
-import Theorems.Thm_Rep_isEquivariantBilinear_eval_dualTwist
-import Theorems.Thm_Rep_exists_dualTwist_shortExact
-import Theorems.Thm_Rep_dualTwist_smooth
-import Theorems.Thm_groupCohomology_exists_theta0_and_theta2
-import Theorems.Thm_groupCohomology_exists_theta1
-import Theorems.Thm_groupCohomology_bijective_theta_of_shortExact
-import Theorems.Thm_groupCohomology_continuousH2MapHom_surjective_of_surjective_of_primeLocal
-import Theorems.Thm_groupCohomology_bijective_theta1_of_trivial_line_of_isOpen
-import Theorems.Thm_groupCohomology_bijective_theta0_theta2_of_trivial_line_of_isOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Definitions.Def_GroupCohomology_CupProduct
+public import Definitions.Def_GroupCohomology_ContinuousDuality
+public import Theorems.Thm_Representation_exists_ne_zero_forall_apply_eq_of_isPGroup
+public import Theorems.Thm_Rep_isEquivariantBilinear_eval_dualTwist
+public import Theorems.Thm_Rep_exists_dualTwist_shortExact
+public import Theorems.Thm_Rep_dualTwist_smooth
+public import Theorems.Thm_groupCohomology_exists_theta0_and_theta2
+public import Theorems.Thm_groupCohomology_exists_theta1
+public import Theorems.Thm_groupCohomology_bijective_theta_of_shortExact
+public import Theorems.Thm_groupCohomology_continuousH2MapHom_surjective_of_surjective_of_primeLocal
+public import Theorems.Thm_groupCohomology_bijective_theta1_of_trivial_line_of_isOpen
+public import Theorems.Thm_groupCohomology_bijective_theta0_theta2_of_trivial_line_of_isOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_bijective_theta_dualTwist_of_sylowLevel
 attribute [-instance] groupCohomology.normal_comap_fixingSubgroup groupCohomology.finiteIndex_comap_fixingSubgroup ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
 attribute [-simp] ExtCitation.LocalLevel.coe_smul_OO WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply groupCohomology.Kummer.coe_kummerCocycleRoots groupCohomology.Kummer.mem_powerSubgroup_iff groupCohomology.Kummer.val_smul_units groupCohomology.Kummer.kummerHom_apply groupCohomology.Kummer.coe_smul_rootsOfUnity groupCohomology.unitsInflate₁_apply groupCohomology.unitsInflate₂_apply IsLocalRing.principalUnits_zero
@@ -307,5 +309,4 @@ theorem solution
     (hθ₂ : IsTheta2 ((primeLocalToGlobal q).comp S.subtype)
       (Module.Dual.eval (ZMod p) A : A →ₗ[ZMod p] A.dualTwist (((cycloChar p).comp (primeLocalToGlobal q)).comp S.subtype)
         →ₗ[ZMod p] ofChar (((cycloChar p).comp (primeLocalToGlobal q)).comp S.subtype)) invS θ₂) :
-    Function.Bijective θ₀ ∧ Function.Bijective θ₁ ∧ Function.Bijective θ₂ := by
-  exact P2mS26K3a.main q S hS U hSU hχU invS hinvS (finrank (ZMod p) A) A rfl hsmA hUA θ₀ hθ₀ θ₁ hθ₁ θ₂ hθ₂
+    Function.Bijective θ₀ ∧ Function.Bijective θ₁ ∧ Function.Bijective θ₂ := P2mS26K3a.main q S hS U hSU hχU invS hinvS (finrank (ZMod p) A) A rfl hsmA hUA θ₀ hθ₀ θ₁ hθ₁ θ₂ hθ₂

@@ -1,14 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_lintegral_generalLinearGroup_eq_mul_lintegral_scalar_diagUnits2_unipotentGL2_rowIsometry
-import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_mem_borelSubgroup_mul_eq_and_isCompact_iInf_rowIsometrySubgroup
-import Theorems.Thm_NumberField_InfiniteAdeleRing_distribHaarChar_eq_prod_norm_pow_mult
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_lintegral_generalLinearGroup_eq_mul_lintegral_scalar_diagUnits2_unipotentGL2_rowIsometry
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_distribHaarChar_eq_prod_norm_pow_mult
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_pos_forall_prod_norm_sub_one_pow_mul_eq_mul_prod_norm_pow_mul_integral_integral_of_isOrbitalIntegralOn_scalar_mul_diagUnits2
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply
@@ -80,7 +79,7 @@ theorem continuous_unipotentGL2 :
     Continuous (fun y : InfiniteAdeleRing K => (unipotentGL2 y : GL (Fin 2) (InfiniteAdeleRing K))) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_pi fun i => continuous_pi fun j => ?_
-    simp only [Function.comp_apply, unipotentGL2_coe]
+    simp only [Function.comp_apply]
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · have : ∀ y : InfiniteAdeleRing K, (↑((unipotentGL2 y : GL (Fin 2) (InfiniteAdeleRing K))⁻¹) :
         Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) = !![1, -y; 0, 1] := fun y => rfl
@@ -155,7 +154,7 @@ theorem unipotentGL2_inv (x : InfiniteAdeleRing K) :
   rw [inv_eq_iff_mul_eq_one]
   apply Units.ext
   rw [Units.val_mul, unipotentGL2_coe, unipotentGL2_coe, Units.val_one]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem unipotent_conj (u z : (InfiniteAdeleRing K)ˣ) (x : InfiniteAdeleRing K) :
     (unipotentGL2 x : GL (Fin 2) (InfiniteAdeleRing K))⁻¹ * (Matrix.GeneralLinearGroup.scalar (Fin 2) z * diagUnits2 u 1) *
@@ -164,11 +163,11 @@ theorem unipotent_conj (u z : (InfiniteAdeleRing K)ˣ) (x : InfiniteAdeleRing K)
         unipotentGL2 (((1 : InfiniteAdeleRing K) - ((u⁻¹ : (InfiniteAdeleRing K)ˣ) : InfiniteAdeleRing K)) * x) := by
   rw [unipotentGL2_inv, scalar_mul_diagUnits2]
   apply Units.ext
-  simp only [Units.val_mul, unipotentGL2_coe, diagUnits2_val']
+  simp only [Units.val_mul, unipotentGL2_coe]
   have hu : (u : InfiniteAdeleRing K) * ((u⁻¹ : (InfiniteAdeleRing K)ˣ) : InfiniteAdeleRing K) = 1 := Units.mul_inv u
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   linear_combination ((z : InfiniteAdeleRing K) * x) * hu
 
 theorem conj_coords (u z a t : (InfiniteAdeleRing K)ˣ) (x : InfiniteAdeleRing K) (k : GL (Fin 2) (InfiniteAdeleRing K)) :
@@ -335,7 +334,7 @@ theorem blocks123_core
   have hΦPsi : ∀ (r : (InfiniteAdeleRing K)ˣ × (InfiniteAdeleRing K)ˣ) (q : InfiniteAdeleRing K × Kc K),
       Φ (Psi K (r, q)) = Fq q * (w (Psi K (r, q)) : ℂ) := by
     intro r q
-    simp only [hΦ, hFq, Psi, hγ]
+    simp only [hΦ, Psi, hγ]
     rw [conj_coords]
 
   have hwmeas : ∀ q : InfiniteAdeleRing K × Kc K, Measurable (fun p : (InfiniteAdeleRing K)ˣ × (InfiniteAdeleRing K)ˣ =>
@@ -450,7 +449,7 @@ theorem blocks123_core
         ENNReal.ofReal (w (diagUnits2 p.1 p.2 * (unipotentGL2 q.1 * (q.2 : GL (Fin 2) (InfiniteAdeleRing K)))))) :=
       ENNReal.measurable_ofReal.comp (hwmeas q)
     have := hT.lintegral_comp hmeasg
-    simp only [Function.comp] at this
+    simp only at this
     rw [this]
     have hint : Integrable (fun p : (InfiniteAdeleRing K)ˣ × (InfiniteAdeleRing K)ˣ =>
         w (diagUnits2 p.1 p.2 * (unipotentGL2 q.1 * (q.2 : GL (Fin 2) (InfiniteAdeleRing K))))) (ρ.prod ρ) := by
@@ -570,7 +569,7 @@ theorem integral_comp_mul_left
     rw [Measure.map_apply e.measurable hs, Measure.smul_apply]
     have hpre : e ⁻¹' s = a⁻¹ • s := by
       ext x
-      simp only [Set.mem_preimage, he, Set.mem_smul_set_iff_inv_smul_mem, inv_inv]
+      simp only [Set.mem_preimage, he, Set.mem_smul_set_iff_inv_smul_mem]
       rfl
     rw [hpre, ← distribHaarChar_mul lam a⁻¹ s, map_inv]
     rfl

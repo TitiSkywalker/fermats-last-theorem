@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_exists_summable_forall_norm_setIntegral_mul_cexp_le_prod_of_contDiff_of_periodic
-import Theorems.Thm_MeasureTheory_exists_summable_forall_fourierMode_absOneSubExp_mul_productPoisson_of_contDiff_of_periodic
-import Theorems.Thm_MeasureTheory_exists_summable_forall_fourierMode_normSqLogGerm_mul_productPoisson_of_contDiff_of_periodic
-import Theorems.Thm_MeasureTheory_hasSum_fourierCoeff_pi_mul_cexp_of_continuous_of_periodic_of_summable
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_exists_summable_forall_norm_setIntegral_mul_cexp_le_prod_of_contDiff_of_periodic
+public import Theorems.Thm_MeasureTheory_exists_summable_forall_fourierMode_absOneSubExp_mul_productPoisson_of_contDiff_of_periodic
+public import Theorems.Thm_MeasureTheory_exists_summable_forall_fourierMode_normSqLogGerm_mul_productPoisson_of_contDiff_of_periodic
+public import Theorems.Thm_MeasureTheory_hasSum_fourierCoeff_pi_mul_cexp_of_continuous_of_periodic_of_summable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_summable_forall_fourierMode_kinkWindow_productPoisson
 
 set_option autoImplicit false
@@ -250,5 +255,5 @@ theorem solution
       refine Summable.of_nonneg_of_le (fun m => norm_nonneg _) (fun m => ?_) hCsum
       exact (hxb m x).trans (mul_le_of_le_one_right (hC0 m) (prod_inv_sq_le_one x))
     have hK4 := MeasureTheory.hasSum_fourierCoeff_pi_mul_cexp_of_continuous_of_periodic_of_summable
-      (fun θ' : Fin c → ℝ => G (x, θ')) (hcontG x) (fun θ' j => hperG x θ' j) (by simpa only [Gm] using hsumG) θ
-    simpa only [Gm] using hK4
+      (fun θ' : Fin c → ℝ => G (x, θ')) (hcontG x) (fun θ' j => hperG x θ' j) (by simpa only using hsumG) θ
+    simpa only using hK4

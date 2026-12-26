@@ -1,7 +1,12 @@
-import Definitions.Def_WeierstrassCurve_FullKernelQuotient
-import Definitions.Def_ModularCurve_CycSubRootBridgeOdd
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_fullKernelQuotient_eq_veluQuotient_of_odd
+module
+public import Definitions.Def_WeierstrassCurve_FullKernelQuotient
+public import Definitions.Def_ModularCurve_CycSubRootBridgeOdd
+public import P2M.Sol.S_WeierstrassCurve_fullKernelQuotient_eq_veluQuotient_of_odd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped Classical
 theorem WeierstrassCurve.fullKernelQuotient_eq_veluQuotient_of_odd {F : Type*} [Field F] [DecidableEq F] (W : WeierstrassCurve F)

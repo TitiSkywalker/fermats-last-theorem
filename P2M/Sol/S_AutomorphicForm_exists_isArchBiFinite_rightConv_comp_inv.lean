@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isArchBiFinite_rightConv_comp_inv
 
 set_option autoImplicit false
@@ -135,7 +141,7 @@ theorem basisFun_toDual_apply (n : ℕ) (v w : Fin n → ℂ) :
     (Pi.basisFun ℂ (Fin n)).toDual v w = v ⬝ᵥ w := by
   conv_lhs => rw [← (Pi.basisFun ℂ (Fin n)).sum_repr w]
   rw [map_sum]
-  simp only [map_smul, smul_eq_mul, Module.Basis.toDual_apply_left, Pi.basisFun_repr, dotProduct]
+  simp only [map_smul, Module.Basis.toDual_apply_left, Pi.basisFun_repr, dotProduct]
   exact Finset.sum_congr rfl fun i _ => mul_comm _ _
 
 theorem exists_rep_mem_typeSubmodule_dual (V : Submodule ℂ (G → ℂ)) [FiniteDimensional ℂ V] (hV : Stable ι V)
@@ -263,7 +269,7 @@ theorem exists_linear_left (w : InfinitePlace F) (W : Submodule ℂ ((AdelicGL2 
     show (∫ v, (c • (ψ : (AdelicGL2 (𝓞 F) F) → ℂ)) v⁻¹ * f (v⁻¹ * x⁻¹) ∂(NumberField.AdelicHaar.adelicGLHaar (Fin 2) (𝓞 F) F)) = c • ∫ v, (ψ : (AdelicGL2 (𝓞 F) F) → ℂ) v⁻¹ * f (v⁻¹ * x⁻¹) ∂(NumberField.AdelicHaar.adelicGLHaar (Fin 2) (𝓞 F) F)
     rw [smul_eq_mul, ← integral_const_mul]
     refine integral_congr_ae (Filter.Eventually.of_forall fun v => ?_)
-    simp only [Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.smul_apply]
     ring
   exact ⟨{ toFun := Cf, map_add' := hadd, map_smul' := hsmul }, fun ψ => rfl⟩
 

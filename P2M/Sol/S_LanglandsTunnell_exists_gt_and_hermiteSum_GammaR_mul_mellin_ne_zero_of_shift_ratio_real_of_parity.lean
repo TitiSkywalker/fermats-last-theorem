@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_gt_and_hermiteSum_GammaR_mul_mellin_ne_zero_of_shift_ratio_real_of_parity
 
 set_option autoImplicit false
@@ -86,8 +92,8 @@ theorem solution
     refine ⟨?_, ?_, ?_, ?_⟩
     · simp only [hTS, Finset.mem_product, Finset.mem_range]; omega
     · simp only [hTS]; omega
-    · simpa only [hTS] using hj₀par
-    · simpa only [hTS] using hlSpar
+    · simpa only using hj₀par
+    · simpa only using hlSpar
 
   set d : (ℕ × ℕ) × (ℕ × ℕ) → ℂ := fun T => ((-1 : ℂ) ^ T.1.1 * (m.factorial : ℂ) * (a : ℂ) ^ T.2.2 /
                 ((T.1.1.factorial : ℂ) * (T.1.2.factorial : ℂ) * (T.2.1.factorial : ℂ) * (T.2.2.factorial : ℂ) *
@@ -125,7 +131,7 @@ theorem solution
     have hM : 0 < ‖mellin (H j) (x : ℂ)‖ := norm_pos_iff.2 hne0
     rw [dist_eq_norm, div_sub_one hden, norm_div, norm_mul, norm_div, hnx, div_lt_iff₀ (by positivity)]
     have hbd' : ‖mellin (H j) ((x : ℂ) + 2) - (x : ℂ) / A * mellin (H j) (x : ℂ)‖ ≤ δ / (2 * ‖A‖) * x * ‖mellin (H j) (x : ℂ)‖ := by
-      simpa only [hAdef] using hbd
+      simpa only using hbd
     have hP : 0 < x / ‖A‖ * ‖mellin (H j) (x : ℂ)‖ := by positivity
     have heq : δ / (2 * ‖A‖) * x * ‖mellin (H j) (x : ℂ)‖ = (1 / 2) * (δ * (x / ‖A‖ * ‖mellin (H j) (x : ℂ)‖)) := by
       field_simp
@@ -155,7 +161,7 @@ theorem solution
     intro p
     filter_upwards [eventually_gt_atTop (-u₃.re)] with s hs
     have hre : 0 < ((s : ℂ) + u₃ + (iS : ℂ) + 2 * (p : ℂ)).re := by
-      simp only [Complex.add_re, Complex.ofReal_re, Complex.natCast_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.natCast_im, mul_zero, sub_zero]
+      simp only [Complex.add_re, Complex.ofReal_re, Complex.natCast_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.natCast_im, mul_zero]
       have : (0 : ℝ) ≤ iS := Nat.cast_nonneg _
       have : (0 : ℝ) ≤ p := Nat.cast_nonneg _
       linarith
@@ -221,7 +227,7 @@ theorem solution
     have hb := hCR _ hx
     have hj2 : j₀ + 2 * (q + 1) = j₀ + 2 * q + 2 := by ring
     have e1 : Mf p r (q + 1) s = mellin (H (j₀ + 2 * q + 2)) (((s + (cc - 2) : ℝ)) : ℂ) := by
-      simp only [hMf, hj2, hcc]; congr 1; push_cast; ring
+      simp only [hMf, hcc]; congr 1; push_cast; ring
     have e2 : Mf p r q s = mellin (H (j₀ + 2 * q)) ((((s + (cc - 2) : ℝ)) : ℂ) + 2) := by
       simp only [hMf, hcc]; congr 1; push_cast; ring
     rw [e1, e2, norm_div, norm_div, ← mul_div_assoc]
@@ -333,7 +339,7 @@ theorem solution
   have hG₀ : ∀ᶠ s : ℝ in atTop, G TS s ≠ 0 := by
     filter_upwards [hD_ne] with s hD
     have : G TS s = Γf 0 s * Mf 0 0 0 s := by
-      simp only [hG, hΓf, hMf, hTS]
+      simp only [hG, hΓf, hTS]
       congr 1
       · congr 1; push_cast; ring
       · congr 1
@@ -400,7 +406,7 @@ theorem solution
         rw [h2, hr, hj]
         have hl' : lS = T.2.2 + 2 * p := hl.symm
         rw [hl']
-        simp only [Nat.factorial_zero, Nat.cast_one, pow_zero, one_mul, mul_one, pow_add, pow_mul]
+        simp only [Nat.factorial_zero, Nat.cast_one, pow_zero, one_mul, mul_one, pow_mul]
         have ha2 : ((a : ℂ) ^ 2) ^ p ≠ 0 := pow_ne_zero _ (pow_ne_zero _ (by exact_mod_cast ha))
         have hj0 : (j₀.factorial : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero _
         first

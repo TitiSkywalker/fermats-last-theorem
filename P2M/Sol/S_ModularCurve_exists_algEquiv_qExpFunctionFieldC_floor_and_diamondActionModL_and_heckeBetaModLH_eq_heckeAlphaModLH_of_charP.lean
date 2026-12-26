@@ -1,25 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_forall_apply_mem_gaussValuationSubring_iff_of_apply_j_eq_of_liesOverPrime_xHTop
-import Theorems.Thm_ModularCurve_exists_gaussReduction_pair_surjective_ker_heckeAlpha_heckeBeta_diamondLift_of_liesOverPrime_xHTop
-import Theorems.Thm_ModularCurve_exists_algEquiv_laws_of_algEquiv_laws_of_algebra_of_charP
-import Theorems.Thm_ModularCurve_exists_gaussValuationSubring_laurentBaseChange_qExpFunctionFieldC_of_liesOverPrime
-import Theorems.Thm_ModularCurve_exists_algEquiv_atkinLehner_heckeAlphaHBar_heckeBetaHBar
-import Theorems.Thm_ModularCurve_heckeDiamondInputsHAll
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
-import Theorems.Thm_ModularCurve_exists_isDiamondPullbackModL_of_isAlgClosed
-import Theorems.Thm_ModularCurve_heckeBetaModLHDefined
-import Theorems.Thm_ModularCurve_diamondAutHBar_apply_eq_self_of_coe_eq_coeffEmb_of_mem_gamma0
-import Theorems.Thm_ModularCurve_diamondAutHBar_mul_and_diamondAutHBar_one
-import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
-import Theorems.Thm_ModularCurve_IsDiamondPullbackModL_apply_eq_self_of_coe_mem_qExpFunctionFieldC_gamma0
-import Theorems.Thm_ModularCurve_qExpFunctionFieldC_gamma0_eq_modularFunctionFieldC_of_not_dvd
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Definitions.Def_ModularCurve_XHOperators
+public import Theorems.Thm_ModularCurve_forall_apply_mem_gaussValuationSubring_iff_of_apply_j_eq_of_liesOverPrime_xHTop
+public import Theorems.Thm_ModularCurve_exists_gaussReduction_pair_surjective_ker_heckeAlpha_heckeBeta_diamondLift_of_liesOverPrime_xHTop
+public import Theorems.Thm_ModularCurve_exists_algEquiv_laws_of_algEquiv_laws_of_algebra_of_charP
+public import Theorems.Thm_ModularCurve_exists_gaussValuationSubring_laurentBaseChange_qExpFunctionFieldC_of_liesOverPrime
+public import Theorems.Thm_ModularCurve_exists_algEquiv_atkinLehner_heckeAlphaHBar_heckeBetaHBar
+public import Theorems.Thm_ModularCurve_exists_isDiamondPullbackModL_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_heckeBetaModLHDefined
+public import Theorems.Thm_ModularCurve_diamondAutHBar_apply_eq_self_of_coe_eq_coeffEmb_of_mem_gamma0
+public import Theorems.Thm_ModularCurve_diamondAutHBar_mul_and_diamondAutHBar_one
+public import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
+public import Theorems.Thm_ModularCurve_IsDiamondPullbackModL_apply_eq_self_of_coe_mem_qExpFunctionFieldC_gamma0
+public import Theorems.Thm_ModularCurve_qExpFunctionFieldC_gamma0_eq_modularFunctionFieldC_of_not_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algEquiv_qExpFunctionFieldC_floor_and_diamondActionModL_and_heckeBetaModLH_eq_heckeAlphaModLH_of_charP
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange
 attribute [-instance] WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4
@@ -49,7 +48,7 @@ theorem gammaLift_entry (N : ℕ) [NeZero N] (d : (ZMod N)ˣ) :
   first
     | simpa [CohCarrier.val_gamma0Units] using h2
     | simpa [CohCarrier.val_gamma0Units, Gamma0Map] using h2
-    | (simp [CohCarrier.val_gamma0Units] at h2; exact h2)
+    | (simp at h2; exact h2)
 
 end RedW
 
@@ -90,7 +89,7 @@ theorem isAlgebraic_residueField (p : ℕ) [Fact p.Prime] (A : ValuationSubring 
     have h1 : A.subtype (Polynomial.aeval a Q) = 0 := by
       rw [Polynomial.aeval_def, Polynomial.hom_eval₂, ← hQa, Polynomial.aeval_def]
       congr 1
-    exact Subtype.ext (by simpa using h1)
+    exact Subtype.ext (h1)
   have hred : Polynomial.aeval (IsLocalRing.residue ↥A a) Q = 0 := by
     have h := congrArg (IsLocalRing.residue ↥A) hQA
     rw [map_zero, Polynomial.aeval_def, Polynomial.hom_eval₂] at h
@@ -183,7 +182,7 @@ theorem solution
       infer_instance
     exact ModularCurve.exists_gaussValuationSubring_laurentBaseChange_qExpFunctionFieldC_of_liesOverPrime (CohCarrier.GammaH N H' ⊓ CongruenceSubgroup.Gamma0 (N * ℓ))
       (Subgroup.mem_inf.mpr ⟨translation_mem_GammaH N H', by
-        rw [CongruenceSubgroup.Gamma0_mem]; simp [ModularGroup.coe_T]⟩) p A hA
+        rw [CongruenceSubgroup.Gamma0_mem]; simp⟩) p A hA
 
   let jx : ↥(xHFunctionFieldBar N H') :=
     ⟨coeffEmb (AlgebraicClosure ℚ) (jqModC ℚ), coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (intFormRatiosC_subset ℚ _ (jqModC_mem_intFormRatiosC ℚ _))⟩

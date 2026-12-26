@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackage
-import Theorems.Thm_ModularCurve_DRModel_exists_chartAlgFin_valuationSubring_pair_levelP
-import Theorems.Thm_ModularCurve_IgusaScheme_exists_algHom_int_chartAlgInf_eq_coeff_zero
-import Theorems.Thm_ModularCurve_DRModel_dvd_coeffZero_of_mem_nonunits_and_exists_not_dvd_of_prime
-import Theorems.Thm_ModularCurve_DRModel_exists_iso_and_algHom_chartAlgFin_comp_eq_and_involutive
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Theorems.Thm_ModularCurve_DRModel_exists_chartAlgFin_valuationSubring_pair_levelP
+public import Theorems.Thm_ModularCurve_IgusaScheme_exists_algHom_int_chartAlgInf_eq_coeff_zero
+public import Theorems.Thm_ModularCurve_DRModel_dvd_coeffZero_of_mem_nonunits_and_exists_not_dvd_of_prime
+public import Theorems.Thm_ModularCurve_DRModel_exists_iso_and_algHom_chartAlgFin_comp_eq_and_involutive
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModel_exists_ne_and_notMem_chartFin_pFibre
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-instance] AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
@@ -200,12 +205,12 @@ theorem main (p : ℕ) [Fact p.Prime] (hp : 5 ≤ p) (k : Type) [Field k] [CharP
       w.hom.base ((pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ k)))).base (pt p k φ)) := by
     rw [fst_pt_eq, fst_pt_eq]
     have := congrArg (fun f => (Spec.map (CommRingCat.ofHom (algebraMap ℤ k)) ≫ f).base (IsLocalRing.closedPoint k)) hψ₀
-    simp only [Category.assoc] at this
-    simp only [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] at this ⊢
+    simp only at this
+    simp only [TopCat.coe_comp, Function.comp_apply] at this ⊢
     exact this.symm
   have hwwx : ∀ x : ↥(DRModel p), w.hom.base (w.hom.base x) = x := fun x => by
     have := congrArg (fun f : DRModel p ⟶ DRModel p => f.base x) hww
-    simpa using this
+    exact this
   refine ⟨pt p k φ, pt p k ψ₀, pt_ne_of_exists p k φ ψ₀ a₁ hna₁ (hψ₀W₁ a₁ ha₁), ?_, ?_⟩
   · rw [Scheme.Hom.image_top_eq_opensRange]
     exact hinf
@@ -216,7 +221,7 @@ theorem main (p : ℕ) [Fact p.Prime] (hp : 5 ≤ p) (k : Type) [Field k] [CharP
     rw [← hwwx ((pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ k)))).base (pt p k φ)), ← hw, ← hz]
     refine ⟨(Spec.map (CommRingCat.ofHom θ.toRingHom)).base z, ?_⟩
     have := congrArg (fun f : TwoChartIntegralModel.XFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p) ⟶ DRModel p => f.base z) hιw
-    simp only [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] at this
+    simp only [TopCat.coe_comp, Function.comp_apply] at this
     exact this.symm
 
 end ModularCurve.DRModel.Cusps2

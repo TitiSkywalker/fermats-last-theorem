@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_so3Triple_typeOne_ker_identities_and_decomposition
 
 set_option autoImplicit false
@@ -51,12 +57,12 @@ theorem exists_ne_zero_mem_orthoIn (M₀ N : Submodule ℂ W) (B : W → W → �
         funext i
         have h := hlin 1 x x.2 y y.2 (b i) (hNM (b i).2)
         rw [one_smul, one_mul] at h
-        simpa using h
+        exact h
       map_smul' := fun z x => by
         funext i
         have h := hlin z x x.2 0 M₀.zero_mem (b i) (hNM (b i).2)
         rw [add_zero, form_zero_left M₀ B hlin (hNM (b i).2), add_zero] at h
-        simpa using h }
+        exact h }
 
   have hker : ∀ x : M₀, φ x = 0 → (x : W) ∈ orthoIn M₀ N B hlin hNM := by
     intro x hx
@@ -65,7 +71,7 @@ theorem exists_ne_zero_mem_orthoIn (M₀ N : Submodule ℂ W) (B : W → W → �
     have hrepr : (⟨n, hn⟩ : N) = ∑ i, b.repr ⟨n, hn⟩ i • b i := (b.sum_repr ⟨n, hn⟩).symm
     have hn' : n = ∑ i, b.repr ⟨n, hn⟩ i • (b i : W) := by
       have := congrArg Subtype.val hrepr
-      simp only [Submodule.coe_sum, Submodule.coe_smul] at this
+      simp only [Submodule.coe_sum] at this
       exact this
 
     have hsum : ∀ (s : Finset (Fin (Module.finrank ℂ N))),
@@ -167,7 +173,7 @@ theorem exists_eigen_decomposition :
     have h := hy.apply_eq_smul
     have h' := congrArg Subtype.val h
     rw [LinearMap.restrict_apply] at h'
-    simpa using h'
+    exact h'
   have hy0 : (y : W) ≠ 0 := fun h => hy.2 (Subtype.ext h)
 
   set N : Submodule ℂ W := Submodule.span ℂ {(y : W)} with hNdef
@@ -302,14 +308,14 @@ theorem cube_eq_neg (F : Submodule ℂ V) [FiniteDimensional ℂ F] (J₁ J₂ J
     have e1' : J₃ (J₁ f) = J₂ f + J₁ (J₃ f) := by rw [← e1]; abel
     have e2' : J₃ (J₂ f) = J₂ (J₃ f) - J₁ f := by rw [← e2]; abel
     rw [e1', e2']
-    simp only [smul_add, smul_sub, neg_one_smul]
+    simp only [smul_add, neg_one_smul]
     abel
   have hLXm : ∀ f ∈ F, L (Xm f) - Xm (L f) = -Xm f := fun f hf => by
     simp only [hL_apply, hXm_apply, map_sub, map_smul, smul_sub, smul_smul, Complex.I_mul_I]
     have e1' : J₃ (J₁ f) = J₂ f + J₁ (J₃ f) := by rw [← h31 f hf]; abel
     have e2' : J₃ (J₂ f) = J₂ (J₃ f) - J₁ f := by rw [← h23 f hf]; abel
     rw [e1', e2']
-    simp only [smul_add, smul_sub, neg_one_smul, neg_sub]
+    simp only [smul_add, smul_sub, neg_one_smul]
     abel
 
   have hJ3L : ∀ f, J₃ f = (-Complex.I) • L f := fun f => by
@@ -321,7 +327,7 @@ theorem cube_eq_neg (F : Submodule ℂ V) [FiniteDimensional ℂ F] (J₁ J₂ J
     have e12 : J₁ (J₂ f) = J₃ f + J₂ (J₁ f) := by rw [← h12 f hf]; abel
     have hJJ : J₁ (J₁ f) + J₂ (J₂ f) = (-2 : ℂ) • f - J₃ (J₃ f) := by rw [← hc]; abel
     rw [e12]
-    simp only [smul_add, sub_smul, neg_one_smul]
+    simp only [smul_add, sub_smul]
     linear_combination (norm := module) hJJ
   have hXpXm : ∀ f ∈ F, Xp (Xm f) = L (L f) - L f - (2 : ℂ) • f := fun f hf => by
     have hc := hcas f hf
@@ -329,7 +335,7 @@ theorem cube_eq_neg (F : Submodule ℂ V) [FiniteDimensional ℂ F] (J₁ J₂ J
     have e12 : J₁ (J₂ f) = J₃ f + J₂ (J₁ f) := by rw [← h12 f hf]; abel
     have hJJ : J₁ (J₁ f) + J₂ (J₂ f) = (-2 : ℂ) • f - J₃ (J₃ f) := by rw [← hc]; abel
     rw [e12]
-    simp only [smul_add, neg_one_smul]
+    simp only [smul_add]
     linear_combination (norm := module) hJJ
 
   have hadjp : ∀ w ∈ F, ∀ y ∈ F, B (Xp w) y = -B w (Xm y) := fun w hw y hy => by
@@ -366,12 +372,12 @@ theorem cube_eq_neg (F : Submodule ℂ V) [FiniteDimensional ℂ F] (J₁ J₂ J
           hBsmul' _ w hw w hw]
       have h2 := hBre_nonneg _ hXw
       rw [h1, hreal] at h2
-      simp only [map_sub, map_add, map_mul, Complex.conj_ofReal, map_ofNat, Complex.neg_re, Complex.mul_re,
+      simp only [map_sub, map_add, map_mul, Complex.conj_ofReal, Complex.neg_re, Complex.mul_re,
         Complex.sub_re, Complex.add_re, Complex.ofReal_re, Complex.ofReal_im, Complex.sub_im, Complex.add_im,
         Complex.mul_im, mul_zero, zero_mul, add_zero, sub_zero, zero_add] at h2
       rw [hBself w hw] at h2
       simp only [Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero] at h2
-      have h2' : 0 ≤ -((μ.re * μ.re + μ.re - 2) * (B w w).re) := by simpa using h2
+      have h2' : 0 ≤ -((μ.re * μ.re + μ.re - 2) * (B w w).re) := h2
       nlinarith [h2', hp]
     · have hXw := hXmF w hw
       have h1 : B (Xm w) (Xm w) = -((starRingEnd ℂ) (μ * μ - μ - 2) * B w w) := by
@@ -386,7 +392,7 @@ theorem cube_eq_neg (F : Submodule ℂ V) [FiniteDimensional ℂ F] (J₁ J₂ J
         Complex.mul_im, mul_zero, zero_mul, sub_zero, zero_add] at h2
       rw [hBself w hw] at h2
       simp only [Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero] at h2
-      have h2' : 0 ≤ -((μ.re * μ.re - μ.re - 2) * (B w w).re) := by simpa using h2
+      have h2' : 0 ≤ -((μ.re * μ.re - μ.re - 2) * (B w w).re) := h2
       nlinarith [h2', hp]
 
   have hspec : ∀ w ∈ F, w ≠ 0 → ∀ μ : ℂ, L w = μ • w → μ * (μ * μ - 1) = 0 := by
@@ -536,14 +542,14 @@ theorem triplet (F : Submodule ℂ V) [FiniteDimensional ℂ F] (J₁ J₂ J₃ 
     have e1' : J₃ (J₁ f) = J₂ f + J₁ (J₃ f) := by rw [← e1]; abel
     have e2' : J₃ (J₂ f) = J₂ (J₃ f) - J₁ f := by rw [← e2]; abel
     rw [e1', e2']
-    simp only [smul_add, smul_sub, neg_one_smul]
+    simp only [smul_add, neg_one_smul]
     abel
   have hLXm : ∀ f ∈ F, L (Xm f) - Xm (L f) = -Xm f := fun f hf => by
     simp only [hL_apply, hXm_apply, map_sub, map_smul, smul_sub, smul_smul, Complex.I_mul_I]
     have e1' : J₃ (J₁ f) = J₂ f + J₁ (J₃ f) := by rw [← h31 f hf]; abel
     have e2' : J₃ (J₂ f) = J₂ (J₃ f) - J₁ f := by rw [← h23 f hf]; abel
     rw [e1', e2']
-    simp only [smul_add, smul_sub, neg_one_smul, neg_sub]
+    simp only [smul_add, smul_sub, neg_one_smul]
     abel
 
   have hJ3L : ∀ f, J₃ f = (-Complex.I) • L f := fun f => by
@@ -555,7 +561,7 @@ theorem triplet (F : Submodule ℂ V) [FiniteDimensional ℂ F] (J₁ J₂ J₃ 
     have e12 : J₁ (J₂ f) = J₃ f + J₂ (J₁ f) := by rw [← h12 f hf]; abel
     have hJJ : J₁ (J₁ f) + J₂ (J₂ f) = (-2 : ℂ) • f - J₃ (J₃ f) := by rw [← hc]; abel
     rw [e12]
-    simp only [smul_add, sub_smul, neg_one_smul]
+    simp only [sub_smul, neg_one_smul]
     linear_combination (norm := module) hJJ
   have hXpXm : ∀ f ∈ F, Xp (Xm f) = L (L f) - L f - (2 : ℂ) • f := fun f hf => by
     have hc := hcas f hf
@@ -563,7 +569,7 @@ theorem triplet (F : Submodule ℂ V) [FiniteDimensional ℂ F] (J₁ J₂ J₃ 
     have e12 : J₁ (J₂ f) = J₃ f + J₂ (J₁ f) := by rw [← h12 f hf]; abel
     have hJJ : J₁ (J₁ f) + J₂ (J₂ f) = (-2 : ℂ) • f - J₃ (J₃ f) := by rw [← hc]; abel
     rw [e12]
-    simp only [smul_add, neg_one_smul]
+    simp only [smul_add]
     linear_combination (norm := module) hJJ
 
   have hadjp : ∀ w ∈ F, ∀ y ∈ F, B (Xp w) y = -B w (Xm y) := fun w hw y hy => by
@@ -600,7 +606,7 @@ theorem triplet (F : Submodule ℂ V) [FiniteDimensional ℂ F] (J₁ J₂ J₃ 
           hBsmul' _ w hw w hw]
       have h2 := hBre_nonneg _ hXw
       rw [h1, hreal] at h2
-      simp only [map_sub, map_add, map_mul, Complex.conj_ofReal, map_ofNat, Complex.neg_re, Complex.mul_re,
+      simp only [map_add, map_mul, Complex.conj_ofReal, map_ofNat, Complex.neg_re, Complex.mul_re,
         Complex.sub_re, Complex.add_re, Complex.ofReal_re, Complex.ofReal_im, Complex.sub_im, Complex.add_im,
         Complex.mul_im, mul_zero, zero_mul, add_zero, sub_zero, zero_add] at h2
       rw [hBself w hw] at h2
@@ -615,12 +621,12 @@ theorem triplet (F : Submodule ℂ V) [FiniteDimensional ℂ F] (J₁ J₂ J₃ 
           hBsmul' _ w hw w hw]
       have h2 := hBre_nonneg _ hXw
       rw [h1, hreal] at h2
-      simp only [map_sub, map_mul, Complex.conj_ofReal, map_ofNat, Complex.neg_re, Complex.mul_re,
+      simp only [map_sub, map_mul, Complex.conj_ofReal, Complex.neg_re, Complex.mul_re,
         Complex.sub_re, Complex.ofReal_re, Complex.ofReal_im, Complex.sub_im,
         Complex.mul_im, mul_zero, zero_mul, sub_zero, zero_add] at h2
       rw [hBself w hw] at h2
       simp only [Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero] at h2
-      have h2' : 0 ≤ -((μ.re * μ.re - μ.re - 2) * (B w w).re) := by simpa using h2
+      have h2' : 0 ≤ -((μ.re * μ.re - μ.re - 2) * (B w w).re) := h2
       nlinarith [h2', hp]
 
   have hXpE : ∀ g ∈ F, L g = (1 : ℂ) • g → Xp g = 0 := by

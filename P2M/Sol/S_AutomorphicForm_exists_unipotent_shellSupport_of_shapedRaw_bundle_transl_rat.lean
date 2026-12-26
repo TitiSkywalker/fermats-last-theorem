@@ -1,28 +1,23 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerModelLocal
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Mathlib.Analysis.MellinTransform
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_WhittakerModelLocal
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_unipotent_shellSupport_of_shapedRaw_bundle_transl_rat
 
 set_option autoImplicit false
@@ -153,18 +148,18 @@ theorem gl2_mem_of_entries {N : Ideal (𝓞 ℚ)} {γ : ℤᵐ⁰} (hγ : Adelic
     (ha' : Valued.v a' ≤ 1) (hb' : Valued.v b' ≤ 1) (hc' : Valued.v c' ≤ γ) (hd' : Valued.v (d' - 1) ≤ γ) :
     gl2 a b c d h ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N := by
   rw [mem_lv_iff hγ, inv_eq_of_mul hinv]
-  refine ⟨⟨fun i j => ?_, by simpa using hc, by simpa using hd⟩,
-    ⟨fun i j => ?_, by simpa using hc', by simpa using hd'⟩⟩
+  refine ⟨⟨fun i j => ?_, hc, hd⟩,
+    ⟨fun i j => ?_, hc', hd'⟩⟩
   · fin_cases i <;> fin_cases j
-    · simpa using ha
-    · simpa using hb
-    · simpa using hc.trans hγ1
-    · simpa using v_le_one_of_sub_one_le hγ1 hd
+    · exact ha
+    · exact hb
+    · exact hc.trans hγ1
+    · exact v_le_one_of_sub_one_le hγ1 hd
   · fin_cases i <;> fin_cases j
-    · simpa using ha'
-    · simpa using hb'
-    · simpa using hc'.trans hγ1
-    · simpa using v_le_one_of_sub_one_le hγ1 hd'
+    · exact ha'
+    · exact hb'
+    · exact hc'.trans hγ1
+    · exact v_le_one_of_sub_one_le hγ1 hd'
 
 theorem unipotent_mem {N : Ideal (𝓞 ℚ)} {γ : ℤᵐ⁰} (hγ : AdelicLevel.idealBound (𝓞 ℚ) N p = γ)
     (hγ1 : γ ≤ 1) {s : F} (hs : Valued.v s ≤ 1) :
@@ -312,8 +307,7 @@ theorem local_shell (ψ : AddChar (HeightOneSpectrum.adicCompletion ℚ p) ℂ)
   have hI1 : UnramifiedWhittaker.unipotent x * UnramifiedWhittaker.diagZ π hπ0 n * k =
       UnramifiedWhittaker.unipotent x'' * (gl2 y 0 0 1 hT * gl2 d 0 0 d hD * gl2 1 0 t 1 hL) := by
     apply gl_eq_of_entries <;>
-      simp only [mul_coe_apply, unipotent_coe, diagZ_coe, gl2_coe, Matrix.of_apply, Matrix.cons_val',
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
+      simp only [mul_coe_apply, unipotent_coe, diagZ_coe, gl2_coe, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
         ← ha_def, ← hb_def, ← hc_def, ← hd_def, hy_def, hx_def, hα_def, ht_def] <;>
       field_simp <;> ring
 
@@ -322,8 +316,7 @@ theorem local_shell (ψ : AddChar (HeightOneSpectrum.adicCompletion ℚ p) ℂ)
       UnramifiedWhittaker.unipotent (x'' + y * x₀) *
         (gl2 y 0 0 1 hT * gl2 d 0 0 d hD * gl2 (1 - x₀ * t) (-(x₀ ^ 2 * t)) t (1 + t * x₀) hL') := by
     apply gl_eq_of_entries <;>
-      simp only [mul_coe_apply, unipotent_coe, diagZ_coe, gl2_coe, Matrix.of_apply, Matrix.cons_val',
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
+      simp only [mul_coe_apply, unipotent_coe, diagZ_coe, gl2_coe, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
         ← ha_def, ← hb_def, ← hc_def, ← hd_def, hy_def, hx_def, hα_def, ht_def] <;>
       field_simp <;> ring
 
@@ -349,8 +342,7 @@ theorem local_shell (ψ : AddChar (HeightOneSpectrum.adicCompletion ℚ p) ℂ)
     have hcomm : gl2 y 0 0 1 hT * UnramifiedWhittaker.unipotent (x₀ / y) =
         UnramifiedWhittaker.unipotent x₀ * gl2 y 0 0 1 hT := by
       apply gl_eq_of_entries <;>
-        simp only [mul_coe_apply, unipotent_coe, gl2_coe, Matrix.of_apply, Matrix.cons_val',
-          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] <;>
+        simp only [mul_coe_apply, unipotent_coe, gl2_coe, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] <;>
         field_simp <;> ring
     have hval : W (gl2 y 0 0 1 hT) = ψ x₀ * W (gl2 y 0 0 1 hT) := by
       conv_lhs => rw [← hWK (gl2 y 0 0 1 hT) _ (unipotent_mem hNc hγ1 hs), hcomm, hWE]

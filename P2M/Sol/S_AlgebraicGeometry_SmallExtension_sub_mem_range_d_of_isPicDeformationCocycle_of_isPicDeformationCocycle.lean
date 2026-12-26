@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_conj_app_top_one_eq_appTop
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl
-import Theorems.Thm_AlgebraicGeometry_IsPullback_surjective_app_and_ker_app_eq_map_ker_of_isAffineOpen
-import Theorems.Thm_AlgebraicGeometry_IsSeparated_isAffineOpen_inf_and_exists_eq_sum_mul_of_isAffineOpen
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isFibreReading_zero_add_mul_neg_restrict_and_exists_isFibreReading
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_IsFibreReading_eq_of_isFibreReading_of_flat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_conj_app_top_one_eq_appTop
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl
+public import Theorems.Thm_AlgebraicGeometry_IsPullback_surjective_app_and_ker_app_eq_map_ker_of_isAffineOpen
+public import Theorems.Thm_AlgebraicGeometry_IsSeparated_isAffineOpen_inf_and_exists_eq_sum_mul_of_isAffineOpen
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isFibreReading_zero_add_mul_neg_restrict_and_exists_isFibreReading
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_IsFibreReading_eq_of_isFibreReading_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_sub_mem_range_d_of_isPicDeformationCocycle_of_isPicDeformationCocycle
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem uAS_conj_homOfLE {Y : Scheme.{u}} {W U : Y.Opens} (h : W ≤ U)
   unfold Scheme.Modules.unitAutSection
   erw [Scheme.Modules.pullbackUnitIso_conj_app_top_one_eq_appTop]
   rw [Scheme.homOfLE_appTop]
-  simp only [Scheme.Opens.topIso_hom]
+  simp only
   rw [← CommRingCat.comp_apply, ← CommRingCat.comp_apply]
   erw [← Functor.map_comp, ← Functor.map_comp]
   rfl
@@ -51,10 +56,10 @@ theorem uAS_conj_morphismRestrict {X X₀ : Scheme.{u}} (g : X₀ ⟶ X) (U : X.
   unfold Scheme.Modules.unitAutSection
   erw [Scheme.Modules.pullbackUnitIso_conj_app_top_one_eq_appTop]
   rw [morphismRestrict_appTop]
-  simp only [Scheme.Opens.topIso_hom]
+  simp only
   have nat := congrArg (fun φ => φ.hom ((lam.hom.val.app (op ⊤)).hom (1 : (U : Scheme.{u}).presheaf.obj (op ⊤))))
     (g.naturality (eqToHom U.ι_image_top.symm).op)
-  simp only [CommRingCat.comp_apply] at nat ⊢
+  simp only at nat ⊢
   erw [nat]
   erw [CommRingCat.comp_apply, CommRingCat.comp_apply]
   exact presheaf_map_map_eq _ _ _ _
@@ -377,7 +382,7 @@ theorem solution
     have hs : w' ξ s = w ξ s + (OModulePresheaf.unit fk).res ((𝒰.comap i).inter_le s 1) (γ (s.1 1) ξ) +
         -((OModulePresheaf.unit fk).res ((𝒰.comap i).inter_le s 0) (γ (s.1 0) ξ)) := by
       have h := LinearMap.congr_fun (heq s) ξ
-      simp only [LinearMap.comp_apply, LinearMap.add_apply, LinearMap.neg_apply, LinearMap.proj_apply] at h
+      simp only [LinearMap.comp_apply, LinearMap.add_apply, LinearMap.proj_apply] at h
       exact h
     rw [hγ0, d_zero_apply (OModulePresheaf.unit fk) (𝒰.comap i) (fun a => γ a ξ) s]
     show _ = w' ξ s - w ξ s

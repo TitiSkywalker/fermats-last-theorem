@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_IsTwistedOrbitalIntegralOn_exists_of_isRegularSemisimple_normString_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -41,9 +47,9 @@ theorem mul_comm_of_mem_centralizer {γ : GL (Fin 2) A} (hγ : AutomorphicForm.I
     rw [Matrix.trace_fin_two, Matrix.det_fin_two] at hu
     linear_combination hu
   have hsX : (s : Matrix (Fin 2) (Fin 2) A) * g = g * s := by
-    simpa [hg] using congrArg Units.val hs
+    simpa using congrArg Units.val hs
   have htX : (t : Matrix (Fin 2) (Fin 2) A) * g = g * t := by
-    simpa [hg] using congrArg Units.val ht
+    simpa using congrArg Units.val ht
   obtain ⟨a1, a2, a3⟩ := entries_of_commute g s hsX u hu'
   obtain ⟨b1, b2, b3⟩ := entries_of_commute g t htX u hu'
   set X : Matrix (Fin 2) (Fin 2) A := (s : Matrix (Fin 2) (Fin 2) A)
@@ -69,20 +75,20 @@ private def _root_.P2mTwistedOrbitalExists.comp (t d : A) : Matrix (Fin 2) (Fin 
 
 p2m_export "P2mTwistedOrbitalExists" "comp"
 theorem trace_comp (t d : A) : (comp t d).trace = t := by
-  simp [comp, Matrix.trace_fin_two]
+  simp [comp]
 
 theorem det_comp (t d : A) : (comp t d).det = d := by
-  simp [comp, Matrix.det_fin_two]
+  simp [comp]
 
 theorem det_cyc (M : Matrix (Fin 2) (Fin 2) A) (a b : A) :
     (cyc M a b).det = M 1 0 * a ^ 2 + (M 1 1 - M 0 0) * a * b - M 0 1 * b ^ 2 := by
-  simp [cyc, Matrix.det_fin_two]; ring
+  simp [cyc]; ring
 
 theorem mul_cyc (M : Matrix (Fin 2) (Fin 2) A) (a b : A) :
     M * cyc M a b = cyc M a b * comp M.trace M.det := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [cyc, comp, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
+    simp [cyc, comp, Matrix.mul_apply, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
 
 theorem cyc_map {B : Type*} [CommRing B] (f : A →+* B) (M : Matrix (Fin 2) (Fin 2) A) (a b : A) :
     (cyc M a b).map f = cyc (M.map f) (f a) (f b) := by
@@ -553,7 +559,7 @@ theorem fixedSub_inf_map_eq_bot (ε : GL (Fin 2) (L ⊗[K] A)) (η : (L ⊗[K] A
     nth_rewrite 1 [← hxV']
     exact neg_add_cancel _
   have := congrArg (fun y => (2 : A)⁻¹ • y) h2
-  simpa [smul_smul, inv_mul_cancel₀ (two_ne_zero : (2 : A) ≠ 0)] using this
+  simpa [inv_mul_cancel₀ (two_ne_zero : (2 : A) ≠ 0)] using this
 
 theorem finrank_fixedSub_le (h2 : Module.finrank K L = 2) (ε : GL (Fin 2) (L ⊗[K] A))
     (η : (L ⊗[K] A)ˣ) (hη : AutomorphicForm.sigmaTensor K L A σ η = -η) :
@@ -641,7 +647,7 @@ theorem hilbert90 (h2 : Module.finrank K L = 2) (hσ : ∀ l : L, σ (σ l) = l)
   set x : Matrix (Fin 2) (Fin 2) (L ⊗[K] A) := Matrix.of fun i j => v j i with hx
   have hxmul : ∀ c : Fin 2 → L ⊗[K] A, x.mulVec c = ∑ j, c j • v j := fun c => by
     funext i
-    simp [hx, Matrix.mulVec, dotProduct, Finset.sum_apply, mul_comm]
+    simp [hx, Matrix.mulVec, Finset.sum_apply, mul_comm]
   have hsurj : Function.Surjective x.mulVec := fun w => by
     obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun (L ⊗[K] A)).mp (hall w)
     exact ⟨c, (hxmul c).trans hc⟩
@@ -652,10 +658,10 @@ theorem hilbert90 (h2 : Module.finrank K L = 2) (hσ : ∀ l : L, σ (σ l) = l)
     intro i j
     have hj : phi K L A σ ε (v j) = v j := hvV j
     have hij := congrFun hj i
-    simp only [phi, Matrix.mulVec, dotProduct] at hij
+    simp only [phi, Matrix.mulVec] at hij
     rw [Units.val_mul, Matrix.mul_apply]
-    simp only [sigmaGL_apply, hX, hx, Matrix.of_apply]
-    simpa [hX, hx] using hij
+    simp only [sigmaGL_apply, hX, Matrix.of_apply]
+    simpa [hx] using hij
   refine ⟨X⁻¹, ?_⟩
   rw [inv_inv, map_inv, eq_mul_inv_iff_mul_eq, hfix]
 
@@ -1044,7 +1050,7 @@ theorem exists_isCompact_subset_twistedCentralizer_mul {δ : GL (Fin 2) (L ⊗[K
     exact hz
   obtain ⟨x, hxt, n, hn, hnz⟩ : ∃ x ∈ t, ∃ n ∈ interior (N x), n • y₀ = z⁻¹ • y₀ := by
     have := ht hzK
-    simp only [mem_iUnion, mem_image, exists_prop] at this
+    simp only [mem_iUnion, mem_image] at this
     obtain ⟨x, hxt, n, hn, hnz⟩ := this
     exact ⟨x, hxt, n, hn, hnz⟩
   have hval : n * δ * (sG n)⁻¹ = z⁻¹ * δ * (sG z⁻¹)⁻¹ := by

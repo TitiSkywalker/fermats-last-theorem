@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
-import Definitions.Def_ModularCurve_XH
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
+public import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
+public import Definitions.Def_ModularCurve_XH
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_apply_eq_qExpand_jqModC_of_coe_eq_qExpand_jqModC_of_cuspExpansion_S
 
 set_option autoImplicit false
@@ -57,7 +61,7 @@ theorem intSeriesC_X_mul_dedekindEtaUnit_ne_zero :
     ModularCurve.intSeriesC K (PowerSeries.X * ModularCurve.dedekindEtaUnit) ≠ 0 := by
   intro h
   have h1 := congrArg (fun z : LaurentSeries K => z.coeff 1) h
-  simp only [intSeriesC, HahnSeries.coeff_zero] at h1
+  simp only [intSeriesC] at h1
   have h2 : (HahnSeries.ofPowerSeries ℤ K
       ((PowerSeries.X * dedekindEtaUnit).map (Int.castRingHom K))).coeff ((1 : ℕ) : ℤ) = 1 := by
     rw [HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map,
@@ -114,7 +118,7 @@ theorem gammaH_le_conj_heckeDiagMatrix (M d : ℕ) [NeZero d] (hdM : d ∣ M) (H
     simp only [Units.val_mul]
     fin_cases i <;> fin_cases j <;>
       simp [δ'', Matrix.mul_apply, Fin.sum_univ_two, ModularForm.val_heckeDiagMatrix hd0,
-        Matrix.SpecialLinearGroup.toGL, Matrix.SpecialLinearGroup.map, hcR] <;> ring
+        Matrix.SpecialLinearGroup.map, hcR] <;> ring
   rw [show ModularForm.heckeDiagMatrix d * (Matrix.SpecialLinearGroup.mapGL ℝ δ : GL (Fin 2) ℝ) *
       (ModularForm.heckeDiagMatrix d)⁻¹ = (δ'' : GL (Fin 2) ℝ) from by rw [mul_inv_eq_iff_eq_mul]; exact hconj]
   exact ⟨δ'', rfl⟩
@@ -212,7 +216,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
   have h2 : HasFPowerSeriesAt (cuspFunction h g)
       (FormalMultilinearSeries.ofScalars ℂ fun m => (qExpansion h g).coeff m) 0 := by
     simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using hg.hasFPowerSeriesAt
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using
+  simpa using
     congr_arg (FormalMultilinearSeries.coeff · m) (h1.eq_formalMultilinearSeries h2)
 
 section WidthMul
@@ -244,7 +248,7 @@ theorem qExpansion_coeff_width_mul (h : ℕ) [NeZero h] {g : ℍ → ℂ} (hg : 
   have hNpos : 0 < N := NeZero.pos N
   have hsum : ∀ τ : ℍ, HasSum (fun m => c m • Periodic.qParam ((N * h : ℕ) : ℝ) τ ^ m) (g τ) := by
     intro τ
-    have h1 := hasSum_qExpansion hhpos (by simpa using hper) hg hbd τ
+    have h1 := hasSum_qExpansion hhpos (hper) hg hbd τ
     have hinj : Function.Injective fun m : ℕ => N * m := mul_right_injective₀ hNpos.ne'
     have hsupp : ∀ x ∉ Set.range (fun m : ℕ => N * m),
         (fun m => c m • Periodic.qParam ((N * h : ℕ) : ℝ) τ ^ m) x = 0 := by
@@ -258,7 +262,7 @@ theorem qExpansion_coeff_width_mul (h : ℕ) [NeZero h] {g : ℍ → ℂ} (hg : 
     simp only [comp_apply, hc, dvd_mul_right, ↓reduceIte, Nat.mul_div_cancel_left _ hNpos]
     rw [qParam_eq_pow_mul N h τ, ← pow_mul]
   rw [← qExpansion_coeff_unique' (natCast_pos (N * h)) (analyticAt_cuspFunction_zero (natCast_pos (N * h))
-    (by simpa using hperN) hg hbd) hsum n]
+    (hperN) hg hbd) hsum n]
 
 end WidthMul
 p2m_reactivate "P2MW.S_ModularCurve_apply_eq_qExpand_jqModC_of_coe_eq_qExpand_jqModC_of_cuspExpansion_S.NC2 P2MW.S_ModularCurve_apply_eq_qExpand_jqModC_of_coe_eq_qExpand_jqModC_of_cuspExpansion_S.NC2.Forms"
@@ -271,7 +275,7 @@ theorem heckeDiagMatrix_mul_S (d : ℕ) (hd : d ≠ 0) :
   simp only [Units.val_mul]
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, val_heckeDiagMatrix hd, val_heckeMatrix hd, ModularGroup.S,
-      Matrix.SpecialLinearGroup.toGL, Matrix.SpecialLinearGroup.map]
+      Matrix.SpecialLinearGroup.map]
 
 theorem slash_S_comp_heckeDiagMatrix (k : ℤ) (F : ℍ → ℂ) (hS : F ∣[k] ModularGroup.S = F)
     (d : ℕ) (hd : d ≠ 0) :
@@ -386,7 +390,7 @@ theorem qExpansion_coeff_slash_S_comp_heckeDiagMatrix
       have h1 := hasSum_qExpansion one_pos hper hhol hbdd (heckeMatrix d 0 • τ)
       have hq : Periodic.qParam 1 ((heckeMatrix d 0 • τ : ℍ) : ℂ) = Periodic.qParam (d : ℝ) τ := by
         rw [coe_heckeMatrix_zero_smul]
-        simp only [Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
+        simp only [Periodic.qParam, Complex.ofReal_one, Complex.ofReal_natCast]
         ring_nf
       rw [hq] at h1
       have h2 := h1.mul_left (((d : ℂ) ^ k)⁻¹)
@@ -396,9 +400,9 @@ theorem qExpansion_coeff_slash_S_comp_heckeDiagMatrix
       funext m
       simp only [smul_eq_mul]
       ring
-    exact (qExpansion_coeff_unique' hdpos (analyticAt_cuspFunction_zero hdpos (by simpa using hgper) hghol hgbdd) hsum n).symm
+    exact (qExpansion_coeff_unique' hdpos (analyticAt_cuspFunction_zero hdpos (hgper) hghol hgbdd) hsum n).symm
 
-  rw [qExpansion_coeff_width_mul N d hghol (by simpa using hgper) hgbdd m]
+  rw [qExpansion_coeff_width_mul N d hghol (hgper) hgbdd m]
   split_ifs with h
   · rw [hcoeff]
   · rfl
@@ -432,7 +436,7 @@ theorem coe_e4cube : (⇑e4cube : ℍ → ℂ) = fun τ : ℍ => E₄ τ ^ 3 := 
   show ⇑((E₄.pow 3).mcast _) = _
   rw [ModularForm.coe_mcast, ModularForm.coe_pow]
   funext τ
-  simp [Pi.pow_apply]
+  simp
 
 theorem qExpansion_e4cube : (eisenstein4 ^ 3).map (Int.castRingHom ℂ) = qExpansion 1 (fun τ : ℍ => E₄ τ ^ 3) := by
   rw [← coe_e4cube, e4cube, map_pow, isIntegralQExp_E4, ModularForm.qExpansion_mcast,
@@ -460,7 +464,7 @@ theorem smul_qExpansion_eq_of_S_lemma (N d : ℕ) [NeZero N] [NeZero d] (F : ℍ
   rw [map_smul, NC2.S.qExpansion_coeff_slash_S_comp_heckeDiagMatrix (12 : ℤ) F hS hper hhol hbdd d N m, ← hq,
     PowerSeries.coeff_map, PowerSeries.coeff_map, PowerSeries.coeff_C_mul, NC2.Forms.spread, PowerSeries.coeff_mk]
   split_ifs with h
-  · simp only [smul_eq_mul, map_mul, map_pow, eq_intCast, Int.cast_natCast, zpow_ofNat]
+  · simp only [smul_eq_mul, map_pow, eq_intCast, Int.cast_natCast, zpow_ofNat]
     push_cast
     field_simp
   · simp

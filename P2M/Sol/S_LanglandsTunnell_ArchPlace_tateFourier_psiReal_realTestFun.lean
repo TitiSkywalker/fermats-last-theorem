@@ -1,13 +1,17 @@
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_LanglandsTunnell_ArchPlace
-import Definitions.Def_LanglandsTunnell_ArchEpsilon
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Definitions.Def_LanglandsTunnell_ArchPlace
+public import Definitions.Def_LanglandsTunnell_ArchEpsilon
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_ArchPlace_tateFourier_psiReal_realTestFun
 
 set_option autoImplicit false
@@ -37,8 +41,7 @@ private lemma tateGaussianℝ_eq_cexp_fun :
     tateGaussianℝ = fun x : ℝ => Complex.exp (-(π : ℂ) * (x : ℂ) ^ 2) :=
   funext tateGaussianℝ_apply_cexp
 
-private lemma pi_complex_re_pos : (0 : ℝ) < ((π : ℂ)).re := by
-  simpa using Real.pi_pos
+private lemma pi_complex_re_pos : (0 : ℝ) < ((π : ℂ)).re := Real.pi_pos
 
 private lemma integrable_tateGaussianℝ : Integrable tateGaussianℝ := by
   rw [tateGaussianℝ_eq_cexp_fun]
@@ -194,7 +197,7 @@ private lemma integrable_rexp_neg_pi_norm_sq :
     Integrable (fun z : ℂ => Real.exp (-π * ‖z‖ ^ 2)) := by
   have h0 : Integrable (fun v : ℂ =>
       Complex.exp (-(π : ℂ) * (‖v‖ : ℂ) ^ 2 + (0 : ℂ) * (⟪(0 : ℂ), v⟫ : ℝ))) :=
-    GaussianFourier.integrable_cexp_neg_mul_sq_norm_add (by simpa using pi_pos') 0 (0 : ℂ)
+    GaussianFourier.integrable_cexp_neg_mul_sq_norm_add (pi_pos') 0 (0 : ℂ)
   have h1 := h0.norm
   refine h1.congr (Filter.Eventually.of_forall fun z => ?_)
   show ‖Complex.exp (-(π : ℂ) * (‖z‖ : ℂ) ^ 2 + (0 : ℂ) * (⟪(0 : ℂ), z⟫ : ℝ))‖
@@ -215,9 +218,9 @@ private lemma pow_mul_gaussian_le (k : ℕ) {r : ℝ} (hr : 0 ≤ r) :
   have h1 : r ^ k ≤ 1 + r ^ (2 * k) := by
     rcases le_total r 1 with h | h
     · have : r ^ k ≤ 1 := pow_le_one₀ hr h
-      nlinarith [pow_nonneg hr (2 * k)]
+      linarith [pow_nonneg hr (2 * k)]
     · have : r ^ k ≤ r ^ (2 * k) := pow_le_pow_right₀ h (by omega)
-      nlinarith
+      linarith
 
   have h2 : r ^ (2 * k) ≤ (k.factorial : ℝ) * (π⁻¹) ^ k * Real.exp (π * r ^ 2) := by
     have hx : (0 : ℝ) ≤ π * r ^ 2 := by positivity
@@ -292,8 +295,7 @@ section Wirtinger
 
 private lemma hasFDerivAt_coe_norm_sq (z : ℂ) :
     HasFDerivAt (fun w : ℂ => ((‖w‖ ^ 2 : ℝ) : ℂ))
-      (Complex.ofRealCLM.comp (2 • (innerSL ℝ z))) z := by
-  exact Complex.ofRealCLM.hasFDerivAt.comp z (hasStrictFDerivAt_norm_sq z).hasFDerivAt
+      (Complex.ofRealCLM.comp (2 • (innerSL ℝ z))) z := Complex.ofRealCLM.hasFDerivAt.comp z (hasStrictFDerivAt_norm_sq z).hasFDerivAt
 
 private lemma hasFDerivAt_gaussian_factor (z : ℂ) :
     HasFDerivAt (fun w : ℂ => Complex.exp (-(2 * (π : ℂ)) * ((‖w‖ : ℂ)) ^ 2))
@@ -333,10 +335,10 @@ private lemma fderiv_hermiteGaussianℂ_apply_one (a : ℕ) (z : ℂ) :
             * Complex.exp (-(2 * (π : ℂ)) * ((‖z‖ : ℂ)) ^ 2) := by
   rw [(hasFDerivAt_hermiteGaussianℂ a z).fderiv]
   have hinner1 : (innerSL ℝ z) (1 : ℂ) = z.re := by
-    simp [innerSL_apply_apply, Complex.inner]
+    simp [innerSL_apply_apply]
   simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
     ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.one_apply, hinner1, Complex.ofRealCLM_apply, smul_eq_mul]
+    ContinuousLinearMap.one_apply, hinner1, Complex.ofRealCLM_apply]
   push_cast
   ring
 
@@ -347,10 +349,10 @@ private lemma fderiv_hermiteGaussianℂ_apply_I (a : ℕ) (z : ℂ) :
             * Complex.exp (-(2 * (π : ℂ)) * ((‖z‖ : ℂ)) ^ 2) := by
   rw [(hasFDerivAt_hermiteGaussianℂ a z).fderiv]
   have hinnerI : (innerSL ℝ z) Complex.I = z.im := by
-    simp [innerSL_apply_apply, Complex.inner]
+    simp [Complex.inner]
   simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
     ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.one_apply, hinnerI, Complex.ofRealCLM_apply, smul_eq_mul]
+    ContinuousLinearMap.one_apply, hinnerI, Complex.ofRealCLM_apply]
   push_cast
   ring
 
@@ -430,7 +432,7 @@ private theorem integrable_fderiv_hermiteGaussianℂ (a : ℕ) :
         _ ≤ 1 * (2 * ‖z‖) := by
             apply mul_le_mul
             · exact Complex.ofRealCLM.opNorm_le_bound zero_le_one
-                (fun x => by simp [Complex.ofRealCLM_apply])
+                (fun x => by simp)
             · rw [norm_smul]
               simp only [Real.norm_ofNat]
               have := innerSL_apply_norm (𝕜 := ℝ) z
@@ -535,7 +537,7 @@ private lemma fourierℂ_hermite_succ (a : ℕ) (ξ : ℂ) :
     ring
 
   have hinner1 : (⟪ξ, (1 : ℂ)⟫ : ℝ) = ξ.re := by
-    simp [Complex.inner]
+    simp
   have hinnerI : (⟪ξ, Complex.I⟫ : ℝ) = ξ.im := by
     simp [Complex.inner]
 

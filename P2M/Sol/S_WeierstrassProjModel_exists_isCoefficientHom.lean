@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_exists_isCoefficientHom
 
 set_option autoImplicit false
@@ -65,7 +71,7 @@ theorem mem_span_X_of_isHomogeneous {R : Type u} [CommRing R] {σ : Type*} {p : 
   push Not at h
   have hm0 : m = 0 := by
     ext j
-    simpa using h j (Set.mem_univ j)
+    exact h j (Set.mem_univ j)
   subst hm0
   simp at hdeg
   omega

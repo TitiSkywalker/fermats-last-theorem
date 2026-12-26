@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_UpperHalfPlane_exists_localModel_pair_integral_mul_dbarLogDeriv_eq
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_UpperHalfPlane_exists_localModel_pair_integral_mul_dbarLogDeriv_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Complex MeasureTheory
 open scoped Real Topology

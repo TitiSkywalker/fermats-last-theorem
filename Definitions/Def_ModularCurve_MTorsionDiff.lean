@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_Module_CommFamilyAnnPart
-import Definitions.Def_LaurentSeries_HeckeU
-import Definitions.Def_LaurentSeries_HeckeV
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
+module
+public import Mathlib
+public import Definitions.Def_Module_CommFamilyAnnPart
+public import Definitions.Def_LaurentSeries_HeckeU
+public import Definitions.Def_LaurentSeries_HeckeV
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_AlgebraicCurve_RegularDifferentials
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

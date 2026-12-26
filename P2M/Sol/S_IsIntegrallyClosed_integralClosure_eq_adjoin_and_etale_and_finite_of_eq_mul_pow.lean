@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AdjoinRoot_etale_and_finite_X_pow_sub_C_of_isUnit
-import Theorems.Thm_IsIntegrallyClosed_integralClosure_eq_adjoin_root_X_pow_sub_C_of_isUnit
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AdjoinRoot_etale_and_finite_X_pow_sub_C_of_isUnit
+public import Theorems.Thm_IsIntegrallyClosed_integralClosure_eq_adjoin_root_X_pow_sub_C_of_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsIntegrallyClosed_integralClosure_eq_adjoin_and_etale_and_finite_of_eq_mul_pow
 
 set_option autoImplicit false

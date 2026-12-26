@@ -1,6 +1,12 @@
-import Definitions.Def_ExtEndgame_ProductionDatum
-import P2M.Util
-import P2M.Sol.S_groupCohomology_natCard_continuousClasses_ofChar_cycloChar_eq_natCard_units_quot_of_primeLocal
+module
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_natCard_continuousClasses_ofChar_cycloChar_eq_natCard_units_quot_of_primeLocal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity
 attribute [-simp] groupCohomology.Kummer.coe_kummerCocycleRoots groupCohomology.Kummer.mem_powerSubgroup_iff groupCohomology.Kummer.val_smul_units groupCohomology.Kummer.kummerHom_apply groupCohomology.Kummer.coe_smul_rootsOfUnity
 

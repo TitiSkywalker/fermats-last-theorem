@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_Adic
-import P2M.Util
-import P2M.Sol.S_GaloisRepAdic_exists_charpoly_inertia_eq_and_pow_sq_sub_one_eq_one_of_forall_mem_inertiaSubgroupIn_wild_apply_eq_one
+module
+public import Definitions.Def_GaloisRep_Adic
+public import P2M.Util
+public import P2M.Sol.S_GaloisRepAdic_exists_charpoly_inertia_eq_and_pow_sq_sub_one_eq_one_of_forall_mem_inertiaSubgroupIn_wild_apply_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,15 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_of_liesOverPrime
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_of_liesOverPrime
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_coeffRing_forall_exists_mul_eq_and_forall_mem_range_residue
 
 set_option autoImplicit false

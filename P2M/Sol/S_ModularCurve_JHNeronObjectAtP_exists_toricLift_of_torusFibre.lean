@@ -1,20 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Theorems.Thm_AlgebraicGeometry_SplitTorus_existsUnique_muLift_baseChange_of_torusFibre_of_henselian
-import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import Theorems.Thm_AlgebraicGeometry_SplitTorus_exists_conj_muHom_baseChange
-import Theorems.Thm_AlgebraicGeometry_SplitTorus_exists_addEquiv_eq_specMap_mapDomain_comp_of_range_eq
-import Theorems.Thm_AlgebraicGeometry_SplitTorus_exists_twist_torusHom_baseChange_of_ringEquiv
-import Theorems.Thm_AlgebraicGeometry_eq_of_isClosed_of_forall_rationalPoint_mem_iff
-import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_existsUnique_comp_eq_of_range_subset_of_isReduced
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_inertia_smul_eq_and_exists_decomposition_smul_eq_of_muLift
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+public import Theorems.Thm_AlgebraicGeometry_SplitTorus_existsUnique_muLift_baseChange_of_torusFibre_of_henselian
+public import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+public import Theorems.Thm_AlgebraicGeometry_SplitTorus_exists_conj_muHom_baseChange
+public import Theorems.Thm_AlgebraicGeometry_SplitTorus_exists_addEquiv_eq_specMap_mapDomain_comp_of_range_eq
+public import Theorems.Thm_AlgebraicGeometry_SplitTorus_exists_twist_torusHom_baseChange_of_ringEquiv
+public import Theorems.Thm_AlgebraicGeometry_eq_of_isClosed_of_forall_rationalPoint_mem_iff
+public import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_existsUnique_comp_eq_of_range_subset_of_isReduced
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_inertia_smul_eq_and_exists_decomposition_smul_eq_of_muLift
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_exists_toricLift_of_torusFibre
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instAlgebraBaseChangeDual CartierDual.instRingBaseChangeDual CartierDual.instModuleRestrictBaseChange CartierDual.instIsScalarTowerRestrictBaseChange instIsScalarTowerTensorProduct_definitions CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra
 attribute [-simp] GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply HopfAlgebra.mem_vanishingIdealOfPoints_iff HopfAlgebra.liftPoint_mk HopfAlgebra.mem_ptSet_iff CartierDual.dualBaseChangeLin_tmul CartierDual.dualBaseChange_tmul mem_flatClosure_iff
@@ -35,7 +37,7 @@ theorem muIncl_comp_muStr (t : ℕ) {m m' : ℕ} (h : m ∣ m') : muIncl A t h �
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 2
   ext a
-  simp [AddMonoidAlgebra.coe_algebraMap, AddMonoidAlgebra.mapDomain_single]
+  simp [AddMonoidAlgebra.mapDomain_single]
 
 theorem muBaseChange_comp_muIncl {S S' : Type u} [CommRing S] [CommRing S'] (φ : S →+* S') (t : ℕ) {m m' : ℕ} (h : m ∣ m') :
     muBaseChange φ t m ≫ muIncl S t h = muIncl S' t h ≫ muBaseChange φ t m' := by
@@ -49,7 +51,7 @@ theorem muIncl_comp_muToTorus (S : Type u) [CommRing S] (t : ℕ) {m m' : ℕ} (
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← AddMonoidAlgebra.mapDomainRingHom_comp]
   congr 3
   ext v i
-  simp [ZMod.cast_intCast h]
+  simp
 
 def pushChar {S : Type u} [CommRing S] [Algebra A S] (t : ℕ) {m m' : ℕ} (h : m ∣ m')
     (χ : muCoord A t m →ₐ[A] S) : muCoord A t m' →ₐ[A] S :=
@@ -70,7 +72,7 @@ theorem pushChar_mul {S : Type u} [CommRing S] [Algebra A S] (t : ℕ) {m m' : �
         ψ.ofConv (AddMonoidAlgebra.single g 1) * ψ'.ofConv (AddMonoidAlgebra.single g 1) := by
     intro n ψ ψ' g
     rw [AlgHom.convMul_def]
-    simp [AddMonoidAlgebra.comul_single, Algebra.TensorProduct.lmul'_apply_tmul]
+    simp [AddMonoidAlgebra.comul_single]
   have hmd : ∀ (ψ : muCoord A t m →ₐ[A] S) (g : Fin t → ZMod m'),
       (pushChar t h ψ) (AddMonoidAlgebra.single g 1) = ψ (AddMonoidAlgebra.single (fun i => ZMod.castHom h (ZMod m) (g i)) 1) := by
     intro ψ g

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import Definitions.Def_ModularCurve_UVCrossingDominantIndices
-import Theorems.Thm_ModularCurve_UVCrossingModel_slopeDrop_sub_eq_circleIndexDrop_sub_of_forall_circleIndexDrop_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import Definitions.Def_ModularCurve_UVCrossingDominantIndices
+public import Theorems.Thm_ModularCurve_UVCrossingModel_slopeDrop_sub_eq_circleIndexDrop_sub_of_forall_circleIndexDrop_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_gridSecondDiff_eq_circleIndexDrop_sub_of_forall_offGrid_eq_scaled
 set_option autoImplicit false
 open ModularCurve ModularCurve.UVCrossingModel IsLocalRing
@@ -194,7 +199,7 @@ theorem solution
     have h2 := hint' (e' * e - d * eK) (by
       have : d * eK + eK = (d + 1) * eK := by ring
       omega) (by
-      have : 1 ≤ d * eK := Nat.le_mul_of_pos_left _ hd.1 |>.trans' heK |> fun h => by nlinarith
+      have : 1 ≤ d * eK := Nat.le_mul_of_pos_left _ hd.1 |>.trans' heK |> fun h => by linarith
       omega)
     rw [← h2, h1]
     simp only [hσ]

@@ -1,5 +1,11 @@
-import Definitions.Def_ModelTransfer_ClearedData
-import P2M.Util
+module
+public import Definitions.Def_ModelTransfer_ClearedData
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FLT_ModelTransfer_reducedChange_smul_reductionMod
 
 open WeierstrassCurve FLT.ModelTransfer
@@ -30,7 +36,7 @@ theorem solution {V W : WeierstrassCurve ℤ} {C : WeierstrassCurve.VariableChan
           + 3 * (reducedChange D hq).r - (reducedChange D hq).s ^ 2)
         = (W.reductionMod q).a₂
     simp only [reducedChange_u_inv, reducedChange_s, reducedChange_r, reductionMod, map_a₁,
-      map_a₂, eq_intCast]
+      map_a₂]
     field_simp
     linear_combination -key₂
   · show ((((reducedChange D hq).u)⁻¹ : (ZMod q)ˣ) : ZMod q) ^ 3
@@ -38,7 +44,7 @@ theorem solution {V W : WeierstrassCurve ℤ} {C : WeierstrassCurve.VariableChan
           + 2 * (reducedChange D hq).t)
         = (W.reductionMod q).a₃
     simp only [reducedChange_u_inv, reducedChange_r, reducedChange_t, reductionMod, map_a₁,
-      map_a₃, eq_intCast]
+      map_a₃]
     field_simp
     linear_combination -key₃
   · show ((((reducedChange D hq).u)⁻¹ : (ZMod q)ˣ) : ZMod q) ^ 4
@@ -50,7 +56,7 @@ theorem solution {V W : WeierstrassCurve ℤ} {C : WeierstrassCurve.VariableChan
           - 2 * (reducedChange D hq).s * (reducedChange D hq).t)
         = (W.reductionMod q).a₄
     simp only [reducedChange_u_inv, reducedChange_s, reducedChange_r, reducedChange_t,
-      reductionMod, map_a₁, map_a₂, map_a₃, map_a₄, eq_intCast]
+      reductionMod, map_a₁, map_a₂, map_a₃, map_a₄]
     field_simp
     linear_combination -key₄
   · show ((((reducedChange D hq).u)⁻¹ : (ZMod q)ˣ) : ZMod q) ^ 6
@@ -60,6 +66,6 @@ theorem solution {V W : WeierstrassCurve ℤ} {C : WeierstrassCurve.VariableChan
           - (reducedChange D hq).r * (reducedChange D hq).t * (V.reductionMod q).a₁)
         = (W.reductionMod q).a₆
     simp only [reducedChange_u_inv, reducedChange_r, reducedChange_t, reductionMod, map_a₁,
-      map_a₂, map_a₃, map_a₄, map_a₆, eq_intCast]
+      map_a₂, map_a₃, map_a₄, map_a₆]
     field_simp
     linear_combination -key₆

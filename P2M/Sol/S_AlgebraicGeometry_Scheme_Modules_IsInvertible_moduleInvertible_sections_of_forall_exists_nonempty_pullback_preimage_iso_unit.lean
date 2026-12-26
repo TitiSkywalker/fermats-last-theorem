@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_Module_Invertible_of_isLocalizedModule_span
-import Theorems.Thm_Module_Invertible_of_ringEquiv
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial_of_qcqs
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_Module_Invertible_of_isLocalizedModule_span
+public import Theorems.Thm_Module_Invertible_of_ringEquiv
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial_of_qcqs
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_moduleInvertible_sections_of_forall_exists_nonempty_pullback_preimage_iso_unit
 
 set_option autoImplicit false
@@ -92,8 +97,8 @@ theorem solution
   show Module.Invertible R Γ(P, ⊤)
   haveI : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace h
   haveI : QuasiSeparatedSpace Y := quasiSeparatedSpace_of_quasiSeparated h
-  have htop : IsCompact ((⊤ : Y.Opens) : Set Y) := by simpa using isCompact_univ
-  have htop' : IsQuasiSeparated ((⊤ : Y.Opens) : Set Y) := by simpa using isQuasiSeparated_univ
+  have htop : IsCompact ((⊤ : Y.Opens) : Set Y) := isCompact_univ
+  have htop' : IsQuasiSeparated ((⊤ : Y.Opens) : Set Y) := isQuasiSeparated_univ
 
   let good : Set Γ(Y, ⊤) := {f | Nonempty ((Scheme.Modules.pullback (Y.basicOpen f).ι).obj P ≅
       SheafOfModules.unit (↑(Y.basicOpen f) : Scheme.{u}).ringCatSheaf)}

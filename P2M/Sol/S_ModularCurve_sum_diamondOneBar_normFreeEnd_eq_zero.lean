@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_ModularCurve_X1PrimitiveSpecializationAtP
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import Definitions.Def_ModularCurve_X1PrimitiveSpecializationAtP
 
-import Theorems.Thm_ModularCurve_diamondOneBar_mul_of_coprime
-import P2M.Util
+public import Theorems.Thm_ModularCurve_diamondOneBar_mul_of_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_sum_diamondOneBar_normFreeEnd_eq_zero
 
 set_option autoImplicit false
@@ -101,5 +105,5 @@ theorem solution
   ·
     simp only [normFreeEnd_apply, map_sub, map_nsmul, map_sum]
     rw [Finset.sum_sub_distrib, hdouble x, ← Finset.smul_sum, sub_self]
-  · simp only [normFreeEnd_apply, map_sub, map_nsmul, map_sum]
+  · simp only [normFreeEnd_apply, map_nsmul, map_sum]
     rw [Finset.sum_sub_distrib, Finset.sum_comm, hdouble x, ← Finset.smul_sum, sub_self]

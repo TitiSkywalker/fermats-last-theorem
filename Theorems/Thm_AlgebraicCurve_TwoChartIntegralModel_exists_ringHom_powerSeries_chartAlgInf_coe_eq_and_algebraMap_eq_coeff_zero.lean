@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_TwoChartIntegralModel_exists_ringHom_powerSeries_chartAlgInf_coe_eq_and_algebraMap_eq_coeff_zero
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_TwoChartIntegralModel_exists_ringHom_powerSeries_chartAlgInf_coe_eq_and_algebraMap_eq_coeff_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single
 
 open AlgebraicCurve

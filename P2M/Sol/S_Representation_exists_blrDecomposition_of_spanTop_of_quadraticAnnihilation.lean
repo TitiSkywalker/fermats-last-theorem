@@ -1,8 +1,15 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_exists_blrDecomposition_of_spanTop_of_quadraticAnnihilation
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -113,7 +120,7 @@ private lemma detPolar_nondeg : (detPolar (k := k)).Nondegenerate := by
 private lemma sq_eq_trace_smul_sub_det_smul_one_aux (N : M2) :
     N ^ 2 = N.trace • N - N.det • (1 : M2) := by
   ext i j
-  simp only [pow_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two,
+  simp only [pow_two, Matrix.mul_apply, Matrix.trace_fin_two,
     Matrix.det_fin_two, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply, smul_eq_mul]
   fin_cases i <;> fin_cases j <;> simp <;> ring
 
@@ -429,7 +436,7 @@ private lemma exists_trace_ne_zero
     simpa using hall g
   rw [hirr, top_le_iff, LinearMap.ker_eq_top] at hle
   have h1 : Matrix.traceLinearMap (Fin 2) k k (Matrix.single (0 : Fin 2) (0 : Fin 2) (1 : k)) = 1 := by
-    simp [Matrix.trace, Matrix.diag, Matrix.single]
+    simp [Matrix.trace, Matrix.single]
   rw [hle] at h1
   simp at h1
 
@@ -439,7 +446,7 @@ private lemma sq_eq_trace_smul_sub_det_smul (A : Matrix (Fin 2) (Fin 2) k) :
     A ^ 2 = A.trace • A - A.det • (1 : Matrix (Fin 2) (Fin 2) k) := by
   ext i j
   simp only [pow_two, Matrix.mul_apply, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply,
-    Matrix.trace_fin_two, Matrix.det_fin_two, smul_eq_mul, Fin.sum_univ_two]
+    Matrix.trace_fin_two, Matrix.det_fin_two, smul_eq_mul]
   fin_cases i <;> fin_cases j <;> simp <;> ring
 
 private lemma sq_eq_of_quadratic {R : Type} [Ring R] [Algebra k R] {x : R} {t d : k}
@@ -610,7 +617,7 @@ private lemma trace_smul_polZ
     rw [hσinvh]
     simp only [mul_smul_comm, add_mul, sub_mul, smul_mul_assoc, mul_sub, mul_one, mul_assoc]
     rw [hb2]
-    simp only [mul_sub, mul_smul_comm, mul_one]
+    simp only [mul_sub, mul_smul_comm]
     unfold polZ
     rw [← ha, ← hb, ← htg, ← hth, ← htu]
     match_scalars <;> field_simp <;> ring
@@ -653,7 +660,7 @@ private lemma trace_mul_smul_polZ
   have hred : dh⁻¹ • (th • (1 : W →ₗ[k] W) - b) * (a * b) * (dh⁻¹ • (th • (1 : W →ₗ[k] W) - b)) -
       dh⁻¹ • (a * b) - tg • (dh⁻¹ • (th • (1 : W →ₗ[k] W) - b)) +
       (tu * dh⁻¹) • (1 : W →ₗ[k] W) = -(dh⁻¹ • polZ ρ σW g h) := by
-    simp only [smul_mul_assoc, mul_smul_comm, smul_smul, sub_mul, mul_sub, one_mul, mul_one,
+    simp only [smul_mul_assoc, mul_smul_comm, sub_mul, mul_sub, one_mul, mul_one,
       mul_assoc]
     rw [hb2]
     simp only [mul_sub, mul_smul_comm, mul_one]
@@ -738,7 +745,7 @@ private lemma sigma_mul_relation_add_relation_mul_sigma
   have htr2 : (∑ g ∈ c.support, c g * (ρ (g * h)).trace) = 0 := by
     have h0 := congrArg (fun X : Matrix (Fin 2) (Fin 2) k => Matrix.trace (X * ρ h)) hc
     rw [Finsupp.sum] at h0
-    simp only [Finset.sum_mul, Matrix.smul_mul, Matrix.zero_mul, Matrix.trace_zero,
+    simp only [Finset.sum_mul, Matrix.zero_mul, Matrix.trace_zero,
       Matrix.trace_sum, Matrix.trace_smul, smul_eq_mul] at h0
     have hrw : ∀ g : G, (ρ g * ρ h).trace = (ρ (g * h)).trace := fun g => by rw [← map_mul]
     simpa [hrw] using h0
@@ -1011,7 +1018,7 @@ private lemma fromBlocks_finset_sum {ι : Type} (s : Finset ι) (A B C D : ι �
       Matrix.fromBlocks (∑ i ∈ s, A i) (∑ i ∈ s, B i) (∑ i ∈ s, C i) (∑ i ∈ s, D i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [Matrix.fromBlocks_zero]
+  | empty => simp
   | insert a s ha ih => rw [Finset.sum_insert ha, ih, Matrix.fromBlocks_add, Finset.sum_insert ha,
       Finset.sum_insert ha, Finset.sum_insert ha, Finset.sum_insert ha]
 
@@ -1090,7 +1097,7 @@ private theorem exists_eq_conj_sub_of_cocycle_of_trace_eq_zero
         ← Matrix.toLin'_mul, ← map_add, ← map_smul, hU] at hstar
       have hmat := Matrix.toLin'.injective hstar
       simp only [blockMat, Matrix.fromBlocks_multiply, Matrix.fromBlocks_add, Matrix.fromBlocks_smul,
-        Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add, smul_zero] at hmat
+        Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add] at hmat
       exact (Matrix.fromBlocks_inj.mp hmat).2.1
 
     have hXall : ∀ X : Matrix (Fin 2) (Fin 2) k, X * Y + Y * X = X.trace • Y := by
@@ -1114,15 +1121,15 @@ private theorem exists_eq_conj_sub_of_cocycle_of_trace_eq_zero
       linear_combination e
     have y11 : Y 1 1 = 0 := by
       have e := ent (Matrix.single 0 0 1) 1 1
-      simp [Matrix.mul_apply, Matrix.single, Matrix.trace_fin_two] at e
+      simp [Matrix.mul_apply, Matrix.trace_fin_two] at e
       linear_combination -e
     have y10 : Y 1 0 = 0 := by
       have e := ent (Matrix.single 0 1 1) 0 0
-      simp [Matrix.mul_apply, Matrix.single, Matrix.trace_fin_two] at e
+      simp [Matrix.mul_apply, Matrix.trace_fin_two] at e
       linear_combination e
     have y01 : Y 0 1 = 0 := by
       have e := ent (Matrix.single 1 0 1) 1 1
-      simp [Matrix.mul_apply, Matrix.single, Matrix.trace_fin_two] at e
+      simp [Matrix.mul_apply, Matrix.trace_fin_two] at e
       linear_combination e
     ext i j
     fin_cases i <;> fin_cases j <;> simp [y00, y01, y10, y11]
@@ -1186,7 +1193,7 @@ private theorem exists_eq_conj_sub_of_cocycle_of_trace_eq_zero
   have hdiag : ∑ i : Fin 2, E i i = 1 := by
     ext i j
     rw [Fin.sum_univ_two]
-    fin_cases i <;> fin_cases j <;> simp [E, Matrix.single]
+    fin_cases i <;> fin_cases j <;> simp [E]
   let M : Matrix (Fin 2) (Fin 2) k := ∑ i : Fin 2, D (E i 0) * E 0 i
   have hunit : ∀ p q : Fin 2, D (E p q) = M * E p q - E p q * M := by
     intro p q
@@ -1331,5 +1338,4 @@ theorem solution
     (hann : ∀ g : G,
       σW g ^ 2 - Matrix.trace (ρ g) • σW g + (ρ g).det • (1 : W →ₗ[k] W) = 0) :
     ∃ (n : ℕ) (e : W ≃ₗ[k] (Fin n → (Fin 2 → k))),
-      ∀ (g : G) (w : W) (i : Fin n), e (σW g w) i = (ρ g).mulVec (e w i) := by
-  exact Representation.exists_blrDecomposition_of_spanTop_of_quadraticAnnihilation ρ σW h2 hirr hann
+      ∀ (g : G) (w : W) (i : Fin n), e (σW g w) i = (ρ g).mulVec (e w i) := Representation.exists_blrDecomposition_of_spanTop_of_quadraticAnnihilation ρ σW h2 hirr hann

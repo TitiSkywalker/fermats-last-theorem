@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_volume_ball_inter_norm_sum_mul_le
 
 open MeasureTheory Metric
@@ -77,7 +83,7 @@ theorem solution {n : ℕ} (w : Fin n → ℂ) (hw : w ≠ 0) (ε : ℝ) :
     · rw [Set.indicator_of_notMem hb']
       have h0 : (fun x : ℂ => (x, b')) ⁻¹' T = ∅ := by
         ext x
-        simp only [Set.mem_preimage, hT, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+        simp only [Set.mem_preimage, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
         exact fun h => hb' h.1
       rw [h0, measure_empty]
   calc volume {b : Fin (m + 1) → ℂ | b ∈ Metric.ball 0 1 ∧ ‖∑ j, b j * w j‖ ≤ ε}
@@ -92,7 +98,7 @@ theorem solution {n : ℕ} (w : Fin n → ℂ) (hw : w ≠ 0) (ε : ℝ) :
         lintegral_indicator_const measurableSet_ball _
     _ = ENNReal.ofReal ((ε / ‖w‖) ^ 2) * volume (Metric.ball (0 : Fin (m + 1) → ℂ) 1) := by
         rw [volume_pi_ball _ one_pos, volume_pi_ball _ one_pos]
-        simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin, Pi.zero_apply, Complex.volume_ball,
+        simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin, Complex.volume_ball,
           ENNReal.ofReal_one, one_pow, one_mul]
         rw [hnorm, ENNReal.ofReal_pow (div_nonneg hε (norm_nonneg _)), pow_succ]
         ring

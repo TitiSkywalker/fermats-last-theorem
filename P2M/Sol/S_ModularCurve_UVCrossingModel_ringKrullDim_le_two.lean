@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_ringKrullDim_le_two
 
 set_option maxHeartbeats 800000
@@ -133,7 +137,7 @@ theorem solution
   have hIM : I ≤ maximalIdeal (UVCrossingModel W (π ^ E)) := by
     rw [hI, Ideal.span_le]
     intro y hy
-    exact hmemM y (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hy ⊢; tauto)
+    exact hmemM y (by simp only [Set.mem_insert_iff] at hy ⊢; tauto)
 
   have hUU : U (π ^ E) * U (π ^ E) ∈ I := by
     have hUV : U (π ^ E) * V (π ^ E) = const (π ^ E) π ^ E := by

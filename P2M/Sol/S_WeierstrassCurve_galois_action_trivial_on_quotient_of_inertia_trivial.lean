@@ -1,7 +1,10 @@
-import Theorems.Thm_AlgebraicClosure_subgroup_eq_top_of_inertiaSubgroupIn_le
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Theorems.Thm_AlgebraicClosure_subgroup_eq_top_of_inertiaSubgroupIn_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_galois_action_trivial_on_quotient_of_inertia_trivial
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
@@ -40,7 +43,7 @@ theorem fixer_torsion_isOpen (W : WeierstrassCurve ℚ) (n : ℕ)
   intro x
   have hx : (MulAction.stabilizer Γ x : Set Γ) = MulAction.stabilizer Γ (x : (W⁄ℚ̄).Point) := by
     ext σ
-    simp only [SetLike.mem_coe, MulAction.mem_stabilizer_iff]
+    simp only [SetLike.mem_coe]
     exact ⟨fun h => congrArg Subtype.val h, fun h => Subtype.ext h⟩
   rw [hx]
   exact stabilizer_point_isOpen W x

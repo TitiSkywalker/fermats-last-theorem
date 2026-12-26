@@ -1,35 +1,29 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_diagonal3_mul_diagonal3_mul_eq_of_isCompact_of_valued_le_fst
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_diagonal3_mul_diagonal3_mul_eq_of_isCompact_of_valued_le_snd
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_mem_higherUnitsAt_pow_two_ne_one_and_pow_three_ne_one_of_hasConductorExponentAt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_mul_eq_zero_of_lt_neg
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_diagonal3_mul_diagonal3_mul_eq_of_isCompact_of_valued_le_fst
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_diagonal3_mul_diagonal3_mul_eq_of_isCompact_of_valued_le_snd
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_mem_higherUnitsAt_pow_two_ne_one_and_pow_three_ne_one_of_hasConductorExponentAt
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_mul_eq_zero_of_lt_neg
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_forall_mem_gl3CyclicSubspace_twist_det_torusFinite_of_principalLevel_of_admissible_of_deepTwist
 
 set_option autoImplicit false
@@ -124,7 +118,7 @@ theorem transposeInv3_iotaGL (m : GL (Fin 2) (v.adicCompletion ℚ)) :
 theorem longWeyl3_mul_d3 (a b c : (v.adicCompletion ℚ)ˣ) :
     (longWeyl3 : LocalGL3 v) * d3 v ![a, b, c] = d3 v ![c, b, a] * longWeyl3 := by
   refine Units.ext (Matrix.ext fun i j => ?_)
-  simp only [Units.val_mul, longWeyl3_coe, d3_apply, diagonal3_coe, Matrix.mul_diagonal, Matrix.diagonal_mul]
+  simp only [Units.val_mul, d3_apply, diagonal3_coe, Matrix.mul_diagonal, Matrix.diagonal_mul]
   fin_cases i <;> fin_cases j <;> simp
 
 variable {v}
@@ -901,10 +895,10 @@ theorem D2_scalar_mem_localLevelOne (b : ℕ) (s : (𝕂)ˣ) (hs1 : Valued.v (s 
   refine ⟨isLocalLevelOne_of v b _ ?_ ?_ ?_, isLocalLevelOne_of v b _ ?_ ?_ ?_⟩
   · intro i j; fin_cases i <;> fin_cases j <;> simp [hs1.le]
   · simp
-  · simpa using hsb
+  · exact hsb
   · intro i j; fin_cases i <;> fin_cases j <;> simp [hs1]
   · simp
-  · simpa using hsb'
+  · exact hsb'
 
 end Helpers
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_mem_gl3CyclicSubspace_twist_det_torusFinite_of_principalLevel_of_admissible_of_deepTwist.LanglandsTunnell P2MW.S_LanglandsTunnell_RankinSelberg_forall_mem_gl3CyclicSubspace_twist_det_torusFinite_of_principalLevel_of_admissible_of_deepTwist.LanglandsTunnell.CubicInduction P2MW.S_LanglandsTunnell_RankinSelberg_forall_mem_gl3CyclicSubspace_twist_det_torusFinite_of_principalLevel_of_admissible_of_deepTwist.LanglandsTunnell.CubicInduction.CritGenGlue"
@@ -994,8 +988,7 @@ theorem ratio1 {ϖ : 𝕂} (hπ : ϖ ≠ 0) (hϖ : Valued.v ϖ = WithZero.exp (-
         Fin 3 → (𝕂)ˣ) 0 : (𝕂)ˣ) : 𝕂) /
       ((((![Units.mk0 ϖ hπ, Units.mk0 ϖ hπ, 1] ^ n.2 * ![Units.mk0 ϖ hπ, 1, 1] ^ n.1) * e1 v u :
         Fin 3 → (𝕂)ˣ) 1 : (𝕂)ˣ) : 𝕂)) ≤ WithZero.exp (-N') := by
-  simp only [Pi.mul_apply, Pi.pow_apply, e1_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-    _root_.one_zpow, mul_one, Units.val_mul, map_mul, map_div₀, valued_mk0_zpow hπ hϖ, hu]
+  simp only [Pi.mul_apply, Pi.pow_apply, e1_apply, Matrix.cons_val_zero, Matrix.cons_val_one, _root_.one_zpow, mul_one, Units.val_mul, map_mul, map_div₀, valued_mk0_zpow hπ hϖ, hu]
   rw [← WithZero.exp_add, ← WithZero.exp_sub, WithZero.exp_le_exp]
   omega
 

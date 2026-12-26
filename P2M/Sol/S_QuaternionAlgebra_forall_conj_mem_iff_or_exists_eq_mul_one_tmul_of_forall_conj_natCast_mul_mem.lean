@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_LocalLanglands_CartanDecomposition
-import Theorems.Thm_LocalGL2_exists_cartanRel_cartanDiag
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Submodule_LocalBox
+public import Definitions.Def_LocalLanglands_CartanDecomposition
+public import Theorems.Thm_LocalGL2_exists_cartanRel_cartanDiag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_forall_conj_mem_iff_or_exists_eq_mul_one_tmul_of_forall_conj_natCast_mul_mem
 
 set_option autoImplicit false
@@ -292,7 +297,7 @@ theorem Dg_mul_Dgi (m n : ℕ) : Dg q hq m n * Dgi q hq m n = 1 := by
 def E21 : M₂ := !![0, 0; 1, 0]
 
 theorem E21_mem_intMat : E21 q hq ∈ intMat q hq := by
-  intro i j; fin_cases i <;> fin_cases j <;> simp [E21, one_mem, zero_mem]
+  intro i j; fin_cases i <;> fin_cases j <;> simp [E21, one_mem]
 
 theorem Dgi_E21_Dg (m n : ℕ) :
     Dgi q hq m n * E21 q hq * Dg q hq m n = !![0, 0; (((q : ℕ) : 𝕂) ^ n)⁻¹ * ((q : ℕ) : 𝕂) ^ m, 0] := by
@@ -310,21 +315,21 @@ theorem D1i_mul_D1 : D1i q hq * D1 q hq = 1 := by
   rw [D1, D1i, Matrix.mul_fin_two, Matrix.one_fin_two]; simp [q_ne_zero' q hq]
 
 theorem D1_mem_intMat : D1 q hq ∈ intMat q hq := by
-  intro i j; fin_cases i <;> fin_cases j <;> simp [D1, one_mem, zero_mem, q_mem_integers q hq]
+  intro i j; fin_cases i <;> fin_cases j <;> simp [D1, zero_mem, q_mem_integers q hq]
 
 theorem q_smul_D1i_mem_intMat : ((q : ℕ) : 𝕂) • D1i q hq ∈ intMat q hq := by
-  intro i j; fin_cases i <;> fin_cases j <;> simp [D1i, one_mem, zero_mem, q_mem_integers q hq, q_ne_zero' q hq]
+  intro i j; fin_cases i <;> fin_cases j <;> simp [D1i, zero_mem, q_mem_integers q hq, q_ne_zero' q hq]
 
 theorem D1i_notMem_intMat : D1i q hq ∉ intMat q hq := by
   intro h
   have := h 1 1
-  simp only [D1i, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one] at this
+  simp only [D1i, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one] at this
   exact q_inv_notMem_integers q hq this
 
 theorem q_inv_smul_D1_notMem_intMat : ((q : ℕ) : 𝕂)⁻¹ • D1 q hq ∉ intMat q hq := by
   intro h
   have := h 0 0
-  simp only [D1, Matrix.smul_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, smul_eq_mul,
+  simp only [D1, Matrix.smul_apply, Matrix.of_apply, Matrix.cons_val_zero, smul_eq_mul,
     mul_one] at this
   exact q_inv_notMem_integers q hq this
 
@@ -386,16 +391,14 @@ theorem le_succ_of_test
   rw [e1, mem_intMat_iff_of_conj q hq hK₂int hK₂iint hK₂K₂i hK₂iK₂, Dgi_E21_Dg] at htest
   have h10 := htest 1 0
   rw [Matrix.smul_apply, smul_eq_mul] at h10
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one] at h10
+  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one] at h10
   exact le_of_mul_pow_inv_mul_pow_mem q hq h10
 
 include hO' hGeq hGieq hc0 hK₁K₁i hK₁iK₁ hK₂K₂i hK₂iK₂ hK₁int hK₁iint hK₂int hK₂iint in
 
 theorem normalises_of_eq (hnm : n = m) (y : ℍv) : ((ν⁻¹ : (ℍv)ˣ) : ℍv) * y * ν ∈ O ↔ y ∈ O := by
   rw [hO', hO', coord_conj q hq φ g ν c hc0 K₁ K₁i K₂ K₂i m n hGeq hGieq, hnm, Dg_self, Dgi_self]
-  simp only [smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, inv_mul_cancel₀ (q_pow_ne_zero q hq m),
-    mul_inv_cancel₀ (q_pow_ne_zero q hq m), one_smul]
+  simp only [smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, mul_inv_cancel₀ (q_pow_ne_zero q hq m), one_smul]
   rw [show K₂i * (K₁i * (coord q hq φ g y * (K₁ * K₂))) = (K₂i * K₁i) * coord q hq φ g y * (K₁ * K₂) by
       simp only [mul_assoc]]
   refine mem_intMat_iff_of_conj q hq ((intMat q hq).mul_mem hK₁int hK₂int)

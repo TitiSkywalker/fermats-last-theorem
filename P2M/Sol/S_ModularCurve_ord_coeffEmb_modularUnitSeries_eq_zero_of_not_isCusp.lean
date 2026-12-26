@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ModularUnit
-import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_map_algHom
-import Theorems.Thm_ModularCurve_isIntegral_adjoin_jq_modularUnitSeries
-import Theorems.Thm_ModularCurve_isIntegral_adjoin_jq_modularUnitSeries_inv
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData_of_squarefree
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_FibreModel
-import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_isScalarTower
-import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_intermediateField_mk
-import Theorems.Thm_AlgebraicCurve_Place_ord_eq_zero_of_isIntegral_adjoin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_map_algHom
+public import Theorems.Thm_ModularCurve_isIntegral_adjoin_jq_modularUnitSeries
+public import Theorems.Thm_ModularCurve_isIntegral_adjoin_jq_modularUnitSeries_inv
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData_of_squarefree
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_ModularCurve_FibreModel
+public import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_isScalarTower
+public import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_intermediateField_mk
+public import Theorems.Thm_AlgebraicCurve_Place_ord_eq_zero_of_isIntegral_adjoin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ord_coeffEmb_modularUnitSeries_eq_zero_of_not_isCusp
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -57,8 +62,8 @@ theorem isIntegral_adjoin_jq_jqN {N : ℕ} [NeZero N] (data : ModularPolynomialD
   let φ : Polynomial ℤ →+* R := (Polynomial.aeval (R := ℤ) jR).toRingHom
   have hφ : (algebraMap R (LaurentSeries ℚ)).comp φ = evalAtJ := by
     apply Polynomial.ringHom_ext
-    · intro n; simp [φ]
-    · simp [φ, jR, evalAtJ_X]
+    · intro n; simp
+    · simp [φ, jR]
   refine ⟨data.Φ.map φ, data.monic.map φ, ?_⟩
   rw [eval₂_map, hφ, data.eval_eq_zero]
 
@@ -178,7 +183,7 @@ theorem ord_coeffEmb_eq_zero_of_not_isCusp_of_isIntegral {x : LaurentSeries ℚ}
   have hint' := isIntegral_adjoin_jBarN_of_isIntegral_adjoin_jq N hxi hxiN
   have e : (⟨coeffEmb 𝕂 x⁻¹, hxiN⟩ : modularFunctionFieldBar N)
       = (⟨coeffEmb 𝕂 x, hxN⟩ : modularFunctionFieldBar N)⁻¹ :=
-    Subtype.ext (by simp [map_inv₀])
+    Subtype.ext (by simp)
   rw [e] at hint'
   exact Place.ord_eq_zero_of_isIntegral_adjoin w hw hint hint'
 

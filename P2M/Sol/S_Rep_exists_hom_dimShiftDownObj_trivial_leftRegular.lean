@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateDimensionShift
-import Theorems.Thm_Rep_indBotPi_indBotMk
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateDimensionShift
+public import Theorems.Thm_Rep_indBotPi_indBotMk
+public import Definitions.Def_Compat_Mathlib430
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_exists_hom_dimShiftDownObj_trivial_leftRegular
 
 set_option autoImplicit false
@@ -96,7 +101,7 @@ theorem solution {k G : Type u} [CommRing k] [Group G] :
       intro g r
       show (Rep.indBotπ T).hom (E (Finsupp.single g r)) = Finsupp.linearCombination k (fun _ : G => (1 : k)) (Finsupp.single g r)
       rw [P2mS26HB0.E_single, Finsupp.linearCombination_single]
-      exact (Rep.indBotPi_indBotMk T g r).trans (by simp [T])
+      exact (Rep.indBotPi_indBotMk T g r).trans (by simp)
     exact LinearMap.congr_fun this f
   have hεinv : ∀ f : G →₀ k, Finsupp.linearCombination k (fun _ : G => (1 : k)) (Finsupp.lmapDomain k k (fun g : G => g⁻¹) f)
       = Finsupp.linearCombination k (fun _ : G => (1 : k)) f := by

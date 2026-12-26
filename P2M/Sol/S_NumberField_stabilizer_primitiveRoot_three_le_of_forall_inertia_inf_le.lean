@@ -1,14 +1,15 @@
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.NumberTheory.RamificationInertia.Unramified
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.NumberTheory.Cyclotomic.Discriminant
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.FieldTheory.Galois.IsGaloisGroup
-import Mathlib.FieldTheory.Galois.Basic
-import Theorems.Thm_NumberField_finrank_cyclotomicField_three_eq_one_of_forall_isUnramifiedAt
-import P2M.Util
+module
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.NumberTheory.RamificationInertia.Unramified
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.NumberTheory.NumberField.Discriminant.Different
+public import Mathlib.NumberTheory.Cyclotomic.Discriminant
+public import Theorems.Thm_NumberField_finrank_cyclotomicField_three_eq_one_of_forall_isUnramifiedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_stabilizer_primitiveRoot_three_le_of_forall_inertia_inf_le
 
 set_option autoImplicit false

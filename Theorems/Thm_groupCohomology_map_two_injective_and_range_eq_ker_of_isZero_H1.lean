@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_groupCohomology_map_two_injective_and_range_eq_ker_of_isZero_H1
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_map_two_injective_and_range_eq_ker_of_isZero_H1
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits groupCohomology Rep

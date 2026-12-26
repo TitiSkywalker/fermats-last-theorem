@@ -1,12 +1,14 @@
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_NumberField_AdelicVolume
-import Theorems.Thm_LanglandsTunnell_Converse_integral_unipotentQuotient_eq_rsArchIntegral_mul_rsFinIntegral
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Theorems.Thm_LanglandsTunnell_Converse_integral_unipotentQuotient_eq_rsArchIntegral_mul_rsFinIntegral
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_rs22WhittakerIntegral_rat_eq_rsArchIntegral_mul_rsFinIntegral_of_eq_mul
 attribute [-instance] M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing instCountableOfNumberField_definitions
 
@@ -68,7 +70,7 @@ theorem ideleNorm_det_eq_archAbs_mul_finNorm (g : AdelicGL2 (𝓞 ℚ) ℚ) :
     rw [glFin_archRealGLAt]; exact one_mem _
   rw [NumberField.TateGlobal.ideleNorm_det_eq_prod_archDetNorm_pow_mult ℚ _ hX, Fintype.prod_subsingleton _ default]
   have hmult : (default : InfinitePlace ℚ).mult = 1 := by
-    simp [NumberField.InfinitePlace.mult, IsTotallyReal.isReal]
+    simp [IsTotallyReal.isReal]
   rw [hmult, pow_one, abs_det_ratArchGL2]
   unfold archDetNorm
   rw [glArch_archRealGLAt_ratArchGL2]

@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_InducedSection
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_isInducedSection_godementSection_of_forall_coe_eq_ideleNorm
+module
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_isInducedSection_godementSection_of_forall_coe_eq_ideleNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

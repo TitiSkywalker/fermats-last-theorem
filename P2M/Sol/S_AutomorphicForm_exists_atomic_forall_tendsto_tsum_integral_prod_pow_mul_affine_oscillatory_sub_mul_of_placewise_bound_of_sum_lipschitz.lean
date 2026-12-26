@@ -1,14 +1,19 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_tendsto_integral_sin_mul_div_mul_of_integrable_fourierIntegral
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_tendsto_integral_sin_mul_div_mul_of_integrable_fourierIntegral
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_atomic_forall_tendsto_tsum_integral_prod_pow_mul_affine_oscillatory_sub_mul_of_placewise_bound_of_sum_lipschitz
 
 set_option autoImplicit false
@@ -430,7 +435,7 @@ theorem integrable_μm_and : Integrable (μm U V a γ) ∧
         · rw [integral_indicator measurableSet_Icc, setIntegral_const]
           simp only [Real.volume_real_Icc, smul_eq_mul]
           norm_num
-          nlinarith
+          linarith
         · simp_rw [div_eq_mul_inv]
           rw [integral_mul_const, integral_const_mul]
           have := integral_norm_Gm_le hPc hai haQ haU haV hL1
@@ -529,7 +534,7 @@ theorem integrable_ρ_and : Integrable (ρ U V a γ) ∧
             integral_norm_ψ]
           have := integral_norm_Gp_le hPc hai haQ haU haV hL1
           have h2 : B * ∫ t, ‖Gp U V a t‖ ≤ B * Le := mul_le_mul_of_nonneg_left this hB
-          nlinarith
+          linarith
     _ = ((1 + π) * B + C) * Le + B * Le := by rw [hK₁]; ring
     _ ≤ (6 * B + C) * Le := by
         have : (1 + π) * B ≤ 5 * B := by nlinarith [Real.pi_lt_four]

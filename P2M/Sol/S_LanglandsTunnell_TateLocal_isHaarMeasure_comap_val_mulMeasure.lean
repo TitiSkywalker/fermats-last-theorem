@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_NumberField_Completion_Finite
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Definitions.Def_NumberField_Completion_Finite
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
 
@@ -181,7 +186,7 @@ theorem isFiniteMeasureOnCompacts_comap : IsFiniteMeasureOnCompacts (Measure.com
     refine ENNReal.inv_le_inv.mpr (ENNReal.coe_le_coe.mpr ?_)
     rw [modulus_eq_nnnorm]
     have h := hmin hx
-    simp only [Set.mem_setOf_eq] at h
+    simp only at h
     exact h
   rw [mulMeasure_apply_of_subset μ hC'm hC'0]
   calc ∫⁻ x in C', ((modulus x : ℝ≥0∞))⁻¹ ∂μ

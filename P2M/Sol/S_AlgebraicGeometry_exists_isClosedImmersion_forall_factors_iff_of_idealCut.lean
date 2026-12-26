@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_isClosedImmersion_forall_exists_comp_eq_iff_ideal_eq_bot
-import Theorems.Thm_Ideal_exists_forall_iff_map_eq_bot_of_forall_away
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_isClosedImmersion_forall_exists_comp_eq_iff_ideal_eq_bot
+public import Theorems.Thm_Ideal_exists_forall_iff_map_eq_bot_of_forall_away
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isClosedImmersion_forall_factors_iff_of_idealCut
 
 set_option autoImplicit false

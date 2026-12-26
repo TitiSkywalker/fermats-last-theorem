@@ -1,13 +1,15 @@
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.Minpoly.Field
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.Order.Preorder.Finite
-import Mathlib.Algebra.Algebra.Rat
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_WeierstrassCurve_slope_mem_of_shallow
-import P2M.Util
+module
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.RingTheory.Valuation.RamificationGroup
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.Algebra.Algebra.Rat
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_WeierstrassCurve_slope_mem_of_shallow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_valuation_slope_smul_sub_slope_lt_one
 
 namespace NGal

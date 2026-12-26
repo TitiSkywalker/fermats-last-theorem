@@ -1,26 +1,25 @@
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_ResidualSpan
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Definitions.Def_NumberField_NormPowChar
-import Theorems.Thm_AutomorphicForm_etaFst_etaSnd_mul_normPowChar_eq_shift
-import Theorems.Thm_NumberField_TateGlobal_exists_eq_normPowChar_of_forall_mem_normOneIdeles
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_ResidualSpan
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
+public import Definitions.Def_NumberField_NormPowChar
+public import Theorems.Thm_AutomorphicForm_etaFst_etaSnd_mul_normPowChar_eq_shift
+public import Theorems.Thm_NumberField_TateGlobal_exists_eq_normPowChar_of_forall_mem_normOneIdeles
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_paleyWiener_swapClosed_separated_eq_sum_of_forall_paleyWiener
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.whittakerCoefficient_zero LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero
@@ -167,7 +166,7 @@ theorem rightTranslatesSpanFinite_sum {G : Type*} [Group G] (K : Subgroup G) {ι
     RightTranslatesSpanFinite K (fun x => ∑ i ∈ S, f i x) := by
   classical
   induction S using Finset.induction_on with
-  | empty => simpa using rightTranslatesSpanFinite_const K (0 : ℂ)
+  | empty => exact rightTranslatesSpanFinite_const K (0 : ℂ)
   | insert a S ha ih =>
     have h := rightTranslatesSpanFinite_add K (hf a (Finset.mem_insert_self a S))
       (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
@@ -352,7 +351,7 @@ theorem solution
       rw [this.1, this.2]
       have : e.1.1 = e.1.2 := by
         have h := congrArg Prod.snd hsd
-        simpa using h
+        exact h
       rw [this]
     obtain ⟨τ, hτ⟩ := Ws1.SwapNorm.exists_shift F p.1 p.2 h1 h2 h5 h6 hagree
     refine ⟨(p.1 * NumberField.TateGlobal.normPowChar F (τ / 2), p.1 * NumberField.TateGlobal.normPowChar F (τ / 2)), ?_, rfl⟩
@@ -375,7 +374,7 @@ theorem solution
             rw [MonoidHom.mul_apply, Units.val_mul]) ▸ (h5.mul (Ws1.SwapNorm.nPC_continuous F _))
     · show p.1 z * NumberField.TateGlobal.normPowChar F (τ / 2) z * (p.1 z * NumberField.TateGlobal.normPowChar F (τ / 2) z) = Ξ z
       rw [← h7 z, hτ, MonoidHom.mul_apply, ← Ws1.SwapNorm.nPC_half_mul_half F τ, MonoidHom.mul_apply]
-      simp only [mul_comm, mul_left_comm, mul_assoc]
+      simp only [mul_left_comm, mul_assoc]
   choose raw hrawG using hraw
   have hhalf' : ∀ e : ↥(Ws1.SwapNorm.keySet κ), ∃ p', Ws1.SwapNorm.swapIdx κ e = e → Good e p' ∧ p'.2 = p'.1 := by
     intro e
@@ -534,7 +533,7 @@ theorem solution
         _ ≤ (1 + |T e j|) ^ N * m j (t - T e j) := mul_le_mul_of_nonneg_left hdec (pow_nonneg (by positivity) _)
   ·
     have := Ws1.SwapNorm.isSlabProfile_sum (Finset.univ : Finset (Fin n)) fun j _ => hψ₀ j
-    simpa using this
+    exact this
   ·
     intro σ' g
     have hint : ∀ j : Fin n, Integrable (fun t : ℝ => ψf₀ j ((σ' : ℂ) + (t : ℂ) * Complex.I) g) := by

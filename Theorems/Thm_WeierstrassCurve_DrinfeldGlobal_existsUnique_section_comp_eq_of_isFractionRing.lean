@@ -1,7 +1,13 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_DrinfeldGlobal_existsUnique_section_comp_eq_of_isFractionRing
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_DrinfeldGlobal_existsUnique_section_comp_eq_of_isFractionRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,21 +1,23 @@
-import Mathlib
-import Definitions.Def_Dieudonne_ModpRealization
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_FontaineHodge
-import Theorems.Thm_Deformation_DieudonneModule_exists_mem_fontaineHodge_verschiebung_eq_of_frobenius_eq_zero
-import Theorems.Thm_HopfAlgebra_forall_withConv_pow_eq_one_of_forall_algHom_pow_eq_one_of_isAlgClosed
-import Theorems.Thm_HopfAlgebra_forall_withConv_pow_eq_one_iff_toConv_id_pow_eq_one
-import Theorems.Thm_HopfAlgebra_toConv_id_pow_eq_one_baseChange
-import Theorems.Thm_Deformation_wittHom_nsmul_eq_zero_of_forall_convPow_eq_one
-import Theorems.Thm_Deformation_DieudonneModule_exists_surjective_of
-import Theorems.Thm_Deformation_DieudonneModule_exists_ker_verschiebung_addEquiv_primitives_apply_of_eq_and_apply_map
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_ModpRealization
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Definitions.Def_Dieudonne_FontaineHodge
+public import Theorems.Thm_Deformation_DieudonneModule_exists_mem_fontaineHodge_verschiebung_eq_of_frobenius_eq_zero
+public import Theorems.Thm_HopfAlgebra_forall_withConv_pow_eq_one_of_forall_algHom_pow_eq_one_of_isAlgClosed
+public import Theorems.Thm_HopfAlgebra_toConv_id_pow_eq_one_baseChange
+public import Theorems.Thm_Deformation_wittHom_nsmul_eq_zero_of_forall_convPow_eq_one
+public import Theorems.Thm_Deformation_DieudonneModule_exists_surjective_of
+public import Theorems.Thm_Deformation_DieudonneModule_exists_ker_verschiebung_addEquiv_primitives_apply_of_eq_and_apply_map
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_DieudonneModule_natCard_quot_range_verschiebung_sup_iSup_range_map_eq_natCard_primitives_quot_of_pow_eq_one
 
 set_option autoImplicit false
@@ -281,7 +283,7 @@ theorem solution
     apply Subtype.ext
     have h2 : ((φ i (e ⟨z, hz⟩) : _) : (ZMod p) ⊗[GaloisRep.ratLocalizedAt p] A) =
         (ψ i) (e ⟨z, hz⟩ : (ZMod p) ⊗[GaloisRep.ratLocalizedAt p] A) := by
-      simp only [φ, LinearMap.toAddMonoidHom_coe, LinearMap.coe_restrict_apply]
+      simp only [φ, LinearMap.coe_restrict_apply]
       rfl
     rw [h2]
     exact he (ψ i) ⟨z, hz⟩ hz'

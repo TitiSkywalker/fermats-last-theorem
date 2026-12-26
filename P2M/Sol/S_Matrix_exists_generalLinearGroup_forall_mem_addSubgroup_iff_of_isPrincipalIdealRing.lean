@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_generalLinearGroup_forall_mem_addSubgroup_iff_of_isPrincipalIdealRing
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ def colMat (j₀ : n) (c : n → K) : Matrix n n K :=
 
 theorem colMat_add (j₀ : n) (c c' : n → K) : colMat j₀ (c + c') = colMat j₀ c + colMat j₀ c' := by
   ext i k
-  simp only [colMat_apply, Pi.add_apply, Matrix.add_apply]
+  simp only [colMat_apply, Matrix.add_apply]
   split_ifs <;> simp
 
 theorem colMat_zero (j₀ : n) : colMat j₀ (0 : n → K) = 0 := by
@@ -29,7 +35,7 @@ theorem colMat_zero (j₀ : n) : colMat j₀ (0 : n → K) = 0 := by
 
 theorem colMat_smul (j₀ : n) (a : K) (c : n → K) : colMat j₀ (a • c) = a • colMat j₀ c := by
   ext i k
-  simp only [colMat_apply, Pi.smul_apply, smul_eq_mul, Matrix.smul_apply]
+  simp only [colMat_apply, smul_eq_mul, Matrix.smul_apply]
   split_ifs <;> simp
 
 theorem colMat_mul (j₀ : n) (c : n → K) (M : Matrix n n K) :
@@ -70,7 +76,7 @@ theorem sum_colMat_mul_single (j₀ : n) (x : Matrix n n K) :
     ∑ j, colMat j₀ (fun i => x i j) * Matrix.single j₀ j (1 : K) = x := by
   ext i k
   rw [Matrix.sum_apply]
-  simp only [colMat_mul, Matrix.of_apply, Matrix.single_apply, true_and, mul_ite, mul_one, mul_zero]
+  simp only [colMat_mul, Matrix.of_apply, Matrix.single_apply, true_and, mul_ite, mul_zero]
   rw [Finset.sum_eq_single k]
   · simp
   · intro l _ hl
@@ -123,7 +129,7 @@ theorem solution
         have h := hmul _ hc (Matrix.single j₀ j₀ r)
         have e : (Matrix.single j₀ j₀ r).map (algebraMap R K) = algebraMap R K r • Matrix.single j₀ j₀ (1 : K) := by
           ext i k
-          simp only [Matrix.map_apply, Matrix.single_apply, Matrix.smul_apply, smul_eq_mul, mul_ite, mul_one,
+          simp only [Matrix.map_apply, Matrix.single_apply, Matrix.smul_apply, smul_eq_mul, mul_one,
             mul_zero]
           split_ifs <;> simp
         rw [e, Matrix.mul_smul, ← colMat_col_eq_mul] at h
@@ -157,7 +163,7 @@ theorem solution
       have e1 : (Pi.single i (c i) : n → K) = r i • ((A d)⁻¹ • (Pi.single i (1 : K) : n → K)) := by
         rw [← algebraMap_smul K (r i), smul_smul, hr i]
         ext k
-        simp only [Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
+        simp only [Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite, mul_zero]
         split_ifs with hk
         · field_simp
         · rfl
@@ -191,7 +197,7 @@ theorem solution
     rw [map_single_one] at h
     convert h using 1
     ext l k
-    simp only [colMat_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul, Matrix.smul_apply, Matrix.single_apply]
+    simp only [colMat_apply, Pi.smul_apply, Pi.single_apply, Matrix.smul_apply, Matrix.single_apply]
     by_cases hk : k = j₀
     · by_cases hl : l = i
       · subst hk; subst hl; simp
@@ -237,7 +243,7 @@ theorem solution
   have hmulVec : ∀ w : n → K, g.mulVec w = ∑ j, w j • u (e.symm j) := by
     intro w
     ext i
-    simp only [Matrix.mulVec, dotProduct, hg, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Matrix.mulVec, dotProduct, hg, Finset.sum_apply, smul_eq_mul]
     exact Finset.sum_congr rfl fun j _ => mul_comm _ _
 
   have hCiff : ∀ c : n → K, c ∈ C ↔ ∀ i, (((G⁻¹ : GL n K) : Matrix n n K).mulVec c) i ∈ A.range := by

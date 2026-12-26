@@ -1,7 +1,12 @@
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_comp_mul_right_eq_of_map_mul_right_eq
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_HaarQuotient_lintegral_density_mul_comp_mul_right_eq_of_map_mul_right_eq
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HaarQuotient_lintegral_comp_out_mul_eq_of_map_mul_right_eq
 
 set_option autoImplicit false

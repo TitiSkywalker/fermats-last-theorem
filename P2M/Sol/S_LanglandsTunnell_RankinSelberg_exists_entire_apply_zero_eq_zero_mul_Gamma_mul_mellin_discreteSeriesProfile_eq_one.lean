@@ -1,8 +1,12 @@
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Theorems.Thm_Complex_mellinConvergent_cpow_mul_exp_neg_mul_and_mellin_eq
-import P2M.Util
+module
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import Theorems.Thm_Complex_mellinConvergent_cpow_mul_exp_neg_mul_and_mellin_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_discreteSeriesProfile_eq_one
 
 set_option autoImplicit false
@@ -40,7 +44,7 @@ theorem solution
       exact hcomp
     exact ((((differentiableAt_const _).mul h1).mul h2).mul h3).mul h4
   ·
-    simp [Complex.Gamma_zero]
+    simp
   · intro s hs1 hs0
 
     have hmel := Complex.mellinConvergent_cpow_mul_exp_neg_mul_and_mellin_eq k (4 * Real.pi) h4π (s - 1)

@@ -1,6 +1,11 @@
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import P2M.Util
+module
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_IsCuspidalOfType_of_linearEquiv
 
 set_option autoImplicit false

@@ -1,15 +1,19 @@
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
+module
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_LocalLanglands_HeckeCosetSystem
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
 
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_whittakerCoefficient_mul_heckeGen_pow_mul_localRepSome_eq
 
 set_option autoImplicit false
@@ -36,7 +40,7 @@ theorem diagPi_mul_unipotentInt (piv : Ov) (hpiv0 : algebraMap Ov Kv piv ≠ 0) 
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, coe_diagPi, coe_unipotentInt, coe_unipotentInt]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, map_mul]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem diagPi_pow_mul_unipotentInt (piv : Ov) (hpiv0 : algebraMap Ov Kv piv ≠ 0) (e : ℕ) (b : Ov) :
     diagPi piv hpiv0 ^ e * unipotentInt Kv b = unipotentInt (R := Ov) Kv (piv ^ e * b) * diagPi piv hpiv0 ^ e := by

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Theorems.Thm_Algebra_exists_weilRestriction_points_equiv_finiteType
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Theorems.Thm_Algebra_exists_weilRestriction_points_equiv_finiteType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_affine_weilRestriction_forall_existsUnique
 
 set_option autoImplicit false
@@ -55,7 +60,7 @@ theorem specMap_ofHom_injective (B C : Type u) [CommRing B] [CommRing C] {A : Ty
   have h1 := Spec.map_injective h
   have h2 : f.toRingHom = g.toRingHom := by
     have := congrArg CommRingCat.Hom.hom h1
-    simpa using this
+    exact this
   exact AlgHom.coe_ringHom_injective h2
 
 section BC
@@ -81,7 +86,7 @@ theorem mg_fst {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (g : T' �
 theorem mg_bc {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (g : T' ⟶ T) (x : T ⟶ Spec (CommRingCat.of W))
     (hx : x ≫ Spec.map (CommRingCat.ofHom (algebraMap R W)) = t) :
     mg (R' := R') t g ≫ bc t x hx = bc (g ≫ t) (g ≫ x) (by rw [Category.assoc, hx]) := by
-  apply pullback.hom_ext <;> simp [mg, bc]
+  apply pullback.hom_ext <;> simp [bc]
 
 theorem bc_congr {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) {x x' : T ⟶ Spec (CommRingCat.of W)}
     (hx : x ≫ Spec.map (CommRingCat.ofHom (algebraMap R W)) = t) (hx' : x' ≫ Spec.map (CommRingCat.ofHom (algebraMap R W)) = t)
@@ -246,7 +251,7 @@ theorem exists_all {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
         rw [mg_bc]
       rw [h1, Category.assoc, hxs i, ← Category.assoc (mg (𝒰.f i ≫ t) (pullback.fst (𝒰.f i) (𝒰.f j))) (mg t (𝒰.f i)) y.1]
       congr 1
-      apply pullback.hom_ext <;> simp [mg]
+      apply pullback.hom_ext <;> simp
     have hM' : pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap R R'))) (pullback.fst (𝒰.f i) (𝒰.f j) ≫ 𝒰.f i ≫ t) ≫
         Spec.map (CommRingCat.ofHom (algebraMap R R')) =
         (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap R R'))) (pullback.fst (𝒰.f i) (𝒰.f j) ≫ 𝒰.f i ≫ t) ≫
@@ -261,7 +266,7 @@ theorem exists_all {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
       rw [h1, Category.assoc, hxs j, ← Category.assoc (pullback.lift _ _ hM') (mg t (𝒰.f j)) y.1]
       congr 1
       apply pullback.hom_ext
-      · simp [mg]
+      · simp
       · simp [mg, pullback.condition]
     rw [e1, e2]
 

@@ -1,15 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_blowupChart_drinfeldFibre_hAction_of_semilinear_chartAut_of_fibrePackage_of_dvd
 
 set_option autoImplicit false
@@ -434,8 +440,7 @@ theorem solution
     exact (eq_inv_of_mul_eq_one_left hm)
 
   have hu : IsUnit (ιS (mkS (MvPowerSeries.C (σ₁ ϖt)))) := IsLocalization.Away.algebraMap_isUnit _
-  have hιu : IsUnit (ιS u) := by
-    exact IsUnit.of_mul_eq_one (ιS uinv) (by rw [← map_mul, huu, map_one])
+  have hιu : IsUnit (ιS u) := IsUnit.of_mul_eq_one (ιS uinv) (by rw [← map_mul, huu, map_one])
   have hunit : IsUnit ((ιS.comp (θ : S →+* S)) (mkS (MvPowerSeries.C (σ₁ ϖt)))) := by
     rw [RingHom.comp_apply]
     show IsUnit (ιS (θ (mkS (MvPowerSeries.C (σ₁ ϖt)))))
@@ -516,7 +521,7 @@ theorem solution
         rw [this]; simp only [map_mul]; rw [ihx hxB, ihy hyB]
 
   have hXle : Ideal.span {mkS (MvPowerSeries.X 0), mkS (MvPowerSeries.X 1)} ≤ Ideal.span {mkS (MvPowerSeries.C (σ₁ ϖ)), mkS (MvPowerSeries.X 0), mkS (MvPowerSeries.X 1)} :=
-    Ideal.span_mono (by intro s hs; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hs ⊢; tauto)
+    Ideal.span_mono (by intro s hs; simp only [Set.mem_insert_iff] at hs ⊢; tauto)
   have hcoef : ∀ jj : Fin 2, ∃ t₀ t₁ : S, θ (mkS (MvPowerSeries.X jj)) = mkS (MvPowerSeries.X 0) * t₀ + mkS (MvPowerSeries.X 1) * t₁ ∧
       χS t₀ = algebraMap (ResidueField A) (DrinfeldCurve.CoordRing q (ResidueField A)) (tW (M 0 jj)) ∧ χS t₁ = algebraMap (ResidueField A) (DrinfeldCurve.CoordRing q (ResidueField A)) (tW (M 1 jj)) := by
     intro jj
@@ -551,7 +556,7 @@ theorem solution
       rintro r (⟨s, rfl⟩ | hr01)
       · show θL (ιS s) ∈ Rloc
         rw [hθLι]; exact hιR _
-      · simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hr01
+      · simp only [Set.mem_insert_iff] at hr01
         rcases hr01 with rfl | rfl
         · show θL x₀ ∈ Rloc
           rw [hθLx0]

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_map_pullback_eq_of_iSup_eq_top_of_disjoint
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_map_pullback_eq_of_iSup_eq_top_of_disjoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_iso_pullback_forall_mapIso_eq_of_free_of_split
 
 set_option autoImplicit false
@@ -70,7 +75,7 @@ theorem mapComp'_hom_app {V V' : Scheme.{u}} (f₁ : V ⟶ X) (w : V' ⟶ V) (N 
     (h : f₁.op.toLoc ≫ w.op.toLoc = (w ≫ f₁).op.toLoc) :
     (((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁).mapComp' f₁.op.toLoc w.op.toLoc (w ≫ f₁).op.toLoc h).hom.toNatTrans.app N =
       (Scheme.Modules.pullbackComp w f₁).inv.app N := by
-  simp [Pseudofunctor.mapComp', Scheme.Modules.pseudofunctor, Pseudofunctor.comp, Bicategory.Adj.forget₁,
+  simp [Scheme.Modules.pseudofunctor, Pseudofunctor.comp, Bicategory.Adj.forget₁,
     LocallyDiscrete.mkPseudofunctor]
   rfl
 
@@ -78,7 +83,7 @@ theorem mapComp'_inv_app {V V' : Scheme.{u}} (f₁ : V ⟶ X) (w : V' ⟶ V) (N 
     (h : f₁.op.toLoc ≫ w.op.toLoc = (w ≫ f₁).op.toLoc) :
     (((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁).mapComp' f₁.op.toLoc w.op.toLoc (w ≫ f₁).op.toLoc h).inv.toNatTrans.app N =
       (Scheme.Modules.pullbackComp w f₁).hom.app N := by
-  simp [Pseudofunctor.mapComp', Scheme.Modules.pseudofunctor, Pseudofunctor.comp, Bicategory.Adj.forget₁,
+  simp [Scheme.Modules.pseudofunctor, Pseudofunctor.comp, Bicategory.Adj.forget₁,
     LocallyDiscrete.mkPseudofunctor]
   rfl
 
@@ -294,7 +299,7 @@ theorem solution
       Loc.loc M (w ≫ a₁) (w ≫ a₂) (σ g) (ψ g) (by rw [← hw, Category.assoc]) := star
   clear star
   apply Iso.ext
-  simp only [Functor.mapIso_hom, Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, Functor.mapIso_hom]
+  simp only [Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, Functor.mapIso_hom]
   rw [← cancel_epi ((Scheme.Modules.pullbackComp w a₁).inv.app M), ← cancel_mono ((Scheme.Modules.pullbackComp w a₂).hom.app M)]
   simp only [Category.assoc, Iso.inv_hom_id_app_assoc, Iso.inv_hom_id_app, Category.comp_id]
   rw [star', Loc.loc_def]

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CategoryTheory_Sheaf_exists_iso_of_addEquiv_obj_natural
 
 set_option autoImplicit false
@@ -16,10 +22,10 @@ theorem solution
   let α : F.obj ≅ G.obj := NatIso.ofComponents (fun U => (e U).toAddCommGrpIso) (by
     intro U V k
     ext s
-    simpa using he k s)
+    exact he k s)
   refine ⟨(sheafToPresheaf J Ab.{w}).preimageIso α, fun U s => ?_⟩
   have : ((sheafToPresheaf J Ab.{w}).preimageIso α).hom.hom = α.hom := by
     have h := (sheafToPresheaf J Ab.{w}).map_preimage α.hom
-    simpa using h
+    exact h
   rw [this]
   rfl

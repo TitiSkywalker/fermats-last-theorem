@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_ringHom_away_comp_eq_and_not_mem_iff
 
 set_option autoImplicit false
@@ -11,6 +17,6 @@ theorem solution
       ∀ x' : PrimeSpectrum B', f g ∉ x'.asIdeal ↔ g ∉ (PrimeSpectrum.comap f x').asIdeal := by
   have hle : Submonoid.powers g ≤ (Submonoid.powers (f g)).comap f := by
     rintro x ⟨n, rfl⟩
-    exact ⟨n, by simp [map_pow]⟩
+    exact ⟨n, by simp⟩
   refine ⟨⟨IsLocalization.map (Localization.Away (f g)) f hle, IsLocalization.map_comp hle⟩, fun x' => ?_⟩
   simp [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap]

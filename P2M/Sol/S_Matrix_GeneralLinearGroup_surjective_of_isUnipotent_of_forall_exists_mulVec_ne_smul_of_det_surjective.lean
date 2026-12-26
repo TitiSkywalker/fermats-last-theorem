@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_GeneralLinearGroup_surjective_of_isUnipotent_of_forall_exists_mulVec_ne_smul_of_det_surjective
 
 set_option autoImplicit false
@@ -165,7 +171,7 @@ theorem SL2_reduction_surjective (N : ℕ) [NeZero N] :
   refine ⟨⟨!![α, β; γ, δ], by rw [Matrix.det_fin_two_of]; exact h1⟩, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simpa [SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply]
+    simpa [SpecialLinearGroup.map_apply_coe, Matrix.map_apply]
       using ‹_›
 
 end Lifting
@@ -192,14 +198,14 @@ lemma redThree_T : redThree ModularGroup.T = unipotentU := by
   show (ModularGroup.T : Matrix (Fin 2) (Fin 2) ℤ).map _ = _
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [ModularGroup.T, unipotentU, Matrix.map_apply]
+    simp [ModularGroup.T, unipotentU]
 
 lemma redThree_L : redThree unipotentLZ = unipotentL := by
   apply Subtype.ext
   show (unipotentLZ : Matrix (Fin 2) (Fin 2) ℤ).map _ = _
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [unipotentLZ, unipotentL, Matrix.map_apply]
+    simp [unipotentLZ, unipotentL]
 
 theorem closure_unipotentU_unipotentL :
     Subgroup.closure {unipotentU, unipotentL} = (⊤ : Subgroup SL(2, ZMod 3)) := by
@@ -275,7 +281,7 @@ lemma det_colMatrix_ne_zero {v w : 𝕍} (hv : v ≠ 0) (hw : ∀ c : ZMod 3, w 
       funext i
       fin_cases i <;> assumption
     rw [h1, zero_smul, add_zero] at hx
-    exact hv (by simpa [smul_eq_zero, h0] using hx)
+    exact hv (by simpa [h0] using hx)
   ·
     apply hw (-(x 1)⁻¹ * x 0)
     have : x 1 • w = -(x 0 • v) := by
@@ -366,13 +372,13 @@ lemma conj_upper {g : 𝕄} {v₁ v₂ : 𝕍} (hg2 : (g - 1) ^ 2 = 0) (hg1 : g 
       ·
         show g *ᵥ (colMatrix v₁ v₂).col 1 = colMatrix v₁ v₂ *ᵥ (upperU c).col 1
         have h₁ : (colMatrix v₁ v₂).col 1 = v₂ := by
-          funext i; simp [colMatrix, Matrix.col_apply]
+          funext i; simp [colMatrix]
         have h₂ : (upperU c).col 1 = ![c, 1] := by
           funext i; fin_cases i <;> simp [upperU, Matrix.col_apply]
         rw [h₁, h₂, hgv₂, colMatrix_mulVec]
         simp
     have := congrFun (key j) i
-    simpa [Matrix.mulVec_single_one, Matrix.col_apply] using this
+    simpa [Matrix.mulVec_single_one] using this
 
 lemma conj_lower {g' : 𝕄} {v₁ v₂ : 𝕍} (hg2 : (g' - 1) ^ 2 = 0) (hg1 : g' ≠ 1)
     (hv₂ : g' *ᵥ v₂ = v₂) (hv₂0 : v₂ ≠ 0) (hv₁ : ∀ c : ZMod 3, v₁ ≠ c • v₂) :
@@ -401,9 +407,9 @@ lemma conj_lower {g' : 𝕄} {v₁ v₂ : 𝕍} (hg2 : (g' - 1) ^ 2 = 0) (hg1 : 
         simp only [Matrix.mulVec_single_one]
       · show g' *ᵥ (colMatrix v₁ v₂).col 0 = colMatrix v₁ v₂ *ᵥ (lowerU d).col 0
         have h₁ : (colMatrix v₁ v₂).col 0 = v₁ := by
-          funext i; simp [colMatrix, Matrix.col_apply]
+          funext i; simp [colMatrix]
         have h₂ : (lowerU d).col 0 = ![1, d] := by
-          funext i; fin_cases i <;> simp [lowerU, Matrix.col_apply]
+          funext i; fin_cases i <;> simp [lowerU]
         rw [h₁, h₂, hgv₁, colMatrix_mulVec]
         simp
       · show g' *ᵥ (colMatrix v₁ v₂).col 1 = colMatrix v₁ v₂ *ᵥ (lowerU d).col 1
@@ -415,7 +421,7 @@ lemma conj_lower {g' : 𝕄} {v₁ v₂ : 𝕍} (hg2 : (g' - 1) ^ 2 = 0) (hg1 : 
         have : (![0, 1] : 𝕍) = Pi.single 1 1 := by
           funext i; fin_cases i <;> simp
         rw [this, Matrix.mulVec_single_one]
-        funext i; simp [colMatrix, Matrix.col_apply]
+        funext i; simp [colMatrix]
     have := congrFun (key j) i
     simpa [Matrix.mulVec_single_one, Matrix.col_apply] using this
 
@@ -444,11 +450,11 @@ theorem eq_top_of_unipotent_of_irreducible_of_det_surjective
     rw [Matrix.mulVec_mulVec, ← sq, hg2, Matrix.zero_mulVec]
   obtain ⟨w₀, hw₀⟩ : ∃ w₀, (gM - 1) *ᵥ w₀ ≠ 0 := by
     by_contra hcon
-    simp only [not_exists, ne_eq, not_not] at hcon
+    simp only [not_exists, not_not] at hcon
     apply hN
     ext i j
     have := congrFun (hcon (Pi.single j 1)) i
-    simpa [Matrix.mulVec_single] using this
+    simpa using this
   set v₁ : Fin 2 → ZMod 3 := (gM - 1) *ᵥ w₀ with hv₁def
   have hv₁0 : v₁ ≠ 0 := hw₀
   have hgv₁ : gM *ᵥ v₁ = v₁ := by
@@ -519,9 +525,9 @@ theorem eq_top_of_unipotent_of_irreducible_of_det_surjective
   have hPval : (P : Matrix (Fin 2) (Fin 2) (ZMod 3)) = colMatrix v₁ v₂ := rfl
 
   have hUdet : (upperU c).det ≠ 0 := by
-    simp [upperU, Matrix.det_fin_two_of]
+    simp [upperU]
   have hLdet : (lowerU d).det ≠ 0 := by
-    simp [lowerU, Matrix.det_fin_two_of]
+    simp [lowerU]
   set Uc : GL (Fin 2) (ZMod 3) := Matrix.GeneralLinearGroup.mkOfDetNeZero _ hUdet with hUcdef
   set Ld : GL (Fin 2) (ZMod 3) := Matrix.GeneralLinearGroup.mkOfDetNeZero _ hLdet with hLddef
 

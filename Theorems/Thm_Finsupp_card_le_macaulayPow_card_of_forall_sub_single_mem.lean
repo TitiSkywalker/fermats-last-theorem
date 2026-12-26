@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Nat_MacaulayPow
-import P2M.Util
-import P2M.Sol.S_Finsupp_card_le_macaulayPow_card_of_forall_sub_single_mem
+module
+public import Mathlib
+public import Definitions.Def_Nat_MacaulayPow
+public import P2M.Util
+public import P2M.Sol.S_Finsupp_card_le_macaulayPow_card_of_forall_sub_single_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

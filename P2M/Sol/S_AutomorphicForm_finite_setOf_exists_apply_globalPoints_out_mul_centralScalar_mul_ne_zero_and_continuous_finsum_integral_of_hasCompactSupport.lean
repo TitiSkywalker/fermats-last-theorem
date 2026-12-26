@@ -1,8 +1,12 @@
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_finite_setOf_exists_apply_globalPoints_out_mul_centralScalar_mul_ne_zero_and_continuous_finsum_integral_of_hasCompactSupport
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -46,7 +50,7 @@ theorem tinv_mul_scalar (g : GL (Fin 2) R) (z : Rˣ) :
 theorem tinv_map {S : Type*} [CommRing S] (φ : R →+* S) (γ : GL (Fin 2) R) :
     tinv (Matrix.GeneralLinearGroup.map φ γ) = fun i => φ (tinv γ i) := by
   funext i
-  simp only [tinv, ← map_inv, map_mul]
+  simp only [tinv, map_mul]
   rfl
 
 theorem conj_apply_eq (γ : GL (Fin 2) R) (X : Matrix (Fin 2) (Fin 2) R) (i l : Fin 2) :
@@ -116,7 +120,7 @@ theorem isClosedEmbedding_scalar [TopologicalSpace R] [IsTopologicalRing R] [T2S
       R → Matrix (Fin 2) (Fin 2) R) := by
     refine Function.LeftInverse.isClosedEmbedding (f := fun M : Matrix (Fin 2) (Fin 2) R => M 0 0) ?_ ?_ ?_
     · intro r
-      simp [Matrix.scalar_apply]
+      simp
     · exact continuous_id.matrix_elem 0 0
     · change Continuous fun r : R => Matrix.scalar (Fin 2) r
       simp only [Matrix.scalar_apply]

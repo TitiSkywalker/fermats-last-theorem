@@ -1,6 +1,12 @@
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
-import P2M.Sol.S_CuspForm_IsNormalizedEigenform_qCoeff_eq_of_coprime_of_forall_prime_not_dvd
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_IsNormalizedEigenform_qCoeff_eq_of_coprime_of_forall_prime_not_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem CuspForm.IsNormalizedEigenform.qCoeff_eq_of_coprime_of_forall_prime_not_dvd
     {M R R' : ℕ}

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_GenusNumerics
-import Theorems.Thm_ModularCurve_Gamma0_index
-import Theorems.Thm_ZMod_natCard_isAddCyclic_addSubgroup_prod_map_eq_nuTwo
-import Theorems.Thm_ZMod_natCard_isAddCyclic_addSubgroup_prod_map_eq_nuThree
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Theorems.Thm_ModularCurve_Gamma0_index
+public import Theorems.Thm_ZMod_natCard_isAddCyclic_addSubgroup_prod_map_eq_nuTwo
+public import Theorems.Thm_ZMod_natCard_isAddCyclic_addSubgroup_prod_map_eq_nuThree
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_three_mul_card_orbitRelQuotient_zpowers_S_mul_T_gamma0_eq
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.ProjectiveLine.map_mk ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single
@@ -96,7 +101,7 @@ abbrev V : Type := ZMod N × ZMod N
 abbrev red (g : SL(2, ℤ)) : SL(2, ZMod N) := Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod N)) g
 
 theorem red_apply (g : SL(2, ℤ)) (i j : Fin 2) : red N g i j = ((g i j : ℤ) : ZMod N) := by
-  simp [Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply]
+  simp [Matrix.SpecialLinearGroup.map_apply_coe, Matrix.map_apply]
 
 def col (g : SL(2, ℤ)) : V N := (red N g 0 0, red N g 1 0)
 
@@ -107,9 +112,9 @@ theorem col_mul (g h : SL(2, ℤ)) :
   have hm : red N (g * h) = red N g * red N h := map_mul _ g h
   unfold col
   have e00 : red N (g * h) 0 0 = red N g 0 0 * red N h 0 0 + red N g 0 1 * red N h 1 0 := by
-    rw [hm, Matrix.SpecialLinearGroup.coe_mul]; simp [Matrix.mul_apply, Fin.sum_univ_two]
+    rw [hm, Matrix.SpecialLinearGroup.coe_mul]; simp [Matrix.mul_apply]
   have e10 : red N (g * h) 1 0 = red N g 1 0 * red N h 0 0 + red N g 1 1 * red N h 1 0 := by
-    rw [hm, Matrix.SpecialLinearGroup.coe_mul]; simp [Matrix.mul_apply, Fin.sum_univ_two]
+    rw [hm, Matrix.SpecialLinearGroup.coe_mul]; simp [Matrix.mul_apply]
   refine Prod.ext ?_ ?_
   · show red N (g * h) 0 0 = red N h 0 0 * red N g 0 0 + red N h 1 0 * red N g 0 1
     rw [e00]; ring
@@ -137,7 +142,7 @@ theorem addOrderOf_col (g : SL(2, ℤ)) : addOrderOf (col N g) = N := by
     have h1 : (d : ZMod N) * red N g 0 0 = 0 := by
       have := congrArg Prod.fst h; simpa [col, nsmul_eq_mul] using this
     have h2 : (d : ZMod N) * red N g 1 0 = 0 := by
-      have := congrArg Prod.snd h; simpa [col, nsmul_eq_mul] using this
+      have := congrArg Prod.snd h; simpa [col] using this
     have hd : (d : ZMod N) = 0 := by
       have : (d : ZMod N) = (d : ZMod N) * (x * red N g 0 0 + y * red N g 1 0) := by rw [hxy, mul_one]
       rw [this]; linear_combination x * h1 + y * h2
@@ -214,7 +219,7 @@ theorem exists_lineOf_eq (L : AddSubgroup (V N)) (hcyc : IsAddCyclic L) (hcard :
     apply le_antisymm
     · intro w hw
       obtain ⟨k, hk⟩ := hv ⟨w, hw⟩
-      exact AddSubgroup.mem_zmultiples_iff.mpr ⟨k, by simpa using congrArg Subtype.val hk⟩
+      exact AddSubgroup.mem_zmultiples_iff.mpr ⟨k, congrArg Subtype.val hk⟩
     · rw [AddSubgroup.zmultiples_le]; exact hvL
   have hord : addOrderOf v = N := by rw [← Nat.card_zmultiples, ← hL, hcard]
 
@@ -229,7 +234,7 @@ theorem exists_lineOf_eq (L : AddSubgroup (V N)) (hcyc : IsAddCyclic L) (hcard :
     obtain ⟨a₁, ha₁⟩ := hpa
     obtain ⟨c₁, hc₁⟩ := hpc
     obtain ⟨M, hM⟩ : (p : ℕ) ∣ N := by exact_mod_cast hpN
-    have hM0 : M ≠ 0 := by rintro rfl; exact NeZero.ne N (by simpa using hM)
+    have hM0 : M ≠ 0 := by rintro rfl; exact NeZero.ne N (hM)
     have hsmul : M • ((a, c) : V N) = 0 := by
       have hMN : (M : ZMod N) * (p : ZMod N) = 0 := by
         rw [← Nat.cast_mul, mul_comm, ← hM]; exact ZMod.natCast_self N
@@ -258,8 +263,8 @@ theorem exists_lineOf_eq (L : AddSubgroup (V N)) (hcyc : IsAddCyclic L) (hcard :
   congr 1
   unfold col
   ext
-  · rw [red_apply]; simpa using hα
-  · rw [red_apply]; simpa using hγ
+  · rw [red_apply]; exact hα
+  · rw [red_apply]; exact hγ
 
 def lineEquiv : SL(2, ℤ) ⧸ Gamma0 N ≃ {L : AddSubgroup (V N) // IsAddCyclic L ∧ Nat.card L = N} where
   toFun x := ⟨lineQ N x, by
@@ -290,7 +295,7 @@ theorem col_ST_mul (g : SL(2, ℤ)) : col N (ModularGroup.S * ModularGroup.T * g
   ext
   · show red N (ModularGroup.S * ModularGroup.T * g) 0 0 = -red N g 1 0
     rw [hm, Matrix.SpecialLinearGroup.coe_mul]
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hS, hST]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, hST]
   · show red N (ModularGroup.S * ModularGroup.T * g) 1 0 = red N g 0 0 + red N g 1 0
     rw [hm, Matrix.SpecialLinearGroup.coe_mul]
     simp [Matrix.mul_apply, Fin.sum_univ_two, hS, hST]
@@ -448,7 +453,7 @@ theorem natCard_fixedBy_ST :
     ext <;> simp [τST] <;> try ring
   · intro p hp hpN
     obtain ⟨M, hM⟩ := hpN
-    have hMpos : 0 < M := Nat.pos_of_ne_zero (by rintro rfl; exact NeZero.ne N (by simpa using hM))
+    have hMpos : 0 < M := Nat.pos_of_ne_zero (by rintro rfl; exact NeZero.ne N (hM))
     refine ⟨((M : ZMod N), 0), addOrderOf_test N hM hMpos, fun k hk => ?_⟩
     have := congrArg Prod.snd hk
     simp [τST] at this

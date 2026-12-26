@@ -1,9 +1,13 @@
-import Theorems.Thm_WeierstrassCurve_Affine_Point_mem_valuationSubring_of_nsmul_eq_zero
-import Theorems.Thm_FreyPackage_freyCurve_discriminant
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_mem_valuationSubring_of_nsmul_eq_zero
+public import Theorems.Thm_FreyPackage_freyCurve_discriminant
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyPackage_frey_wild_inertia_at_two_trivial
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -232,14 +236,14 @@ lemma v_addX_double [DecidableEq K] (hW : Integral A W) (h2 : A.valuation (2 : K
                 A.valuation (2 : K) * A.valuation x ^ 3 := by
               simp only [pow_succ, pow_zero, one_mul, mul_comm, mul_left_comm]
             rw [this, show (A.valuation x ^ 2) ^ 2 = A.valuation x * A.valuation x ^ 3 by
-              simp only [pow_succ, pow_zero, one_mul, mul_comm, mul_left_comm]]
+              simp only [pow_succ, pow_zero, one_mul, mul_left_comm]]
             exact mul_lt_mul_right_pos (lt_trans h2 hx) (pow_pos hX0 3)
           · rw [max_eq_left hc]
             have : A.valuation (2 : K) * A.valuation x * (A.valuation (2 : K) * A.valuation y) ^ 2 =
                 A.valuation (2 : K) ^ 3 * (A.valuation x * A.valuation y ^ 2) := by
               simp only [pow_succ, pow_zero, one_mul, mul_comm, mul_left_comm]
             rw [this, hY2, show A.valuation x * A.valuation x ^ 3 = (A.valuation x ^ 2) ^ 2 by
-              simp only [pow_succ, pow_zero, one_mul, mul_comm, mul_left_comm]]
+              simp only [pow_succ, pow_zero, one_mul, mul_left_comm]]
             calc A.valuation (2 : K) ^ 3 * (A.valuation x ^ 2) ^ 2
                 < 1 * (A.valuation x ^ 2) ^ 2 :=
                   mul_lt_mul_right_pos (pow_lt_one₀ zero_le' h2 (by norm_num))
@@ -505,7 +509,7 @@ lemma sixteen_dvd (P : FreyPackage) : (16 : ℤ) ∣ P.a ^ P.p * P.b ^ P.p := by
   have hb : (2 : ℤ) ∣ P.b := (ZMod.intCast_zmod_eq_zero_iff_dvd P.b 2).1 P.hb2
   have h4p : 4 ≤ P.p := le_trans (by norm_num) P.hp5
   have : (16 : ℤ) ∣ P.b ^ P.p :=
-    dvd_trans (by simpa using pow_dvd_pow (2 : ℤ) h4p) (pow_dvd_pow_of_dvd hb P.p)
+    dvd_trans (pow_dvd_pow (2 : ℤ) h4p) (pow_dvd_pow_of_dvd hb P.p)
   exact dvd_mul_of_dvd_right this _
 
 end Frey

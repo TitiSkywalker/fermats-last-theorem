@@ -1,18 +1,20 @@
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_QAdicPlace
-import Definitions.Def_ModularCurve_QAdicPlaceMod
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_exists_algEquiv_atkinLehner_fullC_of_prime_of_not_dvd
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_eq_placeInfty_of_ord_X_neg
-import Theorems.Thm_ModularCurve_ord_qInftyPlaceBar
-import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndex_mul_inertiaDeg_le_finrank
-import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_ModularPolynomialData_separable_map_ratFunc_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Definitions.Def_ModularCurve_QAdicPlaceMod
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_exists_algEquiv_atkinLehner_fullC_of_prime_of_not_dvd
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_eq_placeInfty_of_ord_X_neg
+public import Theorems.Thm_ModularCurve_ord_qInftyPlaceBar
+public import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndex_mul_inertiaDeg_le_finrank
+public import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_separable_map_ratFunc_of_natCast_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algEquiv_smul_qInftyPlaceBar_eq_of_ord_jqModC_neg
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut
@@ -246,7 +248,7 @@ private theorem congrRingEquiv_injective {F F' : Type*} [Field F] [Field F'] [Al
     simp only [Place.congrRingEquiv_toValuationSubring] at this
     ext x
     have := SetLike.ext_iff.mp this (e x)
-    simpa [ValuationSubring.mem_comap] using this
+    simpa using this
   exact Place.ext hVS
 
 omit [NeZero N] in
@@ -256,7 +258,7 @@ private theorem transcendental_jFullC :
     Transcendental K (⟨jqModC K, jqModC_mem_full K N⟩ : modularFunctionFieldFullC K N) :=
   fun halg => transcendental_jqModC K (by
     have := halg.algHom (modularFunctionFieldFullC K N).val
-    simpa using this)
+    exact this)
 
 omit [NeZero N] in
 set_option synthInstance.maxHeartbeats 1600000 in
@@ -278,7 +280,7 @@ private theorem isSep_gen (hNK : (N : K) ≠ 0) (d : ℕ) [NeZero d] (hd : d ∣
       = (Polynomial.aeval (R := K) gKJ).toRingHom.comp
           (Polynomial.mapRingHom (Int.castRingHom K)) := by
     refine RingHom.ext fun p => ?_
-    simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, RingHom.coe_comp, Function.comp_apply,
+    simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_comp, Function.comp_apply,
       Polynomial.coe_mapRingHom]
     exact (Polynomial.aeval_map_algebraMap K gKJ p).symm
 
@@ -423,7 +425,7 @@ private theorem classify (hsq : Squarefree N) (hNK : (N : K) ≠ 0)
     rw [ord_qInftyPlaceBar K h]; exact order_Jd K N d hd
   have hordInfJ : wInf.ord jF = -1 := by
     have := hordInf 1 inferInstance (one_dvd N)
-    simpa [hjF, Subtype.ext_iff, qExpand_one_apply] using this
+    simpa [hjF, qExpand_one_apply] using this
 
   set v₀ := wInf.restrict (KJ K N) with hv0
   have hv0gen : v₀.ord (IntermediateField.AdjoinSimple.gen K jF) = -1 := by

@@ -1,18 +1,21 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_hom_lift_nsmul_pow
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_existsUnique_comp_eq_of_forall_ker_of_flat_of_surjective
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_hom_isFormalCompletionAlong_of_isFormalModuleVia
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isFinite_flat_surjective_of_mapPt_mapPt_eq_nsmulPt
-import Theorems.Thm_MvFormalGroup_nilEval_X_of_mem
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import Theorems.Thm_MvFormalGroup_nilEval_nthSeries_eq_iterate_nilMul
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_eq_of_forall_comp_eq_of_isNilpotent_ker_of_isNoetherianRing
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_Hom_eq_of_comp_act_pow_eq_of_hasKernelOfDegree
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isNilpotent_isInfinitesimal_of_nsmulPt_pow_eq_one_of_one_mem
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_hasHeight_four_of_isFormalModuleVia_of_one_mem
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_hom_lift_nsmul_pow
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_existsUnique_comp_eq_of_forall_ker_of_flat_of_surjective
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_hom_isFormalCompletionAlong_of_isFormalModuleVia
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isFinite_flat_surjective_of_mapPt_mapPt_eq_nsmulPt
+public import Theorems.Thm_MvFormalGroup_nilEval_nthSeries_eq_iterate_nilMul
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_eq_of_forall_comp_eq_of_isNilpotent_ker_of_isNoetherianRing
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_Hom_eq_of_comp_act_pow_eq_of_hasKernelOfDegree
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isNilpotent_isInfinitesimal_of_nsmulPt_pow_eq_one_of_one_mem
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_hasHeight_four_of_isFormalModuleVia_of_one_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_hom_lift_of_isFormalModuleVia_of_one_mem
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup instTopologicallyFGOfFiniteType GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra
 attribute [-instance] TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal'
@@ -227,7 +230,7 @@ theorem nilEval_zero_tuple {σ : Type} [Fintype σ] [DecidableEq σ] {B' : Type}
     MvFormalGroup.nilEval ν φ (0 : σ → B') = 0 := by
   have h := (MvFormalGroup.nilEval_subst_of_mem (⊥ : Ideal B') ν (by simp) (0 : σ → B') (fun _ => by simp)
     (fun _ : Fin 1 => φ) (fun _ => hφ) 0).1 0
-  simpa using h
+  exact h
 
 theorem nilMul_mem {g : ℕ} (F : MvFormalGroup g B) {B' : Type} [CommRing B'] [Algebra B B']
     (J : Ideal B') (ν : ℕ) (hJ : J ^ (ν + 1) = ⊥) (u v : Fin g → B') (hu : ∀ i, u i ∈ J) (hv : ∀ i, v i ∈ J)
@@ -443,7 +446,7 @@ theorem solution
           have hP' : E.L.nsmul t (q ^ (n * μ₀)) (pushPt (E.act x) hax P) = E.L.one t := by
             rw [← HLAux.mapPt_nsmul (E := E) (E' := E) (E.act x) hax (fun t P Q => E.act_hom x t P Q), ← pN_pt t P, hP]
             have := HLAux.mapPt_nsmul (E := E) (E' := E) (E.act x) hax (fun t P Q => E.act_hom x t P Q) t 0 (E.L.one t)
-            simpa using this
+            exact this
           have := hkill t (pushPt (E.act x) hax P) hP'
           apply Subtype.ext
           have h3 := congrArg Subtype.val this

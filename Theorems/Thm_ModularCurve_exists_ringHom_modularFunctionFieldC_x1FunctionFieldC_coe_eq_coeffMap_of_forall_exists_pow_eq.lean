@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_ringHom_modularFunctionFieldC_x1FunctionFieldC_coe_eq_coeffMap_of_forall_exists_pow_eq
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
+public import P2M.Sol.S_ModularCurve_exists_ringHom_modularFunctionFieldC_x1FunctionFieldC_coe_eq_coeffMap_of_forall_exists_pow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

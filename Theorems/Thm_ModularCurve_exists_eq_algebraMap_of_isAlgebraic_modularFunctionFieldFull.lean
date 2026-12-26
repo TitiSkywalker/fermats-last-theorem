@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_X0
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_eq_algebraMap_of_isAlgebraic_modularFunctionFieldFull
+module
+public import Definitions.Def_ModularCurve_X0
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_eq_algebraMap_of_isAlgebraic_modularFunctionFieldFull
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve
 

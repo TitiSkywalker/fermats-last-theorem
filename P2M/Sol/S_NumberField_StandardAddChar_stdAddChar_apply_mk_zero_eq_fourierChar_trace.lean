@@ -1,7 +1,11 @@
-import Definitions.Def_NumberField_AdelicTraceFin
-import Mathlib.Analysis.Fourier.FourierTransform
-import Theorems.Thm_NumberField_StandardAddChar_AdelicTraceData_psiK_apply_mk_zero_eq_fourierChar_trace
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Theorems.Thm_NumberField_StandardAddChar_AdelicTraceData_psiK_apply_mk_zero_eq_fourierChar_trace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_StandardAddChar_stdAddChar_apply_mk_zero_eq_fourierChar_trace
 
 open NumberField NumberField.StandardAddChar IsDedekindDomain

@@ -1,8 +1,12 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import Mathlib.RingTheory.LocalProperties.Submodule
-import Mathlib.RingTheory.Localization.Away.Basic
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverOf
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverOf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_OrderedAffineCoverOf_ker_d_succ_le_range_d_of_isAffineOpen
 
 set_option maxHeartbeats 6400000
@@ -54,7 +58,7 @@ theorem altImg_altFace {i : ℕ} (s : K.Idx (i + 1))
       = (altImg K s).erase (s.1 j) := by
   ext x
   simp only [altImg, Scheme.OrderedAffineCoverOf.face, Finset.mem_image, Finset.mem_univ,
-    true_and, Finset.mem_erase, Function.comp_apply]
+    true_and, Finset.mem_erase]
   constructor
   · rintro ⟨k, rfl⟩
     exact ⟨s.2.injective.ne (Fin.succAbove_ne j k), Fin.succAbove j k, rfl⟩
@@ -360,8 +364,7 @@ theorem wholeSpace_exact (i : ℕ) :
   have key := htpy_rel π K i₀ hi₀ i
   have : z = K.d π i (htpy π K i₀ hi₀ i z) := by
     have := LinearMap.congr_fun key z
-    simp only [LinearMap.add_apply, LinearMap.comp_apply, LinearMap.id_apply,
-      LinearMap.mem_ker.mp hz, map_zero, add_zero] at this
+    simp only [LinearMap.add_apply, LinearMap.comp_apply, LinearMap.mem_ker.mp hz, map_zero, add_zero] at this
     exact this.symm
   exact ⟨_, this.symm⟩
 
@@ -469,8 +472,7 @@ theorem resBasic_apply (hW : IsAffineOpen W) (f : Γ(V, W)) (q : ℕ)
     resBasic π K hW f q x σ
       = (V.presheaf.map (homOfLE
           (altOpen_restrictBasic_le π K hW f σ)).op).hom (x σ) := by
-  simp only [resBasic, LinearMap.pi_apply, LinearMap.comp_apply,
-    Scheme.OrderedAffineCoverOf.res_apply]
+  simp only [resBasic, LinearMap.pi_apply, Scheme.OrderedAffineCoverOf.res_apply]
   rfl
 
 theorem altd_resBasic (hW : IsAffineOpen W) (f : Γ(V, W)) (q : ℕ)

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_hopfKer_baseChange_toSubmodule_eq_range_baseChange
-import Theorems.Thm_HopfAlgebra_faithfullyFlat_hopfKer_of_surjective_of_isPrincipalIdealRing_of_moduleFinite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_hopfKer_baseChange_toSubmodule_eq_range_baseChange
+public import Theorems.Thm_HopfAlgebra_faithfullyFlat_hopfKer_of_surjective_of_isPrincipalIdealRing_of_moduleFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_faithfullyFlat_quotient_span_orbitIdempotent_baseChange_of_finitePartIdempotent
 
 set_option autoImplicit false
@@ -366,7 +371,7 @@ theorem faithfullyFlat_hopfKer_baseChange_field
       intro x
       induction x using TensorProduct.induction_on with
       | zero => simp
-      | tmul k h => simp [qcK]; rfl
+      | tmul k h => simp; rfl
       | add x y hx hy => simp only [map_add, hx, hy]
     intro y
     obtain ⟨x, hx⟩ := LinearMap.lTensor_surjective K hqc y
@@ -403,7 +408,7 @@ theorem exists_ringHom_comp_algebraMap_eq
       (nonZeroDivisors.ne_zero y.2)
   refine ⟨IsLocalization.lift (M := nonZeroDivisors R) (S := K) hunit, ?_⟩
   ext r
-  simp [IsLocalization.lift_eq]
+  simp
 
 end HopfAlgebra.S5
 p2m_reactivate "P2MW.S_HopfAlgebra_faithfullyFlat_quotient_span_orbitIdempotent_baseChange_of_finitePartIdempotent.HopfAlgebra P2MW.S_HopfAlgebra_faithfullyFlat_quotient_span_orbitIdempotent_baseChange_of_finitePartIdempotent.HopfAlgebra.S5"

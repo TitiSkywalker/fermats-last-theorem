@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ local notation "bL" => Spec.map (CommRingCat.ofHom (algebraMap R L))
 theorem range_specMap_eq (hinj : Function.Injective (algebraMap R L)) :
     Set.range (bL).base = {(⟨⊥, Ideal.bot_prime⟩ : PrimeSpectrum R)} := by
   ext p
-  simp only [Set.mem_range, Set.mem_singleton_iff]
+  simp only [Set.mem_singleton_iff]
   constructor
   · rintro ⟨q, rfl⟩
     rw [Spec.map_base]

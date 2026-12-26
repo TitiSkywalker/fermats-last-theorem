@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_DirichletCharacter_exists_pow_two_pow_eq_one_and_isPrimitive_and_odd_sum
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_DirichletCharacter_exists_pow_two_pow_eq_one_and_isPrimitive_and_odd_sum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

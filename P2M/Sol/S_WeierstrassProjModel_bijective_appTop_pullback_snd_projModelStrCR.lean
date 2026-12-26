@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_projModel_isPullback_baseChange_ring
-import Theorems.Thm_WeierstrassProjModel_projModelCR_sections_twoChart
-import Theorems.Thm_WeierstrassProjModel_exists_fromZeroRingHom_eq_of_awayMap_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_projModel_isPullback_baseChange_ring
+public import Theorems.Thm_WeierstrassProjModel_projModelCR_sections_twoChart
+public import Theorems.Thm_WeierstrassProjModel_exists_fromZeroRingHom_eq_of_awayMap_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_bijective_appTop_pullback_snd_projModelStrCR
 
 set_option autoImplicit false
@@ -78,5 +83,5 @@ theorem solution
       (pullback.snd (projModelStrCR V) (Spec.map (CommRingCat.ofHom (algebraMap R S)))).appTop := by
   obtain ⟨α, hP⟩ := WeierstrassProjModel.projModel_isPullback_baseChange_ring V S
   rw [← hP.isoPullback_inv_snd, Scheme.Hom.comp_appTop]
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp]
+  simp only [RingHom.coe_comp]
   exact (bijective_appTop_of_iso hP.isoPullback.symm).comp (bijective_appTop_projModelStrCR _)

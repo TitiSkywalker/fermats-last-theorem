@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HeckeModule_IharaRungDatum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeModule_IharaRungDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaTower_RungDatum_exists_restrict
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem solution {𝒪 : Type} [CommRing 𝒪]
     have : (e (iα m) : Mₐ) = R.i m := by
       simp only [iα, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
         LinearMap.codRestrict_apply]
-    simpa [e, LinearEquiv.ofInjective_apply] using this
+    simpa [e] using this
   let jα : M₁ →ₗ[𝒪] M₀ := R.j.comp ι
   refine ⟨iα, jα, hiα, fun m' => rfl, fun m' m => ?_, fun m => ?_⟩
   · show P₀.B (R.j (ι m')) m = P₁.B m' (iα m)

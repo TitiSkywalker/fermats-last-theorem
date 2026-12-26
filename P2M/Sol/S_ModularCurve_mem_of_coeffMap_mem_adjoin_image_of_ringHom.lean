@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mem_of_coeffMap_mem_adjoin_image_of_ringHom
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem coeffMap_injective' {K L : Type*} [Field K] [Field L] (ι : K →+* L) :
   intro x y h
   ext n
   have := congrArg (fun z => HahnSeries.coeff z n) h
-  simpa [coeffMap_coeff] using ι.injective this
+  simpa using ι.injective this
 
 theorem coeff_finset_sum {M : Type*} (s : Finset M) (f : M → LaurentSeries L) (n : ℤ) :
     (∑ i ∈ s, f i).coeff n = ∑ i ∈ s, (f i).coeff n := by
@@ -137,8 +143,7 @@ theorem main (F : IntermediateField K (LaurentSeries K)) (x : LaurentSeries K)
       simp only [hsmul]
       simpa [mul_comm] using hN
     have hk := congrArg (fun l : L => b.repr l k) hN'
-    simp only [map_sum, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.coe_smul,
-      Pi.smul_apply, smul_eq_mul] at hk
+    simp only [map_sum, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at hk
 
     simp only [Gk, Fk, Finset.mul_sum, coeff_finset_sumK]
     have e1 : ∀ j, (x * ((b.repr (d j)) k • g j)).coeff N = (x * g j).coeff N * (b.repr (d j)) k := by
@@ -182,7 +187,7 @@ theorem main (F : IntermediateField K (LaurentSeries K)) (x : LaurentSeries K)
           refine Finset.sum_congr rfl fun j _ => ?_
 
           ext N
-          simp [coeffMap_coeff, HahnSeries.coeff_smul, hsmul]
+          simp [HahnSeries.coeff_smul, hsmul]
       _ = 0 := by simp [hall]
   obtain ⟨k, hk⟩ := hex
   have hxeq : x = Fk k / Gk k := by rw [← hxG k, mul_div_cancel_right₀ _ hk]

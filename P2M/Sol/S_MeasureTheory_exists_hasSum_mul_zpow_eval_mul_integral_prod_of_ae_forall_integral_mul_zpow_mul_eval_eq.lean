@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_hasSum_setIntegral_preimage_mul_zpow_of_integrable_mul_zpow
-import Theorems.Thm_MeasureTheory_sum_coeff_mul_setIntegral_preimage_eq_of_forall_integral_mul_zpow_mul_eval_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_hasSum_setIntegral_preimage_mul_zpow_of_integrable_mul_zpow
+public import Theorems.Thm_MeasureTheory_sum_coeff_mul_setIntegral_preimage_eq_of_forall_integral_mul_zpow_mul_eval_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_hasSum_mul_zpow_eval_mul_integral_prod_of_ae_forall_integral_mul_zpow_mul_eval_eq
 
 set_option autoImplicit false
@@ -83,7 +88,7 @@ theorem integrable_indicator_shell (m : Measure X) (μ : Measure T)
   refine h1.congr (Filter.Eventually.of_forall fun p => ?_)
   show (E ⁻¹' {ℓ}).indicator (fun p => G p * (r : ℂ) ^ E p) p * (r : ℂ) ^ (-ℓ) = (E ⁻¹' {ℓ}).indicator G p
   by_cases hp : p ∈ E ⁻¹' {ℓ}
-  · have hl : E p = ℓ := by simpa using hp
+  · have hl : E p = ℓ := hp
     rw [Set.indicator_of_mem hp, Set.indicator_of_mem hp, hl, mul_assoc, ← zpow_add₀
       (by exact_mod_cast hr.ne' : (r : ℂ) ≠ 0), add_neg_cancel, zpow_zero, mul_one]
   · rw [Set.indicator_of_notMem hp, Set.indicator_of_notMem hp, zero_mul]
@@ -155,7 +160,7 @@ noncomputable def lcoeff (P : Polynomial ℂ) (n : ℤ) (j : ℤ) : ℂ :=
 
 theorem lcoeff_smul_add (C : ℂ) (P : Polynomial ℂ) (n k j : ℤ) :
     lcoeff (C • P) (n + k) j = C * lcoeff P n (j - k) := by
-  simp only [lcoeff, Polynomial.coeff_smul, smul_eq_mul]
+  simp only [lcoeff, Polynomial.coeff_smul]
   by_cases h : n + k ≤ j
   · rw [if_pos h, if_pos (by omega)]
     congr 2
@@ -224,7 +229,7 @@ theorem solution
     rw [hc₂, hc₁, lcoeff_smul_add]
   have hee' : ∀ j : ℤ, e' j = C * e (j - k) := by
     intro j
-    simp only [he, he']
+    simp only [he]
     rw [← integral_const_mul]
     refine integral_congr_ae ?_
     filter_upwards [hae] with x hx

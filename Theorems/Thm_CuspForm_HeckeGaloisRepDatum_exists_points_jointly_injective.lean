@@ -1,6 +1,11 @@
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import P2M.Util
-import P2M.Sol.S_CuspForm_HeckeGaloisRepDatum_exists_points_jointly_injective
+module
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import P2M.Sol.S_CuspForm_HeckeGaloisRepDatum_exists_points_jointly_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 
 variable {N : ℕ} [NeZero N] {S : Finset ℕ}

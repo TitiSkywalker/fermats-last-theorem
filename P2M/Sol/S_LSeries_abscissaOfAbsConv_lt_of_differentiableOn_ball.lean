@@ -1,41 +1,21 @@
-import Mathlib.NumberTheory.DirichletCharacter.Bounds
-import Mathlib.NumberTheory.DirichletCharacter.Basic
-import Mathlib.NumberTheory.MulChar.Basic
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.NumberTheory.LSeries.SumCoeff
-import Mathlib.NumberTheory.LSeries.DirichletContinuation
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.NumberTheory.LSeries.Nonvanishing
-import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.NumberTheory.LSeries.Positivity
-import Mathlib.NumberTheory.LSeries.Deriv
-import Mathlib.Analysis.Complex.TaylorSeries
-import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Calculus.Deriv.ZPow
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.Calculus.DSlope
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.NumberTheory.Harmonic.ZetaAsymp
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Data.Nat.Totient
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.NumberTheory.LegendreSymbol.ZModChar
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Topology.DiscreteSubset
-import Mathlib.Analysis.Complex.BorelCaratheodory
-import Mathlib.Analysis.Complex.HasPrimitives
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Analysis.Calculus.LogDeriv
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.NumberTheory.LSeries.Dirichlet
-import Mathlib.NumberTheory.LSeries.Linearity
-import P2M.Util
+module
+public import Mathlib.NumberTheory.DirichletCharacter.Bounds
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.NumberTheory.LSeries.SumCoeff
+public import Mathlib.NumberTheory.LSeries.DirichletContinuation
+public import Mathlib.NumberTheory.LSeries.Nonvanishing
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.HasPrimitives
+public import Mathlib.NumberTheory.LSeries.Linearity
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LSeries_abscissaOfAbsConv_lt_of_differentiableOn_ball
 
 set_option autoImplicit false
@@ -147,7 +127,7 @@ lemma mellinSummatory_eq_integral (f : ℕ → ℂ) (s : ℂ) :
   conv_rhs => rw [← hI, ← setIntegral_indicator measurableSet_Ioi]
   refine setIntegral_congr_fun measurableSet_Ioi fun t _ ↦ ?_
   by_cases ht : t ∈ Ioi (1:ℝ)
-  · simp only [ht, Set.indicator_of_mem, smul_eq_mul, neg_add']
+  · simp only [ht, Set.indicator_of_mem, neg_add']
     ring
   · simp only [ht, Set.indicator_of_notMem, not_false_eq_true, smul_zero]
 
@@ -260,7 +240,7 @@ theorem conj_LFunction (hχ : χ ≠ 1) (hreal : ∀ a, starRingEnd ℂ (χ a) =
 
 private theorem _root_.DirichletCharacter.im_LFunction_ofReal (hχ : χ ≠ 1) (hreal : ∀ a, starRingEnd ℂ (χ a) = χ a) {σ : ℝ}
     (hσ : 0 < σ) : (LFunction χ σ).im = 0 := by
-  have := conj_LFunction χ hχ hreal (s := σ) (by simpa using hσ)
+  have := conj_LFunction χ hχ hreal (s := σ) (hσ)
   rw [Complex.conj_ofReal] at this
   exact Complex.conj_eq_iff_im.mp this
 
@@ -573,7 +553,7 @@ theorem abscissaOfAbsConv_lt_of_differentiableOn_ball' (ha : 0 ≤ a) {x : ℝ}
     convert he using 1
     all_goals first | rfl | skip
     · ext m
-      simp only [T, hn, ↓reduceIte, mul_pow]
+      simp only [T, hn, ↓reduceIte]
       ring
     · rw [show NormedSpace.exp (δ * Real.log n) = Real.exp (δ * Real.log n) from
           (congrFun Real.exp_eq_exp_ℝ _).symm, mul_comm δ, ← Real.rpow_def_of_pos hnpos, hx₂,
@@ -587,8 +567,8 @@ theorem abscissaOfAbsConv_lt_of_differentiableOn_ball' (ha : 0 ≤ a) {x : ℝ}
     · exact mul_nonneg (ha_re n) (Real.rpow_nonneg (Nat.cast_nonneg n) _)
   have hgT : ∀ n, HasSum (fun m ↦ T n m) (g n) := fun n ↦ by
     rcases eq_or_ne n 0 with rfl | hn
-    · simp only [g, T, ↓reduceIte]; exact hasSum_zero
-    · simp only [g, hn, ↓reduceIte]; exact hexp n hn
+    · simp only [g, ↓reduceIte]; exact hasSum_zero
+    · simp only [g, hn]; exact hexp n hn
 
   have hbound : ∀ N, ∑ n ∈ range N, g n ≤ (f x₂).re := by
     intro N
@@ -612,7 +592,7 @@ theorem abscissaOfAbsConv_lt_of_differentiableOn_ball' (ha : 0 ≤ a) {x : ℝ}
     split_ifs with hn
     · rfl
     · obtain ⟨hre, him⟩ := Complex.le_def.mp (ha n)
-      have : a n = ((a n).re : ℂ) := Complex.ext (by simp) (by simpa using him.symm)
+      have : a n = ((a n).re : ℂ) := Complex.ext (by simp) (him.symm)
       rw [this, norm_real, Real.norm_eq_abs, abs_of_nonneg (ha_re n), ofReal_re,
         Real.rpow_neg (Nat.cast_nonneg n), div_eq_mul_inv]
   exact hL.abscissaOfAbsConv_le.trans_lt (by simpa using hx₂x)

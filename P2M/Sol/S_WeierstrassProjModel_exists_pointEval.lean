@@ -1,12 +1,17 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_exists_pointEval
 
 set_option Elab.async false
+set_option Elab.async true
 
 section MEGA_prelude_evalF_lean
 
@@ -42,7 +47,7 @@ theorem eq_smul_pointAtInfinity [NoZeroDivisors R]
   funext i
   fin_cases i <;>
     simp [hx, hPz, Pi.smul_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.tail_cons]
+      Matrix.tail_cons]
 
 end PointDictionary
 

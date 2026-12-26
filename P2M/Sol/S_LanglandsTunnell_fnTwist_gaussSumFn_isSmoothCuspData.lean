@@ -1,15 +1,17 @@
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_AutomorphicForm_GaussTwist
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Definitions.Def_AutomorphicForm_GaussTwist
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_fnTwist_gaussSumFn_isSmoothCuspData
 
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "NumberField AutomorphicForm P2MW.S_LanglandsTunnell_fnTwist_gaussSumFn_isSmoothCuspData.AutomorphicForm"
 
@@ -53,8 +55,7 @@ private theorem isCuspidalFn_fnTwist (η : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
     rw [chiDet_unipotent_mul]
   unfold constantTerm
   calc ∫ q, constantTermIntegrand unipotentGL2 (fnTwist F η φ) g q ∂ν
-      = ∫ q, chiDet (𝓞 F) F η g * constantTermIntegrand unipotentGL2 φ g q ∂ν := by
-        exact integral_congr_ae (Filter.Eventually.of_forall hpt)
+      = ∫ q, chiDet (𝓞 F) F η g * constantTermIntegrand unipotentGL2 φ g q ∂ν := integral_congr_ae (Filter.Eventually.of_forall hpt)
     _ = chiDet (𝓞 F) F η g * ∫ q, constantTermIntegrand unipotentGL2 φ g q ∂ν :=
         integral_const_mul _ _
     _ = 0 := by rw [show (∫ q, constantTermIntegrand unipotentGL2 φ g q ∂ν) = 0 from hφ g, mul_zero]

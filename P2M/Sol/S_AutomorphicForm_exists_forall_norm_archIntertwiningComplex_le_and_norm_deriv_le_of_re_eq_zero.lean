@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_norm_archIntertwiningComplex_le_and_norm_deriv_le_of_re_eq_zero
 
 set_option autoImplicit false
@@ -228,7 +234,7 @@ theorem main (a m M : ℕ) (hm : 2 * a ≤ m) (hM : m = 2 * a → M = 0) :
             mul_le_mul_of_nonneg_left ((norm_add_le _ _).trans (add_le_add h1 h2)) hK0
         _ = K₀ * 2 ^ a * ((6 + 2 * M) + (2 + M) * (4 * a)) := by ring
         _ ≤ K₀ * 2 ^ a * ((2 + M) * (4 * a + 4)) :=
-            mul_le_mul_of_nonneg_left (by nlinarith) (mul_nonneg hK0 (by positivity))
+            mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg hK0 (by positivity))
         _ = K₀ * 2 ^ a * (2 + M) * (4 * a + 4) := by ring
 
 end Ws31.AxisC

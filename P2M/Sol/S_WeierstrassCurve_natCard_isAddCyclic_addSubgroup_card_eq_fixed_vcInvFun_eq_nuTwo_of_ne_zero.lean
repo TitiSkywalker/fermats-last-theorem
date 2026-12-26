@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_ModularCurve_GenusNumerics
-import Theorems.Thm_AddCommGroup_natCard_isAddCyclic_addSubgroup_map_eq_of_sq_eq_neg_one_eq_nuTwo
-import Theorems.Thm_WeierstrassCurve_variableChange_mk_smul_eq_self_of_sq_eq_neg_one
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Theorems.Thm_AddCommGroup_natCard_isAddCyclic_addSubgroup_map_eq_of_sq_eq_neg_one_eq_nuTwo
+public import Theorems.Thm_WeierstrassCurve_variableChange_mk_smul_eq_self_of_sq_eq_neg_one
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+public import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+public import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_natCard_isAddCyclic_addSubgroup_card_eq_fixed_vcInvFun_eq_nuTwo_of_ne_zero
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -183,8 +187,7 @@ theorem natDegree_Phi_add_X_mul_PsiSq_le (W : WeierstrassCurve L) (m : ℕ) (hm 
 abbrev EA (A : L) : WeierstrassCurve L := ⟨0, 0, 0, A, 0⟩
 
 theorem EA_Δ (A : L) : (EA A).Δ = -64 * A ^ 3 := by
-  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈]; ring
+  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]; ring
 
 theorem isElliptic_EA (A : L) (hA : A ≠ 0) (h2 : (2 : L) ≠ 0) : (EA A).IsElliptic := by
   refine ⟨?_⟩
@@ -404,7 +407,7 @@ theorem exists_addOrderOf_eq_and_ne_nsmul [IsAlgClosed L] (A : L) (hA : A ≠ 0)
       have hpos : 0 < a * a + 1 := by nlinarith
       have hle := Int.le_of_dvd hpos hdvd
       have hqm' : ((m : ℤ)) ^ 2 + 1 < q := by exact_mod_cast hqm
-      rcases ha with rfl | rfl <;> nlinarith
+      rcases ha with rfl | rfl <;> linarith
     have hroot : ∀ (x y : L) (h : (EA A).toAffine.Nonsingular x y), (p : ℤ) • Point.some x y h = 0 → F.IsRoot x := by
       intro x y h hpT
       obtain ⟨hΨ, hxp⟩ := hxm p hp (by omega) x y h hpT
@@ -456,7 +459,7 @@ theorem exists_addOrderOf_eq_and_ne_nsmul [IsAlgClosed L] (A : L) (hA : A ≠ 0)
     have h4 : 4 * m ^ 2 ≤ (p - 1) ^ 2 := by nlinarith
     have hp1 : 1 ≤ p := hp.one_lt.le
     zify [hp1, Nat.one_le_iff_ne_zero.mpr (show p ^ 2 ≠ 0 by positivity)] at hfinal h4 hmle
-    nlinarith
+    linarith
 
 end P2MKcA.FC1728
 p2m_reactivate "P2MW.S_WeierstrassCurve_natCard_isAddCyclic_addSubgroup_card_eq_fixed_vcInvFun_eq_nuTwo_of_ne_zero.P2MKcA P2MW.S_WeierstrassCurve_natCard_isAddCyclic_addSubgroup_card_eq_fixed_vcInvFun_eq_nuTwo_of_ne_zero.P2MKcA.FC1728"

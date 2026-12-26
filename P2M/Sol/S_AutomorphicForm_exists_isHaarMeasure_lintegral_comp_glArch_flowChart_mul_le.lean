@@ -1,15 +1,15 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_isHaarMeasure_lintegral_eq_setLIntegral_inv_abs_norm_mixedSpace
-import Theorems.Thm_AutomorphicForm_continuous_archFlowAt_and_continuous_archFlowAtComplex
-import Theorems.Thm_MeasureTheory_exists_isOpen_injOn_forall_mul_lintegral_comp_le_lintegral_image_of_det_fderiv_ne_zero
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_isHaarMeasure_lintegral_eq_setLIntegral_inv_abs_norm_mixedSpace
+public import Theorems.Thm_AutomorphicForm_continuous_archFlowAt_and_continuous_archFlowAtComplex
+public import Theorems.Thm_MeasureTheory_exists_isOpen_injOn_forall_mul_lintegral_comp_le_lintegral_image_of_det_fderiv_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isHaarMeasure_lintegral_comp_glArch_flowChart_mul_le
 
 set_option autoImplicit false
@@ -43,7 +43,7 @@ def key : Letter K → Key K
 
 theorem key_injective : Function.Injective (key (K := K)) := by
   rintro (⟨w, hw, d⟩ | ⟨w, hw, d⟩) (⟨w', hw', d'⟩ | ⟨w', hw', d'⟩) h <;>
-    simp only [key, Sum.inl.injEq, Sum.inr.injEq, Prod.mk.injEq, Subtype.mk.injEq, reduceCtorEq] at h
+    simp only [key, Sum.inl.injEq, Sum.inr.injEq, Subtype.mk.injEq, reduceCtorEq] at h
   · obtain ⟨rfl, rfl⟩ := h; rfl
   · obtain ⟨rfl, rfl⟩ := h; rfl
 
@@ -94,7 +94,7 @@ def tangentMap (L₀ : List (Letter K)) : ((Fin L₀.length → ℝ) × mixedSpa
 
 theorem tangentMap_apply (L₀ : List (Letter K)) (v : (Fin L₀.length → ℝ) × mixedSpace K) :
     tangentMap K L₀ v = (∑ j : Fin L₀.length, v.1 j • Xhat (L₀.get j)) + central K v.2 := by
-  simp [tangentMap, LinearMap.sum_apply, LinearMap.smulRight_apply]
+  simp [tangentMap, LinearMap.sum_apply]
 
 def evR (p q : Fin 2) (w : {w : InfinitePlace K // w.IsReal}) : E K →ₗ[ℝ] ℝ :=
   (LinearMap.proj (R := ℝ) (φ := fun _ : {w : InfinitePlace K // w.IsReal} => ℝ) w).comp
@@ -325,7 +325,7 @@ theorem tangentMap_single (L₀ : List (Letter K)) (j : Fin L₀.length) :
   rw [tangentMap_apply, map_zero, add_zero]
   rw [Finset.sum_eq_single j]
   · simp
-  · intro j' _ hj'; simp [Pi.single_apply, hj']
+  · intro j' _ hj'; simp [hj']
   · intro h; exact absurd (Finset.mem_univ _) h
 
 theorem tangentMap_inr (L₀ : List (Letter K)) (x : mixedSpace K) :
@@ -343,7 +343,7 @@ theorem eq_tangentMap_of (L₀ : List (Letter K))
     have hp : ((x • (Pi.single j (1 : ℝ) : Fin L₀.length → ℝ)), (0 : mixedSpace K)) =
         x • ((Pi.single j (1 : ℝ) : Fin L₀.length → ℝ), (0 : mixedSpace K)) := by
       rw [Prod.smul_mk, smul_zero]
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.inl_apply, hs, hp, map_smul, h1,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.inl_apply, hs, map_smul, h1,
       tangentMap_single]
   · simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.inr_apply, h2, tangentMap_inr]
 
@@ -762,9 +762,9 @@ theorem smoothM_mul {𝔽 : Type} [RCLike 𝔽] {M N : X → GL (Fin 2) 𝔽} (h
 theorem smoothM_list_prod {𝔽 : Type} [RCLike 𝔽] {ι : Type} (l : List ι) (G : ι → X → GL (Fin 2) 𝔽)
     (h : ∀ i ∈ l, SmoothM (G i)) : SmoothM fun x => (l.map fun i => G i x).prod := by
   induction l with
-  | nil => simpa using (smoothM_one (X := X) (𝔽 := 𝔽))
+  | nil => exact (smoothM_one (X := X) (𝔽 := 𝔽))
   | cons i l ih =>
-    simp only [List.map_cons, List.prod_cons]
+    simp only [List.map_cons]
     exact smoothM_mul (h i List.mem_cons_self) (ih fun i' hi' => h i' (List.mem_cons_of_mem _ hi'))
 
 theorem smoothM_ofFn_prod {𝔽 : Type} [RCLike 𝔽] {n : ℕ} (G : Fin n → X → GL (Fin 2) 𝔽) (h : ∀ j, SmoothM (G j)) :
@@ -778,7 +778,7 @@ theorem smoothM_archFlowMatrix (dir : ArchDir) (c : X → ℝ) (hc : ContDiff �
     SmoothM fun x => archFlowMatrix dir (c x) := by
   intro p q
   cases dir <;> fin_cases p <;> fin_cases q <;>
-    simp only [archFlowMatrix, splitTorusGL2_coe, unipotentGL2_coe, lowerUnipotentGL2_coe,
+    simp only [splitTorusGL2_coe, unipotentGL2_coe, lowerUnipotentGL2_coe,
       Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one] <;>
     first
@@ -793,7 +793,7 @@ theorem smoothM_archFlowMatrixComplex (dir : ArchDirComplex) (c : X → ℝ) (hc
   have hcC : ContDiff ℝ (⊤ : ℕ∞) fun x => ((c x : ℝ) : ℂ) := Complex.ofRealCLM.contDiff.comp hc
   have hcI : ContDiff ℝ (⊤ : ℕ∞) fun x => ((c x : ℝ) : ℂ) * Complex.I := hcC.mul contDiff_const
   cases dir <;> fin_cases p <;> fin_cases q <;>
-    simp only [archFlowMatrixComplex, splitTorusGL2Complex, unipotentGL2_coe, lowerUnipotentGL2_coe,
+    simp only [splitTorusGL2Complex, unipotentGL2_coe, lowerUnipotentGL2_coe,
       Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one] <;>
     first
@@ -898,7 +898,7 @@ theorem ψ_zero_smul (x : mixedSpace K) (s : ℝ) :
 
 theorem hasDerivAt_archFlowMatrixComplex_apply (d : ArchDirComplex) (i j : Fin 2) :
     HasDerivAt (fun t : ℝ => (archFlowMatrixComplex d t : Matrix (Fin 2) (Fin 2) ℂ) i j) (H2Basis.XC d i j) 0 := by
-  have h1 : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 0 := by simpa using (hasDerivAt_id ((0 : ℝ) : ℂ)).comp_ofReal
+  have h1 : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 0 := (hasDerivAt_id ((0 : ℝ) : ℂ)).comp_ofReal
   have h2 : HasDerivAt (fun t : ℝ => (t : ℂ) * Complex.I) Complex.I 0 := by simpa using h1.mul_const Complex.I
   have h3 : HasDerivAt (fun t : ℝ => Complex.exp (t : ℂ)) 1 0 := by simpa using h1.cexp
   have h4 : HasDerivAt (fun t : ℝ => Complex.exp (-(t : ℂ))) (-1) 0 := by simpa using h1.neg.cexp
@@ -906,7 +906,7 @@ theorem hasDerivAt_archFlowMatrixComplex_apply (d : ArchDirComplex) (i j : Fin 2
   have h6 : HasDerivAt (fun t : ℝ => Complex.exp (-((t : ℂ) * Complex.I))) (-Complex.I) 0 := by simpa using h2.neg.cexp
   cases d <;> fin_cases i <;> fin_cases j <;>
     simp only [archFlowMatrixComplex, splitTorusGL2Complex, unipotentGL2_coe, lowerUnipotentGL2_coe, H2Basis.XC,
-      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one] <;>
     first
       | exact hasDerivAt_const _ _
@@ -925,7 +925,7 @@ theorem hasDerivAt_scalC_apply (c : ℂ) (p q : Fin 2) :
     HasDerivAt (fun s : ℝ => (scalC ((s : ℂ) * c) : Matrix (Fin 2) (Fin 2) ℂ) p q) (if p = q then c else 0) 0 := by
   simp only [scalC_apply]
   split_ifs
-  · have h1 : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 0 := by simpa using (hasDerivAt_id ((0 : ℝ) : ℂ)).comp_ofReal
+  · have h1 : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 0 := (hasDerivAt_id ((0 : ℝ) : ℂ)).comp_ofReal
     simpa using (h1.mul_const c).cexp
   · exact hasDerivAt_const _ _
 
@@ -950,13 +950,13 @@ theorem hasDerivAt_F_single (j : Fin L₀.length) :
         exact hasDerivAt_const _ _
     · rw [hasDerivAt_pi]
       intro w
-      simp only [piC_flow, Sum.elim_inl, Units.val_one, Pi.zero_apply]
+      simp only [piC_flow, Sum.elim_inl, Units.val_one]
       exact hasDerivAt_const _ _
   · rw [H2Basis.Xhat_inr]
     refine HasDerivAt.prodMk ?_ ?_
     · rw [hasDerivAt_pi]
       intro w
-      simp only [piR_flow, Sum.elim_inr, Units.val_one, Pi.zero_apply]
+      simp only [piR_flow, Sum.elim_inr, Pi.zero_apply]
       exact hasDerivAt_const _ _
     · rw [hasDerivAt_pi]
       intro w
@@ -989,11 +989,11 @@ theorem hasDerivAt_F_central (x : mixedSpace K) :
   refine HasDerivAt.prodMk ?_ ?_
   · rw [hasDerivAt_pi]
     intro w
-    simp only [piR_scal, Pi.smul_apply, smul_eq_mul]
+    simp only [piR_scal, smul_eq_mul]
     exact hasDerivAt_scalR_apply (x.1 w) p q
   · rw [hasDerivAt_pi]
     intro w
-    simp only [piC_scal, Pi.smul_apply, Complex.real_smul]
+    simp only [piC_scal, Pi.smul_apply]
     exact hasDerivAt_scalC_apply (x.2 w) p q
 
 theorem hasDerivAt_F_smul (u : (Fin L₀.length → ℝ) × mixedSpace K) :

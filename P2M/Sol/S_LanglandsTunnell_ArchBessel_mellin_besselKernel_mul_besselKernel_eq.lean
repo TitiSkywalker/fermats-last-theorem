@@ -1,9 +1,13 @@
-import Definitions.Def_LanglandsTunnell_ArchBessel
-import Theorems.Thm_Complex_integrableOn_and_integral_Ioi_cpow_mul_one_add_cpow_neg_eq_Gamma_mul_Gamma_div
-import Theorems.Thm_Complex_integrable_and_integral_prod_Ioi_exp_neg_add_mul_cpow_mul_cpow_mul_add_cpow_neg
-import Theorems.Thm_LanglandsTunnell_ArchBessel_besselKernel_eq_cpow_mul_integral_exp_neg_sub_sq_div
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchBessel
+public import Theorems.Thm_Complex_integrableOn_and_integral_Ioi_cpow_mul_one_add_cpow_neg_eq_Gamma_mul_Gamma_div
+public import Theorems.Thm_Complex_integrable_and_integral_prod_Ioi_exp_neg_add_mul_cpow_mul_cpow_mul_add_cpow_neg
+public import Theorems.Thm_LanglandsTunnell_ArchBessel_besselKernel_eq_cpow_mul_integral_exp_neg_sub_sq_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_ArchBessel_mellin_besselKernel_mul_besselKernel_eq
 
 set_option autoImplicit false
@@ -155,7 +159,7 @@ theorem H_eq (μ ν s : ℂ) {x τ σ : ℝ} (hx : 0 < x) (hτ : 0 < τ) (hσ : 
 theorem norm_amp (μ ν : ℂ) {τ σ : ℝ} (hτ : 0 < τ) (hσ : 0 < σ) :
     ‖amp μ ν (τ, σ)‖ = (2 : ℝ) ^ (μ + ν).re * (Real.exp (-(τ + σ)) * τ ^ (μ.re - 1) * σ ^ (ν.re - 1)) := by
   simp only [amp, norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos hτ, Complex.norm_cpow_eq_rpow_re_of_pos hσ,
-    Complex.norm_exp, Complex.neg_re, Complex.ofReal_re, Complex.sub_re, Complex.one_re]
+    Complex.norm_exp, Complex.ofReal_re, Complex.sub_re, Complex.one_re]
   congr 1
   rw [show (2 : ℂ) = ((2 : ℝ) : ℂ) by norm_num, Complex.norm_cpow_eq_rpow_re_of_pos two_pos]
 
@@ -289,7 +293,7 @@ theorem solution (μ ν s : ℂ) (hs : |μ.re| + |ν.re| < s.re) :
           ((x : ℂ) ^ (2 * ((s - μ - ν) / 2) - 1) * Complex.exp (-(((crate p : ℝ) : ℂ) * (x : ℂ) ^ 2))) from rfl,
         integral_const_mul, integral_cpow_mul_exp_neg_mul_sq (by rw [← hγd]; exact hγ) hc]
       rw [show p = (p.1, p.2) from rfl]
-      simp only [amp, crate, ← hγd]
+      simp only [amp, crate]
 
       have ec : ((1 : ℂ) / (((p.1 + p.2) / (4 * (p.1 * p.2)) : ℝ) : ℂ)) ^ γ =
           (4 : ℂ) ^ γ * ((p.1 : ℂ) ^ γ * (p.2 : ℂ) ^ γ * (((p.1 + p.2 : ℝ)) : ℂ) ^ (-γ)) := by

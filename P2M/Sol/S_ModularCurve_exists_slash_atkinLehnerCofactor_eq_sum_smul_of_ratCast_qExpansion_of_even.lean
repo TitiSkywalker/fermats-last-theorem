@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_slash_of_mem_Gamma0
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_atkinLehnerSlash_of_even
-import Theorems.Thm_ModularCurve_exists_slash_fricke_eq_sum_smul_of_ratCast_qExpansion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_slash_of_mem_Gamma0
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_atkinLehnerSlash_of_even
+public import Theorems.Thm_ModularCurve_exists_slash_fricke_eq_sum_smul_of_ratCast_qExpansion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_slash_atkinLehnerCofactor_eq_sum_smul_of_ratCast_qExpansion_of_even
 attribute [-instance] CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime
 attribute [-simp] CohCarrier.Gen.dia.sizeOf_spec CohCarrier.Gen.U.injEq CohCarrier.Gen.T.sizeOf_spec CohCarrier.Gen.U.sizeOf_spec CohCarrier.Gen.T.injEq CohCarrier.Gen.dia.injEq CohCarrier.HeckeData.mk.sizeOf_spec CohCarrier.HeckeData.opAlgHom_X CohCarrier.HeckeData.toMLₒ_apply CohCarrier.HeckeData.mk.injEq CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
@@ -73,7 +78,7 @@ theorem mul_mapGL_eq (Q p x y z w : ℤ) (hrel : Q * x * w - p * y * z = 1) (δ 
   rw [e00, e01, hA]
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, conjMat, Matrix.of_apply,
-      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
       Fin.isValue, Fin.zero_eta, Fin.mk_one, h10] <;> push_cast
   · linear_combination (-(Q : ℝ) * c * p * y - Q * x * (((δ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℤ) : ℝ)) * hrelR
   · linear_combination (-(Q : ℝ) * x * (((δ : Matrix (Fin 2) (Fin 2) ℤ) 0 1 : ℤ) : ℝ) -
@@ -97,7 +102,7 @@ theorem conjSL_mem (p : ℕ) [Fact p.Prime] (hpM : p ∣ M)
 
   have h0' : conjSL (Q : ℤ) (p : ℤ) x y z w hrel δ c h10 ∈ Gamma0 M := by
     rw [Gamma0_mem, coe_conjSL]
-    simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one]
     have hM : ((Q : ℤ) * (p : ℤ) : ZMod M) = 0 := by
       have : ((Q : ℤ) * (p : ℤ) : ℤ) = (M : ℤ) := by exact_mod_cast hQp
@@ -124,7 +129,7 @@ theorem conjSL_mem (p : ℕ) [Fact p.Prime] (hpM : p ∣ M)
         (p : ℤ) ^ 2 * y * z * (δ : Matrix (Fin 2) (Fin 2) ℤ) 0 1 * c +
         (p : ℤ) * x * z * (δ : Matrix (Fin 2) (Fin 2) ℤ) 0 1 * (δ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 -
         (p : ℤ) * w * y * c * (δ : Matrix (Fin 2) (Fin 2) ℤ) 1 1, ?_⟩
-      simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_fin_one]
       linear_combination (-(p : ℤ) * y * z) * hdet + hrel
     obtain ⟨U, hU⟩ := hkey
@@ -165,7 +170,7 @@ theorem le_conj_alGL (p : ℕ) [Fact p.Prime] (hpM : p ∣ M)
   refine ⟨conjSL (Q : ℤ) (p : ℤ) x y z w hrel δ c h10, conjSL_mem p hpM hHp x y z w hrel δ hδ c h10, ?_⟩
   have hmul := mul_mapGL_eq (Q : ℤ) (p : ℤ) x y z w hrel δ c h10 A hA'
   rw [Matrix.SpecialLinearGroup.mapGL] at hmul ⊢
-  simp only [MonoidHom.coe_comp, Function.comp_apply] at hmul ⊢
+  simp only [MonoidHom.coe_comp] at hmul ⊢
   rw [eq_mul_inv_iff_mul_eq]
   exact hmul.symm
 
@@ -210,7 +215,7 @@ theorem conjSL_mem' (p : ℕ) [Fact p.Prime] (hpM : p ∣ M)
 
   have h0' : conjSL (p : ℤ) (Q : ℤ) x y z w hrel δ c h10 ∈ Gamma0 M := by
     rw [Gamma0_mem, coe_conjSL]
-    simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one]
     have hM : ((p : ℤ) * (Q : ℤ) : ZMod M) = 0 := by
       have : ((p : ℤ) * (Q : ℤ) : ℤ) = (M : ℤ) := by rw [mul_comm]; exact_mod_cast hQp
@@ -232,7 +237,7 @@ theorem conjSL_mem' (p : ℕ) [Fact p.Prime] (hpM : p ∣ M)
 
     refine ⟨-( -y * z * (δ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 - w * y * (p : ℤ) * c +
       (p : ℤ) * x * z * (δ : Matrix (Fin 2) (Fin 2) ℤ) 0 1 + y * z * (δ : Matrix (Fin 2) (Fin 2) ℤ) 1 1), ?_⟩
-    simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one]
     linear_combination (-(δ : Matrix (Fin 2) (Fin 2) ℤ) 1 1) * hrel
   have hprod : ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) (u' * u⁻¹) = 1 := by
@@ -269,7 +274,7 @@ theorem le_conj_alGL' (p : ℕ) [Fact p.Prime] (hpM : p ∣ M)
   refine ⟨conjSL (p : ℤ) (Q : ℤ) x y z w hrel δ c h10, conjSL_mem' p hpM hHp x y z w hrel δ hδ c h10, ?_⟩
   have hmul := mul_mapGL_eq (p : ℤ) (Q : ℤ) x y z w hrel δ c h10 A hA'
   rw [Matrix.SpecialLinearGroup.mapGL] at hmul ⊢
-  simp only [MonoidHom.coe_comp, Function.comp_apply] at hmul ⊢
+  simp only [MonoidHom.coe_comp] at hmul ⊢
   rw [eq_mul_inv_iff_mul_eq]
   exact hmul.symm
 
@@ -331,7 +336,7 @@ theorem scalarGL_smul (a : ℝ) (ha : a ≠ 0) (τ : ℍ) : scalarGL a ha • τ
   have hdet : 0 < ((scalarGL a ha).det : ℝ) := by rw [det_scalarGL]; exact mul_self_pos.mpr ha
   apply UpperHalfPlane.ext
   rw [coe_smul_of_det_pos hdet]
-  simp only [num, denom, val_scalarGL, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  simp only [num, denom, val_scalarGL, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_fin_one, Complex.ofReal_zero, zero_mul, add_zero, zero_add]
   rw [mul_div_assoc, mul_div_cancel₀ _ (by exact_mod_cast ha)]
 
@@ -343,7 +348,7 @@ theorem slash_scalarGL (k : ℤ) (a : ℝ) (ha : a ≠ 0) (φ : ℍ → ℂ) :
   have hσ : σ (scalarGL a ha) = ContinuousAlgEquiv.refl ℝ ℂ := by
     rw [σ, if_pos hdet]
   rw [hσ, ContinuousAlgEquiv.refl_apply, det_scalarGL]
-  simp only [denom, val_scalarGL, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  simp only [denom, val_scalarGL, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_fin_one, Complex.ofReal_zero, zero_mul, zero_add]
   ring
 
@@ -360,7 +365,7 @@ theorem val_frickeGL [NeZero M] :
 theorem det_frickeGL_pos [NeZero M] : 0 < ((frickeGL M).det : ℝ) := by
   rw [Matrix.GeneralLinearGroup.val_det_apply, val_frickeGL, Matrix.det_fin_two_of]
   have : (0 : ℝ) < M := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne M)
-  nlinarith
+  linarith
 
 theorem gamma1_inf_le_GammaH [NeZero M] (p : ℕ) [Fact p.Prime] (hpM : p ∣ M)
     (hHp : ∀ u : (ZMod M)ˣ, ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) u = 1 → u ∈ H) :
@@ -427,8 +432,7 @@ theorem val_gammaPrime_mul_gammaOne_mul_heckeDiag (p Q : ℕ) (hp : p ≠ 0) (hM
   rw [e1, e2, hMR]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.isValue, Fin.zero_eta, Fin.mk_one] <;>
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.isValue, Fin.zero_eta, Fin.mk_one] <;>
     push_cast
   · linear_combination (-(p : ℝ) * y) * hrelR
   · linear_combination (x : ℝ) * hrelR
@@ -449,8 +453,7 @@ theorem eq_scalar_mul_mul_fricke (p Q : ℕ) (hp : p ≠ 0) (hM : Q * p = M) (x 
     val_frickeGL, hW, hMR]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.isValue, Fin.zero_eta, Fin.mk_one] <;>
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.isValue, Fin.zero_eta, Fin.mk_one] <;>
     push_cast <;> field_simp <;> ring
 
 end Factor
@@ -551,7 +554,7 @@ theorem mainC2a
     funext τ
     rw [ModularForm.slash_heckeDiagMatrix_apply k hp0, Pi.smul_apply, hΦ, Pi.smul_apply, smul_eq_mul, smul_eq_mul,
       hF₃coe, hF₂coe, hF₁coe]
-    simp only [ModularForm.SL_smul_slash, Pi.smul_apply, smul_eq_mul]
+    simp only [ModularForm.SL_smul_slash, smul_eq_mul]
     symm
     calc ↑p ^ (k - 1) / (↑D₀ * ↑D₁ * ↑D₂) *
           (↑D₂ * (↑D₁ * (↑D₀ * ((⇑f ∣[k] γ') ∣[k] γ₁) (ModularForm.heckeDiagMatrix p • τ))))

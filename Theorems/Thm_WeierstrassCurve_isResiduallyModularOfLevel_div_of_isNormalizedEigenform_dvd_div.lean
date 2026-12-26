@@ -1,6 +1,12 @@
-import Definitions.Def_FLTPrelim_ModularRep
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_isResiduallyModularOfLevel_div_of_isNormalizedEigenform_dvd_div
+module
+public import Definitions.Def_FLTPrelim_ModularRep
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_isResiduallyModularOfLevel_div_of_isNormalizedEigenform_dvd_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
 set_option autoImplicit false

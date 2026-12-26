@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Deformations_TaylorWilesLocal
-import Definitions.Def_TaylorWiles_Primes
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Deformations_TaylorWilesLocal
+public import Definitions.Def_TaylorWiles_Primes
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TaylorWiles_finrank_inf_traceZero_of_hasDistinctRationalEigenvalues
 
 open Module TaylorWiles
@@ -52,10 +58,10 @@ lemma eq_zero_of_kills_two {N : M₂ k} {v w : Fin 2 → k}
 
   have he0 : (w 1 : k) • v + (-(v 1)) • w = D • ![1, 0] := by
     funext i
-    fin_cases i <;> simp [hDdef] <;> ring
+    fin_cases i <;> simp <;> ring
   have he1 : (-(w 0) : k) • v + (v 0) • w = D • ![0, 1] := by
     funext i
-    fin_cases i <;> simp [hDdef] <;> ring
+    fin_cases i <;> simp <;> ring
 
   have h0 : D • N.mulVec ![1, 0] = 0 := by
     rw [← Matrix.mulVec_smul, ← he0]; exact hkill _ _
@@ -118,7 +124,7 @@ lemma linearIndependent_one_self {M : M₂ k}
   have happ : ∀ i j : Fin 2, s * (1 : M₂ k) i j + t * M i j = 0 := by
     intro i j
     have h := congrFun (congrFun hst i) j
-    simpa [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul] using h
+    simpa [Matrix.add_apply, smul_eq_mul] using h
   have h01 := happ 0 1
   have h10 := happ 1 0
   have h00 := happ 0 0
@@ -215,7 +221,7 @@ lemma traceless_part_mem (M : M₂ k) :
       smul_zero, smul_zero, sub_self]
   · rw [mem_traceZero_iff, Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_smul,
       Matrix.trace_one]
-    simp only [smul_eq_mul, Fintype.card_fin, Nat.cast_ofNat]
+    simp only [Fintype.card_fin, Nat.cast_ofNat]
     ring
 
 lemma traceless_part_ne_zero (h2 : (2 : k) ≠ 0)
@@ -226,7 +232,7 @@ lemma traceless_part_ne_zero (h2 : (2 : k) ≠ 0)
   have happ : ∀ i j : Fin 2, M.trace * (1 : M₂ k) i j - 2 * M i j = 0 := by
     intro i j
     have h := congrFun (congrFun hcontra i) j
-    simpa [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul] using h
+    simpa [Matrix.sub_apply, smul_eq_mul] using h
   have h01 := happ 0 1
   have h10 := happ 1 0
   have h00 := happ 0 0
@@ -293,5 +299,4 @@ end Ws14Port
 
 theorem solution {k : Type u} [Field k] (h2 : (2 : k) ≠ 0)
     {M : Matrix (Fin 2) (Fin 2) k} (hM : M.HasDistinctRationalEigenvalues) :
-    finrank k (LinearMap.ker (TaylorWiles.adAction M) ⊓ TaylorWiles.traceZero k : Submodule k (Matrix (Fin 2) (Fin 2) k)) = 1 := by
-  exact Ws14Port.TaylorWiles.finrank_inf_traceZero h2 (Ws14Port.disc_ne_zero' hM)
+    finrank k (LinearMap.ker (TaylorWiles.adAction M) ⊓ TaylorWiles.traceZero k : Submodule k (Matrix (Fin 2) (Fin 2) k)) = 1 := Ws14Port.TaylorWiles.finrank_inf_traceZero h2 (Ws14Port.disc_ne_zero' hM)

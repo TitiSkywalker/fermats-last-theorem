@@ -1,32 +1,30 @@
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Definitions.Def_LocalNewvector_CharConductor
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_exists_isNewform_descent
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_ringHom_heckeAlgebra
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-import Theorems.Thm_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_isUnramified
-import Theorems.Thm_LocalNewvector_PSCarrier_finrank_fixedSubmodule_padicK1
-import Theorems.Thm_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable
-import Theorems.Thm_LocalNewvector_exists_mem_fixedSubmodule_and_map_eq_of_map_mem_fixedSubmodule
-import Theorems.Thm_CuspForm_IsNewform_hasNewvectorConductor_adelicSpan_factorization_of_isAdelicLiftOf
-import Theorems.Thm_HeckeCharacter_exists_isFiniteOrderHeckeChar_rat_apply_uniformizerIdele_eq_apply_localUnit_eq_inv
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_isNormalizedEigenform_qCoeff_eq_mul_of_adelicLift_fnTwist_of_mem_span_of_fixed
-import Theorems.Thm_LocalNewvector_PSCarrier_fixedSubmodule_padicK1_zero_le_of_stable
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_exists_mem_span_fnTwist_fixed_padicK1_one_of_principalSeries
-import Mathlib.NumberTheory.Padics.RingHoms
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import Definitions.Def_LocalNewvector_CharConductor
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Theorems.Thm_CuspForm_exists_isNewform_descent
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_ringHom_heckeAlgebra
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
+public import Theorems.Thm_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_isUnramified
+public import Theorems.Thm_LocalNewvector_PSCarrier_finrank_fixedSubmodule_padicK1
+public import Theorems.Thm_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable
+public import Theorems.Thm_LocalNewvector_exists_mem_fixedSubmodule_and_map_eq_of_map_mem_fixedSubmodule
+public import Theorems.Thm_CuspForm_IsNewform_hasNewvectorConductor_adelicSpan_factorization_of_isAdelicLiftOf
+public import Theorems.Thm_HeckeCharacter_exists_isFiniteOrderHeckeChar_rat_apply_uniformizerIdele_eq_apply_localUnit_eq_inv
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_isNormalizedEigenform_qCoeff_eq_mul_of_adelicLift_fnTwist_of_mem_span_of_fixed
+public import Theorems.Thm_LocalNewvector_PSCarrier_fixedSubmodule_padicK1_zero_le_of_stable
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_exists_mem_span_fnTwist_fixed_padicK1_one_of_principalSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_exists_quadraticTwistToExponentOne_of_sq_dvd_of_adelicLift_principalSeries_isUnramified_ratio
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-instance] FLT.SpectralSide.instCompactSpaceMatrix
@@ -45,7 +43,7 @@ private theorem centralGL_eq_borelElem (q : ℕ) [Fact q.Prime] (z : ℚ_[q]ˣ) 
       = !![(z : ℚ_[q]), 0; 0, (z : ℚ_[q])]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.algebraMap_eq_diagonal, Matrix.diagonal]
+    simp [Matrix.algebraMap_eq_diagonal]
 
 private theorem halfModulus_self (q : ℕ) [Fact q.Prime] (z : ℚ_[q]ˣ) :
     LocalNewvector.halfModulus q z z = 1 := by
@@ -315,8 +313,7 @@ private theorem isOpen_padicK1 (p : ℕ) [Fact p.Prime] (n : ℕ) :
   have hBmap : B.map (algebraMap ℤ_[p] ℚ_[p]) =
       ((g⁻¹ : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) := by
     ext i j; rfl
-  have hinj : Function.Injective (algebraMap ℤ_[p] ℚ_[p]) := fun a b hab => by
-    exact Subtype.ext (by simpa [PadicInt.algebraMap_apply] using hab)
+  have hinj : Function.Injective (algebraMap ℤ_[p] ℚ_[p]) := fun a b hab => Subtype.ext (by simpa [PadicInt.algebraMap_apply] using hab)
   have hAB : A * B = 1 := by
     apply Matrix.map_injective hinj
     change (A * B).map (algebraMap ℤ_[p] ℚ_[p]) =
@@ -650,7 +647,7 @@ private theorem L6_factor (q : ℕ) [Fact q.Prime] (μ₁ μ₂ : ℚ_[q]ˣ →*
       have h2 : ‖(2 : ℤ_[q])‖ = 1 := by
         rcases (PadicInt.norm_le_one (2 : ℤ_[q])).lt_or_eq with hlt | heq
         · exfalso
-          have hdvd : (q : ℤ) ∣ 2 := (PadicInt.norm_int_lt_one_iff_dvd (p := q) 2).mp (by simpa using hlt)
+          have hdvd : (q : ℤ) ∣ 2 := (PadicInt.norm_int_lt_one_iff_dvd (p := q) 2).mp (hlt)
           have hdvd' : q ∣ 2 := by exact_mod_cast hdvd
           rcases (Nat.prime_two.eq_one_or_self_of_dvd q hdvd') with h | h
           · exact hqp.one_lt.ne' h
@@ -781,7 +778,7 @@ private theorem L7_signChar {m : ℕ} (χ₀ : (ZMod m)ˣ →* ℂˣ) (hsq : ∀
       · exact absurd h1 hc
       · simp only [MonoidHom.coe_mk, OneHom.coe_mk]
         rw [if_neg hc, h1]
-        simp [Units.val_neg]
+        simp
 
 private theorem R1_phiPrime
     {M M' : ℕ} [NeZero M] [NeZero M'] (hM'M : M' ∣ M)
@@ -817,12 +814,12 @@ private theorem R1_phiPrime
     | mem z hz =>
       rcases hz with ⟨ℓ, hℓ, hℓM', hℓS', rfl⟩ | ⟨q', hq'M', hq', hq'S', rfl⟩
       ·
-        simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe] at hℓS'
+        simp only [Finset.coe_union, Set.mem_union] at hℓS'
         push Not at hℓS'
         have hℓM : ¬ ℓ ∣ M := fun hd =>
           hℓS'.2 (Nat.mem_primeFactors.mpr ⟨hℓ, hd, NeZero.ne M⟩)
         have hℓSm : ℓ ∉ (↑(S ∪ M.primeFactors) : Set ℕ) := by
-          simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe]
+          simp only [Finset.coe_union, Set.mem_union]
           push Not
           exact hℓS'
         have hchT : (⟨CuspForm.heckeTLin 2 hℓ hℓM', hx⟩ :
@@ -837,7 +834,7 @@ private theorem R1_phiPrime
       ·
         exfalso
         apply hq'S'
-        simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe]
+        simp only [Finset.coe_union, Set.mem_union]
         exact Or.inr (Nat.mem_primeFactors.mpr ⟨hq', hq'M'.trans hM'M, NeZero.ne M⟩)
     | algebraMap r =>
       have heq : (⟨algebraMap ℤ _ r, hx⟩ :

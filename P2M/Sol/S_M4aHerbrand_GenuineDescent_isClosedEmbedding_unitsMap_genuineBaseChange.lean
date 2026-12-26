@@ -1,5 +1,11 @@
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import P2M.Util
+module
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_GenuineDescent_isClosedEmbedding_unitsMap_genuineBaseChange
 
 set_option autoImplicit false
@@ -44,5 +50,4 @@ theorem solution
     (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] :
     Topology.IsClosedEmbedding
       (Units.map (M4aHerbrand.GenuineDescent.genuineBaseChange K L).β.toMonoidHom :
-        (AdeleRing (𝓞 K) K)ˣ → (AdeleRing (𝓞 L) L)ˣ) := by
-  exact (K42IE.isClosedEmbedding_genuineβ K L).units_map
+        (AdeleRing (𝓞 K) K)ˣ → (AdeleRing (𝓞 L) L)ˣ) := (K42IE.isClosedEmbedding_genuineβ K L).units_map

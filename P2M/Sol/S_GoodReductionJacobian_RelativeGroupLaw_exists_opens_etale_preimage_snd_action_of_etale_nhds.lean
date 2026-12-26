@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_etale_preimage_snd_action_of_etale_nhds
 
 set_option autoImplicit false
@@ -419,11 +425,11 @@ theorem main [IsAlgClosed k] (f : G ⟶ Spec (CommRingCat.of k)) [LocallyOfFinit
     have hζ : ζ ≫ tP f i j' = 𝟙 _ := pointOfClosedPoint_comp _ _ _
     have hm : (ζ ≫ pullback.fst _ _) ≫ i ≫ f = 𝟙 _ := by
       rw [Category.assoc, pullback.condition, ← Category.assoc]; exact hζ
-    let mPt : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) (i ≫ f) := ⟨ζ ≫ pullback.fst _ _, by simpa using hm⟩
+    let mPt : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) (i ≫ f) := ⟨ζ ≫ pullback.fst _ _, hm⟩
     let nPt := LN.inv (𝟙 _) mPt
-    have hn : nPt.1 ≫ i ≫ f = 𝟙 _ := by simpa using nPt.2
-    have h1 : LN.mul (𝟙 _) ⟨nPt.1, by simpa using hn⟩ mPt = LN.one (𝟙 _) := by
-      rw [show (⟨nPt.1, by simpa using hn⟩ : SchemeHomOver (𝟙 _) (i ≫ f)) = nPt from Subtype.ext rfl]
+    have hn : nPt.1 ≫ i ≫ f = 𝟙 _ := nPt.2
+    have h1 : LN.mul (𝟙 _) ⟨nPt.1, hn⟩ mPt = LN.one (𝟙 _) := by
+      rw [show (⟨nPt.1, hn⟩ : SchemeHomOver (𝟙 _) (i ≫ f)) = nPt from Subtype.ext rfl]
       exact LN.inv_mul_cancel _ _
     have hT := comp_transl_eq_lift LN j' nPt.1 hn ζ hζ h1
 

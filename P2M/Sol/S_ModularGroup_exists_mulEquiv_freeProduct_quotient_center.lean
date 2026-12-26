@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
 
 set_option autoImplicit false
@@ -395,13 +401,13 @@ theorem eq_one_or_neg_one_of_toPerm_eq_one {γ : SL(2, ℤ)} (h : toPerm γ = 1)
   · right
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hb, hc, hd, h00, Matrix.SpecialLinearGroup.coe_neg, Matrix.neg_apply]
+      simp [hb, hc, hd, h00, Matrix.neg_apply]
 
 theorem mem_center_iff_eq (A : SL(2, ℤ)) : A ∈ Subgroup.center SL(2, ℤ) ↔ A = 1 ∨ A = -1 := by
   rw [Matrix.SpecialLinearGroup.mem_center_iff]
   constructor
   · rintro ⟨r, hr, hA⟩
-    have hr' : r * r = 1 := by rw [← pow_two]; simpa using hr
+    have hr' : r * r = 1 := by rw [← pow_two]; exact hr
     rcases mul_self_eq_one_iff.mp hr' with rfl | rfl
     · left
       apply Subtype.ext

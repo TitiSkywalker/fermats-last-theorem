@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_gamma1_qCoeff_eq_ite_coprime
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ abbrev transGL (t : ℝ) : GL (Fin 2) ℝ := upperRightHom t
 
 lemma val_transGL (t : ℝ) :
     ((transGL t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![1, t; 0, 1] := by
-  simp [transGL]
+  simp
 
 lemma intCast_zmod_eq_one_of_dvd {N : ℕ} {x : ℤ} (h : (N : ℤ) ∣ x - 1) :
     ((x : ℤ) : ZMod N) = 1 :=
@@ -85,7 +91,7 @@ lemma exists_cocycle_trans {N ℓ : ℕ} (hℓ : ℓ ≠ 0) (j : ℤ) {γ : SL(2
     linear_combination hdet + (j * ℓ * c₂) * he + (j ^ 2 * c₂ - j * e) * hc₂
   refine ⟨⟨_, hdetδ⟩, ?_, ?_⟩
   · rw [Gamma1_mem]
-    simp only [of_apply, cons_val', cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
+    simp only [of_apply, cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
     have hN_lc₂ : (N : ℤ) ∣ ℓ * c₂ := dvd_mul_of_dvd_right hN_c₂ _
     refine ⟨?_, ?_, ?_⟩
     · apply intCast_zmod_eq_one_of_dvd
@@ -105,7 +111,7 @@ lemma exists_cocycle_trans {N ℓ : ℕ} (hℓ : ℓ ≠ 0) (j : ℤ) {γ : SL(2
     rw [Units.val_mul, Units.val_mul, val_transGL, mapGL_coe_matrix, mapGL_coe_matrix]
     ext i j'
     fin_cases i <;> fin_cases j' <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, ← ha', ← hb', ← hc', ← hd', hcR, hdR] <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two, ← hb', ← hc', ← hd', hcR, hdR] <;>
       field_simp <;> ring
 
 def restrictLevel {A B : ℕ} (h : A ∣ B) {k : ℤ} (f : CuspForm (Gamma1 A) k) :
@@ -122,9 +128,9 @@ lemma slash_transGL_apply (f : ℍ → ℂ) (k : ℤ) (t : ℝ) (τ : ℍ) :
     (f ∣[k] transGL t) τ = f (t +ᵥ τ) := by
   have hsm : transGL t • τ = t +ᵥ τ := by
     ext
-    simp [transGL, σ, num, denom, coe_vadd, UpperHalfPlane.coe_smul, add_comm]
+    simp [σ, num, denom, coe_vadd, UpperHalfPlane.coe_smul, add_comm]
   rw [slash_apply, hsm]
-  simp [transGL, σ, denom, GeneralLinearGroup.val_det_apply]
+  simp [transGL, σ, denom]
 
 def transGLRat (q : ℚ) : GL (Fin 2) ℚ := upperRightHom q
 
@@ -132,7 +138,7 @@ lemma transGLRat_map (q : ℚ) :
     (transGLRat q).map (Rat.castHom ℝ) = transGL (q : ℝ) := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [transGLRat, transGL]
+  fin_cases i <;> fin_cases j <;> simp [transGLRat]
 
 lemma isCusp_SL2Z_ratSmul {c : OnePoint ℝ} (hc : IsCusp c 𝒮ℒ) (gQ : GL (Fin 2) ℚ) :
     IsCusp (gQ.map (Rat.castHom ℝ) • c) 𝒮ℒ := by
@@ -199,7 +205,7 @@ lemma sum_exp_two_pi_mul (ℓ : ℕ) (hℓ : ℓ ≠ 0) (n : ℕ) :
       intro h
       rw [hζ, Complex.exp_eq_one_iff] at h
       obtain ⟨m, hm⟩ := h
-      have h2 : (2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, Complex.I_ne_zero]
+      have h2 : (2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero]
       have hnm : (n : ℂ) = m * ℓ := by
         have h3 : (2 * π * I : ℂ) * (n / ℓ) = (2 * π * I) * m := by rw [hm]; ring
         have h4 := mul_left_cancel₀ h2 h3
@@ -244,7 +250,7 @@ lemma hasSum_depleteForm {N : ℕ} [NeZero N] {k : ℤ} (f : CuspForm (Gamma1 N)
     have h := hasSum_qExp f (((((j : ℤ) : ℝ) / ℓ : ℝ)) +ᵥ τ)
     rw [qParam_vadd] at h
     convert h using 2 with n <;> try rfl
-    simp only [ha, he, smul_eq_mul, mul_pow]; ring
+    simp only [ha, he, smul_eq_mul]; ring
   have hsum := (hasSum_qExp f τ).sub ((hasSum_sum htr).mul_left ((ℓ : ℂ)⁻¹))
   rw [← depleteForm_apply f hℓ τ] at hsum
   convert hsum using 2 with n <;> try rfl

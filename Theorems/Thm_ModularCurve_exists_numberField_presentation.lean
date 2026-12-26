@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_numberField_presentation
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeLocalized
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_numberField_presentation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 set_option autoImplicit false

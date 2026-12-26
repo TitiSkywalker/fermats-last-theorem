@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Definitions.Def_ModularCurve_ModularUnit
-import Theorems.Thm_ModularCurve_modularUnitSeries_mem_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_order_residue_coeffEmb_modularUnitSeries
-import Theorems.Thm_ModularCurve_finrank_adjoin_coeffEmb_modularUnitSeries_inv
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Theorems.Thm_ModularCurve_coeff_jqModC_pow_of_lt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelOneProlongationPair
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Theorems.Thm_ModularCurve_modularUnitSeries_mem_modularFunctionFieldFull
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_order_residue_coeffEmb_modularUnitSeries
+public import Theorems.Thm_ModularCurve_finrank_adjoin_coeffEmb_modularUnitSeries_inv
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_finrank_adjoin_residue_coeffEmb_modularUnitSeries_inv
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one AlgebraicCurve.TranscendenceTower.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.injEq AlgebraicCurve.TranscendenceTower.mk.injEq AlgebraicCurve.PoleDivisorPackage.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.sizeOf_spec AlgebraicCurve.PoleDivisorPackage.mk.injEq AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.coe_towerInclBar
@@ -194,7 +197,7 @@ theorem linearIndependent_pow_of_order {E : IntermediateField k (LaurentSeries k
   let G : Fin m → LaurentSeries k := fun i => ((g i : E) : LaurentSeries k) * (y : LaurentSeries k) ^ (i : ℕ)
   have hsumL : ∑ i ∈ s, G i = 0 := by
     have h := congrArg E.val hsum
-    simp only [IntermediateField.smul_def, smul_eq_mul, map_sum, map_mul, map_pow, map_zero] at h
+    simp only [smul_eq_mul, map_sum, map_mul, map_pow, map_zero] at h
     exact h
   have hG0 : ∀ j, G j = 0 ↔ g j = 0 := by
     intro j
@@ -266,7 +269,7 @@ theorem order_jqModC_eq_neg_one (K : Type*) [Field K] : (jqModC K).order = -1 :=
   have h0 : jqModC K ≠ 0 := fun h => h1 (by rw [h]; rfl)
   refine le_antisymm (order_le_of_coeff_ne_zero h1) ?_
   by_contra hlt
-  have hlt' : (jqModC K).order < -((1 : ℕ) : ℤ) := by simpa using not_le.mp hlt
+  have hlt' : (jqModC K).order < -((1 : ℕ) : ℤ) := not_le.mp hlt
   apply (coeff_order_eq_zero (x := jqModC K)).not.mpr h0
   have h := coeff_jqModC_pow_of_lt K hlt'
   rwa [pow_one] at h
@@ -310,7 +313,7 @@ theorem finiteDimensional_and_finrank_adjoin_residue_inv_le
   obtain ⟨hfin, hle⟩ :=
     AlgebraicCurve.RegularProlongation.sum_finrank_adjoin_residue_le A (ι := Unit) (fun _ => Fbar)
       (fun _ => R) (fun a b _ => Subsingleton.elim a b) x (fun _ => h) (fun _ => htr)
-  exact ⟨hfin (), by simpa using hle⟩
+  exact ⟨hfin (), hle⟩
 
 end ModularCurve.UnitDeg
 

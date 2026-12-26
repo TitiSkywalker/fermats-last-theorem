@@ -1,14 +1,19 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Theorems.Thm_CerednikDrinfeld_QM_exists_injective_range_iff_isTangentVector
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_finrank_eq_two_of_range_iff_isTangentVector
-import Theorems.Thm_CerednikDrinfeld_QM_exists_moduleEnd_apply_eq_pushPt_of_isTangentVector
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_class_bareDeformation_dualNumber_forall_isIso_iff_of_isAlgClosed_of_charP
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_finrank_eq_one_of_forall_mem_iff_forall_map_tmul_eq_of_finrank_eq_two
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullbackVia_fstHom_iso_of_bareDeformation_of_act
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullbackVia_id_of_iso_comp_eq
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Theorems.Thm_CerednikDrinfeld_QM_exists_injective_range_iff_isTangentVector
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_finrank_eq_two_of_range_iff_isTangentVector
+public import Theorems.Thm_CerednikDrinfeld_QM_exists_moduleEnd_apply_eq_pushPt_of_isTangentVector
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_class_bareDeformation_dualNumber_forall_isIso_iff_of_isAlgClosed_of_charP
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_finrank_eq_one_of_forall_mem_iff_forall_map_tmul_eq_of_finrank_eq_two
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullbackVia_fstHom_iso_of_bareDeformation_of_act
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullbackVia_id_of_iso_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullbackVia_fstHom_forall_existsUnique_smul_of_level_one_of_isAlgClosed_of_charP
 attribute [-instance] AlgebraicGeometry.SquareZero.isLocalRing' AlgebraicGeometry.SquareZero.isLocalRing AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableOSub
 attribute [-instance] DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.Scheme.OrderedOpenFamily.instFintype AlgebraicGeometry.Scheme.OrderedOpenFamily.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedOpenFamily.instLinearOrder AlgebraicGeometry.Scheme.OrderedOpenFamily.instFintypeIdx CochainCx.Bounded.abGrp CochainCx.Bounded.modR AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg
@@ -88,7 +93,7 @@ theorem solution
   have hℓq : ℓ ≠ q := by
     rintro rfl
     apply not_isUnit_zero (M₀ := k)
-    simpa [Nat.cast_mul, hℓ0] using hqq'u
+    simpa [hℓ0] using hqq'u
   have hℓq' : ℓ ≠ q' := by
     rintro rfl
     apply not_isUnit_zero (M₀ := k)
@@ -133,7 +138,7 @@ theorem solution
   have hspan : ∀ ξ ∈ T, ∃ c : k, ξ = c • ξ₀ := by
     intro ξ hξ
     obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' (⟨ξ₀, hξ₀T⟩ : ↥T) hξ₀ne).mp hT1 ⟨ξ, hξ⟩
-    exact ⟨c, by simpa [Subtype.ext_iff] using hc.symm⟩
+    exact ⟨c, by simpa using hc.symm⟩
 
   obtain ⟨D₀, hD₀sm, act₀, act₀_over, ⟨hlaw₁, hlaw₂, hlaw₃, hlaw₄⟩, hg₀, hcls₀⟩ := hsup ξ₀ hξ₀T
   obtain ⟨v, gv, hgv, e₀, he₀, hge₀, -⟩ :=

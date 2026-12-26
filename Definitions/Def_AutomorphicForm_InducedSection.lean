@@ -1,4 +1,10 @@
-import Definitions.Def_AutomorphicForm_BorelSubgroup
+module
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 

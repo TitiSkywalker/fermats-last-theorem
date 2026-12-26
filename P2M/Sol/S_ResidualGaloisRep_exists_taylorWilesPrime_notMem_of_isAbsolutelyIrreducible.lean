@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_TaylorWiles_Primes
-import Definitions.Def_TaylorWiles_CyclotomicChar
-import Definitions.Def_GaloisRep_GlobalUnramifiedAt
-import Theorems.Thm_exists_residualRep_descent
-import Theorems.Thm_ResidualGaloisRep_exists_taylorWilesPrime_notMem_of_seed
-import Theorems.Thm_TaylorWiles_exists_mem_ker_cycloChar_hasDistinctRationalEigenvalues
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
-import Theorems.Thm_GlobalGaloisRep_exists_finset_forall_isUnramifiedAt_of_isOpen_ker
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_TaylorWiles_Primes
+public import Definitions.Def_TaylorWiles_CyclotomicChar
+public import Definitions.Def_GaloisRep_GlobalUnramifiedAt
+public import Theorems.Thm_exists_residualRep_descent
+public import Theorems.Thm_ResidualGaloisRep_exists_taylorWilesPrime_notMem_of_seed
+public import Theorems.Thm_TaylorWiles_exists_mem_ker_cycloChar_hasDistinctRationalEigenvalues
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
+public import Theorems.Thm_GlobalGaloisRep_exists_finset_forall_isUnramifiedAt_of_isOpen_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_taylorWilesPrime_notMem_of_isAbsolutelyIrreducible
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 
@@ -55,7 +60,7 @@ lemma trace_det_of_charpoly_eq {k : Type} [Field k] (M : Matrix (Fin 2) (Fin 2) 
     simp [coeff_C]
   have h0 : M.charpoly.coeff 0 = α * β := by
     rw [h, hexp]
-    simp [coeff_C]
+    simp
   refine ⟨?_, ?_⟩
   · rw [Matrix.trace_eq_neg_charpoly_coeff, Fintype.card_fin]
     simp [h1]

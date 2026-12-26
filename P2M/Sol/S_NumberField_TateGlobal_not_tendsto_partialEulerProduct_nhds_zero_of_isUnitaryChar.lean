@@ -1,15 +1,19 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Mathlib
-import Definitions.Def_NumberField_NormPowChar
-import Theorems.Thm_NumberField_TateGlobal_exists_differentiable_eq_partialEulerProduct_of_exists_mem_normOneIdeles_ne_one
-import Theorems.Thm_NumberField_exists_differentiableOn_eq_tprod_inv_one_sub_absNorm_cpow_neg_and_tendsto_sub_one_mul
-import Theorems.Thm_NumberField_TateGlobal_exists_eq_normPowChar_of_forall_mem_normOneIdeles
-import Theorems.Thm_NumberField_TateGlobal_ite_isUnramifiedCharAt_normPowChar_apply_uniformizerIdele_eq_absNorm_cpow_neg
-import Theorems.Thm_NumberField_not_tendsto_tprod_eulerProduct_nhdsGT_one_nhds_zero_of_three_four_one
-import Theorems.Thm_NumberField_TateGlobal_apply_one_ne_zero_of_differentiable_of_eq_partialEulerProduct_of_sq_eq_one
-import Theorems.Thm_NumberField_tendsto_norm_tprod_inv_one_sub_absNorm_cpow_neg_nhdsGT_one_atTop
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_NumberField_NormPowChar
+public import Theorems.Thm_NumberField_TateGlobal_exists_differentiable_eq_partialEulerProduct_of_exists_mem_normOneIdeles_ne_one
+public import Theorems.Thm_NumberField_exists_differentiableOn_eq_tprod_inv_one_sub_absNorm_cpow_neg_and_tendsto_sub_one_mul
+public import Theorems.Thm_NumberField_TateGlobal_exists_eq_normPowChar_of_forall_mem_normOneIdeles
+public import Theorems.Thm_NumberField_TateGlobal_ite_isUnramifiedCharAt_normPowChar_apply_uniformizerIdele_eq_absNorm_cpow_neg
+public import Theorems.Thm_NumberField_not_tendsto_tprod_eulerProduct_nhdsGT_one_nhds_zero_of_three_four_one
+public import Theorems.Thm_NumberField_TateGlobal_apply_one_ne_zero_of_differentiable_of_eq_partialEulerProduct_of_sq_eq_one
+public import Theorems.Thm_NumberField_tendsto_norm_tprod_inv_one_sub_absNorm_cpow_neg_nhdsGT_one_atTop
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_not_tendsto_partialEulerProduct_nhds_zero_of_isUnitaryChar
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero LanglandsTunnell.ArchPlace.complexTestFun_zero_apply LanglandsTunnell.ArchPlace.norm_anglePhase LanglandsTunnell.ArchPlace.realTestFun_zero_apply NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -49,7 +53,7 @@ theorem bdd_of_germ {E : ℂ → ℂ}
     rw [Complex.dist_eq, show (σ : ℂ) - 1 = ((σ - 1 : ℝ) : ℂ) by push_cast; ring, Complex.norm_real,
       Real.norm_of_nonneg (sub_pos.mpr hσ1).le]
   have hmem : (σ : ℂ) ∈ U := hball (by rw [Metric.mem_ball, hdist]; linarith [min_le_left δ₁ δ₂])
-  have hre : 1 < (σ : ℂ).re := by simpa using hσ1
+  have hre : 1 < (σ : ℂ).re := hσ1
   rw [← hLE _ hmem hre]
   have h1 : dist (L σ) (L 1) < 1 := hcont (by rw [hdist]; linarith [min_le_right δ₁ δ₂])
   rw [dist_eq_norm] at h1
@@ -90,7 +94,7 @@ theorem zeta_bound (K : Type) [Field K] [NumberField K] (T : Finset (HeightOneSp
   obtain ⟨L, hLd, hLE, κ, hκ, hT⟩ := NumberField.exists_differentiableOn_eq_tprod_inv_one_sub_absNorm_cpow_neg_and_tendsto_sub_one_mul K T
   have hmap : Tendsto (fun σ : ℝ => (σ : ℂ)) (𝓝[>] (1 : ℝ)) (𝓝[≠] (1 : ℂ)) := by
     refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
-    · simpa using ((Complex.continuous_ofReal.tendsto (1 : ℝ)).mono_left nhdsWithin_le_nhds)
+    · exact ((Complex.continuous_ofReal.tendsto (1 : ℝ)).mono_left nhdsWithin_le_nhds)
     · filter_upwards [self_mem_nhdsWithin] with σ hσ
       simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
       exact_mod_cast (ne_of_gt hσ)
@@ -102,7 +106,7 @@ theorem zeta_bound (K : Type) [Field K] [NumberField K] (T : Finset (HeightOneSp
   have hb : ‖((σ : ℂ) - 1) * L (σ : ℂ)‖ < ‖κ‖ + 1 := hsub ⟨hσ1, by linarith⟩
   rw [norm_mul, show (σ : ℂ) - 1 = ((σ - 1 : ℝ) : ℂ) by push_cast; ring, Complex.norm_real,
     Real.norm_of_nonneg (sub_pos.mpr hσ1).le] at hb
-  rw [← hLE (σ : ℂ) (by simpa using hσ1), le_div_iff₀ (sub_pos.mpr hσ1), mul_comm]
+  rw [← hLE (σ : ℂ) (hσ1), le_div_iff₀ (sub_pos.mpr hσ1), mul_comm]
   exact hb.le
 
 end Plumbing
@@ -134,7 +138,7 @@ theorem solution
       subst ht
       intro h0
       have h0' := h0.norm
-      simp only [Complex.ofReal_zero, mul_zero, neg_zero, Complex.cpow_zero, one_mul, norm_zero] at h0'
+      simp only [Complex.ofReal_zero, mul_zero, neg_zero, Complex.cpow_zero, one_mul] at h0'
       exact not_tendsto_atTop_of_tendsto_nhds h0' (NumberField.tendsto_norm_tprod_inv_one_sub_absNorm_cpow_neg_nhdsGT_one_atTop K T)
     ·
       refine NumberField.not_tendsto_tprod_eulerProduct_nhdsGT_one_nhds_zero_of_three_four_one K T (fun v => ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-(Complex.I * t)))
@@ -164,7 +168,7 @@ theorem solution
             (1 - (if IsUnramifiedCharAt χ v.1 then ((χ (uniformizerIdele K v.1) : ℂˣ) : ℂ) else 0) *
               (((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-(σ : ℂ))))⁻¹) := by
         filter_upwards [self_mem_nhdsWithin] with σ hσ
-        exact hLE σ (by simpa using hσ)
+        exact hLE σ (hσ)
       exact hL1 (tendsto_nhds_unique (hlim.congr' heq) h0)
     ·
       have hχ2c : Continuous ⇑(χ ^ 2 : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) := by

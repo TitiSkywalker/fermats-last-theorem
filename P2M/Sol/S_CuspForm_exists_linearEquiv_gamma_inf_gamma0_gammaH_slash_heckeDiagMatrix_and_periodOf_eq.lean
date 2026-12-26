@@ -1,9 +1,12 @@
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_periodAlongOf_smul_sub_periodAlongOf_eq_periodOf
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_ModularCurve_periodAlongOf_smul_sub_periodAlongOf_eq_periodOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_linearEquiv_gamma_inf_gamma0_gammaH_slash_heckeDiagMatrix_and_periodOf_eq
 
 set_option autoImplicit false
@@ -26,7 +29,7 @@ theorem exists_ball {ε C : ℝ} (hε : 0 < ε) (hC : 0 ≤ C) :
   have key : ∀ z : ℂ, ‖z - Complex.I * R‖ ^ 2 = z.re ^ 2 + (z.im - R) ^ 2 := fun z => by
     rw [Complex.sq_norm, Complex.normSq_apply]
     simp only [sub_re, mul_re, Complex.I_re, ofReal_re, zero_mul, Complex.I_im, ofReal_im, mul_zero, sub_zero, sub_im,
-      mul_im, one_mul, zero_add]
+      mul_im, one_mul]
     ring
   refine ⟨R, R - ε / 2, by linarith, ?_, ?_⟩
   · intro z hzim hzC
@@ -36,12 +39,12 @@ theorem exists_ball {ε C : ℝ} (hε : 0 < ε) (hC : 0 ≤ C) :
     have hz2 : z.re ^ 2 + z.im ^ 2 ≤ C ^ 2 := by
       have h1 : ‖z‖ ^ 2 ≤ C ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hzC 2
       rw [Complex.sq_norm, Complex.normSq_apply] at h1
-      nlinarith
+      linarith
     nlinarith
   · intro z hz
     rw [Metric.mem_ball, dist_eq_norm] at hz
     have him : |(z - Complex.I * R).im| ≤ ‖z - Complex.I * R‖ := Complex.abs_im_le_norm _
-    simp only [sub_im, mul_im, Complex.I_re, ofReal_im, mul_zero, Complex.I_im, ofReal_re, one_mul, zero_add] at him
+    simp only [sub_im, mul_im, ofReal_im, mul_zero, Complex.I_im, ofReal_re, one_mul, zero_add] at him
     have := (abs_le.mp (him.trans hz.le)).1
     show 0 < z.im
     linarith
@@ -52,7 +55,7 @@ theorem integral_segment_eq_sub {B : Set ℂ} (hB : Convex ℝ B) {Φ g : ℂ �
   set p : ℝ → ℂ := fun t => z₀ + t * (z₁ - z₀) with hp
   have hp_mem : ∀ t ∈ Icc (0 : ℝ) 1, p t ∈ B := fun t ht => by
     have := hB.add_smul_sub_mem h0 h1 ht
-    simpa [hp, Complex.real_smul] using this
+    simpa [Complex.real_smul] using this
   have hp_deriv : ∀ t : ℝ, HasDerivAt p (z₁ - z₀) t := fun t => by
     have h1 : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 t := Complex.ofRealCLM.hasDerivAt
     simpa [hp] using (h1.mul_const (z₁ - z₀)).const_add z₀
@@ -268,7 +271,7 @@ theorem mapGL_mul_delta_eq {γ γ' : SL(2, ℤ)} (h : Rel q γ γ') :
   have e11 : ((γ 1 1 : ℤ) : ℝ) = γ' 1 1 := by exact_mod_cast h11
   rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul, val_heckeDiagMatrix hq0]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, e00, e01, e11, ← e10] <;> ring
+    simp [Matrix.mul_apply, e00, e01, e11, ← e10] <;> ring
 
 theorem slash_delta_apply (f : UpperHalfPlane → ℂ) (τ : UpperHalfPlane) :
     (f ∣[(2 : ℤ)] δ) τ = (q : ℂ) * f (δ • τ) := by
@@ -452,5 +455,4 @@ theorem solution
         (q : ℤ) * ((γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = ((γ' : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 →
         ((γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 = ((γ' : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 →
           ∀ F : CuspForm (CongruenceSubgroup.Gamma q ⊓ CongruenceSubgroup.Gamma0 M' : Subgroup SL(2, ℤ)) 2,
-            ModularCurve.periodOf _ γ' (L F) = ModularCurve.periodOf (CongruenceSubgroup.Gamma q ⊓ CongruenceSubgroup.Gamma0 M' : Subgroup SL(2, ℤ)) γ F := by
-  exact E3c.main q M' hqM'
+            ModularCurve.periodOf _ γ' (L F) = ModularCurve.periodOf (CongruenceSubgroup.Gamma q ⊓ CongruenceSubgroup.Gamma0 M' : Subgroup SL(2, ℤ)) γ F := E3c.main q M' hqM'

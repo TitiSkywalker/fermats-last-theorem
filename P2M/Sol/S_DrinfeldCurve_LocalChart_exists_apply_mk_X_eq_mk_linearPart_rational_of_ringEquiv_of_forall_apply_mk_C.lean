@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
-import Theorems.Thm_DrinfeldCurve_LocalChart_coeff_mem_span_of_eq_add_rel_mul_of_forall_coeff_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
+public import Theorems.Thm_DrinfeldCurve_LocalChart_coeff_mem_span_of_eq_add_rel_mul_of_forall_coeff_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_exists_apply_mk_X_eq_mk_linearPart_rational_of_ringEquiv_of_forall_apply_mk_C
 
 set_option autoImplicit false
@@ -52,7 +57,7 @@ theorem prod_sub_natCast (q : ℕ) [hq : Fact q.Prime] (K : Type*) [CommRing K] 
   simp only [map_prod, map_sub, map_pow, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, Polynomial.eval₂_C] at h2
   rw [← h2]
   refine Fintype.prod_bijective (fun a : Fin q => ((a : ℕ) : ZMod q)) ?_ _ _ (fun a => ?_)
-  · refine (Fintype.bijective_iff_injective_and_card _).mpr ⟨?_, by simp [ZMod.card]⟩
+  · refine (Fintype.bijective_iff_injective_and_card _).mpr ⟨?_, by simp⟩
     intro a b hab
     have := (ZMod.natCast_eq_natCast_iff' a b q).mp hab
     rw [Nat.mod_eq_of_lt a.isLt, Nat.mod_eq_of_lt b.isLt] at this
@@ -163,7 +168,7 @@ theorem exists_rep_constantCoeff_eq_zero (π : W) (hπ : maximalIdeal W = Ideal.
   obtain ⟨w, hw⟩ := Ideal.mem_span_singleton'.mp hc
   obtain ⟨v0, hv0⟩ := isUnit_iff_constantCoeff.mp hv
   refine ⟨g' - C (w * ↑v0⁻¹) * (C π * v - f * u), ?_, ?_⟩
-  · simp only [map_sub, map_mul, constantCoeff_C, hf, zero_mul, sub_zero, ← hv0, ← hw]
+  · simp only [map_sub, map_mul, constantCoeff_C, hf, zero_mul, ← hv0, ← hw]
     have hvv : ((↑v0⁻¹ : W)) * ↑v0 = 1 := Units.inv_mul v0
     linear_combination (-(w * π)) * hvv
   · rw [Ideal.Quotient.eq]
@@ -306,7 +311,7 @@ theorem solution
     rw [Ideal.map_map, Ideal.map_span]
     refine Ideal.span_le.mpr ?_
     rintro _ ⟨y, hy, rfl⟩
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hy
+    simp only [Set.mem_insert_iff] at hy
     rcases hy with rfl | rfl
     · show ψ (Ideal.Quotient.mk (Ideal.span {C π₁ * v₁ - f₁ * u₁}) (X 0)) ∈ ((Ideal.span {(X 0 : MvPowerSeries (Fin 2) W₂), X 1}).map (Ideal.Quotient.mk (Ideal.span {C π₂ * v₂ - f₂ * u₂})))
       rw [← hgψ 0]; exact Ideal.mem_map_of_mem _ (hgI 0)
@@ -465,7 +470,7 @@ theorem solution
           - ψ (Ideal.Quotient.mk (Ideal.span {C π₁ * v₁ - f₁ * u₁}) (f₁ * u₁ * vi₁ - C c₁ * DrinfeldCurve.LocalChart.drinfeldForm q W₁))
           - Ideal.Quotient.mk (Ideal.span {C π₂ * v₂ - f₂ * u₂}) (C (ρ c₁)) * Ideal.Quotient.mk (Ideal.span {C π₂ * v₂ - f₂ * u₂}) ((g 0 * g 1 ^ q - g 0 ^ q * g 1) - Flin) := by
         rw [eψr, hG]
-        simp only [map_sub, map_mul, map_pow]
+        simp only [map_sub, map_mul]
         ring
       rw [e, show q + 1 + 1 = q + 2 by ring]
       refine Ideal.sub_mem _ (Ideal.sub_mem _ (mkK₂ _ _ hr₂) (hψK _ _ (mkK₁ _ _ hr₁))) ?_
@@ -526,7 +531,7 @@ theorem solution
   set res : W₂ →+* κ := residue W₂ with hres
   have hresm : ∀ w : W₂, w ∈ maximalIdeal W₂ ↔ res w = 0 := fun w => (residue_eq_zero_iff w).symm
   haveI : CharP κ q := (CharP.charP_iff_prime_eq_zero hprime).mpr (by
-    have := (hresm _).mp hq₂; simpa using this)
+    have := (hresm _).mp hq₂; exact this)
   set α := res (ℓ 0) with hα
   set β := res (ℓ 1) with hβ
   have hFres : α * β ^ q = α ^ q * β := by
@@ -542,7 +547,7 @@ theorem solution
     have e01 := (hresm _).mp (hN1 0)
     have e11 := (hresm _).mp (hN1 1)
     simp only [map_sub, map_add, map_mul, map_one, map_zero, if_pos, if_neg, Fin.one_eq_zero_iff,
-      Fin.zero_eq_one_iff, OfNat.ofNat_ne_one, one_ne_zero, if_true, if_false] at e00 e10 e01 e11
+      Fin.zero_eq_one_iff, OfNat.ofNat_ne_one, if_true, if_false] at e00 e10 e01 e11
     have ha : res a = α * res N₀₀ + β * res N₁₀ := by
       simp only [hα, hβ, hℓ, map_add, map_mul]
       linear_combination (res a) * e00 + (res b) * e10

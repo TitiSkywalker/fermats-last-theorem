@@ -1,23 +1,28 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Definitions.Def_GroupCohomology_ContinuousH1
-import Definitions.Def_GroupCohomology_CupProduct
-import Definitions.Def_GroupCohomology_ContinuousDuality
-import Theorems.Thm_groupCohomology_deltaCochain0_mem_cocycles1_and_isLevelConstant1
-import Theorems.Thm_groupCohomology_deltaCochain0_mem_coboundaries1_iff
-import Theorems.Thm_groupCohomology_comp_mem_coboundaries1_iff_exists_invariants_sub_deltaCochain0
-import Theorems.Thm_groupCohomology_comp_mem_coboundaries1_iff_exists_isLevelConstant1_sub_comp
-import Theorems.Thm_groupCohomology_deltaCochain1_mem_levelCoboundaries2_iff
-import Theorems.Thm_groupCohomology_comp_mem_levelCoboundaries2_iff_exists_sub_deltaCochain1
-import Theorems.Thm_groupCohomology_comp_mem_levelCoboundaries2_iff_exists_levelCocycles2_sub_comp
-import Theorems.Thm_groupCohomology_preimageFun_comp_d12_sub_deltaCochain1_mem_levelCoboundaries2
-import Theorems.Thm_groupCohomology_exists_linearMap_levelCocycles1_continuousH2_eq_continuousH2pi_deltaCochain1
-import Theorems.Thm_groupCohomology_cup_mem_levelCocycles2
-import Theorems.Thm_groupCohomology_cup_deltaCochain0_add_cup02_deltaCochain1_mem_levelCoboundaries2
-import Theorems.Thm_groupCohomology_cup20_deltaCochain1_sub_cup_deltaCochain0_mem_levelCoboundaries2
-import Theorems.Thm_LinearMap_exact_dualMap_of_exact
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Definitions.Def_GroupCohomology_CupProduct
+public import Definitions.Def_GroupCohomology_ContinuousDuality
+public import Theorems.Thm_groupCohomology_deltaCochain0_mem_cocycles1_and_isLevelConstant1
+public import Theorems.Thm_groupCohomology_deltaCochain0_mem_coboundaries1_iff
+public import Theorems.Thm_groupCohomology_comp_mem_coboundaries1_iff_exists_invariants_sub_deltaCochain0
+public import Theorems.Thm_groupCohomology_comp_mem_coboundaries1_iff_exists_isLevelConstant1_sub_comp
+public import Theorems.Thm_groupCohomology_deltaCochain1_mem_levelCoboundaries2_iff
+public import Theorems.Thm_groupCohomology_comp_mem_levelCoboundaries2_iff_exists_sub_deltaCochain1
+public import Theorems.Thm_groupCohomology_comp_mem_levelCoboundaries2_iff_exists_levelCocycles2_sub_comp
+public import Theorems.Thm_groupCohomology_preimageFun_comp_d12_sub_deltaCochain1_mem_levelCoboundaries2
+public import Theorems.Thm_groupCohomology_exists_linearMap_levelCocycles1_continuousH2_eq_continuousH2pi_deltaCochain1
+public import Theorems.Thm_groupCohomology_cup_mem_levelCocycles2
+public import Theorems.Thm_groupCohomology_cup_deltaCochain0_add_cup02_deltaCochain1_mem_levelCoboundaries2
+public import Theorems.Thm_groupCohomology_cup20_deltaCochain1_sub_cup_deltaCochain0_mem_levelCoboundaries2
+public import Theorems.Thm_LinearMap_exact_dualMap_of_exact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_bijective_theta_of_shortExact
 
 set_option autoImplicit false
@@ -692,7 +697,7 @@ theorem solution
     have hm0 : θ₀ m = 0 := by rw [hmdef, map_sub, hm]
     have h2 : θ₀'' (f₂ m) = 0 := by
       have := congrArg (fun T => T m) S2
-      simp only [LinearMap.comp_apply, LinearMap.neg_apply, hm0, neg_zero, map_zero] at this
+      simp only [LinearMap.comp_apply, LinearMap.neg_apply, hm0, neg_zero] at this
       exact neg_eq_zero.1 this.symm
     have hm2 : f₂ m = 0 := hb0''.1 (by rw [h2, map_zero])
     obtain ⟨m', hm'⟩ := (e₂ m).1 hm2

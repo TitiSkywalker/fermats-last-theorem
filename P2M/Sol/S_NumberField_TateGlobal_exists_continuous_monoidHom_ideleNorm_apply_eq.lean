@@ -1,8 +1,13 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
 
 set_option autoImplicit false
@@ -134,7 +139,7 @@ theorem archCoord_preimage_inter_archSlab (B : (w' : InfinitePlace F) → Set (w
     archCoord w ⁻¹' (B w) ∩ archSlab w B = archBox B := by
   ext x
   rw [mem_archBox_iff]
-  simp only [Set.mem_inter_iff, Set.mem_preimage, archSlab, Set.mem_setOf_eq, archCoord]
+  simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_setOf_eq, archCoord]
   constructor
   · rintro ⟨hw, hB, hv⟩
     refine ⟨fun w' => ?_, hv⟩
@@ -387,7 +392,7 @@ variable (μ : Measure ℝ) [μ.IsAddHaarMeasure]
 
 theorem distribHaarChar_real (t : ℝˣ) : distribHaarChar ℝ t = ‖(t : ℝ)‖₊ := by
   refine distribHaarChar_eq_of_measure_smul_eq_mul (μ := volume) (s := Icc (0 : ℝ) 1)
-    (by simp [Real.volume_Icc]) (by simp [Real.volume_Icc]) ?_
+    (by simp) (by simp) ?_
   have hset : t • Icc (0 : ℝ) 1 = (t : ℝ) • Icc (0 : ℝ) 1 := by
     ext x
     simp only [Set.mem_smul_set, Units.smul_def]
@@ -605,7 +610,7 @@ theorem distribHaarChar_completion_of_isComplex (hv : w.IsComplex) (t : (w.Compl
     (B := Metric.ball 0 1) measurableSet_ball
     ((Metric.isOpen_ball.measure_pos volume (Metric.nonempty_ball.mpr one_pos)).ne')
     measure_ball_lt_top.ne t, ArchMulHaarComplex.distribHaarChar_complex]
-  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+  simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
   exact congrArg (fun a => a ^ 2) (nnnorm_ringEquivComplex hv _)
 
 variable {μ : Measure w.Completion} [μ.IsAddHaarMeasure] [μ.Regular]

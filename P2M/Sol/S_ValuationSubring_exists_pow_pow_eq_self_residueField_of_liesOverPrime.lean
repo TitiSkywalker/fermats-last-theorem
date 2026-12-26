@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ValuationSubring_ReduceAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_pow_pow_eq_self_residueField_of_liesOverPrime
 set_option autoImplicit false
 
@@ -29,5 +35,5 @@ theorem solution
   rw [Module.card_eq_pow_finrank (K := ZMod q), ZMod.card] at h
   have h' := congrArg (fun z : ↥(IntermediateField.adjoin (ZMod q) ({x} : Set (IsLocalRing.ResidueField A))) =>
     (z : IsLocalRing.ResidueField A)) h
-  simp only [SubmonoidClass.coe_pow] at h'
+  simp only at h'
   exact h'

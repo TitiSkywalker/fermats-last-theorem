@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_OmegaNr_exists_equiv_of_ringEquiv_frame
 
 set_option autoImplicit false
@@ -124,10 +130,10 @@ theorem vec_smulK (E : FrameIso 𝒪 K 𝒪' K') (c : K) (v : Fin 2 → K) : E.v
   ext i; simp
 
 @[scoped simp] theorem symm_vec_vec (E : FrameIso 𝒪 K 𝒪' K') (v : Fin 2 → K) : E.symm.vec (E.vec v) = v := by
-  ext i; simp [vec, symm]
+  ext i; simp [vec]
 
 @[scoped simp] theorem vec_symm_vec (E : FrameIso 𝒪 K 𝒪' K') (w : Fin 2 → K') : E.vec (E.symm.vec w) = w := by
-  ext i; simp [vec, symm]
+  ext i; simp [vec]
 
 theorem vec_mulVec (E : FrameIso 𝒪 K 𝒪' K') (g : Matrix.GeneralLinearGroup (Fin 2) K) (v : Fin 2 → K) :
     E.vec ((g : Matrix (Fin 2) (Fin 2) K) *ᵥ v) = ((E.gl g : Matrix.GeneralLinearGroup (Fin 2) K') : Matrix (Fin 2) (Fin 2) K') *ᵥ E.vec v := by
@@ -405,7 +411,7 @@ theorem gl_scalarGL (E : FrameIso 𝒪 K 𝒪' K') (c : Kˣ) :
   apply Units.ext
   ext i j
   rw [Matrix.GeneralLinearGroup.map_apply]
-  simp [scalarGL, Matrix.smul_apply, Matrix.one_apply]
+  simp [Matrix.smul_apply, Matrix.one_apply]
   split_ifs <;> simp
 
 theorem tensor_inclBaseChange (E : FrameIso 𝒪 K 𝒪' K') (B : Type) [CommRing B] [Algebra 𝒪 B] [Algebra 𝒪' B]
@@ -687,7 +693,7 @@ theorem isPullback_at_iff (E : FrameIso 𝒪 K 𝒪' K') (B : Type) [CommRing B]
     rw [hx]
 
     have h2 := congrArg (fun P : Submodule B _ => transportEquiv B hidx (actBaseChange B (E.gl g) (E.lattice M) (E.tensor B hB M x)) ∈ P) star
-    simp only [Submodule.mem_map, LinearEquiv.coe_coe] at h2
+    simp only [Submodule.mem_map] at h2
     have sq := E.tensor_actBaseChange B hB g M x
     constructor
     · intro hmem
@@ -702,7 +708,7 @@ theorem isPullback_at_iff (E : FrameIso 𝒪 K 𝒪' K') (B : Type) [CommRing B]
     obtain ⟨x, rfl⟩ := (E.tensor B hB M).surjective y
     simp only [Submodule.mem_map, Submodule.mem_comap, LinearEquiv.coe_coe]
     have h2 := congrArg (fun P : Submodule B _ => transportEquiv B hidx (actBaseChange B (E.gl g) (E.lattice M) (E.tensor B hB M x)) ∈ P) star
-    simp only [Submodule.mem_map, LinearEquiv.coe_coe] at h2
+    simp only [Submodule.mem_map] at h2
     have sq := E.tensor_actBaseChange B hB g M x
     constructor
     · rintro ⟨z, hz, hzx⟩

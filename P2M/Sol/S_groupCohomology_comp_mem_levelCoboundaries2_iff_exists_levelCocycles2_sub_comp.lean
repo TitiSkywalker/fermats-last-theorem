@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Definitions.Def_GroupCohomology_ContinuousH1
-import Theorems.Thm_groupCohomology_levelCoboundaries2_le_levelCocycles2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Theorems.Thm_groupCohomology_levelCoboundaries2_le_levelCocycles2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_comp_mem_levelCoboundaries2_iff_exists_levelCocycles2_sub_comp
 
 set_option autoImplicit false
@@ -76,7 +81,7 @@ theorem solution {k G : Type u} [CommRing k] [Group G]
     · show (d₂₃ A).hom a = 0
       have : φ.hom ∘ (d₂₃ A).hom a = 0 := by
         rw [← d₂₃_comp, ha', map_sub, d₂₃_cocycles₂ hb.1, d₂₃_d₁₂, sub_zero]
-      funext p; apply hφ; rw [Pi.zero_apply, map_zero]; simpa using congrFun this p
+      funext p; apply hφ; rw [Pi.zero_apply, map_zero]; exact congrFun this p
     · rw [ha']
       refine (mem_levelCoboundaries₂_iff r B _).2 ⟨bt, hbt_lc, ?_⟩
       abel

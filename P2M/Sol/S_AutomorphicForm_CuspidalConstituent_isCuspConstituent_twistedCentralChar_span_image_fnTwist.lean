@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Theorems.Thm_AutomorphicForm_isSmoothCuspAutomorphicFnAt_twistedCentralChar_fnTwist_productionPinsOf
-import Theorems.Thm_AutomorphicForm_isFactorizableTestFn_chiDet_mul_of_continuous_of_isOfFinOrder
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Theorems.Thm_AutomorphicForm_isSmoothCuspAutomorphicFnAt_twistedCentralChar_fnTwist_productionPinsOf
+public import Theorems.Thm_AutomorphicForm_isFactorizableTestFn_chiDet_mul_of_continuous_of_isOfFinOrder
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_isCuspConstituent_twistedCentralChar_span_image_fnTwist
 
 set_option autoImplicit false
@@ -85,7 +90,7 @@ theorem twistedCentralChar_twistedCentralChar_inv (Z : Subgroup (AdeleRing (𝓞
     (η : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) :
     twistedCentralChar F Z (twistedCentralChar F Z ξ η) η⁻¹ = ξ := by
   ext z
-  simp [twistedCentralChar, mul_assoc]
+  simp [twistedCentralChar]
 
 theorem rightTranslate_fnTwist (η : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (g : AdelicGL2 (𝓞 F) F) (φ : AdelicGL2 (𝓞 F) F → ℂ) :
     rightTranslate F g (fnTwist F η φ) = chiDet (𝓞 F) F η g • fnTwist F η (rightTranslate F g φ) := by

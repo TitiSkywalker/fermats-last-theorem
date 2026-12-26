@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HeckeGalois_MazurCase1BundleNoBT1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeGalois_MazurCase1BundleNoBT1
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MazurII142_OdaDictionaryNoBT1_finrank_eq_two_of_finrank_ker_frob_eq
 
 universe u v w
@@ -78,7 +84,7 @@ private theorem _root_.ModularCurve.MazurII142.VerFrobPair.frob_eq_zero_of_ver_s
   apply LinearMap.ext
   intro x
   obtain ⟨y, rfl⟩ := h x
-  simpa using D.frob_ver_apply y
+  exact D.frob_ver_apply y
 
 p2m_export "ModularCurve.MazurII142.VerFrobPair" "frob_eq_zero_of_ver_surjective"
 
@@ -86,7 +92,7 @@ private theorem _root_.ModularCurve.MazurII142.VerFrobPair.ver_eq_zero_of_frob_s
   apply LinearMap.ext
   intro x
   obtain ⟨y, rfl⟩ := h x
-  simpa using D.ver_frob_apply y
+  exact D.ver_frob_apply y
 
 p2m_export "ModularCurve.MazurII142.VerFrobPair" "ver_eq_zero_of_frob_surjective"
 
@@ -263,12 +269,9 @@ private theorem mazurII146_snake (D₁ : VerFrobPair k M₁) (D₂ : VerFrobPair
     Function.Bijective D₁.ver := by
   haveI : FiniteDimensional k M₁ := FiniteDimensional.of_injective ι hι
   haveI : FiniteDimensional k M₃ := Module.Finite.of_surjective π hπ
-  have hπ_ver' : ∀ y : M₂, π (D₂.ver y) = D₃.ver (π y) := fun y => by
-    simpa using LinearMap.congr_fun hπ_ver y
-  have hπ_frob' : ∀ y : M₂, π (D₂.frob y) = D₃.frob (π y) := fun y => by
-    simpa using LinearMap.congr_fun hπ_frob y
-  have hι_ver' : ∀ x : M₁, ι (D₁.ver x) = D₂.ver (ι x) := fun x => by
-    simpa using LinearMap.congr_fun hι_ver x
+  have hπ_ver' : ∀ y : M₂, π (D₂.ver y) = D₃.ver (π y) := fun y => LinearMap.congr_fun hπ_ver y
+  have hπ_frob' : ∀ y : M₂, π (D₂.frob y) = D₃.frob (π y) := fun y => LinearMap.congr_fun hπ_frob y
+  have hι_ver' : ∀ x : M₁, ι (D₁.ver x) = D₂.ver (ι x) := fun x => LinearMap.congr_fun hι_ver x
   obtain ⟨⟨hγinj, _⟩, h2eq, h3eq⟩ := mazurII145 D₂ D₃ π hπ_ver hπ ha hb
   have hker2 : finrank k (LinearMap.ker D₂.ver) = 1 := by
     have hrn := LinearMap.finrank_range_add_finrank_ker D₂.ver

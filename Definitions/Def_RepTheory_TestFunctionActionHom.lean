@@ -1,11 +1,12 @@
-import Definitions.Def_RepTheory_TestFunctionAction
-import Definitions.Def_LanglandsTunnell_SchwartzBruhatSpace
-import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.Algebra.GroupWithZero.Action.End
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Data.Complex.Basic
-import Mathlib.LinearAlgebra.Complex.Module
+module
+public import Definitions.Def_RepTheory_TestFunctionAction
+public import Definitions.Def_LanglandsTunnell_SchwartzBruhatSpace
+public import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

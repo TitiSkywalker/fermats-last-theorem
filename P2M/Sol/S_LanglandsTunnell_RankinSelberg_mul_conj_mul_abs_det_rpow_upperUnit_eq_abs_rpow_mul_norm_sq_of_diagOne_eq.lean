@@ -1,11 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_mul_conj_mul_abs_det_rpow_upperUnit_eq_abs_rpow_mul_norm_sq_of_diagOne_eq
 
 set_option autoImplicit false
@@ -30,7 +32,7 @@ theorem solution
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [upperUnit, diagOne, Matrix.GeneralLinearGroup.scalar, hz, ht, Matrix.GeneralLinearGroup.mkOfDetNeZero,
-        Matrix.diagonal, Matrix.mul_apply]
+        Matrix.mul_apply]
     field_simp
   have hval : WA (upperUnit a₁ 0 a₂ h₁ h₂.ne') = χ z * Wr (a₁ / a₂) := by
     rw [hmat, hZ, hdiag, ht, Units.val_mk0]

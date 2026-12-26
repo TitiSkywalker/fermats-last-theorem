@@ -1,8 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_congr_apply_of_isGalois
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_congr_apply_of_isGalois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_normString_diagUnits2_eq_toTensorGL_diagUnits2_iff_exists_norm_eq
 
 set_option autoImplicit false
@@ -40,7 +44,7 @@ theorem sigmaGL_D (p : (L ⊗[K] A)ˣ × (L ⊗[K] A)ˣ) :
   rw [D_apply, D_apply]
   show AutomorphicForm.sigmaTensor K L A σ ((diagUnits2 p.1 p.2 : GL (Fin 2) (L ⊗[K] A)) i j) = _
   rw [LanglandsTunnell.CubicInduction.coe_diagUnits2, LanglandsTunnell.CubicInduction.coe_diagUnits2]
-  fin_cases i <;> fin_cases j <;> simp [Prod.map, Units.coe_map]
+  fin_cases i <;> fin_cases j <;> simp [Prod.map]
 
 theorem sigmaGL_iterate_D (n : ℕ) (p : (L ⊗[K] A)ˣ × (L ⊗[K] A)ˣ) :
     (⇑(AutomorphicForm.sigmaGL K L A σ))^[n] (D K L A p) =
@@ -170,8 +174,7 @@ theorem solution
       (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) 0 0) h
     have h11 := congrArg (fun g : GL (Fin 2) (L ⊗[K] v.adicCompletion K) =>
       (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) 1 1) h
-    simp only [htt, LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h00 h11
+    simp only [htt, LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h00 h11
     rw [hentry] at h00 h11
     exact ⟨⟨α, hinj h00⟩, ⟨β, hinj h11⟩⟩
   · rintro ⟨⟨α, hα⟩, ⟨β, hβ⟩⟩

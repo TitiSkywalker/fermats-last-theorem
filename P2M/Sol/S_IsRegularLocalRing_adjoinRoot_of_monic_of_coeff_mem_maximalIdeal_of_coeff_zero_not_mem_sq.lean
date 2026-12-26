@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_adjoinRoot_of_monic_of_coeff_mem_maximalIdeal_of_coeff_zero_not_mem_sq
 
 set_option autoImplicit false
@@ -219,7 +225,7 @@ theorem solution
       · subst hij
         have hrel : φ (c i) * φ i = φ (g.coeff 0) - ∑ k ∈ s.erase i, φ (c k) * φ k := by
           rw [← hcsum, map_sum, ← Finset.sum_erase_add _ _ hj]
-          simp only [smul_eq_mul, map_mul, map_sum]
+          simp only [smul_eq_mul, map_mul]
           ring
         obtain ⟨u, hu⟩ := hcju.map φ
         have : φ i = (↑u⁻¹ : AdjoinRoot g) * (φ (g.coeff 0) - ∑ k ∈ s.erase i, φ (c k) * φ k) := by

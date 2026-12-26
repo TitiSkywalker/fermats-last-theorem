@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_fderiv_apply_mul_archComplexLiftAt_eq_of_isArchSmoothAtComplex
 
 set_option autoImplicit false
@@ -20,8 +26,7 @@ def dirMatrix : ArchDirComplex → Matrix (Fin 2) (Fin 2) ℂ
   | .iE => !![0, I; 0, 0]
   | .iFm => !![0, 0; I, 0]
 
-theorem hasDerivAt_ofReal_zero : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 0 := by
-  simpa using (hasDerivAt_id (0 : ℝ)).ofReal_comp
+theorem hasDerivAt_ofReal_zero : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 0 := (hasDerivAt_id (0 : ℝ)).ofReal_comp
 
 theorem hasDerivAt_ofReal_mul_I_zero : HasDerivAt (fun t : ℝ => (t : ℂ) * I) I 0 := by
   simpa using hasDerivAt_ofReal_zero.mul_const I
@@ -47,7 +52,7 @@ theorem hasDerivAt_archFlowMatrixComplex_apply (d : ArchDirComplex) (i j : Fin 2
     HasDerivAt (fun t : ℝ => (archFlowMatrixComplex d t : Matrix (Fin 2) (Fin 2) ℂ) i j) (dirMatrix d i j) 0 := by
   cases d <;> fin_cases i <;> fin_cases j <;>
     simp only [archFlowMatrixComplex, dirMatrix, splitTorusGL2Complex, unipotentGL2_coe, lowerUnipotentGL2_coe,
-      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
     first
       | exact hasDerivAt_const _ _
@@ -67,7 +72,7 @@ theorem hasDerivAt_of_symm_mul_archFlowMatrixComplex (e : Fin 2 → Fin 2 → �
   intro i
   rw [hasDerivAt_pi]
   intro j
-  simp only [Matrix.of_symm_apply, Matrix.mul_apply, Matrix.of_apply]
+  simp only [Matrix.of_symm_apply, Matrix.mul_apply]
   exact HasDerivAt.fun_sum fun k _ => (hasDerivAt_archFlowMatrixComplex_apply d k j).const_mul (e i k)
 
 def scalarExpGL2C (b : Bool) (s : ℝ) : GL (Fin 2) ℂ :=
@@ -86,7 +91,7 @@ def centralDir : Bool → Matrix (Fin 2) (Fin 2) ℂ
 theorem hasDerivAt_scalarExpGL2C_apply (b : Bool) (i j : Fin 2) :
     HasDerivAt (fun s : ℝ => (scalarExpGL2C b s : Matrix (Fin 2) (Fin 2) ℂ) i j) (centralDir b i j) 0 := by
   cases b <;> fin_cases i <;> fin_cases j <;>
-    simp only [scalarExpGL2C_coe, centralDir, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply_eq,
+    simp only [centralDir, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply_eq,
       Matrix.one_apply_ne, ne_eq, zero_ne_one, one_ne_zero, not_false_eq_true, mul_one, mul_zero,
       Bool.false_eq_true, if_false, if_true, Fin.zero_eta, Fin.mk_one, Fin.isValue,
       Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
@@ -120,7 +125,7 @@ theorem archComplexLiftAt_mul_archComplexGLAt (hw : w.IsComplex) {e : Fin 2 → 
   rw [archComplexLiftAt_of_det_ne_zero hw h, archComplexLiftAt_of_det_ne_zero hw h', ← map_mul]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 theorem det_of_symm_one : (Matrix.of (Matrix.of.symm (1 : Matrix (Fin 2) (Fin 2) ℂ))).det ≠ 0 := by
   rw [Equiv.apply_symm_apply, Matrix.det_one]
@@ -131,7 +136,7 @@ theorem archComplexLiftAt_of_symm_one (hw : w.IsComplex) :
   rw [archComplexLiftAt_of_det_ne_zero hw det_of_symm_one, ← map_one (archComplexGLAt hw)]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 theorem decompose (A : Matrix (Fin 2) (Fin 2) ℂ) :
     (Matrix.of.symm A : Fin 2 → Fin 2 → ℂ) =

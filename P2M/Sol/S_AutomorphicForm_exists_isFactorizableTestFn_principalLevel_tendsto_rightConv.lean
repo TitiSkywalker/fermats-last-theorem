@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_NumberField_PrincipalLevel
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_NumberField_PrincipalLevel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isFactorizableTestFn_principalLevel_tendsto_rightConv
 
 set_option autoImplicit false
@@ -309,7 +315,7 @@ private theorem comap_archDist_le_nhds_one :
     simpa only [one_smul] using hdetinv.smul hadj
   refine Filter.tendsto_id'.1 ?_
   rw [Units.isInducing_embedProduct.tendsto_nhds_iff]
-  simp only [Function.comp_def, id, Units.embedProduct_apply, Units.val_one, inv_one, MulOpposite.op_one]
+  simp only [Function.comp_def, id, Units.val_one, inv_one, MulOpposite.op_one]
   exact hval.prodMk_nhds ((MulOpposite.continuous_op.tendsto _).comp hinv)
 
 end ArchDist

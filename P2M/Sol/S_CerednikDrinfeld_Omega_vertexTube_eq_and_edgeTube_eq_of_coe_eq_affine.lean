@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_vertexTube_eq_and_edgeTube_eq_of_coe_eq_affine
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem affine_inv_coe (ρ c : K₀) (hρ : ρ ≠ 0) (h : GL (Fin 2) K₀) (hh 
   rw [Matrix.coe_units_inv, hh]
   refine Matrix.inv_eq_left_inv ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hρ]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hρ]
 
 theorem pmoebius_mk_inv_affine (ρ c : K₀) (hρ : ρ ≠ 0) (h : GL (Fin 2) K₀)
     (hh : (h : Matrix (Fin 2) (Fin 2) K₀) = !![ρ, c; 0, 1]) (z : C) :
@@ -189,6 +195,6 @@ theorem solution
     have hm : ϖ.ϖ ^ m = ϖ.ϖ ^ (m - 1) * ϖ.ϖ := by rw [← zpow_add_one₀ hϖ0, sub_add_cancel]
     rw [Units.val_mul, hg, edgeFlip, diagFst_coe, Units.val_mk0, hm]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two]
   exact ⟨vertexTube_mk_affine ϖ (ϖ.ϖ ^ (m - 1)) c hρ g hg, edgeTube_mk_affine ϖ hdisc m c g hg,
     vertexTube_mk_affine ϖ (ϖ.ϖ ^ m) c hρ' (g * edgeFlip K₀ ϖ) hgσ⟩

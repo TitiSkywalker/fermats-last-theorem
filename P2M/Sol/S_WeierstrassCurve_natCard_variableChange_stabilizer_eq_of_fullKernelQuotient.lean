@@ -1,15 +1,18 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_FullKernelQuotient
-import Definitions.Def_WeierstrassCurve_VeluVariableChange
-import Theorems.Thm_WeierstrassCurve_variableChange_veluQuotientOfSums_asymWeights
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_eq_fullKernelQuotient_fullKernelQuotient_comp_eq_smul
-import Theorems.Thm_WeierstrassCurve_fullKernelQuotient_discriminant_ne_zero
-import Theorems.Thm_WeierstrassCurve_exists_fullKernelHom
-import Theorems.Thm_WeierstrassCurve_fullKernelHom_surjective_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_WeierstrassCurve_FullKernelQuotient
+public import Definitions.Def_WeierstrassCurve_VeluVariableChange
+public import Theorems.Thm_WeierstrassCurve_variableChange_veluQuotientOfSums_asymWeights
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+public import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_eq_fullKernelQuotient_fullKernelQuotient_comp_eq_smul
+public import Theorems.Thm_WeierstrassCurve_exists_fullKernelHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_natCard_variableChange_stabilizer_eq_of_fullKernelQuotient
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions
 attribute [-instance] WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsDiscreteValuationRingSubtypeFunctionFieldMemValuationSubringValuationSubringWithZeroMultiplicativeIntValuationInfty WeierstrassCurve.Affine.valuationInfty_isNontrivial WeierstrassCurve.veluQuotient2_isShortNF WeierstrassCurve.instIsShortNFMk
@@ -423,8 +426,7 @@ theorem exists_bezout_of_addOrderOf_eq {N : ℕ} [NeZero N] (a b : ZMod N) (hv :
       + (N : ℤ) * Nat.gcdB g N = 1 := by
     rw [← hg2, ← h1, hg1]
   have := congrArg (fun z : ℤ => (z : ZMod N)) key
-  simp only [Int.cast_add, Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul, add_zero,
-    Int.cast_one, ZMod.natCast_zmod_val] at this
+  simp only [Int.cast_add, Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul, Int.cast_one, ZMod.natCast_zmod_val] at this
   rw [← this]; push_cast; ring
 
 theorem exists_compl_of_addOrderOf_eq {N : ℕ} [NeZero N] (v : ZMod N × ZMod N) (hv : addOrderOf v = N) :
@@ -479,7 +481,7 @@ theorem exists_generator_image_torsion
     intro c z
     rw [← map_nsmul]; congr 1
     conv_lhs => rw [← ZMod.natCast_zmod_val c]
-    ext <;> simp [nsmul_eq_mul]
+    ext <;> simp
 
   have hzmod : ∀ (z : ℤ) (P : W.toAffine.Point), N • P = 0 → z • P = ((z : ZMod N).val) • P := by
     intro z P hP
@@ -542,7 +544,7 @@ theorem vcInvEmbedding_mul (P : K × K) :
   have hu : (C.u : K) ≠ 0 := C.u.ne_zero
   have hu' : (C'.u : K) ≠ 0 := C'.u.ne_zero
   simp only [vcInvEmbedding_apply, vcXInv, vcYInv, VariableChange.mul_def, Units.val_mul,
-    Units.val_inv_eq_inv_val, mul_inv, Prod.mk.injEq]
+    Units.val_inv_eq_inv_val, Prod.mk.injEq]
   constructor
   · field_simp; ring
   · field_simp; ring
@@ -550,8 +552,7 @@ theorem vcInvEmbedding_mul (P : K × K) :
 theorem vcInvEmbedding_inv (P : K × K) :
     vcInvEmbedding C⁻¹ P = (vcX C P.1, vcY C P.1 P.2) := by
   have hu : (C.u : K) ≠ 0 := C.u.ne_zero
-  simp only [vcInvEmbedding_apply, vcXInv, vcYInv, vcX, vcY, VariableChange.inv_def, inv_inv,
-    Units.val_inv_eq_inv_val, Prod.mk.injEq]
+  simp only [vcInvEmbedding_apply, vcXInv, vcYInv, vcX, vcY, VariableChange.inv_def, Units.val_inv_eq_inv_val, Prod.mk.injEq]
   constructor
   · field_simp; ring
   · field_simp; ring

@@ -1,9 +1,15 @@
-import Definitions.Def_ModularCurve_GlueData
-import P2M.Util
-import P2M.Sol.S_ModularCurve_PlaceSpecialization_exists_addSubgroup_mem_iff_isGoodClass
+module
+public import Definitions.Def_ModularCurve_GlueData
+public import P2M.Sol.S_ModularCurve_PlaceSpecialization_exists_addSubgroup_mem_iff_isGoodClass
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 set_option Elab.async false
+set_option Elab.async true
 open AlgebraicCurve ModularCurve
 
 theorem ModularCurve.PlaceSpecialization.exists_addSubgroup_mem_iff_isGoodClass (q : ℕ) [Fact q.Prime]

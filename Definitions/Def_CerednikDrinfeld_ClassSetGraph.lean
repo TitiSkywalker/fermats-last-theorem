@@ -1,5 +1,11 @@
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_CerednikDrinfeld_Ribbon
+module
+public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Definitions.Def_CerednikDrinfeld_Ribbon
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

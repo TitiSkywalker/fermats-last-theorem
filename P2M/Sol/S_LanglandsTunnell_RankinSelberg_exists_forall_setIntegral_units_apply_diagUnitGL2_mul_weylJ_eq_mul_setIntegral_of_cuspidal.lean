@@ -1,37 +1,24 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_rational_forall_torusZeta_fe_twist_of_irreducible_admissible
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_mem_span_forall_torusZeta_twist_eq_const_and_dual_of_irreducible_admissible
-import Theorems.Thm_RatFunc_X_zpow_mul_div_eq_of_forall_lt_re_mul_eval_cpow_neg_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
-import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_forall_diagZ_mul_eq_zero_and_norm_le_mul_zpow_of_admissible
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_rational_forall_torusZeta_fe_twist_of_irreducible_admissible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_setIntegral_units_apply_diagUnitGL2_mul_weylJ_eq_mul_setIntegral_of_cuspidal
 
 set_option autoImplicit false
@@ -97,7 +84,7 @@ theorem X_zpow_mul_div_eq_of_forall_re_lt (hN : 1 < N) (σ : ℝ) (f : ℂ → �
       (Polynomial.X ^ e * (P * Q')).eval ((N : ℂ) ^ (-(t : ℂ))) =
         (Polynomial.X ^ e' * (P' * Q)).eval ((N : ℂ) ^ (-(t : ℂ))) := by
     intro t ht
-    have ht' : ((t : ℂ)).re < σ := by simpa using ht
+    have ht' : ((t : ℂ)).re < σ := ht
     have h1 := h (t : ℂ) ht'
     have h2 := h' (t : ℂ) ht'
     have key : (N : ℂ) ^ ((m : ℂ) * (t : ℂ)) * P.eval ((N : ℂ) ^ (-(t : ℂ))) * Q'.eval ((N : ℂ) ^ (-(t : ℂ))) =
@@ -139,7 +126,7 @@ theorem X_zpow_mul_div_eq_of_forall_re_lt (hN : 1 < N) (σ : ℝ) (f : ℂ → �
   have hQr : algebraMap (Polynomial ℂ) (RatFunc ℂ) Q ≠ 0 := RatFunc.algebraMap_ne_zero hQ
   have hQr' : algebraMap (Polynomial ℂ) (RatFunc ℂ) Q' ≠ 0 := RatFunc.algebraMap_ne_zero hQ'
   have hBr := congrArg (algebraMap (Polynomial ℂ) (RatFunc ℂ)) hB
-  simp only [map_mul, map_pow, RatFunc.algebraMap_X] at hBr
+  simp only [map_mul, map_pow] at hBr
   rw [mul_div_assoc', mul_div_assoc', div_eq_div_iff hQr hQr']
   apply mul_left_cancel₀ (zpow_ne_zero M hXne)
   calc (RatFunc.X : RatFunc ℂ) ^ M * ((RatFunc.X : RatFunc ℂ) ^ (-m) * algebraMap (Polynomial ℂ) (RatFunc ℂ) P * algebraMap (Polynomial ℂ) (RatFunc ℂ) Q')
@@ -176,11 +163,11 @@ theorem RepL.congr {f g : ℂ → ℂ} {r : RatFunc ℂ} (σ' : ℝ) (hfg : ∀ 
 
 theorem Rep.const (c : ℂ) : Rep N (fun _ => c) (algebraMap ℂ (RatFunc ℂ) c) := by
   refine ⟨0, Polynomial.C c, 1, 0, one_ne_zero, ?_, fun s _ => by simp⟩
-  simp [IsScalarTower.algebraMap_apply ℂ (Polynomial ℂ) (RatFunc ℂ)]
+  simp
 
 theorem RepL.const (c : ℂ) : RepL N (fun _ => c) (algebraMap ℂ (RatFunc ℂ) c) := by
   refine ⟨0, Polynomial.C c, 1, 0, one_ne_zero, ?_, fun s _ => by simp⟩
-  simp [IsScalarTower.algebraMap_apply ℂ (Polynomial ℂ) (RatFunc ℂ)]
+  simp
 
 noncomputable def laurentRF (lo : ℤ) (d : ℕ) (γ : ℤ → ℂ) : RatFunc ℂ :=
   (RatFunc.X : RatFunc ℂ) ^ lo *
@@ -232,7 +219,7 @@ theorem coeff_finsetSum_C_mul_X_pow (d : ℕ) (c : ℕ → ℂ) (i : ℕ) :
   rw [Polynomial.finset_sum_coeff]
   simp only [Polynomial.coeff_C_mul_X_pow]
   rw [Finset.sum_ite_eq (Finset.range d) i]
-  simp [Finset.mem_range]
+  simp
 
 theorem coeff_X_pow_mul_laurentPoly (lo : ℤ) (d : ℕ) (γ : ℤ → ℂ)
     (h0 : ∀ m : ℤ, (m < lo ∨ lo + d ≤ m) → γ m = 0) (a i : ℕ) :
@@ -257,7 +244,7 @@ theorem laurentRF_eq_monomial_of_mul_eq_const (lo lo' : ℤ) (d d' : ℕ) (γ γ
   set t : ℕ := (lo + lo').toNat with ht
   set t' : ℕ := (-(lo + lo')).toNat with ht'
   have htt : (t : ℤ) = lo + lo' + t' := by
-    simp only [ht, ht']; omega
+    simp only [ht]; omega
 
   have h1 : algebraMap (Polynomial ℂ) (RatFunc ℂ) P * algebraMap (Polynomial ℂ) (RatFunc ℂ) P' *
       (RatFunc.X : RatFunc ℂ) ^ (lo + lo') = algebraMap ℂ (RatFunc ℂ) κ := by
@@ -300,10 +287,10 @@ theorem coeff_eq_of_laurentRF_eq (lo₁ lo₂ : ℤ) (d₁ d₂ : ℕ) (γ₁ γ
   set a : ℕ := (lo₁ - k - lo₂).toNat with ha
   set b : ℕ := (-(lo₁ - k - lo₂)).toNat with hb
   have hab : (a : ℤ) - lo₁ = (b : ℤ) - k - lo₂ := by
-    simp only [ha, hb]; omega
+    simp only [ha]; omega
   have hpoly : Polynomial.X ^ a * P₁ = Polynomial.C E * Polynomial.X ^ b * P₂ := by
     apply hinj
-    simp only [map_mul, map_pow, RatFunc.algebraMap_X, algebraMap_C]
+    simp only [map_mul, map_pow, RatFunc.algebraMap_X]
     have e1 : (RatFunc.X : RatFunc ℂ) ^ (a : ℕ) = RatFunc.X ^ ((a : ℤ) - lo₁) * RatFunc.X ^ lo₁ := by
       rw [← zpow_natCast, ← zpow_add₀ hXne]; congr 1; ring
     have e2 : (RatFunc.X : RatFunc ℂ) ^ (b : ℕ) = RatFunc.X ^ ((a : ℤ) - lo₁) * RatFunc.X ^ k * RatFunc.X ^ lo₂ := by
@@ -517,7 +504,7 @@ theorem law_of_mem_span {X : Type*} (W₀ : G → ℂ) (n : X → G) (ψ : X →
     rw [ih₁, ih₂, mul_add]
   | smul a W' _ ih =>
     intro x g
-    simp only [Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.smul_apply]
     rw [ih]
     ring
 
@@ -535,7 +522,7 @@ theorem smooth_of_mem_span (W₀ : G → ℂ) (K₀ : Subgroup G) (hK₀ : IsOpe
     · rw [Subgroup.coe_comap]
       refine hK₀.preimage ?_
       show Continuous fun k : G => (MulAut.conj h⁻¹) k
-      simp only [MulAut.conj_apply, inv_inv]
+      simp only [MulAut.conj_apply]
       fun_prop
     · intro k hk g
       rw [Subgroup.mem_comap] at hk
@@ -605,7 +592,7 @@ include hπv in
 theorem preimage_shell_pi (n : ℤ) :
     (fun u : (v.adicCompletion K)ˣ => π ^ n * u) ⁻¹' shell v n = USet v := by
   ext u
-  simp only [Set.mem_preimage, shell, USet, Set.mem_setOf_eq, Units.val_mul, map_mul,
+  simp only [Set.mem_preimage, shell, Set.mem_setOf_eq, Units.val_mul, map_mul,
     valued_zpow_pi v π hπv]
   constructor
   · intro h
@@ -668,7 +655,7 @@ theorem diagUnits2_unit_inv (u : (F)ˣ) : ((diagUnits2 u 1 : G2)⁻¹ : G2) = di
   rw [Units.val_mul, coe_diagUnits2, coe_diagUnits2, Units.val_one, Units.val_one, Units.val_inv_eq_inv_val]
   have h : (u : F) ≠ 0 := u.ne_zero
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem diagUnits2_unit_mem (u : (F)ˣ) (hu : Valued.v (u : F) = 1) :
     (diagUnits2 u 1 : G2) ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤ := by
@@ -771,7 +758,7 @@ theorem shell_finsum (φ : (F)ˣ → ℂ) (cπ : ℂ)
     intro n
     have e1 := TSE.setIntegral_shell_eq_pi p π hπv (selfDualHaarAt ℚ p) n
       (fun y : (F)ˣ => W y * φ y * ((modulus (y : F) : ℝ) : ℂ) ^ z)
-    simp only [TSE.shell, TSE.mulHaar] at e1
+    simp only [TSE.shell] at e1
     rw [e1]
     have e2 : ∀ u ∈ TSE.USet p,
         W (π ^ n * u) * φ (π ^ n * u) * ((modulus ((π ^ n * u : (F)ˣ) : F) : ℝ) : ℂ) ^ z
@@ -783,7 +770,7 @@ theorem shell_finsum (φ : (F)ˣ → ℂ) (cπ : ℂ)
       simp only [hq]
       ring
     rw [setIntegral_congr_fun (TSE.measurableSet_USet p) e2, integral_const_mul]
-    simp only [hT, hA]
+    simp only [hT]
     rfl
 
   have hT0 : ∀ n ∉ Finset.image (fun j : ℕ => lo + (j : ℤ)) (Finset.range d), T n = 0 := by
@@ -990,7 +977,7 @@ theorem mainMu
       rw [this]
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [cpow_shell_primal q hq0]
-      simp only [hγ, hA]
+      simp only [hγ]
       ring
     · refine RepL.laurent hN1 σ₁ _ (1 - lo₂ - d₂) d₂ (γd w) (fun s hs => ?_)
       have hint := h3 s hs
@@ -1031,10 +1018,10 @@ theorem mainMu
     obtain ⟨P, Q, Pd, Qd, m, md, σ₀, σ₁, hQ, hQd, h1, h2, h3, h4, h5⟩ := hC1 w hw
     have er : r = (RatFunc.X : RatFunc ℂ) ^ (-m) *
         (algebraMap (Polynomial ℂ) (RatFunc ℂ) P / algebraMap (Polynomial ℂ) (RatFunc ℂ) Q) :=
-      Rep.unique hN1 hr ⟨σ₀, P, Q, m, hQ, rfl, fun s hs => by simpa only [hZf] using h2 s hs⟩
+      Rep.unique hN1 hr ⟨σ₀, P, Q, m, hQ, rfl, fun s hs => by simpa only using h2 s hs⟩
     have erd : rd = (RatFunc.X : RatFunc ℂ) ^ (-md) *
         (algebraMap (Polynomial ℂ) (RatFunc ℂ) Pd / algebraMap (Polynomial ℂ) (RatFunc ℂ) Qd) :=
-      RepL.unique hN1 hrd ⟨σ₁, Pd, Qd, md, hQd, rfl, fun s hs => by simpa only [hZdf] using h4 s hs⟩
+      RepL.unique hN1 hrd ⟨σ₁, Pd, Qd, md, hQd, rfl, fun s hs => by simpa only using h4 s hs⟩
     have hid := ratFunc_eq_of_forall_cpow_mul_eval_eq hN1 (Γd * Pd * Q) (Γn * P * Qd) md (a + m) (fun s => by
       have e : ((Ideal.absNorm p.asIdeal : ℕ) : ℂ) ^ (((a + m : ℤ) : ℂ) * s) =
           ((Ideal.absNorm p.asIdeal : ℕ) : ℂ) ^ ((a : ℂ) * s) * ((Ideal.absNorm p.asIdeal : ℕ) : ℂ) ^ ((m : ℂ) * s) := by
@@ -1137,7 +1124,7 @@ theorem exists_const_setIntegral_eq_smul :
     refine (⟨Units.isEmbedding_val₀, ?_⟩ : Topology.IsOpenEmbedding (Units.val : (F)ˣ → F)).locallyCompactSpace
     have : Set.range (Units.val : (F)ˣ → F) = {x | x ≠ 0} := by
       ext x
-      simp only [Set.mem_range, Set.mem_setOf_eq]
+      simp only [Set.mem_range]
       exact ⟨by rintro ⟨u, rfl⟩; exact u.ne_zero, fun hx => ⟨Units.mk0 x hx, rfl⟩⟩
     rw [this]; exact isOpen_ne
   refine ⟨ν.haarScalarFactor (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))), fun f => ?_⟩

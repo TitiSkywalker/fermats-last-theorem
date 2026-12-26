@@ -1,11 +1,14 @@
-import Mathlib.RingTheory.LocalRing.Quotient
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.Ideal.Over
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import P2M.Util
+module
+public import Mathlib.RingTheory.LocalRing.Quotient
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaLemma_exists_pow_smul_corner_mem_maximalIdeal_smul
 
 set_option autoImplicit false
@@ -74,7 +77,7 @@ theorem solution
     (f := ((cornerSubmodule (M := V) (S.e i)).subtype.restrictScalars 𝒪)) key
   rw [Submodule.map_smul''] at hmap
   replace hmap := Submodule.smul_mono (le_refl (IsLocalRing.maximalIdeal 𝒪 ^ k)) (le_top (a := Submodule.map _ ⊤)) hmap
-  simp only [LinearMap.restrictScalars_apply, Submodule.subtype_apply] at hmap
+  simp only [LinearMap.restrictScalars_apply] at hmap
   have hcoe : ((((x ^ n) • (⟨v, hv⟩ : ↥(cornerSubmodule (M := V) (S.e i)))) :
       ↥(cornerSubmodule (M := V) (S.e i))) : V) = (b ^ n) • v := by
     rw [IdempotentSplitting.coe_cornerSmul, hxdef, ← map_pow,

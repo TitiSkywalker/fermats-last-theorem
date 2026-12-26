@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_ModularCurve_CuspSpace
-import P2M.Util
-import P2M.Sol.S_ModularCurve_Period_six_mul_finrank_parabolicHoms_add_le_index
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_ModularCurve_CuspSpace
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_Period_six_mul_finrank_parabolicHoms_add_le_index
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped MatrixGroups
 theorem ModularCurve.Period.six_mul_finrank_parabolicHoms_add_le_index (N : ℕ) [NeZero N]

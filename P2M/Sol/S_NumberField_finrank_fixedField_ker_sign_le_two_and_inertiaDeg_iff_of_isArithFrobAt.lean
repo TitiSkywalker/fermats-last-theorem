@@ -1,9 +1,13 @@
-import Mathlib.NumberTheory.RamificationInertia.HilbertTheory
-import Mathlib.RingTheory.Frobenius
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.GroupTheory.Perm.Sign
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import P2M.Util
+module
+public import Mathlib.NumberTheory.RamificationInertia.HilbertTheory
+public import Mathlib.RingTheory.Frobenius
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_finrank_fixedField_ker_sign_le_two_and_inertiaDeg_iff_of_isArithFrobAt
 
 set_option autoImplicit false
@@ -27,7 +31,7 @@ theorem card_le_of_forall_pow_eq {K : Type*} [CommRing K] [IsDomain K] [Finite K
   rw [Nat.card_eq_fintype_card, ← Finset.card_univ, ← hdeg]
   refine card_le_degree_of_subset_roots fun x _ ↦ ?_
   rw [mem_roots hne]
-  simp [Polynomial.IsRoot, h x]
+  simp [h x]
 
 variable {E L : Type} [Field E] [NumberField E] [Field L] [NumberField L] [Algebra E L]
 variable (F : IntermediateField E L)
@@ -96,7 +100,7 @@ theorem isArithFrobAt_one_iff [IsGalois E F] (P : Ideal (𝓞 E)) (W : Ideal (�
       obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective y
       have := h.mk_apply x
       rw [hunder] at this
-      simpa using this.symm
+      exact this.symm
     rw [hcardW] at hle
     have hf : P.inertiaDeg' W ≤ 1 := by
       by_contra hcon
@@ -122,7 +126,7 @@ theorem restrictNormal_eq_one_iff_inertiaDeg_under_eq_one [IsGalois E L] [IsGalo
   set w₀ : HeightOneSpectrum (𝓞 F) := Q.under (𝓞 F) with hw₀def
   have hw₀ : w₀.under (𝓞 E) = v := by
     ext1
-    simp only [hw₀def, HeightOneSpectrum.under_asIdeal, Ideal.under_under]
+    simp only [HeightOneSpectrum.under_asIdeal, Ideal.under_under]
     rw [← hQ]; rfl
   haveI : w₀.asIdeal.LiesOver v.asIdeal := ⟨by rw [← hw₀]; rfl⟩
   haveI : w₀.asIdeal.IsMaximal := w₀.isMaximal

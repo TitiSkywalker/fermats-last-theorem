@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Theorems.Thm_HeckeCharacter_archRealProjTau_unitsMap_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Theorems.Thm_HeckeCharacter_archRealProjTau_unitsMap_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCharacter_archSign_unitsMap_algebraMap_mul_iff
 
 set_option autoImplicit false

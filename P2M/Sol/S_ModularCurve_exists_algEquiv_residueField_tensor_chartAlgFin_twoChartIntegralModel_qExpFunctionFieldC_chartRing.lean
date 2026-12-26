@@ -1,29 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_JacJ1_ChartAlgebra
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ModularCurve_exists_algHom_tensor_chartAlg_twoChartIntegralModel_qExpFunctionFieldC_injective_isIntegrallyClosed
-import Theorems.Thm_ModularCurve_exists_gaussIntegral_lift_isIntegral_of_isIntegral_qExpFunctionFieldC_residueField_of_not_dvd
-import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC_residue_mul_eq
-import Theorems.Thm_ModularCurve_chartRing_laurentBaseChange_le_span_coeffEmb_chartAlg
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isDomain_tensorProduct_chartAlg_of_finrank_le_finrank_adjoin_range
-import Theorems.Thm_ModularCurve_exists_valuationSubring_ringHom_laurentSeries_qExpFunctionFieldC_of_liesOverPrime
-import Theorems.Thm_CohCarrier_exists_eq_gammaH_of_gamma1_le_of_le_gamma0
-import Theorems.Thm_ModularCurve_index_gammaH_le_finrank_adjoin_jqModC_qExpFunctionFieldC_residueField
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_laurentBaseChange_qExpFunctionFieldC_le_index
-import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
-import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_residueField
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
-import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_JacJ1_ChartAlgebra
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ModularCurve_exists_algHom_tensor_chartAlg_twoChartIntegralModel_qExpFunctionFieldC_injective_isIntegrallyClosed
+public import Theorems.Thm_ModularCurve_exists_gaussIntegral_lift_isIntegral_of_isIntegral_qExpFunctionFieldC_residueField_of_not_dvd
+public import Theorems.Thm_ModularCurve_chartRing_laurentBaseChange_le_span_coeffEmb_chartAlg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algEquiv_residueField_tensor_chartAlgFin_twoChartIntegralModel_qExpFunctionFieldC_chartRing
 attribute [-instance] TateModule.instModule TateModule.instSMul CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-instance] AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite
@@ -602,7 +593,7 @@ theorem assemble
     rw [hE]
     have h1 : ψ (asEquiv Γ ℓ A S (a ⊗ₜ (1 : S))) = constantsHom' Γ A a := by
       rw [hψ, hcT]
-      have : embS Γ ℓ S 1 = 1 := Subtype.ext (by simp [embS])
+      have : embS Γ ℓ S 1 = 1 := Subtype.ext (by simp)
       rw [this, mul_one]
     have h2 : π ⟨ψ (asEquiv Γ ℓ A S (a ⊗ₜ (1 : S))), (hB _).mpr ⟨_, rfl⟩⟩ =
         algebraMap kA ↥(qExpFunctionFieldC kA Γ) (residue ↥A a) := by
@@ -750,7 +741,7 @@ theorem mem_or_neg_mem_gammaH (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ)
     rw [CongruenceSubgroup.Gamma0_mem] at h0 ⊢
     simp [h0]
   have hneg : CohCarrier.gamma0Units M ⟨-γ, h0'⟩ = -CohCarrier.gamma0Units M ⟨γ, h0⟩ := by
-    ext; simp [CohCarrier.val_gamma0Units, CongruenceSubgroup.Gamma0Map]
+    ext; simp [CongruenceSubgroup.Gamma0Map]
   rcases eq_one_or_eq_neg_one_of_mem_zpowers hz with rfl | rfl
   · left
     rw [mul_one] at huz
@@ -806,7 +797,7 @@ theorem solution
   haveI : IsPrincipalIdealRing ↥(GaloisRep.ratLocalizedAt p) := GaloisRep.isPrincipalIdealRing_ratLocalizedAt p
   haveI : IsFractionRing ↥(GaloisRep.ratLocalizedAt p) ℚ := GaloisRep.isFractionRing_ratLocalizedAt p
   haveI : (CohCarrier.GammaH M H).FiniteIndex := Subgroup.finiteIndex_of_le hΓ₁
-  have hT : ModularGroup.T ∈ CohCarrier.GammaH M H := hΓ₁ (by rw [CongruenceSubgroup.Gamma1_mem]; simp [ModularGroup.T])
+  have hT : ModularGroup.T ∈ CohCarrier.GammaH M H := hΓ₁ (by rw [CongruenceSubgroup.Gamma1_mem]; simp)
 
   have hK : qExpFunctionFieldC ℚ (CohCarrier.GammaH M H) = laurentBaseChange ℚ (qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)) := (laurentBaseChange_rat _).symm
   have hj' : ((j : LaurentSeries ℚ)) = coeffEmb ℚ jq := by rw [hj, coeffEmb_rat]; rfl
@@ -979,7 +970,7 @@ theorem solution
          rw [← hC]; rfl)
     have h2 : A.subtype (ρ r) = algebraMap ℚ (AlgebraicClosure ℚ) (r : ℚ) := by
       have := congrArg (fun φ : ↥(GaloisRep.ratLocalizedAt p) →+* AlgebraicClosure ℚ => φ r) hρ
-      first | simpa using this | (simp at this; exact this) | exact this
+      first | exact this | (simp at this; exact this) | exact this
     rw [h1, h2, algebraMap_laurentSeries_eq_single, algebraMap_laurentSeries_eq_single]
     change coeffMap (algebraMap ℚ (AlgebraicClosure ℚ)) (HahnSeries.single 0 (r : ℚ)) = _
     rw [coeffMap_single]
@@ -1230,7 +1221,7 @@ theorem solution
         unfold Ideal.map
         congr 1
         ext y
-        simp only [Set.mem_image, SetLike.mem_coe, RingHom.coe_comp, Function.comp_apply]
+        simp only [SetLike.mem_coe, RingHom.coe_comp, Function.comp_apply]
         have heψa : ∀ a : ↥A, eψ.toRingHom (algebraMap ↥A (FisoK.AS (CohCarrier.GammaH M H) p A S) a) =
             (⟨FisoK.constantsHom' (CohCarrier.GammaH M H) A a, hconstB a⟩ : ↥B) := by
           intro a; apply Subtype.ext; change ψ (algebraMap ↥A _ a) = _; rw [AlgHom.commutes, hcT]

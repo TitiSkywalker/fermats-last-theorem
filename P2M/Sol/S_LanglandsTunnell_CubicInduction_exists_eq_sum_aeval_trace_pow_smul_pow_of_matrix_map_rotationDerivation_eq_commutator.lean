@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_eq_sum_aeval_trace_pow_smul_pow_of_matrix_map_rotationDerivation_eq_commutator
 
 set_option autoImplicit false
@@ -131,7 +137,7 @@ theorem D_Y_jj (hij : i ≠ j) : admD i j (admY j j) = -(2 * admY i j) := by
 
 theorem D_Y_ij (hij : i ≠ j) : admD i j (admY i j) = admY j j - admY i i := by
   rw [D_Y_eq]
-  simp only [if_true, hij, if_false, Ne.symm hij]
+  simp only [if_true, hij, Ne.symm hij]
   ring
 
 theorem D_Y_ik (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) : admD i j (admY i k) = admY j k := by
@@ -152,7 +158,7 @@ theorem D_C_mul (c : ℂ) (x : admP) : admD i j (C c * x) = C c * admD i j x := 
   rw [← smul_eq_C_mul, ← smul_eq_C_mul, Derivation.map_smul]
 
 theorem C2I_mul_C2I : (C (2 * Complex.I) : admP) * C (2 * Complex.I) = -4 := by
-  rw [← C_mul, show (2 * Complex.I) * (2 * Complex.I) = (-4 : ℂ) by ring_nf; simp [Complex.I_sq]]
+  rw [← C_mul, show (2 * Complex.I) * (2 * Complex.I) = (-4 : ℂ) by ring_nf; simp]
   simp only [map_neg, map_ofNat]
 
 theorem CI_mul_CI : (C Complex.I : admP) * C Complex.I = -1 := by
@@ -253,27 +259,26 @@ theorem Y_mem_range (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) (a b : Fin 3
 
   have hii : admY i i ∈ (Φ i j k).range := by
     refine (AlgHom.mem_range (Φ i j k)).2 ⟨C (1 / 2) * (X 0 + C (1 / 2) * (X 1 + X 2)), ?_⟩
-    simp only [map_mul (Φ i j k), map_add (Φ i j k), Φ_C, Φ_X, eig, Fin.isValue, Matrix.cons_val_zero,
+    simp only [map_mul (Φ i j k), map_add (Φ i j k), Φ_C, Φ_X, eig, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
     linear_combination (C (1 / 2 : ℂ) * (admY i i - admY j j) + admY i i) * r1
   have hjj : admY j j ∈ (Φ i j k).range := by
     refine (AlgHom.mem_range (Φ i j k)).2 ⟨C (1 / 2) * (X 0 - C (1 / 2) * (X 1 + X 2)), ?_⟩
-    simp only [map_mul (Φ i j k), map_add (Φ i j k), map_sub (Φ i j k), Φ_C, Φ_X, eig, Fin.isValue,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+    simp only [map_mul (Φ i j k), map_add (Φ i j k), map_sub (Φ i j k), Φ_C, Φ_X, eig, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
     linear_combination (-(C (1 / 2 : ℂ) * (admY i i - admY j j)) + admY j j) * r1
   have hkk : admY k k ∈ (Φ i j k).range := (AlgHom.mem_range (Φ i j k)).2 ⟨X 3, by rw [Φ_X]; rfl⟩
   have hij' : admY i j ∈ (Φ i j k).range := by
     refine (AlgHom.mem_range (Φ i j k)).2 ⟨C (-Complex.I / 4) * (X 1 - X 2), ?_⟩
-    simp only [map_mul (Φ i j k), map_sub (Φ i j k), Φ_C, Φ_X, eig, Fin.isValue, Matrix.cons_val_zero,
+    simp only [map_mul (Φ i j k), map_sub (Φ i j k), Φ_C, Φ_X, eig, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
     linear_combination (admY i j) * r3
   have hik' : admY i k ∈ (Φ i j k).range := by
     refine (AlgHom.mem_range (Φ i j k)).2 ⟨C (1 / 2) * (X 4 + X 5), ?_⟩
-    simp only [map_mul (Φ i j k), map_add (Φ i j k), Φ_C, Φ_X, eig, Fin.isValue, Matrix.cons_val]
+    simp only [map_mul (Φ i j k), map_add (Φ i j k), Φ_C, Φ_X, eig, Matrix.cons_val]
     linear_combination (admY i k) * r1
   have hjk' : admY j k ∈ (Φ i j k).range := by
     refine (AlgHom.mem_range (Φ i j k)).2 ⟨C (-Complex.I / 2) * (X 4 - X 5), ?_⟩
-    simp only [map_mul (Φ i j k), map_sub (Φ i j k), Φ_C, Φ_X, eig, Fin.isValue, Matrix.cons_val]
+    simp only [map_mul (Φ i j k), map_sub (Φ i j k), Φ_C, Φ_X, eig, Matrix.cons_val]
     linear_combination (admY j k) * r4
   rcases tri a with rfl | rfl | rfl <;> rcases tri b with rfl | rfl | rfl
   · exact hii
@@ -347,7 +352,7 @@ theorem Ψ_Φ_X (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) (n : Fin 6) : Ψ
     rcases Ψ_Y' i j k j k with h | h <;> rw [h] <;> simp [ψval, hjk, Ne.symm hjk, Ne.symm hij, Ne.symm hik]
   rw [Φ_X]
   fin_cases n <;>
-    simp only [eig, Fin.zero_eta, Fin.mk_one, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [eig, Fin.zero_eta, Fin.mk_one, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.cons_val, Matrix.head_cons, Matrix.tail_cons]
   · rw [map_add, vii, vjj]
     linear_combination (X 0 : admQ) * r1
@@ -418,7 +423,7 @@ theorem balanced_of_wsum_eq_zero {m : Fin 6 →₀ ℕ} (h : wsum m = 0) : 2 * m
   unfold wsum at h
   rw [Fin.sum_univ_six] at h
   simp only [wtv, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val, Matrix.head_cons,
-    Matrix.tail_cons, mul_zero, zero_add] at h
+    Matrix.tail_cons, zero_add] at h
   have h' : ((2 * m 2 + m 5 : ℕ) : ℂ) * Complex.I = ((2 * m 1 + m 4 : ℕ) : ℂ) * Complex.I := by
     push_cast
     linear_combination h
@@ -451,7 +456,7 @@ theorem restrictDiag_comp_Φ (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
   refine algHom_ext fun n => ?_
   rw [AlgHom.comp_apply, Φ_X, ρ, aeval_X]
   fin_cases n <;>
-    simp only [eig, Fin.zero_eta, Fin.mk_one, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [eig, Fin.zero_eta, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.cons_val, Matrix.head_cons, Matrix.tail_cons, map_add, map_sub, map_mul,
       restrictDiag_Y, restrictDiag_C, if_true, hij, hik, hjk, if_false, mul_zero, add_zero, sub_zero]
 
@@ -459,7 +464,7 @@ theorem rename_swap_ρ_monomial (hik : i ≠ k) (hjk : j ≠ k) (m : Fin 6 →�
     (hm : 2 * m 2 + m 5 = 2 * m 1 + m 4) :
     rename (Equiv.swap i j) (ρ i j k (monomial m r)) = ρ i j k (monomial m r) := by
   rw [ρ, aeval_monomial, Finsupp.prod_fintype _ _ (fun _ => pow_zero _), Fin.prod_univ_six]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val, Matrix.head_cons,
+  simp only [Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val, Matrix.head_cons,
     Matrix.tail_cons, map_mul, map_pow, map_add, map_sub, rename_X, Equiv.swap_apply_left, Equiv.swap_apply_right,
     Equiv.swap_apply_of_ne_of_ne (Ne.symm hik) (Ne.symm hjk), map_zero, AlgHom.commutes]
   by_cases h45 : m 4 = 0 ∧ m 5 = 0
@@ -555,12 +560,12 @@ theorem zidx_eq_of_ge {a b : Fin 3} (hab : b ≤ a) (hne : a ≠ b) : zidx a b =
 
 theorem D_expand (i j : Fin 3) (q : admP) : admD i j q = ∑ v : admIdx, admD i j (X v) * pderiv v q := by
   induction q using MvPolynomial.induction_on with
-  | C a => simp [derivation_C]
+  | C a => simp
   | add p q hp hq => simp only [map_add, hp, hq, mul_add, Finset.sum_add_distrib]
   | mul_X p v hp =>
     rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, hp]
     simp only [Derivation.leibniz, smul_eq_mul, pderiv_X, Pi.single_apply, mul_add, Finset.sum_add_distrib,
-      mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ]
     rw [Finset.mul_sum, mul_comm p]
     congr 1
     exact Finset.sum_congr rfl fun u _ => by ring
@@ -666,7 +671,7 @@ theorem emb_restrictDiag (q : admP) : admemb (restrictDiag q) = killOff q := by
   by_cases h : a = b
   · subst h
     simp [admemb, restrictDiag, killOff]
-  · simp [admemb, restrictDiag, killOff, h]
+  · simp [restrictDiag, killOff, h]
 
 theorem weight_eq_zero_iff (m : admIdx →₀ ℕ) :
     Finsupp.weight wt m = 0 ↔ ∀ v ∈ m.support, v.1.1 = v.1.2 := by
@@ -725,7 +730,7 @@ theorem restrictDiag_trace_pow (m : ℕ) : restrictDiag ((admY ^ m).trace) = psu
   have h1 : (admY ^ m).map restrictDiag = (admY.map restrictDiag) ^ m := by
     simpa only [AlgHom.mapMatrix_apply] using map_pow restrictDiag.mapMatrix admY m
   rw [Y_map_restrictDiag, Matrix.diagonal_pow] at h1
-  simp only [Matrix.trace, Matrix.diag, map_sum, psum]
+  simp only [Matrix.trace, Matrix.diag, map_sum]
   refine Finset.sum_congr rfl fun a _ => ?_
   have := congrFun (congrFun h1 a) a
   rw [Matrix.map_apply, Matrix.diagonal_apply_eq] at this
@@ -889,7 +894,7 @@ theorem wsum_eq (m : Fin 6 →₀ ℕ) :
   unfold wsum
   rw [Fin.sum_univ_six]
   simp only [wtv, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val, Matrix.head_cons,
-    Matrix.tail_cons, mul_zero, zero_add]
+    Matrix.tail_cons, mul_zero]
   push_cast
   ring
 
@@ -898,7 +903,7 @@ theorem ρ_monomial (m : Fin 6 →₀ ℕ) (r : ℂ) :
       C r * ((X i + X j) ^ m 0 * (X i - X j) ^ m 1 * (X i - X j) ^ m 2 * X k ^ m 3 *
         (0 : MvPolynomial (Fin 3) ℂ) ^ m 4 * (0 : MvPolynomial (Fin 3) ℂ) ^ m 5) := by
   rw [ρ, aeval_monomial, Finsupp.prod_fintype _ _ (fun _ => pow_zero _), Fin.prod_univ_six, algebraMap_eq]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val, Matrix.head_cons,
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Matrix.head_cons,
     Matrix.tail_cons]
 
 theorem restrictDiag_eq_zero_of_D_eq_I_smul (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) (p : admP) (lam : ℂ)
@@ -970,7 +975,7 @@ theorem rename_swap_restrictDiag_eq_neg_of_D_eq_two_I_smul (hij : i ≠ j) (hik 
         exact ⟨m 2, by omega⟩
     rw [h4, h5]
     simp only [map_mul, map_pow, map_add, map_sub, rename_X, rename_C, Equiv.swap_apply_left, Equiv.swap_apply_right,
-      Equiv.swap_apply_of_ne_of_ne (Ne.symm hik) (Ne.symm hjk), pow_zero, mul_one]
+      Equiv.swap_apply_of_ne_of_ne (Ne.symm hik) (Ne.symm hjk), mul_one]
     have e1 : (X j + X i : MvPolynomial (Fin 3) ℂ) = X i + X j := add_comm _ _
     have e2 : (X j - X i : MvPolynomial (Fin 3) ℂ) ^ m 1 * (X j - X i) ^ m 2 = -((X i - X j) ^ m 1 * (X i - X j) ^ m 2) := by
       rw [← pow_add, ← pow_add, ← neg_sub (X i) (X j), Odd.neg_pow hodd]
@@ -1000,9 +1005,9 @@ variable (hM : IsEqv M) {a b k : Fin 3} (hab : a ≠ b) (hak : a ≠ k) (hbk : b
 include hM hab hak hbk
 
 theorem D_ak : admD a b (M a k) = M b k := by
-  rw [D_entry hM]; simp [hab, hak.symm, Ne.symm hbk, hak]
+  rw [D_entry hM]; simp [hab, hak.symm, Ne.symm hbk]
 theorem D_bk : admD a b (M b k) = -M a k := by
-  rw [D_entry hM]; simp [hab, hab.symm, hak.symm, hbk.symm]
+  rw [D_entry hM]; simp [hab.symm, hak.symm, hbk.symm]
 theorem D_ka : admD a b (M k a) = M k b := by
   rw [D_entry hM]; simp [hab, hak.symm, hbk.symm]
 theorem D_kb : admD a b (M k b) = -M k a := by
@@ -1132,7 +1137,7 @@ theorem vieta_two : (X 2 : P3) ^ 3 = esymm (Fin 3) ℂ 1 * X 2 ^ 2 - esymm (Fin 
     simp
   rw [hz, Polynomial.eval_finset_sum] at h2
   simp only [Fintype.card_fin, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X,
-    Finset.sum_range_succ, Finset.sum_range_zero, zero_add, esymm_zero, map_one, one_mul] at h2
+    Finset.sum_range_succ, zero_add, esymm_zero, map_one, one_mul] at h2
   norm_num at h2
   rw [← esymm_one] at h2
   linear_combination h2
@@ -1143,7 +1148,7 @@ theorem inW_iff (g : P3) : InW g ↔ ∃ r₀ r₁ r₂ : P3, g = evE r₀ + evE
   constructor
   · rintro ⟨r, rfl⟩
     refine ⟨r 0, r 1, r 2, ?_⟩
-    rw [Fin.sum_univ_three]; simp [pow_zero, pow_one]
+    rw [Fin.sum_univ_three]; simp [pow_one]
   · rintro ⟨r₀, r₁, r₂, rfl⟩
     refine ⟨![r₀, r₁, r₂], ?_⟩
     rw [Fin.sum_univ_three]; simp
@@ -1363,7 +1368,7 @@ theorem exists_traces_of_isEqv {M : Matrix (Fin 3) (Fin 3) admP} (hM : IsEqv M) 
       have h' := congrArg (rename (Equiv.swap a 2)) h
       rw [rename_rename] at h'
       have hid : (Equiv.swap a 2 ∘ Equiv.swap a 2 : Fin 3 → Fin 3) = id := by
-        funext x; simp [Equiv.swap_apply_self]
+        funext x; simp
       rw [hid, rename_id, h2, map_sum, AlgHom.id_apply] at h'
       rw [h']
       refine Finset.sum_congr rfl fun n _ => ?_

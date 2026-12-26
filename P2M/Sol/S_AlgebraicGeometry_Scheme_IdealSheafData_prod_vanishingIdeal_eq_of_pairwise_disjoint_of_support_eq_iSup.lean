@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_prod_vanishingIdeal_eq_of_pairwise_disjoint_of_support_eq_iSup
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem solution
     rw [Scheme.IdealSheafData.ideal_mul, Scheme.IdealSheafData.ideal_inf, Pi.mul_apply, Pi.inf_apply]
     apply Ideal.mul_eq_inf_of_coprime
     have := congrArg (fun L : Y.IdealSheafData => L.ideal U) h
-    simpa [Scheme.IdealSheafData.ideal_sup, Scheme.IdealSheafData.ideal_top] using this
+    simpa [Scheme.IdealSheafData.ideal_top] using this
 
   have hcop : ∀ I K : Y.IdealSheafData, Disjoint I.support K.support → I ⊔ K = ⊤ := by
     intro I K h

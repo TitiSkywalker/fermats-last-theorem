@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_bialgHom_of_schemeHomOver_of_forall_mul
 
 p2m_open "CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_bialgHom_of_schemeHomOver_of_forall_mul.GoodReductionJacobian"
@@ -114,7 +120,7 @@ theorem GoodReductionJacobian.RelativeGroupLaw.exists_bialgHom_of_schemeHomOver_
 
     have hid : (Algebra.TensorProduct.lmul' R (S := T)).comp (Algebra.TensorProduct.map ι₁ ι₂) = AlgHom.id R T := by
       ext a
-      all_goals (simp [ι₁, ι₂]; try rfl)
+      all_goals (simp [ι₂]; try rfl)
 
     have hF1 : (WithConv.toConv ι₁ * WithConv.toConv ι₂ : WithConv (H' →ₐ[R] T)).ofConv = Bialgebra.comulAlgHom R H' := by
       rw [AlgHom.convMul_def, WithConv.ofConv_toConv, ← AlgHom.comp_assoc, hid, AlgHom.id_comp]

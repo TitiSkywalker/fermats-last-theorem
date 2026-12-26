@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Theorems.Thm_ModularCurve_coe_atkinLehnerInvolutionFull_mul_eq_of_coe_eq
-import Theorems.Thm_ModularCurve_coe_atkinLehnerInvolutionFull_mul_eq_qExpand_of_coe_eq_qExpand
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Theorems.Thm_ModularCurve_coe_atkinLehnerInvolutionFull_mul_eq_of_coe_eq
+public import Theorems.Thm_ModularCurve_coe_atkinLehnerInvolutionFull_mul_eq_qExpand_of_coe_eq_qExpand
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_w_hom_comp_eq_comp_w_hom_of_pinned
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -37,7 +42,7 @@ private theorem comm_of_chart (N₀ q : ℕ) [NeZero N₀] [Fact q.Prime] (hqN :
   haveI : IsProper (DRLevel.toBase N₀ q) := 𝔓.isProper
   haveI := isDominant_ιFin (N₀ * ℓ * q) q
   have hring : 𝔓'.theta.toRingEquiv.toRingHom.comp ι.toRingHom = ι.toRingHom.comp 𝔓.theta.toRingEquiv.toRingHom :=
-    RingHom.ext fun b => by simpa using hθ b
+    RingHom.ext fun b => hθ b
   refine ext_of_isDominant_of_isSeparated (DRLevel.toBase N₀ q) ?_ (IgusaScheme.ιFin (N₀ * ℓ * q) q) ?_
   · rw [Category.assoc, Category.assoc, π.2, 𝔓'.w_over, 𝔓.w_over, π.2]
   · calc IgusaScheme.ιFin (N₀ * ℓ * q) q ≫ 𝔓'.w.hom ≫ π.1

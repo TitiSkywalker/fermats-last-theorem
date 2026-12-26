@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateDimensionShift
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateDimensionShift
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_tateDelta_comp_tateDelta_eq_neg_of_hom
 
 set_option autoImplicit false
@@ -71,11 +77,11 @@ theorem exists_preimage {S : ShortComplex (Rep.{u} k G)} (hS : S.ShortExact) (v 
 
 theorem sq_f {S T : ShortComplex (Rep.{u} k G)} (τ : S ⟶ T) (t : S.X₁) : τ.τ₂.hom (S.f.hom t) = T.f.hom (τ.τ₁.hom t) := by
   have := congrArg (fun φ => φ.hom t) τ.comm₁₂
-  simpa [Rep.comp_apply] using this.symm
+  simpa using this.symm
 
 theorem sq_g {S T : ShortComplex (Rep.{u} k G)} (τ : S ⟶ T) (t : S.X₂) : τ.τ₃.hom (S.g.hom t) = T.g.hom (τ.τ₂.hom t) := by
   have := congrArg (fun φ => φ.hom t) τ.comm₂₃
-  simpa [Rep.comp_apply] using this.symm
+  simpa using this.symm
 
 end P2mS26GC
 
@@ -242,7 +248,7 @@ noncomputable abbrev mR {A B : Rep.{u} k G} (φ : A ⟶ B) (n : ℕ) : ((Fin n �
 
 theorem mR_apply {A B : Rep.{u} k G} (φ : A ⟶ B) (n : ℕ) (t : (Fin n → G) →₀ A) (a : Fin n → G) :
     mR φ n t a = φ.hom (t a) := by
-  simp [mR, Finsupp.mapRange.linearMap_apply]
+  simp [mR]
 
 theorem g_f_apply (S : ShortComplex (Rep.{u} k G)) (a : S.X₁) : S.g.hom (S.f.hom a) = 0 := by
   rw [← Rep.comp_apply, S.zero]
@@ -254,7 +260,7 @@ theorem f_injective {S : ShortComplex (Rep.{u} k G)} (hS : S.ShortExact) : Funct
 theorem mR_injective {S : ShortComplex (Rep.{u} k G)} (hS : S.ShortExact) (n : ℕ) : Function.Injective (mR S.f n) :=
   fun s t h => Finsupp.ext fun a => f_injective hS (by
     have := congrArg (fun r => r a) h
-    simpa [mR_apply] using this)
+    simpa using this)
 
 theorem exists_lift {S : ShortComplex (Rep.{u} k G)} (hS : S.ShortExact) (n : ℕ) (z : (Fin n → G) →₀ S.X₃) :
     ∃ y : (Fin n → G) →₀ S.X₂, mR S.g n y = z := by
@@ -282,12 +288,12 @@ theorem d_mR {A B : Rep.{u} k G} (φ : A ⟶ B) (n : ℕ) (t : (Fin (n + 1) → 
 theorem d_d_apply (A : Rep.{u} k G) (n : ℕ) (x : (Fin (n + 2) → G) →₀ A) :
     (inhomogeneousChains.d A n).hom ((inhomogeneousChains.d A (n + 1)).hom x) = 0 := by
   have := congrArg (fun φ => φ.hom x) (inhomogeneousChains.d_comp_d (A := A) (n := n))
-  simpa [ModuleCat.hom_comp] using this
+  simpa using this
 
 theorem d_iCycles (A : Rep.{u} k G) (n : ℕ) (x : cycles A (n + 1)) :
     (inhomogeneousChains.d A n).hom ((iCycles A (n + 1)).hom x) = 0 := by
   have := congrArg (fun φ => φ.hom x) ((inhomogeneousChains A).iCycles_d (n + 1) n)
-  simpa [ModuleCat.hom_comp] using this
+  simpa using this
 
 theorem π_surjective (A : Rep.{u} k G) (n : ℕ) : Function.Surjective (groupHomology.π A n).hom :=
   (ModuleCat.epi_iff_surjective ((inhomogeneousChains A).homologyπ n)).1 inferInstance
@@ -304,14 +310,14 @@ theorem mR_sq_f {S T : ShortComplex (Rep.{u} k G)} (τ : S ⟶ T) (n : ℕ) (t :
   refine Finsupp.ext fun a => ?_
   rw [mR_apply, mR_apply, mR_apply, mR_apply]
   have := congrArg (fun φ => φ.hom (t a)) τ.comm₁₂
-  simpa [Rep.comp_apply] using this.symm
+  simpa using this.symm
 
 theorem mR_sq_g {S T : ShortComplex (Rep.{u} k G)} (τ : S ⟶ T) (n : ℕ) (t : (Fin n → G) →₀ S.X₂) :
     mR τ.τ₃ n (mR S.g n t) = mR T.g n (mR τ.τ₂ n t) := by
   refine Finsupp.ext fun a => ?_
   rw [mR_apply, mR_apply, mR_apply, mR_apply]
   have := congrArg (fun φ => φ.hom (t a)) τ.comm₂₃
-  simpa [Rep.comp_apply] using this.symm
+  simpa using this.symm
 
 end P2mS26GH
 
@@ -501,11 +507,11 @@ theorem exists_preimage {S : ShortComplex (Rep.{u} k G)} (hS : S.ShortExact) (v 
 
 theorem sq_f {S T : ShortComplex (Rep.{u} k G)} (τ : S ⟶ T) (t : S.X₁) : τ.τ₂.hom (S.f.hom t) = T.f.hom (τ.τ₁.hom t) := by
   have := congrArg (fun φ => φ.hom t) τ.comm₁₂
-  simpa [Rep.comp_apply] using this.symm
+  simpa using this.symm
 
 theorem sq_g {S T : ShortComplex (Rep.{u} k G)} (τ : S ⟶ T) (t : S.X₂) : τ.τ₃.hom (S.g.hom t) = T.g.hom (τ.τ₂.hom t) := by
   have := congrArg (fun φ => φ.hom t) τ.comm₂₃
-  simpa [Rep.comp_apply] using this.symm
+  simpa using this.symm
 
 variable [Fintype G]
 
@@ -662,7 +668,7 @@ theorem seam_neg2 {R₁ R₂ R₃ : ShortComplex (Rep.{u} k G)}
       = γ.1 := by
     rw [← hν]
     refine Finsupp.ext fun a => ?_
-    simp only [mapRange.linearMap_apply, mapRange_apply]
+    simp only [mapRange.linearMap_apply]
     exact sq_g β (μ a)
 
   let dμ : R₂.X₂ := (d₁₀ (R₂.X₂)).hom μ
@@ -779,7 +785,7 @@ theorem regime_pos (m : ℕ) :
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro c
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply]
+  simp only [ModuleCat.hom_comp]
   exact P2mS26GC.coh_chase hR₁ hR₂ hR₃ v w h₁ h₂ h₃ hC₁ hC₂ hC₃ (m + 1) c
 
 theorem regime_zero :
@@ -788,7 +794,7 @@ theorem regime_zero :
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro c
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply]
+  simp only [LinearMap.comp_apply]
   obtain ⟨z, rfl⟩ := Submodule.Quotient.mk_surjective _ c
   exact P2mS26GC.coh_chase hR₁ hR₂ hR₃ v w h₁ h₂ h₃ hC₁ hC₂ hC₃ 0 (((groupCohomology.H0Iso R₃.X₃).inv).hom z)
 
@@ -816,7 +822,7 @@ theorem regime_neg_three :
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro c
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply]
+  simp only [LinearMap.comp_apply]
   have h2 : (groupHomology.δ hC₁ 1 0 rfl).hom ((groupHomology.δ hR₃ 2 1 rfl).hom c)
       = -((groupHomology.δ hR₁ 1 0 rfl).hom ((groupHomology.δ hC₃ 2 1 rfl).hom c)) :=
     P2mS26GH.hom_chase hR₁ hR₂ hR₃ v w h₁ h₂ h₃ hC₁ hC₂ hC₃ 0 c
@@ -837,7 +843,7 @@ theorem regime_neg (m : ℕ) :
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro c
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply]
+  simp only [LinearMap.comp_apply]
   exact P2mS26GH.hom_chase hR₁ hR₂ hR₃ v w h₁ h₂ h₃ hC₁ hC₂ hC₃ (m + 1) c
 
 end P2mS26GG

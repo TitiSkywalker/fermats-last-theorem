@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_PadicAlgCl_CyclotomicTower
-import Theorems.Thm_PadicAlgCl_exists_norm_le_one_and_trace_eq_of_forall_traceDual_norm_le
-import Theorems.Thm_PadicAlgCl_exists_forall_traceDual_norm_le_rpow_sup_cyclotomicTower
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicAlgCl_CyclotomicTower
+public import Theorems.Thm_PadicAlgCl_exists_norm_le_one_and_trace_eq_of_forall_traceDual_norm_le
+public import Theorems.Thm_PadicAlgCl_exists_forall_traceDual_norm_le_rpow_sup_cyclotomicTower
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicAlgCl_exists_norm_le_one_and_trace_eq_of_norm_lt_one_sup_cyclotomicTower
 
 set_option autoImplicit false

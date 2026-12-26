@@ -1,6 +1,12 @@
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
-import P2M.Sol.S_TWLoc_frobenius_conj_mul_pow_inv_wild
+module
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import P2M.Util
+public import P2M.Sol.S_TWLoc_frobenius_conj_mul_pow_inv_wild
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem TWLoc.frobenius_conj_mul_pow_inv_wild {q : ℕ} (P : ValuationSubring (AlgebraicClosure ℚ))

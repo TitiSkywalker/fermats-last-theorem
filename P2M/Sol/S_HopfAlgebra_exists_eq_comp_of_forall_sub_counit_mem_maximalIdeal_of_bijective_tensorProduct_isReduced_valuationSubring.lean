@@ -1,22 +1,28 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Theorems.Thm_AlgHom_exists_residue_comp_eq_of_moduleFinite_of_flat_of_isAlgClosed_fractionRing
-import Theorems.Thm_Algebra_natCard_algHom_eq_finrank_residueField_tensorProduct_of_flat_of_isReduced
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import Theorems.Thm_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
-import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
-import Theorems.Thm_HopfAlgebra_natCard_algHom_dvd_natCard_algHom_of_surjective
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_HopfAlgebra_isLocalRing_of_isReduced_cartierDual_of_finrank_eq_prime_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Theorems.Thm_AlgHom_exists_residue_comp_eq_of_moduleFinite_of_flat_of_isAlgClosed_fractionRing
+public import Theorems.Thm_Algebra_natCard_algHom_eq_finrank_residueField_tensorProduct_of_flat_of_isReduced
+public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+public import Theorems.Thm_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
+public import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_dvd_natCard_algHom_of_surjective
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import Theorems.Thm_HopfAlgebra_isLocalRing_of_isReduced_cartierDual_of_finrank_eq_prime_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_eq_comp_of_forall_sub_counit_mem_maximalIdeal_of_bijective_tensorProduct_isReduced_valuationSubring
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 
@@ -164,7 +170,7 @@ theorem redHom_eq_one_iff (f : WithConv (A →ₐ[R] R)) :
   · intro h a
     have h1 := congrArg (fun F : WithConv (k ⊗[R] A →ₐ[k] k) => F.ofConv ((1 : k) ⊗ₜ[R] a)) h
     simp only [redHom_apply, redPt_tmul, one_mul, AlgHom.convOne_apply, counit_one_tmul,
-      Algebra.algebraMap_self, RingHom.id_apply] at h1
+      RingHom.id_apply] at h1
     rw [← IsLocalRing.residue_eq_zero_iff, map_sub, sub_eq_zero]
     exact h1
   · intro h

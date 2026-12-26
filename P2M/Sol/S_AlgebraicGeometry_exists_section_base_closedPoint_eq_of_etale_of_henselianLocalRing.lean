@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_section_base_closedPoint_eq_of_etale_of_henselianLocalRing
 
 open CategoryTheory AlgebraicGeometry Opposite

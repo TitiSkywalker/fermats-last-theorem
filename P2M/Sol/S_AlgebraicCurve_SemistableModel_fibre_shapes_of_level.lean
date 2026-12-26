@@ -1,9 +1,13 @@
-import Theorems.Thm_AlgebraicGeometry_exists_iso_pullback_residue_of_iso_pullback
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
+module
+public import Theorems.Thm_AlgebraicGeometry_exists_iso_pullback_residue_of_iso_pullback
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemistableModel_fibre_shapes_of_level
 
 set_option autoImplicit false
@@ -117,7 +121,7 @@ theorem solution
   have hbase : ∀ x : M.X, f₁.base (π.base x) = Sι.base (M.toBase.base x) := by
     intro x
     have := congrArg (fun φ => φ.base x) hsq
-    simpa using this
+    exact this
 
   obtain ⟨t, ht0, htm⟩ := hA₁
   let η : PrimeSpectrum A := ⟨⊥, Ideal.isPrime_bot⟩
@@ -172,7 +176,7 @@ theorem solution
   let s₁ := Spec.map (CommRingCat.ofHom (IsLocalRing.residue A₁))
   obtain ⟨ρ, hρ⟩ := AlgebraicGeometry.exists_iso_pullback_residue_of_iso_pullback ι₁ hres₁ M.toBase f₁ e₁ he₁
   haveI : IsClosedImmersion s₁ :=
-    IsClosedImmersion.spec_of_surjective _ (by simpa using IsLocalRing.residue_surjective)
+    IsClosedImmersion.spec_of_surjective _ (IsLocalRing.residue_surjective)
   have hj₁inj : Function.Injective (pullback.fst f₁ s₁).base :=
     (pullback.fst f₁ s₁).isClosedEmbedding.injective
 
@@ -223,7 +227,7 @@ theorem solution
         set y0 := (X₁.presheaf.stalkSpecializes hsp).hom (φ₁ s) with hy0
         have h12 : genericPoint M.X ⤳ M.pt P := (genericPoint_spec M.X).specializes trivial
         refine ⟨(π.stalkMap (M.pt P)).hom y0, ?_⟩
-        simp only [RingHom.coe_comp, Function.comp_apply, RingHom.algebraMap_toAlgebra]
+        simp only [RingHom.coe_comp, Function.comp_apply]
         rw [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.symm_apply_eq, hcompat s]
         have key := congrArg (fun k => (CommRingCat.Hom.hom k) y0)
           (Scheme.Hom.stalkSpecializes_stalkMap π (genericPoint M.X) (M.pt P) h12)
@@ -290,7 +294,7 @@ theorem solution
       rw [Scheme.Pullback.range_fst]
       congr 1
       ext q
-      simp only [Set.mem_range]
+      simp only
       exact ⟨fun ⟨p, hp⟩ => hp ▸ hsA p, fun hq => ⟨IsLocalRing.closedPoint _, (hsA _).trans hq.symm⟩⟩
 
     rw [← hr₁, ← Set.image_univ] at hconn

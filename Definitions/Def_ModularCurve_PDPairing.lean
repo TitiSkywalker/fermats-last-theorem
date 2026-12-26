@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.GroupTheory.Transfer
-import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
-import Definitions.Def_ModularCurve_PeriodMap
+module
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.GroupTheory.Transfer
+public import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
+public import Definitions.Def_ModularCurve_PeriodMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -44,7 +50,7 @@ theorem toMultiplicativeRight_add {α β : Type*} [MulOneClass α] [AddCommGroup
     AddMonoidHom.toMultiplicativeRight (φ + ψ) =
       AddMonoidHom.toMultiplicativeRight φ * AddMonoidHom.toMultiplicativeRight ψ := by
   ext a
-  simp [ofAdd_add]
+  simp
 
 theorem toAdditiveLeft_one {α β : Type*} [MulOneClass α] [AddCommGroup β] :
     MonoidHom.toAdditiveLeft (1 : α →* Multiplicative β) = 0 := by
@@ -108,11 +114,11 @@ theorem conjUpperMat_mul (A B : SL(2, ℤ)) (hA : (ℓ : ℤ) ∣ A 0 1) (hB : (
   have h3 : A 1 0 * ℓ * (B 0 1 / ℓ) = A 1 0 * B 0 1 := by
     rw [mul_assoc, Int.mul_ediv_cancel' hB]
   have hmul : ∀ i j, (A * B) i j = A i 0 * B 0 j + A i 1 * B 1 j := fun i j => by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   apply Matrix.SpecialLinearGroup.ext
   intro i j
   fin_cases i <;> fin_cases j <;>
-    simp [conjUpperMat, Matrix.mul_apply, Fin.sum_univ_two, hmul, h2]
+    simp [conjUpperMat, Matrix.mul_apply, hmul, h2]
   · exact h1.symm
   · ring
   · exact h3.symm
@@ -138,11 +144,11 @@ theorem conjLowerMat_mul (A B : SL(2, ℤ)) (hA : (d : ℤ) ∣ A 1 0) (hB : (d 
   have h3 : A 1 0 / d * (B 0 1 * d) = A 1 0 * B 0 1 := by
     rw [mul_comm (B 0 1) _, ← mul_assoc, Int.ediv_mul_cancel hA]
   have hmul : ∀ i j, (A * B) i j = A i 0 * B 0 j + A i 1 * B 1 j := fun i j => by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   apply Matrix.SpecialLinearGroup.ext
   intro i j
   fin_cases i <;> fin_cases j <;>
-    simp [conjLowerMat, Matrix.mul_apply, Fin.sum_univ_two, hmul, h2]
+    simp [conjLowerMat, Matrix.mul_apply, hmul, h2]
   all_goals first | exact h1.symm | exact h3.symm | ring
 
 theorem conjLowerMat_conjUpperMat [NeZero d] (A : SL(2, ℤ)) (hb : (d : ℤ) ∣ A 0 1)
@@ -189,7 +195,7 @@ theorem conjLowerMat_mem0 [NeZero d] (hMM' : M ∣ M') (hdd : d ∣ M' / M) (γ 
   rw [Gamma0_mem]
   show (((!![(γ : SL(2, ℤ)) 0 0, (γ : SL(2, ℤ)) 0 1 * d; (γ : SL(2, ℤ)) 1 0 / d, (γ : SL(2, ℤ)) 1 1]
     : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ℤ) : ZMod M) = 0
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one]
   rw [hquot]
   push_cast
@@ -228,7 +234,7 @@ theorem Gamma_subgroupOf_le_range_iotaDeg0 [NeZero M'] [NeZero d]
   set A : SL(2, ℤ) := conjUpperMat d (γ : SL(2, ℤ)) hb with hAdef
   have hA0 : A ∈ Gamma0 M' := by
     rw [Gamma0_mem]
-    have : A 1 0 = (γ : SL(2, ℤ)) 1 0 * d := by simp [hAdef, conjUpperMat]
+    have : A 1 0 = (γ : SL(2, ℤ)) 1 0 * d := by simp [hAdef]
     rw [this, ZMod.intCast_zmod_eq_zero_iff_dvd]
     exact Dvd.dvd.mul_right (dvd_trans (by push_cast; exact Dvd.intro _ rfl) hMd') _
   have hc : (d : ℤ) ∣ (conjUpperMat d (γ : SL(2, ℤ)) hb) 1 0 := by
@@ -257,11 +263,11 @@ theorem iotaDeg0_injective [NeZero d] (hMM' : M ∣ M') (hdd : d ∣ M' / M) :
   fin_cases i <;> fin_cases j
   · simpa [conjLowerMat] using e 0 0
   · have h01 := e 0 1
-    simp only [conjLowerMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [conjLowerMat, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one] at h01
     exact mul_right_cancel₀ hd h01
   · have h10 := e 1 0
-    simp only [conjLowerMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [conjLowerMat, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one] at h10
     calc (γ : SL(2, ℤ)) 1 0
         = d * ((γ : SL(2, ℤ)) 1 0 / d) := (Int.mul_ediv_cancel' (dvd_entry0 M M' d hMM' hdd γ)).symm
@@ -460,7 +466,7 @@ theorem snd_comp_sect (φ ψ : Additive Φ →+ R) :
 
 @[simp] theorem sect_snd (φ ψ : Additive Φ →+ R) (g : Φ) : (sect φ ψ g).2 = g := by
   have h := congrArg (fun f : Φ →* Φ => f g) (snd_comp_sect φ ψ)
-  simpa using h
+  exact h
 
 noncomputable def hPrim (φ ψ : Additive Φ →+ R) (g : Φ) : R := (sect φ ψ g).1
 
@@ -515,7 +521,7 @@ theorem omega_add_left (φ₁ φ₂ ψ : Additive Φ →+ R) (g g' : Φ) :
 omit [IsFreeGroup Φ] in
 theorem omega_smul_left (r : R) (φ ψ : Additive Φ →+ R) (g g' : Φ) :
     omega (r • φ) ψ g g' = r * omega φ ψ g g' := by
-  simp only [omega, AddMonoidHom.smul_apply, smul_eq_mul]
+  simp only [omega, AddMonoidHom.smul_apply]
   ring
 
 theorem hPrim_add_left (φ₁ φ₂ ψ : Additive Φ →+ R) (g : Φ) :

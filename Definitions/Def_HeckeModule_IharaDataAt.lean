@@ -1,5 +1,11 @@
-import Definitions.Def_HeckeModule_IharaRungDatum
-import Definitions.Def_IharaLemma_IdempotentSplitting
+module
+public import Definitions.Def_HeckeModule_IharaRungDatum
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace IharaTower
 

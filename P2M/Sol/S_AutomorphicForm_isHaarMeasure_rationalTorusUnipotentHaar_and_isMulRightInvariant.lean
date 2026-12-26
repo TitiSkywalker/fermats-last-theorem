@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isHaarMeasure_rationalTorusUnipotentHaar_and_isMulRightInvariant
 
 set_option autoImplicit false
@@ -132,7 +136,7 @@ theorem continuous_unipotentGL2 :
     Continuous (fun y : AdeleRing (𝓞 K) K => (unipotentGL2 y : AdelicGL2 (𝓞 K) K)) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_pi fun i => continuous_pi fun j => ?_
-    simp only [Function.comp_apply, unipotentGL2_coe]
+    simp only [Function.comp_apply]
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · have : ∀ y : AdeleRing (𝓞 K) K, (↑((unipotentGL2 y : AdelicGL2 (𝓞 K) K)⁻¹) :
         Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) = !![1, -y; 0, 1] := fun y => rfl
@@ -160,7 +164,7 @@ def scaleN (c : AdeleRing (𝓞 K) K) (n : adelicUnipotent K) : adelicUnipotent 
 theorem scaleN_toAdelicUnipotent (c y : AdeleRing (𝓞 K) K) :
     scaleN K c (toAdelicUnipotent K y) = toAdelicUnipotent K (c * y) := by
   have h : ((toAdelicUnipotent K y : adelicUnipotent K) : AdelicGL2 (𝓞 K) K) = unipotentGL2 y := rfl
-  simp only [scaleN, h, unipotentGL2_coe]
+  simp only [scaleN, h]
   congr 2
   try simp
 
@@ -231,7 +235,7 @@ theorem map_mul_left_torus (zb : Kˣ × Kˣ) :
       (fun za : Kˣ × Kˣ => (unipotentHaar K).map (sheet K za)) ∘ (Equiv.mulLeft zb) := by
     funext za
     rw [Measure.map_map (measurable_const_mul _) (measurable_sheet K za)]
-    simp only [Function.comp_apply, Equiv.coe_mulLeft]
+    simp only [Equiv.coe_mulLeft]
     congr 1
     funext n
     refine Subtype.ext ?_
@@ -323,7 +327,7 @@ theorem torus_apply_entry (za : Kˣ × Kˣ) (i j : Fin 2) :
         else algebraMap K (AdeleRing (𝓞 K) K) (za.1 : K)) else 0 := by
   rw [torus, Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, ratCentralHom_apply_entry,
     ratCentralHom_apply_entry, diagHom_apply_entry, diagHom_apply_entry]
-  fin_cases i <;> fin_cases j <;> simp [map_mul]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem sheet_entries (za : Kˣ × Kˣ) (y : AdeleRing (𝓞 K) K) :
     (((torus K za * unipotentGL2 y : AdelicGL2 (𝓞 K) K)) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 0 0 =

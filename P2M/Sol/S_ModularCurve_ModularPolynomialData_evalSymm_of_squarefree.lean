@@ -1,13 +1,16 @@
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_minpoly_jqN_map_eq_prod_slots
-import Theorems.Thm_ModularCurve_minpoly_jqN_eq_toAdjoin
-import Theorems.Thm_ModularCurve_phiIrreducible_all
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_modularFunctionField_eq_full
-import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_irreducible
-import Theorems.Thm_ModularCurve_swapBivar_monic_of_coeff_bounds
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_minpoly_jqN_map_eq_prod_slots
+public import Theorems.Thm_ModularCurve_minpoly_jqN_eq_toAdjoin
+public import Theorems.Thm_ModularCurve_phiIrreducible_all
+public import Theorems.Thm_ModularCurve_modularFunctionField_eq_full
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_irreducible
+public import Theorems.Thm_ModularCurve_swapBivar_monic_of_coeff_bounds
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ModularPolynomialData_evalSymm_of_squarefree
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -380,7 +383,7 @@ theorem evalSymm_of_primitiveRoot {K : Type*} [Field K] [Algebra ℚ K] (N : ℕ
     rw [h, map_zero, HahnSeries.coeff_zero] at hlead
     exact zero_ne_one hlead
   have h0deg : (data.Φ.coeff 0).natDegree = dedekindPsi N := by
-    refine le_antisymm (Nat.le_of_mul_le_mul_left (by simpa using hdeg _ _ h0ne (hcoef 0)) hNpos) ?_
+    refine le_antisymm (Nat.le_of_mul_le_mul_left (hdeg _ _ h0ne (hcoef 0)) hNpos) ?_
 
     by_contra hlt
     push Not at hlt

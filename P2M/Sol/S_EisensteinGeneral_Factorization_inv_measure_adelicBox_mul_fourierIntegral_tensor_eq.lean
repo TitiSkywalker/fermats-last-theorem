@@ -1,8 +1,13 @@
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicFourier
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import Theorems.Thm_NumberField_AdelicBox_inv_measure_adelicBox_mul_integral_pureTensor_eq
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_NumberField_AdelicFourier
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+public import Theorems.Thm_NumberField_AdelicBox_inv_measure_adelicBox_mul_integral_pureTensor_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinGeneral_Factorization_inv_measure_adelicBox_mul_fourierIntegral_tensor_eq
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -179,6 +184,5 @@ theorem solution
                 (InfiniteAdeleRing.ringEquiv_mixedSpace F).symm.toAddMonoidHom))
               MeasureTheory.volume f (InfiniteAdeleRing.ringEquiv_mixedSpace F w.1)
           * (((ν (integralFiniteAdeles (𝓞 F) F)).toReal : ℂ)⁻¹
-              * fourierIntegral (ψ.compAddMonoidHom (AddMonoidHom.inr _ _)) ν g w.2)) := by
-  exact FiniteAdelicFactorization.inv_measure_adelicBox_mul_fourierIntegral_tensor_eq F μ ν ψ f g w
+              * fourierIntegral (ψ.compAddMonoidHom (AddMonoidHom.inr _ _)) ν g w.2)) := FiniteAdelicFactorization.inv_measure_adelicBox_mul_fourierIntegral_tensor_eq F μ ν ψ f g w
 

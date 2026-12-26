@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_mulArchimedean_valueGroup_of_isAlgebraic_of_valuation_natCast_lt_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_mulArchimedean_valueGroup_of_isAlgebraic_of_valuation_natCast_lt_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_isCompact_ratClosure_inter_closedBall_of_liesOverPrime
 
 set_option autoImplicit false
@@ -181,7 +186,7 @@ theorem solution
     intro k hk
     have : {x : A.valuation.Completion | Valued.v x ≤ Valued.v k} =
         {x | Valued.v.restrict x ≤ Valued.v.restrict k} := by
-      ext x; simp only [Set.mem_setOf_eq, Valuation.restrict_le_iff]
+      ext x; simp only [Valuation.restrict_le_iff]
     rw [this]
     exact (Valued.isClopen_closedBall _ ((map_ne_zero _).mpr hk)).isOpen
 

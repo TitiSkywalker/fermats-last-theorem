@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_ringEquiv_tensor_baseChange_of_ringEquiv
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem repr_tmul (A : Type) [CommRing A] [Algebra K A]
     {ι : Type} (b : Module.Basis ι K L) (x : L) (a : A) (i : ι) :
     (TensorProduct.RightActions.Algebra.TensorProduct.basis A b).repr (x ⊗ₜ a) i =
       a * algebraMap K A (b.repr x i) := by
-  simp [TensorProduct.RightActions.Algebra.TensorProduct.basis, Algebra.TensorProduct.basis_repr_tmul]
+  simp [TensorProduct.RightActions.Algebra.TensorProduct.basis]
 
 theorem continuous_of_tmul
     (A₁ : Type) [CommRing A₁] [Algebra K A₁] [TopologicalSpace A₁] [IsTopologicalRing A₁]
@@ -85,7 +91,7 @@ theorem solution
   let Ealg : L ⊗[K] A ≃ₐ[K] L ⊗[K] A' := Algebra.TensorProduct.congr AlgEquiv.refl eK
   have hEt : ∀ (x : L) (a : A), Ealg.toRingEquiv (x ⊗ₜ a) = x ⊗ₜ e a := fun x a => by
     show Ealg (x ⊗ₜ a) = x ⊗ₜ e a
-    simp [Ealg, Algebra.TensorProduct.congr_apply, eK]
+    simp [Ealg, eK]
   have hEt' : ∀ (x : L) (a' : A'), Ealg.toRingEquiv.symm (x ⊗ₜ a') = x ⊗ₜ e.symm a' := fun x a' => by
     apply Ealg.toRingEquiv.injective
     rw [RingEquiv.apply_symm_apply, hEt, RingEquiv.apply_symm_apply]
@@ -108,7 +114,7 @@ theorem solution
     | add z₁ z₂ h₁ h₂ => rw [map_add, map_add, h₁, h₂, map_add, map_add]
   · intro g
     ext i j
-    simp only [toTensorGL, Matrix.GeneralLinearGroup.map_apply]
+    simp only [Matrix.GeneralLinearGroup.map_apply]
     show Ealg.toRingEquiv (Algebra.TensorProduct.includeRight ((g : Matrix (Fin 2) (Fin 2) A) i j)) =
       Algebra.TensorProduct.includeRight (e ((g : Matrix (Fin 2) (Fin 2) A) i j))
     rw [Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.includeRight_apply, hEt]

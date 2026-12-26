@@ -1,28 +1,28 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Theorems.Thm_AutomorphicForm_StandardKernel_exists_pos_map_realCoord_eq_smul_volume_withDensity_abs_inv
-import Mathlib.Analysis.MellinInversion
-import Mathlib.NumberTheory.LegendreSymbol.ZModChar
-import Definitions.Def_DirichletCharacter_DirichletIdeleChar
-import Theorems.Thm_DirichletCharacter_isFiniteOrderHeckeChar_dirichletIdeleChar
-import Theorems.Thm_LanglandsTunnell_Converse_exists_isArchCompAt_zero_of_isOfFinOrder
-import Theorems.Thm_LanglandsTunnell_CubicInduction_apply_of_infPart_eq_of_isArchCompAt
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Theorems.Thm_AutomorphicForm_StandardKernel_exists_pos_map_realCoord_eq_smul_volume_withDensity_abs_inv
+public import Definitions.Def_DirichletCharacter_DirichletIdeleChar
+public import Theorems.Thm_DirichletCharacter_isFiniteOrderHeckeChar_dirichletIdeleChar
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_isArchCompAt_zero_of_isOfFinOrder
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_apply_of_infPart_eq_of_isArchCompAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_isAdmissibleTwist_archZeta30_ne_zero_odd_of_isCubicInductionDataOn
 
 set_option autoImplicit false
@@ -204,14 +204,14 @@ theorem continuous_iotaGL_diagUnitGL2 {A : Type*} [CommRing A] [TopologicalSpace
   constructor
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [embedMat2] <;> first | exact Units.continuous_val | exact continuous_const
+      simp <;> first | exact Units.continuous_val | exact continuous_const
   · show Continuous fun x : Aˣ => (((iotaGL (diagUnitGL2 x))⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)
     have h : ∀ x : Aˣ, (((iotaGL (diagUnitGL2 x))⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A) =
         embedMat2 ((diagUnitGL2 x)⁻¹ : GL (Fin 2) A) := fun x => by rw [← map_inv]; rfl
     simp_rw [h]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [embedMat2, diagUnitGL2] <;> first | exact Units.continuous_coe_inv | exact continuous_const
+      simp [diagUnitGL2] <;> first | exact Units.continuous_coe_inv | exact continuous_const
 
 theorem continuousOn_lineFn (hW : Continuous W) : ContinuousOn (lineFn W g) ({0}ᶜ : Set ℝ) :=
   (hW.comp ((continuous_iotaGL_diagUnitGL2.mul continuous_const))).continuousOn.comp
@@ -335,7 +335,7 @@ theorem integral_line_eq_mellin (s : ℂ)
     have ht0 : (0 : ℝ) < t := ht
     have habs : |t| = t := abs_of_pos ht0
     have habs' : |-t| = t := by rw [abs_neg, habs]
-    simp only [hh, ooddFn, olineFn, sgnC_of_pos ht0, sgnC_neg_of_pos ht0, habs, habs', smul_eq_mul]
+    simp only [hh, ooddFn, sgnC_of_pos ht0, sgnC_neg_of_pos ht0, habs, habs', smul_eq_mul]
     have htc : (t : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr ht0.ne'
     rw [Complex.cpow_sub _ _ htc, Complex.cpow_one, div_eq_mul_inv]
     ring
@@ -364,7 +364,7 @@ variable {A : Type*} [CommRing A]
 theorem iotaGL_diagUnitGL2_mul_upperUnipotent3 (u : Aˣ) (x : A) :
     iotaGL (diagUnitGL2 u) * upperUnipotent3 x 0 0 = upperUnipotent3 ((u : A) * x) 0 0 * iotaGL (diagUnitGL2 u) := by
   apply Units.ext
-  simp only [Units.val_mul, coe_iotaGL, coe_diagUnitGL2, upperUnipotent3_coe]
+  simp only [Units.val_mul, coe_iotaGL, coe_diagUnitGL2]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
@@ -512,7 +512,7 @@ theorem solution
     · exfalso
       subst hb0
       have h1 := hb (-1)
-      simp only [ZMod.val_zero, Nat.cast_zero, mul_zero, Complex.cpow_zero, zpow_zero, mul_one] at h1
+      simp only [ZMod.val_zero, Nat.cast_zero, mul_zero, Complex.cpow_zero, zpow_zero] at h1
       rw [hval] at h1
       norm_num at h1
     · have hb1 : b = 1 := by

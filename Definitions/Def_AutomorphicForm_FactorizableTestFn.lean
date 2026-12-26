@@ -1,6 +1,10 @@
-import Definitions.Def_NumberField_AdelicLevel
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Topology.LocallyConstant.Basic
+module
+public import Definitions.Def_NumberField_AdelicLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField IsDedekindDomain
 

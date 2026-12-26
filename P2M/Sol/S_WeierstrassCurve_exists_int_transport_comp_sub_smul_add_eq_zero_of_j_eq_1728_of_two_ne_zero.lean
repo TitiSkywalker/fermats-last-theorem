@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_equivOfVariableChangeEq_symm_conj_vcInvFun
-import Theorems.Thm_WeierstrassCurve_mem_stabilizer_variableChange_iff_of_isShortNF_of_a6_eq_zero
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_equivOfVariableChangeEq_symm_conj_vcInvFun
+public import Theorems.Thm_WeierstrassCurve_mem_stabilizer_variableChange_iff_of_isShortNF_of_a6_eq_zero
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_int_transport_comp_sub_smul_add_eq_zero_of_j_eq_1728_of_two_ne_zero
 
 set_option autoImplicit false
@@ -76,7 +81,7 @@ theorem autTraceConcl_of_isShortNF_a₆ (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0
     have hX : vcXInv γ x = ((γ.u⁻¹ : Kˣ) : K) ^ 2 * x := by
       simp only [vcXInv, hr, sub_zero]
     have hY : vcYInv γ x y = ((γ.u⁻¹ : Kˣ) : K) ^ 3 * y := by
-      simp only [vcYInv, hr, hs, ht, sub_zero, zero_mul]
+      simp only [vcYInv, hs, ht, sub_zero, zero_mul]
     refine ⟨by rw [← hX, ← hY]; exact h', ?_⟩
     rw [e]
     exact point_some_eq_some hX hY

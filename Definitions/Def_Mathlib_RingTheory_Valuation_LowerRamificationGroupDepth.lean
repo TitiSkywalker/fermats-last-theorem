@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroup
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +27,7 @@ theorem exists_eq_bot_of_antitone_of_iInf_eq_bot {H : Type*} [Group H] [Finite H
     · exact ⟨0, fun _ => hg⟩
     · have hnot : g ∉ ⨅ i, f i := by
         rw [hbot]
-        simpa [Subgroup.mem_bot] using hg
+        simpa using hg
       simp only [Subgroup.mem_iInf, not_forall] at hnot
       obtain ⟨n, hn⟩ := hnot
       exact ⟨n, fun h => absurd h hn⟩

@@ -1,19 +1,23 @@
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_AutomorphicForm_GaussTwist
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Theorems.Thm_LanglandsTunnell_exists_heckeCosetSystem_productionPinsGeneral_of_not_dvd
-import Theorems.Thm_LanglandsTunnell_fnTwist_gaussSumFn_level_invariant
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Definitions.Def_AutomorphicForm_GaussTwist
+public import Definitions.Def_AutomorphicForm_ProductionPinsCompact
+public import Definitions.Def_AutomorphicForm_SmoothCuspRealization
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import Theorems.Thm_LanglandsTunnell_exists_heckeCosetSystem_productionPinsGeneral_of_not_dvd
+public import Theorems.Thm_LanglandsTunnell_fnTwist_gaussSumFn_level_invariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_isHeckeCosetEigenfunctionAt_fnTwist_gaussSumFn
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed
 
 set_option Elab.async false
+set_option Elab.async true
 
 open NumberField AutomorphicForm AutomorphicForm.SmoothCusp IsDedekindDomain NumberField.AdelicLevel
 
@@ -232,7 +236,7 @@ private theorem valued_det_snd_eq_one {M : Ideal (𝓞 F)} {u : AdelicGL2 (𝓞 
           : FiniteAdeleRing (𝓞 F) F) := by
     have h := Matrix.GeneralLinearGroup.map_det (n := Fin 2) (adeleFin (𝓞 F) F) u
     have h' := congrArg (fun z : (FiniteAdeleRing (𝓞 F) F)ˣ => (z : FiniteAdeleRing (𝓞 F) F)) h
-    simp only [Units.coe_map, MonoidHom.coe_coe, adeleFin_apply] at h'
+    simp only [Units.coe_map, MonoidHom.coe_coe] at h'
     exact h'.symm
   rw [hfin]
   have hint : ∀ g : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F),

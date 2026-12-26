@@ -1,27 +1,31 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_GaloisRep_ModThreeCyclotomic
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_DeligneOrdinaryShape
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_TaylorWiles_Primes
-import Theorems.Thm_FrobeniusDensity_statement
-import Theorems.Thm_GaloisRep_exists_conj_of_charpoly_frobenius_eq_of_absolutelyIrreducible
-import Theorems.Thm_WeierstrassCurve_exists_deligneOrdinaryShape_residualGaloisRepOf_of_ordinary_or_multiplicative
-import Theorems.Thm_WeierstrassCurve_exists_inertia_eigenvector_tameCharacter_residualGaloisRepOf_of_supersingular
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_isPrimitiveRoot_tameCharacter
-import Theorems.Thm_WeierstrassCurve_det_galoisRep_surjOn_inertia
-import Theorems.Thm_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel
-import Theorems.Thm_WeierstrassCurve_apply_eq_pow_det_galoisRep_of_pow_eq_one
-import Theorems.Thm_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_galoisRepModuleEnd_factorsThroughFiniteLevel
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_GaloisRep_ModThreeCyclotomic
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_DeligneOrdinaryShape
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_TaylorWiles_Primes
+public import Theorems.Thm_FrobeniusDensity_statement
+public import Theorems.Thm_GaloisRep_exists_conj_of_charpoly_frobenius_eq_of_absolutelyIrreducible
+public import Theorems.Thm_WeierstrassCurve_exists_deligneOrdinaryShape_residualGaloisRepOf_of_ordinary_or_multiplicative
+public import Theorems.Thm_WeierstrassCurve_exists_inertia_eigenvector_tameCharacter_residualGaloisRepOf_of_supersingular
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_isPrimitiveRoot_tameCharacter
+public import Theorems.Thm_WeierstrassCurve_det_galoisRep_surjOn_inertia
+public import Theorems.Thm_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel
+public import Theorems.Thm_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_galoisRepModuleEnd_factorsThroughFiniteLevel
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_natCard_inertia_map_modThreeRep_eq_two_of_inertia_fixed_torsion
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm JacobiSumStickelberger.instModuleZModModP ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 attribute [-simp] ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Affine.mem_fibSet
@@ -326,7 +330,7 @@ theorem absIrred_of_surjective (ρ : Γℚ →* GL (Fin 2) (ZMod 3)) (hs : Funct
   have ha1 := congr_fun ha 1
   have hb0 := congr_fun hb 0
   have hb1 := congr_fun hb 1
-  simp [U₁, U₂, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply] at ha0 ha1 hb0 hb1
+  simp [U₁, U₂, Matrix.mulVec, Fin.sum_univ_two, Matrix.map_apply] at ha0 ha1 hb0 hb1
 
   have hu1 : u 1 = 0 := by
     by_contra h
@@ -435,7 +439,7 @@ theorem coords_ne_zero (hΔ : W.Δ ≠ 0) {x : V W} (hx : x ≠ 0) : ⇑((basisV
   apply hx
   have h' : (basisV W hΔ).repr x = 0 := by
     ext i
-    simpa using congr_fun h i
+    exact congr_fun h i
   simpa using h'
 
 theorem det_rho_val (hΔ : W.Δ ≠ 0) (σ : Γℚ) :
@@ -463,7 +467,7 @@ theorem natCard_map_det_rho (hΔ : W.Δ ≠ 0) (A : ValuationSubring (AlgebraicC
     Nat.card ((A.inertiaSubgroupIn ℚ).map (Matrix.GeneralLinearGroup.det.comp (rho W hΔ))) = 2 := by
   apply BridgeE4.natCard_eq_two_of_neg_one_mem
   obtain ⟨σ, hσ, hdet⟩ := exists_inertia_det_eq_neg_one W hΔ A hA
-  exact Subgroup.mem_map.mpr ⟨σ, hσ, by simpa using hdet⟩
+  exact Subgroup.mem_map.mpr ⟨σ, hσ, hdet⟩
 
 theorem det_of_shape {K : Type*} [CommRing K] (M : Matrix (Fin 2) (Fin 2) K) (h10 : M 1 0 = 0)
     (h11 : M 1 1 = 1) : M.det = M 0 0 := by

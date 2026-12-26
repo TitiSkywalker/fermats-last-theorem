@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ModularForm_finiteDimensional_of_isArithmetic
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularForm_finiteDimensional_of_isArithmetic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_finiteDimensional_Gamma1
 
 set_option autoImplicit false

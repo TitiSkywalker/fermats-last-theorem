@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
-import Theorems.Thm_AlgebraicGeometry_isOpen_irreducibleComponent_of_isDomain_stalk
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
+public import Theorems.Thm_AlgebraicGeometry_isOpen_irreducibleComponent_of_isDomain_stalk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isIntegral_of_smooth_of_isPreconnected_genericFibre
 
 set_option autoImplicit false
@@ -17,7 +22,7 @@ theorem range_specMap_eq {R K : Type u} [CommRing R] [IsDomain R] [Field K] [Alg
     Set.range (Spec.map (CommRingCat.ofHom (algebraMap R K))).base =
       {(⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum R)} := by
   ext p
-  simp only [Set.mem_range, Set.mem_singleton_iff]
+  simp only [Set.mem_singleton_iff]
   constructor
   · rintro ⟨q, rfl⟩
     rw [Spec.map_base]

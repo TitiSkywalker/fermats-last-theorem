@@ -1,7 +1,12 @@
-import Definitions.Def_CuspForm_ModPForms
-import Theorems.Thm_ModularCurve_exists_modularForm_qCoeff_eq_eisensteinTwoCoeff
-import Theorems.Thm_ModPForms_modPMod_le_modPMod_of_dvd
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_ModPForms
+public import Theorems.Thm_ModularCurve_exists_modularForm_qCoeff_eq_eisensteinTwoCoeff
+public import Theorems.Thm_ModPForms_modPMod_le_modPMod_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_one_mem_modPMod_two_of_exists_prime_dvd_mod_three_eq_two
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 set_option autoImplicit false

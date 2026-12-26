@@ -1,6 +1,12 @@
-import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
-import P2M.Util
-import P2M.Sol.S_CategoryTheory_ShortComplex_ShortExact_extClass_eq_zero_iff_exists_section_g
+module
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
+public import P2M.Util
+public import P2M.Sol.S_CategoryTheory_ShortComplex_ShortExact_extClass_eq_zero_iff_exists_section_g
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 universe w v u
 open CategoryTheory Abelian Limits
 theorem CategoryTheory.ShortComplex.ShortExact.extClass_eq_zero_iff_exists_section_g

@@ -1,55 +1,46 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_AutomorphicForm_WhittakerModelLocal
-import Definitions.Def_NumberField_IdeleBox
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import Theorems.Thm_LanglandsTunnell_CubicInduction_hasSphericalTorusValuesAt_twist_det_of_isUnramifiedCharAt
-import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
-import Definitions.Def_LanglandsTunnell_CubicInduction_FnTwist3
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_LanglandsTunnell_CubicInduction_CubicInductionForm_twist_det_package
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isGaugeMajorised3_hasIotaMoments_hasWhittakerHalfPlane_comp_mul_right
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isGaugeMajorised3_of_mem_gl3CyclicSubspace
-import Theorems.Thm_LanglandsTunnell_CubicInduction_CubicInductionForm_dualWhittaker_eq_dualWhittakerFn3
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_AutomorphicForm_UnipotentQuotient
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_WhittakerModelLocal
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_hasSphericalTorusValuesAt_twist_det_of_isUnramifiedCharAt
+public import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
+public import Definitions.Def_LanglandsTunnell_CubicInduction_FnTwist3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_CubicInductionForm_twist_det_package
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isGaugeMajorised3_hasIotaMoments_hasWhittakerHalfPlane_comp_mul_right
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_CubicInductionForm_dualWhittaker_eq_dualWhittakerFn3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_frozen_forall_sum_translate_whittaker_iota_eq_mul_pSlot_of_finiteFamily_arch
@@ -90,8 +81,7 @@ theorem matrix3_eq_of_mapMatrix_arch_fin_eq {M N : Matrix (Fin 3) (Fin 3) (Adele
   ext i j
   have hw₁ := congrFun (congrFun h₁ i) j
   have hw₂ := congrFun (congrFun h₂ i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply,
-    AdelicLevel.adeleFin_apply] at hw₁ hw₂
+  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply] at hw₁ hw₂
   exact Prod.ext hw₁ hw₂
 
 variable (v : HeightOneSpectrum R)
@@ -113,13 +103,13 @@ theorem localMat3_apply_of_ne (g : Matrix (Fin 3) (Fin 3) (v.adicCompletion K)) 
 theorem mapMatrix_localMat3_self (g : Matrix (Fin 3) (Fin 3) (v.adicCompletion K)) :
     (AdelicLevel.finAdeleEval R K v).mapMatrix (localMat3 R K v g) = g := by
   ext i j
-  simp [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.finAdeleEval_apply, localMat3_apply_self]
+  simp [Matrix.map_apply, AdelicLevel.finAdeleEval_apply, localMat3_apply_self]
 
 theorem mapMatrix_localMat3_of_ne (g : Matrix (Fin 3) (Fin 3) (v.adicCompletion K))
     {w : HeightOneSpectrum R} (hw : w ≠ v) :
     (AdelicLevel.finAdeleEval R K w).mapMatrix (localMat3 R K v g) = 1 := by
   ext i j
-  simp [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.finAdeleEval_apply,
+  simp [RingHom.mapMatrix_apply, AdelicLevel.finAdeleEval_apply,
     localMat3_apply_of_ne R K v g i j hw]
 
 theorem localMat3_one : localMat3 R K v 1 = 1 := by
@@ -151,12 +141,12 @@ def finMat3 (g : Matrix (Fin 3) (Fin 3) (FiniteAdeleRing R K)) : Matrix (Fin 3) 
 theorem mapMatrix_arch_finMat3 (g : Matrix (Fin 3) (Fin 3) (FiniteAdeleRing R K)) :
     (AdelicLevel.adeleArch R K).mapMatrix (finMat3 R K g) = 1 := by
   ext i j
-  simp [finMat3, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply]
+  simp [finMat3, Matrix.map_apply, AdelicLevel.adeleArch_apply]
 
 theorem mapMatrix_fin_finMat3 (g : Matrix (Fin 3) (Fin 3) (FiniteAdeleRing R K)) :
     (AdelicLevel.adeleFin R K).mapMatrix (finMat3 R K g) = g := by
   ext i j
-  simp [finMat3, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply]
+  simp [finMat3, Matrix.map_apply, AdelicLevel.adeleFin_apply]
 
 theorem finMat3_one : finMat3 R K 1 = 1 :=
   matrix3_eq_of_mapMatrix_arch_fin_eq R K (by rw [mapMatrix_arch_finMat3, map_one])
@@ -185,7 +175,7 @@ theorem componentAt3_placeEmbed3_self (g : GL (Fin 3) (v.adicCompletion K)) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   change (AdelicLevel.finAdeleEval R K v) ((AdelicLevel.adeleFin R K) (finMat3 R K (localMat3 R K v g) i j)) = _
   rw [AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply]
-  simp only [finMat3, Matrix.of_apply]
+  simp only [finMat3]
   exact localMat3_apply_self R K v g i j
 
 theorem componentAt3_placeEmbed3_of_ne (g : GL (Fin 3) (v.adicCompletion K)) {w : HeightOneSpectrum R}
@@ -193,7 +183,7 @@ theorem componentAt3_placeEmbed3_of_ne (g : GL (Fin 3) (v.adicCompletion K)) {w 
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   change (AdelicLevel.finAdeleEval R K w) ((AdelicLevel.adeleFin R K) (finMat3 R K (localMat3 R K v g) i j)) = _
   rw [AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply, Units.val_one]
-  simp only [finMat3, Matrix.of_apply]
+  simp only [finMat3]
   exact localMat3_apply_of_ne R K v g i j hw
 
 theorem archComponent3_placeEmbed3 (g : GL (Fin 3) (v.adicCompletion K)) :
@@ -380,7 +370,7 @@ theorem componentAt3_iota_eq_iotaGL_localAt (v : HeightOneSpectrum (𝓞 ℚ)) (
 theorem longWeyl3_mul_self' {A : Type*} [CommRing A] : (longWeyl3 : GL (Fin 3) A) * longWeyl3 = 1 := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem longWeyl3_inv' {A : Type*} [CommRing A] : (longWeyl3 : GL (Fin 3) A)⁻¹ = longWeyl3 :=
   inv_eq_of_mul_eq_one_right longWeyl3_mul_self'
@@ -1145,7 +1135,7 @@ theorem continuous_splice (a : FiniteAdeleRing R K) : Continuous (splice R K v a
     rw [Filter.le_principal_iff, Filter.mem_cofinite]
     refine (((Filter.eventually_cofinite.1 a.2)).union (Set.finite_singleton v)).subset fun w hw => ?_
     by_contra h
-    simp only [Set.mem_union, Set.mem_setOf_eq, Set.mem_singleton_iff, not_or, not_not] at h
+    simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at h
     exact hw ⟨h.2, h.1⟩
   let f₀ : v.adicCompletion K →
       RestrictedProduct (fun w : HeightOneSpectrum R => w.adicCompletion K)
@@ -1266,7 +1256,7 @@ theorem continuous_dualWhittakerFn3 {v : HeightOneSpectrum (𝓞 ℚ)} {W : Loca
   · have : (Units.val ∘ (Ws23PlaceEmbed3.transposeInv3Hom (v.adicCompletion ℚ) : LocalGL3 v → LocalGL3 v)) =
         fun g : LocalGL3 v => (((g⁻¹ : LocalGL3 v)) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)).transpose := by
       funext g
-      simp only [Function.comp_apply, Ws23PlaceEmbed3.transposeInv3Hom_apply]
+      simp only [Function.comp_apply]
       rfl
     rw [this]
     exact Units.continuous_coe_inv.matrix_transpose
@@ -1359,7 +1349,7 @@ p2m_open "IsDedekindDomain NumberField AutomorphicForm NumberField.AdelicLevel L
 theorem continuous_embedMat2 {A : Type*} [CommRing A] [TopologicalSpace A] :
     Continuous (embedMat2 : Matrix (Fin 2) (Fin 2) A → Matrix (Fin 3) (Fin 3) A) := by
   refine continuous_matrix fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [embedMat2] <;>
+  fin_cases i <;> fin_cases j <;> simp <;>
     first
     | exact continuous_const
     | exact (@continuous_id (Matrix (Fin 2) (Fin 2) A) _).matrix_elem _ _
@@ -1620,7 +1610,7 @@ theorem map_longWeyl3 {A B : Type*} [CommRing A] [CommRing B] (φ : A →+* B) :
   refine Units.ext ?_
   ext i j
   change φ (((longWeyl3 : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A) i j) = ((longWeyl3 : GL (Fin 3) B) : Matrix (Fin 3) (Fin 3) B) i j
-  fin_cases i <;> fin_cases j <;> simp [longWeyl3]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem componentAt3_longWeyl3 (v : HeightOneSpectrum (𝓞 ℚ)) :
     componentAt3 (𝓞 ℚ) ℚ v (longWeyl3 : AdelicGL 3 (𝓞 ℚ) ℚ) = longWeyl3 := map_longWeyl3 _
@@ -1747,7 +1737,7 @@ theorem finprod_slots_unipotent (p : HeightOneSpectrum (𝓞 ℚ))
     · rwa [if_neg hvp] at hv
   have hfe' : (Function.mulSupport e').Finite := by
     refine (Set.finite_singleton p).subset fun v hv => ?_
-    simp only [Function.mem_mulSupport, he'] at hv
+    simp only [Function.mem_mulSupport] at hv
     by_contra hvp
     exact hv (if_neg hvp)
   have hfing := Filter.eventually_cofinite.1 (Ws23Fam5.eventually_componentAt3_iota_mem g)
@@ -2164,7 +2154,7 @@ theorem solution
         show Matrix.det (Matrix.transpose (((x⁻¹ : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)))) = _
         rw [Matrix.det_transpose, ← Matrix.GeneralLinearGroup.val_det_apply, map_inv]
       have hw0 : ((χA (Matrix.GeneralLinearGroup.det (longWeyl3 : AdelicGL 3 (𝓞 ℚ) ℚ)) : ℂˣ) : ℂ) ≠ 0 := Units.ne_zero _
-      simp only [hWdχ, hWχ, cw, hdual, dualWhittakerFn3, map_mul, Units.val_mul, hdet, map_inv, Units.val_inv_eq_inv_val]
+      simp only [hWdχ, hWχ, hdual, dualWhittakerFn3, map_mul, Units.val_mul, hdet, map_inv, Units.val_inv_eq_inv_val]
       rw [← mul_assoc, ← mul_assoc, inv_mul_cancel₀ hw0, one_mul]
     rw [hrefl, Ws23Fam5Holes.transposeInv3_mul', Ws23Fam5Holes.transposeInv3_transposeInv3]
 
@@ -2240,7 +2230,7 @@ theorem solution
     have h1 : ((χA (Matrix.GeneralLinearGroup.det (x * (k j * h₃))) : ℂˣ) : ℂ) =
         ((χA (Matrix.GeneralLinearGroup.det (x * k j)) : ℂˣ) : ℂ) * ((χA (Matrix.GeneralLinearGroup.det h₃) : ℂˣ) : ℂ) := by
       rw [← mul_assoc, map_mul, map_mul, Units.val_mul]
-    simp only [hd', hΘχ, h1]
+    simp only [hΘχ, h1]
     calc d j * (((χA (Matrix.GeneralLinearGroup.det (x * k j)) : ℂˣ) : ℂ) * F.form (x * k j * h₃))
         = d j * (c₃ * ((χA (Matrix.GeneralLinearGroup.det h₃) : ℂˣ) : ℂ)) *
             (((χA (Matrix.GeneralLinearGroup.det (x * k j)) : ℂˣ) : ℂ) * F.form (x * (k j * h₃))) := by
@@ -2267,7 +2257,7 @@ theorem solution
   have hexpW : ∀ x : AdelicGL 3 (𝓞 ℚ) ℚ, HasSum (fun i : MirabolicIndex ℚ => W (mirabolicTranslate i * x)) (ΘS x) := by
     intro x
     have h := hasSum_sum (s := Finset.univ) fun j _ => ((TR j).2.2.2.2.2.2.2.2.1 x).mul_left (d' j)
-    simp only [hWdef, hΘS, mul_assoc] at h ⊢
+    simp only [hWdef, mul_assoc] at h ⊢
     exact h
   have hexpWd : ∀ x : AdelicGL 3 (𝓞 ℚ) ℚ, HasSum (fun i : MirabolicIndex ℚ => Wd (mirabolicTranslate i * x)) (dualForm ΘS x) := by
     intro x
@@ -2294,7 +2284,7 @@ theorem solution
       (fun y : LocalGL3 p => ∑ j, d j * tw p (y * componentAt3 (𝓞 ℚ) ℚ p (k j))) (iotaGL (localAt ℚ p g)) *
         (FA' (ratArchGL2 g) * Ff' (RSCarrier.finFactor g)) := by
     intro g
-    simp only [hWdef, hd']
+    simp only [hd']
     rw [Finset.sum_mul]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [← mul_assoc (iota (𝓞 ℚ) ℚ g), KEY g (k j) (hk j).1 (hk j).2]
@@ -2303,7 +2293,7 @@ theorem solution
       dualWhittakerFn3 (fun y : LocalGL3 p => ∑ j, d j * tw p (y * componentAt3 (𝓞 ℚ) ℚ p (k j))) (iotaGL (localAt ℚ p g)) *
         (FdA' (ratArchGL2 g) * Fdf' (RSCarrier.finFactor g)) := by
     intro g
-    simp only [hWddef, hd', dualWhittakerFn3]
+    simp only [hd', dualWhittakerFn3]
     rw [Finset.sum_mul]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [KEYd g (k j) (hk j).1 (hk j).2, mul_assoc (longWeyl3 : LocalGL3 p)]

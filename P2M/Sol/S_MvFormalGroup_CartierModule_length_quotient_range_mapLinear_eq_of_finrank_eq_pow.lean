@@ -1,14 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Theorems.Thm_MvFormalGroup_Hom_exists_comp_eq_and_comp_eq_X_pow_and_finrank_eq_pow_mul
-import Theorems.Thm_MvFormalGroup_CartierModule_nonempty_basis_quotient_span_range_map_of_comp_eq_X_pow
-import Theorems.Thm_MvFormalGroup_CartierModule_map_injective_of_finite_quotient
-import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
-import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Theorems.Thm_MvFormalGroup_Hom_exists_comp_eq_and_comp_eq_X_pow_and_finrank_eq_pow_mul
+public import Theorems.Thm_MvFormalGroup_CartierModule_nonempty_basis_quotient_span_range_map_of_comp_eq_X_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_CartierModule_length_quotient_range_mapLinear_eq_of_finrank_eq_pow
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
@@ -32,7 +34,7 @@ def linTuple (A : Matrix (Fin d) (Fin d) k) : Fin d → MvPowerSeries (Fin d) k 
 
 theorem constantCoeff_linTuple (A : Matrix (Fin d) (Fin d) k) (i : Fin d) :
     (linTuple A i).constantCoeff = 0 := by
-  simp [linTuple, map_sum, constantCoeff_X]
+  simp [linTuple, constantCoeff_X]
 
 theorem hasSubst_linTuple (A : Matrix (Fin d) (Fin d) k) : HasSubst (linTuple A) :=
   hasSubst_of_constantCoeff_zero (constantCoeff_linTuple A)
@@ -40,8 +42,7 @@ theorem hasSubst_linTuple (A : Matrix (Fin d) (Fin d) k) : HasSubst (linTuple A)
 theorem linearPart_linTuple (A : Matrix (Fin d) (Fin d) k) : linearPart (linTuple A) = A := by
   classical
   ext i j
-  simp only [linearPart, Matrix.of_apply, linTuple, map_sum, map_smul, coeff_index_single_X,
-    smul_eq_mul]
+  simp only [linearPart, Matrix.of_apply, linTuple, map_sum, map_smul, coeff_index_single_X]
   rw [Finset.sum_eq_single j]
   · simp
   · intro l _ hlj
@@ -293,7 +294,7 @@ theorem isComm_map (τ : R →+* S) (F : MvFormalGroup d R) [F.IsComm] : (F.map 
         (fun j => (X (Sum.inr j) : MvPowerSeries (Fin d ⊕ Fin d) R)) fun j => X (Sum.inl j)) s)) =
         Sum.elim (fun j => (X (Sum.inr j) : MvPowerSeries (Fin d ⊕ Fin d) S)) fun j => X (Sum.inl j) := by
       funext s
-      rcases s with j | j <;> simp [map_X]
+      rcases s with j | j <;> simp
     rw [hfam] at key
     exact key
 

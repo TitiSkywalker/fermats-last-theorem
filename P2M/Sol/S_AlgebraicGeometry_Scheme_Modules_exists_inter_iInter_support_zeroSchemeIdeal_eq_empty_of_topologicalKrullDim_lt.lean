@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_inter_iInter_support_zeroSchemeIdeal_eq_empty_of_topologicalKrullDim_lt
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ theorem eq_empty_of_topologicalKrullDim_lt_zero {B : Set V}
   have : Nonempty (IrreducibleCloseds B) :=
     ⟨⟨closure {⟨b, hb⟩}, isIrreducible_singleton.closure, isClosed_closure⟩⟩
   have h0 : (0 : WithBot ℕ∞) ≤ topologicalKrullDim B := krullDim_nonneg
-  exact (lt_irrefl _) (h0.trans_lt (by simpa using h))
+  exact (lt_irrefl _) (h0.trans_lt (h))
 
 def liftIC {B : Set V} (t : Set V) (htB : t ⊆ B) (ht : IsIrreducible t) (htc : IsClosed t) :
     IrreducibleCloseds B where
@@ -79,7 +84,7 @@ theorem topologicalKrullDim_inter_lt {B Z : Set V} (S : Finset (Set V))
     rw [← heq] at hvT
     exact hcl hvT
   have hlen := LTSeries.length_le_krullDim (l'.snoc T hlast)
-  simp only [RelSeries.snoc_length, LTSeries.map_length, l'] at hlen
+  simp only [LTSeries.map_length, l'] at hlen
   have h := hlen.trans_lt hdim
   have h' : l.length + 1 < n + 1 := by exact_mod_cast h
   omega
@@ -138,7 +143,7 @@ theorem unitEnd_add (r r' : Γ(X, ⊤)) : unitEnd X (r + r') = unitEnd X r + uni
   rw [unitEnd_app, unitEnd_app, unitEnd_app]
   apply ofUnitSection_injective
   change _ = ofUnitSection W _ + ofUnitSection W _
-  simp only [ofUnitSection_toUnitSection, map_add, mul_add]
+  simp only [map_add, mul_add]
   rfl
 
 theorem unitEnd_mul (r r' : Γ(X, ⊤)) : unitEnd X (r * r') = unitEnd X r ≫ unitEnd X r' := by
@@ -365,7 +370,7 @@ theorem main {k : Type u} [Field k] [Infinite k] {V : Scheme.{u}} (π : V ⟶ Sp
     have havoid : ∀ t ∈ S, ¬ t ⊆ Z := fun t ht h => hsl ⟨t, ht⟩ (h (hpt ⟨t, ht⟩))
     have hdim' : topologicalKrullDim ↥(B ∩ Z) < n :=
       P2mAvoidTop.topologicalKrullDim_inter_lt S hSc hSi (by simpa using hSB) hZ havoid n
-        (by simpa using hdim)
+        (hdim)
     obtain ⟨s', hs'⟩ := ih (fun i => N i.castSucc) (fun i => hN _) (fun i => hbpf _)
       (B ∩ Z) (hB.inter hZ) hdim'
     refine ⟨Fin.snoc (α := fun i => 𝟙_ V.Modules ⟶ N i) s' sl, ?_⟩

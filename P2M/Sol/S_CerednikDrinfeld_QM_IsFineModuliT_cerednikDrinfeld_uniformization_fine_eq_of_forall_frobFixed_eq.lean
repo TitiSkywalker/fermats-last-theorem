@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuliT
-import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Theorems.Thm_AlgebraicGeometry_Scheme_nilpPoints_exists_subalgebra_fg_map_eq_of_locallyOfFiniteType
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_action_scalarGL
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuliT
+public import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Theorems.Thm_AlgebraicGeometry_Scheme_nilpPoints_exists_subalgebra_fg_map_eq_of_locallyOfFiniteType
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_action_scalarGL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsFineModuliT_cerednikDrinfeld_uniformization_fine_eq_of_forall_frobFixed_eq
 
 set_option autoImplicit false
@@ -199,7 +203,7 @@ theorem exists_digits [IsDomain Onr] (hcomplete : IsAdicComplete (Ideal.span {al
       · simp only [Fin.cons_zero]; exact ⟨ht, htS⟩
       · simp only [Fin.cons_succ]; exact hts i
     · rw [Fin.sum_univ_succ]
-      simp only [Fin.cons_zero, Fin.cons_succ, Fin.val_zero, pow_zero, mul_one, Fin.val_succ]
+      simp only [Fin.cons_zero, Fin.cons_succ, Fin.val_zero, mul_one, Fin.val_succ]
       have hy' : y = t + algebraMap 𝒪 Onr π * y₁ := by rw [mul_comm, hy₁]; ring
       have hsum : ∑ j : Fin e, ts j * algebraMap 𝒪 Onr π ^ ((j : ℕ) + 1) =
           algebraMap 𝒪 Onr π * ∑ j : Fin e, ts j * algebraMap 𝒪 Onr π ^ (j : ℕ) := by
@@ -885,7 +889,7 @@ theorem solution
     intro i _
     rw [hF]
     simp only [Polynomial.map_sub, Polynomial.map_X, Polynomial.map_C, Polynomial.eval_sub, Polynomial.eval_X,
-      Polynomial.eval_C, RingHom.coe_coe]
+      Polynomial.eval_C]
     rfl
 
   have hcopel : ∀ i j : Fin d', i ≠ j → IsCoprime (t' - c i) (t' - c j) := by

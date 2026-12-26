@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_forall_det_pow_mul_eval_sum_quadric_mul_columnRealisation_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_hasDerivAt_archFlow_eq_eval_inducedPicture_act_of_upperTriangular_equivariant
-import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedPicture_act_det_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eval_sum_act_quadric_realise_pderiv_pderiv_eq_half_eval_realise_lowerTwo
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eval_sum_act_quadric_realise_rot_pderiv_eq_half_eval_realise_lowerOne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_forall_det_pow_mul_eval_sum_quadric_mul_columnRealisation_eq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_hasDerivAt_archFlow_eq_eval_inducedPicture_act_of_upperTriangular_equivariant
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedPicture_act_det_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eval_sum_act_quadric_realise_pderiv_pderiv_eq_half_eval_realise_lowerTwo
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eval_sum_act_quadric_realise_rot_pderiv_eq_half_eval_realise_lowerOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_read_lowerOne_xi_of_read_signIsotypic
 
 set_option autoImplicit false
@@ -112,7 +117,7 @@ theorem rowOrth_cast (o : Fin 3 → Fin 3 → ℝ)
   have h1 : (Matrix.of o).transpose * Matrix.of o = 1 := by
     ext i j
     rw [Matrix.mul_apply, Matrix.one_apply]
-    simpa [Matrix.transpose_apply] using ho i j
+    simpa using ho i j
   have h2 : Matrix.of o * (Matrix.of o).transpose = 1 := mul_eq_one_comm.mp h1
   have h3 := congrArg (fun M : Matrix (Fin 3) (Fin 3) ℝ => ((M r s : ℝ) : ℂ)) h2
   simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.one_apply] at h3
@@ -134,7 +139,7 @@ theorem detC_sq (o : Fin 3 → Fin 3 → ℝ)
   have h1 : (Matrix.of o).transpose * Matrix.of o = 1 := by
     ext i j
     rw [Matrix.mul_apply, Matrix.one_apply]
-    simpa [Matrix.transpose_apply] using ho i j
+    simpa using ho i j
   have h2 := congrArg Matrix.det h1
   rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at h2
   have h3 : detC o = (((Matrix.of o).det : ℝ) : ℂ) := by

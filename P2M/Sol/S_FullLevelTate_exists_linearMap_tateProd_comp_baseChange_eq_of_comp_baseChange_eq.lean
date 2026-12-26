@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_TateRep
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_TateRep
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FullLevelTate_exists_linearMap_tateProd_comp_baseChange_eq_of_comp_baseChange_eq
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ private theorem FullLevelTate.exists_linearMap_pi_comp_baseChange_eq_of_comp_bas
         simp only [Pi.add_apply, TensorProduct.tmul_add, LinearMap.map_add, LinearEquiv.map_add]
       map_smul' := fun z x => by
         funext i
-        simp only [RingHom.id_apply, Pi.smul_apply]
+        simp only [Pi.smul_apply]
         rw [h1, LinearMap.map_smul, Pi.smul_apply, LinearEquiv.map_smul, keyV, ← hOK, TensorProduct.smul_tmul',
           Algebra.smul_def, mul_one]
         rfl }

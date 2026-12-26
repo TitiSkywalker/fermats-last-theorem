@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_exists_isUnitOf_smul_eq_of_smul_qmPeriodLattice_eq
-import Theorems.Thm_QuaternionAlgebra_denom_smul_qmPeriodMap_smul_eq_and_denom_smul_qmPeriodLattice_smul_eq
-import Theorems.Thm_CerednikDrinfeld_exists_isUnitOf_nrd_eq_one_of_mem_fuchsianGroup
-import Theorems.Thm_QuaternionAlgebra_det_eq_nrd_of_injective
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_exists_isUnitOf_smul_eq_of_smul_qmPeriodLattice_eq
+public import Theorems.Thm_QuaternionAlgebra_denom_smul_qmPeriodMap_smul_eq_and_denom_smul_qmPeriodLattice_smul_eq
+public import Theorems.Thm_CerednikDrinfeld_exists_isUnitOf_nrd_eq_one_of_mem_fuchsianGroup
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_smul_qmPeriodLattice_eq_iff_exists_fuchsianGroup_smul_eq_of_level_one
 
 set_option autoImplicit false
@@ -86,7 +90,7 @@ theorem solution
     refine Subgroup.mem_inf.2 ⟨?_, ?_⟩
     · refine Subgroup.mem_map.2 ⟨U, Subgroup.subset_closure ⟨huΛ, v, hvΛ, huv, hvu⟩, ?_⟩
       ext
-      simp only [Units.coe_map, MonoidHom.coe_coe, hgu]
+      simp only [MonoidHom.coe_coe, hgu]
       rfl
     · rw [MonoidHom.mem_ker]
       ext

@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedCommutant
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_linearIndependent_and_coe_span_map_tmul_integralBasis_eq_setOf_mul_eq_mul_map_sigmaTensor
+module
+public import Definitions.Def_AutomorphicForm_TwistedCommutant
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_linearIndependent_and_coe_span_map_tmul_integralBasis_eq_setOf_mul_eq_mul_map_sigmaTensor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

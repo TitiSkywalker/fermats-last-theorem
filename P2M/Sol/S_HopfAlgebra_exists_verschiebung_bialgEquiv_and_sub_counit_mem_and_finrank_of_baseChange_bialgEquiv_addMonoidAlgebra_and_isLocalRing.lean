@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Theorems.Thm_HopfAlgebra_exists_bialgEquiv_forall_cartierDual_map_eq_pow_of_isReduced_cartierDual_zmodp
-import Theorems.Thm_HopfAlgebra_isReduced_cartierDual_of_isReduced_cartierDual_baseChange
-import Theorems.Thm_HopfAlgebra_isReduced_cartierDual_baseChange_addMonoidAlgebra
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Theorems.Thm_HopfAlgebra_exists_bialgEquiv_forall_cartierDual_map_eq_pow_of_isReduced_cartierDual_zmodp
+public import Theorems.Thm_HopfAlgebra_isReduced_cartierDual_of_isReduced_cartierDual_baseChange
+public import Theorems.Thm_HopfAlgebra_isReduced_cartierDual_baseChange_addMonoidAlgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_verschiebung_bialgEquiv_and_sub_counit_mem_and_finrank_of_baseChange_bialgEquiv_addMonoidAlgebra_and_isLocalRing
 
 set_option autoImplicit false
@@ -173,7 +178,7 @@ theorem augIdeal_baseChange :
     let P : A ⊗[R] C →ₗ[R] A ⊗[R] C :=
       LinearMap.lTensor A (LinearMap.id - Algebra.linearMap R C ∘ₗ Coalgebra.counit)
     have hP : ∀ (x : A) (y : C), P (x ⊗ₜ[R] y) = x ⊗ₜ[R] (y - algebraMap R C (Coalgebra.counit (R := R) y)) := by
-      intro x y; simp [P, LinearMap.lTensor_tmul, TensorProduct.tmul_sub]
+      intro x y; simp [P, TensorProduct.tmul_sub]
     have hPmem : ∀ w, P w ∈ (augIdeal R C).map (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := C)) := by
       intro w
       induction w using TensorProduct.induction_on with

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_Flat_exists_ne_zero_flat_localization_tensorProduct
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_Flat_exists_ne_zero_flat_localization_tensorProduct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_nonempty_flat_preimage_iota_comp_of_isReduced_of_locallyOfFiniteType
 
 set_option autoImplicit false
@@ -130,7 +135,7 @@ theorem exists_nonempty_forall_flat [IsAffine S] [IsIntegral S] [IsLocallyNoethe
 
     let V' : X.Opens := V ⊓ f ⁻¹ᵁ S.basicOpen b₀
     have hV'eq : V' = X.basicOpen (f.appLE ⊤ V le_top b₀) := by
-      simp only [V', Scheme.Hom.appLE, CommRingCat.comp_apply]
+      simp only [Scheme.Hom.appLE, CommRingCat.comp_apply]
       rw [Scheme.basicOpen_res, ← Scheme.preimage_basicOpen]
     have hV' : IsAffineOpen V' := hV'eq ▸ hV.basicOpen _
     haveI : IsAffine (V' : Scheme.{u}) := hV'
@@ -152,7 +157,7 @@ theorem exists_nonempty_forall_flat [IsAffine S] [IsIntegral S] [IsLocallyNoethe
         rw [Set.nonempty_iff_ne_empty]
         intro h0
         apply hb₁
-        have : (S.basicOpen b₀ : Scheme.{u}).basicOpen b₁ = ⊥ := Opens.ext (by simpa using h0)
+        have : (S.basicOpen b₀ : Scheme.{u}).basicOpen b₁ = ⊥ := Opens.ext (h0)
         exact (basicOpen_eq_bot_iff b₁).mp this
       obtain ⟨y, hy⟩ := hne
       exact ⟨(S.basicOpen b₀).ι y, ⟨y, hy, rfl⟩⟩

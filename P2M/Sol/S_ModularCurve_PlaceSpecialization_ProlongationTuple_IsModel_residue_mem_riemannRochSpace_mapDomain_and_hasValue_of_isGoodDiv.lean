@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_isInftySide_reduceFst_eq_and_isZeroSide_reduceSnd_eq_of_not_isAffineGeomPlace
-import Theorems.Thm_ModularCurve_frobOnPlacesGeomLevel_frobOnPlacesGeomLevel_eq_self_of_mem_ssPlaces_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_isInftySide_reduceFst_eq_and_isZeroSide_reduceSnd_eq_of_not_isAffineGeomPlace
+public import Theorems.Thm_ModularCurve_frobOnPlacesGeomLevel_frobOnPlacesGeomLevel_eq_self_of_mem_ssPlaces_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_residue_mem_riemannRochSpace_mapDomain_and_hasValue_of_isGoodDiv
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularCurve.Gamma0Pair.map_toCurve WeierstrassCurve.mapPoint_eq_ratPointMap ModularCurve.Gamma0Pair.map_gen ModularCurve.Gamma0Pair.map_eq_gamma0PairMap ModularCurve.ModuliPoint.map_eq_moduliPointMapRingHom
@@ -45,9 +50,9 @@ theorem neg_mapDomain_filter_le {α β : Type*} (r : α → β) (Q : α → Prop
 
 theorem mapDomain_nonneg {α β : Type*} (r : α → β) (X : α →₀ ℤ) (hX : ∀ a, 0 ≤ X a) (b : β) :
     0 ≤ Finsupp.mapDomain r X b := by
-  have h : (0 : α →₀ ℤ) ≤ X := fun a => by simpa using hX a
+  have h : (0 : α →₀ ℤ) ≤ X := fun a => hX a
   have h2 := Finsupp.le_def.mp (Finsupp.mapDomain_mono (f := r) h) b
-  simpa using h2
+  exact h2
 
 theorem filter_nonneg {α : Type*} (Q : α → Prop) {hQ : DecidablePred Q} (X : α →₀ ℤ) (hX : ∀ a, 0 ≤ X a)
     (a : α) : 0 ≤ X.filter Q a := by
@@ -224,7 +229,7 @@ theorem bound₁ (v : Place k ↥(modularFunctionFieldC k N)) :
   · have hnopole : ∀ V : Place 𝕂 ↥(modularFunctionFieldBar (N * q)), P.reduceFst V = v → 0 ≤ V.ord f := fun V hV => by
       have h := hfD V
       rw [apply_eq_zero_of_reduceFst_fixed P hgood hv V hV] at h
-      simpa using h
+      exact h
     by_cases haff : IsAffineGeomPlace k N v
     · have hreg := (hRL.1 f h₁ h₂ v hv haff hnopole).1 hres
       omega
@@ -263,7 +268,7 @@ theorem bound₂ (v : Place k ↥(modularFunctionFieldC k N)) :
       have hnopole : ∀ V : Place 𝕂 ↥(modularFunctionFieldBar (N * q)), P.reduceFst V = frobOnPlacesGeomLevel k N data hKr v → 0 ≤ V.ord f := fun V hV => by
         have h := hfD V
         rw [apply_eq_zero_of_reduceFst_fixed P hgood hu V hV] at h
-        simpa using h
+        exact h
       have hreg := (hRL.1 f h₁ h₂ (frobOnPlacesGeomLevel k N data hKr v) hu huaff hnopole).2 hres
       rw [hv] at hreg
       omega
@@ -274,7 +279,7 @@ theorem bound₂ (v : Place k ↥(modularFunctionFieldC k N)) :
       have hnopole : ∀ V : Place 𝕂 ↥(modularFunctionFieldBar (N * q)), P.reduceSnd V = v → 0 ≤ V.ord f := fun V hV => by
         have h := hfD V
         rw [apply_eq_zero_of_reduceSnd_fixed P hgood hv V hV] at h
-        simpa using h
+        exact h
       have hb : 0 ≤ Finsupp.mapDomain P.reduceSnd (D'.filter (IsZeroSide P)) v :=
         mapDomain_filter_nonneg_at _ _ D' v (fun V _ hV => by rw [hD']; exact hnopole V hV)
       omega
@@ -364,7 +369,7 @@ theorem main {P : PlaceSpecialization A q N data hKr k red hα hβ} (hqN : ¬ q 
       rw [smulNodePair_fst] at hV
       have h := hGD V
       rw [apply_eq_zero_of_reduceFst_fixed P hgood hwfix V hV] at h
-      simpa using h
+      exact h
     obtain ⟨c', hc'⟩ := hRL.2 G h₁ h₂ _ hs hnopole
     rw [smulNodePair_fst, smulNodePair_snd] at hc'
     exact ⟨c', hc'⟩
@@ -389,5 +394,5 @@ theorem solution
     (R.residue₂ ⟨G, h₂⟩ : ↥(modularFunctionFieldC k N)) ∈ riemannRochSpace (Finsupp.mapDomain P.reduceSnd (P.sndDiv D)) ∧
     ∀ w ∈ W, ∃ c : k, w.HasValue (R.residue₁ ⟨G, h₁⟩ : ↥(modularFunctionFieldC k N)) c ∧
       (arithFrobC q k N • w).HasValue (R.residue₂ ⟨G, h₂⟩ : ↥(modularFunctionFieldC k N)) c :=
-  ModularCurve.RespairN.main hqN hW R hR hRL D (fun V => by simpa using (Finsupp.le_def.mp hD V)) hgood G hG h₁ h₂
+  ModularCurve.RespairN.main hqN hW R hR hRL D (fun V => (Finsupp.le_def.mp hD V)) hgood G hG h₁ h₂
 

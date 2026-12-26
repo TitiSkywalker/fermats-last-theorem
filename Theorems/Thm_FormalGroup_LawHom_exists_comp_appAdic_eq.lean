@@ -1,13 +1,19 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_VariableChangeSeries
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_PointTransport
-import P2M.Util
-import P2M.Sol.S_FormalGroup_LawHom_exists_comp_appAdic_eq
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import Definitions.Def_WeierstrassCurve_VariableChangeSeries
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_PointTransport
+public import P2M.Util
+public import P2M.Sol.S_FormalGroup_LawHom_exists_comp_appAdic_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] FormalGroup.DrinfeldLevel.mk.sizeOf_spec FormalGroup.DrinfeldLevel.mk.injEq
 
 set_option autoImplicit false

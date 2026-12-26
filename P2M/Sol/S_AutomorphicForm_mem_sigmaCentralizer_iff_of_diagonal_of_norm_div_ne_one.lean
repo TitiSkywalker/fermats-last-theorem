@@ -1,6 +1,12 @@
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import P2M.Util
+module
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AutomorphicForm_SigmaCentralizer
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_mem_sigmaCentralizer_iff_of_diagonal_of_norm_div_ne_one
 
 set_option autoImplicit false
@@ -148,7 +154,7 @@ theorem thmC (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ)
       mem_range_algebraMap_of_generator_apply_eq hgen f11⟩
   · rintro ⟨t10, t01, ⟨c0, hc0⟩, ⟨c1, hc1⟩⟩ i j
     fin_cases i <;> fin_cases j
-    · simp only [Fin.zero_eta, Fin.isValue]
+    · simp only [Fin.zero_eta]
       rw [← hc0, AlgEquiv.commutes, mul_comm]
     · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one]
       rw [t01, map_zero, zero_mul, mul_zero]

@@ -1,7 +1,12 @@
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularForm_alSlash_alSlash
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularForm_alSlash_alSlash
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_alSlash_eq_neg_heckeU_of_trace_alSlash_eq_zero
 
 set_option autoImplicit false

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_localParam_eventually_eq_comp_evalAt_complex
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem adicValuation_le_one_of_mem (v : Place K F) {x : F} (hx : x ∈ v.toValu
     v.adicValuation x ≤ 1 := by
   have h := (v.adicValuation_coe ⟨x, hx⟩).trans_le
     (v.heightOneSpectrum.intValuation_le_one ⟨x, hx⟩)
-  simpa using h
+  exact h
 
 theorem adicValuation_eq_exp_neg_ord (v : Place K F) {f : F} (hf : f ≠ 0) :
     v.adicValuation f = WithZero.exp (-v.ord f) := by
@@ -373,7 +379,7 @@ theorem le_order (N : ℕ) : ∀ {f : F}, f ∈ (S.γ S.z₀).toValuationSubring
   induction N with
   | zero =>
     intro f hf
-    simpa using (S.analyticAt_D hf).meromorphicOrderAt_nonneg
+    exact (S.analyticAt_D hf).meromorphicOrderAt_nonneg
   | succ N ih =>
     intro f hf
     obtain ⟨f₁, hf₁, heq⟩ := S.D_step hf
@@ -418,7 +424,7 @@ theorem analyticOrderAt_eq_one {g : ℂ → ℂ} {x : ℂ} (hg : AnalyticAt ℂ 
   | top => rw [ha] at h1; simp at h1
   | coe n =>
     rw [ha] at h1
-    have : ((n : ℤ) : WithTop ℤ) = ((1 : ℤ) : WithTop ℤ) := by simpa using h1
+    have : ((n : ℤ) : WithTop ℤ) = ((1 : ℤ) : WithTop ℤ) := h1
     have hn : (n : ℤ) = 1 := WithTop.coe_eq_coe.mp this
     have : n = 1 := by exact_mod_cast hn
     subst this; rfl

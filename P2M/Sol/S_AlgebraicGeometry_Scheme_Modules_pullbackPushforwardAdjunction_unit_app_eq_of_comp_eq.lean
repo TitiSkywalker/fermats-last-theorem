@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_pullbackPushforwardAdjunction_unit_app_eq_of_comp_eq
 
 set_option autoImplicit false
@@ -37,5 +43,5 @@ theorem solution
   dsimp only [Functor.comp_obj] at key'
   simp only [Category.assoc] at key'
   erw [← CategoryTheory.Functor.map_comp, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id, Category.comp_id] at key'
-  simp only [Category.assoc, Functor.comp_obj]
+  simp only [Functor.comp_obj]
   exact key'.symm

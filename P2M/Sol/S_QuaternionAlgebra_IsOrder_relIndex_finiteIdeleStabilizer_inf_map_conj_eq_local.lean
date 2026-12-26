@@ -1,15 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
+public import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_relIndex_finiteIdeleStabilizer_inf_map_conj_eq_local
 
 set_option autoImplicit false
@@ -240,7 +240,7 @@ theorem map_finiteIdeleStabilizer_eq {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : 
 theorem mem_map_conj_iff {G : Type*} [Group G] (K : Subgroup G) (g x : G) :
     x ∈ K.map (MulAut.conj g).toMonoidHom ↔ g⁻¹ * x * g ∈ K := by
   rw [Subgroup.mem_map_equiv]
-  simp [MulAut.conj_symm_apply, mul_assoc]
+  simp [MulAut.conj_symm_apply]
 
 theorem inf_map_conj_eq_inf_comap {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (v : HeightOneSpectrum (𝓞 ℚ))
     (s : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ)
@@ -255,7 +255,7 @@ theorem inf_map_conj_eq_inf_comap {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsO
     refine ⟨⟨C4T.map_mem_stabilizer_of_mem_finiteIdeleStabilizer hΛ v hu, ?_⟩, hu⟩
     rw [mem_map_conj_iff] at hconj ⊢
     have := C4T.map_mem_stabilizer_of_mem_finiteIdeleStabilizer hΛ v hconj
-    simp [map_mul, map_inv] at this
+    simp [map_inv] at this
     exact this
   · rintro ⟨⟨-, hloc⟩, hu⟩
     refine ⟨hu, ?_⟩

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_bijective_appTop_of_bijective_appTop_pullback_snd_of_faithfullyFlat
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ theorem solution
           ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom a)) := by
       intro a
       have := congrArg (fun f => (CommRingCat.Hom.hom f) a) hinl
-      simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp, Function.comp_apply] at this
+      simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at this
       exact this.symm
     have hfun : (Algebra.TensorProduct.includeLeftRingHom (R := k) (A := A) (B := Γ(X, ⊤)) : A → A ⊗[k] Γ(X, ⊤)) =
         e.hom.hom ∘ (fun a => ((pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k A)))).appTop).hom
@@ -47,7 +52,7 @@ theorem solution
     rw [hfun]
     refine e.commRingCatIsoToRingEquiv.bijective.comp ?_
     have hA' := hA
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp] at hA'
+    simp only [CommRingCat.hom_comp] at hA'
     exact hA'
 
   have hl : Function.Bijective (LinearMap.lTensor A (Algebra.linearMap k Γ(X, ⊤))) := by

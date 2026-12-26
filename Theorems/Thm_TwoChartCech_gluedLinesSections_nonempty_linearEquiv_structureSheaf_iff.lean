@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_TwoChartCech_GluedLines
-import P2M.Util
-import P2M.Sol.S_TwoChartCech_gluedLinesSections_nonempty_linearEquiv_structureSheaf_iff
+module
+public import Mathlib
+public import Definitions.Def_TwoChartCech_GluedLines
+public import P2M.Util
+public import P2M.Sol.S_TwoChartCech_gluedLinesSections_nonempty_linearEquiv_structureSheaf_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000

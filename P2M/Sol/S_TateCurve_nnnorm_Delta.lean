@@ -1,5 +1,11 @@
-import Definitions.Def_TateCurve_QSeries
-import P2M.Util
+module
+public import Definitions.Def_TateCurve_QSeries
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_nnnorm_Delta
 open scoped NNReal
 open TateCurve IsUltrametricDist
@@ -39,7 +45,7 @@ end
 theorem solution {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     {q : K} (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) : ‖(curve q).Δ‖₊ = ‖q‖₊ := by
   refine nnnorm_eq_of_nnnorm_sub_lt ((nnnorm_Δ_sub_le hq).trans_lt ?_)
-  have hq0' : 0 < ‖q‖₊ := by simpa [pos_iff_ne_zero] using hq0
+  have hq0' : 0 < ‖q‖₊ := by simpa using hq0
   calc ‖q‖₊ ^ 2 = ‖q‖₊ * ‖q‖₊ := pow_two ‖q‖₊
     _ < 1 * ‖q‖₊ := mul_lt_mul_of_pos_right hq hq0'
     _ = ‖q‖₊ := one_mul _

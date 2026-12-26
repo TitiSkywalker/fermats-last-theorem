@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_CuspForm_Gamma1HeckeOperators
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Theorems.Thm_ModularCurve_exists_linearEquiv_tensor_regularDifferentials_x1FunctionFieldC_qExpansionDiffAlong_eq_and_injective
-import Theorems.Thm_ModularCurve_natCard_torsion_jOneC_eq_natCard_regularDifferentials_x1FunctionFieldC_coeff_mul_eq_pow
-import Theorems.Thm_LinearMap_natCard_setOf_apply_eq_frobeniusSemilinear_eq_pow_finrank_iInf_range_pow
-import Theorems.Thm_CuspForm_qCoeff_heckeTLinOne
-import Theorems.Thm_CuspForm_heckeTLinOne_slashOfMemGamma0
-import Theorems.Thm_CuspForm_exists_basis_gamma1_qCoeff_slash_mem_range_intCast
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_CuspForm_Gamma1HeckeOperators
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Definitions.Def_AlgebraicCurve_RegularDifferentials
+public import Theorems.Thm_ModularCurve_exists_linearEquiv_tensor_regularDifferentials_x1FunctionFieldC_qExpansionDiffAlong_eq_and_injective
+public import Theorems.Thm_ModularCurve_natCard_torsion_jOneC_eq_natCard_regularDifferentials_x1FunctionFieldC_coeff_mul_eq_pow
+public import Theorems.Thm_LinearMap_natCard_setOf_apply_eq_frobeniusSemilinear_eq_pow_finrank_iInf_range_pow
+public import Theorems.Thm_CuspForm_qCoeff_heckeTLinOne
+public import Theorems.Thm_CuspForm_heckeTLinOne_slashOfMemGamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_natCard_torsion_jOneC_eq_pow_natDegree_sub_natTrailingDegree_of_map_eq_charpoly_heckeTLinOne
 attribute [-instance] CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion ModularCurve.instIsElliptic_tateLaurent ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsElliptic_tateBase ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub
@@ -118,7 +122,7 @@ theorem finrank_iInf_range_pow_eq {K V : Type*} [Field K] [AddCommGroup V] [Modu
       φ.charpoly.natDegree - φ.charpoly.natTrailingDegree := by
   have h1 := LinearMap.finrank_maxGenEigenspace_zero_eq φ
   have hV : φ.maxGenEigenspace 0 = ⨆ n : ℕ, LinearMap.ker (φ ^ n) := by
-    simp [← Module.End.iSup_genEigenspace_eq, Module.End.genEigenspace_nat]
+    simp [← Module.End.iSup_genEigenspace_eq]
   have hc : IsCompl (⨆ n : ℕ, LinearMap.ker (φ ^ n)) (⨅ n : ℕ, LinearMap.range (φ ^ n)) :=
     LinearMap.isCompl_iSup_ker_pow_iInf_range_pow φ
   have h2 := Submodule.finrank_add_eq_of_isCompl hc
@@ -153,7 +157,7 @@ lemma eq_zero_of_forall_qCoeff_eq_zero (f : S2 M) (h : ∀ n, qCoeff f n = 0) : 
     funext m
     rw [h m, zero_mul]
   rw [hz] at hs
-  simpa using hs.unique hasSum_zero
+  exact hs.unique hasSum_zero
 
 def qCoeffLin (n : ℕ) : S2 M →ₗ[ℂ] ℂ where
   toFun f := qCoeff f n
@@ -291,7 +295,7 @@ theorem exists_finset_qCoeff_eq_zero_imp [FiniteDimensional ℂ (S2 M)] :
     (wellFounded_lt (α := Submodule ℂ (S2 M))).has_min (Set.range Kf) ⟨Kf ∅, ∅, rfl⟩
   refine ⟨s₀, fun f hf => ?_⟩
   have hfK : f ∈ Kf s₀ := by
-    simp only [Kf, Submodule.mem_iInf, LinearMap.mem_ker, qCoeffLin_apply]
+    simp only [Kf, Submodule.mem_iInf, LinearMap.mem_ker]
     exact hf
   apply eq_zero_of_forall_qCoeff_eq_zero M f
   intro n
@@ -382,7 +386,7 @@ theorem card_basis_eq_finrank [FiniteDimensional ℂ (S2 M)] {ι : Type*} [Finty
   have hbZ : LinearIndependent ℤ (fun i => (b i : S2 M)) := by
     refine b.linearIndependent.restrict_scalars ?_
     intro r s hrs
-    have h : (r : ℂ) = (s : ℂ) := by simpa [zsmul_eq_mul] using hrs
+    have h : (r : ℂ) = (s : ℂ) := by simpa using hrs
     exact_mod_cast h
   have hb' : LinearIndependent ℤ b' := LinearIndependent.of_comp (Lat M).subtype hbZ
   have h1 : Fintype.card (Fin n) ≤ Module.finrank ℤ ↥(Lat M) := hb'.fintype_card_le_finrank

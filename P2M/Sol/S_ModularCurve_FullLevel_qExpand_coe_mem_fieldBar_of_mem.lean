@@ -1,9 +1,14 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_FullLevel_levelAutInputs_of_not_dvd
-import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_FullLevel_levelAutInputs_of_not_dvd
+public import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_qExpand_coe_mem_fieldBar_of_mem
 
 set_option autoImplicit false
@@ -149,7 +154,7 @@ private theorem heckeDiagMatrix_mul_conjElem (q : ℕ) [Fact q.Prime] (δ : SL(2
   rw [hc, hm]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply] <;> field_simp
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
 
 private theorem mem_Gamma0_mul_of_dvd (q : ℕ) [Fact q.Prime] (M' : ℕ) (hqM' : ¬ q ∣ M')
     (δ : SL(2, ℤ)) (hδ : δ ∈ Gamma0 M') (hc : (q : ℤ) ∣ (δ : Matrix (Fin 2) (Fin 2) ℤ) 1 0) :

@@ -1,8 +1,14 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
-import P2M.Util
-import P2M.Sol.S_RepTheory_IsometricRep_exists_finiteDimensional_inf_fixedVectors_of_isCompactOperator
+module
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
+public import P2M.Util
+public import P2M.Sol.S_RepTheory_IsometricRep_exists_finiteDimensional_inf_fixedVectors_of_isCompactOperator
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

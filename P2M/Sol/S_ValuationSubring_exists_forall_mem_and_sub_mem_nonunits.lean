@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
 
 namespace ValuationSubring
@@ -163,7 +169,7 @@ theorem exists_mul_mem_forall [Fintype ι] (R : ι → ValuationSubring K) (x : 
 def inter (R : ι → ValuationSubring K) : Subring K := ⨅ j, (R j).toSubring
 
 theorem mem_inter {R : ι → ValuationSubring K} {z : K} : z ∈ inter R ↔ ∀ j, z ∈ R j := by
-  simp [inter, Subring.mem_iInf]
+  simp [inter]
 
 def centre (R : ι → ValuationSubring K) (j : ι) : Ideal (inter R) where
   carrier := {b | (R j).valuation (b : K) < 1}
@@ -224,7 +230,7 @@ theorem exists_le_centre [Fintype ι] {R : ι → ValuationSubring K} (i : ι) {
     intro b hbJ
     by_contra hnot
     have hb : ∀ j, b ∉ centre R j := fun j hj => hnot (by
-      simp only [Finset.coe_univ, Set.mem_univ, Set.iUnion_true, Set.mem_iUnion, SetLike.mem_coe]
+      simp only [Finset.coe_univ, Set.mem_univ, Set.iUnion_true, Set.mem_iUnion]
       exact ⟨j, hj⟩)
     exact hJ (Ideal.eq_top_of_isUnit_mem J hbJ (isUnit_of_forall_not_mem_centre i hb))
   obtain ⟨j, -, hj⟩ := (Ideal.subset_union_prime i i (fun j _ _ _ => centre_isPrime R j)).mp hsub

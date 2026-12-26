@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ResolvedModelGlueComponents
-import P2M.Util
-import P2M.Sol.S_V3Glue_ChartInput_exists_eq_etaG_of_ringKrullDim_le_one
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ResolvedModelGlueComponents
+public import P2M.Util
+public import P2M.Sol.S_V3Glue_ChartInput_exists_eq_etaG_of_ringKrullDim_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

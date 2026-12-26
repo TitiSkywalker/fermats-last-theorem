@@ -1,11 +1,14 @@
-import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
-import Theorems.Thm_MvPowerSeries_algHom_surjective_of_apply_X_eq
-import Mathlib.RingTheory.AdicCompletion.Functoriality
-import Mathlib.RingTheory.AdicCompletion.Noetherian
-import Mathlib.RingTheory.Nakayama
-import Mathlib.RingTheory.Ideal.Quotient.Noetherian
-import Theorems.Thm_IsLocalRing_mk_comp_algebraMap_surjective_of_maximalIdeal_le
-import P2M.Util
+module
+public import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
+public import Theorems.Thm_MvPowerSeries_algHom_surjective_of_apply_X_eq
+public import Mathlib.RingTheory.Nakayama
+public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
+public import Theorems.Thm_IsLocalRing_mk_comp_algebraMap_surjective_of_maximalIdeal_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_mvPowerSeries_algHom_apply_X_eq_and_surjective_of_span
 
 universe u v

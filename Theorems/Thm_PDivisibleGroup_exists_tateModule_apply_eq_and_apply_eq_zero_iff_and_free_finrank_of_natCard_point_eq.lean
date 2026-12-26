@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_PDivisibleGroup_Points
-import P2M.Util
-import P2M.Sol.S_PDivisibleGroup_exists_tateModule_apply_eq_and_apply_eq_zero_iff_and_free_finrank_of_natCard_point_eq
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_EllipticCurve_TateModule
+public import Definitions.Def_PDivisibleGroup_Points
+public import P2M.Util
+public import P2M.Sol.S_PDivisibleGroup_exists_tateModule_apply_eq_and_apply_eq_zero_iff_and_free_finrank_of_natCard_point_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

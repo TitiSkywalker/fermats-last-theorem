@@ -1,19 +1,20 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AutomorphicForm_eq_of_isTwistedWeightedOrbitalIntegral_of_isTwistedWeightedOrbitalIntegral_of_normString_eq_toTensorGL_diagonal
-import Theorems.Thm_AutomorphicForm_twistedCentralizer_diagUnits2_eq_map_toTensorGL_centralizer_of_normString_eq_of_isUnit_sub
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_image_pow_mem_nhds_one_units_adicCompletion
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Theorems.Thm_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
-import Theorems.Thm_AutomorphicForm_mem_semiLocalIntegralSet_iff_and_semiLocalHaar_doubleCoset_localEmbed_eq_localHaar_and_map_baseChangeAlgEquiv_eq_smul_pi
-import Theorems.Thm_AutomorphicForm_inv_mul_diagUnits2_mul_sigmaGL_of_diagUnits2_mul_unipotentGL2_mul
-import Theorems.Thm_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Theorems.Thm_AutomorphicForm_eq_of_isTwistedWeightedOrbitalIntegral_of_isTwistedWeightedOrbitalIntegral_of_normString_eq_toTensorGL_diagonal
+public import Theorems.Thm_AutomorphicForm_twistedCentralizer_diagUnits2_eq_map_toTensorGL_centralizer_of_normString_eq_of_isUnit_sub
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_image_pow_mem_nhds_one_units_adicCompletion
+public import Theorems.Thm_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
+public import Theorems.Thm_AutomorphicForm_mem_semiLocalIntegralSet_iff_and_semiLocalHaar_doubleCoset_localEmbed_eq_localHaar_and_map_baseChangeAlgEquiv_eq_smul_pi
+public import Theorems.Thm_AutomorphicForm_inv_mul_diagUnits2_mul_sigmaGL_of_diagUnits2_mul_unipotentGL2_mul
+public import Theorems.Thm_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_nhds_forall_ratio_mul_sqrtRatio_mul_twistedWeighted_eq_of_norm_sub_le_of_normString_diagUnits2_eq_of_areMatchingLocal
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
@@ -58,7 +59,7 @@ theorem toTensorGL_diagUnits2_iotaU (a b : (v.adicCompletion K)ˣ) :
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [AutomorphicForm.toTensorGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2,
+    simp [AutomorphicForm.toTensorGL, LanglandsTunnell.CubicInduction.coe_diagUnits2,
       coe_iotaU]
 
 theorem diagUnits2_mul' (x y x' y' : (L ⊗[K] v.adicCompletion K)ˣ) :
@@ -67,7 +68,7 @@ theorem diagUnits2_mul' (x y x' y' : (L ⊗[K] v.adicCompletion K)ˣ) :
   rw [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, LanglandsTunnell.CubicInduction.coe_diagUnits2,
     LanglandsTunnell.CubicInduction.coe_diagUnits2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem diagUnits2_mul_toTensorGL_diagUnits2 (α β : (L ⊗[K] v.adicCompletion K)ˣ)
     (d₁ d₂ : (v.adicCompletion K)ˣ) :
@@ -82,7 +83,7 @@ theorem sigmaGL_diagUnits2 (x y : (L ⊗[K] v.adicCompletion K)ˣ) :
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [AutomorphicForm.sigmaGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+    simp [AutomorphicForm.sigmaGL, LanglandsTunnell.CubicInduction.coe_diagUnits2]
 
 theorem sigmaGL_iterate_diagUnits2 (i : ℕ) (x y : (L ⊗[K] v.adicCompletion K)ˣ) :
     (AutomorphicForm.sigmaGL K L (v.adicCompletion K) σ)^[i] (diagUnits2 x y) =
@@ -102,7 +103,7 @@ theorem normString_diagUnits2 (x y : (L ⊗[K] v.adicCompletion K)ˣ) :
   unfold AutomorphicForm.normString
   induction Module.finrank K L with
   | zero =>
-    simp only [List.range_zero, List.map_nil, List.prod_nil]
+    simp only [List.range_zero, List.map_nil]
     apply Units.ext
     rw [LanglandsTunnell.CubicInduction.coe_diagUnits2]
     ext i j; fin_cases i <;> fin_cases j <;> simp
@@ -128,7 +129,7 @@ theorem prod_iterate_mul_fixed (f : (L ⊗[K] v.adicCompletion K)ˣ →* (L ⊗[
   | zero => simp
   | succ n ih =>
     rw [List.prod_range_succ, List.prod_range_succ, ih, hit, pow_succ]
-    simp only [mul_assoc, mul_left_comm ((⇑f)^[n] x) (c ^ n) c, mul_comm ((⇑f)^[n] x) (c ^ n)]
+    simp only [mul_assoc, mul_left_comm ((⇑f)^[n] x) (c ^ n) c]
 
 theorem diagUnits2_inj {x y x' y' : (L ⊗[K] v.adicCompletion K)ˣ} (h : diagUnits2 x y = diagUnits2 x' y') : x = x' ∧ y = y' := by
   have hv := congrArg (fun g : GL (Fin 2) (L ⊗[K] v.adicCompletion K) => (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K))) h
@@ -161,10 +162,10 @@ theorem mem_centralizer_diagUnits2_iff (a b : (v.adicCompletion K)ˣ) (hab : a �
   · intro hg
     have hcomm := hg _ (Set.mem_singleton _)
     have hM := congrArg (fun x : GL (Fin 2) (v.adicCompletion K) => ((x : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K))) hcomm
-    simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2] at hM
+    simp only [Units.val_mul] at hM
     have e01 := congrFun (congrFun hM 0) 1
     have e10 := congrFun (congrFun hM 1) 0
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at e01 e10
+    simp [Matrix.mul_apply] at e01 e10
     constructor
     · have : ((a : v.adicCompletion K) - (b : v.adicCompletion K)) * ((g : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 1 = 0 := by
         linear_combination e01
@@ -175,9 +176,9 @@ theorem mem_centralizer_diagUnits2_iff (a b : (v.adicCompletion K)ˣ) (hab : a �
   · rintro ⟨h01, h10⟩ h hh
     rw [Set.mem_singleton_iff.1 hh]
     apply Units.ext
-    simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+    simp only [Units.val_mul]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, mul_comm]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h01, h10, mul_comm]
 
 theorem twistedCentralizer_diagUnits2_eq [FiniteDimensional K L] [IsGalois K L]
     (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
@@ -223,7 +224,7 @@ theorem diagUnits2_mul_diagUnits2 (x y x' y' : Rˣ) :
   rw [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, LanglandsTunnell.CubicInduction.coe_diagUnits2,
     LanglandsTunnell.CubicInduction.coe_diagUnits2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem diagUnits2_one : diagUnits2 (1 : Rˣ) 1 = 1 := by
   apply Units.ext
@@ -379,7 +380,7 @@ private theorem _root_.TwXi.toTensorGL_diagUnits2_iotaU (a b : (v.adicCompletion
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [toTensorGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2, coe_iotaU]
+    simp [toTensorGL, LanglandsTunnell.CubicInduction.coe_diagUnits2, coe_iotaU]
 
 p2m_export "TwXi" "toTensorGL_diagUnits2_iotaU"
 omit σ in
@@ -398,7 +399,7 @@ private theorem _root_.TwXi.sigmaGL_diagUnits2 (x y : (L ⊗[K] v.adicCompletion
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [sigmaGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+    simp [sigmaGL, LanglandsTunnell.CubicInduction.coe_diagUnits2]
 
 p2m_export "TwXi" "sigmaGL_diagUnits2"
 theorem sigmaGL_iterate_diagUnits2 (i : ℕ) (x y : (L ⊗[K] v.adicCompletion K)ˣ) :
@@ -415,7 +416,7 @@ theorem normString_diagUnits2 (x y : (L ⊗[K] v.adicCompletion K)ˣ) :
   unfold normString NmU
   induction Module.finrank K L with
   | zero =>
-    simp only [List.range_zero, List.map_nil, List.prod_nil]
+    simp only [List.range_zero, List.map_nil]
     apply Units.ext
     rw [LanglandsTunnell.CubicInduction.coe_diagUnits2]
     ext i j; fin_cases i <;> fin_cases j <;> simp
@@ -492,12 +493,12 @@ theorem continuous_Sk [FiniteDimensional K L] (k : ℕ) : Continuous fun p : L �
 omit σ in
 theorem du_e11 (p q : (L ⊗[K] v.adicCompletion K)ˣ) (η : L ⊗[K] v.adicCompletion K) :
     ((diagUnits2 p q * unipotentGL2 η : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) 1 1 = (q : L ⊗[K] v.adicCompletion K) := by
-  simp [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, unipotentGL2_coe, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, unipotentGL2_coe, Matrix.mul_apply, Fin.sum_univ_two]
 
 omit σ in
 theorem du_e01 (p q : (L ⊗[K] v.adicCompletion K)ˣ) (η : L ⊗[K] v.adicCompletion K) :
     ((diagUnits2 p q * unipotentGL2 η : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) 0 1 = (p : L ⊗[K] v.adicCompletion K) * η := by
-  simp [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, unipotentGL2_coe, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Units.val_mul, unipotentGL2_coe, Matrix.mul_apply, Fin.sum_univ_two]
 
 omit σ in
 theorem du_inv00 (p q : (L ⊗[K] v.adicCompletion K)ˣ) (η : L ⊗[K] v.adicCompletion K) :
@@ -508,7 +509,7 @@ theorem du_inv00 (p q : (L ⊗[K] v.adicCompletion K)ˣ) (η : L ⊗[K] v.adicCo
     rw [mul_inv_rev, Units.val_mul]
     rfl
   rw [h]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 theorem exists_isCompact_forall_one_sub_Nm_mul_xi_mem [FiniteDimensional K L]
     (Ω' : Set (GL (Fin 2) (L ⊗[K] v.adicCompletion K))) (hΩ' : IsCompact Ω') :
@@ -653,7 +654,7 @@ open scoped Classical
 def tm (p : Q) : Matrix (Fin 2) (Fin 2) E := !![p.1, 0; 0, p.2]
 
 theorem det_tm (p : Q) : (tm p).det = p.1 * p.2 := by
-  simp [tm, Matrix.det_fin_two_of]
+  simp [tm]
 
 def goodT : Set Q := {p | IsUnit (tm p).det}
 
@@ -736,13 +737,13 @@ theorem exists_integral_mul_inv_upper {R Γ₀ : Type*} [Field R] [LinearOrdered
     let k : GL (Fin 2) R :=
       ⟨!![1, 0; t, 1], !![1, 0; -t, 1],
         by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two],
-        by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]⟩
+        by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]⟩
     refine ⟨k, fun i j => ?_, fun i j => ?_, ?_⟩
     · fin_cases i <;> fin_cases j <;> simp [k, hwt]
     · show w ((!![1, 0; -t, 1] : Matrix (Fin 2) (Fin 2) R) i j) ≤ 1
-      fin_cases i <;> fin_cases j <;> simp [Valuation.map_neg, hwt]
+      fin_cases i <;> fin_cases j <;> simp [hwt]
     · show ((g : Matrix (Fin 2) (Fin 2) R) * !![1, 0; -t, 1]) 1 0 = 0
-      simp [Matrix.mul_apply, Fin.sum_univ_two, ← hγ, ← hδ, ht]
+      simp [Matrix.mul_apply, ← hγ, ← hδ, ht]
       field_simp
       ring
   ·
@@ -756,14 +757,14 @@ theorem exists_integral_mul_inv_upper {R Γ₀ : Type*} [Field R] [LinearOrdered
       exact div_le_one_of_le₀ h zero_le
     let k : GL (Fin 2) R :=
       ⟨!![0, 1; 1, t], !![-t, 1; 1, 0],
-        by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two],
+        by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply],
         by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]⟩
     refine ⟨k, fun i j => ?_, fun i j => ?_, ?_⟩
     · fin_cases i <;> fin_cases j <;> simp [k, hwt]
     · show w ((!![-t, 1; 1, 0] : Matrix (Fin 2) (Fin 2) R) i j) ≤ 1
-      fin_cases i <;> fin_cases j <;> simp [Valuation.map_neg, hwt]
+      fin_cases i <;> fin_cases j <;> simp [hwt]
     · show ((g : Matrix (Fin 2) (Fin 2) R) * !![-t, 1; 1, 0]) 1 0 = 0
-      simp [Matrix.mul_apply, Fin.sum_univ_two, ← hγ, ← hδ, ht]
+      simp [Matrix.mul_apply, Fin.sum_univ_two, ← hγ, ht]
       field_simp
       ring
 
@@ -824,15 +825,15 @@ theorem iwasawa (g : G) : ∃ a : Q, a ∈ goodT ∧ ∃ c : E, ∃ k : G, k ∈
     have h := congrArg (fun m : Matrix (Fin 2) (Fin 2) (w.1.adicCompletion L) => m i j)
       (show ((kw w : GL (Fin 2) _) : Matrix (Fin 2) (Fin 2) _) * (((kw w)⁻¹ : GL (Fin 2) _) : Matrix _ _ _) = 1
         by rw [← Units.val_mul, mul_inv_cancel, Units.val_one])
-    simp only [Matrix.mul_apply, Fin.sum_univ_two] at h ⊢
-    simpa [M, M', Matrix.one_apply, ite_apply, Pi.one_apply, Pi.zero_apply] using h
+    simp only [Matrix.mul_apply] at h ⊢
+    simpa [M, M', Matrix.one_apply, ite_apply, Pi.one_apply] using h
   have hM'M : M' * M = 1 := by
     ext i j w : 2
     have h := congrArg (fun m : Matrix (Fin 2) (Fin 2) (w.1.adicCompletion L) => m i j)
       (show (((kw w)⁻¹ : GL (Fin 2) _) : Matrix _ _ _) * ((kw w : GL (Fin 2) _) : Matrix (Fin 2) (Fin 2) _) = 1
         by rw [← Units.val_mul, inv_mul_cancel, Units.val_one])
-    simp only [Matrix.mul_apply, Fin.sum_univ_two] at h ⊢
-    simpa [M, M', Matrix.one_apply, ite_apply, Pi.one_apply, Pi.zero_apply] using h
+    simp only [Matrix.mul_apply] at h ⊢
+    simpa [M', Matrix.one_apply, ite_apply, Pi.one_apply, Pi.zero_apply] using h
   let kPi : GL (Fin 2) (Π w : W, w.1.adicCompletion L) := ⟨M, M', hMM', hM'M⟩
   let k : G := Matrix.GeneralLinearGroup.map (e.symm : (Π w : W, w.1.adicCompletion L) →+* E) kPi
   have hkw' : ∀ w : W, Matrix.GeneralLinearGroup.map (π w) k = kw w := by
@@ -865,7 +866,7 @@ theorem iwasawa (g : G) : ∃ a : Q, a ∈ goodT ∧ ∃ c : E, ∃ k : G, k ∈
     apply Units.ext
     rw [Units.val_mul, coe_uGL_of_mem (show IsUnit (tm a).det from hagood), coe_nGL]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [tm, Matrix.mul_apply, Fin.sum_univ_two, ha, hb10]
+    fin_cases i <;> fin_cases j <;> simp [tm, Matrix.mul_apply, ha, hb10]
     rw [hc, ← mul_assoc, Ring.mul_inverse_cancel _ (IsUnit.mul_iff.1 hbdet).1, one_mul]
   refine ⟨a, hagood, c, k, hk, ?_⟩
   rw [← hbeq, ← hb, inv_mul_cancel_right]
@@ -881,14 +882,14 @@ theorem uGL_eq_diagUnits2 {a : Q} (ha : a ∈ goodT) :
   apply Units.ext
   rw [coe_uGL_of_mem ha, LanglandsTunnell.CubicInduction.coe_diagUnits2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [tm, IsUnit.unit_spec]
+  fin_cases i <;> fin_cases j <;> simp [tm]
 
 theorem sigmaGL_nGL (ξ : E) :
     AutomorphicForm.sigmaGL K L F σ (nGL ξ) = nGL (AutomorphicForm.sigmaTensor K L F σ ξ) := by
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [AutomorphicForm.sigmaGL, Matrix.GeneralLinearGroup.map, nGL, AutomorphicForm.unipotentGL2]
+    simp [AutomorphicForm.sigmaGL, nGL, AutomorphicForm.unipotentGL2]
 
 def Theta (z : (Fˣ × Fˣ) × (E × G)) : G :=
   (AutomorphicForm.sigmaGL K L F σ z.2.2)⁻¹ *
@@ -914,13 +915,13 @@ theorem continuous_toTensorGL_diagUnits2 :
   · intro i j
     fin_cases i <;> fin_cases j
     · exact (hι.comp (Units.continuous_val.comp continuous_fst)).congr fun d => by
-        simp [AutomorphicForm.toTensorGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+        simp [AutomorphicForm.toTensorGL, LanglandsTunnell.CubicInduction.coe_diagUnits2]
     · exact (continuous_const (y := (0 : E))).congr fun d => by
-        simp [AutomorphicForm.toTensorGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+        simp [AutomorphicForm.toTensorGL, LanglandsTunnell.CubicInduction.coe_diagUnits2]
     · exact (continuous_const (y := (0 : E))).congr fun d => by
-        simp [AutomorphicForm.toTensorGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+        simp [AutomorphicForm.toTensorGL, LanglandsTunnell.CubicInduction.coe_diagUnits2]
     · exact (hι.comp (Units.continuous_val.comp continuous_snd)).congr fun d => by
-        simp [AutomorphicForm.toTensorGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+        simp [AutomorphicForm.toTensorGL, LanglandsTunnell.CubicInduction.coe_diagUnits2]
   · intro i j
     have hinv : ∀ d : Fˣ × Fˣ, (AutomorphicForm.toTensorGL K L F (diagUnits2 d.1 d.2))⁻¹ =
         AutomorphicForm.toTensorGL K L F (diagUnits2 d.1⁻¹ d.2⁻¹) := by
@@ -929,11 +930,11 @@ theorem continuous_toTensorGL_diagUnits2 :
     simp_rw [hinv]
     fin_cases i <;> fin_cases j
     · exact (hι.comp (Units.continuous_coe_inv.comp continuous_fst)).congr fun d => by
-        simp [AutomorphicForm.toTensorGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+        simp [AutomorphicForm.toTensorGL, Matrix.GeneralLinearGroup.map]
     · exact (continuous_const (y := (0 : E))).congr fun d => by
-        simp [AutomorphicForm.toTensorGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+        simp [AutomorphicForm.toTensorGL, LanglandsTunnell.CubicInduction.coe_diagUnits2]
     · exact (continuous_const (y := (0 : E))).congr fun d => by
-        simp [AutomorphicForm.toTensorGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+        simp [AutomorphicForm.toTensorGL, LanglandsTunnell.CubicInduction.coe_diagUnits2]
     · exact (hι.comp (Units.continuous_coe_inv.comp continuous_snd)).congr fun d => by
         simp [AutomorphicForm.toTensorGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2]
 
@@ -1091,7 +1092,7 @@ theorem diagUnits2_inv_mul_nGL_mul_diagUnits2 (p q : Eˣ) (z : E) :
   rw [Units.val_mul, Units.val_mul, TwShiftDiag.diagUnits2_inv, LanglandsTunnell.CubicInduction.coe_diagUnits2,
     LanglandsTunnell.CubicInduction.coe_diagUnits2, coe_nGL, coe_nGL]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm, mul_assoc, mul_left_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm, mul_left_comm]
 
 theorem nGL_inv_mul_diag_mul_nGL (p q : Eˣ) (z : E) :
     (nGL z)⁻¹ * diagUnits2 p q * nGL z = diagUnits2 p q * nGL (z * (1 - ((p⁻¹ * q : Eˣ) : E))) := by
@@ -1164,8 +1165,7 @@ theorem norm_one_sub_mul_pow_eq {A : Type*} [NormedField A] [IsUltrametricDist A
     rw [norm_eq_of_norm_sub_lt' this, norm_one]
   have hr1 : ‖r - 1‖ < 1 := by
     refine lt_of_le_of_lt hr ?_
-    calc ρ * ‖1 - t‖ ≤ 1 * ‖1 - t‖ := by
-          exact mul_le_mul_of_nonneg_right hρ.le (norm_nonneg _)
+    calc ρ * ‖1 - t‖ ≤ 1 * ‖1 - t‖ := mul_le_mul_of_nonneg_right hρ.le (norm_nonneg _)
       _ = ‖1 - t‖ := one_mul _
       _ < 1 := ht
   have hrn : ‖r‖ = 1 := by
@@ -1221,12 +1221,12 @@ theorem twShiftQ_main [FiniteDimensional K L] (φ : G → ℂ) (hφ : Automorphi
   obtain ⟨ρ₁, hρ₁, hball₁⟩ : ∃ ρ₁ : ℝ, 0 < ρ₁ ∧ ∀ d : Fˣ, ‖(d : F) - 1‖ < ρ₁ → d ∈ A₁ := by
     rw [Units.isEmbedding_val₀.nhds_eq_comap, Filter.mem_comap] at hA₁
     obtain ⟨V, hV, hsub⟩ := hA₁
-    obtain ⟨ε, hε, hεV⟩ := Metric.mem_nhds_iff.1 (by simpa using hV)
+    obtain ⟨ε, hε, hεV⟩ := Metric.mem_nhds_iff.1 (hV)
     exact ⟨ε, hε, fun d hd => hsub (hεV (by rw [Metric.mem_ball, dist_eq_norm]; exact hd))⟩
   obtain ⟨ρ₂, hρ₂, hball₂⟩ : ∃ ρ₂ : ℝ, 0 < ρ₂ ∧ ∀ d : Fˣ, ‖(d : F) - 1‖ < ρ₂ → d ∈ A₂ := by
     rw [Units.isEmbedding_val₀.nhds_eq_comap, Filter.mem_comap] at hA₂
     obtain ⟨V, hV, hsub⟩ := hA₂
-    obtain ⟨ε, hε, hεV⟩ := Metric.mem_nhds_iff.1 (by simpa using hV)
+    obtain ⟨ε, hε, hεV⟩ := Metric.mem_nhds_iff.1 (hV)
     exact ⟨ε, hε, fun d hd => hsub (hεV (by rw [Metric.mem_ball, dist_eq_norm]; exact hd))⟩
   set ρ₀ : ℝ := min (min ρa (min ρ₁ ρ₂ / 4)) (1 / 2) with hρ₀
   have hρ₀pos : 0 < ρ₀ := by rw [hρ₀]; positivity
@@ -1268,8 +1268,7 @@ theorem twShiftQ_main [FiniteDimensional K L] (φ : G → ℂ) (hφ : Automorphi
       calc ‖(d₂ : F) - 1‖ = ‖(d₁ : F) * ((r : F) - 1) + ((d₁ : F) - 1)‖ := by rw [e]
         _ ≤ ‖(d₁ : F)‖ * ‖(r : F) - 1‖ + ‖(d₁ : F) - 1‖ := by
             refine (norm_add_le _ _).trans ?_; rw [norm_mul]
-        _ ≤ 2 * ρ₀ + ρ₀ := by
-            exact add_le_add (mul_le_mul hd₁n hr1 (norm_nonneg _) (by norm_num)) hd₁
+        _ ≤ 2 * ρ₀ + ρ₀ := add_le_add (mul_le_mul hd₁n hr1 (norm_nonneg _) (by norm_num)) hd₁
         _ < ρ₂ := by
             have : min ρ₁ ρ₂ / 4 ≤ ρ₂ / 4 := by linarith [min_le_right ρ₁ ρ₂]
             linarith
@@ -1338,20 +1337,20 @@ theorem twShiftQ_main [FiniteDimensional K L] (φ : G → ℂ) (hφ : Automorphi
   ·
     have h0 : φ (x⁻¹ * diagUnits2 α β * AutomorphicForm.sigmaGL K L F σ x) = 0 := by
       refine hvanish α β t ht1 ?_ ?_ hmN
-      · simpa [hr] using hd₂
+      · simpa using hd₂
       · rw [hNα, hNβ, ← map_inv, ← map_mul, mul_comm a t, mul_inv_cancel_right]
     have h0' : φ (x⁻¹ * (diagUnits2 α β * AutomorphicForm.toTensorGL K L F (diagUnits2 d₁ d₂)) *
         AutomorphicForm.sigmaGL K L F σ x) = 0 := by
       rw [TwWindow.diagUnits2_mul_toTensorGL_diagUnits2]
       have hcell : ‖(1 : F) - ((t * r ^ Module.finrank K L : Fˣ) : F)‖ = ‖(1 : F) - (t : F)‖ := by
         rw [Units.val_mul, Units.val_pow_eq_pow_val]
-        exact norm_one_sub_mul_pow_eq (Module.finrank K L) ht' ht1' hρ₀lt (by simpa [hr] using hd₂)
+        exact norm_one_sub_mul_pow_eq (Module.finrank K L) ht' ht1' hρ₀lt (by simpa using hd₂)
       have hs1 : t * r ^ Module.finrank K L ≠ 1 := by
         intro h
         have : ‖(1 : F) - ((t * r ^ Module.finrank K L : Fˣ) : F)‖ = 0 := by rw [h]; simp
         rw [hcell] at this; exact absurd this h1t.ne'
       refine hvanish _ _ (t * r ^ Module.finrank K L) hs1 ?_ ?_ hmN
-      · rw [hcell]; simpa [hr] using hd₂
+      · rw [hcell]; simpa using hd₂
       · rw [NmU_mul, NmU_mul, hNα, hNβ, NmU_iotaU, NmU_iotaU, ← map_mul, ← map_mul, ← map_inv, ← map_mul]
         congr 1
         rw [hr, mul_inv, mul_pow, inv_pow,
@@ -1374,12 +1373,12 @@ variable {R : Type*} [CommRing R]
 theorem diag_offdiag (a b : Rˣ) :
     ((diagUnits2 a b : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 0 1 = 0 ∧
     ((diagUnits2 a b : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 1 0 = 0 := by
-  simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
+  simp
 
 theorem trace_sq_sub_four_det_diag (a b : Rˣ) :
     Matrix.trace ((diagUnits2 a b : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) ^ 2 -
       4 * Matrix.det ((diagUnits2 a b : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) = ((a : R) - (b : R)) ^ 2 := by
-  simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.trace_fin_two, Matrix.det_fin_two]
+  simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.trace_fin_two]
   ring
 
 end algebra

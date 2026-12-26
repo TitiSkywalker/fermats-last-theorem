@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_exists_algEquiv_apply_X_eq
-import Theorems.Thm_MvPowerSeries_span_singleton_isPrime_of_sub_linear_mem_sq
-import Theorems.Thm_MvPowerSeries_exists_eq_X_sub_subst_mul_of_subst_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_exists_algEquiv_apply_X_eq
+public import Theorems.Thm_MvPowerSeries_span_singleton_isPrime_of_sub_linear_mem_sq
+public import Theorems.Thm_MvPowerSeries_exists_eq_X_sub_subst_mul_of_subst_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_exists_eq_mul_of_sub_mul_prod_linear_mem_pow_of_det_ne_zero
 
 set_option autoImplicit false
@@ -217,14 +222,14 @@ theorem coeff_single_one_X_mul_of_ne (s t : Fin 2) (hst : s ≠ t) (p : MvPowerS
   rw [X_def, coeff_monomial_mul, if_neg]
   intro h
   have := h t
-  simp [Finsupp.single_apply, hst.symm] at this
+  simp [hst.symm] at this
 
 theorem coeff_lin (d c : κ) :
     constantCoeff (C d * X 0 + C c * X 1 : MvPowerSeries (Fin 2) κ) = 0 ∧
     coeff (Finsupp.single 0 1) (C d * X 0 + C c * X 1 : MvPowerSeries (Fin 2) κ) = d ∧
     coeff (Finsupp.single 1 1) (C d * X 0 + C c * X 1 : MvPowerSeries (Fin 2) κ) = c := by
   classical
-  refine ⟨by simp [constantCoeff_X], ?_, ?_⟩
+  refine ⟨by simp, ?_, ?_⟩
   · rw [map_add, coeff_C_mul, coeff_C_mul, coeff_index_single_X, coeff_index_single_X,
       if_pos rfl, if_neg (by decide), mul_one, mul_zero, add_zero]
   · rw [map_add, coeff_C_mul, coeff_C_mul, coeff_index_single_X, coeff_index_single_X,
@@ -245,7 +250,7 @@ theorem core {ι : Type v} [Fintype ι] (A B : ι → κ) (hA : ∀ i, A i ≠ 0
   have hfr : f = X 1 * G + r := by rw [hr]; ring
 
   have hβs : HasSubst (![X 0, X 0 * X 1] : Fin 2 → MvPowerSeries (Fin 2) κ) :=
-    hasSubst_of_constantCoeff_zero (by intro s; fin_cases s <;> simp [constantCoeff_X])
+    hasSubst_of_constantCoeff_zero (by intro s; fin_cases s <;> simp)
   set β : MvPowerSeries (Fin 2) κ →ₐ[κ] MvPowerSeries (Fin 2) κ := substAlgHom hβs with hβ
   have hβ0 : β (X 0) = X 0 := by rw [hβ, substAlgHom_apply, subst_X hβs]; rfl
   have hβ1 : β (X 1) = X 0 * X 1 := by rw [hβ, substAlgHom_apply, subst_X hβs]; rfl
@@ -280,7 +285,7 @@ theorem core {ι : Type v} [Fintype ι] (A B : ι → κ) (hA : ∀ i, A i ≠ 0
     refine Finset.prod_congr rfl fun i _ => ?_
     simp [constantCoeff_X]
   have hc : (∏ i, A i) ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => hA i
-  have hg0 : constantCoeff g = 0 := by rw [hg]; simp [constantCoeff_X]
+  have hg0 : constantCoeff g = 0 := by rw [hg]; simp
   have hg1 : coeff (Finsupp.single 1 1) g = ∏ i, A i := by
     rw [hg, map_add, coeff_single_one_X_mul, hP0, coeff_single_one_X_mul_of_ne 1 0 (by decide), add_zero]
   set d := coeff (Finsupp.single 0 1) g with hd
@@ -292,7 +297,7 @@ theorem core {ι : Type v} [Fintype ι] (A B : ι → κ) (hA : ∀ i, A i ≠ 0
     · rw [map_sub, hg1, l2, sub_self]
 
   obtain ⟨E, hE⟩ := MvPowerSeries.exists_algEquiv_apply_X_eq ![X 0, g]
-    (by intro i; fin_cases i <;> simp [constantCoeff_X, hg0])
+    (by intro i; fin_cases i <;> simp [hg0])
     (by
       rw [Matrix.det_fin_two]
       simp [Matrix.of_apply, coeff_index_single_X, hg1, hc])
@@ -335,7 +340,7 @@ theorem core {ι : Type v} [Fintype ι] (A B : ι → κ) (hA : ∀ i, A i ≠ 0
   obtain ⟨u, hu⟩ := Ideal.mem_span_singleton'.mp (hspan ▸ Ideal.mem_span_singleton_self g : g ∈ Ideal.span {X 1 - φ₂})
 
   have hζs : HasSubst (![X 0, 0] : Fin 2 → MvPowerSeries (Fin 2) κ) :=
-    hasSubst_of_constantCoeff_zero (by intro s; fin_cases s <;> simp [constantCoeff_X])
+    hasSubst_of_constantCoeff_zero (by intro s; fin_cases s <;> simp)
   have hζφ₂ : MvPowerSeries.subst ![X 0, 0] φ₂ = φ₂ := by
     have := apply_eq_self_of_killX1 (substAlgHom hζs) (by rw [substAlgHom_apply, subst_X hζs]; rfl) φ₂ hφ₂k
     rwa [substAlgHom_apply] at this
@@ -409,7 +414,7 @@ theorem core {ι : Type v} [Fintype ι] (A B : ι → κ) (hA : ∀ i, A i ≠ 0
             rw [map_sub, coeff_index_single_self_X, coeff_single_one_X_mul_of_ne 1 0 (by decide), sub_zero]
             exact one_ne_zero)
         rwa [Finsupp.degree_single, Nat.cast_one] at h
-      · rw [one_le_order_iff_constCoeff_eq_zero]; simp [constantCoeff_X]
+      · rw [one_le_order_iff_constCoeff_eq_zero]; simp
     have hkey : (X 1 - X 0 * φ₂) * (M - G) = r + X 0 * φ₂ * G := by
       rw [mul_sub, ← hM, hfr]; ring
     have hordr : ((n + 2 : ℕ) : ℕ∞) ≤ r.order := le_order_of_mem_pow _ _ hf
@@ -504,10 +509,10 @@ theorem solution
   ·
     have ha : a ≠ 0 := hab.resolve_right (not_not.mpr hb)
     obtain ⟨E, hE⟩ := MvPowerSeries.exists_algEquiv_apply_X_eq ![X 1, C a * X 0 + C b * X 1]
-      (by intro i; fin_cases i <;> simp [constantCoeff_X, l0])
+      (by intro i; fin_cases i <;> simp [l0])
       (by
         rw [Matrix.det_fin_two]
-        simp [Matrix.of_apply, coeff_index_single_X, l1, l2, hb, ha])
+        simp [Matrix.of_apply, coeff_index_single_X, l1, l2, ha])
     have hE0 : E (X 0) = X 1 := hE 0
     have hE1 : E (X 1) = C a * X 0 + C b * X 1 := hE 1
     have hEC : ∀ c : κ, E (C c) = C c := fun c => by rw [c_eq_algebraMap, AlgEquiv.commutes]
@@ -520,10 +525,10 @@ theorem solution
         rw [← mul_assoc, ← map_mul, div_mul_cancel₀ _ ha]
       rw [key]; ring
   · obtain ⟨E, hE⟩ := MvPowerSeries.exists_algEquiv_apply_X_eq ![X 0, C a * X 0 + C b * X 1]
-      (by intro i; fin_cases i <;> simp [constantCoeff_X, l0])
+      (by intro i; fin_cases i <;> simp [l0])
       (by
         rw [Matrix.det_fin_two]
-        simp [Matrix.of_apply, coeff_index_single_X, l1, l2, hb])
+        simp [coeff_index_single_X, l1, l2, hb])
     have hE0 : E (X 0) = X 0 := hE 0
     have hE1 : E (X 1) = C a * X 0 + C b * X 1 := hE 1
     have hEC : ∀ c : κ, E (C c) = C c := fun c => by rw [c_eq_algebraMap, AlgEquiv.commutes]

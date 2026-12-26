@@ -1,10 +1,13 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
-import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.PowerSeries.Order
-import Mathlib.RingTheory.PowerSeries.Substitution
-import Mathlib.RingTheory.MvPowerSeries.Substitution
-import Mathlib.RingTheory.MvPowerSeries.Order
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.RingTheory.PowerSeries.Substitution
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -77,7 +80,7 @@ theorem wSubst_sub_wSubst (w w' : R⟦X⟧) :
 
 theorem X_dvd_wSubst {w : R⟦X⟧} (hw : (X : R⟦X⟧) ∣ w) : (X : R⟦X⟧) ∣ W.wSubst w := by
   rw [X_dvd_iff] at hw ⊢
-  simp [wSubst, hw, constantCoeff_X, constantCoeff_C]
+  simp [wSubst, hw, constantCoeff_C]
 
 theorem X_pow_three_dvd_wSubst {w : R⟦X⟧} (hw : (X : R⟦X⟧) ^ 3 ∣ w) :
     (X : R⟦X⟧) ^ 3 ∣ W.wSubst w := by
@@ -96,7 +99,7 @@ theorem X_pow_succ_dvd_wSubst_sub_wSubst {w w' : R⟦X⟧} {n : ℕ}
   rw [W.wSubst_sub_wSubst, pow_succ]
   refine mul_dvd_mul h ?_
   rw [X_dvd_iff] at hw hw' ⊢
-  simp [hw, hw', constantCoeff_X, constantCoeff_C]
+  simp [hw, hw', constantCoeff_C]
 
 theorem X_dvd_wIter (k : ℕ) : (X : R⟦X⟧) ∣ W.wIter k := by
   induction k with
@@ -234,7 +237,7 @@ theorem formalW_mul_wUnitFactor : W.formalW * W.wUnitFactor = X ^ 3 := by
 
 theorem constantCoeff_wUnitFactor : constantCoeff W.wUnitFactor = 1 := by
   unfold wUnitFactor
-  simp [W.constantCoeff_formalW, constantCoeff_X, constantCoeff_C]
+  simp [W.constantCoeff_formalW, constantCoeff_X]
 
 private theorem X_pow_six_dvd_formalW_sq : (X : R⟦X⟧) ^ 6 ∣ W.formalW ^ 2 := by
   have h := pow_dvd_pow_of_dvd W.X_pow_three_dvd_formalW 2
@@ -369,7 +372,7 @@ theorem coeff_fgSlope (d : Fin 2 →₀ ℕ) :
 
 theorem constantCoeff_fgSlope : MvPowerSeries.constantCoeff (σ := Fin 2) W.fgSlope = 0 := by
   have h := W.coeff_fgSlope 0
-  simpa [MvPowerSeries.coeff_zero_eq_constantCoeff, W.coeff_formalW_one] using h
+  simpa [W.coeff_formalW_one] using h
 
 end WeierstrassCurve
 
@@ -393,16 +396,16 @@ theorem constantCoeff_fgNu : MvPowerSeries.constantCoeff (σ := Fin 2) W.fgNu = 
   unfold fgNu fgW₁
   rw [map_sub, map_mul,
       PowerSeries.constantCoeff_subst_eq_zero
-        (by simp [MvPowerSeries.constantCoeff_X]) W.formalW W.constantCoeff_formalW,
+        (by simp) W.formalW W.constantCoeff_formalW,
       MvPowerSeries.constantCoeff_X, mul_zero, sub_zero]
 
 theorem hasSubst_X0 :
     PowerSeries.HasSubst (MvPowerSeries.X (0 : Fin 2) : MvPowerSeries (Fin 2) R) :=
-  PowerSeries.HasSubst.of_constantCoeff_zero (by simp [MvPowerSeries.constantCoeff_X])
+  PowerSeries.HasSubst.of_constantCoeff_zero (by simp)
 
 theorem constantCoeff_fgInv : PowerSeries.constantCoeff W.fgInv = 0 := by
   unfold fgInv
-  simp [map_mul, map_neg, PowerSeries.constantCoeff_X]
+  simp [map_neg, PowerSeries.constantCoeff_X]
 
 theorem coeff_one_fgInv : PowerSeries.coeff 1 W.fgInv = -1 := by
   unfold fgInv
@@ -414,8 +417,8 @@ theorem coeff_fgSlope_eq_zero_of_le_one (d : Fin 2 →₀ ℕ) (hd : d 0 + d 1 �
     MvPowerSeries.coeff d W.fgSlope = 0 := by
   rw [W.coeff_fgSlope]
   interval_cases h : (d 0 + d 1)
-  · simpa using W.coeff_formalW_one
-  · simpa using W.coeff_formalW_two
+  · exact W.coeff_formalW_one
+  · exact W.coeff_formalW_two
 
 theorem two_le_order_fgSlope : (2 : ℕ∞) ≤ W.fgSlope.order := by
   apply MvPowerSeries.le_order
@@ -448,7 +451,7 @@ theorem two_le_order_fgW1 : (2 : ℕ∞) ≤ W.fgW₁.order := by
     · simp [W.coeff_formalW_one]
   · rw [if_neg (fun h => hd1 (by
       have := congrFun (congrArg DFunLike.coe h) 1
-      simpa [Finsupp.single_apply] using this)), smul_zero]
+      simpa using this)), smul_zero]
 
 theorem two_le_order_fgNu : (2 : ℕ∞) ≤ W.fgNu.order := by
   apply MvPowerSeries.le_order
@@ -489,7 +492,7 @@ noncomputable def formalGroupLawFixed : MvPowerSeries (Fin 2) R :=
 theorem constantCoeff_fgZ3NumFixed :
     MvPowerSeries.constantCoeff (σ := Fin 2) W.fgZ3NumFixed = 0 := by
   unfold fgZ3NumFixed
-  simp [map_neg, map_add, map_mul, map_pow, MvPowerSeries.constantCoeff_C, W.constantCoeff_fgSlope,
+  simp [map_neg, map_mul, map_pow, MvPowerSeries.constantCoeff_C, W.constantCoeff_fgSlope,
         W.constantCoeff_fgNu]
 
 theorem two_le_order_fgZ3NumFixed : (2 : ℕ∞) ≤ W.fgZ3NumFixed.order := by
@@ -509,8 +512,7 @@ theorem two_le_order_fgZ3NumFixed : (2 : ℕ∞) ≤ W.fgZ3NumFixed.order := by
 theorem constantCoeff_fgZ3Fixed :
     MvPowerSeries.constantCoeff (σ := Fin 2) W.fgZ3Fixed = 0 := by
   unfold fgZ3Fixed
-  simp [map_add, map_sub, map_neg, map_mul, MvPowerSeries.constantCoeff_X,
-        W.constantCoeff_fgZ3NumFixed]
+  simp [map_add, map_sub, map_neg, map_mul, W.constantCoeff_fgZ3NumFixed]
 
 theorem hasSubst_fgZ3Fixed : PowerSeries.HasSubst W.fgZ3Fixed :=
   PowerSeries.HasSubst.of_constantCoeff_zero W.constantCoeff_fgZ3Fixed
@@ -552,9 +554,9 @@ theorem coeff_single_formalGroupLawFixed (i : Fin 2) :
   rw [finsum_eq_single _ 1 (fun d hd => by
     rcases Nat.lt_or_ge d 2 with h2 | h2
     · interval_cases d
-      · simp [pow_zero, MvPowerSeries.coeff_one, Finsupp.single_eq_zero]
+      · simp [MvPowerSeries.coeff_one, Finsupp.single_eq_zero]
       · exact absurd rfl hd
-    · rw [W.coeff_fgZ3Fixed_pow_eq_zero _ (by simp [Finsupp.degree_single]) h2, smul_zero])]
+    · rw [W.coeff_fgZ3Fixed_pow_eq_zero _ (by simp) h2, smul_zero])]
   rw [pow_one, W.coeff_one_fgInv, W.coeff_single_fgZ3Fixed]
   simp
 
@@ -569,10 +571,10 @@ theorem coeff_one_formalGroupLawFixed :
 theorem coeff_two_fgInv : PowerSeries.coeff 2 W.fgInv = - W.a₁ := by
   have hden0 : PowerSeries.constantCoeff W.fgInvDenom = 1 := by
     unfold fgInvDenom
-    simp [map_sub, map_mul, PowerSeries.constantCoeff_X, W.constantCoeff_formalW]
+    simp [map_mul, PowerSeries.constantCoeff_X, W.constantCoeff_formalW]
   have hden1 : PowerSeries.coeff 1 W.fgInvDenom = - W.a₁ := by
     unfold fgInvDenom
-    simp [map_sub, PowerSeries.coeff_C_mul, W.coeff_formalW_one]
+    simp [map_sub, W.coeff_formalW_one]
   have hc0den : PowerSeries.coeff 0 W.fgInvDenom = 1 := by
     rw [PowerSeries.coeff_zero_eq_constantCoeff]; exact hden0
   have hmul : W.fgInv * W.fgInvDenom = - PowerSeries.X := by
@@ -584,8 +586,7 @@ theorem coeff_two_fgInv : PowerSeries.coeff 2 W.fgInv = - W.a₁ := by
   have key := congrArg (PowerSeries.coeff 2) hmul
   rw [PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ
         (fun i j => PowerSeries.coeff i W.fgInv * PowerSeries.coeff j W.fgInvDenom)] at key
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, Nat.sub_self,
-    Nat.sub_zero] at key
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, Nat.sub_zero] at key
   rw [hc0, W.coeff_one_fgInv, hden1, hc0den,
       show PowerSeries.coeff (R := R) 2 (- PowerSeries.X) = 0 by simp [PowerSeries.coeff_X]] at key
   linear_combination key
@@ -614,7 +615,7 @@ theorem three_le_order_fgW1 : (3 : ℕ∞) ≤ W.fgW₁.order := by
     · simp [W.coeff_formalW_two]
   · rw [if_neg (fun h => hd1 (by
       have := congrFun (congrArg DFunLike.coe h) 1
-      simpa [Finsupp.single_apply] using this)), smul_zero]
+      simpa using this)), smul_zero]
 
 theorem three_le_order_fgNu : (3 : ℕ∞) ≤ W.fgNu.order := by
   apply MvPowerSeries.le_order
@@ -642,8 +643,8 @@ theorem eq_zero_of_degree_lt_one (e : Fin 2 →₀ ℕ) (he : (↑(Finsupp.degre
   have h0 : e 0 = 0 := by omega
   have h1 : e 1 = 0 := by omega
   ext j; fin_cases j
-  · simpa using h0
-  · simpa using h1
+  · exact h0
+  · exact h1
 
 theorem coeff_sq_mul_invD {Num : MvPowerSeries (Fin 2) R} (hNum : (2 : ℕ∞) ≤ Num.order)
     (i : Fin 2) :
@@ -659,7 +660,7 @@ theorem coeff_sq_mul_invD {Num : MvPowerSeries (Fin 2) R} (hNum : (2 : ℕ∞) �
         map_sub, hD0, map_one, sub_self]
   have hcross : MvPowerSeries.coeff (Finsupp.single i 2) (Num * (D - 1)) = 0 := by
     apply MvPowerSeries.coeff_of_lt_order
-    calc ((Finsupp.degree (Finsupp.single i 2) : ℕ) : ℕ∞) = 2 := by simp [Finsupp.degree_single]
+    calc ((Finsupp.degree (Finsupp.single i 2) : ℕ) : ℕ∞) = 2 := by simp
       _ < 3 := by norm_num
       _ ≤ Num.order + (D - 1).order := by
           calc (3 : ℕ∞) ≤ 2 + 1 := by norm_num
@@ -674,7 +675,7 @@ theorem coeff_sq_fgZ3NumFixed (i : Fin 2) :
       MvPowerSeries.coeff (Finsupp.single i 2) P = 0 := by
     intro P hP
     apply MvPowerSeries.coeff_of_lt_order
-    calc ((Finsupp.degree (Finsupp.single i 2) : ℕ) : ℕ∞) = 2 := by simp [Finsupp.degree_single]
+    calc ((Finsupp.degree (Finsupp.single i 2) : ℕ) : ℕ∞) = 2 := by simp
       _ < 3 := by norm_num
       _ ≤ P.order := hP
   have oS := W.two_le_order_fgSlope
@@ -709,7 +710,7 @@ theorem coeff_sq_fgZ3Fixed (i : Fin 2) :
   have hlin : MvPowerSeries.coeff (Finsupp.single i 2)
       ((- MvPowerSeries.X (0 : Fin 2) - MvPowerSeries.X (1 : Fin 2)) : MvPowerSeries (Fin 2) R)
         = 0 := by
-    simp [map_sub, map_neg, MvPowerSeries.coeff_X, Finsupp.single_eq_single_iff]
+    simp [map_neg, MvPowerSeries.coeff_X, Finsupp.single_eq_single_iff]
   unfold fgZ3Fixed
   rw [map_add, hlin, zero_add, W.coeff_sq_mul_invD W.two_le_order_fgZ3NumFixed,
       W.coeff_sq_fgZ3NumFixed]
@@ -729,12 +730,12 @@ theorem coeff_sq_pow2 {H : MvPowerSeries (Fin 2) R} (hH : (2 : ℕ∞) ≤ H.ord
     apply MvPowerSeries.le_order
     intro e he
     rw [eq_zero_of_degree_lt_one e he, MvPowerSeries.coeff_zero_eq_constantCoeff]
-    simp [map_sub, map_neg, MvPowerSeries.constantCoeff_X]
+    simp [map_neg, MvPowerSeries.constantCoeff_X]
   have ez3 : ∀ P : MvPowerSeries (Fin 2) R, (3 : ℕ∞) ≤ P.order →
       MvPowerSeries.coeff (Finsupp.single i 2) P = 0 := by
     intro P hP
     apply MvPowerSeries.coeff_of_lt_order
-    calc ((Finsupp.degree (Finsupp.single i 2) : ℕ) : ℕ∞) = 2 := by simp [Finsupp.degree_single]
+    calc ((Finsupp.degree (Finsupp.single i 2) : ℕ) : ℕ∞) = 2 := by simp
       _ < 3 := by norm_num
       _ ≤ P.order := hP
   have expand : (- MvPowerSeries.X (0 : Fin 2) - MvPowerSeries.X (1 : Fin 2) + H) ^ 2
@@ -790,7 +791,7 @@ theorem coeff_sq_subst {g : MvPowerSeries (Fin 2) R} {i : Fin 2} (hg : PowerSeri
       rw [Function.mem_support] at hn
       match n with
       | 0 => exact absurd (by
-          rw [pow_zero, MvPowerSeries.coeff_one, if_neg (by simp [Finsupp.single_eq_zero]),
+          rw [pow_zero, MvPowerSeries.coeff_one, if_neg (by simp),
               smul_zero]) hn
       | 1 => simp
       | 2 => simp

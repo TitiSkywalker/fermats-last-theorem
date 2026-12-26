@@ -1,10 +1,15 @@
-import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
-import Mathlib.RingTheory.SimpleRing.Matrix
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import P2M.Util
-import P2M.Sol.S_Matrix_exists_generalLinearGroup_forall_algHom_apply_eq_conj
+module
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import P2M.Util
+public import P2M.Sol.S_Matrix_exists_generalLinearGroup_forall_algHom_apply_eq_conj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

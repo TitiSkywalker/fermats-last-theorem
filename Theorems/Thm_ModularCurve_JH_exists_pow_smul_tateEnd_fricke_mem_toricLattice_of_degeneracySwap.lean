@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
-import P2M.Sol.S_ModularCurve_JH_exists_pow_smul_tateEnd_fricke_mem_toricLattice_of_degeneracySwap
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import P2M.Sol.S_ModularCurve_JH_exists_pow_smul_tateEnd_fricke_mem_toricLattice_of_degeneracySwap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

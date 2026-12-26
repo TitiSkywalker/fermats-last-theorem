@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_of_iSup_eq_top
 
 set_option autoImplicit false
@@ -38,12 +44,12 @@ variable {M}
 
 theorem resTop_map' {s : Γ(M, ⊤)} {V W : X.Opens} (ι : W ⟶ V) :
     M.presheaf.map ι.op (resTop M s V) = resTop M s W := by
-  simp only [resTop, ← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
+  simp only [resTop, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
   rfl
 
 theorem resTop_map {s : Γ(M, ⊤)} {V W : X.Opens} (h : W ≤ V) :
     M.presheaf.map (homOfLE h).op (resTop M s V) = resTop M s W := by
-  simp only [resTop, ← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
+  simp only [resTop, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
   rfl
 
 namespace IsFrameOn
@@ -124,10 +130,10 @@ theorem of_forall_exists (V : X.Opens)
     let sf : ∀ W : ι, Γ(X, U W) := fun W => (W.2.2).coef (M.presheaf.map (homOfLE W.2.1).op m)
     have hsf : TopCat.Presheaf.IsCompatible X.presheaf U sf := by
       intro W₁ W₂
-      simp only [sf]
+      simp only
       change X.presheaf.map _ _ = X.presheaf.map _ _
       rw [(W₁.2.2).map_coef', (W₂.2.2).map_coef']
-      simp only [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
+      simp only [← ConcreteCategory.comp_apply, ← Functor.map_comp]
       congr 1
     obtain ⟨g, hg, -⟩ := X.sheaf.existsUnique_gluing' U V' (fun W => homOfLE W.2.1) hcover sf hsf
     let g' : Γ(X, V') := g
@@ -187,7 +193,7 @@ theorem map_comp_algR {V W : X.Opens} (ι : W ⟶ V) :
     (X.presheaf.map ι.op).hom.comp (algR f V) = algR f W := by
   change (((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop ≫ X.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op) ≫
     X.presheaf.map ι.op).hom = _
-  simp only [algR, Category.assoc, ← Functor.map_comp, ← op_comp]
+  simp only [algR, Category.assoc, ← Functor.map_comp]
   rfl
 
 theorem map_algR {V W : X.Opens} (ι : W ⟶ V) (r : R) :
@@ -263,7 +269,7 @@ theorem chartHom_mk (hi : IsFrameOn M (σ i) V) (d : ℕ) (a : MvPolynomial (Fin
   simp only [chartHom, RingHom.coe_comp, Function.comp_apply, HomogeneousLocalization.algebraMap_apply,
     Away.val_mk]
   rw [Localization.mk_eq_mk', IsLocalization.Away.lift, IsLocalization.lift_mk'_spec]
-  simp [map_pow, trans_self]
+  simp [trans_self]
 
 theorem chartHom_ratio (hi : IsFrameOn M (σ i) V) (k : Fin (N + 1)) :
     chartHom f hi (ProjSpace.ratio R N i k) = hi.trans k := by
@@ -455,7 +461,7 @@ theorem chartHom₂_left_eq_right (hi : IsFrameOn M (σ i) V) (hj : IsFrameOn M 
   obtain ⟨d, a, ha, rfl⟩ := Away.mk_surjective _ (XX_mem_two (R := R) i j) z
   rw [chartHom₂_left_mk f hi hj, chartHom₂_right_mk f hi hj]
   have ha' : a.IsHomogeneous (d * 2) := by
-    simpa [MvPolynomial.mem_homogeneousSubmodule] using ha
+    simpa using ha
   rw [evalHom_eq_mul_evalHom f hi hj ha']
 
   have h1 : hj.trans i * hi.trans j = 1 := hj.trans_mul_trans_self hi
@@ -548,8 +554,7 @@ theorem charts_compatible (k l : Fin (N + 1)) :
     pullback.fst ((Umax σ k).ι) ((Umax σ l).ι) ≫ chartMax f σ k =
       pullback.snd ((Umax σ k).ι) ((Umax σ l).ι) ≫ chartMax f σ l := by
   rw [← cancel_epi (isPullback_opens_inf (Umax σ k) (Umax σ l)).isoPullback.hom]
-  simp only [IsPullback.isoPullback_hom_fst_assoc, IsPullback.isoPullback_hom_snd_assoc, chartMax,
-    IsFrameOn.homOfLE_chart]
+  simp only [IsPullback.isoPullback_hom_fst_assoc, IsPullback.isoPullback_hom_snd_assoc, IsFrameOn.homOfLE_chart]
   exact IsFrameOn.chart_eq_chart f _ _
 
 private def _root_.AlgebraicGeometry.Scheme.Modules.LinSys.toProj : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R) :=
@@ -626,7 +631,7 @@ theorem appLE_awayToSection_of_fac {A τ : Type u} [CommRing A] [SetLike τ A] [
   rw [cancel_epi] at h3
   have h4 := Spec.map_inj.mp h3
   have := congr_arg (fun t => t.hom z) h4
-  simpa using this
+  exact this
 
 variable (σ : Fin (N + 1) → Γ(M, ⊤)) (hcov : IsOpenCover (Umax (M := M) σ))
 
@@ -639,7 +644,7 @@ theorem Umax_le_preimage (k : Fin (N + 1)) :
   have : (toProj f σ hcov).base x = (chartMax f σ k).base ⟨x, hx⟩ := by
     rw [← ι_toProj f σ hcov k]; rfl
   rw [this, chartMax, IsFrameOn.chart]
-  simp only [Scheme.Hom.comp_base, TopCat.comp_app]
+  simp only [Scheme.Hom.comp_base]
   rw [← Proj.opensRange_awayι _ (MvPolynomial.X k) (ProjSpace.X_mem_one R N k) one_pos]
   exact ⟨_, rfl⟩
 

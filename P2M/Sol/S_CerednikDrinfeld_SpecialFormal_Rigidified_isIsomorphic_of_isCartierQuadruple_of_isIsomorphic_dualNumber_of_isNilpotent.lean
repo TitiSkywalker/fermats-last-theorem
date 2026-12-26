@@ -1,28 +1,31 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Definitions.Def_CerednikDrinfeld_CartierQuadruple
-import Definitions.Def_CerednikDrinfeld_PeriodMapSpec
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
-import Definitions.Def_CerednikDrinfeld_CartierQuadrupleVia
-import Theorems.Thm_WittVector_exists_isDiscreteValuationRing_charZero_residueField_ringEquiv_ringHom_and_sq_eq_of_isAlgClosed
-import Theorems.Thm_WittVector_eq_or_eq_comp_frobenius_of_ringHom_galoisField_two_of_charP
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_isProrepresentedBy_deformations
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_lieCoordinates_mul_eq_of_isProrepresentedBy_deformations
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_ringHom_dualNumber_ext_of_lieCoordinates_of_isProrepresentedBy_deformations
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecial_and_hasHeight_four_of_isIso_of_isArtinianRing
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_IsSpecial_map
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_map
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsCartierQuadrupleVia_exists_linearEquiv_lie_of_iso_of_isIsomorphic_map_fstHom
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsCartierQuadrupleVia_awayToLoc_tangent_eq_sum_of_iso
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsCartierQuadrupleVia_isIsomorphic_of_line_transport_of_not_node
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_isIsomorphic_of_isODHom_of_comp_map_eq_of_surjective_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Definitions.Def_CerednikDrinfeld_CartierQuadruple
+public import Definitions.Def_CerednikDrinfeld_PeriodMapSpec
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
+public import Definitions.Def_CerednikDrinfeld_CartierQuadrupleVia
+public import Theorems.Thm_WittVector_exists_isDiscreteValuationRing_charZero_residueField_ringEquiv_ringHom_and_sq_eq_of_isAlgClosed
+public import Theorems.Thm_WittVector_eq_or_eq_comp_frobenius_of_ringHom_galoisField_two_of_charP
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_isProrepresentedBy_deformations
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_lieCoordinates_mul_eq_of_isProrepresentedBy_deformations
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_ringHom_dualNumber_ext_of_lieCoordinates_of_isProrepresentedBy_deformations
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_IsSpecial_map
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_map
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsCartierQuadrupleVia_exists_linearEquiv_lie_of_iso_of_isIsomorphic_map_fstHom
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsCartierQuadrupleVia_awayToLoc_tangent_eq_sum_of_iso
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsCartierQuadrupleVia_isIsomorphic_of_line_transport_of_not_node
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_isIsomorphic_of_isCartierQuadruple_of_isIsomorphic_dualNumber_of_isNilpotent
 attribute [-instance] instTopologicallyFGOfFiniteType MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra MvFormalGroup.SeriesPoint.instAddCommGroup MvFormalGroup.SeriesPoint.instNeg MvFormalGroup.SeriesPoint.instAdd MvFormalGroup.SeriesPoint.instZero MvFormalGroup.WittLaw.charP_mvPowerSeries MvFormalGroup.SeriesPoint.instAddGroup
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec ModpDieudonneRealization.mk.sizeOf_spec ModpDieudonneRealization.mk.injEq Deformation.DieudonneDatum.mk.sizeOf_spec Deformation.HondaSystem.mk.injEq Deformation.DieudonneDatum.mk.injEq Deformation.HondaSystem.mk.sizeOf_spec CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul MvPowerSeries.kw_coeff_pderiv FormalGroup.nthSeries_zero FormalGroup.evalNSMul_zero MvFormalGroup.BigWittLaw.projPoly_zero MvFormalGroup.BigWittLaw.constantCoeff_frobFactor MvFormalGroup.BigWittLaw.constantCoeff_geomSeries MvFormalGroup.BigWittLaw.wittCoordFam_apply
@@ -169,7 +172,7 @@ theorem linearPart_varpi_eq_zero_of_node (j : Zp2 q →+* B) (X : FormalODModule
     rw [map_add, h₀ y hy, h₁ z hz, add_zero]
   ext i l
   have := congrFun (hall (Pi.single l 1)) i
-  simpa [Matrix.mulVecLin_apply, Matrix.mulVec_single_one] using this
+  simpa [Matrix.mulVecLin_apply] using this
 
 theorem node_of_linearPart_varpi_eq_zero (j : Zp2 q →+* B) (X : FormalODModule q B)
     (h : MvFormalGroup.linearPart X.varpi = 0) :
@@ -397,9 +400,9 @@ theorem matrix_eq_of_conj_of_fst (N A A' : Matrix n n (DualNumber k))
     (h : N * A = A' * N) : A = A' := by
   apply Matrix.ext; intro i j
   have hNij : ∀ i j, TrivSqZeroExt.fst (N i j) = (1 : Matrix n n k) i j := fun i j => by
-    have := congrFun (congrFun hN i) j; simpa [Matrix.map_apply] using this
+    have := congrFun (congrFun hN i) j; simpa using this
   have hAij : ∀ i j, TrivSqZeroExt.fst (A i j) = 0 := fun i j => by
-    have := congrFun (congrFun hA i) j; simpa [Matrix.map_apply] using this
+    have := congrFun (congrFun hA i) j; simpa using this
   have hA'ij : ∀ i j, TrivSqZeroExt.fst (A' i j) = 0 := fun i j => by
     have := congrFun (congrFun hA' i) j; simpa [Matrix.map_apply] using this
   have hij := congrFun (congrFun h i) j
@@ -415,12 +418,12 @@ theorem mulVec_eq_of_fst_eq (A : Matrix n n (DualNumber k)) (hA : A.map TrivSqZe
     (x y : n → DualNumber k) (hxy : ∀ i, TrivSqZeroExt.fst (x i) = TrivSqZeroExt.fst (y i)) :
     A.mulVec x = A.mulVec y := by
   have hAij : ∀ i j, TrivSqZeroExt.fst (A i j) = 0 := fun i j => by
-    have := congrFun (congrFun hA i) j; simpa [Matrix.map_apply] using this
+    have := congrFun (congrFun hA i) j; simpa using this
   funext i
   show ∑ j, A i j * x j = ∑ j, A i j * y j
   refine Finset.sum_congr rfl fun j _ => TrivSqZeroExt.ext ?_ ?_
-  · simp [TrivSqZeroExt.fst_mul, hAij]
-  · simp only [DualNumber.snd_mul, hAij, zero_mul, zero_add, hxy]
+  · simp [hAij]
+  · simp only [DualNumber.snd_mul, hAij, zero_mul, hxy]
 
 end dualmatrix
 
@@ -586,7 +589,7 @@ theorem mainQR (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharP k p] [IsAlgC
 
     have e0 : vX.toSeries.map ((TrivSqZeroExt.fstHom κ κ κ).restrictScalars ℤ_[p] : DualNumber κ →+* κ) = wu.toSeries.map (e : IsLocalRing.ResidueField Onr →+* κ) := by
       have := hcX
-      simp only [comp_toSeries, map_toSeries] at this
+      simp only [comp_toSeries] at this
       rw [← this]; exact (Series.id_comp _ (cc_map (hom_cc vX) _)).symm
     have e1 : vX'.toSeries.map ((TrivSqZeroExt.fstHom κ κ κ).restrictScalars ℤ_[p] : DualNumber κ →+* κ) = u₀.comp (wu.toSeries.map (e : IsLocalRing.ResidueField Onr →+* κ)) := by
       have := hcX'
@@ -681,7 +684,7 @@ theorem mainQR (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharP k p] [IsAlgC
         intro χ₁; funext i
         rw [← RingHom.map_mulVec, ← map_mul]; congr 1
         have := congrFun hfg i
-        simpa [Matrix.mulVecLin_apply, Pi.smul_apply, smul_eq_mul] using this
+        simpa [Matrix.mulVecLin_apply, smul_eq_mul] using this
       have hL : ((MvFormalGroup.linearPart Xu.varpi).map χ).mulVec (χ ∘ f) = ((MvFormalGroup.linearPart Xu.varpi).map χ').mulVec (χ' ∘ f) := by
         rw [hPeq]; exact mulVec_eq_of_fst_eq _ (hFcoe ▸ hPF χ' h1') _ _ (fun i => hfst (f i))
       rw [hmv χ, hmv χ'] at hL

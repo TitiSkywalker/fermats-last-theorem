@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Theorems.Thm_ValuationSubring_mem_adjoin_singleton_of_isIntegral_of_isUnit_norm_aeval_derivative_minpoly
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Theorems.Thm_ValuationSubring_mem_adjoin_singleton_of_isIntegral_of_isUnit_norm_aeval_derivative_minpoly
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_ramificationIndexAlong_eq_one_of_pow_eq_of_mem_of_inv_mem
 
 set_option autoImplicit false
@@ -134,7 +139,7 @@ theorem solution
   letI alg𝒪 : Algebra 𝒪 F' := ((algebraMap F F').comp 𝒪.subtype).toAlgebra
   haveI : IsScalarTower 𝒪 F F' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hc𝒪 : IsIntegral 𝒪 c :=
-    ⟨X ^ n - C ⟨u, hu𝒪⟩, monic_X_pow_sub_C _ hn0, by simp [eval₂_sub, eval₂_X_pow, hφa, hu, IsScalarTower.algebraMap_apply 𝒪 F F']⟩
+    ⟨X ^ n - C ⟨u, hu𝒪⟩, monic_X_pow_sub_C _ hn0, by simp [eval₂_sub, hφa, hu, IsScalarTower.algebraMap_apply 𝒪 F F']⟩
   set S := integralClosure 𝒪 F' with hSdef
   have hcS : c ∈ S := hc𝒪
   have hadjS : Algebra.adjoin 𝒪 {c} ≤ S := Algebra.adjoin_le (Set.singleton_subset_iff.mpr hcS)
@@ -183,7 +188,7 @@ theorem solution
     have h2 : aeval c (derivative f𝒪) = aeval c (derivative g𝒪) * aeval c h𝒪 := by
       rw [h1, map_add, map_mul, map_mul, hgc, zero_mul, add_zero]
     have h3 : aeval c (derivative f𝒪) = algebraMap F F' n * c ^ (n - 1) := by
-      simp [hf𝒪, derivative_X_pow, map_natCast]
+      simp [hf𝒪, derivative_X_pow]
     rw [hg, derivative_map, ← haeval𝒪, ← h2, h3]
 
   have hhint : IsIntegral 𝒪 (aeval c h𝒪) := hSint _ (hadjS (aeval_mem_adjoin_singleton 𝒪 c))
@@ -226,7 +231,7 @@ theorem solution
   have hπ0 : (π : F) ≠ 0 := fun h => hπ.ne_zero (Subtype.ext h)
   have hπm : (π : F) ∈ 𝒪.nonunits := by
     rw [ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal]
-    exact ⟨π.2, by simpa using hπ.not_isUnit⟩
+    exact ⟨π.2, hπ.not_isUnit⟩
   have hπA : algebraMap F F' (π : F) ∈ A.nonunits := (hvAn _).mp hπm
   have hπmemA : algebraMap F F' (π : F) ∈ A := A.nonunits_le hπA
   have hA_ne_top : A ≠ ⊤ :=
@@ -338,7 +343,7 @@ theorem solution
           omega
         omega)
     have hdiffn : xr r - xr rᵢ ∈ A.nonunits := A.nonunits.sub_mem hrn hrᵢ
-    have heq : xr r - xr rᵢ = algebraMap k F' (rᵢ - r) := by simp only [hxr, map_sub]; ring
+    have heq : xr r - xr rᵢ = algebraMap k F' (rᵢ - r) := by simp only [map_sub]; ring
     rw [heq] at hdiffn
     exact hconst_unit _ (sub_ne_zero.mpr hne.symm) hdiffn
 

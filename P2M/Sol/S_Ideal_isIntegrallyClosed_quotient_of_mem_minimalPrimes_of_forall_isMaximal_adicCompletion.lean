@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsIntegrallyClosed_localization_atPrime_of_adicCompletion
-import Theorems.Thm_AdicCompletion_exists_ringEquiv_of_isLocalization_atPrime_of_isMaximal
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsIntegrallyClosed_localization_atPrime_of_adicCompletion
+public import Theorems.Thm_AdicCompletion_exists_ringEquiv_of_isLocalization_atPrime_of_isMaximal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_isIntegrallyClosed_quotient_of_mem_minimalPrimes_of_forall_isMaximal_adicCompletion
 attribute [-simp] AdicCompletion.evalₐ_ofLevelwiseEquiv AdicCompletion.evalₐ_levelwiseHom AdicCompletion.localizationEquiv_of AdicCompletion.evalₐ_ofLevelwiseEquiv_symm Localization.AtPrime.quotientPowEquiv_mk AdicCompletion.evalₐ_mapₐ AdicCompletion.mapAlgEquivOfBijective_apply AdicCompletion.levelMapₐ_mk AdicCompletion.mapₐ_of AdicCompletion.mapAlgEquiv_symm_apply AdicCompletion.mapAlgEquiv_apply
 
@@ -42,7 +47,7 @@ theorem solution
       rw [Submodule.mem_iInf]; intro n
       have := hx n
       rw [SModEq.zero] at this
-      simpa [smul_eq_mul, Ideal.mul_top] using this
+      simpa [smul_eq_mul] using this
     rwa [Ideal.iInf_pow_eq_bot_of_isLocalRing _ (maximalIdeal.isMaximal L).ne_top, Submodule.mem_bot] at hmem
   have hinjL : Function.Injective (algebraMap L (AdicCompletion (maximalIdeal L) L)) :=
     AdicCompletion.of_injective (maximalIdeal L) L
@@ -66,7 +71,7 @@ theorem solution
       rw [RingHom.mem_ker, IsLocalization.map_eq_zero_iff 𝔪.primeCompl] at hx
       obtain ⟨s, hs⟩ := hx
       have hs𝔓 : (s : C) ∉ 𝔓 := fun h' => s.2 (h𝔓𝔪 h')
-      exact (h𝔓p.mem_or_mem (by simpa [mul_comm] using (show (s : C) * x ∈ 𝔓 from by rw [hs]; exact 𝔓.zero_mem))).resolve_left hs𝔓
+      exact (h𝔓p.mem_or_mem (by simpa using (show (s : C) * x ∈ 𝔓 from by rw [hs]; exact 𝔓.zero_mem))).resolve_left hs𝔓
     haveI : (RingHom.ker (algebraMap C L)).IsPrime := RingHom.ker_isPrime _
     have hQ' : 𝔓 ≤ RingHom.ker (algebraMap C L) := h𝔓.2 ⟨inferInstance, bot_le⟩ hQ
     intro x; exact ⟨fun hx => hQ hx, fun hx => hQ' hx⟩
@@ -91,7 +96,7 @@ theorem solution
     obtain ⟨t', ht'⟩ := Ideal.Quotient.mk_surjective (t : C ⧸ 𝔓)
     have ht'𝔪 : t' ∉ 𝔪 := by intro h'; apply t.2; change Ideal.Quotient.mk 𝔓 t' ∈ 𝔫 at h'; rwa [ht'] at h'
     have hta : t' * a ∈ 𝔓 := by
-      rw [← Ideal.Quotient.eq_zero_iff_mem, map_mul, ht']; simpa using ht
+      rw [← Ideal.Quotient.eq_zero_iff_mem, map_mul, ht']; exact ht
     have ha : a ∈ 𝔓 := (h𝔓p.mem_or_mem hta).resolve_left (fun h' => ht'𝔪 (h𝔓𝔪 h'))
     have h0 : algebraMap C L a = 0 := (hker a).mpr ha
     rw [IsLocalization.map_eq_zero_iff 𝔪.primeCompl] at h0

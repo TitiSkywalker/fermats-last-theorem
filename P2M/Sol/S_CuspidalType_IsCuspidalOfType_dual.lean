@@ -1,7 +1,12 @@
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_IsCuspidalOfType_dual
 
 set_option autoImplicit false
@@ -59,9 +64,9 @@ variable {q : ℕ} [Fact q.Prime]
 
 theorem unipotent_mul (s t : ZMod q) : unipotent q s * unipotent q t = unipotent q (s + t) := by
   apply Units.ext
-  simp only [Units.val_mul, unipotent_val]
+  simp only [Units.val_mul]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, add_comm]
 
 theorem unipotent_inv (t : ZMod q) : (unipotent q t)⁻¹ = unipotent q (-t) :=
   Units.ext rfl

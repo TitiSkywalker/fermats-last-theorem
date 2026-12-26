@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_NumberField_SUnitsMax
-import Definitions.Def_NumberField_LevelArithmeticModP
-import P2M.Util
-import P2M.Sol.S_NumberField_LevelArith_exists_card_eq_pow_and_d_two_three_eq_pow_smul_of_isPGroup
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_NumberField_SUnitsMax
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import P2M.Util
+public import P2M.Sol.S_NumberField_LevelArith_exists_card_eq_pow_and_d_two_three_eq_pow_smul_of_isPGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] groupCohomology.Cores.Transversal.mk.sizeOf_spec groupCohomology.Cores.Transversal.mk.injEq
 
 set_option autoImplicit false

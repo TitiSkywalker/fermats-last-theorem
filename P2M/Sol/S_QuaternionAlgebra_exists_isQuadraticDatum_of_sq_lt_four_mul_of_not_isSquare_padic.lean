@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_QuadraticForm_exists_rat_ternary_pureNrd_eq_of_forall_adicCompletion_of_real
-import Theorems.Thm_QuadraticForm_exists_ternary_pureNrd_eq_adicCompletion_of_not_isSquare_neg_of_not_split
-import Theorems.Thm_QuadraticForm_forall_exists_ternary_pureNrd_eq_of_exists_ne_zero_eq_zero
-import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuadraticForm_exists_rat_ternary_pureNrd_eq_of_forall_adicCompletion_of_real
+public import Theorems.Thm_QuadraticForm_exists_ternary_pureNrd_eq_adicCompletion_of_not_isSquare_neg_of_not_split
+public import Theorems.Thm_QuadraticForm_forall_exists_ternary_pureNrd_eq_of_exists_ne_zero_eq_zero
+public import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_isQuadraticDatum_of_sq_lt_four_mul_of_not_isSquare_padic
 
 open scoped Quaternion TensorProduct
@@ -25,7 +30,7 @@ theorem exists_pure_isotropic_of_algEquiv_matrix {K : Type*} [Field K] [CharZero
     simp [hE] at this
   have hEE : E * E = 0 := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [hE, Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [hE, Matrix.mul_apply]
   set N : ℍ[K,a,b] := φ.symm E with hN
   have hN0 : N ≠ 0 := by
     intro h
@@ -197,5 +202,5 @@ theorem solution
   obtain ⟨x, y, z, hxyz⟩ :=
     QuadraticForm.exists_rat_ternary_pureNrd_eq_of_forall_adicCompletion_of_real a b ha hb c hc0
       (exists_pureNrd_eq_adicCompletion p hdef c hnsq)
-      (by simpa using exists_pureNrd_eq_real b hdef.neg_left (c : ℝ) (by exact_mod_cast hcpos))
+      (exists_pureNrd_eq_real b hdef.neg_left (c : ℝ) (by exact_mod_cast hcpos))
   exact ⟨_, isQuadraticDatum_of_pureNrd_eq t n x y z (by rw [hxyz])⟩

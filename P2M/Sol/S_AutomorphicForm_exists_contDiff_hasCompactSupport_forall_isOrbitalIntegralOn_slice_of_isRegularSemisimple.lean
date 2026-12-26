@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_contDiff_hasCompactSupport_forall_isOrbitalIntegralOn_slice_of_isRegularSemisimple
 
 set_option autoImplicit false
@@ -333,32 +338,32 @@ private theorem mul_chartA (h : Matrix (Fin 2) (Fin 2) F) :
     h * chartA h = chartA h * companion h.trace h.det := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [chartA, companion, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two,
+    simp [chartA, companion, Matrix.mul_apply, Matrix.trace_fin_two,
       Matrix.det_fin_two] <;> ring
 
 private theorem mul_chartB (h : Matrix (Fin 2) (Fin 2) F) :
     h * chartB h = chartB h * companion h.trace h.det := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [chartB, companion, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two,
+    simp [chartB, companion, Matrix.mul_apply, Matrix.trace_fin_two,
       Matrix.det_fin_two] <;> ring
 
 private theorem mul_chartC (h : Matrix (Fin 2) (Fin 2) F) :
     h * chartC h = chartC h * companion h.trace h.det := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [chartC, companion, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two,
+    simp [chartC, companion, Matrix.mul_apply, Matrix.trace_fin_two,
       Matrix.det_fin_two] <;> ring
 
 private theorem det_chartA (h : Matrix (Fin 2) (Fin 2) F) : (chartA h).det = h 1 0 := by
-  simp [chartA, Matrix.det_fin_two]
+  simp [chartA]
 
 private theorem det_chartB (h : Matrix (Fin 2) (Fin 2) F) : (chartB h).det = -h 0 1 := by
-  simp [chartB, Matrix.det_fin_two]
+  simp [chartB]
 
 private theorem det_chartC (h : Matrix (Fin 2) (Fin 2) F) :
     (chartC h).det = h 1 0 + h 1 1 - h 0 0 - h 0 1 := by
-  simp [chartC, Matrix.det_fin_two]; ring
+  simp [chartC]; ring
 
 private theorem det_chart_ne_zero (h : Matrix (Fin 2) (Fin 2) F) (hd : h.trace ^ 2 - 4 * h.det ≠ 0) :
     (chartA h).det ≠ 0 ∨ (chartB h).det ≠ 0 ∨ (chartC h).det ≠ 0 := by
@@ -373,21 +378,21 @@ private theorem det_chart_ne_zero (h : Matrix (Fin 2) (Fin 2) F) (hd : h.trace ^
 
 private theorem continuous_chartA : Continuous (chartA : Matrix (Fin 2) (Fin 2) F → _) := by
   refine continuous_matrix fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [chartA] <;>
+  fin_cases i <;> fin_cases j <;> simp <;>
     first
       | exact continuous_const
       | exact continuous_id.matrix_elem _ _
 
 private theorem continuous_chartB : Continuous (chartB : Matrix (Fin 2) (Fin 2) F → _) := by
   refine continuous_matrix fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [chartB] <;>
+  fin_cases i <;> fin_cases j <;> simp <;>
     first
       | exact continuous_const
       | exact continuous_id.matrix_elem _ _
 
 private theorem continuous_chartC : Continuous (chartC : Matrix (Fin 2) (Fin 2) F → _) := by
   refine continuous_matrix fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [chartC] <;>
+  fin_cases i <;> fin_cases j <;> simp <;>
     first
       | exact continuous_const
       | exact (continuous_id.matrix_elem _ _).add (continuous_id.matrix_elem _ _)
@@ -412,7 +417,7 @@ private theorem isCompact_range_chart {S : Set (GL (Fin 2) F)} (hS : IsCompact S
       Matrix.GeneralLinearGroup.mkOfDetNeZero (chart (h : GL (Fin 2) F)) (hne h h.2) := by
     refine Units.continuous_iff.mpr ⟨?_, ?_⟩
     · exact hc
-    · simp only [Matrix.coe_units_inv, val_mkOfDetNeZero, Matrix.inv_def, Ring.inverse_eq_inv']
+    · simp only [Matrix.coe_units_inv, Matrix.inv_def, Ring.inverse_eq_inv']
       exact (hc.matrix_det.inv₀ fun h => hne h h.2).smul hc.matrix_adjugate
   exact isCompact_range (continuous_const.mul hu.inv)
 
@@ -488,7 +493,7 @@ private theorem isTwistedProper_id_of_chart (g P₀ : GL (Fin 2) F)
       (isCompact_range_chart hSC chartC continuous_chartC hneC P₀), ?_⟩
 
   intro x hx
-  simp only [Set.mem_preimage, MonoidHom.id_apply] at hx
+  simp only [MonoidHom.id_apply] at hx
   have hval_h : ((x⁻¹ * g * x : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) =
       (↑x⁻¹ : Matrix (Fin 2) (Fin 2) F) * (g : Matrix (Fin 2) (Fin 2) F) *
         (x : Matrix (Fin 2) (Fin 2) F) := by
@@ -699,7 +704,7 @@ private theorem isCompact_setOf_entries_mem {K₀ : Set (Fin 2 → Fin 2 → F)}
   have hu : Continuous fun E : K₀ =>
       Matrix.GeneralLinearGroup.mkOfDetNeZero (Matrix.of (E : Fin 2 → Fin 2 → F)) (hne E) := by
     refine Units.continuous_iff.mpr ⟨hval, ?_⟩
-    simp only [Matrix.coe_units_inv, S30OrbitProperness.val_mkOfDetNeZero, Matrix.inv_def,
+    simp only [Matrix.coe_units_inv, Matrix.inv_def,
       Ring.inverse_eq_inv']
     exact (hval.matrix_det.inv₀ fun E => hne E).smul hval.matrix_adjugate
   have hrange : {g : GL (Fin 2) F | Matrix.of.symm (g : Matrix (Fin 2) (Fin 2) F) ∈ K₀} =

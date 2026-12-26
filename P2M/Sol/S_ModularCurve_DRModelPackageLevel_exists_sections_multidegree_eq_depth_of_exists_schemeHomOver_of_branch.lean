@@ -1,41 +1,31 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ValuationSubring_ReduceAt
-import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_PlaceSpecialization
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
-import Definitions.Def_ModularCurve_X0MqResolvedTable
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
 
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_exists_section_generic_eq_pointEquivPlace_symm_of_forall_inertia_smul_eq
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_nonempty_pullback_toDR_poincare_pullbackAlong_iso_foldr_sectionTwist
-import Theorems.Thm_ModularCurve_DRResolvedModelPackageLevel_mem_support_comp_inl_zero_of_not_mem_range
-import Theorems.Thm_ModularCurve_DRResolvedModelPackageLevel_mem_support_comp_inl_one_of_not_mem_range
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicGeometry_exists_comp_eq_and_comp_eq_of_valuationSubring_comap
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_specMap_fixedField_comp_eq_of_forall_comp_eq
-import P2M.Util
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_exists_section_generic_eq_pointEquivPlace_symm_of_forall_inertia_smul_eq
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_nonempty_pullback_toDR_poincare_pullbackAlong_iso_foldr_sectionTwist
+public import Theorems.Thm_ModularCurve_DRResolvedModelPackageLevel_mem_support_comp_inl_zero_of_not_mem_range
+public import Theorems.Thm_ModularCurve_DRResolvedModelPackageLevel_mem_support_comp_inl_one_of_not_mem_range
+public import Theorems.Thm_AlgebraicGeometry_exists_comp_eq_and_comp_eq_of_valuationSubring_comap
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_specMap_fixedField_comp_eq_of_forall_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_exists_sections_multidegree_eq_depth_of_exists_schemeHomOver_of_branch
 attribute [-instance] SheafOfModules.isIso_ihomModelToIhom AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ PresheafOfModules.InternalHom.IsSheafAux.appAt_toPresheafHom SheafOfModules.ihomSectionsEquivFamily_unit AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_apply SheafOfModules.ihomEval_unit_app AlgebraicGeometry.Scheme.Modules.ihomEval_zero_right AlgebraicGeometry.Scheme.Modules.ihomEval_zero_left AlgebraicGeometry.Scheme.Modules.homOfFamily_app_apply SheafOfModules.unit_ihomSectionsEquivFamily AlgebraicGeometry.Scheme.Modules.familyOfHom_app AlgebraicGeometry.Scheme.Modules.restrictUnitIso_hom_app_apply AlgebraicGeometry.Scheme.Modules.restrictUnitIso_inv_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomOfFamily_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_symm_apply AlgebraicGeometry.RelPicard.fst_toProdSpec AlgebraicGeometry.RelPicard.toProdSpec_fst_assoc AlgebraicGeometry.RelPicard.pointsSubBasepointModule_cons AlgebraicGeometry.RelPicard.pointsSubBasepointModule_nil AlgebraicGeometry.RelPicard.fst_toProdSpec_assoc AlgebraicGeometry.RelPicard.toProdSpec_fst AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X
@@ -90,7 +80,7 @@ private theorem exists_section_comp_toDR_eq (N₀ p : ℕ) [NeZero N₀] [Fact p
         have hq : q.asIdeal = ⊥ := Ideal.eq_bot_of_prime _
         change ((p : ℕ) : O) ∉ q.asIdeal.comap (algebraMap O (FractionRing O))
         rw [hq, Ideal.comap_bot_of_injective _ (IsFractionRing.injective O (FractionRing O))]
-        simpa using hp
+        exact hp
       have h2 : ((Spec.map (CommRingCat.ofHom (algebraMap O (FractionRing O))) ≫ s) ≫
           pullback.snd (DRLevel.toBase N₀ p) _).base q ∈ PrimeSpectrum.basicOpen ((p : ℕ) : O) := by
         rw [Category.assoc, hs, Category.comp_id]; exact hq'
@@ -451,11 +441,11 @@ theorem solution
       rw [if_pos h2]
       obtain ⟨-, hout⟩ := (hswap (idx j : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N₀ * p))) (hfix j) _ (hs1 j) (hs2 j)).2 h2
       cases swap
-      · simp only [Bool.false_eq_true, ↓reduceIte] at hout ⊢
+      · simp only [Bool.false_eq_true] at hout ⊢
         exact
           ModularCurve.DRResolvedModelPackageLevel.mem_support_comp_inl_one_of_not_mem_range
             N₀ p hpN₀ 𝔓 O ρO hϖO k toκ 𝔛reg (σ j).1 (σ j).2 hout
-      · simp only [↓reduceIte] at hout ⊢
+      · simp only at hout ⊢
         exact
           ModularCurve.DRResolvedModelPackageLevel.mem_support_comp_inl_zero_of_not_mem_range
             N₀ p hpN₀ 𝔓 O ρO hϖO k toκ 𝔛reg (σ j).1 (σ j).2 hout

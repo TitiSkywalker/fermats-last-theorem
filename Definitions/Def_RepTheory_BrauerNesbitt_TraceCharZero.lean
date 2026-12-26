@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Module LinearMap
 
@@ -25,7 +31,7 @@ theorem actionEndo_add (a b : A) :
 
 theorem actionEndo_smul (c : k) (a : A) :
     actionEndo k A M (c • a) = c • actionEndo k A M a := by
-  ext x; simp [smul_assoc]
+  ext x; simp
 
 theorem actionEndo_one : actionEndo k A M (1 : A) = LinearMap.id := by
   ext x; simp
@@ -57,7 +63,7 @@ theorem trace_actionEndo_eq_of_linearEquiv
     LinearMap.trace k M₁ (actionEndo k A M₁ a) = LinearMap.trace k M₂ (actionEndo k A M₂ a) := by
   have h : (e.restrictScalars k).conj (actionEndo k A M₁ a) = actionEndo k A M₂ a := by
     ext x
-    simp [LinearEquiv.conj_apply, map_smul]
+    simp [LinearEquiv.conj_apply]
   rw [← h, LinearMap.trace_conj']
 
 theorem actionEndo_prod
@@ -110,7 +116,7 @@ theorem exists_smul_eq_projection [IsSemisimpleModule A P] [Module.Finite k P]
     { toFun := fun x => π x
       map_add' := fun x y => map_add π x y
       map_smul' := fun φ x => by
-        simp only [Module.End.smul_def, RingHom.id_apply]
+        simp only [Module.End.smul_def]
         exact hcomm φ x }
 
   obtain ⟨s, hs⟩ := Module.Finite.fg_top (R := k) (M := P)
@@ -120,9 +126,9 @@ theorem exists_smul_eq_projection [IsSemisimpleModule A P] [Module.Finite k P]
   have hmaps : actionEndo k A P a = π.restrictScalars k := by
     refine LinearMap.ext_on hs fun y hy => ?_
     have h1 : π y = a • y := ha y hy
-    simpa using h1.symm
+    exact h1.symm
   have h2 := congrArg (fun (g : P →ₗ[k] P) => g x) hmaps
-  simpa using h2
+  exact h2
 
 end Density
 
@@ -166,7 +172,7 @@ private theorem finrank_comap_pos_of_mem (W C : Submodule A P) [FiniteDimensiona
     {v : P} (hvW : v ∈ W) (hvC : v ∈ C) (hvne : v ≠ 0) :
     0 < finrank k ↥((C.restrictScalars k).comap ((W.subtype).restrictScalars k)) := by
   set w : ↥((C.restrictScalars k).comap ((W.subtype).restrictScalars k)) :=
-    ⟨⟨v, hvW⟩, by rw [Submodule.mem_comap]; simpa using hvC⟩ with hw
+    ⟨⟨v, hvW⟩, by rw [Submodule.mem_comap]; exact hvC⟩ with hw
   have hwne : w ≠ 0 := by
     intro h0
     apply hvne
@@ -251,7 +257,7 @@ theorem exists_linearEquiv_simple_of_actionTrace_eq [CharZero k]
     rw [Submodule.eq_bot_iff]
     intro x hx
     rw [Submodule.mem_comap] at hx
-    have hxC : (x : M × N) ∈ C := by simpa using hx
+    have hxC : (x : M × N) ∈ C := hx
     by_contra hxne
 
     have hmemNC : (x : M × N) ∈ N' ⊓ C := Submodule.mem_inf.mpr ⟨x.2, hxC⟩
@@ -259,7 +265,7 @@ theorem exists_linearEquiv_simple_of_actionTrace_eq [CharZero k]
       intro hbot
       apply hxne
       have hx0 : (x : M × N) ∈ (⊥ : Submodule A (M × N)) := hbot ▸ hmemNC
-      have : (x : M × N) = 0 := by simpa using hx0
+      have : (x : M × N) = 0 := hx0
       exact Subtype.ext this
 
     obtain ⟨T', hT'le, hT'simple⟩ :=

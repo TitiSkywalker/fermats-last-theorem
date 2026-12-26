@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HomogeneousIdeal_irrelevant_le_map_of_forall_le_span_image
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem solution
   by_cases h0 : n = 0
   · subst h0
     have h00 : (DirectSum.decompose 𝓡' x 0 : R') = 0 := by
-      simpa [HomogeneousIdeal.mem_iff, HomogeneousIdeal.mem_irrelevant_iff, GradedRing.proj_apply] using hx
+      simpa [HomogeneousIdeal.mem_iff, GradedRing.proj_apply] using hx
     rw [h00]
     exact Ideal.zero_mem _
   · have hmem : (DirectSum.decompose 𝓡' x n : R') ∈ Submodule.span S' (ϑ '' (𝓡 n : Set R)) :=

@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_X0ModL
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData_of_squarefree
-import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_squarefree
-import Theorems.Thm_ModularCurve_CharPModel_relfinrank_adjoin_jqNModC_eq_dedekindPsi_of_evalSymm
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC_of_charZero
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_X0ModL
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData_of_squarefree
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_squarefree
+public import Theorems.Thm_ModularCurve_CharPModel_relfinrank_adjoin_jqNModC_eq_dedekindPsi_of_evalSymm
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC_of_charZero
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finrank_adjoin_jqNModC_eq_finrank_adjoin_jqModC_of_squarefree
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -28,7 +32,7 @@ theorem comap_val_adjoin_simple {F E : Type*} [Field F] [Field E] [Algebra F E]
       rw [IntermediateField.adjoin_map, Set.image_singleton]; rfl
     rw [← hmap, IntermediateField.mem_map] at hk
     obtain ⟨k', hk', hkk'⟩ := hk
-    have : k = k' := Subtype.ext (by simpa using hkk'.symm)
+    have : k = k' := Subtype.ext (hkk'.symm)
     rw [this]; exact hk'
   · rw [IntermediateField.adjoin_le_iff, Set.singleton_subset_iff]
     change K.val x ∈ IntermediateField.adjoin F ({(x : E)} : Set E)

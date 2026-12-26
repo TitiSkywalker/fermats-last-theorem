@@ -1,21 +1,23 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Definitions.Def_Deformations_MatrixRepresentation
-import Definitions.Def_GaloisRep_ModThreeCyclotomic
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Definitions.Def_LanglandsTunnell_WeightOneRealizationCarriers
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_LanglandsTunnell_exists_isWeightOneChiNegThreeRealized_eq_trace_lift
-import Theorems.Thm_DeligneSerre_exists_weightOne_cuspForm_tameConductor_of_qCoeff_eq_trace
-import Theorems.Thm_Representation_finrank_invariants_eq_one_of_natCard_map_eq_two
-import Theorems.Thm_LanglandsTunnell_det_lift_eq_chiNegThree_of_isFrobeniusAt
-import Theorems.Thm_CuspForm_exists_gamma1_qCoeff_eq_ite_coprime
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_neg_of_sq_eq_prime
-import Theorems.Thm_CuspForm_exists_gamma1_mul_qCoeff_eq_ite_dvd_of_qCoeff_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Definitions.Def_GaloisRep_ModThreeCyclotomic
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Definitions.Def_LanglandsTunnell_WeightOneRealizationCarriers
+public import Theorems.Thm_LanglandsTunnell_exists_isWeightOneChiNegThreeRealized_eq_trace_lift
+public import Theorems.Thm_DeligneSerre_exists_weightOne_cuspForm_tameConductor_of_qCoeff_eq_trace
+public import Theorems.Thm_Representation_finrank_invariants_eq_one_of_natCard_map_eq_two
+public import Theorems.Thm_LanglandsTunnell_det_lift_eq_chiNegThree_of_isFrobeniusAt
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_neg_of_sq_eq_prime
+public import Theorems.Thm_CuspForm_exists_gamma1_mul_qCoeff_eq_ite_dvd_of_qCoeff_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_isWeightOneChiNegThreeRealized_not_nine_dvd_not_cube_dvd_of_natCard_inertia_eq_two_of_coprime
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal NumberField.AdelicHaar.locallyCompactSpace_adeleRing NumberField.AdelicHaar.finite_residueField_adicCompletionIntegers NumberField.AdelicHaar.locallyCompactSpace_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_finiteAdeleRing NumberField.AdelicHaar.compactSpace_adicCompletionIntegers NumberField.AdelicHaar.t2Space_finiteAdeleRing NumberField.AdelicHaar.t2Space_matrix_adeleRing NumberField.AdelicHaar.t2Space_adeleRing NumberField.AdelicHaar.fact_isOpen_adicCompletionIntegers NumberField.AdelicHaar.t2Space_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_matrix_adeleRing NumberField.AdelicHaar.t2Space_infiniteAdeleRing NumberField.AdelicHaar.properSpace_adicCompletion FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions NumberField.AdelicCentre.locallyCompactSpace_adelicPGL2 NumberField.AdelicCentre.isTopologicalGroup_adelicPGL2 NumberField.AdelicCentre.t2Space_adelicPGL2 NumberField.AdelicCentre.isClosed_center LanglandsTunnell.isScalarTower_fixFldDetKer_fixFldQuatH_L LanglandsTunnell.isScalarTower_rat_fixFldSylowH_fixFldQuatH LanglandsTunnell.detKer_normal LanglandsTunnell.isScalarTower_rat_fixFldDetKer_fixFldQuatH LanglandsTunnell.algebra_fixFldDetKer_fixFldQuatH LanglandsTunnell.isScalarTower_fixFldSylowH_fixFldQuatH_L LanglandsTunnell.algebra_fixFldSylowH_fixFldQuatH LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder
 attribute [-instance] LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal Deep.NTSupply.instNormalRayClassSubgroup LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE
@@ -76,7 +78,7 @@ p2m_open "LanglandsTunnell"
 theorem iota_injective (ι : ℤ√(-2) →+* ℂ) : Function.Injective ι := by
   have h : ι = Zsqrtd.lift (Zsqrtd.lift.symm ι) := (Equiv.apply_symm_apply _ _).symm
   rw [h]
-  exact Zsqrtd.lift_injective _ (fun n h => by nlinarith [mul_self_nonneg n])
+  exact Zsqrtd.lift_injective _ (fun n h => by linarith [mul_self_nonneg n])
 
 theorem factorsThroughFiniteLevel_of_continuous
     {M : Type} [Monoid M]
@@ -84,7 +86,7 @@ theorem factorsThroughFiniteLevel_of_continuous
     GaloisFactorsThroughFiniteLevel (F.comp ρ) := by
   have hopen : IsOpen ((ρ.ker : Subgroup Γℚ) : Set Γℚ) := by
     have : ((ρ.ker : Subgroup Γℚ) : Set Γℚ) = ρ ⁻¹' {1} := by
-      ext σ; simp [MonoidHom.mem_ker]
+      ext σ; simp
     rw [this]
     exact (isOpen_discrete _).preimage hρ
   have hmem : ((ρ.ker : Subgroup Γℚ) : Set Γℚ) ∈ nhds (1 : Γℚ) :=
@@ -139,7 +141,7 @@ theorem modThreeCyclotomicChar_complexConjugation :
 
   have h3 : ((t : (AlgebraicClosure ℚ)ˣ) : AlgebraicClosure ℚ) ^ 3 = 1 := by
     have := congrArg Units.val ((mem_rootsOfUnity 3 t).mp ht)
-    simpa using this
+    exact this
   set z : AlgebraicClosure ℚ := (t : AlgebraicClosure ℚ) with hz
 
   apply complexEmbedding.toRingHom.injective
@@ -169,11 +171,11 @@ theorem sub_one_mul_sub_one_eq_zero {C : Matrix (Fin 2) (Fin 2) ℂ} (hdet : C.d
   have htr : C 0 0 + C 1 1 = 2 := by
     simp only [Matrix.sub_apply, Matrix.one_apply_eq,
       Matrix.one_apply_ne (by decide : (0:Fin 2) ≠ 1),
-      Matrix.one_apply_ne (by decide : (1:Fin 2) ≠ 0), sub_zero] at hker
+      Matrix.one_apply_ne (by decide : (1:Fin 2) ≠ 0)] at hker
     linear_combination hdet - hker
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.one_apply]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply]
   · linear_combination (C 0 0) * htr - hdet
   · linear_combination (C 0 1) * htr
   · linear_combination (C 1 0) * htr
@@ -226,9 +228,9 @@ theorem exists_common_eigenvector {G : Type} [Group G] (ρ : G →* GL (Fin 2) �
   refine ⟨(w : Fin 2 → ℂ), fun h0 => hw0 (Subtype.ext h0), fun g => ?_⟩
   have hmem : (ρ g : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ (w : Fin 2 → ℂ) ∈ S := by
     have := W.apply_mem_toSubmodule g w.2
-    simpa [Deformation.matrixRepresentation_apply] using this
+    simpa using this
   obtain ⟨c, hc⟩ := hw ⟨_, hmem⟩
-  exact ⟨c, by simpa using (congrArg Subtype.val hc).symm⟩
+  exact ⟨c, (congrArg Subtype.val hc).symm⟩
 
 theorem map_commutator_eq_one {G : Type} [Group G] [Finite G] (F : G →* GL (Fin 2) ℂ)
     {v : Fin 2 → ℂ} (hv : v ≠ 0)
@@ -268,7 +270,7 @@ theorem map_commutator_eq_one {G : Type} [Group G] [Finite G] (F : G →* GL (Fi
       rw [hk, map_mul, map_mul, map_mul, map_inv, map_inv, map_mul, map_mul, map_mul, map_inv,
         map_inv, mul_inv_cancel_comm, mul_inv_cancel]
     have := congrArg (fun u : ℂˣ => (u : ℂ)) this
-    simpa [Matrix.GeneralLinearGroup.val_det_apply] using this
+    simpa using this
   have hm : orderOf k ≠ 0 := (orderOf_pos k).ne'
   have hpow : (F k : Matrix (Fin 2) (Fin 2) ℂ) ^ orderOf k = 1 := by
     rw [← Units.val_pow_eq_pow_val, ← map_pow, pow_orderOf_eq_one, map_one, Units.val_one]
@@ -278,7 +280,7 @@ theorem exists_mul_ne_mul : ∃ g h : GL (Fin 2) (ZMod 3), g * h ≠ h * g := by
   refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![1, 1; 0, 1] (by decide),
     Matrix.GeneralLinearGroup.mkOfDetNeZero !![1, 0; 1, 1] (by decide), fun h => ?_⟩
   have h' := congrArg (fun g : GL (Fin 2) (ZMod 3) => (g : Matrix (Fin 2) (Fin 2) (ZMod 3)) 0 0) h
-  simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_two] at h'
+  simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply] at h'
 
 section Lift
 
@@ -336,7 +338,7 @@ theorem liftHom_neg_one_val (hΨ : ∀ g, Matrix.GeneralLinearGroup.map red (Ψ 
     ((Ψ (-1) : GL (Fin 2) (ℤ√(-2))) : Matrix (Fin 2) (Fin 2) (ℤ√(-2))) with hB
   have hred : B.map red = -1 := by
     have := congrArg (fun g : GL (Fin 2) (ZMod 3) => (g : Matrix (Fin 2) (Fin 2) (ZMod 3))) (hΨ (-1))
-    simpa [Matrix.GeneralLinearGroup.map, hB] using this
+    simpa [Matrix.GeneralLinearGroup.map] using this
   have hdetB : (B - 1).det ≠ 0 := by
     intro h0
     have := congrArg red h0
@@ -494,7 +496,7 @@ theorem exists_isEigensystem_comp_eq {R S : Type*} [CommRing R] [CommRing S] (φ
       have key := H ℓ hℓ m
       rw [map_sub, map_mul, map_mul, hxℓ, hxm, apply_ite φ, hxd, map_zero]
       rw [← key]
-      simp [Function.comp_apply]
+      simp
   choose b hb using hall
   refine ⟨b, ⟨hφ (by rw [hb, ha1, map_one]), fun ℓ hℓ n => hφ ?_⟩, hb⟩
   have key := H ℓ hℓ n
@@ -536,7 +538,7 @@ theorem smul_sub_mem_maximalIdeal_of_mem_inertia
     have h1 := MonoidHom.mem_ker.mp hd
     have h2 := congrArg (fun e : RingAut (IsLocalRing.ResidueField A) =>
       e (IsLocalRing.residue A x)) h1
-    simpa using h2
+    exact h2
   exact (Ideal.Quotient.mk_eq_mk_iff_sub_mem _ _).mp key
 
 variable {A}
@@ -569,7 +571,7 @@ theorem exists_mem_inertia_modThreeCyclotomicChar_eq_neg_one (hA : A.LiesOverPri
     exact ⟨s, hs⟩
   obtain ⟨τ, hτ, hτs⟩ :=
     ValuationSubring.exists_mem_inertiaSubgroupIn_apply_eq_neg_of_sq_eq_prime
-      Nat.prime_three (by norm_num) A hA s (by simpa using hs)
+      Nat.prime_three (by norm_num) A hA s (hs)
   refine ⟨τ, hτ, ?_⟩
   obtain ⟨d, hd, rfl⟩ := Subgroup.mem_map.mp hτ
   have hτs' : (d : Γℚ) s = -s := hτs
@@ -638,7 +640,7 @@ theorem exists_mem_inertia_modThreeCyclotomicChar_eq_neg_one (hA : A.LiesOverPri
   intro t ht
   have h3 : ((t : (AlgebraicClosure ℚ)ˣ) : AlgebraicClosure ℚ) ^ 3 = 1 := by
     have := congrArg Units.val ((mem_rootsOfUnity 3 t).mp ht)
-    simpa using this
+    exact this
   set z : AlgebraicClosure ℚ := (t : AlgebraicClosure ℚ) with hz
   have hval : (2 : ZMod 3).val = 2 := rfl
   change (d : Γℚ) z = z ^ (2 : ZMod 3).val
@@ -679,10 +681,10 @@ theorem exists_eq_smul_one_add_smul_of_commute (g s : Matrix (Fin 2) (Fin 2) k)
     refine ⟨α, β, ?_⟩
     ext i j
     fin_cases i <;> fin_cases j
-    · simpa [Matrix.one_apply] using h00
-    · simpa [Matrix.one_apply] using h01
-    · simpa [Matrix.one_apply] using h10
-    · simpa [Matrix.one_apply] using h11
+    · simpa using h00
+    · simpa using h01
+    · simpa using h10
+    · simpa using h11
   by_cases hb : g 0 1 = 0
   · by_cases hc' : g 1 0 = 0
     ·
@@ -733,7 +735,7 @@ theorem trace_eq_zero_and_det_eq_neg_one_of_mul_self_eq_one (g : Matrix (Fin 2) 
   have e01 := congrFun (congrFun hgg 0) 1
   have e10 := congrFun (congrFun hgg 1) 0
   have e11 := congrFun (congrFun hgg 1) 1
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] at e00 e01 e10 e11
+  simp only [Matrix.mul_apply, Fin.sum_univ_two] at e00 e01 e10 e11
   simp at e00 e01 e10 e11
   have htr : g 0 0 + g 1 1 = 0 := by
     by_contra ht
@@ -767,7 +769,7 @@ theorem eq_of_commute_of_mul_self_eq_one (g s : GL (Fin 2) (ZMod 3)) (hgg : g * 
     s = 1 ∨ s = -1 ∨ s = g ∨ s = -g := by
   have hgg' : (g : Matrix (Fin 2) (Fin 2) (ZMod 3)) * g = 1 := by
     have := congrArg (fun x : GL (Fin 2) (ZMod 3) => (x : Matrix (Fin 2) (Fin 2) (ZMod 3))) hgg
-    simpa using this
+    exact this
   have hns' : ∀ c : ZMod 3, (g : Matrix (Fin 2) (Fin 2) (ZMod 3)) ≠ c • 1 := by
     intro c hcg
     apply hns
@@ -775,7 +777,7 @@ theorem eq_of_commute_of_mul_self_eq_one (g s : GL (Fin 2) (ZMod 3)) (hgg : g * 
     exact ⟨c, by rw [hcg, Matrix.scalar_apply, Matrix.smul_one_eq_diagonal]⟩
   have hc' : (s : Matrix (Fin 2) (Fin 2) (ZMod 3)) * g = g * s := by
     have := congrArg (fun x : GL (Fin 2) (ZMod 3) => (x : Matrix (Fin 2) (Fin 2) (ZMod 3))) hc
-    simpa using this
+    exact this
   obtain ⟨α, β, hs⟩ := exists_eq_smul_one_add_smul_of_commute _ _ hns' hc'
   obtain ⟨htr, hdet⟩ := trace_eq_zero_and_det_eq_neg_one_of_mul_self_eq_one _ hgg' hns'
   have hdet_s : (s : Matrix (Fin 2) (Fin 2) (ZMod 3)).det = α ^ 2 - β ^ 2 := by
@@ -1105,15 +1107,14 @@ theorem solution
     intro v hv
     have hfix : ((ρC τ₀ : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ v = v := by
       have := (Representation.mem_invariants _ v).mp hv ⟨τ₀, hτ₀I⟩
-      simpa [Deformation.matrixRepresentation_apply] using this
+      simpa using this
     rw [Deformation.matrixRepresentation_apply, Matrix.mulVecLin_apply]
     rcases hσε with h | h
     · rw [h, Matrix.smul_mulVec, Matrix.one_mulVec]
     · rw [h, Matrix.smul_mulVec, hfix]
   have hrestrict : (Deformation.matrixRepresentation ρC σ₃).restrict hst = (ε : ℂ) • LinearMap.id := by
     ext ⟨v, hv⟩
-    simp only [LinearMap.coe_restrict_apply, LinearMap.smul_apply, LinearMap.id_coe, id_eq,
-      Submodule.coe_smul_of_tower]
+    simp only [LinearMap.coe_restrict_apply, LinearMap.smul_apply, LinearMap.id_coe, Submodule.coe_smul_of_tower]
     exact congrArg (fun w : Fin 2 → ℂ => w _) (hact v hv) |>.trans (by simp)
   have ha3' : ModularFormClass.qCoeff f 3 = ι (ε : ℤ√(-2)) := by
     rw [ha3, hrestrict, map_smul, LinearMap.trace_id, hW1, map_intCast]
@@ -1227,7 +1228,7 @@ theorem solution
   have h0 : deplete Q a 0 = 0 := by
     by_cases hc : (0 : ℕ).Coprime Q
     · rw [deplete_of_coprime hc, ha]
-      exact CuspFormClass.qExpansion_coeff_zero f one_pos (by simp [CongruenceSubgroup.strictPeriods_Gamma1])
+      exact CuspFormClass.qExpansion_coeff_zero f one_pos (by simp)
     · exact deplete_of_not_coprime hc
   have hprimes : ∀ p : ℕ, p.Prime → ∃ x : ℤ√(-2), ι x = deplete Q a p := by
     intro p hp

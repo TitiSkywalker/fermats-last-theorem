@@ -1,20 +1,26 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_MvFormalGroup_adicEval_add_sub_adicEval_sub_sum_mul_mem_span_sq
-import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
-import Theorems.Thm_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_span_natCast_isMaximal
-import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_MvFormalGroup_adicEval_add_sub_adicEval_sub_sum_mul_mem_span_sq
+public import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
+public import Theorems.Thm_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_span_natCast_isMaximal
+public import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_transition_ker_eq_torsionIdeal_of_presentation_of_powerDefect
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 open MvPowerSeries
@@ -713,9 +719,9 @@ theorem solution
           (fun s => by rcases s with j | j; exacts [(0 : MvFormalGroup.Points Φ (L (v + 1)) _).mem_radical j, (-Q (v + 1) (p ^ v)).mem_radical j]))
         rintro _ ⟨s, rfl⟩
         rcases s with j | j
-        · simp only [Sum.elim_inl, MvFormalGroup.Points.val_zero, sub_zero, SetLike.mem_coe]
+        · simp only [Sum.elim_inl, MvFormalGroup.Points.val_zero, sub_zero]
           exact hxval j
-        · simp only [Sum.elim_inr, sub_self, SetLike.mem_coe]
+        · simp only [Sum.elim_inr, sub_self]
           exact Ideal.zero_mem _
     refine ⟨t, htsurj, le_antisymm hker_le hker_ge, ?_, ?_⟩
     · exact BialgHom.ext fun e => ht₀ι e

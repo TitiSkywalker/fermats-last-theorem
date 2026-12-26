@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
-import Theorems.Thm_AlgebraicGeometry_surjective_app_and_ker_eq_map_of_isPullback_specMap_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
+public import Theorems.Thm_AlgebraicGeometry_surjective_app_and_ker_eq_map_of_isPullback_specMap_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_isPushout_app_of_affHom_pushforwardUnit_of_ker_eq_pow_smul_top
 
 set_option autoImplicit false
@@ -46,7 +51,7 @@ theorem solution
     intro i hi
     rw [← RingHom.mem_ker, ht_ker]
     apply Ideal.mem_map_of_mem
-    simpa [RingHom.mem_ker] using hi
+    simpa using hi
 
   have hr_surj : Function.Surjective (r n U) := by
     intro b
@@ -89,7 +94,7 @@ theorem solution
           b.hom (((pullback.fst f (sR n)).app U.1).hom (algebraMap R Γ(X, U.1) i)) :=
         congrArg (fun φ => φ.hom (algebraMap R Γ(X, U.1) i)) hab
       rw [h2, map_mul, h3, ht_zero i hi, map_zero, zero_mul]
-    | add y₁ y₂ _ _ h₁ h₂ => simp [map_add, h₁, h₂]
+    | add y₁ y₂ _ _ h₁ h₂ => simp [h₁, h₂]
 
   let qe : (A.obj (op U) ⧸ RingHom.ker (r n U)) ≃+* Γ(Y n, (g n ≫ pullback.fst f (sR n)) ⁻¹ᵁ U.1) :=
     RingHom.quotientKerEquivOfSurjective hr_surj

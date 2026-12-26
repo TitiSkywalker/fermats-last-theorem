@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Int_exists_pos_and_not_isSquare_sq_sub_mul_add_of_sq_lt_four_mul
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Int_exists_pos_and_not_isSquare_sq_sub_mul_add_of_sq_lt_four_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem Int.exists_pos_and_not_isSquare_sq_sub_mul_add_of_sq_lt_four_mul

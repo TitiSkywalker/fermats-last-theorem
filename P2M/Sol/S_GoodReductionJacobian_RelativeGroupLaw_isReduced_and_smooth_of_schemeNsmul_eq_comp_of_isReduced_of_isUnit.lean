@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
-import Theorems.Thm_Algebra_isReduced_tensorProduct_of_perfectField
-import Theorems.Thm_AlgebraicGeometry_GeometricallyReduced_of_isReduced_of_perfectField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
+public import Theorems.Thm_Algebra_isReduced_tensorProduct_of_perfectField
+public import Theorems.Thm_AlgebraicGeometry_GeometricallyReduced_of_isReduced_of_perfectField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_isReduced_and_smooth_of_schemeNsmul_eq_comp_of_isReduced_of_isUnit
 
 set_option autoImplicit false
@@ -390,7 +395,7 @@ theorem solution
     let α : Over.mk gΩ ≅ Over.mk gΩ :=
       (GrpObj.mulRight (A := Over.mk gΩ) z').symm ≪≫ GrpObj.mulRight (A := Over.mk gΩ) x'
     have hα : z' ≫ α.hom = x' := by
-      dsimp only [Iso.trans_hom, Iso.symm_hom, α]
+      dsimp only [Iso.trans_hom, α]
       rw [← Category.assoc, ← Iso.eq_comp_inv]
       simp [comp_lift_assoc]
     have hα' : α.hom.left.base (nΩ.base x) = x := by
@@ -405,7 +410,7 @@ theorem solution
     haveI : FormallyUnramified φx := MorphismProperty.comp_mem @FormallyUnramified nΩ α.hom.left ‹_› ‹_›
     have hfix : φx.base x = x := by
       show (nΩ ≫ α.hom.left).base x = x
-      simpa [Scheme.Hom.comp_base] using hα'
+      simpa using hα'
     exact H2AF2.isReduced_stalk_of_fixed gΩ φx hφx_over p.1 p.2 x hpx hfix hΩ (iZ ≫ α.hom.left)
       (by rw [← Category.assoc, hfacΩ])
 
@@ -432,6 +437,6 @@ theorem solution
       exact (i1.comp (algebraMap k (AlgebraicClosure k)).injective).comp i2
     rw [(RingHom.injective_iff_ker_eq_bot _).mp hinj]
     apply Scheme.IdealSheafData.ext_of_isAffine
-    simp [Scheme.IdealSheafData.ideal_bot]
+    simp
   haveI : IsReduced G := IsSchemeTheoreticallyDominant.isReduced (pullback.fst g γ)
   exact ⟨inferInstance, hsm⟩

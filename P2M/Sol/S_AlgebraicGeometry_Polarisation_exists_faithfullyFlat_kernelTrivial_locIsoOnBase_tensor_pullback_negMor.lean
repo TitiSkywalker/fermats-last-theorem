@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_AlgebraicGeometry_Polarisation_kernelTrivial_pullback_fst_of_kernelTrivial
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_kernelTrivial_pullback_fst_of_kernelTrivial
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_exists_faithfullyFlat_kernelTrivial_locIsoOnBase_tensor_pullback_negMor
 
 set_option autoImplicit false
@@ -69,7 +72,7 @@ theorem solution
     have h2 : e' * e' = e' := Subtype.ext h.symm
     have h3 : e' = 1 := by
       have := congrArg (· * e'⁻¹) h2
-      simpa [mul_assoc] using this
+      simpa using this
     exact congrArg Subtype.val h3
 
   have hinv : ∀ (T : Scheme.{0}) (t' : T ⟶ Spec (CommRingCat.of k)) (P : SchemeHomOver t' p₂),

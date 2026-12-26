@@ -1,27 +1,26 @@
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_FrobeniusEndoPic0
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_DrinfeldCurve_FunctionField
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_ModularCurve_JZeroTateModule
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import Theorems.Thm_AlgebraicCurve_IsFrobeniusEndo_finrankAlong_pow_eq
-import Theorems.Thm_AlgebraicCurve_Pic0_trace_pow_torsion_eq_of_pushforwardAlong
-import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_algEquiv_eq_ofAlgAut_symm_smul
-import Theorems.Thm_AlgebraicCurve_exists_monic_natCard_fixedPoints_restrictAlong_eq_of_constantFieldExtension
-import Theorems.Thm_AlgebraicCurve_isFrobeniusEndo_and_bijective_restrictAlong_of_apply_algebraMap_eq_pow_card
-import Theorems.Thm_AlgebraicCurve_isPrincipal_aeval_pushforwardAlong_torsion_of_natCard_fixedPoints_restrictAlong_eq
-import Theorems.Thm_AlgebraicCurve_norm_eq_sqrt_of_mem_roots_of_natCard_fixedPoints_restrictAlong_eq
-import Theorems.Thm_DrinfeldCurve_exists_isCurveOver_adjoin_range_eq_top_apply_hFunctionFieldAction_eq_pow
-import Theorems.Thm_DrinfeldCurve_genusFF_drinfeldFunctionField
-import Theorems.Thm_DrinfeldCurve_natCard_place_restrictAlong_eq_neg_one_smul
-import Theorems.Thm_DrinfeldCurve_trace_torsion_eq_sq_add_one_sub_natCard_restrictAlong_eq_smul
-import Theorems.Thm_TateModule_exists_basis_toMatrix_eq_map_toZMod_of_card_torsionBy
-import Theorems.Thm_TateModule_nonempty_basis_of_card_torsionBy
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_FrobeniusEndoPic0
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import Definitions.Def_EllipticCurve_TateModule
+public import Definitions.Def_ModularCurve_JZeroTateModule
+public import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
+public import Theorems.Thm_AlgebraicCurve_IsFrobeniusEndo_finrankAlong_pow_eq
+public import Theorems.Thm_AlgebraicCurve_Pic0_trace_pow_torsion_eq_of_pushforwardAlong
+public import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_algEquiv_eq_ofAlgAut_symm_smul
+public import Theorems.Thm_AlgebraicCurve_isPrincipal_aeval_pushforwardAlong_torsion_of_natCard_fixedPoints_restrictAlong_eq
+public import Theorems.Thm_DrinfeldCurve_exists_isCurveOver_adjoin_range_eq_top_apply_hFunctionFieldAction_eq_pow
+public import Theorems.Thm_DrinfeldCurve_genusFF_drinfeldFunctionField
+public import Theorems.Thm_DrinfeldCurve_natCard_place_restrictAlong_eq_neg_one_smul
+public import Theorems.Thm_DrinfeldCurve_trace_torsion_eq_sq_add_one_sub_natCard_restrictAlong_eq_smul
+public import Theorems.Thm_TateModule_exists_basis_toMatrix_eq_map_toZMod_of_card_torsionBy
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_cast_mul_trace_eq_natCard_restrictAlong_eq_smul_sub
 attribute [-instance] GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal
 attribute [-instance] PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub
@@ -336,7 +335,7 @@ theorem eq_neg_of_norm_eq_of_sum_eq {q : ℝ} (s : Multiset ℂ) (hnorm : ∀ z 
     rw [Multiset.sum_map_add, Multiset.map_const', Multiset.sum_replicate, nsmul_eq_mul]
     have hre : (s.map Complex.re).sum = (s.sum).re := by
       have := (AddMonoidHom.map_multiset_sum Complex.reLm.toAddMonoidHom s).symm
-      simpa using this
+      exact this
     rw [hre, hsum]
     simp
   intro z hz
@@ -885,7 +884,7 @@ theorem stepE2_isNilpotent
   have hall : ∀ z ∈ (P.map (Int.castRingHom ℂ)).roots, z = -((q : ℤ) : ℂ) := by
     intro z hz
     have := eq_neg_of_norm_eq_of_sum_eq (q := (q : ℝ)) _ (fun z hz => by rw [hnorm z hz, hsqrt]) hsum z hz
-    simpa using this
+    exact this
   have hPeq : P = (Polynomial.X + Polynomial.C (q : ℤ)) ^ (q * (q - 1)) :=
     eq_X_add_C_pow_of_roots hPmonic (hPdeg.trans hd) (q : ℤ) hall
 
@@ -1106,9 +1105,9 @@ private theorem _root_.TwoB.comm_hFunctionFieldAction (φ : drinfeldFunctionFiel
     refine RingHom.ext fun a => ?_
     have e := congrArg (fun f : CoordRing q k →ₐ[k] drinfeldFunctionField q k => f a) hA
     simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom, hιa] at e
-    simpa using e
+    exact e
   have e := RingHom.congr_fun hF z
-  simpa using e
+  exact e
 
 p2m_export "TwoB" "comm_hFunctionFieldAction"
 end CommFrob

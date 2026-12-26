@@ -1,5 +1,10 @@
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_fixedPoints_frobenius_levels
-import P2M.Util
+module
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_fixedPoints_frobenius_levels
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_existsUnique_tmul_one_eq_of_map_frobenius_eq
 
 set_option autoImplicit false
@@ -19,7 +24,7 @@ variable {R B T : Type} [CommRing R] [CommRing B] [Algebra R B] [CommRing T] [Al
 
 theorem map_id_autT_tmul (G : T ≃ₐ[R] T) (b : B) (t : T) :
     Algebra.TensorProduct.map (AlgHom.id R B) (G : T →ₐ[R] T) (b ⊗ₜ[R] t) = b ⊗ₜ[R] G t := by
-  simp [Algebra.TensorProduct.map_tmul]
+  simp
 
 theorem map_id_autT_mul (G H : T ≃ₐ[R] T) (v : B ⊗[R] T) :
     Algebra.TensorProduct.map (AlgHom.id R B) ((G * H : T ≃ₐ[R] T) : T →ₐ[R] T) v =
@@ -27,7 +32,7 @@ theorem map_id_autT_mul (G H : T ≃ₐ[R] T) (v : B ⊗[R] T) :
         (Algebra.TensorProduct.map (AlgHom.id R B) (H : T →ₐ[R] T) v) := by
   induction v using TensorProduct.induction_on with
   | zero => simp
-  | tmul b t => simp [AlgEquiv.mul_apply]
+  | tmul b t => simp
   | add x y hx hy => simp only [map_add, hx, hy]
 
 theorem map_id_autT_one (v : B ⊗[R] T) :
@@ -70,7 +75,7 @@ theorem level_descent (k : ℕ) (hk : 0 < k) (ζ : T) (σ : T ≃ₐ[R] T)
     refine IsUnit.prod_iff.mpr fun i _ => IsUnit.prod_iff.mpr fun j hj => ?_
     have hij : j ≠ i := (Finset.mem_Ioi.mp hj).ne'
     have hu := (hunit j i hij).map (Algebra.TensorProduct.includeRight : T →ₐ[R] B ⊗[R] T)
-    simpa [hv, Algebra.TensorProduct.includeRight_apply, TensorProduct.tmul_sub] using hu
+    simpa [hv, TensorProduct.tmul_sub] using hu
   have hVunit : IsUnit V := (Matrix.isUnit_iff_isUnit_det V).mpr hdet
   set cC : Fin k → B ⊗[R] T := fun i => (c i) ⊗ₜ[R] (1 : T) with hcC
   set e0 : Fin k → B ⊗[R] T := fun i => if i = (⟨0, hk⟩ : Fin k) then w else 0 with he0
@@ -92,14 +97,14 @@ theorem level_descent (k : ℕ) (hk : 0 < k) (ζ : T) (σ : T ≃ₐ[R] T)
     exact h2
   refine ⟨c ⟨0, hk⟩, ?_⟩
   have := congrFun hcc ⟨0, hk⟩
-  simp only [hcC, he0, if_true] at this
+  simp only [hcC, if_true] at this
   exact this.symm
 
 theorem eq_zero_of_tmul_one_eq_zero {ι : Type} (bT : Module.Basis ι R T) (i0 : ι) (hbT0 : bT i0 = 1)
     (b : B) (h : b ⊗ₜ[R] (1 : T) = 0) : b = 0 := by
   have := congrArg (fun x => (Algebra.TensorProduct.basis B bT).repr x i0) h
   rw [← hbT0] at this
-  simpa [Algebra.TensorProduct.basis_repr_tmul] using this
+  simpa using this
 
 end LevelDescent
 
@@ -136,7 +141,7 @@ theorem ι_incl (F : S ≃ₐ[R] S) {k K : ℕ} (h : k ∣ K) (w : B ⊗[R] Lev 
     ι B F K (incl B F h w) = ι B F k w := by
   induction w using TensorProduct.induction_on with
   | zero => simp
-  | tmul b x => simp [Algebra.TensorProduct.map_tmul, Subalgebra.coe_inclusion]
+  | tmul b x => simp [Algebra.TensorProduct.map_tmul]
   | add x y hx hy => simp only [map_add, hx, hy]
 
 theorem tmul_pow_smul_eq_zero {M : Type} [AddCommGroup M] [Module R M] (p : R) (N : ℕ)
@@ -210,7 +215,7 @@ theorem exists_incl_eq_zero (F : S ≃ₐ[R] S) (p : R) (N : ℕ) (hBN : algebra
     induction v using TensorProduct.induction_on with
     | zero => simp
     | tmul x y =>
-      simp only [Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq, LinearMap.lTensor_tmul]
+      simp only [Algebra.TensorProduct.map_tmul, AlgHom.coe_id, LinearMap.lTensor_tmul]
       congr 1
     | add x y hx hy => simp only [map_add, hx, hy]
 
@@ -236,7 +241,7 @@ theorem exists_incl_eq_zero (F : S ≃ₐ[R] S) (p : R) (N : ℕ) (hBN : algebra
       obtain ⟨⟨x, hxK⟩, hx0⟩ := y
       have hxP : x ∈ P := by
         have h1 := congrArg (fun t : M K => (t : S ⧸ P)) (LinearMap.mem_ker.mp hx0)
-        simp only [hg_coe, Submodule.mkQ_apply, Submodule.coe_zero] at h1
+        simp only [hg_coe, Submodule.coe_zero] at h1
         exact (Submodule.Quotient.mk_eq_zero P).mp h1
       obtain ⟨s, hs⟩ := LinearMap.mem_range.mp hxP
       rw [LinearMap.mulLeft_apply] at hs
@@ -325,7 +330,7 @@ theorem ι_map_σ (F : S ≃ₐ[R] S) {k : ℕ} (σ : Lev F k ≃ₐ[R] Lev F k)
       Algebra.TensorProduct.map (AlgHom.id R B) (F : S →ₐ[R] S) (ι B F k v) := by
   induction v using TensorProduct.induction_on with
   | zero => simp
-  | tmul b x => simp [Algebra.TensorProduct.map_tmul, hσ]
+  | tmul b x => simp [hσ]
   | add x y hx hy => simp only [map_add, hx, hy]
 
 omit [IsDomain S] in
@@ -338,7 +343,7 @@ theorem incl_map_σ (F : S ≃ₐ[R] S) {k K : ℕ} (h : k ∣ K)
   induction v using TensorProduct.induction_on with
   | zero => simp
   | tmul b x =>
-    simp only [Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq, AlgEquiv.coe_algHom]
+    simp only [Algebra.TensorProduct.map_tmul, id_eq, AlgEquiv.coe_algHom]
     congr 1
     apply Subtype.ext
     rw [Subalgebra.coe_inclusion, hσ, hσ', Subalgebra.coe_inclusion]

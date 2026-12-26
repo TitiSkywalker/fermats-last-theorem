@@ -1,8 +1,13 @@
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_div_window_of_doubleCoset_apply_borel_mul_maximalCompact_ne_zero
-import Theorems.Thm_AutomorphicForm_isUnit_and_mul_act_eq_add_and_prod_iterate_act_eq_norm_mul_of_mem_adelicBorel_of_diagonal
-import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_norm_act_apply_eq_norm_apply
-import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_div_window_of_doubleCoset_apply_borel_mul_maximalCompact_ne_zero
+public import Theorems.Thm_AutomorphicForm_isUnit_and_mul_act_eq_add_and_prod_iterate_act_eq_norm_mul_of_mem_adelicBorel_of_diagonal
+public import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_norm_act_apply_eq_norm_apply
+public import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_norm_div_mem_unitBox_of_lintegral_orbital_doubleCoset_ne_zero
 attribute [-simp] AutomorphicForm.adeleArchAlgHom_apply AutomorphicForm.tensorPlaceHom_tmul AutomorphicForm.tensorArchHom_tmul AutomorphicForm.adelePlaceAlgHom_apply
 
@@ -374,7 +379,7 @@ theorem solution
       φ (x⁻¹ * AutomorphicForm.globalPoints (𝓞 L) L t *
         AutomorphicForm.sigmaAdelicAct K L D σ (AutomorphicForm.centralScalar (𝓞 L) L z * x)) ≠ 0 := by
     by_contra hall
-    simp only [not_exists, ne_eq, not_not] at hall
+    simp only [not_exists, not_not] at hall
     apply hne
     simp_rw [hall]
     simp
@@ -403,7 +408,7 @@ theorem solution
     have h1 : |Real.log ‖((algebraMap K L x₀ : L) : (ws v).1.adicCompletion L)‖| ≤ n * M := by
       rw [hws']
       have := P2mKcSupportBox.abs_log_prod_le (Finset.range n) _ M hM (fun i _ => hw (ws' i))
-      simpa [Finset.card_range] using this
+      simpa using this
     have h2 := (P2mKcSupportBox.norm_adicCompletion_of_extension K L v (ws v) x₀).2
     have h3 : |Real.log ‖(x₀ : v.adicCompletion K)‖| ≤ n * M := h2.trans h1
     have h4 : algebraMap K (v.adicCompletion K) r = (algebraMap K (v.adicCompletion K) x₀)⁻¹ := by

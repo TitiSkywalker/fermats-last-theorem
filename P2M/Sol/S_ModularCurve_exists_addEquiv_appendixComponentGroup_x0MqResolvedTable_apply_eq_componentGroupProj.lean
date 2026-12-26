@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0MqResolvedTable
-import Definitions.Def_ModularCurve_ComponentGroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0MqResolvedTable
+public import Definitions.Def_ModularCurve_ComponentGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_addEquiv_appendixComponentGroup_x0MqResolvedTable_apply_eq_componentGroupProj
 
 open ModularCurve MazurRapoportAppendix Finset
@@ -120,7 +126,7 @@ theorem rowSum_inl_zero (he : ∀ s, 0 < e s) (b₀ b₁ : ℤ) (g : ι → ℕ 
     ∑ i, ofProfile e b₀ b₁ g i * (x0MqAdj e i (Sum.inl 0) : ℤ) =
       ∑ s : ι, (if 1 < e s then g s 1 else b₁) := by
   rw [sum_components]
-  simp only [ofProfile_inl_zero, ofProfile_inl_one, ofProfile_inr]
+  simp only [ofProfile_inl_one, ofProfile_inr]
   have h00 : (x0MqAdj e (Sum.inl 0) (Sum.inl 0) : ℤ) = 0 := by simp [x0MqAdj]
   have h10 : (x0MqAdj e (Sum.inl 1) (Sum.inl 0) : ℤ) = ((univ.filter fun x => e x = 1).card : ℤ) := by
     simp [x0MqAdj]
@@ -189,7 +195,7 @@ theorem degree_inl_zero (he : ∀ s, 0 < e s) :
   rw [ofProfile_one] at this
   simp only [one_mul] at this
   rw [this]
-  simp [Finset.sum_const]
+  simp
 
 theorem alpha_ofProfile_inr (b₀ b₁ : ℤ) (g : ι → ℕ → ℤ) (s : ι) (k : Fin (e s - 1)) :
     intersectionAlpha (x0MqResolvedTable e) (ofProfile e b₀ b₁ g) (Sum.inr ⟨s, k⟩) =
@@ -203,7 +209,7 @@ theorem alpha_ofProfile_inl_zero (he : ∀ s, 0 < e s) (b₀ b₁ : ℤ) (g : ι
       ∑ s : ι, ((if 1 < e s then g s 1 else b₁) - b₀) := by
   rw [alpha_apply, rowSum_inl_zero e he, degree_inl_zero e he, ofProfile_inl_zero,
     Finset.sum_sub_distrib]
-  simp [Finset.sum_const, mul_comm]
+  simp [mul_comm]
 
 theorem sum_alpha (c : X0MqComponents e → ℤ) :
     ∑ j, intersectionAlpha (x0MqResolvedTable e) c j = 0 := by
@@ -231,7 +237,7 @@ def dotDual (c : ι → ℤ) : Module.Dual ℤ (characterLattice ι) :=
 omit [DecidableEq ι] in
 theorem dotDual_apply (c : ι → ℤ) (D : characterLattice ι) :
     dotDual c D = ∑ s, c s * (D : ι → ℤ) s := by
-  simp [dotDual, LinearMap.sum_apply]
+  simp [dotDual]
 
 theorem pathDual_apply (a : X0MqComponents e → ℤ) (D : characterLattice ι) :
     pathDual e s₀ a D = ∑ s, coeff e s₀ a s * (D : ι → ℤ) s := by
@@ -282,8 +288,7 @@ theorem exists_dotDual_eq (φ : Module.Dual ℤ (characterLattice ι)) :
     funext t
     rw [Submodule.coe_sum]
     simp only [Finset.sum_apply, Submodule.coe_smul, Pi.smul_apply, bvec_apply, smul_eq_mul,
-      mul_sub, mul_ite, mul_one, mul_zero, Finset.sum_sub_distrib, Finset.sum_ite_eq',
-      Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      mul_sub, mul_ite, mul_one, mul_zero, Finset.sum_sub_distrib, Finset.sum_ite_eq, Finset.mem_univ, if_true]
     split_ifs with ht
     · rw [hD, sub_zero]
     · simp
@@ -297,7 +302,7 @@ def hgt (D : ι → ℤ) : X0MqComponents e → ℤ :=
 theorem pathDual_apply_eq_sum_hgt (a : X0MqComponents e → ℤ) (D : characterLattice ι) :
     pathDual e s₀ a D = ∑ j, a j * hgt e s₀ (D : ι → ℤ) j := by
   rw [pathDual_apply, sum_components]
-  simp only [hgt, ofProfile_inl_zero, ofProfile_inl_one, ofProfile_inr, mul_zero, zero_add]
+  simp only [hgt, ofProfile_inl_zero, ofProfile_inl_one, ofProfile_inr, zero_add]
   have hc : ∀ s, coeff e s₀ a s * (D : ι → ℤ) s =
       (∑ k : Fin (e s - 1), a (Sum.inr ⟨s, k⟩) * (((k.val + 1 : ℕ) : ℤ) * (D : ι → ℤ) s)) +
         if s = s₀ then a (Sum.inl 1) * ((e s₀ : ℤ) * (D : ι → ℤ) s₀) else 0 := by
@@ -463,7 +468,7 @@ omit [Fintype ι] [DecidableEq ι] in
 theorem apos_succ (a : X0MqComponents e → ℤ) (s : ι) (k : Fin (e s - 1)) :
     apos e a s (k.val + 1) = a (Sum.inr ⟨s, k⟩) := by
   have hk := k.2
-  rw [apos, dif_pos ⟨Nat.succ_pos _, by simpa using hk⟩]
+  rw [apos, dif_pos ⟨Nat.succ_pos _, hk⟩]
   congr
 
 omit [DecidableEq ι] in
@@ -763,7 +768,7 @@ theorem branchDiff_mem :
     (Pi.single (Sum.inl 1) 1 - Pi.single (Sum.inl 0) 1 : X0MqComponents e → ℤ) ∈
       degreeZeroSublattice tab := by
   rw [mem_degreeZeroSublattice]
-  simp [x0MqResolvedTable, Finset.sum_sub_distrib]
+  simp [x0MqResolvedTable]
 
 theorem pathDual_branchDiff :
     pathDual e s₀ (Pi.single (Sum.inl 1) 1 - Pi.single (Sum.inl 0) 1 : X0MqComponents e → ℤ) =

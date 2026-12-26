@@ -1,6 +1,12 @@
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Definitions.Def_FreyPackage_ModMCarrier_OldSublattice
-import P2M.Util
+module
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Definitions.Def_FreyPackage_ModMCarrier_OldSublattice
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyPackage_ModMCarrier_rescaleLin_eq_levelInclusionLin
 
 set_option autoImplicit false

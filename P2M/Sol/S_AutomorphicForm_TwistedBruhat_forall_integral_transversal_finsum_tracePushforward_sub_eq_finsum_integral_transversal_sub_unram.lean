@@ -1,33 +1,31 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Definitions.Def_AutomorphicForm_AdelicTracePushforward
-import Theorems.Thm_AutomorphicForm_TwistedBruhat_exists_isCompact_forall_unipotentTwist_traceFibre_bound_and_eq_zero_unram
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import Theorems.Thm_AutomorphicForm_TwistedBruhat_exists_isCompact_forall_unipotentTwist_traceFibre_bound_and_eq_zero_unram
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_TwistedBruhat_forall_integral_transversal_finsum_tracePushforward_sub_eq_finsum_integral_transversal_sub_unram
 attribute [-instance] instCountableHeightOneSpectrumRingOfIntegers_definitions instCountableHeightOneSpectrumRingOfIntegersRat_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] AutomorphicForm.adeleArchAlgHom_apply AutomorphicForm.tensorPlaceHom_tmul AutomorphicForm.tensorArchHom_tmul AutomorphicForm.adelePlaceAlgHom_apply ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -101,7 +99,7 @@ theorem levels (τ : Measure α) (κ : Measure β) (ν : Measure γ) [SFinite τ
   have hb3 : ∀ t, ‖∫ k, ∫ z, ξ z * R t k z ∂ν ∂κ‖ ≤ Mξ * B * ν.real Cz * κ.real Set.univ := by
     intro t
     have := norm_integral_le_of_norm_le_const (μ := κ) (C := Mξ * B * ν.real Cz) (ae_of_all _ fun k => hb2 t k)
-    simpa [mul_comm] using this
+    simpa using this
   have hI3 : Integrable (fun t => ∫ k, ∫ z, ξ z * R t k z ∂ν ∂κ) τ := by
     refine integrable_of_bound_of_ae_support τ _ hm3.aestronglyMeasurable Ct hCt hτ _ hb3 ?_
     filter_upwards [hRt] with t ht hnt
@@ -156,7 +154,7 @@ theorem fubini4 (τ : Measure α) (κ : Measure β) (ν : Measure γ) (μ : Meas
     filter_upwards [hL1.prod_right_ae] with t ht
     rw [integral_prod _ ht]
     refine integral_congr_ae (ae_of_all _ fun k => integral_congr_ae (ae_of_all _ fun z => ?_))
-    simp only [hQ]
+    simp only
     exact (integral_const_mul _ _).symm
   have hR1 : Integrable (fun p : δ × (α × β × γ) => Q (p.2, p.1)) (μ.prod (τ.prod (κ.prod ν))) :=
     hQint.swap
@@ -671,7 +669,7 @@ theorem solution
           (if θ < NumberField.TateGlobal.ideleNorm K y then ((NumberField.TateGlobal.ideleNorm K y : ℝ) : ℂ) *
             ∫ u, (∫ t, ∫ k, (∫ ζ, ξ ζ * P0 t k ζ u ∂νZL) ∂(maximalCompactHaar L) ∂(τ j)) ∂μK else 0) := by
       rw [hL, hEQ']
-      simp only [hR1, hR2]
-    simpa only [hP0_tp, hξ] using hEQ0
+      simp only [hR2]
+    simpa only [hP0_tp] using hEQ0
 
 end Inst

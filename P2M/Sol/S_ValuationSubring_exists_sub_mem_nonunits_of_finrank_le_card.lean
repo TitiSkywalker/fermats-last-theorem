@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_sub_mem_nonunits_of_finrank_le_card
 
 set_option autoImplicit false
@@ -165,7 +170,7 @@ theorem eq_of_le [Algebra.IsAlgebraic F F'] (hV : V.comap (algebraMap F F') = O)
     · rw [Polynomial.notMem_support_iff.mp hk, map_zero, mul_zero]
       exact zero_le'
   have hck0 : O.valuation (c k0) = 1 := by
-    simp only [hc, map_mul, map_inv₀]
+    simp only [hc, map_inv₀]
     exact inv_mul_cancel₀ hv0
   have hex : ∃ k, O.valuation (c k) = 1 := ⟨k0, hck0⟩
   set j := Nat.find hex with hjdef

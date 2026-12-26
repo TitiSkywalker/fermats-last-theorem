@@ -1,16 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_ProlongationTupleSmoothPoint
-import Definitions.Def_MDivRepresents
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_forall_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_mem_toValuationSubring_of_isIntegral_adjoin
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
-import Theorems.Thm_ModularCurve_PlaceSpecialization_isStrictSnd_and_reduceSnd_eq_of_ord_sub_pos
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_ModularCurve_ProlongationTupleSmoothPoint
+public import Definitions.Def_MDivRepresents
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
+public import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_forall_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_Place_mem_toValuationSubring_of_isIntegral_adjoin
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_isStrictSnd_and_reduceSnd_eq_of_ord_sub_pos
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_exists_red_eval_ne_zero_and_isIntegral_mul_evalBar_of_forall_isStrictSnd
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar
@@ -112,7 +114,7 @@ theorem sub_algebraMap_ne_zero_of_coeff {x : (modularFunctionFieldBar (N * q))} 
     (a : Qb) : x - algebraMap Qb (modularFunctionFieldBar (N * q)) a ≠ 0 := by
   intro h
   have h' := congrArg (fun y : (modularFunctionFieldBar (N * q)) => (y : LaurentSeries Qb).coeff m) h
-  simp only [ZeroMemClass.coe_zero, HahnSeries.coeff_zero] at h'
+  simp only [ZeroMemClass.coe_zero] at h'
   rw [show ((x - algebraMap Qb (modularFunctionFieldBar (N * q)) a : (modularFunctionFieldBar (N * q))) : LaurentSeries Qb) = (x : LaurentSeries Qb) - algebraMap Qb (LaurentSeries Qb) a
       from rfl, HahnSeries.coeff_sub', Pi.sub_apply, hx, algebraMap_laurentSeries_eq_single, HahnSeries.coeff_single_of_ne hm,
     sub_zero] at h'
@@ -170,7 +172,7 @@ theorem isIntegral_adjoin_jFun_of_evalModularPair {M : ℕ} [NeZero M] (dataM : 
   rw [Polynomial.eval₂_map]
   have hcomp : (algebraMap R (modularFunctionFieldBar (N * q))).comp g = Polynomial.eval₂RingHom (Int.castRingHom (modularFunctionFieldBar (N * q))) (ProlongationTuple.jFun N q) := by
     refine Polynomial.ringHom_ext (fun a => ?_) ?_
-    · simp [g]
+    · simp
     · simp [g, jR]
   rw [hcomp]
   exact hy
@@ -442,7 +444,7 @@ theorem solution
         (f * PlaceSpecialization.evalBar N q (fun o => Option.elim o z ![y₁, y₂]) H) := by
   have hw0 := hw 0
   have hw1 := hw 1
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at hw0 hw1
+  simp only [Matrix.cons_val_one, Matrix.head_cons] at hw0 hw1
   unfold IsSndTriple at htr
   rcases htr with ⟨hz, hy₁, hy₂, -⟩ | ⟨hz, hy₁, hy₂, -⟩
   · subst hz hy₁ hy₂

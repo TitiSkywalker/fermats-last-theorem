@@ -1,24 +1,23 @@
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.LinearAlgebra.InvariantBasisNumber
-import Mathlib.LinearAlgebra.Dual.Defs
-import Mathlib.LinearAlgebra.Dual.Basis
-import Mathlib.RingTheory.OrzechProperty
-import Mathlib.RingTheory.FiniteType
-import Mathlib.RingTheory.Coalgebra.Convolution
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Dimension.Free
-import Theorems.Thm_FinFlatHopf_exists_left_integral_frobenius
-import P2M.Util
+module
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.LinearAlgebra.FreeModule.Basic
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+public import Mathlib.LinearAlgebra.Dual.Basis
+public import Mathlib.RingTheory.FiniteType
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Theorems.Thm_FinFlatHopf_exists_left_integral_frobenius
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FinFlatHopf_not_isLocalRing_dual_of_isLocalRing
 
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -95,7 +94,7 @@ theorem phi_bijective [Module.Free B H] [Module.Finite B H]
     OrzechProperty.injective_of_surjective_endomorphism (e.toLinearMap ∘ₗ Φ)
       (e.surjective.comp hsurj)
   have hinj : Function.Injective Φ := fun x y hxy =>
-    hcomp (by simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hxy])
+    hcomp (by simp only [LinearMap.comp_apply, hxy])
   refine ⟨fun x y hxy => hinj ?_, fun f => ?_⟩
   · rw [hΦ, hΦ]
     exact toConv_injective hxy
@@ -108,7 +107,7 @@ theorem eval_mul_integral
     (hΛ : toConv (l.ofConv ∘ₗ LinearMap.mulRight B Λ) = (1 : WithConv (H →ₗ[B] B))) (x : H) :
     l.ofConv (x * Λ) = counit (R := B) x := by
   have h := congrArg (fun g : WithConv (H →ₗ[B] B) => g x) hΛ
-  simpa [LinearMap.convOne_apply] using h
+  simpa using h
 
 theorem integral_pair_eval
     (hΛ : toConv (l.ofConv ∘ₗ LinearMap.mulRight B Λ) = (1 : WithConv (H →ₗ[B] B))) :

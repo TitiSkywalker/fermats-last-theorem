@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_continuous_and_isGaugeMajorised3_of_eq_mul_prod
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_continuous_and_isGaugeMajorised3_of_eq_mul_prod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

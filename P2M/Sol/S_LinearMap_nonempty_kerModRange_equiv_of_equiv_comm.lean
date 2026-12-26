@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_nonempty_kerModRange_equiv_of_equiv_comm
 
 set_option autoImplicit false
@@ -42,8 +48,7 @@ theorem kerModRange_map_comap (i : ℕ) :
         (kerEquivOfComm d d' e he (i + 1) : LinearMap.ker (d (i + 1)) →ₗ[R] LinearMap.ker (d' (i + 1)))
       = (LinearMap.range (d' i)).comap (LinearMap.ker (d' (i + 1))).subtype := by
   ext y
-  simp only [Submodule.mem_map, Submodule.mem_comap, Submodule.subtype_apply, LinearMap.mem_range,
-    LinearEquiv.coe_coe]
+  simp only [Submodule.mem_map, Submodule.mem_comap, Submodule.subtype_apply, LinearEquiv.coe_coe]
   constructor
   · rintro ⟨x, ⟨w, hw⟩, rfl⟩
     refine ⟨e i w, ?_⟩

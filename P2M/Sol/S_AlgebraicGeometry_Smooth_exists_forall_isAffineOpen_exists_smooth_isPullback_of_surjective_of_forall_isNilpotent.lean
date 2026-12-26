@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_exists_isPushout_of_surjective_of_forall_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_exists_isPushout_of_surjective_of_forall_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Smooth_exists_forall_isAffineOpen_exists_smooth_isPullback_of_surjective_of_forall_isNilpotent
 
 set_option autoImplicit false

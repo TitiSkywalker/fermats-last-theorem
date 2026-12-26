@@ -1,26 +1,27 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_KernelIdeal
-import Theorems.Thm_Polynomial_isCoprime_and_wronskian_ne_zero_comp_of_wronskian_ne_zero
-import Theorems.Thm_WeierstrassCurve_exists_xCoord_rep_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_natDegree_lt_of_xCoord_rep
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_Psi2Sq_mul_wronskian_sq
-import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
-import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_comp_eq_of_ker_le_of_xCoord_expand
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_sub_smul_id_eq_char_smul_of_dvd_of_sq_dvd
-import Theorems.Thm_WeierstrassCurve_exists_ne_zero_and_char_nsmul_eq_zero_of_comp_self_add_smul_eq_smul_of_dvd_of_not_dvd
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_eq_smul_of_forall_smul_eq_zero
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Definitions.Def_WeierstrassCurve_RatPointHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_KernelIdeal
+public import Theorems.Thm_Polynomial_isCoprime_and_wronskian_ne_zero_comp_of_wronskian_ne_zero
+public import Theorems.Thm_WeierstrassCurve_exists_xCoord_rep_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_natDegree_lt_of_xCoord_rep
+public import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_Psi2Sq_mul_wronskian_sq
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_comp_eq_of_ker_le_of_xCoord_expand
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_sub_smul_id_eq_char_smul_of_dvd_of_sq_dvd
+public import Theorems.Thm_WeierstrassCurve_exists_ne_zero_and_char_nsmul_eq_zero_of_comp_self_add_smul_eq_smul_of_dvd_of_not_dvd
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_eq_smul_of_forall_smul_eq_zero
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
+public import Definitions.Def_WeierstrassCurve_RatPointHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_image_kernelIdealSet_ratPointHom_frobenius_eq_setOf_padicValRat_nrd
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two AddMonoid.End.DualEndData.symm_trace AddMonoid.End.dualEndData_intCast_norm AddMonoid.End.DualEndData.ofCharPoly_norm AddMonoid.End.DualEndData.mk.sizeOf_spec AddMonoid.End.DualEndData.mk.injEq AddMonoid.End.DualEndData.ofCharPoly_dual AddMonoid.End.dualEndData_intCast_dual
@@ -745,10 +746,10 @@ theorem quat_nrd_pos_of_ne_zero (ha : a < 0) (hb : b < 0) {x : ℍ[ℚ, a, b]} (
   have h4 : 0 ≤ a * b * x₃ ^ 2 := mul_nonneg (le_of_lt (mul_pos_of_neg_of_neg ha hb)) (sq_nonneg _)
   by_contra hle
   push Not at hle
-  have e0 : x₀ ^ 2 = 0 := by nlinarith
-  have e1 : -a * x₁ ^ 2 = 0 := by nlinarith
-  have e2 : -b * x₂ ^ 2 = 0 := by nlinarith
-  have e3 : a * b * x₃ ^ 2 = 0 := by nlinarith
+  have e0 : x₀ ^ 2 = 0 := by linarith
+  have e1 : -a * x₁ ^ 2 = 0 := by linarith
+  have e2 : -b * x₂ ^ 2 = 0 := by linarith
+  have e3 : a * b * x₃ ^ 2 = 0 := by linarith
   have hx₀ : x₀ = 0 := by simpa using e0
   have hx₁ : x₁ = 0 := by
     rcases mul_eq_zero.mp e1 with h | h
@@ -760,7 +761,7 @@ theorem quat_nrd_pos_of_ne_zero (ha : a < 0) (hb : b < 0) {x : ℍ[ℚ, a, b]} (
     · simpa using h
   have hx₃ : x₃ = 0 := by
     rcases mul_eq_zero.mp e3 with h | h
-    · nlinarith [mul_pos_of_neg_of_neg ha hb]
+    · linarith [mul_pos_of_neg_of_neg ha hb]
     · simpa using h
   apply hx
   ext <;> assumption
@@ -984,7 +985,7 @@ theorem exists_mulP_eq_comp_frobPt :
     intro h0
     apply hP
     have := DFunLike.congr_fun h0 P
-    simpa using this
+    exact this
   have H' : HasHeight p ((p : ℤ) • AddMonoidHom.id X₀.toAffine.Point) π₀ := by
     have e : (⇑((p : ℤ) • AddMonoidHom.id X₀.toAffine.Point) : X₀.toAffine.Point → X₀.toAffine.Point) =
         fun P => (p : ℤ) • P := by
@@ -1141,7 +1142,7 @@ theorem main {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ]
   have hb : b < 0 := hdef.neg_right
   have hO : IsOrder Λ := hΛ.isOrder
   ext h
-  simp only [Set.mem_image, Set.mem_setOf_eq]
+  simp only [Set.mem_setOf_eq]
   constructor
   · rintro ⟨r, ⟨ρ, hρ, hrρ⟩, rfl⟩
     have hmem : θ r ∈ Λ := by

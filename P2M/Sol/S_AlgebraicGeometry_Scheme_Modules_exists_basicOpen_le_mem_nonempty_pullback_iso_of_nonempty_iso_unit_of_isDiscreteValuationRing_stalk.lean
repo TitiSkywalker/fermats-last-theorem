@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_isUnit_mul_pow_eq_mul_pow_of_isDiscreteValuationRing_stalk
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_hom_app_eq_of_iSup_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_isUnit_mul_pow_eq_mul_pow_of_isDiscreteValuationRing_stalk
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_hom_app_eq_of_iSup_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_basicOpen_le_mem_nonempty_pullback_iso_of_nonempty_iso_unit_of_isDiscreteValuationRing_stalk
 
 set_option autoImplicit false
@@ -155,11 +160,11 @@ theorem exists_linearEquiv_forall_app_eq_of_restrict_iso
     rw [Scheme.Modules.map_smul, cast_app_smul, Scheme.Modules.map_smul, sheaf_map_op_map_op, sheaf_map_op_self]
   have gleft : ∀ O hO (x : Γ(M, O)), ginv O hO (gfun O hO x) = x := by
     intro O hO x
-    simp only [gfun, ginv]
+    simp only [ginv]
     rw [map_op_map_op N, map_op_self N, castR_castM, hinvhom, castM_castR, map_op_map_op M, map_op_self M]
   have gright : ∀ O hO (y : Γ(N, O)), gfun O hO (ginv O hO y) = y := by
     intro O hO y
-    simp only [gfun, ginv]
+    simp only [gfun]
     rw [map_op_map_op M, map_op_self M, castR_castM, hhominv, castM_castR, map_op_map_op N, map_op_self N]
   let f : ∀ O : X.Opens, O ≤ U → (Γ(M, O) ≃ₗ[Γ(X, O)] Γ(N, O)) := fun O hO =>
     { toFun := gfun O hO
@@ -308,7 +313,7 @@ theorem solution
   have huO_res : ∀ (O O' : X.Opens) (hO : O ≤ W ⊓ U) (hh : O' ≤ O),
       X.presheaf.map (homOfLE hh).op (uO O hO) = uO O' (hh.trans hO) := by
     intro O O' hO hh
-    simp only [uO]
+    simp only
     rw [hfe', hfφ, hfe_symm, map_one]
   have huO_unit : ∀ (O : X.Opens) (hO : O ≤ W ⊓ U), IsUnit (uO O hO) := by
     intro O hO

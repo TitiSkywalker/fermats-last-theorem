@@ -1,38 +1,43 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import Definitions.Def_GroupCohomology_CochainCup
-import Definitions.Def_GroupCohomology_IsGradedCupProduct
-import Definitions.Def_GroupCohomology_IsTateCupProduct
-import Definitions.Def_GroupCohomology_TateDimensionShift
-import Definitions.Def_GroupCohomology_TateDimensionShiftMaps
-import Theorems.Thm_groupCohomology_exists_isGradedCupProduct
-import Theorems.Thm_Rep_bijective_tateDelta_of_isZero
-import Theorems.Thm_Rep_bijective_tateDelta_dimShiftDown
-import Theorems.Thm_Rep_dimShiftDown_shortExact
-import Theorems.Thm_Rep_shortExact_dimShiftDown_map_tensorRight
-import Theorems.Thm_Rep_shortExact_dimShiftDown_map_tensorLeft
-import Theorems.Thm_Rep_isZero_tateCohomology_indBot_tensor
-import Theorems.Thm_Rep_isZero_tateCohomology_tensor_indBot
-import Theorems.Thm_Rep_tateDelta_comp_tateDelta_eq_neg
-import Theorems.Thm_groupCohomology_IsGradedCupProduct_delta_cup
-import Theorems.Thm_groupCohomology_IsGradedCupProduct_cup_delta
-import Theorems.Thm_Rep_tateDelta_naturality
-import Theorems.Thm_groupCohomology_IsGradedCupProduct_map_cup
-import Theorems.Thm_Rep_tateDelta_comp_tateDelta_eq_neg_of_hom
-import Theorems.Thm_Rep_indBotSC_shortExact
-import Theorems.Thm_Rep_dimShiftDownSC_shortExact
-import Theorems.Thm_Rep_shortExact_indBotSC_map_tensorRight
-import Theorems.Thm_Rep_shortExact_indBotSC_map_tensorLeft
-import Theorems.Thm_Rep_shortExact_dimShiftDownSC_map_tensorRight
-import Theorems.Thm_Rep_shortExact_dimShiftDownSC_map_tensorLeft
-import Theorems.Thm_Rep_shortExact_map_tensorRight_indBot
-import Theorems.Thm_Rep_shortExact_map_tensorLeft_indBot
-import Theorems.Thm_Rep_shortExact_map_tensorRight_dimShiftDownObj
-import Theorems.Thm_Rep_shortExact_map_tensorLeft_dimShiftDownObj
-import Theorems.Thm_groupCohomology_IsGradedCupProduct_unique
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import Definitions.Def_GroupCohomology_CochainCup
+public import Definitions.Def_GroupCohomology_IsGradedCupProduct
+public import Definitions.Def_GroupCohomology_IsTateCupProduct
+public import Definitions.Def_GroupCohomology_TateDimensionShift
+public import Definitions.Def_GroupCohomology_TateDimensionShiftMaps
+public import Theorems.Thm_groupCohomology_exists_isGradedCupProduct
+public import Theorems.Thm_Rep_bijective_tateDelta_of_isZero
+public import Theorems.Thm_Rep_bijective_tateDelta_dimShiftDown
+public import Theorems.Thm_Rep_dimShiftDown_shortExact
+public import Theorems.Thm_Rep_shortExact_dimShiftDown_map_tensorRight
+public import Theorems.Thm_Rep_shortExact_dimShiftDown_map_tensorLeft
+public import Theorems.Thm_Rep_isZero_tateCohomology_indBot_tensor
+public import Theorems.Thm_Rep_isZero_tateCohomology_tensor_indBot
+public import Theorems.Thm_Rep_tateDelta_comp_tateDelta_eq_neg
+public import Theorems.Thm_groupCohomology_IsGradedCupProduct_delta_cup
+public import Theorems.Thm_groupCohomology_IsGradedCupProduct_cup_delta
+public import Theorems.Thm_Rep_tateDelta_naturality
+public import Theorems.Thm_groupCohomology_IsGradedCupProduct_map_cup
+public import Theorems.Thm_Rep_tateDelta_comp_tateDelta_eq_neg_of_hom
+public import Theorems.Thm_Rep_indBotSC_shortExact
+public import Theorems.Thm_Rep_dimShiftDownSC_shortExact
+public import Theorems.Thm_Rep_shortExact_indBotSC_map_tensorRight
+public import Theorems.Thm_Rep_shortExact_indBotSC_map_tensorLeft
+public import Theorems.Thm_Rep_shortExact_dimShiftDownSC_map_tensorRight
+public import Theorems.Thm_Rep_shortExact_dimShiftDownSC_map_tensorLeft
+public import Theorems.Thm_Rep_shortExact_map_tensorRight_indBot
+public import Theorems.Thm_Rep_shortExact_map_tensorLeft_indBot
+public import Theorems.Thm_Rep_shortExact_map_tensorRight_dimShiftDownObj
+public import Theorems.Thm_Rep_shortExact_map_tensorLeft_dimShiftDownObj
+public import Theorems.Thm_groupCohomology_IsGradedCupProduct_unique
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_exists_isTateCupProduct
 
 set_option autoImplicit false
@@ -299,7 +304,7 @@ theorem gate_inst (A B : Rep.{u} k G) (r : ℤ) (z : (A ⊗ B).tateCohomology r)
     (Rep.shortExact_dimShiftDown_map_tensorLeft A.indBot B)
     (Rep.shortExact_dimShiftDown_map_tensorLeft A B) r
   have := congrArg (fun φ => φ.hom z) g
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_neg, LinearMap.neg_apply] at this
+  simp only [ModuleCat.hom_comp, LinearMap.comp_apply, LinearMap.neg_apply] at this
   exact this
 
 theorem Φ_tcup_of_nonpos (A : Rep.{u} k G) (p : ℤ) (hp : p ≤ 0) :
@@ -549,7 +554,7 @@ theorem σ_natural {A A' : Rep.{u} k G} (φ : A ⟶ A') (p : ℤ) (x : A.tateCoh
     σ A' p ((Rep.tateMap φ p).hom x) = (Rep.tateMap (Rep.dimShiftDownObjMap φ) (p + 1)).hom (σ A p x) := by
   have := congrArg (fun f => f.hom x)
     (Rep.tateDelta_naturality (Rep.dimShiftDown_shortExact A) (Rep.dimShiftDown_shortExact A') (Rep.dimShiftDownMap φ) p)
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at this
+  simp only [ModuleCat.hom_comp] at this
   exact this.symm
 
 theorem Φ_natural {A A' B B' : Rep.{u} k G} (φ : A ⟶ A') (ψ : B ⟶ B') (r : ℤ) (z : (A ⊗ B).tateCohomology r) :
@@ -558,7 +563,7 @@ theorem Φ_natural {A A' B B' : Rep.{u} k G} (φ : A ⟶ A') (ψ : B ⟶ B') (r 
   have := congrArg (fun f => f.hom z)
     (Rep.tateDelta_naturality (Rep.shortExact_dimShiftDown_map_tensorRight A B)
       (Rep.shortExact_dimShiftDown_map_tensorRight A' B') (τΦ φ ψ) r)
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at this
+  simp only [ModuleCat.hom_comp] at this
   exact this.symm
 
 theorem Ψ_natural {A A' B B' : Rep.{u} k G} (φ : A ⟶ A') (ψ : B ⟶ B') (r : ℤ) (z : (A ⊗ B).tateCohomology r) :
@@ -567,7 +572,7 @@ theorem Ψ_natural {A A' B B' : Rep.{u} k G} (φ : A ⟶ A') (ψ : B ⟶ B') (r 
   have := congrArg (fun f => f.hom z)
     (Rep.tateDelta_naturality (Rep.shortExact_dimShiftDown_map_tensorLeft A B)
       (Rep.shortExact_dimShiftDown_map_tensorLeft A' B') (τΨ φ ψ) r)
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at this
+  simp only [ModuleCat.hom_comp] at this
   exact this.symm
 
 theorem map_tcup_pos_pos {A A' B B' : Rep.{u} k G} (φ : A ⟶ A') (ψ : B ⟶ B') (m n : ℕ) (h)
@@ -634,7 +639,7 @@ theorem nine_inst {X : ShortComplex (Rep.{u} k G)} (hX : X.ShortExact) (p : ℤ)
     (Rep.dimShiftDownSCι X) (Rep.indBotSCπ X) X.X₁.dimShiftDown.zero X.X₂.dimShiftDown.zero X.X₃.dimShiftDown.zero
     (Rep.dimShiftDown_shortExact X.X₁) (Rep.dimShiftDown_shortExact X.X₂) (Rep.dimShiftDown_shortExact X.X₃) p
   have := congrArg (fun φ => φ.hom x) g
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_neg, LinearMap.neg_apply] at this
+  simp only [ModuleCat.hom_comp, ModuleCat.hom_neg, LinearMap.neg_apply] at this
   exact this
 
 theorem nine_inst_tensor {X : ShortComplex (Rep.{u} k G)} (B : Rep.{u} k G)
@@ -651,7 +656,7 @@ theorem nine_inst_tensor {X : ShortComplex (Rep.{u} k G)} (B : Rep.{u} k G)
     (Rep.shortExact_dimShiftDown_map_tensorRight X.X₁ B) (Rep.shortExact_dimShiftDown_map_tensorRight X.X₂ B)
     (Rep.shortExact_dimShiftDown_map_tensorRight X.X₃ B) r
   have := congrArg (fun φ => φ.hom z) g
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_neg, LinearMap.neg_apply] at this
+  simp only [ModuleCat.hom_comp, ModuleCat.hom_neg, LinearMap.neg_apply] at this
   exact this
 
 theorem delta_tcup_pos_pos {X : ShortComplex (Rep.{u} k G)} (hX : X.ShortExact) (B : Rep.{u} k G)
@@ -729,7 +734,7 @@ theorem delta_tcup :
       (Rep.shortExact_dimShiftDown_map_tensorLeft X.X₁ B) (Rep.shortExact_dimShiftDown_map_tensorLeft X.X₂ B)
       (Rep.shortExact_dimShiftDown_map_tensorLeft X.X₃ B) r
     have gz := fun z => congrArg (fun φ => φ.hom z) g
-    simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_neg, LinearMap.neg_apply] at gz
+    simp only [ModuleCat.hom_comp, ModuleCat.hom_neg, LinearMap.neg_apply] at gz
 
     have l1 : tcup X.X₃ B p q r h x y
         = ((p.negOnePow : ℤ) : k) • (Ψ X.X₃ B r).symm (tcup X.X₃ B.dimShiftDownObj p (q + 1) (r + 1) (by omega) x (σ B q y)) := by
@@ -770,7 +775,7 @@ theorem nine_inst_tensorL {X : ShortComplex (Rep.{u} k G)} (A : Rep.{u} k G)
     (Rep.shortExact_dimShiftDown_map_tensorLeft A X.X₁) (Rep.shortExact_dimShiftDown_map_tensorLeft A X.X₂)
     (Rep.shortExact_dimShiftDown_map_tensorLeft A X.X₃) r
   have := congrArg (fun φ => φ.hom z) g
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_neg, LinearMap.neg_apply] at this
+  simp only [ModuleCat.hom_comp, ModuleCat.hom_neg, LinearMap.neg_apply] at this
   exact this
 
 theorem tcup_delta_pos_pos (A : Rep.{u} k G) {X : ShortComplex (Rep.{u} k G)} (hX : X.ShortExact)
@@ -856,7 +861,7 @@ theorem tcup_delta :
       (Rep.shortExact_dimShiftDown_map_tensorRight A X.X₃)
       (Rep.shortExact_map_tensorLeft_dimShiftDownObj A hAX) (Rep.shortExact_map_tensorLeft_indBot A hAX) hAX r
     have gz := fun z => congrArg (fun φ => φ.hom z) g
-    simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at gz
+    simp only [ModuleCat.hom_comp] at gz
     have l1 : tcup A X.X₃ p q r h x y
         = (Φ A X.X₃ r).symm (tcup A.dimShiftDownObj X.X₃ (p + 1) q (r + 1) (by omega) (σ A p x) y) := by
       apply (Φ A X.X₃ r).injective

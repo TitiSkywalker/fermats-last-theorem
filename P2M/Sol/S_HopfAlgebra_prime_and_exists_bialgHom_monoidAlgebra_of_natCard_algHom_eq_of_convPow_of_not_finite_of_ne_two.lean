@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_AlgHom_comp_injective_and_exists_comp_eq_iff_of_sub_one_mem_span_of_mul_sub_eq_zero
-import Theorems.Thm_MonoidAlgebra_mem_iff_counit_mem_ratLocalizedAt_of_mapDomain_pow_mem_of_not_fg
-import Theorems.Thm_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat
-import Theorems.Thm_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_ratLocalizedAt_eq_of_convPow_of_ne_two
-import Theorems.Thm_Submodule_mem_of_forall_prime_exists_smul_mem
-import Theorems.Thm_Submodule_mem_span_ratLocalizedAt_iff
-import Theorems.Thm_Submodule_eq_of_forall_prime_span_ratLocalizedAt_eq
-import Theorems.Thm_Subalgebra_eq_integralClosure_of_etale_of_span_eq_top
-import Theorems.Thm_HopfAlgebra_etale_of_pow_eq_one_of_isUnit_of_finite
-import Theorems.Thm_HopfAlgebra_convPow_natCard_algHom_algebraicClosure_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_AlgHom_comp_injective_and_exists_comp_eq_iff_of_sub_one_mem_span_of_mul_sub_eq_zero
+public import Theorems.Thm_MonoidAlgebra_mem_iff_counit_mem_ratLocalizedAt_of_mapDomain_pow_mem_of_not_fg
+public import Theorems.Thm_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat
+public import Theorems.Thm_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_ratLocalizedAt_eq_of_convPow_of_ne_two
+public import Theorems.Thm_Submodule_mem_of_forall_prime_exists_smul_mem
+public import Theorems.Thm_Submodule_mem_span_ratLocalizedAt_iff
+public import Theorems.Thm_Submodule_eq_of_forall_prime_span_ratLocalizedAt_eq
+public import Theorems.Thm_Subalgebra_eq_integralClosure_of_etale_of_span_eq_top
+public import Theorems.Thm_HopfAlgebra_etale_of_pow_eq_one_of_isUnit_of_finite
+public import Theorems.Thm_HopfAlgebra_convPow_natCard_algHom_algebraicClosure_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra instIsScalarTowerTensorProduct_definitions
 attribute [-simp] CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply closureCounit_apply genericFibreAlgHom_tmul tensorInclusion_closureComul coe_closureAntipode_apply tensorToGenericFibre_tmul tensorInclusion_tmul mem_flatClosure_iff
@@ -1511,7 +1516,7 @@ private theorem _root_.AddSubgroup.exists_pow_smul_mem_of_forall_ne_span_eq
     obtain ⟨d, hd, h⟩ := hN v
     exact ⟨d, hd, by rw [Int.cast_smul_eq_zsmul] at h; exact h⟩
   obtain ⟨n, hn⟩ := Submodule.exists_pow_smul_mem_of_forall_ne_span_eq M.toIntSubmodule N.toIntSubmodule p hp
-    (by simpa using hloc) hN' x hxM
+    (hloc) hN' x hxM
   refine ⟨n, ?_⟩
   have : ((p : ℚ) ^ n) • x = ((p : ℤ) ^ n) • x := by
     rw [← Int.cast_smul_eq_zsmul ℚ]; push_cast; rfl

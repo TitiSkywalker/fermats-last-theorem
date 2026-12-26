@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_exists_basis_subst_of_finite_quotient_of_isLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_exists_basis_subst_of_finite_quotient_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_subst_injective_of_finite_quotient_of_X_pow_mem_span_of_isLocalRing
 attribute [-instance] instTopologicallyFGOfFiniteType
 

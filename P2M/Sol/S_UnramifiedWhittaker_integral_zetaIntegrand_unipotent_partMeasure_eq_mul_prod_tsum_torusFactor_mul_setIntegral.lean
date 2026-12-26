@@ -1,22 +1,28 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_HeightOneSpectrum
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Definitions.Def_NumberField_PlaceTransport
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_NumberField_HeightOneSpectrum
+public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Definitions.Def_NumberField_PlaceTransport
 
-import Theorems.Thm_UnramifiedWhittaker_apply_mul_prod_placeEmbed_diagZ_eq_mul_prod_torusFactor
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import P2M.Util
+public import Theorems.Thm_UnramifiedWhittaker_apply_mul_prod_placeEmbed_diagZ_eq_mul_prod_torusFactor
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UnramifiedWhittaker_integral_zetaIntegrand_unipotent_partMeasure_eq_mul_prod_tsum_torusFactor_mul_setIntegral
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -86,7 +92,7 @@ private theorem compAt_diagOne (v : HeightOneSpectrum (𝓞 K)) (a : (AdeleRing 
     compAt v (diagOne a) = diagOne (unitAt v a) := by
   refine Units.ext (Matrix.ext fun i j => ?_)
   rw [compAt_apply, glFin_apply, diagOne_coe_apply, diagOne_coe_apply]
-  fin_cases i <;> fin_cases j <;> simp [unitAt_val] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 private def finIdele (v : HeightOneSpectrum (𝓞 K)) (t : (v.adicCompletion K)ˣ) : (AdeleRing (𝓞 K) K)ˣ :=
   Units.map (finIncl (𝓞 K) K) (localUnit (𝓞 K) K v t)
@@ -145,7 +151,7 @@ private theorem diagOne_mul_placeEmbed_unipotent (δ : (AdeleRing (𝓞 K) K)ˣ)
       show (diagOne (unitAt w δ) : Matrix (Fin 2) (Fin 2) _) * !![1, x; 0, 1]
         = !![1, _ * x; 0, 1] * (diagOne (unitAt w δ) : Matrix (Fin 2) (Fin 2) _)
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe_apply, unitAt_val]
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, diagOne_coe_apply, unitAt_val]
     · rw [compAt_placeEmbed_of_ne hw, compAt_placeEmbed_of_ne hw, mul_one, one_mul]
 
 private theorem charExt_units_mul (v : HeightOneSpectrum (𝓞 K)) (χ : (v.adicCompletion K)ˣ →* ℂˣ)
@@ -220,7 +226,7 @@ private theorem isClopen_unitSet (v : HeightOneSpectrum (𝓞 K)) : IsClopen (un
     WithZero.exp_ne_zero
   convert h1.diff h2 using 1
   ext u
-  simp only [unitSet, Set.mem_setOf_eq, Set.mem_diff, ← lt_one_iff_le_exp_neg_one, not_lt]
+  simp only [Set.mem_setOf_eq, Set.mem_diff, ← lt_one_iff_le_exp_neg_one, not_lt]
   exact ⟨fun h => ⟨h.le, h.ge⟩, fun h => le_antisymm h.1 h.2⟩
 
 private theorem isOpen_unitSet (v : HeightOneSpectrum (𝓞 K)) : IsOpen (unitSet v) := (isClopen_unitSet v).isOpen
@@ -739,7 +745,7 @@ private theorem psiLocal_level_facts (v : HeightOneSpectrum (𝓞 K)) :
   unfold lev
   exact LanglandsTunnell.TateLocal.forall_eq_one_and_exists_ne_one_of_addCharLevel K v (StandardAddChar.psiLocal K v)
     ⟨0, fun y hy => LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers K v y
-      ((IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mpr (by simpa using hy))⟩
+      ((IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mpr (hy))⟩
     (LanglandsTunnell.TateLocal.psiLocal_ne_one K v)
 
 private theorem dilator_val_snd {L : List (HeightOneSpectrum (𝓞 K))} (hL : L.Nodup) {v : HeightOneSpectrum (𝓞 K)}
@@ -805,7 +811,7 @@ private theorem diagZ_eq_diagOne_piUnit (v : HeightOneSpectrum (𝓞 K)) (k : �
       = diagOne (piUnit ϖ hπ v ^ k) := by
   ext i j
   rw [diagOne_coe_apply]
-  fin_cases i <;> fin_cases j <;> simp [diagZ, piUnit, Units.val_zpow_eq_zpow_val]
+  fin_cases i <;> fin_cases j <;> simp [diagZ, piUnit]
 
 private theorem diagOne_shell (v : HeightOneSpectrum (𝓞 K)) (k : ℤ) :
     (diagOne (shell ϖ hπ v k) : AdelicGL2 (𝓞 K) K)
@@ -1267,7 +1273,7 @@ private theorem coe_union_setOf_mem_eq (S T : Finset (HeightOneSpectrum (𝓞 K)
     (L : List (HeightOneSpectrum (𝓞 K))) (hLT : ∀ v : HeightOneSpectrum (𝓞 K), v ∈ L ↔ v ∈ T ∧ v ∉ S) :
     ((↑S : Set (HeightOneSpectrum (𝓞 K))) ∪ {v | v ∈ L}) = (↑T : Set (HeightOneSpectrum (𝓞 K))) := by
   ext w
-  simp only [Set.mem_union, Finset.mem_coe, Set.mem_setOf_eq, hLT]
+  simp only [Set.mem_union, Set.mem_setOf_eq, hLT]
   constructor
   · rintro (hw | ⟨hw, -⟩)
     · exact hST hw

@@ -1,18 +1,18 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+public import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isInducedSection_indicator_bottomRow_mul_adelicHeight_cpow
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -403,7 +403,7 @@ theorem condAt_mul_of_ent_eq_one {n : HeightOneSpectrum (𝓞 K) → ℕ} {v : H
     CondAt n v (g * k) ↔ CondAt n v g := by
   unfold CondAt
   rw [ent_mul, ent_mul, hk, hk, hk, hk]
-  simp [Matrix.one_apply]
+  simp
 
 theorem isOpen_setOf_condAt {n : HeightOneSpectrum (𝓞 K) → ℕ} {v : HeightOneSpectrum (𝓞 K)} (hn : 0 < n v) :
     IsOpen {g : AdelicGL2 (𝓞 K) K | CondAt n v g} := by
@@ -741,7 +741,7 @@ theorem isKfSmooth_phi0 (hn : ∀ v ∈ S, 0 < n v) : IsKfSmooth K (phi0 S n s) 
     rw [ht v] at h
     rwa [← ent_one i j v, ent, ent, ← map_sub] at h
   refine Subgroup.isOpen_of_mem_nhds _ (g := 1) (Filter.mem_of_superset ?_ hsub)
-  exact (hOopen.preimage continuous_subtype_val).mem_nhds (by simpa using hO1)
+  exact (hOopen.preimage continuous_subtype_val).mem_nhds (hO1)
 
 theorem isInducedSection_phi0
     (α : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))

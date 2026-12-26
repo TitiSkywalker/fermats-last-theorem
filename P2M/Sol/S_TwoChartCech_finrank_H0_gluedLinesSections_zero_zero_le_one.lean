@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_TwoChartCech_GluedLines
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TwoChartCech_GluedLines
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_finrank_H0_gluedLinesSections_zero_zero_le_one
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem eq_C_of_mem_polyPart_of_mem_invPolyPart {f : k[T;T⁻¹]} (h0 : f ∈ po
     exact hn (le_antisymm (h1 n hmem) (h0 n hmem))
 
 theorem eval_C (u : kˣ) (c : k) : levalUnit k u (LaurentPolynomial.C c) = c := by
-  simp [LaurentPolynomial.eval₂_C]
+  simp
 
 theorem C_mem_polyPart (c : k) : (LaurentPolynomial.C c : k[T;T⁻¹]) ∈ polyPart k := by
   intro n hn

@@ -1,12 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Theorems.Thm_contDiff_top_and_hasCompactSupport_integral_comp_affine
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
+public import Theorems.Thm_contDiff_top_and_hasCompactSupport_integral_comp_affine
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_TwistedBruhat_continuous_and_hasCompactSupport_and_contDiff_integral_archWord
 
 set_option autoImplicit false
@@ -51,7 +51,7 @@ theorem continuous_diagOne {R : Type*} [CommRing R] [TopologicalSpace R] [IsTopo
   have h1 : Continuous (fun u : Rˣ => ((diagOne u : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R)) := by
     refine continuous_matrix fun i j => ?_
     simp only [diagOne_coe_apply]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;> first | exact Units.continuous_val | exact continuous_const
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact Units.continuous_val | exact continuous_const
   refine Units.continuous_iff.mpr ⟨h1, ?_⟩
   have : (fun u : Rˣ => (((diagOne u)⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R)) =
       fun u => ((diagOne u⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) := by
@@ -161,7 +161,7 @@ theorem word_apply (y : InfiniteAdeleRing L) (p : Pm L) (i j : Fin 2) :
   generalize p.2.1⁻¹ = ki
   generalize p.1⁻¹ = ti
   generalize Dm L A p = D
-  simp [Matrix.mul_apply, Fin.sum_univ_two, AutomorphicForm.unipotentGL2_coe]
+  simp [Matrix.mul_apply, AutomorphicForm.unipotentGL2_coe]
   ring
 
 def coefA (p : Pm L) (i j : Fin 2) : mixedEmbedding.mixedSpace L :=

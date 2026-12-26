@@ -1,12 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
-import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
-import Mathlib.AlgebraicGeometry.Noetherian
-import Mathlib.AlgebraicGeometry.RationalMap
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+public import Mathlib.AlgebraicGeometry.RationalMap
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ChowDatum_nonempty
 
 set_option autoImplicit false
@@ -130,7 +132,7 @@ theorem chartφ_surj : Function.Surjective (chartφ π W hW) := by
   show MvPolynomial.eval₂Hom (algebraMap R _)
       (Fin.cons 1 (fun k => f₀ (MvPolynomial.X k))) (MvPolynomial.rename Fin.succ p) = f₀ p
   induction p using MvPolynomial.induction_on with
-  | C r => simp [MvPolynomial.algebraMap_eq]
+  | C r => simp
   | add p q hp hq => simp only [map_add, hp, hq]
   | mul_X p j hp =>
     simp only [map_mul, MvPolynomial.rename_X, MvPolynomial.eval₂Hom_X', hp, Fin.cons_succ]
@@ -307,8 +309,7 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
           exact fun k => (K.U (σ k).1).2)
       (by simp only [Finset.forall_mem_image, Finset.mem_univ, forall_const, Set.univ_inter]
           exact fun k => (σ k).2)
-    simp only [Set.univ_inter, Finset.coe_image, Finset.coe_univ, Set.image_univ,
-      Set.sInter_range] at hirr
+    simp only [Set.univ_inter, Finset.coe_image, Finset.coe_univ, Set.image_univ] at hirr
 
     have hopen : IsOpen (⋂ k : Fin m, (K.U (σ k).1 : Set V)) :=
       isOpen_iInter_of_finite fun k => (K.U (σ k).1).2
@@ -430,7 +431,7 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
         (pullback π (ProjSpace.prodOverπ R e)).isBasis_affineOpens
           |>.exists_subset_of_mem_open (Set.mem_univ (ψ.imageι.base x)) isOpen_univ
       exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨W₀, hW₀_aff⟩, hxW''⟩
-    · simp only [Scheme.Hom.ker_apply, Scheme.IdealSheafData.ideal_bot, Pi.bot_apply]
+    · simp only [Scheme.Hom.ker_apply, Pi.bot_apply]
       exact (RingHom.injective_iff_ker_eq_bot _).mp
         (Scheme.Hom.toImage_app_injective ψ W'')
   haveI hV'_red : IsReduced V' := IsSchemeTheoreticallyDominant.isReduced ψ.toImage

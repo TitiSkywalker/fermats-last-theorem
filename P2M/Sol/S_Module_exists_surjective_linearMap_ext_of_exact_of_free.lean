@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_surjective_linearMap_ext_of_exact_of_free
 
 set_option autoImplicit false
@@ -136,7 +142,7 @@ theorem toExt_eq_zero_iff (p : ℕ) (f : P (p + 1) →ₗ[R] M) (hf : f ∘ₗ e
   · rintro ⟨g, hg⟩
     refine ⟨g.hom, ?_⟩
     have := congrArg ModuleCat.Hom.hom hg
-    simpa [ModuleCat.hom_comp] using this.symm
+    simpa using this.symm
   · rintro ⟨ψ, rfl⟩
     exact ⟨ModuleCat.ofHom ψ, by ext x; simp⟩
 
@@ -227,7 +233,7 @@ theorem aux_ex (a i : ℕ) (hi : i < n) (ha : a = i + 1) (y : K a) (hy : δ a y 
     ∃ w : K i, kc R K ha.symm (δ i w) = y := by
   subst ha
   obtain ⟨w, hw⟩ := hex i hi y hy
-  exact ⟨w, by simpa using hw⟩
+  exact ⟨w, hw⟩
 
 include hdd hex0 hex in
 theorem ker_ee (j : ℕ) : LinearMap.ker (ee R K δ n j) = LinearMap.range (ee R K δ n (j + 1)) := by
@@ -259,7 +265,7 @@ theorem ker_ee (j : ℕ) : LinearMap.ker (ee R K δ n j) = LinearMap.range (ee R
       refine ⟨kc R K (show n - (j + 1) = n + 1 - (j + 1 + 1) by omega) w, ?_⟩
       rw [ee_apply_of_le R K δ n h]
       have hw' := congrArg (kc R K (show n - j = n + 1 - (j + 1) by omega)) hw
-      simp only [kc_kc, kc_self] at hw'
+      simp only [kc_kc] at hw'
       simpa using hw'
   · rintro _ ⟨w, rfl⟩
     rw [LinearMap.mem_ker, ← LinearMap.comp_apply, ee_comp_ee R K δ n hdd, LinearMap.zero_apply]
@@ -275,24 +281,24 @@ theorem aux_pi0' (a b : ℕ) (ha : a = n) (hb : b = n + 1) (h1 : a + 1 = b) (z :
     (hz : kc R K hb z ∈ LinearMap.range (δ n)) : ∃ y : K a, kc R K h1 (δ a y) = z := by
   subst ha; subst hb
   obtain ⟨y, hy⟩ := hz
-  exact ⟨y, by simpa using hy⟩
+  exact ⟨y, hy⟩
 
 theorem pi0_comp_ee : pi0 R K δ n ∘ₗ ee R K δ n 0 = 0 := by
   ext x
-  simp only [pi0, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.zero_apply,
+  simp only [pi0, LinearMap.comp_apply, LinearMap.zero_apply,
     ee_apply_of_le R K δ n (Nat.zero_le n), Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
   exact aux_pi0 R K δ n (n - 0) (n + 1 - 0) (by omega) (by omega) (by omega) _
 
 theorem ker_pi0 : LinearMap.ker (pi0 R K δ n) = LinearMap.range (ee R K δ n 0) := by
   ext z
-  simp only [pi0, LinearMap.mem_ker, LinearMap.comp_apply, LinearEquiv.coe_coe, Submodule.mkQ_apply,
+  simp only [pi0, LinearMap.mem_ker, LinearMap.comp_apply, Submodule.mkQ_apply,
     Submodule.Quotient.mk_eq_zero, LinearMap.mem_range]
   constructor
   · intro hz
     obtain ⟨y, hy⟩ := aux_pi0' R K δ n (n - 0) (n + 1 - 0) (by omega) (by omega) (by omega) z hz
     refine ⟨kc R K (show n - 0 = n + 1 - 1 by omega) y, ?_⟩
     rw [ee_apply_of_le R K δ n (Nat.zero_le n)]
-    simpa using hy
+    exact hy
   · rintro ⟨x, rfl⟩
     rw [ee_apply_of_le R K δ n (Nat.zero_le n)]
     exact aux_pi0 R K δ n (n - 0) (n + 1 - 0) (by omega) (by omega) (by omega) _
@@ -380,7 +386,7 @@ theorem aux_coc' (i c a d : ℕ) (hc : i = c) (hd : i = d) (ha : i + 1 = a) (h1 
     (F : K a →ₗ[R] M) (hF : F ∘ₗ ((kc R K h1).toLinearMap ∘ₗ δ c ∘ₗ (kc R K h2).toLinearMap) = 0) :
     (F ∘ₗ (kc R K ha).toLinearMap) ∘ₗ δ i = 0 := by
   subst hc; subst hd; subst ha
-  simpa only [kc_self_eq, LinearEquiv.refl_symm, LinearEquiv.refl_toLinearMap, LinearMap.comp_id,
+  simpa only [kc_self_eq, LinearEquiv.refl_toLinearMap, LinearMap.comp_id,
     LinearMap.id_comp] using hF
 
 omit [∀ i, Module.Free R (K i)] in

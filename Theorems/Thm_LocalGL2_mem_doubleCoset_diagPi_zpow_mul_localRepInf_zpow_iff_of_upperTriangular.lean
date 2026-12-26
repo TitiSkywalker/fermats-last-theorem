@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_LocalLanglands_CartanDecomposition
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckePair
-import P2M.Util
-import P2M.Sol.S_LocalGL2_mem_doubleCoset_diagPi_zpow_mul_localRepInf_zpow_iff_of_upperTriangular
+module
+public import Mathlib
+public import Definitions.Def_LocalLanglands_CartanDecomposition
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import P2M.Util
+public import P2M.Sol.S_LocalGL2_mem_doubleCoset_diagPi_zpow_mul_localRepInf_zpow_iff_of_upperTriangular
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.Basic
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspFormClass_isZeroAt_heckeU
 
 namespace ModularForm
@@ -40,7 +46,7 @@ theorem exists_heckeMatrix_eq_map (p j : ℕ) :
   · refine ⟨ratUpperTriangularGL 1 j p (by rw [one_mul]; exact_mod_cast hp), ?_⟩
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [heckeMatrix, hp, ratUpperTriangularGL, upperTriangularGL, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+      simp [heckeMatrix, hp, ratUpperTriangularGL, upperTriangularGL]
 
 end HeckeMatrices
 

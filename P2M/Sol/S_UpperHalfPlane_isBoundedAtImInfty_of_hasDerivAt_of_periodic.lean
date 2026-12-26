@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_isBoundedAtImInfty_of_hasDerivAt_of_periodic
 
 set_option autoImplicit false
@@ -65,7 +71,7 @@ theorem isBoundedAtImInfty_of_hasDerivAt_of_periodic {h : ℝ} (hh : 0 < h) {u v
     (Complex.differentiableOn_dslope (ball_mem_nhds 0 one_pos)).mpr hΦdiff
   have hΦ₁mul : ∀ q : ℂ, q * Φ₁ q = Φ q - L := fun q => by
     have := sub_smul_dslope Φ 0 q
-    simpa [smul_eq_mul] using this
+    simpa using this
   obtain ⟨Ψ, -, hΨ⟩ := (hΦ₁diff.isExactOn_ball).with_val_at 0 0
   have hnormq : ∀ τ : ℍ, ‖𝕢 h ↑τ‖ = Real.exp (-2 * π * τ.im / h) := fun τ => by
     rw [Function.Periodic.norm_qParam]; rfl
@@ -129,7 +135,7 @@ theorem isBoundedAtImInfty_of_hasDerivAt_of_periodic {h : ℝ} (hh : 0 < h) {u v
   set r : ℝ := Real.exp (-2 * π) with hr
   have hr1 : r < 1 := by
     rw [hr]
-    calc Real.exp (-2 * π) < Real.exp 0 := Real.exp_lt_exp.mpr (by nlinarith [Real.pi_pos])
+    calc Real.exp (-2 * π) < Real.exp 0 := Real.exp_lt_exp.mpr (by linarith [Real.pi_pos])
       _ = 1 := Real.exp_zero
   have hΨcont : ContinuousOn Ψ (closedBall (0:ℂ) r) := by
     intro q hq

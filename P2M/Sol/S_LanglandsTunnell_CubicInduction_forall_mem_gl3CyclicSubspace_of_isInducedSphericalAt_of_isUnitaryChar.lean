@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_of_isCosetEigenfunction_of_norm_eq_one
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_of_isCosetEigenfunction_of_norm_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_of_isInducedSphericalAt_of_isUnitaryChar
 attribute [-instance] LocalNewvector.PSCarrier.instModuleComplex LocalNewvector.PSCarrier.instAddCommGroup LocalNewvector.PSCarrier.instSMulCommClassGeneralLinearGroupFinOfNatNatPadicComplex LocalNewvector.PSCarrier.instDistribMulActionGeneralLinearGroupFinOfNatNatPadic FLT.SmoothVectors.nonarchimedeanGroup_gl2Padic FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete FLT.SpectralSide.instCompactSpaceMatrix
 attribute [-simp] LanglandsTunnell.CubicInduction.diagonal3_coe LanglandsTunnell.CubicInduction.halfModulus3_one LanglandsTunnell.CubicInduction.torusChar3_one LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply FLT.SmoothAdmissibleSchurCommutant.mem_repStabilizer FLT.SmoothAdmissibleSchurCommutant.mem_fixedVectors LanglandsTunnell.CubicInduction.halfModulus2_one LanglandsTunnell.CubicInduction.unipotentHom2_ofAdd LanglandsTunnell.CubicInduction.diagonal2_coe LanglandsTunnell.CubicInduction.upperUnipotent2_coe LanglandsTunnell.CubicInduction.torusChar2_one LocalNewvector.coe_borelElem LocalNewvector.halfModulus_one LocalNewvector.borelElem_one LocalNewvector.PSCarrier.toFn_csmul LocalNewvector.PSCarrier.toFn_smul LocalNewvector.coe_borelElem_inv FLT.SmoothVectors.coe_gl2UnipotentPadic_inv FLT.SmoothVectors.coe_gl2UnipotentPadic LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val LocalNewvector.unitValuation_apply LocalNewvector.valChar_apply FLT.SmoothVectors.RightTranslationFn.toFun_smul FLT.SmoothVectors.RightTranslationFn.mk_toFun FLT.SmoothVectors.RightTranslationFn.toFun_mk FLT.SmoothVectors.mem_smoothVectors_iff LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv
@@ -187,13 +192,13 @@ private theorem exists_unitRoots_of_cubic (P : Polynomial ℂ) (h0 : P.coeff 0 =
     ring
   rw [hQ] at h
   have hc0 : -(c * (x * y * z)) = 1 := by
-    simpa [Polynomial.coeff_X, Polynomial.coeff_C, h0] using congrArg (fun q : Polynomial ℂ => q.coeff 0) h
+    simpa [Polynomial.coeff_C, h0] using congrArg (fun q : Polynomial ℂ => q.coeff 0) h
   have hc1 : c * (x * y + x * z + y * z) = P.coeff 1 := by
-    simpa [Polynomial.coeff_X, Polynomial.coeff_C, Polynomial.coeff_mul_X_pow'] using
+    simpa [Polynomial.coeff_X, Polynomial.coeff_mul_X_pow'] using
       congrArg (fun q : Polynomial ℂ => q.coeff 1) h
   have hc2 : -(c * (x + y + z)) = P.coeff 2 := by
     have h2 := congrArg (fun q : Polynomial ℂ => q.coeff 2) h
-    simp [Polynomial.coeff_C, Polynomial.coeff_mul_X_pow'] at h2
+    simp [Polynomial.coeff_mul_X_pow'] at h2
     linear_combination h2
   have hx' : x⁻¹ = -(c * (y * z)) := inv_eq_of_mul_eq_one_right (by linear_combination hc0)
   have hy' : y⁻¹ = -(c * (x * z)) := inv_eq_of_mul_eq_one_right (by linear_combination hc0)

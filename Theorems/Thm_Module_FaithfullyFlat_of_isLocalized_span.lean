@@ -1,7 +1,14 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Module_FaithfullyFlat_of_isLocalized_span
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Module_FaithfullyFlat_of_isLocalized_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 theorem Module.FaithfullyFlat.of_isLocalized_span

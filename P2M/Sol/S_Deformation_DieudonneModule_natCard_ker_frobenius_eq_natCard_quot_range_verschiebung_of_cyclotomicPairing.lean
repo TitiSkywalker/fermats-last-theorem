@@ -1,19 +1,24 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Theorems.Thm_Deformation_DieudonneModule_natCard_ker_frobenius_eq_natCard_quot_range_verschiebung_of_nonempty_bialgEquiv_cartierDual_zmodp
-import Theorems.Thm_CartierDual_exists_bialgEquiv_baseChange_forall_pairing_symm_tmul
-import Theorems.Thm_CartierDual_exists_equiv_algHom_monoidHom_units_of_isAlgClosed_of_charZero
-import Theorems.Thm_HopfAlgebra_existsUnique_bialgHom_ratLocalizedAt_forall_apply_comp_eq_and_bijective_of_addEquiv_of_ne_two
-import Theorems.Thm_CartierDual_isLocalRing_baseChange_and_isLocalRing_cartierDual_baseChange
-import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Theorems.Thm_Deformation_DieudonneModule_natCard_ker_frobenius_eq_natCard_quot_range_verschiebung_of_nonempty_bialgEquiv_cartierDual_zmodp
+public import Theorems.Thm_CartierDual_exists_bialgEquiv_baseChange_forall_pairing_symm_tmul
+public import Theorems.Thm_CartierDual_exists_equiv_algHom_monoidHom_units_of_isAlgClosed_of_charZero
+public import Theorems.Thm_HopfAlgebra_existsUnique_bialgHom_ratLocalizedAt_forall_apply_comp_eq_and_bijective_of_addEquiv_of_ne_two
+public import Theorems.Thm_CartierDual_isLocalRing_baseChange_and_isLocalRing_cartierDual_baseChange
+public import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_DieudonneModule_natCard_ker_frobenius_eq_natCard_quot_range_verschiebung_of_cyclotomicPairing
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra HopfAlgebra.IsHopfTower.refl HopfAlgebra.HopfIdealQuotient.instIsCocomm HopfAlgebra.HopfIdealQuotient.instBialgebra HopfAlgebra.HopfIdealQuotient.instHopfAlgebra Ideal.isHopfIdeal_bot HopfAlgebra.flat_quotient_bot HopfAlgebra.finiteType_quotient CartierDual.instAlgebraBaseChangeDual CartierDual.instRingBaseChangeDual CartierDual.instModuleRestrictBaseChange CartierDual.instIsScalarTowerRestrictBaseChange
 attribute [-simp] ModpDieudonneRealization.mk.sizeOf_spec ModpDieudonneRealization.mk.injEq HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.HopfTower.quotientMap_mk HopfAlgebra.IsHopfSubalgebra.ι₂_comulK HopfAlgebra.IsHopfTower.toBialgHom_apply HopfAlgebra.IsHopfTower.reprMap_right HopfAlgebra.IsHopfSubalgebra.counitK_apply HopfAlgebra.IsHopfSubalgebra.coe_antipodeK HopfAlgebra.HopfTower.galoisInv_tmul HopfAlgebra.HopfTower.galoisFwd_tmul HopfAlgebra.mem_augIdeal HopfAlgebra.IsHopfTower.reprMap_index HopfAlgebra.HopfTower.antipodeAlgHom_apply HopfAlgebra.IsHopfTower.reprMap_left HopfAlgebra.IsHopfSubalgebra.ι₂_tmul HopfAlgebra.HopfTower.θ₁_tmul HopfAlgebra.HopfTower.fwdB_apply HopfAlgebra.HopfTower.invQuot_mk HopfAlgebra.HopfTower.translateEquiv_apply HopfAlgebra.HopfTower.θ₂_tmul HopfAlgebra.IsHopfSubalgebra.ι₃_tmul HopfAlgebra.HopfIdealQuotient.comul_mk HopfAlgebra.antipodeAlgHom_apply HopfAlgebra.quotientFactorBialgHom_apply_mk HopfAlgebra.quotientBialgHom_apply HopfAlgebra.quotientLiftPoint_mk HopfAlgebra.convCompMonoidHom_apply HopfAlgebra.HopfIdealQuotient.antipode_mk HopfAlgebra.HopfIdealQuotient.counit_mk
@@ -103,7 +108,7 @@ theorem S2_cycloDual (p : ℕ) [Fact p.Prime]
       intro c
       have h1 : T (B (x - x') (c • y)) = 0 := by
         have := congrArg (fun f : N →+ Additive Lˣ => (f (c • y)).toMul) h0
-        simp only [hΦ₁, toMul_ofMul, AddMonoidHom.zero_apply, toMul_zero] at this
+        simp only [toMul_ofMul, AddMonoidHom.zero_apply, toMul_zero] at this
         exact hexp _ this
       rwa [LinearMap.map_smul, smul_eq_mul] at h1
     exact sub_eq_zero.mp hz
@@ -130,7 +135,7 @@ theorem S2_cycloDual (p : ℕ) [Fact p.Prime]
           rw [this, ofMul_one, map_zero]
         map_add' := fun y y' => by
           have : (⟨(χ' (y + y')).toMul, hval (y + y')⟩ : ↥(Subgroup.zpowers ζu)) =
-              ⟨(χ' y).toMul, hval y⟩ * ⟨(χ' y').toMul, hval y'⟩ := Subtype.ext (by simp [toMul_add])
+              ⟨(χ' y).toMul, hval y⟩ * ⟨(χ' y').toMul, hval y'⟩ := Subtype.ext (by simp)
           rw [this, ofMul_mul, map_add] }
     have hf : ∀ y, ζu ^ (f y).val = (χ' y).toMul := by
       intro y
@@ -161,7 +166,7 @@ theorem S2_cycloDual (p : ℕ) [Fact p.Prime]
         apply hTnd
         intro c
         have := congrArg (fun h : N →ₗ[ZMod p] ZMod p => h (c • y)) h0
-        simp only [hTstar, LinearMap.zero_apply, LinearMap.map_smul, smul_eq_mul] at this
+        simp only [hTstar, LinearMap.zero_apply, LinearMap.map_smul] at this
         exact this
       exact sub_eq_zero.mp this
     have hdim : Module.finrank (ZMod p) (N →ₗ[κ] κ) = Module.finrank (ZMod p) (N →ₗ[ZMod p] ZMod p) := by

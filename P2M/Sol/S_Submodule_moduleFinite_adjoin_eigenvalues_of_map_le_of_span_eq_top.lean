@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_moduleFinite_adjoin_eigenvalues_of_map_le_of_span_eq_top
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem isAddTorsionFree_submodule (Λ : Submodule ℤ V) : IsAddTorsionFree Λ 
   have h : (n : ℂ) • ((a : V) - b) = 0 := by
     have hab' : n • (a : V) = n • (b : V) := by
       have := congrArg (fun x : Λ => (x : V)) hab
-      simpa using this
+      exact this
     rw [smul_sub, Nat.cast_smul_eq_nsmul, Nat.cast_smul_eq_nsmul, hab', sub_self]
   have hn' : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hn
   have := (smul_eq_zero.mp h).resolve_left hn'
@@ -130,7 +136,7 @@ theorem main [FiniteDimensional ℂ V]
 
     have hr : LinearMap.range χl = Subalgebra.toSubmodule (χ.toIntAlgHom.range) := by
       ext z
-      simp only [LinearMap.mem_range, Subalgebra.mem_toSubmodule, AlgHom.mem_range]
+      simp only [Subalgebra.mem_toSubmodule, AlgHom.mem_range]
       rfl
     rw [hr]
     apply Subalgebra.toSubmodule.monotone

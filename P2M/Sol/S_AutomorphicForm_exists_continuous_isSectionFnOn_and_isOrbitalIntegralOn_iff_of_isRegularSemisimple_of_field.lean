@@ -1,7 +1,11 @@
-import Mathlib
-import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_continuous_isSectionFnOn_and_isOrbitalIntegralOn_iff_of_isRegularSemisimple_of_field
 
 set_option autoImplicit false
@@ -258,32 +262,32 @@ private theorem mul_chartA (h : Matrix (Fin 2) (Fin 2) F) :
     h * chartA h = chartA h * companion h.trace h.det := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [chartA, companion, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two,
+    simp [chartA, companion, Matrix.mul_apply, Matrix.trace_fin_two,
       Matrix.det_fin_two] <;> ring
 
 private theorem mul_chartB (h : Matrix (Fin 2) (Fin 2) F) :
     h * chartB h = chartB h * companion h.trace h.det := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [chartB, companion, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two,
+    simp [chartB, companion, Matrix.mul_apply, Matrix.trace_fin_two,
       Matrix.det_fin_two] <;> ring
 
 private theorem mul_chartC (h : Matrix (Fin 2) (Fin 2) F) :
     h * chartC h = chartC h * companion h.trace h.det := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [chartC, companion, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two,
+    simp [chartC, companion, Matrix.mul_apply, Matrix.trace_fin_two,
       Matrix.det_fin_two] <;> ring
 
 private theorem det_chartA (h : Matrix (Fin 2) (Fin 2) F) : (chartA h).det = h 1 0 := by
-  simp [chartA, Matrix.det_fin_two]
+  simp [chartA]
 
 private theorem det_chartB (h : Matrix (Fin 2) (Fin 2) F) : (chartB h).det = -h 0 1 := by
-  simp [chartB, Matrix.det_fin_two]
+  simp [chartB]
 
 private theorem det_chartC (h : Matrix (Fin 2) (Fin 2) F) :
     (chartC h).det = h 1 0 + h 1 1 - h 0 0 - h 0 1 := by
-  simp [chartC, Matrix.det_fin_two]; ring
+  simp [chartC]; ring
 
 private theorem det_chart_ne_zero (h : Matrix (Fin 2) (Fin 2) F) (hd : h.trace ^ 2 - 4 * h.det ≠ 0) :
     (chartA h).det ≠ 0 ∨ (chartB h).det ≠ 0 ∨ (chartC h).det ≠ 0 := by

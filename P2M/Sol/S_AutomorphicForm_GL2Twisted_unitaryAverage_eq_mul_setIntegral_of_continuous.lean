@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Twisted_unitaryAverage_eq_mul_setIntegral_of_continuous
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ theorem unitaryElt_add_pi (ψ η ξ₁ ξ₂ : ℝ) :
     rw [Complex.exp_mul_I]; simp
   have hnpi : Complex.exp (-(Real.pi * Complex.I)) = -1 := by
     rw [show -(↑Real.pi * Complex.I) = (-Real.pi : ℝ) * Complex.I by push_cast; ring, Complex.exp_mul_I]
-    simp [Complex.cos_neg, Complex.sin_neg]
+    simp [Complex.sin_neg]
   have e1 : Complex.exp (((ψ + Real.pi : ℝ) : ℂ) * Complex.I) = -Complex.exp (ψ * Complex.I) := by
     rw [Complex.ofReal_add, add_mul, Complex.exp_add, hpi, mul_neg_one]
   have e2 : ∀ ξ : ℝ, Complex.exp (((ξ + Real.pi : ℝ) : ℂ) * Complex.I) = -Complex.exp (ξ * Complex.I) := by
@@ -251,8 +257,7 @@ theorem main (F : GL (Fin 2) ℂ → ℂ) (hF : Continuous F) :
         (Real.sin r.1.2 * Real.cos r.1.2 : ℂ) * F (unitaryElt r.1.1 r.1.2 r.2.1 r.2.2) := by
   have hbox : (∫ r in (Set.Ioo 0 Real.pi ×ˢ Set.Ioo 0 (Real.pi / 2)) ×ˢ (Set.Ioo 0 (2 * Real.pi) ×ˢ Set.Ioo 0 (2 * Real.pi)),
         (Real.sin r.1.2 * Real.cos r.1.2 : ℂ) * F (unitaryElt r.1.1 r.1.2 r.2.1 r.2.2)) =
-      ∫ ψ in (0 : ℝ)..Real.pi, n₁ F ψ := by
-    exact setIntegral_BOX_eq (hh F) (continuous_hh hF) Real.pi Real.pi_pos.le
+      ∫ ψ in (0 : ℝ)..Real.pi, n₁ F ψ := setIntegral_BOX_eq (hh F) (continuous_hh hF) Real.pi Real.pi_pos.le
   have hbig : unitaryAverage F = (1 / (4 * Real.pi ^ 3) : ℂ) * ∫ ψ in (0 : ℝ)..(2 * Real.pi), n₁ F ψ := rfl
   have hdouble : ∫ ψ in (0 : ℝ)..(2 * Real.pi), n₁ F ψ = 2 * ∫ ψ in (0 : ℝ)..Real.pi, n₁ F ψ :=
     integral_zero_two_pi_eq_two_mul (n₁ F) n₁_add_pi

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_CuspForm_exists_gamma0_eleven_apply_eq_eta_sq_mul_eta_sq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_CuspForm_exists_gamma0_eleven_apply_eq_eta_sq_mul_eta_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_ne_zero_gamma0_eleven
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -20,4 +25,4 @@ theorem solution : ∃ f : CuspForm (CongruenceSubgroup.Gamma0 11) 2, f ≠ 0 :=
   have hne : ModularForm.eta ((UpperHalfPlane.I : UpperHalfPlane) : ℂ) ^ 2 *
       ModularForm.eta (11 * ((UpperHalfPlane.I : UpperHalfPlane) : ℂ)) ^ 2 ≠ 0 :=
     mul_ne_zero (pow_ne_zero 2 (ModularForm.eta_ne_zero hI)) (pow_ne_zero 2 (ModularForm.eta_ne_zero h11))
-  exact hne (by simpa using h.symm)
+  exact hne (h.symm)

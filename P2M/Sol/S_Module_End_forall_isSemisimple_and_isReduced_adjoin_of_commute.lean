@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_forall_isSemisimple_and_isReduced_adjoin_of_commute
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ theorem isReduced_adjoin {s : Set (Module.End K V)}
   rintro ⟨x, hx⟩ ⟨n, hn⟩
   have hxn : x ^ n = 0 := by
     have := congrArg Subtype.val hn
-    simpa using this
+    exact this
   exact Subtype.ext
     (Module.End.eq_zero_of_isNilpotent_isSemisimple ⟨n, hxn⟩ (isSemisimple_of_mem_adjoin hcomm hs hx))
 

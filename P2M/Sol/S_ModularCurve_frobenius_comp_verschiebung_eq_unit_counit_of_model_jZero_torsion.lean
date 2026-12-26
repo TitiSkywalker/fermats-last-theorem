@@ -1,11 +1,16 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import Theorems.Thm_HopfAlgebra_toConv_id_pow_eq_one_baseChange
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import Theorems.Thm_HopfAlgebra_toConv_id_pow_eq_one_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_frobenius_comp_verschiebung_eq_unit_counit_of_model_jZero_torsion
 
 open ModularCurve WithConv
@@ -125,8 +130,7 @@ private theorem charP_convEnd (k : Type u) [Field k] (p : ℕ) [CharP k p]
       map_add' := fun W₁ W₂ => by
         simp only [WithConv.ofConv_add, LinearMap.add_apply, map_add]
       map_smul' := fun c W => by
-        simp only [WithConv.ofConv_smul, LinearMap.smul_apply, map_smul, RingHom.id_apply,
-          smul_eq_mul] } ?_
+        simp only [WithConv.ofConv_smul, LinearMap.smul_apply, map_smul, RingHom.id_apply] } ?_
   show Coalgebra.counit (R := k) ((1 : WithConv (A →ₗ[k] A)).ofConv 1) = 1
   rw [LinearMap.convOne_def, WithConv.ofConv_toConv, LinearMap.comp_apply,
     Algebra.linearMap_apply, Bialgebra.counit_one, map_one, Bialgebra.counit_one]
@@ -139,7 +143,7 @@ private theorem charP_convDual (k : Type u) [Field k] (p : ℕ) [CharP k p]
       map_add' := fun W₁ W₂ => by
         simp only [WithConv.ofConv_add, LinearMap.add_apply]
       map_smul' := fun c W => by
-        simp only [WithConv.ofConv_smul, LinearMap.smul_apply, RingHom.id_apply, smul_eq_mul] } ?_
+        simp only [WithConv.ofConv_smul, LinearMap.smul_apply, RingHom.id_apply] } ?_
   show (1 : WithConv (A →ₗ[k] k)).ofConv 1 = 1
   rw [LinearMap.convOne_def, WithConv.ofConv_toConv, LinearMap.comp_apply,
     Algebra.linearMap_apply, Bialgebra.counit_one, map_one]

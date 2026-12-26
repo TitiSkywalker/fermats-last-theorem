@@ -1,9 +1,12 @@
-import Mathlib
-import Theorems.Thm_MonoidHom_index_range_powMonoidHom_eq_mul_of_exact
-import Theorems.Thm_NumberField_natCard_units_adicCompletionIntegers_quotient_range_powMonoidHom
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
-import Theorems.Thm_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MonoidHom_index_range_powMonoidHom_eq_mul_of_exact
+public import Theorems.Thm_NumberField_natCard_units_adicCompletionIntegers_quotient_range_powMonoidHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_natCard_units_adicCompletion_quotient_range_powMonoidHom
 attribute [-simp] IsLocalRing.principalUnits_zero
 
@@ -19,7 +22,7 @@ theorem exists_span_natCast_eq_maximalIdeal_pow {R : Type*} [CommRing R] [IsDoma
     ∃ e : ℕ, Ideal.span {(n : R)} = maximalIdeal R ^ e := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
   obtain ⟨e, he⟩ := IsDiscreteValuationRing.ideal_eq_span_pow_irreducible
-    (show Ideal.span {(n : R)} ≠ ⊥ by simpa [Ideal.span_singleton_eq_bot] using hn) hϖ
+    (show Ideal.span {(n : R)} ≠ ⊥ by simpa using hn) hϖ
   exact ⟨e, by rw [he, hϖ.maximalIdeal_eq, Ideal.span_singleton_pow]⟩
 
 theorem natCard_quotient_span_natCast_ne_zero {R : Type*} [CommRing R] [IsDomain R]
@@ -60,7 +63,7 @@ theorem natCast_adicCompletionIntegers_ne_zero {K : Type*} [Field K] [NumberFiel
     exact Nat.cast_ne_zero.2 hn
   apply h'
   have h2 := congrArg ((↑) : v.adicCompletionIntegers K → v.adicCompletion K) h
-  simpa using h2
+  exact h2
 
 theorem pos_of_primitiveRoots_nonempty {M : Type*} [CommRing M] [IsDomain M] {n : ℕ}
     (h : (primitiveRoots n M).Nonempty) : 0 < n := by

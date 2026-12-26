@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_stalk_flat_and_maximalIdeal_eq_sup_span_of_smoothOfRelativeDimension_one
 
 set_option autoImplicit false
@@ -18,7 +23,7 @@ noncomputable abbrev cW (W : Type u) [CommRing W] {X : Scheme.{u}} (f : X ⟶ Sp
 
 theorem cW_apply (W : Type u) [CommRing W] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of W)) (x : ↥X) (a : W) :
     cW W f x a = (f.stalkMap x).hom ((StructureSheaf.toStalk W (f.base x)).hom a) := by
-  simp only [RingHom.coe_comp, Function.comp_apply, StructureSheaf.toStalk, CommRingCat.hom_comp,
+  simp only [RingHom.coe_comp, StructureSheaf.toStalk, CommRingCat.hom_comp,
     CommRingCat.hom_ofHom]
   erw [Scheme.Hom.germ_stalkMap_apply]
   rfl
@@ -174,7 +179,7 @@ theorem main (W : Type u) [CommRing W] [IsLocalRing W] [IsNoetherianRing W] [IsA
     letI algQ : Algebra (k ⊗[W] A) Q := ((algebraMap (A ⧸ I) Q).comp e.symm.toRingHom).toAlgebra
     have hM : Submonoid.map e (Algebra.algebraMapSubmonoid (A ⧸ I) p.primeCompl) = P'.primeCompl := by
       ext z
-      simp only [Algebra.algebraMapSubmonoid, Submonoid.mem_map, Ideal.mem_primeCompl_iff]
+      simp only [Submonoid.mem_map, Ideal.mem_primeCompl_iff]
       constructor
       · rintro ⟨y, ⟨a, ha, rfl⟩, rfl⟩
         show π a ∉ P'

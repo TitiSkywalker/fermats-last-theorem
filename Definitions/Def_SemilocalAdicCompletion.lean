@@ -1,5 +1,11 @@
-import Mathlib.RingTheory.Noetherian.Nilpotent
-import Definitions.Def_AdicCompletionRingFunctoriality
+module
+public import Mathlib.RingTheory.Noetherian.Nilpotent
+public import Definitions.Def_AdicCompletionRingFunctoriality
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u₁ u₂
 
@@ -18,7 +24,7 @@ theorem isArtinian_of_finite_of_smul_eq_zero (I : Ideal S) [IsArtinianRing (S �
   have hker : ∀ i : Fin k, (I : Submodule S S) ≤
       LinearMap.ker (LinearMap.toSpanSingleton S M (s i)) := by
     intro i r hr
-    simpa using hann r hr (s i)
+    exact hann r hr (s i)
   let ψ : ∀ _ : Fin k, (S ⧸ I) →ₗ[S] M :=
     fun i => Submodule.liftQ _ (LinearMap.toSpanSingleton S M (s i)) (hker i)
   let φ : (Fin k → S ⧸ I) →ₗ[S] M := LinearMap.lsum S (fun _ : Fin k => S ⧸ I) ℕ ψ
@@ -29,11 +35,11 @@ theorem isArtinian_of_finite_of_smul_eq_zero (I : Ideal S) [IsArtinianRing (S �
     simp only [φ, LinearMap.lsum_apply, LinearMap.coe_sum, Finset.sum_apply,
       LinearMap.coe_comp, Function.comp_apply, LinearMap.proj_apply]
     rw [Finset.sum_eq_single i]
-    · simp only [ψ, Pi.single_eq_same]
+    · simp only [Pi.single_eq_same]
       rw [show (1 : S ⧸ I) = Submodule.Quotient.mk (1 : S) from rfl, Submodule.liftQ_apply]
       simp
     · intro b _ hb
-      simp [Pi.single_eq_of_ne hb, ψ]
+      simp [Pi.single_eq_of_ne hb]
     · simp
   exact isArtinian_of_surjective _ φ hφ
 
@@ -95,7 +101,7 @@ theorem finite_setOf_isMaximal_and_le [IsArtinianRing (S ⧸ I)] :
     (f := fun Q : MaximalSpectrum (S ⧸ I) =>
       (⟨Q.asIdeal.comap (Ideal.Quotient.mk I),
         Ideal.comap_isMaximal_of_surjective _ Ideal.Quotient.mk_surjective,
-        by simpa [← RingHom.ker_eq_comap_bot, Ideal.mk_ker] using
+        by simpa [Ideal.mk_ker] using
           Ideal.ker_le_comap (Ideal.Quotient.mk I)⟩ :
         {P : Ideal S // P.IsMaximal ∧ I ≤ P})) ?_
   rintro ⟨P, hP, hIP⟩

@@ -1,11 +1,16 @@
-import Definitions.Def_LanglandsTunnell_JLData
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
-import Theorems.Thm_LanglandsTunnell_Converse_exists_ne_zero_valuation_eq_exp_neg
-import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
-import Theorems.Thm_LanglandsTunnell_Converse_sPart_shift
-import Theorems.Thm_LanglandsTunnell_Converse_sPartDual_eq_sPart_inv
-import Theorems.Thm_LanglandsTunnell_Converse_nonempty_sOrderReps
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLData
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_ne_zero_valuation_eq_exp_neg
+public import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
+public import Theorems.Thm_LanglandsTunnell_Converse_sPart_shift
+public import Theorems.Thm_LanglandsTunnell_Converse_sPartDual_eq_sPart_inv
+public import Theorems.Thm_LanglandsTunnell_Converse_nonempty_sOrderReps
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_isJLNice_of_forall_isNicePinned
 
 set_option autoImplicit false
@@ -324,11 +329,11 @@ private theorem isClosed_sphere_one (v : HeightOneSpectrum (𝓞 K)) :
     IsClosed {x : v.adicCompletion K | Valued.v x = 1} := by
   rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]
   intro y hy
-  simp only [Set.mem_compl_iff, Set.mem_setOf_eq] at hy
+  simp only [Set.mem_compl_iff] at hy
   by_cases hy0 : y = 0
   · subst hy0
     refine Filter.mem_of_superset (NumberField.AdelicBox.ball_mem_nhds (𝓞 K) K v 0 1 one_ne_zero) fun z hz => ?_
-    simp only [Set.mem_setOf_eq, sub_zero, map_one] at hz
+    simp only [sub_zero, map_one] at hz
     exact ne_of_lt hz
   · refine Filter.mem_of_superset (NumberField.AdelicBox.ball_mem_nhds (𝓞 K) K v y y hy0) fun z hz => ?_
     simp only [Set.mem_setOf_eq, Set.mem_compl_iff] at hz ⊢
@@ -468,7 +473,7 @@ private theorem norm_twistBase (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (v : �
     ‖twistBase μ v s‖ = (Ideal.absNorm v.1.asIdeal : ℝ) ^ (1 / 2 - s.re) := by
   rw [twistBase, norm_mul, hμ1, one_mul, Complex.norm_natCast_cpow_of_pos (absNorm_place_pos v.1)]
   congr 1
-  simp [Complex.sub_re]
+  simp
 
 private theorem norm_twistBase_lt_one (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (v : ↥S)
     (hμ1 : ‖((μ (uniformizerIdele K v.1) : ℂˣ) : ℂ)‖ = 1) {s : ℂ} (hs : 1 < s.re) : ‖twistBase μ v s‖ < 1 := by
@@ -574,7 +579,7 @@ theorem solution
   set p : ↥S → ℤ := fun v => (P v : ℤ) + (t v : ℤ) with hp
   set r : ↥S → ℤ := fun v => (P v : ℤ) with hr
   have hmpr : ∀ v, (m v : ℤ) = p v + r v := fun v => by
-    simp only [hm, hp, hr]
+    simp only [hm, hr]
     push_cast
     ring
   have hm1 : ∀ v, 1 ≤ m v := fun v => by
@@ -663,7 +668,7 @@ theorem solution
   have hfac : ∀ s : ℂ,
       cS s = (shiftDatum epsS ω m hm1 hε hωl Aelt hA A Ad p r κ hbdd hfloor hne).sFactor μ s * cD (1 - s) := by
     intro s
-    simp only [hcS, hcD, JLData.sFactor, shiftDatum, hκ]
+    simp only [hcS, hcD, JLData.sFactor, shiftDatum]
     rw [← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
     refine Finset.prod_congr rfl fun v _ => ?_
     rw [localOf_eq_unitPartS_mul v (-Aelt), hordA]

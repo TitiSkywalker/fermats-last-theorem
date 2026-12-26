@@ -1,8 +1,13 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import Mathlib.RingTheory.Noetherian.Basic
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_affSES_mid
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_affSES_mid
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicGeometry
 

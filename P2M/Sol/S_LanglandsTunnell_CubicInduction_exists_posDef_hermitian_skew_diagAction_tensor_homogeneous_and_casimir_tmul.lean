@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_posDef_hermitian_skew_diagAction_tensor_homogeneous_and_casimir_tmul
 
 set_option autoImplicit false
@@ -331,9 +337,9 @@ theorem form_monomial (γ β : σ →₀ ℕ) (c d : ℂ) :
   rw [form_eq_sum hS]
   by_cases hγβ : γ = β
   · subst hγβ
-    simp [coeff_monomial]
+    simp
   · rw [Finset.sum_pair hγβ, if_neg hγβ]
-    simp [coeff_monomial, hγβ, Ne.symm hγβ]
+    simp [hγβ, Ne.symm hγβ]
 
 end Form
 
@@ -435,7 +441,7 @@ theorem form_der_monomial {A : σ → σ → ℂ} (hA : ∀ i j, star (A i j) = 
   rw [← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun j _ => ?_
   have hk := ite_weight_swap α β j i
-  simp only [star_mul', star_natCast, neg_mul, neg_neg]
+  simp only [star_mul', star_natCast, neg_neg]
   split_ifs at hk ⊢ with h₁ h₂ h₃
   · rw [← h₂]
     linear_combination (A j i * c * star d) * hk
@@ -505,7 +511,7 @@ theorem D9_X (i j : Fin 3) (x : Fin 3 × Fin 3) :
 
 theorem admder_mul {τ : Type*} [Fintype τ] (A : τ → τ → ℂ) (p q : MvPolynomial τ ℂ) :
     FischerForm.admder A (p * q) = p * FischerForm.admder A q + q * FischerForm.admder A p := by
-  simp only [der_apply, Derivation.leibniz, smul_eq_mul, smul_eq_C_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
+  simp only [der_apply, Derivation.leibniz, smul_eq_C_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun a _ => ?_
   refine Finset.sum_congr rfl fun b _ => ?_
   ring
@@ -669,7 +675,7 @@ theorem FP_pos (p : admP) (hp : p ≠ 0) : 0 < (FP p p).re :=
   form_pos fun h => hp (symE_injective (by rw [h, map_zero]))
 
 theorem FP_D_skew (i j : Fin 3) (p q : admP) : FP (admD i j p) q = -FP p (admD i j q) := by
-  simp only [FP, symE_admD, D9]
+  simp only [FP, symE_admD]
   exact form_der_skew (A9_skew i j) _ _
 
 end WsB.TF
@@ -694,7 +700,7 @@ def coord (e : Module.Basis (Fin r) ℂ W) : P ⊗[ℂ] W ≃ₗ[ℂ] (Fin r →
 
 theorem coord_tmul (e : Module.Basis (Fin r) ℂ W) (p : P) (w : W) (k : Fin r) :
     coord e (p ⊗ₜ[ℂ] w) k = e.repr w k • p := by
-  simp [coord, TensorProduct.congr_tmul, TensorProduct.piScalarRightHom_tmul, Module.Basis.equivFun_apply]
+  simp [coord, TensorProduct.congr_tmul, TensorProduct.piScalarRightHom_tmul]
 
 theorem coord_map_left (e : Module.Basis (Fin r) ℂ W) (f : P →ₗ[ℂ] P) (x : P ⊗[ℂ] W) (k : Fin r) :
     coord e (TensorProduct.map f LinearMap.id x) k = f (coord e x k) := by
@@ -824,7 +830,7 @@ theorem BT_skew_right (e : Module.Basis (Fin r) ℂ W) (B : W → W → ℂ)
       | empty => simp [hB0]
       | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, hBadd, hBsmul, ih]
     rw [this]
-    simp [horth, Finset.sum_ite_eq']
+    simp [horth]
   have hc : ∀ k l : Fin r, (starRingEnd ℂ) (e.repr (g (e k)) l) = -e.repr (g (e l)) k := by
     intro k l
     rw [hrepr, hrepr, ← hsymm, hg, neg_neg]
@@ -892,7 +898,7 @@ def θ (i j : Fin 3) : P ⊗[ℂ] W →ₗ[ℂ] P ⊗[ℂ] W :=
 
 theorem θ_tmul (i j : Fin 3) (q : P) (w : W) :
     θ D ρ i j (q ⊗ₜ[ℂ] w) = q ⊗ₜ[ℂ] (ρ i j w) - (D i j q) ⊗ₜ[ℂ] w := by
-  simp only [θ, LinearMap.sub_apply, TensorProduct.map_tmul, LinearMap.id_apply]
+  simp only [θ, TensorProduct.map_tmul, LinearMap.id_apply]
   rfl
 
 theorem theta_mapsTo (hD : ∀ (i j : Fin 3) (N : ℕ) (q : P), q.IsHomogeneous N → (D i j q).IsHomogeneous N)
@@ -931,7 +937,7 @@ theorem isHomogeneous_derivation_monomial {σ : Type*}
       rw [nsmul_eq_mul, smul_eq_mul, ← mul_assoc]
       have h2 : ((b : MvPolynomial σ ℂ) * X a ^ (b - 1)).IsHomogeneous (b - 1) := by
         have := (isHomogeneous_X_pow (R := ℂ) a (b - 1)).C_mul (b : ℂ)
-        simpa using this
+        exact this
       have h3 := h2.mul (hδ a)
       rwa [Nat.sub_add_cancel (Nat.pos_of_ne_zero hb)] at h3
 

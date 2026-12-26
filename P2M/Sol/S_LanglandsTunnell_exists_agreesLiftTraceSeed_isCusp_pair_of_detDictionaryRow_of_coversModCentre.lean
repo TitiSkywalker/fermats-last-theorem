@@ -1,105 +1,30 @@
-import Definitions.Def_AutomorphicForm_ViaGeneralCuspNotion
-import Definitions.Def_NarrowRayClassGroup
-import Definitions.Def_LanglandsTunnell_DetDictionaryRow
-import Definitions.Def_LanglandsTunnell_P52Interface
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Definitions.Def_LanglandsTunnell_RealizationDictionary
-import Definitions.Def_TaylorWiles_Primes
-import Theorems.Thm_LanglandsTunnell_exists_finset_forall_inertia_eq_bot
-import Theorems.Thm_LanglandsTunnell_face_liftValuedUpToPartner_of_b_agreesAt_liftTraceSeed_detKer_sylowH
-import Theorems.Thm_LanglandsTunnell_exists_agreesAwayFromFinite_isGenuineCusp_of_raySymbol_eq_one
-import Theorems.Thm_LanglandsTunnell_exists_agreesFormalBaseChange_arithGenuineCuspRealizable_sylowH_of_quatH_of_unitary_resolvent
-import Theorems.Thm_LanglandsTunnell_exists_resolventSign_not_agreesAwayFromFinite_twist_sylowH_of_liftTraceSeed_quatH
-import Theorems.Thm_LanglandsTunnell_exists_forall_norm_a_le_of_formalBaseChange_agrees_liftTraceSeed
-import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-import Theorems.Thm_LanglandsTunnell_exists_genuineCuspRealization_weightOne_of_formalBaseChange_cubic_of_not_isGalois_of_not_agreesAwayFromFinite_twist
-import Theorems.Thm_LanglandsTunnell_not_isGalois_fixFld_sylowH
-import Theorems.Thm_LanglandsTunnell_exists_isConstantOnFibers_b_formalBaseChange_arithBoundedGenuineCuspRealizable_detKer_of_quatH
-import Theorems.Thm_LanglandsTunnell_exists_isArithBoundedGenuineCuspRealizable_pair_agrees_liftTraceSeed_quatH
-import Theorems.Thm_AutomorphicForm_SiegelCovering_coversModCentre_productionPinsGeneral_D_rat
-import Definitions.Def_LanglandsTunnell_QuatH
-import Definitions.Def_LanglandsTunnell_LiftTraceSeed
-import Definitions.Def_LanglandsTunnell_BcWeight
-import Theorems.Thm_LanglandsTunnell_agreesAwayFromFinite_or_twist_bcWeight_of_formalBaseChange_agree_sylowH
-import Theorems.Thm_LanglandsTunnell_exists_quadratic_rayClassChar_table_liftTraceSeed_quatH_of_detDictionaryRow
-import Theorems.Thm_LanglandsTunnell_exists_quadratic_rayClassChar_table_liftTraceSeed_sylowH_of_detDictionaryRow
-import Theorems.Thm_AutomorphicForm_isArithBoundedGenuineCuspRealizable_of_isArithGenuineCuspRealizable_of_coversModCentre
-import Definitions.Def_ArithFrobResidue
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_AutomorphicForm_HeckeEigensystemMap
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_AutomorphicForm_WindowedSiegelSet
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_LanglandsTunnell_C8Character
-import Definitions.Def_LanglandsTunnell_GalRep
-import Definitions.Def_LanglandsTunnell_IsAttached
-import Definitions.Def_LanglandsTunnell_IsGaloisAttachmentOf
-import Definitions.Def_LanglandsTunnell_Lift48
-import Definitions.Def_LanglandsTunnell_OctahedralDatum
-import Definitions.Def_LanglandsTunnell_SylowH
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LocalLanglands_HeckePair
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicVolume
-import Definitions.Def_RepTheory_SmoothVectors
-import Mathlib.Algebra.Group.Submonoid.Membership
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Sqrt
-import Definitions.Def_GaloisRep_ModThreeCyclotomic
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.Group.Conj
-import Mathlib.RingTheory.Valuation.Integral
-import Mathlib.Data.ZMod.QuotientRing
-import Definitions.Def_FrobeniusDensity_DegOneAsymptotic
-import Mathlib.FieldTheory.Fixed
-import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.GroupTheory.GroupAction.Defs
-import Mathlib.Algebra.Group.Subgroup.Actions
-import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import Mathlib.Data.Set.Card
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.RingTheory.Frobenius
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.RingTheory.Ideal.Pointwise
-import Mathlib.FieldTheory.Galois.IsGaloisGroup
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.Data.Nat.Totient
-import Mathlib.Tactic.Group
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.RingTheory.Ideal.Over
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ViaGeneralCuspNotion
+public import Definitions.Def_NarrowRayClassGroup
+public import Definitions.Def_LanglandsTunnell_DetDictionaryRow
+public import Definitions.Def_LanglandsTunnell_P52Interface
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Definitions.Def_LanglandsTunnell_RealizationDictionary
+public import Theorems.Thm_LanglandsTunnell_exists_finset_forall_inertia_eq_bot
+public import Theorems.Thm_LanglandsTunnell_face_liftValuedUpToPartner_of_b_agreesAt_liftTraceSeed_detKer_sylowH
+public import Theorems.Thm_LanglandsTunnell_exists_agreesAwayFromFinite_isGenuineCusp_of_raySymbol_eq_one
+public import Theorems.Thm_LanglandsTunnell_exists_agreesFormalBaseChange_arithGenuineCuspRealizable_sylowH_of_quatH_of_unitary_resolvent
+public import Theorems.Thm_LanglandsTunnell_exists_resolventSign_not_agreesAwayFromFinite_twist_sylowH_of_liftTraceSeed_quatH
+public import Theorems.Thm_LanglandsTunnell_exists_forall_norm_a_le_of_formalBaseChange_agrees_liftTraceSeed
+public import Theorems.Thm_LanglandsTunnell_exists_genuineCuspRealization_weightOne_of_formalBaseChange_cubic_of_not_isGalois_of_not_agreesAwayFromFinite_twist
+public import Theorems.Thm_LanglandsTunnell_not_isGalois_fixFld_sylowH
+public import Theorems.Thm_LanglandsTunnell_exists_isConstantOnFibers_b_formalBaseChange_arithBoundedGenuineCuspRealizable_detKer_of_quatH
+public import Theorems.Thm_LanglandsTunnell_exists_isArithBoundedGenuineCuspRealizable_pair_agrees_liftTraceSeed_quatH
+public import Theorems.Thm_LanglandsTunnell_agreesAwayFromFinite_or_twist_bcWeight_of_formalBaseChange_agree_sylowH
+public import Theorems.Thm_LanglandsTunnell_exists_quadratic_rayClassChar_table_liftTraceSeed_quatH_of_detDictionaryRow
+public import Theorems.Thm_LanglandsTunnell_exists_quadratic_rayClassChar_table_liftTraceSeed_sylowH_of_detDictionaryRow
+public import Definitions.Def_LanglandsTunnell_IsAttached
+public import Definitions.Def_LanglandsTunnell_IsGaloisAttachmentOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_agreesLiftTraceSeed_isCusp_pair_of_detDictionaryRow_of_coversModCentre
 attribute [-instance] LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN LanglandsTunnell.P2.Artin.primeAbove_liesOver LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal
 attribute [-instance] LanglandsTunnell.P2.Artin.primeAbove_finite AutomorphicForm.GaussTwist.instFiniteLocalGaussFactorValHeightOneSpectrumRingOfIntegersMemFinsetModulusPrimes AutomorphicForm.GaussTwist.instFintypeGaussIndex AutomorphicForm.GaussTwist.instCommGroupGaussIndex instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom RestrictedProduct.SecondCountableTopology_of_principal
@@ -138,7 +63,7 @@ private theorem sq_eq_trace_smul_sub_det_smul (A : Matrix (Fin 2) (Fin 2) R) :
     A * A = A.trace • A - A.det • (1 : Matrix (Fin 2) (Fin 2) R) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
+    simp [Matrix.mul_apply, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
 
 private theorem pow_add_two_eq (A : Matrix (Fin 2) (Fin 2) R) (k : ℕ) :
     A ^ (k + 2) = A.trace • A ^ (k + 1) - A.det • A ^ k := by
@@ -147,7 +72,7 @@ private theorem pow_add_two_eq (A : Matrix (Fin 2) (Fin 2) R) (k : ℕ) :
 
 private theorem satakePow_trace_det (A : Matrix (Fin 2) (Fin 2) R) :
     ∀ k : ℕ, satakePow k A.trace A.det = (A ^ k).trace
-  | 0 => by simp [Matrix.trace_one]
+  | 0 => by simp
   | 1 => by simp
   | (k + 2) => by
     rw [satakePow_add_two, satakePow_trace_det A (k + 1), satakePow_trace_det A k,
@@ -160,7 +85,7 @@ private def companion (s e : R) : Matrix (Fin 2) (Fin 2) R := !![0, -e; 1, s]
   simp [companion, Matrix.trace_fin_two]
 
 @[scoped simp] private theorem det_companion (s e : R) : (companion s e).det = e := by
-  simp [companion, Matrix.det_fin_two]
+  simp [companion]
 
 private theorem satakePow_eq_trace_companion_pow (k : ℕ) (s e : R) :
     satakePow k s e = (companion s e ^ k).trace := by
@@ -410,7 +335,7 @@ private def _root_.LanglandsTunnell.P0.redc (z : ℤ√(-2)) : ZMod 3 := ((z.re 
 p2m_export "LanglandsTunnell.P0" "redc"
 private theorem _root_.LanglandsTunnell.P0.red_eq_redc (z : ℤ√(-2)) : red z = _root_.LanglandsTunnell.P0.redc z := by
   rw [show z = ⟨z.re, z.im⟩ from rfl]
-  simp [red, _root_.LanglandsTunnell.P0.redc, Zsqrtd.lift, sub_eq_add_neg]
+  simp [red, _root_.LanglandsTunnell.P0.redc, sub_eq_add_neg]
 
 p2m_export "LanglandsTunnell.P0" "red_eq_redc"
 private theorem _root_.LanglandsTunnell.P0.map_red_eq_map_redc (m : _root_.LanglandsTunnell.P0.Mat) : m.map red = m.map _root_.LanglandsTunnell.P0.redc := by
@@ -1401,8 +1326,7 @@ private theorem card_quot_ratPrime (ℓ : ℕ) (hℓ : ℓ.Prime) :
   haveI : Fact ℓ.Prime := ⟨hℓ⟩
   have hid : (_root_.LanglandsTunnell.P5.ratPrime ⟨ℓ, hℓ⟩).asIdeal
       = (Ideal.span {((ℓ : ℕ) : ℤ)}).map (Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)).symm := by
-    simp [_root_.LanglandsTunnell.P5.ratPrime, Rat.HeightOneSpectrum.primesEquiv,
-      IsDedekindDomain.HeightOneSpectrum.ofPrime_asIdeal]
+    simp [_root_.LanglandsTunnell.P5.ratPrime, Rat.HeightOneSpectrum.primesEquiv]
   rw [hid]
   have hequiv := Ideal.quotientEquiv (Ideal.span {((ℓ : ℕ) : ℤ)})
     ((Ideal.span {((ℓ : ℕ) : ℤ)}).map (Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)).symm)
@@ -1563,8 +1487,7 @@ private theorem exists_conj_mem_sylowH_or_isRelDegree_three
   · exact Or.inl ⟨_, h3⟩
   right
   rw [mem_sylowH_iff_mem_redP16] at h1 h2 h3
-  simp only [map_mul, map_inv, inv_inv, MulEquiv.apply_symm_apply, Units.val_mul, val_cycU,
-    val_cycU_inv] at h2 h3
+  simp only [map_mul, map_inv, inv_inv, MulEquiv.apply_symm_apply, Units.val_mul, val_cycU_inv] at h2 h3
   have hdet : ((e σ : GL (Fin 2) (ZMod 3)) : M₃).det ≠ 0 := by
     rw [← Matrix.GeneralLinearGroup.val_det_apply]
     exact Units.ne_zero _
@@ -3589,7 +3512,7 @@ private theorem formalBaseChange_map (F K : Type) [Field F] [NumberField F] [Fie
     [Algebra (𝓞 F) (𝓞 K)] [Algebra.IsIntegral (𝓞 F) (𝓞 K)]
     {R S : Type} [CommRing R] [CommRing S] (ι : R →+* S) (π : HeckeEigensystem F R) :
     formalBaseChange F K (π.map ι) = (formalBaseChange F K π).map ι := by
-  simp only [formalBaseChange, HeckeEigensystem.map]
+  simp only [formalBaseChange]
   congr 1 <;> funext 𝔓
   · exact (map_satakePow ι _ _ _).symm
   · exact (map_pow ι _ _).symm
@@ -3882,7 +3805,7 @@ private theorem trace_pow_three_of_isRelDegree_three
     (M ^ 3).trace = -2 * M.trace ∧ (M ^ 3).det = M.det := by
   have h3 := hrel.2.1
   have hlt := hrel.2.2
-  have h1 : σ ∉ LanglandsTunnell.P5.sylowH e := by simpa using hlt 1 one_pos (by norm_num)
+  have h1 : σ ∉ LanglandsTunnell.P5.sylowH e := hlt 1 one_pos (by norm_num)
   have h2 : σ ^ 2 ∉ LanglandsTunnell.P5.sylowH e := hlt 2 two_pos (by norm_num)
   rw [LanglandsTunnell.P4.mem_sylowH_iff_mem_redP16, map_pow, LanglandsTunnell.P0.val_pow_three_eq, ← hred,
     LanglandsTunnell.P0.map_red_eq_map_redc] at h3
@@ -4481,8 +4404,7 @@ private theorem exists_agreesSeed_isCusp_pair {L : Type} [Field L] [NumberField 
          (LanglandsTunnell.P4.formalBaseChange_trans_b ℚ ↥(fixFld (detKer e)) ↥(fixFld (quatH e)) Φ 𝔓).symm⟩⟩
     exact agree_trans t1 (agree_trans hE₆ ((agree_symm h₆A).map iotaZsqrtdNegTwo))
 
-  have hvia0 : IsArithGenuineCuspRealizable ℚ (productionPinsGeneral ℚ) Φ := by
-    simpa using hvia 0
+  have hvia0 : IsArithGenuineCuspRealizable ℚ (productionPinsGeneral ℚ) Φ := hvia 0
   obtain ⟨SQ₀, hbQ⟩ := exists_finset_norm_b_eq_one_of_formalBaseChange_b_detKer e Φ hE
   have hE₆' : (formalBaseChange ℚ ↥(fixFld (quatH e)) Φ).AgreesAwayFromFinite
       ((P2.liftTraceSeed e (quatH e)).map iotaZsqrtdNegTwo) := by
@@ -4533,9 +4455,9 @@ private theorem exists_agreesSeed_isCusp_pair {L : Type} [Field L] [NumberField 
       (formalBaseChange ℚ ↥(fixFld (sylowH e))
         (if i = 0 then Φ else Φ.twist fun v => iotaZsqrtdNegTwo (chiNegThreeWeight v))) := by
     rcases hfib with h | h
-    · exact ⟨0, by simpa using agree_trans h hΦc₀⟩
+    · exact ⟨0, agree_trans h hΦc₀⟩
     · refine ⟨1, ?_⟩
-      simp only [h10, if_false]
+      simp only [h10]
       have htw := LanglandsTunnell.P4.agrees_formalBaseChange_twist ℚ ↥(fixFld (sylowH e)) Φ
         fun v => iotaZsqrtdNegTwo (chiNegThreeWeight v)
       rw [p4_bcWeight_eq_served] at htw

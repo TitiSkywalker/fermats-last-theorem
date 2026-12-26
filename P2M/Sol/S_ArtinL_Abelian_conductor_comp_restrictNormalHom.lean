@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ArtinL_Abelian
-import Theorems.Thm_ArtinL_Abelian_swanConductor_comp_restrictNormalHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_Abelian
+public import Theorems.Thm_ArtinL_Abelian_swanConductor_comp_restrictNormalHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_Abelian_conductor_comp_restrictNormalHom
 attribute [-instance] ValuationSubring.lowerRamificationGroup_normal IsLocalRing.lowerRamificationGroup_normal FixedPoints.isLocalRing_subring FixedPoints.isLocalHom_subring_subtype
 attribute [-simp] Ideal.inertia_top ValuationSubring.mem_lowerRamificationGroup IsLocalRing.pointwise_smul_maximalIdeal IsLocalRing.pointwise_smul_maximalIdeal_pow IsLocalRing.mem_lowerRamificationGroup IsLocalRing.upperRamificationGroup_zero IsLocalRing.upperRamificationIndex_zero IsLocalRing.herbrandPhi_zero ValuationSubring.herbrandPhi_zero IsLocalRing.mem_upperRamificationGroup IsLocalRing.lowerRamificationGroup_subgroupOf IsLocalRing.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_subgroupOf
@@ -260,7 +265,7 @@ theorem restrictNormalHom_mem_stabilizer {w' : InfinitePlace M} {σ : M ≃ₐ[K
       ((AlgEquiv.restrictNormalHom (K₁ := M) L σ).symm : L →+* L) =
         ((σ.symm : M ≃ₐ[K] M) : M →+* M).comp (algebraMap L M) := by
     ext y
-    simp only [RingHom.comp_apply, RingHom.coe_coe]
+    simp only [RingHom.comp_apply]
     have h := algebraMap_restrictNormalHom_apply (K := K) (L := L) σ⁻¹ y
     rw [map_inv] at h
     exact h

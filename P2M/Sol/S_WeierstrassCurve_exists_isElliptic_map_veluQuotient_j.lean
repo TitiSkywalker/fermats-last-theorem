@@ -1,6 +1,11 @@
-import Definitions.Def_WeierstrassCurve_VeluQuotientMap
-import Theorems.Thm_WeierstrassCurve_map_veluQuotient_image
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+public import Theorems.Thm_WeierstrassCurve_map_veluQuotient_image
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_isElliptic_map_veluQuotient_j
 
 namespace WeierstrassCurve

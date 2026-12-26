@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_LaurentSeries_eq_C_coeff_zero_of_isAlgebraic
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LaurentSeries_eq_C_coeff_zero_of_isAlgebraic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LaurentSeries_exists_valuationSubring_pow_eq_one_algebraMap_eq_of_pow_eq_one
 
 set_option autoImplicit false
@@ -33,7 +38,7 @@ theorem coe_eq_C_of_pow_eq_one {k₀ : Type*} [Field k₀] (K : IntermediateFiel
   apply LaurentSeries.eq_C_coeff_zero_of_isAlgebraic
   have hζ' : ((ζ : LaurentSeries k₀)) ^ n = 1 := by
     have := congrArg (fun z : K => (z : LaurentSeries k₀)) hζ
-    simpa using this
+    exact this
   refine IsIntegral.isAlgebraic ⟨X ^ n - 1, Polynomial.monic_X_pow_sub_C (1 : k₀) hn, ?_⟩
   simp [hζ']
 
@@ -51,7 +56,7 @@ theorem solution
   have hcn : c ^ n = 1 := by
     have h1 : ((ζ : LaurentSeries k₀)) ^ n = 1 := by
       have := congrArg (fun z : K => (z : LaurentSeries k₀)) hζ
-      simpa using this
+      exact this
     rw [hζC, ← map_pow] at h1
     have h2 : (HahnSeries.C (c ^ n) : LaurentSeries k₀) = HahnSeries.C 1 := by rw [h1, map_one]
     exact HahnSeries.C_injective h2

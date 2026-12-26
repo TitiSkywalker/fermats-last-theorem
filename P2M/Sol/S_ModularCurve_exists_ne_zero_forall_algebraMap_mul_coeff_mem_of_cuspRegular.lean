@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_exists_forall_coeff_smul_mem_of_forall_ord_neg
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Theorems.Thm_ModularCurve_exists_forall_coeff_smul_mem_of_forall_ord_neg
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_ne_zero_forall_algebraMap_mul_coeff_mem_of_cuspRegular
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_cuspidalDivisor₀ ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar
@@ -78,13 +81,13 @@ theorem solution
     apply hg0
     ext k
     have hk := congrArg (fun x : ↥(modularFunctionFieldBar M') => (x : LaurentSeries (AlgebraicClosure ℚ)).coeff k) h
-    simpa [hGdef, coeffEmb_coeff] using hk
+    simpa [hGdef] using hk
   have hJ0 : J ≠ 0 := by
     intro h
     apply jq_ne_zero
     ext k
     have hk := congrArg (fun x : ↥(modularFunctionFieldBar M') => (x : LaurentSeries (AlgebraicClosure ℚ)).coeff k) h
-    simpa [hJdef, coeffEmb_coeff] using hk
+    simpa [hJdef] using hk
 
   haveI := ModularCurve.isCurveOver_modularFunctionFieldBar M'
   obtain ⟨D, hD, -⟩ := HasPrincipalDivisors.exists_divisor (K := AlgebraicClosure ℚ)

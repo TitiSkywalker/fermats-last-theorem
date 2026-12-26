@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral_pullback_toBase_of_isDomain_tensorProduct_chartAlg
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral_pullback_toBase_of_isDomain_tensorProduct_chartAlg
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isIntegral_pullback_toBase_twoChartIntegralModel_qExpFunctionFieldC_of_charZero
 
 set_option autoImplicit false
@@ -48,7 +53,7 @@ theorem isDomain_tensor_subalgebra (Γ : Subgroup SL(2, ℤ)) (p : ℕ) [Fact p.
   have hlt : ∀ z, LinearMap.lTensor K 𝒪.val.toLinearMap z = ι z := fun z => by
     induction z using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [ι, Algebra.TensorProduct.map_tmul, LinearMap.lTensor_tmul]
+    | tmul a b => simp [ι, Algebra.TensorProduct.map_tmul]
     | add u v hu hv => rw [map_add, map_add, hu, hv]
   have hι : Function.Injective ι := by
     have h := Module.Flat.lTensor_preserves_injective_linearMap (M := K) 𝒪.val.toLinearMap Subtype.val_injective

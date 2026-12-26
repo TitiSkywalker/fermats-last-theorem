@@ -1,15 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_ModularCurve_exists_natural_algHom_qExpFunctionFieldC_gamma1_of_transcendental_j
-import Theorems.Thm_AlgebraicCurve_Place_ord_restrictAlong_eq_natCard_algHom_of_isGalois
-import Theorems.Thm_ModularCurve_exists_equivariant_torsion_reduction_ofJ
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Theorems.Thm_ModularCurve_exists_natural_algHom_qExpFunctionFieldC_gamma1_of_transcendental_j
+public import Theorems.Thm_AlgebraicCurve_Place_ord_restrictAlong_eq_natCard_algHom_of_isGalois
+public import Theorems.Thm_ModularCurve_exists_equivariant_torsion_reduction_ofJ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_isGalois_ord_dvd_twelve_qExpFunctionFieldC_gammaH_of_char_two
 attribute [-instance] ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors
 attribute [-instance] AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
@@ -42,8 +44,7 @@ section E0
 
 variable (K : Type*) [Field K] [CharP K 2]
 
-lemma two_eq_zero : (2 : K) = 0 := by
-  simpa using CharP.cast_eq_zero K 2
+lemma two_eq_zero : (2 : K) = 0 := CharP.cast_eq_zero K 2
 
 lemma three_eq_one : (3 : K) = 1 := by
   linear_combination two_eq_zero K
@@ -52,8 +53,7 @@ def E0 : WeierstrassCurve K := ⟨0, 0, 1, 0, 0⟩
 
 lemma E0_Δ : (E0 K).Δ = 1 := by
   have h2 := two_eq_zero K
-  simp only [E0, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈]
+  simp only [E0, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]
   linear_combination (-14 : K) * h2
 
 scoped instance E0_isElliptic : (E0 K).IsElliptic := ⟨by rw [E0_Δ]; exact isUnit_one⟩
@@ -81,7 +81,7 @@ lemma smul_E0_eq_iff (γ : VariableChange K) :
     have e4 := congrArg WeierstrassCurve.a₄ h
     have e6 := congrArg WeierstrassCurve.a₆ h
     simp only [variableChange_a₂, variableChange_a₃, variableChange_a₄, variableChange_a₆, E0, h2,
-      h3K, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub, mul_one, one_mul] at e1 e3 e4 e6
+      h3K, mul_zero, zero_mul, zero_add, sub_zero, zero_sub, mul_one, one_mul] at e1 e3 e4 e6
     rw [← hv_def] at e1 e3 e4 e6
     have e1' := (mul_eq_zero.mp e1).resolve_left (pow_ne_zero 2 hv)
     have e4' := (mul_eq_zero.mp e4).resolve_left (pow_ne_zero 4 hv)
@@ -133,7 +133,7 @@ lemma negE0_mul_self : negE0 K * negE0 K = 1 := by
   · simp [negE0]
   · simp [negE0]
   · simp [negE0]
-  · simp only [negE0, Units.val_one, one_pow, mul_one, mul_zero, add_zero]
+  · simp only [negE0, Units.val_one, one_pow, mul_one, mul_zero]
     linear_combination two_eq_zero K
 
 lemma vcXInv_negE0 (x : K) : vcXInv (negE0 K) x = x := by
@@ -141,7 +141,7 @@ lemma vcXInv_negE0 (x : K) : vcXInv (negE0 K) x = x := by
 
 lemma vcYInv_negE0 (x y : K) : vcYInv (negE0 K) x y = (E0 K).toAffine.negY x y := by
   simp only [vcYInv, negE0, Affine.negY, inv_one, Units.val_one, one_pow, one_mul, zero_mul,
-    sub_zero, E0]
+    E0]
   linear_combination y * two_eq_zero K
 
 end E0
@@ -165,8 +165,7 @@ lemma natCard_cube_eq_one : Nat.card {x : K // x ^ 3 = 1} = 3 := by
     rw [Nat.cast_ofNat, three_eq_one K]; exact one_ne_zero
   have hsep : (Polynomial.X ^ 3 - Polynomial.C (1 : K)).Separable := Polynomial.separable_X_pow_sub_C 1 h3 one_ne_zero
   have := natCard_eq_natDegree hsep {x : K | x ^ 3 = 1} (fun x => by
-    simp only [Set.mem_setOf_eq, map_sub, map_pow, Polynomial.aeval_X, Polynomial.aeval_C,
-      map_one]
+    simp only [Set.mem_setOf_eq, map_sub, map_pow, Polynomial.aeval_X, Polynomial.aeval_C]
     exact sub_eq_zero.symm)
   rw [Polynomial.natDegree_X_pow_sub_C] at this
   exact this
@@ -192,7 +191,7 @@ lemma natCard_pow_four_eq_self : Nat.card {s : K // s ^ 4 = s} = 4 := by
       rw [this, zero_mul, zero_sub]
     rw [hd]; ring
   have := natCard_eq_natDegree hsep {s : K | s ^ 4 = s} (fun x => by
-    simp only [Set.mem_setOf_eq, map_sub, map_pow, Polynomial.aeval_X]
+    simp only [map_sub, map_pow, Polynomial.aeval_X]
     exact sub_eq_zero.symm)
   rw [show (Polynomial.X ^ 4 - Polynomial.X : K[X]).natDegree = 4 by compute_degree!] at this
   exact this
@@ -636,7 +635,7 @@ theorem main :
   have hEtr : Transcendental K E.j := by
     rw [hEj]
     intro halg
-    exact ht (by simpa using halg.algebraMap (A := Ω))
+    exact ht (halg.algebraMap (A := Ω))
   have hσt : ∀ σ : Ω ≃ₐ[K⟮t⟯] Ω, σ t = t := fun σ => σ.commutes tk
   let act : (Ω ≃ₐ[K⟮t⟯] Ω) →
       (E.baseChange Ω).toAffine.Point →+ (E.baseChange Ω).toAffine.Point :=

@@ -1,7 +1,13 @@
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ResidualEquiv
-import P2M.Util
-import P2M.Sol.S_ResidualGaloisRep_forall_indexTwo_stable_eq_bot_or_top_baseChangeAlong
+module
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_ResidualEquiv
+public import P2M.Util
+public import P2M.Sol.S_ResidualGaloisRep_forall_indexTwo_stable_eq_bot_or_top_baseChangeAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem ResidualGaloisRep.forall_indexTwo_stable_eq_bot_or_top_baseChangeAlong

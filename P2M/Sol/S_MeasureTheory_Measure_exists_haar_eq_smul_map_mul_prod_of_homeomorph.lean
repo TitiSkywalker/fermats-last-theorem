@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_Measure_exists_haar_eq_smul_map_mul_prod_of_homeomorph
 
 set_option autoImplicit false
@@ -19,8 +25,7 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Sp
 theorem isClosed_left (he : ∀ p : T × S, e p = (p.1 : G) * (p.2 : G)) : IsClosed (T : Set G) := by
   have h : (T : Set G) = e '' ((Set.univ : Set T) ×ˢ ({1} : Set S)) := by
     ext g
-    simp only [SetLike.mem_coe, Set.mem_image, Set.mem_prod, Set.mem_univ, true_and, Set.mem_singleton_iff,
-      Prod.exists]
+    simp only [SetLike.mem_coe, Set.mem_image, Set.mem_prod, Set.mem_univ, true_and, Prod.exists]
     constructor
     · intro hg; exact ⟨⟨g, hg⟩, 1, rfl, by rw [he]; simp⟩
     · rintro ⟨t, s, rfl, rfl⟩; rw [he]; simpa using t.2
@@ -75,7 +80,7 @@ theorem exists_haar_eq_smul_map (he : ∀ p : T × S, e p = (p.1 : G) * (p.2 : G
       simp only [Function.comp_apply, hems, e'.symm_apply_apply]
       apply e'.injective
       rw [e'.apply_symm_apply, Prod.mk_mul_mk, he', he']
-      simp only [Subgroup.coe_mul, mul_inv_rev, hL]
+      simp only [Subgroup.coe_mul, hL]
       group
     have hLμ : Measure.map L μ = μ := by
       have : L = (fun x => x * ((s₀ : S) : G)⁻¹) ∘ (fun x => (t₀ : G) * x) := by funext x; rfl

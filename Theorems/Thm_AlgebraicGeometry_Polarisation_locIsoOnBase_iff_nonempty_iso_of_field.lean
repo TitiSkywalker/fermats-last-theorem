@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_PolarisationPicZero
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Polarisation_locIsoOnBase_iff_nonempty_iso_of_field
+module
+public import Definitions.Def_AlgebraicGeometry_PolarisationPicZero
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import P2M.Sol.S_AlgebraicGeometry_Polarisation_locIsoOnBase_iff_nonempty_iso_of_field
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

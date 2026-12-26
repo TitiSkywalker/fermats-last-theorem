@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_CuspForm_vadd_inv_pow_eq_of_slash_heckeDiagMatrix_invariant
-import Theorems.Thm_CuspForm_eq_zero_of_forall_vadd_inv_pow_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_CuspForm_vadd_inv_pow_eq_of_slash_heckeDiagMatrix_invariant
+public import Theorems.Thm_CuspForm_eq_zero_of_forall_vadd_inv_pow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_eq_zero_of_slash_heckeDiagMatrix_slash_eq_of_mem_Gamma1
 attribute [-instance] Ihara.instGroupIharaAmalgam
 attribute [-simp] Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.coe_iota1 Ihara.coe_iota1SL Ihara.iota1Mat_apply_one_zero Ihara.iota1Mat_apply_zero_zero Ihara.iota1Mat_apply_zero_one Ihara.iota1Mat_apply_one_one Ihara.coe_iota0 Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway
@@ -41,7 +46,7 @@ theorem det_eq (g : SL(2, ℤ)) : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by
 
 theorem det_mod {N : ℕ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 N) :
     ((γ 0 0 : ℤ) : ZMod N) * ((γ 1 1 : ℤ) : ZMod N) = 1 := by
-  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := by simpa using Gamma0_mem.mp hγ
+  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := Gamma0_mem.mp hγ
   have := congrArg (Int.cast : ℤ → ZMod N) (det_eq γ)
   push_cast at this
   rw [hc] at this
@@ -51,11 +56,11 @@ theorem mem_Gamma1_iff_of_mem_Gamma0 {N : ℕ} {γ : SL(2, ℤ)} (hγ : γ ∈ G
     γ ∈ Gamma1 N ↔ ((γ 1 1 : ℤ) : ZMod N) = 1 := by
   rw [Gamma1_mem]
   constructor
-  · rintro ⟨-, h, -⟩; simpa using h
+  · rintro ⟨-, h, -⟩; exact h
   · intro hd
     have ha : ((γ 0 0 : ℤ) : ZMod N) = 1 := by
       have := det_mod γ hγ; rw [hd, mul_one] at this; exact this
-    exact ⟨by simpa using ha, by simpa using hd, by simpa using Gamma0_mem.mp hγ⟩
+    exact ⟨ha, hd, Gamma0_mem.mp hγ⟩
 
 theorem inv_mul_apply_one_one (γ₁ γ₂ : SL(2, ℤ)) :
     (γ₁⁻¹ * γ₂) 1 1 = -(γ₁ 1 0) * γ₂ 0 1 + γ₁ 0 0 * γ₂ 1 1 := by
@@ -67,7 +72,7 @@ theorem inv_mul_mem_Gamma1_iff {N : ℕ} {γ₁ γ₂ : SL(2, ℤ)} (h₁ : γ�
     γ₁⁻¹ * γ₂ ∈ Gamma1 N ↔ ((γ₁ 1 1 : ℤ) : ZMod N) = ((γ₂ 1 1 : ℤ) : ZMod N) := by
   have hmem : γ₁⁻¹ * γ₂ ∈ Gamma0 N := mul_mem (inv_mem h₁) h₂
   rw [mem_Gamma1_iff_of_mem_Gamma0 hmem, inv_mul_apply_one_one]
-  have hc : ((γ₁ 1 0 : ℤ) : ZMod N) = 0 := by simpa using Gamma0_mem.mp h₁
+  have hc : ((γ₁ 1 0 : ℤ) : ZMod N) = 0 := Gamma0_mem.mp h₁
   have hdet := det_mod γ₁ h₁
   push_cast
   rw [hc, neg_zero, zero_mul, zero_add]
@@ -163,7 +168,7 @@ theorem mapGL_mul_heckeDiagMatrix (hp : p ≠ 0) (r : SL(2, ℤ)) (e : ℤ) (he 
   have he' : ((r 0 1 : ℤ) : ℝ) = (p : ℝ) * (e : ℝ) := by exact_mod_cast he
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [hp, Matrix.mul_apply, Fin.sum_univ_two, conjRep, he'] <;> ring
+    simp [hp, Matrix.mul_apply, conjRep, he'] <;> ring
 
 end Reps
 

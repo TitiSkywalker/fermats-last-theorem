@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Theorems.Thm_AutomorphicForm_moduleFinite_and_continuousSMul_real_tensor_infiniteAdeleRing_and_continuous_algebraNorm_det
-import Theorems.Thm_AutomorphicForm_exists_linearEquiv_twistedCommutant_tensor_mulVec_tmul_of_mul_map_mem_center_of_forall_ne_scalar
-import Theorems.Thm_AutomorphicForm_exists_mul_map_eq_scalar_and_forall_isUnit_of_normString_eq_toTensorGL_centralScalar_of_forall_ne_scalar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Theorems.Thm_AutomorphicForm_moduleFinite_and_continuousSMul_real_tensor_infiniteAdeleRing_and_continuous_algebraNorm_det
+public import Theorems.Thm_AutomorphicForm_exists_linearEquiv_twistedCommutant_tensor_mulVec_tmul_of_mul_map_mem_center_of_forall_ne_scalar
+public import Theorems.Thm_AutomorphicForm_exists_mul_map_eq_scalar_and_forall_isUnit_of_normString_eq_toTensorGL_centralScalar_of_forall_ne_scalar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_pos_forall_norm_le_mul_norm_archIdent_sum_smul_mulVec_tmul_of_linearIndependent_of_span_eq
 
 set_option autoImplicit false
@@ -78,7 +82,7 @@ theorem solution
     show Continuous fun cc : Fin n₂ → ℝ =>
       AutomorphicForm.archIdentHomeomorph K L (((∑ k, cc k • e₂ k).mulVec w) i)
     refine (AutomorphicForm.archIdentHomeomorph K L).continuous.comp ?_
-    simp only [Matrix.mulVec, dotProduct]
+    simp only [Matrix.mulVec]
     refine continuous_finset_sum _ fun j _ => ?_
     refine Continuous.mul ?_ continuous_const
     have : (fun cc : Fin n₂ → ℝ => (∑ k, cc k • e₂ k) i j) = fun cc => ∑ k, cc k • e₂ k i j := by
@@ -155,7 +159,7 @@ theorem solution
     have hXw : (∑ k, cc k • e₂ k).mulVec w = 0 := by
       funext i
       have hi := congr_fun h0 i
-      simp only [hΦ, Pi.zero_apply] at hi
+      simp only [Pi.zero_apply] at hi
       have h1 : AutomorphicForm.archIdent K L (((∑ k, cc k • e₂ k).mulVec w) i) = 0 :=
         (map_eq_zero_iff _ (InfiniteAdeleRing.ringEquiv_mixedSpace L).injective).mp hi
       rw [← AutomorphicForm.archIdentEquiv_apply] at h1

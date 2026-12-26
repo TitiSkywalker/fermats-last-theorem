@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_integral_twistedConj_prod_mul_eq_mul_integral_integral_of_sigmaCentralizer
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SigmaCentralizer
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_integral_twistedConj_prod_mul_eq_mul_integral_integral_of_sigmaCentralizer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

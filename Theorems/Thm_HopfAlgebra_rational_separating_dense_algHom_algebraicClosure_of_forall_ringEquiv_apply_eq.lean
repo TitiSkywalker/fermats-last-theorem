@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_rational_separating_dense_algHom_algebraicClosure_of_forall_ringEquiv_apply_eq
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_rational_separating_dense_algHom_algebraicClosure_of_forall_ringEquiv_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem HopfAlgebra.rational_separating_dense_algHom_algebraicClosure_of_forall_ringEquiv_apply_eq
     (K : Type) [CommRing K] [HopfAlgebra ℤ K] [Module.Flat ℤ K]

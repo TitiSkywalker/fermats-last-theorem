@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_ModularCurve_mem_adjoin_jq_inv_of_isIntegral_and_exists_mul_eq
-import Theorems.Thm_ModularCurve_functionFieldGeneration
-import Theorems.Thm_ModularCurve_functionFieldGeneration_iff_full_eq
-import Theorems.Thm_ModularCurve_IgusaScheme_exists_algHom_chartAlgInf_coeff_zero_and_mem_nonunits_of_not_dvd
-import Theorems.Thm_Subalgebra_exists_mul_mem_map_ker_of_eval_derivative_map_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
+public import Theorems.Thm_ModularCurve_mem_adjoin_jq_inv_of_isIntegral_and_exists_mul_eq
+public import Theorems.Thm_ModularCurve_functionFieldGeneration
+public import Theorems.Thm_ModularCurve_IgusaScheme_exists_algHom_chartAlgInf_coeff_zero_and_mem_nonunits_of_not_dvd
+public import Theorems.Thm_Subalgebra_exists_mul_mem_map_ker_of_eval_derivative_map_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_exists_mul_eq_natCast_mul_add_jInvChartInf_mul_of_coeff_zero_mem
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.qExpandAlgHomC_apply ModularCurve.jqNModC_one AlgebraicCurve.Place.mk.injEq AlgebraicCurve.Divisor.degree_single AlgebraicCurve.Divisor.smul_single AlgebraicCurve.Place.smul_toValuationSubring AlgebraicCurve.Place.heightOneSpectrum_asIdeal AlgebraicCurve.Place.coe_algebraMap AlgebraicCurve.Place.ord_one AlgebraicCurve.Place.coe_smulRingEquiv_apply AlgebraicCurve.Pic0.coe_degZeroSMulHom AlgebraicCurve.Place.deg_smul AlgebraicCurve.Pic0.mk_zero AlgebraicCurve.Place.mk.sizeOf_spec AlgebraicCurve.Divisor.degree_smul AlgebraicCurve.Pic0.mk_add AlgebraicCurve.Place.ord_zero AlgebraicCurve.Place.ofHeightOneSpectrum_toValuationSubring ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff
@@ -36,7 +40,7 @@ def 𝒪 : Subring Λ := (Valued.v : Valuation Λ ℤᵐ⁰).integer
 theorem mem_𝒪_iff (f : Λ) : f ∈ 𝒪 ↔ ∀ n : ℤ, n < 0 → f.coeff n = 0 := by
   rw [𝒪, Valuation.mem_integer_iff]
   have h := LaurentSeries.valuation_le_iff_coeff_lt_eq_zero (K := ℚ) (D := 0) (f := f)
-  simpa using h
+  exact h
 
 theorem exists_powerSeries_of_mem_𝒪 {f : Λ} (hf : f ∈ 𝒪) : ∃ F : PowerSeries ℚ, (F : Λ) = f :=
   (LaurentSeries.val_le_one_iff_eq_coe (K := ℚ) f).mp hf
@@ -72,7 +76,7 @@ def ρ : ↥𝒪 →+* ℚ where
 theorem coeff_zero_mul {f g : Λ} (hf : f ∈ 𝒪) (hg : g ∈ 𝒪) :
     (f * g).coeff 0 = f.coeff 0 * g.coeff 0 := by
   have := map_mul ρ ⟨f, hf⟩ ⟨g, hg⟩
-  simpa using this
+  exact this
 
 theorem inv_mem_𝒪_and_coeff {f : Λ} (hf : f ∈ 𝒪) (h0 : f.coeff 0 ≠ 0) :
     f⁻¹ ∈ 𝒪 ∧ f⁻¹.coeff 0 = (f.coeff 0)⁻¹ := by
@@ -187,9 +191,9 @@ theorem inP_iff (x : Zp p) : InP p (x : ℚ) ↔ x ∈ IsLocalRing.maximalIdeal 
   rw [mem_maximalIdeal_iff]
   constructor
   · rintro ⟨c, hc, h⟩
-    exact ⟨⟨c, hc⟩, Subtype.ext (by simpa using h)⟩
+    exact ⟨⟨c, hc⟩, Subtype.ext (h)⟩
   · rintro ⟨c, hc⟩
-    exact ⟨c, c.2, by simpa using congrArg (fun z : Zp p => (z : ℚ)) hc⟩
+    exact ⟨c, c.2, congrArg (fun z : Zp p => (z : ℚ)) hc⟩
 
 theorem not_inP_iff_isUnit (x : Zp p) : ¬ InP p (x : ℚ) ↔ IsUnit x := by
   rw [inP_iff, ← IsLocalRing.notMem_maximalIdeal]

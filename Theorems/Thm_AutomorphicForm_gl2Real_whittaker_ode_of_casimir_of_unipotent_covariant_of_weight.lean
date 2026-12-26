@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_gl2Real_whittaker_ode_of_casimir_of_unipotent_covariant_of_weight
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_gl2Real_whittaker_ode_of_casimir_of_unipotent_covariant_of_weight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

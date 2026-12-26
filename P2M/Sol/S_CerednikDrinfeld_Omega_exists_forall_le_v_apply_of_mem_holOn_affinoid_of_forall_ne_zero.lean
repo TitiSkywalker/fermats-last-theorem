@@ -1,7 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_forall_le_v_apply_of_v_sub_lt_of_forall_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_forall_le_v_apply_of_v_sub_lt_of_forall_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_forall_le_v_apply_of_mem_holOn_affinoid_of_forall_ne_zero
 
 set_option autoImplicit false
@@ -422,7 +426,7 @@ private theorem _root_.CoverDrv.exists_generic_disc (x π : K) (hπ : π ≠ 0) 
         rw [Valuation.map_sub_swap]
         have e2 : (b - x) / π - y' = ((b - x) / π - 0) - (y' - 0) := by ring
         rw [sub_zero] at *
-        exact Valuation.map_sub_eq_of_lt_left _ (by simpa using hy'.trans_lt h1)
+        exact Valuation.map_sub_eq_of_lt_left _ (hy'.trans_lt h1)
       rw [this]
       exact le_mul_of_one_le_right' h1.le
 

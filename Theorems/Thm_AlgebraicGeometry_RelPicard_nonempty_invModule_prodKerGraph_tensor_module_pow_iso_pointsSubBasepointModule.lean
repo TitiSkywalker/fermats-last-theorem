@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelPicardAbelJacobiFamily
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_RelPicard_nonempty_invModule_prodKerGraph_tensor_module_pow_iso_pointsSubBasepointModule
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelPicardAbelJacobiFamily
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
+public import P2M.Sol.S_AlgebraicGeometry_RelPicard_nonempty_invModule_prodKerGraph_tensor_module_pow_iso_pointsSubBasepointModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

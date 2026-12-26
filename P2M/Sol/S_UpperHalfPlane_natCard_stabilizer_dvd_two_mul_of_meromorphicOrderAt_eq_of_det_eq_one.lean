@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq_of_det_eq_one
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem det_val_pos {g : GL (Fin 2) ℝ} (hg : Matrix.GeneralLinearGroup.det g =
 
 theorem val_det_eq_one {g : GL (Fin 2) ℝ} (hg : Matrix.GeneralLinearGroup.det g = 1) : g.val.det = 1 := by
   have := congrArg Units.val hg
-  simpa [Matrix.GeneralLinearGroup.val_det_apply] using this
+  simpa using this
 
 theorem coe_smul_eq {g : GL (Fin 2) ℝ} (hg : Matrix.GeneralLinearGroup.det g = 1) (z : ℍ) :
     ((g • z : ℍ) : ℂ) = num g z / denom g z :=
@@ -37,7 +43,7 @@ theorem bottom_row_eq {c d c' d' : ℝ} (τ : ℍ)
     (h : (c : ℂ) * τ + d = (c' : ℂ) * τ + d') : c = c' ∧ d = d' := by
   have him := congrArg Complex.im h
   simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
-    zero_mul, add_zero, UpperHalfPlane.coe_im, UpperHalfPlane.coe_re] at him
+    zero_mul, add_zero, UpperHalfPlane.coe_re] at him
   have hc : c = c' := mul_right_cancel₀ τ.im_pos.ne' him
   subst hc
   refine ⟨rfl, ?_⟩

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Height_logHeight_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Height_logHeight_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Height_mulHeightBound_map_le
 
 open Height NumberField
@@ -93,7 +98,7 @@ private lemma mhb_finprod_tuple [Algebra K L] {ι : Type*} [Finite ι] {x : ι �
   have hxL : (fun i => algebraMap K L (x i)) ≠ 0 := by
     obtain ⟨j, hj⟩ := Function.ne_iff.mp hx
     refine Function.ne_iff.mpr ⟨j, fun hcontra => hj ?_⟩
-    have : algebraMap K L (x j) = 0 := by simpa using hcontra
+    have : algebraMap K L (x j) = 0 := hcontra
     exact (map_eq_zero (algebraMap K L)).mp this
 
   have hlog := Height.logHeight_algebraMap (K := K) (L := L) x
@@ -169,7 +174,7 @@ private theorem mhb_local_L [Algebra K L] {ι ι' : Type*} [Finite ι'] [Nonempt
   cases i with
   | none => simp [mhb_tuple]
   | some js =>
-    simp only [Equiv.optionCongr_apply, Option.map_some, Option.elim_some, mhb_tuple]
+    simp only [Equiv.optionCongr_apply, Option.map_some, Option.elim_some]
     rw [MvPolynomial.coeff_map]
     rfl
 

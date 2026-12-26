@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_BaseChangeAlong_exists_iso
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_Iso_subsingleton
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_BaseChangeAlong_exists_iso
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_Iso_subsingleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_BaseChangeAlong_tau_unique
 
 set_option autoImplicit false

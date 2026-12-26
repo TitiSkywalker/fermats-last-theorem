@@ -1,15 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LambdaSeries
-import Theorems.Thm_ModularCurve_exists_pow_mul_minpoly_lambdaNModC_coeff_mem_adjoin
-import Theorems.Thm_ModularCurve_minpoly_lambdaNModC_coeff_coeff_eq_zero_of_neg
-import Theorems.Thm_ModularCurve_mem_adjoin_lambdaModC_of_pow_mul_mem
-import Theorems.Thm_Polynomial_mem_range_aeval_of_isCoprime_of_pow_mul_eq
-import Theorems.Thm_ModularCurve_transcendental_lambdaModC
-import Theorems.Thm_ModularCurve_exists_algEquiv_full_four_mul_lambdaModC_eq_sixteenth_sub
-import Theorems.Thm_ModularCurve_finrank_adjoin_lambdaModC_adjoin_lambdaNModC
-import Theorems.Thm_ModularCurve_lambdaModC_mem_modularFunctionFieldFull_four
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LambdaSeries
+public import Theorems.Thm_ModularCurve_exists_pow_mul_minpoly_lambdaNModC_coeff_mem_adjoin
+public import Theorems.Thm_ModularCurve_minpoly_lambdaNModC_coeff_coeff_eq_zero_of_neg
+public import Theorems.Thm_ModularCurve_mem_adjoin_lambdaModC_of_pow_mul_mem
+public import Theorems.Thm_Polynomial_mem_range_aeval_of_isCoprime_of_pow_mul_eq
+public import Theorems.Thm_ModularCurve_exists_algEquiv_full_four_mul_lambdaModC_eq_sixteenth_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_minpoly_lambdaNModC_coeff_mem_adjoin
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation
 attribute [-instance] AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
@@ -77,7 +79,7 @@ theorem pow (hx : SuppGE a x) : ∀ m : ℕ, SuppGE (m * a) (x ^ m)
   | 0 => by rw [pow_zero, Nat.cast_zero, zero_mul]; exact one'
   | m + 1 => by rw [pow_succ, Nat.cast_succ, add_mul, one_mul]; exact (pow hx m).mul hx
 
-theorem pow0 (hx : SuppGE 0 x) (m : ℕ) : SuppGE 0 (x ^ m) := by simpa using hx.pow m
+theorem pow0 (hx : SuppGE 0 x) (m : ℕ) : SuppGE 0 (x ^ m) := hx.pow m
 
 theorem qExpand' (hx : SuppGE a x) (N : ℕ) [NeZero N] : SuppGE (N * a) (ModularCurve.qExpand R N x) := by
   intro k hk
@@ -157,13 +159,13 @@ theorem suppGE_lambdaInt_and_coeff : SuppGE 1 lambdaInt ∧ lambdaInt.coeff 1 = 
       PowerSeries.coeff_zero_eq_constantCoeff, constantCoeff_etaProd]
   have hAs : SuppGE 0 A := hE.pow0 8
   have hA0 : A.coeff 0 = 1 := by rw [hA, coeff_pow_of_suppGE_zero hE, hE0, one_pow]
-  have hXs : SuppGE 0 X := by rw [hX]; simpa using (hE.pow0 16).qExpand' 4
+  have hXs : SuppGE 0 X := by rw [hX]; exact (hE.pow0 16).qExpand' 4
   have hX0 : X.coeff 0 = 1 := by
     have h := qExpand_coeff_mul 4 (HahnSeries.ofPowerSeries ℤ ℤ etaProd ^ 16) 0
     rw [mul_zero] at h
     rw [hX, h, coeff_pow_of_suppGE_zero hE, hE0, one_pow]
   have hD : SuppGE 0 (HahnSeries.ofPowerSeries ℤ ℤ dedekindEtaUnitInv) := SuppGE.ofPowerSeries' _
-  have hYs : SuppGE 0 Y := by rw [hY]; simpa using hD.qExpand' 2
+  have hYs : SuppGE 0 Y := by rw [hY]; exact hD.qExpand' 2
   have hY0 : Y.coeff 0 = 1 := by
     have h := qExpand_coeff_mul 2 (HahnSeries.ofPowerSeries ℤ ℤ dedekindEtaUnitInv) 0
     rw [mul_zero] at h
@@ -202,7 +204,7 @@ local notation "C16" => (HahnSeries.C (1 / 16 : ℚ) : LaurentSeries ℚ)
 theorem coeff_one_sub : (1 - 16 * μ).coeff 0 = 1 := by
   rw [sub_eq_add_neg, HahnSeries.coeff_add, HahnSeries.coeff_neg, coeff_one_zero]
   have h : SuppGE (0 + 1) (16 * μ) := (SuppGE.ofNat' 16).mul suppGE_mu
-  rw [coeff_zero_of_suppGE_one (by simpa using h)]; ring
+  rw [coeff_zero_of_suppGE_one (h)]; ring
 
 theorem one_sub_ne_zero : (1 : L) - 16 * μ ≠ 0 := by
   intro h

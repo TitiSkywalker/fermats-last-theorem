@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_hasValue_iff_mem_and_eq_or_ord_sub_pos
 
 p2m_open "AlgebraicCurve P2MW.S_AlgebraicCurve_Place_hasValue_iff_mem_and_eq_or_ord_sub_pos.AlgebraicCurve IsLocalRing"

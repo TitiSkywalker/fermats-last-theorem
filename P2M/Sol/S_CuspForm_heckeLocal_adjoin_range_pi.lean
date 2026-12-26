@@ -1,6 +1,10 @@
-import Definitions.Def_CuspForm_HeckeLocal
-import Theorems.Thm_Algebra_finite_maximalSpectrum_and_bijective_localization_of_module_finite
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeLocal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_heckeLocal_adjoin_range_pi
 
 open CuspForm

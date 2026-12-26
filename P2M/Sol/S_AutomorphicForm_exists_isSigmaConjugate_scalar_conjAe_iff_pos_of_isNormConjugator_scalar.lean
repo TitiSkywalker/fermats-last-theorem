@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isSigmaConjugate_scalar_conjAe_iff_pos_of_isNormConjugator_scalar
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ scoped instance instSMulCommClassEcx : SMulCommClass ℝ Ecx Ecx :=
 abbrev sigE : Ecx →+* Ecx := sigmaTensor ℝ ℂ ℝ Complex.conjAe
 
 theorem sigE_tmul (l : ℂ) (a : ℝ) : sigE (l ⊗ₜ[ℝ] a) = (conj l) ⊗ₜ[ℝ] a := by
-  simp [sigmaTensor, Algebra.TensorProduct.map_tmul]
+  simp [sigmaTensor]
 
 theorem ridE_sigE (e : Ecx) : ridE (sigE e) = conj (ridE e) := by
   induction e using TensorProduct.induction_on with
@@ -161,8 +167,8 @@ theorem coe_Zof (u : ℝˣ) : ((Zof u : Gcx) : Mcx) = scM (iotaE (u : ℝ)) := b
   ext i j
   by_cases h : i = j
   · subst h
-    simp [iotaM_apply, scM, Matrix.GeneralLinearGroup.scalar, iotaE]
-  · simp [iotaM_apply, scM, Matrix.diagonal_apply_ne _ h, Matrix.GeneralLinearGroup.scalar, iotaE]
+    simp [iotaM_apply, scM, iotaE]
+  · simp [iotaM_apply, scM, Matrix.diagonal_apply_ne _ h, iotaE]
 
 theorem Zof_comm (u : ℝˣ) (g : Gcx) : Zof u * g = g * Zof u := by
   apply Units.ext
@@ -192,7 +198,7 @@ theorem hilbert90 (c : ℝˣ) (hc : 0 < (c : ℝ)) (δ : Gcx)
   let r : ℝˣ := Units.mk0 (Real.sqrt c) hr0.ne'
   have hrr : r * r = c := by
     apply Units.ext
-    simp only [Units.val_mul, r, Units.val_mk0]
+    simp only [Units.val_mul, Units.val_mk0]
     exact Real.mul_self_sqrt hc.le
 
   set δ₁ : Gcx := δ * (Zof r)⁻¹ with hδ₁
@@ -218,7 +224,7 @@ theorem hilbert90 (c : ℝˣ) (hc : 0 < (c : ℝ)) (δ : Gcx)
     rcases hp with rfl | rfl | rfl
     · simp
     · simp
-    · simp [map_add, sub_eq_add_neg]
+    · simp [sub_eq_add_neg]
   set l : ℂ := p.1 with hl
   set u : Mcx := lamM l + (δ₁ : Mcx) * lamM (conj l) with hu
   have hRMu : RM u = p.1 • (1 : Matrix (Fin 2) (Fin 2) ℂ) + p.2 • D := by
@@ -244,7 +250,7 @@ theorem hilbert90 (c : ℝˣ) (hc : 0 < (c : ℝ)) (δ : Gcx)
 
 theorem normString_two (δ : Gcx) :
     normString ℝ ℂ ℝ Complex.conjAe δ = δ * sigmaGL ℝ ℂ ℝ Complex.conjAe δ := by
-  simp [normString, Complex.finrank_real_complex, List.range_succ]
+  simp [normString, Complex.finrank_real_complex]
 
 theorem toTensorGL_scalar (c : ℝˣ) :
     toTensorGL ℝ ℂ ℝ (Matrix.GeneralLinearGroup.scalar (Fin 2) c) = Zof c := rfl
@@ -285,7 +291,7 @@ theorem solution
         Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map (sigE : Ecx →* Ecx) z) := by
       refine Units.ext (Matrix.ext fun i j => ?_)
       rw [hσ, coe_sigmaGL]
-      simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal_apply]
+      simp [Matrix.diagonal_apply]
       split_ifs <;> simp
     have hzc : ((z : Ecx) * sigE (z : Ecx)) = iotaE (c : ℝ) := by
       have h := hN
@@ -303,7 +309,7 @@ theorem solution
       rw [show ((Matrix.GeneralLinearGroup.scalar (Fin 2) z : Gcx) : Mcx) = scM (z : Ecx) from rfl,
         show ((Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map (sigE : Ecx →* Ecx) z) : Gcx) : Mcx) =
           scM (sigE (z : Ecx)) from rfl] at h''
-      simpa [scM, Matrix.diagonal_apply, Matrix.mul_apply, Fin.sum_univ_two] using h''
+      simpa [scM, Matrix.mul_apply, Fin.sum_univ_two] using h''
 
     have hr := congrArg ridE hzc
     rw [map_mul, ridE_sigE, ridE_iotaE] at hr

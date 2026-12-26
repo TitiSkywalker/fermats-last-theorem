@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ValuationSubring_ReduceAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_algHom_residue_comp_eq_of_finite_of_flat_ratLocalizedAt_tensor
 open scoped TensorProduct
 
@@ -37,7 +42,7 @@ theorem ratCast_mem_of_mem_ratLocalizedAt (hℓ : ℓ.Prime) (hB : B.LiesOverPri
   obtain ⟨w, hw⟩ := (ValuationSubring.intCast_isUnit_of_not_dvd hℓ hB hndvd).exists_right_inv
   have hwL : ((x.den : ℤ) : L) * (w : L) = 1 := by
     have h := congrArg (fun z : ↥B => (z : L)) hw
-    simpa using h
+    exact h
   have hden : (x.den : L) ≠ 0 := Nat.cast_ne_zero.mpr x.den_nz
   have key : (x : L) = ((x.num : ℤ) : L) * (w : L) := by
     have h1 : (x : L) * (x.den : L) = ((x.num : ℤ) : L) := by

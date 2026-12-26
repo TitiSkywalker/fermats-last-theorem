@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_TateModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_TateModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateModule_finrank_le_of_forall_proj_mem_of_card_le_pow
 
 set_option autoImplicit false
@@ -76,7 +82,7 @@ theorem exists_primitive_proj_eq_zero (j : ℕ) :
   have hhi : ∀ i, (a i).2 = (b i).2 := fun i => congrFun habhi i
   have hval : ∀ i, (val a i : ℤ) - (val b i : ℤ) = d i := by
     intro i
-    simp only [val, d, Nat.cast_add, Nat.cast_mul, Nat.cast_pow, hhi i]
+    simp only [val, d, Nat.cast_add, Nat.cast_pow, hhi i]
     ring
 
   have hdi : ∃ i, d i ≠ 0 := by
@@ -92,7 +98,7 @@ theorem exists_primitive_proj_eq_zero (j : ℕ) :
     have hb' : ((b i).1 : ℤ) < (p : ℤ) ^ c := by exact_mod_cast (b i).1.isLt
     have ha0 : (0 : ℤ) ≤ ((a i).1 : ℤ) := Nat.cast_nonneg _
     have hb0 : (0 : ℤ) ≤ ((b i).1 : ℤ) := Nat.cast_nonneg _
-    simp only [d, abs_lt]
+    simp only [abs_lt]
     constructor <;> linarith
 
   have hdk : TateModule.proj p M k (∑ i, (d i : ℤ_[p]) • x i) = 0 := by
@@ -161,7 +167,7 @@ theorem isLocallyConstant_proj_sum (n : ℕ) :
   refine ⟨{a | ∀ i, dist (a i) (a₀ i) < (p : ℝ) ^ ((-(n : ℤ)) + 1)}, ?_, ?_, ?_⟩
   · have : {a : ι → ℤ_[p] | ∀ i, dist (a i) (a₀ i) < (p : ℝ) ^ ((-(n : ℤ)) + 1)} =
         ⋂ i, (fun a : ι → ℤ_[p] => a i) ⁻¹' Metric.ball (a₀ i) ((p : ℝ) ^ ((-(n : ℤ)) + 1)) := by
-      ext a; simp [Metric.mem_ball]
+      ext a; simp
     rw [this]
     exact isOpen_iInter_of_finite fun i => (continuous_apply i).isOpen_preimage _ Metric.isOpen_ball
   · intro i

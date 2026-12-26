@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Theorems.Thm_ModularCurve_FullLevel_levelAutInputs_of_not_dvd
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Theorems.Thm_ModularCurve_FullLevel_levelAutInputs_of_not_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_arithmeticGalois_mul_ofAlgAut_levelAutBar_inv_smul
 
 open scoped MatrixGroups
@@ -30,7 +35,7 @@ private def Dr : GL (Fin 2) ℝ :=
 
 private theorem Dr_mul_conjElem (γ : SL(2, ℤ)) : Dr q * conjElem q γ = (γ : GL (Fin 2) ℝ) * Dr q := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe, conjElem_coe]
+  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, mul_div_assoc', mul_div_cancel_left₀ _ (qne q), mul_comm]
 
@@ -65,7 +70,7 @@ private theorem det_upMat (δ : SL(2, ℤ)) (h : (q : ℤ) ∣ δ 1 0) : (upMat 
   have hdet := Matrix.SpecialLinearGroup.det_coe δ
   rw [Matrix.det_fin_two] at hdet ⊢
   have h1 : (q : ℤ) * c / q = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c (qneZ q)
-  simp only [upMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [upMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
   linear_combination hdet
 
@@ -78,7 +83,7 @@ private theorem det_downMat (ε : SL(2, ℤ)) (h : (q : ℤ) ∣ ε 0 1) : (down
   have hdet := Matrix.SpecialLinearGroup.det_coe ε
   rw [Matrix.det_fin_two] at hdet ⊢
   have h1 : (q : ℤ) * b / q = b := by rw [mul_comm]; exact Int.mul_ediv_cancel b (qneZ q)
-  simp only [downMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [downMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, hb, h1] at hdet ⊢
   linear_combination hdet
 
@@ -100,7 +105,7 @@ private theorem downSL_coe (ε : SL(2, ℤ)) (h : (q : ℤ) ∣ ε 0 1) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, downSL, downMat, hb, h1] <;> ring
+    simp [Matrix.mul_apply, downSL, downMat, hb, h1] <;> ring
 
 end LawA_GLA
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_arithmeticGalois_mul_ofAlgAut_levelAutBar_inv_smul.LawA_GLA"
@@ -122,12 +127,12 @@ private theorem mem_GH_iff (A : SL(2, ℤ)) :
     refine ⟨Gamma0_mem.mp hA, ?_⟩
     rw [mem_levelH_iff] at hH
     have := congrArg (fun u : (ZMod q)ˣ => (u : ZMod q)) hH
-    simpa [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map] using this
+    simpa [ZMod.unitsMap_def, Gamma0Map] using this
   · rintro ⟨h10, h11⟩
     refine ⟨Gamma0_mem.mpr h10, ?_⟩
     rw [mem_levelH_iff]
     ext
-    simp [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map, h11]
+    simp [ZMod.unitsMap_def, Gamma0Map, h11]
 
 private abbrev SLq (q : ℕ) : SL(2, ℤ) →* SL(2, ZMod q) := Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod q))
 
@@ -319,15 +324,15 @@ private theorem sl_ne_zero {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') 
   apply hf
   rw [← sl_inv_sl hqM' γ hγ f, h]
   ext τ
-  simp [coe_sl]
+  simp
 
 private theorem sl_zero {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') : sl hqM' γ hγ (0 : ModularForm (Γ q M') k) = 0 := by
-  ext τ; simp [coe_sl]
+  ext τ; simp
 
 private theorem sl_const (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (c : ℂ) :
     sl hqM' γ hγ (ModularForm.const c : ModularForm (Γ q M') 0) = ModularForm.const c := by
   ext τ
-  simp only [coe_sl, ModularForm.slash_def, ModularForm.coe_const, Function.const_apply, σ_conjElem_apply,
+  simp only [coe_sl, ModularForm.slash_def, Function.const_apply, σ_conjElem_apply,
     det_conjElem_val, ModularForm.const_apply]
   simp
 
@@ -520,8 +525,7 @@ private theorem IsImgC.const (c : ℂ) : IsImgC hqM' γ hγ (HahnSeries.C c) (Ha
       rwa [e] at this
     rw [h1, sl_const, ModularForm.one_coe_eq_one, qC_one, mul_one, qC_const]
 
-private theorem IsImgC.one : IsImgC hqM' γ hγ 1 1 := by
-  simpa using IsImgC.const (hqM' := hqM') (γ := γ) (hγ := hγ) 1
+private theorem IsImgC.one : IsImgC hqM' γ hγ 1 1 := IsImgC.const (hqM' := hqM') (γ := γ) (hγ := hγ) 1
 
 private theorem IsImgC.zero : IsImgC hqM' γ hγ 0 0 := by
   simpa using IsImgC.const (hqM' := hqM') (γ := γ) (hγ := hγ) 0
@@ -591,7 +595,7 @@ omit [Fact q.Prime] in
 private theorem ιB_injective : Function.Injective (ιB ι₀) := fun x y h =>
   HahnSeries.ext (funext fun n => ι₀.injective (by
     have := congrArg (fun z : LaurentSeries ℂ => z.coeff n) h
-    simpa using this))
+    exact this))
 
 omit [Fact q.Prime] in
 private theorem ιB_coeffEmb (x : LaurentSeries ℚ) : ιB ι₀ (coeffEmb Qb x) = ιC x := by

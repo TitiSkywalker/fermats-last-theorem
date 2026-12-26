@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
-import P2M.Sol.S_GaloisRep_isFractionRing_ratLocalizedAt
+module
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_isFractionRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem GaloisRep.isFractionRing_ratLocalizedAt (p : ℕ) :
     IsFractionRing (GaloisRep.ratLocalizedAt p) ℚ := by p2m_exact_reverting @_root_.P2MW.S_GaloisRep_isFractionRing_ratLocalizedAt.solution

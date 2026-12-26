@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_Submodule_LocalBox
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_Submodule_LocalBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_nrd_eq_det_of_ringEquiv
 
 set_option autoImplicit false
@@ -17,7 +23,7 @@ theorem mul_self_eq_two {K : Type*} [CommRing K] (C : Matrix (Fin 2) (Fin 2) K) 
     C * C = C.trace • C - C.det • (1 : Matrix (Fin 2) (Fin 2) K) := by
   ext i j
   rw [Matrix.trace_fin_two, Matrix.det_fin_two]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 theorem mul_self_eq_quat {K : Type*} [CommRing K] {a' b' : K} (X : ℍ[K, a', b']) :
     X * X = ((QuaternionAlgebra.trd X : K) : ℍ[K, a', b']) * X - ((QuaternionAlgebra.nrd X : K) : ℍ[K, a', b']) := by

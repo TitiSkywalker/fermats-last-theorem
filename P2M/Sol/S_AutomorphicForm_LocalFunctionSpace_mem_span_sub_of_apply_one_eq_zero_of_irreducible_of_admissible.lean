@@ -1,13 +1,16 @@
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Mathlib.NumberTheory.Padics.ProperSpace
-import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
-import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_eq_zero_of_forall_diagonal_mul_mem_span_sub
-import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_exists_mem_forall_diagonal_mul_sub_mem_span_and_mem_span
-import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_exists_smul_eq_of_irreducible_of_admissible
-import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_exists_finset_forall_eq_sum_mul_char_mul
-import Theorems.Thm_Module_End_rank_le_one_of_countable_of_commute_of_forall_invariant_eq_bot_or_eq_top
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_eq_zero_of_forall_diagonal_mul_mem_span_sub
+public import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_exists_mem_forall_diagonal_mul_sub_mem_span_and_mem_span
+public import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_exists_smul_eq_of_irreducible_of_admissible
+public import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_exists_finset_forall_eq_sum_mul_char_mul
+public import Theorems.Thm_Module_End_rank_le_one_of_countable_of_commute_of_forall_invariant_eq_bot_or_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_LocalFunctionSpace_mem_span_sub_of_apply_one_eq_zero_of_irreducible_of_admissible
 
@@ -59,20 +62,20 @@ private noncomputable def dg (a : Fx) : G where
 
 private theorem dg_mul (a b : Fx) : dg p (a * b) = dg p a * dg p b := by
   apply Units.ext
-  simp only [Units.val_mul, dg_coe]
+  simp only [Units.val_mul]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private theorem dg_one : dg p 1 = 1 := by
   apply Units.ext
-  simp only [dg_coe, Units.val_one]
+  simp only [Units.val_one]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
 private theorem dg_mul_unipotent (a : Fx) (x : F) :
     dg p a * unipotentGL2 x = unipotentGL2 ((a : F) * x) * dg p a := by
   apply Units.ext
-  simp only [Units.val_mul, dg_coe, unipotentGL2_coe]
+  simp only [Units.val_mul, unipotentGL2_coe]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
@@ -86,9 +89,9 @@ private def wG : G where
 
 private theorem wG_mul_wG : wG p * wG p = 1 := by
   apply Units.ext
-  simp only [Units.val_mul, wG_coe, Units.val_one]
+  simp only [Units.val_mul, Units.val_one]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private noncomputable def zG (c : Fx) : G where
   val := !![(c : F), 0; 0, (c : F)]
@@ -101,9 +104,9 @@ private noncomputable def zG (c : Fx) : G where
 
 private theorem zG_mul_comm (c : Fx) (k : G) : zG p c * k = k * zG p c := by
   apply Units.ext
-  simp only [Units.val_mul, zG_coe]
+  simp only [Units.val_mul]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm]
 
 private theorem dg_mul_wG (a : Fx) : dg p a * wG p = wG p * zG p a * dg p a⁻¹ := by
   apply Units.ext
@@ -133,7 +136,7 @@ private theorem exists_ball_subset_of_mem_nhds {s : Set F} (hs : s ∈ nhds (0 :
   apply hγ
   show Valued.v.restrict y < γ.val
   rw [Valuation.restrict_lt_iff_lt_embedding]
-  simpa using hy
+  exact hy
 
 private theorem continuous_unipotentGL2 : Continuous (fun x : F => (unipotentGL2 x : G)) := by
   rw [Units.continuous_iff]
@@ -184,13 +187,13 @@ private theorem continuous_zG : Continuous (fun c : Fx => (zG p c : G)) := by
 
 private theorem zG_mul (c d : Fx) : zG p (c * d) = zG p c * zG p d := by
   apply Units.ext
-  simp only [Units.val_mul, zG_coe]
+  simp only [Units.val_mul]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private theorem zG_one : zG p 1 = 1 := by
   apply Units.ext
-  simp only [zG_coe, Units.val_one]
+  simp only [Units.val_one]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
@@ -221,7 +224,7 @@ private theorem isOpen_unit_ball : IsOpen {x : F | Valued.v x < (1 : WithZero (M
   have h := Valued.isOpen_ball (R := F) 1
   convert h using 1
   ext x
-  simp [Valuation.restrict_lt_iff_lt_embedding]
+  simp
 
 private theorem isCompact_valuation_eq_one : IsCompact {x : F | Valued.v x = 1} := by
   have hclosed : IsClosed {x : F | Valued.v x = 1} := by
@@ -764,7 +767,7 @@ private theorem mkQ_rT_unipotent {U : G → ℂ} (hU : U ∈ S) (x : F) :
       NumberField.StandardAddChar.psiV p x • (defectSpan p S).mkQ U := by
   rw [← map_smul, Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq]
   refine Submodule.subset_span ?_
-  simp only [defectSet, Set.mem_setOf_eq]
+  simp only [defectSet]
   exact ⟨U, hU, x, rfl⟩
 
 include hstab in
@@ -1751,8 +1754,7 @@ private theorem sum_commutator_eq_zero (n j : ℤ) (τ α : Ch p δ) (ξ : coinv
       ∑ k ∈ Finset.Ico K 0, (PIK k * GCO k (-α + (OMC + -τ))) •
           ((COP (k + j) α (COP (n + k) τ ξ) : coinv p S) : QD) -
         ∑ k ∈ Finset.Ico K 0, (PIK k * GCO k (-α + (OMC + -τ))) •
-          ((COP (k + n) τ (COP (j + k) α ξ) : coinv p S) : QD) := by
-    exact (Finset.sum_congr rfl fun k _ => smul_sub _ _ _).trans (Finset.sum_sub_distrib _ _)
+          ((COP (k + n) τ (COP (j + k) α ξ) : coinv p S) : QD) := (Finset.sum_congr rfl fun k _ => smul_sub _ _ _).trans (Finset.sum_sub_distrib _ _)
   exact hsplit.trans (sub_eq_zero.mpr hsums)
 
 end relation
@@ -1860,7 +1862,7 @@ private theorem eq_one_of_norm_eq_one_of_re_eq_one {z : ℂ} (hz : ‖z‖ = 1) 
     rw [← Complex.normSq_apply, Complex.normSq_eq_norm_sq, hz, one_pow]
   rw [hre, one_mul] at h2
   have him : z.im = 0 := mul_self_eq_zero.mp (by linarith)
-  exact Complex.ext (by simpa using hre) (by simpa using him)
+  exact Complex.ext (hre) (him)
 
 private theorem forall_eq_one_of_sum_eq {ι : Type*} (s : Finset ι) (z : ι → ℂ) (hz : ∀ i ∈ s, ‖z i‖ = 1)
     (hsum : ∑ i ∈ s, (z i - 1) = 0) : ∀ i ∈ s, z i = 1 := by
@@ -2002,7 +2004,7 @@ private theorem exists_honest_gco_ne_zero_of_ne_zero {δ : Γ} (γ : Ch p δ) (h
     (NumberField.StandardAddChar.psiV p) (fun x y => AddChar.map_add_eq_mul _ x y)
     ⟨1, fun x hx => NumberField.StandardAddChar.psiV_eq_one_of_mem_integers p (by
       rw [HeightOneSpectrum.mem_adicCompletionIntegers]
-      exact le_of_lt (by simpa using hx))⟩
+      exact le_of_lt (hx))⟩
     ⟨_, NumberField.StandardAddChar.psiV_algebraMap_inv_ne_one p⟩
     (chExt p (-γ)) (min δ 1) (fun x y hxy => chExt_eq_of_close p (-γ) x y hxy) (lvl 1)
   have hexp : ∀ u : UF p, chv (-γ) u = ∑ y ∈ T, c y * NumberField.StandardAddChar.psiV p (((u : Fx) : F) * y) := by
@@ -2291,14 +2293,14 @@ private theorem eq_mul_of_ne_zero (g : G) {a b c d : F} (hg : (g : Matrix (Fin 2
   simp only [Units.val_mul, unipotentGL2_coe, zG_coe, dg_coe, wG_coe, Units.val_mk0, Units.val_inv_eq_inv_val]
   rw [hg]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp
   ring
 
 private theorem eq_mul_of_eq_zero (g : G) {a b c : F} (hg : (g : Matrix (Fin 2) (Fin 2) F) = !![a, b; c, 0])
     (hb : b ≠ 0) (hc : c ≠ 0) :
     g = unipotentGL2 (a / c) * (zG p (Units.mk0 c hc) * (dg p (Units.mk0 b hb * (Units.mk0 c hc)⁻¹) * wG p)) := by
   apply Units.ext
-  simp only [Units.val_mul, unipotentGL2_coe, zG_coe, dg_coe, wG_coe, Units.val_mk0, Units.val_inv_eq_inv_val]
+  simp only [Units.val_mul, unipotentGL2_coe, dg_coe, wG_coe, Units.val_mk0, Units.val_inv_eq_inv_val]
   rw [hg]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp

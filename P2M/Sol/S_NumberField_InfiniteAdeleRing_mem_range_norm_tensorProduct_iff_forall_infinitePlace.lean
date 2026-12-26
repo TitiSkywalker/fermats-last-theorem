@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_InfiniteAdeleRing_mem_range_norm_tensorProduct_iff_forall_infinitePlace
 
 set_option autoImplicit false
@@ -18,14 +24,12 @@ variable {K L A A' : Type*} [Field K] [CommRing L] [Algebra K L]
 
 theorem rightBasis_apply {ι : Type*} (b : Module.Basis ι K L) (i : ι) :
     TensorProduct.RightActions.Algebra.TensorProduct.basis A b i = b i ⊗ₜ[K] (1 : A) := by
-  simp [TensorProduct.RightActions.Algebra.TensorProduct.basis, Module.Basis.map_apply,
-    Algebra.TensorProduct.basis_apply]
+  simp [TensorProduct.RightActions.Algebra.TensorProduct.basis, Module.Basis.map_apply]
 
 theorem rightBasis_repr_tmul {ι : Type*} (b : Module.Basis ι K L) (l : L) (a : A) (i : ι) :
     (TensorProduct.RightActions.Algebra.TensorProduct.basis A b).repr (l ⊗ₜ[K] a) i
       = a * algebraMap K A (b.repr l i) := by
-  simp [TensorProduct.RightActions.Algebra.TensorProduct.basis,
-    Algebra.TensorProduct.basis_repr_tmul]
+  simp [TensorProduct.RightActions.Algebra.TensorProduct.basis]
 
 variable [Module.Finite K L]
 
@@ -42,12 +46,12 @@ theorem norm_map_eq_norm_map (φ : A →ₐ[K] A') (ψ : L ⊗[K] A →ₐ[K] L 
     induction y using TensorProduct.induction_on with
     | zero => simp
     | tmul l a =>
-      simp only [bA, bA']
+      simp only [bA]
       rw [h, rightBasis_repr_tmul, rightBasis_repr_tmul, map_mul, AlgHom.commutes]
     | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
   have hb : ∀ j, ψ (bA j) = bA' j := by
     intro j
-    simp only [bA, bA']
+    simp only [bA]
     rw [rightBasis_apply, rightBasis_apply, h, map_one]
   rw [Algebra.norm_eq_matrix_det bA, Algebra.norm_eq_matrix_det bA', AlgHom.map_det]
   congr 1

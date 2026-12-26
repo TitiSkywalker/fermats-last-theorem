@@ -1,6 +1,10 @@
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Mathlib.AlgebraicGeometry.Pullbacks
-import Mathlib.AlgebraicGeometry.Morphisms.Affine
+module
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

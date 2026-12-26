@@ -1,7 +1,11 @@
-import Definitions.Def_ModularCurve_SpecializationMap
-import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_spPlace_d0_j
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularCurve.coe_cuspidalDivisor₀ ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -23,8 +27,7 @@ private theorem closureConstantsAdjoin_eq_range_aeval (x : F) :
   · rw [Subring.closure_le]
     rintro y (⟨a, rfl⟩ | rfl)
     · refine ⟨C a, ?_⟩
-      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_C, RingHom.coe_comp,
-        Function.comp_apply]
+      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_C, Function.comp_apply]
       rfl
     · exact ⟨X, by simp⟩
   · rintro y ⟨p, rfl⟩
@@ -140,7 +143,7 @@ private theorem _root_.AlgebraicCurve.Place.algebraMap_mem_nonunits_iff (a : K) 
     · exact (map_eq_zero _).mp h0
     · exact absurd (by simpa using w.algebraMap_mem a⁻¹) hinv
   · rintro rfl
-    simp [ZeroMemClass.zero_mem]
+    simp
 
 p2m_export "AlgebraicCurve.Place" "algebraMap_mem_nonunits_iff"
 
@@ -281,7 +284,7 @@ private theorem _root_.AlgebraicCurve.Place.HasValueAt.inv {f : F} {a : K} (hf :
     ha (hf.unique ((w.hasValueAt_zero_iff f).mpr hfn))
   have hfinv : f⁻¹ ∈ w.toValuationSubring := by
     by_contra hne
-    exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (by simpa using hne)))
+    exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (hne)))
   have hprod : (f - algebraMap K F a) * (f⁻¹ * algebraMap K F a⁻¹)
       ∈ w.toValuationSubring.nonunits :=
     w.mul_mem_nonunits hf (mul_mem hfinv (w.algebraMap_mem _))
@@ -349,7 +352,7 @@ private theorem transcendental_subtype {K L : Type*} [Field K] [Field L] [Algebr
   refine ⟨p, hp0, ?_⟩
   have h2 := congrArg S.val hp
   rw [map_zero, ← Polynomial.aeval_algHom_apply] at h2
-  simpa using h2
+  exact h2
 
 private theorem transcendental_jC (k : Type*) [Field k] (N : ℕ) [NeZero N] :
     Transcendental k (⟨jqModC k, jqModC_mem k N⟩ : modularFunctionFieldC k N) :=

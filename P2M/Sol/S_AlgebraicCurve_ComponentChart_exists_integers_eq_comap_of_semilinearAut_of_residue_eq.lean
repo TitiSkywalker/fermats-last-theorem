@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_smul_smul_eq_baseAut_evalAt
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_smul_smul_eq_baseAut_evalAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_ComponentChart_exists_integers_eq_comap_of_semilinearAut_of_residue_eq
 
 set_option autoImplicit false
@@ -142,7 +147,7 @@ theorem solution
       rw [SemilinearAut.divisor_smul_def, ← Finsupp.mapDomain_comp]; rfl
     rw [hmap]
     have key := C.mapDomain_placeMap ⟨g • (f : F), (ChartSemi.mem_comapIntegers g C f).mp f.2⟩
-      (by simpa [ChartSemi.comapResidue_apply] using hf) (g • D)
+      (by simpa using hf) (g • D)
       (fun P hP => by
         rw [SemilinearAut.divisor_smul_apply, hD (g⁻¹ • P) (show g • g⁻¹ • P ∈ C.dom by rwa [smul_inv_smul]),
           ← SemilinearAut.ord_smul g (g⁻¹ • P) (f : F), smul_inv_smul])

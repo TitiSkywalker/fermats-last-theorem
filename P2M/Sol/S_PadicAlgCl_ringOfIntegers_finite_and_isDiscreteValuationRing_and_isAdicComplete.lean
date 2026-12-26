@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import Theorems.Thm_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import Theorems.Thm_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicAlgCl_ringOfIntegers_finite_and_isDiscreteValuationRing_and_isAdicComplete
 
 set_option autoImplicit false

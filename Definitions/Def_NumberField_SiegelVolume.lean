@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_MeasureTheory_ContractionDecay
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
+module
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
+public import Definitions.Def_MeasureTheory_ContractionDecay
+public import Definitions.Def_AutomorphicForm_SiegelCoordinates
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory Set IsDedekindDomain NumberField Matrix
 open scoped ENNReal
@@ -88,7 +94,7 @@ theorem matrix_eq_of_arch_fin {M N : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) 
   ext i j
   have hw₁ := congrFun (congrFun h₁ i) j
   have hw₂ := congrFun (congrFun h₂ i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
+  simp only [RingHom.mapMatrix_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
   exact Prod.ext hw₁ hw₂
 
 theorem adeleArch_mapMatrix_infMat (M : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) :
@@ -265,7 +271,7 @@ theorem capAt_insert (c : ℝ) (P : Finset (InfinitePlace F)) (w : InfinitePlace
       = capAt c P D ∩
           (fun g => localHeight (archComponent F w (glArch (𝓞 F) F g))) ⁻¹' Iio (4 * c) := by
   ext g
-  simp only [capAt, Finset.forall_mem_insert, mem_inter_iff, mem_setOf_eq, mem_preimage, mem_Iio]
+  simp only [capAt, Finset.forall_mem_insert, mem_inter_iff, mem_setOf_eq, mem_Iio]
   tauto
 
 theorem measurableSet_capAt [MeasurableSpace (AdelicGL2 (𝓞 F) F)] [BorelSpace (AdelicGL2 (𝓞 F) F)]

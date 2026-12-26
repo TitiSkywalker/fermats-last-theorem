@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_finset_forall_exists_subalgebra_isPushout_of_span_eq_top
 
 set_option autoImplicit false
@@ -245,15 +251,15 @@ theorem main [Module.Projective S T] [Finite ι]
   refine ⟨c, fun S₀ hc => ?_⟩
   have h1 : ∀ k, σ 1 k ∈ S₀ := fun k => hc (by
     simp only [c, Finset.coe_union, Finset.coe_image, Finset.coe_univ, Set.image_univ,
-      Set.mem_union, Set.mem_range]
+      Set.mem_union]
     exact Or.inl (Or.inl ⟨k, rfl⟩))
   have hm : ∀ i j k, σ (g i * g j) k ∈ S₀ := fun i j k => hc (by
     simp only [c, Finset.coe_union, Finset.coe_image, Finset.coe_univ, Set.image_univ,
-      Set.mem_union, Set.mem_range]
+      Set.mem_range]
     exact Or.inl (Or.inr ⟨((i, j), k), rfl⟩))
   have hgc : ∀ i k, σ (g i) k ∈ S₀ := fun i k => hc (by
     simp only [c, Finset.coe_union, Finset.coe_image, Finset.coe_univ, Set.image_univ,
-      Set.mem_union, Set.mem_range]
+      Set.mem_range]
     exact Or.inr ⟨(i, k), rfl⟩)
   exact ⟨model g σ S₀ hσ h1 hm, model_toSubmodule g σ S₀ hσ h1 hm, finite_model g σ S₀ hσ h1 hm,
     projective_model g σ S₀ hσ h1 hm hgc, fun hli => free_model g σ S₀ hσ h1 hm hli,

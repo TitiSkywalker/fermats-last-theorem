@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LaurentSeries_algebraIsSeparable_adjoin_simple_of_forall_pow_ne
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ noncomputable def thetaFun (f : LaurentSeries k) : LaurentSeries k where
 
 theorem support_thetaFun_subset (f : LaurentSeries k) : (thetaFun f).support ⊆ f.support := by
   intro n hn
-  simp only [HahnSeries.mem_support, coeff_thetaFun, ne_eq] at hn ⊢
+  simp only [HahnSeries.mem_support, coeff_thetaFun] at hn ⊢
   exact fun h => hn (by rw [h, mul_zero])
 
 theorem thetaFun_add (f g : LaurentSeries k) : thetaFun (f + g) = thetaFun f + thetaFun g := by

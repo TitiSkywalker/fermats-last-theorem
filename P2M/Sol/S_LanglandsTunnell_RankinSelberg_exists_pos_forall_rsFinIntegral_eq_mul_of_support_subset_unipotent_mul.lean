@@ -1,7 +1,11 @@
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_pos_forall_rsFinIntegral_eq_mul_of_support_subset_unipotent_mul
 
 set_option autoImplicit false
@@ -48,14 +52,14 @@ theorem measure_eq_measure_inter_mul_withDensity_mul (μ : Measure G) [μ.IsHaar
       obtain ⟨h, hh, u, hu, rfl⟩ := hg
       have hset : {x : H | (x : G) * (h * u) ∈ (U : Set G)} = (fun x : H => x * ⟨h, hh⟩) ⁻¹' U' := by
         ext x
-        simp only [Set.mem_setOf_eq, Set.mem_preimage, hU', Subgroup.coe_mul, SetLike.mem_coe]
+        simp only [Set.mem_setOf_eq, Set.mem_preimage, hU', Subgroup.coe_mul]
         rw [← mul_assoc]
         exact ⟨fun hx => by simpa using U.mul_mem hx (U.inv_mem hu), fun hx => U.mul_mem hx hu⟩
       rw [hset, measure_preimage_mul_right]
     · rw [Set.indicator_of_notMem hg]
       have hset : {x : H | (x : G) * g ∈ (U : Set G)} = ∅ := by
         ext x
-        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+        simp only [Set.mem_empty_iff_false, iff_false]
         intro hx
         exact hg ⟨(x : G)⁻¹, H.inv_mem x.2, (x : G) * g, hx, inv_mul_cancel_left _ _⟩
       rw [hset, measure_empty]
@@ -134,7 +138,7 @@ theorem coe_adelicUnipotent_eq :
         ((g : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) 1 0 = 0 ∧
         ((g : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) 1 1 = 1} := by
   ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
+  simp only [SetLike.mem_coe, Set.mem_setOf_eq]
   constructor
   · rintro ⟨x, rfl⟩
     have h : ((unipotentGL2Hom x : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) =

@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_RigidifiedLineBundleOfInvertible
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isStackFor_openCover
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_iso_map_pullback_rigSection_comp_eq
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_subsingleton_iso_map_pullback_rigSection_comp_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_pullbackCongr_pasteSquares_app
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_RigidifiedLineBundleOfInvertible
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isStackFor_openCover
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_iso_map_pullback_rigSection_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_subsingleton_iso_map_pullback_rigSection_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_pullbackCongr_pasteSquares_app
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_gluing_openCover_of_bijective_sections
 
 set_option autoImplicit false
@@ -46,7 +51,7 @@ theorem pullbackComp_paste_app (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂) (h : X₂
       (Scheme.Modules.pullback f).map ((Scheme.Modules.pullbackComp g h).hom.app M) ≫ (Scheme.Modules.pullbackComp f (g ≫ h)).hom.app M ≫
         eqToHom (by rw [Category.assoc]) := by
   have H := NatTrans.congr_app (pullbackComp_paste f g h) M
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app, Functor.associator_inv_app,
+  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.associator_inv_app,
     Category.id_comp, eqToHom_app] at H
   exact H
 
@@ -549,7 +554,7 @@ theorem exists_iso_map_rigSection_eq {L₁ L₂ : (Limits.pullback c z).Modules}
       R c ε z M₁ M₂ (θ₁ ≪≫ ω) (θ₂ ≪≫ ω) e.some
   refine ⟨Φ, ?_⟩
   have h := congrArg Iso.hom hΦ
-  simp only [Iso.trans_hom, Functor.mapIso_hom] at h
+  simp only [Iso.trans_hom] at h
   rw [← cancel_mono θ₂.hom, Category.assoc, Iso.inv_hom_id, Category.comp_id, ← cancel_mono ω.hom,
     Category.assoc]
   exact h
@@ -658,7 +663,7 @@ theorem half :
   have HA := half_A c ε M k π ζ g hg ζ₁ hζ₁ S₁
   have HB := half_B c ε f M k π ζ ζ₁ hζ₁
   have HC := half_C f k π wT' hw ζ ζ₁ hζ₁ ζT h₁ hT
-  simp only [Θ, Iso.trans_hom, Iso.app_hom, Functor.mapIso_hom, Functor.map_comp]
+  simp only [Θ, Iso.trans_hom, Iso.app_hom, Functor.map_comp]
   dsimp only [Functor.comp_obj] at HA HB HC ⊢
   simp only [Category.assoc]
   refine ((reassoc_of% HA) _).trans ?_
@@ -678,7 +683,7 @@ theorem half_inv :
       Θ c ε f M k z g ζ₁ S₁ ζT h₁ ≪≫ ((τ ζ.1 wT' ζT hT).app (EE T)).symm :=
     Iso.ext (half c ε f M k π wT' hw ζ g hg ζ₁ hζ₁ S₁ ζT h₁ hT)
   have H' := congrArg Iso.inv H
-  simp only [Iso.trans_inv, Iso.symm_inv, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom, Functor.mapIso_inv,
+  simp only [Iso.trans_inv, Iso.symm_inv, Iso.app_inv, Functor.mapIso_hom, Functor.mapIso_inv,
     Category.assoc] at H'
   exact H'
 

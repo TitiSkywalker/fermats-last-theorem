@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComponentGroup
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComponentGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -123,7 +129,7 @@ theorem permMapFun_apply (σ : S ≃ S') (a : S → ℤ) (s' : S') : permMapFun 
 
 theorem isDegreeScaling_permMapFun (σ : S ≃ S') : IsDegreeScaling (permMapFun σ) 1 := by
   intro a
-  simp only [degreeOn_apply, permMapFun_apply, one_mul]
+  simp only [degreeOn_apply, one_mul]
   exact Fintype.sum_equiv σ.symm _ _ fun _ => rfl
 
 def permMap (σ : S ≃ S') : characterLattice S →ₗ[ℤ] characterLattice S' :=

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_isSymmetric_tensor_pullback_negMor
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem negMor_comp_negMor (L : RelativeGroupLaw S f) : negMor f L ≫ negMor f 
   have hcoe : negMor f L = n.1 := rfl
   have hcomp : schemeHomOverComp n.1 n.2 (idPt f) = n := by
     apply Subtype.ext
-    simp [schemeHomOverComp, idPt]
+    simp [idPt]
   have key : schemeHomOverComp n.1 n.2 n = idPt f := by
     conv_lhs => rw [hn]
     rw [inv_natural L f f n.1 n.2 (idPt f), hcomp, hn, inv_inv]

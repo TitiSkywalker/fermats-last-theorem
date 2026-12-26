@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ClassFunction_Induced
-import Theorems.Thm_ClassFunction_exists_one_eq_sum_zsmul_induced_one_of_hyperelementary
-import Theorems.Thm_ClassFunction_exists_trace_eq_sum_induced_linearCharacter_of_normal_comm_of_pow_prime_pow_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ClassFunction_Induced
+public import Theorems.Thm_ClassFunction_exists_one_eq_sum_zsmul_induced_one_of_hyperelementary
+public import Theorems.Thm_ClassFunction_exists_trace_eq_sum_induced_linearCharacter_of_normal_comm_of_pow_prime_pow_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_BrauerInduction_exists_trace_eq_sum_zsmul_induced_linearCharacter
 
 set_option autoImplicit false
@@ -76,7 +81,7 @@ theorem induced_chi_hyper (H : Subgroup G)
   have hAn : A.Normal := by
     refine ⟨fun a ha h => ?_⟩
     rw [Subgroup.mem_subgroupOf] at ha ⊢
-    simpa using hCnorm h h.2 a ha
+    exact hCnorm h h.2 a ha
   have hAcomm : ∀ a ∈ A, ∀ b ∈ A, a * b = b * a := by
     intro a ha b hb
     rw [Subgroup.mem_subgroupOf] at ha hb
@@ -126,7 +131,7 @@ theorem induced_chi_hyper (H : Subgroup G)
   obtain ⟨z, hz, rfl⟩ := hy
   simp only [Subgroup.coe_subtype]
   rw [dif_pos z.2]
-  have hz' : (⟨(z : G), z.2⟩ : H) ∈ L j := by simpa using hz
+  have hz' : (⟨(z : G), z.2⟩ : H) ∈ L j := hz
   have hmem : (z : G) ∈ L' j := ⟨z, hz, rfl⟩
   simp only [hextH, ext, dif_pos hz', dif_pos hmem]
   change _ = (((ψ j) (((L j).equivMapOfInjective H.subtype H.subtype_injective).symm

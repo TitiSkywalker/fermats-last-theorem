@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_TateSlots
-import Theorems.Thm_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
-import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_TateSlots
+public import Theorems.Thm_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
+public import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_gamma1_isIntegralQExp_fourier_and_toricPoint_eq_sum
 
 set_option autoImplicit false
@@ -34,7 +39,7 @@ theorem ψ_eq_one_iff (a : ZMod M) : ψ hz a = 1 ↔ a = 0 :=
 theorem sum_ψ_mul (b : ZMod M) : ∑ a : ZMod M, ψ hz (a * b) = if b = 0 then (M : F) else 0 := by
   classical
   rw [AddChar.sum_mulShift b (ψ_isPrimitive hz)]
-  split_ifs <;> simp [ZMod.card]
+  split_ifs <;> simp
 
 theorem ψ_pow (a : ZMod M) (j : ℕ) : ψ hz a ^ j = ψ hz ((j : ZMod M) * a) := by
   rw [← nsmul_eq_mul, AddChar.map_nsmul_eq_pow]
@@ -123,7 +128,7 @@ theorem fourier_inversion (g : ZMod M → F) (s : ZMod M) (hs : s ≠ 0) :
 def S1 (M : ℕ) : ℤ[X] := ∑ j ∈ Finset.range M, (j : ℤ[X]) * X ^ j
 
 theorem aeval_S1 (u : F) : aeval u (S1 M) = ∑ j ∈ Finset.range M, (j : F) * u ^ j := by
-  simp [S1, map_sum]
+  simp [S1]
 
 theorem one_sub_mul_S1 {a : ZMod M} (ha : a ≠ 0) :
     (1 - ψ hz a) * aeval (ψ hz a) (S1 M) = -(M : F) := by
@@ -177,7 +182,7 @@ theorem aeval_xT {a : ZMod M} (ha : a ≠ 0) (n : ℕ) :
       intro d _
       rw [map_mul, map_natCast, map_add, map_pow, map_pow, aeval_X, pow_mul, ψ_pow_sub_one hz a]
     rw [map_mul, map_sub, map_sum, Finset.sum_congr rfl h, aeval_C, aeval_C]
-    simp only [algebraMap_int_eq, eq_intCast, Int.cast_pow, Int.cast_natCast, Int.cast_mul,
+    simp only [eq_intCast, Int.cast_pow, Int.cast_natCast, Int.cast_mul,
       Int.cast_ofNat, Int.cast_sum]
 
 def wcoef (u : F) (n : ℕ) : F := (if n = 0 then (1 : F) else 0) + 12 * xcoef u n
@@ -211,7 +216,7 @@ theorem aeval_fT {a : ZMod M} (ha : a ≠ 0) (n : ℕ) :
     rw [map_mul, aeval_xT hz ha, aeval_xT hz ha]; ring
   rw [fT, map_add, map_add, map_mul, map_mul, map_sum, Finset.sum_congr rfl h, ← Finset.mul_sum,
     aeval_xT hz ha, fcoef]
-  simp only [eq_intCast, map_pow, map_natCast, map_ofNat, map_mul, map_intCast]
+  simp only [eq_intCast, map_pow, map_natCast, map_mul, map_intCast]
   ring
 
 def bZ (M : ℕ) (c : ZMod M) (n : ℕ) : ℤ := four M c (wT M n)
@@ -279,8 +284,7 @@ theorem eisenstein4_map_eq :
     PowerSeries.coeff_map, coeff_tateA4, eisenstein4, PowerSeries.coeff_mk]
   by_cases hn : n = 0
   · subst hn; simp
-  · simp only [hn, if_false, eq_intCast, Int.cast_mul, Int.cast_ofNat, Int.cast_sum, Int.cast_pow,
-      Int.cast_natCast, Int.cast_neg, zero_sub, Finset.mul_sum, mul_neg, neg_neg]
+  · simp only [hn, if_false, eq_intCast, Int.cast_mul, Int.cast_ofNat, Int.cast_sum, Int.cast_natCast, Int.cast_neg, zero_sub, Finset.mul_sum, mul_neg, neg_neg]
     refine Finset.sum_congr rfl fun d _ => ?_
     ring
 
@@ -297,7 +301,7 @@ def μ : ℂ := cexp (2 * π * I / M)
 theorem hμ : IsPrimitiveRoot (μ M) M := Complex.isPrimitiveRoot_exp M (NeZero.ne M)
 
 theorem T_mem_Gamma1 : ModularGroup.T ∈ Gamma1 M := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem one_mem_strictPeriods : (1 : ℝ) ∈ (Γ₁ᴳ).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (T_mem_Gamma1 M)]
@@ -351,7 +355,7 @@ theorem finset_sum_slash {k : ℤ} {ι : Type*} (s : Finset ι) (G : ι → ℍ 
     (∑ i ∈ s, G i) ∣[k] γ = ∑ i ∈ s, (G i ∣[k] γ) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [SlashAction.zero_slash]
+  | empty => simp
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, SlashAction.add_slash, ih]
 
 abbrev nz : Finset (ZMod M) := Finset.univ.filter fun a : ZMod M => a ≠ 0
@@ -464,13 +468,13 @@ theorem sum_reindex {V : Type*} [AddCommMonoid V] [Module ℂ V] (G : ZMod M →
   have hda : δ * a = 1 := det_mod M hγ
   refine Finset.sum_nbij' (fun t => t * δ) (fun t => t * a) ?_ ?_ ?_ ?_ ?_
   · intro t ht
-    simp only [nz, Finset.mem_filter, Finset.mem_univ, true_and] at ht ⊢
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ht ⊢
     intro h
     apply ht
     have : t * δ * a = 0 := by rw [h, zero_mul]
     rwa [mul_assoc, hda, mul_one] at this
   · intro t ht
-    simp only [nz, Finset.mem_filter, Finset.mem_univ, true_and] at ht ⊢
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ht ⊢
     intro h
     apply ht
     have : t * a * δ = 0 := by rw [h, zero_mul]

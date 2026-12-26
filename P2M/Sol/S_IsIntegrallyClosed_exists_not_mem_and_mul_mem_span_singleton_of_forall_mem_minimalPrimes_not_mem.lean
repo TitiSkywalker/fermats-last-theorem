@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsIntegrallyClosed_mem_minimalPrimes_of_mem_associatedPrimes
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsIntegrallyClosed_mem_minimalPrimes_of_mem_associatedPrimes
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsIntegrallyClosed_exists_not_mem_and_mul_mem_span_singleton_of_forall_mem_minimalPrimes_not_mem
 
 set_option autoImplicit false
@@ -47,7 +52,7 @@ theorem solution
         have h1 := h ⟨abar, Submodule.mem_span_singleton_self abar⟩
         have h2 : s • abar = 0 := by
           have := congrArg Subtype.val h1
-          simpa using this
+          exact this
         rw [← Ideal.Quotient.eq_zero_iff_mem, map_mul]
         show (Ideal.Quotient.mk (Ideal.span {x}) s) * abar = 0
         rw [← smul_eq_mul, ← h2]

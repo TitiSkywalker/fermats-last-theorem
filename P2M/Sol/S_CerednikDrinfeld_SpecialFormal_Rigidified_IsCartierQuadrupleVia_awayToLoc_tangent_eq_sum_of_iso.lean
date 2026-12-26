@@ -1,15 +1,21 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Definitions.Def_CerednikDrinfeld_CartierQuadruple
-import Definitions.Def_CerednikDrinfeld_CartierQuadrupleVia
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Definitions.Def_CerednikDrinfeld_CartierQuadruple
+public import Definitions.Def_CerednikDrinfeld_CartierQuadrupleVia
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_IsCartierQuadrupleVia_awayToLoc_tangent_eq_sum_of_iso
 
 set_option autoImplicit false
@@ -104,7 +110,7 @@ theorem solution
         ((u : DualNumber κ) * (b' : DualNumber κ)) * (Λ ((σ₀ s : ↥(t.X.lieZero (structureMap ι ψR))) : t.X.Lie)) j := by
       intro j
       have h := congrArg (fun w : Q'.T₀ => ((σ₀' w : ↥(t'.X.lieZero (structureMap ι ψR))) : t'.X.Lie) j) hu
-      simp only [Submonoid.smul_def, smul_smul, map_smul, Submodule.coe_smul, Pi.smul_apply, smul_eq_mul,
+      simp only [Submonoid.smul_def, smul_smul, map_smul, Pi.smul_apply, smul_eq_mul,
         LinearEquiv.coe_coe] at h
       rw [hΛ₀ s]
       exact h
@@ -172,7 +178,7 @@ theorem solution
         ((u : DualNumber κ) * (b' : DualNumber κ)) * (Λ ((σ₁ s : ↥(t.X.lieOne (structureMap ι ψR))) : t.X.Lie)) j := by
       intro j
       have h := congrArg (fun w : Q'.T₁ => ((σ₁' w : ↥(t'.X.lieOne (structureMap ι ψR))) : t'.X.Lie) j) hu
-      simp only [Submonoid.smul_def, smul_smul, map_smul, Submodule.coe_smul, Pi.smul_apply, smul_eq_mul,
+      simp only [Submonoid.smul_def, smul_smul, map_smul, Pi.smul_apply, smul_eq_mul,
         LinearEquiv.coe_coe] at h
       rw [hΛ₁ s]
       exact h

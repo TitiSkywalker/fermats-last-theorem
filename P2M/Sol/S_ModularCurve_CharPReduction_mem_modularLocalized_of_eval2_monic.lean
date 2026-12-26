@@ -1,18 +1,13 @@
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_X0
-import Mathlib.FieldTheory.Relrank
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.IntermediateField.Algebraic
-import Mathlib.RingTheory.AlgebraTower
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.Algebra.Ring.Subring.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CharPReduction
+public import Mathlib.FieldTheory.Relrank
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPReduction_mem_modularLocalized_of_eval2_monic
 
 p2m_open "ModularCurve P2MW.S_ModularCurve_CharPReduction_mem_modularLocalized_of_eval2_monic.ModularCurve ModularCurve.CharPReduction"
@@ -432,7 +427,7 @@ private theorem linearIndependent_pow_fin_of_relfinrank (x y : E) {n : ℕ} (hn 
     convert h1 using 1
     · ext i
       simp only [Function.comp_apply, AlgHom.toLinearMap_apply, PowerBasis.basis_eq_pow, hpb,
-        adjoin.powerBasis_gen, map_pow]
+        adjoin.powerBasis_gen]
       rfl
     all_goals rfl
   subst hdim
@@ -827,7 +822,7 @@ private theorem hrel_modular (data : ModularPolynomialData N) :
   · rfl
   apply Polynomial.ringHom_ext
   · intro a
-    simp [constSeries]
+    simp
   · simp
 
 private theorem natDegree_map_phi (data : ModularPolynomialData N) :

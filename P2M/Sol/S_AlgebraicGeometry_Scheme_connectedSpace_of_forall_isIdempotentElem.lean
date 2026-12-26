@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_connectedSpace_of_forall_isIdempotentElem
 
 set_option autoImplicit false
@@ -49,7 +55,7 @@ theorem exists_isIdempotentElem_of_isClopen {X : Scheme.{u}} {U : Set X} (hU : I
     have h2 := TopCat.Presheaf.germ_res_apply X.presheaf
       (homOfLE (le_sup_left : U' ≤ U' ⊔ V')) x (show x ∈ U' from hx) s
     rw [hsU, map_one] at h2
-    simp only [e]
+    simp only
     rw [h1, ← h2]
   have he0 : ∀ x : X, x ∉ U → X.presheaf.germ ⊤ x trivial e = 0 := by
     intro x hx
@@ -57,7 +63,7 @@ theorem exists_isIdempotentElem_of_isClopen {X : Scheme.{u}} {U : Set X} (hU : I
     have h2 := TopCat.Presheaf.germ_res_apply X.presheaf
       (homOfLE (le_sup_right : V' ≤ U' ⊔ V')) x (show x ∈ V' from hx) s
     rw [hsV, map_zero] at h2
-    simp only [e]
+    simp only
     rw [h1, ← h2]
   refine ⟨e, ?_, he1, he0⟩
 

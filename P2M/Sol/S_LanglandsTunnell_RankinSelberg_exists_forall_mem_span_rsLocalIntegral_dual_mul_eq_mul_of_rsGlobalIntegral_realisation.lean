@@ -1,32 +1,27 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_Polynomial_exists_eval_mul_cpow_mul_eval_eq_of_ne_zero
-import Theorems.Thm_HaarQuotient_exists_forall_integral_withDensity_density_eq_smul_of_isHaarMeasure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_Polynomial_exists_eval_mul_cpow_mul_eval_eq_of_ne_zero
+public import Theorems.Thm_HaarQuotient_exists_forall_integral_withDensity_density_eq_smul_of_isHaarMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_mem_span_rsLocalIntegral_dual_mul_eq_mul_of_rsGlobalIntegral_realisation
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -96,7 +91,7 @@ theorem weyl_mul_transposeInvN_unipotentGL2 {w₀p : GL (Fin 2) K}
   refine Units.ext ?_
   rw [Units.val_mul, Units.val_mul, coe_transposeInvN, coe_inv_unipotentGL2, hw₀p, unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 end Algebra
 
@@ -135,10 +130,10 @@ abbrev unip : Subgroup G := (unipotentGL2Hom (R := HeightOneSpectrum.adicComplet
 theorem coe_unip_eq :
     ((unip v : Subgroup G) : Set G) = {g : G | (g : Mat) 0 0 = 1 ∧ (g : Mat) 1 0 = 0 ∧ (g : Mat) 1 1 = 1} := by
   ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
+  simp only [SetLike.mem_coe, Set.mem_setOf_eq]
   constructor
   · rintro ⟨x, rfl⟩
-    simp [unipotentGL2Hom, unipotentGL2_coe]
+    simp [unipotentGL2Hom]
   · rintro ⟨h00, h10, h11⟩
     refine ⟨Multiplicative.ofAdd ((g : Mat) 0 1), Units.ext ?_⟩
     change ((unipotentGL2 ((g : Mat) 0 1) : G) : Mat) = (g : Mat)
@@ -301,7 +296,7 @@ theorem continuous_and_law_of_mem_gl3CyclicSubspace {ψ : AddChar F ℂ} {W₀ :
     ring
   · rintro c f - ⟨hc, hl⟩
     refine ⟨continuous_const.mul hc, fun x y z g => ?_⟩
-    simp only [Pi.smul_apply, smul_eq_mul, hl x y z g]
+    simp only [Pi.smul_apply, hl x y z g]
     ring
 
 end Assembly
@@ -372,7 +367,7 @@ theorem exists_eval_cpow_neg_ne_zero (N : ℕ) (hN : 1 < N) (Q : Polynomial ℂ)
   have hN' : 1 < ((N : ℕ) : ℝ) := by exact_mod_cast hN
   have habs : ((N : ℝ)) ^ a = ((N : ℝ)) ^ b := by
     have := congrArg (‖·‖) hab
-    simpa [Complex.norm_natCast] using this
+    simpa using this
   exact (pow_right_injective₀ (by positivity) hN'.ne') habs
 
 theorem exists_eval_cpow_ne_zero (N : ℕ) (hN : 1 < N) (Q : Polynomial ℂ) (hQ : Q ≠ 0) :

@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Definitions.Def_FormalGroup_PointTransport
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Definitions.Def_FormalGroup_PointTransport
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_subst_zero_X_fgSlope
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem solution
   have h10 : (1 : Fin 2) ≠ 0 := by decide
   rw [finsum_eq_single _ (Finsupp.single 1 n)]
   · rw [hprod, W.coeff_fgSlope]
-    simp only [Finsupp.single_eq_same, Finsupp.single_eq_of_ne h10, pow_zero, one_mul, _root_.zero_add,
+    simp only [Finsupp.single_eq_same, pow_zero, one_mul, _root_.zero_add,
       Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_of_ne (Ne.symm h10), _root_.add_zero, hcX, smul_eq_mul]
     simp only [ite_true, mul_one]
 

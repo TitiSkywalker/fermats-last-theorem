@@ -1,25 +1,26 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_ModularCurve_ReductionOfPointsAgreesModL
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_FibreModel
-import Definitions.Def_ModularCurve_SpecializationMap
-import Definitions.Def_ModularCurve_FibreModelCuspChart
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_place_eq_of_forall_finChart_mem_nonunits_iff
-import Theorems.Thm_ModularCurve_IgusaScheme_piFin_image_spans_chartAlg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_ModularCurve_ReductionOfPointsAgreesModL
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_FibreModel
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Definitions.Def_ModularCurve_FibreModelCuspChart
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_place_eq_of_forall_finChart_mem_nonunits_iff
+public import Theorems.Thm_ModularCurve_IgusaScheme_piFin_image_spans_chartAlg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_placeFullC_eq_congr_spPlace_of_finChart_centrePin
 attribute [-instance] instIsScalarTowerIntegralClosure instNeZeroIdealUnderOfNontrivialOfIsDomainOfIsIntegral_definitions instAlgebraIntegralClosure_1 isInvariant_integralClosure instAlgebraIntegralClosure continuousSMulDiscrete_integralClosure mulSemiringActionIntegralClosure smulCommClass_integralClosure instIsDomainIntegralClosure instIsIntegralIntegralClosure instCommRingIntegralClosure instFaithfulSMulIntegralClosure instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_frobeniusModL ModularCurve.coe_frobeniusDegZeroPullbackModL ModularCurve.coe_frobeniusDegZeroPushforwardModL AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul
@@ -199,7 +200,7 @@ theorem jBar_ne_algebraMap (N : ℕ) [NeZero N] (a : AlgebraicClosure ℚ) :
   intro h
   have h' := congrArg (fun x : laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N) =>
     (x : LaurentSeries (AlgebraicClosure ℚ)).coeff (-1)) h
-  simp only [jBar, coeffEmb_coeff, coeff_jq_neg_one, map_one] at h'
+  simp only [jBar, coeffEmb_coeff, map_one] at h'
   rw [show ((algebraMap (AlgebraicClosure ℚ) (laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N)) a :
       laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N)) : LaurentSeries (AlgebraicClosure ℚ)) =
       algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) a from rfl,
@@ -266,7 +267,7 @@ theorem solution
         (ModularCurve.IgusaScheme.jChartFin p ℓ : ↥(modularFunctionFieldFull p)).2⟩ :
         laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull p)) = jBar p := by
     apply Subtype.ext
-    simp [jBar, ModularCurve.IgusaScheme.coe_jChartFin]
+    simp [jBar]
   have ha₀ : 0 < w.ord (jBar p - algebraMap (AlgebraicClosure ℚ)
       (laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull p))
       ((α (ModularCurve.IgusaScheme.jChartFin p ℓ) : ↥A) : AlgebraicClosure ℚ)) := by
@@ -313,7 +314,7 @@ theorem solution
         algebraMap (AlgebraicClosure ℚ) _ ((0 : ↥A) : AlgebraicClosure ℚ) =
         (B b : laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull p)) -
           algebraMap (AlgebraicClosure ℚ) _ ((A.subtype.comp α) b) := by
-      simp [d, B, constantsHom]
+      simp [d, constantsHom]
     rw [this]
     exact (hgen b).2
 

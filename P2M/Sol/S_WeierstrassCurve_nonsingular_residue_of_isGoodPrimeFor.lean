@@ -1,10 +1,12 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_WeierstrassCurve_map_residueField_discr_ne_zero_of_isGoodPrimeFor
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_WeierstrassCurve_map_residueField_discr_ne_zero_of_isGoodPrimeFor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_nonsingular_residue_of_isGoodPrimeFor
 
 set_option autoImplicit false
@@ -52,7 +54,7 @@ theorem nonsingular_residue_of_isGoodPrimeFor (W : WeierstrassCurve ℤ) {ℓ : 
     exact hK
 
   have hk := congrArg (IsLocalRing.residue A) hA'
-  simp only [map_add, map_mul, map_pow, map_intCast] at hk
+  simp only [map_add, map_pow, map_intCast] at hk
   exact (equation_map_intCast_iff W _ _).mpr hk
 
 end M4cP2.G2

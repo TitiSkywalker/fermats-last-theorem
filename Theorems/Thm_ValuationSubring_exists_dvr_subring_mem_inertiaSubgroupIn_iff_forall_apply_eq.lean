@@ -1,7 +1,13 @@
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_exists_dvr_subring_mem_inertiaSubgroupIn_iff_forall_apply_eq
+module
+public import Definitions.Def_FLTPrelim_Ramification
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_exists_dvr_subring_mem_inertiaSubgroupIn_iff_forall_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
 theorem ValuationSubring.exists_dvr_subring_mem_inertiaSubgroupIn_iff_forall_apply_eq

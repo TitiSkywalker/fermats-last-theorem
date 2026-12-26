@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
+public import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -39,7 +45,7 @@ def diagUnits2 (x y : Aˣ) : GL (Fin 2) A where
 theorem diagUnits2_one_right (x : Aˣ) : diagUnits2 x 1 = diagUnitGL2 x := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [diagUnits2, diagUnitGL2]
+  fin_cases i <;> fin_cases j <;> simp [diagUnitGL2]
 
 variable (v : HeightOneSpectrum (𝓞 ℚ))
 

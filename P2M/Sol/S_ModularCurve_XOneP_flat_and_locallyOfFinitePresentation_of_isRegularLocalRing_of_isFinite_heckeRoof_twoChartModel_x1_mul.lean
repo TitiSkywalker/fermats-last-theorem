@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_X1HeckeOperator
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_X1HeckeOperator
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicGeometry_flat_and_locallyOfFinitePresentation_of_isFinite_of_forall_free_localizedModule
-import Theorems.Thm_Module_free_of_isIntegrallyClosed_of_finite_of_isRegularLocalRing_of_ringKrullDim_le_two
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_ringKrullDim_stalk_le_ringKrullDim_add_one
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_sections_of_isAffineOpen
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral
-import Theorems.Thm_ModularCurve_isProper_toBase_twoChartIntegralModel_of_eq_laurentBaseChange
-import P2M.Util
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicGeometry_flat_and_locallyOfFinitePresentation_of_isFinite_of_forall_free_localizedModule
+public import Theorems.Thm_Module_free_of_isIntegrallyClosed_of_finite_of_isRegularLocalRing_of_ringKrullDim_le_two
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_ringKrullDim_stalk_le_ringKrullDim_add_one
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_sections_of_isAffineOpen
+public import Theorems.Thm_ModularCurve_isProper_toBase_twoChartIntegralModel_of_eq_laurentBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_flat_and_locallyOfFinitePresentation_of_isRegularLocalRing_of_isFinite_heckeRoof_twoChartModel_x1_mul
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.jqNModC_one
 
@@ -72,7 +76,7 @@ theorem app_injective {X Y : Scheme.{0}} [IsIntegral X] [IsIntegral Y] (π : X �
   intro a ha
   have h1 : π ⁻¹ᵁ (Y.basicOpen a) = ⊥ := by
     rw [Scheme.preimage_basicOpen]
-    exact (AlgebraicGeometry.basicOpen_eq_bot_iff _).mpr (by simpa using ha)
+    exact (AlgebraicGeometry.basicOpen_eq_bot_iff _).mpr (ha)
   have h2 : Y.basicOpen a = ⊥ := by
     refine eq_bot_iff.mpr fun z hz => ?_
     obtain ⟨w, rfl⟩ := hsurj z
@@ -124,7 +128,7 @@ theorem solution
   haveI : IsNoetherianRing A := inferInstance
   have hT : ModularGroup.T ∈ CongruenceSubgroup.Gamma1 (M * p) := by
     rw [CongruenceSubgroup.Gamma1_mem]
-    simp [ModularGroup.coe_T]
+    simp
   haveI : IsProper (AlgebraicCurve.TwoChartIntegralModel.toBase A (↥K) j) :=
     ModularCurve.isProper_toBase_twoChartIntegralModel_of_eq_laurentBaseChange (CongruenceSubgroup.Gamma1 (M * p)) hT
       L K hK A j hj

@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_IsLocalRing_exists_surjective_mvPowerSeries_adicCompletion_of_maximalIdeal_eq_span
-import Theorems.Thm_PowerSeries_isAdicComplete_quotient_span_X_sub_C_of_irreducible
-import Theorems.Thm_PowerSeries_exists_ringEquiv_adicCompletion_quotient_span_X_sub_C
-import Theorems.Thm_IsLocalRing_exists_ringEquiv_adicCompletion_uvCrossingModel_of_mul_eq_pow_mul_unit
-import Theorems.Thm_IsLocalRing_two_le_ringKrullDim_adicCompletion_of_two_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_IsLocalRing_exists_surjective_mvPowerSeries_adicCompletion_of_maximalIdeal_eq_span
+public import Theorems.Thm_PowerSeries_isAdicComplete_quotient_span_X_sub_C_of_irreducible
+public import Theorems.Thm_PowerSeries_exists_ringEquiv_adicCompletion_quotient_span_X_sub_C
+public import Theorems.Thm_IsLocalRing_exists_ringEquiv_adicCompletion_uvCrossingModel_of_mul_eq_pow_mul_unit
+public import Theorems.Thm_IsLocalRing_two_le_ringKrullDim_adicCompletion_of_two_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_ringEquiv_adicCompletion_uvCrossingModel_of_mul_eq_of_span_pair
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -73,7 +78,7 @@ theorem solution
   have hm3 : maximalIdeal R = Ideal.span {algebraMap O R ϖ, x, y} := by
     rw [hm]
     apply le_antisymm
-    · exact Ideal.span_mono (by intro z hz; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz ⊢; tauto)
+    · exact Ideal.span_mono (by intro z hz; simp only [Set.mem_insert_iff] at hz ⊢; tauto)
     · rw [Ideal.span_le]
       rintro z (rfl | rfl | rfl)
       · rw [← hxy]; exact Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp))

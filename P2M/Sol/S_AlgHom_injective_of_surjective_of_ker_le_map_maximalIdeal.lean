@@ -1,8 +1,14 @@
-import Mathlib.RingTheory.Nakayama
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.Algebra.Module.Projective
-import Mathlib.RingTheory.Noetherian.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.Nakayama
+public import Mathlib.RingTheory.LocalRing.RingHom.Basic
+public import Mathlib.Algebra.Module.Projective
+public import Mathlib.RingTheory.Noetherian.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgHom_injective_of_surjective_of_ker_le_map_maximalIdeal
 
 open IsLocalRing
@@ -20,12 +26,11 @@ theorem solution
 
   obtain ⟨s, hs⟩ : ∃ s : B →ₗ[𝒪] A, f.toLinearMap ∘ₗ s = LinearMap.id :=
     Module.projective_lifting_property f.toLinearMap LinearMap.id hf
-  have hfs : ∀ b, f (s b) = b := fun b => by
-    simpa using LinearMap.congr_fun hs b
+  have hfs : ∀ b, f (s b) = b := fun b => LinearMap.congr_fun hs b
 
   let r : A →ₗ[𝒪] A := LinearMap.id - s ∘ₗ f.toLinearMap
   have hr_mem : ∀ a, r a ∈ K := fun a => by
-    simp [r, hK, RingHom.mem_ker, hfs]
+    simp [r, hK, hfs]
   have hr_id : ∀ x ∈ K, r x = x := fun x hx => by
     have hx0 : f x = 0 := hx
     simp [r, hx0]

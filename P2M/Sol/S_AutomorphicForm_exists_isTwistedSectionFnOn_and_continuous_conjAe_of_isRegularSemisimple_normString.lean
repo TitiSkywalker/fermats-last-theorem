@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isTwistedSectionFnOn_and_continuous_conjAe_of_isRegularSemisimple_normString
 
 set_option autoImplicit false
@@ -248,7 +254,7 @@ private theorem isRegularSemisimple_glMap (e : R →+* S) {g : GL (Fin 2) R}
 
 private theorem glMap_eq_self_of_forall_eq {τ : R →+* R} (hτ : ∀ a, τ a = a) (g : GL (Fin 2) R) :
     Matrix.GeneralLinearGroup.map τ g = g :=
-  Units.ext (Matrix.ext fun i j => by simp [Matrix.GeneralLinearGroup.map_apply, hτ])
+  Units.ext (Matrix.ext fun i j => by simp [hτ])
 
 private theorem glMap_glMap_eq_self_of_forall_eq {τ : R →+* R} (hτ : ∀ a, τ (τ a) = a) (g : GL (Fin 2) R) :
     Matrix.GeneralLinearGroup.map τ (Matrix.GeneralLinearGroup.map τ g) = g :=
@@ -365,7 +371,7 @@ private theorem sigmaTensor_mul_apply (σ σ' : L ≃ₐ[K] L) (z : L ⊗[K] A) 
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.mul_apply]
+    simp [sigmaTensor, AlgEquiv.mul_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -373,7 +379,7 @@ private theorem sigmaTensor_one_apply (z : L ⊗[K] A) : sigmaTensor K L A 1 z =
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.one_apply]
+    simp [sigmaTensor, AlgEquiv.one_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -702,11 +708,11 @@ private theorem det_chartA (h : Matrix (Fin 2) (Fin 2) F) : (chartA h).det = h 1
   simp [chartA, Matrix.det_fin_two]
 
 private theorem det_chartB (h : Matrix (Fin 2) (Fin 2) F) : (chartB h).det = -h 0 1 := by
-  simp [chartB, Matrix.det_fin_two]
+  simp [chartB]
 
 private theorem det_chartC (h : Matrix (Fin 2) (Fin 2) F) :
     (chartC h).det = h 1 0 + h 1 1 - h 0 0 - h 0 1 := by
-  simp [chartC, Matrix.det_fin_two]; ring
+  simp [chartC]; ring
 
 private theorem det_chart_ne_zero (h : Matrix (Fin 2) (Fin 2) F) (hd : h.trace ^ 2 - 4 * h.det ≠ 0) :
     (chartA h).det ≠ 0 ∨ (chartB h).det ≠ 0 ∨ (chartC h).det ≠ 0 := by
@@ -721,14 +727,14 @@ private theorem det_chart_ne_zero (h : Matrix (Fin 2) (Fin 2) F) (hd : h.trace ^
 
 private theorem continuous_chartA : Continuous (chartA : Matrix (Fin 2) (Fin 2) F → _) := by
   refine continuous_matrix fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [chartA] <;>
+  fin_cases i <;> fin_cases j <;> simp <;>
     first
       | exact continuous_const
       | exact continuous_id.matrix_elem _ _
 
 private theorem continuous_chartB : Continuous (chartB : Matrix (Fin 2) (Fin 2) F → _) := by
   refine continuous_matrix fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [chartB] <;>
+  fin_cases i <;> fin_cases j <;> simp <;>
     first
       | exact continuous_const
       | exact continuous_id.matrix_elem _ _
@@ -933,7 +939,7 @@ open scoped Pointwise ComplexConjugate
 local notation "conjGL" => Matrix.GeneralLinearGroup.map (n := Fin 2) (starRingEnd ℂ)
 
 private theorem conjGL_conjGL (x : GL (Fin 2) ℂ) : conjGL (conjGL x) = x :=
-  Units.ext (Matrix.ext fun i j => by simp [Matrix.GeneralLinearGroup.map_apply])
+  Units.ext (Matrix.ext fun i j => by simp)
 
 private theorem continuous_conjGL : Continuous (conjGL : GL (Fin 2) ℂ → GL (Fin 2) ℂ) :=
   Units.continuous_iff.mpr
@@ -1049,7 +1055,7 @@ private theorem apply_eq_zero_of_mem_sigmaCentralizer (ΛGL : GL (Fin 2) ℂ) (l
   have hm := congrArg (fun g : GL (Fin 2) ℂ => (g : Matrix (Fin 2) (Fin 2) ℂ)) hc
   simp only [Units.val_mul, hΛ] at hm
   have e01 : (z : Matrix (Fin 2) (Fin 2) ℂ) 0 1 * l₂ = l₁ * (z : Matrix (Fin 2) (Fin 2) ℂ) 0 1 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two] using congrFun (congrFun hm 0) 1
+    simpa [Matrix.mul_apply] using congrFun (congrFun hm 0) 1
   have e10 : (z : Matrix (Fin 2) (Fin 2) ℂ) 1 0 * l₁ = l₂ * (z : Matrix (Fin 2) (Fin 2) ℂ) 1 0 := by
     simpa [Matrix.mul_apply, Fin.sum_univ_two] using congrFun (congrFun hm 1) 0
   constructor
@@ -1074,7 +1080,7 @@ private theorem shape_of_mul_conjGL_eq (δ ΛGL : GL (Fin 2) ℂ) (l₁ l₂ : �
     simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.map_apply, hΛ] using
       congrFun (congrFun hm 0) 1
   have e10 : l₂ * M 1 0 = M 1 0 * conj l₁ := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.map_apply, hΛ] using
+    simpa [Matrix.mul_apply, Fin.sum_univ_two, hΛ] using
       congrFun (congrFun hm 1) 0
   have e11 : l₂ * M 1 1 = M 1 1 * conj l₂ := by
     simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.map_apply, hΛ] using
@@ -1125,7 +1131,7 @@ private theorem lang_of_diagonal (δ ΛGL : GL (Fin 2) ℂ) (l₁ l₂ : ℂ) (h
   let f : S → Matrix (Fin 2) (Fin 2) ℂ := fun p => !![(p : ℂ × ℂ).1, 0; 0, (p : ℂ × ℂ).2]
   have hf : Continuous f := by
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [f] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first
         | exact continuous_const
         | exact continuous_fst.comp continuous_subtype_val
@@ -1173,7 +1179,7 @@ private theorem lang_of_diagonal (δ ΛGL : GL (Fin 2) ℂ) (l₁ l₂ : ℂ) (h
     refine Units.ext (Matrix.ext fun i j => ?_)
     rw [Units.val_mul, Units.val_mul]
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, ht, h01, h10, Complex.conj_ofReal, mul_comm]
+      simp [Matrix.mul_apply, ht, h01, h10, Complex.conj_ofReal, mul_comm]
   · refine Units.ext (Matrix.ext fun i j => ?_)
     rw [Units.val_mul, ht, val_mkOfDetNeZero, hfp]
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hz01, hz10]
@@ -1213,7 +1219,7 @@ private theorem lang_of_antidiagonal (δ ΛGL : GL (Fin 2) ℂ) (l₁ l₂ : ℂ
     !![conj (p : ℂ × ℂ).2 / conj ((δ : Matrix (Fin 2) (Fin 2) ℂ) 1 0), 0; 0, 1]
   have hf : Continuous f := by
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [f] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first
         | exact continuous_const
         | exact ((Complex.continuous_conj.comp (continuous_snd.comp continuous_subtype_val)).div_const _)
@@ -1239,12 +1245,10 @@ private theorem lang_of_antidiagonal (δ ΛGL : GL (Fin 2) ℂ) (l₁ l₂ : ℂ
   simp only [Units.val_mul] at hm
   have e01 : (δ : Matrix (Fin 2) (Fin 2) ℂ) 0 1 * conj ((z : Matrix (Fin 2) (Fin 2) ℂ) 1 1) =
       (z : Matrix (Fin 2) (Fin 2) ℂ) 0 0 * (c : Matrix (Fin 2) (Fin 2) ℂ) 0 1 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.map_apply, h00, h11, hz01,
-      hz10] using congrFun (congrFun hm 0) 1
+    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.map_apply, h00, h11, hz01] using congrFun (congrFun hm 0) 1
   have e10 : (δ : Matrix (Fin 2) (Fin 2) ℂ) 1 0 * conj ((z : Matrix (Fin 2) (Fin 2) ℂ) 0 0) =
       (z : Matrix (Fin 2) (Fin 2) ℂ) 1 1 * (c : Matrix (Fin 2) (Fin 2) ℂ) 1 0 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.map_apply, h00, h11, hz01,
-      hz10] using congrFun (congrFun hm 1) 0
+    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.map_apply, h00, h11, hz10] using congrFun (congrFun hm 1) 0
   have e10' : conj ((z : Matrix (Fin 2) (Fin 2) ℂ) 1 1) * conj ((c : Matrix (Fin 2) (Fin 2) ℂ) 1 0) =
       conj ((δ : Matrix (Fin 2) (Fin 2) ℂ) 1 0) * (z : Matrix (Fin 2) (Fin 2) ℂ) 0 0 := by
     have h := congrArg conj e10
@@ -1388,7 +1392,7 @@ theorem E_sigmaGL (g : GL (Fin 2) (ℂ ⊗[ℝ] ℝ)) :
     E (sigmaGL ℝ ℂ ℝ Complex.conjAe g) = conjGL (E g) := by
   rw [E_apply, E_apply]
   refine Units.ext (Matrix.ext fun i j => ?_)
-  simp only [sigmaGL, Matrix.GeneralLinearGroup.map_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
+  simp only [sigmaGL, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
   exact ridC_sigmaTensor _
 
 theorem E_symm_conjGL (h : GL (Fin 2) ℂ) :
@@ -1400,7 +1404,7 @@ theorem normString_eq (δ : GL (Fin 2) (ℂ ⊗[ℝ] ℝ)) :
     normString ℝ ℂ ℝ Complex.conjAe δ = δ * sigmaGL ℝ ℂ ℝ Complex.conjAe δ := by
   show ((List.range (Module.finrank ℝ ℂ)).map fun i => (⇑(sigmaGL ℝ ℂ ℝ Complex.conjAe))^[i] δ).prod = _
   rw [Complex.finrank_real_complex]
-  simp [List.range_succ]
+  simp
 
 theorem isTwistedProper_model (δ : GL (Fin 2) (ℂ ⊗[ℝ] ℝ))
     (hδ : IsRegularSemisimple (normString ℝ ℂ ℝ Complex.conjAe δ)) :

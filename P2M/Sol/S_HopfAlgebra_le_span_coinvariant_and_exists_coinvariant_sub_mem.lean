@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_HopfAlgebra_bijective_lift_coinvariants_and_bijective_mkQ_of_isHopfModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_HopfAlgebra_bijective_lift_coinvariants_and_bijective_mkQ_of_isHopfModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_le_span_coinvariant_and_exists_coinvariant_sub_mem
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ theorem isTorsionBySet : Module.IsTorsionBySet S M (RingHom.ker q : Set S) := by
   show s • (m : S) = 0
   have : s * (m : S) ∈ RingHom.ker q * M := Ideal.mul_mem_mul hs m.2
   rw [hM] at this
-  simpa using this
+  exact this
 
 @[reducible] noncomputable def moduleL (q : S →ₐ[R] L) (hq : Function.Surjective q) (M : Ideal S)
     (hM : RingHom.ker q * M = ⊥) : Module L M :=
@@ -97,7 +102,7 @@ theorem map_le_range_ι :
   induction hx using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨m, hm, rfl⟩ := hx
-    exact ⟨⟨m, hm⟩ ⊗ₜ 1, by simp [Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self]⟩
+    exact ⟨⟨m, hm⟩ ⊗ₜ 1, by simp [Algebra.algebraMap_self]⟩
   | zero => simp
   | add x y _ _ hx hy => exact Submodule.add_mem _ hx hy
   | smul a x _ hx => rw [smul_eq_mul]; exact mul_mem_range_ι M a x hx
@@ -195,7 +200,7 @@ theorem hcoassoc_ρ
     induction x using TensorProduct.induction_on with
     | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
-    | tmul s l => simp [Bialgebra.comulAlgHom]
+    | tmul s l => simp
   rw [LinearEquiv.coe_coe, e1, e2, hcoassoc]
 
 include hMδ in
@@ -213,7 +218,7 @@ theorem hcounit_ρ
   induction (δ (m : S)) using TensorProduct.induction_on with
   | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
-  | tmul s l => simp [Bialgebra.counitAlgHom]
+  | tmul s l => simp
 
 end Transport
 
@@ -246,7 +251,7 @@ theorem mul_ι_eq (x : S ⊗[R] L) (y : M ⊗[R] L) :
     | tmul m l' =>
       simp only [LinearMap.rTensor_tmul, AlgHom.toLinearMap_apply, ι_tmul,
         Algebra.TensorProduct.tmul_mul_tmul, TensorProduct.tensorTensorTensorComm_tmul,
-        TensorProduct.map_tmul, TensorProduct.lift.tmul, LinearMap.mul'_apply]
+        TensorProduct.map_tmul, LinearMap.mul'_apply]
       congr 1
       show s * (m : S) = (((q s) • m : M) : S)
       rw [smul_def]
@@ -326,7 +331,7 @@ theorem solution
       | add x y hx hy => rw [map_add, Submodule.coe_add]; exact Ideal.add_mem _ hx hy
       | tmul n c =>
         obtain ⟨s, rfl⟩ := lift c
-        simp only [TensorProduct.lift.tmul, LinearMap.comp_apply, Submodule.subtype_apply, LinearMap.flip_apply,
+        simp only [TensorProduct.lift.tmul, LinearMap.comp_apply, LinearMap.flip_apply,
           AlgHom.toLinearMap_apply, Algebra.lsmul_coe]
         rw [smul_def]
         show s • ((n : M) : S) ∈ _
@@ -351,4 +356,4 @@ theorem solution
       · rw [Submodule.coe_add]
         exact Ideal.add_mem _ hx hy
     have := key _ hdiff
-    simpa using this
+    exact this

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_one_heq
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_neg_heq_neg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_one_heq
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_neg_heq_neg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_int_transport_comp_sub_smul_add_eq_zero_of_natCard_stabilizer_eq_two
 
 set_option autoImplicit false

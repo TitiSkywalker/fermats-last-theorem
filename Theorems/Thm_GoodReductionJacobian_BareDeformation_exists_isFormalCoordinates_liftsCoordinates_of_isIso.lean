@@ -1,8 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_MvFormalGroup_Deformation
-import P2M.Util
-import P2M.Sol.S_GoodReductionJacobian_BareDeformation_exists_isFormalCoordinates_liftsCoordinates_of_isIso
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_MvFormalGroup_Deformation
+public import P2M.Util
+public import P2M.Sol.S_GoodReductionJacobian_BareDeformation_exists_isFormalCoordinates_liftsCoordinates_of_isIso
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec
 

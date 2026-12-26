@@ -1,5 +1,11 @@
-import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Units_exists_forall_abs_sub_mult_mul_log_le
 
 open NumberField NumberField.InfinitePlace NumberField.Units NumberField.Units.dirichletUnitTheorem
@@ -70,7 +76,7 @@ theorem M4aP1R.UnitBalance.exists_forall_abs_sub_mult_mul_log_le_impl (K : Type*
         (w'.val.mult : ℝ) * Real.log (w'.val (u : K))
           = -((w₀ : InfinitePlace K).mult : ℝ) * Real.log (w₀ (u : K)) := by
       have := sum_logEmbedding_component u
-      simpa [logEmbedding_component] using this
+      simpa using this
     have hkey : t w₀ - ((w₀ : InfinitePlace K).mult : ℝ) * Real.log (w₀ (u : K))
         = -∑ w' : {w : InfinitePlace K // w ≠ w₀},
             (t w'.val - (w'.val.mult : ℝ) * Real.log (w'.val (u : K))) := by
@@ -94,5 +100,4 @@ theorem M4aP1R.UnitBalance.exists_forall_abs_sub_mult_mul_log_le_impl (K : Type*
 theorem solution (K : Type*) [Field K]
     [NumberField K] : ∃ R : ℝ, ∀ t : NumberField.InfinitePlace K → ℝ, ∑ w, t w = 0 →
       ∃ u : (NumberField.RingOfIntegers K)ˣ, ∀ w : NumberField.InfinitePlace K,
-        |t w - (w.mult : ℝ) * Real.log (w (u : K))| ≤ R := by
-  exact M4aP1R.UnitBalance.exists_forall_abs_sub_mult_mul_log_le_impl K
+        |t w - (w.mult : ℝ) * Real.log (w (u : K))| ≤ R := M4aP1R.UnitBalance.exists_forall_abs_sub_mult_mul_log_le_impl K

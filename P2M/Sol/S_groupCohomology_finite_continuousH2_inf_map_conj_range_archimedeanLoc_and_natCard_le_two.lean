@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Definitions.Def_GroupCohomology_ContinuousH2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finite_continuousH2_inf_map_conj_range_archimedeanLoc_and_natCard_le_two
 
 set_option autoImplicit false
@@ -28,17 +34,17 @@ lemma cc_apply_of_sq_eq_neg_one {j : ℚb} (hj : j ^ 2 = -1) : complexConjugatio
   have hw2 : w ^ 2 = -1 := by rw [hw, ← map_pow, hj, map_neg, map_one]
   have hre : w.re * w.re - w.im * w.im = -1 := by
     have := congrArg Complex.re hw2
-    simpa [sq, Complex.mul_re] using this
+    simpa [sq] using this
   have him : w.re * w.im = 0 := by
     have := congrArg Complex.im hw2
-    simp only [sq, Complex.mul_im, Complex.neg_im, Complex.one_im, neg_zero] at this
+    simp only [sq, Complex.mul_im, Complex.neg_im, Complex.one_im] at this
     linarith
   have hre0 : w.re = 0 := by
     rcases mul_eq_zero.1 him with h | h
     · exact h
     · exfalso
       rw [h, mul_zero, sub_zero] at hre
-      nlinarith [mul_self_nonneg w.re]
+      linarith [mul_self_nonneg w.re]
   apply Complex.ext
   · simp [hre0]
   · simp
@@ -263,8 +269,8 @@ lemma val_im_eq_zero_of_fixed {x : M U g} (hx : (M U g).ρ (γ₀ U g hU) x = x)
   rw [← Complex.conj_eq_iff_im, ← val_ρ_γ₀ U g hU, hx]
 
 lemma im_eq_zero_of_sq {w : ℂ} (him : (w ^ 2).im = 0) (hre : 0 < (w ^ 2).re) : w.im = 0 := by
-  have h1 : (w ^ 2).im = 2 * w.re * w.im := by simp [sq, Complex.mul_im]; ring
-  have h2 : (w ^ 2).re = w.re * w.re - w.im * w.im := by simp [sq, Complex.mul_re]
+  have h1 : (w ^ 2).im = 2 * w.re * w.im := by simp [sq]; ring
+  have h2 : (w ^ 2).re = w.re * w.re - w.im * w.im := by simp [sq]
   by_contra hne
   have hre0 : w.re = 0 := by
     rw [h1] at him

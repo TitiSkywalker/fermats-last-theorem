@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Finsupp_exists_eq_sum_single_of_mapDomain_eq_sum_single
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Finsupp_exists_eq_sum_single_of_mapDomain_eq_sum_single
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Finsupp.exists_eq_sum_single_of_mapDomain_eq_sum_single
     {α β : Type*} (f : α → β) (E : α →₀ ℤ) (hE : 0 ≤ E)

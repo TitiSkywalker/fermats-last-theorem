@@ -1,19 +1,21 @@
-import Definitions.Def_CerednikDrinfeld_MumfordGlueLevel
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_existsUnique_algEquiv_chartVRing_isPullback_of_act_stdFullLattice_eq
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_existsUnique_algEquiv_chartERing_isPullback_of_act_stdEdge
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_associated_algEquiv_chartERing_xi_eta_of_isPullback
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_chartERing_flat
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_algHom_chartERing_chartVRing_isLocalization_away
-import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
-import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_isSeparated_of_mumfordGlueLaws
-import Theorems.Thm_RingHom_Flat_quotientMap
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordGlueLevel
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_existsUnique_algEquiv_chartVRing_isPullback_of_act_stdFullLattice_eq
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_existsUnique_algEquiv_chartERing_isPullback_of_act_stdEdge
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_associated_algEquiv_chartERing_xi_eta_of_isPullback
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_chartERing_flat
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_algHom_chartERing_chartVRing_isLocalization_away
+public import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
+public import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_isSeparated_of_mumfordGlueLaws
+public import Theorems.Thm_RingHom_Flat_quotientMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_nonempty_mumfordGlueLevel_of_isSchottky
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
@@ -284,7 +286,7 @@ theorem coord_tmul (i : Fin 2) (b : B) (w : ↥(stdFullLattice (𝒪 := 𝒪) K)
     coord B i (b ⊗ₜ[𝒪] w) = b * algebraMap 𝒪 B (coordEquiv w i) := by
   show (Algebra.TensorProduct.basis B stdBasis).repr (b ⊗ₜ[𝒪] w) i = _
   rw [Algebra.TensorProduct.basis_repr_tmul]
-  simp [stdBasis, Module.Basis.ofEquivFun_repr_apply]
+  simp [stdBasis]
   rfl
 
 theorem coord_tmul_stdBasisVec (i j : Fin 2) (b : B) :
@@ -321,7 +323,7 @@ abbrev N1' (η : B) : Submodule B (latticeBaseChange 𝒪 K B (stdFullLattice (�
 theorem N0_eq_ker (ξ : B) : N0 (𝒪 := 𝒪) (K := K) ξ = LinearMap.ker (D0 (𝒪 := 𝒪) (K := K) ξ) := by
   apply le_antisymm
   · rw [Submodule.span_le, Set.singleton_subset_iff, SetLike.mem_coe, LinearMap.mem_ker, D0_apply]
-    simp [map_add, coord_tmul_stdBasisVec]
+    simp [coord_tmul_stdBasisVec]
   · intro x hx
     rw [LinearMap.mem_ker, D0_apply, sub_eq_zero] at hx
     rw [eq_sum_coord B x, hx]
@@ -681,7 +683,7 @@ theorem act_wrev_s₁ : Vertex.act (wrev 𝒪 K₀ g₁) (s₁ 𝒪 K₀ g₁) =
     rw [Units.val_mul, Units.val_mul, Units.val_mul, swap_val, hg₁, scalarGL_coe]
     have : ((piU 𝒪 π hπ K₀ : K₀ˣ) : K₀) = algebraMap 𝒪 K₀ π := rfl
     ext i j; fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.vecHead, Matrix.vecTail, Matrix.smul_apply, this,
+      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail, Matrix.smul_apply, this,
         Algebra.algebraMap_eq_smul_one]
   show Vertex.act (g₁ * swap 𝒪 K₀) (Vertex.act g₁ (stdVertex 𝒪 K₀)) = stdVertex 𝒪 K₀
   rw [← Vertex.act_mul, key, Vertex.act_mul, act_swap_s₀, act_scalarGL]
@@ -1084,7 +1086,7 @@ theorem image_SpA_basicOpen (e : An 𝒪 π r n ≃ₐ[𝒪] An 𝒪 π r n) (x 
     have hq' : e.symm x ∉ q.asIdeal := hq
     refine ⟨PrimeSpectrum.comap e.symm.toAlgHom.toRingHom q, ?_, ?_⟩
     · show x ∉ (PrimeSpectrum.comap e.symm.toAlgHom.toRingHom q).asIdeal
-      rw [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap]; simpa using hq'
+      rw [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap]; exact hq'
     · show PrimeSpectrum.comap e.toAlgHom.toRingHom (PrimeSpectrum.comap e.symm.toAlgHom.toRingHom q) = q
       rw [← PrimeSpectrum.comap_comp_apply]
       have : e.symm.toAlgHom.toRingHom.comp e.toAlgHom.toRingHom = RingHom.id _ := by
@@ -1207,8 +1209,8 @@ theorem basicOpen_end_inf {ε ε' : Bool} (h : ε ≠ ε') :
   have h0 := basicOpen_xi_inf_eta 𝒪 π r n
   cases ε <;> cases ε'
   · exact absurd rfl h
-  · simpa using h0
-  · rw [inf_comm]; simpa using h0
+  · exact h0
+  · rw [inf_comm]; exact h0
   · exact absurd rfl h
 
 include hπ hres hg₁ hNtype in
@@ -1238,7 +1240,7 @@ theorem vorb_eq_of_common_point {o o' : VOrb 𝒪 K₀ N} {j : EOrb 𝒪 K₀ g�
 include hπ hres hg₁ hNtype in
 theorem F_isLocallyDirected : ((F 𝒪 hdvr π r K₀ g₁ N n) ⋙ Scheme.forget).IsLocallyDirected where
   cond {i j k} fi fj xi xj h := by
-    simp only [Functor.comp_obj, Functor.comp_map, Scheme.forget_map] at xi xj h
+    simp only [Functor.comp_obj, Functor.comp_map] at xi xj h
     change (F 𝒪 hdvr π r K₀ g₁ N n).map fi xi = (F 𝒪 hdvr π r K₀ g₁ N n).map fj xj at h
     rcases i with o | a <;> rcases j with o' | a' <;> rcases k with o'' | a''
     ·
@@ -1246,7 +1248,7 @@ theorem F_isLocallyDirected : ((F 𝒪 hdvr π r K₀ g₁ N n) ⋙ Scheme.forge
       cases (J_inl_le_inl_iff 𝒪 K₀ g₁ N _ _).1 fj.down.down
       obtain rfl : fi = 𝟙 _ := Subsingleton.elim _ _
       obtain rfl : fj = 𝟙 _ := Subsingleton.elim _ _
-      exact ⟨Sum.inl o, 𝟙 _, 𝟙 _, xi, rfl, by simpa using h⟩
+      exact ⟨Sum.inl o, 𝟙 _, 𝟙 _, xi, rfl, h⟩
     ·
       have ho := (J_inl_le_inr_iff 𝒪 K₀ g₁ N _ _).1 fi.down.down
       have ho' := (J_inl_le_inr_iff 𝒪 K₀ g₁ N _ _).1 fj.down.down
@@ -1256,26 +1258,26 @@ theorem F_isLocallyDirected : ((F 𝒪 hdvr π r K₀ g₁ N n) ⋙ Scheme.forge
       subst hf
       refine ⟨Sum.inl o, 𝟙 _, 𝟙 _, xi, rfl, ?_⟩
       have hinj := ((F 𝒪 hdvr π r K₀ g₁ N n).map fi).isOpenEmbedding.injective h
-      simpa using hinj
+      exact hinj
     · exact (J_not_inr_le_inl 𝒪 K₀ g₁ N _ _ fj.down.down).elim
     ·
       cases (J_inr_le_inr_iff 𝒪 K₀ g₁ N _ _).1 fj.down.down
       have hfj : fj = 𝟙 _ := Subsingleton.elim _ _
       subst hfj
-      exact ⟨Sum.inl o, 𝟙 _, fi, xi, rfl, by simpa using h⟩
+      exact ⟨Sum.inl o, 𝟙 _, fi, xi, rfl, h⟩
     · exact (J_not_inr_le_inl 𝒪 K₀ g₁ N _ _ fi.down.down).elim
     ·
       cases (J_inr_le_inr_iff 𝒪 K₀ g₁ N _ _).1 fi.down.down
       have hfi : fi = 𝟙 _ := Subsingleton.elim _ _
       subst hfi
-      exact ⟨Sum.inl o', fj, 𝟙 _, xj, by simpa using h.symm, rfl⟩
+      exact ⟨Sum.inl o', fj, 𝟙 _, xj, h.symm, rfl⟩
     · exact (J_not_inr_le_inl 𝒪 K₀ g₁ N _ _ fi.down.down).elim
     · cases (J_inr_le_inr_iff 𝒪 K₀ g₁ N _ _).1 fi.down.down
       cases (J_inr_le_inr_iff 𝒪 K₀ g₁ N _ _).1 fj.down.down
       have hfi : fi = 𝟙 _ := Subsingleton.elim _ _
       have hfj : fj = 𝟙 _ := Subsingleton.elim _ _
       subst hfi; subst hfj
-      exact ⟨Sum.inr a, 𝟙 _, 𝟙 _, xi, rfl, by simpa using h⟩
+      exact ⟨Sum.inr a, 𝟙 _, 𝟙 _, xi, rfl, h⟩
 
 scoped instance : Small.{0} (J 𝒪 K₀ g₁ N) := small_self _
 
@@ -1615,7 +1617,7 @@ theorem zeta_vertex (h g : Matrix.GeneralLinearGroup (Fin 2) K₀) (hg : Vertex.
     rw [hv, hvrep] at h1
     have h3 := mk_eq_of_act_eq 𝒪 K₀ N hN (Gel_mem 𝒪 hdvr K₀ g₁ N (h * g)) (Gel_mem 𝒪 hdvr K₀ g₁ N h) (h1.trans h2.symm)
     rw [hvrep]
-    simp only [map_mul, map_inv, h3, mul_assoc]
+    simp only [map_mul, h3, mul_assoc]
   rw [tau_eq_of_mk_eq 𝒪 hdvr π hπ r hres K₀ g₁ hg₁ n (by rw [Vertex.act_mul, hg, act_vcomp_s₀]) hmk]
   congr 1
   rw [ho]
@@ -1659,7 +1661,7 @@ theorem zeta_desc (T : Scheme.{0}) (t : Matrix.GeneralLinearGroup (Fin 2) K₀ �
                · cases (J_inl_le_inl_iff 𝒪 K₀ g₁ N _ _).1 f.down.down
                  have hf : f = 𝟙 _ := Subsingleton.elim _ _
                  subst hf; simp
-               · first | simpa using hnat o j' ((J_inl_le_inr_iff 𝒪 K₀ g₁ N _ _).1 f.down.down) | (have h' := hnat o j' ((J_inl_le_inr_iff 𝒪 K₀ g₁ N _ _).1 f.down.down); simp at h'; exact h') | exact hnat o j' ((J_inl_le_inr_iff 𝒪 K₀ g₁ N _ _).1 f.down.down)
+               · first | exact hnat o j' ((J_inl_le_inr_iff 𝒪 K₀ g₁ N _ _).1 f.down.down) | (have h' := hnat o j' ((J_inl_le_inr_iff 𝒪 K₀ g₁ N _ _).1 f.down.down); simp at h'; exact h') | exact hnat o j' ((J_inl_le_inr_iff 𝒪 K₀ g₁ N _ _).1 f.down.down)
                · exact (J_not_inr_le_inl 𝒪 K₀ g₁ N _ _ f.down.down).elim
                · cases (J_inr_le_inr_iff 𝒪 K₀ g₁ N _ _).1 f.down.down
                  have hf : f = 𝟙 _ := Subsingleton.elim _ _

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_M4aLocalCFT_VocabDefs
-import Theorems.Thm_M4aLocalCFT_unitsDecomp_cohTrivial_of_inertia_eq_bot
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_M4aLocalCFT_VocabDefs
+public import Theorems.Thm_M4aLocalCFT_unitsDecomp_cohTrivial_of_inertia_eq_bot
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_Extension_exists_norm_eq_of_inertia_eq_bot
 
 set_option autoImplicit false
@@ -343,8 +348,7 @@ theorem inertiaSubgroup_loc_eq_bot (hI : w.1.asIdeal.inertia (L ≃ₐ[K] L) = �
   intro s hs
   rw [Subgroup.mem_bot]
   obtain ⟨τ, hτs⟩ : ∃ τ : Dec K L v w, extHom K L v w τ = s.1 := extHom_bijective.2 s.1
-  have hs1 : ∀ r : IsLocalRing.ResidueField (w.1.adicCompletionIntegers L), s • r = r := fun r => by
-    simpa using RingEquiv.congr_fun (MonoidHom.mem_ker.mp hs) r
+  have hs1 : ∀ r : IsLocalRing.ResidueField (w.1.adicCompletionIntegers L), s • r = r := fun r => RingEquiv.congr_fun (MonoidHom.mem_ker.mp hs) r
 
   have hτI : (τ : L ≃ₐ[K] L) ∈ w.1.asIdeal.inertia (L ≃ₐ[K] L) := by
     intro x

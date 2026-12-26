@@ -1,21 +1,21 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_IdeleBox
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import Theorems.Thm_NumberField_TateGlobal_apply_eq_one_of_forall_isUnramifiedCharAt_of_continuous
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_NumberField_IdeleBox
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+public import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+public import Theorems.Thm_NumberField_TateGlobal_apply_eq_one_of_forall_isUnramifiedCharAt_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isKfSmooth_eq_prod_localChar_of_borel_fin_of_level
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -370,7 +370,7 @@ theorem condAt_mul_of_ent_eq_one {n : HeightOneSpectrum (𝓞 K) → ℕ} {v : H
     CondAt n v (g * k) ↔ CondAt n v g := by
   unfold CondAt
   rw [ent_mul, ent_mul, hk, hk, hk, hk]
-  simp [Matrix.one_apply]
+  simp
 
 end RS11SC
 
@@ -462,7 +462,7 @@ theorem sel_mul_of_ent_eq_one (g : AdelicGL2 (𝓞 K) K) {k : AdelicGL2 (𝓞 K)
     (hk : ∀ i j, ent k i j v = (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j) :
     sel (g * k) v = sel g v := by
   have e0 : ent (g * k) 1 0 v = ent g 1 0 v := by rw [ent_mul, hk, hk]; simp [Matrix.one_apply]
-  have e1 : ent (g * k) 1 1 v = ent g 1 1 v := by rw [ent_mul, hk, hk]; simp [Matrix.one_apply]
+  have e1 : ent (g * k) 1 1 v = ent g 1 1 v := by rw [ent_mul, hk, hk]; simp
   unfold sel
   rw [e0, e1]
 
@@ -560,7 +560,7 @@ theorem yIdele_borel_mul {b : AdelicGL2 (𝓞 K) K} (hb : b ∈ adelicBorel (�
   · change (1 : InfiniteAdeleRing K) = ((b : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 1 1).1 * 1
     rw [mul_one]
     have := congrArg (fun u : GL (Fin 2) (InfiniteAdeleRing K) => (u : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) 1 1) hba
-    simp only [glArch_apply, Matrix.GeneralLinearGroup.coe_one, Matrix.one_apply_eq] at this
+    simp only [Matrix.GeneralLinearGroup.coe_one, Matrix.one_apply_eq] at this
     exact this.symm
   · change sel (b * g) v = ((b : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 1 1).2 v * sel g v
     exact sel_borel_mul hb g v
@@ -607,7 +607,7 @@ theorem continuous_units_of_continuous_val {ν : (AdeleRing (𝓞 K) K)ˣ →* �
     (hνc : Continuous fun z : (AdeleRing (𝓞 K) K)ˣ => ((ν z : ℂˣ) : ℂ)) : Continuous ν := by
   refine Units.continuous_iff.mpr ⟨hνc, ?_⟩
   have : (fun z : (AdeleRing (𝓞 K) K)ˣ => ((ν z)⁻¹ : ℂˣ).val) = (fun z => ((ν z : ℂˣ) : ℂ)) ∘ (fun z => z⁻¹) := by
-    funext z; simp [map_inv]
+    funext z; simp
   rw [this]
   exact hνc.comp continuous_inv
 
@@ -1050,7 +1050,7 @@ theorem isKfSmooth_psi (hn : ∀ v ∈ S, 0 < n v)
     rw [RightTranslationFn.toFun_smul, RightTranslationFn.toFun_mk]
     exact hinv g _ hk
   refine Subgroup.isOpen_of_mem_nhds _ (g := 1) (Filter.mem_of_superset ?_ hsub)
-  exact (hOopen.preimage continuous_subtype_val).mem_nhds (by simpa using hO1)
+  exact (hOopen.preimage continuous_subtype_val).mem_nhds (hO1)
 
 end RS11SC
 

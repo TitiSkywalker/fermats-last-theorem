@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_exists_mem_finset_inf_isotypicCuspSubmodule_inf_archCutSubmodule_ne_bot_of_mem_sup
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_exists_mem_finset_inf_isotypicCuspSubmodule_inf_archCutSubmodule_ne_bot_of_mem_sup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

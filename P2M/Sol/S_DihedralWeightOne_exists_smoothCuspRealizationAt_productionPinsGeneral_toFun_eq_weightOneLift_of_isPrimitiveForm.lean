@@ -1,25 +1,20 @@
-import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Theorems.Thm_AutomorphicForm_exists_mem_productionPinsCompact_U_mul_eq_rat
-import Theorems.Thm_LanglandsTunnell_isCuspidalFn_weightOneLift
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.Bounds
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_LanglandsTunnell_weightOneLift_centralScalar_mul
-import Theorems.Thm_LanglandsTunnell_isKfSmooth_weightOneLift
-import Theorems.Thm_LanglandsTunnell_isBoundedOnSiegelWindows_weightOneLift
-import Theorems.Thm_LanglandsTunnell_isHeckeCosetEigenfunctionAt_weightOneLift
-import Theorems.Thm_LanglandsTunnell_weightOneLift_centralScalar_det_gen_mul
-import Theorems.Thm_LanglandsTunnell_dirichletIdeleChar_mul_modulus_det_gen
-import Theorems.Thm_CuspForm_IsEigenformWith_heckeU_add_smul_slash_heckeDiagMatrix_degeneracy_eq_qCoeff_smul
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import Theorems.Thm_AutomorphicForm_exists_mem_productionPinsCompact_U_mul_eq_rat
+public import Theorems.Thm_LanglandsTunnell_isCuspidalFn_weightOneLift
+public import Theorems.Thm_LanglandsTunnell_weightOneLift_centralScalar_mul
+public import Theorems.Thm_LanglandsTunnell_isKfSmooth_weightOneLift
+public import Theorems.Thm_LanglandsTunnell_isBoundedOnSiegelWindows_weightOneLift
+public import Theorems.Thm_LanglandsTunnell_isHeckeCosetEigenfunctionAt_weightOneLift
+public import Theorems.Thm_LanglandsTunnell_weightOneLift_centralScalar_det_gen_mul
+public import Theorems.Thm_LanglandsTunnell_dirichletIdeleChar_mul_modulus_det_gen
+public import Theorems.Thm_CuspForm_IsEigenformWith_heckeU_add_smul_slash_heckeDiagMatrix_degeneracy_eq_qCoeff_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DihedralWeightOne_exists_smoothCuspRealizationAt_productionPinsGeneral_toFun_eq_weightOneLift_of_isPrimitiveForm
 attribute [-instance] instCountableOfNumberField_definitions HeckeIntegralSeam.finite_padicInt_quotient_span_p Deep.NTSupply.instNormalRayClassSubgroup
 attribute [-simp] AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
@@ -330,13 +325,13 @@ private theorem weightOneArchLift_iwasawa (z : ℍ) (h : GL (Fin 2) ℝ)
     (hh : (h : Matrix (Fin 2) (Fin 2) ℝ) = !![z.im, z.re; 0, 1]) :
     weightOneArchLift f h = (z.im : ℂ) * f z := by
   have h00 : h 0 0 = z.im := by
-    have := congr_fun (congr_fun hh 0) 0; simpa using this
+    have := congr_fun (congr_fun hh 0) 0; exact this
   have h01 : h 0 1 = z.re := by
-    have := congr_fun (congr_fun hh 0) 1; simpa using this
+    have := congr_fun (congr_fun hh 0) 1; exact this
   have h10 : h 1 0 = 0 := by
-    have := congr_fun (congr_fun hh 1) 0; simpa using this
+    have := congr_fun (congr_fun hh 1) 0; exact this
   have h11 : h 1 1 = 1 := by
-    have := congr_fun (congr_fun hh 1) 1; simpa using this
+    have := congr_fun (congr_fun hh 1) 1; exact this
   have hdet : h.det.val = z.im := by
     rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two, h00, h01, h10, h11]; ring
   have hdetpos : 0 < h.det.val := by rw [hdet]; exact z.im_pos
@@ -918,7 +913,7 @@ theorem exists_prime_mem (v : HeightOneSpectrum (𝓞 ℚ)) : ∃ p : ℕ, p.Pri
       · exact ⟨p, hp, h⟩
       · by_cases hk1 : k = 1
         · subst hk1
-          exact absurd (v.asIdeal.eq_top_of_isUnit_mem (by simpa using h) isUnit_one) v.isPrime.ne_top
+          exact absurd (v.asIdeal.eq_top_of_isUnit_mem (h) isUnit_one) v.isPrime.ne_top
         · exact ih k (lt_mul_of_one_lt_left (Nat.pos_of_ne_zero hk0) hp.one_lt) h hk1 hk0
   refine key (Ideal.absNorm v.asIdeal) (Ideal.absNorm_mem v.asIdeal) ?_ ?_
   · rw [Ne, Ideal.absNorm_eq_one_iff]; exact v.isPrime.ne_top
@@ -1049,7 +1044,7 @@ theorem solution
     have ha : Φ.toRawCentral.a v = ModularFormClass.qCoeff (⇑f) p := by
       simp [Φ, HeckeEigensystem.toRawCentral_a, hnorm]
     rw [ha, hnorm]
-    simpa using h2
+    exact h2
 
   set ξ : (productionPinsCompact ℚ).Z →* ℂˣ :=
     ((DirichletCharacter.dirichletIdeleChar ψ *

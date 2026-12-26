@@ -1,14 +1,14 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 
-import Theorems.Thm_AutomorphicForm_exists_mul_map_eq_scalar_and_forall_isUnit_of_normString_eq_toTensorGL_centralScalar_of_forall_ne_scalar
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_exists_mul_map_eq_scalar_and_forall_isUnit_of_normString_eq_toTensorGL_centralScalar_of_forall_ne_scalar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_det_trace_matrix_trace_mul_ne_zero_of_forall_mul_eq_mul_map_iff_mem_span_of_normString_eq_toTensorGL_centralScalar
 
 set_option autoImplicit false
@@ -82,7 +82,7 @@ theorem solution
   have horth : ∀ i, GRAM9.B (K := K) (b i) X = 0 := by
     intro i
     have := congrFun hcv i
-    simp only [Matrix.mulVec, dotProduct, Matrix.of_apply, Pi.zero_apply] at this
+    simp only [Matrix.mulVec, dotProduct, Matrix.of_apply] at this
     rw [hX, GRAM9.B_sum_right]
     simpa [GRAM9.B, mul_comm] using this
 

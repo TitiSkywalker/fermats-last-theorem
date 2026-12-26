@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH1
-import Definitions.Def_GroupCohomology_LocalBridge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Definitions.Def_GroupCohomology_LocalBridge
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_isLocalBridge2_injective
 
 set_option autoImplicit false
@@ -165,7 +171,7 @@ lemma isLevelConstant₂_of_forall_κ (r : H →* (AlgebraicClosure ℚ ≃ₐ[�
   intro b
   obtain ⟨x, rfl⟩ := hg b
   rw [hm, hm, cob₂_apply, cob₂_apply]
-  simp only [Function.comp_apply, map_mul π, map_inv π, hs₁, hs'₁, mul_one, mul_inv_rev, inv_one, one_mul, map_mul (A.ρ),
+  simp only [Function.comp_apply, map_mul π, map_inv π, hs₁, hs'₁, mul_one, inv_one, one_mul, map_mul (A.ρ),
     Module.End.mul_apply, hs₂]
 
 lemma isLevelConstant₁_comp_π (r : H →* (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ))

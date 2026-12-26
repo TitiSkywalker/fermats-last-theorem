@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Representation_exists_ne_zero_forall_apply_eq_self_or_eq_char_smul
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Representation_exists_ne_zero_forall_apply_eq_self_or_eq_char_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Representation.exists_ne_zero_forall_apply_eq_self_or_eq_char_smul
     {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V] [Finite V] [Nontrivial V]

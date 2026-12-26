@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_ord_algebraMap_smul
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_ord_algebraMap_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemilinearAut_ramificationIndex_smul
 
 open AlgebraicCurve AlgebraicCurve.SemilinearAut

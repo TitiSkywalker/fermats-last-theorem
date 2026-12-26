@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped MatrixGroups ModularForm in
 

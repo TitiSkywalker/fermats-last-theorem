@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_principalSeries2Rep_sub_mem_of_det_eq_one_of_forall_upperUnipotent2_sub_mem
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem lowerUnipotent2_eq_conj (c : F) : lowerUnipotent2 c = w0 * upperUnipoten
   rw [w0_inv]
   apply Units.ext
   simp only [Units.val_mul, lowerUnipotent2_coe, upperUnipotent2_coe, w0]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem eq_unipotent_prod_of_corner_ne_zero (g : G)
     (hdet : (g : Matrix (Fin 2) (Fin 2) F) 0 0 * (g : Matrix (Fin 2) (Fin 2) F) 1 1 -
@@ -95,7 +101,7 @@ theorem sub_mem_of_det_eq_one (V : Submodule ℂ ↥(principalSeries2 p θ))
   have hdet : (g : Matrix (Fin 2) (Fin 2) F) 0 0 * (g : Matrix (Fin 2) (Fin 2) F) 1 1 -
       (g : Matrix (Fin 2) (Fin 2) F) 0 1 * (g : Matrix (Fin 2) (Fin 2) F) 1 0 = 1 := by
     have := congrArg (fun u : Fˣ => (u : F)) hg
-    simp only [Matrix.GeneralLinearGroup.val_det_apply, Units.val_one, Matrix.det_fin_two] at this
+    simp only [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two] at this
     exact this
 
   have big : ∀ g' : G, (g' : Matrix (Fin 2) (Fin 2) F) 0 0 * (g' : Matrix (Fin 2) (Fin 2) F) 1 1 -
@@ -112,10 +118,10 @@ theorem sub_mem_of_det_eq_one (V : Submodule ℂ ↥(principalSeries2 p θ))
       intro h11; rw [hc, h11] at hdet; simp at hdet
     rw [hg']
     refine S.mul_mem (big _ ?_ ?_) (S.inv_mem (hNm 1))
-    · simp only [Units.val_mul, lowerUnipotent2_coe, Matrix.mul_apply, Fin.sum_univ_two]
+    · simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
       simp
       linear_combination hdet
-    · simp only [Units.val_mul, lowerUnipotent2_coe, Matrix.mul_apply, Fin.sum_univ_two]
+    · simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
       simpa [hc] using hd11
   · exact big g hdet hc
 

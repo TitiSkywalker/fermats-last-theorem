@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_CartierModule_exists_forall_coeff_sub_sum_eq_zero
 
 set_option autoImplicit false
@@ -46,8 +52,7 @@ theorem WV.mul {M M' : ℕ} {g h : MvPowerSeries σ R} (hg : WV w M g) (hh : WV 
     rw [hh _ h2, mul_zero]
 
 theorem WV.mul_right {N : ℕ} {g : MvPowerSeries σ R} (hg : WV w N g) (h : MvPowerSeries σ R) :
-    WV w N (g * h) := by
-  simpa using hg.mul (WV.zero_wt (w := w) h)
+    WV w N (g * h) := hg.mul (WV.zero_wt (w := w) h)
 
 theorem WV.mul_left {N : ℕ} {g : MvPowerSeries σ R} (hg : WV w N g) (h : MvPowerSeries σ R) :
     WV w N (h * g) := by
@@ -69,7 +74,7 @@ theorem WV.finsuppProd {σ' : Type*} {c : σ' → MvPowerSeries σ R} {v : σ' �
     WV w (Finsupp.weight v D) (D.prod fun j l => c j ^ l) := by
   classical
   induction D using Finsupp.induction with
-  | zero => simpa using WV.zero_wt (w := w) (1 : MvPowerSeries σ R)
+  | zero => exact WV.zero_wt (w := w) (1 : MvPowerSeries σ R)
   | single_add j l D hjD hl ih =>
     rw [Finsupp.prod_add_index (fun _ _ => pow_zero _) (fun _ _ _ _ => pow_add _ _ _),
       Finsupp.prod_single_index (h := fun j' l' => c j' ^ l') (pow_zero _), map_add,

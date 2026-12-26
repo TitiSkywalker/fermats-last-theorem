@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
-import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
+public import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_not_isOpen_singleton_fibre
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem solution
 
   have hpre : (𝔓.comp κ toκ i).base ⁻¹' {w} = {u} := by
     ext v
-    simp only [Set.mem_preimage, Set.mem_singleton_iff]
+    simp only [Set.mem_singleton_iff]
     constructor
     · intro hv; exact (𝔓.comp κ toκ i).isClosedEmbedding.injective (hv.trans hu.symm)
     · rintro rfl; exact hu

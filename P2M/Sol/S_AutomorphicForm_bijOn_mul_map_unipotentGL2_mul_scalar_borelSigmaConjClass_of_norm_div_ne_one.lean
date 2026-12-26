@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_bijOn_mul_map_unipotentGL2_mul_scalar_borelSigmaConjClass_of_norm_div_ne_one
 
 set_option autoImplicit false
@@ -36,7 +42,7 @@ theorem diag2_inv (p q : Aˣ) : (diag2 p q)⁻¹ = diag2 p⁻¹ q⁻¹ := by
 theorem diag2_mul_diag2 (p q p' q' : Aˣ) : diag2 p q * diag2 p' q' = diag2 (p * p') (q * q') := by
   apply Units.ext
   rw [Units.val_mul, diag2_val, diag2_val, diag2_val]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem diag2_comm (p q p' q' : Aˣ) : diag2 p q * diag2 p' q' = diag2 p' q' * diag2 p q := by
   rw [diag2_mul_diag2, diag2_mul_diag2, mul_comm p, mul_comm q]
@@ -305,7 +311,7 @@ theorem param_entries (ht'u : (t' : Matrix (Fin 2) (Fin 2) L) 1 0 = 0) (ht'l : (
           ((ζ : L) * (σ ((a j : Matrix (Fin 2) (Fin 2) L) 1 1))⁻¹) := by
   rw [param_eq σ t' a ht'u ht'l haD, val_diag2_mul_unipotent_mul_diag2]
   refine ⟨?_, ?_, ?_⟩ <;>
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     Matrix.empty_val', Units.val_mul, Units.val_inv_eq_inv_val, Units.coe_map, MonoidHom.coe_coe, coe_e0, coe_e1]
 
 theorem fst_eq_of_param_eq

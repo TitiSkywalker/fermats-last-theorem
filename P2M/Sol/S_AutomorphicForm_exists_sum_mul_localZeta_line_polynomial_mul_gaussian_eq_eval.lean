@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_AutomorphicForm_exists_localZeta_line_eq_mul_GammaReal_mul_of_bihomogeneous_mul_gaussian
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Theorems.Thm_AutomorphicForm_exists_localZeta_line_eq_mul_GammaReal_mul_of_bihomogeneous_mul_gaussian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_sum_mul_localZeta_line_polynomial_mul_gaussian_eq_eval
 
 set_option autoImplicit false
@@ -161,7 +166,7 @@ theorem sum_filter_compat_eq_eval (χ : (w.Completion)ˣ →* ℂˣ) (P : MvPoly
   rw [← hzero]
   refine Finset.sum_congr ?_ (fun _ _ => rfl)
   ext m
-  simp only [Finset.mem_filter, hψ, compat_iff_typeChar_eq]
+  simp only [hψ, compat_iff_typeChar_eq]
 
 def gauss (w : InfinitePlace F) (y : Fin 2 → w.Completion) : ℂ :=
   Complex.exp (-(Real.pi : ℂ) * ∑ i, (((‖y i‖ ^ 2 : ℝ)) : ℂ))
@@ -237,7 +242,7 @@ theorem gammaR_ne_zero (w : InfinitePlace F) (m : (Fin 2 ⊕ Fin 2) →₀ ℕ) 
     Complex.Gammaℝ ((w.mult : ℂ) * z + ((da m + db m : ℕ) : ℂ) + (τ : ℂ) * Complex.I) ≠ 0 := by
   apply Complex.Gammaℝ_ne_zero_of_re_pos
   simp only [Complex.add_re, Complex.mul_re, Complex.natCast_re, Complex.natCast_im, zero_mul,
-    sub_zero, Complex.ofReal_re, Complex.I_re, mul_zero, Complex.ofReal_im, Complex.I_im, add_zero]
+    sub_zero, Complex.I_re, mul_zero, Complex.ofReal_im, Complex.I_im, add_zero]
   have h1 : (0 : ℝ) ≤ ((da m + db m : ℕ) : ℝ) := by positivity
   have h2 : (0 : ℝ) < w.mult := by
     have : 0 < w.mult := by unfold NumberField.InfinitePlace.mult; split_ifs <;> norm_num

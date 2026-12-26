@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isAffineOpen_of_dense_of_ringKrullDim_le_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isAffineOpen_of_dense_of_ringKrullDim_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isAffine_of_locallyQuasiFinite_of_isSeparated_of_ringKrullDim_le_one
 
 set_option autoImplicit false
@@ -21,7 +26,7 @@ theorem exists_finset_iSup_basicOpen_eq {Y : Scheme.{u}} [IsAffine Y] (U : Y.Ope
   apply Opens.ext
   rw [hU']
   ext p
-  simp only [Opens.coe_iSup, Set.mem_iUnion, Set.Finite.mem_toFinset, exists_prop]
+  simp only [Opens.coe_iSup, Set.Finite.mem_toFinset, exists_prop]
 
 theorem span_image_appTop_eq_top {X S : Scheme.{u}} (g : X ⟶ S) (U₀ : S.Opens) (hU₀ : IsAffineOpen U₀)
     (s : Finset Γ(S, ⊤)) (hcov : U₀ ≤ ⨆ c ∈ s, S.basicOpen c) (hg : g ⁻¹ᵁ U₀ = ⊤) :
@@ -49,7 +54,7 @@ theorem span_image_appTop_eq_top {X S : Scheme.{u}} (g : X ⟶ S) (U₀ : S.Open
     intro c _
     show g.appTop c = (r ≫ ψ) c
     rw [Scheme.Hom.map_appLE]
-    simp only [Scheme.Hom.appLE, Scheme.Hom.appTop, CategoryTheory.comp_apply]
+    simp only [Scheme.Hom.appLE, Scheme.Hom.appTop]
     have hone : ∀ (e : (⊤ : X.Opens) ≤ g ⁻¹ᵁ ⊤), X.presheaf.map (homOfLE e).op = 𝟙 _ := fun e => by
       have : (homOfLE e).op = 𝟙 _ := Subsingleton.elim _ _
       rw [this]
@@ -127,7 +132,7 @@ theorem solution
   let U₀ : S.Opens := ⨆ c ∈ sS, S.basicOpen c
   have himage : ((fun c => g.appTop c) '' (sS : Set Γ(S, ⊤))) = (fun c => ι.appTop c) '' (s : Set Γ(N, ⊤)) := by
     ext y
-    simp only [sS, Finset.coe_image, Finset.coe_attach, Set.image_univ, Set.mem_image, Set.mem_range,
+    simp only [sS, Finset.coe_image, Finset.coe_attach, Set.image_univ, Set.mem_range,
       Finset.mem_coe]
     constructor
     · rintro ⟨_, ⟨⟨c, hc⟩, rfl⟩, rfl⟩; exact ⟨c, hc, (hgapp ⟨c, Algebra.subset_adjoin hc⟩).symm⟩

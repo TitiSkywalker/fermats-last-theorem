@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_isSmoothAt
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_isSmoothAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing
 
 set_option autoImplicit false

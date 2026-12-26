@@ -1,7 +1,12 @@
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_antipode_antipode
-import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_antipode_antipode
+public import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_signTwist_comul_mul_padicInt
 
 open scoped NNReal TensorProduct
@@ -97,7 +102,7 @@ theorem solution
   have hI1_tmul : ∀ x y : H, I1 (x ⊗ₜ y) = (antipode ℤ_[p] x) ⊗ₜ y := by
     intro x y; simp [I1, Algebra.TensorProduct.map_tmul]
   have hI2_tmul : ∀ x y : H, I2 (x ⊗ₜ y) = x ⊗ₜ (antipode ℤ_[p] y) := by
-    intro x y; simp [I2, Algebra.TensorProduct.map_tmul]
+    intro x y; simp [I2]
   have hI1_sq : ∀ Z : H ⊗[ℤ_[p]] H, I1 (I1 Z) = Z := by
     intro Z; induction Z using TensorProduct.induction_on with
     | zero => simp | tmul x y => simp [hI1_tmul, hS2]
@@ -105,11 +110,11 @@ theorem solution
   have hI2_sq : ∀ Z : H ⊗[ℤ_[p]] H, I2 (I2 Z) = Z := by
     intro Z; induction Z using TensorProduct.induction_on with
     | zero => simp | tmul x y => simp [hI2_tmul, hS2]
-    | add u v hu hv => simp [map_add, hu, hv]
+    | add u v hu hv => simp [hu, hv]
   have hI12 : ∀ Z, I1 (I2 Z) = I2 (I1 Z) := by
     intro Z; induction Z using TensorProduct.induction_on with
     | zero => simp | tmul x y => simp [hI1_tmul, hI2_tmul]
-    | add u v hu hv => simp [map_add, hu, hv]
+    | add u v hu hv => simp [hu, hv]
 
   have hPmPm_eq : ∀ Z : H ⊗[ℤ_[p]] H,
       (TensorProduct.map Pm Pm) Z = (t * t) • (Z - I1 Z - I2 Z + I1 (I2 Z)) := by
@@ -168,15 +173,15 @@ theorem solution
             * (V - I1 V - I2 V + I1 (I2 V))) := by
     intro U V
     simp only [Brhs, MM, Q1, Q2, Q12, LinearMap.add_apply, LinearMap.smul_apply,
-      LinearMap.comp_apply, LinearMap.mul'_apply, TensorProduct.map_tmul,
+      LinearMap.mul'_apply, TensorProduct.map_tmul,
       LinearMap.sub_apply, LinearMap.id_apply, AlgHom.toLinearMap_apply,
       AlgHom.coe_comp, Function.comp_apply] <;> try rfl
   have hBlhs_eq_Brhs : Blhs = Brhs := by
     refine TensorProduct.ext' fun U V => ?_
     refine U.induction_on ?_ (fun u₁ u₂ => ?_) (fun u w hu hw => ?_)
-    · simp [Blhs, Brhs]
+    · simp [Brhs]
     · refine V.induction_on ?_ (fun v₁ v₂ => ?_) (fun v w hv hw => ?_)
-      · simp [Blhs, Brhs]
+      · simp [Brhs]
       ·
         show Blhs ((u₁ ⊗ₜ u₂) ⊗ₜ (v₁ ⊗ₜ v₂)) = Brhs ((u₁ ⊗ₜ u₂) ⊗ₜ (v₁ ⊗ₜ v₂))
         have hBlhs4 : Blhs ((u₁ ⊗ₜ u₂) ⊗ₜ (v₁ ⊗ₜ v₂))
@@ -236,8 +241,8 @@ theorem solution
   have hTT : (2:HH) * T = 1 := by
     rw [hT, show ((2:HH) = algebraMap ℤ_[p] _ 2) from (map_ofNat _ 2).symm, ← map_mul, h2t, map_one]
   have hDD' : D * D' = 1 := by rw [hD, hD', ← map_mul, hdd', map_one]
-  have hc_eq : algebraMap ℤ_[p] HH c = D - 1 := by rw [hD]; simp [c, map_sub]
-  have hc'_eq : algebraMap ℤ_[p] HH c' = D' - 1 := by rw [hD']; simp [c', map_sub]
+  have hc_eq : algebraMap ℤ_[p] HH c = D - 1 := by rw [hD]; simp [c]
+  have hc'_eq : algebraMap ℤ_[p] HH c' = D' - 1 := by rw [hD']; simp [c']
   rw [hc_eq, hc'_eq]
   set X1 := I1 X; set X2 := I2 X; set X12 := I2 (I1 X)
   set Y1 := I1 Y; set Y2 := I2 Y; set Y12 := I2 (I1 Y)

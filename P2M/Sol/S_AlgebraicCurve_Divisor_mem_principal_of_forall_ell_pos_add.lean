@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Divisor_mem_principal_of_forall_ell_pos_add
 
 set_option autoImplicit false
@@ -99,7 +105,7 @@ private theorem ell_le_ell_sub_single_add_deg [IsCurveOver K F] (D : Divisor K F
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible P.toValuationSubring
   set t : F := (π : F) with ht
   have ht0 : t ≠ 0 := by
-    simpa [ht, ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ht, ne_eq] using hπ.ne_zero
   have ht1 : P.ord t = 1 := P.ord_coe_irreducible hπ
   have htn0 : t ^ (D P) ≠ 0 := zpow_ne_zero _ ht0
 
@@ -393,7 +399,7 @@ private theorem ell_pos_of_effective [IsCurveOver K F] {Kc : Divisor K F} {g : �
     (hRR : ∀ D : Divisor K F, (ell D : ℤ) - ell (Kc - D) = Divisor.degree D + 1 - g)
     (P : Place K F) {E : Divisor K F} (hE : ∀ v, 0 ≤ E v) : 0 < ell E := by
   haveI : Module.Finite K (LSpace E) := RROpensImpl.finite_lSpace hRR P E
-  have h1 : (1 : F) ∈ LSpace E := lSpace_mono (Finsupp.le_def.mpr fun v => by simpa using hE v) one_mem_lSpace_zero
+  have h1 : (1 : F) ∈ LSpace E := lSpace_mono (Finsupp.le_def.mpr fun v => hE v) one_mem_lSpace_zero
   exact Module.finrank_pos_iff_exists_ne_zero.mpr ⟨⟨1, h1⟩, by simp⟩
 
 private theorem mem_principal_of_ell_pos [IsCurveOver K F] {ξ : Divisor K F}

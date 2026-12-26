@@ -1,14 +1,12 @@
-import Definitions.Def_GaloisRep_LocalConditions
+module
+public import Definitions.Def_GaloisRep_LocalConditions
 
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_pow_eq_frobConj
-import Mathlib.RingTheory.Filtration
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.RingTheory.Localization.FractionRing
-import P2M.Util
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_pow_eq_frobConj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_natCast_mul_trace_sq_eq_det_mul_sq_of_isUnipotentOnInertiaAt_of_apply_ne_one
 attribute [-instance] GaloisRep.DeformationRingData.instIsLocalHom GaloisRep.DeformationRingData.instCommRing GaloisRep.DeformationRingData.instIsLocalRing GaloisRep.DeformationRingData.instIsNoetherianRing GaloisRep.DeformationRingData.instIsAdicComplete GaloisRep.DeformationRingData.instAlgebra
 attribute [-simp] GaloisRep.DeformationRingData.mk.injEq GaloisRep.DeformationRingData.mk.sizeOf_spec
@@ -78,7 +76,7 @@ theorem solution
         Ws41.Steinberg.one_add_pow_of_mul_self_eq_zero _ hN2, ← hg] at hρrel
 
       have e1 : g * N - (q : A) • (N * g) = g * (1 + N) - (1 + (q : A) • N) * g := by
-        simp only [mul_add, add_mul, one_mul, mul_one, smul_mul_assoc]
+        simp only [mul_add, add_mul, one_mul, mul_one]
         abel
       have e2 : g * N - (q : A) • (N * g) =
           ((p ^ n : ℕ) : A) • ((ρ.ρ w - 1) * ((1 + (q : A) • N) * g)) := by
@@ -116,7 +114,7 @@ theorem solution
     have hcoord : ∀ i, b₀.repr (N v) i = 0 := by
       intro i
       have hc := congrArg (fun x => (b₀.baseChange K).repr x i) h0
-      simp only [Module.Basis.baseChange_repr_tmul, map_zero, Finsupp.zero_apply] at hc
+      simp only [Module.Basis.baseChange_repr_tmul, Finsupp.zero_apply] at hc
       rw [← Algebra.algebraMap_eq_smul_one] at hc
       exact hinjK (by rw [map_zero]; exact hc)
     have : b₀.repr (N v) = 0 := Finsupp.ext hcoord

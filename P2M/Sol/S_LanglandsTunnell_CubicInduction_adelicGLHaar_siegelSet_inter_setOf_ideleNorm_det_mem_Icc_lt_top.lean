@@ -1,12 +1,15 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Definitions.Def_MeasureTheory_ContractionDecay
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+public import Definitions.Def_MeasureTheory_ContractionDecay
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_adelicGLHaar_siegelSet_inter_setOf_ideleNorm_det_mem_Icc_lt_top
@@ -50,7 +53,7 @@ private theorem gramZeta_smul (c : L) (hc : c ≠ 0) (A : Matrix (Fin 3) (Fin 3)
     (hA : A 2 0 * A 2 0 + A 2 1 * A 2 1 + A 2 2 * A 2 2 ≠ 0) :
     gramZeta (c • A) = gramZeta A := by
   rw [gramZeta_def, gramZeta_def]
-  simp only [Matrix.smul_apply, smul_eq_mul]
+  simp only [Matrix.smul_apply]
   have hc2 : c * c ≠ 0 := mul_ne_zero hc hc
   rw [div_eq_div_iff (by intro h; apply mul_ne_zero hc2 hA; linear_combination h) hA]
   ring
@@ -72,7 +75,7 @@ private theorem gramZeta_upperUnipotent_mul_diagonal_mul (x y z : L) (d : Fin 3 
     (k : Matrix (Fin 3) (Fin 3) L) (hk : kᵀ * k = 1) :
     gramZeta (!![(1 : L), x, z; 0, 1, y; 0, 0, 1] * Matrix.diagonal d * k) = z := by
   rw [gramZeta_mul_of_transpose_mul_eq_one _ k hk, gramZeta_def]
-  simp only [Matrix.mul_diagonal, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.mul_diagonal, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_two, Matrix.head_cons, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const,
     Matrix.tail_cons, one_mul, zero_mul, mul_zero, zero_add, add_zero]
   field_simp
@@ -81,7 +84,7 @@ private theorem gramZeta_shear_mul (s : L) (A : Matrix (Fin 3) (Fin 3) L)
     (hA : A 2 0 * A 2 0 + A 2 1 * A 2 1 + A 2 2 * A 2 2 ≠ 0) :
     gramZeta (!![(1 : L), 0, s; 0, 1, 0; 0, 0, 1] * A) = gramZeta A + s := by
   rw [gramZeta_def, gramZeta_def]
-  simp only [Matrix.mul_apply, Fin.sum_univ_three, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  simp only [Matrix.mul_apply, Fin.sum_univ_three, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.empty_val', Matrix.cons_val_fin_one,
     Matrix.head_fin_const, Matrix.tail_cons, one_mul, zero_mul, zero_add, add_zero]
   rw [div_add' _ _ _ hA, div_eq_div_iff hA hA]
@@ -136,7 +139,7 @@ private theorem lastRowEucl_upperUnipotent3_mul (x y z : L) (g : GL (Fin 3) L) :
 private theorem bottomMinor_upperUnipotent3_mul (x y z : L) (g : GL (Fin 3) L) (j j' : Fin 3) :
     bottomMinor (upperUnipotent3 x y z * g) j j' = bottomMinor g j j' := by
   simp only [bottomMinor, Units.val_mul, upperUnipotent3_coe, Matrix.mul_apply, Fin.sum_univ_three]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
     Matrix.head_cons, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const, Matrix.tail_cons]
   ring
 
@@ -163,8 +166,7 @@ private theorem minorEucl_of_coe_eq_diagonal (t : GL (Fin 3) L) (d : Fin 3 → L
     (ht : (t : Matrix (Fin 3) (Fin 3) L) = Matrix.diagonal d) :
     minorEucl t = ‖d 1 * d 2‖ := by
   simp only [minorEucl, bottomMinor, ht, Matrix.diagonal_apply]
-  simp only [show ((1 : Fin 3) = 0) = False by decide, show ((1 : Fin 3) = 2) = False by decide,
-    show ((2 : Fin 3) = 0) = False by decide, show ((2 : Fin 3) = 1) = False by decide, if_false, if_true,
+  simp only [show ((1 : Fin 3) = 0) = False by decide, show ((2 : Fin 3) = 0) = False by decide, show ((2 : Fin 3) = 1) = False by decide, if_false, if_true,
     mul_zero, zero_mul, sub_zero, norm_zero]
   rw [show (0 : ℝ) ^ 2 + 0 ^ 2 + ‖d 1 * d 2‖ ^ 2 = ‖d 1 * d 2‖ ^ 2 by ring]
   exact Real.sqrt_sq (norm_nonneg _)
@@ -342,7 +344,7 @@ private theorem gramZeta_device_stage_one (A : Matrix (Fin 3) (Fin 3) ℝ)
 private theorem gramZeta_device_stage_two (A : Matrix (Fin 3) (Fin 3) ℝ)
     (hA : A 2 0 * A 2 0 + A 2 1 * A 2 1 + A 2 2 * A 2 2 ≠ 0) :
     gramZeta (Matrix.diagonal ![1 / 2, 1 / 2, 4] * A) = gramZeta A / 8 := by
-  rw [gramZeta_diagonal_mul _ (by simp only [Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]; norm_num) A hA]
+  rw [gramZeta_diagonal_mul _ (by simp only [Matrix.cons_val_two, Matrix.tail_cons]; norm_num) A hA]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
   ring
 
@@ -457,7 +459,7 @@ private theorem box_conj_shear (d : Fin 3 → L) (hd : ∀ i, d i ≠ 0) (s : L)
     · simp only [Fin.zero_eta, Fin.mk_one, u01, norm_mul]
       calc ‖d 0 / d 1‖ * ‖N 0 1‖ ≤ 1 * C := mul_le_mul r01 (hbox 0 1) (norm_nonneg _) zero_le_one
         _ = C := one_mul C
-    · simp only [Fin.zero_eta, Fin.reduceFinMk, u02]
+    · simp only [Fin.reduceFinMk, u02]
       calc ‖d 0 / d 2 * N 0 2 + s‖ ≤ ‖d 0 / d 2 * N 0 2‖ + ‖s‖ := norm_add_le _ _
         _ = ‖d 0 / d 2‖ * ‖N 0 2‖ + ‖s‖ := by rw [norm_mul]
         _ ≤ ‖d 0 / d 2‖ * C + ‖s‖ :=
@@ -729,7 +731,7 @@ private theorem witness_contract (a b c' : ℚ) (ha : a ≠ 0) (hb : b ≠ 0) (h
     rw [hA, hA, hAn', hADt_coe]
     refine ⟨fun i j => ⟨hu1 i, fun hij => hu0 i j hij, ?_⟩, fun i j hij => Matrix.diagonal_apply_ne _ hij, ?_, ?_, ?_⟩
     · have := hbox i j
-      simpa only [Matrix.mul_assoc] using this
+      simpa only using this
     · rw [hroots.1]
       exact hr₁
     · rw [hroots.2]
@@ -774,8 +776,7 @@ private theorem witness_separate (a b c' : ℚ) (ha : a ≠ 0) (hb : b ≠ 0) (h
           (Matrix.diagonal e * (N * Matrix.diagonal d)) 2 0 +
         (Matrix.diagonal e * (N * Matrix.diagonal d)) 2 1 * (Matrix.diagonal e * (N * Matrix.diagonal d)) 2 1 +
         (Matrix.diagonal e * (N * Matrix.diagonal d)) 2 2 * (Matrix.diagonal e * (N * Matrix.diagonal d)) 2 2 ≠ 0 := by
-      simp only [Matrix.diagonal_mul, hNU_row, Matrix.diagonal_apply_eq,
-        Matrix.diagonal_apply_ne _ (show (2 : Fin 3) ≠ 0 by decide),
+      simp only [Matrix.diagonal_mul, hNU_row, Matrix.diagonal_apply_ne _ (show (2 : Fin 3) ≠ 0 by decide),
         Matrix.diagonal_apply_ne _ (show (2 : Fin 3) ≠ 1 by decide), mul_zero, zero_add]
       exact mul_ne_zero (mul_ne_zero (he 2) hd2) (mul_ne_zero (he 2) hd2)
     have hcoe : ((A (ι (upperUnipotent3 0 0 (algebraMap ℚ w₀.Completion s) * devDiag w₀ a b c' ha hb hc) *
@@ -1056,7 +1057,7 @@ private theorem ideleNorm_det_deviceElt_mul
   rw [hmul, deviceElt, hone, one_mul]
   rw [Units.val_mul, Matrix.det_mul, upperUnipotent3_coe, devDiag_coe, Matrix.det_fin_three, Matrix.det_diagonal,
     Fin.prod_univ_three]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
     Matrix.head_cons, Matrix.tail_cons, Matrix.empty_val', Matrix.cons_val_fin_one, mul_one, mul_zero, zero_mul,
     sub_zero, add_zero, one_mul, ← map_mul]
   simp only [Matrix.vecHead, mul_zero, sub_zero, one_mul, hρ]
@@ -2015,7 +2016,7 @@ private theorem matrix_eq_of_arch_fin {M N : Matrix (Fin 3) (Fin 3) (AdeleRing (
   ext i j
   have hw₁ := congrFun (congrFun h₁ i) j
   have hw₂ := congrFun (congrFun h₂ i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
+  simp only [RingHom.mapMatrix_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
   exact Prod.ext hw₁ hw₂
 
 private theorem adeleArch_mapMatrix_infMat3 (M : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing F)) :
@@ -2417,8 +2418,7 @@ private theorem slab_lt_top_k1_shape
             c ≤ archRoot₁ ℚ w t ∧ c ≤ archRoot₂ ℚ w t ∧
             (archPlaceComponent3 ℚ w k : Matrix (Fin 3) (Fin 3) w.Completion)ᵀ *
                 (archPlaceComponent3 ℚ w k : Matrix (Fin 3) (Fin 3) w.Completion) = 1} ∩
-        {g | NumberField.TateGlobal.ideleNorm ℚ (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc a b}) < ⊤ := by
-  exact siegelSet_inter_slab_lt_top w₀ e he ι hι hw hfin hret hrec c C _hc a b _ha
+        {g | NumberField.TateGlobal.ideleNorm ℚ (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc a b}) < ⊤ := siegelSet_inter_slab_lt_top w₀ e he ι hι hw hfin hret hrec c C _hc a b _ha
 
 open SiegelArchEmbed SiegelRealTransport in
 
@@ -2471,5 +2471,4 @@ theorem solution
             c ≤ archRoot₁ ℚ w t ∧ c ≤ archRoot₂ ℚ w t ∧
             (archPlaceComponent3 ℚ w k : Matrix (Fin 3) (Fin 3) w.Completion)ᵀ *
                 (archPlaceComponent3 ℚ w k : Matrix (Fin 3) (Fin 3) w.Completion) = 1} ∩
-        {g | NumberField.TateGlobal.ideleNorm ℚ (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc a b}) < ⊤ := by
-  exact SiegelAssembly.w0b_of_record c C _hc a b _ha _hab
+        {g | NumberField.TateGlobal.ideleNorm ℚ (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc a b}) < ⊤ := SiegelAssembly.w0b_of_record c C _hc a b _ha _hab

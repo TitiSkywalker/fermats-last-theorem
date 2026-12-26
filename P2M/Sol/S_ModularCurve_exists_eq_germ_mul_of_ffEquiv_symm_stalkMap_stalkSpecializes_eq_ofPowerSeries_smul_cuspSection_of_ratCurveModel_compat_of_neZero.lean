@@ -1,22 +1,25 @@
-import Mathlib
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_ModularCurve_HeckeProj
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_ModularCurve_QAdicPlace
-import Theorems.Thm_ModularCurve_order_ffEquiv_symm_nonneg_of_placeOfPoint_eq_cuspInftyFull
-import Theorems.Thm_RingHom_mem_map_of_powerSeries_map_eq_of_forall_coeff_mem
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_ModularCurve_HeckeProj
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Theorems.Thm_ModularCurve_order_ffEquiv_symm_nonneg_of_placeOfPoint_eq_cuspInftyFull
+public import Theorems.Thm_RingHom_mem_map_of_powerSeries_map_eq_of_forall_coeff_mem
+public import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_eq_germ_mul_of_ffEquiv_symm_stalkMap_stalkSpecializes_eq_ofPowerSeries_smul_cuspSection_of_ratCurveModel_compat_of_neZero
 
 set_option autoImplicit false
@@ -47,7 +50,7 @@ theorem ofPowerSeries_truncToPowerSeries' {x : LaurentSeries L} (hx : 0 ≤ x.or
       · rw [hx0]; rfl
       · exact (HahnSeries.coeff_eq_zero_of_lt_order (lt_of_lt_of_le hk hx)).symm
     · rintro ⟨n, hn⟩
-      simp only [RelEmbedding.coe_mk, Function.Embedding.coeFn_mk, Nat.castOrderEmbedding_apply] at hn
+      simp only [RelEmbedding.coe_mk, Nat.castOrderEmbedding_apply] at hn
       omega
 
 private def _root_.RingHom.codRestrictPowerSeries' (f : A →+* LaurentSeries L) (hf : ∀ a, 0 ≤ (f a).order) :
@@ -96,7 +99,7 @@ theorem RingHom.ker_le_ker_of_ker_le_span_sup_sq_of_map_eq_zero
   set I : Ideal R' := RingHom.ker π with hIdef
   set P : Ideal R' := RingHom.ker κ with hPdef
   haveI hP : P.IsPrime := RingHom.ker_isPrime κ
-  have htP : t ∈ P := by simpa [hPdef, RingHom.mem_ker] using ht
+  have htP : t ∈ P := by simpa [hPdef] using ht
   set mk : R' →+* R' ⧸ P := Ideal.Quotient.mk P with hmk
   have hmkt : mk t = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr htP
 
@@ -263,7 +266,7 @@ theorem main (N : ℕ) [NeZero N]
     exact RingHom.ker_le_ker_of_ker_le_span_sup_sq_of_map_eq_zero π (PowerSeries.constantCoeff.comp e) t hκt hcot hi
 
   have htm : t ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk ξ) :=
-    IsLocalRing.le_maximalIdeal (RingHom.ker_ne_top π) (by simpa [RingHom.mem_ker] using ht)
+    IsLocalRing.le_maximalIdeal (RingHom.ker_ne_top π) (by simpa using ht)
 
   have hP' : e z = (a • P).map (algebraMap R ℚ) := by
     apply HahnSeries.ofPowerSeries_injective (Γ := ℤ) (R := ℚ)

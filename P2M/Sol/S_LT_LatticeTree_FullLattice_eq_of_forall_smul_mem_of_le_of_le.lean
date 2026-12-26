@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LatticeTreeOrbital
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LatticeTreeOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_FullLattice_eq_of_forall_smul_mem_of_le_of_le
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ p2m_open "LT.LatticeTree LT"
 theorem repr_add_smul {𝒪 : Type*} [CommRing 𝒪] {M : Type*} [AddCommGroup M] [Module 𝒪 M]
     (b : Module.Basis (Fin 2) 𝒪 M) (a c : 𝒪) (v u : M) (i : Fin 2) :
     b.repr (a • v + c • u) i = a * b.repr v i + c * b.repr u i := by
-  simp [map_add, map_smul]
+  simp [map_smul]
 
 theorem exists_eq_smul_add_smul_of_mem {𝒪 : Type*} [CommRing 𝒪] {M : Type*} [AddCommGroup M] [Module 𝒪 M]
     (π : 𝒪) (hπ : ∀ x : 𝒪, ¬ IsUnit x → π ∣ x)

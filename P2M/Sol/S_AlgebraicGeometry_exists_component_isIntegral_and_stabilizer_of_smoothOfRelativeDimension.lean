@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_exists_etale_aeval
-import Theorems.Thm_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
-import Theorems.Thm_AlgebraicGeometry_not_isDomain_stalk_of_mem_irreducibleComponents_of_ne
-import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_exists_etale_aeval
+public import Theorems.Thm_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+public import Theorems.Thm_AlgebraicGeometry_not_isDomain_stalk_of_mem_irreducibleComponents_of_ne
+public import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_component_isIntegral_and_stabilizer_of_smoothOfRelativeDimension
 
 set_option autoImplicit false
@@ -86,7 +91,7 @@ theorem isOpen_of_mem_irreducibleComponents {k : Type u} [Field k] (M : Scheme.{
   · exact V.2.isOpenEmbedding_subtypeVal.isOpenMap _ hBadcl.isOpen_compl
   · refine ⟨⟨z, hzV⟩, ?_, rfl⟩
     intro hmem
-    simp only [Set.mem_iUnion, exists_prop] at hmem
+    simp only [Set.mem_iUnion] at hmem
     obtain ⟨T, hTBad, hzT⟩ := hmem
     exact hTBad.2 (hkey T hTBad.1 ⟨z, hzV⟩ hzT hz)
 

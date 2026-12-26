@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_QAdicPlace
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_qExpansion_cosetTranslate_eq_cosetSubst
-import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
-import Theorems.Thm_ModularCurve_laurentBaseChange_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC_of_charZero
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_qExpansion_cosetTranslate_eq_cosetSubst
+public import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
+public import Theorems.Thm_ModularCurve_laurentBaseChange_modularFunctionFieldFull
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC_of_charZero
+public import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algHom_slot_mul_qExpansion_slash_eq
 
 open ModularCurve UpperHalfPlane Function
@@ -81,7 +86,7 @@ theorem val_beta : ((beta s ha hd : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ
   rfl
 
 theorem det_beta : (beta s ha hd).det.val = (a : ℝ) * d := by
-  simp [Matrix.GeneralLinearGroup.val_det_apply, val_beta, Matrix.det_fin_two_of]
+  simp [Matrix.GeneralLinearGroup.val_det_apply, val_beta]
 
 theorem det_beta_pos : 0 < (beta s ha hd).det.val := by
   rw [det_beta]; exact_mod_cast Nat.pos_of_ne_zero (Nat.mul_ne_zero ha hd)
@@ -221,7 +226,7 @@ theorem N_mem_strictPeriods_conj (N : ℕ) (σ : SL(2, ℤ)) :
     apply Units.ext
     rw [T_zpow_eq_slMk, coe_slMk_GL]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.upperRightHom]
+    fin_cases i <;> fin_cases j <;> simp
   rw [hT]
   refine ⟨σ * ModularGroup.T ^ (N : ℤ) * σ⁻¹, conj_T_pow_mem_Gamma0 N σ, ?_⟩
   simp only [map_mul, map_inv]
@@ -472,7 +477,7 @@ theorem Gamma0GL_le_conj_SL (N : ℕ) [NeZero N] :
   rw [coe_slMk_GL, ModularForm.val_heckeDiagMatrix hN]
   have hc' : ((γ 1 0 : ℤ) : ℝ) = N * c := by exact_mod_cast hc
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hc'] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hc'] <;> ring
 
 section levelOneForms
 variable (N : ℕ) [NeZero N]
@@ -505,7 +510,7 @@ theorem LQ1_E4cube : LQ 1 ((E4cube : ModularForm 𝒮ℒ 12) : ℍ → ℂ) =
 theorem Delta_ne_zero : (Delta : ModularForm 𝒮ℒ 12) ≠ 0 := by
   intro h
   have := congr_arg (fun F : ModularForm 𝒮ℒ 12 => (F : ℍ → ℂ) UpperHalfPlane.I) h
-  simp only [coe_Delta, ModularForm.coe_zero, Pi.zero_apply] at this
+  simp only [coe_Delta, Pi.zero_apply] at this
   exact ModularForm.discriminant_ne_zero _ this
 
 theorem LQ1_Delta_ne_zero : LQ 1 ((Delta : ModularForm 𝒮ℒ 12) : ℍ → ℂ) ≠ 0 := by
@@ -552,7 +557,7 @@ theorem LQ1_VN {k : ℤ} (F : ModularForm 𝒮ℒ k) :
 theorem VN_Delta_ne_zero : (VN N Delta : ModularForm (CongruenceSubgroup.Gamma0 N) 12) ≠ 0 := by
   intro h
   have := congr_arg (fun F : ModularForm (CongruenceSubgroup.Gamma0 N) 12 => (F : ℍ → ℂ) UpperHalfPlane.I) h
-  simp only [coe_VN_apply, coe_Delta, ModularForm.coe_zero, Pi.zero_apply] at this
+  simp only [coe_VN_apply, ModularForm.coe_zero, Pi.zero_apply] at this
   exact ModularForm.discriminant_ne_zero _ this
 
 end levelOneForms
@@ -637,7 +642,7 @@ theorem main (N : ℕ) [NeZero N]
     refine ⟨12, restrict hSL E4cube, restrict hSL Delta, ?_, ?_, ?_⟩
     · intro h
       have := congr_arg (fun F : ModularForm (CongruenceSubgroup.Gamma0 N) 12 => (F : ℍ → ℂ) UpperHalfPlane.I) h
-      simp only [coe_restrict, coe_Delta, ModularForm.coe_zero, Pi.zero_apply] at this
+      simp only [coe_restrict, coe_Delta, Pi.zero_apply] at this
       exact ModularForm.discriminant_ne_zero _ this
     · rw [coe_restrict, coe_restrict, jqModC_mul_LQ1_Delta]
     · rw [coe_restrict, coe_restrict, LQN_slash_levelOne, LQN_slash_levelOne, ← map_mul,

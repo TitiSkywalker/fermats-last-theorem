@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Patching_SystemTypes
-import P2M.Util
-import P2M.Sol.S_IsLocalRing_isRegular_of_systemOfParameters
+module
+public import Mathlib
+public import Definitions.Def_Patching_SystemTypes
+public import P2M.Util
+public import P2M.Sol.S_IsLocalRing_isRegular_of_systemOfParameters
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open IsLocalRing RingTheory
 theorem IsLocalRing.isRegular_of_systemOfParameters

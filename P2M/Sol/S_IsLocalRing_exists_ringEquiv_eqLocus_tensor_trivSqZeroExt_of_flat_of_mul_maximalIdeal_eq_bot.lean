@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_ringEquiv_eqLocus_tensor_trivSqZeroExt_of_flat_of_mul_maximalIdeal_eq_bot
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ noncomputable def μ {T' : Type u} [CommRing T'] (V : Type u) [AddCommGroup V] [
 theorem μ_tmul {T' : Type u} [CommRing T'] (V : Type u) [AddCommGroup V] [Module T' V]
     (ι : V →ₗ[T'] T') (C : Type u) [CommRing C] [Algebra T' C] (c : C) (v : V) :
     μ V ι C (c ⊗ₜ v) = c * algebraMap T' C (ι v) := by
-  simp [μ, LinearMap.baseChange_tmul, Algebra.smul_def, mul_comm]
+  simp [μ, Algebra.smul_def, mul_comm]
 
 theorem μ_injective {T' : Type u} [CommRing T'] (V : Type u) [AddCommGroup V] [Module T' V]
     (ι : V →ₗ[T'] T') (hι : Function.Injective ι) (C : Type u) [CommRing C] [Algebra T' C] [Module.Flat T' C] :
@@ -99,7 +105,7 @@ noncomputable def eV : (ResidueField T' ⊗[T'] C) ⊗[ResidueField T'] V ≃ₗ
 theorem eV_symm_tmul (c : C) (v : V) : (eV T' V C).symm (c ⊗ₜ v) = ((1 : ResidueField T') ⊗ₜ[T'] c) ⊗ₜ v := by
   apply (eV T' V C).injective
   rw [LinearEquiv.apply_symm_apply]
-  simp [eV, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
+  simp [eV]
 
 noncomputable def j : C ⊗[T'] V →ₗ[T'] 𝔈 :=
   ((LinearMap.lTensor (ResidueField T' ⊗[T'] C) (TrivSqZeroExt.inrHom (ResidueField T') V)).restrictScalars T') ∘ₗ
@@ -107,7 +113,7 @@ noncomputable def j : C ⊗[T'] V →ₗ[T'] 𝔈 :=
 
 theorem j_tmul (c : C) (v : V) : j T' V C (c ⊗ₜ v) = ((1 : ResidueField T') ⊗ₜ[T'] c) ⊗ₜ TrivSqZeroExt.inr v := by
   simp only [j, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap, eV_symm_tmul,
-    LinearMap.coe_restrictScalars, LinearMap.lTensor_tmul]
+    LinearMap.lTensor_tmul]
   rfl
 
 noncomputable def pr : 𝔈 →ₗ[T'] C ⊗[T'] V :=
@@ -155,8 +161,7 @@ noncomputable def aug : 𝔈 →+* ResidueField T' ⊗[T'] C :=
 
 theorem aug_tmul (y : ResidueField T' ⊗[T'] C) (z : TrivSqZeroExt (ResidueField T') V) :
     aug T' V C (y ⊗ₜ z) = z.fst • y := by
-  simp only [aug, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.lift_tmul, AlgHom.id_apply,
-    AlgHom.comp_apply]
+  simp only [aug, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.lift_tmul, AlgHom.comp_apply]
   rw [Algebra.ofId_apply, Algebra.smul_def, mul_comm]
   rfl
 

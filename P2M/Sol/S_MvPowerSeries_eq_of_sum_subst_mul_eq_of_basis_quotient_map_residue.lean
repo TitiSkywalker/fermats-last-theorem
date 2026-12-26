@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_eq_of_sum_subst_mul_eq_of_basis_quotient_map_residue
 attribute [-instance] instTopologicallyFGOfFiniteType
 

@@ -1,8 +1,13 @@
-import Definitions.Def_ModularForm_KatzLevelOne
-import Theorems.Thm_ModularCurve_map_coeffMap_tateLaurent
-import Theorems.Thm_KatzModularForm_exists_toFun_eq_mul_b2_of_weight_two_zmod_two
-import Theorems.Thm_KatzModularForm_constantCoeff_ne_one_of_weight_two_zmod_eight
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_KatzLevelOne
+public import Theorems.Thm_ModularCurve_map_coeffMap_tateLaurent
+public import Theorems.Thm_KatzModularForm_exists_toFun_eq_mul_b2_of_weight_two_zmod_two
+public import Theorems.Thm_KatzModularForm_constantCoeff_ne_one_of_weight_two_zmod_eight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_KatzModularForm_exists_toFun_eq_mul_b2_of_weight_two_zmod_two_pow
 
 set_option autoImplicit false
@@ -115,7 +120,7 @@ theorem map_sig0_eq : (WP R).map (sig0 R).toRingHom = Cee R • WΛ R := by
       Cee_u, Cee_r, Cee_s, Cee_t, Uu_inv_val, WΛ, WL, WP, AlgHom.toRingHom_eq_coe,
       RingHom.coe_coe, sig0_X, mul_zero, zero_mul, add_zero, sub_zero,
       zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, wt_zero, wt_one, wt_two,
-      wt_three, wt_four, LaurentPolynomial.T_pow, LaurentPolynomial.T_mul, mul_one,
+      wt_three, wt_four, LaurentPolynomial.T_pow, mul_one,
       Nat.cast_ofNat, Nat.cast_one]
 
 theorem isUnit_sig0_Du : IsUnit (sig0 R (Du R)) := by
@@ -195,7 +200,7 @@ theorem aeval_cW_Du (W : WeierstrassCurve A) :
     refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_ <;>
       simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃,
         WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, WP, AlgHom.toRingHom_eq_coe,
-        RingHom.coe_coe, MvPolynomial.aeval_X, cW, Matrix.cons_val_zero, Matrix.cons_val_one,
+        RingHom.coe_coe, MvPolynomial.aeval_X, cW, Matrix.cons_val_one,
         Matrix.cons_val, Fin.isValue]
   have h2 : MvPolynomial.aeval (cW W) (Du R)
       = ((WP R).map ((MvPolynomial.aeval (cW W) :
@@ -234,7 +239,7 @@ theorem map_evW_eq (W : WeierstrassCurve A) (hW : IsUnit W.Δ) :
     simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃,
       WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, WP, AlgHom.toRingHom_eq_coe,
       RingHom.coe_coe, MvPolynomial.aeval_X, cW, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val, Fin.isValue]
+      Matrix.cons_val]
 
 theorem toFun_eq_evW {k : ℤ} (φ : KatzModularForm R k) (W : WeierstrassCurve A)
     (hW : IsUnit W.Δ) :
@@ -272,7 +277,7 @@ theorem map_trh_eq : (WP R).map (trh R).toRingHom = C3 R • W3 R := by
     simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃,
       WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, WP, trh, AlgHom.toRingHom_eq_coe,
       RingHom.coe_coe, MvPolynomial.aeval_X, trCoeffs, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val, Fin.isValue]
+      Matrix.cons_val]
 
 theorem trh_Du : trh R (Du R) = MvPolynomial.C (Du R) := by
   have h1 : trh R (Du R) = ((WP R).map (trh R).toRingHom).Δ := by
@@ -352,8 +357,7 @@ theorem map_tauΛ_eq :
       WeierstrassCurve.variableChange_a₂, WeierstrassCurve.variableChange_a₃,
       WeierstrassCurve.variableChange_a₄, WeierstrassCurve.variableChange_a₆,
       tau0, AlgHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-      trh, MvPolynomial.aeval_X, trCoeffs, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val, Fin.isValue, mB_apply, map_add, map_sub, map_mul, map_pow,
+      trh, MvPolynomial.aeval_X, trCoeffs, Matrix.cons_val_zero, Matrix.cons_val, Fin.isValue, mB_apply, map_add, map_sub, map_mul, map_pow,
       map_ofNat, MvPolynomial.map_X, MvPolynomial.map_C, W3, W3', WP,
       WL_a₁, WL_a₂, WL_a₃, WL_a₄, WL_a₆,
       C3, C3', inv_one, Units.val_one, one_pow, one_mul]
@@ -502,7 +506,7 @@ theorem evW_translate {y : LocΔ R} (hτ : tauΛ R y = iota3 R y)
             ev.toRingHom (MvPolynomial.X 1), ev.toRingHom (MvPolynomial.X 2)⟩ from rfl, map_one]
     show (⟨1, ev (MvPolynomial.X 0), ev (MvPolynomial.X 1), ev (MvPolynomial.X 2)⟩
       : WeierstrassCurve.VariableChange A) = ⟨1, r, s, t⟩
-    simp only [ev, MvPolynomial.aevalTower_X, Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [ev, MvPolynomial.aevalTower_X, Matrix.cons_val_one,
       Matrix.cons_val, Fin.isValue]
   have hcurve : (WL R).map φ.toRingHom
       = (⟨1, r, s, t⟩ : WeierstrassCurve.VariableChange A) • W := by
@@ -757,7 +761,7 @@ theorem tauΛ_πL (y : LocΔ (ZMod q)) :
       rw [← WeierstrassCurve.map_variableChange, hW3, hC3]
     fin_cases i <;>
       simp only [trCoeffs, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-        Fin.isValue, Fin.reduceFinMk, ← hcurve, WeierstrassCurve.map_a₁,
+        Fin.reduceFinMk, ← hcurve, WeierstrassCurve.map_a₁,
         WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄,
         WeierstrassCurve.map_a₆]
 
@@ -949,8 +953,7 @@ end LaurentLemmas
 section DevGeneric
 
 theorem tateLaurent_b₂_eq_one (K : Type) [CommRing K] : (ModularCurve.tateLaurent K).b₂ = 1 := by
-  simp [WeierstrassCurve.b₂, ModularCurve.tateLaurent, ModularCurve.tatePowerSeries_a₁,
-    ModularCurve.tatePowerSeries_a₂]
+  simp [WeierstrassCurve.b₂, ModularCurve.tateLaurent, ModularCurve.tatePowerSeries_a₁]
 
 theorem subsingleton_locΔ_zmod_one : Subsingleton (LocΔ (ZMod 1)) := by
   apply subsingleton_of_zero_eq_one

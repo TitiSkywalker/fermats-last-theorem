@@ -1,15 +1,15 @@
-import Mathlib.RingTheory.Etale.StandardEtale
-import Mathlib.RingTheory.Unramified.LocalRing
-import Mathlib.RingTheory.DiscreteValuationRing.TFAE
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.Filtration
-import Mathlib.RingTheory.Localization.Submodule
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.FiniteType
-import Mathlib.Algebra.Polynomial.Bivariate
-import P2M.Util
-import P2M.Sol.S_ModularCurve_CharPModel_isDiscreteValuationRing_localizationAtPrime_of_derivative_evalEval_ne_zero
+module
+public import Mathlib.RingTheory.Etale.StandardEtale
+public import Mathlib.RingTheory.Unramified.LocalRing
+public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_CharPModel_isDiscreteValuationRing_localizationAtPrime_of_derivative_evalEval_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

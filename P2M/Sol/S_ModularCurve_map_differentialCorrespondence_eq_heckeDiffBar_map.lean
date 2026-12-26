@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_map_differentialCorrespondence_eq_heckeDiffBar_map
 
 set_option autoImplicit false

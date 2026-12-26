@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Mathlib.Topology.Algebra.Support
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_finset_forall_apply_conj_centralScalar_mul_diagUnits2_eq_zero_of_hasCompactSupport
+module
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_finset_forall_apply_conj_centralScalar_mul_diagUnits2_eq_zero_of_hasCompactSupport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

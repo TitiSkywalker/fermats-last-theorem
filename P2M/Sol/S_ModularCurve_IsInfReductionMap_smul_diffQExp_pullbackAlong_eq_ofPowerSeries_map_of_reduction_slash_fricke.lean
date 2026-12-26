@@ -1,16 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_ModularCurve_TateFormal
-import Theorems.Thm_CuspForm_exists_isIntegralQExp_congr_and_qExpansion_slash_fricke_congr_of_mem_twoCuspIntegralSet
-import Theorems.Thm_ModularCurve_diffQExp_qExpFunctionFieldC_injective
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Theorems.Thm_ModularForm_eisenstein_qCoeff_p_integral_dvd
-import Theorems.Thm_ModularCurve_thetaL_qExpand
-import Theorems.Thm_ModularCurve_thetaL_jq_mul_eisenstein4_eq_neg_jq_mul_eisenstein6
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Definitions.Def_ModularCurve_TateFormal
+public import Theorems.Thm_CuspForm_exists_isIntegralQExp_congr_and_qExpansion_slash_fricke_congr_of_mem_twoCuspIntegralSet
+public import Theorems.Thm_ModularCurve_diffQExp_qExpFunctionFieldC_injective
+public import Theorems.Thm_ModularCurve_thetaL_qExpand
+public import Theorems.Thm_ModularCurve_thetaL_jq_mul_eisenstein4_eq_neg_jq_mul_eisenstein6
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IsInfReductionMap_smul_diffQExp_pullbackAlong_eq_ofPowerSeries_map_of_reduction_slash_fricke
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero
@@ -252,7 +253,7 @@ theorem WQ_eq : WQ = Matrix.SpecialLinearGroup.mapGL ℝ ModularGroup.S * Modula
   ext i j
   rw [Matrix.GeneralLinearGroup.coe_mul, ModularForm.val_heckeDiagMatrix (NeZero.ne Q), hWQ]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.SpecialLinearGroup.map_apply_coe, ModularGroup.coe_S, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [ModularGroup.coe_S, Matrix.mul_apply, Fin.sum_univ_two]
 
 def lowerUnip : SL(2, ℤ) := ⟨!![1, 0; -(Q : ℤ), 1], by simp [Matrix.det_fin_two_of]⟩
 
@@ -262,7 +263,7 @@ theorem WQ_mul_T : WQ * Matrix.SpecialLinearGroup.mapGL ℝ ModularGroup.T =
   ext i j
   rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul, hWQ]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.SpecialLinearGroup.map_apply_coe, ModularGroup.coe_T, lowerUnip, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.SpecialLinearGroup.map_apply_coe, ModularGroup.coe_T, lowerUnip, Matrix.mul_apply]
 
 include hWQ in
 theorem one_mem_strictPeriods_conj {Γ : Subgroup SL(2, ℤ)} (hL : lowerUnip Q ∈ Γ) :
@@ -273,7 +274,7 @@ theorem one_mem_strictPeriods_conj {Γ : Subgroup SL(2, ℤ)} (hL : lowerUnip Q 
     ext i j
     rw [Matrix.GeneralLinearGroup.upperRightHom_apply]
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.SpecialLinearGroup.map_apply_coe, ModularGroup.coe_T]
+      simp [ModularGroup.coe_T]
   rw [hT, WQ_mul_T Q WQ hWQ, mul_inv_cancel_right]
   exact ⟨lowerUnip Q, hL, rfl⟩
 
@@ -353,7 +354,7 @@ theorem qExpansion_smul_slash_WQ_levelOne {k : ℤ} (F : ModularForm 𝒮ℒ k) 
         | rfl
         | (ext n
            simp only [Function.comp_apply, if_pos (Dvd.intro n rfl),
-             Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero (NeZero.ne Q)), smul_eq_mul, pow_mul]
+             Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero (NeZero.ne Q)), smul_eq_mul]
            ring)
   rw [← hcoe]
   refine PowerSeries.ext fun n => ?_
@@ -398,7 +399,7 @@ theorem T_mem_GammaH (N : ℕ) (H' : Subgroup (ZMod N)ˣ) : ModularGroup.T ∈ G
     ext
     rw [val_gamma0Units, Units.val_one]
     show (((ModularGroup.T : SL(2, ℤ)) 1 1 : ℤ) : ZMod N) = 1
-    simp [ModularGroup.T]
+    simp
   rw [this]
   exact one_mem H'
 
@@ -585,7 +586,7 @@ theorem y_mem (w : ℕ) (G : ModularForm (GammaH (M / p) (ModularCurve.infSubgro
   have hHd : ModularCurve.IsIntegralQExp ⇑Hd (pE14w pEw) := hHdOne
   have hnum : ModularCurve.IsIntegralQExp ⇑(N₁ + Hd) (P * pDel + pE14w pEw) := isIntegralQExp_add hΓ1 N₁ Hd hN₁ hHd
   have he4 : ModularCurve.intSeriesC K ModularCurve.eisenstein4 ≠ 0 :=
-    intSeriesC_ne_zero_of_coeff K _ 0 (by simp [ModularCurve.eisenstein4])
+    intSeriesC_ne_zero_of_coeff K _ 0 (by simp)
   have he6 : ModularCurve.intSeriesC K ModularCurve.eisenstein6 ≠ 0 :=
     intSeriesC_ne_zero_of_coeff K _ 0 (by simp [ModularCurve.eisenstein6])
   have hden0 : ModularCurve.intSeriesC K (pE14w pEw) ≠ 0 := by
@@ -665,7 +666,7 @@ theorem coe_sigma_y (hQ : ((M / p : ℕ) : K) ≠ 0)
       (analyticAt_cuspFunction_smul_slash_WQ (M / p) WQ hWQ hL Hd _)).symm
 
   have he4 : ModularCurve.intSeriesC K ModularCurve.eisenstein4 ≠ 0 :=
-    intSeriesC_ne_zero_of_coeff K _ 0 (by simp [ModularCurve.eisenstein4])
+    intSeriesC_ne_zero_of_coeff K _ 0 (by simp)
   have he6 : ModularCurve.intSeriesC K ModularCurve.eisenstein6 ≠ 0 :=
     intSeriesC_ne_zero_of_coeff K _ 0 (by simp [ModularCurve.eisenstein6])
   have hden0 : ModularCurve.intSeriesC K (pE14w pEw) ≠ 0 := by
@@ -905,7 +906,7 @@ theorem solution
   have hjD := jqModC_mul_intSeriesC_pDel K
   rw [pE43, ModularCurve.intSeriesC_mul, ModularCurve.intSeriesC_mul] at hjD
   have he4 : ModularCurve.intSeriesC K ModularCurve.eisenstein4 ≠ 0 :=
-    intSeriesC_ne_zero_of_coeff K _ 0 (by simp [ModularCurve.eisenstein4])
+    intSeriesC_ne_zero_of_coeff K _ 0 (by simp)
   have hdt : ModularCurve.intSeriesC K pDel * ModularCurve.qEuler K (ModularCurve.jqModC K) =
       -(ModularCurve.intSeriesC K ModularCurve.eisenstein4 * ModularCurve.intSeriesC K ModularCurve.eisenstein4 *
         ModularCurve.intSeriesC K ModularCurve.eisenstein6) := by

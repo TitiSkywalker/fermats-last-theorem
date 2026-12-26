@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_GaloisRep
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_addEquiv_torsionBy_padicAlgClosure_of_isIntegralModelOf
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_addEquiv_torsionBy_padicAlgClosure_of_isIntegralModelOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped NNReal
 open scoped WeierstrassCurve.Affine in

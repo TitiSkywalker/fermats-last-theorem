@@ -1,21 +1,17 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Theorems.Thm_EisensteinGeneral_Arch_exists_norm_archIntegral_le
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Theorems.Thm_EisensteinGeneral_Arch_exists_norm_archIntegral_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinGeneral_Arch_exists_complexKType
 
 open Set MeasureTheory
@@ -187,7 +183,7 @@ private theorem exists_norm_sum_archIntegral_le {κ : Type} (T : Finset κ) (a :
     have hpow := e4_pow_mul_exp_le (abs_nonneg r) (hci i) (l i)
     have hc₂i : c₂ ≤ ci i / 2 := hc₂le i hi
     have hexp : Real.exp (-(ci i / 2) * |r|) ≤ Real.exp (-c₂ * |r|) :=
-      Real.exp_le_exp.mpr (by nlinarith [mul_le_mul_of_nonneg_right hc₂i (abs_nonneg r)])
+      Real.exp_le_exp.mpr (by linarith [mul_le_mul_of_nonneg_right hc₂i (abs_nonneg r)])
     rw [norm_mul, norm_mul, norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs]
     calc _ ≤ A i * 1 * |r| ^ l i * (Ci i * max 1 (|r| ^ (-(Ni i : ℝ))) * Real.exp (-ci i * |r|)) :=
           mul_le_mul (mul_le_mul_of_nonneg_right (mul_le_mul ha' hβ' (norm_nonneg _) hA0i) (by positivity)) hI
@@ -261,7 +257,7 @@ private theorem e7_gauss_moment_integrable (n : ℕ) (v : ℝ) (hv : 0 < v) :
     have h1t : (0 : ℝ) < 1 + ‖z‖ ^ 2 := by positivity
     have h1t' : (1 : ℝ) + ‖z‖ ^ 2 ≠ 0 := h1t.ne'
     rw [Real.norm_of_nonneg (by positivity)]
-    have hz : ‖z‖ ≤ 1 + ‖z‖ ^ 2 := by nlinarith [norm_nonneg z, sq_nonneg (‖z‖ - 1)]
+    have hz : ‖z‖ ≤ 1 + ‖z‖ ^ 2 := by linarith [norm_nonneg z, sq_nonneg (‖z‖ - 1)]
     have hzn : ‖z‖ ^ n ≤ (1 + ‖z‖ ^ 2) ^ n := by gcongr
     have hexp : Real.exp (-(v * ‖z‖ ^ 2)) ≤ K / (1 + ‖z‖ ^ 2) ^ (n + 2) := by
       rw [le_div_iff₀ (by positivity), Real.exp_neg, inv_mul_le_iff₀ (Real.exp_pos _)]
@@ -306,7 +302,7 @@ private theorem e7_ofReal_norm_sq (ζ : ℂ) : ((‖ζ‖ : ℝ) : ℂ) ^ 2 = (�
 
 private theorem e7G_zero_zero (v : ℝ) (hv : 0 < v) (ζ : ℂ) :
     e7G 0 0 v ζ = e7T (Real.pi : ℂ) 0 0 0 v ζ := by
-  have hb : (0 : ℝ) < (v : ℂ).re := by simpa using hv
+  have hb : (0 : ℝ) < (v : ℂ).re := hv
   have h := GaussianFourier.integral_cexp_neg_mul_sq_norm_add (V := ℂ) hb
     (-(4 * (Real.pi : ℂ) * Complex.I)) ((starRingEnd ℂ) ζ)
   have hL : e7G 0 0 v ζ = ∫ z : ℂ, Complex.exp (-(v : ℂ) * ((‖z‖ : ℝ) : ℂ) ^ 2
@@ -329,7 +325,7 @@ private theorem e7G_zero_zero (v : ℝ) (hv : 0 < v) (ζ : ℂ) :
   have hv' : (v : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hv.ne'
   rw [hL, h, hfin, Complex.cpow_one, hI, Complex.norm_conj, e7_ofReal_norm_sq]
   unfold e7T e7E
-  simp only [pow_zero, mul_one, zero_add, pow_one]
+  simp only [pow_zero, zero_add, pow_one]
   rw [div_eq_mul_inv]
   congr 1
   field_simp
@@ -389,8 +385,7 @@ private theorem e7_line_hasDerivAt (ζ₀ d z A : ℂ) (x : ℝ) :
       (e7c d z * (A * Complex.exp (-(((4 * Real.pi * ((ζ₀ + x * d) * z).re : ℝ) : ℂ) * Complex.I))))
       x := by
   simp only [e7_char_line]
-  have hlin : HasDerivAt (fun x : ℝ => (x : ℂ)) (1 : ℂ) x := by
-    simpa using (hasDerivAt_id x).ofReal_comp
+  have hlin : HasDerivAt (fun x : ℝ => (x : ℂ)) (1 : ℂ) x := (hasDerivAt_id x).ofReal_comp
   exact ((((hlin.mul_const (e7c d z)).const_add
     (-(((4 * Real.pi * (ζ₀ * z).re : ℝ) : ℂ) * Complex.I))).cexp).const_mul A).congr_deriv (by ring)
 
@@ -487,7 +482,7 @@ private theorem e7Thol_hasDerivAt (γ : ℂ) (p q m : ℕ) (v : ℝ) (ζ₀ d : 
   have h := ((((h1.fun_pow p).const_mul γ).fun_mul (h2.fun_pow q)).mul_const
     ((v : ℂ) ^ (m + 1))⁻¹).fun_mul hQ.cexp
   refine h.congr_deriv ?_
-  simp only [e7Tder, e7T, e7E, Complex.ofReal_zero, zero_mul, add_zero, Nat.cast_ofNat, Nat.reduceSub,
+  simp only [e7Tder, e7T, e7E, Complex.ofReal_zero, zero_mul, add_zero, Nat.reduceSub,
     pow_one]
   ring
 

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_FunctionField_addX_addY_specialize_at_place
 
 set_option autoImplicit false
@@ -2149,7 +2155,7 @@ theorem es1a10_ncVertical_slope_ord_neg (v : AlgebraicCurve.Place F W.FunctionFi
             (es1a10_ncVertical_reducesTo_algebraMap v W.a₁) hry₁)
       obtain ⟨hN0, hNord⟩ := es1a10_ncVertical_reducesTo_ord_eq_zero v hNred hNconst
       rw [slope_of_Y_ne hξ hyne]
-      simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₄]
+      simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂]
       exact es1a10_ncVertical_ord_div_neg v hN0 hNord hdenne hdenord
     · exact absurd ⟨hξ, hcc⟩ hcol
   ·
@@ -2170,8 +2176,7 @@ theorem es1a10_ncVertical_slope_ord_neg (v : AlgebraicCurve.Place F W.FunctionFi
       have heq₁ := es1a6_add_equation W φ₁
       have heq₂ := es1a6_add_equation W φ₂
       rw [equation_iff'] at heq₁ heq₂
-      simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄,
-        WeierstrassCurve.map_a₆] at heq₁ heq₂
+      simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄] at heq₁ heq₂
       have h2tor : d₂ = W.negY c d₂ := by
         have h' := hopp
         rw [hd] at h'
@@ -2811,7 +2816,7 @@ theorem es1a9_tangentCase_seamData_nc (v : AlgebraicCurve.Place F W.FunctionFiel
             (φ₂ (polyToFunctionField W X)) (φ₂ (yGen W)) :=
         fun hyy => hcol ⟨hξ, hyy⟩
       rw [slope_of_Y_ne hξ hyne, slope_of_Y_ne (rfl : c = c) h2tor]
-      simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₄]
+      simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₄]
       exact es1a9_reducesTo_div_nc v
         (es1a9_reducesTo_sub_nc v
           (es1a9_reducesTo_add_nc v
@@ -2829,8 +2834,7 @@ theorem es1a9_tangentCase_seamData_nc (v : AlgebraicCurve.Place F W.FunctionFiel
       have heq₁ := es1a6_add_equation W φ₁
       have heq₂ := es1a6_add_equation W φ₂
       rw [equation_iff'] at heq₁ heq₂
-      simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄,
-        WeierstrassCurve.map_a₆] at heq₁ heq₂
+      simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄] at heq₁ heq₂
       have hDred : es1a9_reducesTo_nc v
           (φ₁ (yGen W) + φ₂ (yGen W)
             + algebraMap F W.FunctionField W.a₁ * φ₁ (polyToFunctionField W X)

@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_Dieudonne_FontaineHodge
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_MvFormalGroup_natCast_mul_coeff_add_single_mem_span_pow_degree_of_subst_rescale_eq_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_Dieudonne_FontaineHodge
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_MvFormalGroup_natCast_mul_coeff_add_single_mem_span_pow_degree_of_subst_rescale_eq_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_map_scaledLogTrunc_mem_span_pow_of_mvFormalGroup
 
 set_option autoImplicit false
@@ -96,7 +101,7 @@ theorem constantCoeff_Hp (n : ℕ) : ∀ i, (Hp Fp n i).constantCoeff = 0 := by
     rw [Hp_succ]
     exact constantCoeff_subst_eq_zero
       (MvFormalGroup.hasSubst_elim ih (fun j => constantCoeff_X j))
-      (fun s => by rcases s with j | j <;> simp [ih j, constantCoeff_X]) (hFp0 i)
+      (fun s => by rcases s with j | j <;> simp [ih j]) (hFp0 i)
 
 include hFp0 in
 theorem hasSubst_Hp_elim (n : ℕ) : HasSubst (Sum.elim (Hp Fp n) fun j => (X j : MvPowerSeries (Fin d) 𝓞)) :=
@@ -148,7 +153,7 @@ include hFp hFp0 in
 
 theorem rho_nthSeries (n : ℕ) (i : Fin d) : rho p (F.nthSeries n i) = (p : 𝓞) • Hp Fp n i := by
   induction n generalizing i with
-  | zero => simp [MvFormalGroup.nthSeries_zero, Hp_zero]
+  | zero => simp [Hp_zero]
   | succ n ih =>
     rw [MvFormalGroup.nthSeries_succ, Hp_succ]
     dsimp only
@@ -361,7 +366,7 @@ theorem exists_adicEval_sub_psum_mem [Finite σ] (J : Ideal R) [IsAdicComplete J
   obtain ⟨T₀, hT₀⟩ := hev
   refine ⟨T₀, fun T hT => ?_⟩
   have h := hT₀ T hT
-  simp only [Set.mem_image, SetLike.mem_coe] at h
+  simp only [Set.mem_image] at h
   obtain ⟨z, hz, hzT⟩ := h
   rw [heq, show psum x T S = ∑ m ∈ T, coeff m S • m.prod (fun s e => x s ^ e) from rfl, ← hzT,
     sub_add_cancel_left]
@@ -418,7 +423,7 @@ theorem exists_N1 {q : ℕ} (hq : 2 ≤ q) (A₀ v : ℕ) : ∃ N₁ : ℕ, ∀ 
     _ ≤ A₀ * (M + A) + A₀ * v * (M + A) := Nat.add_le_add_left (Nat.mul_le_mul_left _ hMA) _
     _ < A₀ * (M + A) + A₀ * v * (M + A) + (M + A) := by omega
     _ = A * (M + A) := by rw [hA]; ring
-    _ ≤ (M + 1) * (A + 1) := by nlinarith
+    _ ≤ (M + 1) * (A + 1) := by linarith
     _ ≤ 2 ^ M * 2 ^ A := Nat.mul_le_mul h2 h1
     _ = 2 ^ (M + A) := (pow_add 2 M A).symm
     _ ≤ q ^ (M + A) := Nat.pow_le_pow_left hq _

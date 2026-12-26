@@ -1,17 +1,17 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
-import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Theorems.Thm_AutomorphicForm_setIntegral_comp_mul_eq_setIntegral_of_isFundamentalDomain_of_ideleNorm_det_eq_one
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
+public import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+public import Theorems.Thm_AutomorphicForm_setIntegral_comp_mul_eq_setIntegral_of_isFundamentalDomain_of_ideleNorm_det_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_eLpNorm_sum_weight_smul_le_mul_eLpNorm_sum_of_hasCircleWeightAt
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.mem_inducedSectionSubmodule_iff AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val
@@ -184,7 +184,7 @@ theorem ideleNorm_det_archCircleAt (ζ : ℂˣ) :
       Matrix (Fin 2) (Fin 2) w.Completion) i j = (NumberField.InfinitePlace.Completion.ringEquivComplexOfIsComplex hw).symm ((circleGL2 ζ : Matrix (Fin 2) (Fin 2) ℂ) i j) :=
     fun i j => glEquivOfRingEquiv_apply_entry _ _ _ _
   rw [Matrix.det_fin_two, hent, hent, hent, hent]
-  simp only [circleGL2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+  simp only [circleGL2, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
     Matrix.cons_val_fin_one, map_zero, mul_zero, sub_zero, ← map_mul, Units.val_inv_eq_inv_val, mul_inv_cancel₀ ζ.ne_zero, map_one]
 
 theorem exp_I_ne_one : Complex.exp Complex.I ≠ 1 := by
@@ -192,7 +192,7 @@ theorem exp_I_ne_one : Complex.exp Complex.I ≠ 1 := by
   obtain ⟨n, hn⟩ := Complex.exp_eq_one_iff.1 h
   have him := congrArg Complex.im hn
   simp only [Complex.I_im, Complex.mul_im, Complex.mul_re, Complex.intCast_re, Complex.intCast_im, Complex.I_re,
-    Complex.ofReal_re, Complex.ofReal_im, Complex.re_ofNat, Complex.im_ofNat, mul_zero, zero_mul, sub_zero,
+    Complex.ofReal_re, Complex.re_ofNat, Complex.im_ofNat, mul_zero, zero_mul, sub_zero,
     add_zero, mul_one, zero_add] at him
   have hpos : (0 : ℝ) < (n : ℝ) := by nlinarith [Real.pi_pos]
   have hn1 : (1 : ℤ) ≤ n := by have := Int.cast_pos.1 hpos; omega
@@ -218,7 +218,7 @@ theorem setIntegral_mul_conj_eq_zero_of_ne {α β : ℝ} {𝓕 : Set (AdelicGL2 
     ∫ x in 𝓕, f x * conj (g x) ∂(adelicGLHaar (Fin 2) (𝓞 K) K) = 0 := by
   set θ : ℝ := (((n - m : ℤ) : ℝ))⁻¹ with hθ
   set ζ : ℂˣ := Units.mk0 (Complex.exp ((θ : ℂ) * Complex.I)) (Complex.exp_ne_zero _) with hζ
-  have hζ1 : ‖(ζ : ℂ)‖ = 1 := by simp [hζ, Complex.norm_exp_ofReal_mul_I]
+  have hζ1 : ‖(ζ : ℂ)‖ = 1 := by simp [hζ]
   have hF : ∀ (γ : GL (Fin 2) K) (x : AdelicGL2 (𝓞 K) K),
       (fun x => f x * conj (g x)) (globalPoints (𝓞 K) K γ * x) = (fun x => f x * conj (g x)) x := fun γ x => by
     simp only [hf γ x, hg γ x]

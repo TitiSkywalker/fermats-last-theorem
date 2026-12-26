@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Algebra_map_span_le_radical_mul_map_comap_one_div_traceDual_of_isUnramifiedAt_of_charZero
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Algebra_map_span_le_radical_mul_map_comap_one_div_traceDual_of_isUnramifiedAt_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

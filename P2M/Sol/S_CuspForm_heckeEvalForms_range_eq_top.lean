@@ -1,7 +1,13 @@
-import Definitions.Def_CuspForm_HeckeEvalForms
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeEvalForms
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_heckeEvalForms_range_eq_top
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 

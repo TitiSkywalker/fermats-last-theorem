@@ -1,8 +1,13 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemistableModel_exists_smul_div_pow_mem_integers_of_isPreconnected_of_fintype_mem_range
 
 set_option autoImplicit false
@@ -40,29 +45,29 @@ theorem solution
 
   have hgen_inj : ∀ i j, M.gen i = M.gen j → i = j := by
     intro i j hij
-    have := @hinj (Sum.inr (Sum.inr (Sum.inl i))) (Sum.inr (Sum.inr (Sum.inl j))) (by simpa using hij)
+    have := @hinj (Sum.inr (Sum.inr (Sum.inl i))) (Sum.inr (Sum.inr (Sum.inl j))) (hij)
     simpa using this
   have hgen_ne_sm : ∀ i j Q, M.gen i ≠ M.sm j Q := by
     intro i j Q hh
-    have := @hinj (Sum.inr (Sum.inr (Sum.inl i))) (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨j, Q⟩)))) (by simpa using hh)
+    have := @hinj (Sum.inr (Sum.inr (Sum.inl i))) (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨j, Q⟩)))) (hh)
     simp at this
   have hgen_ne_nd : ∀ i e, M.gen i ≠ M.nd e := by
     intro i e hh
-    have := @hinj (Sum.inr (Sum.inr (Sum.inl i))) (Sum.inr (Sum.inr (Sum.inr (Sum.inr e)))) (by simpa using hh)
+    have := @hinj (Sum.inr (Sum.inr (Sum.inl i))) (Sum.inr (Sum.inr (Sum.inr (Sum.inr e)))) (hh)
     simp at this
   have hsm_ne_nd : ∀ i Q e, M.sm i Q ≠ M.nd e := by
     intro i Q e hh
-    have := @hinj (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨i, Q⟩)))) (Sum.inr (Sum.inr (Sum.inr (Sum.inr e)))) (by simpa using hh)
+    have := @hinj (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨i, Q⟩)))) (Sum.inr (Sum.inr (Sum.inr (Sum.inr e)))) (hh)
     simp at this
   have hsm_inj : ∀ i Q i' Q', M.sm i Q = M.sm i' Q' → i = i' := by
     intro i Q i' Q' hh
-    have := @hinj (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨i, Q⟩)))) (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨i', Q'⟩)))) (by simpa using hh)
+    have := @hinj (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨i, Q⟩)))) (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨i', Q'⟩)))) (hh)
     have h2 : (⟨i, Q⟩ : Σ j, {q : Place (IsLocalRing.ResidueField ↥A) (Fbar j) // q ∉ (C j).nodes}) = ⟨i', Q'⟩ := by
       simpa using this
     exact congrArg Sigma.fst h2
   have hnd_inj : ∀ e e', M.nd e = M.nd e' → e = e' := by
     intro e e' hh
-    have := @hinj (Sum.inr (Sum.inr (Sum.inr (Sum.inr e)))) (Sum.inr (Sum.inr (Sum.inr (Sum.inr e')))) (by simpa using hh)
+    have := @hinj (Sum.inr (Sum.inr (Sum.inr (Sum.inr e)))) (Sum.inr (Sum.inr (Sum.inr (Sum.inr e')))) (hh)
     simpa using this
 
   have hkey : ∀ i j (x : M.X), M.gen i ⤳ x → M.gen j ⤳ x → A.valuation (c i) = A.valuation (c j) := by

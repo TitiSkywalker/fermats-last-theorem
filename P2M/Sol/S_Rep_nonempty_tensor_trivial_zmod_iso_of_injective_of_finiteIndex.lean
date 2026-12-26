@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_nonempty_tensor_trivial_zmod_iso_of_injective_of_finiteIndex
 
 set_option autoImplicit false
@@ -198,7 +204,7 @@ theorem nonempty_equiv_divP [Finite G] [NeZero ((Nat.card G : ℕ) : ZMod p)]
         congr 1
         apply Subtype.ext
         have := congrArg Subtype.val hw
-        simpa [LinearMap.restrict_apply] using this
+        simpa using this
     · rintro x ⟨y, rfl⟩
       induction y using Submodule.Quotient.induction_on with
       | H w =>
@@ -206,7 +212,7 @@ theorem nonempty_equiv_divP [Finite G] [NeZero ((Nat.card G : ℕ) : ZMod p)]
         change (Submodule.Quotient.mk (Submodule.inclusion (le_divP p S) _) : Red p (divP p S)) = 0
         have : Submodule.inclusion (le_divP p S)
             ((((p : ℤ) • LinearMap.id : V →ₗ[ℤ] V).restrict (fun v hv => (mem_divP p).1 hv)) w) = (p : ℤ) • w := by
-          apply Subtype.ext; simp [LinearMap.restrict_apply]
+          apply Subtype.ext; simp
         rw [this]
         exact p_smul_mk p _ w
   ·
@@ -220,7 +226,7 @@ theorem nonempty_equiv_divP [Finite G] [NeZero ((Nat.card G : ℕ) : ZMod p)]
         obtain ⟨v, -, hv⟩ := hx
         have hv' : (v : V) = (w : V) := by
           have := congrArg Subtype.val hv
-          simp only [SetLike.val_smul, LinearMap.restrict_apply, LinearMap.smul_apply, LinearMap.id_apply] at this
+          simp only [SetLike.val_smul, LinearMap.smul_apply, LinearMap.id_apply] at this
           exact smul_right_injective V hp0 this
         have hwS : (w : V) ∈ S := hv' ▸ v.2
         refine ⟨Submodule.Quotient.mk ⟨w, hwS⟩, ?_⟩
@@ -425,7 +431,7 @@ theorem solution
     exact ⟨ρ g v, hφ g v⟩
   haveI hfi₀ : S₀.toAddSubgroup.FiniteIndex := by
     have : S₀.toAddSubgroup = (f.hom : V →+ V').range := by
-      ext w; simp only [Submodule.mem_toAddSubgroup, LinearMap.mem_range, AddMonoidHom.mem_range]; rfl
+      ext w; simp only [Submodule.mem_toAddSubgroup, AddMonoidHom.mem_range]; rfl
     rw [this]; exact hfi
 
   have hinjφ : Function.Injective φ := hf

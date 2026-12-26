@@ -1,17 +1,18 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_ringEquiv_mem_localBox_iff_of_isIndefiniteRamifiedExactlyAt_of_prime
-import Theorems.Thm_Matrix_exists_generalLinearGroup_forall_mem_addSubgroup_iff_of_isPrincipalIdealRing
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
-import Theorems.Thm_Submodule_eq_of_forall_finiteAdeleEvalAt_eq
-import Theorems.Thm_Submodule_ofFiniteIdele_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_ringEquiv_mem_localBox_iff_of_isIndefiniteRamifiedExactlyAt_of_prime
+public import Theorems.Thm_Matrix_exists_generalLinearGroup_forall_mem_addSubgroup_iff_of_isPrincipalIdealRing
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit
+public import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
+public import Theorems.Thm_Submodule_eq_of_forall_finiteAdeleEvalAt_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_ofFiniteIdele_eq_of_forall_mul_mem_of_isIndefiniteRamifiedExactlyAt
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -64,7 +65,7 @@ end Box
 theorem nrd_mul {K : Type*} [CommRing K] {c₁ c₃ : K} (x y : ℍ[K, c₁, c₃]) : nrd (x * y) = nrd x * nrd y := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
   obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  simp only [QuaternionAlgebra.mk_mul_mk, nrd_mk, zero_mul, mul_zero, add_zero, sub_zero]
+  simp only [QuaternionAlgebra.mk_mul_mk, nrd_mk, zero_mul, mul_zero, add_zero]
   ring
 
 theorem charZero_adicCompletion (v : HeightOneSpectrum (𝓞 ℚ)) : CharZero (v.adicCompletion ℚ) :=

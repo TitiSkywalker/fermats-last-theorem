@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Theorems.Thm_AlgebraicCurve_exists_forall_neg_le_pairHt
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Theorems.Thm_AlgebraicCurve_exists_forall_neg_le_pairHt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_forall_neg_le_baseHt
 
 set_option autoImplicit false

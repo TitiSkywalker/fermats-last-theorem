@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMLatticeAction
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_AlgebraicGeometry_exists_tableScheme_of_represents_homScheme
-import Theorems.Thm_CerednikDrinfeld_QM_LatticeAction_table_and_existsUnique_of_table
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_eq_of_isPullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMLatticeAction
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import Definitions.Def_SheafOfModules_MonoidalV2
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_exists_tableScheme_of_represents_homScheme
+public import Theorems.Thm_CerednikDrinfeld_QM_LatticeAction_table_and_existsUnique_of_table
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_eq_of_isPullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_exists_representsLatticeActions_of_represents_homScheme
 
 set_option autoImplicit false
@@ -257,7 +261,7 @@ theorem isHomW_iff (hg : IsGroupPullback φ L L' g) (e : SchemeHomOver f' f')
   · intro H T t P Q
     obtain ⟨P', rfl⟩ := gPt_surjective hg t P
     obtain ⟨Q', rfl⟩ := gPt_surjective hg t Q
-    simp only [Ψ_val, gPt_val, Category.assoc, lift_comp_κ_inv_assoc, lift_mul_gPt_assoc]
+    simp only [Ψ_val, Category.assoc, lift_comp_κ_inv_assoc, lift_mul_gPt_assoc]
     have H1 := congrArg (fun Z : SchemeHomOver t f' => Z.1 ≫ g) (H t P' Q')
     simp only [mapPt_coe, Category.assoc] at H1
     rw [H1, mul_comp_g hg]
@@ -421,7 +425,7 @@ theorem geomFibreH0Finrank_model_eq (hg : IsGroupPullback φ L L' g) (X' : Latti
       ((Scheme.Modules.pullback (tup β hg X' j)).obj 𝓛) ≪≫ tensorIso e₁ e₂
   have := AlgebraicGeometry.Scheme.Modules.geomFibreH0Finrank_eq_of_isPullback (RingHom.id R')
     (pullback.snd f (Spec.map (CommRingCat.ofHom φ))) f' (κ hg).hom hpb _ _ eIso k sk
-  simpa using this
+  exact this
 
 end Model
 
@@ -437,16 +441,16 @@ theorem range_subset_iInf_preimage_iff {E H T : Scheme.{u}} {ι : Type} [Fintype
     have hx : z.base x ∈ (⨅ j, (p j) ⁻¹ᵁ (U j) : E.Opens) := hz ⟨x, rfl⟩
     have hle : (⨅ j, (p j) ⁻¹ᵁ (U j) : E.Opens) ≤ (p j) ⁻¹ᵁ (U j) := iInf_le _ j
     have := hle hx
-    simpa [Scheme.Hom.comp_base] using this
+    simpa using this
   · intro hz
     rintro _ ⟨x, rfl⟩
     have hmem : ∀ j, z.base x ∈ (p j) ⁻¹ᵁ (U j) := fun j => by
       have := hz j ⟨x, rfl⟩
-      simpa [Scheme.Hom.comp_base] using this
+      simpa using this
     rw [← Finset.inf_univ_eq_iInf]
     show z.base x ∈ ((Finset.univ.inf fun j => (p j) ⁻¹ᵁ (U j) : E.Opens) : Set E)
     rw [TopologicalSpace.Opens.coe_finset_inf, Finset.inf_set_eq_iInter]
-    simp only [Set.mem_iInter, Finset.mem_univ, Function.comp_apply]
+    simp only [Set.mem_iInter, Finset.mem_univ]
     exact fun j _ => hmem j
 
 end Generic
@@ -532,10 +536,10 @@ theorem solution
   have hcH : ∀ j k : Fin (2 * 2), (β j : ℍ[ℚ, a, b]) * (β k : ℍ[ℚ, a, b]) = ∑ l, c j k l • (β l : ℍ[ℚ, a, b]) := by
     intro j k
     have h := congrArg Subtype.val (hc' (j, k))
-    simpa [Submodule.coe_sum] using h
+    simpa using h
   have huH : (1 : ℍ[ℚ, a, b]) = ∑ l, u l • (β l : ℍ[ℚ, a, b]) := by
     have h := congrArg Subtype.val hu
-    simpa [Submodule.coe_sum] using h
+    simpa using h
 
   obtain ⟨E, πE, p, hp, hEsep, hElft, hElfp, hEpc, hTi, hTii⟩ :=
     AlgebraicGeometry.exists_tableScheme_of_represents_homScheme f L hc c u H πH pt hHnat hHsurj hHinj hHsep hHlft hHlfp

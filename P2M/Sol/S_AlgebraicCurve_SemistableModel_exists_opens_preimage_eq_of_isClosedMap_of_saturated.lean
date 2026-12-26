@@ -1,8 +1,13 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemistableModel_exists_opens_preimage_eq_of_isClosedMap_of_saturated
 
 set_option autoImplicit false
@@ -57,24 +62,24 @@ theorem solution
   have hinj := M.classify_bijective.1
   have hsm_ne_pt : ∀ i Q (P : Place L F), M.sm i Q ≠ M.pt P := by
     intro i Q P h
-    have := @hinj (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨i, Q⟩)))) (Sum.inr (Sum.inl P)) (by simpa using h)
+    have := @hinj (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨i, Q⟩)))) (Sum.inr (Sum.inl P)) (h)
     simp at this
   have hnd_ne_pt : ∀ e (P : Place L F), M.nd e ≠ M.pt P := by
     intro e P h
-    have := @hinj (Sum.inr (Sum.inr (Sum.inr (Sum.inr e)))) (Sum.inr (Sum.inl P)) (by simpa using h)
+    have := @hinj (Sum.inr (Sum.inr (Sum.inr (Sum.inr e)))) (Sum.inr (Sum.inl P)) (h)
     simp at this
   have hsm_ne_nd : ∀ i Q e, M.sm i Q ≠ M.nd e := by
     intro i Q e h
-    have := @hinj (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨i, Q⟩)))) (Sum.inr (Sum.inr (Sum.inr (Sum.inr e)))) (by simpa using h)
+    have := @hinj (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨i, Q⟩)))) (Sum.inr (Sum.inr (Sum.inr (Sum.inr e)))) (h)
     simp at this
   have hsm_inj : ∀ i Q i' Q', M.sm i Q = M.sm i' Q' →
       (⟨i, Q⟩ : Σ j, {q : Place (IsLocalRing.ResidueField ↥A) (Fbar j) // q ∉ (C j).nodes}) = ⟨i', Q'⟩ := by
     intro i Q i' Q' h
-    have := @hinj (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨i, Q⟩)))) (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨i', Q'⟩)))) (by simpa using h)
+    have := @hinj (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨i, Q⟩)))) (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨i', Q'⟩)))) (h)
     simpa using this
   have hnd_inj : ∀ e e', M.nd e = M.nd e' → e = e' := by
     intro e e' h
-    have := @hinj (Sum.inr (Sum.inr (Sum.inr (Sum.inr e)))) (Sum.inr (Sum.inr (Sum.inr (Sum.inr e')))) (by simpa using h)
+    have := @hinj (Sum.inr (Sum.inr (Sum.inr (Sum.inr e)))) (Sum.inr (Sum.inr (Sum.inr (Sum.inr e')))) (h)
     simpa using this
 
   have hlift : ∀ (P' : Place L F) (z : M.X), M.toBase.base z = IsLocalRing.closedPoint ↥A →

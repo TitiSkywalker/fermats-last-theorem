@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
+public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronPrimaryTorsionCore_pow_nsmul_sections_eq_zero
 
 set_option autoImplicit false

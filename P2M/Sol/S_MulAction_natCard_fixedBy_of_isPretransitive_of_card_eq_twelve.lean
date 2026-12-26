@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MulAction_natCard_fixedBy_of_isPretransitive_of_card_eq_twelve
 
 set_option autoImplicit false
@@ -497,7 +503,7 @@ omit [Finite G] in
 theorem mem_smul_sylow_iff (g : G) (P : Sylow 3 G) (x : G) :
     x ∈ ((g • P : Sylow 3 G) : Subgroup G) ↔ g⁻¹ * x * g ∈ (P : Subgroup G) := by
   rw [Sylow.coe_subgroup_smul, Subgroup.mem_pointwise_smul_iff_inv_smul_mem]
-  simp [MulAut.smul_def, mul_assoc]
+  simp [MulAut.smul_def]
 
 variable (hG : Nat.card G = 12) (hexp : ∀ g : G, g ^ 2 = 1 ∨ g ^ 3 = 1)
 variable [Nonempty X] [IsPretransitive G X]
@@ -543,7 +549,7 @@ theorem marks :
       have h3 : ((g : G ⧸ H)) ^ 3 = 1 := by rw [← QuotientGroup.mk_pow, hg3, QuotientGroup.mk_one]
       have h1 : (g : G ⧸ H) = 1 := by
         have e : (g : G ⧸ H) = (g : G ⧸ H) ^ 3 * ((g : G ⧸ H) ^ 2)⁻¹ := by
-          simp only [pow_succ, pow_zero, one_mul]; group
+          simp only [pow_succ, one_mul]; group
         rw [e, h3, h2]; group
       exact (QuotientGroup.eq_one_iff g).mp h1
     have hle := Set.ncard_le_ncard hsub (Set.toFinite _)
@@ -613,7 +619,7 @@ theorem marks :
           symm
           apply Set.eq_of_subset_of_ncard_le
           · intro y hy
-            simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hy
+            simp only [Set.mem_insert_iff] at hy
             rcases hy with rfl | rfl
             · exact H.one_mem
             · exact hτH

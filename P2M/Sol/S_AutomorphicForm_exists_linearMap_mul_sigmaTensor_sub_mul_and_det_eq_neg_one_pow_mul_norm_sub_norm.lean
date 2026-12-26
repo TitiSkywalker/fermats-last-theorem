@@ -1,8 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_congr_apply_of_isGalois
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_congr_apply_of_isGalois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_linearMap_mul_sigmaTensor_sub_mul_and_det_eq_neg_one_pow_mul_norm_sub_norm
 
@@ -134,7 +138,7 @@ def T (c : E) : E →ₗ[F] E := (Algebra.lmul F E c) ∘ₗ sigmaLin (v := v) �
 
 omit [NumberField L] in
 @[scoped simp] theorem T_apply (c x : E) : T (v := v) σ c x = c * AutomorphicForm.sigmaTensor K L F σ x := by
-  simp [T, Algebra.coe_lmul_eq_mul]
+  simp [T]
 
 omit [NumberField L] in
 theorem T_pow_apply (c : E) (i : ℕ) (x : E) :

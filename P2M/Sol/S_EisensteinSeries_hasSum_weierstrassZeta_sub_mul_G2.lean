@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_EisensteinSeries_WeierstrassZeta
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EisensteinSeries_WeierstrassZeta
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinSeries_hasSum_weierstrassZeta_sub_mul_G2
 
 set_option autoImplicit false
@@ -123,7 +129,7 @@ namespace WZA
 local notation "ℂ_ℤ" => Complex.integerComplement
 
 lemma cot_neg (x : ℂ) : Complex.cot (-x) = -Complex.cot x := by
-  simp [Complex.cot_eq_cos_div_sin, Complex.sin_neg, Complex.cos_neg, div_neg]
+  simp [Complex.cot_eq_cos_div_sin, Complex.sin_neg, div_neg]
 
 lemma intComp_add_ne_zero {w : ℂ} (hw : w ∈ ℂ_ℤ) (n : ℤ) : w + n ≠ 0 := by
   intro h
@@ -164,7 +170,7 @@ lemma hasSum_inv_linear_sub (w w' : ℂ) (hw : w ∈ ℂ_ℤ) (hw' : w' ∈ ℂ_
   have hcw' := summable_cotTerm hw'
   have key : ∀ n : ℕ, g ((n + 1 : ℕ) : ℤ) + g (-(n + 1 : ℤ)) = cotTerm w n - cotTerm w' n := by
     intro n
-    simp only [hg, cotTerm]
+    simp only [hg]
     push_cast
     ring
   rw [add_assoc, ← hnat1.tsum_add hneg, tsum_congr key, hcw.tsum_sub hcw', ← cot_series_rep' hw,
@@ -192,8 +198,7 @@ lemma intComp_mul_of_ne_zero (τ : ℍ) {m : ℤ} (hm : m ≠ 0) : (m : ℂ) * �
   rw [Complex.mem_integerComplement_iff]
   rintro ⟨k, hk⟩
   have := congr_arg Complex.im hk
-  simp only [Complex.intCast_im, Complex.mul_im, Complex.intCast_re, UpperHalfPlane.coe_im,
-    UpperHalfPlane.coe_re, zero_mul, add_zero] at this
+  simp only [Complex.intCast_im, Complex.mul_im, Complex.intCast_re, UpperHalfPlane.coe_re, zero_mul, add_zero] at this
   have h2 : (m : ℝ) * τ.im ≠ 0 := mul_ne_zero (by exact_mod_cast hm) τ.im_ne_zero
   exact h2 this.symm
 
@@ -205,9 +210,9 @@ lemma summable_E2row_summand (m : ℤ) : Summable fun n : ℤ => 1 / ((m : ℂ) 
   simpa [one_div] using linear_right_summable (τ : ℂ) m (k := 2) le_rfl
 
 lemma E2row_eq_e2Summand (m : ℤ) : E2row τ m = e2Summand m τ := by
-  simp only [E2row, e2Summand, eisSummand, one_div]
+  simp only [e2Summand, eisSummand, one_div]
   refine tsum_congr fun n => ?_
-  simp [zpow_ofNat]
+  simp
 
 lemma row_of_ne_zero {z : ℂ} (hz : ¬ IsLatticePt τ z) {m : ℤ} (hm : m ≠ 0) :
     row τ z m = (π * Complex.cot (π * ((m : ℂ) * τ)) + π * Complex.cot (π * (z - (m : ℂ) * τ))) +
@@ -254,9 +259,9 @@ lemma tsum_azero {z : ℂ} (hzC : z ∈ ℂ_ℤ) (has : Summable (azero z)) :
       simpa [sub_eq_add_neg] using integerComplement_add_ne_zero hzC (-(n + 1) : ℤ)
     have h5 : z + ((n : ℂ) + 1) ≠ 0 := by
       simpa using integerComplement_add_ne_zero hzC ((n : ℤ) + 1)
-    simp only [azero, if_neg h1, if_neg h2, cotTerm]
+    simp only [azero, if_neg h1, if_neg h2]
     push_cast
-    simp only [sub_neg_eq_add, one_div_neg_eq_neg_one_div, div_neg, one_div]
+    simp only [sub_neg_eq_add, div_neg, one_div]
     ring
   rw [add_assoc, ← hnat1.tsum_add hneg, tsum_congr key, ← cot_series_rep' hzC]
   simp [azero]
@@ -273,7 +278,7 @@ lemma row_zero {z : ℂ} (hz : ¬ IsLatticePt τ z) :
       rw [zterm, if_pos h00]
       simp [azero]
     · have hv : (![0, n] : Fin 2 → ℤ) ≠ 0 := by
-        intro h; exact hn (by simpa using congr_fun h 1)
+        intro h; exact hn (congr_fun h 1)
       rw [zterm, if_neg hv, azero, if_neg hn]
       simp only [om, Matrix.cons_val_zero, Matrix.cons_val_one, Int.cast_zero, zero_mul,
         zero_add]
@@ -290,7 +295,7 @@ lemma row_zero {z : ℂ} (hz : ¬ IsLatticePt τ z) :
 lemma norm_cexp_two_pi_I (w : ℂ) : ‖cexp (2 * π * I * w)‖ = Real.exp (-2 * π * w.im) := by
   rw [Complex.norm_exp]
   congr 1
-  simp [Complex.mul_re, Complex.mul_im, mul_comm]
+  simp [Complex.mul_re, Complex.mul_im]
 
 lemma pi_cot_add_eq (w : ℂ) (hq : cexp (2 * π * I * w) ≠ 1) :
     π * Complex.cot (π * w) + π * I =
@@ -373,7 +378,7 @@ lemma summable_crow_nat (z : ℂ) : Summable fun n : ℕ => crow τ z n := by
     rw [Complex.sub_im, im_int_mul]; push_cast
     have h1 : z.im / τ.im + 1 ≤ n := le_trans hN₀ hnN
     have h2 := (div_le_iff₀ hτ).mp (by linarith : z.im / τ.im ≤ n - 1)
-    nlinarith
+    linarith
   have hb1 := norm_pi_cot_add_le hτ hIm1
   have hb2 := norm_pi_cot_sub_le hτ hIm2
   have hsplit : π * Complex.cot (π * (((n : ℤ) : ℂ) * τ)) + π * Complex.cot (π * (z - ((n : ℤ) : ℂ) * τ)) =
@@ -416,7 +421,7 @@ lemma summable_crow_neg (z : ℂ) : Summable fun n : ℕ => crow τ z (-n) := by
     rw [Complex.add_im, im_int_mul]; push_cast
     have h1 : -z.im / τ.im + 1 ≤ n := le_trans hN₀ hnN
     have h2 := (div_le_iff₀ hτ).mp (by linarith : -z.im / τ.im ≤ n - 1)
-    nlinarith
+    linarith
   have hb1 := norm_pi_cot_add_le hτ hIm1
   have hb2 := norm_pi_cot_add_le hτ hIm2
   have hsplit : π * Complex.cot (π * (((-(n : ℤ) : ℤ) : ℂ) * τ)) +
@@ -445,14 +450,14 @@ lemma not_isLatticePt_half : ¬ IsLatticePt τ (1 / 2 : ℂ) := by
   rintro ⟨v, hv⟩
   have him := congr_arg Complex.im hv
   simp only [om, Complex.add_im, Complex.mul_im, Complex.intCast_re, Complex.intCast_im,
-    UpperHalfPlane.coe_im, UpperHalfPlane.coe_re, zero_mul, add_zero] at him
+    UpperHalfPlane.coe_im, UpperHalfPlane.coe_re, add_zero] at him
   norm_num at him
   have hv0 : v 0 = 0 := by
     rcases him with h | h
     · exact_mod_cast h
     · exact absurd h τ.im_ne_zero
   have hre := congr_arg Complex.re hv
-  simp only [om, hv0, Int.cast_zero, zero_mul, zero_add] at hre
+  simp only [om, hv0, zero_mul, zero_add] at hre
   norm_num at hre
   have h2 : (2 : ℝ) * (v 1 : ℤ) = 1 := by rw [← hre]; norm_num
   have h3 : (2 * v 1 : ℤ) = 1 := by exact_mod_cast h2

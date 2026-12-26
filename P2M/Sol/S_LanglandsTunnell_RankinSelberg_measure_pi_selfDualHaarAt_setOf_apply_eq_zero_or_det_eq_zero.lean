@@ -1,10 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Theorems.Thm_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_measure_pi_selfDualHaarAt_setOf_apply_eq_zero_or_det_eq_zero
 
 set_option autoImplicit false
@@ -66,7 +68,7 @@ def P : MvPolynomial (Fin 2 × Fin 2) F :=
 
 theorem eval_P (y : Fin 2 × Fin 2 → F) :
     MvPolynomial.eval y (P p) = y (0, 0) * (y (0, 0) * y (1, 1) - y (0, 1) * y (1, 0)) := by
-  simp [P, map_mul, map_sub, MvPolynomial.eval_X]
+  simp [P, map_mul, MvPolynomial.eval_X]
 
 theorem P_ne_zero : P p ≠ 0 := by
   intro h
@@ -110,7 +112,7 @@ theorem main :
   have hpre : e ⁻¹' {y : Fin 2 × Fin 2 → F | MvPolynomial.eval y (P p) = 0} =
       {X : Matrix (Fin 2) (Fin 2) F | X 0 0 = 0 ∨ X.det = 0} := by
     ext X
-    simp only [Set.mem_preimage, Set.mem_setOf_eq, eval_P, Matrix.det_fin_two, mul_eq_zero]
+    simp only [Set.mem_setOf_eq, eval_P, Matrix.det_fin_two, mul_eq_zero]
     rfl
   rw [hpre] at hnull
   exact hnull

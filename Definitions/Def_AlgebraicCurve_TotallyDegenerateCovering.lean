@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_CerednikDrinfeld_Ribbon
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_CerednikDrinfeld_Ribbon
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

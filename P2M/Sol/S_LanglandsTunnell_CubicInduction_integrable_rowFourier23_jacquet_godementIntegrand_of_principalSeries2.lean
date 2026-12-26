@@ -1,14 +1,18 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
-import Theorems.Thm_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_norm_jacquetIntegral_principalSeries2_diagUnits2_mul_le_and_eq_zero_of_chamber
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
+public import Theorems.Thm_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_norm_jacquetIntegral_principalSeries2_diagUnits2_mul_le_and_eq_zero_of_chamber
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integrable_rowFourier23_jacquet_godementIntegrand_of_principalSeries2
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
@@ -198,10 +202,10 @@ theorem exists_iwasawa (g : G₂) :
     refine ⟨g01 / g11, Units.mk0 α hα0, Units.mk0 g11 h11ne, kLow p (g10 / g11),
       kLow_mem p _ (by rw [norm_div]; exact div_le_one_of_le₀ hle (norm_nonneg _)), ?_, ?_, ?_⟩
     · refine Units.ext ?_
-      simp only [Units.val_mul, upperUnipotent2_coe, coe_diagUnits2, Units.val_mk0]
+      simp only [Units.val_mul, coe_diagUnits2, Units.val_mk0]
       show (g : M2) = _
       ext i j : 1
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, kLow, ← h00, ← h01, ← h10, ← h11, hα] <;>
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, kLow, ← h00, ← h10, ← h11, hα] <;>
         field_simp <;> ring
     · rw [Units.val_mk0, max_eq_right hle]
     · rw [Units.val_mk0, Units.val_mk0, hdet, hα, norm_div, div_mul_cancel₀ _ (norm_ne_zero_iff.mpr h11ne)]
@@ -212,10 +216,10 @@ theorem exists_iwasawa (g : G₂) :
     refine ⟨g00 / g10, Units.mk0 α hα0, Units.mk0 g10 h10ne, kFlip p (g11 / g10),
       kFlip_mem p _ (by rw [norm_div]; exact div_le_one_of_le₀ hle.le (norm_nonneg _)), ?_, ?_, ?_⟩
     · refine Units.ext ?_
-      simp only [Units.val_mul, upperUnipotent2_coe, coe_diagUnits2, Units.val_mk0]
+      simp only [Units.val_mul, coe_diagUnits2, Units.val_mk0]
       show (g : M2) = _
       ext i j : 1
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, kFlip, ← h00, ← h01, ← h10, ← h11, hα] <;>
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, kFlip, ← h00, ← h01, ← h10, hα] <;>
         field_simp <;> ring
     · rw [Units.val_mk0, max_eq_left hle.le]
     · rw [Units.val_mk0, Units.val_mk0, hdet, hα, norm_div, norm_neg, div_mul_cancel₀ _ (norm_ne_zero_iff.mpr h10ne)]
@@ -271,9 +275,9 @@ theorem antidiagonal2_mul_upperUnipotent2_neg (x : F) (g : G₂) :
   have key : antidiagonal2 p * upperUnipotent2 p (-x)
       = diagonal2 p ![1, -1] * (antidiagonal2 p * upperUnipotent2 p x) * diagUnits2 (-1) 1 := by
     refine Units.ext ?_
-    simp only [Units.val_mul, upperUnipotent2_coe, coe_diagUnits2, antidiagonal2_coe, diagonal2_coe]
+    simp only [Units.val_mul, coe_diagUnits2, antidiagonal2_coe, diagonal2_coe]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
   rw [key]
   simp only [mul_assoc]
 
@@ -294,9 +298,9 @@ theorem diagUnits2_neg_one_mem_K0 : (diagUnits2 (-1) 1 : G₂) ∈ AdelicDock.lo
 theorem diagUnits2_neg_one_mul_diagUnits2 (a₁ a₂ : Fˣ) :
     (diagUnits2 (-1) 1 : G₂) * diagUnits2 a₁ a₂ = diagUnits2 a₁ a₂ * diagUnits2 (-1) 1 := by
   refine Units.ext ?_
-  simp only [Units.val_mul, coe_diagUnits2]
+  simp only [Units.val_mul]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem jac_inv_eq (μ : Fin 2 → (Fˣ →* ℂˣ)) (φ : G₂ → ℂ) (hφ : φ ∈ principalSeries2 p μ) (g : G₂) :
     jac p (psiLocal ℚ p)⁻¹ φ g

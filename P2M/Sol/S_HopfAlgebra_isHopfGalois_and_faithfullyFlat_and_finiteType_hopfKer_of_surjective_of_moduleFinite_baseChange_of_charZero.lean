@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_Algebra_QuasiFinite_of_flat_of_finiteType_of_moduleFinite_baseChange_fractionRing
-import Theorems.Thm_Algebra_exists_etale_isIdempotentElem_finite_away_forall_liesOver_notMem
-import Theorems.Thm_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
-import Theorems.Thm_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
-import Theorems.Thm_HopfAlgebra_isHopfGalois_and_faithfullyFlat_and_finiteType_hopfKer_of_finitePartIdempotent
-import Theorems.Thm_HopfAlgebra_faithfullyFlat_hopfKer_of_forall_isLocalRing_faithfullyFlat_baseChange
-import Theorems.Thm_HopfAlgebra_isHopfGalois_of_forall_isLocalRing_isHopfGalois_baseChange_of_flat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_Algebra_QuasiFinite_of_flat_of_finiteType_of_moduleFinite_baseChange_fractionRing
+public import Theorems.Thm_Algebra_exists_etale_isIdempotentElem_finite_away_forall_liesOver_notMem
+public import Theorems.Thm_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+public import Theorems.Thm_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_and_faithfullyFlat_and_finiteType_hopfKer_of_finitePartIdempotent
+public import Theorems.Thm_HopfAlgebra_faithfullyFlat_hopfKer_of_forall_isLocalRing_faithfullyFlat_baseChange
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_of_forall_isLocalRing_isHopfGalois_baseChange_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_isHopfGalois_and_faithfullyFlat_and_finiteType_hopfKer_of_surjective_of_moduleFinite_baseChange_of_charZero
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul
@@ -174,8 +179,7 @@ theorem faithfullyFlat_hopfKer_of_forall_maximal
         Module.FaithfullyFlat
           ↥(hopfKer (Bialgebra.TensorProduct.map (BialgHom.id R₁ R₁) qc : R₁ ⊗[R] H →ₐc[R₁] R₁ ⊗[R] H'))
           (R₁ ⊗[R] H)) :
-    Module.FaithfullyFlat ↥(hopfKer qc) H := by
-  exact HopfAlgebra.faithfullyFlat_hopfKer_of_forall_isLocalRing_faithfullyFlat_baseChange R H H' qc hloc
+    Module.FaithfullyFlat ↥(hopfKer qc) H := HopfAlgebra.faithfullyFlat_hopfKer_of_forall_isLocalRing_faithfullyFlat_baseChange R H H' qc hloc
 
 include hqc in
 
@@ -184,8 +188,7 @@ theorem isHopfGalois_of_forall_maximal
       ∃ (R₁ : Type) (_ : CommRing R₁) (_ : Algebra R R₁) (_ : Module.Flat R R₁) (_ : IsLocalRing R₁),
         (IsLocalRing.maximalIdeal R₁).LiesOver p ∧
         IsHopfGalois (Bialgebra.TensorProduct.map (BialgHom.id R₁ R₁) qc : R₁ ⊗[R] H →ₐc[R₁] R₁ ⊗[R] H')) :
-    IsHopfGalois qc := by
-  exact HopfAlgebra.isHopfGalois_of_forall_isLocalRing_isHopfGalois_baseChange_of_flat R H H' qc hqc hloc
+    IsHopfGalois qc := HopfAlgebra.isHopfGalois_of_forall_isLocalRing_isHopfGalois_baseChange_of_flat R H H' qc hqc hloc
 
 set_option maxHeartbeats 1600000 in
 include K hqc in
@@ -290,7 +293,7 @@ theorem exists_local_conclusions (p : Ideal R) (hp : p.IsMaximal) :
       have h1 : Q'.comap (algebraMap R' (R' ⊗[R] H)) =
           (Q.comap (algebraMap R₁ H₁)).comap (algebraMap R' R₁) := by
         ext r'
-        simp only [Ideal.mem_comap, Q']
+        simp only [Ideal.mem_comap]
         change φ (algebraMap R' (R' ⊗[R] H) r') ∈ Q ↔ _
         rw [hφalg]
       rw [h1, hQR]

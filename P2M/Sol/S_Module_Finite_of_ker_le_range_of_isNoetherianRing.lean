@@ -1,5 +1,11 @@
-import Mathlib.RingTheory.Noetherian.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.Noetherian.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Finite_of_ker_le_range_of_isNoetherianRing
 
 theorem solution {R : Type*} [CommRing R] [IsNoetherianRing R] {M N₁ N₂ : Type*} [AddCommGroup M] [Module R M]

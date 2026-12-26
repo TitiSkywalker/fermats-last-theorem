@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.Norm.Defs
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
-import P2M.Sol.S_NumberField_InfiniteAdeleRing_exists_isHaarMeasure_lintegral_eq_setLIntegral_inv_abs_norm_mixedSpace
+module
+public import Mathlib.RingTheory.Norm.Defs
+public import Definitions.Def_NumberField_AdelicHaar
+public import P2M.Util
+public import P2M.Sol.S_NumberField_InfiniteAdeleRing_exists_isHaarMeasure_lintegral_eq_setLIntegral_inv_abs_norm_mixedSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

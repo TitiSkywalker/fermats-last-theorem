@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_HopfOrder_exists_greatest_of_sup_closed_of_le_noetherian
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_HopfOrder_exists_greatest_of_sup_closed_of_le_noetherian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u w
 theorem HopfOrder.exists_greatest_of_sup_closed_of_le_noetherian

@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_NeronModelInfra_exists_glue_translate_baseChange_isOpenImmersion_forall_range_subset_of_forall_dense_preimage_fibre
-import Theorems.Thm_AlgebraicGeometry_Smooth_exists_finite_etale_dvr_specMap_comp_eq_apply_closedPoint_mem_of_henselianLocalRing
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_NeronModelInfra_exists_glue_translate_baseChange_isOpenImmersion_forall_range_subset_of_forall_dense_preimage_fibre
+public import Theorems.Thm_AlgebraicGeometry_Smooth_exists_finite_etale_dvr_specMap_comp_eq_apply_closedPoint_mem_of_henselianLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_finite_etale_isOpenImmersion_forall_exists_translation_of_forall_dense_preimage_fibre_of_henselianLocalRing
 
 set_option autoImplicit false
@@ -281,7 +285,7 @@ theorem le_D_of_hom (hS : Strict y U m) (V : E.X.Opens) (hUV : E.UX ≤ V) (g : 
   let g' : E.X.PartialMap E.Y' := ⟨V, (E.dense_UX hS).mono hUV, g⟩
   have heq : g'.toRationalMap = (E.pm hS).toRationalMap := by
     rw [Scheme.PartialMap.toRationalMap_eq_iff]
-    exact ⟨E.UX, E.dense_UX hS, hUV, le_rfl, by simp [Scheme.PartialMap.restrict_hom, g', pm, hg]⟩
+    exact ⟨E.UX, E.dense_UX hS, hUV, le_rfl, by simp [g', pm, hg]⟩
   have := g'.le_domain_toRationalMap
   rw [heq] at this
   exact this
@@ -498,7 +502,7 @@ theorem exists_next (hS : Strict y U m)
     apply hVD
     show π.base (E₂.ρ.base ω) ∈ (E.D hS : Set ↥E.X)
     rw [← Scheme.Hom.comp_apply, ← hρ]
-    simpa [Level.Z] using hω'
+    simpa using hω'
   refine ⟨E₂, ⟨a'', ha''⟩, hmono, ?_⟩
 
   intro b hb heq

@@ -1,8 +1,13 @@
-import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
-import Definitions.Def_ModularCurve_ModularUnit
-import Theorems.Thm_ModularCurve_natCard_componentGroup_eq_kirchhoffCount
-import Theorems.Thm_ModularCurve_kirchhoffCount_eq_eisensteinNumerator_of_massFormula
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Theorems.Thm_ModularCurve_natCard_componentGroup_eq_kirchhoffCount
+public import Theorems.Thm_ModularCurve_kirchhoffCount_eq_eisensteinNumerator_of_massFormula
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_natCard_componentGroup_eq_eisensteinNumerator
 
 open ModularCurve Finset

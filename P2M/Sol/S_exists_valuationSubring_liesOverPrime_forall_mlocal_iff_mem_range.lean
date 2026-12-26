@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_exists_valuationSubring_liesOverPrime_forall_mlocal_iff_mem_range
 
 set_option autoImplicit false
@@ -178,8 +184,7 @@ noncomputable def valuationSubringOf (h𝔫 : 𝔫.IsPrime) (p : ℕ) [Fact p.Pr
 theorem liesOverPrime_valuationSubringOf (h𝔫 : 𝔫.IsPrime) (p : ℕ) [Fact p.Prime] (hp : (p : Ob) ∈ 𝔫) :
     (valuationSubringOf h𝔫 p hp).LiesOverPrime p := by
   have h1 : (1 : Ob) ∉ 𝔫 := fun h => h𝔫.ne_top ((Ideal.eq_top_iff_one _).mpr h)
-  have hpA : (p : Kb) ∈ valuationSubringOf h𝔫 p hp := by
-    simpa using isNLocal_of_mem (𝔫 := 𝔫) h1 (p : Ob)
+  have hpA : (p : Kb) ∈ valuationSubringOf h𝔫 p hp := isNLocal_of_mem (𝔫 := 𝔫) h1 (p : Ob)
   have hp0 : (p : Kb) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
 
   have hpinv : (p : Kb)⁻¹ ∉ valuationSubringOf h𝔫 p hp := by
@@ -200,7 +205,7 @@ theorem liesOverPrime_valuationSubringOf (h𝔫 : 𝔫.IsPrime) (p : ℕ) [Fact 
   have hmul : ((↑u⁻¹ : ↥(valuationSubringOf h𝔫 p hp)) : Kb) * (p : Kb) = 1 := by
     have h := congrArg (fun v : ↥(valuationSubringOf h𝔫 p hp) => (v : Kb)) u.inv_mul
     simp only [hu] at h
-    simpa using h
+    exact h
   have hinv : ((↑u⁻¹ : ↥(valuationSubringOf h𝔫 p hp)) : Kb) = (p : Kb)⁻¹ := eq_inv_of_mul_eq_one_left hmul
   rw [← hinv]
   exact (↑u⁻¹ : ↥(valuationSubringOf h𝔫 p hp)).2

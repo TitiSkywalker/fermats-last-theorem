@@ -1,7 +1,13 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-import P2M.Util
-import P2M.Sol.S_FLT_ModelTransfer_card_eq_of_variableChange_smul_eq
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+public import P2M.Util
+public import P2M.Sol.S_FLT_ModelTransfer_card_eq_of_variableChange_smul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] WeierstrassCurve.Affine.vcY_vcYInv WeierstrassCurve.Affine.vcXInv_vcX WeierstrassCurve.Affine.Point.vcFun_zero WeierstrassCurve.Affine.vcX_vcXInv WeierstrassCurve.Affine.vcYInv_vcY WeierstrassCurve.Affine.Point.vcInvFun_zero
 
 open WeierstrassCurve

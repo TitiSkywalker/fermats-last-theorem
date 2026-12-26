@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_map
 
 set_option autoImplicit false
@@ -19,8 +25,7 @@ theorem solution
         PowerSeries.coeff_zero_eq_constantCoeff_apply, W.constantCoeff_formalW, map_zero]
     · have h := congrArg (PowerSeries.map f) W.formalW_eq
       simp only [map_add, map_mul, map_pow, PowerSeries.map_C, PowerSeries.map_X] at h
-      simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄,
-        WeierstrassCurve.map_a₆]
+      simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄]
       exact h
   refine ⟨hW, ?_⟩
 

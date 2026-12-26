@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_algHom_matrix_injective_apply_mem_span_and_trace_of_mul_self_eq_neg_three
 
 set_option autoImplicit false
@@ -36,7 +42,7 @@ noncomputable def theta (ξ : ℍ[ℚ,a,b]) : ℍ[ℚ,a,b] := (2 : ℚ)⁻¹ •
 theorem theta_spec (ξ : ℍ[ℚ,a,b]) (hξ : ξ * ξ = algebraMap ℚ ℍ[ℚ, a, b] (-3)) :
     theta ξ * theta ξ + theta ξ + 1 = 0 := by
   have h4 : (4 : ℚ) • (theta ξ * theta ξ + theta ξ + 1) = 0 := by
-    simp only [theta, smul_add, mul_sub, sub_mul, smul_sub, mul_smul_comm, smul_mul_assoc, smul_smul, hξ, one_mul,
+    simp only [theta, mul_sub, sub_mul, smul_sub, mul_smul_comm, smul_mul_assoc, smul_smul, hξ, one_mul,
       mul_one]
     rw [Algebra.algebraMap_eq_smul_one]
     module
@@ -119,7 +125,7 @@ theorem span_pair_mul_mem {K : Type} [Field K] (ω : K) (hω : ω ^ 2 + ω + 1 =
   obtain ⟨r, s, rfl⟩ := hy
   have hω' : ω * ω = -ω - 1 := by rw [← pow_two]; linear_combination hω
   refine ⟨p * r - q * s, p * s + q * r - q * s, ?_⟩
-  simp only [zsmul_eq_mul, smul_eq_mul]
+  simp only [zsmul_eq_mul]
   push_cast
   linear_combination (-(q : K) * s) * hω'
 
@@ -208,7 +214,7 @@ theorem exists_matrix_forall_mem_iff_forall_mulVec_mem
       x = ∑ i, ((bM.repr ⟨x, hx⟩ i : 𝓞 F) : F) • v i := by
     intro x hx
     have h := congrArg (fun y : M' => (y : Fin 2 → F)) (bM.sum_repr ⟨x, hx⟩)
-    simp only [Submodule.coe_sum, Submodule.coe_smul, coe_smul] at h
+    simp only [Submodule.coe_sum, coe_smul] at h
     exact h.symm
 
   have hMle : (M : Set (Fin 2 → F)) ⊆ Submodule.span F (Set.range v) := by
@@ -367,7 +373,7 @@ theorem exists_conj {a b : ℚ} (ρ : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) 
   have mul_right : ∀ (l : ℍ[ℚ, a, b]) (k : Fin 2) (o o' : K₃),
       (fun i => gen l k o i * o') = gen l k (o * o') := fun l k o o' => by
     funext i
-    simp only [gen, Matrix.mulVec, dotProduct, Finset.sum_mul, Pi.single_apply, mul_ite, mul_zero, ite_mul,
+    simp only [gen, Matrix.mulVec, dotProduct, Finset.sum_mul, Pi.single_apply, mul_zero, ite_mul,
       zero_mul, mul_assoc]
   have hM : ∀ m ∈ M, ∀ o ∈ O, (fun i => m i * o) ∈ M := by
     intro m hm o ho
@@ -490,7 +496,7 @@ theorem sq_eq_trace_smul_sub_det_smul {F : Type} [CommRing F] (X : Matrix (Fin 2
   ext i j
   rw [Matrix.trace_fin_two, Matrix.det_fin_two]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.one_apply] <;> ring
+    simp [Matrix.mul_apply, Matrix.sub_apply, Matrix.one_apply] <;> ring
 
 theorem eq_algebraMap_re_of_forall_comm {a b : ℚ} (hdiv : ∀ x : ℍ[ℚ, a, b], x ≠ 0 → IsUnit x)
     (m : ℍ[ℚ, a, b]) (hcomm : ∀ y : ℍ[ℚ, a, b], m * y = y * m) : m = algebraMap ℚ ℍ[ℚ, a, b] m.re := by
@@ -593,11 +599,11 @@ theorem solution
     apply hj'inj
     ext i l
     have := congrFun (congrFun hxy i) l
-    simp only [AlgHom.comp_apply, AlgHom.mapMatrix_apply, Matrix.map_apply] at this
+    simp only [AlgHom.comp_apply, Matrix.map_apply] at this
     exact hφinj this
   · intro m hm i l
     rw [hO]
-    simp only [AlgHom.comp_apply, AlgHom.mapMatrix_apply, Matrix.map_apply]
+    simp only [AlgHom.comp_apply, Matrix.map_apply]
     exact hφ _ (hj'int m hm i l)
   · intro m t hmt
     simp only [AlgHom.comp_apply, AlgHom.mapMatrix_apply, Matrix.map_apply]

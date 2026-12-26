@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_groupCohomology_natCard_H1_eq_natCard_H2_of_finite
-import Theorems.Thm_groupCohomology_finite_H1_of_shortExact
-import Theorems.Thm_groupCohomology_finite_H2_of_shortExact
-import Theorems.Thm_groupCohomology_natCard_H2_mul_of_shortExact
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_groupCohomology_natCard_H1_eq_natCard_H2_of_finite
+public import Theorems.Thm_groupCohomology_finite_H1_of_shortExact
+public import Theorems.Thm_groupCohomology_finite_H2_of_shortExact
+public import Theorems.Thm_groupCohomology_natCard_H2_mul_of_shortExact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_natCard_H1_eq_natCard_H2_of_shortExact_of_subsingleton_of_finite
 
 set_option autoImplicit false

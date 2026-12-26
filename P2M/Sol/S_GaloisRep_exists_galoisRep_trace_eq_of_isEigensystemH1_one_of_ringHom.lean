@@ -1,21 +1,26 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Theorems.Thm_CohCarrier_heckeT_top_apply_eq_heckeOperatorHom
-import Theorems.Thm_CohCarrier_exists_dirichletCharacter_pair_of_not_mem_parabolicHoms_of_heckeT_eq_smul
-import Theorems.Thm_CohCarrier_exists_ringHom_heckeAlgebra_apply_smul_eq_heckeT_of_mem_parabolicHoms
-import Theorems.Thm_CohCarrier_exists_complex_heckeT_eigen_reduction_eq_of_mem_span_int
-import Theorems.Thm_CohCarrier_mem_span_int_of_forall_isOfFinOrder_apply_eq_zero
-import Theorems.Thm_CohCarrier_heckeT_top_apply_eq_smul_of_isOfFinOrder
-import Theorems.Thm_GaloisRep_exists_galoisRep_trace_eq_of_ringHom_heckeAlgebra_two
-import Theorems.Thm_GaloisRep_exists_galoisRep_trace_eq_add_mul_of_unitsHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Theorems.Thm_CohCarrier_heckeT_top_apply_eq_heckeOperatorHom
+public import Theorems.Thm_CohCarrier_exists_dirichletCharacter_pair_of_not_mem_parabolicHoms_of_heckeT_eq_smul
+public import Theorems.Thm_CohCarrier_exists_ringHom_heckeAlgebra_apply_smul_eq_heckeT_of_mem_parabolicHoms
+public import Theorems.Thm_CohCarrier_exists_complex_heckeT_eigen_reduction_eq_of_mem_span_int
+public import Theorems.Thm_CohCarrier_mem_span_int_of_forall_isOfFinOrder_apply_eq_zero
+public import Theorems.Thm_CohCarrier_heckeT_top_apply_eq_smul_of_isOfFinOrder
+public import Theorems.Thm_GaloisRep_exists_galoisRep_trace_eq_of_ringHom_heckeAlgebra_two
+public import Theorems.Thm_GaloisRep_exists_galoisRep_trace_eq_add_mul_of_unitsHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_galoisRep_trace_eq_of_isEigensystemH1_one_of_ringHom
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-instance] ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField
@@ -56,7 +61,7 @@ theorem coeffCoboundaries_triv_eq_bot : coeffCoboundaries (triv N κ) = ⊥ := b
 theorem mem_coeffCocycles_triv_iff (z : Gamma0 N → κ) :
     z ∈ coeffCocycles (triv N κ) ↔ ∀ g h : Gamma0 N, z (g * h) = z g + z h := by
   rw [mem_coeffCocycles_iff]
-  simp [triv]
+  simp
 
 variable {N κ}
 
@@ -107,7 +112,7 @@ theorem H1equiv_apply_of_isCoeffHeckeOnH1 (ℓ : ℕ) [NeZero ℓ]
       heckeOperatorHom N ℓ κ (homOfCocycle z) (Additive.ofMul (Additive.toMul g)) := by
     rw [homOfCocycle_apply, hw]
     exact coeffHeckeFun_trivial N ℓ (homOfCocycle z) (Additive.toMul g)
-  simpa using key
+  exact key
 
 theorem exists_hom_of_isEigensystemH1_one (S₀ : Set ℕ) (lam : ℕ → κ)
     (h : IsEigensystemH1 N (1 : Representation κ (Gamma0 N) κ) (fun _ => LinearMap.id) S₀ lam) :
@@ -154,7 +159,7 @@ theorem heckeT_toCarrier (ℓ : ℕ) [NeZero ℓ] (f : Additive (Gamma0 N) →+ 
   refine AddMonoidHom.ext fun g => ?_
   have h := CohCarrier.heckeT_top_apply_eq_heckeOperatorHom N ℓ A (toCarrier f) f
     (fun γ => rfl) (Additive.toMul g)
-  simp [toCarrier_apply] at h
+  simp at h
   exact h
 
 end Carrier
@@ -171,7 +176,7 @@ theorem smul_cancel {M : ℕ} {H : Subgroup (ZMod M)ˣ} {K : Type*} [Field K] {F
   have : (a - b) * F m = 0 := by rw [sub_mul, hm, sub_self]
   rcases mul_eq_zero.mp this with h1 | h1
   · exact absurd (sub_eq_zero.mp h1) hab
-  · simpa using h1
+  · exact h1
 
 theorem isIntegral_of_pow_eq_one {z : ℂ} {m : ℕ} (hm : 0 < m) (hz : z ^ m = 1) : IsIntegral ℤ z :=
   IsIntegral.of_pow hm (by rw [hz]; exact isIntegral_one)
@@ -407,7 +412,7 @@ theorem solution
                   isIntegral_unitsHom_apply _ _⟩ := by
           apply Subtype.ext
           rw [hsum ℓ hℓ hℓS hℓN]
-          simp only [Subalgebra.coe_add, Subalgebra.coe_mul, MulChar.coe_toUnitHom, ZMod.coe_unitOfCoprime]
+          simp only [Subalgebra.coe_mul, MulChar.coe_toUnitHom, ZMod.coe_unitOfCoprime]
           norm_cast
         rw [key, map_add, map_mul, map_natCast]
       obtain ⟨ρ, hfin, htrdet, hin⟩ :=

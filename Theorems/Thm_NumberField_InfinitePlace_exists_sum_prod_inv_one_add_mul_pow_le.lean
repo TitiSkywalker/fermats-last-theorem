@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
-import P2M.Util
-import P2M.Sol.S_NumberField_InfinitePlace_exists_sum_prod_inv_one_add_mul_pow_le
+module
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+public import P2M.Util
+public import P2M.Sol.S_NumberField_InfinitePlace_exists_sum_prod_inv_one_add_mul_pow_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem NumberField.InfinitePlace.exists_sum_prod_inv_one_add_mul_pow_le
     (F : Type) [Field F] [NumberField F] {s : NumberField.RingOfIntegers F} (hs : s ≠ 0) (N : ℕ) :

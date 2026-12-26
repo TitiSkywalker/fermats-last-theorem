@@ -1,27 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_QAdicPlaceMod
-import Theorems.Thm_ModularCurve_XHDRLevel_exists_ringHom_laurentSeries_pair_and_retraction_pair_chartAlgFin_gammaH
-import Theorems.Thm_ModularCurve_XHDRLevel_exists_retraction_chart_comp_zero_eq
-import Theorems.Thm_ModularCurve_XHDRLevel_exists_valuationSubring_pair_gammaH
-import Theorems.Thm_ModularCurve_isIntegral_pullback_toBase_twoChartIntegralModel_qExpFunctionFieldC_of_charP
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_mem_minimalPrimes_span_iff_of_valuationSubring_pair
-import Theorems.Thm_ModularCurve_exists_ratAlgEquiv_atkinLehner_gammaH_qExpand_diamondAutHBar
-import Theorems.Thm_ModularCurve_XHDRLevel_exists_valuationSubring_gauss_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_XHDRLevel_comap_atkinLehner_valuationSubring_gauss_gammaH
-import Theorems.Thm_ModularCurve_qExpand_jq_div_pow_mem_chartAlgInf_and_coeff_zero_and_mem_nonunits_gauss
-import Theorems.Thm_ModularCurve_diamondAutHBar_apply_eq_self_of_coe_eq_coeffEmb_of_mem_gamma0
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Definitions.Def_ModularCurve_FrobeniusModL
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
-import Theorems.Thm_ModularCurve_finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index
-import Theorems.Thm_ModularCurve_XHDRLevel_valuationSubring_eq_gauss_or_eq_comap_atkinLehner_gammaH
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_QAdicPlaceMod
+public import Theorems.Thm_ModularCurve_XHDRLevel_exists_ringHom_laurentSeries_pair_and_retraction_pair_chartAlgFin_gammaH
+public import Theorems.Thm_ModularCurve_XHDRLevel_exists_retraction_chart_comp_zero_eq
+public import Theorems.Thm_ModularCurve_qExpand_jq_div_pow_mem_chartAlgInf_and_coeff_zero_and_mem_nonunits_gauss
+public import Theorems.Thm_ModularCurve_diamondAutHBar_apply_eq_self_of_coe_eq_coeffEmb_of_mem_gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRLevel_range_sectionFibre_epsInf_subset_compl_range_and_subset_range_of_comp_fibreMap_eq_id
 attribute [-instance] AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions
@@ -434,7 +423,7 @@ theorem sectionFibre_eq
     have : φ.toRingHom.comp (Algebra.TensorProduct.includeLeftRingHom (R := R p) (A := κ) (B := ↥(chartAlgInf p (ΓM M H) hj))) =
         RingHom.id κ := by
       ext a
-      simp [φ, Algebra.TensorProduct.includeLeftRingHom_apply, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
+      simp [φ, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
     rw [this, CommRingCat.ofHom_id, Spec.map_id]
 
 theorem mul_mem_nonunits {F : Type*} [Field F] (W : ValuationSubring F) {x y : F} (hx : x ∈ W)
@@ -471,7 +460,7 @@ theorem exists_specMap_eq_of_not_mem {R : Type} [CommRing R] (κ : Type) [Field 
     rintro _ ⟨_, ⟨n, rfl⟩, rfl⟩ hmem
     apply hs
     refine Q.2.mem_of_pow_mem n ?_
-    simpa only [Algebra.TensorProduct.includeRight_apply, map_pow, Algebra.TensorProduct.tmul_pow, one_pow, SetLike.mem_coe] using hmem
+    simpa only [Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.tmul_pow, one_pow, SetLike.mem_coe] using hmem
   obtain ⟨𝔐, h𝔐⟩ := hQ
   refine ⟨𝔐, ?_⟩
   rw [Spec.map_apply, CommRingCat.hom_ofHom]
@@ -636,7 +625,7 @@ theorem key (hpM2 : ¬ p ^ 2 ∣ M)
   let φ : κ ⊗[R p] B →ₐ[κ] κ := Algebra.TensorProduct.lift (Algebra.ofId κ κ) ((Algebra.ofId (R p) κ).comp rhoInf) (fun _ _ => Commute.all _ _)
   have hφ : ∀ (x : κ) (b : B), φ (x ⊗ₜ[R p] b) = x * (algebraMap (R p) κ) (rhoInf b) := fun x b => by
     show Algebra.TensorProduct.lift _ _ _ (x ⊗ₜ[R p] b) = _
-    rw [Algebra.TensorProduct.lift_tmul]; simp [Algebra.ofId_apply]
+    rw [Algebra.TensorProduct.lift_tmul]; simp
   have hsec := InfOffC1Main.sectionFibre_eq p M H hj εinf rhoInf εinf_chart κ
   let mInf : PrimeSpectrum (κ ⊗[R p] B) := PrimeSpectrum.comap φ.toRingHom (IsLocalRing.closedPoint κ)
   have hmInf : ∀ z : κ ⊗[R p] B, z ∈ (mInf : PrimeSpectrum (κ ⊗[R p] B)).asIdeal ↔ φ z = 0 := by
@@ -748,7 +737,7 @@ theorem key (hpM2 : ¬ p ^ 2 ∣ M)
     · exact h
     · exact absurd (𝔐.2.mem_of_pow_mem n h) hjQ
   have hb₁Q' : ((1 : κ) ⊗ₜ[R p] b₁) ∈ (Q' : PrimeSpectrum _).asIdeal := by
-    simp only [Q', PrimeSpectrum.comap_asIdeal, Ideal.mem_comap, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
+    simp only [Q', PrimeSpectrum.comap_asIdeal, Ideal.mem_comap, AlgHom.coe_toRingHom,
       Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
     exact hb₁𝔐
   have h0 := (hmInf _).mp (hQ'm hb₁Q')
@@ -947,7 +936,7 @@ scoped instance finiteIndex_gammaH : (CohCarrier.GammaH M H).FiniteIndex :=
 theorem T_mem_gammaH : ModularGroup.T ∈ CohCarrier.GammaH M H := by
   apply gamma1_le_gammaH
   rw [CongruenceSubgroup.Gamma1_mem]
-  simp [ModularGroup.T]
+  simp
 
 private theorem _root_.HDictS1.coeffMap_jqModC {K K' : Type*} [CommRing K] [CommRing K'] (f : K →+* K') :
     coeffMap f (jqModC K) = jqModC K' := by
@@ -1305,7 +1294,7 @@ theorem solution
     apply HahnSeries.ext
     funext k
     have hk := congrArg (fun s : LaurentSeries (AlgebraicClosure ℚ) => s.coeff k) key
-    simp only [coeffEmb_coeff] at hk
+    simp only at hk
     exact (algebraMap ℚ (AlgebraicClosure ℚ)).injective hk
 
   obtain ⟨ht, htc, -, -, hb₁W, hb₁c⟩ :=
@@ -1349,7 +1338,7 @@ theorem solution
       AlgebraicCurve.TwoChartIntegralModel.inclInf (R p) F jF b₁ *
         AlgebraicCurve.TwoChartIntegralModel.inclFin (R p) F jF (jChartFin p (ΓM M H) hj) ^ n := by
     apply Subtype.ext
-    simp only [AlgebraicCurve.TwoChartIntegralModel.coe_chartIncl, Subalgebra.coe_mul, Subalgebra.coe_pow]
+    simp only [AlgebraicCurve.TwoChartIntegralModel.coe_chartIncl, Subalgebra.coe_pow]
     show jF ^ n * (b₁ : F) = (b₁ : F) * ((jChartFin p (ΓM M H) hj : O) : F) ^ n
     rw [mul_comm, show ((jChartFin p (ΓM M H) hj : O) : F) = jF from AlgebraicCurve.TwoChartIntegralModel.coe_jChartFin _ _ _]
 

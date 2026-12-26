@@ -1,7 +1,13 @@
-import Mathlib.Data.Int.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic
-import P2M.Util
+module
+public import Mathlib.Data.Int.Basic
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_casimir_pos_or_discrete_or_zero_of_weightSet
 
 set_option autoImplicit false
@@ -100,12 +106,12 @@ private theorem main (lam : ℝ) (S : Set ℤ) (hS : S.Nonempty)
           exfalso
           rcases Int.natAbs_eq_iff.mp hd with h | h
           · have hp : 0 < 4 * lam + (m : ℝ) * ((m : ℝ) - 2) := by
-              rw [hE]; exact_mod_cast (by rw [h]; push_cast; nlinarith : (0 : ℤ) < m * (m - 2) - k₀ * (k₀ - 2))
+              rw [hE]; exact_mod_cast (by rw [h]; push_cast; linarith : (0 : ℤ) < m * (m - 2) - k₀ * (k₀ - 2))
             have hmem := clminus m hm hp
             have := hmin _ hmem
             rw [h] at this; push_cast at this; omega
           · have hp : 0 < 4 * lam + (m : ℝ) * ((m : ℝ) + 2) := by
-              rw [hE']; exact_mod_cast (by rw [h]; push_cast; nlinarith : (0 : ℤ) < m * (m + 2) - k₀ * (k₀ - 2))
+              rw [hE']; exact_mod_cast (by rw [h]; push_cast; linarith : (0 : ℤ) < m * (m + 2) - k₀ * (k₀ - 2))
             have hmem := clplus m hm hp
             have := hmin _ hmem
             rw [h] at this; push_cast at this; omega

@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_X1HeckeOperator
-import Definitions.Def_ModularCurve_X1Diamond
-import Definitions.Def_ModularCurve_JZeroTateModule
-import Mathlib.Algebra.MvPolynomial.CommRing
+module
+public import Definitions.Def_ModularCurve_X1HeckeOperator
+public import Definitions.Def_ModularCurve_X1Diamond
+public import Definitions.Def_ModularCurve_JZeroTateModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

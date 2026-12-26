@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCechLaurentChart
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import P2M.Util
-import P2M.Sol.S_TwoChartCech_Cover_LaurentChart_residue_r0
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechLaurentChart
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+public import P2M.Util
+public import P2M.Sol.S_TwoChartCech_Cover_LaurentChart_residue_r0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v
 

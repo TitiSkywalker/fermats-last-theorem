@@ -1,17 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PlaceWidth
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_ModularCurve_ModPFormFn
-import Definitions.Def_SwdAlgebra
-import Definitions.Def_ModularCurve_SSCarrier
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_ModularCurve_exists_coe_eq_qP_mul_thetaL_jqModC_zpow_and_stackOrd_eq_zero
-import Theorems.Thm_ModularCurve_evalAt_zpow_mul_eq_zero_iff_one_le_stackOrd
-import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidth_of_ord_pos
-import Theorems.Thm_ModularCurve_zero_mem_ssJSet_iff
-import Theorems.Thm_ModularCurve_ofNat1728_mem_ssJSet_iff
-import Theorems.Thm_ModularCurve_thetaL_jqNModC_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PlaceWidth
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Definitions.Def_ModularCurve_ModPFormFn
+public import Definitions.Def_SwdAlgebra
+public import Definitions.Def_ModularCurve_SSCarrier
+public import Theorems.Thm_ModularCurve_exists_coe_eq_qP_mul_thetaL_jqModC_zpow_and_stackOrd_eq_zero
+public import Theorems.Thm_ModularCurve_evalAt_zpow_mul_eq_zero_iff_one_le_stackOrd
+public import Theorems.Thm_ModularCurve_thetaL_jqNModC_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SSCarrier_lead_qP_mul_thetaL_zpow_ne_zero
 attribute [-instance] ModularCurve.instIsElliptic_tateLaurent ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instIsElliptic_tateBase WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single ModularCurve.tateLaurent_a₆ ModularCurve.tatePowerSeries_a₄ ModularCurve.tatePowerSeries_a₆ ModularCurve.tateLaurent_a₄ ModularCurve.tatePowerSeries_a₁ ModularCurve.tatePowerSeries_a₂ ModularCurve.tatePowerSeries_a₃ ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.coe_heckeBetaBarRingHom ModularCurve.coe_heckeBetaBar ModularCurve.coe_heckeAlphaBar ModularCurve.baseAut_arithmeticGalois ModularCurve.JZero.torsionGaloisRep_apply ModularCurve.coe_arithmeticRingAut_apply ModularCurve.toRingAut_arithmeticGalois ModularForm.val_heckeDiagMatrix
@@ -95,10 +96,10 @@ theorem main (p : ℕ) [hp : Fact p.Prime] (hp5 : 5 ≤ p) [CharP K p] (hN : (N 
     intro h0
     have h1 : SwdAlgebra.qP K = 0 := HahnSeries.ofPowerSeries_injective (by rw [h0, map_zero])
     have h2 := congrArg (PowerSeries.coeff 0) h1
-    simp [SwdAlgebra.qP, PowerSeries.coeff_map, PowerSeries.coeff_mk] at h2
+    simp [SwdAlgebra.qP, PowerSeries.coeff_mk] at h2
   have hb0 : b ≠ 0 := by
     intro h0; have e := congrArg Subtype.val h0; rw [hb] at e
-    exact mul_ne_zero hqP0 (zpow_ne_zero _ hT0) (by simpa using e)
+    exact mul_ne_zero hqP0 (zpow_ne_zero _ hT0) (e)
 
   have hudvd : (placeWidth N x.1 : ℤ) ∣ ((p : ℤ) + 1) / 2 := placeWidth_dvd p hp5 hpN x.1 hxss
   have hupos : 1 ≤ placeWidth N x.1 := by

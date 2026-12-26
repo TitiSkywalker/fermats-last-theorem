@@ -1,10 +1,15 @@
-import Mathlib
-import Theorems.Thm_UpperHalfPlane_denom_eq_of_smul_eq_self
-import Theorems.Thm_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
-import Theorems.Thm_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem
-import Theorems.Thm_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq_of_det_eq_one
-import Theorems.Thm_ModularCurve_exists_modularForm_peak_sub_le_of_discreteTopology
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_UpperHalfPlane_denom_eq_of_smul_eq_self
+public import Theorems.Thm_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
+public import Theorems.Thm_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem
+public import Theorems.Thm_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq_of_det_eq_one
+public import Theorems.Thm_ModularCurve_exists_modularForm_peak_sub_le_of_discreteTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_modularForm_separate_and_localParameter_of_discreteTopology
 
 set_option autoImplicit false
@@ -25,7 +30,7 @@ theorem denom_pow_of_fix {Γ : Subgroup (GL (Fin 2) ℝ)}
     (γ : ↥Γ) (hγ : (γ : GL (Fin 2) ℝ) • τ₀ = τ₀) (m : ℕ) :
     denom (((γ ^ m : ↥Γ)) : GL (Fin 2) ℝ) τ₀ = (denom (γ : GL (Fin 2) ℝ) τ₀) ^ m := by
   induction m with
-  | zero => simp [denom]
+  | zero => simp
   | succ m ih =>
     have h5 := (UpperHalfPlane.denom_eq_of_smul_eq_self ((γ ^ m : ↥Γ) : GL (Fin 2) ℝ) (hdet _ (γ ^ m).2) τ₀
       (smul_pow_of_fix τ₀ γ hγ m)).2.2.2.2 (γ : GL (Fin 2) ℝ) (hdet _ γ.2) hγ
@@ -40,9 +45,9 @@ theorem denom_pow_card_stabilizer {Γ : Subgroup (GL (Fin 2) ℝ)}
   have h1 : (⟨γ, hγ⟩ : ↥(MulAction.stabilizer ↥Γ τ₀)) ^ Nat.card ↥(MulAction.stabilizer ↥Γ τ₀) = 1 := pow_card_eq_one'
   have h2 : γ ^ Nat.card ↥(MulAction.stabilizer ↥Γ τ₀) = 1 := by
     have := congrArg (fun x : ↥(MulAction.stabilizer ↥Γ τ₀) => (x : ↥Γ)) h1
-    simpa using this
+    exact this
   rw [h2]
-  simp [denom]
+  simp
 
 theorem sub_conj_ne_zero (σ τ₀ : ℍ) : (σ : ℂ) - (starRingEnd ℂ) (τ₀ : ℂ) ≠ 0 := by
   intro h
@@ -199,9 +204,9 @@ theorem partA {Γ : Subgroup (GL (Fin 2) ℝ)}
     rw [hk, Int.even_coe_nat, hm]
     exact ((even_iff_two_dvd.2 heτ2).mul_right _).mul_right _
   have hdivτ : (eτ : ℤ) ∣ 2 * ((0 : ℕ) : ℤ) + k := by
-    rw [hk, hm]; push_cast; simp only [mul_zero, zero_add]; exact ⟨(eσ : ℤ) * (M : ℤ), by ring⟩
+    rw [hk, hm]; push_cast; simp only [zero_add]; exact ⟨(eσ : ℤ) * (M : ℤ), by ring⟩
   have hdivσ : (eσ : ℤ) ∣ 2 * ((0 : ℕ) : ℤ) + k := by
-    rw [hk, hm]; push_cast; simp only [mul_zero, zero_add]; exact ⟨(eτ : ℤ) * (M : ℤ), by ring⟩
+    rw [hk, hm]; push_cast; simp only [zero_add]; exact ⟨(eτ : ℤ) * (M : ℤ), by ring⟩
 
   obtain ⟨h, hhf, hhb⟩ := H₁ 0 k hk4
   obtain ⟨h₂, hh₂f, hh₂b⟩ := H₂ 0 k hk4
@@ -222,7 +227,7 @@ theorem partA {Γ : Subgroup (GL (Fin 2) ℝ)}
     rw [Subgroup.coe_inv, ← hγ, inv_smul_smul]
   have hemptyτ : {γ : ↥Γ | (γ : GL (Fin 2) ℝ) • τ = σ} = ∅ := by
     ext γ
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+    simp only [Set.mem_empty_iff_false, iff_false]
     exact hne γ γ.2
 
   have b₁ := hhb τ hτU₁
@@ -362,7 +367,7 @@ theorem norm_coeff_le_of_sphere_bound {R G : ℂ → ℂ} {z₀ : ℂ} {e : ℕ}
   have hfront : ∀ z ∈ frontier (Metric.ball z₀ ρ), ‖R₁ z‖ ≤ C / ρ ^ e := by
     intro z hz
     rw [frontier_ball z₀ hρ.ne'] at hz
-    have hzρ : ‖z - z₀‖ = ρ := by simpa [Metric.mem_sphere, dist_eq_norm] using hz
+    have hzρ : ‖z - z₀‖ = ρ := by simpa [Metric.mem_sphere] using hz
     have hne : z ≠ z₀ := by
       intro h; rw [h, sub_self, norm_zero] at hzρ; exact hρ.ne' hzρ.symm
     simp only [R₁, hne, if_false, norm_div, norm_pow, hzρ]
@@ -398,7 +403,7 @@ theorem partB {Γ : Subgroup (GL (Fin 2) ℝ)}
   have hy0 : 0 < y := τ.im_pos
   have hzw : z₀ - w₀ = (2 * y : ℝ) * Complex.I := by
     apply Complex.ext
-    · simp [hz₀, hw₀, Complex.sub_re, Complex.conj_re]
+    · simp [hz₀, hw₀, Complex.conj_re]
     · rw [hz₀, hw₀, Complex.sub_im, Complex.conj_im, UpperHalfPlane.coe_im]; simp [hy]; ring
   have hnzw : ‖z₀ - w₀‖ = 2 * y := by
     rw [hzw, norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by linarith)]
@@ -435,7 +440,7 @@ theorem partB {Γ : Subgroup (GL (Fin 2) ℝ)}
     linarith
   have hq₂1 : q₂ < 1 := by
     rw [hq₂, div_lt_one (by linarith)]
-    nlinarith
+    linarith
   set q : ℝ := max q₁ q₂ with hq
   have hq0 : 0 ≤ q := le_max_of_le_left hq₁0
   have hq1 : q < 1 := max_lt hq₁1 hq₂1
@@ -463,7 +468,7 @@ theorem partB {Γ : Subgroup (GL (Fin 2) ℝ)}
   have hkeven : Even k := by
     rw [hk, Int.even_coe_nat, hm]; exact (even_iff_two_dvd.2 he22).mul_right _
   have hdiv0 : (e2 : ℤ) ∣ 2 * ((0 : ℕ) : ℤ) + k := by
-    rw [hk, hm]; push_cast; simp only [mul_zero, zero_add]; exact ⟨(M : ℤ), by ring⟩
+    rw [hk, hm]; push_cast; simp only [zero_add]; exact ⟨(M : ℤ), by ring⟩
   have hdive : (e2 : ℤ) ∣ 2 * ((e : ℕ) : ℤ) + k := by
     rw [hk, hm]; refine ⟨(M : ℤ) + 1, ?_⟩; push_cast; rw [← hee]; push_cast; ring
   have small1 : A * ϑ ^ m < 1 / 2 := hN₁ m hN₁m
@@ -533,7 +538,7 @@ theorem partB {Γ : Subgroup (GL (Fin 2) ℝ)}
 
   have hsphere : ∀ z ∈ Metric.sphere z₀ ρ, ∃ σ : ℍ, σ ∈ U ∧ (σ : ℂ) = z ∧ y - ρ ≤ σ.im ∧ 2 * y - ρ ≤ ‖(σ : ℂ) - w₀‖ := by
     intro z hz
-    have hzρ : ‖z - z₀‖ = ρ := by simpa [Metric.mem_sphere, dist_eq_norm] using hz
+    have hzρ : ‖z - z₀‖ = ρ := by simpa [dist_eq_norm] using hz
     have hzball : z ∈ Metric.ball z₀ r₀ := by
       rw [Metric.mem_ball, dist_eq_norm, hzρ]; exact hρr
     obtain ⟨σ, hσU, hσz⟩ := hball hzball
@@ -589,14 +594,14 @@ theorem partB {Γ : Subgroup (GL (Fin 2) ℝ)}
       exact hFgd.sub ((differentiableOn_const _).mul (((differentiableOn_id.sub (differentiableOn_const _)).pow e).mul hΦd))
     have hfac : ∀ᶠ z in 𝓝 z₀, R z = (z - z₀) ^ e • G₁ z := by
       filter_upwards [hGev] with z hz
-      simp only [hR, hG₁, smul_eq_mul]
+      simp only [hR, smul_eq_mul]
       rw [hz, smul_eq_mul]
       ring
 
     have hG₁z₀ : ‖G₁ z₀‖ = (e2 : ℝ) * ((2 * y) ^ e)⁻¹ * N := by
       have : G₁ z₀ = -((e2 : ℂ) * Φ z₀) := by simp only [hG₁]; ring
       rw [this, norm_neg, norm_mul, Complex.norm_natCast]
-      simp only [hΦ, norm_mul, norm_inv, norm_pow, norm_zpow, hnzw, hzp, hN]
+      simp only [hΦ, norm_mul, norm_inv, norm_pow, norm_zpow, hnzw, hzp]
       ring
 
     set CR : ℝ := A * ϑ ^ m * (s ^ m)⁻¹ + 2 * (A * ϑ ^ m) * ((e2 : ℝ) * ((2 * y - ρ) ^ m)⁻¹ + A * ϑ ^ m * (s ^ m)⁻¹) with hCR

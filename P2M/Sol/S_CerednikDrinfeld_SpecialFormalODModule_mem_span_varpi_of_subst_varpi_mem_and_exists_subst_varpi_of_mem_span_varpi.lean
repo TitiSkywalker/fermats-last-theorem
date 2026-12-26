@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_finite_and_finrank_kerAlgebra_varpi
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_finite_and_finrank_kerAlgebra_varpi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_mem_span_varpi_of_subst_varpi_mem_and_exists_subst_varpi_of_mem_span_varpi
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -245,7 +249,7 @@ theorem isNilpotent_tbar [Module.Finite k (A ⧸ I)] (l : Fin n) : IsNilpotent (
 
 theorem hasSubst_C_tbar [Module.Finite k (A ⧸ I)] {τ : Type*} :
     HasSubst (fun l => (C (tbar I l) : MvPowerSeries τ (A ⧸ I))) :=
-  hasSubst_of_constantCoeff_nilpotent (fun l => by simpa using isNilpotent_tbar l)
+  hasSubst_of_constantCoeff_nilpotent (fun l => isNilpotent_tbar l)
 
 theorem algebraMap_quot (x : k) : algebraMap k (A ⧸ I) x = Ideal.Quotient.mk I (C x) := by
   rw [← Ideal.Quotient.mk_algebraMap, MvPowerSeries.algebraMap_apply]
@@ -279,7 +283,7 @@ theorem subst_C_tbar [Module.Finite k (A ⧸ I)] {τ : Type*} (g : A) :
       intro s
       simp [tbar, MvPolynomial.coeToMvPowerSeries.algHom_apply]
     rw [h1, AlgHom.comp_apply, ← h2]
-    simp [MvPowerSeries.algebraMap_apply, MvPolynomial.coeToMvPowerSeries.algHom_apply]
+    simp [MvPowerSeries.algebraMap_apply]
 
   have htail1 : subst (fun l => (C (tbar I l) : MvPowerSeries τ (A ⧸ I))) (g - (p : A)) = 0 := by
     rw [hdec, ← coe_substAlgHom ha, map_sum]
@@ -420,8 +424,7 @@ theorem constantCoeff_torsorFam (i : Fin n) : constantCoeff (torsorFam F I i) = 
   show constantCoeff (substAlgHom (hasSubst_evFam I) (F.toPowerSeries i)) = _
   rw [coe_substAlgHom]
   have hC : HasSubst (fun s => (C (constantCoeff (evFam I s)) : B)) :=
-    hasSubst_of_constantCoeff_nilpotent (fun s => by
-      simpa using (hasSubst_evFam I).const_coeff s)
+    hasSubst_of_constantCoeff_nilpotent (fun s => (hasSubst_evFam I).const_coeff s)
   have h1 : constantCoeff (subst (evFam I) (F.toPowerSeries i)) =
       constantCoeff (subst (fun s => (C (constantCoeff (evFam I s)) : B)) (F.toPowerSeries i)) := by
     rw [constantCoeff_subst (hasSubst_evFam I), constantCoeff_subst hC]
@@ -512,8 +515,7 @@ def combo {r : ℕ} (Ψ : Fin r → B) : (Fin r → A) →ₗ[A] B :=
 omit [Module.Finite k (MvPowerSeries (Fin n) k ⧸ I)] in
 theorem combo_apply {r : ℕ} (Ψ : Fin r → B) (c : Fin r → A) :
     combo I Ψ c = ∑ j, map (algebraMap k (A ⧸ I)) (c j) * Ψ j := by
-  simp only [combo, LinearMap.coe_sum, Finset.sum_apply, LinearMap.smulRight_apply,
-    LinearMap.proj_apply]
+  simp only [combo, LinearMap.coe_sum, Finset.sum_apply, LinearMap.proj_apply]
   rfl
 
 theorem combo_surjective {r : ℕ} (Ψ : Fin r → B)
@@ -979,7 +981,7 @@ theorem desc_of_contraction
   · have h1 := constantCoeff_eq_zero_of_mem_II X₀ hG
     rw [map_sub, hg0, O4DescT72.constantCoeff_subst_of_constantCoeff_zero hϖ0, zero_sub,
       neg_eq_zero] at h1
-    simpa using h1
+    exact h1
   · apply hcontr
     rw [pull_addCoboundary X₀.F hϖ0 hϖF G]
     have hsplit : X₀.F.addCoboundary (subst X₀.varpi G) =

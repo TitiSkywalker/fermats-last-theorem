@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Definitions.Def_Algebra_PointDerivations
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_HSucc_equiv_unitPullback_id_of_isSeparated
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_unitPullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Definitions.Def_Algebra_PointDerivations
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_HSucc_equiv_unitPullback_id_of_isSeparated
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_forall_mem_range_d_iff_add_map_sub_map_eq_zero_of_exists_refinement_of_pinned
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx
 attribute [-simp] AlgebraicGeometry.OModulePresheaf.Leray.restrictToPreimage_U AlgebraicGeometry.Scheme.OrderedAffineCover.toCoverOf_U AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.restrict_U AlgebraicGeometry.OModulePresheaf.Hom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.id_app AlgebraicGeometry.OModulePresheaf.AffHom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffHom.comp_app AlgebraicGeometry.OModulePresheaf.AffSES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.kerMap_coe AlgebraicGeometry.OModulePresheaf.AffHom.id_app AlgebraicGeometry.OModulePresheaf.Hom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.toAffHom_app AlgebraicGeometry.OModulePresheaf.SES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.comp_app AlgebraicGeometry.OModulePresheaf.SES.mk.injEq AlgebraicGeometry.OModulePresheaf.AffHom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffSES.mk.injEq
@@ -107,7 +111,7 @@ theorem solution
     apply Subtype.ext
     apply LinearMap.ext; intro a; apply LinearMap.ext; intro ξ
     rw [Algebra.PointDerivations.map_apply_coe]
-    simp only [hgval, LinearMap.llcomp_apply, Submodule.subtype_apply]
+    simp only [hgval, Submodule.subtype_apply]
     exact (hĉ a ξ).symm
 
   set ĉθ : ↥(Algebra.PointDerivations κ R ev (Module.Dual κ V →ₗ[κ] ↥(LinearMap.ker ((OModulePresheaf.unit πX).d 𝒦 1)))) := (Φ (Module.Dual κ V →ₗ[κ] ↥(LinearMap.ker ((OModulePresheaf.unit πX).d 𝒦 1)))).symm (TensorProduct.map θψ LinearMap.id (Φ (Module.Dual κ V →ₗ[κ] ↥(LinearMap.ker ((OModulePresheaf.unit πX).d 𝒦 1))) ĉ)) with hĉθ
@@ -143,7 +147,7 @@ theorem solution
     refine ⟨z'', ?_⟩
     rw [hz₂] at hq
     have := (Submodule.Quotient.eq _).1 hq.symm
-    simpa using this
+    exact this
   choose zz hzz using hz''
   have hρ : ∀ (a : R) (ξ : Module.Dual κ V), ρψ (cls₁ (ĉ.1 a ξ)) = cls₁ (zz a ξ) :=
     fun a ξ => hρψ 𝒱₀ lam₀ lam₀' hl₀ hl₀' (ĉ.1 a ξ) (zz a ξ) (hzz a ξ)
@@ -186,11 +190,11 @@ theorem solution
       intro w hw
       obtain ⟨hw₁, hw₂⟩ := hen 0 w
       have hq : (en 0) (Submodule.Quotient.mk w) = 0 := by
-        rw [hw₂]; exact (Submodule.Quotient.mk_eq_zero _).2 (by simpa using hw)
+        rw [hw₂]; exact (Submodule.Quotient.mk_eq_zero _).2 (hw)
       have h2 : (Submodule.Quotient.mk w : (OModulePresheaf.unit πX).HSucc 𝒦 0) = 0 :=
         (en 0).injective (by rw [hq, LinearEquiv.map_zero])
       have := (Submodule.Quotient.mk_eq_zero _).1 h2
-      simpa using this
+      exact this
     have hsub := hinj (⟨c'.1 a ξ, hZc'⟩ - (ĉ₀.1 a ξ + ĉθ.1 a ξ - zz a ξ)) (by simpa only [Submodule.coe_sub] using hdiff)
     simp only [Submodule.coe_sub] at hsub
     constructor
@@ -223,4 +227,4 @@ theorem solution
   · intro h a ξ
     apply (key a ξ).2
     have := congrArg (fun D : ↥(Algebra.PointDerivations κ R ev (Module.Dual κ V →ₗ[κ] H₁)) => D.1 a ξ) h
-    simpa [hgcls, hgρ, LinearMap.llcomp_apply, Algebra.PointDerivations.map_apply_coe] using this
+    simpa [hgcls, hgρ, LinearMap.llcomp_apply] using this

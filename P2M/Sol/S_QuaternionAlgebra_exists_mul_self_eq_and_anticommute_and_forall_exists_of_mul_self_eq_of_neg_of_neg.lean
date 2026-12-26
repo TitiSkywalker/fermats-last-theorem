@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_mul_self_eq_and_anticommute_and_forall_exists_of_mul_self_eq_of_neg_of_neg
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem linearIndependent_of_relations (y z w : ℍ[ℚ,c,d]) (t c' : ℚ) (ht :
 
   have e2 : g 2 = 0 := by
     have h2 : (g 0 • (1 : ℍ[ℚ,c,d]) + g 1 • y + g 2 • z + g 3 • w) * z = 0 := by rw [hS, zero_mul]
-    simp only [add_mul, smul_mul_assoc, one_mul, hzz, hyz, hwz] at h2
+    simp only [add_mul, smul_mul_assoc, hzz, hyz, hwz] at h2
     have := congrArg QuaternionAlgebra.re h2
     simp [hyre, hzre, hwre] at this
     rcases this with h | h
@@ -89,7 +95,7 @@ theorem main (hc : c < 0) (hd : d < 0) (y : ℍ[ℚ,c,d]) (t : ℚ) (ht : t < 0)
     have h4 : y₄ = 0 := by
       rcases mul_eq_zero.1 (by linarith [hK] : y₁ * y₄ = 0) with h' | h' <;> [exact absurd h' h; exact h']
     subst h2 h3 h4
-    nlinarith [hre, sq_nonneg y₁]
+    linarith [hre, sq_nonneg y₁]
   subst hy₁
   simp at hre
 
@@ -98,7 +104,7 @@ theorem main (hc : c < 0) (hd : d < 0) (y : ℍ[ℚ,c,d]) (t : ℚ) (ht : t < 0)
     obtain ⟨rfl, rfl⟩ := hJK
     have hy₂ : y₂ ≠ 0 := by rintro rfl; simp at hre; linarith
     refine ⟨⟨0, 0, 1, 0⟩, d, hd, ?_, ?_, ?_⟩
-    · ext <;> simp [algebraMap_eq]
+    · ext <;> simp
     · ext <;> simp <;> ring
     · refine span_of_linearIndependent _ _ _ (linearIndependent_of_relations _ _ _ t d ht.ne hd.ne
         rfl rfl ?_ ?_ ?_ rfl ?_ ?_ ?_)

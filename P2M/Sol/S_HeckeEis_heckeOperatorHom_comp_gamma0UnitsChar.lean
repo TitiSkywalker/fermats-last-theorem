@@ -1,7 +1,12 @@
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0UnitsChar
-import Theorems.Thm_HeckeEis_heckeOperatorHom_eq_of_factorsThroughEntry
-import P2M.Util
+module
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0UnitsChar
+public import Theorems.Thm_HeckeEis_heckeOperatorHom_eq_of_factorsThroughEntry
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_heckeOperatorHom_comp_gamma0UnitsChar
 
 theorem solution (N : ℕ) {ℓ : ℕ} [NeZero ℓ] (A : Type*) [AddCommGroup A]

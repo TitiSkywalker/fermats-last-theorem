@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Patching_SystemTypes
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Patching_SystemTypes
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing
 
 open IsLocalRing RingTheory
@@ -96,7 +102,7 @@ lemma Module.depth_le_krullDim_support [Nontrivial M] [Module.Finite R M] :
         Module.mem_annihilator] at hz ⊢
       intro m
       apply hl.1
-      simpa [smul_comm x, mul_smul] using hz m)
+      simpa [mul_smul] using hz m)
     rw [h] at this
     replace this := (add_le_add (ringKrullDim_le_of_surjective f hf) le_rfl).trans this
     cases h : ringKrullDim (R ⧸ annihilator R (QuotSMulTop x M)) with
@@ -159,7 +165,7 @@ def quotSpanXEquiv : (R⟦X⟧ ⧸ Ideal.span {(X : R⟦X⟧)}) ≃+* R :=
 @[scoped simp]
 lemma quotSpanXEquiv_mk (f : R⟦X⟧) :
     quotSpanXEquiv (Ideal.Quotient.mk _ f) = constantCoeff f := by
-  simp only [quotSpanXEquiv, RingEquiv.trans_apply, Ideal.quotEquivOfEq]
+  simp only [quotSpanXEquiv, RingEquiv.trans_apply]
   rfl
 
 lemma smul_top_eq_span_X :
@@ -599,7 +605,7 @@ lemma exists_mem_maximalIdeal_isSMulRegular_isSMulRegular
     · exact hp.isPrime
     · exact hp.isPrime
   obtain ⟨p, hpmem, hple⟩ := (Ideal.subset_union_prime_finite hfin (f := id)
-    (I := maximalIdeal R) ⊥ ⊥ hprime).mp (by simpa using hsub)
+    (I := maximalIdeal R) ⊥ ⊥ hprime).mp (hsub)
 
   have hpprime : p.IsPrime := by
     rcases hpmem with hp | hp
@@ -1035,7 +1041,7 @@ private lemma depth_le_ringKrullDim_quotient_aux (n : ℕ) :
     intro M _ _ _ p hp _
     have hprime : p.IsPrime := hp.isPrime
     have hnt : Nontrivial (R ⧸ p) := Ideal.Quotient.nontrivial_iff.mpr hprime.ne_top
-    simpa using ringKrullDim_nonneg_of_nontrivial (R := R ⧸ p)
+    exact ringKrullDim_nonneg_of_nontrivial (R := R ⧸ p)
   | succ n IH =>
     intro M _ _ _ p hp hn
     have hprime : p.IsPrime := hp.isPrime

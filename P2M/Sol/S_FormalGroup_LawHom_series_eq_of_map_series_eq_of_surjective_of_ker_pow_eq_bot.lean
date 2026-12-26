@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_MvFormalGroup_OfFormalGroupV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Theorems.Thm_MvFormalGroup_subst_nthSeries_eq_of_map_eq_and_exists_hom_of_ker_pow_eq_bot
-import Theorems.Thm_FormalGroup_LawHom_subst_nthSeries_series_eq
-import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
-import Theorems.Thm_FormalGroup_isDrinfeldBasisAdic_zero_zero_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Definitions.Def_MvFormalGroup_OfFormalGroupV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Theorems.Thm_MvFormalGroup_subst_nthSeries_eq_of_map_eq_and_exists_hom_of_ker_pow_eq_bot
+public import Theorems.Thm_FormalGroup_LawHom_subst_nthSeries_series_eq
+public import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
+public import Theorems.Thm_FormalGroup_isDrinfeldBasisAdic_zero_zero_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_LawHom_series_eq_of_map_series_eq_of_surjective_of_ker_pow_eq_bot
 
 set_option autoImplicit false
@@ -76,7 +81,7 @@ theorem cancel {T : Type*} [CommRing T] (I : Ideal T) (s d : PowerSeries T) (M j
     intro m n
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, sub_eq_zero]
     have := congrArg (fun f => PowerSeries.coeff n f) (congrArg (fun f => f ^ m) hmap)
-    simp only [← map_pow, PowerSeries.coeff_map] at this
+    simp only [← map_pow] at this
     exact this
 
   have hsub : PowerSeries.HasSubst s := PowerSeries.HasSubst.of_constantCoeff_zero hs0
@@ -89,7 +94,7 @@ theorem cancel {T : Type*} [CommRing T] (I : Ideal T) (s d : PowerSeries T) (M j
   have hsupp : (Function.support fun m : ℕ => PowerSeries.coeff m d • PowerSeries.coeff (m₀ * M) (s ^ m)) ⊆
       (Finset.range (m₀ * M + 1) : Set ℕ) := by
     intro m hm
-    simp only [Finset.coe_range, Set.mem_Iio]
+    simp only [Finset.coe_range]
     by_contra hge
     apply hm
     show PowerSeries.coeff m d • PowerSeries.coeff (m₀ * M) (s ^ m) = 0
@@ -135,7 +140,7 @@ theorem coeff_subst_mem {T : Type*} [CommRing T] (J : Ideal T) (a f : PowerSerie
   have hsupp : (Function.support fun i : ℕ => PowerSeries.coeff i f • PowerSeries.coeff m (a ^ i)) ⊆
       (Finset.range (m + 1) : Set ℕ) := by
     intro i hi
-    simp only [Finset.coe_range, Set.mem_Iio]
+    simp only [Finset.coe_range]
     by_contra hge
     apply hi
     show PowerSeries.coeff i f • PowerSeries.coeff m (a ^ i) = 0

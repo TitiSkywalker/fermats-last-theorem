@@ -1,10 +1,11 @@
-import Theorems.Thm_DeligneSerre_exists_eigenvector_of_mem_minimalPrimes_of_faithfulSMul
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Algebra.Module.Torsion.Basic
-import P2M.Util
+module
+public import Theorems.Thm_DeligneSerre_exists_eigenvector_of_mem_minimalPrimes_of_faithfulSMul
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DeligneSerre_exists_eigencharacter_of_annihilator_le
 
 set_option autoImplicit false

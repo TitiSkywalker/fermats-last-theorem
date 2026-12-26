@@ -1,11 +1,12 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib
-import Theorems.Thm_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
-import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Theorems.Thm_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
+public import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_heckeAlgebra_exists_ringHom_comp_eq_and_residue_eq_of_forall_isRoot_of_map_residue_eq_pow
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 
@@ -68,7 +69,7 @@ theorem solution
   haveI : IsScalarTower 𝒪 K F := IsScalarTower.of_algebraMap_eq fun x =>
     (IsFractionRing.lift_algebraMap (A := 𝒪) hF x).symm
   haveI := IsScalarTower.of_algebraMap_eq (R := ℤ) (S := K) (A := F) fun z => by
-    simp only [algebraMap_int_eq, eq_intCast, map_intCast]
+    simp only [eq_intCast, map_intCast]
 
   haveI : Module.Finite ℤ (CuspForm.heckeAlgebra N 2 S) := CuspForm.moduleFinite_heckeAlgebra_two N S
   have hχint : ∀ t, IsIntegral ℤ (χ t) := fun t =>
@@ -125,7 +126,7 @@ theorem solution
     intro t
     show IsIntegral 𝒪 (⟨χ t, hχK' t⟩ : K')
     haveI := IsScalarTower.of_algebraMap_eq (R := ℤ) (S := 𝒪) (A := K') fun z => by
-      simp only [algebraMap_int_eq, eq_intCast, map_intCast]
+      simp only [eq_intCast, map_intCast]
     have h1 : IsIntegral ℤ (⟨χ t, hχK' t⟩ : K') := by
       have h2 : IsIntegral ℤ (algebraMap K' F ⟨χ t, hχK' t⟩) := hχint t
       exact (isIntegral_algHom_iff (IsScalarTower.toAlgHom ℤ K' F) (algebraMap K' F).injective).mp h2

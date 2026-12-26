@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ theorem isLocalizationElem_eq (i j : Fin (n + 1)) :
     Away.isLocalizationElem (ProjSpace.X_mem_one R n i) (ProjSpace.X_mem_one R n j) =
       ProjSpace.ratio R n i j := by
   apply HomogeneousLocalization.val_injective
-  simp [ProjSpace.ratio, Away.val_mk]
+  simp [ProjSpace.ratio]
 
 theorem mapI_algebraMap (i j : Fin (n + 1)) (r : R) :
     mapI R n i j (algebraMap R (Away 𝒜 (XX i)) r) = mapJ R n i j (algebraMap R (Away 𝒜 (XX j)) r) := by

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_sigmaCentralizer_homeomorph_measurePreserving_twistedShift
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SigmaCentralizer
+public import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_sigmaCentralizer_homeomorph_measurePreserving_twistedShift
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_integral_indicator_pi_twistedShift_mul_eq_integral_indicator_mul_of_forall_integral_eq_one
 
 set_option autoImplicit false
@@ -264,7 +269,7 @@ theorem descent
         Λ ((t : G) * x₀) = ∫⁻ u, ENNReal.ofReal (F (string u (h x₀))) * ENNReal.ofReal (W ((t : G) * x₀, u))
           ∂(Measure.pi fun _ => μ) := by
       intro t
-      simp only [hΛ, hg]
+      simp only [hΛ]
       congr 1
       funext u
       rw [ENNReal.ofReal_mul (hF0 _), hh]
@@ -323,9 +328,9 @@ theorem descent
     refine (continuous_pi fun j => ?_).measurable
     refine Fin.lastCases ?_ (fun k => ?_) j
     · simp only [Pi.mul_apply, Pi.inv_apply, rho, MonoidHom.pi_apply, Fin.lastCases_last, MonoidHom.coe_comp,
-        Function.comp_apply, Pi.evalMonoidHom_apply]
+        Pi.evalMonoidHom_apply]
       exact (((continuous_apply _).inv).mul continuous_const).mul (hθ.comp (continuous_apply 0))
-    · simp only [Pi.mul_apply, Pi.inv_apply, rho, MonoidHom.pi_apply, Fin.lastCases_castSucc,
+    · simp only [Pi.mul_apply, rho, MonoidHom.pi_apply, Fin.lastCases_castSucc,
         Pi.evalMonoidHom_apply]
       exact (((continuous_apply _).inv).mul continuous_const).mul (continuous_apply _)
   have hFwm : Measurable Fw := (hFm.comp hconjm).mul hwm
@@ -436,5 +441,5 @@ theorem solution
               (w x : ℂ) ∂(Measure.pi fun _ => μ) =
           ∫ x₀ : G, (U : Set G).indicator (fun _ => (1 : ℂ)) (x₀⁻¹ * (List.ofFn δ).prod * θ x₀) * (s x₀ : ℂ) ∂μ) := by
   have h := P2mTwistedShiftUnit.descent θ hθ δ μ U hU hμU τ ‹_› w hw0 hwm hwc hsec
-  dsimp only [P2mTwistedShiftUnit.rho, P2mTwistedShiftUnit.listProd, P2mTwistedShiftUnit.string] at h
+  dsimp only [P2mTwistedShiftUnit.rho, P2mTwistedShiftUnit.string] at h
   exact h

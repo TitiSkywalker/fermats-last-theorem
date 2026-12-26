@@ -1,21 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_AlgebraicCurve_SemistableCovering_exists_linearIndependent_pi_residue_of_mem_riemannRochSpace_of_rankOne
-import Theorems.Thm_AlgebraicCurve_Annulus_ord_residue_nonneg_and_evalAt_residue_eq_of_isAttached_of_isAttached
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import Theorems.Thm_AlgebraicCurve_ell_eq_degree_add_one_sub_genusFF_of_isAlgClosed_of_isSeparable
-import Theorems.Thm_AlgebraicCurve_ell_le_ell_sub_single_add_deg
-import Theorems.Thm_AlgebraicCurve_degree_poleDivisor_eq_finrank_adjoin_of_isAlgClosed_of_transcendental
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_SemistableCovering_exists_linearIndependent_pi_residue_of_mem_riemannRochSpace_of_rankOne
+public import Theorems.Thm_AlgebraicCurve_Annulus_ord_residue_nonneg_and_evalAt_residue_eq_of_isAttached_of_isAttached
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import Theorems.Thm_AlgebraicCurve_ell_eq_degree_add_one_sub_genusFF_of_isAlgClosed_of_isSeparable
+public import Theorems.Thm_AlgebraicCurve_ell_le_ell_sub_single_add_deg
+public import Theorems.Thm_AlgebraicCurve_degree_poleDivisor_eq_finrank_adjoin_of_isAlgClosed_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemistableCovering_exists_mem_riemannRochSpace_forall_residue_eq_of_glued_of_rankOne
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.Gamma0Pair.isElliptic AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField
 attribute [-instance] AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
@@ -294,7 +293,7 @@ theorem infinite_place : Infinite (Place K F) := by
     obtain ⟨v, hv⟩ := Finsupp.ne_iff.mp hne
     refine ⟨v, ?_⟩
     rw [hD v] at hv
-    simp only [Finsupp.coe_zero, Pi.zero_apply, ne_eq] at hv
+    simp only [Finsupp.coe_zero, Pi.zero_apply] at hv
     by_contra hge
     apply hv
     rw [max_eq_left]
@@ -601,7 +600,7 @@ theorem twisted_node_law [IsAlgClosed L] [HasPrincipalDivisors L F]
       have : (u : A) * ↑u'⁻¹ * (↑u' * π ^ d) = u * (↑u'⁻¹ * ↑u') * π ^ d := by ring
       rw [this, Units.inv_mul, mul_one]
     have := congrArg Subtype.val h1
-    simpa using this
+    exact this
   have hq_unit : IsUnit q := (u * u'⁻¹).isUnit
   have hq_res : residue A q ≠ 0 := (residue_ne_zero_iff_isUnit q).mpr hq_unit
   have hres_a' : residue A ⟨a', h'⟩ = 0 := (residue_eq_zero_iff _).mpr hP'max
@@ -910,13 +909,13 @@ theorem solution
         · intro v hv hvP hvP'
           have := hordD v
           rw [hD_ann e v hv, if_neg hvP, if_neg hvP'] at this
-          simpa using this
+          exact this
         · have := hordD P
           rw [hD_ann e P hP, if_pos rfl, if_neg hPP'] at this
-          simpa using this
+          exact this
         · have := hordD P'
           rw [hD_ann e P' hP', if_neg (Ne.symm hPP'), if_pos rfl] at this
-          simpa using this
+          exact this
       · rw [hc_ne e he, one_mul]
         refine Annulus.ord_residue_nonneg_and_evalAt_residue_eq_of_isAttached_of_isAttached A (An e) (An' e)
           (hpair e).1 (hpair e).2.1 (hpair e).2.2.1 (hpair e).2.2.2 (C (src e)) (xs e) (hratBar _ _) (hatt e).1
@@ -925,7 +924,7 @@ theorem solution
         have hvP : v ≠ P := fun hvP => he (ann_unique hP (hvP ▸ hv))
         have hvP' : v ≠ P' := fun hvP' => he (ann_unique hP' (hvP' ▸ hv))
         rw [hD_ann e v hv, if_neg hvP, if_neg hvP'] at this
-        simpa using this
+        exact this
     refine ⟨fun i => ?_, fun e => (node_law e).2.2⟩
     by_cases hres : (C i).residue ⟨f, hf i⟩ = 0
     · rw [hres]; exact Submodule.zero_mem _
@@ -1195,14 +1194,14 @@ theorem solution
   have hγne : ∃ j, γ j ≠ 0 := by
     by_cases hall : ∀ j', cc j' = 0
     · refine ⟨j₀, ?_⟩
-      simp only [γ, if_pos hall, if_pos rfl]
+      simp only [γ, if_pos hall]
       exact hπ0
     · have hall' := hall
       push Not at hall'
       obtain ⟨j, hj⟩ := hall'
       refine ⟨j, fun h0 => hj ?_⟩
       rw [← hγ j]
-      simp only [γ, if_neg hall] at h0 ⊢
+      simp only [γ] at h0 ⊢
       rw [h0, map_zero]
   set g : F := ∑ j, (γ j : L) • b j with hg
   have hgi : ∀ i, g ∈ (C i).integers := fun i => sum_smul_mem (C i) γ b (fun j => hbi j i)

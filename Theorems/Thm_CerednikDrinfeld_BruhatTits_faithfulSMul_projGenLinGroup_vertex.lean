@@ -1,8 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.Algebra.Group.Action.Faithful
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_BruhatTits_faithfulSMul_projGenLinGroup_vertex
+module
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_BruhatTits_faithfulSMul_projGenLinGroup_vertex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_Ribbon
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_exists_mem_characterLattice_mulVec_eq_pair_of_connected_of_not_bipartite
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_Ribbon
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_exists_mem_characterLattice_mulVec_eq_pair_of_connected_of_not_bipartite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

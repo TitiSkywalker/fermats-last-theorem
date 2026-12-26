@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import P2M.Util
-import P2M.Sol.S_NumberField_exists_valuationSubring_eq_localization
+module
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import P2M.Util
+public import P2M.Sol.S_NumberField_exists_valuationSubring_eq_localization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
 open scoped NumberField Pointwise

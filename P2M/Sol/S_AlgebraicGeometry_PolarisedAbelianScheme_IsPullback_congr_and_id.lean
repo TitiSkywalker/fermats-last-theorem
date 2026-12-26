@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_IsPullback_congr_and_id
 
 set_option autoImplicit false
@@ -38,12 +44,12 @@ theorem solution
       have key := u.L.mul_natural t' (t' ≫ Spec.map (CommRingCat.ofHom (RingHom.id S))) (𝟙 T) hψ x y
       have hx : schemeHomOverComp (𝟙 T) hψ x =
           ⟨x.1 ≫ 𝟙 u.A, by rw [Category.assoc, hg.w, ← Category.assoc, x.2]⟩ :=
-        Subtype.ext (by simp [schemeHomOverComp])
+        Subtype.ext (by simp)
       have hy : schemeHomOverComp (𝟙 T) hψ y =
           ⟨y.1 ≫ 𝟙 u.A, by rw [Category.assoc, hg.w, ← Category.assoc, y.2]⟩ :=
-        Subtype.ext (by simp [schemeHomOverComp])
+        Subtype.ext (by simp)
       rw [← hx, ← hy, ← key]
-      simp [schemeHomOverComp]
+      simp
     · intro i
       rw [e]; simp
     · exact ⟨(Scheme.Modules.pullbackId u.A).app u.pol⟩

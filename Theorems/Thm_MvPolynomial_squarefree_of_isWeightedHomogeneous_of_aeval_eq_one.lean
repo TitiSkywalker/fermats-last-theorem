@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_MvPolynomial_squarefree_of_isWeightedHomogeneous_of_aeval_eq_one
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_MvPolynomial_squarefree_of_isWeightedHomogeneous_of_aeval_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem MvPolynomial.squarefree_of_isWeightedHomogeneous_of_aeval_eq_one
     {K : Type*} [Field K] {ℓ : ℕ} [Fact ℓ.Prime] [CharP K ℓ] (h5 : 5 ≤ ℓ)

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Theorems.Thm_CuspidalType_exists_conj_torus_eq_torus_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Theorems.Thm_CuspidalType_exists_conj_torus_eq_torus_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_finsupp_apply_pow_eq_of_forall_character_torus_eq_sum
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem sum_coe_apply_mul_coe_apply_inv {C : Type*} [CommGroup C] [Fintype C] {K
       rw [← mul_inv_eq_one]
       refine MonoidHom.ext fun c => ?_
       have hc := DFunLike.congr_fun h c
-      simp only [MonoidHom.coe_comp, Function.comp_apply, Units.coeHom_apply, MonoidHom.one_apply] at hc
+      simp only [Function.comp_apply, Units.coeHom_apply, MonoidHom.one_apply] at hc
       rw [MonoidHom.one_apply]
       exact Units.val_eq_one.1 hc
     · rintro rfl

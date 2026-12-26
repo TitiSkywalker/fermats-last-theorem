@@ -1,6 +1,11 @@
-import Definitions.Def_CohCarrier_Lower
-import Theorems.Thm_CohCarrier_heckeT_apply_eq_sumEquiv
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Lower
+public import Theorems.Thm_CohCarrier_heckeT_apply_eq_sumEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_heckeSym_top_of_coprime
 
 set_option autoImplicit false
@@ -17,9 +22,9 @@ private theorem coe_slip (q : Quotient (QuotientGroup.rightRel S)) (γ : Γ) :
 
 private theorem cls_rep_mul (x δ : Γ) : cls S (rep S (cls S x) * δ) = cls S (x * δ) := by
   apply Quotient.sound'
-  have h : QuotientGroup.rightRel S (rep S (cls S x)) x := Quotient.exact' (by simp [rep, cls])
+  have h : QuotientGroup.rightRel S (rep S (cls S x)) x := Quotient.exact' (by simp [rep])
   rw [QuotientGroup.rightRel_apply] at h ⊢
-  simpa [mul_assoc] using h
+  simpa using h
 
 private noncomputable def mulRight (γ : Γ) :
     Quotient (QuotientGroup.rightRel S) ≃ Quotient (QuotientGroup.rightRel S) where
@@ -46,10 +51,10 @@ private theorem secL_spec (p : Γ ⧸ S) : (QuotientGroup.mk (secL S p) : Γ ⧸
   induction p using QuotientGroup.induction_on with
   | H g =>
     show (QuotientGroup.mk ((rep S (cls S g⁻¹))⁻¹) : Γ ⧸ S) = QuotientGroup.mk g
-    have h : QuotientGroup.rightRel S (rep S (cls S g⁻¹)) g⁻¹ := Quotient.exact' (by simp [rep, cls])
+    have h : QuotientGroup.rightRel S (rep S (cls S g⁻¹)) g⁻¹ := Quotient.exact' (by simp [rep])
     rw [QuotientGroup.rightRel_apply] at h
     rw [QuotientGroup.eq, inv_inv]
-    simpa [mul_assoc] using S.inv_mem h
+    simpa using S.inv_mem h
 
 private theorem toRight_inv_smul (γ : Γ) (p : Γ ⧸ S) :
     toRight S (γ⁻¹ • p) = cls S (rep S (toRight S p) * γ) := by
@@ -112,7 +117,7 @@ omit [NeZero M] [NeZero q] in
 private theorem repcls_mul_inv_mem (S : Subgroup ↥(GammaH M ⊤)) (x : ↥(GammaH M ⊤)) :
     rep S (cls S x) * x⁻¹ ∈ S := by
   have h : QuotientGroup.rightRel S (rep S (cls S x)) x :=
-    Quotient.exact' (by simp [rep, cls])
+    Quotient.exact' (by simp [rep])
   rw [QuotientGroup.rightRel_apply] at h
   simpa only [_root_.mul_inv_rev, inv_inv] using S.inv_mem h
 
@@ -391,7 +396,7 @@ theorem solution (M q : ℕ) [NeZero M] [NeZero q] (hcop : Nat.Coprime q M)
               * (flipQSL M q u v hBez)⁻¹ := by
         show (((flipQ M q u v hBez) * _ * (flipQ M q u v hBez)⁻¹
             : ↥(GammaH M ⊤)) : SL(2, ℤ)) = _
-        simp only [Subgroup.coe_mul, Subgroup.coe_inv]; rfl
+        simp only [Subgroup.coe_mul]; rfl
       rw [← conjLowerMat_flipQ_conj_eq M q u v hBez
         (((slip (GammaHUpper M ⊤ q) k γ) : ↥(GammaH M ⊤)) : SL(2, ℤ))
         (dvd_of_mem_GammaHUpper M ⊤ q (slip (GammaHUpper M ⊤ q) k γ))

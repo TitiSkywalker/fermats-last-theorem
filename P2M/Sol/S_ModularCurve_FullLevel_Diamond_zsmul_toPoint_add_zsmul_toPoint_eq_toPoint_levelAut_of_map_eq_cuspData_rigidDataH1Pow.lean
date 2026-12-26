@@ -1,33 +1,31 @@
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
-import Definitions.Def_ModularCurve_WeierstrassH1Pow
+module
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
+public import Definitions.Def_ModularCurve_WeierstrassH1Pow
 
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_levelAut_apply_eq_unit_pow_mul_of_coe_eq_cuspPoint_variableChange
-import Theorems.Thm_ModularCurve_LevelRelabelling_relabel_tateBase_cuspData_eq_cuspData_zsmul_add_zsmul
-import Theorems.Thm_ModularCurve_LevelRelabelling_relabel_smul_variableChange
-import Theorems.Thm_ModularCurve_toricPoint_add_nonToricPoint_of_charZero
-import Theorems.Thm_ModularCurve_toricPoint_add_toricPoint_tateBase_of_charZero
-import Theorems.Thm_ModularCurve_coeff_zero_cuspPoint_fst_add_inv_twelve_sq
-import P2M.Util
+public import Theorems.Thm_ModularCurve_FullLevel_Diamond_levelAut_apply_eq_unit_pow_mul_of_coe_eq_cuspPoint_variableChange
+public import Theorems.Thm_ModularCurve_LevelRelabelling_relabel_tateBase_cuspData_eq_cuspData_zsmul_add_zsmul
+public import Theorems.Thm_ModularCurve_LevelRelabelling_relabel_smul_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_zsmul_toPoint_add_zsmul_toPoint_eq_toPoint_levelAut_of_map_eq_cuspData_rigidDataH1Pow
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero
@@ -373,13 +371,13 @@ theorem H34S1.relabel_smul_tate_cuspData
   have ev' : (![((γ 0 0 : ℤ) : ZMod N) * ((![n, 0] : Fin 2 → ZMod N) 0) - ((γ 0 1 : ℤ) : ZMod N) * ((![n, 0] : Fin 2 → ZMod N) 1),
         -(((γ 1 0 : ℤ) : ZMod N) * ((![n, 0] : Fin 2 → ZMod N) 0)) + ((γ 1 1 : ℤ) : ZMod N) * ((![n, 0] : Fin 2 → ZMod N) 1)] : Fin 2 → ZMod N) =
       ((γ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℤ) • (![n, 0] : Fin 2 → ZMod N) + ((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ℤ) • (![0, -n] : Fin 2 → ZMod N) := by
-    funext i; fin_cases i <;> simp [zsmul_eq_mul]
+    funext i; fin_cases i <;> simp
   have ew' : (![((γ 0 0 : ℤ) : ZMod N) * ((![0, -n] : Fin 2 → ZMod N) 0) - ((γ 0 1 : ℤ) : ZMod N) * ((![0, -n] : Fin 2 → ZMod N) 1),
         -(((γ 1 0 : ℤ) : ZMod N) * ((![0, -n] : Fin 2 → ZMod N) 0)) + ((γ 1 1 : ℤ) : ZMod N) * ((![0, -n] : Fin 2 → ZMod N) 1)] : Fin 2 → ZMod N) =
       ((γ : Matrix (Fin 2) (Fin 2) ℤ) 0 1 : ℤ) • (![n, 0] : Fin 2 → ZMod N) + ((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℤ) • (![0, -n] : Fin 2 → ZMod N) := by
-    funext i; fin_cases i <;> simp [zsmul_eq_mul]
+    funext i; fin_cases i <;> simp
   have hv : (![n, 0] : Fin 2 → ZMod N) ≠ 0 := by
-    intro h; apply hn; have := congrFun h 0; simpa using this
+    intro h; apply hn; have := congrFun h 0; exact this
   have hw : (![0, -n] : Fin 2 → ZMod N) ≠ 0 := by
     intro h; apply hn; have := congrFun h 1; simpa using this
   have hv' : ((γ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℤ) • (![n, 0] : Fin 2 → ZMod N) + ((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ℤ) • (![0, -n] : Fin 2 → ZMod N) ≠ 0 := by
@@ -474,7 +472,7 @@ theorem solution
 
   obtain ⟨ι, hι'⟩ := id hιξ
 
-  have hv : (![n, 0] : Fin 2 → ZMod q) ≠ 0 := fun h => hn (by simpa using congrFun h 0)
+  have hv : (![n, 0] : Fin 2 → ZMod q) ≠ 0 := fun h => hn (congrFun h 0)
   have hw : (![0, -n] : Fin 2 → ZMod q) ≠ 0 := fun h => hn (by simpa using congrFun h 1)
 
   obtain ⟨hv', hw', S1⟩ := H34S1.relabel_smul_tate_cuspData L q (ξ ^ ℓg) hξq C₀ γ n hn
@@ -492,7 +490,7 @@ theorem solution
   have hXq' := congrArg ModularCurve.LevelPData.xQ S2
   have hYq' := congrArg ModularCurve.LevelPData.yQ S2
   simp only [ModularCurve.LevelPData.map_xP, ModularCurve.LevelPData.map_yP, ModularCurve.LevelPData.map_xQ,
-    ModularCurve.LevelPData.map_yQ, ModularCurve.LevelPData.variableChange, ModularCurve.cuspData_xP,
+    ModularCurve.LevelPData.map_yQ, ModularCurve.cuspData_xP,
     ModularCurve.cuspData_yP, ModularCurve.cuspData_xQ, ModularCurve.cuspData_yQ] at hX hY hXq hYq hX' hY' hXq' hYq'
 
   obtain ⟨eX1, eY1⟩ := ModularCurve.FullLevel.Diamond.levelAut_apply_eq_unit_pow_mul_of_coe_eq_cuspPoint_variableChange

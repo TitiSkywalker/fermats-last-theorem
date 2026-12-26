@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_kernel_concentrating_translatesSpanFinite_maximalCompactAt
 
 set_option autoImplicit false
@@ -265,7 +271,7 @@ theorem prod_mem_pow {A : Type*} [CommSemiring A] [Algebra ℝ A] (P : Submodule
   classical
   induction s using Finset.induction_on with
   | empty =>
-    simp only [Finset.prod_empty, Finset.card_empty, pow_zero]
+    simp only [Finset.prod_empty, pow_zero]
     exact Submodule.one_le.mp le_rfl
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.card_insert_of_notMem ha, pow_succ']
@@ -278,14 +284,14 @@ theorem translate_pwt_pow_div_mem [Monoid C] (ρ : C →* (ι → Matrix (Fin 2)
   have h1 : (fun k => pwt (ρ (a * k))) ∈ (affSpace ρ) ^ (Finset.univ : Finset ι).card := by
     have heq : (fun k => pwt (ρ (a * k))) = ∏ w, (fun k => wt (ρ a w * ρ k w)) := by
       ext k
-      simp [pwt, map_mul, Finset.prod_apply, Pi.mul_apply]
+      simp [pwt, map_mul, Finset.prod_apply]
     rw [heq]
     exact prod_mem_pow _ _ (fun w _ => wt_mul_mem_affSpace ρ (ρ a w) w)
   have h2 : (fun k => pwt (ρ (a * k))) ^ n ∈ ((affSpace ρ) ^ (Finset.univ : Finset ι).card) ^ n :=
     Submodule.pow_mem_pow _ h1 n
   have heq2 : (fun k => pwt (ρ (a * k)) ^ n / Z) = Z⁻¹ • (fun k => pwt (ρ (a * k))) ^ n := by
     ext k
-    simp [Pi.pow_apply, div_eq_inv_mul]
+    simp [div_eq_inv_mul]
   rw [heq2]
   exact Submodule.smul_mem _ _ h2
 

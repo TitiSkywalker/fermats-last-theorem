@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_zmod_prod_equiv_factorsThrough_lev_and_nsmulPt_eq_one_of_dvd
 
 set_option autoImplicit false
@@ -98,7 +104,7 @@ theorem exists_equiv_and_nsmulPt_eq_one_of_equiv {M n : ℕ} [NeZero M] (hn : n 
   have htor : ∀ x, nsmulPt L t n (e (g x) : SchemeHomOver t f) = L.one t := by
     intro x
     have hx : n • x = 0 := by
-      ext <;> simp [Prod.smul_mk, nsmul_eq_mul, ZMod.natCast_self]
+      ext <;> simp [Prod.smul_mk, ZMod.natCast_self]
     rw [← equiv_nsmul_eq_nsmulPt L t Φ e he, ← map_nsmul, hx, map_zero]
     exact equiv_zero_eq_one L t Φ e he
   let F : ZMod n × ZMod n → {P : SchemeHomOver t f // Φ P ∧ nsmulPt L t n P = L.one t} :=

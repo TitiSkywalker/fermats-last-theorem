@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_ValuationSubring_ResidueValuationSubring
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_regularProlongation_mem_integers_iff_of_le
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_forall_mul_eq_sum_add_sum_inv_pow_mul_of_sum_finrank_eq
-import Theorems.Thm_ValuationRing_exists_ne_zero_forall_smul_eq_zero_of_module_finite
-import Theorems.Thm_IsLocalRing_exists_sub_algebraMap_mem_map_maximalIdeal_of_mul_self_sub_mem_of_smul_eq_add
-import Theorems.Thm_IsLocalRing_exists_dvd_pow_of_krullDimLE_one
-import Theorems.Thm_ValuationSubring_exists_mul_pow_inv_mem_of_finiteDimensional_adjoin
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_residue_eq_algebraMap_of_le_of_forall_residue_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ValuationSubring_ResidueValuationSubring
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_regularProlongation_mem_integers_iff_of_le
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_forall_mul_eq_sum_add_sum_inv_pow_mul_of_sum_finrank_eq
+public import Theorems.Thm_ValuationRing_exists_ne_zero_forall_smul_eq_zero_of_module_finite
+public import Theorems.Thm_IsLocalRing_exists_sub_algebraMap_mem_map_maximalIdeal_of_mul_self_sub_mem_of_smul_eq_add
+public import Theorems.Thm_IsLocalRing_exists_dvd_pow_of_krullDimLE_one
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_residue_eq_algebraMap_of_le_of_forall_residue_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_eq_algebraMap_add_mul_of_valuation_lt_one_of_krullDimLE_one
 
 open Polynomial AlgebraicCurve IsLocalRing
@@ -74,8 +78,7 @@ theorem X_pow (m : ℕ) : IsGoodAt A m ((X : L[X]) ^ m) := by
   rw [coeff_X_pow, if_neg hj, map_zero]
   exact zero_lt_one
 
-theorem one : IsGoodAt A 0 (1 : L[X]) := by
-  simpa using X_pow (A := A) 0
+theorem one : IsGoodAt A 0 (1 : L[X]) := X_pow (A := A) 0
 
 theorem reflect {t : L[X]} (ht : IsGoodAt A 0 t) (N : ℕ) : IsGoodAt A N (reflect N t) := by
   refine ⟨?_, fun j hj => ?_⟩
@@ -186,7 +189,7 @@ theorem valuation_algebraMap_eq_one {a : L} (ha : A.valuation a = 1) :
   have haA : a ∈ A := (A.valuation_le_one_iff a).mp ha.le
   have hu : IsUnit (⟨a, haA⟩ : A) := (A.valuation_eq_one_iff _).mpr ha
   have := (R.integers.valuation_eq_one_iff (cst R ⟨a, haA⟩)).mp (hu.map (cst R))
-  simpa using this
+  exact this
 
 theorem valuation_aeval_eq_one {g : F} (hg : g ∈ R.integers) {t : L[X]} (ht : IsGoodAt A 0 t) :
     R.integers.valuation (aeval g t) = 1 := by
@@ -316,7 +319,7 @@ theorem exists_indicator (M : Submodule k (∀ i, Fb i))
   have hφ : ∀ c i, φ c i = algebraMap k (Fb i) ((cv i₀ - c)⁻¹ * (cv i - c)) := fun c i => by
     show ((cv i₀ - c)⁻¹ • (h - fun i => algebraMap k (Fb i) c)) i = _
     rw [Pi.smul_apply, Pi.sub_apply, hcv i, Algebra.smul_def]
-    simp only [map_mul, map_sub, map_inv₀]
+    simp only [map_mul, map_sub]
   set e : ∀ i, Fb i := ∏ c ∈ sV, φ c with he_def
   have he : ∀ i, e i = algebraMap k (Fb i) (∏ c ∈ sV, (cv i₀ - c)⁻¹ * (cv i - c)) := fun i => by
     rw [he_def, Finset.prod_apply, map_prod]
@@ -1062,7 +1065,7 @@ theorem exists_torsion_killer₁
         = c⁻¹ • ∑ σ, lp σ * z σ + c⁻¹ • ∑ σ, lm σ * ((f⁻¹) ^ m₀ * z σ) +
           ∑ σ, ∑ k : Fin m₀, algebraMap L F (a σ k / c) * ((f⁻¹) ^ (k : ℕ) * z σ) := by
       rw [← Subalgebra.val_apply, map_add, map_add, map_sum]
-      simp only [map_sum, Subalgebra.val_apply, Subalgebra.coe_inclusion, hxP, hxP',
+      simp only [map_sum, Subalgebra.coe_inclusion, hxP, hxP',
         Algebra.smul_def]
       rfl
     have hy : y = Subalgebra.inclusion hP xP + Subalgebra.inclusion hP' xP' +

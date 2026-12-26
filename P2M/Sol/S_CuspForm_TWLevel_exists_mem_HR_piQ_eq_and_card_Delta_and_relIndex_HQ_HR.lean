@@ -1,5 +1,10 @@
-import Definitions.Def_CuspForm_TWLevelHeckeModule
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_TWLevelHeckeModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_TWLevel_exists_mem_HR_piQ_eq_and_card_Delta_and_relIndex_HQ_HR
 
 set_option autoImplicit false
@@ -30,11 +35,11 @@ theorem exists_unitsSection {L q : ℕ} [NeZero L] (hqL : q ∣ L) (hcop : Nat.C
   refine ⟨(Units.map (f : ZMod q × ZMod (L / q) →* ZMod L)).comp
       (Units.map (MonoidHom.inl (ZMod q) (ZMod (L / q)))), fun a => ⟨?_, ?_⟩⟩
   · refine Units.ext ?_
-    simp only [ZMod.unitsMap_def, MonoidHom.comp_apply, Units.coe_map, MonoidHom.inl_apply,
+    simp only [ZMod.unitsMap_def, Units.coe_map, MonoidHom.inl_apply,
       MonoidHom.coe_coe]
     exact h1 _
   · refine Units.ext ?_
-    simp only [ZMod.unitsMap_def, MonoidHom.comp_apply, Units.coe_map, MonoidHom.inl_apply,
+    simp only [MonoidHom.comp_apply, Units.coe_map, MonoidHom.inl_apply,
       MonoidHom.coe_coe, Units.val_one]
     exact h2 _
 

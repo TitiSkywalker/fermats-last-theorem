@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XZeroPM_ker_mem_minimalPrimes_span_of_map_jChartFin_eq_jGeomGen_gamma0_mul
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ theorem map_ne_zero_of_isPrimitive {k : Type*} [Field k] (p : ℕ) [Fact p.Prime
   have hdvd : ∀ n, (p : ℤ) ∣ g.coeff n := by
     intro n
     have := congrArg (fun q => q.coeff n) h
-    simp only [coeff_map, eq_intCast, coeff_zero] at this
+    simp only [coeff_map, coeff_zero] at this
     exact (CharP.intCast_eq_zero_iff k p _).mp this
   have hC : C (p : ℤ) ∣ g := (C_dvd_iff_dvd_coeff _ _).mpr hdvd
   have hu := (isPrimitive_iff_isUnit_of_C_dvd.mp hg) _ hC

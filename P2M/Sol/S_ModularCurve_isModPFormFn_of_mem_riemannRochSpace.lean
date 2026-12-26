@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_ModularCurve_ModPFormFn
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_forall_mem_toValuationSubring
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_ModularCurve_ModPFormFn
+public import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_forall_mem_toValuationSubring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isModPFormFn_of_mem_riemannRochSpace
 
 set_option autoImplicit false
@@ -159,14 +163,14 @@ theorem solution
       · rw [if_pos h0, if_pos h1] at hDw
         have e1 := Int.ediv_mul_le (2 * (m : ℤ) * w.ord j) (by norm_num : (3 : ℤ) ≠ 0)
         have e2 := Int.ediv_mul_le ((m : ℤ) * w.ord (j - algebraMap K _ 1728)) (by norm_num : (2 : ℤ) ≠ 0)
-        push_cast; nlinarith
+        push_cast; linarith
       · rw [if_pos h0, if_neg h1, add_zero] at hDw
         have e1 := Int.ediv_mul_le (2 * (m : ℤ) * w.ord j) (by norm_num : (3 : ℤ) ≠ 0)
         push_cast; nlinarith
       · rw [if_neg h0, if_pos h1, zero_add] at hDw
         have e2 := Int.ediv_mul_le ((m : ℤ) * w.ord (j - algebraMap K _ 1728)) (by norm_num : (2 : ℤ) ≠ 0)
         have : w.ord j = 0 := le_antisymm (not_lt.1 h0) hj
-        rw [this]; push_cast; nlinarith
+        rw [this]; push_cast; linarith
       · rw [if_neg h0, if_neg h1, add_zero] at hDw
         have : w.ord j = 0 := le_antisymm (not_lt.1 h0) hj
         rw [this]; push_cast; nlinarith
@@ -175,14 +179,14 @@ theorem solution
       · have hc : w.ord (j - algebraMap K _ 1728) = w.ord j := ord_sub_algebraMap_eq_of_ord_neg w hj0 1728 hneg
         rw [if_neg (show ¬ 0 < w.ord j from by omega), if_neg (show ¬ 0 < w.ord (j - algebraMap K _ 1728) from by omega),
           if_pos hneg, zero_add, zero_add] at hDw
-        rw [hc]; nlinarith
+        rw [hc]; linarith
       · have hc0 : 0 ≤ w.ord (j - algebraMap K _ 1728) :=
           ord_nonneg_of_mem w (w.toValuationSubring.sub_mem (hjm hzero.ge) (w.algebraMap_mem' _))
         rw [if_neg (show ¬ 0 < w.ord j from by omega), if_neg (show ¬ w.ord j < 0 from by omega), zero_add, add_zero] at hDw
         by_cases h1 : 0 < w.ord (j - algebraMap K _ 1728)
         · rw [if_pos h1] at hDw
           have e2 := Int.ediv_mul_le ((m : ℤ) * w.ord (j - algebraMap K _ 1728)) (by norm_num : (2 : ℤ) ≠ 0)
-          rw [hzero]; nlinarith
+          rw [hzero]; linarith
         · rw [if_neg h1] at hDw
           rw [hzero]; nlinarith
 

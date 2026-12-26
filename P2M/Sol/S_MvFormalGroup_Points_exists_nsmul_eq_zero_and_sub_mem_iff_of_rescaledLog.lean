@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_MvPowerSeries_RestrictedEvalV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_MvPowerSeries_RestrictedEvalV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_Points_exists_nsmul_eq_zero_and_sub_mem_iff_of_rescaledLog
 
 set_option autoImplicit false
@@ -77,7 +83,7 @@ theorem adicEval_sub_adicEval_mem [Finite σ] (J : Ideal Y) [IsAdicComplete J Y]
     rw [← mul_sub]
     refine Ideal.mul_mem_left _ _ ?_
 
-    simp only [monom, Finsupp.prod]
+    simp only [monom]
     have key : ∀ (s : Finset σ), (∏ i ∈ s, x i ^ m i) - (∏ i ∈ s, x' i ^ m i) ∈ J ^ N := by
       intro s
       induction s using Finset.induction_on with

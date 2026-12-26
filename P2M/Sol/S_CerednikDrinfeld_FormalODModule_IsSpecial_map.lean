@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_IsSpecial_map
 
 set_option autoImplicit false
@@ -57,9 +63,9 @@ theorem invertible_span_image [Algebra B B'] (Z O : Submodule B (Fin 2 → B)) (
         rw [← TensorProduct.tmul_sum]
         have hz : (∑ i, (z : Fin 2 → B) i • r (Pi.single i 1)) = z := by
           have h1 : (∑ i, (z : Fin 2 → B) i • (Pi.single i 1 : Fin 2 → B)) = z := by
-            simpa [Pi.basisFun_apply, Pi.basisFun_repr] using (Pi.basisFun B (Fin 2)).sum_repr (z : Fin 2 → B)
+            simpa [Pi.basisFun_apply] using (Pi.basisFun B (Fin 2)).sum_repr (z : Fin 2 → B)
           calc (∑ i, (z : Fin 2 → B) i • r (Pi.single i 1)) = r (∑ i, (z : Fin 2 → B) i • (Pi.single i 1 : Fin 2 → B)) := by
-                simp [map_sum, map_smul]
+                simp [map_sum]
             _ = z := by rw [h1, hr]
         rw [hz, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
   have hinj : Function.Injective φ := fun x y hxy => by rw [← hs x, ← hs y, hxy]
@@ -120,11 +126,11 @@ variable {p : ℕ} [Fact p.Prime]
 
 theorem mem_lieZero_iff (j : Zp2 p →+* B) (X : FormalODModule p B) (v : Fin 2 → B) :
     v ∈ X.lieZero j ↔ ∀ a, X.lieAct a v = j a • v := by
-  simp [FormalODModule.lieZero, Submodule.mem_iInf, LinearMap.mem_ker, sub_eq_zero]
+  simp [FormalODModule.lieZero, Submodule.mem_iInf, sub_eq_zero]
 
 theorem mem_lieOne_iff (j : Zp2 p →+* B) (X : FormalODModule p B) (v : Fin 2 → B) :
     v ∈ X.lieOne j ↔ ∀ a, X.lieAct a v = j (WittVector.frobenius a) • v := by
-  simp [FormalODModule.lieOne, Submodule.mem_iInf, LinearMap.mem_ker, sub_eq_zero]
+  simp [FormalODModule.lieOne, Submodule.mem_iInf, sub_eq_zero]
 
 end SBC
 
@@ -141,7 +147,7 @@ theorem solution
 
   have hlin : ∀ a, MvFormalGroup.linearPart ((X.map f).act a) = (MvFormalGroup.linearPart (X.act a)).map f := by
     intro a; ext i k
-    simp [MvFormalGroup.linearPart, FormalODModule.map_act, Series.map, MvPowerSeries.coeff_map]
+    simp [MvFormalGroup.linearPart, Series.map, MvPowerSeries.coeff_map]
   have hlie : ∀ (a : Zp2 p) (v : Fin 2 → B), ι (X.lieAct a v) = (X.map f).lieAct a (ι v) := by
     intro a v; funext i
     change f ((MvFormalGroup.linearPart (X.act a)).mulVec v i) =
@@ -179,7 +185,7 @@ theorem solution
       rw [hι]
       by_cases hk : k = i
       · subst hk; simp
-      · simp [Pi.single_apply, hk]
+      · simp [hk]
     rw [hw]
     refine Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ ?_
     have hei : (Pi.single i 1 : Fin 2 → B) ∈ X.lieZero j ⊔ X.lieOne j := by

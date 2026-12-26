@@ -1,7 +1,12 @@
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Field.GeomSum
-import Mathlib.Data.Nat.Factorization.Basic
-import P2M.Util
+module
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Algebra.Field.GeomSum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgEquiv_apply_eq_inv_of_pow_eq_one
 
 namespace AlgEquiv

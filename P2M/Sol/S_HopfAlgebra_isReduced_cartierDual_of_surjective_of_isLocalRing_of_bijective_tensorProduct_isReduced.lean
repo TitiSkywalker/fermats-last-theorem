@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_isReduced_cartierDual_of_surjective_of_isLocalRing_of_bijective_tensorProduct_isReduced
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem eq_zero_or_eq_one_of_isIdempotentElem_of_isLocalRing {L : Type*} [CommRi
   · left
     obtain ⟨u, hu⟩ := hu
     have := congrArg (fun y => y * (↑u⁻¹ : L)) h0
-    simpa [mul_assoc, hu.symm] using this
+    simpa [hu.symm] using this
 
 theorem algHom_apply_eq_algebraMap_counit
     {K : Type*} [Field K] {E : Type*} [CommRing E] [Bialgebra K E] [Module.Finite K E] [IsReduced E]
@@ -43,7 +49,7 @@ theorem algHom_apply_eq_algebraMap_counit
   have hxe : ∀ y ∈ I, y = y * e := by
     intro y hy
     have hyJ : y * e' ∈ (J : Submodule E E) := by
-      simpa [smul_eq_mul] using J.smul_mem y he'
+      simpa using J.smul_mem y he'
     have hyI : y * e' ∈ I := I.mul_mem_right _ hy
     have h0 : y * e' = 0 := by
       have : y * e' ∈ (I ⊓ J : Submodule E E) := ⟨hyI, hyJ⟩
@@ -51,7 +57,7 @@ theorem algHom_apply_eq_algebraMap_counit
     calc y = y * (e + e') := by rw [hee', mul_one]
       _ = y * e := by rw [mul_add, h0, add_zero]
 
-  have heI : Coalgebra.counit (R := K) e = 0 := by simpa [hI, RingHom.mem_ker] using he
+  have heI : Coalgebra.counit (R := K) e = 0 := by simpa [hI] using he
   have hfe : f e = 0 := by
     have hid : IsIdempotentElem (f e) := by
       change f e * f e = f e
@@ -65,7 +71,7 @@ theorem algHom_apply_eq_algebraMap_counit
   have hfI : ∀ y ∈ I, f y = 0 := fun y hy => by rw [hxe y hy, map_mul, hfe, mul_zero]
 
   have hx : x - algebraMap K E (Coalgebra.counit x) ∈ I := by
-    simp [hI, RingHom.mem_ker, Bialgebra.counitAlgHom_apply]
+    simp [hI, Bialgebra.counitAlgHom_apply]
   have := hfI _ hx
   rwa [map_sub, AlgHom.commutes, sub_eq_zero] at this
 

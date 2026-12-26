@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_AlgebraicCurve_mul_mem_lSpace_nsmul_succ_and_reflects_of_poleDivisor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_mul_mem_lSpace_nsmul_succ_and_reflects_of_poleDivisor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_linearIndependent_pow_mul_of_flagAdaptedBasisAt_of_ell_eq
 
 set_option autoImplicit false
@@ -26,7 +31,7 @@ theorem solution
   have hD0 : 0 ≤ D := fun v => by simp [hD v]
   have hmono : ∀ {a b : ℕ}, a ≤ b → (LSpace (a • D) : Submodule K F) ≤ LSpace (b • D) := by
     intro a b hab; refine lSpace_mono ?_
-    intro v; simpa using nsmul_le_nsmul_left (hD0 v) hab
+    intro v; exact nsmul_le_nsmul_left (hD0 v) hab
   have hmem : ∀ σ j, x ^ j * y σ ∈ LSpace ((j + e σ) • D) := by
     intro σ j
     induction j with
@@ -66,7 +71,7 @@ theorem solution
         change (q.2 : ℕ) + e q.1 ≤ N; have h := q.2.isLt; omega⟩
       left_inv := fun p => rfl
       right_inv := fun q => rfl }
-    simp [Fintype.card_congr eqv, Fintype.card_sigma]
+    simp [Fintype.card_congr eqv]
 
   have hceq_at : ∀ N ≤ M₀ + 1,
       Fintype.card {p : Fin d' × ℕ // p.2 + e p.1 ≤ N}
@@ -162,7 +167,7 @@ theorem solution
     intro a b h; simp only [Subtype.mk.injEq] at h; exact Subtype.ext h
   have key := (linearIndependent_iff'.mp hLI)
     (s.attach.map ⟨_, hlinj⟩) (fun q => c q.val)
-  simp only [Finset.sum_map, Function.Embedding.coeFn_mk] at key
+  simp only [Finset.sum_map] at key
   have hc' : ∑ q ∈ s.attach,
       c q.val • (x ^ (q : Fin d' × ℕ).2 * y (q : Fin d' × ℕ).1) = 0 := by
     rw [Finset.sum_attach s (fun q => c q • (x ^ q.2 * y q.1))]; exact hc

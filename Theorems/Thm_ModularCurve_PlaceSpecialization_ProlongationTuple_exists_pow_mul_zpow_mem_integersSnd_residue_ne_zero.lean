@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_ProlongationTuple
-import P2M.Util
-import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_pow_mul_zpow_mem_integersSnd_residue_ne_zero
+module
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_pow_mul_zpow_mem_integersSnd_residue_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 400000
 open AlgebraicCurve ModularCurve
 

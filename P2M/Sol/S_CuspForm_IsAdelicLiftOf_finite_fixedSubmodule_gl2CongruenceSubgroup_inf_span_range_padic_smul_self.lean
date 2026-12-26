@@ -1,13 +1,16 @@
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-import Theorems.Thm_CuspForm_finiteDimensional_of_isArithmetic
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
+public import Theorems.Thm_CuspForm_finiteDimensional_of_isArithmetic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_finite_fixedSubmodule_gl2CongruenceSubgroup_inf_span_range_padic_smul_self
 
 set_option autoImplicit false
@@ -52,7 +55,7 @@ private theorem mapMatrix_injective {A B : Type*} [Semiring A] [Semiring B] {f :
     (hf : Function.Injective f) :
     Function.Injective ((RingHom.mapMatrix f : Matrix (Fin 2) (Fin 2) A →+* _)) := fun M N h => by
   ext i j
-  exact hf (by simpa [RingHom.mapMatrix_apply, Matrix.map_apply] using congrFun (congrFun h i) j)
+  exact hf (by simpa [RingHom.mapMatrix_apply] using congrFun (congrFun h i) j)
 
 private theorem exists_glMap_eq {R : Type*} [CommRing R] {K : Type*} [CommRing K]
     (f : R →+* K) (hf : Function.Injective f) (x : GL (Fin 2) K)
@@ -358,7 +361,7 @@ private theorem dense_ratPoints :
     Rat.denseRange_cast.prod Rat.denseRange_cast
   have h2 : {w : ℂ | w.re ∈ Set.range ((↑) : ℚ → ℝ) ∧ w.im ∈ Set.range ((↑) : ℚ → ℝ)} =
       Complex.equivRealProdCLM ⁻¹' (Set.range ((↑) : ℚ → ℝ) ×ˢ Set.range ((↑) : ℚ → ℝ)) := by
-    ext w; simp [Set.mem_prod]
+    ext w; simp
   have hS : Dense {w : ℂ | w.re ∈ Set.range ((↑) : ℚ → ℝ) ∧ w.im ∈ Set.range ((↑) : ℚ → ℝ)} := by
     rw [h2]; exact h1.preimage Complex.equivRealProdCLM.toHomeomorph.isOpenMap
   exact hS.preimage UpperHalfPlane.isOpenEmbedding_coe.isOpenMap
@@ -372,7 +375,7 @@ private theorem exists_glFin_eq_one_and_smul_I_eq (z : UpperHalfPlane) (hx : (z 
   have hy0 : (0 : ℝ) < y := by rw [hy]; exact z.im_pos
   have hyq : (0 : ℚ) < y := by exact_mod_cast hy0
   let A : Matrix (Fin 2) (Fin 2) ℚ := !![y, x; 0, 1]
-  have hdetA : A.det = y := by simp [A, Matrix.det_fin_two_of]
+  have hdetA : A.det = y := by simp [A]
   let γ : GL (Fin 2) ℚ := Matrix.GeneralLinearGroup.mkOfDetNeZero A (by rw [hdetA]; exact hyq.ne')
   let h : AdelicGL2 (𝓞 ℚ) ℚ :=
     globalPoints (𝓞 ℚ) ℚ γ * finEmbed (𝓞 ℚ) ℚ (glFin (𝓞 ℚ) ℚ (globalPoints (𝓞 ℚ) ℚ γ))⁻¹
@@ -395,7 +398,7 @@ private theorem exists_glFin_eq_one_and_smul_I_eq (z : UpperHalfPlane) (hx : (z 
   apply UpperHalfPlane.ext
   rw [UpperHalfPlane.coe_smul_of_det_pos hdetpos]
   simp only [UpperHalfPlane.num, UpperHalfPlane.denom, hPmat, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, UpperHalfPlane.coe_I,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', UpperHalfPlane.coe_I,
     Complex.ofReal_zero, zero_mul, zero_add, Complex.ofReal_one, div_one]
   apply Complex.ext <;> simp [← hx, ← hy]
 
@@ -679,14 +682,14 @@ private theorem glFin_globalPoints_eq_map (δ : GL (Fin 2) ℚ) :
 
 private theorem mapGL_entry_int (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (a b : Fin 2) :
     ∃ n : ℤ, ((Matrix.SpecialLinearGroup.mapGL ℚ γ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) a b = n :=
-  ⟨γ a b, by simp [Matrix.SpecialLinearGroup.mapGL]⟩
+  ⟨γ a b, by simp⟩
 
 private theorem mapGL_lowerLeft_of_mem_Gamma0 {N : ℕ} {γ : Matrix.SpecialLinearGroup (Fin 2) ℤ}
     (hγ : γ ∈ CongruenceSubgroup.Gamma0 N) :
     ∃ m : ℤ, ((Matrix.SpecialLinearGroup.mapGL ℚ γ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) 1 0 = (N : ℚ) * m := by
   obtain ⟨m, hm⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd (γ 1 0) N).mp (CongruenceSubgroup.Gamma0_mem.mp hγ)
   refine ⟨m, ?_⟩
-  simp [Matrix.SpecialLinearGroup.mapGL, hm]
+  simp [hm]
 
 private theorem glFin_globalPoints_mapGL_mem_finiteLevelZero {N : ℕ} (hN : N ≠ 0)
     {γ : Matrix.SpecialLinearGroup (Fin 2) ℤ}
@@ -705,12 +708,12 @@ private theorem map_castHom_mapGL (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
     Matrix.GeneralLinearGroup.map (Rat.castHom ℝ) (Matrix.SpecialLinearGroup.mapGL ℚ γ)
       = Matrix.SpecialLinearGroup.mapGL ℝ γ := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp [Matrix.SpecialLinearGroup.mapGL]
+  simp
 
 private theorem mapGL_mem_GLPos (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
     (Matrix.SpecialLinearGroup.mapGL ℝ γ : GL (Fin 2) ℝ) ∈ Matrix.GLPos (Fin 2) ℝ := by
   rw [Matrix.mem_glpos]
-  simp [Matrix.SpecialLinearGroup.mapGL]
+  simp
 
 private theorem exists_eq_sum_of_mem_slashSpan {F : UpperHalfPlane → ℂ} (hF : F ∈ slashSpan g) :
     ∃ (ι : Type) (_ : Fintype ι) (c : ι → ℂ) (β : ι → GL (Fin 2) ℚ),
@@ -805,7 +808,7 @@ private theorem glMap_padicInt_injective :
   apply hf
   have := congrArg (fun M => M i j) hAB
   simpa [RingHom.mapMatrix_apply, Matrix.map_apply, RingHom.toMonoidHom_eq_coe,
-    MonoidHom.coe_comp, MonoidHom.coe_coe] using this
+    MonoidHom.coe_coe] using this
 
 variable (a : ℕ)
 
@@ -867,7 +870,7 @@ private theorem finiteIndex_gl2CongruenceSubgroup_subgroupOf_padicK1 (m a : ℕ)
   refine ⟨entry_norm_le_of_mem_ker_reductionHom q a m k hk, ?_⟩
   have hkinv : k⁻¹ ∈ (reductionHom q a m).ker := (reductionHom q a m).ker.inv_mem hk
   have := entry_norm_le_of_mem_ker_reductionHom q a m k⁻¹ hkinv
-  simpa using this
+  exact this
 
 end PadicReduction
 
@@ -955,10 +958,10 @@ private theorem finComponent_glFin_globalPoints_mapGL (γ : SL(2, ℤ)) :
     (((Matrix.SpecialLinearGroup.mapGL ℚ γ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) a b)) (padicPlace q) = _
   have h1 : ((Matrix.SpecialLinearGroup.mapGL ℚ γ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) a b =
       ((γ a b : ℤ) : ℚ) := by
-    simp [Matrix.SpecialLinearGroup.mapGL]
+    simp
   have h2 : ((Matrix.SpecialLinearGroup.mapGL ℤ_[q] γ : GL (Fin 2) ℤ_[q]) : Matrix (Fin 2) (Fin 2) ℤ_[q]) a b
       = ((γ a b : ℤ) : ℤ_[q]) := by
-    simp [Matrix.SpecialLinearGroup.mapGL]
+    simp
   rw [h1, h2, DescentSupportB.algebraMap_intCast_apply_padicPlace_eq]
 
 private theorem dvd_entry_sub_one_of_mem_Gamma {N : ℕ} {γ : SL(2, ℤ)} (hγ : γ ∈ CongruenceSubgroup.Gamma N)
@@ -971,10 +974,10 @@ private theorem dvd_entry_sub_one_of_mem_Gamma {N : ℕ} {γ : SL(2, ℤ)} (hγ 
   have d10 : (N : ℤ) ∣ γ 1 0 - 0 := e (γ 1 0) 0 (by rw [Int.cast_zero]; exact h10)
   have d11 : (N : ℤ) ∣ γ 1 1 - 1 := e (γ 1 1) 1 (by rw [Int.cast_one]; exact h11)
   fin_cases i <;> fin_cases j
-  · simpa using d00
-  · simpa using d01
-  · simpa using d10
-  · simpa using d11
+  · exact d00
+  · exact d01
+  · exact d10
+  · exact d11
 
 private theorem ι_mapGL_mem_gl2CongruenceSubgroup {N n : ℕ} (hqN : q ^ n ∣ N) {γ : SL(2, ℤ)}
     (hγ : γ ∈ CongruenceSubgroup.Gamma N) :
@@ -989,7 +992,7 @@ private theorem ι_mapGL_mem_gl2CongruenceSubgroup {N n : ℕ} (hqN : q ^ n ∣ 
       rw [Matrix.sub_apply, coe_ι, Matrix.map_apply, PadicInt.algebraMap_apply]
       have h2 : ((Matrix.SpecialLinearGroup.mapGL ℤ_[q] γ : GL (Fin 2) ℤ_[q]) : Matrix (Fin 2) (Fin 2) ℤ_[q]) i j
           = ((γ i j : ℤ) : ℤ_[q]) := by
-        simp [Matrix.SpecialLinearGroup.mapGL]
+        simp
       rw [h2, PadicInt.coe_intCast, Int.cast_sub]
       simp only [Matrix.one_apply]
       split_ifs <;> simp
@@ -1184,7 +1187,7 @@ theorem solution
   · have h1 : (Quotient.out (QuotientGroup.mk (⟨k, hk⟩ : K₀) : K₀ ⧸ H) : K₀)⁻¹ * ⟨k, hk⟩ ∈ H :=
       QuotientGroup.eq.mp (QuotientGroup.out_eq' _)
     have h2 := Subgroup.mem_subgroupOf.mp h1
-    simpa using h2
+    exact h2
   · have hL : L (y - y') = 0 := by rw [map_sub, hyy, sub_self]
     have hj := congrFun hL (QuotientGroup.mk (⟨k, hk⟩ : K₀))
     change rd (y - y').1 _ = 0 at hj

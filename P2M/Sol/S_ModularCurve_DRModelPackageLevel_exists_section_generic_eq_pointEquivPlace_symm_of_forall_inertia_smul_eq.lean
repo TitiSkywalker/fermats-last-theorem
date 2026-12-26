@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_NodeDepth
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_ModularCurve_NodeDepth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_exists_section_generic_eq_pointEquivPlace_symm_of_forall_inertia_smul_eq
 
 set_option autoImplicit false
@@ -52,7 +56,7 @@ private theorem descent_fixedField
     rw [IntermediateField.mem_fixedField_iff]
     intro g hg
     have := congrArg (fun ψ => ψ.hom r) (hφinv g hg)
-    simpa using this
+    exact this
 
   let φ₁ : Γ(X, U) →+* ↥(IntermediateField.fixedField Γ) :=
     { toFun := fun r => ⟨φ.hom r, hmem r⟩
@@ -150,7 +154,7 @@ theorem solution
     congr 1
     ext r
     have := congrArg (fun t : CommRingCat.of (DRLevel.R q) ⟶ CommRingCat.of (AlgebraicClosure ℚ) => t.hom r) h2
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp, Function.comp_apply] at this ⊢
+    simp only [CommRingCat.hom_ofHom, RingHom.coe_comp, Function.comp_apply] at this ⊢
     first
       | exact this
       | exact_mod_cast this

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_eq_of_baseChange_eq
 
 universe u v
@@ -22,7 +28,7 @@ theorem tmul_one_injective
   intro a b hab
   have key : ((Algebra.linearMap R K).rTensor M) ((TensorProduct.lid R M).symm a) =
       ((Algebra.linearMap R K).rTensor M) ((TensorProduct.lid R M).symm b) := by
-    simpa [LinearMap.rTensor_tmul] using hab
+    simpa using hab
   exact (TensorProduct.lid R M).symm.injective (h1 key)
 
 end HopfAlgebra.EqOfBaseChange
@@ -38,5 +44,5 @@ theorem solution
     φ = ψ := by
   refine DFunLike.ext _ _ fun x => ?_
   have hx := LinearMap.congr_fun h ((1 : K) ⊗ₜ[R] x)
-  simp only [LinearMap.baseChange_tmul, AlgHom.toLinearMap_apply] at hx
+  simp only [LinearMap.baseChange_tmul] at hx
   exact tmul_one_injective K H' hx

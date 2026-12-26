@@ -1,12 +1,17 @@
-import Mathlib.RingTheory.HopfAlgebra.TensorProduct
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.FiniteStability
-import Mathlib.RingTheory.Nullstellensatz
-import Mathlib.RingTheory.MvPolynomial.Localization
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import P2M.Util
+module
+public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.FiniteStability
+public import Mathlib.RingTheory.Nullstellensatz
+public import Mathlib.RingTheory.MvPolynomial.Localization
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_nonempty_algEquiv_int_of_subsingleton_ringHom_algebraicClosure_rat
 
 set_option autoImplicit false
@@ -93,7 +98,7 @@ theorem includeRight_injective {R : Type*} [CommRing R] [Algebra ℤ R]
   have hcast : Function.Injective (Algebra.linearMap ℤ ℚ) := by
     intro a b h
     have h' : (a : ℚ) = (b : ℚ) := by
-      simpa [Algebra.linearMap_apply] using h
+      simpa using h
     exact_mod_cast h'
   have hr : Function.Injective (LinearMap.rTensor R (Algebra.linearMap ℤ ℚ)) :=
     Module.Flat.rTensor_preserves_injective_linearMap (M := R) _ hcast
@@ -102,7 +107,7 @@ theorem includeRight_injective {R : Type*} [CommRing R] [Algebra ℤ R]
       (LinearMap.rTensor R (Algebra.linearMap ℤ ℚ)) ((TensorProduct.lid ℤ R).symm z) := by
     intro z
     simp [Algebra.TensorProduct.includeRight_apply, TensorProduct.lid_symm_apply,
-      LinearMap.rTensor_tmul, Algebra.linearMap_apply]
+      Algebra.linearMap_apply]
   rw [key a, key b] at hab
   exact (TensorProduct.lid ℤ R).symm.injective (hr hab)
 

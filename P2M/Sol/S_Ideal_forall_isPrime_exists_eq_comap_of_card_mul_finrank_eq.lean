@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Ideal_forall_isPrime_mem_of_sum_finrank_quotient_eq_finrank
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_forall_isPrime_mem_of_sum_finrank_quotient_eq_finrank
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_forall_isPrime_exists_eq_comap_of_card_mul_finrank_eq
 
 set_option autoImplicit false

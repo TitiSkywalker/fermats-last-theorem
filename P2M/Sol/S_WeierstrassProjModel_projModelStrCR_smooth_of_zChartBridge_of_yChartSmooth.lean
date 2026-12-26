@@ -1,15 +1,16 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.RingTheory.RingHom.Smooth
-import Mathlib.RingTheory.MvPolynomial.Ideal
-import Mathlib.RingTheory.RingHom.LocallyStandardSmooth
-import Mathlib.RingTheory.Smooth.StandardSmooth
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_projModelStrCR_smooth_of_zChartBridge_of_yChartSmooth
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 namespace HomogeneousIdealQuotientGrading
 p2m_export "HomogeneousIdealQuotientGrading" "quotGrading quotGradingSubmodule mem_quotGradingSubmodule_iff mk_mem_quotGradingSubmodule decompose_quotGradingSubmodule_mk_apply"
@@ -41,7 +42,7 @@ variable {σ R : Type*} [CommSemiring R]
 private theorem constantCoeff_eq_zero_of_isHomogeneous_of_ne_zero {p : MvPolynomial σ R} {n : ℕ}
     (hp : p.IsHomogeneous n) (hn : n ≠ 0) :
     constantCoeff p = 0 :=
-  hp.coeff_eq_zero (by simpa using hn.symm)
+  hp.coeff_eq_zero (hn.symm)
 
 private theorem span_le_ker_constantCoeff_of_forall_constantCoeff_eq_zero
     {S : Set (MvPolynomial σ R)} (h : ∀ p ∈ S, constantCoeff p = 0) :
@@ -153,13 +154,13 @@ private theorem kw_no3a_wdp_mprt_pmsCR_ambient_irrelevant_le_span_X :
     · have hmem : ((DirectSum.decompose (homogeneousSubmodule (Fin 3) R) p n
           : MvPolynomial (Fin 3) R)).IsHomogeneous n :=
         (MvPolynomial.mem_homogeneousSubmodule _ _).mp (SetLike.coe_mem _)
-      exact hmem.coeff_eq_zero (by simpa using Ne.symm h0)
+      exact hmem.coeff_eq_zero (Ne.symm h0)
   rw [← Set.image_univ, MvPolynomial.mem_ideal_span_X_image]
   intro m hm
   have hmne : m ≠ 0 := by
     rintro rfl; exact (MvPolynomial.mem_support_iff.mp hm) hc0
   obtain ⟨l, hl⟩ := Finsupp.ne_iff.mp hmne
-  exact ⟨l, Set.mem_univ l, by simpa using hl⟩
+  exact ⟨l, Set.mem_univ l, hl⟩
 
 private theorem kw_no3a_wdp_mprt_pmsCR_irrelevant_le_span_mk_X
     (V : WeierstrassCurve.Projective R) :
@@ -539,7 +540,7 @@ private theorem kw_no3a_wdp_mprt_spdCR_fromIterated_toIterated :
       = RingHom.id (MvPolynomial (Fin 2) R) := by
   apply MvPolynomial.ringHom_ext
   · intro r
-    simp [kw_no3a_wdp_mprt_spdCR_fromIteratedRH, kw_no3a_wdp_mprt_spdCR_toIterated]
+    simp [kw_no3a_wdp_mprt_spdCR_fromIteratedRH]
   · intro i
     fin_cases i <;>
       simp [kw_no3a_wdp_mprt_spdCR_fromIteratedRH, kw_no3a_wdp_mprt_spdCR_toIterated]
@@ -567,7 +568,7 @@ private theorem kw_no3a_wdp_mprt_spdCR_toIterated_bijective :
   · intro y
     refine ⟨kw_no3a_wdp_mprt_spdCR_fromIteratedRH y, ?_⟩
     have := DFunLike.congr_fun (kw_no3a_wdp_mprt_spdCR_toIterated_fromIterated (R := R)) y
-    simpa [RingHom.comp_apply] using this
+    simpa using this
 
 private noncomputable def kw_no3a_wdp_mprt_spdCR_bivariateEquiv :
     MvPolynomial (Fin 2) R ≃ₐ[R] Polynomial (Polynomial R) :=
@@ -611,7 +612,7 @@ private theorem kw_no3a_wdp_mprt_spdCR_bivariateEquiv_pderiv0_W_mv
     kw_no3a_wdp_mprt_spdCR_bivariateEquiv, AlgEquiv.ofBijective_apply,
     kw_no3a_wdp_mprt_spdCR_toIterated, map_mul, map_pow, map_ofNat, map_natCast,
     MvPolynomial.aeval_X, MvPolynomial.aeval_C, WeierstrassCurve.Affine.polynomialX,
-    Matrix.cons_val_zero, Matrix.cons_val_one, kw_no3a_wdp_mprt_spdCR_algebraMap_polyPoly]
+    Matrix.cons_val_zero, kw_no3a_wdp_mprt_spdCR_algebraMap_polyPoly]
   push_cast
   ring
 
@@ -627,7 +628,7 @@ private theorem kw_no3a_wdp_mprt_spdCR_bivariateEquiv_pderiv1_W_mv
     kw_no3a_wdp_mprt_spdCR_bivariateEquiv, AlgEquiv.ofBijective_apply,
     kw_no3a_wdp_mprt_spdCR_toIterated, map_mul, map_pow, map_ofNat, map_natCast, sub_zero,
     MvPolynomial.aeval_X, MvPolynomial.aeval_C, WeierstrassCurve.Affine.polynomialY,
-    Matrix.cons_val_zero, Matrix.cons_val_one, kw_no3a_wdp_mprt_spdCR_algebraMap_polyPoly]
+    Matrix.cons_val_zero, kw_no3a_wdp_mprt_spdCR_algebraMap_polyPoly]
   push_cast
   ring
 
@@ -854,7 +855,7 @@ private theorem kw_no3a_wdp_mprt_pstCR_affinePartialsSpanTopCR
   have hYM : V.toAffine.polynomialY ∈ M := by
     have h1 : kw_no3a_wdp_mprt_acsCR_mkPartial V 1 ∈ m := hle (Ideal.subset_span ⟨1, rfl⟩)
     simp only [kw_no3a_wdp_mprt_acsCR_mkPartial, Matrix.cons_val_one, Matrix.head_cons,
-      M, Ideal.mem_comap] at h1
+      M] at h1
     exact h1
   exact kw_no3a_wdp_mprt_pstCR_no_maximal_over_triple V M hMmax hWM hXM hYM
 

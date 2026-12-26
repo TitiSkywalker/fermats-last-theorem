@@ -1,21 +1,20 @@
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.RingTheory.DedekindDomain.Dvr
-import Mathlib.RingTheory.Localization.LocalizationLocalization
-import Mathlib.RingTheory.Polynomial.Quotient
-import Mathlib.RingTheory.Valuation.Discrete.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
-import Definitions.Def_EllipticCurve_PointReduction
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import Definitions.Def_FieldTheory_RatFuncTower
-import Theorems.Thm_WeierstrassCurve_reducePoint_add
-import Theorems.Thm_WeierstrassCurve_reducePoint_some
-import Theorems.Thm_WeierstrassCurve_reducePoint_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_eq_zero_of_smul_eq_zero_of_reducePoint_eq_zero
-import P2M.Util
+module
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.RingTheory.DedekindDomain.Dvr
+public import Mathlib.RingTheory.Valuation.Discrete.Basic
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+public import Definitions.Def_EllipticCurve_PointReduction
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import Definitions.Def_FieldTheory_RatFuncTower
+public import Theorems.Thm_WeierstrassCurve_reducePoint_add
+public import Theorems.Thm_WeierstrassCurve_eq_zero_of_smul_eq_zero_of_reducePoint_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_specializationHom
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -110,7 +109,7 @@ theorem mem_P_σA_iff (g : A) : σA σ g ∈ P t₀ ↔ g ∈ P t₀ := by
 theorem primeCompl_map_σA :
     (P t₀).primeCompl.map (σA σ).toRingEquiv.toMonoidHom = (P t₀).primeCompl := by
   ext g
-  simp only [Submonoid.mem_map, Ideal.mem_primeCompl_iff]
+  simp only [Submonoid.mem_map]
   constructor
   · rintro ⟨g', hg', rfl⟩
     exact fun h => hg' ((mem_P_σA_iff t₀ σ g').mp h)
@@ -253,10 +252,10 @@ theorem Ered_eq : Ered t₀ W = W.map ((IsLocalRing.residue (R t₀)).comp (ψR 
 theorem resIso_comp_residue_comp_ψR :
     ((resIso t₀).toRingHom.comp ((IsLocalRing.residue (R t₀)).comp (ψR t₀))) = ι.comp (Polynomial.evalRingHom t₀) := by
   refine Polynomial.ringHom_ext (fun q => ?_) ?_
-  · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, Polynomial.coe_mapRingHom,
+  · simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, Polynomial.coe_mapRingHom,
       Polynomial.map_C, Polynomial.coe_evalRingHom, eval_C]
     exact resIso_residue_C t₀ _
-  · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, Polynomial.coe_mapRingHom,
+  · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, Polynomial.coe_mapRingHom,
       Polynomial.map_X, Polynomial.coe_evalRingHom, eval_X]
     exact resIso_residue_X t₀
 

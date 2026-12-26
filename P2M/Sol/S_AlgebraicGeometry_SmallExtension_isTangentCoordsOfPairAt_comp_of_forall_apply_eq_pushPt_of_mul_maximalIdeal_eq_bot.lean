@@ -1,15 +1,19 @@
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
-import Definitions.Def_Algebra_PointDerivations
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_pointDerivations_pushforward_natural_of_forall_apply_eq_pushPt
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_pointDerivations_natural_endo_eq_symm_map_tmul_of_apply_eq
-import Theorems.Thm_AlgebraicGeometry_isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent
-import P2M.Util
+module
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
+public import Definitions.Def_Algebra_PointDerivations
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_pointDerivations_pushforward_natural_of_forall_apply_eq_pushPt
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_pointDerivations_natural_endo_eq_symm_map_tmul_of_apply_eq
+public import Theorems.Thm_AlgebraicGeometry_isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_comp_of_forall_apply_eq_pushPt_of_mul_maximalIdeal_eq_bot
 
 set_option autoImplicit false
@@ -51,7 +55,7 @@ theorem comp_ι_eq_specMap (R : Type u) [CommRing R] (p : Spec (CommRingCat.of R
   have happ : (p ≫ U.ι).appLE U ⊤ hι = U.topIso.inv ≫ p.appTop := by
     rw [← Scheme.Hom.appLE_comp_appLE p U.ι U ⊤ ⊤ (by rw [Scheme.Opens.ι_preimage_self]) le_top]
     congr 1
-    simp only [Scheme.Opens.ι_appLE, Scheme.Opens.topIso_inv]
+    simp only [Scheme.Opens.ι_appLE]
     rfl
   have hev_hom : CommRingCat.ofHom (U.topIso.inv ≫ p.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of R)).hom).hom =
       (p ≫ U.ι).appLE U ⊤ hι ≫ (Scheme.ΓSpecIso (CommRingCat.of R)).hom := by
@@ -367,8 +371,8 @@ theorem mHom_comp_chartRingHom (xk : Ak ⟶ Spec (CommRingCat.of (ResidueField T
   intro a
   have h2 := congrArg (fun f => f.hom a) (specMap_comp_fromSpec_injective hUe _ _ h)
   first
-    | simpa only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply] using h2
-    | (have h' := h2; simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply] at h' ⊢; exact h')
+    | simpa only [CommRingCat.hom_ofHom, RingHom.comp_apply] using h2
+    | (have h' := h2; simp only [CommRingCat.hom_ofHom, RingHom.comp_apply] at h' ⊢; exact h')
     | (have h' := h2; simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply] at h'; exact h')
     | exact h2
 

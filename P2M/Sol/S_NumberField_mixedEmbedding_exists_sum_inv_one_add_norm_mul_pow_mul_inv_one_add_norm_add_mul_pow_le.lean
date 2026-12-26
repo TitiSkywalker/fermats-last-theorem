@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_mixedEmbedding_exists_sum_inv_one_add_norm_mul_pow_mul_inv_one_add_norm_add_mul_pow_le
 
 set_option autoImplicit false
@@ -174,7 +180,7 @@ theorem summable_W : Summable (W K) := by
   have hz : (z : intLattice K) ≠ 0 := by
     have := z.2
     simpa only [Finset.mem_singleton] using this
-  simp only [Function.comp_apply, W]
+  simp only [Function.comp_apply]
   refine pow_le_pow_left₀ (by positivity) ?_ _
   rw [← Submodule.coe_norm]
   exact inv_anti₀ (norm_pos_iff.mpr hz) (by linarith [norm_nonneg (z : intLattice K)])
@@ -215,7 +221,7 @@ theorem packing {ι : Type*} (S : Finset ι) (u : ι → mixedSpace K) (t : mixe
     have h0 : 0 ≤ ‖t + u i‖ := norm_nonneg _
     have h4 : 1 + ‖rnd v‖ ≤ 2 * m * (1 + ‖t + u i‖) := by
       have h5 : r⁻¹ * ‖t + u i‖ ≤ m * ‖t + u i‖ := mul_le_mul_of_nonneg_right hmr h0
-      nlinarith
+      linarith
     have h6 : (1 + ‖t + u i‖)⁻¹ ≤ 2 * m * (1 + ‖rnd v‖)⁻¹ := by
       rw [show (1 + ‖t + u i‖)⁻¹ = 2 * m * (2 * m * (1 + ‖t + u i‖))⁻¹ by
         field_simp]

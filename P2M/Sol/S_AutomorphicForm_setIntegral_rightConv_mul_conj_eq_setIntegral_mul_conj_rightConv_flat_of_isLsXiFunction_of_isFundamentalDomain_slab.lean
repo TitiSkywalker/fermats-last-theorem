@@ -1,19 +1,15 @@
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_TateGlobalZeta
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
+public import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Definitions.Def_AutomorphicForm_RightConvolution
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setIntegral_rightConv_mul_conj_eq_setIntegral_mul_conj_rightConv_flat_of_isLsXiFunction_of_isFundamentalDomain_slab
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one
@@ -165,7 +161,7 @@ theorem preimage_mulRight_slab (a b : ℝ) (z : AdelicGL2 (𝓞 K) K) :
         (b * ideleNorm K (Matrix.GeneralLinearGroup.det z)) = slab K a b := by
   ext x
   have ht : 0 < ideleNorm K (Matrix.GeneralLinearGroup.det z) := ideleNorm_pos _
-  simp only [slab, Set.mem_preimage, Set.mem_setOf_eq, Set.mem_Icc, normDet_mul]
+  simp only [slab, Set.mem_preimage, Set.mem_setOf_eq, normDet_mul]
   constructor
   · rintro ⟨h1, h2⟩
     exact ⟨le_of_mul_le_mul_right h1 ht, le_of_mul_le_mul_right h2 ht⟩
@@ -216,7 +212,7 @@ theorem setLIntegral_comp_mulRight_eq (a b : ℝ) {Φ₀ : Set (AdelicGL2 (𝓞 
       (fun x => x * y) '' Φ₀ ⊆ slab K (a * t) (b * t) := by
     rintro y hy _ ⟨x, hx, rfl⟩
     have h := hΦ₀ hx
-    simp only [slab, Set.mem_setOf_eq, Set.mem_Icc, normDet_mul, hy] at h ⊢
+    simp only [slab, Set.mem_setOf_eq, normDet_mul, hy] at h ⊢
     have ht0 : 0 < t := by rw [ht]; exact ideleNorm_pos _
     exact ⟨mul_le_mul_of_nonneg_right h.1 ht0.le, mul_le_mul_of_nonneg_right h.2 ht0.le⟩
   have hFD_eq := hz.setLIntegral_eq hc F hF
@@ -251,7 +247,7 @@ theorem setIntegral_comp_mulRight_eq (a b : ℝ) {Φ₀ : Set (AdelicGL2 (𝓞 K
       (fun x => x * y) '' Φ₀ ⊆ slab K (a * t) (b * t) := by
     rintro y hy _ ⟨x, hx, rfl⟩
     have h := hΦ₀ hx
-    simp only [slab, Set.mem_setOf_eq, Set.mem_Icc, normDet_mul, hy] at h ⊢
+    simp only [slab, Set.mem_setOf_eq, normDet_mul, hy] at h ⊢
     have ht0 : 0 < t := by rw [ht]; exact ideleNorm_pos _
     exact ⟨mul_le_mul_of_nonneg_right h.1 ht0.le, mul_le_mul_of_nonneg_right h.2 ht0.le⟩
   have hFD_eq := hz.setIntegral_eq hc (f := F) hF
@@ -415,7 +411,7 @@ theorem solution
     have hq' := (memLp_two_iff_integrable_sq_norm hq.1).1 hq
     have hpt : ∀ x, ‖p x * conj (q x)‖ ≤ (‖p x‖ ^ 2 + ‖q x‖ ^ 2) / 2 := fun x => by
       rw [norm_mul, RCLike.norm_conj]
-      nlinarith [sq_nonneg (‖p x‖ - ‖q x‖)]
+      linarith [sq_nonneg (‖p x‖ - ‖q x‖)]
     exact Integrable.mono' ((hp'.add hq').div_const 2)
       (hp.1.mul (Complex.continuous_conj.comp_aestronglyMeasurable hq.1)) (Filter.Eventually.of_forall hpt)
 
@@ -427,7 +423,7 @@ theorem solution
     have hq' := (memLp_two_iff_integrable_sq_norm hq.1).1 hq
     have hpt : ∀ x, ‖p x * conj (q x)‖ ≤ (‖p x‖ ^ 2 + ‖q x‖ ^ 2) / 2 := fun x => by
       rw [norm_mul, RCLike.norm_conj]
-      nlinarith [sq_nonneg (‖p x‖ - ‖q x‖)]
+      linarith [sq_nonneg (‖p x‖ - ‖q x‖)]
     calc ∫ x in Φ₀, ‖p x * conj (q x)‖ ∂μ ≤ ∫ x in Φ₀, (‖p x‖ ^ 2 + ‖q x‖ ^ 2) / 2 ∂μ :=
           integral_mono_of_nonneg (Filter.Eventually.of_forall fun x => norm_nonneg _)
             ((hp'.add hq').div_const 2) (Filter.Eventually.of_forall hpt)

@@ -1,8 +1,11 @@
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_continuous_hasConductorExponentAt
-import Mathlib.Algebra.Module.CharacterModule
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_continuous_hasConductorExponentAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_exists_continuous_hasConductorExponentAt_apply_ne
 
 set_option autoImplicit false
@@ -174,7 +177,7 @@ private theorem exists_int_of_expUnit_eq_one {q : ℚ} (h : expUnit q = 1) : ∃
   obtain ⟨n, hn⟩ := Complex.exp_eq_one_iff.mp h'
   refine ⟨n, ?_⟩
   have hπ : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by
-    simp [Real.pi_ne_zero, Complex.I_ne_zero]
+    simp [Complex.I_ne_zero]
   have h2 : (q : ℂ) = n := by
     have : (q : ℂ) * (2 * Real.pi * Complex.I) = n * (2 * Real.pi * Complex.I) := by
       rw [← hn]; ring
@@ -236,8 +239,7 @@ private theorem exists_continuous_apply_eq_one_apply_ne_one
   let A := (v.adicCompletion K)ˣ ⧸ H
   have ha : (QuotientGroup.mk u₀ : A) ≠ 1 := by
     rwa [Ne, QuotientGroup.eq_one_iff]
-  have ha' : Additive.ofMul (QuotientGroup.mk u₀ : A) ≠ 0 := by
-    simpa using ha
+  have ha' : Additive.ofMul (QuotientGroup.mk u₀ : A) ≠ 0 := ha
   obtain ⟨c, hc⟩ :=
     CharacterModule.exists_character_apply_ne_zero_of_ne_zero (A := Additive A) ha'
 

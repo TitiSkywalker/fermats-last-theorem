@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Data.ZMod.Basic
-import Mathlib.GroupTheory.Commutator.Basic
-import P2M.Util
-import P2M.Sol.S_Ihara_card_ker_dvd_two_of_stemExtension_SL2_ZMod_two_pow
+module
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import P2M.Util
+public import P2M.Sol.S_Ihara_card_ker_dvd_two_of_stemExtension_SL2_ZMod_two_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped MatrixGroups
 

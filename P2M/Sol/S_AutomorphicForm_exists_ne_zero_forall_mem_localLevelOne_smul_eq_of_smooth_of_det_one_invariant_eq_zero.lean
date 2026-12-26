@@ -1,9 +1,15 @@
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Index
-import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
+module
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.RingTheory.Ideal.Quotient.Index
+public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_ne_zero_forall_mem_localLevelOne_smul_eq_of_smooth_of_det_one_invariant_eq_zero
 
@@ -40,7 +46,7 @@ private theorem tU_coe (a : (v.adicCompletion K)ˣ) (i j : Fin 2) :
 private theorem tU_coe_eq (a : (v.adicCompletion K)ˣ) :
     (tU v a : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) = !![(a : v.adicCompletion K), 0; 0, 1] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [tU_coe, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [tU_coe]
 
 private theorem tU_mul (a b : (v.adicCompletion K)ˣ) : tU v (a * b) = tU v a * tU v b :=
   map_mul AdelicLevel.diagOne a b
@@ -70,7 +76,7 @@ private theorem tU_mul_nU (a : (v.adicCompletion K)ˣ) (b : v.adicCompletion K) 
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, tU_coe, Matrix.diagonal]
+    simp [Matrix.mul_apply, tU_coe]
 
 private theorem nU_mul_tU (a : (v.adicCompletion K)ˣ) (b : v.adicCompletion K) :
     nU v b * tU v a = tU v a * nU v (((a⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K) * b) := by
@@ -137,10 +143,10 @@ private theorem cong_tU (m : ℕ) {a : (v.adicCompletion K)ˣ}
   rw [cong_iff]
   intro i j
   fin_cases i <;> fin_cases j
-  · simpa [tU_coe, Matrix.diagonal] using ha
-  · simp [tU_coe, Matrix.diagonal]
-  · simp [tU_coe, Matrix.diagonal]
-  · simp [tU_coe, Matrix.diagonal]
+  · simpa [tU_coe] using ha
+  · simp [tU_coe]
+  · simp [tU_coe]
+  · simp [tU_coe]
 
 private theorem valued_piv : Valued.v (piv v : v.adicCompletion K) = WithZero.exp (-1 : ℤ) :=
   AdelicLevel.valued_uniformizerUnit K v
@@ -277,7 +283,7 @@ private theorem weyl_identity {c : v.adicCompletion K} (hc : c ≠ 0) (b : v.adi
     (nU v (-c⁻¹) * nL v c * nU v (-c⁻¹)) * nU v b = nL v (-(c ^ 2 * b)) * (nU v (-c⁻¹) * nL v c * nU v (-c⁻¹)) := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, -mul_eq_mul_right_iff] <;>
     (try field_simp) <;> (first | ring1 | simp)
 
 private theorem fixed_nL_of_fixed_all_nU {x : W} (hx : ∀ b : v.adicCompletion K, ρ (nU v b) x = x)
@@ -309,7 +315,7 @@ private theorem det_one_factor (h : GL (Fin 2) (v.adicCompletion K))
     linear_combination (-1 : v.adicCompletion K) * hdet
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hh01, h10, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hh01, h10, -mul_eq_mul_right_iff] <;>
     (try field_simp) <;> ring1
 
 private theorem fixed_of_det_one_aux {x : W} (hx : ∀ b : v.adicCompletion K, ρ (nU v b) x = x)
@@ -421,7 +427,7 @@ private theorem I_one_eq_maximalIdeal : pivIdeal v 1 = IsLocalRing.maximalIdeal 
   · intro hx
     apply mem_I_of_valued_le
     have hlt : Valued.v (x : v.adicCompletion K) < 1 := lt_of_le_of_ne (valued_coe_le_one v x) hx
-    simpa using le_exp_neg_one_of_lt_one hlt
+    exact le_exp_neg_one_of_lt_one hlt
 
 private scoped instance finite_quotient_I_one : Finite (v.adicCompletionIntegers K ⧸ pivIdeal v 1) := by
   rw [I_one_eq_maximalIdeal]
@@ -747,7 +753,7 @@ private theorem sum_e {z : W} (hz : NFixed v ρ 0 z) :
   rw [Finset.sum_eq_single (0 : v.adicCompletionIntegers K ⧸ pivIdeal v (s₀ + 1))]
   · rw [hz.nU_β_zero v ρ]
     congr 1
-    simp [Nat.card_eq_fintype_card]
+    simp
   · intro r _ hr
     rw [sum_psi_neg_mul_eq_zero v s₀ ψ hψ hr, zero_smul]
   · intro h
@@ -800,7 +806,7 @@ private theorem e_e_self (t : v.adicCompletionIntegers K ⧸ pivIdeal v (s₀ + 
       = (Nat.card (v.adicCompletionIntegers K ⧸ pivIdeal v (s₀ + 1)) : ℂ) • e v ρ (s₀ + 1) ψ t u := by
   rw [e_e_eq v ρ s₀ ψ t t hu, sub_self]
   congr 1
-  simp [Nat.card_eq_fintype_card]
+  simp
 
 include hψ in
 
@@ -937,7 +943,7 @@ private theorem valued_out_unit (ā : (v.adicCompletionIntegers K ⧸ pivIdeal v
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_mul, hγ, hγ', mkQ_out, mkQ_out, map_one, Units.mul_inv,
       sub_self]
   have h1 := valued_le_of_mem_I v hmem
-  simp only [AddSubgroupClass.coe_sub, MulMemClass.coe_mul, OneMemClass.coe_one] at h1
+  simp only [AddSubgroupClass.coe_sub, OneMemClass.coe_one] at h1
   have hlt : Valued.v ((γ : v.adicCompletion K) * γ' - 1) < 1 :=
     lt_of_le_of_lt h1 (by rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; push_cast; omega)
   have hprod : Valued.v ((γ : v.adicCompletion K) * γ') = 1 := by
@@ -1020,7 +1026,7 @@ private theorem exists_torusFixed_of_eav_eq_zero {z : W} (hz0 : z ≠ 0) (hz : N
   have hτ₀ : Valued.v (τ₀ : v.adicCompletion K) = 1 := by
     by_contra hne
     have hlt : Valued.v (τ₀ : v.adicCompletion K) < 1 := lt_of_le_of_ne (valued_coe_le_one v τ₀) hne
-    have hmem : τ₀ ∈ pivIdeal v 1 := mem_I_of_valued_le v (by simpa using le_exp_neg_one_of_lt_one hlt)
+    have hmem : τ₀ ∈ pivIdeal v 1 := mem_I_of_valued_le v (le_exp_neg_one_of_lt_one hlt)
     have h := e_Eav_of_mem v ρ s₀ ψ τ₀ hmem hz
     rw [hE, e_zero] at h
     exact ht₀ ((smul_eq_zero.mp h.symm).resolve_left (card_I_one_ne_zero v))
@@ -1054,7 +1060,7 @@ private theorem exists_torusFixed_of_eav_eq_zero {z : W} (hz0 : z ≠ 0) (hz : N
             ∈ pivIdeal v (s₀ + 1) := by
         rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, mkQ_out, map_one, Units.val_one, sub_self]
       have h1 := valued_le_of_mem_I v hI
-      simp only [AddSubgroupClass.coe_sub, OneMemClass.coe_one] at h1
+      simp only [AddSubgroupClass.coe_sub] at h1
       exact h1.trans (exp_neg_succ_le s₀)
 
     have h_ne : ∀ ā : (v.adicCompletionIntegers K ⧸ pivIdeal v (s₀ + 1))ˣ, ā ≠ 1 →
@@ -1150,7 +1156,7 @@ private theorem fixed_localLevelOne_succ_of_torusFixed {y : W} (hN : NFixed v ρ
   have hpy : ρ p y = y := by
     rw [hp, rep_mul_apply, hN _ ?_, hT aU (by rw [haU, Units.val_mk0]; exact ha)]
     rw [map_div₀, ha, div_one]
-    simpa using hint 0 1
+    exact hint 0 1
 
   have htinv : (tU v aU⁻¹ : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) = !![(M 0 0)⁻¹, 0; 0, 1] := by
     rw [tU_coe_eq, Units.val_inv_eq_inv_val, haU, Units.val_mk0]
@@ -1177,10 +1183,10 @@ private theorem fixed_localLevelOne_succ_of_torusFixed {y : W} (hN : NFixed v ρ
     rw [cong_iff, hkmat]
     intro i j
     fin_cases i <;> fin_cases j
-    · simpa [Matrix.one_fin_two] using hstep _ h00
-    · simpa [Matrix.one_fin_two] using hstep _ h01
-    · simpa [Matrix.one_fin_two] using hstep _ h10
-    · simpa [Matrix.one_fin_two] using hstep _ hd'
+    · simpa using hstep _ h00
+    · simpa using hstep _ h01
+    · simpa using hstep _ h10
+    · simpa using hstep _ hd'
   rw [← hpk, rep_mul_apply, hky, hpy]
 
 private theorem idealBound_anti {M N : Ideal (𝓞 K)} (hMN : M ∣ N) (hN : N ≠ ⊥) :
@@ -1263,5 +1269,4 @@ theorem solution
       (∀ h : GL (Fin 2) (v.adicCompletion K), (h : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det = 1 → ρ h w = w) →
       w = 0) :
     ∃ (c : ℕ) (w : W), w ≠ 0 ∧
-      ∀ g ∈ AdelicDock.localLevelOne (𝓞 K) K v (v.asIdeal ^ c), ρ g w = w := by
-  exact UnipotentAveraging.exists_ne_zero_forall_mem_localLevelOne_smul_eq v ρ hW hsmooth hsl
+      ∀ g ∈ AdelicDock.localLevelOne (𝓞 K) K v (v.asIdeal ^ c), ρ g w = w := UnipotentAveraging.exists_ne_zero_forall_mem_localLevelOne_smul_eq v ρ hW hsmooth hsl

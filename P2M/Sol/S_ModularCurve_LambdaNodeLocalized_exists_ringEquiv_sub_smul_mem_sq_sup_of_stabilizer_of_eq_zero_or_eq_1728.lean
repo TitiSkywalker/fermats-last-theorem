@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LambdaNodeDescent
-import Definitions.Def_ModularCurve_JWidth
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_pointEval_eq_zero_of_lambdaEval_eq_zero_of_ne_two
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LambdaNodeDescent
+public import Definitions.Def_ModularCurve_JWidth
+public import Theorems.Thm_ModularCurve_LambdaNodeLocalized_pointEval_eq_zero_of_lambdaEval_eq_zero_of_ne_two
+public import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_sub_smul_mem_sq_sup_of_stabilizer_of_eq_zero_or_eq_1728
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat
 attribute [-instance] WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
@@ -222,7 +227,7 @@ theorem constants_case0 (p : ℕ) [Fact p.Prime] [CharP κ p] (hp5 : 5 ≤ p) (r
   have hlpinv : (16 - 256 * l ^ p) * l ^ p = 1 := by
     rw [← hfrobD, ← mul_pow, hlinv, one_pow]
 
-  obtain ⟨u, hu⟩ := (hunit (512 * y - 16) (by simpa [← hl, map_ofNat] using hP')).exists_left_inv
+  obtain ⟨u, hu⟩ := (hunit (512 * y - 16) (by simpa [map_ofNat] using hP')).exists_left_inv
   set h := (256 * y ^ 2 - 16 * y + 1) * u with hh
   set y' := y - h with hy'
   have hPy' : 256 * y' ^ 2 - 16 * y' + 1 = 256 * h ^ 2 := by
@@ -289,7 +294,7 @@ theorem constants_case0 (p : ℕ) [Fact p.Prime] [CharP κ p] (hp5 : 5 ≤ p) (r
     rw [this]; exact hζ1
   · have : red (256 * y' ^ 2) = 256 * l ^ 2 := by simp [hredy', map_ofNat]
     rw [this]; exact hζ2
-  · rw [memI₁]; simp [hrv, hredy', map_ofNat]
+  · rw [memI₁]; simp [hrv, hredy']
   · rw [memI₁]; simp only [map_sub, map_mul, map_pow, map_ofNat, hrvq, hredy']
     have : ((256 : κ) * l ^ 2) ^ p = 256 * (l ^ p) ^ 2 := by
       rw [mul_pow, h256κ, ← pow_mul, ← pow_mul, mul_comm 2 p]
@@ -397,7 +402,7 @@ theorem constants_fixed (p : ℕ) (hp : p.Prime) (red : R →+* κ)
         _ = (red vq * red (γ * r₀ + δ)) * red v := by ring
         _ = red v := by rw [hrvq, one_mul]
     have := congrArg red hc₁
-    simp only [map_sub, map_mul, map_pow, map_neg, map_one] at this ⊢
+    simp only [map_sub, map_mul, map_pow, map_neg] at this ⊢
     rw [hvv, this]; ring
   ·
     have e : (α * r₀ + β) * v - ((α * r₀ ^ p + β) * vq) ^ p - (-1) * (r₀ - (r₀ ^ p) ^ p)
@@ -512,9 +517,9 @@ theorem exists_twist (hT : Tμ * (cst γ * μ + cst δ) = cst α * μ + cst β)
   have peX0 : pev red l lq (X 0) = l := by simp [pev]
   have peX1 : pev red l lq (X 1) = lq := by simp [pev]
   have evDD : ev cst μ μq (DD γ δ) = (cst γ * μ + cst δ) * (cst γ * μq + cst δ) := by
-    simp [DD, map_mul, map_add, evC, evX0, evX1]
+    simp [DD, map_mul, evC, evX0, evX1]
   have peDD : pev red l lq (DD γ δ) = (red γ * l + red δ) * (red γ * lq + red δ) := by
-    simp [DD, map_mul, map_add, peC, peX0, peX1]
+    simp [DD, map_add, peC, peX0, peX1]
   induction r using MvPolynomial.induction_on with
   | C c =>
     exact ⟨0, C c, by simp [twC, evC], by simp⟩
@@ -526,7 +531,7 @@ theorem exists_twist (hT : Tμ * (cst γ * μ + cst δ) = cst α * μ + cst β)
     · rw [map_add, map_mul, map_mul, map_pow, map_pow, hp₁, hp₂, map_add]; ring
   | mul_X r i h =>
     obtain ⟨N, s, hs, hps⟩ := h
-    fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue]
+    fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one]
     · refine ⟨N + 1, s * (C α * X 0 + C β) * (C γ * X 1 + C δ), ?_, ?_⟩
       · rw [map_mul, twX0, pow_succ, map_mul, map_mul, ← hs, evDD]
         simp only [map_add, map_mul, evC, evX0, evX1]
@@ -661,7 +666,7 @@ theorem lambdaEval_mem_lambdaFieldOver (r : MvPolynomial (Fin 2) ↥(coeffSubrin
   | mul_X r i h =>
     rw [map_mul]
     refine mul_mem h ?_
-    fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue]
+    fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one]
     · rw [lambdaEval_eq_ev, ev]; simp [lambdaModC_mem_lambdaFieldOver]
     · rw [lambdaEval_eq_ev, ev]; simp [lambdaNModC_mem_lambdaFieldOver]
 
@@ -720,7 +725,7 @@ theorem sigma_mem (hq2 : q ≠ 2) (hl2 : l ^ (q ^ 2) = l)
       rw [RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, this]
       exact hc
     · fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, RingHom.coe_comp, Function.comp_apply,
-        RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, tw]
+        RingHom.coe_coe, tw]
       · have : evF (q := q) (A := A) K (X 0) = ⟨lambdaModC (AlgebraicClosure ℚ), lambdaModC_mem_lambdaFieldOver q K⟩ :=
           Subtype.ext (by rw [coe_evF, lambdaEval_eq_ev, ev]; simp)
         rw [this]; simpa using hσμ
@@ -728,10 +733,10 @@ theorem sigma_mem (hq2 : q ≠ 2) (hl2 : l ^ (q ^ 2) = l)
           Subtype.ext (by rw [coe_evF, lambdaEval_eq_ev, ev]; simp)
         rw [this]; simpa using hσμq
   have keyr : ∀ r, ((σ (evF (q := q) (A := A) K r) : ↥(lambdaFieldOver q K)) : L₀) = tw cst Tμ Tμq r := fun r => by
-    have := congrArg (fun φ => φ r) key; simpa using this
+    have := congrArg (fun φ => φ r) key; exact this
 
   have eF : (⟨f, hle⟩ : ↥(lambdaFieldOver q K)) * evF (q := q) (A := A) K s = evF (q := q) (A := A) K r :=
-    Subtype.ext (by simp only [Subfield.coe_mul, coe_evF]; exact hfs)
+    Subtype.ext (by simp only [Subfield.coe_mul]; exact hfs)
   have eσ := congrArg (fun x : ↥(lambdaFieldOver q K) => (x : L₀)) (congrArg σ eF)
   simp only [map_mul, Subfield.coe_mul, keyr] at eσ
   refine mem_of_mul_tw_eq (cst := cst) (red := redRestrict red K) (μ := lambdaModC (AlgebraicClosure ℚ))
@@ -821,14 +826,14 @@ theorem stab_of_data (hq2 : q ≠ 2) (hl2 : l ^ (q ^ 2) = l)
   have hD0 : cst γ * lambdaModC (AlgebraicClosure ℚ) + cst δ ≠ 0 := by
     intro h0
     have : lambdaEval q (coeffSubring A K) (C γ * X 0 + C δ) = 0 := by
-      simp [map_add, map_mul, evC, evX0, h0]
+      simp [map_add, evC, evX0, h0]
     have := pointEval_eq_zero_of_lambdaEval_eq_zero_of_ne_two hq2 red l hl2 K _ this
     simp [pointEval_eq_pev, pev] at this
     exact hD this
   have hDq0 : cst γ * lambdaNModC (AlgebraicClosure ℚ) q + cst δ ≠ 0 := by
     intro h0
     have : lambdaEval q (coeffSubring A K) (C γ * X 1 + C δ) = 0 := by
-      simp [map_add, map_mul, evC, evX1, h0]
+      simp [map_add, evC, evX1, h0]
     have := pointEval_eq_zero_of_lambdaEval_eq_zero_of_ne_two hq2 red l hl2 K _ this
     simp [pointEval_eq_pev, pev] at this
     exact hDq this
@@ -855,22 +860,22 @@ theorem stab_of_data (hq2 : q ≠ 2) (hl2 : l ^ (q ^ 2) = l)
   have eH : (⟨lambdaEval q (coeffSubring A K) (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q),
           lambdaEval_mem_lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q) _⟩ :
           ↥(lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q))) = μS - μqS ^ q :=
-    Subtype.ext (by simp [map_sub, map_pow, evX0, evX1, μS, μqS])
+    Subtype.ext (by simp [map_sub, evX0, evX1, μS, μqS])
   have eG : (⟨lambdaEval q (coeffSubring A K) (MvPolynomial.X 1 - MvPolynomial.X 0 ^ q),
           lambdaEval_mem_lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q) _⟩ :
           ↥(lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q))) = μqS - μS ^ q :=
-    Subtype.ext (by simp [map_sub, map_pow, evX0, evX1, μS, μqS])
+    Subtype.ext (by simp [map_sub, evX0, evX1, μS, μqS])
   have eCc : ∀ c, (⟨lambdaEval q (coeffSubring A K) (MvPolynomial.C c),
           lambdaEval_mem_lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q) _⟩ :
           ↥(lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q))) = cS c := fun c => Subtype.ext (by rw [coe_cS]; exact evC c)
   have em1 : (⟨lambdaEval q (coeffSubring A K) (MvPolynomial.X 0 - MvPolynomial.C y),
           lambdaEval_mem_lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q) _⟩ :
           ↥(lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q))) = μS - cS y :=
-    Subtype.ext (by simp [map_sub, evX0, evC, μS, coe_cS])
+    Subtype.ext (by simp [evX0, evC, μS, coe_cS])
   have em2 : (⟨lambdaEval q (coeffSubring A K) (MvPolynomial.X 1 - MvPolynomial.C (y ^ q)),
           lambdaEval_mem_lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q) _⟩ :
           ↥(lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q))) = μqS - cS (y ^ q) :=
-    Subtype.ext (by simp [map_sub, evX1, evC, μqS, coe_cS])
+    Subtype.ext (by simp [evX1, evC, μqS, coe_cS])
   rw [eH, eG, eCc, eCc, eCc, em1, em2]
   set n : Ideal ↥Sr := Ideal.span {cS ϖ, μS - cS y, μqS - cS (y ^ q)} with hn
   set J : Ideal ↥Sr := n ^ 2 ⊔ Ideal.span {((q : ℕ) : ↥Sr)} with hJ
@@ -897,24 +902,24 @@ theorem stab_of_data (hq2 : q ≠ 2) (hl2 : l ^ (q ^ 2) = l)
   have hgμ0 : ((g μS : ↥Sr) : L₀) = Tμ := by rw [hg, coe_restrictEquiv]; exact hσμ
   have hgμq0 : ((g μqS : ↥Sr) : L₀) = Tμq := by rw [hg, coe_restrictEquiv]; exact hσμq
   have hgT : g μS * (cS γ * μS + cS δ) = cS α * μS + cS β :=
-    Subtype.ext (by simp only [Subring.coe_mul, Subring.coe_add, coe_cS, hgμ0]; exact hT)
+    Subtype.ext (by simp only [Subring.coe_mul, coe_cS, hgμ0]; exact hT)
   have hgTq : g μqS * (cS γ * μqS + cS δ) = cS α * μqS + cS β :=
-    Subtype.ext (by simp only [Subring.coe_mul, Subring.coe_add, coe_cS, hgμq0]; exact hTq)
+    Subtype.ext (by simp only [Subring.coe_mul, Subring.coe_add, hgμq0]; exact hTq)
 
   have memW : (cst γ * lambdaModC (AlgebraicClosure ℚ) + cst δ)⁻¹ ∈ Sr := by
     refine ⟨1, C γ * X 0 + C δ, ?_, ?_⟩
     · simp [pointEval_eq_pev, pev]; exact hD
-    · simp [map_add, map_mul, evC, evX0, inv_mul_cancel₀ hD0]
+    · simp [map_mul, evC, evX0, inv_mul_cancel₀ hD0]
   have memWq : (cst γ * lambdaNModC (AlgebraicClosure ℚ) q + cst δ)⁻¹ ∈ Sr := by
     refine ⟨1, C γ * X 1 + C δ, ?_, ?_⟩
     · simp [pointEval_eq_pev, pev]; exact hDq
-    · simp [map_add, map_mul, evC, evX1, inv_mul_cancel₀ hDq0]
+    · simp [map_add, evC, evX1, inv_mul_cancel₀ hDq0]
   set wS : ↥Sr := ⟨_, memW⟩ with hwS
   set wqS : ↥Sr := ⟨_, memWq⟩ with hwqS
   have hw : (cS γ * μS + cS δ) * wS = 1 :=
-    Subtype.ext (by simp only [Subring.coe_mul, Subring.coe_add, coe_cS, Subring.coe_one]; exact mul_inv_cancel₀ hD0)
+    Subtype.ext (by simp only [Subring.coe_mul, Subring.coe_add, coe_cS]; exact mul_inv_cancel₀ hD0)
   have hwq : (cS γ * μqS + cS δ) * wqS = 1 :=
-    Subtype.ext (by simp only [Subring.coe_mul, Subring.coe_add, coe_cS, Subring.coe_one]; exact mul_inv_cancel₀ hDq0)
+    Subtype.ext (by simp only [Subring.coe_mul, Subring.coe_add, coe_cS]; exact mul_inv_cancel₀ hDq0)
   have hgμ1 : g μS = (cS α * μS + cS β) * wS := by
     calc g μS = g μS * ((cS γ * μS + cS δ) * wS) := by rw [hw, mul_one]
       _ = (g μS * (cS γ * μS + cS δ)) * wS := by ring
@@ -980,7 +985,7 @@ theorem stab_of_data (hq2 : q ≠ 2) (hl2 : l ^ (q ^ 2) = l)
     (μS - cS y') (μqS - cS (y' ^ q)) (cS ((α * y' + β) * v)) (cS ((α * y' ^ q + β) * vq))
     (cS ((α * δ - β * γ) * v ^ 2)) (cS ((α * δ - β * γ) * vq ^ 2)) (cS ζ₀) (cS ζ₀') _ _
     (by ring) (by ring) hm₁ hm₂ hgμ hgμq hc₁' hc₂' hCH' hCG'
-  simpa using core
+  exact core
 
 end Assembly
 
@@ -1163,10 +1168,10 @@ theorem stab_main
       have : (-256 : k) * l ^ q + 16 = 16 * (1 - 16 * l ^ q) := by ring
       rw [this]; exact mul_ne_zero hk16 h1lq
     have sl : redRestrict red K 0 * l + redRestrict red K 1 = l * (redRestrict red K (-256) * l + redRestrict red K 16) := by
-      simp only [map_zero, map_one, map_neg, map_ofNat, zero_mul, zero_add]; linear_combination -hprod
+      simp only [map_zero, map_one, map_neg, map_ofNat, zero_add]; linear_combination -hprod
     have slq : redRestrict red K 0 * l ^ q + redRestrict red K 1
         = l ^ q * (redRestrict red K (-256) * l ^ q + redRestrict red K 16) := by
-      simp only [map_zero, map_one, map_neg, map_ofNat, zero_mul, zero_add]; linear_combination -hprodq
+      simp only [map_zero, map_one, map_neg, map_ofNat, zero_mul]; linear_combination -hprodq
     have sT : (16 - 256 * lambdaModC (AlgebraicClosure ℚ))⁻¹ = (cst 0 * lambdaModC (AlgebraicClosure ℚ) + cst 1) * (cst (-256) * lambdaModC (AlgebraicClosure ℚ) + cst 16)⁻¹ := by
       simp only [map_zero, map_one, map_neg, map_ofNat, zero_mul, zero_add, one_mul]
       congr 1; ring
@@ -1232,12 +1237,12 @@ theorem stab_main
         obtain ⟨d, hd⟩ := (hϖ _).1 this
         exact Ideal.mem_span_singleton'.2 ⟨d, by rw [hd, mul_comm]⟩
       have sD : redRestrict red K 256 * l + redRestrict red K 0 ≠ 0 := by
-        simp only [map_zero, map_ofNat, add_zero]
+        simp only [map_zero, map_ofNat]
         have : (256 : k) * l = 16 * (16 * l) := by ring
         rw [this, hl16]; norm_num; exact hk16
       have sDq : redRestrict red K 256 * l ^ q + redRestrict red K 0 ≠ 0 := by rw [hlq]; exact sD
       have sl : redRestrict red K 0 * l + redRestrict red K 1 = l * (redRestrict red K 256 * l + redRestrict red K 0) := by
-        simp only [map_zero, map_one, map_ofNat, zero_mul, zero_add, add_zero]; linear_combination (-(16 * l - 1)) * hl16
+        simp only [map_zero, map_one, map_ofNat, zero_mul, zero_add]; linear_combination (-(16 * l - 1)) * hl16
       have slq : redRestrict red K 0 * l ^ q + redRestrict red K 1
           = l ^ q * (redRestrict red K 256 * l ^ q + redRestrict red K 0) := by rw [hlq]; exact sl
       have sT : (256 * lambdaModC (AlgebraicClosure ℚ))⁻¹ = (cst 0 * lambdaModC (AlgebraicClosure ℚ) + cst 1) * (cst 256 * lambdaModC (AlgebraicClosure ℚ) + cst 0)⁻¹ := by
@@ -1287,9 +1292,9 @@ theorem stab_main
       have slq : redRestrict red K (-1) * l ^ q + redRestrict red K w
           = l ^ q * (redRestrict red K 0 * l ^ q + redRestrict red K 1) := by rw [hlq]; exact sl
       have sT : 16⁻¹ - lambdaModC (AlgebraicClosure ℚ) = (cst (-1) * lambdaModC (AlgebraicClosure ℚ) + cst w) * (cst 0 * lambdaModC (AlgebraicClosure ℚ) + cst 1)⁻¹ := by
-        rw [hcw]; simp only [map_zero, map_one, map_neg, zero_mul, zero_add, inv_one, mul_one]; ring
+        rw [hcw]; simp only [map_zero, map_one, map_neg, zero_mul, zero_add, mul_one]; ring
       have sTq : 16⁻¹ - lambdaNModC (AlgebraicClosure ℚ) q = (cst (-1) * lambdaNModC (AlgebraicClosure ℚ) q + cst w) * (cst 0 * lambdaNModC (AlgebraicClosure ℚ) q + cst 1)⁻¹ := by
-        rw [hcw]; simp only [map_zero, map_one, map_neg, zero_mul, zero_add, inv_one, mul_one]; ring
+        rw [hcw]; simp only [map_zero, map_one, map_neg, zero_add, inv_one, mul_one]; ring
       obtain ⟨hSF, hσS, g, hgσ, hH, hG⟩ := stab_of_data red K l hq2 hl2 ϖ y σ hσK hσ6
         (-1) w 0 1 _ _ hTμ hTμq sT sTq sl slq sD sDq (-1) (-1) r₀ v vq hy'y hv hvq
         (by rw [hc1]; simp) hc2 hCH hCG
@@ -1326,7 +1331,7 @@ theorem stab_main
         rw [this, hl8]; norm_num
       have sDq : redRestrict red K 16 * l ^ q + redRestrict red K (-1) ≠ 0 := by rw [hlq]; exact sD
       have sl : redRestrict red K 1 * l + redRestrict red K 0 = l * (redRestrict red K 16 * l + redRestrict red K (-1)) := by
-        simp only [map_zero, map_one, map_neg, map_ofNat, one_mul, add_zero]; linear_combination (-2 * l) * hl8
+        simp only [map_zero, map_one, map_neg, map_ofNat, one_mul]; linear_combination (-2 * l) * hl8
       have slq : redRestrict red K 1 * l ^ q + redRestrict red K 0
           = l ^ q * (redRestrict red K 16 * l ^ q + redRestrict red K (-1)) := by rw [hlq]; exact sl
       have sT : lambdaModC (AlgebraicClosure ℚ) * (16 * lambdaModC (AlgebraicClosure ℚ) - 1)⁻¹ = (cst 1 * lambdaModC (AlgebraicClosure ℚ) + cst 0) * (cst 16 * lambdaModC (AlgebraicClosure ℚ) + cst (-1))⁻¹ := by

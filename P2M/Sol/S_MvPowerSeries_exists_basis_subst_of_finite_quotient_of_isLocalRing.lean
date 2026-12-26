@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_existsUnique_eq_sum_subst_mul_of_basis_residueField_tensor_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_existsUnique_eq_sum_subst_mul_of_basis_residueField_tensor_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_exists_basis_subst_of_finite_quotient_of_isLocalRing
 attribute [-instance] instTopologicallyFGOfFiniteType
 

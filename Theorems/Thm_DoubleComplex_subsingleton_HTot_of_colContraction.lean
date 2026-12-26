@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import Definitions.Def_AlgebraicGeometry_BoundedCochainTensor
-import P2M.Util
-import P2M.Sol.S_DoubleComplex_subsingleton_HTot_of_colContraction
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DoubleComplex
+public import Definitions.Def_AlgebraicGeometry_BoundedCochainTensor
+public import P2M.Util
+public import P2M.Sol.S_DoubleComplex_subsingleton_HTot_of_colContraction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,12 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_PeriodMap
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_PeriodMap
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_jDegL_mem_parabolicHoms
 
 set_option autoImplicit false
@@ -95,7 +101,7 @@ theorem solution (M M' d : ℕ) [NeZero M'] [NeZero d]
     (CohCarrier.iotaDeg M M' ⊤ ⊤ d h).range.fintypeQuotientOfFiniteIndex
   simp only [CohCarrier.coresAdd, MonoidHom.toAdditiveLeft_apply_apply]
   rw [MonoidHom.transfer_eq_prod_quotient_orbitRel_zpowers_quot]
-  simp only [toAdd_prod, AddMonoidHom.toMultiplicativeRight_apply_apply, toAdd_ofAdd]
+  simp only [toAdd_prod, toAdd_ofAdd]
   refine Finset.sum_eq_zero fun q _ => ?_
   refine pushChar_eq_zero M M' d A h y hy _ ?_
   simp only [Subgroup.coe_mul, InvMemClass.coe_inv, SubgroupClass.coe_pow]

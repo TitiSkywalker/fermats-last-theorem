@@ -1,11 +1,15 @@
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
-import Mathlib.LinearAlgebra.Dimension.RankNullity
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import P2M.Util
-import P2M.Sol.S_IharaLemma_map_codRestrict_eq_of_residual
+module
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import P2M.Util
+public import P2M.Sol.S_IharaLemma_map_codRestrict_eq_of_residual
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

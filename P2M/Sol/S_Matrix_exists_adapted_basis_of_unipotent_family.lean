@@ -1,10 +1,15 @@
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.RingTheory.Valuation.ValuationRing
-import P2M.Util
+module
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.RingTheory.Valuation.ValuationRing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_adapted_basis_of_unipotent_family
 
 set_option autoImplicit false
@@ -21,7 +26,7 @@ private theorem trace_eq_zero_of_mul_self_eq_zero [NoZeroDivisors R]
   have h00 : N 0 0 * N 0 0 + N 0 1 * N 1 0 = 0 := by
     have := congrFun (congrFun hN 0) 0; simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
   have h01 : N 0 0 * N 0 1 + N 0 1 * N 1 1 = 0 := by
-    have := congrFun (congrFun hN 0) 1; simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    have := congrFun (congrFun hN 0) 1; simpa [Matrix.mul_apply] using this
   have h10 : N 1 0 * N 0 0 + N 1 1 * N 1 0 = 0 := by
     have := congrFun (congrFun hN 1) 0; simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
   have h11 : N 1 0 * N 0 1 + N 1 1 * N 1 1 = 0 := by
@@ -48,7 +53,7 @@ private theorem eq_line_of_unipotent_mul [NoZeroDivisors R] (t : R) (ht : t ≠ 
   have htrN : N 0 0 + N 1 1 = 0 := by
     rw [← Matrix.trace_fin_two]; exact trace_eq_zero_of_mul_self_eq_zero N hN
   have htr : ((1 + sl2M 0 t 0) * (1 + N)).trace = 2 + (N 0 0 + N 1 1) + t * N 1 0 := by
-    simp [Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two, sl2M, Matrix.one_apply]
+    simp [Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two, sl2M]
     ring
   have hc : N 1 0 = 0 := by
     have : t * N 1 0 = 0 := by
@@ -71,7 +76,7 @@ private theorem exists_conj_eq_line [IsDomain R] [ValuationRing R]
     rw [← Matrix.trace_fin_two]; exact trace_eq_zero_of_mul_self_eq_zero M hM
   have hd : M 1 1 = -M 0 0 := by rw [← sub_eq_zero, sub_neg_eq_add, add_comm]; exact htr
   have h00 : M 0 0 * M 0 0 + M 0 1 * M 1 0 = 0 := by
-    have := congrFun (congrFun hM 0) 0; simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    have := congrFun (congrFun hM 0) 0; simpa [Matrix.mul_apply] using this
   have hMe : M = Matrix.of ![![M 0 0, M 0 1], ![M 1 0, -M 0 0]] := by
     ext i j; fin_cases i <;> fin_cases j <;> simp [hd]
   rcases ValuationRing.dvd_total (M 0 1) (M 0 0) with ⟨l, hl⟩ | ⟨m, hm⟩
@@ -80,15 +85,15 @@ private theorem exists_conj_eq_line [IsDomain R] [ValuationRing R]
       have hc : M 1 0 ≠ 0 := by
         intro hc; apply hM0; rw [hMe]; ext i j; fin_cases i <;> fin_cases j <;> simp [ha, hb, hc]
       refine ⟨Matrix.of ![![0, 1], ![1, 0]], ?_, M 1 0, hc, ?_⟩
-      · simp [Matrix.det_fin_two]
+      · simp
       · rw [hMe]; ext i j
-        fin_cases i <;> fin_cases j <;> simp [sl2M, Matrix.mul_apply, Fin.sum_univ_two, ha, hb]
+        fin_cases i <;> fin_cases j <;> simp [sl2M, Matrix.mul_apply, ha, hb]
     · have hc : M 1 0 = -(l * l * M 0 1) := by
         have : M 0 1 * (M 1 0 + l * l * M 0 1) = 0 := by rw [← h00, hl]; ring
         have h2 := (mul_eq_zero.mp this).resolve_left hb
         exact eq_neg_of_add_eq_zero_left h2
       refine ⟨Matrix.of ![![1, 0], ![-l, 1]], ?_, M 0 1, hb, ?_⟩
-      · simp [Matrix.det_fin_two]
+      · simp
       · rw [hMe]; ext i j
         fin_cases i <;> fin_cases j <;>
           simp [sl2M, Matrix.mul_apply, Fin.sum_univ_two, hl, hc] <;> ring
@@ -97,19 +102,19 @@ private theorem exists_conj_eq_line [IsDomain R] [ValuationRing R]
       have hc : M 1 0 ≠ 0 := by
         intro hc; apply hM0; rw [hMe]; ext i j; fin_cases i <;> fin_cases j <;> simp [ha, hb, hc]
       refine ⟨Matrix.of ![![0, 1], ![1, 0]], ?_, M 1 0, hc, ?_⟩
-      · simp [Matrix.det_fin_two]
+      · simp
       · rw [hMe]; ext i j
-        fin_cases i <;> fin_cases j <;> simp [sl2M, Matrix.mul_apply, Fin.sum_univ_two, ha, hb]
+        fin_cases i <;> fin_cases j <;> simp [sl2M, Matrix.mul_apply, ha, hb]
     · have hac : M 0 0 = -(m * M 1 0) := by
         have : M 0 0 * (M 0 0 + m * M 1 0) = 0 := by rw [← h00, hm]; ring
         have h2 := (mul_eq_zero.mp this).resolve_left ha
         exact eq_neg_of_add_eq_zero_left h2
       have hc : M 1 0 ≠ 0 := by intro hc; apply ha; rw [hac, hc, mul_zero, neg_zero]
       refine ⟨Matrix.of ![![-m, 1], ![1, 0]], ?_, M 1 0, hc, ?_⟩
-      · simp [Matrix.det_fin_two]
+      · simp
       · rw [hMe]; ext i j
         fin_cases i <;> fin_cases j <;>
-          simp [sl2M, Matrix.mul_apply, Fin.sum_univ_two, hm, hac]
+          simp [sl2M, Matrix.mul_apply, hm, hac]
         all_goals ring
 
 private theorem one_add_line (s : R) :

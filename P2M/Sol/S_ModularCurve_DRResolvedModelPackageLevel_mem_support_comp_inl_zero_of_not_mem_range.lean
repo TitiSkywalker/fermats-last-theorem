@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRResolvedModelPackageLevel_mem_support_comp_inl_zero_of_not_mem_range
 
 set_option autoImplicit false
@@ -89,7 +94,7 @@ theorem solution
       induction s using Finset.cons_induction with
       | empty =>
         intro h
-        simp only [Finset.prod_empty, Scheme.IdealSheafData.one_eq_top, Scheme.IdealSheafData.support_top] at h
+        simp only [Finset.prod_empty, Scheme.IdealSheafData.support_top] at h
         exact h.elim
       | cons a s has ih =>
         intro h

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_SelmerAdm
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_ExtCitation_AdmissibleExtension
-import Definitions.Def_Stickelberger_Basic
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_SelmerAdm
+public import Definitions.Def_DualSelmer_ExtConditions
+public import Definitions.Def_ExtCitation_KummerBridge
+public import Definitions.Def_Stickelberger_Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

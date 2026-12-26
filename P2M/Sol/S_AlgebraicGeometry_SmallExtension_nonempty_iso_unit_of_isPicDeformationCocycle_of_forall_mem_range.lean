@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_mem_map_range_and_isFibreReading_of_isAffineOpen
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_IsFibreReading_eq_zero_of_isFibreReading_zero_of_flat
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_forall_transition_eq_mul_mul
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_nonempty_iso_unit_of_forall_transition_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_mem_map_range_and_isFibreReading_of_isAffineOpen
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_IsFibreReading_eq_zero_of_isFibreReading_zero_of_flat
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_forall_transition_eq_mul_mul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_nonempty_iso_unit_of_forall_transition_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_nonempty_iso_unit_of_isPicDeformationCocycle_of_forall_mem_range
 attribute [-instance] PresheafOfModules.ExteriorPower.instModulePresheafAb
 attribute [-simp] AlgebraicGeometry.Scheme.Hom.kaehlerPresheaf_obj PresheafOfModules.exteriorPower_map_ιMulti PresheafOfModules.ExteriorPower.appₗ_apply AlgebraicGeometry.Scheme.Modules.exteriorPower_obj AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
@@ -117,7 +122,7 @@ theorem rc_res (U U' : X.Opens) (hU : U' ≤ U) (W W' : Xk.Opens) (hW : W ≤ i 
     have e1 : (i.app U').hom ((X.presheaf.map (homOfLE hU).op).hom (t j)) =
         (Xk.presheaf.map ((TopologicalSpace.Opens.map i.base).map (homOfLE hU)).op).hom ((i.app U).hom (t j)) := by
       have := congrArg (fun φ => φ.hom (t j)) (i.naturality (homOfLE hU).op)
-      simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at this
+      simp only [CommRingCat.hom_comp, RingHom.coe_comp] at this
       exact this
     rw [e1]
     change (OModulePresheaf.unit fk).res hWW ((OModulePresheaf.unit fk).res hW ((i.app U).hom (t j))) =
@@ -197,7 +202,7 @@ theorem solution
     have : (X.presheaf.map (homOfLE (hUle a)).op).hom (ε (sing 𝒰 a)) *
         (X.presheaf.map (homOfLE (hUle a)).op).hom (ε (sing 𝒰 a)) = 0 := by
       rw [← map_mul, hsq, map_zero]
-    simp only [c, c']
+    simp only [c']
     linear_combination (-1 : Γ(X, 𝒰.U a)) * this
   obtain ⟨τ₂, -, hτ₂⟩ := τ₁.exists_forall_transition_eq_mul_mul c c' hcc'
 
@@ -225,11 +230,11 @@ theorem solution
     set t := τ₁.transition s with ht
 
     have hA : (X.presheaf.map (homOfLE (𝒰.inter_le s 0)).op).hom (c' (s.1 0)) = 1 + εa := by
-      simp only [c', map_add, map_one, hεa]
+      simp only [c', map_add, map_one]
       congr 1
       rw [← CommRingCat.comp_apply, ← Functor.map_comp]; rfl
     have hB : (X.presheaf.map (homOfLE (𝒰.inter_le s 1)).op).hom (c (s.1 1)) = 1 - εb := by
-      simp only [c, map_sub, map_one, hεb]
+      simp only [c, map_sub, map_one]
       congr 1
       rw [← CommRingCat.comp_apply, ← Functor.map_comp]; rfl
     rw [hA, hB]
@@ -259,7 +264,7 @@ theorem solution
         LinearMap.zero_apply]
       erw [hθs]
       rw [OModulePresheaf.d_apply, Fin.sum_univ_two]
-      simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_one, pow_one, neg_smul]
+      simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_one, pow_one]
       have hf0 : (𝒰.comap i).face s 0 = sing 𝒰 (s.1 1) := face_one_zero 𝒰 s
       have hf1 : (𝒰.comap i).face s 1 = sing 𝒰 (s.1 0) := face_one_one 𝒰 s
       rw [res_idx hf0 (θ ξ) _ hbk, res_idx hf1 (θ ξ) _ hak]

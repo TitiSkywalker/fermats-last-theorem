@@ -1,7 +1,11 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_map_mulVec_sum_map_tmul_eq_measure_pi_adelicBox_smul_pi_of_linearIndependent_of_span_eq_top
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -92,7 +96,7 @@ def wBasis : Module.Basis ι K (Fin 2 → L) := Module.Basis.mk hli (by rw [hsp]
 def T : (ι → K) ≃ₗ[K] (Fin 2 → L) := (wBasis K L b v hli hsp).equivFun.symm
 
 theorem T_apply (k : ι → K) : T K L b v hli hsp k = ∑ i, k i • (b i).mulVec v := by
-  simp [T, Module.Basis.equivFun_symm_apply]
+  simp [T]
 
 def XiEquiv : (ι → AK) ≃ₗ[AK] (Fin 2 → AL) :=
   (Algebra.TensorProduct.basis AK (Pi.basisFun K ι)).equivFun.symm ≪≫ₗ
@@ -116,8 +120,8 @@ theorem XiEquiv_apply (a : ι → AK) (j : Fin 2) :
   rw [M4aHerbrand.Bridge.genuineTensorEquiv_apply, genuineRingEquiv_tmul, smul_def']
   congr 2
   rw [T_apply]
-  simp [Pi.basisFun_apply, Finset.sum_apply, Pi.single_apply]
-  simp only [Finset.sum_apply, ite_apply, Pi.zero_apply, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp [Finset.sum_apply, Pi.single_apply]
+  simp only [Finset.sum_apply, ite_apply, Pi.zero_apply, Finset.sum_ite_eq, Finset.mem_univ]
   rw [Finset.sum_ite_eq']; simp
 
 theorem XiEquiv_eq_Xi (a : ι → AK) : XiEquiv K L b v hli hsp a = Xi K L b v a := by
@@ -289,7 +293,7 @@ theorem measure_preimage_boxPi_eq (ρ : Measure (ι → AK)) [ρ.IsAddLeftInvari
     ρ ((Xi K L b v) ⁻¹' {y : Fin 2 → AL | ∀ j, y j ∈ adelicBox L}) = ρ {a : ι → AK | ∀ i, a i ∈ adelicBox K} := by
   haveI : SecondCountableTopology AK := NumberField.AdeleRing.secondCountableTopology K
   haveI : VAddInvariantMeasure (Gam K (ι := ι)) (ι → AK) ρ :=
-    ⟨fun g s hs => by have h__af := (measure_preimage_add ρ (g : ι → AK) s); simp [Set.preimage, vadd_eq_add] at h__af; exact h__af⟩
+    ⟨fun g s hs => by have h__af := (measure_preimage_add ρ (g : ι → AK) s); simp [Set.preimage] at h__af; exact h__af⟩
   exact (isAddFundamentalDomain_preimage_boxPi K L b v hli hsp ρ).measure_eq (isAddFundamentalDomain_boxPi K ρ)
 
 omit hli hsp in

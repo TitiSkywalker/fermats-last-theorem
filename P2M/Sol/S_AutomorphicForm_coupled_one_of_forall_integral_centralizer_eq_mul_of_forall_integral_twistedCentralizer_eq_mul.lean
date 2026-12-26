@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_coupled_one_of_forall_integral_centralizer_eq_mul_of_forall_integral_twistedCentralizer_eq_mul
 
 set_option autoImplicit false
@@ -114,7 +119,7 @@ theorem isClosed_twistedCentralizer [T2Space A] (δ : GL (Fin 2) (L ⊗[K] A)) :
   have hset : (AutomorphicForm.twistedCentralizer K L A σ δ : Set (GL (Fin 2) (L ⊗[K] A))) =
       (fun t => t * δ * (AutomorphicForm.sigmaGL K L A σ t)⁻¹) ⁻¹' {δ} := by
     ext t
-    simp [AutomorphicForm.mem_sigmaCentralizer_iff]
+    simp
   rw [hset]
   refine IsClosed.preimage ?_ (isClosed_singleton (x := δ))
   exact (continuous_id.mul continuous_const).mul ((continuous_sigmaGL K L σ A).comp continuous_id).inv
@@ -175,7 +180,7 @@ theorem coupled_one_of_forall_integral_eq (γ : GL (Fin 2) A) (δ : GL (Fin 2) (
         (g := fun _ => (1 : ℂ)) (x := s)).symm
     rw [e1, e2, integral_indicator_const _ (hfm hS), integral_indicator_const _ (hf'm hS)] at h1
     have h2 := congrArg Complex.re h1
-    simp only [Complex.real_smul, mul_one, Complex.ofReal_re, measureReal_def] at h2
+    simp only [Complex.real_smul, mul_one, Complex.ofReal_re] at h2
     exact h2.symm
 
   have hTc : IsClosed (AutomorphicForm.twistedCentralizer K L A σ δ : Set (GL (Fin 2) (L ⊗[K] A))) :=

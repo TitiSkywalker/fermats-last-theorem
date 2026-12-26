@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import Theorems.Thm_Algebra_isReduced_iff_natCard_algHom_eq_finrank_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+public import Theorems.Thm_Algebra_isReduced_iff_natCard_algHom_eq_finrank_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_points_equiv_of_stable_subgroup
 
 noncomputable section
@@ -61,7 +66,7 @@ lemma repr_gact {ι : Type} (b : Module.Basis ι k V) (σ : K ≃ₐ[k] K) (x : 
   | tmul c v =>
       rw [gact_tmul, Module.Basis.baseChange_repr_tmul, Module.Basis.baseChange_repr_tmul,
         Algebra.smul_def, Algebra.smul_def, map_mul, AlgEquiv.commutes]
-  | add x y hx hy => simp [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp [Finsupp.add_apply, hx, hy]
 
 lemma exists_eq_one_tmul_of_fixed {ι : Type} (b : Module.Basis ι k V)
     (hfix : ∀ c : K, (∀ σ : K ≃ₐ[k] K, σ c = c) → c ∈ Set.range (algebraMap k K))
@@ -1260,7 +1265,7 @@ theorem ptEquivW_convMul (φ ψ : WithConv (G →ₐ[R] K)) :
   apply WithConv.ofConv_injective
   apply Algebra.TensorProduct.ext'
   intro c v
-  simp only [B1S.ptEquivW_apply, WithConv.ofConv_toConv]
+  simp only [B1S.ptEquivW_apply]
 
   have hcomp : ∀ χ : WithConv (G →ₐ[R] K),
       ((((B1Bridge.ptEquiv (k := k) χ.ofConv).restrictScalars k).comp
@@ -1312,7 +1317,7 @@ theorem ptEquivW_convMul (φ ψ : WithConv (G →ₐ[R] K)) :
           Ξ (q • x) = q • Ξ x := by
         intro Ξ x
         have h := map_smul (Ξ.toLinearMap.restrictScalars k) q x
-        simp only [LinearMap.coe_restrictScalars, AlgHom.toLinearMap_apply] at h
+        simp only [LinearMap.coe_restrictScalars] at h
         exact h
       rw [hq, hsm, hsm, hcore g]
   | add v₁ v₂ h₁ h₂ =>

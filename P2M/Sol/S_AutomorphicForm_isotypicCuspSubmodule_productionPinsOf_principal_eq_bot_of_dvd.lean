@@ -1,15 +1,17 @@
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_PrincipalLevel
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import P2M.Util
+module
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_AutomorphicForm_CarrierPins
+public import Definitions.Def_AutomorphicForm_HeckeEigensystem
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isotypicCuspSubmodule_productionPinsOf_principal_eq_bot_of_dvd
 
 set_option autoImplicit false
@@ -164,7 +166,7 @@ private theorem conj_apply_one_zero (k : GL (Fin 2) (v.adicCompletion F)) :
       = (k : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) 1 0
           * algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F) ϖ := by
   rw [Units.val_mul, Units.val_mul, coe_diagPi_inv, coe_diagPi]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
   simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two]
 
 private theorem conj_apply_one_one (k : GL (Fin 2) (v.adicCompletion F)) :
@@ -382,7 +384,7 @@ private theorem weyl_mul_self : weyl (𝓞 F) F * weyl (𝓞 F) F = 1 :=
   Units.ext (by simp [weyl, Matrix.one_fin_two])
 
 private theorem wc_mul_self (w : HeightOneSpectrum (𝓞 F)) : wc F w * wc F w = 1 := by
-  simp only [wc, ← map_mul, weyl_mul_self, map_one]
+  simp only [← map_mul, weyl_mul_self, map_one]
 
 private theorem weyl_entry_mem (w : HeightOneSpectrum (𝓞 F)) (i j : Fin 2) :
     (wc F w : Matrix (Fin 2) (Fin 2) (w.adicCompletion F)) i j ∈ w.adicCompletionIntegers F := by
@@ -451,7 +453,7 @@ private theorem wc_coe :
       = !![0, 1; 1, 0] := by
   ext i j
   rw [finComponent_apply, glFin_apply]
-  fin_cases i <;> fin_cases j <;> simp [weyl] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 private theorem wc_conj_coe (m : GL (Fin 2) (v.adicCompletion F)) :
     (((wc F v)⁻¹ * m * wc F v : GL (Fin 2) (v.adicCompletion F)) :
@@ -678,8 +680,8 @@ private theorem weyl_conj_isLocalLevelOne {N : Ideal (𝓞 F)}
   have hint := conj_integral F v ϖ hϖ0 σ hσ0 hz hδ
   refine ⟨?_, ?_, ?_⟩
   · rw [wc_conj_coe]
-    exact integral_of_four F v (by simpa using hint 1 1) (by simpa using hint 1 0)
-      (by simpa using hint 0 1) (by simpa using hint 0 0)
+    exact integral_of_four F v (hint 1 1) (hint 1 0)
+      (hint 0 1) (hint 0 0)
   · rw [wc_conj_apply_one_zero]
     have h := hδ.integral 0 1
     rw [conj_apply_zero_one] at h
@@ -878,7 +880,7 @@ private theorem mk_eq_of_conj_mk_eq {N : Ideal (𝓞 F)}
         * finEmbed (𝓞 F) F (localEmbed (𝓞 F) F v (diagPi ϖ hϖ0))
       ∈ levelOne (𝓞 F) F N ⊓ finiteAdelicGL2Subgroup F := by
     refine mem_U_of_components F ?_ fun w => ?_
-    · simp only [map_mul, map_inv, glArch_finEmbed, hzarch]
+    · simp only [map_mul, map_inv, hzarch]
       simp
     · by_cases hw : w = v
       · subst hw

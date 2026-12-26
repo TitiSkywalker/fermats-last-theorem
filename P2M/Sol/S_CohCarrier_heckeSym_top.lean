@@ -1,5 +1,11 @@
-import Definitions.Def_CohCarrier_Lower
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Lower
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_heckeSym_top
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ theorem cls_rep_mul (x δ : Γ) : cls S (rep S (cls S x) * δ) = cls S (x * δ) 
   apply Quotient.sound'
   have h : QuotientGroup.rightRel S (rep S (cls S x)) x := Quotient.exact' (by simp [rep, cls])
   rw [QuotientGroup.rightRel_apply] at h ⊢
-  simpa [mul_assoc] using h
+  simpa using h
 
 noncomputable def mulRight (γ : Γ) :
     Quotient (QuotientGroup.rightRel S) ≃ Quotient (QuotientGroup.rightRel S) where

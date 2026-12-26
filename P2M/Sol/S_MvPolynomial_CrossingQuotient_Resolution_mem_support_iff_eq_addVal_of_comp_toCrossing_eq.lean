@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_mem_support_iff_eq_addVal_of_comp_toCrossing_eq
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem ι_apply_mem_support_iff (i : Fin e) (k : Fin (e + 1)) (P : chartScheme 
   have hpre : ((Scheme.ΓSpecIso (CommRingCat.of (CrossingQuotient W t))).inv : _ → _) ⁻¹'
       (J.map (Scheme.ΓSpecIso (CommRingCat.of (CrossingQuotient W t))).inv.hom : Set _) = J := by
     ext c
-    simp only [Set.mem_preimage, SetLike.mem_coe]
+    simp only [Set.mem_preimage]
     constructor
     · intro hc
       obtain ⟨c', hc', hcc'⟩ := (Ideal.mem_map_iff_of_surjective _ hbij.2).mp hc
@@ -59,9 +65,9 @@ theorem specMap_lift_closedPoint_mem_support_iff [IsLocalRing W] (i : Fin e) (k 
   change _ ≤ (IsLocalRing.maximalIdeal W).comap (CrossingQuotient.lift t a b hab).toRingHom ↔ _
   split_ifs with h1 h2
   · rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_comap]
-    simp [CrossingQuotient.lift_V, h1]
+    simp [h1]
   · rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_comap]
-    simp [CrossingQuotient.lift_U, h2]
+    simp [h2]
   · simp only [h1, h2, false_and, or_self, iff_false, top_le_iff]
     exact Ideal.IsPrime.ne_top (Ideal.comap_isPrime _ _)
 
@@ -97,7 +103,7 @@ theorem exists_eq_specMap_lift_comp_ι [IsLocalRing W]
     exact Spec.map_injective h1
   have hw : ∀ w : W, φ.hom (algebraMap W (CrossingQuotient W t) w) = w := fun w => by
     have := congrArg (fun f : CommRingCat.of W ⟶ CommRingCat.of W => f.hom w) hφalg
-    simpa using this
+    exact this
   set a : W := φ.hom (CrossingQuotient.U t) with ha
   set b : W := φ.hom (CrossingQuotient.V t) with hb
   have hab : a * b = algebraMap W W t := by

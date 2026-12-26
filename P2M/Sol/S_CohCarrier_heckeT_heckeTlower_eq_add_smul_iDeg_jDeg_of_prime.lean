@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Lower
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Lower
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_heckeT_heckeTlower_eq_add_smul_iDeg_jDeg_of_prime
 
 set_option autoImplicit false
@@ -28,8 +34,7 @@ theorem transfer_eq_prod_section [H.FiniteIndex] (χ : H →* C) (f : G ⧸ H �
   rw [MonoidHom.transfer_def χ T g]
   unfold Subgroup.leftTransversals.diff
   refine Finset.prod_congr rfl (fun q _ => congrArg χ (Subtype.ext ?_))
-  simp only [Subgroup.smul_apply_eq_smul_apply_inv_smul, smul_eq_mul, T,
-    Subgroup.IsComplement.leftQuotientEquiv_apply hf]
+  simp only [Subgroup.smul_apply_eq_smul_apply_inv_smul, smul_eq_mul, Subgroup.IsComplement.leftQuotientEquiv_apply hf]
 
 theorem transfer_restrict_eq_pow [H.FiniteIndex] (φ : G →* C) (g : G) :
     MonoidHom.transfer (φ.domRestrict H) g = φ g ^ H.index := by
@@ -520,7 +525,7 @@ private theorem mul_apply' (x y : SL(2, ℤ)) (i j : Fin 2) :
 private theorem inv_apply' (x : SL(2, ℤ)) :
     (x⁻¹ : SL(2, ℤ)) 0 0 = x 1 1 ∧ (x⁻¹ : SL(2, ℤ)) 0 1 = -x 0 1 ∧
       (x⁻¹ : SL(2, ℤ)) 1 0 = -x 1 0 ∧ (x⁻¹ : SL(2, ℤ)) 1 1 = x 0 0 := by
-  simp [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
+  simp [Matrix.adjugate_fin_two]
 
 @[scoped simp] theorem wMat_00 : (wMat (M := M) (q := q) u v huv) 0 0 = u := rfl
 @[scoped simp] theorem wMat_01 : (wMat (M := M) (q := q) u v huv) 0 1 = -v := rfl

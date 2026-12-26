@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Theorems.Thm_AutomorphicForm_finiteDimensional_inf_levelInvariantSubmodule_inf_archCutSubmodule_of_isCuspConstituent
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_isArchSmoothAtComplex_and_continuous_archDerivAtComplex_and_archCasimirAtComplex_mem_of_mem_cut
-import Theorems.Thm_AutomorphicForm_archCasimirAtComplex_rightTranslate_and_rightConv_of_continuous_archDerivAtComplex
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import Theorems.Thm_AutomorphicForm_finiteDimensional_inf_levelInvariantSubmodule_inf_archCutSubmodule_of_isCuspConstituent
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_isArchSmoothAtComplex_and_continuous_archDerivAtComplex_and_archCasimirAtComplex_mem_of_mem_cut
+public import Theorems.Thm_AutomorphicForm_archCasimirAtComplex_rightTranslate_and_rightConv_of_continuous_archDerivAtComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_exists_forall_isArchSmoothAtComplex_and_archCasimirAtComplex_eq_smul_of_isCuspConstituent
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableOfNumberField_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.whittakerCoefficient_zero NumberField.StandardAddChar.ratArchLine_apply
@@ -38,19 +42,19 @@ theorem archDelAt_add' {φ ψ : AdelicGL2 (𝓞 K) K → ℂ} (hφ : IsArchSmoot
     (d : ArchDir) : archDelAt hw d (φ + ψ) = archDelAt hw d φ + archDelAt hw d ψ := by
   unfold AutomorphicForm.archDelAt
   rw [archDerivAtComplex_add hφ hψ, archDerivAtComplex_add hφ hψ]
-  funext g; simp only [Pi.smul_apply, Pi.sub_apply, Pi.add_apply, smul_eq_mul]; ring
+  funext g; simp only [Pi.smul_apply, Pi.sub_apply, Pi.add_apply]; ring
 
 theorem archDelAt_smul' (d : ArchDir) (c : ℂ) (φ : AdelicGL2 (𝓞 K) K → ℂ) :
     archDelAt hw d (c • φ) = c • archDelAt hw d φ := by
   unfold AutomorphicForm.archDelAt
   rw [archDerivAtComplex_smul, archDerivAtComplex_smul]
-  funext g; simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; ring
+  funext g; simp only [Pi.smul_apply, Pi.sub_apply]; ring
 
 theorem archDelBarAt_add' {φ ψ : AdelicGL2 (𝓞 K) K → ℂ} (hφ : IsArchSmoothAtComplex hw φ) (hψ : IsArchSmoothAtComplex hw ψ)
     (d : ArchDir) : archDelBarAt hw d (φ + ψ) = archDelBarAt hw d φ + archDelBarAt hw d ψ := by
   unfold AutomorphicForm.archDelBarAt
   rw [archDerivAtComplex_add hφ hψ, archDerivAtComplex_add hφ hψ]
-  funext g; simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul]; ring
+  funext g; simp only [Pi.smul_apply, Pi.add_apply]; ring
 
 theorem archDelBarAt_smul' (d : ArchDir) (c : ℂ) (φ : AdelicGL2 (𝓞 K) K → ℂ) :
     archDelBarAt hw d (c • φ) = c • archDelBarAt hw d φ := by
@@ -84,7 +88,7 @@ theorem archCasimirBarAtComplex_smul' (c : ℂ) (φ : AdelicGL2 (𝓞 K) K → �
     archCasimirBarAtComplex hw (c • φ) = c • archCasimirBarAtComplex hw φ := by
   unfold AutomorphicForm.archCasimirBarAtComplex
   rw [archDelBarAt_smul' hw .H, archDelBarAt_smul' hw .H, archDelBarAt_smul' hw .Fm, archDelBarAt_smul' hw .E]
-  funext g; simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
+  funext g; simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]; ring
 
 end E38CASC
 

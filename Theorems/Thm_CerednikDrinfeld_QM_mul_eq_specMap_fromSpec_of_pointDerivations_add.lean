@@ -1,8 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_Algebra_PointDerivations
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_QM_mul_eq_specMap_fromSpec_of_pointDerivations_add
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_Algebra_PointDerivations
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_QM_mul_eq_specMap_fromSpec_of_pointDerivations_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

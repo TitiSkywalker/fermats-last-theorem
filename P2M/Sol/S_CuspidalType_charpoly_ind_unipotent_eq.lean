@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_charpoly_ind_unipotent_eq
 
 set_option autoImplicit false
@@ -23,13 +28,13 @@ noncomputable abbrev permLin (K : Type*) [Field K] (σ : Equiv.Perm X) : (X →�
 
 theorem permLin_single (σ : Equiv.Perm X) (x : X) (c : K) :
     permLin K σ (Finsupp.single x c) = Finsupp.single (σ x) c := by
-  simp [Finsupp.lmapDomain_apply, Finsupp.mapDomain_single]
+  simp [Finsupp.mapDomain_single]
 
 theorem permLin_one : permLin K (1 : Equiv.Perm X) = LinearMap.id := by
   ext x c; simp [Finsupp.lmapDomain_apply]
 
 theorem permLin_mul (σ τ : Equiv.Perm X) : permLin K (σ * τ) = permLin K σ ∘ₗ permLin K τ := by
-  ext x c; simp [Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, Equiv.Perm.mul_apply]
+  ext x c; simp [Finsupp.lmapDomain_apply, Finsupp.mapDomain_single]
 
 theorem permLin_pow (σ : Equiv.Perm X) (n : ℕ) : permLin K (σ ^ n) = (permLin K σ) ^ n := by
   induction n with
@@ -394,13 +399,13 @@ theorem unipotent_add (s t : ZMod q) :
     unipotent q (s + t) = unipotent q s * unipotent q t := by
   apply Units.ext
   ext i j
-  simp only [Units.val_mul, unipotent_val]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+  simp only [Units.val_mul]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, add_comm]
 
 theorem unipotent_zero : unipotent q 0 = 1 := by
   apply Units.ext
   ext i j
-  simp only [unipotent_val, Units.val_one]
+  simp only [Units.val_one]
   fin_cases i <;> fin_cases j <;> simp
 
 theorem unipotent_nsmul (n : ℕ) (t : ZMod q) :
@@ -420,7 +425,7 @@ theorem unipotent_mulVec (t : ZMod q) (v : Fin 2 → ZMod q) :
     ((unipotent q t : GL2 q) : Matrix (Fin 2) (Fin 2) (ZMod q)) *ᵥ v = ![v 0 + t * v 1, v 1] := by
   rw [unipotent_val]
   ext i
-  fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  fin_cases i <;> simp [Matrix.mulVec, dotProduct]
 
 theorem unipotent_smul_eq_iff (t : ZMod q) (ht : t ≠ 0) (x : ProjLine q) :
     unipotent q t • x = x ↔ x = ptInf q := by

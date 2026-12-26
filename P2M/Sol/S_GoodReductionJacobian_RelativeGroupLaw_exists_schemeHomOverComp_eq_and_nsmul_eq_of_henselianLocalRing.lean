@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
-import Theorems.Thm_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
+public import Theorems.Thm_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_schemeHomOverComp_eq_and_nsmul_eq_of_henselianLocalRing
 
 set_option autoImplicit false
@@ -149,7 +154,7 @@ theorem ringHom_etale_of_formallyUnramified_of_locally_isStandardSmoothOfRelativ
       rw [Ideal.span_mul_span']
       congr 1
       ext x
-      simp only [Set.mem_mul, Set.mem_image, Set.mem_range, g, ι, Prod.exists, Subtype.exists,
+      simp only [Set.mem_mul, Set.mem_image, Set.mem_range, ι, Prod.exists, Subtype.exists,
         exists_prop]
       constructor
       · rintro ⟨a, ha, _, ⟨b, hb, rfl⟩, rfl⟩
@@ -165,7 +170,7 @@ theorem ringHom_etale_of_formallyUnramified_of_locally_isStandardSmoothOfRelativ
     obtain ⟨⟨t, ht⟩, ⟨s, hs⟩⟩ := i
     let Ss := Localization.Away s
     have hunit : IsUnit ((algebraMap T (Tg (⟨t, ht⟩, ⟨s, hs⟩))).comp ψ s) := by
-      simp only [RingHom.coe_comp, Function.comp_apply, Tg]
+      simp only [RingHom.coe_comp, Function.comp_apply]
       rw [IsScalarTower.algebraMap_apply T (Tt (⟨t, ht⟩, ⟨s, hs⟩)) (Tg (⟨t, ht⟩, ⟨s, hs⟩))]
       exact IsLocalization.Away.algebraMap_isUnit _
 

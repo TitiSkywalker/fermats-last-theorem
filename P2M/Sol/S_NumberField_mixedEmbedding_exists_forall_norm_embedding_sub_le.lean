@@ -1,5 +1,11 @@
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_mixedEmbedding_exists_forall_norm_embedding_sub_le
 
 open NumberField NumberField.InfinitePlace NumberField.mixedEmbedding Module

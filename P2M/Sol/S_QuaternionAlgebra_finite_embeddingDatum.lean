@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_finite_embeddingDatum
 
 open scoped Quaternion
@@ -13,7 +19,7 @@ variable {a b : ℚ}
 
 theorem q15_sq_eq (α : ℍ[ℚ, a, b]) :
     α * α = (2 * α.re) • α - (α.re ^ 2 - a * α.imI ^ 2 - b * α.imJ ^ 2 + a * b * α.imK ^ 2) • (1 : ℍ[ℚ, a, b]) := by
-  ext <;> simp [sq] <;> ring
+  ext <;> simp <;> ring
 end SqEq
 
 section FiniteData
@@ -86,7 +92,7 @@ theorem q15_datum_bounds (ha : a < 0) (hb : b < 0) {t n : ℤ} {x : ℍ[ℚ, a, 
   have hK := congrArg QuaternionAlgebra.imK e3
   simp at hre hI hJ hK
 
-  have hS : (-a) * x.imI ^ 2 + (-b) * x.imJ ^ 2 + (a * b) * x.imK ^ 2 = x.re ^ 2 - t * x.re + n := by nlinarith
+  have hS : (-a) * x.imI ^ 2 + (-b) * x.imJ ^ 2 + (a * b) * x.imK ^ 2 = x.re ^ 2 - t * x.re + n := by linarith
   have hIpos : 0 ≤ (-a) * x.imI ^ 2 := mul_nonneg (by linarith) (sq_nonneg _)
   have hJpos : 0 ≤ (-b) * x.imJ ^ 2 := mul_nonneg (by linarith) (sq_nonneg _)
   have hKpos : 0 ≤ (a * b) * x.imK ^ 2 := mul_nonneg (by nlinarith) (sq_nonneg _)
@@ -98,7 +104,7 @@ theorem q15_datum_bounds (ha : a < 0) (hb : b < 0) {t n : ℤ} {x : ℍ[ℚ, a, 
     rw [h1, h2, h3] at hS ⊢
     refine ⟨?_, by simpa using abs_nonneg (n : ℚ), by simpa using abs_nonneg (n : ℚ), by simpa using abs_nonneg (n : ℚ)⟩
 
-    nlinarith [sq_nonneg (x.re - t), sq_nonneg (x.re + t), sq_abs (n : ℚ), abs_nonneg (n : ℚ)]
+    linarith [sq_nonneg (x.re - t), sq_nonneg (x.re + t), sq_abs (n : ℚ), abs_nonneg (n : ℚ)]
   · have h2re : 2 * x.re = t := by
       rw [not_and_or, not_and_or] at hc
       rcases hc with h | h | h
@@ -110,9 +116,9 @@ theorem q15_datum_bounds (ha : a < 0) (hb : b < 0) {t n : ℤ} {x : ℍ[ℚ, a, 
     have hS' : (-a) * x.imI ^ 2 + (-b) * x.imJ ^ 2 + (a * b) * x.imK ^ 2 ≤ |(n : ℚ)| := by
       have e : x.re ^ 2 - (t : ℚ) * x.re + n = n - (t : ℚ) ^ 2 / 4 := by rw [hre2]; ring
       rw [hS, e]
-      nlinarith [sq_nonneg (t : ℚ)]
+      linarith [sq_nonneg (t : ℚ)]
     refine ⟨?_, by linarith, by linarith, by linarith⟩
-    rw [hsq]; nlinarith [abs_nonneg (n : ℚ), sq_nonneg (t : ℚ)]
+    rw [hsq]; linarith [abs_nonneg (n : ℚ), sq_nonneg (t : ℚ)]
 
 theorem q15_natAbs_le_of_sq_le {z : ℤ} {R : ℚ} (h : ((z : ℚ)) ^ 2 ≤ R) : z.natAbs ≤ ⌈R⌉₊ := by
   have h1 : ((z.natAbs : ℤ) : ℚ) ≤ ((z : ℚ)) ^ 2 := by
@@ -163,7 +169,7 @@ theorem q15_finite_embeddingDatum (ha : a < 0) (hb : b < 0) (Λ : Submodule ℤ 
         calc y ^ 2 ≤ |(n : ℚ)| * (1 / c) := hy
           _ ≤ ((t : ℚ) ^ 2 + 2 * |(n : ℚ)|) * (1 + 1 / (-a) + 1 / (-b) + 1 / (a * b)) := by
               apply mul_le_mul _ hcF (by positivity) hT
-              nlinarith [abs_nonneg (n : ℚ), sq_nonneg (t : ℚ)]
+              linarith [abs_nonneg (n : ℚ), sq_nonneg (t : ℚ)]
       calc (M : ℚ) ^ 2 * y ^ 2 ≤ (M : ℚ) ^ 2 * (((t : ℚ) ^ 2 + 2 * |(n : ℚ)|) * (1 + 1 / (-a) + 1 / (-b) + 1 / (a * b))) :=
             mul_le_mul_of_nonneg_left this (sq_nonneg _)
         _ = _ := by ring

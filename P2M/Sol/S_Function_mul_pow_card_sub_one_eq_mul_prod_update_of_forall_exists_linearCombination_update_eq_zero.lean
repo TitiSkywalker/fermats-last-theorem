@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Function_mul_pow_card_sub_one_eq_mul_prod_update_of_forall_exists_linearCombination_update_eq_zero
 
 set_option autoImplicit false
@@ -50,7 +56,7 @@ theorem solution
         by_cases hj : j = i₀
         · subst hj; simp
         · rw [Function.update_of_ne hj]; exact ht j (by simp) hj
-      simp only [Finset.card_empty, pow_zero, mul_one, Finset.prod_empty]
+      simp only [Finset.card_empty, pow_zero, Finset.prod_empty]
       rw [← hteq]
     | insert i S hiS ih =>
       intro hi₀ t ht

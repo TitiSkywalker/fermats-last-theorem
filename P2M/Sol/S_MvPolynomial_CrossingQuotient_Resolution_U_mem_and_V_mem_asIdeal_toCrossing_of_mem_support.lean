@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_U_mem_and_V_mem_asIdeal_toCrossing_of_mem_support
 set_option autoImplicit false
 open CategoryTheory AlgebraicGeometry TopologicalSpace
@@ -48,7 +54,7 @@ theorem U_mem_and_V_mem_asIdeal_toCrossing_of_mem_support
     U (t ^ e) ∈ ((toCrossing t e).base z).asIdeal ∧ V (t ^ e) ∈ ((toCrossing t e).base z).asIdeal := by
   obtain ⟨i, y, rfl⟩ := exists_ι_apply_eq t e z
   have hle := le_asIdeal_of_mem_support_of_comap_eq t e (F ⟨k, by omega⟩) i _ (hF i ⟨k, by omega⟩) y hz
-  simp only [Fin.val_mk] at hle
+  simp only at hle
   change U (t ^ e) ∈ ((toCrossing t e).base ((ι t e i).base y)).asIdeal ∧ V (t ^ e) ∈ ((toCrossing t e).base ((ι t e i).base y)).asIdeal
   rw [toCrossing_ι_asIdeal, Ideal.mem_comap, Ideal.mem_comap]
   change resolutionChart t e i (U (t ^ e)) ∈ y.asIdeal ∧ resolutionChart t e i (V (t ^ e)) ∈ y.asIdeal

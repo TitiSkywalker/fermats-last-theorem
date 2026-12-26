@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
-import Definitions.Def_QuaternionAlgebra_Order
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMIsogeny
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_comp_act_eq_comp_act_of_isIsogenyPair_of_isPullback_prod_of_forall_exists_eq
 
 set_option autoImplicit false
@@ -195,7 +200,7 @@ theorem solution
           · apply Subtype.ext
             simp only [mapPt_coe, Category.assoc, hε11]
       have := congrArg Subtype.val key
-      simpa [mapPt_coe, P₀] using this
+      simpa [P₀] using this
     exact ⟨y, hy, hEy⟩
 
   have E_inj : ∀ (w w' : Matrix (Fin 2) (Fin 2) ℍ[ℚ, c, d]) (hw : ∀ i l, w i l ∈ O) (hw' : ∀ i l, w' i l ∈ O),
@@ -217,16 +222,16 @@ theorem solution
       refine ⟨?_, ?_, ?_, ?_⟩
       · have h := congrArg Subtype.val (hE_mat v hv f P).1
         rw [hP₂, push_one, L.mul_one, e₀def _ hP₁] at h
-        simpa [mapPt_coe] using h
+        simpa using h
       · have h := congrArg Subtype.val (hE_mat v hv f P').1
         rw [hP'₁, push_one, L.one_mul, e₀def _ hP'₂] at h
-        simpa [mapPt_coe] using h
+        simpa using h
       · have h := congrArg Subtype.val (hE_mat v hv f P).2
         rw [hP₂, push_one, L.mul_one, e₀def _ hP₁] at h
-        simpa [mapPt_coe] using h
+        simpa using h
       · have h := congrArg Subtype.val (hE_mat v hv f P').2
         rw [hP'₁, push_one, L.one_mul, e₀def _ hP'₂] at h
-        simpa [mapPt_coe] using h
+        simpa using h
     obtain ⟨a00, a01, a10, a11⟩ := rows w hw
     obtain ⟨b00, b01, b10, b11⟩ := rows w' hw'
     rw [hww] at a00 a01 a10 a11

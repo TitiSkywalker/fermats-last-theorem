@@ -1,13 +1,14 @@
-import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.Algebra.Polynomial.HasseDeriv
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Mathlib.Algebra.Polynomial.Taylor
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Algebra.Rat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_approximants_at_infty
 
 set_option autoImplicit false
@@ -69,7 +70,7 @@ theorem coeff_topPart (w D : ℕ) (H : K[X][X]) (k : ℕ) :
   · rfl
   · rw [coeff_eq_zero_of_natDegree_lt (p := H)]
     · simp
-    · simpa [Nat.lt_succ_iff] using hk
+    · simpa using hk
 
 theorem eval_topPart (w D : ℕ) (H : K[X][X]) (y : K) :
     (topPart w D H).eval y = ∑ k ∈ range (H.natDegree + 1), (H.coeff k).coeff (D - w * k) * y ^ k := by
@@ -106,8 +107,8 @@ theorem WtLe.hasseDeriv {w D : ℕ} {H : K[X][X]} (h : WtLe w D H) (m : ℕ) :
   rw [hasseDeriv_coeff, ← C_eq_natCast, coeff_C_mul, h (k + m) j (by
     rcases le_or_gt (m * w) D with hm | hm
     · have : D - m * w + m * w = D := Nat.sub_add_cancel hm
-      nlinarith
-    · nlinarith), mul_zero]
+      linarith
+    · linarith), mul_zero]
 
 theorem topPart_derivative {w D : ℕ} (H : K[X][X]) :
     topPart w (D - w) (derivative H) = derivative (topPart w D H) := by
@@ -205,7 +206,7 @@ theorem exists_approximant {n w : ℕ} {F : K[X][X]} (hF : F.natDegree ≤ n) (h
     intro _
     refine ⟨C r * X ^ w, (natDegree_C_mul_le _ _).trans (natDegree_X_pow_le w), ?_, ?_⟩
     · rw [coeff_C_mul, coeff_X_pow, if_pos rfl, mul_one]
-    · simpa using stage_zero hwt r h0
+    · exact stage_zero hwt r h0
   | succ s ih =>
     intro hs
     obtain ⟨P, hPdeg, hPw, hPe⟩ := ih (Nat.le_of_succ_le hs)

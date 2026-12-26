@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
 set_option autoImplicit false
 
@@ -51,7 +57,7 @@ theorem solution
     show ((M.C.presheaf.germ ⊤ (pt.1.base (IsLocalRing.closedPoint K)) trivial) ≫
       Scheme.stalkClosedPointTo pt.1).hom (M.toBase.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a)) = a
     rw [Scheme.germ_stalkClosedPointTo pt.1 ⊤ trivial]
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Iso.trans_hom, Functor.mapIso_hom,
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Functor.mapIso_hom,
       Iso.op_hom, eqToIso.hom, hsec]
     try simp only [RingHom.id_apply]
     change ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ (Scheme.ΓSpecIso (CommRingCat.of K)).hom).hom a = a

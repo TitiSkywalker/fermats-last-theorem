@@ -1,7 +1,13 @@
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
+module
+public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_sl2_heckeDiagMatrix_smul_eq
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ private theorem heckeDiagMatrix_mul_mapGL {p : ℕ} (hp : p ≠ 0) (g : SL(2, �
     heckeDiagMatrix p * mapGL ℝ g = mapGL ℝ (conjSL g e he) * heckeDiagMatrix p := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [hp, conjSL, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [hp, conjSL, Matrix.mul_apply]
   all_goals first
     | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination this)
     | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination -this)

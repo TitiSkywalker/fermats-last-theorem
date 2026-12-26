@@ -1,26 +1,24 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_ModularCurve_DRResolvedModelCharts
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isInvertible_and_pullback_iso_of_isIso_app
-import Theorems.Thm_AlgebraicGeometry_Scheme_bijective_presheaf_map_inf_of_isIntegrallyClosed_stalk
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isIso_app_of_isIso_morphismRestrict_of_bijective_presheaf_map
-import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_specialFibrePackage_of_chartTable
-import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_exists_open_pullback_twist_iso_tensorUnit_of_degree_eq_zero
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_module_iso_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_invModule_iso_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_ev_app_tensorUnit
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_foldr_twist_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_comap_of_isOpenImmersion
-import Definitions.Def_ModularCurve_X0MqResolvedTable
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id_of_mem_opens
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_ModularCurve_DRResolvedModelCharts
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isInvertible_and_pullback_iso_of_isIso_app
+public import Theorems.Thm_AlgebraicGeometry_Scheme_bijective_presheaf_map_inf_of_isIntegrallyClosed_stalk
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isIso_app_of_isIso_morphismRestrict_of_bijective_presheaf_map
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_specialFibrePackage_of_chartTable
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_exists_open_pullback_twist_iso_tensorUnit_of_degree_eq_zero
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_foldr_twist_iso
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_comap_of_isOpenImmersion
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id_of_mem_opens
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRResolvedModelPackage_DRResolvedModelCharts_exists_open_pullback_iso_unit_of_forall_exceptional_degree_eq_zero
 attribute [-instance] AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial SheafOfModules.isIso_ihomModelToIhom
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.ProjPresentation.mk.injEq AlgebraicGeometry.Scheme.Modules.ProjPresentation.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq PresheafOfModules.InternalHom.IsSheafAux.appAt_toPresheafHom SheafOfModules.ihomSectionsEquivFamily_unit AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_apply SheafOfModules.ihomEval_unit_app AlgebraicGeometry.Scheme.Modules.ihomEval_zero_right AlgebraicGeometry.Scheme.Modules.ihomEval_zero_left AlgebraicGeometry.Scheme.Modules.homOfFamily_app_apply SheafOfModules.unit_ihomSectionsEquivFamily AlgebraicGeometry.Scheme.Modules.familyOfHom_app AlgebraicGeometry.Scheme.Modules.restrictUnitIso_hom_app_apply AlgebraicGeometry.Scheme.Modules.restrictUnitIso_inv_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomOfFamily_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_symm_apply
@@ -366,7 +364,7 @@ theorem exists_open_subset_forall_notMem {X : Type u} [TopologicalSpace X] (U : 
     {ι : Type*} [Finite ι] (q : ι → X) (hq : ∀ i, IsClosed ({q i} : Set X)) (hne : ∀ i, q i ≠ x) :
     ∃ V : Opens X, x ∈ V ∧ V ≤ U ∧ ∀ i, q i ∉ V := by
   refine ⟨⟨(U : Set X) \ ⋃ i, {q i}, U.isOpen.sdiff (isClosed_iUnion_of_finite hq)⟩, ⟨hx, ?_⟩, fun y hy => hy.1, fun i hi => hi.2 ?_⟩
-  · simp only [Set.mem_iUnion, Set.mem_singleton_iff, not_exists]
+  · simp only [Set.mem_iUnion, not_exists]
     exact fun i h => hne i h.symm
   · exact Set.mem_iUnion.mpr ⟨i, rfl⟩
 
@@ -401,7 +399,7 @@ scoped instance (n : 𝔛reg.node) : IsOpenImmersion (𝒞.ψ n) := by
 
 private theorem _root_.ModularCurve.DRResolvedModelPackage.ChartWitness.opensRange_ψ (n : 𝔛reg.node) : (𝒞.ψ n).opensRange = 𝔛reg.toDR ⁻¹ᵁ 𝒞.U n := by
   ext1
-  simp only [Scheme.Hom.coe_opensRange, ψ, Scheme.Hom.comp_base, TopCat.coe_comp]
+  simp only [Scheme.Hom.coe_opensRange, Scheme.Hom.comp_base, TopCat.coe_comp]
   rw [Set.range_comp, Set.range_eq_univ.mpr, Set.image_univ, Scheme.Opens.range_ι]
   exact (𝒞.Φ n).hom.homeomorph.surjective
 
@@ -437,7 +435,7 @@ private theorem _root_.ModularCurve.DRResolvedModelPackage.ChartWitness.farJ (n 
       pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O))) := by
     rw [← 𝔛reg.toDR_over, ← Category.assoc, 𝒞.ψ_toDR n, Category.assoc]
   ext y
-  simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff, Set.mem_empty_iff_false, iff_false, not_and]
+  simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_empty_iff_false, iff_false, not_and]
   intro hy
   have := Scheme.IdealSheafData.apply_ne_closedPoint_of_mem_support_comap_ker 𝔛reg.toBase σ.1 σ.2 (𝒞.ψ n) hfar' y hy
   rwa [hπ] at this
@@ -1248,7 +1246,7 @@ private theorem _root_.ModularCurve.DRResolvedModelPackage.comap_comp_eq_top_of_
     (𝔛reg.comp F).comap ψ = ⊤ := by
   rw [← Scheme.IdealSheafData.support_eq_bot_iff, Scheme.IdealSheafData.support_comap]
   ext z
-  simp only [TopologicalSpace.Closeds.coe_preimage, Set.mem_preimage, TopologicalSpace.Closeds.coe_bot,
+  simp only [Set.mem_preimage, TopologicalSpace.Closeds.coe_bot,
     Set.mem_empty_iff_false, iff_false]
   exact 𝔛reg.forall_notMem_support_comp_of_forall_ne_chainPos n U hU ψ hψ F hF z
 
@@ -1325,7 +1323,7 @@ theorem v_nearFarEquiv_inl (i : Fin (nearCard width v n)) :
     v (nearFarEquiv width v n (Sum.inl i)) =
       Sum.inr ⟨n, ⟨nearChainPos width v n i - 1, by have := nearChainPos_pos_and_lt width v n i; omega⟩⟩ := by
   rw [v_eq_inr_nearIdx width v n ⟨_, isNear_nearFarEquiv_inl width v n i⟩]
-  simp only [nearChainPos, Nat.add_sub_cancel, Fin.eta]
+  simp only [nearChainPos, Nat.add_sub_cancel]
 
 theorem v_nearFarEquiv_inr_ne (i : Fin (farCard width v n)) (k : Fin (width n - 1)) :
     v (nearFarEquiv width v n (Sum.inr i)) ≠ Sum.inr ⟨n, k⟩ :=
@@ -1347,7 +1345,7 @@ theorem sum_single_inr_eq_sum_near (pos neg : Fin m → ℕ) (i : Fin (width n -
   simp only at hv
   have hiff : v (nearFarEquiv width v n (Sum.inl k)) = Sum.inr ⟨n, i⟩ ↔ nearChainPos width v n k = (i : ℕ) + 1 := by
     rw [hv]
-    simp only [nearChainPos, Sum.inr.injEq, Sigma.mk.injEq, heq_eq_eq, true_and, Fin.ext_iff]
+    simp only [nearChainPos, Sum.inr.injEq, Sigma.mk.injEq, heq_eq_eq, true_and]
     omega
   by_cases hk : nearChainPos width v n k = (i : ℕ) + 1
   · rw [if_pos (hiff.mpr hk), if_pos hk]
@@ -1461,7 +1459,7 @@ theorem mem_support_one_of_mem_support_zero (F : Fin (e + 1) → (Resolution t e
   have hi : (i : ℕ) = 0 := by
     by_contra hi
     have htab := hF i 0
-    rw [if_neg (fun h : ((0 : Fin (e + 1)) : ℕ) = (i : ℕ) => hi (by simpa using h.symm)),
+    rw [if_neg (fun h : ((0 : Fin (e + 1)) : ℕ) = (i : ℕ) => hi (h.symm)),
       if_neg (fun h : ((0 : Fin (e + 1)) : ℕ) = (i : ℕ) + 1 => by simp at h)] at htab
     have := (ι_apply_mem_support_iff_of_comap_ι_eq t e (F 0) i ⊤ htab z).mp h0
     exact z.isPrime.ne_top (top_le_iff.mp (fun x _ => this trivial))
@@ -1473,7 +1471,7 @@ theorem mem_support_one_of_mem_support_zero (F : Fin (e + 1) → (Resolution t e
   rw [if_neg (fun h : ((⟨1, by omega⟩ : Fin (e + 1)) : ℕ) = (i : ℕ) => by simp [hi] at h),
     if_pos (show ((⟨1, by omega⟩ : Fin (e + 1)) : ℕ) = (i : ℕ) + 1 by simp [hi])] at htab
   rw [ι_apply_mem_support_iff_of_comap_ι_eq t e _ i _ htab]
-  simpa [Ideal.span_le] using hx
+  simpa using hx
 
 theorem mem_support_pred_of_mem_support_last (F : Fin (e + 1) → (Resolution t e).IdealSheafData)
     (hF : ∀ (i : Fin e) (k : Fin (e + 1)), (F k).comap (ι t e i) =
@@ -1496,7 +1494,7 @@ theorem mem_support_pred_of_mem_support_last (F : Fin (e + 1) → (Resolution t 
   have htab := hF i ⟨e - 1, by omega⟩
   rw [if_pos (show ((⟨e - 1, by omega⟩ : Fin (e + 1)) : ℕ) = (i : ℕ) by simp [hi])] at htab
   rw [ι_apply_mem_support_iff_of_comap_ι_eq t e _ i _ htab]
-  simpa [Ideal.span_le] using hy
+  simpa using hy
 
 theorem U_mem_and_V_mem_of_not_mem_sup {s : W} (x : crossingScheme s)
     (hx : x ∉ ((PrimeSpectrum.basicOpen (CrossingQuotient.U s) : (crossingScheme s).Opens) ⊔

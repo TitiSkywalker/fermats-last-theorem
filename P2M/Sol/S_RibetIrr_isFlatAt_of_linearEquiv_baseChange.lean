@@ -1,19 +1,16 @@
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
-import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.IntegralDomain
-import Mathlib.Algebra.Module.Submodule.Pointwise
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.RingTheory.Localization.Integer
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
+public import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RibetIrr_isFlatAt_of_linearEquiv_baseChange
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 open scoped TensorProduct Pointwise
@@ -288,7 +285,7 @@ theorem w01b_factor_equivariant
     Submodule.factor h (Submodule.mapQ W W (ρ.ρ σ) (hW σ) x) =
       ρ.levelAction I σ (Submodule.factor h x) := by
   obtain ⟨v, rfl⟩ := Submodule.Quotient.mk_surjective _ x
-  simp only [GaloisRepAdic.levelAction, Submodule.mapQ_apply]
+  simp only [Submodule.mapQ_apply]
   rfl
 
 section GenericDMA

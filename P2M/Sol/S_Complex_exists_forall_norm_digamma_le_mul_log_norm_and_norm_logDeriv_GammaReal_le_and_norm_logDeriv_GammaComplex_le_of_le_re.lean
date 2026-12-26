@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Complex_exists_forall_norm_digamma_le_mul_log_and_norm_logDeriv_GammaReal_le_and_norm_logDeriv_GammaComplex_le_of_le_re
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_exists_forall_norm_digamma_le_mul_log_and_norm_logDeriv_GammaReal_le_and_norm_logDeriv_GammaComplex_le_of_le_re
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_exists_forall_norm_digamma_le_mul_log_norm_and_norm_logDeriv_GammaReal_le_and_norm_logDeriv_GammaComplex_le_of_le_re
 
 set_option autoImplicit false
@@ -58,7 +63,7 @@ theorem digamma_halfplane (δ : ℝ) (hδ : 0 < δ) :
   · have h := (H s ((min_le_left δ 1).trans hs) h2).1
     calc ‖digamma s‖ ≤ C₀ * Real.log (2 + |s.im|) := h
       _ ≤ C₀ * Real.log (2 + ‖s‖) := mul_le_mul_of_nonneg_left him hC₀.le
-      _ ≤ (C₀ + 3) * Real.log (2 + ‖s‖) := by nlinarith
+      _ ≤ (C₀ + 3) * Real.log (2 + ‖s‖) := by linarith
   · push_neg at h2
 
     have hre0 : 0 ≤ s.re := by linarith
@@ -92,7 +97,7 @@ theorem digamma_halfplane (δ : ℝ) (hδ : 0 < δ) :
         ≤ ‖digamma s₀‖ + ‖∑ k ∈ Finset.range n, (s₀ + (k : ℂ))⁻¹‖ := norm_add_le _ _
       _ ≤ C₀ * Real.log (2 + ‖s‖) + (1 + Real.log (2 + ‖s‖)) :=
           add_le_add hψ₀ ((norm_sum_inv_le_harmonic s₀ h1 n).trans hharm)
-      _ ≤ (C₀ + 3) * Real.log (2 + ‖s‖) := by nlinarith
+      _ ≤ (C₀ + 3) * Real.log (2 + ‖s‖) := by linarith
 
 theorem logDeriv_GammaComplex (s : ℂ) (hs : 0 < s.re) :
     logDeriv Complex.Gammaℂ s = -Complex.log (2 * (Real.pi : ℂ)) + digamma s := by

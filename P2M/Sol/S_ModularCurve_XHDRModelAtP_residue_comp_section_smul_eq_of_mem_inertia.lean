@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_existsUnique_schemeHomOver_barPt_comp_eq_of_isProper
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_existsUnique_schemeHomOver_barPt_comp_eq_of_isProper
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_residue_comp_section_smul_eq_of_mem_inertia
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ theorem residue_comp_toRingHom_of_mem_inertia (τ : ↥(A.decompositionSubgroup 
   have h : MulSemiringAction.toRingAut (↥(A.decompositionSubgroup ℚ)) (IsLocalRing.ResidueField ↥A) τ = 1 :=
     (MonoidHom.mem_ker).mp hτ
   have := RingEquiv.congr_fun h (IsLocalRing.residue (↥A) a)
-  simpa [MulSemiringAction.toRingAut_apply] using this
+  simpa using this
 
 theorem subtype_comp_toRingHom (τ : ↥(A.decompositionSubgroup ℚ)) :
     A.subtype.comp (MulSemiringAction.toRingHom _ (↥A) τ) =

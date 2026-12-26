@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_exists_basis_kaehlerDifferential_map_of_isAffineOpen_le
 
 set_option autoImplicit false
@@ -23,8 +29,8 @@ theorem solution
 
   have hEt : RingHom.Etale (X.presheaf.map (homOfLE hle).op).hom := by
     have h := HasRingHomProperty.appLE (P := @Etale) (Q := @RingHom.Etale) (𝟙 X) inferInstance
-      ⟨W, hW⟩ ⟨W', hW'⟩ (by simpa using hle)
-    simp [Scheme.Hom.appLE] at h
+      ⟨W, hW⟩ ⟨W', hW'⟩ (hle)
+    simp at h
     exact h
   haveI : Algebra.FormallyEtale Γ(X, W) Γ(X, W') := hEt.formallyEtale
   let e := KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale B Γ(X, W) Γ(X, W')

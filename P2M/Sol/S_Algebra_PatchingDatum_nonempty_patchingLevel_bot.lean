@@ -1,56 +1,44 @@
-import Mathlib.Topology.Constructions
-import Mathlib.CategoryTheory.CofilteredSystem
-import Mathlib.Data.Finset.Order
-import Mathlib.Topology.Algebra.Module.ModuleTopology
-import Mathlib.Topology.Algebra.Ring.Ideal
-import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
-import Mathlib.RingTheory.Jacobson.Ideal
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
-import Mathlib.RingTheory.Noetherian.Defs
-import Mathlib.Data.Set.Card
-import Mathlib.Data.SetLike.Fintype
-import Mathlib.RingTheory.Filtration
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.Nilpotent.Lemmas
-import Mathlib.Topology.Algebra.Module.Compact
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.Topology.Separation.Profinite
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
-import Mathlib.RingTheory.Artinian.Ring
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.Topology.Algebra.LinearTopology
-import Mathlib.Topology.Algebra.Algebra
-import Mathlib.Topology.Algebra.Ring.Compact
-import Mathlib.Topology.Connected.Separation
-import Mathlib.RingTheory.FiniteType
-import Mathlib.Topology.Algebra.Ring.Basic
-import Mathlib.Topology.Algebra.Module.Equiv
-import Mathlib.Algebra.Algebra.TransferInstance
-import Mathlib.Algebra.Ring.Ext
-import Mathlib.Tactic.ContinuousFunctionalCalculus
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.Topology.Algebra.Algebra.Equiv
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.CategoryTheory.Types.Basic
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.RingTheory.FractionalIdeal.Basic
-import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
-import Mathlib.Topology.Compactness.Paracompact
-import Mathlib.RingTheory.Length
-import Definitions.Def_Algebra_PatchingDatum
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
-import Theorems.Thm_MvPowerSeries_residue_comp_C_surjective
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.Order.Filter.Ultrafilter.Basic
-import Mathlib.RingTheory.Nakayama
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Theorems.Thm_IsAdicComplete_map_of_surjective
-import P2M.Util
+module
+public import Mathlib.Topology.Constructions
+public import Mathlib.CategoryTheory.CofilteredSystem
+public import Mathlib.Data.Finset.Order
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
+public import Mathlib.Topology.Algebra.Ring.Ideal
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
+public import Mathlib.RingTheory.Jacobson.Ideal
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
+public import Mathlib.RingTheory.Noetherian.Defs
+public import Mathlib.Data.Set.Card
+public import Mathlib.Data.SetLike.Fintype
+public import Mathlib.RingTheory.Filtration
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+public import Mathlib.Topology.Algebra.Module.Compact
+public import Mathlib.Topology.Algebra.OpenSubgroup
+public import Mathlib.Topology.Separation.Profinite
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+public import Mathlib.RingTheory.Artinian.Ring
+public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
+public import Mathlib.Topology.Algebra.Algebra
+public import Mathlib.Topology.Algebra.Ring.Compact
+public import Mathlib.Topology.Connected.Separation
+public import Mathlib.Algebra.Ring.Ext
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.Topology.Algebra.Algebra.Equiv
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+public import Mathlib.Topology.Compactness.Paracompact
+public import Definitions.Def_Algebra_PatchingDatum
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
+public import Theorems.Thm_MvPowerSeries_residue_comp_C_surjective
+public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+public import Theorems.Thm_IsAdicComplete_map_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_PatchingDatum_nonempty_patchingLevel_bot
 
 section PCPortSpine0
@@ -529,7 +517,7 @@ lemma compactSpace_of_finite_residueField [IsNoetherianRing R] [Finite (ResidueF
       have := mt (IsPrecomplete.prec this (f := g))
       simp_rw [← Ideal.one_eq_top, smul_eq_mul, mul_one] at this
       simp only [Set.mem_compl_iff, Set.mem_range, eq_comm, funext_iff, Pi.algebraMap_apply,
-        Ideal.Quotient.algebraMap_eq, not_exists, not_forall, SModEq, Ideal.Quotient.mk_eq_mk, f]
+        Ideal.Quotient.algebraMap_eq, not_forall, SModEq, Ideal.Quotient.mk_eq_mk, f]
           at hx this
       obtain ⟨i, j, e, H⟩ := this hx
       refine ⟨_, ?_, isOpen_set_pi ((Set.finite_singleton i).insert j)
@@ -1344,9 +1332,9 @@ lemma PatchingAlgebra.map_surjective
       simp only [← hb, UltraProduct.mapRingHom_π, UltraProduct.π_eq_iff]
       filter_upwards with k
       obtain ⟨c, hc⟩ := Ideal.Quotient.mk_surjective (b k)
-      simp only [← hc, Ideal.quotientMap_mk, RingHomCompTriple.comp_apply, RingHom.id_apply]⟩
+      simp only [← hc, Ideal.quotientMap_mk, RingHom.id_apply]⟩
   have (k : ℕ) : Nonempty (s k) := by
-    simp only [nonempty_subtype, Set.mem_preimage, Set.mem_singleton_iff, s]
+    simp only [nonempty_subtype, Set.mem_preimage, Set.mem_singleton_iff]
     exact PatchingAlgebra.componentMapRingHom_surjective R F f hf k (x.1 k)
   obtain ⟨v, hv⟩ := nonempty_inverseLimit_of_finite (ι := ℕᵒᵈ) (s ·) fs (by
       intro i
@@ -1367,7 +1355,7 @@ lemma PatchingAlgebra.map_surjective
   refine ⟨⟨fun i ↦ (v i).1, fun α β h ↦ congr_arg Subtype.val (hv α β h)⟩, ?_⟩
   refine Subtype.ext (funext fun α ↦ ?_)
   have : _ = _ := (v α).2
-  simpa using this
+  exact this
 
 end Functorial
 p2m_reactivate "P2MW.S_Algebra_PatchingDatum_nonempty_patchingLevel_bot.TwoSidedIdeal P2MW.S_Algebra_PatchingDatum_nonempty_patchingLevel_bot.IsLocalRing P2MW.S_Algebra_PatchingDatum_nonempty_patchingLevel_bot.UltraProduct P2MW.S_Algebra_PatchingDatum_nonempty_patchingLevel_bot.PatchingAlgebra"
@@ -1859,7 +1847,7 @@ lemma PatchingModule.map_surjective
       obtain ⟨b, hb⟩ := Submodule.Quotient.mk_surjective _ (a i)
       simp only [← hb, mapQ_apply, LinearMap.id_coe, id_eq]⟩
   have (α : OpenIdeals R) : Nonempty (s α) := by
-    simp only [nonempty_subtype, Set.mem_preimage, Set.mem_singleton_iff, s]
+    simp only [nonempty_subtype, Set.mem_preimage, Set.mem_singleton_iff]
     exact PatchingModule.componentMapModule_surjective R F f hf α.1 (x.1 α)
   obtain ⟨v, hv⟩ := nonempty_inverseLimit_of_finite (s ·) fs (by
       intro i
@@ -1882,7 +1870,7 @@ lemma PatchingModule.map_surjective
   refine ⟨⟨fun i ↦ (v i).1, fun α β h ↦ congr_arg Subtype.val (hv α β h)⟩, ?_⟩
   refine Subtype.ext (funext fun α ↦ ?_)
   have : _ = _ := (v α).2
-  simpa using this
+  exact this
 
 end Functorial
 p2m_reactivate "P2MW.S_Algebra_PatchingDatum_nonempty_patchingLevel_bot.TwoSidedIdeal P2MW.S_Algebra_PatchingDatum_nonempty_patchingLevel_bot.IsLocalRing P2MW.S_Algebra_PatchingDatum_nonempty_patchingLevel_bot.UltraProduct P2MW.S_Algebra_PatchingDatum_nonempty_patchingLevel_bot.PatchingAlgebra P2MW.S_Algebra_PatchingDatum_nonempty_patchingLevel_bot.PatchingModule"
@@ -1952,7 +1940,7 @@ omit [TopologicalSpace R] [IsTopologicalRing R]
 lemma IsPatchingSystem.linearMap_compLeft (α : Ideal R) (i) (x) :
     linearMap R M F α i ((Algebra.linearMap R (R ⧸ α)).compLeft _ x) =
       Submodule.Quotient.mk (Module.UniformlyBoundedRank.linearMap R M F i x) := by
-  simp [linearMap, LinearMap.quotKerEquivOfSurjective, LinearEquiv.ofTop_symm_apply,
+  simp [linearMap, LinearEquiv.ofTop_symm_apply,
     Pi.liftQuotientₗ]
 
 omit [IsTopologicalRing R] [CompactSpace R] in
@@ -2162,7 +2150,7 @@ lemma PatchingModule.ker_componentMapModule_mkQ (α : OpenIdeals Λ) :
   simp only [LinearMap.ker_comp, LinearEquiv.ker, Submodule.comap_bot]
   apply Submodule.map_injective_of_injective (f := e₁.symm.toLinearMap) e₁.symm.injective
   rw [Submodule.map_smul'', Submodule.map_top, Submodule.map_comap_eq]
-  simp only [LinearEquiv.range, le_top, inf_of_le_right, M₁]
+  simp only [LinearEquiv.range, le_top, inf_of_le_right]
   rw [Submodule.mapQ, Submodule.ker_liftQ, LinearMap.ker_comp, Submodule.ker_mkQ,
     Submodule.comap_smul_of_surjective _ _ (Submodule.mkQ_surjective _)]
   simp only [Submodule.comap_top, Submodule.ker_mkQ, Submodule.map_sup, Submodule.map_smul'',
@@ -2196,13 +2184,13 @@ lemma PatchingModule.mem_smul_top (x : PatchingModule Λ M F) :
     let t {α β} (h : α ≤ β) (a : s α) : s β :=
       ⟨Finsupp.mapRange.linearMap (componentMap Λ M F h) a.1, by
         obtain ⟨a, ha⟩ := a
-        simp only [Set.mem_preimage, Set.mem_singleton_iff, s] at ha ⊢
+        simp only [Set.mem_preimage, s] at ha ⊢
         rw [← x.2 _ _ h, ← ha, ← LinearMap.comp_apply, ← LinearMap.comp_apply]
         congr 1
         ext
         simp only [Module.toModuleEnd_apply, LinearMap.coe_comp, Finsupp.coe_lsum,
           Function.comp_apply, Finsupp.lsingle_apply, Finsupp.mapRange.linearMap_apply,
-          LinearMap.coe_restrictScalars, Finsupp.mapRange_single,
+          Finsupp.mapRange_single,
           DistribSMul.toLinearMap_apply, smul_zero, Finsupp.sum_single_index,
           LinearMap.map_smul_of_tower, X, f]⟩
     have ht₁ (α) : t (α := α) le_rfl = id := by
@@ -2214,13 +2202,13 @@ lemma PatchingModule.mem_smul_top (x : PatchingModule Λ M F) :
       ext a b
       obtain ⟨c, hc⟩ := UltraProduct.πₗ_surjective (fun _ ↦ Λ) (a.1 b)
       simp only [Function.comp_apply, Finsupp.mapRange.linearMap_apply,
-        LinearMap.coe_restrictScalars, Finsupp.mapRange_mapRange, Finsupp.mapRange_apply, ← hc,
+        LinearMap.coe_restrictScalars, Finsupp.mapRange_apply, ← hc,
         UltraProduct.map_πₗ, UltraProduct.πₗ_eq_iff, t]
       filter_upwards with i
       obtain ⟨d, hd⟩ := Submodule.Quotient.mk_surjective _ (c i)
       simp only [← hd, Submodule.mapQ_apply, LinearMap.id_coe, id_eq]
     have (α : OpenIdeals Λ) : Nonempty (s α) := by
-      simp only [nonempty_subtype, Set.mem_preimage, Set.mem_singleton_iff, s]
+      simp only [nonempty_subtype, Set.mem_singleton_iff, s]
       suffices 𝔫 • ⊤ ≤ LinearMap.range (f α) from this (H α)
       refine Submodule.smul_le.mpr fun r hr m hm ↦ ?_
       rw [← hs] at hr
@@ -2239,7 +2227,7 @@ lemma PatchingModule.mem_smul_top (x : PatchingModule Λ M F) :
         exists_maximalIdeal_pow_le_of_isArtinianRing_quotient _)
     let y : s₀ →₀ PatchingModule Λ M F := Finsupp.equivFunOnFinite.symm fun a ↦
       ⟨fun i ↦ (v i).1 a, fun α β h ↦ by
-        simp only [LinearMap.coe_restrictScalars, ← hv α β h, Finsupp.mapRange.linearMap_apply,
+        simp only [← hv α β h, Finsupp.mapRange.linearMap_apply,
           X, s, Finsupp.mapRange_apply, t]⟩
     have : Finsupp.lsum Λ (fun x : s₀ ↦ Module.toModuleEnd Λ _ x.1) y = x := by
       refine Subtype.ext (funext fun α ↦ ?_)
@@ -2248,9 +2236,9 @@ lemma PatchingModule.mem_smul_top (x : PatchingModule Λ M F) :
         DistribSMul.toLinearMap_apply, smul_zero, implies_true, Finsupp.sum_fintype,
         Finset.univ_eq_attach, Finsupp.equivFunOnFinite_symm_apply_apply,
         AddSubmonoidClass.coe_finsetSum, SetLike.val_smul_of_tower, Finset.sum_apply,
-        Pi.smul_apply, ← this, y, X, s, f]
+        Pi.smul_apply, ← this, y, X, f]
     rw [← this]
-    simp only [Module.toModuleEnd_apply, Finsupp.coe_lsum, DistribSMul.toLinearMap_apply,
+    simp only [Finsupp.coe_lsum, DistribSMul.toLinearMap_apply,
       smul_zero, implies_true, Finsupp.sum_fintype, Finset.univ_eq_attach]
     exact sum_mem fun x _ ↦ Submodule.smul_mem_smul
       (by rw [← hs]; exact Submodule.subset_span x.2) trivial
@@ -2273,7 +2261,7 @@ lemma PatchingModule.ker_map_mkQ :
     rintro r hr x -
     refine Subtype.ext (funext fun α ↦ ?_)
     obtain ⟨y, hy⟩ := ofPi_surjective x.1
-    simp only [LinearMap.map_smulₛₗ, RingHom.id_apply, LinearMap.coe_restrictScalars, ←
+    simp only [RingHom.id_apply, LinearMap.coe_restrictScalars, ←
       LinearMap.map_smul_of_tower, map_apply, smul_apply, ← hy, ofPi_apply, UltraProduct.map_πₗ,
       Pi.smul_apply, ← Submodule.Quotient.mk_smul, Submodule.mapQ_apply, Submodule.mkQ_apply,
       ZeroMemClass.coe_zero, Pi.zero_apply, UltraProduct.πₗ_eq_zero, Submodule.Quotient.mk_eq_zero]
@@ -2666,7 +2654,7 @@ lemma mem_span_X_of_constantCoeff_eq_zero (f : MvPowerSeries (Fin r) 𝒪)
       rw [Nat.lt_one_iff, Finsupp.degree_eq_zero_iff] at hm
       exact hm
     subst this
-    simpa using hf)
+    exact hf)
   simpa using this
 
 omit [IsLocalRing 𝒪] in
@@ -2681,7 +2669,7 @@ theorem algHom_apply_eq_of_map_X_eq_zero {T : Type*} [CommRing T] [Algebra 𝒪 
       RingHom.ker (θ : MvPowerSeries (Fin r) 𝒪 →+* T) := by
     rw [Ideal.span_le]
     rintro _ ⟨j, rfl⟩
-    simpa using hθ j
+    exact hθ j
   have h0 : θ (f - MvPowerSeries.C (MvPowerSeries.constantCoeff f)) = 0 := hker hmem
   rw [map_sub, sub_eq_zero] at h0
   rw [h0, MvPowerSeries.c_eq_algebraMap, AlgHom.commutes]
@@ -2931,12 +2919,12 @@ theorem annihilator_eq_map_J (hd : 0 < (P.level n).d) :
   have key : ∑ i, Coeff.equiv 𝒪 r (Pi.single (M := fun _ ↦ MvPowerSeries (Fin r) 𝒪) (⟨0, hd⟩ : Fin _) c i) •
       b P n i = 0 := by
     rw [Finset.sum_eq_single (⟨0, hd⟩ : Fin (P.level n).d)]
-    · simpa using ha (b P n ⟨0, hd⟩)
+    · exact ha (b P n ⟨0, hd⟩)
     · intro i _ hi
       rw [Pi.single_eq_of_ne hi, map_zero, zero_smul]
     · intro h
       exact absurd (Finset.mem_univ _) h
-  simpa using (b_rel P n _).mp key ⟨0, hd⟩
+  exact (b_rel P n _).mp key ⟨0, hd⟩
 
 attribute [local instance] Module.quotientAnnihilator
 
@@ -3043,7 +3031,7 @@ lemma d_pos [Nontrivial M] : 0 < (P.level n).d := by
     obtain ⟨m, hm⟩ := exists_ne (0 : M)
     obtain ⟨x, hx⟩ := πₗ_surjective P n (Base.of P m)
     rw [viaφ.eq_zero_of_d_eq_zero P n hd x, map_zero] at hx
-    exact hm (by simpa using hx.symm)
+    exact hm (hx.symm)
   · exact hd
 
 variable [IsLocalRing 𝒪]
@@ -3277,7 +3265,7 @@ theorem algebraMap_patchingAlgebra_bijective :
       apply (diag_bijective F R₀ k).1
       dsimp only
       rw [hs k, ← y.2 j k h, ← hs j]
-      simp only [PatchingAlgebra.componentMap, UltraProduct.mapRingHom_π]
+      simp only [PatchingAlgebra.componentMap]
       rfl
     choose r hr using fun k ↦ Ideal.Quotient.mk_surjective (s k)
     have hcauchy : ∀ {m n : ℕ}, m ≤ n →
@@ -3336,7 +3324,7 @@ lemma limHom_eq_of_forall (x : PatchingAlgebra R F) (r : R₀)
   refine Subtype.ext (funext fun k ↦ ?_)
   obtain ⟨m, hm, hr⟩ := h k
   rw [constEquiv_val_apply, PatchingAlgebra.map_apply, hm]
-  simp only [UltraProduct.mapRingHom_π, Ideal.quotientMap_mk, UltraProduct.π_eq_iff]
+  simp only [UltraProduct.mapRingHom_π, UltraProduct.π_eq_iff]
   exact hr
 
 lemma limHom_surjective [∀ i, TopologicalSpace (R i)] [∀ i, IsTopologicalRing (R i)]

@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_exists_multidegree_of_semistableCovering
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_exists_multidegree_of_semistableCovering
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AlgebraicCurve.ConstantReduction.toRegularProlongation_residue AlgebraicCurve.RegularProlongation.mk.sizeOf_spec AlgebraicCurve.ConstantReduction.toRegularProlongation_integers AlgebraicCurve.RegularProlongation.mk.injEq
 
 set_option autoImplicit false

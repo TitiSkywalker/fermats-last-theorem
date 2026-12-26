@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_Mathlib_Topology_Algebra_ContinuousMonoidHom
-import Definitions.Def_Mathlib_Topology_Algebra_Group_Units
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_Equiv
-import Definitions.Def_Mathlib_Order_Filter_Cofinite
-import Definitions.Def_Mathlib_Topology_Bases
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_Topology_Algebra_ContinuousMonoidHom
+public import Definitions.Def_Mathlib_Topology_Algebra_Group_Units
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_Equiv
+public import Definitions.Def_Mathlib_Order_Filter_Cofinite
+public import Definitions.Def_Mathlib_Topology_Bases
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 section
 
@@ -354,7 +360,7 @@ lemma RestrictedProduct.secondCountableTopology {ι : Type*} [Countable ι]
     (fun S : (.cofinite : Filter ι).sets ↦ inclusion X C (Filter.le_principal_iff.2 S.2))
     (fun S ↦ RestrictedProduct.isOpenEmbedding_inclusion_principal hCopen
         (Filter.le_principal_iff.2 S.2))
-    (fun f ↦ ⟨⟨_, f.2⟩, ⟨f.1, by aesop⟩, rfl⟩)
+    (fun f ↦ ⟨⟨_, f.2⟩, ⟨f.1, by tauto⟩, rfl⟩)
 
 section equivs
 

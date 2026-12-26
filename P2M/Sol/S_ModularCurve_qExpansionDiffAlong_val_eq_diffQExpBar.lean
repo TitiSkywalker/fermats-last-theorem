@@ -1,8 +1,13 @@
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Theorems.Thm_ModularCurve_theta_coeff
-import Theorems.Thm_ModularCurve_eq_qExpansionDiffAlong_of_isQExpansionDiffAlong
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Theorems.Thm_ModularCurve_theta_coeff
+public import Theorems.Thm_ModularCurve_eq_qExpansionDiffAlong_of_isQExpansionDiffAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpansionDiffAlong_val_eq_diffQExpBar
 attribute [-simp] ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 

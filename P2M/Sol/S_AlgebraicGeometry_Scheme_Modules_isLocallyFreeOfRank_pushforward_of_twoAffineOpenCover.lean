@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_pushforward_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_tilde
-import Theorems.Thm_TwoChartCech_Mumford_projective_ker_of_fibre_surjective
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_flat_sections_of_flat
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_H0
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_of_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_sections_baseChange_of_locallyTrivial
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_pushforward_of_locallyTrivial
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_tilde
+public import Theorems.Thm_TwoChartCech_Mumford_projective_ker_of_fibre_surjective
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_flat_sections_of_flat
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_H0
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_of_iso
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_sections_baseChange_of_locallyTrivial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_pushforward_of_twoAffineOpenCover
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app TwoChartCech.Mumford.dK_apply TwoChartCech.Mumford.ι0_apply TwoChartCech.Mumford.ι1_apply TwoChartCech.KerCoprod.dK_apply TwoChartCech.KerCoprod.ι1_apply TwoChartCech.KerCoprod.ι0_apply
 
@@ -42,7 +47,7 @@ theorem surjective_baseChange_and_finrank_ker_of_comm
   · have hk : LinearMap.ker (d.baseChange K) = (LinearMap.ker d').comap e0.toLinearMap := by
       rw [hd]
       ext x
-      simp [LinearMap.mem_ker]
+      simp
     rw [hk, Submodule.comap_equiv_eq_map_symm, LinearEquiv.finrank_map_eq]
 
 end TwoChartCech
@@ -67,7 +72,7 @@ lemma Hom.app_presheaf_map {F G : X.Modules} (η : F ⟶ G) {U V : X.Opens} (i :
     (η.app V).hom (F.presheaf.map i.op s) = G.presheaf.map i.op ((η.app U).hom s) := by
   have h := η.mapPresheaf.naturality i.op
   simp only [Scheme.Modules.mapPresheaf_app] at h
-  simpa [CategoryTheory.comp_apply] using ConcreteCategory.congr_hom h s
+  simpa using ConcreteCategory.congr_hom h s
 
 noncomputable abbrev globalSectionsModule (F : X.Modules) : ModuleCat A :=
   ((modulesSpecToSheaf (R := .of A)).obj ((Scheme.Modules.pushforward π).obj F)).presheaf.obj (op ⊤)
@@ -107,7 +112,7 @@ private theorem _root_.Module.Flat.prod_of_flat {R : Type u} [CommRing R] (M N :
     intro x
     induction x using TensorProduct.induction_on with
     | zero => simp only [map_zero]
-    | tmul p mn => simp [LinearMap.rTensor_tmul, LinearMap.prodMap_apply, TensorProduct.prodRight_tmul]
+    | tmul p mn => simp [LinearMap.rTensor_tmul, TensorProduct.prodRight_tmul]
     | add x y hx hy => simp only [map_add, hx, hy]
   intro x y hxy
   have h := congrArg (TensorProduct.prodRight R R Q M N) hxy
@@ -196,7 +201,7 @@ theorem isLocallyFreeOfRank_pushforward_of_twoAffineOpenCover_aux
       rw [hk, _root_.map_smul, _root_.map_smul, _root_.map_smul, _root_.map_smul]
       congr 1
       have he0 : e0 ((1 : K) ⊗ₜ[A] (s0, s1)) = (ε0 ((1 : K) ⊗ₜ[A] s0), ε1 ((1 : K) ⊗ₜ[A] s1)) := by
-        simp only [e0, LinearEquiv.trans_apply, TensorProduct.prodRight_tmul]
+        simp only [e0, TensorProduct.prodRight_tmul]
         rfl
       have he1 : ∀ y, e1 y = ε01 y := fun _ => rfl
       rw [he0, he1, LinearMap.baseChange_tmul, TwoChartCech.Sections.cechDiff_apply,

@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfOrderData
-import Definitions.Def_HopfAlgebra_FVectStructure
-import Theorems.Thm_HopfOrder_exists_isGreatest
-import Theorems.Thm_HopfOrder_exists_isLeast
-import Theorems.Thm_HopfOrder_map_eq_of_forall_le
-import Theorems.Thm_HopfOrder_map_eq_of_forall_ge
-import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
-import Theorems.Thm_HopfAlgebra_FVect_hopfOrder_eq_of_le_of_forall_act_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfOrderData
+public import Definitions.Def_HopfAlgebra_FVectStructure
+public import Theorems.Thm_HopfOrder_exists_isGreatest
+public import Theorems.Thm_HopfOrder_exists_isLeast
+public import Theorems.Thm_HopfOrder_map_eq_of_forall_le
+public import Theorems.Thm_HopfOrder_map_eq_of_forall_ge
+public import Theorems.Thm_HopfAlgebra_FVect_hopfOrder_eq_of_le_of_forall_act_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_FVect_hopfOrder_eq_of_le
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra
 attribute [-simp] CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply
@@ -97,7 +101,7 @@ theorem solution
     have hx' : σ.unitsAct a x ∈ Smin.map ((((σ.unitsAct a : A ≃ₐc[K] A) : A →ₐc[K] A) : A →ₐ[K] A).restrictScalars R) :=
       Subalgebra.mem_map.mpr ⟨x, hx, rfl⟩
     rw [h] at hx'
-    simpa [HopfAlgebra.FVectStructure.unitsAct_apply] using hx'
+    simpa using hx'
 
   have key : Smin = Smax :=
     HopfAlgebra.FVect.hopfOrder_eq_of_le_of_forall_act_mem K p hp2 hunif r F hF hq χ ι hχ hrank σ Smin Smax

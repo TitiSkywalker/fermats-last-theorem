@@ -1,8 +1,12 @@
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Span.Defs
-import P2M.Util
+module
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Analysis.Complex.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_compactPicture_bottom_mem_of_transitionStable_degree_le_two
 
 set_option autoImplicit false
@@ -115,7 +119,7 @@ theorem lowerTwo_Xi (ν : Fin 3 → ℂ) (p : P3) :
       + X 0 * pderiv 0 (pderiv 1 (pderiv 1 p)) + X 0 * pderiv 0 (pderiv 2 (pderiv 2 p))
       - X 1 * pderiv 1 (pderiv 0 (pderiv 0 p)) + X 1 * pderiv 1 (pderiv 2 (pderiv 2 p))
       - X 2 * pderiv 2 (pderiv 0 (pderiv 0 p)) - X 2 * pderiv 2 (pderiv 1 (pderiv 1 p))) := by
-  simp only [lowerTwo, Xi, Fin.sum_univ_three, Matrix.of_apply, Fin.isValue, Fin.reduceEq, if_true, if_false,
+  simp only [lowerTwo, Xi, Fin.sum_univ_three, Matrix.of_apply, Fin.reduceEq, if_true, if_false,
     max01, max02, max12, max10, max20, max21, min01, min02, min12, min10, min20, min21,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons,
     map_add, map_sub, map_neg, pderiv_mul, pderiv_C, pdX, zero_mul, add_zero,
@@ -132,7 +136,7 @@ theorem lowerOne_eq (M : Matrix (Fin 3) (Fin 3) P3) :
       + (X 0 * pderiv 0 (pderiv 1 (M 2 0)) + X 0 * pderiv 1 (pderiv 1 (M 2 1)) + X 0 * pderiv 1 (pderiv 2 (M 2 2)))
       - (X 1 * pderiv 0 (pderiv 0 (M 2 0)) + X 1 * pderiv 0 (pderiv 1 (M 2 1)) + X 1 * pderiv 0 (pderiv 2 (M 2 2))) := by
   simp only [lowerOne, Fin.sum_univ_three, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.val_two, Nat.cast_zero,
-    Nat.cast_one, Nat.cast_ofNat, c10, c20, c21]
+    Nat.cast_one, c10, c20, c21]
   norm_num
   ring
 
@@ -171,10 +175,10 @@ theorem lowerTwo_Xi_dq (ν : Fin 3 → ℂ) (α β : ℂ) :
     lowerTwo (Xi ν (C α * (X 0 ^ 2 - X 2 ^ 2) + C β * (X 1 ^ 2 - X 2 ^ 2))) =
       C (4 * (α * (ν 0 - ν 2 - 2) + β * (ν 1 - ν 2 - 1))) := by
   rw [lowerTwo_Xi]
-  simp only [Fin.isValue, map_add, map_sub, mul_add, mul_sub, pderiv_C_mul, pderiv_C, pd_ofNat, pdXsq, pdX,
+  simp only [Fin.isValue, map_add, map_sub, mul_add, pderiv_C_mul, pderiv_C, pd_ofNat, pdXsq, pdX,
     pderiv_mul, pderiv_one, map_zero, Fin.reduceEq, eq_self_iff_true, if_true, if_false, mul_zero, zero_mul,
     add_zero, zero_add, sub_zero, map_neg, mul_neg, neg_mul, neg_zero, mul_one]
-  simp only [map_add, map_sub, map_mul, map_neg, map_one, map_ofNat]
+  simp only [map_add, map_sub, map_mul, map_one, map_ofNat]
   ring
 
 theorem sameTwo_Xi_dq (ν : Fin 3 → ℂ) (α β : ℂ) :
@@ -182,28 +186,28 @@ theorem sameTwo_Xi_dq (ν : Fin 3 → ℂ) (α β : ℂ) :
       C (16 * α * ν 0 + 8 * α * ν 2 + 4 * α - 8 * β * ν 1 + 8 * β * ν 2 + 8 * β) * (X 0 ^ 2 - X 2 ^ 2)
       + C (-8 * α * ν 0 + 8 * α * ν 2 - 8 * α + 16 * β * ν 1 + 8 * β * ν 2 - 4 * β) * (X 1 ^ 2 - X 2 ^ 2) := by
   rw [sameTwo_eq, qsum_Xi]
-  simp only [Fin.isValue, map_add, map_sub, mul_add, mul_sub, pderiv_C_mul, pderiv_C, pd_ofNat, pdXsq, pdX,
+  simp only [Fin.isValue, map_add, map_sub, mul_sub, pderiv_C_mul, pderiv_C, pd_ofNat, pdXsq, pdX,
     pderiv_mul, pderiv_one, map_zero, Fin.reduceEq, eq_self_iff_true, if_true, if_false, mul_zero, zero_mul,
     add_zero, zero_add, sub_zero, map_neg, mul_neg, neg_mul, neg_zero, mul_one]
-  simp only [map_add, map_sub, map_mul, map_neg, map_one, map_ofNat]
+  simp only [map_add, map_sub, map_mul, map_neg, map_ofNat]
   ring
 
 theorem lowerOne_Xi_X01 (ν : Fin 3 → ℂ) (z : ℂ) :
     lowerOne (Xi ν (C z * (X 0 * X 1))) = C (-2 * z * (ν 0 - ν 1 - 1)) * X 2 := by
   rw [lowerOne_Xi]
-  simp only [Fin.isValue, map_add, map_sub, mul_add, mul_sub, pderiv_C_mul, pderiv_C, pd_ofNat, pdX,
+  simp only [Fin.isValue, map_add, map_sub, mul_add, mul_sub, pderiv_C_mul, pderiv_C, pdX,
     pderiv_mul, pderiv_one, map_zero, Fin.reduceEq, eq_self_iff_true, if_true, if_false, mul_zero, zero_mul,
     add_zero, zero_add, sub_zero, map_neg, mul_neg, neg_mul, neg_zero, mul_one, one_mul]
-  simp only [map_add, map_sub, map_mul, map_neg, map_one, map_ofNat]
+  simp only [map_add, map_sub, map_mul, map_neg, map_one]
   ring
 
 theorem lowerOne_Xi_X02 (ν : Fin 3 → ℂ) (z : ℂ) :
     lowerOne (Xi ν (C z * (X 0 * X 2))) = C (2 * z * (ν 0 - ν 2 - 1)) * X 1 := by
   rw [lowerOne_Xi]
-  simp only [Fin.isValue, map_add, map_sub, mul_add, mul_sub, pderiv_C_mul, pderiv_C, pd_ofNat, pdX,
+  simp only [Fin.isValue, map_sub, mul_add, mul_sub, pderiv_C_mul, pderiv_C, pd_ofNat, pdX,
     pderiv_mul, pderiv_one, map_zero, Fin.reduceEq, eq_self_iff_true, if_true, if_false, mul_zero, zero_mul,
     add_zero, zero_add, sub_zero, map_neg, mul_neg, neg_mul, neg_zero, mul_one, one_mul]
-  simp only [map_add, map_sub, map_mul, map_neg, map_one, map_ofNat]
+  simp only [map_add, map_sub, map_mul, map_neg, map_one]
   ring
 
 lemma mem_of_C_mul_mem (S : Submodule ℂ P3) (v : P3) (L : ℂ) (hL : L ≠ 0) (h : C L * v ∈ S) : v ∈ S := by

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import P2M.Util
-import P2M.Sol.S_ModularCurve_UVCrossingModel_exists_ringEquiv_uvCrossingModel_of_isGalois_of_isCyclic_of_isUnramifiedAt_of_residue
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_UVCrossingModel_exists_ringEquiv_uvCrossingModel_of_isGalois_of_isCyclic_of_isUnramifiedAt_of_residue
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

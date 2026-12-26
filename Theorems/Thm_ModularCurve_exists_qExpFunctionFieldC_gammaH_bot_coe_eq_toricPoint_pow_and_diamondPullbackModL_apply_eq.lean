@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_XHDiamondModL
-import Definitions.Def_ModularCurve_TateSlots
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_qExpFunctionFieldC_gammaH_bot_coe_eq_toricPoint_pow_and_diamondPullbackModL_apply_eq
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_XHDiamondModL
+public import Definitions.Def_ModularCurve_TateSlots
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_qExpFunctionFieldC_gammaH_bot_coe_eq_toricPoint_pow_and_diamondPullbackModL_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve WeierstrassCurve
 open scoped MatrixGroups

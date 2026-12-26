@@ -1,12 +1,14 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_finset_forall_mem_principalSeries2_invariant_mem_span
 set_option autoImplicit false
 open MeasureTheory IsDedekindDomain NumberField UnramifiedWhittaker LanglandsTunnell.TateLocal LanglandsTunnell.CubicInduction AutomorphicForm
@@ -51,7 +53,7 @@ theorem lowerUnipotentGL2_mem_K2 {x : Fv v} (hx : Valued.v x ≤ 1) : lowerUnipo
   · show Valued.v ((!![1, 0; x, 1] : Matrix (Fin 2) (Fin 2) (Fv v)) i j) ≤ 1
     fin_cases i <;> fin_cases j <;> simp [hx]
   · show Valued.v ((!![1, 0; -x, 1] : Matrix (Fin 2) (Fin 2) (Fv v)) i j) ≤ 1
-    fin_cases i <;> fin_cases j <;> simp [hx, Valuation.map_neg]
+    fin_cases i <;> fin_cases j <;> simp [hx]
 
 def w0 : G2 v :=
   ⟨!![0, 1; 1, 0], !![0, 1; 1, 0], by
@@ -78,7 +80,7 @@ theorem exists_diagonal2_mul_upperUnipotent2_of_lowerLeft_eq_zero (g : G2 v)
   apply Matrix.GeneralLinearGroup.ext
   intro i j
   rw [Matrix.GeneralLinearGroup.coe_mul, diagonal2_coe, upperUnipotent2_coe, Matrix.mul_apply]
-  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two, Matrix.diagonal, hg] <;> field_simp
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two, hg] <;> field_simp
 
 theorem exists_iwasawa (g : G2 v) :
     ∃ (a : Fin 2 → (Fv v)ˣ) (x : Fv v) (k : G2 v), k ∈ K2 v ∧ g = diagonal2 v a * upperUnipotent2 v x * k := by
@@ -105,7 +107,7 @@ theorem exists_iwasawa (g : G2 v) :
     have hup : ((g * k⁻¹ : G2 v) : Matrix (Fin 2) (Fin 2) (Fv v)) 1 0 = 0 := by
       rw [Matrix.GeneralLinearGroup.coe_mul]
       change ((g : Matrix (Fin 2) (Fin 2) (Fv v)) * (!![1, 0; -(r / s), 1] : Matrix (Fin 2) (Fin 2) (Fv v))) 1 0 = 0
-      simp [Matrix.mul_apply, Fin.sum_univ_two, ← hr, ← hs]
+      simp [Matrix.mul_apply, Fin.sum_univ_two, ← hr]
       field_simp
       ring
     obtain ⟨a, x, hax⟩ := exists_diagonal2_mul_upperUnipotent2_of_lowerLeft_eq_zero v (g * k⁻¹) hup
@@ -118,7 +120,7 @@ theorem exists_iwasawa (g : G2 v) :
       rw [Matrix.GeneralLinearGroup.coe_mul]
       change Valued.v (((g : Matrix (Fin 2) (Fin 2) (Fv v)) * (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) (Fv v))) 1 0) ≤
         Valued.v (((g : Matrix (Fin 2) (Fin 2) (Fv v)) * (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) (Fv v))) 1 1)
-      simp [Matrix.mul_apply, Fin.sum_univ_two]
+      simp [Matrix.mul_apply]
       exact (not_le.mp hle).le
     obtain ⟨a, x, k, hk, hgk⟩ := key (g * w0 v) hle'
     refine ⟨a, x, k * (w0 v)⁻¹, (K2 v).mul_mem hk ((K2 v).inv_mem (w0_mem_K2 v)), ?_⟩

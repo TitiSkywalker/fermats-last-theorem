@@ -1,42 +1,29 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerModelLocal
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Mathlib.Analysis.MellinTransform
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Mathlib.Analysis.MellinTransform
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_facts_rankinSelberg_rat
-import Theorems.Thm_AutomorphicForm_whittakerCoefficientIntegrable_of_isCuspAutomorphicFnAt_of_rightConv_eq_rat
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Theorems.Thm_AutomorphicForm_isRapidlyDecreasingOnSiegelSets_mul_ideleNorm_det_rpow_of_isCuspAutomorphicFnAt_rat
-import Theorems.Thm_AutomorphicForm_exists_bound_finWhittaker_mul_ideleNorm_det_rpow_of_isCuspAutomorphicFnAt_rat
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_WhittakerModelLocal
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_facts_rankinSelberg_rat
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficientIntegrable_of_isCuspAutomorphicFnAt_of_rightConv_eq_rat
+public import Theorems.Thm_AutomorphicForm_isRapidlyDecreasingOnSiegelSets_mul_ideleNorm_det_rpow_of_isCuspAutomorphicFnAt_rat
+public import Theorems.Thm_AutomorphicForm_exists_bound_finWhittaker_mul_ideleNorm_det_rpow_of_isCuspAutomorphicFnAt_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_unitaryTwist_transport_shapedRawVector_transl_rat
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply AutomorphicForm.mem_sigmaCentralizer_iff
@@ -64,7 +51,7 @@ theorem ideleNorm_one : TateGlobal.ideleNorm ℚ (1 : (AdeleRing (𝓞 ℚ) ℚ)
 
 theorem det_unipotentGL2' {R : Type*} [CommRing R] (x : R) : Matrix.GeneralLinearGroup.det (unipotentGL2 x) = 1 := by
   apply Units.ext
-  simp [Matrix.det_fin_two]
+  simp
 
 theorem whittakerCoefficient_mul_det (pins : CarrierPins ℚ) (ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ)
     (φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ) (c : (AdeleRing (𝓞 ℚ) ℚ)ˣ → ℂ) (a : ℚ) (g : AdelicGL2 (𝓞 ℚ) ℚ) :
@@ -383,7 +370,7 @@ theorem solution
     rw [hνf_Pmul v m g hm]
   have hdet_unip : ∀ (v : HeightOneSpectrum (𝓞 ℚ)) (x : v.adicCompletion ℚ),
       Matrix.GeneralLinearGroup.det (unipotent x) = 1 := fun v x =>
-    Units.ext (by simp [unipotent, Matrix.det_fin_two])
+    Units.ext (by simp [unipotent])
   have hNrpow : ∀ (v : HeightOneSpectrum (𝓞 ℚ)) (t : ℝ), (0 : ℝ) < ((Ideal.absNorm v.asIdeal : ℕ) : ℝ) →
       (((((Ideal.absNorm v.asIdeal : ℕ) : ℝ))⁻¹) ^ (-σ₀ / 2) : ℝ) = ((Ideal.absNorm v.asIdeal : ℕ) : ℝ) ^ (σ₀ / 2) := by
     intro v t hq

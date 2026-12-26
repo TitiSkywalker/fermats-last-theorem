@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import P2M.Util
-import P2M.Sol.S_M4aHerbrand_GenuineDescent_injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import P2M.Util
+public import P2M.Sol.S_M4aHerbrand_GenuineDescent_injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open NumberField M4aHerbrand M4aHerbrand.GenuineDescent

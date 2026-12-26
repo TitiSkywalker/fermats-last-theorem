@@ -1,8 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_QuaternionAlgebra_Order
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_torsionBasis_pushPt_act_of_neZero
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_torsionBasis_pushPt_act_of_neZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_nsmul_pushPt_act_eq_one_and_finComb_injective_and_exists_finComb_eq
 
 set_option autoImplicit false
@@ -86,7 +90,7 @@ theorem solution
     have h0 : (0 : ↥Λ) = ∑ i, (0 : Fin (2 * 2) → ℤ) i • β i := by simp
     exact (hβ 0).unique hn.symm h0
   obtain ⟨hT, hK⟩ := FakeEllipticCurve.FullLevel.torsionBasis_pushPt_act_of_neZero hΛ E m FL β hgen hind
-  simp only [FakeEllipticCurve.sectionAt, geomPoint] at hT hK
+  simp only [FakeEllipticCurve.sectionAt] at hT hK
 
   have hI : ∀ i : Fin (2 * 2), E.L.nsmul (𝟙 (Spec (CommRingCat.of S))) m
       (pushPt (E.act (β i)) (E.act_over (β i)) FL.P) = E.L.one (𝟙 (Spec (CommRingCat.of S))) := by

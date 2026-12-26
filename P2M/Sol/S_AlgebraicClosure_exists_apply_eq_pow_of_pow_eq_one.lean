@@ -1,6 +1,12 @@
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
-import P2M.Util
+module
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicClosure_exists_apply_eq_pow_of_pow_eq_one
 
 theorem solution (n : ℕ) (hn : n ≠ 0)
@@ -18,4 +24,4 @@ theorem solution (n : ℕ) (hn : n ≠ 0)
     exact hμ
   have h := modularCyclotomicCharacter.toFun_spec'
     (σ : AlgebraicClosure ℚ ≃+* AlgebraicClosure ℚ) hmem
-  simpa using h
+  exact h

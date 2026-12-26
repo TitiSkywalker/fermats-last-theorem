@@ -1,22 +1,26 @@
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Theorems.Thm_WeierstrassProjModel_exists_isCoefficientHom
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_zChartIota_comp_projMap_eq_specMap_comp_zChartIota
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_equation_iff_exists_isSectionThrough_and_eq_iff_of_isSectionThrough
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_isSectionThrough_of_specMap_comp_eq_zChart
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_isSectionThrough_or_exists_reducesToOrigin
-import Theorems.Thm_WeierstrassCurve_Affine_exists_ne_zero_forall_equation_dualNumber_iff
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_section_reducesToOrigin_originParam_eq
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_section_eq_of_reducesToOrigin_of_originParam_eq
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_reducesToOrigin_of_specMap_comp_eq_originChart
-import P2M.Util
+module
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Theorems.Thm_WeierstrassProjModel_exists_isCoefficientHom
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_zChartIota_comp_projMap_eq_specMap_comp_zChartIota
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_equation_iff_exists_isSectionThrough_and_eq_iff_of_isSectionThrough
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_isSectionThrough_of_specMap_comp_eq_zChart
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_isSectionThrough_or_exists_reducesToOrigin
+public import Theorems.Thm_WeierstrassCurve_Affine_exists_ne_zero_forall_equation_dualNumber_iff
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_section_reducesToOrigin_originParam_eq
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_section_eq_of_reducesToOrigin_of_originParam_eq
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_reducesToOrigin_of_specMap_comp_eq_originChart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_exists_ne_forall_exists_eq_specMap_map_smul_comp_of_specMap_fstHom_comp_eq
 attribute [-instance] WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType
 attribute [-simp] WeierstrassProjModel.kw_lrAdd_substHom_X WeierstrassProjModel.kw_lrSym_substHom_X
@@ -144,9 +148,9 @@ theorem exists_originChartι_comp_projMap
         Proj.awayι (projModelGradingCR (W.map f)) s hs one_pos ≫ Proj.map φ hφ =
           Spec.map (CommRingCat.ofHom a) ≫ originChartι W ∧
         a (xOverY W) = Away.mk (projModelGradingCR (W.map f)) hs 1 (coord (W.map f) 0)
-          (by simpa using coord_mem (W.map f) 0) ∧
+          (coord_mem (W.map f) 0) ∧
         a (zOverY W) = Away.mk (projModelGradingCR (W.map f)) hs 1 (coord (W.map f) 2)
-          (by simpa using coord_mem (W.map f) 2) := by
+          (coord_mem (W.map f) 2) := by
     intro s hs e
     subst e
     refine ⟨Away.map φ (coord W 1), ?_, ?_, ?_⟩

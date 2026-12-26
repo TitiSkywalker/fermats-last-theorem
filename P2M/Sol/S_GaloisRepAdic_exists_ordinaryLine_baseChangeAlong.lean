@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_exists_ordinaryLine_baseChangeAlong
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem forall_sub_smul_mem_span_iff {R V : Type} [CommRing R] [AddCommGroup V] 
       · simp [h0]
       · simp [h1]
     have := LinearMap.congr_fun key v
-    simpa using this
+    exact this
 
 theorem basis_repr_baseChange_apply {A B V : Type} [CommRing A] [CommRing B] [Algebra A B]
     [AddCommGroup V] [Module A V] (b : Module.Basis (Fin 2) A V) (M : Module.End A V)

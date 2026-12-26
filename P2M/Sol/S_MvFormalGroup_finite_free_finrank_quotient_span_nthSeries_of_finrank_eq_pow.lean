@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_Patching_SystemTypes
-import Theorems.Thm_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_span_natCast_isMaximal
-import Theorems.Thm_IsRegularLocalRing_mvPowerSeries_fin
-import Theorems.Thm_MvPowerSeries_depth_self_eq_ringKrullDim_fin_of_isDiscreteValuationRing
-import Theorems.Thm_MvPowerSeries_depth_self_fin_eq_of_isDiscreteValuationRing
-import Theorems.Thm_IsLocalRing_isRegular_of_systemOfParameters
-import Theorems.Thm_Module_free_of_quotSMulTop_free
-import Theorems.Thm_Module_finrank_quotSMulTop_eq
-import Theorems.Thm_Module_Finite_of_isAdicComplete_of_isHausdorff_of_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_Patching_SystemTypes
+public import Theorems.Thm_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_span_natCast_isMaximal
+public import Theorems.Thm_IsRegularLocalRing_mvPowerSeries_fin
+public import Theorems.Thm_MvPowerSeries_depth_self_eq_ringKrullDim_fin_of_isDiscreteValuationRing
+public import Theorems.Thm_MvPowerSeries_depth_self_fin_eq_of_isDiscreteValuationRing
+public import Theorems.Thm_IsLocalRing_isRegular_of_systemOfParameters
+public import Theorems.Thm_Module_free_of_quotSMulTop_free
+public import Theorems.Thm_Module_finrank_quotSMulTop_eq
+public import Theorems.Thm_Module_Finite_of_isAdicComplete_of_isHausdorff_of_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_finite_free_finrank_quotient_span_nthSeries_of_finrank_eq_pow
 
 set_option autoImplicit false
@@ -28,7 +33,7 @@ variable {R : Type u} [CommRing R] {S : Type v} [CommRing S] {d : ℕ}
 private theorem constantCoeff_nthSeries (F : MvFormalGroup d R) (n : ℕ) (i : Fin d) :
     (F.nthSeries n i).constantCoeff = 0 := by
   induction n generalizing i with
-  | zero => simp [MvFormalGroup.nthSeries_zero]
+  | zero => simp
   | succ n ih =>
     rw [MvFormalGroup.nthSeries_succ]
     have hz : ∀ s : Fin d ⊕ Fin d,
@@ -41,7 +46,7 @@ private theorem constantCoeff_nthSeries (F : MvFormalGroup d R) (n : ℕ) (i : F
 private theorem nthSeries_map (f : R →+* S) (F : MvFormalGroup d R) (n : ℕ) :
     (F.map f).nthSeries n = fun i => MvPowerSeries.map f (F.nthSeries n i) := by
   induction n with
-  | zero => funext i; simp [MvFormalGroup.nthSeries_zero]
+  | zero => funext i; simp
   | succ n ih =>
     funext i
     have hz : ∀ s : Fin d ⊕ Fin d,
@@ -57,7 +62,7 @@ private theorem nthSeries_map (f : R →+* S) (F : MvFormalGroup d R) (n : ℕ) 
     funext s
     rcases s with j | j
     · rfl
-    · simp [map_X]
+    · simp
 
 end FGL
 

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComponentGroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComponentGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_characterLattice_free_and_finrank_eq
 
 set_option autoImplicit false
@@ -11,7 +17,7 @@ p2m_open "ModularCurve"
 
 theorem dzl_degreeOn_single {S : Type*} [Fintype S] [DecidableEq S] (s : S) (n : ℤ) :
     degreeOn S (Pi.single s n) = n := by
-  simp [degreeOn_apply]
+  simp
 
 theorem dzl_degreeOn_surjective {S : Type*} [Fintype S] (s₀ : S) :
     Function.Surjective (degreeOn S) := by

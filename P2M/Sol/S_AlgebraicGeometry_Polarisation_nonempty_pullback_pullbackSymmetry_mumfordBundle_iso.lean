@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_PolarisationPicZero
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_PresheafOfModules_InternalHom
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_AlgebraicGeometry_PolarisationPicZero
+public import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_nonempty_pullback_pullbackSymmetry_mumfordBundle_iso
 
 set_option autoImplicit false
@@ -65,5 +68,4 @@ open LBirigid in
 theorem solution
     (k : Type) [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k))
     (L : RelativeGroupLaw k f) (hc : L.IsCommutative) (𝓜 : A.Modules) :
-    Nonempty ((Scheme.Modules.pullback (pullbackSymmetry f f).hom).obj (mumfordBundle f L 𝓜) ≅ mumfordBundle f L 𝓜) := by
-  exact nonempty_pullback_pullbackSymmetry_mumfordBundle_iso L hc 𝓜
+    Nonempty ((Scheme.Modules.pullback (pullbackSymmetry f f).hom).obj (mumfordBundle f L 𝓜) ≅ mumfordBundle f L 𝓜) := nonempty_pullback_pullbackSymmetry_mumfordBundle_iso L hc 𝓜

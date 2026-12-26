@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Definitions.Def_GroupCohomology_CyclicCarry
-import P2M.Util
-import P2M.Sol.S_ExtCitation_LocalLevel_range_infNatTrans_eq_of_unramified_level
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Definitions.Def_GroupCohomology_CyclicCarry
+public import P2M.Util
+public import P2M.Sol.S_ExtCitation_LocalLevel_range_infNatTrans_eq_of_unramified_level
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] IsLocalRing.principalUnits_zero
 
 set_option autoImplicit false

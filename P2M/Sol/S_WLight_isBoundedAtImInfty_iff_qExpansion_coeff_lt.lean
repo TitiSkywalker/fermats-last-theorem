@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WLight_isBoundedAtImInfty_iff_qExpansion_coeff_lt
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ def discPowForm (m : ℕ) : ModularForm 𝒮ℒ (12 * m) :=
 
 lemma discPowForm_coe (m : ℕ) : ⇑(discPowForm m) = ⇑CuspForm.discriminant ^ m := by
   funext z
-  simp [discPowForm, ModularForm.coe_mcast, ModularForm.coe_pow,
+  simp [discPowForm, ModularForm.coe_pow,
     CuspForm.toModularFormₗ_apply]
 
 lemma periodic_one_fn (c : ℝ) : Function.Periodic ((1 : ℍ → ℂ) ∘ ofComplex) c := fun _ => rfl
@@ -47,7 +53,7 @@ lemma periodic_discPow_comp_ofComplex (k : ℕ) (N : ℕ) :
     | succ k ih =>
       intro x
       have hx := (ih.mul h1) x
-      simp only [Function.comp_apply, Pi.mul_apply, Pi.pow_apply] at hx ⊢
+      simp only [Function.comp_apply, Pi.pow_apply] at hx ⊢
       rw [pow_succ, pow_succ]
       exact hx
   simpa using hk.nat_mul N
@@ -99,7 +105,7 @@ lemma discriminant_qExpansion_coeff_zero :
 lemma qParam_one_eq_pow {N : ℕ} (hN : N ≠ 0) (τ : ℂ) :
     Function.Periodic.qParam 1 τ = Function.Periodic.qParam N τ ^ N := by
   have : (N : ℂ) ≠ 0 := by exact_mod_cast hN
-  simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
+  simp only [Function.Periodic.qParam, Complex.ofReal_one, Complex.ofReal_natCast]
   rw [← Complex.exp_nat_mul]
   congr 1
   field_simp

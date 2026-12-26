@@ -1,6 +1,11 @@
-import Theorems.Thm_IsArtinianRing_exists_units_eq_mul_apply_of_prod_iterate_apply_eq_one
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Theorems.Thm_IsArtinianRing_exists_units_eq_mul_apply_of_prod_iterate_apply_eq_one
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isCompact_setOf_mem_centralizer_normString_twistedConj_mem_subset_twistedCentralizer_mul_of_isArtinianRing
 
 set_option autoImplicit false
@@ -152,7 +157,7 @@ theorem sigmaTensor_iterate_of_pow_eq_one {m : ℕ} (hm : σ ^ m = 1) (y : L ⊗
   rw [sigmaTensor_iterate, hm]
   induction y using TensorProduct.induction_on with
   | zero => simp
-  | tmul a b => simp [Algebra.TensorProduct.map_tmul]
+  | tmul a b => simp
   | add x y hx hy => rw [map_add, hx, hy]
 
 theorem sigmaGL_iterate_of_pow_eq_one {m : ℕ} (hm : σ ^ m = 1) (x : GL (Fin 2) (L ⊗[K] A)) :
@@ -355,7 +360,7 @@ theorem sigmaM_smul_one (r : L ⊗[K] A) :
       (AutomorphicForm.sigmaTensor K L A σ r) • (1 : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) := by
   ext i j
   simp only [sigmaM, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.smul_apply, Matrix.one_apply,
-    smul_eq_mul, mul_ite, mul_one, mul_zero]
+    smul_eq_mul, mul_one, mul_zero]
   split_ifs <;> simp
 
 def thetaM : Matrix (Fin 2) (Fin 2) (L ⊗[K] A) →+* Matrix (Fin 2) (Fin 2) (L ⊗[K] A) where
@@ -933,7 +938,7 @@ theorem main {C : Set (GL (Fin 2) (L ⊗[K] A))} (hC : IsCompact C) :
   obtain ⟨x, hxt, n, hn, hnz⟩ : ∃ x ∈ t, ∃ n ∈ interior (N x),
       psiHom K L A σ hσ δ hδ n = psiHom K L A σ hσ δ hδ ⟨z, hzZ⟩ := by
     have := ht hψ
-    simp only [Set.mem_iUnion, Set.mem_image, exists_prop] at this
+    simp only [Set.mem_iUnion, exists_prop] at this
     obtain ⟨x, hxt, n, hn, hnz⟩ := this
     exact ⟨x, hxt, n, hn, hnz⟩
   have hval : (n : GL (Fin 2) (L ⊗[K] A))⁻¹ * theta K L A σ δ n = z⁻¹ * theta K L A σ δ z := by

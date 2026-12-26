@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isReduced_pullback_of_isReduced_pullback_of_perfectField
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isReduced_pullback_of_isReduced_pullback_of_perfectField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isReduced_and_natCard_pullback_eq_of_finite_of_isAlgClosed
 
 set_option autoImplicit false
@@ -52,7 +57,7 @@ theorem eq_specMap_comp_pointOfClosedPoint (r : Spec (CommRingCat.of k) ⟶ Z)
     ⟨_, (Scheme.SpecToEquivOfField k Z).symm_apply_apply r⟩
   have hx' : x' = x := by
     have := congrArg (fun g : Spec (CommRingCat.of k) ⟶ Z => g.base (IsLocalRing.closedPoint k)) hφ
-    simpa [Scheme.SpecToEquivOfField, Scheme.fromSpecResidueField_apply] using this
+    simpa [Scheme.fromSpecResidueField_apply] using this
   subst hx'
   change Spec.map φ ≫ Z.fromSpecResidueField _ = r at hφ
 

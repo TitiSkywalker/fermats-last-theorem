@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subalgebra_exists_algHom_localizationAway_forall_apply_eq_coe_of_fg
 
 set_option autoImplicit false
@@ -99,7 +105,7 @@ theorem solution
       rw [map_mul, AlgHom.commutes, AlgHom.commutes, hπφ, zero_mul] at this
       exact this.symm
     obtain ⟨m, hm⟩ := (IsLocalization.map_eq_zero_iff 𝔭.primeCompl _ b).mp hb0
-    exact ⟨m, b, k, by subst hk; simpa using hb, hm⟩
+    exact ⟨m, b, k, by subst hk; exact hb, hm⟩
   choose vg bg kg hvg using hkill
   let v : 𝔭.primeCompl := ∏ g : ↥G, vg g.1 g.2
   let r : R := (u : R) * (v : R)
@@ -150,4 +156,4 @@ theorem solution
   have hππ : π'.comp ρ = π := Subsingleton.elim _ _
   rw [hψ, ← AlgHom.comp_apply, hππ]
   have := congrArg (fun h => h p) (congrArg DFunLike.coe h1')
-  simpa using this
+  exact this

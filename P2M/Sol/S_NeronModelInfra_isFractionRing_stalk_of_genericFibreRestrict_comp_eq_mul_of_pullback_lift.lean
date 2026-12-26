@@ -1,19 +1,23 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_NeronModelInfra_WeakNeronModel
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_PresheafOfModules_ExteriorPower
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import Definitions.Def_NeronModelInfra_TopFormOrder
-import Definitions.Def_NeronModelInfra_OmegaMinimalComponentData
-import Definitions.Def_AlgebraicGeometry_MazurRapoportAppendixGenericFibreOpenImmersionDVR
-import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
-import Theorems.Thm_AlgebraicGeometry_isFractionRing_stalk_fractionRing_stalk_of_isOpenImmersion_restrict
-import Theorems.Thm_AlgebraicGeometry_isIso_lift_baseChange_fst_baseChange_snd
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_iso_pullback_hom_fst_eq_and_hom_snd_eq_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_NeronModelInfra_WeakNeronModel
+public import Definitions.Def_PresheafOfModules_ExteriorPower
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import Definitions.Def_NeronModelInfra_TopFormOrder
+public import Definitions.Def_NeronModelInfra_OmegaMinimalComponentData
+public import Definitions.Def_AlgebraicGeometry_MazurRapoportAppendixGenericFibreOpenImmersionDVR
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
+public import Theorems.Thm_AlgebraicGeometry_isFractionRing_stalk_fractionRing_stalk_of_isOpenImmersion_restrict
+public import Theorems.Thm_AlgebraicGeometry_isIso_lift_baseChange_fst_baseChange_snd
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_iso_pullback_hom_fst_eq_and_hom_snd_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_isFractionRing_stalk_of_genericFibreRestrict_comp_eq_mul_of_pullback_lift
 
 set_option autoImplicit false
@@ -102,7 +106,7 @@ theorem isOpenImmersion_opensRange_ι_comp_translate
       simp only [Category.assoc, hσ₁]
       simp only [mapEY, mapE, pullback.lift_fst, Category.comp_id, βY, β]
       apply pullback.hom_ext
-      · simp only [Category.assoc, pullback.lift_fst, w, mapU]
+      · simp only [Category.assoc, w, mapU]
         simp only [← Category.assoc, pullback.lift_fst]
         simp only [Category.assoc, hv₁]
       · simp only [Category.assoc, pullback.lift_snd, w, mapU]
@@ -135,20 +139,20 @@ theorem isOpenImmersion_opensRange_ι_comp_translate
       have eL : (w ≫ βY ≫ mapEY) ≫ pullback.snd (pullback.snd z (specGenericFibreInclusion R K)) gK =
           (NeronModelInfra.schemeHomOverComp (genericFibreRestrict R K fY (U₀.ι ≫ pullback.fst z f ≫ z) τ₀) eY).1 := by
         simp only [NeronModelInfra.schemeHomOverComp_coe, genericFibreRestrict, Category.assoc, mapEY,
-          pullback.lift_snd_assoc, pullback.lift_snd]
+          pullback.lift_snd]
         simp only [← Category.assoc]
         congr 1
         apply pullback.hom_ext
-        · simp only [Category.assoc, pullback.map, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc,
+        · simp only [Category.assoc, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc,
             pullback.lift_snd_assoc, βY, w, hv₂]
           all_goals rfl
-        · simp only [Category.assoc, pullback.map, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc,
+        · simp only [Category.assoc, pullback.map, pullback.lift_snd, pullback.lift_fst_assoc,
             pullback.lift_snd_assoc, βY, w, Category.comp_id]
           all_goals rfl
       rw [eL, hτ₀]
       simp only [Category.assoc, hσ₂]
       rw [← nat]
-      simp only [Category.assoc, mapU]
+      simp only [Category.assoc]
       all_goals rfl
 
   haveI : IsOpenImmersion (mapU ≫ β ≫ mapE ≫ σ.hom) := inferInstance

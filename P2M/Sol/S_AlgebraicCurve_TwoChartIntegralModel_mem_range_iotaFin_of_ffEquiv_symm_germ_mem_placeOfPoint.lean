@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicCurve_CurveModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_mem_range_iotaFin_of_ffEquiv_symm_germ_mem_placeOfPoint
 
 set_option autoImplicit false
@@ -168,7 +174,7 @@ theorem appTop_sF : (fFin R F j).appTop (sF R F j) =
     (Scheme.ΓSpecIso (CommRingCat.of (chartAlgMid R F j))).inv (inclFin R F j (jChartFin R F j)) := by
   have h := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (inclFin R F j).toRingHom)
   have h' := congrArg (fun φ => φ.hom (jChartFin R F j)) h
-  simp only [CommRingCat.comp_apply] at h'
+  simp only at h'
   exact h'.symm
 
 theorem appTop_sI : (fInf R F j).appTop (sI R F j) =

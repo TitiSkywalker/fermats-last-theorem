@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Invertible_of_projective_of_forall_finrank_eq_one
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ lemma mul_comm_of_equiv {B : Type*} [CommRing B] {L : Type*} [AddCommGroup L] [M
   have ha : e a = a • e 1 := by rw [← map_smul, smul_eq_mul, mul_one]
   have hb : e b = b • e 1 := by rw [← map_smul, smul_eq_mul, mul_one]
   rw [ha, hb]
-  simp only [map_smul, smul_eq_mul]
+  simp only [map_smul]
   ring
 
 variable [Module.Finite A P] [Module.Projective A P]
@@ -73,7 +79,7 @@ lemma exists_dualBasis :
     simp_rw [← Pi.single_smul, smul_eq_mul, mul_one]
     exact Finset.univ_sum_single (g p)
   conv_rhs => rw [← hfg, ← hgp]
-  simp [map_sum, map_smul]
+  simp [map_smul]
 
 include h in
 lemma surjective_contractLeft : Function.Surjective (contractLeft A P) := by

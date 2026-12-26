@@ -1,9 +1,13 @@
-import Mathlib
-import Theorems.Thm_Ideal_exists_valuationSubring_valuation_lt_one_iff_mem_of_finiteType
-import Theorems.Thm_AlgebraicGeometry_exists_isProper_ringKrullDim_stalk_eq_one_of_valuationSubring_functionField
-import Theorems.Thm_AlgebraicGeometry_exists_isFinite_isIntegrallyClosed_stalk_isIso_morphismRestrict_of_isIntegral
-import Theorems.Thm_AlgebraicGeometry_topologicalKrullDim_eq_ringKrullDim_of_isAffineOpen_of_isIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_exists_valuationSubring_valuation_lt_one_iff_mem_of_finiteType
+public import Theorems.Thm_AlgebraicGeometry_exists_isProper_ringKrullDim_stalk_eq_one_of_valuationSubring_functionField
+public import Theorems.Thm_AlgebraicGeometry_exists_isFinite_isIntegrallyClosed_stalk_isIso_morphismRestrict_of_isIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isProper_notMem_ringKrullDim_stalk_eq_one_of_not_isProper
 attribute [-instance] AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial
 attribute [-simp] AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq
@@ -100,7 +104,7 @@ theorem isScalarTower_chart_ff {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ Spec (
   have hgerm : X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op ≫ X.germToFunctionField U =
       X.presheaf.germ ⊤ (genericPoint X) trivial :=
     X.presheaf.germ_res _ _ _
-  simp only [Scheme.Hom.appLE, Scheme.Hom.appTop, ← RingHom.comp_assoc]
+  simp only [Scheme.Hom.appTop, ← RingHom.comp_assoc]
   congr 1
   rw [← hgerm]
   rfl

@@ -1,7 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.Topology.Algebra.Group.Basic
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isInvInvariant_of_coupled_of_isInvInvariant
 
 set_option autoImplicit false
@@ -20,7 +24,7 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
 
 omit [FiniteDimensional K L] [TopologicalSpace A] [IsTopologicalRing A] in
 theorem sigmaTensor_tmul (x : L) (a : A) : sigmaTensor K L A σ (x ⊗ₜ a) = σ x ⊗ₜ a := by
-  simp [sigmaTensor, Algebra.TensorProduct.map_tmul]
+  simp [sigmaTensor]
 
 omit [IsTopologicalRing A] in
 theorem continuous_sigmaTensor : Continuous (sigmaTensor K L A σ) := by
@@ -65,7 +69,7 @@ theorem coe_toTensorGL (g : GL (Fin 2) A) :
     ((toTensorGL K L A g : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A))
       = (g : Matrix (Fin 2) (Fin 2) A).map (algebraMap A (L ⊗[K] A)) := by
   ext i j
-  simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply, TensorProduct.RightActions.algebraMap_eval]
+  simp [toTensorGL, TensorProduct.RightActions.algebraMap_eval]
 
 theorem continuous_toTensorGL : Continuous (toTensorGL K L A) := by
   rw [Units.continuous_iff]

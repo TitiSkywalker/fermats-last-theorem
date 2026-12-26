@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_ModThreeCyclotomic
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_ModThreeCyclotomic
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Definitions.Def_ModularForm_EisensteinChiNegThree
+public import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_det_lift_eq_chiNegThree_of_isFrobeniusAt
 
 set_option autoImplicit false
@@ -83,7 +87,7 @@ theorem modThreeCyclotomicChar_eq_natCast (p : ℕ) (hp : Nat.Coprime 3 p)
   have h3 : ((t : (AlgebraicClosure ℚ)ˣ) : AlgebraicClosure ℚ) ^ 3 = 1 := by
     have := (mem_rootsOfUnity 3 t).mp ht
     have := congrArg Units.val this
-    simpa using this
+    exact this
   have key := ValuationSubring.IsFrobeniusAt.apply_eq_pow_of_pow_eq_one A σ p 3 hA hσ hp
     (t : AlgebraicClosure ℚ) h3
   rw [AlgEquiv.coe_ringEquiv, key, ZMod.val_natCast]

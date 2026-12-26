@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Theorems.Thm_CohCarrier_jDeg_heckeT_comm_flat
-import Theorems.Thm_CohCarrier_H1_moduleFinite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Theorems.Thm_CohCarrier_jDeg_heckeT_comm_flat
+public import Theorems.Thm_CohCarrier_H1_moduleFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_jDeg_apply_eq_zero_of_mem_cornerSubmodule_of_forall_notMem
 
 set_option autoImplicit false

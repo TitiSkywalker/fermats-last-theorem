@@ -1,4 +1,10 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -46,8 +52,8 @@ theorem diagonal2_mul (a b : Fin 2 → (v.adicCompletion ℚ)ˣ) :
     diagonal2 v (a * b) = diagonal2 v a * diagonal2 v b := by
   ext i j
   rcases eq_or_ne i j with rfl | hij
-  · simp [diagonal2]
-  · simp [diagonal2, Matrix.diagonal_apply_ne _ hij]
+  · simp
+  · simp [Matrix.diagonal_apply_ne _ hij]
 
 def upperUnipotent2 (x : v.adicCompletion ℚ) : LocalGL2 v where
   val := !![1, x; 0, 1]
@@ -193,12 +199,12 @@ theorem gl2Entry_upperUnipotent2_mul_one (x : v.adicCompletion ℚ) (g : LocalGL
 
 theorem gl2Det_upperUnipotent2_mul (x : v.adicCompletion ℚ) (g : LocalGL2 v) :
     gl2Det v (upperUnipotent2 v x * g) = gl2Det v g := by
-  simp only [gl2Det, Units.val_mul, Matrix.det_mul, upperUnipotent2_coe, Matrix.det_fin_two_of]
+  simp only [gl2Det, Units.val_mul, Matrix.det_mul, upperUnipotent2_coe]
   simp
 
 theorem gl2Entry_diagonal2_mul (a : Fin 2 → (v.adicCompletion ℚ)ˣ) (g : LocalGL2 v) (i j : Fin 2) :
     gl2Entry v (diagonal2 v a * g) i j = (a i : v.adicCompletion ℚ) * gl2Entry v g i j := by
-  simp [gl2Entry, diagonal2_coe, Matrix.diagonal_mul]
+  simp [gl2Entry, Matrix.diagonal_mul]
 
 theorem gl2Det_diagonal2_mul (a : Fin 2 → (v.adicCompletion ℚ)ˣ) (g : LocalGL2 v) :
     gl2Det v (diagonal2 v a * g) = (a 0 : v.adicCompletion ℚ) * a 1 * gl2Det v g := by
@@ -350,7 +356,7 @@ theorem gl2Entry_antidiagonal2_one_one : gl2Entry v (antidiagonal2 v) 1 1 = 0 :=
   simp [gl2Entry, antidiagonal2_coe]
 
 theorem gl2Det_antidiagonal2 : gl2Det v (antidiagonal2 v) = -1 := by
-  simp [gl2Det, antidiagonal2_coe, Matrix.det_fin_two_of]
+  simp [gl2Det, antidiagonal2_coe]
 
 theorem antidiagonal2_mem_cellCutoff2 : antidiagonal2 v ∈ cellCutoff2 v := by
   refine ⟨?_, ?_⟩
@@ -360,8 +366,8 @@ theorem antidiagonal2_mem_cellCutoff2 : antidiagonal2 v ∈ cellCutoff2 v := by
 
 theorem cellSection2_antidiagonal2_ne_zero (χ : Fin 2 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) :
     cellSection2 v χ (antidiagonal2 v) ≠ 0 := by
-  have h0 : charExt (χ 0) (-1 : v.adicCompletion ℚ) = (χ 0 (-1) : ℂ) := by simpa using charExt_coe_units (χ 0) (-1)
-  have h1 : charExt (χ 1) (1 : v.adicCompletion ℚ) = (χ 1 1 : ℂ) := by simpa using charExt_coe_units (χ 1) 1
+  have h0 : charExt (χ 0) (-1 : v.adicCompletion ℚ) = (χ 0 (-1) : ℂ) := charExt_coe_units (χ 0) (-1)
+  have h1 : charExt (χ 1) (1 : v.adicCompletion ℚ) = (χ 1 1 : ℂ) := charExt_coe_units (χ 1) 1
   rw [cellSection2, Set.indicator_of_mem (antidiagonal2_mem_cellCutoff2 v)]
   simp only [cellValue2, gl2Det_antidiagonal2, cornerEntry2_antidiagonal2, div_one, h0, h1, norm_neg, norm_one,
     Real.sqrt_one, Complex.ofReal_one, mul_one]
@@ -376,7 +382,7 @@ variable (v)
 theorem upperUnipotent2_mul (x y : v.adicCompletion ℚ) :
     upperUnipotent2 v x * upperUnipotent2 v y = upperUnipotent2 v (x + y) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, add_comm]
 
 theorem upperUnipotent2_zero : upperUnipotent2 v 0 = 1 := by
   ext i j

@@ -1,8 +1,13 @@
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_UVCrossingModel
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_mem_localRing_node_iff_exists_mul_eq_of_nodeChart_of_forall_not_dominates
+module
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_mem_localRing_node_iff_exists_mul_eq_of_nodeChart_of_forall_not_dominates
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal
 
 set_option autoImplicit false

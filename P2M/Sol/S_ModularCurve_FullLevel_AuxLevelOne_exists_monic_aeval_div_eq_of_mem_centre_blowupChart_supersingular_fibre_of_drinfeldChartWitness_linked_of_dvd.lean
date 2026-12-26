@@ -1,20 +1,22 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
 
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_blowupChart_ringHom_away_eq_div_add_sum_of_eq_add_sum_of_drinfeldChartWitness_linked_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_comap_eq_and_dense_and_flat_drinfeldChartWitness_chartAlgFin_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_blowupChart_centre_levelAut_stable_of_eq_adjoin_of_drinfeldChartWitness_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_map_orbitCentre_eq_span_drinfeldChartWitness_of_stabilizes_of_dense_of_dvd
-import P2M.Util
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_blowupChart_ringHom_away_eq_div_add_sum_of_eq_add_sum_of_drinfeldChartWitness_linked_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_exists_monic_aeval_div_eq_of_mem_centre_blowupChart_supersingular_fibre_of_drinfeldChartWitness_linked_of_dvd
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -71,7 +73,7 @@ theorem core
     have : Ideal.span ({X0, X1} : Set S) ≤ I := by
       refine Ideal.span_le.mpr ?_
       intro g' hg'
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg'
+      simp only [Set.mem_insert_iff] at hg'
       rcases hg' with rfl | rfl
       · exact hX0I
       · exact hX1I
@@ -81,7 +83,7 @@ theorem core
     have : Ideal.span ({X0, X1} : Set S) ≤ 𝔐 := by
       refine Ideal.span_le.mpr ?_
       intro g' hg'
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg'
+      simp only [Set.mem_insert_iff] at hg'
       rcases hg' with rfl | rfl
       · exact hX0𝔐
       · exact hX1𝔐
@@ -284,7 +286,7 @@ theorem core
       have hgA0 : ψ g * ψ gi = 1 := by rw [← map_mul, hgi, map_one]
       have ha1 : a1 = ψ gi + ψ (-(gi * b)) * a0 := by
         have h1 := congrArg (fun z => ψ gi * z) hlin
-        simp only [mul_add, mul_one] at h1
+        simp only [mul_one] at h1
         rw [map_neg, map_mul]
         linear_combination h1 - a1 * hgA0
       have hfrob : (ψ gi + ψ (-(gi * b)) * a0) ^ q = ψ (gi ^ q) + ψ ((-(gi * b)) ^ q) * a0 ^ q := by
@@ -341,7 +343,7 @@ theorem core
               _ = (z * ι s) * inv := by ring
               _ = ι i * inv := by rw [hzi]
           rw [this, hidec, hi'dec, ← hc']
-          simp only [map_add, map_mul, hξtdef, hξ0def, hξ1def]
+          simp only [map_add, map_mul, hξ0def, hξ1def]
           ring
         obtain ⟨wa, hwa⟩ := hconstQ a
         obtain ⟨wb, hwb⟩ := hconstQ b

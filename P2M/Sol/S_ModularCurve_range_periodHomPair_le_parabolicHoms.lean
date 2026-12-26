@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodHomPair
-import Theorems.Thm_ModularCurve_periodMap_mem_parabolicHoms
-import Theorems.Thm_ModularCurve_existsPeriodMapLinear
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodHomPair
+public import Theorems.Thm_ModularCurve_periodMap_mem_parabolicHoms
+public import Theorems.Thm_ModularCurve_existsPeriodMapLinear
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_range_periodHomPair_le_parabolicHoms
 
 set_option autoImplicit false

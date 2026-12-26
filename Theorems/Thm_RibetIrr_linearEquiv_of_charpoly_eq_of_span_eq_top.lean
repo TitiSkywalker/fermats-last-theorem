@@ -1,9 +1,13 @@
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import P2M.Util
-import P2M.Sol.S_RibetIrr_linearEquiv_of_charpoly_eq_of_span_eq_top
+module
+public import Mathlib.LinearAlgebra.Charpoly.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import P2M.Util
+public import P2M.Sol.S_RibetIrr_linearEquiv_of_charpoly_eq_of_span_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem RibetIrr.linearEquiv_of_charpoly_eq_of_span_eq_top
     {K : Type} [Field K]

@@ -1,10 +1,13 @@
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.RingTheory.TensorProduct.Finite
-import P2M.Util
-import P2M.Sol.S_Module_End_finrank_iInf_maxGenEigenspace_map_tensorProduct_eq_mul
+module
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import P2M.Util
+public import P2M.Sol.S_Module_End_finrank_iInf_maxGenEigenspace_map_tensorProduct_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

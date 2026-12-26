@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_hasSum_one_div_add_one_sub_one_div_add_eq_digamma_add_eulerMascheroniConstant
 
 set_option autoImplicit false
@@ -13,7 +19,7 @@ noncomputable def term (s : ℂ) (k : ℕ) : ℂ := 1 / ((k : ℂ) + 1) - 1 / ((
 noncomputable def rterm (x : ℝ) (k : ℕ) : ℝ := 1 / ((k : ℝ) + 1) - 1 / ((k : ℝ) + x)
 
 theorem term_ofReal (x : ℝ) (k : ℕ) : term (x : ℂ) k = ((rterm x k : ℝ) : ℂ) := by
-  simp only [term, rterm]
+  simp only [rterm]
   push_cast
   rfl
 
@@ -24,7 +30,7 @@ theorem le_norm_natCast_add (s : ℂ) (k : ℕ) : (k : ℝ) + s.re ≤ ‖(k : �
 
 theorem le_norm_natCast_add_one (k : ℕ) : (k : ℝ) + 1 ≤ ‖(k : ℂ) + 1‖ := by
   have := le_norm_natCast_add 1 k
-  simpa using this
+  exact this
 
 theorem natCast_add_ne_zero {s : ℂ} (hs : 0 < s.re) (k : ℕ) : ((k : ℂ) + s) ≠ 0 := fun h => by
   have := le_norm_natCast_add s k
@@ -66,7 +72,7 @@ theorem summable_norm_term {s : ℂ} (hs : 0 < s.re) : Summable fun k => ‖term
   rcases Nat.lt_or_ge n 1 with hn | hn
   · have : n = 0 := by omega
     subst this
-    simp only [Finset.range_zero, Finset.sum_empty]
+    simp only [Finset.range_zero]
     positivity
   · rw [← Finset.sum_range_add_sum_Ico _ hn, Finset.sum_range_one]
     have hnpos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
@@ -87,7 +93,7 @@ theorem summable_term {s : ℂ} (hs : 0 < s.re) : Summable (term s) :=
   (summable_norm_term hs).of_norm
 
 theorem summable_rterm {x : ℝ} (hx : 0 < x) : Summable (rterm x) := by
-  have h : Summable (term (x : ℂ)) := summable_term (s := (x : ℂ)) (by simpa using hx)
+  have h : Summable (term (x : ℂ)) := summable_term (s := (x : ℂ)) (hx)
   have e : (term (x : ℂ)) = fun k => ((rterm x k : ℝ) : ℂ) := funext (term_ofReal x)
   rw [e] at h
   exact Complex.summable_ofReal.mp h
@@ -228,7 +234,7 @@ theorem ψ_add_euler_eq_T {x : ℝ} (hx : 0 < x) : ψ x + Real.eulerMascheroniCo
     have h1 : Tendsto (fun n : ℕ => (a : ℝ) + n) atTop atTop :=
       tendsto_atTop_add_const_left _ (a : ℝ) tendsto_natCast_atTop_atTop
     have := (tendsto_const_nhds (x := (1 : ℝ))).div_atTop h1
-    simpa using this
+    exact this
   have hle : |ψ x + Real.eulerMascheroniConstant - T x| ≤ 0 :=
     ge_of_tendsto hlim (Filter.eventually_atTop.2 ⟨1, key⟩)
   have := abs_nonpos_iff.mp hle
@@ -242,7 +248,7 @@ theorem re_pos_ne_neg_nat {s : ℂ} (hs : 0 < s.re) (m : ℕ) : s ≠ -(m : ℂ)
 theorem deriv_Gamma_ofReal {x : ℝ} (hx : 0 < x) :
     deriv Complex.Gamma (x : ℂ) = ((deriv Real.Gamma x : ℝ) : ℂ) := by
   have hc : DifferentiableAt ℂ Complex.Gamma (x : ℂ) :=
-    Complex.differentiableAt_Gamma _ (re_pos_ne_neg_nat (by simpa using hx))
+    Complex.differentiableAt_Gamma _ (re_pos_ne_neg_nat (hx))
   have hr : DifferentiableAt ℝ Real.Gamma x := Real.differentiableAt_Gamma (ne_neg_nat hx)
   have h1 : HasDerivAt (fun y : ℝ => Complex.Gamma (y : ℂ)) (deriv Complex.Gamma (x : ℂ)) x :=
     hc.hasDerivAt.comp_ofReal
@@ -296,7 +302,7 @@ theorem differentiableAt_T {s : ℂ} (hs : 0 < s.re) : DifferentiableAt ℂ (fun
   have hst : s ∈ t := by show δ < s.re; rw [hδ]; linarith
   have hp : Summable (fun k : ℕ => 1 / ((k : ℝ) + 1) ^ 2) := by
     have := (summable_nat_add_iff 1).2 (Real.summable_one_div_nat_pow.2 one_lt_two)
-    simpa [Nat.cast_add, Nat.cast_one] using this
+    simpa [Nat.cast_one] using this
   have hu : Summable (fun k : ℕ => δ₁⁻¹ ^ 2 * (1 / ((k : ℝ) + 1) ^ 2)) := hp.mul_left _
   refine (hasDerivAt_tsum_of_isPreconnected hu hto htc (fun k z hz => hasDerivAt_term k (lt_trans hδpos hz))
     (fun k z hz => ?_) hst (summable_term hs) hst).differentiableAt
@@ -304,7 +310,7 @@ theorem differentiableAt_T {s : ℂ} (hs : 0 < s.re) : DifferentiableAt ℂ (fun
   have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
   have hkz : δ₁ * ((k : ℝ) + 1) ≤ ‖(k : ℂ) + z‖ := by
     have h1 : (k : ℝ) + z.re ≤ ‖(k : ℂ) + z‖ := le_norm_natCast_add z k
-    nlinarith [mul_le_of_le_one_right hk0 hδ₁1]
+    linarith [mul_le_of_le_one_right hk0 hδ₁1]
   have hpos : 0 < δ₁ * ((k : ℝ) + 1) := by positivity
   rw [norm_div, norm_one, norm_pow]
   calc 1 / ‖(k : ℂ) + z‖ ^ 2 ≤ 1 / (δ₁ * ((k : ℝ) + 1)) ^ 2 :=
@@ -341,7 +347,7 @@ theorem main (s : ℂ) (hs : 0 < s.re) :
           simpa using this
         have h2 := ((Complex.continuous_ofReal.tendsto (1 : ℝ)).comp h1)
         simpa [hu, Function.comp_def] using h2
-      · simp only [hu, mem_compl_iff, mem_singleton_iff]
+      · simp only [hu, mem_singleton_iff]
         intro h
         have h' := congrArg Complex.re h
         simp only [Complex.ofReal_re, Complex.one_re] at h'

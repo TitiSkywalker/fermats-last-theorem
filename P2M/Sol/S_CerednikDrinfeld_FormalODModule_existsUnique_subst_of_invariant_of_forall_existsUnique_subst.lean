@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_existsUnique_subst_of_invariant_of_forall_existsUnique_subst
 
 set_option autoImplicit false
@@ -109,7 +115,7 @@ theorem M_row_finite {a : σ → MvPowerSeries τ B} (ha : HasSubst a) (μ : τ 
     {ν : σ →₀ ℕ | M a μ ν ≠ 0}.Finite := by
   have h := coeff_subst_finite ha (fun _ => (1 : B) : MvPowerSeries σ B) μ
   refine h.subset fun ν hν => ?_
-  simp only [Function.mem_support, ne_eq, Set.mem_setOf_eq, M] at hν ⊢
+  simp only [Function.mem_support, Set.mem_setOf_eq, M] at hν ⊢
   rwa [show coeff ν (fun _ => (1 : B) : MvPowerSeries σ B) = 1 from rfl, one_smul]
 
 noncomputable def S {a : σ → MvPowerSeries τ B} (ha : HasSubst a) (μ : τ →₀ ℕ) :

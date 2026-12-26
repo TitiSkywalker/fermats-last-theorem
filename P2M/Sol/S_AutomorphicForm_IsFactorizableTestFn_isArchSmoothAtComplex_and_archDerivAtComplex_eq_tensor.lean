@@ -1,28 +1,15 @@
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Mathlib.Topology.Instances.RealVectorSpace
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.MeasureTheory.Group.Integral
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_IsFactorizableTestFn_isArchSmoothAtComplex_and_archDerivAtComplex_eq_tensor
 set_option autoImplicit false
 
@@ -58,7 +45,7 @@ private theorem e8tc_contDiff_entry (i j : Fin 2) : ContDiff ℝ (⊤ : ℕ∞) 
     (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => Fin 2 → ℂ) i).contDiff
 
 private theorem e8tc_contDiff_det : ContDiff ℝ (⊤ : ℕ∞) fun e : E8Ent => (Matrix.of e).det := by
-  simp only [Matrix.det_fin_two, Matrix.of_apply]
+  simp only [Matrix.det_fin_two]
   exact ((e8tc_contDiff_entry 0 0).mul (e8tc_contDiff_entry 1 1)).sub ((e8tc_contDiff_entry 0 1).mul (e8tc_contDiff_entry 1 0))
 
 private theorem e8tc_contDiff_adj (i j : Fin 2) :
@@ -100,7 +87,7 @@ private theorem e8l5_continuous_Theta (hw : w.IsComplex) : Continuous (e8l5Theta
   refine continuous_pi fun v => ?_
   by_cases hv : v = w
   · subst hv
-    simp only [archMatrixUpdate_apply_self, Matrix.map_apply]
+    simp only [archMatrixUpdate_apply_self]
     exact hsymm.comp (hentry i j)
   · simp only [archMatrixUpdate_apply_of_ne K w _ i j hv]
     exact continuous_const

@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ResolvedModelSite
-import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_isSeparated
-import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_exists_iso_hom_comp_eq_of_range_eq
-import Theorems.Thm_MvPolynomial_CrossingQuotient_exists_algEquiv_quotient_span_U_and_span_V_polynomial
-import Theorems.Thm_ModularCurve_DRModelPackage_preimage_closure_image_range_compInf_eq_of_comp_fst_eq
-import Theorems.Thm_ModularCurve_ssJSet_nonempty
-import Theorems.Thm_ModularCurve_ssJSet_finite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ResolvedModelSite
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_isSeparated
+public import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_exists_iso_hom_comp_eq_of_range_eq
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_exists_algEquiv_quotient_span_U_and_span_V_polynomial
+public import Theorems.Thm_ModularCurve_DRModelPackage_preimage_closure_image_range_compInf_eq_of_comp_fst_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_V3Asm_strict_iso_zero
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve
 attribute [-instance] WeierstrassCurve.Univ.instCommRingPoly
@@ -1475,7 +1478,7 @@ theorem coe_toChartU (n : Node p 𝔛 κ) (y : (chartInputOfDR p 𝔛 O κ bc h�
   unfold toChartU
   have h3 := congr($((XO p O).homOfLE_ι ((rawChartInputOfDR p 𝔛 O κ bc hϖ M hC hxinj hxcl).U_le
         ((rawChartInputOfDR p 𝔛 O κ bc hϖ M hC hxinj hxcl).hnbhd_of ET) n)).base y)
-  simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h3
+  simp only [Scheme.Hom.comp_base] at h3
   exact h3
 
 theorem ι_toChartU (n : Node p 𝔛 κ) (y : (chartInputOfDR p 𝔛 O κ bc hϖ M hC ET hxinj hxcl).U n) :

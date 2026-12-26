@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_Subalgebra_eq_integralClosure_of_etale_of_span_eq_top
-import Theorems.Thm_HopfAlgebra_convPow_natCard_algHom_algebraicClosure_eq_one
-import Theorems.Thm_Bialgebra_nonempty_bialgEquiv_monoidAlgebra_of_basis_pow_of_comul_eq_tmul_self
-import Theorems.Thm_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_ratLocalizedAt_eq_of_convPow_of_ne_two
-import Theorems.Thm_Submodule_eq_of_forall_prime_span_ratLocalizedAt_eq
-import Theorems.Thm_HopfAlgebra_etale_of_pow_eq_one_of_isUnit_of_finite
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_Subalgebra_eq_integralClosure_of_etale_of_span_eq_top
+public import Theorems.Thm_HopfAlgebra_convPow_natCard_algHom_algebraicClosure_eq_one
+public import Theorems.Thm_Bialgebra_nonempty_bialgEquiv_monoidAlgebra_of_basis_pow_of_comul_eq_tmul_self
+public import Theorems.Thm_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_ratLocalizedAt_eq_of_convPow_of_ne_two
+public import Theorems.Thm_Submodule_eq_of_forall_prime_span_ratLocalizedAt_eq
+public import Theorems.Thm_HopfAlgebra_etale_of_pow_eq_one_of_isUnit_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_ne_two
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra instIsScalarTowerTensorProduct_definitions
 attribute [-simp] CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply closureCounit_apply genericFibreAlgHom_tmul tensorInclusion_closureComul coe_closureAntipode_apply tensorToGenericFibre_tmul tensorInclusion_tmul mem_flatClosure_iff
@@ -43,7 +46,7 @@ noncomputable def extPt (ψ : WithConv (K →ₐ[R] T)) : WithConv (S ⊗[R] K �
 
 theorem extPt_apply (ψ : WithConv (K →ₐ[R] T)) (s : S) (k : K) :
     (extPt (S := S) ψ).ofConv (s ⊗ₜ[R] k) = algebraMap S T s * ψ.ofConv k := by
-  simp only [extPt, WithConv.ofConv_toConv, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
+  simp only [extPt, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
 
 theorem resPt_extPt (ψ : WithConv (K →ₐ[R] T)) : resPt (extPt (S := S) ψ) = ψ := by
   apply WithConv.ofConv_injective
@@ -111,7 +114,7 @@ theorem comul_eq_tmul_self_of_forall_points (x : K)
   rw [AlgHom.convMul_apply, WithConv.ofConv_toConv, WithConv.ofConv_toConv,
     Algebra.TensorProduct.lift_includeLeft_includeRight, Algebra.TensorProduct.includeLeft_apply,
     Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul] at this
-  simpa using this
+  exact this
 
 theorem convMul_apply_eq_of_baseChange (hRS : Function.Injective (algebraMap R S)) (x : K)
     (hΔ : Coalgebra.comul (R := S) ((1 : S) ⊗ₜ[R] x) = ((1 : S) ⊗ₜ[R] x) ⊗ₜ[S] ((1 : S) ⊗ₜ[R] x))
@@ -250,7 +253,7 @@ theorem nonempty_algEquiv_monoidAlgebra_adjoin {R : Type*} [CommRing R] {A : Typ
     { toFun := fun g => ⟨(Multiplicative.toAdd g).val, ZMod.val_lt _⟩
       invFun := fun i => Multiplicative.ofAdd ((i : ℕ) : ZMod n)
       left_inv := fun g => by simp
-      right_inv := fun i => by ext; simp [ZMod.val_natCast, Nat.mod_eq_of_lt i.isLt] }
+      right_inv := fun i => by ext; simp [Nat.mod_eq_of_lt i.isLt] }
   have hind' : LinearIndependent R (fun g : Multiplicative (ZMod n) => y ^ (Multiplicative.toAdd g).val) :=
     hind.comp e e.injective
   have hlin : θ'.toLinearMap
@@ -460,7 +463,7 @@ theorem main (hq2 : q ≠ 2)
     have key : ∀ m : K, (Algebra.TensorProduct.includeRight : K →ₐ[ℤ] T ⊗[ℤ] K) m
         = (Algebra.linearMap ℤ T).rTensor K ((TensorProduct.lid ℤ K).symm m) := by
       intro m
-      simp [Algebra.TensorProduct.includeRight_apply, LinearMap.rTensor_tmul]
+      simp [Algebra.TensorProduct.includeRight_apply]
     rw [key, key] at h
     exact (TensorProduct.lid ℤ K).symm.injective
       (Module.Flat.rTensor_preserves_injective_linearMap (M := K) (Algebra.linearMap ℤ T) hT h)
@@ -545,7 +548,7 @@ theorem main (hq2 : q ≠ 2)
     show Coalgebra.comul (R := ratLocalizedAt q) (φ.symm (MonoidAlgebra.single g₁ 1))
       = (φ.symm (MonoidAlgebra.single g₁ 1)) ⊗ₜ[ratLocalizedAt q] (φ.symm (MonoidAlgebra.single g₁ 1))
     rw [← CoalgHomClass.map_comp_comul_apply, MonoidAlgebra.comul_single]
-    simp [TensorProduct.map_tmul, MonoidAlgebra.lsingle_apply]
+    simp [TensorProduct.map_tmul]
   have hyε : Coalgebra.counit (R := ratLocalizedAt q) y = 1 := by
     show Coalgebra.counit (R := ratLocalizedAt q) (φ.symm (MonoidAlgebra.single g₁ 1)) = 1
     rw [CoalgHomClass.counit_comp_apply, MonoidAlgebra.counit_single]
@@ -686,7 +689,7 @@ theorem main (hq2 : q ≠ 2)
   have hSP' : S K = P := Subalgebra.toSubmodule_injective hSP
 
   have hy'S : y' ∈ S K := by rw [hSP']; exact Algebra.self_mem_adjoin_singleton ℤ y'
-  obtain ⟨x, hx⟩ : ∃ x : K, ι K x = y' := by simpa [AlgHom.mem_range] using hy'S
+  obtain ⟨x, hx⟩ : ∃ x : K, ι K x = y' := by simpa using hy'S
   have hκx : κ K q x = y := hj_inj q hqp (by rw [hjκ]; exact hx)
   have hxq : x ^ q = 1 := by
     apply hκ_inj q hqp; rw [map_pow, hκx, hyq, map_one]

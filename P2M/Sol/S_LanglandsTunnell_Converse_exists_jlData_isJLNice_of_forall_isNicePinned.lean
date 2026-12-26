@@ -1,9 +1,13 @@
-import Definitions.Def_LanglandsTunnell_JLData
-import Theorems.Thm_LanglandsTunnell_Converse_sPart_shift
-import Theorems.Thm_LanglandsTunnell_Converse_isNicePinned_sPart_shift
-import Theorems.Thm_LanglandsTunnell_Converse_exists_ne_zero_valuation_eq_exp_neg
-import Theorems.Thm_LanglandsTunnell_Converse_sPartDual_eq_sPart_inv
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLData
+public import Theorems.Thm_LanglandsTunnell_Converse_sPart_shift
+public import Theorems.Thm_LanglandsTunnell_Converse_isNicePinned_sPart_shift
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_ne_zero_valuation_eq_exp_neg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_jlData_isJLNice_of_forall_isNicePinned
 
 set_option autoImplicit false
@@ -50,7 +54,7 @@ private theorem aux_summable_mul_prod_zpow {ι : Type} [Fintype ι] (x : ι → 
     intro n hn
     rw [hsupp n, zero_mul]
     by_contra hlt
-    simp only [not_exists, not_lt] at hlt
+    simp only [not_exists] at hlt
     refine hn ⟨fun i => (n i - n₀ i).toNat, funext fun i => ?_⟩
     show n₀ i + (((n i - n₀ i).toNat : ℕ) : ℤ) = n i
     rw [Int.toNat_of_nonneg (by linarith [hlt i])]
@@ -215,7 +219,7 @@ private theorem aux_exists_level_of_continuous (χ : (v.adicCompletion K)ˣ →*
   have hg0 : g ≠ 0 := by
     intro h0
     have h1 := congrArg MonoidWithZeroHom.ValueGroup₀.embedding (Units.mul_inv γ)
-    simp only [map_mul, map_one, ← hgdef, h0, zero_mul] at h1
+    simp only [map_mul, ← hgdef, h0, zero_mul] at h1
     exact zero_ne_one h1
   refine ⟨(-(WithZero.log g)).toNat + 1, by omega, fun u hu => ?_⟩
 
@@ -427,8 +431,7 @@ private theorem aux_differentiable_yMon {K : Type} [Field K] [NumberField K]
     (S : Finset (HeightOneSpectrum (𝓞 K))) (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (m : ↥S → ℤ) :
     Differentiable ℂ (fun s : ℂ => ∏ v : ↥S,
       ((((μ (uniformizerIdele K v.1))⁻¹ : ℂˣ) : ℂ) *
-        ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ ((1 : ℂ) / 2 - s)) ^ (m v)) := by
-  exact aux_diffProd _ _ fun v _ => aux_diffMonomialFactor _ (Units.ne_zero _) _ (aux_absNorm_pos K S v) _
+        ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ ((1 : ℂ) / 2 - s)) ^ (m v)) := aux_diffProd _ _ fun v _ => aux_diffMonomialFactor _ (Units.ne_zero _) _ (aux_absNorm_pos K S v) _
 
 private theorem aux_bos_const_yMon_mul {K : Type} [Field K] [NumberField K]
     (S : Finset (HeightOneSpectrum (𝓞 K))) (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (m : ↥S → ℤ) (c : ℂ)
@@ -862,7 +865,7 @@ private theorem aux_exists_periphery_data {K : Type} [Field K] [NumberField K]
       simp only [Pi.add_apply, Pi.sub_apply] at hv ⊢
       omega
     · intro v
-      simp only [Pi.add_apply, Pi.sub_apply]
+      simp only [Pi.add_apply]
       exact hm v
   · intro n hn R
     refine aux_famA_ne_zero K S epsS _ (R.rep (n + k)) ?_
@@ -877,8 +880,7 @@ private theorem aux_exists_periphery_data {K : Type} [Field K] [NumberField K]
 
 private theorem aux_valued_localOf (K : Type) [Field K] [NumberField K]
     (v : HeightOneSpectrum (𝓞 K)) (α : Kˣ) :
-    Valued.v ((localOf K v α : (v.adicCompletion K)ˣ) : v.adicCompletion K) = v.valuation K (α : K) := by
-  exact HeightOneSpectrum.valuedAdicCompletion_eq_valuation' (K := K) (v := v) (α : K)
+    Valued.v ((localOf K v α : (v.adicCompletion K)ˣ) : v.adicCompletion K) = v.valuation K (α : K) := HeightOneSpectrum.valuedAdicCompletion_eq_valuation' (K := K) (v := v) (α : K)
 
 private theorem aux_sPartDual_shift (K : Type) [Field K] [NumberField K]
     (S : Finset (HeightOneSpectrum (𝓞 K))) (Ad : (↥S → ℤ) → ℂ)
@@ -909,18 +911,15 @@ private theorem aux_exists_level {K : Type} [Field K] [NumberField K] (v : Heigh
 
 private theorem aux_continuous_localChar' {K : Type} [Field K] [NumberField K]
     (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (hμ : Continuous ⇑μ) (v : HeightOneSpectrum (𝓞 K)) :
-    Continuous ⇑(localChar μ v) := by
-  exact aux_continuous_localChar (K := K) μ hμ v
+    Continuous ⇑(localChar μ v) := aux_continuous_localChar (K := K) μ hμ v
 
 private theorem aux_exists_ne_zero_valuation_eq {K : Type} [Field K] [NumberField K]
     (S : Finset (HeightOneSpectrum (𝓞 K))) (n : ↥S → ℤ) :
-    ∃ α : K, α ≠ 0 ∧ ∀ v : ↥S, v.1.valuation K α = WithZero.exp (-(n v)) := by
-  exact LanglandsTunnell.Converse.exists_ne_zero_valuation_eq_exp_neg K S n
+    ∃ α : K, α ≠ 0 ∧ ∀ v : ↥S, v.1.valuation K α = WithZero.exp (-(n v)) := LanglandsTunnell.Converse.exists_ne_zero_valuation_eq_exp_neg K S n
 
 private theorem aux_valued_localOf' {K : Type} [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
     (α : Kˣ) :
-    Valued.v ((localOf K v α : (v.adicCompletion K)ˣ) : v.adicCompletion K) = v.valuation K (α : K) := by
-  exact aux_valued_localOf K v α
+    Valued.v ((localOf K v α : (v.adicCompletion K)ˣ) : v.adicCompletion K) = v.valuation K (α : K) := aux_valued_localOf K v α
 
 private theorem aux_isNicePinned_sPart_shift (K : Type) [Field K] [NumberField K]
     {ι : Type} (D : LanglandsTunnell.LDatum ι) (hc : D.center = 1 / 2)
@@ -936,28 +935,24 @@ private theorem aux_sPartDual_shift' (K : Type) [Field K] [NumberField K]
     (∏ v : ↥S,
         ((((μ (uniformizerIdele K v.1))⁻¹ : ℂˣ) : ℂ) *
           ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ ((1 : ℂ) / 2 - s)) ^ (m v)) *
-      sPartDual K S Ad μ s = sPartDual K S (fun n => Ad (n - m)) μ s := by
-  exact aux_sPartDual_shift K S Ad μ s m
+      sPartDual K S Ad μ s = sPartDual K S (fun n => Ad (n - m)) μ s := aux_sPartDual_shift K S Ad μ s m
 
 private theorem aux_summable_mul_prod_zpow' {ι : Type} [Fintype ι] (x : ι → ℂ) (hx0 : ∀ i, x i ≠ 0)
     (hx1 : ∀ i, ‖x i‖ < 1) (A : (ι → ℤ) → ℂ) (C : ℝ) (hbd : ∀ n, ‖A n‖ ≤ C) (n₀ : ι → ℤ)
     (hsupp : ∀ n : ι → ℤ, (∃ i, n i < n₀ i) → A n = 0) :
-    Summable fun n : ι → ℤ => A n * ∏ i, x i ^ n i := by
-  exact aux_summable_mul_prod_zpow x hx0 hx1 A C hbd n₀ hsupp
+    Summable fun n : ι → ℤ => A n * ∏ i, x i ^ n i := aux_summable_mul_prod_zpow x hx0 hx1 A C hbd n₀ hsupp
 
 private theorem aux_norm_x_lt_one {K : Type} [Field K] [NumberField K]
     (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (hμ : IsAdmissibleTwist K μ) (v : HeightOneSpectrum (𝓞 K))
     (s : ℂ) (hs : 1 / 2 < s.re) :
     ‖((μ (uniformizerIdele K v) : ℂˣ) : ℂ) * ((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ ((1 : ℂ) / 2 - s)‖
-      < 1 := by
-  exact aux_norm_sVariable_lt_one (K := K) μ hμ v s hs
+      < 1 := aux_norm_sVariable_lt_one (K := K) μ hμ v s hs
 
 private theorem aux_norm_y_lt_one {K : Type} [Field K] [NumberField K]
     (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (hμ : IsAdmissibleTwist K μ) (v : HeightOneSpectrum (𝓞 K))
     (s : ℂ) (hs : 1 / 2 < s.re) :
     ‖(((μ (uniformizerIdele K v))⁻¹ : ℂˣ) : ℂ) * ((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ ((1 : ℂ) / 2 - s)‖
-      < 1 := by
-  exact aux_norm_sVariableDual_lt_one (K := K) μ hμ v s hs
+      < 1 := aux_norm_sVariableDual_lt_one (K := K) μ hμ v s hs
 
 private theorem aux_exists_periphery_data' {K : Type} [Field K] [NumberField K]
     (S : Finset (HeightOneSpectrum (𝓞 K)))
@@ -997,8 +992,7 @@ private theorem aux_exists_periphery_data' {K : Type} [Field K] [NumberField K]
         (∏ v : ↥S, ((localChar μ v.1 (localOf K v.1 (-AK)) : ℂˣ) : ℂ) *
             ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-((m v : ℕ) : ℂ) * (s - 1 / 2))) =
           c⁻¹ * ∏ v : ↥S, (((μ (uniformizerIdele K v.1) : ℂˣ) : ℂ) *
-            ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ ((1 : ℂ) / 2 - s)) ^ (m v : ℤ)) := by
-  exact aux_exists_periphery_data S epsS hepsS ω hω A Ad hbd n₀ hn₀ k m hk hm AK hAK
+            ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ ((1 : ℂ) / 2 - s)) ^ (m v : ℤ)) := aux_exists_periphery_data S epsS hepsS ω hω A Ad hbd n₀ hn₀ k m hk hm AK hAK
 
 private theorem aux_unit_mul_cpow_absNorm_ne_zero {K : Type} [Field K] [NumberField K] (c : ℂˣ)
     (v : HeightOneSpectrum (𝓞 K)) (e : ℂ) :
@@ -1097,7 +1091,7 @@ theorem solution
       fun v u hu h1 => (hmω v).2 u hu (aux_isOneMod_mono v.1 (hm_ω v) u h1),
       AK, hAK, a, ad, hbd', ha_mul, had_mul, hfloor, ?_⟩, rfl, rfl, rfl, rfl⟩
     obtain ⟨n, hn⟩ := Function.ne_iff.1 hA0
-    exact ⟨R.rep (n + k), hane n (by simpa using hn) R⟩
+    exact ⟨R.rep (n + k), hane n (hn) R⟩
   refine ⟨J, fun v => by rw [hJm]; exact hm_low v, ⟨R, fun μ hμ uR aR uC kC hR hC => ?_⟩⟩
 
   have hN := hnice μ hμ.1 hμ.2 uR aR uC kC hR hC

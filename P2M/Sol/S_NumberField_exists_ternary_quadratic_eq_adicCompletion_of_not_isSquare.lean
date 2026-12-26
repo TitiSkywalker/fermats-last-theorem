@@ -1,12 +1,16 @@
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.NumberTheory.NumberField.Basic
-import Definitions.Def_M4aLocalCFT_VocabDefs
-import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
-import Definitions.Def_NumberField_Completion_Finite
-import Theorems.Thm_M4aLocalCFT_fieldUnitsDecomp_card_tateH0_eq_card
-import Theorems.Thm_integralClosure_exists_valuationSubring_toSubring_eq_decompositionSubgroup_eq_top
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
-import P2M.Util
+module
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Definitions.Def_M4aLocalCFT_VocabDefs
+public import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
+public import Definitions.Def_NumberField_Completion_Finite
+public import Theorems.Thm_M4aLocalCFT_fieldUnitsDecomp_card_tateH0_eq_card
+public import Theorems.Thm_integralClosure_exists_valuationSubring_toSubring_eq_decompositionSubgroup_eq_top
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_ternary_quadratic_eq_adicCompletion_of_not_isSquare
 
 set_option autoImplicit false
@@ -496,7 +500,7 @@ private lemma eq_of_ne_one_of_card_eq_two {G : Type} [Group G] (h : Nat.card G =
     have hz : z ∈ ({x, y} : Set G) := by
       rw [hU]
       exact Set.mem_univ z
-    simpa using hz
+    exact hz
   rcases hmem 1 with h1 | h1 <;> rcases hmem p with hp' | hp' <;> rcases hmem q with hq' | hq' <;>
     first
       | exact hp'.trans hq'.symm
@@ -587,7 +591,7 @@ private theorem ni_of_card_eq_two {a : F} {ρ : E} (hρ : ρ ^ 2 = algebraMap F 
     have hf0 : f ≠ 0 := by
       rintro rfl
       simp at hf
-    exact ⟨f, hf0, Units.ext (by simpa using hf)⟩
+    exact ⟨f, hf0, Units.ext (hf)⟩
   refine ⟨?_, ?_⟩
   · by_contra hall
     have hall' : ∀ y : (fieldUnitsDerive 𝒜 g).ker,

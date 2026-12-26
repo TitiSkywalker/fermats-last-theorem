@@ -1,15 +1,13 @@
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_GaloisRep_LocalConditions
-import Theorems.Thm_GaloisRepAdic_isOrdinaryAt_of_stableLine_baseChange
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.LinearAlgebra.Dimension.Localization
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Theorems.Thm_GaloisRepAdic_isOrdinaryAt_of_stableLine_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_W54_exists_galoisRepAdic_of_eigenPiece_ordinary
 
 set_option autoImplicit false
@@ -182,7 +180,7 @@ lemma isAdicContinuous_restrictRep (hcont : GaloisActionIsAdicContinuous 𝒪' �
     exact (eigenLattice K W).sub_mem (map_mem_eigenLattice K W (ρM σ) (hW σ) v.2) v.2
   refine (key _).mpr ⟨⟨y, hyΛ⟩, ?_⟩
   apply Subtype.ext
-  simpa using hy
+  exact hy
 
 end Lattice
 

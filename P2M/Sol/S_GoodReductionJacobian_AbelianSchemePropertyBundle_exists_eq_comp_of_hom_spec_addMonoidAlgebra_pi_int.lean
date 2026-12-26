@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_laurentPolynomial
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_laurentPolynomial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_addMonoidAlgebra_pi_int
 
 set_option autoImplicit false
@@ -191,7 +196,7 @@ theorem main [IsAlgClosed k] : ∃ a : Spec (CommRingCat.of k) ⟶ A, a ≫ f = 
     { (Spec.preimage p).hom with
       commutes' := fun r => by
         have := RingHom.congr_fun hcomp r
-        simpa using this }
+        exact this }
   have hχ : Spec.map (CommRingCat.ofHom χ.toRingHom) = p := by
     change Spec.map (CommRingCat.ofHom (Spec.preimage p).hom) = p
     rw [CommRingCat.ofHom_hom, Spec.map_preimage]
@@ -223,5 +228,4 @@ theorem solution
     (φ : Spec (CommRingCat.of (AddMonoidAlgebra k (Fin t → ℤ))) ⟶ A)
     (hφ : φ ≫ f = Spec.map (CommRingCat.ofHom (algebraMap k (AddMonoidAlgebra k (Fin t → ℤ))))) :
     ∃ a : Spec (CommRingCat.of k) ⟶ A, a ≫ f = 𝟙 _ ∧
-      φ = Spec.map (CommRingCat.ofHom (algebraMap k (AddMonoidAlgebra k (Fin t → ℤ)))) ≫ a := by
-  exact GoodReductionJacobian.HSTAV.main φ hA hφ
+      φ = Spec.map (CommRingCat.ofHom (algebraMap k (AddMonoidAlgebra k (Fin t → ℤ)))) ≫ a := GoodReductionJacobian.HSTAV.main φ hA hφ

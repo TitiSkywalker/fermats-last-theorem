@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_ModuliPackage_GPoint_eq_of_forall_map_eq_of_span_eq_top
 
 set_option autoImplicit false
@@ -47,7 +53,7 @@ theorem solution
     obtain ⟨⟨c, n', hn'⟩, hc⟩ := (IsLocalization.eq_iff_exists (Submonoid.powers (f i)) (L i)).mp (hb i)
     refine Set.disjoint_left.mp disj ?_ ⟨n', hn'⟩
     show c • b₁ = c • b₂
-    simpa [smul_eq_mul] using hc
+    simpa using hc
   obtain ⟨ψx, nx, mx⟩ := x
   obtain ⟨ψy, ny, my⟩ := y
   have hψ : ψx = ψy := by
@@ -58,7 +64,7 @@ theorem solution
     have hi := congrArg GPoint.ψ (h i)
     simp only [GPoint.map_ψ] at hi
     have := congrArg (fun g : O →ₐ[𝒪] L i => g o) hi
-    simpa [AlgHom.comp_apply, IsScalarTower.toAlgHom_apply] using this
+    simpa [AlgHom.comp_apply] using this
   subst hψ
 
   suffices key : mx = my from GPoint.ext' rfl (heq_of_eq key)

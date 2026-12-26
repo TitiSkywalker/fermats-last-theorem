@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_archWeight_centralizer_mul_and_continuous_and_aestronglyMeasurable_of_diagonal
 
@@ -42,7 +46,7 @@ theorem rowNormSq_swap_mul {F : Type*} [NormedField F] (M : Matrix (Fin 2) (Fin 
   simp [rowNormSq, topNormSq, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem det_swap {F : Type*} [NormedField F] : (!![(0 : F), 1; 1, 0]).det = -1 := by
-  simp [Matrix.det_fin_two]
+  simp
 
 theorem continuous_localHeight' {F : Type*} [NormedField F] :
     Continuous fun g : GL (Fin 2) F => localHeight g := by
@@ -163,13 +167,13 @@ theorem solution
       exact (isUnit_pow_iff two_ne_zero).mp h
     have ht01 : ((t : GL (Fin 2) (InfiniteAdeleRing K)) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) 0 1 = 0 := by
       have h := congrFun (congrFun hcomm 0) 1
-      simp only [Matrix.mul_apply, Fin.sum_univ_two, hγ10, hγ01, mul_zero, zero_mul, add_zero, zero_add] at h
+      simp only [Matrix.mul_apply, Fin.sum_univ_two, hγ01, mul_zero, zero_mul, add_zero, zero_add] at h
 
       refine (hu.mul_right_eq_zero).mp ?_
       rw [sub_mul, sub_eq_zero, ← h, mul_comm]
     have ht10 : ((t : GL (Fin 2) (InfiniteAdeleRing K)) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) 1 0 = 0 := by
       have h := congrFun (congrFun hcomm 1) 0
-      simp only [Matrix.mul_apply, Fin.sum_univ_two, hγ10, hγ01, mul_zero, zero_mul, add_zero, zero_add] at h
+      simp only [Matrix.mul_apply, Fin.sum_univ_two, hγ10, mul_zero, zero_mul, add_zero, zero_add] at h
 
       refine (hu.mul_right_eq_zero).mp ?_
       rw [sub_mul, sub_eq_zero, mul_comm, h, mul_comm]

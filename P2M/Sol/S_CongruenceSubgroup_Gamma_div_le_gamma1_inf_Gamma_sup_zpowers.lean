@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_Gamma_div_le_gamma1_inf_Gamma_sup_zpowers
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ lemma Up_apply (x : ℤ) (i j : Fin 2) : (Up x) i j = !![(1 : ℤ), x; 0, 1] i j
 lemma Low_add (x y : ℤ) : Low (x + y) = Low x * Low y := by
   ext i j
   rw [Matrix.SpecialLinearGroup.coe_mul, coe_Low, coe_Low, coe_Low]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 lemma Low_zero : Low 0 = 1 := by
   ext i j
@@ -46,7 +52,7 @@ lemma S_T_S_eq (n : ℤ) : ModularGroup.S * ModularGroup.T ^ n * ModularGroup.S�
   rw [ModularGroup.S_inv, Matrix.SpecialLinearGroup.coe_mul,
     Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_zpow, Matrix.SpecialLinearGroup.coe_neg,
     ModularGroup.coe_S, coe_Low]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 section entries
 
@@ -56,25 +62,25 @@ lemma Up_mul_apply (i j : Fin 2) :
     (Up x * m) i j = !![m 0 0 + x * m 1 0, m 0 1 + x * m 1 1; m 1 0, m 1 1] i j := by
   show ((Up x * m : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) i j = _
   rw [Matrix.SpecialLinearGroup.coe_mul, coe_Up]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 lemma mul_Low_apply (i j : Fin 2) :
     (m * Low x) i j = !![m 0 0 + m 0 1 * x, m 0 1; m 1 0 + m 1 1 * x, m 1 1] i j := by
   show ((m * Low x : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) i j = _
   rw [Matrix.SpecialLinearGroup.coe_mul, coe_Low]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 lemma mul_Up_apply (i j : Fin 2) :
     (m * Up x) i j = !![m 0 0, m 0 0 * x + m 0 1; m 1 0, m 1 0 * x + m 1 1] i j := by
   show ((m * Up x : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) i j = _
   rw [Matrix.SpecialLinearGroup.coe_mul, coe_Up]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 lemma Low_mul_apply (i j : Fin 2) :
     (Low x * m) i j = !![m 0 0, m 0 1; m 1 0 + x * m 0 0, m 1 1 + x * m 0 1] i j := by
   show ((Low x * m : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) i j = _
   rw [Matrix.SpecialLinearGroup.coe_mul, coe_Low]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 end entries
 
@@ -266,19 +272,18 @@ lemma mem_G_of_not_dvd (m : SL(2, ℤ)) (hm : m ∈ Gamma (N / p)) (hd : ¬ (p :
     mul_mem (mul_mem (mul_mem (Up_mem_G hβ₂M) hLd) (Up_mem_G hβ₁M)) hLa
 
   have eP01 : P 0 1 = β₁ * (1 + β₂ * (1 - d₃)) + β₂ := by
-    simp only [hPdef, Up_mul_apply, mul_Up_apply, Low_mul_apply, mul_Low_apply, Low_apply,
+    simp only [hPdef, Up_mul_apply, mul_Up_apply, mul_Low_apply, Low_apply,
       Up_apply, of_apply, cons_val', cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
     ring
   have eP11 : P 1 1 = β₁ * (1 - d₃) + 1 := by
-    simp only [hPdef, Up_mul_apply, mul_Up_apply, Low_mul_apply, mul_Low_apply, Low_apply,
+    simp only [hPdef, mul_Up_apply, Low_mul_apply, mul_Low_apply, Low_apply,
       Up_apply, of_apply, cons_val', cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
     ring
   have eP00 : P 0 0 = (1 + β₂ * (1 - d₃)) + (β₁ * (1 + β₂ * (1 - d₃)) + β₂) * (1 - a₃) := by
-    simp only [hPdef, Up_mul_apply, mul_Up_apply, Low_mul_apply, mul_Low_apply, Low_apply,
-      Up_apply, of_apply, cons_val', cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
+    simp only [hPdef, Up_mul_apply, mul_Up_apply, Low_mul_apply, mul_Low_apply, Up_apply, of_apply, cons_val', cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
     ring
   have eP10 : P 1 0 = (1 - d₃) + (β₁ * (1 - d₃) + 1) * (1 - a₃) := by
-    simp only [hPdef, Up_mul_apply, mul_Up_apply, Low_mul_apply, mul_Low_apply, Low_apply,
+    simp only [hPdef, mul_Up_apply, Low_mul_apply, mul_Low_apply, Low_apply,
       Up_apply, of_apply, cons_val', cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
     ring
 
@@ -366,15 +371,15 @@ theorem main : Gamma (N / p) ≤ G N p := by
       have h1 : (p : ℤ) ∣ m 1 1 - 1 := h.trans hdd
       have : (p : ℤ) ∣ 1 := by
         have := dvd_sub hd h1; rwa [sub_sub_cancel] at this
-      exact hp.one_lt.ne' (Int.natCast_dvd_natCast.mp (by simpa using this) |> Nat.dvd_one.mp)
+      exact hp.one_lt.ne' (Int.natCast_dvd_natCast.mp (this) |> Nat.dvd_one.mp)
     have hpb : ¬ (p : ℤ) ∣ m 0 1 := by
       intro h
       have : (p : ℤ) ∣ 1 := by
         rw [← hdet]; exact dvd_sub (dvd_mul_of_dvd_right hd _) (dvd_mul_of_dvd_left h _)
-      exact hp.one_lt.ne' (Int.natCast_dvd_natCast.mp (by simpa using this) |> Nat.dvd_one.mp)
+      exact hp.one_lt.ne' (Int.natCast_dvd_natCast.mp (this) |> Nat.dvd_one.mp)
     have hd' : ¬ (p : ℤ) ∣ (Low (-((N / p : ℕ) : ℤ)) * m) 1 1 := by
       rw [Low_mul_apply]
-      simp only [of_apply, cons_val', cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
+      simp only [of_apply, cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
       intro h
       have h2 : (p : ℤ) ∣ -((N / p : ℕ) : ℤ) * m 0 1 := by
         have := dvd_sub h hd; rwa [add_sub_cancel_left] at this

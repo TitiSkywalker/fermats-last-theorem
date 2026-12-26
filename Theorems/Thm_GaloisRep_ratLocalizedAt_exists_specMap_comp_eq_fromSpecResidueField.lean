@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
-import P2M.Sol.S_GaloisRep_ratLocalizedAt_exists_specMap_comp_eq_fromSpecResidueField
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_ratLocalizedAt_exists_specMap_comp_eq_fromSpecResidueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

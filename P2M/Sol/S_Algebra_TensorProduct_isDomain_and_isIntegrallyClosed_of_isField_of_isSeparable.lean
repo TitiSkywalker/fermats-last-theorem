@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_TensorProduct_isDomain_and_isIntegrallyClosed_of_isField_of_isSeparable
 
 open scoped TensorProduct
@@ -128,7 +134,7 @@ theorem Algebra.TensorProduct.isDomain_and_isIntegrallyClosed_of_isField_of_isSe
     have h2 : ∀ x, ψ₀ x = LinearMap.rTensor L f₀.toLinearMap x := by
       intro x
       induction x using TensorProduct.induction_on with
-      | zero => simp [ψ₀]
+      | zero => simp
       | tmul a b => simp [ψ₀]
       | add x y hx hy => simp only [map_add, hx, hy]
     intro x y hxy

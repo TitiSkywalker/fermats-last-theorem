@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_finrank_baseChange_eq_of_quotient_squareZero_linearEquiv
 
 universe u
@@ -69,12 +75,12 @@ theorem solution
       left_inv := fun x => by
         induction x using TensorProduct.induction_on with
         | zero => simp
-        | tmul k p => simp [fwdAH, bwdAH, liftAddHom_tmul]
+        | tmul k p => simp [fwdAH, bwdAH]
         | add x y hx hy => simp only [map_add, hx, hy]
       right_inv := fun x => by
         induction x using TensorProduct.induction_on with
         | zero => simp
-        | tmul k p => simp [fwdAH, bwdAH, liftAddHom_tmul]
+        | tmul k p => simp [fwdAH, bwdAH]
         | add x y hx hy => simp only [map_add, hx, hy]
       map_add' := map_add fwdAH }
 

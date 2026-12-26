@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_reduceHom_surjective_of_henselianLocalRing
 
 set_option autoImplicit false
@@ -102,7 +108,7 @@ theorem reduceHom_surjective : Function.Surjective (WeierstrassCurve.reduceHom h
         have hder : (polyX W y₀).derivative.eval x₀ =
             3 * x₀ ^ 2 + 2 * W.a₂ * x₀ + (W.a₄ - W.a₁ * y₀) := by
           simp only [polyX, derivative_add, derivative_mul, derivative_X_pow, derivative_C,
-            derivative_X, eval_add, eval_mul, eval_pow, eval_C, eval_X, eval_ofNat, eval_zero, eval_one]
+            derivative_X, eval_add, eval_mul, eval_pow, eval_C, eval_X, eval_zero, eval_one]
           ring
         rw [hder]
         intro h0
@@ -112,7 +118,7 @@ theorem reduceHom_surjective : Function.Surjective (WeierstrassCurve.reduceHom h
       obtain ⟨x, hroot, hx⟩ := HenselianLocalRing.is_henselian (polyX W y₀) (monic_polyX y₀) x₀ h1 h2
       refine mkPt x y₀ ?_ ?_ rfl
       · have : (polyX W y₀).eval x = 0 := hroot
-        simp only [polyX, eval_add, eval_mul, eval_pow, eval_C, eval_X, eval_sub] at this
+        simp only [polyX, eval_add, eval_mul, eval_pow, eval_C, eval_X] at this
         simp only [polyY, eval_add, eval_mul, eval_pow, eval_C, eval_X, eval_sub]
         linear_combination (-1 : A) * this
       · rw [← sub_eq_zero, ← map_sub, residue_eq_zero_iff]
@@ -128,7 +134,7 @@ theorem reduceHom_surjective : Function.Surjective (WeierstrassCurve.reduceHom h
         have hder : (polyY W x₀).derivative.eval y₀ = 2 * y₀ + (W.a₁ * x₀ + W.a₃) := by
           simp only [polyY, derivative_add, derivative_sub, derivative_mul, derivative_X_pow,
             derivative_C, derivative_X, eval_add, eval_sub, eval_mul, eval_pow, eval_C, eval_X,
-            eval_ofNat, eval_zero, eval_one]
+            eval_zero, eval_one]
           ring
         rw [hder]
         intro h0

@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_existsUnique_isTangentOfPair_of_flat
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_existsUnique_comp_eq_and_isTangentOfPair_of_flat_of_comp_eq
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentOfPair_comp_of_isTangentOfPair_of_flat
-import Theorems.Thm_AlgebraicGeometry_isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_existsUnique_isTangentOfPair_of_flat
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_existsUnique_comp_eq_and_isTangentOfPair_of_flat_of_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentOfPair_comp_of_isTangentOfPair_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_exists_injective_isTangentOfPair_of_flat
 
 set_option autoImplicit false
@@ -133,7 +137,7 @@ noncomputable def thMap : thickening T' V C →ₐ[ResidueField T'] thickening T
 theorem redMap_comp_toReduction :
     (redMap r).toRingHom.comp (toReduction T' C) = (toReduction T' C').comp r.toRingHom := by
   refine RingHom.ext fun c => ?_
-  simp [redMap, toReduction, Algebra.TensorProduct.includeRight_apply]
+  simp [redMap, toReduction]
 
 theorem thMap_comp_includeLeft :
     (thMap V r).toRingHom.comp (Algebra.TensorProduct.includeLeftRingHom) =
@@ -149,7 +153,7 @@ theorem thMap_comp_includeRight :
       (Algebra.TensorProduct.includeRight (R := ResidueField T') (A := ResidueField T' ⊗[T'] C')
         (B := TrivSqZeroExt (ResidueField T') V)).toRingHom := by
   refine RingHom.ext fun t => ?_
-  simp [thMap, Algebra.TensorProduct.includeRight_apply]
+  simp [thMap]
 
 @[reassoc]
 theorem specThMap_thickeningFst :
@@ -213,12 +217,12 @@ noncomputable def aug : thickening T' V C →ₐ[ResidueField T'] ResidueField T
 
 @[scoped simp] theorem aug_tmul (x : ResidueField T' ⊗[T'] C) (t : TrivSqZeroExt (ResidueField T') V) :
     aug T' V C (x ⊗ₜ t) = t.fst • x := by
-  simp [aug, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply, Algebra.smul_def, mul_comm]
+  simp [aug, Algebra.TensorProduct.lift_tmul, Algebra.smul_def, mul_comm]
 
 theorem aug_comp_includeLeft :
     (aug T' V C).toRingHom.comp Algebra.TensorProduct.includeLeftRingHom = RingHom.id _ := by
   refine RingHom.ext fun x => ?_
-  simp [Algebra.TensorProduct.includeLeftRingHom_apply]
+  simp
 
 theorem aug_comp_includeRight :
     (aug T' V C).toRingHom.comp
@@ -227,7 +231,7 @@ theorem aug_comp_includeRight :
       (algebraMap (ResidueField T') (ResidueField T' ⊗[T'] C)).comp
         (TrivSqZeroExt.fstHom (ResidueField T') (ResidueField T') V).toRingHom := by
   refine RingHom.ext fun t => ?_
-  simp [Algebra.TensorProduct.includeRight_apply, Algebra.smul_def]
+  simp [Algebra.smul_def]
 
 theorem zeroSection_thickening_eq :
     SquareZero.zeroSection V (reductionBase T' C) (thickeningFst T' V C) (thickeningSnd T' V C)
@@ -284,7 +288,7 @@ theorem aug_comp_schlessinger (ϑ : pairRing I C →+* thickening T' V C)
       have h' : ((0 : C), d) ∈ pairRing I C := hmem0 _ hd₀
       have hrr : (r, r) ∈ pairRing I C := by simp [mem_pairRing]
       have : (⟨((0 : C), r • d), h⟩ : pairRing I C) = ⟨(r, r), hrr⟩ * ⟨((0 : C), d), h'⟩ := by
-        apply Subtype.ext; simp [smul_eq_mul]
+        apply Subtype.ext; simp
       rw [this, RingHom.map_mul ϑ, map_mul, ih h', mul_zero]
   rw [hsplit]
   change aug T' V C (ϑ (_ + _)) = toReduction T' C (pairFst I C (_ + _))
@@ -529,7 +533,7 @@ theorem isPullback_chZ (U : Y.affineOpens) :
   letI := algOfOpen q U.1
   have h := isPullback_chartZ V q ik f₀ hk q₁ q₂ hZ Γ(Y, U.1) U.2.fromSpec (specOver q U.2)
   exact h.of_iso (Iso.refl _) (Iso.refl _) U.2.isoSpec.symm (Iso.refl _) (by simp [chZ]) (by simp [chE])
-    (by simp) (by simp [IsAffineOpen.isoSpec_inv_ι])
+    (by simp) (by simp)
 
 noncomputable def chIso (U : Y.affineOpens) :
     letI := algOfOpen q U.1
@@ -696,7 +700,7 @@ theorem isPushout_pair :
     Ideal.Quotient.mk_surjective ?_
   intro x hx
   have hx' : x ∈ I.map (algebraMap T' C) := by
-    simpa [RingHom.mem_ker, Ideal.Quotient.eq_zero_iff_mem] using hx
+    simpa [Ideal.Quotient.eq_zero_iff_mem] using hx
   have hII : I * I = ⊥ := le_bot_iff.mp ((Ideal.mul_mono_right hI).trans hsmall.le)
   refine ⟨2, ?_⟩
   have : x * x ∈ I.map (algebraMap T' C) * I.map (algebraMap T' C) := Ideal.mul_mem_mul hx' hx'
@@ -748,7 +752,7 @@ theorem isPullback_chK (U : Y.affineOpens) :
   letI := algOfOpen q U.1
   have h := isPullback_chartK q ik f₀ hk Γ(Y, U.1) U.2.fromSpec (specOver q U.2)
   exact h.of_iso (Iso.refl _) (Iso.refl _) U.2.isoSpec.symm (Iso.refl _) (by simp) (by simp)
-    (by simp) (by simp [IsAffineOpen.isoSpec_inv_ι])
+    (by simp) (by simp)
 
 omit [IsArtinianRing T'] [Flat q] in
 

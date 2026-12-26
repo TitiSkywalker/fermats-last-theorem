@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_fderiv_apply_mul_archRealLiftAt_eq_of_isArchSmoothAt
 
 set_option autoImplicit false
@@ -104,7 +110,7 @@ theorem deriv_scalar_eq_fderiv (φ : AdelicGL2 (𝓞 F) F → ℂ) (hφ : IsArch
     rw [← archRealLiftAt_mul_archRealGLAt hw hdet, archRealLiftAt_of_symm_one, one_mul]
   rw [hfun]
   have := (hdiff.comp_hasDerivAt (0 : ℝ) (hasDerivAt_of_symm_mul_scalarExpGL2 _)).deriv
-  simpa only [Function.comp_def, Equiv.apply_symm_apply, one_mul, mul_one] using this
+  simpa only [Function.comp_def, Equiv.apply_symm_apply, mul_one] using this
 
 theorem fderiv_baseChange (φ : AdelicGL2 (𝓞 F) F → ℂ) (hφ : IsArchSmoothAt hw φ)
     (g : AdelicGL2 (𝓞 F) F) (e : Fin 2 → Fin 2 → ℝ) (he : (Matrix.of e).det ≠ 0) (Y : Fin 2 → Fin 2 → ℝ) :
@@ -186,7 +192,7 @@ theorem main (φ : AdelicGL2 (𝓞 F) F → ℂ) (hφ : IsArchSmoothAt hw φ)
   rw [map_add, map_add, map_add, map_smul, map_smul, map_smul, map_smul,
     ← archDerivAt_eq_fderiv hw φ hφ h ArchDir.H, ← archDerivAt_eq_fderiv hw φ hφ h ArchDir.E,
     ← archDerivAt_eq_fderiv hw φ hφ h ArchDir.Fm, ← deriv_scalar_eq_fderiv hw φ hφ h]
-  simp only [Complex.real_smul, Complex.ofReal_div, Complex.ofReal_sub, Complex.ofReal_add,
+  simp only [Complex.real_smul, Complex.ofReal_sub, Complex.ofReal_add,
     Complex.ofReal_ofNat, scalarExpGL2]
 
 end ArchChartTransport

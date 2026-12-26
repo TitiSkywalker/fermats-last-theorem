@@ -1,11 +1,13 @@
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.FieldTheory.Normal.Defs
-import Mathlib.FieldTheory.IntermediateField.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.Valuation.RamificationGroup
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.FieldTheory.Normal.Closure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_inertiaSubgroup_restrictNormal_eq
 
 set_option autoImplicit false

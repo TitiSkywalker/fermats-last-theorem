@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import P2M.Util
-import P2M.Sol.S_groupCohomology_nonempty_continuousH1S_coind_equiv_continuousH1Sr
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_nonempty_continuousH1S_coind_equiv_continuousH1Sr
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] groupCohomology.coe_continuousH1SrMap_apply groupCohomology.continuousH2SrMap_continuousH2Srπ groupCohomology.coe_levelCocyclesSr₂Map
 
 set_option autoImplicit false

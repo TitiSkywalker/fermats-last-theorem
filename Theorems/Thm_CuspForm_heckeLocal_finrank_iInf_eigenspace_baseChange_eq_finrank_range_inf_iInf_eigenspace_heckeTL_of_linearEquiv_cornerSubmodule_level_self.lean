@@ -1,11 +1,11 @@
-import Definitions.Def_CuspForm_HeckeModuleCornerRealization
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.Localization.FractionRing
-import P2M.Util
-import P2M.Sol.S_CuspForm_heckeLocal_finrank_iInf_eigenspace_baseChange_eq_finrank_range_inf_iInf_eigenspace_heckeTL_of_linearEquiv_cornerSubmodule_level_self
+module
+public import Definitions.Def_CuspForm_HeckeModuleCornerRealization
+public import P2M.Sol.S_CuspForm_heckeLocal_finrank_iInf_eigenspace_baseChange_eq_finrank_range_inf_iInf_eigenspace_heckeTL_of_linearEquiv_cornerSubmodule_level_self
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

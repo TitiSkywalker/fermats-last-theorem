@@ -1,6 +1,12 @@
-import Mathlib.Analysis.Matrix.Normed
-import P2M.Util
-import P2M.Sol.S_Matrix_OrthogonalGroup_exists_polynomial_eq_of_continuous_of_rightFinite
+module
+public import Mathlib.Analysis.Matrix.Normed
+public import P2M.Util
+public import P2M.Sol.S_Matrix_OrthogonalGroup_exists_polynomial_eq_of_continuous_of_rightFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Matrix.OrthogonalGroup.exists_polynomial_eq_of_continuous_of_rightFinite
     (Φ : ↥(Matrix.orthogonalGroup (Fin 2) ℝ) → ℂ) (hc : Continuous Φ)

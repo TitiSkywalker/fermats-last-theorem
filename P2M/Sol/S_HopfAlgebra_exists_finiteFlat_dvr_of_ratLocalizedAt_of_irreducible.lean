@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_IsDiscreteValuationRing_algebraMap_rat_range_eq_ratLocalizedAt_of_irreducible
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_of_ratLocalizedAt_of_algebraMap_range_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_IsDiscreteValuationRing_algebraMap_rat_range_eq_ratLocalizedAt_of_irreducible
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_of_ratLocalizedAt_of_algebraMap_range_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_dvr_of_ratLocalizedAt_of_irreducible
 
 set_option maxHeartbeats 3200000

@@ -1,28 +1,15 @@
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Mathlib.Topology.Instances.RealVectorSpace
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Mathlib.MeasureTheory.Group.Integral
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
 set_option autoImplicit false
 
@@ -696,7 +683,7 @@ private theorem l5F_eq {φ α : AdelicGL2 (𝓞 K) K → ℂ} {fa : GL (Fin 2) (
     (hw : w.IsReal) (g : AdelicGL2 (𝓞 K) K) {e : Ent} (he : e ∈ tcDetSet) (y : AdelicGL2 (𝓞 K) K) :
     l5F φ ff Φ hw g y e = φ (g * y) * α (archRealLiftAt hw e * y) := by
   rw [l5_factor_lift_mul hw hfa hα he y]
-  simp only [l5F, l5cD, l5LD, l5M, ContinuousLinearMap.comp_apply, smul_eq_mul]
+  simp only [l5F, l5cD, l5LD, l5M, ContinuousLinearMap.comp_apply]
   ring
 
 private theorem l5_tcFamily {φ : AdelicGL2 (𝓞 K) K → ℂ} (hφ : Continuous φ)

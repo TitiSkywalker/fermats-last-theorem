@@ -1,9 +1,15 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.FieldTheory.IntermediateField.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import P2M.Util
-import P2M.Sol.S_NumberField_FinitePlace_exists_abs_log_le_mul_neg_log_of_coe_eq
+module
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.FieldTheory.IntermediateField.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+public import P2M.Util
+public import P2M.Sol.S_NumberField_FinitePlace_exists_abs_log_le_mul_neg_log_of_coe_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

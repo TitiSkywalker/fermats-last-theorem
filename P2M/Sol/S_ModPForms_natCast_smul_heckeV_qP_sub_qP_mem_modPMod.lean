@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import Definitions.Def_SwdAlgebra
-import Definitions.Def_ModularCurve_EisensteinTwoCoeff
-import Theorems.Thm_ModularCurve_exists_modularForm_qCoeff_eq_eisensteinTwoCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+public import Definitions.Def_SwdAlgebra
+public import Definitions.Def_ModularCurve_EisensteinTwoCoeff
+public import Theorems.Thm_ModularCurve_exists_modularForm_qCoeff_eq_eisensteinTwoCoeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_natCast_smul_heckeV_qP_sub_qP_mem_modPMod
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -67,7 +72,7 @@ theorem smul_heckeV_qP_sub_qP_eq (ℓ : ℕ) (hℓ : ℓ.Prime) (F : Type) [Fiel
     (ℓ : F) • PowerSeries.heckeV ℓ (SwdAlgebra.qP F) - SwdAlgebra.qP F =
       PowerSeries.mk fun n => ((eisensteinTwoCoeff ℓ n : ℤ) : F) := by
   ext n
-  simp only [map_sub, map_smul, PowerSeries.coeff_heckeV, PowerSeries.coeff_mk, smul_eq_mul, coeff_qP]
+  simp only [map_sub, map_smul, PowerSeries.coeff_heckeV, PowerSeries.coeff_mk, coeff_qP]
   rcases eq_or_ne n 0 with rfl | hn
   · simp only [dvd_zero, if_true, Nat.zero_div, eisensteinTwoCoeff_zero]
     push_cast

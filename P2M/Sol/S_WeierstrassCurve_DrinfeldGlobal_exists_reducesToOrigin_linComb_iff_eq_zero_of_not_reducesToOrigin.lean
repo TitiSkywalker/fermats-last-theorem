@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ringHom_originChartRing_ext
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ringHom_originChartRing_ext
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_exists_reducesToOrigin_linComb_iff_eq_zero_of_not_reducesToOrigin
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ theorem apply_sc_eq (P : Section W) (χ : OriginChartRing W →+* T)
       Spec.map (𝟙 _) := by rw [Spec.map_id]; exact h
   have h3 := Spec.map_injective h2
   have h4 := congrArg (fun g : CommRingCat.of T ⟶ CommRingCat.of T ↦ g.hom t) h3
-  simpa using h4
+  exact h4
 
 def tk (T : Type) [CommRing T] [IsLocalRing T] : Spec (CommRingCat.of (ResidueField T)) ⟶ Spec (CommRingCat.of T) :=
   Spec.map (CommRingCat.ofHom (algebraMap T (ResidueField T)))

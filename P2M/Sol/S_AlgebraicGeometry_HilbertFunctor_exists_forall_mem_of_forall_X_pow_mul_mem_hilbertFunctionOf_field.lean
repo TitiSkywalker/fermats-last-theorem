@@ -1,14 +1,16 @@
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Definitions.Def_Nat_MacaulayPow
-import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_Point_I_eq_span_of_forall_finrank_piece_succ_le
-import Theorems.Thm_MvPolynomial_exists_forall_finrank_piece_succ_le_eval_and_exists_eq_eval
-import Theorems.Thm_MvPolynomial_finrank_piece_succ_le_macaulayPow
-import Theorems.Thm_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow
-import Theorems.Thm_Nat_exists_forall_eq_macaulayPow_of_forall_le_macaulayPow
-import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_point_I_eq_map
-import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_linearEquiv_baseChange_piece_map
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Definitions.Def_Nat_MacaulayPow
+public import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_Point_I_eq_span_of_forall_finrank_piece_succ_le
+public import Theorems.Thm_MvPolynomial_exists_forall_finrank_piece_succ_le_eval_and_exists_eq_eval
+public import Theorems.Thm_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow
+public import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_point_I_eq_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_HilbertFunctor_exists_forall_mem_of_forall_X_pow_mul_mem_hilbertFunctionOf_field
 
 set_option autoImplicit false
@@ -53,7 +55,7 @@ theorem mul_mem_of_forall_X_pow_mul_mem {K : Type} [CommRing K] (J : Ideal (MvPo
 
   have hdeg : s.degree = (n + 1) * N := by
     have := hG (mem_support_iff.mp hs)
-    simp [Finsupp.weight_apply, Finsupp.degree] at this
+    simp [Finsupp.weight_apply] at this
     exact this
   obtain ⟨i, hi⟩ : ∃ i : Fin (n + 1), N ≤ s i := by
     by_contra hcon
@@ -61,7 +63,7 @@ theorem mul_mem_of_forall_X_pow_mul_mem {K : Type} [CommRing K] (J : Ideal (MvPo
     have : s.degree < (n + 1) * N := by
       rw [Finsupp.degree_eq_sum]
       calc ∑ i, s i < ∑ _i : Fin (n + 1), N := Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty (fun i _ => hcon i)
-        _ = (n + 1) * N := by simp [mul_comm]
+        _ = (n + 1) * N := by simp
     omega
 
   have hs' : s = (s - Finsupp.single i N) + Finsupp.single i N := by
@@ -192,7 +194,7 @@ theorem solution
     refine ⟨Ni, ?_⟩
     rw [hp']
     have : (X i ^ Ni * MvPolynomial.map (algebraMap K K') F : MvPolynomial (Fin (n + 1)) K') =
-        MvPolynomial.map (algebraMap K K') (X i ^ Ni * F) := by simp [map_mul, map_pow, map_X]
+        MvPolynomial.map (algebraMap K K') (X i ^ Ni * F) := by simp [map_mul, map_X]
     rw [this]; exact Ideal.mem_map_of_mem _ hNi
 
   obtain ⟨-, hbc⟩ := AlgebraicGeometry.HilbertFunctor.exists_linearEquiv_baseChange_piece_map n K K' p.I p.homogeneous
@@ -200,20 +202,20 @@ theorem solution
   let G : ↥(homogeneousSubmodule (Fin (n + 1)) K d) := ⟨F, (mem_homogeneousSubmodule d F).mpr hF⟩
   have hzero' : e ((1 : K') ⊗ₜ[K] (Submodule.Quotient.mk G : piece p.I d)) = 0 := by
     rw [he F hF, Submodule.Quotient.mk_eq_zero]
-    simp only [Submodule.mem_comap, Submodule.coe_subtype, Submodule.restrictScalars_mem]
+    simp only [Submodule.mem_comap, Submodule.coe_subtype]
     rw [← hp']; exact hF'
   have hzero : ((1 : K') ⊗ₜ[K] (Submodule.Quotient.mk G : piece p.I d)) = 0 :=
     (LinearEquiv.map_eq_zero_iff e).mp hzero'
 
   obtain ⟨r, hr⟩ := LinearMap.exists_leftInverse_of_injective (Algebra.linearMap K K')
-    (LinearMap.ker_eq_bot.mpr (by exact (algebraMap K K').injective))
+    (LinearMap.ker_eq_bot.mpr ((algebraMap K K').injective))
   have hx : (Submodule.Quotient.mk G : piece p.I d) = 0 := by
     have := congrArg (fun z => TensorProduct.lid K (piece p.I d) (r.rTensor (piece p.I d) z)) hzero
-    simp only [map_zero, LinearMap.rTensor_tmul] at this
+    simp only [LinearMap.rTensor_tmul] at this
     have hr1 : r (1 : K') = 1 := by
       have := LinearMap.congr_fun hr (1 : K)
-      simpa using this
+      exact this
     rw [hr1, TensorProduct.lid_tmul, one_smul] at this
     exact this
   rw [Submodule.Quotient.mk_eq_zero] at hx
-  simpa [Submodule.mem_comap] using hx
+  simpa using hx

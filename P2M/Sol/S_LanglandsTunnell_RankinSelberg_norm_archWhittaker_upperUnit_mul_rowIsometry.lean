@@ -1,37 +1,31 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_AutomorphicForm_UnipotentQuotient
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_norm_archWhittaker_upperUnit_mul_rowIsometry
 
 set_option autoImplicit false
@@ -53,7 +47,7 @@ theorem eps_coe : ((eps : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![(1 
 theorem eps_mem : (eps : GL (Fin 2) ℝ) ∈ rowIsometrySubgroup ℝ := by
   refine ⟨?_, fun x y => ?_⟩
   · rw [eps_coe, Matrix.det_fin_two_of]; simp
-  · simp [eps_coe]
+  · simp
 
 theorem det_eps : ((eps : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = -1 := by
   rw [eps_coe, Matrix.det_fin_two_of]; ring
@@ -85,15 +79,14 @@ theorem upperUnit_eq_scalar_mul_diagOne (t₁ t₂ : ℝ) (h₁ : t₁ ≠ 0) (h
   rw [Units.val_mul]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.scalar, diagOne, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal,
-      Matrix.scalar_apply] <;> field_simp
+    simp [Matrix.GeneralLinearGroup.scalar, diagOne, Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply] <;> field_simp
 
 theorem upperUnit_eq_mul_eps (t₁ t₂ : ℝ) (h₁ : t₁ ≠ 0) (h₂ : t₂ ≠ 0) :
     upperUnit t₁ 0 t₂ h₁ h₂ = upperUnit t₁ 0 (-t₂) h₁ (neg_ne_zero.2 h₂) * eps := by
   refine Units.ext ?_
   change (!![t₁, 0; 0, t₂] : Matrix (Fin 2) (Fin 2) ℝ) = (!![t₁, 0; 0, -t₂] : Matrix (Fin 2) (Fin 2) ℝ) * !![(1 : ℝ), 0; 0, -1]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem norm_centre_factor (c : ℂ) (n : ℕ) (t : ℝ) (ht : t ≠ 0) :
     ‖((((|t| : ℝ) : ℝ) : ℂ) ^ (c + 1)) * ((((t : ℝ) : ℂ) / (((|t| : ℝ) : ℝ) : ℂ)) ^ (n : ℤ))‖ = |t| ^ (c.re + 1) := by

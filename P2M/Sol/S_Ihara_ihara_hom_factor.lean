@@ -1,18 +1,20 @@
-import Theorems.Thm_Ihara_amalgamToGamma0Away_injective
-import Theorems.Thm_Ihara_amalgamToGamma0Away_surjective
-import Definitions.Def_Gamma0UnitsChar
-import Definitions.Def_Gamma0Away
-import Definitions.Def_Gamma0AwayUnitsChar
-import Definitions.Def_IharaIota
-import Definitions.Def_IharaAmalgam
-import Definitions.Def_IharaAmalgamMap
-import Theorems.Thm_Ihara_gamma0Away_hom_factor
-import P2M.Util
+module
+public import Theorems.Thm_Ihara_amalgamToGamma0Away_injective
+public import Theorems.Thm_Ihara_amalgamToGamma0Away_surjective
+public import Definitions.Def_Gamma0UnitsChar
+public import Definitions.Def_Gamma0AwayUnitsChar
+public import Theorems.Thm_Ihara_gamma0Away_hom_factor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_ihara_hom_factor
 attribute [-instance] Ihara.instNormalSpecialLinearGroupFinOfNatNatZAwayPrincipalCongruenceAway
 attribute [-simp] Ihara.mennickeA_coe Ihara.mennickeU_coe Ihara.gamma0FinUnitsChar_coe Ihara.gamma0FinMap_apply
 
 set_option Elab.async false
+set_option Elab.async true
 
 section Inl_Thm_IharaAmalgamEquiv
 
@@ -168,8 +170,7 @@ theorem ihara_hom_factor_of_factorization (hq : q.Prime) (hqN : N.Coprime q)
     have h1 := (kernelPairLift_vertex_one N q φ ψ hker (Additive.toMul a)).symm.trans
       (hval1 (Additive.toMul a))
     have := congrArg Multiplicative.toAdd h1
-    have hψ : -(ψ a) = Multiplicative.toAdd (χ' (gamma0UnitsHom N (Additive.toMul a))) := by
-      simpa using this
+    have hψ : -(ψ a) = Multiplicative.toAdd (χ' (gamma0UnitsHom N (Additive.toMul a))) := this
     have := congrArg Neg.neg hψ
     rw [neg_neg] at this
     first | exact this | simpa using this | simpa +zetaDelta using this

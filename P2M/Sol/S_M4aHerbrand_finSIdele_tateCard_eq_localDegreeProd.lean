@@ -1,11 +1,15 @@
-import Mathlib.NumberTheory.RamificationInertia.Ramification
-import Mathlib.FieldTheory.Galois.Basic
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Theorems.Thm_M4aHerbrand_finSIdeleFibreBox_tateCard_eq_localDegreeProd
-import P2M.Util
+module
+public import Mathlib.NumberTheory.RamificationInertia.Ramification
+public import Mathlib.FieldTheory.Galois.Basic
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Theorems.Thm_M4aHerbrand_finSIdeleFibreBox_tateCard_eq_localDegreeProd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_finSIdele_tateCard_eq_localDegreeProd
 attribute [-simp] NumberField.FiniteSIdele.fibre_inr NumberField.FiniteSIdele.fibre_inl GroupCohomology.RepPi.proj_hom_apply GroupCohomology.RepPi.map_hom_apply GroupCohomology.RepPi.piRepresentation_apply GroupCohomology.RepPi.lift_hom_apply Rep.coe_invariantsMap_apply Rep.tateH0Map_mk Rep.coe_tateHneg1Map_apply Representation.coe_normToInvariants_apply Representation.normBar_mk
 

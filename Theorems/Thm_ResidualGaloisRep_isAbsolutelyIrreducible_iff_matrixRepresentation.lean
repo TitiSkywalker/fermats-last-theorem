@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_Representation_AbsolutelyIrreducible
-import Definitions.Def_Deformations_MatrixRepresentation
-import P2M.Util
-import P2M.Sol.S_ResidualGaloisRep_isAbsolutelyIrreducible_iff_matrixRepresentation
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_Representation_AbsolutelyIrreducible
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import P2M.Util
+public import P2M.Sol.S_ResidualGaloisRep_isAbsolutelyIrreducible_iff_matrixRepresentation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq
 
 set_option autoImplicit false

@@ -1,19 +1,16 @@
-import Mathlib
-import Definitions.Def_CuspForm_TWLevelHeckeRing
-import Definitions.Def_GaloisRep_Adic
-import Theorems.Thm_CuspForm_TWLevel_HeckeRing_exists_basis_inertia_apply_eq_diamond_smul_of_algHom
-import Theorems.Thm_CuspForm_TWLevel_HeckeRing_isReduced
-import Theorems.Thm_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
-import Theorems.Thm_CohCarrier_HeckeData_finite_ML_and_free_ML
-import Theorems.Thm_CohCarrier_H1_moduleFinite
-import Theorems.Thm_GaloisRepAdic_trace_baseChangeAlong
-import Theorems.Thm_GaloisRepAdic_residual_baseChangeAlong_isEquiv
-import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
-import Theorems.Thm_ResidualGaloisRep_isEquiv_of_isAbsolutelyIrreducible_of_charpoly_eq
-import Theorems.Thm_ResidualGaloisRep_charpoly_baseChangeAlong
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime_algebraicClosure_rat
-import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_TWLevelHeckeRing
+public import Definitions.Def_GaloisRep_Adic
+public import Theorems.Thm_CuspForm_TWLevel_HeckeRing_exists_basis_inertia_apply_eq_diamond_smul_of_algHom
+public import Theorems.Thm_CuspForm_TWLevel_HeckeRing_isReduced
+public import Theorems.Thm_ResidualGaloisRep_isEquiv_of_isAbsolutelyIrreducible_of_charpoly_eq
+public import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_TWLevel_HeckeRing_exists_basis_inertia_apply_eq_diamond_smul
 attribute [-instance] IharaLemma.IdempotentSplitting.isScalarTower_base_cornerModule IharaLemma.IdempotentSplitting.isScalarTower_base_cornerRing IharaLemma.IdempotentSplitting.algebraBaseCornerRing IharaLemma.IdempotentSplitting.smulCornerModule IharaLemma.IdempotentSplitting.moduleCornerModule IharaLemma.IdempotentSplitting.isLocalRing_cornerRing IharaLemma.IdempotentSplitting.coeOutCornerRing IharaLemma.IdempotentSplitting.isMaximal_𝔪 IharaLemma.IdempotentSplitting.isScalarTower_cornerModule IharaLemma.IdempotentSplitting.isLocalization_cornerRing CohCarrier.GammaHLower_finiteIndex CuspForm.GammaH_finiteIndex ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 HeckeEis.instFiniteIndexHeckeUpper AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z
@@ -94,7 +91,7 @@ theorem eq_of_quad_eq {s q s' q' : R}
     (h : (X ^ 2 - C s * X + C q : R[X]) = X ^ 2 - C s' * X + C q') : s = s' ∧ q = q' := by
   have h0 := congrArg (fun f : R[X] => f.coeff 0) h
   have h1 := congrArg (fun f : R[X] => f.coeff 1) h
-  simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul_X, coeff_C, if_true] at h0 h1
+  simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul_X, coeff_C] at h0 h1
   norm_num at h0 h1
   exact ⟨h1, h0⟩
 
@@ -105,13 +102,13 @@ theorem mul_eq_zero_of_sum_prod (M : Matrix (Fin 2) (Fin 2) R) (A B : R)
   rw [Matrix.det_fin_two] at hp
   ext i j
   fin_cases i <;> fin_cases j
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+  · simp [Matrix.mul_apply, Matrix.one_apply]
     linear_combination (-(M 0 0)) * hs + hp
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+  · simp [Matrix.mul_apply, Fin.sum_univ_two]
     linear_combination (-(M 0 1)) * hs
   · simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
     linear_combination (-(M 1 0)) * hs
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+  · simp [Matrix.mul_apply, Matrix.one_apply]
     linear_combination (-(M 1 1)) * hs + hp
 
 end Quad
@@ -203,13 +200,13 @@ theorem exists_cols_det_ne_zero {k : Type} [Field k] (M : Matrix (Fin 2) (Fin 2)
     funext r
     have := hE' r
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.smul_apply,
-      Matrix.one_apply, smul_eq_mul] at this
-    simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.smul_apply, smul_eq_mul]
+      Matrix.one_apply] at this
+    simp only [dotProduct, Fin.sum_univ_two, Pi.smul_apply, smul_eq_mul]
     fin_cases r <;> simp at this ⊢ <;> linear_combination this
   have hli : LinearIndependent k Pm.col := by
     refine Module.End.eigenvectors_linearIndependent' (M.mulVecLin) ![b, a]
       (fun x y hxy => ?_) Pm.col (fun m => ?_)
-    · fin_cases x <;> fin_cases y <;> simp_all [eq_comm]
+    · fin_cases x <;> fin_cases y <;> simp_all
     · refine ⟨Module.End.mem_eigenspace_iff.mpr ?_, ?_⟩
       · fin_cases m
         · have := hcol b (M - a • 1) l hCH2
@@ -220,11 +217,11 @@ theorem exists_cols_det_ne_zero {k : Type} [Field k] (M : Matrix (Fin 2) (Fin 2)
         · intro h
           apply hl
           have := congr_fun h r₂
-          simpa [hPm, Matrix.col_apply'] using this
+          simpa [hPm] using this
         · intro h
           apply hj
           have := congr_fun h r₁
-          simpa [hPm, Matrix.col_apply'] using this
+          simpa [hPm] using this
   have hU : IsUnit Pm := Matrix.linearIndependent_cols_iff_isUnit.mp hli
   rw [Matrix.isUnit_iff_isUnit_det] at hU
   exact hU.ne_zero
@@ -274,8 +271,7 @@ theorem point_lines [Module.Free O W] [Module.Finite O W]
   have hy0 : y = 0 := by
     have h := congrArg (fun f : Module.End O W => b.repr (f (b 0)) 1) hcomm
     simp only [Module.End.mul_apply, hR0, map_smul, hGb0, map_add, hR1, hc₁] at h
-    simp only [Finsupp.smul_apply, Finsupp.add_apply, b.repr_self, Finsupp.single_apply,
-      smul_eq_mul] at h
+    simp only [Finsupp.smul_apply, Finsupp.add_apply, b.repr_self, Finsupp.single_apply] at h
     norm_num at h
 
     have : (c s₀ - 1) * y = 0 := by linear_combination h
@@ -309,7 +305,7 @@ theorem point_lines [Module.Free O W] [Module.Finite O W]
       have h := congrArg (fun v => b.repr v 0) hwA
       rw [hrep] at h
       simp only [map_add, map_smul, hGb0, hG1, hxB, haA, Finsupp.smul_apply, Finsupp.add_apply,
-        b.repr_self, Finsupp.single_apply, smul_eq_mul] at h
+        b.repr_self, Finsupp.single_apply] at h
       norm_num at h
       have : (A' - B') * b.repr wA 0 = 0 := by linear_combination -h
       rcases mul_eq_zero.mp this with h1 | h1
@@ -322,7 +318,7 @@ theorem point_lines [Module.Free O W] [Module.Finite O W]
       have h := congrArg (fun v => b.repr v 1) hwB
       rw [hrep] at h
       simp only [map_add, map_smul, hGb0, hG1, hxB, haA, Finsupp.smul_apply, Finsupp.add_apply,
-        b.repr_self, Finsupp.single_apply, smul_eq_mul] at h
+        b.repr_self, smul_eq_mul] at h
       norm_num at h
       have : (A' - B') * b.repr wB 1 = 0 := by linear_combination h
       rcases mul_eq_zero.mp this with h2 | h2
@@ -341,7 +337,7 @@ theorem eq_zero_of_forall_tmul_eq_zero {T : Type} [CommRing T] {V : Type} [AddCo
   apply hinj
   intro i
   have h := congrArg (fun w => (Algebra.TensorProduct.basis (B i) e).repr w r) (hz i)
-  simp only [Algebra.TensorProduct.basis_repr_tmul, one_smul, map_zero, Finsupp.zero_apply,
+  simp only [Algebra.TensorProduct.basis_repr_tmul, one_smul, Finsupp.zero_apply,
     Finsupp.mapRange_apply] at h
   exact h
 
@@ -644,7 +640,7 @@ theorem main
       X_sub_C_mul_X_sub_C, ← map_add, ← map_mul, add_sub_cancel,
       show α i * (θq - α i) = (qv i : ResidueField 𝒪) by linear_combination -hα.1]
     simp only [Polynomial.map_add, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow,
-      map_X, map_C, map_natCast, Polynomial.map_natCast]
+      map_X, map_C, Polynomial.map_natCast]
   have hchM : (M.map (residue TT)).charpoly = (X - C (ι (α i))) * (X - C (ι (θq - α i))) := by
     rw [Matrix.charpoly_map, hMdef, LinearMap.charpoly_toMatrix, hchF]
   haveI : IsAdicComplete (maximalIdeal TT) TT := hcpl
@@ -669,13 +665,13 @@ theorem main
   have hFvA : F vA = Ar • vA := by
     have h := congrArg (fun G : Module.End TT ρ'.V => G (e j)) hCH1
     simp only [Module.End.mul_apply, LinearMap.zero_apply, LinearMap.sub_apply,
-      LinearMap.smul_apply, Module.End.one_apply, sub_eq_zero] at h
+      Module.End.one_apply, sub_eq_zero] at h
     rw [hvA, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply]
     exact h
   have hFvB : F vB = Br • vB := by
     have h := congrArg (fun G : Module.End TT ρ'.V => G (e l)) hCH2
     simp only [Module.End.mul_apply, LinearMap.zero_apply, LinearMap.sub_apply,
-      LinearMap.smul_apply, Module.End.one_apply, sub_eq_zero] at h
+      Module.End.one_apply, sub_eq_zero] at h
     rw [hvB, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply]
     exact h
 
@@ -690,7 +686,7 @@ theorem main
         Matrix.sub_apply, Matrix.smul_apply, LinearMap.toMatrix_apply, Matrix.one_apply,
         Finsupp.sub_apply, Finsupp.smul_apply, e.repr_self, Finsupp.single_apply]
       simp only [smul_eq_mul, eq_comm]
-    · simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero,
+    · simp only [Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero,
         one_ne_zero, if_false, hvA, hMdef]
       rw [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, map_sub, map_smul,
         Matrix.sub_apply, Matrix.smul_apply, LinearMap.toMatrix_apply, Matrix.one_apply,
@@ -751,7 +747,7 @@ theorem main
         rw [map_mul, map_mul, map_inv, mul_inv_cancel_comm]
       · rw [← map_mul, ← map_mul]
         congr 1
-        simp [mul_assoc]
+        simp
     · show ((ρ'.ρ φ).baseChange (A k)) ((1 : A k) ⊗ₜ[TT] vA) =
         (algebraMap TT (A k) Ar) • ((1 : A k) ⊗ₜ[TT] vA)
       rw [LinearMap.baseChange_tmul, hFvA, TensorProduct.tmul_smul, algebraMap_smul]

@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_TateLocal_exists_forall_finsum_inertiaDeg_mul_conductorExponent_add_addCharLevel_eq
+module
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_TateLocal_exists_forall_finsum_inertiaDeg_mul_conductorExponent_add_addCharLevel_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open IsDedekindDomain NumberField LanglandsTunnell.TateLocal
 

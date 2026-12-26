@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_deriv_deriv_deriv_reverse_of_contDiffOn
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ theorem level2 {q : ℝ × ℝ × ℝ} (hq : q ∈ U) (b c : ℝ × ℝ × ℝ) 
   have h1 : HasDerivAt (fun t : ℝ => fderiv ℝ f (q + t • b)) (fderiv ℝ (fderiv ℝ f) q b) 0 :=
     hfd.hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) hcurve (by simp)
   have h2 := h1.clm_apply (hasDerivAt_const (0 : ℝ) c)
-  simp only [zero_smul, add_zero, map_zero, ContinuousLinearMap.zero_apply] at h2
+  simp only [add_zero, map_zero, ContinuousLinearMap.zero_apply] at h2
   exact h2.deriv
 
 include hU h0 hf in
@@ -65,7 +71,7 @@ theorem level3 (a b c : ℝ × ℝ × ℝ) :
   have h1 : HasDerivAt (fun s : ℝ => fderiv ℝ (fderiv ℝ f) (s • a)) (fderiv ℝ (fderiv ℝ (fderiv ℝ f)) (0, 0, 0) a) 0 :=
     hasDerivAt_comp_line (fderiv ℝ (fderiv ℝ f)) (fderiv ℝ (fderiv ℝ (fderiv ℝ f)) ((0 : ℝ), (0 : ℝ), (0 : ℝ))) a ((0 : ℝ), (0 : ℝ), (0 : ℝ)) (by simp) hffd.hasFDerivAt
   have h2 := (h1.clm_apply (hasDerivAt_const (0 : ℝ) b)).clm_apply (hasDerivAt_const (0 : ℝ) c)
-  simp only [map_zero, ContinuousLinearMap.zero_apply, add_zero] at h2
+  simp only [map_zero, add_zero] at h2
   exact h2.deriv
 
 include hU h0 hf in
@@ -88,7 +94,7 @@ theorem swap23 (a b c : ℝ × ℝ × ℝ) :
     have h1 : HasDerivAt (fun s : ℝ => fderiv ℝ (fderiv ℝ f) (s • a)) (fderiv ℝ (fderiv ℝ (fderiv ℝ f)) (0, 0, 0) a) 0 :=
       hasDerivAt_comp_line (fderiv ℝ (fderiv ℝ f)) (fderiv ℝ (fderiv ℝ (fderiv ℝ f)) ((0 : ℝ), (0 : ℝ), (0 : ℝ))) a ((0 : ℝ), (0 : ℝ), (0 : ℝ)) (by simp) hffd.hasFDerivAt
     have h2 := (h1.clm_apply (hasDerivAt_const (0 : ℝ) b)).clm_apply (hasDerivAt_const (0 : ℝ) c)
-    simp only [map_zero, ContinuousLinearMap.zero_apply, add_zero] at h2
+    simp only [map_zero, add_zero] at h2
     exact h2.deriv
   rw [← key b c, ← key c b]
   exact Filter.EventuallyEq.deriv_eq hsym

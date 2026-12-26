@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_NumberField_ramificationIdx_under_fixedField_inertia_eq_one
-import Theorems.Thm_ValuationSubring_valuation_eq_valuation_pow_of_mem_pow_of_not_mem_pow_succ
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_NumberField_ramificationIdx_under_fixedField_inertia_eq_one
+public import Theorems.Thm_ValuationSubring_valuation_eq_valuation_pow_of_mem_pow_of_not_mem_pow_succ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_valuation_mul_zpow_eq_one_of_forall_inertia_apply_eq
 
 set_option autoImplicit false
@@ -118,7 +123,7 @@ theorem main
   have hqv : P.valuation ((q : ℕ) : AlgebraicClosure ℚ) < 1 := (ValuationSubring.mem_nonunits_iff P).mp hP
   have hQ0 : Q ≠ ⊥ := Ring.ne_bot_of_isMaximal_of_not_isField hQm (NumberField.RingOfIntegers.not_isField ↥M)
   have hqQ : ((q : ℕ) : 𝓞 ↥M) ∈ Q := by
-    rw [hQlt]; simpa using hqv
+    rw [hQlt]; exact hqv
   have hq0M : ((q : ℕ) : 𝓞 ↥M) ≠ 0 := by exact_mod_cast (Fact.out : q.Prime).ne_zero
   have hmapF0 : (Q.under (𝓞 F)).map (algebraMap (𝓞 F) (𝓞 ↥M)) ≠ ⊥ := by
     intro h
@@ -200,7 +205,7 @@ theorem main
     have hbE0 : algebraMap (𝓞 ↥E) ↥E b ≠ 0 := fun h => hb0 ((IsFractionRing.injective (𝓞 ↥E) ↥E) (by rw [h, map_zero]))
     have ha0 : a ≠ 0 := by
       rintro rfl; apply hz
-      have : z * algebraMap (𝓞 ↥E) ↥E b = 0 := by simpa using hab
+      have : z * algebraMap (𝓞 ↥E) ↥E b = 0 := hab
       exact (mul_eq_zero.mp this).resolve_right hbE0
     obtain ⟨na, hna, hna'⟩ := exists_mem_pow_not_mem_pow_succ ((hQm.isPrime).under (𝓞 ↥E)) hQE0 ha0
     obtain ⟨nb, hnb, hnb'⟩ := exists_mem_pow_not_mem_pow_succ ((hQm.isPrime).under (𝓞 ↥E)) hQE0 hb0
@@ -212,13 +217,13 @@ theorem main
       intro h
       apply hbE0
       have : (b : ↥E) = 0 := by exact_mod_cast h
-      simpa using this
+      exact this
     have hz' : algebraMap ↥M (AlgebraicClosure ℚ) (z : ↥M) =
         algebraMap ↥M (AlgebraicClosure ℚ) ((a : ↥E) : ↥M) / algebraMap ↥M (AlgebraicClosure ℚ) ((b : ↥E) : ↥M) := by
       rw [eq_div_iff hbM0, ← map_mul]
       congr 1
       have := congrArg (fun w : ↥E => (w : ↥M)) hab
-      simpa using this
+      exact this
     rw [hz', map_div₀, hva, hvb, zpow_sub₀ hW0, zpow_natCast, zpow_natCast]
 
   have hunit : ∀ x : ↥(P.comap (algebraMap F (AlgebraicClosure ℚ))), IsUnit x → P.valuation (algebraMap F (AlgebraicClosure ℚ) (x : F)) = 1 := by
@@ -245,7 +250,7 @@ theorem main
     exact ⟨⟨⟨ϖ, hϖP⟩, ⟨ϖ⁻¹, hinvP⟩, Subtype.ext (mul_inv_cancel₀ hϖ0), Subtype.ext (inv_mul_cancel₀ hϖ0)⟩, rfl⟩
   obtain ⟨πF, hπF, hπF2⟩ := exists_mem_not_mem_sq ((hQm.isPrime).under (𝓞 F)) h𝔭0
   have hvπF : P.valuation (algebraMap F (AlgebraicClosure ℚ) πF) = W := by
-    simpa using hreadF πF 1 (by simpa using hπF) (by simpa using hπF2)
+    simpa using hreadF πF 1 (by simpa using hπF) (hπF2)
   have hπF0 : (πF : F) ≠ 0 := by
     intro h
     have : P.valuation (algebraMap F (AlgebraicClosure ℚ) πF) = 0 := by rw [h, map_zero, map_zero]

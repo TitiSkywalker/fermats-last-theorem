@@ -1,8 +1,11 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Integral.Pi
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_exists_integral_baseChange_eq_mul_integral_mul_prod_integral_semiLocalHaar_of_isHaarMeasure
@@ -176,7 +179,7 @@ theorem coe_semiLocalSubring (v : HeightOneSpectrum (𝓞 K)) :
     (semiLocalSubring (K := K) (L := L) v : Set (SL K L v)) = semiLocalIntegers K L v := by
   ext x
   simp only [semiLocalSubring, RingHom.coe_range, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-    semiLocalIntegers, Set.mem_range]
+    semiLocalIntegers]
 
 theorem mul_mem_semiLocalIntegralSet (v : HeightOneSpectrum (𝓞 K)) {g h : Gsl K L v}
     (hg : g ∈ semiLocalIntegralSet K L v) (hh : h ∈ semiLocalIntegralSet K L v) :
@@ -458,7 +461,7 @@ theorem matrix_eq_of_arch_fin_eq {M N : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 
   ext i j
   have hw₁ := congrFun (congrFun h₁ i) j
   have hw₂ := congrFun (congrFun h₂ i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
+  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleFin_apply] at hw₁ hw₂
   exact Prod.ext hw₁ hw₂
 
 def pairMat (a : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing L)) (b : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 L) L)) :
@@ -618,7 +621,7 @@ theorem kerSet_subset_preimage :
       (kerBox ×ˢ (MulOpposite.op '' kerBox)) := by
   intro k hk
   obtain ⟨h1, -, h3⟩ := hk
-  simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image]
+  simp only [Set.mem_preimage, Set.mem_prod, Set.mem_image]
   refine ⟨val_mem_kerBox h1 h3, ⟨(k⁻¹).val, ?_, rfl⟩⟩
   refine val_mem_kerBox (K := K) (by rw [map_inv, h1, inv_one]) fun v => ?_
   rw [cpt_inv]
@@ -726,7 +729,7 @@ theorem locMeasure_univ : locMeasure S μ Set.univ = μ (unitsAway L S : Set (Ga
 theorem locMeasure_ne_zero : locMeasure (K := K) S μ ≠ 0 := by
   intro h
   have h1 := congrArg (fun m : Measure (LocProd K L S) => m Set.univ) h
-  simp only [locMeasure_univ, Measure.coe_zero, Pi.zero_apply] at h1
+  simp only [locMeasure_univ, Pi.zero_apply] at h1
   exact (isOpen_unitsAway S).measure_ne_zero μ ⟨1, one_mem _⟩ h1
 
 variable (ν : Measure (Garch L)) [IsHaarMeasure ν]
@@ -871,7 +874,7 @@ theorem integral_testFn_eq :
       Measure.real, semiLocalHaar_semiLocalIntegralSet]
     simp
   rw [Finset.prod_eq_one h1]
-  simp [Complex.real_smul, Measure.real]
+  simp [Complex.real_smul]
 
 theorem real_archCompact_ne_zero : ν.real (archCompact L : Set (Garch L)) ≠ 0 := by
   rw [Measure.real, ENNReal.toReal_ne_zero]

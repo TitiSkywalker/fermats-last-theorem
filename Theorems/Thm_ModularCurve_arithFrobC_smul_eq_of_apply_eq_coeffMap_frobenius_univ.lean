@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import P2M.Util
-import P2M.Sol.S_ModularCurve_arithFrobC_smul_eq_of_apply_eq_coeffMap_frobenius_univ
+module
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_arithFrobC_smul_eq_of_apply_eq_coeffMap_frobenius_univ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.arithFrobC_smul_eq_of_apply_eq_coeffMap_frobenius_univ
     (q N : ℕ) [NeZero N] (K : Type*) [Field K] [Fact q.Prime] [CharP K q] [PerfectField K]

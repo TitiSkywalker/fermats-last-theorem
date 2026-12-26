@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_RingHom_denseRange_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_RingHom_denseRange_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingHom_exists_mem_forall_mem_range_of_isOpen
 
 theorem solution {n : ℕ} {F : Type*} [Field F] [IsAlgClosed F] [CharZero F]

@@ -1,7 +1,13 @@
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_M4aHerbrand_AdeleBaseChange
-import Definitions.Def_M4aHerbrand_GenuineTensorEquiv
-import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
+module
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_M4aHerbrand_AdeleBaseChange
+public import Definitions.Def_M4aHerbrand_GenuineTensorEquiv
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

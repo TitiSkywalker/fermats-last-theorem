@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_toDescentData_essSurj_of_openCover
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_toDescentData_essSurj_of_openCover
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_forall_pullback_iso_of_cocycle
 
 set_option autoImplicit false
@@ -307,7 +312,7 @@ theorem solution
     exact this.symm
   let ψ : ∀ i, (Scheme.Modules.pullback (ι i)).obj Mg ≅ M i := fun i => ⟨e.hom.hom i, e.inv.hom i, hhi i, hih i⟩
   refine ⟨Mg, ψ, fun i j => Iso.ext ?_⟩
-  simp only [Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom]
+  simp only [Iso.trans_hom, Iso.symm_hom, Iso.app_inv, Functor.mapIso_hom]
   have hcomm := e.hom.comm (Limits.pullback.fst (ι i) (ι j) ≫ ι i) (Limits.pullback.fst (ι i) (ι j))
     (Limits.pullback.snd (ι i) (ι j)) rfl Limits.pullback.condition.symm
 

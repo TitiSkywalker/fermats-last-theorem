@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_isIrreducible_of_span_range_eq_top
 
 open Module LinearMap
@@ -22,10 +28,10 @@ theorem solution
       simp
     | add x y _ _ hx hy =>
       intro v hv
-      simpa using W.toSubmodule.add_mem (hx hv) (hy hv)
+      exact W.toSubmodule.add_mem (hx hv) (hy hv)
     | smul a x _ hx =>
       intro v hv
-      simpa using W.toSubmodule.smul_mem a (hx hv)
+      exact W.toSubmodule.smul_mem a (hx hv)
   haveI : Nontrivial (Subrepresentation ρ) :=
     ⟨⊥, ⊤, fun h => bot_ne_top (α := Submodule k V) (congrArg Subrepresentation.toSubmodule h)⟩
   refine IsSimpleOrder.of_forall_eq_top fun W hW => ?_

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_exists_forall_mem_iff_adjoin_sup_of_linearDisjoint
 
 set_option autoImplicit false
@@ -145,7 +151,7 @@ theorem solution
       hnu_sum n _ fun i => hnu_mul _ _ (hκ₁V _) (ha i).1
     have hsumA : ∑ j, algebraMap L F (ℓ j) * (A j : F) = 1 := by
       rw [← hsum']
-      simp only [A, IntermediateField.coe_sum, IntermediateField.coe_mul, hκ₁coe]
+      simp only [A, IntermediateField.coe_sum, IntermediateField.coe_mul]
       simp_rw [hcexp, map_sum, map_mul]
       simp_rw [Finset.mul_sum, Finset.sum_mul]
       rw [Finset.sum_comm]

@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import P2M.Util
-import P2M.Sol.S_ModPForms_exists_isEigensystemH1_binaryFormRepSL_of_isModPEigen
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import P2M.Util
+public import P2M.Sol.S_ModPForms_exists_isEigensystemH1_binaryFormRepSL_of_isModPEigen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] HeckeEis.coe_linePow ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularForm.coe_heckeTLin_apply CuspForm.coe_heckeULin_apply CuspForm.coe_heckeTLin_apply ModularForm.coe_heckeULin_apply
 
 set_option autoImplicit false

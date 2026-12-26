@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_Deformations_MatrixRepresentation
-import Theorems.Thm_GaloisRep_sub_mul_log_le_tsum_rpow_neg_of_frobenius_mem_of_surjective
-import Theorems.Thm_Matrix_GeneralLinearGroup_exists_natCard_le_of_isSemisimpleRepresentation_of_card_image_charpoly_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Theorems.Thm_GaloisRep_sub_mul_log_le_tsum_rpow_neg_of_frobenius_mem_of_surjective
+public import Theorems.Thm_Matrix_GeneralLinearGroup_exists_natCard_le_of_isSemisimpleRepresentation_of_card_image_charpoly_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DeligneSerre_exists_natCard_range_le_of_charpoly_frobenius_mem_of_upperDensity_le
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec ModularCurve.upperElem_zero ModularCurve.lowerElem_coe ModularCurve.lowerElem_zero ModularCurve.upperElem_coe
@@ -28,7 +33,7 @@ theorem finite_range_of_factorsThroughFiniteLevel {M : Type} [Group M] (ρ : Γ�
     have hfix : ∀ x ∈ L, (τ⁻¹ * σ) x = x := by
       intro x hx
       have hx' := congrArg (fun φ : L →ₐ[ℚ] AlgebraicClosure ℚ => φ ⟨x, hx⟩) h
-      simp only [F, AlgHom.coe_comp, Function.comp_apply, AlgEquiv.coe_algHom] at hx'
+      simp only [F, Function.comp_apply, AlgEquiv.coe_algHom] at hx'
       change σ x = τ x at hx'
       rw [AlgEquiv.mul_apply, hx']
       exact τ.symm_apply_apply x
@@ -83,7 +88,7 @@ theorem tendsto_log_one_div_sub_one :
   have h2 : Tendsto (fun x : ℝ => x⁻¹) (𝓝[>] (0 : ℝ)) atTop := tendsto_inv_nhdsGT_zero
   have h3 := Real.tendsto_log_atTop.comp (h2.comp h1)
   refine h3.congr fun s => ?_
-  simp [one_div]
+  simp
 
 theorem summable_rpow_neg {s : ℝ} (hs : 1 < s) : Summable fun n : ℕ => (n : ℝ) ^ (-s) :=
   Real.summable_nat_rpow.mpr (by linarith)
@@ -222,14 +227,14 @@ theorem solution
 
   have hC : ∀ g h : Q, g ∈ C → h * g * h⁻¹ ∈ C := by
     intro g h hg
-    simp only [C, Cq, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq, good] at hg ⊢
+    simp only [C, Cq, Finset.coe_filter, Finset.mem_univ, true_and, good] at hg ⊢
     intro hmem
     apply hg
     have : (((h * g * h⁻¹ : Q) : GL (Fin 2) (ZMod ℓ)) : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) =
         (h : GL (Fin 2) (ZMod ℓ)).val * (g : GL (Fin 2) (ZMod ℓ)).val *
           ((h : GL (Fin 2) (ZMod ℓ)).val)⁻¹ := by
       rw [← Matrix.coe_units_inv]
-      simp [Units.val_mul]
+      simp
     rw [this, Matrix.charpoly_units_conj] at hmem
     exact hmem
 
@@ -248,7 +253,7 @@ theorem solution
       refine ⟨hp, ?_⟩
       by_contra hpX
       have hgood : good (π σ) := (hdata p hp hpS A hA).2 σ hσ hpX
-      simp only [C, Cq, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at hσC
+      simp only [C, Cq, Finset.coe_filter, Finset.mem_univ, true_and] at hσC
       exact hσC hgood
 
   have hlow : ∀ δ : ℝ, 0 < δ → ∃ s₀ : ℝ, 1 < s₀ ∧ ∀ s : ℝ, 1 < s → s < s₀ →

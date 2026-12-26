@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_BinaryFormRep
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_coeffH1par_map_heckeT_comm
 
 set_option autoImplicit false
@@ -23,8 +29,8 @@ theorem map_binarySubst (M : Matrix (Fin 2) (Fin 2) ℤ) (p : MvPolynomial (Fin 
   have h : (MvPolynomial.map φ).comp (binarySubst R M : MvPolynomial (Fin 2) R →ₐ[R] MvPolynomial (Fin 2) R).toRingHom
       = (binarySubst R' M : MvPolynomial (Fin 2) R' →ₐ[R'] MvPolynomial (Fin 2) R').toRingHom.comp (MvPolynomial.map φ) := by
     refine MvPolynomial.ringHom_ext (fun r => ?_) (fun j => ?_)
-    · simp [binarySubst_C]
-    · simp [binarySubst_X, Fin.sum_univ_two, map_add, map_mul]
+    · simp
+    · simp [binarySubst_X, Fin.sum_univ_two, map_add]
   exact RingHom.congr_fun h p
 
 theorem map_binaryFormAlphaAdj (n ℓ : ℕ) (v : ↥(BinaryForm R n)) :

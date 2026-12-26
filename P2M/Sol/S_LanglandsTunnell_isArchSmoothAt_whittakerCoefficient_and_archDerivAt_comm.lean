@@ -1,17 +1,14 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_RepTheory_SmoothVectors
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_isArchSmoothAt_whittakerCoefficient_and_archDerivAt_comm
 
@@ -118,7 +115,7 @@ private theorem archRealGLAt_mul_archRealLiftAt (m : GL (Fin 2) ℝ) {e : Fin 2 
   rw [archRealLiftAt_of_det_ne_zero hw h, archRealLiftAt_of_det_ne_zero hw h', ← map_mul]
   congr 1
   ext i j
-  simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 private theorem unipotentGL2_mul_chart (x : AdeleRing (𝓞 ℚ) ℚ) (g : AdelicGL2 (𝓞 ℚ) ℚ)
     {e : Fin 2 → Fin 2 → ℝ} (he : (Matrix.of e).det ≠ 0) :
@@ -686,7 +683,7 @@ private theorem isKfSmooth_archDerivAt {φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ} (
 private theorem tc_continuous_unipotentGL2_val_real :
     Continuous fun t : ℝ => ((unipotentGL2 t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) := by
   refine continuous_matrix fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe] <;> fun_prop
+  fin_cases i <;> fin_cases j <;> simp <;> fun_prop
 
 private theorem tc_continuous_flowMatrix (g : AdelicGL2 (𝓞 ℚ) ℚ) :
     Continuous fun t : ℝ =>

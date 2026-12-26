@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Theorems.Thm_ModularCurve_coeffMap_qExpand
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algHom_tensorProduct_modularFunctionFieldC_injective
 
 set_option autoImplicit false
@@ -195,5 +200,4 @@ theorem solution
           f (x ⊗ₜ[κ₀] g) = x • ModularCurve.coeffMap (algebraMap κ₀ κ) (g : LaurentSeries κ₀)) ∧
       Function.Injective f ∧
       (∀ z, f z ∈ modularFunctionFieldC κ N) ∧
-      (∀ y ∈ modularFunctionFieldC κ N, ∃ a b, f b ≠ 0 ∧ y * f b = f a) := by
-  exact ⟨bc κ₀ κ N, bc_tmul κ₀ κ N, bc_injective κ₀ κ N, bc_mem κ₀ κ N, exists_mul_eq κ₀ κ N⟩
+      (∀ y ∈ modularFunctionFieldC κ N, ∃ a b, f b ≠ 0 ∧ y * f b = f a) := ⟨bc κ₀ κ N, bc_tmul κ₀ κ N, bc_injective κ₀ κ N, bc_mem κ₀ κ N, exists_mul_eq κ₀ κ N⟩

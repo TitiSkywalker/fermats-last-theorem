@@ -1,8 +1,11 @@
-import Definitions.Def_EllipticCurve_FifteenA1
-import Theorems.Thm_ModularCurve_FifteenA1_deltaPairHom
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_FifteenA1
+public import Theorems.Thm_ModularCurve_FifteenA1_deltaPairHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FifteenA1_selmerBound
 
 set_option autoImplicit false
@@ -333,7 +336,7 @@ theorem deltaPair_not_isSqClass_one_three (P : shortW.Point) :
         exact not_isSqClass_of_pos_of_neg (by norm_num) (by norm_num) hP₂
     · rw [deltaPair_some_of_ne h hY] at hP₁ hP₂
       obtain ⟨z₁, z₂, _, e₁, e₂, _⟩ := exists_witnesses h hY hP₁ hP₂
-      exact hspace_one_three_insoluble ⟨z₁, z₂, by rw [one_mul] at e₁; nlinarith [e₁, e₂]⟩
+      exact hspace_one_three_insoluble ⟨z₁, z₂, by rw [one_mul] at e₁; linarith [e₁, e₂]⟩
 
 theorem deltaPair_not_isSqClass_two_two (P : shortW.Point) :
     ¬ (IsSqClass 2 (deltaPair P).1 ∧ IsSqClass 2 (deltaPair P).2) := by
@@ -352,8 +355,8 @@ theorem deltaPair_not_isSqClass_two_two (P : shortW.Point) :
         exact not_isSqClass_of_pos_of_neg (by norm_num) (by norm_num) hP₁
     · rw [deltaPair_some_of_ne h hY] at hP₁ hP₂
       obtain ⟨z₁, z₂, z₃, e₁, e₂, e₃⟩ := exists_witnesses h hY hP₁ hP₂
-      exact hspace_two_two_insoluble ⟨z₁, z₂, z₃, by nlinarith [e₁, e₂],
-        by rw [show (2 : ℚ) * 2 = 4 by norm_num] at e₃; nlinarith [e₁, e₃]⟩
+      exact hspace_two_two_insoluble ⟨z₁, z₂, z₃, by linarith [e₁, e₂],
+        by rw [show (2 : ℚ) * 2 = 4 by norm_num] at e₃; linarith [e₁, e₃]⟩
 
 theorem deltaPair_not_isSqClass_two_six (P : shortW.Point) :
     ¬ (IsSqClass 2 (deltaPair P).1 ∧ IsSqClass 6 (deltaPair P).2) := by
@@ -373,7 +376,7 @@ theorem deltaPair_not_isSqClass_two_six (P : shortW.Point) :
     · rw [deltaPair_some_of_ne h hY] at hP₁ hP₂
       obtain ⟨z₁, z₂, z₃, e₁, e₂, e₃⟩ := exists_witnesses h hY hP₁ hP₂
       exact hspace_two_six_insoluble ⟨z₂, z₃,
-        by rw [show (2 : ℚ) * 6 = 12 by norm_num] at e₃; nlinarith [e₂, e₃]⟩
+        by rw [show (2 : ℚ) * 6 = 12 by norm_num] at e₃; linarith [e₂, e₃]⟩
 
 def selmerCandidates : Finset (ℤ × ℤ) :=
   {(1, 1), (-1, -1), (5, 1), (-5, -1),
@@ -545,8 +548,8 @@ theorem canonRep_pos_iff {p : ℕ} (hp : p.Prime) (a : ℚ) :
   have hpow : (0 : ℤ) < 2 ^ vparity 2 a * (p : ℤ) ^ vparity p a := by positivity
   unfold canonRep sgn
   split
-  · exact ⟨by nlinarith, ⟨fun _ => ‹0 < a›, fun _ => by nlinarith⟩⟩
-  · exact ⟨by nlinarith, ⟨fun h' => by nlinarith, fun h' => absurd h' ‹¬ 0 < a›⟩⟩
+  · exact ⟨by linarith, ⟨fun _ => ‹0 < a›, fun _ => by linarith⟩⟩
+  · exact ⟨by linarith, ⟨fun h' => by linarith, fun h' => absurd h' ‹¬ 0 < a›⟩⟩
 
 theorem padicValRat_canonRep {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (a : ℚ)
     (q : ℕ) (hqq : q.Prime) :
@@ -764,7 +767,7 @@ theorem sign_constraint {X Y : ℚ} (h : shortW.Nonsingular X Y) (hY : Y ≠ 0) 
       have ha : (0 : ℚ) < -(X - 12) := by linarith
       have hb : (0 : ℚ) < -(X + 4) := by linarith
       have hc : (0 : ℚ) < -(X + 13) := by linarith
-      nlinarith [mul_pos (mul_pos ha hb) hc]
+      linarith [mul_pos (mul_pos ha hb) hc]
     · exact hpos
   nlinarith [mul_pos hY2 h13pos]
 
@@ -775,11 +778,11 @@ theorem sign_constraint' {X Y : ℚ} (h : shortW.Nonsingular X Y) (hY : Y ≠ 0)
   constructor
   · intro h1
     rcases lt_or_gt_of_ne h4 with h2 | h2
-    · nlinarith [mul_pos h1 (show (0 : ℚ) < -(X + 4) by linarith)]
+    · linarith [mul_pos h1 (show (0 : ℚ) < -(X + 4) by linarith)]
     · exact h2
   · intro h1
     rcases lt_or_gt_of_ne h12 with h2 | h2
-    · nlinarith [mul_pos (show (0 : ℚ) < -(X - 12) by linarith) h1]
+    · linarith [mul_pos (show (0 : ℚ) < -(X - 12) by linarith) h1]
     · exact h2
 
 theorem parity_constraint {X Y : ℚ} (h : shortW.Nonsingular X Y) (hY : Y ≠ 0) :

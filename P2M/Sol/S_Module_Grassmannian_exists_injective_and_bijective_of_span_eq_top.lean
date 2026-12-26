@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top
 
 set_option autoImplicit false
@@ -47,7 +53,7 @@ theorem cover (hg : Submodule.span R (Set.range g) = ⊤) (N : Module.Grassmanni
   let e : κ ≃ Fin k := Fintype.equivFinOfCardEq hcard
   let b' : Module.Basis (Fin k) K ((K ⊗[R] M) ⧸ N.toSubmodule) := b.reindex e
   have hb' : ∀ i, b' i = w (a (e.symm i)) := fun i => by
-    simp [b', b, Module.Basis.reindex_apply, Module.Basis.mk_apply]
+    simp [b', b, Module.Basis.reindex_apply]
   refine ⟨fun i => a (e.symm i), ha.comp e.symm.injective, ?_⟩
   have hfun : (fun v : Fin k → K => ∑ i, v i • N.toSubmodule.mkQ ((1 : K) ⊗ₜ[R] g (a (e.symm i)))) =
       b'.equivFun.symm := by

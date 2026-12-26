@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -44,7 +50,7 @@ theorem awayMap_ratio_mul (i i' j : Fin (N + 1)) :
     val_awayMap_ratio A N i i' j (X_mem_one A N i') rfl _ (X j) (by rw [ratio, Away.val_mk]),
     Localization.mk_mul, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   refine ⟨1, ?_⟩
-  simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul]
+  simp only [one_mul, Submonoid.coe_mul]
   ring
 
 end AlgebraicGeometry.ProjSpace
@@ -461,7 +467,7 @@ theorem twistXMul_mem (π : X ⟶ Spec (.of A)) (j : Fin (N + 1)) (d : ℤ) (f :
     · have hc := hf3 hge
       have hnat : (d + 1).toNat = d.toNat + 1 := by omega
       intro i i'
-      simp only [twistXMul_apply, show d + 1 - 1 = d by ring, map_mul, hnat, pow_succ]
+      simp only [twistXMul_apply, show d + 1 - 1 = d by ring, map_mul, hnat]
       rw [hc i i', frameUnit_cocycle_top φ i i' j]
       ring
 

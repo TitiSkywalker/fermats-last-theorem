@@ -1,12 +1,14 @@
-import Definitions.Def_HeckeModule_IharaDataAt
-import Theorems.Thm_IharaTower_RungAssembly_iharaClauseAt_rungDatumOfLegs
-import Theorems.Thm_IharaLemma_map_codRestrict_eq_of_residual
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Dimension.Localization
-import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
-import P2M.Util
+module
+public import Definitions.Def_HeckeModule_IharaDataAt
+public import Theorems.Thm_IharaTower_RungAssembly_iharaClauseAt_rungDatumOfLegs
+public import Theorems.Thm_IharaLemma_map_codRestrict_eq_of_residual
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaTower_iharaClauseAt_and_isIharaDataAt_cornerRung
 
 set_option autoImplicit false
@@ -32,7 +34,7 @@ private theorem smul_eq_zero_free {X : Type} [AddCommGroup X] [Module 𝒪 X] [M
   let b := Module.Free.chooseBasis 𝒪 X
   refine b.ext_elem fun k => ?_
   have hk := congrArg (fun y => b.repr y k) h
-  simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, map_zero, Finsupp.zero_apply] at hk
+  simp only [map_smul, smul_eq_mul, map_zero, Finsupp.zero_apply] at hk
   rcases mul_eq_zero.mp hk with h0 | h0
   · exact absurd h0 ha
   · rw [h0, map_zero, Finsupp.zero_apply]
@@ -55,7 +57,7 @@ private theorem right_sep [Module.Free 𝒪 M] (P : LevelPairing (𝒪 := 𝒪) 
   have hk := h m
   rw [hm] at hk
   rw [map_zero, Finsupp.zero_apply]
-  simpa [Module.Basis.coord_apply] using hk
+  simpa using hk
 
 private theorem right_sep' [Module.Free 𝒪 M'] (P' : LevelPairing (𝒪 := 𝒪) T' M')
     {y : M'} (h : ∀ m, P'.B m y = 0) : y = 0 := by
@@ -66,7 +68,7 @@ private theorem right_sep' [Module.Free 𝒪 M'] (P' : LevelPairing (𝒪 := �
   have hk := h m
   rw [hm] at hk
   rw [map_zero, Finsupp.zero_apply]
-  simpa [Module.Basis.coord_apply] using hk
+  simpa using hk
 
 private theorem B_smul_top_torsion (P : LevelPairing (𝒪 := 𝒪) T M) (𝔭 : Ideal T) {x : M}
     (hx : x ∈ 𝔭 • (⊤ : Submodule T M)) {m : M} (hm : m ∈ Submodule.torsionBySet T M ↑𝔭) :
@@ -288,8 +290,7 @@ private theorem exists_B_eq (P' : LevelPairing (𝒪 := 𝒪) T' M') (W : Submod
   obtain ⟨s, hs⟩ := Module.projective_lifting_property W.mkQ LinearMap.id W.mkQ_surjective
   have hπ : ∀ m : M', ((LinearMap.id : M' →ₗ[𝒪] M') - s.comp W.mkQ) m ∈ W := fun m => by
     have hsm : Submodule.Quotient.mk (p := W) (s (Submodule.Quotient.mk m)) =
-        Submodule.Quotient.mk m := by
-      simpa using LinearMap.congr_fun hs (Submodule.Quotient.mk m)
+        Submodule.Quotient.mk m := LinearMap.congr_fun hs (Submodule.Quotient.mk m)
     simp only [LinearMap.sub_apply, LinearMap.id_apply, LinearMap.comp_apply, Submodule.mkQ_apply]
     rw [← Submodule.Quotient.mk_eq_zero, Submodule.Quotient.mk_sub, hsm, sub_self]
   obtain ⟨m', hm'⟩ :=

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FormallyUnramified_ext_of_isHausdorff
 
 theorem solution (R A B : Type*) [CommRing R] [CommRing A] [Algebra R A]
@@ -27,7 +33,7 @@ theorem solution (R A B : Type*) [CommRing R] [CommRing A] [Algebra R A]
         rw [← map_sub]
         exact Ideal.mem_map_of_mem _ hx
       have := AlgHom.congr_fun hn a
-      simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk] at this
+      simp only [AlgHom.comp_apply] at this
       exact (Ideal.Quotient.eq).mp this
   refine sub_eq_zero.mp (IsHausdorff.haus' (I := I) (M := B) (f a - g a) fun n => ?_)
   rw [SModEq.sub_mem, sub_zero, Ideal.smul_eq_mul, Ideal.mul_top]

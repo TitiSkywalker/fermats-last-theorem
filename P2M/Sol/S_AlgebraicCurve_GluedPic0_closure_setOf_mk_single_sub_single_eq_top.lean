@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Theorems.Thm_AlgebraicCurve_Place_exists_forall_ord_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Theorems.Thm_AlgebraicCurve_Place_exists_forall_ord_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_GluedPic0_closure_setOf_mk_single_sub_single_eq_top
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ theorem deg_eq_one [Algebra K F] (v : Place K F) (hv : Function.Surjective (alge
 theorem degree_eq_sum (hdeg : ∀ v : Place K F, v.deg = 1) (D : Divisor K F) :
     Divisor.degree D = ∑ P ∈ D.support, D P := by
   have : Divisor.degree D = D.sum (fun v n => n * (v.deg : ℤ)) := by
-    simp [Divisor.degree, Finsupp.liftAddHom_apply]
+    simp [Divisor.degree]
   rw [this, Finsupp.sum]
   exact Finset.sum_congr rfl fun v _ => by rw [hdeg v, Nat.cast_one, mul_one]
 
@@ -82,7 +87,7 @@ theorem mk_fst_mem_closure (hdeg : ∀ v : Place K F, v.deg = 1) {D : Divisor K 
       (Finsupp.single P (1 : ℤ) - Finsupp.single Q₀ 1, 0, 0) := fun P hP => by
     simp only [y, dif_pos hP]
   have hygen : ∀ P ∈ D.support, GluedPic0.mk S (y P) ∈ gen S T₀ T₁ := fun P hP =>
-    ⟨0, P, Q₀, y P, by simpa using hDT P hP, by simpa using hDT Q₀ hQ₀,
+    ⟨0, P, Q₀, y P, hDT P hP, hDT Q₀ hQ₀,
       by rw [hy P hP, if_pos rfl], by rw [hy P hP, if_neg (by decide)], by rw [hy P hP], rfl⟩
 
   have hsum : (⟨(D, 0, 0), fst_mem_admissible S hD hDS⟩ : ↥(GluingData.admissible S)) =
@@ -124,7 +129,7 @@ theorem mk_snd_mem_closure (hdeg : ∀ v : Place K F, v.deg = 1) {D : Divisor K 
       (0, Finsupp.single P (1 : ℤ) - Finsupp.single Q₀ 1, 0) := fun P hP => by
     simp only [y, dif_pos hP]
   have hygen : ∀ P ∈ D.support, GluedPic0.mk S (y P) ∈ gen S T₀ T₁ := fun P hP =>
-    ⟨1, P, Q₀, y P, by simpa using hDT P hP, by simpa using hDT Q₀ hQ₀,
+    ⟨1, P, Q₀, y P, hDT P hP, hDT Q₀ hQ₀,
       by rw [hy P hP, if_neg (by decide)], by rw [hy P hP, if_pos rfl], by rw [hy P hP], rfl⟩
   have hsum : (⟨(0, D, 0), snd_mem_admissible S hD hDS⟩ : ↥(GluingData.admissible S)) =
       ∑ P ∈ D.support, D P • y P := by
@@ -178,7 +183,7 @@ theorem mk_nodeUnit_mem_closure [HasPrincipalDivisors K F] (hdeg : ∀ v : Place
   have hz0 : GluedPic0.mk S ⟨_, hzadm⟩ = 0 := by
     rw [GluedPic0.mk_eq_zero_iff]
     refine ⟨1, g, 1, fun s => (Additive.toMul (w s))⁻¹, one_ne_zero, hg0, fun v => by simp, fun v => hDg v,
-      fun s => ⟨by simpa using (s : Place K F × Place K F).1.hasValue_one, ?_⟩, ?_⟩
+      fun s => ⟨(s : Place K F × Place K F).1.hasValue_one, ?_⟩, ?_⟩
     · dsimp only
       rw [← hc s]
       exact hg _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ s.2))
@@ -223,7 +228,7 @@ theorem mk_fst_mem_closure_of_admissible [HasPrincipalDivisors K F] (hdeg : ∀ 
   have hz0 : GluedPic0.mk S ⟨_, hzadm⟩ = 0 := by
     rw [GluedPic0.mk_eq_zero_iff]
     refine ⟨f, 1, a, 1, hf0, one_ne_zero, fun v => hDf v, fun v => by simp,
-      fun s => ⟨ha s, by simpa using (s : Place K F × Place K F).2.hasValue_one⟩, ?_⟩
+      fun s => ⟨ha s, (s : Place K F × Place K F).2.hasValue_one⟩, ?_⟩
     funext s
     simp
 
@@ -266,7 +271,7 @@ theorem mk_snd_mem_closure_of_admissible [HasPrincipalDivisors K F] (hdeg : ∀ 
   have hz0 : GluedPic0.mk S ⟨_, hzadm⟩ = 0 := by
     rw [GluedPic0.mk_eq_zero_iff]
     exact ⟨1, f, 1, b, one_ne_zero, hf0, fun v => by simp, fun v => hDf v,
-      fun s => ⟨by simpa using (s : Place K F × Place K F).1.hasValue_one, hb s⟩, rfl⟩
+      fun s => ⟨(s : Place K F × Place K F).1.hasValue_one, hb s⟩, rfl⟩
   have hsub : D - Df ∈ Divisor.degZero (K := K) (F := F) := sub_mem hD (Divisor.mem_degZero.2 hDf0)
   have hsubS : ∀ s ∈ S, (D - Df) s.2 = 0 := fun s hs => by
     rw [Finsupp.sub_apply, hDS s hs, hDfS s hs, sub_zero]

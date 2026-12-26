@@ -1,14 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_AlgebraicCurve_ChordalProximity
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Theorems.Thm_ModularCurve_exists_greenKernel_regularizedAt_of_prime_of_five_le
-import Theorems.Thm_NumberField_exists_isNonarchimedean_absoluteValue_extends
-import Theorems.Thm_ModularCurve_exists_ord_add_embDivisor_eq_zero
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Definitions.Def_AlgebraicCurve_ChordalProximity
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_ModularCurve_exists_greenKernel_regularizedAt_of_prime_of_five_le
+public import Theorems.Thm_NumberField_exists_isNonarchimedean_absoluteValue_extends
+public import Theorems.Thm_ModularCurve_exists_ord_add_embDivisor_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_jensen_bad_at_of_prime_of_five_le
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.GaussReduction.isLocalHom_constToGauss AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.Gamma0Pair.isElliptic WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.MultCovering.instAlgebraFbar ModularCurve.MultCovering.instFieldFbar ValuationSubring.instIsAlgClosedResidueField instFieldLaurentSeriesAlgClosureRat instAlgebraModularFunctionFieldBar ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instAlgebraResidueFieldSubtypeMemValuationSubringGaussBaseResOne ModularCurve.PlaceSpecialization.LevelOneProlongationPair.algGaussBase instAlgebraModularFunctionFieldFullC
@@ -229,7 +231,7 @@ private theorem pair_zsmul (k : ℤ) (D : Divisor (AlgebraicClosure ℚ) F) (G :
   unfold pair
   rw [Finsupp.sum_smul_index' (fun w => by simp), Finsupp.sum, Finsupp.sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun w _ => ?_
-  simp only [smul_eq_mul, zsmul_eq_mul]
+  simp only [smul_eq_mul]
   push_cast; ring
 
 private theorem pair_neg (D : Divisor (AlgebraicClosure ℚ) F) (G : Place (AlgebraicClosure ℚ) F → ℝ) :
@@ -322,7 +324,7 @@ private theorem mass_eq {k : ℕ} {u : modularFunctionFieldBar N} (hu0 : u ≠ 0
     ext w; rw [hB w, Finsupp.add_apply, hDu w]
   rw [← degree_eq_sum_bar, hBeq, map_add, map_zsmul, hDudeg, zero_add, embDivisor, map_zsmul, Divisor.degree_single,
     deg_eq_one_modularFunctionFieldBar N]
-  simp only [smul_eq_mul, zsmul_eq_mul]
+  simp only [zsmul_eq_mul]
   push_cast; ring
 
 end Bar
@@ -557,7 +559,7 @@ private theorem generalLine {r : ℕ} (s : Fin r → modularFunctionFieldBar N) 
       rwa [Finsupp.notMem_support_iff]
     have hreg0 : regVal s P t k (B P).toNat u = secVal s P k u := by
       rw [he, Int.toNat_zero, regVal, secVal]
-      simp only [dif_pos hr, pow_zero, mul_one]
+      simp only [pow_zero, mul_one]
     rw [herase, hreg0, he]
     push_cast
     simp only [mul_zero, zero_mul, sub_zero, add_zero] at hpt ⊢
@@ -780,7 +782,7 @@ private theorem iSup_wedge_smul_left {r : ℕ} (a : K) (x y : Fin r → K) :
   congr 1
   funext p
   congr 1
-  simp only [Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.smul_apply]
   ring
 
 private theorem prox_smul_left {r : ℕ} (x y : Fin r → K) (a : K) (ha : a ≠ 0)
@@ -959,7 +961,7 @@ private theorem generalLine_nu (N : ℕ) [NeZero N] {r : ℕ} (s : Fin r → mod
   by_cases he : B P = 0
   · rw [he] at hmain ⊢
     push_cast at hmain ⊢
-    simp only [mul_zero, zero_mul, sub_zero, zero_add, add_zero] at hmain ⊢
+    simp only [zero_mul, sub_zero, zero_add, add_zero] at hmain ⊢
     exact hmain
   · have hBnn : 0 ≤ B P := effective_of_mem hu0 hu B hB P
     have hepos : 0 < B P := lt_of_le_of_ne hBnn (Ne.symm he)

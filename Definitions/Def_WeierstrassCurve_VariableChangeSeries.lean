@@ -1,5 +1,11 @@
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
+module
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

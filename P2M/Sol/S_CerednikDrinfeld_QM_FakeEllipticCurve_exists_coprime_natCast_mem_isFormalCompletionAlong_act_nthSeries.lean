@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
-import Definitions.Def_MvFormalGroup_NegV2
-import Theorems.Thm_CerednikDrinfeld_QM_exists_injective_range_isTangentVector_of_isFormalCoordinates
-import Theorems.Thm_CerednikDrinfeld_QM_existsUnique_hom_isFormalCompletionAlong_of_isFormalCoordinates
-import Theorems.Thm_CerednikDrinfeld_QM_IsFormalCompletionAlong_of_forall_mapPt_eq_mul_of_isFormalCoordinates
-import Theorems.Thm_CerednikDrinfeld_QM_IsFormalCompletionAlong_id_and_comp
-import Theorems.Thm_CerednikDrinfeld_QM_IsOrderCoord_exists_eq_pow_smul_and_exists_nsmul_mem_and_exists_coprime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
+public import Theorems.Thm_CerednikDrinfeld_QM_exists_injective_range_isTangentVector_of_isFormalCoordinates
+public import Theorems.Thm_CerednikDrinfeld_QM_existsUnique_hom_isFormalCompletionAlong_of_isFormalCoordinates
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFormalCompletionAlong_of_forall_mapPt_eq_mul_of_isFormalCoordinates
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFormalCompletionAlong_id_and_comp
+public import Theorems.Thm_CerednikDrinfeld_QM_IsOrderCoord_exists_eq_pow_smul_and_exists_nsmul_mem_and_exists_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_coprime_natCast_mem_isFormalCompletionAlong_act_nthSeries
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec
@@ -32,7 +36,7 @@ theorem prod_pow_eq_zero_of_mul_eq_zero (a : σ → C) (ha : ∀ x y, a x * a y 
   obtain ⟨x, hx⟩ : ∃ x, u x ≠ 0 := by
     by_contra h
     push Not at h
-    exact hu0 (Finsupp.ext fun s => by simpa using h s)
+    exact hu0 (Finsupp.ext fun s => h s)
   have hxs : x ∈ u.support := Finsupp.mem_support_iff.mpr hx
   rw [Finsupp.prod, ← Finset.mul_prod_erase _ _ hxs]
   by_cases h2 : 2 ≤ u x
@@ -290,7 +294,7 @@ theorem exists_eq_smul_one_of_idem_of_trace {k : Type} [Field k] (e : Matrix (Fi
   refine ⟨e.det, hec, ?_, ?_⟩
   · have h2 := congrFun (congrFun he 0) 0
     rw [hec] at h2
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, Matrix.one_apply] using h2
+    simpa [Fin.sum_univ_two, Matrix.smul_apply, Matrix.one_apply] using h2
   · have h3 := congrArg Matrix.trace hec
     rw [htr, Matrix.trace_smul, Matrix.trace_one, smul_eq_mul, Fintype.card_fin] at h3
     push_cast at h3
@@ -606,7 +610,7 @@ theorem solution'
     have h1 := congrFun (congrFun hMbn i) j
     rw [hMb, Matrix.map_apply] at h1
     rw [h1, Matrix.smul_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.one_apply]
-    split_ifs <;> simp [nsmul_eq_mul]
+    split_ifs <;> simp
 
   set Nm : Matrix (Fin 2) (Fin 2) B := M - n • (1 : Matrix (Fin 2) (Fin 2) B) with hNm
   have hnil : ∀ i j, IsNilpotent (Nm i j) := fun i j => nilpotent_iff_mem_prime.2 fun P hP => hgeo P hP i j

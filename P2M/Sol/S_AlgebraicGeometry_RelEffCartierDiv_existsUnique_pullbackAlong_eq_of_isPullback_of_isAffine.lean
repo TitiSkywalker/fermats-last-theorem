@@ -1,19 +1,16 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Finite
-import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
-import Mathlib.AlgebraicGeometry.Morphisms.FlatDescent
-import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.AlgebraicGeometry.Morphisms.Integral
-import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
-import Mathlib.Algebra.Category.Ring.Constructions
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import Mathlib.RingTheory.IsTensorProduct
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import Mathlib.RingTheory.RingHom.FaithfullyFlat
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Theorems.Thm_Ideal_map_comap_eq_self_of_map_includeLeft_eq_map_includeRight
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_injective_of_flat_of_surjective
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatDescent
+public import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
+public import Theorems.Thm_Ideal_map_comap_eq_self_of_map_includeLeft_eq_map_includeRight
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_injective_of_flat_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelEffCartierDiv_existsUnique_pullbackAlong_eq_of_isPullback_of_isAffine
 
 set_option autoImplicit false
@@ -41,7 +38,7 @@ theorem ker_algebraMap_eq_map_ker
   have h1 : algebraMap B P = e.toRingEquiv.toRingHom.comp
       (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := B) (B := C)).toRingHom := by
     ext b
-    simp [e]
+    simp
   rw [h1, RingHom.ker_comp_of_injective _ e.toRingEquiv.injective]
 
   let g : R →ₐ[R] C := Algebra.ofId R C
@@ -49,7 +46,7 @@ theorem ker_algebraMap_eq_map_ker
       (Algebra.TensorProduct.map (AlgHom.id R B) g).toRingHom.comp
         (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := B) (B := R)).toRingHom := by
     ext b
-    simp [g]
+    simp
   have h3 : RingHom.ker (Algebra.TensorProduct.map (AlgHom.id R B) g).toRingHom =
       (RingHom.ker (algebraMap R C)).map
         (Algebra.TensorProduct.includeRight (R := R) (A := B) (B := R)).toRingHom := by
@@ -225,8 +222,7 @@ theorem solution
       (CommRingCat.ofHom ((Algebra.TensorProduct.includeRight :
         Γ(pullback f gX, ⊤) →ₐ[Γ(pullback f gY, ⊤)]
           Γ(pullback f gX, ⊤) ⊗[Γ(pullback f gY, ⊤)] Γ(pullback f gX, ⊤)) :
-        Γ(pullback f gX, ⊤) →+* Γ(pullback f gX, ⊤) ⊗[Γ(pullback f gY, ⊤)] Γ(pullback f gX, ⊤))) := by
-    exact CommRingCat.isPushout_tensorProduct Γ(pullback f gY, ⊤) Γ(pullback f gX, ⊤) Γ(pullback f gX, ⊤)
+        Γ(pullback f gX, ⊤) →+* Γ(pullback f gX, ⊤) ⊗[Γ(pullback f gY, ⊤)] Γ(pullback f gX, ⊤))) := CommRingCat.isPushout_tensorProduct Γ(pullback f gY, ⊤) Γ(pullback f gX, ⊤) Γ(pullback f gX, ⊤)
   let e := h1.isoIsPushout _ _ h2
   have heL : e.hom.hom.comp (mapOnProdOver f s hs).appTop.hom = Algebra.TensorProduct.includeLeftRingHom := by
     rw [← CommRingCat.hom_comp, IsPushout.inl_isoIsPushout_hom, CommRingCat.hom_ofHom]

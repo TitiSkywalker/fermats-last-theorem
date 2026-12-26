@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_WeierstrassCurve_VeluOrderTwo
-import Theorems.Thm_ModularCurve_tateUniv_equation
-import Theorems.Thm_ModularCurve_toricPoint_level_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_WeierstrassCurve_VeluOrderTwo
+public import Theorems.Thm_ModularCurve_tateUniv_equation
+public import Theorems.Thm_ModularCurve_toricPoint_level_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_variableChange_veluQuotient2_toricPoint_neg_one_tateLaurent_map_qExpand_eq_map_qExpand_mul_two
 attribute [-simp] TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero
 
@@ -121,10 +126,10 @@ theorem tateTheta_tateUnivA6 : tateTheta tateUnivA6 = 0 :=
     simp only [MvPowerSeries.coeff_apply, tateUnivA6, if_neg he]
 
 theorem tateUnivCurve_b₂ : tateUnivCurve.b₂ = 1 := by
-  simp [WeierstrassCurve.b₂, tateUnivCurve_a₁, tateUnivCurve_a₂]
+  simp [WeierstrassCurve.b₂, tateUnivCurve_a₂]
 
 theorem tateUnivCurve_b₄ : tateUnivCurve.b₄ = 2 * tateUnivA4 := by
-  simp [WeierstrassCurve.b₄, tateUnivCurve_a₁, tateUnivCurve_a₃, tateUnivCurve_a₄]
+  simp [WeierstrassCurve.b₄, tateUnivCurve_a₁, tateUnivCurve_a₃]
 
 theorem coeff_tateTheta_iterate (k : ℕ) (f : MvPowerSeries (Fin 2) ℤ) (e : Fin 2 →₀ ℕ) :
     MvPowerSeries.coeff e (tateTheta^[k] f) =
@@ -280,7 +285,7 @@ theorem tateTheta_tateUnivY_of_equation
   have hEq := tateUniv_equation_unfold hE
   have hθE := congrArg tateTheta hEq
   simp only [tateTheta_add, tateTheta_mul, tateTheta_sq, tateTheta_cube,
-    tateTheta_tateUnivA4, tateTheta_tateUnivA6, zero_mul, add_zero] at hθE
+    tateTheta_tateUnivA4, tateTheta_tateUnivA6, zero_mul] at hθE
   have key : tateTheta tateUnivX *
       (tateTheta tateUnivY + tateUnivY - (3 * tateUnivX ^ 2 + tateUnivA4)) = 0 := by
     linear_combination hθE + tateTheta tateUnivY * tateTheta_tateUnivX
@@ -675,8 +680,8 @@ theorem ratform_X :
   ext n
   simp only [pow_succ, pow_zero, one_mul, mul_assoc]
   rcases n with _ | _ | n
-  · simp [coeff_zero_one_sub_X_mul, PowerSeries.coeff_X]
-  · simp [coeff_succ_one_sub_X_mul, coeff_zero_one_sub_X_mul, PowerSeries.coeff_X]
+  · simp [coeff_zero_one_sub_X_mul]
+  · simp [coeff_succ_one_sub_X_mul, coeff_zero_one_sub_X_mul]
   · have hr : PowerSeries.coeff (n + 1 + 1) (PowerSeries.X : PowerSeries ℤ) = 0 := by
       simp [PowerSeries.coeff_X]
     simp only [coeff_succ_one_sub_X_mul, PowerSeries.coeff_mk, hr]
@@ -1123,7 +1128,7 @@ theorem ratCurve_map : ratCurve.map (PowerSeries.map tateRatToLaurent) = tateUni
   · simp only [WeierstrassCurve.map_a₁, ratCurve, tateUnivCurve_a₁, map_one]
   · simp only [WeierstrassCurve.map_a₂, ratCurve, tateUnivCurve_a₂, map_zero]
   · simp only [WeierstrassCurve.map_a₃, ratCurve, tateUnivCurve_a₃, map_zero]
-  · simp only [WeierstrassCurve.map_a₄, ratCurve, tateUnivCurve_a₄]
+  · simp only [WeierstrassCurve.map_a₄, ratCurve]
     exact map_ratA4 ι hι
   · simp only [WeierstrassCurve.map_a₆, ratCurve, tateUnivCurve_a₆]
     exact map_ratA6 ι hι

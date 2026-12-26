@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MazurAdmissible_GaloisModule
-import P2M.Util
-import P2M.Sol.S_MazurAdmissible_AdmissibleChain_exists_map_addEquiv
+module
+public import Mathlib
+public import Definitions.Def_MazurAdmissible_GaloisModule
+public import P2M.Util
+public import P2M.Sol.S_MazurAdmissible_AdmissibleChain_exists_map_addEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MazurAdmissible
 

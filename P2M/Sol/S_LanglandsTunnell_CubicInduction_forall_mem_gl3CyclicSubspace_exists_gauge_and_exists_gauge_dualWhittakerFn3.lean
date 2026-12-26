@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_exists_gauge_and_exists_gauge_dualWhittakerFn3
 
 set_option autoImplicit false
@@ -139,7 +145,7 @@ theorem isGauged_zero : IsGauged (0 : GL (Fin 3) L → ℂ) :=
 theorem IsGauged.smul {W : GL (Fin 3) L → ℂ} (hW : IsGauged W) (c : ℂ) : IsGauged (c • W) := by
   obtain ⟨B, t, C, hW⟩ := hW
   refine ⟨B, t, ‖c‖ * C, fun h => ⟨fun hn => ?_, fun hb => ?_⟩⟩
-  · simp [Pi.smul_apply, (hW h).1 hn]
+  · simp [(hW h).1 hn]
   · rw [Pi.smul_apply, smul_eq_mul, norm_mul, mul_div_assoc]
     exact mul_le_mul_of_nonneg_left ((hW h).2 hb) (norm_nonneg c)
 
@@ -466,7 +472,7 @@ theorem detSize_dualPt : detSize (dualPt h) = (detSize h)⁻¹ := by
   unfold dualPt detSize
   rw [Units.val_mul, Matrix.det_mul]
   simp [longWeyl3, transposeInv3, Matrix.det_fin_three, Matrix.det_transpose, Matrix.coe_units_inv,
-    Matrix.det_nonsing_inv, Ring.inverse_eq_inv', norm_inv]
+    Matrix.det_nonsing_inv, Ring.inverse_eq_inv']
 
 theorem lastRowSup_dualPt : lastRowSup (dualPt h) = minorSup h / detSize h := by
   obtain ⟨c0, c1, c2⟩ := adjugate_col0 h

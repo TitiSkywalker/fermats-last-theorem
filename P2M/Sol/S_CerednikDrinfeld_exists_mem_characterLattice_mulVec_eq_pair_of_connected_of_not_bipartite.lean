@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_Ribbon
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_Ribbon
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_mem_characterLattice_mulVec_eq_pair_of_connected_of_not_bipartite
 
 set_option autoImplicit false
@@ -208,7 +214,7 @@ theorem pair_fst_mem_range [Fintype V]
   have heq : (x, (0 : V → ℤ)) = ∑ v, x v • (Pi.single v (1 : ℤ) - Pi.single v₀ 1, (0 : V → ℤ)) := by
     refine Prod.ext ?_ ?_
     · rw [Prod.fst_sum]
-      simp only [Prod.smul_fst]
+      simp only
       exact eq_sum_smul_single_sub_single v₀ x hx
     · rw [Prod.snd_sum]
       simp only [Prod.smul_snd, smul_zero, Finset.sum_const_zero]
@@ -224,7 +230,7 @@ theorem pair_snd_mem_range [Fintype V]
     · rw [Prod.fst_sum]
       simp only [Prod.smul_fst, smul_zero, Finset.sum_const_zero]
     · rw [Prod.snd_sum]
-      simp only [Prod.smul_snd]
+      simp only
       exact eq_sum_smul_single_sub_single v₀ y hy
   rw [heq]
   exact Submodule.sum_mem _ fun v _ => Submodule.smul_mem _ _ (single_sub_single_snd_mem a b hH v v₀)

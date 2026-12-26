@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_LocalConditions
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_exists_stableLine_frobenius_sub_smul_mem_of_isUnipotentOnInertiaAt_of_residual_ne_one
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem trace_det_of_charpoly [Nontrivial A] (hV : Module.finrank A V = 2) {f : 
   have hc1 : ((X : A[X]) ^ 2 - C (2 : A) * X + C (1 : A)).coeff 1 = -2 := by
     simp [coeff_C, coeff_one]
   have hc0 : ((X : A[X]) ^ 2 - C (2 : A) * X + C (1 : A)).coeff 0 = 1 := by
-    simp [coeff_C, coeff_one]
+    simp [coeff_C]
   constructor
   · rw [LinearMap.trace_eq_matrix_trace A b, Matrix.trace_eq_neg_charpoly_coeff, hM, X_sub_one_sq_eq,
       Fintype.card_fin, show 2 - 1 = 1 from rfl, hc1, neg_neg]
@@ -48,7 +54,7 @@ theorem sub_one_mul_sub_one_eq_zero {f : Module.End A V} (hf : f.charpoly = (X -
     (f - 1) * (f - 1) = 0 := by
   have hCH := LinearMap.aeval_self_charpoly f
   rw [hf] at hCH
-  simpa [sq, sub_mul, mul_sub] using hCH
+  simpa [sq, mul_sub] using hCH
 
 omit [IsLocalRing A] in
 
@@ -92,7 +98,7 @@ theorem mem_inertiaSubgroupIn_iff (τ : Γ) :
       (⟨τ, h⟩ : P.decompositionSubgroup ℚ) ∈ P.inertiaSubgroup ℚ := by
   constructor
   · rintro ⟨t, ht, rfl⟩
-    exact ⟨t.2, by simpa using ht⟩
+    exact ⟨t.2, ht⟩
   · rintro ⟨h, ht⟩
     exact ⟨⟨τ, h⟩, ht, rfl⟩
 
@@ -242,7 +248,7 @@ theorem apply_zero_eq_zero_and_repr_one_eq_zero
   have htrβ : LinearMap.trace A ρ.V (N * N₀) = β := by
     rw [LinearMap.trace_eq_matrix_trace A b, Matrix.trace_fin_two, LinearMap.toMatrix_mul,
       Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two, Fin.sum_univ_two]
-    simp only [LinearMap.toMatrix_apply, h₀0, h₀1, map_zero, Finsupp.zero_apply,
+    simp only [LinearMap.toMatrix_apply, h₀0, h₀1, Finsupp.zero_apply,
       Module.Basis.repr_self, Finsupp.single_apply]
     simp [hβ]
   have hβ0 : β = 0 := by rw [← htrβ, htr]

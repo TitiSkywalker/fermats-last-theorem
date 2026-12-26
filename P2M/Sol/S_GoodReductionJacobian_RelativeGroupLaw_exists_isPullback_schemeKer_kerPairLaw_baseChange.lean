@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKerPair
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKerPair
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_isPullback_schemeKer_kerPairLaw_baseChange
 
 set_option autoImplicit false
@@ -314,5 +320,4 @@ theorem solution
     letI L'' := RelativeGroupLaw.kerPairLaw (G.baseChange (ι' ≫ ι)) (G'.baseChange (ι' ≫ ι))
       (fun i => NeronSpecialFibreInfra.fibreRestrictAlong (ι' ≫ ι) f' f (φ i))
       (fun i => RelativeGroupLaw.IsHom.fibreRestrictAlong (ι' ≫ ι) (hφ i))
-    ∃ π : L''.schemeKer m ⟶ L'.schemeKer m, IsPullback π (L''.schemeKerStr m) (L'.schemeKerStr m) ι' := by
-  exact GoodReductionJacobian.RelativeGroupLaw.FibIso.main ι ι' G G' φ hφ m
+    ∃ π : L''.schemeKer m ⟶ L'.schemeKer m, IsPullback π (L''.schemeKerStr m) (L'.schemeKerStr m) ι' := GoodReductionJacobian.RelativeGroupLaw.FibIso.main ι ι' G G' φ hφ m

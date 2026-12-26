@@ -1,18 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import Definitions.Def_AlgebraicCurve_GluedPic0SliceOps
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_addMonoidHom_apply_eq_ptsSp_symm_schemeHomOverComp_hecke
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_ringEquiv_functionField_of_isIntegral_of_smoothOfRelativeDimension_one
-import Theorems.Thm_AlgebraicCurve_Place_deg_eq_one_iff_surjective_algebraMap_residueField
-import Theorems.Thm_AlgebraicCurve_GluedPic0_closure_setOf_mk_single_sub_single_eq_top
-import Theorems.Thm_AlgebraicCurve_finite_compl_of_isOpen
-import Theorems.Thm_AlgebraicCurve_Place_exists_forall_mem_hasValue
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_schemeHomOver_range_subset_smoothLocus_of_mem_smoothLocus
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_eq_of_isSeparated_of_valuationRing_of_fst_eq
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_schemeHomOver_comp_w_inv_pointEquivPlace_eq_smul_placeOfPoint_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_AlgebraicCurve_GluedPic0SliceOps
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_addMonoidHom_apply_eq_ptsSp_symm_schemeHomOverComp_hecke
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_ringEquiv_functionField_of_isIntegral_of_smoothOfRelativeDimension_one
+public import Theorems.Thm_AlgebraicCurve_Place_deg_eq_one_iff_surjective_algebraMap_residueField
+public import Theorems.Thm_AlgebraicCurve_GluedPic0_closure_setOf_mk_single_sub_single_eq_top
+public import Theorems.Thm_AlgebraicCurve_finite_compl_of_isOpen
+public import Theorems.Thm_AlgebraicCurve_Place_exists_forall_mem_hasValue
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_schemeHomOver_range_subset_smoothLocus_of_mem_smoothLocus
+public import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_eq_of_isSeparated_of_valuationRing_of_fst_eq
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_schemeHomOver_comp_w_inv_pointEquivPlace_eq_smul_placeOfPoint_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_toPic0Pair_ptsSp_symm_hecke_U_eq_blockOp
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -372,7 +376,7 @@ y'.1 ≫ 𝔛.eeta ≫ pullback.fst _ _ ≫ 𝔛.w.hom = y.1 ≫ 𝔛.eeta ≫ p
         simp
       · show (Finsupp.single ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₁') 1 - Finsupp.single ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₂') 1 :
         Divisor (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A))) = _
-        rw [AlgebraicCurve.SemilinearAut.hsup_coe_degZeroSMulHom_single_sub_single _ _ ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₁) ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₂) _ _ hpl₁ hpl₂ (by simpa using hx₁)]
+        rw [AlgebraicCurve.SemilinearAut.hsup_coe_degZeroSMulHom_single_sub_single _ _ ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₁) ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₂) _ _ hpl₁ hpl₂ (hx₁)]
     ·
       rw [hPhi, hT1, ← hswx]
       exact eq_sub_of_add_eq hadd.symm
@@ -381,12 +385,12 @@ y'.1 ≫ 𝔛.eeta ≫ pullback.fst _ _ ≫ 𝔛.w.hom = y.1 ≫ 𝔛.eeta ≫ p
     have ej : (if (1 : Fin 2) = 0 then (1 : Fin 2) else 0) = 0 := by decide
     rw [ej] at hP₁' hP₂'
     have hpl₁ : ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₁') = ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₁) := by simpa using hP₁'pl
-    have hpl₂ : ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₂') = ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₂) := by simpa using hP₂'pl
+    have hpl₂ : ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₂') = ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₂) := hP₂'pl
     have hav : ∀ s ∈ O.ssFinset, ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₁') ≠ s.1 ∧ ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₂') ≠ s.1 := by
       intro s hs
       have h := havoid s hs
       rw [hpl₁, hpl₂]
-      simpa using h
+      exact h
     have hdiff := AlgebraicCurve.Divisor.hsup_single_sub_single_mem_degZero_and_apply hdegF ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₁') ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₂')
 
     have hadm : ((Finsupp.single ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₁') 1 - Finsupp.single ((𝔛.Mfib A hA ρ hρ).placeOfPoint P₂') 1 :

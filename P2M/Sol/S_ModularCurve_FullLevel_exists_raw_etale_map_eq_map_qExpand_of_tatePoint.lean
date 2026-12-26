@@ -1,36 +1,30 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Definitions.Def_EllipticCurve_WeilPairingFun
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_ModuliPlace
-import Definitions.Def_ModularCurve_ModuliPointMap
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Theorems.Thm_ModularCurve_tateBase_mul_eq_map_qExpand_and_tateToricPoint_eq_and_nonToricPoint_eq
-import Theorems.Thm_ModularCurve_FullLevel_exists_variableChange_raw_etale_tate_weightOne_level_fst_gamma0Pow
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Definitions.Def_EllipticCurve_WeilPairingFun
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_ModuliPlace
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Theorems.Thm_ModularCurve_tateBase_mul_eq_map_qExpand_and_tateToricPoint_eq_and_nonToricPoint_eq
+public import Theorems.Thm_ModularCurve_FullLevel_exists_variableChange_raw_etale_tate_weightOne_level_fst_gamma0Pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_raw_etale_map_eq_map_qExpand_of_tatePoint
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL TateCurve.tateTorsionPoint_zero_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one
@@ -212,7 +206,7 @@ theorem solution
   set ι'' : ↥K'' →+* LS := algebraMap ↥K'' LS with hι''
   set ξu : (↥k₀)ˣ := (hξ.isUnit hqℓ0).unit with hξu
   set ζu : (↥k₀)ˣ := (hζ'.isUnit (Fact.out : ℓ'.Prime).ne_zero).unit with hζu
-  have hξuq : ξu ^ q = ζu := Units.ext (by simp [hξu, hζu, IsUnit.unit_spec])
+  have hξuq : ξu ^ q = ζu := Units.ext (by simp [hξu, hζu])
 
   set xq : LS := (ModularCurve.cuspPoint ↥k₀ (q * ℓ') ξu ![(q : ZMod (q * ℓ')), 0]).1 with hxq
   set yq : LS := (ModularCurve.cuspPoint ↥k₀ (q * ℓ') ξu ![(q : ZMod (q * ℓ')), 0]).2 with hyq
@@ -239,7 +233,7 @@ theorem solution
     simpa [ModularCurve.LevelPData.map_xP] using this
   have hιY : ι Y = ((ModularCurve.cuspData ↥k₀ (q * ℓ') ξu ![(q : ZMod (q * ℓ')), 0] ![0, -(q : ZMod (q * ℓ'))]).variableChange C).yP := by
     have := congrArg ModularCurve.LevelPData.yP hKatz
-    simpa [ModularCurve.LevelPData.map_yP] using this
+    simpa using this
 
   haveI : CharZero ↥k₀ := charZero_of_injective_algebraMap (algebraMap ℚ ↥k₀).injective
   have hζ1 : (ξ : ↥k₀) ^ q ≠ 1 := hζ'.ne_one (Fact.out : ℓ'.Prime).one_lt
@@ -338,16 +332,16 @@ theorem solution
   have hVC : D.map ι * C = C₁.map qE := by
     refine WeierstrassCurve.VariableChange.ext (Units.ext ?_) ?_ ?_ ?_
     · simp only [WeierstrassCurve.VariableChange.mul_def, WeierstrassCurve.VariableChange.map, hD,
-        Units.val_mul, Units.coe_map, MonoidHom.coe_coe, Units.val_mk0]
+        Units.coe_map, MonoidHom.coe_coe, Units.val_mk0]
       exact hwu
     · simp only [WeierstrassCurve.VariableChange.mul_def, WeierstrassCurve.VariableChange.map_r,
         WeierstrassCurve.VariableChange.map_u, hD, map_zero, zero_mul, zero_add, hCr, hC₁r, hqE]
       exact (ModularCurve.qExpand_C q _).symm
     · simp only [WeierstrassCurve.VariableChange.mul_def, WeierstrassCurve.VariableChange.map_s,
-        WeierstrassCurve.VariableChange.map_u, hD, map_zero, mul_zero, zero_add, hCs, hC₁s, hqE]
+        hD, map_zero, mul_zero, zero_add, hCs, hC₁s, hqE]
       exact (ModularCurve.qExpand_C q _).symm
     · simp only [WeierstrassCurve.VariableChange.mul_def, WeierstrassCurve.VariableChange.map_t,
-        WeierstrassCurve.VariableChange.map_r, WeierstrassCurve.VariableChange.map_u, hD, map_zero, zero_mul,
+        WeierstrassCurve.VariableChange.map_r, hD, map_zero, zero_mul,
         zero_add, hCt, hC₁t, hqE]
       exact (ModularCurve.qExpand_C q _).symm
 
@@ -376,7 +370,7 @@ theorem solution
 
     have hcomm : (ModularCurve.coeffMap ι₀ : LS →+* LaurentSeries ℂ).comp qE =
         (ModularCurve.qExpand ℂ q).comp (ModularCurve.coeffMap ι₀) :=
-      RingHom.ext fun x => by simp only [RingHom.comp_apply, hqE]; exact F2Aux.coeffMap_qExpand ι₀ q x
+      RingHom.ext fun x => by simp only [hqE]; exact F2Aux.coeffMap_qExpand ι₀ q x
     have hmapmul : ∀ (C C' : WeierstrassCurve.VariableChange LS) (φ : LS →+* LaurentSeries ℂ),
         (C * C').map φ = C.map φ * C'.map φ := fun C C' φ => (WeierstrassCurve.VariableChange.mapHom φ).map_mul C C'
 
@@ -414,14 +408,14 @@ theorem solution
       have hne : (![0, -(q : ZMod (q * ℓ'))] : Fin 2 → ZMod (q * ℓ')) 1 ≠ 0 := by
         simpa using hq0'
       rw [ModularCurve.cuspPoint_of_ne_zero ξu hne]
-      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, ZMod.val_zero, pow_zero]
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, ZMod.val_zero, pow_zero]
       congr 1
       rw [ZMod.neg_val, if_neg hq0', ZMod.val_natCast, Nat.mod_eq_of_lt hqlt]
     have hn1 : ModularCurve.cuspPoint ↥k₀ ℓ' ζu ![0, -(1 : ZMod ℓ')] = ModularCurve.nonToricPoint ↥k₀ ℓ' 1 (ℓ' - 1) := by
       have hne : (![0, -(1 : ZMod ℓ')] : Fin 2 → ZMod ℓ') 1 ≠ 0 := by
         simp
       rw [ModularCurve.cuspPoint_of_ne_zero ζu hne]
-      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, ZMod.val_zero, pow_zero]
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, ZMod.val_zero, pow_zero]
       congr 1
       rw [ZMod.neg_val, if_neg one_ne_zero, ZMod.val_one]
     have hℓ1 : 0 < ℓ' - 1 := by omega

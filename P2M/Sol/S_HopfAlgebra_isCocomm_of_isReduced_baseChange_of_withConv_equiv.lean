@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_FormallyUnramified_of_isReduced_of_perfectField
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_FormallyUnramified_of_isReduced_of_perfectField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_isCocomm_of_isReduced_baseChange_of_withConv_equiv
 
 open scoped TensorProduct
@@ -31,7 +36,7 @@ theorem eq_zero_of_forall_algHom_apply_eq_zero (C : Type*) [CommRing C] [Algebra
   obtain ⟨n, hn⟩ := IsArtinianRing.isNilpotent_jacobson_bot (R := C)
   have hcn : c ^ n ∈ (⊥ : Ideal C).jacobson ^ n := Ideal.pow_mem_pow hmem n
   rw [hn] at hcn
-  exact IsReduced.eq_zero c ⟨n, by simpa using hcn⟩
+  exact IsReduced.eq_zero c ⟨n, hcn⟩
 
 variable (R : Type*) [CommRing R] [Algebra R Ω]
 
@@ -114,7 +119,7 @@ theorem isCocomm_main (R : Type*) [CommRing R] (Ω : Type*) [Field Ω] [IsAlgClo
   apply baseChange_tensor_eq_zero_of_forall Ω R H
   intro f g
   rw [map_sub, map_sub, sub_eq_zero]
-  simp only [includeRight_apply, lift_tmul, map_one, one_mul]
+  simp only [includeRight_apply, lift_tmul, one_mul]
   have key : ∀ x : H ⊗[R] H, lift f g (fun _ _ => .all _ _) (TensorProduct.comm R H H x)
       = lift g f (fun _ _ => .all _ _) x := by
     intro x

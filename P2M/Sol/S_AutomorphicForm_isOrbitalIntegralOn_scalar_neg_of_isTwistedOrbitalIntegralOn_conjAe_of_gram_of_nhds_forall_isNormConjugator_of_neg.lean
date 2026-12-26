@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Theorems.Thm_AutomorphicForm_apply_scalar_eq_const_mul_of_isOrbitalIntegralOn_rotation_nhdsGT_of_tendsto_ellipticTransform
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_tendsto_isTwistedOrbitalIntegralOn_mul_nhdsGT_conjAe_of_neg_of_inf_twistedCentralizer
-import Theorems.Thm_AutomorphicForm_hcConst_mul_weilConst_mul_eq_neg_one_of_gram_conjAe_of_coupled_of_neg
-import Theorems.Thm_AutomorphicForm_GL2Real_exists_ne_zero_tendsto_ellipticTransform_entrySlice_div_sin_sub_div_nhdsWithin_Ioi
-import Theorems.Thm_AutomorphicForm_exists_continuous_isSectionFnOn_and_isOrbitalIntegralOn_iff_of_isRegularSemisimple_of_field
-import Theorems.Thm_AutomorphicForm_exists_elliptic_family_coupled_inf_twistedCentralizer_conjAe_of_neg
-import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_and_continuous_conjAe_of_isRegularSemisimple_normString
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Theorems.Thm_AutomorphicForm_apply_scalar_eq_const_mul_of_isOrbitalIntegralOn_rotation_nhdsGT_of_tendsto_ellipticTransform
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_tendsto_isTwistedOrbitalIntegralOn_mul_nhdsGT_conjAe_of_neg_of_inf_twistedCentralizer
+public import Theorems.Thm_AutomorphicForm_hcConst_mul_weilConst_mul_eq_neg_one_of_gram_conjAe_of_coupled_of_neg
+public import Theorems.Thm_AutomorphicForm_GL2Real_exists_ne_zero_tendsto_ellipticTransform_entrySlice_div_sin_sub_div_nhdsWithin_Ioi
+public import Theorems.Thm_AutomorphicForm_exists_continuous_isSectionFnOn_and_isOrbitalIntegralOn_iff_of_isRegularSemisimple_of_field
+public import Theorems.Thm_AutomorphicForm_exists_elliptic_family_coupled_inf_twistedCentralizer_conjAe_of_neg
+public import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_and_continuous_conjAe_of_isRegularSemisimple_normString
+public import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isOrbitalIntegralOn_scalar_neg_of_isTwistedOrbitalIntegralOn_conjAe_of_gram_of_nhds_forall_isNormConjugator_of_neg
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
 
@@ -88,10 +93,10 @@ theorem hasCompactSupport_comp_ridGL {φ : GL (Fin 2) ℂ → ℂ} (hφ : HasCom
   have hinv : Continuous inv := Continuous.units_map _ (continuous_id.matrix_map continuous_rid_symm)
   have h1 : ∀ z, inv (ridGL z) = z := by
     intro z; apply Units.ext; ext i j
-    simp [inv, ridGL, Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply]
+    simp [inv, ridGL, RingHom.mapMatrix_apply, Matrix.map_apply]
   have h2 : ∀ g, ridGL (inv g) = g := by
     intro g; apply Units.ext; ext i j
-    simp [inv, ridGL, Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply]
+    simp [inv, ridGL, RingHom.mapMatrix_apply, Matrix.map_apply]
   let e : Gcx ≃ₜ GL (Fin 2) ℂ :=
     { toFun := ridGL, invFun := inv, left_inv := h1, right_inv := h2,
       continuous_toFun := continuous_ridGL, continuous_invFun := hinv }

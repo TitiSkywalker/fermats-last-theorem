@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_finrank_eq_pow_finrank_cotangent_of_forall_pow_prime_eq_zero
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ theorem map_mul (ht : IsTangent t) (u v : A) : t (u * v) = ε u * t v + ε v * t
   have e : (u - ε u • (1 : A)) * (v - ε v • (1 : A)) =
       u * v - ε v • u - ε u • v + (ε u * ε v) • (1 : A) := by
     rw [mul_smul]
-    simp only [Algebra.smul_def, mul_one]
+    simp only [Algebra.smul_def]
     ring
   rw [e, map_add, map_sub, map_sub, map_smul, map_smul, map_smul, ht.map_one, smul_zero, add_zero,
     smul_eq_mul, smul_eq_mul] at h
@@ -72,7 +78,7 @@ theorem sum_counit_right_smul_left {k : Type u} [CommRing k] [Bialgebra k A] {a 
 theorem counit_der (a : A) : ε (der t a) = t a := by
   let 𝓡 := Coalgebra.Repr.arbitrary k a
   rw [der_eq_sum t 𝓡, map_sum]
-  simp only [map_smul, smul_eq_mul]
+  simp only [map_smul]
   have h := congrArg t (Coalgebra.sum_counit_smul (R := k) 𝓡)
   rw [map_sum] at h
   simp only [map_smul, smul_eq_mul] at h

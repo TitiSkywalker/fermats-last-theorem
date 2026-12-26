@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
-import Theorems.Thm_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import Theorems.Thm_MvFormalGroup_nilEval_X_of_mem
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hom_comp_eq_apply_nilEval_of_isFormalCoordinates
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_subst_injective_of_hasKernelOfDegree
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_QMIsogeny
+public import Theorems.Thm_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
+public import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
+public import Theorems.Thm_MvFormalGroup_nilEval_X_of_mem
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hom_comp_eq_apply_nilEval_of_isFormalCoordinates
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_subst_injective_of_hasKernelOfDegree
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_apply_nilEval_addVia_act_eq_pushPt_of_isODHom_of_comp_eq_nilEval
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec
@@ -96,7 +101,7 @@ theorem nilEval_sub (n : ℕ) (a : σ → C) (φ ψ : MvPowerSeries σ B) :
   rw [← map_sub]
   congr 1
   ext m
-  simp only [MvPowerSeries.coeff_trunc', MvPolynomial.coeff_sub, map_sub]
+  simp only [MvPolynomial.coeff_sub, map_sub]
 
 theorem eq_zero_of_forall_nilEval_eq_zero [IsNoetherianRing B] (G : MvPowerSeries σ B)
     (hG : ∀ (C : Type) [CommRing C] [Algebra B C] (J : Ideal C) (n : ℕ), J ^ (n + 1) = ⊥ →

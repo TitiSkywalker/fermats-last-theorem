@@ -1,13 +1,15 @@
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Definitions.Def_GaloisRep_Adic
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_ResidualEquiv
+public import Definitions.Def_GaloisRep_Adic
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.RingTheory.Flat.Basic
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_finrank_inertiaFixed_eq_one_and_frobenius_sub_smul_mem_of_isEquiv_residual_of_stableLine
 
 set_option autoImplicit false
@@ -29,7 +31,7 @@ def Fix : Submodule k ρbar.V :=
   ⨅ τ ∈ P.inertiaSubgroupIn ℚ, Module.End.eigenspace (ρbar.ρ τ) 1
 
 theorem mem_Fix {v : ρbar.V} : v ∈ Fix ρbar P ↔ ∀ τ ∈ P.inertiaSubgroupIn ℚ, ρbar.ρ τ v = v := by
-  simp [Fix, Submodule.mem_iInf, Module.End.mem_eigenspace_iff]
+  simp [Fix, Module.End.mem_eigenspace_iff]
 
 section A
 
@@ -188,7 +190,7 @@ theorem main
     ⨅ τ ∈ P.inertiaSubgroupIn ℚ, Module.End.eigenspace ((ρbar.ρ τ).baseChange (ResidueField O)) 1
   have memFixK : ∀ {y : ((ResidueField O) ⊗[k] ρbar.V)},
       y ∈ FixK ↔ ∀ τ ∈ P.inertiaSubgroupIn ℚ, (ρbar.ρ τ).baseChange (ResidueField O) y = y := by
-    intro y; simp [FixK, Submodule.mem_iInf, Module.End.mem_eigenspace_iff]
+    intro y; simp [FixK, Module.End.mem_eigenspace_iff]
   have hΛle : Λ₁ ≤ FixK := fun y hy => memFixK.mpr fun τ hτ => hΛfix τ hτ y hy
   have hιv₀ : ι v₀ ∉ FixK := by
     intro h

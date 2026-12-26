@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_IsOriginChartSection_map_ideal_comap_ker_eq_ker
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ker_eq_span_of_originChartRing
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_map_ideal_comap_specMap_eq_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_IsOriginChartSection_map_ideal_comap_ker_eq_ker
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ker_eq_span_of_originChartRing
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_map_ideal_comap_specMap_eq_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_map_ideal_comap_ker_one_eq_span
 
 set_option autoImplicit false
@@ -33,7 +38,7 @@ theorem WeierstrassCurve.DrinfeldGlobal.SectionPreimageO.apply_sc_eq {T : Type u
       Spec.map (𝟙 _) := by rw [Spec.map_id]; exact h
   have h3 := Spec.map_injective h2
   have h4 := congrArg (fun g : CommRingCat.of T ⟶ CommRingCat.of T ↦ g.hom t) h3
-  simpa using h4
+  exact h4
 
 open WeierstrassCurve.DrinfeldGlobal.SectionPreimageO in
 theorem solution

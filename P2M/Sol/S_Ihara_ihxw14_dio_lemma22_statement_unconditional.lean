@@ -1,14 +1,16 @@
-import Theorems.Thm_Ihara_mennickeZ_eq_top_of_corrected_reading_of_diophantine
-import Definitions.Def_IharaMennickeCarrier
-import Mathlib.NumberTheory.Multiplicity
-import Mathlib.Tactic.NormNum.GCD
-import Mathlib.Tactic.NormNum.Prime
-import Mathlib.NumberTheory.LSeries.PrimesInAP
-import Mathlib.Data.Nat.Totient
-import P2M.Util
+module
+public import Theorems.Thm_Ihara_mennickeZ_eq_top_of_corrected_reading_of_diophantine
+public import Mathlib.NumberTheory.Multiplicity
+public import Mathlib.Tactic.NormNum.Prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_ihxw14_dio_lemma22_statement_unconditional
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 namespace Ihara

@@ -1,7 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isArchSmooth3_mul_right
 
 set_option autoImplicit false
@@ -86,7 +90,7 @@ theorem of_subst (k : AdelicGL 3 (𝓞 ℚ) ℚ) (e : Fin 3 → Fin 3 → ℝ) :
 
 theorem contDiff_subst (k : AdelicGL 3 (𝓞 ℚ) ℚ) : ContDiff ℝ (⊤ : ℕ∞) (subst k) := by
   refine contDiff_pi.2 fun i => contDiff_pi.2 fun j => ?_
-  simp only [subst, Matrix.mul_apply, Matrix.of_apply]
+  simp only [subst, Matrix.mul_apply]
   exact ContDiff.sum fun l _ => (contDiff_apply_apply (𝕜 := ℝ) (n := (⊤ : ℕ∞)) (E := ℝ) i l).mul contDiff_const
 
 theorem mapsTo_subst (k : AdelicGL 3 (𝓞 ℚ) ℚ) :

@@ -1,4 +1,10 @@
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+module
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open IsDedekindDomain NumberField MeasureTheory Matrix
 open AutomorphicForm FLT.SmoothVectors
@@ -19,11 +25,11 @@ def fnTwist (η : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (φ : AdelicGL2 (𝓞 F) 
 
 @[simp] theorem fnTwist_zero (η : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) :
     fnTwist F η (fun _ => (0 : ℂ)) = fun _ => (0 : ℂ) := by
-  ext g; simp [fnTwist]
+  ext g; simp
 
 theorem fnTwist_one (φ : AdelicGL2 (𝓞 F) F → ℂ) :
     fnTwist F (1 : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) φ = φ := by
-  ext g; simp [fnTwist, chiDet]
+  ext g; simp [chiDet]
 
 theorem fnTwist_fnTwist (η₁ η₂ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
     (φ : AdelicGL2 (𝓞 F) F → ℂ) :

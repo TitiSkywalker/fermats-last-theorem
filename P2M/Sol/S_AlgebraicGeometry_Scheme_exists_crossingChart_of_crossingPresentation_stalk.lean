@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Theorems.Thm_Algebra_IsUnramifiedAt_isEtaleAt_of_ringKrullDim_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Theorems.Thm_Algebra_IsUnramifiedAt_isEtaleAt_of_ringKrullDim_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_crossingChart_of_crossingPresentation_stalk
 
 set_option autoImplicit false
@@ -638,9 +643,9 @@ theorem solution
   have hrelW : gW * hW' = BGeom.toΓU πX W (ϖ ^ e) := by
     simp only [gW, hW', ← map_mul, hrel₁, BGeom.map_toΓU]
   have hgW : X.presheaf.germ W x hxW gW = g := by
-    simp only [gW]; rw [TopCat.Presheaf.germ_res_apply]; exact hg₁
+    simp only; rw [TopCat.Presheaf.germ_res_apply]; exact hg₁
   have hhW : X.presheaf.germ W x hxW hW' = h := by
-    simp only [hW']; rw [TopCat.Presheaf.germ_res_apply]; exact hh₁
+    simp only; rw [TopCat.Presheaf.germ_res_apply]; exact hh₁
   have hmaxW : IsLocalRing.maximalIdeal (X.presheaf.stalk x) =
       Ideal.span {X.presheaf.germ W x hxW (BGeom.toΓU πX W ϖ), X.presheaf.germ W x hxW gW, X.presheaf.germ W x hxW hW'} := by
     rw [hmax, BGeom.germ_toΓU, hgW, hhW]

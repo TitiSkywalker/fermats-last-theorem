@@ -1,13 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
-import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_cycloChar_ne_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
+public import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_cycloChar_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_continuousH2S_ofChar_cycloChar_eq_zero_of_not_mem
 
 set_option autoImplicit false
@@ -53,8 +55,7 @@ private theorem eq_zero_of_const_of_cycloChar_ne_one
 
   have c1 : ∀ g j s, s ∈ N → f (g * s, j) = f (g, j) := fun g j s hs => by
     simpa using hconst g j s 1 hs one_mem
-  have c2 : ∀ g j s, s ∈ N → f (g, j * s) = f (g, j) := fun g j s hs => by
-    simpa using hconst g j 1 s one_mem hs
+  have c2 : ∀ g j s, s ∈ N → f (g, j * s) = f (g, j) := fun g j s hs => hconst g j 1 s one_mem hs
 
   have l1 : ∀ h j s, s ∈ N → f (s * h, j) = f (h, j) := fun h j s hs => by
     have : s * h = h * (h⁻¹ * s * h) := by group
@@ -135,8 +136,8 @@ theorem solution
   haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   have hid : (MonoidHom.id (ZMod p)ˣ) ≠ 1 := by
     intro h
-    have h2 : ((-1 : (ZMod p)ˣ) : (ZMod p)ˣ) = 1 := by simpa using DFunLike.congr_fun h (-1)
-    have h3 : ((-1 : ZMod p)) = 1 := by simpa using congrArg Units.val h2
+    have h2 : ((-1 : (ZMod p)ˣ) : (ZMod p)ˣ) = 1 := DFunLike.congr_fun h (-1)
+    have h3 : ((-1 : ZMod p)) = 1 := congrArg Units.val h2
     have h4 : ((2 : ℕ) : ZMod p) = 0 := by
       have : (1 : ZMod p) + 1 = 0 := by
         nth_rewrite 1 [← h3]
@@ -148,4 +149,4 @@ theorem solution
     (Or.inl ⟨hodd, rfl⟩) (cycloChar p) (fun σ μ hμ => apply_eq_pow_cycloChar σ μ hμ) (MonoidHom.id (ZMod p)ˣ) hid A hA
   have hs₀ : s₀ ∈ F'.fixingSubgroup := hF'.2 (pPrime p) hpS A hA hs₀I
   exact eq_zero_of_const_of_cycloChar_ne_one (p := p) f hcoc F'.fixingSubgroup hN
-    (fun g g' s s' hs hs' => hconstF g g' s s' (hsub hs) (hsub hs')) s₀ hs₀ (by simpa using hχ)
+    (fun g g' s s' hs hs' => hconstF g g' s s' (hsub hs) (hsub hs')) s₀ hs₀ (hχ)

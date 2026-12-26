@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Module_CommFamilyAnnPart
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Module_CommFamilyAnnPart
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_CommFamily_finrank_inf_annPart_le_finrank_mul_of_forall_finrank_inf_iInf_ker_le
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ theorem ker_aeval_prod_X_sub_C_le_iSup {K M : Type*} [Field K] [AddCommGroup M] 
   induction s using Finset.induction_on with
   | empty =>
     intro v hv
-    simp only [Finset.prod_empty, map_one, LinearMap.mem_ker, Module.End.one_apply] at hv
+    simp only [Finset.prod_empty, map_one, Module.End.one_apply] at hv
     subst hv
     exact Submodule.zero_mem _
   | insert a s has ih =>
@@ -31,7 +37,7 @@ theorem ker_aeval_prod_X_sub_C_le_iSup {K M : Type*} [Field K] [AddCommGroup M] 
     refine sup_le_sup ?_ ih
     intro v hv
     rw [LinearMap.mem_ker] at hv ⊢
-    simpa [sub_eq_add_neg, Module.algebraMap_end_apply] using hv
+    simpa [Module.algebraMap_end_apply] using hv
 
 theorem coe_aeval_restrict {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
     (g : Module.End K M) (A : Submodule K M) (hA : ∀ v ∈ A, g v ∈ A) (P : K[X]) (x : A) :
@@ -39,7 +45,7 @@ theorem coe_aeval_restrict {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
   induction P using Polynomial.induction_on' with
   | add p q hp hq => simp only [map_add, LinearMap.add_apply, Submodule.coe_add, hp, hq]
   | monomial n c =>
-    simp only [aeval_monomial, Module.End.mul_apply, LinearMap.smul_apply, Submodule.coe_smul,
+    simp only [aeval_monomial, Module.End.mul_apply, Submodule.coe_smul,
       Module.algebraMap_end_apply]
     congr 1
     induction n generalizing x with
@@ -71,7 +77,7 @@ theorem inf_ker_aeval_prod_le_iSup {K M : Type*} [Field K] [AddCommGroup M] [Mod
     rw [SetLike.mem_coe, LinearMap.mem_ker] at hy
     rw [LinearMap.mem_ker]
     have := congrArg (fun z : A => (z : M)) hy
-    simpa [hg', LinearMap.sub_apply, Module.algebraMap_end_apply, LinearMap.restrict_apply] using this
+    simpa [hg', Module.algebraMap_end_apply, LinearMap.restrict_apply] using this
   exact hmap ⟨⟨v, hvA⟩, hx', rfl⟩
 
 end E4ABody
@@ -168,11 +174,11 @@ theorem solution
     · rintro g ⟨a, rfl⟩ v hv
       exact hW a v hv
     · intro r v hv
-      simpa [Module.algebraMap_end_apply] using W.smul_mem r hv
+      simpa using W.smul_mem r hv
     · intro x y _ _ hx hy v hv
-      simpa using W.add_mem (hx v hv) (hy v hv)
+      exact W.add_mem (hx v hv) (hy v hv)
     · intro x y _ _ hx hy v hv
-      simpa using hx _ (hy v hv)
+      exact hx _ (hy v hv)
   have hevalAnn : ∀ (Qm : MvPolynomial σ K), ∀ v ∈ F.annPart p (e ∘ θ₀), F.eval Qm v ∈ F.annPart p (e ∘ θ₀) := by
     intro Qm v hv
     rw [Module.End.CommFamily.mem_annPart_iff] at hv ⊢

@@ -1,16 +1,16 @@
-import Theorems.Thm_AlgebraicCurve_abs_prox_evalVec_sub_prox_le_of_coordinate_change
-import Theorems.Thm_ModularCurve_exists_mem_integers_residue_eq_coeffMap_of_isPlaceReductionModL
-import Theorems.Thm_ModularCurve_exists_numberField_isIntegral_mul_coeff_of_forall_ord_nonneg
-import Theorems.Thm_ValuationSubring_exists_window_and_adapted_basis
-import Theorems.Thm_AlgebraicCurve_ConstantReduction_linearIndependent_of_linearIndependent_residue
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_ChordalProximity
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_ModularCurve_AtkinLehner
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import P2M.Util
+module
+public import Theorems.Thm_AlgebraicCurve_abs_prox_evalVec_sub_prox_le_of_coordinate_change
+public import Theorems.Thm_ModularCurve_exists_mem_integers_residue_eq_coeffMap_of_isPlaceReductionModL
+public import Theorems.Thm_ModularCurve_exists_numberField_isIntegral_mul_coeff_of_forall_ord_nonneg
+public import Theorems.Thm_ValuationSubring_exists_window_and_adapted_basis
+public import Theorems.Thm_AlgebraicCurve_ConstantReduction_linearIndependent_of_linearIndependent_residue
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_uniform_adapted_basis
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply
@@ -129,7 +129,7 @@ theorem exists_pow_mul_inv_mem_of_isIntegral [CharZero L] {p : ℕ} (hp : p.Prim
     have h1 : δ * Polynomial.aeval δ g.divX + (a₀ : L) = 0 := by
       have h := congrArg (Polynomial.aeval δ) hdecomp
       rw [map_add, map_mul, Polynomial.aeval_X, Polynomial.aeval_C, hgδ] at h
-      simpa using h
+      exact h
     have h2 : (a₀ : L) * δ⁻¹ = -Polynomial.aeval δ g.divX := by
       have h3 : (a₀ : L) = -(δ * Polynomial.aeval δ g.divX) := by linear_combination h1
       rw [h3, neg_mul, mul_comm δ, mul_assoc, mul_inv_cancel₀ hδ0, mul_one]

@@ -1,8 +1,13 @@
-import Definitions.Def_NumberField_AdelicLevel
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.RingTheory.DedekindDomain.SelmerGroup
-import Mathlib.NumberTheory.NumberField.ClassNumber
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicLevel
+public import Mathlib.RingTheory.DedekindDomain.SelmerGroup
+public import Mathlib.NumberTheory.NumberField.ClassNumber
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicLevel_finiteIdeleClassNumberOne_rat
 
 set_option autoImplicit false
@@ -168,7 +173,7 @@ lemma associatedFractionalIdeal_ne_zero (x : IdeleGroup R K) :
 theorem count_associatedFractionalIdeal (v : HeightOneSpectrum R) (x : IdeleGroup R K) :
     FractionalIdeal.count K v (associatedFractionalIdeal R K x) = ideleExponentAt R K v x :=
   FractionalIdeal.count_finprod K v _ (Filter.eventually_cofinite.mpr
-    (by simpa using finite_mulSupport_ideleExponentAt R K x))
+    (finite_mulSupport_ideleExponentAt R K x))
 
 theorem associatedFractionalIdeal_mul (x y : IdeleGroup R K) :
     associatedFractionalIdeal R K (x * y) =
@@ -232,7 +237,7 @@ theorem count_spanSingleton_eq_neg_log_valuation (v : HeightOneSpectrum R) (u : 
 
   show _ = -log ((valuationOfNeZeroToFun v u : Multiplicative ℤ) : ℤᵐ⁰)
   rw [valuationOfNeZeroToFun]
-  simp only [← hn, ← hd]
+  simp only [← hn]
   rw [show ((Multiplicative.ofAdd _ : Multiplicative ℤ) : ℤᵐ⁰) = exp _ from rfl, log_exp]
   ring
 
@@ -274,7 +279,7 @@ def unramifiedIdelesOutside (T : Set (HeightOneSpectrum R)) : Subgroup (IdeleGro
 @[scoped simp] lemma unramifiedIdelesOutside_empty :
     unramifiedIdelesOutside R K (∅ : Set (HeightOneSpectrum R)) = unramifiedIdeles R K := by
   ext x
-  simp [unramifiedIdelesOutside, unramifiedIdeles]
+  simp [unramifiedIdeles]
 
 theorem ker_le_unramifiedIdeles_sup_principal :
     MonoidHom.ker (contentHom R K) ≤ unramifiedIdeles R K ⊔ principalIdeles R K := by
@@ -287,7 +292,7 @@ theorem ker_le_unramifiedIdeles_sup_principal :
     show (associatedFractionalIdeal R K x : Submodule R K) =
       (FractionalIdeal.spanSingleton R⁰ a : Submodule R K)
     rw [FractionalIdeal.coe_spanSingleton]
-    simpa using ha
+    exact ha
   have ha0 : a ≠ 0 := by
     intro h0
     apply associatedFractionalIdeal_ne_zero R K x
@@ -463,5 +468,4 @@ theorem solution
               ((α : ℚˣ) : ℚ)
             * ((δ⁻¹ : (IsDedekindDomain.FiniteAdeleRing (NumberField.RingOfIntegers ℚ) ℚ)ˣ) :
                 IsDedekindDomain.FiniteAdeleRing (NumberField.RingOfIntegers ℚ) ℚ)) v
-          ∈ v.adicCompletionIntegers ℚ) := by
-  exact M4aP1R.GL2StrongApprox.finiteIdeleClassNumberOne_rat_impl δ
+          ∈ v.adicCompletionIntegers ℚ) := M4aP1R.GL2StrongApprox.finiteIdeleClassNumberOne_rat_impl δ

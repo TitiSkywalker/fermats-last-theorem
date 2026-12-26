@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularForm_sub_one_dvd_weight_of_qExpansion_congr_const_levelOne
-import Theorems.Thm_ModularForm_exists_levelOne_esymm_qExpansion_congr_of_gamma0_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_ModularForm_sub_one_dvd_weight_of_qExpansion_congr_const_levelOne
+public import Theorems.Thm_ModularForm_exists_levelOne_esymm_qExpansion_congr_of_gamma0_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_dvd_qCoeff_zero_of_prime_ne_level_dvd_qCoeff
 attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -170,7 +175,7 @@ theorem exists_good (p ℓ : ℕ) (hp : p.Prime) (hℓ : ℓ.Prime) (h5 : 5 ≤ 
         have hminus : ¬ 5 ∣ p - 1 := fun h => hfive ⟨rfl, h⟩
         refine ⟨3, by norm_num, by norm_num, ?_⟩
         intro hd
-        simp only [A, show (3 : ℕ) - 1 = 2 from rfl] at hd
+        simp only [A] at hd
         have s := six_mul_choose_three p
         have b := two_mul_choose_two p
 

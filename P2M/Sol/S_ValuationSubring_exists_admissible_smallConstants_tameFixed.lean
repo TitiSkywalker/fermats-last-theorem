@@ -1,20 +1,23 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_mem_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_tameCharacter_eq_one
-import Theorems.Thm_ValuationSubring_tameCharacter_eq_one_iff_apply_eq_and_conj_mem_and_exists_apply_eq_of_pow_sq_sub_one_eq
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Theorems.Thm_ValuationSubring_isIntegral_and_exists_totallyRamified_layers_of_henselian
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_exists_dvr_subring_mem_inertiaSubgroupIn_iff_forall_apply_eq
-import Theorems.Thm_ValuationSubring_henselianLocalRing_inf_fixedField_of_le_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_henselianLocalRing_comap_fixedField_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_exists_residue_eq_and_forall_mem_inertiaSubgroupIn_apply_eq_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_comap_fixedField_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_mem_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_tameCharacter_eq_one
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Theorems.Thm_ValuationSubring_isIntegral_and_exists_totallyRamified_layers_of_henselian
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_henselianLocalRing_inf_fixedField_of_le_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_henselianLocalRing_comap_fixedField_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_exists_residue_eq_and_forall_mem_inertiaSubgroupIn_apply_eq_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_comap_fixedField_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_admissible_smallConstants_tameFixed
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply
@@ -342,7 +345,7 @@ theorem solution
   have hLle : L ≤ IntermediateField.adjoin ↥T {((ϖ' : ↥L) : AlgebraicClosure ℚ)} := by
     apply IntermediateField.adjoin_le_iff.mpr
     intro x hx
-    simp only [S, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    simp only [S, Set.mem_singleton_iff] at hx
     rcases hx with h | h | h
     · rw [h]; exact hgen ⟨ζ, hζL⟩ (by simp)
     · rw [h]; exact hgen ⟨ξ, hξL⟩ (by simp)
@@ -385,11 +388,11 @@ theorem solution
     have hwz' : wR * zR = 1 := by
       apply Subtype.ext; apply Subtype.ext
       have := congrArg (fun t : ↥L => (t : AlgebraicClosure ℚ)) hwz
-      simpa using this
+      exact this
     refine ⟨m, wR, IsUnit.of_mul_eq_one zR hwz', ?_⟩
     apply Subtype.ext; apply Subtype.ext
     have := congrArg (fun t : ↥L => (t : AlgebraicClosure ℚ)) haw
-    simpa using this
+    exact this
 
   have hqunitA : ¬ IsUnit (⟨((q : ℕ) : AlgebraicClosure ℚ), hqA⟩ : ↥A) := by
     intro h
@@ -400,7 +403,7 @@ theorem solution
     apply Subtype.ext; apply Subtype.ext
     have := congrArg (fun t : ↥L => (t : AlgebraicClosure ℚ)) hpow
     rw [hqL] at this
-    simpa using this
+    exact this
   have hϖRu : ¬ IsUnit ϖR := by
     intro hunit
     have h1 : IsUnit (ϖR ^ n) := hunit.pow n
@@ -524,10 +527,10 @@ theorem solution
         AlgHom.equalizer (τ : AlgebraicClosure ℚ →ₐ[ℚ] AlgebraicClosure ℚ) (AlgHom.id ℚ (AlgebraicClosure ℚ)) :=
       Algebra.adjoin_le_iff.mpr (fun y hy => by
         rw [SetLike.mem_coe, AlgHom.mem_equalizer]
-        simpa using hfixU y hy)
+        exact hfixU y hy)
     have := hle hxU'
     rw [AlgHom.mem_equalizer] at this
-    simpa using this
+    exact this
 
   exact ⟨k₀, ⟨((ϖ' : ↥L) : AlgebraicClosure ℚ), hϖ'k⟩, hϖ'A, hdvr, hunif, hhens, hres, hlift, hstab, htame,
     ℓ, hℓp, hℓ3, hℓq, hℓM', ⟨ζ, hSk hζS⟩, hζ, ⟨ϖ, hSk hϖS⟩, hϖA, 1, isUnit_one, by simp [hϖ]⟩

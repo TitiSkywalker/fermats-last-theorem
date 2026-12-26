@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_nonempty_residueField_ringEquiv_algebraicClosure_zmod_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_nonempty_residueField_ringEquiv_algebraicClosure_zmod_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_residue_eq_and_forall_mem_inertiaSubgroupIn_apply_eq_of_liesOverPrime
 
 set_option autoImplicit false
@@ -21,7 +26,7 @@ theorem natCast_mem_maximalIdeal {p : ℕ} (hA : A.LiesOverPrime p) :
   have h : A.valuation (((p : ℕ) : A) : AlgebraicClosure ℚ) < 1 := by
     have h' : ((p : ℕ) : AlgebraicClosure ℚ) ∈ A.nonunits := hA
     rw [ValuationSubring.mem_nonunits_iff] at h'
-    simpa using h'
+    exact h'
   exact (A.valuation_lt_one_iff _).mpr h
 
 theorem isUnit_natCast {p : ℕ} (hp : p.Prime) (hA : A.LiesOverPrime p) {n : ℕ} (hn : ¬ p ∣ n) :
@@ -47,7 +52,7 @@ theorem eq_one_of_pow_eq_one_of_residue_eq_one {p : ℕ} (hp : p.Prime) (hA : A.
     rw [geom_sum_mul, hu, sub_self]
   have hsum : residue A (∑ i ∈ Finset.range n, u ^ i) = residue A ((n : ℕ) : A) := by
     rw [map_sum, map_natCast]
-    simp [map_pow, hres]
+    simp [hres]
   have hunit : IsUnit (∑ i ∈ Finset.range n, u ^ i) := by
     by_contra hnu
     have hmem : (∑ i ∈ Finset.range n, u ^ i) ∈ maximalIdeal A :=
@@ -95,7 +100,7 @@ theorem exists_decomposition_of_mem_inertiaSubgroupIn
   have h1 : MulSemiringAction.toRingAut (A.decompositionSubgroup ℚ) (ResidueField A) g = 1 :=
     (MonoidHom.mem_ker).mp hgI
   have h2 := congrArg (fun e : RingAut (ResidueField A) => e y) h1
-  simpa [MulSemiringAction.toRingAut_apply] using h2
+  simpa using h2
 
 theorem forall_inertia_apply_eq_of_pow_eq_one {p : ℕ} (hp : p.Prime) (hA : A.LiesOverPrime p)
     {n : ℕ} (hn : ¬ p ∣ n) (hn0 : n ≠ 0) {ζ : AlgebraicClosure ℚ} (hζ : ζ ^ n = 1) :

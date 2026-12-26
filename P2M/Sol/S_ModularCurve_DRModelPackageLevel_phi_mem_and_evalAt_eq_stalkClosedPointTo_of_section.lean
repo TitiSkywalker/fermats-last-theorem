@@ -1,38 +1,28 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_GlueData
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_PlaceSpecialization
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_SpecializationMap
-import Definitions.Def_ModularCurve_FibreModelCuspChart
-import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
-import Definitions.Def_ModularCurve_X0MqResolvedTable
-import Definitions.Def_ModularCurve_DRResolvedModelChartsLevelRam
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
-import Theorems.Thm_AlgebraicGeometry_exists_isUnit_mul_eq_mem_closure_of_stalk_pullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Definitions.Def_ModularCurve_FibreModelCuspChart
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
+public import Definitions.Def_ModularCurve_DRResolvedModelChartsLevelRam
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
+public import Theorems.Thm_AlgebraicGeometry_exists_isUnit_mul_eq_mem_closure_of_stalk_pullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_phi_mem_and_evalAt_eq_stalkClosedPointTo_of_section
 
 set_option autoImplicit false
@@ -61,7 +51,7 @@ private theorem stalkClosedPointTo_germ_const {O : Type u} [CommRing O] [IsLocal
   show ((Y.presheaf.germ ⊤ (t.base (IsLocalRing.closedPoint O)) trivial) ≫
     Scheme.stalkClosedPointTo t).hom (u.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of O)).inv.hom a)) = a
   rw [Scheme.germ_stalkClosedPointTo t ⊤ trivial]
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Iso.trans_hom, Functor.mapIso_hom,
+  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Functor.mapIso_hom,
     Iso.op_hom, eqToIso.hom, hsec]
   try simp only [RingHom.id_apply]
   change ((Scheme.ΓSpecIso (CommRingCat.of O)).inv ≫ (Scheme.ΓSpecIso (CommRingCat.of O)).hom).hom a = a
@@ -94,7 +84,7 @@ private theorem map_stalkClosedPointTo_germ {O K' : Type u} [CommRing O] [IsLoca
     have h := congrArg (fun ψ => ψ.hom f) (Scheme.germ_stalkClosedPointTo r U hr)
     simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h
     rw [h]
-    simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom, CommRingCat.hom_comp, RingHom.coe_comp,
+    simp only [Iso.trans_hom, Iso.op_hom, eqToIso.hom, CommRingCat.hom_comp, RingHom.coe_comp,
       Function.comp_apply]
     congr 1
   rw [key t hU, key (Spec.map φ ≫ t) hU']
@@ -105,8 +95,8 @@ private theorem map_stalkClosedPointTo_germ {O K' : Type u} [CommRing O] [IsLoca
   rw [hcomp]
   have hnat := congrArg (fun ψ => ψ.hom ((t.appLE U ⊤ (by rw [Scheme.preimage_eq_top_of_closedPoint_mem t hU])).hom f))
     (Scheme.ΓSpecIso_naturality φ)
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at hnat
-  simpa using hnat.symm
+  simp only [CommRingCat.hom_comp, RingHom.coe_comp] at hnat
+  exact hnat.symm
 
 private theorem algebraMap_germ_eq_germToFunctionField {X : Scheme.{u}} [IsIntegral X] (U : X.Opens) (x : X) (hx : x ∈ U)
     [Nonempty U] (f : Γ(X, U)) :

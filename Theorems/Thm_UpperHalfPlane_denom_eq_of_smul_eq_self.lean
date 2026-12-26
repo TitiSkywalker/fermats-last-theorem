@@ -1,7 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.Analysis.Meromorphic.Order
-import P2M.Util
-import P2M.Sol.S_UpperHalfPlane_denom_eq_of_smul_eq_self
+module
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import P2M.Util
+public import P2M.Sol.S_UpperHalfPlane_denom_eq_of_smul_eq_self
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

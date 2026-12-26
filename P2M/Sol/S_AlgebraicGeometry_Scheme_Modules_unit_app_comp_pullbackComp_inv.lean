@@ -1,5 +1,11 @@
-import Mathlib.AlgebraicGeometry.Modules.Sheaf
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_unit_app_comp_pullbackComp_inv
 
 universe u

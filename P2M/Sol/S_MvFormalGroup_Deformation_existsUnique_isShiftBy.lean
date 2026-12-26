@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_IsShiftBy
-import Theorems.Thm_IsLocalRing_existsUnique_forall_eq_sum_smul_of_forall_coeff_mem_range
-import Theorems.Thm_MvFormalGroup_mem_firstOrderCocycles_iff
-import Theorems.Thm_MvPowerSeries_smul_eq_smul_of_forall_coeff_sub_mem_of_forall_mul_eq_zero
-import Theorems.Thm_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_IsShiftBy
+public import Theorems.Thm_IsLocalRing_existsUnique_forall_eq_sum_smul_of_forall_coeff_mem_range
+public import Theorems.Thm_MvFormalGroup_mem_firstOrderCocycles_iff
+public import Theorems.Thm_MvPowerSeries_smul_eq_smul_of_forall_coeff_sub_mem_of_forall_mul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_Deformation_existsUnique_isShiftBy
 
 set_option autoImplicit false
@@ -118,7 +122,7 @@ theorem hasSubst_pert_fam {σ τ : Type} [Fintype σ] (fam : σ → MvPowerSerie
     MvPowerSeries.HasSubst (fun s => fam s + ∑ i, j i • Bf s i) :=
   MvPowerSeries.hasSubst_of_constantCoeff_nilpotent fun s => by
     rw [map_add, hfam, zero_add, map_sum]
-    simp only [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, MvPowerSeries.coeff_smul]
+    simp only [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply]
     exact isNilpotent_sum_mul j hj2 _
 
 include hj2 in
@@ -142,7 +146,7 @@ theorem famL_pert :
   rcases s with q | q
   · show MvPowerSeries.subst (Sum.elim (fun l => (MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) B)) (fun l => MvPowerSeries.X (Sum.inr (Sum.inl l)))) (G.toPowerSeries q + ∑ i, j i • Z i q) = _
     rw [← MvPowerSeries.coe_substAlgHom hasSubst_XY, map_add, map_sum]
-    simp only [map_smul, Sum.elim_inl, MvPowerSeries.coe_substAlgHom]
+    simp only [map_smul, Sum.elim_inl]
   · simp only [Sum.elim_inr, smul_zero, Finset.sum_const_zero, add_zero]
 
 theorem famR_pert :
@@ -153,7 +157,7 @@ theorem famR_pert :
   · simp only [Sum.elim_inl, smul_zero, Finset.sum_const_zero, add_zero]
   · show MvPowerSeries.subst (Sum.elim (fun l => (MvPowerSeries.X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) B)) (fun l => MvPowerSeries.X (Sum.inr (Sum.inr l)))) (G.toPowerSeries q + ∑ i, j i • Z i q) = _
     rw [← MvPowerSeries.coe_substAlgHom hasSubst_YZ, map_add, map_sum]
-    simp only [map_smul, Sum.elim_inr, MvPowerSeries.coe_substAlgHom]
+    simp only [map_smul, Sum.elim_inr]
 
 include hZ in
 theorem residue_TL (i : Fin n) (l : Fin d) :
@@ -270,7 +274,7 @@ theorem solution
     intro l
     have := hzc l (zlc l) (hzlc l)
     rw [sub_eq_iff_eq_add'] at this
-    simpa [zl] using this
+    simpa using this
 
   have hann0 : ∀ (v : V) (m : B), m ∈ maximalIdeal B → m * ι v = 0 := by
     intro v m hm
@@ -297,7 +301,7 @@ theorem solution
     refine MvPowerSeries.ext fun nn => ?_
     rw [MvPowerSeries.coeff_map, MvPowerSeries.coeff_zero]
     have := congrArg (MvPowerSeries.coeff nn) hE
-    simp only [map_sum, map_smul, smul_eq_mul, MvPowerSeries.coeff_zero] at this
+    simp only [map_sum, smul_eq_mul, MvPowerSeries.coeff_zero] at this
     exact hindep0 (fun i => MvPowerSeries.coeff nn (E i)) this i
 
   have h0 : ∀ i l, MvPowerSeries.constantCoeff (z i l) = 0 := by
@@ -318,7 +322,7 @@ theorem solution
       intro s hs
       have hE : ∑ i, ι (bV i) * MvPowerSeries.coeff (Finsupp.single s 1) (zl i l) = 0 := by
         rw [hG' l, map_add, map_sum] at hs
-        simp only [map_smul, smul_eq_mul] at hs
+        simp only [map_smul] at hs
         linear_combination hs
       have := hindep0 _ hE i
       rw [← hzl i l, MvPowerSeries.coeff_map, this]
@@ -377,7 +381,7 @@ theorem solution
     ∑ i, (Module.Dual.eval (ResidueField B) V (bV i)).smulRight (Submodule.Quotient.mk (zZ i))
   have hw : ∀ ξ : Module.Dual (ResidueField B) V, w ξ = ∑ i, ξ (bV i) • Submodule.Quotient.mk (zZ i) := by
     intro ξ
-    simp [w, LinearMap.sum_apply, LinearMap.smulRight_apply, Module.Dual.eval_apply]
+    simp [w, LinearMap.smulRight_apply, Module.Dual.eval_apply]
   refine ⟨w, ⟨r, (fun i => bV i), zZ, zl, ?_, hw, hG'⟩, ?_⟩
   · intro i l; exact hzl i l
   ·
@@ -436,13 +440,13 @@ theorem solution
       apply Subtype.ext
       funext l
       rw [Submodule.coe_sum, Finset.sum_apply]
-      simp only [Submodule.coe_smul, Pi.smul_apply]
+      simp only [Submodule.coe_smul]
       exact hzz' l i
     apply LinearMap.ext
     intro ξ
     rw [hw'ξ ξ, hw ξ]
     have hξ : ∀ j, ξ (v' j) = ∑ i, c j i * ξ (bV i) := by
-      intro j; rw [hc j, map_sum]; simp [map_smul, smul_eq_mul]
+      intro j; rw [hc j, map_sum]; simp [map_smul]
     simp_rw [hξ, hzZ]
     have hmk : ∀ i, (Submodule.Quotient.mk (∑ j, c j i • z' j) :
         firstOrderDeformationSpace (F.map (residue B))) = ∑ j, c j i • Submodule.Quotient.mk (z' j) := by

@@ -1,16 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringFamily
-import Definitions.Def_ModularCurve_MultCoveringAnnuli
-import Theorems.Thm_ModularCurve_MultCovering_exists_famData_of_bifiltered_digits
-import Theorems.Thm_ModularCurve_MultCovering_hasseExp_and_ord_node_residue_of_eq_eleven
-import Theorems.Thm_ValuationSubring_exists_absoluteValue_isNonarchimedean_mem_iff_le_one_of_liesOverPrime
-import Theorems.Thm_ModularCurve_MultCovering_hasseExp_eq_zero_of_t_eq_one
-import Theorems.Thm_ModularCurve_MultCovering_infChart_nodeData
-import Theorems.Thm_AlgebraicCurve_Place_ord_add_eq_of_lt
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import Theorems.Thm_ModularCurve_MultCovering_neg_hasseExp_div_jWidth_le_ord_nodeSrc_zeroChart_residue_goodFamilyZero
-import Theorems.Thm_ModularCurve_MultCovering_ssValue_eq_zero_or_eq_1728_of_eq_eleven
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringFamily
+public import Definitions.Def_ModularCurve_MultCoveringAnnuli
+public import Theorems.Thm_ModularCurve_MultCovering_exists_famData_of_bifiltered_digits
+public import Theorems.Thm_ModularCurve_MultCovering_hasseExp_and_ord_node_residue_of_eq_eleven
+public import Theorems.Thm_ModularCurve_MultCovering_hasseExp_eq_zero_of_t_eq_one
+public import Theorems.Thm_ModularCurve_MultCovering_neg_hasseExp_div_jWidth_le_ord_nodeSrc_zeroChart_residue_goodFamilyZero
+public import Theorems.Thm_ModularCurve_MultCovering_ssValue_eq_zero_or_eq_1728_of_eq_eleven
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_exists_unimodular_famData_wideCertificates_of_eq_eleven
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.GaussReduction.isLocalHom_constToGauss ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.NodeLocalized.isScalarTower_K_fieldOver_bar ModularCurve.NodeLocalized.algebraFieldOverBar ModularCurve.NodeLocalized.algebra_isIntegral_fieldOver_bar ModularCurve.NodeLocalized.isScalarTower_fieldOver_bar_laurent ModularCurve.NodeLocalized.charZero_fieldOver ModularCurve.NodeLocalized.algebraFieldOver ModularCurve.NodeLocalized.charZero_laurentSeries_algClosure ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.B3.instIsElliptic_goodModel instFieldLaurentSeriesAlgClosureRat instAlgebraModularFunctionFieldBar ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instAlgebraResidueFieldSubtypeMemValuationSubringGaussBaseResOne ModularCurve.PlaceSpecialization.LevelOneProlongationPair.algGaussBase instAlgebraModularFunctionFieldFullC ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instAlgebraSubtypeMemValuationSubringGaussBaseResOne ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instAlgebraSubtypeMemValuationSubringGaussBaseResTwo instFieldModularFunctionFieldC ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isScalarTower_resOne instFieldLaurentSeries' ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isScalarTower_resTwo instModuleModularFunctionFieldBar ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isLocalHom_resBase₁ instAlgebraModularFunctionFieldC ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isLocalHom_constToGaussBase ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instFieldResOne instFieldModularFunctionFieldBar ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instAlgebraResidueFieldSubtypeMemValuationSubringGaussBaseResTwo ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instFieldResTwo instFieldModularFunctionFieldFullC ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isScalarTower_gaussBase
@@ -68,7 +69,7 @@ def V₀ (n₁ n₂ n₃ : ℕ) : Matrix (Fin 3) (Fin 3) ℚ := (Dq n₂ n₃)�
 
 theorem V₀_apply (n₁ n₂ n₃ : ℕ) (a b : Fin 3) :
     V₀ n₁ n₂ n₃ a b = (11:ℚ) ^ kexp a b * (wz n₁ n₂ n₃ a b : ℚ) / Dq n₂ n₃ := by
-  simp only [V₀, W₀, Matrix.smul_apply, smul_eq_mul]; ring
+  simp only [V₀, W₀, Matrix.smul_apply]; ring
 
 theorem Dq_ne_zero (n₂ n₃ : ℕ) : Dq n₂ n₃ ≠ 0 := by
   unfold Dq
@@ -89,7 +90,7 @@ theorem padicValRat_Dq (n₂ n₃ : ℕ) : padicValRat 11 (Dq n₂ n₃) = 0 := 
 theorem U₀_mul_W₀ (n₁ n₂ n₃ : ℕ) : U₀ n₁ n₂ n₃ * W₀ n₁ n₂ n₃ = Dq n₂ n₃ • (1 : Matrix (Fin 3) (Fin 3) ℚ) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [U₀, W₀, kexp_val, dn, wz, Dq, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply] <;> ring
+    simp [U₀, W₀, kexp_val, dn, wz, Dq, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 theorem U₀_mul_V₀ (n₁ n₂ n₃ : ℕ) : U₀ n₁ n₂ n₃ * V₀ n₁ n₂ n₃ = 1 := by
   rw [V₀, Matrix.mul_smul, U₀_mul_W₀, smul_smul, inv_mul_cancel₀ (Dq_ne_zero _ _), one_smul]
@@ -297,7 +298,7 @@ theorem solution
   have he : (∃ e : Fin (mAnnuli 11), ssValue Γ e = 0) ∧ (∃ e : Fin (mAnnuli 11), ssValue Γ e = 1728) := by
     let e0 : Fin (mAnnuli 11) := ⟨0, by rw [hm2]; norm_num⟩
     let e1 : Fin (mAnnuli 11) := ⟨1, by rw [hm2]; norm_num⟩
-    have hne01 : e0 ≠ e1 := by intro h; have := congrArg Fin.val h; simp [e0, e1] at this
+    have hne01 : e0 ≠ e1 := by intro h; have := congrArg Fin.val h; simp [e0] at this
     have hss := fun h => hne01 (ssValue_injective Γ h)
     rcases hSSV e0 with h0 | h0 <;> rcases hSSV e1 with h1 | h1
     · exact absurd (h0.trans h1.symm) hss
@@ -380,18 +381,18 @@ theorem solution
   have hdk : ∀ i j, ((d i j).val : ResidueField ↥A) = ((W811.dn n₁ n₂ n₃ (σ i) (σ j) : ℕ) : ResidueField ↥A) :=
     fun i j => by rw [hdv]
   have hZ0 : (zeroChart Γ).residue ⟨goodFamilyZero D' 0, hint' 0⟩ = 1 := by
-    rw [hRZ, sum3]; simp [hdk, hσ0, hσ2, hσ3, hh0, hh₂, hh₃, W811.dn, hgb0raw, hgb]
+    rw [hRZ, sum3]; simp [hdk, hσ0, hσ2, hh0, hh₂, hh₃, W811.dn, hgb0raw, hgb]
   have hZ2 : (zeroChart Γ).residue ⟨goodFamilyZero D' l₂, hint' l₂⟩
       = algebraMap (ResidueField ↥A) _ (n₁ : ResidueField ↥A) + gb l₂ := by
-    rw [hRZ, sum3]; simp [hdk, hσ0, hσ2, hσ3, hh0, hh₂, hh₃, W811.dn, hgb0raw, hgb]
+    rw [hRZ, sum3]; simp [hdk, hσ0, hσ2, hh0, hh₂, hh₃, W811.dn, hgb0raw, hgb]
   have hZ3 : (zeroChart Γ).residue ⟨goodFamilyZero D' l₃, hint' l₃⟩
       = algebraMap (ResidueField ↥A) _ (n₂ : ResidueField ↥A) * gb l₂ + gb l₃ := by
-    rw [hRZ, sum3]; simp [hdk, hσ0, hσ2, hσ3, hh0, hh₂, hh₃, W811.dn, hgb0raw, hgb]
+    rw [hRZ, sum3]; simp [hdk, hσ0, hσ2, hσ3, hh0, hh₂, hh₃, W811.dn, hgb]
   have hI2 : (infChart Γ).residue ⟨D'.t l₂, hintI' l₂⟩
       = tb l₂ + algebraMap (ResidueField ↥A) _ (n₃ : ResidueField ↥A) * tb l₃ := by
-    rw [hRI, sum3]; simp [hdk, hσ0, hσ2, hσ3, hh0, hh₂, hh₃, W811.dn, htb]
+    rw [hRI, sum3]; simp [hdk, hσ2, hσ3, hh0, hh₂, hh₃, W811.dn, htb]
   have hI3 : (infChart Γ).residue ⟨D'.t l₃, hintI' l₃⟩ = tb l₃ := by
-    rw [hRI, sum3]; simp [hdk, hσ0, hσ2, hσ3, hh0, hh₂, hh₃, W811.dn, htb]
+    rw [hRI, sum3]; simp [hdk, hσ0, hσ3, hh0, hh₂, hh₃, W811.dn, htb]
 
   have hw0 : ∀ e, ssValue Γ e = 0 → jWidth (ssValue Γ e) = 3 := fun e h => by rw [h]; simp [jWidth]
   have hw1 : ∀ e, ssValue Γ e = 1728 → jWidth (ssValue Γ e) = 2 := fun e h => by rw [h]; simp [jWidth, h1728]

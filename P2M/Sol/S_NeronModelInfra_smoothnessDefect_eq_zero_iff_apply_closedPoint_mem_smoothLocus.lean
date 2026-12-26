@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_SmoothnessDefect
-import Theorems.Thm_Algebra_isSmoothAt_of_le_of_finrank_tensorProduct_kaehlerDifferential_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_SmoothnessDefect
+public import Theorems.Thm_Algebra_isSmoothAt_of_le_of_finrank_tensorProduct_kaehlerDifferential_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_smoothnessDefect_eq_zero_iff_apply_closedPoint_mem_smoothLocus
 
 set_option autoImplicit false
@@ -21,7 +26,7 @@ theorem stalkMap_toStalk (x : X) (r : R) :
   rw [stalkAlgebraMap_apply]
   have h := Scheme.Hom.germ_stalkMap f ⊤ x trivial
   have h2 := congrArg (fun φ => φ.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom r)) h
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h2
+  simp only [RingHom.coe_comp, Function.comp_apply] at h2
   exact h2
 
 theorem mem_smoothLocus_iff [LocallyOfFinitePresentation f] (x : X) :

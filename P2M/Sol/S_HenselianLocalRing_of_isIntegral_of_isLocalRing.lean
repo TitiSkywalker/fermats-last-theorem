@@ -1,7 +1,11 @@
-import Mathlib
-import Theorems.Thm_HenselianLocalRing_of_moduleFinite_of_isLocalRing
-import Theorems.Thm_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HenselianLocalRing_of_moduleFinite_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HenselianLocalRing_of_isIntegral_of_isLocalRing
 
 set_option autoImplicit false
@@ -35,8 +39,8 @@ theorem isLocalRing_subalgebra {R : Type u} [CommRing R] [HenselianLocalRing R]
       show (x : S) * (x : S) = x
       rw [← Subalgebra.coe_mul, hx.eq]
     rcases eq_zero_or_eq_one_of_isIdempotentElem (x : S) hxS with h | h
-    · left; exact Subtype.ext (by simpa using h)
-    · right; exact Subtype.ext (by simpa using h)
+    · left; exact Subtype.ext (h)
+    · right; exact Subtype.ext (h)
   have he1 : ∀ m, e m = 1 := fun m =>
     (hidem (e m) (hce.idem m)).resolve_left (fun h0 => hnot m (by rw [h0]; exact (m.asIdeal).zero_mem))
   have hsub : ∀ m m' : MaximalSpectrum S₀, m = m' := by

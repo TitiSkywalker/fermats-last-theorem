@@ -1,4 +1,10 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField IsDedekindDomain Matrix
 open scoped InnerProductSpace

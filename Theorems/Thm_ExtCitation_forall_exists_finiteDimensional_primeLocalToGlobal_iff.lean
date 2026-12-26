@@ -1,6 +1,12 @@
-import Definitions.Def_ExtEndgame_ProductionDatum
-import P2M.Util
-import P2M.Sol.S_ExtCitation_forall_exists_finiteDimensional_primeLocalToGlobal_iff
+module
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import P2M.Util
+public import P2M.Sol.S_ExtCitation_forall_exists_finiteDimensional_primeLocalToGlobal_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory ExtCitation

@@ -1,21 +1,23 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
 
-import Theorems.Thm_DrinfeldCurve_LocalChart_branchPrimes_of_sub_drinfeldForm_mem_pow
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_coeff_eq_algebraMap_of_mem_chartAlgFin
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_forall_coeff_mem_maximalIdeal_iff_of_isLevelAutAt_T_zpow_inv_of_exists_ringHom
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_isPrime_comap_drinfeldChart_eq_of_isPrime_le_ne_twoChartIntegralModel
-import Theorems.Thm_WeierstrassCurve_j_pow_q_sq_eq_j_of_forall_q_zsmul_eq_zero
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_mem_of_forall_coeff_mem_maximalIdeal_of_mem_ssJSet_twoChartIntegralModel
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_isLevelAutAt_of_mem_gamma0_of_exists_ringHom
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_isLevelAutAt_unique_mul_one_of_exists_ringHom
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_atPrime_of_iotaFin_apply_eq
-import P2M.Util
+public import Theorems.Thm_DrinfeldCurve_LocalChart_branchPrimes_of_sub_drinfeldForm_mem_pow
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_coeff_eq_algebraMap_of_mem_chartAlgFin
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_forall_coeff_mem_maximalIdeal_iff_of_isLevelAutAt_T_zpow_inv_of_exists_ringHom
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_isPrime_comap_drinfeldChart_eq_of_isPrime_le_ne_twoChartIntegralModel
+public import Theorems.Thm_WeierstrassCurve_j_pow_q_sq_eq_j_of_forall_q_zsmul_eq_zero
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_mem_of_forall_coeff_mem_maximalIdeal_of_mem_ssJSet_twoChartIntegralModel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_forall_mem_comap_drinfeldChart_iff_forall_coeff_mem_maximalIdeal_of_linearPart_riders_twoChartIntegralModel
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.FullLevel.SemistableCovering.instAlgebraSS ModularCurve.FullLevel.SemistableCovering.instFieldIg ModularCurve.FullLevel.SemistableCovering.instFieldSS ModularCurve.FullLevel.SemistableCovering.instAlgebraIg HomogeneousIdealQuotientGrading.quotGradingSubmoduleGradedMonoid HomogeneousIdealQuotientGrading.quotGradingGradedMonoid HomogeneousIdealQuotientGrading.quotGradingSubmoduleGradedAlgebraOfHomogeneous HomogeneousIdealQuotientGrading.quotGradingGradedRingOfHomogeneous AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver ModularCurve.LevelModuliDatum.Twist.instCommRing ModularCurve.LevelModuliDatum.Twist.instAlgebra ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup
 attribute [-instance] ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ValuationSubring.instIsAlgClosedResidueField ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid CuspForm.instModuleZModIntTwoCuspForms CuspForm.instAddCommGroupIntTwoCuspForms ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent CuspForm.instModuleTwoCuspForms CuspForm.instIsScalarTowerTwoCuspForms CuspForm.instAddCommGroupTwoCuspForms CuspForm.instIsScalarTowerSelfTwoCuspForms CuspForm.instModuleQuotientTwoCuspForms CuspForm.GammaH_finiteIndex ModularCurve.LevelModuliPackageAbs.instCommRing ModularCurve.LevelModuliPackageAbs.instAlgebra WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀
@@ -76,7 +78,7 @@ theorem coeffMap_injective {R L : Type} [CommRing R] [CommRing L] (ι : R →+* 
   ext n
   apply hι
   have := congrArg (fun s => HahnSeries.coeff s n) h
-  simpa [coeffMap_coeff] using this
+  simpa using this
 
 theorem exists_ringHom_coeffMap_comp_eq {R L B : Type} [CommRing R] [CommRing L] [CommRing B]
     (ι : R →+* L) (hι : Function.Injective ι) (v : B →+* LaurentSeries L)
@@ -315,7 +317,7 @@ theorem solution
     · intro h n
       refine ⟨(τA x).coeff n, ?_, hcoefτ n⟩
       have := congrArg (fun s => HahnSeries.coeff s n) h
-      simp only [red, RingHom.coe_comp, Function.comp_apply, ModularCurve.coeffMap_coeff,
+      simp only [red, RingHom.coe_comp, ModularCurve.coeffMap_coeff,
         HahnSeries.coeff_zero] at this
       exact (IsLocalRing.residue_eq_zero_iff _).mp this
     · intro h
@@ -557,7 +559,7 @@ theorem solution
     have : Ideal.map (θ : S →+* S) 𝔑 ≤ 𝔑 := by
       rw [Ideal.map_span, Ideal.span_le]
       rintro _ ⟨g, hg, rfl⟩
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg
+      simp only [Set.mem_insert_iff] at hg
       rcases hg with rfl | rfl
       · exact hgen 0
       · exact hgen 1
@@ -579,7 +581,7 @@ theorem solution
     have h𝔑Q : 𝔑 ≤ Q := by
       rw [Ideal.span_le]
       intro s hs
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hs
+      simp only [Set.mem_insert_iff] at hs
       rcases hs with rfl | rfl
       · exact h0
       · exact h1
@@ -637,7 +639,7 @@ theorem solution
       have H2 := congrArg (fun w : W => mkS (MvPowerSeries.C w)) hw₂
       simp only [map_add, map_mul, map_sub] at H1 H2
       rw [e1, hθX0, hθX1, map_add mkS _ h', hh'eq]
-      simp only [map_add, map_mul, map_sub]
+      simp only [map_add, map_mul]
       linear_combination (mkS (MvPowerSeries.X 0)) * H1 + (mkS (MvPowerSeries.X 1)) * H2
     rw [hcalc] at hθg
     have hcorr : mkS (MvPowerSeries.C (σ ϖ)) * mkS (MvPowerSeries.C w₁ * MvPowerSeries.X 0 + MvPowerSeries.C w₂ * MvPowerSeries.X 1) ∈ Q :=

@@ -1,8 +1,14 @@
-import Mathlib.Data.Int.GCD
-import Mathlib.Tactic.IntervalCases
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
-import P2M.Util
+module
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Tactic.IntervalCases
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMIsogeny
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_P_eq_mapPt_of_isIsogenyPair_pow_of_coprime_of_intCast_mem
 
 set_option autoImplicit false
@@ -108,7 +114,7 @@ theorem act_natCast (h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ) (n : ℕ) (hn : ((n : ℚ
     pushPt (E.act ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩) (E.act_over _) P = nsmulPt E.L t n P := by
   have he : (⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩ : ↥Λ) = n • (⟨1, h1⟩ : ↥Λ) := by
     apply Subtype.ext
-    simp [nsmul_eq_mul, QuaternionAlgebra.coe_natCast]
+    simp [QuaternionAlgebra.coe_natCast]
   rw [he, act_nsmul]
   congr 1
   exact (mapPt_congr (E.act_one h1) _ (by rw [Category.id_comp]) P).trans (mapPt_id _ P)
@@ -127,8 +133,8 @@ theorem solution
     (P : E.FullLevel m) :
     ∃ P' : E'.FullLevel m, P'.P = mapPt φ hφ P.P := by
   obtain ⟨hφ₀, hψ, hmulφ, hmulψ, hlinφ, hlinψ, hdeg⟩ := hiso
-  have h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ := by simpa using hΛℤ 1
-  have hd : (((r ^ d : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by simpa using hΛℤ (r ^ d : ℕ)
+  have h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ 1
+  have hd : (((r ^ d : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ (r ^ d : ℕ)
   obtain ⟨hφψ, hψφ⟩ := hdeg hd
 
   have hmulφ' : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t E.f),

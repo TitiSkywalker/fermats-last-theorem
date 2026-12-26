@@ -1,12 +1,16 @@
-import Definitions.Def_NumberTheory_DedekindSum
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Data.ZMod.Basic
-import P2M.Util
+module
+public import Definitions.Def_NumberTheory_DedekindSum
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Data.ZMod.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_rademacher_phi_level_witness_seven
 
 set_option autoImplicit false
@@ -403,8 +407,7 @@ theorem dedekindSum_add_dedekindSum (h k : ℕ) (hh : 0 < h) (hk : 0 < k)
           - 3 * (h : ℚ) ^ 2 * (k : ℚ) ^ 2) / (12 * (h : ℚ) ^ 2 * (k : ℚ) ^ 2) := by
     field_simp
     ring
-  rw [hRHS, eq_div_iff (by
-    exact mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 2 hh0)) (pow_ne_zero 2 hk0))]
+  rw [hRHS, eq_div_iff (mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 2 hh0)) (pow_ne_zero 2 hk0))]
   linear_combination hmain
 
 section Closures

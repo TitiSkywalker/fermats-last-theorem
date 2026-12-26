@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_ramificationIndexAlong_pointEquivPlace_eq_one_of_formallyUnramified
 
 set_option autoImplicit false
@@ -127,7 +133,7 @@ theorem solution
       φ (M'.ffEquiv.symm (algebraMap S' M'.C.functionField t))
     rw [algebraMap_stalkMap πM hξ x₀ t, hB]
     simp only [RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, Function.comp_apply, RingHom.coe_coe,
-      AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, RingEquiv.symm_apply_apply]
+      AlgHom.coe_toRingHom, RingEquiv.symm_apply_apply]
     try rfl
 
   set w : Place K L := M.pointEquivPlace y with hw

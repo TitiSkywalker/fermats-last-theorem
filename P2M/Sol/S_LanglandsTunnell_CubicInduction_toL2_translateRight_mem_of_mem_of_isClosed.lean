@@ -1,69 +1,18 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Definitions.Def_NumberField_AdelicLevel
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.Instances.RealVectorSpace
-import Mathlib.Topology.Algebra.Group.Quotient
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.Analysis.Normed.Group.Ultra
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Topology.Algebra.ConstMulAction
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
-import Mathlib.Data.Matrix.Basis
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Topology.Algebra.Monoid
-import Mathlib.Topology.UrysohnsLemma
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Algebra.Group.Units.Equiv
-import Mathlib.Analysis.Normed.Operator.Extend
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Topology.UniformSpace.UniformApproximation
-import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Analysis.InnerProductSpace.LinearMap
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.GroupTheory.Complement
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.Topology.Separation.Hausdorff
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_translateRight_mem_cuspFunctions_norm_toL2_eq_and_continuous
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar_finThree_rat
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_translateRight_mem_cuspFunctions_norm_toL2_eq_and_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_toL2_translateRight_mem_of_mem_of_isClosed
@@ -918,7 +867,7 @@ private theorem inner_apply_eq_integral (hR : RightTranslationLaw ω a b Φ₀) 
       (continuous_weakFunctional hR hφ h) ?_
     funext f
     obtain ⟨hRF, hTF⟩ := hT (f : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) f.2
-    simp only [Function.comp_apply, weakFunctional_apply]
+    simp only [Function.comp_apply]
     rw [show (isDenseIsometricAction hR).gen f =
         ⟨toL2 ω a b Φ₀ ⟨(f : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ), f.2.1⟩,
           toL2_mem_cuspidalSubspace_of_mem_cuspFunctions ω a b Φ₀ f.2⟩ from rfl, hTF,
@@ -1015,7 +964,7 @@ private theorem exists_isSmoothingKernel_forall_apply_ne_zero (hR : RightTransla
     exact integral_nonneg fun g => hpt g
   have hre := congrArg Complex.re key
   rw [hsplit, Complex.add_re, Complex.re_ofReal_mul, Complex.zero_re] at hre
-  nlinarith [hnonneg, mul_pos hk0 hφpos]
+  linarith [hnonneg, mul_pos hk0 hφpos]
 
 end NonVanishing
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_toL2_translateRight_mem_of_mem_of_isClosed.AdelicSigmaCompact P2MW.S_LanglandsTunnell_CubicInduction_toL2_translateRight_mem_of_mem_of_isClosed.DenseUnitaryExtension.IsDenseIsometricAction P2MW.S_LanglandsTunnell_CubicInduction_toL2_translateRight_mem_of_mem_of_isClosed.DenseUnitaryExtension P2MW.S_LanglandsTunnell_CubicInduction_toL2_translateRight_mem_of_mem_of_isClosed.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_toL2_translateRight_mem_of_mem_of_isClosed.LanglandsTunnell.CubicInduction"
@@ -1583,12 +1532,12 @@ private def archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) : Matr
 private theorem mapMatrix_arch_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (AdelicLevel.adeleArch (𝓞 ℚ) ℚ).mapMatrix (archMat3 g) = g := by
   ext i j
-  simp [archMat3, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply]
+  simp [archMat3, RingHom.mapMatrix_apply, AdelicLevel.adeleArch_apply]
 
 private theorem mapMatrix_fin_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix (archMat3 g) = 1 := by
   ext i j
-  simp [archMat3, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply]
+  simp [archMat3, RingHom.mapMatrix_apply, AdelicLevel.adeleFin_apply]
 
 private theorem archMat3_one : archMat3 1 = 1 :=
   matrixAdele_ext (Fin 3) (𝓞 ℚ) ℚ (by rw [mapMatrix_arch_archMat3, map_one])
@@ -1834,8 +1783,7 @@ private theorem isCompact_preimage_archEntries3 {T : Set (Fin 3 → Fin 3 → �
   have hof : Continuous fun x : T => Matrix.of x.1 := continuous_subtype_val
   have hinv : Continuous fun x : T => (Matrix.of x.1)⁻¹ := by
     refine continuous_iff_continuousAt.mpr fun x => ?_
-    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := by
-      simpa using NormedRing.inverse_continuousAt (hdet x).unit
+    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := NormedRing.inverse_continuousAt (hdet x).unit
     exact (continuousAt_matrix_inv (Matrix.of x.1) hc).comp (f := fun x : T => Matrix.of x.1) hof.continuousAt
   have hj : Continuous j := by
     refine Units.continuous_iff.mpr ⟨?_, ?_⟩
@@ -1927,7 +1875,7 @@ private theorem exists_isSmoothingKernel_support_subset {r : ℝ} (hr : 0 < r)
     by_cases hg : g ∈ S
     · refine ⟨?_, ?_⟩
       · simp only [Set.indicator_of_mem hg, mul_one, α, Complex.ofReal_re]
-      · simp only [Set.indicator_of_mem hg, mul_one, α, Complex.ofReal_re]
+      · simp only [Set.indicator_of_mem hg, mul_one, Complex.ofReal_re]
         exact f.nonneg
     · simp [Set.indicator_of_notMem hg]
   · intro g hg
@@ -2165,7 +2113,7 @@ private theorem eq_of_forall_dist_le_stageRadius {x y : Fin 3 → Fin 3 → ℝ}
   have h1 := (div_lt_iff₀ hd).mp hn
   have h2 := h n
   rw [stageRadius, le_div_iff₀ (by positivity)] at h2
-  nlinarith
+  linarith
 
 private theorem archEntries_eq_archEntries3 (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
     archEntries g = archEntries3 (archComponent3 (𝓞 ℚ) ℚ g) :=
@@ -2332,7 +2280,7 @@ private theorem exists_isSmoothArchFactor_support_subset {r : ℝ} (hr : 0 < r) 
     have hm' : m ∈ tsupport (f : (Fin 3 → Fin 3 → ℝ) → ℝ) := subset_tsupport _ hm
     rw [f.tsupport_eq] at hm'
     exact closedBall_subset_ball (by show 3 * ρ / 4 < ρ; linarith) hm'
-  refine ⟨fun m => ((f m : ℝ) : ℂ), ?_, fun m => ⟨by simp, by simpa using f.nonneg⟩, fun m hm => ?_, ?_⟩
+  refine ⟨fun m => ((f m : ℝ) : ℂ), ?_, fun m => ⟨by simp, f.nonneg⟩, fun m hm => ?_, ?_⟩
   · refine ⟨Complex.ofRealCLM.contDiff.comp f.contDiff, f.hasCompactSupport.comp_left Complex.ofReal_zero, ?_⟩
     intro m hm
     have hm' : m ∈ tsupport f := tsupport_comp_subset Complex.ofReal_zero (f : _ → ℝ) hm
@@ -2721,4 +2669,4 @@ theorem solution
     exact integral_nonneg fun v => hpt v
   have hre := congrArg Complex.re key
   rw [hsplit, Complex.add_re, Complex.re_ofReal_mul, Complex.zero_re] at hre
-  nlinarith [hnonneg, mul_pos hk₀0 hφpos]
+  linarith [hnonneg, mul_pos hk₀0 hφpos]

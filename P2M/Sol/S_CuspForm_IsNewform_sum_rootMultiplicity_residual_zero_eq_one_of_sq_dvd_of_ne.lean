@@ -1,14 +1,13 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_Newforms
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Algebra.Polynomial.Roots
-import Theorems.Thm_CuspForm_IsNewform_qCoeff_eq_zero_and_sq_eq_one_and_not_residual_zero_of_mem_roots_of_ne
-import Theorems.Thm_IsDiscreteValuationRing_eq_of_monic_aeval_eq_zero_map_residue_eq_pow
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_Newforms
+public import Theorems.Thm_CuspForm_IsNewform_qCoeff_eq_zero_and_sq_eq_one_and_not_residual_zero_of_mem_roots_of_ne
+public import Theorems.Thm_IsDiscreteValuationRing_eq_of_monic_aeval_eq_zero_map_residue_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_sum_rootMultiplicity_residual_zero_eq_one_of_sq_dvd_of_ne
 attribute [-simp] CuspForm.coe_heckeULowerLin_apply ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat CuspForm.coe_traceLin_apply PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 
@@ -117,8 +116,7 @@ theorem solution
     have hm0 : Mg.factorization q = 0 := by omega
     have hqMg : ¬ q ∣ Mg := fun h => by
       have := (Nat.Prime.dvd_iff_one_le_factorization hq hMg0).mp h; omega
-    simp only [hm0, dif_neg hqMg, if_neg hqMg, Nat.sub_zero, show ¬ ((2 : ℕ) = 0) from by decide,
-      if_false, show (2 : ℕ) - 1 = 1 from rfl, pow_one]
+    simp only [hm0, dif_neg hqMg, if_neg hqMg, Nat.sub_zero, if_false, show (2 : ℕ) - 1 = 1 from rfl, pow_one]
     refine key _ ?_ (hC hqMg)
     simp [hq.ne_zero]
   rcases Nat.lt_or_ge (Mg.factorization q) 2 with hm' | hm'
@@ -155,7 +153,7 @@ theorem solution
       apply Subtype.ext
       rw [RingHom.coe_rangeRestrict, hchigU q hq hqMg, hA hq2Mg]
       rfl
-    simp only [hm2, dif_pos hqMg, Nat.sub_self, if_true, hU]
+    simp only [hm2, dif_pos hqMg, if_true, hU]
     rw [map_zero ι]
     have hX : (X - C 0 : Polynomial (AlgebraicClosure (FractionRing 𝒪))) = X * 1 := by
       rw [C_0, sub_zero, mul_one]

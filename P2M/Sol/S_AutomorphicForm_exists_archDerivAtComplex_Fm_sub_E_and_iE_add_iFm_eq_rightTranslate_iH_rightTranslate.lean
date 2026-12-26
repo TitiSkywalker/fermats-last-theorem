@@ -1,12 +1,15 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_archDerivAtComplex_Fm_sub_E_and_iE_add_iFm_eq_rightTranslate_iH_rightTranslate
 
 set_option autoImplicit false
@@ -119,14 +122,14 @@ theorem K2m_det : K2m.det = 1 := by
   norm_num [Complex.ext_iff, K2m, Matrix.det_fin_two]
 
 theorem K1m_rows (a b : ℂ) : ‖a * K1m 0 0 + b * K1m 1 0‖ ^ 2 + ‖a * K1m 0 1 + b * K1m 1 1‖ ^ 2 = ‖a‖ ^ 2 + ‖b‖ ^ 2 := by
-  simp only [K1m, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+  simp only [K1m, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
     Matrix.cons_val_fin_one, Complex.sq_norm, Complex.normSq_apply]
   simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.div_re, Complex.div_im,
     Complex.neg_re, Complex.neg_im, Complex.one_re, Complex.one_im, Complex.I_re, Complex.I_im, Complex.sub_re,
     Complex.sub_im, Complex.normSq_apply, Complex.re_ofNat, Complex.im_ofNat]
   ring
 theorem K2m_rows (a b : ℂ) : ‖a * K2m 0 0 + b * K2m 1 0‖ ^ 2 + ‖a * K2m 0 1 + b * K2m 1 1‖ ^ 2 = ‖a‖ ^ 2 + ‖b‖ ^ 2 := by
-  simp only [K2m, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+  simp only [K2m, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
     Matrix.cons_val_fin_one, Complex.sq_norm, Complex.normSq_apply]
   simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.div_re, Complex.div_im,
     Complex.neg_re, Complex.neg_im, Complex.one_re, Complex.one_im, Complex.I_re, Complex.I_im, Complex.sub_re,

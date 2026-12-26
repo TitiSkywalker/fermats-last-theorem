@@ -1,10 +1,13 @@
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.NumberTheory.Divisors
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Algebra.Algebra.Subalgebra.Basic
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.NumberTheory.Divisors
+public import Mathlib.Analysis.Complex.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_mem_span_prod_apply_and_finrank_iInf_eigenspace_le_one_of_divisorString
 
 set_option autoImplicit false

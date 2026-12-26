@@ -1,13 +1,16 @@
-import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.RingTheory.Ideal.Colon
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib.RingTheory.Noetherian.Nilpotent
-import Mathlib.Algebra.Polynomial.Div
-import Theorems.Thm_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular
-import P2M.Util
+module
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Mathlib.RingTheory.Noetherian.Nilpotent
+public import Theorems.Thm_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_quotient_mk_det_mem_of_ne_bot
 
 universe u
@@ -128,7 +131,7 @@ variable {n : ℕ}
 theorem setOf_mem_take_ofFn {α : Type*} (y : Fin n → α) (j : ℕ) :
     {r | r ∈ (List.ofFn y).take j} = y '' {i : Fin n | (i : ℕ) < j} := by
   ext r
-  simp only [Set.mem_setOf_eq, Set.mem_image, List.mem_iff_getElem, List.length_take, List.length_ofFn,
+  simp only [Set.mem_image, List.mem_iff_getElem, List.length_take, List.length_ofFn,
     List.getElem_take, List.getElem_ofFn]
   constructor
   · rintro ⟨i, hi, rfl⟩

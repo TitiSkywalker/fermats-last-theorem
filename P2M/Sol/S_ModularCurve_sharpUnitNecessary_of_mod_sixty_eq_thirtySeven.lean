@@ -1,9 +1,13 @@
-import Definitions.Def_ModularCurve_EtaQuotient
-import Definitions.Def_NumberTheory_DedekindSum
-import Mathlib.Data.Int.ModEq
-import Theorems.Thm_ModularCurve_sharpUnitNecessary_of_witness
-import Theorems.Thm_rademacher_phi_level_witness_mod_sixty_eq_thirtySeven
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EtaQuotient
+public import Definitions.Def_NumberTheory_DedekindSum
+public import Theorems.Thm_ModularCurve_sharpUnitNecessary_of_witness
+public import Theorems.Thm_rademacher_phi_level_witness_mod_sixty_eq_thirtySeven
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_sharpUnitNecessary_of_mod_sixty_eq_thirtySeven
 
 set_option autoImplicit false
@@ -44,8 +48,7 @@ theorem sharpUnitNecessary_of_mod_sixty_eq_thirtySeven (i : ℕ) : SharpUnitNece
   obtain ⟨hδ, hcop⟩ := etaPhase_witness_mod60_37 i
   refine sharpUnitNecessary_of_witness (60 * i + 37) (by omega) ((24 * i + 15 : ℕ) : ℤ) 5 1 one_pos
     (modEq_helper _ _ _ 2 (by push_cast; ring)) (-(3 * (i : ℤ) + 2)) ?_ ?_
-  · simpa only [mul_one, Int.cast_neg, Int.cast_add, Int.cast_mul, Int.cast_ofNat, Int.cast_natCast,
-      Int.cast_one] using hδ
+  · simpa only [mul_one, Int.cast_neg, Int.cast_add, Int.cast_mul, Int.cast_ofNat, Int.cast_one] using hδ
   · exact hcop
 
 end N

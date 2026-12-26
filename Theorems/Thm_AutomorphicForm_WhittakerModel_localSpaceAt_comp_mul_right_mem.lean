@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_WhittakerModelMultiplicityOne
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_WhittakerModel_localSpaceAt_comp_mul_right_mem
+module
+public import Definitions.Def_AutomorphicForm_WhittakerModelMultiplicityOne
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_WhittakerModel_localSpaceAt_comp_mul_right_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

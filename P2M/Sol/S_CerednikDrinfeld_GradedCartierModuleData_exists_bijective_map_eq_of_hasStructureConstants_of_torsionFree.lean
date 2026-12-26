@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Theorems.Thm_WittVector_exists_forall_ghostComponent_eq_of_sub_frobeniusLift_mem
-import Theorems.Thm_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Theorems.Thm_WittVector_exists_forall_ghostComponent_eq_of_sub_frobeniusLift_mem
+public import Theorems.Thm_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_GradedCartierModuleData_exists_bijective_map_eq_of_hasStructureConstants_of_torsionFree
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ theorem eq_teichmuller_add_verschiebung_shift (w : WittVector p R) :
     ext n
     simp only [WittVector.tail, WittVector.select, WittVector.coeff_mk]
     cases n with
-    | zero => simp [WittVector.verschiebung_coeff_zero]
+    | zero => simp
     | succ n => simp [WittVector.verschiebung_coeff_succ, WittVector.shift_coeff, Nat.add_comm]
   rw [hi, ht] at h
   exact h.symm
@@ -204,7 +209,7 @@ theorem ev_scons (δ : Fin 2 → D.M) (K : ℕ) (e : Fin 2 → B) (c : ℕ → F
   rw [ev_succ]; rfl
 
 theorem ev_const_zero (δ : Fin 2 → D.M) (K : ℕ) : ev D δ K (fun _ _ => 0) = 0 := by
-  simp [ev, WittVector.teichmuller_zero]
+  simp [ev]
 
 end ev
 
@@ -252,7 +257,7 @@ theorem mem_S_V {K : ℕ} {z : D.M} {z' : D'.M}
     (hz : (z, z') ∈ S D D' γ γ' K) :
     (D.verschiebung z, D'.verschiebung z') ∈ S D D' γ γ' (K + 1) := by
   have h := mem_S_cons D D' γ γ' hz (fun _ => 0)
-  simpa [WittVector.teichmuller_zero] using h
+  simpa using h
 
 theorem zero_mem_S (K : ℕ) : ((0 : D.M), (0 : D'.M)) ∈ S D D' γ γ' K := by
   have h := mem_S_iterate D D' γ γ' K 0 0
@@ -266,7 +271,7 @@ theorem sum_mem_of_add {K : ℕ}
     (∑ i ∈ s, f i, ∑ i ∈ s, f' i) ∈ S D D' γ γ' K := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using zero_mem_S D D' γ γ' K
+  | empty => exact zero_mem_S D D' γ γ' K
   | insert i s hi ih =>
     rw [Finset.sum_insert hi, Finset.sum_insert hi]
     exact hadd (h i (Finset.mem_insert_self i s)) (ih fun k hk => h k (Finset.mem_insert_of_mem hk))
@@ -619,7 +624,7 @@ theorem expd_unique (x : D.M) (c : Fin 2 → B) (y : D.M)
 
 omit hγ in
 theorem sum_teichmuller_zero : (∑ i : Fin 2, teichmuller p ((0 : Fin 2 → B) i) • γ i) = 0 := by
-  simp [teichmuller_zero]
+  simp
 
 include hγ in
 theorem expd_zero_of_eq (c : Fin 2 → B) (y : D.M)
@@ -634,9 +639,9 @@ theorem sum_two_of_eq_zero (π : Fin 2) (c : Fin 2 → B) (h : c (π + 1) = 0) :
     (∑ i : Fin 2, teichmuller p (c i) • γ i) = teichmuller p (c π) • γ π := by
   fin_cases π
   · have h' : c 1 = 0 := h
-    simp [Fin.sum_univ_two, h', teichmuller_zero]
+    simp [Fin.sum_univ_two, h']
   · have h' : c 0 = 0 := h
-    simp [Fin.sum_univ_two, h', teichmuller_zero]
+    simp [Fin.sum_univ_two, h']
 
 omit D hγ in
 theorem add_one_add_one (k : Fin 2) : k + 1 + 1 = k := by
@@ -672,7 +677,7 @@ theorem expd_graded (k : Fin 2) (x : D.M) (hx : x ∈ D.piece k) :
     rw [sum_two_of_eq_zero D (k + 1) c' hc'k, hc', Pi.single_eq_same]
   have hsum : (∑ i : Fin 2, teichmuller p (c i) • γ i) =
       teichmuller p (c k) • γ k + teichmuller p (c (k + 1)) • γ (k + 1) := by
-    fin_cases k <;> simp [Fin.sum_univ_two, add_comm]
+    fin_cases k <;> simp [add_comm]
   have hv'1 : teichmuller p (c (k + 1)) • γ (k + 1) + D.verschiebung u ∈ D.piece (k + 1) :=
     Submodule.add_mem _ (Submodule.smul_mem _ _ (hγ.1 (k + 1))) (D.verschiebung_mem k u hu)
   have hv'0 : teichmuller p (c (k + 1)) • γ (k + 1) + D.verschiebung u ∈ D.piece k := by
@@ -774,7 +779,7 @@ theorem map_S (γ : Fin 2 → D.M) (n : ℕ) (c : ℕ → Fin 2 → B) :
   unfold S
   rw [Finset.sum_range_succ', map_sum]
   simp only [Function.iterate_zero_apply]
-  have h0 : (∑ i : Fin 2, teichmuller p ((0 : Fin 2 → B) i) • γ i) = 0 := by simp [teichmuller_zero]
+  have h0 : (∑ i : Fin 2, teichmuller p ((0 : Fin 2 → B) i) • γ i) = 0 := by simp
   rw [h0, add_zero]
   refine Finset.sum_congr rfl fun m _ => ?_
   rw [Function.iterate_succ_apply']
@@ -787,15 +792,15 @@ theorem S_single (γ : Fin 2 → D.M) (i : Fin 2) (n : ℕ) :
       (∑ l : Fin 2, teichmuller p ((fun m l => if m = 0 ∧ l = i then (1 : B) else 0) (m + 1) l) • γ l)) = 0 := by
     refine Finset.sum_eq_zero fun m _ => ?_
     have : (∑ l : Fin 2, teichmuller p ((fun m l => if m = 0 ∧ l = i then (1 : B) else 0) (m + 1) l) • γ l) = 0 := by
-      simp [teichmuller_zero]
+      simp
     rw [this, iterate_zero']
   rw [hrest, zero_add, Function.iterate_zero_apply]
-  fin_cases i <;> simp [Fin.sum_univ_two, teichmuller_zero]
+  fin_cases i <;> simp [teichmuller_zero]
 
 theorem S_digits_zero (γ : Fin 2 → D.M) (N : ℕ) : S D γ N (0 : ℕ → Fin 2 → B) = 0 := by
   unfold S
   refine Finset.sum_eq_zero fun m _ => ?_
-  have : (∑ l : Fin 2, teichmuller p ((0 : ℕ → Fin 2 → B) m l) • γ l) = 0 := by simp [teichmuller_zero]
+  have : (∑ l : Fin 2, teichmuller p ((0 : ℕ → Fin 2 → B) m l) • γ l) = 0 := by simp
   rw [this, iterate_zero']
 
 end More
@@ -842,8 +847,7 @@ theorem eq_g (x : D.M) (x' : D'.M) (h : ∀ N, SD D (γ := γ) D' γ' N x x') : 
   have hc := (dig_unique D hγ N x c t ht).1
   exact ⟨t', by rw [ht', S_congr D' N c (dig D hγ x) hc]⟩
 
-theorem SD_zero_iff (x : D.M) (x' : D'.M) : SD D (γ := γ) D' γ' 0 x x' := by
-  exact ⟨0, ⟨x, by simp [S_zero]⟩, ⟨x', by simp [S_zero]⟩⟩
+theorem SD_zero_iff (x : D.M) (x' : D'.M) : SD D (γ := γ) D' γ' 0 x x' := ⟨0, ⟨x, by simp [S_zero]⟩, ⟨x', by simp [S_zero]⟩⟩
 
 end G
 p2m_reactivate "P2MW.S_CerednikDrinfeld_GradedCartierModuleData_exists_bijective_map_eq_of_hasStructureConstants_of_torsionFree.B28U3"
@@ -868,10 +872,10 @@ theorem sum_add_of_disjoint (D' : GradedCartierModuleData p B j) (γ' : Fin 2 �
   fin_cases π
   · have he' : e 1 = 0 := he
     have hf' : f 0 = 0 := hf
-    simp [Fin.sum_univ_two, he', hf', teichmuller_zero]
+    simp [he', hf', teichmuller_zero]
   · have he' : e 0 = 0 := he
     have hf' : f 1 = 0 := hf
-    simp [Fin.sum_univ_two, he', hf', teichmuller_zero, add_comm]
+    simp [Fin.sum_univ_two, he', hf', add_comm]
 
 theorem S_add_of_disjoint (D' : GradedCartierModuleData p B j) (γ' : Fin 2 → D'.M) (k : Fin 2)
     (e f : ℕ → Fin 2 → B) (he : ∀ m, e m (par k m + 1) = 0) (hf : ∀ m, f m (par k m) = 0) (N : ℕ) :

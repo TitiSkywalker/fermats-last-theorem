@@ -1,19 +1,18 @@
-import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Algebra.Polynomial.Lifts
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_WLight_frickeFunction_orbit_package
-import Theorems.Thm_WLight_exists_mdifferentiable_div_of_monicRel
-import Theorems.Thm_IsIntegral_mem_span_of_adjoin_simple_constants
-import Theorems.Thm_IsIntegral_mem_span_of_adjoin_simple_constants_transcendental
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+public import Theorems.Thm_WLight_frickeFunction_modularity_package
+public import Theorems.Thm_WLight_frickeFunction_orbit_package
+public import Theorems.Thm_WLight_exists_mdifferentiable_div_of_monicRel
+public import Theorems.Thm_IsIntegral_mem_span_of_adjoin_simple_constants
+public import Theorems.Thm_IsIntegral_mem_span_of_adjoin_simple_constants_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WLight_frickeFunction_intBaseChange
 
 set_option autoImplicit false
@@ -40,9 +39,9 @@ theorem mdifferentiable_eq_zero_or_eq_zero_of_mul_eq_zero {f g : ℍ → ℂ}
   have key := AnalyticOnNhd.eq_zero_or_eq_zero_of_mul_eq_zero (hf.analyticOnNhd hU)
     (hg.analyticOnNhd hU) (fun z hz ↦ by
       have := congrFun hfg (ofComplex z)
-      simpa using this) (convex_halfSpace_im_gt 0).isPreconnected
+      exact this) (convex_halfSpace_im_gt 0).isPreconnected
   rcases key with k | k
-  · left; funext τ; simpa [ofComplex_apply] using k (τ : ℂ) τ.im_pos
+  · left; funext τ; simpa using k (τ : ℂ) τ.im_pos
   · right; funext τ; simpa [ofComplex_apply] using k (τ : ℂ) τ.im_pos
 
 lemma mdiff_jf {jf : ℍ → ℂ}
@@ -279,8 +278,7 @@ def discPowForm (m : ℕ) : ModularForm 𝒮ℒ (12 * m) :=
 
 lemma discPowForm_coe (m : ℕ) : ⇑(discPowForm m) = ⇑CuspForm.discriminant ^ m := by
   funext z
-  simp [discPowForm, ModularForm.coe_mcast, ModularForm.coe_pow,
-    CuspForm.toModularFormₗ_apply]
+  simp [discPowForm, ModularForm.coe_mcast, ModularForm.coe_pow]
 
 lemma periodic_one_fn (c : ℝ) : Function.Periodic ((1 : ℍ → ℂ) ∘ ofComplex) c := fun _ => rfl
 
@@ -295,7 +293,7 @@ lemma periodic_discPow_comp_ofComplex (k : ℕ) (N : ℕ) :
     | succ k ih =>
       intro x
       have hx := (ih.mul h1) x
-      simp only [Function.comp_apply, Pi.mul_apply, Pi.pow_apply] at hx ⊢
+      simp only [Function.comp_apply, Pi.pow_apply] at hx ⊢
       rw [pow_succ, pow_succ]
       exact hx
   simpa using hk.nat_mul N
@@ -412,8 +410,8 @@ private lemma ratCoeff_pow {p : PowerSeries ℂ}
     intro n
     rw [pow_zero]
     by_cases hn : n = 0
-    · exact ⟨1, by simp [hn, PowerSeries.coeff_one]⟩
-    · exact ⟨0, by simp [PowerSeries.coeff_one, hn]⟩
+    · exact ⟨1, by simp [hn]⟩
+    · exact ⟨0, by simp [hn]⟩
   | succ k ih =>
     rw [pow_succ]
     exact ratCoeff_mul ih hp
@@ -579,7 +577,7 @@ lemma KPole.mul {K : IntermediateField ℚ ℂ} [NeZero N] {f g : ℍ → ℂ}
   have hshape : ((f * g) * ⇑CuspForm.discriminant ^ (m1 + m2) : ℍ → ℂ) =
       (f * ⇑CuspForm.discriminant ^ m1) * (g * ⇑CuspForm.discriminant ^ m2) := by
     funext τ
-    simp only [Pi.mul_apply, Pi.pow_apply, pow_add]
+    simp only [Pi.mul_apply, Pi.pow_apply]
     ring
   refine ⟨hf1.mul hg1, m1 + m2, ?_, ?_, ?_⟩
   · rw [hshape]
@@ -699,7 +697,7 @@ lemma periodic_of_kPoleAt {e : ℍ → ℂ} {m : ℕ} (h : KPoleAt K N m e) :
   intro w
   have h1 := h.1 w
   have h2 := periodic_discPow_comp_ofComplex m N w
-  simp only [Function.comp_apply, Pi.mul_apply, Pi.pow_apply] at h1 h2 ⊢
+  simp only [Function.comp_apply, Pi.mul_apply] at h1 h2 ⊢
   rw [h2] at h1
   exact mul_right_cancel₀ (pow_ne_zero m (by
     rw [CuspForm.coe_discriminant]; exact ModularForm.discriminant_ne_zero _)) h1
@@ -839,12 +837,11 @@ theorem transcendental_closureS (hg : GenMD jf fricke)
     rw [map_mul, map_pow, ι_algebraMap, hιa, mul_comm]
   have hrelF : ∑ i : Fin d, c ^ (i : ℕ) • (aH i : ℍ → ℂ) = 0 := by
     have h := congrArg (fun f : ↥holSub => (f : ℍ → ℂ)) hrelH
-    simp only [ZeroMemClass.coe_zero, AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul,
-      SubmonoidClass.coe_pow] at h
+    simp only [ZeroMemClass.coe_zero, AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul] at h
     rw [← h]
     refine Finset.sum_congr rfl fun i _ => ?_
     funext τ
-    simp only [Pi.smul_apply, Pi.mul_apply, Pi.pow_apply, smul_eq_mul]
+    simp only [Pi.smul_apply, Pi.mul_apply, smul_eq_mul]
     rfl
   have hall := eq_zero_of_const_relation hg hjf hkp hKF hc (fun i => (aH i : ℍ → ℂ)) haH hrelF
 
@@ -1085,9 +1082,9 @@ lemma isIntegral_closureT_of_monicRel (F : IntermediateField ℚ ℂ) {f : ℍ �
   have hrelH : (⟨f, hf⟩ : ↥holSub) ^ d + ∑ i : Fin d, ⟨_, hcmem i⟩ * (⟨f, hf⟩ : ↥holSub) ^ (i : ℕ) = 0 := by
     apply Subtype.ext
     simp only [AddMemClass.coe_add, SubmonoidClass.coe_pow, AddSubmonoidClass.coe_finsetSum,
-      MulMemClass.coe_mul, ZeroMemClass.coe_zero]
+      MulMemClass.coe_mul]
     funext τ
-    simp only [Pi.add_apply, Pi.pow_apply, Finset.sum_apply, Pi.mul_apply, Pi.zero_apply, hcval]
+    simp only [Pi.add_apply, Finset.sum_apply, Pi.mul_apply, Pi.zero_apply, hcval]
     exact hrel τ
   set a : ↥holSub := ⟨f, hf⟩ with ha
   have e1 : ι a ^ d = ι (a ^ d) := (map_pow ι a d).symm

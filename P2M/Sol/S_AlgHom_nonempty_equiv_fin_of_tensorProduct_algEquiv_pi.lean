@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgHom_nonempty_equiv_fin_of_tensorProduct_algEquiv_pi
 
 universe u v w w'
@@ -17,7 +23,7 @@ theorem exists_eq_evalAlgHom {Ω : Type*} [Field Ω] {d : ℕ} (F : (Fin d → �
 
   have hidem : ∀ j, F (Pi.single j 1) = 0 ∨ F (Pi.single j 1) = 1 := fun j => by
     have h : F (Pi.single j 1) * F (Pi.single j 1) = F (Pi.single j 1) := by
-      rw [← map_mul]; congr 1; ext k; by_cases hk : k = j <;> simp [Pi.single_apply, hk]
+      rw [← map_mul]; congr 1; ext k; by_cases hk : k = j <;> simp [Pi.single_apply]
     rcases mul_eq_zero.mp (by rw [mul_sub, mul_one, h, sub_self] : F (Pi.single j 1) * (F (Pi.single j 1) - 1) = 0)
       with h0 | h1
     · exact Or.inl h0
@@ -43,11 +49,11 @@ theorem exists_eq_evalAlgHom {Ω : Type*} [Field Ω] {d : ℕ} (F : (Fin d → �
     rw [map_mul, hj, mul_one, map_zero] at this
     exact this
   have hx : x = ∑ k, x k • (Pi.single k (1 : Ω) : Fin d → Ω) := by
-    ext l; simp [Finset.sum_apply, Pi.single_apply, Finset.sum_ite_eq]
+    ext l; simp [Finset.sum_apply, Pi.single_apply]
   rw [Pi.evalAlgHom_apply, hx, map_sum]
-  simp only [map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [map_smul, Finset.sum_apply, smul_eq_mul]
   rw [Finset.sum_eq_single j (fun k _ hk => by rw [horth k hk, mul_zero]) (fun h => absurd (Finset.mem_univ j) h),
-    Finset.sum_eq_single j (fun k _ hk => by simp [Pi.single_apply, hk]) (fun h => absurd (Finset.mem_univ j) h)]
+    Finset.sum_eq_single j (fun k _ hk => by simp [hk]) (fun h => absurd (Finset.mem_univ j) h)]
   simp [hj]
 
 noncomputable def equivFinOfPi (Ω : Type*) [Field Ω] (d : ℕ) : ((Fin d → Ω) →ₐ[Ω] Ω) ≃ Fin d := by

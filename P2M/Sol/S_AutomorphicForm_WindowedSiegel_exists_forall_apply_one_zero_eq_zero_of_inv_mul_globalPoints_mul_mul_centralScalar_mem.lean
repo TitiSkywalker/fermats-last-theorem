@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_WindowedSiegelSet
-import Definitions.Def_NumberField_AdelicHeight
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WindowedSiegelSet
+public import Definitions.Def_NumberField_AdelicHeight
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_WindowedSiegel_exists_forall_apply_one_zero_eq_zero_of_inv_mul_globalPoints_mul_mul_centralScalar_mem
 
 set_option autoImplicit false

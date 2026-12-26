@@ -1,8 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
 
 set_option autoImplicit false
@@ -22,7 +25,7 @@ private theorem globalPointsGL_upperUnipotent3 (a b c : ℚ) :
       upperUnipotent3 (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) a) (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) b)
         (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) c) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [globalPointsGL, Matrix.GeneralLinearGroup.map]
+  fin_cases i <;> fin_cases j <;> simp [globalPointsGL]
 
 section Periodic
 
@@ -79,7 +82,7 @@ private theorem norm_psiPadicFun {p : ℕ} [Fact p.Prime] (t : ℚ_[p]) : ‖psi
   have h := norm_exp_neg
     (((exists_pPow_approx t).choose : ℝ) / (p : ℝ) ^ (exists_pPow_approx t).choose_spec.choose)
   push_cast at h
-  simpa using h
+  exact h
 
 private theorem norm_psiV (v : IsDedekindDomain.HeightOneSpectrum (𝓞 ℚ)) (t : v.adicCompletion ℚ) :
     ‖psiV v t‖ = 1 := by

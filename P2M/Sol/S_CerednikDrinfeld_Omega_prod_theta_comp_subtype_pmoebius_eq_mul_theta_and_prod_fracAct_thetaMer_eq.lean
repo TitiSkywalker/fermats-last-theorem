@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_pmoebius
-import Theorems.Thm_CerednikDrinfeld_Omega_thetaMultipliable_of_isDiscrete_of_isExhausted
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_isThetaPair_thetaMer_eq_mk
-import Theorems.Thm_CerednikDrinfeld_Omega_thetaMer_mul_algebraMap_eq_of_isThetaPair
-import Theorems.Thm_CerednikDrinfeld_Omega_theta_mul_theta_basePoint
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
+public import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_pmoebius
+public import Theorems.Thm_CerednikDrinfeld_Omega_thetaMultipliable_of_isDiscrete_of_isExhausted
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_isThetaPair_thetaMer_eq_mk
+public import Theorems.Thm_CerednikDrinfeld_Omega_thetaMer_mul_algebraMap_eq_of_isThetaPair
+public import Theorems.Thm_CerednikDrinfeld_Omega_theta_mul_theta_basePoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_prod_theta_comp_subtype_pmoebius_eq_mul_theta_and_prod_fracAct_thetaMer_eq
 
 set_option autoImplicit false
@@ -84,7 +88,7 @@ theorem thetaFactor_mul_coe {a b z₀ z : K} (ha : a ∈ upperHalfPlane K₀ K) 
     (hz₀ : z₀ ∈ upperHalfPlane K₀ K) (hz : z ∈ upperHalfPlane K₀ K) (g : G) (γ' : Γ') :
     thetaFactor ρ a b z₀ z (g * (γ' : G)) =
       thetaFactor (ρ.comp Γ'.subtype) a b (pmoebius K₀ (ρ g)⁻¹ z₀) (pmoebius K₀ (ρ g)⁻¹ z) γ' := by
-  simp only [thetaFactor, MonoidHom.comp_apply, Subgroup.coe_subtype, map_mul]
+  simp only [thetaFactor, MonoidHom.comp_apply, map_mul]
   have ha' := pmoebius_mem_upperHalfPlane K₀ ha (ρ (γ' : G))
   have hb' := pmoebius_mem_upperHalfPlane K₀ hb (ρ (γ' : G))
   have ez : z = pmoebius K₀ (ρ g) (pmoebius K₀ (ρ g)⁻¹ z) := by

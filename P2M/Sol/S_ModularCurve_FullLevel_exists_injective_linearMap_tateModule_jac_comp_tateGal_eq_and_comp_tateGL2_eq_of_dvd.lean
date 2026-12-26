@@ -1,19 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_ModularCurve_FullLevel_coe_levelAutBar_apply_eq_coe_levelAutBar_apply_of_dvd_of_coe_eq
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_xHFunctionFieldBar
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
-import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
-import Theorems.Thm_AlgebraicCurve_fundamentalIdentityAlong
-import Theorems.Thm_AlgebraicCurve_normFormulaAlong
-import Theorems.Thm_AlgebraicCurve_sumRamificationInertia_of_fundamentalIdentity
-import Theorems.Thm_AlgebraicCurve_Place_deg_ne_zero_of_finiteDimensional_adjoin
-import Theorems.Thm_AlgebraicCurve_Pic0_pushforwardHom_pullbackHom
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_pullbackAlong_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Theorems.Thm_ModularCurve_FullLevel_coe_levelAutBar_apply_eq_coe_levelAutBar_apply_of_dvd_of_coe_eq
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_xHFunctionFieldBar
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
+public import Theorems.Thm_AlgebraicCurve_fundamentalIdentityAlong
+public import Theorems.Thm_AlgebraicCurve_normFormulaAlong
+public import Theorems.Thm_AlgebraicCurve_sumRamificationInertia_of_fundamentalIdentity
+public import Theorems.Thm_AlgebraicCurve_Place_deg_ne_zero_of_finiteDimensional_adjoin
+public import Theorems.Thm_AlgebraicCurve_Pic0_pushforwardHom_pullbackHom
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_pullbackAlong_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_injective_linearMap_tateModule_jac_comp_tateGal_eq_and_comp_tateGL2_eq_of_dvd
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint
@@ -92,11 +95,11 @@ theorem exists_crt {P M₁ : ℕ} [NeZero P] [NeZero M₁] (hcop : Nat.Coprime P
   obtain ⟨g₁, hg₁⟩ := ModularCurve.surjective_specialLinearGroup_map_zmod n Y
   have hent : ∀ i j : Fin 2, (SLq n g₁) i j = Y i j := fun i j => by rw [← hg₁]
   have h00 : (n : ℤ) ∣ (e * g 0 0 + f) - g₁ 0 0 :=
-    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [SLq_apply, Y] using hent 0 0)
+    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [Y] using hent 0 0)
   have h01 : (n : ℤ) ∣ (e * g 0 1) - g₁ 0 1 :=
-    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [SLq_apply, Y] using hent 0 1)
+    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [Y] using hent 0 1)
   have h10 : (n : ℤ) ∣ (e * g 1 0) - g₁ 1 0 :=
-    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [SLq_apply, Y] using hent 1 0)
+    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [Y] using hent 1 0)
   have h11 : (n : ℤ) ∣ (e * g 1 1 + f) - g₁ 1 1 :=
     (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [SLq_apply, Y] using hent 1 1)
   have hPn : (P : ℤ) ∣ n := by rw [hn]; push_cast; exact dvd_mul_right _ _
@@ -211,12 +214,12 @@ theorem mem_gammaH_levelH_iff (M : ℕ) (A : SL(2, ℤ)) :
     refine ⟨hA, ?_⟩
     rw [mem_levelH_iff] at hH
     have h := congrArg (fun u : (ZMod q)ˣ => (u : ZMod q)) hH
-    simpa [ZMod.unitsMap_def, Units.coe_map, CohCarrier.gamma0Units, Gamma0Map] using h
+    simpa [ZMod.unitsMap_def, Units.coe_map, Gamma0Map] using h
   · rintro ⟨hA, h1⟩
     refine ⟨hA, ?_⟩
     rw [mem_levelH_iff]
     ext
-    simpa [ZMod.unitsMap_def, Units.coe_map, CohCarrier.gamma0Units, Gamma0Map] using h1
+    simpa [ZMod.unitsMap_def, Units.coe_map, Gamma0Map] using h1
 
 omit [Fact q.Prime] in
 theorem gamma0_le_of_dvd {N N' : ℕ} (h : N ∣ N') : Gamma0 N' ≤ Gamma0 N := by

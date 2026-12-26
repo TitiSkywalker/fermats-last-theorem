@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_WeierstrassCurve_VeluOrderTwo
-import Definitions.Def_WeierstrassCurve_VeluPointMap2
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_ModularCurve_toricPoint_add_toricPoint_of_charZero
-import Theorems.Thm_ModularCurve_toricPoint_fst_coeff_mul
-import Theorems.Thm_ModularCurve_toricPoint_fst_coeff_of_not_dvd
-import Theorems.Thm_ModularCurve_toricPoint_fst_coeff_zero
-import Theorems.Thm_ModularCurve_toricPoint_snd_coeff_mul_eq_sum_divisors
-import Theorems.Thm_ModularCurve_toricPoint_snd_coeff_of_not_dvd
-import Theorems.Thm_ModularCurve_toricPoint_snd_coeff_zero
-import Theorems.Thm_ModularCurve_toricPoint_level_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_WeierstrassCurve_VeluOrderTwo
+public import Definitions.Def_WeierstrassCurve_VeluPointMap2
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_ModularCurve_toricPoint_add_toricPoint_of_charZero
+public import Theorems.Thm_ModularCurve_toricPoint_fst_coeff_mul
+public import Theorems.Thm_ModularCurve_toricPoint_fst_coeff_of_not_dvd
+public import Theorems.Thm_ModularCurve_toricPoint_fst_coeff_zero
+public import Theorems.Thm_ModularCurve_toricPoint_snd_coeff_mul_eq_sum_divisors
+public import Theorems.Thm_ModularCurve_toricPoint_snd_coeff_of_not_dvd
+public import Theorems.Thm_ModularCurve_toricPoint_snd_coeff_zero
+public import Theorems.Thm_ModularCurve_toricPoint_level_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_vcXInv_velu2X_and_vcYInv_velu2Y_toricPoint_tateLaurent_map_qExpand_eq_toricPoint_sq
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul
 attribute [-simp] TateCurve.tateTorsionPoint_zero_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero
@@ -224,12 +229,12 @@ theorem X_dup (c : K) (hc0 : c ≠ 0) (hc2 : c ^ 2 ≠ 1) :
   set g : ℕ → K := fun e => 4 * ((e : K) * ((c ^ 2) ^ e + (c ^ 2)⁻¹ ^ e - 2)) with hg
   have hodd : ∀ e, Odd e → f e = 0 := by
     intro e he
-    simp only [hf, inv_neg, he.neg_pow, inv_one, one_pow]
+    simp only [hf, inv_neg, he.neg_pow, one_pow]
     ring
   have heven : ∀ e, f (2 * e) = g e := by
     intro e
     have h2e : Even (2 * e) := even_two_mul e
-    simp only [hf, hg, inv_neg, h2e.neg_pow, inv_one, one_pow]
+    simp only [hf, inv_neg, h2e.neg_pow, inv_one, one_pow]
     push_cast
     ring
   have hnat : ∀ m : ℕ,
@@ -254,7 +259,7 @@ theorem X_dup (c : K) (hc0 : c ≠ 0) (hc2 : c ^ 2 ≠ 1) :
   obtain ⟨m, rfl | rfl⟩ := Int.eq_nat_or_neg n
   · exact hnat m
   · rcases Nat.eq_zero_or_pos m with rfl | hm
-    · simpa using hnat 0
+    · exact hnat 0
     · simp only [HahnSeries.coeff_add, HahnSeries.coeff_sub, coeff_ofNat_mul, coeff_C',
         (toricPoint_coeff_neg K _ _ m hm).1, if_neg (show (-(m : ℤ)) ≠ 0 by omega)]
       ring
@@ -278,12 +283,12 @@ theorem Y_dup (c : K) (hc0 : c ≠ 0) (hc2 : c ^ 2 ≠ 1) :
       + 2 * ((e : K) * ((c ^ 2) ^ e + (c ^ 2)⁻¹ ^ e - 2)) with hg
   have hodd : ∀ e, Odd e → f e = 0 := by
     intro e he
-    simp only [hf, inv_neg, he.neg_pow, inv_one, one_pow, he.neg_one_pow]
+    simp only [hf, inv_neg, he.neg_pow, inv_one, one_pow]
     ring
   have heven : ∀ e, f (2 * e) = g e := by
     intro e
     have h2e : Even (2 * e) := even_two_mul e
-    simp only [hf, hg, inv_neg, h2e.neg_pow, inv_one, one_pow, h2e.neg_one_pow, hch]
+    simp only [hf, hg, inv_neg, h2e.neg_pow, inv_one, one_pow, hch]
     push_cast
     field_simp
     ring
@@ -313,7 +318,7 @@ theorem Y_dup (c : K) (hc0 : c ≠ 0) (hc2 : c ^ 2 ≠ 1) :
   obtain ⟨m, rfl | rfl⟩ := Int.eq_nat_or_neg n
   · exact hnat m
   · rcases Nat.eq_zero_or_pos m with rfl | hm
-    · simpa using hnat 0
+    · exact hnat 0
     · simp only [HahnSeries.coeff_add, HahnSeries.coeff_sub, coeff_ofNat_mul, coeff_C',
         (toricPoint_coeff_neg K _ _ m hm).1, (toricPoint_coeff_neg K _ _ m hm).2,
         if_neg (show (-(m : ℤ)) ≠ 0 by omega)]
@@ -370,7 +375,7 @@ theorem solution
   dsimp only
   rw [map_velu2X, map_velu2Y, hX1, hY1, hXd, hYd]
   simp only [Affine.vcXInv, Affine.vcYInv, Units.val_inv_eq_inv_val, hu, hr, hs, ht, map_add, map_sub,
-    map_mul, map_ofNat, qExpand_C, map_div₀, map_one, map_neg]
+    map_mul, map_ofNat, map_div₀, map_one, map_neg]
   constructor
   · field_simp
     ring

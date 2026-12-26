@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_localChar_centralChar_eq_one_and_apply_uniformizerUnit_eq_inducedE3_of_not_isBadPlace_of_isCubicInductionDataOn
 
 set_option autoImplicit false
@@ -49,7 +55,7 @@ theorem finite_setOf_exists_ent_not_mem (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
       ⋃ i : Fin 3, ⋃ j : Fin 3, ({v | ent g i j v ∉ v.adicCompletionIntegers ℚ} ∪
         {v | ent g⁻¹ i j v ∉ v.adicCompletionIntegers ℚ}) := by
     rintro v ⟨i, j, h⟩
-    simp only [Set.mem_iUnion, Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
     exact ⟨i, j, h⟩
   refine Set.Finite.subset ?_ this
   exact Set.finite_iUnion fun i => Set.finite_iUnion fun j =>

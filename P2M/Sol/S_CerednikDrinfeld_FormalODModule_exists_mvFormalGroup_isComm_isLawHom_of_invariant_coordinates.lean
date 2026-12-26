@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_MvPowerSeries_mem_span_image_subst_of_subst_mem_span_image_subst_of_projective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_MvPowerSeries_mem_span_image_subst_of_subst_mem_span_image_subst_of_projective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_mvFormalGroup_isComm_isLawHom_of_invariant_coordinates
 
 set_option autoImplicit false
@@ -761,7 +766,7 @@ theorem rename_m₂_subst_T₂ (W : MvPowerSeries (Fin 2 ⊕ (Fin 2 ⊕ Fin 2)) 
     rw [rename_subst m₂ _ (fun _ => MvPowerSeries.constantCoeff_X _)]
     simp only [MvPowerSeries.rename_X, m₂, uTτ_def, Sum.elim_inl, Sum.elim_inr]
   · simp only [T₂_def, Sum.elim_inr, Function.comp_apply, subst_X hU, MvPowerSeries.rename_X]
-    simp only [m₂, uTτ_def, Sum.elim_inl, Sum.elim_inr]
+    simp only [m₂, uTτ_def, Sum.elim_inr]
 
 include hu0 in
 theorem rename_m₃_subst_T₃ (W : MvPowerSeries (Fin 2 ⊕ (Fin 2 ⊕ Fin 2)) B) :
@@ -823,7 +828,7 @@ theorem subst_T_eq (W : MvPowerSeries (Fin 2 ⊕ (Fin 2 ⊕ Fin 2)) B) :
       funext l
       simp only [subst_X hU]
       simp only [uTτ_def, Sum.elim_inr]
-    · simp only [T₂_def, Sum.elim_inl, Sum.elim_inr, subst_X hU]
+    · simp only [T₂_def, Sum.elim_inr, subst_X hU]
       simp only [uTτ_def, Sum.elim_inr]
   have h12 : HasSubst (Sum.elim (fun j => MvPowerSeries.subst (fun l => (MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin 2 ⊕ (Fin 2 ⊕ Fin 2)) B)) (u j))
       (Sum.elim (fun j => MvPowerSeries.subst (fun l => (MvPowerSeries.X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin 2 ⊕ (Fin 2 ⊕ Fin 2)) B)) (u j)) (fun l => (MvPowerSeries.X (Sum.inr (Sum.inr l)) : MvPowerSeries (Fin 2 ⊕ (Fin 2 ⊕ Fin 2)) B)))) :=
@@ -1222,7 +1227,7 @@ theorem assoc_G₀ (i : Fin 2) :
         funext v
         rcases v with l | l
         · simp only [Sum.elim_inl, tX]
-        · simp only [Sum.elim_inr, Sum.elim_inl, tY]
+        · simp only [Sum.elim_inr, tY]
       rw [e', subst_G₀_pair X I hfin hproj u hu0 huinv hdesc (fun l => (MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin 2 ⊕ (Fin 2 ⊕ Fin 2)) B)) (fun l => (MvPowerSeries.X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin 2 ⊕ (Fin 2 ⊕ Fin 2)) B)) hvx hvy]
     · simp only [Sum.elim_inr, tZ]
 

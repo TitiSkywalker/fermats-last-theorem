@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat
 set_option maxHeartbeats 1600000
 set_option autoImplicit false
@@ -90,8 +95,7 @@ theorem exists_factor_algHom [Finite J] [IsDomain Ω] (φ : (Π j, A j) →ₐ[K
 
   have hsum : (∑ j, φ (Pi.single j 1)) = 1 := by
     rw [← map_sum]
-    have h1 : (∑ j, (Pi.single j 1 : Π j, A j)) = 1 := by
-      simpa using Finset.univ_sum_single (1 : Π j, A j)
+    have h1 : (∑ j, (Pi.single j 1 : Π j, A j)) = 1 := Finset.univ_sum_single (1 : Π j, A j)
     rw [h1, map_one]
   have hex : ∃ j, φ (Pi.single j 1) = 1 := by
     by_contra hno

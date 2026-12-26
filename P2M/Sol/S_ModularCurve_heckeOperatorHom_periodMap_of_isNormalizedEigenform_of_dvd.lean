@@ -1,14 +1,19 @@
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularCurve_periodMap_heckeULin
-import Theorems.Thm_ModularCurve_periodMap_smul
-import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_ModularCurve_periodMap_heckeULin
+public import Theorems.Thm_ModularCurve_periodMap_smul
+public import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_heckeOperatorHom_periodMap_of_isNormalizedEigenform_of_dvd
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 namespace ModularCurve

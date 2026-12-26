@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_archDeriv_comp_transposeInv3_of_isArchSmooth3
 
 set_option autoImplicit false
@@ -261,7 +266,7 @@ theorem solution
       fun s => (fun τ => φ (transposeInv3 g * L j i τ)) (sig i j s) := by
     have hnb : ball (0 : ℝ) (1 / 2) ∈ 𝓝 (0 : ℝ) := isOpen_ball.mem_nhds (by simp)
     filter_upwards [hnb] with s hs
-    have hs' : |s| < 1 / 2 := by simpa [Real.dist_eq] using hs
+    have hs' : |s| < 1 / 2 := by simpa using hs
     show φ (transposeInv3 (g * L i j s)) = φ (transposeInv3 g * L j i (sig i j s))
     rw [transposeInv3_mul, transposeInv3_L i j hs']
   rw [hev.deriv_eq]

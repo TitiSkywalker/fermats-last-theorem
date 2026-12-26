@@ -1,22 +1,24 @@
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.Index
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.Ring
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.FieldTheory.Normal.Basic
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_AlgebraicCurve_Place_exists_restrict_eq
-import Theorems.Thm_AlgebraicCurve_Place_exists_algEquiv_smul_eq_of_restrict_eq
-import Theorems.Thm_AlgebraicCurve_Place_restrict_ofAlgAut_smul
-import Theorems.Thm_AlgebraicCurve_Place_ramificationIndex_eq_of_restrict_eq
-import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_eq_of_restrict_eq
-import Theorems.Thm_AlgebraicCurve_Place_card_fiberOver_mul_ramificationIndex_mul_inertiaDeg
-import Theorems.Thm_AlgebraicCurve_Place_ramificationIndexAlong_comp
-import Theorems.Thm_AlgebraicCurve_Place_inertiaDegAlong_comp
-import P2M.Util
+module
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Tactic.Group
+public import Mathlib.FieldTheory.Galois.Basic
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Theorems.Thm_AlgebraicCurve_Place_exists_restrict_eq
+public import Theorems.Thm_AlgebraicCurve_Place_exists_algEquiv_smul_eq_of_restrict_eq
+public import Theorems.Thm_AlgebraicCurve_Place_restrict_ofAlgAut_smul
+public import Theorems.Thm_AlgebraicCurve_Place_ramificationIndex_eq_of_restrict_eq
+public import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_eq_of_restrict_eq
+public import Theorems.Thm_AlgebraicCurve_Place_card_fiberOver_mul_ramificationIndex_mul_inertiaDeg
+public import Theorems.Thm_AlgebraicCurve_Place_ramificationIndexAlong_comp
+public import Theorems.Thm_AlgebraicCurve_Place_inertiaDegAlong_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_sum_ramificationIndex_mul_inertiaDeg_bifiber_defect
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X
@@ -70,7 +72,7 @@ private theorem card_smul_mem_eq [Finite G] (H : Subgroup G) (x : X) (B : Set X)
       Nat.card (stabilizer H x) := by
     rintro ⟨_, ⟨h₀, rfl⟩⟩
     rw [← card_fiber_smul_eq x h₀]
-    exact Nat.card_congr (Equiv.subtypeEquivRight fun h => by simp [Subtype.ext_iff])
+    exact Nat.card_congr (Equiv.subtypeEquivRight fun h => by simp)
   have := card_preimage_eq_mul_of_card_fiber (fun h : H => (⟨h • x, mem_orbit x h⟩ : orbit H x))
     (Nat.card (stabilizer H x)) hfib {o | (o : X) ∈ B}
   rw [← Nat.card_coe_set_eq]
@@ -281,7 +283,7 @@ private theorem card_pairA'_eq [Finite G] (H₁ H₂ : Subgroup G)
     · rw [if_pos ⟨ht, hP⟩]
       obtain ⟨h₂, hh₂, h₁, hh₁, hg⟩ := hP
       have hbase : ((⟨h₂⁻¹, H₂.inv_mem hh₂⟩ : H₂) : G)⁻¹ * s⁻¹ * ((⟨h₁, hh₁⟩ : H₁) : G) = g := by
-        simp [hg, mul_assoc]
+        simp [hg]
       rw [← card_fiber_psi'_eq_of_base s H₁ H₂ hconj ⟨h₁, hh₁⟩ ⟨h₂⁻¹, H₂.inv_mem hh₂⟩ hbase]
       refine Nat.card_congr
         { toFun := fun a => ⟨a.1.1, a.2⟩
@@ -600,7 +602,7 @@ private theorem cover_disjoint_of_index [Finite G] (H₁ H₂ : Subgroup G) (s :
     · rw [if_pos hP]
       obtain ⟨h₂, hh₂, h₁, hh₁, hg⟩ := hP
       exact (card_fiber_psi'_eq_of_base (g := g) s H₁ H₂ hconj ⟨h₁, hh₁⟩ ⟨h₂⁻¹, H₂.inv_mem hh₂⟩
-        (by simp [hg, mul_assoc])).symm
+        (by simp [hg])).symm
     · rw [if_neg hP]
       exact (card_fiber_psi'_eq_zero s H₁ H₂ hP).symm
 

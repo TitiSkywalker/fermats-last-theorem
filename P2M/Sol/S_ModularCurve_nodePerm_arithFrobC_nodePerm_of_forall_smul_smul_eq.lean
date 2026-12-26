@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_nodePerm_arithFrobC_nodePerm_of_forall_smul_smul_eq
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000

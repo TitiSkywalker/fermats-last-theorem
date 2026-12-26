@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_IsLocalRing_exists_surjective_mvPowerSeries_adicCompletion_of_maximalIdeal_eq_span
-import Theorems.Thm_IsLocalRing_exists_ringEquiv_adicCompletion_uvCrossingModel_of_mul_eq_pow_mul_unit
-import Theorems.Thm_IsLocalRing_two_le_ringKrullDim_adicCompletion_of_two_le
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import Theorems.Thm_DrinfeldCurve_LocalChart_ChartPresentation_mem_nonZeroDivisors_and_flat_of_mem_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_IsLocalRing_exists_surjective_mvPowerSeries_adicCompletion_of_maximalIdeal_eq_span
+public import Theorems.Thm_IsLocalRing_exists_ringEquiv_adicCompletion_uvCrossingModel_of_mul_eq_pow_mul_unit
+public import Theorems.Thm_IsLocalRing_two_le_ringKrullDim_adicCompletion_of_two_le
+public import Theorems.Thm_DrinfeldCurve_LocalChart_ChartPresentation_mem_nonZeroDivisors_and_flat_of_mem_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_exists_isMaximal_ringEquiv_adicCompletion_atPrime_uvCrossingModel_pow_of_mem_maximalIdeal
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -402,7 +406,7 @@ theorem repAt_of_mem {r : K} (hr : r ∈ S.R₀) : ∃ n, S.RepAt n r := by
         change VanBelow 1 (bar (C ϖ))
         rw [bar_C_of_mem S.hϖ]; unfold VanBelow; simp
       · rw [h]
-        exact ⟨1, X 1, by simpa [MvPowerSeries.map_X] using vanBelow_X (κ := ResidueField O) 1,
+        exact ⟨1, X 1, by simpa using vanBelow_X (κ := ResidueField O) 1,
           by rw [pow_one, S.hwy]⟩
   · exact ⟨0, 0, VanBelow.zero_left _, by simp⟩
   · exact ⟨0, 1, VanBelow.zero_left _, by simp⟩
@@ -411,7 +415,7 @@ theorem repAt_of_mem {r : K} (hr : r ∈ S.R₀) : ∃ n, S.RepAt n r := by
     obtain ⟨m', hm', hrm'⟩ := RepAt.mono S (Nat.le_add_left n' n) hn'
     exact ⟨n + n', m + m', hm.add hm', by rw [add_mul, hrm, hrm', map_add]⟩
   · rintro r - ⟨n, m, hm, hrm⟩
-    exact ⟨n, -m, by simpa using hm.neg, by rw [neg_mul, hrm, map_neg]⟩
+    exact ⟨n, -m, hm.neg, by rw [neg_mul, hrm, map_neg]⟩
   · rintro r r' - - ⟨n, m, hm, hrm⟩ ⟨n', m', hm', hrm'⟩
     refine ⟨n + n', m * m', by simpa using hm.mul hm', ?_⟩
     rw [map_mul, ← hrm, ← hrm']; ring
@@ -487,7 +491,7 @@ theorem one_notMem : (1 : S.R₀) ∉ S.𝔫 := by
       (πK m₁) * hϖK' + y ^ 2 * e₂ + (w * y - πK (C a) * y) * e₃ + (πK m₃) * hwy
   obtain ⟨h, hh⟩ := S.hker _ key
   exact core q a ϖ f u v S.hq S.hϖ S.ha ((MvPowerSeries.isUnit_iff_constantCoeff).mp S.hu) S.hf π S.π_mem 0 N
-    (-(X 0 * m₀ + C ϖ' * m₁)) (-m₂) (-m₃) 0 h (by simpa using hm₂.neg) (by simpa using hm₃.neg) hh
+    (-(X 0 * m₀ + C ϖ' * m₁)) (-m₂) (-m₃) 0 h (hm₂.neg) (hm₃.neg) hh
 
 theorem exists_sub_cR_mem (r : S.R₀) : ∃ o : O, r - S.cR o ∈ S.𝔫 := by
   obtain ⟨r, hr⟩ := r
@@ -628,7 +632,7 @@ theorem W_pow_sub_mem : S.NW ^ q - S.NW ∈ Ideal.span {S.cN π, S.NX, S.NY} := 
   set G' : S.N := S.toN ⟨G, hG⟩ with hG'
   have hrelR : (S.X' ^ (q + 1) * ⟨πK v, S.πK_mem v⟩ : S.R₀) = (S.W' ^ q - S.W' + S.Y' * ⟨G, hG⟩) * ⟨πK u, S.πK_mem u⟩ :=
     Subtype.ext (by
-      simp only [Subring.coe_mul, Subring.coe_pow, coe_X', AddSubgroupClass.coe_sub, Subring.coe_add, coe_W', coe_Y']
+      simp only [Subring.coe_mul, Subring.coe_pow, coe_X', Subring.coe_add, coe_W', coe_Y']
       exact hrel)
   have hrelN : S.NX ^ (q + 1) * V = (S.NW ^ q - S.NW + S.NY * G') * U := by
     have := congrArg S.toN hrelR
@@ -703,7 +707,7 @@ theorem maximalIdeal_eq : maximalIdeal S.N = Ideal.span {S.cN π, S.NX, S.NY} :=
       rw [this]; exact S.NW_sub_mem_span
   · rw [Ideal.span_le]
     rintro z hz
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
+    simp only [Set.mem_insert_iff] at hz
     rcases hz with rfl | rfl | rfl
     · exact S.toN_mem_maximalIdeal S.π'_mem
     · exact S.toN_mem_maximalIdeal S.X'_mem
@@ -820,7 +824,7 @@ theorem NX_mem_nonZeroDivisors : S.NX ∈ nonZeroDivisors S.N := by
     apply Subtype.ext
     apply S.hϖreg
     have := congrArg (fun z : S.R₀ => (z : K) * y) ht
-    simp only [Subring.coe_mul, coe_X', ZeroMemClass.coe_zero, zero_mul] at this
+    simp only [Subring.coe_mul, coe_X', ZeroMemClass.coe_zero] at this
     rw [Subring.coe_mul, ← S.hxy]
     linear_combination this
   have h3 : S.toN r = 0 := by
@@ -1173,7 +1177,7 @@ theorem nontrivial_ring (hϖ : ϖ ∈ maximalIdeal O) : Nontrivial pr.Ring := by
       le_trans (by exact_mod_cast Nat.succ_le_succ (Nat.zero_le _)) h
     have h2 := (MvPowerSeries.one_le_order_iff_constCoeff_eq_zero).mp h1
     have h3 : MvPowerSeries.constantCoeff (drinfeldForm q O) = 0 := by
-      simp [drinfeldForm, (Fact.out : q.Prime).ne_zero]
+      simp [drinfeldForm]
     rw [map_sub, h3, sub_zero] at h2
     exact h2
   have h2 : MvPowerSeries.constantCoeff pr.rel = ϖ ^ (q + 1) * MvPowerSeries.constantCoeff pr.v := by

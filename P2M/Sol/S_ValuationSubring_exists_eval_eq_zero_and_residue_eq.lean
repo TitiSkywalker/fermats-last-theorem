@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_eval_eq_zero_and_residue_eq
 
 open Polynomial
@@ -46,7 +52,7 @@ theorem solution
       Multiset.map_map] at h1
     convert h1 using 3
     · rfl
-    simp [Polynomial.map_sub, eval_sub]
+    simp [eval_sub]
   obtain ⟨a, ha, hza⟩ : ∃ a ∈ qm.roots, a₀ - IsLocalRing.residue ↥A a = 0 := by
     have h0 : (0 : IsLocalRing.ResidueField ↥A)
         ∈ (qm.roots.map fun a => a₀ - IsLocalRing.residue ↥A a) :=

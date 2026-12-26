@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_eq_closedPoint_and_forall_mem_of_valuationSubring
-import Theorems.Thm_AlgebraicGeometry_Scheme_eq_of_forall_mem_valuationSubring_of_isSeparated
-import Theorems.Thm_Algebra_QuasiFiniteAt_exists_algebraMap_mul_eq_of_isIntegrallyClosed_of_injective
-import Theorems.Thm_Algebra_QuasiFiniteAt_of_minimal_of_maximal
-import Theorems.Thm_Subring_isMaximal_of_liesOver_adjoin_of_forall_not_isMaximal_valuationSubring
-import Theorems.Thm_IsIntegrallyClosed_isDomain_and_isIntegrallyClosed_of_flat_of_isLocalHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_eq_closedPoint_and_forall_mem_of_valuationSubring
+public import Theorems.Thm_AlgebraicGeometry_Scheme_eq_of_forall_mem_valuationSubring_of_isSeparated
+public import Theorems.Thm_Algebra_QuasiFiniteAt_exists_algebraMap_mul_eq_of_isIntegrallyClosed_of_injective
+public import Theorems.Thm_Algebra_QuasiFiniteAt_of_minimal_of_maximal
+public import Theorems.Thm_Subring_isMaximal_of_liesOver_adjoin_of_forall_not_isMaximal_valuationSubring
+public import Theorems.Thm_IsIntegrallyClosed_isDomain_and_isIntegrallyClosed_of_flat_of_isLocalHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_localRing_eq_localization_of_affineModel_of_map_maximalIdeal_le_of_isIntegrallyClosed_ofPrime
 
 set_option autoImplicit false
@@ -101,12 +106,12 @@ theorem isUnit_germ_appTop_iff {R : Type} [CommRing R] {X : Scheme.{0}}
         ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a)) := by
     have h := Scheme.Hom.germ_stalkMap f ⊤ y trivial
     have h' := congrArg (fun g => g.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a)) h
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h'
+    simp only [RingHom.comp_apply] at h'
     exact h'.symm
   have h2 : ((Spec (CommRingCat.of R)).presheaf.germ ⊤ (f.base y) trivial).hom
       ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a) = (StructureSheaf.toStalk R (f.base y)).hom a := by
     have h := congrArg (fun g => g.hom a) (StructureSheaf.algebraMap_germ (R := R) ⊤ (f.base y) trivial)
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h
+    simp only [RingHom.comp_apply] at h
     rw [Scheme.ΓSpecIso_inv]
     exact h
   rw [h1, h2]
@@ -201,7 +206,7 @@ theorem mem_ofPrime_iff (f : F₀) :
     obtain ⟨w, hw⟩ := isUnit_iff_exists_inv.mp hu
     have hwc : (w : F₀) = (c : F₀)⁻¹ := by
       have := congrArg (fun z : ↥(LocalSubring.ofPrime B.toSubring 𝔭).toSubring => (z : F₀)) hw
-      simp only [Subring.coe_mul, OneMemClass.coe_one] at this
+      simp only [OneMemClass.coe_one] at this
       exact (DivisionMonoid.inv_eq_of_mul _ _ this).symm
     have hf : f = (b : F₀) * (c : F₀)⁻¹ := by rw [← h, mul_assoc, mul_inv_cancel₀ hc0, mul_one]
     rw [hf, ← hwc]
@@ -225,8 +230,7 @@ theorem isNoetherianRing_ofPrime (hBfg : B.FG) :
 theorem mem_maximalIdeal_ofPrime_iff (b : ↥B) :
     (⟨(b : F₀), LocalSubring.le_ofPrime B.toSubring 𝔭 b.2⟩ : ↥(LocalSubring.ofPrime B.toSubring 𝔭).toSubring) ∈
         maximalIdeal ↥(LocalSubring.ofPrime B.toSubring 𝔭).toSubring ↔
-      (⟨(b : F₀), b.2⟩ : ↥B.toSubring) ∈ 𝔭 := by
-  exact IsLocalization.AtPrime.to_map_mem_maximal_iff ↥(LocalSubring.ofPrime B.toSubring 𝔭).toSubring 𝔭 ⟨(b : F₀), b.2⟩
+      (⟨(b : F₀), b.2⟩ : ↥B.toSubring) ∈ 𝔭 := IsLocalization.AtPrime.to_map_mem_maximal_iff ↥(LocalSubring.ofPrime B.toSubring 𝔭).toSubring 𝔭 ⟨(b : F₀), b.2⟩
 
 end K1
 p2m_reactivate "P2MW.S_AlgebraicGeometry_exists_localRing_eq_localization_of_affineModel_of_map_maximalIdeal_le_of_isIntegrallyClosed_ofPrime.M3aGlue"
@@ -251,7 +255,7 @@ theorem mem_localRing_iff_exists_sections
   · rintro ⟨s, rfl⟩
     obtain ⟨⟨b, c⟩, h⟩ := IsLocalization.surj (hU.primeIdealOf ⟨y, hy⟩).asIdeal.primeCompl s
     refine ⟨b, c, c.2, ?_⟩
-    simp only [RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, Function.comp_apply]
+    simp only [RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, Function.comp_apply]
     rw [← map_mul, ← map_mul, ← halg, ← halg]
     congr 2
   · rintro ⟨b, c, hc, h⟩

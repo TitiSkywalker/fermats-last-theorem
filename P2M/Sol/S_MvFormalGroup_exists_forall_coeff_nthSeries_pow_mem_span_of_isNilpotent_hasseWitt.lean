@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Theorems.Thm_MvFormalGroup_coeff_nthSeries_pow_eq_zero_of_hasseWitt_pow_eq_zero_zmodp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Theorems.Thm_MvFormalGroup_coeff_nthSeries_pow_eq_zero_of_hasseWitt_pow_eq_zero_zmodp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_forall_coeff_nthSeries_pow_mem_span_of_isNilpotent_hasseWitt
 attribute [-instance] MvFormalGroup.End.instMonoid MvFormalGroup.End.instSemiring MvFormalGroup.End.instAddCommMonoid MvFormalGroup.Hom.instZero MvFormalGroup.Hom.instAdd MvFormalGroup.Hom.instAddCommMonoid MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing
 attribute [-simp] MvFormalGroup.linearPartHom_apply MvFormalGroup.linearPart_zero MvFormalGroup.linearPart_X MvFormalGroup.End.toPowerSeries_mul MvFormalGroup.Hom.toPowerSeries_add MvFormalGroup.End.toPowerSeries_add MvFormalGroup.End.toPowerSeries_one MvFormalGroup.End.toPowerSeries_zero MvFormalGroup.Hom.toPowerSeries_zero MvFormalGroup.linearPartHom_natCast MvFormalGroup.Hom.toPowerSeries_zero' MvFormalGroup.End.toPowerSeries_natCast MvFormalGroup.Hom.toPowerSeries_sub MvFormalGroup.linearPartHom_intCast MvFormalGroup.constantCoeff_negSeries MvFormalGroup.toPowerSeries_invHom MvFormalGroup.linearPartHom_neg MvFormalGroup.End.toPowerSeries_sub MvFormalGroup.End.toPowerSeries_neg MvFormalGroup.constantCoeff_invSeries MvFormalGroup.negApprox_zero MvFormalGroup.Hom.toPowerSeries_neg MvFormalGroup.Hom.toPowerSeries_neg'
@@ -22,7 +27,7 @@ variable {R : Type u} [CommRing R] {S : Type v} [CommRing S] {d : ℕ}
 private theorem constantCoeff_nthSeries (F : MvFormalGroup d R) (n : ℕ) (i : Fin d) :
     (F.nthSeries n i).constantCoeff = 0 := by
   induction n generalizing i with
-  | zero => simp [nthSeries_zero]
+  | zero => simp
   | succ n ih =>
     rw [nthSeries_succ]
     have hz : ∀ s : Fin d ⊕ Fin d,
@@ -51,7 +56,7 @@ private theorem nthSeries_map (f : R →+* S) (F : MvFormalGroup d R) (n : ℕ) 
     funext s
     rcases s with j | j
     · rfl
-    · simp [map_X]
+    · simp
 
 private theorem isComm_map (f : R →+* S) (F : MvFormalGroup d R) [F.IsComm] : (F.map f).IsComm := by
   refine ⟨fun i => ?_⟩
@@ -65,7 +70,7 @@ private theorem isComm_map (f : R →+* S) (F : MvFormalGroup d R) [F.IsComm] : 
       (fun j => (X (Sum.inr j) : MvPowerSeries (Fin d ⊕ Fin d) R)) (fun j => X (Sum.inl j)) s)) =
       Sum.elim (fun j => (X (Sum.inr j) : MvPowerSeries (Fin d ⊕ Fin d) S)) (fun j => X (Sum.inl j)) := by
     funext s
-    rcases s with j | j <;> simp [map_X]
+    rcases s with j | j <;> simp
   rw [hmap] at key
   exact key
 
@@ -90,7 +95,7 @@ theorem solution
   have hBb : (Matrix.of fun i j : Fin d => (Fb.nthSeries p i).coeff (Finsupp.single j p)) =
       Matrix.of fun i j : Fin d => algebraMap 𝓞 (ZMod p) ((F.nthSeries p i).coeff (Finsupp.single j p)) := by
     ext i j
-    simp only [Matrix.of_apply, Fb, MvFormalGroup.GForm.nthSeries_map, coeff_map]
+    simp only [Fb, MvFormalGroup.GForm.nthSeries_map, coeff_map]
     rfl
   have hA : (Matrix.of fun i j : Fin d => (Fb.nthSeries p i).coeff (Finsupp.single j p)) ^ (max ν 1) = 0 := by
     rw [hBb]
@@ -102,15 +107,14 @@ theorem solution
       exact MvFormalGroup.GForm.constantCoeff_nthSeries F _ i
     rw [this]
     exact zero_mem _
-  · obtain ⟨j, hj⟩ : ∃ j, n j ≠ 0 := by
-      simpa using Finsupp.ne_iff.1 hn0
+  · obtain ⟨j, hj⟩ : ∃ j, n j ≠ 0 := Finsupp.ne_iff.1 hn0
     have hjlt : n j < p ^ (max ν 1 + 1) := lt_of_le_of_lt (Finsupp.le_degree j n) hn
     have hndvd : ¬ p ^ (max ν 1 + 1) ∣ n j := fun h => hj (Nat.eq_zero_of_dvd_of_lt h hjlt)
     have key := MvFormalGroup.coeff_nthSeries_pow_eq_zero_of_hasseWitt_pow_eq_zero_zmodp p Fb (max ν 1) hA
       i n ⟨j, hndvd⟩
     have : algebraMap 𝓞 (ZMod p) ((F.nthSeries (p ^ max ν 1) i).coeff n) = 0 := by
       have h2 := key
-      simp only [Fb, MvFormalGroup.GForm.nthSeries_map, coeff_map] at h2
+      simp only [Fb, MvFormalGroup.GForm.nthSeries_map] at h2
       exact h2
     rw [← hker]
     exact (RingHom.mem_ker).2 this

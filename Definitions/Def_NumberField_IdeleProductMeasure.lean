@@ -1,4 +1,10 @@
-import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
+module
+public import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -49,7 +55,7 @@ theorem valued_unitComponent (v : HeightOneSpectrum (𝓞 F)) (a : (AdeleRing (�
   rw [unitComponent, map_mul, map_zpow₀, valued_uniformizerUnit, valued_snd_eq_exp_neg_ord,
     ← WithZero.exp_zsmul, ← WithZero.exp_add, ← WithZero.exp_zero]
   congr 1
-  simp only [zsmul_eq_mul, Int.cast_id, Int.cast_neg, mul_neg, mul_one, neg_neg, neg_add_cancel]
+  simp only [zsmul_eq_mul, Int.cast_id, mul_neg, mul_one, neg_neg, neg_add_cancel]
 
 theorem unitComponent_mul_unitComponent_inv (v : HeightOneSpectrum (𝓞 F))
     (a : (AdeleRing (𝓞 F) F)ˣ) : unitComponent F v a * unitComponent F v a⁻¹ = 1 := by
@@ -162,8 +168,7 @@ theorem partAt_fst (S : Finset (HeightOneSpectrum (𝓞 F))) (a : (AdeleRing (�
 
 theorem partAt_snd_of_mem (S : Finset (HeightOneSpectrum (𝓞 F))) (a : (AdeleRing (𝓞 F) F)ˣ)
     {v : HeightOneSpectrum (𝓞 F)} (hv : v ∈ S) :
-    ((partAt F S a : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 v = (a : AdeleRing (𝓞 F) F).2 v := by
-  exact if_pos hv
+    ((partAt F S a : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 v = (a : AdeleRing (𝓞 F) F).2 v := if_pos hv
 
 theorem partAt_snd_of_not_mem (S : Finset (HeightOneSpectrum (𝓞 F))) (a : (AdeleRing (𝓞 F) F)ˣ)
     {v : HeightOneSpectrum (𝓞 F)} (hv : v ∉ S) :
@@ -201,8 +206,7 @@ private theorem unitFin_inv_mem (S : Finset (HeightOneSpectrum (𝓞 F))) (a : (
 
 theorem finitePartUnits_unitPart_mem_unitIdeles (S : Finset (HeightOneSpectrum (𝓞 F)))
     (a : (AdeleRing (𝓞 F) F)ˣ) :
-    finitePartUnits (𝓞 F) F (unitPart F S a) ∈ IsDedekindDomain.FiniteAdeleRing.unitIdeles (𝓞 F) F := by
-  exact ⟨fun v => unitFin_val_mem F S a v, fun v => unitFin_inv_mem F S a v⟩
+    finitePartUnits (𝓞 F) F (unitPart F S a) ∈ IsDedekindDomain.FiniteAdeleRing.unitIdeles (𝓞 F) F := ⟨fun v => unitFin_val_mem F S a v, fun v => unitFin_inv_mem F S a v⟩
 
 private theorem idele_ext {a b : (AdeleRing (𝓞 F) F)ˣ}
     (h₁ : ∀ w : InfinitePlace F, infiniteUnitsComponent (𝓞 F) F w a = infiniteUnitsComponent (𝓞 F) F w b)
@@ -389,7 +393,7 @@ theorem sPartMeasure_ne_zero (S : Finset (HeightOneSpectrum (𝓞 F))) : sPartMe
   intro h
   have h1 := congrArg (fun μ : Measure (AdeleRing (𝓞 F) F)ˣ => μ Set.univ) h
   simp only [sPartMeasure, Measure.map_apply (measurable_partAt F S) MeasurableSet.univ, Set.preimage_univ,
-    Measure.restrict_apply_univ, Measure.coe_zero, Pi.zero_apply] at h1
+    Measure.restrict_apply_univ, Measure.coe_zero] at h1
   exact idelicHaar_unitIdelesOutside_ne_zero F _ h1
 
 private def ordHom (v : HeightOneSpectrum (𝓞 F)) : (AdeleRing (𝓞 F) F)ˣ →* Multiplicative ℤ where
@@ -515,7 +519,7 @@ private theorem integrableOn_and_integral_eq (S : Finset (HeightOneSpectrum (�
       · exact hvL' h
     have hT : (↑S ∪ {w | w ∈ v :: L'} : Set (HeightOneSpectrum (𝓞 F))) = insert v (↑S ∪ {w | w ∈ L'}) := by
       ext w
-      simp only [Set.mem_union, Set.mem_setOf_eq, List.mem_cons, Set.mem_insert_iff, Finset.mem_coe]
+      simp only [Set.mem_union, Set.mem_setOf_eq, List.mem_cons, Set.mem_insert_iff]
       tauto
     rw [hT, ← iUnion_image_uniformizerIdele_zpow_mul F _ hv']
 

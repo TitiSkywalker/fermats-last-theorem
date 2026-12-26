@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_P_eq_pushPt_act_and_isTwist
 
 set_option autoImplicit false
@@ -123,7 +128,7 @@ theorem nsmulPt_natural (L : RelativeGroupLaw R f) {T T' : Scheme.{u}} (t : T �
 theorem pushPt_comp {φ : A ⟶ A} (hφ : φ ≫ f = f) {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
     {t' : T' ⟶ Spec (CommRingCat.of R)} (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (P : SchemeHomOver t f) :
     pushPt φ hφ (schemeHomOverComp ψ hψ P) = schemeHomOverComp ψ hψ (pushPt φ hφ P) :=
-  Subtype.ext (by simp only [pushPt, mapPt_coe, schemeHomOverComp_coe, Category.assoc])
+  Subtype.ext (by simp only [mapPt_coe, schemeHomOverComp_coe, Category.assoc])
 
 end LevelTorsorTR
 

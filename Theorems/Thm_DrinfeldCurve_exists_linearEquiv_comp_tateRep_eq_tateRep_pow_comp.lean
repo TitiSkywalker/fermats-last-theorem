@@ -1,6 +1,12 @@
-import Definitions.Def_DrinfeldCurve_TateRep
-import P2M.Util
-import P2M.Sol.S_DrinfeldCurve_exists_linearEquiv_comp_tateRep_eq_tateRep_pow_comp
+module
+public import Definitions.Def_DrinfeldCurve_TateRep
+public import P2M.Util
+public import P2M.Sol.S_DrinfeldCurve_exists_linearEquiv_comp_tateRep_eq_tateRep_pow_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

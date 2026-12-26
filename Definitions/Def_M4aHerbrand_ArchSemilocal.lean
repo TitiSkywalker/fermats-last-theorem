@@ -1,4 +1,10 @@
-import Definitions.Def_NumberField_InfiniteAdeleRing_BaseChangeData
+module
+public import Definitions.Def_NumberField_InfiniteAdeleRing_BaseChangeData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace M4aHerbrand.ArchSemilocal
 
@@ -37,7 +43,7 @@ omit [NumberField K] [NumberField L] in
 @[simp] theorem psiFactor_tmul (v : InfinitePlace K) (w : InfinitePlace L) [w.1.LiesOver v.1]
     (c : v.Completion) (l : L) :
     psiFactor v w (c ⊗ₜ[K] l) = algebraMap v.Completion w.Completion c * algebraMap L w.Completion l := by
-  simp [psiFactor, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply,
+  simp [psiFactor, Algebra.ofId_apply,
     IsScalarTower.coe_toAlgHom']
 
 omit [NumberField K] [NumberField L] in
@@ -117,7 +123,7 @@ private theorem aux_ker_ne (v : InfinitePlace K) (w w' : InfinitePlace L)
     show e₂ (em (e₁.symm (psiFactor v w a))) = _
     rw [h0]
     have hem : em (Ideal.Quotient.mk _ a) = Ideal.Quotient.mk _ a := by
-      simp [em, Ideal.quotientEquivAlgOfEq]
+      simp [em]
     rw [hem]
     exact Ideal.quotientKerAlgEquivOfSurjective_mk (psiFactor_surjective v w') a
   have hφalg : ∀ l : L, φ (algebraMap L w.Completion l) = algebraMap L w'.Completion l := by
@@ -131,7 +137,7 @@ private theorem aux_ker_ne (v : InfinitePlace K) (w w' : InfinitePlace L)
   have h2 : Filter.Tendsto (fun n : ℕ => (algebraMap L w'.Completion x) ^ n)
       Filter.atTop (nhds 0) := by
     have := (hφcont.tendsto 0).comp h1
-    simpa [Function.comp_def, map_pow, hφalg, map_zero,
+    simpa [Function.comp_def, hφalg, map_zero,
       -NumberField.InfinitePlace.Completion.algebraMap_apply] using this
   have h3 : ‖algebraMap L w'.Completion x‖ < 1 :=
     (tendsto_pow_atTop_nhds_zero_iff_norm_lt_one).mp h2

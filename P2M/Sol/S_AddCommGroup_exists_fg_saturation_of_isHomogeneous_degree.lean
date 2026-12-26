@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddCommGroup_exists_fg_saturation_of_isHomogeneous_degree
 
 set_option autoImplicit false
@@ -107,7 +113,7 @@ theorem icoord_eq_zero_iff (y : M) : icoord b y = 0 ↔ y = 0 := by
       ext i
       have := congrFun h i
       simp only [icoord, Pi.zero_apply, Int.cast_eq_zero] at this
-      simpa using this
+      exact this
     simpa using this
   · rintro rfl; funext i; simp [icoord]
 
@@ -223,7 +229,7 @@ theorem discreteTopology_of_separator {E : Type*} [AddCommGroup E] [TopologicalS
   have hopenL : IsOpen {x : L | |P (x : E)| < 1} := hopen.preimage continuous_subtype_val
   have hset : {x : L | |P (x : E)| < 1} = ({0} : Set L) := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
+    simp only [Set.mem_setOf_eq]
     constructor
     · intro hx
       by_contra hne

@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_EichlerIntegral
-import Theorems.Thm_HeckeEis_IsEichlerIntegral_hasDerivAt_eval_iterate_pderiv
-import Theorems.Thm_MvPolynomial_IsHomogeneous_iterate_pderiv_eq_zero_of_lt
-import Theorems.Thm_UpperHalfPlane_isBoundedAtImInfty_of_hasDerivAt_of_periodic
-import Theorems.Thm_HeckeEis_jFactor_pow_mul_eval_binaryFormRepSL
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_EichlerIntegral
+public import Theorems.Thm_HeckeEis_IsEichlerIntegral_hasDerivAt_eval_iterate_pderiv
+public import Theorems.Thm_MvPolynomial_IsHomogeneous_iterate_pderiv_eq_zero_of_lt
+public import Theorems.Thm_UpperHalfPlane_isBoundedAtImInfty_of_hasDerivAt_of_periodic
+public import Theorems.Thm_HeckeEis_jFactor_pow_mul_eval_binaryFormRepSL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_IsEichlerIntegral_isBoundedAtImInfty_eval
 
 set_option autoImplicit false
@@ -52,7 +57,7 @@ theorem ofComplex_coe_add_real (τ : ℍ) (p : ℝ) : ofComplex ((τ : ℂ) + (p
   have him : 0 < ((τ : ℂ) + (p : ℂ)).im := by simpa using τ.im_pos
   rw [ofComplex_apply_of_im_pos him]
   apply UpperHalfPlane.ext
-  simp [UpperHalfPlane.coe_vadd, add_comm]
+  simp [add_comm]
 
 section Periodic
 
@@ -75,7 +80,7 @@ theorem rung_zero_vadd (hT : ∀ τ : ℍ, G ((h : ℝ) +ᵥ τ) = binaryFormRep
   have hj : jFactor (ModularGroup.T ^ h) τ = 1 := by
     simp [jFactor, ModularGroup.coe_T_zpow]
   rw [hj, one_pow, one_mul, UpperHalfPlane.modular_T_zpow_smul] at key
-  simpa using key
+  exact key
 
 theorem rung_vadd (hG : IsEichlerIntegral n g G) (hper : ∀ τ : ℍ, g ((h : ℝ) +ᵥ τ) = g τ)
     (hT : ∀ τ : ℍ, G ((h : ℝ) +ᵥ τ) = binaryFormRepSL ℂ n (ModularGroup.T ^ h) (G τ)) :

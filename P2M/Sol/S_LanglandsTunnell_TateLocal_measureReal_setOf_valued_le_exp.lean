@@ -1,8 +1,13 @@
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_measureReal_setOf_valued_le_exp
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000

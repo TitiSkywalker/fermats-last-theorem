@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ValuationSubring_exists_regularProlongation_ratFunc
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ValuationSubring_exists_regularProlongation_ratFunc
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_regularProlongation_of_transcendental
 
 p2m_open "AlgebraicCurve P2MW.S_AlgebraicCurve_exists_regularProlongation_of_transcendental.AlgebraicCurve IsLocalRing Polynomial"

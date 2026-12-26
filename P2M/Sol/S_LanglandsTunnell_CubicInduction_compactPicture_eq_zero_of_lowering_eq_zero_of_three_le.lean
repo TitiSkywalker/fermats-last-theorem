@@ -1,8 +1,13 @@
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import P2M.Util
+module
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_compactPicture_eq_zero_of_lowering_eq_zero_of_three_le
 
 set_option autoImplicit false
@@ -107,7 +112,7 @@ theorem lowerOne_eq (M : Matrix (Fin 3) (Fin 3) P3) :
       + (X 0 * pderiv 0 (pderiv 1 (M 2 0)) + X 0 * pderiv 1 (pderiv 1 (M 2 1)) + X 0 * pderiv 1 (pderiv 2 (M 2 2)))
       - (X 1 * pderiv 0 (pderiv 0 (M 2 0)) + X 1 * pderiv 0 (pderiv 1 (M 2 1)) + X 1 * pderiv 0 (pderiv 2 (M 2 2))) := by
   simp only [lowerOne, Fin.sum_univ_three, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.val_two, Nat.cast_zero,
-    Nat.cast_one, Nat.cast_ofNat, c10, c20, c21]
+    Nat.cast_one, c10, c20, c21]
   norm_num
   ring
 
@@ -179,7 +184,7 @@ lemma coeff_X_mul_pderiv_self {σ : Type*} [DecidableEq σ] (i : σ) (m : σ →
     simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_eq_same]
     rw [Nat.cast_sub (Nat.one_le_iff_ne_zero.2 hi)]
     push_cast; ring
-  · have hi : m i = 0 := by simpa [Finsupp.mem_support_iff] using h
+  · have hi : m i = 0 := by simpa using h
     simp [hi]
 
 lemma coeff_X_zero_mul_succ (a b k : ℕ) (f : P3) : coeff (fs (a + 1) b k) (X 0 * f) = coeff (fs a b k) f := by
@@ -191,9 +196,9 @@ lemma coeff_X_two_mul_succ (a b k : ℕ) (f : P3) : coeff (fs a b (k + 1)) (X 2 
 lemma coeff_X_zero_mul_zero (b k : ℕ) (f : P3) : coeff (fs 0 b k) (X 0 * f) = 0 := by
   rw [coeff_X_mul', if_neg (by simp [Finsupp.mem_support_iff])]
 lemma coeff_X_one_mul_zero (a k : ℕ) (f : P3) : coeff (fs a 0 k) (X 1 * f) = 0 := by
-  rw [coeff_X_mul', if_neg (by simp [Finsupp.mem_support_iff])]
+  rw [coeff_X_mul', if_neg (by simp)]
 lemma coeff_X_two_mul_zero (a b : ℕ) (f : P3) : coeff (fs a b 0) (X 2 * f) = 0 := by
-  rw [coeff_X_mul', if_neg (by simp [Finsupp.mem_support_iff])]
+  rw [coeff_X_mul', if_neg (by simp)]
 
 section Equations
 
@@ -217,7 +222,7 @@ lemma lowerTwo_cf (h2 : lowerTwo (Xi ν p) = 0) (a b k : ℕ) :
   have h := congrArg (coeff (fs a b k)) h2
   simp only [Fin.isValue, sub_mul, add_mul, one_mul, coeff_add, coeff_sub, coeff_zero, coeff_pderiv_zero,
     coeff_pderiv_one, coeff_pderiv_two, coeff_X_mul_pderiv_self, fs_apply_zero, fs_apply_one, fs_apply_two,
-    coeff_C_mul, add_assoc, Nat.reduceAdd] at h
+    coeff_C_mul, Nat.reduceAdd] at h
   push_cast at h
   linear_combination h / 2
 
@@ -244,7 +249,7 @@ lemma lowerOne_cf (h1 : lowerOne (Xi ν p) = 0) (n : ℕ) :
   have r0 := congrArg (coeff (fs 0 (n + 1) 1)) h1
   have r1z := congrArg (coeff (fs 1 0 1)) h1
   have r1s := congrArg (coeff (fs 1 (n + 1) 1)) h1
-  simp only [Fin.isValue, mul_add, mul_sub, coeff_add, coeff_sub, coeff_zero, coeff_pderiv_zero,
+  simp only [Fin.isValue, mul_sub, coeff_add, coeff_sub, coeff_zero, coeff_pderiv_zero,
     coeff_pderiv_one, coeff_pderiv_two, coeff_X_mul_pderiv_self, fs_apply_one,
     coeff_C_mul, coeff_X_zero_mul_succ, coeff_X_one_mul_succ, coeff_X_two_mul_succ, coeff_X_zero_mul_zero,
     coeff_X_one_mul_zero, coeff_X_two_mul_zero, add_assoc, Nat.reduceAdd, mul_zero, add_zero,
@@ -296,7 +301,7 @@ theorem eq_zero_of_lowering_eq_zero (ν : Fin 3 → ℂ) (ℓ : ℕ) (hℓ : 3 �
   have v1 : coeff (fs 1 (n + 1) 1) p = 0 := (mul_eq_zero.1 hq0).resolve_left h02'
   have v0 : coeff (fs 0 (n + 2) 1) p = 0 := by
     have e1 := hT 0 n 1
-    simp only [Nat.cast_zero, Nat.cast_one, zero_add] at e1
+    simp only [Nat.cast_zero, zero_add] at e1
     have key : coeff (fs 0 (n + 2) 1) p
         * (((n : ℂ) + 2) ^ 2 * (ν 0 - ν 2 - n - 2) * (ν 1 - ν 2 - n - 2)) = 0 := by
       linear_combination (-1 : ℂ) * ((-2 * (n : ℂ) + ν 0 - ν 2 - 3) * hq1
@@ -306,7 +311,7 @@ theorem eq_zero_of_lowering_eq_zero (ν : Fin 3 → ℂ) (ℓ : ℕ) (hℓ : 3 �
   have u1 : coeff (fs 1 (n + 2) 0) p = 0 := by
     have e1 := hH 1 n 0
     have e2 := hT 1 n 0
-    simp only [Nat.cast_zero, Nat.cast_one, add_assoc, Nat.reduceAdd, zero_add] at e1 e2
+    simp only [Nat.cast_zero, Nat.cast_one, add_assoc, Nat.reduceAdd] at e1 e2
     have key : coeff (fs 1 (n + 2) 0) p
         * (((n : ℂ) + 2) ^ 2 * (ν 0 - ν 1 - n - 2) * (ν 0 - ν 2 - n - 2)) = 0 := by
       linear_combination (-1 : ℂ) * ((-2 * (n : ℂ) + ν 0 - ν 2 - 3) * hr0
@@ -318,7 +323,7 @@ theorem eq_zero_of_lowering_eq_zero (ν : Fin 3 → ℂ) (ℓ : ℕ) (hℓ : 3 �
     | zero =>
       have e1 := hH 0 1 0
       have e2 := hT 0 1 0
-      simp only [Nat.cast_zero, Nat.cast_one, add_assoc, Nat.reduceAdd, zero_add] at e1 e2
+      simp only [Nat.cast_zero, Nat.cast_one, add_assoc, zero_add] at e1 e2
       have key : coeff (fs 0 3 0) p * (12 * (ν 0 - ν 1 - 2) * (ν 1 - ν 2 - 2)) = 0 := by
         linear_combination (ν 0 - ν 2 - 4) * hr1z + ((ν 0 - ν 2 - 4) * (ν 1 - ν 2 - 1)) * e1
           + (ν 0 - 2 * ν 1 + ν 2) * e2

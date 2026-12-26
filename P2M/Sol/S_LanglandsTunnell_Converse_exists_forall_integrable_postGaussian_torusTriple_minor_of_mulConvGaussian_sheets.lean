@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_forall_integrable_postGaussian_torusTriple_minor_of_mulConvGaussian_sheets
 
 set_option autoImplicit false
@@ -167,10 +173,10 @@ theorem integrableOn_cpow_mul_W (P : ZMod 2 → ℂ × ℂ) (W : ℝ → ℂ) (h
   refine ⟨?_, ?_⟩
   · refine Integrable.congr ((i0.add i1).div_const 2) ?_
     exact (ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _ fun t (ht : 0 < t) => by
-      simp only [Pi.add_apply]; exact ((hpt t ht).1).symm)
+      simp only; exact ((hpt t ht).1).symm)
   · refine Integrable.congr ((i0.sub i1).div_const 2) ?_
     exact (ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _ fun t (ht : 0 < t) => by
-      simp only [Pi.sub_apply]; exact ((hpt t ht).2).symm)
+      simp only; exact ((hpt t ht).2).symm)
 
 end K7RA5
 
@@ -194,7 +200,7 @@ theorem continuousOn_Fp : ContinuousOn (Fp D) {τ : ℝ | τ ≠ 0} := by
   have hmap : MapsTo (fun τ : ℝ => Matrix.of.symm (ArchR.diagOne τ)) {τ : ℝ | τ ≠ 0} ArchR.glSet := by
     intro τ hτ
     show (Matrix.of (Matrix.of.symm (ArchR.diagOne τ))).det ≠ 0
-    simpa [ArchR.diagOne, Matrix.det_fin_two] using hτ
+    simpa [ArchR.diagOne] using hτ
   have h := hW.comp (continuous_diagOneCoords).continuousOn hmap
   refine h.congr (fun τ _ => ?_)
   simp [Fp, ArchR.asPi]
@@ -230,7 +236,7 @@ theorem exists_bound_Fp : ∃ CF σF : ℝ, 0 ≤ CF ∧ 0 ≤ σF ∧ ∀ τ : 
       _ ≤ max C₁ C₂ * |τ| ^ (-max σ₂ 0) := by
           refine mul_le_mul (le_max_right _ _) ?_ (Real.rpow_nonneg hτp.le _) hM
           exact Real.rpow_le_rpow_of_exponent_ge hτp h.le (neg_le_neg (le_max_left _ _))
-      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by nlinarith
+      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by linarith
 
 end Profile
 
@@ -317,7 +323,7 @@ theorem ae_good : ∀ᵐ q : ℝ × ℝ × ℝ ∂μ3, q.1 ≠ 0 ∧ q.2.1 ≠ 0
   have h0 : ∀ᵐ x : ℝ ∂(volume : Measure ℝ), x ≠ 0 := by
     have : ({0}ᶜ : Set ℝ) ∈ ae (volume : Measure ℝ) := compl_mem_ae_iff.2 (measure_singleton 0)
     filter_upwards [this] with x hx
-    simpa using hx
+    exact hx
   have h2 : ∀ᵐ y : ℝ ∂((volume : Measure ℝ).restrict (Ioi 0)), 0 < y := ae_restrict_mem measurableSet_Ioi
   have hB : ∀ᵐ p : ℝ × ℝ ∂((volume : Measure ℝ).prod ((volume : Measure ℝ).restrict (Ioi 0))), p.1 ≠ 0 ∧ 0 < p.2 :=
     ((Measure.quasiMeasurePreserving_fst).ae h0).and ((Measure.quasiMeasurePreserving_snd).ae h2)
@@ -399,7 +405,7 @@ theorem integrable_M (P : ZMod 2 → ℂ × ℂ) (W : ℝ → ℂ) (hWc : Contin
   have hL : M W F a α β γ (t, y₁, y₂) =
       (X ^ α * ‖W t‖ * (Y ^ β * rexp (-(π / y₁ ^ 2))) * (y₂ ^ γ * rexp (-(π / y₂ ^ 2)))) *
         rexp (-(π * ((a * t) ^ 2 * y₁ ^ 2))) * ‖F (a * t * y₁ / y₂)‖ := by
-    simp only [M, hXd, hYd]; ring
+    simp only [M, hXd]; ring
   have hbase : 0 ≤ X ^ α * ‖W t‖ * (Y ^ β * rexp (-(π / y₁ ^ 2))) * (y₂ ^ γ * rexp (-(π / y₂ ^ 2))) := by
     positivity
   rw [Real.norm_eq_abs, abs_of_nonneg (by rw [hL]; positivity), hL]
@@ -412,7 +418,7 @@ theorem integrable_M (P : ZMod 2 → ℂ × ℂ) (W : ℝ → ℂ) (hWc : Contin
   have eY2 : Y ^ (β - 2 * k - σF) = Y ^ β * Y ^ (-(2 * (k:ℝ))) * Y ^ (-σF) := by
     rw [sub_eq_add_neg, sub_eq_add_neg, Real.rpow_add hY, Real.rpow_add hY]
   have eZ2 : y₂ ^ (γ + σF) = y₂ ^ γ * y₂ ^ σF := Real.rpow_add hy₂ _ _
-  simp only [hXd, hYd] at eX1 eX2 eY1 eY2 ⊢
+  simp only [hYd] at eX1 eX2 eY1 eY2 ⊢
   rw [eX1, eX2, eY1, eY2, eZ2]
   ring
 
@@ -436,8 +442,8 @@ theorem measurable_quasiChar (u : ℂ) (e : ZMod 2) : Measurable (ArchR.quasiCha
   unfold ArchR.quasiChar
   refine ((Complex.measurable_ofReal.comp measurable_abs).pow_const _).mul ?_
   by_cases h : e = 0
-  · simp only [h, if_true]; exact measurable_const
-  · simp only [h, if_false]; exact measurable_sign_coe
+  · simp only [h]; exact measurable_const
+  · simp only [h]; exact measurable_sign_coe
 
 end K7RA5c
 
@@ -485,7 +491,7 @@ theorem solution
         (t : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ),
             ((r : ℂ) ^ (P b).1 * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) *
               ((((t) / r : ℝ) : ℂ) ^ (P b).2 * (Real.exp (-(Real.pi * ((t) / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
-    intro b t ht; simpa only [hP] using hW b t ht
+    intro b t ht; simpa only using hW b t ht
   have hcond : ∀ A : ℝ, |ν₁.re| + |ν₂.re| - 2 < A →
       ∀ b : ZMod 2, -1 < A + 1 + ((P b).1).re ∧ -1 < A + 1 + ((P b).2).re := by
     intro A hA b

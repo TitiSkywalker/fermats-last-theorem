@@ -1,12 +1,18 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import Definitions.Def_GroupCohomology_CochainCup
-import Definitions.Def_GroupCohomology_IsGradedCupProduct
-import Definitions.Def_GroupCohomology_IsTateCupProduct
-import P2M.Util
-import P2M.Sol.S_Rep_IsTateCupProduct_cupEv_characterDual_zero_eq_zero
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import Definitions.Def_GroupCohomology_CochainCup
+public import Definitions.Def_GroupCohomology_IsGradedCupProduct
+public import Definitions.Def_GroupCohomology_IsTateCupProduct
+public import P2M.Util
+public import P2M.Sol.S_Rep_IsTateCupProduct_cupEv_characterDual_zero_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory Rep MonoidalCategory

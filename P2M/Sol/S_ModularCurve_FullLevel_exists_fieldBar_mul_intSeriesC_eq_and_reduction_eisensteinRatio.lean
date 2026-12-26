@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Theorems.Thm_ModularForm_exists_isIntegralQExp_gamma1_weight_add_one_map_zmod_eq
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Theorems.Thm_ModularForm_exists_isIntegralQExp_gamma1_weight_add_one_map_zmod_eq
+public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_fieldBar_mul_intSeriesC_eq_and_reduction_eisensteinRatio
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ private theorem gammaH_levelH_le_Gamma1 (q M' : ℕ) [Fact q.Prime] :
     have h1 := congrArg (fun u : (ZMod q)ˣ => (u : ZMod q)) hH
     simp only [ZMod.unitsMap, Units.coe_map, MonoidHom.coe_coe, CohCarrier.val_gamma0Units,
       Gamma0Map, Units.val_one] at h1
-    simpa [ZMod.castHom_apply, ZMod.cast_intCast hdvd] using h1
+    simpa [ZMod.castHom_apply] using h1
 
   have hc : (((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ℤ) : ZMod q) = 0 := by
     rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at h0 ⊢
@@ -216,7 +221,7 @@ theorem solution
         have := congrArg (fun z : LaurentSeries ℚ => z.coeff n) h0
         simp only [intSeriesC, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map, eq_intCast,
           HahnSeries.coeff_zero, Int.cast_eq_zero] at this
-        simpa using this
+        exact this
       rw [this, map_zero]
     exact mul_ne_zero (mul_ne_zero hHQ hHQ) (intSeriesC_X_mul_dedekindEtaUnit_ne_zero ℚ)
 

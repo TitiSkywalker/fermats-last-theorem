@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import Theorems.Thm_ResidualGaloisRep_trace_eq_of_trace_frobenius_eq
-import Theorems.Thm_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
-import Theorems.Thm_FrobeniusDensity_statement
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isAbsolutelyIrreducible_of_charpoly_eq
-import Theorems.Thm_ResidualGaloisRep_isEquiv_of_isAbsolutelyIrreducible_of_charpoly_eq
-import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
-import Theorems.Thm_ResidualGaloisRep_charpoly_baseChangeAlong
-import Theorems.Thm_FrobeniusDensity_exists_isFrobeniusAt_conj_mem_of_le_ker
-import Theorems.Thm_MonoidHom_isOpen_ker_of_cycloCharSpec
-import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import Theorems.Thm_ResidualGaloisRep_trace_eq_of_trace_frobenius_eq
+public import Theorems.Thm_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
+public import Theorems.Thm_FrobeniusDensity_statement
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isAbsolutelyIrreducible_of_charpoly_eq
+public import Theorems.Thm_ResidualGaloisRep_isEquiv_of_isAbsolutelyIrreducible_of_charpoly_eq
+public import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
+public import Theorems.Thm_ResidualGaloisRep_charpoly_baseChangeAlong
+public import Theorems.Thm_MonoidHom_isOpen_ker_of_cycloCharSpec
+public import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_residual_isEquiv_and_det_sub_mem_of_charpoly_frobenius_eq
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 
@@ -41,13 +45,13 @@ theorem trace_eq_of_charpoly_eq (hV : Module.finrank A V = 2) (f : Module.End A 
     (h : f.charpoly = X ^ 2 - C t * X + C d) : LinearMap.trace A V f = t := by
   have h' := (charpoly_eq_of_finrank_eq_two hV f).symm.trans h
   have := congrArg (fun q : A[X] => q.coeff 1) h'
-  simpa [coeff_X, coeff_C, coeff_X_pow] using this
+  simpa [coeff_X, coeff_X_pow] using this
 
 theorem det_eq_of_charpoly_eq (hV : Module.finrank A V = 2) (f : Module.End A V) {t d : A}
     (h : f.charpoly = X ^ 2 - C t * X + C d) : LinearMap.det f = d := by
   have h' := (charpoly_eq_of_finrank_eq_two hV f).symm.trans h
   have := congrArg (fun q : A[X] => q.coeff 0) h'
-  simpa [coeff_X, coeff_C, coeff_X_pow] using this
+  simpa [coeff_C, coeff_X_pow] using this
 
 theorem two_mul_det_eq (hV : Module.finrank A V = 2) (f : Module.End A V) :
     2 * LinearMap.det f = LinearMap.trace A V f ^ 2 - LinearMap.trace A V (f * f) := by
@@ -59,7 +63,7 @@ theorem two_mul_det_eq (hV : Module.finrank A V = 2) (f : Module.End A V) :
   rw [h1] at hCH
   have htr := congrArg (LinearMap.trace A V) hCH
   rw [map_zero, map_add, map_sub, map_smul, map_smul, LinearMap.trace_id, hV] at htr
-  simp only [smul_eq_mul, Nat.cast_ofNat] at htr
+  simp only [Nat.cast_ofNat] at htr
   rw [pow_two] at htr
   rw [sq]
   linear_combination htr
@@ -194,7 +198,7 @@ theorem exists_cyc (m : ℕ) [NeZero m] :
   have hu : u ∈ rootsOfUnity m (AlgebraicClosure ℚ) := by
     rw [mem_rootsOfUnity]; ext; simp [u, hμ]
   have := modularCyclotomicCharacter.spec (AlgebraicClosure ℚ) hn σ.toRingEquiv hu
-  first | simpa [u] using this | (simp [u] at this; exact this)
+  first | simpa using this | (simp at this; exact this)
 
 theorem cyc_eq_one_of_apply_eq {m : ℕ} [NeZero m] (κ : Galℚ →* (ZMod m)ˣ)
     (hκ : ∀ (σ : Galℚ) (μ : AlgebraicClosure ℚ), μ ^ m = 1 → σ μ = μ ^ ((κ σ : ZMod m)).val)
@@ -284,13 +288,13 @@ theorem main
     intro ℓ hℓ hℓS A τ hA hτ
     show ((ρ.ρ τ).baseChange (ResidueField O)).charpoly = _
     rw [LinearMap.charpoly_baseChange, hρ ℓ hℓ hℓS A hA τ hτ]
-    simp [Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow]
+    simp [Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul]
   have hcp₂ : ∀ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓS : ℓ ∉ S₀) (A : ValuationSubring (AlgebraicClosure ℚ))
       (τ : Galℚ), A.LiesOverPrime ℓ → A.IsFrobeniusAt τ ℓ →
         (ρ₂.ρ τ).charpoly = X ^ 2 - C (ψ (abar ℓ hℓ hℓS)) * X + C (ℓ : ResidueField O) := by
     intro ℓ hℓ hℓS A τ hA hτ
     rw [hρ₂, ResidualGaloisRep.charpoly_baseChangeAlong, hρbar ℓ hℓ hℓS A hA τ hτ]
-    simp [Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow]
+    simp [Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow]
 
   have hcp : ∀ σ : Galℚ, (ρ₁.ρ σ).charpoly = (ρ₂.ρ σ).charpoly := by
     rcases h2 with hp2 | hχ1
@@ -343,7 +347,7 @@ theorem main
       have h := hcp σ
       rw [charpoly_eq_of_finrank_eq_two ρ₁.finrank_eq, charpoly_eq_of_finrank_eq_two ρ₂.finrank_eq] at h
       have := congrArg (fun q : (ResidueField O)[X] => q.coeff 0) h
-      simpa [coeff_X, coeff_C, coeff_X_pow] using this
+      simpa [coeff_C, coeff_X_pow] using this
     rw [← h1, ← h2', det_conj, det_conj, det_eq_of_charpoly_eq ρ₁.finrank_eq _ (hcp₁ ℓ hℓ hℓS₀ A τ hA hτ),
       det_eq_of_charpoly_eq ρ₂.finrank_eq _ (hcp₂ ℓ hℓ hℓS₀ A τ hA hτ), h3] at hd
     have hℓ0 := hℓk ℓ hℓ hℓp

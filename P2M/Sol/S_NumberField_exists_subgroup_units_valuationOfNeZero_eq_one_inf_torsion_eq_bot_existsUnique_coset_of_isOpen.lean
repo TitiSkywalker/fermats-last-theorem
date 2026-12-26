@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_NumberField_exists_addSubgroup_discreteTopology_units_log_valuation_sum_eq_neg_sum_log_absNorm_mul
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_NumberField_exists_addSubgroup_discreteTopology_units_log_valuation_sum_eq_neg_sum_log_absNorm_mul
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_subgroup_units_valuationOfNeZero_eq_one_inf_torsion_eq_bot_existsUnique_coset_of_isOpen
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ theorem pow_mem_of_isOpen (K : Type) [Field K] [NumberField K] (v : HeightOneSpe
   obtain ⟨t, ht, htU⟩ := (Units.isEmbedding_val₀.isInducing.isOpen_iff).mp hU
   have h1t : (1 : v.adicCompletion K) ∈ t := by
     have : (1 : (v.adicCompletion K)ˣ) ∈ (Units.val ⁻¹' t) := by rw [htU]; exact U.one_mem
-    simpa using this
+    exact this
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp ht 1 h1t
 
   haveI : Finite (𝓞 K ⧸ v.asIdeal) := Ideal.finiteQuotientOfFreeOfNeBot v.asIdeal v.ne_bot

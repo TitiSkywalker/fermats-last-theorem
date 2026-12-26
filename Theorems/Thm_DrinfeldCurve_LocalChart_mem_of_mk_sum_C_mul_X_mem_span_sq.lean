@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import P2M.Util
-import P2M.Sol.S_DrinfeldCurve_LocalChart_mem_of_mk_sum_C_mul_X_mem_span_sq
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import P2M.Util
+public import P2M.Sol.S_DrinfeldCurve_LocalChart_mem_of_mk_sum_C_mul_X_mem_span_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_jacquetVector3_iotaGL_diagUnitGL2_mul
 
 set_option autoImplicit false
@@ -29,10 +35,10 @@ private theorem quasiChar_mul (u : ℂ) (a : ZMod 2) (x y : ℝ) :
 
 private theorem diagOne_mul_diagOne (x y : ℝ) : diagOne x * diagOne y = diagOne (x * y) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [diagOne, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [diagOne, Matrix.mul_apply]
 
 private theorem det_diagOne (y : ℝ) : (diagOne y).det = y := by
-  simp [diagOne, Matrix.det_fin_two_of]
+  simp [diagOne]
 
 private theorem diagOne_one : diagOne 1 = 1 := by
   ext i j
@@ -113,7 +119,7 @@ private theorem rowmat (M : Matrix (Fin 3) (Fin 3) ℝ) (y : ℝ) (hy : y ≠ 0)
   fin_cases i
   · simp [diagOne, Matrix.mul_apply, Fin.sum_univ_two, mul_add]
     rw [← mul_assoc, ← mul_assoc, mul_inv_cancel₀ hy, one_mul]
-  · simp [diagOne, Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [diagOne, Matrix.mul_apply]
 
 private theorem of_colScale (y : ℝ) (e : Fin 2 → Fin 2 → ℝ) :
     Matrix.of (fun i => ![y * e i 0, e i 1]) = Matrix.of e * diagOne y := by
@@ -192,7 +198,7 @@ private theorem realMat_iotaGL_diagUnitGL2_mul (z : (InfiniteAdeleRing ℚ)ˣ) (
   congr 1
   rw [StandardKernel.realMat_eq, coe_iotaGL, coe_diagUnitGL2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 private theorem realCoord_unit_ne_zero (z : (InfiniteAdeleRing ℚ)ˣ) :
     StandardKernel.realCoord (z : InfiniteAdeleRing ℚ) ≠ 0 := by

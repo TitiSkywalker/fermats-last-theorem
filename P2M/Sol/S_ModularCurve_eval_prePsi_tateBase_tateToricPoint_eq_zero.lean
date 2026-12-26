@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_LaurentSeries_XAdic
-import Definitions.Def_TateCurve_XMultDistinctRouteB
-import Definitions.Def_TateCurve_PointSeries
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Theorems.Thm_TateCurve_symAddHyps_unconditional
-import Theorems.Thm_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
-import Theorems.Thm_HahnSeries_isAlgClosed_rat
-import Theorems.Thm_ModularCurve_tateCurve_curve_X_pow_eq_tateBase
-import Theorems.Thm_ModularCurve_tateCurve_pointX_C_eq_tateToricPoint_fst
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LaurentSeries_XAdic
+public import Definitions.Def_TateCurve_XMultDistinctRouteB
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Theorems.Thm_TateCurve_symAddHyps_unconditional
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
+public import Theorems.Thm_HahnSeries_isAlgClosed_rat
+public import Theorems.Thm_ModularCurve_tateCurve_curve_X_pow_eq_tateBase
+public import Theorems.Thm_ModularCurve_tateCurve_pointX_C_eq_tateToricPoint_fst
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eval_prePsi_tateBase_tateToricPoint_eq_zero
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -304,7 +308,7 @@ theorem continuous_laurentEmb (f : F →+* K) : Continuous (laurentEmb f) := by
   refine ⟨Units.mk0 (Valued.v.restrict (HahnSeries.single D (1 : F) : LaurentSeries F))
       ((Valued.v.restrict).ne_zero_iff.mpr (HahnSeries.single_ne_zero one_ne_zero)), trivial, ?_⟩
   intro x hx
-  simp only [Set.mem_setOf_eq, Units.val_mk0, Valuation.restrict_lt_iff] at hx
+  simp only [Units.val_mk0, Valuation.restrict_lt_iff] at hx
   rw [LaurentSeries.valuation_single_zpow] at hx
   have hcoeff : ∀ n : ℤ, n < D → x.coeff n = 0 :=
     (LaurentSeries.valuation_le_iff_coeff_lt_eq_zero (K := F)).mp hx.le

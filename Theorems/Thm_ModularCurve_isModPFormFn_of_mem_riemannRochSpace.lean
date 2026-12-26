@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_ModularCurve_ModPFormFn
-import P2M.Util
-import P2M.Sol.S_ModularCurve_isModPFormFn_of_mem_riemannRochSpace
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_ModularCurve_ModPFormFn
+public import P2M.Sol.S_ModularCurve_isModPFormFn_of_mem_riemannRochSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

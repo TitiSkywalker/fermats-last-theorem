@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_finite_range_residue_of_nonunits
 
 set_option autoImplicit false
@@ -126,7 +131,7 @@ theorem main (K : IntermediateField ℚ (AlgebraicClosure ℚ)) [FiniteDimension
     simp only [h0]
     exact (mem_nonunits_iff' A 0).mpr (Or.inl rfl)
   refine ⟨r a, hrS a, r s, hrS s, ?_⟩
-  simp only [r]
+  simp only
   symm
   rw [eq_mul_inv_iff_mul_eq₀ hs0, ← map_mul]
   congr 1

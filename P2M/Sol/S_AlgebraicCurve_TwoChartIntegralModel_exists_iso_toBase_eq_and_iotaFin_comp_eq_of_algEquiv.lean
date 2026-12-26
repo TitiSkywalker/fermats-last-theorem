@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_iso_of_algEquiv_apply_eq
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_iso_of_mem_chartAlgFin_of_forall_exists_mul_mem
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_iso_of_algEquiv_apply_eq
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_iso_of_mem_chartAlgFin_of_forall_exists_mul_mem
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_iso_toBase_eq_and_iotaFin_comp_eq_of_algEquiv
 
 set_option autoImplicit false
@@ -98,7 +103,7 @@ theorem main
       isIso_spec_map_of_bijective _ θ.bijective
     set W := (w₂ ≪≫ w₁.symm) with hWdef
     ext x
-    simp only [Scheme.Hom.coe_opensRange, TopologicalSpace.Opens.map_coe, Set.mem_preimage, Set.mem_range]
+    simp only [TopologicalSpace.Opens.map_coe, Set.mem_preimage, Set.mem_range]
     constructor
     · rintro ⟨z, hz⟩
 
@@ -108,13 +113,13 @@ theorem main
       have h1 : W.hom.base ((ιFin R F j).base y) =
           (ιFin R F j).base ((Spec.map (CommRingCat.ofHom θ.toRingEquiv.toRingHom)).base y) := by
         have := congrArg (fun f => f.base y) hsq
-        simpa using this
+        exact this
       have hinj : Function.Injective W.hom.base := (ConcreteCategory.bijective_of_isIso W.hom.base).1
       exact hinj (h1.trans hz)
     · rintro ⟨y, rfl⟩
       refine ⟨(Spec.map (CommRingCat.ofHom θ.toRingEquiv.toRingHom)).base y, ?_⟩
       have := congrArg (fun f => f.base y) hsq
-      simpa using this.symm
+      exact this.symm
 
 end AlgebraicCurve.TwoChartIntegralModel.WExistsGen
 

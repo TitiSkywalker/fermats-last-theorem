@@ -1,52 +1,18 @@
-import Definitions.Def_NormIndex_AdmissibleExpOfDegree
-import Definitions.Def_NarrowRayClassGroup
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Mathlib.NumberTheory.NumberField.AdeleRing
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import Mathlib.Analysis.AbsoluteValue.Equivalence
-import Definitions.Def_LanglandsTunnell_ArtinFrobenius
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.FieldTheory.Finiteness
-import Mathlib.RingTheory.Ideal.Norm.RelNorm
-import Mathlib.NumberTheory.NumberField.Norm
-import Mathlib.Data.ZMod.Basic
-import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.GroupTheory.QuotientGroup.Defs
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Algebra.Group.Subgroup.Lattice
-import Mathlib.GroupTheory.Index
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Definitions.Def_LanglandsTunnell_Lift48
-import Mathlib.Algebra.Group.Submonoid.Membership
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Sqrt
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_TaylorWiles_Primes
-import Definitions.Def_LanglandsTunnell_C8Character
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.Data.Nat.Totient
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Algebra.BigOperators.Associated
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.RingTheory.IntegralDomain
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Theorems.Thm_LanglandsTunnell_Artin_exists_badPrimes_finrank_sup_adjoin_eq_mul_totient
-import P2M.Util
+module
+public import Definitions.Def_NormIndex_AdmissibleExpOfDegree
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Definitions.Def_LanglandsTunnell_Lift48
+public import Definitions.Def_AutomorphicForm_HeckeEigensystem
+public import Definitions.Def_TaylorWiles_Primes
+public import Definitions.Def_LanglandsTunnell_C8Character
+public import Theorems.Thm_LanglandsTunnell_Artin_exists_badPrimes_finrank_sup_adjoin_eq_mul_totient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Artin_exists_artinFieldCore_exists_artinPairCore_of_isAdmissibleModulusOfDegree
 
 namespace Deep
@@ -1759,7 +1725,7 @@ private theorem admissibleExp_le (w' : HeightOneSpectrum (𝓞 E)) (v₀ : Heigh
   unfold admissibleExp
   rw [htower2, htower3]
   have h1 : 1 ≤ Ideal.ramificationIdx' v₀.asIdeal w'.asIdeal := Nat.one_le_iff_ne_zero.mpr he'
-  nlinarith [h1]
+  linarith [h1]
 
 private theorem admissibleExpOfDegree_le (n : ℕ) (w' : HeightOneSpectrum (𝓞 E)) (v₀ : HeightOneSpectrum (𝓞 K))
     (hwv : w'.asIdeal.under (𝓞 K) = v₀.asIdeal) :
@@ -2021,7 +1987,7 @@ private theorem two_mul_sum_range_id_add_self (n : ℕ) : 2 * (∑ i ∈ Finset.
   | zero => simp
   | succ n ih =>
     rw [Finset.sum_range_succ]
-    nlinarith [ih]
+    linarith [ih]
 
 private theorem pow_eq_one_of_dvd_geomSum {q ℓ b : ℕ} (hq : q ∣ ∑ i ∈ Finset.range ℓ, b ^ i) :
     (b : ZMod q) ^ ℓ = 1 := by
@@ -2062,7 +2028,7 @@ private theorem exists_prime_ne_dvd_geomSum {ℓ : ℕ} (hℓ : ℓ.Prime) (hodd
     have hS : (∑ i ∈ Finset.range ℓ, i) = ℓ * d := by
       have h := two_mul_sum_range_id_add_self ℓ
       rw [hd] at h ⊢
-      nlinarith [h]
+      linarith [h]
     have hℓsq : ((ℓ : ZMod (ℓ ^ 2)) * (ℓ : ZMod (ℓ ^ 2))) = 0 := by
       have h := ZMod.natCast_self (ℓ ^ 2)
       push_cast at h
@@ -2079,7 +2045,7 @@ private theorem exists_prime_ne_dvd_geomSum {ℓ : ℕ} (hℓ : ℓ.Prime) (hodd
       have hsumcast : (∑ i ∈ Finset.range ℓ, (i : ZMod (ℓ ^ 2))) = ((ℓ * d : ℕ) : ZMod (ℓ ^ 2)) := by
         rw [← hS, Nat.cast_sum]
       rw [hsumcast]
-      simp only [Nat.cast_mul, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
+      simp only [Nat.cast_mul, Finset.sum_const, Finset.card_range, mul_one]
       linear_combination ((d : ZMod (ℓ ^ 2)) * (c : ZMod (ℓ ^ 2))) * hℓsq
     have hnot_sq : ¬ ℓ ^ 2 ∣ ∑ i ∈ Finset.range ℓ, b ^ i := by
       intro h2

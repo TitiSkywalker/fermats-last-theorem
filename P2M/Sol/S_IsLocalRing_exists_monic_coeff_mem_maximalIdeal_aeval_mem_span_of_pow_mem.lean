@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_monic_coeff_mem_maximalIdeal_aeval_mem_span_of_pow_mem
 
 set_option autoImplicit false
@@ -36,7 +42,7 @@ theorem solution
     have h1 : Polynomial.aeval φ p = Algebra.lmul A M (Polynomial.aeval (t ^ (k + 1)) p) := by
       rw [Polynomial.aeval_algHom_apply]
     have h2 := congrArg (fun ψ : Module.End A M => ψ 1) (h1.symm.trans hpφ)
-    simpa [Algebra.coe_lmul_eq_mul, LinearMap.mul_apply'] using h2
+    simpa [LinearMap.mul_apply'] using h2
   refine ⟨Polynomial.expand A (k + 1) p, hpm.expand (Nat.succ_pos k), fun i hi => ?_, ?_⟩
   · rw [Polynomial.coeff_expand (Nat.succ_pos k)]
     split_ifs with hdvd

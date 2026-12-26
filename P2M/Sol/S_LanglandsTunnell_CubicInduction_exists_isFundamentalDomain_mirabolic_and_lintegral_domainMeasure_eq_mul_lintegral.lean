@@ -1,24 +1,20 @@
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Algebra.Group.Units.Defs
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Theorems.Thm_LanglandsTunnell_CubicInduction_measurePreserving_mul_left_globalPointsGL_restrict_setOf_ideleNorm_det_mem_Icc
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Definitions.Def_NumberField_IdeleBox
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_LanglandsTunnell_CubicInduction_AdelicEpstein_ideleNorm_archIdele
-import Theorems.Thm_LanglandsTunnell_CubicInduction_AdelicEpstein_ideleNorm_det_centralScalarGL_mul
-import P2M.Util
+module
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_measurePreserving_mul_left_globalPointsGL_restrict_setOf_ideleNorm_det_mem_Icc
+public import Definitions.Def_NumberField_IdeleBox
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_AdelicEpstein_ideleNorm_archIdele
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_AdelicEpstein_ideleNorm_det_centralScalarGL_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_isFundamentalDomain_mirabolic_and_lintegral_domainMeasure_eq_mul_lintegral
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero
@@ -238,7 +234,7 @@ private theorem setOf_pos_and_pow_three_mul_mem_Icc {a b D : ℝ} (ha : 0 < a) (
   have hpow : ∀ t : ℝ, t ^ (3 : ℝ) = t ^ 3 := fun t => by
     rw [show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
   ext t
-  simp only [Set.mem_setOf_eq, Set.mem_Icc, one_div]
+  simp only [Set.mem_setOf_eq, one_div]
   constructor
   · rintro ⟨ht, h1, h2⟩
     refine ⟨(Real.rpow_inv_le_iff_of_pos (div_pos ha hD).le ht.le h3).2 ?_,
@@ -278,7 +274,7 @@ private theorem setOf_pos_and_div_pow_three_mem_Icc {a b D : ℝ} (ha : 0 < a) (
   have hpow : ∀ t : ℝ, t ^ (3 : ℝ) = t ^ 3 := fun t => by
     rw [show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
   ext t
-  simp only [Set.mem_setOf_eq, Set.mem_Icc, one_div]
+  simp only [Set.mem_setOf_eq, one_div]
   constructor
   · rintro ⟨ht, h1, h2⟩
     have ht3 : 0 < t ^ 3 := pow_pos ht 3
@@ -345,7 +341,7 @@ private theorem pairwise_disjoint_preimage_Ico_mul_zpow {α : Type*} (f : α →
 private theorem iUnion_preimage_Ico_mul_zpow {α : Type*} (f : α → ℝ) {a r : ℝ} (ha : 0 < a) (hr : 1 < r) :
     ⋃ n : ℤ, f ⁻¹' Set.Ico (a * r ^ n) (a * r ^ (n + 1)) = f ⁻¹' Set.Ioi 0 := by
   ext x
-  simp only [Set.mem_iUnion, Set.mem_preimage, Set.mem_Ico, Set.mem_Ioi]
+  simp only [Set.mem_iUnion, Set.mem_preimage, Set.mem_Ioi]
   constructor
   · rintro ⟨n, hn, -⟩
     exact (mul_pos ha (zpow_pos (zero_lt_one.trans hr) n)).trans_le hn
@@ -433,7 +429,7 @@ private theorem measurable_ennnorm_comp_point_generic
       IsDedekindDomain.FiniteAdeleRing.unitIdeles (NumberField.RingOfIntegers ℚ) ℚ =>
         LanglandsTunnell.CubicInduction.AdelicEpstein.point p.1.2 p.2 p.1.1 ξ := by
     refine measurable_pi_lambda _ fun i => ?_
-    simp only [LanglandsTunnell.CubicInduction.AdelicEpstein.point, Units.val_mul]
+    simp only [LanglandsTunnell.CubicInduction.AdelicEpstein.point]
     exact (h1.mul h2).mul (h3 i)
   exact (hΦ.comp hpt).nnnorm.coe_nnreal_ennreal
 
@@ -910,8 +906,7 @@ private theorem lintegral_scaleMeasure_setLIntegral_indicator_slice (a b : ℝ) 
         rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
         exact lintegral_congr fun h => by rw [hsplit]
     _ = ∫⁻ h in Ω, (∫⁻ t in Set.Ioi (0 : ℝ),
-          ENNReal.ofReal t⁻¹ * (ψ h * (slice a b t).indicator (fun _ => (1 : ℝ≥0∞)) h)) ∂μ := by
-        exact lintegral_lintegral_swap hjoint.aemeasurable
+          ENNReal.ofReal t⁻¹ * (ψ h * (slice a b t).indicator (fun _ => (1 : ℝ≥0∞)) h)) ∂μ := lintegral_lintegral_swap hjoint.aemeasurable
     _ = ∫⁻ h in Ω, ψ h * ENNReal.ofReal (Real.log (b / a) / 3) ∂μ := by
         refine lintegral_congr fun h => ?_
         rw [← lintegral_scales_eq a b ha hab h, ← lintegral_const_mul' _ _ ?_]
@@ -1012,7 +1007,7 @@ private theorem setLIntegral_orbitFn_eq_setLIntegral_indicator_slice (ω : (Adel
       ideleNorm ℚ (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc (a * t ^ 3) (b * t ^ 3)} := by
     ext h
     have h3 : 0 < t ^ 3 := pow_pos ht 3
-    simp only [slice, Set.mem_setOf_eq, Set.mem_Icc, le_div_iff₀ h3, div_le_iff₀ h3]
+    simp only [slice, Set.mem_Icc, le_div_iff₀ h3, div_le_iff₀ h3]
   haveI : MeasureTheory.SMulInvariantMeasure mirabolic (AdelicGL 3 (𝓞 ℚ) ℚ) (μ.restrict (slice a b t)) := by
     rw [hslice']
     exact smulInvariantMeasure_mirabolic _

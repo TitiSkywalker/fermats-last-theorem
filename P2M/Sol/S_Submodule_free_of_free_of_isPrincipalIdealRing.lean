@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_free_of_free_of_isPrincipalIdealRing
 
 set_option autoImplicit false
@@ -101,7 +107,7 @@ theorem solution {R : Type u} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
       apply hy_span
       have hyF : (y : M) ∈ F i := by
         by_cases hi : a i ≠ 0
-        · simp only [y, dif_pos hi, Submodule.coe_sub, Submodule.coe_smul, hv]
+        · simp only [y, dif_pos hi, Submodule.coe_smul, hv]
           exact Submodule.sub_mem _ hxF (Submodule.smul_mem _ _ (hnF i))
         · simp only [y, dif_neg hi]; exact hxF
       have hyi : b.repr (y : M) i = 0 := by

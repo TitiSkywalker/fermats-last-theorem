@@ -1,6 +1,12 @@
-import Definitions.Def_DrinfeldCurve_TateRep
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
+module
+public import Definitions.Def_DrinfeldCurve_TateRep
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_tateProdRep_quadratic_of_forall
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ theorem solution
   have hw := congrArg (fun f : W →ₗ[E]
       (E ⊗[ℚ_[ℓ]] ModularCurve.RationalTateModule ℓ (AlgebraicCurve.Pic0 k (drinfeldFunctionField q k))) => f w) hus
   simp only [LinearMap.sub_apply, LinearMap.add_apply, LinearMap.smul_apply, LinearMap.comp_apply,
-    LinearMap.proj_apply, LinearMap.zero_apply] at hw
+    LinearMap.zero_apply] at hw
   simp only [LinearMap.sub_apply, LinearMap.add_apply, LinearMap.smul_apply, LinearMap.comp_apply,
-    LinearMap.zero_apply, Pi.sub_apply, Pi.add_apply, Pi.smul_apply, Pi.zero_apply, tateProdRep_apply]
+    LinearMap.zero_apply, Pi.sub_apply, Pi.smul_apply, Pi.zero_apply, tateProdRep_apply]
   exact hw

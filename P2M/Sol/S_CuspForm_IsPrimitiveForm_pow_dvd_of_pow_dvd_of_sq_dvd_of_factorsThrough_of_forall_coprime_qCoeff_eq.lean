@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Theorems.Thm_CuspForm_HasNebentypus_qCoeff_eq_zero_of_coprime_of_apply_eq_sum_slash
-import Theorems.Thm_CuspForm_IsPrimitiveForm_sum_slash_S_mul_T_zpow_mul_S_inv_apply_eq_of_dvd
-import Theorems.Thm_CuspForm_IsPrimitiveForm_sum_slash_S_mul_T_zpow_mul_S_inv_comp_heckeDiagMatrix_apply_eq_of_not_dvd
-import Theorems.Thm_CuspForm_IsPrimitiveForm_qCoeff_eq_zero_of_dvd_div
-import Theorems.Thm_CuspForm_exists_degeneracy_gamma1_hasNebentypus
-import Theorems.Thm_CuspForm_norm_sq_eq_pow_of_qCoeff_mul_eq_of_not_factorsThrough
-import Theorems.Thm_CuspForm_norm_qCoeff_sq_eq_pow_of_isPrimitiveForm_of_not_sq_dvd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Theorems.Thm_CuspForm_HasNebentypus_qCoeff_eq_zero_of_coprime_of_apply_eq_sum_slash
+public import Theorems.Thm_CuspForm_IsPrimitiveForm_sum_slash_S_mul_T_zpow_mul_S_inv_apply_eq_of_dvd
+public import Theorems.Thm_CuspForm_IsPrimitiveForm_sum_slash_S_mul_T_zpow_mul_S_inv_comp_heckeDiagMatrix_apply_eq_of_not_dvd
+public import Theorems.Thm_CuspForm_IsPrimitiveForm_qCoeff_eq_zero_of_dvd_div
+public import Theorems.Thm_CuspForm_norm_sq_eq_pow_of_qCoeff_mul_eq_of_not_factorsThrough
+public import Theorems.Thm_CuspForm_norm_qCoeff_sq_eq_pow_of_isPrimitiveForm_of_not_sq_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsPrimitiveForm_pow_dvd_of_pow_dvd_of_sq_dvd_of_factorsThrough_of_forall_coprime_qCoeff_eq
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 Ihara.instGroupIharaAmalgam
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.coe_iota1 Ihara.coe_iota1SL Ihara.iota1Mat_apply_one_zero Ihara.iota1Mat_apply_zero_zero Ihara.iota1Mat_apply_zero_one Ihara.iota1Mat_apply_one_one Ihara.coe_iota0 Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat CuspForm.PeterssonCoset.mapGL_apply
@@ -107,7 +111,7 @@ theorem coe_beta (m : ℤ) :
     ModularGroup.coe_S]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem beta_apply (m : ℤ) (i j : Fin 2) :
     (ModularGroup.S * ModularGroup.T ^ m * ModularGroup.S⁻¹ : SL(2, ℤ)) i j = !![1, 0; -m, 1] i j := by
@@ -128,10 +132,10 @@ theorem coe_beta_smul (m : ℤ) (τ : ℍ) :
     (((ModularGroup.S * ModularGroup.T ^ m * ModularGroup.S⁻¹ : SL(2, ℤ)) • τ : ℍ) : ℂ)
       = (τ : ℂ) / (1 - (m : ℂ) * (τ : ℂ)) := by
   rw [UpperHalfPlane.specialLinearGroup_apply]
-  simp only [beta_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  simp only [beta_apply, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_fin_one]
   simp only [algebraMap_int_eq, eq_intCast, Int.cast_one, Complex.ofReal_one, one_mul,
-    Int.cast_zero, Complex.ofReal_zero, add_zero, Int.cast_neg, Complex.ofReal_neg,
+    Complex.ofReal_zero, add_zero, Int.cast_neg, Complex.ofReal_neg,
     Complex.ofReal_intCast]
   ring_nf
 
@@ -141,13 +145,13 @@ theorem slash_beta_apply (k : ℤ) (G : ℍ → ℂ) (m : ℤ) (τ : ℍ) :
           * (1 - (m : ℂ) * (τ : ℂ)) ^ (-k) := by
   rw [ModularForm.SL_slash_apply, ModularGroup.denom_apply, beta_apply, beta_apply]
   simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one, Int.cast_neg, Int.cast_one]
+    Matrix.cons_val_fin_one, Int.cast_neg]
   ring_nf
 
 theorem one_sub_ne_zero (m : ℤ) (τ : ℍ) : (1 - (m : ℂ) * (τ : ℂ)) ≠ 0 := by
   have h := denom_ne_zero (ModularGroup.S * ModularGroup.T ^ m * ModularGroup.S⁻¹ : SL(2, ℤ)) τ
   rw [ModularGroup.denom_apply, beta_apply, beta_apply] at h
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, Int.cast_neg, Int.cast_one] at h
   intro h0; apply h; linear_combination h0
 
@@ -588,7 +592,7 @@ theorem main
       have hY0 : (⇑Y : ℍ → ℂ) = 0 := funext fun τ => by
         rw [hYfun, hc₂def, if_pos hqM₂, zero_mul]; rfl
       rw [hY0, CuspForm.zero_apply]
-      simp [SlashAction.zero_slash]
+      simp
     · have hc₂ : c₂ = ε₂ (q : ZMod M₂) * (q : ℂ) ^ (k - 1) := by rw [hc₂def, if_neg hqM₂]
       by_cases hB : M₂ * q ^ 2 ∣ t
       · obtain ⟨X2t, hX2tfun, hX2tcoef, -⟩ := CuspForm.exists_degeneracy_gamma1_hasNebentypus

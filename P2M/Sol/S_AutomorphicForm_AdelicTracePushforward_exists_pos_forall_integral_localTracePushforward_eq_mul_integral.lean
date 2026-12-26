@@ -1,5 +1,11 @@
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import P2M.Util
+module
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_AdelicTracePushforward_exists_pos_forall_integral_localTracePushforward_eq_mul_integral
 
 set_option autoImplicit false
@@ -81,7 +87,7 @@ theorem localTraceFibre_eq (r : v.adicCompletion K) (w : Fin (m K L) → v.adicC
     AutomorphicForm.AdelicTracePushforward.localTraceFibre K L v r w =
       (basisT K L v).equivFun.symm (fun o => Option.casesOn' o r w) := by
   rw [Module.Basis.equivFun_symm_apply, Fintype.sum_option]
-  simp only [Option.casesOn'_none, Option.casesOn'_some]
+  simp only [Option.casesOn'_none]
   rw [← tmul_eq_smul_basisT]
   simp_rw [← tmul_eq_smul_basisT]
   rfl

@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
-import P2M.Sol.S_FinFlatHopf_inertiaFixed_valuationSubring_dvr_fixer_le_inertia
+module
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_FinFlatHopf_inertiaFixed_valuationSubring_dvr_fixer_le_inertia
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
 theorem FinFlatHopf.inertiaFixed_valuationSubring_dvr_fixer_le_inertia (p : ℕ) [Fact p.Prime]

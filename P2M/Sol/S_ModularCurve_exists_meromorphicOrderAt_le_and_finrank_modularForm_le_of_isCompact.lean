@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_meromorphicOrderAt_le_and_finrank_modularForm_le_of_isCompact
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem im_cay_mul (c u : ℂ) (hu : ‖u‖ < 1) :
       Complex.normSq_eq_norm_sq]
     ring
   rw [h2, Complex.sq_norm, Complex.normSq_apply]
-  simp [Complex.mul_im, Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.conj_re, Complex.conj_im]
+  simp [Complex.mul_im, Complex.sub_re, Complex.mul_re, Complex.conj_re, Complex.conj_im]
   ring
 
 theorem im_cay_pos {c u : ℂ} (hc : 0 < c.im) (hu : ‖u‖ < 1) : 0 < (cay c u).im := by
@@ -100,8 +106,7 @@ theorem hasDerivAt_cay (c : ℂ) {u : ℂ} (hu : (1 : ℂ) - u ≠ 0) :
   unfold cay
   have hn : HasDerivAt (fun u : ℂ => c - conj c * u) (-conj c) u := by
     simpa using ((hasDerivAt_id u).const_mul (conj c)).const_sub c
-  have hd : HasDerivAt (fun u : ℂ => (1 : ℂ) - u) (-1) u := by
-    simpa using (hasDerivAt_id u).const_sub (1 : ℂ)
+  have hd : HasDerivAt (fun u : ℂ => (1 : ℂ) - u) (-1) u := (hasDerivAt_id u).const_sub (1 : ℂ)
   have := hn.div hd hu
   convert this using 1
   · rfl
@@ -167,7 +172,7 @@ theorem natOrder_le_of_bound {F : ℂ → ℂ} {r R B : ℝ} (hr : 0 < r) (hrR :
     by_cases hmem : u₁ ∈ hfin.toFinset
     · exact Finset.single_le_sum (fun u _ => hnn u) hmem
     · have : divisor G (closedBall (0 : ℂ) |r|) u₁ = 0 := by
-        simpa [Function.mem_support] using hmem
+        simpa using hmem
       rw [this]
       exact Finset.sum_nonneg fun u _ => hnn u
 
@@ -360,7 +365,7 @@ theorem fibre_bound (f : ModularForm Γ k) (n : ℕ) (hk : k = n) {c : ℍ}
     exact (mul_le_mul_of_nonneg_left hpow (sq_nonneg _)).trans hg
   have hcn : 0 < c.im ^ n := pow_pos hycpos n
   have h2 : ‖f τ‖ ^ 2 * δ ^ n ≤ ‖f c‖ ^ 2 := by
-    have : (‖f τ‖ ^ 2 * δ ^ n) * c.im ^ n ≤ ‖f c‖ ^ 2 * c.im ^ n := by nlinarith
+    have : (‖f τ‖ ^ 2 * δ ^ n) * c.im ^ n ≤ ‖f c‖ ^ 2 * c.im ^ n := by linarith
     exact le_of_mul_le_mul_right this hcn
   have h3 : ‖f τ‖ ^ 2 ≤ (B * ‖f c‖) ^ 2 := by
     have h4 : ‖f τ‖ ^ 2 ≤ B * ‖f c‖ ^ 2 := by
@@ -402,7 +407,7 @@ theorem exists_order_bound (K : Set ℍ) (hK : IsCompact K) (hcov : ∀ τ : ℍ
   have hr₀0 : 0 ≤ r₀ := norm_nonneg _
   have hρle : ∀ c ∈ K, ∀ p ∈ K, ‖uOf (c : ℂ) (p : ℂ)‖ ≤ r₀ := fun c hc p hp => by
     have := hqmax (Set.mk_mem_prod hc hp)
-    simpa [ρ] using this
+    simpa using this
   set R₀ : ℝ := (1 + r₀) / 2 with hR₀
   have hR₀1 : R₀ < 1 := by rw [hR₀]; linarith
   have hR₀0 : 0 < R₀ := by rw [hR₀]; linarith
@@ -492,7 +497,7 @@ theorem finite_and_finrank_le_of_orderBound (k : ℤ) (B : ℕ)
         funext i
         have hfg : (fun z : ℂ => (f + g) (ofComplex z)) =
             (fun z : ℂ => f (ofComplex z)) + fun z : ℂ => g (ofComplex z) := by
-          funext z; simp [ModularForm.add_apply]
+          funext z; simp
         show iteratedDeriv i (fun z : ℂ => (f + g) (ofComplex z)) _ = iteratedDeriv i _ _ + iteratedDeriv i _ _
         rw [hfg]
         exact iteratedDeriv_add ((han f).contDiffAt.of_le le_top) ((han g).contDiffAt.of_le le_top)
@@ -508,7 +513,7 @@ theorem finite_and_finrank_le_of_orderBound (k : ℤ) (B : ℕ)
     rw [← sub_eq_zero]
     by_contra hne
     have hne' : ((f - g : ModularForm Γ k) : ℍ → ℂ) ≠ 0 := by
-      intro h0; apply hne; exact DFunLike.coe_injective (by simpa using h0)
+      intro h0; apply hne; exact DFunLike.coe_injective (h0)
     have hB := h (f - g) hne'
     have hJ0 : J (f - g) = 0 := by rw [map_sub, hfg, sub_self]
     have hzero : ∀ i < B + 1, iteratedDeriv i (fun z : ℂ => (f - g) (ofComplex z)) (UpperHalfPlane.I : ℂ) = 0 := by

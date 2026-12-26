@@ -1,21 +1,21 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Theorems.Thm_Padic_exists_ternary_isotropic_of_norm_eq_one_of_ne_two
-import Theorems.Thm_Padic_exists_ternary_isotropic_iff_of_norm_eq_one_two
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBox_eq_localBox_of_forall_isUnit
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_ofFiniteIdele_one
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq_of_forall_ne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Theorems.Thm_Padic_exists_ternary_isotropic_of_norm_eq_one_of_ne_two
+public import Theorems.Thm_Padic_exists_ternary_isotropic_iff_of_norm_eq_one_two
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBox_eq_localBox_of_forall_isUnit
+public import Theorems.Thm_Submodule_localBox_inf
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+public import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq_of_forall_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsEichlerOrder_exists_primeHeckeSet_eq_setOf_mul_of_isDefiniteRamifiedExactlyAt
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -384,7 +384,7 @@ theorem exists_zpow_norm (p : ℕ) [Fact p.Prime] (α : ℚ_[p]) (hα : α ≠ 0
 
 theorem nrd_mk' {K : Type*} [CommRing K] {a b : K} (x₀ x₁ x₂ x₃ : K) :
     nrd (⟨x₀, x₁, x₂, x₃⟩ : ℍ[K, a, b]) = x₀ ^ 2 - a * x₁ ^ 2 - b * x₂ ^ 2 + a * b * x₃ ^ 2 := by
-  simp [nrd_mk]
+  simp
 
 theorem norm_sub_one_lt_one_two (α : ℚ_[2]) (hα : ‖α‖ = 1) : ‖α - 1‖ < 1 := by
   set z : ℤ_[2] := ⟨α, le_of_eq hα⟩ with hz
@@ -567,7 +567,7 @@ theorem classSetHeckeMatrix_coset
     [DecidableEq (ClassSet U)] :
     classSetHeckeMatrix U T = Matrix.of (fun i j : ClassSet U => if classSetShift U π j = i then (1 : ℤ) else 0) := by
   ext i j
-  simp only [classSetHeckeMatrix, Matrix.of_apply, heckeKernel, classSetShift]
+  simp only [classSetHeckeMatrix, Matrix.of_apply, heckeKernel]
   exact natCard_heckeIncidence_coset U π T hT j.out i
 
 end Coset
@@ -898,7 +898,7 @@ theorem main {a b : ℚ} {q' : ℕ} (hq' : q'.Prime) (hdef : IsDefiniteRamifiedE
         (h = 0 ∨ 1 ≤ padicValRat q' (nrd h)) := by
       rw [N_mul, N_inv, hϖP, inv_inv, hNh]
       by_cases h0 : h = 0
-      · simp [h0, nrd_zero]
+      · simp [h0]
       · have hn0 : nrd h ≠ 0 := fun e => h0 (hdef0.mp e)
         have hval : ‖((nrd h : ℚ) : ℚ_[(primesEquiv (R := 𝓞 ℚ) v : ℕ)])‖ = P ^ (-padicValRat q' (nrd h)) := by
           rw [Padic.eq_padicNorm, padicNorm.eq_zpow_of_nonzero hn0, hPdef]

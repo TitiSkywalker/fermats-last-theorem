@@ -1,23 +1,26 @@
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.Convolution
-import Mathlib.RingTheory.Bialgebra.Equiv
-import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.Data.ZMod.QuotientRing
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.CategoryTheory.Sites.EpiMono
-import Definitions.Def_AlgebraicGeometry_FppfKummerCalculus
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_AlgebraicGeometry_fppfCohomologyMap_one_injective_of_shortExact_of_subsingleton_over
-import Theorems.Thm_HopfAlgebra_prime_and_exists_isLocalizationAway_of_not_module_finite_of_natCard_algHom_eq_two
-import Theorems.Thm_AlgebraicGeometry_exists_sectionsEquiv_algHom_constantZMod_of_algEquiv_pi_two
-import Theorems.Thm_AlgebraicGeometry_exists_sectionsEquiv_algHom_muP_of_bialgEquiv_monoidAlgebra_two
-import Theorems.Thm_AlgebraicGeometry_subsingleton_fppfH1_constantZMod_specZ_of_prime
-import Theorems.Thm_AlgebraicGeometry_natCard_fppfH1_Gm_specZ_eq_one
-import P2M.Util
+module
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.Convolution
+public import Mathlib.RingTheory.Localization.Away.Basic
+public import Mathlib.Data.ZMod.QuotientRing
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.CategoryTheory.Sites.EpiMono
+public import Definitions.Def_AlgebraicGeometry_FppfKummerCalculus
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_AlgebraicGeometry_fppfCohomologyMap_one_injective_of_shortExact_of_subsingleton_over
+public import Theorems.Thm_HopfAlgebra_prime_and_exists_isLocalizationAway_of_not_module_finite_of_natCard_algHom_eq_two
+public import Theorems.Thm_AlgebraicGeometry_exists_sectionsEquiv_algHom_constantZMod_of_algEquiv_pi_two
+public import Theorems.Thm_AlgebraicGeometry_exists_sectionsEquiv_algHom_muP_of_bialgEquiv_monoidAlgebra_two
+public import Theorems.Thm_AlgebraicGeometry_subsingleton_fppfH1_constantZMod_specZ_of_prime
+public import Theorems.Thm_AlgebraicGeometry_natCard_fppfH1_Gm_specZ_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_natCard_fppfH_one_of_not_finite_of_sectionsEquiv_algHom_two
 attribute [-simp] Algebra.DescentCofaces.i₁_apply Algebra.DescentCofaces.i₂_apply Algebra.DescentCofaces.c₁₂_tmul Algebra.DescentCofaces.c₂₃_tmul Algebra.DescentCofaces.c₁₃_tmul
 
@@ -301,7 +304,7 @@ theorem cohomologyMap_iota_injective (p : ℕ)
     rw [hπ', Scheme.Γ_map_op]
     have hnat := congrArg (fun φ => φ.hom (χ' k))
       (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (Int.castRingHom (ZMod p))))
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hnat
+    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at hnat
     change (Spec.map (CommRingCat.ofHom (Int.castRingHom (ZMod p)))).appTop.hom
       ((Scheme.ΓSpecIso (CommRingCat.of ℤ)).inv.hom (χ' k)) = w.ofConv k
     rw [← hnat]
@@ -421,7 +424,7 @@ theorem splitBool_injective {R : Type} [CommRing R] [NoZeroDivisors R] [Nontrivi
   classical
   intro φ₁ φ₂ h
   apply split_ext e
-  simp only [splitBool, decide_eq_decide] at h
+  simp only [splitBool] at h
   rcases splitChar_eq_zero_or_one e φ₁ with h1 | h1 <;>
     rcases splitChar_eq_zero_or_one e φ₂ with h2 | h2 <;> simp_all
 

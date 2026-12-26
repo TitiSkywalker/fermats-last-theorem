@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Int_exists_not_dvd_and_le_and_not_isSquare_and_forall_prime_of_sq_sub_four_mul_ne_zero
 
 set_option autoImplicit false
@@ -64,7 +70,7 @@ theorem not_two_dvd_g_rFour {t q : ℤ} (ht : (2 : ℤ) ∣ t) : ¬ (2 : ℤ) �
   unfold rFour g
   split_ifs with h
   · intro h2
-    have h3 : (2 : ℤ) ∣ (1 ^ 2 + t * 1 + q) - t - q := dvd_sub (dvd_sub h2 (by simpa using ht)) h
+    have h3 : (2 : ℤ) ∣ (1 ^ 2 + t * 1 + q) - t - q := dvd_sub (dvd_sub h2 (ht)) h
     have e : (1 : ℤ) ^ 2 + t * 1 + q - t - q = 1 := by ring
     rw [e] at h3
     norm_num at h3
@@ -164,13 +170,13 @@ theorem primitive (hp : p.Prime) (hD : t ^ 2 - 4 * q ≠ 0)
 
     have ht : (2 : ℤ) ∣ t := by
       have h4 : (4 : ℤ) ∣ t ^ 2 := by
-        have : (4 : ℤ) ∣ (t ^ 2 - 4 * q) + 4 * q := dvd_add (by simpa using hD2) (dvd_mul_right 4 q)
+        have : (4 : ℤ) ∣ (t ^ 2 - 4 * q) + 4 * q := dvd_add (hD2) (dvd_mul_right 4 q)
         simpa using this
       exact two_dvd_of_four_dvd_sq h4
 
-    have h5 : (4 : ℤ) ∣ g t q a - g t q (rFour q) := dvd_g_sub_of_dvd_sub (by simpa using hc)
+    have h5 : (4 : ℤ) ∣ g t q a - g t q (rFour q) := dvd_g_sub_of_dvd_sub (hc)
     have h6 : (2 : ℤ) ∣ g t q (rFour q) := by
-      have h7 : (2 : ℤ) ∣ g t q a := (show (2 : ℤ) ∣ 4 by norm_num).trans (by simpa using h2)
+      have h7 : (2 : ℤ) ∣ g t q a := (show (2 : ℤ) ∣ 4 by norm_num).trans (h2)
       have h8 : (2 : ℤ) ∣ g t q a - g t q (rFour q) := (show (2 : ℤ) ∣ 4 by norm_num).trans h5
       have := dvd_sub h7 h8
       simpa using this
@@ -212,15 +218,15 @@ theorem two_le_and_not_isSquare {t q a : ℤ} (hD : t ^ 2 - 4 * q ≠ 0)
       obtain ⟨n, hn⟩ : ∃ n : ℕ, (n : ℤ) = u := ⟨u.toNat, Int.toNat_of_nonneg hu0⟩
       refine not_isSquare_of_sq_lt_of_lt_sq (u := n) ?_ ?_
       · rw [hn]; linarith
-      · rw [hn]; nlinarith
+      · rw [hn]; linarith
     ·
       have hDabs : D = |D| := (abs_of_pos hDpos).symm
       have hu1 : 1 ≤ u := by linarith [abs_nonneg D]
       obtain ⟨n, hn⟩ : ∃ n : ℕ, (n : ℤ) = u - 1 :=
         ⟨(u - 1).toNat, Int.toNat_of_nonneg (by linarith)⟩
       refine not_isSquare_of_sq_lt_of_lt_sq (u := n) ?_ ?_
-      · rw [hn]; nlinarith
-      · rw [hn]; nlinarith
+      · rw [hn]; linarith
+      · rw [hn]; linarith
 
 theorem main (t q : ℤ) (hD : t ^ 2 - 4 * q ≠ 0) (p : ℕ) (hp : p.Prime) (a₀ : ℤ)
     (ha₀ : ¬ (p : ℤ) ∣ a₀ ^ 2 + t * a₀ + q) :
@@ -275,7 +281,7 @@ theorem main (t q : ℤ) (hD : t ^ 2 - 4 * q ≠ 0) (p : ℕ) (hp : p.Prime) (a�
     rw [e]
     have h1 : k ≤ k * M := by nlinarith
     have h2 : -|2 * y + t| ≤ 2 * y + t := neg_abs_le _
-    nlinarith [abs_nonneg (2 * y + t), abs_nonneg D]
+    linarith [abs_nonneg (2 * y + t), abs_nonneg D]
   obtain ⟨h2, hsq⟩ := two_le_and_not_isSquare hD hu
   refine ⟨a, hpg, h2, hsq, fun ℓ hℓ h1 h3 => ?_⟩
   exact primitive hp hD hpg hcong ℓ hℓ h1 h3

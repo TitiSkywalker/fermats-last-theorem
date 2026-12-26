@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isGaugeMajorised3_of_mem_gl3CyclicSubspace
 
 set_option autoImplicit false
@@ -446,7 +452,7 @@ private theorem sqrt_le_two_max3 {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz
   have h3 : z ≤ max (max x y) z := le_max_right _ _
   rw [Real.sqrt_le_iff]
   constructor
-  · nlinarith [hx, h1]
+  · linarith [hx, h1]
   · nlinarith [hx, hy, hz, h1, h2, h3]
 
 private theorem lastRowSup_le_lastRowEucl (k : GL (Fin 3) L) : lastRowSup k ≤ lastRowEucl k :=
@@ -579,7 +585,7 @@ private theorem one_le_translateConst (n : GL (Fin 3) L) : 1 ≤ translateConst 
   have hA : (0 : ℝ) ≤ 108 * entryBound (n⁻¹) * entryBound n ^ 4 * (1 + detSize (n⁻¹)) := by positivity
   have hB : (1 : ℝ) ≤ entryBound (n⁻¹) ^ 2 * entryBound n ^ 2 :=
     one_le_mul_of_one_le_of_one_le (one_le_pow₀ h2) (one_le_pow₀ h1)
-  nlinarith [hA, hB]
+  linarith [hA, hB]
 
 private theorem size_bounds (k n : GL (Fin 3) L) :
     detSize k = detSize (k * n) * detSize (n⁻¹) ∧
@@ -609,7 +615,7 @@ private theorem root₁_sup_le (k n : GL (Fin 3) L) :
     unfold translateConst
     have hA : (0 : ℝ) ≤ 108 * entryBound (n⁻¹) * entryBound n ^ 4 := by positivity
     have hB : (0 : ℝ) ≤ 54 * entryBound (n⁻¹) ^ 2 * entryBound n ^ 2 := by positivity
-    nlinarith [hA, hB]
+    linarith [hA, hB]
   have hratio : 0 ≤ detSize (k * n) * lastRowSup (k * n) / minorSup (k * n) ^ 2 := by positivity
   calc detSize k * lastRowSup k / minorSup k ^ 2
       ≤ (108 * entryBound (n⁻¹) * entryBound n ^ 4 * detSize (n⁻¹)) *

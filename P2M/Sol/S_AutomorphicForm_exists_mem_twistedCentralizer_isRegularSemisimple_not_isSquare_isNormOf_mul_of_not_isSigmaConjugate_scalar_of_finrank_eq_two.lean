@@ -1,7 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Theorems.Thm_AutomorphicForm_exists_idempotent_orbit_or_isField_tensor_adicCompletion
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_idempotent_orbit_or_isField_tensor_adicCompletion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_mem_twistedCentralizer_isRegularSemisimple_not_isSquare_isNormOf_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000
@@ -195,7 +199,7 @@ theorem fixedSub_inf_map_eq_bot (ε : GL (Fin 2) (L ⊗[K] A)) (η : (L ⊗[K] A
     nth_rewrite 1 [← hxV']
     exact neg_add_cancel _
   have := congrArg (fun y => (2 : A)⁻¹ • y) h2
-  simpa [smul_smul, inv_mul_cancel₀ (two_ne_zero : (2 : A) ≠ 0)] using this
+  simpa [inv_mul_cancel₀ (two_ne_zero : (2 : A) ≠ 0)] using this
 
 theorem finrank_fixedSub_le (h2 : Module.finrank K L = 2) (ε : GL (Fin 2) (L ⊗[K] A))
     (η : (L ⊗[K] A)ˣ) (hη : AutomorphicForm.sigmaTensor K L A σ η = -η) :
@@ -283,7 +287,7 @@ theorem hilbert90 (h2 : Module.finrank K L = 2) (hσ : ∀ l : L, σ (σ l) = l)
   set x : Matrix (Fin 2) (Fin 2) (L ⊗[K] A) := Matrix.of fun i j => v j i with hx
   have hxmul : ∀ c : Fin 2 → L ⊗[K] A, x.mulVec c = ∑ j, c j • v j := fun c => by
     funext i
-    simp [hx, Matrix.mulVec, dotProduct, Finset.sum_apply, mul_comm]
+    simp [hx, Matrix.mulVec, Finset.sum_apply, mul_comm]
   have hsurj : Function.Surjective x.mulVec := fun w => by
     obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun (L ⊗[K] A)).mp (hall w)
     exact ⟨c, (hxmul c).trans hc⟩
@@ -294,7 +298,7 @@ theorem hilbert90 (h2 : Module.finrank K L = 2) (hσ : ∀ l : L, σ (σ l) = l)
     intro i j
     have hj : phi K L A σ ε (v j) = v j := hvV j
     have hij := congrFun hj i
-    simp only [phi, Matrix.mulVec, dotProduct] at hij
+    simp only [phi, Matrix.mulVec] at hij
     rw [Units.val_mul, Matrix.mul_apply]
     simp only [sigmaGL_apply, hX, hx, Matrix.of_apply]
     simpa [hX, hx] using hij
@@ -341,7 +345,7 @@ local notation "GB" => GL (Fin 2) (L ⊗[K] A)
 theorem exists_line_of_det_eq_zero {R : Type*} [Field R] (m : Matrix (Fin 2) (Fin 2) R) (hm : m.det = 0) (hm0 : m ≠ 0) :
     ∃ p : Fin 2 → R, p ≠ 0 ∧ (∃ e : Fin 2 → R, m.mulVec e = p) ∧ ∀ e : Fin 2 → R, ∃ μ : R, m.mulVec e = μ • p := by
   have hmv : ∀ e : Fin 2 → R, m.mulVec e = ![m 0 0 * e 0 + m 0 1 * e 1, m 1 0 * e 0 + m 1 1 * e 1] := by
-    intro e; funext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    intro e; funext i; fin_cases i <;> simp [dotProduct, Fin.sum_univ_two]
   rw [Matrix.det_fin_two] at hm
   by_cases hc0 : m 0 0 = 0 ∧ m 1 0 = 0
   ·
@@ -455,7 +459,7 @@ theorem isSigmaConjugate_scalar_of_singular (h2 : Module.finrank K L = 2) (hσ :
     rw [hN, toTensorGL_scalar, hSL, hSL', ← map_mul]
     congr 1
     ext
-    simp only [Units.val_mul, Units.coe_map, MonoidHom.coe_coe, hlamU, Units.val_mk0]
+    simp only [Units.val_mul, MonoidHom.coe_coe, hlamU, Units.val_mk0]
     exact hcc
   have hε : (SL⁻¹ * δ) * AutomorphicForm.sigmaGL K L A σ (SL⁻¹ * δ) = 1 := by
     rw [map_mul, map_inv, hσSL]
@@ -520,7 +524,7 @@ theorem isSigmaConjugate_scalar_of_idempotent (h2 : Module.finrank K L = 2) (hσ
     · rw [mul_zero]; exact TensorProduct.tmul_zero _ _
   have hDsD : D * D.map s = c' • (1 : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) := by
     have h := congrArg (fun g : GL (Fin 2) (L ⊗[K] A) => (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A))) hN
-    simp only [normString_two K L A σ h2, Units.val_mul, coe_sigmaGL] at h
+    simp only [normString_two K L A σ h2, coe_sigmaGL] at h
     rw [← hC]; exact h
   have hsDD : D.map s * D = c' • (1 : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) := by
     have := congrArg (fun M : Matrix (Fin 2) (Fin 2) (L ⊗[K] A) => M.map s) hDsD
@@ -669,7 +673,7 @@ theorem mul_shift_eq_zero {R : Type*} [CommRing R] (m : Matrix (Fin 2) (Fin 2) R
   rw [Matrix.det_fin_two] at hmul
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
   · linear_combination (-(m 0 0)) * hsum + hmul
   · linear_combination (-(m 0 1)) * hsum
   · linear_combination (-(m 1 0)) * hsum
@@ -892,7 +896,7 @@ theorem exists_units_mul_eq_mul_companion (hfield : ∀ x : R, x ≠ 0 → IsUni
         simp [h10, h01]
         exact sub_ne_zero.2 (Ne.symm hdiag)
       · refine ⟨![0, 1], ?_⟩
-        simpa [h10] using h01
+        simpa using h01
     · refine ⟨![1, 0], ?_⟩
       simpa using h10
 
@@ -942,7 +946,7 @@ theorem coe_toTensorGL_companion (g : GL (Fin 2) F) (Δ T : F)
   · simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one,
       Matrix.head_cons, Matrix.cons_val_zero, Matrix.empty_val', Matrix.cons_val_fin_one]
     rfl
-  · simp only [Fin.mk_one, Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.head_cons,
+  · simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val', Matrix.cons_val_one, Matrix.head_cons,
       Matrix.empty_val', Matrix.cons_val_fin_one]
     rfl
 
@@ -1005,7 +1009,7 @@ theorem exists_nonscalar_mem_commutant (h2 : Module.finrank K L = 2)
     · rw [mul_zero]; exact TensorProduct.tmul_zero _ _
   have hDsD : D * D.map s = c' • (1 : ME) := by
     have h := congrArg (fun g : GE => (g : ME)) hN
-    simp only [DivAlg.normString_two K L F σ h2, Units.val_mul, DivAlg.coe_sigmaGL] at h
+    simp only [DivAlg.normString_two K L F σ h2, DivAlg.coe_sigmaGL] at h
     rw [← hC]; exact h
   have hsD : D.map s = c' • Di := by
     calc D.map s = Di * (D * D.map s) := by rw [← mul_assoc, hDiD, one_mul]
@@ -1134,13 +1138,13 @@ theorem main (h2 : Module.finrank K L = 2) (hgen : ∀ τ : L ≃ₐ[K] L, τ �
   have hCH : m * m = m.trace • m - m.det • (1 : ME) := ch2 m
   have hUU : U * U = algebraMap F E a • (1 : ME) + algebraMap F E b • m := by
     rw [hU, add_mul, mul_add, mul_add, hCH, ht, hd, ha, hb, map_sub, map_add, map_mul, map_pow, map_ofNat]
-    simp only [Matrix.smul_mul, Matrix.mul_smul, one_mul, mul_one, smul_smul]
+    simp only [Matrix.smul_mul, Matrix.mul_smul, one_mul, mul_one]
     generalize algebraMap F E α = α' at *
     generalize algebraMap F E t = t' at *
     generalize algebraMap F E d = d' at *
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.sub_apply, smul_eq_mul, Fin.isValue,
+      simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.sub_apply, Fin.isValue,
         Fin.zero_eta, Fin.mk_one, if_true, if_false, one_ne_zero, zero_ne_one, mul_one, mul_zero] <;> ring
 
   have hZ : AutomorphicForm.normString K L F σ (u₀ * δ) = u₀ ^ 2 * AutomorphicForm.toTensorGL K L F (Matrix.GeneralLinearGroup.scalar (Fin 2) c) := by

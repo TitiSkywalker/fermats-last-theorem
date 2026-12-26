@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelNFunctionField
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_WLight_frickeFunction_orbit_package
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelNFunctionField
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Theorems.Thm_WLight_levelN_structure_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelN_exists_place_ord_neg_forall_smul_eq
 
 set_option autoImplicit false
@@ -83,7 +86,7 @@ theorem cuspFunction_add_of_good (hh : 0 < h) (h₁ : Good h G₁) (h₂ : Good 
   cuspFunction_add (h₁.continuousAt hh) (h₂.continuousAt hh)
 
 theorem norm_qParam_lt_one (hh : 0 < h) (τ : ℍ) : ‖Periodic.qParam h τ‖ < 1 := by
-  have := (Periodic.norm_qParam_lt_iff hh 0 (τ : ℂ)).mpr (by simpa using τ.im_pos)
+  have := (Periodic.norm_qParam_lt_iff hh 0 (τ : ℂ)).mpr (τ.im_pos)
   simpa using this
 
 theorem Good.eq_zero_of_analyticOrderAt_eq_top (hG : Good h G) (hh : 0 < h)
@@ -101,7 +104,7 @@ theorem Good.eq_zero_of_analyticOrderAt_eq_top (hG : Good h G) (hh : 0 < h)
     exact norm_qParam_lt_one hh τ
   have := hzero hq
   rw [eq_cuspFunction τ hh.ne' hG.periodic] at this
-  simpa using this
+  exact this
 
 theorem Good.analyticOrderAt_ne_top (hG : Good h G) (hh : 0 < h) (hG0 : G ≠ 0) :
     analyticOrderAt (cuspFunction h G) 0 ≠ ⊤ :=
@@ -233,7 +236,7 @@ theorem good_discriminant (N : ℕ) : Good N Δ where
   periodic := by
     have := SlashInvariantFormClass.periodic_comp_ofComplex CuspForm.discriminant
       (natCast_mem_strictPeriods N)
-    simpa using this
+    exact this
   mdiff := CuspForm.discriminant.holo'
   bdd := ModularForm.discriminant_isZeroAtImInfty.isBoundedAtImInfty
 
@@ -260,8 +263,7 @@ theorem mul_discriminant_pow_eq_zero_iff (F : ℍ → ℂ) (m : ℕ) :
   · intro h0
     funext τ
     have := congrFun h0 τ
-    simp only [Pi.mul_apply, Pi.pow_apply, Pi.zero_apply, mul_eq_zero, pow_eq_zero_iff',
-      ne_eq] at this
+    simp only [Pi.mul_apply, Pi.pow_apply, Pi.zero_apply, mul_eq_zero, pow_eq_zero_iff'] at this
     rcases this with h1 | ⟨h1, _⟩
     · exact h1
     · exact absurd h1 (ModularForm.discriminant_ne_zero τ)
@@ -350,7 +352,7 @@ theorem jAnalytic_smul (γ : SL(2, ℤ)) (τ : ℍ) : jAnalytic (γ • τ) = jA
   have h12 : ModularForm.discriminant ((γ : GL (Fin 2) ℝ) • τ) =
       denom (γ : GL (Fin 2) ℝ) τ ^ (12 : ℤ) * ModularForm.discriminant τ := by
     have := SlashInvariantForm.slash_action_eqn'' CuspForm.discriminant hmem τ
-    simpa using this
+    exact this
   have hd : denom (γ : GL (Fin 2) ℝ) τ ≠ 0 := denom_ne_zero _ _
   have hΔ : ModularForm.discriminant τ ≠ 0 := ModularForm.discriminant_ne_zero τ
   rw [jAnalytic, jAnalytic, ModularGroup.sl_moeb, h4, h12]
@@ -744,7 +746,7 @@ theorem nontrivial_valueGroup :
   · exact MonoidWithZeroHom.mem_valueGroup _ ⟨_, rfl⟩
   · intro h
     have h' := congrArg (fun u : (WithZero (Multiplicative ℤ))ˣ => (u : WithZero (Multiplicative ℤ))) h
-    simp only [Units.val_mk0, Units.val_one] at h'
+    simp only [Units.val_one] at h'
     exact (one_lt_ordValuationK_jK N K).ne' h'
 
 def cuspPlace : AlgebraicCurve.Place ℂ K :=

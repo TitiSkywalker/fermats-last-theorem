@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import P2M.Util
-import P2M.Sol.S_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
+module
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped MatrixGroups
 theorem ModularCurve.Period.CuspForm.exists_equivariantPrimitive_gamma0 {N : ℕ} [NeZero N]

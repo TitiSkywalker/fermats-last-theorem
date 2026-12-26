@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_Etale_exists_sum_mul_smul_eq_ite_of_isLocalRing
 
 set_option autoImplicit false
@@ -109,7 +115,7 @@ theorem finrank_mul_finrank_le (ρ : G →* (W' ≃ₐ[W] W'))
     obtain ⟨r, hr⟩ := hinv (∑ g, ρ g w) (fun h => by
       rw [map_sum]
       exact Fintype.sum_equiv (Equiv.mulLeft h) _ _
-        (fun g => by simp [map_mul, AlgEquiv.mul_apply]))
+        (fun g => by simp [map_mul]))
     exact ⟨r, hr⟩
 
   have key : ∀ g : G, ∑ i, ρ g (x i) * y i = if g = 1 then 1 else 0 := by
@@ -197,7 +203,7 @@ theorem solution
       intro g
       obtain ⟨γ, rfl⟩ := QuotientGroup.mk_surjective g
       rw [QuotientGroup.kerLift_mk]
-      simpa [QuotientGroup.eq_one_iff, hρ] using hK γ
+      simpa [hρ] using hK γ
     have hinv' : ∀ w : W', (∀ g : Γ ⧸ ρ.ker, QuotientGroup.kerLift ρ g w = w) →
         w ∈ Set.range (algebraMap W W') := by
       intro w hw
@@ -216,4 +222,4 @@ theorem solution
     exact Subgroup.eq_bot_of_card_le _ (Nat.le_of_mul_le_mul_left h3 Fintype.card_pos)
   refine ⟨n, x, y, fun γ => ?_⟩
   rw [hK γ]
-  simp [hKbot, Subgroup.mem_bot]
+  simp [hKbot]

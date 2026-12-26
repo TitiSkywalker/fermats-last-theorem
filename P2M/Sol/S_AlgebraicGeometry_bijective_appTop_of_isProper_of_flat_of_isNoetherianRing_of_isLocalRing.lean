@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import Theorems.Thm_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+public import Theorems.Thm_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isNoetherianRing_of_isLocalRing
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace TensorProduct
@@ -181,8 +186,8 @@ lemma isPushout_appTop :
   have : CompactSpace X := (HasAffineProperty.iff_of_isAffine (P := @QuasiCompact) (f := p)).mp
     inferInstance
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
-  have hc : IsCompact ((⊤ : X.Opens) : Set X) := by simpa using isCompact_univ
-  have hqs : IsQuasiSeparated ((⊤ : X.Opens) : Set X) := by simpa using isQuasiSeparated_univ
+  have hc : IsCompact ((⊤ : X.Opens) : Set X) := isCompact_univ
+  have hqs : IsQuasiSeparated ((⊤ : X.Opens) : Set X) := isQuasiSeparated_univ
   have h1 := isIso_pushoutSection_of_isQuasiSeparated_of_flat_right H (US := ⊤) (UT := ⊤) (UX := ⊤)
     le_top le_top hUY (isAffineOpen_top _) (isAffineOpen_top _) hc hqs
   have h2 := (isIso_pushoutSection_iff H (US := ⊤) (UT := ⊤) (UX := ⊤) le_top le_top hUY).mp h1

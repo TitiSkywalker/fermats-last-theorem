@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import Definitions.Def_Gamma0CoeffCohomology
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
-import Theorems.Thm_ModularCurve_periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf
-import Theorems.Thm_HeckeEis_existsUnique_coeffCocycles_sl2z_apply_S_ST_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
+public import Theorems.Thm_ModularCurve_periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf
+public import Theorems.Thm_HeckeEis_existsUnique_coeffCocycles_sl2z_apply_S_ST_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_isParabolicHom_sum_intCast_mul_edgeIntegral_eq_periodOf
 
 set_option autoImplicit false
@@ -287,7 +292,7 @@ theorem exists_conj_apply_one_zero_eq_zero (γ : SL(2, ℤ))
   refine ⟨⟨!![p, -v; r, u], by rw [Matrix.det_fin_two_of]; linear_combination huv⟩, ?_⟩
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul,
     Matrix.SpecialLinearGroup.coe_inv, hγ]
-  simp [Matrix.adjugate_fin_two_of, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.adjugate_fin_two_of, Fin.sum_univ_two]
   linear_combination hint
 
 theorem exists_eq_eps_mul_T_zpow (β : SL(2, ℤ)) (h : (β : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = 0) :
@@ -623,7 +628,7 @@ theorem I_mul_integral_ray (hU : ∀ τ : ℍ, HasDerivAt (U ∘ ofComplex) (g �
       rw [atImInfty, tendsto_comap_iff]
       refine tendsto_id.congr' ?_
       filter_upwards [eventually_gt_atTop (0 : ℝ)] with y hy
-      simp only [Function.comp_apply, id]
+      simp only [Function.comp_apply]
       rw [ofComplex_apply_of_im_pos (by rw [him]; exact hy)]
       exact (him y).symm
     exact hL.comp hto

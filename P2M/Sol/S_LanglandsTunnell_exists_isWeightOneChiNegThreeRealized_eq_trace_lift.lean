@@ -1,20 +1,19 @@
-import Mathlib
-import Definitions.Def_GaloisRep_ModThreeCyclotomic
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Definitions.Def_LanglandsTunnell_WeightOneRealizationCarriers
-import Definitions.Def_LanglandsTunnell_GalRep
-import Definitions.Def_LanglandsTunnell_DetDictionaryRow
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_TaylorWiles_Primes
-import Theorems.Thm_LanglandsTunnell_exists_liftValued_isCusp_pair_of_detDictionaryRow
-import Theorems.Thm_AutomorphicForm_exists_weightOne_cuspForm_of_isCusp_viaCompactCuspNotion
-import Theorems.Thm_LanglandsTunnell_exists_galoisTower_of_continuous_surjective
-import Theorems.Thm_LanglandsTunnell_exists_finset_forall_inertia_eq_bot
-import Theorems.Thm_NumberField_exists_isFrobenius_lift_arithFrobAt
-import Theorems.Thm_LanglandsTunnell_ExplicitLift_map_red_injOn_closure
-import Theorems.Thm_LanglandsTunnell_ExplicitLift_exists_mem_closure_map_red_eq_of_det_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_ModThreeCyclotomic
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Definitions.Def_LanglandsTunnell_WeightOneRealizationCarriers
+public import Definitions.Def_LanglandsTunnell_GalRep
+public import Definitions.Def_LanglandsTunnell_DetDictionaryRow
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import Theorems.Thm_LanglandsTunnell_exists_liftValued_isCusp_pair_of_detDictionaryRow
+public import Theorems.Thm_AutomorphicForm_exists_weightOne_cuspForm_of_isCusp_viaCompactCuspNotion
+public import Theorems.Thm_LanglandsTunnell_exists_galoisTower_of_continuous_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_isWeightOneChiNegThreeRealized_eq_trace_lift
 attribute [-instance] LanglandsTunnell.isScalarTower_fixFldDetKer_fixFldQuatH_L LanglandsTunnell.isScalarTower_rat_fixFldSylowH_fixFldQuatH LanglandsTunnell.detKer_normal LanglandsTunnell.isScalarTower_rat_fixFldDetKer_fixFldQuatH LanglandsTunnell.algebra_fixFldDetKer_fixFldQuatH LanglandsTunnell.isScalarTower_fixFldSylowH_fixFldQuatH_L LanglandsTunnell.algebra_fixFldSylowH_fixFldQuatH LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal Deep.NTSupply.instNormalRayClassSubgroup LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN
 attribute [-instance] LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN LanglandsTunnell.P2.Artin.primeAbove_liesOver LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal LanglandsTunnell.P2.Artin.primeAbove_finite AutomorphicForm.GaussTwist.instFiniteLocalGaussFactorValHeightOneSpectrumRingOfIntegersMemFinsetModulusPrimes AutomorphicForm.GaussTwist.instFintypeGaussIndex AutomorphicForm.GaussTwist.instCommGroupGaussIndex instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap
@@ -102,11 +101,11 @@ theorem eq_sqrtd_or_of_sq_eq (t : R) (ht : t * t = -2) :
   have hre : t.re * t.re + (-2) * t.im * t.im = -2 := by
     have := congrArg Zsqrtd.re ht
     rw [Zsqrtd.re_mul] at this
-    simpa using this
+    exact this
   have him : t.re * t.im + t.im * t.re = 0 := by
     have := congrArg Zsqrtd.im ht
     rw [Zsqrtd.im_mul] at this
-    simpa using this
+    exact this
   have hab : t.re * t.im = 0 := by linarith
   rcases mul_eq_zero.mp hab with ha | hb
   · rw [ha] at hre
@@ -116,7 +115,7 @@ theorem eq_sqrtd_or_of_sq_eq (t : R) (ht : t * t = -2) :
     · exact Or.inr (Zsqrtd.ext (by simp [ha]) (by simp [hb]))
   · exfalso
     rw [hb] at hre
-    nlinarith [mul_self_nonneg t.re]
+    linarith [mul_self_nonneg t.re]
 
 section red
 
@@ -124,7 +123,7 @@ variable (red : R →+* ZMod 3)
 
 theorem red_sqrtd_mul_self : red Zsqrtd.sqrtd * red Zsqrtd.sqrtd = 1 := by
   rw [← map_mul, Zsqrtd.dmuld]
-  simp only [Int.reduceNeg, Int.cast_neg, Int.cast_ofNat, map_neg, map_ofNat]
+  simp only [Int.cast_neg, Int.cast_ofNat, map_neg, map_ofNat]
   decide
 
 theorem red_sqrtd_ne_zero : red Zsqrtd.sqrtd ≠ 0 := by
@@ -187,7 +186,7 @@ theorem eq_zero_of_smul_eq_smul_one [NoZeroDivisors K] (X : Matrix (Fin 2) (Fin 
   have h10 := congrFun (congrFun h 1) 0
   have h11 := congrFun (congrFun h 1) 1
   simp only [Matrix.smul_apply, Matrix.one_apply, smul_eq_mul] at h00 h01 h10 h11
-  simp only [Fin.isValue, ↓reduceIte, mul_one, zero_ne_one, one_ne_zero, mul_zero]
+  simp only [↓reduceIte, mul_one, zero_ne_one, one_ne_zero, mul_zero]
     at h00 h01 h10 h11
   by_cases ha : a = 0
   · refine ⟨ha, ?_⟩
@@ -291,7 +290,7 @@ include hΨ
 theorem map_val (g : GL (Fin 2) (ZMod 3)) :
     ((Ψ g : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).map red = g := by
   have := congrArg (fun x : GL (Fin 2) (ZMod 3) => (x : Matrix (Fin 2) (Fin 2) (ZMod 3))) (hΨ g)
-  simpa [Matrix.GeneralLinearGroup.map] using this
+  simpa using this
 
 theorem red_trace (g : GL (Fin 2) (ZMod 3)) :
     red ((Ψ g : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).trace
@@ -363,7 +362,7 @@ theorem val_neg_one : ((Ψ (-1) : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) = -1
     rw [Matrix.smul_apply, smul_eq_mul] at this
     rcases mul_eq_zero.mp this with h | h
     · exact absurd h hdetB
-    · simpa using h
+    · exact h
   exact eq_neg_of_add_eq_zero_left hB1
 
 theorem eq_one_or_of_isScalar (g : GL (Fin 2) (ZMod 3))
@@ -666,7 +665,7 @@ theorem algebraMap_ringOfIntegers_mem (x : 𝓞 F) :
   have hint : IsIntegral ℤ (algebraMap F L (algebraMap (𝓞 F) F x)) :=
     (RingOfIntegers.isIntegral_coe x).map ((algebraMap F L).toIntAlgHom)
   haveI : IsScalarTower ℤ A L := IsScalarTower.of_algebraMap_eq fun n => by
-    simp only [algebraMap_int_eq, eq_intCast, map_intCast]
+    simp only [eq_intCast, map_intCast]
   have hintA : IsIntegral A (algebraMap F L (algebraMap (𝓞 F) F x)) := hint.tower_top
   obtain ⟨a, ha⟩ := IsIntegrallyClosed.isIntegral_iff.mp hintA
   exact ha ▸ a.2
@@ -796,7 +795,7 @@ theorem under_int_eq_span {ℓ : ℕ} (hℓ : ℓ.Prime)
   have hle : Ideal.span {(ℓ : ℤ)} ≤ Qt.under ℤ := by
     rw [Ideal.span_le, Set.singleton_subset_iff]
     change algebraMap ℤ (𝓞 ℚbar) (ℓ : ℤ) ∈ Qt
-    simpa using hℓQ
+    exact hℓQ
   have hne : Qt.under ℤ ≠ ⊤ := by
     intro h
     have : (1 : ℤ) ∈ Qt.under ℤ := by rw [h]; trivial
@@ -817,7 +816,7 @@ theorem three_not_mem {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓ3 : ℓ ≠ 3)
   intro h3
   have h3' : (3 : ℤ) ∈ Qt.under ℤ := by
     change algebraMap ℤ (𝓞 ℚbar) 3 ∈ Qt
-    simpa using h3
+    exact h3
   rw [under_int_eq_span hℓ Qt hℓQ, Ideal.mem_span_singleton] at h3'
   have hdvd : ℓ ∣ 3 := by exact_mod_cast h3'
   rcases (Nat.prime_three.eq_one_or_self_of_dvd ℓ hdvd) with h | h
@@ -840,7 +839,7 @@ theorem modThreeCyclotomicChar_eq_natCast_of_frobenius {ℓ : ℕ} (hℓ : ℓ.P
 
   have ht3 : ((t : ℚbarˣ) : ℚbar) ^ 3 = 1 := by
     have := congrArg (fun u : ℚbarˣ => (u : ℚbar)) ((mem_rootsOfUnity 3 t).mp ht)
-    simpa using this
+    exact this
   have hint : IsIntegral ℤ ((t : ℚbarˣ) : ℚbar) :=
     IsIntegral.of_pow (by norm_num : 0 < 3) (by rw [ht3]; exact isIntegral_one)
   set x : 𝓞 ℚbar := ⟨(t : ℚbar), hint⟩ with hx
@@ -855,7 +854,7 @@ theorem modThreeCyclotomicChar_eq_natCast_of_frobenius {ℓ : ℕ} (hℓ : ℓ.P
 
   have hval : τ ((t : ℚbarˣ) : ℚbar) = ((t : ℚbarˣ) : ℚbar) ^ ℓ := by
     have := congrArg (fun y : 𝓞 ℚbar => (y : ℚbar)) happly
-    first | simpa [hx] using this | (simp [hx] at this; exact this) | exact this
+    first | simpa [hx] using this | (simp at this; exact this) | exact this
   have hmod : ((t : ℚbarˣ) : ℚbar) ^ ℓ = ((t : ℚbarˣ) : ℚbar) ^ (ℓ % 3) := by
     conv_lhs => rw [← Nat.div_add_mod ℓ 3, pow_add, pow_mul, ht3, one_pow, one_mul]
   rw [ZMod.val_natCast]
@@ -883,13 +882,13 @@ theorem detDictionaryRow_of_det_galRep_eq
     have : (ℓ : ℤ) ∈ Q.under ℤ := by
       rw [← hQL.over]
       exact Ideal.subset_span rfl
-    simpa using this
+    exact this
   have hℓQ : ((ℓ : ℤ) : 𝓞 ℚbar) ∈ Qt := by
     have : algebraMap (𝓞 L) (𝓞 ℚbar) ((ℓ : ℤ) : 𝓞 L) ∈ Qt := by
       have h := hℓQ0
       rw [hover.over] at h
       exact h
-    simpa using this
+    exact this
 
   have h1 : e (arithFrobAt ℤ (L ≃ₐ[ℚ] L) Q) = LanglandsTunnell.galRep e τ := by
     rw [LanglandsTunnell.galRep_apply, ← hτres]
@@ -933,8 +932,7 @@ theorem solution
 
   obtain ⟨T, Φ, hΦ, hcusp⟩ :=
     LanglandsTunnell.exists_liftValued_isCusp_pair_of_detDictionaryRow e hDD
-  have hcusp0 : AutomorphicForm.viaCompactCuspNotion.IsCusp ℚ Φ := by
-    simpa using hcusp 0
+  have hcusp0 : AutomorphicForm.viaCompactCuspNotion.IsCusp ℚ Φ := hcusp 0
 
   obtain ⟨B, hB⟩ := LanglandsTunnell.exists_finset_forall_inertia_eq_bot (L : Type)
 

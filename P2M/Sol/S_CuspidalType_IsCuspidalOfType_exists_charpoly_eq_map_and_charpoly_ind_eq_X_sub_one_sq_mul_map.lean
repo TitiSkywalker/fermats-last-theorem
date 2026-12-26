@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Theorems.Thm_CuspidalType_charpoly_scalarElem_mul_unipotent_eq_cyclotomic_of_cuspidal
-import Theorems.Thm_CuspidalType_charpoly_scalarElem_mul_diagElem_eq_X_pow_orderOf_sub_one_pow_of_cuspidal
-import Theorems.Thm_CuspidalType_charpoly_ind_unipotent_eq
-import Theorems.Thm_CuspidalType_charpoly_ind_diagElem_eq
-import Theorems.Thm_CuspidalType_exists_conj_apply_one_zero_eq_zero_of_isRoot_charpoly
-import Theorems.Thm_CuspidalType_eq_scalarElem_mul_unipotent_or_eq_unipotent_mul_scalarElem_mul_diagElem_of_apply_one_zero_eq_zero
-import Theorems.Thm_CuspidalType_exists_conj_eq_torus
-import Theorems.Thm_CuspidalType_charpoly_ind_torus_eq_X_pow_orderOf_sub_one_pow
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Theorems.Thm_CuspidalType_charpoly_scalarElem_mul_unipotent_eq_cyclotomic_of_cuspidal
+public import Theorems.Thm_CuspidalType_charpoly_scalarElem_mul_diagElem_eq_X_pow_orderOf_sub_one_pow_of_cuspidal
+public import Theorems.Thm_CuspidalType_charpoly_ind_unipotent_eq
+public import Theorems.Thm_CuspidalType_charpoly_ind_diagElem_eq
+public import Theorems.Thm_CuspidalType_exists_conj_apply_one_zero_eq_zero_of_isRoot_charpoly
+public import Theorems.Thm_CuspidalType_eq_scalarElem_mul_unipotent_or_eq_unipotent_mul_scalarElem_mul_diagElem_of_apply_one_zero_eq_zero
+public import Theorems.Thm_CuspidalType_exists_conj_eq_torus
+public import Theorems.Thm_CuspidalType_charpoly_ind_torus_eq_X_pow_orderOf_sub_one_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_IsCuspidalOfType_exists_charpoly_eq_map_and_charpoly_ind_eq_X_sub_one_sq_mul_map
 
 set_option autoImplicit false
@@ -61,12 +64,12 @@ theorem ind_scalarElem_mul (k : Type*) [Field k] (c : (ZMod q)ˣ) (g : GL2 q) :
 
 theorem unipotent_zero : unipotent q 0 = 1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [unipotent]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem unipotent_mul_unipotent (x y : ZMod q) : unipotent q x * unipotent q y = unipotent q (x + y) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [unipotent, Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
 
 theorem unipotent_inv (x : ZMod q) : (unipotent q x)⁻¹ = unipotent q (-x) := by
   rw [inv_eq_iff_mul_eq_one, unipotent_mul_unipotent, add_neg_cancel, unipotent_zero]
@@ -81,7 +84,7 @@ theorem exists_conj_unipotent_mul_diagElem_eq {b : (ZMod q)ˣ} (hb : b ≠ 1) (s
   rw [unipotent_inv]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [unipotent, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
   field_simp
   ring
 

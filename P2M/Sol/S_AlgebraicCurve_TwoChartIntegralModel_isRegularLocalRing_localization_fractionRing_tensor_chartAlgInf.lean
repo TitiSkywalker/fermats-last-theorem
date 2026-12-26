@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_isRegularLocalRing_localization_fractionRing_tensor_chartAlgInf
 
 set_option autoImplicit false
@@ -81,7 +87,7 @@ private theorem not_isUnit_jD (htj : Transcendental K₀ j) : ¬ IsUnit (jD K₀
     have h1 : ((u⁻¹ : (↥(D K₀ F j))ˣ) : ↥(D K₀ F j)) * jD K₀ F j = 1 := by rw [← hu, Units.inv_mul]
     have h2 : (((u⁻¹ : (↥(D K₀ F j))ˣ) : ↥(D K₀ F j)) : F) = j⁻¹ := by
       have := congrArg (fun t : ↥(D K₀ F j) => (t : F)) h1
-      simp only [Subalgebra.coe_mul, coe_jD, OneMemClass.coe_one] at this
+      simp only [Subalgebra.coe_mul, OneMemClass.coe_one] at this
       exact eq_inv_of_mul_eq_one_left this
     rw [← h2]; exact ((u⁻¹ : (↥(D K₀ F j))ˣ) : ↥(D K₀ F j)).2
 
@@ -92,7 +98,7 @@ private theorem not_isUnit_jD (htj : Transcendental K₀ j) : ¬ IsUnit (jD K₀
   obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hint
   have hyF : (y : F) = j⁻¹ := by
     have := congrArg (fun t : ↥(Kj K₀ F j) => (t : F)) hy
-    simpa [algebraMap_A0_Kj] using this
+    simpa using this
 
   obtain ⟨q, hq⟩ : ∃ q : K₀[X], aeval j q = (y : F) := by
     have hy2 : (y : F) ∈ (aeval (R := K₀) j).range := by
@@ -250,7 +256,7 @@ variable [IsDomain R] [IsFractionRing R K₀]
 include K₀ in
 private theorem coe_MA_ne_zero (s : ↥(MA R F j)) : ((s : ↥(Afin R F j)) : F) ≠ 0 := by
   obtain ⟨_, r, hr, hs⟩ := s
-  simp only [← hs, Subalgebra.coe_algebraMap]
+  simp only [← hs]
   exact fun h => nonZeroDivisors.ne_zero hr ((injective_iff_map_eq_zero _).mp (injective_algebraMap_R_F R K₀ F) r h)
 
 private theorem gT_mk' (a : ↥(Afin R F j)) (s : ↥(MA R F j)) :

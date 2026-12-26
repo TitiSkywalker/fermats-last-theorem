@@ -1,14 +1,17 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_LocalNewvector_CharConductor
-import Theorems.Thm_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
-import Theorems.Thm_LocalNewvector_finiteDimensional_principalSeries_inf_rightInvariantFunctions
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import Definitions.Def_LocalNewvector_CharConductor
+public import Theorems.Thm_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio
+public import Theorems.Thm_LocalNewvector_finiteDimensional_principalSeries_inf_rightInvariantFunctions
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_eq_smul_id_of_gl3AmbientRightTranslate_comm_of_not_injective
 attribute [-instance] FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete FLT.SpectralSide.instCompactSpaceMatrix
@@ -435,7 +438,7 @@ private theorem schurBlock_unipotent_mul (v : HeightOneSpectrum (𝓞 ℚ)) (x y
   have h1 := fun j => (gl3Entry_unipotent_mul_upper v x y z g j).2
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [schurBlock, gl3Entry_unipotent_mul_bottom, h0, h1, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    simp [schurBlock, gl3Entry_unipotent_mul_bottom, h0, h1, Matrix.mul_apply] <;>
     field_simp <;> ring
 
 private theorem schurGL_unipotent_mul (v : HeightOneSpectrum (𝓞 ℚ)) (x y z : v.adicCompletion ℚ) {g : LocalGL3 v}
@@ -485,7 +488,7 @@ private theorem schurBlock_diagonal_mul (v : HeightOneSpectrum (𝓞 ℚ)) (a : 
   have ha : (a 2 : v.adicCompletion ℚ) ≠ 0 := (a 2).ne_zero
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [schurBlock, gl3Entry_diagonal_mul, Matrix.diagonal_mul] <;> field_simp
+    simp [schurBlock, gl3Entry_diagonal_mul] <;> field_simp
 
 private theorem schurGL_diagonal_mul (v : HeightOneSpectrum (𝓞 ℚ)) (a : Fin 3 → (v.adicCompletion ℚ)ˣ)
     {g : LocalGL3 v} (hg : gl3Entry v g 2 2 ≠ 0) (hg' : gl3Entry v (diagonal3 v a * g) 2 2 ≠ 0) :
@@ -1247,7 +1250,7 @@ private theorem twistFn2_mem (θ : (v.adicCompletion ℚ)ˣ →* ℂˣ) (hθ : I
   · exact ((isLocallyConstant_det_char v θ hθ).comp fun z : ℂ => z⁻¹).mul hlc
   · simp only [twistFn2, det_upperUnipotent2_mul, hN]
   · simp only [twistFn2, map_mul, det_diagonal2, hT, torusChar2, Fin.prod_univ_two, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Units.val_mul, MonoidHom.one_apply, Units.val_one, one_mul]
+      Matrix.cons_val_one, Units.val_mul, MonoidHom.one_apply, Units.val_one]
     have h0 : ((θ (a 0) : ℂˣ) : ℂ) ≠ 0 := Units.ne_zero _
     have h1 : ((θ (a 1) : ℂˣ) : ℂ) ≠ 0 := Units.ne_zero _
     have hd : ((θ (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ) ≠ 0 := Units.ne_zero _
@@ -2593,8 +2596,7 @@ private theorem eq_mul_baseOfFirst (v : HeightOneSpectrum (𝓞 ℚ)) (g : Local
   ext i j
   simp only [Units.val_mul, diagonal3_coe, upperUnipotent3_coe, baseOfFirst_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal, radicalX, radicalY, outerMinor, gl3Det, gl3Entry,
-      Matrix.det_fin_three] <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal, radicalX, radicalY, outerMinor, gl3Det, Matrix.det_fin_three] <;>
     (try field_simp) <;> (try simp only [lowerMinor, gl3Entry]) <;> ring1
 
 private theorem eq_mul_baseOfZeroth (v : HeightOneSpectrum (𝓞 ℚ)) (g : LocalGL3 v) (hL : lowerMinor v g ≠ 0)
@@ -2611,8 +2613,7 @@ private theorem eq_mul_baseOfZeroth (v : HeightOneSpectrum (𝓞 ℚ)) (g : Loca
   ext i j
   simp only [Units.val_mul, diagonal3_coe, upperUnipotent3_coe, baseOfZeroth_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal, radicalX, radicalY, outerMinor, gl3Det, gl3Entry,
-      Matrix.det_fin_three] <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal, radicalX, radicalY, outerMinor, gl3Det, Matrix.det_fin_three] <;>
     (try field_simp) <;> (try simp only [lowerMinor, gl3Entry]) <;> ring1
 
 private theorem apply_eq_of_first (v : HeightOneSpectrum (𝓞 ℚ)) (χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ))
@@ -2753,7 +2754,7 @@ private theorem eq_mul_midBaseOfZeroth (v : HeightOneSpectrum (𝓞 ℚ)) (g : L
   ext i j
   simp only [Units.val_mul, diagonal3_coe, upperUnipotent3_coe, midBaseOfZeroth_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal, gl3Det, gl3Entry, Matrix.det_fin_three, h11] <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal, gl3Det, Matrix.det_fin_three, h11] <;>
     (try field_simp) <;> (try simp only [outerMinor, gl3Entry]) <;> ring1
 
 private theorem eq_mul_midBaseOfFirst (v : HeightOneSpectrum (𝓞 ℚ)) (g : LocalGL3 v) (hL : lowerMinor v g = 0)
@@ -2778,7 +2779,7 @@ private theorem eq_mul_midBaseOfFirst (v : HeightOneSpectrum (𝓞 ℚ)) (g : Lo
   ext i j
   simp only [Units.val_mul, diagonal3_coe, upperUnipotent3_coe, midBaseOfFirst_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal, gl3Det, gl3Entry, Matrix.det_fin_three, h10] <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal, gl3Det, Matrix.det_fin_three, h10] <;>
     (try field_simp) <;> (subst hMdef; try simp only [gl3Entry]) <;> ring1
 
 private theorem apply_eq_of_mid_zeroth (v : HeightOneSpectrum (𝓞 ℚ)) (χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ))
@@ -2847,7 +2848,7 @@ private theorem section_baseOfFirst (v : HeightOneSpectrum (𝓞 ℚ)) (t x y : 
       lowerMinor v (baseOfFirst v t * upperUnipotent3 0 y x) = 1 ∧
       radicalX v (baseOfFirst v t * upperUnipotent3 0 y x) = x ∧
       radicalY v (baseOfFirst v t * upperUnipotent3 0 y x) = y := by
-  simp only [radicalX, radicalY, lowerMinor, outerMinor, gl3Entry, Units.val_mul, baseOfFirst_coe, upperUnipotent3_coe]
+  simp only [radicalX, radicalY, lowerMinor, outerMinor, gl3Entry, Units.val_mul, baseOfFirst_coe]
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
   all_goals ring1
 
@@ -2857,8 +2858,7 @@ private theorem section_baseOfZeroth (v : HeightOneSpectrum (𝓞 ℚ)) (s x y :
       lowerMinor v (baseOfZeroth v s * upperUnipotent3 0 y x) = -1 ∧
       radicalX v (baseOfZeroth v s * upperUnipotent3 0 y x) = x ∧
       radicalY v (baseOfZeroth v s * upperUnipotent3 0 y x) = y := by
-  simp only [radicalX, radicalY, lowerMinor, outerMinor, gl3Entry, Units.val_mul, baseOfZeroth_coe,
-    upperUnipotent3_coe]
+  simp only [radicalX, radicalY, lowerMinor, outerMinor, gl3Entry, Units.val_mul, baseOfZeroth_coe]
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
   all_goals ring1
 
@@ -3956,7 +3956,7 @@ private theorem rightTranslate_center_sub_smul_mem_of_vanishing (θ θ' : (v.adi
     refine Finset.sum_congr rfl fun q _ => ?_
     obtain ⟨h1, h0⟩ := indicator_cut_center_eq_sum v θ θ' hu hvan n hlev c hc T hTsub hT hT' p q g
     rw [h1, h0]
-    simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul]
+    simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const]
     rw [← hμ]
     ring
 
@@ -4556,7 +4556,7 @@ private theorem annihilator_sq_mem_of_valued_le_one (θ θ' : (v.adicCompletion 
       (gl3AmbientRightTranslate (R := ℂ) (diagonal3 v ![1, 1, c]) w - μ • w) +
         (gl3AmbientRightTranslate (R := ℂ) (diagonal3 v ![1, 1, c]) d - μ • d) := by
     simp only [hw_def, pow_two, Module.End.mul_apply, LinearMap.sub_apply, LinearMap.smul_apply,
-      Module.End.one_apply, map_sub, map_smul, smul_sub]
+      Module.End.one_apply, map_sub, smul_sub]
     abel
   rw [hsq]
   exact Submodule.add_mem _ hopen (Submodule.sub_mem _ (rightTranslate_center_mem_radicalDifferences v θ θ' c hd)
@@ -4601,7 +4601,7 @@ private theorem annihilator_sq_mem (θ θ' : (v.adicCompletion ℚ)ˣ →* ℂˣ
                 (1 : Module.End ℂ (LocalGL3 v → ℂ))) ^ 2) f)) := by
     funext g
     simp only [pow_two, Module.End.mul_apply, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply,
-      map_sub, map_smul, gl3AmbientRightTranslate_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, mul_assoc,
+      map_smul, gl3AmbientRightTranslate_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, mul_assoc,
       hzz, mul_one, map_inv, Units.val_inv_eq_inv_val, norm_inv, inv_inv, Complex.ofReal_inv]
     field_simp
     ring
@@ -4917,7 +4917,7 @@ private theorem embedLow_mul (v : HeightOneSpectrum (𝓞 ℚ)) (M N : Matrix (F
     embedLow v (M * N) = embedLow v M * embedLow v N := by
   ext i j
   simp only [Matrix.mul_apply, Fin.sum_univ_three]
-  fin_cases i <;> fin_cases j <;> simp [embedLow, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [embedLow, Matrix.mul_apply]
 
 private noncomputable def iotaLow (v : HeightOneSpectrum (𝓞 ℚ)) :
     GL (Fin 2) (v.adicCompletion ℚ) →* GL (Fin 3) (v.adicCompletion ℚ) where
@@ -4969,7 +4969,7 @@ private theorem exists_center_mul_of_lowBlock (v : HeightOneSpectrum (𝓞 ℚ))
   rw [Units.val_mul, Units.val_mul, diagonal3_coe, coe_iotaLow, upperUnipotent3_coe]
   ext i j
   simp only [Matrix.mul_apply, Fin.sum_univ_three]
-  fin_cases i <;> fin_cases j <;> simp [embedLow, Matrix.diagonal, h00, h10, h20, h11, h12, h21, h22]
+  fin_cases i <;> fin_cases j <;> simp [embedLow, h00, h10, h20, h11, h12, h21, h22]
 
 private theorem radical_mul_iotaLow (v : HeightOneSpectrum (𝓞 ℚ)) (x z : v.adicCompletion ℚ)
     (B : GL (Fin 2) (v.adicCompletion ℚ)) :
@@ -7955,7 +7955,7 @@ private theorem eval_kernel_stable_of_quadratic_annihilator
       LinearMap.mem_ker.mp (hspan (hann u hu))
     have h1 : Φ ((ρ (ι z₀) - μ₁ • (1 : Module.End ℂ U)) ((ρ (ι z₀) - μ₂ • (1 : Module.End ℂ U)) u)) =
         (((ν z₀ : ℂ) - μ₁) * ((ν z₀ : ℂ) - μ₂)) • Φ u := by
-      simp only [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, map_sub, map_smul, hz, smul_smul]
+      simp only [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, map_sub, map_smul, hz]
       module
     rw [h1] at h0
     exact (smul_eq_zero.mp h0).resolve_left (mul_ne_zero (sub_ne_zero.mpr hμ₁) (sub_ne_zero.mpr hμ₂))
@@ -8212,22 +8212,22 @@ private theorem exists_leviEmbed3_mul_of_parabolic (p : LocalGL3 v)
       * (p : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) 0 0 + ((A⁻¹ : GL (Fin 2) (v.adicCompletion ℚ))
       : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 0 1 * (p : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) 1 0
       = 1 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, hAval, hB] using congrFun (congrFun hAA 0) 0
+    simpa [Matrix.mul_apply, hAval, hB] using congrFun (congrFun hAA 0) 0
   have e01 : ((A⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 0 0
       * (p : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) 0 1 + ((A⁻¹ : GL (Fin 2) (v.adicCompletion ℚ))
       : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 0 1 * (p : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) 1 1
       = 0 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, hAval, hB] using congrFun (congrFun hAA 0) 1
+    simpa [Matrix.mul_apply, hAval, hB] using congrFun (congrFun hAA 0) 1
   have e10 : ((A⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 1 0
       * (p : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) 0 0 + ((A⁻¹ : GL (Fin 2) (v.adicCompletion ℚ))
       : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 1 1 * (p : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) 1 0
       = 0 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, hAval, hB] using congrFun (congrFun hAA 1) 0
+    simpa [Matrix.mul_apply, hAval, hB] using congrFun (congrFun hAA 1) 0
   have e11 : ((A⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 1 0
       * (p : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) 0 1 + ((A⁻¹ : GL (Fin 2) (v.adicCompletion ℚ))
       : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 1 1 * (p : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) 1 1
       = 1 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, hAval, hB] using congrFun (congrFun hAA 1) 1
+    simpa [Matrix.mul_apply, hAval, hB] using congrFun (congrFun hAA 1) 1
   refine ⟨(A, c), (leviEmbed3 v (A, c))⁻¹ * p, ?_, ?_, ?_, ?_, ?_, ?_, ?_, (mul_inv_cancel_left _ _).symm⟩ <;>
     rw [hinv] <;> simp only [Units.val_mul, leviEmbed3_apply, leviMat_coe, Matrix.mul_apply, Fin.sum_univ_three]
   · simpa using e00

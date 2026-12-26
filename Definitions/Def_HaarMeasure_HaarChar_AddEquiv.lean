@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Definitions.Def_Mathlib_MeasureTheory_Constructions_BorelSpace_RestrictedProduct
-import Definitions.Def_Mathlib_MeasureTheory_Group_Measure
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Definitions.Def_Mathlib_MeasureTheory_Constructions_BorelSpace_RestrictedProduct
+public import Definitions.Def_Mathlib_MeasureTheory_Group_Measure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 section
 
@@ -329,7 +335,7 @@ lemma mulEquivHaarChar_restrictedProductCongrRight_of_principal {J : Set ι}
     mulEquivHaarChar_eq_one_of_compactSpace, mulEquivHaarChar_piCongrRight, one_mul,
     Finset.prod_set_coe (f := fun i ↦ mulEquivHaarChar (φ i)),
     finprod_eq_prod_of_mulSupport_toFinset_subset _ hfin]
-  simpa [← Finset.coe_subset, Set.coe_toFinset] using hsupp
+  simpa [← Finset.coe_subset] using hsupp
 
 variable [∀ i, WeaklyLocallyCompactSpace (G i)]
 

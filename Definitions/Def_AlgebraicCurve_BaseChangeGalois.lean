@@ -1,6 +1,10 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.Algebra.Ring.Action.End
-import Mathlib.LinearAlgebra.Dimension.Finrank
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -190,7 +194,7 @@ theorem smulResidueRingEquiv_algebraMap (a : K) :
 theorem deg_smul : (g • v).deg = v.deg := by
   refine (Algebra.finrank_eq_of_equiv_equiv (baseAut g) (smulResidueRingEquiv g v) ?_).symm
   ext a
-  simpa using (smulResidueRingEquiv_algebraMap g v a).symm
+  exact (smulResidueRingEquiv_algebraMap g v a).symm
 
 end SemilinearAut
 

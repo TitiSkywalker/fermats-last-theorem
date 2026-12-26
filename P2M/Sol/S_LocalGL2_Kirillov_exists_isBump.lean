@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_LocalGL2_Kirillov
-import Theorems.Thm_LocalGL2_exists_mem_forall_diagonal_mul_sub_mem_span_and_mem_span
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LocalGL2_Kirillov
+public import Theorems.Thm_LocalGL2_exists_mem_forall_diagonal_mul_sub_mem_span_and_mem_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalGL2_Kirillov_exists_isBump
 
 set_option autoImplicit false

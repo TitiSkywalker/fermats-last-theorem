@@ -1,25 +1,25 @@
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.Galois.Profinite
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.NumberTheory.RamificationInertia.Unramified
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.Invariant.Profinite
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.NumberTheory.Cyclotomic.Gal
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.RingTheory.DedekindDomain.Different
-import Mathlib.NumberTheory.RamificationInertia.Basic
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
-import Mathlib.RingTheory.KrullDimension.Basic
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_WeierstrassCurve_apply_eq_self_of_galoisRep_eq_one_of_pow_eq_one
-import P2M.Util
+module
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.FieldTheory.Galois.Profinite
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.NumberTheory.RamificationInertia.Unramified
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.Invariant.Profinite
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Mathlib.NumberTheory.Cyclotomic.Gal
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+public import Definitions.Def_FLTPrelim_Ramification
+public import Mathlib.NumberTheory.RamificationInertia.Basic
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_WeierstrassCurve_apply_eq_self_of_galoisRep_eq_one_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_card_range_galoisRep_three_le_two
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000
@@ -156,7 +156,7 @@ p2m_export "ValuationSubring" "primeBelow_ne_bot"
 theorem span_natCast_isMaximal (hp : p.Prime) : (Ideal.span {(p : ℤ)}).IsMaximal :=
   ((Ideal.span_singleton_prime (Int.natCast_ne_zero.mpr hp.ne_zero)).mpr
     (Nat.prime_iff_prime_int.mp hp)).isMaximal
-    (by simpa [Ideal.span_singleton_eq_bot] using hp.ne_zero)
+    (by simpa using hp.ne_zero)
 
 private theorem _root_.ValuationSubring.under_int_primeBelow (hp : p.Prime) (hA : A.LiesOverPrime p) :
     (A.primeBelow L).under ℤ = Ideal.span {(p : ℤ)} := by
@@ -298,7 +298,7 @@ private theorem _root_.ValuationSubring.dvd_ramificationIdx_of_valuation_pow_eq 
 
   have hval' : w (z ^ m) = w ((p : L) ^ a) := by
     refine (hequiv.eq_iff).mp ?_
-    simp only [Valuation.comap_apply, map_pow, map_natCast]
+    simp only [map_pow, map_natCast]
     exact hval
   rw [map_pow, map_pow, hw, A.adicValuation_natCast_eq_exp_neg_ramificationIdx L hp hA,
     ← he, ← WithZero.exp_nsmul] at hval'
@@ -973,7 +973,7 @@ theorem trace_eq_trace_restrict_add_trace_quotient {V : Type*} [AddCommGroup V] 
   · rw [← trace_conj' (W.mapQ W T hT) (Submodule.quotientEquivOfIsCompl W W' hW)]
     congr 1
     ext w
-    simp [he, LinearEquiv.conj_apply]
+    simp [he]
 
 end TraceAdditivity
 p2m_reactivate "P2MW.S_WeierstrassCurve_card_range_galoisRep_three_le_two.B6Inertia P2MW.S_WeierstrassCurve_card_range_galoisRep_three_le_two.ValuationSubring"
@@ -1278,7 +1278,7 @@ theorem NumberField.natAbs_discr_sq_dvd_three_pow (M : Type*) [Field M] [NumberF
     (Ideal.le_of_dvd (differentIdeal_sq_dvd_span_three M h_unram h_tame))
   rw [map_pow, absNorm_differentIdeal M, Ideal.map_span, Set.image_singleton,
     Ideal.absNorm_span_singleton, Algebra.norm_algebraMap, RingOfIntegers.rank] at h
-  simpa using h
+  exact h
 
 p2m_open_scoped "NumberField" in
 
@@ -1339,7 +1339,7 @@ theorem isTotallyComplex_of_exists_cube_root {M : Type*} [Field M]
   intro hw
   have h := congrArg hw.embedding hζ
   simp only [map_add, map_pow, map_one, map_zero] at h
-  nlinarith [sq_nonneg (2 * hw.embedding ζ + 1)]
+  linarith [sq_nonneg (2 * hw.embedding ζ + 1)]
 
 theorem exists_prime_natCast_mem {M : Type*} [Field M] [NumberField M] (P : Ideal (𝓞 M))
     [hP : P.IsMaximal] : ∃ q : ℕ, q.Prime ∧ (q : 𝓞 M) ∈ P := by
@@ -1376,12 +1376,12 @@ theorem finrank_le_two_of_inertia_le (L : IntermediateField ℚ (AlgebraicClosur
   ·
     intro P _ h3
     obtain ⟨A, hA, hAP⟩ :=
-      ValuationSubring.exists_liesOverPrime_primeBelow_eq L P (p := 3) (by simpa using h3)
+      ValuationSubring.exists_liesOverPrime_primeBelow_eq L P (p := 3) (h3)
     have hcard := A.card_map_restrictNormalHom_inertiaSubgroupIn L Nat.prime_three hA
     rw [hAP] at hcard
     have h := htame A hA
     rw [hcard] at h
-    simpa using h
+    exact h
 
 end B6P3
 p2m_reactivate "P2MW.S_WeierstrassCurve_card_range_galoisRep_three_le_two.B6Inertia P2MW.S_WeierstrassCurve_card_range_galoisRep_three_le_two.ValuationSubring P2MW.S_WeierstrassCurve_card_range_galoisRep_three_le_two.Ideal"
@@ -1821,7 +1821,7 @@ theorem B6R7.main (W : WeierstrassCurve ℤ)
     have h2 : (ζ - 1) * (ζ ^ 2 + ζ + 1) = 0 := by ring_nf; rw [h1]; ring
     have h3 : ζ ^ 2 + ζ + 1 = 0 := (mul_eq_zero.mp h2).resolve_left (sub_ne_zero.mpr hne)
     apply Subtype.val_injective
-    simpa using h3
+    exact h3
 
   have hfin := B6P3.finrank_le_two_of_inertia_le ((W.map (Int.castRingHom ℚ)).torsionField 3)
     hunr' htame' hζ'

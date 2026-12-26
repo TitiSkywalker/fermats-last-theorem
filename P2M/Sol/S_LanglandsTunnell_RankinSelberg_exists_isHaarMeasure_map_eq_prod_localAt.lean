@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
-import Theorems.Thm_MeasureTheory_Measure_exists_isHaarMeasure_map_continuousMulEquiv_eq_prod
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
+public import Theorems.Thm_MeasureTheory_Measure_exists_isHaarMeasure_map_continuousMulEquiv_eq_prod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_isHaarMeasure_map_eq_prod_localAt
 
 set_option autoImplicit false
@@ -79,7 +83,7 @@ variable {G H : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Gr
 omit [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace H] in
 
 private theorem mul_inv_section_mem_ker (hι : ∀ x, π (ι x) = x) (g : G) : g * (ι (π g))⁻¹ ∈ π.ker := by
-  simp [MonoidHom.mem_ker, hι]
+  simp [hι]
 
 private noncomputable def sectionSplitting (hπ : Continuous π) (hι_cont : Continuous ι) (hι : ∀ x, π (ι x) = x)
     (hcomm : ∀ x (k : G), π k = 1 → ι x * k = k * ι x) : G ≃ₜ* H × π.ker where

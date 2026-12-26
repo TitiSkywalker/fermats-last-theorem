@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingHom_Flat_of_pullbackRing_of_isPushout_of_surjective_of_isNilpotent
 
 set_option autoImplicit false
@@ -283,7 +289,7 @@ theorem surjective_and_ker_of_isPushout_of_surjective {B B' A' A₀ : Type} [Com
   have hw : ∀ b', g (a b') = a₀ (φ b') := fun b' => by
     have := H.w
     have h2 := congrArg (fun k => (CommRingCat.Hom.hom k) b') this
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply] at h2
+    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at h2
     exact h2.symm
   let J : Ideal A' := Ideal.map a (RingHom.ker φ)
 
@@ -304,13 +310,13 @@ theorem surjective_and_ker_of_isPushout_of_surjective {B B' A' A₀ : Type} [Com
     exact Ideal.Quotient.lift_mk _ _ _
 
   let d : A₀ →+* A' ⧸ J := CommRingCat.Hom.hom (H.desc (CommRingCat.ofHom r) (CommRingCat.ofHom q) (by
-    ext b'; simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply]; exact hr b'))
+    ext b'; simp only [CommRingCat.hom_ofHom, RingHom.comp_apply]; exact hr b'))
   have hdg : ∀ m, d (g m) = q m := by
     intro m
     have := H.inr_desc (CommRingCat.ofHom r) (CommRingCat.ofHom q) (by
-      ext b'; simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply]; exact hr b')
+      ext b'; simp only [CommRingCat.hom_ofHom, RingHom.comp_apply]; exact hr b')
     have h2 := congrArg (fun k => (CommRingCat.Hom.hom k) m) this
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply] at h2
+    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at h2
     exact h2
   have hJg : ∀ x ∈ J, g x = 0 := by
     intro x hx
@@ -375,11 +381,11 @@ theorem solution
   obtain ⟨hg''s, hg''k⟩ := B26F.surjective_and_ker_of_isPushout_of_surjective φ'' a'' a₀ g'' H'' hφ''s
   have hw' : ∀ b', g' (a' b') = a₀ (φ' b') := fun b' => by
     have h2 := congrArg (fun k => (CommRingCat.Hom.hom k) b') H'.w
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply] at h2
+    simp only [CommRingCat.hom_ofHom, RingHom.comp_apply] at h2
     exact h2.symm
   have hw'' : ∀ b'', g'' (a'' b'') = a₀ (φ'' b'') := fun b'' => by
     have h2 := congrArg (fun k => (CommRingCat.Hom.hom k) b'') H''.w
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply] at h2
+    simp only [CommRingCat.hom_ofHom, RingHom.comp_apply] at h2
     exact h2.symm
 
   letI i1 : Algebra (pullbackRing φ' φ'') B' := (pullbackFst φ' φ'').toAlgebra

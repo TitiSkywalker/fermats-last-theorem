@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_PDPairing
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_CohCarrier_heckeT_top_apply_eq_heckeOperatorHom
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PDPairing
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_CohCarrier_heckeT_top_apply_eq_heckeOperatorHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PDPairing_heckeT0_apply_eq_heckeT_top_apply
 
 set_option autoImplicit false

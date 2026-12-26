@@ -1,8 +1,14 @@
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_RankinSelberg_two_mul_ramificationIdx_mul_add_one_le_conductorExponentAt_of_depth_floor
+module
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_RankinSelberg_two_mul_ramificationIdx_mul_add_one_le_conductorExponentAt_of_depth_floor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

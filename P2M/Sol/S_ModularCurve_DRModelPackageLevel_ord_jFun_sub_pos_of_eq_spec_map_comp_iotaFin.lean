@@ -1,17 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_ValuationSubring_ReduceAt
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_PlaceSpecialization
-import Definitions.Def_ModularCurve_GlueData
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_ModularCurve_CharPReduction
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_ModularCurve_PlaceSpecialization
+public import Definitions.Def_ModularCurve_GlueData
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_ord_jFun_sub_pos_of_eq_spec_map_comp_iotaFin
 
 set_option autoImplicit false
@@ -130,7 +132,7 @@ theorem jFun_sub_algebraMap_ne_zero (N q : ℕ) [NeZero N] [NeZero q] (a : Algeb
     have := congrArg (fun z : ↥(modularFunctionFieldBar (N * q)) => (z : LaurentSeries (AlgebraicClosure ℚ))) h
     simpa [ProlongationTuple.jFun] using this
   have h1 := congrArg (fun z : LaurentSeries (AlgebraicClosure ℚ) => z.coeff (-1 : ℤ)) hcoe
-  simp only [coeffEmb_coeff, coeff_jq_neg_one, map_one] at h1
+  simp only [coeffEmb_coeff, coeff_jq_neg_one] at h1
   rw [ModularCurve.algebraMap_laurentSeries_eq_single,
     HahnSeries.coeff_single_of_ne (by norm_num : (-1 : ℤ) ≠ 0)] at h1
   exact one_ne_zero h1

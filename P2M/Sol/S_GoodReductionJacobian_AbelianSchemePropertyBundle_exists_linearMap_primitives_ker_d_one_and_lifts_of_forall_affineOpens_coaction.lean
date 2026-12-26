@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
-import Definitions.Def_Dieudonne_ModpRealization
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_algebraMap_sections_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
+public import Definitions.Def_Dieudonne_ModpRealization
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_algebraMap_sections_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_linearMap_primitives_ker_d_one_and_lifts_of_forall_affineOpens_coaction
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -32,7 +36,7 @@ theorem eq_zero_of_one_tmul_eq_zero (K : Type u) [Field K] (S : Type u) [CommRin
     (LinearMap.ker_eq_bot.mpr (algebraMap K S).injective)
   have hg1 : g 1 = 1 := by
     have := LinearMap.congr_fun hg 1
-    simpa [Algebra.linearMap_apply] using this
+    simpa using this
   have key : (TensorProduct.lid K H) (TensorProduct.map g LinearMap.id ((1 : S) ⊗ₜ[K] h)) = h := by
     rw [TensorProduct.map_tmul, hg1, LinearMap.id_apply, TensorProduct.lid_tmul, one_smul]
   rw [hh, map_zero, map_zero] at key
@@ -79,7 +83,7 @@ theorem exists_glue_of_forall_diff_eq_zero
         (A.presheaf.map (homOfLE (inf_le_left : N ⁻¹ᵁ 𝒦.U i ⊓ N ⁻¹ᵁ 𝒦.U j ≤ N ⁻¹ᵁ 𝒦.U i)).op).hom (S' i) =
         (A.presheaf.map (homOfLE (inf_le_right : N ⁻¹ᵁ 𝒦.U i ⊓ N ⁻¹ᵁ 𝒦.U j ≤ N ⁻¹ᵁ 𝒦.U j)).op).hom (S' j) := by
       intro i j hij
-      let t : 𝒦.Idx 1 := ⟨![i, j], Fin.strictMono_iff_lt_succ.mpr (fun k => by fin_cases k; simpa using hij)⟩
+      let t : 𝒦.Idx 1 := ⟨![i, j], Fin.strictMono_iff_lt_succ.mpr (fun k => by fin_cases k; exact hij)⟩
       have ht0 : t.1 0 = i := rfl
       have ht1 : t.1 1 = j := rfl
       have hle : 𝒦.U i ⊓ 𝒦.U j ≤ 𝒦.inter t :=

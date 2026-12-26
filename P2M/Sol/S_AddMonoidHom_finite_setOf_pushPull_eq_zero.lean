@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddMonoidHom_finite_setOf_pushPull_eq_zero
 
 set_option autoImplicit false
@@ -10,7 +16,7 @@ theorem finite_ker_comp {M : Type*} [AddCommGroup M] (A B : M →+ M) (hA : {x |
     {x | A (B x) = 0}.Finite := by
   classical
   have hsub : {x | A (B x) = 0} ⊆ ⋃ y ∈ {y | A y = 0}, {x | B x = y} := fun x hx => by
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+    simp only [Set.mem_iUnion, exists_prop]
     exact ⟨B x, hx, rfl⟩
   refine Set.Finite.subset (Set.Finite.biUnion hA fun y _ => ?_) hsub
   by_cases h : ∃ x₀, B x₀ = y
@@ -47,14 +53,14 @@ theorem _root_.P2MW.S_AddMonoidHom_finite_setOf_pushPull_eq_zero.solution {M : T
     (h1 : {x | x - δ (F (F x)) = 0}.Finite) (h2 : {x | x - δ' (V (V x)) = 0}.Finite) :
     {ab : M × M | (1 + p) • ab.1 + (V ab.2 + F (δ ab.2)) = 0 ∧ (F ab.1 + δ' (V ab.1)) + (1 + p) • ab.2 = 0}.Finite := by
 
-  have pFV : ∀ x, F (V x) = p • x := fun x => by simpa using DFunLike.congr_fun hFV x
-  have pVF : ∀ x, V (F x) = p • x := fun x => by simpa using DFunLike.congr_fun hVF x
-  have pδδ' : ∀ x, δ (δ' x) = x := fun x => by simpa using DFunLike.congr_fun hδδ' x
-  have pδ'δ : ∀ x, δ' (δ x) = x := fun x => by simpa using DFunLike.congr_fun hδ'δ x
-  have pFδ : ∀ x, F (δ x) = δ (F x) := fun x => by simpa using DFunLike.congr_fun hFδ x
-  have pVδ : ∀ x, V (δ x) = δ (V x) := fun x => by simpa using DFunLike.congr_fun hVδ x
-  have pFδ' : ∀ x, F (δ' x) = δ' (F x) := fun x => by simpa using DFunLike.congr_fun hFδ' x
-  have pVδ' : ∀ x, V (δ' x) = δ' (V x) := fun x => by simpa using DFunLike.congr_fun hVδ' x
+  have pFV : ∀ x, F (V x) = p • x := fun x => DFunLike.congr_fun hFV x
+  have pVF : ∀ x, V (F x) = p • x := fun x => DFunLike.congr_fun hVF x
+  have pδδ' : ∀ x, δ (δ' x) = x := fun x => DFunLike.congr_fun hδδ' x
+  have pδ'δ : ∀ x, δ' (δ x) = x := fun x => DFunLike.congr_fun hδ'δ x
+  have pFδ : ∀ x, F (δ x) = δ (F x) := fun x => DFunLike.congr_fun hFδ x
+  have pVδ : ∀ x, V (δ x) = δ (V x) := fun x => DFunLike.congr_fun hVδ x
+  have pFδ' : ∀ x, F (δ' x) = δ' (F x) := fun x => DFunLike.congr_fun hFδ' x
+  have pVδ' : ∀ x, V (δ' x) = δ' (V x) := fun x => DFunLike.congr_fun hVδ' x
 
   let A : M →+ M := AddMonoidHom.id M - δ.comp (F.comp F)
   let B : M →+ M := AddMonoidHom.id M - δ'.comp (V.comp V)

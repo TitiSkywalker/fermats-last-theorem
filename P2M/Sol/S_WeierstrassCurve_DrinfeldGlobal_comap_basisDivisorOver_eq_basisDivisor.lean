@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_comap_basisDivisorOver_eq_basisDivisor
 attribute [-instance] WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType
 attribute [-simp] WeierstrassProjModel.kw_lrAdd_substHom_X WeierstrassProjModel.kw_lrSym_substHom_X
@@ -29,7 +34,7 @@ theorem comap_prod {X Y : Scheme.{u}} (θ : X ⟶ Y) {ι : Type*} (s : Finset ι
     (∏ i ∈ s, I i).comap θ = ∏ i ∈ s, (I i).comap θ := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [Scheme.IdealSheafData.comap_top]
+  | empty => simp
   | insert a s ha ih =>
       rw [Finset.prod_insert ha, Finset.prod_insert ha, AlgebraicGeometry.Scheme.IdealSheafData.comap_mul, ih]
 

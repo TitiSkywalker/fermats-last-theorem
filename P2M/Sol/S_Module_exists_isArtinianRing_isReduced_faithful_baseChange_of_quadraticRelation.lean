@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_isArtinianRing_isReduced_faithful_baseChange_of_quadraticRelation
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ theorem isReduced_adjoin {s : Set (Module.End K V)}
   rintro ⟨x, hx⟩ ⟨n, hn⟩
   have hxn : x ^ n = 0 := by
     have := congrArg Subtype.val hn
-    simpa using this
+    exact this
   exact Subtype.ext
     (Module.End.eq_zero_of_isNilpotent_isSemisimple ⟨n, hxn⟩ (isSemisimple_of_mem_adjoin hcomm hs hx))
 
@@ -426,7 +432,7 @@ theorem BLRFaceE.main
         + (((dM g : (kS 𝒪 K R Y D)ˣ) : kS 𝒪 K R Y D) : Aend 𝒪 K Y) m = 0
     rw [hdM, halgR, Subalgebra.coe_mul, hρk, hρk, hDk, Dt_apply]
     have := congrArg (fun F : Aend 𝒪 K Y => F m) h
-    simp only [Module.End.mul_apply, LinearMap.add_apply, LinearMap.sub_apply, LinearMap.zero_apply] at this ⊢
+    simp only [LinearMap.add_apply, LinearMap.sub_apply, LinearMap.zero_apply] at this ⊢
     exact this
   ·
     intro y y' h

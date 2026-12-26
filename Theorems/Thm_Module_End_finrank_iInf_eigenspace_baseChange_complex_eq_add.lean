@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Module_End_finrank_iInf_eigenspace_baseChange_complex_eq_add
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Module_End_finrank_iInf_eigenspace_baseChange_complex_eq_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Module.End.finrank_iInf_eigenspace_baseChange_complex_eq_add
     {V : Type*} [AddCommGroup V] [Module ℂ V]

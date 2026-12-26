@@ -1,38 +1,30 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_localZetaDual31_eq_mul_localZeta30_and_exists_localZeta30_ne_zero_of_ne_zero_of_principalCongruence_of_two_mul_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_localZeta30_localZetaDual31_twist_det
-import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_localZeta30_localZetaDual31_eulerData_of_forall
-import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_of_mem_gl3CyclicSubspace_coefficientFn
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_finset_coefficientFn_mem_span_of_isOpen
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_twist_det_localPackage
-import Theorems.Thm_LanglandsTunnell_CubicInduction_mem_gl3CyclicSubspace_twist_det
-import Theorems.Thm_LanglandsTunnell_CubicInduction_hasWhittakerMultOne_of_ne_one_of_forall_mem_gl3CyclicSubspace
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_norm_stdRootNumberAt_eq_one_of_hasConductorExponentAt
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_localZetaDual31_eq_mul_localZeta30_and_exists_localZeta30_ne_zero_of_ne_zero_of_principalCongruence_of_two_mul_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_localZeta30_localZetaDual31_twist_det
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_localZeta30_localZetaDual31_eulerData_of_forall
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_of_mem_gl3CyclicSubspace_coefficientFn
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_finset_coefficientFn_mem_span_of_isOpen
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_twist_det_localPackage
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_hasWhittakerMultOne_of_ne_one_of_forall_mem_gl3CyclicSubspace
+public import Theorems.Thm_LanglandsTunnell_TateLocal_norm_stdRootNumberAt_eq_one_of_hasConductorExponentAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_localZeta31_fe_one_twist_coefficientFn_principalSeries3_of_exactConductor
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions LocalNewvector.PSCarrier.instModuleComplex LocalNewvector.PSCarrier.instAddCommGroup LocalNewvector.PSCarrier.instSMulCommClassGeneralLinearGroupFinOfNatNatPadicComplex LocalNewvector.PSCarrier.instDistribMulActionGeneralLinearGroupFinOfNatNatPadic FLT.SmoothVectors.nonarchimedeanGroup_gl2Padic FLT.SpectralSide.instCompactSpaceMatrix ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instFinite
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply FLT.SmoothAdmissibleSchurCommutant.mem_repStabilizer FLT.SmoothAdmissibleSchurCommutant.mem_fixedVectors LocalNewvector.coe_borelElem LocalNewvector.halfModulus_one LocalNewvector.borelElem_one LocalNewvector.PSCarrier.toFn_csmul LocalNewvector.PSCarrier.toFn_smul LocalNewvector.coe_borelElem_inv FLT.SmoothVectors.coe_gl2UnipotentPadic_inv FLT.SmoothVectors.coe_gl2UnipotentPadic LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val LocalNewvector.unitValuation_apply LocalNewvector.valChar_apply LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LanglandsTunnell.CubicInduction.fnTwist3_apply ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq TestFunctionAction.coe_convolution TestFunctionAction.check_apply TestFunctionAction.measureCoeff_empty
@@ -65,11 +57,11 @@ theorem exists_eq_coefficientFn_of_mem_gl3CyclicSubspace {lam : Fin 3 → ((p.ad
     congr 1
     apply Subtype.ext
     funext k
-    simp [gl3AmbientRightTranslate, mul_assoc]
+    simp [mul_assoc]
   | zero =>
     refine ⟨0, ?_⟩
     funext g
-    simp only [coefficientFn, Pi.zero_apply]
+    simp only [Pi.zero_apply]
     rw [← map_zero Λ]
     congr 1
   | add x y _ _ hx hy =>
@@ -145,12 +137,12 @@ theorem coefficientFn_scalar_mul {lam : Fin 3 → ((p.adicCompletion ℚ)ˣ →*
     coefficientFn Λ f (Matrix.GeneralLinearGroup.scalar (Fin 3) t * h) =
       (((lam 0 * lam 1 * lam 2) t : ℂˣ) : ℂ) * coefficientFn Λ f h := by
   have hscal : Matrix.GeneralLinearGroup.scalar (Fin 3) t = diagonal3 p (fun _ => t) := by
-    apply Units.ext; simp [Matrix.GeneralLinearGroup.scalar]
+    apply Units.ext; simp
   have hcomm : ∀ k : LocalGL3 p, k * Matrix.GeneralLinearGroup.scalar (Fin 3) t =
       Matrix.GeneralLinearGroup.scalar (Fin 3) t * k := by
     intro k; apply Units.ext
-    simp [Matrix.GeneralLinearGroup.scalar]
-    ext i j; simp [Matrix.mul_diagonal, Matrix.diagonal_mul, mul_comm]
+    simp
+    ext i j; simp [Matrix.diagonal_mul, mul_comm]
   have h1 : halfModulus3 p (fun _ => t) = 1 := by
     simp only [halfModulus3]
     rw [div_self (norm_ne_zero_iff.2 (Units.ne_zero t))]; simp
@@ -492,7 +484,7 @@ theorem main
     obtain ⟨P, ⟨Q, m, hP⟩, hc0, hz0, hc1, hz1⟩ := hall g
     obtain ⟨hT30, hTc30, hT31, hTc31⟩ := LanglandsTunnell.CubicInduction.localZeta30_localZetaDual31_twist_det p
       (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) (selfDualHaarAt ℚ p) W₀ ξ 1 g
-    simp only [h1ξ, inv_one] at hT30 hTc30 hT31 hTc31
+    simp only [h1ξ] at hT30 hTc30 hT31 hTc31
     refine ⟨fun s => ((ξ (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ) * P s, σ₀, σ₁,
       ⟨Polynomial.C (((ξ (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ)) * Q, 1, m, one_ne_zero, fun s => ?_⟩,
       (hTc30 σ₀).mpr hc0, fun s hs => ?_, (hTc31 σ₁).mpr hc1, fun s hs => ?_⟩

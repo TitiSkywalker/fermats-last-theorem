@@ -1,6 +1,11 @@
-import Definitions.Def_TateCurve_PointSeries
-import Theorems.Thm_TateCurve_sOne_eq_tsum_xfun
-import P2M.Util
+module
+public import Definitions.Def_TateCurve_PointSeries
+public import Theorems.Thm_TateCurve_sOne_eq_tsum_xfun
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_pointX_normalForm
 p2m_open "TateCurve P2MW.S_TateCurve_pointX_normalForm.TateCurve IsUltrametricDist Filter"
 open scoped NNReal
@@ -27,7 +32,7 @@ private theorem summable_xfun_pow_mul (hq : ‖q‖₊ < 1) (v : K) :
   refine squeeze_zero_norm' ?_ hlim
 
   filter_upwards [hlim.eventually_lt_const one_pos] with n hn
-  have hn' : ‖q ^ (n + 1) * v‖ < 1 := by simpa [norm_mul, norm_pow] using hn
+  have hn' : ‖q ^ (n + 1) * v‖ < 1 := by simpa [norm_mul] using hn
   have hball : ‖q ^ (n + 1) * v‖₊ < 1 := by exact_mod_cast hn'
   have hxb : ‖xfun (q ^ (n + 1) * v)‖₊ ≤ ‖q ^ (n + 1) * v‖₊ := (nnnorm_xfun_of_lt_one hball).le
   calc ‖xfun (q ^ (n + 1) * v)‖ ≤ ‖q ^ (n + 1) * v‖ := by exact_mod_cast hxb
@@ -117,7 +122,7 @@ private theorem tsum_xTerm_eq (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠
   have hzero : ∑' n : ℕ, xTerm q u n = xfun u + ∑' n : ℕ, xfun (q ^ (n + 1) * u) := by
     rw [hnat.tsum_eq_zero_add]
     congr 1
-    · simpa using xTerm_zero q u
+    · exact xTerm_zero q u
     · exact tsum_congr fun n => by
         rw [show ((n + 1 : ℕ) : ℤ) = (n : ℤ) + 1 by push_cast; ring, xTerm_natCast_add_one]
 
@@ -141,7 +146,7 @@ private theorem tsum_yTerm_eq (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠
   have hzero : ∑' n : ℕ, yTerm q u n = yfun u + ∑' n : ℕ, yfun (q ^ (n + 1) * u) := by
     rw [hnat.tsum_eq_zero_add]
     congr 1
-    · simpa using yTerm_zero q u
+    · exact yTerm_zero q u
     · exact tsum_congr fun n => by
         rw [show ((n + 1 : ℕ) : ℤ) = (n : ℤ) + 1 by push_cast; ring, yTerm_natCast_add_one]
 

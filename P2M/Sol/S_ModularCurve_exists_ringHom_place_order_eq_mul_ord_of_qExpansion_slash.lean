@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_coeffEmb_qExpand_jq
-import Theorems.Thm_ModularCurve_realizeOf_eq_div
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_coeffEmb_qExpand_jq
+public import Theorems.Thm_ModularCurve_realizeOf_eq_div
+public import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_ringHom_place_order_eq_mul_ord_of_qExpansion_slash
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -57,7 +62,7 @@ private theorem mapGL_T_zpow (N : ℕ) :
   rw [hval]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.upperRightHom]
+    simp
 
 theorem natCast_mem_strictPeriods_translate (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
     (σ : SL(2, ℤ)) :
@@ -134,7 +139,7 @@ private theorem exists_chart {N : ℕ} [NeZero N] {F : ℍ → ℂ}
     · exact (continuous_const.mul (continuous_pow j)).continuousOn
     · rw [norm_mul, norm_pow]
       gcongr
-      exact le_of_lt (by simpa [Metric.mem_ball, dist_zero_right] using hz)
+      exact le_of_lt (by simpa [dist_zero_right] using hz)
   have huCA : ContinuousAt u 0 :=
     hucont.continuousAt (Metric.ball_mem_nhds _ (by norm_num))
   have hu0 : u 0 = P.coeff (P.order.toNat) := by
@@ -299,7 +304,7 @@ theorem qExpansion_slash_ne_zero
   apply hh
   have h1 : ⇑h = (0 : ℍ → ℂ) := by
     have h2 := congrArg (· ∣[k] (σ⁻¹ : SL(2, ℤ))) h0
-    simpa only [SL_slash, ← SlashAction.slash_mul, ← map_mul, mul_inv_cancel, map_one,
+    simpa only [← SlashAction.slash_mul, ← map_mul, mul_inv_cancel, map_one,
       SlashAction.slash_one, SlashAction.zero_slash] using h2
   ext τ
   rw [h1]
@@ -1250,7 +1255,7 @@ theorem solution
     by_cases hx : x = 0
     · subst hx
       refine ⟨fun _ => ⟨0, ?_⟩, fun _ => zero_mem _⟩
-      simpa using S3readout.tendsto_realizeOf_zero Γ σ
+      exact S3readout.tendsto_realizeOf_zero Γ σ
     · exact S3readout.mem_P_iff_tendsto Γ σ hx
   ·
     intro x k g h hh hxgh

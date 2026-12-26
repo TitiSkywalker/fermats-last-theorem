@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Theorems.Thm_ModularCurve_heckeInputsHAlong
-import Theorems.Thm_ModularCurve_exists_injective_heckeEquivariant_addMonoidHom_jH_pic0_complex
-import Theorems.Thm_ModularCurve_exists_bijective_heckeEquivariant_addMonoidHom_pic0_complex_xH_quotient_periodLatticeOf_slash
-import Theorems.Thm_CuspForm_stableD
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Theorems.Thm_ModularCurve_heckeInputsHAlong
+public import Theorems.Thm_ModularCurve_exists_injective_heckeEquivariant_addMonoidHom_jH_pic0_complex
+public import Theorems.Thm_ModularCurve_exists_bijective_heckeEquivariant_addMonoidHom_pic0_complex_xH_quotient_periodLatticeOf_slash
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_injective_addMonoidHom_jH_quotient_periodLatticeOf_levelAut
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z
 attribute [-instance] ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 HeckeEis.instFiniteIndexHeckeUpper FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par
@@ -87,7 +91,7 @@ def Dr : GL (Fin 2) ℝ :=
 
 theorem Dr_mul_conjElem (γ : SL(2, ℤ)) : Dr q * conjElem q γ = (γ : GL (Fin 2) ℝ) * Dr q := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe, conjElem_coe]
+  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, mul_div_assoc', mul_div_cancel_left₀ _ (qne q), mul_comm]
 
@@ -113,7 +117,7 @@ theorem det_downMat (ε : SL(2, ℤ)) (h : (q : ℤ) ∣ ε 0 1) : (downMat (q :
   have hdet := Matrix.SpecialLinearGroup.det_coe ε
   rw [Matrix.det_fin_two] at hdet ⊢
   have h1 : (q : ℤ) * b / q = b := by rw [mul_comm]; exact Int.mul_ediv_cancel b (qneZ q)
-  simp only [downMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [downMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, hb, h1] at hdet ⊢
   linear_combination hdet
 
@@ -164,15 +168,15 @@ theorem epsT_apply (γ : SL(2, ℤ)) :
 
 theorem epsT_apply_01 (γ : SL(2, ℤ)) : (epsT (q := q) γ) 0 1 = (q : ℤ) * (γ 0 0) * (γ 0 0) := by
   have := congrArg (fun A : Matrix (Fin 2) (Fin 2) ℤ => A 0 1) (epsT_apply (q := q) γ)
-  simpa using this
+  exact this
 
 theorem epsT_apply_10 (γ : SL(2, ℤ)) : (epsT (q := q) γ) 1 0 = -((q : ℤ) * (γ 1 0) * (γ 1 0)) := by
   have := congrArg (fun A : Matrix (Fin 2) (Fin 2) ℤ => A 1 0) (epsT_apply (q := q) γ)
-  simpa using this
+  exact this
 
 theorem epsT_apply_11 (γ : SL(2, ℤ)) : (epsT (q := q) γ) 1 1 = 1 + (q : ℤ) * (γ 0 0) * (γ 1 0) := by
   have := congrArg (fun A : Matrix (Fin 2) (Fin 2) ℤ => A 1 1) (epsT_apply (q := q) γ)
-  simpa using this
+  exact this
 
 theorem q_dvd_epsT_01 (γ : SL(2, ℤ)) : (q : ℤ) ∣ (epsT (q := q) γ) 0 1 :=
   ⟨(γ 0 0) * (γ 0 0), by rw [epsT_apply_01]; ring⟩
@@ -203,12 +207,12 @@ theorem mem_GH_iff (A : SL(2, ℤ)) :
     refine ⟨Gamma0_mem.mp hA, ?_⟩
     rw [mem_levelH_iff] at hH
     have := congrArg (fun u : (ZMod q)ˣ => (u : ZMod q)) hH
-    simpa [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map] using this
+    simpa [ZMod.unitsMap_def, Gamma0Map] using this
   · rintro ⟨h10, h11⟩
     refine ⟨Gamma0_mem.mpr h10, ?_⟩
     rw [mem_levelH_iff]
     ext
-    simp [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map, h11]
+    simp [ZMod.unitsMap_def, Gamma0Map, h11]
 
 theorem conjElem_T_conjElem_inv_mem (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') :
     conjElem q γ * (ModularGroup.T : GL (Fin 2) ℝ) * (conjElem q γ)⁻¹ ∈

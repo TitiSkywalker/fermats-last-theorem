@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_HeckeGalois_EichlerShimura
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_HeckeGalois_EichlerShimura
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

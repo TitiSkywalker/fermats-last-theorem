@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Field_exists_prod_pow_mul_pow_eq_of_root_mem_adjoin_roots
 
 set_option autoImplicit false
@@ -165,7 +171,7 @@ theorem solution
     let K' : IntermediateField K L := IntermediateField.adjoin K (Set.range β')
     have hrange : Set.range β = Set.range β' ∪ {b} := by
       ext t
-      simp only [Set.mem_range, Set.mem_union, Set.mem_singleton_iff, β', Function.comp_apply]
+      simp only [Set.mem_range, Set.mem_singleton_iff, β', Function.comp_apply]
       constructor
       · rintro ⟨i, rfl⟩
         rcases Fin.eq_castSucc_or_eq_last i with ⟨j, rfl⟩ | rfl

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Bialgebra_counit_comp_algEquiv_of_comul_compat
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Bialgebra_counit_comp_algEquiv_of_comul_compat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped TensorProduct in
 theorem Bialgebra.counit_comp_algEquiv_of_comul_compat

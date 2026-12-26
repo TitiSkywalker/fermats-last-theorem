@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Theorems.Thm_HaarQuotient_lintegral_comp_out_mul_eq_of_map_mul_right_eq
-import Theorems.Thm_HaarQuotient_measurable_lintegral_mul_out
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_idelesBaseChange
-import Theorems.Thm_NumberField_AdelicHeight_exists_forall_measureReal_inter_ideleNorm_mem_Icc_eq_mul_log_and_setIntegral_weight_comp_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+public import Theorems.Thm_HaarQuotient_lintegral_comp_out_mul_eq_of_map_mul_right_eq
+public import Theorems.Thm_HaarQuotient_measurable_lintegral_mul_out
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_idelesBaseChange
+public import Theorems.Thm_NumberField_AdelicHeight_exists_forall_measureReal_inter_ideleNorm_mem_Icc_eq_mul_log_and_setIntegral_weight_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_haarQuotient_measure_eq_ofReal_finrank_mul_div_of_ae_exists_mk_mul_out_mem_of_measure_inter_eq_zero
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply ContinuousAddEquiv.preimage_mulLeft_smul LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero AutomorphicForm.whittakerCoefficient_zero NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
@@ -302,7 +307,7 @@ theorem injective_unitsMap_algebraMap_adeleRing (L : Type*) [Field L] [NumberFie
   intro u v huv
   apply Units.ext
   have h := congrArg Units.val huv
-  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe] at h
+  simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe] at h
   exact (algebraMap L (AdeleRing (𝓞 L) L)).injective h
 
 theorem injective_unitsMap_algebraMap (K L : Type*) [Field K] [Field L] [Algebra K L] :
@@ -310,7 +315,7 @@ theorem injective_unitsMap_algebraMap (K L : Type*) [Field K] [Field L] [Algebra
   intro u v huv
   apply Units.ext
   have h := congrArg Units.val huv
-  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe] at h
+  simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe] at h
   exact (algebraMap K L).injective h
 
 end H1c
@@ -855,7 +860,7 @@ theorem unitsMap_genuineBaseChange_unitsMap_algebraMap (k : Kˣ) :
       (Units.map (algebraMap L (AdeleRing (𝓞 L) L) : L →* AdeleRing (𝓞 L) L))
         (Units.map (algebraMap K L : K →* L) k) := by
   apply Units.ext
-  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+  simp only [Units.coe_map, MonoidHom.coe_coe]
   exact (genuineBaseChange K L).β_compat (k : K)
 
 omit [FiniteDimensional K L] [IsGalois K L] in

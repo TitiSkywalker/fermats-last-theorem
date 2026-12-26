@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_AlgHom_liftEquiv_symm_withConv_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_AlgHom_liftEquiv_symm_withConv_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_withConv_equiv_ratLocalizedAt_of_algEquiv_baseChange_rat
 
 set_option maxHeartbeats 8000000
@@ -32,7 +37,7 @@ theorem solution
   let ιW : WithConv (H →ₐ[(GaloisRep.ratLocalizedAt p)] AlgebraicClosure ℚ) ≃
            WithConv (ℚ ⊗[(GaloisRep.ratLocalizedAt p)] H →ₐ[ℚ] AlgebraicClosure ℚ) :=
     ⟨fun f => WithConv.toConv (ι f.ofConv), fun g => WithConv.toConv (ι.symm g.ofConv),
-     fun f => by simp only [WithConv.ofConv_toConv, Equiv.symm_apply_apply, WithConv.toConv_ofConv],
+     fun f => by simp only [Equiv.symm_apply_apply, WithConv.toConv_ofConv],
      fun g => by simp only [WithConv.ofConv_toConv, Equiv.apply_symm_apply, WithConv.toConv_ofConv]⟩
 
   have hιWsymm_mul : ∀ F G, ιW.symm (F * G) = ιW.symm F * ιW.symm G :=
@@ -77,7 +82,7 @@ theorem solution
     | zero => simp
     | tmul x y =>
       simp only [TensorProduct.map_tmul, AlgHom.toLinearMap_apply, AlgHom.comp_apply,
-        AlgEquiv.toAlgHom_eq_coe, AlgEquiv.coe_algHom, AlgEquiv.toLinearMap_apply,
+        AlgEquiv.coe_algHom, AlgEquiv.toLinearMap_apply,
         AlgEquiv.symm_apply_apply]
     | add x y hx hy => simp only [map_add, hx, hy]
   refine ⟨(ιW.trans ψW).trans eA, ?_, ?_⟩
@@ -99,7 +104,7 @@ theorem solution
       show g.ofConv h = (ι.symm ((σ : _).toAlgHom.comp (ι f.ofConv))) h
       rw [show ∀ (ψ : ℚ ⊗[(GaloisRep.ratLocalizedAt p)] H →ₐ[ℚ] AlgebraicClosure ℚ) (h : H),
             (ι.symm ψ) h = ψ (1 ⊗ₜ[(GaloisRep.ratLocalizedAt p)] h) from fun _ _ => rfl]
-      simp only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgEquiv.coe_algHom]
+      simp only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe]
       rw [show (ι f.ofConv) (1 ⊗ₜ[(GaloisRep.ratLocalizedAt p)] h) = f.ofConv h from by
         have : ι.symm (ι f.ofConv) h = f.ofConv h := by rw [Equiv.symm_apply_apply]
         rw [show ∀ (ψ : _) (h' : H), (ι.symm ψ) h' = ψ (1 ⊗ₜ[(GaloisRep.ratLocalizedAt p)] h') from fun _ _ => rfl] at this

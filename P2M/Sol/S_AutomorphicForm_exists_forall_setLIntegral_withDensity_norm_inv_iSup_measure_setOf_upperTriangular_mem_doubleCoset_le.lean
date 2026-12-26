@@ -1,15 +1,19 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_AutomorphicForm_mem_localIntegralSet_mul_singleton_diagonal_mul_localIntegralSet_iff_norm
-import Theorems.Thm_AutomorphicForm_exists_doubleCoset_semiLocalIntegralSet_eq_iUnion_smul_and_semiLocalHaar_eq_card
-import Theorems.Thm_AutomorphicForm_mem_semiLocalIntegralSet_iff_and_semiLocalHaar_doubleCoset_localEmbed_eq_localHaar_and_map_baseChangeAlgEquiv_eq_smul_pi
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_natCard_adicCompletionIntegers_quot_span_eq_absNorm
-import Theorems.Thm_AutomorphicForm_unipotentGL2_conj_diagonal_mem_doubleCoset_iff_and_norm_sub_mul_measureReal_le
-import Theorems.Thm_AutomorphicForm_norm_algebraNorm_eq_prod_norm_baseChangeAlgEquiv_apply
-import Theorems.Thm_AutomorphicForm_exists_uniformizers_forall_exists_cartanType_mem_doubleCoset_and_prod_pow_le_semiLocalHaar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_AutomorphicForm_mem_localIntegralSet_mul_singleton_diagonal_mul_localIntegralSet_iff_norm
+public import Theorems.Thm_AutomorphicForm_exists_doubleCoset_semiLocalIntegralSet_eq_iUnion_smul_and_semiLocalHaar_eq_card
+public import Theorems.Thm_AutomorphicForm_mem_semiLocalIntegralSet_iff_and_semiLocalHaar_doubleCoset_localEmbed_eq_localHaar_and_map_baseChangeAlgEquiv_eq_smul_pi
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_natCard_adicCompletionIntegers_quot_span_eq_absNorm
+public import Theorems.Thm_AutomorphicForm_unipotentGL2_conj_diagonal_mem_doubleCoset_iff_and_norm_sub_mul_measureReal_le
+public import Theorems.Thm_AutomorphicForm_norm_algebraNorm_eq_prod_norm_baseChangeAlgEquiv_apply
+public import Theorems.Thm_AutomorphicForm_exists_uniformizers_forall_exists_cartanType_mem_doubleCoset_and_prod_pow_le_semiLocalHaar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_forall_setLIntegral_withDensity_norm_inv_iSup_measure_setOf_upperTriangular_mem_doubleCoset_le
 
@@ -197,14 +201,14 @@ theorem slice_bounds (π : ∀ w : v.Extension (𝓞 L), w.1.adicCompletion L) (
       Matrix (Fin 2) (Fin 2) (w.1.adicCompletion L)) i j = bc (!![α, ξ; 0, β] i j) w := by
     intro i j; rw [cw_apply, hgv]
   have h01 : ‖bc ξ w‖ ≤ ‖π w‖ ^ (k w) := by
-    have := hle 0 1; rw [hent] at this; simpa using this
+    have := hle 0 1; rw [hent] at this; exact this
   have h00 : ‖bc α w‖ ≤ ‖π w‖ ^ (k w) := by
-    have := hle 0 0; rw [hent] at this; simpa using this
+    have := hle 0 0; rw [hent] at this; exact this
   have h11 : ‖bc β w‖ ≤ ‖π w‖ ^ (k w) := by
-    have := hle 1 1; rw [hent] at this; simpa using this
+    have := hle 1 1; rw [hent] at this; exact this
   have hdet' : ‖bc α w‖ * ‖bc β w‖ = ‖π w‖ ^ (k w + (m w : ℤ) + k w) := by
     rw [← hdet, Matrix.det_fin_two, hent, hent, hent, hent]
-    simp [map_zero]
+    simp
   refine ⟨h01, ?_, h00⟩
 
   have hP : 0 < ‖π w‖ ^ (k w + (m w : ℤ) + k w) := zpow_pos hπpos _
@@ -251,7 +255,7 @@ theorem iSup_slice_le [MeasurableSpace E] (ν : Measure E)
     have : {ξ : E | ∃ g ∈ AutomorphicForm.semiLocalIntegralSet K L v * {a} * AutomorphicForm.semiLocalIntegralSet K L v,
         (g : Matrix (Fin 2) (Fin 2) E) = !![α, ξ; 0, β]} = ∅ := by
       ext ξ
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_empty_iff_false, iff_false]
       rintro ⟨g, hg, hgv⟩
       exact hα fun w => (slice_bounds K L v π hπ0 hπ1 k m d hd a hcell α β ξ g hg hgv w).2
     rw [this, measure_empty]
@@ -328,7 +332,7 @@ theorem ball_sphere_volume (ϖ : v.adicCompletionIntegers K) (hϖ : Irreducible 
     have hset : {u : v.adicCompletion K | ‖(ϖ : v.adicCompletion K) * u‖ = ‖(ϖ : v.adicCompletion K)‖ ^ (n + 1)} =
         {u : v.adicCompletion K | ‖u‖ = ‖(ϖ : v.adicCompletion K)‖ ^ n} := by
       ext u
-      simp only [Set.mem_setOf_eq, norm_mul, zpow_add_one₀ hϖpos.ne', mul_comm (‖(ϖ : v.adicCompletion K)‖ ^ n)]
+      simp only [norm_mul, zpow_add_one₀ hϖpos.ne', mul_comm (‖(ϖ : v.adicCompletion K)‖ ^ n)]
       exact (mul_right_injective₀ hϖpos.ne').eq_iff
     rw [hset, zpow_add_one₀ hϖpos.ne'] at this
     have h' : ‖(ϖ : v.adicCompletion K)‖ * ν.real {u : v.adicCompletion K | ‖u‖ = ‖(ϖ : v.adicCompletion K)‖ ^ n} =
@@ -339,18 +343,18 @@ theorem ball_sphere_volume (ϖ : v.adicCompletionIntegers K) (hϖ : Irreducible 
 
 theorem measure_ball_ne_top (R : ℝ) : ν {u : v.adicCompletion K | ‖u‖ ≤ R} ≠ ⊤ := by
   have : {u : v.adicCompletion K | ‖u‖ ≤ R} = Metric.closedBall 0 R := by
-    ext u; simp [Metric.mem_closedBall, dist_zero_right]
+    ext u; simp [dist_zero_right]
   rw [this]
   exact (isCompact_closedBall _ _).measure_lt_top.ne
 
 theorem measurableSet_ball (R : ℝ) : MeasurableSet {u : v.adicCompletion K | ‖u‖ ≤ R} := by
   have : {u : v.adicCompletion K | ‖u‖ ≤ R} = Metric.closedBall 0 R := by
-    ext u; simp [Metric.mem_closedBall, dist_zero_right]
+    ext u; simp [dist_zero_right]
   rw [this]; exact Metric.isClosed_closedBall.measurableSet
 
 theorem measurableSet_sphere (R : ℝ) : MeasurableSet {u : v.adicCompletion K | ‖u‖ = R} := by
   have : {u : v.adicCompletion K | ‖u‖ = R} = Metric.sphere 0 R := by
-    ext u; simp [Metric.mem_sphere, dist_zero_right]
+    ext u; simp [dist_zero_right]
   rw [this]; exact Metric.isClosed_sphere.measurableSet
 
 end LocalVolumes
@@ -445,7 +449,7 @@ theorem real_bound {ι : Type*} [Fintype ι] (p : ι → ℝ) (hp0 : ∀ i, 0 < 
       rw [le_inv_comm₀ (by norm_num) (hp0 i)]; simpa using hp2 i
     have : (m i : ℝ) * Real.log 2 ≤ Real.log M := by
       rw [← Real.log_pow]; exact Real.log_le_log (by positivity) h2m
-    nlinarith
+    linarith
   have hii : ∏ i, ((m i : ℝ) + 1) ≤ (Real.log 2)⁻¹ ^ Fintype.card ι * (1 + Real.log M) ^ Fintype.card ι := by
     rw [← mul_pow, ← Finset.card_univ, ← Finset.prod_const]
     refine Finset.prod_le_prod (fun i _ => by positivity) fun i _ => ?_

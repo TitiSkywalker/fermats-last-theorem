@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_TaylorWiles_Primes
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_exists_ideal_isArithFrobAt_restrictNormalHom_of_isFrobeniusAt
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_TaylorWiles_Primes
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_exists_ideal_isArithFrobAt_restrictNormalHom_of_isFrobeniusAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

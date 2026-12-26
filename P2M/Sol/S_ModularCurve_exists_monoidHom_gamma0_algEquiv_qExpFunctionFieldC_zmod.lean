@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_X0ModL
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_level_pow_smul_slash_of_mem_Gamma0
-import Theorems.Thm_ModularCurve_qExpand_image_intFormRatiosC_subset
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_X0ModL
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_level_pow_smul_slash_of_mem_Gamma0
+public import Theorems.Thm_ModularCurve_qExpand_image_intFormRatiosC_subset
+public import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_monoidHom_gamma0_algEquiv_qExpFunctionFieldC_zmod
 attribute [-instance] CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL CohCarrier.Gen.dia.sizeOf_spec CohCarrier.Gen.U.injEq CohCarrier.Gen.T.sizeOf_spec CohCarrier.Gen.U.sizeOf_spec CohCarrier.Gen.T.injEq CohCarrier.Gen.dia.injEq CohCarrier.HeckeData.mk.sizeOf_spec CohCarrier.HeckeData.opAlgHom_X CohCarrier.HeckeData.toMLₒ_apply CohCarrier.HeckeData.mk.injEq CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
@@ -391,13 +396,13 @@ theorem nred_eq_zero_iff (hℓM : ¬ ℓ ∣ M) (n : ℕ) (p : PowerSeries ℤ) 
 
 theorem nred_mul (a a' : ℕ) (q q' : PowerSeries ℤ) :
     nred (ℓ := ℓ) (M := M) (a + a') (q * q') = nred (ℓ := ℓ) (M := M) a q * nred (ℓ := ℓ) (M := M) a' q' := by
-  simp only [nred, map_mul, _root_.pow_add, mul_inv, map_inv₀]
+  simp only [nred, map_mul, _root_.pow_add, mul_inv]
   ring
 
 theorem nred_pow_mul (hℓM : ¬ ℓ ∣ M) (a m : ℕ) (q : PowerSeries ℤ) :
     nred (ℓ := ℓ) (M := M) (m + a) (PowerSeries.C ((M : ℤ) ^ m) * q) = nred (ℓ := ℓ) (M := M) a q := by
   have hM : Mb (ℓ := ℓ) M ≠ 0 := Mb_ne_zero hℓM
-  simp only [nred, map_mul, red_C_pow, _root_.pow_add, mul_inv, map_inv₀]
+  simp only [nred, map_mul, red_C_pow, _root_.pow_add, map_inv₀]
   field_simp
 
 theorem nred_add (a : ℕ) (q q' : PowerSeries ℤ) :
@@ -488,7 +493,7 @@ theorem cross (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) {k k' : ℤ}
         ← sub_eq_add_neg, ModularForm.coe_mul, ModularForm.mul_slash_SL2, em, ModularForm.coe_mul,
         ModularForm.coe_mul, coe_dSlashM, coe_dSlashM, coe_dSlashM, coe_dSlashM]
       funext τ
-      simp only [Pi.smul_apply, Pi.sub_apply, Pi.mul_apply, smul_eq_mul]
+      simp only [Pi.smul_apply, Pi.sub_apply, Pi.mul_apply]
       push_cast
       ring
     rw [IsIntegralQExp, efun, map_sub]
@@ -589,7 +594,7 @@ theorem witness_mul (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) {k k' : ℤ} {f : 
     rw [ModularForm.coe_mul, coe_dSlashM, coe_dSlashM, coe_dSlashM, ModularForm.coe_mul,
       ModularForm.mul_slash_SL2]
     funext τ
-    simp only [Pi.mul_apply, Pi.smul_apply, smul_eq_mul, _root_.pow_add]
+    simp only [Pi.mul_apply, Pi.smul_apply, smul_eq_mul]
     ring
   rwa [e] at h
 

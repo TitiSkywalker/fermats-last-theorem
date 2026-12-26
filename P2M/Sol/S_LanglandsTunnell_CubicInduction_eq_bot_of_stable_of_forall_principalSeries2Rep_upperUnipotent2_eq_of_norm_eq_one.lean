@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_eq_bot_of_stable_of_forall_principalSeries2Rep_upperUnipotent2_eq_of_norm_eq_one
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ def lower (y : p.adicCompletion ℚ) : GL (Fin 2) (p.adicCompletion ℚ) := w₀
 theorem w₀_mul_w₀ : w₀ p * w₀ p = 1 := by
   refine Units.ext ?_
   rw [Units.val_mul, w₀_coe, Units.val_one]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem w₀_inv : (w₀ p)⁻¹ = w₀ p :=
   inv_eq_of_mul_eq_one_right (w₀_mul_w₀ p)
@@ -42,13 +47,13 @@ theorem wEl_coe (s : (p.adicCompletion ℚ)ˣ) :
     rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
   simp only [wEl, lower, Units.val_mul, w₀_coe, upperUnipotent2_coe]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> linear_combination (exp := 1) hs
+    simp [Matrix.mul_apply] <;> linear_combination (exp := 1) hs
 
 theorem wEl_mul_wEl_neg_one (s : (p.adicCompletion ℚ)ˣ) :
     wEl p s * wEl p (-1) = diagonal2 p ![s, s⁻¹] := by
   refine Units.ext ?_
   rw [Units.val_mul, wEl_coe, wEl_coe, diagonal2_coe]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem halfModulus2_inv (a : Fin 2 → (p.adicCompletion ℚ)ˣ) : halfModulus2 p a⁻¹ = (halfModulus2 p a)⁻¹ := by
   have h := halfModulus2_mul p a a⁻¹
@@ -57,14 +62,14 @@ theorem halfModulus2_inv (a : Fin 2 → (p.adicCompletion ℚ)ˣ) : halfModulus2
 
 theorem halfModulus2_scalar (z : (p.adicCompletion ℚ)ˣ) : halfModulus2 p ![z, z] = 1 := by
   have hz : ‖(z : p.adicCompletion ℚ)‖ ≠ 0 := norm_ne_zero_iff.2 z.ne_zero
-  simp [halfModulus2, div_self hz]
+  simp [halfModulus2]
 
 theorem halfModulus2_unif :
     halfModulus2 p ![uniformizerUnit ℚ p, (uniformizerUnit ℚ p)⁻¹] =
       ((((Ideal.absNorm p.asIdeal : ℕ) : ℝ)⁻¹ : ℝ) : ℂ) := by
   have hdec : (![uniformizerUnit ℚ p, (uniformizerUnit ℚ p)⁻¹] : Fin 2 → (p.adicCompletion ℚ)ˣ) =
       ![uniformizerUnit ℚ p, 1] * ![uniformizerUnit ℚ p, 1] * (![uniformizerUnit ℚ p, uniformizerUnit ℚ p])⁻¹ := by
-    funext i; fin_cases i <;> simp [mul_inv_cancel_left₀]
+    funext i; fin_cases i <;> simp
   rw [hdec, halfModulus2_mul, halfModulus2_mul, halfModulus2_inv, halfModulus2_scalar, inv_one, mul_one, ← pow_two,
     halfModulus2_sq_uniformizerUnit]
 
@@ -119,7 +124,7 @@ theorem solution
   have hχ : torusChar2 p θ ![uniformizerUnit ℚ p, (uniformizerUnit ℚ p)⁻¹] * halfModulus2 p ![uniformizerUnit ℚ p, (uniformizerUnit ℚ p)⁻¹] ≠ 1 := by
     intro h
     have hn1 : ‖torusChar2 p θ ![uniformizerUnit ℚ p, (uniformizerUnit ℚ p)⁻¹]‖ = 1 := by
-      simp [torusChar2, Fin.prod_univ_two, hθu]
+      simp [torusChar2, hθu]
     have := congrArg (fun z : ℂ => (‖z‖ : ℝ)) h
     have hpos : (0 : ℝ) ≤ ((Ideal.absNorm p.asIdeal : ℕ) : ℝ)⁻¹ := by positivity
     rw [norm_mul, hn1, one_mul, norm_one, WsE.W4.halfModulus2_unif, Complex.norm_real, Real.norm_eq_abs,

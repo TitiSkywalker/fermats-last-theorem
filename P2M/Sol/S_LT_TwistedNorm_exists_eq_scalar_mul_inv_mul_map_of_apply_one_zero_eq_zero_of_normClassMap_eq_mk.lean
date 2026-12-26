@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Theorems.Thm_LT_TwistedNorm_sigmaConjClasses_mk_eq_of_normClassMap_eq_mk_of_mem_centralCell
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Theorems.Thm_LT_TwistedNorm_sigmaConjClasses_mk_eq_of_normClassMap_eq_mk_of_mem_centralCell
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_TwistedNorm_exists_eq_scalar_mul_inv_mul_map_of_apply_one_zero_eq_zero_of_normClassMap_eq_mk
 
 set_option autoImplicit false
@@ -138,7 +143,7 @@ theorem main [Infinite F]
   have hrootL : ((N : Matrix (Fin 2) (Fin 2) L).charpoly).IsRoot A := by
     rw [Matrix.charpoly_fin_two, Matrix.trace_fin_two, Matrix.det_fin_two, hN00, hN11, hN10]
     simp only [Polynomial.IsRoot.def, Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_pow,
-      Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X, mul_zero, sub_zero]
+      Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X, sub_zero]
     ring
   have hroot : ((γ : Matrix (Fin 2) (Fin 2) F).charpoly).IsRoot (Algebra.norm F (a : L)) := by
     rw [← hchar] at hrootL

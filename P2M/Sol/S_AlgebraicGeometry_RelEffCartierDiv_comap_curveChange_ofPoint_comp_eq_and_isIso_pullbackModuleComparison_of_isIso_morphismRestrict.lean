@@ -1,11 +1,16 @@
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_IdealSheafModuleMaps
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isIso_pullbackModuleComparison
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I_of_supportedIn
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModuleMaps
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isIso_pullbackModuleComparison
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I_of_supportedIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelEffCartierDiv_comap_curveChange_ofPoint_comp_eq_and_isIso_pullbackModuleComparison_of_isIso_morphismRestrict
 attribute [-instance] AlgebraicGeometry.RelEffCartierDiv.isClosedImmersion_subschemeι_resProdMap AlgebraicGeometry.RelEffCartierDiv.isOpenImmersion_resProdMap
 attribute [-simp] AlgebraicGeometry.RelEffCartierDiv.restrictAlong_extendAlong AlgebraicGeometry.RelEffCartierDiv.extendAlong_I AlgebraicGeometry.RelEffCartierDiv.resProdMap_snd AlgebraicGeometry.RelEffCartierDiv.restrictAlong_I AlgebraicGeometry.RelEffCartierDiv.extendAlong_restrictAlong AlgebraicGeometry.RelEffCartierDiv.resProdMap_fst_assoc AlgebraicGeometry.RelEffCartierDiv.resProdMap_snd_assoc AlgebraicGeometry.RelEffCartierDiv.resProdMap_fst
@@ -62,7 +67,7 @@ theorem solution
       · simp only [graphOver_eq_lift, RelPicard.curveChange, hf', pullback.map, Category.assoc, pullback.lift_fst,
           pullback.lift_fst_assoc]
       · simp only [graphOver_eq_lift, RelPicard.curveChange, hf', pullback.map, Category.assoc, pullback.lift_snd,
-          pullback.lift_snd_assoc, Category.comp_id]
+          Category.comp_id]
     haveI : Mono f' := ⟨fun a b h => by
       apply pullback.hom_ext
       · have h1 := congrArg (· ≫ pullback.fst c t) h
@@ -96,7 +101,7 @@ theorem solution
   have hPU' : Set.range P.base ⊆ ((i ⁻¹ᵁ U : C'.Opens) : Set C') := by
     rintro _ ⟨y, rfl⟩
     change i.base (P.base y) ∈ U
-    exact hPU ⟨y, by simp [Scheme.Hom.comp_base]⟩
+    exact hPU ⟨y, by simp⟩
   have hI' : ((RelEffCartierDiv.ofPoint c (P ≫ i) hPi).I.comap f').IsInvertible := by
     rw [hA]
     exact RelEffCartierDiv.isInvertible_I_of_supportedIn (i ⁻¹ᵁ U) _

@@ -1,18 +1,15 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Data.Nat.Choose.Sum
-import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_doubleSlotCoeff_upperTriangular_equivariant_of_joint_expansion_top
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -109,7 +106,7 @@ def kap (i j : Fin 3) (s : ℝ) : ℝ := 1 + if i = j then s else 0
 
 theorem of_cfun (i j : Fin 3) (s : ℝ) : Matrix.of (cfun i j s) = 1 + s • Matrix.single i j (1 : ℝ) := by
   ext a b
-  simp only [cfun, Matrix.of_apply, Matrix.add_apply, Matrix.one_apply, Matrix.smul_apply, Matrix.single_apply,
+  simp only [cfun, Matrix.of_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.single_apply,
     smul_eq_mul, mul_ite, mul_one, mul_zero]
   congr 1
   by_cases h : a = i ∧ b = j
@@ -180,8 +177,8 @@ theorem archDeriv_slice_eq (hΦ : WhittakerBlock.IsArchSmooth3 Φ) (g : AdelicGL
       (fun e' : Fin 3 → Fin 3 → ℝ => Φ (g * WhittakerBlock.archRealLift3 e')) ∘ fun τ => e + τ • mulE i j e := by
     have hnb : ball (0 : ℝ) 1 ∈ 𝓝 (0 : ℝ) := isOpen_ball.mem_nhds (by simp)
     filter_upwards [hnb] with τ hτ
-    have hτ' : |τ| < 1 := by simpa [Real.dist_eq] using hτ
-    simp only [Function.comp_apply, L]
+    have hτ' : |τ| < 1 := by simpa using hτ
+    simp only [L]
     rw [mul_assoc, ← archRealLift3_mul e (cfun i j τ) he (det_cfun_ne i j hτ'), of_mul_of_cfun]
     rfl
   rw [hev.deriv_eq]
@@ -256,7 +253,7 @@ theorem DS.scal_mul {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) : DS.scal a * DS.s
 
 theorem DS.sum_mulE_idArr : ∑ i : Fin 3, mulE i i DS.idArr = DS.idArr := by
   funext a b
-  simp only [Finset.sum_apply, mulE_eq, DS.idArr, Fin.sum_univ_three]
+  simp only [Finset.sum_apply, mulE_eq, Fin.sum_univ_three]
   fin_cases a <;> fin_cases b <;> simp
 
 theorem DS.casimir1_eq_fderiv {u : GA → ℂ} (hsa : WhittakerBlock.IsArchSmooth3 u) (g : GA) :
@@ -319,7 +316,7 @@ theorem DS.apply_mul_scal {u : GA → ℂ} (hsa : WhittakerBlock.IsArchSmooth3 u
     intro x
     have h1 : HasDerivAt (fun x : ℝ => Complex.exp (-(c₁ * x))) (Complex.exp (-(c₁ * x)) * (-c₁)) x := by
       have := ((Complex.ofRealCLM.hasDerivAt (x := x)).const_mul c₁).neg.cexp
-      simpa [mul_comm] using this
+      simpa using this
     have h2 : HasDerivAt (fun x : ℝ => F (Real.exp x))
         (Real.exp x • (((Real.exp x : ℝ) : ℂ)⁻¹ * (c₁ * F (Real.exp x)))) x :=
       (hODE (Real.exp_pos x)).scomp x (Real.hasDerivAt_exp x)
@@ -388,10 +385,10 @@ theorem DS.mul_scal_comm {lam : ℝ} (hlam : lam ≠ 0) (x : GA) : x * DS.scal l
     rw [coe_archRealLift3 _ (DS.det_smul_idArr hlam)]
     ext i j
     rw [DS.archRealMat3_apply, Matrix.smul_apply, Matrix.one_apply]
-    simp only [Matrix.of_apply, Pi.smul_apply, DS.idArr, smul_eq_mul]
+    simp only [Matrix.of_apply, Pi.smul_apply, DS.idArr]
     by_cases hij : i = j
-    · subst hij; simp [Matrix.one_apply_eq, DS.cA]
-    · simp [Matrix.one_apply_ne hij, hij, DS.cA]; rfl
+    · subst hij; simp [DS.cA]
+    · simp [hij, DS.cA]; rfl
   rw [hc, Matrix.mul_smul, Matrix.smul_mul, mul_one, one_mul]
 
 theorem DS.whittaker3_mul_scal {u : GA → ℂ} (hsa : WhittakerBlock.IsArchSmooth3 u) {c₁ : ℂ}
@@ -427,7 +424,7 @@ theorem DS.archRealLift3_nArr (t : Fin 3 → Fin 3 → ℝ) (y₁ y₂ : ℝ) :
   ext i j
   rw [DS.archRealMat3_apply]
   fin_cases i <;> fin_cases j <;>
-    simp [DS.nArr, DS.ofR, upperUnipotent3] <;> rfl
+    simp [DS.nArr, upperUnipotent3] <;> rfl
 
 theorem DS.of_dArr_mul_of (t : Fin 3 → Fin 3 → ℝ) (ht : ∀ i j : Fin 3, j < i → t i j = 0)
     (hpos : ∀ i : Fin 3, 0 < t i i) {y₁ y₂ : ℝ} :
@@ -548,7 +545,7 @@ theorem DS.abs_log_pow_mul_rpow_half_le (j : ℕ) {w : ℝ} (hw : 0 < w) (hw1 : 
   have h2 : w ^ (1 / 2 : ℝ) ≤ w ^ ((j : ℝ) * (1 / (2 * ((j : ℝ) + 1)))) := by
     apply Real.rpow_le_rpow_of_exponent_ge hw hw1
     rw [mul_one_div, div_le_iff₀ (by positivity)]
-    nlinarith
+    linarith
   calc |Real.log w| ^ j * w ^ (1 / 2 : ℝ)
       ≤ |Real.log w| ^ j * w ^ ((j : ℝ) * (1 / (2 * ((j : ℝ) + 1)))) :=
         mul_le_mul_of_nonneg_left h2 (pow_nonneg (abs_nonneg _) _)
@@ -849,7 +846,7 @@ theorem DS.main
     exact h
 
   rw [hd, hΛ₀, Fin.prod_univ_three]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
+  simp only [Matrix.cons_val_zero, Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
   rw [DS.ofReal_cpow_eq_exp h2, DS.ofReal_cpow_eq_exp hr₁, DS.ofReal_cpow_eq_exp hr₂, DS.ofReal_cpow_eq_exp h0,
     DS.ofReal_cpow_eq_exp h1, DS.ofReal_cpow_eq_exp h2, Real.log_div h0.ne' h1.ne', Real.log_div h1.ne' h2.ne',
     ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add]

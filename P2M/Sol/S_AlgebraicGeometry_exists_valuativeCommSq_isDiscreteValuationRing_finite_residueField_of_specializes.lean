@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates_finite_residueField
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates_finite_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_valuativeCommSq_isDiscreteValuationRing_finite_residueField_of_specializes
 
 set_option autoImplicit false
@@ -154,7 +159,7 @@ theorem solution
     rw [Category.assoc, pullback.condition, ← Category.assoc, ← hψ, ← Spec.map_comp, ← Spec.map_comp]
     congr 1
     ext1
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom]
+    simp only [CommRingCat.hom_comp]
     exact hcomm
   let Sq : ValuativeCommSq g :=
     ValuativeCommSq.mk (R := ↥V) (K := L) (XK.fromSpecResidueField z' ≫ pullback.fst g (Spec.map (CommRingCat.ofHom iK)))

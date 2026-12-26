@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_exists_sub_C_eq_mk_of_sub_eq_pow_mul
 
 set_option autoImplicit false
@@ -47,7 +53,7 @@ theorem span_X_le_lowVanish (W : Type*) [CommRing W] :
   · intro n hn
     have hn0 : n = 0 := (Finsupp.degree_eq_zero_iff n).mp (by omega)
     subst hn0
-    rw [coeff_X]; simp [eq_comm, Finsupp.single_eq_zero]
+    rw [coeff_X]; simp [eq_comm]
 
 theorem span_X_pow_le_lowVanish (W : Type*) [CommRing W] (k : ℕ) :
     (Ideal.span {(X 0 : MvPowerSeries (Fin 2) W), X 1}) ^ k ≤ lowVanish W k := by

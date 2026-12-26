@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_ConstantReduction_exists_transcendental_residue
 
 p2m_open "AlgebraicCurve P2MW.S_AlgebraicCurve_ConstantReduction_exists_transcendental_residue.AlgebraicCurve IsLocalRing"
@@ -125,7 +131,7 @@ theorem exists_transcendental_residue' (R : ConstantReduction A F Fbar) [Nonempt
   have h1 : LinearIndependent (ResidueField A) (fun j : ℕ => R.residue (g ^ j)) := by
     simpa only [map_pow] using (linearIndependent_pow_iff_transcendental _).mpr htr
   have h2 := linearIndependent_of_linearIndependent_residue' R (fun j : ℕ => g ^ j) h1
-  exact (linearIndependent_pow_iff_transcendental _).mp (by simpa using h2)
+  exact (linearIndependent_pow_iff_transcendental _).mp (h2)
 
 end AlgebraicCurve.ConstantReduction.W7B2D
 p2m_reactivate "P2MW.S_AlgebraicCurve_ConstantReduction_exists_transcendental_residue.AlgebraicCurve P2MW.S_AlgebraicCurve_ConstantReduction_exists_transcendental_residue.AlgebraicCurve.ConstantReduction P2MW.S_AlgebraicCurve_ConstantReduction_exists_transcendental_residue.AlgebraicCurve.ConstantReduction.W7B2D"

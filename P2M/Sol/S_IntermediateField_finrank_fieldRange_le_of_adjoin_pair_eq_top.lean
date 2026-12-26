@@ -1,7 +1,11 @@
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.IntermediateField.Algebraic
-import P2M.Util
+module
+public import Mathlib.FieldTheory.Galois.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_finrank_fieldRange_le_of_adjoin_pair_eq_top
 
 open Polynomial IntermediateField

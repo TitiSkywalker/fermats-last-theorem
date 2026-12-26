@@ -1,6 +1,11 @@
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_CohCarrier_coresAdd_comp_subtype
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_CohCarrier_coresAdd_comp_subtype
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_jDeg_comp_iDegP_self
 
 set_option autoImplicit false

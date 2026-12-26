@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Theorems.Thm_IsRegularLocalRing_isPrincipal_of_isPrime_of_height_eq_one_of_ringKrullDim_le_two
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Theorems.Thm_IsRegularLocalRing_isPrincipal_of_isPrime_of_height_eq_one_of_ringKrullDim_le_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_vanishingIdeal_closure_of_isRegularLocalRing
 
 set_option autoImplicit false
@@ -152,7 +156,7 @@ theorem solution
     have hinj : Function.Injective hU.fromSpec := hU.fromSpec.isOpenEmbedding.injective
     have hpre : (hU.fromSpec : _ → Y) ⁻¹' ({η} : Set Y) = {hU.primeIdealOf ⟨η, hηU⟩} := by
       ext z
-      simp only [Set.mem_preimage, Set.mem_singleton_iff]
+      simp only [Set.mem_singleton_iff]
       constructor
       · intro hz
         apply hinj

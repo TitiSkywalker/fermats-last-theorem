@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_maximalIdeal_stalk_pullback_eq_map_stalkMap_fst_sup_map_stalkMap_snd_of_section
 
 set_option autoImplicit false
@@ -61,8 +67,8 @@ theorem ker_ε :
       intro w
       induction w using TensorProduct.induction_on with
       | zero => simp
-      | tmul a b => simp [Algebra.TensorProduct.lmul'_apply_tmul, Algebra.TensorProduct.lid_tmul]
-      | add u v hu hv => simp [map_add, hu, hv]
+      | tmul a b => simp [Algebra.TensorProduct.lmul'_apply_tmul]
+      | add u v hu hv => simp [hu, hv]
     have hinj : Function.Injective (Algebra.TensorProduct.lmul' k (S := k) : k ⊗[k] k → k) := by
       intro u v huv
       rw [key, key] at huv
@@ -82,13 +88,13 @@ lemma comap_includeLeft_ker :
     (RingHom.ker (ε εA εB : A ⊗[k] B →ₐ[k] k)).comap
       (Algebra.TensorProduct.includeLeftRingHom : A →+* A ⊗[k] B) = RingHom.ker εA := by
   ext a
-  simp [RingHom.mem_ker, ε, Algebra.TensorProduct.includeLeftRingHom_apply]
+  simp [RingHom.mem_ker, ε]
 
 lemma comap_includeRight_ker :
     (RingHom.ker (ε εA εB : A ⊗[k] B →ₐ[k] k)).comap
       ((Algebra.TensorProduct.includeRight : B →ₐ[k] A ⊗[k] B).toRingHom) = RingHom.ker εB := by
   ext b
-  simp [RingHom.mem_ker, ε]
+  simp [ε]
 
 noncomputable abbrev p₁ : Spec (CommRingCat.of (A ⊗[k] B)) ⟶ Spec (CommRingCat.of A) :=
   Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom : A →+* A ⊗[k] B))
@@ -314,7 +320,7 @@ theorem main {k : Type u} [Field k] {X Y : Scheme.{u}}
     have : Set.range iV = (V : Set Y) := by
       change Set.range (hV.isoSpec.inv ≫ V.ι) = _
       rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
-        Set.range_eq_univ.mpr (by exact (hV.isoSpec.inv).surjective), Set.image_univ, Scheme.Opens.range_ι]
+        Set.range_eq_univ.mpr ((hV.isoSpec.inv).surjective), Set.image_univ, Scheme.Opens.range_ι]
     rw [this]; exact hyV
   let x' : Spec (CommRingCat.of k) ⟶ Spec Γ(X, U) := IsOpenImmersion.lift iU x hxr
   let y' : Spec (CommRingCat.of k) ⟶ Spec Γ(Y, V) := IsOpenImmersion.lift iV y hyr

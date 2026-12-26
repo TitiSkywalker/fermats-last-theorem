@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawProd
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isProper_isIntegral_forall_schemeHomOverComp_eq_foldr_of_isAlgClosed
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_comp_eq_mul_of_isReduced_of_isClosedImmersion_of_isAlgClosed
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isIso_of_isProper_of_bijective_schemeHomOverComp_of_charZero
-import Theorems.Thm_GoodReductionJacobian_abelianSchemePropertyBundle_prodStr
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isCommutative_of_isProper_of_geometricallyIntegral
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_isIntegral_of_field
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawProd
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isProper_isIntegral_forall_schemeHomOverComp_eq_foldr_of_isAlgClosed
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_comp_eq_mul_of_isReduced_of_isClosedImmersion_of_isAlgClosed
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isIso_of_isProper_of_bijective_schemeHomOverComp_of_charZero
+public import Theorems.Thm_GoodReductionJacobian_abelianSchemePropertyBundle_prodStr
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isCommutative_of_isProper_of_geometricallyIntegral
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_isIntegral_of_field
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_hom_mapPt_eq_of_forall_curve_eq_mapPt_of_isAlgClosed
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -26,7 +30,7 @@ theorem map_foldr_eq_foldr_map {α β : Type*} (mA : α → α → α) (eA : α)
     (φ : α → β) (hmul : ∀ a b, φ (mA a b) = mB (φ a) (φ b)) (hone : φ eA = eB) (l : List α) :
     φ (l.foldr mA eA) = (l.map φ).foldr mB eB := by
   induction l with
-  | nil => simpa using hone
+  | nil => exact hone
   | cons a l ih => simp only [List.foldr_cons, List.map_cons, hmul, ih]
 
 section Points
@@ -179,7 +183,7 @@ theorem main :
       (fun Q R => (L.prod L').mul (𝟙 S) Q R) ((L.prod L').one (𝟙 S))
   have foldB_fst : ∀ y, prodFstPt (foldB y) = foldA y := by
     intro y
-    simp only [foldB, foldA, prodFstPt_foldr, List.map_ofFn]
+    simp only [foldB, prodFstPt_foldr, List.map_ofFn]
     congr 1
     refine congrArg List.ofFn (funext fun i => ?_)
     show prodFstPt (NeronModelInfra.schemeHomOverComp (y i) (prodPairPt ⟨ν i, hν i⟩ ⟨w i, hw i⟩)) = _
@@ -187,7 +191,7 @@ theorem main :
     rfl
   have foldB_snd : ∀ y, prodSndPt (foldB y) = foldA' y := by
     intro y
-    simp only [foldB, foldA', prodSndPt_foldr, List.map_ofFn]
+    simp only [foldB, prodSndPt_foldr, List.map_ofFn]
     congr 1
     refine congrArg List.ofFn (funext fun i => ?_)
     show prodSndPt (NeronModelInfra.schemeHomOverComp (y i) (prodPairPt ⟨ν i, hν i⟩ ⟨w i, hw i⟩)) = _
@@ -196,7 +200,7 @@ theorem main :
 
   have h_foldA : ∀ y, h (foldA y) = foldA' y := by
     intro y
-    simp only [foldA, foldA']
+    simp only [foldA]
     rw [map_foldr_eq_foldr_map _ _ (fun Q R => L'.mul (𝟙 S) Q R) (L'.one (𝟙 S)) h hh hh1, List.map_ofFn]
     congr 2
     funext i

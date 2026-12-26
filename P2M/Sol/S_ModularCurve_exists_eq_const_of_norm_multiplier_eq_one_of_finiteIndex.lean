@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_eq_const_of_norm_multiplier_eq_one_of_finiteIndex
 
 open scoped MatrixGroups Real Manifold ModularForm
@@ -111,7 +117,7 @@ theorem K_periodic (h : Hyp F χ) (ρ : SL(2, ℤ)) :
     have hT : (⟨z + (wd Γ : ℝ), hz'⟩ : ℍ) = ModularGroup.T ^ (wd Γ : ℤ) • (⟨z, hz⟩ : ℍ) := by
       rw [UpperHalfPlane.modular_T_zpow_smul]
       ext1
-      simp [UpperHalfPlane.coe_vadd, add_comm]
+      simp [add_comm]
     rw [hT, apply_smul_T_zpow_smul h ρ⁻¹]
   · have hz : z.im ≤ 0 := not_lt.mp hz
     have hz' : (z + (wd Γ : ℝ)).im ≤ 0 := by simpa using hz

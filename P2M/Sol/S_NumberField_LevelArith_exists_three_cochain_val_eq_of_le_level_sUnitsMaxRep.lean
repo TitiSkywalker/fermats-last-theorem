@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_NumberField_SUnitsMax
-import Definitions.Def_NumberField_LevelArithmeticModP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_NumberField_SUnitsMax
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_exists_three_cochain_val_eq_of_le_level_sUnitsMaxRep
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ theorem solution
     groupCohomology.comap_fixingSubgroup_antitone L.fixingSubgroup.subtype hFF₁
   let π : (↥L.fixingSubgroup ⧸ F₁.fixingSubgroup.comap L.fixingSubgroup.subtype) →*
       (↥L.fixingSubgroup ⧸ F.fixingSubgroup.comap L.fixingSubgroup.subtype) :=
-    QuotientGroup.map _ _ (MonoidHom.id _) (by simpa using hU)
+    QuotientGroup.map _ _ (MonoidHom.id _) (hU)
   let jlin : ((sUnitsMaxRep S L).quotientToInvariants (F.fixingSubgroup.comap L.fixingSubgroup.subtype)) →ₗ[ℤ]
       ((sUnitsMaxRep S L).quotientToInvariants (F₁.fixingSubgroup.comap L.fixingSubgroup.subtype)) :=
     { toFun := fun v => ⟨v.1, fun γ => v.2 ⟨γ.1, hU γ.2⟩⟩

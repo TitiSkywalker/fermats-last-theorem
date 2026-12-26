@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_Representation_AbsolutelyIrreducible
-import Definitions.Def_Deformations_MatrixRepresentation
-import P2M.Util
-import P2M.Sol.S_Deformation_exists_residuallyTrivial_conj_of_conj
+module
+public import Mathlib
+public import Definitions.Def_Representation_AbsolutelyIrreducible
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import P2M.Util
+public import P2M.Sol.S_Deformation_exists_residuallyTrivial_conj_of_conj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

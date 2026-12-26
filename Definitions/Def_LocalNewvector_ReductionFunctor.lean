@@ -1,4 +1,10 @@
-import Definitions.Def_LocalNewvector_ConductorDatum
+module
+public import Definitions.Def_LocalNewvector_ConductorDatum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -66,7 +72,7 @@ theorem gl2IntegralLift_surjective : Function.Surjective (gl2IntegralLift q) := 
   intro i j
   apply PadicInt.ext
   rw [coe_gl2IntegralLift_apply]
-  simp [Matrix.GeneralLinearGroup.map_apply]
+  simp
 
 def gl2ReductionHom : ↥(FLT.SmoothVectors.gl2CongruenceSubgroup q 0) →* GL (Fin 2) (ZMod q) :=
   (Matrix.GeneralLinearGroup.map (n := Fin 2) (PadicInt.toZMod (p := q))).comp (gl2IntegralLift q)
@@ -118,12 +124,12 @@ theorem gl2ReductionHom_surjective : Function.Surjective (gl2ReductionHom q) := 
 
 private theorem toZMod_one_apply (i j : Fin 2) :
     (1 : Matrix (Fin 2) (Fin 2) (ZMod q)) i j = PadicInt.toZMod ((1 : Matrix (Fin 2) (Fin 2) ℤ_[q]) i j) := by
-  by_cases h : i = j <;> simp [Matrix.one_apply, h]
+  by_cases h : i = j <;> simp [Matrix.one_apply]
 
 private theorem coe_gl2IntegralLift_sub_one_apply (k : ↥(FLT.SmoothVectors.gl2CongruenceSubgroup q 0)) (i j : Fin 2) :
     (((((gl2IntegralLift q k : GL (Fin 2) ℤ_[q]) : Matrix (Fin 2) (Fin 2) ℤ_[q]) - 1) i j : ℤ_[q]) : ℚ_[q])
       = (((k : GL (Fin 2) ℚ_[q]) : Matrix (Fin 2) (Fin 2) ℚ_[q]) - 1) i j := by
-  by_cases h : i = j <;> simp [Matrix.sub_apply, h, PadicInt.coe_sub, coe_gl2IntegralLift_apply]
+  by_cases h : i = j <;> simp [h, PadicInt.coe_sub, coe_gl2IntegralLift_apply]
 
 theorem mem_ker_gl2ReductionHom_iff (k : ↥(FLT.SmoothVectors.gl2CongruenceSubgroup q 0)) :
     k ∈ (gl2ReductionHom q).ker ↔ (k : GL (Fin 2) ℚ_[q]) ∈ FLT.SmoothVectors.gl2CongruenceSubgroup q 1 := by

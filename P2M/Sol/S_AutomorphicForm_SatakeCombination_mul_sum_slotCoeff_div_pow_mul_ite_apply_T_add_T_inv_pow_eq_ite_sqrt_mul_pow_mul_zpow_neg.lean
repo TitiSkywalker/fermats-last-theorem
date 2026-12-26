@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_SatakeCombination_mul_sum_slotCoeff_div_pow_mul_ite_apply_T_add_T_inv_pow_eq_ite_sqrt_mul_pow_mul_zpow_neg
 
 set_option autoImplicit false
@@ -50,7 +56,7 @@ theorem wt_one : wt 1 = 2 := by simp [wt]
 
 theorem weight_wt (r : Fin 2 →₀ ℕ) : Finsupp.weight wt r = r 0 + 2 * r 1 := by
   rw [Finsupp.weight_apply, Finsupp.sum_fintype _ _ (fun i => by simp)]
-  simp only [Fin.sum_univ_two, smul_eq_mul, wt_zero, wt_one]
+  simp only [Fin.sum_univ_two, wt_zero, wt_one]
   ring
 
 theorem isWeightedHomogeneous_of_eq {φ : MvPolynomial (Fin 2) ℂ} {m m' : ℕ}
@@ -95,7 +101,7 @@ theorem isWeightedHomogeneous_univ (f k j : ℕ) :
   refine isWeightedHomogeneous_of_eq
     (((isWeightedHomogeneous_satakePow f).pow k).mul
       (((MvPolynomial.isWeightedHomogeneous_X (R := ℂ) wt 1).pow f).pow j)) ?_
-  simp only [smul_eq_mul, wt_one]
+  simp only [wt_one]
   ring
 
 theorem mul_T_apply (Q : ℂ[T;T⁻¹]) (a m : ℤ) : (Q * T a : ℂ[T;T⁻¹]) m = Q (m - a) := by

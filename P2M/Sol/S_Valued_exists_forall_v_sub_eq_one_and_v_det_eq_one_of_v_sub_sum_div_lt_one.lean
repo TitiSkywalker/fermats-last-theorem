@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Valued_exists_forall_v_sub_eq_one_and_v_det_eq_one_of_v_sub_sum_div_lt_one
 
 set_option autoImplicit false
@@ -379,5 +385,5 @@ theorem solution
     exact v_intCast_le_one _
   have hDdet : Valued.v (Matrix.of (fun i j : Fin r => ∑ a, (m i j a : K) / (b i - t a))).det = 1 := by
     rw [v_det_partialFraction t m hbt]; exact hbdet
-  exact v_det_eq_one_of_forall_v_sub_lt_one d _ (fun i j => by simpa using hDint i j) hDdet
-    (fun i j => by simpa using hd i j)
+  exact v_det_eq_one_of_forall_v_sub_lt_one d _ (fun i j => hDint i j) hDdet
+    (fun i j => hd i j)

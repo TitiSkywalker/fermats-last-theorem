@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isIso_of_isFinite_of_section_of_forall_isAlgClosed_hom_eq
 
 set_option autoImplicit false
@@ -48,7 +54,7 @@ theorem IsoCrit.bijective_algebraMap_of_finite_of_retraction_of_forall_algHom_eq
         (LinearMap.ker_eq_bot.mpr (algebraMap (R ⧸ 𝔪) kb).injective)
       refine ⟨g, ?_⟩
       have := LinearMap.congr_fun hg 1
-      simpa using this
+      exact this
     have h3 : ∀ q : C ⧸ N, (1 : R ⧸ 𝔪) ⊗ₜ[R] q = 0 := fun q => by
       let F : kb ⊗[R] (C ⧸ N) →ₗ[R] (R ⧸ 𝔪) ⊗[R] (C ⧸ N) :=
         _root_.TensorProduct.map (g.restrictScalars R) LinearMap.id
@@ -124,7 +130,7 @@ theorem solution
       Spec.map (CommRingCat.ofHom g.toRingHom) ≫ K.isoSpec.inv
     have hpt : ∀ g : C →ₐ[R₀] T, pt g ≫ p = t' ≫ φ := by
       intro g
-      simp only [pt, t', φ, Category.assoc]
+      simp only [pt, t', Category.assoc]
       rw [← Scheme.isoSpec_inv_naturality p, ← Spec.map_comp_assoc, ← Spec.map_comp_assoc]
       congr 2
       apply CommRingCat.hom_ext

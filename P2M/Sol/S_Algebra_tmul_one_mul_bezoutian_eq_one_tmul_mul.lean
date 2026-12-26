@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_tmul_one_mul_bezoutian_eq_one_tmul_mul
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem map_det_mul_map_eq_zero {R P B : Type*} [CommRing R] [CommRing P] [Algeb
   classical
   have hmat : (Matrix.of a).mulVec (fun j => x j ⊗ₜ[R] (1 : P) - 1 ⊗ₜ[R] x j) = fun i => f i ⊗ₜ[R] 1 - 1 ⊗ₜ[R] f i := by
     funext i
-    simp only [Matrix.mulVec, dotProduct, Matrix.of_apply]
+    simp only [Matrix.mulVec, Matrix.of_apply]
     exact (ha i).symm
   have hcramer : Matrix.det (Matrix.of a) * (x j ⊗ₜ[R] (1 : P) - 1 ⊗ₜ[R] x j) =
       ∑ i, (Matrix.of a).adjugate j i * (f i ⊗ₜ[R] 1 - 1 ⊗ₜ[R] f i) := by
@@ -80,7 +86,7 @@ theorem solution
       rw [MvPolynomial.adjoin_range_X]; exact Algebra.mem_top
     have hrange : (Set.range fun j : Fin m => (Ideal.Quotient.mk (Ideal.span (Set.range f)) (MvPolynomial.X j))) =
         (Ideal.Quotient.mkₐ R (Ideal.span (Set.range f))) '' Set.range (MvPolynomial.X : Fin m → MvPolynomial (Fin m) R) := by
-      ext y; simp [Ideal.Quotient.mkₐ_eq_mk]
+      ext y; simp
     rw [hrange, ← AlgHom.map_adjoin]
     exact ⟨p, hp, rfl⟩
   · rintro _ ⟨j, rfl⟩
@@ -91,7 +97,7 @@ theorem solution
       simp only [map_one, Ideal.Quotient.mkₐ_eq_mk] at h ⊢
       linear_combination h
     · rw [map_sub, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul]
-      simp only [map_one, Ideal.Quotient.mkₐ_eq_mk]
+      simp only [Ideal.Quotient.mkₐ_eq_mk]
       have hfi : Ideal.Quotient.mk (Ideal.span (Set.range f)) (f i) = 0 :=
         Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span ⟨i, rfl⟩)
       rw [hfi, TensorProduct.zero_tmul, TensorProduct.tmul_zero, sub_self]

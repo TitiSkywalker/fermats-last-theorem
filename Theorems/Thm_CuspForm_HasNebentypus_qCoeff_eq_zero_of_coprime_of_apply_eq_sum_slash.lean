@@ -1,6 +1,12 @@
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import P2M.Util
-import P2M.Sol.S_CuspForm_HasNebentypus_qCoeff_eq_zero_of_coprime_of_apply_eq_sum_slash
+module
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_HasNebentypus_qCoeff_eq_zero_of_coprime_of_apply_eq_sum_slash
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

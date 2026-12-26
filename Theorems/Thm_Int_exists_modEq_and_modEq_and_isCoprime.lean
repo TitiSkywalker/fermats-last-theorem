@@ -1,8 +1,14 @@
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Int.ModEq
-import Mathlib.RingTheory.Coprime.Lemmas
-import P2M.Util
-import P2M.Sol.S_Int_exists_modEq_and_modEq_and_isCoprime
+module
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Data.Int.ModEq
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import P2M.Util
+public import P2M.Sol.S_Int_exists_modEq_and_modEq_and_isCoprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Int.exists_modEq_and_modEq_and_isCoprime {n c d : ℤ}
     (h : ∃ x y z : ℤ, x * c + y * d + z * n = 1) :

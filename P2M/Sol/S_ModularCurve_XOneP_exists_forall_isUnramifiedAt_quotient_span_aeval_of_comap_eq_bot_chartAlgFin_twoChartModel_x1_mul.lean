@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
-import Theorems.Thm_IntermediateField_exists_algEquiv_adjoin_simple_ratFunc_of_transcendental
-import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
+public import Theorems.Thm_IntermediateField_exists_algEquiv_adjoin_simple_ratFunc_of_transcendental
+public import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_exists_forall_isUnramifiedAt_quotient_span_aeval_of_comap_eq_bot_chartAlgFin_twoChartModel_x1_mul
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.jqNModC_one
 
@@ -531,7 +536,7 @@ theorem solution
   have htj : Transcendental A j := ModularCurve.transcendental_of_coe_eq_coeffEmb_jq L K A j hj
   haveI : NeZero (M * p) := ⟨Nat.mul_ne_zero (NeZero.ne M) hp.ne_zero⟩
   have hT : ModularGroup.T ∈ CongruenceSubgroup.Gamma1 (M * p) := by
-    rw [CongruenceSubgroup.Gamma1_mem]; simp [ModularGroup.coe_T]
+    rw [CongruenceSubgroup.Gamma1_mem]; simp
   have hFD : FiniteDimensional ↥(IntermediateField.adjoin L ({j} : Set ↥K)) ↥K := by
     subst hK
     exact ModularCurve.finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange (CongruenceSubgroup.Gamma1 (M * p))
@@ -544,7 +549,7 @@ theorem solution
       rw [ModularCurve.coeffEmb_coeff, ModularCurve.coeff_modularUnitSeries_of_lt p hn, map_zero]
   have hz0 : ModularCurve.coeffEmb L (ModularCurve.modularUnitSeries p) ≠ 0 := by
     intro h; have := congrArg (fun s : LaurentSeries L => s.coeff (1 - (p : ℤ))) h
-    simp only [ModularCurve.coeffEmb_coeff, ModularCurve.coeff_modularUnitSeries_self, map_one, HahnSeries.coeff_zero] at this
+    simp only [ModularCurve.coeffEmb_coeff, ModularCurve.coeff_modularUnitSeries_self, map_one] at this
     exact one_ne_zero this
   have hut : Transcendental L (ModularCurve.coeffEmb L (ModularCurve.modularUnitSeries p)) :=
     transcendental_of_order_neg hz0 (by rw [hz]; have := hp.two_le; omega)

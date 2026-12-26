@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ theorem contDiff_Gc : ContDiff ℝ (⊤ : ℕ∞) Gc := by
 theorem hasDerivAt_Gc (x : ℝ) : HasDerivAt Gc (-(2 * Real.pi * x) * Gc x) x := by
   have h1 : HasDerivAt (fun y : ℝ => -(Real.pi * y ^ 2)) (-(Real.pi * (2 * x))) x := by
     have := ((hasDerivAt_pow 2 x).const_mul Real.pi).neg
-    simp [pow_one] at this
+    simp at this
     exact this
   have h2 := (Real.hasDerivAt_exp _).comp x h1
   have h3 := h2.ofReal_comp
@@ -60,8 +65,7 @@ theorem appell (a : ℂ) (ha : a ^ 2 = -1) (m : ℕ) (x y : ℝ) :
         (∑ i ∈ Finset.range (m + 1), (m.choose i : ℂ) * (a ^ (m - i) * D i x * D (m - i + 1) y)) y := by
       refine HasDerivAt.fun_sum fun i _ => ?_
       exact ((hasDerivAt_D (m - i) y).const_mul (a ^ (m - i) * D i x)).const_mul _
-    have hlin : ∀ z : ℝ, HasDerivAt (fun t : ℝ => (t : ℂ)) 1 z := fun z => by
-      simpa using (hasDerivAt_id z).ofReal_comp
+    have hlin : ∀ z : ℝ, HasDerivAt (fun t : ℝ => (t : ℂ)) 1 z := fun z => (hasDerivAt_id z).ofReal_comp
     have hX' : HasDerivAt (fun x : ℝ => (-(2 * Real.pi) : ℂ) ^ m * ((x : ℂ) + a * (y : ℂ)) ^ m * Gc x * Gc y)
         ((-(2 * Real.pi) : ℂ) ^ m * ((m : ℂ) * ((x : ℂ) + a * (y : ℂ)) ^ (m - 1) * 1) * Gc x * Gc y +
           (-(2 * Real.pi) : ℂ) ^ m * ((x : ℂ) + a * (y : ℂ)) ^ m * (-(2 * Real.pi * x) * Gc x) * Gc y) x := by
@@ -114,7 +118,7 @@ noncomputable def ech (ξ x : ℝ) : ℂ := Complex.exp (-(2 * Real.pi * Complex
 theorem norm_ech (ξ x : ℝ) : ‖ech ξ x‖ = 1 := by
   rw [ech, Complex.norm_exp]
   have : (-(2 * Real.pi * Complex.I * (ξ : ℂ) * (x : ℂ))).re = 0 := by
-    simp [Complex.mul_re, Complex.mul_im]
+    simp [Complex.mul_re]
   rw [this, Real.exp_zero]
 
 theorem continuous_ech (ξ : ℝ) : Continuous (ech ξ) := by
@@ -203,7 +207,7 @@ theorem solution
     rw [show ((u 0 : ℝ) : ℂ) + (ε : ℂ) * Complex.I * ((u 1 : ℝ) : ℂ) = ((u 0 : ℝ) : ℂ) + a * ((u 1 : ℝ) : ℂ) by rw [ha, mul_assoc],
       add_pow, hG, hE, Finset.sum_mul, Finset.sum_mul]
     refine Finset.sum_congr rfl fun k hk => ?_
-    simp only [hF, Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, term, mul_pow]
+    simp only [hF, Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, term]
     ring
   have hint_k : ∀ k, Integrable (fun u : Fin 2 → ℝ => ∏ i : Fin 2, F k i (u i)) := by
     intro k

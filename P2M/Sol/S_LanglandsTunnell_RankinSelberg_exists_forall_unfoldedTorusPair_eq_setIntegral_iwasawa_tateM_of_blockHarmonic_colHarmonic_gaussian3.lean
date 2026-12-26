@@ -1,20 +1,23 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_cpow_mul_godementInner3_mulShift_eq_mul_Gamma_of_blockPoly_mul_colHarmonic_gaussian3
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_matrixTwo_eq_setIntegral_iwasawaInv_unconditional
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_cpow_mul_godementInner3_mulShift_eq_mul_Gamma_of_blockPoly_mul_colHarmonic_gaussian3
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_matrixTwo_eq_setIntegral_iwasawaInv_unconditional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_unfoldedTorusPair_eq_setIntegral_iwasawa_tateM_of_blockHarmonic_colHarmonic_gaussian3
 
 set_option autoImplicit false
@@ -50,11 +53,11 @@ theorem eM_mul_gM (hy₁ : y₁ ≠ 0) (hy₂ : y₂ ≠ 0) : eM x y₁ y₂ θ 
   rw [eM, gM]
   ext i j
   fin_cases i <;> fin_cases j
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
     linear_combination (Real.cos θ ^ 2) * h1 + (Real.sin θ ^ 2) * h2 + h
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
     linear_combination (-(Real.cos θ * Real.sin θ)) * h1 + (Real.cos θ * Real.sin θ) * h2
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
     linear_combination (-(Real.sin θ * Real.cos θ)) * h1 + (Real.cos θ * Real.sin θ) * h2
   · simp [Matrix.mul_apply, Fin.sum_univ_two]
     linear_combination (Real.sin θ ^ 2) * h1 + (Real.cos θ ^ 2) * h2 + h
@@ -65,7 +68,7 @@ theorem inv_eM (hy₁ : y₁ ≠ 0) (hy₂ : y₂ ≠ 0) : (eM x y₁ y₂ θ)�
 theorem sumsq_eM : ∑ i : Fin 2, ∑ j : Fin 2, eM x y₁ y₂ θ i j ^ 2 = (1 + x ^ 2) / y₁ ^ 2 + 1 / y₂ ^ 2 := by
   have h := Real.sin_sq_add_cos_sq θ
   simp only [Fin.sum_univ_two, eM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.cons_val_fin_one]
   linear_combination ((1 + x ^ 2) / y₁ ^ 2 + 1 / y₂ ^ 2) * h
 
 theorem gM_one_zero : gM x y₁ y₂ θ 1 0 = y₂ * Real.sin θ := by simp [gM]
@@ -74,20 +77,20 @@ theorem gM_one_one : gM x y₁ y₂ θ 1 1 = y₂ * Real.cos θ := by simp [gM]
 theorem eval_detPow (δ : ℕ) (f : Fin 2 × Fin 2 → ℂ) :
     MvPolynomial.eval f ((MvPolynomial.X (0, 0) * MvPolynomial.X (1, 1) - MvPolynomial.X (0, 1) * MvPolynomial.X (1, 0)) ^ δ) =
       (f (0, 0) * f (1, 1) - f (0, 1) * f (1, 0)) ^ δ := by
-  simp [map_pow, map_sub, map_mul, MvPolynomial.eval_X]
+  simp [map_pow, map_sub, map_mul]
 
 theorem eval_harmPow (m : ℕ) (f : Fin 2 × Fin 2 → ℂ) :
     MvPolynomial.eval f (((MvPolynomial.X (0, 0) + MvPolynomial.C Complex.I * MvPolynomial.X (1, 0)) -
         MvPolynomial.C Complex.I * (MvPolynomial.X (0, 1) + MvPolynomial.C Complex.I * MvPolynomial.X (1, 1))) ^ m) =
       ((f (0, 0) + Complex.I * f (1, 0)) - Complex.I * (f (0, 1) + Complex.I * f (1, 1))) ^ m := by
-  simp [map_pow, map_sub, map_mul, map_add, MvPolynomial.eval_X, MvPolynomial.eval_C]
+  simp [map_sub, map_mul, map_add, MvPolynomial.eval_X, MvPolynomial.eval_C]
 
 theorem harm_eM :
     ((((eM x y₁ y₂ θ 0 0 : ℝ) : ℂ) + Complex.I * ((eM x y₁ y₂ θ 1 0 : ℝ) : ℂ)) -
         Complex.I * (((eM x y₁ y₂ θ 0 1 : ℝ) : ℂ) + Complex.I * ((eM x y₁ y₂ θ 1 1 : ℝ) : ℂ))) =
       (((Real.cos θ : ℝ) : ℂ) - Complex.I * ((Real.sin θ : ℝ) : ℂ)) *
         ((((1 / y₁ + 1 / y₂ : ℝ) : ℂ)) + Complex.I * (((x / y₁ : ℝ) : ℂ))) := by
-  simp only [eM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+  simp only [eM, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
     Matrix.cons_val_fin_one]
   push_cast
   linear_combination (-(Complex.cos (θ : ℂ) / ((y₂ : ℝ) : ℂ))) * Complex.I_mul_I
@@ -346,7 +349,7 @@ theorem solution
   refine setIntegral_congr_ae hmeas ?_
   filter_upwards [hae] with p hp hpR
   obtain ⟨x, y₁, y₂, θ⟩ := p
-  simp only [Set.mem_prod, Set.mem_univ, Set.mem_Ioi, Set.mem_Ioc, true_and] at hpR
+  simp only [Set.mem_prod, Set.mem_univ, Set.mem_Ioi, true_and] at hpR
   have hy₁ : y₁ ≠ 0 := hp
   have hy₂ : y₂ ≠ 0 := hpR.1.ne'
   exact key x y₁ y₂ θ hy₁ hy₂ _ rfl

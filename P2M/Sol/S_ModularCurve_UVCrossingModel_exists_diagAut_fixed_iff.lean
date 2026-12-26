@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_diagAut_fixed_iff
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem ij_le_ij_iff {a b a' b' : ℕ} : ij a b ≤ ij a' b' ↔ a ≤ a' ∧ b 
   · rintro ⟨ha, hb⟩ i; fin_cases i <;> simpa
 
 theorem ij_sub_ij (a b a' b' : ℕ) : ij a b - ij a' b' = ij (a - a') (b - b') := by
-  ext i; fin_cases i <;> simp [ij]
+  ext i; fin_cases i <;> simp
 
 noncomputable def crossing (c : W) : MvPowerSeries (Fin 2) W := X 0 * X 1 - C c
 

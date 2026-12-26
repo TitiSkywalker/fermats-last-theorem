@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_CartierDual
-import Theorems.Thm_FinFlatHopf_dualPoints_equiv_monoidHom
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import Theorems.Thm_HopfAlgebra_exists_surjective_bialgHom_monoidAlgebra_of_inertiaCyclotomic_submonoid
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Theorems.Thm_FinFlatHopf_dualPoints_equiv_monoidHom
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import Theorems.Thm_HopfAlgebra_exists_surjective_bialgHom_monoidAlgebra_of_inertiaCyclotomic_submonoid
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_eq_one_of_forall_valuation_sub_counit_lt_one_of_inertiaInvariant
 attribute [-instance] GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy WeierstrassCurve.Affine.Point.instFinite CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra
 attribute [-simp] GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply
@@ -305,7 +310,7 @@ theorem mul'_map_coeffAt_comul (α β : Γ) (m : MonoidAlgebra O Γ) :
       LinearMap.mul'_apply]
     change coeffAt α (MonoidAlgebra.single γ (1 : O)) * coeffAt β (MonoidAlgebra.single γ (coeffAt γ m)) = _
     rw [coeffAt_single, coeffAt_single]
-    by_cases h1 : γ = α <;> by_cases h2 : γ = β <;> simp [h1, h2]
+    by_cases h1 : γ = α <;> by_cases h2 : γ = β <;> simp [h2]
   simp_rw [hterm]
   rw [Finset.sum_ite_eq' Finset.univ α, if_pos (Finset.mem_univ α)]
 

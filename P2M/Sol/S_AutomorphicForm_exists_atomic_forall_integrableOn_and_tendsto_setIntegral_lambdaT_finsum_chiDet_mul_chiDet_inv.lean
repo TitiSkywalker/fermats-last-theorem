@@ -1,31 +1,25 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Theorems.Thm_AutomorphicForm_integral_mul_chiDet_eq_prod_pow_mul_pow_mul_integral_mul_chiDet_of_isUnitFactorization
-import Theorems.Thm_AutomorphicForm_finite_setOf_squaresToXi_continuous_apply_det_eq_one_of_mem_principalLevel
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
-import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
-import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Definitions.Def_NumberField_NormPowChar
-import Definitions.Def_NumberField_IdeleBox
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Theorems.Thm_AutomorphicForm_integral_mul_chiDet_eq_prod_pow_mul_pow_mul_integral_mul_chiDet_of_isUnitFactorization
+public import Theorems.Thm_AutomorphicForm_finite_setOf_squaresToXi_continuous_apply_det_eq_one_of_mem_principalLevel
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+public import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
+public import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Definitions.Def_NumberField_NormPowChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_atomic_forall_integrableOn_and_tendsto_setIntegral_lambdaT_finsum_chiDet_mul_chiDet_inv
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed AutomorphicForm.mem_inducedSectionSubmodule_iff AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val
@@ -52,7 +46,7 @@ variable (K : Type) [Field K] [NumberField K]
 theorem det_unipotentGL2 (t : AdeleRing (𝓞 K) K) :
     Matrix.GeneralLinearGroup.det (unipotentGL2 t : AdelicGL2 (𝓞 K) K) = 1 := by
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, unipotentGL2_coe, Matrix.det_fin_two_of]
+  simp [unipotentGL2_coe, Matrix.det_fin_two_of]
 
 theorem chiDet_unipotentGL2_mul (χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (t : AdeleRing (𝓞 K) K)
     (y : AdelicGL2 (𝓞 K) K) :
@@ -121,8 +115,8 @@ theorem adelicGLHaar_canonicalTruncationDomain_ne_zero {α β : ℝ} (hα : 0 < 
         NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Ioo α β} := by
       have hdet : Matrix.GeneralLinearGroup.det (diagOne (s r) : AdelicGL2 (𝓞 K) K) = s r := by
         apply Units.ext
-        simp [diagOne, Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two, Matrix.diagonal]
-      simp only [Set.mem_setOf_eq, hdet, hs r, hrval, Set.mem_Ioo]
+        simp [diagOne, Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two]
+      simp only [Set.mem_setOf_eq, hdet, hs r, hrval]
       constructor <;> linarith
     have h1 : 0 < μ {g : AdelicGL2 (𝓞 K) K |
         NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Ioo α β} :=
@@ -157,7 +151,7 @@ theorem adelicGLHaar_canonicalTruncationDomain_ne_zero {α β : ℝ} (hα : 0 < 
   have hcover := hFD.measure_eq_tsum (Set.univ : Set (AdelicGL2 (𝓞 K) K))
   have huniv : μ.restrict slab Set.univ = 0 := by
     rw [hcover]
-    simp [Set.smul_set_univ, hΦ0']
+    simp [hΦ0']
   rw [Measure.restrict_apply_univ] at huniv
   exact hpos.ne' huniv
 
@@ -225,7 +219,7 @@ theorem integral_mul_chiDet_eq_zero_of_apply_det_ne_one
     simp only [chiDet, map_mul, Units.val_mul, (hbi u hu g).1]
     ring
   have hne : ((χ (Matrix.GeneralLinearGroup.det u) : ℂˣ) : ℂ) ≠ 1 := fun h1 =>
-    hχu (Units.ext (by simpa using h1))
+    hχu (Units.ext (h1))
   have : (1 - ((χ (Matrix.GeneralLinearGroup.det u) : ℂˣ) : ℂ)) * I = 0 := by rw [sub_mul, one_mul, ← h, sub_self]
   rcases mul_eq_zero.mp this with h0 | h0
   · exact absurd (sub_eq_zero.mp h0).symm hne
@@ -273,7 +267,7 @@ theorem isLevelOneMatrix_weyl_conj_heckeGenAt (N : Ideal (𝓞 K)) (hN0 : N ≠ 
     have h2' : ((finIncl (𝓞 K) K) ((localUnit (𝓞 K) K v s : (FiniteAdeleRing (𝓞 K) K)ˣ) : FiniteAdeleRing (𝓞 K) K)).2
         = ((localUnit (𝓞 K) K v s : (FiniteAdeleRing (𝓞 K) K)ˣ) : FiniteAdeleRing (𝓞 K) K) := rfl
     fin_cases i <;> fin_cases j <;>
-      simp [h2, h2', h02, h12, Prod.snd_add, Prod.snd_mul]
+      simp [h2', h02, h12, Prod.snd_add, Prod.snd_mul]
   refine ⟨⟨fun i j => ?_, ?_⟩, ?_⟩
   · rw [hent]
     fin_cases i <;> fin_cases j
@@ -307,7 +301,7 @@ theorem isUnramifiedCharAt_of_forall_mem_principalLevel (N : Ideal (𝓞 K)) (hN
   have hdet : Matrix.GeneralLinearGroup.det (heckeGenAt (𝓞 K) K v t) =
       Units.map (finIncl (𝓞 K) K) (localUnit (𝓞 K) K v t) := by
     apply Units.ext
-    simp [heckeGenAt, diagOne, Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two, Matrix.diagonal]
+    simp [heckeGenAt, diagOne, Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two]
   rw [← hdet]
   apply hχ
   have hval : Valued.v (t : v.adicCompletion K) = 1 := by
@@ -344,7 +338,7 @@ theorem det_heckeGen (v : HeightOneSpectrum (𝓞 K)) :
     Matrix.GeneralLinearGroup.det (heckeGen (𝓞 K) K v) = uniformizerIdele K v := by
   apply Units.ext
   simp [heckeGen, heckeGenAt, uniformizerIdele, diagOne, Matrix.GeneralLinearGroup.val_det_apply,
-    Matrix.det_fin_two, Matrix.diagonal]
+    Matrix.det_fin_two]
 
 theorem ideal_ne_bot_of_forall_dvd_mem (N : Ideal (𝓞 K)) (S : Finset (HeightOneSpectrum (𝓞 K)))
     (hN : ∀ v : HeightOneSpectrum (𝓞 K), v.asIdeal ∣ N → v ∈ S) : N ≠ ⊥ := by
@@ -694,7 +688,7 @@ theorem solution
   refine ⟨tabs, htabs, cs, ?_, ?_, ?_⟩
   ·
     refine summable_of_ne_finset_zero (s := Finset.range m) fun n hn => ?_
-    have h : ¬ n < m := by simpa [Finset.mem_range] using hn
+    have h : ¬ n < m := by simpa using hn
     simp only [cs, dif_neg h, norm_zero]
   ·
     intro n hn
@@ -745,7 +739,7 @@ theorem solution
           (fun _ => D) x := by
       intro x R
       rw [ResBlock.lambdaT_eq_indicator_of_forall_unipotentGL2_mul]
-      · simp only [Set.indicator_apply, Set.mem_setOf_eq]
+      · simp only [Set.indicator_apply]
         split_ifs with h
         · rw [hD]
           congr 1
@@ -806,7 +800,7 @@ theorem solution
 
         have h1 : (∑' n, cs n * g ⟨tabs n, htabs n⟩) = ∑ n ∈ Finset.range m, cs n * g ⟨tabs n, htabs n⟩ := by
           refine tsum_eq_sum fun n hn => ?_
-          have h : ¬ n < m := by simpa [Finset.mem_range] using hn
+          have h : ¬ n < m := by simpa using hn
           simp only [cs, dif_neg h, zero_mul]
 
         have h2 : ∑ n ∈ Finset.range m, cs n * g ⟨tabs n, htabs n⟩ =

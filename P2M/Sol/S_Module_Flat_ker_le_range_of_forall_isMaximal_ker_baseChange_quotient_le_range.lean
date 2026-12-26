@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Module_Flat_ker_of_surjective_of_flat
-import Theorems.Thm_Module_Flat_ker_baseChange_eq_bot_and_ker_le_range_of_flat_of_exact
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_Flat_ker_of_surjective_of_flat
+public import Theorems.Thm_Module_Flat_ker_baseChange_eq_bot_and_ker_le_range_of_flat_of_exact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Flat_ker_le_range_of_forall_isMaximal_ker_baseChange_quotient_le_range
 
 set_option autoImplicit false

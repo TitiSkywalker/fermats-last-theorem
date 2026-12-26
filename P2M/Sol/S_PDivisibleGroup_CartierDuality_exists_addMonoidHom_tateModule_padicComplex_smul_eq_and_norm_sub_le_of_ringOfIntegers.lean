@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_PDivisibleGroup_CharacterDifferential
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import Theorems.Thm_PDivisibleGroup_nonempty_basis_cotangentModule_of_hasDimension
-import Theorems.Thm_PDivisibleGroup_CartierDuality_exists_addMonoidHom_tateModule_apply_eq_charDiff
-import Theorems.Thm_PDivisibleGroup_bijective_pointsMap_val_integralClosure_and_exists_tateModule_equiv
-import Theorems.Thm_PadicAlgCl_ringOfIntegers_finite_and_isDiscreteValuationRing_and_isAdicComplete
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicComplex_GaloisAction
+public import Definitions.Def_PDivisibleGroup_CharacterDifferential
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import Theorems.Thm_PDivisibleGroup_nonempty_basis_cotangentModule_of_hasDimension
+public import Theorems.Thm_PDivisibleGroup_CartierDuality_exists_addMonoidHom_tateModule_apply_eq_charDiff
+public import Theorems.Thm_PDivisibleGroup_bijective_pointsMap_val_integralClosure_and_exists_tateModule_equiv
+public import Theorems.Thm_PadicAlgCl_ringOfIntegers_finite_and_isDiscreteValuationRing_and_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_CartierDuality_exists_addMonoidHom_tateModule_padicComplex_smul_eq_and_norm_sub_le_of_ringOfIntegers
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ section Limits
 variable {O : Type} [CommRing O] (ι : O →+* ℂ_[p]) (hι : ∀ c : O, ‖ι c‖ ≤ 1)
 
 theorem norm_sub_le_max (a b : ℂ_[p]) : ‖a - b‖ ≤ max ‖a‖ ‖b‖ := by
-  simpa [sub_eq_add_neg, norm_neg] using PadicComplex.isNonarchimedean p a (-b)
+  simpa [sub_eq_add_neg] using PadicComplex.isNonarchimedean p a (-b)
 
 theorem norm_add_le_max (a b : ℂ_[p]) : ‖a + b‖ ≤ max ‖a‖ ‖b‖ := PadicComplex.isNonarchimedean p a b
 

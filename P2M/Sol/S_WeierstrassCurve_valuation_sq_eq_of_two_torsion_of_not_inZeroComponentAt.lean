@@ -1,12 +1,16 @@
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic.LinearCombination
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_valuation_sq_eq_of_two_torsion_of_not_inZeroComponentAt
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
@@ -52,7 +56,7 @@ theorem solution
         = u ^ 3 + W.a₂ * u ^ 2 + W.a₄ * u + W.a₆ := by
       have := huv.1
       rw [Affine.equation_iff] at this
-      simpa using this
+      exact this
     have h2 : 2 * v + (W.a₁ : (AlgebraicClosure ℚ)) * u + W.a₃ = 0 := by
       rw [two_nsmul, add_eq_zero_iff_eq_neg, Affine.Point.neg_some, Affine.Point.some.injEq] at htor2
       obtain ⟨-, hy⟩ := htor2

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isProper_twoAffineLineCover
 
 set_option autoImplicit false
@@ -72,7 +78,7 @@ open HomogeneousLocalization
 abbrev X0 : MvPolynomial (Fin 2) S := MvPolynomial.X 0
 abbrev X1 : MvPolynomial (Fin 2) S := MvPolynomial.X 1
 
-theorem mem_one_smul {p : MvPolynomial (Fin 2) S} (h : p ∈ 𝒜 S 1) : p ∈ 𝒜 S (1 • 1) := by simpa using h
+theorem mem_one_smul {p : MvPolynomial (Fin 2) S} (h : p ∈ 𝒜 S 1) : p ∈ 𝒜 S (1 • 1) := h
 
 def t₀ : Away (𝒜 S) (X0 S) := Away.mk (𝒜 S) (X_mem S 0) 1 (X1 S) (mem_one_smul S (X_mem S 1))
 
@@ -120,19 +126,17 @@ def e₁ : Away (𝒜 S) (X1 S) →+* Polynomial S :=
 theorem e₀_b₀ : (e₀ S).comp (b₀ S) = RingHom.id _ := by
   apply Polynomial.ringHom_ext
   · intro s
-    simp only [RingHom.comp_apply, b₀_C, RingHom.id_apply, e₀, HomogeneousLocalization.algebraMap_apply,
-      val_fromZeroRingHom_ψ]
+    simp only [RingHom.comp_apply, b₀_C, RingHom.id_apply, e₀, val_fromZeroRingHom_ψ]
     erw [IsLocalization.Away.lift_eq]
     exact d₀_C S s
-  · simp only [RingHom.comp_apply, b₀_X, RingHom.id_apply, e₀, HomogeneousLocalization.algebraMap_apply, val_t₀]
+  · simp only [RingHom.comp_apply, b₀_X, e₀, HomogeneousLocalization.algebraMap_apply, val_t₀]
     rw [Localization.awayLift_mk (d₀ S) (X0 S) (X1 S) 1 (by rw [d₀_X0, one_mul]) 1]
     simp
 
 theorem e₁_b₁ : (e₁ S).comp (b₁ S) = RingHom.id _ := by
   apply Polynomial.ringHom_ext
   · intro s
-    simp only [RingHom.comp_apply, b₁_C, RingHom.id_apply, e₁, HomogeneousLocalization.algebraMap_apply,
-      val_fromZeroRingHom_ψ]
+    simp only [RingHom.comp_apply, b₁_C, RingHom.id_apply, e₁, HomogeneousLocalization.algebraMap_apply]
     erw [IsLocalization.Away.lift_eq]
     exact d₁_C S s
   · simp only [RingHom.comp_apply, b₁_X, RingHom.id_apply, e₁, HomogeneousLocalization.algebraMap_apply, val_t₁]
@@ -186,13 +190,13 @@ theorem val_b₀_X_pow (n : ℕ) : (b₀ S (Polynomial.X ^ n)).val =
     Localization.mk (X1 S ^ n) (⟨X0 S ^ n, n, rfl⟩ : Submonoid.powers (X0 S)) := by
   rw [map_pow, b₀_X, val_pow, val_t₀, Localization.mk_pow]
   congr 1
-  exact Subtype.ext (by simp [SubmonoidClass.coe_pow])
+  exact Subtype.ext (by simp)
 
 theorem val_b₁_X_pow (n : ℕ) : (b₁ S (Polynomial.X ^ n)).val =
     Localization.mk (X0 S ^ n) (⟨X1 S ^ n, n, rfl⟩ : Submonoid.powers (X1 S)) := by
   rw [map_pow, b₁_X, val_pow, val_t₁, Localization.mk_pow]
   congr 1
-  exact Subtype.ext (by simp [SubmonoidClass.coe_pow])
+  exact Subtype.ext (by simp)
 
 theorem b₀_surjective : Function.Surjective (b₀ S) := by
   refine surjective_of_gens S (X_mem S 0) (b₀ S) (b₀_C S) fun a ai hai => ⟨Polynomial.X ^ ai 1, ?_⟩
@@ -240,7 +244,7 @@ theorem isLocalization_m₀ :
     IsLocalization.Away (t₀ S) (Away (𝒜 S) (X01 S)) := by
   have h := Away.isLocalization_mul (𝒜 := 𝒜 S) (X_mem S 0) (X_mem S 1) (hx01 S) one_ne_zero
   have ht : Away.isLocalizationElem (𝒜 := 𝒜 S) (X_mem S 0) (X_mem S 1) = t₀ S := by
-    apply val_injective; simp [Away.val_mk, t₀]
+    apply val_injective; simp [t₀]
   rw [ht] at h
   exact h
 
@@ -267,7 +271,7 @@ theorem m₀_t₀_mul_m₁_t₁ : m₀ S (t₀ S) * m₁ S (t₁ S) = 1 := by
   rw [val_mul, val_one, m₀, m₁, t₀, t₁, awayMap_mk, awayMap_mk, Away.val_mk, Away.val_mk, Localization.mk_mul,
     ← Localization.mk_one, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   refine ⟨1, ?_⟩
-  simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, mul_one]
+  simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul]
   ring
 
 theorem B₀₁_comp_toLaurentInv :
@@ -275,11 +279,11 @@ theorem B₀₁_comp_toLaurentInv :
       (Polynomial.toLaurent : Polynomial S →+* LaurentPolynomial S)) = (m₁ S).comp (B₁ S).toRingHom := by
   apply Polynomial.ringHom_ext
   · intro s
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, Polynomial.toLaurent_C]
+    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, Polynomial.toLaurent_C]
     change B₀₁ S (LaurentPolynomial.invert (LaurentPolynomial.C s)) = m₁ S (B₁ S (Polynomial.C s))
     rw [show LaurentPolynomial.invert (LaurentPolynomial.C s) = LaurentPolynomial.C s by simp, ← Polynomial.toLaurent_C,
       B₀₁_toLaurent, B₀_apply, B₁_apply, b₀_C, b₁_C, m₀_fromZero, m₁_fromZero]
-  · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, Polynomial.toLaurent_X]
+  · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, Polynomial.toLaurent_X]
     change B₀₁ S (LaurentPolynomial.invert (LaurentPolynomial.T 1)) = m₁ S (B₁ S Polynomial.X)
     rw [LaurentPolynomial.invert_T, B₁_apply, b₁_X]
 

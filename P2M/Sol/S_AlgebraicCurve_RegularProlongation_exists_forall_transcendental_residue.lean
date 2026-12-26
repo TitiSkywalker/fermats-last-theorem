@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_forall_transcendental_residue
 
 set_option autoImplicit false
@@ -97,7 +102,7 @@ theorem finiteDimensional_adjoin_of_transcendental
     exact (Algebra.IsAlgebraic.of_finite L⟮x⟯ F).isAlgebraic z
   have hxLz' : IsAlgebraic (Algebra.adjoin L ({z} : Set F)) x := by
     have := IsAlgebraic.adjoin_singleton (R := L) (A := F) (B := F) htrx hz hzLx
-    simpa using this
+    exact this
   have hxLz : IsAlgebraic L⟮z⟯ x := isAlgebraic_adjoin_iff.mpr hxLz'
 
   let Lzx : IntermediateField L⟮z⟯ F := L⟮z⟯⟮x⟯

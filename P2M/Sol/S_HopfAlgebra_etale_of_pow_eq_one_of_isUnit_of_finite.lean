@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_ker_counit_eq_sq_of_pow_eq_one_of_isUnit
-import Theorems.Thm_HopfAlgebra_formallyUnramified_of_ker_counit_eq_sq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_ker_counit_eq_sq_of_pow_eq_one_of_isUnit
+public import Theorems.Thm_HopfAlgebra_formallyUnramified_of_ker_counit_eq_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_etale_of_pow_eq_one_of_isUnit_of_finite
 
 universe u v

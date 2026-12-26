@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VeluPointMap2
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_VeluVariableChange
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VeluPointMap2
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_WeierstrassCurve_VeluVariableChange
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_eq_veluQuotient2_veluQuotient2_comp_eq_two_smul_of_two_ne_zero
 
 set_option autoImplicit false
@@ -110,7 +115,7 @@ private lemma equation_zero_iff (x : F) :
 variable [W.IsCharNeTwoNF]
 
 private lemma veluGy_zero (x : F) : W.veluGy x 0 = 0 := by
-  simp [veluGy, a₁_of_isCharNeTwoNF, a₃_of_isCharNeTwoNF]
+  simp [veluGy, a₁_of_isCharNeTwoNF]
 
 private lemma eq_zero_of_veluGy_eq_zero (h2 : (2 : F) ≠ 0) {x y : F} (h : W.veluGy x y = 0) : y = 0 := by
   simp only [veluGy, a₁_of_isCharNeTwoNF, a₃_of_isCharNeTwoNF, zero_mul, add_zero,
@@ -239,7 +244,7 @@ private theorem halfShift_smul_eq_doubleQuotient (h2 : (2 : F) ≠ 0) :
       mul_zero, add_zero]
   · rw [variableChange_a₄, doubleQuotient_a₄ W]
     simp only [halfShift, inv_inv, Units.val_mk0, a₁_of_isCharNeTwoNF,
-      a₃_of_isCharNeTwoNF, mul_zero, sub_zero, add_zero]
+      a₃_of_isCharNeTwoNF, mul_zero, sub_zero]
     field_simp
     ring
   · rw [variableChange_a₆, doubleQuotient_a₆ W he]

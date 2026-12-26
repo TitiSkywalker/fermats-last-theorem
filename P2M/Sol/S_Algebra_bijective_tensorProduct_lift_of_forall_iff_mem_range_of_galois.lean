@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_bijective_tensorProduct_lift_of_forall_iff_mem_range_of_galois
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ noncomputable def galLin : B ⊗[𝒪] B →ₗ[B] (G → B) :=
   LinearMap.pi fun σ => galComp τ σ
 
 theorem galLin_tmul (a b : B) (σ : G) : galLin τ (a ⊗ₜ b) σ = a * τ σ b := by
-  simp only [galLin, galComp, LinearMap.pi_apply, LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply,
+  simp only [galLin, LinearMap.pi_apply, LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply,
     Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq]
   rfl
 
@@ -64,7 +70,7 @@ theorem solution
       (TensorProduct.congr (LinearEquiv.refl 𝒪' A) galE) ≪≫ₗ (TensorProduct.piScalarRight 𝒪' 𝒪' A G)
   have Ψ_tmul : ∀ (a : A) (b : 𝒪') (g : G), Ψ (a ⊗ₜ b) g = algebraMap 𝒪' A (τ g b) * a := by
     intro a b g
-    simp only [Ψ, LinearEquiv.trans_apply, TensorProduct.AlgebraTensorModule.cancelBaseChange_symm_tmul,
+    simp only [Ψ, TensorProduct.AlgebraTensorModule.cancelBaseChange_symm_tmul,
       TensorProduct.congr_tmul, LinearEquiv.refl_apply, TensorProduct.piScalarRight_apply,
       TensorProduct.piScalarRightHom_tmul]
     change (galLin τ (1 ⊗ₜ b) g) • a = _

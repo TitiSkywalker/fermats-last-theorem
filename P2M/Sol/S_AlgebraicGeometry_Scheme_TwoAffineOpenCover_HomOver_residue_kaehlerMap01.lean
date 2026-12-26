@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCechLaurentChart
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechLaurentChart
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_HomOver_residue_kaehlerMap01
 
 universe u v
@@ -30,5 +36,4 @@ theorem solution {R : Type u} {S : Type u} [CommRing R] [CommRing S] {τ : R →
     (f : AlgebraicGeometry.Scheme.TwoAffineOpenCover.HomOver τ 𝒱 c 𝒲 c')
     (Λ : (𝒱.cover c).LaurentChart) (Λ' : (𝒲.cover c').LaurentChart)
     (hΛ : ∀ y : (𝒱.cover c).A01, Λ'.expand (f.map01 y) = (Λ.expand y).map τ) (η : Ω[(𝒱.cover c).A01⁄R]) :
-    Λ'.residue (f.kaehlerMap01 η) = τ (Λ.residue η) := by
-  exact residue_mapOfRingHom_aux τ f.ringHom01 f.ringHom01_comp_algebraMap Λ Λ' hΛ η
+    Λ'.residue (f.kaehlerMap01 η) = τ (Λ.residue η) := residue_mapOfRingHom_aux τ f.ringHom01 f.ringHom01_comp_algebraMap Λ Λ' hΛ η

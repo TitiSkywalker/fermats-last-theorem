@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_mem_decompositionSubgroup_forall_residue_smul_eq
 
 set_option autoImplicit false
@@ -267,8 +273,8 @@ theorem exists_poly_unit_coeff [Algebra.IsAlgebraic M L] (A₀ : ValuationSubrin
       rw [Polynomial.eval_map]; rfl
     rw [this, hp', hg', Polynomial.eval_map, ← Polynomial.aeval_def, hgx]
   · have := congrArg (fun q : L[X] => q.coeff j) hp'
-    simp only [Polynomial.coeff_map, hg', hgj, map_one, Subring.coe_subtype] at this
-    exact Subtype.ext (by simpa using this)
+    simp only [Polynomial.coeff_map, hg', hgj, map_one] at this
+    exact Subtype.ext (this)
 
 theorem eq_of_center_eq [Algebra.IsAlgebraic M L] {V V' : ValuationSubring L}
     (hV : LiesOverVal V A₀) (hV' : LiesOverVal V' A₀)

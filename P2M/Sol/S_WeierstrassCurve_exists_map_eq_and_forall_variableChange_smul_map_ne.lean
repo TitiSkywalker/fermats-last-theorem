@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_map_eq_and_forall_variableChange_smul_map_ne
 
 set_option autoImplicit false
@@ -40,24 +46,24 @@ theorem solution
   refine ⟨⟨TrivSqZeroExt.inl E₀.a₁ + TrivSqZeroExt.inr (v 0), TrivSqZeroExt.inl E₀.a₂ + TrivSqZeroExt.inr (v 1),
     TrivSqZeroExt.inl E₀.a₃ + TrivSqZeroExt.inr (v 2), TrivSqZeroExt.inl E₀.a₄ + TrivSqZeroExt.inr (v 3),
     TrivSqZeroExt.inl E₀.a₆ + TrivSqZeroExt.inr (v 4)⟩, ?_, ?_⟩
-  · ext <;> simp [WeierstrassCurve.map]
+  · ext <;> simp
   · intro C hC hCE
 
     have hu0 : TrivSqZeroExt.fst (C.u : DualNumber k) = 1 := by
       have := congrArg (fun D : WeierstrassCurve.VariableChange k => (D.u : k)) hC
-      simp [WeierstrassCurve.VariableChange.map] at this
+      simp at this
       exact this
     have hr0 : TrivSqZeroExt.fst C.r = 0 := by
       have := congrArg WeierstrassCurve.VariableChange.r hC
-      simp [WeierstrassCurve.VariableChange.map] at this
+      simp at this
       exact this
     have hs0 : TrivSqZeroExt.fst C.s = 0 := by
       have := congrArg WeierstrassCurve.VariableChange.s hC
-      simp [WeierstrassCurve.VariableChange.map] at this
+      simp at this
       exact this
     have ht0 : TrivSqZeroExt.fst C.t = 0 := by
       have := congrArg WeierstrassCurve.VariableChange.t hC
-      simp [WeierstrassCurve.VariableChange.map] at this
+      simp at this
       exact this
 
     have hui0 : TrivSqZeroExt.fst (↑C.u⁻¹ : DualNumber k) = 1 := by
@@ -106,7 +112,7 @@ theorem solution
       TrivSqZeroExt.fst_add, TrivSqZeroExt.snd_sub, TrivSqZeroExt.fst_sub, TrivSqZeroExt.snd_inl, TrivSqZeroExt.fst_inl,
       TrivSqZeroExt.snd_inr, TrivSqZeroExt.fst_inr, TrivSqZeroExt.snd_zero, TrivSqZeroExt.fst_zero,
       hu0, hr0, hs0, ht0, hui0, hui1, (hpow 2).1, (hpow 2).2,
-      (hpow 3).1, (hpow 3).2, (hpow 4).1, (hpow 4).2, (hpow 6).1, (hpow 6).2, pow_one, hf2, hn2, hf3, hn3,
+      (hpow 3).1, (hpow 3).2, (hpow 4).1, (hpow 4).2, (hpow 6).1, (hpow 6).2, pow_one, hf2, hf3, hn3,
       TrivSqZeroExt.algebraMap_eq_inl] at e1 e2 e3 e4 e6
     refine hv' ![TrivSqZeroExt.snd (C.u : DualNumber k), TrivSqZeroExt.snd C.r, TrivSqZeroExt.snd C.s,
       TrivSqZeroExt.snd C.t] ?_

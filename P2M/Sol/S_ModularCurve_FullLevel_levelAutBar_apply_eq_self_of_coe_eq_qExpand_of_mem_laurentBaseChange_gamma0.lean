@@ -1,9 +1,14 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_FullLevel_levelAutInputs_of_not_dvd
-import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_FullLevel_levelAutInputs_of_not_dvd
+public import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_levelAutBar_apply_eq_self_of_coe_eq_qExpand_of_mem_laurentBaseChange_gamma0
 
 set_option autoImplicit false
@@ -117,7 +122,7 @@ private theorem coeffMap_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h :
   simp only [intSeriesC, coeffMap_coeff, PowerSeries.coeff_coe]
   split_ifs
   · exact map_zero _
-  · simp [PowerSeries.coeff_map]
+  · simp
 
 private theorem exists_emb {q : ℕ} [Fact q.Prime] (ζ : Idx q) :
     ∃ ι₀ : AlgebraicClosure ℚ →+* ℂ, ι₀ ζ.val = Complex.exp (2 * Real.pi * Complex.I / q) := by
@@ -149,7 +154,7 @@ private theorem heckeDiagMatrix_mul_conjElem (q : ℕ) [Fact q.Prime] (δ : SL(2
   rw [hc, hm]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply] <;> field_simp
+    simp [Matrix.mul_apply, Matrix.map_apply] <;> field_simp
 
 private theorem det_conjElem (q : ℕ) [Fact q.Prime] (γ : SL(2, ℤ)) : ((conjElem q γ).det : ℝ) = 1 := by
   have hq : (q : ℝ) ≠ 0 := by exact_mod_cast (Fact.out : q.Prime).ne_zero

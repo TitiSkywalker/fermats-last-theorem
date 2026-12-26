@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AnalyticOnNhd_log_norm_le_circleAverage_log_norm
 
 open Real MeasureTheory Metric
@@ -8,13 +14,12 @@ theorem solution {F : ℂ → ℂ} {c : ℂ} {R : ℝ}
     (hF : AnalyticOnNhd ℂ F (Metric.closedBall c |R|)) (hc : F c ≠ 0) :
     Real.log ‖F c‖ ≤ Real.circleAverage (fun z ↦ Real.log ‖F z‖) c R := by
   rcases eq_or_ne R 0 with rfl | hR
-  · simp [Real.circleAverage_zero]
+  · simp
   rw [AnalyticOnNhd.circleAverage_log_norm hR hF hc]
   refine le_add_of_nonneg_left (finsum_nonneg fun u ↦ ?_)
   by_cases hu : u ∈ Metric.closedBall c |R|
   · refine mul_nonneg ?_ ?_
-    · have h0 : (0 : ℤ) ≤ MeromorphicOn.divisor F (Metric.closedBall c |R|) u := by
-        simpa using (MeromorphicOn.AnalyticOnNhd.divisor_nonneg hF) u
+    · have h0 : (0 : ℤ) ≤ MeromorphicOn.divisor F (Metric.closedBall c |R|) u := (MeromorphicOn.AnalyticOnNhd.divisor_nonneg hF) u
       exact_mod_cast h0
     · rcases eq_or_ne u c with rfl | huc
       · simp

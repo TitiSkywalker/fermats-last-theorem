@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_ker_mul_ker_eq_bot
 
 set_option autoImplicit false
@@ -103,7 +109,7 @@ theorem mul_eq_zero_of_mem_K (hsq : i.ker * i.ker = ⊥) {U : X.Opens} (hU : IsA
     rw [Scheme.IdealSheafData.ideal_mul]
     exact Ideal.mul_mem_mul hz hw
   rw [hsq] at this
-  simpa using this
+  exact this
 
 theorem IsLift.mul_eq_mul (hsq : i.ker * i.ker = ⊥) {U : X.Opens} (hU : IsAffineOpen U)
     {t : Γ(X₀, ⊤)} {u u' z : Γ(X, U)} (hu : IsLift i U t u) (hu' : IsLift i U t u')

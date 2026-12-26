@@ -1,26 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_AlgebraicCurve_RiemannRochRows
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import Theorems.Thm_AlgebraicCurve_pointHt_mul_eq_add
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_finiteDimensional_lSpace_zero_of_constantsAreBase
-import Theorems.Thm_ModularCurve_constantsAreBase_laurentBaseChange_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_hasCanonicalDivisor_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_essFiniteType_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_functionFieldRiemannRoch_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_degree_canonicalDivisorOf_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_genus_eq_genusFF_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_lSpace_eq_bot_of_degree_neg
-import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_ModularCurve_JZero_exists_abs_pointHt_sub_pointHt_le_of_forall_exists_ord_add_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Definitions.Def_AlgebraicCurve_RiemannRochRows
+public import Theorems.Thm_AlgebraicCurve_pointHt_mul_eq_add
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_finiteDimensional_lSpace_zero_of_constantsAreBase
+public import Theorems.Thm_ModularCurve_constantsAreBase_laurentBaseChange_modularFunctionFieldFull
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_hasCanonicalDivisor_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_functionFieldRiemannRoch_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_degree_canonicalDivisorOf_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_genus_eq_genusFF_modularFunctionFieldBar
+public import Theorems.Thm_AlgebraicCurve_lSpace_eq_bot_of_degree_neg
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_JZero_exists_abs_pointHt_sub_pointHt_le_of_forall_exists_ord_add_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_exists_abs_pointHt_sub_pointHt_le_mul_add_of_degree_eq
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.instIsDomainTensorProduct
 attribute [-instance] AlgebraicClosure.Rat.isGalois
@@ -343,7 +341,7 @@ theorem one_sided {a b : ℕ} (s : Fin a → modularFunctionFieldBar N) (u : Fin
       ≤ Divisor.degree ((m + 2) • D₁) := by
     rw [map_nsmul, nsmul_eq_mul]
     push_cast
-    nlinarith [mul_nonneg (Nat.cast_nonneg m : (0 : ℤ) ≤ m) hd0]
+    linarith [mul_nonneg (Nat.cast_nonneg m : (0 : ℤ) ≤ m) hd0]
 
   obtain ⟨C₁, hC₁⟩ := ModularCurve.JZero.exists_abs_pointHt_sub_pointHt_le_of_forall_exists_ord_add_eq_zero N
     wfam mixed hw0 hmixed0 ((m + 2) • D₁) hdeg_big hwspan hmixed_mem hmixed_bpf
@@ -382,7 +380,7 @@ theorem final_ineq {n ε x y C C' : ℝ} (hn1 : 1 ≤ n) (hε : 2 ≤ ε * n) (h
   have hεx : 2 * x ≤ ε * n * x := by nlinarith
   have p1 : n * (2 * x) ≤ n * (ε * n * x) := mul_le_mul_of_nonneg_left hεx hn0.le
   have p2 : 0 ≤ (n - 1) * x := mul_nonneg (by linarith) hx
-  have e1 : (n + 1) * x ≤ n * (n * (ε * x)) := by nlinarith [p1, p2]
+  have e1 : (n + 1) * x ≤ n * (n * (ε * x)) := by linarith [p1, p2]
   have hn2 : 1 ≤ n * n := one_le_mul_of_one_le_of_one_le hn1 hn1
   have e2 : |C| ≤ n * (n * |C|) := by
     calc |C| = |C| * 1 := by ring
@@ -390,13 +388,13 @@ theorem final_ineq {n ε x y C C' : ℝ} (hn1 : 1 ≤ n) (hε : 2 ≤ ε * n) (h
       _ = n * (n * |C|) := by ring
   have e3 : n * |C'| ≤ n * (n * |C'|) :=
     mul_le_mul_of_nonneg_left (le_mul_of_one_le_left (abs_nonneg C') hn1) hn0.le
-  have e4 : x ≤ n * (ε * x) := by nlinarith [hεx]
+  have e4 : x ≤ n * (ε * x) := by linarith [hεx]
   have e5 : |C| + |C'| ≤ n * (|C| + |C'|) := by nlinarith [abs_nonneg C, abs_nonneg C']
   rw [abs_le]
   constructor
   ·
     have h3 : n * (y - x) ≤ n * (ε * x + (|C| + |C'|)) := by
-      have : x + C ≤ n * (ε * x + (|C| + |C'|)) := by nlinarith [e4, e5, abs_nonneg C']
+      have : x + C ≤ n * (ε * x + (|C| + |C'|)) := by linarith [e4, e5, abs_nonneg C']
       linarith
     have := le_of_mul_le_mul_left h3 hn0
     linarith
@@ -404,7 +402,7 @@ theorem final_ineq {n ε x y C C' : ℝ} (hn1 : 1 ≤ n) (hε : 2 ≤ ε * n) (h
     have h4 : n * (n * (x - y)) ≤ n * y + n * |C'| := by nlinarith [abs_nonneg C']
     have h5 : n * (n * (x - y)) ≤ (n + 1) * x + |C| + n * |C'| := by linarith
     have h6 : (n + 1) * x + |C| + n * |C'| ≤ n * (n * (ε * x + (|C| + |C'|))) := by
-      nlinarith [e1, e2, e3]
+      linarith [e1, e2, e3]
     have h7 : n * (n * (x - y)) ≤ n * (n * (ε * x + (|C| + |C'|))) := le_trans h5 h6
     have h8 := le_of_mul_le_mul_left h7 hn0
     have h9 := le_of_mul_le_mul_left h8 hn0

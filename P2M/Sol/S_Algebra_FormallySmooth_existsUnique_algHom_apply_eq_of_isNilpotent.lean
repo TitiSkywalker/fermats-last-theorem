@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FormallySmooth_existsUnique_algHom_apply_eq_of_isNilpotent
 
 set_option autoImplicit false
@@ -113,7 +119,7 @@ theorem coord_x (j : Fin g) : coord hx hgen (x j) = Pi.single j 1 := by
   apply coord_eq hx hgen hind
   have hrw : proj e (x j) - ∑ i, (Pi.single j (1 : R) : Fin g → R) i • x i = 0 := by
     rw [proj_of_eq_zero e (hx j)]
-    simp [Pi.single_apply, Finset.sum_ite_eq']
+    simp [Finset.sum_ite_eq']
   rw [hrw]
   exact zero_mem _
 
@@ -273,7 +279,7 @@ theorem exists_of_pow_eq_bot [Algebra.FormallySmooth R A] :
     have hD_x : ∀ j, D (x j) = -err j := by
       intro j
       simp only [D, coord_x hx hgen hind, Pi.single_apply]
-      simp [Finset.sum_ite_eq']
+      simp
 
     have hvan1 : ∀ a b, (Ψ a - algebraMap R C (e a)) * D b = 0 := fun a b =>
       (Submodule.mem_bot C).mp (hJJk ▸ Ideal.mul_mem_mul (hΨproj a) (hD_mem b))

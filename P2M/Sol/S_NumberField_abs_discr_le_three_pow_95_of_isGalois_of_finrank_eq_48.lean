@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_abs_discr_le_three_pow_95_of_isGalois_of_finrank_eq_48
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ theorem multiset_prod_map_pow {ι : Type*} (s : Multiset ι) (a : ℕ) (f : ι �
     (s.map fun i => a ^ f i).prod = a ^ (s.map f).sum := by
   induction s using Multiset.induction_on with
   | empty => simp
-  | cons x s ih => simp [Multiset.map_cons, Multiset.prod_cons, Multiset.sum_cons, pow_add, ih]
+  | cons x s ih => simp [Multiset.prod_cons, Multiset.sum_cons, pow_add, ih]
 
 end S18K1c
 

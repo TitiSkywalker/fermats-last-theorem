@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodMap
-import Theorems.Thm_ModularGroup_exists_apply_eq_sub_of_apply_neg_eq
-import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Theorems.Thm_ModularGroup_exists_apply_eq_sub_of_apply_neg_eq
+public import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CupPairing_exists_isParabolicHom_eq_sub_of_forall_finsum_eq_zero
 
 set_option autoImplicit false
@@ -379,7 +384,7 @@ theorem phi_eq_zero_of_eq_conj (γ : Γ) (ε δ : SL(2, ℤ)) (n : ℕ) (hε : �
   have hTw : ∃ x ∈ Γ, T ^ w * g = g * x := by
     have := pow_minimalPeriod_smul Γ T q₀
     rw [← hw, hq₀, Quotient.smul_mk, smul_eq_mul, QuotientGroup.eq] at this
-    exact ⟨g⁻¹ * (T ^ w * g), by simpa [mul_assoc] using Γ.inv_mem this, by group⟩
+    exact ⟨g⁻¹ * (T ^ w * g), by simpa using Γ.inv_mem this, by group⟩
   obtain ⟨x, hx, hxe⟩ := hTw
   simp only [hper, hxe, ← mul_assoc, cfun_mul_mem Γ f _ x hx]
 

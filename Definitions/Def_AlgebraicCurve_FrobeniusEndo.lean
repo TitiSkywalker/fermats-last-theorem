@@ -1,5 +1,10 @@
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Mathlib.Algebra.CharP.Reduced
+module
+public import Definitions.Def_AlgebraicCurve_Correspondence
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -40,7 +45,7 @@ theorem isIntegral (h : IsFrobeniusEndo ℓ φ) (hℓ : ℓ ≠ 0) : φ.toRingHo
   intro x
   refine ⟨Polynomial.X ^ ℓ - Polynomial.C (h.frobNorm x), ?_, ?_⟩
   · exact Polynomial.monic_X_pow_sub_C _ hℓ
-  · simp [Polynomial.eval₂_sub, h.map_frobNorm x]
+  · simp [h.map_frobNorm x]
 
 end IsFrobeniusEndo
 

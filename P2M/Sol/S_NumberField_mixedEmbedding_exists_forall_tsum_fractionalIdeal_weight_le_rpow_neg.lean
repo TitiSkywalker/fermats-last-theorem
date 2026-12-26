@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_mixedEmbedding_exists_forall_tsum_fractionalIdeal_weight_le_rpow_neg
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem one_add_mul_sum_le_prod {ι : Type*} (s : Finset ι) (a : ι → ℝ) (t
       Finset.one_le_prod fun i hi => le_add_of_nonneg_right (mul_nonneg ht (ha' i hi))
     have h1 := ih ha'
     have : 0 ≤ t * a j := mul_nonneg ht hj0
-    nlinarith [mul_nonneg this (sub_nonneg.mpr hP)]
+    linarith [mul_nonneg this (sub_nonneg.mpr hP)]
 
 variable (F : Type) [Field F] [NumberField F]
 
@@ -82,7 +88,7 @@ theorem weight_le (N : ℕ) (t : ℝ) (ht : 0 < t) (x : mixedSpace F) (hx : x �
   calc t * ‖x‖ ≤ t * ((∑ w : {w : InfinitePlace F // w.IsReal}, |x.1 w|) + ∑ w : {w : InfinitePlace F // w.IsComplex}, ‖x.2 w‖) :=
         mul_le_mul_of_nonneg_left hsum ht.le
     _ ≤ (1 + t * ∑ w : {w : InfinitePlace F // w.IsReal}, |x.1 w|) * (1 + t * ∑ w : {w : InfinitePlace F // w.IsComplex}, ‖x.2 w‖) := by
-        nlinarith [mul_nonneg ht.le hA, mul_nonneg ht.le hB, mul_nonneg (mul_nonneg ht.le hA) (mul_nonneg ht.le hB)]
+        linarith [mul_nonneg ht.le hA, mul_nonneg ht.le hB, mul_nonneg (mul_nonneg ht.le hA) (mul_nonneg ht.le hB)]
     _ ≤ _ := mul_le_mul hP1 hP2 (by positivity) ((Finset.prod_nonneg fun w _ => by positivity))
 
 theorem exists_pos_forall_le_norm {E : Type*} [NormedAddCommGroup E] (L : Submodule ℤ E) [DiscreteTopology L] :
@@ -234,4 +240,4 @@ theorem solution
             (fun x => Real.rpow_nonneg (norm_nonneg _) _) hι
           exact hcmp
       _ = K₀ * S * t ^ (-(N' : ℝ)) := mul_right_comm _ _ _
-  simpa only [hterm] using hle
+  simpa only using hle

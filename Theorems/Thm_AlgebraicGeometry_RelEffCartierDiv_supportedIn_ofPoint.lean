@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_RelEffCartierDiv_supportedIn_ofPoint
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_RelEffCartierDiv_supportedIn_ofPoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

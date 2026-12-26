@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_act_stdFullLattice_eq_and_act_act_eq_of_lt_of_lt
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_inEdgeChart_act_scalarGL_inv_of_inEdgeChart
-import Theorems.Thm_Module_isClosed_setOf_range_le_smul_top
-import Theorems.Thm_Module_Invertible_bijective_localizedModule_map_of_not_range_le
-import Theorems.Thm_Module_Invertible_range_le_smul_top_or_of_comp_eq_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_act_stdFullLattice_eq_and_act_act_eq_of_lt_of_lt
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_inEdgeChart_act_scalarGL_inv_of_inEdgeChart
+public import Theorems.Thm_Module_isClosed_setOf_range_le_smul_top
+public import Theorems.Thm_Module_Invertible_bijective_localizedModule_map_of_not_range_le
+public import Theorems.Thm_Module_Invertible_range_le_smul_top_or_of_comp_eq_smul
+import all Mathlib.RingTheory.Grassmannian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_isQuadrupleOf_and_pi_eq_smul_chartERing_of_line_eq
 
 set_option autoImplicit false
@@ -192,7 +196,7 @@ theorem Pi0_Pi1 (hπ : Irreducible π) (hle : M'.1 ≤ M.1) (hπM : ∀ v ∈ M.
 
 theorem Pi1_comp_Pi0 (hπ : Irreducible π) (hle : M'.1 ≤ M.1) (hπM : ∀ v ∈ M.1, algebraMap 𝒪 K π • v ∈ M'.1) :
     Pi1 d hπ hπM ∘ₗ Pi0 d hle = algebraMap 𝒪 B π • LinearMap.id :=
-  LinearMap.ext fun t => by simpa using Pi1_Pi0 d hπ hle hπM t
+  LinearMap.ext fun t => Pi1_Pi0 d hπ hle hπM t
 
 def S0 (hle : M'.1 ≤ M.1) : Set (PrimeSpectrum B) :=
   {x | LinearMap.range (Pi0 d hle) ≤ x.asIdeal • (⊤ : Submodule B (T1 d M))}
@@ -741,7 +745,7 @@ omit [Algebra 𝒪 K] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪] [IsFraction
 theorem exists_basicOpen_subset_compl {S : Set (PrimeSpectrum B)} (hS : IsClosed S) {x : PrimeSpectrum B} (hx : x ∉ S) :
     ∃ g : B, g ∉ x.asIdeal ∧ ∀ y : PrimeSpectrum B, g ∉ y.asIdeal → y ∉ S := by
   obtain ⟨U, ⟨g, rfl⟩, hxg, hgS⟩ :=
-    PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open (a := x) (by exact hx) hS.isOpen_compl
+    PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open (a := x) (hx) hS.isOpen_compl
   exact ⟨g, hxg, fun y hy => hgS hy⟩
 
 omit [Algebra 𝒪 K] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪] [IsFractionRing 𝒪 K] in
@@ -1382,7 +1386,7 @@ theorem quot_line_gen (β : Module.Basis (Fin 2) B V) (c : B) (N : Submodule B V
   have hfapply : ∀ v, f v = β.repr v 0 - c * β.repr v 1 := fun v => by
     simp [f, smul_eq_mul]
   have hf0 : f (β 0) = 1 := by
-    rw [hfapply, Module.Basis.repr_self]; simp [Finsupp.single_apply]
+    rw [hfapply, Module.Basis.repr_self]; simp
   have hf1 : f (β 1) = -c := by
     rw [hfapply, Module.Basis.repr_self]; simp [Finsupp.single_apply]
   have hfN : N ≤ LinearMap.ker f := by
@@ -1431,7 +1435,7 @@ theorem linearIndependent_stdBasisVec : LinearIndependent 𝒪 (stdBasisVec (�
   rw [Fin.sum_univ_two, Submodule.coe_add, Submodule.coe_smul, Submodule.coe_smul, coe_stdBasisVec,
     coe_stdBasisVec, Submodule.coe_zero] at h
   have h0 : algebraMap 𝒪 K (g 0) = 0 := by
-    simpa [Pi.single_apply, Algebra.smul_def] using congrFun h 0
+    simpa [Algebra.smul_def] using congrFun h 0
   have h1 : algebraMap 𝒪 K (g 1) = 0 := by
     simpa [Pi.single_apply, Algebra.smul_def] using congrFun h 1
   intro i
@@ -1490,7 +1494,7 @@ theorem hle : (stdFullLattice (𝒪 := 𝒪) K).1 ≤ (Mbig hπ g).1 := by
   · refine mem_latticeMap.mpr ⟨![v 0, algebraMap 𝒪 K π * v 1], ?_, ?_⟩
     · rw [memStd]; intro i; fin_cases i
       · simpa using hv 0
-      · simpa using IsLocalization.isInteger_mul ⟨π, rfl⟩ (hv 1)
+      · exact IsLocalization.isInteger_mul ⟨π, rfl⟩ (hv 1)
     · rw [g_mulVec g hg, coe_piUnit]; funext i; fin_cases i <;> simp
   · rw [smul_smul, Units.inv_mul, one_smul]
 
@@ -1502,7 +1506,7 @@ theorem hπM : ∀ v ∈ (Mbig hπ g).1, algebraMap 𝒪 K π • v ∈ (stdFull
   rw [memStd] at hu
   rw [← coe_piUnit hπ, smul_smul, Units.mul_inv, one_smul, g_mulVec g hg, memStd]
   intro i; fin_cases i
-  · simpa using IsLocalization.isInteger_mul ⟨π, rfl⟩ (hu 0)
+  · exact IsLocalization.isInteger_mul ⟨π, rfl⟩ (hu 0)
   · simpa using hu 1
 
 include hg in

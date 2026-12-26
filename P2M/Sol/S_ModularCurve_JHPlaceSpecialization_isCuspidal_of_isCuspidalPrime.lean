@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Theorems.Thm_ModularCurve_qExpand_jqModC_mem_qExpFunctionFieldC_gammaH_inf_gamma0_mul
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Theorems.Thm_ModularCurve_qExpand_jqModC_mem_qExpFunctionFieldC_gammaH_inf_gamma0_mul
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
+public import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_isCuspidal_of_isCuspidalPrime
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -136,7 +140,7 @@ theorem modular_relation (data : ModularPolynomialData p) (x x' : ↥(xHFunction
   have e : ((data.Φ.eval₂ (aeval (R := ℤ) x).toRingHom x' : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = 0 := by
     refine key.trans ?_
     convert h using 2 <;> first | rfl | with_reducible_and_instances rfl | exact ringHom_int_poly_ext _ _ (by simp)
-  exact Subtype.ext (by simpa using e)
+  exact Subtype.ext (e)
 
 omit [Fact p.Prime] in
 
@@ -204,7 +208,7 @@ theorem solution
   have hrelO : data.Φ.eval₂ (aeval (R := ℤ) xO).toRingHom x'O = 0 := by
     have h1 := map_eval₂_aeval O.subtype data.Φ xO x'O
     have h2 : O.subtype (data.Φ.eval₂ (aeval (R := ℤ) xO).toRingHom x'O) = 0 := h1.trans hrel
-    exact Subtype.ext (by simpa using h2)
+    exact Subtype.ext (h2)
   have hrelκ := congrArg (residue ↥O) hrelO
   rw [map_eval₂_aeval (residue ↥O) data.Φ xO x'O, map_zero, show residue ↥O xO = algebraMap _ _ (a : (AlgebraicClosure ℚ)) from hval.residue_eq,
     show residue ↥O x'O = algebraMap _ _ b from hb.residue_eq, ← map_eval₂_aeval (algebraMap (AlgebraicClosure ℚ) W.ResidueField) data.Φ,

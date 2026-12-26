@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeOperator
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeOperator
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coe_heckeBetaOneBar_norm_eq_prod_qTwist_of_finrankAlong_eq
 
 set_option autoImplicit false
@@ -92,11 +98,11 @@ theorem solution
     simp only [ModularCurve.qTwist_coeff, hjcoeff, mul_one] at h2
 
     have h3 : (ζ ^ (i : ℕ)) = ζ ^ (j : ℕ) := by
-      have := Units.val_injective (by simpa using h2 : (((ζ ^ (i : ℕ)) ^ (-1 : ℤ) : Lˣ) : L) = (((ζ ^ (j : ℕ)) ^ (-1 : ℤ) : Lˣ) : L))
+      have := Units.val_injective (h2 : (((ζ ^ (i : ℕ)) ^ (-1 : ℤ) : Lˣ) : L) = (((ζ ^ (j : ℕ)) ^ (-1 : ℤ) : Lˣ) : L))
       simpa using this
     have h4 : ((ζ : L)) ^ (i : ℕ) = (ζ : L) ^ (j : ℕ) := by
       have := congrArg Units.val h3
-      simpa [Units.val_pow_eq_pow_val] using this
+      simpa using this
     exact Fin.ext (hζ.pow_inj i.2 j.2 h4)
 
   have hcard : Fintype.card (↥F' →ₐ[↥F] Ω) = Fintype.card (Fin ℓ) := by

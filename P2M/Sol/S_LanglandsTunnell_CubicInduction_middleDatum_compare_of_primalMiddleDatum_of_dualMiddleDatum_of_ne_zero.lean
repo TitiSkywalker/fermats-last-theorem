@@ -1,21 +1,18 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Mathlib
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mvPolynomial_forall_tsum_torus_apply_mul_eval_eq_of_mem_gl3CyclicSubspace
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mvPolynomial_forall_tsum_torus_apply_mul_eval_eq_of_mem_gl3CyclicSubspace
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_middleDatum_compare_of_primalMiddleDatum_of_dualMiddleDatum_of_ne_zero
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul
@@ -290,7 +287,7 @@ theorem weylPrime3_mul_iotaGL_diagUnits2 (α β : Kˣ) :
   simp only [Units.val_mul, coe_iotaGL, coe_diagUnits2, Units.val_inv_eq_inv_val]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, weylPrime3, Matrix.mul_apply, Fin.sum_univ_three, Matrix.GeneralLinearGroup.scalar, h2]
+    simp [embedMat2, weylPrime3, Matrix.mul_apply, Fin.sum_univ_three, h2]
   field_simp
 
 theorem iotaGL_mul_scalar (g : GL (Fin 2) K) (z : Kˣ) :
@@ -299,13 +296,13 @@ theorem iotaGL_mul_scalar (g : GL (Fin 2) K) (z : Kˣ) :
   simp only [Units.val_mul, coe_iotaGL]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three, Matrix.GeneralLinearGroup.scalar, mul_comm]
+    simp [embedMat2, Fin.sum_univ_three, Matrix.GeneralLinearGroup.scalar, mul_comm]
 
 theorem diagUnits2_mul (a b c d : Kˣ) : diagUnits2 a b * diagUnits2 c d = diagUnits2 (a * c) (b * d) := by
   apply Units.ext
-  simp only [Units.val_mul, coe_diagUnits2]
+  simp only [Units.val_mul]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem scalarPi_eq_diagUnits2 (π : K) (hπ : π ≠ 0) :
     scalarPi π hπ = diagUnits2 (Units.mk0 π hπ) (Units.mk0 π hπ) := by
@@ -415,7 +412,7 @@ theorem w0_mem_K2 {w₀ : G2 v} (hw₀ : (w₀ : Matrix (Fin 2) (Fin 2) (Fv v)) 
   have hinv : ((w₀⁻¹ : G2 v) : Matrix (Fin 2) (Fin 2) (Fv v)) = !![0, 1; 1, 0] := by
     rw [Matrix.coe_units_inv, hw₀]
     refine Matrix.inv_eq_left_inv ?_
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   refine mem_K2_of_entries v (fun i j => ?_) (fun i j => ?_)
   · rw [hw₀]; fin_cases i <;> fin_cases j <;> simp
   · rw [hinv]; fin_cases i <;> fin_cases j <;> simp
@@ -491,14 +488,14 @@ theorem weylPrime3_mul_iotaGL_w0 : (weylPrime3 : LocalGL3 v) * iotaGL (w0 v) = l
   apply Units.ext
   simp only [Units.val_mul, coe_iotaGL, coe_w0]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, longWeyl3, weylPrime3, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2, weylPrime3, Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem scalarPi_mul_comm {ϖ : v.adicCompletionIntegers ℚ} (hπ : (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) ≠ 0) (g : G2 v) :
     scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ * g = g * scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ := by
   apply Units.ext
-  simp only [Units.val_mul, UnramifiedWhittaker.scalarPi, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  simp only [Units.val_mul, UnramifiedWhittaker.scalarPi]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 theorem merge (V : LocalGL3 v → ℂ) (hVK : ∀ k ∈ K2 v, ∀ g : LocalGL3 v, V (g * iotaGL k) = V g) :
     (fun x : LocalGL3 v => V (x * (longWeyl3 * weylPrime3))) = fun x : LocalGL3 v => V (x * weylPrime3) := by
@@ -562,7 +559,7 @@ theorem reindex (A B : ℤ × ℤ → ℂ) (c : ℂ) (ℓ : ℕ)
     exact Prod.ext h.1 (by omega)
   have hgi : ∀ m : ℕ × ℕ, g (i m) = (c * Y ^ (2 * ℓ)) * f m := by
     intro m
-    simp only [hg, hf, hi, hBA]
+    simp only [hg, hf, hBA]
     have : (N - ℓ + (m.1 : ℤ) + ℓ, N - ℓ + ((m.2 + 2 * ℓ : ℕ) : ℤ) - ℓ) = (N + (m.1 : ℤ), N + (m.2 : ℤ)) := by
       ext <;> push_cast <;> ring
     rw [this, pow_add]
@@ -628,7 +625,7 @@ theorem scalar_core (cK m₁ Ji e₁ e₂ A xx om a₁ a₂ ε : ℂ) (hA : A �
       ε ^ 2 * (cK * 1 ^ 2 * 1 * m₁ ^ 2 * Ji * ε⁻¹ * A⁻¹ ^ ℓ * ((a₂ * A⁻¹ * xx) ^ ℓ)⁻¹ * e₁ * e₂) := by
   have e1 : a₁ * A⁻¹ * (A * A * xx) = a₁ * A * xx := by field_simp
   rw [e1]
-  simp only [mul_pow, inv_pow, mul_inv, inv_inv]
+  simp only [mul_pow, inv_pow, inv_inv]
   field_simp
 
 end Ws1.Middle.Compare

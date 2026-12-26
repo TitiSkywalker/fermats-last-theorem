@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_formallyUnramified_of_forall_lift_unique_of_isArtinianRing
 
 set_option autoImplicit false
@@ -181,24 +187,24 @@ theorem solution
       CommRingCat.ofHom ((algebraMap K (TrivSqZeroExt K K)).comp (algebraMap R K)) ≫
         CommRingCat.ofHom (TrivSqZeroExt.fstHom K K K).toRingHom := by
     ext x
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply, TrivSqZeroExt.algebraMap_eq_inl]
+    simp only [CommRingCat.hom_ofHom, RingHom.comp_apply, TrivSqZeroExt.algebraMap_eq_inl]
     show algebraMap S K (algebraMap R S x) = (TrivSqZeroExt.inl (algebraMap R K x) : TrivSqZeroExt K K).fst
     rw [TrivSqZeroExt.fst_inl, ← IsScalarTower.algebraMap_apply]
   have e1 : φ ≫ CommRingCat.ofHom (E3bU.liftOfDerivation D) =
       CommRingCat.ofHom ((algebraMap K (TrivSqZeroExt K K)).comp (algebraMap R K)) := by
     refine CommRingCat.hom_ext (RingHom.ext fun x => ?_)
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply, TrivSqZeroExt.algebraMap_eq_inl]
+    simp only [CommRingCat.hom_comp, RingHom.comp_apply, TrivSqZeroExt.algebraMap_eq_inl]
     exact E3bU.liftOfDerivation_algebraMap D x
   have e1' : CommRingCat.ofHom (E3bU.liftOfDerivation D) ≫ CommRingCat.ofHom (TrivSqZeroExt.fstHom K K K).toRingHom =
       CommRingCat.ofHom (algebraMap S K) := by
     ext x
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply]
+    simp only [CommRingCat.hom_comp, RingHom.comp_apply]
     exact E3bU.fst_liftOfDerivation D x
   have e2 : φ ≫ CommRingCat.ofHom (E3bU.lift₀ S K) =
       CommRingCat.ofHom ((algebraMap K (TrivSqZeroExt K K)).comp (algebraMap R K)) := by
     refine CommRingCat.hom_ext (RingHom.ext fun x => ?_)
     simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply, TrivSqZeroExt.algebraMap_eq_inl,
-      E3bU.lift₀, TrivSqZeroExt.inlHom_apply]
+      TrivSqZeroExt.inlHom_apply]
     show TrivSqZeroExt.inl (algebraMap S K (algebraMap R S x)) = _
     rw [← IsScalarTower.algebraMap_apply]
   have e2' : CommRingCat.ofHom (E3bU.lift₀ S K) ≫ CommRingCat.ofHom (TrivSqZeroExt.fstHom K K K).toRingHom =
@@ -214,4 +220,4 @@ theorem solution
     (by rw [← Spec.map_comp, e1]) (by rw [← Spec.map_comp, e1'])
     (by rw [← Spec.map_comp, e2]) (by rw [← Spec.map_comp, e2'])
   have := congrArg CommRingCat.Hom.hom (Spec.map_injective key)
-  simpa using this
+  exact this

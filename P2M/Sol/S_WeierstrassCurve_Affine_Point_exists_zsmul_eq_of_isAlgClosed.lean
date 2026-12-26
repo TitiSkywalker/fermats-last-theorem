@@ -1,32 +1,29 @@
-import Mathlib.NumberTheory.EllipticDivisibilitySequence
-import Mathlib.Algebra.Ring.NegOnePow
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.FieldSimp
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Point
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.FieldTheory.Separable
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.Logic.Embedding.Set
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Data.Set.Card
-import Mathlib.Algebra.Module.Torsion.Basic
-import Definitions.Def_WeierstrassCurve_EDSEngine
-import P2M.Util
+module
+public import Mathlib.NumberTheory.EllipticDivisibilitySequence
+public import Mathlib.Algebra.Ring.NegOnePow
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Sign
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import Mathlib.Algebra.Polynomial.Bivariate
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Point
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Definitions.Def_WeierstrassCurve_EDSEngine
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_Point_exists_zsmul_eq_of_isAlgClosed
 
 section PortGenNetIdentities
@@ -201,7 +198,7 @@ theorem isCoprime_Φ_ΨSq [IsAlgClosed K] [W.IsElliptic] {n : ℕ} (hn : 0 < n) 
     have h1 := congrArg (Polynomial.eval x₀) hΦdef
     rw [hΦ0] at h1
     simp only [eval_sub, eval_mul, eval_X, apply_ite (Polynomial.eval x₀), eval_one, hΨ0,
-      mul_zero, zero_sub] at h1
+      zero_sub] at h1
     linear_combination h1
   rcases mul_eq_zero.mp h0 with h12 | hG
   · rcases mul_eq_zero.mp h12 with hE | hF
@@ -298,7 +295,7 @@ theorem nsmul_surjective_charfree [IsAlgClosed K] [W.IsElliptic] {n : ℕ} (hpos
       (by rw [degree_quadratic one_ne_zero]; norm_num)
     refine ⟨y, ?_⟩
     rw [WeierstrassCurve.Affine.equation_iff]
-    simp only [IsRoot, eval_add, eval_mul, eval_pow, eval_C, eval_X, one_mul] at hy
+    simp only [IsRoot, eval_add, eval_mul, eval_pow, eval_C, eval_X] at hy
     linear_combination hy
   have h₀ : (W.baseChange K).toAffine.Nonsingular x₀ y₀ :=
     WeierstrassCurve.Affine.equation_iff_nonsingular.mp hy₀

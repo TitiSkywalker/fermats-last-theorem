@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_NumberField_Completion_Finite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_Completion_Finite
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_norm_apply_units_eq_one_of_valuation_eq_one_and_exists_isOpen_subgroup_apply_eq_one
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem complex_eq_one_of_norm_eq_one_of_forall_re_pow_two_pow_pos (z : ℂ) (hz
     have hsq : z ^ (2 ^ (k + 1)) = z ^ (2 ^ k) * z ^ (2 ^ k) := by rw [pow_succ, pow_mul, sq]
     rw [hsq, Complex.mul_re]
     have := hsum k
-    nlinarith [this]
+    linarith [this]
   have hle : ∀ k : ℕ, (z ^ (2 ^ k)).re ≤ 1 := fun k =>
     ((abs_le.mp (Complex.abs_re_le_norm (z ^ (2 ^ k)))).2).trans (hnorm k).le
   have hgap : ∀ k : ℕ, (2 : ℝ) ^ k * (1 - z.re) ≤ 1 - (z ^ (2 ^ k)).re := by
@@ -73,7 +79,7 @@ def unitSphere : Subgroup (v.adicCompletion K)ˣ where
 theorem sphere_eq :
     {x : v.adicCompletion K | (Valued.v).restrict x = 1} = {x : v.adicCompletion K | Valued.v x = 1} := by
   ext x
-  simp only [Set.mem_setOf_eq, Valuation.restrict_eq_one_iff]
+  simp only [Valuation.restrict_eq_one_iff]
 
 theorem isClosed_sphere_one : IsClosed {x : v.adicCompletion K | Valued.v x = 1} := by
   rw [← sphere_eq]
@@ -176,7 +182,7 @@ theorem exists_isOpen_subgroup_apply_eq_one
     have hall : ∀ k : ℕ, 0 < ((((χ (s : (v.adicCompletion K)ˣ) : ℂˣ) : ℂ)) ^ (2 ^ k)).re := by
       intro k
       have hk := hHW₀ _ (pow_mem hs (2 ^ k))
-      simp only [hW₀def, Set.mem_setOf_eq, Subgroup.coe_pow, map_pow, Units.val_pow_eq_pow_val] at hk
+      simp only [hW₀def, Set.mem_setOf_eq, Subgroup.coe_pow, map_pow] at hk
       exact hk
     have hn1 : ‖((χ (s : (v.adicCompletion K)ˣ) : ℂˣ) : ℂ)‖ = 1 :=
       norm_apply_eq_one_of_mem_unitSphere K v χ hχ _ s.2

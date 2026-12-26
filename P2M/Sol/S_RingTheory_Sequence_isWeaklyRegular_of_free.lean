@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_RingTheory_Sequence_isWeaklyRegular_of_free_aux
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_RingTheory_Sequence_isWeaklyRegular_of_free_aux
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingTheory_Sequence_isWeaklyRegular_of_free
 
 open scoped Pointwise TensorProduct

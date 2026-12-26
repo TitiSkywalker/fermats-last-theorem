@@ -1,20 +1,24 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_one_iff_isInvertible
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_mono_whiskerLeft_moduleIota
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_range_moduleIota_app_and_injective
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_whiskerLeft_app_tensorSections
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_rightUnitor_hom_app_tensorSections
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_pullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_hom_app_pullbackLocalSection_toUnitSection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+public import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_one_iff_isInvertible
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_mono_whiskerLeft_moduleIota
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_range_moduleIota_app_and_injective
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_whiskerLeft_app_tensorSections
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_rightUnitor_hom_app_tensorSections
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_pullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_hom_app_pullbackLocalSection_toUnitSection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_comp_whiskerLeft_moduleIota_eq_of_pullbackSection_ker_eq_zero
 attribute [-instance] AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal'
 attribute [-simp] PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app
@@ -104,7 +108,7 @@ theorem φ_app_map (s : 𝟙_ X.Modules ⟶ L) {V W : X.Opens} (h : W ≤ V) (t 
   have ns := s.mapPresheaf.naturality (homOfLE h).op
   have e1 := congrArg (fun k => k t) nφ
   have e2 := congrArg (fun k => k (Scheme.Modules.unitSection V)) ns
-  simp only [CategoryTheory.comp_apply, Scheme.Modules.mapPresheaf_app, Opposite.unop_op] at e1 e2
+  simp only [CategoryTheory.comp_apply, Scheme.Modules.mapPresheaf_app] at e1 e2
   rw [e1, ht, ← e2, Scheme.Modules.map_unitSection]
 
 theorem exists_global_lift (hL : Scheme.Modules.IsInvertible L) (s : 𝟙_ X.Modules ⟶ L) (hs : Scheme.Modules.pullbackSection f s = 0) :
@@ -136,7 +140,7 @@ theorem exists_global_lift (hL : Scheme.Modules.IsInvertible L) (s : 𝟙_ X.Mod
   have ns := s.mapPresheaf.naturality (homOfLE (le_top (a := U i))).op
   have e1 := congrArg (fun k => k t) nφ
   have e2 := congrArg (fun k => k (Scheme.Modules.unitSection ⊤)) ns
-  simp only [CategoryTheory.comp_apply, Scheme.Modules.mapPresheaf_app, Opposite.unop_op] at e1 e2
+  simp only [CategoryTheory.comp_apply, Scheme.Modules.mapPresheaf_app] at e1 e2
   rw [← e1, hti, htU i, ← e2, Scheme.Modules.map_unitSection]
 
 theorem exists_hom_of_section (hL : Scheme.Modules.IsInvertible L) (s : 𝟙_ X.Modules ⟶ L) (t : Γ(L ⊗ f.ker.module, ⊤))
@@ -175,7 +179,7 @@ theorem exists_hom_of_section (hL : Scheme.Modules.IsInvertible L) (s : 𝟙_ X.
   have ns := s.mapPresheaf.naturality (homOfLE (le_top (a := U))).op
   have e1 := congrArg (fun k => k t) nφ
   have e2 := congrArg (fun k => k (Scheme.Modules.unitSection ⊤)) ns
-  simp only [CategoryTheory.comp_apply, Scheme.Modules.mapPresheaf_app, Opposite.unop_op] at e1 e2
+  simp only [CategoryTheory.comp_apply, Scheme.Modules.mapPresheaf_app] at e1 e2
   rw [e1, ht, ← e2, Scheme.Modules.map_unitSection]
 
 end LiftAux

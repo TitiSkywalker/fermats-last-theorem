@@ -1,10 +1,15 @@
-import Mathlib
-import Theorems.Thm_IsIntegralClosure_finite_of_finiteType
-import Theorems.Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
-import Theorems.Thm_Algebra_ringKrullDim_eq_toENat_trdeg_of_finiteType
-import Theorems.Thm_Algebra_IsIntegral_ringKrullDim_le_of_injective
-import Theorems.Thm_ringKrullDim_le_of_ringHom_isIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsIntegralClosure_finite_of_finiteType
+public import Theorems.Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
+public import Theorems.Thm_Algebra_ringKrullDim_eq_toENat_trdeg_of_finiteType
+public import Theorems.Thm_Algebra_IsIntegral_ringKrullDim_le_of_injective
+public import Theorems.Thm_ringKrullDim_le_of_ringHom_isIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isFinite_isIntegrallyClosed_stalk_isIso_morphismRestrict_of_isIntegral
 
 set_option autoImplicit false
@@ -263,7 +268,7 @@ theorem chart (U : Y.Opens) (hU : IsAffineOpen U) :
           hU.fromSpec := by
   letI := ((Y.fromSpecStalk (genericPoint Y)).app U).hom.toAlgebra
   refine ⟨(Y.fromSpecStalk (genericPoint Y)).normalizationOpenCover.f ⟨U, hU⟩,
-    by exact (Y.fromSpecStalk (genericPoint Y)).normalizationOpenCover.map_prop ⟨U, hU⟩, ?_, ?_⟩
+    (Y.fromSpecStalk (genericPoint Y)).normalizationOpenCover.map_prop ⟨U, hU⟩, ?_, ?_⟩
   · have h := (Y.fromSpecStalk (genericPoint Y)).fromNormalization_preimage ⟨U, hU⟩
     change (Y.fromSpecStalk (genericPoint Y)).fromNormalization ⁻¹ᵁ U = _ at h
     rw [h]

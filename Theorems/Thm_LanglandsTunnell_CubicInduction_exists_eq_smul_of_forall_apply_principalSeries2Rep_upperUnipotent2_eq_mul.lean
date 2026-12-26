@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_exists_eq_smul_of_forall_apply_principalSeries2Rep_upperUnipotent2_eq_mul
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_exists_eq_smul_of_forall_apply_principalSeries2Rep_upperUnipotent2_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

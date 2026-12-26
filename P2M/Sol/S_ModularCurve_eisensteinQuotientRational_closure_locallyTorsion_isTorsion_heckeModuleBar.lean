@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_JZeroTorsionFinite
-import Definitions.Def_ModularCurve_EisensteinIdeal
-import Theorems.Thm_Submodule_Quotient_isOfFinAddOrder_of_forall_isMaximal_of_subalgebra_fg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ModularCurve_JZeroTorsionFinite
+public import Definitions.Def_ModularCurve_EisensteinIdeal
+public import Theorems.Thm_Submodule_Quotient_isOfFinAddOrder_of_forall_isMaximal_of_subalgebra_fg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eisensteinQuotientRational_closure_locallyTorsion_isTorsion_heckeModuleBar
 
 open ModularCurve AlgebraicCurve

@@ -1,18 +1,22 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Definitions.Def_CerednikDrinfeld_CartierQuadruple
-import Theorems.Thm_MvFormalGroup_CartierModule_length_quotient_range_mapLinear_eq_of_finrank_eq_pow
-import Theorems.Thm_MvFormalGroup_CartierModule_map_injective_of_finite_quotient
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isHomogeneousVBasis_of_isSpecial_field
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecialCartierModule_toGradedCartierModuleData
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Definitions.Def_CerednikDrinfeld_CartierQuadruple
+public import Theorems.Thm_MvFormalGroup_CartierModule_length_quotient_range_mapLinear_eq_of_finrank_eq_pow
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isHomogeneousVBasis_of_isSpecial_field
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecialCartierModule_toGradedCartierModuleData
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_length_gradedSubmodule_quotient_map_varpiLinear_eq_one_of_isSpecial_of_hasHeight
 attribute [-instance] instTopologicallyFGOfFiniteType MvFormalGroup.SeriesPoint.instAddCommGroup MvFormalGroup.SeriesPoint.instNeg MvFormalGroup.SeriesPoint.instAdd MvFormalGroup.SeriesPoint.instZero MvFormalGroup.WittLaw.charP_mvPowerSeries MvFormalGroup.SeriesPoint.instAddGroup
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply MvFormalGroup.BigWittLaw.projPoly_zero MvFormalGroup.BigWittLaw.constantCoeff_frobFactor MvFormalGroup.BigWittLaw.constantCoeff_geomSeries MvFormalGroup.BigWittLaw.wittCoordFam_apply MvFormalGroup.BigWittLaw.wittCoord_zero MvFormalGroup.BigWittLaw.constantCoeff_killProd MvFormalGroup.BigWittLaw.constantCoeff_genSeries MvFormalGroup.BigWittLaw.coeff_genSeries_zero MvFormalGroup.BigWittLaw.frobFam_apply MvFormalGroup.BigWittLaw.coeff_genSeries_succ MvFormalGroup.BigWittLaw.projFam_apply MvFormalGroup.WittLaw.pairSeries_one MvFormalGroup.SeriesPoint.val_neg MvFormalGroup.WittLaw.coe_verPt MvFormalGroup.WittLaw.coeff_curveTautPt MvFormalGroup.WittLaw.coe_wittSMulPt MvFormalGroup.WittLaw.coe_frobPt MvFormalGroup.WittLaw.coeff_tautPt MvFormalGroup.WittLaw.coe_add_coeff MvFormalGroup.SeriesPoint.val_substPt MvFormalGroup.WittLaw.coeff_frobPt MvFormalGroup.WittLaw.pairSeries_zero MvFormalGroup.WittLaw.coeff_teichPt MvFormalGroup.SeriesPoint.val_mapPt MvFormalGroup.CartierModule.val_evalPtFun MvFormalGroup.CartierModule.presPiHom_apply MvFormalGroup.SeriesPoint.val_zero MvFormalGroup.SeriesPoint.val_add MvFormalGroup.CartierModule.val_evalPt MvFormalGroup.WittLaw.coeff_substPt MvFormalGroup.SeriesPoint.mk.injEq MvFormalGroup.SeriesPoint.mk.sizeOf_spec
@@ -62,7 +66,7 @@ theorem length_quot_eq_add (A B C : Submodule R M) (hCB : C ≤ B) (hBA : B ≤ 
     · rintro ⟨y, hy⟩
       obtain ⟨b, rfl⟩ := Submodule.Quotient.mk_surjective _ y
       rw [Submodule.mapQ_apply, Submodule.Quotient.eq] at hy
-      have hba : ((b : ↥B) : M) - (a : M) ∈ C := by simpa using hy
+      have hba : ((b : ↥B) : M) - (a : M) ∈ C := hy
       have hb : ((b : ↥B) : M) ∈ B := b.2
       have : (a : M) = (b : M) - (((b : ↥B) : M) - (a : M)) := by abel
       rw [Submodule.coe_subtype, this]
@@ -145,7 +149,7 @@ theorem vImg_piece_le (D : GradedCartierModuleData p K j) (i : Fin 2) :
 theorem map_varpi_vImg (D : GradedCartierModuleData p K j) (S : Submodule 𝕎 D.M) :
     (vImg D S).map D.varpi = vImg D (S.map D.varpi) := by
   ext z
-  simp only [mem_vImg_iff, Submodule.mem_map]
+  simp only [Submodule.mem_map]
   constructor
   · rintro ⟨_, ⟨a, ha, rfl⟩, rfl⟩
     exact ⟨D.varpi a, ⟨a, ha, rfl⟩, (D.varpi_verschiebung a).symm⟩
@@ -233,7 +237,7 @@ theorem verschiebung_ne_basis (D : GradedCartierModuleData p K j)
   intro h
   obtain ⟨cy, -, huniq⟩ := hγ.2 (γ i)
   have h1 : ((fun k => if k = i then (1 : K) else 0), (0 : D.M)) = cy :=
-    huniq _ (by fin_cases i <;> simp [Fin.sum_univ_two])
+    huniq _ (by fin_cases i <;> simp)
   have h2 : ((fun _ => (0 : K)), y) = cy :=
     huniq _ (by simp [h])
   have := congrArg (fun q => q.1 i) (h1.trans h2.symm)

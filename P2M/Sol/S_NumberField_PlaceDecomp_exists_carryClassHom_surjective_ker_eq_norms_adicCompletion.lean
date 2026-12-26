@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_GroupCohomology_CyclicCarry
-import Theorems.Thm_NumberField_PlaceDecomp_forall_smul_eq_iff_mem_range_adicCompletionSemialgHom
-import Theorems.Thm_groupCohomology_exists_carry_H2pi_eq
-import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
-import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
-import Theorems.Thm_NumberField_PlaceDecomp_exists_fundamentalClass_units_adicCompletion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_GroupCohomology_CyclicCarry
+public import Theorems.Thm_NumberField_PlaceDecomp_forall_smul_eq_iff_mem_range_adicCompletionSemialgHom
+public import Theorems.Thm_groupCohomology_exists_carry_H2pi_eq
+public import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
+public import Theorems.Thm_NumberField_PlaceDecomp_exists_fundamentalClass_units_adicCompletion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_PlaceDecomp_exists_carryClassHom_surjective_ker_eq_norms_adicCompletion
 attribute [-instance] ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
 attribute [-simp] IsLocalRing.principalUnits_zero groupCohomology.Cores.Transversal.mk.sizeOf_spec groupCohomology.Cores.Transversal.mk.injEq
@@ -72,10 +76,10 @@ theorem natCard_eq_natCard_res_top {G : Type} [Group G] {Mu : Type} [CommGroup M
     (fun y => (groupCohomology.map eT (𝟙 (Rep.res eT (Rep.res (⊤ : Subgroup G).subtype A))) n).hom y)
     (fun x => ?_) (fun y => ?_))
   · have hz := congrArg (fun T => (ModuleCat.Hom.hom T) x) key1
-    simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at hz
+    simp only [ModuleCat.hom_comp] at hz
     exact hz
   · have hz := congrArg (fun T => (ModuleCat.Hom.hom T) y) key2
-    simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at hz
+    simp only [ModuleCat.hom_comp] at hz
     exact hz
 
 end NumberField.PlaceDecomp.NormIndexCyc

@@ -1,10 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedCommutant
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_relIndex_span_range_mul_norm_det_eq_one_of_forall_mem_span
-import Theorems.Thm_AutomorphicForm_exists_homeomorph_twistedCommutant_map_mul_scalar_forall_coe_eq_sum_map_tmul_of_linearIndependent
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedCommutant
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_relIndex_span_range_mul_norm_det_eq_one_of_forall_mem_span
+public import Theorems.Thm_AutomorphicForm_exists_homeomorph_twistedCommutant_map_mul_scalar_forall_coe_eq_sum_map_tmul_of_linearIndependent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_relIndex_conj_map_integers_sq_mul_norm_det_trace_eq_norm_sixteen_mul_relIndex_sq
 
 set_option autoImplicit false
@@ -100,7 +104,7 @@ theorem gram_linComb {ι : Type} [Fintype ι] (u : ι → Matrix (Fin 2) (Fin 2)
   rw [gram_apply, Matrix.mul_apply]
   simp only [Matrix.mul_apply, Matrix.transpose_apply, gram_apply]
   rw [bf_sum_left]
-  simp only [bf_smul_left, bf_sum_right, bf_smul_right, Finset.mul_sum, Finset.sum_mul]
+  simp only [bf_smul_left, bf_sum_right, bf_smul_right, Finset.sum_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => ?_
   ring
@@ -188,7 +192,7 @@ theorem gram_conjMap_single [FiniteDimensional K L] (y y' : Matrix (Fin 2) (Fin 
       (Module.finrank K L : A) • Equiv.Perm.permMatrix A (Equiv.prodComm (Fin 2) (Fin 2)) := by
   ext ⟨a, b⟩ ⟨c, d⟩
   rw [gram_apply, bf, Matrix.smul_apply]
-  dsimp only [Equiv.Perm.permMatrix]
+  dsimp only
   simp only [PEquiv.toMatrix_apply, Equiv.toPEquiv_apply, Option.mem_def, Equiv.prodComm_apply, Prod.swap_prod_mk,
     Option.some.injEq, Prod.mk.injEq]
   unfold conjMap
@@ -327,7 +331,7 @@ theorem span_range_coe_eq_map {W : Submodule (v.adicCompletion K) (Matrix (Fin 2
     rfl
   rw [h]
   ext X
-  simp only [Submodule.mem_toAddSubgroup, Submodule.mem_map, AddSubgroup.mem_map]
+  simp only [Submodule.mem_toAddSubgroup, Submodule.mem_map]
   constructor
   · rintro ⟨w, hw, rfl⟩; exact ⟨w, hw, rfl⟩
   · rintro ⟨w, hw, rfl⟩; exact ⟨w, hw, rfl⟩

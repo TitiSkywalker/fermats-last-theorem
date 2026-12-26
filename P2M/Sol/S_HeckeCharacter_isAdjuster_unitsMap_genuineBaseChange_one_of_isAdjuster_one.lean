@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCharacter_isAdjuster_unitsMap_genuineBaseChange_one_of_isAdjuster_one
 
 set_option autoImplicit false
@@ -10,6 +16,7 @@ open scoped IsMulCommutative
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 160000
 set_option Elab.async false
+set_option Elab.async true
 set_option maxSynthPendingDepth 3
 
 namespace P2mS25BADJ

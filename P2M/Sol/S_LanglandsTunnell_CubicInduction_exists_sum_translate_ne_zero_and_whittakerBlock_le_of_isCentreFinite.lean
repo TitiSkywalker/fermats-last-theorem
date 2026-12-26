@@ -1,13 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicFourier
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_sum_translate_whittaker_ne_zero_and_whittakerBlock_empty_le_of_isCentreFinite
-import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_sum_translate_whittaker_ne_zero_and_whittakerBlock_empty_le_of_isCentreFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_sum_translate_ne_zero_and_whittakerBlock_le_of_isCentreFinite
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableHeightOneSpectrumRingOfIntegers_definitions instCountableHeightOneSpectrumRingOfIntegersRat_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar
@@ -230,7 +231,7 @@ private theorem mapMatrix_upperUnipotent3_val {A B : Type*} [CommRing A] [CommRi
     f.mapMatrix ((upperUnipotent3 x y z : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A) =
       ((upperUnipotent3 (f x) (f y) (f z) : GL (Fin 3) B) : Matrix (Fin 3) (Fin 3) B) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, RingHom.mapMatrix_apply, Matrix.map_apply]
+  fin_cases i <;> fin_cases j <;> simp [RingHom.mapMatrix_apply, Matrix.map_apply]
 
 private theorem finAdeleEval_mapMatrix_upperUnipotent3 (w : HeightOneSpectrum (𝓞 ℚ)) (X Y Z : AdeleRing (𝓞 ℚ) ℚ) :
     (AdelicLevel.finAdeleEval (𝓞 ℚ) ℚ w).mapMatrix ((AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix
@@ -280,7 +281,7 @@ variable {A : Type*} [CommRing A]
 private theorem upperUnipotent3_mul_upperUnipotent3 (x y z x' y' z' : A) :
     upperUnipotent3 x y z * upperUnipotent3 x' y' z' = upperUnipotent3 (x + x') (y + y') (z + z' + x * y') := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
   all_goals ring
 
 private theorem upperUnipotent3_eq_radicalP21_mul_iotaGL (x y z : A) :
@@ -294,7 +295,7 @@ private theorem radicalP21_mul_iotaGL_mul_radicalP21 (w : Fin 2 → A) (h : GL (
         (radicalP21 w * iotaGL h) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [radicalP21, upperUnipotent3, embedMat2, Units.val_mul, Matrix.mul_apply, Matrix.mulVec, dotProduct,
+    simp [radicalP21, embedMat2, Units.val_mul, Matrix.mul_apply, Matrix.mulVec, dotProduct,
       Fin.sum_univ_two, Fin.sum_univ_three]
   all_goals ring
 
@@ -305,7 +306,7 @@ private theorem radicalP21_mul_iotaGL_mul_upperUnipotent3 (w : Fin 2 → A) (h :
         (radicalP21 w * iotaGL h) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [radicalP21, upperUnipotent3, embedMat2, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, h10,
+    simp [radicalP21, embedMat2, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, h10,
       h11]
   all_goals ring
 
@@ -330,13 +331,13 @@ private theorem exists_eq_upper_mul_lower (h : GL (Fin 2) F) (h11 : (h : Matrix 
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
     all_goals first | ring1 | (field_simp <;> ring1)
   · ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
     all_goals first | ring1 | (field_simp <;> ring1)
   · ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
     all_goals first | ring1 | (field_simp <;> ring1)
   · ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
     all_goals first | ring1 | field_simp
   · ext i j
     fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two]
@@ -378,7 +379,7 @@ private theorem iotaGL_mem_localMaximalCompact3_of_lower (c : GL (Fin 2) (p.adic
   · rw [coe_iotaGL, hc'val]
     fin_cases i <;> fin_cases j <;> simp [embedMat2, h10, h11]
   · rw [← map_inv, coe_iotaGL, hc'inv]
-    fin_cases i <;> fin_cases j <;> simp [embedMat2, map_div₀, map_inv₀, h10, h11]
+    fin_cases i <;> fin_cases j <;> simp [embedMat2, map_div₀, h10, h11]
 
 private theorem exists_upperUnipotent3_mul_of_unit (w : Fin 2 → p.adicCompletion ℚ)
     (b : GL (Fin 2) (p.adicCompletion ℚ))
@@ -405,12 +406,12 @@ private theorem exists_upperUnipotent3_mul_of_unit (w : Fin 2 → p.adicCompleti
     · rw [coe_iotaGL, hdval]
       fin_cases i <;> fin_cases j <;> simp [embedMat2, h00]
     · rw [← map_inv, coe_iotaGL, hdinv]
-      fin_cases i <;> fin_cases j <;> simp [embedMat2, map_inv₀, h00]
+      fin_cases i <;> fin_cases j <;> simp [embedMat2, h00]
   have hb : iotaGL b = upperUnipotent3 (M 0 1) 0 0 * iotaGL d := by
     ext i j
     rw [Units.val_mul, coe_iotaGL, coe_iotaGL, hM, hdval]
     fin_cases i <;> fin_cases j <;>
-      simp [embedMat2, upperUnipotent3, Matrix.mul_apply, Fin.sum_univ_three, h10, h11]
+      simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three, h10, h11]
   refine ⟨0 + M 0 1, w 1 + 0, w 0 + 0 + 0 * 0, iotaGL d * k, mul_mem hd hk, ?_⟩
   rw [hb, radicalP21, ← upperUnipotent3_mul_upperUnipotent3]
   simp only [mul_assoc]
@@ -582,7 +583,7 @@ private theorem iotaGL_mem_localMaximalCompact3_of_entries (u : GL (Fin 2) (p.ad
   · rw [coe_iotaGL, hU]
     fin_cases i <;> fin_cases j <;> simp [embedMat2] <;> exact hu' _ _
   · rw [← map_inv, coe_iotaGL, hinv]
-    fin_cases i <;> fin_cases j <;> simp [embedMat2, map_mul, map_inv₀, hdet] <;> exact hu' _ _
+    fin_cases i <;> fin_cases j <;> simp [embedMat2, map_mul, hdet] <;> exact hu' _ _
 
 private theorem IsLevel.mono {ϖ : p.adicCompletion ℚ} (hϖ0 : ϖ ≠ 0) (hϖ1 : Valued.v ϖ < 1) {n N : ℕ} (hnN : n ≤ N)
     {k : GL (Fin 3) (p.adicCompletion ℚ)} (hk : IsLevel p ϖ N k) : IsLevel p ϖ n k := by
@@ -700,9 +701,9 @@ private theorem isLevel_conj_iotaGL_lower {ϖ : p.adicCompletion ℚ} (hϖ0 : ϖ
     intro i j
     fin_cases i <;> fin_cases j
     · simpa using e00
-    · simpa using e01
-    · simpa using e10
-    · simpa using e11
+    · exact e01
+    · exact e10
+    · exact e11
   refine ⟨iotaGL_mem_localMaximalCompact3_of_entries p u (fun i j => ?_) ?_, isLevel_iotaGL_of_entries p u hlev⟩
   · have h := hlev i j
     have hone : (1 : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) i j ∈ p.adicCompletionIntegers ℚ := by
@@ -732,7 +733,7 @@ private theorem upperUnipotent3_neg_mul_radicalP21_mul_upperUnipotent3 {A : Type
     upperUnipotent3 (-x) 0 0 * radicalP21 y * upperUnipotent3 x 0 0 = radicalP21 ![y 0 - x * y 1, y 1] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [radicalP21, upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+    simp [radicalP21, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
   all_goals ring
 
 private theorem isOpen_setOf_isLevel (ϖ : p.adicCompletion ℚ) (n : ℕ) :
@@ -1173,7 +1174,7 @@ private theorem exists_testFunction_box (S : Finset (HeightOneSpectrum (𝓞 ℚ
     refine ⟨(hreal' x).1, ?_⟩
     rcases hcases x with ⟨-, h⟩ | ⟨-, h⟩
     · rw [h]
-    · rw [h]; simpa using (hreal x).1
+    · rw [h]; exact (hreal x).1
 
   have hre : (fun x => (Φ' x).re) = (integralBox S A).indicator fun x => (Φ x).re := by
     funext x
@@ -1360,7 +1361,7 @@ private theorem bottomRowUnit_mem_localMaximalCompact3 {ϖ : p.adicCompletion �
   · rw [coe_bottomRowUnit]
     fin_cases i <;> fin_cases j <;> simp [ha', hb', hvd]
   · rw [coe_bottomRowUnit_inv]
-    fin_cases i <;> fin_cases j <;> simp [map_div₀, map_inv₀, Valuation.map_neg, ha', hb', hvd]
+    fin_cases i <;> fin_cases j <;> simp [map_inv₀, Valuation.map_neg, ha', hb', hvd]
 
 private theorem inv_mul_bottomRowUnit_sub_one_mem {ϖ a b d : p.adicCompletion ℚ} (hd : d ≠ 0)
     (ha : ϖ⁻¹ * a ∈ p.adicCompletionIntegers ℚ) (hb : ϖ⁻¹ * b ∈ p.adicCompletionIntegers ℚ)
@@ -1408,7 +1409,7 @@ private theorem exists_radicalP21_mul_iotaGL_mul_of_bottomRow {ϖ : p.adicComple
     rw [Matrix.det_fin_three, hbot0, hbot1, hbot2]
     rw [Matrix.det_fin_two] at hzero
     simp only [hM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one] at hzero
+      Matrix.empty_val'] at hzero
     linear_combination hzero
   refine ⟨![(π : Matrix (Fin 3) (Fin 3) (p.adicCompletion ℚ)) 0 2,
       (π : Matrix (Fin 3) (Fin 3) (p.adicCompletion ℚ)) 1 2],
@@ -1708,7 +1709,7 @@ private theorem surgery_coreA
       (fun j => ((h : M₂) *ᵥ ![y₁ j, 0]) 1)
       (fun j => ((h : M₂) *ᵥ ![y₁ j, 0]) 0)
       (fun j => by rw [htA1]; exact hconjA _) g hg' (fun j₁ => by
-        simp only [hU₂, hU₃, Set.mem_setOf_eq]
+        simp only [hU₂, Set.mem_setOf_eq]
         intro m₂ m₃
         rw [word_comm₂ κ (tB m₃) (tA2 m₂) k (tA1 j₁)]
         exact hVA (j₁, m₂, m₃))
@@ -1745,7 +1746,7 @@ private theorem surgery_coreA
       (by rw [hg', mul_one, mul_assoc]) (by
         simp only [hU₂, hU₃, Set.mem_setOf_eq, inv_one, one_mul, inv_mul_cancel, mul_one]
         exact fun _ _ => hU1) ?_
-    · simp only [hU₂, hU₃, Set.mem_setOf_eq]
+    · simp only [hU₂, Set.mem_setOf_eq]
       intro j₂ j₃
       have key := habs _ (Subgroup.mul_mem _ (Subgroup.mul_mem _ (Subgroup.inv_mem _ (hVC (j₂, j₃))) huK)
         (hVC (j₂, j₃))) (huL.conj p (hVC (j₂, j₃)))
@@ -1753,7 +1754,7 @@ private theorem surgery_coreA
         show (tA2 j₂)⁻¹ * (radicalP21 ![y₀, 0] : G₃) * tA2 j₂ = radicalP21 ![y₀, 0] from by
           rw [htA2]; exact hradcomm _ _, hBconjrad]
       simpa using key
-    · simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using hne
+    · simpa [dotProduct, Fin.sum_univ_two] using hne
 
   have hP2 : ϖ ^ (n₀ + 1) * (h : M₂) 1 1 ∉ 𝒪ₚ →
       whittaker3 𝓟 psiQ ψ₃ g = 0 := by
@@ -1771,7 +1772,7 @@ private theorem surgery_coreA
       isLevel_radicalP21 p fun i => by
         fin_cases i
         · simpa [mul_neg] using neg_mem (hxy j)
-        · simpa using hy₀n
+        · exact hy₀n
     refine whittaker3_eq_zero_of_psiV_ne_one p ψ₃ hψ₃c hψ₃a U₃ hψ₃U (k * κ) q₀ 1 (radicalP21 ![0, y₀]) 0
       (((h : M₂) *ᵥ ![0, y₀]) 1)
       (((h : M₂) *ᵥ ![0, y₀]) 0) (hconjA _) ?_ g
@@ -1783,7 +1784,7 @@ private theorem surgery_coreA
       have key := habs _ (Subgroup.mul_mem _ (Subgroup.mul_mem _ (Subgroup.inv_mem _ (hVD j₃).1) (hu''K j₃))
         (hVD j₃).1) ((hu''L j₃).conj p (hVD j₃).1)
       rw [word_conj₁ κ (tB j₃) k (radicalP21 ![0, y₀]), hBconjrad]
-      simpa using key
+      exact key
     · simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using hne
   exact ⟨hA1, hA2, hP1, hP2⟩
 
@@ -1973,7 +1974,7 @@ private theorem exists_surgery (κ : GL (Fin 3) (p.adicCompletion ℚ)) (hκ : �
     refine ⟨by rw [hA1, hA2, hB1], ?_⟩
 
     have htv : Valued.v ((b : M₂) 0 0) = 1 :=
-      valued_eq_one_of_sub_one_lt p (valued_sub_one_lt_of_level p hϖ0 hϖ1 (n := 0) (by simpa using htL))
+      valued_eq_one_of_sub_one_lt p (valued_sub_one_lt_of_level p hϖ0 hϖ1 (n := 0) (htL))
     obtain ⟨x, y, z, k', hk', hcell⟩ := exists_upperUnipotent3_mul_of_unit p w b hb10 hb11 htv (iotaGL c) hcK
     exact ⟨x, y, z, k', hk', by rw [hbc, MonoidHom.map_mul, ← mul_assoc, hcell]⟩
   ·
@@ -2017,7 +2018,7 @@ section ShellCondition
 private theorem upperUnipotent3_mul_upperUnipotent3' {A : Type*} [CommRing A] (x y z x' y' z' : A) :
     upperUnipotent3 x y z * upperUnipotent3 x' y' z' = upperUnipotent3 (x + x') (y + y') (z + z' + x * y') := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
   all_goals ring
 
 private theorem upperUnipotent3_inv' {A : Type*} [CommRing A] (x y z : A) :
@@ -2084,7 +2085,7 @@ private theorem isOpen_setOf_inShellAt (p : HeightOneSpectrum (𝓞 ℚ)) :
       ⋃ (x : p.adicCompletion ℚ) (y : p.adicCompletion ℚ) (z : p.adicCompletion ℚ),
         (upperUnipotent3 x y z * ·) '' (localMaximalCompact3 (𝓞 ℚ) ℚ p : Set (GL (Fin 3) (p.adicCompletion ℚ))) := by
     ext g
-    simp only [InShellAt, Set.mem_setOf_eq, Set.mem_preimage, Set.mem_iUnion, Set.mem_image, SetLike.mem_coe]
+    simp only [InShellAt, Set.mem_setOf_eq, Set.mem_preimage, Set.mem_iUnion, SetLike.mem_coe]
     constructor
     · rintro ⟨x, y, z, k, hk, hg⟩
       exact ⟨x, y, z, k, hk, hg.symm⟩
@@ -2356,7 +2357,7 @@ private theorem main
           exact pow_lt_one₀ zero_le' (hϖ1 p) (Nat.succ_ne_zero _)
         have hrow := bottomRow_mul_inv_congr p (componentAt3 (𝓞 ℚ) ℚ p g) (κ p) (hκK p) hgp
         obtain ⟨w, h, k, hkK, hkN, hdec⟩ := exists_radicalP21_mul_iotaGL_mul_of_bottomRow p hϖ'0 hϖ'1
-          (componentAt3 (𝓞 ℚ) ℚ p g * (κ p)⁻¹) (by simpa using hrow 0) (by simpa using hrow 1) (by simpa using hrow 2)
+          (componentAt3 (𝓞 ℚ) ℚ p g * (κ p)⁻¹) (by simpa using hrow 0) (by simpa using hrow 1) (hrow 2)
         have hkN' : IsLevel p (ϖ p) N' k := IsLevel.mono p (hϖ0 p) (hϖ1 p) (Nat.le_succ N') hkN
         have hgdec : componentAt3 (𝓞 ℚ) ℚ p g = radicalP21 w * iotaGL h * k * κ p := by
           rw [← hdec, inv_mul_cancel_right]

@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_Matrix_SpecialLinearGroup_closure_diagonal_unipotent_weyl_eq_top
-import Theorems.Thm_RatAdele_denseRange_algebraMap_add_adeleSingleAt
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_Matrix_SpecialLinearGroup_closure_diagonal_unipotent_weyl_eq_top
+public import Theorems.Thm_RatAdele_denseRange_algebraMap_add_adeleSingleAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_SmoothCuspRealizationAt_not_exists_forall_apply_mul_heckeGen_eq_of_continuous
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
@@ -74,7 +79,7 @@ private theorem heckeGen_eq_E (v : HeightOneSpectrum (𝓞 ℚ)) :
       exact heckeGenAt_snd_apply_self (uniformizerUnit ℚ w) i j
     · rw [AdelicDock.mapMatrix_localMat_of_ne (𝓞 ℚ) ℚ v _ hw]
       ext i j : 1
-      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleFin_apply, finAdeleEval_apply]
+      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, finAdeleEval_apply]
       exact heckeGenAt_snd_apply_of_ne (uniformizerUnit ℚ v) hw i j
 
 private def weyl (v : HeightOneSpectrum (𝓞 ℚ)) : GL (Fin 2) (v.adicCompletion ℚ) where
@@ -160,8 +165,8 @@ private theorem diagOne_inv_mul_unipotent_mul_diagOne (a : (v.adicCompletion ℚ
     (diagOne a)⁻¹ * unipotentGL2 ((a : v.adicCompletion ℚ) * x) * diagOne a = unipotentGL2 x := by
   rw [← map_inv]
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Units.val_mul, coe_diagOne, unipotentGL2_coe]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, a.ne_zero]
+  simp only [Units.val_mul, coe_diagOne]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 private def lowerUnipotent (y : v.adicCompletion ℚ) : GL (Fin 2) (v.adicCompletion ℚ) where
   val := !![1, 0; y, 1]
@@ -176,25 +181,24 @@ private theorem coe_lowerUnipotent (y : v.adicCompletion ℚ) :
 private theorem weyl_mul_unipotent_mul_weyl (y : v.adicCompletion ℚ) :
     weyl v * unipotentGL2 y * weyl v = lowerUnipotent v y := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Units.val_mul, weyl_coe, unipotentGL2_coe, coe_lowerUnipotent]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp only [Units.val_mul, weyl_coe, coe_lowerUnipotent]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private theorem slWeyl_eq (s : SL(2, v.adicCompletion ℚ))
     (hs : (s : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) = !![0, 1; -1, 0]) :
     Matrix.SpecialLinearGroup.toGL s = unipotentGL2 1 * lowerUnipotent v (-1) * unipotentGL2 1 := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Matrix.SpecialLinearGroup.coe_GL_coe_matrix, hs]
-  simp only [Units.val_mul, unipotentGL2_coe, coe_lowerUnipotent]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp only [Units.val_mul, coe_lowerUnipotent]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private theorem slDiag_mul_eq (s : SL(2, v.adicCompletion ℚ)) (a : v.adicCompletion ℚ) (ha : a ≠ 0)
     (hs : (s : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) = !![a, 0; 0, a⁻¹]) :
     Matrix.SpecialLinearGroup.toGL s * (unipotentGL2 1 * lowerUnipotent v (-1) * unipotentGL2 1) =
       unipotentGL2 a * lowerUnipotent v (-a⁻¹) * unipotentGL2 a := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Units.val_mul, Matrix.SpecialLinearGroup.coe_GL_coe_matrix, hs, unipotentGL2_coe,
-    coe_lowerUnipotent]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, ha]
+  simp only [Units.val_mul, Matrix.SpecialLinearGroup.coe_GL_coe_matrix, hs, coe_lowerUnipotent]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, ha]
 
 private theorem slDiag_ne_zero (s : SL(2, v.adicCompletion ℚ)) (a : v.adicCompletion ℚ)
     (hs : (s : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) = !![a, 0; 0, a⁻¹]) : a ≠ 0 := by

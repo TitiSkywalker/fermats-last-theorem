@@ -1,8 +1,14 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_TransversalMeasure_setLIntegral_fundamentalDomain_inter_saturated_eq_mul_setLIntegral_lintegral_sum_of_transversal
 
 set_option autoImplicit false
@@ -417,7 +423,7 @@ theorem clause2
       (((∫ t in Ω ∩ saturated K L Sτ, g₁ t ∂(NumberField.Idele.idelicHaar L)) - ∫ t in Ω ∩ saturated K L Sτ, g₂ t ∂(NumberField.Idele.idelicHaar L) : ℝ) : ℂ) +
         (((∫ t in Ω ∩ saturated K L Sτ, g₃ t ∂(NumberField.Idele.idelicHaar L)) - ∫ t in Ω ∩ saturated K L Sτ, g₄ t ∂(NumberField.Idele.idelicHaar L) : ℝ) : ℂ) * Complex.I := by
     have key := integral_re_add_im hFint
-    simp only [RCLike.re_to_complex, RCLike.im_to_complex, RCLike.I_to_complex] at key
+    simp only [RCLike.re_to_complex, RCLike.im_to_complex] at key
     rw [hLre, hLim] at key
     exact key.symm
   rw [hL, P₁, P₂, P₃, P₄]

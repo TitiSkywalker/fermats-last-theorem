@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_apply_mul_archRealGLAt_eq_of_archDerivAt_E_eq_zero_of_archDerivAt_Fm_eq_zero
 
 set_option autoImplicit false
@@ -76,7 +82,7 @@ theorem exists_eq_lower_upper_lower_upper (h : GL (Fin 2) ℝ) (hh : Matrix.Gene
       unipotentGL2_coe, unipotentGL2_coe]
     rw [hc0] at hdet ⊢
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> linarith [hdet]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp <;> linarith [hdet]
   · refine ⟨0, (a - 1) / c, c, (d - 1) / c, ?_⟩
     apply Units.ext
     rw [Units.val_mul, Units.val_mul, Units.val_mul, heta, lowerUnipotentGL2_coe, lowerUnipotentGL2_coe,
@@ -103,5 +109,4 @@ theorem solution
     (φ : AdelicGL2 (𝓞 F) F → ℂ) (hφ : IsArchSmoothAt hw φ)
     (hE : archDerivAt hw .E φ = 0) (hF : archDerivAt hw .Fm φ = 0)
     (g : AdelicGL2 (𝓞 F) F) (h : GL (Fin 2) ℝ) (hh : Matrix.GeneralLinearGroup.det h = 1) :
-    φ (g * archRealGLAt hw h) = φ g := by
-  exact InvZero22.main hw φ hφ hE hF g h hh
+    φ (g * archRealGLAt hw h) = φ g := InvZero22.main hw φ hφ hE hF g h hh

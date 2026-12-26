@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_mem_inertiaSubgroup_map_subtype_iff
 
 set_option autoImplicit false
@@ -20,9 +26,9 @@ theorem mem_pointwise_smul_iff (A : ValuationSubring F) (σ : F ≃ₐ[E] F) (x 
   rw [mem_smul_pointwise_iff_exists]
   constructor
   · rintro ⟨s, hs, rfl⟩
-    simpa [AlgEquiv.smul_def] using hs
+    simpa using hs
   · intro h
-    exact ⟨σ.symm x, h, by simp [AlgEquiv.smul_def]⟩
+    exact ⟨σ.symm x, h, by simp⟩
 
 theorem mem_decompositionSubgroup_iff (A : ValuationSubring F) (σ : F ≃ₐ[E] F) :
     σ ∈ A.decompositionSubgroup E ↔ ∀ x : F, σ x ∈ A ↔ x ∈ A := by

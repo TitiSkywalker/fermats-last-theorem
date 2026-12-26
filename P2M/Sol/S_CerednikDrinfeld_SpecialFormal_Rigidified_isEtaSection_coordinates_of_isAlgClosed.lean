@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Definitions.Def_CerednikDrinfeld_CartierQuadruple
-import Definitions.Def_CerednikDrinfeld_CartierQuadrupleVia
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_exists_nsmul_etaRed_nVarpi_eq_rigidNum_of_mem_etaPiece_of_isAlgClosed
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_exists_mem_etaPiece_nsmul_rigidNum_eq_etaRed_nVarpi_of_isAlgClosed
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_eq_zero_of_nsmul_rigidNum_eq_zero_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Definitions.Def_CerednikDrinfeld_CartierQuadruple
+public import Definitions.Def_CerednikDrinfeld_CartierQuadrupleVia
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_exists_nsmul_etaRed_nVarpi_eq_rigidNum_of_mem_etaPiece_of_isAlgClosed
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_exists_mem_etaPiece_nsmul_rigidNum_eq_etaRed_nVarpi_of_isAlgClosed
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_eq_zero_of_nsmul_rigidNum_eq_zero_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_isEtaSection_coordinates_of_isAlgClosed
 attribute [-instance] instTopologicallyFGOfFiniteType MvFormalGroup.SeriesPoint.instAddCommGroup MvFormalGroup.SeriesPoint.instNeg MvFormalGroup.SeriesPoint.instAdd MvFormalGroup.SeriesPoint.instZero MvFormalGroup.WittLaw.charP_mvPowerSeries MvFormalGroup.SeriesPoint.instAddGroup
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply MvFormalGroup.WittLaw.pairSeries_one MvFormalGroup.SeriesPoint.val_neg MvFormalGroup.WittLaw.coe_verPt MvFormalGroup.WittLaw.coeff_curveTautPt MvFormalGroup.WittLaw.coe_wittSMulPt MvFormalGroup.WittLaw.coe_frobPt MvFormalGroup.WittLaw.coeff_tautPt MvFormalGroup.WittLaw.coe_add_coeff MvFormalGroup.SeriesPoint.val_substPt MvFormalGroup.WittLaw.coeff_frobPt MvFormalGroup.WittLaw.pairSeries_zero MvFormalGroup.WittLaw.coeff_teichPt MvFormalGroup.SeriesPoint.val_mapPt MvFormalGroup.CartierModule.val_evalPtFun MvFormalGroup.CartierModule.presPiHom_apply MvFormalGroup.SeriesPoint.val_zero MvFormalGroup.SeriesPoint.val_add MvFormalGroup.CartierModule.val_evalPt MvFormalGroup.WittLaw.coeff_substPt MvFormalGroup.SeriesPoint.mk.injEq MvFormalGroup.SeriesPoint.mk.sizeOf_spec MvFormalGroup.WittLaw.coe_frobIntPt MvFormalGroup.BigWittLaw.projPoly_zero MvFormalGroup.BigWittLaw.constantCoeff_frobFactor MvFormalGroup.BigWittLaw.constantCoeff_geomSeries MvFormalGroup.BigWittLaw.wittCoordFam_apply MvFormalGroup.BigWittLaw.wittCoord_zero MvFormalGroup.BigWittLaw.constantCoeff_killProd MvFormalGroup.BigWittLaw.constantCoeff_genSeries MvFormalGroup.BigWittLaw.coeff_genSeries_zero MvFormalGroup.BigWittLaw.frobFam_apply MvFormalGroup.BigWittLaw.coeff_genSeries_succ MvFormalGroup.BigWittLaw.projFam_apply CerednikDrinfeld.SpecialFormal.ModuliPackage.GPoint.mk.injEq CerednikDrinfeld.SpecialFormal.ModuliPackage.G_map CerednikDrinfeld.SpecialFormal.ModuliPackage.GPoint.mk.sizeOf_spec CerednikDrinfeld.SpecialFormal.ModuliPackage.GPoint.map_ψ CerednikDrinfeld.SpecialFormal.ModuliPackage.G_obj
@@ -38,16 +43,16 @@ theorem exists_pow_smul_eq_coe (p : ℕ) [Fact p.Prime] (v : Fin 2 → ℚ_[p]) 
   obtain ⟨n₁, a₁, h₁⟩ := exists_pow_mul_integral p (v 1)
   refine ⟨n₀ + n₁, ![(p : ℤ_[p]) ^ n₁ * a₀, (p : ℤ_[p]) ^ n₀ * a₁], funext fun j => ?_⟩
   fin_cases j
-  · simp only [Pi.smul_apply, smul_eq_mul, Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero, PadicInt.coe_mul, PadicInt.coe_pow,
+  · simp only [Pi.smul_apply, smul_eq_mul, Fin.zero_eta, Matrix.cons_val_zero, PadicInt.coe_mul, PadicInt.coe_pow,
       PadicInt.coe_natCast, ← h₀]
     ring
-  · simp only [Pi.smul_apply, smul_eq_mul, Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero, PadicInt.coe_mul,
+  · simp only [Pi.smul_apply, smul_eq_mul, Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero, PadicInt.coe_mul,
       PadicInt.coe_pow, PadicInt.coe_natCast, ← h₁]
     ring
 
 theorem coe_nsmul_apply (p : ℕ) [Fact p.Prime] (a : ℕ) (w : Fin 2 → ℤ_[p]) (j : Fin 2) :
     (((p ^ a • w) j : ℤ_[p]) : ℚ_[p]) = (p : ℚ_[p]) ^ a * ((w j : ℤ_[p]) : ℚ_[p]) := by
-  simp [Pi.smul_apply, nsmul_eq_mul]
+  simp [nsmul_eq_mul]
 
 end X2FRI
 
@@ -81,7 +86,7 @@ theorem solution
   ·
     obtain ⟨N, w, hw⟩ := CerednikDrinfeld.SpecialFormal.Rigidified.exists_nsmul_etaRed_nVarpi_eq_rigidNum_of_mem_etaPiece_of_isAlgClosed p k ι Φ hΦ hΦ4 h0Φ hcΦ rΦ hrΦ K ψ' hK t' ht' hc hcb hcΦ1 L' hL' i z hz
     refine ⟨((p : ℚ_[p]) ^ (N + (i : ℕ)))⁻¹ • (p : ℚ_[p]) ^ t'.n • (fun j => ((w j : ℤ_[p]) : ℚ_[p])), ?_⟩
-    dsimp only [Rigidified.IsEtaSection, Rigidified.LatticeRel]
+    dsimp only [Rigidified.IsEtaSection]
     refine ⟨hz, N, 0, p ^ t'.n • w, ?_, ?_⟩
     · funext j
       rw [X2FRI.coe_nsmul_apply]
@@ -93,7 +98,7 @@ theorem solution
     obtain ⟨d, w₀, hw₀⟩ := X2FRI.exists_pow_smul_eq_coe p v
     obtain ⟨N, z, hz, hNz⟩ := CerednikDrinfeld.SpecialFormal.Rigidified.exists_mem_etaPiece_nsmul_rigidNum_eq_etaRed_nVarpi_of_isAlgClosed p k ι Φ hΦ hΦ4 h0Φ hcΦ rΦ hrΦ K ψ' hK t' ht' hc hcb hcΦ1 L' hL' i (p • w₀)
     refine ⟨t'.n + N + d + 1 - (i : ℕ), z, ?_⟩
-    dsimp only [Rigidified.IsEtaSection, Rigidified.LatticeRel]
+    dsimp only [Rigidified.IsEtaSection]
     refine ⟨hz, 0, 0, p ^ (t'.n + N) • (p • w₀), ?_, ?_⟩
     · funext j
       have hvj : (p : ℚ_[p]) ^ d * v j = ((w₀ j : ℤ_[p]) : ℚ_[p]) := by
@@ -105,7 +110,7 @@ theorem solution
       ring
     · rw [pow_zero, one_smul, zero_add, add_zero, map_nsmul, pow_add, mul_smul, hNz]
   ·
-    dsimp only [Rigidified.IsEtaSection, Rigidified.LatticeRel] at hv hv'
+    dsimp only [Rigidified.IsEtaSection] at hv hv'
     obtain ⟨-, m, kk, w, hw1, hw2⟩ := hv
     obtain ⟨-, m', kk', w', hw1', hw2'⟩ := hv'
     have e1 : p ^ (kk + kk') • (p ^ m' • t'.rigidNum ι hcΦ rΦ ψ' ht'.2.2.1 (Rigidified.awayHom (1 : K)) hcb hcΦ1 w) =
@@ -125,7 +130,7 @@ theorem solution
       have b := congrFun hw1' j
       have c := congrArg (fun f : Fin 2 → ℤ_[p] => ((f j : ℤ_[p]) : ℚ_[p])) hu
       simp only [X2FRI.coe_nsmul_apply] at c
-      simp only [Pi.smul_apply, smul_eq_mul] at a b ⊢
+      simp only [Pi.smul_apply] at a b ⊢
       rw [← a, ← b] at c
       calc (p : ℚ_[p]) ^ (m' + m + (i : ℕ)) * v j = (p : ℚ_[p]) ^ m' * ((p : ℚ_[p]) ^ m * ((p : ℚ_[p]) ^ (i : ℕ) * v j)) := by ring
         _ = (p : ℚ_[p]) ^ m * ((p : ℚ_[p]) ^ m' * ((p : ℚ_[p]) ^ (i : ℕ) * v' j)) := c

@@ -1,20 +1,17 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Theorems.Thm_WeierstrassProjModel_projModelStrCR_isProper
-import Theorems.Thm_WeierstrassProjModel_exists_genericPoint_projModelCR_of_field
-import Mathlib.RingTheory.KrullDimension.Polynomial
-import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
-import Mathlib.RingTheory.KrullDimension.Field
-import Mathlib.RingTheory.GradedAlgebra.Radical
-import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
-import Mathlib.AlgebraicGeometry.Fiber
-import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Theorems.Thm_WeierstrassProjModel_projModelStrCR_isProper
+public import Theorems.Thm_WeierstrassProjModel_exists_genericPoint_projModelCR_of_field
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_schemeNsmul_locallyQuasiFinite_of_isPointsEval
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 universe u
 
@@ -145,7 +142,7 @@ private theorem a3b_ringKrullDim_projModelRingCR_lt_three :
 private theorem a3b_exists_algebraMap_of_mem_zero {a : ProjModelRingCR V}
     (ha : a ∈ projModelGradingCR V 0) : ∃ c : K, algebraMap K (ProjModelRingCR V) c = a := by
   obtain ⟨c, hc⟩ := ha3q_degreeZero_algebraMap_surjective V ⟨a, ha⟩
-  exact ⟨c, by simpa using congrArg Subtype.val hc⟩
+  exact ⟨c, congrArg Subtype.val hc⟩
 
 private theorem a3b_le_irrelevant_of_ne_top (𝔮 : HomogeneousIdeal (projModelGradingCR V))
     (h𝔮 : 𝔮.toIdeal ≠ ⊤) :
@@ -200,7 +197,7 @@ private theorem a3b_eq_of_le_of_ne_bot (x y : Proj (projModelGradingCR V))
   have h12 : p1 < p2 := hlt
   have h23 : p2 < p3 := hy𝔪
   let s : LTSeries (PrimeSpectrum (ProjModelRingCR V)) :=
-    (((RelSeries.singleton _ p0).snoc p1 (by simpa using h01)).snoc p2 (by simpa using h12)).snoc p3
+    (((RelSeries.singleton _ p0).snoc p1 (h01)).snoc p2 (by simpa using h12)).snoc p3
       (by simpa using h23)
   have hs : s.length = 3 := rfl
   have hlt3 := (Order.krullDim_lt_coe_iff.mp (a3b_ringKrullDim_projModelRingCR_lt_three V)) s
@@ -328,7 +325,7 @@ private theorem a3b_fibre_package
       exact Set.mem_image_of_mem _ hx
     rw [h.apply_symm_apply] at h1
     have h2 : (⟨z, hz⟩ : ↥((projModelStrCR V) ⁻¹' {y})).1 ∈ closure ({(h ηK).1} : Set _) :=
-      closure_subtype.mp h1 |> fun h' => by simpa [Set.image_singleton] using h'
+      closure_subtype.mp h1 |> fun h' => by simpa using h'
     exact h2
   ·
     intro C hC hηC
@@ -368,7 +365,7 @@ private theorem a3b_fibre_package
       rw [hc] at hx'cl
       exact hx'cl
     have : (h x').1 = (h x).1 := by rw [hx'x]
-    simpa [x, x', h.apply_symm_apply] using this
+    simpa [x, x'] using this
 
 end FibreTransport
 p2m_reactivate "P2MW.S_WeierstrassProjModel_schemeNsmul_locallyQuasiFinite_of_isPointsEval.WeierstrassProjModel.RelativeGroupLaw"
@@ -391,7 +388,7 @@ private theorem a3a_eq_comp_of_base_apply_eq {X : Scheme.{u}} {R : Type u} [Comm
 
   have hfe : f.base (e.base (t.base (closedPoint F))) = t.base (closedPoint F) := by
     have h := congrArg (fun (g : Spec (.of R) ⟶ Spec (.of R)) => g.base (t.base (closedPoint F))) he
-    simpa using h
+    exact h
 
   have hQd := Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField F X Q
   have htd := Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField F (Spec (.of R)) t
@@ -434,7 +431,7 @@ private theorem a3a_eq_comp_of_base_apply_eq {X : Scheme.{u}} {R : Type u} [Comm
     apply hinj
     have h := congrArg (fun (g : (Spec (.of R)).residueField (t.base (closedPoint F)) ⟶
         (Spec (.of R)).residueField (t.base (closedPoint F))) => g.hom (B.hom z)) hDB
-    simpa using h
+    exact h
 
   have hkey : qφ' = B ≫ tφ := by
     have htφ' : tφ = (((Spec (.of R)).residueFieldCongr hfe).inv ≫ A) ≫ qφ' := by

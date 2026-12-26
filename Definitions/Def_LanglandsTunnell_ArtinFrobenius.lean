@@ -1,9 +1,15 @@
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.Frobenius
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
-import Mathlib.FieldTheory.Galois.IsGaloisGroup
-import Definitions.Def_NarrowRayClassGroup
+module
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.Frobenius
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
+public import Mathlib.FieldTheory.Galois.IsGaloisGroup
+public import Definitions.Def_NarrowRayClassGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

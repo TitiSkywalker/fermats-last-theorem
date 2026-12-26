@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_TwistedCommutant
-import Theorems.Thm_AutomorphicForm_isUnit_of_mul_map_sigmaTensor_eq_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_twistedCentralizer_eq_scalar_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_TwistedCommutant
+public import Theorems.Thm_AutomorphicForm_isUnit_of_mul_map_sigmaTensor_eq_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_twistedCentralizer_eq_scalar_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_zero_mem_and_one_mem_and_add_mem_and_neg_mem_and_mul_mem_and_smul_mem_maximalOrder_twistedCommutant_of_not_isSigmaConjugate_scalar
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ theorem sq_eq_trace_smul_sub_det {R : Type} [CommRing R] (Z : Matrix (Fin 2) (Fi
     Z * Z = Z.trace • Z - Z.det • (1 : Matrix (Fin 2) (Fin 2) R) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two, Matrix.one_apply] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
 
 theorem trace_pow_add_two {R : Type} [CommRing R] (Z : Matrix (Fin 2) (Fin 2) R) (m : ℕ) :
     (Z ^ (m + 2)).trace = Z.trace * (Z ^ (m + 1)).trace - Z.det * (Z ^ m).trace := by
@@ -40,7 +45,7 @@ theorem norm_newton_eq_pow {F : Type} [NormedField F] [IsUltrametricDist F]
   have key : ∀ m, ‖s m‖ ≤ ‖t‖ ^ m ∧ ‖s (m + 1)‖ = ‖t‖ ^ (m + 1) := by
     intro m
     induction m with
-    | zero => exact ⟨by simpa using h0, by rw [h1, pow_one]⟩
+    | zero => exact ⟨h0, by rw [h1, pow_one]⟩
     | succ m ih =>
       obtain ⟨hle, heq⟩ := ih
       refine ⟨heq.le, ?_⟩
@@ -142,7 +147,7 @@ theorem exists_leftInverse :
   have hinj : Function.Injective (algebraMap A (L ⊗[K] A)) := (algebraMap A (L ⊗[K] A)).injective
   obtain ⟨g, hg⟩ := LinearMap.exists_leftInverse_of_injective (Algebra.linearMap A (L ⊗[K] A))
     (LinearMap.ker_eq_bot.mpr hinj)
-  exact ⟨g, fun a => by simpa using LinearMap.congr_fun hg a⟩
+  exact ⟨g, fun a => LinearMap.congr_fun hg a⟩
 
 def pr : (L ⊗[K] A) →ₗ[A] A := Classical.choose (exists_leftInverse K L A)
 
@@ -174,7 +179,7 @@ variable (K L : Type) [Field K] [CharZero K] [Field L] [Algebra K L]
 
 theorem trace_map_ringHom {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (X : Matrix (Fin 2) (Fin 2) R) :
     (X.map f).trace = f X.trace := by
-  simp [Matrix.trace_fin_two, Matrix.map_apply]
+  simp [Matrix.trace_fin_two]
 
 theorem map_sigma_eq_conj (δ : GL (Fin 2) (L ⊗[K] A)) (X : Matrix (Fin 2) (Fin 2) (L ⊗[K] A))
     (hX : X ∈ AutomorphicForm.twistedCommutant K L A σ δ) :

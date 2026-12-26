@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Theorems.Thm_ModularCurve_nonempty_integralWeightOneForm
-import Theorems.Thm_ModularCurve_exists_ratCast_qExpansion_slash_of_mem_Gamma0
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import Theorems.Thm_ModularCurve_nonempty_integralWeightOneForm
+public import Theorems.Thm_ModularCurve_exists_ratCast_qExpansion_slash_of_mem_Gamma0
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_odd_isIntegralQExp_qExpansion_atkinLehnerSlash_coeff_mem_adjoin_exp_of_three_le
 
 set_option autoImplicit false
@@ -29,15 +34,15 @@ theorem one_mem_strictPeriods_conj {M : ℕ} (γ : SL(2, ℤ)) (hγ : γ ∈ Con
     rw [Matrix.det_fin_two_of]; ring⟩
   have hmem : δ' ∈ CongruenceSubgroup.Gamma1 M := by
     rw [CongruenceSubgroup.Gamma1_mem]
-    simp only [δ', Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [δ', Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.empty_val']
     refine ⟨?_, ?_, ?_⟩
     · rw [show (1 - γ 0 0 * γ 1 0 : ℤ) = 1 + (M : ℤ) * (-(γ 0 0 * c')) by rw [hc']; ring]
-      simp only [Int.cast_add, Int.cast_one, Int.cast_mul, Int.cast_natCast, Int.cast_neg, ZMod.natCast_self, zero_mul, add_zero]
+      simp only [Int.cast_add, Int.cast_one, Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul, add_zero]
     · rw [show (1 + γ 0 0 * γ 1 0 : ℤ) = 1 + (M : ℤ) * (γ 0 0 * c') by rw [hc']; ring]
       simp only [Int.cast_add, Int.cast_one, Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul, add_zero]
     · rw [show (-(γ 1 0 * γ 1 0) : ℤ) = (M : ℤ) * (-(c' * γ 1 0)) by rw [hc']; ring]
-      simp only [Int.cast_mul, Int.cast_natCast, Int.cast_neg, ZMod.natCast_self, zero_mul]
+      simp only [Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul]
   have hdetR : ((γ 0 0 : ℤ) : ℝ) * (γ 1 1 : ℤ) - (γ 0 1 : ℤ) * (γ 1 0 : ℤ) = 1 := by exact_mod_cast hdet
   have hconj : (γ : GL (Fin 2) ℝ) * Matrix.GeneralLinearGroup.upperRightHom (1 : ℝ)
       = (δ' : GL (Fin 2) ℝ) * (γ : GL (Fin 2) ℝ) := by
@@ -46,7 +51,7 @@ theorem one_mem_strictPeriods_conj {M : ℕ} (γ : SL(2, ℤ)) (hγ : γ ∈ Con
     simp only [Units.val_mul]
     fin_cases i <;> fin_cases j <;>
       simp [δ', Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.upperRightHom,
-        Matrix.SpecialLinearGroup.toGL, Matrix.SpecialLinearGroup.map] <;>
+        Matrix.SpecialLinearGroup.map] <;>
       first | ring1 | linear_combination (-((γ 0 0 : ℤ) : ℝ)) * hdetR
             | linear_combination (-((γ 1 0 : ℤ) : ℝ)) * hdetR
   rw [show (γ : GL (Fin 2) ℝ) * Matrix.GeneralLinearGroup.upperRightHom (1 : ℝ) * (γ : GL (Fin 2) ℝ)⁻¹ = (δ' : GL (Fin 2) ℝ)
@@ -95,7 +100,7 @@ theorem solution
     have hser : w.series = 0 := by
       have hint : (w.series).map (Int.castRingHom ℂ) = 0 := by rw [w.isIntegralQExp, hq]
       exact (PowerSeries.map_injective (Int.castRingHom ℂ) Int.cast_injective) (by rw [hint, map_zero])
-    simp [ModularCurve.intSeriesC, hser]
+    simp [hser]
   ·
     intro n
 

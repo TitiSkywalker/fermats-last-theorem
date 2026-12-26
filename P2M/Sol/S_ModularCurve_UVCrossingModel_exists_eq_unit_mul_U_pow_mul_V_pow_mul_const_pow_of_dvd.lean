@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_adjoinRoot
-import Theorems.Thm_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_adjoinRoot
+public import Theorems.Thm_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_eq_unit_mul_U_pow_mul_V_pow_mul_const_pow_of_dvd
 
 set_option autoImplicit false
@@ -34,7 +39,7 @@ noncomputable abbrev ι (c : D) : PowerSeries D →+* A c := AdjoinRoot.of (CLQ 
 theorem aeval_CLQ (c : D) {S : Type*} [CommRing S] [Algebra (PowerSeries D) S] (x : S) :
     Polynomial.aeval x (CLQ c) = x ^ 2 - algebraMap (PowerSeries D) S PowerSeries.X * x +
       algebraMap (PowerSeries D) S (PowerSeries.C c) := by
-  simp [CLQ, map_add, map_sub, map_mul, map_pow, Polynomial.aeval_X, Polynomial.aeval_C]
+  simp [CLQ, map_add, map_mul, map_pow, Polynomial.aeval_X, Polynomial.aeval_C]
 
 theorem α_rel (c : D) : α c ^ 2 - ι c PowerSeries.X * α c + ι c (PowerSeries.C c) = 0 := by
   have h := AdjoinRoot.aeval_eq (f := CLQ c) (CLQ c)
@@ -46,8 +51,7 @@ theorem α_mul_conj (c : D) : α c * (ι c PowerSeries.X - α c) = ι c (PowerSe
 
 theorem eval₂_CLQ (c : D) {S : Type*} [CommRing S] (i : PowerSeries D →+* S) (x : S) :
     Polynomial.eval₂ i x (CLQ c) = x ^ 2 - i PowerSeries.X * x + i (PowerSeries.C c) := by
-  simp [CLQ, Polynomial.eval₂_add, Polynomial.eval₂_sub, Polynomial.eval₂_mul, Polynomial.eval₂_pow,
-    Polynomial.eval₂_X, Polynomial.eval₂_C]
+  simp [CLQ, Polynomial.eval₂_add, Polynomial.eval₂_sub, Polynomial.eval₂_mul, Polynomial.eval₂_X, Polynomial.eval₂_C]
 
 noncomputable def σ (c : D) : A c →+* A c :=
   AdjoinRoot.lift (ι c) (ι c PowerSeries.X - α c) (by
@@ -131,7 +135,7 @@ theorem prime_C [IsDomain D] {ϖ : D} (hϖ : Prime ϖ) : Prime (PowerSeries.C ϖ
   haveI : IsDomain (D ⧸ Ideal.span {ϖ}) := Ideal.Quotient.isDomain _
   refine ⟨?_, ?_, ?_⟩
   · intro h
-    exact hϖ.ne_zero (by simpa using congrArg PowerSeries.constantCoeff h)
+    exact hϖ.ne_zero (congrArg PowerSeries.constantCoeff h)
   · intro h
     rw [PowerSeries.isUnit_iff_constantCoeff, PowerSeries.constantCoeff_C] at h
     exact hϖ.not_unit h
@@ -258,7 +262,7 @@ theorem main (hϖ : Prime ϖ) {e : ℕ} (he : 1 ≤ e) :
     have hexp : bar ϖ (nf c p q) = bar ϖ p * (bar ϖ p + PowerSeries.X * bar ϖ q) := by
       rw [nf, hc]
       simp only [map_add, map_mul, map_pow, bar_C, bar_X, zero_pow (Nat.one_le_iff_ne_zero.mp he),
-        zero_mul, add_zero]
+        add_zero]
       ring
     rw [← hexp]; exact hdvdnf
   by_cases hq : bar ϖ q = 0
@@ -285,7 +289,7 @@ theorem main (hϖ : Prime ϖ) {e : ℕ} (he : 1 ≤ e) :
       set q' := -q with hq'
       have hq'0 : bar ϖ q' ≠ 0 := by rw [hq', map_neg, neg_ne_zero]; exact hq
       have hp'0 : bar ϖ p' = 0 := by rw [hp', map_add, map_mul, bar_X]; exact hp
-      have hnfeq : nf c p' q' = nf c p q := by simp only [nf, hp', hq']; ring
+      have hnfeq : nf c p' q' = nf c p q := by simp only [nf, hq']; ring
       have hnu' : ¬IsUnit (nf c p' q') := by rwa [hnfeq]
       have hM' : nf c p' q' ∣ PowerSeries.C ϖ ^ M := by rwa [hnfeq]
       obtain ⟨w, a, b, n, hw⟩ := stepU p' q' hq'0 hp'0 hM' hnu'

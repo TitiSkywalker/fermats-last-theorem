@@ -1,15 +1,21 @@
-import Mathlib
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
-import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_Affine_Point_two_smul_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
+public import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_two_smul_some_eq_zero_iff
+public import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_j_pow_q_sq_eq_j_of_forall_q_zsmul_eq_zero
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -37,7 +43,7 @@ theorem setOf_not_separable_sub_C_subset [IsAlgClosed F] [DecidableEq F] {f : F[
   intro v hv
   obtain ⟨a, ha, hav⟩ := exists_eval_eq_of_not_separable_sub_C hv
   simp only [Finset.coe_image, Set.mem_image, Finset.mem_coe, Multiset.mem_toFinset,
-    mem_roots hf, IsRoot.def]
+    mem_roots hf]
   exact ⟨a, ha, hav⟩
 
 theorem finite_setOf_not_separable_sub_C [IsAlgClosed F] {f : F[X]} (hf : derivative f ≠ 0) :
@@ -338,7 +344,7 @@ lemma deuringChange_Psi2Sq_eval (E : WeierstrassCurve F) (u₀ r : F) (hu : u₀
     {x : F} (hx : E.Ψ₂Sq.eval x = 0) :
     ((deuringChange u₀ r hu • E).Ψ₂Sq).eval (u₀ ^ 2 * (x - r)) = 0 := by
   have hx' : 4 * x ^ 3 + E.b₂ * x ^ 2 + 2 * E.b₄ * x + E.b₆ = 0 := by
-    simpa [Ψ₂Sq, eval_add, eval_mul, eval_pow, eval_C, eval_X] using hx
+    simpa [Ψ₂Sq, eval_add, eval_mul, eval_C, eval_X] using hx
   have hu1 : (deuringChange u₀ r hu).u⁻¹ = Units.mk0 u₀ hu := inv_inv _
   have huv : (((deuringChange u₀ r hu).u⁻¹ : Fˣ) : F) = u₀ := by rw [hu1]; rfl
   have hrv : (deuringChange u₀ r hu).r = r := rfl
@@ -378,7 +384,7 @@ lemma pow_q_sq_eq_of_Psi2Sq_eval_eq_zero [IsAlgClosed F] [DecidableEq F]
   rw [hΨ, eval_C, eq_div_iff hc] at hxx
   have hΦx : (E.Φ (q : ℤ)).eval x = x ^ q ^ 2 + β := by
     rw [hΦ]
-    simp [eval_add, eval_pow, eval_X, eval_C]
+    simp [eval_add, eval_pow, eval_X]
   linear_combination -hxx - hΦx
 
 private theorem _root_.WeierstrassCurve.j_pow_q_sq_eq_j_of_Phi_eq_of_PsiSq_eq_C [IsAlgClosed F] [DecidableEq F]

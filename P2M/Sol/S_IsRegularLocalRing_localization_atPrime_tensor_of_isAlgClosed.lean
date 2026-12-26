@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_of_forall_isRegularLocalRing_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_of_forall_isRegularLocalRing_of_isAlgClosed
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_localization_atPrime_tensor_of_isAlgClosed
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

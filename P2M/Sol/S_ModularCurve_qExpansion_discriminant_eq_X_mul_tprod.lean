@@ -1,8 +1,11 @@
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.RingTheory.PowerSeries.PiTopology
-import Mathlib.Analysis.Complex.TaylorSeries
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpansion_discriminant_eq_X_mul_tprod
 
 set_option autoImplicit false
@@ -72,7 +75,7 @@ private lemma truncPoly_toPowerSeries (N : ℕ) :
     ((truncPoly N : ℂ[X]) : PowerSeries ℂ) =
       ∏ n ∈ Finset.range N, ((1 : PowerSeries ℂ) - PowerSeries.X ^ (n + 1)) ^ 24 := by
   rw [truncPoly, ← Polynomial.coeToPowerSeries.ringHom_apply, map_prod]
-  simp [Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.coe_pow, Polynomial.coe_X]
+  simp [Polynomial.coe_pow, Polynomial.coe_X]
 
 open Polynomial in
 

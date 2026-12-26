@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_Algebra_exists_isStandardEtale_polynomial_localizationAway_of_smooth_of_kaehlerDifferential
-import Theorems.Thm_Algebra_IsStandardEtale_exists_forall_algHom_evalEval_eq_zero_and_ext_and_surj_and_repr
-import Theorems.Thm_Complex_exists_differentiableOn_forall_evalEval_eq_zero_iff_eq_of_evalEval_derivative_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_exists_isStandardEtale_polynomial_localizationAway_of_smooth_of_kaehlerDifferential
+public import Theorems.Thm_Algebra_IsStandardEtale_exists_forall_algHom_evalEval_eq_zero_and_ext_and_surj_and_repr
+public import Theorems.Thm_Complex_exists_differentiableOn_forall_evalEval_eq_zero_iff_eq_of_evalEval_derivative_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_bijOn_eval_differentiableOn_of_smooth_of_kaehlerDifferential
 
 set_option autoImplicit false
@@ -16,7 +21,7 @@ theorem A0Aux.contDiff_evalEval (q : ℂ[X][Y]) : ContDiff ℂ ⊤ (fun p : ℂ 
   | add p q hp hq =>
     have : (fun v : ℂ × ℂ => (p + q).evalEval v.1 v.2) =
         (fun v : ℂ × ℂ => p.evalEval v.1 v.2) + fun v : ℂ × ℂ => q.evalEval v.1 v.2 := by
-      funext v; simp [evalEval_add]
+      funext v; simp
     rw [this]; exact hp.add hq
   | monomial n a =>
     have : (fun v : ℂ × ℂ => (monomial n a).evalEval v.1 v.2) = fun v : ℂ × ℂ => aeval v.1 a * v.2 ^ n := by

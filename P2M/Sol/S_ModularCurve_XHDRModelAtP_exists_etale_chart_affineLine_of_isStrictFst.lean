@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_ComponentGroup
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Theorems.Thm_AlgebraicGeometry_mem_smoothLocus_of_not_mem_range_of_isClosedImmersion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Theorems.Thm_AlgebraicGeometry_mem_smoothLocus_of_not_mem_range_of_isClosedImmersion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_etale_chart_affineLine_of_isStrictFst
 
 set_option autoImplicit false
@@ -30,7 +34,7 @@ theorem exists_etale_polynomial_of_isStandardSmoothOfRelativeDimension_one
   let E : Polynomial O ≃ₐ[O] MvPolynomial (Fin 1) O :=
     (Polynomial.algEquivAevalXAddC (-a)).trans (MvPolynomial.uniqueAlgEquiv O (Fin 1)).symm
   have hEX : E Polynomial.X = MvPolynomial.X 0 - MvPolynomial.C a := by
-    simp [E, Polynomial.eval₂_X, Polynomial.eval₂_C, sub_eq_add_neg, Fin.default_eq_zero]
+    simp [E, Polynomial.eval₂_X, sub_eq_add_neg, Fin.default_eq_zero]
   have hEC : (E : Polynomial O →+* MvPolynomial (Fin 1) O).comp Polynomial.C = MvPolynomial.C := by
     refine RingHom.ext fun x => ?_
     have := E.commutes x
@@ -110,8 +114,7 @@ theorem exists_etale_chart_affineLine_of_smoothOfRelativeDimension_one
       refine Polynomial.ringHom_ext (fun a => ?_) ?_
       · simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_evalRingHom, Polynomial.eval_C]
         rw [← RingHom.comp_apply gX Polynomial.C a, hgXC, ← RingHom.comp_apply, hψ]
-      · simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_evalRingHom, Polynomial.eval_X,
-          map_zero]
+      · simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_evalRingHom, Polynomial.eval_X]
         exact hgX0
     rw [hpt, ← Scheme.Hom.comp_apply, IsAffineOpen.isoSpec_hom, reassoc_of% hzT, ← Spec.map_comp,
       Scheme.Hom.comp_apply, Scheme.Opens.ι_apply,

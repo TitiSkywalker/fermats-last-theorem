@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isAffineOpen_of_dense_of_ringKrullDim_le_one
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem not_mem_minimalPrimes_of_interior_eq_empty [IsNoetherianRing B]
   have hWopen : IsOpen W := by
     refine (Set.Finite.isClosed_biUnion (hfin.diff) fun p _ => isClosed_zeroLocus _).isOpen_compl
   have hzW : z ∈ W := by
-    simp only [W, Set.mem_compl_iff, Set.mem_iUnion, mem_zeroLocus, not_exists, exists_prop, not_and]
+    simp only [W, Set.mem_compl_iff, Set.mem_iUnion, not_exists, exists_prop, not_and]
     intro p hp hpz
 
     exact hp.2 (le_antisymm (hmin.2 ⟨hp.1.1.1, bot_le⟩ hpz) hpz ▸ rfl)
@@ -51,7 +57,7 @@ theorem not_mem_minimalPrimes_of_interior_eq_empty [IsNoetherianRing B]
     obtain ⟨p, hp, hpw⟩ := Ideal.exists_minimalPrimes_le (I := ⊥) (J := w.asIdeal) bot_le
     have hpz : p = z.asIdeal := by
       by_contra hne
-      simp only [W, Set.mem_compl_iff, Set.mem_iUnion, mem_zeroLocus, not_exists, exists_prop, not_and] at hw
+      simp only [W, Set.mem_compl_iff, Set.mem_iUnion, not_exists, exists_prop, not_and] at hw
       exact hw p ⟨hp, hne⟩ hpw
     have : w ∈ zeroLocus (z.asIdeal : Set B) := by rw [mem_zeroLocus, ← hpz]; exact hpw
     rw [← PrimeSpectrum.closure_singleton] at this
@@ -113,7 +119,7 @@ theorem exists_basicOpen_inter_compl_eq [IsNoetherianRing B] (hB : ringKrullDim 
   have hVtmax : ∀ w ∈ zeroLocus ({t} : Set B), w.asIdeal.IsMaximal := by
     intro w hw
     refine isMaximal_of_not_mem_minimalPrimes hB w.asIdeal fun hmin => ht _ hmin ?_
-    simpa [mem_zeroLocus] using hw
+    simpa using hw
   have hVtfin : (zeroLocus ({t} : Set B)).Finite := by
     have := zeroLocus_finite_of_forall_isMaximal (Ideal.span {t}) (fun q hq hle => ?_)
     · rwa [zeroLocus_span] at this
@@ -134,7 +140,7 @@ theorem exists_basicOpen_inter_compl_eq [IsNoetherianRing B] (hB : ringKrullDim 
   obtain ⟨h, hhz, hhF⟩ := exists_not_mem_forall_mem hF z (fun hm => hm.2 rfl)
     (fun w hw => hw.1.elim (hZmax w) (hVtmax w))
   refine ⟨h, t, hhz, Set.ext fun x => ?_⟩
-  simp only [Set.mem_inter_iff, SetLike.mem_coe, basicOpen_eq_zeroLocus_compl, Set.mem_compl_iff,
+  simp only [Set.mem_inter_iff, SetLike.mem_coe, Set.mem_compl_iff,
     mem_zeroLocus, Set.singleton_subset_iff]
   constructor
   · rintro ⟨hxh, hxZ⟩
@@ -142,7 +148,7 @@ theorem exists_basicOpen_inter_compl_eq [IsNoetherianRing B] (hB : ringKrullDim 
     intro hht
     rcases x.isPrime.mem_or_mem hht with hh | hxt
     · exact hxh hh
-    · have hxF : x ∈ F := ⟨Or.inr (by simpa [mem_zeroLocus] using hxt), fun hxz => hxZ (hxz ▸ hz)⟩
+    · have hxF : x ∈ F := ⟨Or.inr (by simpa using hxt), fun hxz => hxZ (hxz ▸ hz)⟩
       exact hxh (hhF x hxF)
   · intro hx
     refine ⟨fun hh => hx (Ideal.mul_mem_right _ _ hh), fun hxZ => ?_⟩

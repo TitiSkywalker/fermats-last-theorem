@@ -1,21 +1,26 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_Dieudonne_FontaineHodge
-import Definitions.Def_Dieudonne_UnipotentWittCovector
-import Definitions.Def_Dieudonne_FontaineFunctor
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_Deformation_PLoc_wPartialSum_adicEval_add_sub_sub_algebraMap_mul_sum_mem_powSub
-import Theorems.Thm_Deformation_PLoc_wPartialSum_adicEval_add_sub_sub_algebraMap_mul_add_mem_powSub_two
-import Theorems.Thm_Matrix_isUnit_of_isUnit_map_of_le_jacobson_bot
-import Theorems.Thm_Matrix_existsUnique_add_mulVec_pow_eq_of_forall_mem_of_isNilpotent
-import Theorems.Thm_Deformation_FontaineLift_isPadicLimit_wPartialSum_adicEval
-import Theorems.Thm_Deformation_FontaineLift_wSeries_adicEval_sub_wSeries_adicEval_mem_powSub
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_Dieudonne_FontaineHodge
+public import Definitions.Def_Dieudonne_UnipotentWittCovector
+public import Definitions.Def_Dieudonne_FontaineFunctor
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_Deformation_PLoc_wPartialSum_adicEval_add_sub_sub_algebraMap_mul_sum_mem_powSub
+public import Theorems.Thm_Deformation_PLoc_wPartialSum_adicEval_add_sub_sub_algebraMap_mul_add_mem_powSub_two
+public import Theorems.Thm_Matrix_isUnit_of_isUnit_map_of_le_jacobson_bot
+public import Theorems.Thm_Matrix_existsUnique_add_mulVec_pow_eq_of_forall_mem_of_isNilpotent
+public import Theorems.Thm_Deformation_FontaineLift_isPadicLimit_wPartialSum_adicEval
+public import Theorems.Thm_Deformation_FontaineLift_wSeries_adicEval_sub_wSeries_adicEval_mem_powSub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_FontaineLift_existsUnique_sub_mem_and_wSeries_adicEval_eq_of_isUnit_linearPart
 
 universe u v
@@ -277,7 +282,7 @@ private theorem step_mem (r : ℕ) (hr : 1 ≤ r) (h2 : p ≠ 2 ∨ 2 ≤ r) (y 
       Deformation.PLoc.powSub p g (r + 1) := by
     have h := Deformation.PLoc.wPartialSum_adicEval_add_sub_sub_algebraMap_mul_sum_mem_powSub p d a ha
       (Da a) (fun i n j m => coeff_Da a i n j m) g x hx r hr h2 y i M
-    simp only [S, Lmat, Matrix.mulVec, dotProduct, Matrix.of_apply, uu, DD]
+    simp only [S, Lmat, Matrix.mulVec, Matrix.of_apply, uu, DD]
     exact h
 
   have e4 : algebraMap g (Localization.Away (p : g))
@@ -326,7 +331,7 @@ private theorem step_mem_two (hp2 : p = 2) (y : Fin d → g) (i : Fin d) :
       Deformation.PLoc.powSub p g 2 := by
     have h := Deformation.PLoc.wPartialSum_adicEval_add_sub_sub_algebraMap_mul_add_mem_powSub_two p hp2 d a ha
       (Da a) (fun i n j m => coeff_Da a i n j m) g x hx y i M
-    simp only [S, Lmat, Qmat, Matrix.mulVec, dotProduct, Matrix.of_apply, uu, DD]
+    simp only [S, Lmat, Qmat, Matrix.mulVec, Matrix.of_apply, uu, DD]
     exact h
   have e4 : algebraMap g (Localization.Away (p : g)) ((p : g) *
       (((Lmat p a x M).mulVec y i + (Qmat p a x M).mulVec (fun j => y j ^ 2) i) -
@@ -475,7 +480,7 @@ private theorem Lmat_map_map (N : ℕ) (hN : 1 ≤ N) :
       ((MvFormalGroup.linearPart fun i => a i 0).map (Ideal.Quotient.mk (Ideal.span {(p : 𝓞)}))).map
         (θbar p x) := by
   ext i j
-  simp only [Matrix.map_apply, MvFormalGroup.linearPart, Matrix.of_apply, θbar, Ideal.Quotient.lift_mk,
+  simp only [Matrix.map_apply, Matrix.of_apply, θbar, Ideal.Quotient.lift_mk,
     RingHom.comp_apply]
   rw [Ideal.Quotient.eq, ← map_sub]
   exact mk_mem_nn p x (Lmat_sub_algebraMap_mem p a ha x hx N hN i j)

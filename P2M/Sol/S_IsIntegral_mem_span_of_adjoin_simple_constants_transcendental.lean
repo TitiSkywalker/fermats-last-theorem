@@ -1,12 +1,15 @@
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.RingTheory.Polynomial.IsIntegral
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import P2M.Util
+module
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import Mathlib.RingTheory.Polynomial.IsIntegral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsIntegral_mem_span_of_adjoin_simple_constants_transcendental
 
 set_option autoImplicit false
@@ -254,7 +257,7 @@ theorem isIntegral_KFldT_of (htS : t ∈ S) {y : K} (hyK : y ∈ KFld F S)
   rw [ZeroMemClass.coe_zero, ← hPe, Polynomial.eval₂_def, Polynomial.eval₂_def,
     Polynomial.sum_def, Polynomial.sum_def, AddSubmonoidClass.coe_finsetSum]
   refine Finset.sum_congr rfl fun n _ => ?_
-  simp only [SubmonoidClass.coe_pow, MulMemClass.coe_mul]
+  simp only [MulMemClass.coe_mul]
   rfl
 
 theorem mem_range_rfPolyEval_of_mem_RSet (htS : t ∈ S) {y : K} (hy : y ∈ RSet F t S) :

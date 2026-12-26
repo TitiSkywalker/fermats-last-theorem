@@ -1,7 +1,12 @@
-import Definitions.Def_CohCarrier_Level
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-import Theorems.Thm_Matrix_SpecialLinearGroup_nonempty_freeGroupBasis_map_quotient_center_of_forall_trace_ne
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+public import Theorems.Thm_Matrix_SpecialLinearGroup_nonempty_freeGroupBasis_map_quotient_center_of_forall_trace_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_subsingleton_H2_GammaH
 
 set_option autoImplicit false
@@ -87,7 +92,7 @@ private theorem mem_coboundaries₂_of_isFreeGroup [IsFreeGroup G] (f : cocycles
     (f : G × G → A) ∈ coboundaries₂ A := by
   let s : G →* Ext₂ f := IsFreeGroup.lift fun x => ⟨0, IsFreeGroup.of x⟩
   have hs : (Ext₂.proj f).comp s = MonoidHom.id G :=
-    IsFreeGroup.ext_hom fun x => by simp [s, IsFreeGroup.lift_of, Ext₂.proj_apply]
+    IsFreeGroup.ext_hom fun x => by simp [s, Ext₂.proj_apply]
   exact Ext₂.mem_coboundaries₂_of_section f s fun g => DFunLike.congr_fun hs g
 
 private theorem subsingleton_H2_of_isFreeGroup [IsFreeGroup G] (A : Rep k G) :

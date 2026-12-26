@@ -1,12 +1,17 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
-import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
-import Theorems.Thm_AutomorphicForm_exists_integral_archEntries_mul_indicator_eq_mul_integral_of_isCompact_of_isOpen
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_IsCuspConstituent_finiteDimensional_of_forall_rightTranslate_eq
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
+public import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
+public import Theorems.Thm_AutomorphicForm_exists_integral_archEntries_mul_indicator_eq_mul_integral_of_isCompact_of_isOpen
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_IsCuspConstituent_finiteDimensional_of_forall_rightTranslate_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_IsCuspConstituent_exists_irreducible_admissible_isotypicAt
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableOfNumberField_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] AutomorphicForm.fnTwist_zero AutomorphicForm.fnTwist_apply ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -632,7 +637,7 @@ private theorem coe_average_apply_intertwiner (hV : IsCuspSubrep F pins ξ V)
     rw [Submodule.coe_mk, ops.average_eq S _ hfin hS]
     simp only [finsum_eq_sum_of_fintype, Submodule.coe_smul, Submodule.coe_sum, locRep_apply_coe]
   rw [key, map_smul, map_sum, ops.average_eq S _ hfin hSb]
-  simp only [finsum_eq_sum_of_fintype, Submodule.coe_smul, Submodule.coe_sum, locRep_apply_coe]
+  simp only [finsum_eq_sum_of_fintype, Submodule.coe_smul, Submodule.coe_sum]
   congr 1
   exact Finset.sum_congr rfl fun q _ => (hb.2 _ y (hmemY q)).symm
 
@@ -1073,7 +1078,7 @@ private theorem isOpen_integralSubgroup :
             ((g⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) i j
               ∈ Set.range (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ))}) := by
     ext g
-    simp only [SetLike.mem_coe, Set.mem_inter_iff, Set.mem_iInter, Set.mem_setOf_eq]
+    simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_setOf_eq]
     exact FLT.SpectralSide.mem_integralSubgroup_iff_entries_mem (injective_algebraMap_adicCompletionIntegers v) g
   rw [hchar]
   refine IsOpen.inter ?_ ?_
@@ -1389,8 +1394,7 @@ private noncomputable def archCutoff (fa : GL (Fin 2) (NumberField.InfiniteAdele
 private theorem liftMatrix_archEntries (g : GL (Fin 2) (NumberField.InfiniteAdeleRing ℚ)) :
     liftMatrix (AutomorphicForm.archEntries ℚ g) = (g : Matrix (Fin 2) (Fin 2) (NumberField.InfiniteAdeleRing ℚ)) := by
   refine Matrix.ext fun i j => ?_
-  simp only [liftMatrix, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
-    AutomorphicForm.archEntries_apply]
+  simp only [liftMatrix, RingHom.mapMatrix_apply, Matrix.map_apply, AutomorphicForm.archEntries_apply]
   exact (NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace ℚ).symm_apply_apply _
 
 private theorem isUnit_det_of_archEntries (g : GL (Fin 2) (NumberField.InfiniteAdeleRing ℚ)) :
@@ -1399,7 +1403,7 @@ private theorem isUnit_det_of_archEntries (g : GL (Fin 2) (NumberField.InfiniteA
       (NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace ℚ).toRingHom.mapMatrix
         (g : Matrix (Fin 2) (Fin 2) (NumberField.InfiniteAdeleRing ℚ)) := by
     refine Matrix.ext fun i j => ?_
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, AutomorphicForm.archEntries_apply]
+    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply]
     rfl
   rw [h1, ← RingHom.map_det]
   exact ((Matrix.isUnit_iff_isUnit_det _).1 g.isUnit).map _
@@ -1548,7 +1552,7 @@ private theorem archEntries_archLift {E : Fin 2 → Fin 2 → NumberField.mixedE
   unfold archLift
   rw [dif_pos h]
   funext i j
-  simp only [AutomorphicForm.archEntries_apply, IsUnit.unit_spec, liftMatrix, RingHom.mapMatrix_apply,
+  simp only [AutomorphicForm.archEntries_apply, IsUnit.unit_spec, RingHom.mapMatrix_apply,
     Matrix.map_apply, Matrix.of_apply]
   exact (NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace ℚ).apply_symm_apply _
 
@@ -1740,7 +1744,7 @@ private theorem isOpen_rightFixing {A : Set FinGLQ} (hAc : IsCompact A) (hAo : I
     IsOpen (rightFixing A : Set FinGLQ) := by
   obtain ⟨V, hV, hAV⟩ := compact_open_separated_mul_right hAc hAo subset_rfl
   have hVinv : (fun u : FinGLQ => u⁻¹) ⁻¹' V ∈ nhds (1 : FinGLQ) :=
-    continuous_inv.continuousAt.preimage_mem_nhds (by simpa using hV)
+    continuous_inv.continuousAt.preimage_mem_nhds (hV)
   refine (rightFixing A).isOpen_of_mem_nhds (g := 1) (Filter.mem_of_superset (Filter.inter_mem hV hVinv) ?_)
   intro u hu
   rw [SetLike.mem_coe, mem_rightFixing]

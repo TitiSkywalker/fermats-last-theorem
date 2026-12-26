@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_levelTwo_weight_four_eq_zero
 
 set_option autoImplicit false
@@ -23,29 +29,29 @@ def γ₂ : SL(2, ℤ) := ⟨!![-1, -1; 2, 1], by norm_num [Matrix.det_fin_two_o
 theorem S_mul_T_mul_T : S * T * T = γ₁ * S := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [γ₁, coe_S, coe_T, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [γ₁, coe_S, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem S_mul_T_mul_S : S * T * S = γ₂ * (S * T) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [γ₂, coe_S, coe_T, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [γ₂, coe_T, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem S_mul_S : S * S = -1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [coe_S, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem T_mem : T ∈ CongruenceSubgroup.Gamma0 2 := by
-  simp [CongruenceSubgroup.Gamma0_mem, coe_T]
+  simp [coe_T]
 
 theorem neg_one_mem : (-1 : SL(2, ℤ)) ∈ CongruenceSubgroup.Gamma0 2 := by
-  simp [CongruenceSubgroup.Gamma0_mem]
+  simp
 
 theorem γ₁_mem : γ₁ ∈ CongruenceSubgroup.Gamma0 2 := by
-  simp only [CongruenceSubgroup.Gamma0_mem, γ₁]
+  simp only [CongruenceSubgroup.Gamma0_mem]
   decide
 
 theorem γ₂_mem : γ₂ ∈ CongruenceSubgroup.Gamma0 2 := by
-  simp only [CongruenceSubgroup.Gamma0_mem, γ₂]
+  simp only [CongruenceSubgroup.Gamma0_mem]
   decide
 
 variable (f : CuspForm Γ₀(2) 4)
@@ -137,7 +143,7 @@ theorem vAdd_apply_of_slash_T {u : ℍ → ℂ} {k : ℤ} (hT : u ∣[k] T = u) 
   have h := congrFun hT τ
   rw [ModularForm.SL_slash_apply, UpperHalfPlane.modular_T_smul] at h
   have hd : denom (T : GL (Fin 2) ℝ) τ = 1 := by
-    simp [ModularGroup.denom_apply, coe_T]
+    simp [ModularGroup.denom_apply]
   simpa [hd] using h
 
 theorem periodic_comp_ofComplex_of_slash_T {u : ℍ → ℂ} {k : ℤ} (hT : u ∣[k] T = u) :
@@ -189,7 +195,7 @@ theorem Fc_eq_zero : Fc f = 0 := by
 
 theorem F_eq_zero : F f = 0 := by
   have := congrArg (fun h : CuspForm 𝒮ℒ 12 => ⇑h) (Fc_eq_zero f)
-  simpa using this
+  exact this
 
 theorem eq_zero_or_eq_zero_of_mul_eq_zero {u v : ℍ → ℂ} (hu : MDiff u) (hv : MDiff v)
     (huv : u * v = 0) : u = 0 ∨ v = 0 := by
@@ -229,7 +235,7 @@ theorem eq_zero_or_eq_zero_of_mul_eq_zero {u v : ℍ → ℂ} (hu : MDiff u) (hv
 theorem f_eq_zero_of_slash_eq_zero {γ : SL(2, ℤ)} (h : (⇑f) ∣[(4 : ℤ)] γ = 0) : f = 0 := by
   have h' : (⇑f) = 0 := by
     have := congrArg (fun u : ℍ → ℂ => u ∣[(4 : ℤ)] γ⁻¹) h
-    simpa [← SlashAction.slash_mul] using this
+    simpa using this
   exact DFunLike.coe_injective (h'.trans CuspForm.coe_zero.symm)
 
 theorem main : f = 0 := by

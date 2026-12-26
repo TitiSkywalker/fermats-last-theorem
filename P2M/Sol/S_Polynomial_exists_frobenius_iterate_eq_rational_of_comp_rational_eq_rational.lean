@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_frobenius_iterate_eq_rational_of_comp_rational_eq_rational
 
 open Polynomial
@@ -368,7 +374,7 @@ theorem core [IsAlgClosed k] (fn fd gn gd : F[X]) (hcop : IsCoprime fn fd) (hfd0
     have := Polynomial.finite_setOf_isRoot hne
     refine this.subset ?_
     intro u hu
-    simp only [Set.mem_setOf_eq, Polynomial.IsRoot, Polynomial.eval_map_algebraMap]
+    simp only [Polynomial.IsRoot, Polynomial.eval_map_algebraMap]
     exact hu
 
   have hq : ∀ j : ℕ, ∃ (a : F[X]) (n : ℕ), ∀ (u : k), Polynomial.aeval u ℓ ≠ 0 →

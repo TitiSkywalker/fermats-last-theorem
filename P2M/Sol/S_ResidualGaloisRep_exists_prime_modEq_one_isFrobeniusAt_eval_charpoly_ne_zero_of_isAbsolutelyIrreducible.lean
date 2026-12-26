@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_conj_mem_of_isOpen
-import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_conj_mem_of_isOpen
+public import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_prime_modEq_one_isFrobeniusAt_eval_charpoly_ne_zero_of_isAbsolutelyIrreducible
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -33,13 +38,13 @@ lemma matrix_rel_of_fixed (b : Basis (Fin 2) K V) (f : V →ₗ[K] V) {v : V} (h
     refine ⟨b.repr v, ?_, ?_⟩
     · intro h0
       apply hv
-      have : b.repr v = 0 := Finsupp.ext fun i => by simpa using congrFun h0 i
+      have : b.repr v = 0 := Finsupp.ext fun i => congrFun h0 i
       simpa using this
     · rw [LinearMap.toMatrix_mulVec_repr]
       ext i
       simp [hfv]
   rw [map_sub, LinearMap.toMatrix_one, Matrix.det_fin_two] at hd
-  simpa [Matrix.sub_apply, Matrix.one_apply] using hd
+  simpa [Matrix.one_apply] using hd
 
 lemma line_ne_bot {v : V} (hv : v ≠ 0) : (K ∙ v) ≠ ⊥ := fun h =>
   hv ((Submodule.span_singleton_eq_bot).mp h)

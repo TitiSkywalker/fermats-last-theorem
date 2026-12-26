@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_finsum_posLog_inv_norm_one_sub_add_sum_mult_mul_posLog_inv_le
 
 set_option autoImplicit false
@@ -53,7 +59,7 @@ theorem solution
   classical
   by_cases hy : 1 - c = 0
   · simp only [hy, map_zero, norm_zero, inv_zero, Real.posLog_zero, finsum_zero, mul_zero,
-      Finset.sum_const_zero, zero_add]
+      Finset.sum_const_zero]
     have h1 : 0 ≤ ∑ᶠ v : HeightOneSpectrum (𝓞 F),
         Real.posLog ‖algebraMap F (v.adicCompletion F) c‖ :=
       finsum_nonneg fun _ => Real.posLog_nonneg
@@ -86,7 +92,7 @@ theorem solution
   have e_h : ∑ᶠ v : HeightOneSpectrum (𝓞 F), Real.posLog ((FinitePlace.mk v) c) =
       ∑ v ∈ S, Real.posLog ((FinitePlace.mk v) c) := by
     refine finsum_eq_sum_of_support_subset _ (fun v hv => ?_)
-    simp only [hS, Finset.coe_union, Set.mem_union, Set.Finite.coe_toFinset]
+    simp only [hS, Finset.coe_union, Set.Finite.coe_toFinset]
     exact Or.inr hv
   rw [e_g, e_h]
 

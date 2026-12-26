@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_ofAlgAut_smul_ofAlgAut_smul_eq_ofAlgAut_diamondAutHBar_inv_smul_of_unitsMap_mul_eq_one_prolongationDatum
 
 set_option autoImplicit false
@@ -96,5 +100,5 @@ theorem solution
   have h₃ : 𝔛.Meta.pointEquivPlace y₀ = SemilinearAut.ofAlgAut (diamondAutHBar M H d) • 𝔛.Meta.pointEquivPlace y₂ := by
     apply 𝔛.dia_generic d y₂ y₀
     rw [← hsq, reassoc_of% hy₂, reassoc_of% hy₁]
-    simp only [Category.assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.comp_id]
+    simp only [Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.comp_id]
   rw [← h₁, ← h₂, h₃, inv_smul_smul]

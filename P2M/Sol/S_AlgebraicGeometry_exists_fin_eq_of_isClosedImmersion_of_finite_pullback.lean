@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_fin_eq_of_isClosedImmersion_of_finite_pullback
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem solution
     exact e.symm.injective (hinj hrs)
   · intro r
     have h := congrArg (fun φ => φ.base (e.symm r)) (pullback.condition (f := i₁) (g := i₂))
-    simpa using h
+    exact h
   · intro P Q hPQ
     obtain ⟨t, ht1, ht2⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := i₁) (g := i₂) P Q hPQ
     refine ⟨e t, ?_, ?_⟩

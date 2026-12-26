@@ -1,5 +1,11 @@
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_ModularCurve_EigenformIdeal
+module
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_ModularCurve_EigenformIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -60,7 +66,7 @@ lemma eq_zero_of_pow_smul_eq_zero {x : ℕ → J} (hx : x ∈ TateModule p J) {k
   funext n
   have hk : p ^ k • x (n + k) = 0 := by
     have := congrFun h (n + k)
-    simpa using this
+    exact this
   simp only [Pi.zero_apply]
   rw [key k n, hk]
 
@@ -68,7 +74,7 @@ omit [SMulCommClass G HeckeAlg J] in
 
 lemma smul_mem (g : G) {x : ℕ → J} (hx : x ∈ TateModule p J) :
     g • x ∈ TateModule p J := by
-  refine ⟨by simp [Pi.smul_apply, hx.1], fun n => ?_⟩
+  refine ⟨by simp [hx.1], fun n => ?_⟩
   simp only [Pi.smul_apply]
   rw [smul_comm, hx.2 n]
 

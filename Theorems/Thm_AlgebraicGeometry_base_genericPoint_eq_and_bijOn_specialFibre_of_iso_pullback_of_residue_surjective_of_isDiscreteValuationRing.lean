@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_base_genericPoint_eq_and_bijOn_specialFibre_of_iso_pullback_of_residue_surjective_of_isDiscreteValuationRing
+module
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_base_genericPoint_eq_and_bijOn_specialFibre_of_iso_pullback_of_residue_surjective_of_isDiscreteValuationRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

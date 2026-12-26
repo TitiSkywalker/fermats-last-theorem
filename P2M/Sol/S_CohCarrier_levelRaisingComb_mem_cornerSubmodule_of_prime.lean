@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Theorems.Thm_CohCarrier_heckeT_comb_eq_zero
-import Theorems.Thm_CohCarrier_iDeg_comp
-import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_dvd
-import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
-import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Theorems.Thm_CohCarrier_heckeT_comb_eq_zero
+public import Theorems.Thm_CohCarrier_iDeg_comp
+public import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_dvd
+public import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
+public import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_levelRaisingComb_mem_cornerSubmodule_of_prime
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex
 attribute [-simp] CohCarrier.uMat_apply_10 CohCarrier.rightQuotEquivOfDvd_apply CohCarrier.uMat_apply_11 CohCarrier.uMat_apply_01 CohCarrier.uMat_apply_00 CohCarrier.coe_uElt

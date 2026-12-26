@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_levelCoaction_of_subgroup_ideal_of_ne_zero
-import Theorems.Thm_HopfAlgebra_exists_eq_coaction_sub_tmul_one_of_cocycle
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_levelCoaction_of_subgroup_ideal_of_ne_zero
+public import Theorems.Thm_HopfAlgebra_exists_eq_coaction_sub_tmul_one_of_cocycle
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_mem_pow_and_invariant_succ
 
 set_option autoImplicit false
@@ -31,10 +36,10 @@ theorem wpt_nil {S L : Type} [CommRing S] [Algebra B S] [CommRing L] [Algebra B 
   rintro (j | j)
   · obtain ⟨n, hn⟩ := ha j
     refine ⟨n, ?_⟩
-    simp [wpt, Algebra.TensorProduct.tmul_pow, hn]
+    simp [wpt, hn]
   · obtain ⟨n, hn⟩ := hb j
     refine ⟨n, ?_⟩
-    simp [wpt, Algebra.TensorProduct.tmul_pow, hn]
+    simp [Algebra.TensorProduct.tmul_pow, hn]
 
 noncomputable abbrev ptF (F : MvFormalGroup 2 B) {S L : Type} [CommRing S] [Algebra B S] [CommRing L] [Algebra B L]
     (a : Fin 2 → S) (b : Fin 2 → L) : Fin 2 → S ⊗[B] L :=
@@ -49,7 +54,7 @@ theorem map_comp_wpt {S S' L : Type} [CommRing S] [Algebra B S] [CommRing S'] [A
     [CommRing L] [Algebra B L] (φ : S →ₐ[B] S') (a : Fin 2 → S) (b : Fin 2 → L) :
     (fun s => Algebra.TensorProduct.map φ (AlgHom.id B L) (wpt a b s)) = wpt (fun j => φ (a j)) b := by
   funext s
-  rcases s with j | j <;> simp [wpt]
+  rcases s with j | j <;> simp
 
 theorem map_adicEval_wpt {S S' L : Type} [CommRing S] [Algebra B S] [CommRing S'] [Algebra B S']
     [CommRing L] [Algebra B L] (φ : S →ₐ[B] S') {a : Fin 2 → S} {b : Fin 2 → L}
@@ -104,7 +109,7 @@ theorem sub_invariant (δ : S →ₐ[B] S ⊗[B] L) (y m : S)
 theorem tmul_mem_map (M : Ideal S) {m : S} (hm : m ∈ M) (l : L) :
     m ⊗ₜ[B] l ∈ M.map (algebraMap S (S ⊗[B] L)) := by
   have : m ⊗ₜ[B] l = ((1 : S) ⊗ₜ[B] l) * algebraMap S (S ⊗[B] L) m := by
-    simp [Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, Algebra.TensorProduct.tmul_mul_tmul]
+    simp [Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self]
   rw [this]
   exact Ideal.mul_mem_left _ _ (Ideal.mem_map_of_mem _ hm)
 

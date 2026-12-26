@@ -1,9 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Theorems.Thm_CerednikDrinfeld_Omega_coordSub_dvd_of_apply_eq_zero
-import Theorems.Thm_CerednikDrinfeld_Omega_bddAbove_setOf_coordSub_pow_dvd
-import Theorems.Thm_CerednikDrinfeld_Omega_isDomain_holRing
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
+public import Theorems.Thm_CerednikDrinfeld_Omega_coordSub_dvd_of_apply_eq_zero
+public import Theorems.Thm_CerednikDrinfeld_Omega_bddAbove_setOf_coordSub_pow_dvd
+public import Theorems.Thm_CerednikDrinfeld_Omega_isDomain_holRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_ordAt_mul
 
 set_option autoImplicit false

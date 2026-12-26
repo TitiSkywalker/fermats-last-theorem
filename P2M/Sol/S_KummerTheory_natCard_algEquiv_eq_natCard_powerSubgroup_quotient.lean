@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_Kummer
-import Theorems.Thm_groupCohomology_Kummer_natCard_H1_eq_natCard_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_Kummer
+public import Theorems.Thm_groupCohomology_Kummer_natCard_H1_eq_natCard_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_KummerTheory_natCard_algEquiv_eq_natCard_powerSubgroup_quotient
 
 set_option autoImplicit false

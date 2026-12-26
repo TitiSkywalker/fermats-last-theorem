@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Algebra_PointDerivations
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Algebra_PointDerivations
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_PointDerivations_finite_and_finrank_eq_mul_of_surjective_of_ker
 
 set_option autoImplicit false

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine
-import Definitions.Def_ModularCurve_QExpansionDiff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coeff_qExpansionDiffAlong_kw_cart_C_pow
 
 set_option linter.unusedSectionVars false
@@ -255,7 +261,7 @@ theorem coeff_pow_p (g : LaurentSeries K) (n : ℤ) :
   have hrp : (r ^ p).coeff (n * p) = 0 := by
     refine hr.pow p _ ?_
     have : (0 : ℤ) < p := by exact_mod_cast hp.out.pos
-    nlinarith
+    linarith
   rw [hrp, add_zero, sum_pow_char, coeff_sum]
   simp_rw [single_pow, nsmul_p_eq p]
   have hp0 : (p : ℤ) ≠ 0 := by exact_mod_cast hp.out.ne_zero

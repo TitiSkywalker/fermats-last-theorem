@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Theorems.Thm_LinearMap_exists_forall_localizedModule_mk_eq_of_forall_exists_chart
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Theorems.Thm_LinearMap_exists_forall_localizedModule_mk_eq_of_forall_exists_chart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_IsQuadrupleOf_isIsomorphic_of_N_eq
 
 set_option autoImplicit false
@@ -153,7 +158,7 @@ theorem gen_of_stalk {M : Type} [AddCommGroup M] [Module B M] (x : PrimeSpectrum
     obtain ⟨w, hw⟩ := hr
     refine ⟨(w : B) * c, (w : B) * (s₁ : B) * e, ?_, ?_⟩
     · exact mul_notMem (mul_notMem w.2 s₁.2) he
-    · simp only [Submonoid.smul_def, Submonoid.coe_mul, one_smul, smul_smul] at hw
+    · simp only [Submonoid.smul_def, one_smul, smul_smul] at hw
       rw [mul_assoc]
       exact hw
 
@@ -210,7 +215,7 @@ theorem exists_chart
         LocalizedModule.mk (f' • t) ⟨f * f', mul_notMem hy hy'⟩ := by
     intro y hy hy'
     rw [(H y hy).2, LocalizedModule.mk_eq]
-    exact ⟨1, by simp only [one_smul, Submonoid.smul_def, smul_smul, Submonoid.coe_one] <;> try (ring_nf; try rfl)⟩
+    exact ⟨1, by simp only [one_smul, Submonoid.smul_def, smul_smul] <;> try (ring_nf; try rfl)⟩
   have Ha' : ∀ (y : PrimeSpectrum B) (hy : f ∉ y.asIdeal) (hy' : f' ∉ y.asIdeal),
       u' y ((1 : locRing B y) ⊗ₜ[𝒪] (⟨(v₀ : Fin 2 → K), (H y hy).1⟩ : ↥(N y))) =
         LocalizedModule.mk (f • t') ⟨f * f', mul_notMem hy hy'⟩ := by
@@ -218,7 +223,7 @@ theorem exists_chart
     have := (H' y hy').2
     rw [show (⟨(v₀ : Fin 2 → K), (H' y hy').1⟩ : ↥(N y)) = ⟨(v₀ : Fin 2 → K), (H y hy).1⟩ from rfl] at this
     rw [this, LocalizedModule.mk_eq]
-    exact ⟨1, by simp only [one_smul, Submonoid.smul_def, smul_smul, Submonoid.coe_one] <;> try (ring_nf; try rfl)⟩
+    exact ⟨1, by simp only [one_smul, Submonoid.smul_def, smul_smul] <;> try (ring_nf; try rfl)⟩
 
   have Hφa : ∀ (y : PrimeSpectrum B) (hy : f ∉ y.asIdeal) (hy' : f' ∉ y.asIdeal),
       φ y (LocalizedModule.mk (f • t') 1) = LocalizedModule.mk (f' • t) 1 := by

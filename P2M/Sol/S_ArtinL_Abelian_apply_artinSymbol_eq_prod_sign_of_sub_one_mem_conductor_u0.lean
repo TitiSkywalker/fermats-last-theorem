@@ -1,9 +1,12 @@
-import Mathlib
-import Definitions.Def_ArtinL_Abelian
-import Theorems.Thm_ArtinL_Abelian_apply_artinSymbol_eq_one_of_sub_one_mem_conductor_u0
-import Theorems.Thm_NumberField_exists_artinSymbol_principalUnit_eq_prod_of_isConj
-import Theorems.Thm_NumberField_exists_ne_zero_and_sub_one_mem_and_lt_zero_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_Abelian
+public import Theorems.Thm_ArtinL_Abelian_apply_artinSymbol_eq_one_of_sub_one_mem_conductor_u0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_Abelian_apply_artinSymbol_eq_prod_sign_of_sub_one_mem_conductor_u0
 attribute [-instance] M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed
 attribute [-instance] RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion NumberField.AdelicHaar.locallyCompactSpace_adeleRing NumberField.AdelicHaar.finite_residueField_adicCompletionIntegers NumberField.AdelicHaar.locallyCompactSpace_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_finiteAdeleRing NumberField.AdelicHaar.compactSpace_adicCompletionIntegers NumberField.AdelicHaar.t2Space_finiteAdeleRing NumberField.AdelicHaar.t2Space_matrix_adeleRing NumberField.AdelicHaar.t2Space_adeleRing NumberField.AdelicHaar.fact_isOpen_adicCompletionIntegers NumberField.AdelicHaar.t2Space_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_matrix_adeleRing NumberField.AdelicHaar.t2Space_infiniteAdeleRing NumberField.AdelicHaar.properSpace_adicCompletion M4aHerbrand.Bridge.instT2SpaceAdeleRing LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN
@@ -37,7 +40,7 @@ def toC (τ : K →+* ℝ) : K →+* ℂ := (algebraMap ℝ ℂ).comp τ
 theorem isReal_toC (τ : K →+* ℝ) : ComplexEmbedding.IsReal (toC τ) := by
   rw [ComplexEmbedding.isReal_iff]
   ext x
-  simp [ComplexEmbedding.conjugate_coe_eq, toC_apply, Complex.conj_ofReal]
+  simp [toC_apply, Complex.conj_ofReal]
 
 theorem conjugate_toC (τ : K →+* ℝ) : conjugate (toC τ) = toC τ := (isReal_toC τ)
 
@@ -59,7 +62,7 @@ def placeEquiv : (K →+* ℝ) ≃ {w : InfinitePlace K // w.IsReal} := realEqui
 
 theorem placeEquiv_coe (τ : K →+* ℝ) : ((placeEquiv τ : {w : InfinitePlace K // w.IsReal}) : InfinitePlace K) =
     InfinitePlace.mk (toC τ) := by
-  simp [placeEquiv, realEquiv, InfinitePlace.mkReal_coe]
+  simp [placeEquiv, realEquiv]
 
 theorem embedding_placeEquiv (τ : K →+* ℝ) :
     ((placeEquiv τ : {w : InfinitePlace K // w.IsReal}) : InfinitePlace K).embedding = toC τ := by
@@ -93,7 +96,7 @@ theorem exists_isConj (τ : K →+* ℝ) (φ : L →+* ℂ) (hφ : φ.comp (alge
 
   ext x
   have := congrArg (fun f : L →+* ℂ => f (σ x)) hσ
-  simpa [ComplexEmbedding.IsConj, RingHom.comp_apply] using this
+  simpa [RingHom.comp_apply] using this
 
 noncomputable def phiτ (τ : K →+* ℝ) : L →+* ℂ := (exists_above (L := L) τ).choose
 theorem phiτ_spec (τ : K →+* ℝ) : (phiτ (L := L) τ).comp (algebraMap K L) = toC τ := (exists_above (L := L) τ).choose_spec
@@ -228,8 +231,7 @@ theorem solution
   rw [hmul, map_mul, map_mul] at hone
 
   have hrecγ := hrec γ hγ0 (ArtinL.Abelian.conductor ψ) hcγ (fun τ => ArtinSigns.cτ (L := L) τ) hγ𝔣₀
-    (fun τ => ⟨ArtinSigns.phiτ (L := L) τ, fun x => by
-      simpa using congrArg (fun f : K →+* ℂ => f x) (ArtinSigns.phiτ_spec (L := L) τ), ArtinSigns.isConj_cτ τ⟩)
+    (fun τ => ⟨ArtinSigns.phiτ (L := L) τ, fun x => congrArg (fun f : K →+* ℂ => f x) (ArtinSigns.phiτ_spec (L := L) τ), ArtinSigns.isConj_cτ τ⟩)
 
   have hval : artinSymbol K L 𝔪 ⟨principalUnit K α hα, hc⟩ =
       artinSymbol K L (ArtinL.Abelian.conductor ψ) ⟨principalUnit K α hα, hcα⟩ := rfl

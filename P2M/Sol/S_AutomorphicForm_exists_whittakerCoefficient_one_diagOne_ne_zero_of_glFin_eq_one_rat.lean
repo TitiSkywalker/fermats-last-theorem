@@ -1,15 +1,17 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_NumberField_AdelicVolume
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_AutomorphicForm_eq_zero_of_forall_torusRay_eq_zero_of_mul_det_pos
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_AutomorphicForm_eq_zero_of_forall_torusRay_eq_zero_of_mul_det_pos
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_whittakerCoefficient_one_diagOne_ne_zero_of_glFin_eq_one_rat
 
@@ -57,7 +59,7 @@ theorem mapMatrix_unipotentGL2 {A B : Type*} [CommRing A] [CommRing B] (f : A �
       = ((unipotentGL2 (f x) : GL (Fin 2) B) : Matrix (Fin 2) (Fin 2) B) := by
   rw [unipotentGL2_coe, unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [RingHom.mapMatrix_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem coe_glFin (x : AdelicGL2 (𝓞 F) F) :
     ((glFin (𝓞 F) F x : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F)) : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F))
@@ -130,12 +132,12 @@ theorem adelicArchGLInclAt_scalar_eq_centralScalar {w : InfinitePlace F} (hw : w
     · subst hv
       rw [archMatrixUpdate_apply_self]
       fin_cases i <;> fin_cases j <;>
-        simp [Matrix.diagonal, Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar,
+        simp [Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar,
           archCentralUnit_fst_self]
       all_goals rfl
     · rw [archMatrixUpdate_apply_of_ne F w _ i j hv]
       fin_cases i <;> fin_cases j <;>
-        simp [Matrix.diagonal, archCentralUnit_fst_of_ne _ _ hv]
+        simp [archCentralUnit_fst_of_ne _ _ hv]
       all_goals rfl
   · show glFin (𝓞 F) F (adelicArchGLIncl F (archGLIncl F w _)) = _
     rw [glFin_adelicArchGLIncl]
@@ -147,7 +149,7 @@ theorem adelicArchGLInclAt_scalar_eq_centralScalar {w : InfinitePlace F} (hw : w
           (archCentralUnit F w (Units.map (ringEquivRealOfIsReal hw).symm.toRingHom.toMonoidHom t)) :
             AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j).2
     rw [centralScalar_val]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, archCentralUnit_snd]
+    fin_cases i <;> fin_cases j <;> simp [archCentralUnit_snd]
     all_goals rfl
 
 end Generic
@@ -255,13 +257,13 @@ theorem archRealGLAt_diagOne (r : ℝˣ) :
     apply Units.ext
     ext i j
     rw [glEquivOfRingEquiv_apply_entry, diagOne_coe_apply, archComponent_apply, glArch_apply, diagOne_coe_apply]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, archCentralUnit_fst_self]
+    fin_cases i <;> fin_cases j <;> simp [archCentralUnit_fst_self]
     all_goals rfl
   · rw [glFin_archRealGLAt]
     apply Units.ext
     ext i j
     rw [glFin_apply, diagOne_coe_apply, Units.val_one]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, archCentralUnit_snd]
+    fin_cases i <;> fin_cases j <;> simp [archCentralUnit_snd]
     all_goals rfl
 
 theorem archRealGLAt_scalar (t : ℝˣ) :
@@ -348,7 +350,7 @@ theorem solution
   have hK : ∀ (r : rowIsometrySubgroup₀ ℝ) (xm : GL (Fin 2) ℝ),
       B ((xm * (r : GL (Fin 2) ℝ) : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = kf r * B (xm : Matrix (Fin 2) (Fin 2) ℝ) := by
     intro r xm
-    simp only [hB, hkf]
+    simp only [hB]
     rw [archRealLiftAt_coe, archRealLiftAt_coe, map_mul]
     exact W_mul_right_of_forall _ _ φ _ _ (fun g => hwt ⟨glEquivOfRingEquiv e.symm (r : GL (Fin 2) ℝ), hmem r⟩ g) 1 _
 
@@ -395,7 +397,7 @@ theorem solution
   have hD : (!![ε * y, 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ) = ((diagOne r : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) := by
     ext i j
     rw [diagOne_coe_apply]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, hr]
+    fin_cases i <;> fin_cases j <;> simp [hr]
   refine ⟨archCentralUnit ℚ w₀ (Units.map (ringEquivRealOfIsReal hw₀).symm.toRingHom.toMonoidHom r),
     archCentralUnit_snd w₀ _, ?_⟩
   rw [← archRealGLAt_diagOne, ← archRealLiftAt_coe, ← hD]

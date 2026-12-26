@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
 
 namespace B9
@@ -46,7 +52,7 @@ theorem natCard_algHom_eq_finrank (K B : Type*) [Field K] [IsAlgClosed K] [CommR
       simp
     rw [RingHom.mem_ker] at h1
     have : ψ b - φ b = 0 := by
-      simpa [map_sub, AlgHom.commutes] using h1
+      simpa [AlgHom.commutes] using h1
     linear_combination -this
   have hsurj : Function.Surjective kerMap := by
     intro I

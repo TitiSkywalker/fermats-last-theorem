@@ -1,15 +1,18 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Theorems.Thm_WeierstrassProjModel_isOriginChartSection_kwZeroSect_kwYChartEval
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ker_eq_span_of_originChartRing
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originChart_rel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Theorems.Thm_WeierstrassProjModel_isOriginChartSection_kwZeroSect_kwYChartEval
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ker_eq_span_of_originChartRing
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originChart_rel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_exists_ringEquiv_zChartRing_of_iso_of_kwZeroSect_comp_eq
 
 set_option autoImplicit false
@@ -65,7 +68,7 @@ theorem mem_basicOpen_or (x : Proj (projModelGradingCR V)) :
 theorem isLocalizationElem_eq_zOverY :
     Away.isLocalizationElem (coord_mem V 1) (coord_mem V 2) = zOverY V := by
   apply HomogeneousLocalization.val_injective
-  simp [Away.isLocalizationElem, zOverY, Away.mk, HomogeneousLocalization.val_mk, pow_one]
+  simp [Away.isLocalizationElem, zOverY, HomogeneousLocalization.val_mk, pow_one]
 
 end Cover
 
@@ -129,7 +132,7 @@ theorem not_mem_basicOpen_iff_mem_range_kwZeroSect (x : ↥(projModelCR W.toProj
       apply PrimeSpectrum.ext
       change Ideal.comap χ₀ (Ideal.comap (cY W) p.asIdeal) = p.asIdeal
       ext a
-      simp only [Ideal.mem_comap]
+      simp only
       have hdiff : a - cY W (χ₀ a) ∈ p.asIdeal := hker (by rw [RingHom.mem_ker, map_sub, hχc, sub_self])
       constructor
       · intro h
@@ -215,8 +218,8 @@ theorem exists_ringEquiv_zChartRing_of_iso (Ψ : projModelCR W.toProjective ≅ 
   have h12 : φ₂ ≫ φ₁ = 𝟙 _ := Spec.map_injective (by rw [Spec.map_comp, hφ₁, hφ₂, δ.hom_inv_id, Spec.map_id])
   have h21 : φ₁ ≫ φ₂ = 𝟙 _ := Spec.map_injective (by rw [Spec.map_comp, hφ₁, hφ₂, δ.inv_hom_id, Spec.map_id])
   let e : ZChartRing W'.toProjective ≃+* ZChartRing W.toProjective :=
-    RingEquiv.ofRingHom φ₁.hom φ₂.hom (RingHom.ext fun a => by simpa using CategoryTheory.congr_fun h12 a)
-      (RingHom.ext fun a => by simpa using CategoryTheory.congr_fun h21 a)
+    RingEquiv.ofRingHom φ₁.hom φ₂.hom (RingHom.ext fun a => CategoryTheory.congr_fun h12 a)
+      (RingHom.ext fun a => CategoryTheory.congr_fun h21 a)
   have he : CommRingCat.ofHom e.toRingHom = φ₁ := rfl
   refine ⟨e, ?_, by rw [he, hφ₁, hδ]⟩
 

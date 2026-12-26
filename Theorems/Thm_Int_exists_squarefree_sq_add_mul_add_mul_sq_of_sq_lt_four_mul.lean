@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Int_exists_squarefree_sq_add_mul_add_mul_sq_of_sq_lt_four_mul
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Int_exists_squarefree_sq_add_mul_add_mul_sq_of_sq_lt_four_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Int.exists_squarefree_sq_add_mul_add_mul_sq_of_sq_lt_four_mul (t n : ℤ) (h : t ^ 2 < 4 * n) :
     ∃ a b : ℤ, b ≠ 0 ∧ Squarefree (a ^ 2 + t * a * b + n * b ^ 2).toNat ∧

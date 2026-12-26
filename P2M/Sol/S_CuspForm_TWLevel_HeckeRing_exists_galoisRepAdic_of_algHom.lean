@@ -1,16 +1,18 @@
-import Mathlib
-import Definitions.Def_CuspForm_TWLevelHeckeRing
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Theorems.Thm_CuspForm_TWLevel_HeckeRing_exists_isEigenformWith_or_eisenstein_of_algHom
-import Theorems.Thm_CuspForm_IsEigenformWith_exists_galoisRepAdic_charpoly_frobenius_eq_and_isUnramifiedAt
-import Theorems.Thm_GaloisRepAdic_residual_isEquiv_and_det_sub_mem_of_charpoly_frobenius_eq
-import Theorems.Thm_ResidualGaloisRep_not_isAbsolutelyIrreducible_of_charpoly_frobenius_eisenstein
-import Theorems.Thm_CuspForm_TWLevel_HeckeRing_finite_and_isLocalRing_and_isAdicComplete
-import Theorems.Thm_CohCarrier_HeckeData_finite_ML_and_free_ML
-import Theorems.Thm_CohCarrier_H1_moduleFinite
-import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_TWLevelHeckeRing
+public import Definitions.Def_GaloisRep_Adic
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Theorems.Thm_CuspForm_TWLevel_HeckeRing_exists_isEigenformWith_or_eisenstein_of_algHom
+public import Theorems.Thm_CuspForm_IsEigenformWith_exists_galoisRepAdic_charpoly_frobenius_eq_and_isUnramifiedAt
+public import Theorems.Thm_GaloisRepAdic_residual_isEquiv_and_det_sub_mem_of_charpoly_frobenius_eq
+public import Theorems.Thm_ResidualGaloisRep_not_isAbsolutelyIrreducible_of_charpoly_frobenius_eisenstein
+public import Theorems.Thm_CuspForm_TWLevel_HeckeRing_finite_and_isLocalRing_and_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_TWLevel_HeckeRing_exists_galoisRepAdic_of_algHom
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex CuspForm.GammaH_finiteIndex ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 HeckeEis.instFiniteIndexHeckeUpper AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation
 attribute [-instance] AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange TateModule.instModule TateModule.instSMul ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.CellDissection.fintypeV AlgebraicCurve.CellDissection.fintypeC AlgebraicCurve.CellDissection.fintypeE AlgebraicCurve.CellDissection.decEqV AlgebraicCurve.CellDissection.decEqC AlgebraicCurve.CellDissection.decEqE ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent
@@ -86,7 +88,7 @@ theorem trace_eq_of_charpoly_eq {A : Type*} [CommRing A] [Nontrivial A] {V : Typ
   let b := Module.finBasisOfFinrankEq A V hV
   rw [LinearMap.trace_eq_matrix_trace A b, Matrix.trace_eq_neg_charpoly_coeff,
     LinearMap.charpoly_toMatrix f b, h]
-  simp [Fintype.card_fin, coeff_X, coeff_C, coeff_X_pow]
+  simp [Fintype.card_fin, coeff_X, coeff_X_pow]
 
 end Generic
 
@@ -118,7 +120,7 @@ theorem exists_cyc (L : ℕ) [NeZero L] :
   have hu : u ∈ rootsOfUnity L (AlgebraicClosure ℚ) := by
     rw [mem_rootsOfUnity]; ext; simp [u, hμ]
   have := modularCyclotomicCharacter.spec (AlgebraicClosure ℚ) hn σ.toRingEquiv hu
-  first | simpa [u] using this | (simp [u] at this; exact this) | exact this
+  first | simpa using this | (simp [u] at this; exact this) | exact this
 
 theorem cyc_unique {m : ℕ} [NeZero m] (c₁ c₂ : Galℚ →* (ZMod m)ˣ)
     (h₁ : ∀ (σ : Galℚ) (μ : AlgebraicClosure ℚ), μ ^ m = 1 → σ μ = μ ^ ((c₁ σ : ZMod m)).val)
@@ -205,7 +207,7 @@ theorem residue_lam_T (𝒪' : Type) [CommRing 𝒪'] [IsLocalRing 𝒪'] [Algeb
   let a : (DD).FreeAlg := MvPolynomial.X g - MvPolynomial.C c
   have ha : a ∈ (DD).mTheta := by
     show (DD).thetaTilde.toRingHom a = 0
-    simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, a]
+    simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
     rw [CohCarrier.HeckeData.thetaTilde, map_sub, MvPolynomial.aeval_X, MvPolynomial.aeval_C,
       ResidueField.algebraMap_eq, hc]
     show thetaQ N r qv S (ResidueField 𝒪) θ α (Gen.T ℓ hℓ hℓS hℓL) - Tθ = 0
@@ -216,7 +218,7 @@ theorem residue_lam_T (𝒪' : Type) [CommRing 𝒪'] [IsLocalRing 𝒪'] [Algeb
     algebraMap 𝒪 TT c with hy
   have hact : HeckeRing.act N r qv S 𝒪 (HQ N r qv p πΔ) θ α hcQ hdc y =
       opML N r qv S 𝒪 (HQ N r qv p πΔ) θ α hcQ a := by
-    simp only [hy, a, map_sub, HeckeRing.act_T, AlgHom.commutes]
+    simp only [hy, a, map_sub, AlgHom.commutes]
     congr 1
     rw [← MvPolynomial.algebraMap_eq, AlgHom.commutes]
 
@@ -516,7 +518,7 @@ theorem main
         (hS₀ ℓ hℓ hℓS).1)
     have hred : ∀ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓS : ℓ ∉ S₀), residue O2 (aa ℓ hℓ hℓS) = ψ (ab ℓ hℓ hℓS) := by
       intro ℓ hℓ hℓS
-      simp only [aa, ab, ψ]
+      simp only [aa, ψ]
       rw [IsScalarTower.algebraMap_apply 𝒪' O1 O2, ← ResidueField.map_residue,
         hredT1 ℓ hℓ (hS₀ ℓ hℓ hℓS).1 (hS₀ ℓ hℓ hℓS).2.1, ← RingHom.comp_apply, ← ResidueField.map_comp]
       rfl
@@ -624,9 +626,8 @@ theorem main
         have htop : HR N r qv = ⊤ := HR_eq_top_of_two N r qv hr (hp2 ▸ hr1)
         ext u
         have hu : u ∈ HR N r qv := htop ▸ Subgroup.mem_top u
-        have := hdiam1 ((Units.coeHom k₁).comp (c₁ * c₂)) (fun w hw => by
-          simpa using hc12HQ w hw) u hu
-        simpa using this
+        have := hdiam1 ((Units.coeHom k₁).comp (c₁ * c₂)) (fun w hw => hc12HQ w hw) u hu
+        exact this
       · exact Or.inl hp2
     let ψk : ResidueField 𝒪 →+* k₁ := ResidueField.map (algebraMap 𝒪 O1)
     let ab : ∀ ℓ : ℕ, ℓ.Prime → ℓ ∉ S₀ → ResidueField 𝒪 := fun ℓ hℓ hℓS =>
@@ -645,7 +646,7 @@ theorem main
       intro ℓ hℓ hℓS A hA σ hσ
       obtain ⟨hℓS', hℓL, hℓp⟩ := hS₀ ℓ hℓ hℓS
       have h1 := hredT1 ℓ hℓ hℓS' hℓL
-      simp only [ab, ψk]
+      simp only [ab]
       rw [← h1, ← hιT ℓ hℓ hℓS' hℓL, map_add, map_mul, map_natCast, hc₁, hc₂,
         hκfrob ℓ hℓ hℓL A hA σ hσ]
     exact ResidualGaloisRep.not_isAbsolutelyIrreducible_of_charpoly_frobenius_eisenstein p ρbar ψk L κ hκ

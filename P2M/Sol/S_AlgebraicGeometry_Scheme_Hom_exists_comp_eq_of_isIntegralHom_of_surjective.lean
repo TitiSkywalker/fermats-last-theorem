@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_exists_comp_eq_of_isIntegralHom_of_surjective
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem solution
       RingHom.isIntegral_of_surjective _
         (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of k)).inv).surjective
     have h__af := RingHom.IsIntegral.trans _ _ h' h
-    simp only [φ, CommRingCat.hom_comp] at h__af
+    simp only [φ] at h__af
     exact h__af
   haveI : Nontrivial A := PrimeSpectrum.nonempty_iff_nontrivial.mp ⟨P.isoSpec.hom z⟩
   obtain ⟨𝔪, h𝔪⟩ := Ideal.exists_maximal A

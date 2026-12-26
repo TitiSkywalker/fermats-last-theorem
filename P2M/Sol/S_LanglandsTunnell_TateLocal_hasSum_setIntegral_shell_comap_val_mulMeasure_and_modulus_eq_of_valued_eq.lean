@@ -1,9 +1,12 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
 
 set_option autoImplicit false
@@ -59,7 +62,7 @@ theorem shell_eq_preimage_mul (n : ℤ) :
 theorem shellK_zero_eq_sphere :
     {x : p.adicCompletion ℚ | Valued.v x = WithZero.exp (-((0 : ℤ)))} = Metric.sphere (0 : p.adicCompletion ℚ) 1 := by
   ext x
-  simp only [Set.mem_setOf_eq, Metric.mem_sphere, dist_zero_right, neg_zero, WithZero.exp_zero]
+  simp only [Set.mem_setOf_eq, Metric.mem_sphere, dist_zero_right, WithZero.exp_zero]
   constructor
   · intro h
     exact le_antisymm (Valued.toNormedField.norm_le_one_iff.mpr h.le) (Valued.toNormedField.one_le_norm_iff.mpr h.ge)

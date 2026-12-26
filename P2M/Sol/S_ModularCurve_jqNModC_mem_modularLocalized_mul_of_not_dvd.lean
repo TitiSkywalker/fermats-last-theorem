@@ -1,27 +1,18 @@
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_modularPolynomial_kronecker
-import Theorems.Thm_ModularCurve_jqNModC_mul_eq_pow
-import Theorems.Thm_ModularCurve_ModularPolynomialData_irreducible_map_ratFunc_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_ModularPolynomialData_separable_map_ratFunc_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Mathlib.RingTheory.Nakayama
-import Mathlib.RingTheory.Jacobson.Ideal
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.FieldTheory.Minpoly.Field
-import Mathlib.FieldTheory.Separable
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.Algebra.Polynomial.Expand
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Data.ZMod.Basic
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CharPReduction
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
+public import Theorems.Thm_ModularCurve_modularPolynomial_kronecker
+public import Theorems.Thm_ModularCurve_jqNModC_mul_eq_pow
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_irreducible_map_ratFunc_of_natCast_ne_zero
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_separable_map_ratFunc_of_natCast_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_jqNModC_mem_modularLocalized_mul_of_not_dvd
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.qExpandAlgHomC_apply
 
@@ -75,7 +66,7 @@ private theorem l2_charP (hA : A.LiesOverPrime q) : CharP (l2K A) q := by
     simpa [ValuationSubring.LiesOverPrime] using hA
   have hq : ((q : ℕ) : l2K A) = 0 := by
     have h : IsLocalRing.residue A ((q : ℕ) : A) = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr hmem
-    simpa using h
+    exact h
   exact (CharP.charP_iff_prime_eq_zero Fact.out).mpr hq
 
 private theorem l2_coeffRed_jqModC (h : jqModC (AlgebraicClosure ℚ) ∈ CharPReduction.integralCoeffs A.toSubring) :
@@ -203,7 +194,7 @@ private theorem l2_aeval_P (data : ModularPolynomialData N) :
   congr 1
   apply Polynomial.ringHom_ext
   · intro a
-    simp [l2evJ]
+    simp
   · simp only [RingHom.comp_apply, l2evJ, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, AlgHom.toRingHom_eq_coe,
       AlgHom.coe_toRingHom, Polynomial.aeval_X]
     rfl
@@ -215,7 +206,7 @@ private theorem l2P_map_pi (data : ModularPolynomialData N) :
   congr 1
   apply Polynomial.ringHom_ext
   · intro a
-    simp [l2evJ]
+    simp
   · simp [l2evJ, l2_pi_jO]
 
 private def l2G (dq : ModularPolynomialData q) : Polynomial (l2O A N q) :=
@@ -337,7 +328,7 @@ private theorem l2_aeval_ratPoly_twist {q : ℕ} (M : ℕ) [NeZero M] (data : Mo
   congr 1
   apply Polynomial.ringHom_ext
   · intro a
-    simp [RingHom.algebraMap_toAlgebra]
+    simp
   · simp [RingHom.algebraMap_toAlgebra, l2lift_X, pow_mul]
 
 variable (k)

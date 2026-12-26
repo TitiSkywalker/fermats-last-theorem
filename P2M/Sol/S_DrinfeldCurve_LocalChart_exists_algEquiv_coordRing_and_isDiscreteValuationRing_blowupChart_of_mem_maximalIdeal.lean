@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_FunctionField
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_DrinfeldCurve_LocalChart_exists_isPrime_algEquiv_coordRing_blowupChart_quotient_of_mem_maximalIdeal
-import Theorems.Thm_IsLocalRing_isDomain_and_isPrincipalIdealRing_of_maximalIdeal_eq_span_singleton
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Theorems.Thm_DrinfeldCurve_LocalChart_exists_isPrime_algEquiv_coordRing_blowupChart_quotient_of_mem_maximalIdeal
+public import Theorems.Thm_IsLocalRing_isDomain_and_isPrincipalIdealRing_of_maximalIdeal_eq_span_singleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_exists_algEquiv_coordRing_and_isDiscreteValuationRing_blowupChart_of_mem_maximalIdeal
 
 set_option autoImplicit false
@@ -129,7 +134,7 @@ theorem solution
     refine mem_nonZeroDivisors_iff_right.mpr fun z hz => ?_
     have hzL : (z : L) * ι₀ π = 0 := by
       have := congrArg (fun w : ↥R => (w : L)) hz
-      simpa using this
+      exact this
     have hz0 : (z : L) = 0 := (hunitπ.mul_left_eq_zero).mp hzL
     exact Subtype.ext hz0
   have hkey₁ := B34Assembly.dvr_of_span_singleton_nonZeroDivisor (⟨ι₀ π, hι₀ π⟩ : ↥R) P hPeq hτ

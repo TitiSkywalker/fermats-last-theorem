@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_twoRowTable_contragredient_eq_inv_pow_mul
 
 set_option autoImplicit false
@@ -104,7 +110,7 @@ theorem main (e₁ e₂ e₃ : ℂ) (he₃ : e₃ ≠ 0)
 
     have L : IsSol e₁ e₂ e₃ (fun k => e₃ ^ k * (hd (k + 1) * hd (k + 1) - hd (k + 2) * hd k)) := by
       refine ((hdual 0).smul (-1)).congr_fun fun n => ?_
-      simp only [inv_inv, add_zero, show n + 1 + 1 = n + 2 by ring]
+      simp only [inv_inv, add_zero]
       ring
     have R : IsSol e₁ e₂ e₃ (fun k => e₃ ^ k * (e₃⁻¹ ^ (k + 1) * h (k + 1))) := by
       refine ((hH.shift 1).smul e₃⁻¹).congr_fun fun n => ?_
@@ -148,9 +154,9 @@ theorem main (e₁ e₂ e₃ : ℂ) (he₃ : e₃ ≠ 0)
       refine ((hprim 2).smul (-(e₃⁻¹ ^ 2))).congr_fun fun n => ?_
       ring_nf
     refine IsSol.unique L R ?_ ?_ ?_
-    · simp only [zero_add, hhd0, hhd1, hhd2, d3, hh0, hh1, hh2, h3, inv_pow]; field_simp; ring
-    · simp only [hhd0, hhd1, hhd2, d3, d4, hh0, hh1, hh2, h3, h4, inv_pow]; field_simp; ring
-    · simp only [hhd0, hhd1, hhd2, d3, d4, d5, hh0, hh1, hh2, h3, h4, h5, inv_pow]; field_simp; ring
+    · simp only [zero_add, hhd0, hhd1, d3, hh0, hh1, hh2, h3, inv_pow]; field_simp; ring
+    · simp only [hhd0, hhd1, hhd2, d4, hh0, hh1, hh2, h3, h4, inv_pow]; field_simp; ring
+    · simp only [hhd0, hhd1, hhd2, d3, d5, hh0, hh1, hh2, h3, h4, h5, inv_pow]; field_simp; ring
   have G1 : ∀ j, hd 2 * hd (j + 3) - hd 1 * hd (j + 4) = e₃⁻¹ ^ (j + 3) * (h (j + 3) * h (j + 1) - h (j + 4) * h j) := by
     have L : IsSol (e₂ * e₃⁻¹) (e₁ * e₃⁻¹) e₃⁻¹ (fun j => hd 2 * hd (j + 3) - hd 1 * hd (j + 4)) :=
       ((hD.shift 3).smul (hd 2)).sub ((hD.shift 4).smul (hd 1))
@@ -158,9 +164,9 @@ theorem main (e₁ e₂ e₃ : ℂ) (he₃ : e₃ ≠ 0)
       refine ((hprim 3).smul (-(e₃⁻¹ ^ 3))).congr_fun fun n => ?_
       ring_nf
     refine IsSol.unique L R ?_ ?_ ?_
-    · simp only [zero_add, hhd0, hhd1, hhd2, d3, d4, hh0, hh1, hh2, h3, h4, inv_pow]; field_simp; ring
-    · simp only [hhd0, hhd1, hhd2, d3, d4, d5, hh0, hh1, hh2, h3, h4, h5, inv_pow]; field_simp; ring
-    · simp only [hhd0, hhd1, hhd2, d3, d4, d5, d6, hh0, hh1, hh2, h3, h4, h5, h6, inv_pow]; field_simp; ring
+    · simp only [zero_add, hhd0, hhd1, hhd2, d3, d4, hh0, hh1, hh2, h4, inv_pow]; field_simp; ring
+    · simp only [hhd0, hhd1, hhd2, d4, d5, hh0, hh1, hh2, h3, h4, h5, inv_pow]; field_simp; ring
+    · simp only [hhd0, hhd1, hhd2, d3, d5, d6, hh0, hh1, hh2, h3, h4, h5, h6, inv_pow]; field_simp; ring
   have G2 : ∀ j, hd 3 * hd (j + 4) - hd 2 * hd (j + 5) = e₃⁻¹ ^ (j + 4) * (h (j + 4) * h (j + 1) - h (j + 5) * h j) := by
     have L : IsSol (e₂ * e₃⁻¹) (e₁ * e₃⁻¹) e₃⁻¹ (fun j => hd 3 * hd (j + 4) - hd 2 * hd (j + 5)) :=
       ((hD.shift 4).smul (hd 3)).sub ((hD.shift 5).smul (hd 2))
@@ -168,9 +174,9 @@ theorem main (e₁ e₂ e₃ : ℂ) (he₃ : e₃ ≠ 0)
       refine ((hprim 4).smul (-(e₃⁻¹ ^ 4))).congr_fun fun n => ?_
       ring_nf
     refine IsSol.unique L R ?_ ?_ ?_
-    · simp only [zero_add, hhd0, hhd1, hhd2, d3, d4, d5, hh0, hh1, hh2, h3, h4, h5, inv_pow]; field_simp; ring
-    · simp only [hhd0, hhd1, hhd2, d3, d4, d5, d6, hh0, hh1, hh2, h3, h4, h5, h6, inv_pow]; field_simp; ring
-    · simp only [hhd0, hhd1, hhd2, d3, d4, d5, d6, d7, hh0, hh1, hh2, h3, h4, h5, h6, h7, inv_pow]; field_simp; ring
+    · simp only [zero_add, hhd0, hhd1, hhd2, d3, d4, d5, hh0, hh1, hh2, h3, h5, inv_pow]; field_simp; ring
+    · simp only [hhd0, hhd1, hhd2, d3, d4, d5, d6, hh0, hh1, hh2, h3, h5, h6, inv_pow]; field_simp; ring
+    · simp only [hhd0, hhd1, hhd2, d3, d5, d6, d7, hh0, hh1, hh2, h3, h4, h5, h6, h7, inv_pow]; field_simp; ring
 
   have Fj : ∀ j : ℕ, ∀ k, hd (k + 1) * hd (k + 2 + j) - hd k * hd (k + 3 + j) =
       e₃⁻¹ ^ (k + 2 + j) * (h (k + 2 + j) * h (j + 1) - h (k + 3 + j) * h j) := by
@@ -181,7 +187,7 @@ theorem main (e₁ e₂ e₃ : ℂ) (he₃ : e₃ ≠ 0)
       ring_nf
     have R : IsSol e₁ e₂ e₃ (fun k => e₃ ^ k * (e₃⁻¹ ^ (k + 2 + j) * (h (k + 2 + j) * h (j + 1) - h (k + 3 + j) * h j))) := by
       refine ((((hH.shift (2 + j)).smul (h (j + 1))).sub ((hH.shift (3 + j)).smul (h j))).smul (e₃⁻¹ ^ (2 + j))).congr_fun fun n => ?_
-      simp only [show n + (2 + j) = n + 2 + j by ring, show n + (3 + j) = n + 3 + j by ring, inv_pow]
+      simp only [show n + (3 + j) = n + 3 + j by ring, inv_pow]
       field_simp
       ring
     have E := IsSol.unique L R ?_ ?_ ?_
@@ -189,7 +195,7 @@ theorem main (e₁ e₂ e₃ : ℂ) (he₃ : e₃ ≠ 0)
       have := E k
       exact mul_left_cancel₀ (pow_ne_zero k he₃) this
     · have := G0 j
-      simp only [pow_zero, one_mul, zero_add]
+      simp only [pow_zero, zero_add]
       rw [show (2 : ℕ) + j = j + 2 by ring, show (3 : ℕ) + j = j + 3 by ring]
       rw [this]
     · have := G1 j

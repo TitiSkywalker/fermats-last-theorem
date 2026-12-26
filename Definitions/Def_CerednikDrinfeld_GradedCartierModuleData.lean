@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -105,7 +111,7 @@ theorem IsHomogeneousVBasis.verschiebung_injective {D : GradedCartierModuleData 
   have h1 : ((fun _ => (0 : B)), y) = cy := huniq ((fun _ => (0 : B)), y) (by simp)
   have h2 : ((fun _ => (0 : B)), y') = cy := huniq ((fun _ => (0 : B)), y') (by simp [hyy])
   have := h1.trans h2.symm
-  simpa using congrArg Prod.snd this
+  exact congrArg Prod.snd this
 
 end GradedCartierModuleData
 

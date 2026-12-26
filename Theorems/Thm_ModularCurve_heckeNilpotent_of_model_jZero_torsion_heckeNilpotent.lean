@@ -1,8 +1,14 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import P2M.Util
-import P2M.Sol.S_ModularCurve_heckeNilpotent_of_model_jZero_torsion_heckeNilpotent
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_heckeNilpotent_of_model_jZero_torsion_heckeNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.heckeNilpotent_of_model_jZero_torsion_heckeNilpotent
     (M : ℕ) [NeZero M] (p : ℕ) [hp : Fact p.Prime]

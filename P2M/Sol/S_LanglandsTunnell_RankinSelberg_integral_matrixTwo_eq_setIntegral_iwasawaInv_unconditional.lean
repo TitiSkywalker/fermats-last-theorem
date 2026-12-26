@@ -1,14 +1,14 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import P2M.Util
+module
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_integral_matrixTwo_eq_setIntegral_iwasawaInv_unconditional
 
 set_option autoImplicit false
@@ -43,7 +43,7 @@ theorem det_fin_four (A : Matrix (Fin 4) (Fin 4) ℝ) :
       + A 0 2 * (A 1 0 * A 2 1 * A 3 3 - A 1 0 * A 2 3 * A 3 1 - A 1 1 * A 2 0 * A 3 3 + A 1 1 * A 2 3 * A 3 0 + A 1 3 * A 2 0 * A 3 1 - A 1 3 * A 2 1 * A 3 0)
       - A 0 3 * (A 1 0 * A 2 1 * A 3 2 - A 1 0 * A 2 2 * A 3 1 - A 1 1 * A 2 0 * A 3 2 + A 1 1 * A 2 2 * A 3 0 + A 1 2 * A 2 0 * A 3 1 - A 1 2 * A 2 1 * A 3 0) := by
   rw [Matrix.det_succ_row_zero]
-  simp [Fin.sum_univ_succ, Matrix.det_fin_three, Matrix.submatrix, Fin.succAbove]
+  simp [Fin.sum_univ_succ, Matrix.det_fin_three, Fin.succAbove]
   ring
 
 def π₁ : P →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ (ℝ × ℝ × ℝ)
@@ -95,7 +95,7 @@ theorem hasFDerivAt_Φ {p : P} (h₁ : p.2.1 ≠ 0) (h₂ : p.2.2.1 ≠ 0) : Has
   simp only [Φ']
   simp only [ContinuousLinearMap.prod_apply, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
     ContinuousLinearMap.neg_apply, π₁_apply, π₂_apply, π₃_apply, π₄_apply, smul_eq_mul, Prod.mk.injEq,
-    Pi.mul_apply, Pi.neg_apply, Function.comp_apply]
+    Pi.mul_apply, Function.comp_apply]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> field_simp <;> ring
 
 theorem Φ'_apply (p : P) (v : P) : Φ' p v =
@@ -122,7 +122,7 @@ theorem det_Φ' {p : P} (h₁ : p.2.1 ≠ 0) (h₂ : p.2.2.1 ≠ 0) :
   have hsc := Real.sin_sq_add_cos_sq p.2.2.2
   have key : (Φ' p).det = (Real.sin p.2.2.2 ^ 2 + Real.cos p.2.2.2 ^ 2) ^ 2 * (p.2.1 ^ 4 * p.2.2.1 ^ 2)⁻¹ := by
     rw [ContinuousLinearMap.det, det_eq_det_mat4, mat4_Φ', det_fin_four]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
       Matrix.cons_val_fin_one, Matrix.cons_val_two, Matrix.cons_val_three,
       Matrix.vecHead, Matrix.vecTail, Function.comp_apply, Fin.succ_zero_eq_one, Fin.succ_one_eq_two]
     field_simp
@@ -338,7 +338,7 @@ theorem compl_good_null : volume goodᶜ = 0 := by
     {q : P | q.2.2.2 ≠ 0 ∧ q.1 = q.2.1 * q.2.2.1 / q.2.2.2}) ?_ ?_
   · intro q hq
     simp only [good, Set.mem_compl_iff, Set.mem_setOf_eq, not_and_or, not_not] at hq
-    simp only [Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_union]
     rcases hq with h | h | h
     · exact Or.inl (Or.inl h)
     · exact Or.inl (Or.inr h)
@@ -359,7 +359,7 @@ theorem dom_ae_eq_region : dom =ᵐ[volume] region := by
   have hdiff : region \ dom ⊆ {q : P | q.2.1 = 0} ∪ {q : P | q.2.2.2 = 2 * Real.pi} := by
     rintro q ⟨⟨-, -, h2, h3, h4⟩, hnot⟩
     by_contra hcon
-    simp only [Set.mem_union, Set.mem_setOf_eq, not_or] at hcon
+    simp only [Set.mem_union, not_or] at hcon
     exact hnot ⟨hcon.1, h2, h3, lt_of_le_of_ne h4 hcon.2⟩
   refine (ae_eq_set).2 ⟨?_, ?_⟩
   · rw [Set.diff_eq_empty.2 hsub]; exact measure_empty

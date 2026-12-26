@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_StrictOrdinary
-import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_forall_quotient
-import Theorems.Thm_GaloisRepAdic_isOrdinaryAt_of_forall_quotient
-import Theorems.Thm_GaloisRepAdic_isUnramifiedAt_of_forall_quotient
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_StrictOrdinary
+public import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_forall_quotient
+public import Theorems.Thm_GaloisRepAdic_isOrdinaryAt_of_forall_quotient
+public import Theorems.Thm_GaloisRepAdic_isUnramifiedAt_of_forall_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_strictOrdinaryCondition_of_forall_quotient
 
 set_option autoImplicit false

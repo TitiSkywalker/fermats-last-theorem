@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_MvFormalGroup_coeff_eq_zero_of_linearPart_eq_zero_of_subst_eq_charP
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp_map_of_field
-import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_MvFormalGroup_coeff_eq_zero_of_linearPart_eq_zero_of_subst_eq_charP
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp_map_of_field
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_isODHom_map_iterateFrobenius_comp_X_pow_eq_act_pow
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -45,7 +49,7 @@ theorem prod_xq_pow {q : ℕ} (hq : q ≠ 0) (d : Deg) : (d.prod fun s n => xq B
 theorem smul_deg_injective {q : ℕ} (hq : q ≠ 0) {d d' : Deg} (h : q • d = q • d') : d = d' := by
   ext i
   have := DFunLike.congr_fun h i
-  simp only [Finsupp.smul_apply, smul_eq_mul] at this
+  simp only [Finsupp.smul_apply] at this
   exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hq) this
 
 theorem le_smul_self {q : ℕ} (hq : q ≠ 0) (d : Deg) : d ≤ q • d := by
@@ -161,9 +165,9 @@ theorem smul_le_emb_iff {q : ℕ} (hq : q ≠ 0) (α : Idx q) (d m : Deg) : q �
     push Not at hlt
     have : q * (m i + 1) ≤ q * d i := Nat.mul_le_mul_left _ hlt
     have hα := (α i).isLt
-    nlinarith
+    linarith
   · intro h i
-    simp only [Finsupp.smul_apply, smul_eq_mul, emb_apply]
+    simp only [smul_eq_mul, emb_apply]
     exact (Nat.mul_le_mul_left q (h i)).trans (Nat.le_add_left _ _)
 
 theorem emb_sub_smul {q : ℕ} (hq : q ≠ 0) (α : Idx q) {d m : Deg} (h : d ≤ m) : emb α m - q • d = emb α (m - d) := by
@@ -323,7 +327,7 @@ theorem prod_xqG_pow {q : ℕ} (hq : q ≠ 0) (d : σ →₀ ℕ) :
 theorem smul_degG_injective {q : ℕ} (hq : q ≠ 0) {d d' : σ →₀ ℕ} (h : q • d = q • d') : d = d' := by
   ext i
   have := DFunLike.congr_fun h i
-  simp only [Finsupp.smul_apply, smul_eq_mul] at this
+  simp only [Finsupp.smul_apply] at this
   exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hq) this
 
 theorem le_smul_selfG {q : ℕ} (hq : q ≠ 0) (d : σ →₀ ℕ) : d ≤ q • d := by

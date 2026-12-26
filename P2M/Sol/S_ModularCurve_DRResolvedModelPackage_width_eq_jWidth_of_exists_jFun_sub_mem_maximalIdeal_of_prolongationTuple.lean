@@ -1,67 +1,39 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRResolvedModelCharts
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_ModularCurve_DRModelPackage
-import Definitions.Def_ModularCurve_DRModelLegTwoInput
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_LevelOneGlueData
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_JWidth
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
-import Definitions.Def_ModularCurve_X0MqResolvedTable
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRResolvedModelCharts
+public import Definitions.Def_ModularCurve_DRModelLegTwoInput
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Definitions.Def_ModularCurve_LevelOneGlueData
+public import Definitions.Def_ModularCurve_JWidth
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
 
-import Theorems.Thm_ModularCurve_DRResolvedModelPackage_DRResolvedModelCharts_exists_chartPresentation_stalk
-import Theorems.Thm_ModularCurve_DRModelPackage_forall_exists_lift_jFun_sub_mem_maximalIdeal_and_mem_ssJSet
-import Theorems.Thm_ModularCurve_exists_equiv_ssJSet_coe_eq_evalAt_jGeomGen_of_forall_mem_iff_mem_ssPlaces
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_crossingExponent_eq_placeWidth_mul_of_orderLawFixed_levelOne
-import Theorems.Thm_ModularCurve_placeRamificationJ_charLGeomPlaceOfPoint_eq_one_and_placeWidth_eq_jWidth
-import Definitions.Def_ModularCurve_PlaceWidth
-import Theorems.Thm_ModularCurve_NodeLocalized_exists_forall_redRestrict_eq_zero_iff_and_natCast_eq_pow_mul
-import Theorems.Thm_ModularCurve_mem_ssPlaces_one_iff_exists_charLGeomPlaceOfPoint_eq
+public import Theorems.Thm_ModularCurve_DRResolvedModelPackage_DRResolvedModelCharts_exists_chartPresentation_stalk
+public import Theorems.Thm_ModularCurve_DRModelPackage_forall_exists_lift_jFun_sub_mem_maximalIdeal_and_mem_ssJSet
+public import Theorems.Thm_ModularCurve_exists_equiv_ssJSet_coe_eq_evalAt_jGeomGen_of_forall_mem_iff_mem_ssPlaces
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_crossingExponent_eq_placeWidth_mul_of_orderLawFixed_levelOne
+public import Theorems.Thm_ModularCurve_NodeLocalized_exists_forall_redRestrict_eq_zero_iff_and_natCast_eq_pow_mul
 
-import Theorems.Thm_ModularCurve_ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap
 
-import Theorems.Thm_ModularCurve_DRModelPackage_mem_nodeIntegers_of_stalk_of_specializes_of_exists_sub_mem
-import Theorems.Thm_ModularCurve_DRModelPackage_nodeResidue_eq_zero_iff_and_ord_eq_of_specializes_of_mem_maximalIdeal
-import Theorems.Thm_ModularCurve_DRModelPackage_evalAt_eq_stalkClosedPointTo_of_schemeHomOver
-import Theorems.Thm_ModularCurve_exists_finiteDimensional_mem_fieldOver_and_redRestrict_eq
-import Theorems.Thm_ModularCurve_DRModelPackage_ord_placeOfPoint_stalkMap_eq_one_of_span_eq_maximalIdeal
-import Theorems.Thm_ModularCurve_DRModelPackage_nodeResidue_eq_zero_iff_and_ord_eq_of_specializes_of_mem_maximalIdeal_swap
-import Theorems.Thm_ModularCurve_DRModelPackage_map_maximalIdeal_stalkMap_baseChangeMap_eq_of_inertia_grain
-import Theorems.Thm_ModularCurve_DRModelPackage_compl_jNeLocus_inter_range_comp_eq_singleton
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModelCharts
-import Theorems.Thm_ModularCurve_DRModel_exists_ne_and_notMem_chartFin_pFibre
-import Theorems.Thm_ModularCurve_ssJSet_nonempty
-import Theorems.Thm_ModularCurve_ssJSet_finite
-import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
-import Theorems.Thm_ModularCurve_arithFrobC_smul_arithFrobC_smul_eq_self_of_mem_ssPlaces
-import Theorems.Thm_ModularCurve_DRModelPackage_exists_residueField_point_baseChangeMap_eq_of_isAlgClosed_residueField
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import Theorems.Thm_ModularCurve_inertiaField_comap_isDVR_and_residue_surjective_and_place_fixed
-import Theorems.Thm_ModularCurve_DRModelPackage_exists_germ_jq_sub_pow_and_stalkSpecializes_mem_maximalIdeal_of_swap
-import Theorems.Thm_ModularCurve_DRModel_exists_chartAlgFin_valuationSubring_pair_levelP
-import Theorems.Thm_ModularCurve_DRModelPackage_exists_range_comp_subset_zeroLocus_jq_sub_pow
-import P2M.Util
+public import Theorems.Thm_ModularCurve_DRModelPackage_mem_nodeIntegers_of_stalk_of_specializes_of_exists_sub_mem
+public import Theorems.Thm_ModularCurve_DRModelPackage_nodeResidue_eq_zero_iff_and_ord_eq_of_specializes_of_mem_maximalIdeal
+public import Theorems.Thm_ModularCurve_DRModelPackage_evalAt_eq_stalkClosedPointTo_of_schemeHomOver
+public import Theorems.Thm_ModularCurve_DRModelPackage_ord_placeOfPoint_stalkMap_eq_one_of_span_eq_maximalIdeal
+public import Theorems.Thm_ModularCurve_DRModelPackage_nodeResidue_eq_zero_iff_and_ord_eq_of_specializes_of_mem_maximalIdeal_swap
+public import Theorems.Thm_ModularCurve_DRModelPackage_map_maximalIdeal_stalkMap_baseChangeMap_eq_of_inertia_grain
+public import Theorems.Thm_ModularCurve_DRModelPackage_exists_residueField_point_baseChangeMap_eq_of_isAlgClosed_residueField
+public import Theorems.Thm_ModularCurve_DRModelPackage_exists_germ_jq_sub_pow_and_stalkSpecializes_mem_maximalIdeal_of_swap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRResolvedModelPackage_width_eq_jWidth_of_exists_jFun_sub_mem_maximalIdeal_of_prolongationTuple
 attribute [-instance] AlgebraicGeometry.Scheme.branchIdeal_isPrime WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-instance] ModularCurve.HpoolLevelRing.instCommRingAfin ModularCurve.HpoolLevelRing.instCommRingLevelRing ModularCurve.HpoolLevelRing.instSMulAway ModularCurve.HpoolLevelRing.instModuleAfinAfinAway ModularCurve.HpoolLevelRing.instAlgebraAfinAfinAway ModularCurve.HpoolLevelRing.instModuleAway ModularCurve.HpoolLevelRing.instModuleLevelRing ModularCurve.HpoolLevelRing.instCommRingAfinAway ModularCurve.HpoolLevelRing.instModuleAfinSelf ModularCurve.HpoolLevelRing.instSMulAfinAfinAway ModularCurve.HpoolLevelRing.instAlgebraLevelRing ModularCurve.HpoolLevelRing.instAlgebraIntAfinAway ModularCurve.HpoolLevelRing.instIsDomainAfin ModularCurve.HpoolLevelRing.instAlgebraIntAfin ModularCurve.HpoolLevelRing.instSMulLevelRing ModularCurve.HpoolLevelRing.algebraAway ModularCurve.HpoolLevelRing.instAlgebraAfinAwayLevelRing ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase ValuationSubring.instIsAlgClosedResidueField ModularCurve.NodeLocalized.isScalarTower_K_fieldOver_bar ModularCurve.NodeLocalized.algebraFieldOverBar ModularCurve.NodeLocalized.algebra_isIntegral_fieldOver_bar ModularCurve.NodeLocalized.isScalarTower_fieldOver_bar_laurent ModularCurve.NodeLocalized.charZero_fieldOver ModularCurve.NodeLocalized.algebraFieldOver ModularCurve.NodeLocalized.charZero_laurentSeries_algClosure ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.B3.instIsElliptic_goodModel WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions
@@ -547,7 +519,7 @@ theorem ThickT.transport
         have h2 := (ModularCurve.inertiaField_comap_isDVR_and_residue_surjective_and_place_fixed p A hA 1).2.2.1
         intro c
         obtain ⟨x, hx⟩ := h2 c
-        exact ⟨eO.symm x, by simp [ρ, ι] at hx ⊢; exact hx⟩
+        exact ⟨eO.symm x, by simp [ρ] at hx ⊢; exact hx⟩
       have hker : RingHom.ker ρ = IsLocalRing.maximalIdeal O :=
         (IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective ρ hρ))
       let eres : IsLocalRing.ResidueField O ≃+* IsLocalRing.ResidueField ↥A :=
@@ -712,7 +684,7 @@ theorem mem_and_mem_maximalIdeal_of_ord_pos {K F : Type*} [Field K] [Field F] [A
   obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hg0 hπ
   obtain ⟨n, hn⟩ : ∃ n : ℕ, v.ord g = (n : ℤ) + 1 := ⟨(v.ord g - 1).toNat, by omega⟩
   have hgeq : g = (((u : ↥v.toValuationSubring) * π ^ n * π : ↥v.toValuationSubring) : F) := by
-    rw [hu, hn, zpow_add₀ (by simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero), zpow_natCast, zpow_one]
+    rw [hu, hn, zpow_add₀ (by simpa [ne_eq] using hπ.ne_zero), zpow_natCast, zpow_one]
     push_cast
     ring
   refine ⟨hgeq ▸ SetLike.coe_mem _, ?_⟩
@@ -732,7 +704,7 @@ theorem evalAt_eq_of_ord_sub_algebraMap_pos {K F : Type*} [Field K] [Field F] [A
   rw [v.evalAt_of_mem hf]
   have hsplit : (⟨f, hf⟩ : ↥v.toValuationSubring) = ⟨f - algebraMap K F c, hmem⟩ + algebraMap K (↥v.toValuationSubring) c := by
     apply Subtype.ext
-    simp [AlgebraicCurve.Place.coe_algebraMap]
+    simp
   rw [hsplit, map_add, (IsLocalRing.residue_eq_zero_iff _).mpr hmax, zero_add]
   exact v.residueInv_algebraMap c
 
@@ -840,8 +812,7 @@ theorem solution
   have hT : ∃ (K₀ : IntermediateField ℚ (AlgebraicClosure ℚ)) (_ : FiniteDimensional ℚ K₀)
       (c₁ : R.NodeCoordinates K₀ (wW : Place k (modularFunctionFieldC k 1))) (u₀ : ↥(R.nodeIntegersOver K₀ (wW : Place k (modularFunctionFieldC k 1)))),
       IsUnit u₀ ∧ ιK (algebraMap O K ĵ) ∈ K₀ ∧
-      c₁.x * c₁.y = R.nodeConst K₀ (wW : Place k (modularFunctionFieldC k 1)) ((p : ℕ) : ↥(NodeLocalized.coeffSubring A K₀)) ^ (𝔛reg.width n) * u₀ := by
-    exact ThickT.transport p hp hA 𝔛 P R W hW O eO hϖO K ιK hιK hιA toκ htoκ 𝔛reg (wW : Place k (modularFunctionFieldC k 1)) wW.2 n φ hφO hφj ĵ hjw hxj hspInf hspZero u v w₀ hw₀ huv hmax hPu hPv
+      c₁.x * c₁.y = R.nodeConst K₀ (wW : Place k (modularFunctionFieldC k 1)) ((p : ℕ) : ↥(NodeLocalized.coeffSubring A K₀)) ^ (𝔛reg.width n) * u₀ := ThickT.transport p hp hA 𝔛 P R W hW O eO hϖO K ιK hιK hιA toκ htoκ 𝔛reg (wW : Place k (modularFunctionFieldC k 1)) wW.2 n φ hφO hφj ĵ hjw hxj hspInf hspZero u v w₀ hw₀ huv hmax hPu hPv
   obtain ⟨K₀, hfd, c₁, u₀, hu₀, hĵK₀, hxy⟩ := hT
   haveI := hfd
 

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_Selmer
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_Selmer
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_dualTwist_of_invariants_eq_bot_of_forall_linearMap_eq_zero
 
 set_option autoImplicit false
@@ -65,7 +71,7 @@ theorem main (χ₀ : G →* kˣ)
     have h1 := hf g
     rw [Rep.dualTwist_ρ_apply] at h1
     have h2 := congrArg (fun φ : Module.Dual k (Rep.of ρ₀) => φ (ρ₀ g v)) h1
-    simp only [LinearMap.smul_apply, LinearMap.coe_comp, Function.comp_apply] at h2
+    simp only [LinearMap.smul_apply, Function.comp_apply] at h2
     rw [← h2]
     congr 1
     change (f : V →ₗ[k] k) ((ρ₀ g⁻¹ * ρ₀ g) v) = f v
@@ -85,7 +91,7 @@ theorem main (χ₀ : G →* kˣ)
     rw [hlam' (ρ g v), ← hρ, hf', ← hlam' v, ← map_smul, ← algebraMap_smul K ((χ₀ g : kˣ) : k) (lam v)]
   have hlam0 : lam = 0 := h lam (fun g v => by
     have := congrArg (fun φ : V →ₗ[K] K => φ v) (hlamEq g)
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.smul_apply] at this
+    simp only [LinearMap.coe_comp, Function.comp_apply] at this
     exact this)
   apply LinearMap.ext
   intro v

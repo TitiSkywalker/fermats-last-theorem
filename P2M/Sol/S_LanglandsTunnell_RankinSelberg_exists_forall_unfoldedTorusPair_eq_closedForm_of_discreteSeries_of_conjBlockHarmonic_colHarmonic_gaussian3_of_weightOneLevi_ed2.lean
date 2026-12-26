@@ -1,22 +1,24 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
 
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_unfoldedTorusPair_eq_const_mul_setIntegral_W_diagOne_of_discreteSeries_of_conjBlockHarmonic_colHarmonic_gaussian3
-import Theorems.Thm_LanglandsTunnell_setIntegral_mulConvGaussian_mul_cpow_mul_exp_eq_betaIntegral_mul_GammaR
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_unfoldedTorusPair_eq_const_mul_setIntegral_W_diagOne_of_discreteSeries_of_conjBlockHarmonic_colHarmonic_gaussian3
+public import Theorems.Thm_LanglandsTunnell_setIntegral_mulConvGaussian_mul_cpow_mul_exp_eq_betaIntegral_mul_GammaR
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_unfoldedTorusPair_eq_closedForm_of_discreteSeries_of_conjBlockHarmonic_colHarmonic_gaussian3_of_weightOneLevi_ed2
 
 set_option autoImplicit false
@@ -85,7 +87,7 @@ lemma rhs_ne_zero (μ₁ μ₂ X : ℂ) (c₁ c₂ b : ZMod 2) (h₁ : 0 < (X + 
   refine mul_ne_zero (mul_ne_zero two_ne_zero (beta_ne_zero _ _ ?_ ?_)) (Complex.Gammaℝ_ne_zero_of_re_pos ?_)
   · simp only [Complex.add_re] at h₁ ⊢; linarith
   · simp only [Complex.add_re] at h₂ ⊢; linarith
-  · simp only [Complex.add_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero] at h₁ h₂ ⊢
+  · simp only [Complex.add_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, sub_zero] at h₁ h₂ ⊢
     linarith
 
 lemma integrableOn_G (μ₁ μ₂ X : ℂ) (c₁ c₂ b : ZMod 2) (h₁ : 0 < (X + μ₁).re) (h₂ : 0 < (X + μ₂).re) :

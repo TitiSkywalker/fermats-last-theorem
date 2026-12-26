@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Matrix_exists_eq_mul_diagonal_mul_of_forall_mem_adicCompletionIntegers
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Matrix_exists_eq_mul_diagonal_mul_of_forall_mem_adicCompletionIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] LocalGL2.swapUnit_val
 
 set_option autoImplicit false

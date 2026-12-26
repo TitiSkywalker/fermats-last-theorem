@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_closure_T_U_neg_one_eq_Gamma0_three
 
 set_option autoImplicit false
@@ -146,7 +152,7 @@ theorem closure_schreierGens : Subgroup.closure schreierGens = Gamma0 3 := by
     obtain ⟨r, hr, s, hs, rfl⟩ := hg
     obtain ⟨l, rfl⟩ := hr
     simp only [coe_toRightFun]
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hs
+    simp only [Set.mem_insert_iff] at hs
     rcases hs with rfl | rfl
     · exact ⟨l, Or.inl rfl⟩
     · exact ⟨l, Or.inr rfl⟩

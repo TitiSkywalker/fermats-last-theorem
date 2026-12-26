@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_GenuineDescent_injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ private theorem algebraMap_tensor_injective [FiniteDimensional K L] [Algebra.IsS
   let r : A ⊗[K] L →ₗ[A] A := (TensorProduct.AlgebraTensorModule.rid K A A).toLinearMap ∘ₗ (ε.baseChange A)
   intro a b hab
   have h := congrArg r hab
-  simpa [r, Algebra.TensorProduct.algebraMap_apply, LinearMap.baseChange_tmul, hε] using h
+  simpa [r, Algebra.TensorProduct.algebraMap_apply, hε] using h
 
 section Transport
 
@@ -63,7 +68,7 @@ private theorem forall_actT_eq_self_iff (x : A ⊗[K] L) :
     obtain ⟨d, hd⟩ := Algebra.trace_surjective K L 1
     let P : L →ₗ[K] L := (Algebra.linearMap K L) ∘ₗ (Algebra.trace K L) ∘ₗ (LinearMap.mulLeft K d)
     have hP : ∀ l : L, P l = ∑ σ : L ≃ₐ[K] L, σ (d * l) := fun l => by
-      simp only [P, LinearMap.coe_comp, Function.comp_apply, LinearMap.mulLeft_apply, Algebra.linearMap_apply]
+      simp only [P, Function.comp_apply, LinearMap.mulLeft_apply, Algebra.linearMap_apply]
       exact trace_eq_sum_automorphisms (d * l)
     let Q : A ⊗[K] L →ₗ[A] A ⊗[K] L := P.baseChange A
     have hQ : ∀ y : A ⊗[K] L, Q y = ∑ σ : L ≃ₐ[K] L, ((1 : A) ⊗ₜ[K] σ d) * actT K L A σ y := by
@@ -219,7 +224,7 @@ private theorem splitEquivOver_tmul (c : C) (m : L) :
   classical
   ext σ
   simp [splitEquivOver, Algebra.TensorProduct.cancelBaseChange_symm_tmul, splitEquiv_tmul,
-    Algebra.TensorProduct.piRight_tmul, Algebra.TensorProduct.rid_tmul, Algebra.smul_def, mul_comm]
+    Algebra.TensorProduct.rid_tmul, Algebra.smul_def, mul_comm]
 
 end SplitOver
 
@@ -254,7 +259,7 @@ private theorem norm_one_tmul (b : Module.Basis ι A S) (A' : Type*) [CommRing A
       (Algebra.lmul A S y : S →ₗ[A] S).baseChange A' := by
     apply TensorProduct.AlgebraTensorModule.ext
     intro a s
-    simp [LinearMap.baseChange_tmul, Algebra.TensorProduct.tmul_mul_tmul]
+    simp [LinearMap.baseChange_tmul]
   rw [h, LinearMap.toMatrix_baseChange]
 
 end NormBaseChange

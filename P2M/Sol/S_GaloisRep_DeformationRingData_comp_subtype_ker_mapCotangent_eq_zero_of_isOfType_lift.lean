@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_DeformationRingData
-import Theorems.Thm_GaloisRep_DeformationRingData_exists_algHom_comp_eq_of_isOfType
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Theorems.Thm_GaloisRep_DeformationRingData_exists_algHom_comp_eq_of_isOfType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_DeformationRingData_comp_subtype_ker_mapCotangent_eq_zero_of_isOfType_lift
 
 set_option autoImplicit false

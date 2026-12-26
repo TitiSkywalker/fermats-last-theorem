@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Mathlib.Algebra.Group.Submonoid.Membership
-import Mathlib.LinearAlgebra.Matrix.Trace
+module
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Mathlib.LinearAlgebra.Matrix.Trace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

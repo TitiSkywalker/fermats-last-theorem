@@ -1,9 +1,14 @@
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Theorems.Thm_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Theorems.Thm_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_constantTerm_adelicBox_globalPoints_mul_of_mem_borelSubgroup
 
 set_option autoImplicit false
@@ -23,10 +28,10 @@ theorem unipotentGL2_mul_eq_mul_unipotentGL2 {A : Type*} [CommRing A] (γ : GL (
     unipotentGL2 x * γ = γ * unipotentGL2 y := by
   apply Units.ext
   have h10 : (γ : Matrix (Fin 2) (Fin 2) A) 1 0 = 0 := hγ
-  simp only [Units.val_mul, unipotentGL2_coe]
+  simp only [Units.val_mul]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, h10, hy, mul_comm, add_comm]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, h10, hy, add_comm]
 
 variable (K : Type) [Field K] [NumberField K]
 

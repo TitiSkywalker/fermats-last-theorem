@@ -1,6 +1,11 @@
-import Definitions.Def_Mathlib_MeasureTheory_Function_L2KernelOperator
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import P2M.Util
+module
+public import Definitions.Def_Mathlib_MeasureTheory_Function_L2KernelOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_L2_exists_convolutionCLM_isCompactOperator
 
 open scoped Convolution

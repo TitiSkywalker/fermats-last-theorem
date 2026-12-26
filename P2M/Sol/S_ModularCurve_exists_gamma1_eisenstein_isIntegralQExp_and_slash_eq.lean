@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_EisensteinSeries_EisensteinG
-import Theorems.Thm_EisensteinSeries_exists_modularForm_coe_eq_eisensteinG
-import Theorems.Thm_EisensteinSeries_qExpansion_eisensteinG_coeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_EisensteinSeries_EisensteinG
+public import Theorems.Thm_EisensteinSeries_exists_modularForm_coe_eq_eisensteinG
+public import Theorems.Thm_EisensteinSeries_qExpansion_eisensteinG_coeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_gamma1_eisenstein_isIntegralQExp_and_slash_eq
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ theorem vecMul_eq (c b : ZMod M) (γ : SL(2, ℤ)) :
     (![c, b] ᵥ* γ : Fin 2 → ZMod M) =
       ![c * ent M γ 0 0 + b * ent M γ 1 0, c * ent M γ 0 1 + b * ent M γ 1 1] := by
   ext i
-  fin_cases i <;> simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, ent]
+  fin_cases i <;> simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two]
 
 variable {M} in
 theorem ent_one_zero_eq_zero {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) : ent M γ 1 0 = 0 := Gamma0_mem.mp hγ

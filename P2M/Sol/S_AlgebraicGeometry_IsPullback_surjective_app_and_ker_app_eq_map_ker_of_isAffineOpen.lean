@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_AlgebraicGeometry_IsPullback_exists_iso_Spec_quotient_comp_morphismRestrict_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_AlgebraicGeometry_IsPullback_exists_iso_Spec_quotient_comp_morphismRestrict_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_IsPullback_surjective_app_and_ker_app_eq_map_ker_of_isAffineOpen
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ theorem solution
     AlgebraicGeometry.IsPullback.exists_iso_Spec_quotient_comp_morphismRestrict_eq π hπ hker p p₀ G hG D hD
 
   have h1 := congrArg Scheme.Hom.appTop hε
-  simp only [Scheme.Hom.comp_appTop, Category.assoc] at h1
+  simp only [Scheme.Hom.comp_appTop] at h1
 
   have h2 : (G ∣_ D).appTop = D.topIso.hom ≫ G.app D ≫ (G ⁻¹ᵁ D).topIso.inv := by
     rw [← Scheme.Hom.resLE_eq_morphismRestrict]

@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.Valuation.Discrete.Basic
-import Mathlib.RingTheory.KrullDimension.PID
-import P2M.Util
+module
+public import Mathlib.RingTheory.Valuation.Discrete.Basic
+public import Mathlib.RingTheory.KrullDimension.PID
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Valuation_eq_comap_of_valuationSubring_le_comap
 
 open scoped WithZero

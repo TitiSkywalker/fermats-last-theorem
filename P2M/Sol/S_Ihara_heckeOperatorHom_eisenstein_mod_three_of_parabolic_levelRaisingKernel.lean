@@ -1,32 +1,25 @@
-import Definitions.Def_IharaIota
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_IharaMennickeCarrier
-import Definitions.Def_IharaGamma0Fin
-import Definitions.Def_Gamma0Away
-import Definitions.Def_Gamma0AwayUnitsChar
-import Definitions.Def_Gamma0UnitsChar
-import Definitions.Def_IharaAmalgam
-import Definitions.Def_IharaAmalgamMap
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.GroupTheory.Schreier
-import Mathlib.GroupTheory.Index
-import Mathlib.Data.ZMod.Units
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.RingTheory.Nilpotent.Basic
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Tactic.LinearCombination
-import Theorems.Thm_Ihara_amalgamToGamma0Away_injective
-import Theorems.Thm_Ihara_amalgamToGamma0Away_surjective
-import Theorems.Thm_HeckeEis_postcomp_heckeOperatorHom
-import Theorems.Thm_HeckeEis_heckeOperatorHom_comp_gamma0UnitsChar
-import Theorems.Thm_LevelRaising_parabolicHoms_castAddHom_comp_eq_zero_iff
-import Theorems.Thm_ModularCurve_Period_heckeOperatorHom_preserves_parabolic
-import Theorems.Thm_Ihara_exists_principalCongruenceAway_le_of_finiteIndex
-import P2M.Util
+module
+public import Definitions.Def_IharaIota
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_IharaMennickeCarrier
+public import Definitions.Def_IharaGamma0Fin
+public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+public import Mathlib.GroupTheory.Schreier
+public import Mathlib.Data.ZMod.Units
+public import Mathlib.FieldTheory.Finite.Basic
+public import Theorems.Thm_Ihara_amalgamToGamma0Away_injective
+public import Theorems.Thm_Ihara_amalgamToGamma0Away_surjective
+public import Theorems.Thm_HeckeEis_postcomp_heckeOperatorHom
+public import Theorems.Thm_HeckeEis_heckeOperatorHom_comp_gamma0UnitsChar
+public import Theorems.Thm_LevelRaising_parabolicHoms_castAddHom_comp_eq_zero_iff
+public import Theorems.Thm_ModularCurve_Period_heckeOperatorHom_preserves_parabolic
+public import Theorems.Thm_Ihara_exists_principalCongruenceAway_le_of_finiteIndex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_heckeOperatorHom_eisenstein_mod_three_of_parabolic_levelRaisingKernel
 
 set_option autoImplicit false
@@ -60,11 +53,11 @@ private def hElt (t : Rˣ) : SL(2, R) :=
 
 private theorem uElt_add (b b' : R) : uElt (b + b') = uElt b * uElt b' := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, add_comm]
 
 private theorem vElt_add (c c' : R) : vElt (c + c') = vElt c * vElt c' := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private theorem uElt_zero : uElt (0 : R) = 1 := by
   ext i j
@@ -76,7 +69,7 @@ private theorem vElt_zero : vElt (0 : R) = 1 := by
 
 private theorem hElt_mul (s t : Rˣ) : hElt (s * t) = hElt s * hElt t := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm]
 
 private theorem hElt_one : hElt (1 : Rˣ) = 1 := by
   ext i j
@@ -92,7 +85,7 @@ private theorem hElt_inv_mul_uElt_mul_hElt (t : Rˣ) (b : R) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.SpecialLinearGroup.coe_mul, uElt_coe, hElt_coe, inv_inv,
-      Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.isValue, Fin.zero_eta,
       Fin.mk_one]
   · linear_combination h1
@@ -108,7 +101,7 @@ private theorem hElt_mul_vElt_mul_hElt_inv (t : Rˣ) (c : R) :
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.SpecialLinearGroup.coe_mul, vElt_coe, hElt_coe, inv_inv,
       Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.isValue, Fin.zero_eta,
+      Matrix.cons_val_one, Matrix.empty_val', Fin.isValue, Fin.zero_eta,
       Fin.mk_one]
   · linear_combination h1
   · linear_combination
@@ -123,7 +116,7 @@ private theorem uElt_mul_vElt (b c : R) (t : Rˣ) (ht : (t : R) = 1 + b * c) :
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.SpecialLinearGroup.coe_mul, uElt_coe, vElt_coe, hElt_coe, inv_inv,
       Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.isValue, Fin.zero_eta,
+      Matrix.cons_val_one, Matrix.empty_val', Fin.isValue, Fin.zero_eta,
       Fin.mk_one]
   · linear_combination -ht
   · linear_combination -b * htinv
@@ -145,7 +138,7 @@ private theorem eq_vElt_mul_hElt_mul_uElt (g : SL(2, R)) (a : Rˣ)
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.SpecialLinearGroup.coe_mul, uElt_coe, vElt_coe, hElt_coe, inv_inv,
       Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.isValue, Fin.zero_eta,
+      Matrix.cons_val_one, Matrix.empty_val', Fin.isValue, Fin.zero_eta,
       Fin.mk_one]
   · linear_combination ha
   · linear_combination -((g : Matrix (Fin 2) (Fin 2) R) 0 1) * hainv
@@ -339,7 +332,7 @@ omit [NeZero M] in
 private theorem uG_mul_apply_one_zero (x : ZMod M) (g : Gamma0Fin N M) :
     ((uG N M x * g : Gamma0Fin N M) : SL(2, ZMod M)) 1 0 = (g : SL(2, ZMod M)) 1 0 := by
   rw [Subgroup.coe_mul, uG_coe, Matrix.SpecialLinearGroup.coe_mul]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 omit [NeZero M] in
 private theorem uG_mul_apply_one_one (x : ZMod M) (g : Gamma0Fin N M) :
@@ -373,7 +366,7 @@ private theorem gamma0Fin_hom_factor :
     rw [MonoidHom.mem_ker] at ht ⊢
     have ht' : ZMod.castHom hNM (ZMod N) (t : ZMod M) = 1 := by
       have := congrArg (fun u : (ZMod N)ˣ => (u : ZMod N)) ht
-      simpa [ZMod.unitsMap, Units.coe_map] using this
+      simpa [ZMod.unitsMap] using this
     rw [hψ, MonoidHom.comp_apply, hGHom_apply]
     exact map_hG_eq_one_of_cast_eq_one hNM Φ hu hv t ht'
   have hsurj := ZMod.unitsMap_surjective (n := N) (m := M) hNM
@@ -408,7 +401,7 @@ private theorem gamma0Fin_hom_factor :
     have := congrArg (ZMod.castHom hNM (ZMod N)) hdet
     rw [map_sub, map_mul, map_mul, castHom_apply_one_zero N M hNM g, mul_zero, sub_zero, map_one,
       mul_comm] at this
-    simpa [ZMod.unitsMap, Units.coe_map] using this
+    simpa [ZMod.unitsMap] using this
   rw [MonoidHom.comp_apply, hchar, ← map_inv, hχ, hΦ]
 
 end Factor
@@ -539,8 +532,7 @@ private theorem principalCongruenceAway_le_gamma0Away (hNq : Nat.Coprime N q) :
   rw [mem_Gamma0Away]
   refine natCast_dvd_of_zAwayToZMod_eq_zero N q hNq ?_
   have h := congrArg (fun x : SL(2, ZMod N) => (x : Matrix (Fin 2) (Fin 2) (ZMod N)) 1 0) hg
-  simp only [slAwayReduction_coe, Matrix.map_apply, Matrix.SpecialLinearGroup.coe_one,
-    Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide)] at h
+  simp only [slAwayReduction_coe, Matrix.map_apply, Matrix.SpecialLinearGroup.coe_one] at h
   exact h
 
 private theorem principalCongruenceAway_le_of_dvd {a b : ℕ} (hab : a ∣ b) (haq : Nat.Coprime a q)
@@ -735,7 +727,7 @@ private theorem SL2_reduction_surjective (N : ℕ) [NeZero N] :
   refine ⟨⟨!![α, β; γ, δ], by rw [Matrix.det_fin_two_of]; exact h1⟩, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simpa [SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply]
+    simpa [SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply]
       using ‹_›
 
 end Lifting
@@ -781,7 +773,7 @@ private theorem gamma0AwayToFin_vertexZeroAway_tGamma0 {N M q : ℕ} (hMq : Nat.
   rw [coe_tGamma0]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [ModularGroup.coe_T, ParabolicFin.uElt]
+    simp [ModularGroup.coe_T]
 
 private theorem gamma0AwayToFin_vertexZeroAway_lGamma0 {N M q : ℕ} (hMq : Nat.Coprime M q) :
     gamma0AwayToFin N M q hMq (vertexZeroAway N q (lGamma0 N)) = ParabolicFin.vG N M 1 := by
@@ -790,7 +782,7 @@ private theorem gamma0AwayToFin_vertexZeroAway_lGamma0 {N M q : ℕ} (hMq : Nat.
   apply Subtype.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [coe_coe_lGamma0, ParabolicFin.vElt]
+    simp [coe_coe_lGamma0]
 
 private theorem gamma0Away_hom_factor_of_ker_le_of_map_unipotent {N M q : ℕ} [NeZero M]
     (hMq : Nat.Coprime M q) (hNq : Nat.Coprime N q) (hNM : N ∣ M) {A : Type*} [AddCommGroup A]
@@ -1021,8 +1013,7 @@ private theorem ihara_hom_factor_of_csp (hq : q.Prime) (hqN : N.Coprime q)
     have h1 := (kernelPairLift_vertex_one N q φ ψ hker (Additive.toMul a)).symm.trans
       (hval1 (Additive.toMul a))
     have := congrArg Multiplicative.toAdd h1
-    have hψ : -(ψ a) = Multiplicative.toAdd (χ' (gamma0UnitsHom N (Additive.toMul a))) := by
-      simpa using this
+    have hψ : -(ψ a) = Multiplicative.toAdd (χ' (gamma0UnitsHom N (Additive.toMul a))) := this
     have := congrArg Neg.neg hψ
     rw [neg_neg] at this
     simp at this ⊢

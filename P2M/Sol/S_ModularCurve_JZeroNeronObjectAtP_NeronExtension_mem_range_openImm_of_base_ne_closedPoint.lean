@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_NeronExtension
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_NeronExtension
 
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
-import P2M.Util
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_NeronExtension_mem_range_openImm_of_base_ne_closedPoint
 
 set_option autoImplicit false
@@ -70,7 +75,7 @@ theorem solution
   have hn₁ : (pullback.fst F.gN (barPt A ≫ shPt A)).base m₁ ∈ Set.range F.openImm.1.base := by
     refine ⟨(Λ.shGenLift (O.pts x)).1.base ξ, ?_⟩
     have h1 := congrArg (fun z : SchemeHomOver (barPt A ≫ shPt A) F.gN => z.1.base ξ) hx
-    simp only [NeronModelInfra.schemeHomOverComp] at h1
+    simp only at h1
     have h2 : yv.1.base ξ = (pullback.fst F.gN (barPt A ≫ shPt A)).base m₁ := by
       show (pullback.fst F.gN (barPt A ≫ shPt A)).base (pt.base ξ) = _
       rw [pointOfClosedPoint_apply]

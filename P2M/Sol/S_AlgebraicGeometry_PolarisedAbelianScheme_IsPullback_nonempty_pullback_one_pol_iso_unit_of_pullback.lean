@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Theorems.Thm_AlgebraicGeometry_PolarisedAbelianScheme_one_comp_eq_specMap_comp_one_of_mul
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import Theorems.Thm_AlgebraicGeometry_PolarisedAbelianScheme_one_comp_eq_specMap_comp_one_of_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_IsPullback_nonempty_pullback_one_pol_iso_unit_of_pullback
 
 set_option autoImplicit false

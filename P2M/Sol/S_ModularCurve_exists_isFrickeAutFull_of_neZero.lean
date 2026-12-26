@@ -1,15 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_AtkinLehner
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_functionFieldGeneration
-import Theorems.Thm_ModularCurve_functionFieldGeneration_iff_full_eq
-import Theorems.Thm_ModularCurve_phiIrreducible_all
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_minpoly_jqN_eq_toAdjoin
-import Theorems.Thm_ModularCurve_minpoly_jqN_map_eq_prod_slots
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_functionFieldGeneration
+public import Theorems.Thm_ModularCurve_phiIrreducible_all
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_minpoly_jqN_eq_toAdjoin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_isFrickeAutFull_of_neZero
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -27,11 +28,11 @@ def ev {R : Type*} [CommRing R] (Φ : Polynomial (Polynomial ℤ)) (x y : R) : R
 
 theorem aeval_toRingHom_eq_evX {R : Type*} [CommRing R] [Algebra ℤ R] (x : R) :
     (Polynomial.aeval x).toRingHom = evX x :=
-  Polynomial.ringHom_ext' (RingHom.ext_int _ _) (by simp [evX])
+  Polynomial.ringHom_ext' (RingHom.ext_int _ _) (by simp)
 
 theorem ringHom_comp_evX {R S : Type*} [CommRing R] [CommRing S] (g : R →+* S)
     (x : R) : g.comp (evX x) = evX (g x) :=
-  Polynomial.ringHom_ext' (RingHom.ext_int _ _) (by simp [evX])
+  Polynomial.ringHom_ext' (RingHom.ext_int _ _) (by simp)
 
 theorem map_ev {R S : Type*} [CommRing R] [CommRing S] (g : R →+* S)
     (Φ : Polynomial (Polynomial ℤ)) (x y : R) : g (ev Φ x y) = ev Φ (g x) (g y) := by

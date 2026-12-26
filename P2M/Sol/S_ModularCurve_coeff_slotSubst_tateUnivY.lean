@@ -1,9 +1,14 @@
-import Definitions.Def_ModularCurve_TateSlots
-import Mathlib.Topology.Algebra.Valued.NormedValued
-import Mathlib.RingTheory.Valuation.Discrete.RankOne
-import Mathlib.RingTheory.MvPowerSeries.Substitution
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_TateSlots
+public import Mathlib.Topology.Algebra.Valued.NormedValued
+public import Mathlib.RingTheory.Valuation.Discrete.RankOne
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coeff_slotSubst_tateUnivY
 
 set_option autoImplicit false
@@ -170,7 +175,7 @@ theorem hasSum_of_coeff_lt_eq_zero {δ : ℕ} (hδ : 0 < δ)
     simp
   obtain ⟨k, hk⟩ := WithZero.exists_exp_neg_natCast_lt hγ0
   refine Filter.eventually_atTop.mpr ⟨Finset.range (k + 1), fun s hs => ?_⟩
-  simp only [Set.mem_setOf_eq, Valuation.restrict_lt_iff_lt_embedding]
+  simp only [Valuation.restrict_lt_iff_lt_embedding]
   exact (key k s hs).trans_lt hk
 
 #synth T2Space (LaurentSeries ℚ)
@@ -555,7 +560,7 @@ variable {K : Type*} [CommRing K] (c : Kˣ)
 
 theorem hasSubst_slotFamily_two : MvPowerSeries.HasSubst (slotFamily K 2 c 1) :=
   MvPowerSeries.hasSubst_of_constantCoeff_zero (fun s => by
-    fin_cases s <;> simp [slotFamily, PowerSeries.C, PowerSeries.X])
+    fin_cases s <;> simp [slotFamily, PowerSeries.X])
 
 theorem prod_slotFamily_two (d : Fin 2 →₀ ℕ) :
     (d.prod fun s e => (slotFamily K 2 c 1 s) ^ e)
@@ -603,7 +608,7 @@ def genR : (LaurentSeries ℚ)ˣ :=
 
 @[scoped simp] theorem genR_inv_val :
     ((genR⁻¹ : (LaurentSeries ℚ)ˣ) : LaurentSeries ℚ) = HahnSeries.single (-1 : ℤ) (1 : ℚ) := by
-  simp [genR, HahnSeries.inv_single]
+  simp [HahnSeries.inv_single]
 
 theorem genR_pow_mul_inv_pow (i j : ℕ) :
     (genR : LaurentSeries ℚ) ^ i * ((genR⁻¹ : (LaurentSeries ℚ)ˣ) : LaurentSeries ℚ) ^ j
@@ -619,7 +624,7 @@ theorem coeff_coeff_slotSubst_gen (φ : MvPowerSeries (Fin 2) ℤ) (d : Fin 2 �
   have hmap : ∀ F : (Fin 2 →₀ ℕ) → LaurentSeries ℚ, (Function.support F).Finite →
       (finsum F).coeff ((d 0 : ℤ) - (d 1 : ℤ)) = ∑ᶠ d', (F d').coeff ((d 0 : ℤ) - (d 1 : ℤ)) :=
     fun F hF => (AddMonoidHom.mk' (fun x : LaurentSeries ℚ => x.coeff ((d 0 : ℤ) - (d 1 : ℤ)))
-      (fun a b => by simp [HahnSeries.coeff_add])).map_finsum hF
+      (fun a b => by simp)).map_finsum hF
   rw [coeff_slotSubst_two genR φ (d 0 + d 1),
     hmap _ (support_coeff_slotSubst_two genR φ (d 0 + d 1))]
   refine (finsum_eq_single _ d fun d' hd' => ?_).trans ?_
@@ -711,7 +716,7 @@ def pairF (ab : ℕ × ℕ) : Fin 2 →₀ ℕ :=
 
 theorem eq_pairF (d : Fin 2 →₀ ℕ) : d = pairF (d 0, d 1) := by
   ext i
-  fin_cases i <;> simp [pairF]
+  fin_cases i <;> simp
 
 theorem coeff_slotSubst_eq_boxSum (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p)
     (φ : MvPowerSeries (Fin 2) ℤ) (E : ℕ → ℕ → ℤ)
@@ -739,7 +744,7 @@ theorem coeff_slotSubst_eq_boxSum (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hj
       have h1 : d 1 ≤ (p - j) * d 1 := Nat.le_mul_of_pos_left _ (by omega)
       omega
     refine Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨(d 0, d 1), ?_, (eq_pairF d).symm⟩)
-    simp [Finset.mem_product, hd0, hd1]
+    simp [hd0, hd1]
   have hinj : ∀ x ∈ Finset.range (n + 1) ×ˢ Finset.range (n + 1),
       ∀ y ∈ Finset.range (n + 1) ×ˢ Finset.range (n + 1), pairF x = pairF y → x = y := by
     intro x _ y _ h
@@ -1205,7 +1210,7 @@ theorem headY_mul_eq (j : ℕ) (hj : 0 < j) (c : K) :
       rw [if_pos h1, if_pos h2, if_pos h3, if_neg h4, e1, e2, e3, coeff_headY_mul K j hj c (k + 2),
         coeff_headY_mul K j hj c (k + 1), coeff_headY_mul K j hj c k]
       have c3 : (k + 3).choose 2 = (k + 2) + (k + 2).choose 2 := by
-        simpa [Nat.choose_one_right] using Nat.choose_succ_succ' (k + 2) 1
+        simpa using Nat.choose_succ_succ' (k + 2) 1
       have c2 : (k + 2).choose 2 = (k + 1) + (k + 1).choose 2 := by
         simpa [Nat.choose_one_right] using Nat.choose_succ_succ' (k + 1) 1
       have c1 : (k + 1).choose 2 = k + k.choose 2 := by

@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TowerQuotientDatum_p_base_eq_iff_and_preimage_image_eq
 
 set_option autoImplicit false
@@ -113,7 +119,7 @@ theorem solution
   refine ⟨key, ?_⟩
   intro W
   ext x'
-  simp only [Set.mem_preimage, Set.mem_image, Set.mem_iUnion]
+  simp only [Set.mem_preimage, Set.mem_iUnion]
   constructor
   · rintro ⟨x, hxW, hpx⟩
     obtain ⟨g, hg⟩ := (key x x').1 hpx

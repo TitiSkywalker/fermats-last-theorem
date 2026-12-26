@@ -1,31 +1,31 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Definitions.Def_AutomorphicForm_AdelicTracePushforward
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_HeightOneSpectrum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_NumberField_HeightOneSpectrum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_TwistedBruhat_ae_mem_structuredBox_of_transversal
 
 set_option autoImplicit false
@@ -93,7 +93,7 @@ theorem measurableSet_normOneUnits (v : HeightOneSpectrum (𝓞 K)) :
       (fun u : (L ⊗[K] v.adicCompletion K)ˣ => Algebra.norm (v.adicCompletion K) (u : L ⊗[K] v.adicCompletion K)) ⁻¹'
         {y : v.adicCompletion K | Valued.v y = 1} := by
     ext u
-    simp only [SetLike.mem_coe, normOneUnits, MonoidHom.mem_ker, Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [SetLike.mem_coe, MonoidHom.mem_ker, Set.mem_preimage, Set.mem_setOf_eq]
     rfl
   rw [h]
   exact ((isOpen_setOf_valued_eq_one K v).preimage
@@ -128,7 +128,7 @@ theorem isClosed_archNormOneUnits (v : InfinitePlace K) :
       (fun u : (∀ w : v.Extension L, w.1.Completion)ˣ =>
         ‖Algebra.norm v.Completion (u : ∀ w : v.Extension L, w.1.Completion)‖) ⁻¹' {1} := by
     ext u
-    simp only [SetLike.mem_coe, archNormOneUnits, MonoidHom.mem_ker, Set.mem_preimage, Set.mem_singleton_iff]
+    simp only [SetLike.mem_coe, MonoidHom.mem_ker, Set.mem_preimage, Set.mem_singleton_iff]
     rfl
   rw [h]
   exact isClosed_singleton.preimage
@@ -204,7 +204,7 @@ theorem finite_setOf_not_mem_integralUnits (t : (AdeleRing (𝓞 L) L)ˣ) :
     · exact (Filter.eventually_cofinite.mp (((t⁻¹ : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L).2).2)
   refine (hWf.image fun w : HeightOneSpectrum (𝓞 L) => w.under (𝓞 K)).subset ?_
   intro v hv
-  simp only [Set.mem_setOf_eq, semiLocalIdele_mem_integralUnits_iff, not_forall] at hv
+  simp only [semiLocalIdele_mem_integralUnits_iff, not_forall] at hv
   obtain ⟨w, hw⟩ := hv
   refine ⟨w.1, ?_, w.2⟩
   rcases not_and_or.mp hw with h | h
@@ -322,7 +322,7 @@ theorem null_arch (Sf : Finset (HeightOneSpectrum (𝓞 K))) (hSf : Sτ ⊆ Sf) 
       have : (Subtype.val ⁻¹' (archNormOneUnits K L v₀ : Set (∀ w : v₀.Extension L, w.1.Completion)ˣ)ᶜ :
           Set (archNormOneUnits K L v₀)) = ∅ := by
         ext ⟨x, hx⟩
-        simp only [Set.mem_preimage, Set.mem_compl_iff, SetLike.mem_coe, Set.mem_empty_iff_false, iff_false,
+        simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_empty_iff_false, iff_false,
           not_not]
         exact hx
       rw [this, measure_empty]

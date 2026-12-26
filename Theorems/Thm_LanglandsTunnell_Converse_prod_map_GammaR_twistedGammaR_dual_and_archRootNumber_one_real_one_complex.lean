@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_Converse_prod_map_GammaR_twistedGammaR_dual_and_archRootNumber_one_real_one_complex
+module
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_Converse_prod_map_GammaR_twistedGammaR_dual_and_archRootNumber_one_real_one_complex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

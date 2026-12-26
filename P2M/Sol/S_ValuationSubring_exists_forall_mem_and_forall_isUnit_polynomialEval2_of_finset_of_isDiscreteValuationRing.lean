@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_forall_mem_and_forall_isUnit_polynomialEval2_of_finset_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -57,7 +62,7 @@ theorem map_mem_of_geometric {O : ValuationSubring F₀} {f : F₀} (hf : Geomet
   obtain ⟨hfO, hgeo⟩ := hf
   obtain ⟨hO, -⟩ := hgeo (Polynomial.X + Polynomial.C a) ⟨1, by simp⟩
   have : Polynomial.eval₂ j₀ f (Polynomial.X + Polynomial.C a) = f + j₀ a := by
-    simp [Polynomial.eval₂_add, Polynomial.eval₂_X, Polynomial.eval₂_C]
+    simp [Polynomial.eval₂_add, Polynomial.eval₂_X]
   rw [this] at hO
   have := O.sub_mem hO hfO
   rwa [add_sub_cancel_left] at this
@@ -81,7 +86,7 @@ theorem geometric_of_sub_mem_nonunits {O : ValuationSubring F₀} {f z : F₀} (
   refine ⟨hmemz, ?_⟩
 
   have hzf' : (⟨z, hz⟩ : ↥O) - ⟨f, hfO⟩ ∈ maximalIdeal ↥O :=
-    ValuationSubring.coe_mem_nonunits_iff.mp (by simpa using hzf)
+    ValuationSubring.coe_mem_nonunits_iff.mp (hzf)
   have hdvd := Polynomial.sub_dvd_eval_sub (⟨z, hz⟩ : ↥O) ⟨f, hfO⟩ (p.map j')
   rw [← Polynomial.eval₂_eq_eval_map, ← Polynomial.eval₂_eq_eval_map] at hdvd
   have hdiff : Polynomial.eval₂ j' (⟨z, hz⟩ : ↥O) p - Polynomial.eval₂ j' ⟨f, hfO⟩ p ∈ maximalIdeal ↥O :=

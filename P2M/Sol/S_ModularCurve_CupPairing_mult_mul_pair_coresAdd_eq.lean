@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_CupPairing
-import Theorems.Thm_ModularCurve_CupPairing_exists_isPrimitive
-import Theorems.Thm_ModularCurve_CupPairing_pair_eq_cuspSum_div_of_isPrimitive
-import Theorems.Thm_ModularCurve_CupPairing_cuspSum_eq_sum_finsum_of_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_CupPairing
+public import Theorems.Thm_ModularCurve_CupPairing_exists_isPrimitive
+public import Theorems.Thm_ModularCurve_CupPairing_pair_eq_cuspSum_div_of_isPrimitive
+public import Theorems.Thm_ModularCurve_CupPairing_cuspSum_eq_sum_finsum_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CupPairing_mult_mul_pair_coresAdd_eq
 
 set_option autoImplicit false
@@ -90,7 +95,7 @@ theorem isPrimitive_conj (hh : IsPrimitive φ ψ h) (p δ : G) (hφ : φ (Additi
   have e2 := hh δ p
   have e3 := hh δ δ⁻¹
   rw [mul_inv_cancel, isPrimitive_one hh] at e3
-  simp only [omega, ofMul_mul, ofMul_inv, map_add, map_neg, hφ, hψ] at e1 e2 e3
+  simp only [omega, ofMul_mul, ofMul_inv, map_add, hφ, hψ] at e1 e2 e3
   linear_combination e1 + e2 - e3
 
 end ClassFn

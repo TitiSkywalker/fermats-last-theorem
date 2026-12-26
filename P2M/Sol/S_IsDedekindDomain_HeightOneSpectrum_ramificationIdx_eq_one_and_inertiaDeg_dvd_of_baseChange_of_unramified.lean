@@ -1,5 +1,11 @@
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import P2M.Util
+module
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_ramificationIdx_eq_one_and_inertiaDeg_dvd_of_baseChange_of_unramified
 
 set_option autoImplicit false
@@ -115,7 +121,7 @@ theorem eq_one_of_mem_inertia
       AlgHom.equalizer (σ : M →ₐ[K'] M) (AlgHom.id K' M) := by
     refine Algebra.adjoin_le ?_
     rintro _ ⟨y, rfl⟩
-    simpa [AlgHom.mem_equalizer] using hfix y
+    simpa using hfix y
   ext x
   simpa [AlgHom.mem_equalizer] using hle (hcomp x)
 

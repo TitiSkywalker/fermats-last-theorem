@@ -1,16 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import Theorems.Thm_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import Theorems.Thm_MvFormalGroup_nilEval_X_of_mem
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_forall_act_pow_mem_span_of_isNilpotent_of_X_pow_mem
-import Theorems.Thm_CerednikDrinfeld_QM_IsOrderCoord_fst_mem_span_natCast_of_mul_star_eq_intCast_mul
-import Theorems.Thm_CerednikDrinfeld_QM_IsOrderCoord_exists_mul_star_eq_and_fst_mem_span_pow_and_snd_sub_one_mem_span_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Theorems.Thm_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
+public import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
+public import Theorems.Thm_MvFormalGroup_nilEval_X_of_mem
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_forall_act_pow_mem_span_of_isNilpotent_of_X_pow_mem
+public import Theorems.Thm_CerednikDrinfeld_QM_IsOrderCoord_fst_mem_span_natCast_of_mul_star_eq_intCast_mul
+public import Theorems.Thm_CerednikDrinfeld_QM_IsOrderCoord_exists_mul_star_eq_and_fst_mem_span_pow_and_snd_sub_one_mem_span_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_span_range_eq_span_range_varpi_of_isAtkinLehnerQuotientVia_of_forall_comp_eq_apply_nilEval
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec
@@ -32,7 +33,7 @@ variable {C : Type} [CommRing C] [Algebra B C]
 noncomputable abbrev bnd (σ : Type) [Fintype σ] [DecidableEq σ] (n : ℕ) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun _ => n
 
 theorem le_bnd_iff (n : ℕ) (m : σ →₀ ℕ) : m ≤ bnd σ n ↔ ∀ i, m i ≤ n := by
-  simp [bnd, Finsupp.le_def]
+  simp [Finsupp.le_def]
 
 theorem prod_pow_eq_zero (J : Ideal C) (n : ℕ) (hJ : J ^ (n + 1) = ⊥) (a : σ → C) (ha : ∀ i, a i ∈ J)
     (m : σ →₀ ℕ) (hm : ¬ m ≤ bnd σ n) : (m.prod fun i k => a i ^ k) = 0 := by
@@ -65,7 +66,7 @@ theorem nilEval_add (n : ℕ) (a : σ → C) (φ ψ : MvPowerSeries σ B) :
   rw [nilEval_def, nilEval_def, nilEval_def, ← map_add]
   congr 1
   ext m
-  simp only [coeff_trunc', MvPolynomial.coeff_add, map_add]
+  simp only [MvPolynomial.coeff_add, map_add]
 
 theorem nilEval_mul (J : Ideal C) (n : ℕ) (hJ : J ^ (n + 1) = ⊥) (a : σ → C) (ha : ∀ i, a i ∈ J)
     (φ ψ : MvPowerSeries σ B) :

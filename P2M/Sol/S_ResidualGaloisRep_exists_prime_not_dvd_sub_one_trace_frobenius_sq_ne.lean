@@ -1,12 +1,15 @@
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_conj_mem_of_isOpen
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
-import Theorems.Thm_GlobalGaloisRep_IsUnramifiedAt_exists_apply_eq_apply_conj_of_isFrobeniusAt
-import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_rootOfUnity_eq_pow
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
-import Mathlib.NumberTheory.LSeries.PrimesInAP
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_conj_mem_of_isOpen
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
+public import Theorems.Thm_GlobalGaloisRep_IsUnramifiedAt_exists_apply_eq_apply_conj_of_isFrobeniusAt
+public import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_rootOfUnity_eq_pow
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_prime_not_dvd_sub_one_trace_frobenius_sq_ne
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply
@@ -270,7 +273,7 @@ private theorem exists_not_tame_of_det_pow (h2 : (2 : 𝕜) ≠ 0) (hρ : Submod
   have hdetQ : Q.det ≠ 0 := by
     have key := eigen_det_ne_zero hab hv hw hDv hDw
     rw [det_fin_two, hQ]
-    simpa using key
+    exact key
   have hQunit : IsUnit Q.det := isUnit_iff_ne_zero.mpr hdetQ
   have hQQi : Q * Q⁻¹ = 1 := mul_nonsing_inv Q hQunit
   have hQiQ : Q⁻¹ * Q = 1 := nonsing_inv_mul Q hQunit
@@ -280,7 +283,7 @@ private theorem exists_not_tame_of_det_pow (h2 : (2 : 𝕜) ≠ 0) (hρ : Submod
     have hv1 := congrFun hDv 1
     have hw0 := congrFun hDw 0
     have hw1 := congrFun hDw 1
-    simp only [mulVec, dotProduct, Fin.sum_univ_two, Pi.smul_apply, smul_eq_mul] at hv0 hv1 hw0 hw1
+    simp only [mulVec, dotProduct, Fin.sum_univ_two, Pi.smul_apply] at hv0 hv1 hw0 hw1
     ext i j
     fin_cases i <;> fin_cases j <;> simp [hQ, Matrix.mul_apply, Fin.sum_univ_two] <;>
       first
@@ -338,7 +341,7 @@ private theorem exists_not_tame_of_det_pow (h2 : (2 : 𝕜) ≠ 0) (hρ : Submod
           (ρ (g₀ * n)).trace ^ 2 = (1 + (ρ (g₀ * n)).det) ^ 2) with h | h
       · exact absurd (hdet1.symm.trans h) hδ1
       · rw [hdet1, ← hctr (ρ (g₀ * n)), map_mul, hcmul, hcD, trace_fin_two, diagonal_mul, diagonal_mul] at h
-        simpa using h
+        exact h
 
     have t2 : (ε * δ * (Q⁻¹ * ρ n * Q) 0 0 + ε * (Q⁻¹ * ρ n * Q) 1 1) ^ 2 = (δ + 1) ^ 2 := by
       have hdet2 : (ρ (g₀⁻¹ * n)).det = δ⁻¹ := by rw [map_mul, det_mul, hn, mul_one, hδinv]
@@ -500,7 +503,7 @@ private theorem exists_eigenvector {K : Type*} [Field K] [IsAlgClosed K] (B : Ma
     rw [Matrix.trace_fin_two, Matrix.det_fin_two] at hμ
     simp only [Matrix.det_fin_two, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply,
       Fin.isValue, Fin.zero_eq_one_iff, OfNat.ofNat_ne_one, one_ne_zero,
-      if_true, if_false, smul_eq_mul, mul_one, mul_zero, sub_zero]
+      if_true, if_false, smul_eq_mul, mul_one, mul_zero]
     linear_combination hμ
   obtain ⟨v, hv, hBv⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hdet
   refine ⟨μ, v, hv, ?_⟩
@@ -533,7 +536,7 @@ private theorem eq_smul_one_of_mulVec_eq {K : Type*} [Field K] (B : Matrix (Fin 
     rintro _ ⟨i, rfl⟩
     fin_cases i
     · simp [Matrix.toLin'_apply, hv]
-    · simp [Matrix.toLin'_apply, hw]
+    · simp [hw]
   exact sub_eq_zero.mp ((LinearEquiv.map_eq_zero_iff Matrix.toLin').mp hD)
 
 end InvolutionLemma
@@ -659,11 +662,11 @@ private theorem exists_det_ne_one_and_det_sub_one_ne_zero_of_involutions
     have hdiag : ∀ i : Fin 2, algebraMap 𝕜 (AlgebraicClosure 𝕜) ((ρ n₀) i i) = μ := by
       intro i
       have h := congrFun (congrFun hscal i) i
-      simpa [Matrix.map_apply] using h
+      simpa using h
     have hoff : ∀ i j : Fin 2, i ≠ j → algebraMap 𝕜 (AlgebraicClosure 𝕜) ((ρ n₀) i j) = 0 := by
       intro i j hij
       have h := congrFun (congrFun hscal i) j
-      simpa [Matrix.map_apply, Matrix.one_apply_ne hij] using h
+      simpa [Matrix.one_apply_ne hij] using h
     refine ⟨(ρ n₀) 0 0, ?_⟩
     ext i j
     apply (algebraMap 𝕜 (AlgebraicClosure 𝕜)).injective

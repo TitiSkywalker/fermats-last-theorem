@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_one_comp_eq_specMap_comp_one_of_mul
 
 set_option autoImplicit false
@@ -56,4 +62,4 @@ theorem solution
     (Spec.map (CommRingCat.ofHom φ)) hψ
   have h3 : x.1 = (schemeHomOverComp (Spec.map (CommRingCat.ofHom φ)) hψ (u.L.one (𝟙 _))).1 := by
     rw [h2, h1]
-  simpa [schemeHomOverComp] using h3
+  simpa using h3

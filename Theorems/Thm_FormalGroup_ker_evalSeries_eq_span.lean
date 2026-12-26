@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_FormalGroup_NSeries
-import P2M.Util
-import P2M.Sol.S_FormalGroup_ker_evalSeries_eq_span
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_FormalGroup_NSeries
+public import P2M.Util
+public import P2M.Sol.S_FormalGroup_ker_evalSeries_eq_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

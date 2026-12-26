@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_Dieudonne_FontaineHodge
-import Definitions.Def_HopfAlgebra_CartierDual
-import Theorems.Thm_Deformation_DieudonneModule_map_surjective_and_exact_map_of_ker_eq_map_ker_counit
-import Theorems.Thm_Deformation_DieudonneModule_exists_mem_fontaineHodge_map_eq_of_isLocalRing_cartierDual
-import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_Dieudonne_FontaineHodge
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Theorems.Thm_Deformation_DieudonneModule_map_surjective_and_exact_map_of_ker_eq_map_ker_counit
+public import Theorems.Thm_Deformation_DieudonneModule_exists_mem_fontaineHodge_map_eq_of_isLocalRing_cartierDual
+public import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_HondaSystem_map_comp_surjective_and_ker_and_fontaineHodge_eq_of_ker_eq_map_ker_counit
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra HopfAlgebra.IsHopfTower.refl
 attribute [-simp] ModpDieudonneRealization.mk.sizeOf_spec ModpDieudonneRealization.mk.injEq HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply HopfAlgebra.HopfTower.quotientMap_mk HopfAlgebra.IsHopfSubalgebra.ι₂_comulK HopfAlgebra.IsHopfTower.toBialgHom_apply HopfAlgebra.IsHopfTower.reprMap_right HopfAlgebra.IsHopfSubalgebra.counitK_apply HopfAlgebra.IsHopfSubalgebra.coe_antipodeK HopfAlgebra.HopfTower.galoisInv_tmul HopfAlgebra.HopfTower.galoisFwd_tmul HopfAlgebra.mem_augIdeal HopfAlgebra.IsHopfTower.reprMap_index HopfAlgebra.HopfTower.antipodeAlgHom_apply HopfAlgebra.IsHopfTower.reprMap_left HopfAlgebra.IsHopfSubalgebra.ι₂_tmul HopfAlgebra.HopfTower.θ₁_tmul HopfAlgebra.HopfTower.fwdB_apply HopfAlgebra.HopfTower.invQuot_mk HopfAlgebra.HopfTower.translateEquiv_apply HopfAlgebra.HopfTower.θ₂_tmul HopfAlgebra.IsHopfSubalgebra.ι₃_tmul
@@ -34,7 +39,7 @@ private theorem ker_counit_baseChange {𝓞 : Type*} [CommRing 𝓞] (k : Type*)
     induction x using TensorProduct.induction_on with
     | zero => simp
     | tmul a y =>
-      simp [Algebra.TensorProduct.rid_tmul, Algebra.smul_def, mul_comm]
+      simp [Algebra.TensorProduct.rid_tmul, Algebra.smul_def]
     | add x y hx hy => simp only [map_add, hx, hy]
   ext x
   rw [RingHom.mem_ker, RingHom.mem_ker, key, EmbeddingLike.map_eq_zero_iff]
@@ -112,7 +117,7 @@ private theorem fontaineHodge_eq_map {𝓞 : Type u} [CommRing 𝓞] (p : ℕ) [
       (π := (Algebra.TensorProduct.includeRight : H →ₐ[𝓞] k ⊗[𝓞] H).toRingHom)
       (Algebra.TensorProduct.includeRight : Λ →ₐ[𝓞] k ⊗[𝓞] Λ).toRingHom (q : Λ →ₐ[𝓞] H).toRingHom
       (Bialgebra.TensorProduct.map (BialgHom.id k k) q)
-      (by ext x; simp [Algebra.TensorProduct.map_tmul]) ⟨y, hy, rfl⟩
+      (by ext x; simp) ⟨y, hy, rfl⟩
 
 private theorem map_surjective_and_exact_zmod (p : ℕ) [Fact p.Prime]
     (A' : Type v) [CommRing A'] [HopfAlgebra (ZMod p) A'] [Coalgebra.IsCocomm (ZMod p) A']

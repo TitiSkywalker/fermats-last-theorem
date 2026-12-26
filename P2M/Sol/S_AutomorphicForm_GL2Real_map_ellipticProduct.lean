@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_map_ellipticProduct
 set_option autoImplicit false
 open MeasureTheory
@@ -36,7 +42,7 @@ private theorem det_fderiv_eq_det_partialTable (Φ : (Fin 2 → Fin 2 → ℝ) �
     ← Matrix.det_reindex_self (Equiv.sigmaEquivProd (Fin 2) (Fin 2))]
   congr 1
   ext ⟨i, j⟩ ⟨k, l⟩
-  simp [Matrix.reindex_apply, Matrix.submatrix_apply, partialTable, LinearMap.toMatrix_apply, Pi.basis_apply,
+  simp [Matrix.submatrix_apply, partialTable, LinearMap.toMatrix_apply, Pi.basis_apply,
     Pi.basisFun_apply, deriv_comp_line_apply Φ p hΦ]
 
 private noncomputable def ellipticProduct : (Fin 2 → Fin 2 → ℝ) → Fin 2 → Fin 2 → ℝ :=
@@ -50,7 +56,7 @@ private theorem upperHalfPlaneElt_inv (x y : ℝ) (hy : 0 < y) :
   refine inv_eq_of_mul_eq_one_right ?_
   exact Matrix.GeneralLinearGroup.ext fun i j => by
     fin_cases i <;> fin_cases j <;>
-      simp [upperHalfPlaneElt, Matrix.mul_apply, Fin.sum_univ_two, hy.ne']
+      simp [upperHalfPlaneElt, Matrix.mul_apply, hy.ne']
     field_simp
     ring
 
@@ -321,7 +327,7 @@ private theorem exists_polar (A B : ℝ) (hB : B ≠ 0) :
     ⟨Real.sqrt (A ^ 2 + B ^ 2), Real.sqrt_pos.2 (by positivity), Real.sq_sqrt (by positivity)⟩
   have hr' : r ≠ 0 := hr.ne'
   obtain ⟨φ, h0, h2, hπ, hc, hs⟩ :=
-    exists_angle_of_sin_ne_zero (A / r) (B / r) (by field_simp; nlinarith [hr2]) (div_ne_zero hB hr')
+    exists_angle_of_sin_ne_zero (A / r) (B / r) (by field_simp; linarith [hr2]) (div_ne_zero hB hr')
   refine ⟨r, φ, hr, h0, h2, hπ, ?_, ?_⟩
   · rw [hc]; field_simp
   · rw [hs]; field_simp
@@ -363,7 +369,7 @@ private theorem image_ellipticProduct :
   rw [ellipticProduct_eq_entries ![![ρ, φ], ![y, x]] ⟨hρ, hy⟩]
   funext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [ellipticProductEntries, Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero,
+    simp only [ellipticProductEntries, Fin.zero_eta, Fin.mk_one, Matrix.cons_val_zero,
       Matrix.cons_val_one]
   exacts [e00, e01, e10, e11]
 

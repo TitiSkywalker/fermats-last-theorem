@@ -1,15 +1,14 @@
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Integral.Lebesgue.Map
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.Prod
-import Theorems.Thm_MeasureTheory_Measure_exists_isHaarMeasure_GL_two_real_eq_smul_map_iwasawa
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import Theorems.Thm_LanglandsTunnell_Converse_isHaarMeasure_and_isMulRightInvariant_archMeasure
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Theorems.Thm_MeasureTheory_Measure_exists_isHaarMeasure_GL_two_real_eq_smul_map_iwasawa
+public import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
+public import Theorems.Thm_LanglandsTunnell_Converse_isHaarMeasure_and_isMulRightInvariant_archMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_lintegral_mul_density_archMeasure_le_lintegral_iwasawa
 
 set_option autoImplicit false
@@ -75,7 +74,7 @@ theorem isClosed_realUnipotent : IsClosed ((realUnipotent : Subgroup (GL (Fin 2)
         (fun g : GL (Fin 2) ℝ => (g : Matrix (Fin 2) (Fin 2) ℝ) 1 0) ⁻¹' {0}) ∩
         (fun g : GL (Fin 2) ℝ => (g : Matrix (Fin 2) (Fin 2) ℝ) 1 1) ⁻¹' {1} := by
     ext g
-    simp only [SetLike.mem_coe, Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff, and_assoc]
+    simp only [SetLike.mem_coe, Set.mem_inter_iff, Set.mem_singleton_iff, and_assoc]
     exact mem_range_unipotentGL2Hom_iff g
   rw [this]
   exact ((isClosed_singleton.preimage (hc 0 0)).inter (isClosed_singleton.preimage (hc 1 0))).inter
@@ -91,7 +90,7 @@ theorem realUnipotent_comm (a b : (realUnipotent : Subgroup (GL (Fin 2) ℝ))) :
 theorem continuous_unipotentGL2 : Continuous (unipotentGL2 : ℝ → GL (Fin 2) ℝ) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · have : (fun x : ℝ => ((unipotentGL2 x)⁻¹ : GL (Fin 2) ℝ).val) = fun x => !![1, -x; 0, 1] := rfl
     rw [this]
     refine continuous_matrix fun i j => ?_
@@ -116,7 +115,7 @@ def nCoord (n : (realUnipotent : Subgroup (GL (Fin 2) ℝ))) : ℝ := ((n : GL (
 theorem continuous_nCoord : Continuous nCoord :=
   (Units.continuous_val.matrix_elem 0 1).comp continuous_subtype_val
 
-theorem nCoord_nLine (x : ℝ) : nCoord (nLine x) = x := by simp [nCoord, nLine, unipotentGL2]
+theorem nCoord_nLine (x : ℝ) : nCoord (nLine x) = x := by simp [nCoord, unipotentGL2]
 
 theorem nLine_nCoord (n : (realUnipotent : Subgroup (GL (Fin 2) ℝ))) : nLine (nCoord n) = n := by
   obtain ⟨x, rfl⟩ := nLine_surjective n
@@ -166,7 +165,7 @@ theorem upperUnit_eq_unipotent_mul {x y t : ℝ} (hy : 0 < y) (ht : 0 < t) :
   refine Units.ext ?_
   rw [Units.val_mul, coe_upperUnit, coe_upperUnit]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [unipotentGL2, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 def iwB (q : ℝ × ℝ × ℝ) : GL (Fin 2) ℝ :=
   if h : 0 < q.2.1 ∧ 0 < q.2.2 then
@@ -491,5 +490,4 @@ theorem solution :
               if h : 0 < q.1 ∧ 0 < q.2 then
                 H (upperUnit (q.2 * q.1) 0 q.2 (mul_pos h.2 h.1).ne' h.2.ne' * (k : GL (Fin 2) ℝ)) *
                   ENNReal.ofReal ((q.1 ^ 2)⁻¹ * q.2⁻¹)
-              else 0)) := by
-  exact Ws23Arch.main_estimate
+              else 0)) := Ws23Arch.main_estimate

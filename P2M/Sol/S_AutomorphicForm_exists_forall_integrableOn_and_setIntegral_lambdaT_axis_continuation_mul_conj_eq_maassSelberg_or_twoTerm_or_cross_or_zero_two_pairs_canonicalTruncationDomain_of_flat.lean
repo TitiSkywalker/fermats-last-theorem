@@ -1,9 +1,12 @@
-import Mathlib
-import Theorems.Thm_AutomorphicForm_exists_forall_setIntegral_lambdaT_axis_continuation_mul_conj_eq_maassSelberg_and_eq_twoTerm_and_eq_cross_and_eq_zero_two_pairs_slab_of_ne
-import Theorems.Thm_AutomorphicForm_integral_axis_continuation_weylIntertwiningIntegral_mul_conj_eq_integral_mul_conj_of_isUnitaryChar
-import Theorems.Thm_AutomorphicForm_memLp_two_lambdaT_and_tendsto_eLpNorm_lambdaT_sub_restrict_canonicalTruncationDomain_of_axis_continuation_family
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AutomorphicForm_exists_forall_setIntegral_lambdaT_axis_continuation_mul_conj_eq_maassSelberg_and_eq_twoTerm_and_eq_cross_and_eq_zero_two_pairs_slab_of_ne
+public import Theorems.Thm_AutomorphicForm_integral_axis_continuation_weylIntertwiningIntegral_mul_conj_eq_integral_mul_conj_of_isUnitaryChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_integrableOn_and_setIntegral_lambdaT_axis_continuation_mul_conj_eq_maassSelberg_or_twoTerm_or_cross_or_zero_two_pairs_canonicalTruncationDomain_of_flat
 attribute [-instance] FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions
 attribute [-instance] instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
@@ -144,7 +147,7 @@ theorem hasDerivAt_integral_mul_conj_axis {Y : Type*} [TopologicalSpace Y] [Comp
     have h3 : HasDerivAt (fun u : ℝ => conj (G ((u : ℂ) * Complex.I) y))
         (conj (deriv (fun s => G s y) ((t' : ℂ) * Complex.I) * Complex.I)) t' := by
       have := (Complex.conjCLE.hasFDerivAt.comp_hasDerivAt t' h2)
-      first | simpa using this | (have h_1 := this; simp at h_1; exact h_1) | (have h_1 := this; simp at h_1 ⊢; exact h_1) | exact (this)
+      first | exact this | (have h_1 := this; simp at h_1; exact h_1) | (have h_1 := this; simp at h_1 ⊢; exact h_1) | exact (this)
     exact h3.const_mul (a y)
 
   have hF'meas : AEStronglyMeasurable (fun y => a y * conj (deriv (fun s => G s y) ((t : ℂ) * Complex.I) * Complex.I)) μ := by
@@ -473,10 +476,10 @@ theorem solution
       (hNψjc.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).continuousOn
         (fun p hp => ⟨hp.1, Set.mem_univ _⟩)) t (hOψax (by simp))
     have hfun : P2 = fun b : ℝ => ∫ k, a k * conj (Nψ ((b : ℂ) * Complex.I) (k : AdelicGL2 (𝓞 L) L)) ∂(AutomorphicForm.maximalCompactHaar L) := by
-      funext b; simp only [hP2, ha]; congr 1; funext k; rw [map_mul]; ring
+      funext b; simp only [hP2]; congr 1; funext k; rw [map_mul]; ring
     have hval : (∫ k, a k * conj (deriv (fun s => Nψ s (k : AdelicGL2 (𝓞 L) L)) ((t : ℂ) * Complex.I) * Complex.I)
         ∂(AutomorphicForm.maximalCompactHaar L)) = -Complex.I * Q := by
-      simp only [hQ, ha]
+      simp only [hQ]
       rw [← integral_const_mul]
       congr 1; funext k; rw [map_mul, map_mul, Complex.conj_I]; ring
     rw [hfun, ← hval]
@@ -510,7 +513,7 @@ theorem solution
       intro b
       have hi : ∀ b' : ℝ, Integrable (fun x => Lφ x * conj (Lψ b' x)) μΦ := fun b' => hmemφ.integrable_mul (hmemψc b')
       have hsub : Ib b - Ib t = ∫ x, Lφ x * conj ((Lψ b - Lψ t) x) ∂μΦ := by
-        simp only [hIb, hμΦ]
+        simp only [hμΦ]
         rw [← integral_sub (hi b) (hi t)]
         congr 1; funext x; simp only [Pi.sub_apply, map_sub]; ring
       rw [hsub]
@@ -551,7 +554,7 @@ theorem solution
     simpa using h1.mul_const Complex.I
   have hexp1 : HasDerivAt (fun b : ℝ => Complex.exp ((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I))) (-(R : ℂ) * Complex.I) t := by
     have := (hlin.const_mul (R : ℂ)).cexp
-    simp only [sub_self, Complex.ofReal_zero, zero_mul, mul_zero, Complex.exp_zero, one_mul] at this
+    simp only [sub_self, Complex.ofReal_zero, zero_mul, mul_zero, Complex.exp_zero] at this
     convert this using 1 <;> first | rfl | ring
   have hexp2 : HasDerivAt (fun b : ℝ => Complex.exp (-((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I)))) ((R : ℂ) * Complex.I) t := by
     have hlin2 : HasDerivAt (fun b : ℝ => -((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I))) ((R : ℂ) * Complex.I) t := by
@@ -595,7 +598,7 @@ theorem solution
     have hU := AutomorphicForm.integral_axis_continuation_weylIntertwiningIntegral_mul_conj_eq_integral_mul_conj_of_isUnitaryChar L hαm _ _ hμ hν hμF hνF hμk hνk φf hφf hφfK hφff hφfjc hφfhol hφfKu ψf hψf hψfK hψff hψfjc hψfhol hψfKu
       Oφ Eφ Nφ ⟨hOφ, hOφc, hOφax, hOφhalf, hEφa, hNφa, hEφjc, hNφjc, hEφE, hNφN⟩
       Oψ Eψ Nψ ⟨hOψ, hOψc, hOψax, hOψhalf, hEψa, hNψa, hEψjc, hNψjc, hEψE, hNψN⟩ t
-    have hP2t : P2 t = P1 t := by simp only [hP2, hP1, hvC]; exact hU
+    have hP2t : P2 t = P1 t := by simp only [hP1, hvC]; exact hU
     have hMSb : ∀ b : ℝ, t ≠ b → t + b ≠ 0 →
         Ib b = (c : ℂ) *
           ( P1 b * Complex.exp ((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I)) / (((t - b : ℝ) : ℂ) * Complex.I)
@@ -607,13 +610,13 @@ theorem solution
         Oφ Eφ Nφ ⟨hOφ, hOφc, hOφax, hOφhalf, hEφa, hNφa, hEφjc, hNφjc, hEφE, hNφN⟩
         Oψ Eψ Nψ ⟨hOψ, hOψc, hOψax, hOψhalf, hEψa, hNψa, hEψjc, hNψjc, hEψE, hNψN⟩ t b hb R hR).1 rfl rfl hμν hbb).2
       rw [hsum, hdiff] at h
-      simp only [hIb, hLφ, hLψ, hP1, hP2, hP3, hP4, hvC]
+      simp only [hIb, hLφ, hLψ, hP1, hP2, hP3, hP4]
       exact h
 
     set N : ℝ → ℂ := fun b => P1 t * Complex.exp ((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I)) -
       P2 b * Complex.exp (-((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I))) with hN
     have hN0 : N t = 0 := by
-      simp only [hN, sub_self, Complex.ofReal_zero, zero_mul, mul_zero, neg_zero, Complex.exp_zero, mul_one, hP2t]
+      simp only [hN, sub_self, Complex.ofReal_zero, zero_mul, mul_zero, neg_zero, mul_one, hP2t]
     have hNd : HasDerivAt N (P1 t * (-(R : ℂ) * Complex.I) - (-Complex.I * Q * 1 + P2 t * ((R : ℂ) * Complex.I))) t := by
       simp only [hN]
       refine (hexp1.const_mul (P1 t)).sub ?_
@@ -649,7 +652,7 @@ theorem solution
       have hI : Complex.I ≠ 0 := Complex.I_ne_zero
       field_simp
       ring_nf
-    simp only [hIb, hLφ, hLψ, hP1, hP3, hP4, hQ, hvC] at hfinal
+    simp only [hIb, hLφ, hLψ, hP1, hP3, hP4, hvC] at hfinal
     exact hfinal
   ·
     intro h1 h2 hoff ht
@@ -658,7 +661,7 @@ theorem solution
     have hU := AutomorphicForm.integral_axis_continuation_weylIntertwiningIntegral_mul_conj_eq_integral_mul_conj_of_isUnitaryChar L hαm _ _ hμ hν hμF hνF hμk hνk φf hφf hφfK hφff hφfjc hφfhol hφfKu ψf hψf hψfK hψff hψfjc hψfhol hψfKu
       Oφ Eφ Nφ ⟨hOφ, hOφc, hOφax, hOφhalf, hEφa, hNφa, hEφjc, hNφjc, hEφE, hNφN⟩
       Oψ Eψ Nψ ⟨hOψ, hOψc, hOψax, hOψhalf, hEψa, hNψa, hEψjc, hNψjc, hEψE, hNψN⟩ t
-    have hP2t : P2 t = P1 t := by simp only [hP2, hP1, hvC]; exact hU
+    have hP2t : P2 t = P1 t := by simp only [hP1, hvC]; exact hU
     have hMSb : ∀ b : ℝ, t ≠ b →
         Ib b = (c : ℂ) *
           ( P1 b * Complex.exp ((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I)) / (((t - b : ℝ) : ℂ) * Complex.I)
@@ -668,12 +671,12 @@ theorem solution
         Oφ Eφ Nφ ⟨hOφ, hOφc, hOφax, hOφhalf, hEφa, hNφa, hEφjc, hNφjc, hEφE, hNφN⟩
         Oψ Eψ Nψ ⟨hOψ, hOψc, hOψax, hOψhalf, hEψa, hNψa, hEψjc, hNψjc, hEψE, hNψN⟩ t b hb R hR).2.1 rfl rfl hoff).2
       rw [hsum] at h
-      simp only [hIb, hLφ, hLψ, hP1, hP2, hvC]
+      simp only [hIb, hLφ, hLψ, hP1, hvC]
       exact h
     set N : ℝ → ℂ := fun b => P1 t * Complex.exp ((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I)) -
       P2 b * Complex.exp (-((R : ℂ) * (((t - b : ℝ) : ℂ) * Complex.I))) with hN
     have hN0 : N t = 0 := by
-      simp only [hN, sub_self, Complex.ofReal_zero, zero_mul, mul_zero, neg_zero, Complex.exp_zero, mul_one, hP2t]
+      simp only [hN, sub_self, Complex.ofReal_zero, zero_mul, mul_zero, neg_zero, Complex.exp_zero, hP2t]
     have hNd : HasDerivAt N (P1 t * (-(R : ℂ) * Complex.I) - (-Complex.I * Q * 1 + P2 t * ((R : ℂ) * Complex.I))) t := by
       simp only [hN]
       refine (hexp1.const_mul (P1 t)).sub ?_
@@ -701,7 +704,7 @@ theorem solution
       have hI : Complex.I ≠ 0 := Complex.I_ne_zero
       field_simp
       ring_nf
-    simp only [hIb, hLφ, hLψ, hP1, hQ, hvC] at hfinal
+    simp only [hIb, hLφ, hLψ, hP1, hQ] at hfinal
     exact hfinal
   ·
     intro h1 h2 hoff ht
@@ -714,7 +717,7 @@ theorem solution
         Oφ Eφ Nφ ⟨hOφ, hOφc, hOφax, hOφhalf, hEφa, hNφa, hEφjc, hNφjc, hEφE, hNφN⟩
         Oψ Eψ Nψ ⟨hOψ, hOψc, hOψax, hOψhalf, hEψa, hNψa, hEψjc, hNψjc, hEψE, hNψN⟩ t b hb R hR).2.2.1 h1 h2 hoff hbb).2
       rw [hdiff] at h
-      simp only [hIb, hLφ, hLψ, hP3, hP4, hvC]
+      simp only [hIb, hLφ, hLψ, hP3, hP4]
       exact h
     have hev : ∀ᶠ b in nhdsWithin t {t}ᶜ, Ib b = (c : ℂ) * T b := by
       filter_upwards [hne, (hnb ht).filter_mono nhdsWithin_le_nhds] with b hb hbb
@@ -727,7 +730,7 @@ theorem solution
       rw [heq]
       simp only [hT]
       rw [e1, e2]
-    simp only [hIb, hLφ, hLψ, hP3, hP4, hvC] at hfinal
+    simp only [hIb, hLφ, hLψ, hP4, hvC] at hfinal
     exact hfinal
   ·
     intro hD1 hD2
@@ -736,7 +739,7 @@ theorem solution
       have h := ((hMS _ _ _ _ hμ hν hμ' hν' hμF hνF hμ'F hν'F hμk hνk hμ'k hν'k φf hφf hφfK hφff hφfjc hφfhol hφfKu ψf hψf hψfK hψff hψfjc hψfhol hψfKu
         Oφ Eφ Nφ ⟨hOφ, hOφc, hOφax, hOφhalf, hEφa, hNφa, hEφjc, hNφjc, hEφE, hNφN⟩
         Oψ Eψ Nψ ⟨hOψ, hOψc, hOψax, hOψhalf, hEψa, hNψa, hEψjc, hNψjc, hEψE, hNψN⟩ t b hb R hR).2.2.2 hD1 hD2).2
-      simp only [hIb, hLφ, hLψ]
+      simp only [hIb, hLψ]
       exact h
     have hev : ∀ᶠ b in nhdsWithin t {t}ᶜ, Ib b = 0 := by
       filter_upwards [hne] with b hb
@@ -744,5 +747,5 @@ theorem solution
     have hlimR : Filter.Tendsto (fun _ : ℝ => (0 : ℂ)) (nhdsWithin t {t}ᶜ) (nhds 0) := tendsto_const_nhds
     have heq := tendsto_nhds_unique hlimL (hlimR.congr' (hev.mono fun b hb => hb.symm))
     have hfinal : Ib t = 0 := heq
-    simp only [hIb, hLφ, hLψ] at hfinal
+    simp only [hIb, hLψ] at hfinal
     exact hfinal

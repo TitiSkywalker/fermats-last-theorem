@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Theorems.Thm_NeronModelInfra_genericFibreRestrict_injective_of_flat_of_isSeparated
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Theorems.Thm_NeronModelInfra_genericFibreRestrict_injective_of_flat_of_isSeparated
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_existsUnique_extension_of_exists_isLocalization_atPrime
 
 set_option autoImplicit false
@@ -138,14 +143,14 @@ theorem exists_extends_nhd [LocallyOfFiniteType t] (x' : ↥(pullback t (ιA A))
     exact (Scheme.SpecMap_stalkMap_fromSpecStalk (pullback.fst t (ιA A))).symm
   have lhs : (V : Scheme.{u}).fromSpecStalk x'' ≫ α =
       Spec.map (V.ι.stalkMap x'') ≫ (pullback t (ιA A)).fromSpecStalk x' ≫ gA := by
-    simp only [α]
+    simp only
     rw [← Category.assoc, kU, Category.assoc, ← hψU]
     simp only [ψ, Category.assoc]
     congr 1
     exact @Spec_map_hom_inv_id_assoc _ _ ((pullback.fst t (ιA A)).stalkMap x') hiso _ _
   have rhs : (V : Scheme.{u}).fromSpecStalk x'' ≫ β =
       Spec.map (V.ι.stalkMap x'') ≫ (pullback t (ιA A)).fromSpecStalk x' ≫ gA := by
-    simp only [β]
+    simp only
     rw [← Category.assoc, k1, Category.assoc]
   have hαβ : (V : Scheme.{u}).fromSpecStalk x'' ≫ α = (V : Scheme.{u}).fromSpecStalk x'' ≫ β := lhs.trans rhs.symm
   obtain ⟨V', hx'V', hV'⟩ := spread_out_unique_of_isGermInjective' α β hαβ
@@ -212,7 +217,7 @@ theorem glue (H : ∀ x : T, ∃ U : T.Opens, x ∈ U ∧ ∃ hU : (U : Scheme.{
     let pP : pullback (𝒰.f x) (𝒰.f y) ⟶ Spec (CommRingCat.of R) := pullback.fst (𝒰.f x) (𝒰.f y) ≫ 𝒰.f x ≫ t
     have hinj := genericFibreRestrict_injective_of_flat_of_isSeparated R K f pP
     have h1 : (pullback.fst (𝒰.f x) (𝒰.f y) ≫ hU x) ≫ f = pP := by
-      simp only [Category.assoc, pP]
+      simp only [Category.assoc]
       erw [(hE x).1]
       rfl
     have h2 : (pullback.snd (𝒰.f x) (𝒰.f y) ≫ hU y) ≫ f = pP := by

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_FaithfullyFlat_of_isAdicComplete_of_forall_pow_maximalIdeal
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem solution
     intro r hr
     by_contra h
     have hu : IsUnit (algebraMap R B r) := by
-      simpa [hmB, mem_maximalIdeal, mem_nonunits_iff] using h
+      simpa [hmB, mem_nonunits_iff] using h
     exact (hmR ▸ hr : r ∈ maximalIdeal R) (IsLocalHom.map_nonunit r hu)
   have hmapPow : ∀ (n : ℕ) (r : R), r ∈ mR ^ n → algebraMap R B r ∈ mB ^ n := by
     intro n r hr

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Theorems.Thm_AlgebraicCurve_Place_evalEval_C_add_X_mk_taylorCoeff_eq_zero
-import Theorems.Thm_IsLocalRing_hensel_lift_unique
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Theorems.Thm_AlgebraicCurve_Place_evalEval_C_add_X_mk_taylorCoeff_eq_zero
+public import Theorems.Thm_IsLocalRing_hensel_lift_unique
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_eq_map_mk_taylorCoeff_of_evalEval_C_add_X_eq_zero
 
 set_option autoImplicit false
@@ -67,7 +72,7 @@ theorem solution
       Polynomial.mapRingHom_comp]
     have hcc : PowerSeries.constantCoeff.comp (PowerSeries.C.comp ι) = ι := by
       refine RingHom.ext fun c => ?_
-      simp [PowerSeries.constantCoeff_C]
+      simp
     rw [hcc, hx, map_add, PowerSeries.constantCoeff_C, PowerSeries.constantCoeff_X, add_zero, ha0,
       Polynomial.map_mapRingHom_evalEval ι, _root_.map_ne_zero ι]
     exact hsep

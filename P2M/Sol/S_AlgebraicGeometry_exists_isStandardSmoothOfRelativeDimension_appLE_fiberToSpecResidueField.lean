@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isStandardSmoothOfRelativeDimension_appLE_fiberToSpecResidueField
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ theorem solution
     RingHom.IsStableUnderBaseChange.pullback_fst_appTop P hPb hPi _ _ h1
 
   let c := H'.flip.isoPullback
-  have hc : c.hom ≫ pullback.fst _ _ = (f.fiberToSpecResidueField y).resLE ⊤ V' (by simp [V']) :=
+  have hc : c.hom ≫ pullback.fst _ _ = (f.fiberToSpecResidueField y).resLE ⊤ V' (by simp) :=
     H'.flip.isoPullback_hom_fst
   haveI : IsAffine V' := IsAffine.of_isIso c.hom
   haveI : IsIso c.hom.appTop := by show IsIso (c.hom.app ⊤); infer_instance
@@ -54,7 +60,7 @@ theorem solution
     exact h2
   have h4 : P ((f.fiberToSpecResidueField y).appLE ⊤ V' (by simp [V'])).hom :=
     (hPi.arrow_mk_iso_iff (arrowResLEAppIso _ ⊤ V' _)).mp h3
-  refine ⟨⊤, V', ‹IsAffine V'›, ?_, by simp [V'], h4⟩
+  refine ⟨⊤, V', ‹IsAffine V'›, ?_, by simp, h4⟩
 
   show f.asFiber x ∈ (f.fiberι y) ⁻¹ᵁ V ⊓ (f.fiberToSpecResidueField y) ⁻¹ᵁ ⊤
   refine ⟨?_, trivial⟩

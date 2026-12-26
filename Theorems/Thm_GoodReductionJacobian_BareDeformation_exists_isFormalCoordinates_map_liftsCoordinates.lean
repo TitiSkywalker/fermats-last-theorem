@@ -1,7 +1,12 @@
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import P2M.Util
-import P2M.Sol.S_GoodReductionJacobian_BareDeformation_exists_isFormalCoordinates_map_liftsCoordinates
+module
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import P2M.Util
+public import P2M.Sol.S_GoodReductionJacobian_BareDeformation_exists_isFormalCoordinates_map_liftsCoordinates
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

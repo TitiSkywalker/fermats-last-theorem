@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Phi_nodalCubic_eq_X_pow
 
 set_option autoImplicit false
@@ -71,11 +77,11 @@ theorem tpow6 (j : ℕ) : tpow (2 * j + 6) = ts := if_pos ⟨j + 3, by ring⟩
 
 theorem ψs_odd_even (j : ℕ) :
     ψs (4 * j + 5) = ψs (2 * j + 4) * ψs (2 * j + 2) ^ 3 - ψs (2 * j + 1) * ψs (2 * j + 3) ^ 3 := by
-  simp only [ψs, e1, e2, e3, e4, e45, xs, gs]; ring
+  simp only [ψs, e1, e2, e3, e4, e45, gs]; ring
 
 theorem ψs_odd_odd (j : ℕ) :
     ψs (4 * j + 7) = ψs (2 * j + 5) * ψs (2 * j + 3) ^ 3 - ψs (2 * j + 2) * ψs (2 * j + 4) ^ 3 := by
-  simp only [ψs, e2, e3, e4, e5, e47, xs, gs]; ring
+  simp only [ψs, e2, e3, e4, e5, e47, gs]; ring
 
 theorem ψs_even_even (j : ℕ) :
     ψs (4 * j + 6) * ts =
@@ -87,7 +93,7 @@ theorem ψs_even_odd (j : ℕ) :
     ψs (4 * j + 8) * ts =
       ψs (2 * j + 3) ^ 2 * ψs (2 * j + 4) * ψs (2 * j + 6)
         - ψs (2 * j + 2) * ψs (2 * j + 4) * ψs (2 * j + 5) ^ 2 := by
-  simp only [ψs, e2, e3, e4, e5, e6, e48, xs, gs, ts]; ring
+  simp only [ψs, e2, e3, e4, e5, e6, e48, gs, ts]; ring
 
 theorem Φs_odd (j : ℕ) :
     xs * ψs (2 * j + 3) ^ 2 - ψs (2 * j + 4) * ψs (2 * j + 2) =
@@ -137,8 +143,8 @@ theorem ts_ne_zero : ts ≠ 0 := by
 
 theorem claimA (n : ℕ) : E n * tpow n = ψs n := by
   induction n using normEDSRec' with
-  | zero => simp [E, tpow, ψs, gs, preΨ'_zero]
-  | one => simp [E, tpow, ψs, gs, e, preΨ'_one]
+  | zero => simp [E, ψs, gs, preΨ'_zero]
+  | one => simp [E, tpow, ψs, gs, e]
   | two =>
     have ht : tpow 2 = ts := if_pos even_two
     have h2 : e 2 = 1 := by decide
@@ -219,7 +225,7 @@ theorem Φ_comp_succ (n : ℕ) :
   · rw [if_pos (even_two_mul j), if_pos (even_two_mul j), mul_one]
     rcases j with _ | j
     ·
-      simp only [mul_zero, zero_add, preΨ'_one, preΨ'_zero, mul_zero, zero_mul, sub_zero, one_pow,
+      simp only [mul_zero, zero_add, preΨ'_one, preΨ'_zero, zero_mul, sub_zero, one_pow,
         mul_one, X_comp, xs]
       ring
     ·
@@ -264,7 +270,7 @@ theorem comp_xs_injective : Function.Injective (fun p : ℤ[X] => p.comp xs) := 
 
 theorem Φ_nat (n : ℕ) : (N ℤ).Φ (n : ℤ) = X ^ (n ^ 2) := by
   rcases n with _ | n
-  · simp [Φ_zero]
+  · simp
   · apply comp_xs_injective
     simp only
     rw [Nat.cast_succ, Φ_comp_succ, pow_comp, X_comp, xs, mul_pow]

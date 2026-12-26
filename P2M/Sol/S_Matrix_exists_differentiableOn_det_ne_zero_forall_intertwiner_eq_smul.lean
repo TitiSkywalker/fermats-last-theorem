@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_differentiableOn_det_ne_zero_forall_intertwiner_eq_smul
 
 set_option autoImplicit false
@@ -257,7 +263,7 @@ theorem Sop_injective_of_det (ι' : X → Matrix (Fin n) (Fin n) ℂ) (ρ : ℂ 
     (T : Finset X) (v₀ : Matrix (Fin n) (Fin n) ℂ) (z : ℂ) (hdet : (Smat ι' ρ z₀ T v₀ z).det ≠ 0)
     {M : Matrix (Fin n) (Fin n) ℂ} (hM : Sop ι' ρ z₀ T v₀ z M = 0) : M = 0 := by
   by_contra hne
-  have hv : vecE M ≠ 0 := fun h => hne (by simpa using congrArg vecE.symm h)
+  have hv : vecE M ≠ 0 := fun h => hne (congrArg vecE.symm h)
   have : ∃ v ≠ 0, Smat ι' ρ z₀ T v₀ z *ᵥ v = 0 := ⟨vecE M, hv, by rw [Smat_mulVec, hM, map_zero]⟩
   exact hdet (Matrix.exists_mulVec_eq_zero_iff.mp this)
 
@@ -267,11 +273,11 @@ theorem det_ne_zero_of_Sop_injective (ι' : X → Matrix (Fin n) (Fin n) ℂ) (�
     (Smat ι' ρ z₀ T v₀ z).det ≠ 0 := by
   intro hdet
   obtain ⟨v, hv, hv0⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hdet
-  have h1 : Smat ι' ρ z₀ T v₀ z *ᵥ vecE (vecE.symm v) = 0 := by simpa using hv0
+  have h1 : Smat ι' ρ z₀ T v₀ z *ᵥ vecE (vecE.symm v) = 0 := hv0
   rw [Smat_mulVec] at h1
-  have h2 : Sop ι' ρ z₀ T v₀ z (vecE.symm v) = 0 := vecE.injective (by simpa using h1)
+  have h2 : Sop ι' ρ z₀ T v₀ z (vecE.symm v) = 0 := vecE.injective (h1)
   have h3 := hinj _ h2
-  exact hv (by simpa using congrArg vecE h3)
+  exact hv (congrArg vecE h3)
 
 end operator
 

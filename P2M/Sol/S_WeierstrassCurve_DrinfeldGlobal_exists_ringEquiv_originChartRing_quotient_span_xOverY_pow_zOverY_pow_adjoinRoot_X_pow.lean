@@ -1,16 +1,20 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_FormalGroup_NSeries
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_ringHom_originChartRing_powerSeries
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ringHom_originChartRing_ext
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_ringHom_originChartRing_eq
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originChart_rel
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_FormalGroup_NSeries
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_ringHom_originChartRing_powerSeries
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ringHom_originChartRing_ext
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_ringHom_originChartRing_eq
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originChart_rel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_exists_ringEquiv_originChartRing_quotient_span_xOverY_pow_zOverY_pow_adjoinRoot_X_pow
 
 set_option autoImplicit false
@@ -103,7 +107,7 @@ theorem adjoinRoot_rel {T : Type*} [CommRing T] (a₁ a₂ a₃ a₄ a₆ : T) (
   have h0 : AdjoinRoot.mk ((X : Polynomial T) ^ q)
       ((P + C a₁ * X * P + C a₃ * P ^ 2) - (X ^ 3 + C a₂ * X ^ 2 * P + C a₄ * X * P ^ 2 + C a₆ * P ^ 3)) = 0 := by
     rw [hg, map_mul, AdjoinRoot.mk_self, zero_mul]
-  simp only [map_sub, map_add, map_mul, map_pow, AdjoinRoot.mk_X, AdjoinRoot.mk_C] at h0
+  simp only [map_sub, map_mul, map_pow, AdjoinRoot.mk_X, AdjoinRoot.mk_C] at h0
   rw [AdjoinRoot.algebraMap_eq]
   exact sub_eq_zero.mp h0
 

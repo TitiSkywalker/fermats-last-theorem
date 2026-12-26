@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Ideal_eq_of_le_of_mem_of_mem_minimalPrimes_iff_notMem
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_eq_of_le_of_mem_of_mem_minimalPrimes_iff_notMem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_QuasiFinite_of_flat_of_quasiFinite_genericFiber
 
 set_option autoImplicit false

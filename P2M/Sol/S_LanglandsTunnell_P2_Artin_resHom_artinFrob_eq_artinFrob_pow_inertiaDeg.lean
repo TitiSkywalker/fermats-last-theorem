@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_P2_Artin_resHom_artinFrob_eq_artinFrob_pow_inertiaDeg
 
 set_option autoImplicit false
@@ -92,8 +98,7 @@ theorem solution
   obtain ⟨g, hg⟩ := (Ideal.isPretransitive_of_isGaloisGroup (B := 𝓞 M) v.asIdeal (M ≃ₐ[K] M)).exists_smul_eq
     (⟨primeAbove K M v, ⟨inferInstance, primeAbove_liesOver K M v⟩⟩ : v.asIdeal.primesOver (𝓞 M))
     (⟨P, ⟨hPprime, ⟨hPv.symm⟩⟩⟩ : v.asIdeal.primesOver (𝓞 M))
-  have hgP : g • primeAbove K M v = P := by
-    exact congrArg Subtype.val hg
+  have hgP : g • primeAbove K M v = P := congrArg Subtype.val hg
   have hτ : ∀ x : 𝓞 M,
       (artinFrob K M v ^ v.asIdeal.inertiaDeg' w.asIdeal) • x
         - x ^ (Nat.card (𝓞 K ⧸ v.asIdeal) ^ v.asIdeal.inertiaDeg' w.asIdeal) ∈ P := by

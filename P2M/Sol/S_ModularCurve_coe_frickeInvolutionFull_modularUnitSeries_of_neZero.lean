@@ -1,18 +1,16 @@
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_AtkinLehner
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
-import Theorems.Thm_ModularCurve_hasSum_modularUnitSeries_qParam
-import Theorems.Thm_ModularCurve_hasSum_smul_modularUnitSeries_inv_qParam
-import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
-import Theorems.Thm_ModularCurve_hasSum_jq_qParam
-import Theorems.Thm_ModularCurve_E4_cube_div_discriminant_smul
-import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
-import Theorems.Thm_ModularCurve_laurent_qParam_coeff_unique
-import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Theorems.Thm_ModularCurve_hasSum_modularUnitSeries_qParam
+public import Theorems.Thm_ModularCurve_hasSum_smul_modularUnitSeries_inv_qParam
+public import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coe_frickeInvolutionFull_modularUnitSeries_of_neZero
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ
@@ -125,7 +123,7 @@ private theorem heckeDiagMatrix_smul_frickePt (N a b : ℕ) [NeZero N] [NeZero a
     (hab : a * b = N) (τ : UpperHalfPlane) :
     ModularForm.heckeDiagMatrix a • frickePt N τ = ModularGroup.S • (ModularForm.heckeDiagMatrix b • τ) := by
   rw [← UpperHalfPlane.coe_inj, ModularForm.coe_heckeDiagMatrix_smul (NeZero.ne a)]
-  simp only [frickePt, UpperHalfPlane.modular_S_smul, UpperHalfPlane.coe_mk]
+  simp only [UpperHalfPlane.modular_S_smul, UpperHalfPlane.coe_mk]
   rw [ModularForm.coe_heckeDiagMatrix_smul (NeZero.ne N), ModularForm.coe_heckeDiagMatrix_smul (NeZero.ne b)]
   have hτ : (τ : ℂ) ≠ 0 := UpperHalfPlane.ne_zero τ
   have ha : (a : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne a

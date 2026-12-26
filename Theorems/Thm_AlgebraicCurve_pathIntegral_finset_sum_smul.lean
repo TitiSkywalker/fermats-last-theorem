@@ -1,7 +1,13 @@
-import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_pathIntegral_finset_sum_smul
+module
+public import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_pathIntegral_finset_sum_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicCurve.CellDissection.fintypeV AlgebraicCurve.CellDissection.fintypeC AlgebraicCurve.CellDissection.fintypeE AlgebraicCurve.CellDissection.decEqV AlgebraicCurve.CellDissection.decEqC AlgebraicCurve.CellDissection.decEqE
 attribute [-simp] AlgebraicCurve.AnalyticCoord.mk.injEq AlgebraicCurve.Cell.mk.sizeOf_spec AlgebraicCurve.RadialRegion.mk.sizeOf_spec AlgebraicCurve.RadialRegion.mk.injEq AlgebraicCurve.CellDissection.mk.sizeOf_spec AlgebraicCurve.Cell.mk.injEq AlgebraicCurve.CellDissection.mk.injEq AlgebraicCurve.AnalyticCoord.mk.sizeOf_spec
 

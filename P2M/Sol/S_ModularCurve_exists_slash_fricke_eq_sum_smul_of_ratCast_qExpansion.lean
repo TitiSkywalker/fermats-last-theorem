@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_CohCarrier_Fricke
-import Theorems.Thm_ModularCurve_exists_qExpansion_slash_fricke_eq_and_conj_eq_slash_gamma0
-import Theorems.Thm_PowerSeries_exists_map_eq_sum_smul_map_of_forall_map_algEquiv_mem
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_CohCarrier_Fricke
+public import Theorems.Thm_ModularCurve_exists_qExpansion_slash_fricke_eq_and_conj_eq_slash_gamma0
+public import Theorems.Thm_PowerSeries_exists_map_eq_sum_smul_map_of_forall_map_algEquiv_mem
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_slash_fricke_eq_sum_smul_of_ratCast_qExpansion
 
 set_option autoImplicit false
@@ -55,7 +60,7 @@ theorem frickeGL_mul_mul_inv [NeZero M] (γ : SL(2, ℤ)) (h : (M : ℤ) ∣ γ 
   obtain ⟨c, hc⟩ := h
   have hc' : (γ 1 0 / M : ℤ) = c := by rw [hc, Int.mul_ediv_cancel_left _ (by exact_mod_cast NeZero.ne M)]
   fin_cases i <;> fin_cases j <;>
-    (simp [Matrix.mul_apply, Fin.sum_univ_two, CohCarrier.frickeMat, hc]; try ring)
+    (simp [Matrix.mul_apply, Fin.sum_univ_two, hc]; try ring)
 
 theorem le_conj_frickeGL [NeZero M] :
     ΓGL (CohCarrier.GammaH M H) ≤ ConjAct.toConjAct (frickeGL M)⁻¹ • ΓGL (CohCarrier.GammaH M H) := by
@@ -173,7 +178,7 @@ theorem exists_gamma0_lowerRight (d : (ZMod M)ˣ) :
   obtain ⟨γd, hγd⟩ := CohCarrier.gamma0Units_surjective M d
   refine ⟨γd, γd.2, ?_⟩
   have := congrArg (fun u : (ZMod M)ˣ => (u : ZMod M)) hγd
-  simpa [CohCarrier.gamma0Units, Gamma0Map] using this
+  simpa [Gamma0Map] using this
 
 def qExpL (M : ℕ) (H : Subgroup (ZMod M)ˣ) (k : ℤ) :
     ModularForm (ΓGL (CohCarrier.GammaH M H)) k →ₗ[ℂ] PowerSeries ℂ where

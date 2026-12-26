@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_HenselianLocalRing_exists_isIdempotentElem_map_eq_of_module_finite
-import Theorems.Thm_AlgebraicGeometry_finite_appTop_of_isProper_of_isNoetherianRing
-import Theorems.Thm_AlgebraicGeometry_isPreconnected_preimage_closedPoint_of_isProper_of_bijective_appTop
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HenselianLocalRing_exists_isIdempotentElem_map_eq_of_module_finite
+public import Theorems.Thm_AlgebraicGeometry_finite_appTop_of_isProper_of_isNoetherianRing
+public import Theorems.Thm_AlgebraicGeometry_isPreconnected_preimage_closedPoint_of_isProper_of_bijective_appTop
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isClopen_preimage_eq_of_isProper_of_henselianLocalRing
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.acg ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq
@@ -149,7 +154,7 @@ theorem isIdempotentElem_eq_zero_or_one {Q : Scheme.{u}} [CompactSpace Q] [Preco
   ·
     left
     have hbot : Q.basicOpen e = ⊥ := by
-      apply TopologicalSpace.Opens.ext; simpa using h
+      apply TopologicalSpace.Opens.ext; exact h
     obtain ⟨n, hn⟩ := (Scheme.isNilpotent_iff_basicOpen_eq_bot e).mpr hbot
     calc e = e ^ (n + 1) := (he.pow_succ_eq n).symm
       _ = 0 := by rw [pow_succ, hn, zero_mul]
@@ -241,7 +246,7 @@ theorem isOpen_connectedComponent' {X : Type*} [TopologicalSpace X] [NoetherianS
   have hcompl : (connectedComponent x)ᶜ =
       ⋃ Z ∈ {Z ∈ irreducibleComponents X | Disjoint Z (connectedComponent x)}, Z := by
     ext y
-    simp only [Set.mem_compl_iff, Set.mem_setOf_eq, Set.mem_iUnion, exists_prop]
+    simp only [Set.mem_compl_iff, Set.mem_iUnion, exists_prop]
     constructor
     · intro hy
       refine ⟨irreducibleComponent y, ⟨irreducibleComponent_mem_irreducibleComponents y, ?_⟩,
@@ -276,7 +281,7 @@ lemma surjective_preimage : Function.Surjective (Spec.preimage ι).hom := by
   have hsurj : Function.Surjective
       ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ ι.appTop ≫
         (Scheme.ΓSpecIso (CommRingCat.of K)).hom).hom := by
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp]
+    simp only [RingHom.coe_comp]
     exact ((Scheme.ΓSpecIso (CommRingCat.of K)).commRingCatIsoToRingEquiv.surjective.comp h).comp
       (Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv.surjective
   intro y
@@ -295,7 +300,7 @@ lemma apply_eq_closedPoint (z : Spec (CommRingCat.of K)) : ι z = closedPoint R 
 
 lemma range_eq : Set.range ι = {closedPoint R} := by
   ext p
-  simp only [Set.mem_range]
+  simp only
   exact ⟨fun ⟨z, hz⟩ => hz ▸ apply_eq_closedPoint ι z, fun h => ⟨closedPoint K, h ▸ apply_eq_closedPoint ι _⟩⟩
 
 end ClosedPointOfField
@@ -328,9 +333,9 @@ lemma isPreconnected_preimage_connectedComponent (x : P) :
       TopCat.coe_comp, Function.comp_apply, Set.mem_inter_iff]
     constructor
     · rintro ⟨z, hz, rfl⟩
-      exact ⟨by simp [Scheme.Opens.ι_apply], hz⟩
+      exact ⟨by simp, hz⟩
     · rintro ⟨hy, hqy⟩
-      exact ⟨⟨y, hy⟩, by simpa [Scheme.Opens.ι_apply] using hqy, rfl⟩
+      exact ⟨⟨y, hy⟩, by simpa using hqy, rfl⟩
   rw [h3] at h2
 
   have hrange : Set.range (pullback.fst q ι) = q ⁻¹' {closedPoint A} := by
@@ -375,14 +380,14 @@ theorem main (V₀ : Set ↥(pullback q ι)) (hV₀ : IsClopen V₀) :
   · exact isOpen_biUnion fun z _ => isOpen_connectedComponent' (f z)
   · apply subset_antisymm
     · intro w hw
-      simp only [Set.mem_preimage, Set.mem_iUnion, exists_prop] at hw
+      simp only [Set.mem_preimage, Set.mem_iUnion] at hw
       obtain ⟨z, hz, hwz⟩ := hw
       have hpc := isPreconnected_preimage_connectedComponent q ι (f z)
       have hsub : f ⁻¹' connectedComponent (f z) ⊆ V₀ :=
         hpc.subset_isClopen hV₀ ⟨z, mem_connectedComponent, hz⟩
       exact hsub hwz
     · intro z hz
-      simp only [Set.mem_preimage, Set.mem_iUnion, exists_prop]
+      simp only [Set.mem_preimage, Set.mem_iUnion]
       exact ⟨z, hz, mem_connectedComponent⟩
 
 end Main

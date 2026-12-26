@@ -1,7 +1,13 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
-import P2M.Sol.S_CuspForm_exists_coe_eq_heckeU_pow_and_qCoeff_sub_pow_mem_span
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_exists_coe_eq_heckeU_pow_and_qCoeff_sub_pow_mem_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 set_option autoImplicit false
 open ModularFormClass

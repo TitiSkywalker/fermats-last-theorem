@@ -1,44 +1,34 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_NumberField_TateGlobal_zetaIntegral_mul_eulerFactors_eq
-import Theorems.Thm_NumberField_exists_meromorphicOn_mul_tprod_one_sub_absNorm_cpow_neg_eq_one_and_tendsto_sub_one_mul
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
-import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
-import Theorems.Thm_NumberField_TateGlobal_integrable_zetaIntegrand
-import Theorems.Thm_NumberField_AdelicFourier_comp_mul_mem_schwartzBruhat
-import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_comp_mul_left
-import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_mem_schwartzBruhat
-import Theorems.Thm_NumberField_AdelicFourier_tsum_sub_inv_measure_mul_integral_eq_inv_measure_mul_tsum_fourierIntegral_ne_zero
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_TateGlobal_exists_forall_zetaIntegral_mul_eulerFactors_eq_of_eq_indicator
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.Topology.Metrizable.Urysohn
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Topology.Algebra.Group.Basic
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Theorems.Thm_NumberField_TateGlobal_zetaIntegral_mul_eulerFactors_eq
+public import Theorems.Thm_NumberField_exists_meromorphicOn_mul_tprod_one_sub_absNorm_cpow_neg_eq_one_and_tendsto_sub_one_mul
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
+public import Theorems.Thm_NumberField_TateGlobal_integrable_zetaIntegrand
+public import Theorems.Thm_NumberField_AdelicFourier_comp_mul_mem_schwartzBruhat
+public import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_comp_mul_left
+public import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_mem_schwartzBruhat
+public import Theorems.Thm_NumberField_AdelicFourier_tsum_sub_inv_measure_mul_integral_eq_inv_measure_mul_tsum_fourierIntegral_ne_zero
+public import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_TateGlobal_exists_forall_zetaIntegral_mul_eulerFactors_eq_of_eq_indicator
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwistedUnipotentTerm_exists_forall_integrableOn_and_setIntegral_finsum_sub_indicator_eq_mul_log_add_of_eq_indicator
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -167,8 +157,7 @@ private theorem exists_forall_measure_inter_shell_eq (ν : Measure (AdeleRing (�
     rw [hμ', Measure.map_apply (measurable_logNorm L) measurableSet_closedBall]
     refine (measure_mono ?_).trans_lt (Integrable.measure_norm_ge_lt_top hk hε)
     intro z hz
-    simp only [Set.mem_preimage, Real.closedBall_eq_Icc, zero_sub, zero_add, Set.mem_Icc,
-      logNorm] at hz
+    simp only [Set.mem_preimage, Real.closedBall_eq_Icc, zero_sub, zero_add, logNorm] at hz
     have hpos := ideleNorm_pos z
     have h₁ : Real.exp (-R) ≤ ideleNorm L z := by
       rw [← Real.exp_log hpos]
@@ -260,11 +249,11 @@ private theorem ideleNorm_inv' (y : (AdeleRing (𝓞 F) F)ˣ) : ideleNorm F y⁻
 private theorem ideleNorm_unitsMap (η : Fˣ) :
     ideleNorm F (Units.map (algebraMap F (AdeleRing (𝓞 F) F) : F →* AdeleRing (𝓞 F) F) η) = 1 := by
   have hdet : Matrix.det (Matrix.diagonal ![(η : F), 1]) ≠ 0 := by
-    simp [Matrix.det_diagonal, Fin.prod_univ_two]
+    simp [Fin.prod_univ_two]
   have hγ : Matrix.GeneralLinearGroup.det (Matrix.GeneralLinearGroup.mkOfDetNeZero _ hdet) = η :=
     Units.ext (by
       show Matrix.det (Matrix.diagonal ![(η : F), 1]) = (η : F)
-      simp [Matrix.det_diagonal, Fin.prod_univ_two])
+      simp [Fin.prod_univ_two])
   have h := AutomorphicForm.ideleNorm_det_globalPoints (F := F) (Matrix.GeneralLinearGroup.mkOfDetNeZero _ hdet)
   rw [show AutomorphicForm.globalPoints (𝓞 F) F =
       Matrix.GeneralLinearGroup.map (algebraMap F (AdeleRing (𝓞 F) F)) from rfl,
@@ -603,8 +592,7 @@ private theorem integrableOn_inv_ideleNorm {Ω : Set (AdeleRing (𝓞 F) F)ˣ}
     · have h1 : (⌊Real.log (ideleNorm F y / c)⌋₊ : ℝ) - 1 < Real.log (ideleNorm F y / c) := by
         linarith [Nat.floor_le ht.le]
       calc c * Real.exp ((⌊Real.log (ideleNorm F y / c)⌋₊ : ℝ) - 1)
-          < c * Real.exp (Real.log (ideleNorm F y / c)) := by
-            exact mul_lt_mul_of_pos_left (Real.exp_lt_exp.mpr h1) hc
+          < c * Real.exp (Real.log (ideleNorm F y / c)) := mul_lt_mul_of_pos_left (Real.exp_lt_exp.mpr h1) hc
         _ = ideleNorm F y := by rw [Real.exp_log (div_pos hpos hc), mul_div_cancel₀ _ hc.ne']
     · have h2 : Real.log (ideleNorm F y / c) ≤ (⌊Real.log (ideleNorm F y / c)⌋₊ : ℝ) + 1 :=
         (Nat.lt_floor_add_one _).le

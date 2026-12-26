@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_LocalLFactor
-import Theorems.Thm_AutomorphicForm_isBaseChangeOf_formalBaseChange
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_AutomorphicForm_LocalLFactor
+public import Theorems.Thm_AutomorphicForm_isBaseChangeOf_formalBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,19 +27,19 @@ def gl3LFactorPoly (e1 e2 e3 : R) : Polynomial R :=
 
 @[simp] theorem coeff_zero_gl3LFactorPoly (e1 e2 e3 : R) :
     (gl3LFactorPoly e1 e2 e3).coeff 0 = 1 := by
-  simp [gl3LFactorPoly, coeff_one, coeff_X_pow]
+  simp [gl3LFactorPoly, coeff_X_pow]
 
 @[simp] theorem coeff_one_gl3LFactorPoly (e1 e2 e3 : R) :
     (gl3LFactorPoly e1 e2 e3).coeff 1 = -e1 := by
-  simp [gl3LFactorPoly, coeff_one, coeff_C_mul, coeff_X_pow]
+  simp [gl3LFactorPoly, coeff_one, coeff_X_pow]
 
 @[simp] theorem coeff_two_gl3LFactorPoly (e1 e2 e3 : R) :
     (gl3LFactorPoly e1 e2 e3).coeff 2 = e2 := by
-  simp [gl3LFactorPoly, coeff_one, coeff_C_mul, coeff_X_pow]
+  simp [coeff_one, coeff_C_mul, coeff_X_pow]
 
 @[simp] theorem coeff_three_gl3LFactorPoly (e1 e2 e3 : R) :
     (gl3LFactorPoly e1 e2 e3).coeff 3 = -e3 := by
-  simp [gl3LFactorPoly, coeff_one, coeff_C_mul, coeff_X_pow]
+  simp [gl3LFactorPoly, coeff_one, coeff_C_mul]
 
 theorem gl3LFactorPoly_inj {e1 e2 e3 e1' e2' e3' : R}
     (h : gl3LFactorPoly e1 e2 e3 = gl3LFactorPoly e1' e2' e3') :

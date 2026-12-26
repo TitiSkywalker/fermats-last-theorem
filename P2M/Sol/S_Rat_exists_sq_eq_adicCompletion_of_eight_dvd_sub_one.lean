@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rat_exists_sq_eq_adicCompletion_of_eight_dvd_sub_one
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem exists_sq_eq_padicInt (u : ℤ) (hu : (8 : ℤ) ∣ u - 1) : ∃ z : ℤ
   have hF' : ∀ a : ℤ_[2], F.derivative.aeval a = 2 * a := by
     intro a
     have hd : F.derivative = C (2 : ℤ) * X := by
-      simp only [F, derivative_sub, derivative_X_pow, derivative_C, sub_zero, Nat.cast_ofNat, pow_one]
+      simp only [F, derivative_sub, derivative_X_pow, derivative_C, Nat.cast_ofNat, pow_one]
       norm_num
     rw [hd, map_mul, aeval_C, aeval_X, eq_intCast]
     push_cast
@@ -29,8 +35,8 @@ theorem exists_sq_eq_padicInt (u : ℤ) (hu : (8 : ℤ) ∣ u - 1) : ∃ z : ℤ
       rw [this]
       have h8 : ((2 : ℕ) ^ 3 : ℤ) ∣ (1 - u) := by
         have : (8 : ℤ) ∣ (1 - u) := by
-          have := hu.neg_right; simpa [neg_sub] using this
-        simpa using this
+          have := hu.neg_right; simpa using this
+        exact this
       have := (PadicInt.norm_int_le_pow_iff_dvd (p := 2) (k := 1 - u) (n := 3)).mpr h8
       exact_mod_cast this
     have h2 : ‖(2 : ℤ_[2])‖ = (2 : ℝ)⁻¹ := by

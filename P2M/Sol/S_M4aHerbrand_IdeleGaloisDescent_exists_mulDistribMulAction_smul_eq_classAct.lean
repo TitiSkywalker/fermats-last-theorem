@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_IdeleGaloisDescent_exists_mulDistribMulAction_smul_eq_classAct
 
 set_option autoImplicit false

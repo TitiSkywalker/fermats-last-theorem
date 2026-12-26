@@ -1,9 +1,15 @@
-import Definitions.Def_CohCarrier_HeckeData
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.Noetherian.Defs
-import P2M.Util
-import P2M.Sol.S_CohCarrier_HeckeData_nonempty_idempotentSplitting_opSubalgebra
+module
+public import Definitions.Def_CohCarrier_HeckeData
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.Noetherian.Defs
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_HeckeData_nonempty_idempotentSplitting_opSubalgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped IsMulCommutative
 

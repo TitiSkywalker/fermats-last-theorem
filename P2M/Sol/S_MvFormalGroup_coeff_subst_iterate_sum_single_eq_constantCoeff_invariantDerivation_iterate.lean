@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_coeff_subst_iterate_sum_single_eq_constantCoeff_invariantDerivation_iterate
 
 set_option autoImplicit false
@@ -107,7 +113,7 @@ private theorem coeff_sumElim_prod_θfam (μ : α →₀ ℕ) (ν : Fin d →₀
       exact hbe (le_antisymm hb (tsub_eq_zero_iff_le.mp h))
   · rw [if_neg, if_neg]
     · intro h; exact hb (le_of_eq h)
-    · intro h; exact hb fun t => by simpa using h (Sum.inr t)
+    · intro h; exact hb fun t => h (Sum.inr t)
 
 private noncomputable def linB (i : Fin d) (K : MvPowerSeries (Fin d ⊕ Fin d) R) :
     MvPowerSeries (Fin d) R :=
@@ -277,7 +283,7 @@ theorem solution
       rw [Finsupp.embDomain_eq_mapDomain, Finsupp.sumElim_eq_add, Finsupp.mapDomain_add,
         ← Finsupp.mapDomain_comp, ← Finsupp.mapDomain_comp, Finsupp.mapDomain_finsetSum,
         Fin.sum_univ_castSucc, Finsupp.mapDomain_single]
-      simp only [Finsupp.mapDomain_single, Function.comp_apply, Equiv.coe_toEmbedding]
+      simp only [Finsupp.mapDomain_single, Equiv.coe_toEmbedding]
       rfl
     have key := coeff_embDomain_rename e.toEmbedding (subst θ (subst F.toPowerSeries H))
       ((∑ s : Fin n, Finsupp.single (s, i) 1 : Fin n × Fin d →₀ ℕ).sumElim (Finsupp.single i 1))

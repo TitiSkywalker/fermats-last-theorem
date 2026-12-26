@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_setIntegral_image_ellipticCoords_eq_integral_jacobian_smul
 
 set_option autoImplicit false
@@ -104,8 +110,7 @@ lemma matCLM_eq_conj (M : Matrix (Fin 4) (Fin 4) ℝ) :
       (e4.symm : (Fin 4 → ℝ) →ₗ[ℝ] E4) ∘ₗ Matrix.toLin' M ∘ₗ (e4 : E4 →ₗ[ℝ] (Fin 4 → ℝ)) := by
   apply LinearMap.ext
   intro u
-  simp only [ContinuousLinearMap.coe_coe, LinearMap.coe_comp, LinearEquiv.coe_coe,
-    Function.comp_apply, Matrix.toLin'_apply]
+  simp only [ContinuousLinearMap.coe_coe, LinearMap.coe_comp, Function.comp_apply, Matrix.toLin'_apply]
   refine Prod.ext (Prod.ext ?_ ?_) (Prod.ext ?_ ?_) <;>
     simp [matCLM, e4, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
 
@@ -178,7 +183,7 @@ lemma det_Jm (v : E4) (hy : v.2.2 ≠ 0) :
   have hcs := Real.cos_sq_add_sin_sq v.1.2
   rw [Matrix.det_succ_row_zero]
   simp only [Fin.sum_univ_four, Matrix.det_fin_three, Jm, Matrix.submatrix_apply,
-    Fin.succAbove, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    Fin.succAbove, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, Matrix.cons_val_two, Matrix.cons_val_succ]
   simp
   field_simp

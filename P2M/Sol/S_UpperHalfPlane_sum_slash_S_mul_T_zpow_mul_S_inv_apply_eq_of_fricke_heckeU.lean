@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_sum_slash_S_mul_T_zpow_mul_S_inv_apply_eq_of_fricke_heckeU
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem coe_frickeGL_smul (M : ℕ) (hM : M ≠ 0) (τ : ℍ) :
     (↑(frickeGL M hM • τ) : ℂ) = -1 / ((M : ℂ) * (τ : ℂ)) := by
   rw [UpperHalfPlane.coe_smul_of_det_pos (det_frickeGL_pos M hM)]
   simp only [UpperHalfPlane.num, UpperHalfPlane.denom, val_frickeGL, Matrix.of_apply,
-    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     Complex.ofReal_zero, zero_mul, zero_add, Complex.ofReal_neg, Complex.ofReal_one,
     Complex.ofReal_natCast, add_zero]
 
@@ -40,7 +46,7 @@ theorem coe_beta (m : ℤ) :
     ModularGroup.coe_S]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem beta_apply (m : ℤ) (i j : Fin 2) :
     (ModularGroup.S * ModularGroup.T ^ m * ModularGroup.S⁻¹ : SL(2, ℤ)) i j = !![1, 0; -m, 1] i j := by
@@ -50,9 +56,9 @@ theorem coe_beta_smul (m : ℤ) (τ : ℍ) :
     (((ModularGroup.S * ModularGroup.T ^ m * ModularGroup.S⁻¹ : SL(2, ℤ)) • τ : ℍ) : ℂ)
       = (τ : ℂ) / (1 - (m : ℂ) * (τ : ℂ)) := by
   rw [UpperHalfPlane.specialLinearGroup_apply]
-  simp only [beta_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  simp only [beta_apply, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_fin_one]
-  simp only [algebraMap_int_eq, eq_intCast, Int.cast_one, Complex.ofReal_one, one_mul,
+  simp only [eq_intCast, Int.cast_one, Complex.ofReal_one, one_mul,
     Int.cast_zero, Complex.ofReal_zero, add_zero, Int.cast_neg, Complex.ofReal_neg,
     Complex.ofReal_intCast]
   ring_nf
@@ -62,7 +68,7 @@ theorem slash_beta_apply (k : ℤ) (G : ℍ → ℂ) (m : ℤ) (τ : ℍ) :
       = G ((ModularGroup.S * ModularGroup.T ^ m * ModularGroup.S⁻¹ : SL(2, ℤ)) • τ)
           * (1 - (m : ℂ) * (τ : ℂ)) ^ (-k) := by
   rw [ModularForm.SL_slash_apply, ModularGroup.denom_apply, beta_apply, beta_apply]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, Int.cast_neg, Int.cast_one]
   ring_nf
 

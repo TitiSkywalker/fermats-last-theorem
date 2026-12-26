@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_eq_deuring_of_isUnit_three
 
 set_option autoImplicit false
@@ -53,7 +59,7 @@ lemma val_alpha {j α : M} (hj : A.valuation j ≤ 1) (h3 : A.valuation (3 : M) 
   have h27 : A.valuation (27 : M) = 1 := by
     rw [show (27 : M) = 3 ^ 3 by norm_num, Valuation.map_pow, h3, one_pow]
   have h24 : A.valuation (24 : M) ≤ 1 := by
-    have := val_natCast_le A 24; simpa using this
+    have := val_natCast_le A 24; exact this
 
   have hle : A.valuation α ≤ 1 := by
     by_contra h
@@ -165,15 +171,15 @@ theorem main [DecidableEq M] (A : ValuationSubring M) (h3 : IsUnit (3 : A))
     ext
     · simp only [variableChange_a₁, hκ, Units.val_inv_eq_inv_val, Units.val_mk0, hα₀]
       field_simp
-    · simp only [variableChange_a₂, hκ, Units.val_inv_eq_inv_val, Units.val_mk0]
+    · simp only [variableChange_a₂, Units.val_inv_eq_inv_val, Units.val_mk0]
       rw [show E.a₂ - m * E.a₁ + 3 * x₀ - m ^ 2 = 0 by linear_combination -hflex, mul_zero]
     · simp only [variableChange_a₃, hκ, Units.val_inv_eq_inv_val, Units.val_mk0]
       rw [show E.a₃ + x₀ * E.a₁ + 2 * y₀ = c ^ 3 by rw [hc]; ring, inv_pow,
         inv_mul_cancel₀ (pow_ne_zero 3 hc0)]
-    · simp only [variableChange_a₄, hκ, Units.val_inv_eq_inv_val, Units.val_mk0]
+    · simp only [variableChange_a₄, Units.val_inv_eq_inv_val, Units.val_mk0]
       rw [show E.a₄ - m * E.a₃ + 2 * x₀ * E.a₂ - (y₀ + x₀ * m) * E.a₁ + 3 * x₀ ^ 2 - 2 * m * y₀
         = n - m * d by rw [hn_def, hd_def]; ring, hmd, sub_self, mul_zero]
-    · simp only [variableChange_a₆, hκ, Units.val_inv_eq_inv_val, Units.val_mk0]
+    · simp only [variableChange_a₆, hκ, Units.val_mk0]
       rw [show E.a₆ + x₀ * E.a₄ + x₀ ^ 2 * E.a₂ + x₀ ^ 3 - y₀ * E.a₃ - y₀ ^ 2 - x₀ * y₀ * E.a₁ = 0 by
         linear_combination -heq, mul_zero]
 

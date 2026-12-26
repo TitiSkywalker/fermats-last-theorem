@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Theorems.Thm_AlgebraicCurve_Divisor_pushforward_pullback_of_finite
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Theorems.Thm_AlgebraicCurve_Divisor_pushforward_pullback_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Pic0_pushforwardHom_pullbackHom
 
 p2m_open "AlgebraicCurve P2MW.S_AlgebraicCurve_Pic0_pushforwardHom_pullbackHom.AlgebraicCurve"

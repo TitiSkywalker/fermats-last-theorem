@@ -1,19 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LambdaNodeLocalized
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_JWidth
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_adicCompletion_lambdaLocalizedAtPoint_uvCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_algHom_range_eq_fixedPoints_apply_U_apply_V_of_tangent
-import Theorems.Thm_ModularCurve_UVCrossingModel_isLocalRing_of_not_isUnit
-import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
-import Theorems.Thm_ModularCurve_UVCrossingModel_U_mul_V
-import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_isNoetherianRing_isLocalRing_lambdaLocalizedAtPoint_coeffSubring
-import Theorems.Thm_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LambdaNodeLocalized
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_JWidth
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_adicCompletion_lambdaLocalizedAtPoint_uvCrossingModel
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_algHom_range_eq_fixedPoints_apply_U_apply_V_of_tangent
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LambdaNodeLocalized_exists_ringHom_uvCrossingModel_pow_jWidth_range_eq_fixedPoints_adicCompletion
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt
 attribute [-instance] AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint instTopologicallyFGOfFiniteType
@@ -107,7 +106,7 @@ theorem isUnit_coeffSubring_iff (red : A →+* k) (K : IntermediateField ℚ Qb)
     have hmul : (((u⁻¹ : Aˣ) : A) : Qb) * (c : Qb) = 1 := by
       have h := congrArg (fun z : A => (z : Qb)) u.inv_mul
       rw [hu] at h
-      simpa using h
+      exact h
     have hinv : (c : Qb)⁻¹ = (((u⁻¹ : Aˣ) : A) : Qb) := inv_eq_of_mul_eq_one_left hmul
     have hinvmem : (c : Qb)⁻¹ ∈ coeffSubring A K :=
       (mem_coeffSubring_iff' (A := A) K).mpr ⟨hinv ▸ ((u⁻¹ : Aˣ) : A).2, K.inv_mem hcK⟩
@@ -158,10 +157,10 @@ theorem ringHom_ext_of_isHausdorff {T : Type*} [CommRing T] (J : Ideal T) [IsHau
     have key : (φ₁.comp (Ideal.Quotient.mk I)).comp Polynomial.coeToPowerSeries.ringHom =
         (φ₂.comp (Ideal.Quotient.mk I)).comp Polynomial.coeToPowerSeries.ringHom := by
       refine Polynomial.ringHom_ext (fun o => ?_) ?_
-      · simpa [Polynomial.coeToPowerSeries.ringHom_apply] using hC o
-      · simpa [Polynomial.coeToPowerSeries.ringHom_apply] using hX
+      · simpa using hC o
+      · simpa using hX
     have := congrArg (fun ψ => ψ p) key
-    simpa [Polynomial.coeToPowerSeries.ringHom_apply] using this
+    simpa using this
   refine RingHom.ext fun w => ?_
   obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective w
 
@@ -246,7 +245,7 @@ theorem map_sub_self_mem_maximalIdeal (hπu : ¬ IsUnit π) (τ : UVCrossingMode
   have h1 : τ (z - const π w) ∈ maximalIdeal (UVCrossingModel W π) := by
     rw [mem_maximalIdeal, mem_nonunits_iff] at hw ⊢
     exact fun h => hw ((isUnit_map_iff (τ : UVCrossingModel W π →+* UVCrossingModel W π) _).mp
-      (by exact h))
+      (h))
   have : τ z - z = τ (z - const π w) - (z - const π w) := by rw [map_sub, hτ]; ring
   rw [this]
   exact sub_mem h1 hw
@@ -269,7 +268,7 @@ theorem evalₐ_iterate_of_levelwise (g : R → R) (ĝ : AdicCompletion I R → 
     (m n : ℕ) (x : AdicCompletion I R) (z : R) (hz : Ideal.Quotient.mk (I ^ n) z = AdicCompletion.evalₐ I n x) :
     AdicCompletion.evalₐ I n (ĝ^[m] x) = Ideal.Quotient.mk (I ^ n) (g^[m] z) := by
   induction m with
-  | zero => simpa using hz.symm
+  | zero => exact hz.symm
   | succ m ih =>
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
     exact hĝ n _ _ ih.symm

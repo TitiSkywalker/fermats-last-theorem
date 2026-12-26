@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
-import Theorems.Thm_QuadraticForm_forall_quaternary_normForm_eq_zero_iff_forall_ternary_eq_zero
-import Theorems.Thm_Rat_forall_not_ternary_isotropic_iff_mem_of_forall_isotropic_of_neg
-import Theorems.Thm_Rat_exists_ternary_isotropic_adicCompletion_of_intCast_notMem
-import Theorems.Thm_Rat_exists_sq_eq_adicCompletion_of_eight_dvd_sub_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
+public import Theorems.Thm_QuadraticForm_forall_quaternary_normForm_eq_zero_iff_forall_ternary_eq_zero
+public import Theorems.Thm_Rat_forall_not_ternary_isotropic_iff_mem_of_forall_isotropic_of_neg
+public import Theorems.Thm_Rat_exists_ternary_isotropic_adicCompletion_of_intCast_notMem
+public import Theorems.Thm_Rat_exists_sq_eq_adicCompletion_of_eight_dvd_sub_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_isDefiniteRamifiedExactlyAt_neg_two_neg_of_mod_eight_eq_five
 
 set_option autoImplicit false
@@ -53,7 +58,7 @@ theorem main (q : ℕ) (hq : q.Prime) (h5 : q % 8 = 5) :
     apply h2
     have := w.asIdeal.neg_mem_iff.mpr h
     push_cast at this
-    simpa using this
+    exact this
   have hiso : ∀ w : HeightOneSpectrum (𝓞 ℚ), ((q : ℕ) : 𝓞 ℚ) ∉ w.asIdeal →
       ∃ z x y : w.adicCompletion ℚ, ¬ (z = 0 ∧ x = 0 ∧ y = 0) ∧
         z ^ 2 - (algebraMap ℚ (w.adicCompletion ℚ) (-2)) * x ^ 2 - (algebraMap ℚ (w.adicCompletion ℚ) (-(q : ℚ))) * y ^ 2 = 0 := by
@@ -66,7 +71,7 @@ theorem main (q : ℕ) (hq : q.Prime) (h5 : q % 8 = 5) :
         have := w.asIdeal.neg_mem_iff.mp (by push_cast at h ⊢; exact h)
         exact_mod_cast this
       have h := Rat.exists_ternary_isotropic_adicCompletion_of_intCast_notMem (-2) (-(q : ℤ)) w h2 (hunit w h2) hnq
-      simp only [Int.cast_neg, Int.cast_natCast, Int.cast_ofNat, map_neg, map_natCast, map_ofNat] at h ⊢
+      simp only [Int.cast_neg, Int.cast_natCast, Int.cast_ofNat, map_natCast, map_ofNat] at h ⊢
       exact h
   have hpar := Rat.forall_not_ternary_isotropic_iff_mem_of_forall_isotropic_of_neg (-2) (-(q : ℚ)) (by norm_num) (by linarith)
     q hq hiso v

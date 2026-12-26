@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
-import Definitions.Def_AlgebraicGeometry_SchemeFrobenius
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
+public import Definitions.Def_AlgebraicGeometry_SchemeFrobenius
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_relFrobenius_of_isPullback_frobenius
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem solution
   have hS : (ℓ : Γ(Spec (CommRingCat.of k), ⊤)) = 0 := Scheme.natCast_eq_zero_ΓSpec hk0
   have hpow : ∀ (B : Type u) [CommRing B] [CharP B ℓ],
       powCharRingHom B ℓ 1 hℓ.out (CharP.cast_eq_zero B ℓ) = frobenius B ℓ := by
-    intro B _ _; ext x; simp [frobenius, powCharRingHom_apply]
+    intro B _ _; ext x; simp [frobenius]
   have hSpecFrob : ∀ (B : Type u) [CommRing B] [CharP B ℓ] (hB : (ℓ : Γ(Spec (CommRingCat.of B), ⊤)) = 0),
       (Spec (CommRingCat.of B)).frobenius ℓ 1 hℓ.out hB = Spec.map (CommRingCat.ofHom (frobenius B ℓ)) := by
     intro B _ _ hB

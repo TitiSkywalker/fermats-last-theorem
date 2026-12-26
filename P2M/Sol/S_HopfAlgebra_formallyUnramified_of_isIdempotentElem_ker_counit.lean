@@ -1,11 +1,18 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_formallyUnramified_of_isIdempotentElem_ker_counit
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 universe u v
 
@@ -31,7 +38,7 @@ theorem lift_comp_antipodeAlgHom_apply {B : Type*} [CommRing B] [Algebra R B] (�
       φ (LinearMap.mul' R A ((antipode R).lTensor A z)) := by
   induction z with
   | zero => simp
-  | tmul x y => simp [LinearMap.lTensor_tmul, antipodeAlgHom]
+  | tmul x y => simp [antipodeAlgHom]
   | add x y hx hy => simp [map_add, hx, hy]
 
 theorem comp_antipode_convMul {B : Type*} [CommRing B] [Algebra R B] (φ : A →ₐ[R] B) :
@@ -72,7 +79,7 @@ theorem solution
   have hfg' : ∀ a, f a - g a ∈ N := by
     intro a
     have := AlgHom.congr_fun hfg a
-    simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk] at this
+    simp only [AlgHom.comp_apply] at this
     exact (Ideal.Quotient.mk_eq_mk_iff_sub_mem _ _).1 this
   have hN2 : ∀ x ∈ N, ∀ y ∈ N, x * y = 0 := by
     intro x hx y hy

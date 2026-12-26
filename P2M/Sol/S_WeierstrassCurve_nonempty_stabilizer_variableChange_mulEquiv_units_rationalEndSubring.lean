@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_smul_eq_and_apply_some_eq_of_comp_eq_id_of_mem_rationalHomSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_smul_eq_and_apply_some_eq_of_comp_eq_id_of_mem_rationalHomSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_nonempty_stabilizer_variableChange_mulEquiv_units_rationalEndSubring
 
 set_option autoImplicit false
@@ -237,7 +242,7 @@ theorem finite_setOf_equation (x : k) :
     (WeierstrassCurve.Affine.monic_polynomial.map _).ne_zero
   refine (Polynomial.finite_setOf_isRoot hne).subset ?_
   intro y hy
-  simp only [Set.mem_setOf_eq, IsRoot.def, map_evalRingHom_eval]
+  simp only [IsRoot.def, map_evalRingHom_eval]
   exact hy
 
 theorem finite_not_good {B : Set k} (hB : B.Finite) : {P : Pt k W | ¬ Good W B P}.Finite := by
@@ -250,11 +255,11 @@ theorem finite_not_good {B : Set k} (hB : B.Finite) : {P : Pt k W | ¬ Good W B 
     rfl
   refine hfin.subset ?_
   intro P hP
-  simp only [Set.mem_setOf_eq, Good, not_exists, not_and, not_not] at hP
+  simp only [Good, not_exists, not_and, not_not] at hP
   rcases P with _ | ⟨x, y, h⟩
   · exact Set.mem_insert _ _
   · refine Set.mem_insert_of_mem _ ?_
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion]
     exact ⟨x, hP x y h rfl, y, h.left, h, rfl⟩
 
 theorem exists_nonsingular [IsAlgClosed k] [W.IsElliptic] (x : k) :
@@ -349,7 +354,7 @@ theorem neg_mem_rationalHomSet {α : Pt k W₁ →+ Pt k W₂} (hα : α ∈ rat
         ((Affine.nonsingular_neg ..).mpr h') := by
     rw [AddMonoidHom.neg_apply, hP]; rfl
   refine exists_some_of_eq W₂ hneg rfl ?_
-  simp only [Affine.negY, map_sub, map_neg, map_mul, bc_CC]
+  simp only [map_sub, map_neg, map_mul, bc_CC]
   change -(bc x y nY / bc x y dY) - algebraMap F k W₂.a₁ * (bc x y nX / bc x y dX)
       - algebraMap F k W₂.a₃ = _
   field_simp
@@ -375,7 +380,7 @@ abbrev bcVC (γ : VariableChange F) : VariableChange k := γ.map (algebraMap F k
 
 omit [DecidableEq k] in
 theorem bcVC_u (γ : VariableChange F) : ((bcVC (k := k) γ).u : k) = ι (γ.u : F) := by
-  simp [VariableChange.map]
+  simp
 
 omit [DecidableEq k] in
 theorem bcVC_r (γ : VariableChange F) : (bcVC (k := k) γ).r = ι γ.r := rfl
@@ -565,7 +570,7 @@ theorem toUnitHom_injective : Function.Injective (toUnitHom k W) := by
   have h : ptMap k W γ = AddMonoidHom.id _ := by
     have h1 := congrArg (fun x : (rationalEndSubring k W)ˣ => ((x⁻¹ : (rationalEndSubring k W)ˣ) :
       rationalEndSubring k W)) hγ
-    simp only [toUnitHom_apply, coe_toUnit_inv, inv_one, Units.val_one] at h1
+    simp only [toUnitHom_apply, coe_toUnit_inv, Units.val_one] at h1
     exact congrArg Subtype.val h1
   exact eq_one_of_ptMap_eq γ fun P => by rw [h]; rfl
 

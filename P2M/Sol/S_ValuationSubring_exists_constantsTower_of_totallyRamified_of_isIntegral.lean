@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_constantsTower_of_totallyRamified_of_isIntegral
 
 set_option autoImplicit false
@@ -773,7 +779,7 @@ theorem ValuationSubring.exists_of_directed_layers
       obtain ⟨y, hy⟩ := hx.exists_right_inv
       have hF : (x : F) * (y : F) = 1 := by
         have := congrArg (fun z : ↥W => (z : F)) hy
-        simpa using this
+        exact this
       refine ⟨left_ne_zero_of_mul_eq_one hF, ?_⟩
       rw [inv_eq_of_mul_eq_one_right hF]
       exact y.2
@@ -854,7 +860,7 @@ theorem solution
     have hdeg : (minpoly k ((ϖ' : ↥L) : F)).natDegree = n := by
       rw [← IntermediateField.adjoin.finrank hϖint]; exact hfin
     have huvF : ((u : ↥L) : F) * ((v : ↥L) : F) = 1 := by
-      have := congrArg (fun z : ↥L => (z : F)) huv; simpa using this
+      have := congrArg (fun z : ↥L => (z : F)) huv; exact this
     have hϖF : ((ϖ' : ↥L) : F) ^ n = algebraMap k F π₀ * ((u : ↥L) : F) := by
       have := congrArg (fun z : ↥L => (z : F)) hϖn
       simp only [SubmonoidClass.coe_pow, MulMemClass.coe_mul] at this
@@ -1074,7 +1080,7 @@ theorem solution
     rcases hr with h | h
     · left
       have := congrArg (fun t : ↥(D s).E => (t : F)) h
-      simpa using this
+      exact this
     · right
       intro hinv
       apply h

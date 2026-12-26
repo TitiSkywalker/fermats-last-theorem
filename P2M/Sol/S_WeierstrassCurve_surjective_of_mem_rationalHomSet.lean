@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_surjective_of_mem_rationalHomSet
 
 open Polynomial
@@ -39,7 +45,7 @@ theorem finite_setOf_equation (x : k) :
     (WeierstrassCurve.Affine.monic_polynomial.map _).ne_zero
   refine (Polynomial.finite_setOf_isRoot hne).subset ?_
   intro y hy
-  simp only [Set.mem_setOf_eq, IsRoot.def, map_evalRingHom_eval]
+  simp only [IsRoot.def, map_evalRingHom_eval]
   exact hy
 
 omit [DecidableEq k] in
@@ -57,7 +63,7 @@ theorem finite_not_good {B : Set k} (hB : B.Finite) : {P : Pt k W | ¬ Good W B 
   rcases P with _ | ⟨x, y, h⟩
   · exact Set.mem_insert _ _
   · refine Set.mem_insert_of_mem _ ?_
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion]
     exact ⟨x, hP x y h rfl, y, h.left, h, rfl⟩
 
 omit [DecidableEq k] in
@@ -124,7 +130,7 @@ theorem finite_preimage {A B : Type*} [AddCommGroup A] [AddCommGroup B] (f : A �
     intro b hb
     refine ⟨b - a, ?_, by simp⟩
     simp only [Set.mem_preimage, Set.mem_singleton_iff] at hb
-    simp [map_sub, hb]
+    simp [hb]
   · refine Set.finite_empty.subset ?_
     intro b hb
     exact ht ⟨b, hb⟩
@@ -436,7 +442,7 @@ theorem exists_finite_forall_abscissa (hB : B.Finite) (hrep : Repr α nX dX nY d
   have hNm : (Nm (k := k) W₁ (n₀ - C u * d₀) (n₁ - C u * d₁)).eval x = 0 := by
     rw [Nm_pencil, ← hp₀, ← hp₁, ← hp₂, hQ₀, hQ₁, hQ₂]
     have : (Q₀ + C u * Q₁ + C (u ^ 2) * Q₂).eval x = 0 := hx
-    simp only [eval_add, eval_mul, eval_C] at this ⊢
+    simp only [eval_add, eval_mul] at this ⊢
     linear_combination G.eval x * this
   obtain ⟨y, hy, h0⟩ := exists_eq_zero_of_eval_Nm (k := k) W₁ hNm
   refine ⟨x, y, hy, hxB, ?_⟩

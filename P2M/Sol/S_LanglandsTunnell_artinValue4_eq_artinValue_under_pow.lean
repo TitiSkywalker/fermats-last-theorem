@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_C4Character
-import Definitions.Def_LanglandsTunnell_ArtinFrobenius
-import Definitions.Def_TaylorWiles_Primes
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_C4Character
+public import Definitions.Def_LanglandsTunnell_ArtinFrobenius
+public import Definitions.Def_TaylorWiles_Primes
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_artinValue4_eq_artinValue_under_pow
 
 set_option autoImplicit false
@@ -223,8 +229,7 @@ private theorem natCast_mem_ratPrime_asIdeal (ℓ : ℕ) (hℓ : ℓ.Prime) :
     ((ℓ : ℕ) : 𝓞 ℚ) ∈ (ratPrime ⟨ℓ, hℓ⟩).asIdeal := by
   have hid : (ratPrime ⟨ℓ, hℓ⟩).asIdeal
       = (Ideal.span {((ℓ : ℕ) : ℤ)}).comap (Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)) := by
-    simp [ratPrime, Rat.HeightOneSpectrum.primesEquiv,
-      IsDedekindDomain.HeightOneSpectrum.ofPrime_asIdeal]
+    simp [ratPrime, Rat.HeightOneSpectrum.primesEquiv]
   rw [hid, Ideal.mem_comap, map_natCast]
   exact Ideal.mem_span_singleton_self _
 

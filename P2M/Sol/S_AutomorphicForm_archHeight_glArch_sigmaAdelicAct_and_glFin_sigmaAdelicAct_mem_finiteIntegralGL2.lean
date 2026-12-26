@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_WindowedSiegelSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_AutomorphicForm_WindowedSiegelSet
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archHeight_glArch_sigmaAdelicAct_and_glFin_sigmaAdelicAct_mem_finiteIntegralGL2
 
 set_option autoImplicit false
@@ -63,7 +69,7 @@ theorem isReal_iff_forall_sq_ne_neg_one (u : InfinitePlace L) :
   · intro hu y hy
     have h := congrArg (Completion.ringEquivRealOfIsReal hu) hy
     rw [map_pow, map_neg, map_one] at h
-    nlinarith [sq_nonneg (Completion.ringEquivRealOfIsReal hu y)]
+    linarith [sq_nonneg (Completion.ringEquivRealOfIsReal hu y)]
   · intro h
     by_contra hu
     have hc : u.IsComplex := not_isReal_iff_isComplex.mp hu

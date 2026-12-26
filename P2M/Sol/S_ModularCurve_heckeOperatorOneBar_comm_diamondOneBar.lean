@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Theorems.Thm_ModularCurve_exists_algEquiv_intertwinesAlong_diamondAutBar
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_pic0_correspondence_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import Theorems.Thm_ModularCurve_exists_algEquiv_intertwinesAlong_diamondAutBar
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_pic0_correspondence_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_heckeOperatorOneBar_comm_diamondOneBar
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -16,7 +21,7 @@ theorem solution (M : ℕ) [NeZero M] (ℓ : Nat.Primes) (d : ℕ) :
   haveI hℓ : NeZero (ℓ : ℕ) := ⟨ℓ.2.ne_zero⟩
   apply LinearMap.ext
   intro x
-  simp only [Module.End.mul_apply, heckeOperatorOneBar_apply, diamondOneBar_apply]
+  simp only [Module.End.mul_apply, heckeOperatorOneBar_apply]
   by_cases h : HeckeInputsOneAlong (AlgebraicClosure ℚ) M ℓ
   · obtain ⟨h0, hα, hβ, hP, hfin, hFI, hN⟩ := h
     rw [heckeOperatorOneAlong_eq h0 hα hβ hFI hfin hN]

@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_IgusaScheme_exists_mul_mem_adjoin_jFull_jqN
-import Theorems.Thm_ModularCurve_IgusaScheme_isIntegrallyClosed_chartAlgInf
-import Theorems.Thm_ModularCurve_exists_eq_algebraMap_of_isAlgebraic_modularFunctionFieldFull
-import Theorems.Thm_Algebra_TensorProduct_isField_of_isSeparable_of_forall_isAlgebraic_mem_range
-import Theorems.Thm_Subalgebra_isDomain_and_isIntegrallyClosed_tensor_of_isField_of_isSeparable
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_IgusaScheme_exists_mul_mem_adjoin_jFull_jqN
+public import Theorems.Thm_ModularCurve_IgusaScheme_isIntegrallyClosed_chartAlgInf
+public import Theorems.Thm_ModularCurve_exists_eq_algebraMap_of_isAlgebraic_modularFunctionFieldFull
+public import Theorems.Thm_Algebra_TensorProduct_isField_of_isSeparable_of_forall_isAlgebraic_mem_range
+public import Theorems.Thm_Subalgebra_isDomain_and_isIntegrallyClosed_tensor_of_isField_of_isSeparable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_isIntegrallyClosed_tensor_chartAlgInf_of_charZero
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -129,7 +134,7 @@ theorem algebraMap_ratLocalizedAt_eq_comp (K : Type*) [Field K] [CharZero K] [Al
   have h1 : a * (((a : ℚ).den : ℕ) : ℤℓ) = (((a : ℚ).num : ℤ) : ℤℓ) := by
     apply Subtype.ext
     show (a : ℚ) * ((((a : ℚ).den : ℕ) : ℤℓ) : ℚ) = ((((a : ℚ).num : ℤ) : ℤℓ) : ℚ)
-    simp [Rat.mul_den_eq_num]
+    simp
   calc algebraMap ℤℓ K a * (((a : ℚ).den : ℕ) : K)
       = algebraMap ℤℓ K (a * (((a : ℚ).den : ℕ) : ℤℓ)) := by rw [map_mul, map_natCast]
     _ = (((a : ℚ).num : ℤ) : K) := by rw [h1, map_intCast]

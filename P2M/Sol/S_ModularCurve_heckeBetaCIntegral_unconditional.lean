@@ -1,9 +1,14 @@
-import Definitions.Def_ModularCurve_CharLDegeneracyHecke
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt
-import Theorems.Thm_ModularCurve_swapBivar_eq_of_evalSymm
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt
+public import Theorems.Thm_ModularCurve_swapBivar_eq_of_evalSymm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_heckeBetaCIntegral_unconditional
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -23,7 +28,7 @@ private theorem eval₂_swapBivar {S : Type*} [CommRing S] {algZ : Algebra ℤ S
 
   have hin : (eval₂RingHom (aeval (R := ℤ) x).toRingHom y).comp swapInner = (aeval (R := ℤ) y).toRingHom := by
     refine Polynomial.ringHom_ext (fun n => ?_) ?_
-    · rw [RingHom.comp_apply, coe_eval₂RingHom, show swapInner (C n) = C (C n) by simp [swapInner], eval₂_C]
+    · rw [RingHom.comp_apply, coe_eval₂RingHom, show swapInner (C n) = C (C n) by simp, eval₂_C]
       simp
     · rw [RingHom.comp_apply, coe_eval₂RingHom, show swapInner X = X by simp [swapInner], eval₂_X]
       simp

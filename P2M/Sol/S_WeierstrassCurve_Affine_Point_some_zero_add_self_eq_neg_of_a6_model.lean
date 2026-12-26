@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_Point_some_zero_add_self_eq_neg_of_a6_model
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
@@ -27,8 +33,8 @@ theorem solution
   rw [Point.add_of_Y_ne hyne, Point.neg_some]
   refine ws13_some_congr' ?_ ?_
   · rw [slope_of_Y_ne rfl hyne]
-    simp only [Affine.addX, Affine.negY]
+    simp only [Affine.addX]
     ring
   · rw [slope_of_Y_ne rfl hyne]
-    simp only [Affine.addY, Affine.negY, Affine.negAddY, Affine.addX]
+    simp only [Affine.addY, Affine.negY, Affine.negAddY]
     ring

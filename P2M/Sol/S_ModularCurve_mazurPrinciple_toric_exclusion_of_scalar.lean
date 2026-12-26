@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DeligneRapoport
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DeligneRapoport
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mazurPrinciple_toric_exclusion_of_scalar
 
 open ModularCurve
@@ -38,7 +44,7 @@ theorem solution
     have hcast : ((q : k) ^ 2) • v = ((q : ℤ) ^ 2) • v := by
       have : ((q : k)) ^ 2 = (((q : ℤ) ^ 2 : ℤ) : k) := by push_cast; ring
       rw [this, Int.cast_smul_eq_zsmul]
-    simp only [hAdef, DistribSMul.toLinearMap_apply]
+    simp only [hAdef]
     rw [hcast]; exact hφφ
 
   have hnt : Nontrivial V := Module.nontrivial_of_finrank_pos (R := k) (by omega)

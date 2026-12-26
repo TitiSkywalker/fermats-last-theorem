@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Theorems.Thm_CuspForm_atkinLehnerLin_atkinLehnerLin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Theorems.Thm_CuspForm_atkinLehnerLin_atkinLehnerLin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_sq_eq_one_of_atkinLehnerLin_eq_smul
 
 open ModularForm

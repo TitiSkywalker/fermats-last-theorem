@@ -1,5 +1,11 @@
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+module
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -59,7 +65,7 @@ lemma variableChange_veluT (x y : K) :
     (C • W).veluT (Affine.vcXInv C x) (Affine.vcYInv C x y)
       = ((C.u⁻¹ : Kˣ) : K) ^ 4 * W.veluT x y := by
   have hu : (C.u : K) ≠ 0 := C.u.ne_zero
-  simp only [veluT, veluGx, veluGy, Affine.vcXInv, Affine.vcYInv, variableChange_a₁,
+  simp only [veluT, veluGx, veluGy, Affine.vcXInv, variableChange_a₁,
     variableChange_a₂, variableChange_a₃, variableChange_a₄, Units.val_inv_eq_inv_val]
   field_simp
   ring

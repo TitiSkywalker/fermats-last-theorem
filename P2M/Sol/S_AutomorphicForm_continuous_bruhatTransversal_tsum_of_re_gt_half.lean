@@ -1,15 +1,20 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half
 
 set_option Elab.async false
+set_option Elab.async true
 
 section S4Base
 
@@ -106,7 +111,7 @@ theorem secondCountableTopology_restrictedProduct {ι : Type*} [Countable ι]
     rw [Filter.eventually_principal]
     intro i hi
     by_contra hmem
-    exact hi (by simpa using hfin.mem_toFinset.mpr hmem)
+    exact hi (hfin.mem_toFinset.mpr hmem)
   exact TopologicalSpace.secondCountableTopology_of_countable_cover hUopen hcover
 
 open IsDedekindDomain in
@@ -270,7 +275,7 @@ theorem placeMeasureReal_image_mul {w : InfinitePlace F} (hw : w.IsReal)
     · rintro ⟨s, hs, hsr⟩
       refine ⟨e s, by simpa using hs, ?_⟩
       have := congrArg e hsr
-      simpa [map_mul] using this
+      simpa using this
     · rintro ⟨t, ht, rfl⟩
       exact ⟨e.symm t, ht, by simp [map_mul]⟩
   have hnorm : ‖e a‖ = ‖a‖ := by
@@ -726,7 +731,7 @@ theorem measure_slab_eq_relIndex_mul (μ : Measure 𝔸) [μ.IsAddLeftInvariant]
 
   have hcover : (B : Set 𝔸f) = ⋃ c : s, ((c : B) : 𝔸f) +ᵥ (A : Set 𝔸f) := by
     ext b
-    simp only [Set.mem_iUnion, Set.mem_vadd_set, SetLike.mem_coe]
+    simp only [Set.mem_iUnion, SetLike.mem_coe]
     constructor
     · intro hb
       have hmem : (⟨b, hb⟩ : B) ∈ (Set.univ : Set B) := Set.mem_univ _
@@ -1005,7 +1010,7 @@ theorem borelDiagSnd_bFactor (h : SelRel ε y z x) : borelDiagSnd ⟨bFactor h, 
 theorem mMat_mul_mInvMat (h : SelRel ε y z x) : mMat ε z x * mInvMat ε z x = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [mMat, mInvMat, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [mMat, mInvMat, Matrix.mul_apply]
   · linear_combination (4 - (2 * ε - 1) * x + (2 * ε - 1) * z) * h.idem
   · ring
   · ring
@@ -1081,7 +1086,7 @@ theorem coe_adelicWeyl_mul_unipotent (u : 𝔸) :
   have hw : ((adelicWeyl (𝓞 F) F : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) 𝔸) = !![0, 1; 1, 0] := by
     ext i j
     rw [adelicWeyl, globalPoints_apply]
-    fin_cases i <;> fin_cases j <;> simp [gl2Weyl]
+    fin_cases i <;> fin_cases j <;> simp
   rw [hw]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
@@ -1142,7 +1147,7 @@ def unitBox (C : Set A) : Set (GL (Fin 2) A) := {k | (k : Matrix (Fin 2) (Fin 2)
 theorem unitBox_eq_preimage (C : Set A) :
     unitBox C = Units.embedProduct (Matrix (Fin 2) (Fin 2) A) ⁻¹' (matBox C ×ˢ (MulOpposite.op '' matBox C)) := by
   ext k
-  simp only [unitBox, Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image]
+  simp only [unitBox, Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod]
   constructor
   · rintro ⟨h1, h2⟩; exact ⟨h1, _, h2, rfl⟩
   · rintro ⟨h1, M, hM, hMk⟩
@@ -2098,7 +2103,7 @@ theorem setLIntegral_slab_eq_relIndex_mul (μ : Measure 𝔸) [μ.IsAddLeftInvar
   have hcard : Nat.card s = A.relIndex B := hs.card_left
   have hcover : (B : Set 𝔸f) = ⋃ c : s, ((c : B) : 𝔸f) +ᵥ (A : Set 𝔸f) := by
     ext b
-    simp only [Set.mem_iUnion, SetLike.mem_coe]
+    simp only [Set.mem_iUnion]
     constructor
     · intro hb
       have hmem : (⟨b, hb⟩ : B) ∈ (Set.univ : Set B) := Set.mem_univ _

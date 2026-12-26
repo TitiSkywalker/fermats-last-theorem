@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Function_orbitCensus_of_dihedralThree_relations
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Function_orbitCensus_of_dihedralThree_relations
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Function.orbitCensus_of_dihedralThree_relations
     {X : Type*} [Fintype X] [DecidableEq X] (a b : X → X)

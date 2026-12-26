@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_NumberField_SIdeleModule
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Theorems.Thm_groupCohomology_exists_corestriction_comp_res_eq_index_nsmul
-import Theorems.Thm_groupCohomology_inhomogeneousCochains_d_comp_apply
-import Theorems.Thm_groupCohomology_exists_eq_add_d_of_pi_cocyclesMk_eq
-import Theorems.Thm_groupCohomology_pi_cocyclesMk_zsmul
-import Theorems.Thm_groupCohomology_pi_cocyclesMk_eq_zero_of_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_SIdeleModule
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Theorems.Thm_groupCohomology_exists_corestriction_comp_res_eq_index_nsmul
+public import Theorems.Thm_groupCohomology_inhomogeneousCochains_d_comp_apply
+public import Theorems.Thm_groupCohomology_exists_eq_add_d_of_pi_cocyclesMk_eq
+public import Theorems.Thm_groupCohomology_pi_cocyclesMk_zsmul
+public import Theorems.Thm_groupCohomology_pi_cocyclesMk_eq_zero_of_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_SIdele_exists_smul_eq_d_add_diag_of_d_eq_diag
 
 set_option autoImplicit false
@@ -72,13 +77,13 @@ theorem solution
     have h1 : (n : ℤ) • (NumberField.SIdele.toClass E K S).hom (c g) =
         (inhomogeneousCochains.d (NumberField.SIdele.classObj E K S) 1).hom ωbar g := by
       have := congrFun hωbar g
-      simp only [Pi.smul_apply, Pi.add_apply, Pi.zero_apply, zero_add] at this
+      simp only [Pi.add_apply, Pi.zero_apply, zero_add] at this
       exact this
     rw [Pi.sub_apply, Pi.smul_apply, map_sub, map_zsmul, h1, h2, sub_self]
   choose e he using hdiff
   refine ⟨ω, e, ?_⟩
   funext g
   have := he g
-  simp only [Pi.sub_apply, Pi.smul_apply, Pi.add_apply] at this ⊢
+  simp only [Pi.sub_apply, Pi.add_apply] at this ⊢
   rw [this]
   abel

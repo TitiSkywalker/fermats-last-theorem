@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_Etale_exists_free_nonempty_algEquiv_baseChange_residueField_of_isLocalRing
 
 set_option autoImplicit false
@@ -112,7 +118,7 @@ noncomputable def bcInv : AdjoinRoot (p.map (algebraMap R S)) →ₐ[S] S ⊗[R]
 
 theorem bcHom_tmul_one_root :
     bcHom S p ((1 : S) ⊗ₜ[R] AdjoinRoot.root p) = AdjoinRoot.root (p.map (algebraMap R S)) := by
-  simp [bcHom, Algebra.TensorProduct.lift_tmul]
+  simp [bcHom]
 
 theorem bcInv_root :
     bcInv S p (AdjoinRoot.root (p.map (algebraMap R S))) = (1 : S) ⊗ₜ[R] AdjoinRoot.root p := by

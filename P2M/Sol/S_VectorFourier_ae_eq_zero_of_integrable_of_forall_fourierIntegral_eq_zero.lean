@@ -1,12 +1,15 @@
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Theorems.Thm_SchwartzMap_exists_coe_eq_vectorFourierIntegral
-import Theorems.Thm_VectorFourier_fourierIntegral_flip_fourierIntegral_eq
-import P2M.Util
+module
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Theorems.Thm_SchwartzMap_exists_coe_eq_vectorFourierIntegral
+public import Theorems.Thm_VectorFourier_fourierIntegral_flip_fourierIntegral_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_VectorFourier_ae_eq_zero_of_integrable_of_forall_fourierIntegral_eq_zero
 
 set_option autoImplicit false

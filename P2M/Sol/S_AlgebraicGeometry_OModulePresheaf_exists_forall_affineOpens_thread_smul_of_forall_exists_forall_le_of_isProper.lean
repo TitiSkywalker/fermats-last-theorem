@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafIdealFiltration
-import Definitions.Def_AlgebraicGeometry_OModulePresheafCechPushforward
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_forall_basicOpen_quasicoherent_of_forall_exists_linearEquiv_tensorProduct
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafIdealFiltration
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafCechPushforward
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_forall_basicOpen_quasicoherent_of_forall_exists_linearEquiv_tensorProduct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_forall_affineOpens_thread_smul_of_forall_exists_forall_le_of_isProper
 
 set_option autoImplicit false
@@ -166,7 +171,7 @@ theorem mem_pow_ideal_of_le (J : P.IdealSheafData) {W W' : P.affineOpens} (h : W
 theorem span_range_comp_eq_top {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S) {ι : Type u}
     (f : ι → R) (hf : Ideal.span (Set.range f) = ⊤) : Ideal.span (Set.range (fun l => φ (f l))) = ⊤ := by
   have : Set.range (fun l => φ (f l)) = φ '' Set.range f := by
-    ext x; simp [Set.mem_range, Set.mem_image]
+    ext x; simp [Set.mem_range]
   rw [this, ← Ideal.map_span, hf, Ideal.map_top]
 
 end AlgebraicGeometry.OModulePresheaf.C3Glue

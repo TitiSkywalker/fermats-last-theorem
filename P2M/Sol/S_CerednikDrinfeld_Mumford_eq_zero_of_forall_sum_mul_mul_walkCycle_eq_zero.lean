@@ -1,8 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_eq_zero_of_forall_sum_mul_mul_walkCycle_eq_zero
 
 set_option autoImplicit false

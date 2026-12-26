@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_glued_hom_pullback_of_compatible
 
 set_option autoImplicit false
@@ -130,11 +136,11 @@ abbrev uInf : CurveModel.XInf κ t ⟶ TwoChartIntegralModel.XInf R F j := Spec.
 abbrev uMid : XOverlap κ t ⟶ XMid R F j := Spec.map (CommRingCat.ofHom D.ρMid)
 
 theorem f₀_uFin : f₀ κ t ≫ uFin D = uMid D ≫ fFin R F j := by
-  simp only [f₀, uFin, uMid, fFin, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [f₀, uFin, uMid, fFin, ← Spec.map_comp]
   exact congrArg (fun h => Spec.map (CommRingCat.ofHom h)) D.sq_fin
 
 theorem fInf_uInf : CurveModel.fInf κ t ≫ uInf D = uMid D ≫ TwoChartIntegralModel.fInf R F j := by
-  simp only [CurveModel.fInf, uInf, uMid, TwoChartIntegralModel.fInf, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [CurveModel.fInf, uInf, uMid, TwoChartIntegralModel.fInf, ← Spec.map_comp]
   exact congrArg (fun h => Spec.map (CommRingCat.ofHom h)) D.sq_inf
 
 theorem glue_compat :
@@ -154,13 +160,13 @@ theorem ιInf_u : CurveModel.ιInf κ t ≫ u D = uInf D ≫ TwoChartIntegralMod
 theorem uFin_base :
     uFin D ≫ Spec.map (CommRingCat.ofHom (algebraMap R ↥(chartAlgFin R F j))) =
       Spec.map (CommRingCat.ofHom (algebraMap κ ↥(chartRing κ ({t} : Set L)))) ≫ baseMap R κ := by
-  simp only [uFin, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [uFin, ← Spec.map_comp]
   exact congrArg (fun h => Spec.map (CommRingCat.ofHom h)) (ρFin_comp_algebraMap D)
 
 theorem uInf_base :
     uInf D ≫ Spec.map (CommRingCat.ofHom (algebraMap R ↥(chartAlgInf R F j))) =
       Spec.map (CommRingCat.ofHom (algebraMap κ ↥(chartRing κ ({t⁻¹} : Set L)))) ≫ baseMap R κ := by
-  simp only [uInf, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [uInf, ← Spec.map_comp]
   exact congrArg (fun h => Spec.map (CommRingCat.ofHom h)) (ρInf_comp_algebraMap D)
 
 theorem u_toBase : u D ≫ toBase R F j = gluedToBase κ t ≫ baseMap R κ := by
@@ -312,7 +318,7 @@ private theorem _root_.GLUEMOR.sq_inf [Fact (t ≠ 0)] (hj : ((eFin ((1 : κ) �
     IsLocalization.surj (Submonoid.powers (jChartFin R F j)) (TwoChartIntegralModel.inclInf R F j b')
   have h' : (TwoChartIntegralModel.inclInf R F j b') * (TwoChartIntegralModel.inclFin R F j (jChartFin R F j)) ^ n =
       TwoChartIntegralModel.inclFin R F j b := by
-    simp only [RingHom.algebraMap_toAlgebra, map_pow] at h
+    simp only [RingHom.algebraMap_toAlgebra] at h
     exact h
   have hF : (b : F) = (b' : F) * j ^ n := by
     have := congrArg (fun z : ↥(chartAlgMid R F j) => (z : F)) h'

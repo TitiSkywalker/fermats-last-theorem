@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_WeakNeronModel
-import Definitions.Def_NeronModelInfra_SmoothnessDefect
-import P2M.Util
-import P2M.Sol.S_NeronModelInfra_mem_vanishingIdeal_closure_of_forall_indexOne_algHom
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_WeakNeronModel
+public import Definitions.Def_NeronModelInfra_SmoothnessDefect
+public import P2M.Util
+public import P2M.Sol.S_NeronModelInfra_mem_vanishingIdeal_closure_of_forall_indexOne_algHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

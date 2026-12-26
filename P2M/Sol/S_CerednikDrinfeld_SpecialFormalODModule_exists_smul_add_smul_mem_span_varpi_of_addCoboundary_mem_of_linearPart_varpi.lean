@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_span_range_varpi_eq_span_X_pow_of_linearPart_varpi
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_span_range_varpi_eq_span_X_pow_of_linearPart_varpi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_smul_add_smul_mem_span_varpi_of_addCoboundary_mem_of_linearPart_varpi
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] MvPowerSeries.kw_coeff_pderiv FormalGroup.nthSeries_zero FormalGroup.evalNSMul_zero
@@ -199,7 +203,7 @@ abbrev bx (p : ℕ × ℕ) : Fin 2 →₀ ℕ := Finsupp.single 0 p.1 + Finsupp.
 @[scoped simp] theorem bx_one (p : ℕ × ℕ) : bx p 1 = p.2 := by simp [bx, Finsupp.single_apply]
 
 theorem eq_bx (d : Fin 2 →₀ ℕ) : d = bx (d 0, d 1) := by
-  ext i; fin_cases i <;> simp [bx, Finsupp.single_apply]
+  ext i; fin_cases i <;> simp [Finsupp.single_apply]
 
 theorem eq_bx_iff (d : Fin 2 →₀ ℕ) (p : ℕ × ℕ) : d = bx p ↔ (d 0, d 1) = p := by
   constructor
@@ -768,7 +772,7 @@ theorem solution
       have hv' : ∀ s : Fin 2, MvFormalGroup.linearPart (X₀.act a₀) s 0 * v 0 + MvFormalGroup.linearPart (X₀.act a₀) s 1 * v 1 = μ * v s := by
         intro s
         have := congrFun hv s
-        simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using this
+        simpa [Matrix.mulVec, Fin.sum_univ_two] using this
       have hv0 := hv' 0
       have hv1 := hv' 1
       simp only [Fin.sum_univ_two]
@@ -796,7 +800,7 @@ theorem solution
       coeff_zero_eq_constantCoeff_apply, hg0, hg0', smul_zero, smul_zero, add_zero]
   · intro i
     have := congrFun hdep i
-    simpa [hℓ, hℓ'] using this
+    simpa [hℓ'] using this
   · rw [addCoboundary_smul_add_smul X₀.F c c' g g' hg0 hg0']
     exact Ideal.add_mem _ (Submodule.smul_of_tower_mem _ c hgP2) (Submodule.smul_of_tower_mem _ c' hgP2')
 

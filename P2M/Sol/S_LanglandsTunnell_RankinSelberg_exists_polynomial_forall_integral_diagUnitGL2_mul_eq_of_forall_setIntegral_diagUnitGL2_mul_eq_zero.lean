@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_polynomial_forall_integral_diagUnitGL2_mul_eq_of_forall_setIntegral_diagUnitGL2_mul_eq_zero
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -66,7 +71,7 @@ theorem val_eq_one_iff_norm_eq_one (x : F) : Valued.v x = 1 ↔ ‖x‖ = 1 := b
 
 theorem sph_eq_preimage : sph K v = Units.val ⁻¹' Metric.sphere (0 : F) 1 := by
   ext u
-  simp only [sph, Set.mem_setOf_eq, Set.mem_preimage, mem_sphere_zero_iff_norm]
+  simp only [Set.mem_setOf_eq, Set.mem_preimage, mem_sphere_zero_iff_norm]
   exact val_eq_one_iff_norm_eq_one K v _
 
 theorem isOpen_sph : IsOpen (sph K v) := by
@@ -94,7 +99,7 @@ include hϖ in
 
 theorem mem_shell_iff (n : ℤ) (a : (HeightOneSpectrum.adicCompletion K v)ˣ) :
     a ∈ shell K v n ↔ (piU hπ ^ n)⁻¹ * a ∈ sph K v := by
-  simp only [shell, sph, Set.mem_setOf_eq, Units.val_mul, map_mul, Units.val_inv_eq_inv_val, map_inv₀,
+  simp only [sph, Set.mem_setOf_eq, Units.val_mul, map_mul, Units.val_inv_eq_inv_val, map_inv₀,
     v_piU_zpow hπ hϖ]
   rw [inv_mul_eq_one₀ WithZero.exp_ne_zero]
   exact eq_comm
@@ -236,7 +241,7 @@ theorem main (B : GL (Fin 2) (HeightOneSpectrum.adicCompletion K v) → ℂ)
         qC_cpow_cpow _ _ (by simp)]
       ring
     rw [setIntegral_congr_fun (measurableSet_sph K v) hpt, integral_const_mul]
-    simp only [hd, hI]
+    simp only [hd]
     have hsplit : qC v ^ (-(n : ℂ) * (s - 1)) = qC v ^ ((n : ℂ)) * qC v ^ (-(n : ℂ) * s) := by
       rw [← Complex.cpow_add _ _ hq]; congr 1; ring
     rw [hsplit]

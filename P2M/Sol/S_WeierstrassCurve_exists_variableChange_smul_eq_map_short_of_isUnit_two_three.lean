@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_smul_eq_map_short_of_isUnit_two_three
 
 set_option autoImplicit false
@@ -45,12 +51,12 @@ theorem solution
   rw [mul_smul, ← hW']
   have hu : ((u⁻¹ : Kˣ) : K) = algebraMap R₀ K d := by simp [u]
   ext
-  · simp [WeierstrassCurve.variableChange_a₁, ha₁]
-  · simp [WeierstrassCurve.variableChange_a₂, ha₁, ha₂]
-  · simp [WeierstrassCurve.variableChange_a₃, ha₁, ha₃]
+  · simp [WeierstrassCurve.variableChange_a₁]
+  · simp [WeierstrassCurve.variableChange_a₂, ha₂]
+  · simp [WeierstrassCurve.variableChange_a₃, ha₃]
   · rw [WeierstrassCurve.variableChange_a₄, WeierstrassCurve.map_a₄]
-    simp only [ha₁, ha₂, ha₃, mul_zero, zero_mul, sub_zero, add_zero, hu, hd, map_mul, map_pow, hp₁]
+    simp only [ha₁, ha₂, ha₃, mul_zero, zero_mul, sub_zero, hu, hd, map_mul, map_pow, hp₁]
     ring
   · rw [WeierstrassCurve.variableChange_a₆, WeierstrassCurve.map_a₆]
-    simp only [ha₁, ha₂, ha₃, mul_zero, zero_mul, sub_zero, add_zero, hu, hd, map_mul, map_pow, hp₂]
+    simp only [ha₁, ha₂, ha₃, mul_zero, zero_mul, sub_zero, hu, hd, map_mul, map_pow, hp₂]
     ring

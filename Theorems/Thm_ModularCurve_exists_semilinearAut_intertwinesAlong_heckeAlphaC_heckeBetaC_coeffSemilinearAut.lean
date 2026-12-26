@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CharLDegeneracyHecke
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_semilinearAut_intertwinesAlong_heckeAlphaC_heckeBetaC_coeffSemilinearAut
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import P2M.Sol.S_ModularCurve_exists_semilinearAut_intertwinesAlong_heckeAlphaC_heckeBetaC_coeffSemilinearAut
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open AlgebraicCurve ModularCurve
 

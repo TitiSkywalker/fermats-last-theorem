@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
 
-import Theorems.Thm_ModularCurve_isIntegral_pullback_toBase_twoChartIntegralModel_qExpFunctionFieldC_of_charZero
-import Theorems.Thm_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_finrank_morphismRestrict_eq_finrank
-import P2M.Util
+public import Theorems.Thm_ModularCurve_isIntegral_pullback_toBase_twoChartIntegralModel_qExpFunctionFieldC_of_charZero
+public import Theorems.Thm_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_finrank_morphismRestrict_eq_finrank
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_isFinite_flat_finrank_curveChange_heckeDegeneracy_rat
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul
@@ -105,7 +110,7 @@ theorem solution
     refine IsPullback.of_bot ?_ ?_ (IsPullback.of_hasPullback (toBase p (ΓM M H) hj) t)
     · have h1 : RelPicard.curveChange π.1 π.2 t ≫ pullback.snd (toBase p (ΓM M H) hj) t =
           pullback.snd (toBase p (CohCarrier.GammaH M H ⊓ Gamma0 (M * ℓ)) hj) t := by
-        simp only [RelPicard.curveChange, pullback.map, pullback.lift_snd, Category.comp_id]
+        simp only [RelPicard.curveChange, pullback.lift_snd, Category.comp_id]
       rw [h1, π.2]
       exact IsPullback.of_hasPullback _ _
     · simp only [RelPicard.curveChange, pullback.map, pullback.lift_fst]

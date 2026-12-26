@@ -1,4 +1,10 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -433,13 +439,13 @@ private theorem map_longWeyl3 :
     Matrix.GeneralLinearGroup.map (algebraMap R K) (longWeyl3 : GL (Fin 3) R) = longWeyl3 := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.map_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem map_swap01 :
     Matrix.GeneralLinearGroup.map (algebraMap R K) (swap01 : GL (Fin 3) R) = swap01 := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.map_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem map_upperUnipotent3 (x y z : R) :
     Matrix.GeneralLinearGroup.map (algebraMap R K) (LanglandsTunnell.CubicInduction.upperUnipotent3 x y z)
@@ -448,14 +454,14 @@ private theorem map_upperUnipotent3 (x y z : R) :
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.map_apply, LanglandsTunnell.CubicInduction.upperUnipotent3]
+    simp [Matrix.GeneralLinearGroup.map_apply]
 
 private theorem map_invTranspose3 (y : GL (Fin 3) R) :
     Matrix.GeneralLinearGroup.map (algebraMap R K) (invTranspose3 y)
       = invTranspose3 (Matrix.GeneralLinearGroup.map (algebraMap R K) y) := by
   apply Units.ext
   ext i j
-  simp only [Matrix.GeneralLinearGroup.map_apply, invTranspose3_coe, Matrix.transpose_apply]
+  simp only [invTranspose3_coe, Matrix.transpose_apply]
   rw [← Matrix.GeneralLinearGroup.map_inv]
   exact (Matrix.GeneralLinearGroup.map_apply _ j i y⁻¹).symm
 
@@ -550,7 +556,7 @@ private theorem gen1Reps_inl_coe (a b : κ) :
   show (upperUnipotent3 (algebraMap R K (ℓ a)) 0 (algebraMap R K (ℓ b)) * diagUnits3 π 1 1 : GL (Fin 3) K).val = _
   rw [Units.val_mul, upperUnipotent3_coe, diagUnits3_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_diagonal]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem gen1Reps_inr_inl_coe (c : κ) :
     (gen1Reps π ℓ (Sum.inr (Sum.inl c)) : Matrix (Fin 3) (Fin 3) K)
@@ -558,7 +564,7 @@ private theorem gen1Reps_inr_inl_coe (c : κ) :
   show (upperUnipotent3 0 (algebraMap R K (ℓ c)) 0 * diagUnits3 1 π 1 : GL (Fin 3) K).val = _
   rw [Units.val_mul, upperUnipotent3_coe, diagUnits3_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_diagonal]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem gen1Reps_inr_inr_coe (u : Unit) :
     (gen1Reps π ℓ (Sum.inr (Sum.inr u)) : Matrix (Fin 3) (Fin 3) K) = !![1, 0, 0; 0, 1, 0; 0, 0, (π : K)] := by
@@ -575,7 +581,7 @@ private theorem gen1Reps_inl_inv_coe (a b : κ) :
     = _
   rw [_root_.mul_inv_rev, Units.val_mul, upperUnipotent3_inv_coe, diagUnits3_inv_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal_mul]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem gen1Reps_inr_inl_inv_coe (c : κ) :
     ((gen1Reps π ℓ (Sum.inr (Sum.inl c)))⁻¹ : GL (Fin 3) K).val
@@ -590,7 +596,7 @@ private theorem gen1Reps_inr_inr_inv_coe (u : Unit) :
   show ((upperUnipotent3 0 0 0 * diagUnits3 1 1 π : GL (Fin 3) K)⁻¹).val = _
   rw [_root_.mul_inv_rev, Units.val_mul, upperUnipotent3_inv_coe, diagUnits3_inv_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal_mul]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem det_slotDiag_zero : ((slotDiag π 0 : GL (Fin 3) K) : Matrix (Fin 3) (Fin 3) K).det = (π : K) := by
   simp [slotDiag, Matrix.det_diagonal, Fin.prod_univ_three]
@@ -959,7 +965,7 @@ variable (v : HeightOneSpectrum (𝓞 ℚ))
 private theorem lt_one_le_exp_neg_one {a : WithZero (Multiplicative ℤ)} (h : a < 1) : a ≤ WithZero.exp (-1 : ℤ) := by
   rcases eq_or_ne a 0 with rfl | ha
   · exact zero_le
-  · have hlog : WithZero.log a < 0 := (WithZero.log_lt_iff_lt_exp ha).mpr (by simpa using h)
+  · have hlog : WithZero.log a < 0 := (WithZero.log_lt_iff_lt_exp ha).mpr (h)
     exact WithZero.le_exp_log.trans (WithZero.exp_le_exp.mpr (by omega))
 
 private noncomputable def uniformizerInt : v.adicCompletionIntegers ℚ :=
@@ -1060,10 +1066,10 @@ variable (v : HeightOneSpectrum (𝓞 ℚ))
 
 private noncomputable def ResidueIndex : Type := 𝓞 ℚ ⧸ v.asIdeal
 
-private noncomputable instance finite_residueIndex : Finite (ResidueIndex v) :=
+noncomputable instance finite_residueIndex : Finite (ResidueIndex v) :=
   Ideal.finiteQuotientOfFreeOfNeBot v.asIdeal v.ne_bot
 
-private noncomputable instance fintype_residueIndex : Fintype (ResidueIndex v) := Fintype.ofFinite _
+noncomputable instance fintype_residueIndex : Fintype (ResidueIndex v) := Fintype.ofFinite _
 
 private noncomputable def residueRep (c : ResidueIndex v) : v.adicCompletionIntegers ℚ :=
   algebraMap (𝓞 ℚ) (v.adicCompletionIntegers ℚ) (Quotient.out c)
@@ -1199,8 +1205,7 @@ private theorem absNorm_span_intCast (z : ℤ) : Ideal.absNorm (Ideal.span {(z :
   rw [Ideal.absNorm_span_singleton, ← eq_intCast (algebraMap ℤ (𝓞 ℚ)) z, Algebra.norm_algebraMap,
     RingOfIntegers.rank, Module.finrank_self, pow_one]
 
-private theorem absNorm_span_natCast (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := by
-  simpa using absNorm_span_intCast (n : ℤ)
+private theorem absNorm_span_natCast (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := absNorm_span_intCast (n : ℤ)
 
 private theorem intValuation_intCast_eq_one {z : ℤ} (hz : z ≠ 0) (hlt : z.natAbs < Ideal.absNorm v.asIdeal) :
     v.intValuation (z : 𝓞 ℚ) = 1 := by
@@ -1380,9 +1385,9 @@ private theorem diagGL3_mem (a b c : (v.adicCompletion ℚ)ˣ) (ha : Valued.v (a
     diagGL3 v a b c ∈ localMaximalCompact3 (𝓞 ℚ) ℚ v := by
   refine mem_localMaximalCompact3_of_forall _ ?_ ?_
   · intro i j
-    fin_cases i <;> fin_cases j <;> simp [diagGL3, Matrix.diagonal, ha, hb, hc]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, ha, hb, hc]
   · intro i j
-    fin_cases i <;> fin_cases j <;> simp [diagGL3, Matrix.diagonal, ha, hb, hc]
+    fin_cases i <;> fin_cases j <;> simp [diagGL3, ha, hb, hc]
 
 private noncomputable def deltaUnit : (v.adicCompletion ℚ)ˣ := ratPrimeUnit v * (AdelicLevel.uniformizerUnit ℚ v)⁻¹
 
@@ -1420,7 +1425,7 @@ private theorem twoRowPointLocal_one_zero_eq (htRP : ∀ k₁ k₂ : ℕ,
   ext1
   rw [Units.val_mul, htRP 1 0, coe_heckeGen1, coe_diagGL3, Matrix.diagonal_mul_diagonal]
   refine Matrix.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, ratPrimeUnit]
+  fin_cases i <;> fin_cases j <;> simp [ratPrimeUnit]
   all_goals field_simp
 
 private theorem twoRowPointLocal_zero_one_eq (htRP : ∀ k₁ k₂ : ℕ,
@@ -1436,7 +1441,7 @@ private theorem twoRowPointLocal_zero_one_eq (htRP : ∀ k₁ k₂ : ℕ,
   rw [conj_regroup, Matrix.diagonal_mul_diagonal, swap12_diagonal_swap12]
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.diagonal, ratPrimeUnit]
+    simp [ratPrimeUnit]
   all_goals field_simp
 
 private theorem corner_eq_swap13 : centralGen v * (heckeGen2 v)⁻¹ = swap13 v * heckeGen1 v * swap13 v := by
@@ -1445,14 +1450,14 @@ private theorem corner_eq_swap13 : centralGen v * (heckeGen2 v)⁻¹ = swap13 v 
   simp only [Units.val_mul, coe_heckeGen1, coe_heckeGen2, coe_centralGen]
   rw [swap13_diagonal_swap13, Matrix.diagonal_mul_diagonal]
   refine Matrix.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem coe_corner :
     ((centralGen v * (heckeGen2 v)⁻¹ : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) =
       !![1, 0, 0; 0, 1, 0; 0, 0, varpi v] := by
   rw [corner_eq_swap13, Units.val_mul, Units.val_mul, coe_heckeGen1, swap13_diagonal_swap13]
   refine Matrix.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem twoRowPointLocal_one_one_eq (htRP : ∀ k₁ k₂ : ℕ,
       ((twoRowPointLocal v k₁ k₂ : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) =
@@ -1464,7 +1469,7 @@ private theorem twoRowPointLocal_one_one_eq (htRP : ∀ k₁ k₂ : ℕ,
   ext1
   rw [Units.val_mul, htRP 1 1, coe_heckeGen2, coe_diagGL3, Matrix.diagonal_mul_diagonal]
   refine Matrix.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, ratPrimeUnit]
+  fin_cases i <;> fin_cases j <;> simp [ratPrimeUnit]
   all_goals field_simp
 
 private theorem twoRowPointLocal_one_zero_mul_corner_eq (htRP : ∀ k₁ k₂ : ℕ,
@@ -1498,7 +1503,7 @@ private theorem twoRowPointLocal_zero_one_mul_corner_eq (htRP : ∀ k₁ k₂ : 
   rw [conj_regroup, Matrix.diagonal_mul_diagonal, swap13_diagonal_swap13, Matrix.diagonal_mul_diagonal]
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.diagonal, ratPrimeUnit, hϖ]
+    simp [Matrix.mul_apply, Matrix.diagonal, ratPrimeUnit]
   all_goals field_simp
 
 private theorem valued_zero_le : Valued.v (0 : v.adicCompletion ℚ) ≤ 1 := by simp
@@ -1551,7 +1556,7 @@ private theorem heckeGen2Reps_mem_doubleCoset (htRP : ∀ k₁ k₂ : ℕ,
   · refine HeckePair.mem_doubleCoset_iff.mpr
       ⟨swap13 v, swap13_mem v, diagGL3 v 1 (deltaUnit v) 1 * swap13 v,
         mul_mem (diagGL3_mem v _ _ _ hu h1 hu) (swap13_mem v), ?_⟩
-    simp only [heckeGen2Reps, Sum.elim_inr, twoRowPointLocal_zero_one_mul_corner_eq v htRP, mul_assoc]
+    simp only [heckeGen2Reps, Sum.elim_inr, twoRowPointLocal_zero_one_mul_corner_eq v htRP]
 
 end LanglandsTunnell.CubicInduction.HeckeRepresentatives.Membership
 
@@ -1597,7 +1602,7 @@ private theorem coe_twoRowPointLocal' (k₁ k₂ : ℕ) :
          0, (ratPrimeUnit v : v.adicCompletion ℚ) ^ k₂, 0;
          0, 0, 1] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [twoRowPointLocal, embedMat2, Units.val_pow_eq_pow_val]
+  fin_cases i <;> fin_cases j <;> simp [twoRowPointLocal, embedMat2]
 
 variable {v}
 
@@ -1621,7 +1626,7 @@ private theorem coe_heckeGen1Reps_inr_inr (dig : α → v.adicCompletion ℚ) {�
     (u : Unit) :
     ((heckeGen1Reps v dig (Sum.inr (Sum.inr u)) : LocalGL3 v) : Mat3 v) =
       !![1, 0, 0; 0, 1, 0; 0, 0, ϖ] := by
-  simp only [heckeGen1Reps, Sum.elim_inr]
+  simp only [heckeGen1Reps]
   exact hcorner
 
 private theorem coe_heckeGen2Reps_inl (dig : α → v.adicCompletion ℚ) (bc : α × α) :
@@ -1837,7 +1842,7 @@ private theorem coe_twoRowPointLocal (k₁ k₂ : ℕ) :
          0, (ratPrimeUnit v : v.adicCompletion ℚ) ^ k₂, 0;
          0, 0, 1] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [twoRowPointLocal, embedMat2, Units.val_pow_eq_pow_val]
+  fin_cases i <;> fin_cases j <;> simp [twoRowPointLocal, embedMat2]
 
 private theorem valued_digit_sub_digit {a b : Fin (Ideal.absNorm v.asIdeal)} (hab : a ≠ b) :
     Valued.v (digit v a - digit v b) = 1 :=
@@ -1867,7 +1872,7 @@ private theorem card_digitIndex_eq_card_residueIndex :
     Fintype.card (Fin (Ideal.absNorm v.asIdeal) × Fin (Ideal.absNorm v.asIdeal) ⊕
         Fin (Ideal.absNorm v.asIdeal) ⊕ Unit) =
       Fintype.card (Hermite.Gen1Index (Hermite.ResidueIndex v)) := by
-  simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Fintype.card_unit, Hermite.card_residueIndex]
+  simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Hermite.card_residueIndex]
 
 theorem isHeckeCosetSystem_heckeGen1Reps_digit (v : HeightOneSpectrum (𝓞 ℚ)) :
     HeckeIntegralSeam.IsHeckeCosetSystem (localMaximalCompact3 (𝓞 ℚ) ℚ v) (heckeGen1 v)

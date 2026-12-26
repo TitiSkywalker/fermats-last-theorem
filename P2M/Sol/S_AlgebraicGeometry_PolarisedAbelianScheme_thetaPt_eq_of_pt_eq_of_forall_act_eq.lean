@@ -1,9 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_projPresentation_pullback_sigma_eq_toProj_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_mem_isFrameOn
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_projPresentation_pullback_sigma_eq_toProj_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_mem_isFrameOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_thetaPt_eq_of_pt_eq_of_forall_act_eq
 
 set_option autoImplicit false
@@ -34,7 +37,7 @@ theorem hom_ext_of_projPresentation {R : Type} [CommRing R] {X : Scheme.{0}} {f 
         M'.presheaf.map (homOfLE hle).op (ψ.app U' y) = ψ.app V' (M.presheaf.map (homOfLE hle).op y) := by
       intro ψ U' V' hle y
       have := congrArg (fun φ => φ.hom y) (ψ.mapPresheaf.naturality (homOfLE hle).op)
-      simpa [Scheme.Modules.mapPresheaf_app] using this.symm
+      simpa using this.symm
     rw [nat ψ₁ inf_le_right m, nat ψ₂ inf_le_right m, ← hg, Scheme.Modules.Hom.app_smul, Scheme.Modules.Hom.app_smul,
       ← nat ψ₁ le_top, ← nat ψ₂ le_top, h i]
   choose V hxV hVU hV using key

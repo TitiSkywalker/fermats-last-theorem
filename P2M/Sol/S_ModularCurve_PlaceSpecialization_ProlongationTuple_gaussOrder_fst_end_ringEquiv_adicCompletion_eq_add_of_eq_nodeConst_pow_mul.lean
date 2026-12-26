@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_mul
-import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_scaled_eq_repGaussOrder_normalForm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_mul
+public import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_scaled_eq_repGaussOrder_normalForm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_gaussOrder_fst_end_ringEquiv_adicCompletion_eq_add_of_eq_nodeConst_pow_mul
 
 set_option autoImplicit false
@@ -89,7 +94,7 @@ theorem constantCoeff_mul_eq_of_isUnit_mk (π : W) (G : MvPowerSeries (Fin 2) W)
   obtain ⟨Q, hQ⟩ := hmem
   have hc := congrArg MvPowerSeries.constantCoeff hQ
   simp only [map_mul, map_sub, map_one, MvPowerSeries.constantCoeff_X, MvPowerSeries.constantCoeff_C,
-    mul_zero, zero_sub] at hc
+    mul_zero] at hc
   exact ⟨D, Q, by linear_combination -hc⟩
 
 end Model
@@ -102,7 +107,7 @@ theorem addVal_eq_zero_of_isUnit {ϖ : W} (hϖ : Irreducible ϖ) {c : W} (hc : I
     IsDiscreteValuationRing.addVal W c = 0 := by
   obtain ⟨u, rfl⟩ := hc
   have := IsDiscreteValuationRing.addVal_def (u : W) u hϖ 0 (by simp)
-  simpa using this
+  exact this
 
 theorem isUnit_add_mul {ϖ : W} (hϖ : Irreducible ϖ) {g z : W} (hg : IsUnit g) : IsUnit (g + ϖ * z) := by
   by_contra h

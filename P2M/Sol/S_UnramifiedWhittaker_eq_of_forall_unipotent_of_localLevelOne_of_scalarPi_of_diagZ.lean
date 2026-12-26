@@ -1,9 +1,15 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_UnramifiedWhittaker_eq_of_forall_unipotent_of_localLevelOne_of_scalarPi_of_diagZ
 
@@ -67,22 +73,21 @@ theorem lowerU_mem {c : Fv v} (hc : Valued.v c ≤ 1) : lowerU v c ∈ AdelicDoc
   have hc' : Valued.v (-c) ≤ 1 := by rwa [Valuation.map_neg]
   refine mem_K v (fun i j => ?_) (fun i j => ?_)
   · rw [mat_lowerU]
-    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] <;>
+    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first | exact v_one_le v | exact v_zero_le v | exact hc
   · rw [mat_lowerU_inv]
-    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    fin_cases i <;> fin_cases j <;> simp only [Matrix.cons_val', Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first | exact v_one_le v | exact v_zero_le v | exact hc'
 
 theorem wK_mem : wK v ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ v ⊤ := by
   refine mem_K v (fun i j => ?_) (fun i j => ?_)
   · rw [mat_wK]
-    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first | exact v_one_le v | exact v_zero_le v
   · rw [mat_wK_inv]
-    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first | exact v_one_le v | exact v_zero_le v
 
@@ -92,11 +97,11 @@ theorem dg_mem {u₁ u₂ : Fv v} (h₁ : Valued.v u₁ = 1) (h₂ : Valued.v u�
   have h₂' : Valued.v u₂⁻¹ ≤ 1 := by rw [map_inv₀, h₂, inv_one]
   refine mem_K v (fun i j => ?_) (fun i j => ?_)
   · rw [mat_dg]
-    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first | exact v_zero_le v | exact h₁.le | exact h₂.le
   · rw [mat_dg_inv]
-    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first | exact v_zero_le v | exact h₁' | exact h₂'
 
@@ -120,7 +125,7 @@ theorem decomp_d (g : GL (Fin 2) (Fv v)) (hd : mat v g 1 1 ≠ 0)
       mat v (lowerU v (mat v g 1 0 / mat v g 1 1)) from rfl,
     mat_unipotent, mat_dg, mat_lowerU]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp <;> ring
 
 theorem decomp_c (g : GL (Fin 2) (Fv v)) (hc : mat v g 1 0 ≠ 0)
     (hα : (mat v g 0 1 * mat v g 1 0 - mat v g 0 0 * mat v g 1 1) / mat v g 1 0 ≠ 0) :
@@ -137,7 +142,7 @@ theorem decomp_c (g : GL (Fin 2) (Fv v)) (hc : mat v g 1 0 ≠ 0)
       (mat v (lowerU v (mat v g 1 1 / mat v g 1 0)) * mat v (wK v)) from rfl,
     mat_unipotent, mat_dg, mat_lowerU, mat_wK]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp <;> ring
 
 theorem iwasawa (g : GL (Fin 2) (Fv v)) :
     ∃ (x α δ : Fv v) (hα : α ≠ 0) (hδ : δ ≠ 0) (k : GL (Fin 2) (Fv v)),
@@ -177,7 +182,7 @@ theorem dgz_mul_scalarPi (a b : ℤ) : dgz v hπ a b * scalarPi ϖ hπ = dgz v h
   change mat v (dgz v hπ a b) * mat v (scalarPi ϖ hπ) = mat v (dgz v hπ (a + 1) (b + 1))
   simp only [dgz, mat_dg, mat_scalarPi]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, zpow_add_one₀ hπ]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, zpow_add_one₀ hπ]
 
 theorem dgz_zero_right (m : ℤ) : dgz v hπ m 0 = diagZ ϖ hπ m := by
   apply Units.ext
@@ -211,7 +216,7 @@ theorem dg_factor {α δ : Fv v} (hα : α ≠ 0) (hδ : δ ≠ 0) :
   change mat v (dg v α δ hα hδ) = mat v (dgz v hπ a b) * mat v (dg v (α / ϖ ^ a) (δ / ϖ ^ b) _ _)
   simp only [dgz, mat_dg]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp
 
 end SlSph
 

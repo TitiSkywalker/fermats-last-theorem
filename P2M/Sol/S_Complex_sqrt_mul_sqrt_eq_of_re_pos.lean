@@ -1,6 +1,12 @@
-import Mathlib.Analysis.RCLike.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import P2M.Util
+module
+public import Mathlib.Analysis.RCLike.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_sqrt_mul_sqrt_eq_of_re_pos
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ lemma eq_of_sq_eq_sq_of_re_pos {s t : ℂ} (h : s ^ 2 = t ^ 2) (hs : 0 < s.re) (
 lemma sqrt_neg_I_mul_re_pos {x : ℂ} (hx : |x.im| < x.re) : 0 < (Complex.sqrt (-I) * x).re := by
   rw [Complex.sqrt_neg_I, mul_assoc, re_ofReal_mul]
   have h2 : (0 : ℝ) < √(2⁻¹) := Real.sqrt_pos_of_pos (by norm_num)
-  have : ((1 - I) * x).re = x.re + x.im := by simp [mul_re, sub_re, sub_im]
+  have : ((1 - I) * x).re = x.re + x.im := by simp [mul_re, sub_im]
   rw [this]
   exact mul_pos h2 (by cases abs_lt.1 hx; linarith)
 

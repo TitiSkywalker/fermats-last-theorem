@@ -1,12 +1,19 @@
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_LocalLanglands_PadicHeckeCosetSystem
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
+module
+public import Definitions.Def_LocalLanglands_HeckeCosetSystem
+public import Definitions.Def_AutomorphicForm_ProductionPinsCompact
+public import Definitions.Def_LocalLanglands_PadicHeckeCosetSystem
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_heckeCosetSystem_productionPinsCompact_of_not_dvd
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 open NumberField IsDedekindDomain AutomorphicForm AdelicDock LocalGL2 HeckeIntegralSeam
 open NumberField.AdelicLevel
@@ -156,7 +163,7 @@ theorem padicToAdelic_padicDiagP (p : ℕ) [Fact p.Prime] :
           Matrix (Fin 2) (Fin 2) _) i j) (padicPlace p) = _
       rw [localMat_apply_self, padicGL_apply, coe_diagPi]
       fin_cases i <;> fin_cases j <;>
-        simp [padicPUnit, Matrix.diagonal, padicRingEquiv_apply] <;> try rfl
+        simp [padicPUnit, Matrix.diagonal] <;> try rfl
     · rw [NumberField.AdelicLevel.heckeGenAt_snd_apply_of_ne _ hw]
       show (localMat (𝓞 ℚ) ℚ (padicPlace p) (padicGL p (padicDiagP p) :
           Matrix (Fin 2) (Fin 2) _) i j) w = _
@@ -243,7 +250,7 @@ theorem mem_integralSubgroup_of_norm_le {p : ℕ} [Fact p.Prime] {k : GL (Fin 2)
   set A : Matrix (Fin 2) (Fin 2) ℤ_[p] := fun i j => ⟨(k : Matrix _ _ _) i j, hk i j⟩ with hA
   set B : Matrix (Fin 2) (Fin 2) ℤ_[p] := fun i j => ⟨((k⁻¹ : GL (Fin 2) ℚ_[p]) : Matrix _ _ _) i j, hk' i j⟩ with hB
   have hmapA : A.map (algebraMap ℤ_[p] ℚ_[p]) = (k : Matrix _ _ _) := by
-    ext i j; simp [hA, PadicInt.algebraMap_apply]
+    ext i j; simp [hA]
   have hmapB : B.map (algebraMap ℤ_[p] ℚ_[p]) = ((k⁻¹ : GL (Fin 2) ℚ_[p]) : Matrix _ _ _) := by
     ext i j; simp [hB, PadicInt.algebraMap_apply]
   have hinj : Function.Injective ((algebraMap ℤ_[p] ℚ_[p]).mapMatrix :
@@ -252,7 +259,7 @@ theorem mem_integralSubgroup_of_norm_le {p : ℕ} [Fact p.Prime] {k : GL (Fin 2)
     ext i j
     have h2 : ((algebraMap ℤ_[p] ℚ_[p]).mapMatrix x) i j
         = ((algebraMap ℤ_[p] ℚ_[p]).mapMatrix y) i j := by rw [hxy]
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, PadicInt.algebraMap_apply] at h2
+    simp only [RingHom.mapMatrix_apply, PadicInt.algebraMap_apply] at h2
     exact Subtype.coe_injective h2
   have hAB : A * B = 1 := by
     apply hinj
@@ -349,7 +356,7 @@ theorem isHeckeCosetSystem_docked {N : Ideal (𝓞 ℚ)} (p : ℕ) [Fact p.Prime
     have hkey : ((u₁ * padicToAdelic p (padicDiagP p))⁻¹
         * padicToAdelic p (padicHeckeRep p i₀)) ∈ (productionPinsCompact ℚ).U N := by
       refine mem_compactU_of_components ?_ ?_
-      · simp only [map_mul, map_inv, mul_inv_rev, glArch_padicToAdelic, harch₁]
+      · simp only [map_mul, map_inv, glArch_padicToAdelic, harch₁]
         simp
       · intro w
         by_cases hw : w = padicPlace p
@@ -360,7 +367,7 @@ theorem isHeckeCosetSystem_docked {N : Ideal (𝓞 ℚ)} (p : ℕ) [Fact p.Prime
           have hgoal_eq : finComponent (𝓞 ℚ) ℚ (padicPlace p) (glFin (𝓞 ℚ) ℚ
               ((u₁ * padicToAdelic p (padicDiagP p))⁻¹ * padicToAdelic p (padicHeckeRep p i₀)))
               = padicGL p ((y₁ * padicDiagP p)⁻¹ * padicHeckeRep p i₀) := by
-            simp only [map_mul, map_inv, mul_inv_rev, finComponent_glFin_padicToAdelic,
+            simp only [map_mul, map_inv, finComponent_glFin_padicToAdelic,
               ← hy₁eq]
           rw [hgoal_eq]
           exact hloc2

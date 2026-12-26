@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_AbelFibreSumOf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_AbelFibreSumOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_abelFibreSumOf_inv
 
 set_option autoImplicit false
@@ -41,7 +46,7 @@ theorem meromorphicOrderAt_inv_sub_inv {F : ℍ → ℂ} {t : ℂ} (ht : t ≠ 0
       (-G) * (fun z => t * g z)⁻¹ := by
     filter_upwards [hgne] with z hz
     have hz' : F (ofComplex z) ≠ 0 := hz
-    simp only [Pi.mul_apply, Pi.neg_apply, Pi.inv_apply, hG, hg]
+    simp only [Pi.mul_apply, Pi.neg_apply, Pi.inv_apply, hg]
     rw [inv_sub_inv hz' ht, div_eq_mul_inv]
     ring
   rw [meromorphicOrderAt_congr heq]

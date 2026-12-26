@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Submodule_LocalBox
-import P2M.Util
-import P2M.Sol.S_Submodule_exists_list_prod_elementary_tmul_one_mul_eq_of_mem_asIdeal
+module
+public import Mathlib
+public import Definitions.Def_Submodule_LocalBox
+public import P2M.Util
+public import P2M.Sol.S_Submodule_exists_list_prod_elementary_tmul_one_mul_eq_of_mem_asIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

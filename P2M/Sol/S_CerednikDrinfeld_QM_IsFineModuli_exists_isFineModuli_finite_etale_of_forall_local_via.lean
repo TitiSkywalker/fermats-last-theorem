@@ -1,15 +1,19 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_levelOne_extraLevel_and_exists_of_extraLevel
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_IsPullbackVia_exists_comp_eq_and_isPullbackVia_of_comp_eq
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_isPullback
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_existsUnique_hom_isPullback_of_represents_extraLevel
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_forall_factorsThrough_iff_of_openCover
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_P_eq_mapPt
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_ExtraLevel_exists_forall_factorsThrough_iff_of_isPullbackVia
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_iff_eq_one_of_level_one
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_levelOne_extraLevel_and_exists_of_extraLevel
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_IsPullbackVia_exists_comp_eq_and_isPullbackVia_of_comp_eq
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_isPullback
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_existsUnique_hom_isPullback_of_represents_extraLevel
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_forall_factorsThrough_iff_of_openCover
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_P_eq_mapPt
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_ExtraLevel_exists_forall_factorsThrough_iff_of_isPullbackVia
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_iff_eq_one_of_level_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsFineModuli_exists_isFineModuli_finite_etale_of_forall_local_via
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd_assoc NeronSpecialFibreInfra.genericFibreRestrict_neronEndExtension NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -114,7 +118,7 @@ theorem isPullback_of_iso_of_isPullback {N' : ℕ} {S S' : Type} [CommRing S] [C
     have h1 := congrArg Subtype.val (emul t' P Q)
     simp only [mapPt_coe] at h1
     rw [← Category.assoc, h1, hmul t' (mapPt e.hom he P) (mapPt e.hom he Q)]
-    exact mul_val_congr u.1.L rfl _ _ _ _ (by simp [Category.assoc]) (by simp [Category.assoc])
+    exact mul_val_congr u.1.L rfl _ _ _ _ (by simp) (by simp)
   · intro x
     rw [← Category.assoc, eact x, Category.assoc, hact x, Category.assoc]
   · intro T t' P hPlev
@@ -138,7 +142,7 @@ theorem isPullback_comp {N' : ℕ} {S S' S'' : Type} [CommRing S] [CommRing S'] 
   refine ⟨g'' ≫ g', sq, ?_, ?_, ?_, ?_⟩
   · intro T t P Q
     rw [← Category.assoc, mul'' t P Q, mul' (t ≫ Spec.map (CommRingCat.ofHom ψ))]
-    exact mul_val_congr u.1.L (by rw [hSpec, Category.assoc]) _ _ _ _ (by simp [Category.assoc]) (by simp [Category.assoc])
+    exact mul_val_congr u.1.L (by rw [hSpec, Category.assoc]) _ _ _ _ (by simp) (by simp)
   · intro x
     rw [← Category.assoc, act'' x, Category.assoc, act' x, Category.assoc]
   · intro T t P hP
@@ -635,7 +639,7 @@ theorem piece_comp_fM (ht₁ : (ptF₁ S s u).1 = t₁) (K : u.1.ExtraLevel N) (
   have h2 := reassoc_of% ((datum N hM₁ hN hm' hloc p.1.2).ptZ (Wring t₁ p) (φW t₁ p) (uW t₁ u p)
       (uW_isPullback_uof hM₁ t₁ s u ht₁ p) (KW N t₁ u K p)).2
   have h3 := reassoc_of% (spec_φW_chartι t₁ p)
-  simp only [piece, fM, Category.assoc]
+  simp only [piece, Category.assoc]
   refine Eq.trans (congrArg (fun k => p.1.1.2.isoSpec.hom ≫
     ((datum N hM₁ hN hm' hloc p.1.2).ptZ (Wring t₁ p) (φW t₁ p) (uW t₁ u p)
       (uW_isPullback_uof hM₁ t₁ s u ht₁ p) (KW N t₁ u K p)).1 ≫ k) sq.symm) ?_
@@ -728,7 +732,7 @@ theorem isPullbackVia_comp {N' : ℕ} {S S' S'' : Type} [CommRing S] [CommRing S
   refine ⟨sq, ?_, ?_, ?_⟩
   · intro T t P Q
     rw [← Category.assoc, mul'' t P Q, mul' (t ≫ Spec.map (CommRingCat.ofHom ψ))]
-    exact mul_val_congr E.L (by rw [hSpec, Category.assoc]) _ _ _ _ (by simp [Category.assoc]) (by simp [Category.assoc])
+    exact mul_val_congr E.L (by rw [hSpec, Category.assoc]) _ _ _ _ (by simp) (by simp [Category.assoc])
   · intro x
     rw [← Category.assoc, act'' x, Category.assoc, act' x, Category.assoc]
   · intro T t P hP
@@ -777,7 +781,7 @@ theorem exists_pbIdx (x : ↥(Spec (CommRingCat.of S'))) :
   have hp' : (W' : (Spec (CommRingCat.of S')).Opens) ≤ t₁' ⁻¹ᵁ (p.1.2 : M₁.Opens) := by
     intro z hz
     have := p.2 (hW'le hz)
-    simpa [ht, Scheme.Hom.comp_base] using this
+    simpa [ht] using this
   exact ⟨⟨(⟨(⟨W', hW'⟩, p.1.2), hp'⟩, p.1.1), hW'le, p.2⟩, hxW'⟩
 
 include hM₁ hG hGP hs ht₁ ht₁' in
@@ -951,12 +955,12 @@ theorem mapPt_inv_mul {N₁ N₂ : ℕ} {S : Type} [CommRing S] (E : FakeEllipti
     mapPt e.inv he' (E'.L.mul t P Q) = E.L.mul t (mapPt e.inv he' P) (mapPt e.inv he' Q) := by
   have h := hmul t (mapPt e.inv he' P) (mapPt e.inv he' Q)
   have hP : mapPt e.hom he (mapPt e.inv he' P) = P := Subtype.ext (by simp [mapPt_coe])
-  have hQ : mapPt e.hom he (mapPt e.inv he' Q) = Q := Subtype.ext (by simp [mapPt_coe])
+  have hQ : mapPt e.hom he (mapPt e.inv he' Q) = Q := Subtype.ext (by simp)
   rw [hP, hQ] at h
   apply Subtype.ext
   simp only [mapPt_coe]
   rw [← h]
-  simp [mapPt_coe]
+  simp
 
 omit hM₁ in
 
@@ -1008,7 +1012,7 @@ theorem lev1_comparison {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S
     simp only [mapPt_coe] at h3
     simp only [G, ← Category.assoc]
     rw [h1, h2, h3]
-    exact mul_val_congr d.E₁.L rfl _ _ _ _ (by simp [Category.assoc]) (by simp [Category.assoc])
+    exact mul_val_congr d.E₁.L rfl _ _ _ _ (by simp) (by simp)
   refine ⟨G, ⟨sq, hmulG, ?_, ?_⟩, ?_, ?_⟩
   · intro x
     have h1 : d'.E₁.act x ≫ d'.e.inv = d'.e.inv ≫ w'.1.act x := by
@@ -1024,7 +1028,7 @@ theorem lev1_comparison {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S
     rw [← Category.assoc, P₀, Category.assoc]
   · intro X t' P hP
     have hQ : FactorsThrough d'.K.levK (mapPt d'.e.hom d'.he (mapPt d'.e.inv he'inv P)) := by
-      obtain ⟨P₁, hP₁⟩ := hP; exact ⟨P₁, by rw [hP₁]; simp [mapPt_coe]⟩
+      obtain ⟨P₁, hP₁⟩ := hP; exact ⟨P₁, by rw [hP₁]; simp⟩
     have hw' := (d'.hlev t' (mapPt d'.e.inv he'inv P)).mpr hQ
     obtain ⟨Q₀, hQ₀⟩ := lev₀ t' _ hw'
     have hw : FactorsThrough w.1.lev (t := t' ≫ Spec.map (CommRingCat.ofHom φ))
@@ -1068,7 +1072,7 @@ theorem isPullback_id_of_iso {N' : ℕ} {S : Type} [CommRing S] (w w' : FakeElli
     have : FactorsThrough w.1.lev (mapPt e.inv he' P) := by
       rw [hlev]
       obtain ⟨P₀, hP₀⟩ := hPl
-      exact ⟨P₀, by rw [hP₀]; simp [mapPt_coe]⟩
+      exact ⟨P₀, by rw [hP₀]; simp⟩
     obtain ⟨P₀, hP₀⟩ := this
     exact ⟨P₀, by rw [hP₀, mapPt_coe]⟩
   · rw [← congrArg Subtype.val hP, mapPt_coe, Category.assoc, Iso.hom_inv_id, Category.comp_id, hid, Category.id_comp]
@@ -1138,7 +1142,7 @@ theorem factorsThrough_iff_of_secOf_eq (ht₁ : (ptF₁ S s u).1 = t₁) (K K' :
     let tp : pullback t ((secCover t₁).f p) ⟶ Spec (CommRingCat.of (Wring t₁ p)) :=
       pullback.snd t ((secCover t₁).f p) ≫ p.1.1.2.isoSpec.hom
     have htp : tp ≫ Spec.map (CommRingCat.ofHom (rW t₁ p)) = pullback.fst t ((secCover t₁).f p) ≫ t := by
-      simp only [tp, spec_rW, Wι, Category.assoc]
+      simp only [tp, spec_rW, Category.assoc]
       erw [Iso.hom_inv_id_assoc]
       exact (pullback.condition (f := t) (g := (secCover t₁).f p)).symm
     have hsq := (gW_via t₁ u p).1.1
@@ -1196,7 +1200,7 @@ theorem isPullbackVia_inv_of_iso {N' : ℕ} {S : Type} [CommRing S] (w w' : Fake
     have : FactorsThrough w.1.lev (mapPt e.inv he' P) := by
       rw [hlev]
       obtain ⟨P₀, hP₀⟩ := hPl
-      exact ⟨P₀, by rw [hP₀]; simp [mapPt_coe]⟩
+      exact ⟨P₀, by rw [hP₀]; simp⟩
     obtain ⟨P₀, hP₀⟩ := this
     exact ⟨P₀, by rw [hP₀, mapPt_coe]⟩
   · rw [← congrArg Subtype.val hP, mapPt_coe, Category.assoc, Iso.hom_inv_id, Category.comp_id, hid, Category.id_comp]
@@ -1235,7 +1239,7 @@ theorem ptFM_injective' (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶
     rw [he'inv, he₂, d.he]
   have hΘ₁ : ∀ {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t w.1.f),
       (mapPt Θ.hom hΘ P).1 = P.1 ≫ d.e.hom ≫ e.hom ≫ d'.e.inv := by
-    intro T t P; simp only [mapPt_coe, Θ, Iso.trans_hom, Iso.symm_hom, Category.assoc]
+    intro T t P; simp only [mapPt_coe, Θ, Iso.trans_hom, Iso.symm_hom]
   refine ⟨Θ, hΘ, ?_, ?_, ?_, ?_⟩
   · intro T t P Q
     apply Subtype.ext
@@ -1260,7 +1264,7 @@ theorem ptFM_injective' (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶
     have c1 : FactorsThrough d.K.levK P₁ ↔
         FactorsThrough d.K.levK (t := t ≫ Spec.map (CommRingCat.ofHom (RingHom.id S)))
           ⟨P₂.1 ≫ e.inv, by rw [Category.assoc, hvia.1.w, ← Category.assoc, P₂.2]⟩ :=
-      factorsThrough_congr _ _ _ (by simp only [P₂, P₁, mapPt_coe, Category.assoc, Iso.hom_inv_id, Category.comp_id])
+      factorsThrough_congr _ _ _ (by simp only [P₂, mapPt_coe, Category.assoc, Iso.hom_inv_id, Category.comp_id])
     have c2 : FactorsThrough d'.K.levK P₂ ↔ FactorsThrough d'.K.levK (mapPt d'.e.hom d'.he (mapPt Θ.hom hΘ P)) :=
       factorsThrough_congr _ _ _ (by
         simp only [P₂, P₁, mapPt_coe, Θ, Iso.trans_hom, Iso.symm_hom, Category.assoc, Iso.inv_hom_id, Category.comp_id])
@@ -1453,7 +1457,7 @@ theorem Kx_compat_dir (i j : SecIdx (x ≫ fM N hM₁ hN hm' hloc)) {T : Scheme.
   let tk : pullback b ((k.1.1 : (Spec (CommRingCat.of S)).Opens).ι) ⟶ Spec (CommRingCat.of (Wring (x ≫ fM N hM₁ hN hm' hloc) k)) :=
     pullback.snd b ((k.1.1 : (Spec (CommRingCat.of S)).Opens).ι) ≫ k.1.1.2.isoSpec.hom
   have htk : tk ≫ Wι (x ≫ fM N hM₁ hN hm' hloc) k = pullback.fst b ((k.1.1 : (Spec (CommRingCat.of S)).Opens).ι) ≫ b := by
-    simp only [tk, Wι, Category.assoc]
+    simp only [tk, Category.assoc]
     erw [Iso.hom_inv_id_assoc]
     exact (pullback.condition (f := b) (g := (k.1.1 : (Spec (CommRingCat.of S)).Opens).ι)).symm
   have hsq := (gW_via (x ≫ fM N hM₁ hN hm' hloc) u k).1.1
@@ -1475,7 +1479,7 @@ theorem Kx_compat_dir (i j : SecIdx (x ≫ fM N hM₁ hN hm' hloc)) {T : Scheme.
         rw [← cancel_mono (Wι (x ≫ fM N hM₁ hN hm' hloc) l), Category.assoc, Category.assoc, ← hbl, ← htk]
         simp only [Wι]
         rw [← Category.assoc (Spec.map _), spec_ρW]
-        simp only [Category.assoc, tk, Scheme.homOfLE_ι]
+        simp only [Category.assoc, Scheme.homOfLE_ι]
       rw [Category.assoc, Category.assoc, hvia.1.w, ← Category.assoc Q, hQ₂, Pl.2, aux]
   have ei := cmp i hki tᵢ Pᵢ hbi hQ₁
   have ej := cmp j hkj tⱼ Pⱼ hbj (by rw [hQ₁, hP])
@@ -1571,7 +1575,7 @@ theorem exists_w_of_K₀ (K₀ : u.1.ExtraLevel N) (hx : secOf N hM₁ hN hm' hl
     rw [h1]
     erw [h2]
     exact mul_val_congr d.E₁.L (by rw [hid, Category.comp_id]) _ _ _ _ (by simp [mapPt_coe, Category.assoc])
-      (by simp [mapPt_coe, Category.assoc])
+      (by simp [Category.assoc])
   have hvia : FakeEllipticCurve.IsPullbackVia (RingHom.id S) (lev1 N w).1 u.1 G := by
     refine ⟨sq, hmulG, ?_, lev_to_lev_level_one (RingHom.id S) d.E₁ u.1 G sq hmulG⟩
     intro y
@@ -1586,7 +1590,7 @@ theorem exists_w_of_K₀ (K₀ : u.1.ExtraLevel N) (hx : secOf N hM₁ hN hm' hl
       FactorsThrough K₀.levK P → ∃ P₀ : X ⟶ d.K.K, P₀ ≫ d.K.levK = P.1 ≫ G := by
     intro X t' P hP
     have c : FactorsThrough K₀.levK P ↔ FactorsThrough K₀.levK (mapPt e.hom he (mapPt e.inv he' P)) :=
-      factorsThrough_congr _ _ _ (by simp [mapPt_coe])
+      factorsThrough_congr _ _ _ (by simp)
     have hE := (hlev t' (mapPt e.inv he' P)).mpr (c.mp hP)
     obtain ⟨P₀, hP₀⟩ := (d.hlev t' (mapPt e.inv he' P)).mp hE
     exact ⟨P₀, by rw [hP₀]; simp only [mapPt_coe, G, Category.assoc]⟩

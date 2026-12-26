@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Theorems.Thm_MvPolynomial_exists_isHomogeneous_eq_sub_sub_of_cocycle_of_symmetric
-import Theorems.Thm_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Theorems.Thm_MvPolynomial_exists_isHomogeneous_eq_sub_sub_of_cocycle_of_symmetric
+public import Theorems.Thm_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_rescaledLog_of_isAdicComplete
 
 set_option autoImplicit false
@@ -541,7 +546,7 @@ theorem cong_E_corr (i : Fin d) :
       (funext fun u => by simp [inrX])
   have coe_sub' : ∀ P Q : MvPolynomial (Fin d ⊕ Fin d) K,
       ((P - Q : MvPolynomial (Fin d ⊕ Fin d) K) : MvPowerSeries (Fin d ⊕ Fin d) K) = (P : MvPowerSeries (Fin d ⊕ Fin d) K) - Q :=
-    fun P Q => by simpa using map_sub (MvPolynomial.coeToMvPowerSeries.ringHom (σ := Fin d ⊕ Fin d) (R := K)) P Q
+    fun P Q => map_sub (MvPolynomial.coeToMvPowerSeries.ringHom (σ := Fin d ⊕ Fin d) (R := K)) P Q
   rw [Edef, h2, h3, Γ_eq_delta_corr hK s i, coe_sub', coe_sub']
   exact (h1.sub (Cong.refl _)).sub (Cong.refl _)
 
@@ -782,10 +787,10 @@ theorem coeff_subst_elim_X_zero {S : Type*} [CommRing S] {σ κ : Type*} (g : Mv
     refine ⟨?_, fun d => ?_⟩
     · rintro (t | k')
       · simp only [Sum.elim_inl, constantCoeff_X]; exact IsNilpotent.zero
-      · simp only [Sum.elim_inr, map_zero]; exact IsNilpotent.zero
+      · simp only [Sum.elim_inr]; exact IsNilpotent.zero
     · apply Set.Subsingleton.finite
       rintro (t₁ | k₁) h₁ (t₂ | k₂) h₂ <;>
-        simp only [Set.mem_setOf_eq, Sum.elim_inl, Sum.elim_inr, coeff_X, map_zero, ne_eq, not_true_eq_false] at h₁ h₂
+        simp only [Set.mem_setOf_eq, Sum.elim_inl, coeff_X, map_zero, ne_eq, not_true_eq_false] at h₁ h₂
       split_ifs at h₁ h₂ with e₁ e₂
       · rw [e₁] at e₂; rw [Finsupp.single_left_injective one_ne_zero e₂]
       all_goals simp_all
@@ -844,7 +849,7 @@ theorem isUnit_det_Psi {S : Type*} [CommRing S] (G : MvFormalGroup d S) :
   rw [MvPowerSeries.isUnit_iff_constantCoeff, RingHom.map_det]
   have : (RingHom.mapMatrix (constantCoeff : MvPowerSeries (Fin d) S →+* S)) (Matrix.of fun j k => Psi G j k) = 1 := by
     ext j k
-    simp [RingHom.mapMatrix_apply, Matrix.map_apply, constantCoeff_Psi, Matrix.one_apply]
+    simp [RingHom.mapMatrix_apply, constantCoeff_Psi, Matrix.one_apply]
   rw [this, Matrix.det_one]
   exact isUnit_one
 
@@ -905,8 +910,7 @@ theorem sum_Dlog_mul_Psi (i k : Fin d) : ∑ j, Psi (F𝓞.map φ) j k * Dlog f 
   ext m
   have := (hLHS m).symm.trans ((hFG m).trans (taylor m))
   rw [hAX] at this
-  simp only [show (fun j => (X j : MvPowerSeries (Fin d) K)) = X from rfl,
-    show ∀ g : MvPowerSeries (Fin d) K, subst (X : Fin d → MvPowerSeries (Fin d) K) g = g from
+  simp only [show ∀ g : MvPowerSeries (Fin d) K, subst (X : Fin d → MvPowerSeries (Fin d) K) g = g from
       fun g => congrFun subst_self g] at this
   rw [← this]
   split_ifs <;> simp [coeff_one, *]
@@ -919,7 +923,7 @@ theorem exists_coeff_Dlog (i j : Fin d) (m : Fin d →₀ ℕ) : ∃ c : 𝓞, �
   set ΨK : Matrix (Fin d) (Fin d) (MvPowerSeries (Fin d) K) := Matrix.of fun j k => Psi (F𝓞.map φ) j k with hΨK
   set D : Matrix (Fin d) (Fin d) (MvPowerSeries (Fin d) K) := Matrix.of fun i j => Dlog f i j with hD
   have hmap : ΨK = (RingHom.mapMatrix (MvPowerSeries.map φ)) ΨO := by
-    ext j k; simp [hΨK, hΨO, RingHom.mapMatrix_apply, Matrix.map_apply, Psi_map]
+    ext j k; simp [hΨK, hΨO, Matrix.map_apply, Psi_map]
   have hDΨ : D * ΨK = 1 := by
     refine Matrix.ext fun i k => ?_
     rw [Matrix.mul_apply, Matrix.one_apply]

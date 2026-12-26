@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+module
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
 
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_eq_of_frobTwist_eq_frobTwist_of_isNilpotent_of_nontrivial
-import P2M.Util
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_eq_of_frobTwist_eq_frobTwist_of_isNilpotent_of_nontrivial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_ModuliPackage_GPoint_eq_of_eq_map_of_leg_eq_frobTwist
 
 set_option autoImplicit false

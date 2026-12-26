@@ -1,9 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
-import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
-import Mathlib.RingTheory.Finiteness.Basic
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_cechFinite_preimage_of_ih
+module
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_cechFinite_preimage_of_ih
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

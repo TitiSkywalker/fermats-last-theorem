@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Theorems.Thm_ModularCurve_exists_sum_smul_eq_of_isIntegralQExp_gamma1
-import Theorems.Thm_PowerSeries_exists_sum_smul_eq_of_forall_coeff_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Theorems.Thm_ModularCurve_exists_sum_smul_eq_of_isIntegralQExp_gamma1
+public import Theorems.Thm_PowerSeries_exists_sum_smul_eq_of_forall_coeff_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_sum_smul_eq_of_qExpansion_coeff_mem
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite
 
@@ -60,7 +65,7 @@ theorem solution
   have hgq : ∀ i, g i = qExpansion 1 (⇑(G i) : UpperHalfPlane → ℂ) := fun i => hG i
   have hg : ∀ (i : Fin n) (m : ℕ), (g i).coeff m ∈ K₀.toSubfield := by
     intro i m
-    simp only [g, PowerSeries.coeff_map, eq_intCast]
+    simp only [g, eq_intCast]
     exact intCast_mem _ _
 
   have hF' : F = ∑ i, c i • G i := DFunLike.coe_injective (by

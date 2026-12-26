@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isClosedMap_pullback_snd_of_directed_subalgebra
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isClosedMap_pullback_snd_of_directed_subalgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_universallyClosed_of_forall_finite_isClosedMap_pullback_snd_mvPolynomial
 
 set_option autoImplicit false
@@ -71,7 +76,7 @@ theorem isClosedMap_of_algebra [QuasiCompact f]
   classical
   let S : Finset A → Subalgebra R A := fun F => Algebra.adjoin R (F : Set A)
   have hdir : Directed (· ≤ ·) S := fun F G =>
-    ⟨F ∪ G, Algebra.adjoin_mono (by simp [Finset.coe_union]), Algebra.adjoin_mono (by simp [Finset.coe_union])⟩
+    ⟨F ∪ G, Algebra.adjoin_mono (by simp), Algebra.adjoin_mono (by simp)⟩
   have hS : ∀ a : A, ∃ F, a ∈ S F := fun a => ⟨{a}, Algebra.subset_adjoin (by simp)⟩
   let q : ∀ F, pullback f (Spec.map (CommRingCat.ofHom (algebraMap R A))) ⟶
       pullback f (Spec.map (CommRingCat.ofHom (algebraMap R ↥(S F)))) := fun F =>

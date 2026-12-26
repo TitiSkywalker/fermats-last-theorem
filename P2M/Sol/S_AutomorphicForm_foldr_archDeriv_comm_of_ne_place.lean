@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_foldr_archDeriv_comm_of_ne_place
 
 set_option autoImplicit false
@@ -106,7 +110,7 @@ theorem differentiable_archFlowMatrix_coe (d : ArchDir) :
   have h2 : Differentiable ℝ (fun t : ℝ => Real.exp (-t)) := Real.differentiable_exp.comp differentiable_neg
   refine differentiable_pi.2 fun i => differentiable_pi.2 fun j => ?_
   cases d <;> fin_cases i <;> fin_cases j <;>
-    simp only [archFlowMatrix, splitTorusGL2_coe, unipotentGL2_coe, lowerUnipotentGL2_coe,
+    simp only [splitTorusGL2_coe, unipotentGL2_coe, lowerUnipotentGL2_coe,
       Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
     first
@@ -127,7 +131,7 @@ theorem differentiable_archFlowMatrixComplex_coe (d : ArchDirComplex) :
   refine differentiable_pi.2 fun i => differentiable_pi.2 fun j => ?_
   cases d <;> fin_cases i <;> fin_cases j <;>
     simp only [archFlowMatrixComplex, splitTorusGL2Complex, unipotentGL2_coe, lowerUnipotentGL2_coe,
-      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
     first
       | exact differentiable_const _
@@ -290,7 +294,7 @@ theorem D_comm_of_place_ne (hne : place X ≠ place Y)
     refine hst.hasFDerivAt.congr_fderiv ?_
     refine ContinuousLinearMap.ext fun q => ?_
     obtain ⟨x, y⟩ := q
-    simp [Function.HasUncurry.uncurry, ContinuousLinearMap.toSpanSingleton_apply]
+    simp [Function.HasUncurry.uncurry]
 
   have hG' : ∀ p : ℝ × ℝ, HasFDerivAt ↿G
       (smulRightL ℝ (ℝ × ℝ) ℂ (fst ℝ ℝ ℝ) (↿G₁ p) + smulRightL ℝ (ℝ × ℝ) ℂ (snd ℝ ℝ ℝ) (↿G₂ p)) p :=

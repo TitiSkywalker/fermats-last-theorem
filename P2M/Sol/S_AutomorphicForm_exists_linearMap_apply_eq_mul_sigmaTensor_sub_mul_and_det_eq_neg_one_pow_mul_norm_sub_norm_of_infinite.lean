@@ -1,7 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_AlgEquiv_algebraMap_det_toLinearMap_sub_smul_id_eq_of_orderOf_eq_finrank
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AlgEquiv_algebraMap_det_toLinearMap_sub_smul_id_eq_of_orderOf_eq_finrank
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_linearMap_apply_eq_mul_sigmaTensor_sub_mul_and_det_eq_neg_one_pow_mul_norm_sub_norm_of_infinite
 
 set_option autoImplicit false
@@ -52,13 +56,13 @@ theorem det_field (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ) (a
   · subst ha
     have : ((Algebra.lmul K L 0 : L →ₗ[K] L) ∘ₗ (σ : L →ₐ[K] L).toLinearMap - (Algebra.lmul K L b : L →ₗ[K] L)) =
         (-1 : K) • (Algebra.lmul K L b : L →ₗ[K] L) := by
-      ext y; simp [Algebra.coe_lmul_eq_mul]
+      ext y; simp
     rw [this, LinearMap.det_smul, ← Algebra.norm_apply, Algebra.norm_zero, sub_zero]
   ·
     have hfac : ((Algebra.lmul K L a : L →ₗ[K] L) ∘ₗ (σ : L →ₐ[K] L).toLinearMap - (Algebra.lmul K L b : L →ₗ[K] L)) =
         (Algebra.lmul K L a : L →ₗ[K] L) ∘ₗ ((σ : L →ₐ[K] L).toLinearMap - (a⁻¹ * b) • (LinearMap.id : L →ₗ[K] L)) := by
       ext y
-      simp [Algebra.coe_lmul_eq_mul, mul_sub, ← mul_assoc, mul_inv_cancel₀ ha]
+      simp [mul_sub, ← mul_assoc, mul_inv_cancel₀ ha]
     rw [hfac, LinearMap.det_comp, ← Algebra.norm_apply, det_sub_smul K L σ hgen, map_mul]
     have hNa : Algebra.norm K a ≠ 0 := Algebra.norm_ne_zero_iff.mpr ha
     have hinv : Algebra.norm K a⁻¹ = (Algebra.norm K a)⁻¹ := by
@@ -96,7 +100,7 @@ def Tmap (a b : L ⊗[K] A) : (L ⊗[K] A) →ₗ[A] (L ⊗[K] A) :=
 
 theorem Tmap_apply (a b y : L ⊗[K] A) :
     Tmap K L σ A a b y = a * AutomorphicForm.sigmaTensor K L A σ y - b * y := by
-  simp [Tmap, Algebra.coe_lmul_eq_mul, sigmaLin_apply]
+  simp [Tmap, sigmaLin_apply]
 
 end Transfer
 
@@ -144,7 +148,7 @@ theorem toMatrix_Tmap (a b : L ⊗[K] A) :
   conv_lhs => rw [← (βA K L A).sum_repr a, ← (βA K L A).sum_repr b]
   simp only [βA_apply, Finset.sum_mul, smul_mul_assoc, Algebra.TensorProduct.tmul_mul_tmul, one_mul, map_sub,
     map_sum, map_smul, Finsupp.coe_sub, Finsupp.coe_finsetSum, Finsupp.coe_smul, Pi.sub_apply,
-    Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Matrix.sub_apply, Matrix.sum_apply, Matrix.smul_apply,
+    Finset.sum_apply, Pi.smul_apply, Matrix.sub_apply, Matrix.sum_apply, Matrix.smul_apply,
     Matrix.map_apply, Pmat_apply, Qmat_apply]
   congr 1 <;> refine Finset.sum_congr rfl fun i _ => ?_ <;> rw [repr_tmul_one]
 
@@ -155,7 +159,7 @@ theorem toMatrix_lmul (a : L ⊗[K] A) :
       ∑ i, (βA K L A).repr a i • (Qmat K L i).map (algebraMap K A) := by
   classical
   have h : (Algebra.lmul A (L ⊗[K] A) a : (L ⊗[K] A) →ₗ[A] (L ⊗[K] A)) = -(Tmap K L σ A 0 a) := by
-    ext y; simp [Tmap_apply, Algebra.coe_lmul_eq_mul]
+    ext y; simp [Tmap_apply]
   rw [h, map_neg, toMatrix_Tmap]
   simp
 
@@ -182,21 +186,21 @@ theorem Mgen_map (S : Type) [CommRing S] [Algebra K S]
         ∑ i, v (Sum.inr i) • (Qmat K L i).map (algebraMap K S) := by
   ext k j
   simp [Mgen, Matrix.map_apply, Matrix.sum_apply, Matrix.sub_apply, Matrix.smul_apply, map_sub, map_sum,
-    MvPolynomial.aeval_X, MvPolynomial.aeval_C]
+    MvPolynomial.aeval_X]
 
 theorem MgenN_map (S : Type) [CommRing S] [Algebra K S]
     (e : Fin (Module.finrank K L) → Fin (Module.finrank K L) ⊕ Fin (Module.finrank K L))
     (v : Fin (Module.finrank K L) ⊕ Fin (Module.finrank K L) → S) :
     (MgenN K L e).map (MvPolynomial.aeval v) = ∑ i, v (e i) • (Qmat K L i).map (algebraMap K S) := by
   ext k j
-  simp [MgenN, Matrix.map_apply, Matrix.sum_apply, Matrix.smul_apply, map_sum,
+  simp [MgenN, Matrix.sum_apply, Matrix.smul_apply, map_sum,
     MvPolynomial.aeval_X, MvPolynomial.aeval_C]
 
 theorem Mgen_map_eval (v : Fin (Module.finrank K L) ⊕ Fin (Module.finrank K L) → K) :
     (Mgen K L σ).map (MvPolynomial.eval v) =
       ∑ i, v (Sum.inl i) • Pmat K L σ i - ∑ i, v (Sum.inr i) • Qmat K L i := by
   ext k j
-  simp [Mgen, Matrix.map_apply, Matrix.sum_apply, Matrix.sub_apply, Matrix.smul_apply, map_sub, map_sum,
+  simp [Mgen, Matrix.map_apply, Matrix.sum_apply, Matrix.smul_apply, map_sub, map_sum,
     MvPolynomial.eval_X, MvPolynomial.eval_C]
 
 theorem MgenN_map_eval (e : Fin (Module.finrank K L) → Fin (Module.finrank K L) ⊕ Fin (Module.finrank K L))
@@ -204,7 +208,7 @@ theorem MgenN_map_eval (e : Fin (Module.finrank K L) → Fin (Module.finrank K L
     (MgenN K L e).map (MvPolynomial.eval v) = ∑ i, v (e i) • Qmat K L i := by
   ext k j
   simp [MgenN, Matrix.map_apply, Matrix.sum_apply, Matrix.smul_apply, map_sum,
-    MvPolynomial.eval_X, MvPolynomial.eval_C]
+    MvPolynomial.eval_C]
 
 theorem toMatrix_field (a b : L) :
     LinearMap.toMatrix (β K L) (β K L)
@@ -216,7 +220,7 @@ theorem toMatrix_field (a b : L) :
   show (β K L).repr (a * σ (β K L j) - b * β K L j) k = _
   conv_lhs => rw [← (β K L).sum_repr a, ← (β K L).sum_repr b]
   simp only [Finset.sum_mul, smul_mul_assoc, map_sub, map_sum, map_smul, Finsupp.coe_sub, Finsupp.coe_finsetSum,
-    Finsupp.coe_smul, Pi.sub_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Matrix.sub_apply,
+    Finsupp.coe_smul, Pi.sub_apply, Finset.sum_apply, Pi.smul_apply, Matrix.sub_apply,
     Matrix.sum_apply, Matrix.smul_apply, Pmat_apply, Qmat_apply]
 
 include σ in

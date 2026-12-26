@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PlaceSpecialization
-import Definitions.Def_ModularCurve_SpecializeModuli
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Theorems.Thm_ModularCurve_PlaceSpecialization_sp_eq_charLGeomPlaceOfPoint_of_ord_pos
-import Theorems.Thm_ModularCurve_PlaceSpecialization_sp_eq_placeInfty_of_forall_ord_le_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PlaceSpecialization
+public import Definitions.Def_ModularCurve_SpecializeModuli
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_sp_eq_charLGeomPlaceOfPoint_of_ord_pos
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_sp_eq_placeInfty_of_forall_ord_le_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_isAlgClosed
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one
@@ -87,7 +92,7 @@ theorem solution
     have hw := Place.ofHeightOneSpectrum_injective (K := k) (F := RatFunc k) h
     have hideal : Ideal.span {p} = Ideal.span {Polynomial.X - Polynomial.C (red a)} := by
       have := congrArg IsDedekindDomain.HeightOneSpectrum.asIdeal hw
-      simpa [RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal] using this
+      simpa using this
     have hdvd : (Polynomial.X - Polynomial.C (red a)) ∣ p :=
       Ideal.span_singleton_le_span_singleton.mp hideal.le
     exact Polynomial.dvd_iff_isRoot.mp hdvd

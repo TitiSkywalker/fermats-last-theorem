@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_PlaceTransport
-import Definitions.Def_NumberField_InfinitePlaceTransport
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_PlaceTransport
+public import Definitions.Def_NumberField_InfinitePlaceTransport
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_IdeleGaloisDescent_stabilizesUnitIdeles_placesOverPrimes
 
 set_option autoImplicit false
@@ -59,7 +64,7 @@ theorem solution
   ·
     apply Units.ext
     have h : g • (g⁻¹ • w) = w := smul_inv_smul g w
-    have hw₀ : g⁻¹ • w ∈ T := (hTstab g⁻¹ w).mpr hw |> fun h' => by simpa using h'
+    have hw₀ : g⁻¹ • w ∈ T := (hTstab g⁻¹ w).mpr hw |> fun h' => h'
     rw [coe_finPart_apply, hval, M4aHerbrand.GenuineDescent.genuineDescentDatum_act_snd_apply E F g _ h]
     have hx2 : (x : AdeleRing (𝓞 F) F).2 (g⁻¹ • w) = 1 := by rw [← coe_finPart_apply, hT _ hw₀, Units.val_one]
     rw [hx2, map_one, Units.val_one]

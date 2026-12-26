@@ -1,12 +1,14 @@
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_tameCharacter_eq_of_div_mem_of_div_mem
-import Theorems.Thm_ValuationSubring_tameCharacter_sub_one_eq_natCast
-import Theorems.Thm_ValuationSubring_tameCharacter_pow_left
-import Mathlib.RingTheory.RootsOfUnity.Lemmas
-import Mathlib.RingTheory.RootsOfUnity.CyclotomicUnits
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_tameCharacter_eq_of_div_mem_of_div_mem
+public import Theorems.Thm_ValuationSubring_tameCharacter_sub_one_eq_natCast
+public import Theorems.Thm_ValuationSubring_tameCharacter_pow_left
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_tameCharacter_pow_succ_eq_natCast_of_pow_eq_of_mem_inertiaSubgroupIn
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply
@@ -26,13 +28,13 @@ private theorem mem_of_pow_eq_one (P : ValuationSubring (AlgebraicClosure ℚ))
 private theorem isPrimitiveRoot_mk (P : ValuationSubring (AlgebraicClosure ℚ)) (p : ℕ)
     [hp : Fact p.Prime] {ζ : AlgebraicClosure ℚ} (hζp : ζ ^ p = 1) (hζ1 : ζ ≠ 1) (hζP : ζ ∈ P) :
     IsPrimitiveRoot (⟨ζ, hζP⟩ : P) p := by
-  have hzp : (⟨ζ, hζP⟩ : P) ^ p = 1 := Subtype.ext (by simpa using hζp)
+  have hzp : (⟨ζ, hζP⟩ : P) ^ p = 1 := Subtype.ext (hζp)
   refine ⟨hzp, fun l hl => ?_⟩
   have hgcd : (⟨ζ, hζP⟩ : P) ^ Nat.gcd p l = 1 := pow_gcd_eq_one.mpr ⟨hzp, hl⟩
   rcases (Nat.dvd_prime hp.out).mp (Nat.gcd_dvd_left p l) with h1 | hpl
   · exfalso
     rw [h1, pow_one] at hgcd
-    exact hζ1 (by simpa using congrArg Subtype.val hgcd)
+    exact hζ1 (congrArg Subtype.val hgcd)
   · rw [← hpl]
     exact Nat.gcd_dvd_right p l
 
@@ -99,10 +101,10 @@ private theorem div_mem_and_div_mem (P : ValuationSubring (AlgebraicClosure ℚ)
   have hζ1' : ζ - 1 ≠ 0 := sub_ne_zero.mpr hζ1
   have hpw' : (p : AlgebraicClosure ℚ) = (w : AlgebraicClosure ℚ) * (ζ - 1) ^ (p - 1) := by
     have h1 := congrArg (fun t : P => (t : AlgebraicClosure ℚ)) hpw
-    simpa using h1
+    exact h1
   have hww'' : (w : AlgebraicClosure ℚ) * (w' : AlgebraicClosure ℚ) = 1 := by
     have h1 := congrArg (fun t : P => (t : AlgebraicClosure ℚ)) hww'
-    simpa using h1
+    exact h1
   have hw0 : (w : AlgebraicClosure ℚ) ≠ 0 := left_ne_zero_of_mul_eq_one hww''
   obtain ⟨m, hm⟩ : ∃ m, p - 1 = m + 1 := Nat.exists_eq_succ_of_ne_zero hp1
   set x : AlgebraicClosure ℚ := (ζ - 1) / π with hx

@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_LocalResidue
-import Definitions.Def_AlgebraicCurve_DifferentialPushPull
-import Definitions.Def_AlgebraicCurve_CechH1PushPull
-import Definitions.Def_AlgebraicCurve_FibreResidueIdentityAlong
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_sum_kaehlerResidueTerm_traceFunAlong_mul_eq_sum_kaehlerResidueTerm_traceAlong_smul_pullbackAlong
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_LocalResidue
+public import Definitions.Def_AlgebraicCurve_DifferentialPushPull
+public import Definitions.Def_AlgebraicCurve_CechH1PushPull
+public import Definitions.Def_AlgebraicCurve_FibreResidueIdentityAlong
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_sum_kaehlerResidueTerm_traceFunAlong_mul_eq_sum_kaehlerResidueTerm_traceAlong_smul_pullbackAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,12 +1,17 @@
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
-import Definitions.Def_Algebra_PointDerivations
-import P2M.Util
+module
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
+public import Definitions.Def_Algebra_PointDerivations
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_exists_pointDerivations_pushforward_natural_of_forall_apply_eq_pushPt
 
 set_option autoImplicit false
@@ -119,7 +124,7 @@ theorem eP_eq (U : X.Opens) (hU : IsAffineOpen U) (eP : Spec (CommRingCat.of K) 
   have happ : (eP ≫ U.ι).appLE U ⊤ hι = U.topIso.inv ≫ eP.appTop := by
     rw [← Scheme.Hom.appLE_comp_appLE eP U.ι U ⊤ ⊤ (by rw [Scheme.Opens.ι_preimage_self]) le_top]
     congr 1
-    simp only [Scheme.Opens.ι_appLE, Scheme.Opens.topIso_inv]
+    simp only [Scheme.Opens.ι_appLE]
     rfl
   have hev_hom : CommRingCat.ofHom (evP U eP) = (eP ≫ U.ι).appLE U ⊤ hι ≫ (Scheme.ΓSpecIso (CommRingCat.of K)).hom := by
     rw [happ, Category.assoc]; rfl
@@ -216,7 +221,7 @@ theorem evP_algebraMap (c : K) :
       Category.assoc, heP]
   have h2 := Spec.map_injective h1
   have := congrArg (fun f : CommRingCat.of K ⟶ CommRingCat.of K => f.hom c) h2
-  simpa using this
+  exact this
 
 variable (M : Type u) [AddCommGroup M] [Module K M] [Module Kᵐᵒᵖ M] [IsCentralScalar K M]
 
@@ -272,10 +277,9 @@ theorem chi_map (D : letI := algebraOfHom x U; ↥(Algebra.PointDerivations K Γ
       (TrivSqZeroExt.map (R' := K) g).toRingHom.comp (chi (evP U eP) M D) := by
   letI := algebraOfHom x U
   refine RingHom.ext fun a => TrivSqZeroExt.ext ?_ ?_
-  · simp [TrivSqZeroExt.fst_map]
+  · simp
   · simp only [chi_apply, TrivSqZeroExt.snd_add, TrivSqZeroExt.snd_inl, TrivSqZeroExt.snd_inr, zero_add,
-      RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, map_add,
-      TrivSqZeroExt.snd_map, TrivSqZeroExt.map_inl, TrivSqZeroExt.map_inr]
+      RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, TrivSqZeroExt.snd_map, TrivSqZeroExt.map_inl, TrivSqZeroExt.map_inr]
     rfl
 
 include heP hψ hψe in
@@ -428,7 +432,7 @@ theorem rid_map_tmul_id {W : Type u} [AddCommGroup W] [Module K W] (θ : W →�
     TensorProduct.rid K W (TensorProduct.map θ (LinearMap.id : K →ₗ[K] K) t) = θ (TensorProduct.rid K W t) := by
   induction t using TensorProduct.induction_on with
   | zero => simp
-  | tmul w c => simp [TensorProduct.map_tmul]
+  | tmul w c => simp
   | add s t hs ht => simp [map_add, hs, ht]
 
 end Eta

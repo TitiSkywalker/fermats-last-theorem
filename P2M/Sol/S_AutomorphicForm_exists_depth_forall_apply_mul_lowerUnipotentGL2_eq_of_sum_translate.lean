@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_NumberField_AdelicLevel
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_depth_forall_apply_mul_lowerUnipotentGL2_eq_of_sum_translate
 
 set_option autoImplicit false
@@ -143,12 +147,12 @@ theorem exists_depth_conj_lowerUnipotentGL2_mem_levelOne
     constructor
     · refine isLevelOneMatrix_of_entries K _ γ.2 (fun p q => ((Bmat K (A i)) p q).2)
         (glFin_apply_of_val_eq_one_add_smul K _ γ _ (conj_lowerUnipotentGL2_val K (A i) γ)) fun p q => ?_
-      simpa using key p q true
+      exact key p q true
     · rw [← map_inv]
       refine isLevelOneMatrix_of_entries K _ (-γ).2 (fun p q => ((Bmat K (A i)) p q).2)
         (glFin_apply_of_val_eq_one_add_smul K _ (-γ) _ (conj_lowerUnipotentGL2_inv_val K (A i) γ)) fun p q => ?_
       have h := key p q false
-      simp only [Bool.false_eq_true, ↓reduceIte] at h
+      simp only [Bool.false_eq_true] at h
       have e : (-γ).2 * ((Bmat K (A i)) p q).2 = γ.2 * ((-(Bmat K (A i))) p q).2 := by
         show -γ.2 * (Bmat K (A i) p q).2 = γ.2 * -((Bmat K (A i) p q).2)
         ring

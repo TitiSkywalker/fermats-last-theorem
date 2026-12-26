@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_comp_projMap_mul_eq_mul_comp_projMap_of_one_comp_eq
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_comp_projMap_eq_of_isOriginChartSection
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_comp_projMap_mul_eq_mul_comp_projMap_of_one_comp_eq
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_comp_projMap_eq_of_isOriginChartSection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_LevelTransport_map_relabel_eq_relabel_map
 
 set_option autoImplicit false
@@ -165,14 +169,14 @@ theorem eq_relabel_of_pins {A : Type} [CommRing A] (𝒢 : GroupLaws A)
   refine rawDrinfeldPair_ext _ _ hcg ?_ ?_
   · have e := section_eq_of_cartesian V f φ hφ hcoef hcg rfl yg.P
       (ModularCurve.LevelRelabelling.zlinComb (𝒢 T' (V.map f) hΔf) Py Qy (g 0 0) (g 1 0)) ?_
-    · simpa using e
+    · exact e
     · rw [hPg]
       simp only [eqToHom_refl, Category.id_comp]
       exact (zlinComb_comp_projMap V f φ hφ hcoef (𝒢 T V hΔ) (𝒢 T' (V.map f) hΔf) h1 Py Qy P Q hP hQ
         (g 0 0) (g 1 0)).symm
   · have e := section_eq_of_cartesian V f φ hφ hcoef hcg rfl yg.Q
       (ModularCurve.LevelRelabelling.zlinComb (𝒢 T' (V.map f) hΔf) Py Qy (g 0 1) (g 1 1)) ?_
-    · simpa using e
+    · exact e
     · rw [hQg]
       simp only [eqToHom_refl, Category.id_comp]
       exact (zlinComb_comp_projMap V f φ hφ hcoef (𝒢 T V hΔ) (𝒢 T' (V.map f) hΔf) h1 Py Qy P Q hP hQ

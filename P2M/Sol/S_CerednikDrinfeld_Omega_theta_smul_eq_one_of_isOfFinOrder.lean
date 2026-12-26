@@ -1,16 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Theorems.Thm_CerednikDrinfeld_Omega_theta_mul_theta_eq_theta
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_isUnit_coe_eq_thetaMer_apply_smul_eq_period_mul
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_forall_v_sub_lt_imp_ne_zero_of_mem_holOn
-import Theorems.Thm_CerednikDrinfeld_Omega_thetaMultipliable_of_isDiscrete_of_isExhausted
-import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_pmoebius_mem_affinoid
-import Theorems.Thm_CerednikDrinfeld_Omega_theta_self_eq_one
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
+public import Theorems.Thm_CerednikDrinfeld_Omega_theta_mul_theta_eq_theta
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_isUnit_coe_eq_thetaMer_apply_smul_eq_period_mul
+public import Theorems.Thm_CerednikDrinfeld_Omega_thetaMultipliable_of_isDiscrete_of_isExhausted
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_theta_smul_eq_one_of_isOfFinOrder
 
 set_option autoImplicit false
@@ -55,7 +53,7 @@ theorem theta_pow
   induction k with
   | zero =>
     rw [pow_zero, pow_zero, map_one]
-    have : pmoebius K₀ (1 : PGL(2, K₀)) a = a := by simp [pmoebius]
+    have : pmoebius K₀ (1 : PGL(2, K₀)) a = a := by simp
     rw [this, theta_same ρ hz hz₀]
   | succ k ih =>
     have hka : pmoebius K₀ (ρ (α ^ k)) a ∈ upperHalfPlane K₀ K := pmoebius_mem_upperHalfPlane K₀ ha _
@@ -104,7 +102,7 @@ theorem solution
     intro x hx
     have hx' : ∀ γ : G, pmoebius K₀ (ρ γ) p ≠ (x : K) := fun γ h => hx ⟨γ, h⟩
     rw [hUtheta x hx, Law3UA1.theta_pow ρ hΘ hp hw x.2 hx' hwp α n, hαn, map_one]
-    have : pmoebius K₀ (1 : PGL(2, K₀)) p = p := by simp [pmoebius]
+    have : pmoebius K₀ (1 : PGL(2, K₀)) p = p := by simp
     rw [this]
     exact Law3UA1.theta_same ρ hx' hwp
 

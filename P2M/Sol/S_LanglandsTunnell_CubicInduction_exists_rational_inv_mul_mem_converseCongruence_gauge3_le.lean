@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_rational_inv_mul_mem_converseCongruence_gauge3_le
 
 set_option autoImplicit false
@@ -534,7 +540,7 @@ private theorem matrixSize_mul_le (k k' : GL (Fin 3) L) : matrixSize (k * k') �
   have a1 := l1Size_nonneg ((k⁻¹ : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L)
   have b0 := l1Size_nonneg (k' : Matrix (Fin 3) (Fin 3) L)
   have b1 := l1Size_nonneg ((k'⁻¹ : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L)
-  nlinarith [mul_nonneg a0 b1, mul_nonneg a1 b0]
+  linarith [mul_nonneg a0 b1, mul_nonneg a1 b0]
 
 end L1
 
@@ -786,8 +792,7 @@ private theorem finGauge3_ratPoint_le (hN : N.det ≠ 0) (hQ : 0 < Q) :
 private theorem archPlaceComponent3_apply (w : InfinitePlace ℚ) (g : AdelicGL 3 (𝓞 ℚ) ℚ) (i j : Fin 3) :
     ((archPlaceComponent3 ℚ w g : GL (Fin 3) w.Completion) : Matrix (Fin 3) (Fin 3) w.Completion) i j =
       ((g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) i j).1 w := by
-  simp only [archPlaceComponent3, MonoidHom.comp_apply, Matrix.GeneralLinearGroup.map_apply, archComponent3,
-    archComponentN]
+  simp only [archPlaceComponent3, MonoidHom.comp_apply, Matrix.GeneralLinearGroup.map_apply, archComponent3]
   rfl
 
 private theorem archPlaceComponent3_globalPointsGL_apply (w : InfinitePlace ℚ) (γ : GL (Fin 3) ℚ) (i j : Fin 3) :
@@ -877,7 +882,7 @@ private theorem gauge3_ratPoint_le
   have hone : (1 : ℝ) ≤ 384 * (Q : ℝ) ^ 2 * B ^ 6 := by
     have hQ2 : (1 : ℝ) ≤ (Q : ℝ) ^ 2 := one_le_pow₀ hQ1
     have hB6 : (1 : ℝ) ≤ B ^ 6 := one_le_pow₀ hB
-    nlinarith [mul_le_mul hQ2 hB6 zero_le_one (zero_le_one.trans hQ2)]
+    linarith [mul_le_mul hQ2 hB6 zero_le_one (zero_le_one.trans hQ2)]
   refine max_le hone ?_
   calc archGauge3 ℚ (globalPointsGL 3 (𝓞 ℚ) ℚ (ratPoint N Q hN hQ)) *
         finGauge3 ℚ (globalPointsGL 3 (𝓞 ℚ) ℚ (ratPoint N Q hN hQ))

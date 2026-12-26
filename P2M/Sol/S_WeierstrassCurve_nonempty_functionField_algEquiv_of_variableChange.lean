@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_Affine_adjoin_yCoord_eq_top
-import Theorems.Thm_WeierstrassCurve_Affine_finiteDimensional_ratFunc_functionField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_Affine_adjoin_yCoord_eq_top
+public import Theorems.Thm_WeierstrassCurve_Affine_finiteDimensional_ratFunc_functionField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_nonempty_functionField_algEquiv_of_variableChange
 
 set_option autoImplicit false
@@ -493,7 +498,7 @@ theorem mrtw60a_xInv_shape :
       = algebraMap F V.FunctionField (((C.u⁻¹ : Fˣ) : F) ^ 2)
         * (polyToFunctionField V X - algebraMap F V.FunctionField C.r) := by
   simp only [mrtw60a_xFwd, mrtw60a_pXFwd, VariableChange.inv_def, map_add, map_mul,
-    polyToFunctionField_C, _root_.map_neg, map_pow]
+    polyToFunctionField_C, _root_.map_neg]
   ring
 
 theorem mrtw60a_yInv_shape :
@@ -633,9 +638,9 @@ theorem mrtw60a_funHom_ext {W : Affine F} {L : Type u} [Field L] [Algebra F L]
   have hres : φ.comp (IsScalarTower.toAlgHom F W.CoordinateRing W.FunctionField)
       = ψ.comp (IsScalarTower.toAlgHom F W.CoordinateRing W.FunctionField) := by
     refine mrtw60a_coordHom_ext ?_ ?_
-    · simp only [AlgHom.comp_apply, IsScalarTower.coe_toAlgHom']
+    · simp only [AlgHom.comp_apply]
       exact hX
-    · simp only [AlgHom.comp_apply, IsScalarTower.coe_toAlgHom']
+    · simp only [AlgHom.comp_apply]
       exact hY
   have hcr : ∀ r : W.CoordinateRing,
       φ (algebraMap W.CoordinateRing W.FunctionField r)

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_RatPointHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_RatPointHom
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_frobenius_conjugate_dualPair_mem_rationalHomSet
 
 set_option autoImplicit false
@@ -34,11 +40,11 @@ theorem isRationallyRepresented_ratPointHom_frobenius (W : WeierstrassCurve κ) 
     IsRationallyRepresented κ W (W.map (frobenius κ p)) (ratPointHom (frobenius κ p) (W₀ := W)) := by
   refine ⟨C (X ^ p), 1, X ^ p, 1, ∅, Set.finite_empty, fun x y h _ => ?_⟩
   have e0 : evalEvalBC κ (1 : κ[X][Y]) x y = 1 := by
-    simp [evalEvalBC, Polynomial.evalEval]
+    simp [evalEvalBC]
   have e1 : evalEvalBC κ (C (X ^ p) : κ[X][Y]) x y / evalEvalBC κ (1 : κ[X][Y]) x y = x ^ p := by
     simp [evalEvalBC, Polynomial.evalEval]
   have e2 : evalEvalBC κ (X ^ p : κ[X][Y]) x y / evalEvalBC κ (1 : κ[X][Y]) x y = y ^ p := by
-    simp [evalEvalBC, Polynomial.evalEval]
+    simp [evalEvalBC]
   refine ⟨by rw [e0]; exact one_ne_zero, by rw [e0]; exact one_ne_zero, ?_⟩
   suffices H : ∀ a b : κ, a = x ^ p → b = y ^ p →
       ∃ h', ratPointHom (frobenius κ p) (W₀ := W) (.some x y h) = .some a b h' from H _ _ e1 e2
@@ -116,7 +122,7 @@ theorem frobConj_nsmul_id (W : WeierstrassCurve κ) (N : ℕ) :
 theorem ker_frobConj (W₁ W₂ : WeierstrassCurve κ) (ψ : W₁.toAffine.Point →+ W₂.toAffine.Point) :
     (frobConj p W₁ W₂ ψ).ker = ψ.ker.map (ratPointHom (frobenius κ p) (W₀ := W₁)) := by
   ext P
-  simp only [AddMonoidHom.mem_ker, frobConj_apply, AddSubgroup.mem_map]
+  simp only [AddMonoidHom.mem_ker, frobConj_apply]
   constructor
   · intro hP
     refine ⟨(frobPointEquiv p W₁).symm P, ?_, ratPointHom_frobPointEquiv_symm p W₁ P⟩
@@ -148,7 +154,7 @@ theorem isRationallyRepresented_of_comp_eq (W₁ W₂ : WeierstrassCurve κ)
   rw [← map_div₀ (frobenius κ p), ← map_div₀ (frobenius κ p)]
   refine ⟨(W₂.toAffine.map_nonsingular (frobenius κ p).injective _ _).mpr h', ?_⟩
   have hβP := DFunLike.congr_fun hβ (.some x₀ y₀ h₀)
-  simp only [AddMonoidHom.coe_comp, Function.comp_apply] at hβP
+  simp only [AddMonoidHom.coe_comp] at hβP
   calc β (.some (frobenius κ p x₀) (frobenius κ p y₀) h)
       = β (ratPointHom (frobenius κ p) (W₀ := W₁) (.some x₀ y₀ h₀)) := rfl
     _ = ratPointHom (frobenius κ p) (W₀ := W₂) (α (.some x₀ y₀ h₀)) := hβP
@@ -169,7 +175,7 @@ theorem mem_rationalHomSet_of_comp_eq (W₁ W₂ : WeierstrassCurve κ)
     obtain ⟨Q, rfl⟩ := (ratPointHom_frobenius_bijective p W₁).2 P
     have hβQ := DFunLike.congr_fun hβ Q
     have hα0 : α Q = 0 := by rw [hα]; rfl
-    simp only [AddMonoidHom.coe_comp, Function.comp_apply, hα0, map_zero] at hβQ
+    simp only [AddMonoidHom.coe_comp, Function.comp_apply, hα0] at hβQ
     rw [hβQ]
     rfl
   · exact Or.inr (isRationallyRepresented_of_comp_eq p W₁ W₂ α hα β hβ)

@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_QAdicPlace
-import Definitions.Def_AlgebraicCurve_CurveModel
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_powerSeries_map_eq_ffEquiv_symm_of_placeOfPoint_eq_cuspInftyFull
+module
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_powerSeries_map_eq_ffEquiv_symm_of_placeOfPoint_eq_cuspInftyFull
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open AlgebraicGeometry
 theorem ModularCurve.exists_powerSeries_map_eq_ffEquiv_symm_of_placeOfPoint_eq_cuspInftyFull

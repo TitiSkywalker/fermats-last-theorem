@@ -1,25 +1,30 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Theorems.Thm_AutomorphicForm_norm_apply_sq_le_localHaar_doubleCoset_mul_norm_det
-import Theorems.Thm_AutomorphicForm_mem_semiLocalIntegralSet_iff_and_semiLocalHaar_doubleCoset_localEmbed_eq_localHaar_and_map_baseChangeAlgEquiv_eq_smul_pi
-import Theorems.Thm_AutomorphicForm_sigmaAdelicAct_mem_adelicMaximalCompact_and_integral_maximalCompactHaar_comp_sigmaAdelicAct
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Theorems.Thm_AutomorphicForm_norm_apply_sq_le_localHaar_doubleCoset_mul_norm_det
+public import Theorems.Thm_AutomorphicForm_mem_semiLocalIntegralSet_iff_and_semiLocalHaar_doubleCoset_localEmbed_eq_localHaar_and_map_baseChangeAlgEquiv_eq_smul_pi
+public import Theorems.Thm_AutomorphicForm_sigmaAdelicAct_mem_adelicMaximalCompact_and_integral_maximalCompactHaar_comp_sigmaAdelicAct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_norm_div_window_of_doubleCoset_apply_borel_mul_maximalCompact_ne_zero
 
 set_option autoImplicit false
@@ -175,10 +180,10 @@ theorem logs_of_sq_le {a b e μ : ℝ} (ha : 0 < a) (hb : 0 < b) (he : 0 ≤ e) 
   have hab : 0 < a * b := mul_pos ha hb
 
   have hale : a ≤ μ * b := by
-    have : a * a ≤ (μ * b) * a := by nlinarith
+    have : a * a ≤ (μ * b) * a := by linarith
     exact le_of_mul_le_mul_right this ha
   have hble : b ≤ μ * a := by
-    have : b * b ≤ (μ * a) * b := by nlinarith
+    have : b * b ≤ (μ * a) * b := by linarith
     exact le_of_mul_le_mul_right this hb
 
   have hele : e ≤ μ * a := by
@@ -215,7 +220,7 @@ theorem auxT (L : Type) [Field L] [NumberField L] (w : HeightOneSpectrum (𝓞 L
   rw [hμ] at hμ1 hμtop hbound
   have hμr1 : 1 ≤ μ.toReal := by
     have := (ENNReal.toReal_le_toReal (by simp) hμtop.ne).2 hμ1
-    simpa using this
+    exact this
   have hlogμ := Real.log_nonneg hμr1
   obtain ⟨-, hsq⟩ := hbound _ hg
   obtain ⟨h00, h11, -, -, hdet⟩ := triangular_facts _ h10
@@ -242,7 +247,7 @@ theorem auxT' (L : Type) [Field L] [NumberField L] (w : HeightOneSpectrum (𝓞 
     |Real.log ‖b / a‖| ≤ 1 * (1 + Real.log μ.toReal) ∧ Real.posLog ‖e / a‖ ≤ 1 * (1 + Real.log μ.toReal) := by
   have hμr1 : 1 ≤ μ.toReal := by
     have := (ENNReal.toReal_le_toReal (by simp) hμtop.ne).2 hμ1
-    simpa using this
+    exact this
   have hlogμ := Real.log_nonneg hμr1
   obtain ⟨n00, n11, n01⟩ := norm_diag_eq_one_of_mem_KL L w hg h10
   rw [ha] at n00

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VeluPointMap2
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_variableChange_eq_veluQuotient2_veluQuotient2_comp_eq_two_smul
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VeluPointMap2
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_variableChange_eq_veluQuotient2_veluQuotient2_comp_eq_two_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] WeierstrassCurve.veluQuotient2_isShortNF WeierstrassCurve.instIsShortNFMk
 attribute [-simp] WeierstrassCurve.vcInvEmbedding_apply
 

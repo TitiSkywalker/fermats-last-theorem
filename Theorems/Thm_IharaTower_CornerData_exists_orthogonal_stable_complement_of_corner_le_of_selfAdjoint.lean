@@ -1,6 +1,12 @@
-import Definitions.Def_CohCarrier_LevelPairing
-import P2M.Util
-import P2M.Sol.S_IharaTower_CornerData_exists_orthogonal_stable_complement_of_corner_le_of_selfAdjoint
+module
+public import Definitions.Def_CohCarrier_LevelPairing
+public import P2M.Util
+public import P2M.Sol.S_IharaTower_CornerData_exists_orthogonal_stable_complement_of_corner_le_of_selfAdjoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

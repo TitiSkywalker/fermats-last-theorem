@@ -1,17 +1,16 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_CerednikDrinfeld_Ribbon
-import Theorems.Thm_CerednikDrinfeld_Omega_isSchottky_map_of_relIndex_ne_zero_of_forall_isOfFinOrder
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_algebraMap_of_forall_smul_eq_of_forall_exists_smul_mem_affinoid
-import Mathlib
-import Theorems.Thm_CerednikDrinfeld_Mumford_exists_monoidHom_ker_eq_typePreserving_and_index_dvd_two
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_CerednikDrinfeld_Omega_isSchottky_map_of_relIndex_ne_zero_of_forall_isOfFinOrder
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_algebraMap_of_forall_smul_eq_of_forall_exists_smul_mem_affinoid
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_forall_exists_smul_mem_affinoid_of_relIndex_ne_zero
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq
 
@@ -454,7 +453,7 @@ theorem exists_forall_exists_smul_mem_affinoid [Finite (IsLocalRing.ResidueField
       moebius_denom_ne_zero_of_mem K₀ hwΩ gm
     rw [hg, pmoebius_mk K₀ gm w hden, moebius]
     simp only [gm, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.GeneralLinearGroup.val_mk',
-      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+      Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
       Matrix.empty_val', map_zero, map_one, zero_mul, zero_add, div_one]
     rw [hwdef, mul_div_cancel₀ _ hcK, sub_add_cancel]
 
@@ -477,7 +476,7 @@ theorem exists_forall_exists_smul_mem_affinoid [Finite (IsLocalRing.ResidueField
   rw [hcoe]
   have h3 : pmoebius K₀ h w ∈ affinoid ϖ 3 := by
     have := pmoebius_mem_affinoid_of_smul_stdVertex_eq ϖ hR₀ h hhv hw
-    simpa using this
+    exact this
   exact affinoid_mono ϖ (Finset.le_sup (Finset.mem_univ q)) (hsh q h3)
 
 end Cocompact
@@ -533,7 +532,7 @@ theorem finite_quotVert_map
   have hhG : (((h : ↥(Γ''.subgroupOf Γ)) : ↥Γ) : G) ∈ Γ'' := Subgroup.mem_subgroupOf.mp h.2
   have hcoe : ((c.out : ↥Γ) : G) = ((γ₁ : ↥Γ) : G) * (((h : ↥(Γ''.subgroupOf Γ)) : ↥Γ) : G) := by
     have := congrArg (fun x : ↥Γ => (x : G)) hh
-    simpa using this
+    exact this
   refine ⟨(q, c), ?_⟩
 
   show Quotient.mk _ ((((c.out : ↥Γ) : G))⁻¹ • q.out) = Quotient.mk _ u

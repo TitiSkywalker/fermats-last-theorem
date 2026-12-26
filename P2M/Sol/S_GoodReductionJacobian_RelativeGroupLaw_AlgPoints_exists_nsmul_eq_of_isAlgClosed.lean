@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAlgPointsV2
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_surjective_of_isAlgClosed_of_connectedSpace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAlgPointsV2
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_surjective_of_isAlgClosed_of_connectedSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_AlgPoints_exists_nsmul_eq_of_isAlgClosed
 
 set_option autoImplicit false
@@ -20,7 +25,7 @@ theorem solution
   haveI : ConnectedSpace A := by
     have hcon := hA.connectedFibres default
     have huniv : f.base ⁻¹' {(default : ↥(Spec (CommRingCat.of k)))} = Set.univ := by
-      ext x; simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_univ, iff_true]; exact Subsingleton.elim _ _
+      ext x; simp only [Set.mem_singleton_iff, Set.mem_univ, iff_true]; exact Subsingleton.elim _ _
     rw [huniv] at hcon
     haveI : PreconnectedSpace A := ⟨hcon.isPreconnected⟩
     haveI : Nonempty A := Set.nonempty_iff_univ_nonempty.mpr hcon.nonempty

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemilinearAut_existsUnique_baseAut_eq_smul_algebraMap_eq_of_constantFieldExtension
 
 open AlgebraicCurve
@@ -30,7 +35,7 @@ noncomputable def twistHom (σ : K' ≃+* K') (φ : F ≃+* F)
 theorem twistHom_tmul (σ : K' ≃+* K') (φ : F ≃+* F)
     (h : ∀ a : K, ∀ c : K', ∀ y : F, σ (a • c) ⊗ₜ[K] φ y = σ c ⊗ₜ[K] φ (a • y)) (c : K') (y : F) :
     twistHom σ φ h (c ⊗ₜ y) = σ c ⊗ₜ φ y := by
-  simp [twistHom, TensorProduct.liftAddHom_tmul]
+  simp [twistHom]
 
 include hτ in
 theorem twist_compat : ∀ a : K, ∀ c : K', ∀ y : F,

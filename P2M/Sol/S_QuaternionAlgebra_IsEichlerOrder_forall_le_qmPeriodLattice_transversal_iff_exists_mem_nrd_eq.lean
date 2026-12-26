@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsOrder_qmPeriodMap_injective_and_exists_basis_qmPeriodLattice_eq_span
-import Theorems.Thm_QuaternionAlgebra_denom_smul_qmPeriodMap_smul_eq_and_denom_smul_qmPeriodLattice_smul_eq
-import Theorems.Thm_QuaternionAlgebra_det_eq_nrd_of_injective
-import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
-import Theorems.Thm_QuaternionAlgebra_nrd_mul
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import Theorems.Thm_QuaternionAlgebra_relIndex_span_mul_eq_sq_of_nrd_eq
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_mem_nrd_eq_forall_mem_iff_mul_of_relIndex_eq_sq_of_transversal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_qmPeriodMap_injective_and_exists_basis_qmPeriodLattice_eq_span
+public import Theorems.Thm_QuaternionAlgebra_denom_smul_qmPeriodMap_smul_eq_and_denom_smul_qmPeriodLattice_smul_eq
+public import Theorems.Thm_QuaternionAlgebra_det_eq_nrd_of_injective
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
+public import Theorems.Thm_QuaternionAlgebra_nrd_mul
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
+public import Theorems.Thm_QuaternionAlgebra_relIndex_span_mul_eq_sq_of_nrd_eq
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_mem_nrd_eq_forall_mem_iff_mul_of_relIndex_eq_sq_of_transversal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsEichlerOrder_forall_le_qmPeriodLattice_transversal_iff_exists_mem_nrd_eq
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -26,9 +31,9 @@ theorem a_ne_zero {a b : ℚ} {q q' : ℕ} [Fact q.Prime] (hB : IsIndefiniteRami
   intro ha
   have hu := QuaternionAlgebra.IsIndefiniteRamifiedExactlyAt.isUnit_of_ne_zero hB (⟨0, 1, 0, 0⟩ : ℍ[ℚ, a, b]) (by
     intro h; have := congrArg QuaternionAlgebra.imI h; simp at this)
-  have hn : nrd (⟨0, 1, 0, 0⟩ : ℍ[ℚ, a, b]) = 0 := by simp [nrd, ha]
+  have hn : nrd (⟨0, 1, 0, 0⟩ : ℍ[ℚ, a, b]) = 0 := by simp [ha]
   obtain ⟨u, hu'⟩ := hu
-  have h1 : nrd ((u : ℍ[ℚ, a, b]) * ((u⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b])) = 1 := by rw [Units.mul_inv]; simp [nrd]
+  have h1 : nrd ((u : ℍ[ℚ, a, b]) * ((u⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b])) = 1 := by rw [Units.mul_inv]; simp
   rw [QuaternionAlgebra.nrd_mul, hu', hn, zero_mul] at h1
   exact zero_ne_one h1
 
@@ -36,9 +41,9 @@ theorem b_ne_zero {a b : ℚ} {q q' : ℕ} [Fact q.Prime] (hB : IsIndefiniteRami
   intro hb
   have hu := QuaternionAlgebra.IsIndefiniteRamifiedExactlyAt.isUnit_of_ne_zero hB (⟨0, 0, 1, 0⟩ : ℍ[ℚ, a, b]) (by
     intro h; have := congrArg QuaternionAlgebra.imJ h; simp at this)
-  have hn : nrd (⟨0, 0, 1, 0⟩ : ℍ[ℚ, a, b]) = 0 := by simp [nrd, hb]
+  have hn : nrd (⟨0, 0, 1, 0⟩ : ℍ[ℚ, a, b]) = 0 := by simp [hb]
   obtain ⟨u, hu'⟩ := hu
-  have h1 : nrd ((u : ℍ[ℚ, a, b]) * ((u⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b])) = 1 := by rw [Units.mul_inv]; simp [nrd]
+  have h1 : nrd ((u : ℍ[ℚ, a, b]) * ((u⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b])) = 1 := by rw [Units.mul_inv]; simp
   rw [QuaternionAlgebra.nrd_mul, hu', hn, zero_mul] at h1
   exact zero_ne_one h1
 
@@ -66,7 +71,7 @@ theorem span_image_mul_toAddSubgroup {a b : ℚ} (Λ : Submodule ℤ ℍ[ℚ, a,
     (Submodule.span ℤ ((fun y : ℍ[ℚ, a, b] => y * t) '' (Λ : Set ℍ[ℚ, a, b]))).toAddSubgroup =
       Λ.toAddSubgroup.map (AddMonoidHom.mulRight t) := by
   have h1 : (fun y : ℍ[ℚ, a, b] => y * t) = ⇑(LinearMap.mulRight ℤ t) := by
-    funext y; simp [LinearMap.mulRight_apply]
+    funext y; simp
   rw [h1, Submodule.span_image, Submodule.span_eq, Submodule.map_toAddSubgroup]
   rfl
 
@@ -165,7 +170,7 @@ theorem solution
         have h1 : M.toAddSubgroup = J.toAddSubgroup.map
             ((qmPeriodMap ι τ : ℍ[ℚ, a, b] →ₗ[ℤ] (Fin 2 → ℂ)) : ℍ[ℚ, a, b] →+ (Fin 2 → ℂ)) := by
           ext v
-          simp only [Submodule.mem_toAddSubgroup, AddSubgroup.mem_map, LinearMap.toAddMonoidHom_coe]
+          simp only [Submodule.mem_toAddSubgroup, LinearMap.toAddMonoidHom_coe]
           exact hJmap v
         have h2 : (qmPeriodLattice ι Λ τ).toAddSubgroup =
             Λ.toAddSubgroup.map ((qmPeriodMap ι τ : ℍ[ℚ, a, b] →ₗ[ℤ] (Fin 2 → ℂ)) : ℍ[ℚ, a, b] →+ (Fin 2 → ℂ)) := rfl
@@ -231,7 +236,7 @@ theorem solution
         have hMeq : M.toAddSubgroup = (Λ.toAddSubgroup.map (AddMonoidHom.mulRight t)).map
             ((qmPeriodMap ι τ : ℍ[ℚ, a, b] →ₗ[ℤ] (Fin 2 → ℂ)) : ℍ[ℚ, a, b] →+ (Fin 2 → ℂ)) := by
           ext v
-          simp only [Submodule.mem_toAddSubgroup, AddSubgroup.mem_map, AddMonoidHom.mulRight_apply,
+          simp only [AddSubgroup.mem_map, AddMonoidHom.mulRight_apply,
             LinearMap.toAddMonoidHom_coe, exists_exists_and_eq_and]
           exact hM v
         have hLeq : (qmPeriodLattice ι Λ τ).toAddSubgroup =

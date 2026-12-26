@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_X1
-import Theorems.Thm_ModularCurve_FullLevel_exists_monoidHom_gamma0_algEquiv_slash_floor_enum_ker_xH_of_eq_two
-import Theorems.Thm_ModularCurve_FullLevel_exists_integralForms_levelH_coeff_zero_eq_zero_isIntegralElem_slash_isUnit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Theorems.Thm_ModularCurve_FullLevel_exists_monoidHom_gamma0_algEquiv_slash_floor_enum_ker_xH_of_eq_two
+public import Theorems.Thm_ModularCurve_FullLevel_exists_integralForms_levelH_coeff_zero_eq_zero_isIntegralElem_slash_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_mem_chartAlgInf_coeff_zero_eq_zero_forall_algEquiv_coeff_zero_ne_xH_of_eq_two
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.jqNModC_one ModularCurve.qExpandAlgHomC_apply WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero
@@ -29,11 +32,11 @@ theorem intSeriesC_ne_zero (K : Type) [Field K] [CharZero K] {p : PowerSeries �
   have h1 := congrArg (fun x : LaurentSeries K => x.coeff (n : ℤ)) h
   simp only [intSeriesC, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map, HahnSeries.coeff_zero,
     Int.coe_castRingHom, Int.cast_eq_zero] at h1
-  simpa using h1
+  exact h1
 
 theorem intSeriesC_coeff_natCast (K : Type) [Field K] (p : PowerSeries ℤ) (n : ℕ) :
     (intSeriesC K p).coeff (n : ℤ) = ((PowerSeries.coeff n p : ℤ) : K) := by
-  simp [intSeriesC, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map]
+  simp [intSeriesC, HahnSeries.ofPowerSeries_apply_coeff]
 
 theorem intSeriesC_coeff_of_neg (K : Type) [Field K] (p : PowerSeries ℤ) {n : ℤ} (hn : n < 0) :
     (intSeriesC K p).coeff n = 0 := by
@@ -104,7 +107,7 @@ theorem solution
 
     let θ : Polynomial ℤ →+* ↥K := (Polynomial.aeval (R := ℤ) ((j : ↥K)⁻¹)).toRingHom
     have hθ : (algebraMap ↥(Algebra.adjoin A ({(j : ↥K)⁻¹} : Set ↥K)) ↥K).comp ψ = θ := by
-      refine Polynomial.ringHom_ext (fun n => by simp [ψ, θ]) ?_
+      refine Polynomial.ringHom_ext (fun n => by simp [θ]) ?_
       simp [ψ, θ, Polynomial.aeval_X]
     rw [Polynomial.eval₂_eq_eval_map, Polynomial.map_map, hθ, ← Polynomial.eval₂_eq_eval_map]
 
@@ -113,8 +116,8 @@ theorem solution
     apply hι
     rw [map_zero, Polynomial.hom_eval₂]
     have hcomp : ι.comp θ = (ModularCurve.coeffEmb L).comp (Polynomial.eval₂RingHom (algebraMap ℤ (LaurentSeries ℚ)) (ModularCurve.jq)⁻¹) := by
-      refine Polynomial.ringHom_ext (fun n => by simp [ι, θ]) ?_
-      simp only [RingHom.coe_comp, Function.comp_apply, θ, ι, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
+      refine Polynomial.ringHom_ext (fun n => by simp [θ]) ?_
+      simp only [RingHom.coe_comp, Function.comp_apply, θ, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
         Polynomial.aeval_X, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, map_inv₀, hj.symm]
       rfl
     have hιb : ι b = ModularCurve.coeffEmb L (intSeriesC ℚ h) := by rw [coeffEmb_intSeriesC]; rfl

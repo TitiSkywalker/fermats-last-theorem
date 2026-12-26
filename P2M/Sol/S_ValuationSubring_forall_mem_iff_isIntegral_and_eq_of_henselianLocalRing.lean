@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite
-import Theorems.Thm_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite
+public import Theorems.Thm_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_forall_mem_iff_isIntegral_and_eq_of_henselianLocalRing
 
 namespace HensUniq
@@ -143,7 +148,7 @@ lemma isIntegral_inv_of_valuation_eq_one (O : ValuationSubring K) [HenselianLoca
   have htL : (t : L) = s⁻¹ := by
     have h1 : s * (t : L) = 1 := by
       have := congrArg (fun z : S => (z : L)) ht
-      simpa using this
+      exact this
     field_simp
     simpa [mul_comm] using h1
   rw [← htL]

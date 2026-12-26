@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Theorems.Thm_groupCohomology_finite_groupCohomology_succ_of_moduleFinite_int
-import Theorems.Thm_Rep_card_smul_eq_zero_of_tateCohomology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Theorems.Thm_groupCohomology_finite_groupCohomology_succ_of_moduleFinite_int
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_finite_tateCohomology_of_moduleFinite
 attribute [-simp] Rep.coe_tateδneg2_apply
 

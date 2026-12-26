@@ -1,9 +1,14 @@
-import Definitions.Def_CohCarrier_Inst
-import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
-import Theorems.Thm_CohCarrier_heckeT_diamondRaw_comm
-import Theorems.Thm_CohCarrier_diamondRaw_comm
-import Theorems.Thm_CohCarrier_exists_gamma0_lift_dvd
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Inst
+public import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
+public import Theorems.Thm_CohCarrier_heckeT_diamondRaw_comm
+public import Theorems.Thm_CohCarrier_diamondRaw_comm
+public import Theorems.Thm_CohCarrier_exists_gamma0_lift_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_opFamily_comm
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex
 attribute [-simp] CohCarrier.uMat_apply_10 CohCarrier.rightQuotEquivOfDvd_apply CohCarrier.uMat_apply_11 CohCarrier.uMat_apply_01 CohCarrier.uMat_apply_00 CohCarrier.coe_uElt

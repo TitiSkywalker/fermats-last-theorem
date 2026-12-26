@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Complex_integral_ball_eq_integral_smul_circleMap
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Complex_integral_ball_eq_integral_smul_circleMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Complex.integral_ball_eq_integral_smul_circleMap {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (f : ℂ → E) (c : ℂ) (R : ℝ) :

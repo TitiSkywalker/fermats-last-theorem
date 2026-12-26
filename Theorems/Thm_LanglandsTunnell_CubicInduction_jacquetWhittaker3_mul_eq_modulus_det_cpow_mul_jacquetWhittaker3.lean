@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_jacquetWhittaker3_mul_eq_modulus_det_cpow_mul_jacquetWhittaker3
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_jacquetWhittaker3_mul_eq_modulus_det_cpow_mul_jacquetWhittaker3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

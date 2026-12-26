@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Mathlib.RingTheory.TensorProduct.MvPolynomial
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_isPullback_map
 
 set_option autoImplicit false
@@ -271,7 +276,7 @@ theorem awayMapX_chart_compat :
             : MvPolynomial {k // k ≠ j} A →ₐ[R] Away 𝒜A (X j))
           (MvPolynomial.mapAlgHom (Algebra.ofId R A)) := by
   refine MvPolynomial.algHom_ext fun k => ?_
-  simp only [AlgHom.comp_apply, AlgHom.coe_coe, MvPolynomial.mapAlgHom_apply,
+  simp only [AlgHom.comp_apply, MvPolynomial.mapAlgHom_apply,
     MvPolynomial.map_X, awayMapXₐ, AlgHom.coe_mk]
   erw [awayChartEquiv_X (S := R) n j k]
   rw [awayMapX_ratio]
@@ -349,14 +354,12 @@ def awayMvPolyBaseChangeEquiv :
 theorem awayMvPolyBaseChangeEquiv_tmul_one (x : Away 𝒜R (MvPolynomial.X j)) :
     awayMvPolyBaseChangeEquiv R A n j (x ⊗ₜ 1)
       = awayMapX R A n j x := by
-  simp [awayMvPolyBaseChangeEquiv, RingEquiv.ofBijective,
-    Algebra.TensorProduct.productMap_apply_tmul, awayMapXₐ]
+  simp [awayMvPolyBaseChangeEquiv, Algebra.TensorProduct.productMap_apply_tmul, awayMapXₐ]
 
 theorem awayMvPolyBaseChangeEquiv_one_tmul (a : A) :
     awayMvPolyBaseChangeEquiv R A n j (1 ⊗ₜ a)
       = algebraMap A (Away 𝒜A (X j)) a := by
-  simp [awayMvPolyBaseChangeEquiv, RingEquiv.ofBijective,
-    Algebra.TensorProduct.productMap_apply_tmul, incAₐ]
+  simp [awayMvPolyBaseChangeEquiv, Algebra.TensorProduct.productMap_apply_tmul, incAₐ]
 
 end AwayBC
 
@@ -371,7 +374,7 @@ theorem awayMap_fromZero_compat (s : MvPolynomial (Fin (n + 1)) R) :
   show (Localization.mk _ _ : Localization.Away ((mvMapGraded R A n) s))
     = Localization.mk _ _
   refine Localization.mk_eq_mk_iff.mpr (Localization.r_of_eq ?_)
-  simp [grad0Equiv, mvMapGraded, MvPolynomial.map_C]
+  simp [grad0Equiv, mvMapGraded]
 
 theorem w_chart {d : ℕ} (hd : 0 < d)
     (s : MvPolynomial (Fin (n + 1)) R) (hs : s ∈ 𝒜R d) :
@@ -452,8 +455,7 @@ theorem isPullback_map' :
       simp only [chartIso, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_hom,
         Iso.op_hom, Scheme.Pullback.openCoverOfLeft_f, pullback.congrHom_inv, Category.assoc]
       erw [pullback.lift_fst, pullback.lift_fst_assoc]
-      simp only [Category.comp_id, Category.id_comp, Category.assoc,
-        affineOpenCover_f]
+      simp only [Category.comp_id, Category.id_comp, Category.assoc]
       rw [pullbackSpecIso_inv_fst_assoc,
         show Scheme.Spec.map
             (awayMvPolyBaseChangeEquiv R A n j).toCommRingCatIso.hom.op
@@ -467,9 +469,9 @@ theorem isPullback_map' :
     ·
       rw [Category.assoc, hc, pullback.lift_snd, awayι_comp_π A n j]
       simp only [chartIso, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_hom,
-        Iso.op_hom, Scheme.Pullback.openCoverOfLeft_f, pullback.congrHom_inv, Category.assoc]
+        Iso.op_hom, pullback.congrHom_inv, Category.assoc]
       erw [pullback.lift_snd, pullback.lift_snd_assoc]
-      simp only [Category.comp_id, Category.id_comp, Category.assoc]
+      simp only [Category.comp_id, Category.id_comp]
       rw [pullbackSpecIso_inv_snd,
         show Scheme.Spec.map
             (awayMvPolyBaseChangeEquiv R A n j).toCommRingCatIso.hom.op

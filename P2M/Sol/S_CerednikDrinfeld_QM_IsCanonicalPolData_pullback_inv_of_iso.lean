@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_pullback_inv_of_iso
-import Theorems.Thm_AlgebraicGeometry_Polarisation_kernelIsTwoTorsion_pullback_inv_of_iso_of_isInvertible
-import Theorems.Thm_AlgebraicGeometry_Polarisation_exists_faithfullyFlat_kernelTrivial_locIsoOnBase_pullback_inv_of_iso
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_pullback_inv_of_iso
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_kernelIsTwoTorsion_pullback_inv_of_iso_of_isInvertible
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_exists_faithfullyFlat_kernelTrivial_locIsoOnBase_pullback_inv_of_iso
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsCanonicalPolData_pullback_inv_of_iso
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ theorem comp_negMor {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of S)} (L : Re
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (x : SchemeHomOver t f) :
     x.1 ≫ negMor f L = (L.inv t x).1 := by
   have h := schemeHomOverComp_inv L f t x.1 x.2 (idPt f)
-  have h2 : schemeHomOverComp x.1 x.2 (idPt f) = x := by apply Subtype.ext; simp [schemeHomOverComp, idPt]
+  have h2 : schemeHomOverComp x.1 x.2 (idPt f) = x := by apply Subtype.ext; simp [idPt]
   rw [h2] at h
   have := congrArg Subtype.val h
   simpa [schemeHomOverComp, negMor] using this

@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_SpecialisationBridge
-import P2M.Util
-import P2M.Sol.S_ModularCurve_B3_b3_specialisationEquivariance
+module
+public import Definitions.Def_ModularCurve_SpecialisationBridge
+public import P2M.Sol.S_ModularCurve_B3_b3_specialisationEquivariance
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve ModularCurve.TatePoint ModularCurve.B3
 theorem ModularCurve.B3.b3_specialisationEquivariance (p : ℕ) [Fact p.Prime] [NeZero p] (j₀ : Qbar) :

@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_C8Character
-import Definitions.Def_LanglandsTunnell_QuatH
+module
+public import Definitions.Def_LanglandsTunnell_C8Character
+public import Definitions.Def_LanglandsTunnell_QuatH
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -50,11 +56,11 @@ private def redc (z : ℤ√(-2)) : ZMod 3 := ((z.re - z.im : ℤ) : ZMod 3)
 
 private theorem red_eq_redc (z : ℤ√(-2)) : FLT.ExplicitLift.red z = redc z := by
   rw [show z = ⟨z.re, z.im⟩ from rfl]
-  simp [FLT.ExplicitLift.red, redc, Zsqrtd.lift, sub_eq_add_neg]
+  simp [FLT.ExplicitLift.red, redc, sub_eq_add_neg]
 
 private theorem map_red_eq_map_redc (M : Lift48.Mat) : M.map FLT.ExplicitLift.red = M.map redc := by
   ext i j
-  simp [Matrix.map_apply, red_eq_redc]
+  simp [red_eq_redc]
 
 private theorem nodup_P16 : Lift48.P16.Nodup := by decide
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_taylorShift_X_sub_C
 
 set_option autoImplicit false
@@ -25,13 +31,13 @@ theorem solution {L : Type*} [NontriviallyNormedField L] [CompleteSpace L] [IsUl
   rcases n with _ | n
   ·
     rw [tsum_eq_sum (s := {0, 1}) (fun k hk => by
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hk
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hk
       have h2 : 2 ≤ 0 + k := by omega
       simp only [map_sub, PowerSeries.coeff_X, PowerSeries.coeff_C]
       rw [if_neg (by omega), if_neg (by omega)]
       simp)]
     rw [Finset.sum_pair (by norm_num)]
-    simp [PowerSeries.coeff_X, PowerSeries.coeff_C]
+    simp [PowerSeries.coeff_X]
     ring
   · rcases n with _ | n
     ·
@@ -39,7 +45,7 @@ theorem solution {L : Type*} [NontriviallyNormedField L] [CompleteSpace L] [IsUl
         simp only [map_sub, PowerSeries.coeff_X, PowerSeries.coeff_C]
         rw [if_neg (by omega), if_neg (by omega)]
         simp)]
-      simp [PowerSeries.coeff_X, PowerSeries.coeff_C]
+      simp [PowerSeries.coeff_C]
     ·
       have hzero : (fun k : ℕ => PowerSeries.coeff (n + 1 + 1 + k) (PowerSeries.X - PowerSeries.C w)
           * ((n + 1 + 1 + k).choose (n + 1 + 1) : L) * a ^ k) = fun _ => 0 := by

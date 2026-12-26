@@ -1,6 +1,12 @@
-import Mathlib.Analysis.Complex.Basic
-import Definitions.Def_LanglandsTunnell_ConverseData
-import P2M.Util
+module
+public import Mathlib.Analysis.Complex.Basic
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_units_eq_one_of_forall_zpow_norm_sub_one_lt
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ private theorem eq_zero_of_abs_le_pi_of_forall_cos_pos (t : ℝ) (htpi : |t| ≤
   rw [Nat.cast_sub hpos, Nat.cast_one] at hprev
   have hlt : (Nat.find hex : ℝ) * |t| < Real.pi / 2 + |t| := by
     have := not_le.mp hprev
-    nlinarith
+    linarith
   have hle : (Nat.find hex : ℝ) * |t| ≤ Real.pi + Real.pi / 2 := by linarith
   have := Real.cos_nonpos_of_pi_div_two_le_of_le hspec hle
   linarith [hcos (Nat.find hex)]

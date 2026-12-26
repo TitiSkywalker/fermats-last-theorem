@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_Etale_existsUnique_algHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing
-import Theorems.Thm_Algebra_Etale_exists_free_nonempty_algEquiv_baseChange_residueField_of_isLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Etale_existsUnique_algHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing
+public import Theorems.Thm_Algebra_Etale_exists_free_nonempty_algEquiv_baseChange_residueField_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_etale_nonempty_bialgEquiv_baseChange_residueField_of_henselianLocalRing
 
 set_option autoImplicit false
@@ -44,7 +49,7 @@ theorem exists_lift (ψbar : 𝕜 ⊗[R] E →ₐ[𝕜] 𝕜 ⊗[R] C) :
     Algebra.Etale.existsUnique_algHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing R E C ψbar
   refine ⟨ψ, fun e => ?_⟩
   have := congrArg (fun F => F ((1 : 𝕜) ⊗ₜ[R] e)) hψ
-  simpa using this
+  exact this
 
 end lift
 
@@ -88,7 +93,7 @@ noncomputable def gammaHom : 𝕜 ⊗[R] (X ⊗[R] Y) →ₐ[𝕜] X₀ ⊗[𝕜
 
 @[scoped simp] theorem gammaHom_tmul (c : 𝕜) (x : X) (y : Y) :
     gammaHom α β (c ⊗ₜ[R] (x ⊗ₜ[R] y)) = c • (α ((1 : 𝕜) ⊗ₜ[R] x) ⊗ₜ[𝕜] β ((1 : 𝕜) ⊗ₜ[R] y)) := by
-  simp [gammaHom, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply, Algebra.smul_def]
+  simp [gammaHom, Algebra.ofId_apply, Algebra.smul_def]
 
 noncomputable def gammaInv : X₀ ⊗[𝕜] Y₀ →ₐ[𝕜] 𝕜 ⊗[R] (X ⊗[R] Y) :=
   Algebra.TensorProduct.lift
@@ -104,7 +109,7 @@ theorem gammaInv_tmul_one (a : X₀) :
     gammaInv α β (a ⊗ₜ[𝕜] (1 : Y₀)) =
       Algebra.TensorProduct.map (AlgHom.id 𝕜 𝕜) (Algebra.TensorProduct.includeLeft : X →ₐ[R] X ⊗[R] Y)
         (α.symm a) := by
-  simp [gammaInv, Algebra.TensorProduct.lift_tmul]
+  simp [gammaInv]
 
 omit [Algebra R X₀] [IsScalarTower R (IsLocalRing.ResidueField R) X₀]
   [Algebra R Y₀] [IsScalarTower R (IsLocalRing.ResidueField R) Y₀] in
@@ -112,7 +117,7 @@ theorem gammaInv_one_tmul (b : Y₀) :
     gammaInv α β ((1 : X₀) ⊗ₜ[𝕜] b) =
       Algebra.TensorProduct.map (AlgHom.id 𝕜 𝕜) ((Algebra.TensorProduct.includeRight : Y →ₐ[R] X ⊗[R] Y))
         (β.symm b) := by
-  simp [gammaInv, Algebra.TensorProduct.lift_tmul]
+  simp [gammaInv]
 
 theorem gammaInv_comp_gammaHom : (gammaInv α β).comp (gammaHom α β) = AlgHom.id 𝕜 _ := by
   apply Algebra.TensorProduct.ext
@@ -332,7 +337,7 @@ theorem coassoc₀ (a : E₀) :
       (Coalgebra.comul (R := 𝕜) (A := E₀)).lTensor E₀ z := fun z => by
     induction z using TensorProduct.induction_on with
     | zero => simp
-    | tmul x y => simp [LinearMap.lTensor_tmul]
+    | tmul x y => simp
     | add u v hu hv => rw [map_add, map_add, hu, hv]
   rw [h1, h2, ← h]
   rfl
@@ -401,7 +406,7 @@ theorem rTensor_counit₀ (a : E₀) :
   rw [← h]
   induction (Coalgebra.comul (R := 𝕜) a) using TensorProduct.induction_on with
   | zero => simp
-  | tmul x y => simp [LinearMap.rTensor_tmul]
+  | tmul x y => simp
   | add u v hu hv => rw [map_add, map_add, hu, hv]
 
 omit [Algebra R E₀] [IsScalarTower R (IsLocalRing.ResidueField R) E₀] in
@@ -413,7 +418,7 @@ theorem lTensor_counit₀ (a : E₀) :
   rw [← h]
   induction (Coalgebra.comul (R := 𝕜) a) using TensorProduct.induction_on with
   | zero => simp
-  | tmul x y => simp [LinearMap.lTensor_tmul]
+  | tmul x y => simp
   | add u v hu hv => rw [map_add, map_add, hu, hv]
 
 theorem comulLift_rTensor_counit :
@@ -478,7 +483,7 @@ theorem antipode_rTensor₀ (a : E₀) :
   rw [← HopfAlgebra.mul_antipode_rTensor_comul_apply]
   induction (Coalgebra.comul (R := 𝕜) a) using TensorProduct.induction_on with
   | zero => simp
-  | tmul x y => simp [LinearMap.rTensor_tmul, antipodeAlgHom₀]
+  | tmul x y => simp [LinearMap.rTensor_tmul]
   | add u v hu hv => rw [map_add, map_add, map_add, map_add, hu, hv]
 
 omit [Algebra R E₀] [IsScalarTower R (IsLocalRing.ResidueField R) E₀] in
@@ -489,7 +494,7 @@ theorem antipode_lTensor₀ (a : E₀) :
   rw [← HopfAlgebra.mul_antipode_lTensor_comul_apply]
   induction (Coalgebra.comul (R := 𝕜) a) using TensorProduct.induction_on with
   | zero => simp
-  | tmul x y => simp [LinearMap.lTensor_tmul, antipodeAlgHom₀]
+  | tmul x y => simp [LinearMap.lTensor_tmul]
   | add u v hu hv => rw [map_add, map_add, map_add, map_add, hu, hv]
 
 omit [Module.Finite R E] [Algebra.Etale R E] in
@@ -535,7 +540,7 @@ omit [Algebra R E₀] [IsScalarTower R (IsLocalRing.ResidueField R) E₀] in
 theorem comm_comul₀ [Coalgebra.IsCocomm 𝕜 E₀] (a : E₀) :
     Algebra.TensorProduct.comm 𝕜 E₀ E₀ (Coalgebra.comul (R := 𝕜) a) = Coalgebra.comul (R := 𝕜) a := by
   have h := LinearMap.congr_fun (Coalgebra.IsCocomm.comm_comp_comul (R := 𝕜) (A := E₀)) a
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at h
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe] at h
   conv_rhs => rw [← h]
   rfl
 
@@ -587,7 +592,7 @@ theorem mul'_lTensor (S : E →ₐ[R] E) (u : E ⊗[R] E) :
       Algebra.TensorProduct.lmul' R (Algebra.TensorProduct.map (AlgHom.id R E) S u) := by
   induction u using TensorProduct.induction_on with
   | zero => simp
-  | tmul x y => simp [LinearMap.lTensor_tmul]
+  | tmul x y => simp
   | add u v hu hv => rw [map_add, map_add, map_add, map_add, hu, hv]
 
 noncomputable abbrev hopfLift : HopfAlgebra R E :=
@@ -624,7 +629,7 @@ theorem isCocomm_lift [Coalgebra.IsCocomm 𝕜 E₀] :
   refine ⟨?_⟩
   ext e
   have h := AlgHom.congr_fun (comulLift_comm φ) e
-  simp only [AlgHom.coe_comp, Function.comp_apply] at h
+  simp only [AlgHom.coe_comp] at h
   change TensorProduct.comm R E E (comulLift φ e) = comulLift φ e
   rw [← algebraComm_eq_comm]
   exact h

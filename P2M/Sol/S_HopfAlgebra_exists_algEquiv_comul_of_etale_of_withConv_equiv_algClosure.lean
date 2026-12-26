@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_Algebra_Etale_existsUnique_algHom_forall_comp_eq_of_equivariant
-import Theorems.Thm_Algebra_Etale_algHom_ext_of_forall_comp_eq
-import Theorems.Thm_Algebra_Etale_eq_of_forall_algHom_apply_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Etale_existsUnique_algHom_forall_comp_eq_of_equivariant
+public import Theorems.Thm_Algebra_Etale_algHom_ext_of_forall_comp_eq
+public import Theorems.Thm_Algebra_Etale_eq_of_forall_algHom_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_algEquiv_comul_of_etale_of_withConv_equiv_algClosure
 
 set_option maxHeartbeats 16000000
@@ -69,11 +74,9 @@ theorem solution
     Algebra.Etale.existsUnique_algHom_forall_comp_eq_of_equivariant (B := A) (C := B) Φ' hΦ'eq
 
   have hΦΦ' : ∀ χ, Φ' (Φ χ) = χ := fun χ => by
-    simp only [Φ, Φ', WithConv.toConv_ofConv, Equiv.apply_symm_apply, Equiv.symm_apply_apply,
-               WithConv.ofConv_toConv]
+    simp only [Φ, Φ', WithConv.toConv_ofConv, Equiv.apply_symm_apply, Equiv.symm_apply_apply]
   have hΦ'Φ : ∀ χ, Φ (Φ' χ) = χ := fun χ => by
-    simp only [Φ, Φ', WithConv.toConv_ofConv, Equiv.apply_symm_apply, Equiv.symm_apply_apply,
-               WithConv.ofConv_toConv]
+    simp only [Φ, Φ', WithConv.toConv_ofConv, Equiv.apply_symm_apply, Equiv.symm_apply_apply]
 
   have hψψ' : ψ.comp ψ' = AlgHom.id K A := by
     refine Algebra.Etale.algHom_ext_of_forall_comp_eq (Ω := Ω) (fun χ => ?_)
@@ -121,7 +124,7 @@ theorem solution
   set χ₂ := θ.comp Algebra.TensorProduct.includeRight with hχ₂
   have hθ : θ = Algebra.TensorProduct.lift χ₁ χ₂ (fun _ _ => mul_comm _ _) := by
     refine Algebra.TensorProduct.ext ?_ ?_
-    · ext a; simp [hχ₁, Algebra.TensorProduct.lift_tmul]
+    · ext a; simp [hχ₁]
     · ext a; simp [hχ₂, Algebra.TensorProduct.lift_tmul]
   have hLHS : θ (CoalgebraStruct.comul (R := K) (ψ x))
       = (WithConv.toConv χ₁ * WithConv.toConv χ₂).ofConv (ψ x) := by
@@ -146,7 +149,7 @@ theorem solution
       intro z
       induction z using TensorProduct.induction_on with
       | zero => simp
-      | tmul b₁ b₂ => simp [Algebra.TensorProduct.map_tmul]
+      | tmul b₁ b₂ => simp
       | add p q hp hq => simp only [map_add, hp, hq]
     rw [hP3, hmap]
   rw [hLHS, hRHS]

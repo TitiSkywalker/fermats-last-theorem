@@ -1,30 +1,22 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_IdeleBox
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_prod_norm_sub_one_pow_mul_eq_and_weighted_eq_mul_prod_norm_pow_mul_integral_integral_of_scalar_mul_diagUnits2
-import Theorems.Thm_AutomorphicForm_WindowedSiegel_sum_mult_mul_log_topNormSq_mul_rowNormSq_div_eq_neg_log_archHeight_sub_log_archHeight_weyl_mul
-import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
-import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_mem_borelSubgroup_mul_eq_and_isCompact_iInf_rowIsometrySubgroup
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_prod_norm_sub_one_pow_mul_eq_and_weighted_eq_mul_prod_norm_pow_mul_integral_integral_of_scalar_mul_diagUnits2
+public import Theorems.Thm_AutomorphicForm_WindowedSiegel_sum_mult_mul_log_topNormSq_mul_rowNormSq_div_eq_neg_log_archHeight_sub_log_archHeight_weyl_mul
+public import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_continuous_hasCompactSupport_eq_of_isWeightedOrbitalIntegralOn_scalar_mul_diagUnits2
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -132,7 +124,7 @@ theorem conjM_archEntries (k : GA) (u z : (Kinf)ˣ) (x : Kinf) :
       Matrix (Fin 2) (Fin 2) Kinf) = !![(z : Kinf) * u, (z : Kinf) * u * x; 0, (z : Kinf)] := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [diagUnits2, unipotentGL2, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [unipotentGL2, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_two]
   have hMm : ∀ l r, Mmat K ![InfiniteAdeleRing.ringEquiv_mixedSpace K (u : Kinf),
         InfiniteAdeleRing.ringEquiv_mixedSpace K (z : Kinf)] (InfiniteAdeleRing.ringEquiv_mixedSpace K x) l r =
       InfiniteAdeleRing.ringEquiv_mixedSpace K
@@ -244,7 +236,7 @@ theorem coe_theta (u z : (Kinf)ˣ) (x : Kinf) :
     ((theta K u z x : GA) : Matrix (Fin 2) (Fin 2) Kinf) = !![(z : Kinf) * u, (z : Kinf) * u * x; 0, (z : Kinf)] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [theta, diagUnits2, unipotentGL2, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [theta, unipotentGL2, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_two]
 
 omit [NumberField K] in
 
@@ -265,7 +257,7 @@ theorem inv_entries_of_upper {g : GA} (hg : (g : Matrix (Fin 2) (Fin 2) Kinf) 1 
     obtain ⟨a, ha⟩ := h00u
     rw [← ha] at e10
     have := congrArg (· * (a⁻¹ : (Kinf)ˣ).val) e10
-    simpa [mul_assoc] using this
+    simpa using this
   refine ⟨?_, ?_⟩
   · have h := congrFun (congrFun h1 0) 0
     rw [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hg, mul_zero, add_zero, Matrix.one_apply_eq] at h
@@ -718,10 +710,10 @@ theorem topNormSq_pos {F : Type*} [NormedField F] (g : GL (Fin 2) F) :
   have h0 : ‖(g : Matrix (Fin 2) (Fin 2) F) 0 0‖ ^ 2 + ‖(g : Matrix (Fin 2) (Fin 2) F) 0 1‖ ^ 2 = 0 :=
     le_antisymm (not_lt.mp h) (by positivity)
   have h00 : (g : Matrix (Fin 2) (Fin 2) F) 0 0 = 0 := by
-    have : ‖(g : Matrix (Fin 2) (Fin 2) F) 0 0‖ ^ 2 = 0 := by nlinarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) F) 0 0‖, sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) F) 0 1‖]
+    have : ‖(g : Matrix (Fin 2) (Fin 2) F) 0 0‖ ^ 2 = 0 := by linarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) F) 0 0‖, sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) F) 0 1‖]
     exact norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp this)
   have h01 : (g : Matrix (Fin 2) (Fin 2) F) 0 1 = 0 := by
-    have : ‖(g : Matrix (Fin 2) (Fin 2) F) 0 1‖ ^ 2 = 0 := by nlinarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) F) 0 0‖, sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) F) 0 1‖]
+    have : ‖(g : Matrix (Fin 2) (Fin 2) F) 0 1‖ ^ 2 = 0 := by linarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) F) 0 0‖, sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) F) 0 1‖]
     exact norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp this)
   apply Matrix.GeneralLinearGroup.det_ne_zero g
   rw [Matrix.det_fin_two, h00, h01]
@@ -773,10 +765,10 @@ theorem lamK_bnk (u' t' : (Kinf)ˣ) (y : Kinf) (k : GA)
     ext i j
     rw [AdelicLevel.archComponent_apply, hB]
     fin_cases i <;> fin_cases j <;>
-      simp [diagUnits2, unipotentGL2, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_two,
+      simp [unipotentGL2, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_two,
         hmul, hzero] <;> ring
   rw [hBw]
-  simp only [topNormSq, rowNormSq, Matrix.det_fin_two_of, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  simp only [topNormSq, rowNormSq, Matrix.det_fin_two_of, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const,
     norm_zero, norm_mul, mul_zero, sub_zero]
   have ha' : ‖(u' : Kinf) w‖ ≠ 0 := norm_ne_zero_iff.mpr ha
@@ -830,7 +822,7 @@ theorem solution
   have hKc : IsCompact (Kc : Set (GL (Fin 2) (InfiniteAdeleRing K))) :=
     (NumberField.InfiniteAdeleRing.exists_mem_borelSubgroup_mul_eq_and_isCompact_iInf_rowIsometrySubgroup K).2
   haveI : CompactSpace Kc := isCompact_iff_compactSpace.mp hKc
-  let K₀ : TopologicalSpace.PositiveCompacts Kc := ⟨⟨Set.univ, isCompact_univ⟩, by simp [interior_univ]⟩
+  let K₀ : TopologicalSpace.PositiveCompacts Kc := ⟨⟨Set.univ, isCompact_univ⟩, by simp⟩
   let κ : Measure Kc := Measure.haarMeasure K₀
   obtain ⟨c, hc, hdesc⟩ :=
     AutomorphicForm.exists_pos_forall_prod_norm_sub_one_pow_mul_eq_and_weighted_eq_mul_prod_norm_pow_mul_integral_integral_of_scalar_mul_diagUnits2
@@ -839,7 +831,7 @@ theorem solution
   have huinv : ∀ w : InfinitePlace K, ((u⁻¹ : (InfiniteAdeleRing K)ˣ) : (InfiniteAdeleRing K)) w = ((u : (InfiniteAdeleRing K)) w)⁻¹ := by
     intro w
     have h := congr_fun (congr_arg (fun a : (InfiniteAdeleRing K)ˣ => (a : (InfiniteAdeleRing K))) (inv_mul_cancel u)) w
-    simp only [Units.val_mul, Pi.mul_apply, Units.val_one, Pi.one_apply] at h
+    simp only [Units.val_mul, Pi.mul_apply, Units.val_one] at h
     exact eq_inv_of_mul_eq_one_left h
   have hvne : ∀ w : InfinitePlace K, ((1 : (InfiniteAdeleRing K)) - ((u⁻¹ : (InfiniteAdeleRing K)ˣ) : (InfiniteAdeleRing K))) w ≠ 0 := by
     intro w

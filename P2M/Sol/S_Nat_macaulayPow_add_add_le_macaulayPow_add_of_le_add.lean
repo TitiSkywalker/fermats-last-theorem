@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Nat_MacaulayPow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Nat_MacaulayPow
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add
 
 set_option autoImplicit false
@@ -176,7 +182,7 @@ theorem low_lt_choose : ∀ (d m r : ℕ), r < (m + 1).choose (d + 1) → d + 1 
     low (d + 1) r < m.choose (d + 1)
   | 0, m, r, h, hm => by
       rw [low_succ, top_zero_left, low_zero]
-      simp only [zero_add, Nat.choose_one_right, add_zero] at h ⊢
+      simp only [zero_add, Nat.choose_one_right] at h ⊢
       omega
   | d + 1, m, r, h, hm => by
       rw [low_succ]

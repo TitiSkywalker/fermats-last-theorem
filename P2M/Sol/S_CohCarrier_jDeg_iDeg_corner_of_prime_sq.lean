@@ -1,15 +1,20 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_CohCarrier_Lower
-import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeT
-import Theorems.Thm_CohCarrier_heckeT_iDeg_interchange
-import Theorems.Thm_CohCarrier_iotaDeg_comp
-import Theorems.Thm_CohCarrier_iDeg_comp
-import Theorems.Thm_CohCarrier_jDeg_comp_iDegP_self
-import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-import Theorems.Thm_CohCarrier_transfer_transitive
-import Theorems.Thm_CohCarrier_heckeSym_top_of_coprime
-import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower_of_coprime
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_CohCarrier_Lower
+public import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeT
+public import Theorems.Thm_CohCarrier_heckeT_iDeg_interchange
+public import Theorems.Thm_CohCarrier_iotaDeg_comp
+public import Theorems.Thm_CohCarrier_iDeg_comp
+public import Theorems.Thm_CohCarrier_jDeg_comp_iDegP_self
+public import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
+public import Theorems.Thm_CohCarrier_transfer_transitive
+public import Theorems.Thm_CohCarrier_heckeSym_top_of_coprime
+public import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower_of_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_jDeg_iDeg_corner_of_prime_sq
 
 set_option autoImplicit false
@@ -175,7 +180,7 @@ private theorem rangeIotaQ_eq_upper {N q : ℕ} [NeZero q] [NeZero (N * q)]
       apply Subtype.ext
       refine Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_
       fin_cases i <;> fin_cases j <;>
-        simp [iotaDeg, conjLowerMat, Matrix.of_apply, Fin.isValue, hdiv01, hdiv10]
+        simp [iotaDeg, conjLowerMat, Fin.isValue, hdiv01, hdiv10]
 
 private theorem subgroupOf_rangeIotaQ_index_one {N q : ℕ} [NeZero q] [NeZero (N * q)]
     (hq : LevelLE N (N * q) (⊤ : Subgroup (ZMod N)ˣ) (⊤ : Subgroup (ZMod (N * q))ˣ) q) :

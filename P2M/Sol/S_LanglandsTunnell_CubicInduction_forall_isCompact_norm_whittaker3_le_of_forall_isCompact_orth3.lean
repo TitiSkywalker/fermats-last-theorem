@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_forall_isCompact_norm_whittaker3_le_of_forall_isCompact_orth3
 
 set_option autoImplicit false
@@ -166,7 +170,7 @@ theorem Ψ_sGL (t : ℝ) (ht : t ≠ 0) : Ψ (sGL t ht) = centralScalarGL 3 (�
       ((Matrix.scalar (Fin 3) (cA t) : Matrix (Fin 3) (Fin 3) A) i j).2
     by_cases hij : i = j
     · subst hij; simp [cA]
-    · simp [hij, cA, Matrix.diagonal_apply_ne]; rfl
+    · simp [hij, Matrix.diagonal_apply_ne]; rfl
 
 theorem Ψ_unipotent (p q r : ℝ) :
     Ψ (upperUnipotent3 p q r) = upperUnipotent3 (eA p) (eA q) (eA r) := by
@@ -176,10 +180,10 @@ theorem Ψ_unipotent (p q r : ℝ) :
   refine Prod.ext ?_ ?_
   · show ofRealHom ((upperUnipotent3 p q r : GL (Fin 3) ℝ) i j) =
       ((upperUnipotent3 (eA p) (eA q) (eA r) : G) i j).1
-    fin_cases i <;> fin_cases j <;> simp [eA] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp <;> rfl
   · show (1 : Matrix (Fin 3) (Fin 3) (FiniteAdeleRing (𝓞 ℚ) ℚ)) i j =
       ((upperUnipotent3 (eA p) (eA q) (eA r) : G) i j).2
-    fin_cases i <;> fin_cases j <;> simp [eA] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 theorem exists_upper_mul_orth (M : Matrix (Fin 3) (Fin 3) ℝ) (hM : IsUnit M) :
     ∃ U O : Matrix (Fin 3) (Fin 3) ℝ, (∀ r c, c < r → U r c = 0) ∧ (∀ r, 0 < U r r) ∧
@@ -226,7 +230,7 @@ theorem exists_upper_mul_orth (M : Matrix (Fin 3) (Fin 3) ℝ) (hM : IsUnit M) :
   · ext r s
     have hos := orthonormal_iff_ite.mp eb.orthonormal (OrderDual.toDual s) (OrderDual.toDual r)
     rw [EuclideanSpace.inner_eq_star_dotProduct] at hos
-    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply]
+    simp only [Matrix.mul_apply, Matrix.transpose_apply]
     simp only [dotProduct, star_trivial, EmbeddingLike.apply_eq_iff_eq] at hos
     rw [hos]
     by_cases h : s = r
@@ -234,7 +238,7 @@ theorem exists_upper_mul_orth (M : Matrix (Fin 3) (Fin 3) ℝ) (hM : IsUnit M) :
     · simp [h, Ne.symm h]
   · ext r c
     have hsum := congrArg (fun x : EuclideanSpace ℝ (Fin 3) => x c) (eb.sum_repr (f (OrderDual.toDual r)))
-    simp only [WithLp.ofLp_sum, Finset.sum_apply, WithLp.ofLp_smul, Pi.smul_apply, smul_eq_mul] at hsum
+    simp only [WithLp.ofLp_sum, Finset.sum_apply, WithLp.ofLp_smul, Pi.smul_apply] at hsum
     rw [Matrix.mul_apply]
     rw [← Equiv.sum_comp OrderDual.toDual] at hsum
 
@@ -723,7 +727,7 @@ theorem main (θ : ℝ) (N' : ℕ) :
     ext i j
     rw [Matrix.mul_diagonal]
     fin_cases i <;> fin_cases j <;>
-      simp [h10, h20, h21, hp, hq, hr, ha_def] <;> exact div_mul_cancel₀ _ (hUpos _).ne'
+      simp [h10, h20, h21, hp, hr, ha_def] <;> exact div_mul_cancel₀ _ (hUpos _).ne'
   let oGL : GL (Fin 3) ℝ := ⟨O, Oᵀ, hO, hOT⟩
   have hM : ρ k = UG * oGL := Units.ext (by rw [Units.val_mul, hUGval]; exact hMUO)
   have hUGinv_val : (((UG⁻¹ : GL (Fin 3) ℝ)) : Matrix (Fin 3) (Fin 3) ℝ) =

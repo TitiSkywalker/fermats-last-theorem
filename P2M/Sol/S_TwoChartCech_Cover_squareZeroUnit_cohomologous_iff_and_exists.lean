@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_Cover_squareZeroUnit_cohomologous_iff_and_exists
 
 set_option autoImplicit false
@@ -169,7 +175,7 @@ theorem red_map (z : TrivSqZeroExt K V ⊗[K] B) :
 theorem map_includeRight (b : B) :
     Algebra.TensorProduct.map (AlgHom.id K (TrivSqZeroExt K V)) ρ (Algebra.TensorProduct.includeRight b) =
       Algebra.TensorProduct.includeRight (ρ b) := by
-  simp [Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.map_tmul]
+  simp [Algebra.TensorProduct.includeRight_apply]
 
 end Decomp
 

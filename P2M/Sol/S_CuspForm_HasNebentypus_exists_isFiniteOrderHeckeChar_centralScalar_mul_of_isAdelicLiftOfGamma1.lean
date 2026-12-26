@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_DirichletCharacter_DirichletIdeleChar
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_DirichletCharacter_isFiniteOrderHeckeChar_dirichletIdeleChar
-import Theorems.Thm_DirichletCharacter_admitsModulus_dirichletIdeleChar
-import Theorems.Thm_CuspForm_IsAdelicLiftOfGamma1_apply_centralScalar_mul_eq_of_forall_snd_eq_one_of_archCoord_pos
-import Theorems.Thm_RatIdele_sub_natCast_val_unitResidue_mem_idealBall_of_forall_valued_eq_one
-import Theorems.Thm_CuspForm_IsAdelicLiftOfGamma1_apply_mul_finEmbed_eq_inv_nebentypus_mul_of_mem_finiteLevelZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_CuspForm_AdelicLiftGamma1
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_DirichletCharacter_DirichletIdeleChar
+public import Theorems.Thm_DirichletCharacter_isFiniteOrderHeckeChar_dirichletIdeleChar
+public import Theorems.Thm_DirichletCharacter_admitsModulus_dirichletIdeleChar
+public import Theorems.Thm_CuspForm_IsAdelicLiftOfGamma1_apply_centralScalar_mul_eq_of_forall_snd_eq_one_of_archCoord_pos
+public import Theorems.Thm_RatIdele_sub_natCast_val_unitResidue_mem_idealBall_of_forall_valued_eq_one
+public import Theorems.Thm_CuspForm_IsAdelicLiftOfGamma1_apply_mul_finEmbed_eq_inv_nebentypus_mul_of_mem_finiteLevelZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_HasNebentypus_exists_isFiniteOrderHeckeChar_centralScalar_mul_of_isAdelicLiftOfGamma1
 
 set_option autoImplicit false
@@ -47,7 +51,7 @@ theorem centralScalar_prin (q : ℚˣ) :
     centralScalar (𝓞 ℚ) ℚ (prin q) = globalPoints (𝓞 ℚ) ℚ (Matrix.GeneralLinearGroup.scalar (Fin 2) q) := by
   ext i j
   simp only [globalPoints, centralScalar, prin, Matrix.GeneralLinearGroup.map, Units.coe_map,
-    Matrix.GeneralLinearGroup.scalar, MonoidHom.coe_coe]
+    MonoidHom.coe_coe]
   by_cases h : i = j <;> simp [h, Matrix.algebraMap_matrix_apply]
 
 theorem glFin_centralScalar_entry (w : (FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) (i j : Fin 2) :
@@ -91,7 +95,7 @@ theorem finEmbed_scalar_eq_centralScalar (e : (FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ
     by_cases h : i = j
     · subst h
       simp [Matrix.scalar_apply, Matrix.diagonal_apply_eq]
-    · simp [Matrix.scalar_apply, Matrix.diagonal_apply_ne _ h, h]
+    · simp [Matrix.scalar_apply, h]
 
 theorem scalar_mem_finiteLevelZero (L : Ideal (𝓞 ℚ)) (e : (FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ)
     (he : ∀ v : HeightOneSpectrum (𝓞 ℚ), Valued.v ((e : FiniteAdeleRing (𝓞 ℚ) ℚ) v) = 1) :

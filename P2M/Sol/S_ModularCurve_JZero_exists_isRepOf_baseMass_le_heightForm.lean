@@ -1,24 +1,28 @@
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_ModularCurve_JZeroHeightFormPositivity
-import Definitions.Def_AlgebraicCurve_RiemannRochRows
-import Theorems.Thm_AlgebraicCurve_exists_forall_neg_le_baseHt
-import Theorems.Thm_ModularCurve_arithmeticGalois_smul_cuspInftyBar
-import Theorems.Thm_ModularCurve_JZero_baseMass_add_single_cuspInftyBar
-import Theorems.Thm_ModularCurve_JZero_offBaseMass_add_single_cuspInftyBar
-import Theorems.Thm_ModularCurve_JZero_offBaseMass_single
-import Theorems.Thm_ModularCurve_JZero_baseMass_single
-import Theorems.Thm_ModularCurve_JZero_heightForm_sub_baseMass_eq
-import Theorems.Thm_ModularCurve_JZero_exists_galoisStable_rep
-import Theorems.Thm_ModularCurve_exists_section_of_genusFF_le_degree
+module
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Definitions.Def_ModularCurve_JZeroHeightFormPositivity
+public import Definitions.Def_AlgebraicCurve_RiemannRochRows
+public import Theorems.Thm_AlgebraicCurve_exists_forall_neg_le_baseHt
+public import Theorems.Thm_ModularCurve_arithmeticGalois_smul_cuspInftyBar
+public import Theorems.Thm_ModularCurve_JZero_baseMass_add_single_cuspInftyBar
+public import Theorems.Thm_ModularCurve_JZero_offBaseMass_add_single_cuspInftyBar
+public import Theorems.Thm_ModularCurve_JZero_offBaseMass_single
+public import Theorems.Thm_ModularCurve_JZero_baseMass_single
+public import Theorems.Thm_ModularCurve_JZero_heightForm_sub_baseMass_eq
+public import Theorems.Thm_ModularCurve_JZero_exists_galoisStable_rep
+public import Theorems.Thm_ModularCurve_exists_section_of_genusFF_le_degree
 
-import Theorems.Thm_ModularCurve_JZero_exists_isRepOf_forall_apply_cuspInftyBar_le
-import Theorems.Thm_ModularCurve_JZero_offBaseMass_le_genusFF_of_riemannRochSpace_eq_bot
-import Theorems.Thm_ModularCurve_JZero_eq_single_add_single_cuspInftyBar_of_offBaseMass_le_one
-import Theorems.Thm_ModularCurve_JZero_heightForm_eq_genusFF_mul_baseMass_of_offBaseMass_le_one
-import Theorems.Thm_ModularCurve_JZero_exists_sum_pairHt_le_of_forall_le_one
-import Theorems.Thm_ModularCurve_JZero_exists_baseMass_le_heightForm_of_exists_two_le
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+public import Theorems.Thm_ModularCurve_JZero_exists_isRepOf_forall_apply_cuspInftyBar_le
+public import Theorems.Thm_ModularCurve_JZero_offBaseMass_le_genusFF_of_riemannRochSpace_eq_bot
+public import Theorems.Thm_ModularCurve_JZero_eq_single_add_single_cuspInftyBar_of_offBaseMass_le_one
+public import Theorems.Thm_ModularCurve_JZero_heightForm_eq_genusFF_mul_baseMass_of_offBaseMass_le_one
+public import Theorems.Thm_ModularCurve_JZero_exists_sum_pairHt_le_of_forall_le_one
+public import Theorems.Thm_ModularCurve_JZero_exists_baseMass_le_heightForm_of_exists_two_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_exists_isRepOf_baseMass_le_heightForm
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver
 attribute [-instance] AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.Gamma0Pair.isElliptic WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite
@@ -59,11 +63,11 @@ theorem exists_isRepOf_min
 
 theorem heightForm_zero {r : ℕ} (s : Fin r → modularFunctionFieldBar N) : JZero.heightForm N s 0 = 0 := by
   classical
-  simp [JZero.heightForm, AlgebraicCurve.heightForm, heightFormAux, Finsupp.sum_zero_index]
+  simp [JZero.heightForm, AlgebraicCurve.heightForm, heightFormAux]
 
 theorem baseMass_zero {r : ℕ} (s : Fin r → modularFunctionFieldBar N) : baseMass N s 0 = 0 := by
   classical
-  simp [baseMass, Finsupp.sum_zero_index]
+  simp [baseMass]
 
 theorem heightForm_ge_of_pair_le {r : ℕ} (s : Fin r → modularFunctionFieldBar N)
     (D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (ε C : ℝ)
@@ -103,7 +107,7 @@ theorem neg_mul_offBaseMass_le_baseMass {r : ℕ} (s : Fin r → modularFunction
     rw [Finsupp.erase_apply]; split_ifs
     · exact le_rfl
     · exact hD v
-  simp only [offBaseMass, baseMass, Finsupp.sum, Int.cast_sum, Finset.mul_sum]
+  simp only [offBaseMass, Finsupp.sum, Int.cast_sum, Finset.mul_sum]
   refine Finset.sum_le_sum fun v _ => ?_
   have h1 : (0 : ℝ) ≤ ((D.erase (cuspInftyBar N)) v : ℝ) := by exact_mod_cast hE v
   have h2 := hCf (cuspInftyBar N) v
@@ -213,7 +217,7 @@ theorem pos_red (K : IntermediateField ℚ (AlgebraicClosure ℚ)) [FiniteDimens
       have hB2 : (1 : ℝ) * B ≤ (1 + η₂ + g) * B := mul_le_mul_of_nonneg_right (by linarith [Nat.cast_nonneg (α := ℝ) g]) hB0
       have := le_abs_self C₁; have := abs_nonneg C₂
       linarith
-    · simp only [not_forall, not_le] at hred
+    · simp only [not_forall] at hred
       obtain ⟨v, hv2⟩ := hred
       have h := h₂ D' heff' ⟨v, by omega⟩ hinf hbot' (by exact_mod_cast hm2)
       have hkey : 0 ≤ (η₂ - η) * (baseMass N s D' + B) := mul_nonneg (by linarith) (by linarith)

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import P2M.Util
-import P2M.Sol.S_ModularCurve_sum_range_toricPoint_fst_sub_sum_Ico_eq_mul_toricPoint_pow_fst_add_C
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_sum_range_toricPoint_fst_sub_sum_Ico_eq_mul_toricPoint_pow_fst_add_C
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

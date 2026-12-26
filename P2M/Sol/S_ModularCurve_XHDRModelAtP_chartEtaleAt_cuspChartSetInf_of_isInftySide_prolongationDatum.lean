@@ -1,21 +1,18 @@
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_mem_integers_residue_eq_jqModC_mul_inv_qExpand_pow_of_residue_eq_qExpFrobeniusModL
-import Theorems.Thm_ModularCurve_ModularPolynomialData_exists_monic_eval2_inv_div_pow_eq_zero_and_map_eq_X_pow_mul_X_sub_one
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_minpoly_div_pow_eq_and_natDegree_minpoly_eq_finrank_of_monic_of_coe_eq_xHFunctionFieldBar
-import Theorems.Thm_ModularCurve_finrankAlong_eq_add_one_of_coe_eq_xHFunctionFieldBar
-import Theorems.Thm_ModularCurve_XHDRLevel_exists_chartAlgInf_coe_eq_qExpand_jqModC_mul_inv_pow_and_coeffMap_eq_one_add
-import Theorems.Thm_ModularCurve_XHDRModelAtP_not_isAffinePlace_reduceFst_of_isInftySide_prolongationDatum
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_hasPrincipalDivisors_and_constantsAreBase_and_surjective_residueField_fbar
-import Theorems.Thm_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_JHChartSemicontinuity
-import Definitions.Def_ModularCurve_JHCuspChartSet
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_mem_integers_residue_eq_jqModC_mul_inv_qExpand_pow_of_residue_eq_qExpFrobeniusModL
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_exists_monic_eval2_inv_div_pow_eq_zero_and_map_eq_X_pow_mul_X_sub_one
+public import Theorems.Thm_ModularCurve_minpoly_div_pow_eq_and_natDegree_minpoly_eq_finrank_of_monic_of_coe_eq_xHFunctionFieldBar
+public import Theorems.Thm_ModularCurve_XHDRLevel_exists_chartAlgInf_coe_eq_qExpand_jqModC_mul_inv_pow_and_coeffMap_eq_one_add
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_not_isAffinePlace_reduceFst_of_isInftySide_prolongationDatum
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_hasPrincipalDivisors_and_constantsAreBase_and_surjective_residueField_fbar
+public import Theorems.Thm_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC
+public import Definitions.Def_ModularCurve_JHChartSemicontinuity
+public import Definitions.Def_ModularCurve_JHCuspChartSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_chartEtaleAt_cuspChartSetInf_of_isInftySide_prolongationDatum
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField
 attribute [-instance] WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
@@ -83,7 +80,7 @@ theorem hasValue_eval₂_eval₂_int {K F : Type*} [Field K] [Field F] [Algebra 
 
 theorem eval_one_derivative_X_pow_mul (R : Type*) [CommRing R] (p : ℕ) :
     (Polynomial.derivative ((Polynomial.X : Polynomial R) ^ p * (Polynomial.X - 1))).eval 1 = 1 := by
-  simp [Polynomial.derivative_mul]
+  simp
 
 theorem mem_nonunits_iff_eq_zero_or_inv_not_mem {K : Type*} [Field K] (A : ValuationSubring K) (x : K) :
     x ∈ A.nonunits ↔ x = 0 ∨ x⁻¹ ∉ A := by
@@ -141,7 +138,7 @@ theorem kronecker_root
   show (Q.map ev).eval₂ α.toRingHom t = 0
   have hcomp : α.toRingHom.comp ev =
       (Polynomial.eval₂RingHom (Int.castRingHom ↥(xHFunctionFieldBar M H)) (α x')⁻¹ : Polynomial ℤ →+* ↥(xHFunctionFieldBar M H)) :=
-    Polynomial.ringHom_ext (fun n => by simp [ev]) (by simp [ev, map_inv₀])
+    Polynomial.ringHom_ext (fun n => by simp) (by simp [ev, map_inv₀])
   rw [Polynomial.eval₂_map, hcomp, ← mul_div_cancel_right₀ t (pow_ne_zero p hj0)]
   refine hQroot ↥(xHFunctionFieldBar M H) (α x') (t * (α x') ^ p) hj0 ?_
 
@@ -396,7 +393,7 @@ theorem not_hasValue_residue_derivative_zero
   have hmap : m.map α.toRingHom = Q.map g := by
     rw [Polynomial.map_map]
     congr 1
-    exact Polynomial.ringHom_ext (fun n => by simp [ev, hg]) (by simp [ev, hg, map_inv₀])
+    exact Polynomial.ringHom_ext (fun n => by simp [hg]) (by simp [ev, hg, map_inv₀])
   have hgR : ∀ P : Polynomial ℤ, g P ∈ Rpd.R₁.integers := by
     intro P
     rw [hg, Polynomial.coe_eval₂RingHom]

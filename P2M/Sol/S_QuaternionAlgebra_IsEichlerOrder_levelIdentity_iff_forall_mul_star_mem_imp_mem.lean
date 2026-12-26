@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
-import Theorems.Thm_QuaternionAlgebra_nrd_mul
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import Theorems.Thm_QuaternionAlgebra_relIndex_span_mul_eq_sq_of_nrd_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
+public import Theorems.Thm_QuaternionAlgebra_nrd_mul
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
+public import Theorems.Thm_QuaternionAlgebra_relIndex_span_mul_eq_sq_of_nrd_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsEichlerOrder_levelIdentity_iff_forall_mul_star_mem_imp_mem
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ theorem span_image_mul_toAddSubgroup {a b : ℚ} (Λ : Submodule ℤ ℍ[ℚ, a,
     (Submodule.span ℤ ((fun y : ℍ[ℚ, a, b] => y * t) '' (Λ : Set ℍ[ℚ, a, b]))).toAddSubgroup =
       Λ.toAddSubgroup.map (AddMonoidHom.mulRight t) := by
   have h1 : (fun y : ℍ[ℚ, a, b] => y * t) = ⇑(LinearMap.mulRight ℤ t) := by
-    funext y; simp [LinearMap.mulRight_apply]
+    funext y; simp
   rw [h1, Submodule.span_image, Submodule.span_eq, Submodule.map_toAddSubgroup]
   rfl
 

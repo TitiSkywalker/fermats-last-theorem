@@ -1,12 +1,15 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import Theorems.Thm_RubinSilverberg_icoU_THom_slots_p1
-import Theorems.Thm_RubinSilverberg_icoU_THom_slots_p2
-import Theorems.Thm_RubinSilverberg_icoU_THom_slots_p3
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import Theorems.Thm_RubinSilverberg_icoU_THom_slots_p1
+public import Theorems.Thm_RubinSilverberg_icoU_THom_slots_p2
+public import Theorems.Thm_RubinSilverberg_icoU_THom_slots_p3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RubinSilverberg_kleinTHom_atomsU
 
 open RubinSilverberg

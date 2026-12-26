@@ -1,17 +1,15 @@
-import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_AutomorphicForm_exists_mem_productionPinsCompact_U_mul_eq_rat
-import Theorems.Thm_LanglandsTunnell_exists_heckeCosetSystem_productionPinsCompact_of_not_dvd
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_NormClass
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_AutomorphicForm_exists_mem_productionPinsCompact_U_mul_eq_rat
+public import Theorems.Thm_LanglandsTunnell_exists_heckeCosetSystem_productionPinsCompact_of_not_dvd
+public import Definitions.Def_AutomorphicForm_ArchType
+public import Definitions.Def_LanglandsTunnell_NormClass
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_isHeckeCosetEigenfunctionAt_weightOneLift
 attribute [-instance] HeckeIntegralSeam.finite_padicInt_quotient_span_p
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
@@ -647,7 +645,7 @@ private theorem denom_heckeArchInf (z : ℍ) : denom (heckeArchInf p) z = ((p : 
 
 private theorem num_heckeArchFin (j : ℤ) (z : ℍ) : num (heckeArchFin p j) z = ((z : ℂ) - j) / p := by
   have hP : (p : ℂ) ≠ 0 := by exact_mod_cast hp.out.ne_zero
-  simp only [num, heckeArchFin_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [num, heckeArchFin_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, Matrix.empty_val', ofReal_inv, ofReal_natCast, ofReal_div, ofReal_neg, ofReal_intCast]
   field_simp
   ring
@@ -707,7 +705,7 @@ private theorem leftPermIndex_bijective (u₀ : G) (hu₀ : u₀ ∈ U) :
     h₁.trans h₂.symm
   have hrep : (QuotientGroup.mk (reps i₁) : G ⧸ U) = QuotientGroup.mk (reps i₂) := by
     rw [QuotientGroup.eq] at heq ⊢
-    simpa [mul_assoc] using heq
+    simpa using heq
   exact hsys.mk_injective hrep
 
 private theorem sum_mul_left_eq {M : Type*} [AddCommMonoid M]
@@ -873,7 +871,7 @@ private theorem ratHeckeRep_some_eq (c : ZMod p) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Units.val_mul, ratHeckeRep_some_apply]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, diagNat_apply, unipZ, Matrix.SpecialLinearGroup.mapGL_coe_matrix,
+    simp [Matrix.mul_apply, diagNat_apply, unipZ, Matrix.SpecialLinearGroup.mapGL_coe_matrix,
       Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply]
 
 private def natIdele : (𝔸f)ˣ :=
@@ -939,7 +937,7 @@ private theorem not_mem_integralFiniteAdeles_intCast_div_absNorm {q : ℤ} (hq :
       (map_intCast (algebraMap (𝓞 ℚ) ℚ) q).symm,
     valued_algebraMap, intValuation_eq_one_iff.mpr hq, one_div, ← WithZero.exp_neg,
     neg_neg] at hle
-  have e0 : (1 : WithZero (Multiplicative ℤ)) = WithZero.exp (0 : ℤ) := by simp [WithZero.exp]
+  have e0 : (1 : WithZero (Multiplicative ℤ)) = WithZero.exp (0 : ℤ) := by simp
   rw [e0] at hle
   exact absurd (WithZero.exp_le_exp.mp hle) (by omega)
 
@@ -961,7 +959,7 @@ private theorem ratHeckeRep_inv_mul_apply_01 (c c' : ZMod Nv) :
   have hNvne : ((Nv : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hp.out.ne_zero
   simp only [Units.val_mul, Matrix.GeneralLinearGroup.coe_inv, coe_ratHeckeRep_some,
     Matrix.inv_def, adjugate_fin_two_of, det_fin_two_of, Ring.inverse_eq_inv',
-    mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul, of_apply, cons_val_zero,
+    mul_apply, Fin.sum_univ_two, Matrix.smul_apply, of_apply, cons_val_zero,
     cons_val_one]
   push_cast
   ring_nf
@@ -972,8 +970,7 @@ private theorem ratHeckeRep_inv_mul_apply_00_some_none (c : ZMod Nv) :
   have hNvne : ((Nv : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hp.out.ne_zero
   simp only [Units.val_mul, Matrix.GeneralLinearGroup.coe_inv, coe_ratHeckeRep_some,
     coe_ratHeckeRep_none, Matrix.inv_def, adjugate_fin_two_of, det_fin_two_of,
-    Ring.inverse_eq_inv', mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul,
-    of_apply, cons_val_zero, cons_val_one]
+    Ring.inverse_eq_inv', mul_apply, Fin.sum_univ_two, Matrix.smul_apply, of_apply, cons_val_zero, cons_val_one]
   push_cast
   ring_nf
 
@@ -983,8 +980,7 @@ private theorem ratHeckeRep_inv_mul_apply_11_none_some (c : ZMod Nv) :
   have hNvne : ((Nv : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hp.out.ne_zero
   simp only [Units.val_mul, Matrix.GeneralLinearGroup.coe_inv, coe_ratHeckeRep_some,
     coe_ratHeckeRep_none, Matrix.inv_def, adjugate_fin_two_of, det_fin_two_of,
-    Ring.inverse_eq_inv', mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul,
-    of_apply, cons_val_zero, cons_val_one]
+    Ring.inverse_eq_inv', mul_apply, Fin.sum_univ_two, Matrix.smul_apply, of_apply, cons_val_zero, cons_val_one]
   push_cast
   ring_nf
 
@@ -1250,7 +1246,7 @@ private theorem ratRep_none_mul_twistQ {n : ℕ} (hn : n ≠ 0) (v : HeightOneSp
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Units.val_mul, Units.val_mul]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, diagNat_apply,
+    simp [Matrix.mul_apply, diagNat_apply,
       ratHeckeRep_none_apply, twistQ, sl2ToQ_apply, twistZ, x0Z,
       Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe,
       RingHom.mapMatrix_apply, Matrix.map_apply] <;> ring

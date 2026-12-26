@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
 
-import Theorems.Thm_ModularCurve_exists_gaussValuationSubring_laurentBaseChange_qExpFunctionFieldC
-import Definitions.Def_ModularCurve_JqCoeff
-import P2M.Util
+public import Theorems.Thm_ModularCurve_exists_gaussValuationSubring_laurentBaseChange_qExpFunctionFieldC
+public import Definitions.Def_ModularCurve_JqCoeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_exists_coeff_eq_algebraMap_of_mem_chartAlgFin
 
 set_option autoImplicit false
@@ -70,7 +75,7 @@ theorem coeffMap_injective {R S : Type} [CommRing R] [CommRing S] (f : R →+* S
   ext n
   apply hf
   have := congrArg (fun s => HahnSeries.coeff s n) h
-  simpa [ModularCurve.coeffMap_coeff] using this
+  simpa using this
 
 end CoefInt
 
@@ -122,8 +127,7 @@ theorem solution
       · exact ⟨0, 1, one_ne_zero, by rw [hx0, zero_mul, map_zero]⟩
       obtain ⟨p, s, hs, he⟩ := (hW₀ _).mp hx
       have he' : ((x : ↥K) : LaurentSeries L)⁻¹ * HahnSeries.ofPowerSeries ℤ L (s.map (algebraMap A L)) =
-          HahnSeries.ofPowerSeries ℤ L (p.map (algebraMap A L)) := by
-        simpa using he
+          HahnSeries.ofPowerSeries ℤ L (p.map (algebraMap A L)) := he
       refine ⟨HahnSeries.ofPowerSeries ℤ A s, HahnSeries.ofPowerSeries ℤ A p, ?_, ?_⟩
       · intro hp0
         apply hne s hs

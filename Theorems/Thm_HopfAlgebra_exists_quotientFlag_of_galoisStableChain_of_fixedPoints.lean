@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_quotientFlag_of_galoisStableChain_of_fixedPoints
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_quotientFlag_of_galoisStableChain_of_fixedPoints
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem HopfAlgebra.exists_quotientFlag_of_galoisStableChain_of_fixedPoints
     {K : Type} [Field K] {L : Type} [Field L] [Algebra K L]

@@ -1,9 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_map_hom_comp_germ_eq_germ_of_act_pow_comp_map_comp_act_pow_eq
 
 set_option autoImplicit false
@@ -19,7 +23,7 @@ theorem series_map_injective {S S' : Type} [CommRing S] [CommRing S'] (f : S →
   ext n
   apply hf
   have := congrArg (fun F : CerednikDrinfeld.SpecialFormal.Series S' => MvPowerSeries.coeff n (F i)) h
-  simpa [CerednikDrinfeld.SpecialFormal.Series.map, MvPowerSeries.coeff_map] using this
+  simpa [CerednikDrinfeld.SpecialFormal.Series.map] using this
 
 end GermExactAux
 

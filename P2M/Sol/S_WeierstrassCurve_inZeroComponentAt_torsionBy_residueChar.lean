@@ -1,13 +1,12 @@
-import Theorems.Thm_WeierstrassCurve_Affine_Point_eq_zero_of_prime_smul_eq_zero_of_isNode
-import Theorems.Thm_WeierstrassCurve_exists_reduction_inZeroComponentAt
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_sub
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Algebra.Lie.OfAssociative
-import P2M.Util
+module
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_eq_zero_of_prime_smul_eq_zero_of_isNode
+public import Theorems.Thm_WeierstrassCurve_exists_reduction_inZeroComponentAt
+public import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_inZeroComponentAt_torsionBy_residueChar
 
 p2m_open "WeierstrassCurve P2MW.S_WeierstrassCurve_inZeroComponentAt_torsionBy_residueChar.WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point"
@@ -52,7 +51,7 @@ private theorem _root_.WeierstrassCurve.exists_isNode_of_Δ_eq_zero (h2 : (2 : k
   have hf' : 12 * x₀ ^ 2 + 2 * V.b₂ * x₀ + 2 * V.b₄ = 0 := by
     have key : (12 * V.c₄) ^ 2 * (12 * x₀ ^ 2 + 2 * V.b₂ * x₀ + 2 * V.b₄) =
         12 * (V.c₆ ^ 2 - V.c₄ ^ 3) := by
-      rw [hx₀]; field_simp; simp only [c₄, c₆]; ring
+      rw [hx₀]; field_simp; simp only [c₄]; ring
     rw [show V.c₆ ^ 2 - V.c₄ ^ 3 = -(V.c₄ ^ 3 - V.c₆ ^ 2) by ring, hrel, _root_.neg_zero, mul_zero] at key
     exact (mul_eq_zero.mp key).resolve_left (pow_ne_zero _ hD)
   have hFy : 2 * y₀ + V.a₁ * x₀ + V.a₃ = 0 := by
@@ -98,7 +97,7 @@ lemma charP_residueField_of_liesOverPrime' (A : ValuationSubring (AlgebraicClosu
   rw [CharP.charP_iff_prime_eq_zero hq]
   have hmem : ((q : A) : AlgebraicClosure ℚ) ∈ A.nonunits := by simp at hA ⊢; exact hA
   have hmax : (q : A) ∈ IsLocalRing.maximalIdeal A := (A.coe_mem_nonunits_iff).mp hmem
-  simpa using (IsLocalRing.residue_eq_zero_iff (q : A)).mpr hmax
+  exact (IsLocalRing.residue_eq_zero_iff (q : A)).mpr hmax
 
 lemma inZeroComponentAt_nsmul (W : WeierstrassCurve ℤ) (A : ValuationSubring (AlgebraicClosure ℚ))
     {P : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point} (hP : W.InZeroComponentAt A P)
@@ -108,7 +107,7 @@ lemma inZeroComponentAt_nsmul (W : WeierstrassCurve ℤ) (A : ValuationSubring (
   | zero => (simp at h0 ⊢; exact h0)
   | succ n ih =>
     rw [succ_nsmul, ← sub_neg_eq_add]
-    exact W.inZeroComponentAt_sub A ih (by exact W.inZeroComponentAt_sub A h0 hP)
+    exact W.inZeroComponentAt_sub A ih (W.inZeroComponentAt_sub A h0 hP)
 
 theorem solution
     (W : WeierstrassCurve ℤ) {q : ℕ} (hq : q.Prime) (hq5 : 5 ≤ q) (hΔ : W.Δ ≠ 0)
@@ -144,7 +143,7 @@ theorem solution
     have hc₄k : Wk.c₄ ≠ 0 := by
       rw [hWk, map_c₄]
       intro h0
-      exact hqc₄ ((CharP.intCast_eq_zero_iff k q W.c₄).mp (by simpa using h0))
+      exact hqc₄ ((CharP.intCast_eq_zero_iff k q W.c₄).mp (h0))
     obtain ⟨x₀, y₀, he, hs, hnode⟩ := Wk.exists_isNode_of_Δ_eq_zero h2 h3 hΔk hc₄k
 
     obtain ⟨red, hred0, hadd, hsome, -, -, -⟩ := W.exists_reduction_inZeroComponentAt A

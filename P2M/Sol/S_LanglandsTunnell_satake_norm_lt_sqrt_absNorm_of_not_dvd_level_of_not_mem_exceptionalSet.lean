@@ -1,16 +1,18 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_PeterssonIntegral
-import Theorems.Thm_AutomorphicForm_exists_sesqForm_eq_peterssonIntegral_of_isGenuineCuspRealizationAt_of_isFundamentalDomain
-import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range_restrict_ideleNorm_det_Icc
-import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_isIdeleClassChar_and_admitsModulus_level_and_continuous_of_genuine
-import Theorems.Thm_NumberField_TateGlobal_exists_norm_apply_eq_ideleNorm_rpow
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_not_exists_forall_apply_mul_heckeGen_eq_of_isGenuineCuspRealizationAt
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_PeterssonIntegral
+public import Theorems.Thm_AutomorphicForm_exists_sesqForm_eq_peterssonIntegral_of_isGenuineCuspRealizationAt_of_isFundamentalDomain
+public import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range_restrict_ideleNorm_det_Icc
+public import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_isIdeleClassChar_and_admitsModulus_level_and_continuous_of_genuine
+public import Theorems.Thm_NumberField_TateGlobal_exists_norm_apply_eq_ideleNorm_rpow
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+public import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_not_exists_forall_apply_mul_heckeGen_eq_of_isGenuineCuspRealizationAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_satake_norm_lt_sqrt_absNorm_of_not_dvd_level_of_not_mem_exceptionalSet
@@ -81,7 +83,7 @@ private theorem heckeGen_eq_E (v : HeightOneSpectrum (𝓞 F)) :
   refine AdelicDock.matrix_eq_of_mapMatrix_arch_fin_eq (𝓞 F) F ?_ ?_
   · rw [AdelicDock.mapMatrix_arch_finMat]
     ext i j
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply]
+    simp only [RingHom.mapMatrix_apply, Matrix.map_apply]
     exact heckeGenAt_fst (uniformizerUnit F v) i j
   · rw [AdelicDock.mapMatrix_fin_finMat]
     refine AdelicDock.matrix_eq_of_forall_mapMatrix_finAdeleEval_eq (𝓞 F) F fun w => ?_
@@ -93,7 +95,7 @@ private theorem heckeGen_eq_E (v : HeightOneSpectrum (𝓞 F)) :
       exact heckeGenAt_snd_apply_self (uniformizerUnit F w) i j
     · rw [AdelicDock.mapMatrix_localMat_of_ne (𝓞 F) F v _ hw]
       ext i j : 1
-      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleFin_apply, finAdeleEval_apply]
+      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, finAdeleEval_apply]
       exact heckeGenAt_snd_apply_of_ne (uniformizerUnit F v) hw i j
 
 private theorem mapMatrix_scalar {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (r : A) :
@@ -101,7 +103,7 @@ private theorem mapMatrix_scalar {A B : Type*} [CommRing A] [CommRing B] (f : A 
   ext i j
   by_cases hij : i = j
   · subst hij; simp
-  · simp [Matrix.scalar_apply, Matrix.diagonal_apply_ne _ hij]
+  · simp [Matrix.diagonal_apply_ne _ hij]
 
 private theorem centralScalar_det_E (v : HeightOneSpectrum (𝓞 F)) (k : GL (Fin 2) (v.adicCompletion F)) :
     centralScalar (𝓞 F) F (Matrix.GeneralLinearGroup.det (E v k)) =
@@ -174,7 +176,7 @@ private theorem local_identity (v : HeightOneSpectrum (𝓞 F)) :
   rw [h1, h2, h3, Matrix.det_diagonal]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply, Matrix.diagonal_apply, Matrix.vecMul_diagonal]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply, Matrix.vecMul_diagonal]
 
 private theorem centralScalar_det_gen_mul_inv_mem_doubleCoset {N : Ideal (𝓞 F)} (hN : N ≠ ⊥)
     {v : HeightOneSpectrum (𝓞 F)} (hv : ¬ v.asIdeal ∣ N) :
@@ -348,7 +350,7 @@ private theorem sum_tr_eq_smul {n : ℕ} {a : ℂ} {reps : Fin n → AdelicGL2 (
     (heig : ∀ g : AdelicGL2 (𝓞 F) F, ∑ i, D.R.toFun (g * reps i) = a * D.R.toFun g) :
     (∑ i, tr D.R.toFun (reps i)) = a • D.R.toFun := by
   funext g
-  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, tr_apply]
+  simp only [Finset.sum_apply, Pi.smul_apply, tr_apply]
   exact heig g
 
 private theorem cov_factor_gen_eq_norm_b {v : HeightOneSpectrum (𝓞 F)} (hv : v ∉ D.R.exceptionalSet) :
@@ -569,7 +571,7 @@ private theorem span_props {φ : AdelicGL2 (𝓞 F) F → ℂ} (hc : Continuous 
   | smul c y _ hy =>
     refine ⟨hy.1.const_smul c, fun γ g => ?_, fun z g => ?_⟩
     · simp only [Pi.smul_apply, hy.2.1]
-    · simp only [Pi.smul_apply, smul_eq_mul, hy.2.2]
+    · simp only [Pi.smul_apply, hy.2.2]
       ring
 
 private theorem integrand_self_eq (x : AdelicGL2 (𝓞 F) F → ℂ) (s : ℝ) (g : AdelicGL2 (𝓞 F) F) :
@@ -794,7 +796,7 @@ private theorem exists_centralScalar_mul_mem_openSlab {α β : ℝ} (hα : 0 < �
     refine ⟨archCentralUnit F w₀ (Units.mk0 _ hq0), ?_⟩
     rw [map_mul, ideleNorm_mul, ideleNorm_det_centralScalar_archCentralUnit, Units.val_mk0,
       norm_ratCast_completion, hf]
-    simp only [← hNdef]
+    simp only
     rw [show |(q : ℝ)| * |(q : ℝ)| = (q : ℝ) * (q : ℝ) from abs_mul_abs_self _]
 
   have hcont : Continuous f := by
@@ -807,12 +809,10 @@ private theorem exists_centralScalar_mul_mem_openSlab {α β : ℝ} (hα : 0 < �
       have : 0 ≤ β / N := div_nonneg (hα.le.trans hαβ.le) hN.le
       linarith
     have h2 : β / N + 1 ≤ (β / N + 1) * (β / N + 1) := by nlinarith
-    have h3 : (β / N + 1) * (β / N + 1) ≤ ((β / N + 1) * (β / N + 1)) ^ m := by
-      exact le_self_pow₀ (h1.trans h2) (Nat.pos_iff_ne_zero.mp hm1)
+    have h3 : (β / N + 1) * (β / N + 1) ≤ ((β / N + 1) * (β / N + 1)) ^ m := le_self_pow₀ (h1.trans h2) (Nat.pos_iff_ne_zero.mp hm1)
     calc β = (β / N) * N := by field_simp
-      _ < (β / N + 1) * N := by nlinarith
-      _ ≤ ((β / N + 1) * (β / N + 1)) ^ m * N := by
-          exact mul_le_mul_of_nonneg_right (h2.trans h3) hN.le
+      _ < (β / N + 1) * N := by linarith
+      _ ≤ ((β / N + 1) * (β / N + 1)) ^ m * N := mul_le_mul_of_nonneg_right (h2.trans h3) hN.le
   obtain ⟨x₀, hx₀mem, hx₀⟩ : ∃ x₀ ∈ Set.Icc (0 : ℝ) x₁, f x₀ = (α + β) / 2 :=
     intermediate_value_Icc hx₁pos.le hcont.continuousOn ⟨by rw [hf0]; linarith, by linarith⟩
   have hx₀pos : 0 < x₀ := by
@@ -1097,7 +1097,7 @@ theorem norm_root_lt_sqrt {α β : ℂ} {t N : ℝ} (ht : 0 ≤ t) (hN : 1 < N)
         rw [sub_nonneg]
         apply inv_le_one_of_one_le₀
         nlinarith
-      nlinarith [h1, h2, mul_nonneg (sub_nonneg.mpr hrN) h2]
+      linarith [h1, h2, mul_nonneg (sub_nonneg.mpr hrN) h2]
     linarith
   ·
     rw [abs_of_neg hrneg] at hrN
@@ -1110,7 +1110,7 @@ theorem norm_root_lt_sqrt {α β : ℂ} {t N : ℝ} (ht : 0 ≤ t) (hN : 1 < N)
         rw [sub_nonneg]
         apply inv_le_one_of_one_le₀
         nlinarith
-      nlinarith [h1, h2, mul_nonneg (sub_nonneg.mpr hrN) h2]
+      linarith [h1, h2, mul_nonneg (sub_nonneg.mpr hrN) h2]
     have hneg : (-r) + (-r)⁻¹ = -(r + r⁻¹) := by rw [inv_neg]; ring
     have hkey : 2 < N + N⁻¹ := by
       have h1 : N + N⁻¹ - 2 = (N - 1) ^ 2 / N := by field_simp; ring

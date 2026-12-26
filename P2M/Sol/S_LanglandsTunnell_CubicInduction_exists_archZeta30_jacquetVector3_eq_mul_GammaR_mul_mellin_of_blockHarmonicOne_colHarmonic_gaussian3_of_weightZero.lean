@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_iotaGL_diagUnitGL2_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_archZeta30_one_eq_mul_integral_quasiChar_of_isArchCompAt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_integrable_majorant_jacquetIntegrand3_and_aestronglyMeasurable_prod
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_one_eq_integral_of_blockHarmonicOne_colHarmonic_gaussian3_of_weightZero
-import Theorems.Thm_LanglandsTunnell_exists_forall_integrable_and_mellinConvergent_and_setIntegral_cpow_mul_torusKernel_eq_half_GammaR_mul_mellin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_iotaGL_diagUnitGL2_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_archZeta30_one_eq_mul_integral_quasiChar_of_isArchCompAt
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_integrable_majorant_jacquetIntegrand3_and_aestronglyMeasurable_prod
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_one_eq_integral_of_blockHarmonicOne_colHarmonic_gaussian3_of_weightZero
+public import Theorems.Thm_LanglandsTunnell_exists_forall_integrable_and_mellinConvergent_and_setIntegral_cpow_mul_torusKernel_eq_half_GammaR_mul_mellin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_archZeta30_jacquetVector3_eq_mul_GammaR_mul_mellin_of_blockHarmonicOne_colHarmonic_gaussian3_of_weightZero
 attribute [-simp] LanglandsTunnell.CubicLambda.ResolventDatum.s3.injEq LanglandsTunnell.CubicLambda.ResolventDatum.s3.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.injEq
 
@@ -328,7 +333,7 @@ theorem continuousOn_Fp : ContinuousOn (Fp D) {τ : ℝ | τ ≠ 0} := by
   have hmap : MapsTo (fun τ : ℝ => Matrix.of.symm (ArchR.diagOne τ)) {τ : ℝ | τ ≠ 0} ArchR.glSet := by
     intro τ hτ
     show (Matrix.of (Matrix.of.symm (ArchR.diagOne τ))).det ≠ 0
-    simpa [ArchR.diagOne, Matrix.det_fin_two] using hτ
+    simpa [ArchR.diagOne] using hτ
   have h := hW.comp (continuous_diagOneCoords).continuousOn hmap
   refine h.congr (fun τ _ => ?_)
   simp [Fp, ArchR.asPi]
@@ -364,7 +369,7 @@ theorem exists_bound_Fp : ∃ CF σF : ℝ, 0 ≤ CF ∧ 0 ≤ σF ∧ ∀ τ : 
       _ ≤ max C₁ C₂ * |τ| ^ (-max σ₂ 0) := by
           refine mul_le_mul (le_max_right _ _) ?_ (Real.rpow_nonneg hτp.le _) hM
           exact Real.rpow_le_rpow_of_exponent_ge hτp h.le (neg_le_neg (le_max_left _ _))
-      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by nlinarith
+      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by linarith
 
 end Profile
 
@@ -494,7 +499,7 @@ def Gm (y y₁ y₂ : ℝ) : ℂ :=
 
 variable {a D u₃ a₃}
 
-theorem e₁_neg (y y₁ : ℝ) : e₁ a (-y) y₁ = e₁ a y y₁ := by simp [e₁, neg_sq]
+theorem e₁_neg (y y₁ : ℝ) : e₁ a (-y) y₁ = e₁ a y y₁ := by simp [e₁]
 theorem exp_split (y y₁ y₂ : ℝ) :
     (rexp (-(π * ((y₁ ^ 2)⁻¹ + (y₂ ^ 2)⁻¹ + (a : ℝ) ^ 2 * y₂ ^ 2 + (a : ℝ) ^ 2 * y ^ 2 * y₁ ^ 2))) : ℂ) =
       e₁ a y y₁ * E₂ a y₂ := by
@@ -527,7 +532,7 @@ theorem Gm_neg (Y : ℝ) {y₁ y₂ : ℝ} (hy₁ : 0 < y₁) (hy₂ : 0 < y₂)
 
 theorem Tm_eq (p q : ℂ) (Y : ℝ) (y₁ y₂ : ℝ) :
     Tm a D p q Y (y₁, y₂) = (y₁ : ℂ) ^ p * (Ω P₂ y₂ * (y₂ : ℂ) ^ q * E₂ a y₂) * e₁ a Y y₁ * Fp D ((a : ℝ) * (Y * y₁ / y₂)) := by
-  simp only [Tm, Kq, Ω, E₂, gD, mul_assoc]
+  simp only [Tm, Kq, Ω, E₂, gD]
 
 variable (hpar : ∀ τ : ℝ, τ ≠ 0 → D.W (ArchR.diagOne (-τ)) = (-1 : ℂ) ^ (0 : ZMod 2).val * D.W (ArchR.diagOne τ))
 
@@ -653,19 +658,19 @@ theorem fold (ha : a ≠ 0)
   have hA₁ : Integrable (fun w : ℝ × ℝ => Gm a D u₃ a₃ y w.1 w.2) ((μ0).prod (μ0)) := by
     refine ((h1.add h2).sub (h3.const_mul κ₃)).congr ?_
     filter_upwards [ae_pos_prod'] with w hw
-    rw [(four w hw).1]; simp only [Pi.add_apply, Pi.sub_apply, hT1, hT2, hT3]
+    rw [(four w hw).1]; simp only [Pi.add_apply, Pi.sub_apply, hT2, hT3]
   have hA₂ : Integrable (fun w : ℝ × ℝ => Gm a D u₃ a₃ y (-w.1) w.2) ((μ0).prod (μ0)) := by
     refine ((h1.neg.add h2).add (h3.const_mul κ₃)).congr ?_
     filter_upwards [ae_pos_prod'] with w hw
-    rw [(four w hw).2.1]; simp only [Pi.add_apply, Pi.neg_apply, hT1, hT2, hT3]
+    rw [(four w hw).2.1]; simp only [Pi.add_apply, Pi.neg_apply, hT2, hT3]
   have hA₃ : Integrable (fun w : ℝ × ℝ => Gm a D u₃ a₃ (-y) w.1 w.2) ((μ0).prod (μ0)) := by
     refine (((h1.add h2).add (h3.const_mul κ₃)).const_mul εc).congr ?_
     filter_upwards [ae_pos_prod'] with w hw
-    rw [(four w hw).2.2.1]; simp only [Pi.add_apply, hT1, hT2, hT3]
+    rw [(four w hw).2.2.1]; simp only [Pi.add_apply, hT1, hT3]
   have hA₄ : Integrable (fun w : ℝ × ℝ => Gm a D u₃ a₃ (-y) (-w.1) w.2) ((μ0).prod (μ0)) := by
     refine (((h1.neg.add h2).sub (h3.const_mul κ₃)).const_mul εc).congr ?_
     filter_upwards [ae_pos_prod'] with w hw
-    rw [(four w hw).2.2.2]; simp only [Pi.add_apply, Pi.sub_apply, Pi.neg_apply, hT1, hT2, hT3]
+    rw [(four w hw).2.2.2]; simp only [Pi.add_apply, Pi.sub_apply, Pi.neg_apply, hT2, hT3]
 
   set Hp : ℝ → ℂ := fun y₁ => ∫ y₂ in Ioi (0:ℝ), Gm a D u₃ a₃ y y₁ y₂ with hHp
   set Hm : ℝ → ℂ := fun y₁ => ∫ y₂ in Ioi (0:ℝ), Gm a D u₃ a₃ (-y) y₁ y₂ with hHm

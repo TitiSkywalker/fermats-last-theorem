@@ -1,7 +1,13 @@
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.Index
-import P2M.Util
-import P2M.Sol.S_Ihara_ker_eq_bot_of_stem_of_fibre
+module
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.GroupTheory.Index
+public import P2M.Util
+public import P2M.Sol.S_Ihara_ker_eq_bot_of_stem_of_fibre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Ihara.ker_eq_bot_of_stem_of_fibre {E G Q : Type*} [Group E] [Group G] [Group Q]
     (π : E →* G) (hπ : Function.Surjective π) (hcen : π.ker ≤ Subgroup.center E)

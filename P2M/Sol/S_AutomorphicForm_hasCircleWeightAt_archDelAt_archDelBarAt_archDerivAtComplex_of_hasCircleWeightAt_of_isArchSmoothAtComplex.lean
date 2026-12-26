@@ -1,12 +1,15 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_hasCircleWeightAt_archDelAt_archDelBarAt_archDerivAtComplex_of_hasCircleWeightAt_of_isArchSmoothAtComplex
 
 set_option autoImplicit false
@@ -97,8 +100,7 @@ theorem conj_dir (ζ : ℂˣ) (X : ArchDirComplex) :
   cases X <;>
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      (simp [circleGL2, archDirMatrixComplex, Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply,
-          Units.val_inv_eq_inv_val]; try field_simp; try ring)
+      (simp [circleGL2, archDirMatrixComplex, Matrix.mul_apply, Fin.sum_univ_two, Units.val_inv_eq_inv_val]; try field_simp; try ring)
 
 theorem of_symm_smul (c : ℂ) (M : Matrix (Fin 2) (Fin 2) ℂ) : Matrix.of.symm (c • M) = c • Matrix.of.symm M := rfl
 
@@ -106,7 +108,7 @@ theorem clm_complex_smul (L : (Fin 2 → Fin 2 → ℂ) →L[ℝ] ℂ) (z : ℂ)
     L (z • M) = (z.re : ℂ) * L M + (z.im : ℂ) * L (Complex.I • M) := by
   have h : z • M = (z.re : ℝ) • M + (z.im : ℝ) • (Complex.I • M) := by
     funext i j
-    simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul, Complex.real_smul]
+    simp only [Pi.smul_apply, Pi.add_apply, Complex.real_smul]
     conv_lhs => rw [← Complex.re_add_im z]
     ring
   rw [h, map_add, map_smul, map_smul, Complex.real_smul, Complex.real_smul]

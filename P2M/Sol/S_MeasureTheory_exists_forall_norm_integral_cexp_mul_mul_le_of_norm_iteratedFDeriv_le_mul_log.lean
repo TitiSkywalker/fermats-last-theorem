@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_forall_norm_integral_cexp_mul_mul_le_of_norm_iteratedFDeriv_le_mul_log
 
 set_option autoImplicit false
@@ -31,8 +37,8 @@ lemma sq_add_sq_le (p : ℝ × ℝ) : p.1 ^ 2 + p.2 ^ 2 ≤ 2 * ‖p‖ ^ 2 := b
 lemma norm_sq_le (p : ℝ × ℝ) : ‖p‖ ^ 2 ≤ p.1 ^ 2 + p.2 ^ 2 := by
   rw [Prod.norm_def, Real.norm_eq_abs, Real.norm_eq_abs]
   rcases le_total |p.1| |p.2| with h | h
-  · rw [max_eq_right h, sq_abs]; nlinarith [sq_nonneg p.1]
-  · rw [max_eq_left h, sq_abs]; nlinarith [sq_nonneg p.2]
+  · rw [max_eq_right h, sq_abs]; linarith [sq_nonneg p.1]
+  · rw [max_eq_left h, sq_abs]; linarith [sq_nonneg p.2]
 
 lemma setOf_norm_le (a : ℝ) : {p : ℝ × ℝ | ‖p‖ ≤ a} = Icc (-a) a ×ˢ Icc (-a) a := by
   ext p
@@ -263,7 +269,7 @@ lemma compContinuousLinearMap_scale {n : ℕ} (M : ContinuousMultilinearMap ℝ 
       = (t ^ n) • M := by
   ext v
   simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply, ContinuousLinearEquiv.coe_coe,
-    scale_apply, ContinuousMultilinearMap.smul_apply, smul_eq_mul]
+    scale_apply, ContinuousMultilinearMap.smul_apply]
   rw [ContinuousMultilinearMap.map_smul_univ]
   simp
 
@@ -324,7 +330,7 @@ lemma sqrt_mul_one_add_abs_log_le (r t : ℝ) (ht : 0 < t) (htr : t ≤ r) :
     rw [← Real.sqrt_eq_rpow, abs_mul, abs_of_nonneg (Real.sqrt_nonneg _)] at hlog
     have : Real.sqrt t * (1 + |Real.log t|) = Real.sqrt t + |Real.log t| * Real.sqrt t := by ring
     rw [this]
-    nlinarith [sq_nonneg (1 + r), Real.sqrt_nonneg t]
+    linarith [sq_nonneg (1 + r), Real.sqrt_nonneg t]
   ·
     have hlt : 0 ≤ Real.log t := Real.log_nonneg h1.le
     rw [abs_of_nonneg hlt]
@@ -1151,14 +1157,14 @@ theorem core_main (r : ℝ) (hr : 0 < r) :
           150 * Λ r A B K M * (N ^ (7 / 2 : ℝ))⁻¹ := by
         set e₁ : ℝ × ℝ := ((1 : ℝ), (0 : ℝ))
         set e₂ : ℝ × ℝ := ((0 : ℝ), (1 : ℝ))
-        have he₁ : ‖e₁‖ ≤ 1 := by simp [e₁, Prod.norm_def]
-        have he₂ : ‖e₂‖ ≤ 1 := by simp [e₂, Prod.norm_def]
+        have he₁ : ‖e₁‖ ≤ 1 := by simp [e₁]
+        have he₂ : ‖e₂‖ ≤ 1 := by simp [e₂]
         have hcons : ∀ {k : ℕ} (v : ℝ × ℝ) (u : Fin k → ℝ × ℝ), ‖v‖ ≤ 1 → (∀ i, ‖u i‖ ≤ 1) →
             ∀ i, ‖(Fin.cons v u : Fin (k + 1) → ℝ × ℝ) i‖ ≤ 1 := by
           intro k v u hv hu i
           refine Fin.cases ?_ ?_ i
-          · simpa using hv
-          · intro j; simpa using hu j
+          · exact hv
+          · intro j; exact hu j
         have hw0 : ∀ i : Fin 0, ‖(Fin.elim0 : Fin 0 → ℝ × ℝ) i‖ ≤ 1 := fun i => Fin.elim0 i
         rcases le_total |η| |ξ| with hle | hle
         ·

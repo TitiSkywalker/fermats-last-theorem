@@ -1,10 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_dim_fibre_and_act_trace_of_bareDeformation
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_level_lift_of_smoothOfRelativeDimension
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_existsUnique_comp_eq_specMap_comp_of_isNilpotent_ker
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_dim_fibre_and_act_trace_of_bareDeformation
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_level_lift_of_smoothOfRelativeDimension
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_existsUnique_comp_eq_specMap_comp_of_isNilpotent_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_isPullbackVia_fstHom_iso_of_bareDeformation_of_act
 attribute [-instance] kmfloorsGlue_int_three_isPrime kmfloorsGlue_int_bot_isPrime instTopologicallyFGOfFiniteType
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd_assoc NeronSpecialFibreInfra.genericFibreRestrict_neronEndExtension NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe
@@ -48,8 +53,8 @@ theorem solution
     intro x hx y hy
     rw [halg, RingHom.mem_ker] at hx hy
     rw [Ideal.mem_bot]
-    have hx' : x.fst = 0 := by simpa using hx
-    have hy' : y.fst = 0 := by simpa using hy
+    have hx' : x.fst = 0 := hx
+    have hy' : y.fst = 0 := hy
     ext <;> simp [hx', hy']
   have hker : IsNilpotent (RingHom.ker (algebraMap (DualNumber k) k)) := by
     refine ⟨2, ?_⟩
@@ -61,8 +66,8 @@ theorem solution
         | (rw [show (2 : ℕ) = 1 + 1 from rfl, pow_succ, pow_one])
         | norm_num [pow_succ]
     rw [h2, hsq, Submodule.zero_eq_bot]
-  have hNε : IsUnit ((N : ℕ) : DualNumber k) := by simpa using hN.map (algebraMap k (DualNumber k))
-  have hmε : IsUnit ((m : ℕ) : DualNumber k) := by simpa using hm'.map (algebraMap k (DualNumber k))
+  have hNε : IsUnit ((N : ℕ) : DualNumber k) := hN.map (algebraMap k (DualNumber k))
+  have hmε : IsUnit ((m : ℕ) : DualNumber k) := hm'.map (algebraMap k (DualNumber k))
   haveI : Module.Finite k (DualNumber k) := (inferInstance : Module.Finite k (k × k))
   haveI : IsArtinianRing (DualNumber k) := IsArtinianRing.of_finite k (DualNumber k)
 

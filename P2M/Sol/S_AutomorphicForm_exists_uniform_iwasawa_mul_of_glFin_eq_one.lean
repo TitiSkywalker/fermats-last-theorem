@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+module
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
-import P2M.Util
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_uniform_iwasawa_mul_of_glFin_eq_one
 attribute [-instance] HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one HeckePair.convTerm_mk HeckePair.coe_apply_add HeckePair.coe_apply_smul FixedPoints.coe_zero FixedPoints.coe_smul FixedPoints.coe_add LocalGL2.swapUnit_val
@@ -36,7 +41,7 @@ theorem norm_add_mul_sq_le (x y a b : L) :
   have h0 : 0 ≤ ‖x * a + y * b‖ := norm_nonneg _
   calc ‖x * a + y * b‖ ^ 2 ≤ (‖x‖ * ‖a‖ + ‖y‖ * ‖b‖) ^ 2 := pow_le_pow_left₀ h0 h1 2
     _ ≤ (‖x‖ ^ 2 + ‖y‖ ^ 2) * (‖a‖ ^ 2 + ‖b‖ ^ 2) := by
-        nlinarith [sq_nonneg (‖x‖ * ‖b‖ - ‖y‖ * ‖a‖), mul_nonneg hx ha, mul_nonneg hy hb]
+        linarith [sq_nonneg (‖x‖ * ‖b‖ - ‖y‖ * ‖a‖), mul_nonneg hx ha, mul_nonneg hy hb]
 
 theorem rowNormSq_mul_le (A B : Matrix (Fin 2) (Fin 2) L) :
     rowNormSq (A * B) ≤ rowNormSq A * entrySq B := by
@@ -184,7 +189,7 @@ theorem nzd_entries (ν : AdeleRing (𝓞 K) K) (z b : (AdeleRing (𝓞 K) K)ˣ)
       = Matrix.diagonal ![(b : AdeleRing (𝓞 K) K), 1] := rfl
   simp only [Matrix.GeneralLinearGroup.coe_mul, hn, hz, hb]
   refine ⟨?_, ?_, ?_, ?_⟩
-  all_goals simp [Matrix.mul_apply, Fin.sum_univ_two]
+  all_goals simp [Fin.sum_univ_two]
 
 theorem isRowIsometry_arch_conj (w : InfinitePlace K) (P B k₀ : AdelicGL2 (𝓞 K) K)
     (hPB : archComponent K w (glArch (𝓞 K) K P) = archComponent K w (glArch (𝓞 K) K B))

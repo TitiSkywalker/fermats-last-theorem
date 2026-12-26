@@ -1,28 +1,23 @@
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_UnramifiedWhittaker_apply_mul_placeEmbed_diagZ_eq_mul_torusFactor
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_mk_twoRowCauchySum_mul_coe_rsEulerPoly_eq_one
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_isHaarMeasure_map_eq_prod_localAt
-import Theorems.Thm_MeasureTheory_Measure_exists_isHaarMeasure_map_continuousMulEquiv_eq_prod
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_hasSum_cell_terms_rsLocalIntegral
+module
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_UnramifiedWhittaker_apply_mul_placeEmbed_diagZ_eq_mul_torusFactor
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_mk_twoRowCauchySum_mul_coe_rsEulerPoly_eq_one
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_isHaarMeasure_map_eq_prod_localAt
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_hasSum_cell_terms_rsLocalIntegral
 
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_mk_heckeRecursionSeq_mul_heckeRecursionSeq_mul_coe_rsEulerPoly_eq_and_hasSum
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_multipliable_differentiableOn_tprod_inv_eval_rsEulerPoly_of_norm_le_rpow
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_mk_heckeRecursionSeq_mul_heckeRecursionSeq_mul_coe_rsEulerPoly_eq_and_hasSum
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_multipliable_differentiableOn_tprod_inv_eval_rsEulerPoly_of_norm_le_rpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_hasProd_rsFinIntegral_eq_rsFinIntegral_indicator_mul_of_torus_law
 attribute [-instance] instCountableOfNumberField_definitions M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -408,7 +403,7 @@ private theorem localAt_unipotentGL2Hom (q : HeightOneSpectrum (𝓞 ℚ)) (y : 
   apply Units.ext
   ext i j
   simp only [localAt, MonoidHom.coe_comp, Function.comp_apply, AdelicLevel.finComponent_apply,
-    AdelicLevel.glFin_apply, AutomorphicForm.unipotentGL2Hom, MonoidHom.coe_mk, OneHom.coe_mk,
+    AdelicLevel.glFin_apply, MonoidHom.coe_mk, OneHom.coe_mk,
     AutomorphicForm.unipotentGL2_coe, toAdd_ofAdd]
   fin_cases i <;> fin_cases j <;> simp <;> rfl
 
@@ -431,7 +426,7 @@ private theorem isOpen_localCell (q : HeightOneSpectrum (𝓞 ℚ)) :
         (fun k => n * k) '' ((AdelicDock.localLevelOne (𝓞 ℚ) ℚ q ⊤ : Subgroup (GL (Fin 2) (q.adicCompletion ℚ))) :
           Set (GL (Fin 2) (q.adicCompletion ℚ))) := by
     ext y
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_image, SetLike.mem_coe, exists_prop]
+    simp only [Set.mem_setOf_eq, Set.mem_iUnion, SetLike.mem_coe, exists_prop]
     constructor
     · rintro ⟨n, hn, k, hk, rfl⟩
       exact ⟨n, hn, k, hk, rfl⟩
@@ -466,7 +461,7 @@ private theorem coe_range_unipotentGL2Hom :
   · rintro ⟨y, rfl⟩
     change Units.val (unipotentGL2 y.toAdd) 0 0 = 1 ∧ Units.val (unipotentGL2 y.toAdd) 1 0 = 0 ∧
       Units.val (unipotentGL2 y.toAdd) 1 1 = 1
-    simp [unipotentGL2]
+    simp
   · rintro ⟨h00, h10, h11⟩
     refine ⟨Multiplicative.ofAdd (Units.val g 0 1), ?_⟩
     change unipotentGL2 (Units.val g 0 1) = g
@@ -641,7 +636,7 @@ private theorem subgroupOf_mul_comm {G : Type*} [Group G] (H K : Subgroup G) (hc
   have ha : ((a : K) : G) ∈ H := Subgroup.mem_subgroupOf.mp a.2
   have hb : ((b : K) : G) ∈ H := Subgroup.mem_subgroupOf.mp b.2
   have := congrArg Subtype.val (hcomm ⟨_, ha⟩ ⟨_, hb⟩)
-  simpa using this
+  exact this
 
 end Abelian
 
@@ -695,7 +690,7 @@ private theorem lintegral_term_le [μH.IsMulRightInvariant] (n : ℕ) (g : G) :
   have hsub : U ⊆ (fun x : H => x * x₀⁻¹) ⁻¹' (((↑) : H → G) ⁻¹' (E * E⁻¹)) := by
     intro x hx
     refine ⟨(x : G) * g, interior_subset hx, ((x₀ : G) * g)⁻¹, Set.inv_mem_inv.mpr (interior_subset hx₀), ?_⟩
-    simp [mul_assoc]
+    simp
   calc coeff H μH n * μH U ≤ coeff H μH n * μH ((fun x : H => x * x₀⁻¹) ⁻¹' (((↑) : H → G) ⁻¹' (E * E⁻¹))) :=
         mul_le_mul_right (measure_mono hsub) _
     _ = coeff H μH n * μH (((↑) : H → G) ⁻¹' (E * E⁻¹)) := by rw [measure_preimage_mul_right]
@@ -774,7 +769,7 @@ section UnipotentFurniture
 
 private theorem unipotent_mul_unipotent_neg {K : Type*} [Field K] (x : K) : unipotent x * unipotent (-x) = 1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [unipotent, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [unipotent, Matrix.mul_apply]
 
 private theorem unipotent_inv {K : Type*} [Field K] (x : K) : (unipotent x)⁻¹ = unipotent (-x) :=
   inv_eq_of_mul_eq_one_right (unipotent_mul_unipotent_neg x)
@@ -782,9 +777,9 @@ private theorem unipotent_inv {K : Type*} [Field K] (x : K) : (unipotent x)⁻¹
 private theorem isIntegralUnit_unipotent {K : Type*} [Field K] (O : ValuationSubring K) (r : O) :
     IntegralUnits.IsIntegralUnit O (unipotent (algebraMap O K r)) := by
   refine ⟨fun i j => ?_, fun i j => ?_⟩
-  · fin_cases i <;> fin_cases j <;> simp [unipotent, one_mem, zero_mem, SetLike.coe_mem]
+  · fin_cases i <;> fin_cases j <;> simp [unipotent, zero_mem, SetLike.coe_mem]
   · rw [unipotent_inv]
-    fin_cases i <;> fin_cases j <;> simp [unipotent, one_mem, zero_mem, SetLike.coe_mem]
+    fin_cases i <;> fin_cases j <;> simp [unipotent, zero_mem, SetLike.coe_mem]
 
 private theorem unipotent_integral_mem_localLevelOne_top
     (v : HeightOneSpectrum (𝓞 ℚ)) (r : v.adicCompletionIntegers ℚ) :
@@ -1516,7 +1511,7 @@ private theorem sectionAt_mem_finUnipotent (n : GL (Fin 2) (v.adicCompletion ℚ
     rw [arch_mapMatrix_eq_one_of_mem _ (sectionAt v _).2]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [unipotentGL2Hom, unipotentGL2, AdelicLevel.adeleArch_apply]
+      simp [unipotentGL2, AdelicLevel.adeleArch_apply]
     all_goals rfl
   ·
     refine matrix_eq_of_forall_mapMatrix_finAdeleEval_eq (𝓞 ℚ) ℚ fun w => ?_
@@ -1529,7 +1524,7 @@ private theorem sectionAt_mem_finUnipotent (n : GL (Fin 2) (v.adicCompletion ℚ
       simp only [toAdd_ofAdd]
       rw [splice_apply_of_ne (𝓞 ℚ) ℚ v _ _ hw]
       rw [show ((0 : FiniteAdeleRing (𝓞 ℚ) ℚ) w) = 0 from rfl]
-      simp [unipotentGL2Hom]
+      simp
 
 private theorem isClosed_finUnipotent :
     IsClosed ((RSCarrier.finUnipotent : Subgroup (finiteAdelicGL2Subgroup ℚ)) : Set (finiteAdelicGL2Subgroup ℚ)) := by
@@ -1597,12 +1592,12 @@ variable {K : Type*} [Field K]
 private theorem val_det_diagZ
     (π : K) (hπ : π ≠ 0) (m : ℤ) : (Matrix.GeneralLinearGroup.det (diagZ π hπ m) : K) = π ^ m := by
   rw [Matrix.GeneralLinearGroup.val_det_apply]
-  simp [diagZ, Matrix.det_fin_two]
+  simp [diagZ]
 
 private theorem val_det_scalarPi
     (π : K) (hπ : π ≠ 0) : (Matrix.GeneralLinearGroup.det (scalarPi π hπ) : K) = π * π := by
   rw [Matrix.GeneralLinearGroup.val_det_apply]
-  simp [scalarPi, Matrix.det_fin_two]
+  simp [scalarPi]
 
 end TorusDet
 
@@ -1927,8 +1922,7 @@ private theorem lintegral_inv_finUnipotent [SecondCountableTopology (finiteAdeli
   exact Unimodular.lintegral_inv_eq_of_comm' finUnipotent_mul_comm μN f
 
 private theorem isMulRightInvariant_localUnipotent (μNv : Measure (unipotentGL2Hom (R := v.adicCompletion ℚ)).range)
-    [μNv.IsHaarMeasure] : μNv.IsMulRightInvariant := by
-  exact Abelian.isMulRightInvariant_of_comm μNv (Abelian.range_mul_comm _)
+    [μNv.IsHaarMeasure] : μNv.IsMulRightInvariant := Abelian.isMulRightInvariant_of_comm μNv (Abelian.range_mul_comm _)
 
 private theorem finWeight_unipotent_mul (n : RSCarrier.finUnipotent) (g : finiteAdelicGL2Subgroup ℚ) :
     finWeight ((n : finiteAdelicGL2Subgroup ℚ) * g) = finWeight g := by
@@ -1936,7 +1930,7 @@ private theorem finWeight_unipotent_mul (n : RSCarrier.finUnipotent) (g : finite
     obtain ⟨z, hz⟩ := Subgroup.mem_subgroupOf.mp n.2
     rw [← hz]
     apply Units.ext
-    simp [unipotentGL2Hom, unipotentGL2, Matrix.det_fin_two]
+    simp [unipotentGL2Hom, unipotentGL2]
   unfold finWeight
   rw [Subgroup.coe_mul, map_mul, hdet, one_mul]
 
@@ -1945,8 +1939,7 @@ private theorem finWeight_mul_sectionAt (k : finiteAdelicGL2Subgroup ℚ) (x : G
   unfold localWeight finWeight
   rw [Subgroup.coe_mul, map_mul, TateGlobal.ideleNorm_mul]
 
-private theorem finWeight_pos (g : finiteAdelicGL2Subgroup ℚ) : 0 < finWeight g := by
-  exact TateGlobal.ideleNorm_pos _
+private theorem finWeight_pos (g : finiteAdelicGL2Subgroup ℚ) : 0 < finWeight g := TateGlobal.ideleNorm_pos _
 
 private theorem localWeight_unipotent_mul (n : GL (Fin 2) (v.adicCompletion ℚ))
     (hn : n ∈ (unipotentGL2Hom (R := v.adicCompletion ℚ)).range) (x : GL (Fin 2) (v.adicCompletion ℚ)) :
@@ -2429,8 +2422,7 @@ private theorem norm_seriesTerm_eq (s lam om : ℂ) (uZ : ℤ → ℤ → ℂ) (
   push_cast
   ring
 
-private theorem locallyCompactSpace_local : LocallyCompactSpace (GL (Fin 2) (v.adicCompletion ℚ)) := by
-  exact locallyCompactSpace_localGL ℚ v
+private theorem locallyCompactSpace_local : LocallyCompactSpace (GL (Fin 2) (v.adicCompletion ℚ)) := locallyCompactSpace_localGL ℚ v
 
 private theorem locallyCompactSpace_localUnipotent :
     LocallyCompactSpace (unipotentGL2Hom (R := v.adicCompletion ℚ)).range := by
@@ -3296,7 +3288,7 @@ theorem solution
   have hsκ : 2 * |κ| + 4 < s.re := lt_of_le_of_lt (le_max_left _ _) hs
   have hs₁ : σ₁ < (s - 3 / 2).re := by
     have := lt_of_le_of_lt (le_max_right _ _) hs
-    simp only [Complex.sub_re, Complex.div_re, Complex.re_ofNat]
+    simp only [Complex.sub_re, Complex.re_ofNat]
     norm_num
     linarith
 
@@ -3395,7 +3387,7 @@ theorem solution
           simp only [hWT, hFT, Set.indicator_apply, if_pos h, if_pos h']
           exact hT v.1 v.2 a m n ha
         · have h' := fun hh => h (hm.mp hh)
-          simp only [hWT, hFT, Set.indicator_apply, if_neg h, if_neg h', mul_zero]
+          simp only [hFT, Set.indicator_apply, if_neg h, if_neg h', mul_zero]
       obtain ⟨hl, ho, hl', ho'⟩ := hbd v.1 v.2
       have step := FinPeel.onePlace μ μN s WT FT v.1 (hπ v.1 v.2) (hϖ v.1 v.2) (lam v.1) (om v.1) (lam' v.1) (om' v.1)
         κ hl ho hl' ho' hsκ hinvT hWKT hFKT hTT (by simpa only [hWT, hFT] using hintT T)
@@ -3438,7 +3430,7 @@ theorem solution
           localAt ℚ v (g : AdelicGL2 (𝓞 ℚ) ℚ) = n * k} with hC
   have hCeq : (⋂ T : Finset {v : HeightOneSpectrum (𝓞 ℚ) // v ∉ S}, FinPeel.cells Subtype.val T) = C := by
     ext g
-    simp only [Set.mem_iInter, FinPeel.cells, Set.mem_setOf_eq, hC]
+    simp only [Set.mem_iInter, FinPeel.cells, Set.mem_setOf_eq]
     constructor
     · intro h v hv
       exact h {⟨v, hv⟩} ⟨v, hv⟩ (Finset.mem_singleton_self _)

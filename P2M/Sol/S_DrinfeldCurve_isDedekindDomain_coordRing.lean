@@ -1,9 +1,12 @@
-import Mathlib
-import Mathlib.RingTheory.DedekindDomain.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDedekindDomain
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDedekindDomain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_isDedekindDomain_coordRing
 
 set_option autoImplicit false
@@ -37,8 +40,7 @@ theorem pderiv_rel : pderiv 1 (rel q k ()) = -(X 0 ^ q) := by
   haveI := charP_k q k
   have hq : (q : MvPolynomial (Fin 2) k) = 0 := CharP.cast_eq_zero _ q
   simp only [rel, drinfeldPoly, map_sub, Derivation.leibniz, Derivation.leibniz_pow, pderiv_X_self,
-    pderiv_X_of_ne (show (0 : Fin 2) ≠ 1 by decide), Derivation.map_one_eq_zero, sub_zero, smul_eq_mul,
-    nsmul_eq_mul, hq]
+    pderiv_X_of_ne (show (0 : Fin 2) ≠ 1 by decide), Derivation.map_one_eq_zero, sub_zero, nsmul_eq_mul, hq]
   ring
 
 theorem jacobian_pre : (pre q k).jacobian = Ideal.Quotient.mk _ (-(X 0 ^ q)) := by

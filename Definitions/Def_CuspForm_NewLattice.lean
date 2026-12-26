@@ -1,7 +1,13 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_CuspForm_LevelLoweringTrace
-import Definitions.Def_CuspForm_AtkinLehnerOperator
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_CuspForm_LevelLoweringTrace
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

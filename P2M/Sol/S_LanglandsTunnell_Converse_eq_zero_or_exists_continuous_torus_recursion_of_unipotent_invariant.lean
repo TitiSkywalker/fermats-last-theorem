@@ -1,22 +1,18 @@
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_LocalLanglands_HeckePair
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
-import Theorems.Thm_AdelicDock_finEmbed_localEmbed_mem_levelOne_inf_finiteAdelicGL2Subgroup
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_LocalLanglands_LocalHeckeInstance
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+public import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
+public import Theorems.Thm_AdelicDock_finEmbed_localEmbed_mem_levelOne_inf_finiteAdelicGL2Subgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_eq_zero_or_exists_continuous_torus_recursion_of_unipotent_invariant
 attribute [-instance] NumberField.AdelicCentre.locallyCompactSpace_adelicPGL2 NumberField.AdelicCentre.isTopologicalGroup_adelicPGL2 NumberField.AdelicCentre.t2Space_adelicPGL2 NumberField.AdelicCentre.isClosed_center
 attribute [-simp] AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one AutomorphicForm.finIdeleExponentAt_one AutomorphicForm.classRepFinIdele_one AutomorphicForm.productionPinsGeneralOf_D AutomorphicForm.productionPinsGeneral_D AutomorphicForm.productionPinsGeneralOf_μ AutomorphicForm.productionPinsGeneralOf_U AutomorphicForm.productionPinsCompact_ν AutomorphicForm.productionPinsCompact_U AutomorphicForm.productionPinsCompact_D AutomorphicForm.productionPinsCompact_nS AutomorphicForm.productionPinsCompact_gen AutomorphicForm.productionPinsCompact_Z AutomorphicForm.productionPinsCompact_mS AutomorphicForm.productionPinsCompact_μ AutomorphicForm.productionPins_nS AutomorphicForm.productionPins_mS AutomorphicForm.productionPins_ν AutomorphicForm.productionPins_Z AutomorphicForm.productionPins_U AutomorphicForm.productionPins_μ AutomorphicForm.productionPins_gen AutomorphicForm.productionPins_D AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -271,7 +267,7 @@ private theorem rc_exists_embed_unipotentInt_eq (v : HeightOneSpectrum (𝓞 K))
   apply matrix_eq_of_mapMatrix_arch_fin_eq (𝓞 K) K
   · rw [coe_finEmbed, mapMatrix_arch_finMat, unipotentGL2_coe]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [RingHom.mapMatrix_apply, adeleArch_apply] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp [adeleArch_apply] <;> rfl
   · rw [coe_finEmbed, mapMatrix_fin_finMat, coe_localEmbed, unipotentGL2_coe]
     apply matrix_eq_of_forall_mapMatrix_finAdeleEval_eq (𝓞 K) K
     intro w
@@ -279,11 +275,11 @@ private theorem rc_exists_embed_unipotentInt_eq (v : HeightOneSpectrum (𝓞 K))
     · subst hw
       rw [mapMatrix_localMat_self, coe_unipotentInt]
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [RingHom.mapMatrix_apply, finAdeleEval_apply, adeleFin_apply] <;> rfl
+      fin_cases i <;> fin_cases j <;> simp [finAdeleEval_apply, adeleFin_apply] <;> rfl
     · rw [mapMatrix_localMat_of_ne (𝓞 K) K v _ hw]
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp [RingHom.mapMatrix_apply, finAdeleEval_apply, adeleFin_apply, splice_apply_of_ne (𝓞 K) K v _ _ hw,
+        simp [finAdeleEval_apply, adeleFin_apply, splice_apply_of_ne (𝓞 K) K v _ _ hw,
           coe_zero_apply] <;> rfl
 
 private theorem rc_embed_localRepInf_eq (v : HeightOneSpectrum (𝓞 K)) (ϖ : v.adicCompletionIntegers K)
@@ -304,7 +300,7 @@ private theorem rc_embed_localRepInf_eq (v : HeightOneSpectrum (𝓞 K)) (ϖ : v
   · rw [mapMatrix_arch_finMat]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [RingHom.mapMatrix_apply, finMat, adeleArch_apply, Matrix.one_fin_two] <;> rfl
+      simp [RingHom.mapMatrix_apply, adeleArch_apply, Matrix.one_fin_two] <;> rfl
   · rw [mapMatrix_fin_finMat]
     apply matrix_eq_of_forall_mapMatrix_finAdeleEval_eq (𝓞 K) K
     intro w
@@ -313,13 +309,13 @@ private theorem rc_embed_localRepInf_eq (v : HeightOneSpectrum (𝓞 K)) (ϖ : v
       rw [mapMatrix_localMat_self, coe_localRepInf]
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp [RingHom.mapMatrix_apply, finMat, finAdeleEval_apply, adeleFin_apply, localMat_apply_self, coe_diagPi]
+        simp [finMat, finAdeleEval_apply, adeleFin_apply, localMat_apply_self, coe_diagPi]
           <;> rfl
     · rw [mapMatrix_localMat_of_ne (𝓞 K) K v _ hw]
       ext i j
       fin_cases i <;> fin_cases j <;>
         simp [RingHom.mapMatrix_apply, finMat, finAdeleEval_apply, adeleFin_apply,
-          localMat_apply_of_ne (𝓞 K) K v _ _ _ hw, Matrix.one_fin_two] <;> rfl
+          localMat_apply_of_ne (𝓞 K) K v _ _ _ hw] <;> rfl
 
 private theorem rc_torus_recA (Pi : HeckeEigensystem K ℂ) (S : Finset (HeightOneSpectrum (𝓞 K))) (N : Ideal (𝓞 K))
     (ϕ : AdelicGL2 (𝓞 K) K → ℂ)

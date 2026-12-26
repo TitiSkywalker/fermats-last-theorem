@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import P2M.Util
-import P2M.Sol.S_ModularForm_exists_isIntegralQExp_gamma1_weight_add_one_map_zmod_eq
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_exists_isIntegralQExp_gamma1_weight_add_one_map_zmod_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite
 
 set_option autoImplicit false

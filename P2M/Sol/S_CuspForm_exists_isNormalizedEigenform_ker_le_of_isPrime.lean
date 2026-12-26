@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_FLTPrelim_ModularRep
-import Theorems.Thm_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra
-import Theorems.Thm_DeligneSerre_charZero_quotient
-import Theorems.Thm_CuspForm_HasIntegralStructure_exists_ne_zero_forall_apply_eq_smul
-import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_of_forall_heckeTLin_eq_smul
-import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeT
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Theorems.Thm_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra
+public import Theorems.Thm_DeligneSerre_charZero_quotient
+public import Theorems.Thm_CuspForm_HasIntegralStructure_exists_ne_zero_forall_apply_eq_smul
+public import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_of_forall_heckeTLin_eq_smul
+public import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeT
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_isNormalizedEigenform_ker_le_of_isPrime
 
 namespace LaneB
@@ -106,5 +111,5 @@ theorem solution {N : ℕ} [NeZero N]
   have h := hfχ t.1 t.2
   rw [ht] at h
   rcases smul_eq_zero.mp h.symm with h0 | h0
-  · simpa using h0
+  · exact h0
   · exact absurd h0 hf.ne_zero

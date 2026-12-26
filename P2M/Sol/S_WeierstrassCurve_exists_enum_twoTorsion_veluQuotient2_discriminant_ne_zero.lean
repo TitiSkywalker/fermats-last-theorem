@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_VeluOrderTwo
-import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_VeluOrderTwo
+public import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_enum_twoTorsion_veluQuotient2_discriminant_ne_zero
 
 set_option autoImplicit false

@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Definitions.Def_Polynomial_DeuringPolynomial
-import Definitions.Def_ModularCurve_LegendreJ
-import P2M.Util
-import P2M.Sol.S_ModularCurve_ssJSetHasse_finite
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Definitions.Def_Polynomial_DeuringPolynomial
+public import Definitions.Def_ModularCurve_LegendreJ
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_ssJSetHasse_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Polynomial ModularCurve
 theorem ModularCurve.ssJSetHasse_finite (q : ℕ) [Fact q.Prime] (hq : q ≠ 2) (K : Type*) [Field K]

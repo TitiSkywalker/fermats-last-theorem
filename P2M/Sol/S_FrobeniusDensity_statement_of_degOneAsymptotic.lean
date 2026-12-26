@@ -1,12 +1,13 @@
-import Theorems.Thm_FrobeniusDensity_weight_eq
-import Theorems.Thm_FrobeniusDensity_sum_moebius_mul_pos
-import Theorems.Thm_FrobeniusDensity_ncard_conj_gen_ne_zero_iff
-import Theorems.Thm_FrobeniusDensity_ncard_degreeOne_primesOver_eq_ncard_frobFixed
-import Definitions.Def_FrobeniusDensity_BadPrimes
-import Definitions.Def_FrobeniusDensity_DegOneAsymptotic
-import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import P2M.Util
+module
+public import Theorems.Thm_FrobeniusDensity_weight_eq
+public import Theorems.Thm_FrobeniusDensity_sum_moebius_mul_pos
+public import Theorems.Thm_FrobeniusDensity_ncard_conj_gen_ne_zero_iff
+public import Theorems.Thm_FrobeniusDensity_ncard_degreeOne_primesOver_eq_ncard_frobFixed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusDensity_statement_of_degOneAsymptotic
 
 set_option autoImplicit false
@@ -23,7 +24,7 @@ private theorem tendsto_log_sub_one :
   refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
   · exact ((continuous_sub_right (1:ℝ)).tendsto' 1 0 (by norm_num)).mono_left nhdsWithin_le_nhds
   · filter_upwards [self_mem_nhdsWithin] with s hs
-    simpa [Set.mem_Ioi, sub_pos] using hs
+    simpa [Set.mem_Ioi] using hs
 
 private theorem not_isBigO_one_of_tendsto_atBot {f : ℝ → ℝ}
     (hf : Tendsto f (𝓝[>] (1:ℝ)) atBot) :

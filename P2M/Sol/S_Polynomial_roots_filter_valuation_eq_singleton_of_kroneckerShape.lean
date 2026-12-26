@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Polynomial_valuation_root_dichotomy_of_kroneckerShape
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Polynomial_valuation_root_dichotomy_of_kroneckerShape
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_roots_filter_valuation_eq_singleton_of_kroneckerShape
 
 set_option linter.unusedSectionVars false
@@ -118,7 +123,7 @@ theorem roots_filter_eq_singleton
     rcases Nat.lt_or_ge B.card 1 with h0 | h1
     · have : B.card = 0 := by omega
       rw [this, Nat.mul_zero, Nat.zero_add, Nat.sub_zero] at hnat
-      have : q * q = 1 := by nlinarith
+      have : q * q = 1 := by linarith
       nlinarith
     · rcases h1.eq_or_lt with h1 | h2
       · exact h1.symm

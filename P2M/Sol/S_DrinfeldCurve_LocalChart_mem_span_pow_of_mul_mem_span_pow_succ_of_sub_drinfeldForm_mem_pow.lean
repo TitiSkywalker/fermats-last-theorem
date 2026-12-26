@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_mem_span_pow_of_mul_mem_span_pow_succ_of_sub_drinfeldForm_mem_pow
 
 set_option autoImplicit false
@@ -43,7 +48,7 @@ theorem ord_aux (Λ : Type) [CommRing Λ] (q : ℕ) (hq : 2 ≤ q)
   | _ k ihk =>
   intro β hβd hβk
 
-  have hγ := hprod (m₁ + β) (by simp only [Finsupp.add_apply, hm₁0, hm₁1]; omega)
+  have hγ := hprod (m₁ + β) (by simp only [Finsupp.add_apply, hm₁0]; omega)
 
   have hswap : coeff (m₁ + β) (φ * h) = coeff (m₁ + β) ((monomial m₁ (1 : Λ) - monomial m₂ 1) * h) := by
     rw [coeff_mul, coeff_mul]
@@ -51,7 +56,7 @@ theorem ord_aux (Λ : Type) [CommRing Λ] (q : ℕ) (hq : 2 ≤ q)
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
     have h0 : p.1 0 + p.2 0 = (m₁ + β) 0 := by rw [← Finsupp.add_apply, hp]
     have h1 : p.1 1 + p.2 1 = (m₁ + β) 1 := by rw [← Finsupp.add_apply, hp]
-    simp only [Finsupp.add_apply, hm₁0, hm₁1] at h0 h1
+    simp only [Finsupp.add_apply, hm₁1] at h0 h1
     by_cases hlt : p.2 0 + p.2 1 < d
     · rw [hlow p.2 hlt, mul_zero, mul_zero]
     · have hα : p.1 0 + p.1 1 < q + 2 := by omega
@@ -61,10 +66,10 @@ theorem ord_aux (Λ : Type) [CommRing Λ] (q : ℕ) (hq : 2 ≤ q)
   have h2 : (if m₂ ≤ m₁ + β then (1 : Λ) * coeff (m₁ + β - m₂) h else 0) = 0 := by
     split_ifs with hle
     · have hle0 := hle 0
-      simp only [Finsupp.add_apply, hm₁0, hm₂0] at hle0
+      simp only [Finsupp.add_apply, hm₁0] at hle0
       rw [one_mul]
-      exact ihk _ (by simp only [Finsupp.tsub_apply, Finsupp.add_apply, hm₁0, hm₂0]; omega) _
-        (by simp only [Finsupp.tsub_apply, Finsupp.add_apply, hm₁0, hm₂0, hm₁1, hm₂1]; omega) rfl
+      exact ihk _ (by simp only [Finsupp.tsub_apply, Finsupp.add_apply, hm₁0]; omega) _
+        (by simp only [Finsupp.tsub_apply, Finsupp.add_apply, hm₁0, hm₁1, hm₂1]; omega) rfl
     · rfl
   rw [h2, sub_zero] at hγ
   exact hγ

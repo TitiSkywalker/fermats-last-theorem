@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_XOneP_exists_intCast_sub_mem_maximalIdeal_of_isCyclotomicExtension
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_XOneP_exists_intCast_sub_mem_maximalIdeal_of_isCyclotomicExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_algebraMap_smul_eq_of_isCyclotomicExtension_of_charP
 
 set_option autoImplicit false

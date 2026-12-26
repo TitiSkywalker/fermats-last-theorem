@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_inducedPicture_act_diag_row_eq_and_harmonic_split
 
 set_option autoImplicit false
@@ -60,8 +66,7 @@ theorem part1 (ν : Fin 3 → ℂ) (m a : Fin 3) :
   rcases hm with rfl | rfl | rfl <;> rcases ha with rfl | rfl | rfl <;>
   · simp only [act, γ, Fin.sum_univ_three, lt01, lt02, lt12, nlt10, nlt20, nlt21, lt_self_iff_false,
       if_true, if_false, pdX, ne01, ne10, ne02, ne20, ne12, ne21, and_true, and_false, true_and,
-      false_and, mul_one, mul_zero, zero_mul, add_zero, zero_add, rho0, rho1, rho2,
-      map_add, map_neg, map_one, map_zero]
+      false_and, mul_one, mul_zero, zero_mul, add_zero, zero_add, rho0, rho1, map_add, map_neg, map_one, map_zero]
     ring
 
 theorem part2 (ν : Fin 3 → ℂ) (m a : Fin 3) :
@@ -79,7 +84,7 @@ theorem lapl (m : Fin 3) (g : Fin 3 → ℂ) :
   rcases hm with rfl | rfl | rfl <;>
   · simp only [Fin.sum_univ_three, pow_two, pderiv_mul, pderiv_C, pderiv_X_self,
       pderiv_X_of_ne ne01, pderiv_X_of_ne ne10, pderiv_X_of_ne ne02, pderiv_X_of_ne ne20,
-      pderiv_X_of_ne ne12, pderiv_X_of_ne ne21, map_add, map_mul, map_zero, Derivation.map_one_eq_zero,
+      pderiv_X_of_ne ne12, pderiv_X_of_ne ne21, map_add, map_zero, Derivation.map_one_eq_zero,
       zero_mul, mul_zero, one_mul, mul_one, zero_add, add_zero]
     simp only [map_add, map_mul, map_ofNat]
     ring
@@ -148,5 +153,4 @@ theorem solution
       MvPolynomial.X (m, a) * ∑ c : Fin 3, MvPolynomial.C (γ c) * MvPolynomial.X (c, a) ^ 2 =
         MvPolynomial.C lam * MvPolynomial.X (m, a) * (∑ c : Fin 3, MvPolynomial.X (c, a) ^ 2) +
           MvPolynomial.aeval (fun b : Fin 3 => (MvPolynomial.X (b, a) : MvPolynomial (Fin 3 × Fin 3) ℂ)) p₃ ∧
-      (∑ i : Fin 3, MvPolynomial.pderiv i (MvPolynomial.pderiv i p₃)) = 0 := by
-  exact WsC.O4.main ν m a
+      (∑ i : Fin 3, MvPolynomial.pderiv i (MvPolynomial.pderiv i p₃)) = 0 := WsC.O4.main ν m a

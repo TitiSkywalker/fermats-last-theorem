@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_ringEquiv_adicCompletion_powerSeries_of_flat_of_maximalIdeal_eq_sup_span
 
 set_option autoImplicit false
@@ -202,7 +207,7 @@ theorem Submodule.eq_top_of_isAdicComplete_of_fg_of_sup_smul_eq_top
       (fun {m n} hmn => by
         rw [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top, ← neg_sub, Ideal.neg_mem_iff]
         exact hS i m n hmn)
-    exact ⟨L, fun n => by simpa [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top] using hL n⟩
+    exact ⟨L, fun n => by simpa [SModEq.sub_mem, Ideal.mul_top] using hL n⟩
   choose L hL using hL
 
   suffices hx : x - φ L = 0 by rw [sub_eq_zero.mp hx]; exact hφN L
@@ -264,8 +269,7 @@ theorem liftOfIsAdicCompleteAux_compat (J : Ideal S) (θ : A →+* S) (x : S) (h
     (Ideal.Quotient.factorPow J hle).comp (liftOfIsAdicCompleteAux J θ x hx n) =
       liftOfIsAdicCompleteAux J θ x hx m := by
   ext F
-  simp only [RingHom.comp_apply, liftOfIsAdicCompleteAux_apply, Ideal.Quotient.factorPow,
-    Ideal.Quotient.factor_mk, Ideal.Quotient.eq]
+  simp only [RingHom.comp_apply, liftOfIsAdicCompleteAux_apply, Ideal.Quotient.factor_mk, Ideal.Quotient.eq]
   exact liftOfIsAdicComplete_sum_range_sub_sum_range_mem J θ x hx F hle
 
 end PowerSeries
@@ -295,7 +299,7 @@ theorem liftOfIsAdicComplete_eq_of_forall_sub_mem (J : Ideal S) [IsHausdorff J S
     (h : ∀ n, a - b ∈ J ^ n) : a = b := by
   refine sub_eq_zero.mp (IsHausdorff.haus ‹_› _ fun n => ?_)
   rw [SModEq.zero]
-  simpa [smul_eq_mul, Ideal.mul_top] using h n
+  simpa [smul_eq_mul] using h n
 
 theorem liftOfIsAdicComplete_coe (J : Ideal S) [IsAdicComplete J S] (θ : A →+* S) (x : S) (hx : x ∈ J)
     (P : Polynomial A) :
@@ -362,7 +366,7 @@ theorem smulMap_injective_of_flat {W : Type*} [CommRing W] (I : Ideal W) (N : Ty
   have : smulMap I N = (TensorProduct.lid W N).toLinearMap ∘ₗ LinearMap.rTensor N I.subtype := by
     apply TensorProduct.ext'
     intro i n
-    simp [smulMap, LinearMap.rTensor_tmul]
+    simp [smulMap]
   rw [this]
   exact (TensorProduct.lid W N).injective.comp h1
 
@@ -592,7 +596,7 @@ theorem PowerSeries_mem_smul_top_of_forall_coeff_mem (I : Ideal A) (hI : I.FG) (
     obtain ⟨c, -, hc⟩ := this
     refine ⟨fun i => c i, ?_⟩
     rw [← hc]
-    simp only [smul_eq_mul]
+    simp only
     exact (Finset.sum_coe_sort s (fun i => c i * i))
   choose c hc using hc
   have : x = ∑ i : s, (i : A) • PowerSeries.mk (fun n => c n i) := by

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_nonempty_residueField_ringEquiv_algebraicClosure_zmod_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_mem_inertiaSubgroupIn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_nonempty_residueField_ringEquiv_algebraicClosure_zmod_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_mem_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_units_monoidHom_residue_eq_of_injective_of_card_eq_prime_pow
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem charP_residueField : CharP (IsLocalRing.ResidueField ↥P) p := by
   have hmem : ((p : ↥P)) ∈ IsLocalRing.maximalIdeal ↥P := by
     rw [ValuationSubring.valuation_lt_one_iff]
     have := (ValuationSubring.mem_nonunits_iff (A := P)).mp hP
-    simpa using this
+    exact this
   have h0 : ((p : IsLocalRing.ResidueField ↥P)) = 0 := by
     rw [← map_natCast (IsLocalRing.residue ↥P), IsLocalRing.residue_eq_zero_iff]
     exact hmem

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_exists_comp_eq_or_exists_map_delta_ne_zero_of_devissage
 
 set_option autoImplicit false
@@ -92,7 +98,7 @@ theorem solution
     intro y
     have h := (groupCohomology.map_cochainsFunctor_shortExact hT_B).δ_comp 1 2 rfl
     have h' := congrArg (fun f => (ModuleCat.Hom.hom f) y) h
-    simp only [ModuleCat.comp_apply] at h' ⊢
+    simp only at h' ⊢
     exact h'
 
   obtain ⟨ψ, χ, hφ⟩ := hker φ hdet
@@ -178,7 +184,7 @@ theorem solution
       (groupCohomology.map (MonoidHom.id G) ψ' 2).hom ((groupCohomology.δ hT_I 1 2 rfl).hom y) = 0 := by
     intro y
     rw [hψ'def, hmap_sub, hmap_comp, ← hnatρ, hϑ, hθ]
-    simp only [ha₁, LinearMap.coe_comp, Function.comp_apply]
+    simp only [LinearMap.coe_comp, Function.comp_apply]
     exact sub_self _
 
   obtain ⟨χ'', hχ''⟩ : ∃ χ'' : P_I ⟶ C, ψ' = f_I ≫ χ'' := by

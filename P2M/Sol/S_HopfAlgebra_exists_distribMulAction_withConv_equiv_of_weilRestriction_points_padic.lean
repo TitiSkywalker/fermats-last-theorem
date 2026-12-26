@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_comp_antipode_convMul_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_exists_comp_antipode_convMul_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_distribMulAction_withConv_equiv_of_weilRestriction_points_padic
 
 set_option autoImplicit false
@@ -18,7 +23,7 @@ noncomputable def Θ : L ⊗[R] B →ₐ[L] ((B →ₐ[R] L) → L) :=
     (fun _ _ => Commute.all _ _)
 
 @[scoped simp] theorem Θ_tmul (x : L) (b : B) (τ : B →ₐ[R] L) : Θ R B L (x ⊗ₜ[R] b) τ = x * τ b := by
-  simp [Θ, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply, Pi.algebraMap_apply]
+  simp [Θ, Algebra.ofId_apply, Pi.algebraMap_apply]
 
 noncomputable def fτ (τ : B →ₐ[R] L) : Module.Dual L (L ⊗[R] B) :=
   (LinearMap.proj τ).comp (Θ R B L).toLinearMap
@@ -196,7 +201,7 @@ open WithConv
 theorem isUnit_point {K : Type*} [CommRing K] {A : Type*} [CommRing A] [HopfAlgebra K A]
     {T : Type*} [CommRing T] [Algebra K T] (f : WithConv (A →ₐ[K] T)) : IsUnit f := by
   obtain ⟨g, -, hl, hr⟩ := HopfAlgebra.exists_comp_antipode_convMul_eq_one (WithConv.ofConv f)
-  exact ⟨⟨f, WithConv.toConv g, by simpa using hr, by simpa using hl⟩, rfl⟩
+  exact ⟨⟨f, WithConv.toConv g, hr, hl⟩, rfl⟩
 
 theorem map_one_of_map_mul {K : Type*} [CommRing K] {A : Type*} [CommRing A] [HopfAlgebra K A]
     {T : Type*} [CommRing T] [Algebra K T] {X : Type*} [MulOneClass X]
@@ -214,7 +219,7 @@ noncomputable def mτ {T : Type} [CommRing T] [Algebra ℤ_[p] T] (τ : B →ₐ
 
 @[scoped simp] theorem mτ_tmul {T : Type} [CommRing T] [Algebra ℤ_[p] T] (τ : B →ₐ[ℤ_[p]] T) (b : B) (x : T) :
     mτ p B τ (b ⊗ₜ x) = τ b * x := by
-  simp [mτ, Algebra.TensorProduct.lift_tmul]
+  simp [mτ]
 
 theorem Θ_comm_apply {T : Type} [Field T] [Algebra ℤ_[p] T] (y : B ⊗[ℤ_[p]] T) (τ : B →ₐ[ℤ_[p]] T) :
     Θ ℤ_[p] B T (Algebra.TensorProduct.comm ℤ_[p] B T y) τ = mτ p B τ y := by

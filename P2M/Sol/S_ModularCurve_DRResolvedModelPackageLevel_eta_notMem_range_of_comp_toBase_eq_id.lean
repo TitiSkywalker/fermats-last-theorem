@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id_of_mem_opens
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id_of_mem_opens
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRResolvedModelPackageLevel_eta_notMem_range_of_comp_toBase_eq_id
 
 set_option autoImplicit false
@@ -147,7 +151,7 @@ private theorem false_of_generic_data [IsLocalRing O] (hϖ : IsLocalRing.maximal
 
   have htb : R.toBase.base (σ.base t) = t := by
     have h := congrArg (fun f : Spec (CommRingCat.of O) ⟶ Spec (CommRingCat.of O) => f.base t) hσ
-    simpa using h
+    exact h
   have hp : ((p : ℕ) : O) ∈ t.asIdeal := by
     by_contra h
     apply hfib

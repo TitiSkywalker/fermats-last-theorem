@@ -1,7 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_level_mul
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_level_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_isNormalizedEigenform_of_dvd
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 

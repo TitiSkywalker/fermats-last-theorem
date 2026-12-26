@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_isHopfGalois_iff_ker_le_span_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_iff_ker_le_span_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_isHopfGalois_of_isCocomm_of_finiteType_of_surjective
 
 set_option autoImplicit false
@@ -40,7 +45,7 @@ theorem compound_eq_toMatrix (X : Matrix (Fin N) (Fin N) S) :
     compound_apply, ← Matrix.det_transpose]
   congr 1
   ext i j
-  simp [Matrix.transpose_apply, Matrix.submatrix_apply, Matrix.of_apply, Pi.basisFun_apply,
+  simp [Matrix.submatrix_apply, Matrix.of_apply, Pi.basisFun_apply,
     Matrix.toLin'_apply, Pi.basisFun_repr]
 
 theorem compound_mul (X Y : Matrix (Fin N) (Fin N) S) :
@@ -72,7 +77,7 @@ theorem emb_low_apply (j : Fin d) : emb d (low d m) j = Fin.castAdd m j := by
   rw [emb_low]; rfl
 
 theorem mem_low_iff (x : Fin (d + m)) : x ∈ low d m ↔ ∃ j : Fin d, Fin.castAdd m j = x := by
-  simp [low, mem_ofFinEmbEquiv_iff_mem_range]
+  simp [low]
 
 theorem castAdd_ne_natAdd (j : Fin d) (i : Fin m) : Fin.castAdd m j ≠ Fin.natAdd d i := by
   intro h
@@ -123,7 +128,7 @@ theorem lowerLeft_eq_zero (X : Matrix (Fin (d + m)) (Fin (d + m)) S)
   set T : Matrix (Fin d) (Fin d) S := X.submatrix (Fin.castAdd m) (Fin.castAdd m) with hT
   set v : Fin d → S := fun j => X (Fin.natAdd d i) (Fin.castAdd m j) with hv
   have hdetT : T.det = minor d X (low d m) (low d m) := by
-    simp only [minor, hT]
+    simp only [hT]
     congr 1
     ext a b
     simp [emb_low_apply]
@@ -393,7 +398,7 @@ theorem map_includeLeft_mul_map_includeRight {B : Type*} [CommRing B] [Algebra R
       d.map (Algebra.TensorProduct.includeRight : B →ₐ[R] A ⊗[R] B)) i j = ∑ x, c i x ⊗ₜ[R] d x j := by
   rw [Matrix.mul_apply]
   refine Finset.sum_congr rfl fun x _ => ?_
-  simp [Algebra.TensorProduct.tmul_mul_tmul]
+  simp
 
 theorem map_includeRight_mul_map_includeLeft {B : Type*} [CommRing B] [Algebra R B] {κ μ : Type*} [Fintype κ]
     (d : Matrix μ κ B) (c : Matrix κ μ A) (i j : μ) :
@@ -475,12 +480,11 @@ theorem exists_chevalley_data :
     ((bW.prod bC).map (Submodule.prodEquivOfIsCompl W C hWC)).reindex finSumFinEquiv
   have hbV_cast : ∀ j, bV (Fin.castAdd m j) = (bW j : V) := by
     intro j
-    simp [bV, Module.Basis.reindex_apply, Module.Basis.map_apply, Module.Basis.prod_apply,
+    simp [bV, Module.Basis.map_apply, Module.Basis.prod_apply,
       Submodule.coe_prodEquivOfIsCompl']
   have hbV_nat : ∀ i, bV (Fin.natAdd d i) = (bC i : V) := by
     intro i
-    simp [bV, Module.Basis.reindex_apply, Module.Basis.map_apply, Module.Basis.prod_apply,
-      Submodule.coe_prodEquivOfIsCompl']
+    simp [bV, Module.Basis.reindex_apply, Module.Basis.map_apply, Submodule.coe_prodEquivOfIsCompl']
   have he : LinearIndependent k fun i => (bV i : A) := bV.linearIndependent.map' V.subtype V.ker_subtype
   obtain ⟨a, ha⟩ := exists_matrix_of_isSubcomod hVsubc bV
 
@@ -602,7 +606,7 @@ theorem map_coaction_eq (hc : IsMulMatrix (R := k) c) :
   ext s t
   rw [map_includeRight_mul_map_includeLeft, Matrix.map_apply, coaction_apply, ← Coalgebra.comm_comul,
     hc.comul_eq, map_sum, map_sum]
-  simp only [TensorProduct.comm_tmul, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq, Matrix.map_apply]
+  simp only [Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq, Matrix.map_apply]
   rfl
 
 theorem map_coaction_inv_eq (hc : IsMulMatrix (R := k) c) (hcc' : c * c' = 1) (hc'c : c' * c = 1) :

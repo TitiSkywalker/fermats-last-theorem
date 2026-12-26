@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_measurable_forall_apply_mul_unipotentGL2_eq_add_infiniteAdeleRing
 
 set_option autoImplicit false
@@ -26,11 +32,11 @@ def ucoχ (Y : Matrix (Fin 2) (Fin 2) E) : F :=
 
 theorem mul_unip_apply_fst (Y : Matrix (Fin 2) (Fin 2) E) (t : E) (i : Fin 2) :
     (Y * !![(1 : E), t; 0, 1]) i 0 = Y i 0 := by
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 theorem mul_unip_apply_snd (Y : Matrix (Fin 2) (Fin 2) E) (t : E) (i : Fin 2) :
     (Y * !![(1 : E), t; 0, 1]) i 1 = Y i 0 * t + Y i 1 := by
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 theorem ucoχ_mul_unip (Y : Matrix (Fin 2) (Fin 2) E) (t : E) (hdet : χ Y.det ≠ 0) :
     ucoχ χ (Y * !![(1 : E), t; 0, 1]) = ucoχ χ Y + χ t := by
@@ -132,7 +138,7 @@ theorem map_unip (x : Kinf K) :
   refine Matrix.ext fun i j => ?_
   rw [Matrix.map_apply]
   fin_cases i <;> fin_cases j <;>
-    simp [-InfiniteAdeleRing.ringEquiv_mixedSpace_apply, map_one, map_zero]
+    simp [map_one, map_zero]
 
 theorem uco_mul_unipotentGL2 (g : GL (Fin 2) (Kinf K)) (x : Kinf K) :
     uco K ((g * AutomorphicForm.unipotentGL2 x : GL (Fin 2) (Kinf K)) : Matrix (Fin 2) (Fin 2) (Kinf K)) =

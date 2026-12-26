@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelPQuotient
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_veluQuotient_nonToricSlotSet
-import Theorems.Thm_ModularCurve_tateUniv_equation
-import Theorems.Thm_ModularCurve_nonToricPoint_fst_mul_psiSq_eq_phi
-import Theorems.Thm_WeierstrassCurve_eval_prePsi_Phi_div_PsiSq_eq_zero_of_eval_prePsi_eq_zero
-import Theorems.Thm_ModularCurve_eval_prePsi_tateBase_nonToricPoint_eq_zero
-import Theorems.Thm_ModularCurve_equation_tateBase_nonToricPoint
-import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelPQuotient
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_veluQuotient_nonToricSlotSet
+public import Theorems.Thm_ModularCurve_tateUniv_equation
+public import Theorems.Thm_ModularCurve_nonToricPoint_fst_mul_psiSq_eq_phi
+public import Theorems.Thm_WeierstrassCurve_eval_prePsi_Phi_div_PsiSq_eq_zero_of_eval_prePsi_eq_zero
+public import Theorems.Thm_ModularCurve_eval_prePsi_tateBase_nonToricPoint_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelP_quotientByLine_tateBase_nonToricPoint_fst
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Generic.isElliptic_curve
 attribute [-simp] TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero TateCurve.tateTorsionPoint_zero_zero WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero
@@ -72,7 +75,7 @@ theorem slotSubstX_coeff_low (hp3 : 3 ≤ p) (c : Kˣ) (j : ℕ) (h1j : 1 ≤ j)
 theorem nonToricPoint_one_injOn [Nontrivial K] (hp3 : 3 ≤ p) :
     Set.InjOn (fun k : ℕ => nonToricPoint K p ((1 : Kˣ) ^ (0 * k)) k) (Finset.Icc 1 (p / 2) : Set ℕ) := by
   intro k₁ hk₁ k₂ hk₂ h
-  simp only [Finset.coe_Icc, Set.mem_Icc] at hk₁ hk₂
+  simp only [Finset.coe_Icc] at hk₁ hk₂
   simp only [one_pow] at h
   by_contra hne
   have hX : slotSubst K p 1 k₁ tateUnivX = slotSubst K p 1 k₂ tateUnivX := by
@@ -179,7 +182,7 @@ theorem solution
     ModularCurve.tateUniv_equation
   have hid : (tateLaurent R).map (qTwist ((1 : Rˣ) ^ 0)) = tateLaurent R := by
     rw [pow_zero]
-    ext <;> simp [WeierstrassCurve.map, ModularCurve.qTwist_one_apply]
+    ext <;> simp [ModularCurve.qTwist_one_apply]
   rw [hid] at hV
   rw [← hV]
   have hT := ModularCurve.LevelP.Cusp.veluTLine_eq R p hp2 hp

@@ -1,16 +1,20 @@
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.Algebra.CharP.IntermediateField
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_psiSq_ne_zero_of_nodal
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import P2M.Util
+module
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.Algebra.CharP.IntermediateField
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+public import Theorems.Thm_WeierstrassCurve_psiSq_ne_zero_of_nodal
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_ZeroComponentAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_torsionBy_residueChar_ne_zero_inZeroComponentAt
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -85,7 +89,7 @@ theorem charP_residueField {q : ℕ} (hq : q.Prime) (hA : A.LiesOverPrime q) :
   have : ((q : A) : L) ∈ A.nonunits := by simp at hA ⊢; exact hA
   rw [ValuationSubring.mem_nonunits_iff] at this
   have h := (residue_eq_zero_iff A (q : A)).mpr this
-  simpa using h
+  exact h
 
 end NonbotQ
 
@@ -136,7 +140,7 @@ theorem solution
     · rw [WeierstrassCurve.map_c₄, eq_intCast, Ne, (CharP.intCast_eq_zero_iff k q _)]
       exact hqc₄
   obtain ⟨n, hn⟩ : ∃ n, ((W.map (Int.castRingHom k)).ΨSq q).coeff n ≠ 0 := by
-    by_contra h; push Not at h; exact hred (Polynomial.ext fun n => by simpa using h n)
+    by_contra h; push Not at h; exact hred (Polynomial.ext fun n => h n)
   rw [WeierstrassCurve.map_ΨSq, Polynomial.coeff_map, eq_intCast] at hn
   have hunit : A.valuation (f.coeff n) = 1 := by
     have hle : A.valuation (f.coeff n) ≤ 1 := (A.valuation_le_one_iff _).mpr (hcoeffA n)
@@ -146,7 +150,7 @@ theorem solution
       have : (((((W.ΨSq q).coeff n : ℤ) : A) : AlgebraicClosure ℚ)) = f.coeff n := by
         rw [hfW, Polynomial.coeff_map, eq_intCast]; simp
       rw [this]; exact hlt
-    simpa using key
+    exact key
 
   obtain ⟨r, hr, hrA⟩ := NonbotQ.exists_isRoot_and_notMem A hlc hunit
 

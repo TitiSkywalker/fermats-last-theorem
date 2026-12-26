@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_fg_of_finite_stabilizer_of_finite_quotVert_of_finite_quotEdge
 
 set_option autoImplicit false
@@ -67,9 +73,9 @@ theorem solution
     have hδ : (Quotient.mk (orbitRel G 𝒯.Dart) (rd e) : QuotEdge G 𝒯) = e := Quotient.out_eq e
     obtain ⟨g, hg⟩ : ∃ g : G, g • rd e = δ := MulAction.mem_orbit_iff.1 (Quotient.exact hδ.symm)
     have hg1 : g • (rd e).fst = v := by
-      have := congrArg (fun d : 𝒯.Dart => d.fst) hg; simpa using this
+      have := congrArg (fun d : 𝒯.Dart => d.fst) hg; exact this
     have hg2 : g • (rd e).snd = v' := by
-      have := congrArg (fun d : 𝒯.Dart => d.snd) hg; simpa using this
+      have := congrArg (fun d : 𝒯.Dart => d.snd) hg; exact this
 
     have hA := hσ (rd e).fst
     have hB := hσ (rd e).snd

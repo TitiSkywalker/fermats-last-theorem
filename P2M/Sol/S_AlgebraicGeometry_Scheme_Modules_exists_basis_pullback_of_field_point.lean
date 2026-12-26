@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullback_locally_mem_span_unit
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullback_locally_mem_span_unit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_basis_pullback_of_field_point
 
 set_option autoImplicit false
@@ -107,7 +112,7 @@ lemma res_eta {V V' : X.Opens} (h : V' ≤ V) (m : Γ(M, V)) :
   have hnat := ((Scheme.Modules.pullbackPushforwardAdjunction s).unit.app M).mapPresheaf.naturality
     (homOfLE h).op
   have hx := ConcreteCategory.congr_hom hnat m
-  simp only [ConcreteCategory.comp_apply, Scheme.Modules.mapPresheaf_app] at hx
+  simp only [ConcreteCategory.comp_apply] at hx
   rw [res_eq_map] at hx
   exact hx.symm
 

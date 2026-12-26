@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_isAtkinLehnerQuotient_of_iso_of_iso
 
 set_option autoImplicit false
@@ -24,11 +30,11 @@ theorem inv_over (e : A ≅ A') (he : e.hom ≫ f' = f) : e.inv ≫ f = f' := by
 
 @[scoped simp] theorem mapPt_inv_hom (e : A ≅ A') (he : e.hom ≫ f' = f) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)}
     (P : SchemeHomOver t f) : mapPt e.inv (inv_over e he) (mapPt e.hom he P) = P := by
-  apply Subtype.ext; simp [mapPt_coe]
+  apply Subtype.ext; simp
 
 @[scoped simp] theorem mapPt_hom_inv (e : A ≅ A') (he : e.hom ≫ f' = f) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)}
     (P : SchemeHomOver t f') : mapPt e.hom he (mapPt e.inv (inv_over e he) P) = P := by
-  apply Subtype.ext; simp [mapPt_coe]
+  apply Subtype.ext; simp
 
 theorem mapPt_hom_injective (e : A ≅ A') (he : e.hom ≫ f' = f) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} :
     Function.Injective (mapPt (T := T) (t := t) e.hom he) := by
@@ -75,10 +81,10 @@ theorem solution
     rw [Category.assoc, Category.assoc, he, hψr, inv_over e₁ he₁]
   have tφ : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t v.1.f),
       mapPt (e.inv ≫ φr ≫ e₁.hom) hφ' P = mapPt e₁.hom he₁ (mapPt φr hφr (mapPt e.inv (inv_over e he) P)) :=
-    fun P => Subtype.ext (by simp [mapPt_coe])
+    fun P => Subtype.ext (by simp)
   have tψ : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t v'.1.f),
       mapPt (e₁.inv ≫ ψr ≫ e.hom) hψ' P = mapPt e.hom he (mapPt ψr hψr (mapPt e₁.inv (inv_over e₁ he₁) P)) :=
-    fun P => Subtype.ext (by simp [mapPt_coe])
+    fun P => Subtype.ext (by simp)
   have one_e : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)),
       mapPt e.inv (inv_over e he) (v.1.L.one t) = u.1.L.one t := by
     intro T t

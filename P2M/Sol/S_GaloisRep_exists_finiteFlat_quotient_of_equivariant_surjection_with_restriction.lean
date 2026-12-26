@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FiniteFlat_ClosureHopf
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_FiniteFlat_ClosureHopf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection_with_restriction
 
 open scoped TensorProduct
@@ -78,7 +84,7 @@ theorem tensorInclusion_mul {B : Subalgebra F (F ⊗[R] G)}
       induction w with
       | zero => simp
       | tmul x' y' =>
-          simp [Algebra.TensorProduct.tmul_mul_tmul]
+          simp
       | add b₁ b₂ h₁ h₂ => simp [mul_add, h₁, h₂]
   | add a₁ a₂ h₁ h₂ => simp [add_mul, h₁, h₂]
 
@@ -212,7 +218,7 @@ theorem closureComul_mul [IsDomain R] [IsPrincipalIdealRing R] [IsNoetherianRing
   apply tensorInclusion_injective B
   rw [tensorInclusion_closureComul, tensorInclusion_mul, tensorInclusion_closureComul,
     tensorInclusion_closureComul]
-  simp [Bialgebra.comul_mul]
+  simp
 
 variable (R F) in
 
@@ -277,7 +283,7 @@ theorem closure_mul_antipode_rTensor_comul [IsDomain R] [IsPrincipalIdealRing R]
   simp only [LinearMap.comp_apply]
   rw [val_mul'_tensorInclusion, tensorInclusion_rTensor_closureAntipode,
     tensorInclusion_closureComul, HopfAlgebra.mul_antipode_rTensor_comul_apply]
-  simp [Algebra.linearMap_apply]
+  simp
 
 theorem closure_mul_antipode_lTensor_comul [IsDomain R] [IsPrincipalIdealRing R]
     [IsNoetherianRing R] [IsFractionRing R F] [Module.Finite R G] [Module.IsTorsionFree R G]

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import P2M.Util
-import P2M.Sol.S_CartierDual_exists_algEquiv_monoidAlgebra_pi
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import P2M.Util
+public import P2M.Sol.S_CartierDual_exists_algEquiv_monoidAlgebra_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem CartierDual.exists_algEquiv_monoidAlgebra_pi
     (R : Type*) [CommRing R] (Γ : Type*) [CommGroup Γ] [Fintype Γ] :

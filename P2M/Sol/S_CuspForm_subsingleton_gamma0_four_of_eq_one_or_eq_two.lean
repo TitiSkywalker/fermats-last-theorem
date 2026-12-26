@@ -1,9 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import Mathlib.NumberTheory.ModularForms.NormTrace
-import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+public import Mathlib.NumberTheory.ModularForms.NormTrace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_subsingleton_gamma0_four_of_eq_one_or_eq_two
 
 set_option autoImplicit false
@@ -63,12 +66,11 @@ theorem normCompl_slash (h𝒢 : 𝒢 ≤ 𝒮ℒ) (f : F) {γ : GL (Fin 2) ℝ}
   simp_rw [quotientFunc_smul f hγ']
   have := Equiv.Perm.prod_comp (MulAction.toPerm (⟨γ, hγ'⟩⁻¹ : 𝒮ℒ))
     (Finset.univ.erase ((1 : 𝒮ℒ) : 𝒬)) (quotientFunc f) (fun q hq => by
-      simp only [Finset.coe_erase, Finset.coe_univ, Set.mem_diff, Set.mem_univ, true_and,
-        Set.mem_singleton_iff]
+      simp only [Finset.coe_erase, Finset.coe_univ, Set.mem_diff, Set.mem_univ, true_and]
       rintro rfl
       apply hq
       rw [MulAction.toPerm_apply]
-      exact smul_coe_one_eq (by simpa using inv_mem hγ))
+      exact smul_coe_one_eq (inv_mem hγ))
   simpa only [MulAction.toPerm_apply] using this
 
 def normComplForm [𝒢.IsArithmetic] [ModularFormClass F 𝒢 k] (h𝒢 : 𝒢 ≤ 𝒮ℒ) (f : F) :
@@ -114,7 +116,7 @@ theorem isZeroAtImInfty_normCompl [𝒢.IsArithmetic] [CuspFormClass F 𝒢 k] (
     tendsto_finsetProd s fun q _ => hfac q
   rw [Finset.prod_eq_zero hq₀ rfl] at h0
   have : normCompl 𝒢 f = fun x => ∏ q ∈ s, quotientFunc f q x := by
-    ext x; simp [normCompl, hs, Finset.prod_apply]
+    ext x; simp [normCompl, hs]
   rw [this]
   exact h0
 
@@ -123,10 +125,10 @@ end generic
 section Gamma0
 
 lemma T_mem_Gamma0 (N : ℕ) : ModularGroup.T ∈ Gamma0 N := by
-  simp [Gamma0_mem, ModularGroup.coe_T]
+  simp [Gamma0_mem]
 
 lemma S_notMem_Gamma0_two : ModularGroup.S ∉ Gamma0 2 := by
-  simp [Gamma0_mem, ModularGroup.coe_S]
+  simp [ModularGroup.coe_S]
 
 lemma Gamma0_le_SL (N : ℕ) : ((Gamma0 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) ≤ 𝒮ℒ :=
   Subgroup.map_le_range _ _
@@ -155,12 +157,12 @@ lemma slq_eq_slq_iff (Γ : Subgroup SL(2, ℤ)) (ρ γ : SL(2, ℤ)) :
 
 lemma S_mul_apply_one_zero (γ : SL(2, ℤ)) :
     (↑(ModularGroup.S * γ) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = (↑γ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 := by
-  simp [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_S, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
 
 lemma ST_mul_apply_one_zero (γ : SL(2, ℤ)) :
     (↑(ModularGroup.S * ModularGroup.T * γ) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 =
       (↑γ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 + (↑γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 := by
-  simp [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_S, ModularGroup.coe_T, Matrix.mul_apply,
+  simp [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T, Matrix.mul_apply,
     Fin.sum_univ_two]
 
 def rep : Fin 3 → SL(2, ℤ) := ![1, ModularGroup.S⁻¹, (ModularGroup.S * ModularGroup.T)⁻¹]
@@ -172,7 +174,7 @@ lemma slq_rep_surjective : Function.Surjective (fun i => slq (Gamma0 2) (rep i))
   rcases key ((↑γ : Matrix (Fin 2) (Fin 2) ℤ) 0 0) ((↑γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0)
     with hc | ha | hac
   · refine ⟨0, (slq_eq_slq_iff _ _ _).mpr ?_⟩
-    simpa [rep, Gamma0_mem] using hc
+    simpa [rep] using hc
   · refine ⟨1, (slq_eq_slq_iff _ _ _).mpr ?_⟩
     rw [rep, Matrix.cons_val_one, Matrix.cons_val_zero, inv_inv, Gamma0_mem, S_mul_apply_one_zero]
     exact ha
@@ -189,7 +191,7 @@ theorem one_lt_card_quotient_Gamma0_two :
     1 < Nat.card (𝒮ℒ ⧸ (((Gamma0 2 : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)).subgroupOf 𝒮ℒ)) := by
   rw [Finite.one_lt_card_iff_nontrivial]
   refine ⟨⟨slq (Gamma0 2) 1, slq (Gamma0 2) ModularGroup.S, fun h => S_notMem_Gamma0_two ?_⟩⟩
-  simpa using (slq_eq_slq_iff _ _ _).mp h
+  exact (slq_eq_slq_iff _ _ _).mp h
 
 end Gamma0
 
@@ -200,7 +202,7 @@ open scoped Manifold
 
 lemma gamma0_one_eq_top : Gamma0 1 = (⊤ : Subgroup SL(2, ℤ)) := by
   ext A
-  simpa [Gamma0_mem] using Subsingleton.elim _ _
+  simpa using Subsingleton.elim _ _
 
 lemma coe_gamma0_one :
     (Subgroup.map (mapGL ℝ) (Gamma0 1) : Subgroup (GL (Fin 2) ℝ)) = 𝒮ℒ := by

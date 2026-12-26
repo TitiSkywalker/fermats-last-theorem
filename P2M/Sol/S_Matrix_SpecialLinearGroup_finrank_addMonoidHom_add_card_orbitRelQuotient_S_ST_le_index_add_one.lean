@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
-import Theorems.Thm_Monoid_CoprodI_finrank_addMonoidHom_add_card_orbitRelQuotient_le_index_add_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
+public import Theorems.Thm_Monoid_CoprodI_finrank_addMonoidHom_add_card_orbitRelQuotient_le_index_add_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_SpecialLinearGroup_finrank_addMonoidHom_add_card_orbitRelQuotient_S_ST_le_index_add_one
 
 set_option autoImplicit false
@@ -61,7 +66,7 @@ theorem mem_center_iff_eq (A : SL(2, ℤ)) : A ∈ Subgroup.center SL(2, ℤ) �
   rw [Matrix.SpecialLinearGroup.mem_center_iff]
   constructor
   · rintro ⟨r, hr, hA⟩
-    have hr' : r * r = 1 := by rw [← pow_two]; simpa using hr
+    have hr' : r * r = 1 := by rw [← pow_two]; exact hr
     rcases mul_self_eq_one_iff.mp hr' with rfl | rfl
     · left
       apply Subtype.ext

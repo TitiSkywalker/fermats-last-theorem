@@ -1,31 +1,25 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_forall_integrable_prod_and_integral_eq_mul_setIntegral_unipotent_diagUnits2_of_forall_lintegral_eq
 
 set_option autoImplicit false
@@ -91,13 +85,13 @@ theorem continuous_diagUnits2 :
       ((diagUnits2 q.1 q.2 : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))) ?_
     intro i j
     fin_cases i <;> fin_cases j
-    · simp only [coe_diagUnits2, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+    · simp only [coe_diagUnits2, Matrix.cons_val', Matrix.cons_val_zero]
       exact Units.continuous_val.comp continuous_fst
-    · simp only [coe_diagUnits2, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    · simp only [coe_diagUnits2, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one]
       exact continuous_const
-    · simp only [coe_diagUnits2, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    · simp only [Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
       exact continuous_const
-    · simp only [coe_diagUnits2, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    · simp only [Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]
       exact Units.continuous_val.comp continuous_snd
   rw [Units.continuous_iff]
   refine ⟨hval, ?_⟩
@@ -253,13 +247,13 @@ theorem main
     show ((w z : ℝ)) • Φ (T z) = Φ (T z) * ((w z : ℝ) : ℂ)
     rw [Complex.real_smul, mul_comm]
   refine ⟨?_, ?_⟩
-  · simpa only [hFF, hT, hw, hR, hP] using hFFint
+  · simpa only [hT, hw, hR, hP] using hFFint
 
   set Gq : GL (Fin 2) (p.adicCompletion ℚ) × ((p.adicCompletion ℚ)ˣ × (p.adicCompletion ℚ)ˣ) → ℂ :=
     fun q => (∫ x : p.adicCompletion ℚ, Φ (unipotent x * diagUnits2 q.2.1 q.2.2 * q.1) ∂σ) * ((wq q : ℝ) : ℂ) with hGq
   have hinnerq : ∀ q, ∫ x, FF (q, x) ∂σ = Gq q := by
     intro q
-    simp only [hFF, hGq, hT, hw]
+    simp only [hFF, hT, hw]
     exact integral_mul_const _ _
   have hGint : Integrable Gq P := by
     have := hFFint.integral_prod_left

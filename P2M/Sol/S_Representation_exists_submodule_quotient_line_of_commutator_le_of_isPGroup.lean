@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Representation_centralizer_eq_adjoin_and_isField_of_isSimple_of_forall_commute
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Representation_centralizer_eq_adjoin_and_isField_of_isSimple_of_forall_commute
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_exists_submodule_quotient_line_of_commutator_le_of_isPGroup
 
 set_option autoImplicit false

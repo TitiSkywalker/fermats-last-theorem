@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_PDivisibleGroup_CartierDuality
-import Definitions.Def_PDivisibleGroup_Dimension
-import Definitions.Def_PDivisibleGroup_CharacterDifferential
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import Theorems.Thm_PadicComplex_forall_smul_eq_self_iff_mem_closure
-import Theorems.Thm_PadicAlgCl_ringOfIntegers_finite_and_isDiscreteValuationRing_and_isAdicComplete
-import Theorems.Thm_PDivisibleGroup_nonempty_basis_cotangentModule_of_hasDimension
-import Theorems.Thm_PDivisibleGroup_CartierDuality_exists_addMonoidHom_tateModule_padicComplex_smul_eq_and_norm_sub_le_of_ringOfIntegers
-import Theorems.Thm_PDivisibleGroup_CartierDuality_linearIndependent_tateModule_padicComplex_of_norm_sub_le_of_ringOfIntegers
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicComplex_GaloisAction
+public import Definitions.Def_PDivisibleGroup_CartierDuality
+public import Definitions.Def_PDivisibleGroup_Dimension
+public import Definitions.Def_PDivisibleGroup_CharacterDifferential
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import Theorems.Thm_PadicComplex_forall_smul_eq_self_iff_mem_closure
+public import Theorems.Thm_PadicAlgCl_ringOfIntegers_finite_and_isDiscreteValuationRing_and_isAdicComplete
+public import Theorems.Thm_PDivisibleGroup_nonempty_basis_cotangentModule_of_hasDimension
+public import Theorems.Thm_PDivisibleGroup_CartierDuality_exists_addMonoidHom_tateModule_padicComplex_smul_eq_and_norm_sub_le_of_ringOfIntegers
+public import Theorems.Thm_PDivisibleGroup_CartierDuality_linearIndependent_tateModule_padicComplex_of_norm_sub_le_of_ringOfIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_CartierDuality_exists_linearIndependent_invariant_dual_padicComplex_tateModule_of_hasDimension_of_ringOfIntegers
 attribute [-instance] PDivisibleGroup.CPoints.instDistribMulAction PrimaryTorsion.instSMul PrimaryTorsion.instModule
 attribute [-simp] PDivisibleGroup.cpointsProj_cpointsMap PDivisibleGroup.pointsMap_reduceModPow_cpointsProj_succ PDivisibleGroup.cpointsProj_toCPoints PDivisibleGroup.mapModPow_mk PDivisibleGroup.reduceModPow_mk PrimaryTorsion.coe_ofTateModule PrimaryTorsion.coe_map HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul
@@ -105,7 +110,7 @@ noncomputable def extC (g : V →ₗ[ℚ_[p]] ℂ_[p]) : ℂ_[p] ⊗[ℚ_[p]] V 
 
 @[scoped simp] theorem extC_tmul (g : V →ₗ[ℚ_[p]] ℂ_[p]) (c : ℂ_[p]) (v : V) :
     extC p g (c ⊗ₜ[ℚ_[p]] v) = c * g v := by
-  simp [extC, LinearMap.ringLmapEquivSelf_symm_apply]
+  simp [extC]
 
 include hπ in
 
@@ -319,7 +324,7 @@ theorem exists_κ_eq_of_forall_smul_eq [FiniteDimensional ℚ_[p] K] (c : ℂ_[p
     ((Algebra.linearMap (PadicAlgCl p) ℂ_[p]).restrictScalars ℚ_[p]).comp K.val.toLinearMap
   have hrange : (Set.range fun k : K => ((k : PadicAlgCl p) : ℂ_[p])) = (LinearMap.range L : Set ℂ_[p]) := by
     ext z
-    simp only [Set.mem_range, SetLike.mem_coe, LinearMap.mem_range]
+    simp only [Set.mem_range, LinearMap.mem_range]
     constructor
     · rintro ⟨k, rfl⟩; exact ⟨k, rfl⟩
     · rintro ⟨k, rfl⟩; exact ⟨k, rfl⟩

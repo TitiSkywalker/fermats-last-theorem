@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_QAdicPlaceMod
-import Definitions.Def_ModularCurve_ModuliPointMap
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
-import Definitions.Def_AlgebraicCurve_Correspondence
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_QAdicPlaceMod
+public import Definitions.Def_ModularCurve_ModuliPointMap
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
+public import Definitions.Def_AlgebraicCurve_Correspondence
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

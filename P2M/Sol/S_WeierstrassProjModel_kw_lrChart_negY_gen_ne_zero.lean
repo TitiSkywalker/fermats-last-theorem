@@ -1,7 +1,11 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.Algebra.Polynomial.Degree.Operations
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_lrChart_negY_gen_ne_zero
 
 set_option autoImplicit false
@@ -151,17 +155,17 @@ theorem solution [IsDomain R] [W.IsElliptic] :
         rw [WeierstrassCurve.Projective.polynomial]
         simp only [map_sub, map_add, map_mul, map_pow, MvPolynomial.eval₂Hom_X',
           Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-          Matrix.cons_val_two, Matrix.tail_cons, MvPolynomial.eval₂Hom_C]
+          Matrix.cons_val_two, Matrix.tail_cons]
         ring,
     show (MvPolynomial.eval₂Hom Polynomial.C ![Polynomial.X, (0:Polynomial R), 0]) L
       = Polynomial.C W.a₁ * Polynomial.X from by
         rw [hL]
         simp only [map_add, map_mul, MvPolynomial.eval₂Hom_C, MvPolynomial.eval₂Hom_X',
           Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-          Matrix.cons_val_two, Matrix.tail_cons, mul_zero, add_zero, zero_add, mul_one]] at hev2
+          Matrix.cons_val_two, Matrix.tail_cons, mul_zero, add_zero, zero_add]] at hev2
   have hL2z : Polynomial.C W.a₁ * Polynomial.X = 0 :=
     aux_eq_zero_of_coeff_three_dvd
-      (Or.inr (by simp [Polynomial.coeff_X_pow]))
+      (Or.inr (by simp))
       ((Polynomial.natDegree_C_mul_le _ _).trans Polynomial.natDegree_X.le)
       hev2
   have ha₁ : W.a₁ = 0 := by

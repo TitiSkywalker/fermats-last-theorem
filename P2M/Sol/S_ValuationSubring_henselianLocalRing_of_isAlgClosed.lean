@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_henselianLocalRing_of_isAlgClosed
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem mem_of_isRoot_map {f : A[X]} (hf : f.Monic) {r : L} (hr : (f.map A.subty
     obtain ⟨w, hw⟩ := hu.exists_left_inv
     have hw' : (w : L) * r⁻¹ = 1 := by
       have := congrArg (fun x : A => (x : L)) hw
-      simpa using this
+      exact this
     rw [mul_inv_eq_one₀ hr0] at hw'
     exact hrA (hw' ▸ w.2)
 

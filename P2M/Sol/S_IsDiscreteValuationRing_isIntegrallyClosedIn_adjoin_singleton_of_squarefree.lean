@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsIntegrallyClosedIn_of_isReduced_quotient_span_singleton
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsIntegrallyClosedIn_of_isReduced_quotient_span_singleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_isIntegrallyClosedIn_adjoin_singleton_of_squarefree
 
 open Polynomial IsLocalRing

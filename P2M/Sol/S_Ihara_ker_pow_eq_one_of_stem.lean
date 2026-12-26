@@ -1,14 +1,15 @@
-import Definitions.Def_SchurMultiplierTrivial
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Algebra.Group.Nat.Even
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.Ring
-import P2M.Util
+module
+public import Definitions.Def_SchurMultiplierTrivial
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_ker_pow_eq_one_of_stem
 
 set_option Elab.async false
+set_option Elab.async true
 
 section Inl_P2B_StemDescent
 
@@ -54,7 +55,7 @@ theorem mul_pow_eq_of_commutator_comm {a b z : E} (hza : z * a = a * z) (hzb : z
       _ = z ^ (n + 1).choose 2 * a ^ (n + 1) * b ^ (n + 1) := by
         have hc : (n + 1).choose 2 = n.choose 2 + n := by
           have := Nat.choose_succ_succ' n 1
-          simpa [Nat.choose_one_right, add_comm] using this
+          simpa [add_comm] using this
         rw [hc]
 
 theorem pow_mul_mul_pow_inv_eq_of_comm {a b z : E} (hza : z * a = a * z)
@@ -104,13 +105,13 @@ theorem comap_le_commutator_of_stem (π : E →* G) (hπ : Function.Surjective �
     exact commutator_le_right (H₁ := ⊤) (H₂ := W) hx
   let ρ' : E ⧸ D →* G ⧸ K := QuotientGroup.lift D ρ hDle
   have hρ' : ∀ x : E, ρ' (x : E ⧸ D) = 1 ↔ x ∈ W := fun x => by
-    simp only [ρ', QuotientGroup.lift_mk]
+    simp only [ρ']
     exact hρ x
   have hsurj : Function.Surjective ρ' := by
     intro y
     obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective y
     obtain ⟨e, rfl⟩ := hπ g
-    exact ⟨(e : E ⧸ D), by simp only [ρ', QuotientGroup.lift_mk]; rfl⟩
+    exact ⟨(e : E ⧸ D), by simp only [ρ']; rfl⟩
 
   have hcent' : ρ'.ker ≤ center (E ⧸ D) := by
     intro x hx

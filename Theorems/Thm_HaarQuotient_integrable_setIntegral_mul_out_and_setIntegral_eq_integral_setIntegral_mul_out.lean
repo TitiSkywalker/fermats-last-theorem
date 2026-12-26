@@ -1,7 +1,13 @@
-import Definitions.Def_HaarQuotient
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import P2M.Util
-import P2M.Sol.S_HaarQuotient_integrable_setIntegral_mul_out_and_setIntegral_eq_integral_setIntegral_mul_out
+module
+public import Definitions.Def_HaarQuotient
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import P2M.Util
+public import P2M.Sol.S_HaarQuotient_integrable_setIntegral_mul_out_and_setIntegral_eq_integral_setIntegral_mul_out
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

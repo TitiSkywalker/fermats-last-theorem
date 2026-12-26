@@ -1,30 +1,26 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_mul_eq_zero_of_lt_neg
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_finset_forall_rsLocalIntegral_finsum_mul_eq_sum_cpow_of_forall_lt_cleared_laurent_of_torusShell
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_mul_eq_zero_of_lt_neg
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_finset_forall_rsLocalIntegral_finsum_mul_eq_sum_cpow_of_forall_lt_cleared_laurent_of_torusShell
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_cleared_rsLocalIntegral_fe_of_forall_lt_cleared_fe_finsum_cpow_of_isGL3PsiWhittakerFn
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
@@ -164,7 +160,7 @@ theorem longWeyl3_mul_transposeInv3_upperUnipotent3 (x : F) :
   change ((longWeyl3 : LocalGL3 p) : Matrix (Fin 3) (Fin 3) F) * Matrix.transpose (((upperUnipotent3 x 0 0)⁻¹ : LocalGL3 p) : Matrix (Fin 3) (Fin 3) F) =
     ((upperUnipotent3 0 (-x) 0 : LocalGL3 p) : Matrix (Fin 3) (Fin 3) F) * ((longWeyl3 : LocalGL3 p) : Matrix (Fin 3) (Fin 3) F)
   rw [upperUnipotent3_inv_eq]
-  simp only [upperUnipotent3_coe, show ((longWeyl3 : LocalGL3 p) : Matrix (Fin 3) (Fin 3) F) = !![0, 0, 1; 0, 1, 0; 1, 0, 0] from rfl]
+  simp only [upperUnipotent3_coe]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.transpose_apply]
 
@@ -176,11 +172,11 @@ theorem w0_mul_transposeInvN_unipotent (w₀p : GL (Fin 2) F) (hw₀p : (w₀p :
     rw [Matrix.coe_units_inv]
     have : ((unipotent x : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) = !![1, x; 0, 1] := rfl
     rw [this, Matrix.inv_def]
-    simp [Matrix.det_fin_two_of, Matrix.adjugate_fin_two_of]
+    simp [Matrix.det_fin_two_of]
   have h2 : ((unipotent (-x) : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) = !![1, -x; 0, 1] := rfl
   rw [h1, h2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem det_unipotent_mul (x : F) (g : GL (Fin 2) F) :
     Matrix.GeneralLinearGroup.det (unipotent x * g) = Matrix.GeneralLinearGroup.det g := by
@@ -243,7 +239,7 @@ theorem continuous_iotaGL : Continuous (iotaGL : GL (Fin 2) F → LocalGL3 p) :=
       Continuous fun k => embedMat2 (M k) := by
     intro M hM
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [embedMat2] <;> first
+    fin_cases i <;> fin_cases j <;> simp <;> first
       | exact (Continuous.matrix_elem hM _ _) | exact continuous_const
   rw [Units.continuous_iff]
   exact ⟨key _ Units.continuous_val, key _ Units.continuous_coe_inv⟩
@@ -379,7 +375,7 @@ theorem coeff_eq_zero_of_forall_mem (N : ℕ) (hN : 1 < N) (T : Finset ℤ) (a :
   have hc : Q.coeff (i + K).toNat = a i := by
     rw [hQ, Polynomial.finset_sum_coeff]
     rw [Finset.sum_eq_single i]
-    · simp [Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
+    · simp [Polynomial.coeff_X_pow]
     · intro j hj hji
       rw [Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, if_neg, mul_zero]
       intro hEq
@@ -418,7 +414,7 @@ include hEfin in
 theorem eq_zero_of_not_mem_Tpt {g : LocalGL3 p} {i : ℤ} (hi : i ∉ Tpt p E hEfin g) : E i g = 0 := by
   by_contra hne
   apply hi
-  simp only [Tpt, Set.Finite.mem_toFinset, Set.mem_setOf_eq]
+  simp only [Tpt, Set.Finite.mem_toFinset]
   exact ⟨g, rfl, hne⟩
 
 include hEfin in
@@ -427,7 +423,7 @@ theorem WY_eq_sum (Y : ℤ → ℂ) (g : LocalGL3 p) : WY p E Y g = ∑ i ∈ Tp
   apply finsum_eq_sum_of_support_subset
   intro i hi
   simp only [Function.mem_support, ne_eq, mul_eq_zero, not_or] at hi
-  simp only [Finset.mem_coe, Tpt, Set.Finite.mem_toFinset, Set.mem_setOf_eq]
+  simp only [Finset.mem_coe, Tpt, Set.Finite.mem_toFinset]
   exact ⟨g, rfl, hi.2⟩
 
 include hEfin in
@@ -467,7 +463,7 @@ theorem exists_open_subgroup_conj_subset {G : Type*} [Group G] [TopologicalSpace
   have hsub : C ×ˢ ({1} : Set G) ⊆ φ ⁻¹' (U : Set G) := by
     rintro ⟨y, k⟩ ⟨-, hk⟩
     simp only [Set.mem_singleton_iff] at hk
-    simp only [Set.mem_preimage, hφ, hk, mul_one, inv_mul_cancel, SetLike.mem_coe]
+    simp only [Set.mem_preimage, hφ, hk, mul_one, inv_mul_cancel]
     exact U.one_mem
   obtain ⟨u, v, hu, hv, hCu, h1v, huv⟩ := generalized_tube_lemma hC isCompact_singleton hS hsub
   let U' : Subgroup G :=
@@ -483,7 +479,7 @@ theorem exists_open_subgroup_conj_subset {G : Type*} [Group G] [TopologicalSpace
   apply Subgroup.isOpen_of_mem_nhds U' (g := 1)
   refine Filter.mem_of_superset (hv.mem_nhds (h1v (Set.mem_singleton 1))) fun k hk y hy => ?_
   have := huv (Set.mk_mem_prod (hCu hy) hk)
-  simpa [hφ] using this
+  simpa using this
 
 section Main
 
@@ -496,7 +492,7 @@ private theorem _root_.FlatCutjf.continuous_iotaGL : Continuous (iotaGL : GL (Fi
       Continuous fun k => embedMat2 (M k) := by
     intro M hM
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [embedMat2] <;> first
+    fin_cases i <;> fin_cases j <;> simp <;> first
       | exact (Continuous.matrix_elem hM _ _) | exact continuous_const
   rw [Units.continuous_iff]
   exact ⟨key _ Units.continuous_val, key _ Units.continuous_coe_inv⟩
@@ -765,7 +761,7 @@ theorem expsum_eq_zero_of_forall_re {ι : Type*} (N : ℕ) (hN : 1 < N) (T : Fin
     ∀ s : ℂ, ∑ t ∈ T, a t * (N : ℂ) ^ (-(k t : ℂ) * s) = 0 := by
 
   have hreal : ∀ u : ℝ, σ < u → ∑ t ∈ T, a t * (N : ℂ) ^ (-(k t : ℂ) * (u : ℂ)) = 0 :=
-    fun u hu => h u (by simpa using hu)
+    fun u hu => h u (hu)
   have hz := (LFEjf.sum_mul_zpow_eq_zero_of_forall_lt N hN T a k σ hreal).1
   intro s
   have hN0 : (N : ℂ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
@@ -1016,7 +1012,7 @@ theorem solution
         have := Asm491.expsum_ext _ hN M (Finset.range (P.natDegree + 1))
           (fun mi => c mi * (Ideal.absNorm p.asIdeal : ℂ) ^ (-(mi.2 : ℂ) * (u : ℂ))) (fun mi => mi.1)
           (fun i => P.coeff i) (fun i => (i : ℤ) - m) σ₂ hhalf s'
-        simpa only [mul_assoc] using this
+        simpa only using this
       have hB : ∀ s' : ℂ, (∑ mi ∈ Md, cd mi * (Ideal.absNorm p.asIdeal : ℂ) ^ (-(mi.2 : ℂ) * (u : ℂ)) *
             (Ideal.absNorm p.asIdeal : ℂ) ^ (-(mi.1 : ℂ) * s')) =
           (Ideal.absNorm p.asIdeal : ℂ) ^ ((md : ℂ) * s') * Pd.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s')) := by
@@ -1030,7 +1026,7 @@ theorem solution
         have := Asm491.expsum_ext _ hN Md (Finset.range (Pd.natDegree + 1))
           (fun mi => cd mi * (Ideal.absNorm p.asIdeal : ℂ) ^ (-(mi.2 : ℂ) * (u : ℂ))) (fun mi => mi.1)
           (fun i => Pd.coeff i) (fun i => (i : ℤ) - md) σ₃ hhalf s'
-        simpa only [mul_assoc] using this
+        simpa only using this
       have hA' := hA (-s)
       rw [neg_neg] at hA'
       rw [hB s, hA']

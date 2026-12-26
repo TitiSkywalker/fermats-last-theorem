@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HeckeModule_IharaRungDatum
-import P2M.Util
-import P2M.Sol.S_IharaTower_RungDatum_exists_restrict
+module
+public import Mathlib
+public import Definitions.Def_HeckeModule_IharaRungDatum
+public import P2M.Util
+public import P2M.Sol.S_IharaTower_RungDatum_exists_restrict
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_Gamma1HeckeOperators
-import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
-import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
-import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_Gamma1HeckeOperators
+public import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
+public import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
+public import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_qCoeff_heckeTLinOne
 
 set_option autoImplicit false
@@ -22,7 +27,7 @@ variable {M : ℕ} {k : ℤ} {p : ℕ}
 
 theorem T_pow_mem_Gamma1 (N n : ℕ) : ModularGroup.T ^ n ∈ Gamma1 N := by
   refine pow_mem ?_ n
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 @[scoped simp] theorem mapGL_apply (g : SL(2, ℤ)) (i j : Fin 2) :
     (Matrix.SpecialLinearGroup.mapGL ℝ g : GL (Fin 2) ℝ) i j = ((g i j : ℤ) : ℝ) := by
@@ -99,7 +104,7 @@ theorem periodic_smul {G : ℍ → ℂ} (hG : Periodic (G ∘ ofComplex) 1) (c :
     Periodic ((c • G) ∘ ofComplex) 1 := by
   intro w
   have h2 := hG w
-  simp only [comp_apply, Pi.smul_apply, smul_eq_mul] at h2 ⊢
+  simp only [comp_apply, Pi.smul_apply] at h2 ⊢
   rw [h2]
 
 variable (F : CuspForm (Γ₁ℝ M) k)

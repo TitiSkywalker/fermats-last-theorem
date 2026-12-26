@@ -1,10 +1,12 @@
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Algebra.Algebra.Operations
-import Theorems.Thm_ContinuousMap_ae_eq_zero_of_forall_mem_starSubalgebra_integral_mul_eq_zero
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Theorems.Thm_ContinuousMap_ae_eq_zero_of_forall_mem_starSubalgebra_integral_mul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_eq_zero_of_continuous_of_forall_isArchKFinite_integral_maximalCompactAtHaar_mul_eq_zero
 
 set_option autoImplicit false
@@ -114,7 +116,7 @@ theorem isArchKFinite_cfun (w : InfinitePlace F) (i j : Fin 2) : IsArchKFinite F
       (∑ l : Fin 2, (InfinitePlace.Completion.extensionEmbedding w
           ((archComponent F w (archGLIncl F w' k) : Matrix (Fin 2) (Fin 2) w.Completion) l j)) • cfun w i l) := by
     funext x
-    simp only [cfun, entry_mul_inclAt, map_sum, map_mul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [cfun, entry_mul_inclAt, map_sum, map_mul, Finset.sum_apply, Pi.smul_apply]
     refine Finset.sum_congr rfl fun l _ => ?_
     ring
   rw [heq]
@@ -168,7 +170,7 @@ theorem ext_of_entry {x y : X F} (h : ∀ w i j, entry w i j (x : AdelicGL2 (�
     have hyv := hy.2 v (Finset.notMem_empty v)
     have ex := congrArg (fun m : GL (Fin 2) (v.adicCompletion F) => (m : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) i j) hxv
     have ey := congrArg (fun m : GL (Fin 2) (v.adicCompletion F) => (m : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) i j) hyv
-    simp only [finComponent_apply, glFin_apply] at ex ey
+    simp only [finComponent_apply] at ex ey
     have h__af := ex.trans ey.symm
     simp at h__af ⊢
     exact h__af

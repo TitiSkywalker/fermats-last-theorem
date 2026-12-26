@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_fourierIntegral_indicator_principalCoset_finiteAdeleRing_apply
 
 set_option autoImplicit false
@@ -52,7 +58,7 @@ theorem setIntegral_addChar_eq_ite {B : Set (FiniteAdeleRing (𝓞 F) F)} (hBm :
     ∫ z in B, ψf (ξ * z) ∂ν = if (∀ z ∈ B, ψf (ξ * z) = 1) then ((ν B).toReal : ℂ) else 0 := by
   split_ifs with h
   · rw [setIntegral_congr_fun hBm (fun z hz => h z hz), setIntegral_const]
-    simp [Measure.real, Complex.real_smul]
+    simp [Measure.real]
   · have h' : ∃ c ∈ B, ψf (ξ * c) ≠ 1 := by
       by_contra h'
       exact h (fun z hz => by_contra fun hz' => h' ⟨z, hz, hz'⟩)

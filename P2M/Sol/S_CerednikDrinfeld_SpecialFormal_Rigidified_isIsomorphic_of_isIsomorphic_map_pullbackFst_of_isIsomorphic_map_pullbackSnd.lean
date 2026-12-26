@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDescent
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_eq_of_isODHom_of_act_pow_comp_map_comp_eq
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_act_pow_comp_eq_of_map_eq_and_isODHom_act_pow_comp_of_ker_pow_eq_bot
-import Theorems.Thm_MvFormalGroup_exists_map_eq_and_existsUnique_hom_of_pullback_of_surjective
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsAdmissible_map_ringHom
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_isNoetherianRing_pullbackRing_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDescent
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_eq_of_isODHom_of_act_pow_comp_map_comp_eq
+public import Theorems.Thm_MvFormalGroup_exists_map_eq_and_existsUnique_hom_of_pullback_of_surjective
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsAdmissible_map_ringHom
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_isNoetherianRing_pullbackRing_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_isIsomorphic_of_isIsomorphic_map_pullbackFst_of_isIsomorphic_map_pullbackSnd
 
 set_option autoImplicit false
@@ -118,7 +122,7 @@ theorem ker_reduceMap_fst_pow_eq_bot (hs'' : Function.Surjective φ'') (N : ℕ)
       (Ideal.le_comap_pow _ (N + 1)) (Ideal.pow_right_mono hfst_snd (N + 1) hq)
     rw [hN1] at h2
     rw [RingHom.mem_ker] at h1
-    have h2' : snd q = 0 := by simpa [Ideal.mem_comap] using h2
+    have h2' : snd q = 0 := by simpa using h2
     exact (Ideal.mem_bot).mpr (pullback_ext φ' φ'' (h1.trans (map_zero _).symm) (h2'.trans (map_zero _).symm))
   apply le_bot_iff.mp
   calc RingHom.ker (reduceMap (p := p) fst) ^ (N + 1)

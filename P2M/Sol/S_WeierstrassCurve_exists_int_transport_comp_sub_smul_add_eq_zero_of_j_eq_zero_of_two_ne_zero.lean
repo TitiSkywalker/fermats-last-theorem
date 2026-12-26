@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_equivOfVariableChangeEq_symm_conj_vcInvFun
-import Theorems.Thm_WeierstrassCurve_mem_stabilizer_variableChange_iff_of_isShortNF_of_a4_eq_zero
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_equivOfVariableChangeEq_symm_conj_vcInvFun
+public import Theorems.Thm_WeierstrassCurve_mem_stabilizer_variableChange_iff_of_isShortNF_of_a4_eq_zero
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_int_transport_comp_sub_smul_add_eq_zero_of_j_eq_zero_of_two_ne_zero
 
 set_option autoImplicit false
@@ -77,7 +82,7 @@ theorem some_add_some_eq_neg_of_isShortNF (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠
       simp [ha₄] at hns
     have hneg : y ≠ W.toAffine.negY 0 y := by
       intro h
-      simp only [negY, W.a₁_of_isShortNF, W.a₃_of_isShortNF] at h
+      simp only [negY, W.a₃_of_isShortNF] at h
       apply hy0
       have h' : (2 : K) * y = 0 := by linear_combination h
       exact (mul_eq_zero.mp h').resolve_left h2
@@ -88,11 +93,11 @@ theorem some_add_some_eq_neg_of_isShortNF (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠
     rw [e₁, e₂, Point.add_self_of_Y_ne hneg]
     have hℓ : W.toAffine.slope 0 0 y y = 0 := by
       rw [slope_of_Y_ne rfl hneg]
-      simp only [negY, W.a₁_of_isShortNF, W.a₂_of_isShortNF, W.a₃_of_isShortNF, ha₄]
+      simp only [W.a₁_of_isShortNF, W.a₂_of_isShortNF, W.a₃_of_isShortNF, ha₄]
       ring
     apply point_some_eq_some
-    · simp only [addX, hℓ, W.a₁_of_isShortNF, W.a₂_of_isShortNF]; ring
-    · simp only [addY, addX, negAddY, negY, hℓ, W.a₁_of_isShortNF, W.a₂_of_isShortNF,
+    · simp only [addX, hℓ, W.a₂_of_isShortNF]; ring
+    · simp only [addY, negAddY, negY, hℓ, W.a₁_of_isShortNF, W.a₂_of_isShortNF,
         W.a₃_of_isShortNF]; ring
   · have hne : ζ ^ 2 * x ≠ ζ * x := by
       intro h
@@ -106,9 +111,9 @@ theorem some_add_some_eq_neg_of_isShortNF (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠
     have hℓ : W.toAffine.slope (ζ ^ 2 * x) (ζ * x) y y = 0 := by
       rw [slope_of_X_ne hne, sub_self, zero_div]
     apply point_some_eq_some
-    · simp only [addX, hℓ, W.a₁_of_isShortNF, W.a₂_of_isShortNF]
+    · simp only [addX, hℓ, W.a₂_of_isShortNF]
       linear_combination (-x) * hζ
-    · simp only [addY, addX, negAddY, negY, hℓ, W.a₁_of_isShortNF, W.a₂_of_isShortNF,
+    · simp only [addY, negAddY, negY, hℓ, W.a₁_of_isShortNF, W.a₂_of_isShortNF,
         W.a₃_of_isShortNF]
       linear_combination (0 : K) * hζ
 
@@ -134,7 +139,7 @@ theorem autTraceConcl_of_isShortNF (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
     have hX : vcXInv γ x = ((γ.u⁻¹ : Kˣ) : K) ^ 2 * x := by
       simp only [vcXInv, hr, sub_zero]
     have hY : vcYInv γ x y = ((γ.u⁻¹ : Kˣ) : K) ^ 3 * y := by
-      simp only [vcYInv, hr, hs, ht, sub_zero, zero_mul]
+      simp only [vcYInv, hs, ht, sub_zero, zero_mul]
     refine ⟨by rw [← hX, ← hY]; exact h', ?_⟩
     rw [e]
     exact point_some_eq_some hX hY

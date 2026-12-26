@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_IsAlgClosed_exists_algEquiv_apply_eq_add_algebraMap_of_transcendental
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_IsAlgClosed_exists_algEquiv_apply_eq_add_algebraMap_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem IsAlgClosed.exists_algEquiv_apply_eq_add_algebraMap_of_transcendental
     (K K' : Type*) [Field K] [Field K'] [Algebra K K'] [IsAlgClosed K']

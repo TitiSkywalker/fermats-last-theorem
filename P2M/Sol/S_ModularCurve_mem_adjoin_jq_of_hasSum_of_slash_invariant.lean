@@ -1,17 +1,20 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Theorems.Thm_ModularCurve_hasSum_jq_qParam
-import Theorems.Thm_ModularCurve_coeff_eq_zero_of_hasSum_of_slash_invariant
-import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
-import Theorems.Thm_ModularCurve_E4_cube_div_discriminant_smul
-import Theorems.Thm_ModularCurve_exists_aeval_jq_sub_holomorphicAtInfty
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Theorems.Thm_ModularCurve_hasSum_jq_qParam
+public import Theorems.Thm_ModularCurve_coeff_eq_zero_of_hasSum_of_slash_invariant
+public import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
+public import Theorems.Thm_ModularCurve_E4_cube_div_discriminant_smul
+public import Theorems.Thm_ModularCurve_exists_aeval_jq_sub_holomorphicAtInfty
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mem_adjoin_jq_of_hasSum_of_slash_invariant
 
 set_option autoImplicit false
@@ -48,7 +51,7 @@ lemma single (h : ℝ) (a : ℂ) (n : ℤ) :
   refine (hasSum_ite_eq n (a * 𝕢 h (τ : ℂ) ^ n)).congr_fun fun m => ?_
   by_cases hm : m = n
   · subst hm; simp
-  · simp [HahnSeries.coeff_single_of_ne hm, hm]
+  · simp [hm]
 
 lemma C (h : ℝ) (a : ℂ) : RealL h (HahnSeries.C a) (fun _ => a) := by
   simpa using single h a 0
@@ -108,7 +111,7 @@ theorem mem_adjoin_jq_of_realL_invariant (f : LaurentSeries ℚ) (F : ℍ → �
 
   obtain ⟨P, -, he⟩ := ModularCurve.exists_aeval_jq_sub_holomorphicAtInfty n f hn
   set e : LaurentSeries ℚ := f - Polynomial.aeval jq P with he_def
-  have he0 : ∀ m : ℤ, m < 0 → e.coeff m = 0 := fun m hm => he m (by simpa using hm)
+  have he0 : ∀ m : ℤ, m < 0 → e.coeff m = 0 := fun m hm => he m (hm)
   have hfR : RealL 1 (coeffMap castC f) F := hF
   have hE : RealL 1 (coeffMap castC e) (F - fun τ => (P.map castC).eval (jt τ)) := by
     rw [he_def, map_sub]

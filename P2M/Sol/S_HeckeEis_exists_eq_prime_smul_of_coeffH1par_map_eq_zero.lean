@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
-import Theorems.Thm_HeckeEis_binaryFormRepSL_neg_one_apply
-import Theorems.Thm_HeckeEis_coeffH1par_binaryFormRepSL_int_eq_zero_of_smul_eq_zero
-import Theorems.Thm_HeckeEis_mem_range_binaryFormRepSL_T_zpow_sub_one_of_prime_smul_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
+public import Theorems.Thm_HeckeEis_binaryFormRepSL_neg_one_apply
+public import Theorems.Thm_HeckeEis_coeffH1par_binaryFormRepSL_int_eq_zero_of_smul_eq_zero
+public import Theorems.Thm_HeckeEis_mem_range_binaryFormRepSL_T_zpow_sub_one_of_prime_smul_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_eq_prime_smul_of_coeffH1par_map_eq_zero
 
 set_option autoImplicit false
@@ -28,7 +33,7 @@ theorem map_binarySubst_int (φ : ℤ →+* R) (M : Matrix (Fin 2) (Fin 2) ℤ) 
     MvPolynomial.map φ (binarySubst ℤ M P) = binarySubst R M (MvPolynomial.map φ P) := by
   have key : (MvPolynomial.map φ).comp (binarySubst ℤ M : MvPolynomial (Fin 2) ℤ →ₐ[ℤ] MvPolynomial (Fin 2) ℤ).toRingHom
       = (binarySubst R M : MvPolynomial (Fin 2) R →ₐ[R] MvPolynomial (Fin 2) R).toRingHom.comp (MvPolynomial.map φ) :=
-    MvPolynomial.ringHom_ext (fun a => by simp [binarySubst_C]) (fun j => by simp [binarySubst_X, map_sum])
+    MvPolynomial.ringHom_ext (fun a => by simp) (fun j => by simp [binarySubst_X])
   exact RingHom.congr_fun key P
 
 def substCoeff (M : Matrix (Fin 2) (Fin 2) ℤ) (d d' : Fin 2 →₀ ℕ) : ℤ :=
@@ -223,8 +228,7 @@ theorem Gamma_le_Gamma0 (N : ℕ) : Gamma N ≤ Gamma0 N := fun _ hA => Gamma0_m
 theorem neg_one_mem_Gamma0 (N : ℕ) : (-1 : SL(2, ℤ)) ∈ Gamma0 N := by rw [Gamma0_mem]; simp
 
 theorem conj_T_zpow_mem_Gamma0 (N : ℕ) (δ : SL(2, ℤ)) : δ * ModularGroup.T ^ (N : ℤ) * δ⁻¹ ∈ Gamma0 N := by
-  have hTN : ModularGroup.T ^ (N : ℤ) ∈ Gamma N := by
-    simpa using CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
+  have hTN : ModularGroup.T ^ (N : ℤ) ∈ Gamma N := CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
   exact Gamma_le_Gamma0 N ((CongruenceSubgroup.Gamma_normal N).conj_mem _ hTN δ)
 
 scoped instance instGroupFG_Gamma0 (N : ℕ) [NeZero N] : Group.FG (Gamma0 N) := by
@@ -399,7 +403,7 @@ theorem exists_eq_zsmul_of_pushForm_eq_zero (p : ℕ) [NeZero p] (n : ℕ) (P : 
   have hdvd : ∀ d, (p : ℤ) ∣ coeff d (P : MvPolynomial (Fin 2) ℤ) := by
     intro d
     have h := congrArg (fun Q : ↥(BinaryForm (ZMod p) n) => coeff d (Q : MvPolynomial (Fin 2) (ZMod p))) hP
-    simp only [Submodule.coe_zero, coeff_zero] at h
+    simp only [Submodule.coe_zero] at h
     change coeff d (pushCoeff (Int.castRingHom (ZMod p)).toAddMonoidHom (P : MvPolynomial (Fin 2) ℤ)) = 0 at h
     rw [coeff_pushCoeff] at h
     exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp h

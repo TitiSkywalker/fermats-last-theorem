@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_CompletedRayL
-import Definitions.Def_NumberField_RayCharacterData
-import Theorems.Thm_M4aTorus_completedRayL_fe
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_CompletedRayL
+public import Definitions.Def_NumberField_RayCharacterData
+public import Theorems.Thm_M4aTorus_completedRayL_fe
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_differentiable_eq_rayClassLSeries_of_ne_one
 
 set_option autoImplicit false

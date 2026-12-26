@@ -1,9 +1,14 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_GroupCohomology_DClassCoeff
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
-import Theorems.Thm_HeckeCohomology_heckeH1_eq_of_section
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_GroupCohomology_DClassCoeff
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+public import Theorems.Thm_HeckeCohomology_heckeH1_eq_of_section
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCohomology_commute_heckeH1_cTop_heckeH1_cTop_of_forall_rep_eq_monoidHom_submonoid
 
 set_option autoImplicit false
@@ -26,9 +31,9 @@ def Kpp : Subgroup Γ := (K'.comap ((⊤ : Subgroup Γ).subtype.comp c)).map K.s
 theorem mem_Kpp_iff {x : Γ} : x ∈ Kpp K K' c ↔ ∃ hx : x ∈ K, ((c ⟨x, hx⟩ : (⊤ : Subgroup Γ)) : Γ) ∈ K' := by
   constructor
   · rintro ⟨s, hs, rfl⟩
-    exact ⟨s.2, by simpa using hs⟩
+    exact ⟨s.2, hs⟩
   · rintro ⟨hx, h⟩
-    exact ⟨⟨x, hx⟩, by simpa using h, rfl⟩
+    exact ⟨⟨x, hx⟩, h, rfl⟩
 
 theorem Kpp_le : Kpp K K' c ≤ K := by
   rintro _ ⟨s, _, rfl⟩; exact s.2
@@ -294,7 +299,7 @@ theorem mackey (φ φ' : A →ₗ[k] A) (hφ : IsTwist ⊤ K c A φ) (hφ' : IsT
   refine Fintype.sum_equiv (E K K' c r hr s hs) _ _ fun p => ?_
   obtain ⟨q, q'⟩ := p
   rw [rpp_E]
-  simp only [LinearMap.comp_apply]
+  simp only
 
   set y : Γ := ((c (sec K r hr q γ) : (⊤ : Subgroup Γ)) : Γ) with hy
   set q₁ : Quotient (QuotientGroup.rightRel K) := cls K (r q * γ) with hq₁
@@ -354,9 +359,9 @@ theorem exists_sl2_map_eq_map_eq (m n : ℕ) [NeZero m] [NeZero n] (hcop : Nat.C
   let Mm : Matrix (Fin 2) (Fin 2) (ZMod (m * n)) := fun i j =>
     e.symm ((gm : Matrix (Fin 2) (Fin 2) (ZMod m)) i j, (gn : Matrix (Fin 2) (Fin 2) (ZMod n)) i j)
   have hMm : Mm.map πm = (gm : Matrix (Fin 2) (Fin 2) (ZMod m)) := by
-    ext i j; simp [Mm, πm, Matrix.map_apply]
+    ext i j; simp [Mm, πm]
   have hMn : Mm.map πn = (gn : Matrix (Fin 2) (Fin 2) (ZMod n)) := by
-    ext i j; simp [Mm, πn, Matrix.map_apply]
+    ext i j; simp [Mm, πn]
   have hdet : Mm.det = 1 := by
     have hgm : (gm : Matrix (Fin 2) (Fin 2) (ZMod m)) 0 0 * (gm : Matrix (Fin 2) (Fin 2) (ZMod m)) 1 1 -
         (gm : Matrix (Fin 2) (Fin 2) (ZMod m)) 0 1 * (gm : Matrix (Fin 2) (Fin 2) (ZMod m)) 1 0 = 1 := by
@@ -372,8 +377,8 @@ theorem exists_sl2_map_eq_map_eq (m n : ℕ) [NeZero m] [NeZero n] (hcop : Nat.C
         ((gm : Matrix (Fin 2) (Fin 2) (ZMod m)) 0 1, (gn : Matrix (Fin 2) (Fin 2) (ZMod n)) 0 1) *
         ((gm : Matrix (Fin 2) (Fin 2) (ZMod m)) 1 0, (gn : Matrix (Fin 2) (Fin 2) (ZMod n)) 1 0) : ZMod m × ZMod n) = 1 := by
       ext
-      · simpa using hgm
-      · simpa using hgn
+      · exact hgm
+      · exact hgn
     rw [this, map_one]
   let Msl : SL(2, ZMod (m * n)) := ⟨Mm, hdet⟩
   obtain ⟨γ, hγ⟩ := ModularCurve.surjective_specialLinearGroup_map_zmod (m * n) Msl
@@ -383,13 +388,13 @@ theorem exists_sl2_map_eq_map_eq (m n : ℕ) [NeZero m] [NeZero n] (hcop : Nat.C
     have h2 := congrArg (fun A : SL(2, ZMod (m * n)) => ((A : Matrix (Fin 2) (Fin 2) (ZMod (m * n))).map πm) i j) hγ
     simp only [Msl, hMm] at h2
     rw [this]
-    simpa [Matrix.SpecialLinearGroup.map, Matrix.map_apply] using h2
+    simpa [Matrix.map_apply] using h2
   · have : (Int.castRingHom (ZMod n)) = πn.comp (Int.castRingHom (ZMod (m * n))) := RingHom.ext_int _ _
     apply Matrix.SpecialLinearGroup.ext; intro i j
     have h2 := congrArg (fun A : SL(2, ZMod (m * n)) => ((A : Matrix (Fin 2) (Fin 2) (ZMod (m * n))).map πn) i j) hγ
     simp only [Msl, hMn] at h2
     rw [this]
-    simpa [Matrix.SpecialLinearGroup.map, Matrix.map_apply] using h2
+    simpa [Matrix.map_apply] using h2
 
 theorem exists_gammaH_bot_map_eq₂ (N ℓ ℓ' : ℕ) [NeZero N] [NeZero ℓ] [NeZero ℓ']
     (hℓℓ' : Nat.Coprime ℓ ℓ') (hℓN : Nat.Coprime ℓ N) (hℓ'N : Nat.Coprime ℓ' N)
@@ -416,7 +421,7 @@ theorem exists_gammaH_bot_map_eq₂ (N ℓ ℓ' : ℕ) [NeZero N] [NeZero ℓ] [
   have hent : ∀ i j, (((γ : Matrix (Fin 2) (Fin 2) ℤ) i j : ℤ) : ZMod (ℓ * ℓ')) = (((γ₀ : Matrix (Fin 2) (Fin 2) ℤ) i j : ℤ) : ZMod (ℓ * ℓ')) := by
     intro i j
     have := congrArg (fun A : SL(2, ZMod (ℓ * ℓ')) => (A : Matrix (Fin 2) (Fin 2) (ZMod (ℓ * ℓ'))) i j) h1
-    simpa [Matrix.SpecialLinearGroup.map] using this
+    simpa using this
   have hdown : ∀ (d : ℕ) (hd : d ∣ ℓ * ℓ') (i j : Fin 2),
       (((γ : Matrix (Fin 2) (Fin 2) ℤ) i j : ℤ) : ZMod d) = (((γ₀ : Matrix (Fin 2) (Fin 2) ℤ) i j : ℤ) : ZMod d) := by
     intro d hd i j
@@ -425,10 +430,10 @@ theorem exists_gammaH_bot_map_eq₂ (N ℓ ℓ' : ℕ) [NeZero N] [NeZero ℓ] [
   refine ⟨⟨γ, hγH⟩, ?_, ?_⟩
   · rw [← h₀]
     apply Matrix.SpecialLinearGroup.ext; intro i j
-    simpa [Matrix.SpecialLinearGroup.map] using hdown ℓ (dvd_mul_right ℓ ℓ') i j
+    simpa using hdown ℓ (dvd_mul_right ℓ ℓ') i j
   · rw [← h₀']
     apply Matrix.SpecialLinearGroup.ext; intro i j
-    simpa [Matrix.SpecialLinearGroup.map] using hdown ℓ' (dvd_mul_left ℓ' ℓ) i j
+    simpa using hdown ℓ' (dvd_mul_left ℓ' ℓ) i j
 
 end TTAssembly
 
@@ -558,11 +563,11 @@ theorem exists_mul_cTop_inv_mem (N ℓ ℓ' : ℕ) [NeZero N] (hℓ : ℓ.Prime)
   have hkent : ∀ i j, ((((k : G1 N) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) i j : ZMod ℓ) = (1 : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) i j := by
     intro i j
     have := congrArg (fun A : SL(2, ZMod ℓ) => (A : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) i j) hk1
-    simpa [Matrix.SpecialLinearGroup.map] using this
+    simpa using this
   have hkent' : ∀ i j, ((((k : G1 N) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) i j : ZMod ℓ') = (g' : Matrix (Fin 2) (Fin 2) (ZMod ℓ')) i j := by
     intro i j
     have := congrArg (fun A : SL(2, ZMod ℓ') => (A : Matrix (Fin 2) (Fin 2) (ZMod ℓ')) i j) hk'
-    simpa [Matrix.SpecialLinearGroup.map] using this
+    simpa using this
 
   have hk01 : (ℓ : ℤ) ∣ (((k : G1 N) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 0 1 := by
     rw [← ZMod.intCast_zmod_eq_zero_iff_dvd, hkent 0 1]
@@ -584,16 +589,16 @@ theorem exists_mul_cTop_inv_mem (N ℓ ℓ' : ℕ) [NeZero N] (hℓ : ℓ.Prime)
       a * (-((((k : G1 N) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 0 1 / ℓ)) + b * (((k : G1 N) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 0 0 := by
     rw [Subgroup.coe_mul, Subgroup.coe_inv, Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv,
       Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.empty_val', Matrix.cons_val_fin_one]
     rw [cTop_apply N ℓ _ 0 1, cTop_apply N ℓ _ 0 0]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.empty_val', Matrix.cons_val_fin_one]
     rfl
   rw [hent, hβ, Int.mul_ediv_cancel_left _ (Int.natCast_ne_zero.mpr hℓ.ne_zero), ← ZMod.intCast_zmod_eq_zero_iff_dvd]
   push_cast
   rw [hβ', hkent' 0 0]
-  simp only [g', Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.empty_val', Matrix.cons_val_fin_one]
+  simp only [g', Matrix.of_apply, Matrix.cons_val_zero, Matrix.empty_val', Matrix.cons_val_fin_one]
   ring
 
 theorem exists_section (N ℓ ℓ' : ℕ) [NeZero N] (hℓ : ℓ.Prime) (hℓ' : ℓ'.Prime) (hne : ℓ ≠ ℓ')
@@ -616,7 +621,7 @@ theorem diag_mem_comm (M : Submonoid (Matrix (Fin 2) (Fin 2) ℤ)) (ℓ ℓ' : �
   apply Subtype.ext
   show !![(ℓ : ℤ), 0; 0, 1] * !![(ℓ' : ℤ), 0; 0, 1] = !![(ℓ' : ℤ), 0; 0, 1] * !![(ℓ : ℤ), 0; 0, 1]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 end TTAssembly
 

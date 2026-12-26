@@ -1,21 +1,20 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_TwistedCommutant
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Theorems.Thm_NumberField_AdeleRing_exists_isAddHaarMeasure_map_pi_fst_snd_eq_prod
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_AutomorphicForm_exists_homeomorph_twistedCommutant_map_mul_scalar_forall_coe_eq_sum_map_tmul_of_linearIndependent
-import Theorems.Thm_AutomorphicForm_linearIndependent_mulVec_and_span_eq_top_of_forall_isUnit_of_card_eq_four
-import Theorems.Thm_AutomorphicForm_exists_mul_map_eq_scalar_and_forall_isUnit_of_normString_eq_toTensorGL_centralScalar_of_forall_ne_scalar
-import Theorems.Thm_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_TwistedCommutant
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import Theorems.Thm_NumberField_AdeleRing_exists_isAddHaarMeasure_map_pi_fst_snd_eq_prod
+public import Theorems.Thm_AutomorphicForm_exists_homeomorph_twistedCommutant_map_mul_scalar_forall_coe_eq_sum_map_tmul_of_linearIndependent
+public import Theorems.Thm_AutomorphicForm_linearIndependent_mulVec_and_span_eq_top_of_forall_isUnit_of_card_eq_four
+public import Theorems.Thm_AutomorphicForm_exists_mul_map_eq_scalar_and_forall_isUnit_of_normString_eq_toTensorGL_centralScalar_of_forall_ne_scalar
+public import Theorems.Thm_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_twistedCentralizer_coe_eq_sum_map_tmul_and_tensorPlace_eq_one_of_forall_exists
 
 set_option autoImplicit false
@@ -132,7 +131,7 @@ theorem XiEquiv_apply (a : ι → AK) (j : Fin 2) :
   congr 2
   rw [T_apply]
   simp [Pi.basisFun_apply, Finset.sum_apply, Pi.single_apply]
-  simp only [Finset.sum_apply, ite_apply, Pi.zero_apply, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [Finset.sum_apply, ite_apply, Pi.zero_apply, Finset.sum_ite_eq, if_true]
   rw [Finset.sum_ite_eq']; simp
 
 theorem XiEquiv_eq_Xi (a : ι → AK) : XiEquiv K L b v hli hsp a = Xi K L b v a := by

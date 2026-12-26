@@ -1,6 +1,11 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.RingTheory.Localization.Away.Basic
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_nontrivial_chart_of_isElliptic
 
 set_option autoImplicit false
@@ -85,7 +90,7 @@ theorem solution [IsDomain R] [IsNoetherianRing R] [W.IsElliptic] (i : Fin 3) :
       have h0 := (IsLocalization.subsingleton_iff
         (M := Submonoid.powers (mk₃ (X i : MvPolynomial (Fin 3) R)))
         (S := Localization.Away (mk₃ (X i : MvPolynomial (Fin 3) R)))).mp hs
-      simpa only [IsNilpotent, Submonoid.mem_powers_iff, eq_comm] using h0
+      simpa only [IsNilpotent, Submonoid.mem_powers_iff] using h0
     exact (algebraMap (𝒜 i)
       (Localization.Away (mk₃ (X i : MvPolynomial (Fin 3) R)))).domain_nontrivial
 

@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_kernelTrivial_of_forall_kernelTrivial_pullback_of_isPullback_pi
 
 set_option autoImplicit false
@@ -175,5 +180,5 @@ theorem solution
       _ = eT.hom ≫ (L'.one (tᵢ ≫ σ i)).1 := by rw [hone, hvone]
       _ = eT.hom ≫ (L'.one (τ ≫ t)).1 := by rw [one_val_congr L' hτt]
       _ = eT.hom ≫ (schemeHomOverComp τ rfl (L'.one t)).1 := by rw [one_natural L' t (τ ≫ t) τ rfl]
-      _ = 𝒱.f i ≫ (L'.one t).1 := by simp only [schemeHomOverComp, τ, eT, Category.assoc, Iso.hom_inv_id_assoc]
+      _ = 𝒱.f i ≫ (L'.one t).1 := by simp only [schemeHomOverComp, τ, Category.assoc, Iso.hom_inv_id_assoc]
   exact Subtype.ext (Scheme.Cover.hom_ext 𝒱 _ _ key)

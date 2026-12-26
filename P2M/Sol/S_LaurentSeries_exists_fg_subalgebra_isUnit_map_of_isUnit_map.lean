@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LaurentSeries_exists_fg_subalgebra_isUnit_map_of_isUnit_map
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem mem_CB_iff (B : Subalgebra A R) (y : LaurentSeries R) : y ∈ CB B ↔ �
         isPWO_support' := by
           have hs : (Function.support fun n => (⟨y.coeff n, h n⟩ : B)) = y.support := by
             ext n
-            simp only [Function.mem_support, ne_eq, HahnSeries.mem_support]
+            simp only [Function.mem_support, ne_eq]
             exact not_congr (Subtype.ext_iff.trans Iff.rfl)
           rw [hs]
           exact y.isPWO_support }
@@ -59,7 +65,7 @@ theorem coeff_ofPowerSeries (F : PowerSeries R) (k : ℤ) :
     rw [ofPowerSeries_apply_coeff, Int.toNat_natCast]
   · rw [ofPowerSeries_apply, embDomain_notin_range]
     intro h
-    simp only [Set.mem_range, RelEmbedding.coe_mk, Function.Embedding.coeFn_mk,
+    simp only [RelEmbedding.coe_mk, Function.Embedding.coeFn_mk,
       Nat.castOrderEmbedding_apply] at h
     obtain ⟨n, hn⟩ := h
     omega

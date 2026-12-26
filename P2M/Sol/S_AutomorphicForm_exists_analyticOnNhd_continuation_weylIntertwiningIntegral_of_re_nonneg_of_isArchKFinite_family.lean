@@ -1,30 +1,17 @@
-import Theorems.Thm_AutomorphicForm_exists_flat_isInducedSection_sum_eq_of_differentiable_family
-import Theorems.Thm_AutomorphicForm_exists_sum_mul_godementSection_eq_partialEulerProduct_mul_of_flat_family
-import Theorems.Thm_AutomorphicForm_exists_entire_eq_godementEisenstein_fe_norm_le_of_mem_schwartzBruhat2
-import Theorems.Thm_AutomorphicForm_constantTerm_bruhatEisenstein_eq_section_add_weylIntertwiningIntegral
-import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
-import Theorems.Thm_AutomorphicForm_isInducedSection_godementSection_of_forall_coe_eq_ideleNorm
-import Theorems.Thm_AutomorphicForm_integrable_and_differentiableAt_and_continuous_godementSection_of_mem_schwartzBruhat2
-import Theorems.Thm_NumberField_TateGlobal_exists_analyticOnNhd_mul_partialEulerProduct_eq_one_of_isUnitaryChar_of_isIdeleClassChar
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_Complex_differentiableOn_integral_of_continuousOn_of_forall_differentiableOn
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_NormPowChar
-import Definitions.Def_NumberField_AdelicTraceFin
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Mathlib.Analysis.Analytic.Constructions
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Topology.UrysohnsLemma
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_flat_isInducedSection_sum_eq_of_differentiable_family
+public import Theorems.Thm_AutomorphicForm_exists_sum_mul_godementSection_eq_partialEulerProduct_mul_of_flat_family
+public import Theorems.Thm_AutomorphicForm_exists_entire_eq_godementEisenstein_fe_norm_le_of_mem_schwartzBruhat2
+public import Theorems.Thm_AutomorphicForm_constantTerm_bruhatEisenstein_eq_section_add_weylIntertwiningIntegral
+public import Theorems.Thm_AutomorphicForm_integrable_and_differentiableAt_and_continuous_godementSection_of_mem_schwartzBruhat2
+public import Theorems.Thm_NumberField_TateGlobal_exists_analyticOnNhd_mul_partialEulerProduct_eq_one_of_isUnitaryChar_of_isIdeleClassChar
+public import Theorems.Thm_Complex_differentiableOn_integral_of_continuousOn_of_forall_differentiableOn
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_analyticOnNhd_continuation_weylIntertwiningIntegral_of_re_nonneg_of_isArchKFinite_family
 attribute [-instance] instCountableOfNumberField_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions
 attribute [-instance] MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions
@@ -179,7 +166,7 @@ theorem continuous_mul_inv (μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
   have h1 := continuous_units_of_continuous_val μ hμk
   have h2 := continuous_units_of_continuous_val ν hνk
   show Continuous fun x => (μ * ν⁻¹) x
-  simp only [MonoidHom.mul_apply, MonoidHom.inv_apply]
+  simp only [MonoidHom.mul_apply]
   exact h1.mul h2.inv
 
 theorem isUnitaryChar_mul_inv (μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
@@ -323,8 +310,7 @@ theorem flat_case
     have hsc : s ≠ c := fun h => by rw [h, hc] at hs; exact lt_irrefl _ hs
     have hq0 : q s ≠ 0 := hqz s hs0.le hsc
     have hw : 1 < (2 * s + 1).re := by
-      simp only [Complex.add_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.one_re, zero_mul,
-        sub_zero]
+      simp only [Complex.add_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.one_re, zero_mul]
       linarith
 
     set L : ℂ := ∏' v : {v // v ∉ S},
@@ -449,7 +435,7 @@ theorem polar_data
       have := congrArg Complex.re h
       simp only [Complex.add_re, Complex.div_re, Complex.one_re, Complex.mul_re, Complex.ofReal_re,
         Complex.I_re, mul_zero, Complex.ofReal_im, Complex.I_im, mul_one, sub_self, add_zero,
-        Complex.re_ofNat, Complex.normSq_ofNat, Complex.add_im, Complex.one_im, Complex.mul_im, zero_add,
+        Complex.re_ofNat, Complex.normSq_ofNat, Complex.one_im, Complex.mul_im, zero_add,
         Complex.im_ofNat, Complex.zero_re] at this
       linarith
     · intro Φ hΦ

@@ -1,7 +1,12 @@
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
 
 set_option autoImplicit false

@@ -1,13 +1,14 @@
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_addChar_eq_one_on_integers_off_of_whittakerCoefficient_ne_zero
 
 set_option autoImplicit false
@@ -25,11 +26,11 @@ theorem map_unipotentGL2_integers (v : HeightOneSpectrum (𝓞 F)) (r : v.adicCo
     Matrix.GeneralLinearGroup.map (algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F)) (unipotentGL2 r) =
       unipotentGL2 (algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F) r) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [unipotentGL2]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem unipotent_eq_unipotentGL2 {K : Type*} [Field K] (x : K) : unipotent x = unipotentGL2 x := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [unipotent, unipotentGL2]
+  fin_cases i <;> fin_cases j <;> simp [unipotent]
 
 noncomputable def adeleAt (v : HeightOneSpectrum (𝓞 F)) (x : v.adicCompletion F) : AdeleRing (𝓞 F) F :=
   ((0 : InfiniteAdeleRing F), splice (𝓞 F) F v 0 x)
@@ -66,14 +67,14 @@ theorem placeEmbed_unipotent (v : HeightOneSpectrum (𝓞 F)) (x : v.adicComplet
     exact this
   fin_cases i <;> fin_cases j
   · show (((1 : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) 0 0, splice (𝓞 F) F v ((1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 0 0) ((!![(1 : v.adicCompletion F), x; 0, 1]) 0 0)) : AdeleRing (𝓞 F) F) = !![(1 : AdeleRing (𝓞 F) F), adeleAt F v x; 0, 1] 0 0
-    simp only [Matrix.one_apply_eq, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+    simp only [Matrix.one_apply_eq, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
     rw [h1]
     rfl
   · show (((1 : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) 0 1, splice (𝓞 F) F v ((1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 0 1) ((!![(1 : v.adicCompletion F), x; 0, 1]) 0 1)) : AdeleRing (𝓞 F) F) = !![(1 : AdeleRing (𝓞 F) F), adeleAt F v x; 0, 1] 0 1
-    simp only [Matrix.one_apply_ne (show (0 : Fin 2) ≠ 1 by decide), Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    simp only [Matrix.one_apply_ne (show (0 : Fin 2) ≠ 1 by decide), Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one]
     rfl
   · show (((1 : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) 1 0, splice (𝓞 F) F v ((1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 1 0) ((!![(1 : v.adicCompletion F), x; 0, 1]) 1 0)) : AdeleRing (𝓞 F) F) = !![(1 : AdeleRing (𝓞 F) F), adeleAt F v x; 0, 1] 1 0
-    simp only [Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide), Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    simp only [Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide), Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
     rw [h0]
     rfl
   · show (((1 : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) 1 1, splice (𝓞 F) F v ((1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 1 1) ((!![(1 : v.adicCompletion F), x; 0, 1]) 1 1)) : AdeleRing (𝓞 F) F) = !![(1 : AdeleRing (𝓞 F) F), adeleAt F v x; 0, 1] 1 1
@@ -151,7 +152,7 @@ theorem solution
     refine Matrix.GeneralLinearGroup.ext fun i j => ?_
     rw [finComponent_apply, glFin_apply, diagOne_coe_apply]
     fin_cases i <;> fin_cases j
-    · simpa using ha₀ v hv
+    · exact ha₀ v hv
     · rfl
     · rfl
     · rfl

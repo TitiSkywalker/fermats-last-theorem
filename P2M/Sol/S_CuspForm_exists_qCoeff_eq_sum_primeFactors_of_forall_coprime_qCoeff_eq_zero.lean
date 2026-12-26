@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Theorems.Thm_CuspForm_qCoeff_eq_zero_of_coprime_level_of_forall_coprime_qCoeff_eq_zero
-import Theorems.Thm_CuspForm_exists_sum_eq_forall_gamma1_div_slash_eq
-import Theorems.Thm_CuspForm_exists_degeneracy_gamma1_hasNebentypus
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Theorems.Thm_CuspForm_qCoeff_eq_zero_of_coprime_level_of_forall_coprime_qCoeff_eq_zero
+public import Theorems.Thm_CuspForm_exists_sum_eq_forall_gamma1_div_slash_eq
+public import Theorems.Thm_CuspForm_exists_degeneracy_gamma1_hasNebentypus
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_qCoeff_eq_sum_primeFactors_of_forall_coprime_qCoeff_eq_zero
 attribute [-instance] Ihara.instGroupIharaAmalgam
 attribute [-simp] Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.coe_iota1 Ihara.coe_iota1SL Ihara.iota1Mat_apply_one_zero Ihara.iota1Mat_apply_zero_zero Ihara.iota1Mat_apply_zero_one Ihara.iota1Mat_apply_one_one Ihara.coe_iota0 Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat
@@ -72,7 +77,7 @@ lemma coe_lowU (m : ℤ) : (lowU m : Matrix (Fin 2) (Fin 2) ℤ) = !![1, 0; -m, 
   rw [lowU, ModularGroup.S_inv, Matrix.SpecialLinearGroup.coe_mul,
     Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_zpow, Matrix.SpecialLinearGroup.coe_neg,
     ModularGroup.coe_S]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 lemma lowU_apply (m : ℤ) (i j : Fin 2) : (lowU m) i j = !![(1 : ℤ), 0; -m, 1] i j := by
   rw [← coe_lowU]
@@ -80,7 +85,7 @@ lemma lowU_apply (m : ℤ) (i j : Fin 2) : (lowU m) i j = !![(1 : ℤ), 0; -m, 1
 lemma lowU_add (m m' : ℤ) : lowU (m + m') = lowU m * lowU m' := by
   ext i j
   rw [Matrix.SpecialLinearGroup.coe_mul, coe_lowU, coe_lowU, coe_lowU]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]; ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]; ring
 
 lemma lowU_zero : lowU 0 = 1 := by
   ext i j
@@ -119,7 +124,7 @@ lemma wGL_mul_wGL (N : ℕ) (hN : N ≠ 0) :
   apply Units.ext
   rw [Units.val_mul, val_wGL, val_wGL]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.smul_apply]
 
 lemma wGL_eq_wGL_mul_heckeDiagMatrix {N M p : ℕ} (hN : N ≠ 0) (hM : M ≠ 0) (hp : p ≠ 0)
     (h : M * p = N) :
@@ -166,9 +171,9 @@ lemma slash_transGL_apply (f : ℍ → ℂ) (k : ℤ) (t : ℝ) (τ : ℍ) :
     (f ∣[k] transGL t) τ = f (t +ᵥ τ) := by
   have hsm : transGL t • τ = t +ᵥ τ := by
     ext
-    simp [transGL, σ, num, denom, coe_vadd, UpperHalfPlane.coe_smul, add_comm]
+    simp [σ, num, denom, coe_vadd, UpperHalfPlane.coe_smul, add_comm]
   rw [slash_apply, hsm]
-  simp [transGL, σ, denom, GeneralLinearGroup.val_det_apply]
+  simp [transGL, σ, denom]
 
 lemma slash_wGL_apply (M : ℕ) (hM : M ≠ 0) (ε : ℝ) (hε : ε ≠ 0) (k : ℤ) (f : ℍ → ℂ) (τ : ℍ) :
     (f ∣[k] wGL M hM ε hε) τ
@@ -212,7 +217,7 @@ lemma exists_cocycle_wGL (M : ℕ) (hM : M ≠ 0) (ε : ℝ) (hε : ε ≠ 0) {�
     rw [Matrix.det_fin_two_of]; linear_combination hdet + (γ : Matrix (Fin 2) (Fin 2) ℤ) 0 1 * hc₁
   refine ⟨⟨_, hdet'⟩, ?_, ?_⟩
   · rw [Gamma1_mem]
-    simp only [of_apply, cons_val', cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
+    simp only [of_apply, cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
     refine ⟨hd, ha, ?_⟩
     rw [ZMod.intCast_zmod_eq_zero_iff_dvd]; exact ⟨-(γ : Matrix (Fin 2) (Fin 2) ℤ) 0 1, by ring⟩
   · have hcR : (((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ℤ) : ℝ) = M * c₁ := by exact_mod_cast hc₁
@@ -413,7 +418,7 @@ lemma exists_cocycle_trans {N ℓ : ℕ} (hℓ : ℓ ≠ 0) (j : ℤ) {γ : SL(2
     linear_combination hdet + (j * ℓ * c₂) * he + (j ^ 2 * c₂ - j * e) * hc₂
   refine ⟨⟨_, hdetδ⟩, ?_, ?_⟩
   · rw [Gamma1_mem]
-    simp only [of_apply, cons_val', cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
+    simp only [of_apply, cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
     have hN_lc₂ : (N : ℤ) ∣ ℓ * c₂ := dvd_mul_of_dvd_right hN_c₂ _
     refine ⟨?_, ?_, ?_⟩
     · apply intCast_zmod_eq_one_of_dvd
@@ -432,7 +437,7 @@ lemma exists_cocycle_trans {N ℓ : ℕ} (hℓ : ℓ ≠ 0) (j : ℤ) {γ : SL(2
     rw [Units.val_mul, Units.val_mul, val_transGL, mapGL_coe_matrix, mapGL_coe_matrix]
     ext i j'
     fin_cases i <;> fin_cases j' <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, ← ha', ← hb', ← hc', ← hd', hcR, hdR] <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two, ← hb', ← hc', ← hd', hcR, hdR] <;>
       field_simp <;> ring
 
 def restrictLevel {A B : ℕ} (h : A ∣ B) {k : ℤ} (f : CuspForm Γ₁(A) k) : CuspForm Γ₁(B) k where
@@ -449,7 +454,7 @@ def transGLRat (q : ℚ) : GL (Fin 2) ℚ := upperRightHom q
 lemma transGLRat_map (q : ℚ) : (transGLRat q).map (Rat.castHom ℝ) = transGL (q : ℝ) := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [transGLRat, transGL]
+  fin_cases i <;> fin_cases j <;> simp [transGLRat]
 
 def translate {N : ℕ} [NeZero N] {k : ℤ} (f : CuspForm Γ₁(N) k) {ℓ : ℕ} (hℓ : ℓ ≠ 0)
     (j : ℤ) : CuspForm Γ₁(N * ℓ ^ 2) k where
@@ -549,7 +554,7 @@ lemma hasSum_depleteForm {N : ℕ} [NeZero N] {k : ℤ} (f : CuspForm Γ₁(N) k
     have h := hasSum_qExp f (((((j : ℤ) : ℝ) / ℓ : ℝ)) +ᵥ τ)
     rw [qParam_vadd] at h
     convert h using 2 with n
-    simp only [ha, he, smul_eq_mul, mul_pow]; ring
+    simp only [ha, he, smul_eq_mul]; ring
   have hsum := (hasSum_qExp f τ).sub ((hasSum_sum htr).mul_left ((ℓ : ℂ)⁻¹))
   rw [← depleteForm_apply f hℓ τ] at hsum
   convert hsum using 2 with n

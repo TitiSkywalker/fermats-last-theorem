@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import Theorems.Thm_RingHom_formallySmooth_and_formallyUnramified_of_directed_union
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
+public import Theorems.Thm_RingHom_formallySmooth_and_formallyUnramified_of_directed_union
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_smoothPointPackage_of_directed_subfieldTower_and_forall_disc_eq
 
 set_option autoImplicit false

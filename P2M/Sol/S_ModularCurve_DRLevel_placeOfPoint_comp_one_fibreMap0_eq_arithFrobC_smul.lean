@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Theorems.Thm_ModularCurve_IgusaScheme_retraction_one_tmul_iota_eq_pow_of_not_dvd
-import Theorems.Thm_ModularCurve_DRLevel_exists_retraction_chart_comp_zero_eq
-import Theorems.Thm_AlgebraicCurve_CurveModel_placeOfPoint_eq_smul_of_fromSpecStalk_comp_eq_frobenius
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_finiteDimensional_and_isSeparable_adjoin_jqNModC_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_IgusaScheme_jqN_mem_chartAlgFin_and_jFull_mem_chartAlg_jqN
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Theorems.Thm_ModularCurve_IgusaScheme_retraction_one_tmul_iota_eq_pow_of_not_dvd
+public import Theorems.Thm_ModularCurve_DRLevel_exists_retraction_chart_comp_zero_eq
+public import Theorems.Thm_AlgebraicCurve_CurveModel_placeOfPoint_eq_smul_of_fromSpecStalk_comp_eq_frobenius
+public import Theorems.Thm_ModularCurve_finiteDimensional_and_isSeparable_adjoin_jqNModC_of_natCast_ne_zero
+public import Theorems.Thm_ModularCurve_IgusaScheme_jqN_mem_chartAlgFin_and_jFull_mem_chartAlg_jqN
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRLevel_placeOfPoint_comp_one_fibreMap0_eq_arithFrobC_smul
 attribute [-instance] ModularCurve.instTowerRatLBaseChange ModularCurve.instTowerRatF₀BaseChange AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar
 attribute [-instance] AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
@@ -192,7 +195,7 @@ theorem chart_fibreMap (κ : Type) [CommRing κ] [Algebra (DRLevel.R q) κ]
     rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
     ext a
-    simp [Algebra.TensorProduct.includeLeftRingHom_apply]
+    simp
 
 theorem chart_fibreMap0 (κ : Type) [CommRing κ] [Algebra (DRLevel.R q) κ]
     (π : SchemeHomOver (DRLevel.toBase N₀ q) (DRLevel.toBase0 N₀ q))
@@ -209,7 +212,7 @@ theorem chart_fibreMap0 (κ : Type) [CommRing κ] [Algebra (DRLevel.R q) κ]
     rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
     ext a
-    simp [Algebra.TensorProduct.includeLeftRingHom_apply]
+    simp
 
 attribute [reassoc] chart_fibreMap
 
@@ -325,7 +328,7 @@ theorem frob_comm_of_pins (q : ℕ) [Fact q.Prime] (κ : Type) [Field κ] [CharP
       have hab : a ⊗ₜ[↥(GaloisRep.ratLocalizedAt q)] b = (a ⊗ₜ[↥(GaloisRep.ratLocalizedAt q)] (1 : ↥(IgusaScheme.chartAlgFin N q))) * ((1 : κ) ⊗ₜ[↥(GaloisRep.ratLocalizedAt q)] b) := by
         rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
       rw [hab, map_mul, map_mul, hFκ, hF, map_pow, frobenius_def]
-      simp only [G', Algebra.TensorProduct.map_tmul, AlgHom.id_apply, hfrobκ, map_one]
+      simp only [G', Algebra.TensorProduct.map_tmul, AlgHom.id_apply, hfrobκ]
       rw [Algebra.TensorProduct.tmul_pow, one_pow, mul_pow, Algebra.TensorProduct.tmul_pow, Algebra.TensorProduct.tmul_pow,
         one_pow, one_pow]
   have hFinj : Function.Injective F := by
@@ -500,8 +503,8 @@ theorem fromSpecStalk_comp_eq_of_chart (κ : Type) [Field κ] [CharP κ q] [IsAl
       change M.ffEquiv (M.ffEquiv.symm _) = _
       rw [RingEquiv.apply_symm_apply]
       have := congrArg (fun φ => (φ ≫ M.C.presheaf.germ _ (genericPoint M.C) hηW).hom a) hδκ
-      simp only [Category.assoc, TopCat.Presheaf.germ_res'] at this
-      simpa [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Algebra.TensorProduct.includeLeftRingHom_apply,
+      simp only [TopCat.Presheaf.germ_res'] at this
+      simpa [CommRingCat.hom_comp, RingHom.coe_comp, Algebra.TensorProduct.includeLeftRingHom_apply,
         AlgebraicCurve.baseToFunctionField] using this
     have hrb : ∀ b : ↥(IgusaScheme.chartAlgFin N₀ q), r ((1 : κ) ⊗ₜ[DRLevel.R q] b) =
         M.ffEquiv.symm (M.C.germToFunctionField
@@ -514,8 +517,8 @@ theorem fromSpecStalk_comp_eq_of_chart (κ : Type) [Field κ] [CharP κ q] [IsAl
       rw [hrdef]
       have := congrArg (fun φ => (φ ≫ M.C.presheaf.germ _ (genericPoint M.C) hηW).hom b) hδb
       simp only [Category.assoc, Scheme.Hom.appLE, TopCat.Presheaf.germ_res'] at this
-      simp only [RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_comp]
-      first | simpa [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Algebra.TensorProduct.includeRight_apply, Scheme.germToFunctionField] using this | (have h_1 := this; simp [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Algebra.TensorProduct.includeRight_apply, Scheme.germToFunctionField] at h_1; exact h_1) | (have h_1 := this; simp [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Algebra.TensorProduct.includeRight_apply, Scheme.germToFunctionField] at h_1 ⊢; exact h_1) | exact (this)
+      simp only [RingHom.coe_comp, CommRingCat.hom_comp]
+      first | simpa [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Algebra.TensorProduct.includeRight_apply] using this | (have h_1 := this; simp [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Scheme.germToFunctionField] at h_1; exact h_1) | (have h_1 := this; simp [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Algebra.TensorProduct.includeRight_apply] at h_1 ⊢; exact h_1) | exact (this)
     have hrj : r ((1 : κ) ⊗ₜ[DRLevel.R q] IgusaScheme.jChartFin N₀ q) = ⟨jqModC κ, jqModC_mem κ N₀⟩ := by
       rw [hrb]; exact (hMpin _).1 rfl
     obtain ⟨bN, hbN⟩ : ∃ bN : ↥(IgusaScheme.chartAlgFin N₀ q), ((bN : ↥(modularFunctionFieldFull N₀)) : LaurentSeries ℚ) =
@@ -533,7 +536,7 @@ theorem fromSpecStalk_comp_eq_of_chart (κ : Type) [Field κ] [CharP κ q] [IsAl
     have h2 := congrArg M.ffEquiv h1
     simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
       RingEquiv.apply_symm_apply] at h2
-    first | simpa [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, hh''] using h2 | (have h_1 := h2; simp [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, hh''] at h_1; exact h_1) | (have h_1 := h2; simp [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, hh''] at h_1 ⊢; exact h_1) | exact (h2)
+    first | simpa [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] using h2 | (have h_1 := h2; simp [CommRingCat.hom_comp, Function.comp_apply, hh''] at h_1; exact h_1) | (have h_1 := h2; simp [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, hh''] at h_1 ⊢; exact h_1) | exact (h2)
 
   show M.C.fromSpecStalk (genericPoint M.C) ≫ (e ≫ θ₀ ≫ inv e) = Spec.map h'' ≫ M.C.fromSpecStalk (genericPoint M.C)
   rw [hfs, hfromSpec, Category.assoc, Category.assoc, hc'θ]
@@ -610,7 +613,7 @@ theorem solution
         ((1 : κ) ⊗ₜ[DRLevel.R q] iota0 b) = ((1 : κ) ⊗ₜ[DRLevel.R q] b) ^ q := by
     have := ModularCurve.IgusaScheme.retraction_one_tmul_iota_eq_pow_of_not_dvd N₀ q hqN κ iota0 hiota theta htheta
       ![σ0, σ0.comp (Algebra.TensorProduct.map (AlgHom.id κ κ) theta.toAlgHom)]
-      (fun z => by simpa using hσ0 z) (fun z => by simp)
+      (fun z => hσ0 z) (fun z => by simp)
     simpa using this
 
   have hsq1 : chart0 (N₀ := N₀) (q := q) κ ≫ comp 1 ≫ DRLevel.fibreMap0 π (algebraMap (DRLevel.R q) κ) =
@@ -636,8 +639,8 @@ theorem solution
     have := fromSpecStalk_comp_eq_of_chart (N₀ := N₀) (q := q) κ M e heM hMpin
       (comp 1 ≫ DRLevel.fibreMap0 π (algebraMap (DRLevel.R q) κ))
       ((σ0.comp (Algebra.TensorProduct.map (AlgHom.id κ κ) theta.toAlgHom)).comp (Algebra.TensorProduct.map (AlgHom.id κ κ) iota0))
-      hsq1' (fun b => by simpa using hC b) Φ hΦ
-    simpa only [θ, Category.assoc] using this
+      hsq1' (fun b => hC b) Φ hΦ
+    simpa only [Category.assoc] using this
 
   obtain ⟨h, hP⟩ := AlgebraicCurve.CurveModel.placeOfPoint_eq_smul_of_fromSpecStalk_comp_eq_frobenius q M
     (arithFrobC q κ N₀) Φ hΦ hfin θ hθgen P

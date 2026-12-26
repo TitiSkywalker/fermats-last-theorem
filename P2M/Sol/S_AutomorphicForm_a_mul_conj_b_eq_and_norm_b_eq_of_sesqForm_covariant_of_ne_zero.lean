@@ -1,13 +1,17 @@
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_a_mul_conj_b_eq_and_norm_b_eq_of_sesqForm_covariant_of_ne_zero
@@ -268,7 +272,7 @@ private theorem coe_weylInt_mul_diagPi_mul_inv_mul_diagPi (ϖ : v.adicCompletion
   rw [weylInt_inv, Units.val_mul, Units.val_mul, Units.val_mul, coe_weylInt, coe_diagPi]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply]
+    simp [Fin.sum_univ_two, Matrix.scalar_apply]
 
 private theorem det_coe_diagPi (ϖ : v.adicCompletionIntegers F)
     (hϖ0 : algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F) ϖ ≠ 0) :
@@ -448,7 +452,7 @@ theorem solution
   dsimp only [productionPinsOf_U, HeckeEigensystem.toRawCentral_level] at hU
   obtain ⟨reps, hsys, ha⟩ := R'.hecke_eigen v hv
   dsimp only [productionPinsOf_U, productionPinsOf_gen, HeckeEigensystem.toRawCentral_level] at hsys
-  dsimp only [SmoothCusp.heckeCosetSum, HeckeEigensystem.toRawCentral_a] at ha
+  dsimp only [HeckeEigensystem.toRawCentral_a] at ha
   have hb := R'.central_eigen v hv
   dsimp only [productionPinsOf_gen, HeckeEigensystem.toRawCentral_b, HeckeEigensystem.cNorm] at hb
 

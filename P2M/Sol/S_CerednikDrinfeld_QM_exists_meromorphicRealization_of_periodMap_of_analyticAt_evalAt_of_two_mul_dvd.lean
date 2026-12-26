@@ -1,12 +1,16 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Theorems.Thm_AlgebraicCurve_CurveModel_place_eq_of_pointEquivPlace_symm_comp_eq
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_AlgebraicCurve_CurveModel_place_eq_of_pointEquivPlace_symm_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_exists_meromorphicRealization_of_periodMap_of_analyticAt_evalAt_of_two_mul_dvd
 
 set_option autoImplicit false
@@ -66,7 +70,7 @@ theorem evalAt_eq_zero_of_inv_not_mem (hv : v.IsRational) {y : F} (hy : y ∈ v.
     have h1 : ((u⁻¹ : (v.toValuationSubring)ˣ) : v.toValuationSubring) * (u : v.toValuationSubring) = 1 := u.inv_mul
     have h2 : (((u⁻¹ : (v.toValuationSubring)ˣ) : v.toValuationSubring) : F) * y = 1 := by
       have := congrArg (fun a : v.toValuationSubring => (a : F)) h1
-      simp only [hu, Subring.coe_mul, OneMemClass.coe_one] at this
+      simp only [hu, Subring.coe_mul] at this
       exact this
     rw [← eq_inv_of_mul_eq_one_left h2]
     exact ((u⁻¹ : (v.toValuationSubring)ˣ) : v.toValuationSubring).2

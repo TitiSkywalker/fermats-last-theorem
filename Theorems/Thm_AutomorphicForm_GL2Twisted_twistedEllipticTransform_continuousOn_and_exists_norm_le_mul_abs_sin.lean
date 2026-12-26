@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_GL2Twisted_twistedEllipticTransform_continuousOn_and_exists_norm_le_mul_abs_sin
+module
+public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_GL2Twisted_twistedEllipticTransform_continuousOn_and_exists_norm_le_mul_abs_sin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_finite_and_flat_and_finrank_expand_eq_pow
 
 set_option autoImplicit false
@@ -84,14 +90,14 @@ lemma le_and_dvd_iff (e : σ →₀ ℕ) (r : σ → Fin p) :
     funext i
     apply Fin.ext
     simp only [modP_apply]
-    have h1 : (r i : ℕ) ≤ e i := by simpa using hle i
-    have h2 : p ∣ e i - r i := by simpa using hdvd i
+    have h1 : (r i : ℕ) ≤ e i := hle i
+    have h2 : p ∣ e i - r i := hdvd i
     obtain ⟨k, hk⟩ := h2
     have : e i = r i + p * k := by omega
     rw [this, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (r i).isLt]
   · rintro rfl
     refine ⟨fun i => ?_, fun i => ?_⟩
-    · simpa using Nat.mod_le (e i) p
+    · exact Nat.mod_le (e i) p
     · refine ⟨e i / p, ?_⟩
       simp only [Finsupp.coe_tsub, Pi.sub_apply, ofRes_apply, modP_apply]
       have := Nat.div_add_mod (e i) p

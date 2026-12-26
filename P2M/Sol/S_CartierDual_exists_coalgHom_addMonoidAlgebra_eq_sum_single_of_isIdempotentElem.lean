@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CartierDual_exists_coalgHom_addMonoidAlgebra_eq_sum_single_of_isIdempotentElem
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ noncomputable def famLin (e : M → CartierDual S B) : B →ₗ[S] AddMonoidAlge
 omit [DecidableEq M] [Module.Finite S B] [Module.Free S B] in
 theorem famLin_apply (e : M → CartierDual S B) (b : B) :
     famLin e b = ∑ m : M, AddMonoidAlgebra.single m (e m b) := by
-  simp only [famLin, LinearMap.coe_sum, Finset.sum_apply, LinearMap.coe_comp, Function.comp_apply,
+  simp only [famLin, LinearMap.coe_sum, Finset.sum_apply, Function.comp_apply,
     CartierDual.toDual_apply]
   rfl
 
@@ -42,7 +48,7 @@ omit [DecidableEq M] [Fintype M] in
 theorem mul_apply_repr (φ ψ : CartierDual S B) (b : B) {ι : Type*} (rep : Coalgebra.Repr S b ι) :
     (φ * ψ) b = ∑ i ∈ rep.index, φ (rep.left i) * ψ (rep.right i) := by
   rw [CartierDual.mul_apply, ← rep.eq, map_sum]
-  simp only [LinearMap.coe_sum, Finset.sum_apply, TensorProduct.dualDistrib_apply, CartierDual.toDual_apply]
+  simp only [Finset.sum_apply, TensorProduct.dualDistrib_apply, CartierDual.toDual_apply]
 
 theorem comul_famLin (e : M → CartierDual S B)
     (hidem : ∀ m, IsIdempotentElem (e m)) (horth : ∀ a b, a ≠ b → e a * e b = 0) (b : B) :

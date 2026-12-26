@@ -1,70 +1,43 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_AutomorphicForm_WhittakerModelLocal
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_AutomorphicForm_UnipotentQuotient
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_WhittakerModelLocal
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_ne_zero_forall_rsGlobalIntegral_eq_mul_integral_unipotentQuotient_whittakerCoefficient_mul_of_hasSum_mirabolicTranslate_and_dual_rpow
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pureTranslates_combination_forall_rsGlobalIntegral_ne_zero_member_twisted_of_finiteFamily_arch_of_archNonvanishing
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_frozen_forall_sum_translate_purified_whittakerCoefficient_eq_mul_pSlot_of_finiteFamily_arch
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_frozen_forall_sum_translate_whittaker_iota_eq_mul_pSlot_of_finiteFamily_arch
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_adelicGL3_archComponent3_eq_one_componentAt3_eq
-import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_rsGlobalIntegral_eq_rsGlobalIntegral_transposeInvN_dualForm_and_isFundamentalDomain_preimage
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_differentiable_and_boundedOnStrips_rsGlobalIntegral_of_hasIotaMoments
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_rsFinIntegral_eq_const_mul_rsLocalIntegral_of_factorsAt
-import Theorems.Thm_LanglandsTunnell_Converse_exists_isHaarMeasure_map_adelicGLHaar_eq_prod_archMeasure
-import Theorems.Thm_LanglandsTunnell_Converse_exists_isHaarMeasure_map_unipotentHaar_eq_prod_map_val
-import Definitions.Def_NumberField_AdelicVolume
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_NumberField_AdelicHeight
-import Theorems.Thm_LanglandsTunnell_Converse_integral_unipotentQuotient_eq_rsArchIntegral_mul_rsFinIntegral_of_integrable
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiQ_adeleSingleAt
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integrable_unipotentQuotient_whittakerCoefficient_mul_of_hasSum_mirabolicTranslate_and_dual_rpow
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_ne_zero_forall_rsGlobalIntegral_eq_mul_integral_unipotentQuotient_whittakerCoefficient_mul_of_hasSum_mirabolicTranslate_and_dual_rpow
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pureTranslates_combination_forall_rsGlobalIntegral_ne_zero_member_twisted_of_finiteFamily_arch_of_archNonvanishing
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_frozen_forall_sum_translate_whittaker_iota_eq_mul_pSlot_of_finiteFamily_arch
+public import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_rsGlobalIntegral_eq_rsGlobalIntegral_transposeInvN_dualForm_and_isFundamentalDomain_preimage
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_factor_fundamentalDomain_forall_rsGlobalIntegral_realisation_member_twisted_of_finiteFamily_arch_of_archNonvanishing
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply LanglandsTunnell.CubicInduction.fnTwist3_apply FLT.SmoothAdmissibleSchurCommutant.mem_repStabilizer FLT.SmoothAdmissibleSchurCommutant.mem_fixedVectors AutomorphicForm.CuspidalSpectrum.fdPins_μ AutomorphicForm.CuspidalSpectrum.fdPins_nS AutomorphicForm.CuspidalSpectrum.fdPins_ν AutomorphicForm.CuspidalSpectrum.fdPins_gen AutomorphicForm.CuspidalSpectrum.fdPins_U AutomorphicForm.CuspidalSpectrum.fdPins_D AutomorphicForm.CuspidalSpectrum.fdPins_Z AutomorphicForm.CuspidalSpectrum.mem_detNormSlab AutomorphicForm.CuspidalSpectrum.fdPins_eq AutomorphicForm.CuspidalSpectrum.fdPins_mS AutomorphicForm.fnTwist_zero AutomorphicForm.fnTwist_apply LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val AutomorphicForm.mem_sigmaCentralizer_iff AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val AutomorphicForm.iotaZsqrtdNegTwo_apply
@@ -100,7 +73,7 @@ theorem δ_rpow_ne_zero (g : GL (Fin 2) Kp) (r : ℂ) : δ g ^ r ≠ 0 := by
     simp only [δ, ne_eq, Complex.ofReal_eq_zero, NNReal.coe_eq_zero]
     exact modulus_ne_zero (Matrix.GeneralLinearGroup.det g).ne_zero
   rw [Complex.cpow_def]
-  simp only [h, if_false]
+  simp only [h]
   exact Complex.exp_ne_zero _
 
 theorem exists_fin_sum_of_mem_span_translates (f w : GL (Fin 2) Kp → ℂ)
@@ -148,7 +121,7 @@ theorem exists_fin_sum_wref (L : Submodule ℂ (GL (Fin 2) Kp → ℂ))
       have e : (fun g : GL (Fin 2) Kp => δ (g * h) ^ (-(1 / 2 : ℂ)) * w₁ (g * h * h')) =
           (δ h' ^ (-(1 / 2 : ℂ)))⁻¹ • (fun g : GL (Fin 2) Kp => wref (g * (h * h'))) := by
         funext g
-        simp only [Pi.smul_apply, smul_eq_mul]
+        simp only [Pi.smul_apply]
         rw [hwref, ← mul_assoc g h h']
         change δ (g * h) ^ (-(1 / 2 : ℂ)) * w₁ (g * h * h') = (δ h' ^ (-(1 / 2 : ℂ)))⁻¹ * (δ (g * h * h') ^ (-(1 / 2 : ℂ)) * w₁ (g * h * h'))
         rw [δ_rpow_mul (g * h) h']
@@ -167,7 +140,7 @@ theorem exists_fin_sum_wref (L : Submodule ℂ (GL (Fin 2) Kp → ℂ))
     · intro a u _ hu h
       have := T.smul_mem a (hu h)
       convert this using 1
-      funext g; simp only [Pi.smul_apply, smul_eq_mul]; ring
+      funext g; simp only [Pi.smul_apply]; ring
 
   have hVT : Submodule.span ℂ (Set.range fun h : GL (Fin 2) Kp => fun g : GL (Fin 2) Kp =>
       (fun g : GL (Fin 2) Kp => ((modulus ((Matrix.GeneralLinearGroup.det g : Kpˣ) : Kp) : ℝ) : ℂ) ^ (-(1 / 2 : ℂ)) * w₂b g) (g * h)) ≤ T := by
@@ -419,7 +392,7 @@ theorem integral_cond_adelicBox_comp_add_right' (P : 𝔸 → ℂ)
   have himg : IsAddFundamentalDomain (AdeleRing.principalSubgroup (𝓞 ℚ) ℚ)
       ((fun x : 𝔸 => x + a) '' AdelicBox.adelicBox ℚ) μA := by
     refine hbox.image_of_equiv (ν := μA) (Equiv.addRight a)
-      (by simpa using (measurePreserving_add_right (μA) (-a)).quasiMeasurePreserving) (Equiv.refl _) ?_
+      ((measurePreserving_add_right (μA) (-a)).quasiMeasurePreserving) (Equiv.refl _) ?_
     intro k x
     show (k : 𝔸) + x + a = (k : 𝔸) + (x + a)
     rw [add_assoc]
@@ -906,7 +879,7 @@ theorem iso_core [SecondCountableTopology (AdelicGL2 (𝓞 ℚ) ℚ)]
       show w₂ (localAt ℚ p (gf : AdelicGL2 (𝓞 ℚ) ℚ)) * Wf' (RSCarrier.finFactor (gf : AdelicGL2 (𝓞 ℚ) ℚ)) *
           (W₃ (iotaGL (localAt ℚ p (gf : AdelicGL2 (𝓞 ℚ) ℚ))) * Ff' (RSCarrier.finFactor (gf : AdelicGL2 (𝓞 ℚ) ℚ))) = _
       rw [hf, ratArchGL2_archRealGLAt_mul, finFactor_archRealGLAt_mul]
-      simp only [hWfdef, hFfdef]
+      simp only [hWfdef]
       have alg : ∀ (T c N : ℂ), c ≠ 0 → N ≠ 0 → T = c * (T * N) * (c⁻¹ * N⁻¹) := by
         intro T c N hc hN; field_simp
       exact alg _ _ _ hc0 (hN0 gf)

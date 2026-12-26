@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Theorems.Thm_AlgebraicGeometry_mem_smoothLocus_iff_formallySmooth_of_ringEquiv_stalk
-import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_quotient_map_maximalIdeal_of_iso_pullback_of_residue_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Theorems.Thm_AlgebraicGeometry_mem_smoothLocus_iff_formallySmooth_of_ringEquiv_stalk
+public import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_quotient_map_maximalIdeal_of_iso_pullback_of_residue_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_mem_smoothLocus_iff_base_mem_smoothLocus_of_iso_pullback_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -169,7 +174,7 @@ theorem base_mem_smoothLocus_of_special
       rfl
     ext a
     have h := congrArg (fun φ => φ.hom ((Scheme.ΓSpecIso (CommRingCat.of A₀)).inv.hom a)) key
-    simp only [CommRingCat.comp_apply] at h
+    simp only at h
     exact h.symm
   haveI : Algebra.FinitePresentation A₀ Γ(X₀, U) := by
     have h := Scheme.Hom.finitePresentation_appLE toBase₀ (isAffineOpen_top _) hU hUle

@@ -1,24 +1,27 @@
-import Mathlib
-import Definitions.Def_Isogeny_ConditionalCurrency
-import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Theorems.Thm_WeierstrassCurve_Affine_placeOfPoint_some_eq_ofHeightOneSpectrum
-import Theorems.Thm_WeierstrassCurve_Affine_algebraMap_mk_C_X_notMem_toValuationSubring_placeOfPoint_zero
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_exists_eq_XYIdeal
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_isMaximal
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_ne_bot
-import Theorems.Thm_WeierstrassCurve_Affine_hasPrincipalDivisors_functionField
-import Theorems.Thm_AlgebraicCurve_normFormulaAlong
-import Definitions.Def_DualIsogenyAPI
-import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
-import Theorems.Thm_WeierstrassCurve_Affine_FunctionField_addX_addY_specialize_at_place
-import Theorems.Thm_WeierstrassCurve_finite_torsionBy_of_natCast_ne_zero
-import Theorems.Thm_WeierstrassCurve_Affine_Point_exists_zsmul_eq_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Isogeny_ConditionalCurrency
+public import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Theorems.Thm_WeierstrassCurve_Affine_placeOfPoint_some_eq_ofHeightOneSpectrum
+public import Theorems.Thm_WeierstrassCurve_Affine_algebraMap_mk_C_X_notMem_toValuationSubring_placeOfPoint_zero
+public import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_isMaximal
+public import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_ne_bot
+public import Theorems.Thm_WeierstrassCurve_Affine_hasPrincipalDivisors_functionField
+public import Theorems.Thm_AlgebraicCurve_normFormulaAlong
+public import Definitions.Def_DualIsogenyAPI
+public import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
+public import Theorems.Thm_WeierstrassCurve_Affine_FunctionField_addX_addY_specialize_at_place
+public import Theorems.Thm_WeierstrassCurve_finite_torsionBy_of_natCast_ne_zero
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_exists_zsmul_eq_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_dualEndData_dual_mem_and_norm_eq_finrankAlong
 attribute [-instance] WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] WeierstrassCurve.Affine.pointHom_mk_C_C WeierstrassCurve.Affine.Point.yc_some WeierstrassCurve.Affine.Point.xc_some WeierstrassCurve.Affine.pointPull_algebraMap WeierstrassCurve.Affine.pointHom_mk_C_X WeierstrassCurve.Affine.pointHom_mk_Y WeierstrassCurve.Affine.placeOf_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff
@@ -147,7 +150,7 @@ theorem IsFinitePlace.inv_mem {v : AlgebraicCurve.Place F W.FunctionField}
   obtain ⟨t, ht⟩ := hunit.exists_right_inv
   have ht' : algebraMap W.CoordinateRing W.FunctionField r * (t : W.FunctionField) = 1 := by
     have := congrArg (fun a : v.toValuationSubring => (a : W.FunctionField)) ht
-    simpa using this
+    exact this
   rw [inv_eq_of_mul_eq_one_right ht']
   exact t.2
 
@@ -2714,7 +2717,7 @@ theorem isFinitePlace_of_mem
       simp only [Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_X_pow,
         Polynomial.coeff_C_mul, Polynomial.coeff_C]
       refine add_mem ?_ (sub_mem ?_ ?_)
-      · split <;> simp [v.toValuationSubring.one_mem, v.toValuationSubring.zero_mem]
+      · split <;> simp [v.toValuationSubring.zero_mem]
       · split
         · rw [mul_one]; exact hpoly _
         · rw [mul_zero]; exact v.toValuationSubring.zero_mem
@@ -2900,7 +2903,7 @@ theorem ord_X_eq_neg_two_of_not_isFinitePlace (hv : ¬ IsFinitePlace v) :
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
   have hπord : v.ord (π : W.FunctionField) = 1 := v.ord_coe_irreducible hπ
   have hπ0 : (π : W.FunctionField) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ne_eq] using hπ.ne_zero
   obtain ⟨a, b, hb, hab⟩ := IsFractionRing.div_surjective (A := W.CoordinateRing)
     (π : W.FunctionField)
   have hb0 : b ≠ 0 := nonZeroDivisors.ne_zero hb
@@ -3020,7 +3023,7 @@ theorem eq_ord_of_addHom_of_nonneg_iff (φ : F → ℤ)
     linarith
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
   have hπ0 : (π : F) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ZeroMemClass.coe_eq_zero] using hπ.ne_zero
   have hπcancel := hcancel (π : F) hπ0
   rw [w.ord_coe_irreducible hπ] at hπcancel
   have htord1 : w.ord t = 1 := by
@@ -3124,8 +3127,7 @@ theorem le_ord_iff_mem_pow_fiberCenter (hw : w.restrict F = v)
     {c : integralClosureAt F' v} (hc : c ≠ 0) (n : ℕ) :
     (n : ℤ) ≤ w.ord (algebraMap (integralClosureAt F' v) F' c) ↔
       c ∈ (fiberCenter F' v hw).asIdeal ^ n := by
-  have hcF : algebraMap (integralClosureAt F' v) F' c ≠ 0 := by
-    simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hc
+  have hcF : algebraMap (integralClosureAt F' v) F' c ≠ 0 := (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hc
   rw [← neg_log_valuation_fiberCenter_eq_ord hw hcF,
     HeightOneSpectrum.valuation_of_algebraMap,
     ← HeightOneSpectrum.intValuation_le_pow_iff_mem]
@@ -3206,8 +3208,7 @@ theorem surjective_residueOfCenter (hw : w.restrict F = v) :
   obtain ⟨a, s, hs, hxas⟩ := hx
   have hsP : s ∉ (fiberCenter F' v hw).asIdeal := hs
   have hs0 : s ≠ 0 := fun h => hsP (h ▸ (fiberCenter F' v hw).asIdeal.zero_mem)
-  have hsF : algebraMap (integralClosureAt F' v) F' s ≠ 0 := by
-    simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hs0
+  have hsF : algebraMap (integralClosureAt F' v) F' s ≠ 0 := (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hs0
   have hsord : w.ord (algebraMap (integralClosureAt F' v) F' s) = 0 := by
     have h1 : ¬ 0 < w.ord (algebraMap (integralClosureAt F' v) F' s) := by
       rw [← mem_fiberCenter_iff_ord_pos hw hs0]
@@ -3252,8 +3253,7 @@ theorem surjective_residueOfCenter (hw : w.restrict F = v) :
   rw [show (toValuationSubringOfRestrictEq hw (a * t) - x)
       = (⟨_, hmem'⟩ : w.toValuationSubring) from Subtype.ext hcoe,
     w.mem_maximalIdeal_iff_ord_pos hcoene hmem']
-  rw [hfactor, w.ord_mul (by
-      simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hdiffC)
+  rw [hfactor, w.ord_mul ((IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hdiffC)
     (inv_ne_zero hsF), w.ord_inv, hsord, _root_.neg_zero, add_zero]
   exact (mem_fiberCenter_iff_ord_pos hw hdiffC).mp hdiffP
 
@@ -4480,7 +4480,7 @@ theorem XClass_notMem_XYIdeal_sq {x₀ y₀ : F} (heq : W.Equation x₀ y₀)
     have h3 := congrArg (fun p => (derivative p).evalEval x₀ y₀) hδ
     simp only [derivative_C, evalEval_zero, derivative_add, derivative_mul, evalEval_add,
       evalEval_mul, evalEval_derivative_eq_zero_of_mem_span_sq hz, derivative_polynomial,
-      heq', mul_zero, zero_add, zero_mul, add_zero] at h3
+      heq', mul_zero, zero_add, zero_mul] at h3
     exact (mul_eq_zero.mp h3.symm).resolve_right hY
   have h4 := congrArg (Polynomial.eval (C y₀ : F[X])) hδ
   rw [eval_C, eval_add, eval_mul] at h4
@@ -4505,7 +4505,7 @@ theorem YClass_notMem_XYIdeal_sq {x₀ y₀ : F} (heq : W.Equation x₀ y₀)
   simp only [derivative_sub, derivative_X, derivative_C, sub_zero, evalEval_one,
     derivative_add, derivative_mul, evalEval_add, evalEval_mul,
     evalEval_derivative_eq_zero_of_mem_span_sq hz, derivative_polynomial, heq', hY,
-    mul_zero, zero_add, zero_mul, add_zero] at h3
+    mul_zero, zero_add, zero_mul] at h3
   exact one_ne_zero h3
 
 end CoordinateRing
@@ -5219,7 +5219,7 @@ theorem es1a8_coordSeamDataAt_of_restrictAlong_pbd
         have hyclass : ((-(C y₃) : F[X]) • (1 : W.CoordinateRing)
             + (1 : F[X]) • CoordinateRing.mk W Y) = CoordinateRing.YClass W (C y₃) := by
           simp only [CoordinateRing.smul, CoordinateRing.YClass, map_sub, _root_.map_neg,
-            map_one, one_mul, mul_one]
+            map_one, mul_one]
           ring
         have hr0 : ((-(C y₃) : F[X]) • (1 : W.CoordinateRing)
             + (1 : F[X]) • CoordinateRing.mk W Y) ≠ 0 := by
@@ -5661,8 +5661,7 @@ theorem endst20_ps_transcendental_dupX [IsAlgClosed F] [CharZero F] :
   · intro h0
     have h4 := congrArg (fun q => Polynomial.coeff q 4) h0
     simp only [Polynomial.coeff_sub, Polynomial.coeff_add, Polynomial.coeff_C_mul,
-      Polynomial.coeff_X_pow, Polynomial.coeff_X, Polynomial.coeff_C,
-      Polynomial.coeff_zero] at h4
+      Polynomial.coeff_X_pow, Polynomial.coeff_X, Polynomial.coeff_C] at h4
     norm_num at h4
   · simp only [map_sub, map_add, map_mul, map_pow, polyToFunctionField_C, map_ofNat]
     linear_combination
@@ -5827,8 +5826,7 @@ theorem es1a6_add_sumX_isAlgebraic_constant_point [IsAlgClosed F]
       - C (c ^ 3 + W.a₂ * c ^ 2 + W.a₄ * c + W.a₆) : F[X]) ≠ 0 := by
     intro hq
     have h2 := congrArg (fun q => Polynomial.coeff q 2) hq
-    simp only [Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_X_pow,
-      Polynomial.coeff_C_mul, Polynomial.coeff_C, Polynomial.coeff_X,
+    simp only [Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_C, Polynomial.coeff_X,
       Polynomial.coeff_zero] at h2
     norm_num at h2
   have halgY : IsAlgebraic F (es1a6_addSumY W φ₁ φ₂) := by
@@ -8876,7 +8874,7 @@ theorem kw_dcao_specLine_negY_product (D₁ D₂ : IsogenyEndDatum W)
     Affine.evalEval_negPolynomial,
     show (W.map (algebraMap F W.FunctionField)).toAffine.polynomial.evalEval
           (algebraMap F W.FunctionField a) (algebraMap F W.FunctionField b) = 0 from hEab,
-    add_zero, linePolynomial, Polynomial.eval_add, Polynomial.evalEval_X] at heval
+    linePolynomial, Polynomial.eval_add, Polynomial.evalEval_X] at heval
   have hsl : kw_dcao_lineSlope D₁ D₂
       = (W.map (algebraMap F W.FunctionField)).toAffine.slope x₁ x₂ y₁ y₂ := rfl
   have hint : kw_dcao_lineIntercept D₁ D₂ = y₁ - kw_dcao_lineSlope D₁ D₂ * x₁ := rfl
@@ -9433,7 +9431,7 @@ theorem kw_dcao_specLineOrdMatch_allAffine_proved :
       simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄,
         WeierstrassCurve.map_a₆, ← hx1d, ← hy1d] at hE₁
       simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄,
-        WeierstrassCurve.map_a₆, ← hx2d, ← hy2d] at hE₂
+        WeierstrassCurve.map_a₆, ← hx2d] at hE₂
       have hcub : (y₁ - y₂) * σ = (x₁ - x₂) * ξ' := by
         rw [hσd, hξd]; linear_combination hE₁ - hE₂
       have heq : (x₁ - x₂) * (Λ * σ) = (x₁ - x₂) * ξ' := by
@@ -9510,7 +9508,7 @@ theorem kw_dcao_specLineOrdMatch_allAffine_proved :
           + algebraMap F W.FunctionField W.a₁ * es1a6_addSumX W D₁.ι D₂.ι)
         - Λ * (algebraMap F W.FunctionField a - es1a6_addSumX W D₁.ι D₂.ι) := by
     intro c; rw [hLform1 c]
-    simp only [es1a6_addSumY, es1a6_addSumX, ← hx1d, ← hx2d, ← hy1d, ← hy2d,
+    simp only [es1a6_addSumY, es1a6_addSumX, ← hx1d, ← hx2d, ← hy2d,
       Affine.addY, Affine.negY, Affine.negAddY, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₃,
       map_add]
     ring
@@ -9639,11 +9637,11 @@ theorem kw_dcao_specLineOrdMatch_allAffine_proved :
   rw [kw_dcao_ord_aSubX_formula h (D₁.geomMorph P),
     kw_dcao_ord_aSubX_formula h (D₂.geomMorph P),
     kw_dcao_ord_aSubX_formula h (D₁.geomMorph P + D₂.geomMorph P)] at hSum
-  simp only [if_neg hQ1, if_neg hQ2, if_neg hQ12, mul_zero, sub_zero,
+  simp only [if_neg hQ1, if_neg hQ2, if_neg hQ12, sub_zero,
     ← hb'd] at hSum
   rw [kw_dcao_ord_aSubX_formula h (D₁.geomMorph P + D₂.geomMorph P),
     if_neg hQ1, if_neg hQ2, if_neg hQ12]
-  simp only [mul_zero, sub_zero, ← hLdef, ← hud, ← hvd] at hSum ⊢
+  simp only [mul_zero, sub_zero, ← hud, ← hvd] at hSum ⊢
   set l₁ : ℤ := if D₁.geomMorph P = L then 1 else 0 with hl1d
   set m₁ : ℤ := if D₁.geomMorph P = -L then 1 else 0 with hm1d
   set l₂ : ℤ := if D₂.geomMorph P = L then 1 else 0 with hl2d

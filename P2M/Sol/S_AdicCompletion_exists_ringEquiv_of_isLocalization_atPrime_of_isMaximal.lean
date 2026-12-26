@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_PolynomialCompletion
-import Definitions.Def_AdicCompletionRingFunctoriality
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PolynomialCompletion
+public import Definitions.Def_AdicCompletionRingFunctoriality
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_exists_ringEquiv_of_isLocalization_atPrime_of_isMaximal
 set_option autoImplicit false
 

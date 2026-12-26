@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_algHom_apply_eq_of_isNilpotent_of_ker_eq_span_nthSeries
 
 open MvPowerSeries
@@ -12,6 +18,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open MvPowerSeries
 
@@ -52,7 +59,7 @@ theorem two_le_order_nthSeries_p (Φ : MvFormalGroup d R) (i : Fin d) :
   rcases Nat.lt_succ_iff.1 (show m.degree < 1 + 1 from hm) |>.eq_or_lt with h1 | h0
   · obtain ⟨k, rfl⟩ := exists_eq_single_of_degree_eq_one m h1
     have := congrFun (congrFun (MvFormalGroup.linearPart_nthSeries Φ p) i) k
-    simp only [MvFormalGroup.linearPart, Matrix.of_apply, Matrix.smul_apply, nsmul_eq_mul,
+    simp only [Matrix.of_apply, Matrix.smul_apply, nsmul_eq_mul,
       CharP.cast_eq_zero, zero_mul] at this
     exact this
   · have : m = 0 := (Finsupp.degree_eq_zero_iff m).1 (Nat.lt_one_iff.1 h0)
@@ -74,7 +81,7 @@ theorem pow_le_order_nthSeries_pow (Φ : MvFormalGroup d R) [Φ.IsComm] (v : ℕ
   | zero =>
     intro i
     refine nat_le_order fun m hm => ?_
-    have : m = 0 := (Finsupp.degree_eq_zero_iff m).1 (Nat.lt_one_iff.1 (by simpa using hm))
+    have : m = 0 := (Finsupp.degree_eq_zero_iff m).1 (Nat.lt_one_iff.1 (hm))
     rw [this, coeff_zero_eq_constantCoeff_apply]
     exact MvFormalGroup.constantCoeff_nthSeries Φ _ i
   | succ v ih =>
@@ -135,7 +142,7 @@ theorem exists_adicEval_sub_psum_mem [Finite σ] (J : Ideal R) [IsAdicComplete J
   obtain ⟨T₀, hT₀⟩ := hev
   refine ⟨T₀, fun T hT => ?_⟩
   have h := hT₀ T hT
-  simp only [Set.mem_image, SetLike.mem_coe] at h
+  simp only [Set.mem_image] at h
   obtain ⟨z, hz, hzT⟩ := h
   rw [heq, show psum x T S = ∑ m ∈ T, coeff m S • m.prod (fun s e => x s ^ e) from rfl, ← hzT,
     sub_add_cancel_left]

@@ -1,32 +1,26 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
 
-import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_forall_diagZ_mul_eq_zero_and_norm_le_mul_zpow_of_admissible
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_forall_diagZ_mul_eq_zero_and_norm_le_mul_zpow_of_admissible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_WhittakerModel_exists_norm_diagUnits2_mul_le_and_eq_zero_of_admissible_of_centralChar
 
@@ -172,11 +166,11 @@ theorem lvl_succ_le (n : ℕ) : lvl (n + 1) ≤ lvl n := exp_antitone_succ n
 
 theorem v_mul_le_lvl_left {n : ℕ} {x y : F} (hx : Valued.v x ≤ lvl n) (hy : Valued.v y ≤ 1) :
     Valued.v (x * y) ≤ lvl n := by
-  rw [Valuation.map_mul]; simpa using mul_le_mul' hx hy
+  rw [Valuation.map_mul]; exact mul_le_mul' hx hy
 
 theorem v_mul_le_lvl_right {n : ℕ} {x y : F} (hx : Valued.v x ≤ 1) (hy : Valued.v y ≤ lvl n) :
     Valued.v (x * y) ≤ lvl n := by
-  rw [Valuation.map_mul]; simpa using mul_le_mul' hx hy
+  rw [Valuation.map_mul]; exact mul_le_mul' hx hy
 
 structure IsCong (n : ℕ) (m : Mat) : Prop where
   h00 : Valued.v (m 0 0 - 1) ≤ lvl n
@@ -235,7 +229,7 @@ theorem IsCong.inv {n : ℕ} {g : G} (h : IsCong n (g : Mat)) : IsCong n ((g⁻�
   have hmul : (g : Mat) * B = 1 := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [B, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+      simp [B, Matrix.mul_apply] <;> field_simp <;> ring
   have hinv : ((g⁻¹ : G) : Mat) = B := by
     rw [Matrix.coe_units_inv, Matrix.inv_eq_right_inv hmul]
   have hvdiv : ∀ x : F, Valued.v (x / D) = Valued.v x := by
@@ -243,7 +237,7 @@ theorem IsCong.inv {n : ℕ} {g : G} (h : IsCong n (g : Mat)) : IsCong n ((g⁻�
   rw [hinv]
   refine ⟨?_, ?_, ?_, ?_⟩
   · have : B 0 0 - 1 = ((g : Mat) 1 1 - 1 - (D - 1)) / D := by
-      simp only [B, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+      simp only [B, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
       field_simp; ring
     rw [this, hvdiv]
     exact v_sub_le h.h11 h.v_det_sub_one
@@ -252,7 +246,7 @@ theorem IsCong.inv {n : ℕ} {g : G} (h : IsCong n (g : Mat)) : IsCong n ((g⁻�
   · have : B 1 0 = -(g : Mat) 1 0 / D := by simp [B]
     rw [this, hvdiv, Valuation.map_neg]; exact h.h10
   · have : B 1 1 - 1 = ((g : Mat) 0 0 - 1 - (D - 1)) / D := by
-      simp only [B, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]
+      simp only [B, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one]
       field_simp; ring
     rw [this, hvdiv]
     exact v_sub_le h.h00 h.v_det_sub_one
@@ -294,7 +288,7 @@ theorem isOpen_congr (n : ℕ) : IsOpen (congr K v n : Set G) := by
       ((fun g : G => (g : Mat) 1 0) ⁻¹' {x : F | Valued.v x ≤ lvl n}) ∩
       ((fun g : G => (g : Mat) 1 1) ⁻¹' {x : F | Valued.v (x - 1) ≤ lvl n}) := by
     ext g
-    simp only [SetLike.mem_coe, mem_congr, Set.mem_inter_iff, Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [SetLike.mem_coe, mem_congr, Set.mem_inter_iff, Set.mem_preimage]
     exact ⟨fun h => ⟨⟨⟨h.h00, h.h01⟩, h.h10⟩, h.h11⟩, fun h => ⟨h.1.1.1, h.1.1.2, h.1.2, h.2⟩⟩
   rw [hset]
   exact (((hball'.preimage (hc 0 0)).inter (hball.preimage (hc 0 1))).inter
@@ -320,8 +314,8 @@ theorem eq_one_of_forall_mem_congr {g : G} (hg : ∀ n, g ∈ congr K v n) : g =
   have h11 : (g : Mat) 1 1 - 1 = 0 := eq_zero_of_forall_v_le _ fun n => (hg n).h11
   apply gl_eq_of_entries
   · simpa [sub_eq_zero] using h00
-  · simpa using h01
-  · simpa using h10
+  · exact h01
+  · exact h10
   · simpa [sub_eq_zero] using h11
 
 theorem exists_congr_subset {U : Set G} (hU : IsOpen U) (h1 : (1 : G) ∈ U) :
@@ -396,8 +390,7 @@ theorem exists_open_stabilizer_of_mem_span (f : G → ℂ) (K : Subgroup G) (hK 
         have hset : ((K.comap (MulAut.conj h⁻¹).toMonoidHom : Subgroup G) : Set G) =
             (fun k : G => h⁻¹ * k * h⁻¹⁻¹) ⁻¹' (K : Set G) := by
           ext k
-          simp only [Subgroup.coe_comap, Set.mem_preimage, MulEquiv.coe_toMonoidHom, MulAut.conj_apply,
-            SetLike.mem_coe]
+          simp only [Subgroup.coe_comap, Set.mem_preimage, MulEquiv.coe_toMonoidHom, MulAut.conj_apply]
         rw [hset]
         exact hK.preimage hc
       · intro k hk g
@@ -435,7 +428,7 @@ theorem scalar2_coe (u : (F)ˣ) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) u : G2) : Matrix (Fin 2) (Fin 2) F) = !![(u : F), 0; 0, (u : F)] := by
   show Matrix.scalar (Fin 2) (u : F) = _
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem diagUnits2_eq_scalar_mul (a₁ a₂ : (F)ˣ) :
     (diagUnits2 a₁ a₂ : G2) = Matrix.GeneralLinearGroup.scalar (Fin 2) a₂ * diagUnits2 (a₁ * a₂⁻¹) 1 := by
@@ -443,7 +436,7 @@ theorem diagUnits2_eq_scalar_mul (a₁ a₂ : (F)ˣ) :
   rw [Units.val_mul, coe_diagUnits2, coe_diagUnits2, scalar2_coe, Units.val_mul, Units.val_inv_eq_inv_val, Units.val_one]
   have h : (a₂ : F) ≠ 0 := a₂.ne_zero
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp
 
 theorem diagUnits2_mul_one (x y : (F)ˣ) :
     (diagUnits2 (x * y) 1 : G2) = diagUnits2 x 1 * diagUnits2 y 1 := by
@@ -463,7 +456,7 @@ theorem scalar_mul_comm (z : (F)ˣ) (g : G2) :
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, scalar2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 theorem diagUnits2_unit_inv (u : (F)ˣ) : ((diagUnits2 u 1 : G2)⁻¹ : G2) = diagUnits2 u⁻¹ 1 := by
   rw [eq_comm, ← mul_eq_one_iff_eq_inv, ← diagUnits2_mul_one, inv_mul_cancel]
@@ -541,7 +534,7 @@ theorem isCompact_units_sphere : IsCompact {u : (F)ˣ | Valued.v (u : F) = 1} :=
     exact ⟨ho⟩
   have himage : (Units.val : (F)ˣ → F) '' {u : (F)ˣ | Valued.v (u : F) = 1} = {x : F | Valued.v x = 1} := by
     ext x
-    simp only [Set.mem_image, Set.mem_setOf_eq]
+    simp only [Set.mem_setOf_eq]
     constructor
     · rintro ⟨u, hu, rfl⟩; exact hu
     · intro hx

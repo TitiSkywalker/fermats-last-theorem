@@ -1,5 +1,11 @@
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import P2M.Util
+module
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_rescaleSlash_slash_eq_self_of_mem_Gamma0
 
 open scoped ModularForm

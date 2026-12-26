@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Inst
-import Theorems.Thm_CohCarrier_H1_moduleFinite
-import Theorems.Thm_CohCarrier_heckeT_comp_coeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Inst
+public import Theorems.Thm_CohCarrier_H1_moduleFinite
+public import Theorems.Thm_CohCarrier_heckeT_comp_coeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_injective_linearMap_baseChange_H1_heckeTL
 
 set_option autoImplicit false
@@ -49,7 +54,7 @@ theorem linearIndependent_fractionRing {D : Type*} [CommRing D] [IsDomain D]
   have hr0 : ∀ i, r i = 0 := by
     apply hf
     funext x
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
+    simp only [Finset.sum_apply, smul_eq_mul, Pi.zero_apply]
     exact hsum x
   intro i
   have h := hr' i

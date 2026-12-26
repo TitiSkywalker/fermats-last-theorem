@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Real_exists_forall_norm_pow_mul_norm_iteratedFDeriv_mul_log_quadratic_le
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ lemma contDiff_sq : ContDiff ℝ (⊤ : ℕ∞) (sq α β) := by
   unfold sq; fun_prop
 
 lemma sq_smul (t : ℝ) (p : ℝ × ℝ) : sq α β (t • p) = t ^ 2 * sq α β p := by
-  simp only [sq, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+  simp only [sq, Prod.smul_fst, Prod.smul_snd]
   ring
 
 lemma sq_pos (hα : 0 < α) (hβ : 0 < β) (p : ℝ × ℝ) (hp : p ≠ 0) : 0 < sq α β p := by
@@ -87,7 +93,7 @@ lemma compContinuousLinearMap_scale {n : ℕ} (M : ContinuousMultilinearMap ℝ 
       = (t ^ n) • M := by
   ext v
   simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply, ContinuousLinearEquiv.coe_coe,
-    scale_apply, ContinuousMultilinearMap.smul_apply, smul_eq_mul]
+    scale_apply, ContinuousMultilinearMap.smul_apply]
   rw [ContinuousMultilinearMap.map_smul_univ]
   simp
 
@@ -106,7 +112,7 @@ lemma iteratedFDeriv_L_smul (hα : 0 < α) (hβ : 0 < β) (n : ℕ) (t : ℝ) (h
   have hfun : (L α β ∘ (scale t ht0)) =
       (t ^ 2) • L α β + (t ^ 2 * Real.log (t ^ 2)) • sq α β := by
     funext p
-    simp only [Function.comp_apply, scale_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [scale_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     exact L_smul hα hβ t ht p
   rw [hfun] at hcomp
   have hL : ContDiffAt ℝ n (L α β) ω := contDiffAt_L hα hβ ω hω
@@ -203,7 +209,7 @@ theorem main (hα : 0 < α) (hβ : 0 < β) :
         have h4 : 0 ≤ t ^ 2 := pow_nonneg ht.le 2
         gcongr
         · nlinarith
-        · nlinarith
+        · linarith
     _ = t ^ 2 * (1 + |Real.log t|) *
           (‖iteratedFDeriv ℝ n (L α β) ω‖ + 2 * ‖iteratedFDeriv ℝ n (sq α β) ω‖) := by ring
     _ ≤ t ^ 2 * (1 + |Real.log t|) * Cn n := by

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Mathlib_MeasureTheory_Group_Action
-import Definitions.Def_Mathlib_MeasureTheory_Measure_Typeclasses_Finite
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_MeasureTheory_Group_Action
+public import Definitions.Def_Mathlib_MeasureTheory_Measure_Typeclasses_Finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 section
 

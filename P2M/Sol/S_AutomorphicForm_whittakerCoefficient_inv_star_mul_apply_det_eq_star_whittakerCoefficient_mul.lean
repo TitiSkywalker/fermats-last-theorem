@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_whittakerCoefficient_inv_star_mul_apply_det_eq_star_whittakerCoefficient_mul
 
 set_option autoImplicit false

@@ -1,17 +1,16 @@
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_laws_and_torus_ode_of_archWeightChar_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_Converse_ArchR_eq_mul_of_unip_law_of_central_law_of_archWeightChar_of_torus_eq_of_sign_det
-import Theorems.Thm_LanglandsTunnell_mellin_whittakerProfile_eq_archFactor_of_whittaker_ode_weightZero
-import Theorems.Thm_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_laws_and_torus_ode_of_archWeightChar_of_isCasimirEigen
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchR_eq_mul_of_unip_law_of_central_law_of_archWeightChar_of_torus_eq_of_sign_det
+public import Theorems.Thm_LanglandsTunnell_mellin_whittakerProfile_eq_archFactor_of_whittaker_ode_weightZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_W_mul_diag_eq_neg_one_pow_mul_of_principal_of_archWeightChar_zero_of_isCasimirEigen
 
 set_option autoImplicit false
@@ -164,7 +163,7 @@ theorem archFactor_twist_succ (u₁ u₂ : ℂ) (a : ZMod 2) (s : ℂ) :
     have ha : a = 0 ∨ a = 1 := by fin_cases a <;> first | exact Or.inl rfl | exact Or.inr rfl
     rcases ha with rfl | rfl <;> decide
   have h10 : ((1 : ZMod 2) = 0) = False := by decide
-  simp [RealArchParam.twist, RealArchParam.archFactor, RealArchParam.gammaR, RealArchParam.gammaC, signShift, haa,
+  simp [RealArchParam.twist, RealArchParam.archFactor, RealArchParam.gammaR, RealArchParam.gammaC, haa,
     add_assoc]
 
 theorem neg_one_pow_val_mul_self (a : ZMod 2) : (-1 : ℂ) ^ a.val * (-1 : ℂ) ^ a.val = 1 := by
@@ -456,12 +455,12 @@ theorem diagonal_mul_self : Matrix.diagonal ![(-1 : ℝ), 1] * Matrix.diagonal !
   funext i; fin_cases i <;> simp
 
 theorem det_diagonal_negOne_one : (Matrix.diagonal ![(-1 : ℝ), 1]).det = -1 := by
-  simp [Matrix.det_diagonal, Fin.prod_univ_two]
+  simp [Matrix.det_diagonal]
 
 theorem ray_mul_diagonal (ε y : ℝ) :
     (!![ε * Real.sqrt y, 0; 0, (Real.sqrt y)⁻¹] : Matrix (Fin 2) (Fin 2) ℝ) * Matrix.diagonal ![(-1 : ℝ), 1] =
       !![(-ε) * Real.sqrt y, 0; 0, (Real.sqrt y)⁻¹] := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem archWeightCharℝ_zero (r : rowIsometrySubgroup₀ ℝ) : ((archWeightCharℝ 0 r : ℂˣ) : ℂ) = 1 := by
   show (((archWeightOneℝ r) ^ (0 : ℤ) : ℂˣ) : ℂ) = 1

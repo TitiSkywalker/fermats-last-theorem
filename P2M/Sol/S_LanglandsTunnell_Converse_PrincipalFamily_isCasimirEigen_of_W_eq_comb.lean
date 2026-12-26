@@ -1,11 +1,15 @@
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_LanglandsTunnell_Converse_ExplicitWhittakerFunctions
-import Definitions.Def_LanglandsTunnell_ArchPlace
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_fourier_mul_symm
-import Theorems.Thm_LanglandsTunnell_TateLocal_realZeta_eq_localZeta
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_real_eq_nnnorm
-import Definitions.Def_LanglandsTunnell_JLConverse
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Definitions.Def_LanglandsTunnell_Converse_ExplicitWhittakerFunctions
+public import Definitions.Def_LanglandsTunnell_ArchPlace
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_fourier_mul_symm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_realZeta_eq_localZeta
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_real_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_PrincipalFamily_isCasimirEigen_of_W_eq_comb
 
 set_option autoImplicit false
@@ -378,7 +382,7 @@ private theorem fourier_gaussPoly (p : Polynomial ℂ) {α : ℝ} (hα : 0 < α)
     funext t
     have ht := congrFun hQ t
     rw [gaussPoly_C_mul, ht]
-    have h2pi : (-2 * (Real.pi : ℂ) * I) ≠ 0 := by simp [Real.pi_ne_zero]
+    have h2pi : (-2 * (Real.pi : ℂ) * I) ≠ 0 := by simp
     field_simp
 
 private theorem IsGaussPoly.fourier {f : ℝ → ℂ} (hf : IsGaussPoly f) : IsGaussPoly (𝓕 f) := by
@@ -704,7 +708,7 @@ private theorem gexp_re (α₁ α₂ γr γi : ℝ) (β₁ β₂ : ℂ) (x t : �
     (gexp α₁ α₂ γr γi β₁ β₂ x t).re
       = -Real.pi * (α₁ * x ^ 2 + α₂ * t ^ 2 - 2 * γr * x * t) + 2 * Real.pi * (β₁.re * x + β₂.re * t) := by
   simp only [gexp, Complex.add_re, Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.neg_im,
-    Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, Complex.add_im, Complex.re_ofNat,
+    Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, Complex.re_ofNat,
     Complex.im_ofNat]
   simp only [← Complex.ofReal_pow, Complex.ofReal_re, Complex.ofReal_im]
   ring
@@ -739,7 +743,7 @@ private theorem exists_pd_lower {α₁ α₂ γr : ℝ} (h₁ : 0 < α₁) (h₂
     have : 0 ≤ ((α₁ - lam) * (α₂ - lam) - γr ^ 2) * t ^ 2 := mul_nonneg (by linarith) (sq_nonneg _)
     positivity
   have : 0 ≤ (α₁ - lam) * x ^ 2 + (α₂ - lam) * t ^ 2 - 2 * γr * x * t := (mul_nonneg_iff_of_pos_left ha).mp key
-  nlinarith [this]
+  linarith [this]
 
 private theorem norm_gen_le {α₁ α₂ γr γi : ℝ} (β₁ β₂ : ℂ) (h : Adm α₁ α₂ γr γi) :
     ∃ (K δ : ℝ), 0 < δ ∧ ∀ x t : ℝ, ‖gen α₁ α₂ γr γi β₁ β₂ x t‖ ≤ Real.exp K * Real.exp (-δ * (x ^ 2 + t ^ 2)) := by
@@ -1018,7 +1022,7 @@ private theorem exists_bound_invGamma_of_one_le (R : ℝ) :
       calc ‖Complex.sin (Real.pi * w)‖ ≤ Real.exp |((Real.pi : ℂ) * w).im| := norm_sin_le_exp_abs_im _
         _ = Real.exp (Real.pi * |w.im|) := by
             congr 1
-            simp [abs_mul, abs_of_pos Real.pi_pos]
+            simp [abs_of_pos Real.pi_pos]
     rw [hrefl, norm_div, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos Real.pi_pos]
     calc ‖Complex.Gamma (1 - w)‖ * ‖Complex.sin (Real.pi * w)‖ / Real.pi
         ≤ max G 0 * Real.exp (Real.pi * |w.im|) / Real.pi := by gcongr
@@ -1222,7 +1226,7 @@ private theorem Adm.transformed {α₁ α₂ γr γi : ℝ} (h : Adm α₁ α₂
   have hpd := h.hpd
   refine ⟨by positivity, ?_, ?_, ?_⟩
   · rw [sub_pos, div_lt_iff₀ h₁]
-    nlinarith [sq_nonneg γi]
+    linarith [sq_nonneg γi]
   · have := h.hγ
     field_simp
     linear_combination -this
@@ -1285,7 +1289,7 @@ private theorem Cls.F₁ {Ψ : ℝ → ℝ → ℂ} (h : Cls Ψ) : Cls (W3.F₁ 
           = fun x : ℝ => (-(2 * Real.pi * I)) * ((x : ℂ) * Ψ x t) := by
         funext x; simp only [smul_eq_mul]; ring
       rw [hlin, fourier_const_mul] at hd
-      have hne : (-(2 * Real.pi * I)) ≠ 0 := by simp [Real.pi_ne_zero]
+      have hne : (-(2 * Real.pi * I)) ≠ 0 := by simp
       have e : (fun ξ => W3.F₁ Ψ ξ t) = 𝓕 (fun x => Ψ x t) := rfl
       rw [e, hd]
       simp only [W3.F₁]
@@ -1411,7 +1415,7 @@ private theorem Cls.bound' {Ψ : ℝ → ℝ → ℂ} (h : Cls Ψ) :
     rw [← Real.exp_add, ← Real.exp_add, ← Real.exp_add]
     apply Real.exp_le_exp.mpr
     have e : 1 / δ = 1 / (2 * δ) + 1 / (2 * δ) := by field_simp; ring
-    nlinarith [hamx, hamt, e]
+    linarith [hamx, hamt, e]
   calc ‖Ψ x t‖ ≤ C * (1 + |x| + |t|) ^ N * Real.exp (-δ * (x ^ 2 + t ^ 2)) := hb x t
     _ ≤ C * (N.factorial * Real.exp (1 + |x| + |t|)) * Real.exp (-δ * (x ^ 2 + t ^ 2)) := by gcongr
     _ = C * N.factorial * (Real.exp (1 + |x| + |t|) * Real.exp (-δ * (x ^ 2 + t ^ 2))) := by ring
@@ -1723,13 +1727,13 @@ private theorem Cls.exists_dominatorD {Ψ : ℝ → ℝ → ℂ} (h : Cls Ψ) {�
     have e2 : ‖ker a₁ (l₁ * w + c₁) x‖ * (‖ker a₂ (l₂ * w + c₂) t‖ * |Real.log (|t|)|)
         ≤ prof σlo σhi x * logprof σlo σhi t := mul_le_mul hk₁ hkl₂ (by positivity) hp₁
     have e3 : logprof σlo σhi x * prof σlo σhi t ≤ bigprof σlo σhi x * bigprof σlo σhi t := by
-      unfold bigprof; nlinarith [mul_nonneg hp₁ hp₂, mul_nonneg hl₁ hl₂, mul_nonneg hp₁ hl₂, mul_nonneg hl₁ hp₂]
+      unfold bigprof; linarith [mul_nonneg hp₁ hp₂, mul_nonneg hl₁ hl₂, mul_nonneg hp₁ hl₂, mul_nonneg hl₁ hp₂]
     have e4 : prof σlo σhi x * logprof σlo σhi t ≤ bigprof σlo σhi x * bigprof σlo σhi t := by
-      unfold bigprof; nlinarith [mul_nonneg hp₁ hp₂, mul_nonneg hl₁ hl₂, mul_nonneg hp₁ hl₂, mul_nonneg hl₁ hp₂]
+      unfold bigprof; linarith [mul_nonneg hp₁ hp₂, mul_nonneg hl₁ hl₂, mul_nonneg hp₁ hl₂, mul_nonneg hl₁ hp₂]
     have f1 := mul_le_mul_of_nonneg_left (e1.trans e3) (norm_nonneg l₁)
     have f2 := mul_le_mul_of_nonneg_left (e2.trans e4) (norm_nonneg l₂)
     rw [hL]
-    nlinarith [f1, f2]
+    linarith [f1, f2]
   have hB₁ := bigprof_nonneg hlo σhi x
   have hB₂ := bigprof_nonneg hlo σhi t
   have hsq : Real.sqrt K * Real.sqrt K = K := Real.mul_self_sqrt hK0
@@ -2099,7 +2103,7 @@ private theorem Cls.reflX {Ψ : ℝ → ℝ → ℂ} (h : Cls Ψ) : Cls (fun x t
   | @gen α₁ α₂ γr γi β₁ β₂ hadm =>
     refine (Cls.gen (-β₁) β₂ ⟨hadm.h₁, hadm.h₂, ?_, ?_⟩).congr (gen_reflX α₁ α₂ γr γi β₁ β₂)
     · have := hadm.hγ; linear_combination this
-    · have := hadm.hpd; nlinarith [this]
+    · have := hadm.hpd; linarith [this]
   | smul c _ ih => exact ih.smul c
   | add _ _ ih₁ ih₂ => exact ih₁.add ih₂
   | mulX _ ih =>
@@ -2246,7 +2250,7 @@ private theorem Cls.exists_E_strip_bound {Ψ : ℝ → ℝ → ℂ} (h : Cls Ψ)
       ≤ A₀ * Real.exp (B₀ * (‖c₁‖ + ‖c₂‖)) * Real.exp (2 * B₀ * |w.im|) := by
     rw [mul_assoc, ← Real.exp_add]
     refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by rw [hA₀]; positivity)
-    nlinarith [mul_le_mul_of_nonneg_left (add_le_add iu₁ iu₂) hB₀0]
+    linarith [mul_le_mul_of_nonneg_left (add_le_add iu₁ iu₂) hB₀0]
   refine le_trans ?_ tail
   have S0 : 0 ≤ |u₁.im| + |u₂.im| := by positivity
   have wA₁ : A₁ ≤ A₀ := by rw [hA₀]; linarith
@@ -2320,7 +2324,7 @@ private theorem adm_of_det_ne_zero {g : Matrix (Fin 2) (Fin 2) ℝ} (hg : g.det 
     have h01 : g 0 1 = 0 := by nlinarith [sq_nonneg (g 0 0), sq_nonneg (g 0 1)]
     exact hg (by rw [h00, h01]; ring)
   ·
-    nlinarith [hsq]
+    linarith [hsq]
 
 private theorem gauss_part_eq (g : Matrix (Fin 2) (Fin 2) ℝ) (x Y : ℝ) :
     (Real.exp (-Real.pi * (-(Y * g 0 0 + x * g 1 0)) ^ 2) : ℂ)
@@ -2368,7 +2372,7 @@ p2m_export "TateReal.W2" "Wmem"
 private theorem diagOne_mul_entries (y : ℝ) (g : Matrix (Fin 2) (Fin 2) ℝ) :
     (diagOne y * g) 0 0 = y * g 0 0 ∧ (diagOne y * g) 0 1 = y * g 0 1 ∧ (diagOne y * g) 1 0 = g 1 0 ∧
       (diagOne y * g) 1 1 = g 1 1 := by
-  simp [diagOne, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [diagOne, Matrix.mul_apply]
 
 private theorem det_diagOne_mul (y : ℝ) (g : Matrix (Fin 2) (Fin 2) ℝ) : (diagOne y * g).det = y * g.det := by
   rw [Matrix.det_mul]; simp [diagOne, Matrix.det_fin_two_of]
@@ -2828,7 +2832,7 @@ private theorem det_weyl_mul : (weyl * g).det = g.det := by
 
 private theorem weyl_mul_entries :
     (weyl * g) 0 0 = g 1 0 ∧ (weyl * g) 0 1 = g 1 1 ∧ (weyl * g) 1 0 = -g 0 0 ∧ (weyl * g) 1 1 = -g 0 1 := by
-  simp [weyl, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [weyl, Matrix.mul_apply]
 
 private theorem psiZero_weyl_mul : psiZero a₁ a₂ (weyl * g) = fun x Y => psiZero a₁ a₂ g Y (-x) := by
   obtain ⟨h00, h01, h10, h11⟩ := weyl_mul_entries g
@@ -2961,7 +2965,7 @@ private theorem quasiChar_ne_zero (u' : ℂ) (a' : ZMod 2) {y : ℝ} (hy : y ≠
 private theorem unip_mul_apply (x₀ : ℝ) (m : Matrix (Fin 2) (Fin 2) ℝ) :
     (unip x₀ * m) 0 0 = m 0 0 + x₀ * m 1 0 ∧ (unip x₀ * m) 0 1 = m 0 1 + x₀ * m 1 1 ∧
       (unip x₀ * m) 1 0 = m 1 0 ∧ (unip x₀ * m) 1 1 = m 1 1 := by
-  simp [unip, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [unip, Matrix.mul_apply]
 
 private theorem det_unip_mul (x₀ : ℝ) (m : Matrix (Fin 2) (Fin 2) ℝ) : (unip x₀ * m).det = m.det := by
   rw [Matrix.det_mul]; simp [unip]
@@ -3318,7 +3322,7 @@ private theorem hasFDerivAt_m {P : X₄ → ℝ → ℝ → ℂ} (h : IsPoly P) 
         exact const 0
     · refine (hasFDerivAt_coord_ofReal 1 j₀ m).congr_fderiv ?_
       refine ContinuousLinearMap.ext fun v => ?_
-      fin_cases j₀ <;> simp [sumForm_apply, Fin.sum_univ_two]
+      fin_cases j₀ <;> simp [sumForm_apply]
   | rowZeroY j₀ =>
     refine ⟨fun i j _ _ Y => if i = 0 ∧ j = j₀ then ((Y : ℝ) : ℂ) else 0, fun i j => ?_, fun m x Y => ?_⟩
     · by_cases hc : i = 0 ∧ j = j₀
@@ -3328,7 +3332,7 @@ private theorem hasFDerivAt_m {P : X₄ → ℝ → ℝ → ℂ} (h : IsPoly P) 
         exact const 0
     · refine ((hasFDerivAt_coord_ofReal 0 j₀ m).const_mul ((Y : ℝ) : ℂ)).congr_fderiv ?_
       refine ContinuousLinearMap.ext fun v => ?_
-      fin_cases j₀ <;> simp [sumForm_apply, Fin.sum_univ_two] <;> ring
+      fin_cases j₀ <;> simp [sumForm_apply] <;> ring
   | varX =>
     refine ⟨fun _ _ _ _ _ => 0, fun _ _ => const 0, fun m x Y => ?_⟩
     refine (hasFDerivAt_const ((x : ℝ) : ℂ) m).congr_fderiv ?_
@@ -3421,7 +3425,7 @@ private theorem hasFDerivAt_m_phiFam {P : X₄ → ℝ → ℝ → ℂ} (h : IsP
   refine ((hdP m x Y).mul hg).congr_fderiv ?_
   refine ContinuousLinearMap.ext fun v => ?_
   simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, sumForm_apply, Fin.sum_univ_two,
-    smul_eq_mul, phiFam]
+    phiFam]
   ring
 
 private theorem iteratedDeriv_x_phiFam {P : X₄ → ℝ → ℝ → ℂ} (h : IsPoly P) (n : ℕ) :
@@ -3486,7 +3490,7 @@ private theorem hasFDerivAt {R : X₄ → ℂ} (h : IsEntryPoly R) :
         exact const 0
     · refine (hasFDerivAt_coord_ofReal i₀ j₀ m).congr_fderiv ?_
       refine ContinuousLinearMap.ext fun v => ?_
-      fin_cases i₀ <;> fin_cases j₀ <;> simp [sumForm_apply, Fin.sum_univ_two]
+      fin_cases i₀ <;> fin_cases j₀ <;> simp [sumForm_apply]
   | @add R S _ _ ihR ihS =>
     obtain ⟨D₁, hD₁, hd₁⟩ := ihR
     obtain ⟨D₂, hD₂, hd₂⟩ := ihS
@@ -3502,8 +3506,7 @@ private theorem hasFDerivAt {R : X₄ → ℂ} (h : IsEntryPoly R) :
       fun i j => (hR.mul (hD₂ i j)).add (hS.mul (hD₁ i j)), fun m => ?_⟩
     refine ((hd₁ m).mul (hd₂ m)).congr_fderiv ?_
     refine ContinuousLinearMap.ext fun v => ?_
-    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, sumForm_apply, Fin.sum_univ_two,
-      smul_eq_mul]
+    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, sumForm_apply, Fin.sum_univ_two]
     ring
 
 private theorem differentiable {R : X₄ → ℂ} (h : IsEntryPoly R) : Differentiable ℝ R := by
@@ -3521,16 +3524,16 @@ private theorem norm_le_of_gen_le {P : X₄ → ℝ → ℝ → ℂ} (h : IsPoly
   | const c => exact ⟨‖c‖, 0, norm_nonneg c, fun m x Y B _ _ _ _ _ => by simp⟩
   | rowOne j =>
     refine ⟨1, 1, zero_le_one, fun m x Y B _ h1 _ _ _ => ?_⟩
-    simpa [Complex.norm_real, Real.norm_eq_abs] using h1 j
+    simpa [Real.norm_eq_abs] using h1 j
   | rowZeroY j =>
     refine ⟨1, 1, zero_le_one, fun m x Y B _ _ h0 _ _ => ?_⟩
-    simpa [Complex.norm_real, Real.norm_eq_abs, abs_mul] using h0 j
+    simpa [Real.norm_eq_abs, abs_mul] using h0 j
   | varX =>
     refine ⟨1, 1, zero_le_one, fun m x Y B _ _ _ hx _ => ?_⟩
-    simpa [Complex.norm_real, Real.norm_eq_abs] using hx
+    simpa [Complex.norm_real] using hx
   | varY =>
     refine ⟨1, 1, zero_le_one, fun m x Y B _ _ _ _ hY => ?_⟩
-    simpa [Complex.norm_real, Real.norm_eq_abs] using hY
+    simpa [Real.norm_eq_abs] using hY
   | @add P Q _ _ ihP ihQ =>
     obtain ⟨C₁, d₁, hC₁, h₁⟩ := ihP
     obtain ⟨C₂, d₂, hC₂, h₂⟩ := ihQ
@@ -3564,7 +3567,7 @@ private theorem norm_le_of_entries_le {R : X₄ → ℂ} (h : IsEntryPoly R) :
   | const c => exact ⟨‖c‖, 0, norm_nonneg c, fun m B _ _ => by simp⟩
   | entry i j =>
     refine ⟨1, 1, zero_le_one, fun m B _ hm => ?_⟩
-    simpa [Complex.norm_real, Real.norm_eq_abs] using hm i j
+    simpa [Real.norm_eq_abs] using hm i j
   | @add R S _ _ ihR ihS =>
     obtain ⟨C₁, d₁, hC₁, h₁⟩ := ihR
     obtain ⟨C₂, d₂, hC₂, h₂⟩ := ihS
@@ -3667,10 +3670,10 @@ private theorem one_add_pow_le_exp (d : ℕ) {c : ℝ} (hc : 0 < c) :
     exact Real.pow_div_factorial_le_exp _ (by positivity) d
   rw [mul_pow, div_le_iff₀ (by positivity), mul_add, mul_one, Real.exp_add] at h
   rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity)]
-  nlinarith [h]
+  linarith [h]
 
 private theorem one_add_abs_add_abs_le (x Y : ℝ) : 1 + |x| + |Y| ≤ 2 * (1 + (x ^ 2 + Y ^ 2)) := by
-  nlinarith [sq_nonneg (|x| - 1 / 2), sq_nonneg (|Y| - 1 / 2), sq_abs x, sq_abs Y, abs_nonneg x, abs_nonneg Y]
+  linarith [sq_nonneg (|x| - 1 / 2), sq_nonneg (|Y| - 1 / 2), sq_abs x, sq_abs Y, abs_nonneg x, abs_nonneg Y]
 
 private theorem entry_abs_le_norm (m : X₄) (i j : Fin 2) : |m i j| ≤ ‖m‖ := by
   rw [← Real.norm_eq_abs]
@@ -3853,7 +3856,7 @@ private def sumFormL : (Fin 2 → Fin 2 → ℂ) →L[ℝ] (X₄ →L[ℝ] ℂ) 
 
 private theorem smul_sumForm (a : ℂ) (c : Fin 2 → Fin 2 → ℂ) : a • sumForm c = sumForm fun i j => a * c i j := by
   refine ContinuousLinearMap.ext fun v => ?_
-  simp only [ContinuousLinearMap.smul_apply, sumForm_apply, Fin.sum_univ_two, smul_eq_mul]
+  simp only [ContinuousLinearMap.smul_apply, sumForm_apply, Fin.sum_univ_two]
   ring
 
 private theorem norm_sumForm_le (c : Fin 2 → Fin 2 → ℂ) : ‖sumForm c‖ ≤ ∑ i : Fin 2, ∑ j : Fin 2, ‖c i j‖ := by
@@ -4254,7 +4257,7 @@ private theorem integrable_one_add_abs_pow_mul_exp {c : ℝ} (hc : 0 < c) (k : �
   · have hk := abs_pow_le_one_add_pow t k
     have he := Real.exp_pos (-c * t ^ 2)
     rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
-    nlinarith [mul_le_mul_of_nonneg_right hk he.le]
+    linarith [mul_le_mul_of_nonneg_right hk he.le]
 
 private theorem ae_ne_zero : ∀ᵐ t : ℝ, t ≠ 0 := by
   have h : ∀ᵐ t : ℝ, t ∈ ({0}ᶜ : Set ℝ) := compl_mem_ae_iff.2 Real.volume_singleton
@@ -4409,7 +4412,7 @@ private theorem sumFormClosed (hχ : Measurable χ) {A : ℕ} (hχA : ∀ t : �
       · rw [hEq]
         refine ContinuousLinearMap.ext fun v => ?_
         simp only [absDetPow, hε m hm, ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply,
-          Complex.real_smul, ContinuousLinearMap.smul_apply, Complex.ofRealCLM_apply, smul_eq_mul]
+          Complex.real_smul, ContinuousLinearMap.smul_apply, Complex.ofRealCLM_apply]
         ring
     refine (((hE' m).mul h2).mul (hQ' m (hdet m hm))).congr_fderiv ?_
     refine ContinuousLinearMap.ext fun v => ?_
@@ -4476,13 +4479,13 @@ private theorem detX_ne (h : IsGate y m) : detX m ≠ 0 := by
 
 private theorem entries_le_abs (h : IsGate y m) (hy : 1 ≤ |y|) (i j : Fin 2) : |m i j| ≤ |y| := by
   fin_cases i
-  · simpa using h.row0 j
-  · simpa using (h.row1 j).trans hy
+  · exact h.row0 j
+  · exact (h.row1 j).trans hy
 
 private theorem entries_le_one (h : IsGate y m) (hy : |y| ≤ 1) (i j : Fin 2) : |m i j| ≤ 1 := by
   fin_cases i
-  · simpa using (h.row0 j).trans hy
-  · simpa using h.row1 j
+  · exact (h.row0 j).trans hy
+  · exact h.row1 j
 
 private theorem norm_absDetPow (h : IsGate y m) (β : ℂ) : ‖absDetPow β m‖ = |y| ^ β.re := by
   have hpos : 0 < |detX m| := by
@@ -4938,7 +4941,7 @@ private theorem isK_rows {k : Matrix (Fin 2) (Fin 2) ℝ} (hk : IsK k) :
   have h00 : (k * k.transpose) 0 0 = (1 : Matrix (Fin 2) (Fin 2) ℝ) 0 0 := by rw [h]
   have h11 : (k * k.transpose) 1 1 = (1 : Matrix (Fin 2) (Fin 2) ℝ) 1 1 := by rw [h]
   have h01 : (k * k.transpose) 0 1 = (1 : Matrix (Fin 2) (Fin 2) ℝ) 0 1 := by rw [h]
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h11 h01
+  simp [Matrix.mul_apply] at h00 h11 h01
   exact ⟨by linear_combination h00, by linear_combination h11, by linear_combination h01⟩
 
 private theorem isGate_diagOneMulCoords {y : ℝ} (hy : y ≠ 0) {k : Matrix (Fin 2) (Fin 2) ℝ} (hk : IsK k) :
@@ -5267,7 +5270,7 @@ private theorem fl_cp (X : M₂) (j : Fin 2) (m : X₄) (x Y : ℝ) :
     fl X (cp j) m x Y = ((X 0 j : ℝ) : ℂ) * cp 0 m x Y + ((X 1 j : ℝ) : ℂ) * cp 1 m x Y := by
   rw [fl_of_hasFDerivAt X (hasFDerivAt_cp j m x Y)]
   simp only [ContinuousLinearMap.neg_apply, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.comp_apply, coordCLM_apply, Complex.ofRealCLM_apply, mulDir_apply, cp, smul_eq_mul]
+    ContinuousLinearMap.comp_apply, coordCLM_apply, Complex.ofRealCLM_apply, mulDir_apply, cp]
   push_cast
   ring
 
@@ -5430,7 +5433,7 @@ private def basisX (i j : Fin 2) : X₄ := Pi.single i (Pi.single j (1 : ℝ))
 
 private theorem sumForm_basisX (c : Fin 2 → Fin 2 → ℂ) (i j : Fin 2) : sumForm c (basisX i j) = c i j := by
   rw [sumForm_apply]
-  fin_cases i <;> fin_cases j <;> simp [basisX, Fin.sum_univ_two, Pi.single_apply]
+  fin_cases i <;> fin_cases j <;> simp [basisX, Pi.single_apply]
 
 private def dco (i j : Fin 2) (P : X₄ → ℝ → ℝ → ℂ) : X₄ → ℝ → ℝ → ℂ :=
   fun m x Y => fderiv ℝ (fun m => P m x Y) m (basisX i j)
@@ -5466,7 +5469,7 @@ private theorem hasFDerivAt_phiFam_dco (h : IsPoly P) (m : X₄) (x Y : ℝ) :
   refine ((h.hasFDerivAt_dco m x Y).mul hg).congr_fderiv ?_
   refine ContinuousLinearMap.ext fun v => ?_
   simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, sumForm_apply, Fin.sum_univ_two,
-    smul_eq_mul, phiFam, dcoPhi]
+    phiFam, dcoPhi]
   ring
 
 private theorem phiFam_flPhi_eq (h : IsPoly P) (X : M₂) (m : X₄) (x Y : ℝ) :
@@ -5827,7 +5830,7 @@ private theorem TwoTermForm.casimir_eq {F : M₂ → ℂ} (R : TwoTermForm F) {m
   have hFm := R.flow .Fm
   have hEFm := (R.flow .Fm).flowDeriv_eq .E hm
   have hH1 := R.flowDeriv_eq .H hm
-  simp only [matrixCasimir, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [matrixCasimir, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   simp only [TwoTermForm.flow] at hHH hEFm
   rw [hHH, hEFm, hH1, archDirMatrix_H, archDirMatrix_E, archDirMatrix_Fm, casimirPoly_eq_comb R.Q₁,
     casimirPoly_eq_comb R.Q₂,
@@ -5897,7 +5900,7 @@ private theorem hasDerivAt_ofReal_exp_mul (k : ℝ) :
     HasDerivAt (fun τ : ℝ => ((Real.exp (k * τ) : ℝ) : ℂ)) (k : ℂ) 0 := by
   have h0 : HasDerivAt (fun τ : ℝ => k * τ) k 0 := by simpa using (hasDerivAt_id (0 : ℝ)).const_mul k
   have h := (Real.hasDerivAt_exp (k * 0)).comp (0 : ℝ) h0
-  simpa [Function.comp_def] using h.ofReal_comp
+  simpa using h.ofReal_comp
 
 private theorem detX_smul (e : ℝ) (m : X₄) : detX (e • m) = (e * e) * detX m := by
   simp only [detX, Pi.smul_apply, smul_eq_mul]
@@ -5905,7 +5908,7 @@ private theorem detX_smul (e : ℝ) (m : X₄) : detX (e • m) = (e * e) * detX
 
 private theorem mulDir_one (m : X₄) : mulDir (1 : M₂) m = m := by
   funext i j
-  fin_cases j <;> simp [mulDir_apply, Matrix.one_apply]
+  fin_cases j <;> simp [mulDir_apply]
 
 private theorem pref_exp_mul (u₁ : ℂ) (a₁ : ZMod 2) (τ δ : ℝ) :
     pref u₁ a₁ (Real.exp (2 * τ) * δ) =
@@ -5945,7 +5948,7 @@ private theorem euler_of_form (u₁ u₂ : ℂ) (a₁ a₂ : ZMod 2) {G : M₂ �
     (hT.const_mul (pref u₁ a₁ (detX m)))).congr_of_eventuallyEq (Filter.Eventually.of_forall fun τ => congrFun eB τ)
   have key := hA.unique hB
   have hGm := hG m hm
-  simp only [Pi.mul_apply, mul_zero, Real.exp_zero, quasiChar_one', Complex.ofReal_one, one_mul, mul_one,
+  simp only [Pi.mul_apply, mul_zero, Real.exp_zero, quasiChar_one', one_mul, mul_one,
     one_smul] at key
   rw [← hGm] at key
   push_cast at key

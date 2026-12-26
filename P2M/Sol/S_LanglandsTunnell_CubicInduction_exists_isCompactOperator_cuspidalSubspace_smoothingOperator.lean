@@ -1,74 +1,24 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.Normed.Operator.Extend
-import Mathlib.Topology.Sequences
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_and_isCompact_setOf_forall_componentAt3_finEmbedN_mem
-import Mathlib.Topology.Algebra.Indicator
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Analysis.Normed.Ring.Units
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2
-import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_LanglandsTunnell_CubicInduction_discreteTopology_range_globalPointsGL_three_rat
-import Theorems.Thm_LanglandsTunnell_CubicInduction_measurePreserving_mul_left_globalPointsGL_restrict_setOf_ideleNorm_det_mem_Icc
-import Mathlib.Data.Real.Archimedean
-import Mathlib.Data.Int.Interval
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic
-import Mathlib.Algebra.GroupWithZero.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Ring
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Probability.ConditionalProbability
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Theorems.Thm_LanglandsTunnell_CubicInduction_adelicGLHaar_siegelSet_inter_setOf_ideleNorm_det_mem_Icc_lt_top
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Integral.MeanInequalities
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Data.Real.ENatENNReal
-import Mathlib.Analysis.Fourier.AddCircleMulti
-import Mathlib.Analysis.Normed.Group.InfiniteSum
-import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import Mathlib.GroupTheory.Coset.Defs
-import Mathlib.Topology.Algebra.Group.Quotient
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.LinearAlgebra.Basis.SMul
-import Mathlib.LinearAlgebra.StdBasis
-import Mathlib.LinearAlgebra.Basis.Submodule
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Algebra.FiniteSupport.Basic
-import Mathlib.Algebra.Group.Equiv.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Set.Card
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Summable
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import P2M.Util
+module
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_and_isCompact_setOf_forall_componentAt3_finEmbedN_mem
+public import Definitions.Def_NumberField_Completion_Finite
+public import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_discreteTopology_range_globalPointsGL_three_rat
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_measurePreserving_mul_left_globalPointsGL_restrict_setOf_ideleNorm_det_mem_Icc
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_adelicGLHaar_siegelSet_inter_setOf_ideleNorm_det_mem_Icc_lt_top
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_isCompactOperator_cuspidalSubspace_smoothingOperator
@@ -3955,7 +3905,7 @@ theorem mem_maximalFiniteSet_iff (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
         ∀ i j, AdelicLevel.adeleFin (𝓞 ℚ) ℚ
           (((g⁻¹ : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) i j) ∈
             AdelicLevel.integralFiniteAdeles (𝓞 ℚ) ℚ := by
-  simp only [maximalFiniteSet, Set.mem_setOf_eq, mem_localMaximalCompact3_iff, componentAt3, componentAtN,
+  simp only [Set.mem_setOf_eq, mem_localMaximalCompact3_iff, componentAt3, componentAtN,
     ← map_inv, Matrix.GeneralLinearGroup.map_apply, RingHom.comp_apply,
     AdelicLevel.integralFiniteAdeles, AdelicLevel.finAdeleEval_apply,
     HeightOneSpectrum.mem_adicCompletionIntegers]
@@ -7204,10 +7154,10 @@ theorem conj_params_abs_le {C c : ℝ} (hc : 0 < c) (hd : ∀ i, d i ≠ 0) (hx 
     exact mul_le_mul r21 r10 (div_nonneg hd1.le hd0.le) (inv_nonneg.mpr hc.le)
   have hci : 0 ≤ c⁻¹ := inv_nonneg.mpr hc.le
 
-  have hA1 : |C| ≤ (1 + |C|) ^ 2 := by nlinarith [sq_nonneg |C|]
+  have hA1 : |C| ≤ (1 + |C|) ^ 2 := by linarith [sq_nonneg |C|]
   have hA2 : |C| * |C| + |C| ≤ (1 + |C|) ^ 2 := by nlinarith [sq_nonneg |C|]
-  have hB1 : c⁻¹ ≤ (1 + c⁻¹) ^ 2 := by nlinarith [sq_nonneg c⁻¹]
-  have hB2 : c⁻¹ * c⁻¹ ≤ (1 + c⁻¹) ^ 2 := by nlinarith [sq_nonneg c⁻¹]
+  have hB1 : c⁻¹ ≤ (1 + c⁻¹) ^ 2 := by linarith [sq_nonneg c⁻¹]
+  have hB2 : c⁻¹ * c⁻¹ ≤ (1 + c⁻¹) ^ 2 := by linarith [sq_nonneg c⁻¹]
   have hsq : 0 ≤ (1 + |C|) ^ 2 := sq_nonneg _
   have key1 : |C| * c⁻¹ ≤ (1 + |C|) ^ 2 * (1 + c⁻¹) ^ 2 := mul_le_mul hA1 hB1 hci hsq
   have key2 : |C| * (c⁻¹ * c⁻¹) ≤ (1 + |C|) ^ 2 * (1 + c⁻¹) ^ 2 := mul_le_mul hA1 hB2 (mul_nonneg hci hci) hsq
@@ -7362,7 +7312,7 @@ theorem slice_radicalP21_eq (α : (Fin 3 → Fin 3 → ℝ) → ℂ)
 
   have hmem : (radicalP21 (fun i => archAdele ((level : ℝ) * w i)) * (n * t * k))⁻¹ * g ∈ kernelSet K' ↔
       (n * t * k)⁻¹ * g ∈ kernelSet K' := by
-    simp only [kernelSet, Set.mem_setOf_eq, map_mul, map_inv, componentAt3_radicalP21_archAdele, one_mul]
+    simp only [Set.mem_setOf_eq, map_mul, map_inv, componentAt3_radicalP21_archAdele, one_mul]
   have hind : Set.indicator (kernelSet K') (fun _ => (1 : ℂ))
         ((radicalP21 (fun i => archAdele ((level : ℝ) * w i)) * (n * t * k))⁻¹ * g) =
       Set.indicator (kernelSet K') (fun _ => (1 : ℂ)) ((n * t * k)⁻¹ * g) := by
@@ -8114,7 +8064,7 @@ theorem exists_forall_diagonal_sizes_le (a b c : ℝ) (ha : 0 < a) (hc : 0 < c) 
     · exact hz1.trans hKz1
     · push Not at hz1
       have hzz : z ≤ z ^ 3 := by
-        nlinarith [mul_nonneg (mul_nonneg hz.le hz.le) (sub_nonneg.2 hz1.le), mul_nonneg hz.le (sub_nonneg.2 hz1.le)]
+        linarith [mul_nonneg (mul_nonneg hz.le hz.le) (sub_nonneg.2 hz1.le), mul_nonneg hz.le (sub_nonneg.2 hz1.le)]
       have hz3 : z ^ 3 ≤ b / c ^ 3 := by rw [le_div_iff₀ (by positivity)]; linarith
       exact hzz.trans (hz3.trans (le_max_right _ _))
 
@@ -8133,7 +8083,7 @@ theorem exists_forall_diagonal_sizes_le (a b c : ℝ) (ha : 0 < a) (hc : 0 < c) 
     · exact (inv_le_one_of_one_le₀ hx1).trans hKx1
     · push Not at hx1
       have hxx : (ρ * z) ^ 3 ≤ ρ * z := by
-        nlinarith [mul_nonneg (mul_nonneg hx.le hx.le) (sub_nonneg.2 hx1.le), mul_nonneg hx.le (sub_nonneg.2 hx1.le)]
+        linarith [mul_nonneg (mul_nonneg hx.le hx.le) (sub_nonneg.2 hx1.le), mul_nonneg hx.le (sub_nonneg.2 hx1.le)]
       have : (ρ * z)⁻¹ ≤ 1 / (a * c ^ 3) := by
         rw [inv_eq_one_div, div_le_div_iff₀ hx (by positivity)]
         linarith [hx3, hxx]

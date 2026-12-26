@@ -1,24 +1,21 @@
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.MeasureTheory.Integral.Prod
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_le_integrableOn_and_jacquetTruncated3_eq_of_cellSectionOf
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_setIntegral_shell_psiLocal_mul_charExt_mul_cpow_eq_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_integrable_levelUniform_dominant_coupledInner
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_norm_setIntegral_ball_truncChar_mul_charExt_mul_cpow_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integrable_coupledIntegrand
-import Theorems.Thm_LanglandsTunnell_CubicInduction_setIntegral_tallBoxJacquet_div_norm_mul_charExt_mul_cpow_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import P2M.Util
+module
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_le_integrableOn_and_jacquetTruncated3_eq_of_cellSectionOf
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_setIntegral_shell_psiLocal_mul_charExt_mul_cpow_eq_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_integrable_levelUniform_dominant_coupledInner
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_norm_setIntegral_ball_truncChar_mul_charExt_mul_cpow_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integrable_coupledIntegrand
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_setIntegral_tallBoxJacquet_div_norm_mul_charExt_mul_cpow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_tendsto_localZeta_truncChar_mul_coupled_localZeta_of_jacquetValue
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul
@@ -95,7 +92,7 @@ private theorem isClopen_shell (j : ℤ) : IsClopen (shell v j) := by
   obtain ⟨x₀, hx₀⟩ := HeightOneSpectrum.valuedAdicCompletion_surjective ℚ v (WithZero.exp (-j))
   have hset : shell v j = {x | Valued.v.restrict x = Valued.v.restrict x₀} := by
     ext x
-    simp only [shell, Set.mem_setOf_eq, Valuation.restrict_inj, hx₀]
+    simp only [shell, Valuation.restrict_inj, hx₀]
   have hne : Valued.v.restrict x₀ ≠ 0 := by
     intro h0
     have h1 : Valued.v x₀ = Valued.v (0 : v.adicCompletion ℚ) :=
@@ -282,7 +279,7 @@ private theorem map_mul_left_mulMeasure (u : (v.adicCompletion K)ˣ) :
         intro h
         refine hx ⟨h.1, ?_⟩
         intro h0
-        exact h.2 (by simp [mul_eq_zero, u.ne_zero] at h0; simp [h0])
+        exact h.2 (by simp [u.ne_zero] at h0; simp [h0])
       rw [Set.indicator_of_notMem hx', Set.indicator_of_notMem hx, mul_zero]
   simp only [hpt]
   rw [lintegral_const_mul' _ _ ENNReal.coe_ne_top, lintegral_mul_left_selfDualHaarAt,
@@ -443,7 +440,7 @@ private noncomputable def torusFn : v.adicCompletion ℚ → ℂ := fun t =>
 
 private theorem torusFn_coe_units (a : (v.adicCompletion ℚ)ˣ) :
     torusFn v ν Φ a = jacquetValue v (torusTranslate v ν Φ a) * ((modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ)⁻¹ := by
-  simp [torusFn, a.ne_zero]
+  simp [torusFn]
 
 private theorem jacquetTruncated3_torusTranslate (c : ℤ) (a : (v.adicCompletion ℚ)ˣ) :
     letI := localBorel ℚ v
@@ -636,7 +633,7 @@ private theorem
   have hu_small : ‖(u : v.adicCompletion ℚ) - 1‖ * R' ≤ δ := by
     refine le_trans ?_ hk₁
     gcongr
-    calc ‖(u : v.adicCompletion ℚ) - 1‖ ≤ q ^ (-(k : ℤ)) := by simpa using norm_le_zpow_of_valued_le v hu
+    calc ‖(u : v.adicCompletion ℚ) - 1‖ ≤ q ^ (-(k : ℤ)) := norm_le_zpow_of_valued_le v hu
       _ = q⁻¹ ^ k := by rw [zpow_neg, zpow_natCast, inv_pow]
       _ ≤ q⁻¹ ^ k₁ := pow_le_pow_of_le_one (inv_nonneg.mpr hq0.le) (inv_le_one_of_one_le₀ hq1.le) hk₁k
   have hexp₀ : WithZero.exp (-(k : ℤ)) ≤ WithZero.exp (-(k₀ : ℤ)) := WithZero.exp_le_exp.mpr (by omega)
@@ -657,8 +654,8 @@ private theorem
     have hΦne : Φ (cellRatio v (torusCellPoint v x y z a)) ≠ 0 := right_ne_zero_of_mul hne
     have hb := hR _ hΦne
     rw [cellRatio_torusCellPoint] at hb
-    have h1 : ‖(a : v.adicCompletion ℚ) / z‖ ≤ R := by simpa using hb 1
-    have h2 : ‖(a : v.adicCompletion ℚ) * y / (x * y - z)‖ ≤ R := by simpa using hb 2
+    have h1 : ‖(a : v.adicCompletion ℚ) / z‖ ≤ R := hb 1
+    have h2 : ‖(a : v.adicCompletion ℚ) * y / (x * y - z)‖ ≤ R := hb 2
     have hbound : ∀ w : v.adicCompletion ℚ, ‖w‖ ≤ R → ‖w * (u : v.adicCompletion ℚ) - w‖ ≤ δ := by
       intro w hw
       calc ‖w * (u : v.adicCompletion ℚ) - w‖ = ‖w‖ * ‖(u : v.adicCompletion ℚ) - 1‖ := by
@@ -899,10 +896,10 @@ private theorem gaussShell_mulMeasure_eq (j : ℤ) :
   haveI : BorelSpace (v.adicCompletion ℚ) := borelSpace_localBorel ℚ v
   have hS : {t : v.adicCompletion ℚ | Valued.v t = WithZero.exp j} = LaurentLocalZeta.shell v (-j) := by
     ext t
-    simp only [Set.mem_setOf_eq, LaurentLocalZeta.shell, neg_neg]
+    simp only [LaurentLocalZeta.shell, neg_neg]
   have hU : {t : v.adicCompletion ℚ | Valued.v t = WithZero.exp (0 : ℤ)} = LaurentLocalZeta.unitShell v := by
     ext t
-    simp only [Set.mem_setOf_eq, LaurentLocalZeta.unitShell, WithZero.exp_zero]
+    simp only [LaurentLocalZeta.unitShell, WithZero.exp_zero]
   rw [hS, hU]
   set u : (v.adicCompletion ℚ)ˣ := NumberField.AdelicLevel.uniformizerUnit ℚ v ^ (-j) with hu
   have hmap : Measure.map (fun x : v.adicCompletion ℚ => (u : v.adicCompletion ℚ) * x)
@@ -925,7 +922,7 @@ private theorem gaussShell_mulMeasure_lt_top :
   haveI : (selfDualHaarAt ℚ v).IsAddHaarMeasure := isAddHaarMeasure_selfDualHaarAt ℚ v
   have hU : {t : v.adicCompletion ℚ | Valued.v t = WithZero.exp (0 : ℤ)} = LaurentLocalZeta.unitShell v := by
     ext t
-    simp only [Set.mem_setOf_eq, LaurentLocalZeta.unitShell, WithZero.exp_zero]
+    simp only [LaurentLocalZeta.unitShell, WithZero.exp_zero]
   have hmeasU : MeasurableSet (LaurentLocalZeta.unitShell v) := LaurentLocalZeta.measurableSet_unitShell v
   have hfin : selfDualHaarAt ℚ v (LaurentLocalZeta.unitShell v) < ⊤ :=
     (LaurentLocalZeta.isCompact_unitShell v).measure_lt_top
@@ -1071,8 +1068,7 @@ private theorem integrable_truncChar_mul_charExt_mul_cpow
     (hη1 : ‖((η (NumberField.AdelicLevel.uniformizerUnit ℚ v) : ℂˣ) : ℂ)‖ = 1)
     (z : ℂ) (hz : 0 < z.re) (c : ℤ) :
     Integrable (fun t : v.adicCompletion ℚ => truncChar v c (-t) * charExt η t * ((modulus t : ℝ) : ℂ) ^ z)
-      (mulMeasure (selfDualHaarAt ℚ v)) := by
-  exact truncChar_integrable v η hη hη1 z hz c
+      (mulMeasure (selfDualHaarAt ℚ v)) := truncChar_integrable v η hη hη1 z hz c
 
 end LanglandsTunnell.CubicInduction
 end
@@ -1141,7 +1137,7 @@ private theorem congruent_one_mem_nhds_one (n : ℕ) :
     Filter.iInter_mem.mpr fun i => Filter.iInter_mem.mpr fun j => hmem i j
   refine Filter.mem_of_superset hall ?_
   intro k hk i j
-  simp only [Set.mem_iInter, Set.mem_setOf_eq] at hk
+  simp only [Set.mem_iInter] at hk
   exact hk i j
 
 private theorem exists_level_forall_jacquetTruncated3_eq_jacquetValue_of_isLocallyConstant {X : Type*}
@@ -1330,7 +1326,7 @@ private theorem unipotentBall3_union_beyondBall {c c' : ℤ} (hcc' : c ≤ c') :
     unipotentBall3 v c ∪ beyondBall v c c' = tallBox v c c' := by
   have hexp : WithZero.exp (2 * c) ≤ WithZero.exp (2 * c') := WithZero.exp_le_exp.mpr (by omega)
   ext p
-  simp only [Set.mem_union, mem_unipotentBall3_iff, beyondBall, tallBox, Set.mem_setOf_eq]
+  simp only [mem_unipotentBall3_iff, beyondBall, tallBox, Set.mem_setOf_eq]
   constructor
   · rintro (⟨h1, h2, h3⟩ | ⟨h1, h2, -, h4⟩)
     · exact ⟨h1, h2, h3.trans hexp⟩
@@ -1403,7 +1399,7 @@ private theorem exists_forall_cellSectionOf_torusCellPoint_add_beyond (hν : ∀
     have hΦne : Φ (cellRatio v (torusCellPoint v x y z a)) ≠ 0 := right_ne_zero_of_mul hne
     have hb := hR _ hΦne
     rw [cellRatio_torusCellPoint] at hb
-    have h2 : ‖(a : v.adicCompletion ℚ) * y / (x * y - z)‖ ≤ R := by simpa using hb 2
+    have h2 : ‖(a : v.adicCompletion ℚ) * y / (x * y - z)‖ ≤ R := hb 2
     have hR0 : (0 : ℝ) ≤ R := (norm_nonneg _).trans h2
 
     have hxn : ‖x‖ ≤ q ^ c := norm_le_zpow_of_valued_le v hx
@@ -1654,7 +1650,7 @@ private theorem ae_fst_ne_zero_and_snd_ne_zero :
     ∀ᵐ p ∂(Measure.prod dmul dmul), p.1 ≠ 0 ∧ p.2 ≠ 0 := by
   filter_upwards [compl_mem_ae_iff.mpr (prod_mulMeasure_axes v)] with p hp
   simpa only [Set.mem_compl_iff, Set.mem_union, Set.mem_prod, Set.mem_singleton_iff, Set.mem_univ, and_true,
-    true_and, not_or, ne_eq] using hp
+    true_and, not_or] using hp
 
 end SwapDevice
 end LanglandsTunnell.CubicInduction
@@ -1859,7 +1855,7 @@ private theorem valued_eq_exp_succ_of_le_of_not_le {x : WithZero (Multiplicative
 
 private theorem vball_succ_eq (R : ℤ) : vball v (R + 1) = vball v R ∪ vshell v (R + 1) := by
   ext t
-  simp only [Set.mem_union, mem_vball, mem_vshell]
+  simp only [Set.mem_union, mem_vball]
   constructor
   · intro h
     by_cases h' : Valued.v t ≤ WithZero.exp R
@@ -1880,7 +1876,7 @@ private theorem disjoint_vball_vshell_succ (R : ℤ) : Disjoint (vball v R) (vsh
 private theorem measurableSet_vshell (j : ℤ) : MeasurableSet (vshell v j) := by
   have h : vshell v j = vball v j \ vball v (j - 1) := by
     ext t
-    simp only [Set.mem_diff, mem_vball, mem_vshell]
+    simp only [Set.mem_diff, mem_vball]
     constructor
     · intro h
       rw [h, WithZero.exp_le_exp, WithZero.exp_le_exp]

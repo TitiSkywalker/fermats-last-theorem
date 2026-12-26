@@ -1,10 +1,15 @@
-import Definitions.Def_NumberTheory_DedekindSum
-import Theorems.Thm_dedekindSum_add_dedekindSum
-import Theorems.Thm_dedekindSum_one_left
-import Theorems.Thm_dedekindSum_natCast_sub_one
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic
-import P2M.Util
+module
+public import Definitions.Def_NumberTheory_DedekindSum
+public import Theorems.Thm_dedekindSum_add_dedekindSum
+public import Theorems.Thm_dedekindSum_one_left
+public import Theorems.Thm_dedekindSum_natCast_sub_one
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.Tactic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_rademacher_phi_level_witness_mod_oneTwenty_eq_oneHundredNine
 
 theorem solution (j : ℕ) : 12 * ((((24 * j + 22 : ℕ) + 5 : ℤ) : ℚ) * (1 - ((120 * j + 109 : ℕ) : ℚ)) / (12 * ((120 * j + 109 : ℕ) : ℚ)) + dedekindSum 5 1 - dedekindSum 5 (120 * j + 109)) = ((Nat.gcd ((120 * j + 109) - 1) 12 : ℕ) : ℚ) * (-(4 * (j : ℤ) + 4)) ∧ Nat.Coprime (Int.natAbs (-(4 * (j : ℤ) + 4))) (((120 * j + 109) - 1) / Nat.gcd ((120 * j + 109) - 1) 12) := by

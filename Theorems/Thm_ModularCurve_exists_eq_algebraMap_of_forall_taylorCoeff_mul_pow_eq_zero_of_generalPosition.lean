@@ -1,8 +1,13 @@
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_eq_algebraMap_of_forall_taylorCoeff_mul_pow_eq_zero_of_generalPosition
+module
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
+public import P2M.Sol.S_ModularCurve_exists_eq_algebraMap_of_forall_taylorCoeff_mul_pow_eq_zero_of_generalPosition
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 set_option autoImplicit false

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_WLight_weierstrassP_qExpansion_package
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WLight_weierstrassP_qExpansion_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PeriodPair_weierstrassP_torsion_modularForm_slash_tendsto_atImInfty
 
 set_option autoImplicit false
@@ -48,7 +53,7 @@ lemma indep_of_im_ne_zero {τ : ℂ} (hτ : τ.im ≠ 0) (γ : SL(2, ℤ)) :
   have him := congrArg Complex.im h
   have hre := congrArg Complex.re h
   simp only [Complex.add_im, Complex.smul_im, Complex.mul_im, Complex.intCast_re, Complex.intCast_im,
-    zero_mul, add_zero, smul_eq_mul, Complex.zero_im, Complex.add_re, Complex.smul_re, Complex.mul_re,
+    zero_mul, add_zero, Complex.zero_im, Complex.add_re, Complex.smul_re, Complex.mul_re,
     sub_zero, Complex.zero_re] at him hre
   have h1 : (s * (γ 0 0 : ℤ) + t * (γ 1 0 : ℤ)) * τ.im = 0 := by
     have : s * ((γ 0 0 : ℤ) * τ.im) + t * ((γ 1 0 : ℤ) * τ.im) = 0 := by exact_mod_cast him
@@ -129,7 +134,7 @@ lemma W_smul (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) (τ : ℍ) :
   set nu : ℂ := ((γ 0 0 : ℤ) : ℂ) * τ + (γ 0 1 : ℤ) with hnu
   have hde0 : de ≠ 0 := by
     have := UpperHalfPlane.denom_ne_zero γ τ
-    simpa [denom, hde] using this
+    simpa [denom] using this
   have hcoe : ((γ • τ : ℍ) : ℂ) = nu / de := by
     simp [UpperHalfPlane.specialLinearGroup_apply, hnu, hde]
 
@@ -166,7 +171,7 @@ theorem W_slash (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) : W L N a ∣[(2 : ℤ)
     simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, redN_apply, hA, ZMod.natCast_zmod_val]
   have hB' : (((a ᵥ* redN N γ) 1).val : ZMod N) = (B : ZMod N) := by
     rw [ZMod.natCast_zmod_val]
-    simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, redN_apply, hB, ZMod.natCast_zmod_val]
+    simp [Matrix.vecMul, Fin.sum_univ_two, redN_apply, hB, ZMod.natCast_zmod_val]
   obtain ⟨m, hm⟩ : ∃ m : ℤ, (((a ᵥ* redN N γ) 0).val : ℤ) = A + N * m := by
     have : ((((((a ᵥ* redN N γ) 0).val : ℤ) - A : ℤ)) : ZMod N) = 0 := by
       push_cast; rw [hA', sub_self]

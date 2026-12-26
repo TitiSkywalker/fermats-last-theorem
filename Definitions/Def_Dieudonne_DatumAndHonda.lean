@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,10 +32,10 @@ namespace DieudonneDatum
 variable {ℓ : 𝓞} {D : Type v} [AddCommGroup D] [Module 𝓞 D] (M : DieudonneDatum ℓ D)
 
 theorem F_V_apply (x : D) : M.F (M.V x) = ℓ • x := by
-  have := LinearMap.congr_fun M.fv x; simpa using this
+  have := LinearMap.congr_fun M.fv x; exact this
 
 theorem V_F_apply (x : D) : M.V (M.F x) = ℓ • x := by
-  have := LinearMap.congr_fun M.vf x; simpa using this
+  have := LinearMap.congr_fun M.vf x; exact this
 
 theorem F_V_comm : M.F ∘ₗ M.V = M.V ∘ₗ M.F := M.fv.trans M.vf.symm
 

@@ -1,11 +1,15 @@
-import Definitions.Def_NumberTheory_DedekindSum
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import Theorems.Thm_rademacher_phi_step
-import Theorems.Thm_Complex_sqrt_mul_sqrt_eq_of_re_pos
-import Theorems.Thm_ModularForm_eta_add_intCast
-import Theorems.Thm_ModularForm_eta_modular_S_smul
-import P2M.Util
+module
+public import Definitions.Def_NumberTheory_DedekindSum
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Theorems.Thm_rademacher_phi_step
+public import Theorems.Thm_Complex_sqrt_mul_sqrt_eq_of_re_pos
+public import Theorems.Thm_ModularForm_eta_add_intCast
+public import Theorems.Thm_ModularForm_eta_modular_S_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_eta_specialLinearGroup_smul
 
 set_option autoImplicit false
@@ -44,7 +48,7 @@ lemma eta_T_zpow_smul (z : ℍ) (m : ℤ) :
   exact_mod_cast eta_add_int z m
 
 lemma coe_S_smul (z : ℍ) : ((ModularGroup.S • z : ℍ) : ℂ) = -(z : ℂ)⁻¹ := by
-  rw [modular_S_smul]; simp [inv_neg]
+  rw [modular_S_smul]; simp
 
 lemma eta_S_smul (z : ℍ) : η (((ModularGroup.S • z : ℍ) : ℂ)) = Complex.sqrt (-I * z) * η z :=
   ModularForm.eta_modular_S_smul z
@@ -71,7 +75,7 @@ lemma law_of_c_eq_one (γ : SL(2, ℤ)) (hc : (γ 1 0 : ℤ) = 1) : Law γ := by
   have hγ : γ = ModularGroup.T ^ (γ 0 0) * ModularGroup.S * ModularGroup.T ^ (γ 1 1) := by
     ext i j
     simp only [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_zpow, ModularGroup.coe_S]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hc]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hc]
     linarith
   have hphi : (phi γ : ℂ) = (γ 0 0 : ℤ) + (γ 1 1 : ℤ) := by
     unfold phi
@@ -120,7 +124,7 @@ lemma law_step (γ : SL(2, ℤ)) (hc : 2 ≤ (γ 1 0 : ℤ))
     ext i j
     simp only [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_zpow, ModularGroup.coe_S, γ₁]
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, ← ha, ← hb, ← hcdef, ← hd, hr] <;> ring
+      simp [Matrix.mul_apply, Fin.sum_univ_two, ← ha, ← hb, ← hcdef, ← hd] <;> ring
   have ih₁ : Law γ₁ := ih γ₁ (hγ₁10 ▸ hrpos) (hγ₁10 ▸ hrc)
   intro z
   show η ((γ • z : ℍ) : ℂ) = cexp (π * I / 12 * (phi γ : ℂ)) * Complex.sqrt (-I * ((c : ℂ) * (z : ℂ) + d)) * η z

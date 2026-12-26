@@ -1,8 +1,12 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
-import P2M.Sol.S_ModularCurve_periodMapOf_gammaH_eq_diamondRaw_of_coe_eq_slash
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_PeriodOf
+public import P2M.Sol.S_ModularCurve_periodMapOf_gammaH_eq_diamondRaw_of_coe_eq_slash
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

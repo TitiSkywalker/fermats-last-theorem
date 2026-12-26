@@ -1,8 +1,12 @@
-import Definitions.Def_ModularCurve_JZeroNeronTorsionFlag
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicGeometry_FppfH0Identification
-import Theorems.Thm_HopfAlgebra_exists_completeOrthogonalIdempotents_zmod_of_natCard_algHom_eq_of_ne_two
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroNeronTorsionFlag
+public import Definitions.Def_AlgebraicGeometry_FppfH0Identification
+public import Theorems.Thm_HopfAlgebra_exists_completeOrthogonalIdempotents_zmod_of_natCard_algHom_eq_of_ne_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_nonempty_iso_or_exists_shortExact_of_sectionsEquiv_algHom_of_ne_two
 
 open ModularCurve AlgebraicGeometry AlgebraicGeometry.Scheme ValuationSubring CategoryTheory
@@ -112,7 +116,7 @@ theorem index_mul (f g : WithConv (K →ₐ[ℤ] Γ(X, ⊤))) : index he (f * g)
   have hfg : (f * g) (e (idx he f x + idx he g x)) =
       ∑ a, f (e a) * g (e (idx he f x + idx he g x - a)) := by
     have := he.conv Γ(X, ⊤) f.ofConv g.ofConv (idx he f x + idx he g x)
-    simpa using this
+    exact this
   rw [hfg, map_sum]
   simp_rw [map_mul, ev_apply_model he]
   rw [Finset.sum_eq_single (idx he f x)]
@@ -414,7 +418,7 @@ theorem exists_mul_mul_eq {b : ZMod q → Γ(X, ⊤)}
   rw [map_mul, map_mul, hv, hb]
   by_cases h : c = a
   · subst h
-    simp only [dite_true, if_true, mul_one]
+    simp only [if_true, mul_one]
     exact hr.unit.inv_val
   · rw [if_neg h, mul_zero, mul_zero]
 

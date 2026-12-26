@@ -1,16 +1,17 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Theorems.Thm_WeierstrassProjModel_projModelStrCR_isProper
-import Theorems.Thm_WeierstrassProjModel_schemeNsmul_locallyQuasiFinite_of_isPointsEval
-import Mathlib.AlgebraicGeometry.Morphisms.Finite
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
-import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Theorems.Thm_WeierstrassProjModel_projModelStrCR_isProper
+public import Theorems.Thm_WeierstrassProjModel_schemeNsmul_locallyQuasiFinite_of_isPointsEval
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_isFinite_schemeKerStr_of_isPointsEval
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 

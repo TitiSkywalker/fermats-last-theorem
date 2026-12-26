@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_ConverseData
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_sPartDual_eq_sPart_inv
 
 set_option autoImplicit false

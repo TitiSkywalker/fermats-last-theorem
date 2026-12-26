@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_TateSlots
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_TateSlots
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_toricPoint_level_mul
 
 open ModularCurve Finset
@@ -11,7 +17,7 @@ lemma coeff_ofPowerSeries_int (K : Type*) [Field K] (f : PowerSeries K) (k : ℤ
     (HahnSeries.ofPowerSeries ℤ K f).coeff k = if 0 ≤ k then PowerSeries.coeff k.toNat f else 0 := by
   split_ifs with hk
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hk
-    simp [HahnSeries.ofPowerSeries_apply_coeff]
+    simp
   · rw [HahnSeries.ofPowerSeries_apply]
     refine HahnSeries.embDomain_notin_range ?_
     rintro ⟨m, rfl⟩
@@ -41,7 +47,7 @@ lemma sum_divisors_mul_reindex {K : Type*} [AddCommMonoid K] (a p k : ℕ) (ha :
     show a * d / a = d
     exact Nat.mul_div_cancel_left d (Nat.pos_of_ne_zero ha)
   · intro d hd
-    simp only [Finset.mem_filter, Nat.mem_divisors] at hd
+    simp only [Finset.mem_filter] at hd
     obtain ⟨e, rfl⟩ : a ∣ d := (Dvd.intro _ rfl : a ∣ a * p).trans hd.2
     show a * (a * e / a) = a * e
     rw [Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero ha)]

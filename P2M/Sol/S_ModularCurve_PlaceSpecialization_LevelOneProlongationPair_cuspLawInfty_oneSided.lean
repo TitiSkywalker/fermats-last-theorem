@@ -1,15 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_SpecializeModuli
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Theorems.Thm_ModularCurve_PlaceSpecialization_redFst_eq_placeInfty_of_forall_ord_le_zero
-import Theorems.Thm_ModularCurve_PlaceSpecialization_redFst_cuspInftyBar
-import Theorems.Thm_ModularCurve_isInftySide_cuspInftyBar
-import Theorems.Thm_ModularCurve_ord_cuspInftyBar
-import Theorems.Thm_ModularCurve_ord_charLGeomPlaceEquiv_placeInfty_eq_order
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_sum_ord_isInftySide_eq_order_sub_order
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelOneProlongationPair
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_redFst_eq_placeInfty_of_forall_ord_le_zero
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_redFst_cuspInftyBar
+public import Theorems.Thm_ModularCurve_isInftySide_cuspInftyBar
+public import Theorems.Thm_ModularCurve_ord_charLGeomPlaceEquiv_placeInfty_eq_order
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_sum_ord_isInftySide_eq_order_sub_order
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_cuspLawInfty_oneSided
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ
@@ -80,7 +82,7 @@ theorem inv_mem_of_isUnit {O : ValuationSubring F} {x : F} (hx : x ∈ O)
   have h1 : ((u⁻¹ : Oˣ) : O) * ⟨x, hx⟩ = 1 := by rw [← hu, Units.inv_mul]
   have h2 : (((u⁻¹ : Oˣ) : O) : F) * x = 1 := by
     have := congrArg (Subtype.val) h1
-    simpa using this
+    exact this
   have h3 : (((u⁻¹ : Oˣ) : O) : F) = x⁻¹ := eq_inv_of_mul_eq_one_left h2
   rw [← h3]; exact ((u⁻¹ : Oˣ) : O).2
 
@@ -146,7 +148,7 @@ theorem coeffEmb_jq_ne_coeffEmb_qExpand :
     coeffEmb ℚbar jq ≠ coeffEmb ℚbar (qExpand ℚ (1 * q) jq) := by
   intro h
   have h1 := congrArg (fun f : LaurentSeries ℚbar => f.coeff (-1)) h
-  simp only [coeffEmb_coeff, coeff_jq_neg_one, map_one] at h1
+  simp only [coeffEmb_coeff, coeff_jq_neg_one] at h1
   have hq2 : 2 ≤ q := (Fact.out : q.Prime).two_le
   rw [qExpand_coeff_of_not_dvd (R := ℚ) (N := 1 * q) (f := jq) (by
       rw [Nat.one_mul]; intro ⟨c, hc⟩
@@ -158,8 +160,7 @@ theorem coeffEmb_jq_ne_coeffEmb_qExpand :
 theorem jFun_ne_zero : (jFun (q := q)) ≠ 0 := by
   intro h
   have h1 := congrArg (fun f : FF => (f : LaurentSeries ℚbar).coeff (-1)) h
-  simp only [jFun, coeffEmb_coeff, coeff_jq_neg_one, map_one, ZeroMemClass.coe_zero,
-    HahnSeries.coeff_zero] at h1
+  simp only [jFun, coeffEmb_coeff, coeff_jq_neg_one, map_one, HahnSeries.coeff_zero] at h1
   exact one_ne_zero h1
 
 theorem exists_pow_mul_aeval_mem {σ : Type*} (g : σ → FF)
@@ -223,7 +224,7 @@ theorem exists_eq_div_adjoin (f : FF) (hf : f ≠ 0) :
       (x : LaurentSeries ℚbar) = ((g x : FF) : LaurentSeries ℚbar) := by
     rintro ⟨x, hxm⟩
     rcases hxm with rfl | hxm
-    · simp only [g, if_pos rfl]; rfl
+    · simp only [g]; rfl
     · rw [Set.mem_singleton_iff] at hxm
       subst hxm
       have hne := coeffEmb_jq_ne_coeffEmb_qExpand (q := q)
@@ -489,5 +490,4 @@ theorem solution
     (f : ↥(modularFunctionFieldBar (1 * q))) (h₁ : f ∈ R.R₁.integers) (hf : R.R₁.residue ⟨f, h₁⟩ ≠ 0)
     (D : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) (hD : ∀ W, D W = W.ord f) :
     Finsupp.mapDomain P.redFst (D.filter P.IsInftySide) (P.redFst (cuspInftyBar (1 * q))) =
-      (P.redFst (cuspInftyBar (1 * q))).ord (R.residue₁ ⟨f, h₁⟩) := by
-  exact CuspLawE.cuspLaw_core R f h₁ hf D hD
+      (P.redFst (cuspInftyBar (1 * q))).ord (R.residue₁ ⟨f, h₁⟩) := CuspLawE.cuspLaw_core R f h₁ hf D hD

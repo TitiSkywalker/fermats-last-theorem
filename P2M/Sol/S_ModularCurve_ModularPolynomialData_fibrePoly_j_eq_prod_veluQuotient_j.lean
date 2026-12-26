@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_FibrePoly
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import Theorems.Thm_ModularCurve_ModularPolynomialData_fibrePoly_j_eq_prod_veluQuotient_j_of_transcendental_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_exists_map_eq_veluQuotient_and_map_residue_eq_veluQuotient_reduceHom
-import Theorems.Thm_WeierstrassCurve_veluQuotient_oddOrderSummingSet_discriminant_ne_zero_of_addOrderOf_eq
-import Theorems.Thm_WeierstrassCurve_exists_valuationSubring_with_transcendental_of_charZero
-import Theorems.Thm_WittVector_exists_valuationSubring_lift_with_transcendental
-import Theorems.Thm_WeierstrassCurve_transcendental_j_perturb
-import Theorems.Thm_WeierstrassCurve_exists_reduceHom_eq_of_nsmul_eq_zero_of_natCast_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_FibrePoly
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_fibrePoly_j_eq_prod_veluQuotient_j_of_transcendental_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_exists_map_eq_veluQuotient_and_map_residue_eq_veluQuotient_reduceHom
+public import Theorems.Thm_WeierstrassCurve_veluQuotient_oddOrderSummingSet_discriminant_ne_zero_of_addOrderOf_eq
+public import Theorems.Thm_WeierstrassCurve_exists_valuationSubring_with_transcendental_of_charZero
+public import Theorems.Thm_WittVector_exists_valuationSubring_lift_with_transcendental
+public import Theorems.Thm_WeierstrassCurve_transcendental_j_perturb
+public import Theorems.Thm_WeierstrassCurve_exists_reduceHom_eq_of_nsmul_eq_zero_of_natCast_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ModularPolynomialData_fibrePoly_j_eq_prod_veluQuotient_j
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.PhiGen.instNeZeroPhiGenCosetA
@@ -259,7 +264,7 @@ theorem prodFormula_specialFibre
   have hΔL : (WA.map A.subtype).Δ ≠ 0 := by
     rw [map_Δ]
     intro h
-    exact hΔunit.ne_zero (Subtype.val_injective (by simpa using h))
+    exact hΔunit.ne_zero (Subtype.val_injective (h))
   haveI : (WA.map A.subtype).IsElliptic := ⟨isUnit_iff_ne_zero.mpr hΔL⟩
 
   have hlift' : ∀ i, ∃ Qt : (WA.map A.subtype).toAffine.Point,
@@ -383,7 +388,7 @@ theorem main_charZero
     ⟨⟨φ W.a₁, hφ _⟩, ⟨φ W.a₂, hφ _⟩, ⟨φ W.a₃, hφ _⟩, ⟨φ W.a₄, hφ _⟩ + tA, ⟨φ W.a₆, hφ _⟩ + tA ^ 2⟩
   have htres : residue A tA = 0 := (residue_eq_zero_iff (R := A) tA).mpr htm
   have hWA_res : WA.map (residue A) = W.map ιh := by
-    ext <;> simp [WA, WeierstrassCurve.map, hι_res, htres]
+    ext <;> simp [WA, hι_res, htres]
   have hWA_gen : WA.map A.subtype = ⟨φ W.a₁, φ W.a₂, φ W.a₃, φ W.a₄ + t, φ W.a₆ + t ^ 2⟩ := by
     ext <;> rfl
 
@@ -449,7 +454,7 @@ theorem main_charP
      ⟨φ (τ W.a₄), hφ _⟩ + tA, ⟨φ (τ W.a₆), hφ _⟩ + tA ^ 2⟩
   have htres : residue A tA = 0 := (residue_eq_zero_iff (R := A) tA).mpr htm
   have hWA_res : WA.map (residue A) = W.map ιh := by
-    ext <;> simp [WA, τ, WeierstrassCurve.map, hι_res, htres]
+    ext <;> simp [WA, τ, hι_res, htres]
   have hWA_gen : WA.map A.subtype =
       ⟨φ W𝕎.a₁, φ W𝕎.a₂, φ W𝕎.a₃, φ W𝕎.a₄ + t, φ W𝕎.a₆ + t ^ 2⟩ := by
     ext <;> rfl

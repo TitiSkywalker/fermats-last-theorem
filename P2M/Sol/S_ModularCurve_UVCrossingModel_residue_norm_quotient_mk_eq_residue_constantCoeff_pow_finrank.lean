@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_isLocalRing_of_not_isUnit
-import Theorems.Thm_Algebra_norm_eq_pow_finrank_of_isNilpotent_sub_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isLocalRing_of_not_isUnit
+public import Theorems.Thm_Algebra_norm_eq_pow_finrank_of_isNilpotent_sub_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_residue_norm_quotient_mk_eq_residue_constantCoeff_pow_finrank
 
 set_option autoImplicit false
@@ -76,7 +81,7 @@ theorem IsLocalRing.exists_pow_mem_map_maximalIdeal_of_mem_maximalIdeal
   set y := φ Y with hy
   have hsum : ∑ i ∈ Finset.range (f.natDegree + 1), algebraMap W B (f.coeff i) * y ^ i = 0 := by
     rw [Polynomial.eval₂_eq_sum_range] at hfY
-    simpa [Algebra.smul_def] using hfY
+    simpa using hfY
 
   have hlow : ∑ i ∈ Finset.range r, algebraMap W B (f.coeff i) * y ^ i ∈ (maximalIdeal W).map (algebraMap W B) := by
     refine Ideal.sum_mem _ (fun i hi => ?_)
@@ -219,7 +224,7 @@ theorem solution
     have halg : (algebraMap W (UVCrossingModel W (π ^ E) ⧸ Q) : W →+* UVCrossingModel W (π ^ E) ⧸ Q) (MvPowerSeries.constantCoeff G) =
         Ideal.Quotient.mk Q (mk (π ^ E) (MvPowerSeries.C (MvPowerSeries.constantCoeff G))) := rfl
     rw [halg, ← map_sub, ← map_sub, hK]
-    simp only [map_add, map_mul]
+    simp only [map_add]
     rfl
   obtain ⟨n, hn⟩ := Ideal.exists_pow_mem_of_pow_mem_of_pow_mem _ _ _
     (Ideal.Quotient.mk Q (mk (π ^ E) K₁)) (Ideal.Quotient.mk Q (mk (π ^ E) K₂)) hn₁ hn₂

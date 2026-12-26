@@ -1,10 +1,13 @@
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Analysis.Complex.Basic
-import P2M.Util
-import P2M.Sol.S_Matrix_finrank_range_and_eigenspace_of_adjoin_intCast
+module
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import P2M.Util
+public import P2M.Sol.S_Matrix_finrank_range_and_eigenspace_of_adjoin_intCast
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,12 @@
-import Definitions.Def_WeierstrassCurve_VeluVariableChange
-import Definitions.Def_WeierstrassCurve_VeluQuotientOfSums
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_VeluVariableChange
+public import Definitions.Def_WeierstrassCurve_VeluQuotientOfSums
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_variableChange_veluQuotientOfSums_asymWeights
 
 set_option autoImplicit false
@@ -88,11 +94,11 @@ private theorem sum_veluGy_eq_zero_of_neg_mem
     apply hne
     have hy : W.toAffine.negY P.1 P.2 = P.2 := by
       have h := congrArg Prod.snd hfix
-      simpa using h
+      exact h
     simp only [veluGy, Affine.negY] at hy ⊢
     linear_combination hy
   · intro P _
-    simp only [Affine.negY_negY, Prod.mk.eta]
+    simp only [Affine.negY_negY]
 
 private theorem sum_fst_mul_veluGy_eq_zero_of_neg_mem
     {K : Type*} [Field K] (W : WeierstrassCurve K) (S : Finset (K × K))
@@ -106,13 +112,13 @@ private theorem sum_fst_mul_veluGy_eq_zero_of_neg_mem
     apply hne
     have hy : W.toAffine.negY P.1 P.2 = P.2 := by
       have h := congrArg Prod.snd hfix
-      simpa using h
+      exact h
     have hgy : W.veluGy P.1 P.2 = 0 := by
       simp only [veluGy, Affine.negY] at hy ⊢
       linear_combination hy
     rw [hgy, mul_zero]
   · intro P _
-    simp only [Affine.negY_negY, Prod.mk.eta]
+    simp only [Affine.negY_negY]
 
 private theorem variableChange_veluQuotientOfSums_asymWeights
     {K : Type*} [Field K] (C : VariableChange K) (W : WeierstrassCurve K) (S : Finset (K × K))

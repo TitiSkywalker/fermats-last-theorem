@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_NormIndex_AdmissibleExpOfDegree
-import Theorems.Thm_HeckeCharacter_archSign_unitsMap_algebraMap_mul_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_NormIndex_AdmissibleExpOfDegree
+public import Theorems.Thm_HeckeCharacter_archSign_unitsMap_algebraMap_mul_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_finprod_idelicArtinMap_idelesTrivialOn_eq_one_of_totallyPositive
 set_option autoImplicit false
 open NumberField IsDedekindDomain M4aHerbrand M4aHerbrand.GenuineDescent HeckeCharacter LanglandsTunnell.P2.Artin
@@ -39,7 +44,7 @@ theorem finite_valued_ne_one (α : E) (hα : α ≠ 0) :
   have hfb : {v : HeightOneSpectrum (𝓞 E) | v.asIdeal ∣ Ideal.span {b}}.Finite :=
     Ideal.finite_factors (by rw [Ne, Ideal.zero_eq_bot, Ideal.span_singleton_eq_bot]; exact hb0)
   refine (hfa.union hfb).subset fun v hv => ?_
-  simp only [Set.mem_setOf_eq, Set.mem_union] at hv ⊢
+  simp only [Set.mem_union] at hv ⊢
   by_contra h
   rw [not_or] at h
   apply hv
@@ -105,7 +110,7 @@ theorem solution
   have hfin_eq : ∀ v : HeightOneSpectrum (𝓞 E), finPart v (x v) = finPart v d := fun v =>
     Units.ext (by rw [hxu v, XA.coe_finPart_diag])
   have hfin_ne : ∀ (u v : HeightOneSpectrum (𝓞 E)), v ≠ u → finPart v (x u) = 1 := fun u v huv =>
-    ((mem_idelesTrivialOn_iff _ _).1 (hx u)).2 v (by simpa using huv)
+    ((mem_idelesTrivialOn_iff _ _).1 (hx u)).2 v (huv)
   have hinf : ∀ u : HeightOneSpectrum (𝓞 E), infPart (x u) = 1 := fun u => ((mem_idelesTrivialOn_iff _ _).1 (hx u)).1
 
   have h𝔣 : 𝔣 ≠ ⊥ := hadm.1

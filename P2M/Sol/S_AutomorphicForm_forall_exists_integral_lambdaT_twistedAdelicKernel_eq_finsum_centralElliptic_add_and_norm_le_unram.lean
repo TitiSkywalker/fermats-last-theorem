@@ -1,24 +1,29 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_AutomorphicForm_forall_exists_lambdaT_twistedAdelicKernel_eq_finsum_add_sub_indicator_constantTerm_add
-import Theorems.Thm_AutomorphicForm_integrableOn_setIntegral_mul_finsum_centralElliptic_twistedAdelicKernel
-import Theorems.Thm_AutomorphicForm_forall_exists_setIntegral_finsum_unipotentCell_sub_indicator_constantTerm_eq_affine_unram
-import Theorems.Thm_AutomorphicForm_forall_exists_setIntegral_finsum_hyperbolicCell_sub_indicator_constantTerm_eq_affine_bound
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
+public import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_AutomorphicForm_forall_exists_lambdaT_twistedAdelicKernel_eq_finsum_add_sub_indicator_constantTerm_add
+public import Theorems.Thm_AutomorphicForm_integrableOn_setIntegral_mul_finsum_centralElliptic_twistedAdelicKernel
+public import Theorems.Thm_AutomorphicForm_forall_exists_setIntegral_finsum_unipotentCell_sub_indicator_constantTerm_eq_affine_unram
+public import Theorems.Thm_AutomorphicForm_forall_exists_setIntegral_finsum_hyperbolicCell_sub_indicator_constantTerm_eq_affine_bound
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_forall_exists_integral_lambdaT_twistedAdelicKernel_eq_finsum_centralElliptic_add_and_norm_le_unram
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions instCountableHeightOneSpectrumRingOfIntegers_definitions instCountableHeightOneSpectrumRingOfIntegersRat_definitions FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup LanglandsTunnell.CubicInduction.countable_GL2 LanglandsTunnell.CubicInduction.countable_mirabolicIndex ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal
 attribute [-instance] ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv JacobiSumStickelberger.instModuleZModModP WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers
@@ -58,7 +63,7 @@ private theorem DetNormLevelSet.adelicGLHaar_setOf_ideleNorm_det_mem_Icc_eq_zero
     have hSd : Pairwise (Disjoint on S) := by
       intro t t' htt'
       refine Set.disjoint_left.mpr fun g hg hg' => htt' ?_
-      simp only [hS, Set.mem_setOf_eq, Set.mem_Icc] at hg hg'
+      simp only [hS, Set.mem_setOf_eq] at hg hg'
       exact le_antisymm (hg.1.trans hg'.2) (hg'.1.trans hg.2)
     have hcount : Set.Countable {t : ℝ | 0 < μ (S t)} := Measure.countable_meas_pos_of_disjoint_iUnion hSm hSd
 
@@ -206,11 +211,11 @@ private theorem GeomSideAssembly.isCompact_box (L : Type) [Field L] [NumberField
     IsCompact (GeomSideAssembly.box L SL ξL) := by
   have hbox : GeomSideAssembly.box L SL ξL = ⋂ w, GeomSideAssembly.boxClosedFactor L SL ξL w := by
     ext x
-    simp only [GeomSideAssembly.box, Set.mem_setOf_eq, Set.mem_iInter]
+    simp only [Set.mem_setOf_eq, Set.mem_iInter]
     constructor
     · rintro ⟨h0, h1⟩ w
       by_cases hw : w ∈ SL
-      · simp only [GeomSideAssembly.boxClosedFactor, if_pos hw, Set.mem_setOf_eq]
+      · simp only [GeomSideAssembly.boxClosedFactor, if_pos hw]
         exact h0 w hw
       · simp only [GeomSideAssembly.boxClosedFactor, if_neg hw, Set.mem_inter_iff, Set.mem_setOf_eq]
         obtain ⟨h2, hb, hc⟩ := h1 w hw
@@ -222,19 +227,19 @@ private theorem GeomSideAssembly.isCompact_box (L : Type) [Field L] [NumberField
         simp only [GeomSideAssembly.boxClosedFactor, if_pos hw, Set.mem_setOf_eq] at hw'
         exact hw'
       · have hw' := h w
-        simp only [GeomSideAssembly.boxClosedFactor, if_neg hw, Set.mem_inter_iff, Set.mem_setOf_eq] at hw'
+        simp only [GeomSideAssembly.boxClosedFactor, if_neg hw, Set.mem_setOf_eq] at hw'
         obtain ⟨⟨h2, hb⟩, hc⟩ := hw'
         refine ⟨h2, hb, ?_⟩
         rw [h2]
         exact hc
   have hsub : GeomSideAssembly.box L SL ξL ⊆ Set.pi Set.univ (GeomSideAssembly.boxCompactFactor L SL ξL) := by
     intro x hx
-    simp only [GeomSideAssembly.box, Set.mem_setOf_eq] at hx
+    simp only [GeomSideAssembly.box] at hx
     obtain ⟨h0, h1⟩ := hx
     rw [Set.mem_univ_pi]
     intro w
     by_cases hw : w ∈ SL
-    · simp only [GeomSideAssembly.boxCompactFactor, if_pos hw, Set.mem_singleton_iff]
+    · simp only [GeomSideAssembly.boxCompactFactor, if_pos hw]
       exact h0 w hw
     · simp only [GeomSideAssembly.boxCompactFactor, if_neg hw, Set.mem_prod, Set.mem_singleton_iff,
         mem_closedBall_zero_iff]

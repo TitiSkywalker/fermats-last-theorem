@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_volume_setOf_mvPolynomial_eval_eq_zero
 
 set_option autoImplicit false
@@ -23,9 +29,9 @@ theorem main : ∀ (n : ℕ) (p : MvPolynomial (Fin n) ℝ), p ≠ 0 →
   | 0, p, hp => by
     have hset : {x : Fin 0 → ℝ | MvPolynomial.eval x p = 0} = ∅ := by
       ext x
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false]
       rw [p.eq_C_of_isEmpty] at hp ⊢
-      simpa [C_ne_zero] using hp
+      simpa using hp
     rw [hset, measure_empty]
   | n + 1, p, hp => by
 
@@ -45,11 +51,10 @@ theorem main : ∀ (n : ℕ) (p : MvPolynomial (Fin n) ℝ), p ≠ 0 →
     have hT : MeasurableSet T := hS.preimage e.symm.measurable
     have hST : S = e ⁻¹' T := by
       ext x
-      simp [T, Set.mem_preimage, e.symm_apply_apply]
+      simp [T, e.symm_apply_apply]
     have hsymm : ∀ (a : ℝ) (y : Fin n → ℝ), e.symm (a, y) = Fin.cons a y := by
       intro a y
-      simp [e, MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv,
-        Fin.insertNth_zero']
+      simp [e, MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv]
     rw [hST, he.measure_preimage hT.nullMeasurableSet, Measure.volume_eq_prod,
       Measure.prod_apply_symm hT]
 

@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_SpecializationMap
-import Definitions.Def_ModularCurve_FibreModelCuspChart
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Definitions.Def_ModularCurve_FibreModelCuspChart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_spPlace_d7_dictInfty_of_level
 
 p2m_open "AlgebraicCurve P2MW.S_ModularCurve_CharPModel_FibreModel_spPlace_d7_dictInfty_of_level.AlgebraicCurve ModularCurve ModularCurve.CharPModel"
@@ -29,7 +34,7 @@ private theorem _root_.AlgebraicCurve.Place.algebraMap_mem_nonunits_iff (a : K) 
     · exact (map_eq_zero _).mp h0
     · exact absurd (by simpa using w.algebraMap_mem a⁻¹) hinv
   · rintro rfl
-    simp [ZeroMemClass.zero_mem]
+    simp
 
 p2m_export "AlgebraicCurve.Place" "algebraMap_mem_nonunits_iff"
 
@@ -77,7 +82,7 @@ private def _root_.AlgebraicCurve.Place.HasValueAt (f : F) (a : K) : Prop :=
 p2m_export "AlgebraicCurve.Place" "HasValueAt"
 
 private theorem _root_.AlgebraicCurve.Place.hasValueAt_algebraMap (a : K) : w.HasValueAt (algebraMap K F a) a := by
-  simp [HasValueAt, ZeroMemClass.zero_mem]
+  simp [HasValueAt]
 
 p2m_export "AlgebraicCurve.Place" "hasValueAt_algebraMap"
 
@@ -261,7 +266,7 @@ theorem solution (A : ValuationSubring (AlgebraicClosure ℚ)) (ℓ N : ℕ) [Fa
       (⟨jNBar N * ((jBar N)⁻¹) ^ N, cc.tBar_mem⟩
         - ⟨constantsHom N A τ, fm.constInf_mem τ⟩)).mpr
     ⟨0, zero_mem (IsLocalRing.maximalIdeal A), by
-      simpa [constantsHom, map_zero, sub_zero] using hval⟩
+      simpa [constantsHom, map_zero] using hval⟩
   have hpi : fm.piInf (⟨jNBar N * ((jBar N)⁻¹) ^ N, cc.tBar_mem⟩
         - ⟨constantsHom N A τ, fm.constInf_mem τ⟩)
       = (⟨jqNModC k N, jqNModC_mem k N⟩ : modularFunctionFieldC k N)

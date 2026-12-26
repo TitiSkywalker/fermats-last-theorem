@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_PeriodPair_Uniformization
-import Theorems.Thm_PeriodPair_isUniformization_toPoint
-import Theorems.Thm_PeriodPair_discriminant_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PeriodPair_Uniformization
+public import Theorems.Thm_PeriodPair_isUniformization_toPoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PeriodPair_sub_mem_lattice_or_add_mem_lattice_of_weierstrassP_eq
 
 set_option autoImplicit false
@@ -39,5 +43,5 @@ theorem solution (L : PeriodPair) {a b : ℂ}
     have hab : L.toPoint hΔ a = -L.toPoint hΔ b := by
       rw [toPoint_of_notMem L hΔ ha, toPoint_of_notMem L hΔ hb,
         WeierstrassCurve.Affine.Point.neg_some]
-      congr 1 <;> simp [WeierstrassCurve.Affine.negY, h, hd, neg_div]
+      congr 1 <;> simp [h, hd, neg_div]
     rw [hadd, hab, neg_add_cancel]

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_DedekindDomain_FiniteAdeleRing_TensorPi
-import Definitions.Def_Mathlib_Algebra_IsDirectLimit
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_Basic
-import Definitions.Def_DedekindDomain_FiniteAdeleRing_IsDirectLimitRestricted
+module
+public import Mathlib
+public import Definitions.Def_DedekindDomain_FiniteAdeleRing_TensorPi
+public import Definitions.Def_Mathlib_Algebra_IsDirectLimit
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_Basic
+public import Definitions.Def_DedekindDomain_FiniteAdeleRing_IsDirectLimitRestricted
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 section
 
@@ -67,7 +73,7 @@ lemma lTensorLeft_tmul (R M : Type*) [CommRing R] [CommRing M] [Algebra R M] {ι
     lTensorLeft R M N ℱ L (m ⊗ₜ f) i = m ⊗ₜ (f i) := by
   rw [lTensorLeft, LinearMap.liftBaseChange_tmul, smul_apply, mapAlongLinearMap_apply]
   change m • (_ ⊗ₜ[R] _) = _
-  simp [id_eq, smul_tmul' m (1 : M) (f i)]
+  simp [smul_tmul' m (1 : M) (f i)]
 
 lemma coe_lTensorLeft_eq_lTensor (R M : Type*) [CommRing R] [CommRing M] [Algebra R M] {ι : Type*}
     (N : ι → Type*) [∀ i, Ring (N i)] [∀ i, Algebra R (N i)] (L : ∀ i, Submodule R (N i))
@@ -76,7 +82,7 @@ lemma coe_lTensorLeft_eq_lTensor (R M : Type*) [CommRing R] [CommRing M] [Algebr
   ext x i
   induction x using TensorProduct.induction_on with
   | zero => rw [map_zero, map_zero, zero_apply]; rfl
-  | tmul x y => simp [lTensorLeft_tmul]; rfl
+  | tmul x y => simp; rfl
   | add x y hx hy => simp_all; rfl
 
 variable (S : Set ι) [Module.FinitePresentation R M] [Module.Flat R M]
@@ -184,7 +190,7 @@ lemma lTensor_bijective : Function.Bijective (lTensor R M N ℱ L) := by
     ext m x i
     simp only [TensorProduct.AlgebraTensorModule.curry_apply, TensorProduct.curry_apply,
       LinearMap.coe_restrictScalars, lTensor_tmul, LinearEquiv.coe_coe, tensor_comm', comp2,
-      comp4, comp5, comp, comp1, LinearEquiv.trans_apply, LinearEquiv.lTensor_tmul]
+      comp4, comp, comp1, LinearEquiv.trans_apply, LinearEquiv.lTensor_tmul]
     obtain ⟨j, x', hjx'⟩ := Module.DirectLimit.exists_of (comp x)
     rw [← hjx', TensorProduct.directLimitRight_tmul_of, Module.DirectLimit.congr_apply_of]
     simp only [rangeLTensor, lTensorPrincipalEquiv, tmulEquivRangeLTensor,
@@ -192,11 +198,10 @@ lemma lTensor_bijective : Function.Bijective (lTensor R M N ℱ L) := by
       LinearEquiv.lTensor_tmul, LinearEquiv.coe_mk, LinearMap.coe_mk, AddHom.coe_mk,
       tensorPi_equiv_piTensor'_apply, LinearMap.lTensor_tmul, Submodule.subtype_apply,
       LinearEquiv.coe_ofEq_apply, LinearEquiv.ofTop_apply, dite_eq_ite, ite_self,
-      IsDirectLimit.Module.linearEquiv_symm_apply, inclusionLinearMap]
+      IsDirectLimit.Module.linearEquiv_symm_apply]
     apply_fun comp.symm at hjx'
-    simp only [comp, IsDirectLimit.Module.linearEquiv_symm_apply, inclusionLinearMap,
-      LinearEquiv.symm_apply_apply, id_eq] at hjx'
-    simp only [← congrFun (congrArg DFunLike.coe hjx') i, mapAlongLinearMap_apply, id_eq,
+    simp only [comp, IsDirectLimit.Module.linearEquiv_symm_apply, LinearEquiv.symm_apply_apply, id_eq] at hjx'
+    simp only [← congrFun (congrArg DFunLike.coe hjx') i, id_eq,
       LinearMap.id_coe]
     rfl
   rw [this]

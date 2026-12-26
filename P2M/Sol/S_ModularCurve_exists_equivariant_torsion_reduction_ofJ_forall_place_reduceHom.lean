@@ -1,22 +1,24 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import Theorems.Thm_WeierstrassCurve_exists_intermediateField_isGalois_card_torsion_eq_sq
-import Theorems.Thm_WeierstrassCurve_exists_inertia_equivariant_reduceHom_of_variableChange_eq_map
-import Theorems.Thm_AlgebraicCurve_Place_ord_restrictAlong_eq_natCard_algHom_of_isGalois
-import Theorems.Thm_AlgebraicCurve_Place_exists_of_isPrime_over_valuationSubring
-import Theorems.Thm_AlgebraicCurve_Place_deg_ne_zero_of_finiteDimensional_adjoin
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_WeierstrassCurve_finite_stabilizer_variableChange
-import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_eq_two_of_j_ne_zero_of_j_ne_1728
-import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_eq_two_of_j_ne_zero_of_char_two_or_three
-import Theorems.Thm_WeierstrassCurve_finite_stabilizer_and_natCard_le_of_j
-import Theorems.Thm_WeierstrassCurve_exists_isGalois_goodModel_inertia_faithful_of_two_ne_zero
-import Theorems.Thm_WeierstrassCurve_exists_isGalois_goodModel_inertia_faithful_of_three_ne_zero
-import Theorems.Thm_WeierstrassCurve_exists_isUnit_mul_pow_eight_eq_of_charTwo
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import Theorems.Thm_WeierstrassCurve_exists_intermediateField_isGalois_card_torsion_eq_sq
+public import Theorems.Thm_WeierstrassCurve_exists_inertia_equivariant_reduceHom_of_variableChange_eq_map
+public import Theorems.Thm_AlgebraicCurve_Place_ord_restrictAlong_eq_natCard_algHom_of_isGalois
+public import Theorems.Thm_AlgebraicCurve_Place_exists_of_isPrime_over_valuationSubring
+public import Theorems.Thm_WeierstrassCurve_finite_stabilizer_variableChange
+public import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_eq_two_of_j_ne_zero_of_j_ne_1728
+public import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_eq_two_of_j_ne_zero_of_char_two_or_three
+public import Theorems.Thm_WeierstrassCurve_finite_stabilizer_and_natCard_le_of_j
+public import Theorems.Thm_WeierstrassCurve_exists_isGalois_goodModel_inertia_faithful_of_two_ne_zero
+public import Theorems.Thm_WeierstrassCurve_exists_isGalois_goodModel_inertia_faithful_of_three_ne_zero
+public import Theorems.Thm_WeierstrassCurve_exists_isUnit_mul_pow_eight_eq_of_charTwo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_equivariant_torsion_reduction_ofJ_forall_place_reduceHom
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue
 attribute [-simp] WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero compl₂EDSAux_neg_two
@@ -128,7 +130,7 @@ variable {K' : Type*} [Field K'] (φ : K →+* K')
 
 lemma map_vcXInv (C : VariableChange K) (x : K) :
     φ (vcXInv C x) = vcXInv (C.map φ) (φ x) := by
-  simp only [vcXInv, VariableChange.map, Units.coe_map_inv, map_mul, map_pow, map_sub]
+  simp only [vcXInv, Units.coe_map_inv, map_mul, map_pow, map_sub]
   rfl
 
 lemma map_vcYInv (C : VariableChange K) (x y : K) :
@@ -493,7 +495,7 @@ theorem main :
         obtain ⟨S, hSfd, hSgal, hS⟩ :=
           WeierstrassCurve.exists_isGalois_goodModel_inertia_faithful_of_three_ne_zero (Ω := 𝓞) EF h3F
         refine ⟨S, hSfd, hSgal, fun Mi hMi A hmA hjA => ?_⟩
-        exact hS Mi hMi A (by simpa using hmA) hjA
+        exact hS Mi hMi A (hmA) hjA
     · refine ⟨2, ?_, fun h => absurd h hp2, ?_⟩
       · intro h2
         have h22 : p ∣ 2 := (CharP.cast_eq_zero_iff K p 2).mp (by exact_mod_cast h2)
@@ -516,7 +518,7 @@ theorem main :
         obtain ⟨S, hSfd, hSgal, hS⟩ :=
           WeierstrassCurve.exists_isGalois_goodModel_inertia_faithful_of_two_ne_zero (Ω := 𝓞) EF h2F
         refine ⟨S, hSfd, hSgal, fun Mi hMi A hmA hjA => ?_⟩
-        exact hS Mi hMi A (by simpa using hmA) hjA
+        exact hS Mi hMi A (hmA) hjA
   have hmF : (m : 𝓕) ≠ 0 := by
     rw [show (m : 𝓕) = algebraMap K 𝓕 m by norm_num]
     exact (map_ne_zero _).mpr hmK
@@ -653,7 +655,7 @@ theorem main :
     fun P => rfl
   let gK : (Mi ≃ₐ[K⟮t⟯] Mi) → VariableChange K := fun σ => (g σ).map (algebraMap A K)
   have hgK : ∀ σ, gK σ = ((g σ).map (residue A)).map (resK W₀ hdeg).toRingHom := by
-    intro σ; simp only [gK, VariableChange.map_map]; rfl
+    intro σ; simp only [gK]; rfl
   let ρ : (Mi ≃ₐ[K⟮t⟯] Mi) → VariableChange K := fun σ => γ₀ * gK σ * γ₀⁻¹
 
   have hD : ∀ σ : Mi ≃ₐ[K⟮t⟯] Mi, SemilinearAut.ofAlgAut (σ.restrictScalars K) • W₀ = W₀ →
@@ -1041,7 +1043,7 @@ theorem main :
                 rw [show (36 : Mi) = 2 * 18 by norm_num, h2M, zero_mul]
               have hEV0 : E'.baseChange Mi = (⟨t, 0, 0, 0, t ^ 5⟩ : WeierstrassCurve Mi) := by
                 rw [← hEE, WeierstrassCurve.baseChange, hEF, map_ofJNe0Or1728, hXt]
-                simp only [ofJNe0Or1728, h1728M, sub_zero, h36, CharTwo.neg_eq]
+                simp only [ofJNe0Or1728, h1728M, h36, CharTwo.neg_eq]
                 ext <;> simp
               have hEV : (E'.baseChange Mi).toAffine =
                   (⟨t, 0, 0, 0, t ^ 5⟩ : WeierstrassCurve Mi).toAffine := hEV0

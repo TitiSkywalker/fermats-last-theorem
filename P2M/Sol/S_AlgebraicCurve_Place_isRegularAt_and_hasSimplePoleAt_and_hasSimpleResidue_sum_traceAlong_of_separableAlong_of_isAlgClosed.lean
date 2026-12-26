@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_DifferentialPushPull
-import Definitions.Def_AlgebraicCurve_PolarDifferentials
-import Theorems.Thm_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_perfectField
-import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_DifferentialPushPull
+public import Definitions.Def_AlgebraicCurve_PolarDifferentials
+public import Theorems.Thm_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_perfectField
+public import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_isRegularAt_and_hasSimplePoleAt_and_hasSimpleResidue_sum_traceAlong_of_separableAlong_of_isAlgClosed
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C
@@ -82,7 +87,7 @@ theorem exists_pow_mul_not_mem (v : Place K F) {T : F} (hT : T ∉ v.toValuation
     obtain ⟨b, hb⟩ := hu.exists_right_inv
     have hbF : T⁻¹ * (b : F) = 1 := by
       have := congrArg Subtype.val hb
-      simpa [hy] using this
+      simpa using this
     have hbT : (b : F) = T := by
       calc (b : F) = T * (T⁻¹ * (b : F)) := by rw [← mul_assoc, mul_inv_cancel₀ hT0, one_mul]
         _ = T := by rw [hbF, mul_one]
@@ -108,7 +113,7 @@ theorem exists_pow_mul_not_mem (v : Place K F) {T : F} (hT : T ∉ v.toValuation
 
     have hF : T⁻¹ = ((u : A) : F) * v.uniformizer ^ (k + 1) := by
       have := congrArg Subtype.val hyu'
-      simpa [hy, hϖdef] using this
+      simpa [hϖdef] using this
     have hinv : v.uniformizer⁻¹ = ((u : A) : F) * (v.uniformizer ^ k * T) := by
       have h1 : ((u : A) : F) * (v.uniformizer ^ k * T) * v.uniformizer = 1 := by
         calc ((u : A) : F) * (v.uniformizer ^ k * T) * v.uniformizer
@@ -156,7 +161,7 @@ theorem residue_ne_zero_of_not_mem (v : Place K F) {y : F} (hy : y ∉ v.toValua
   obtain ⟨z, hz⟩ := h0
   have hzF : (z : F) * v.uniformizer = v.uniformizer * y := by
     have := congrArg Subtype.val hz
-    simpa using this
+    exact this
   have hyz : y = (z : F) := by
     have hπ0 : v.uniformizer ≠ 0 := v.uniformizer_ne_zero
     have : v.uniformizer * y = v.uniformizer * (z : F) := by rw [← hzF, mul_comm]
@@ -265,7 +270,7 @@ theorem main [IsAlgClosed K]
     obtain ⟨b, hb⟩ := hunit.exists_right_inv
     have hbF : φ v.uniformizer * (b : F') = 1 := by
       have := congrArg Subtype.val hb
-      simpa using this
+      exact this
     have hπ0 : φ v.uniformizer ≠ 0 := by
       rw [map_ne_zero_iff φ φ.toRingHom.injective]
       exact v.uniformizer_ne_zero

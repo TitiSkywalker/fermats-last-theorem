@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
-import Theorems.Thm_ModularCurve_toricPoint_level_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
+public import Theorems.Thm_ModularCurve_toricPoint_level_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_exists_modularForm_gammaH_qExpansion_eq_smul_prod_toricPoint_sub_rigidDataH1Pow
 
 set_option autoImplicit false
@@ -125,7 +130,7 @@ theorem heckeDiagMatrix_mul_mapGL (hN : N ≠ 0) (γ : SL(2, ℤ)) (e : ℤ) (he
   have he' : ((γ 1 0 : ℤ) : ℝ) = (N : ℝ) * (e : ℝ) := by exact_mod_cast he
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [hN, Matrix.mul_apply, Fin.sum_univ_two, conjUp, he'] <;> ring
+    simp [hN, Matrix.mul_apply, Fin.sum_univ_two, he'] <;> ring
 
 def diagQ (hN : N ≠ 0) : GL (Fin 2) ℚ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero !![(N : ℚ), 0; 0, 1]
@@ -168,7 +173,7 @@ theorem exists_conjUp_mem [NeZero N] (hLM : L ∣ M) (H₁ : Subgroup (ZMod (N ^
     obtain ⟨-, hker⟩ := Subgroup.mem_inf.mp hγH
     rw [MonoidHom.mem_ker] at hker
     have h := congrArg (fun u : (ZMod L)ˣ => (u : ZMod L)) hker
-    simp only [ZMod.unitsMap_val, CohCarrier.val_gamma0Units, Units.val_one] at h
+    simp only [ZMod.unitsMap_val, Units.val_one] at h
     rw [← h]
     change ((γ 1 1 : ℤ) : ZMod L) = ZMod.cast ((((γ : SL(2, ℤ)) 1 1 : ℤ) : ZMod (N ^ 2 * M)))
     rw [ZMod.cast_intCast hLNM]
@@ -186,7 +191,7 @@ theorem exists_conjUp_mem [NeZero N] (hLM : L ∣ M) (H₁ : Subgroup (ZMod (N ^
     rw [hc']; push_cast; rw [ZMod.natCast_self, zero_mul]
   refine Subgroup.mem_inf.mpr ⟨?_, ?_⟩
   · rw [Gamma1_mem]
-    refine ⟨by simpa using ha, by simpa using hd, ?_⟩
+    refine ⟨ha, hd, ?_⟩
     rw [conjUp_apply_one_zero]
     push_cast
     rw [hML, mul_zero, zero_mul]
@@ -371,7 +376,7 @@ theorem toricPoint_one_fst (u : ℂ) :
   by_cases hm : m = 0
   · rw [if_pos hm, if_pos hm]
   · rw [if_neg hm, if_neg hm]
-    simp only [one_dvd, if_true, Nat.div_one]
+    simp only [one_dvd, Nat.div_one]
     congr 1
     exact Nat.sum_div_divisors m (fun e => (e : ℂ) * (u ^ e + u⁻¹ ^ e))
 
@@ -417,7 +422,7 @@ def fold (P r : ℕ) : ℕ := if r % P ≤ P / 2 then r % P else P - r % P
 abbrev genIdx (P p : ℕ) : Finset ℕ := (Finset.Icc 1 (P / 2)).filter (fun i => ¬ p ∣ i)
 
 theorem mem_genIdx {P p a : ℕ} : a ∈ genIdx P p ↔ (1 ≤ a ∧ a ≤ P / 2) ∧ ¬ p ∣ a := by
-  simp [Finset.mem_filter, Finset.mem_Icc]
+  simp [Finset.mem_filter]
 
 variable {P : ℕ}
 

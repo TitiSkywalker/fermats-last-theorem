@@ -1,15 +1,13 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_XOneP_exists_valuationSubring_ringEquiv_stalk_of_ringKrullDim_le_one_twoChartIntegralModel_x1_mul
-import Theorems.Thm_ModularCurve_XOneP_germ_mem_maximalIdeal_and_ringKrullDim_stalk_le_one_of_isGenericPoint_snd_twoChartModel_x1_mul
-import Theorems.Thm_ModularCurve_XOneP_exists_algEquiv_fractionRing_tensorProduct_stalk_of_curveModel_snd_twoChartModel_x1_mul
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicCurve_CurveModel
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_XOneP_exists_valuationSubring_ringEquiv_stalk_of_ringKrullDim_le_one_twoChartIntegralModel_x1_mul
+public import Theorems.Thm_ModularCurve_XOneP_germ_mem_maximalIdeal_and_ringKrullDim_stalk_le_one_of_isGenericPoint_snd_twoChartModel_x1_mul
+public import Theorems.Thm_ModularCurve_XOneP_exists_algEquiv_fractionRing_tensorProduct_stalk_of_curveModel_snd_twoChartModel_x1_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_exists_valuationSubring_algEquiv_fractionRing_tensorProduct_of_curveModel_snd_twoChartModel_x1_mul
 attribute [-instance] TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.jqNModC_one AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0 TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq
@@ -116,10 +114,10 @@ theorem solution
         exact absurd (hle hx') (by exact fun h => hnot (by
           obtain ⟨y, hy, hyx⟩ := (Ideal.mem_map_iff_of_surjective φ φ.surjective).mp h
           exact Ideal.mem_map_of_mem _ (by
-            have : y = x := φ.injective (by simpa using hyx)
+            have : y = x := φ.injective (hyx)
             exact this ▸ hy)))
       obtain ⟨y, hy, hyx⟩ := (Ideal.mem_map_iff_of_surjective φ φ.surjective).mp this
-      have : y = x := φ.injective (by simpa using hyx)
+      have : y = x := φ.injective (hyx)
       exact this ▸ hy
     have heq : q.comap φ = 𝔮₀ :=
       le_antisymm hle' (h𝔮₀.2 ⟨Ideal.comap_isPrime _ _, bot_le⟩ hle')

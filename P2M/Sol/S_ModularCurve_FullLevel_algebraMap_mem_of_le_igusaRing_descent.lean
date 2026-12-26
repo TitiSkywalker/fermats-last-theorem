@@ -1,9 +1,12 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_algebraMap_mem_of_le_igusaRing_descent
 
 set_option autoImplicit false
@@ -49,7 +52,7 @@ theorem exists_poly_coeff_not_dvd (hq : q.Prime) (A : ValuationSubring (Algebrai
       rfl
     rw [h]
     rw [aeval_def] at hPx
-    simpa using hPx
+    exact hPx
   · by_contra hall
     push Not at hall
     have hdvd : C (q : ℤ) ∣ P := (C_dvd_iff_dvd_coeff _ _).mpr hall
@@ -71,7 +74,7 @@ theorem exists_pow_sub_one_mem_maximalIdeal (hq : q.Prime) (A : ValuationSubring
   have hPq0 : P.map (Int.castRingHom (ZMod q)) ≠ 0 := by
     intro h
     have := congrArg (fun r => r.coeff i) h
-    simp only [coeff_map, Int.coe_castRingHom, coeff_zero] at this
+    simp only [coeff_map, Int.coe_castRingHom] at this
     exact hi ((ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp this)
   have hPqx : aeval (residue ↥A x) (P.map (Int.castRingHom (ZMod q))) = 0 := by
     rw [aeval_def, eval₂_map,
@@ -100,9 +103,9 @@ theorem exists_pow_sub_one_mem_maximalIdeal (hq : q.Prime) (A : ValuationSubring
     rw [hn]; exact pow_orderOf_eq_one _
   have h' := congrArg (fun z : (↥(IntermediateField.adjoin (ZMod q) {residue ↥A x}))ˣ =>
       ((z : ↥(IntermediateField.adjoin (ZMod q) {residue ↥A x})) : ResidueField ↥A)) h
-  simp only [Units.val_pow_eq_pow_val, Units.val_mk0, Units.val_one] at h'
+  simp only [Units.val_mk0, Units.val_one] at h'
   rw [← hy]
-  simpa using h'
+  exact h'
 
 end RootsOfUnity
 
@@ -128,7 +131,7 @@ theorem inv_mem_maximalIdeal_of_notMem (V : ValuationSubring F) (b : F) (hb : b 
   have hb0 : b ≠ 0 := fun h => hb (h ▸ V.zero_mem)
   have hw' : b⁻¹ * (w : F) = 1 := by
     have := congrArg (fun z : ↥V => (z : F)) hw
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at this
+    simp only [OneMemClass.coe_one] at this
     exact this
   have hwb : (w : F) = b := by
     calc (w : F) = b * (b⁻¹ * (w : F)) := by rw [← mul_assoc, mul_inv_cancel₀ hb0, one_mul]
@@ -162,12 +165,12 @@ theorem algebraMap_mem_iff_of_gaussPresentation (q : ℕ) [Fact q.Prime] (M' : �
     rw [coeffMap_coeff] at hn
     have hunit : IsUnit (y.coeff n) := (IsLocalRing.residue_ne_zero_iff_isUnit _).mp hn
     have hcoeff := congrArg (fun s : LaurentSeries (AlgebraicClosure ℚ) => s.coeff n) hxy
-    simp only [HahnSeries.coeff_single_zero_mul, coeffMap_coeff] at hcoeff
+    simp only [HahnSeries.coeff_single_zero_mul] at hcoeff
     obtain ⟨b, hb⟩ := hunit.exists_right_inv
     have hz : z = ((x.coeff n * b : ↥A) : AlgebraicClosure ℚ) := by
       have hb' : ((y.coeff n : ↥A) : AlgebraicClosure ℚ) * (b : AlgebraicClosure ℚ) = 1 := by
         have := congrArg (fun a : ↥A => (a : AlgebraicClosure ℚ)) hb
-        simpa using this
+        exact this
       calc z = z * (((y.coeff n : ↥A) : AlgebraicClosure ℚ) * (b : AlgebraicClosure ℚ)) := by
               rw [hb', mul_one]
         _ = (z * ((y.coeff n : ↥A) : AlgebraicClosure ℚ)) * (b : AlgebraicClosure ℚ) := by ring

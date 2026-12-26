@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
 
 set_option autoImplicit false
@@ -62,7 +68,7 @@ theorem solution
       refine ⟨1, fun z hz => ?_⟩
       have hz' : Valued.v (z - y) < 1 := by
         have h := hz
-        simp only [Set.mem_setOf_eq, Units.val_one] at h
+        simp only [Units.val_one] at h
         exact (Valuation.restrict_lt_one_iff Valued.v).1 h
       show Valued.v (z - x) < 1
       calc Valued.v (z - x) = Valued.v (z - y + (y - x)) := by rw [sub_add_sub_cancel]

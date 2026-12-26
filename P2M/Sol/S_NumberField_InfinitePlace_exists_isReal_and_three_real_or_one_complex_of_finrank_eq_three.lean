@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_InfinitePlace_exists_isReal_and_three_real_or_one_complex_of_finrank_eq_three
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem solution
     refine ⟨x, hreal x, Or.inl ⟨y, z, hreal y, hreal z, hxy, hxz, hyz, fun w => ?_⟩⟩
     have hw : w ∈ (Finset.univ : Finset (InfinitePlace K)) := Finset.mem_univ w
     rw [hu] at hw
-    simpa [Finset.mem_insert, Finset.mem_singleton] using hw
+    simpa [Finset.mem_insert] using hw
   ·
     have hr1 : NumberField.InfinitePlace.nrRealPlaces K = 1 := by omega
     have hR : Fintype.card {w : InfinitePlace K // w.IsReal} = 1 := hr1

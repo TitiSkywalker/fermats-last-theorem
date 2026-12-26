@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HenselianLocalRing_of_moduleFinite_of_isLocalRing
 
 set_option autoImplicit false
@@ -147,7 +152,7 @@ theorem main (R : Type u) [CommRing R] [HenselianLocalRing R]
     set B := (AdjoinRoot.powerBasis' hf).basis with hB
     have hcoord : ∀ i, s * B.repr e₀ i = 0 := fun i => by
       have := congrArg (fun v => B.repr v i) hse
-      simp only [map_smul, map_zero, Finsupp.smul_apply, Finsupp.coe_zero, Pi.zero_apply, smul_eq_mul] at this
+      simp only [map_smul, map_zero, Finsupp.coe_zero, Pi.zero_apply, smul_eq_mul] at this
       exact this
 
     have hex : ∃ i, B.repr e₀ i ∉ maximalIdeal S := by
@@ -187,5 +192,4 @@ open HensFinAux in
 theorem solution
     {R : Type u} [CommRing R] [HenselianLocalRing R]
     {S : Type v} [CommRing S] [IsLocalRing S] [Algebra R S] [Module.Finite R S] :
-    HenselianLocalRing S := by
-  exact { is_henselian := fun f hf a₀ h₁ h₂ => HensFinAux.main R f hf a₀ h₁ h₂ }
+    HenselianLocalRing S := { is_henselian := fun f hf a₀ h₁ h₂ => HensFinAux.main R f hf a₀ h₁ h₂ }

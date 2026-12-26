@@ -1,22 +1,14 @@
-import Mathlib.RingTheory.IntegralClosure.GoingDown
-import Mathlib.RingTheory.Polynomial.IsIntegral
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.RingTheory.Algebraic.Basic
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Algebra.CharP.Basic
-import Mathlib.Data.Int.CharZero
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.IntegralClosure.GoingDown
+public import Mathlib.RingTheory.Polynomial.IsIntegral
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_exists_unique_valueHom
 
 set_option autoImplicit false
@@ -36,8 +28,7 @@ private theorem closureConstantsAdjoin_eq_range_aeval (x : F) :
   · rw [Subring.closure_le]
     rintro y (⟨a, rfl⟩ | rfl)
     · refine ⟨C a, ?_⟩
-      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_C, RingHom.coe_comp,
-        Function.comp_apply]
+      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_C, Function.comp_apply]
       rfl
     · exact ⟨X, by simp⟩
   · rintro y ⟨p, rfl⟩
@@ -160,7 +151,7 @@ private theorem _root_.AlgebraicCurve.Place.algebraMap_mem_nonunits_iff (a : K) 
     · exact (map_eq_zero _).mp h0
     · exact absurd (by simpa using w.algebraMap_mem a⁻¹) hinv
   · rintro rfl
-    simp [ZeroMemClass.zero_mem]
+    simp
 
 p2m_export "AlgebraicCurve.Place" "algebraMap_mem_nonunits_iff"
 
@@ -223,7 +214,7 @@ private theorem _root_.AlgebraicCurve.Place.hasValueAt_of_ord_pos {f : F} {a : K
 p2m_export "AlgebraicCurve.Place" "hasValueAt_of_ord_pos"
 
 private theorem _root_.AlgebraicCurve.Place.hasValueAt_algebraMap (a : K) : w.HasValueAt (algebraMap K F a) a := by
-  simp [HasValueAt, ZeroMemClass.zero_mem]
+  simp [HasValueAt]
 
 p2m_export "AlgebraicCurve.Place" "hasValueAt_algebraMap"
 
@@ -298,7 +289,7 @@ private theorem _root_.AlgebraicCurve.Place.HasValueAt.inv {f : F} {a : K} (hf :
     ha (hf.unique ((w.hasValueAt_zero_iff f).mpr hfn))
   have hfinv : f⁻¹ ∈ w.toValuationSubring := by
     by_contra hne
-    exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (by simpa using hne)))
+    exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (hne)))
   have hprod : (f - algebraMap K F a) * (f⁻¹ * algebraMap K F a⁻¹)
       ∈ w.toValuationSubring.nonunits :=
     w.mul_mem_nonunits hf (mul_mem hfinv (w.algebraMap_mem _))
@@ -519,7 +510,7 @@ private theorem _root_.AlgebraicCurve.Place.mem_compSubring_or_inv_mem (hw : Fun
         exact hc0 (hc.unique ((w.hasValueAt_zero_iff f).mpr hfn))
       have hfinv : f⁻¹ ∈ w.toValuationSubring := by
         by_contra hne
-        exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (by simpa using hne)))
+        exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (hne)))
       refine ⟨⟨c⁻¹, hcA'⟩, ?_⟩
 
       have hprod : (f - algebraMap K F c) * (f⁻¹ * algebraMap K F c⁻¹)
@@ -927,7 +918,7 @@ private theorem algebraMap_mem_of_dominating {K : Type*} [Field K] [Algebra K F]
     have hc0 : c ≠ 0 := fun h => hc (h ▸ A.zero_mem)
 
     have hnot : (⟨algebraMap K F (c⁻¹ : K), hconst ⟨c⁻¹, hcinv⟩⟩ : B) ∉ 𝔭 := fun h =>
-      inv_ne_zero hc0 (by simpa using congrArg Subtype.val (hbot ⟨c⁻¹, hcinv⟩ h))
+      inv_ne_zero hc0 (congrArg Subtype.val (hbot ⟨c⁻¹, hcinv⟩ h))
     have hnu : algebraMap K F c⁻¹ ∉ O.nonunits := fun h => hnot ((hdom _).mp h)
     rw [map_inv₀, ValuationSubring.inv_mem_nonunits_iff, not_or] at hnu
     exact not_not.mp hnu.2
@@ -1144,7 +1135,7 @@ private theorem _root_.ValuationSubring.map_eq_zero_of_rat_mem_maximalIdeal (ℓ
       exact (IsLocalRing.mem_maximalIdeal _).mp hnum_mem hu
     have h1 : (ℓ : ℤ) ∣ (Int.gcd r.num (r.den : ℤ) : ℤ) := Int.dvd_coe_gcd hℓnum h
     have hg : Int.gcd r.num (r.den : ℤ) = 1 := by
-      simpa [Int.gcd, Int.natAbs_natCast] using r.reduced
+      simpa [Int.gcd] using r.reduced
     rw [hg] at h1
     have := Int.eq_one_of_dvd_one (by positivity) h1
     have hℓ1 : ℓ = 1 := by exact_mod_cast this
@@ -1208,7 +1199,7 @@ private theorem _root_.ValuationSubring.ker_eq_maximalIdeal_of_isAlgebraic [Alge
   rw [RingHom.mem_ker]
   rcases eq_or_ne x 0 with rfl | hx0
   · exact map_zero red
-  have hxK : (x : K) ≠ 0 := by simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hx0
+  have hxK : (x : K) ≠ 0 := by simpa [ZeroMemClass.coe_eq_zero] using hx0
   obtain ⟨p, hp0, hpx⟩ := Algebra.IsAlgebraic.isAlgebraic (R := ℚ) (x : K)
   obtain ⟨n, hn, r, hr0, hval⟩ :=
     A.exists_pow_valuation_eq_of_isRoot (algebraMap ℚ K) hxK hp0 (by rwa [← aeval_def])
@@ -1474,7 +1465,7 @@ private theorem exists_place_centre_comap_eq [IsAlgClosed K] (A : ValuationSubri
   have h𝔭ne : 𝔭 ≠ ⊥ := by
     intro h
     rw [h, Ideal.mem_bot] at hj𝔭
-    exact hj_ne (by simpa using congrArg Subtype.val hj𝔭)
+    exact hj_ne (congrArg Subtype.val hj𝔭)
 
   obtain ⟨O, hle, hdom⟩ := Subring.exists_valuationSubring_dominating 𝔭
   have hne : O ≠ ⊤ := Subring.ne_top_of_dominating hdom h𝔭ne
@@ -1674,5 +1665,4 @@ theorem solution {K F : Type*} [Field K] [Field F]
     (w : AlgebraicCurve.Place K F)
     (hw : ∃ a : A, g - algebraMap K F (a : K) ∈ w.toValuationSubring.nonunits) :
     ∃! φ : B₀ →+* A, ∀ b : B₀,
-      (b : F) - algebraMap K F ((φ b : A) : K) ∈ w.toValuationSubring.nonunits := by
-  exact w.exists_unique_valueHom A g B₀ hint hw
+      (b : F) - algebraMap K F ((φ b : A) : K) ∈ w.toValuationSubring.nonunits := w.exists_unique_valueHom A g B₀ hint hw

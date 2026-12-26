@@ -1,20 +1,23 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_KatzLevelPUniversal
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_projModelStrCR_isProper
-import Theorems.Thm_WeierstrassProjModel_exists_relativeGroupLaw_one_eq_zeroSect_isPointsEval_of_isUnit
-import Theorems.Thm_WeierstrassProjModel_exists_isPointsEval_apply_eq_some_of_eq_comp_zChartInclusion_of_isDomain
-import Theorems.Thm_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
-import Theorems.Thm_ModularCurve_LevelP_TorsionPointRing_exists_ringHom_apply_torsionPt_eq
-import Theorems.Thm_WeierstrassProjModel_exists_zChartAway_equiv_coordinateRing
-import Theorems.Thm_WeierstrassProjModel_RelativeGroupLaw_exists_isOriginChartSection_iff_one_eq_kwZeroSect
-import Theorems.Thm_WeierstrassProjModel_RelativeGroupLaw_isReduced_schemeKer_of_isPointsEval_of_isUnit
-import Theorems.Thm_ModularCurve_LevelP_TorsionPointRing_isReduced_of_isUnit
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_isPullback_comp_nsmul_isSectionThrough_iff_of_one_eq_kwZeroSect
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_ModularCurve_KatzLevelPUniversal
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_projModelStrCR_isProper
+public import Theorems.Thm_WeierstrassProjModel_exists_relativeGroupLaw_one_eq_zeroSect_isPointsEval_of_isUnit
+public import Theorems.Thm_WeierstrassProjModel_exists_isPointsEval_apply_eq_some_of_eq_comp_zChartInclusion_of_isDomain
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
+public import Theorems.Thm_ModularCurve_LevelP_TorsionPointRing_exists_ringHom_apply_torsionPt_eq
+public import Theorems.Thm_WeierstrassProjModel_RelativeGroupLaw_exists_isOriginChartSection_iff_one_eq_kwZeroSect
+public import Theorems.Thm_WeierstrassProjModel_RelativeGroupLaw_isReduced_schemeKer_of_isPointsEval_of_isUnit
+public import Theorems.Thm_ModularCurve_LevelP_TorsionPointRing_isReduced_of_isUnit
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_isPullback_comp_nsmul_isSectionThrough_iff_of_one_eq_kwZeroSect
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_nsmul_eq_one_iff_eval_prePsi_eq_zero_of_isSectionThrough
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-simp] WeierstrassProjModel.kw_lrThird_substHom_X compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two GoodReductionJacobian.schemeHomOverComp_coe NeronModelInfra.schemeHomOverEquivOverHom_apply GoodReductionJacobian.RelativeGroupLaw.mk.sizeOf_spec NeronModelInfra.schemeHomOverEquivOverHom_symm_apply NeronModelInfra.overHomToSchemeHomOver_coe GoodReductionJacobian.RelativeGroupLaw.mk.injEq
@@ -36,7 +39,7 @@ theorem genericCurve_Δ_ne_zero : (LevelP.genericCurve).Δ ≠ 0 := by
   have h2 := congrArg (MvPolynomial.eval (fun i : Fin 5 => if i = 4 then (1 : ℤ) else 0)) h
   rw [← WeierstrassCurve.map_Δ, map_zero] at h2
   revert h2
-  simp [LevelP.genericCurve, WeierstrassCurve.map, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
+  simp [LevelP.genericCurve, WeierstrassCurve.map, WeierstrassCurve.Δ, WeierstrassCurve.b₄,
     WeierstrassCurve.b₆, WeierstrassCurve.b₈]
 
 theorem pDelta_ne_zero (ℓ : ℕ) (hℓ : ℓ ≠ 0) : LevelP.pDelta ℓ ≠ 0 := by
@@ -140,14 +143,12 @@ theorem exists_equiv :
   refine ⟨f, hbij, ?_, ?_, ?_⟩
   · intro t
     exact RingHom.congr_fun hcomp t
-  · have hb : (X 0 : MvPolynomial (Fin 3) B) ∈ MvPolynomial.homogeneousSubmodule (Fin 3) B (1 • 1) := by
-      simpa using (MvPolynomial.isHomogeneous_X B (0 : Fin 3))
+  · have hb : (X 0 : MvPolynomial (Fin 3) B) ∈ MvPolynomial.homogeneousSubmodule (Fin 3) B (1 • 1) := (MvPolynomial.isHomogeneous_X B (0 : Fin 3))
     have := hmk 1 (X 0) hb
-    (first | exact this | simpa [xOverZ] using this | (have h__ := this; simp [xOverZ] at h__; exact h__))
-  · have hb : (X 1 : MvPolynomial (Fin 3) B) ∈ MvPolynomial.homogeneousSubmodule (Fin 3) B (1 • 1) := by
-      simpa using (MvPolynomial.isHomogeneous_X B (1 : Fin 3))
+    (first | exact this | simpa using this | (have h__ := this; simp at h__; exact h__))
+  · have hb : (X 1 : MvPolynomial (Fin 3) B) ∈ MvPolynomial.homogeneousSubmodule (Fin 3) B (1 • 1) := (MvPolynomial.isHomogeneous_X B (1 : Fin 3))
     have := hmk 1 (X 1) hb
-    (first | exact this | simpa [yOverZ] using this | (have h__ := this; simp [yOverZ] at h__; exact h__))
+    (first | exact this | simpa using this | (have h__ := this; simp at h__; exact h__))
 
 theorem specMap_comp_zChartι_comp_str {T : Type u} [CommRing T] (χ : ZChartRing V →+* T) :
     (Spec.map (CommRingCat.ofHom χ) ≫ zChartι V) ≫ projModelStrCR V =
@@ -256,7 +257,7 @@ theorem equation_chart {T : Type u} [CommRing T] (χ : ZChartRing V →+* T) :
   have h0 : (χ.comp e.symm.toRingHom) (mkCR V V.toAffine.polynomial) = 0 := by
     rw [Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _), map_zero]
   have := congrArg (fun φ : Polynomial (Polynomial B) →+* T => φ V.toAffine.polynomial) hg
-  simp only [RingHom.coe_comp, Function.comp_apply] at this h0
+  simp only [RingHom.coe_comp] at this h0
   have h3 : Polynomial.evalEval (χ (xOverZ V)) (χ (yOverZ V))
       ((Polynomial.mapRingHom (Polynomial.mapRingHom (χ.comp (toChart V)))) V.toAffine.polynomial) =
       χ (e.symm.toRingHom (mkCR V V.toAffine.polynomial)) := this.symm

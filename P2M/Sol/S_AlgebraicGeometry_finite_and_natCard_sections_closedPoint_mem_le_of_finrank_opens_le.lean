@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_AlgebraicGeometry_finite_and_natCard_sections_le_of_finrank_specialFibre_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_AlgebraicGeometry_finite_and_natCard_sections_le_of_finrank_specialFibre_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_finite_and_natCard_sections_closedPoint_mem_le_of_finrank_opens_le
 
 set_option autoImplicit false
@@ -97,8 +102,7 @@ theorem solution
   have hUV : π ⁻¹ᵁ U = V := by
     ext y
     change y ∈ π.base ⁻¹' (U : Set X) ↔ y ∈ (V : Set Y)
-    simp only [U, TopologicalSpace.Opens.coe_iSup, Set.preimage_iUnion, Set.mem_iUnion, hWy,
-      Set.mem_singleton_iff]
+    simp only [U, TopologicalSpace.Opens.coe_iSup, Set.preimage_iUnion, Set.mem_iUnion, hWy]
     exact ⟨fun ⟨v, hv⟩ => hv ▸ v.2, fun hy => ⟨⟨y, hy⟩, rfl⟩⟩
   haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated g
   haveI : QuasiCompact U.ι := quasiCompact_ι U (by

@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CriticalIndexChart
-import Definitions.Def_CerednikDrinfeld_CritChartEndMatrix
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isCompl_lieZero_lieOne
-import Theorems.Thm_MvFormalGroup_CartierModule_eq_of_map_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CriticalIndexChart
+public import Definitions.Def_CerednikDrinfeld_CritChartEndMatrix
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isCompl_lieZero_lieOne
+public import Theorems.Thm_MvFormalGroup_CartierModule_eq_of_map_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_CritChart_exists_basis_coe_eq_and_injective_endMatrix_of_forall_existsUnique_of_isCompl
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 
@@ -39,7 +44,7 @@ theorem exists_cast_eq_of_pow_eq {c : B} (hc : c ^ p = c) :
   have hf0 : f ≠ 0 := by
     intro h
     have := congrArg (fun q : B[X] => q.coeff p) h
-    simp only [hf, coeff_sub, coeff_X_pow, if_true, coeff_X, coeff_zero] at this
+    simp only [hf, coeff_sub, if_true, coeff_X, coeff_zero] at this
     rw [if_neg (Nat.ne_of_lt hp1)] at this
     simp at this
   have hdeg : f.natDegree ≤ p := by

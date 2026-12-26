@@ -1,13 +1,16 @@
-import Definitions.Def_GaloisRep_Flat
-import Mathlib.RingTheory.Artinian.Ring
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.LinearAlgebra.TensorProduct.Quotient
-import Mathlib.LinearAlgebra.Projection
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
-import Theorems.Thm_GaloisRepAdic_exists_basis_iSup_range_sub_one_eq_span_of_isOrdinaryAt_of_detIsCyclotomic
-import Theorems.Thm_GaloisRepAdic_iSup_map_levelAction_sub_id_inf_eq_of_finiteFlat_level
-import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_baseChangeAlong
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Mathlib.RingTheory.Artinian.Ring
+public import Mathlib.RingTheory.LocalRing.Module
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
+public import Theorems.Thm_GaloisRepAdic_exists_basis_iSup_range_sub_one_eq_span_of_isOrdinaryAt_of_detIsCyclotomic
+public import Theorems.Thm_GaloisRepAdic_iSup_map_levelAction_sub_id_inf_eq_of_finiteFlat_level
+public import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_baseChangeAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_isOrdinaryAt_of_isFlatAt_of_isOrdinaryAt_ofResidualGaloisRep_residual_of_finite
 attribute [-instance] instIsScalarTowerTensorProduct_definitions AlgebraicClosure.Rat.isGalois
 attribute [-simp] closureCounit_apply genericFibreAlgHom_tmul tensorInclusion_closureComul coe_closureAntipode_apply tensorToGenericFibre_tmul tensorInclusion_tmul mem_flatClosure_iff
@@ -26,7 +29,7 @@ theorem eq_bot_of_finrank_zero {A : Type} [CommRing A] [Nontrivial A]
   haveI : Subsingleton W := b.repr.toEquiv.subsingleton
   exact (Submodule.eq_bot_iff _).mpr fun x hx => by
     have : (⟨x, hx⟩ : W) = 0 := Subsingleton.elim _ _
-    simpa using congrArg Subtype.val this
+    exact congrArg Subtype.val this
 
 theorem conj_mem_inertiaSubgroupIn_aux (P : ValuationSubring (AlgebraicClosure ℚ))
     (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hσ : σ ∈ P.decompositionSubgroup ℚ)
@@ -53,7 +56,7 @@ theorem split_lemma {A : Type} [CommRing A] [IsLocalRing A] [Finite A]
     intro x y hxy
     have : φ (x - y : V) = 0 := by
       have := congrArg Subtype.val hxy
-      simpa [φJ, map_sub, sub_eq_zero] using this
+      simpa [φJ, sub_eq_zero] using this
     exact Subtype.ext (sub_eq_zero.mp (hinj _ (J.sub_mem x.2 y.2) this))
   haveI : Finite J := Finite.of_injective _ Subtype.val_injective
   have hφJbij : Function.Bijective φJ := Finite.injective_iff_bijective.mp hφJinj
@@ -98,7 +101,7 @@ theorem split_lemma {A : Type} [CommRing A] [IsLocalRing A] [Finite A]
   refine ⟨b, ?_⟩
   have hb0 : b 0 = (bJ 0 : V) := by
     have : ((finSumFinEquiv (m := 1) (n := 1)).symm (0 : Fin 2)) = Sum.inl (0 : Fin 1) := by decide
-    simp [b, Module.Basis.reindex_apply, this, Module.Basis.prod_apply, eVK,
+    simp [b, Module.Basis.reindex_apply, this, eVK,
       Submodule.coe_prodEquivOfIsCompl']
   rw [hb0]
   apply le_antisymm
@@ -106,10 +109,10 @@ theorem split_lemma {A : Type} [CommRing A] [IsLocalRing A] [Finite A]
     have hrepr := bJ.mem_span (⟨x, hx⟩ : J)
     have : (⟨x, hx⟩ : J) ∈ A ∙ bJ 0 := by
       have hr : Set.range bJ = {bJ 0} := by
-        ext y; simp [Fin.exists_fin_one, eq_comm]
+        ext y; simp [eq_comm]
       simpa [hr] using bJ.mem_span ⟨x, hx⟩
     obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp this
-    exact Submodule.mem_span_singleton.mpr ⟨a, by simpa using congrArg Subtype.val ha⟩
+    exact Submodule.mem_span_singleton.mpr ⟨a, congrArg Subtype.val ha⟩
   · rw [Submodule.span_singleton_le_iff_mem]
     exact (bJ 0).2
 
@@ -145,7 +148,7 @@ theorem residual_facts {A : Type} [CommRing A] [IsLocalRing A] (p : ℕ) [Fact p
   have hσ₀b : ρb.ρ σ₀ (bb 0) = (2 : ResidueField A) • bb 0 := by
     have h3 := hωb σ₀ hσ₀ 2 (fun μ hμ => by
       have h4 := hσ₀μ μ (by simpa using hμ); rwa [hval] at h4)
-    simpa using h3
+    exact h3
 
   let π : ρ.V →+ ρb.V :=
     { toFun := fun v => ((1 : ResidueField A) ⊗ₜ[A] v : ResidueField A ⊗[A] ρ.V)
@@ -211,7 +214,7 @@ theorem residual_facts {A : Type} [CommRing A] [IsLocalRing A] (p : ℕ) [Fact p
         (fun x y hx hy => by rw [hx, hy, add_zero])
       intro hσ w hw
       obtain ⟨u, rfl⟩ := hw
-      simpa using htriv σ hσ u
+      exact htriv σ hσ u
     rw [hJb] at hbot
     have : bb 0 = 0 := by
       have hm : bb 0 ∈ (ResidueField A) ∙ bb 0 := Submodule.mem_span_singleton_self _
@@ -239,7 +242,7 @@ theorem residual_facts {A : Type} [CommRing A] [IsLocalRing A] (p : ℕ) [Fact p
     have h1mem := hall (bb 1)
     obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp h1mem
     have := congrArg (fun w => bb.repr w 1) hc
-    simp [Module.Basis.repr_self] at this
+    simp at this
 
 theorem kf_step {A : Type} [CommRing A] [IsLocalRing A] [Finite A] (p : ℕ) [Fact p.Prime]
     (hp2 : p ≠ 2) (ρ : GaloisRepAdic A) (hpA : (p : A) ∈ maximalIdeal A) (hflat : ρ.IsFlatAt p)

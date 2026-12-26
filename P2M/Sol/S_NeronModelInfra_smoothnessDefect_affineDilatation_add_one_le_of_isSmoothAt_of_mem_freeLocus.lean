@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_WeakNeronModel
-import Definitions.Def_NeronModelInfra_SmoothnessDefect
-import Definitions.Def_RingTheory_AffineDilatation
-import Theorems.Thm_AffineDilatation_exists_algHom_isLocalization_map
-import Theorems.Thm_AffineDilatation_isSMulRegular_and_map_eq_span_singleton
-import Theorems.Thm_IsDiscreteValuationRing_length_torsion_quotient_add_finrank_le_of_sq_smul_le_prod
-import Theorems.Thm_KaehlerDifferential_nonempty_baseChange_linearEquiv_quotient_span_tmul_D_of_surjective
-import Theorems.Thm_Algebra_exists_smooth_surjective_localizationAway_basis_kaehlerDifferential_comap_eq_span
-import Theorems.Thm_NeronModelInfra_le_sq_of_linearIndependent_tmul_D_of_forall_indexOne
-import Theorems.Thm_AffineDilatation_exists_basis_kaehlerDifferential_of_smooth_of_basis
-import Theorems.Thm_AffineDilatation_exists_algHom_surjective_ker_iff_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_WeakNeronModel
+public import Definitions.Def_NeronModelInfra_SmoothnessDefect
+public import Definitions.Def_RingTheory_AffineDilatation
+public import Theorems.Thm_AffineDilatation_exists_algHom_isLocalization_map
+public import Theorems.Thm_IsDiscreteValuationRing_length_torsion_quotient_add_finrank_le_of_sq_smul_le_prod
+public import Theorems.Thm_KaehlerDifferential_nonempty_baseChange_linearEquiv_quotient_span_tmul_D_of_surjective
+public import Theorems.Thm_Algebra_exists_smooth_surjective_localizationAway_basis_kaehlerDifferential_comap_eq_span
+public import Theorems.Thm_NeronModelInfra_le_sq_of_linearIndependent_tmul_D_of_forall_indexOne
+public import Theorems.Thm_AffineDilatation_exists_basis_kaehlerDifferential_of_smooth_of_basis
+public import Theorems.Thm_AffineDilatation_exists_algHom_surjective_ker_iff_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_smoothnessDefect_affineDilatation_add_one_le_of_isSmoothAt_of_mem_freeLocus
 
 set_option autoImplicit false
@@ -287,7 +291,7 @@ theorem solution
     exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ hclaim)
   have hIJ : RingHom.ker (algebraMap C Ag) ≤ JC := by
     rw [← hJC]; exact fun f hf => by
-      simp only [Ideal.mem_comap, RingHom.mem_ker] at hf ⊢; rw [hf]; exact Ideal.zero_mem _
+      simp only [Ideal.mem_comap] at hf ⊢; rw [hf]; exact Ideal.zero_mem _
   have hIJ2 : RingHom.ker (algebraMap C Ag) ≤ JC ^ 2 :=
     NeronModelInfra.le_sq_of_linearIndependent_tmul_D_of_forall_indexOne π hπ hθ z hIJ hlin hNC
 
@@ -513,7 +517,7 @@ theorem solution
   have hKC : (κ'.toLinearMap.comp Φ) = Dm.comp κ.toLinearMap := by
     refine bF.ext fun k => ?_
     rcases k with i | j
-    · simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    · simp only [LinearMap.comp_apply]
       have h1 : Φ (bF (Sum.inl i)) = bF' (Sum.inl i) := by
         rw [Algebra.TensorProduct.basis_apply, hΦ, hmap_y, (Algebra.TensorProduct.basis_apply b' _).symm]
       change κ' (Φ (bF (Sum.inl i))) = Dm (κ (bF (Sum.inl i)))
@@ -532,9 +536,9 @@ theorem solution
       change π' • e0 (bF'.equivFun (bF' (Sum.inr j))) = Dm (e0 (bF.equivFun (bF (Sum.inr j))))
       refine Prod.ext (funext fun i' => ?_) (funext fun j' => ?_)
       · simp only [Module.Basis.equivFun_apply, Module.Basis.repr_self, he0, hDmap]
-        try simp [Finsupp.single_apply, Prod.smul_mk, Pi.smul_apply, smul_ite]
+        try simp [Finsupp.single_apply, Pi.smul_apply, smul_ite]
       · simp only [Module.Basis.equivFun_apply, Module.Basis.repr_self, he0, hDmap]
-        try simp [Finsupp.single_apply, Prod.smul_mk, Pi.smul_apply, smul_ite]
+        try simp [Finsupp.single_apply, Pi.smul_apply, smul_ite]
   have hKC' : ∀ x, κ' (Φ x) = Dm (κ x) := fun x => congrArg (fun L => L x) hKC |> fun h => by
     simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe] using h
 
@@ -573,7 +577,7 @@ theorem solution
     exact Submodule.smul_mem_smul (Ideal.mem_span_singleton_self _) trivial
   have hDm_inj : Function.Injective Dm := by
     rintro ⟨u, w⟩ ⟨u', w'⟩ h
-    simp only [Dm, LinearMap.prodMap_apply, LinearMap.id_apply, LinearMap.smul_apply, Prod.mk.injEq] at h
+    simp only [Dm, LinearMap.prodMap_apply, LinearMap.id_apply, Prod.mk.injEq] at h
     obtain ⟨rfl, h2⟩ := h
     have : w = w' := smul_right_injective (Fin n → R') hπ'ne h2
     rw [this]

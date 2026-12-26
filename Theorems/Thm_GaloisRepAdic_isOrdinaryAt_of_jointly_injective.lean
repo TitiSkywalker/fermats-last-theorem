@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
-import P2M.Sol.S_GaloisRepAdic_isOrdinaryAt_of_jointly_injective
+module
+public import Definitions.Def_GaloisRep_LocalConditions
+public import P2M.Util
+public import P2M.Sol.S_GaloisRepAdic_isOrdinaryAt_of_jointly_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem GaloisRepAdic.isOrdinaryAt_of_jointly_injective {P A B : Type} [CommRing P]
     [IsLocalRing P] [CommRing A] [IsLocalRing A] [CommRing B] [IsLocalRing B]

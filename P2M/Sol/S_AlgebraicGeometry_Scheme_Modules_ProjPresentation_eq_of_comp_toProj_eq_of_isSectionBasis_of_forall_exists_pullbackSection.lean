@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_pullbackSection_eq_zero_iff_appLE_sum_mul_eq_zero
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_eq_of_comp_toProj_eq_of_isSectionBasis_of_forall_exists_pullbackSection_of_comp_eq_id
-import Theorems.Thm_AlgebraicGeometry_exists_hom_spec_dualNumber_fst_eq_and_snd_eq_sub
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_pullbackSection_eq_zero_iff_appLE_sum_mul_eq_zero
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_eq_of_comp_toProj_eq_of_isSectionBasis_of_forall_exists_pullbackSection_of_comp_eq_id
+public import Theorems.Thm_AlgebraicGeometry_exists_hom_spec_dualNumber_fst_eq_and_snd_eq_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_eq_of_comp_toProj_eq_of_isSectionBasis_of_forall_exists_pullbackSection
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app
@@ -79,7 +84,7 @@ theorem ΓSpecIso_appLE_appLE_ΓSpecIso_inv {R B : Type u} [CommRing R] [CommRin
       (Scheme.ΓSpecIso (CommRingCat.of B)).hom = CommRingCat.ofHom (algebraMap R B) := by
     rw [Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc]
   have key' := congrArg (fun m : CommRingCat.of R ⟶ CommRingCat.of B => m.hom r) key
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at key'
+  simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at key'
   rw [e1, appLE_hom_eq_of_eq hT ⊤ ⊤ _ le_top, appLE_top_hom_eq]
   exact key'
 
@@ -164,7 +169,7 @@ theorem solution
     intro j
     show (Scheme.ΓSpecIso (CommRingCat.of (DualNumber k))).hom.hom ((P.appLE (𝔓.toProj ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) k) (MvPolynomial.X i)) ⊤ hPU).hom (uu j)) =
       (Scheme.ΓSpecIso (CommRingCat.of (DualNumber k))).hom.hom ((Q.appLE (𝔓.toProj ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) k) (MvPolynomial.X i)) ⊤ hQU).hom (uu j))
-    simp only [uu]
+    simp only
     rw [appLE_hom_app P 𝔓.toProj _ ⊤ hPU, appLE_hom_app Q 𝔓.toProj _ ⊤ hQU, appLE_hom_eq_of_eq h]
 
   have hPκ : ∀ j, EP (κ j) = algebraMap k (DualNumber k) (c j) := fun j =>

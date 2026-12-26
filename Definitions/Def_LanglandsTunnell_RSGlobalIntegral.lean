@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_AutomorphicForm_SmoothingKernel
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +23,7 @@ theorem iotaGL_transposeInvN {A : Type*} [CommRing A] (g : GL (Fin 2) A) :
   change embedMat2 _ = (((iotaGL g)⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ
   rw [← map_inv, coe_iotaGL, coe_transposeInvN]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 attribute [local instance] NumberField.AdelicHaar.glBorel
 attribute [local instance] NumberField.AdelicHaar.borelSpace_glBorel

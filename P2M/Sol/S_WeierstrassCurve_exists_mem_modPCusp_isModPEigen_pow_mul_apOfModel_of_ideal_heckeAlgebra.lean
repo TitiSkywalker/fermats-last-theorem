@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_IntegralStructure
-import Theorems.Thm_CuspForm_mem_intLattice_iff
-import Theorems.Thm_CuspForm_intLattice_fg
-import Theorems.Thm_CuspForm_mem_intLattice_of_mem_heckeAlgebra
-import Theorems.Thm_CuspForm_HasIntegralStructure_eq_zero_of_forall_mem_intLattice
-import Theorems.Thm_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import Theorems.Thm_E34D_exists_ringHom_algebraicClosure_ker_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Theorems.Thm_CuspForm_mem_intLattice_iff
+public import Theorems.Thm_CuspForm_intLattice_fg
+public import Theorems.Thm_CuspForm_mem_intLattice_of_mem_heckeAlgebra
+public import Theorems.Thm_CuspForm_HasIntegralStructure_eq_zero_of_forall_mem_intLattice
+public import Theorems.Thm_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra
+public import Theorems.Thm_E34D_exists_ringHom_algebraicClosure_ker_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_mem_modPCusp_isModPEigen_pow_mul_apOfModel_of_ideal_heckeAlgebra
 
 set_option autoImplicit false
@@ -175,7 +178,7 @@ noncomputable def σ {S₀ : Set ℕ} (hk : 1 ≤ k) :
 
 theorem σ_apply {S₀ : Set ℕ} (hk : 1 ≤ k) (t : heckeAlgebra N' k S₀) (g : Module.Dual ℤ (L N' k))
     (f : L N' k) : σ hk t g f = g (actL hk t f) := by
-  simp [σ, LinearMap.dualMap_apply]
+  simp [σ]
 
 theorem ic_heckeT {S₀ : Set ℕ} (hk : 1 ≤ k) (hk2 : 2 ≤ k) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N')
     (hℓS : ℓ ∉ S₀) (f : L N' k) (n : ℕ) :
@@ -254,7 +257,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (W : WeierstrassCurve ℤ)
       intro g
       have h1 : σ hk1 t g (⟨f, hf⟩ : L N' k) = 0 := by rw [ht, LinearMap.zero_apply, LinearMap.zero_apply]
       rwa [σ_apply] at h1
-    simpa using congrArg (fun x : L N' k => (x : V N' k)) hzero
+    exact congrArg (fun x : L N' k => (x : V N' k)) hzero
   obtain ⟨Λ, hΛ0, hΛ⟩ :=
     E34Eig.exists_addMonoidHom_semilinear_of_ringHom (σ hk1 (S₀ := S₀)) hfaith θ h𝔪ₖ hθ0
 

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_star_mem_and_exists_int_trd_nrd
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem isIntegral_of_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ)
 theorem quad_rel (x : ℍ[ℚ, a, b]) :
     x * x - (trd x) • x + (nrd x) • (1 : ℍ[ℚ, a, b]) = 0 := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  ext <;> simp [trd, nrd, QuaternionAlgebra.mk_mul_mk] <;> ring
+  ext <;> simp [trd, QuaternionAlgebra.mk_mul_mk] <;> ring
 
 noncomputable def redPoly (x : ℍ[ℚ, a, b]) : ℚ[X] := X ^ 2 - C (trd x) * X + C (nrd x)
 
@@ -51,10 +57,10 @@ theorem redPoly_monic (x : ℍ[ℚ, a, b]) : (redPoly x).Monic := by
   exact hm1.add_of_left (by rw [hdeg]; exact lt_of_le_of_lt degree_C_le (by exact_mod_cast Nat.two_pos))
 
 theorem redPoly_coeff_one (x : ℍ[ℚ, a, b]) : (redPoly x).coeff 1 = - trd x := by
-  simp [redPoly, coeff_X_pow, coeff_C]
+  simp [redPoly, coeff_X_pow]
 
 theorem redPoly_coeff_zero (x : ℍ[ℚ, a, b]) : (redPoly x).coeff 0 = nrd x := by
-  simp [redPoly, coeff_X_pow, coeff_C]
+  simp [redPoly, coeff_X_pow]
 
 theorem aeval_redPoly (x : ℍ[ℚ, a, b]) : aeval x (redPoly x) = 0 := by
   simp only [redPoly, map_add, map_sub, map_mul, aeval_X_pow, aeval_C, aeval_X]
@@ -104,7 +110,7 @@ theorem exists_int_trd_nrd {x : ℍ[ℚ, a, b]} (hint : IsIntegral ℤ x) :
       push_cast
       linarith
     · have := congr_arg (fun q : ℚ[X] => q.coeff 0) hg'
-      simp only [coeff_map, redPoly_coeff_zero, eq_intCast] at this
+      simp only [coeff_map, redPoly_coeff_zero] at this
       exact this.symm
   ·
     set c : ℚ := -(r.coeff 0) / (r.coeff 1) with hc
@@ -120,7 +126,7 @@ theorem exists_int_trd_nrd {x : ℍ[ℚ, a, b]} (hint : IsIntegral ℤ x) :
         exact ⟨p, hp, hpx⟩
       exact (isIntegral_algebraMap_iff (QuaternionAlgebra.coe_injective)).mp this
     obtain ⟨m, hm⟩ := IsIntegrallyClosed.isIntegral_iff.mp hcint
-    have hm' : (m : ℚ) = c := by simpa using hm
+    have hm' : (m : ℚ) = c := hm
     refine ⟨2 * m, m * m, ?_, ?_⟩
     · rw [hxc, trd_coe, ← hm']; push_cast; ring
     · rw [hxc, nrd_coe, ← hm']; push_cast; ring

@@ -1,11 +1,15 @@
-import Definitions.Def_CohCarrier_HeckeDiamondRing
-import Definitions.Def_CuspForm_TWLevelHeckeRing
-import Theorems.Thm_CohCarrier_H1_moduleFinite
-import Theorems.Thm_CohCarrier_heckeT_comp_coeff
-import Theorems.Thm_CohCarrier_heckeT_diamondRaw_comm
-import Theorems.Thm_DeligneSerre_OperatorAlgebra_exists_eigenvector_baseChange_of_algHom
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_HeckeDiamondRing
+public import Definitions.Def_CuspForm_TWLevelHeckeRing
+public import Theorems.Thm_CohCarrier_H1_moduleFinite
+public import Theorems.Thm_CohCarrier_heckeT_comp_coeff
+public import Theorems.Thm_CohCarrier_heckeT_diamondRaw_comm
+public import Theorems.Thm_DeligneSerre_OperatorAlgebra_exists_eigenvector_baseChange_of_algHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_heckeDiamondRing_exists_ringHom_ker_eq_eigenvector
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex
 attribute [-simp] CohCarrier.uMat_apply_10 CohCarrier.rightQuotEquivOfDvd_apply CohCarrier.uMat_apply_11 CohCarrier.uMat_apply_01 CohCarrier.uMat_apply_00 CohCarrier.coe_uElt
@@ -177,9 +181,9 @@ theorem coeffMap_injective [NeZero M] [IsDomain 𝒪] [IsPrincipalIdealRing 𝒪
       apply H1_eq_of_eqOn (s : Set ↥(CohCarrier.GammaH M H)) hs
       intro g hg
       have := congr_fun hy ⟨g, hg⟩
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, v] at this
+      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at this
       rw [AddMonoidHom.finsetSum_apply, AddMonoidHom.zero_apply]
-      simpa [AddMonoidHom.smul_apply] using this
+      simpa using this
     exact (Fintype.linearIndependent_iff.mp b.linearIndependent) y hzero
   have hli := (linearIndependent_algebraMap_comp_iff (S := F)).mpr hv
   rw [injective_iff_map_eq_zero]
@@ -193,7 +197,7 @@ theorem coeffMap_injective [NeZero M] [IsDomain 𝒪] [IsPrincipalIdealRing 𝒪
     have h1 := congrArg (fun ψ : CohCarrier.H1 M H F => ψ (Additive.ofMul g)) hx
     simp only [AddMonoidHom.zero_apply] at h1
     rw [hxrepr, map_sum, AddMonoidHom.finsetSum_apply] at h1
-    simp only [Finset.sum_apply, Pi.smul_apply, Function.comp_apply, smul_eq_mul, Pi.zero_apply]
+    simp only [Finset.sum_apply, Pi.smul_apply, Function.comp_apply, Pi.zero_apply]
     rw [← h1]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [map_smul, AddMonoidHom.smul_apply, coeffMap_tmul, coeffBil_apply, one_mul, smul_eq_mul]

@@ -1,30 +1,25 @@
-import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
-import Theorems.Thm_AutomorphicForm_adelicKernel_eq_four_parts_of_localFiniteness
-import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_TwistedGeometricRemainder
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_NumberField_AdelicHeight
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
+public import Theorems.Thm_AutomorphicForm_adelicKernel_eq_four_parts_of_localFiniteness
+public import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_TwistedGeometricRemainder
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_le_lambdaT_adelicKernel_eq_centralElliptic_add_unipotentCell_add_hyperbolicCell
 
 set_option autoImplicit false
@@ -174,7 +169,7 @@ theorem finite_setOf_exists_ne_zero {f : AdelicGL2 (𝓞 K) K → ℂ} (hfs : Ha
     (hfs.prod hC).image (by fun_prop)
   refine (AutomorphicForm.adelicKernelLocalFiniteness K _ hC' 1 1).subset fun γ hγ => ?_
   obtain ⟨y, hy, hne⟩ := hγ
-  simp only [Set.mem_setOf_eq, inv_one, one_mul, mul_one]
+  simp only [inv_one, one_mul, mul_one]
   refine ⟨(x⁻¹ * globalPoints (𝓞 K) K γ * y, y), ⟨subset_tsupport _ (Function.mem_support.2 hne), hy⟩, ?_⟩
   simp only
   group
@@ -313,7 +308,7 @@ theorem indicator_constantTerm_adelicKernel_eq_add {f : AdelicGL2 (𝓞 K) K →
     have huniv : (Set.univ : Set (GL (Fin 2) K)) = {γ : GL (Fin 2) K | (γ : Matrix (Fin 2) (Fin 2) K) 1 0 = 0 ∧ (γ : Matrix (Fin 2) (Fin 2) K) 0 0 / (γ : Matrix (Fin 2) (Fin 2) K) 1 1 ≠ 1} ∪ {γ : GL (Fin 2) K | (γ : Matrix (Fin 2) (Fin 2) K) 1 0 = 0 ∧ (γ : Matrix (Fin 2) (Fin 2) K) 0 0 / (γ : Matrix (Fin 2) (Fin 2) K) 1 1 = 1} ∪
         {γ : GL (Fin 2) K | (γ : Matrix (Fin 2) (Fin 2) K) 1 0 ≠ 0} := by
       ext γ
-      simp only [Set.mem_univ, Set.mem_union, Set.mem_setOf_eq, true_iff]
+      simp only [Set.mem_univ, Set.mem_setOf_eq, true_iff]
       by_cases h10 : (γ : Matrix (Fin 2) (Fin 2) K) 1 0 = 0
       · by_cases h1 : (γ : Matrix (Fin 2) (Fin 2) K) 0 0 / (γ : Matrix (Fin 2) (Fin 2) K) 1 1 = 1
         · exact Or.inl (Or.inr ⟨h10, h1⟩)

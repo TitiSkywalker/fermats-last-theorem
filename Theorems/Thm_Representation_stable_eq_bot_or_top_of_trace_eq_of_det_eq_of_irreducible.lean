@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Representation_stable_eq_bot_or_top_of_trace_eq_of_det_eq_of_irreducible
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Representation_stable_eq_bot_or_top_of_trace_eq_of_det_eq_of_irreducible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Representation.stable_eq_bot_or_top_of_trace_eq_of_det_eq_of_irreducible {k G V V₂ : Type*} [Field k] [Group G]
     [AddCommGroup V] [Module k V] [AddCommGroup V₂] [Module k V₂]

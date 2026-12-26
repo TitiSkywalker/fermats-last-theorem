@@ -1,7 +1,13 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_ComponentChart_exists_integers_eq_comap_of_semilinearAut_of_residue_eq
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_ComponentChart_exists_integers_eq_comap_of_semilinearAut_of_residue_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

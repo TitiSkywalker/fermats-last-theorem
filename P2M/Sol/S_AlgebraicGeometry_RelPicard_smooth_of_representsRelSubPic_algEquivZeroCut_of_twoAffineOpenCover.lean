@@ -1,15 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelSubPicPresheaf
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_CategoryTheory_OverTotalPresheaf
-import Definitions.Def_AlgebraicGeometry_LocalRepresentabilityULift
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_of_squareZero_of_twoAffineOpenCover
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelSubPicPresheaf
+public import Definitions.Def_CategoryTheory_OverTotalPresheaf
+public import Definitions.Def_AlgebraicGeometry_LocalRepresentabilityULift
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_of_squareZero_of_twoAffineOpenCover
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_smooth_of_representsRelSubPic_algEquivZeroCut_of_twoAffineOpenCover
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app AlgebraicGeometry.RelPicard.LFP.stageHom_val AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_hom_app_coe AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_inv_app_coe AlgebraicGeometry.RelPicard.BaseChange.restrict_P AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_snd AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_fst
@@ -49,7 +52,7 @@ theorem solution
       ((algebraMap (Γ(Spec (CommRingCat.of R), ⊤)) B).comp
         (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom)
     have hI_nil : I ≤ _root_.nilradical B := fun a ha =>
-      ⟨2, by have h2 := Ideal.pow_mem_pow ha 2; rw [hI2] at h2; simpa using h2⟩
+      ⟨2, by have h2 := Ideal.pow_mem_pow ha 2; rw [hI2] at h2; exact h2⟩
     have hι_comp : Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ≫
         Spec.map (CommRingCat.ofHom (algebraMap R B)) =
         Spec.map (CommRingCat.ofHom (algebraMap R (B ⧸ I))) := by
@@ -184,7 +187,7 @@ theorem solution
         obtain ⟨q, rfl⟩ := hsurj p
         refine ⟨x₀.base q, ?_⟩
         have := congrArg (fun f => (Scheme.Hom.toLRSHom f).base q) hv_check
-        simpa using this
+        exact this
       exact ⟨IsOpenImmersion.lift (D.P.affineCover.f i) g'.1 hrange,
         IsOpenImmersion.lift_fac (D.P.affineCover.f i) g'.1 hrange⟩
 
@@ -202,12 +205,12 @@ theorem solution
       have happ : w'.appTop.hom (φ r) =
           (Spec.map (CommRingCat.ofHom (algebraMap R B))).appTop.hom r := by
         have := congrArg (fun f => (Scheme.Hom.appTop f).hom r) hw'_over
-        simp [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, ← hφ] at this
+        simp [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] at this
         exact this
       rw [happ]
       have hnat2 := congrArg (fun g => g.hom r)
         (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (algebraMap R B)))
-      simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hnat2
+      simp only [CommRingCat.hom_comp, RingHom.comp_apply] at hnat2
       rw [hnat2]
       show ((algebraMap (Γ(Spec (CommRingCat.of R), ⊤)) B).comp
           (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom)
@@ -223,7 +226,7 @@ theorem solution
 
       have hx₀_app : x₀.appTop.hom a = (ι.1).appTop.hom (w'.appTop.hom a) := by
         have := congrArg (fun f => (Scheme.Hom.appTop f).hom a) hx₀_eq
-        simpa [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using this
+        simpa [CommRingCat.hom_comp] using this
 
       have hι_nat := congrArg (fun g => g.hom (w'.appTop.hom a))
         (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (Ideal.Quotient.mk I)))
@@ -235,7 +238,7 @@ theorem solution
       have hnat3 := congrArg (fun g => g.hom
           (((D.P.affineCover.X i).isoSpec.inv.appTop).hom a))
         (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom ψ.toRingHom))
-      simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hnat3
+      simp only [CommRingCat.hom_comp, RingHom.comp_apply] at hnat3
       rw [hnat3]
 
       have htri : (D.P.affineCover.X i).isoSpec.inv.appTop ≫
@@ -247,7 +250,7 @@ theorem solution
       have htria : (Scheme.ΓSpecIso (Γ(D.P.affineCover.X i, ⊤))).hom.hom
           (((D.P.affineCover.X i).isoSpec.inv.appTop).hom a) = a := by
         have := congrArg (fun g => CommRingCat.Hom.hom g a) htri
-        simpa using this
+        exact this
 
       change ψ.toRingHom ((Scheme.ΓSpecIso (Γ(D.P.affineCover.X i, ⊤))).hom.hom
         (((D.P.affineCover.X i).isoSpec.inv.appTop).hom a)) = ψ a

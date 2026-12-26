@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Module_Invertible_quotient_span_rTensor_mem_and_span_image_eq_of_valuationRing
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Module_Invertible_quotient_span_rTensor_mem_and_span_image_eq_of_valuationRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

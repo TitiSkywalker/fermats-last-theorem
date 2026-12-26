@@ -1,8 +1,13 @@
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_IntermediateField_finiteDimensional_adjoin_padicEmbedding_image
-import Theorems.Thm_localGaloisToGlobal_mem_fixingSubgroup_iff
-import Theorems.Thm_IntermediateField_exists_le_adjoin_padicEmbedding_image
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Theorems.Thm_IntermediateField_finiteDimensional_adjoin_padicEmbedding_image
+public import Theorems.Thm_localGaloisToGlobal_mem_fixingSubgroup_iff
+public import Theorems.Thm_IntermediateField_exists_le_adjoin_padicEmbedding_image
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_exists_finiteDimensional_comap_localGaloisToGlobal_iff
 
 set_option autoImplicit false

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_isLevelAutAt_apply_conj_of_coeffMap_ringEquiv
 
 set_option autoImplicit false
@@ -55,4 +60,4 @@ theorem solution
   have h1 : ((σ' x : ↥K) : LaurentSeries L) = ModularCurve.coeffMap σL.toRingHom ((σ x : ↥K) : LaurentSeries L) := by
     rw [hσ', hfix, hτc]
   rw [h1, ModularCurve.coeffMap_coeffMap]
-  exact hσ k f g pf pg hf hg hg0 x hx (ι'.comp σL.toRingHom) (by simpa using hι')
+  exact hσ k f g pf pg hf hg hg0 x hx (ι'.comp σL.toRingHom) (hι')

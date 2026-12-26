@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
+public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+public import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp_map_of_field
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -192,7 +197,7 @@ theorem map_theta_mX (hχ : ∀ i, constantCoeff (χ i) = 0) :
   rw [Ideal.map_span]
   congr 1
   ext y
-  simp only [Set.mem_image, Set.mem_range]
+  simp only [Set.mem_image]
   constructor
   · rintro ⟨_, ⟨i, rfl⟩, rfl⟩
     exact ⟨i, by rw [theta_apply, subst_X (hasSubst_of hχ)]⟩

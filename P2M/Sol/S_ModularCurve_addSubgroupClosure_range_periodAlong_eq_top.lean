@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodLattice
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
-import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
+public import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_addSubgroupClosure_range_periodAlong_eq_top
 
 open scoped MatrixGroups
@@ -137,7 +142,7 @@ theorem span_range_ev : Submodule.span ℂ (Set.range (ev N)) = ⊤ := by
   intro f hf
   by_contra! h
   apply hf
-  exact CuspForm.ext fun τ => by simpa using h (ev N τ) ⟨τ, rfl⟩
+  exact CuspForm.ext fun τ => h (ev N τ) ⟨τ, rfl⟩
 
 theorem exists_frame :
     ∃ (κ : Type) (_ : Fintype κ) (pt : κ → ℍ)

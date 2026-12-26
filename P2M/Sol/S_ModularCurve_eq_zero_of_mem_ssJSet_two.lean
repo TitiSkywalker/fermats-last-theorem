@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SupersingularModuli
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eq_zero_of_mem_ssJSet_two
 
 set_option autoImplicit false
@@ -10,8 +16,7 @@ open ModularCurve WeierstrassCurve
 namespace GaussPencil
 namespace SS
 
-theorem two_eq_zero (k : Type*) [Ring k] [CharP k 2] : (2 : k) = 0 := by
-  simpa using CharP.cast_eq_zero k 2
+theorem two_eq_zero (k : Type*) [Ring k] [CharP k 2] : (2 : k) = 0 := CharP.cast_eq_zero k 2
 
 theorem cast1728_eq_zero_of_two (k : Type*) [Ring k] [CharP k 2] : (1728 : k) = 0 := by
   rw [show (1728 : k) = 2 * 864 by norm_num, two_eq_zero k, zero_mul]
@@ -53,5 +58,5 @@ theorem solution
   haveI : Fact (IsUnit a) := ⟨isUnit_iff_ne_zero.mpr h0⟩
   haveI : Fact (IsUnit (a - 1728)) :=
     ⟨by rw [GaussPencil.SS.cast1728_eq_zero_of_two k, sub_zero]; exact isUnit_iff_ne_zero.mpr h0⟩
-  obtain ⟨P, hP0, hP2⟩ := GaussPencil.SS.exists_two_torsion_char_two a h0 (by simpa using ha2)
+  obtain ⟨P, hP0, hP2⟩ := GaussPencil.SS.exists_two_torsion_char_two a h0 (ha2)
   exact hP0 (ha (ofJNe0Or1728 a) (ofJNe0Or1728_j a) P hP2)

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_PointTransport
-import Theorems.Thm_FormalGroup_LawHom_subst_nthSeries_series_eq
-import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
-import Theorems.Thm_FormalGroup_exists_nthSeries_eq_qfold_of_isUnit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_PointTransport
+public import Theorems.Thm_FormalGroup_LawHom_subst_nthSeries_series_eq
+public import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
+public import Theorems.Thm_FormalGroup_exists_nthSeries_eq_qfold_of_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_exists_isUnit_coeff_nthSeries_sub_mul_coeff_nthSeries_mem_span_of_lawIso
 
 set_option autoImplicit false

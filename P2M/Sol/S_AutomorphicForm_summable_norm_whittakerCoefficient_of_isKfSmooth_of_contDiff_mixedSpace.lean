@@ -1,10 +1,14 @@
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Theorems.Thm_AutomorphicForm_IsKfSmooth_exists_ideal_forall_apply_mul_conj_unipotentGL2_eq
-import Theorems.Thm_AutomorphicForm_exists_ne_zero_forall_eq_stdAddChar_mul_of_isGlobalAddChar
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Theorems.Thm_AutomorphicForm_IsKfSmooth_exists_ideal_forall_apply_mul_conj_unipotentGL2_eq
+public import Theorems.Thm_AutomorphicForm_exists_ne_zero_forall_eq_stdAddChar_mul_of_isGlobalAddChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_summable_norm_whittakerCoefficient_of_isKfSmooth_of_contDiff_mixedSpace
 
 set_option autoImplicit false
@@ -51,7 +55,7 @@ private theorem isSmoothVector_mk_mul_right {G : Type*} [Group G] [TopologicalSp
     rw [Subgroup.smul_def] at hk ⊢
     refine RightTranslationFn.ext fun x => ?_
     have hx := congrArg (fun F => RightTranslationFn.toFun F (x * g₀)) hk
-    simp only [RightTranslationFn.toFun_smul, RightTranslationFn.toFun_mk] at hx ⊢
+    simp only [RightTranslationFn.toFun_smul] at hx ⊢
     have hck : ((c k : K) : G) = g₀⁻¹ * k * g₀ := rfl
     rw [hck] at hx
     have hrew : x * g₀ * (g₀⁻¹ * (k : G) * g₀) = x * (k : G) * g₀ := by group
@@ -182,7 +186,7 @@ private theorem norm_fwdDiff_iter_le {F : ℝ → ℂ} {s : ℕ} (hF : ContDiff 
       rw [hGd]
       have key := convex_univ.norm_image_sub_le_of_norm_deriv_le (fun x _ => hdiff x)
         (fun x _ => by rw [← iteratedDeriv_succ]; exact hM x) (Set.mem_univ v) (Set.mem_univ (v + h))
-      simpa [Real.norm_eq_abs] using key
+      simpa using key
     calc ‖((fwdDiff h)^[s] (fwdDiff h F)) u‖ ≤ M * |h| * |h| ^ s := ih hG hMd u
       _ = M * |h| ^ (s + 1) := by ring
 
@@ -566,7 +570,7 @@ private theorem trace_mem_of_stdAddChar_archPt_eq_one {a q : K}
   obtain ⟨m, hm⟩ := h
   refine ⟨m, ?_⟩
   have h2 : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by
-    simp [Real.pi_ne_zero, Complex.I_ne_zero]
+    simp [Real.pi_ne_zero]
   rw [mul_comm (m : ℂ)] at hm
   have hc : (((Algebra.trace ℚ K (a * q) : ℚ) : ℝ) : ℂ) = (m : ℂ) := mul_left_cancel₀ h2 hm
   exact_mod_cast hc

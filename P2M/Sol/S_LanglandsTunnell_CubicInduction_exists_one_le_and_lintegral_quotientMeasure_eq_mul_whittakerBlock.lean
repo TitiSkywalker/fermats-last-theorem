@@ -1,18 +1,17 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
-import Theorems.Thm_HaarQuotient_lintegral_comp_inv_mul_out_eq_mul_lintegral_of_mem_normalizer
-import Theorems.Thm_WhittakerBlock_isHaarMeasure_unipotentHaar3
-import Theorems.Thm_WhittakerBlock_isMulRightInvariant_unipotentHaar3
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
+public import Theorems.Thm_HaarQuotient_lintegral_comp_inv_mul_out_eq_mul_lintegral_of_mem_normalizer
+public import Theorems.Thm_WhittakerBlock_isHaarMeasure_unipotentHaar3
+public import Theorems.Thm_WhittakerBlock_isMulRightInvariant_unipotentHaar3
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_one_le_and_lintegral_quotientMeasure_eq_mul_whittakerBlock
@@ -51,7 +50,7 @@ private theorem componentAt3_localToAdelic3 (p : HeightOneSpectrum (𝓞 ℚ)) (
   apply Units.ext
   rw [coe_componentAt3, coe_localToAdelic3]
   ext i j
-  simp [RingHom.mapMatrix_apply, Matrix.map_apply, finMatN, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
+  simp [Matrix.map_apply, finMatN, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
     localMatN_apply_self]
 
 private theorem componentAt3_localToAdelic3_of_ne {p q : HeightOneSpectrum (𝓞 ℚ)} (hq : q ≠ p) (x : LocalGL3 p) :
@@ -59,7 +58,7 @@ private theorem componentAt3_localToAdelic3_of_ne {p q : HeightOneSpectrum (𝓞
   apply Units.ext
   rw [coe_componentAt3, coe_localToAdelic3, Units.val_one]
   ext i j
-  simp [RingHom.mapMatrix_apply, Matrix.map_apply, finMatN, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
+  simp [Matrix.map_apply, finMatN, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
     localMatN_apply_of_ne (Fin 3) (𝓞 ℚ) ℚ p _ i j hq]
 
 private theorem archComponent3_localToAdelic3 (p : HeightOneSpectrum (𝓞 ℚ)) (x : LocalGL3 p) :
@@ -78,7 +77,7 @@ private theorem ext_of_components {g h : AdelicGL 3 (𝓞 ℚ) ℚ}
     have h₂ := congrArg Units.val (hfin w)
     rw [coe_componentAt3, coe_componentAt3] at h₂
     ext i j
-    simpa [RingHom.mapMatrix_apply, Matrix.map_apply] using congrFun (congrFun h₂ i) j
+    simpa [RingHom.mapMatrix_apply] using congrFun (congrFun h₂ i) j
 
 private theorem commute_localToAdelic3 {p : HeightOneSpectrum (𝓞 ℚ)} {g : AdelicGL 3 (𝓞 ℚ) ℚ}
     (hg : componentAt3 (𝓞 ℚ) ℚ p g = 1) (x : LocalGL3 p) :
@@ -110,7 +109,7 @@ private theorem map_upperUnipotent3 {A B : Type} [CommRing A] [CommRing B] (f : 
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply, upperUnipotent3_coe]
+    simp [RingHom.mapMatrix_apply, Matrix.map_apply, upperUnipotent3_coe]
 
 private def adeleAt (p : HeightOneSpectrum (𝓞 ℚ)) (a : p.adicCompletion ℚ) : AdeleRing (𝓞 ℚ) ℚ :=
   ((0 : InfiniteAdeleRing ℚ), AdelicDock.splice (𝓞 ℚ) ℚ p 0 a)
@@ -178,8 +177,7 @@ private theorem absNorm_span_intCast (z : ℤ) : Ideal.absNorm (Ideal.span {(z :
   rw [Ideal.absNorm_span_singleton, ← eq_intCast (algebraMap ℤ (𝓞 ℚ)) z, Algebra.norm_algebraMap,
     NumberField.RingOfIntegers.rank, Module.finrank_self, pow_one]
 
-private theorem absNorm_span_natCast (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := by
-  simpa using absNorm_span_intCast (n : ℤ)
+private theorem absNorm_span_natCast (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := absNorm_span_intCast (n : ℤ)
 
 private theorem intValuation_absNorm :
     p.intValuation (Ideal.absNorm p.asIdeal : 𝓞 ℚ) = WithZero.exp (-1 : ℤ) := by
@@ -357,7 +355,7 @@ private theorem inShell_unique {v w : ℤ × ℤ × ℤ} {g : LocalGL3 p} (hv : 
     have h0 := congrArg (fun m : LocalGL3 p => (m : Matrix (Fin 3) (Fin 3) (p.adicCompletion ℚ)) 0 0) hkey
     have h1 := congrArg (fun m : LocalGL3 p => (m : Matrix (Fin 3) (Fin 3) (p.adicCompletion ℚ)) 1 1) hkey
     have h2 := congrArg (fun m : LocalGL3 p => (m : Matrix (Fin 3) (Fin 3) (p.adicCompletion ℚ)) 2 2) hkey
-    simp only [Units.val_mul, coe_localDiag, Matrix.diagonal_mul, Matrix.mul_diagonal, upperUnipotent3_coe]
+    simp only [Units.val_mul, coe_localDiag, Matrix.diagonal_mul, Matrix.mul_diagonal]
       at h0 h1 h2
     exact ⟨hle _ _ _ (hu.1 0 0) h0, hle _ _ _ (hu.1 1 1) h1, hle _ _ _ (hu.1 2 2) h2⟩
   obtain ⟨a₁, a₂, a₃⟩ := v
@@ -486,7 +484,7 @@ private theorem evalHom_ideleAt_self (p : HeightOneSpectrum (𝓞 ℚ)) (u : (p.
 
 private theorem evalHom_ideleAt_of_ne {p q : HeightOneSpectrum (𝓞 ℚ)} (hq : q ≠ p) (u : (p.adicCompletion ℚ)ˣ) :
     evalHom q (ideleAt p u : AdeleRing (𝓞 ℚ) ℚ) = 1 := by
-  simp [evalHom, ideleAt, AdelicLevel.adeleFin_apply, AdelicLevel.finIncl_apply_snd, AdelicLevel.finAdeleEval_apply,
+  simp [ideleAt, AdelicLevel.adeleFin_apply, AdelicLevel.finIncl_apply_snd, AdelicLevel.finAdeleEval_apply,
     AdelicLevel.localUnit_apply_of_ne (𝓞 ℚ) ℚ p u hq]
 
 private theorem unitsMap_arch_ideleAt (p : HeightOneSpectrum (𝓞 ℚ)) (u : (p.adicCompletion ℚ)ˣ) :
@@ -508,7 +506,7 @@ private theorem map_scalar {A B : Type} [CommRing A] [CommRing B] (f : A →+* B
   apply Units.ext
   ext i j
   by_cases hij : i = j <;>
-    simp [Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.scalar_apply,
+    simp [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.scalar_apply,
       Matrix.diagonal_apply, hij]
 
 private def diagGL {A : Type} [CommRing A] (d : Fin 3 → Aˣ) : GL (Fin 3) A where
@@ -529,7 +527,7 @@ private theorem map_diagGL {A B : Type} [CommRing A] [CommRing B] (f : A →+* B
   apply Units.ext
   ext i j
   by_cases hij : i = j <;>
-    simp [Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply, coe_diagGL, Matrix.diagonal_apply,
+    simp [RingHom.mapMatrix_apply, Matrix.map_apply, coe_diagGL, Matrix.diagonal_apply,
       hij]
 
 private theorem centralScalarGL_comm (z : (AdeleRing (𝓞 ℚ) ℚ)ˣ) (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
@@ -1000,7 +998,7 @@ private theorem factorizable_ideleAt_mul_eq {φ : AdeleRing (𝓞 ℚ) ℚ → �
   rw [hφ, hφ a]
   have hmem : (ideleAt p w : AdeleRing (𝓞 ℚ) ℚ) * a ∈ NumberField.TateGlobal.integralOutside S ↔
       a ∈ NumberField.TateGlobal.integralOutside S := by
-    simp only [NumberField.TateGlobal.integralOutside, Set.mem_setOf_eq, finite_component_eq_evalHom]
+    simp only [NumberField.TateGlobal.integralOutside, finite_component_eq_evalHom]
     refine forall_congr' fun q => imp_congr_right fun _ => ?_
     by_cases hq : q = p
     · subst hq
@@ -1094,7 +1092,7 @@ private def shellSet (S T : Finset (HeightOneSpectrum (𝓞 ℚ))) :
 private theorem shellSet_empty (S : Finset (HeightOneSpectrum (𝓞 ℚ))) :
     shellSet S ∅ = WhittakerBlock.zerothShell S := by
   ext q
-  simp only [shellSet, Set.mem_setOf_eq, Finset.notMem_empty, not_false_eq_true, true_implies]
+  simp only [shellSet, Finset.notMem_empty, not_false_eq_true, true_implies]
   rfl
 
 private theorem shellSet_mono (S : Finset (HeightOneSpectrum (𝓞 ℚ))) : Monotone (shellSet S) :=
@@ -1471,7 +1469,7 @@ private theorem shellCond_torus_inv_mul_iff {S : Finset (HeightOneSpectrum (𝓞
 private theorem shellSet_insert_eq_iUnion (S T : Finset (HeightOneSpectrum (𝓞 ℚ))) (p : HeightOneSpectrum (𝓞 ℚ)) :
     shellSet S (insert p T) = ⋃ v : ℤ × ℤ × ℤ, {q | PieceCond S T p v q.out} := by
   ext q
-  simp only [shellSet_eq, Set.mem_setOf_eq, Set.mem_iUnion, PieceCond]
+  simp only [shellSet_eq, Set.mem_setOf_eq, Set.mem_iUnion]
   exact ⟨fun h => (exists_inShell p _).imp fun v hv => ⟨h, hv⟩, fun ⟨_, h, _⟩ => h⟩
 
 private theorem pairwise_disjoint_pieces (S T : Finset (HeightOneSpectrum (𝓞 ℚ))) (p : HeightOneSpectrum (𝓞 ℚ)) :

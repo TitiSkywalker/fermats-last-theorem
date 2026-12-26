@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
-import P2M.Util
-import P2M.Sol.S_ModularCurve_IsGamma1Point_variableChange
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_IsGamma1Point_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

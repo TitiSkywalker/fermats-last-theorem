@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_HeckeModule
-import Theorems.Thm_ModularCurve_heckeAlg_smul_comm_of_forall_gen
-import Theorems.Thm_ModularCurve_heckePic0Bar_smul
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Theorems.Thm_ModularCurve_heckeAlg_smul_comm_of_forall_gen
+public import Theorems.Thm_ModularCurve_heckePic0Bar_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
 
 open ModularCurve AlgebraicCurve

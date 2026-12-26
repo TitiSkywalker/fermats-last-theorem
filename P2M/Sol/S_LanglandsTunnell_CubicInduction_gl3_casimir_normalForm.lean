@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_gl3_casimir_normalForm
 
 set_option autoImplicit false
@@ -26,15 +31,15 @@ theorem solution
   have r1001 : (e 1 0 * e 0 1 - e 0 1 * e 1 0 - (e 1 1 - e 0 0)) = 0 := by
     have h := he 1 0 0 1
     rw [sub_eq_zero]
-    simpa using h
+    exact h
   have r2002 : (e 2 0 * e 0 2 - e 0 2 * e 2 0 - (e 2 2 - e 0 0)) = 0 := by
     have h := he 2 0 0 2
     rw [sub_eq_zero]
-    simpa using h
+    exact h
   have r2112 : (e 2 1 * e 1 2 - e 1 2 * e 2 1 - (e 2 2 - e 1 1)) = 0 := by
     have h := he 2 1 1 2
     rw [sub_eq_zero]
-    simpa using h
+    exact h
   have r0001 : (e 0 0 * e 0 1 - e 0 1 * e 0 0 - (e 0 1)) = 0 := by
     have h := he 0 0 0 1
     rw [sub_eq_zero]
@@ -122,14 +127,14 @@ theorem solution
   constructor
   · have key : (∑ i : Fin 3, ∑ j : Fin 3, e i j * e j i) - ((e 0 0 * e 0 0 + e 1 1 * e 1 1 + e 2 2 * e 2 2 - 2 • e 0 0 + 2 • e 2 2) + (e 0 1 * (2 • e 1 0) + e 0 2 * (2 • e 2 0) + e 1 2 * (2 • e 2 1))) =
         ((e 1 0 * e 0 1 - e 0 1 * e 1 0 - (e 1 1 - e 0 0))) + ((e 2 0 * e 0 2 - e 0 2 * e 2 0 - (e 2 2 - e 0 0))) + ((e 2 1 * e 1 2 - e 1 2 * e 2 1 - (e 2 2 - e 1 1))) := by
-      simp only [Fin.sum_univ_three, Fin.isValue, nsmul_eq_mul, Nat.cast_ofNat]
+      simp only [Fin.sum_univ_three, Fin.isValue, Nat.cast_ofNat]
       noncomm_ring
     rw [r1001, r2002, r2112] at key
     rw [← sub_eq_zero, key]
     simp
   · have key : (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, e i j * (e j k * e k i)) - ((e 0 0 * e 0 0 * e 0 0 + e 1 1 * e 1 1 * e 1 1 + e 2 2 * e 2 2 * e 2 2 - 2 • (e 0 0 * e 0 0) + e 1 1 * e 1 1 + 4 • (e 2 2 * e 2 2) - (e 0 0 * e 1 1 + e 0 0 * e 2 2 + e 1 1 * e 2 2) - 2 • e 0 0 - 2 • e 1 1 + 4 • e 2 2) + (e 0 1 * (3 • (e 0 0 * e 1 0 + e 1 1 * e 1 0 + e 1 2 * e 2 0)) + e 0 2 * (3 • (e 0 0 * e 2 0 + e 1 0 * e 2 1 + e 2 0 + e 2 2 * e 2 0)) + e 1 2 * (3 • (e 1 1 * e 2 1 + 2 • e 2 1 + e 2 2 * e 2 1)))) =
         2 * ((e 0 0 * e 0 1 - e 0 1 * e 0 0 - (e 0 1)) * e 1 0) + 2 * ((e 0 0 * e 0 2 - e 0 2 * e 0 0 - (e 0 2)) * e 2 0) + (e 0 1 * (e 1 0 * e 0 0 - e 0 0 * e 1 0 - (e 1 0))) + (e 0 2 * (e 2 0 * e 0 0 - e 0 0 * e 2 0 - (e 2 0))) + (e 0 2 * (e 2 1 * e 1 0 - e 1 0 * e 2 1 - (e 2 0))) + ((e 1 0 * e 0 0 - e 0 0 * e 1 0 - (e 1 0)) * e 0 1) + ((e 1 0 * e 0 1 - e 0 1 * e 1 0 - (e 1 1 - e 0 0)) * e 1 1) + 2 * ((e 1 0 * e 0 2 - e 0 2 * e 1 0 - (e 1 2)) * e 2 1) + (e 1 1 * (e 1 0 * e 0 1 - e 0 1 * e 1 0 - (e 1 1 - e 0 0))) + 2 * ((e 1 1 * e 1 2 - e 1 2 * e 1 1 - (e 1 2)) * e 2 1) + (e 1 2 * (e 2 0 * e 0 1 - e 0 1 * e 2 0 - (e 2 1))) + (e 1 2 * (e 2 1 * e 1 1 - e 1 1 * e 2 1 - (e 2 1))) + ((e 2 0 * e 0 0 - e 0 0 * e 2 0 - (e 2 0)) * e 0 2) + ((e 2 0 * e 0 1 - e 0 1 * e 2 0 - (e 2 1)) * e 1 2) + ((e 2 0 * e 0 2 - e 0 2 * e 2 0 - (e 2 2 - e 0 0)) * e 2 2) + ((e 2 1 * e 1 0 - e 1 0 * e 2 1 - (e 2 0)) * e 0 2) + ((e 2 1 * e 1 1 - e 1 1 * e 2 1 - (e 2 1)) * e 1 2) + ((e 2 1 * e 1 2 - e 1 2 * e 2 1 - (e 2 2 - e 1 1)) * e 2 2) + (e 2 2 * (e 2 0 * e 0 2 - e 0 2 * e 2 0 - (e 2 2 - e 0 0))) + (e 2 2 * (e 2 1 * e 1 2 - e 1 2 * e 2 1 - (e 2 2 - e 1 1))) + (e 0 0 * (e 1 0 * e 0 1 - e 0 1 * e 1 0 - (e 1 1 - e 0 0))) + (e 0 1 * (e 1 0 * e 1 1 - e 1 1 * e 1 0 - (-e 1 0))) + ((e 1 1 * e 0 1 - e 0 1 * e 1 1 - (-e 0 1)) * e 1 0) - ((e 1 1 * e 0 0 - e 0 0 * e 1 1 - (0))) + ((e 1 2 * e 0 1 - e 0 1 * e 1 2 - (-e 0 2)) * e 2 0) + (e 0 0 * (e 2 0 * e 0 2 - e 0 2 * e 2 0 - (e 2 2 - e 0 0))) + 2 * ((e 2 0 * e 0 2 - e 0 2 * e 2 0 - (e 2 2 - e 0 0))) + (e 0 1 * (e 2 0 * e 1 2 - e 1 2 * e 2 0 - (-e 1 0))) + 2 * ((e 2 1 * e 1 2 - e 1 2 * e 2 1 - (e 2 2 - e 1 1))) + (e 0 2 * (e 2 0 * e 2 2 - e 2 2 * e 2 0 - (-e 2 0))) + (e 1 0 * (e 2 1 * e 0 2 - e 0 2 * e 2 1 - (-e 0 1))) + (e 1 1 * (e 2 1 * e 1 2 - e 1 2 * e 2 1 - (e 2 2 - e 1 1))) + (e 1 2 * (e 2 1 * e 2 2 - e 2 2 * e 2 1 - (-e 2 1))) + ((e 2 2 * e 0 2 - e 0 2 * e 2 2 - (-e 0 2)) * e 2 0) - ((e 2 2 * e 0 0 - e 0 0 * e 2 2 - (0))) + ((e 2 2 * e 1 2 - e 1 2 * e 2 2 - (-e 1 2)) * e 2 1) - ((e 2 2 * e 1 1 - e 1 1 * e 2 2 - (0))) := by
-      simp only [Fin.sum_univ_three, Fin.isValue, nsmul_eq_mul, Nat.cast_ofNat]
+      simp only [Fin.sum_univ_three, Fin.isValue, Nat.cast_ofNat]
       noncomm_ring
     rw [r1001, r2002, r2112, r0001, r0002, r1000, r2000, r2110, r1002, r1112, r2001, r2111, r1011, r1101, r1100, r1201, r2012, r2022, r2102, r2122, r2202, r2200, r2212, r2211] at key
     rw [← sub_eq_zero, key]

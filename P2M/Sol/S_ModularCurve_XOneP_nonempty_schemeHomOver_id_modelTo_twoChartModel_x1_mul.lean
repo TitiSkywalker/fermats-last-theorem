@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_KroneckerTransport
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_nonempty_schemeHomOver_id_toBase_of_algHom
-import Theorems.Thm_ModularCurve_TwoChart_exists_iso_twoChartIntegralModel_hom_comp_toBase_eq_modelTo
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_KroneckerTransport
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_nonempty_schemeHomOver_id_toBase_of_algHom
+public import Theorems.Thm_ModularCurve_TwoChart_exists_iso_twoChartIntegralModel_hom_comp_toBase_eq_modelTo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_nonempty_schemeHomOver_id_modelTo_twoChartModel_x1_mul
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem good_mul {R : Subring L} {z w : LaurentSeries L} (hz : Good L R z) (hw :
   exact ⟨pz * pw, map_mul _ _ _, by rw [map_mul]; exact R.mul_mem hz hw⟩
 
 theorem good_C {R : Subring L} {x : L} (hx : x ∈ R) : Good L R (HahnSeries.ofPowerSeries ℤ L (PowerSeries.C x)) :=
-  ⟨PowerSeries.C x, rfl, by simpa using hx⟩
+  ⟨PowerSeries.C x, rfl, hx⟩
 
 theorem good_one (R : Subring L) : Good L R 1 :=
   ⟨1, map_one _, by rw [map_one]; exact R.one_mem⟩

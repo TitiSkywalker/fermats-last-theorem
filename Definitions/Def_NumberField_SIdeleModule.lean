@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_RepPi
-import Definitions.Def_GroupCohomology_RepCokernel
-import Definitions.Def_NumberField_SIdeleClassModule
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_RepPi
+public import Definitions.Def_GroupCohomology_RepCokernel
+public import Definitions.Def_NumberField_SIdeleClassModule
+public import Definitions.Def_NumberField_ArchimedeanIdeleModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

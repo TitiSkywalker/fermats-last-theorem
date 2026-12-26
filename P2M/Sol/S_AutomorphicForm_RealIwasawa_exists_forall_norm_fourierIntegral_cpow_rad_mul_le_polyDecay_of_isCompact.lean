@@ -1,6 +1,12 @@
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib
-import P2M.Util
+module
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_RealIwasawa_exists_forall_norm_fourierIntegral_cpow_rad_mul_le_polyDecay_of_isCompact
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem rot_zero : rot 0 = 1 := by
 theorem rot_add (s t : ℝ) : rot (s + t) = rot s * rot t := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rot, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_add, Real.sin_add] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Real.cos_add, Real.sin_add] <;> ring
 
 theorem rot_mul_rot_neg (θ : ℝ) : rot θ * rot (-θ) = 1 := by
   rw [← rot_add, add_neg_cancel, rot_zero]
@@ -387,7 +393,7 @@ theorem deriv_eq_mul (hR : IsOneParamGroup R) (t : ℝ) : deriv R t = R t * deri
 theorem iteratedDeriv_eq (hR : IsOneParamGroup R) (k : ℕ) :
     iteratedDeriv k R = fun t => R t * deriv R 0 ^ k := by
   induction k with
-  | zero => funext t; simp [iteratedDeriv_zero]
+  | zero => funext t; simp
   | succ k ih =>
     rw [iteratedDeriv_succ, ih]
     funext t
@@ -460,7 +466,7 @@ theorem radFloor_pos (hg : g.det ≠ 0) : 0 < radFloor g := by
 
 theorem floor_aux {A D f : ℝ} (hA : 0 < A) (hD : 0 < D) (u : ℝ) :
     min (D / (1 + 2 * f ^ 2)) (A / 2) * (1 + u ^ 2) ≤ A * (u - f) ^ 2 + D := by
-  have h1 : 1 + u ^ 2 ≤ (1 + 2 * f ^ 2) + 2 * (u - f) ^ 2 := by nlinarith [sq_nonneg (u - 2 * f), sq_nonneg f]
+  have h1 : 1 + u ^ 2 ≤ (1 + 2 * f ^ 2) + 2 * (u - f) ^ 2 := by linarith [sq_nonneg (u - 2 * f), sq_nonneg f]
   have hf2 : 0 < 1 + 2 * f ^ 2 := by positivity
   have hmin0 : 0 ≤ min (D / (1 + 2 * f ^ 2)) (A / 2) := le_min (div_nonneg hD.le hf2.le) (by linarith)
   calc min (D / (1 + 2 * f ^ 2)) (A / 2) * (1 + u ^ 2)
@@ -621,7 +627,7 @@ theorem norm_Ψ (u : ℂ) (t : ℝ) : ‖Ψ u t‖ = Real.exp (-u.re * t) := by
   rw [Complex.norm_exp]
   congr 1
   simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.neg_re, Complex.neg_im,
-    zero_mul, sub_zero]
+    sub_zero]
   ring
 
 theorem norm_iteratedDeriv_Ψ_le (u : ℂ) (j : ℕ) (t : ℝ) :
@@ -864,7 +870,7 @@ theorem integral_rad_rpow_neg_le_uniform {g : Matrix (Fin 2) (Fin 2) ℝ} (hg : 
     ·
       calc radFloor g ^ (-κ / 2) ≤ ρ ^ (-κ / 2) := Real.rpow_le_rpow_of_nonpos hρ0 hρ (by linarith)
         _ ≤ ρ ^ (-κ₁ / 2) := Real.rpow_le_rpow_of_exponent_ge hρ0 hρ1 (by linarith)
-    · exact Real.rpow_le_rpow_of_exponent_le (by nlinarith [sq_nonneg ‖x‖]) (by linarith)
+    · exact Real.rpow_le_rpow_of_exponent_le (by linarith [sq_nonneg ‖x‖]) (by linarith)
   rw [← integral_const_mul]
   refine integral_mono_of_nonneg (Filter.Eventually.of_forall fun x => Real.rpow_nonneg (rad_pos hg x).le _)
     (hint0.const_mul _) (Filter.Eventually.of_forall hpt)
@@ -921,8 +927,8 @@ theorem main
   have hgd := hdet g hg
   have hTg := (hG g hg).1
   have hρg := (hG g hg).2
-  have huR : ‖u‖ ≤ R := by simpa using hR u hu
-  have hure : κ₀ ≤ u.re := by have := hu₀ hu; simpa [hκ₀] using this
+  have huR : ‖u‖ ≤ R := hR u hu
+  have hure : κ₀ ≤ u.re := by have := hu₀ hu; simpa using this
   have hure1 : u.re ≤ κ₁ := ((Complex.re_le_norm u).trans huR).trans (le_max_right _ _)
   have hu1 : 1 < u.re := hU1 u hu
   set f : ℝ → ℂ := fun x =>

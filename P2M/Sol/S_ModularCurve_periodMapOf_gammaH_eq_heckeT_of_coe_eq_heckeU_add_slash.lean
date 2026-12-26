@@ -1,11 +1,15 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Theorems.Thm_HeckeEis_coresHom_eq_transfer
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
-import Theorems.Thm_ModularCurve_Period_IsEquivariantPrimitive_periodHom_eq_of_hasDerivAt
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Theorems.Thm_HeckeEis_coresHom_eq_transfer
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
+public import Theorems.Thm_ModularCurve_Period_IsEquivariantPrimitive_periodHom_eq_of_hasDerivAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodMapOf_gammaH_eq_heckeT_of_coe_eq_heckeU_add_slash
 
 set_option autoImplicit false
@@ -356,7 +360,7 @@ theorem bijective_option (B : BezoutData M ℓ) :
       simp only [Option.elim] at hij
       rw [eq_comm, QuotientGroup.eq, Subgroup.mem_subgroupOf, Subgroup.coe_mul, Subgroup.coe_inv, coe_transl,
         mem_Gamma0Upper, hinf_entry, ModularGroup.coe_T_zpow] at hij
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_fin_one] at hij
       push_cast at hij
       rw [ZMod.natCast_self, mul_zero, zero_mul, zero_add, mul_one] at hij
@@ -364,7 +368,7 @@ theorem bijective_option (B : BezoutData M ℓ) :
     · simp only [Option.elim] at hij
       rw [QuotientGroup.eq, Subgroup.mem_subgroupOf, Subgroup.coe_mul, Subgroup.coe_inv, coe_transl, coe_transl,
         ← zpow_neg, ← zpow_add, mem_Gamma0Upper, ModularGroup.coe_T_zpow] at hij
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
+      simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one,
         Matrix.cons_val_zero] at hij
       congr 1
       apply Fin.ext

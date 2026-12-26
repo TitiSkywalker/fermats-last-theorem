@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingHom_mem_map_of_powerSeries_map_eq_of_forall_coeff_mem
 
 set_option autoImplicit false
@@ -20,10 +26,10 @@ theorem solution
   set I : Ideal R' := RingHom.ker π with hIdef
   have hπι : ∀ r : R, π (ι r) = r := fun r => by
     simpa using RingHom.congr_fun hπ r
-  have htI : t ∈ I := by simpa [hIdef, RingHom.mem_ker] using ht
+  have htI : t ∈ I := by simpa [hIdef] using ht
 
   have hsubI : ∀ w : R', w - ι (π w) ∈ I := fun w => by
-    simp [hIdef, RingHom.mem_ker, hπι]
+    simp [hIdef, hπι]
 
   have hspan_le : ∀ n : ℕ, Ideal.span {t ^ n} ≤ I ^ n := fun n =>
     (Ideal.span_singleton_le_iff_mem _).mpr (Ideal.pow_mem_pow htI n)
@@ -130,7 +136,7 @@ theorem solution
   have hItop : I ≠ ⊤ := by
     intro h
     have h1 : (1 : R') ∈ I := h ▸ Submodule.mem_top
-    have h2 : π 1 = 0 := by simpa [hIdef, RingHom.mem_ker] using h1
+    have h2 : π 1 = 0 := by simpa [hIdef] using h1
     rw [map_one] at h2
     have h3 : (ι 1 : R') = ι 0 := congrArg ι h2
     rw [map_one, map_zero] at h3

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PrimeSpectrum_exists_completeOrthogonalIdempotents_forall_apply_eq_iff
 
 set_option autoImplicit false
@@ -25,8 +31,7 @@ theorem solution
     have hnil : IsNilpotent (e i * e j) := by
       rw [← basicOpen_eq_bot_iff]
       ext x
-      simp only [basicOpen_mul, TopologicalSpace.Opens.coe_inf, Set.mem_inter_iff, SetLike.mem_coe,
-        mem_basicOpen, TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, iff_false, not_and]
+      simp only [basicOpen_mul, TopologicalSpace.Opens.coe_inf, Set.mem_inter_iff, mem_basicOpen, TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, iff_false, not_and]
       intro hi hj
       exact hij (((hmem i x).mpr hi).symm.trans ((hmem j x).mpr hj))
     exact ((he i).mul (he j)).eq_zero_of_isNilpotent hnil

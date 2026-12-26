@@ -1,34 +1,35 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_CerednikDrinfeld_QMModuliTower
-import Definitions.Def_CerednikDrinfeld_QMModuliTowerD
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_AlgebraicCurve_CurveModel_place_eq_of_pointEquivPlace_symm_comp_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_unique_comp_eq_of_forall_mapPt_eq_one
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_iff_exists_mapPt_eq_of_coprime
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_span_mul_ramifiedPrime_eq_of_isIndefiniteRamifiedExactlyAt
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_iso_of_isAtkinLehnerQuotient_comm
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isAtkinLehnerQuotient_of_isPullback
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_iso_of_isAtkinLehnerQuotient_comp
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_iso_of_isAtkinLehnerQuotient_comm
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_isAtkinLehnerQuotient_of_isPullback
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_isAtkinLehnerQuotient_of_iso_of_iso
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_iso_of_isAtkinLehnerQuotient_of_isAtkinLehnerQuotient
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_of_exists_comp_eq_of_isPullback
-import Theorems.Thm_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_comp_eq
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_isLevelIsogeny_of_isPullback
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isLevelIsogeny_of_iso_of_isLevelIsogeny
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_iso_of_isLevelIsogeny_of_iso_of_isOrder
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_iso_of_isPullback_of_isPullback
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isAtkinLehnerQuotient_of_isLevelIsogeny_of_isLevelIsogeny
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_eq_of_forall_smul_place_eq
-import Theorems.Thm_AlgebraicCurve_algHom_eq_of_forall_restrictAlong_eq_of_charZero
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_CerednikDrinfeld_QMModuliTower
+public import Definitions.Def_CerednikDrinfeld_QMModuliTowerD
+public import Theorems.Thm_AlgebraicCurve_CurveModel_place_eq_of_pointEquivPlace_symm_comp_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_unique_comp_eq_of_forall_mapPt_eq_one
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_iff_exists_mapPt_eq_of_coprime
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_span_mul_ramifiedPrime_eq_of_isIndefiniteRamifiedExactlyAt
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_iso_of_isAtkinLehnerQuotient_comm
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isAtkinLehnerQuotient_of_isPullback
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_iso_of_isAtkinLehnerQuotient_comp
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_iso_of_isAtkinLehnerQuotient_comm
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_isAtkinLehnerQuotient_of_isPullback
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_isAtkinLehnerQuotient_of_iso_of_iso
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_iso_of_isAtkinLehnerQuotient_of_isAtkinLehnerQuotient
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_isLevelIsogeny_of_isPullback
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isLevelIsogeny_of_iso_of_isLevelIsogeny
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_iso_of_isLevelIsogeny_of_iso_of_isOrder
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_iso_of_isPullback_of_isPullback
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isAtkinLehnerQuotient_of_isLevelIsogeny_of_isLevelIsogeny
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_eq_of_forall_smul_place_eq
+public import Theorems.Thm_AlgebraicCurve_algHom_eq_of_forall_restrictAlong_eq_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_ModuliTowerWitness_tower_laws_of_two_mul_dvd
 attribute [-instance] GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup
 attribute [-instance] TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsLocallyInjectiveFunUliftYonedaGluedToSheaf
@@ -541,11 +542,11 @@ theorem inv_over (e : A ≅ A') (he : e.hom ≫ f' = f) : e.inv ≫ f = f' := by
 
 @[scoped simp] theorem mapPt_inv_hom (e : A ≅ A') (he : e.hom ≫ f' = f) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)}
     (P : SchemeHomOver t f) : mapPt e.inv (inv_over e he) (mapPt e.hom he P) = P := by
-  apply Subtype.ext; simp [mapPt_coe]
+  apply Subtype.ext; simp
 
 @[scoped simp] theorem mapPt_hom_inv (e : A ≅ A') (he : e.hom ≫ f' = f) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)}
     (P : SchemeHomOver t f') : mapPt e.hom he (mapPt e.inv (inv_over e he) P) = P := by
-  apply Subtype.ext; simp [mapPt_coe]
+  apply Subtype.ext; simp
 
 theorem mapPt_hom_injective (e : A ≅ A') (he : e.hom ≫ f' = f) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} :
     Function.Injective (mapPt (T := T) (t := t) e.hom he) := by
@@ -582,10 +583,10 @@ theorem isAtkinLehnerQuotient_congr (r : ℕ) {E E₁ F F₁ : FakeEllipticCurve
 
   have tφ : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t F.f),
       mapPt (e.inv ≫ φr ≫ e₁.hom) hφ' P = mapPt e₁.hom he₁ (mapPt φr hφr (mapPt e.inv (inv_over e he) P)) :=
-    fun P => Subtype.ext (by simp [mapPt_coe])
+    fun P => Subtype.ext (by simp)
   have tψ : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t F₁.f),
       mapPt (e₁.inv ≫ ψr ≫ e.hom) hψ' P = mapPt e.hom he (mapPt ψr hψr (mapPt e₁.inv (inv_over e₁ he₁) P)) :=
-    fun P => Subtype.ext (by simp [mapPt_coe])
+    fun P => Subtype.ext (by simp)
 
   have one_e : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)), mapPt e.inv (inv_over e he) (F.L.one t) = E.L.one t := by
     intro T t
@@ -1016,11 +1017,11 @@ theorem inv_over (e : A ≅ A') (he : e.hom ≫ f' = f) : e.inv ≫ f = f' := by
 
 @[scoped simp] theorem mapPt_inv_hom (e : A ≅ A') (he : e.hom ≫ f' = f) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)}
     (P : SchemeHomOver t f) : mapPt e.inv (inv_over e he) (mapPt e.hom he P) = P := by
-  apply Subtype.ext; simp [mapPt_coe]
+  apply Subtype.ext; simp
 
 @[scoped simp] theorem mapPt_hom_inv (e : A ≅ A') (he : e.hom ≫ f' = f) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)}
     (P : SchemeHomOver t f') : mapPt e.hom he (mapPt e.inv (inv_over e he) P) = P := by
-  apply Subtype.ext; simp [mapPt_coe]
+  apply Subtype.ext; simp
 
 theorem mapPt_hom_injective (e : A ≅ A') (he : e.hom ≫ f' = f) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} :
     Function.Injective (mapPt (T := T) (t := t) e.hom he) := by
@@ -1061,7 +1062,7 @@ theorem iso_trans {E E' E'' : FakeEllipticCurve Λ N S} (h : FakeEllipticCurve.I
   have hee : (e ≪≫ e').hom ≫ E''.f = E.f := by rw [Iso.trans_hom, Category.assoc, he', he]
   have hpt : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t E.f),
       mapPt (e ≪≫ e').hom hee P = mapPt e'.hom he' (mapPt e.hom he P) := fun P => by
-    apply Subtype.ext; simp [mapPt_coe]
+    apply Subtype.ext; simp
   refine ⟨e ≪≫ e', hee, ?_, ?_, ?_⟩
   · intro T t P Q; rw [hpt, hpt, hpt, hmul, hmul']
   · intro x; rw [Iso.trans_hom, ← Category.assoc, hact, Category.assoc, hact', Category.assoc]
@@ -1146,7 +1147,7 @@ theorem isoT_trans {ℓ : ℕ} {u u' u'' : WithExtraLevel Λ N ℓ S} (h : WithE
   have hee : (e ≪≫ e').hom ≫ u''.1.f = u.1.f := by rw [Iso.trans_hom, Category.assoc, he', he]
   have hpt : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t u.1.f),
       mapPt (e ≪≫ e').hom hee P = mapPt e'.hom he' (mapPt e.hom he P) := fun P => by
-    apply Subtype.ext; simp [mapPt_coe]
+    apply Subtype.ext; simp
   refine ⟨e ≪≫ e', hee, ?_, ?_, ?_, ?_⟩
   · intro T t P Q; rw [hpt, hpt, hpt, hmul, hmul']
   · intro x; rw [Iso.trans_hom, ← Category.assoc, hact, Category.assoc, hact', Category.assoc]
@@ -1159,7 +1160,7 @@ theorem isoT_of_levK_iff {ℓ : ℕ} (E : FakeEllipticCurve Λ N S) (K K' : E.Ex
     WithExtraLevel.Iso (⟨E, K⟩ : WithExtraLevel Λ N ℓ S) ⟨E, K'⟩ := by
   have h1 : (Iso.refl E.A).hom ≫ E.f = E.f := by simp
   have hid : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t E.f),
-      mapPt (Iso.refl E.A).hom h1 P = P := fun P => Subtype.ext (by simp [mapPt_coe])
+      mapPt (Iso.refl E.A).hom h1 P = P := fun P => Subtype.ext (by simp)
   refine ⟨Iso.refl _, h1, ?_, ?_, ?_, ?_⟩
   · intro T t P Q; rw [hid, hid, hid]
   · intro x; simp
@@ -1315,11 +1316,11 @@ theorem inv_over (e : A ≅ A') (he : e.hom ≫ f' = f) : e.inv ≫ f = f' := by
 
 @[scoped simp] theorem mapPt_inv_hom (e : A ≅ A') (he : e.hom ≫ f' = f) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)}
     (P : SchemeHomOver t f) : mapPt e.inv (inv_over e he) (mapPt e.hom he P) = P := by
-  apply Subtype.ext; simp [mapPt_coe]
+  apply Subtype.ext; simp
 
 @[scoped simp] theorem mapPt_hom_inv (e : A ≅ A') (he : e.hom ≫ f' = f) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)}
     (P : SchemeHomOver t f') : mapPt e.hom he (mapPt e.inv (inv_over e he) P) = P := by
-  apply Subtype.ext; simp [mapPt_coe]
+  apply Subtype.ext; simp
 
 theorem mapPt_hom_injective (e : A ≅ A') (he : e.hom ≫ f' = f) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} :
     Function.Injective (mapPt (T := T) (t := t) e.hom he) := by
@@ -1357,10 +1358,10 @@ theorem isAtkinLehnerQuotient_congr (r : ℕ) {E E₁ F F₁ : FakeEllipticCurve
 
   have tφ : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t F.f),
       mapPt (e.inv ≫ φr ≫ e₁.hom) hφ' P = mapPt e₁.hom he₁ (mapPt φr hφr (mapPt e.inv (inv_over e he) P)) :=
-    fun P => Subtype.ext (by simp [mapPt_coe])
+    fun P => Subtype.ext (by simp)
   have tψ : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t F₁.f),
       mapPt (e₁.inv ≫ ψr ≫ e.hom) hψ' P = mapPt e.hom he (mapPt ψr hψr (mapPt e₁.inv (inv_over e₁ he₁) P)) :=
-    fun P => Subtype.ext (by simp [mapPt_coe])
+    fun P => Subtype.ext (by simp)
 
   have one_e : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)), mapPt e.inv (inv_over e he) (F.L.one t) = E.L.one t := by
     intro T t
@@ -1631,9 +1632,9 @@ theorem intertwine {Fb F1 : Type} [Field Fb] [Field F1]
   let ψ : Fb →ₐ[AlgebraicClosure ℚ] F1 :=
     { toFun := fun x => g'⁻¹ • φ (g • x)
       map_one' := by simp
-      map_mul' := fun x y => by simp [smul_mul']
+      map_mul' := fun x y => by simp
       map_zero' := by simp
-      map_add' := fun x y => by simp [smul_add]
+      map_add' := fun x y => by simp
       commutes' := fun a => by
         rw [SemilinearAut.smul_algebraMap, AlgHom.commutes, SemilinearAut.smul_algebraMap, hbase]
         congr 1
@@ -1718,16 +1719,12 @@ theorem solution
     (∀ (α : HeckeTower.Arr q q') i (x : Fbar), WT α.1 i • 𝕋.φ α x = 𝕋.φ α (W i • x)) := by
   classical
 
-  have PL_W_sq : ∀ (i : Fin 2) (P : Place (AlgebraicClosure ℚ) Fbar), W i • (W i • P) = P := by
-    exact Ws23TL.L1.main hqN hq'N hqq' D hD hB Λ hΛ X πX pt hsmooth hproper pt_iso pt_pullback pt_surjective pt_injective hsmooth1 hgeom sbar sbar_over Fbar gal 𝔐 e𝔐 he𝔐 he𝔐_snd 𝕋 galT W WT tw
-  have PL_W_comm : ∀ P : Place (AlgebraicClosure ℚ) Fbar, W 0 • (W 1 • P) = W 1 • (W 0 • P) := by
-    exact Ws23TL.L2.main hqN hq'N hqq' D hD hB Λ hΛ X πX pt hsmooth hproper pt_iso pt_pullback pt_surjective pt_injective hsmooth1 hgeom sbar sbar_over Fbar gal 𝔐 e𝔐 he𝔐 he𝔐_snd 𝕋 galT W WT tw
+  have PL_W_sq : ∀ (i : Fin 2) (P : Place (AlgebraicClosure ℚ) Fbar), W i • (W i • P) = P := Ws23TL.L1.main hqN hq'N hqq' D hD hB Λ hΛ X πX pt hsmooth hproper pt_iso pt_pullback pt_surjective pt_injective hsmooth1 hgeom sbar sbar_over Fbar gal 𝔐 e𝔐 he𝔐 he𝔐_snd 𝕋 galT W WT tw
+  have PL_W_comm : ∀ P : Place (AlgebraicClosure ℚ) Fbar, W 0 • (W 1 • P) = W 1 • (W 0 • P) := Ws23TL.L2.main hqN hq'N hqq' D hD hB Λ hΛ X πX pt hsmooth hproper pt_iso pt_pullback pt_surjective pt_injective hsmooth1 hgeom sbar sbar_over Fbar gal 𝔐 e𝔐 he𝔐 he𝔐_snd 𝕋 galT W WT tw
   have PL_W_gal : ∀ (i : Fin 2) (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (P : Place (AlgebraicClosure ℚ) Fbar),
-      W i • (gal σ • P) = gal σ • (W i • P) := by
-    exact Ws23TL.L3.main hqN hq'N hqq' D hD hB Λ hΛ X πX pt hsmooth hproper pt_iso pt_pullback pt_surjective pt_injective hsmooth1 hgeom sbar sbar_over Fbar gal 𝔐 e𝔐 he𝔐 he𝔐_snd 𝕋 galT W WT tw
+      W i • (gal σ • P) = gal σ • (W i • P) := Ws23TL.L3.main hqN hq'N hqq' D hD hB Λ hΛ X πX pt hsmooth hproper pt_iso pt_pullback pt_surjective pt_injective hsmooth1 hgeom sbar sbar_over Fbar gal 𝔐 e𝔐 he𝔐 he𝔐_snd 𝕋 galT W WT tw
   have PL_WT_sq : ∀ (ℓ : HeckeTower.AwayPrime q q') (i : Fin 2) (P : Place (AlgebraicClosure ℚ) (𝕋.F ℓ)),
-      WT ℓ i • (WT ℓ i • P) = P := by
-    exact Ws23TL.L4.main hqN hq'N hqq' D hD hB Λ hΛ X πX pt hsmooth hproper pt_iso pt_pullback pt_surjective pt_injective hsmooth1 hgeom sbar sbar_over Fbar gal 𝔐 e𝔐 he𝔐 he𝔐_snd 𝕋 galT W WT tw
+      WT ℓ i • (WT ℓ i • P) = P := Ws23TL.L4.main hqN hq'N hqq' D hD hB Λ hΛ X πX pt hsmooth hproper pt_iso pt_pullback pt_surjective pt_injective hsmooth1 hgeom sbar sbar_over Fbar gal 𝔐 e𝔐 he𝔐 he𝔐_snd 𝕋 galT W WT tw
   have PL_WT_comm : ∀ (ℓ : HeckeTower.AwayPrime q q') (P : Place (AlgebraicClosure ℚ) (𝕋.F ℓ)),
       WT ℓ 0 • (WT ℓ 1 • P) = WT ℓ 1 • (WT ℓ 0 • P) := by
     exact Ws23TL.L5.main hqN hq'N hqq' D hD hB Λ hΛ X πX pt hsmooth hproper pt_iso pt_pullback pt_surjective pt_injective hsmooth1 hgeom sbar sbar_over Fbar gal 𝔐 e𝔐 he𝔐 he𝔐_snd 𝕋 galT W WT tw
@@ -1745,14 +1742,12 @@ theorem solution
   case law1 =>
     intro α σ x
     have PL_phi_gal : ∀ P' : Place (AlgebraicClosure ℚ) (𝕋.F α.1),
-        (galT α.1 σ • P').restrictAlong (𝕋.φ α) (𝕋.integral α) = gal σ • P'.restrictAlong (𝕋.φ α) (𝕋.integral α) := by
-      exact Ws23TL.L7.main hqN hq'N hqq' D hD hB Λ hΛ X πX pt hsmooth hproper pt_iso pt_pullback pt_surjective pt_injective hsmooth1 hgeom sbar sbar_over Fbar gal 𝔐 e𝔐 he𝔐 he𝔐_snd 𝕋 galT W WT tw α σ
+        (galT α.1 σ • P').restrictAlong (𝕋.φ α) (𝕋.integral α) = gal σ • P'.restrictAlong (𝕋.φ α) (𝕋.integral α) := Ws23TL.L7.main hqN hq'N hqq' D hD hB Λ hΛ X πX pt hsmooth hproper pt_iso pt_pullback pt_surjective pt_injective hsmooth1 hgeom sbar sbar_over Fbar gal 𝔐 e𝔐 he𝔐 he𝔐_snd 𝕋 galT W WT tw α σ
     exact TowerLawsSkel.intertwine (𝕋.φ α) (𝕋.integral α) (gal σ) (galT α.1 σ) (by rw [hgb, hgTb]) PL_phi_gal x
   case law8 =>
     intro α i x
     have PL_phi_W : ∀ P' : Place (AlgebraicClosure ℚ) (𝕋.F α.1),
-        (WT α.1 i • P').restrictAlong (𝕋.φ α) (𝕋.integral α) = W i • P'.restrictAlong (𝕋.φ α) (𝕋.integral α) := by
-      exact Ws23TL.L8.main hqN hq'N hqq' D hD hB Λ hΛ X πX pt hsmooth hproper pt_iso pt_pullback pt_surjective pt_injective hsmooth1 hgeom sbar sbar_over Fbar gal 𝔐 e𝔐 he𝔐 he𝔐_snd 𝕋 galT W WT tw α i
+        (WT α.1 i • P').restrictAlong (𝕋.φ α) (𝕋.integral α) = W i • P'.restrictAlong (𝕋.φ α) (𝕋.integral α) := Ws23TL.L8.main hqN hq'N hqq' D hD hB Λ hΛ X πX pt hsmooth hproper pt_iso pt_pullback pt_surjective pt_injective hsmooth1 hgeom sbar sbar_over Fbar gal 𝔐 e𝔐 he𝔐 he𝔐_snd 𝕋 galT W WT tw α i
     exact TowerLawsSkel.intertwine (𝕋.φ α) (𝕋.integral α) (W i) (WT α.1 i) (by rw [hWb, hWTb]) PL_phi_W x
   case law2 =>
     intro i

@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfIdealQuotient
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Definitions.Def_FiniteFlat_SchematicClosure
-import Definitions.Def_FiniteFlat_ClosureHopf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfIdealQuotient
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Definitions.Def_FiniteFlat_SchematicClosure
+public import Definitions.Def_FiniteFlat_ClosureHopf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_free_hopf_quotient_algHom_injective_points_iff_of_baseChange_surjective
 
 set_option linter.unusedSectionVars false
@@ -175,7 +181,7 @@ theorem tensorToGen_map_comul (πK : K ⊗[𝒪] A →ₐc[K] C) (a : A) :
   induction z with
   | zero => rw [TensorProduct.tmul_zero, LinearEquiv.map_zero, map_zero, map_zero, map_zero]
   | tmul x y =>
-    simp [Ideal.Quotient.mkₐ_eq_mk, TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul]
+    simp [Ideal.Quotient.mkₐ_eq_mk]
   | add x y hx hy => simp only [map_add, TensorProduct.tmul_add, hx, hy]
 
 scoped instance closureIdeal_isHopfIdeal (πK : K ⊗[𝒪] A →ₐc[K] C) : (closureIdeal πK).IsHopfIdeal' 𝒪 where

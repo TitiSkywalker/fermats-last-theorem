@@ -1,10 +1,14 @@
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.Coalgebra.Convolution
-import Mathlib.RingTheory.LocalRing.Defs
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import Mathlib.RingTheory.Finiteness.Basic
-import P2M.Util
-import P2M.Sol.S_FinFlatHopf_exists_left_integral_frobenius
+module
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.LocalRing.Defs
+public import Mathlib.LinearAlgebra.FreeModule.Basic
+public import P2M.Util
+public import P2M.Sol.S_FinFlatHopf_exists_left_integral_frobenius
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem FinFlatHopf.exists_left_integral_frobenius
     (B : Type) [CommRing B] [IsLocalRing B]

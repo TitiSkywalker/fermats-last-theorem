@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_comp_negMor_eq_negMor_comp_of_compatible
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_comp_negMor_eq_negMor_comp_of_compatible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_nonempty_pullback_tensor_pullback_negMor_iso_of_comp_eq
 
 set_option autoImplicit false
@@ -78,5 +83,4 @@ theorem solution
           (negMor (pullback.snd f (Spec.map (CommRingCat.ofHom s₁))) (L.baseChange (Spec.map (CommRingCat.ofHom s₁))))).obj 𝓜) ≅
       (Scheme.Modules.pullback ρ).obj 𝓜 ⊗ (Scheme.Modules.pullback
         (negMor (pullback.snd f (Spec.map (CommRingCat.ofHom s₂))) (L.baseChange (Spec.map (CommRingCat.ofHom s₂))))).obj
-          ((Scheme.Modules.pullback ρ).obj 𝓜)) := by
-  exact ⟨T1Sol.transportIso f L s₁ s₂ τ hτ ρ hρ₁ hρ₂ 𝓜⟩
+          ((Scheme.Modules.pullback ρ).obj 𝓜)) := ⟨T1Sol.transportIso f L s₁ s₂ τ hτ ρ hρ₁ hρ₂ 𝓜⟩

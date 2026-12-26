@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_etale_endKerStr_endAeval_of_map_maximalIdeal_le_sq
 
 set_option autoImplicit false
@@ -138,7 +142,7 @@ theorem isNilpotent_ker_iε : IsNilpotent (iε K).ker := by
   have ha' : a.fst = 0 := ha
   have hb' : b.fst = 0 := hb
   ext
-  · simp [ha', hb']
+  · simp [ha']
   · rw [DualNumber.snd_mul, ha', hb']; simp
 
 theorem not_isUnit_iff_fst_eq_zero (z : DualNumber K) : ¬ IsUnit z ↔ z.fst = 0 := by
@@ -191,7 +195,7 @@ theorem stalk_ktv (π : SchemeHomOver f f)
   apply CommRingCat.hom_ext
   apply RingHom.ext
   intro s
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom]
+  simp only [RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom]
 
   set φ : A.presheaf.stalk (π.1.base x) →+* DualNumber K :=
     (Scheme.stalkClosedPointTo w).hom.comp (π.1.stalkMap x).hom with hφdef
@@ -312,8 +316,7 @@ theorem ρ_comp_eq_of_endAeval (L : RelativeGroupLaw K f) (hc : L.IsCommutative)
     rw [memH, hev1]
     have := hπ (ev (schemeHomOverNpow π i))
     rw [hev1, Category.assoc] at this
-    simpa only [NeronModelInfra.schemeHomOverNpow_succ, NeronModelInfra.schemeHomOverComp_coe,
-      Category.assoc] using this
+    simpa only [NeronModelInfra.schemeHomOverNpow_succ, NeronModelInfra.schemeHomOverComp_coe] using this
   have hβ : ev (L.endAeval hc π G) ∈ H := by rw [memH, hev1]; exact hv
 
   have hev0 : ev (schemeHomOverNpow π 0) = v := by

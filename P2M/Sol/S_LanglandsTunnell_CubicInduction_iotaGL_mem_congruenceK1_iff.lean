@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_iotaGL_mem_congruenceK1_iff
 
 set_option autoImplicit false
@@ -21,13 +27,13 @@ private theorem mem_congruenceK1_iff_bottom_sub_one (R K : Type*) [CommRing R] [
     refine ⟨h0, ?_⟩
     intro l
     fin_cases l
-    · simpa [Matrix.sub_apply, Matrix.one_apply] using h1
-    · simpa [Matrix.sub_apply, Matrix.one_apply] using h2
-    · simpa [Matrix.sub_apply, Matrix.one_apply] using h3
+    · simpa [Matrix.one_apply] using h1
+    · simpa [Matrix.sub_apply] using h2
+    · simpa [Matrix.sub_apply] using h3
   · rintro ⟨h0, h⟩
     refine ⟨h0, ?_, ?_, ?_⟩
     · simpa [Matrix.sub_apply, Matrix.one_apply] using h 0
-    · simpa [Matrix.sub_apply, Matrix.one_apply] using h 1
+    · simpa [Matrix.sub_apply] using h 1
     · simpa [Matrix.sub_apply, Matrix.one_apply] using h 2
 
 end CongruenceBottomEntries
@@ -43,6 +49,6 @@ theorem solution
   have hzero : (((iotaGL g : GL (Fin 3) (v.adicCompletion K)) : Matrix (Fin 3) (Fin 3) (v.adicCompletion K)) - 1)
       2 l = 0 := by
     rw [coe_iotaGL]
-    fin_cases l <;> simp [embedMat2, Matrix.sub_apply]
+    fin_cases l <;> simp [embedMat2]
   rw [hzero, map_zero]
   exact zero_le

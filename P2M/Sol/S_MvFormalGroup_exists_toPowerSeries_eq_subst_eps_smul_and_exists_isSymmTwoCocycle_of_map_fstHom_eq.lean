@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_toPowerSeries_eq_subst_eps_smul_and_exists_isSymmTwoCocycle_of_map_fstHom_eq
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem map_toPowerSeries_fun (F : MvFormalGroup g R) (f : R →+* S) :
 private theorem _root_.P2mFGTranslate.map_map (F : MvFormalGroup g R) (f : R →+* S) (f' : S →+* T) :
     (F.map f).map f' = F.map (f'.comp f) := by
   ext i d
-  simp [map_toPowerSeries, MvPowerSeries.map_map]
+  simp [map_toPowerSeries]
 
 p2m_export "P2mFGTranslate" "map_map"
 private theorem _root_.P2mFGTranslate.map_id (F : MvFormalGroup g R) : F.map (RingHom.id R) = F := by
@@ -42,7 +48,7 @@ theorem isComm_map (F : MvFormalGroup g R) [F.IsComm] (f : R →+* S) : (F.map f
   have hz : ∀ s : Fin g ⊕ Fin g, ((Sum.elim
       (fun j => (X (Sum.inr j) : MvPowerSeries (Fin g ⊕ Fin g) R))
       fun j => X (Sum.inl j)) s).constantCoeff = 0 := by
-    rintro (j | j) <;> simp [constantCoeff_X]
+    rintro (j | j) <;> simp
   have key := congrArg (MvPowerSeries.map f) (MvFormalGroup.IsComm.comm (F := F) i)
   rw [map_subst (hasSubst_of_constantCoeff_zero hz)] at key
   have hfam : (fun s => MvPowerSeries.map f ((Sum.elim
@@ -162,7 +168,7 @@ theorem eps_smul_lift_injective {q q' : MvPowerSeries τ k}
     (h : (ε : 𝔻) • MvPowerSeries.map ιk q = (ε : 𝔻) • MvPowerSeries.map ιk q') : q = q' := by
   refine MvPowerSeries.ext fun d => ?_
   have := congrArg (fun Ψ => TrivSqZeroExt.snd (coeff d Ψ)) h
-  simpa [coeff_eps_smul, coeff_map] using this
+  simpa [coeff_map] using this
 
 theorem eps_smul_subst_lift {σ : Type*} {a : σ → MvPowerSeries τ 𝔻} (ha : HasSubst a)
     {a₀ : σ → MvPowerSeries τ k} (h : ∀ s, MvPowerSeries.map φk (a s) = a₀ s)
@@ -658,12 +664,12 @@ theorem coeff_single_eq_zero_of_isSymmTwoCocycle {Γ : MvPowerSeries (Fin n ⊕ 
     rw [map_zero, MvFormalGroup.coeff_single_subst
       (by rintro (l | l); exacts [constantCoeff_X _, map_zero _]) Γ j,
       Fintype.sum_sum_type] at h
-    simpa [coeff_index_single_X, Finset.sum_ite_eq'] using h
+    simpa [coeff_index_single_X] using h
   · have h := congrArg (coeff (Finsupp.single j 1)) (subst_elim_zero_X_of_isSymmTwoCocycle hΓ)
     rw [map_zero, MvFormalGroup.coeff_single_subst
       (by rintro (l | l); exacts [map_zero _, constantCoeff_X _]) Γ j,
       Fintype.sum_sum_type] at h
-    simpa [coeff_index_single_X, Finset.sum_ite_eq'] using h
+    simpa [coeff_index_single_X] using h
 
 theorem coeff_single_tr {Γ : Fin n → MvPowerSeries (Fin n ⊕ Fin n) k}
     (hΓ : ∀ l, F₀.IsSymmTwoCocycle (Γ l)) (i : Fin n) (s : Fin n ⊕ Fin n) :

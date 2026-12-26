@@ -1,21 +1,25 @@
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_CerednikDrinfeld_DescentIntertwining_v2
-import Definitions.Def_CerednikDrinfeld_DescentIntertwiningBase
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_CerednikDrinfeld_QMModuliTower
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotient
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_DescentIntertwining_v2
+public import Definitions.Def_CerednikDrinfeld_DescentIntertwiningBase
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_CerednikDrinfeld_QMModuliTower
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_smul_psi_eq_psi_frobenius_pow_iff_parity_of_decompositionSubgroup
 
 set_option autoImplicit false
@@ -131,8 +135,7 @@ theorem rdp_exists_teichmuller {O : Type*} [CommRing O] [IsDomain O] (π : O) (q
     exact hx₀
   have hζb1 : (Ideal.Quotient.mk (Ideal.span {π}) x₀) ^ (q + 1) = 1 := hprim.pow_eq_one
   have hζb0 : Ideal.Quotient.mk (Ideal.span {π}) x₀ ≠ 0 := hprim.ne_zero (Nat.succ_ne_zero q)
-  have hfm : (X ^ (q + 1) - 1 : O[X]).Monic := by
-    simpa using monic_X_pow_sub_C (1 : O) (Nat.succ_ne_zero q)
+  have hfm : (X ^ (q + 1) - 1 : O[X]).Monic := monic_X_pow_sub_C (1 : O) (Nat.succ_ne_zero q)
   have hf0 : (X ^ (q + 1) - 1 : O[X]).eval x₀ ∈ Ideal.span {π} := by
     rw [← Ideal.Quotient.eq_zero_iff_mem, eval_sub, eval_pow, eval_X, eval_one, map_sub, map_pow, map_one,
       hζb1, sub_self]
@@ -285,8 +288,7 @@ theorem rdp_galois_root_of_unity_parity (q : ℕ) [hq : Fact q.Prime]
   have hι : ∀ x : AlgebraicClosure ℚ, ι x = ((x : AlgebraicClosure ℚ) : A.valuation.Completion) := fun _ => rfl
 
   obtain ⟨w, hw1, hwz⟩ : ∃ w : AlgebraicClosure ℚ, w ^ (q + 1) = 1 ∧ ι w = z := by
-    have hpm : (X ^ (q + 1) - 1 : (AlgebraicClosure ℚ)[X]).Monic := by
-      simpa using monic_X_pow_sub_C (1 : AlgebraicClosure ℚ) (Nat.succ_ne_zero q)
+    have hpm : (X ^ (q + 1) - 1 : (AlgebraicClosure ℚ)[X]).Monic := monic_X_pow_sub_C (1 : AlgebraicClosure ℚ) (Nat.succ_ne_zero q)
     have hp0 : (X ^ (q + 1) - 1 : (AlgebraicClosure ℚ)[X]) ≠ 0 := hpm.ne_zero
     have hsplit := (IsAlgClosed.splits (X ^ (q + 1) - 1 : (AlgebraicClosure ℚ)[X])).eq_prod_roots
     rw [hpm.leadingCoeff, C_1, one_mul] at hsplit

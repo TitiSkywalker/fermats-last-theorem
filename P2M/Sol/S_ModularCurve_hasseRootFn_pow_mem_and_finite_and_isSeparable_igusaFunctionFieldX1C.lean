@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularCurve_isKummerGenerator_hasseRootFn
-import Theorems.Thm_ModularCurve_isKummerGenerator_two_hasseRootFn_of_charP_three
-import Theorems.Thm_ModularForm_exists_gamma1_weightOne_qCoeff_intCast_and_two_dvd_sub_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_ModularCurve_isKummerGenerator_hasseRootFn
+public import Theorems.Thm_ModularCurve_isKummerGenerator_two_hasseRootFn_of_charP_three
+public import Theorems.Thm_ModularForm_exists_gamma1_weightOne_qCoeff_intCast_and_two_dvd_sub_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_hasseRootFn_pow_mem_and_finite_and_isSeparable_igusaFunctionFieldX1C
 
 set_option autoImplicit false
@@ -41,7 +46,7 @@ theorem finite_and_isSeparable_igusaFunctionField
   have hc0 : c ≠ 0 := fun h => pow_ne_zero n ha (congrArg Subtype.val h)
   have hnΩ : (n : Ω) ≠ 0 := by
     rw [← map_natCast (algebraMap κ Ω)]; exact (map_ne_zero_iff _ (algebraMap κ Ω).injective).mpr hn
-  have hnK : (n : ↥K₀) ≠ 0 := fun h => hnΩ (by simpa using congrArg Subtype.val h)
+  have hnK : (n : ↥K₀) ≠ 0 := fun h => hnΩ (congrArg Subtype.val h)
 
   have hroot : Polynomial.aeval a (Polynomial.X ^ n - Polynomial.C c) = 0 := by
     simp [c]

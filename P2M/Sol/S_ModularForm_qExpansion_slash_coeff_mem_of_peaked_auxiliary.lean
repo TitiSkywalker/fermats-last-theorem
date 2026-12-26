@@ -1,13 +1,18 @@
-import Mathlib
-import Theorems.Thm_PowerSeries_coeff_mem_subring_of_coeff_mul_mem
-import Theorems.Thm_ModularForm_exists_levelOne_qExpansion_eq_map_int_constantCoeff_one
-import Theorems.Thm_UpperHalfPlane_qExpansion_coeff_sum_vAdd_eq_mul_coeff
-import Theorems.Thm_UpperHalfPlane_qExpansion_coeff_mul_width
-import Theorems.Thm_UpperHalfPlane_qExpansion_coeff_eq_zero_of_isBigO_exp_neg
-import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_sum_slash
-import Theorems.Thm_CongruenceSubgroup_exists_finset_transversal_adapted_T_S
-import Theorems.Thm_ModularForm_levelOne_qExpansion_coeff_mem_of_coeff_le_mem
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_PowerSeries_coeff_mem_subring_of_coeff_mul_mem
+public import Theorems.Thm_ModularForm_exists_levelOne_qExpansion_eq_map_int_constantCoeff_one
+public import Theorems.Thm_UpperHalfPlane_qExpansion_coeff_sum_vAdd_eq_mul_coeff
+public import Theorems.Thm_UpperHalfPlane_qExpansion_coeff_mul_width
+public import Theorems.Thm_UpperHalfPlane_qExpansion_coeff_eq_zero_of_isBigO_exp_neg
+public import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_sum_slash
+public import Theorems.Thm_CongruenceSubgroup_exists_finset_transversal_adapted_T_S
+public import Theorems.Thm_ModularForm_levelOne_qExpansion_coeff_mem_of_coeff_le_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_qExpansion_slash_coeff_mem_of_peaked_auxiliary
 attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
 
@@ -687,7 +692,7 @@ theorem solution
     rcases Nat.eq_zero_or_pos m₀ with h0 | h0
     · exfalso
       subst h0
-      have hw : w < 0 := by simpa using hm₀
+      have hw : w < 0 := hm₀
       have hΘ0 : Θ = 0 := ModularForm.isZero_of_neg_weight hw Θ
       obtain ⟨v, -, hv⟩ := hΘS₁
       have hz : ((⇑Θ : UpperHalfPlane → ℂ) ∣[w] ((ModularGroup.S : SL(2, ℤ)) : GL (Fin 2) ℝ)) = 0 := by
@@ -713,7 +718,7 @@ theorem solution
 
   let X : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) (k + (r : ℤ) * w) := (G.mul (Θ.pow r)).mcast (by ring)
   have hXcoe : (⇑X : UpperHalfPlane → ℂ) = ⇑G * (⇑Θ) ^ r := by
-    simp [X, ModularForm.coe_mcast, ModularForm.coe_mul, ModularForm.coe_pow]
+    simp [X, ModularForm.coe_mcast, ModularForm.coe_mul]
   have hXslash : ∀ x : SL(2, ℤ), (⇑X : UpperHalfPlane → ℂ) ∣[k + (r : ℤ) * w] (x : GL (Fin 2) ℝ) =
       ((⇑G : UpperHalfPlane → ℂ) ∣[k] (x : GL (Fin 2) ℝ)) * ((⇑Θ : UpperHalfPlane → ℂ) ∣[w] (x : GL (Fin 2) ℝ)) ^ r := by
     intro x
@@ -826,7 +831,7 @@ theorem solution
   have hER : ∀ j : ℕ, (UpperHalfPlane.qExpansion 1 (⇑E : UpperHalfPlane → ℂ)).coeff j ∈ R := fun j => by
     rw [← hP, PowerSeries.coeff_map]
     exact intCast_mem R _
-  have hrm : (r : ℝ) * m₀ ≤ r * ((m₀ : ℝ) + δ) := by nlinarith [hδ.le, (Nat.cast_nonneg r : (0 : ℝ) ≤ r)]
+  have hrm : (r : ℝ) * m₀ ≤ r * ((m₀ : ℝ) + δ) := by linarith [hδ.le, (Nat.cast_nonneg r : (0 : ℝ) ≤ r)]
   have hHint : ∀ m : ℕ, m ≤ d → (UpperHalfPlane.qExpansion 1 (⇑H : UpperHalfPlane → ℂ)).coeff m ∈ R := by
     intro m hm
     rw [hqH, PowerSeries.coeff_mul]
@@ -875,5 +880,5 @@ theorem solution
     exact hFSR i (Nat.lt_ceil.mp hi)
   · rw [Nat.lt_ceil]
     push_cast
-    nlinarith [hrδ]
+    linarith [hrδ]
 

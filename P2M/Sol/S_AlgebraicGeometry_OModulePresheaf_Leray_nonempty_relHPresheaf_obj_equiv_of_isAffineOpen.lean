@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_relHPresheaf_obj_equiv_of_isAffineOpen
 
 set_option autoImplicit false

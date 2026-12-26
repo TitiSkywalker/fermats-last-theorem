@@ -1,13 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_isFinite_flat_finrank_fibreMap0_pi
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_finite_crossings
-import Theorems.Thm_AlgebraicGeometry_exists_opens_flat_morphismRestrict_and_finrank_eq_and_mem_of_ringKrullDim_le_one_of_isFinite
-import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_isClosed
-import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_isFinite_flat_finrank_fibreMap0_pi
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_finite_crossings
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_isFinite_flat_finrank_comp_one_pi
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions kmfloorsGlue_int_three_isPrime kmfloorsGlue_int_bot_isPrime TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀
 attribute [-instance] AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation instIsScalarTowerIntegralClosure instNeZeroIdealUnderOfNontrivialOfIsDomainOfIsIntegral_definitions instAlgebraIntegralClosure_1 isInvariant_integralClosure instAlgebraIntegralClosure continuousSMulDiscrete_integralClosure mulSemiringActionIntegralClosure smulCommClass_integralClosure instIsDomainIntegralClosure instIsIntegralIntegralClosure instCommRingIntegralClosure instFaithfulSMulIntegralClosure instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar
@@ -158,7 +160,7 @@ theorem finrank_eq_add_of_isAffine {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
     (by simpa [Scheme.Hom.comp_appTop] using (U₂.ι ≫ f).finite_appTop)
     (by simpa [Scheme.Hom.comp_appTop] using (U₂.ι ≫ f).flat_appTop)
   have e := congrFun key (S.isoSpec.hom s)
-  simpa [Scheme.Hom.comp_appTop] using e
+  simpa using e
 
 theorem preimage_ι_comp_snd_eq {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S) (U : X.Opens) :
     (pullback.fst f g ⁻¹ᵁ U).ι ≫ pullback.snd f g =
@@ -437,14 +439,14 @@ theorem pieces_isCompl :
   intro Xg
   constructor
   · ext x
-    simp only [TopologicalSpace.Opens.coe_sup, Set.mem_union, SetLike.mem_coe, TopologicalSpace.Opens.coe_top, Set.mem_univ, iff_true]
+    simp only [TopologicalSpace.Opens.coe_sup, SetLike.mem_coe, TopologicalSpace.Opens.coe_top, Set.mem_univ, iff_true]
     have hx : ¬ ((Xg.ι x : DRLevel.fibre (N₀ := N₀) toκ) ∈ Set.range ⇑(𝔓.comp κ toκ 0) ∧ (Xg.ι x : _) ∈ Set.range ⇑(𝔓.comp κ toκ 1)) :=
       notMem_of_mem_Ygood 𝔓 κ toκ (by rw [Scheme.Opens.ι_apply]; exact x.2)
     rcases not_and_or.mp hx with h | h
     · exact Or.inr h
     · exact Or.inl h
   · ext x
-    simp only [TopologicalSpace.Opens.coe_inf, Set.mem_inter_iff, SetLike.mem_coe, TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, iff_false,
+    simp only [TopologicalSpace.Opens.coe_inf, Set.mem_inter_iff, TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, iff_false,
       not_and]
     intro h1 h0
     rcases 𝔓.comp_jointly_surjective κ toκ (Xg.ι x) with h | h

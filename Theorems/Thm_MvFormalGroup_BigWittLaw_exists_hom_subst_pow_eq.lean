@@ -1,12 +1,18 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_BigWittLaw
-import Definitions.Def_MvFormalGroup_BigWittFrobenius
-import Definitions.Def_MvFormalGroup_ArtinHasse
-import P2M.Util
-import P2M.Sol.S_MvFormalGroup_BigWittLaw_exists_hom_subst_pow_eq
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_BigWittLaw
+public import Definitions.Def_MvFormalGroup_BigWittFrobenius
+public import Definitions.Def_MvFormalGroup_ArtinHasse
+public import P2M.Util
+public import P2M.Sol.S_MvFormalGroup_BigWittLaw_exists_hom_subst_pow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 
 set_option autoImplicit false

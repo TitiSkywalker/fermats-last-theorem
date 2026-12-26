@@ -1,9 +1,14 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_localZeta30_localZetaDual31_eulerData_of_forall
 
 set_option autoImplicit false
@@ -165,11 +170,11 @@ theorem pack_smul {X : LocalGL3 v → ℂ} {g : LocalGL3 v} (c : ℂ) (hX : Pack
         ((modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1) ∂μu) =
         c * ∫ a, X (iotaGL (diagUnitGL2 a) * g) * (((1 : (v.adicCompletion ℚ)ˣ →* ℂˣ) a : ℂˣ) : ℂ) *
         ((modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1) ∂μu := by
-      rw [← integral_const_mul]; congr 1; funext a; simp only [Pi.smul_apply, smul_eq_mul]; ring
+      rw [← integral_const_mul]; congr 1; funext a; simp only [Pi.smul_apply]; ring
     rw [this, h]; ring
   · intro s hs
     refine ((hc31 s hs).const_mul c).congr (Filter.Eventually.of_forall fun a => ?_)
-    simp only [dualWhittakerFn3_apply, Pi.smul_apply, smul_eq_mul]; ring
+    simp only [dualWhittakerFn3_apply, Pi.smul_apply]; ring
   · intro s hs
     have h := hid31 s hs
     simp only [localZetaDual31, localZeta31] at h ⊢

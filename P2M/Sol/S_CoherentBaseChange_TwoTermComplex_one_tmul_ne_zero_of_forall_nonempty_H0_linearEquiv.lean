@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_CoherentBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_CoherentBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CoherentBaseChange_TwoTermComplex_one_tmul_ne_zero_of_forall_nonempty_H0_linearEquiv
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem baseChange_rTensor (d : C0 →ₗ[R] C1) (φ : A →ₗ[R] B) (x : A ⊗
     (d.baseChange B) (φ.rTensor C0 x) = φ.rTensor C1 (d.baseChange A x) := by
   induction x using TensorProduct.induction_on with
   | zero => simp
-  | tmul a c => simp [LinearMap.rTensor_tmul, LinearMap.baseChange_tmul]
+  | tmul a c => simp [LinearMap.baseChange_tmul]
   | add x y hx hy => simp [map_add, hx, hy]
 
 theorem lid_baseChange_apply (d : C0 →ₗ[R] C1) (x : R ⊗[R] C0) :
@@ -119,7 +125,7 @@ theorem subsingleton_of_forall_tmul_eq_zero (g₀ : G.C0)
     rw [map_smul, LinearEquiv.apply_symm_apply, map_zero, smul_eq_mul, mul_one] at h3
     exact h3
   have h4 := congrArg TrivSqZeroExt.snd h1
-  simp only [TrivSqZeroExt.snd_inr, TrivSqZeroExt.snd_zero] at h4
+  simp only [TrivSqZeroExt.snd_zero] at h4
   exact sub_eq_zero.mp h4
 
 theorem main (g₀ : G.C0)

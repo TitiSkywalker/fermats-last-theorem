@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import P2M.Util
-import P2M.Sol.S_PDivisibleGroup_ker_eq_span_range_nthSeries_of_comul_eq_adicEval
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import P2M.Util
+public import P2M.Sol.S_PDivisibleGroup_ker_eq_span_range_nthSeries_of_comul_eq_adicEval
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MvPowerSeries
 open scoped TensorProduct

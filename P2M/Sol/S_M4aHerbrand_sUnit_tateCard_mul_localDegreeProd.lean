@@ -1,51 +1,26 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Algebra.DirectSum.Module
-import Mathlib.Algebra.Group.Equiv.TypeTags
-import Mathlib.Algebra.Group.Pi.Units
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.Algebra.Module.Torsion.Pi
-import Mathlib.Algebra.Module.Torsion.Prod
-import Mathlib.Algebra.Polynomial.Module.AEval
-import Mathlib.Algebra.Ring.Aut
-import Mathlib.Data.ZMod.Basic
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Mathlib.GroupTheory.Finiteness
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.Perm.Cycle.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.Torsion
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.NumberTheory.Divisors
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
-import Mathlib.NumberTheory.NumberField.Units.Basic
-import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.DedekindDomain.SInteger
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.Idempotents
-import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Ring
-import Theorems.Thm_M4aHerbrand_sUnitQuot_fixedRank_eq
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Algebra.DirectSum.Module
+public import Mathlib.Algebra.Group.Pi.Units
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.Algebra.Module.Torsion.Prod
+public import Mathlib.Algebra.Polynomial.Module.AEval
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
+public import Mathlib.NumberTheory.NumberField.Units.Basic
+public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.RingTheory.DedekindDomain.SInteger
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+public import Theorems.Thm_M4aHerbrand_sUnitQuot_fixedRank_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd
 attribute [-simp] M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq
 
@@ -1602,7 +1577,7 @@ theorem nsmul_mem_range_derive_of_mem_ker_norm (a : A)
     n • a ∈ (HerbrandPair.ofAddAut σ n h).derive.range := by
   have hid : n • a = ∑ i ∈ range n, (a - (σ ^ i) a) + (HerbrandPair.ofAddAut σ n h).norm a := by
     rw [HerbrandPair.ofAddAut_norm_apply, ← Finset.sum_add_distrib]
-    simp [Finset.sum_const, card_range]
+    simp [Finset.sum_const]
   rw [hid, AddMonoidHom.mem_ker.mp ha, add_zero]
   refine sum_mem fun i _ => ?_
   rw [show a - (σ ^ i) a = -((σ ^ i) a - a) from (neg_sub _ _).symm]
@@ -2306,7 +2281,7 @@ theorem tateCard₁_congr (P : HerbrandPair A) (Q : HerbrandPair B) (Φ : A ≃+
     P.tateCard₁ = Q.tateCard₁ := by
 
   have := tateCard₀_congr P.swap Q.swap Φ hn hd
-  simp [HerbrandPair.tateCard₀, HerbrandPair.tateCard₁, HerbrandPair.swap] at this
+  simp [HerbrandPair.tateCard₁, HerbrandPair.swap] at this
   exact this
 
 theorem semiconj_pow (α : AddAut A) (β : AddAut B) (Φ : A ≃+ B) (h : ∀ a, Φ (α a) = β (Φ a)) (k : ℕ) (a : A) :

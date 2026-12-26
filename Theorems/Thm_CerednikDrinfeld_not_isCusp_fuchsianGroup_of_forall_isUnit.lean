@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_not_isCusp_fuchsianGroup_of_forall_isUnit
+module
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_not_isCusp_fuchsianGroup_of_forall_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

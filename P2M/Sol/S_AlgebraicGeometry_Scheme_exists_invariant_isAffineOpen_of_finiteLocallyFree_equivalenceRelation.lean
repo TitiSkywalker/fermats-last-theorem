@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_invariant_isAffineOpen_of_finiteLocallyFree_equivalenceRelation
 
 set_option autoImplicit false
@@ -137,7 +143,7 @@ theorem exists_norm : ∃ N : B → A, ∀ (b : B) (p : PrimeSpectrum A),
     have Ψker : ∀ v, πK v = 0 → Ψ v = v := fun v hv => by
       simp [hΨ, hv]
     have πΨ : ∀ v, πK (Ψ v) = mK (πK v) := fun v => by
-      simp [hΨ, hιK', map_sub]
+      simp [hΨ, hιK']
     constructor
     · intro hΨb
       constructor
@@ -197,7 +203,7 @@ theorem exists_norm : ∃ N : B → A, ∀ (b : B) (p : PrimeSpectrum A),
     have hmem : ((1 : κ) ⊗ₜ[A] b : κ ⊗[A] B) ∈ Q.asIdeal := by
       have : q = Q.comap Algebra.TensorProduct.includeRight.toRingHom := by
         have := congrArg Subtype.val hq'
-        simpa using this.symm
+        exact this.symm
       rw [this] at hbq
       exact hbq
     exact Q.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem hu)

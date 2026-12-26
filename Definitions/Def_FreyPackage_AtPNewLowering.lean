@@ -1,8 +1,14 @@
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_FreyPackage_LevelRaising
-import Definitions.Def_WeierstrassCurve_PeuRamifiee
+module
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_FreyPackage_LevelRaising
+public import Definitions.Def_WeierstrassCurve_PeuRamifiee
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

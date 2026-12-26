@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SplitTorus_exists_twist_torusHom_baseChange_of_ringEquiv
 
 set_option autoImplicit false
@@ -57,9 +62,9 @@ theorem solution
   haveI : IsIso Twh := inferInstance
   let Tw : pullback g r ≅ pullback g r := asIso Twh
   have hTw1 : Tw.hom ≫ pullback.fst g r = pullback.fst g r := by
-    simp only [Tw, Twh, asIso_hom, pullback.map, pullback.lift_fst, Category.comp_id]
+    simp only [Tw, Twh, asIso_hom, pullback.lift_fst, Category.comp_id]
   have hTw2 : Tw.hom ≫ pullback.snd g r = pullback.snd g r ≫ σm := by
-    simp only [Tw, Twh, asIso_hom, pullback.map, pullback.lift_snd]
+    simp only [Tw, Twh, asIso_hom, pullback.lift_snd]
 
   let mσ : torusScheme κ t ⟶ torusScheme κ t :=
     Spec.map (CommRingCat.ofHom (AddMonoidAlgebra.mapRingHom (Fin t → ℤ) sbar.toRingHom))
@@ -111,8 +116,7 @@ theorem solution
       { toRingHom := sbar.symm.toRingHom.comp (η.toRingHom.comp (AddMonoidAlgebra.mapRingHom (Fin t → ℤ) sbar.toRingHom))
         commutes' := fun c => by
           simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe,
-            RingHom.comp_apply, AddMonoidAlgebra.coe_algebraMap, Function.comp_apply, Algebra.algebraMap_self,
-            RingHom.id_apply, AddMonoidAlgebra.mapRingHom_single]
+            RingHom.comp_apply, AddMonoidAlgebra.coe_algebraMap, Function.comp_apply, RingHom.id_apply, AddMonoidAlgebra.mapRingHom_single]
           change sbar.symm (η (algebraMap κ (torusCoord κ t) (sbar c))) = c
           rw [AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply, RingEquiv.symm_apply_apply] }
     have cs_single : ∀ η v, cs η (AddMonoidAlgebra.single v 1) = sbar.symm (η (AddMonoidAlgebra.single v 1)) := by

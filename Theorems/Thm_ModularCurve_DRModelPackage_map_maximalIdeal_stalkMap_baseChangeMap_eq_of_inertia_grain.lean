@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackage
-import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import Definitions.Def_ModularCurve_ProlongationTuple
-import P2M.Util
-import P2M.Sol.S_ModularCurve_DRModelPackage_map_maximalIdeal_stalkMap_baseChangeMap_eq_of_inertia_grain
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import P2M.Sol.S_ModularCurve_DRModelPackage_map_maximalIdeal_stalkMap_baseChangeMap_eq_of_inertia_grain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

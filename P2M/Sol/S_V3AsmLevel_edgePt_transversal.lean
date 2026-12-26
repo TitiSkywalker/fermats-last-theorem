@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ResolvedModelSiteLevel
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_exists_eq_crossingPt_of_mem_closure_of_mem_closure
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_bcMap_genericPoint_specializes_crossingPt
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_eq_xi_of_specializes
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ResolvedModelSiteLevel
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_exists_eq_crossingPt_of_mem_closure_of_mem_closure
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_bcMap_genericPoint_specializes_crossingPt
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_eq_xi_of_specializes
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_V3AsmLevel_edgePt_transversal
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.coe_heckeBetaBarRingHom ModularCurve.coe_heckeBetaBar ModularCurve.coe_heckeAlphaBar ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec
@@ -181,7 +186,7 @@ private theorem eq_lineGen_zero_of_toCrossing_eq_branchVPt (he : 1 ≤ e) (z : R
     have : algebraMap W (CrossingQuotient W (t ^ e)) w ∈ P.asIdeal.comap (resolutionChart t e i).toRingHom := by
       rw [hcomap]; exact algebraMap_mem_lineVIdeal _ _ _ hw
     rw [Ideal.mem_comap] at this
-    simpa [AlgHom.commutes] using this
+    simpa using this
 
   have hUi : algebraMap W _ (t ^ (i : ℕ)) * U t ∉ P.asIdeal := by
     intro h
@@ -231,7 +236,7 @@ private theorem eq_lineUGen_last_of_toCrossing_eq_branchUPt (he : 1 ≤ e) (z : 
     have : algebraMap W (CrossingQuotient W (t ^ e)) w ∈ P.asIdeal.comap (resolutionChart t e i).toRingHom := by
       rw [hcomap]; exact algebraMap_mem_lineUIdeal _ _ _ hw
     rw [Ideal.mem_comap] at this
-    simpa [AlgHom.commutes] using this
+    simpa using this
   have hVi : algebraMap W _ (t ^ (e - 1 - (i : ℕ))) * V t ∉ P.asIdeal := by
     intro h
     have : V (t ^ e) ∈ P.asIdeal.comap (resolutionChart t e i).toRingHom := by
@@ -344,7 +349,7 @@ private theorem f_ξ_zero_eq_branchVPt (n : V3Glue.LevelSite.Node 𝔛 κ (toκ.
 
   have hover : ((V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).σ n).base (((V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).f n).base y) = (V3AsmLevel.πX O ρO).base (((V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).U n).ι.base y) := by
     have h := congr($((V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).f_over n).base y)
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
+    simp only [Scheme.Hom.comp_base] at h
     exact h
   have hσ : PrimeSpectrum.comap (algebraMap O (CrossingQuotient O (((q : ℕ) : O) ^ (V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).thick n))) (((V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).f n).base y) = ((V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).σ n).base (((V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).f n).base y) := rfl
   have hnotin : (((V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).U n).ι.base y) ∉ (ModularCurve.DRLevel.XO.toBase (N₀ := N₀) ρO) ⁻¹ᵁ
@@ -408,7 +413,7 @@ private theorem f_ξ_one_eq_branchUPt (n : V3Glue.LevelSite.Node 𝔛 κ (toκ.c
 
   have hover : ((V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).σ n).base (((V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).f n).base y) = (V3AsmLevel.πX O ρO).base (((V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).U n).ι.base y) := by
     have h := congr($((V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).f_over n).base y)
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
+    simp only [Scheme.Hom.comp_base] at h
     exact h
   have hσ : PrimeSpectrum.comap (algebraMap O (CrossingQuotient O (((q : ℕ) : O) ^ (V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).thick n))) (((V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).f n).base y) = ((V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).σ n).base (((V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).f n).base y) := rfl
   have hnotin : (((V3AsmLevel.C 𝔛 O ρO κ toκ hϖ H).U n).ι.base y) ∉ (ModularCurve.DRLevel.XO.toBase (N₀ := N₀) ρO) ⁻¹ᵁ

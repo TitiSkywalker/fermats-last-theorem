@@ -1,18 +1,22 @@
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.Galois.Profinite
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.NumberTheory.RamificationInertia.Unramified
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.Invariant.Profinite
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.NumberTheory.Cyclotomic.Gal
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Eval
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Ramification
+public import Mathlib.FieldTheory.Galois.Profinite
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.NumberTheory.RamificationInertia.Unramified
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.Invariant.Profinite
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Mathlib.NumberTheory.Cyclotomic.Gal
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
 
 open scoped NumberField Pointwise
@@ -133,7 +137,7 @@ private theorem primeBelow_ne_bot (hp : p.Prime) (hA : A.LiesOverPrime p) : (pri
 private theorem span_natCast_isMaximal (hp : p.Prime) : (Ideal.span {(p : ℤ)}).IsMaximal :=
   ((Ideal.span_singleton_prime (Int.natCast_ne_zero.mpr hp.ne_zero)).mpr
     (Nat.prime_iff_prime_int.mp hp)).isMaximal
-    (by simpa [Ideal.span_singleton_eq_bot] using hp.ne_zero)
+    (by simpa using hp.ne_zero)
 
 private theorem under_int_primeBelow (hp : p.Prime) (hA : A.LiesOverPrime p) :
     ((primeBelow A) L).under ℤ = Ideal.span {(p : ℤ)} := by
@@ -264,7 +268,7 @@ private theorem dvd_ramificationIdx_of_valuation_pow_eq (hp : p.Prime) (hA : A.L
 
   have hval' : w (z ^ m) = w ((p : L) ^ a) := by
     refine (hequiv.eq_iff).mp ?_
-    simp only [Valuation.comap_apply, map_pow, map_natCast]
+    simp only [map_pow, map_natCast]
     exact hval
   rw [map_pow, map_pow, hw, (adicValuation_natCast_eq_exp_neg_ramificationIdx A) L hp hA,
     ← he, ← WithZero.exp_nsmul] at hval'
@@ -330,7 +334,7 @@ private scoped instance center_isPrime : (center A).IsPrime := Ideal.IsPrime.com
 private theorem natCast_mem_center (hA : A.LiesOverPrime p) :
     (p : integralClosure ℤ (AlgebraicClosure ℚ)) ∈ (center A) := by
   rw [mem_center_iff, ← ValuationSubring.mem_nonunits_iff]
-  simpa using (show ((p : ℕ) : AlgebraicClosure ℚ) ∈ A.nonunits from hA)
+  exact (show ((p : ℕ) : AlgebraicClosure ℚ) ∈ A.nonunits from hA)
 
 private theorem valuation_eq_one_of_notMem_center {s : integralClosure ℤ (AlgebraicClosure ℚ)}
     (hs : s ∉ (center A)) : A.valuation s = 1 :=
@@ -643,7 +647,7 @@ private theorem exists_lift_valuation_sub_lt_one_of_mem_inertia (τ : L ≃ₐ[�
         Ideal.Quotient.mk 𝔔 ((rsh g * σ₀) • b) := by
     intro b
     have h := congrArg (fun e => e (Ideal.Quotient.mk 𝔔 b)) ht
-    simpa only [Ideal.Quotient.stabilizerHom_apply, hφ, Subgroup.smul_def, Submonoid.smul_def] using h
+    simpa only [Ideal.Quotient.stabilizerHom_apply, hφ, Subgroup.smul_def] using h
 
   refine ⟨(rsh (t : AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ))⁻¹ * (rsh g * σ₀), ?_, ?_⟩
   · rw [map_mul, map_inv, hresL, inv_one, one_mul, hσ₁L]

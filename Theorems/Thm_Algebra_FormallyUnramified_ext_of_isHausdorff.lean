@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Algebra_FormallyUnramified_ext_of_isHausdorff
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Algebra_FormallyUnramified_ext_of_isHausdorff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Algebra.FormallyUnramified.ext_of_isHausdorff (R A B : Type*) [CommRing R] [CommRing A] [Algebra R A]
     [CommRing B] [Algebra R B]

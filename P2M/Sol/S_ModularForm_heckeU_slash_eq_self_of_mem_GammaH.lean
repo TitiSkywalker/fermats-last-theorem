@@ -1,8 +1,13 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib.GroupTheory.Transfer
-import Mathlib.FieldTheory.Finite.Basic
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Mathlib.FieldTheory.Finite.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_heckeU_slash_eq_self_of_mem_GammaH
 
 set_option autoImplicit false
@@ -44,7 +49,7 @@ theorem mapGL_conjL_mul_heckeMatrix (t : ↥(GammaHUpper M H q)) :
   rw [e1, e2]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [conjUpperMat, Matrix.mul_apply, Fin.sum_univ_two, hcast, mul_comm]
+    simp [conjUpperMat, Matrix.mul_apply, hcast, mul_comm]
 
 theorem sum_slash_beta_slash_eq (k : ℤ) {f : ℍ → ℂ}
     (hf : ∀ γ ∈ (GammaH M H).map (Matrix.SpecialLinearGroup.mapGL ℝ), f ∣[k] γ = f)
@@ -74,7 +79,7 @@ theorem sum_slash_beta_slash_eq (k : ℤ) {f : ℍ → ℂ}
       have h1 : ((d.out : ↥(GammaH M H)) : SL(2, ℤ)) =
           (g⁻¹ * ((c.out : ↥(GammaH M H)) : SL(2, ℤ))) * (((t : ↥(GammaHUpper M H q)) : ↥(GammaH M H)) : SL(2, ℤ)) := by
         have := congrArg (fun x : ↥(GammaH M H) => (x : SL(2, ℤ))) ht
-        simpa using this
+        exact this
       rw [h1]; group
     rw [← SlashAction.slash_mul]
     have hb : beta M H q c * (Matrix.SpecialLinearGroup.mapGL ℝ g : GL (Fin 2) ℝ) =
@@ -88,7 +93,7 @@ theorem sum_slash_beta_slash_eq (k : ℤ) {f : ℍ → ℂ}
       (A : GL (Fin 2) ℝ), (∑ c ∈ s, F c) ∣[k] A = ∑ c ∈ s, (F c) ∣[k] A := by
     intro s F A
     induction s using Finset.induction_on with
-    | empty => simp [SlashAction.zero_slash]
+    | empty => simp
     | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, SlashAction.add_slash, ih]
   rw [hsum]
   simp_rw [hterm]
@@ -142,7 +147,7 @@ theorem heckeMatrix_zero_mul_mapGL_T_zpow_neg (j : Fin q) (e : ℕ) (he : (j : �
   rw [e1, e1]
   have he' : ((j : ℕ) : ℝ) + (((-j : Fin q) : ℕ) : ℝ) = (e : ℝ) * (q : ℝ) := by exact_mod_cast he
   ext i k
-  fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> linarith [he']
+  fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply] <;> linarith [he']
 
 theorem bijective_transl (hqM : q ∣ M) :
     Function.Bijective (fun j : Fin q => (QuotientGroup.mk (transl M H ((j : ℕ) : ℤ)) :
@@ -153,7 +158,7 @@ theorem bijective_transl (hqM : q ∣ M) :
     rw [QuotientGroup.eq] at hij
     rw [Subgroup.mem_subgroupOf, Subgroup.coe_mul, Subgroup.coe_inv, coe_transl, coe_transl, ← zpow_neg, ← zpow_add,
       mem_Gamma0Upper, ModularGroup.coe_T_zpow] at hij
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one,
       Matrix.cons_val_zero] at hij
 
     apply Fin.ext
@@ -188,7 +193,7 @@ theorem bijective_transl (hqM : q ∣ M) :
         ((γ : SL(2, ℤ)) 1 1 : ℤ) * ((jz.val : ℕ) : ℤ) - ((γ : SL(2, ℤ)) 0 1 : ℤ) := by
       rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv, ModularGroup.coe_T_zpow,
         Matrix.adjugate_fin_two]
-      simp [Matrix.mul_apply, Fin.sum_univ_two]
+      simp [Matrix.mul_apply]
       ring
     rw [hentry]
     push_cast

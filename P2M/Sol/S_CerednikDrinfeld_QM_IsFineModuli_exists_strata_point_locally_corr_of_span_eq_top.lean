@@ -1,16 +1,19 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuliT
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneCharts
-import Theorems.Thm_AlgebraicGeometry_Scheme_section_ext_and_exists_section_of_isLocalizationAway_of_span_eq_top
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isFinite_flat_surjective_of_isIsogenyPair
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isLocallyConstant_finrank_one
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_one_lt_finrank_act_pow_of_isFinite_of_flat
-import Theorems.Thm_PrimeSpectrum_exists_completeOrthogonalIdempotents_forall_apply_eq_of_isLocallyConstant
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_isPullback_levelIff
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isPullbackVia_of_isPullbackVia
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_finrank_mul_finrank_act_pow_eq_of_corr
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_QMFineModuliT
+public import Theorems.Thm_AlgebraicGeometry_Scheme_section_ext_and_exists_section_of_isLocalizationAway_of_span_eq_top
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isFinite_flat_surjective_of_isIsogenyPair
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isLocallyConstant_finrank_one
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_one_lt_finrank_act_pow_of_isFinite_of_flat
+public import Theorems.Thm_PrimeSpectrum_exists_completeOrthogonalIdempotents_forall_apply_eq_of_isLocallyConstant
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_isPullback_levelIff
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isPullbackVia_of_isPullbackVia
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_finrank_mul_finrank_act_pow_eq_of_corr
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsFineModuli_exists_strata_point_locally_corr_of_span_eq_top
 attribute [-instance] instTopologicallyFGOfFiniteType GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower
 attribute [-instance] TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field
@@ -260,7 +263,7 @@ theorem isPullbackVia_id_self {S : Type} [CommRing S] (E : FakeEllipticCurve Λ 
 theorem isoVia_refl {S : Type} [CommRing S] {n : ℕ} (u : WithFullLevel Λ N n S) :
     WithFullLevel.IsoVia u u (Iso.refl u.1.A) (by simp) := by
   have e : ∀ {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t u.1.f),
-      mapPt (Iso.refl u.1.A).hom (by simp) P = P := fun P => Subtype.ext (by simp [mapPt])
+      mapPt (Iso.refl u.1.A).hom (by simp) P = P := fun P => Subtype.ext (by simp)
   refine ⟨fun t P Q => ?_, fun x => ?_, fun t P => ?_, ?_⟩
   · rw [e, e, e]
   · simp
@@ -672,7 +675,7 @@ theorem exists_orthogonalIdempotents_finrank_const
   · show 0 < (cst v).1
     rw [← e1]
     have h := (Scheme.Hom.one_le_finrank_iff_surjective ρ.φ).mpr hφsurj y
-    first | (simpa using h) | (have h__ := h; simp at h__; exact h__) | (exact h)
+    first | (exact h) | (have h__ := h; simp at h__; exact h__) | (exact h)
   · show 1 < (cst v).2
     rw [← e2]
     exact FakeEllipticCurve.one_lt_finrank_act_pow_of_isFinite_of_flat hΛℤ r _ ρ.Ab 1 one_pos hcfin hcfl y
@@ -743,7 +746,7 @@ theorem locCorr_of_forall_restrict_eq_ptX_pad
       (IsScalarTower.toAlgHom 𝒪 C (Localization.Away (ev v))).comp ψ := by
     apply AlgHom.ext
     intro x
-    simp only [AlgHom.comp_apply, AlgHom.restrictScalars_apply, IsScalarTower.toAlgHom_apply]
+    simp only [AlgHom.comp_apply, IsScalarTower.toAlgHom_apply]
     exact (IsScalarTower.algebraMap_apply C T (Localization.Away (ev v)) (ψ x)).symm
 
   obtain ⟨u', g, hg, hmul, hact, hlev, -, hsec⟩ :=
@@ -838,7 +841,7 @@ theorem base_one_base {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (
     (L : GoodReductionJacobian.RelativeGroupLaw S f) (s : ↥(Spec (CommRingCat.of S))) :
     f.base ((L.one (𝟙 _)).1.base s) = s := by
   have h := congrArg (fun g => g.base s) (L.one (𝟙 _)).2
-  simpa using h
+  exact h
 
 end GPShift
 
@@ -1117,31 +1120,31 @@ theorem exists_finrank_rel_of_witness
   refine ⟨w₁.base (uA₁.base (uA.base y')), w₂.base (uA₂.base y'), ?_, ?_, ?_, ?_⟩
 
   · have s1 : ∀ p : ↥ρ₁L.Ab.A, ρ₁.Ab.f.base (w₁.base p) = (Spec.map (CommRingCat.ofHom q₁)).base (ρ₁L.Ab.f.base p) :=
-      fun p => by have h := congrArg (fun k => k.base p) hw₁f; simpa using h
+      fun p => by have h := congrArg (fun k => k.base p) hw₁f; exact h
     have s2 : ∀ y : ↥ϱ.Ab.A, (castLeg eψ₁ ρ₁L).Ab.f.base (uA₁.base y) = ϱ.Ab.f.base y := fun y => by
       obtain ⟨sq, -⟩ := huA₁
       have h := sq.w
       rw [CommRingCat.ofHom_id, Spec.map_id, Category.comp_id] at h
       have h2 := congrArg (fun k => k.base y) h
-      simpa using h2
+      exact h2
     have s3 : ϱ.Ab.f.base (uA.base y') = ϱ'.Ab.f.base y' := by
       obtain ⟨sq, -⟩ := huA
       have h := sq.w
       rw [CommRingCat.ofHom_id, Spec.map_id, Category.comp_id] at h
       have h2 := congrArg (fun k => k.base y') h
-      simpa using h2
+      exact h2
     have hq : q₁ = φb₁ := Ideal.Quotient.ringHom_ext (hq₁.trans hφb₁.symm)
     erw [s1]; rw [hq]; erw [← s3, ← s2]
     rfl
 
   · have s1 : ∀ p : ↥ρ₂L.Ab.A, ρ₂.Ab.f.base (w₂.base p) = (Spec.map (CommRingCat.ofHom q₂)).base (ρ₂L.Ab.f.base p) :=
-      fun p => by have h := congrArg (fun k => k.base p) hw₂f; simpa using h
+      fun p => by have h := congrArg (fun k => k.base p) hw₂f; exact h
     have s2 : ∀ y : ↥ϱ'.Ab.A, (castLeg eψ₂ ρ₂L).Ab.f.base (uA₂.base y) = ϱ'.Ab.f.base y := fun y => by
       obtain ⟨sq, -⟩ := huA₂
       have h := sq.w
       rw [CommRingCat.ofHom_id, Spec.map_id, Category.comp_id] at h
       have h2 := congrArg (fun k => k.base y) h
-      simpa using h2
+      exact h2
     have hq : q₂ = φb₂ := Ideal.Quotient.ringHom_ext (hq₂.trans hφb₂.symm)
     rw [s1, hq, ← s2]
     rfl
@@ -1454,7 +1457,7 @@ theorem core
     intro i; rw [hyBC, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq C A (B i)]
   obtain ⟨x₀, hx₀C, hx₀B⟩ := glue_points qX A m f hf B D (fun i j => (σ₁ i j : B i →+* D i j)) (fun i j => (σ₂ i j : B j →+* D i j))
     (fun i j => (σ₁ i j).comp_algebraMap) (fun i j => (σ₂ i j).comp_algebraMap) yB hyBC' compat
-  refine ⟨e, x₀, by simpa only [qX, Category.assoc] using hx₀C, fun i => ?_⟩
+  refine ⟨e, x₀, by simpa only [qX] using hx₀C, fun i => ?_⟩
 
   rw [← hpres i]
   refine locCorr_of_forall_restrict_eq_ptX_pad 𝒪 π Onr Λ hΛℤ A₀ n M fM C ψ X ξ ptX hx2 (B i) (hB0 i) (u i) (ρ i) (d i) e (hd i)

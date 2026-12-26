@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_exists_addMonoidHom_i_tau_vcInvFun_of_char_three
-import Theorems.Thm_AddMonoidHom_exists_comp_self_sub_smul_add_eq_zero_of_dicyclic_relations_of_char_three_words
-import Theorems.Thm_WeierstrassCurve_equivOfVariableChangeEq_symm_conj_vcInvFun
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_exists_addMonoidHom_i_tau_vcInvFun_of_char_three
+public import Theorems.Thm_AddMonoidHom_exists_comp_self_sub_smul_add_eq_zero_of_dicyclic_relations_of_char_three_words
+public import Theorems.Thm_WeierstrassCurve_equivOfVariableChangeEq_symm_conj_vcInvFun
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_int_transport_comp_sub_smul_add_eq_zero_of_j_eq_zero_of_charP_three
 
 set_option autoImplicit false
@@ -68,12 +72,12 @@ variable (K) [CharP K 3]
 abbrev E₃ : WeierstrassCurve K := ⟨0, 0, 0, -1, 0⟩
 
 omit [DecidableEq K] in
-theorem three_eq_zero : (3 : K) = 0 := by simpa using CharP.cast_eq_zero K 3
+theorem three_eq_zero : (3 : K) = 0 := CharP.cast_eq_zero K 3
 
 omit [DecidableEq K] in
 theorem E₃_Δ : (E₃ K).Δ = 1 := by
   have h3 := three_eq_zero K
-  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆, WeierstrassCurve.b₈]
+  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]
   linear_combination (21 : K) * h3
 
 scoped instance E₃_isElliptic : (E₃ K).IsElliptic := ⟨by rw [E₃_Δ]; exact isUnit_one⟩

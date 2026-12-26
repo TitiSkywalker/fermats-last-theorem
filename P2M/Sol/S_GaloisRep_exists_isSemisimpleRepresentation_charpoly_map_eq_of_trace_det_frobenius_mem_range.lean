@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_Deformations_MatrixRepresentation
-import Theorems.Thm_ModularCurve_exists_semisimple_descent_of_trace_det_mem_range_finite
-import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_of_isOpen
-import Theorems.Thm_DeligneSerre_exists_isSemisimpleRepresentation_charpoly_map_eq_of_add_mem_range_of_mul_mem_range
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Theorems.Thm_ModularCurve_exists_semisimple_descent_of_trace_det_mem_range_finite
+public import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_of_isOpen
+public import Theorems.Thm_DeligneSerre_exists_isSemisimpleRepresentation_charpoly_map_eq_of_add_mem_range_of_mul_mem_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_isSemisimpleRepresentation_charpoly_map_eq_of_trace_det_frobenius_mem_range
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -104,7 +109,7 @@ theorem isSemisimpleRepresentation_of_forall_exists_isCompl (ρ : G →* GL (Fin
     { toSubmodule := W'
       apply_mem_toSubmodule := by
         intro g v hv
-        simpa [Deformation.matrixRepresentation_apply] using hW' g v hv }
+        simpa using hW' g v hv }
   refine ⟨B, ?_, ?_⟩
   · rw [disjoint_iff]
     apply Subrepresentation.toSubmodule_injective
@@ -222,7 +227,7 @@ theorem linRep_toLinearMap (σ : Γℚ) :
 theorem linRep_apply (σ : Γℚ) (v : Fin 2 → Ω) :
     linRep ρ σ v = (ρ σ : Matrix (Fin 2) (Fin 2) Ω).mulVec v := by
   have := congrArg (fun f : (Fin 2 → Ω) →ₗ[Ω] (Fin 2 → Ω) => f v) (linRep_toLinearMap ρ σ)
-  simpa using this
+  exact this
 
 theorem trace_linRep (σ : Γℚ) :
     LinearMap.trace Ω _ ((linRep ρ σ : (Fin 2 → Ω) ≃ₗ[Ω] (Fin 2 → Ω)) : (Fin 2 → Ω) →ₗ[Ω] (Fin 2 → Ω)) =
@@ -346,7 +351,7 @@ noncomputable def matRep : Γℚ →* GL (Fin 2) κ :=
 theorem matRep_val (σ : Γℚ) :
     ((matRep b ρ₀ σ : GL (Fin 2) κ) : Matrix (Fin 2) (Fin 2) κ) =
       LinearMap.toMatrix b b ((ρ₀ σ : V₀ ≃ₗ[κ] V₀) : V₀ →ₗ[κ] V₀) := by
-  simp only [matRep, MonoidHom.coe_comp, Function.comp_apply, Units.coe_map,
+  simp only [matRep, Function.comp_apply, Units.coe_map,
     MulEquiv.coe_toMonoidHom]
   rfl
 
@@ -457,13 +462,13 @@ theorem main (κ : Type) [Field κ] [Finite κ] (Ω : Type) [Field Ω] [IsAlgClo
     have hstab : ∀ σ : Γℚ, ∃ c : Ω, (ρ σ : Matrix (Fin 2) (Fin 2) Ω).mulVec w = c • (w : Fin 2 → Ω) := by
       intro σ
       obtain ⟨c, hc⟩ := hwspan ⟨_, hW σ w w.2⟩
-      exact ⟨c, by simpa using (congrArg Subtype.val hc).symm⟩
+      exact ⟨c, (congrArg Subtype.val hc).symm⟩
     let χ₁ := chi1 ρ hv₀ hstab
     let χ₂ := chi2 ρ hv₀ hstab
     have hadd : ∀ σ, (χ₁ σ : Ω) + χ₂ σ ∈ ι.range := fun σ => by
       simp only [χ₁, χ₂]; rw [chi1_add_chi2]; exact (hall σ).1
     have hmul : ∀ σ, (χ₁ σ : Ω) * χ₂ σ ∈ ι.range := fun σ => by
-      simp only [χ₁, χ₂]; rw [chi1_mul_chi2]; exact (hall σ).2
+      simp only [χ₁]; rw [chi1_mul_chi2]; exact (hall σ).2
     obtain ⟨ρ₀, hss, hone, hcp⟩ :=
       DeligneSerre.exists_isSemisimpleRepresentation_charpoly_map_eq_of_add_mem_range_of_mul_mem_range ι χ₁ χ₂
         hadd hmul
@@ -471,7 +476,7 @@ theorem main (κ : Type) [Field κ] [Finite κ] (Ω : Type) [Field Ω] [IsAlgClo
       hone σ (chi1_eq_one ρ hv₀ hstab hσ) (chi2_eq_one ρ hv₀ hstab hσ)
     refine ⟨ρ₀, hlevel _ hone', hss, hone', fun σ => ?_⟩
     rw [hcp, charpoly_fin_two, ← chi1_add_chi2 ρ hv₀ hstab, ← chi1_mul_chi2 ρ hv₀ hstab]
-    simp only [χ₁, χ₂, map_add, map_mul]
+    simp only [χ₂, map_add, map_mul]
     ring
 
 end DSRt

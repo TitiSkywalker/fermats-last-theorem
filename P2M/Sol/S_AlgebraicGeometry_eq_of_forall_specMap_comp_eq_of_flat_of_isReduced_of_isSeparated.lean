@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_eq_of_forall_specMap_comp_eq_of_flat_of_isReduced_of_isSeparated
 
 set_option autoImplicit false
@@ -67,7 +73,7 @@ theorem solution
     intro t
     apply PrimeSpectrum.ext
     rw [hiΩ, Spec.map_apply]
-    simp only [CommRingCat.hom_ofHom, PrimeSpectrum.comap_asIdeal]
+    simp only [PrimeSpectrum.comap_asIdeal]
     rw [Ideal.eq_bot_of_prime t.asIdeal]
     exact Ideal.comap_bot_of_injective _ hinj
 

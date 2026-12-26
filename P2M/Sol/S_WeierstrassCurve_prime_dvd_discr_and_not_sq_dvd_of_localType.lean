@@ -1,9 +1,13 @@
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_WeierstrassCurve_apOfModel_ne_succ_and_ne_neg_succ
-import Theorems.Thm_GaloisRepAdic_isUnipotentOnInertiaAt_of_isUnramifiedAt
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Theorems.Thm_WeierstrassCurve_apOfModel_ne_succ_and_ne_neg_succ
+public import Theorems.Thm_GaloisRepAdic_isUnipotentOnInertiaAt_of_isUnramifiedAt
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_prime_dvd_discr_and_not_sq_dvd_of_localType
 
 set_option autoImplicit false

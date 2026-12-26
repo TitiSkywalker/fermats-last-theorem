@@ -1,12 +1,14 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_localZeta31_fe_of_forall_mem_gl3CyclicSubspace_exists_localZeta30_localZetaDual31_fe
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_polynomial_forall_localZeta31_iotaGL_eq_of_forall_setIntegral_iotaGL_diagUnitGL2_mul_eq_zero
-import Theorems.Thm_Complex_forall_cpow_mul_eval_mul_eval_eq_and_exists_finset_forall_eq_mul_of_infinite
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_localZeta31_fe_of_forall_mem_gl3CyclicSubspace_exists_localZeta30_localZetaDual31_fe
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_polynomial_forall_localZeta31_iotaGL_eq_of_forall_setIntegral_iotaGL_diagUnitGL2_mul_eq_zero
+public import Theorems.Thm_Complex_forall_cpow_mul_eval_mul_eval_eq_and_exists_finset_forall_eq_mul_of_infinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_polynomial_localZeta31_dualWhittakerFn3_iotaGL_eq_and_mul_localZeta30_eq_of_forall_mem_gl3CyclicSubspace_fe_of_torusShell
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -105,7 +107,7 @@ theorem coe_transposeInv3_upperUnipotent3 (x y z : A) :
   change (((upperUnipotent3 x y z)⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ = _
   rw [hinv]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem longWeyl3_mul_transposeInv3_upperUnipotent3_mul_longWeyl3 (x y z : A) :
     (longWeyl3 : GL (Fin 3) A) * transposeInv3 (upperUnipotent3 x y z) * longWeyl3 =
@@ -164,7 +166,7 @@ theorem IsSmooth3.translate {W : GL (Fin 3) F → ℂ} (h : IsSmooth3 W) (h₀ :
     exact (continuous_const.mul continuous_id).mul continuous_const
   · have hk' : h₀⁻¹ * k * h₀ ∈ U := by
       have := Subgroup.mem_comap.mp hk
-      simpa using this
+      exact this
     show W (g * k * h₀) = W (g * h₀)
     rw [show g * k * h₀ = g * h₀ * (h₀⁻¹ * k * h₀) by group]
     exact hW _ hk' _
@@ -252,7 +254,7 @@ theorem measurableSet_sph :
   have h : {u : (p.adicCompletion ℚ)ˣ | Valued.v (u : p.adicCompletion ℚ) = 1} =
       Units.val ⁻¹' Metric.sphere (0 : p.adicCompletion ℚ) 1 := by
     ext u
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, mem_sphere_zero_iff_norm]
+    simp only [Set.mem_preimage, mem_sphere_zero_iff_norm]
     exact val_eq_one_iff_norm_eq_one p _
   rw [h]
   exact ((IsUltrametricDist.isOpen_sphere (0 : p.adicCompletion ℚ) one_ne_zero).preimage

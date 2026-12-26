@@ -1,16 +1,17 @@
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Theorems.Thm_WeierstrassCurve_valuation_discriminant_eq_of_criticalCentre
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_add_of_level_eq_of_branch_ne
-import Theorems.Thm_WeierstrassCurve_level_add_of_branch_eq
-import Theorems.Thm_WeierstrassCurve_level_add_of_branch_ne_of_level_lt
-import Theorems.Thm_WeierstrassCurve_level_add_of_antipodal_of_shallow
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_add_of_antipodal
-import Theorems.Thm_WeierstrassCurve_level_add_of_inZeroComponentAt
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import P2M.Util
+module
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Theorems.Thm_WeierstrassCurve_valuation_discriminant_eq_of_criticalCentre
+public import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_add_of_level_eq_of_branch_ne
+public import Theorems.Thm_WeierstrassCurve_level_add_of_branch_eq
+public import Theorems.Thm_WeierstrassCurve_level_add_of_branch_ne_of_level_lt
+public import Theorems.Thm_WeierstrassCurve_level_add_of_antipodal_of_shallow
+public import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_add_of_antipodal
+public import Theorems.Thm_WeierstrassCurve_level_add_of_inZeroComponentAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_valuation_pow_eq_of_torsion_of_not_inZeroComponentAt
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite
 
@@ -32,13 +33,13 @@ theorem tl_pow_left_inj {a b : Γ₀} {n : ℕ} (hn : n ≠ 0) (h : a ^ n = b ^ 
 theorem tl_H1 {F L M N : Γ₀} {j m : ℕ} (hj : M ^ 2 * F ^ (2 * j) = L ^ (2 * m)) (hN : N = M * L) :
     N ^ 2 * F ^ (2 * j) = L ^ (2 * (m + 1)) := by
   rw [hN, show 2 * (m + 1) = 2 * m + 2 by ring, pow_add, ← hj, mul_pow]
-  simp only [sq, mul_comm, mul_left_comm, mul_assoc]
+  simp only [mul_comm, mul_left_comm, mul_assoc]
 
 theorem tl_H2 {F L M : Γ₀} {j m : ℕ} (hj : M ^ 2 * F ^ (2 * j) = L ^ (2 * m)) (hF : F = (M * L) ^ 2) :
     F ^ (2 * j + 1) = L ^ (2 * (m + 1)) := by
   calc F ^ (2 * j + 1) = F ^ (2 * j) * F := pow_succ F (2 * j)
     _ = F ^ (2 * j) * (M * L) ^ 2 := by rw [← hF]
-    _ = (M ^ 2 * F ^ (2 * j)) * L ^ 2 := by simp only [sq, mul_comm, mul_left_comm, mul_assoc]
+    _ = (M ^ 2 * F ^ (2 * j)) * L ^ 2 := by simp only [sq, mul_left_comm, mul_assoc]
     _ = L ^ (2 * m) * L ^ 2 := by rw [hj]
     _ = L ^ (2 * (m + 1)) := by rw [show 2 * (m + 1) = 2 * m + 2 by ring, pow_add]
 
@@ -52,13 +53,13 @@ theorem tl_H3 {F L M N : Γ₀} {j m : ℕ} (hj : M ^ 2 * F ^ (2 * j) = L ^ (2 *
       _ = L ^ (2 * m) * L ^ 2 * (N * (M * L)) ^ 2 := by rw [hj]
       _ = L ^ (2 * (m + 1)) * N ^ 2 * (M * L) ^ 2 := by
           rw [show 2 * (m + 1) = 2 * m + 2 by ring, pow_add]
-          simp only [sq, mul_comm, mul_left_comm, mul_assoc]
+          simp only [sq, mul_left_comm, mul_assoc]
   exact mul_right_cancel₀ (pow_ne_zero 2 hML) key
 
 theorem tl_H4 {F L M N : Γ₀} {j m : ℕ} (hj : F ^ (2 * j + 2) = L ^ (2 * m) * M ^ 2) (hN : N * L = M) :
     F ^ (2 * j + 2) = L ^ (2 * (m + 1)) * N ^ 2 := by
   rw [hj, ← hN, show 2 * (m + 1) = 2 * m + 2 by ring, pow_add, mul_pow]
-  simp only [sq, mul_comm, mul_left_comm, mul_assoc]
+  simp only [mul_comm, mul_left_comm, mul_assoc]
 
 theorem tl_H5 {F L M : Γ₀} {j m : ℕ} (hj : F ^ (2 * j + 2) = L ^ (2 * m) * M ^ 2) (hM : M = L) :
     F ^ (2 * (j + 1)) = L ^ (2 * (m + 1)) := by
@@ -69,18 +70,18 @@ theorem tl_H6 {F L M N : Γ₀} {j m : ℕ} (hj : F ^ (2 * j + 2) = L ^ (2 * m) 
   have key : N ^ 2 * F ^ (2 * (j + 1)) * M ^ 2 = L ^ (2 * (m + 1)) * M ^ 2 := by
     calc N ^ 2 * F ^ (2 * (j + 1)) * M ^ 2 = (N * M) ^ 2 * F ^ (2 * j + 2) := by
           rw [show 2 * (j + 1) = 2 * j + 2 by ring, mul_pow]
-          simp only [sq, mul_comm, mul_left_comm, mul_assoc]
+          simp only [mul_comm, mul_left_comm, mul_assoc]
       _ = L ^ 2 * (L ^ (2 * m) * M ^ 2) := by rw [hN, hj]
       _ = L ^ (2 * (m + 1)) * M ^ 2 := by
           rw [show 2 * (m + 1) = 2 * m + 2 by ring, pow_add]
-          simp only [sq, mul_comm, mul_left_comm, mul_assoc]
+          simp only [sq, mul_comm, mul_left_comm]
   exact mul_right_cancel₀ (pow_ne_zero 2 hM) key
 
 theorem tl_H7 {F L N : Γ₀} {j m : ℕ} (hj : F ^ (2 * j + 1) = L ^ (2 * m)) (hN : (N * L) ^ 2 = F) :
     F ^ (2 * j + 2) = L ^ (2 * (m + 1)) * N ^ 2 := by
   rw [show 2 * j + 2 = (2 * j + 1) + 1 by ring, pow_succ, hj, show 2 * (m + 1) = 2 * m + 2 by ring, pow_add,
     ← hN, mul_pow]
-  simp only [sq, mul_comm, mul_left_comm, mul_assoc]
+  simp only [mul_comm, mul_left_comm, mul_assoc]
 
 theorem tl_S3 {F N P : Γ₀} (hN : N * P = F) (hlt : P ^ 2 < F) (hF : 0 < F) : F < N ^ 2 := by
   have hP0 : 0 < P := by
@@ -246,7 +247,7 @@ theorem solution
           refine Or.inr (Or.inl ⟨x₃, y₃, h₃, hsum, hX₃, ?_, hbr₃, j, ?_⟩)
           · rw [hlev₃]; exact hsh
           · rw [hlev₃, show 2 * (m + 1) = 2 * m + 2 by ring, pow_add, ← hj]
-            simp only [sq, mul_comm, mul_assoc]
+            simp only [mul_comm, mul_assoc]
         ·
           have hshR' : A.valuation (y₀ ^ 2 + W.a₁ * x₀ * y₀ + W.a₃ * y₀
               - (x₀ ^ 3 + W.a₂ * x₀ ^ 2 + W.a₄ * x₀ + W.a₆)) < A.valuation (x' - x₀) ^ 2 := by

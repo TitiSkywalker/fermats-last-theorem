@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_CartierDuality
-import Definitions.Def_PDivisibleGroup_Dimension
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import Theorems.Thm_PDivisibleGroup_CartierDuality_finrank_cotangent_one_add_finrank_cotangent_one_eq_height
-import Theorems.Thm_PDivisibleGroup_exists_isCartierDual
-import Theorems.Thm_CartierDual_pow_apply_pow_eq_apply_nsmulAlgHom_pow
-import Theorems.Thm_PDivisibleGroup_ker_cotangentMap_eq_smul_top_and_smul_top_eq_bot
-import Theorems.Thm_IsLocalRing_exists_mvPowerSeries_algHom_apply_X_eq_and_surjective_of_span
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_CartierDuality
+public import Definitions.Def_PDivisibleGroup_Dimension
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
+public import Theorems.Thm_PDivisibleGroup_CartierDuality_finrank_cotangent_one_add_finrank_cotangent_one_eq_height
+public import Theorems.Thm_PDivisibleGroup_exists_isCartierDual
+public import Theorems.Thm_PDivisibleGroup_ker_cotangentMap_eq_smul_top_and_smul_top_eq_bot
+public import Theorems.Thm_IsLocalRing_exists_mvPowerSeries_algHom_apply_X_eq_and_surjective_of_span
+public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_finrank_level_quotient_span_pow_eq_pow_mul_finrank_cotangent_one
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul
@@ -51,16 +55,16 @@ theorem lift_comp_antipodeAlgHom_apply (φ : H →ₐ[R] A) (z : H ⊗[R] H) :
       φ (LinearMap.mul' R H ((antipode R).lTensor H z)) := by
   induction z with
   | zero => simp
-  | tmul x y => simp [LinearMap.lTensor_tmul]
-  | add x y hx hy => simp [map_add, hx, hy]
+  | tmul x y => simp
+  | add x y hx hy => simp [hx, hy]
 
 theorem lift_antipodeAlgHom_comp_apply (φ : H →ₐ[R] A) (z : H ⊗[R] H) :
     Algebra.TensorProduct.lift (φ.comp (antipodeAlgHom R H)) φ (fun _ _ => .all _ _) z =
       φ (LinearMap.mul' R H ((antipode R).rTensor H z)) := by
   induction z with
   | zero => simp
-  | tmul x y => simp [LinearMap.rTensor_tmul]
-  | add x y hx hy => simp [map_add, hx, hy]
+  | tmul x y => simp
+  | add x y hx hy => simp [hx, hy]
 
 end AntipodeAlgHom
 
@@ -233,7 +237,7 @@ theorem coassoc :
     intro z
     induction z with
     | zero => simp
-    | tmul a b => simp [π, Ideal.Quotient.mkₐ_eq_mk]
+    | tmul a b => simp [π]
     | add z w hz hw => simp only [map_add, hz, hw]
   have hR : ∀ z : H ⊗[R] H,
       Algebra.TensorProduct.map (.id R (H ⧸ I)) (comul R I) (Algebra.TensorProduct.map π π z) =
@@ -242,10 +246,10 @@ theorem coassoc :
     intro z
     induction z with
     | zero => simp
-    | tmul a b => simp [π, Ideal.Quotient.mkₐ_eq_mk]
+    | tmul a b => simp [π]
     | add z w hz hw => simp only [map_add, hz, hw]
   have hx : comul R I (π x) = Algebra.TensorProduct.map π π (comulAlgHom R H x) := by
-    simp [π, Ideal.Quotient.mkₐ_eq_mk]
+    simp [π]
   simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom, hx, hL, hR, assoc_map_map_apply]
   congr 1
   have hassoc : ∀ z : (H ⊗[R] H) ⊗[R] H,
@@ -281,8 +285,8 @@ private theorem lift_antipode_id_comp_map :
       (Ideal.Quotient.mkₐ R I).comp
         (Algebra.TensorProduct.lift (antipodeAlgHom R H) (.id R H) fun _ _ => .all _ _) := by
   ext x
-  · simp [Ideal.Quotient.mkₐ_eq_mk]
-  · simp [Ideal.Quotient.mkₐ_eq_mk]
+  · simp
+  · simp
 
 private theorem lift_id_antipode_comp_map :
     (Algebra.TensorProduct.lift (.id R (H ⧸ I)) (antipode R I) fun _ _ => .all _ _).comp
@@ -290,8 +294,8 @@ private theorem lift_id_antipode_comp_map :
       (Ideal.Quotient.mkₐ R I).comp
         (Algebra.TensorProduct.lift (.id R H) (antipodeAlgHom R H) fun _ _ => .all _ _) := by
   ext x
-  · simp [Ideal.Quotient.mkₐ_eq_mk]
-  · simp [Ideal.Quotient.mkₐ_eq_mk]
+  · simp
+  · simp
 
 private theorem lift_antipodeAlgHom_id_comp_comulAlgHom :
     (Algebra.TensorProduct.lift (antipodeAlgHom R H) (.id R H) fun _ _ => .all _ _).comp
@@ -300,7 +304,7 @@ private theorem lift_antipodeAlgHom_id_comp_comulAlgHom :
   have h := lift_antipodeAlgHom_comp_apply (AlgHom.id R H) (Coalgebra.comul (R := R) x)
   simp only [AlgHom.id_comp] at h
   rw [AlgHom.comp_apply, Bialgebra.comulAlgHom_apply, h, mul_antipode_rTensor_comul_apply]
-  simp [Algebra.ofId_apply]
+  simp
 
 private theorem lift_id_antipodeAlgHom_comp_comulAlgHom :
     (Algebra.TensorProduct.lift (.id R H) (antipodeAlgHom R H) fun _ _ => .all _ _).comp
@@ -309,7 +313,7 @@ private theorem lift_id_antipodeAlgHom_comp_comulAlgHom :
   have h := lift_comp_antipodeAlgHom_apply (AlgHom.id R H) (Coalgebra.comul (R := R) x)
   simp only [AlgHom.id_comp] at h
   rw [AlgHom.comp_apply, Bialgebra.comulAlgHom_apply, h, mul_antipode_lTensor_comul_apply]
-  simp [Algebra.ofId_apply]
+  simp
 
 theorem mul_antipode_rTensor_comul :
     (Algebra.TensorProduct.lift (antipode R I) (.id R (H ⧸ I)) fun _ _ => .all _ _).comp

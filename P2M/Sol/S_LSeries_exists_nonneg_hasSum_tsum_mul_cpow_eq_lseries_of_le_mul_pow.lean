@@ -1,7 +1,11 @@
-import Mathlib.NumberTheory.LSeries.Convergence
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import P2M.Util
+module
+public import Mathlib.NumberTheory.LSeries.Convergence
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LSeries_exists_nonneg_hasSum_tsum_mul_cpow_eq_lseries_of_le_mul_pow
 
 set_option autoImplicit false
@@ -90,7 +94,7 @@ theorem main
   · obtain ⟨q, hq, hqn⟩ := hd_P n hn
     exact ⟨q.1, q.2, hq, hqn⟩
   · exact LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable fun y hy =>
-      hsummable y (by simpa using hy)
+      hsummable y (hy)
   ·
     set σ : ℝ := s.re with hσdef
     let F : ι × ℕ → ℂ := fun q => (c q.1 q.2 : ℂ) * (((N q.1 : ℕ) : ℂ) ^ (-s)) ^ q.2

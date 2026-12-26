@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_ne_zero_and_sub_one_mem_and_lt_zero_iff
 
 open NumberField
@@ -27,7 +33,7 @@ theorem realEmb_eq_of_apply_gen_eq {φ φ' : K →+* ℝ}
     apply PowerBasis.algHom_ext (Field.powerBasisOfFiniteOfSeparable ℚ K)
     rw [RingHom.toRatAlgHom_apply, RingHom.toRatAlgHom_apply, h]
   have := congrArg (fun f : K →ₐ[ℚ] ℝ => (f : K →+* ℝ)) h'
-  simpa [RingHom.toRatAlgHom_toRingHom] using this
+  simpa using this
 
 theorem exists_lt_zero_iff_eq (φ₀ : K →+* ℝ) :
     ∃ β : K, ∀ φ : K →+* ℝ, (φ β < 0 ↔ φ = φ₀) ∧ φ β ≠ 0 := by
@@ -151,10 +157,10 @@ theorem main (𝔪 : Ideal (𝓞 K)) (h𝔪 : 𝔪 ≠ ⊥) (N : Finset (K →+*
       hMδ.trans_le (mul_le_mul_of_nonneg_left (hδle φ (Finset.mem_univ _)) (Nat.cast_nonneg M))
     rcases lt_or_gt_of_ne (hγ φ).2 with hneg | hpos
     · rw [abs_of_neg hneg] at hb
-      have : ((M * n : ℕ) : ℝ) * φ (algebraMap (𝓞 K) K γ) < -1 := by push_cast; nlinarith
+      have : ((M * n : ℕ) : ℝ) * φ (algebraMap (𝓞 K) K γ) < -1 := by push_cast; linarith
       linarith
     · rw [abs_of_pos hpos] at hb
-      have : 1 < ((M * n : ℕ) : ℝ) * φ (algebraMap (𝓞 K) K γ) := by push_cast; nlinarith
+      have : 1 < ((M * n : ℕ) : ℝ) * φ (algebraMap (𝓞 K) K γ) := by push_cast; linarith
       linarith
   ·
     rw [add_sub_cancel_left, Nat.cast_mul, mul_assoc]
@@ -173,7 +179,7 @@ theorem main (𝔪 : Ideal (𝓞 K)) (h𝔪 : 𝔪 ≠ ⊥) (N : Finset (K →+*
     · intro h
       have hneg : φ (algebraMap (𝓞 K) K γ) < 0 := (hγ φ).1.mpr h
       rw [abs_of_neg hneg] at hb
-      have : ((M * n : ℕ) : ℝ) * φ (algebraMap (𝓞 K) K γ) < -1 := by push_cast; nlinarith
+      have : ((M * n : ℕ) : ℝ) * φ (algebraMap (𝓞 K) K γ) < -1 := by push_cast; linarith
       linarith
 
 end SignApproxSol

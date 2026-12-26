@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
 
 set_option autoImplicit false
@@ -267,7 +272,7 @@ theorem exists_algHom_of_isIdempotentElem (hf : f.Monic)
   have : (Ideal.Quotient.liftₐ (idemIdeal f) (evalAt (f := f) c) hkill).comp
       (Ideal.Quotient.mkₐ R (idemIdeal f)) = evalAt (f := f) c := by
     ext i
-    simp [evalAt]
+    simp
   rw [this, elemOf_evalAt, hpoly, hyx]
 
 end points

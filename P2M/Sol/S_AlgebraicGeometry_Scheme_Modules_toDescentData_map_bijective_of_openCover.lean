@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover
 
 set_option autoImplicit false
@@ -84,7 +90,7 @@ theorem D3_core :
     intros B C p q B' p'' q'' Z r
     rw [← Category.assoc, ← Category.assoc (M.presheaf.map p''), ← Functor.map_comp, ← Functor.map_comp]
     exact congrArg (fun t => t ≫ r) (presheaf_map_eq M _ _)
-  simp only [Category.assoc, Category.id_comp]
+  simp only [Category.assoc]
   rw [hrc]
 
   refine (congrArg (fun t => M.presheaf.map (homOfLE (g.image_preimage_le W)).op ≫ t ≫
@@ -112,7 +118,7 @@ theorem restrictFunctorIsoPullback_comp_hom_app :
   have hconj := unit_conjugateEquiv ((pullbackPushforwardAdjunction g).comp (pullbackPushforwardAdjunction h))
     (pullbackPushforwardAdjunction (h ≫ g)) (pullbackComp h g).inv M
   rw [conjugateEquiv_pullbackComp_inv, Adjunction.comp_unit_app] at hconj
-  dsimp only [Functor.comp_obj, Functor.id_obj, Functor.comp_map] at hconj
+  dsimp only [Functor.id_obj, Functor.comp_map] at hconj
   have key0 := (Iso.eq_comp_inv ((pushforward (h ≫ g)).mapIso ((pullbackComp h g).app M))).mp hconj
   dsimp only [Functor.mapIso_hom, Iso.app_hom, Functor.comp_obj] at key0
   have ug : (pullbackPushforwardAdjunction g).unit.app M =
@@ -143,7 +149,7 @@ theorem Mdl_mapComp'_hom_app {X₀ X₁ Y : Scheme.{u}} (f : X₀ ⟶ X₁) (g :
     (Mdl.mapComp' g.op.toLoc f.op.toLoc fg.op.toLoc (by rw [← hfg]; rfl)).hom.toNatTrans.app L =
     (Scheme.Modules.pullbackCongr hfg.symm).hom.app L ≫ (Scheme.Modules.pullbackComp f g).inv.app L := by
   subst hfg
-  simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app, Category.id_comp]
+  simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, NatTrans.id_app, Category.id_comp]
   exact Mdl_keyMC g.op.toLoc f.op.toLoc L
 
 theorem Mdl_mapComp'_inv_app {X₀ X₁ Y : Scheme.{u}} (f : X₀ ⟶ X₁) (g : X₁ ⟶ Y) (L : Y.Modules)
@@ -151,7 +157,7 @@ theorem Mdl_mapComp'_inv_app {X₀ X₁ Y : Scheme.{u}} (f : X₀ ⟶ X₁) (g :
     (Mdl.mapComp' g.op.toLoc f.op.toLoc fg.op.toLoc (by rw [← hfg]; rfl)).inv.toNatTrans.app L =
     (Scheme.Modules.pullbackComp f g).hom.app L ≫ (Scheme.Modules.pullbackCongr hfg).hom.app L := by
   subst hfg
-  simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app, Category.comp_id]
+  simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, NatTrans.id_app, Category.comp_id]
   exact Mdl_keyMC_inv g.op.toLoc f.op.toLoc L
 
 theorem pullHom_eq {Z' Z X₁ X₂ : Scheme.{u}} (e : Z' ⟶ Z) (f₁ : Z ⟶ X₁) (f₂ : Z ⟶ X₂)
@@ -231,7 +237,7 @@ theorem restrictFunctorIsoPullback_conj_pullHom {Z' Z X₁ X₂ : Scheme.{u}} (e
       (restrictFunctorIsoPullback e).app ((pullback f₂).obj M₂) ≪≫ (pullbackComp e f₂).app M₂ :=
     Iso.ext (restrictFunctorIsoPullback_comp_hom_app e f₂ M₂)
   have D2 := congrArg Iso.inv D2'
-  simp only [Iso.trans_inv, Functor.mapIso_inv, Iso.app_inv, Iso.app_hom, Category.assoc] at D2
+  simp only [Iso.trans_inv, Functor.mapIso_inv, Iso.app_inv, Category.assoc] at D2
   rw [show (restrictFunctorIsoPullback (e ≫ f₁)).hom.app M₁ = _ from D1,
     show (restrictFunctorIsoPullback (e ≫ f₂)).inv.app M₂ = _ from D2]
 
@@ -281,7 +287,7 @@ noncomputable def toRestrict {Y : Scheme.{u}} (L₁ L₂ : Y.Modules) {X' : Sche
 theorem toRestrict_injective {Y : Scheme.{u}} (L₁ L₂ : Y.Modules) {X' : Scheme.{u}} (g : X' ⟶ Y) [IsOpenImmersion g] :
     Function.Injective (toRestrict L₁ L₂ g) := by
   intro θ θ' h
-  simpa [toRestrict, cancel_epi, cancel_mono] using h
+  simpa [toRestrict, cancel_mono] using h
 
 theorem toRestrict_map {Y : Scheme.{u}} (L₁ L₂ : Y.Modules) {X' : Scheme.{u}} (g : X' ⟶ Y) [IsOpenImmersion g]
     (t : L₁ ⟶ L₂) : toRestrict L₁ L₂ g ((pullback g).map t) = (restrictFunctor g).map t := by
@@ -357,7 +363,7 @@ theorem Ψ_apply (ψ : ∀ i, L₁.restrict (f i) ⟶ L₂.restrict (f i)) (i : 
     (hO : O ≤ (f i).opensRange) (s : Γ(L₁, O)) :
     Ψ f L₁ L₂ ψ i O hO s = L₂.presheaf.map (eqToHom (image_preimage_eq_of_le f i O hO).symm).op
       ((ψ i).app ((f i) ⁻¹ᵁ O) (L₁.presheaf.map (eqToHom (image_preimage_eq_of_le f i O hO)).op s)) := by
-  simp only [Ψ, ConcreteCategory.comp_apply]
+  simp only [ConcreteCategory.comp_apply]
   rfl
 
 theorem Ψ_res (ψ : ∀ i, L₁.restrict (f i) ⟶ L₂.restrict (f i)) (i : ι) (O O' : Y.Opens)
@@ -609,7 +615,7 @@ theorem compatible_of_arrowsCompatible
   have EB : IsOpenImmersion.lift (g j) ((g i) ''ᵁ A).ι hOj ''ᵁ ⊤ = B :=
     image_top_lift (g j) B ((g i) ''ᵁ A) hAB hOj
 
-  have H := hx i j (Over.mk ((g i) ''ᵁ A).ι) (Over.homMk _ he₁) (Over.homMk _ he₂) (by ext; simp [he₁, he₂])
+  have H := hx i j (Over.mk ((g i) ''ᵁ A).ι) (Over.homMk _ he₁) (Over.homMk _ he₂) (by ext; simp [he₁])
   have H' := congrArg (toRestrict L₁ L₂ ((g i) ''ᵁ A).ι) H
   have H₁ := toRestrict_pullHom L₁ L₂ (IsOpenImmersion.lift (g i) ((g i) ''ᵁ A).ι hOi) (g i) ((g i) ''ᵁ A).ι
     he₁ (x i)

@@ -1,13 +1,18 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_evalSeries_map_algebraMap_eq_subst
 
 set_option autoImplicit false
@@ -90,7 +95,7 @@ theorem solution
   have hlim1 : Tendsto (fun N => ∑ n ∈ Finset.range N, PowerSeries.C (PowerSeries.coeff n g) * s ^ n) atTop
       (𝓝 (FormalGroup.evalSeries (PowerSeries.map (algebraMap T (PowerSeries T)) g) s)) := by
     have := hsum.tendsto_sum_nat
-    simp only [PowerSeries.coeff_map, Algebra.algebraMap_self, RingHom.id_apply] at this
+    simp only [Algebra.algebraMap_self, RingHom.id_apply] at this
     exact this
 
   have hlim2 : Tendsto (fun N => ∑ n ∈ Finset.range N, PowerSeries.C (PowerSeries.coeff n g) * s ^ n) atTop

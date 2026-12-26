@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_existsUnique_comp_eq_of_isTorsionPoint_of_torsion_points_equiv
 
 set_option autoImplicit false
@@ -99,7 +104,7 @@ theorem solution
       rw [Spec.map_comp, hγr, Category.assoc, Category.assoc, hβK, Iso.hom_inv_id_assoc, hgu₂]
     let γ : H →ₐ[K] H := AlgHom.mk γr.hom fun k => by
       have := congrArg (fun φ => φ.hom k) hγK
-      simpa using this
+      exact this
     have hγ : γ = AlgHom.id K H := by
       have h := he_nat H H γ (.toConv (AlgHom.id K H))
       rw [AlgHom.comp_id] at h

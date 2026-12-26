@@ -1,7 +1,11 @@
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_not_isIntegral_jInt_of_dvd_discriminant_not_dvd_c4
 
 open ModularCurve

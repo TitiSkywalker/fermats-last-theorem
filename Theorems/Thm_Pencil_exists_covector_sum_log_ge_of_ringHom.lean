@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Pencil_exists_covector_sum_log_ge_of_ringHom
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Pencil_exists_covector_sum_log_ge_of_ringHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] MvPolynomial.logMahlerMeasure_C MvPolynomial.logMahlerMeasure_X MvPolynomial.logMahlerMeasure_zero MvPolynomial.volume_torusBox MvPolynomial.logMahlerMeasure_monomial MvPolynomial.logMahlerMeasure_one MvPolynomial.norm_circleMap_zero_one MvPolynomial.volume_real_torusBox
 
 theorem Pencil.exists_covector_sum_log_ge_of_ringHom {F : Type*} [Field F] [IsAlgClosed F] [CharZero F]

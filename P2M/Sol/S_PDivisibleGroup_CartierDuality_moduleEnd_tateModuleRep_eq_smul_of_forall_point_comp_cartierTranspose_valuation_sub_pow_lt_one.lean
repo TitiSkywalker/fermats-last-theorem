@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_CartierDuality
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_PDivisibleGroup_CartierDuality_pair_comp_eq_pair_comp_cartierTranspose
-import Theorems.Thm_PDivisibleGroup_CartierDuality_bijective_tateModule_pairing_of_isAlgClosed
-import Theorems.Thm_PDivisibleGroup_exists_moduleEnd_tateModule_apply_eq_pointsMkAdd_comp_of_comp_transition_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_CartierDuality
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Theorems.Thm_PDivisibleGroup_CartierDuality_pair_comp_eq_pair_comp_cartierTranspose
+public import Theorems.Thm_PDivisibleGroup_CartierDuality_bijective_tateModule_pairing_of_isAlgClosed
+public import Theorems.Thm_PDivisibleGroup_exists_moduleEnd_tateModule_apply_eq_pointsMkAdd_comp_of_comp_transition_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_CartierDuality_moduleEnd_tateModuleRep_eq_smul_of_forall_point_comp_cartierTranspose_valuation_sub_pow_lt_one
 
 set_option autoImplicit false
@@ -205,7 +208,7 @@ theorem op_comm {G : PDivisibleGroup O p h} {a b : ∀ v : ℕ, G.level v →ₐ
   have h3 := hA x n n f hf
   have h4 := hBp (Aop x) n n _ h3.symm
   rw [h2, h4]
-  simp only [PDivisibleGroup.Point.toAlgHom_ofAlgHom, AlgHom.comp_assoc]
+  simp only [PDivisibleGroup.Point.toAlgHom_ofAlgHom]
   congr 3
   apply AlgHom.ext
   intro c

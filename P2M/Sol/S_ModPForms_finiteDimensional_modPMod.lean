@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import Theorems.Thm_ModularForm_finiteDimensional_and_finrank_le_of_isArithmetic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
+public import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+public import Theorems.Thm_ModularForm_finiteDimensional_and_finrank_le_of_isArithmetic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_finiteDimensional_modPMod
 
 set_option autoImplicit false

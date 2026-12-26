@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
-import Theorems.Thm_LinearMap_exists_forall_sub_eq_comp_comp_and_sub_mem_pow_smul_top_of_comp_eq_of_comp_eq
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isCoherent_internalHom_and_existsUnique_eval_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
+public import Theorems.Thm_LinearMap_exists_forall_sub_eq_comp_comp_and_sub_mem_pow_smul_top_of_comp_eq_of_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isCoherent_internalHom_and_existsUnique_eval_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_internalHom_cochain_lam_comp_eval_comp_eq_sub_of_chartData
 
 set_option autoImplicit false
@@ -128,7 +133,7 @@ theorem pow_smul_top_eq_bot
   have htop : (⊤ : Submodule A ((F k).obj U.1)) = Submodule.map ((φ k).app U) ⊤ := by
     rw [Submodule.map_top, LinearMap.range_eq_top.mpr (hφs k U)]
   rw [htop, ← Submodule.map_smul'', ← hφk k U]
-  exact Submodule.map_le_iff_le_comap.mpr (fun x hx => by simpa using hx) |>.antisymm bot_le
+  exact Submodule.map_le_iff_le_comap.mpr (fun x hx => hx) |>.antisymm bot_le
 
 theorem exists_top
     (hFc : ∀ k, (F k).IsCoherent) (hFq : ∀ k, (F k).IsQuasicoherent)
@@ -211,7 +216,7 @@ theorem exists_top
   have hexB : LinearMap.range ϑB = LinearMap.ker θEB := by
     ext x
     have := SetLike.ext_iff.mp (hexact i Ui) x
-    simp only [LinearMap.mem_range, LinearMap.mem_ker] at this
+    simp only [LinearMap.mem_range] at this
     exact this
   have hθEBs : Function.Surjective θEB := hsurj i Ui
   have hθc : ∀ k, (φ k).appSections U ∘ₗ θB (k + 1) = θB k := fun k =>
@@ -240,7 +245,7 @@ theorem exists_top
     rw [map_sub, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
     exact hg1 k
   · have h := congrFun (congrArg DFunLike.coe (hg2 k)) x
-    simp only [LinearMap.sub_apply, LinearMap.comp_apply, AffHom.appSections_apply] at h
+    simp only [LinearMap.sub_apply, AffHom.appSections_apply] at h
     rw [topEquiv_symm_top]
     exact h.symm
 

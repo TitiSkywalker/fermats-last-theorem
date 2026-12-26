@@ -1,10 +1,17 @@
-import Mathlib
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_GaloisRep_FrobeniusPowerDense
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_GaloisRep_FrobeniusPowerDense
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mTorsionGaloisRep_quadratic_of_frobeniusQuadratic_of_frobeniusPowerDense
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -56,7 +63,7 @@ private theorem quadratic_pow_succ_of_quadratic (A : E) (t d : k) (hA : A ^ 2 - 
     exact eq_of_sub_eq_zero (((by abel) : A ^ 2 - (t • A - d • (1 : E)) = A ^ 2 - t • A + d • 1).trans hA)
   have hn := lucasU_norm t d n
   rw [pow_succ_eq_of_quadratic A t d hA n]
-  simp only [sq, sub_mul, mul_sub, smul_mul_smul_comm, mul_one, one_mul, hA2, smul_sub, smul_smul]
+  simp only [sq, sub_mul, mul_sub, smul_mul_smul_comm, mul_one, one_mul, hA2, smul_smul]
   match_scalars <;> first | ring1 | linear_combination (-d) * hn
 
 private theorem matrix_fin_two_quadratic (B : Matrix (Fin 2) (Fin 2) k) :
@@ -64,7 +71,7 @@ private theorem matrix_fin_two_quadratic (B : Matrix (Fin 2) (Fin 2) k) :
   ext i j
   rw [sq, Matrix.trace_fin_two, Matrix.det_fin_two]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    simp [Matrix.mul_apply] <;> ring
 
 private theorem matrix_pow_succ_eq (B : Matrix (Fin 2) (Fin 2) k) (n : ℕ) :
     B ^ (n + 1) = lucasU B.trace B.det (n + 1) • B - (B.det * lucasU B.trace B.det n) • (1 : Matrix (Fin 2) (Fin 2) k) := by
@@ -157,7 +164,7 @@ private theorem mTorsionGaloisRep_quadratic_of_frobeniusQuadratic_of_frobeniusPo
     rw [← htr, ← hdet]
     simp only [hσdef, sq, Module.End.mul_apply, LinearMap.sub_apply, LinearMap.add_apply, LinearMap.smul_apply,
       Module.End.one_apply, LinearMap.zero_apply, Submodule.torsionBySet.mk_smul, Submodule.coe_sub,
-      Submodule.coe_add, Submodule.coe_smul, Submodule.coe_zero, coe_mTorsionGaloisRep_apply, Nat.cast_smul_eq_nsmul]
+      Submodule.coe_smul, Submodule.coe_zero, coe_mTorsionGaloisRep_apply, Nat.cast_smul_eq_nsmul]
     exact hq
 
   have hρinv : ρ g₀⁻¹ * ρ g₀ = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
@@ -200,5 +207,4 @@ theorem solution
     (hdense : FrobeniusPowerDense S (ρ.ker ⊓ fixingSubgroup (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
       (heckeTorsion J 𝔪 : Set J))) :
     ∀ g : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ,
-      mTorsionGaloisRep J 𝔪 g ^ 2 - (ρ g).trace • mTorsionGaloisRep J 𝔪 g + (ρ g).det • 1 = 0 := by
-  exact ModularCurve.mTorsionGaloisRep_quadratic_of_frobeniusQuadratic_of_frobeniusPowerDense N p 𝔪 hp ρ hES hS hatt hdense
+      mTorsionGaloisRep J 𝔪 g ^ 2 - (ρ g).trace • mTorsionGaloisRep J 𝔪 g + (ρ g).det • 1 = 0 := ModularCurve.mTorsionGaloisRep_quadratic_of_frobeniusQuadratic_of_frobeniusPowerDense N p 𝔪 hp ρ hES hS hatt hdense

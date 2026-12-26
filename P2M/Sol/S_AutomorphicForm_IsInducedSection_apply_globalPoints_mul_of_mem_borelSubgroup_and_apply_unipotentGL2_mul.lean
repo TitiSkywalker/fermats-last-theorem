@@ -1,10 +1,14 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_NumberField_AdelicHeight
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_NumberField_AdelicHeight
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_IsInducedSection_apply_globalPoints_mul_of_mem_borelSubgroup_and_apply_unipotentGL2_mul
 
 set_option autoImplicit false
@@ -35,7 +39,7 @@ theorem solution
     have key : (Units.map (↑(algebraMap F (AdeleRing (𝓞 F) F)) : F →* AdeleRing (𝓞 F) F)) u =
         Units.map (algebraMap F (AdeleRing (𝓞 F) F)).toMonoidHom u := by ext; rfl
     ext
-    simp only [α, MonoidHom.coe_toHomUnits, MonoidHom.coe_comp, Function.comp_apply, Units.val_one]
+    simp only [α, MonoidHom.coe_toHomUnits, MonoidHom.coe_comp, Function.comp_apply]
     rw [key, h]
     simp
   have h1 : IsIdeleClassChar (𝓞 F) F (etaFst μ α hα s) := etaFst_isIdeleClassChar hμF hprin s

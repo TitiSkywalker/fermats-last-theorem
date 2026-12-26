@@ -1,9 +1,13 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import Mathlib.RingTheory.LocalProperties.Submodule
-import Mathlib.RingTheory.Localization.Away.Basic
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverOf
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverOf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_ker_d_succ_le_range_d_of_isQuasicoherent
 
 set_option maxHeartbeats 6400000
@@ -51,7 +55,7 @@ theorem altImg_altFace {i : ℕ} (s : K.Idx (i + 1))
     altImg K (K.face s j)
       = (altImg K s).erase (s.1 j) := by
   ext x
-  simp only [altImg, Scheme.OrderedAffineCoverOf.face, Finset.mem_image, Finset.mem_univ,
+  simp only [Scheme.OrderedAffineCoverOf.face, Finset.mem_image, Finset.mem_univ,
     true_and, Finset.mem_erase, Function.comp_apply]
   constructor
   · rintro ⟨k, rfl⟩
@@ -449,7 +453,7 @@ theorem resBasic_apply (hW : IsAffineOpen W) (f : Γ(V, W)) (q : ℕ)
     (x : cochainOf F K q)
     (σ : Scheme.OrderedAffineCoverOf.Idx (restrictBasic π K hW f) q) :
     resBasic π F K hW f q x σ = F.res (altOpen_restrictBasic_le π K hW f σ) (x σ) := by
-  simp only [resBasic, LinearMap.pi_apply, LinearMap.comp_apply]
+  simp only [resBasic, LinearMap.comp_apply]
   rfl
 
 theorem altd_resBasic (hW : IsAffineOpen W) (f : Γ(V, W)) (q : ℕ)

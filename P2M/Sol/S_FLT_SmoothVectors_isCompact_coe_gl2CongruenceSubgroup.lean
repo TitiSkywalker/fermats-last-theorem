@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_RepTheory_GL2CongruenceSubgroup
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
-import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
-import Theorems.Thm_FLT_SmoothVectors_gl2CongruenceSubgroup_le_integralSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_RepTheory_GL2CongruenceSubgroup
+public import Definitions.Def_LocalLanglands_LocalHeckeInstance
+public import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
+public import Theorems.Thm_FLT_SmoothVectors_gl2CongruenceSubgroup_le_integralSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FLT_SmoothVectors_isCompact_coe_gl2CongruenceSubgroup
 
 open FLT.SmoothVectors

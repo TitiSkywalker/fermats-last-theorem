@@ -1,7 +1,13 @@
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_ExtCitation_KummerBridge
-import P2M.Util
-import P2M.Sol.S_ExtCitation_exists_isPrimitiveRoot_smul_eq_pow_cycloChar_localGaloisToGlobal
+module
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_ExtCitation_KummerBridge
+public import P2M.Util
+public import P2M.Sol.S_ExtCitation_exists_isPrimitiveRoot_smul_eq_pow_cycloChar_localGaloisToGlobal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open ExtCitation

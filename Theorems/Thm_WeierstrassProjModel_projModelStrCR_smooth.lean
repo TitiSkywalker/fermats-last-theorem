@@ -1,7 +1,12 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import P2M.Util
-import P2M.Sol.S_WeierstrassProjModel_projModelStrCR_smooth
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassProjModel_projModelStrCR_smooth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem WeierstrassProjModel.projModelStrCR_smooth {R : Type} [CommRing R]
     (V : WeierstrassCurve.Projective R) [V.IsElliptic] :

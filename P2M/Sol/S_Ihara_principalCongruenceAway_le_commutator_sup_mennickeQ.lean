@@ -1,23 +1,17 @@
-import Definitions.Def_IharaMennickeCarrier
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Algebra.Group.Commutator
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.IsPerfect
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Algebra.IsPrimePow
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.NormNum.Prime
-import P2M.Util
+module
+public import Definitions.Def_IharaMennickeCarrier
+public import Mathlib.GroupTheory.IsPerfect
+public import Mathlib.Tactic.NormNum.Prime
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_principalCongruenceAway_le_commutator_sup_mennickeQ
 
 set_option Elab.async false
+set_option Elab.async true
 
 section Inl_A3_SLAwayCarrier_d2
 
@@ -97,14 +91,14 @@ theorem slToAway_mennickeB_coe :
     ((slToAway q mennickeB : SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) =
       !![0, 1; -1, 0] := by
   rw [coe_slToAway, mennickeB_coe]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem slToAway_mennickeB_inv_coe :
     (((slToAway q mennickeB)⁻¹ : SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) =
       !![0, -1; 1, 0] := by
   rw [← map_inv, mennickeB_inv_eq, coe_slToAway]
   show ((!![0, -1; 1, 0] : Matrix (Fin 2) (Fin 2) ℤ).map (algebraMap ℤ (ZAway q))) = _
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem mennickeB_conj_lowerUnip (x : ZAway q) :
     slToAway q mennickeB * lowerUnip q x * (slToAway q mennickeB)⁻¹ =
@@ -144,7 +138,7 @@ theorem mennickeU_inv_coe :
     (((mennickeU q)⁻¹ : SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) =
       !![qInv q, 0; 0, ((q : ℕ) : ZAway q)] := by
   rw [Matrix.SpecialLinearGroup.SL2_inv_expl (mennickeU q)]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [mennickeU]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem natCast_q_pow_mul_qInv_pow (k : ℕ) :
     ((q : ℕ) : ZAway q) ^ k * qInv q ^ k = 1 := by
@@ -226,7 +220,7 @@ theorem slToAway_mennickeA_pow_eq_lowerUnip (k : ℕ) :
     (slToAway q mennickeA) ^ k = lowerUnip q ((k : ℕ) : ZAway q) := by
   apply Subtype.ext
   rw [← map_pow, coe_slToAway, mennickeA_pow_coe, lowerUnip_coe]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem slToAway_mennickeA_zpow_eq_lowerUnip (a : ℤ) :
     (slToAway q mennickeA) ^ a = lowerUnip q (algebraMap ℤ (ZAway q) a) := by
@@ -545,7 +539,7 @@ theorem commutator_le_of_pair_gen {x y : G} {K : Subgroup G}
         intro u hu
         rw [SetLike.mem_coe, Subgroup.mem_centralizer_iff]
         intro v hv
-        simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hu hv
+        simp only [Set.mem_insert_iff] at hu hv
         rcases hu with rfl | rfl <;> rcases hv with rfl | rfl
         · rfl
         · exact hc.symm.eq
@@ -841,7 +835,7 @@ theorem mem_subgroup_iff {x : SL(2, ZMod m)} : x ∈ c.subgroup ↔ x ∈ c.K :=
 theorem subgroup_normal (hm : IsPrimePow m) : (c.subgroup).Normal := by
   apply normal_of_generator_conj (closure_pair_eq_top hm)
   rintro g hg
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg
+  simp only [Set.mem_insert_iff] at hg
   rcases hg with rfl | rfl
   · constructor
     · intro n hn
@@ -1011,7 +1005,7 @@ theorem redSL_lowerE (h : m' ∣ m) (x : ZMod m) :
   apply Subtype.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [-ZMod.castHom_apply, redSL, lowerE, SpecialLinearGroup.map_apply_coe,
+    simp [-ZMod.castHom_apply, redSL, SpecialLinearGroup.map_apply_coe,
       RingHom.mapMatrix_apply, Matrix.map_apply]
 
 theorem orderOf_alphaA_dvd_of_dvd (h : m' ∣ m) :
@@ -1098,7 +1092,7 @@ theorem slAwayReduction_slToAway (hmq : Nat.Coprime m q) (A : SL(2, ℤ)) :
   refine Subtype.ext ?_
   rw [slAwayReduction_coe, coe_slToAway, Matrix.map_map]
   ext i j
-  simp only [SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply,
+  simp only [SpecialLinearGroup.map_apply_coe, Matrix.map_apply,
     Function.comp_apply, Int.coe_castRingHom]
   exact zAwayToZMod_algebraMap m q hmq ((A : Matrix (Fin 2) (Fin 2) ℤ) i j)
 

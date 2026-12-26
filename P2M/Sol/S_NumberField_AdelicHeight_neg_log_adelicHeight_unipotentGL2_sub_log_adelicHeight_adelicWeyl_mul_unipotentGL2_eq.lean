@@ -1,9 +1,14 @@
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicHeight_neg_log_adelicHeight_unipotentGL2_sub_log_adelicHeight_adelicWeyl_mul_unipotentGL2_eq
 
 set_option autoImplicit false
@@ -22,7 +27,7 @@ theorem weyl_mul_unipotent_val {A : Type*} [CommRing A] (w : GL (Fin 2) A)
   rw [Units.val_mul]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, h00, h01, h10, h11, unipotentGL2_coe]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, h00, h01, h10, h11]
 
 theorem localHeight_formula {K : Type*} [NormedField K] (g : GL (Fin 2) K) :
     WindowedSiegel.localHeight g =
@@ -113,7 +118,7 @@ theorem solution
           (AdelicLevel.glFin (𝓞 F) F (unipotentGL2 x))) = 1 := by
       intro v
       rw [K42WNFORM.finLocalHeight_formula]
-      simp only [AdelicLevel.finComponent_apply, AdelicLevel.glFin_apply, unipotentGL2_coe]
+      simp only [AdelicLevel.finComponent_apply, AdelicLevel.glFin_apply]
       simp [K42WNFORM.adele_snd_one, K42WNFORM.adele_snd_zero]
     simp only [ha, hf, one_pow, Finset.prod_const_one, finprod_one, mul_one]
   have hf2 : ∀ v : HeightOneSpectrum (𝓞 F),

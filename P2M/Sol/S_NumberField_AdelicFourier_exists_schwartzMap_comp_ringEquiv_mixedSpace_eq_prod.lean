@@ -1,5 +1,18 @@
-import Definitions.Def_NumberField_AdelicFourier
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import P2M.Util
+import all Mathlib.Analysis.Calculus.BumpFunction.Basic
+public import Mathlib.Analysis.Calculus.BumpFunction.Basic
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+
+
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_exists_schwartzMap_comp_ringEquiv_mixedSpace_eq_prod
 
 set_option autoImplicit false
@@ -21,7 +34,7 @@ theorem zero_of_not_mem_closedBall {E : Type*} [NormedAddCommGroup E] [NormedSpa
   have : x ∉ Function.support (f : E → ℝ) := by
     rw [f.support_eq]
     exact fun h => hx (Metric.ball_subset_closedBall h)
-  simpa [Function.mem_support] using this
+  simpa using this
 
 theorem bump_pos_center {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [HasContDiffBump E] {c : E}
     (f : ContDiffBump c) : 0 < (f : E → ℝ) c := by
@@ -141,7 +154,7 @@ theorem solution
       exact (tsupport_comp_subset_ball (Completion.isometry_extensionEmbedding w) (t w) (ε w) (hε w)).trans (hεU w)
   ·
     by_cases hw : w.IsReal
-    · rw [hgw]; simp only [dif_pos hw, Complex.ofReal_im, Complex.ofReal_re]
+    · rw [hgw]; simp only [dif_pos hw, Complex.ofReal_im]
       exact ⟨trivial, (bump _ _ _).nonneg⟩
     · rw [hgw]; simp only [dif_neg hw, Complex.ofReal_im, Complex.ofReal_re]
       exact ⟨trivial, (bump _ _ _).nonneg⟩

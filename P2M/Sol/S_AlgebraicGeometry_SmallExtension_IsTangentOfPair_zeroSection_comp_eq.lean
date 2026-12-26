@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_IsTangentOfPair_zeroSection_comp_eq
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ noncomputable def aug : thickening T' V C →ₐ[ResidueField T'] ResidueField T
 
 theorem aug_tmul (a : ResidueField T' ⊗[T'] C) (t : TrivSqZeroExt (ResidueField T') V) :
     aug T' V C (a ⊗ₜ t) = a * algebraMap (ResidueField T') (ResidueField T' ⊗[T'] C) t.fst := by
-  simp [aug, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
+  simp [aug, Algebra.ofId_apply]
 
 theorem zeroSection_eq_specMap_aug :
     SquareZero.zeroSection V (reductionBase T' C) (thickeningFst T' V C) (thickeningSnd T' V C) (thickening_isPullback V C) =
@@ -85,7 +91,7 @@ theorem aug_comp_schlessinger (hιI : LinearMap.range ι = Submodule.restrictSca
         rw [mem_pairRing, map_zero, eq_comm, Ideal.Quotient.eq_zero_iff_mem]; assumption
       have hcc : (c, c) ∈ pairRing I C := by rw [mem_pairRing]
       have : (⟨((0 : C), c • d), hd⟩ : pairRing I C) = ⟨(c, c), hcc⟩ * ⟨((0 : C), d), hdd⟩ :=
-        Subtype.ext (by ext <;> simp [smul_eq_mul])
+        Subtype.ext (by ext <;> simp)
       rw [this, map_mul, map_mul, h hdd, mul_zero]
   refine RingHom.ext fun x => ?_
   obtain ⟨⟨a, b⟩, hab⟩ := x

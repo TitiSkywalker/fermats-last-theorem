@@ -1,9 +1,12 @@
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicBox_setLIntegral_adelicBox_comp_mul_add_eq_of_periodic
 
 set_option autoImplicit false

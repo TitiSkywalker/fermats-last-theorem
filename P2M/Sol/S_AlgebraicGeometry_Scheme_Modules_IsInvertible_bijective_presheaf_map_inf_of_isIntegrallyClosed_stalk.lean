@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_bijective_presheaf_map_inf_of_isIntegrallyClosed_stalk
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_bijective_presheaf_map_inf_of_isIntegrallyClosed_stalk
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_bijective_presheaf_map_inf_of_isIntegrallyClosed_stalk
 set_option autoImplicit false
 
@@ -122,7 +127,7 @@ theorem bijective (hL : IsInvertible L) :
   have hsσ : ∀ x, L.presheaf.map (homOfLE (inf_le_left : (V ⊓ O x) ⊓ U ≤ V ⊓ O x)).op (s x) =
       L.presheaf.map (homOfLE (inf_le_inf_right U inf_le_left : (V ⊓ O x) ⊓ U ≤ V ⊓ U)).op σ := by
     intro x
-    simp only [s]
+    simp only
     rw [map_smul_frame, hĝ]
 
   have hcompat : TopCat.Presheaf.IsCompatible L.presheaf (fun x : X => V ⊓ O x) s := by

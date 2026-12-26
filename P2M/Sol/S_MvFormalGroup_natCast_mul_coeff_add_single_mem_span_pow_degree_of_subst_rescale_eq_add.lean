@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_natCast_mul_coeff_add_single_mem_span_pow_degree_of_subst_rescale_eq_add
 
 set_option autoImplicit false
@@ -194,7 +200,7 @@ private theorem P0_Fp (hp : (p : R) ∈ nonZeroDivisors R)
       apply hm
       ext l
       have := DFunLike.congr_fun h (Sum.inl l)
-      simpa using this
+      exact this
     rw [coeff_Fp hp hFp k hE, ← coeff_P0, P0_F, coeff_X, degree_sumElim, map_zero, add_zero]
     split_ifs with h
     · subst h

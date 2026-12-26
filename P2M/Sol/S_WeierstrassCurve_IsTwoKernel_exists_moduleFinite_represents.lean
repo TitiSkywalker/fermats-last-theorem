@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
-import Definitions.Def_ModularCurve_WeierstrassGamma0Sqf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Sqf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_IsTwoKernel_exists_moduleFinite_represents
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem solution
   let p₂ : B[X] := C w * C W.b₂ * X ^ 2 + C w * C (2 * W.b₄) * X + C w * C W.b₆
   let F : B[X] := X ^ 3 + p₂
   have hFdef : C w * W.Ψ₂Sq = F := by
-    simp only [F, p₂, WeierstrassCurve.Ψ₂Sq]
+    simp only [F, WeierstrassCurve.Ψ₂Sq]
     linear_combination (X ^ 3 : B[X]) * hwC
   have hΨF : W.Ψ₂Sq = C (4 : B) * F := by
     rw [← hFdef, ← mul_assoc, mul_comm (C (4:B)), hwC, one_mul]
@@ -43,7 +49,7 @@ theorem solution
 
   refine ⟨AdjoinRoot F, inferInstance, inferInstance, hFm.finite_adjoinRoot, X - C (AdjoinRoot.root F), ?_, ?_⟩
   ·
-    refine ⟨natDegree_X_sub_C_le _, by simp [coeff_X, coeff_C], ?_⟩
+    refine ⟨natDegree_X_sub_C_le _, by simp [coeff_C], ?_⟩
     rw [WeierstrassCurve.map_Ψ₂Sq, dvd_iff_isRoot, hΨF, Polynomial.map_mul, map_C, IsRoot, eval_mul,
       AdjoinRoot.algebraMap_eq, (AdjoinRoot.isRoot_root F), mul_zero]
   ·
@@ -65,7 +71,7 @@ theorem solution
         rw [this, eval_mul, hd, mul_zero]
       refine ⟨AdjoinRoot.lift φ r hroot, ⟨?_, ?_⟩, ?_⟩
       · ext b
-        simp [AdjoinRoot.algebraMap_eq, AdjoinRoot.lift_of]
+        simp [AdjoinRoot.algebraMap_eq]
       · rw [Polynomial.map_sub, map_X, map_C, AdjoinRoot.lift_root, hhr]
       · rintro ψ ⟨hψc, hψh⟩
         have hψr : ψ (AdjoinRoot.root F) = r := by
@@ -86,6 +92,6 @@ theorem solution
         exact congrArg AlgHom.toRingHom this
     · rintro ⟨ψ, ⟨hψc, hψh⟩, -⟩
       rw [← hψc, ← hψh, ← WeierstrassCurve.map_map]
-      refine WeierstrassCurve.IsTwoKernel.map _ ψ ⟨natDegree_X_sub_C_le _, by simp [coeff_X, coeff_C], ?_⟩
+      refine WeierstrassCurve.IsTwoKernel.map _ ψ ⟨natDegree_X_sub_C_le _, by simp [coeff_C], ?_⟩
       rw [WeierstrassCurve.map_Ψ₂Sq, dvd_iff_isRoot, hΨF, Polynomial.map_mul, map_C, IsRoot, eval_mul,
         AdjoinRoot.algebraMap_eq, (AdjoinRoot.isRoot_root F), mul_zero]

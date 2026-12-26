@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_OfFormalGroupV2
-import Theorems.Thm_FormalGroup_exists_ringHom_evalSeries_eq
-import Theorems.Thm_FormalGroup_evalSeries_nthSeries
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_OfFormalGroupV2
+public import Theorems.Thm_FormalGroup_exists_ringHom_evalSeries_eq
+public import Theorems.Thm_FormalGroup_evalSeries_nthSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_exists_isDrinfeldBasisAdic_of_nthSeries_eq_prod_mul_of_injective
 
 set_option autoImplicit false
@@ -98,7 +103,7 @@ theorem eval₂_comm (F : FormalGroup R₀) [hF : F.IsComm] (x y : A) (hx : x �
   rw [← hF.comm] at key
   rw [key]
   congr 1
-  funext s; fin_cases s <;> simp [MvPowerSeries.eval₂_X]
+  funext s; fin_cases s <;> simp
 
 theorem eval₂_assoc (F : FormalGroup R₀) (x y z : A) (hx : x ∈ I) (hy : y ∈ I) (hz : z ∈ I) :
     (letI : WithIdeal A := ⟨I⟩; MvPowerSeries.eval₂ (algebraMap R₀ A)
@@ -123,7 +128,7 @@ theorem eval₂_assoc (F : FormalGroup R₀) (x y z : A) (hx : x ∈ I) (hy : y 
   rw [eL, eR] at hassoc
   have hxy : (fun s : Fin 2 => MvPowerSeries.eval₂ (algebraMap R₀ A) (![x, y, z] : Fin 3 → A)
       ((![MvPowerSeries.X (0 : Fin 3), MvPowerSeries.X 1] : Fin 2 → MvPowerSeries (Fin 3) R₀) s)) = ![x, y] := by
-    funext s; fin_cases s <;> simp [MvPowerSeries.eval₂_X]
+    funext s; fin_cases s <;> simp
   have hyz : (fun s : Fin 2 => MvPowerSeries.eval₂ (algebraMap R₀ A) (![x, y, z] : Fin 3 → A)
       ((![MvPowerSeries.X (1 : Fin 3), MvPowerSeries.X 2] : Fin 2 → MvPowerSeries (Fin 3) R₀) s)) = ![y, z] := by
     funext s; fin_cases s <;> simp [MvPowerSeries.eval₂_X]
@@ -131,11 +136,11 @@ theorem eval₂_assoc (F : FormalGroup R₀) (x y z : A) (hx : x ∈ I) (hy : y 
   rw [hyz] at eYZ
   convert hassoc using 2
   · funext s; fin_cases s
-    · simpa using eXY.symm
+    · exact eXY.symm
     · simp [MvPowerSeries.eval₂_X]
   · funext s; fin_cases s
     · simp [MvPowerSeries.eval₂_X]
-    · simpa using eYZ.symm
+    · exact eYZ.symm
 
 theorem eval₂_pair_zero (F : FormalGroup R₀) (x : A) (hx : x ∈ I) :
     (letI : WithIdeal A := ⟨I⟩; MvPowerSeries.eval₂ (algebraMap R₀ A) ![x, 0] F.toPowerSeries) = x ∧
@@ -162,8 +167,8 @@ theorem eval₂_pair_zero (F : FormalGroup R₀) (x : A) (hx : x ∈ I) :
     refine Eq.trans ?_ key.symm
     congr 1
     funext s; fin_cases s
-    · simpa using hbX.symm
-    · simpa using hb0.symm
+    · exact hbX.symm
+    · exact hb0.symm
   · have ha : MvPowerSeries.HasSubst (![0, PowerSeries.X] : Fin 2 → PowerSeries R₀) :=
       MvPowerSeries.hasSubst_of_constantCoeff_zero (fun s => by
         fin_cases s
@@ -174,7 +179,7 @@ theorem eval₂_pair_zero (F : FormalGroup R₀) (x : A) (hx : x ∈ I) :
     refine Eq.trans ?_ key.symm
     congr 1
     funext s; fin_cases s
-    · simpa using hb0.symm
+    · exact hb0.symm
     · simpa using hbX.symm
 
 end Values
@@ -355,7 +360,7 @@ theorem solution
   have hg_repr : ∀ p : Fin q × Fin q, bs.repr (g p) 0 = (p.1 : ℕ) ∧ bs.repr (g p) 1 = (p.2 : ℕ) := by
     intro p
     simp only [g, ← Nat.cast_smul_eq_nsmul (ZMod q), map_add, map_smul, bs.repr_self, Finsupp.add_apply,
-      Finsupp.smul_apply, Finsupp.single_apply]
+      Finsupp.single_apply]
     simp
   have hginj : Function.Injective g := by
     intro p p' h

@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_HyperbolicMeasure
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_HyperbolicMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory Set ModularGroup UpperHalfPlane
 open scoped MatrixGroups Modular Pointwise NNReal ENNReal

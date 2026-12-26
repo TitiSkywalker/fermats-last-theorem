@@ -1,8 +1,13 @@
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import Mathlib.Algebra.Module.ZLattice.Summable
-import Theorems.Thm_NumberField_Units_exists_forall_abs_sub_mult_mul_log_le
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+public import Mathlib.Algebra.Module.ZLattice.Summable
+public import Theorems.Thm_NumberField_Units_exists_forall_abs_sub_mult_mul_log_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_InfinitePlace_exists_sum_prod_inv_one_add_mul_pow_le
 
 open NumberField NumberField.InfinitePlace NumberField.mixedEmbedding
@@ -82,7 +87,7 @@ theorem exists_sum_prod_inv_one_add_mul_pow_le_impl {s : 𝓞 F} (hs : s ≠ 0) 
     rw [hA, ← Real.exp_nat_mul, mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr hd0.ne'), Real.exp_log hY0]
   have hlogY : Real.log Y = ∑ w, (w.mult : ℝ) * Real.log (y w) := by
     rw [hYdef, Real.log_prod]
-    · simp [Real.log_pow]
+    · simp
     · exact fun w _ => pow_ne_zero _ (hy w).ne'
   have hsummult : (∑ w : InfinitePlace F, (w.mult : ℝ)) = d := by
     rw [hd, ← InfinitePlace.sum_mult_eq]; push_cast; rfl
@@ -153,7 +158,7 @@ theorem exists_sum_prod_inv_one_add_mul_pow_le_impl {s : 𝓞 F} (hs : s ≠ 0) 
   have hinj : Set.InjOn (fun ξ => latPt F (g ξ)) T := by
     intro ξ₁ h₁ ξ₂ h₂ heq
     have h := congrArg (fun z : L => (z : mixedSpace F)) heq
-    simp only [latPt] at h
+    simp only at h
     have h' : ((g ξ₁ : 𝓞 F) : F) = ((g ξ₂ : 𝓞 F) : F) := mixedEmbedding_injective F h
     rw [(hg ξ₁ h₁).1, (hg ξ₂ h₂).1] at h'
     exact mul_left_cancel₀ (mul_ne_zero hui0 hs') h'

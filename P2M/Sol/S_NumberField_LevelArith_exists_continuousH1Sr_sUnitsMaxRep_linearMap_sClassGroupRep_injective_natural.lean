@@ -1,25 +1,24 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_SelmerRepModP
-import Definitions.Def_NumberField_SUnitsMax
-import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
-import Theorems.Thm_NumberField_LevelArith_normal_levelField_of_isNormalLevel
-import Theorems.Thm_NumberField_exists_valuationSubring_algebraicClosure_forall_mem_iff_valuation_le_one
-import Theorems.Thm_NumberField_ramificationIdx_under_eq_one_of_forall_liesOverPrime_inertiaSubgroupIn_le_fixingSubgroup
-import Theorems.Thm_IntermediateField_isUnramifiedOutside_sup_adjoin_of_pow_eq
-import Theorems.Thm_NumberField_LevelArith_sUnitsMaxStable_eq_sUnitsMax
-import Theorems.Thm_NumberField_LevelArith_sPrimeClasses_eq_closure
-import Theorems.Thm_NumberField_existsUnique_heightOneSpectrum_forall_map_mem_iff_valuation_le_one
-import Theorems.Thm_NumberField_LevelArith_inertia_apply_eq_of_dvd_valuation
-import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import Definitions.Def_NumberField_SUnitsMax
-import Definitions.Def_NumberField_PlaceTransport
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_NumberField_SelmerRepModP
+public import Definitions.Def_NumberField_SUnitsMax
+public import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
+public import Theorems.Thm_NumberField_LevelArith_normal_levelField_of_isNormalLevel
+public import Theorems.Thm_NumberField_exists_valuationSubring_algebraicClosure_forall_mem_iff_valuation_le_one
+public import Theorems.Thm_NumberField_ramificationIdx_under_eq_one_of_forall_liesOverPrime_inertiaSubgroupIn_le_fixingSubgroup
+public import Theorems.Thm_IntermediateField_isUnramifiedOutside_sup_adjoin_of_pow_eq
+public import Theorems.Thm_NumberField_LevelArith_sUnitsMaxStable_eq_sUnitsMax
+public import Theorems.Thm_NumberField_LevelArith_sPrimeClasses_eq_closure
+public import Theorems.Thm_NumberField_LevelArith_inertia_apply_eq_of_dvd_valuation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_exists_continuousH1Sr_sUnitsMaxRep_linearMap_sClassGroupRep_injective_natural
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
@@ -32,6 +31,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 1600000
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory Module groupCohomology ExtCitation NumberField.LevelArith IsDedekindDomain"
 open scoped Classical NumberField NumberField.LevelArith
@@ -504,7 +504,7 @@ lemma finite_setOf_valuation_ne_one (x : ↥F) (hx : x ≠ 0) :
   apply ((Ideal.finite_factors (Ideal.span_singleton_eq_bot.not.mpr ha)).union
     (Ideal.finite_factors (Ideal.span_singleton_eq_bot.not.mpr hb0))).subset
   intro w' hw'
-  simp only [Set.mem_setOf_eq, Set.mem_union] at hw' ⊢
+  simp only [Set.mem_union] at hw' ⊢
   by_contra h
   push Not at h
   obtain ⟨h1, h2⟩ := h
@@ -1306,7 +1306,7 @@ lemma exists_sSupported_of_mem_closure (c : ClassGroup (𝓞 F))
   induction hc using Subgroup.closure_induction with
   | mem x hx =>
     obtain ⟨w₀, hw₀, rfl⟩ := hx
-    refine ⟨FractionalIdeal.mk0 F ⟨w₀.asIdeal, mem_nonZeroDivisors_iff_ne_zero.2 (by simpa using w₀.ne_bot)⟩, ?_, fun w hw => ?_⟩
+    refine ⟨FractionalIdeal.mk0 F ⟨w₀.asIdeal, mem_nonZeroDivisors_iff_ne_zero.2 (w₀.ne_bot)⟩, ?_, fun w hw => ?_⟩
     · rw [ClassGroup.mk_mk0]; rfl
     · have hne : w₀ ≠ w := fun h => hw (h ▸ hw₀)
       rw [FractionalIdeal.coe_mk0]
@@ -1349,7 +1349,7 @@ lemma count_map_prime (p : HeightOneSpectrum R) (P : HeightOneSpectrum T) :
     FractionalIdeal.count KT P ((p.asIdeal.map (algebraMap R T) : Ideal T) : FractionalIdeal (nonZeroDivisors T) KT) =
       if P.asIdeal.under R = p.asIdeal then (p.asIdeal.ramificationIdx' P.asIdeal : ℤ) else 0 := by
   haveI := p.isMaximal
-  have hp0 : p.asIdeal ≠ 0 := by simpa using p.ne_bot
+  have hp0 : p.asIdeal ≠ 0 := p.ne_bot
   rw [Ideal.map_algebraMap_eq_finsetProd_pow hp0,
     Finset.prod_congr rfl (fun Q hQ => by
       haveI := (Set.mem_toFinset.mp hQ).1; haveI := (Set.mem_toFinset.mp hQ).2
@@ -1446,7 +1446,7 @@ lemma mk_mem_closure_of_sSupported (I : (FractionalIdeal (nonZeroDivisors (𝓞 
       · refine ⟨1, by rw [hv, zpow_zero, Units.val_one], by rw [map_one]; exact Subgroup.one_mem _⟩
       · have hvS : v ∈ placesOverPrimes F S := by by_contra hvS; exact hv (h v hvS)
         let u₀ : (FractionalIdeal (nonZeroDivisors (𝓞 F)) F)ˣ :=
-          FractionalIdeal.mk0 F ⟨v.asIdeal, mem_nonZeroDivisors_iff_ne_zero.2 (by simpa using v.ne_bot)⟩
+          FractionalIdeal.mk0 F ⟨v.asIdeal, mem_nonZeroDivisors_iff_ne_zero.2 (v.ne_bot)⟩
         refine ⟨u₀ ^ FractionalIdeal.count F v (I : FractionalIdeal (nonZeroDivisors (𝓞 F)) F), ?_, ?_⟩
         · rw [Units.val_zpow_eq_zpow_val]; rfl
         · have hu₀ : ClassGroup.mk F u₀ = primeClass F v := by rw [ClassGroup.mk_mk0]; rfl
@@ -2051,7 +2051,7 @@ lemma smul_mk_J (τ : ↥L ≃ₐ[ℚ] ↥L) (n : HeightOneSpectrum (𝓞 ↥L) 
   have hsupp : (Function.mulSupport fun w => primeClass ↥L w ^ n w).Finite := by
     apply (Filter.eventually_cofinite.mp hn).subset
     intro w hw
-    simp only [Function.mem_mulSupport, Set.mem_setOf_eq] at hw ⊢
+    simp only [Function.mem_mulSupport] at hw ⊢
     intro h0; exact hw (by rw [h0, zpow_zero])
   rw [← MulDistribMulAction.toMonoidHom_apply, MonoidHom.map_finprod _ hsupp]
 

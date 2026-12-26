@@ -1,6 +1,12 @@
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib
-import P2M.Util
+module
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_OrthogonalGroup_exists_polynomial_eq_of_continuous_of_rightFinite
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem exists_eval_combination (W : Submodule ℂ (G → ℂ)) [FiniteDimension
     funext x
     have := hw (ev x) (Submodule.subset_span ⟨x, rfl⟩)
     rw [hev] at this
-    simpa using this
+    exact this
   have hΦ : Φ = ⊤ := by
     have h := Subspace.dualCoannihilator_dualAnnihilator_eq (W := Φ)
     rw [hco, Submodule.dualAnnihilator_bot] at h
@@ -493,7 +499,7 @@ theorem polyFun_mul_mem {f g : Matrix (Fin 2) (Fin 2) ℝ → ℂ}
     rintro F ⟨F₁, ⟨l₁, rfl⟩, F₂, ⟨l₂, rfl⟩, rfl⟩
     refine Submodule.subset_span ⟨l₁ ++ l₂, ?_⟩
     funext M
-    simp [List.map_append, List.prod_append]
+    simp [List.prod_append]
   exact hSS (Submodule.mul_mem_mul hf hg)
 
 theorem Pdeg_le_polyFun (n : ℕ) : Pdeg n ≤ polyFun := by
@@ -523,7 +529,7 @@ theorem Pdeg_mul_mem {a b : ℕ} {f g : Matrix (Fin 2) (Fin 2) ℝ → ℂ}
     refine Submodule.subset_span
       ⟨⟨(β₁ : Fin 4 → ℕ) + (β₂ : Fin 4 → ℕ), fun α => add_le_add (β₁.2 α) (β₂.2 α)⟩, ?_⟩
     funext M
-    simp [monom, Pi.mul_apply, ← Finset.prod_mul_distrib, pow_add]
+    simp [monom, ← Finset.prod_mul_distrib, pow_add]
   exact hle (Submodule.mul_mem_mul hf hg)
 
 theorem pow_mem_Pdeg {f : Matrix (Fin 2) (Fin 2) ℝ → ℂ} (hf : f ∈ Pdeg 1) :
@@ -689,7 +695,7 @@ theorem exists_polyFun_fejerConv {Φ : O2 → ℂ} (hc : Continuous Φ) (n : ℕ
     rw [hswap, Finset.smul_sum, Finset.sum_apply]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [integral_const_mul]
-    simp only [Pi.smul_apply, smul_eq_mul, Complex.real_smul]
+    simp only [Pi.smul_apply, Complex.real_smul]
     ring
 
 theorem exists_polyFun_eq_of_continuous_of_rightFinite

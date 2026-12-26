@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_QAdicPlaceMod
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import Definitions.Def_ModularCurve_SpecializeModuli
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_QAdicPlaceMod
+public import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+public import Definitions.Def_ModularCurve_SpecializeModuli
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000
@@ -110,7 +116,7 @@ theorem jGeomGen_sub_algebraMap_ne_zero (a : K) :
   intro h
   have hcoe : jqModC K = algebraMap K (LaurentSeries K) a := by
     have := congrArg (fun z : modularFunctionFieldC K N => (z : LaurentSeries K)) h
-    simpa using this
+    exact this
   exact transcendental_jqModC K (hcoe ▸ isAlgebraic_algebraMap a)
 
 theorem jNGeomGen_sub_algebraMap_ne_zero (a : K) :
@@ -119,7 +125,7 @@ theorem jNGeomGen_sub_algebraMap_ne_zero (a : K) :
   intro h
   have hcoe : jqNModC K N = algebraMap K (LaurentSeries K) a := by
     have := congrArg (fun z : modularFunctionFieldC K N => (z : LaurentSeries K)) h
-    simpa using this
+    exact this
   exact transcendental_jqNModC K N (hcoe ▸ isAlgebraic_algebraMap a)
 
 end Generators

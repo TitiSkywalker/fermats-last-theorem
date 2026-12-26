@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
-import P2M.Sol.S_MvPolynomial_CrossingQuotient_Resolution_isClosedImmersion_and_exists_eq_specMap_lift_comp_iota_of_comp_toSpec_eq_id
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import P2M.Util
+public import P2M.Sol.S_MvPolynomial_CrossingQuotient_Resolution_isClosedImmersion_and_exists_eq_specMap_lift_comp_iota_of_comp_toSpec_eq_id
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

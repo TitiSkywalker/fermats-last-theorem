@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_AlgebraicCurve_exists_flagAdaptedBasisAt_lSpace_nsmul_poleDivisor
-import Theorems.Thm_AlgebraicCurve_lSpace_nsmul_succ_poleDivisor_le_sup_map_mulLeft_of_ell_eq
-import Theorems.Thm_AlgebraicCurve_linearIndependent_pow_mul_of_flagAdaptedBasisAt_of_ell_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_exists_flagAdaptedBasisAt_lSpace_nsmul_poleDivisor
+public import Theorems.Thm_AlgebraicCurve_lSpace_nsmul_succ_poleDivisor_le_sup_map_mulLeft_of_ell_eq
+public import Theorems.Thm_AlgebraicCurve_linearIndependent_pow_mul_of_flagAdaptedBasisAt_of_ell_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_flagAdaptedBasis_lSpace_nsmul_poleDivisor
 
 set_option autoImplicit false
@@ -44,7 +49,7 @@ theorem solution
           refine (ih M' (by omega)).trans (Submodule.span_le.mpr ?_)
           rintro z ⟨σ, j, hje, rfl⟩
           exact Submodule.mem_comap.mpr (Submodule.subset_span
-            ⟨σ, j + 1, by omega, by simp [LinearMap.mulLeft_apply, ← mul_assoc, ← pow_succ']⟩)
+            ⟨σ, j + 1, by omega, by simp [← mul_assoc, ← pow_succ']⟩)
 
   exact ⟨d', y, e, hspanAll,
     linearIndependent_pow_mul_of_flagAdaptedBasisAt_of_ell_eq

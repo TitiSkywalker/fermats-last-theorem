@@ -1,15 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.Algebra.Group.Submonoid.BigOperators
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Prod
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Topology.Algebra.GroupWithZero
-import Mathlib.Topology.Algebra.Ring.Basic
-import Mathlib.Topology.Separation.Hausdorff
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_finset_forall_eq_and_forall_exists_of_isRegularSemisimple
 
 set_option autoImplicit false
@@ -74,7 +70,7 @@ private theorem mul_mem_integralUnitsSet {W : Set R} (hadd : ∀ a ∈ W, ∀ b 
     (hmul : ∀ a ∈ W, ∀ b ∈ W, a * b ∈ W) {g h : Matrix.GeneralLinearGroup (Fin 2) R}
     (hg : g ∈ AutomorphicForm.integralUnitsSet W) (hh : h ∈ AutomorphicForm.integralUnitsSet W) :
     g * h ∈ AutomorphicForm.integralUnitsSet W := by
-  simp only [AutomorphicForm.integralUnitsSet, Set.mem_setOf_eq] at hg hh ⊢
+  simp only [AutomorphicForm.integralUnitsSet] at hg hh ⊢
   obtain ⟨hg₁, hg₂⟩ := hg
   obtain ⟨hh₁, hh₂⟩ := hh
   refine ⟨?_, ?_⟩
@@ -85,7 +81,7 @@ private theorem mul_mem_integralUnitsSet {W : Set R} (hadd : ∀ a ∈ W, ∀ b 
 
 private theorem inv_mem_integralUnitsSet {W : Set R} {g : Matrix.GeneralLinearGroup (Fin 2) R}
     (hg : g ∈ AutomorphicForm.integralUnitsSet W) : g⁻¹ ∈ AutomorphicForm.integralUnitsSet W := by
-  simp only [AutomorphicForm.integralUnitsSet, Set.mem_setOf_eq] at hg ⊢
+  simp only [AutomorphicForm.integralUnitsSet] at hg ⊢
   obtain ⟨hg₁, hg₂⟩ := hg
   refine ⟨hg₂, ?_⟩
   rw [inv_inv]
@@ -158,7 +154,7 @@ private theorem exists_forall_mul_apply_mem_of_forall_exists (P : Matrix.General
       (F₀.image fun c : Matrix.GeneralLinearGroup (Fin 2) F => (c : Matrix (Fin 2) (Fin 2) F))
   refine ⟨d, hdA, hd0, fun g hg => ?_⟩
   obtain ⟨c, hc, hu⟩ := hP g hg
-  simp only [AutomorphicForm.integralUnitsSet, Set.mem_setOf_eq] at hu
+  simp only [AutomorphicForm.integralUnitsSet] at hu
   have hgc : (g : Matrix (Fin 2) (Fin 2) F) = (c : Matrix (Fin 2) (Fin 2) F) *
       ((c⁻¹ * g : Matrix.GeneralLinearGroup (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) := by
     rw [← Units.val_mul, mul_inv_cancel_left]
@@ -221,13 +217,13 @@ private theorem diag₂_mem_centralizer_diag₂ (a b a' b' : Fˣ) :
 private theorem unip₂_mem_integralUnitsSet (A : ValuationSubring F) {z : F} (hz : z ∈ A) :
     unip₂ z ∈ AutomorphicForm.integralUnitsSet (A : Set F) := by
   refine ⟨fun i j => ?_, fun i j => ?_⟩ <;> fin_cases i <;> fin_cases j <;>
-    simp [unip₂, Units.inv_mk, hz, A.zero_mem, A.one_mem]
+    simp [unip₂, hz, A.zero_mem, A.one_mem]
 
 private theorem diag₂_mem_integralUnitsSet (A : ValuationSubring F) {a b : Fˣ} (ha : (a : F) ∈ A)
     (ha' : (a : F)⁻¹ ∈ A) (hb : (b : F) ∈ A) (hb' : (b : F)⁻¹ ∈ A) :
     diag₂ a b ∈ AutomorphicForm.integralUnitsSet (A : Set F) := by
   refine ⟨fun i j => ?_, fun i j => ?_⟩ <;> fin_cases i <;> fin_cases j <;>
-    simp [diag₂, Units.inv_mk, Units.val_inv_eq_inv_val, ha, ha', hb, hb', A.zero_mem]
+    simp [diag₂, Units.inv_mk, ha, ha', hb, hb', A.zero_mem]
 
 private def weyl₂ : Matrix.GeneralLinearGroup (Fin 2) F where
   val := !![0, 1; 1, 0]
@@ -244,12 +240,12 @@ private def lunip₂ (y : F) : Matrix.GeneralLinearGroup (Fin 2) F where
 private theorem weyl₂_mem_integralUnitsSet (A : ValuationSubring F) :
     (weyl₂ : Matrix.GeneralLinearGroup (Fin 2) F) ∈ AutomorphicForm.integralUnitsSet (A : Set F) := by
   refine ⟨fun i j => ?_, fun i j => ?_⟩ <;> fin_cases i <;> fin_cases j <;>
-    simp [weyl₂, Units.inv_mk, A.zero_mem, A.one_mem]
+    simp [weyl₂, A.zero_mem, A.one_mem]
 
 private theorem lunip₂_mem_integralUnitsSet (A : ValuationSubring F) {y : F} (hy : y ∈ A) :
     lunip₂ y ∈ AutomorphicForm.integralUnitsSet (A : Set F) := by
   refine ⟨fun i j => ?_, fun i j => ?_⟩ <;> fin_cases i <;> fin_cases j <;>
-    simp [lunip₂, Units.inv_mk, hy, A.zero_mem, A.one_mem]
+    simp [lunip₂, hy, A.zero_mem, A.one_mem]
 
 private theorem unip₂_mul_weyl₂_apply_zero_zero (t : F) :
     ((unip₂ t * weyl₂ : Matrix.GeneralLinearGroup (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 0 0 = t := by
@@ -371,19 +367,19 @@ variable {F : Type*} [Field F] [TopologicalSpace F] [IsTopologicalRing F] (A : V
 
 private theorem isOpen_setOf_mul_mem (hAo : IsOpen (A : Set F)) (e : F) : IsOpen {z : F | e * z ∈ A} := by
   have h__af := (hAo.preimage (continuous_const.mul continuous_id : Continuous fun z : F => e * z))
-  simp only [Set.preimage, SetLike.mem_coe] at h__af
+  simp only [Set.preimage] at h__af
   exact h__af
 
 private theorem isOpen_setOf_sub_mem (hAo : IsOpen (A : Set F)) (z₀ : F) : IsOpen {z : F | z - z₀ ∈ A} := by
   have h__af := (hAo.preimage (continuous_id.sub continuous_const : Continuous fun z : F => z - z₀))
-  simp only [Set.preimage, SetLike.mem_coe] at h__af
+  simp only [Set.preimage] at h__af
   exact h__af
 
 private theorem isOpen_setOf_mul_fst_mem_and_mul_snd_mem (hAo : IsOpen (A : Set F)) (a b : F) :
     IsOpen {p : F × F | a * p.1 ∈ A ∧ b * p.2 ∈ A} := by
   have h__af := ((hAo.preimage (continuous_const.mul continuous_fst : Continuous fun p : F × F => a * p.1)).inter
       (hAo.preimage (continuous_const.mul continuous_snd : Continuous fun p : F × F => b * p.2)))
-  simp only [Set.preimage, Set.inter_def, Set.mem_setOf_eq, SetLike.mem_coe] at h__af
+  simp only [Set.inter_def, Set.mem_setOf_eq, SetLike.mem_coe] at h__af
   exact h__af
 
 private theorem isCompact_setOf_mul_mem (hAc : IsCompact (A : Set F)) {e : F} (he : e ≠ 0) :
@@ -392,7 +388,7 @@ private theorem isCompact_setOf_mul_mem (hAc : IsCompact (A : Set F)) {e : F} (h
     hAc.image (continuous_const.mul continuous_id)
   convert himage using 1
   ext z
-  simp only [Set.mem_setOf_eq, Set.mem_image, SetLike.mem_coe]
+  simp only [Set.mem_setOf_eq, Set.mem_image]
   constructor
   · intro hz
     exact ⟨e * z, hz, by rw [← mul_assoc, inv_mul_cancel₀ he, one_mul]⟩
@@ -409,7 +405,7 @@ private theorem exists_forall_mul_mem_of_isCompact (hAo : IsOpen (A : Set F)) {s
   refine ⟨∏ z₀ ∈ t, d z₀, prod_mem fun z₀ _ => hdA z₀, Finset.prod_ne_zero_iff.2 fun z₀ _ => hd0 z₀,
     fun z hz => ?_⟩
   have hz' := hcov hz
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop] at hz'
+  simp only [Set.mem_iUnion, Set.mem_setOf_eq] at hz'
   obtain ⟨z₀, hz₀t, hz₀⟩ := hz'
   have h : (∏ x ∈ t, d x) * z = (∏ x ∈ t.erase z₀, d x) * (d z₀ * z) := by
     rw [← Finset.mul_prod_erase t d hz₀t]
@@ -423,7 +419,7 @@ private theorem exists_finset_forall_exists_sub_mem (hAo : IsOpen (A : Set F)) {
     (isOpen_setOf_sub_mem A hAo z₀).mem_nhds (show z₀ - z₀ ∈ A by rw [sub_self]; exact A.zero_mem)
   refine ⟨Z, fun z hz => ?_⟩
   have hz' := hcov hz
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop] at hz'
+  simp only [Set.mem_iUnion, Set.mem_setOf_eq] at hz'
   obtain ⟨z₀, hz₀Z, hz₀⟩ := hz'
   exact ⟨z₀, hz₀Z, hz₀⟩
 
@@ -450,10 +446,10 @@ private theorem exists_finset_forall_exists_inv_mul_mem_and_mul_inv_mem [T2Space
   refine ⟨P.image Prod.fst, fun r hr h₁ h₂ => ?_⟩
   have hmem : (r, r⁻¹) ∈ K := by
     rw [hK_def]
-    simp only [Set.mem_inter_iff, Set.mem_prod, Set.mem_setOf_eq]
+    simp only [Set.mem_inter_iff, Set.mem_prod]
     exact ⟨⟨h₁, h₂⟩, mul_inv_cancel₀ hr⟩
   have hr' := hcov hmem
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop] at hr'
+  simp only [Set.mem_iUnion, Set.mem_setOf_eq] at hr'
   obtain ⟨p₀, hp₀P, hA₁, hA₂⟩ := hr'
   have hp₀K : p₀ ∈ K := hPK p₀ hp₀P
   rw [hK_def] at hp₀K
@@ -580,7 +576,7 @@ private theorem forall_mul_apply_mem_of_mul_right (A : ValuationSubring F) {d : 
     (h : ∀ i j, d * (((y * u)⁻¹ * γ * (y * u) : Matrix.GeneralLinearGroup (Fin 2) F) :
       Matrix (Fin 2) (Fin 2) F) i j ∈ A) :
     ∀ i j, d * ((y⁻¹ * γ * y : Matrix.GeneralLinearGroup (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) i j ∈ A := by
-  simp only [AutomorphicForm.integralUnitsSet, Set.mem_setOf_eq] at hu
+  simp only [AutomorphicForm.integralUnitsSet] at hu
   have hconj : (y * u)⁻¹ * γ * (y * u) = u⁻¹ * (y⁻¹ * γ * y) * u := by
     rw [mul_inv_rev]
     simp only [mul_assoc]
@@ -653,7 +649,7 @@ private theorem exists_inv_mul_mul_eq_diag₂_or_forall_ne_zero (γ : Matrix.Gen
       · intro h0
         apply hae
         have := congrArg Units.val h0
-        simpa using this
+        exact this
       · simp only [Fin.forall_fin_two, Matrix.mul_apply, Fin.sum_univ_two, hh, Matrix.of_apply,
           Matrix.cons_val_zero, Matrix.cons_val_one, diag₂_apply₀₀, diag₂_apply₀₁, diag₂_apply₁₀,
           diag₂_apply₁₁, Units.val_mk0, ← ha, ← hb, ← hc, ← he]
@@ -690,7 +686,7 @@ private theorem exists_inv_mul_mul_eq_diag₂_or_forall_ne_zero (γ : Matrix.Gen
       · intro h0
         apply hne
         have := congrArg Units.val h0
-        simpa using this
+        exact this
       · simp only [Fin.forall_fin_two, Matrix.mul_apply, Fin.sum_univ_two, hh, Matrix.of_apply,
           Matrix.cons_val_zero, Matrix.cons_val_one, diag₂_apply₀₀, diag₂_apply₀₁, diag₂_apply₁₀,
           diag₂_apply₁₁, Units.val_mk0, ← ha, ← hb, ← hc, ← he]

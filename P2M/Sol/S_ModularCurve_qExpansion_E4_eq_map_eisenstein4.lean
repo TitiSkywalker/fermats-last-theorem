@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_X0
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpansion_E4_eq_map_eisenstein4
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem solution : UpperHalfPlane.qExpansion 1 ⇑ModularForm.E₄ = PowerSeries
   · simp
   · rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num), bernoulli'_four,
       ArithmeticFunction.sigma_apply]
-    simp only [eq_intCast, Int.cast_mul, Int.cast_ofNat, Int.cast_sum, Int.cast_pow,
+    simp only [eq_intCast, Int.cast_mul, Int.cast_sum, Int.cast_pow,
       Int.cast_natCast]
     push_cast
     ring

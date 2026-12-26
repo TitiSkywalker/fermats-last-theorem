@@ -1,41 +1,20 @@
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Field.GeomSum
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Support
-import Mathlib.Analysis.Calculus.FDeriv.Extend
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Data.Complex.BigOperators
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
-import Mathlib.Order.ConditionallyCompleteLattice.Indexed
-import Mathlib.Order.Filter.AtTopBot.Field
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Topology.Order.LeftRight
-import Mathlib.Topology.Order.MonotoneConvergence
-import P2M.Util
+module
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Algebra.Order.Field.GeomSum
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.LinearAlgebra.Lagrange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DixmierMalliavin_exists_contDiff_tendsto_integral_mul
 
 set_option autoImplicit false
@@ -100,7 +79,7 @@ private theorem shift (h : KernelGood lam) : KernelGood (OneVariableFactorizatio
     have h0 : (1 : ℝ) ≤ (lam 0) ^ 2 := by nlinarith [h.one_le 0]
     have hp : 0 ≤ ∏ j ∈ range n, (lam (j + 1)) ^ 2 := prod_nonneg (fun j _ => sq_nonneg _)
     have h4 : (0 : ℝ) < 4 ^ n := pow_pos (by norm_num) n
-    have h4' : (4 : ℝ) ^ n ≤ 4 ^ (n + 1) := by rw [pow_succ]; nlinarith
+    have h4' : (4 : ℝ) ^ n ≤ 4 ^ (n + 1) := by rw [pow_succ]; linarith
     simp only [OneVariableFactorization.shift]
     calc (4 : ℝ) ^ n * ∏ j ∈ range n, (lam (j + 1)) ^ 2
         ≤ 4 ^ (n + 1) * ((∏ j ∈ range n, (lam (j + 1)) ^ 2) * (lam 0) ^ 2) := by
@@ -185,7 +164,7 @@ private theorem ratio_le_quarter {lam : ℕ → ℝ} (h : KernelGood lam) (i k :
     rw [pow_succ]
     have h3 : ((1 : ℝ) / 4) ^ k ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
     have h4 : (0 : ℝ) ≤ (1 / 4) ^ k := by positivity
-    nlinarith
+    linarith
   exact h1.trans h2
 
 private def tf (lam : ℕ → ℝ) (i k : ℕ) : ℝ := (1 - ratio lam i (i + 1 + k))⁻¹
@@ -438,7 +417,7 @@ private theorem abs_coef_le_CB {lam : ℕ → ℝ} (h : KernelGood lam) (i : ℕ
     rw [pow_zero, mul_one] at this
     refine this.trans ?_
     have h13 : (1 / 3 : ℝ) ^ i ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
-    unfold CB at *; nlinarith
+    unfold CB at *; linarith
 
 private theorem abs_coefP_le_CB {lam : ℕ → ℝ} (h : KernelGood lam) (i M : ℕ) : |coefP lam i M| ≤ CB := by
   rcases Nat.eq_zero_or_pos i with rfl | hi
@@ -447,7 +426,7 @@ private theorem abs_coefP_le_CB {lam : ℕ → ℝ} (h : KernelGood lam) (i M : 
     rw [pow_zero, mul_one] at this
     refine this.trans ?_
     have h13 : (1 / 3 : ℝ) ^ i ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
-    unfold CB at *; nlinarith
+    unfold CB at *; linarith
 
 private theorem ratio_self (lam : ℕ → ℝ) {i : ℕ} (hi : lam i ≠ 0) : ratio lam i i = 1 := by
   unfold ratio; exact div_self (pow_ne_zero 2 hi)
@@ -557,7 +536,7 @@ private theorem es_succ_le_esS_mul (hu : ∀ n, 0 ≤ u n) : ∀ N n, es u N (n 
       have h4 := hu N
       have h5 := es_nonneg hu N n
       have h6 : es u N n ≤ es u (N + 1) n := h2
-      nlinarith [mul_le_mul_of_nonneg_left h6 h3, mul_le_mul_of_nonneg_left h6 h4]
+      linarith [mul_le_mul_of_nonneg_left h6 h3, mul_le_mul_of_nonneg_left h6 h4]
     · rw [if_neg hn]
       have hz1 : es u N (n + 1) = 0 := es_eq_zero_of_lt u N (n + 1) (by omega)
       have hz2 : es u N n = 0 := es_eq_zero_of_lt u N n (by omega)
@@ -652,7 +631,7 @@ private theorem ebar_mul_eight_pow_le (hu : ∀ n, 0 ≤ u n) (hu16 : ∀ n, u n
     calc 4 / 3 * u n * ebar u n * ((8 : ℝ) ^ n * 8) = (ebar u n * 8 ^ n) * (4 / 3 * 8 * u n) := by ring
       _ ≤ (2 / 3 : ℝ) ^ n * (4 / 3 * 8 * (1 / 16)) := by
           apply mul_le_mul ih _ (by positivity) (by positivity)
-          nlinarith
+          linarith
       _ = (2 / 3 : ℝ) ^ n * (2 / 3) := by norm_num
 
 private def eLim (u : ℕ → ℝ) (n : ℕ) : ℝ := ⨆ N : ℕ, es u N n
@@ -732,7 +711,7 @@ private theorem abs_coefP_le_geom {lam : ℕ → ℝ} (h : KernelGood lam) (i M 
     simpa using this
 
 private theorem summable_coef {lam : ℕ → ℝ} (h : KernelGood lam) : Summable (coef lam) :=
-  Summable.of_norm_bounded summable_CB_geom₀ (fun i => by simpa using abs_coef_le_geom h i)
+  Summable.of_norm_bounded summable_CB_geom₀ (fun i => abs_coef_le_geom h i)
 
 private theorem summable_coef_mul_sq_pow {lam : ℕ → ℝ} (h : KernelGood lam) (j : ℕ) :
     Summable (fun i => coef lam i * ((lam i) ^ 2) ^ j) := by
@@ -892,7 +871,7 @@ private theorem moment_eq {lam : ℕ → ℝ} (h : KernelGood lam) :
     have h0 : (mu 0) ^ 2 ≠ 0 := pow_ne_zero 2 (hmu.ne_zero 0)
 
     set Mj1 := ∑' i, coef mu i * ((mu i) ^ 2) ^ (j + 1) with hMj1
-    simp only [Nat.succ_ne_zero, if_false]
+    simp only [Nat.succ_ne_zero]
 
     have hx : (1 / (mu 0) ^ 2) * (coef mu 0 * ((mu 0) ^ 2) ^ (j + 1)) = coef mu 0 * ((mu 0) ^ 2) ^ j := by
       calc (1 / (mu 0) ^ 2) * (coef mu 0 * ((mu 0) ^ 2) ^ (j + 1))
@@ -1099,7 +1078,7 @@ private theorem hasDerivAt_ktermL_of_neg {lam : ℕ → ℝ} (m i : ℕ) {y : �
     have hs' : s < 0 := hs
     simp only [ktermL, hK, abs_of_neg hs', mul_neg, neg_neg]
   have hval : ktermL lam (m + 1) i y = K * (Real.exp (lam i * y) * lam i) := by
-    simp only [ktermL, hK, abs_of_neg hy, mul_neg, neg_neg, pow_succ]
+    simp only [ktermL, hK, abs_of_neg hy, mul_neg, neg_neg]
     ring
   rw [hval]
   exact hd.congr_of_eventuallyEq hev
@@ -2179,7 +2158,7 @@ private theorem tendsto_integral_ker_shiftN_mul {lam : ℕ → ℝ} (h : KernelG
   have hsecond : c / lam N ≤ ε / 4 := by
     rw [div_le_iff₀ hlamNpos]
     have : 4 * c / ε * ε = 4 * c := by field_simp
-    nlinarith [mul_le_mul_of_nonneg_left hlamN.le hε.le]
+    linarith [mul_le_mul_of_nonneg_left hlamN.le hε.le]
   calc ‖(∫ t, ((ker (shiftN N lam) t : ℝ) : ℂ) * g t) - g 0‖ ≤ η * K' + c / lam N := hest
     _ = ε / 2 + c / lam N := by rw [hfirst]
     _ ≤ ε / 2 + ε / 4 := by linarith
@@ -2304,7 +2283,7 @@ private theorem exists_thr {δ : ℝ} (hδ : 0 < δ) (Bs : ℕ → ℝ) :
         mul_le_mul_of_nonneg_right (le_abs_self Q) (by positivity)
       have h2 : |Q| * (2 : ℝ) ^ (M + 1 + 1) * a (M + 1) * a (M + 1) ≤ 1 * a (M + 1) :=
         mul_le_mul_of_nonneg_right hta (hapos (M + 1)).le
-      nlinarith [h1, h2, ha1]
+      linarith [h1, h2, ha1]
     rw [Finset.prod_range_succ]
     convert key using 1
     simp only [hQdef, masterPrefix, uOf, Fin.val_last, Nat.add_sub_cancel]
@@ -2384,7 +2363,7 @@ private theorem opSum_of_recursion (u : ℕ → ℝ) (P : ℕ → ℝ → E) (hP
     simp only [es_succ_succ, es_succ_zero, h2a]
 
     rw [Finset.sum_range_succ' (fun n => ((-1 : ℝ) ^ n * es u N n) • iteratedDeriv (2 * n) g t)]
-    simp only [h2a, h2b]
+    simp only [h2a]
     have hext : ∑ n ∈ range N, ((-1 : ℝ) ^ (n + 1) * es u N (n + 1)) • iteratedDeriv (2 * n + 2) g t
         = ∑ n ∈ range (N + 1), ((-1 : ℝ) ^ (n + 1) * es u N (n + 1)) • iteratedDeriv (2 * n + 2) g t := by
       rw [Finset.sum_range_succ, es_eq_zero_of_lt u N (N + 1) (by omega), mul_zero, zero_smul, add_zero]
@@ -2452,7 +2431,7 @@ private theorem hasDerivAt_ofReal_comp_of_smooth (t : ℝ) :
 omit hg in
 private theorem hasCompactSupport_iteratedDeriv_of_cs (hgs : HasCompactSupport g) :
     ∀ k : ℕ, HasCompactSupport (iteratedDeriv k g)
-  | 0 => by simpa using hgs
+  | 0 => hgs
   | k + 1 => by
     rw [iteratedDeriv_succ]
     exact (hasCompactSupport_iteratedDeriv_of_cs hgs k).deriv

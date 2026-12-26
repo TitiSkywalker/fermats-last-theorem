@@ -1,8 +1,13 @@
-import Definitions.Def_CuspForm_LatticeHeckeFamily
-import Theorems.Thm_CuspForm_mem_intLattice_iff
-import Theorems.Thm_CuspForm_exists_mem_heckeAlgebra_qCoeff_one_eq_qCoeff_of_one_le
-import Theorems.Thm_CuspForm_qCoeff_zero
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_LatticeHeckeFamily
+public import Theorems.Thm_CuspForm_mem_intLattice_iff
+public import Theorems.Thm_CuspForm_exists_mem_heckeAlgebra_qCoeff_one_eq_qCoeff_of_one_le
+public import Theorems.Thm_CuspForm_qCoeff_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_injective_linearMap_torsionBySet_intLattice_quotient
 
 set_option autoImplicit false
@@ -17,12 +22,11 @@ private theorem one_mem_strictPeriods (N : ℕ) :
   rw [Subgroup.mem_strictPeriods_iff]
   refine Subgroup.mem_map.mpr ⟨ModularGroup.T, ?_, ?_⟩
   · rw [Gamma0_mem]
-    simp [ModularGroup.T]
+    simp
   · apply Units.ext
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom,
-        Matrix.SpecialLinearGroup.mapGL]
+      simp [ModularGroup.T, Matrix.SpecialLinearGroup.mapGL]
 
 variable {N : ℕ}
 
@@ -189,7 +193,7 @@ private theorem eq_zero_of_forall_intCoeff_eq_zero {f : ↥(intLattice N 2)}
     (SlashInvariantFormClass.periodic_comp_ofComplex (f : CuspForm (Gamma0 N) 2) h1)
     (ModularFormClass.holo (f : CuspForm (Gamma0 N) 2))
     (ModularFormClass.bdd_at_infty (f : CuspForm (Gamma0 N) 2))).mp hq
-  simpa using this
+  exact this
 
 private noncomputable scoped instance latMod : Module HeckeAlg ↥(intLattice N 2) :=
   (latticeHeckeFamily N).module

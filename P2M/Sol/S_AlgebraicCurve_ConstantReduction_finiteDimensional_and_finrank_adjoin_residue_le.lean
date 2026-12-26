@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_ConstantReduction_finiteDimensional_and_finrank_adjoin_residue_le
 
 p2m_open "AlgebraicCurve P2MW.S_AlgebraicCurve_ConstantReduction_finiteDimensional_and_finrank_adjoin_residue_le.AlgebraicCurve IsLocalRing"

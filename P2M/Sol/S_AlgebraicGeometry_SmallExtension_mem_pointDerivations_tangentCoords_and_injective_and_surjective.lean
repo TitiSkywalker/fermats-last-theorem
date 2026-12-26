@@ -1,13 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
-import Definitions.Def_Algebra_PointDerivations
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
+public import Definitions.Def_Algebra_PointDerivations
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_mem_pointDerivations_tangentCoords_and_injective_and_surjective
 
 set_option autoImplicit false
@@ -170,7 +176,7 @@ theorem tTDH_tInv (g : Module.Dual k W →ₗ[k] M) : tensorToDualHom k M W (tIn
 
 theorem tInv_tTDH (z : M ⊗[k] W) : tInv k M W (tensorToDualHom k M W z) = z := by
   induction z using TensorProduct.induction_on with
-  | zero => simp [tInv]
+  | zero => simp
   | add a b ha hb => rw [map_add, map_add, ha, hb]
   | tmul m w =>
     simp only [tInv, LinearMap.coe_mk, AddHom.coe_mk, tensorToDualHom_tmul, Module.Basis.coord_apply]
@@ -273,7 +279,7 @@ theorem chart_algebraMap_of_over {R : Type u} [CommRing R] (g : Spec (CommRingCa
       ((Scheme.ΓSpecIso (CommRingCat.of (ResidueField T'))).inv.hom r) = F r
   rw [appLE_topIso_inv, ← Category.assoc, ← Scheme.Hom.comp_appTop, ← Category.assoc, hg]
   have := congrArg (fun φ => φ.hom r) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom F))
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at this
+  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at this
   show (Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom ((Spec.map (CommRingCat.ofHom F)).appTop.hom
     ((Scheme.ΓSpecIso (CommRingCat.of (ResidueField T'))).inv.hom r)) = F r
   rw [← this]

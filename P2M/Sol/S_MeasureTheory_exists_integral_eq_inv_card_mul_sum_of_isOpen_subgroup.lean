@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_integral_eq_inv_card_mul_sum_of_isOpen_subgroup
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ theorem solution
 
   have hA : ∀ i, A i = (fun v => (r i)⁻¹ * v) ⁻¹' (H : Set K) := fun i => by
     ext v
-    simp only [A, Set.mem_preimage, Set.mem_singleton_iff, SetLike.mem_coe]
+    simp only [A, Set.mem_preimage, SetLike.mem_coe]
     constructor
     · rintro rfl; exact hσ v
     · intro hv
@@ -75,10 +81,9 @@ theorem solution
       conv_lhs => rw [show v = r (σ v) * ((r (σ v))⁻¹ * v) by group]
       exact hh _ _ (hσ v)
     · intro i _ hi
-      exact Set.indicator_of_notMem (by simpa [A] using fun h' => hi h'.symm) _
+      exact Set.indicator_of_notMem (by simpa using fun h' => hi h'.symm) _
     · simp
-  calc ∫ v, h v ∂μ = ∫ v, ∑ i, (A i).indicator (fun _ => h (r i)) v ∂μ := by
-        exact integral_congr_ae (Filter.Eventually.of_forall hconst)
+  calc ∫ v, h v ∂μ = ∫ v, ∑ i, (A i).indicator (fun _ => h (r i)) v ∂μ := integral_congr_ae (Filter.Eventually.of_forall hconst)
     _ = ∑ i, ∫ v, (A i).indicator (fun _ => h (r i)) v ∂μ :=
         integral_finsetSum _ fun i _ => (integrable_const _).indicator (hAm i)
     _ = ∑ i, (μ.real (A i)) • h (r i) := by

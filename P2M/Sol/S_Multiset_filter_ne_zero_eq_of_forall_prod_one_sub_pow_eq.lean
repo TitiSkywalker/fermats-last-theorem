@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Multiset_filter_ne_zero_eq_of_forall_prod_one_sub_pow_eq
 
 set_option autoImplicit false
@@ -57,7 +63,7 @@ theorem eq_zero_of_forall_ev_eq_zero (f : GA) (hf : ∀ n : ℕ, 0 < n → ev n 
     have : ∑ j : Fin N, v j * g j ^ m =
         ∑ x : {x // x ∈ S}, f (x : ℂˣ) * ((x : ℂˣ) : ℂ) ^ (m + 1) := by
       refine Fintype.sum_equiv e _ _ fun j => ?_
-      simp only [hv, hg]
+      simp only [hg]
       ring
     rw [this, Finset.sum_coe_sort S (fun x => f x * ((x : ℂˣ) : ℂ) ^ (m + 1))]
   have hv0 : v = 0 := by
@@ -94,7 +100,7 @@ theorem Psi_of (z : ℂˣ) :
     Psi (MonoidAlgebra.of ℂ ℂˣ z) = AddMonoidAlgebra.single (Real.log ‖(z : ℂ)‖) 1 := by
   have h1 : MonoidAlgebra.mapDomainRingHom ℂ L (MonoidAlgebra.of ℂ ℂˣ z) =
       MonoidAlgebra.of ℂ _ (L z) := by
-    simp [MonoidAlgebra.mapDomainRingHom]
+    simp
   rw [Psi, RingHom.comp_apply, h1]
   simp [AddMonoidAlgebra.toMultiplicative, L]
 

@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Definitions.Def_Deformations_MatrixRepresentation
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Definitions.Def_GaloisRep_ModThreeCyclotomic
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Definitions.Def_GaloisRep_ModThreeCyclotomic
+public import Definitions.Def_ModularForm_EisensteinChiNegThree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_trace_restrict_invariants_mem_range_of_lift
 
 set_option autoImplicit false
@@ -20,15 +24,15 @@ namespace B6aProof
 
 theorem ringHom_injective (ι : ℤ√(-2) →+* ℂ) : Function.Injective ι := by
   obtain ⟨r, rfl⟩ := Zsqrtd.lift.surjective ι
-  exact Zsqrtd.lift_injective r (fun n h => by nlinarith [mul_self_nonneg n])
+  exact Zsqrtd.lift_injective r (fun n h => by linarith [mul_self_nonneg n])
 
 theorem eq_one_or_eq_neg_one_of_isUnit (u : ℤ√(-2)) (hu : IsUnit u) : u = 1 ∨ u = -1 := by
   have hn : u.norm = 1 := (Zsqrtd.norm_eq_one_iff' (by norm_num) u).mpr hu
   rw [Zsqrtd.norm_def] at hn
   have hre := mul_self_nonneg u.re
   have him := mul_self_nonneg u.im
-  have him0 : u.im * u.im = 0 := by nlinarith
-  have hre1 : u.re * u.re = 1 := by nlinarith
+  have him0 : u.im * u.im = 0 := by linarith
+  have hre1 : u.re * u.re = 1 := by linarith
   rcases mul_self_eq_one_iff.mp hre1 with h | h
   · left; ext <;> simp [mul_self_eq_zero.mp him0, h]
   · right; ext <;> simp [mul_self_eq_zero.mp him0, h]
@@ -71,7 +75,7 @@ theorem eq_one_of_cube_eq_one {N : Matrix (Fin 2) (Fin 2) ℂ} (hdet : N.det = 1
   have hCH : N * N = (2 : ℂ) • N - 1 := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.smul_apply] <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply] <;>
       first
         | linear_combination (N 0 0) * htr - hdet
         | linear_combination (N 0 1) * htr
@@ -103,7 +107,7 @@ theorem red_mapMatrix (g : GL (Fin 2) (ZMod 3)) :
     red.mapMatrix ((Ψ g : GL (Fin 2) (ℤ√(-2))) : Matrix (Fin 2) (Fin 2) (ℤ√(-2))) =
       (g : Matrix (Fin 2) (Fin 2) (ZMod 3)) := by
   have := congrArg (fun x : GL (Fin 2) (ZMod 3) => (x : Matrix (Fin 2) (Fin 2) (ZMod 3))) (hΨ g)
-  simpa using this
+  exact this
 
 include hΨ in
 theorem eq_one_of_M_eq_one {k : GL (Fin 2) (ZMod 3)} (hk : M Ψ ι k = 1) : k = 1 := by
@@ -247,7 +251,7 @@ theorem solution
         rw [hVbot] at hv
         exact (Submodule.mem_bot ℂ).mp hv
       subst hv0
-      simp [LinearMap.restrict_apply]
+      simp
     rw [h0, map_zero]
     exact ⟨0, map_zero ι⟩
 

@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_WhittakerBlock_norm_sub_le_sum_abs_mul_of_mul_self_eq_zero_of_archDeriv_le
 
 set_option autoImplicit false
@@ -237,7 +242,7 @@ theorem solution
 
   have hZsum : Z = ∑ i : Fin 3, ∑ j : Fin 3, Z i j • El i j := by
     funext p q
-    simp only [Finset.sum_apply, Pi.smul_apply, El, smul_eq_mul, mul_ite, mul_one, mul_zero]
+    simp only [Finset.sum_apply, Pi.smul_apply, El, mul_ite, mul_one, mul_zero]
     rw [Finset.sum_eq_single p, Finset.sum_eq_single q]
     · simp
     · intro j _ hj; simp [Ne.symm hj]

@@ -1,15 +1,17 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Theorems.Thm_groupCohomology_exists_restrict_rootsOfUnity_mem_levelCoboundaries2_trivial_of_fixingSubgroup
-import Theorems.Thm_groupCohomology_exists_restrict_mem_levelCoboundaries2_of_forall_pow_eq_one
-import Theorems.Thm_groupCohomology_continuousH2Map_res_injective_of_isUnit_index
-import Theorems.Thm_ExtCitation_exists_padicLevel_fixingSubgroup_le_of_smooth
-import Theorems.Thm_IntermediateField_exists_le_adjoin_padicEmbedding_image
-import Theorems.Thm_localGaloisToGlobal_mem_fixingSubgroup_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import Theorems.Thm_groupCohomology_exists_restrict_rootsOfUnity_mem_levelCoboundaries2_trivial_of_fixingSubgroup
+public import Theorems.Thm_groupCohomology_exists_restrict_mem_levelCoboundaries2_of_forall_pow_eq_one
+public import Theorems.Thm_groupCohomology_continuousH2Map_res_injective_of_isUnit_index
+public import Theorems.Thm_ExtCitation_exists_padicLevel_fixingSubgroup_le_of_smooth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_restrict_rootsOfUnity_mem_levelCoboundaries2_of_primeLocal
 attribute [-instance] groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal groupCohomology.normal_comap_fixingSubgroup groupCohomology.finiteIndex_comap_fixingSubgroup
 attribute [-simp] groupCohomology.Kummer.coe_kummerCocycleRoots groupCohomology.Kummer.mem_powerSubgroup_iff groupCohomology.Kummer.val_smul_units groupCohomology.Kummer.kummerHom_apply groupCohomology.Kummer.coe_smul_rootsOfUnity groupCohomology.unitsInflate₁_apply groupCohomology.unitsInflate₂_apply ExtCitation.LocalLevel.coe_smul_OO WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply IsLocalRing.principalUnits_zero
@@ -35,7 +37,7 @@ theorem relIndex_sylow_normal_not_dvd (P : Sylow p Γ) (M : Subgroup Γ) [M.Norm
 
   have h1 : (P : Subgroup Γ).relIndex M * M.index = ((P : Subgroup Γ) ⊓ M).index := by
     have := Subgroup.relIndex_inf_mul_relIndex (P : Subgroup Γ) M ⊤
-    simpa [Subgroup.relIndex_top_right, inf_top_eq] using this
+    simpa [Subgroup.relIndex_top_right] using this
   have h2 : ((P : Subgroup Γ) ⊓ M).index = M.relIndex (P : Subgroup Γ) * (P : Subgroup Γ).index := by
     rw [← Subgroup.relIndex_mul_index (inf_le_left : (P : Subgroup Γ) ⊓ M ≤ P), Subgroup.inf_relIndex_left]
   have h3 : M.index = M.relIndex ((P : Subgroup Γ) ⊔ M) * ((P : Subgroup Γ) ⊔ M).index :=
@@ -310,7 +312,7 @@ theorem solution
     intro g
     constructor
     · rintro ⟨s, hs, rfl⟩
-      exact ⟨s.2, by first | simpa using hs | exact hs⟩
+      exact ⟨s.2, by first | exact hs | exact hs⟩
     · rintro ⟨hg, h⟩
       exact ⟨⟨g, hg⟩, h, rfl⟩
 
@@ -361,7 +363,7 @@ theorem solution
     rintro ⟨γ, x, hx, rfl⟩
 
     obtain ⟨s, rfl⟩ := hπr x
-    have hsSP : (s : primeLocalGaloisGroup q) ∈ SP := (mem_SP _).2 ⟨s.2, by first | simpa using hx | exact hx⟩
+    have hsSP : (s : primeLocalGaloisGroup q) ∈ SP := (mem_SP _).2 ⟨s.2, by first | exact hx | exact hx⟩
     obtain ⟨n, hn⟩ := hpow _ hsSP
     have hfix : (P2mS26R5aW.toAE q ((s : primeLocalGaloisGroup q) ^ p ^ n)) ζ₀ = ζ₀ :=
       (P2mS26R5aW.mem_Fix_iff q K _).1 (hEK hn) ζ₀ hζ₀K

@@ -1,6 +1,11 @@
-import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-import Mathlib.AlgebraicGeometry.Cover.Open
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_comap_eq_of_openCover
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ lemma appIso_hom_naturality_apply {Y' X' : Scheme.{u}} (g : Y' ⟶ X') [IsOpenIm
     simp only [Functor.op_map, Scheme.Hom.appIso_hom', Scheme.Hom.appLE_map]
     exact (Scheme.Hom.map_appLE _ _ _).symm
   have := ConcreteCategory.congr_hom hnat y
-  simp [CommRingCat.comp_apply]
+  simp
   exact this.symm
 
 variable {X : Scheme.{u}} (𝒰 : X.OpenCover) (I : ∀ i, (𝒰.X i).IdealSheafData)
@@ -89,7 +94,7 @@ lemma mem_J_iff {V : X.affineOpens} (s : Γ(X, V)) :
     s ∈ J 𝒰 I V ↔ ∀ (i : 𝒰.I₀) (W : (𝒰.X i).affineOpens)
       (h : 𝒰.f i ''ᵁ (W : (𝒰.X i).Opens) ≤ (V : X.Opens)),
       X.presheaf.map (homOfLE h).op s ∈ T 𝒰 I i W := by
-  simp [J, Ideal.mem_comap]
+  simp [J]
 
 lemma J_map_le {V V' : X.affineOpens} (h : V' ≤ V) :
     (J 𝒰 I V).map (X.presheaf.map (homOfLE h).op).hom ≤ J 𝒰 I V' := by

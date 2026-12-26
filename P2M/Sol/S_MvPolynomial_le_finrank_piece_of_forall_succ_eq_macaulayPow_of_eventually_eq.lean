@@ -1,10 +1,13 @@
-import Mathlib
-import Theorems.Thm_MvPolynomial_finrank_piece_succ_le_macaulayPow
-import Theorems.Thm_Nat_macaulayPow_lt_macaulayPow_of_lt
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Definitions.Def_Nat_MacaulayPow
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPolynomial_finrank_piece_succ_le_macaulayPow
+public import Theorems.Thm_Nat_macaulayPow_lt_macaulayPow_of_lt
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_le_finrank_piece_of_forall_succ_eq_macaulayPow_of_eventually_eq
 
 set_option autoImplicit false

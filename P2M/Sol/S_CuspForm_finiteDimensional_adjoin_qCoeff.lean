@@ -1,9 +1,13 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_EigenformCoefficientRing
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_primeCoeffsIntegral_of_neZero
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_eigenCoeffRing_moduleFinite
-import Theorems.Thm_CuspForm_qCoeff_zero
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_EigenformCoefficientRing
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_primeCoeffsIntegral_of_neZero
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_eigenCoeffRing_moduleFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_finiteDimensional_adjoin_qCoeff
 attribute [-instance] CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree
 attribute [-simp] CuspForm.heckeAlgebra.coe_U CuspForm.heckeAlgebra.coe_T ModularForm.coe_heckeTLin_apply CuspForm.coe_heckeULin_apply CuspForm.coe_heckeTLin_apply ModularForm.coe_heckeULin_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
@@ -35,7 +39,7 @@ theorem solution {N : ℕ} [NeZero N]
     | _ r ih =>
       rcases r with _ | (_ | s)
       · rw [pow_zero, hg.qCoeff_one]; exact R.one_mem
-      · simpa [pow_one] using hprimeR ⟨ℓ, hℓ⟩
+      · simpa using hprimeR ⟨ℓ, hℓ⟩
       · have h1 := ih (s + 1) (by omega)
         have h0 := ih s (by omega)
         have hp := hprimeR ⟨ℓ, hℓ⟩

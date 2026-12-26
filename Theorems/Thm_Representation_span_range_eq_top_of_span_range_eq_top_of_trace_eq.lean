@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import P2M.Util
-import P2M.Sol.S_Representation_span_range_eq_top_of_span_range_eq_top_of_trace_eq
+module
+public import Mathlib.LinearAlgebra.Trace
+public import P2M.Util
+public import P2M.Sol.S_Representation_span_range_eq_top_of_span_range_eq_top_of_trace_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

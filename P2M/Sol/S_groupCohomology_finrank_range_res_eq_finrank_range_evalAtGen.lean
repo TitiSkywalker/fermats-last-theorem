@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateTwist
-import Theorems.Thm_groupCohomology_finrank_H1_eq_finrank_invariants_of_norm_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateTwist
+public import Theorems.Thm_groupCohomology_finrank_H1_eq_finrank_invariants_of_norm_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finrank_range_res_eq_finrank_range_evalAtGen
 
 open CategoryTheory Module groupCohomology
@@ -76,7 +81,7 @@ lemma res_H1π_eq_zero_iff [Finite G] (S : Subgroup G) [S.Normal] (t : G) (ht : 
   ·
     rintro ⟨y, hy⟩
     refine ⟨y, ?_⟩
-    simpa [d₀₁_hom_apply, coe_mapCocycles₁ (x := f)] using congr_fun hy ⟨t, ht⟩
+    simpa [coe_mapCocycles₁ (x := f)] using congr_fun hy ⟨t, ht⟩
   ·
     rintro ⟨y, hy⟩
     have hyt : A.ρ t y - y = f t := hy
@@ -148,5 +153,4 @@ p2m_reactivate "P2MW.S_groupCohomology_finrank_range_res_eq_finrank_range_evalAt
 theorem solution {k G : Type u} [Field k] [Group G] (A : Rep k G) [Finite G] [FiniteDimensional k A]
     (S : Subgroup G) [S.Normal] (t : G) (ht : t ∈ S) (htS : S ≤ Subgroup.zpowers t) :
     finrank k (LinearMap.range (ModuleCat.Hom.hom (H1InfRes A S).g)) =
-      finrank k (LinearMap.range (groupCohomology.evalAtGen A t)) := by
-  exact Ws14Port.groupCohomology.finrank_range_res_eq_finrank_range_evalAtGen A S t ht htS
+      finrank k (LinearMap.range (groupCohomology.evalAtGen A t)) := Ws14Port.groupCohomology.finrank_range_res_eq_finrank_range_evalAtGen A S t ht htS

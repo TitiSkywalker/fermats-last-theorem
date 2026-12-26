@@ -1,24 +1,27 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_bialgEquiv_comp_toricLift_eq_of_isClosedImmersion_of_flat_of_forall_mem_toricPts_iff
-import Theorems.Thm_BialgHom_exists_comp_eq_comp_of_surjective_of_ker_le
-import Theorems.Thm_HopfAlgebra_exists_verschiebung_bialgEquiv_and_sub_counit_mem_and_finrank_of_baseChange_bialgEquiv_addMonoidAlgebra_and_isLocalRing
-import Theorems.Thm_HopfAlgebra_ker_eq_torsionIdeal_of_baseChange_addMonoidAlgebra_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_bialgEquiv_comp_toricLift_eq_of_isClosedImmersion_of_flat_of_forall_mem_toricPts_iff
+public import Theorems.Thm_BialgHom_exists_comp_eq_comp_of_surjective_of_ker_le
+public import Theorems.Thm_HopfAlgebra_exists_verschiebung_bialgEquiv_and_sub_counit_mem_and_finrank_of_baseChange_bialgEquiv_addMonoidAlgebra_and_isLocalRing
+public import Theorems.Thm_HopfAlgebra_ker_eq_torsionIdeal_of_baseChange_addMonoidAlgebra_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_verschiebung_bialgEquiv_and_reducesToOne_and_tower_toricClosure_finitePart_jHNeronObjectAtP
 attribute [-simp] PDivisibleGroup.Tower.levelCast_rfl PDivisibleGroup.Tower.transitionLE_one PDivisibleGroup.Tower.transitionLE_zero PDivisibleGroup.Hopf.nsmulBialgHom_apply
 
@@ -108,7 +111,7 @@ theorem exists_algHom_Pl (C : Type) [CommRing C] [Algebra ↥(RD Pl) C] [Module.
   · intro a b; apply Subtype.ext; simp
   · apply Subtype.ext; simp
   · intro a b; apply Subtype.ext; simp
-  · intro r; apply Subtype.ext; simp [algebraMap_RD_Pl_apply]; rfl
+  · intro r; apply Subtype.ext; simp; rfl
 
 theorem red_translate (C : Type) [CommRing C] [HopfAlgebra ↥(RD Pl) C] [Module.Finite ↥(RD Pl) C]
     (hred : ∀ (χ : C →ₐ[↥(RD Pl)] ↥Pl) (c : C),
@@ -150,7 +153,7 @@ theorem ringHom_ratLocalizedAt_ext (p : ℕ) (Pl : ValuationSubring (AlgebraicCl
   apply Subtype.val_injective
   have hf := ringHom_subring_rat_apply (GaloisRep.ratLocalizedAt p) (Pl.subtype.comp f) x
   have hg := ringHom_subring_rat_apply (GaloisRep.ratLocalizedAt p) (Pl.subtype.comp g) x
-  simp only [RingHom.coe_comp, Function.comp_apply] at hf hg
+  simp only [RingHom.coe_comp] at hf hg
   exact hf.trans hg.symm
 
 section SIGMA
@@ -293,7 +296,7 @@ theorem resPt_convMul (χ χ' : WithConv (S ⊗[R] C →ₐ[S] L)) :
   intro c
   let 𝓡 := Coalgebra.Repr.arbitrary R c
   have hc : Coalgebra.comul (R := R) c = 𝓡.index.sum fun i => 𝓡.left i ⊗ₜ[R] 𝓡.right i := 𝓡.eq.symm
-  simp only [resPt_apply, AlgHom.convMul_def, WithConv.ofConv_toConv, AlgHom.coe_comp, Function.comp_apply,
+  simp only [AlgHom.convMul_def, WithConv.ofConv_toConv, AlgHom.coe_comp, Function.comp_apply,
     Bialgebra.comulAlgHom_apply, TensorProduct.comul_tmul, CommSemiring.comul_apply, hc, TensorProduct.tmul_sum,
     map_sum, TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul, Algebra.TensorProduct.map_tmul,
     Algebra.TensorProduct.lmul'_apply_tmul, resPt_apply]
@@ -302,7 +305,7 @@ theorem resPt_lift (χ₀ : C →ₐ[R] L) :
     resPt (Algebra.TensorProduct.lift (Algebra.ofId S L) χ₀ (fun _ _ => .all _ _)) = χ₀ := by
   apply AlgHom.ext
   intro c
-  simp [resPt_apply, Algebra.TensorProduct.lift_tmul]
+  simp [Algebra.TensorProduct.lift_tmul]
 
 end CONV
 
@@ -328,7 +331,7 @@ theorem specMap_map_comp_iB (q : C →ₐ[Rh] K₁) (r : K₁ →ₐ[Rh] K₂)
     congr 2
     ext a
     change (Algebra.TensorProduct.map (AlgHom.id ↥Pl ↥Pl) r) (a ⊗ₜ[Rh] (1 : K₁)) = a ⊗ₜ[Rh] (1 : K₂)
-    simp [Algebra.TensorProduct.map_tmul]
+    simp
 
 theorem iB_comp_transition {C' : Type} [CommRing C'] [Algebra Rh C'] (q : C →ₐ[Rh] K₁) (u : C' →ₐ[Rh] C)
     (ι₁ : Spec (CommRingCat.of C) ⟶ O.G)
@@ -339,7 +342,7 @@ theorem iB_comp_transition {C' : Type} [CommRing C'] [Algebra Rh C'] (q : C →�
     iB O ρh (q.comp u) ι' hιbase' = iB O ρh q ι₁ hιbase₁ := by
   apply pullback.hom_ext
   · rw [iB_fst, iB_fst, ← hu]
-    simp only [← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp]
+    simp only [← Spec.map_comp_assoc]
     congr 3
   · rw [iB_snd, iB_snd]
 

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Theorems.Thm_MeasureTheory_exists_summable_forall_norm_setIntegral_mul_cexp_le_prod_of_contDiff_of_periodic
-import Theorems.Thm_MeasureTheory_hasSum_fourierCoeff_pi_mul_cexp_of_continuous_of_periodic_of_summable
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import Theorems.Thm_MeasureTheory_exists_summable_forall_norm_setIntegral_mul_cexp_le_prod_of_contDiff_of_periodic
+public import Theorems.Thm_MeasureTheory_hasSum_fourierCoeff_pi_mul_cexp_of_continuous_of_periodic_of_summable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_WindingDatum_exists_forall_coeff_eq_sum_tsum_ite_of_contDiff_of_periodic
 
 set_option autoImplicit false
@@ -129,7 +134,7 @@ theorem inner
     push Not at hne
     apply hγ
     rw [hF, Set.Finite.mem_toFinset]
-    exact ⟨hk, fun j => by simpa using hne j⟩
+    exact ⟨hk, fun j => hne j⟩
 
   set T : (Fin c → ℤ) → S → ℂ := fun m γ =>
     if (γ : (Fin r → ℝ) × (Fin d → ℤ)).2 + k₀ = n then

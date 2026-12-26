@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_SlashInvariantForm_coe_trace_slash_eq_coe_trace_of_coe_eq_slash
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ theorem fwd_rel (a b : ℋ) (h : QuotientGroup.leftRel (𝒢.subgroupOf ℋ) a b
     simp only [fwd, Subgroup.coe_mul, InvMemClass.coe_inv, mul_inv_rev, inv_inv]
     group
   rw [this]
-  exact hA _ (by simpa using h)
+  exact hA _ (h)
 
 theorem bwd_rel (hA' : ∀ x ∈ 𝒢, A⁻¹ * x * A ∈ 𝒢) (a b : ℋ) (h : QuotientGroup.leftRel (𝒢.subgroupOf ℋ) a b) :
     QuotientGroup.leftRel (𝒢.subgroupOf ℋ) (bwd A W hW' hAW a) (bwd A W hW' hAW b) := by
@@ -53,7 +59,7 @@ theorem bwd_rel (hA' : ∀ x ∈ 𝒢, A⁻¹ * x * A ∈ 𝒢) (a b : ℋ) (h :
     simp only [bwd, Subgroup.coe_mul, InvMemClass.coe_inv, mul_inv_rev, inv_inv]
     group
   rw [this]
-  exact hA' _ (by simpa using h)
+  exact hA' _ (h)
 
 def quotEquiv (hA' : ∀ x ∈ 𝒢, A⁻¹ * x * A ∈ 𝒢) :
     ℋ ⧸ 𝒢.subgroupOf ℋ ≃ ℋ ⧸ 𝒢.subgroupOf ℋ where

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import Theorems.Thm_ValuationSubring_exists_algEquiv_residue_pow_eq_of_nonunits
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_WeierstrassCurve_ReductionMap
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_residue_pow_eq_of_nonunits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_forall_apply_eq_and_isFrobeniusAt_natCard_of_liesOverPrime
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
@@ -124,7 +129,7 @@ theorem residue_pow_factorial_eq (q : ℕ) [Fact q.Prime] (A : ValuationSubring 
     have hall : ∀ i, (q : ℤ) ∣ f.coeff i := by
       intro i
       have := congrArg (fun r : Polynomial (ZMod q) => r.coeff i) h0
-      simp only [hg, Polynomial.coeff_map, Polynomial.coeff_zero, eq_intCast] at this
+      simp only [hg, Polynomial.coeff_map, Polynomial.coeff_zero] at this
       exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ q).mp this
     have hC : Polynomial.C (q : ℤ) ∣ f := (Polynomial.C_dvd_iff_dvd_coeff _ _).mpr hall
     have hu := hfprim (q : ℤ) hC
@@ -153,7 +158,7 @@ theorem residue_pow_factorial_eq (q : ℕ) [Fact q.Prime] (A : ValuationSubring 
   have hpow' : IsLocalRing.residue ↥A a ^ (q ^ (minpoly (ZMod q) (IsLocalRing.residue ↥A a)).natDegree) =
       IsLocalRing.residue ↥A a := by
     have := congrArg (fun z : ↥E => (z : IsLocalRing.ResidueField ↥A)) hpowE
-    simpa using this
+    exact this
   obtain ⟨k, hk⟩ := Nat.dvd_factorial hm0 hmn
   rw [hk]
   exact pow_pow_mul_eq_self hpow' k
@@ -201,10 +206,10 @@ theorem residue_image_card (q : ℕ) [Fact q.Prime] (A : ValuationSubring (Algeb
     constructor
     · intro h
       have := congrArg (Subtype.val) h
-      simpa using this
+      exact this
     · intro h
       apply Subtype.ext
-      simpa using h
+      exact h
   obtain ⟨d, -, hcardT⟩ := FiniteField.card ↥T q
   refine ⟨d, d.pos, ?_, fun x hxK hxA => ?_⟩
   · rw [← hcardT, ← Nat.card_eq_fintype_card]
@@ -213,7 +218,7 @@ theorem residue_image_card (q : ℕ) [Fact q.Prime] (A : ValuationSubring (Algeb
     have h1 := FiniteField.pow_card (⟨_, hmem⟩ : ↥T)
     rw [hcardT] at h1
     have := congrArg (fun z : ↥T => (z : IsLocalRing.ResidueField ↥A)) h1
-    simpa using this
+    exact this
 
 end PressFrobLift
 

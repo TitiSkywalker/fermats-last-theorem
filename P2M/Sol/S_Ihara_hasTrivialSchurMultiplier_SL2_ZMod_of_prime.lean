@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_SchurMultiplierTrivial
-import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_of_sylow
-import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_of_dicyclic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_SchurMultiplierTrivial
+public import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_of_sylow
+public import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_of_dicyclic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_of_prime
 
 open scoped MatrixGroups
@@ -31,7 +36,7 @@ theorem wSL_conj_of_symm (x : SL(2, F))
       ∃ a b c d : F, (x : Matrix (Fin 2) (Fin 2) F) = !![a, b; c, d] :=
     ⟨_, _, _, _, Matrix.eta_fin_two _⟩
   rw [hM] at hx
-  have hbc : b = c := by simpa using hx
+  have hbc : b = c := hx
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul,
     Matrix.SpecialLinearGroup.coe_inv, Matrix.SpecialLinearGroup.coe_inv, coe_wSL, hM,
     Matrix.adjugate_fin_two_of, Matrix.adjugate_fin_two_of]
@@ -44,7 +49,7 @@ theorem coe_eq_neg_one_of_orderOf_eq_two (h2 : (2 : F) ≠ 0) (g : SL(2, F))
   have hsq : (g : Matrix (Fin 2) (Fin 2) F) * g = 1 := by
     have := pow_orderOf_eq_one g
     rw [hg, pow_two] at this
-    simpa using congrArg (fun z : SL(2, F) => (z : Matrix (Fin 2) (Fin 2) F)) this
+    exact congrArg (fun z : SL(2, F) => (z : Matrix (Fin 2) (Fin 2) F)) this
   have hne : g ≠ 1 := by
     intro h1; rw [h1, orderOf_one] at hg; exact absurd hg (by norm_num)
   set a := (g : Matrix (Fin 2) (Fin 2) F) 0 0 with ha
@@ -62,7 +67,7 @@ theorem coe_eq_neg_one_of_orderOf_eq_two (h2 : (2 : F) ≠ 0) (g : SL(2, F))
   have e10 : c * a + d * c = 0 := by
     have := congrFun (congrFun hsq 1) 0; simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
   have e11 : c * b + d * d = 1 := by
-    have := congrFun (congrFun hsq 1) 1; simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    have := congrFun (congrFun hsq 1) 1; simpa [Matrix.mul_apply] using this
 
   have htr : a + d ≠ 0 := by
     intro h0
@@ -150,7 +155,7 @@ theorem card_ker_det_GL2 :
     rw [MonoidHom.mem_ker] at hg
     refine ⟨⟨(g : Matrix (Fin 2) (Fin 2) F), ?_⟩, ?_⟩
     · have := congrArg Units.val hg
-      simpa [Matrix.GeneralLinearGroup.val_det_apply] using this
+      simpa using this
     · apply Subtype.ext
       ext i j
       rfl
@@ -220,7 +225,7 @@ def diagSL : Fˣ →* SL(2, F) where
 theorem diagSL_injective : Function.Injective (diagSL : Fˣ →* SL(2, F)) := by
   intro s t h
   have := congrArg (fun g : SL(2, F) => (g : Matrix (Fin 2) (Fin 2) F) 0 0) h
-  exact Units.ext (by simpa using this)
+  exact Units.ext (this)
 
 theorem split_torus_supply [Finite F] {n : ℕ} (hn : n ∣ Nat.card F - 1) :
     ∃ x : SL(2, F), orderOf x = n ∧
@@ -417,7 +422,7 @@ theorem card_closure_pair_of_conj_inv {x w : G} (hw : w * x * w⁻¹ = x⁻¹)
   haveI hHn : H.Normal := by
     refine ⟨fun y hy g => ?_⟩
     rw [hH, Subgroup.mem_subgroupOf] at hy ⊢
-    simpa using (hnorm g g.2 _ hy).1
+    exact (hnorm g g.2 _ hy).1
   have hHcard : Nat.card H = orderOf x := by
     rw [hH, Nat.card_congr (Subgroup.subgroupOfEquivOfLe (Subgroup.zpowers_le.mpr hxQ)).toEquiv,
       Nat.card_zpowers]
@@ -447,7 +452,7 @@ theorem card_closure_pair_of_conj_inv {x w : G} (hw : w * x * w⁻¹ = x⁻¹)
         exact Subgroup.mem_zpowers wq
     have hwq2 : wq ^ 2 = 1 := by
       rw [hwq, ← QuotientGroup.mk_pow, QuotientGroup.eq_one_iff, hH, Subgroup.mem_subgroupOf]
-      simpa using hw2
+      exact hw2
     have hwq1 : wq ≠ 1 := by
       intro h
       rw [hwq, QuotientGroup.eq_one_iff, hH, Subgroup.mem_subgroupOf] at h

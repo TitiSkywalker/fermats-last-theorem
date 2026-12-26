@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalParametrix_continuous_fourier_and_contDiffOn_compl_zero_of_norm_iteratedFDeriv_le
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem norm_dirD_le (n : ℕ) (a : V) (ξ : V) :
     ‖dirD r n a ξ‖ ≤ ‖iteratedFDeriv ℝ n r ξ‖ * ‖a‖ ^ n := by
   unfold dirD
   have := (iteratedFDeriv ℝ n r ξ).le_opNorm (fun _ => a)
-  simpa [Finset.prod_const] using this
+  simpa using this
 
 include hr in
 theorem continuous_dirD (n : ℕ) (a : V) : Continuous (dirD r n a) := by
@@ -52,7 +58,7 @@ theorem integrable_pow_mul_dirD (n i : ℕ) (hi : i ≤ n) (a : V) (hrm : AEStro
     have : (i : ℝ) ≤ n := by exact_mod_cast hi
     linarith
   have hint := (integrable_one_add_norm (E := V) (μ := volume) hexp).const_mul (C * ‖a‖ ^ n)
-  refine hint.mono' (by exact (continuous_norm.pow i).aestronglyMeasurable.mul hrm.norm)
+  refine hint.mono' ((continuous_norm.pow i).aestronglyMeasurable.mul hrm.norm)
     (Filter.Eventually.of_forall fun ξ => ?_)
   rw [Real.norm_of_nonneg (by positivity)]
   have h1 : ‖dirD r n a ξ‖ ≤ C * (1 + ‖ξ‖) ^ (-(s + n)) * ‖a‖ ^ n :=
@@ -105,7 +111,7 @@ theorem fourier_dirD (n : ℕ) (a x : V) :
     rw [fourier_continuousMultilinearMap_apply (integrable_iteratedFDeriv hr hs hb n)]
   rw [h1, hF]
   simp only [VectorFourier.fourierPowSMulRight_apply, Finset.prod_const, Finset.card_univ,
-    Fintype.card_fin, smul_eq_mul]
+    Fintype.card_fin]
   change (-(2 * ↑π * Complex.I)) ^ n * ((-⟪x, a⟫_ℝ) ^ n • 𝓕 r x) = _
   rw [Complex.real_smul]
   push_cast
@@ -133,7 +139,7 @@ theorem contDiffOn_slice (n : ℕ) (a : V) :
     apply pow_ne_zero
     have hπ : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
     have hxa : (((⟪x, a⟫_ℝ : ℝ)) : ℂ) ≠ 0 := by exact_mod_cast hx
-    simp [hπ, Complex.I_ne_zero, hxa]
+    simp [hπ, hxa]
   have hg : ContDiffOn ℝ (n : ℕ∞)
       (fun x => ((2 * π * Complex.I * ((⟪x, a⟫_ℝ : ℝ) : ℂ)) ^ n)⁻¹ * 𝓕 (dirD r n a) x) U :=
     (hφ.contDiffOn.inv hφne).mul (contDiff_fourier_dirD hr hs hb n a).contDiffOn

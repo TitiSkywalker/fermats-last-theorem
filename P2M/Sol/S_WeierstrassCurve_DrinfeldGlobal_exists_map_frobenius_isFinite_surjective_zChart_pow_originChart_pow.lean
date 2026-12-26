@@ -1,18 +1,21 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Theorems.Thm_WeierstrassProjModel_exists_isCoefficientHom
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
-import Theorems.Thm_AlgebraicGeometry_exists_frobenius_over_zmodp
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_zChartIota_comp_projMap_eq_specMap_comp_zChartIota
-import Theorems.Thm_WeierstrassProjModel_exists_yChartAway_equiv_coordinateRing
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isFinite_locallyOfFinitePresentation_surjective_of_comp_projMap_eq_frobenius_of_zChart_pow_originChart_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Theorems.Thm_WeierstrassProjModel_exists_isCoefficientHom
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
+public import Theorems.Thm_AlgebraicGeometry_exists_frobenius_over_zmodp
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_zChartIota_comp_projMap_eq_specMap_comp_zChartIota
+public import Theorems.Thm_WeierstrassProjModel_exists_yChartAway_equiv_coordinateRing
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isFinite_locallyOfFinitePresentation_surjective_of_comp_projMap_eq_frobenius_of_zChart_pow_originChart_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_exists_map_frobenius_isFinite_surjective_zChart_pow_originChart_pow
 
 set_option autoImplicit false
@@ -190,7 +193,7 @@ theorem exists_originChartIota_comp_projMap_eq_specMap_comp_originChartIota
         Proj.awayι (projModelGradingCR (W.map f)) s hs one_pos ≫ Proj.map φ hφ =
           Spec.map (CommRingCat.ofHom a) ≫ originChartι W ∧
         a (xOverY W) = Away.mk (projModelGradingCR (W.map f)) hs 1 (coord (W.map f) 0)
-          (by simpa using coord_mem (W.map f) 0) ∧
+          (coord_mem (W.map f) 0) ∧
         a (zOverY W) = Away.mk (projModelGradingCR (W.map f)) hs 1 (coord (W.map f) 2)
           (by simpa using coord_mem (W.map f) 2) := by
     intro s hs e
@@ -330,7 +333,7 @@ theorem originChart_ringHom_ext {T : Type} [CommRing T] (V : WeierstrassCurve.Pr
     intro i
     first
       | simpa [RingHom.comp_apply] using hv i
-      | (simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]; exact hv i)
+      | (simp only [RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]; exact hv i)
       | exact hv i
 
 theorem kwYChartEval_mk_one {T : Type} [CommRing T] (W : WeierstrassCurve T) (i : Fin 3) (hi : i ≠ 1)

@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_BcWeight
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_BcWeight
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_agrees_formalBaseChange_twist
 
 set_option autoImplicit false
@@ -10,7 +16,7 @@ private theorem ta_sq {R : Type*} [CommRing R] (A : Matrix (Fin 2) (Fin 2) R) :
     A * A = A.trace • A - A.det • (1 : Matrix (Fin 2) (Fin 2) R) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
+    simp [Matrix.mul_apply, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
 
 private theorem ta_pow_add_two {R : Type*} [CommRing R] (A : Matrix (Fin 2) (Fin 2) R) (k : ℕ) :
     A ^ (k + 2) = A.trace • A ^ (k + 1) - A.det • A ^ k := by
@@ -18,7 +24,7 @@ private theorem ta_pow_add_two {R : Type*} [CommRing R] (A : Matrix (Fin 2) (Fin
 
 private theorem ta_satakePow_trace_det {R : Type*} [CommRing R] (A : Matrix (Fin 2) (Fin 2) R) :
     ∀ k : ℕ, satakePow k A.trace A.det = (A ^ k).trace
-  | 0 => by simp [Matrix.trace_one]
+  | 0 => by simp
   | 1 => by simp
   | (k + 2) => by
     rw [satakePow_add_two, ta_satakePow_trace_det A (k + 1), ta_satakePow_trace_det A k,
@@ -28,10 +34,10 @@ private def ta_companion {R : Type*} [CommRing R] (s e : R) : Matrix (Fin 2) (Fi
   !![0, -e; 1, s]
 
 private theorem ta_trace_companion {R : Type*} [CommRing R] (s e : R) : (ta_companion s e).trace = s := by
-  simp [ta_companion, Matrix.trace_fin_two]
+  simp [ta_companion]
 
 private theorem ta_det_companion {R : Type*} [CommRing R] (s e : R) : (ta_companion s e).det = e := by
-  simp [ta_companion, Matrix.det_fin_two]
+  simp [ta_companion]
 
 private theorem ta_satakePow_eq_trace_companion_pow {R : Type*} [CommRing R] (k : ℕ) (s e : R) :
     satakePow k s e = (ta_companion s e ^ k).trace := by

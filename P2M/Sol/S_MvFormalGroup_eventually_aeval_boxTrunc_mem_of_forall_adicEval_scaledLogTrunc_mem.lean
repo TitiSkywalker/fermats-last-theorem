@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_eventually_aeval_boxTrunc_mem_of_forall_adicEval_scaledLogTrunc_mem
 
 set_option autoImplicit false
@@ -142,7 +148,7 @@ include hFp hFp0 in
 
 theorem rho_nthSeries (n : ℕ) (i : Fin d) : rho p (F.nthSeries n i) = (p : 𝓞) • Hp Fp n i := by
   induction n generalizing i with
-  | zero => simp [MvFormalGroup.nthSeries_zero, Hp_zero]
+  | zero => simp [Hp_zero]
   | succ n ih =>
     rw [MvFormalGroup.nthSeries_succ, Hp_succ]
     dsimp only
@@ -355,7 +361,7 @@ theorem exists_adicEval_sub_psum_mem [Finite σ] (J : Ideal R) [IsAdicComplete J
   obtain ⟨T₀, hT₀⟩ := hev
   refine ⟨T₀, fun T hT => ?_⟩
   have h := hT₀ T hT
-  simp only [Set.mem_image, SetLike.mem_coe] at h
+  simp only [Set.mem_image] at h
   obtain ⟨z, hz, hzT⟩ := h
   rw [heq, show psum x T S = ∑ m ∈ T, coeff m S • m.prod (fun s e => x s ^ e) from rfl, ← hzT,
     sub_add_cancel_left]
@@ -412,7 +418,7 @@ theorem exists_N1 {q : ℕ} (hq : 2 ≤ q) (A₀ v : ℕ) : ∃ N₁ : ℕ, ∀ 
     _ ≤ A₀ * (M + A) + A₀ * v * (M + A) := Nat.add_le_add_left (Nat.mul_le_mul_left _ hMA) _
     _ < A₀ * (M + A) + A₀ * v * (M + A) + (M + A) := by omega
     _ = A * (M + A) := by rw [hA]; ring
-    _ ≤ (M + 1) * (A + 1) := by nlinarith
+    _ ≤ (M + 1) * (A + 1) := by linarith
     _ ≤ 2 ^ M * 2 ^ A := Nat.mul_le_mul h2 h1
     _ = 2 ^ (M + A) := (pow_add 2 M A).symm
     _ ≤ q ^ (M + A) := Nat.pow_le_pow_left hq _

@@ -1,10 +1,14 @@
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Polynomial.Monic
-import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.Algebra.BigOperators.Fin
-import P2M.Util
-import P2M.Sol.S_ModularCurve_CharPModel_exists_monic_eval2_inv_mul_inv_pow_eq_zero
+module
+public import Mathlib.Algebra.Polynomial.Reverse
+public import Mathlib.Algebra.Polynomial.Monic
+public import Mathlib.Algebra.Polynomial.Bivariate
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_CharPModel_exists_monic_eval2_inv_mul_inv_pow_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

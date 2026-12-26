@@ -1,6 +1,11 @@
-import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-import Mathlib
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_summable_heightOneSpectrum_tsum_pow_mul_absNorm_rpow_neg_rat
 
 set_option autoImplicit false

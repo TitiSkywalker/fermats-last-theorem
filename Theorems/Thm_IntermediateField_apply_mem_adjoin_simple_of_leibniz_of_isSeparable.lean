@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_IntermediateField_apply_mem_adjoin_simple_of_leibniz_of_isSeparable
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_IntermediateField_apply_mem_adjoin_simple_of_leibniz_of_isSeparable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 theorem IntermediateField.apply_mem_adjoin_simple_of_leibniz_of_isSeparable
     {K L : Type*} [Field K] [Field L] [Algebra K L]

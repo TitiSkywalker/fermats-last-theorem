@@ -1,10 +1,13 @@
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.FieldTheory.Fixed
-import Mathlib.FieldTheory.Galois.NormalBasis
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Algebra.BigOperators.Pi
-import P2M.Util
+module
+public import Mathlib.RingTheory.Valuation.RamificationGroup
+public import Mathlib.FieldTheory.Fixed
+public import Mathlib.FieldTheory.Galois.NormalBasis
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aLocalCFT_decompositionSubgroup_exists_integralNormalBasis
 
 set_option autoImplicit false
@@ -139,10 +142,10 @@ theorem det_conjMatrix_ne_zero {α : L} (hα : IsNB A, α) : (conjMatrix K A α)
   apply (nbasis A hα).ext
   intro σ
   have := congr_fun hg σ
-  simp only [Finset.sum_apply, Pi.smul_apply, Matrix.row, conjMatrix, Matrix.of_apply,
+  simp only [Finset.sum_apply, Pi.smul_apply, Matrix.row, Matrix.of_apply,
     smul_eq_mul, Pi.zero_apply] at this
   simp only [LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply, AlgHom.toLinearMap_apply,
-    LinearMap.zero_apply, nbasis_apply, smul_eq_mul, mul_smul] at this ⊢
+    LinearMap.zero_apply, nbasis_apply, mul_smul] at this ⊢
   exact this
 
 theorem smul_det_conjMatrix (α : L) (t : G) :
@@ -170,7 +173,7 @@ theorem det_mul_repr_mem {α : L} (hαA : α ∈ A) (hα : IsNB A, α) {a : L} (
     rfl
   have hWc : W *ᵥ cv = v := by
     funext ρ
-    simp only [hv, Matrix.mulVec, dotProduct, hW, conjMatrix, Matrix.of_apply, hcv]
+    simp only [hv, Matrix.mulVec, dotProduct, hW, conjMatrix, Matrix.of_apply]
     conv_rhs => rw [← hsum, Finset.smul_sum]
     refine Finset.sum_congr rfl fun σ _ => ?_
     rw [smul_mul', smul_coe_fixed, mul_smul, mul_comm]
@@ -179,7 +182,7 @@ theorem det_mul_repr_mem {α : L} (hαA : α ∈ A) (hα : IsNB A, α) {a : L} (
   have hσ := congr_fun hadj σ
   simp only [Pi.smul_apply, smul_eq_mul] at hσ
   rw [← hσ]
-  simp only [Matrix.mulVec, dotProduct]
+  simp only [Matrix.mulVec]
   exact sum_mem fun ρ _ => mul_mem (adjugate_conjMatrix_mem A hαA σ ρ) (smul_mem K A ρ ha)
 
 theorem main {α : L} (hαA : α ∈ A) (hα : IsNB A, α) :

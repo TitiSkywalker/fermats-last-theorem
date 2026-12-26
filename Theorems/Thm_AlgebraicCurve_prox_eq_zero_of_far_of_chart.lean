@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_ChordalProximity
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_prox_eq_zero_of_far_of_chart
+module
+public import Definitions.Def_AlgebraicCurve_ChordalProximity
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_prox_eq_zero_of_far_of_chart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicCurve
 

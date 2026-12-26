@@ -1,8 +1,13 @@
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_IharaIota
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
-import P2M.Util
+module
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_IharaIota
+public import Mathlib.RingTheory.Int.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_heckeOperatorHom_pullback_iota0
 
 set_option autoImplicit false
@@ -214,7 +219,7 @@ theorem iota0_inv_mul_apply (h : Gamma0 (N * q)) (γ : Gamma0 N) :
   simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv,
     Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
     Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.empty_val']
   ring
 
 end Detection

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VeluOrderTwo
-import Theorems.Thm_WeierstrassCurve_veluQuotient2_Delta_eq
-import Theorems.Thm_WeierstrassCurve_veluGx_ne_zero_of_two_torsion
-import Theorems.Thm_WeierstrassCurve_velu2QuadDisc_ne_zero_of_two_torsion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VeluOrderTwo
+public import Theorems.Thm_WeierstrassCurve_veluQuotient2_Delta_eq
+public import Theorems.Thm_WeierstrassCurve_veluGx_ne_zero_of_two_torsion
+public import Theorems.Thm_WeierstrassCurve_velu2QuadDisc_ne_zero_of_two_torsion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_veluQuotient2_Delta_ne_zero
 
 open WeierstrassCurve WeierstrassCurve.Affine in

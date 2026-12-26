@@ -1,26 +1,25 @@
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_NumberField_AdelicLevel
-import Mathlib
-import Theorems.Thm_AutomorphicForm_exists_mem_maximalCompactAt_mul_mem_maximalCompactAway_eq
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_ArchType
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Theorems.Thm_AutomorphicForm_exists_mem_maximalCompactAt_mul_mem_maximalCompactAway_eq
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+public import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_RankinSelberg_exists_finset_norm_whittakerCoefficient_sq_mul_norm_section_le_shell_indicator_of_shell_surgery_of_section_law
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -551,13 +550,13 @@ theorem centralScalar_coe_eq (z : (AdeleRing (𝓞 F) F)ˣ) :
     ((centralScalar (𝓞 F) F z : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) =
       !![(z : AdeleRing (𝓞 F) F), 0; 0, (z : AdeleRing (𝓞 F) F)] := by
   change Matrix.scalar (Fin 2) (z : AdeleRing (𝓞 F) F) = _
-  exact (Matrix.eta_fin_two _).trans (by simp [Matrix.scalar_apply, Matrix.diagonal])
+  exact (Matrix.eta_fin_two _).trans (by simp [Matrix.scalar_apply])
 
 theorem diagOne_mul_centralScalar (t z : (AdeleRing (𝓞 F) F)ˣ) :
     diagOne t * centralScalar (𝓞 F) F z = centralScalar (𝓞 F) F z * diagOne t := by
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, centralScalar_coe_eq, diagOne_coe_eq, Matrix.mul_fin_two, Matrix.mul_fin_two]
-  simp only [mul_one, mul_zero, one_mul, zero_mul, add_zero, zero_add, mul_comm]
+  simp only [mul_zero, one_mul, zero_mul, add_zero, zero_add, mul_comm]
 
 end RS27T2
 
@@ -682,7 +681,7 @@ theorem RS27.torus_at_S
   have hlam_arch : glArch (𝓞 F) F lam = 1 := by
     apply Units.ext; ext i j
     rw [hent1, hlam_coe, Units.val_one]
-    fin_cases i <;> fin_cases j <;> simp [hγ1] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp <;> rfl
   have hlam_off : ∀ w : HeightOneSpectrum (𝓞 F), w ∉ S → finComponent (𝓞 F) F w (glFin (𝓞 F) F lam) = 1 := by
     intro w hw
     apply Units.ext; ext i j
@@ -789,7 +788,7 @@ theorem RS27.torus_at_S
   have hdz := RS27T2.diagOne_mul_centralScalar F
 
   have hkβ : k = karch * βm * lam := by
-    rw [hβm, hkarch]; simp only [mul_assoc, inv_mul_cancel, inv_mul_cancel_left, mul_one]
+    rw [hβm, hkarch]; simp only [mul_assoc, inv_mul_cancel, mul_one]
   have hmain : ∀ t : (AdeleRing (𝓞 F) F)ˣ,
       W (diagOne t * k) = ψ ((t : (AdeleRing (𝓞 F) F)) * βad) * ((ω t₂ : ℂˣ) : ℂ) *
         W (diagOne (t * (t₁ * t₂⁻¹)) * karch) := by
@@ -877,7 +876,7 @@ theorem T2_unipotentGL2_algebraMap_eq_globalPoints (K : Type) [Field K] [NumberF
     unipotentGL2 (algebraMap K (AdeleRing (𝓞 K) K) β) = globalPoints (𝓞 K) K (unipotentGL2 β) := by
   refine Units.ext ?_
   ext i j
-  simp only [unipotentGL2_coe, globalPoints, Matrix.GeneralLinearGroup.map_apply, RingHom.mapMatrix_apply,
+  simp only [globalPoints, Matrix.GeneralLinearGroup.map_apply, RingHom.mapMatrix_apply,
     Matrix.map_apply]
   fin_cases i <;> fin_cases j <;> simp
 
@@ -953,7 +952,7 @@ theorem T2_torusNorm (K : Type) [Field K] [NumberField K] (S : Finset (HeightOne
     have h := AutomorphicForm.whittakerCoefficient_unipotentGL2_mul K D₀
       (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) (fun v => heckeGen (𝓞 K) K v) ψ hψ.principalInvariant
       x g (hper g) 1 u
-    simpa only [hW, hpins, map_one, one_mul] using h
+    simpa only [hW, map_one, one_mul] using h
 
   have hZ : ∀ (z : (AdeleRing (𝓞 K) K)ˣ) (g : AdelicGL2 (𝓞 K) K),
       W (centralScalar (𝓞 K) K z * g) = ((ω z : ℂˣ) : ℂ) * W g := by

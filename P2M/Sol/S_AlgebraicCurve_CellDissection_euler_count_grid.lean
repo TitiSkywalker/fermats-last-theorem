@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CellDissection_euler_count_grid
 
 set_option autoImplicit false
@@ -51,5 +57,4 @@ theorem solution (n J K np nc : ℕ) (g : ℤ) (hJK : np + nc = J * K)
     2 * ((n : ℤ) * ((J + 1) * (K + 1) + J * K + K)) -
         ((6 * n * np : ℤ) + (∑ b, ∑ w, (6 * ec b w : ℤ)) + ∑ q, ((ep q : ℤ) * (2 * J + 4 * K))) +
         2 * ((n * np : ℤ) + (∑ b, (Fintype.card (fib b) : ℤ)) + Fintype.card ιp) =
-      2 * (2 - 2 * g) := by
-  exact EulerGridCount.euler_count_grid (n := n) (J := J) (K := K) (np := np) (nc := nc) (g := g) (hJK := hJK) (ιc := ιc) (hnc := hnc) (fib := fib) (ec := ec) (hec := hec) (ιp := ιp) (ep := ep) (hep := hep) (hRH := hRH)
+      2 * (2 - 2 * g) := EulerGridCount.euler_count_grid (n := n) (J := J) (K := K) (np := np) (nc := nc) (g := g) (hJK := hJK) (ιc := ιc) (hnc := hnc) (fib := fib) (ec := ec) (hec := hec) (ιp := ιp) (ep := ep) (hep := hep) (hRH := hRH)

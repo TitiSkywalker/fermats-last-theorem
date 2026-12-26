@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_sum_slotFamilyCoeff_mul_prod_pow_mul_pow_eq_prod_eval_slotWord_div
+module
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_sum_slotFamilyCoeff_mul_prod_pow_mul_pow_eq_prod_eval_slotWord_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

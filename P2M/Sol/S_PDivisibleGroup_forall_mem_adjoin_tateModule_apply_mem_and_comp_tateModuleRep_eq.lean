@@ -1,13 +1,19 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import Theorems.Thm_PDivisibleGroup_tateModule_induced_mem_and_comm_and_add_and_comp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import Theorems.Thm_PDivisibleGroup_tateModule_induced_mem_and_comm_and_add_and_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_forall_mem_adjoin_tateModule_apply_mem_and_comp_tateModuleRep_eq
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 

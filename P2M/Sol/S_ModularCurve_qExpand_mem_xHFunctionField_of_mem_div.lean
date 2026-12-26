@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Theorems.Thm_ModularCurve_qExpand_image_intFormRatiosC_subset
-import Theorems.Thm_ModularCurve_exists_conj_mem_GammaH_div
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Theorems.Thm_ModularCurve_qExpand_image_intFormRatiosC_subset
+public import Theorems.Thm_ModularCurve_exists_conj_mem_GammaH_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpand_mem_xHFunctionField_of_mem_div
 
 set_option autoImplicit false

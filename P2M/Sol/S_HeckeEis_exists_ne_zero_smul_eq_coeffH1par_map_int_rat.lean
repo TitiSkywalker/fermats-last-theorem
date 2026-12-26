@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
-import Theorems.Thm_HeckeEis_binaryFormRepSL_neg_one_apply
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
+public import Theorems.Thm_HeckeEis_binaryFormRepSL_neg_one_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_ne_zero_smul_eq_coeffH1par_map_int_rat
 
 set_option autoImplicit false
@@ -345,8 +350,7 @@ theorem Gamma_le_Gamma0 (N : ℕ) : Gamma N ≤ Gamma0 N := fun _ hA => Gamma0_m
 theorem neg_one_mem_Gamma0 (N : ℕ) : (-1 : SL(2, ℤ)) ∈ Gamma0 N := by rw [Gamma0_mem]; simp
 
 theorem conj_T_zpow_mem_Gamma0 (N : ℕ) (δ : SL(2, ℤ)) : δ * ModularGroup.T ^ (N : ℤ) * δ⁻¹ ∈ Gamma0 N := by
-  have hTN : ModularGroup.T ^ (N : ℤ) ∈ Gamma N := by
-    simpa using CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
+  have hTN : ModularGroup.T ^ (N : ℤ) ∈ Gamma N := CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
   exact Gamma_le_Gamma0 N ((CongruenceSubgroup.Gamma_normal N).conj_mem _ hTN δ)
 
 scoped instance instGroupFG_Gamma0 (N : ℕ) [NeZero N] : Group.FG (Gamma0 N) := by
@@ -618,7 +622,7 @@ theorem main
 
     let M : AddSubgroup ↥(BinaryForm ℚ n) :=
       { carrier := {P | IsInt (P : MvPolynomial (Fin 2) ℚ)}
-        zero_mem' := by show IsInt ((0 : ↥(BinaryForm ℚ n)) : MvPolynomial (Fin 2) ℚ); simpa using IsInt.zero
+        zero_mem' := by show IsInt ((0 : ↥(BinaryForm ℚ n)) : MvPolynomial (Fin 2) ℚ); exact IsInt.zero
         add_mem' := by
           intro P Q hP hQ
           show IsInt ((P + Q : ↥(BinaryForm ℚ n)) : MvPolynomial (Fin 2) ℚ)

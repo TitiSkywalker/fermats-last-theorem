@@ -1,32 +1,26 @@
-import Theorems.Thm_AutomorphicForm_integral_mul_chiDet_eq_prod_sum_localChar_mul_integral_of_isSemiLocalFactorization
-import Theorems.Thm_AutomorphicForm_setIntegral_chiDet_sigmaAdelicAct_mul_chiDet_inv_eq_zero_of_isFundamentalDomain_slab
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_chiDet_le_of_mem_setOf_ideleNorm_det_inter_iUnion_image_centreCutSiegelSet
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Theorems.Thm_NumberField_TateGlobal_sum_localChar_det_heckeWord_eq_pow_mul_pow_of_isUnramifiedCharAt
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_PlaceTransport
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_integral_mul_chiDet_eq_prod_sum_localChar_mul_integral_of_isSemiLocalFactorization
+public import Theorems.Thm_AutomorphicForm_setIntegral_chiDet_sigmaAdelicAct_mul_chiDet_inv_eq_zero_of_isFundamentalDomain_slab
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_chiDet_le_of_mem_setOf_ideleNorm_det_inter_iUnion_image_centreCutSiegelSet
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+public import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
+public import Theorems.Thm_NumberField_TateGlobal_sum_localChar_det_heckeWord_eq_pow_mul_pow_of_isUnramifiedCharAt
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_exists_atomic_forall_integrableOn_and_tendsto_setIntegral_lambdaT_finsum_twistedConvOp_chiDet_mul_chiDet_inv
@@ -340,7 +334,7 @@ theorem diagOne_mem_localIntegralSet {w : HeightOneSpectrum (𝓞 L)} {t : (w.ad
   · rw [AdelicLevel.diagOne_coe_apply]
     fin_cases i <;> fin_cases j <;> simp [ht, zero_mem, one_mem]
   · rw [← map_inv, AdelicLevel.diagOne_coe_apply]
-    fin_cases i <;> fin_cases j <;> simp [ht'', zero_mem, one_mem]
+    fin_cases i <;> fin_cases j <;> simp [ht'', one_mem]
 
 theorem det_diagOne {A : Type*} [CommRing A] (z : Aˣ) :
     Matrix.GeneralLinearGroup.det (AdelicLevel.diagOne z) = z := by
@@ -399,7 +393,7 @@ theorem emb_diagOne_mem_levelOne (N : Ideal (𝓞 L)) {w : HeightOneSpectrum (�
       intro s hs
       refine ⟨fun i j => ?_, ?_, ?_⟩
       · rw [AdelicLevel.diagOne_coe_apply]
-        fin_cases i <;> fin_cases j <;> simp [hs, zero_mem, one_mem]
+        fin_cases i <;> fin_cases j <;> simp [hs, one_mem]
       · rw [AdelicLevel.diagOne_coe_apply]
         simp
       · rw [AdelicLevel.diagOne_coe_apply]
@@ -629,7 +623,7 @@ omit [NumberField K] [NumberField L] in
 theorem under_smul (σ : L ≃ₐ[K] L) (w : HeightOneSpectrum (𝓞 L)) :
     HeightOneSpectrum.under (𝓞 K) (σ • w) = HeightOneSpectrum.under (𝓞 K) w := by
   refine HeightOneSpectrum.ext (Ideal.ext fun a => ?_)
-  simp only [HeightOneSpectrum.under_asIdeal, Ideal.under_def, Ideal.mem_comap]
+  simp only [HeightOneSpectrum.under_asIdeal, Ideal.mem_comap]
   rw [NumberField.PlaceTransport.mem_smul_asIdeal_iff]
   have : σ⁻¹ • algebraMap (𝓞 K) (𝓞 L) a = algebraMap (𝓞 K) (𝓞 L) a := by
     refine RingOfIntegers.ext ?_
@@ -1331,7 +1325,7 @@ theorem solution
         have hnP : ¬ P χ := fun h => hχ' (Finset.mem_filter.mpr ⟨hχ.1, h⟩)
         rw [hzero χ hχ.1 hχ.2 hnP, zero_mul]
     rw [h2, add_zero, h3, h4]
-    simp only [hAval, dif_pos hfin, hκ, ← hsχ, hmonoW]
+    simp only [hAval, dif_pos hfin, hκ, ← hsχ]
     rw [Finset.mul_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun χ _ => ?_
     ring

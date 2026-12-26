@@ -1,8 +1,12 @@
-import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
-import Mathlib.RingTheory.Ideal.Span
-import Mathlib.Algebra.Group.Subgroup.Lattice
-import P2M.Util
+module
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MonoidAlgebra_ker_counitAlgHom_eq_span_of_closure_eq_top
 
 set_option autoImplicit false

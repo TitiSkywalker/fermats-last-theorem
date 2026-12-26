@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_comap_fixedField_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_henselianLocalRing_comap_fixedField_inertiaSubgroupIn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_comap_fixedField_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_henselianLocalRing_comap_fixedField_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_dvr_henselian_inertiaField_of_liesOverPrime
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
@@ -60,7 +65,7 @@ theorem exists_dvr_inertiaField (ℓ : ℕ) (hℓ : ℓ.Prime) (B : ValuationSub
     have hnF0 : ((n : ℕ) : ↥F) ≠ 0 := by
       intro h0; apply hn0
       have := congrArg (algebraMap ↥F (AlgebraicClosure ℚ)) h0
-      simpa using this
+      exact this
 
     have hinvB : ((n : ℕ) : AlgebraicClosure ℚ)⁻¹ ∈ B := by
       obtain ⟨u, hu⟩ := huB

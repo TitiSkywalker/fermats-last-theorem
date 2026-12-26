@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_module_finite_residueField_restrict
 
 set_option autoImplicit false
@@ -73,7 +79,7 @@ private theorem _root_.AlgebraicCurve.Place.linearIndependent_of_residue {n : �
   have hcmem : ∀ i, g i / g j ∈ v.toValuationSubring := by
     intro i
     rcases eq_or_ne (g i) 0 with h0 | h0
-    · simp [h0, zero_div]
+    · simp [h0]
     · refine v.mem_of_ord_nonneg' (div_ne_zero h0 hgj) ?_
       have hle := hjmin i (by simp [hT, h0])
       rw [div_eq_mul_inv, v.ord_mul h0 (inv_ne_zero hgj), v.ord_inv]

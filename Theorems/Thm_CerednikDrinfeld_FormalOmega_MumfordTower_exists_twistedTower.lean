@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_MumfordTower
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_FormalOmega_MumfordTower_exists_twistedTower
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordTower
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_FormalOmega_MumfordTower_exists_twistedTower
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

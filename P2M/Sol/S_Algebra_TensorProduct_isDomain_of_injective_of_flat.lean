@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_TensorProduct_isDomain_of_injective_of_flat
 
 set_option autoImplicit false
@@ -17,7 +23,7 @@ theorem solution
     have h := Module.Flat.lTensor_preserves_injective_linearMap (M := k) f.toLinearMap hf
     intro x y hxy
     apply h
-    simp [g, LinearMap.lTensor] at hxy
+    simp [g] at hxy
     exact hxy
 
   haveI : Nontrivial (k ⊗[R] A) := g.toRingHom.domain_nontrivial

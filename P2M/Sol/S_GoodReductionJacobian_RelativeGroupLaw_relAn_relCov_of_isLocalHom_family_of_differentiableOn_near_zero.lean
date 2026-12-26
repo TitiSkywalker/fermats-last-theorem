@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_coe_nsmul_eq_comp_schemeNsmul
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_exists_relChart_differentiableOn_appLE_of_analyticChart
-import Theorems.Thm_Algebra_ker_smul_top_sup_span_kaehlerDifferentialD_eq_top_of_bijOn_of_differentiableOn
-import Theorems.Thm_Complex_contDiffOn_one_of_differentiableOn_pi
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_coe_nsmul_eq_comp_schemeNsmul
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_exists_relChart_differentiableOn_appLE_of_analyticChart
+public import Theorems.Thm_Algebra_ker_smul_top_sup_span_kaehlerDifferentialD_eq_top_of_bijOn_of_differentiableOn
+public import Theorems.Thm_Complex_contDiffOn_one_of_differentiableOn_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_relAn_relCov_of_isLocalHom_family_of_differentiableOn_near_zero
 attribute [-instance] PresheafOfModules.ExteriorPower.instModulePresheafAb
 attribute [-simp] AlgebraicGeometry.Scheme.Hom.kaehlerPresheaf_obj PresheafOfModules.exteriorPower_map_ιMulti PresheafOfModules.ExteriorPower.appₗ_apply AlgebraicGeometry.Scheme.Modules.exteriorPower_obj RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -265,7 +270,7 @@ theorem exists_continuousLinearEquiv_hasFDerivAt_prodMk_fst
     have hb : b - b' = 0 := by
       apply hinj
       rw [map_zero]
-      simpa [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply] using this
+      simpa [ContinuousLinearMap.inr_apply] using this
     rw [sub_eq_zero.1 hb]
   have hker : LinearMap.ker (Φ' : (ℂ × E') →ₗ[ℂ] (ℂ × E')) = ⊥ := LinearMap.ker_eq_bot.2 hinjΦ
   have hrange : LinearMap.range (Φ' : (ℂ × E') →ₗ[ℂ] (ℂ × E')) = ⊤ :=
@@ -583,7 +588,7 @@ theorem exists_continuousLinearEquiv_hasFDerivAt_prodMk_fst
     have hb : b - b' = 0 := by
       apply hinj
       rw [map_zero]
-      simpa [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply] using this
+      simpa [ContinuousLinearMap.inr_apply] using this
     rw [sub_eq_zero.1 hb]
   have hker : LinearMap.ker (Φ' : (ℂ × E') →ₗ[ℂ] (ℂ × E')) = ⊥ := LinearMap.ker_eq_bot.2 hinjΦ
   have hrange : LinearMap.range (Φ' : (ℂ × E') →ₗ[ℂ] (ℂ × E')) = ⊤ :=
@@ -897,9 +902,9 @@ theorem relSurj
   obtain ⟨p, hpN, hpΦ⟩ := hθball hclose_v
 
   have hp1 : p.1 = σ t := by
-    have := congrArg Prod.fst hpΦ; simpa [Φ] using this
+    have := congrArg Prod.fst hpΦ; simpa using this
   have hp2 : Gv p = v := by
-    have := congrArg Prod.snd hpΦ; simpa [Φ] using this
+    have := congrArg Prod.snd hpΦ; simpa using this
   have hpT : ((σ t, p.2) : ℂ × (Fin 2 → ℂ)) ∈ T := by
     have : p ∈ T := hball₁ (Metric.ball_subset_ball (min_le_right _ _) hpN)
     rwa [show p = (σ t, p.2) from Prod.ext hp1 rfl] at this
@@ -979,7 +984,7 @@ theorem eq_comp_section_of_mem_range {S G : Scheme.{u}} (f : G ⟶ S) (e : S ⟶
 
   have hfe : ∀ y : S, f.base (e.base y) = y := fun y => by
     have := congrArg (fun g : S ⟶ S => g.base y) he
-    simpa using this
+    exact this
   obtain ⟨y', hy'⟩ := hq
   have h₁ : q.base pt = u.base pt := by
     show q.base pt = e.base (f.base (q.base pt))

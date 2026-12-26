@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_baseChange_of_field
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_baseChange_of_field
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_of_isPullback
 attribute [-simp] AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -78,7 +83,7 @@ theorem connectedSpace_of_field {k : Type u} [Field k] {B : Scheme.{u}} {fk : B 
   obtain ⟨s⟩ : Nonempty ↥(Spec (CommRingCat.of k)) := inferInstance
   have hs : fk.base ⁻¹' {s} = Set.univ := by
     ext x
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_univ, iff_true]
+    simp only [Set.mem_singleton_iff, Set.mem_univ, iff_true]
     exact Subsingleton.elim _ _
   have h := hB.connectedFibres s
   rw [hs] at h

@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_CartierDuality
-import Definitions.Def_PDivisibleGroup_CharacterDifferential
-import Definitions.Def_PDivisibleGroup_CompletedPoints
-import P2M.Util
-import P2M.Sol.S_PDivisibleGroup_CartierDuality_exists_addMonoidHom_tangentSpace_cpoints_pair_eq_sum_pow_of_ker_cotangentModuleProj_eq
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_CartierDuality
+public import Definitions.Def_PDivisibleGroup_CharacterDifferential
+public import Definitions.Def_PDivisibleGroup_CompletedPoints
+public import P2M.Util
+public import P2M.Sol.S_PDivisibleGroup_CartierDuality_exists_addMonoidHom_tangentSpace_cpoints_pair_eq_sum_pow_of_ker_cotangentModuleProj_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

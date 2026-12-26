@@ -1,10 +1,13 @@
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.FieldTheory.Finite.GaloisField
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.Algebra.Ring.GeomSum
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_FLTPrelim_Ramification
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_tameCharacter_eq_one_iff_apply_eq_and_conj_mem_and_exists_apply_eq_of_pow_sq_sub_one_eq
 
 set_option autoImplicit false
@@ -69,7 +72,7 @@ theorem valuation_sub_lt_one_of_mem_inertiaSubgroupIn {K L : Type*} [Field K] [F
   have hres : residue A (t • (⟨x, hx⟩ : A)) = residue A ⟨x, hx⟩ := by
     rw [ResidueField.residue_smul]
     have := RingEquiv.congr_fun hker (residue A ⟨x, hx⟩)
-    simpa using this
+    exact this
   have hmax : t • (⟨x, hx⟩ : A) - ⟨x, hx⟩ ∈ maximalIdeal A := by
     rw [← residue_eq_zero_iff, map_sub, hres, sub_self]
   have := (ValuationSubring.valuation_lt_one_iff _ _).mp hmax
@@ -112,7 +115,7 @@ theorem residue_natCast_eq_zero_of_liesOverPrime {L : Type*} [Field L] (A : Valu
     rw [this]; exact hA
   have h2 : (q : A) ∈ maximalIdeal A := ValuationSubring.coe_mem_nonunits_iff.mp h1
   have h3 : residue A (q : A) = 0 := (residue_eq_zero_iff _).mpr h2
-  simpa using h3
+  exact h3
 
 theorem natCast_sq_sub_one_ne_zero_of_liesOverPrime {L : Type*} [Field L]
     (A : ValuationSubring L) {q : ℕ} (hq : q.Prime) (hA : A.LiesOverPrime q) :
@@ -198,7 +201,7 @@ theorem tameCharacter_eq_one_iff (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] Algebrai
     have h2 := (residue_eq_zero_iff _).mp h1
     have h3 : P.valuation (τ π / π - 1) < 1 := by
       have := (ValuationSubring.valuation_lt_one_iff _ _).mp h2
-      simpa using this
+      exact this
     have h4 := eq_one_of_pow_eq_one_of_valuation_sub_one_lt_one P (sq_sub_one_ne_zero q)
       (div_pow_eq_one q π hπ τ) (natCast_sq_sub_one_ne_zero_of_liesOverPrime P hq.out hP) h3
     rwa [div_eq_one_iff_eq hπ0] at h4

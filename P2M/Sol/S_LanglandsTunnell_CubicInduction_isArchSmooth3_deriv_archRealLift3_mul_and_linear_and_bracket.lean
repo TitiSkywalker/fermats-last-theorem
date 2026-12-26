@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isArchSmooth3_deriv_archRealLift3_mul_and_linear_and_bracket
 
 set_option autoImplicit false
@@ -127,7 +133,7 @@ theorem lift_mul_eq_mul_lift_conjE (g : AdelicGL 3 (𝓞 ℚ) ℚ) (e : E33) (he
   refine Prod.ext ?_ ?_
   · change AdelicLevel.adeleArch (𝓞 ℚ) ℚ ((archMatrixInclN (Fin 3) ℚ (realM e) * ((g : AdelicGL 3 (𝓞 ℚ) ℚ) : MA)) i j) =
       AdelicLevel.adeleArch (𝓞 ℚ) ℚ ((((g : AdelicGL 3 (𝓞 ℚ) ℚ) : MA) * archMatrixInclN (Fin 3) ℚ (realM (conjE g e))) i j)
-    simp only [Matrix.mul_apply, map_sum, map_mul, adeleArch_archMatrixInclN, hG]
+    simp only [Matrix.mul_apply, map_mul, adeleArch_archMatrixInclN, hG]
     rw [← Matrix.mul_apply, ← Matrix.mul_apply]
     change (realM (Matrix.of e) * AgM g) i j = (AgM g * realM (Matrix.of (conjE g e))) i j
     rw [hconj, ← mul_assoc, ← mul_assoc, AgM_mul_AgMinv, one_mul]
@@ -155,7 +161,7 @@ theorem idE_mem : idE ∈ invLocus := by
 def linX (X : E33) (s : ℝ) : E33 := fun a b => (if a = b then (1 : ℝ) else 0) + s * X a b
 
 theorem linX_eq (X : E33) (s : ℝ) : linX X s = idE + s • X := by
-  funext a b; simp [linX, idE, smul_eq_mul]
+  funext a b; simp [linX, idE]
 
 theorem continuous_linX (X : E33) : Continuous (linX X) := by
   have : linX X = fun s => idE + s • X := funext (linX_eq X)
@@ -256,7 +262,7 @@ theorem deriv_left_flow (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hsa : Whittake
     congr 1
     rw [conjE_linX]
     funext a b
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hv, mulE]
+    simp only [Pi.add_apply, Pi.smul_apply, hv, mulE]
     rw [show Matrix.of (idE + s • conjE g X) = 1 + s • Matrix.of (conjE g X) by rw [← of_idE]; rfl,
       Matrix.add_mul, Matrix.one_mul, Matrix.smul_mul, Matrix.add_apply, Matrix.smul_apply, Matrix.of_apply,
       smul_eq_mul]
@@ -297,7 +303,7 @@ theorem clause_ii (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hsa : WhittakerBlock
         + (β : ℂ) * deriv (fun s : ℝ => φ (WhittakerBlock.archRealLift3 (linX Y s) * g)) 0 := by
   rw [deriv_left_flow_zero φ hsa, deriv_left_flow_zero φ hsa, deriv_left_flow_zero φ hsa]
   have : (fun a' b' => α * X a' b' + β * Y a' b') = α • X + β • Y := by
-    funext a b; simp [smul_eq_mul]
+    funext a b; simp
   rw [this, conjE_add, conjE_smul, conjE_smul, map_add, map_smul, map_smul, Complex.real_smul, Complex.real_smul]
 
 theorem deriv_deriv_left_flows (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hsa : WhittakerBlock.IsArchSmooth3 φ)

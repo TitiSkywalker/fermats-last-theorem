@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_CohCarrier_Lower
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import Theorems.Thm_CohCarrier_heckeT_eq_smul_of_forall_mem_Gamma_apply_eq_zero_of_not_dvd
-import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
-import Theorems.Thm_CohCarrier_heckeT_iDeg_interchange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_CohCarrier_Lower
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import Theorems.Thm_CohCarrier_heckeT_eq_smul_of_forall_mem_Gamma_apply_eq_zero_of_not_dvd
+public import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
+public import Theorems.Thm_CohCarrier_heckeT_iDeg_interchange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_heckeT_eq_smul_of_forall_mem_Gamma_apply_eq_zero
 
 set_option autoImplicit false
@@ -133,9 +138,9 @@ theorem exists_crt (hcop : Nat.Coprime P M₁) (g : SL(2, ℤ)) :
   have h00 : (n : ℤ) ∣ (e * g 0 0 + f) - g₁ 0 0 :=
     (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [mapN_apply, Y] using hent 0 0)
   have h01 : (n : ℤ) ∣ (e * g 0 1) - g₁ 0 1 :=
-    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [mapN_apply, Y] using hent 0 1)
+    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [Y] using hent 0 1)
   have h10 : (n : ℤ) ∣ (e * g 1 0) - g₁ 1 0 :=
-    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [mapN_apply, Y] using hent 1 0)
+    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [Y] using hent 1 0)
   have h11 : (n : ℤ) ∣ (e * g 1 1 + f) - g₁ 1 1 :=
     (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [mapN_apply, Y] using hent 1 1)
   have hPn : (P : ℤ) ∣ n := by rw [hn]; push_cast; exact dvd_mul_right _ _
@@ -294,14 +299,14 @@ theorem uElt_mul (s t : ℤ) : uElt M H s * uElt M H t = uElt M H (s + t) := by
   apply Matrix.SpecialLinearGroup.ext
   intro i j
   rw [Subgroup.coe_mul, coe_uElt, coe_uElt, coe_uElt]
-  fin_cases i <;> fin_cases j <;> simp [uMat, Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+  fin_cases i <;> fin_cases j <;> simp [uMat, Matrix.mul_apply, add_comm]
 
 theorem uElt_zero : uElt M H 0 = 1 := by
   apply Subtype.ext
   apply Matrix.SpecialLinearGroup.ext
   intro i j
   rw [coe_uElt, Subgroup.coe_one]
-  fin_cases i <;> fin_cases j <;> simp [uMat]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem uElt_inv (t : ℤ) : (uElt M H t)⁻¹ = uElt M H (-t) := by
   rw [inv_eq_iff_mul_eq_one, uElt_mul, add_neg_cancel, uElt_zero]
@@ -340,7 +345,7 @@ theorem inv_mul_apply_01 (x y : SL(2, ℤ)) :
     (x⁻¹ * y : SL(2, ℤ)) 0 1 = x 1 1 * y 0 1 - x 0 1 * y 1 1 := by
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two,
     Matrix.mul_apply, Fin.sum_univ_two]
-  simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+  simp only [Fin.isValue, Matrix.of_apply, Matrix.empty_val',
     Matrix.cons_val_fin_one, Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
 
@@ -413,7 +418,7 @@ theorem conjL_uElt_ell (h : uElt M H (ℓ : ℤ) ∈ GammaHUpper M H ℓ) :
   change conjUpperMat ℓ (uMat (ℓ : ℤ)) (dvd_of_mem_GammaHUpper M H ℓ ⟨uElt M H (ℓ : ℤ), h⟩) = uMat 1
   apply Matrix.SpecialLinearGroup.ext
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [conjUpperMat, uMat, Int.ediv_self hℓ0]
+  fin_cases i <;> fin_cases j <;> simp [conjUpperMat, Int.ediv_self hℓ0]
 
 theorem heckeT_apply_uElt_one [Fact (1 < ℓ)] (hℓM : ℓ ∣ M) {V : Type*} [AddCommGroup V]
     (F : H1 M H V) :
@@ -532,7 +537,7 @@ theorem heckeT_levelOne (A : Type) [AddCommGroup A] (ℓ : ℕ) [NeZero ℓ] (h�
     change conjLowerMat ℓ (uMat 1) (hq.dvd_entry T') = uMat (ℓ : ℤ)
     apply Matrix.SpecialLinearGroup.ext
     intro i j
-    fin_cases i <;> fin_cases j <;> simp [conjLowerMat, uMat]
+    fin_cases i <;> fin_cases j <;> simp [conjLowerMat]
   have hev := DFunLike.congr_fun key (Additive.ofMul T')
   rw [heckeT_apply_uElt_one (M := 1 * ℓ) (H := ⊤) (dvd_mul_left ℓ 1)
     (iDeg' 1 (1 * ℓ) ⊤ ⊤ 1 A h₁ Φ), AddMonoidHom.sub_apply] at hev

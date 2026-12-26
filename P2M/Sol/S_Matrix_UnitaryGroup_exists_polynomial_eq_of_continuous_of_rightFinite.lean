@@ -1,9 +1,14 @@
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.UnitaryGroup
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_UnitaryGroup_exists_polynomial_eq_of_continuous_of_rightFinite
 
 noncomputable section
@@ -29,7 +34,7 @@ theorem exists_eval_combination (W : Submodule ℂ (G → ℂ)) [FiniteDimension
     funext x
     have := hw (ev x) (Submodule.subset_span ⟨x, rfl⟩)
     rw [hev] at this
-    simpa using this
+    exact this
   have hΦ : Φ = ⊤ := by
     have h := Subspace.dualCoannihilator_dualAnnihilator_eq (W := Φ)
     rw [hco, Submodule.dualAnnihilator_bot] at h
@@ -190,7 +195,7 @@ theorem qker_eq_one_iff {k : U2} : qker k = 1 ↔ k = 1 := by
       simp only [Complex.star_def] at r
       rw [Complex.mul_conj, Complex.mul_conj] at r
       have := congrArg Complex.re r
-      simpa using this
+      exact this
     have h01 : (k : Matrix (Fin 2) (Fin 2) ℂ) 0 1 = 0 := by
       have h := row 0
       rw [h00, Complex.normSq_one] at h
@@ -354,7 +359,7 @@ theorem fejerConv_tendsto {Φ : U2 → ℂ} (hc : Continuous Φ) (k : U2) :
           (integrable_of_continuous (continuous_const.mul (continuous_qker.pow n))).integrableOn
           hUopen.measurableSet fun h hh => ?_
         have hdist : dist (Φ (k * h)) (Φ k) < ε/4 := by
-          simpa [hUdef, Metric.mem_ball] using hh
+          simpa [hUdef] using hh
         rw [dist_eq_norm] at hdist
         exact mul_le_mul_of_nonneg_right (le_of_lt hdist) (pow_nonneg (qker_nonneg h) n)
       refine hmono.trans ?_
@@ -528,7 +533,7 @@ theorem Pdeg_le_polyFun (n : ℕ) : Pdeg n ≤ polyFun := by
     intro α m
     refine Submodule.subset_span ⟨List.replicate m (coordFns α), ?_⟩
     funext M
-    simp [List.map_replicate, List.prod_replicate]
+    simp [List.prod_replicate]
   have hmono : monom ↑β = ∏ α, (fun M => (coordFns α M) ^ ((β : Fin 8 → ℕ) α)) := by
     funext M
     rw [Finset.prod_apply]
@@ -548,7 +553,7 @@ theorem Pdeg_mul_mem {a b : ℕ} {f g : Matrix (Fin 2) (Fin 2) ℂ → ℂ}
     refine Submodule.subset_span
       ⟨⟨(β₁ : Fin 8 → ℕ) + (β₂ : Fin 8 → ℕ), fun α => add_le_add (β₁.2 α) (β₂.2 α)⟩, ?_⟩
     funext M
-    simp [monom, Pi.mul_apply, ← Finset.prod_mul_distrib, pow_add]
+    simp [monom, ← Finset.prod_mul_distrib, pow_add]
   exact hle (Submodule.mul_mem_mul hf hg)
 
 theorem pow_mem_Pdeg {f : Matrix (Fin 2) (Fin 2) ℂ → ℂ} (hf : f ∈ Pdeg 1) :
@@ -623,7 +628,7 @@ theorem akerC_mem_Pdeg_one (h : U2) :
         + ((H 1 1 / 8) • fun M : Matrix (Fin 2) (Fin 2) ℂ => (starRingEnd ℂ) (M 1 1))
         + (((starRingEnd ℂ) (H 1 1) / 8) • fun M : Matrix (Fin 2) (Fin 2) ℂ => M 1 1) := by
     funext M
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.add_apply, Pi.smul_apply]
     unfold aker
     rw [← hH, Matrix.trace_fin_two]
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose,
@@ -737,7 +742,7 @@ theorem exists_polyFun_fejerConv {Φ : U2 → ℂ} (hc : Continuous Φ) (n : ℕ
     rw [hswap, Finset.smul_sum, Finset.sum_apply]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [integral_const_mul]
-    simp only [Pi.smul_apply, smul_eq_mul, Complex.real_smul]
+    simp only [Pi.smul_apply, Complex.real_smul]
     ring
 
 theorem exists_polyFun_eq_of_continuous_of_rightFinite

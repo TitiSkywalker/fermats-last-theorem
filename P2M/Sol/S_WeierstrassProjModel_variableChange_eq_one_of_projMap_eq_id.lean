@@ -1,14 +1,18 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Mathlib
-import Definitions.Def_WeierstrassCurve_PointChart
-import Theorems.Thm_WeierstrassProjModel_exists_zChartIota_comp_projMap_eq_specMap_comp_zChartIota_of_isVariableChangeHom
-import Theorems.Thm_WeierstrassProjModel_exists_zChartAway_equiv_coordinateRing
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Theorems.Thm_WeierstrassProjModel_exists_zChartIota_comp_projMap_eq_specMap_comp_zChartIota_of_isVariableChangeHom
+public import Theorems.Thm_WeierstrassProjModel_exists_zChartAway_equiv_coordinateRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_variableChange_eq_one_of_projMap_eq_id
 
 set_option autoImplicit false
@@ -84,11 +88,11 @@ theorem solution
       _root_.Polynomial.algebraMap_apply, Algebra.algebraMap_self_apply]
     rfl
   have hfx : f' (xOverZ W.toProjective) = WeierstrassCurve.Affine.CoordinateRing.mk W.toProjective.toAffine (_root_.Polynomial.C _root_.Polynomial.X) := by
-    have h := hfmk 1 (MvPolynomial.X 0) (by simpa using MvPolynomial.isHomogeneous_X T 0)
+    have h := hfmk 1 (MvPolynomial.X 0) (MvPolynomial.isHomogeneous_X T 0)
     rw [MvPolynomial.aeval_X] at h
     exact h
   have hfy : f' (yOverZ W.toProjective) = WeierstrassCurve.Affine.CoordinateRing.mk W.toProjective.toAffine _root_.Polynomial.X := by
-    have h := hfmk 1 (MvPolynomial.X 1) (by simpa using MvPolynomial.isHomogeneous_X T 1)
+    have h := hfmk 1 (MvPolynomial.X 1) (MvPolynomial.isHomogeneous_X T 1)
     rw [MvPolynomial.aeval_X] at h
     exact h
   have hx' := congrArg f' hx

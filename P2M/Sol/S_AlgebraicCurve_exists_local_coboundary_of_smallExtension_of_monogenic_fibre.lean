@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_exists_lift_basis_of_surjective_of_monogenic_specialFibre
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_exists_lift_basis_of_surjective_of_monogenic_specialFibre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_local_coboundary_of_smallExtension_of_monogenic_fibre
 
 set_option autoImplicit false
@@ -622,7 +627,7 @@ theorem main
       intro k
       apply hlamker
       have := congrArg (fun x : TAlg Tκ => x.coord k) h4
-      simp only [TAlg.mapHom_coord, TAlg.coord_zero, Pi.zero_apply] at this
+      simp only [TAlg.mapHom_coord, TAlg.coord_zero] at this
       exact this
     rw [TAlg.eq_sum_coord_smul_basis Tl (w - aeval yC q)]
     exact Submodule.sum_mem _ fun k _ => Submodule.smul_mem_smul (h5 k) Submodule.mem_top
@@ -775,7 +780,7 @@ theorem main
       simp only [Γ, hprod, Finset.sum_add_distrib, Finset.mul_sum, mul_add]
     rw [e1, e2]
     have h3 := hac i j l m
-    simp only [E, F]
+    simp only [F]
     linear_combination (u : A'[X]) ^ 2 * h3
 
   have hW : ∀ i j l m, θX ((u : A'[X]) ^ 2 * ac i j l m + (u : A'[X]) * E i j l m +

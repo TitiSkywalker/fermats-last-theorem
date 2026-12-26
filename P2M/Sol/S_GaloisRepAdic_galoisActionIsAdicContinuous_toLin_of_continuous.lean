@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_Deformations_LiftFunctor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import Definitions.Def_Deformations_LiftFunctor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_galoisActionIsAdicContinuous_toLin_of_continuous
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem solution
       ((ρ σ : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A)) ⁻¹' U ∈
       nhds (1 : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) := by
     refine (hU.preimage hcont).mem_nhds ?_
-    simp only [Set.mem_preimage, U, Set.mem_setOf_eq, map_one, Units.val_one, sub_self, ρ]
+    simp only [Set.mem_preimage, U, Set.mem_setOf_eq, map_one, Units.val_one, sub_self]
     exact fun _ _ => I.zero_mem
 
   obtain ⟨E, hE, hEsub⟩ := (krullTopology_mem_nhds_one_iff ℚ (AlgebraicClosure ℚ) _).mp hmem
@@ -61,9 +67,9 @@ theorem solution
   have hcoord : ∀ i, (M - 1).mulVec v i ∈ I := by
     intro i
     rw [Matrix.mulVec, dotProduct]
-    exact I.sum_mem fun j _ => I.mul_mem_right _ (by simpa [Matrix.sub_apply] using hρσ i j)
+    exact I.sum_mem fun j _ => I.mul_mem_right _ (by simpa using hρσ i j)
   have hdecomp : (M - 1).mulVec v = ∑ i, ((M - 1).mulVec v i) • (Pi.single i (1 : A) : Fin 2 → A) := by
     ext k
-    simp [Finset.sum_apply, Pi.single_apply]
+    simp [Pi.single_apply]
   rw [hdecomp]
   exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem_smul (hcoord i) Submodule.mem_top

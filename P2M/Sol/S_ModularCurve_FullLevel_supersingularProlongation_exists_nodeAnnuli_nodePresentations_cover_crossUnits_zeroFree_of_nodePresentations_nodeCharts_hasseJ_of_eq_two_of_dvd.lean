@@ -1,34 +1,24 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_FullLevel_supersingularProlongation_exists_annulusPair_of_nodePresentation_of_eq_two_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_supersingularProlongation_nodePlaces_disjoint_smoothDiscs_of_sep_of_eq_two_of_dvd
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_isResidueDisc_of_etaleChart_of_sections
-import Theorems.Thm_AlgebraicCurve_Place_exists_not_mem_range_and_forall_ne_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_eq_zero_iff_one_le_ord
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-import Theorems.Thm_ModularCurve_FullLevel_supersingularProlongation_exists_crossUnit_nodePlaces_of_sep_of_eq_two_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_not_smoothPointPackage_of_annulusPair_attached_igusaEnd_of_testFunction_fullLevel_of_eq_two_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_ord_nonneg_of_ord_jBar_nonneg_of_coe_eq_jqNModC
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_QAdicPlaceMod
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_FullLevel_supersingularProlongation_exists_annulusPair_of_nodePresentation_of_eq_two_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_supersingularProlongation_nodePlaces_disjoint_smoothDiscs_of_sep_of_eq_two_of_dvd
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_isResidueDisc_of_etaleChart_of_sections
+public import Theorems.Thm_AlgebraicCurve_Place_exists_not_mem_range_and_forall_ne_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_eq_zero_iff_one_le_ord
+public import Theorems.Thm_ModularCurve_FullLevel_supersingularProlongation_exists_crossUnit_nodePlaces_of_sep_of_eq_two_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_not_smoothPointPackage_of_annulusPair_attached_igusaEnd_of_testFunction_fullLevel_of_eq_two_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_ord_nonneg_of_ord_jBar_nonneg_of_coe_eq_jqNModC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_supersingularProlongation_exists_nodeAnnuli_nodePresentations_cover_crossUnits_zeroFree_of_nodePresentations_nodeCharts_hasseJ_of_eq_two_of_dvd
 attribute [-instance] AlgebraicCurve.GaussReduction.isLocalHom_constToGauss AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt instTopologicallyFGOfFiniteType AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.GaussReduction.constToGauss_coe AlgebraicCurve.ComponentChart.ofConstantReductionNodes_dom AlgebraicCurve.ComponentChart.ofConstantReductionNodes_placeMap AlgebraicCurve.ComponentChart.ofConstantReductionNodes_nodes AlgebraicCurve.ComponentChart.ofConstantReductionNodes_residue AlgebraicCurve.ComponentChart.ofConstantReductionNodes_integers AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.Pic.baseChange_mk AlgebraicCurve.Place.forgetConstants_toValuationSubring AlgebraicCurve.Place.constantFieldEquiv_symm_apply AlgebraicCurve.Place.ord_forgetConstants AlgebraicCurve.Place.extendConstants_toValuationSubring AlgebraicCurve.Place.constantFieldEquiv_apply_toValuationSubring AlgebraicCurve.Place.mem_fiberConstants AlgebraicCurve.Place.restrictConstants_toValuationSubring AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.TranscendenceTower.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.injEq AlgebraicCurve.TranscendenceTower.mk.injEq AlgebraicCurve.PoleDivisorPackage.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.sizeOf_spec AlgebraicCurve.PoleDivisorPackage.mk.injEq ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero
@@ -89,7 +79,7 @@ theorem prod_mem_valuationSubring (v : Place K F) {ι : Type*} (s : Finset ι) (
     (hg : ∀ i ∈ s, g i ∈ v.toValuationSubring) : (∏ i ∈ s, g i) ∈ v.toValuationSubring := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [one_mem]
+  | empty => simp
   | insert a s ha ih =>
     rw [Finset.prod_insert ha]
     exact mul_mem (hg a (Finset.mem_insert_self a s)) (ih fun i hi => hg i (Finset.mem_insert_of_mem hi))
@@ -478,14 +468,14 @@ theorem key_algebra {Γ : Type*} [CommGroupWithZero Γ] (t μ c c' Φ Kp Km : Γ
   rw [h3] at E2
 
   have h4 : c * (μ ^ (a' - N) * t ^ (-(a' - N)) * Kp) = c' * t ^ a * Km := by
-    rw [E2, ← hF]; simp only [mul_comm, mul_left_comm, mul_assoc]
+    rw [E2, ← hF]; simp only [mul_comm, mul_left_comm]
 
   have h5 : t ^ (a' - N) * t ^ (-(a' - N)) = 1 := by
     rw [← zpow_add₀ ht, add_neg_cancel, zpow_zero]
   have h6 : t ^ (a + a' - N) = t ^ a * t ^ (a' - N) := by
     rw [← zpow_add₀ ht]; congr 1; omega
   calc t ^ (a + a' - N) * (c' * Km) = t ^ (a' - N) * (c' * t ^ a * Km) := by
-        rw [h6]; simp only [mul_comm, mul_left_comm, mul_assoc]
+        rw [h6]; simp only [mul_left_comm, mul_assoc]
     _ = t ^ (a' - N) * (c * (μ ^ (a' - N) * t ^ (-(a' - N)) * Kp)) := by rw [h4]
     _ = c * μ ^ (a' - N) * Kp * (t ^ (a' - N) * t ^ (-(a' - N))) := by
         simp only [mul_comm, mul_left_comm, mul_assoc]

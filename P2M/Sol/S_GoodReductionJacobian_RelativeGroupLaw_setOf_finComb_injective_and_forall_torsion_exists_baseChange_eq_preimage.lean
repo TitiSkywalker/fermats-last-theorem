@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_setOf_finComb_injective_and_forall_torsion_exists_baseChange_eq_preimage
 
 set_option autoImplicit false
@@ -227,7 +233,7 @@ theorem lvBasis_of_comp
     intro x y hxy
     apply Subtype.ext
     have := congrArg Subtype.val hxy
-    simp only [Φ, schemeHomOverComp_coe] at this
+    simp only [Φ] at this
     exact (cancel_epi _).mp this
   have hΦP : ∀ j, Φ (schemeHomOverComp (Spec.map (CommRingCat.ofHom sk)) (Category.comp_id _) (P j)) =
       schemeHomOverComp (Spec.map (CommRingCat.ofHom (ι.comp sk))) (Category.comp_id _) (P j) := by
@@ -338,7 +344,7 @@ theorem solution
             L.finComb (Spec.map (CommRingCat.ofHom sk))
               (fun i => schemeHomOverComp (Spec.map (CommRingCat.ofHom sk)) (Category.comp_id _) (P i)) (fun i => (c i : ℕ)) = Q)} := by
   ext s'
-  simp only [Set.mem_setOf_eq, Set.mem_preimage]
+  simp only [Set.mem_preimage]
   constructor
   · intro hL k _ _ sk hsk
     rw [specMap_base_asIdeal] at hsk

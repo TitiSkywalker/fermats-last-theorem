@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_Deformations_LocalSplitting
-import Theorems.Thm_TaylorWiles_isEigenIdempotent_smul_sub
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Deformations_LocalSplitting
+public import Theorems.Thm_TaylorWiles_isEigenIdempotent_smul_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TaylorWiles_exists_isEigenIdempotent_of_isUnit
 
 set_option autoImplicit false

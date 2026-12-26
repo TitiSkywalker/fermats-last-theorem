@@ -1,14 +1,16 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_natCard_properLine_eq_and_inf_eq
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_relIndex_leftIdeal_mem_of_ne_of_ne
-import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
-import Theorems.Thm_QuaternionAlgebra_IsOrder_qmPeriodMap_injective_and_exists_basis_qmPeriodLattice_eq_span
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_natCard_properLine_eq_and_inf_eq
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_relIndex_leftIdeal_mem_of_ne_of_ne
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_qmPeriodMap_injective_and_exists_basis_qmPeriodLattice_eq_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_natCard_sublattice_qmPeriodLattice_eq_add_one
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -76,7 +78,7 @@ theorem relIndex_eq_sq_iff {q q' : ℕ} [Fact q.Prime] [Fact q'.Prime]
     rw [AddSubgroup.relIndex_mul_relIndex Lℓ J.toAddSubgroup Λ.toAddSubgroup hLJ hJΛ', h4]
   have hmem := QuaternionAlgebra.IsMaximalOrder.relIndex_leftIdeal_mem_of_ne_of_ne hB Λ hΛ ℓ hℓq hℓq' J hJΛ hℓJ hleft
   rw [← hLℓ] at hmem
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hmem
+  simp only [Set.mem_insert_iff] at hmem
   constructor
   · intro hidx
     refine ⟨?_, ?_⟩

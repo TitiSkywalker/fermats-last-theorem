@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_exists_isCompl_forall_mem_of_compactSpace_of_continuous
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ theorem solution
   let p₀ : E →ₗ[ℂ] E := P.subtype ∘ₗ Submodule.linearProjOfIsCompl P P₀ hP₀
   have hp₀P : ∀ v, p₀ v ∈ P := fun v => Submodule.coe_mem _
   have hp₀id : ∀ v ∈ P, p₀ v = v := fun v hv => by
-    simp only [p₀, LinearMap.comp_apply, Submodule.subtype_apply]
+    simp only [p₀, LinearMap.comp_apply]
     exact congrArg Subtype.val (Submodule.linearProjOfIsCompl_apply_left hP₀ ⟨v, hv⟩)
   let b := Module.finBasis ℂ E
 
@@ -48,7 +54,7 @@ theorem solution
     simp only [c, X, map_add]
     exact integral_add (hci v i) (hci w i)
   have hcsmul : ∀ (a : ℂ) v i, c (a • v) i = a * c v i := fun a v i => by
-    simp only [c, X, map_smul, smul_eq_mul]
+    simp only [c, X, map_smul]
     exact integral_const_mul a _
   let p : E →ₗ[ℂ] E :=
     { toFun := fun v => ∑ i, c v i • b i

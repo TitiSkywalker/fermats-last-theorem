@@ -1,37 +1,25 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerModelLocal
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Mathlib.Analysis.MellinTransform
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_WhittakerModelLocal
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
 
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_lintegral_indicator_bigCell_enorm_mul_rpow_ideleNorm_det_lt_top_of_support
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_isCompact_bigCell_inter_support_subset_finUnipotent_mul
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_HaarQuotient
-import Mathlib
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_lintegral_indicator_bigCell_enorm_mul_rpow_ideleNorm_det_lt_top_of_support
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integrable_indicator_normSq_and_measure_ne_zero_of_isCompact_support_rat
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -167,7 +155,7 @@ theorem lintegral_term_le [μH.IsMulRightInvariant] (n : ℕ) (g : G) :
   have hsub : U ⊆ (fun x : H => x * x₀⁻¹) ⁻¹' (((↑) : H → G) ⁻¹' (E * E⁻¹)) := by
     intro x hx
     refine ⟨(x : G) * g, interior_subset hx, ((x₀ : G) * g)⁻¹, Set.inv_mem_inv.mpr (interior_subset hx₀), ?_⟩
-    simp [mul_assoc]
+    simp
   calc coeff H μH n * μH U ≤ coeff H μH n * μH ((fun x : H => x * x₀⁻¹) ⁻¹' (((↑) : H → G) ⁻¹' (E * E⁻¹))) :=
         mul_le_mul_right (measure_mono hsub) _
     _ = coeff H μH n * μH (((↑) : H → G) ⁻¹' (E * E⁻¹)) := by rw [measure_preimage_mul_right]
@@ -254,7 +242,7 @@ theorem isClopen_ball (p : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
     exact WithZero.coe_ne_zero this
   have hset : {x : p.adicCompletion ℚ | Valued.v x ≤ WithZero.exp (-(n : ℤ))} =
       {x | Valued.v.restrict x ≤ Valued.v.restrict a} := by
-    ext x; simp only [Set.mem_setOf_eq, Valuation.restrict_le_iff, hva]
+    ext x; simp only [Valuation.restrict_le_iff, hva]
   rw [hset]
   exact Valued.isClopen_closedBall _ ha0
 
@@ -279,7 +267,7 @@ theorem subgroupOf_mul_comm {G : Type*} [Group G] (H K : Subgroup G) (hcomm : �
   have ha : ((a : K) : G) ∈ H := Subgroup.mem_subgroupOf.mp a.2
   have hb : ((b : K) : G) ∈ H := Subgroup.mem_subgroupOf.mp b.2
   have := congrArg Subtype.val (hcomm ⟨_, ha⟩ ⟨_, hb⟩)
-  simpa using this
+  exact this
 
 section U
 variable {R : Type*} [CommRing R] [TopologicalSpace R] [T2Space R]
@@ -292,7 +280,7 @@ theorem coe_range_unipotentGL2Hom :
   · rintro ⟨y, rfl⟩
     change Units.val (unipotentGL2 y.toAdd) 0 0 = 1 ∧ Units.val (unipotentGL2 y.toAdd) 1 0 = 0 ∧
       Units.val (unipotentGL2 y.toAdd) 1 1 = 1
-    simp [unipotentGL2]
+    simp
   · rintro ⟨h00, h10, h11⟩
     refine ⟨Multiplicative.ofAdd (Units.val g 0 1), ?_⟩
     change unipotentGL2 (Units.val g 0 1) = g
@@ -428,7 +416,7 @@ theorem hcellm (S : Finset (HeightOneSpectrum (𝓞 ℚ))) : MeasurableSet {g : 
       localAt ℚ v (g : AdelicGL2 (𝓞 ℚ) ℚ) ∈ ((AutomorphicForm.unipotentGL2Hom (R := v.adicCompletion ℚ)).range :
         Set (GL (Fin 2) (v.adicCompletion ℚ))) * (AdelicDock.localLevelOne (𝓞 ℚ) ℚ v ⊤ : Set (GL (Fin 2) (v.adicCompletion ℚ)))} := by
     ext g
-    simp only [bigcellP, Set.mem_setOf_eq, Set.mem_iInter, Set.mem_mul, SetLike.mem_coe]
+    simp only [bigcellP, Set.mem_setOf_eq, Set.mem_iInter, SetLike.mem_coe]
     refine forall₂_congr fun v _ => ⟨fun ⟨n, hn, k, hk, h⟩ => ⟨n, hn, k, hk, h.symm⟩, fun ⟨n, hn, k, hk, h⟩ => ⟨n, hn, k, hk, h.symm⟩⟩
   rw [this]
   refine MeasurableSet.iInter fun v => ?_
@@ -462,7 +450,7 @@ theorem hboxm (S : Finset (HeightOneSpectrum (𝓞 ℚ))) (mS : HeightOneSpectru
         {g : finiteAdelicGL2Subgroup ℚ | Valued.v (((((g : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) 1 1).2) p - 1) ≤
           WithZero.exp (-(mS p : ℤ))}) := by
     ext g
-    simp only [boxP, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Nat.cast_zero, neg_zero, WithZero.exp_zero]
+    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Nat.cast_zero, neg_zero, WithZero.exp_zero]
     exact ⟨fun ⟨h1, h2⟩ => ⟨fun p j hp => h1 p hp j, fun p hp => h2 p hp⟩, fun ⟨h1, h2⟩ => ⟨fun p hp j => h1 p j hp, fun p hp => h2 p hp⟩⟩
   rw [e]
   refine MeasurableSet.inter (MeasurableSet.iInter fun p => MeasurableSet.iInter fun j => ?_)
@@ -702,9 +690,9 @@ theorem solution
       (((isClopen_ball p (mS p)).preimage ((hent p 1).sub continuous_const)).isOpen)
   have h1O : (1 : finiteAdelicGL2Subgroup ℚ) ∈ O := by
     refine ⟨⟨U.one_mem, ?_⟩, ?_⟩
-    · simp only [Set.mem_preimage, OneMemClass.coe_one]; exact one_mem _
+    · simp only [Set.mem_preimage]; exact one_mem _
     · simp only [Set.mem_iInter, Set.mem_inter_iff, Set.mem_setOf_eq, OneMemClass.coe_one, Units.val_one,
-        Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide), Matrix.one_apply_eq]
+        Matrix.one_apply_eq]
       intro p _
       refine ⟨?_, ?_⟩
       · show Valued.v ((0 : FiniteAdeleRing (𝓞 ℚ) ℚ) p) ≤ _
@@ -748,7 +736,7 @@ theorem solution
               Valued.v (((((g : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) 1 1).2) p - 1) ≤
                   WithZero.exp (-(mS p : ℤ)))) ∧ Wf₁ g ≠ 0} =
       {g : finiteAdelicGL2Subgroup ℚ | (bigcellP S g ∧ boxP S mS g) ∧ Wf₁ g ≠ 0} := by
-    ext g; simp only [Set.mem_setOf_eq, bigcellP, boxP, and_assoc]
+    ext g; simp only [bigcellP, boxP, and_assoc]
   rw [hmassEq]
   intro hzero
   have hO0 : (μf.withDensity (HaarQuotient.density RSCarrier.finUnipotent μNFin)) O = 0 :=
@@ -763,7 +751,7 @@ theorem solution
     have : ∀ᵐ g ∂(μf.restrict O), False := by
       filter_upwards [hO0] with g hg
       exact hpos g hg
-    simpa [Filter.eventually_false_iff_eq_bot, ae_eq_bot] using this
+    simpa [Filter.eventually_false_iff_eq_bot] using this
   rw [Measure.restrict_apply_univ] at this
   exact absurd this (hOo.measure_pos μf ⟨1, h1O⟩).ne'
 

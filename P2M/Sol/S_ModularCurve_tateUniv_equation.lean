@@ -1,28 +1,27 @@
-import Theorems.Thm_ModularCurve_equation_tateBase_iff
-import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
-import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivY
-import Theorems.Thm_ModularCurve_toricPoint_fst_coeff_zero
-import Theorems.Thm_ModularCurve_toricPoint_fst_coeff_of_not_dvd
-import Theorems.Thm_ModularCurve_toricPoint_fst_coeff_mul
-import Theorems.Thm_ModularCurve_toricPoint_snd_coeff_zero
-import Theorems.Thm_ModularCurve_toricPoint_snd_coeff_of_not_dvd
-import Theorems.Thm_ModularCurve_toricPoint_snd_coeff_mul_eq_sum_divisors
-import Theorems.Thm_ModularCurve_tsum_of_coeff_lt_eq_zero
-import Theorems.Thm_ModularCurve_slotSubst_gen_injective
-import Theorems.Thm_ModularCurve_single_div_one_sub_sq
-import Theorems.Thm_ModularCurve_single_sq_div_one_sub_cube
-import Theorems.Thm_ModularCurve_tsum_lambertTerm_eq
-import Definitions.Def_TateCurve_QSeries
-import Definitions.Def_TateCurve_PointSeries
-import Definitions.Def_TateCurve_Tails
-import Theorems.Thm_TateCurve_equation_pointX_pointY
-import Theorems.Thm_TateCurve_pointX_qExpansion
-import Theorems.Thm_TateCurve_pointY_qExpansion
-import Mathlib.Topology.Algebra.Valued.NormedValued
-import Mathlib.RingTheory.Valuation.Discrete.RankOne
-import Definitions.Def_ModularCurve_TateSlots
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_equation_tateBase_iff
+public import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
+public import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivY
+public import Theorems.Thm_ModularCurve_toricPoint_fst_coeff_zero
+public import Theorems.Thm_ModularCurve_toricPoint_fst_coeff_of_not_dvd
+public import Theorems.Thm_ModularCurve_toricPoint_fst_coeff_mul
+public import Theorems.Thm_ModularCurve_toricPoint_snd_coeff_zero
+public import Theorems.Thm_ModularCurve_toricPoint_snd_coeff_of_not_dvd
+public import Theorems.Thm_ModularCurve_toricPoint_snd_coeff_mul_eq_sum_divisors
+public import Theorems.Thm_ModularCurve_tsum_of_coeff_lt_eq_zero
+public import Theorems.Thm_ModularCurve_slotSubst_gen_injective
+public import Theorems.Thm_ModularCurve_single_div_one_sub_sq
+public import Theorems.Thm_ModularCurve_single_sq_div_one_sub_cube
+public import Theorems.Thm_ModularCurve_tsum_lambertTerm_eq
+public import Definitions.Def_TateCurve_QSeries
+public import Definitions.Def_TateCurve_PointSeries
+public import Definitions.Def_TateCurve_Tails
+public import Theorems.Thm_TateCurve_equation_pointX_pointY
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_tateUniv_equation
 attribute [-simp] TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero
 
@@ -86,7 +85,7 @@ theorem toFin2_injective : Function.Injective toFin2 := by
   intro x y h
   have h0 := DFunLike.congr_fun h 0
   have h1 := DFunLike.congr_fun h 1
-  simp only [toFin2_apply_zero, toFin2_apply_one] at h0 h1
+  simp only [toFin2_apply_zero] at h0 h1
   exact Prod.ext h0 h1
 
 theorem toFin2_pair (d : Fin 2 →₀ ℕ) : toFin2 (d 0, d 1) = d := by
@@ -309,7 +308,7 @@ theorem valued_single_zero_of_ne_zero {c : K} (hc : c ≠ 0) :
     have h := (LaurentSeries.valuation_le_iff_coeff_lt_eq_zero K (D := 0)
       (f := (HahnSeries.single (0 : ℤ) d : LaurentSeries K))).mpr
       (fun n hn => HahnSeries.coeff_single_of_ne hn.ne)
-    simpa using h
+    exact h
   have hmul : (HahnSeries.single (0 : ℤ) c : LaurentSeries K) * HahnSeries.single (0 : ℤ) c⁻¹ = 1 := by
     rw [HahnSeries.single_mul_single, add_zero, mul_inv_cancel₀ hc]
     rfl
@@ -766,7 +765,7 @@ theorem coeff_xCoeff_single_mul_tateQ_pow (p : ℕ) (c : Kˣ) (j : ℕ) (M' : �
     HahnSeries.single_mul_single, HahnSeries.single_mul_single, HahnSeries.single_mul_single,
     HahnSeries.coeff_sub, HahnSeries.coeff_add,
     HahnSeries.coeff_single, HahnSeries.coeff_single, HahnSeries.coeff_single]
-  simp only [mul_one, zero_add, Nat.cast_add, Nat.cast_mul]
+  simp only [mul_one, zero_add, Nat.cast_add]
   split_ifs with h1 h2 h3 h4 h5 h6 <;>
     (try rfl) <;> exfalso <;> omega
 
@@ -781,13 +780,13 @@ theorem coeff_yCoeff_single_mul_tateQ_pow (p : ℕ) (c : Kˣ) (j : ℕ) (M' : �
   refine Finset.sum_congr rfl fun e _ => ?_
   have pascal : (((e + 1).choose 2 : ℕ) : K) = ((e.choose 2 : ℕ) : K) + (e : K) := by
     have h : (e + 1).choose 2 = e + e.choose 2 := by
-      simpa [Nat.choose_one_right] using Nat.choose_succ_succ' e 1
+      simpa using Nat.choose_succ_succ' e 1
     rw [h]; push_cast; ring
   rw [TateCurve.yDivTerm, single_pow' K j (c : K) e, single_inv_pow' K j c e, tateQ_pow_eq_single,
     ← HahnSeries.single_zero_natCast, ← HahnSeries.single_zero_natCast]
   simp only [mul_sub, add_mul, sub_mul, HahnSeries.single_mul_single,
     HahnSeries.coeff_add, HahnSeries.coeff_sub, HahnSeries.coeff_single,
-    mul_one, zero_add, Nat.cast_add, Nat.cast_mul, pascal]
+    mul_one, zero_add, Nat.cast_add, pascal]
   split_ifs <;> (try ring) <;> exfalso <;> omega
 
 theorem nonToric_x_tail_hf (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
@@ -825,7 +824,7 @@ theorem nonToric_y_tail_hf (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
       (TateCurve.yCoeff (HahnSeries.single (j : ℤ) (c : K)) (N + 1)
         * (tateQ K p) ^ (N + 1)).coeff m = 0 := by
   intro N m hm
-  simp only [Nat.cast_one, mul_one] at hm
+  simp only [Nat.cast_one] at hm
   rw [coeff_yCoeff_single_mul_tateQ_pow]
   refine Finset.sum_eq_zero fun e he => ?_
   have heN : e ≤ N + 1 := Nat.le_of_dvd (Nat.succ_pos N) (Nat.mem_divisors.mp he).1
@@ -891,7 +890,7 @@ theorem nonToric_x_tail_hg (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
         ((if n = p * 0 + j * e then (c : K) ^ e else 0)
           + (if n + j * e = p * 0 then ((c⁻¹ : Kˣ) : K) ^ e else 0)
           - (if n = p * 0 then 2 else 0)) = 0 := by
-      simp [Nat.divisors_zero]
+      simp
     refine Eq.trans (sum_range_shift_of_ends K
       (fun M => ∑ e ∈ M.divisors, (e : K) *
         ((if n = p * M + j * e then (c : K) ^ e else 0)
@@ -908,7 +907,7 @@ theorem nonToric_x_tail_hg (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
     symm
     apply Finset.sum_eq_zero
     intro e he
-    have he1 : e = 1 := by simpa [Nat.divisors_one] using he
+    have he1 : e = 1 := by simpa using he
     subst he1
     rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
     ring
@@ -968,7 +967,7 @@ theorem nonToric_y_tail_hg (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
     symm
     apply Finset.sum_eq_zero
     intro e he
-    have he1 : e = 1 := by simpa [Nat.divisors_one] using he
+    have he1 : e = 1 := by simpa using he
     subst he1
     rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
     ring

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_PDivisibleGroup_CompletedPoints
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import Theorems.Thm_PadicComplex_forall_smul_eq_self_iff_mem_closure
-import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicComplex_GaloisAction
+public import Definitions.Def_PDivisibleGroup_CompletedPoints
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import Theorems.Thm_PadicComplex_forall_smul_eq_self_iff_mem_closure
+public import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_existsUnique_cpointsMap_ofId_eq_of_forall_smul_eq_of_forall_mem_range_iff
 
 set_option autoImplicit false
@@ -202,7 +207,7 @@ theorem exists_coe_eq_of_forall_smul_eq [FiniteDimensional ℚ_[p] K] (c : ℂ_[
     ((Algebra.linearMap (PadicAlgCl p) ℂ_[p]).restrictScalars ℚ_[p]).comp K.val.toLinearMap
   have hrange : (Set.range fun k : K => ((k : PadicAlgCl p) : ℂ_[p])) = (LinearMap.range L : Set ℂ_[p]) := by
     ext z
-    simp only [Set.mem_range, SetLike.mem_coe, LinearMap.mem_range]
+    simp only [Set.mem_range, SetLike.mem_coe]
     rfl
   haveI : CompleteSpace ℚ_[p] := inferInstance
   have hclosed : IsClosed (LinearMap.range L : Set ℂ_[p]) := (LinearMap.range L).closed_of_finiteDimensional
@@ -320,7 +325,7 @@ theorem mem_span_of_algebraMap_mem (k : ℕ) (a : R)
 
   have hs' : (s : PadicAlgCl p) * (p : PadicAlgCl p) ^ k = algebraMap R (PadicAlgCl p) a := by
     have := congrArg (fun z : O p R => (z : PadicAlgCl p)) hs
-    simp only [Subalgebra.coe_mul, SubmonoidClass.coe_pow, Subalgebra.coe_algebraMap] at this
+    simp only [SubmonoidClass.coe_pow, Subalgebra.coe_algebraMap] at this
     exact this
 
   have hsK : (s : PadicAlgCl p) ∈ K := by

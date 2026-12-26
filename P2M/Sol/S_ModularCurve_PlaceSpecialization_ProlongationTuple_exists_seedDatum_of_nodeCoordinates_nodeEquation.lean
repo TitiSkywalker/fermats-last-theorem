@@ -1,5 +1,10 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_seedDatum_of_nodeCoordinates_nodeEquation
 set_option synthInstance.maxHeartbeats 1600000
 set_option autoImplicit false
@@ -30,12 +35,12 @@ private theorem ord_algebraMap_eq_zero (V : Place (AlgebraicClosure ℚ) ↥(mod
 
 private theorem coe_units_inv {S : Subring ↥(modularFunctionFieldBar (N * q))} (u : (↥S)ˣ) : (((u⁻¹ : (↥S)ˣ) : ↥S) : ↥(modularFunctionFieldBar (N * q))) = ((u : ↥S) : ↥(modularFunctionFieldBar (N * q)))⁻¹ := by
   have h1 := congrArg (fun z : ↥S => (z : ↥(modularFunctionFieldBar (N * q)))) u.mul_inv
-  simp only [Subring.coe_mul, OneMemClass.coe_one] at h1
+  simp only [OneMemClass.coe_one] at h1
   exact eq_inv_of_mul_eq_one_right h1
 
 private theorem coe_units_inv_vs {S : ValuationSubring ↥(modularFunctionFieldBar (N * q))} (u : (↥S)ˣ) : (((u⁻¹ : (↥S)ˣ) : ↥S) : ↥(modularFunctionFieldBar (N * q))) = ((u : ↥S) : ↥(modularFunctionFieldBar (N * q)))⁻¹ := by
   have h1 := congrArg (fun z : ↥S => (z : ↥(modularFunctionFieldBar (N * q)))) u.mul_inv
-  simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h1
+  simp only [MulMemClass.coe_mul] at h1
   exact eq_inv_of_mul_eq_one_right h1
 
 private theorem residueSnd_ne_zero_of_isUnit {f : ↥R.R₂.integers} (hf : IsUnit f) : R.R₂.residue f ≠ 0 := by
@@ -60,7 +65,7 @@ private theorem coe_x_mul_coe_y :
     ((c.x : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) * ((c.y : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q)))
       = algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) ((q : ℕ) : AlgebraicClosure ℚ) ^ e * ((u : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) := by
   have h := congrArg (fun z : ↥(R.nodeIntegersOver K w) => (z : ↥(modularFunctionFieldBar (N * q)))) hxy
-  simp only [Subring.coe_mul, SubmonoidClass.coe_pow, coe_nodeConst] at h
+  simp only [Subring.coe_mul, SubmonoidClass.coe_pow] at h
   convert h using 3 <;> try rfl
 
 include hu in

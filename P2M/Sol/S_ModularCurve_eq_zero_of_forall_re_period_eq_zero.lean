@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodLattice
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
-import Theorems.Thm_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
+public import Theorems.Thm_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eq_zero_of_forall_re_period_eq_zero
 
 open scoped MatrixGroups Real Manifold ModularForm
@@ -58,7 +63,7 @@ theorem hasDerivAt_comp_smul {G : ℍ → ℂ} {g : ℍ → ℂ}
 
 theorem tendsto_vadd_atImInfty (x : ℝ) :
     Tendsto (fun z : ℍ => x +ᵥ z) atImInfty atImInfty := by
-  simp only [atImInfty, tendsto_comap_iff, Function.comp_def]
+  simp only [atImInfty, tendsto_comap_iff]
   exact tendsto_comap.congr fun z => (vadd_im x z).symm
 
 theorem const_eq_zero_of_tendsto_sub {α : Type*} {l : Filter α} [l.NeBot]
@@ -98,8 +103,7 @@ theorem apply_smul_T_zpow_smul {Γ : Subgroup SL(2, ℤ)} {F : ℍ → ℂ}
 
 theorem conj_T_zpow_mem_Gamma0 (N : ℕ) (δ : SL(2, ℤ)) :
     δ * ModularGroup.T ^ (N : ℤ) * δ⁻¹ ∈ CongruenceSubgroup.Gamma0 N := by
-  have hTmem : ModularGroup.T ^ (N : ℤ) ∈ CongruenceSubgroup.Gamma N := by
-    simpa using CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
+  have hTmem : ModularGroup.T ^ (N : ℤ) ∈ CongruenceSubgroup.Gamma N := CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
   have hconj : δ * ModularGroup.T ^ (N : ℤ) * δ⁻¹ ∈ CongruenceSubgroup.Gamma N :=
     (CongruenceSubgroup.Gamma_normal N).conj_mem _ hTmem δ
   exact CongruenceSubgroup.Gamma0_mem.mpr (CongruenceSubgroup.Gamma_mem.mp hconj).2.2.1
@@ -125,8 +129,7 @@ theorem K_periodic (hF : ModularCurve.HasEquivariantPrimitive N f F) (ρ : SL(2,
       rw [UpperHalfPlane.modular_T_zpow_smul]
       ext1
       simp [UpperHalfPlane.coe_vadd, add_comm]
-    rw [hT, apply_smul_T_zpow_smul hF.2.2.1 ρ⁻¹ hL (N : ℤ) (by
-      simpa using conj_T_zpow_mem_Gamma0 N ρ⁻¹)]
+    rw [hT, apply_smul_T_zpow_smul hF.2.2.1 ρ⁻¹ hL (N : ℤ) (conj_T_zpow_mem_Gamma0 N ρ⁻¹)]
   · have hz : z.im ≤ 0 := not_lt.mp hz
     have hz' : (z + (N : ℝ)).im ≤ 0 := by simpa using hz
     simp only [Function.comp_apply, ofComplex_apply_eq_of_im_nonpos hz' hz]
@@ -284,7 +287,7 @@ theorem apply_eq_zero (hF : ModularCurve.HasEquivariantPrimitive N f F)
   have h2 : HasDerivAt (fun z : ℂ => cexp ((F ∘ ofComplex) z)) 0 ↑τ := by
     refine (hasDerivAt_const (↑τ : ℂ) c).congr_of_eventuallyEq ?_
     filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ.im_pos] with z hz
-    simp only [Function.comp_apply, ofComplex_apply_of_im_pos hz]
+    simp only [Function.comp_apply]
     exact hc _
   have h3 := h1.unique h2
   rcases mul_eq_zero.mp h3 with h4 | h4
@@ -296,7 +299,7 @@ end Main
 theorem main (N : ℕ) [NeZero N] (f : CuspForm (CongruenceSubgroup.Gamma0 N) 2)
     (h : ∀ γ : CongruenceSubgroup.Gamma0 N, (ModularCurve.period N γ f).re = 0) : f = 0 := by
   obtain ⟨F, hF⟩ := ModularCurve.exists_hasEquivariantPrimitive N f
-  exact DFunLike.ext f 0 fun τ => by simpa using apply_eq_zero hF h τ
+  exact DFunLike.ext f 0 fun τ => apply_eq_zero hF h τ
 
 end ModularCurve.PeriodRealInjectivity
 

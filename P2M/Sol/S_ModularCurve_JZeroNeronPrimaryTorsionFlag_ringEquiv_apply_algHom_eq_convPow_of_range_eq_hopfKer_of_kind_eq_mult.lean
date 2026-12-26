@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionFlag
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_ModularCurve_JZeroNeronPrimaryTorsionFlag_exists_bialgHom_toAlgHom_eq_pi
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionFlag
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_ModularCurve_JZeroNeronPrimaryTorsionFlag_exists_bialgHom_toAlgHom_eq_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronPrimaryTorsionFlag_ringEquiv_apply_algHom_eq_convPow_of_range_eq_hopfKer_of_kind_eq_mult
 
 open ModularCurve AlgebraicGeometry AlgebraicGeometry.Scheme ValuationSubring CategoryTheory
@@ -213,11 +218,11 @@ theorem solution
       WithConv.ofConv_toConv, WithConv.toConv_ofConv, WithConv.ofConv_toConv, hπc]
 
     have := congrArg WithConv.ofConv h4
-    simp only [f₀, fσ, WithConv.ofConv_toConv] at this
+    simp only [fσ, WithConv.ofConv_toConv] at this
     exact this
 
   have h6 := congrArg (fun t : WithConv (G →ₐ[ℤ] Qb) => t.ofConv.comp (j : K →ₐ[ℤ] G)) h5
-  simp only [WithConv.ofConv_toConv] at h6
+  simp only at h6
   rw [AlgHom.convMul_comp_bialgHom_distrib, WithConv.ofConv_toConv, convPow_comp_bialgHom,
     WithConv.ofConv_toConv, WithConv.toConv_ofConv] at h6
 

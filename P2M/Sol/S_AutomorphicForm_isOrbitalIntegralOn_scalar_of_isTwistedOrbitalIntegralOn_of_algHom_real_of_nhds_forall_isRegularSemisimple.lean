@@ -1,15 +1,16 @@
-import Definitions.Def_AutomorphicForm_SplitFibreIntegral
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_isOrbitalIntegralOn_smul_splitFibreIntegral_of_isTwistedOrbitalIntegralOn_of_algHom_of_prime_of_forall_exists_isSectionFnOn_of_isMulRightInvariant
-import Theorems.Thm_AutomorphicForm_exists_continuous_isSectionFnOn_and_isOrbitalIntegralOn_iff_of_isRegularSemisimple_of_field
-import Theorems.Thm_AutomorphicForm_contDiff_splitFibreIntegral_psiGL_real
-import Theorems.Thm_AutomorphicForm_exists_isTwistedOrbitalIntegralOn_of_isNormConjugator_of_isRegularSemisimple_real
-import Theorems.Thm_AutomorphicForm_apply_scalar_eq_zero_of_nhds_forall_isRegularSemisimple_isOrbitalIntegralOn_real_eq_zero
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import Theorems.Thm_AutomorphicForm_SplitPlace_continuous_coords_and_coords_sigmaGL_and_coords_normString_and_exists_pos_map_coords_eq_smul_pi
-import Theorems.Thm_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Group.Integral
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SplitFibreIntegral
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_isOrbitalIntegralOn_smul_splitFibreIntegral_of_isTwistedOrbitalIntegralOn_of_algHom_of_prime_of_forall_exists_isSectionFnOn_of_isMulRightInvariant
+public import Theorems.Thm_AutomorphicForm_exists_continuous_isSectionFnOn_and_isOrbitalIntegralOn_iff_of_isRegularSemisimple_of_field
+public import Theorems.Thm_AutomorphicForm_contDiff_splitFibreIntegral_psiGL_real
+public import Theorems.Thm_AutomorphicForm_exists_isTwistedOrbitalIntegralOn_of_isNormConjugator_of_isRegularSemisimple_real
+public import Theorems.Thm_AutomorphicForm_apply_scalar_eq_zero_of_nhds_forall_isRegularSemisimple_isOrbitalIntegralOn_real_eq_zero
+public import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isOrbitalIntegralOn_scalar_of_isTwistedOrbitalIntegralOn_of_algHom_real_of_nhds_forall_isRegularSemisimple
 
 set_option autoImplicit false
@@ -123,7 +124,7 @@ theorem SplitCoordAux.isRegularSemisimple_normString_of_isNormConjugator
   have hdet2 : Matrix.det ((γ : Matrix (Fin 2) (Fin 2) A).map f) = f (Matrix.det (γ : Matrix (Fin 2) (Fin 2) A)) := (RingHom.map_det f _).symm
   rw [hdet2]
   have htr2 : Matrix.trace ((γ : Matrix (Fin 2) (Fin 2) A).map f) = f (Matrix.trace (γ : Matrix (Fin 2) (Fin 2) A)) := by
-    simp [Matrix.trace, Matrix.map_apply, map_sum]
+    simp [Matrix.trace, Matrix.map_apply]
   rw [htr2, ← map_pow, show (4 : L ⊗[K] A) = f 4 from (map_ofNat f 4).symm, ← map_mul, ← map_sub]
   exact hγ.map f
 
@@ -167,7 +168,7 @@ theorem coe_toTensorGL (g : GL (Fin 2) A) :
     ((toTensorGL K L A g : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A))
       = (g : Matrix (Fin 2) (Fin 2) A).map (algebraMap A (L ⊗[K] A)) := by
   ext i j
-  simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply, TensorProduct.RightActions.algebraMap_eval]
+  simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply]
 
 theorem continuous_toTensorGL : Continuous (toTensorGL K L A) := by
   rw [Units.continuous_iff]
@@ -210,12 +211,12 @@ theorem const_of_shift_mulSingle {G : Type} [Group G] {n : ℕ} (γ : G) (t : Fi
     | succ i ih =>
       intro _
       by_cases hi : Fin.castSucc i = 0
-      · have hv : i.val = 0 := by simpa using congrArg Fin.val hi
+      · have hv : i.val = 0 := congrArg Fin.val hi
         have h1 : i.succ = 1 := Fin.ext (by
           rw [Fin.val_succ, hv, Fin.val_one', Nat.mod_eq_of_lt (by omega)])
         rw [h1]
       · have hsucc : Fin.castSucc i + 1 = i.succ := by
-          apply Fin.ext; rw [Fin.val_add_one]; simp [Fin.castSucc_ne_last]
+          apply Fin.ext; rw [Fin.val_add_one]; simp
         rw [← hsucc, hstep _ hi, ih hi]
   have h01 : t 0 = t 1 := by
     rcases Nat.eq_zero_or_pos n with hn | hn
@@ -348,7 +349,7 @@ theorem exists_splitLift_coupled
   erw [Measure.map_map hm1 hm2]
   congr 1
   funext s
-  simp only [Function.comp_apply, inv_one, one_mul, mul_one]
+  simp only [inv_one, one_mul, mul_one]
   exact heC s
 
 end SplitLiftAux
@@ -479,7 +480,7 @@ theorem solution
       μA hμA g ⟨⟨fun m => F₁ m - (κ : ℂ) * F₂ m, hF₁s.sub (contDiff_const.mul hF₂s), fun x => ?_⟩, ?_⟩ c ?_
     · simp only [hgdef, hF₁, Pi.smul_apply, hF₂, Complex.real_smul]
     · refine hfcs.sub (hFcs.mono fun x hx => ?_)
-      intro h0; apply hx; simp [Pi.smul_apply, h0]
+      intro h0; apply hx; simp [h0]
     ·
       obtain ⟨V, hV, hmatchV⟩ := hmatch
       refine ⟨V, hV, fun γ hγV _hdet hγ τγ hτγ I hI => ?_⟩

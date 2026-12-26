@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import Theorems.Thm_AutomorphicForm_isIdeleClassChar_and_continuous_of_isLsXiFunction_of_continuous
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+public import Theorems.Thm_AutomorphicForm_isIdeleClassChar_and_continuous_of_isLsXiFunction_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_setLIntegral_nnnorm_sq_le_mul_setLIntegral_of_isLsXiFunction_of_isCompact_of_coversModCentre
 
 set_option autoImplicit false
@@ -697,7 +702,7 @@ private theorem entryInv_cen_mul (ρ : Z𝔸) (N : G𝔸) (ij kl : Fin 2 × Fin 
     show Matrix.det (Matrix.scalar (Fin 2) ((Matrix.GeneralLinearGroup.det ρ⁻¹ : (𝔸)ˣ) : 𝔸)) = _
     rw [Matrix.det_fin_two]
     simp only [Matrix.scalar_apply, Matrix.diagonal_apply_eq, Matrix.diagonal_apply_ne _ (by decide : (0 : Fin 2) ≠ 1),
-      Matrix.diagonal_apply_ne _ (by decide : (1 : Fin 2) ≠ 0), mul_zero, sub_zero]
+      mul_zero, sub_zero]
     ring
   rw [hs, hs, hdet]
   have hri : ((Matrix.GeneralLinearGroup.det ρ : (𝔸)ˣ) : 𝔸) * ((Matrix.GeneralLinearGroup.det ρ⁻¹ : (𝔸)ˣ) : 𝔸) = 1 := by
@@ -923,7 +928,7 @@ private theorem exists_norm_chi_det_le (χ : (⊤ : Subgroup (𝔸)ˣ) →* ℂ�
       ‖((χ ⟨Matrix.GeneralLinearGroup.det e, Subgroup.mem_top _⟩ : ℂˣ) : ℂ)‖ :=
     (continuous_norm.comp (Units.continuous_val.comp hχc)).comp (continuous_det K)
   obtain ⟨Mup, hMup⟩ := hR.exists_bound_of_continuousOn hf.continuousOn
-  exact ⟨Mup, fun e he => (le_abs_self _).trans (by simpa using hMup e he)⟩
+  exact ⟨Mup, fun e he => (le_abs_self _).trans (hMup e he)⟩
 
 private theorem X1 (χ : (⊤ : Subgroup (𝔸)ˣ) →* ℂˣ) (φ : AdelicGL2 (𝓞 K) K → ℂ)
     (hφ : IsLsXiFunction (𝓞 K) K ⊤ χ φ) (hcont : Continuous φ) (hne : ∃ g, φ g ≠ 0) :

@@ -1,9 +1,15 @@
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_Converse_exists_isHaarMeasure_map_adelicGLHaar_eq_prod_archMeasure
+module
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_LanglandsTunnell_DeltaLift
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_Converse_exists_isHaarMeasure_map_adelicGLHaar_eq_prod_archMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing
 
 set_option autoImplicit false

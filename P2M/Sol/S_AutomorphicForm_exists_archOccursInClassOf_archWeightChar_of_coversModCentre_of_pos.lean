@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AutomorphicForm_ArchLoweringAnnihilated
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_AutomorphicForm_exists_isFactorizableTestFn_rightConv_ne_zero_of_levelOne_invariant
-import Theorems.Thm_AutomorphicForm_isCuspidalFn_isKfSmooth_levelInvariant_isHeckeCosetEigenfunctionAt_rightConv_of_isFactorizableTestFn_of_support_subset
-import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_rightConv_le_mul_eLpNorm_of_isSmoothCuspAutomorphicFnAt_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_exists_finset_globalPoints_mul_mul_centralScalar_mem_of_coversModCentre_of_ideleNorm_det_mem_Icc
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AutomorphicForm_ArchLoweringAnnihilated
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_AutomorphicForm_exists_isFactorizableTestFn_rightConv_ne_zero_of_levelOne_invariant
+public import Theorems.Thm_AutomorphicForm_isCuspidalFn_isKfSmooth_levelInvariant_isHeckeCosetEigenfunctionAt_rightConv_of_isFactorizableTestFn_of_support_subset
+public import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_rightConv_le_mul_eLpNorm_of_isSmoothCuspAutomorphicFnAt_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_exists_finset_globalPoints_mul_mul_centralScalar_mem_of_coversModCentre_of_ideleNorm_det_mem_Icc
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_archOccursInClassOf_archWeightChar_of_coversModCentre_of_pos
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.whittakerCoefficient_zero NumberField.StandardAddChar.ratArchLine_apply
@@ -36,7 +40,7 @@ def rotMat (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 theorem det_rotMat (θ : ℝ) : (rotMat θ).det = 1 := by
   have h : Real.cos θ * Real.cos θ + Real.sin θ * Real.sin θ = 1 := by
     rw [← sq, ← sq]; exact Real.cos_sq_add_sin_sq θ
-  simp [rotMat, Matrix.det_fin_two]
+  simp [rotMat]
   linarith
 
 def rotGL (θ : ℝ) : GL (Fin 2) ℝ :=
@@ -66,8 +70,7 @@ theorem archWeightOneℝ_rotSO_eq_exp (θ : ℝ) :
     ((archWeightOneℝ (rotSO θ) : ℂˣ) : ℂ) = Complex.exp (θ * Complex.I) := by
   rw [archWeightOneℝ_rotSO, Complex.exp_mul_I]
   apply Complex.ext <;>
-    simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re, Complex.cos_ofReal_im,
-      Complex.sin_ofReal_im]
+    simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re, Complex.sin_ofReal_im]
 
 theorem archWeightCharℝ_rotSO_eq_exp (k : ℤ) (θ : ℝ) :
     ((archWeightCharℝ k (rotSO θ) : ℂˣ) : ℂ) = Complex.exp (Complex.I * k * θ) := by
@@ -82,7 +85,7 @@ theorem rotSO_add (θ θ' : ℝ) : rotSO (θ + θ') = rotSO θ * rotSO θ' := by
   show rotMat (θ + θ') = rotMat θ * rotMat θ'
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rotMat, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_add, Real.sin_add] <;> ring
+    simp [rotMat, Matrix.mul_apply, Real.cos_add, Real.sin_add] <;> ring
 
 theorem rotSO_zero : rotSO 0 = 1 := by
   apply Subtype.ext
@@ -105,7 +108,7 @@ theorem exists_rotSO_eq (k : rowIsometrySubgroup₀ ℝ) : ∃ θ : ℝ, rotSO �
   set b := ((k : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) 0 1 with hb
   set z : ℂ := ⟨a, b⟩ with hz
   have hz1 : ‖z‖ = 1 := by
-    have : Complex.normSq z = 1 := by rw [Complex.normSq_mk]; nlinarith [hab]
+    have : Complex.normSq z = 1 := by rw [Complex.normSq_mk]; linarith [hab]
     rw [Complex.norm_def, this, Real.sqrt_one]
   have hz0 : z ≠ 0 := by
     intro h; rw [h, norm_zero] at hz1; exact zero_ne_one hz1
@@ -381,7 +384,7 @@ theorem periodic_eq_zero_of_forall_integral_eq_zero (h : ℝ → ℂ) (hc : Cont
     rw [zero_add, ← hz n]
     apply intervalIntegral.integral_congr
     intro θ _
-    simp only [fourier_coe_apply, smul_eq_mul]
+    simp only [fourier_coe_apply]
     congr 1
     congr 1
     have hπ : (2 * Real.pi : ℂ) ≠ 0 := by exact_mod_cast (ne_of_gt (by positivity : (0:ℝ) < 2 * Real.pi))
@@ -744,7 +747,7 @@ theorem exists_ideleNorm_det_mem_Icc {c u d₁ d₂ : ℝ} (hd₁ : 0 < d₁) (T
       mul_pos (pow_pos hd₁ _) hm0,
       mul_le_mul (pow_le_pow_left₀ hd₁.le hd _) hmM hm0.le (pow_nonneg (hd₁.le.trans hd) _), ?_⟩
     intro g hg
-    simp only [Set.mem_iUnion, Set.mem_image] at hg
+    simp only [Set.mem_iUnion] at hg
     obtain ⟨x, hx, s, hs, rfl⟩ := hg
     have h1 := ideleNorm_det_siegel hd₁ hs
     rw [Set.mem_Icc, ideleNorm_det_mul]
@@ -757,7 +760,7 @@ theorem exists_ideleNorm_det_mem_Icc {c u d₁ d₂ : ℝ} (hd₁ : 0 < d₁) (T
   ·
     refine ⟨1, 1, one_pos, le_rfl, ?_⟩
     intro g hg
-    simp only [Set.mem_iUnion, Set.mem_image] at hg
+    simp only [Set.mem_iUnion] at hg
     obtain ⟨x, _, s, hs, rfl⟩ := hg
     obtain ⟨v₀⟩ := (inferInstance : Nonempty (InfinitePlace F))
     have h4 := (mem_centreCutSiegelSet_iff.mp hs).2.2.2 v₀

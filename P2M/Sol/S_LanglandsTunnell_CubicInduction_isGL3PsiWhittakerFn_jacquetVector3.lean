@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_jacquetVector3
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ private theorem arrayShear_measurePreserving (x : ℝ) :
 private theorem rowShear_apply (x : ℝ) (r : Fin 2 → ℝ) :
     Matrix.toLin' (rowShearMat x) r = ![r 0, x * r 0 + r 1] := by
   funext j
-  fin_cases j <;> simp [rowShearMat, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  fin_cases j <;> simp [rowShearMat, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
 private def arrayShearEquiv (x : ℝ) : (Fin 2 → Fin 2 → ℝ) ≃ᵐ (Fin 2 → Fin 2 → ℝ) where
   toFun e i := Matrix.toLin' (rowShearMat x) (e i)
@@ -63,14 +68,14 @@ private theorem of_arrayShear (x : ℝ) (e : Fin 2 → Fin 2 → ℝ) :
     Matrix.of (fun i => Matrix.toLin' (rowShearMat x) (e i)) = Matrix.of e * unip x := by
   ext i j
   rw [Matrix.of_apply, rowShear_apply]
-  fin_cases j <;> simp [Matrix.mul_apply, unip, Fin.sum_univ_two]
+  fin_cases j <;> simp [Matrix.mul_apply, unip]
   ring
 
 private theorem realMat_upperUnipotent3 (x y z : InfiniteAdeleRing ℚ) :
     realMat (upperUnipotent3 x y z) = !![1, realCoord x, realCoord z; 0, 1, realCoord y; 0, 0, 1] := by
   rw [realMat_eq]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem det_realMat_upperUnipotent3 (x y z : InfiniteAdeleRing ℚ) :
     (realMat (upperUnipotent3 x y z)).det = 1 := by
@@ -104,11 +109,11 @@ private theorem psi_neg_mul_psi (r : ℝ) : psi (-r) * psi r = 1 := by
   simp
 
 private theorem det_unip (r : ℝ) : (unip r).det = 1 := by
-  simp [unip, Matrix.det_fin_two_of]
+  simp [unip]
 
 private theorem unip_mul_unip (r s : ℝ) : unip r * unip s = unip (r + s) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [unip, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [unip, Matrix.mul_apply]
   ring
 
 private theorem inv_unip (r : ℝ) : (unip r)⁻¹ = unip (-r) := by
@@ -119,7 +124,7 @@ private theorem inv_unip (r : ℝ) : (unip r)⁻¹ = unip (-r) := by
 
 private theorem diagOne_mul_unip (a r : ℝ) : diagOne a * unip r = unip (a * r) * diagOne a := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [diagOne, unip, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [diagOne, unip, Matrix.mul_apply]
 
 private theorem planeShear_measurePreserving (r : ℝ) :
     MeasurePreserving (Matrix.toLin' (unip r)) (volume : Measure (Fin 2 → ℝ)) volume := by
@@ -130,7 +135,7 @@ private theorem planeShear_measurePreserving (r : ℝ) :
 
 private theorem planeShear_apply (r : ℝ) (v : Fin 2 → ℝ) : Matrix.toLin' (unip r) v = ![v 0 + r * v 1, v 1] := by
   funext j
-  fin_cases j <;> simp [unip, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  fin_cases j <;> simp [unip, Matrix.toLin'_apply, Matrix.mulVec, dotProduct]
 
 private def planeShearEquiv (r : ℝ) : (Fin 2 → ℝ) ≃ᵐ (Fin 2 → ℝ) where
   toFun := Matrix.toLin' (unip r)

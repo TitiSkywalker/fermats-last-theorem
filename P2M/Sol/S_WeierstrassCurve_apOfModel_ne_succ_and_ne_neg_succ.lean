@@ -1,6 +1,12 @@
-import Mathlib.Algebra.Field.ZMod
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
+module
+public import Mathlib.Algebra.Field.ZMod
+public import Definitions.Def_FLTPrelim_Modularity
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_apOfModel_ne_succ_and_ne_neg_succ
 
 set_option autoImplicit false
@@ -61,10 +67,10 @@ theorem card_point_le [Fintype F] : W.card ≤ 2 * Nat.card F + 1 := by
     | zero =>
       cases Q with
       | zero => rfl
-      | some _ => simp [f] at hPQ
+      | some _ => simp at hPQ
     | some hP =>
       cases Q with
-      | zero => simp [f] at hPQ
+      | zero => simp at hPQ
       | some hQ =>
         simp only [f, Option.some.injEq, Sigma.mk.injEq] at hPQ
         obtain ⟨rfl, hy⟩ := hPQ
@@ -76,7 +82,7 @@ theorem card_point_le [Fintype F] : W.card ≤ 2 * Nat.card F + 1 := by
     Nat.card_le_card_of_injective f hf
   have h2 : Nat.card (Option (Σ x : F, {y : F // W.toAffine.Equation x y}))
       = Nat.card (Σ x : F, {y : F // W.toAffine.Equation x y}) + 1 := by
-    simp [Nat.card_eq_fintype_card]
+    simp
   have h3 : Nat.card (Σ x : F, {y : F // W.toAffine.Equation x y})
       = ∑ x : F, Nat.card {y : F // W.toAffine.Equation x y} := Nat.card_sigma
   have h4 : ∑ x : F, Nat.card {y : F // W.toAffine.Equation x y} ≤ ∑ _x : F, 2 :=

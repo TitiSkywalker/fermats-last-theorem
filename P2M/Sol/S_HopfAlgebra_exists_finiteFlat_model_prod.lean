@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_model_prod
 
 open scoped TensorProduct
@@ -38,7 +44,7 @@ theorem solution
       (fun _ _ => Commute.all _ _))
   have hfb : ∀ F, bwd (fwd F) = F := by
     intro F
-    simp only [fwd, bwd, Equiv.symm_apply_apply, WithConv.ofConv_toConv]
+    simp only [fwd, bwd, Equiv.symm_apply_apply]
     congr 1
     apply Algebra.TensorProduct.ext'
     intro a b
@@ -47,15 +53,15 @@ theorem solution
       Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
   have hbf : ∀ m, fwd (bwd m) = m := by
     intro m
-    simp only [fwd, bwd, WithConv.ofConv_toConv]
+    simp only [fwd, WithConv.ofConv_toConv]
     have h1 : (Algebra.TensorProduct.lift (WithConv.ofConv (e₁.symm m.1)) (WithConv.ofConv (e₂.symm m.2))
         (fun _ _ => Commute.all _ _)).comp Algebra.TensorProduct.includeLeft = WithConv.ofConv (e₁.symm m.1) := by
       apply AlgHom.ext; intro a
-      simp [Algebra.TensorProduct.lift_tmul]
+      simp
     have h2 : (Algebra.TensorProduct.lift (WithConv.ofConv (e₁.symm m.1)) (WithConv.ofConv (e₂.symm m.2))
         (fun _ _ => Commute.all _ _)).comp Algebra.TensorProduct.includeRight = WithConv.ofConv (e₂.symm m.2) := by
       apply AlgHom.ext; intro b
-      simp [Algebra.TensorProduct.lift_tmul]
+      simp
     rw [h1, h2, WithConv.toConv_ofConv, WithConv.toConv_ofConv, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
   let e : WithConv ((H₁ ⊗[R] H₂) →ₐ[R] L) ≃ M₁ × M₂ := ⟨fwd, bwd, hfb, hbf⟩
   refine ⟨e, ?_, ?_⟩
@@ -127,7 +133,7 @@ theorem solution
   ·
     intro σ F G hFG
     show fwd G = σ • fwd F
-    simp only [fwd, Prod.smul_mk]
+    simp only [fwd]
     congr 1
     · apply he₁_act
       intro x

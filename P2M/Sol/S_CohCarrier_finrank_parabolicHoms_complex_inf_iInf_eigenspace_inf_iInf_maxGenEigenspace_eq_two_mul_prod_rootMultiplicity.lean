@@ -1,16 +1,18 @@
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_CuspForm_Newforms
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Algebra.Polynomial.Roots
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Theorems.Thm_CohCarrier_exists_eichlerShimura_H1_gammaH
-import Mathlib
-import Theorems.Thm_Module_End_finrank_iInf_maxGenEigenspace_eq_prod_rootMultiplicity_of_apply_eq_sum_update
-import Theorems.Thm_Matrix_charpoly_of_uString
-import Theorems.Thm_CuspForm_IsNewform_maxGenEigenspace_heckeTLinH_le_and_exists_oldClasses_span_eq_iInf_eigenspace
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_CuspForm_Newforms
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Theorems.Thm_CohCarrier_exists_eichlerShimura_H1_gammaH
+public import Theorems.Thm_Module_End_finrank_iInf_maxGenEigenspace_eq_prod_rootMultiplicity_of_apply_eq_sum_update
+public import Theorems.Thm_Matrix_charpoly_of_uString
+public import Theorems.Thm_CuspForm_IsNewform_maxGenEigenspace_heckeTLinH_le_and_exists_oldClasses_span_eq_iInf_eigenspace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_finrank_parabolicHoms_complex_inf_iInf_eigenspace_inf_iInf_maxGenEigenspace_eq_two_mul_prod_rootMultiplicity
 attribute [-instance] ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 HeckeEis.instFiniteIndexHeckeUpper AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-instance] AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion Ihara.instGroupIharaAmalgam FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
@@ -161,7 +163,7 @@ theorem boxEquivOn_div (hP : ∀ q ∈ P, q.Prime) (hDP : D.primeFactors ⊆ P) 
   rw [Nat.factorization_div hq, (hP q q.2).factorization]
   by_cases h : q' = q
   · subst h
-    simp [Function.update_self]
+    simp
   · rw [Function.update_of_ne h, Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_apply, if_neg,
       Nat.sub_zero, boxEquivOn_apply_val]
     intro h'
@@ -180,7 +182,7 @@ theorem boxEquivOn_mul (hP : ∀ q ∈ P, q.Prime) (hDP : D.primeFactors ⊆ P) 
     rfl]
   by_cases hq' : q' = q
   · subst hq'
-    simp [Function.update_self]
+    simp
   · rw [Function.update_of_ne hq', Finsupp.single_apply, if_neg, Nat.add_zero, boxEquivOn_apply_val]
     intro h'
     exact hq' (Subtype.ext h'.symm)
@@ -205,7 +207,7 @@ theorem comap_maxGenEigenspace_eq_of_comm
     | succ k ih =>
       intro x
       rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply, ih]
-      simp [LinearMap.sub_apply, hc]
+      simp [hc]
   ext x
   simp only [Submodule.mem_comap, Module.End.mem_maxGenEigenspace, hk, map_eq_zero_iff j hj]
 
@@ -242,7 +244,7 @@ theorem coordOp_single (q : Q) (C : Matrix (ι q) (ι q) F) (j' : (q : Q) → ι
       ∑ i : ι q, C i (j' q) • (Pi.single (Function.update j' q i) (1 : F) : ((q : Q) → ι q) → F) := by
   funext j
   rw [coordOp_apply, Finset.sum_apply]
-  simp only [Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
+  simp only [Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite, mul_zero]
 
   rw [Finset.sum_eq_single (j' q), Finset.sum_eq_single (j q)]
   · by_cases hj : j = Function.update j' q (j q)
@@ -523,7 +525,7 @@ theorem comap_maxGenEigenspace_eq_of_comm
     | succ k ih =>
       intro x
       rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply, ih]
-      simp [LinearMap.sub_apply, hc]
+      simp [hc]
   ext x
   simp only [Submodule.mem_comap, Module.End.mem_maxGenEigenspace, hk, map_eq_zero_iff j hj]
 

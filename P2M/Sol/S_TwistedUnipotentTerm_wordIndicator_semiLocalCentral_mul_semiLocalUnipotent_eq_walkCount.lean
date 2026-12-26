@@ -1,8 +1,12 @@
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Theorems.Thm_LocalGL2_sum_indicator_word_inv_mul_scalar_mul_unipotentGL2_mem_localIntegralSet_eq_walkCount
-import P2M.Util
+module
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_LocalGL2_sum_indicator_word_inv_mul_scalar_mul_unipotentGL2_mem_localIntegralSet_eq_walkCount
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwistedUnipotentTerm_wordIndicator_semiLocalCentral_mul_semiLocalUnipotent_eq_walkCount
 
 set_option autoImplicit false
@@ -84,7 +88,7 @@ open scoped TensorProduct.RightActions in
 theorem mem_semiLocalIntegralSet_iff_coordGL (g : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
     g ∈ semiLocalIntegralSet K L v ↔
       ∀ w : v.Extension (𝓞 L), coordGL K L v w g ∈ localIntegralSet L w.1 := by
-  simp only [semiLocalIntegralSet, mem_integralUnitsSet, mem_localIntegralSet, ← map_inv, coordGL_apply,
+  simp only [semiLocalIntegralSet, mem_integralUnitsSet, ← map_inv, coordGL_apply,
     mem_semiLocalIntegers_iff]
   constructor
   · rintro ⟨ha, hb⟩ w
@@ -196,7 +200,7 @@ theorem coe_scalarU_mul_unipU (t : (u.adicCompletion F)ˣ) (y : u.adicCompletion
   rw [Units.val_mul]
   simp only [scalarU, unipU, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two, Matrix.scalar_apply]
 
 theorem coe_scalarU_mul_unipU_inv (t : (u.adicCompletion F)ˣ) (y : u.adicCompletion F) :
     (((scalarU u t * unipU u y)⁻¹ : GL (Fin 2) (u.adicCompletion F)) : Matrix (Fin 2) (Fin 2) (u.adicCompletion F)) =
@@ -209,7 +213,7 @@ theorem coe_scalarU_mul_unipU_inv (t : (u.adicCompletion F)ˣ) (y : u.adicComple
       Matrix.scalar (Fin 2) ((t⁻¹ : (u.adicCompletion F)ˣ) : u.adicCompletion F) := rfl
   rw [mul_inv_rev, Units.val_mul, h1, h2, h3]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two, Matrix.scalar_apply]
 
 theorem scalarU_mul_unipU_mem_localIntegralSet_iff (t : (u.adicCompletion F)ˣ) (y : u.adicCompletion F) :
     scalarU u t * unipU u y ∈ localIntegralSet F u ↔
@@ -219,13 +223,13 @@ theorem scalarU_mul_unipU_mem_localIntegralSet_iff (t : (u.adicCompletion F)ˣ) 
   constructor
   · rintro ⟨h1, h2⟩
     have ha : Valued.v (t : u.adicCompletion F) ≤ 1 :=
-      (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).1 (by simpa using h1 0 0)
+      (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).1 (h1 0 0)
     have hb : Valued.v (((t⁻¹ : (u.adicCompletion F)ˣ)) : u.adicCompletion F) ≤ 1 :=
-      (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).1 (by simpa using h2 0 0)
+      (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).1 (h2 0 0)
     rw [Units.val_inv_eq_inv_val, map_inv₀] at hb
     have hv1 : Valued.v (t : u.adicCompletion F) = 1 := le_antisymm ha ((inv_le_one₀ (zero_lt_iff.2 ht0)).1 hb)
     refine ⟨hv1, ?_⟩
-    have hty : (t : u.adicCompletion F) * y ∈ u.adicCompletionIntegers F := by simpa using h1 0 1
+    have hty : (t : u.adicCompletion F) * y ∈ u.adicCompletionIntegers F := h1 0 1
     rw [HeightOneSpectrum.mem_adicCompletionIntegers, map_mul, hv1, one_mul] at hty
     exact (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).2 hty
   · rintro ⟨hv1, hy⟩
@@ -236,15 +240,15 @@ theorem scalarU_mul_unipU_mem_localIntegralSet_iff (t : (u.adicCompletion F)ˣ) 
       rw [Units.val_inv_eq_inv_val, map_inv₀, hv1, inv_one]
     refine ⟨fun i j => ?_, fun i j => ?_⟩
     · fin_cases i <;> fin_cases j
-      · simpa using ht
+      · exact ht
       · simpa using mul_mem ht hy
       · simp
       · simpa using ht
     · fin_cases i <;> fin_cases j
-      · simpa using hti
-      · simpa using mul_mem (neg_mem hy) hti
+      · exact hti
+      · exact mul_mem (neg_mem hy) hti
       · simp
-      · simpa using hti
+      · exact hti
 
 theorem det_scalarU_mul_unipU (t : (u.adicCompletion F)ˣ) (y : u.adicCompletion F) :
     ((Matrix.GeneralLinearGroup.det (scalarU u t * unipU u y) : (u.adicCompletion F)ˣ) : u.adicCompletion F) =
@@ -342,14 +346,14 @@ theorem coordGL_semiLocalUnipotent (w' : v.Extension (𝓞 L)) (x : L ⊗[K] v.a
     coordGL K L v w' (TwistedUnipotentTerm.semiLocalUnipotent K L v x) = unipU w'.1 (E K L v x w') := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [coordGL_apply]
-  simp only [TwistedUnipotentTerm.semiLocalUnipotent, unipU]
+  simp only [TwistedUnipotentTerm.semiLocalUnipotent]
   fin_cases i <;> fin_cases j
-  · simp only [Fin.zero_eta, Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  · simp only [Fin.zero_eta, Fin.isValue, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_fin_one, map_one]; rfl
   · rfl
-  · simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  · simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, Matrix.cons_val', Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, map_zero]; rfl
-  · simp only [Fin.mk_one, Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one,
+  · simp only [Fin.mk_one, Fin.isValue, Matrix.of_apply, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, map_one]; rfl
 
 open scoped TensorProduct.RightActions in

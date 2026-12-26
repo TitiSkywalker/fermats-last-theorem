@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_isNoetherianRing_stalk_and_essFiniteType_and_isDomain_and_injective
 
 set_option autoImplicit false
@@ -47,12 +53,12 @@ theorem chart (hinj : Function.Injective (algebraMap R F)) (j : F) [Fact (j ≠ 
       rw [h1, hι]
       have h2 := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap R ↥C))
       have h3 := congrArg (fun g : CommRingCat.of R ⟶ Γ(Spec (CommRingCat.of ↥C), ⊤) => g.hom r) h2
-      simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h3
+      simp only [RingHom.comp_apply] at h3
       exact h3.symm
     erw [s1]
     have s2 := congrArg (fun g : Γ(Spec (CommRingCat.of ↥C), ⊤) ⟶ CommRingCat.of Loc =>
       g.hom ((Scheme.ΓSpecIso (CommRingCat.of ↥C)).inv (algebraMap R ↥C r))) (Spec.germ_stalkMapIso_hom y)
-    simp only [CommRingCat.comp_apply] at s2
+    simp only at s2
     erw [s2]
     simp
     rfl
@@ -66,7 +72,7 @@ theorem chart (hinj : Function.Injective (algebraMap R F)) (j : F) [Fact (j ≠ 
     intro a b hab
     apply hinj
     have := congrArg (fun c : ↥C => (c : F)) hab
-    simpa using this
+    exact this
   have hinjLoc : Function.Injective (algebraMap R Loc) := by
     rw [IsScalarTower.algebraMap_eq R ↥C Loc]
     exact (IsLocalization.injective Loc y.asIdeal.primeCompl_le_nonZeroDivisors).comp hinjC

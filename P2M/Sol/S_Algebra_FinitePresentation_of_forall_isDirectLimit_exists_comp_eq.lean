@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_Mathlib_Algebra_IsDirectLimit
-import Theorems.Thm_Algebra_exists_isDirectLimit_of_finitePresentation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_Algebra_IsDirectLimit
+public import Theorems.Thm_Algebra_exists_isDirectLimit_of_finitePresentation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FinitePresentation_of_forall_isDirectLimit_exists_comp_eq
 
 set_option autoImplicit false
@@ -25,7 +30,7 @@ theorem solution
 
   have hsec : ∀ a : A, c i (φ a) = a := fun a => by
     have := congrArg (fun f : A →ₐ[R] A => f a) hφ
-    simpa using this
+    exact this
   have hsurj : Function.Surjective (c i) := fun a => ⟨φ a, hsec a⟩
   haveI : Algebra.FinitePresentation R (S i) := hfp i
 
@@ -37,7 +42,7 @@ theorem solution
     apply le_antisymm
     · rw [hI, Ideal.span_le]
       rintro _ ⟨x, _, rfl⟩
-      simp [RingHom.mem_ker, hσ, hsec]
+      simp [hσ, hsec]
     · intro y hy
       rw [RingHom.mem_ker] at hy
 

@@ -1,9 +1,13 @@
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.Algebra.Lie.OfAssociative
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_isFrobeniusAt_of_forall_smul_sub_pow_mem
 
 set_option autoImplicit false
@@ -59,7 +63,7 @@ private theorem ψ_mem_maximalIdeal {z : 𝓞 (AlgebraicClosure ℚ)} (hz : z �
           rw [hzu, mul_one]
       _ = z * ((s : AlgebraicClosure ℚ) * ((u⁻¹ : Aˣ) : A).1) := by ring
       _ = z * a := by rw [hsa]
-  have : s = z * a := NumberField.RingOfIntegers.coe_injective (by simpa using hs_eq)
+  have : s = z * a := NumberField.RingOfIntegers.coe_injective (hs_eq)
   exact this ▸ Qt.mul_mem_right a hz
 
 omit [Qt.IsMaximal] in
@@ -73,7 +77,7 @@ private theorem liesOverPrime {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓQ : (ℓ : �
   have hℓ0 : (ℓ : AlgebraicClosure ℚ) ≠ 0 := by exact_mod_cast hℓ.ne_zero
   have hs_eq : (s : AlgebraicClosure ℚ) = (ℓ : AlgebraicClosure ℚ) * a := by
     rw [← hsa, mul_left_comm, mul_inv_cancel₀ hℓ0, mul_one]
-  have : s = ℓ * a := NumberField.RingOfIntegers.coe_injective (by simpa using hs_eq)
+  have : s = ℓ * a := NumberField.RingOfIntegers.coe_injective (hs_eq)
   exact this ▸ Qt.mul_mem_right a hℓQ
 
 omit [Qt.IsMaximal] in

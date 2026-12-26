@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_fixedPoints_frobenius_levels
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_existsUnique_tmul_one_eq_of_map_frobenius_eq
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_opens_preimage_eq_of_isCompact_of_preimage_frobenius_eq
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_eq_of_specMap_includeLeft_comp_eq_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_fixedPoints_frobenius_levels
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_existsUnique_tmul_one_eq_of_map_frobenius_eq
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_opens_preimage_eq_of_isCompact_of_preimage_frobenius_eq
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_eq_of_specMap_includeLeft_comp_eq_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_exists_specMap_includeLeft_comp_eq_of_specMap_frobenius_comp_eq
 
 set_option autoImplicit false
@@ -76,7 +81,7 @@ theorem comap_includeLeft_surjective (B : Type) [CommRing B] [Algebra 𝒪 B] [A
   have hnat : ψ.toRingHom.comp (Algebra.TensorProduct.includeLeftRingHom : B →+* B ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr) =
       (Algebra.TensorProduct.includeLeftRingHom : K →+* K ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr).comp (algebraMap B K) := by
     ext b
-    simp [ψ, Algebra.TensorProduct.includeLeftRingHom_apply]
+    simp [ψ]
   rw [Ideal.comap_comap, hnat, ← Ideal.comap_comap]
   have hbot : M.comap (Algebra.TensorProduct.includeLeftRingHom : K →+* K ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr) = ⊥ := by
     rcases Ideal.eq_bot_or_top (M.comap (Algebra.TensorProduct.includeLeftRingHom : K →+* K ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr)) with h | h
@@ -195,7 +200,7 @@ theorem exists_chart
   let mapj : B ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr →+* Bb ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr := mapjA.toRingHom
   have hsq : ιb.comp jb = mapj.comp ι := by
     ext x
-    simp [ιb, jb, mapj, mapjA, ι, Algebra.TensorProduct.includeLeftRingHom_apply]
+    simp [ιb, jb, mapj, mapjA, ι]
   have hστ : σb.toRingHom.comp mapj = mapj.comp σA.toRingHom := by
     have : σb.comp mapjA = mapjA.comp σA := by
       apply Algebra.TensorProduct.ext'
@@ -229,7 +234,7 @@ theorem exists_chart
     have e2 := Spec.map_injective e1
     intro a
     have := congrArg (fun ψ : _ ⟶ CommRingCat.of (Bb ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr) => ψ.hom a) e2
-    simpa using this
+    exact this
 
   have hBb : IsNilpotent (algebraMap 𝒪 Bb π) := by
     obtain ⟨n, hn⟩ := hB
@@ -291,7 +296,7 @@ theorem exists_period
       have hbx : b ⊗ₜ[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] x = b ⊗ₜ[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] x' := by rw [hx, TensorProduct.tmul_add, hkill, add_zero]
       have hfix : (FrS ^ k) x' = x' := by
         have := (AlgHom.mem_equalizer _ _ _).mp hx'
-        simpa using this
+        exact this
       refine ⟨k, hk, ?_⟩
       rw [hbx, htmul, hfix]
   | add z₁ z₂ h₁ h₂ =>
@@ -334,7 +339,7 @@ theorem exists_goodChart
   have hfσ : ∀ z : ↥(Spec (CommRingCat.of (B ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr))), f (gσ z) = f z := by
     intro z
     have := congrArg (fun k : Spec (CommRingCat.of (B ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr)) ⟶ T => k z) hf
-    simp only [Scheme.Hom.comp_apply, Spec.map_apply, CommRingCat.hom_ofHom] at this
+    simp only [Spec.map_apply, CommRingCat.hom_ofHom] at this
     exact this
   have hfσn : ∀ (n : ℕ) (z : ↥(Spec (CommRingCat.of (B ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr)))), f (gσ^[n] z) = f z := by
     intro n; induction n with
@@ -445,7 +450,7 @@ theorem restrict_key
       (Algebra.TensorProduct.map i' (AlgHom.id ↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) Onr)).toRingHom.comp
         (Algebra.TensorProduct.includeLeftRingHom : Bc →+* Bc ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr) := by
     ext x
-    simp [Algebra.TensorProduct.includeLeftRingHom_apply, i']
+    simp [i']
   have h2 : (Algebra.TensorProduct.map i' (AlgHom.id ↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) Onr)).toRingHom.comp
       (Algebra.TensorProduct.map (IsScalarTower.toAlgHom ↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) B Bc) (AlgHom.id ↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) Onr)).toRingHom =
       (Algebra.TensorProduct.map (IsScalarTower.toAlgHom ↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) B C) (AlgHom.id ↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) Onr)).toRingHom := by
@@ -493,7 +498,7 @@ theorem pullback_key
       ∀ (a : Localization.Away b) (o : Onr), θ (a ⊗ₜ[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] o) = ((1 : B) ⊗ₜ[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] o) ⊗ₜ[B] a := by
     refine ⟨(Algebra.TensorProduct.comm B (Localization.Away b) (B ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr)).toRingHom.comp
       (Algebra.TensorProduct.cancelBaseChange ↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) B B (Localization.Away b) Onr).symm.toRingHom, fun a o => ?_⟩
-    simp [Algebra.TensorProduct.cancelBaseChange_symm_tmul, Algebra.TensorProduct.comm_tmul]
+    simp [Algebra.TensorProduct.cancelBaseChange_symm_tmul]
   have hθ1 : θ.comp (Algebra.TensorProduct.includeLeftRingHom : Localization.Away b →+* Localization.Away b ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr) =
       RingHomClass.toRingHom (Algebra.TensorProduct.includeRight :
         Localization.Away b →ₐ[B] (B ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr) ⊗[B] Localization.Away b) := by

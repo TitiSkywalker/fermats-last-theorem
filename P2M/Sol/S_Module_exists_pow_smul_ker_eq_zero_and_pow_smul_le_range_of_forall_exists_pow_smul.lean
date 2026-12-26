@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_pow_smul_ker_eq_zero_and_pow_smul_le_range_of_forall_exists_pow_smul
 
 set_option autoImplicit false
@@ -58,7 +64,7 @@ theorem solution
   obtain ⟨n₁, hn₁⟩ := K72WS.exists_pow_le_annihilator_of_forall_exists_pow_smul_eq_zero
     (K := LinearMap.ker u) hJfg hJ (fun a ha x => by
       obtain ⟨k, hk'⟩ := hk a (Finset.mem_coe.mp ha) x.1 x.2
-      exact ⟨k, Subtype.ext (by simpa using hk')⟩)
+      exact ⟨k, Subtype.ext (hk')⟩)
   obtain ⟨n₂, hn₂⟩ := K72WS.exists_pow_le_annihilator_of_forall_exists_pow_smul_eq_zero
     (K := N ⧸ LinearMap.range u) hJfg hJ (fun a ha y => by
       induction y using Submodule.Quotient.induction_on with
@@ -72,7 +78,7 @@ theorem solution
     have ha' : a ∈ Module.annihilator R (LinearMap.ker u) :=
       hn₁ (Ideal.pow_le_pow_right (Nat.le_add_right n₁ n₂) ha)
     have := Module.mem_annihilator.mp ha' ⟨x, hx⟩
-    simpa using congrArg Subtype.val this
+    exact congrArg Subtype.val this
   · intro y a ha
     have ha' : a ∈ Module.annihilator R (N ⧸ LinearMap.range u) :=
       hn₂ (Ideal.pow_le_pow_right (Nat.le_add_left n₂ n₁) ha)

@@ -1,38 +1,30 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Definitions.Def_EllipticCurve_WeilPairingFun
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_ModuliPlace
-import Definitions.Def_ModularCurve_ModuliPointMap
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Theorems.Thm_ModularCurve_tateBase_mul_eq_map_qExpand_and_tateToricPoint_eq_and_nonToricPoint_eq
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_variableChange_raw_etale_tate_weightOne_level_fst_level_snd_fst_of_ker
-import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
-import Definitions.Def_ModularCurve_WeierstrassH1Pow
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Definitions.Def_EllipticCurve_WeilPairingFun
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_ModuliPlace
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Theorems.Thm_ModularCurve_tateBase_mul_eq_map_qExpand_and_tateToricPoint_eq_and_nonToricPoint_eq
+public import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_variableChange_raw_etale_tate_weightOne_level_fst_level_snd_fst_of_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_exists_raw_etale_map_eq_map_qExpand_of_tatePoint_pinGamma1
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] DrinfeldCurve.LocalChart.ChartPresentation.mk.sizeOf_spec DrinfeldCurve.LocalChart.ChartPresentation.mk.injEq WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four WeierstrassCurve.Universal.coeff_halveX WeierstrassCurve.Universal.specialize_X_three WeierstrassCurve.Universal.specialize_X_zero compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one
@@ -241,7 +233,7 @@ theorem solution
   set Y : ↥K := r₀.level.2.1.yP with hY
   have hιX : ι X = ((⟨xq, yq, xq, yq⟩ : ModularCurve.LevelPData LS).variableChange C).xP := by
     have := congrArg ModularCurve.LevelPData.xP hKatz
-    simpa [ModularCurve.LevelPData.map_xP] using this
+    simpa using this
   have hιY : ι Y = ((⟨xq, yq, xq, yq⟩ : ModularCurve.LevelPData LS).variableChange C).yP := by
     have := congrArg ModularCurve.LevelPData.yP hKatz
     simpa [ModularCurve.LevelPData.map_yP] using this
@@ -303,7 +295,7 @@ theorem solution
   have hιX' : ι X = (((C.u⁻¹ : LSˣ)) : LS) ^ 2 * a := by
     rw [hιX]; simp only [ModularCurve.LevelPData.variableChange_xP, ha, hxq]
   have hιY' : ι Y = (((C.u⁻¹ : LSˣ)) : LS) ^ 3 * (yq - C.s * a - C.t) := by
-    rw [hιY]; simp only [ModularCurve.LevelPData.variableChange_yP, ha, hxq, hyq]
+    rw [hιY]; simp only [ModularCurve.LevelPData.variableChange_yP, ha, hyq]
   have hU0 : (((C.u⁻¹ : LSˣ)) : LS) ≠ 0 := Units.ne_zero _
   have hX0 : X ≠ 0 := by
     intro h; have := hιX'; rw [h, map_zero] at this
@@ -343,7 +335,7 @@ theorem solution
   have hVC : D.map ι * C = C₁.map qE := by
     refine WeierstrassCurve.VariableChange.ext (Units.ext ?_) ?_ ?_ ?_
     · simp only [WeierstrassCurve.VariableChange.mul_def, WeierstrassCurve.VariableChange.map, hD,
-        Units.val_mul, Units.coe_map, MonoidHom.coe_coe, Units.val_mk0]
+        Units.val_mul, Units.coe_map, Units.val_mk0]
       exact hwu
     · simp only [WeierstrassCurve.VariableChange.mul_def, WeierstrassCurve.VariableChange.map_r,
         WeierstrassCurve.VariableChange.map_u, hD, map_zero, zero_mul, zero_add, hCr, hC₁r, hqE]
@@ -381,7 +373,7 @@ theorem solution
 
     have hcomm : (ModularCurve.coeffMap ι₀ : LS →+* LaurentSeries ℂ).comp qE =
         (ModularCurve.qExpand ℂ q).comp (ModularCurve.coeffMap ι₀) :=
-      RingHom.ext fun x => by simp only [RingHom.comp_apply, hqE]; exact F2Aux.coeffMap_qExpand ι₀ q x
+      RingHom.ext fun x => by simp only [hqE]; exact F2Aux.coeffMap_qExpand ι₀ q x
     have hmapmul : ∀ (C C' : WeierstrassCurve.VariableChange LS) (φ : LS →+* LaurentSeries ℂ),
         (C * C').map φ = C.map φ * C'.map φ := fun C C' φ => (WeierstrassCurve.VariableChange.mapHom φ).map_mul C C'
 

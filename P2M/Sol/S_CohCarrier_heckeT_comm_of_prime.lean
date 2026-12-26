@@ -1,9 +1,12 @@
-import Definitions.Def_CohCarrier_Lower
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Group
-import Mathlib.Data.Nat.Prime.Int
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Lower
+public import Mathlib.Data.Nat.Prime.Int
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_heckeT_comm_of_prime
 
 set_option autoImplicit false
@@ -20,9 +23,9 @@ theorem coe_slip (q : Quotient (QuotientGroup.rightRel S)) (γ : Γ) :
 
 theorem cls_rep_mul (x δ : Γ) : cls S (rep S (cls S x) * δ) = cls S (x * δ) := by
   apply Quotient.sound'
-  have h : QuotientGroup.rightRel S (rep S (cls S x)) x := Quotient.exact' (by simp [rep, cls])
+  have h : QuotientGroup.rightRel S (rep S (cls S x)) x := Quotient.exact' (by simp [rep])
   rw [QuotientGroup.rightRel_apply] at h ⊢
-  simpa [mul_assoc] using h
+  simpa using h
 
 def toRight : Γ ⧸ S ≃ Quotient (QuotientGroup.rightRel S) :=
   (QuotientGroup.quotientRightRelEquivQuotientLeftRel S).symm
@@ -36,7 +39,7 @@ theorem secL_spec (p : Γ ⧸ S) : (QuotientGroup.mk (secL S p) : Γ ⧸ S) = p 
     have h : QuotientGroup.rightRel S (rep S (cls S g⁻¹)) g⁻¹ := Quotient.exact' (by simp [rep, cls])
     rw [QuotientGroup.rightRel_apply] at h
     rw [QuotientGroup.eq, inv_inv]
-    simpa [mul_assoc] using S.inv_mem h
+    simpa using S.inv_mem h
 
 theorem toRight_inv_smul (γ : Γ) (p : Γ ⧸ S) :
     toRight S (γ⁻¹ • p) = cls S (rep S (toRight S p) * γ) := by
@@ -328,7 +331,7 @@ theorem alpha_mul_ιΓ (s : ↥(CohCarrier.GammaHUpper M H ℓ)) :
     rw [← Int.cast_natCast (R := ℚ) ℓ, ← Int.cast_mul, Int.ediv_mul_cancel hdvd]
   apply Matrix.GeneralLinearGroup.ext
   intro i j
-  simp only [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, alpha_coe, ιΓ_coe_apply]
+  simp only [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, alpha_coe]
   fin_cases i <;> fin_cases j <;>
     simp [CohCarrier.conjL, CohCarrier.conjUpperMat, e01, mul_comm]
 
@@ -422,7 +425,7 @@ def αZ (n : ℕ) : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, (n : ℤ)]
 theorem alpha_val (n : ℕ) [NeZero n] :
     ((alpha n : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) = (αZ n).map (Int.castRingHom ℚ) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [αZ]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem ιΓ_val (M : ℕ) (H : Subgroup (ZMod M)ˣ) (γ : ↥(CohCarrier.GammaH M H)) :
     ((ιΓ M H γ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) =
@@ -453,7 +456,7 @@ theorem comp_famT_distinct (M : ℕ) (H : Subgroup (ZMod M)ˣ) (ℓ ℓ' : ℕ) 
   have EZ : ((γ₀ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * (αZ ℓ * (((B : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * αZ ℓ')) =
       αZ ℓ * (((A : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * (αZ ℓ' * ((G : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ))) := by
     apply Matrix.map_injective (f := ⇑(Int.castRingHom ℚ)) Int.cast_injective
-    simp only [Matrix.map_mul, ← ιΓ_val, ← alpha_val, ← Units.val_mul]
+    simp only [Matrix.map_mul, ← ιΓ_val, ← alpha_val]
     exact congrArg Units.val E''
   have e01 := congrArg (fun N : Matrix (Fin 2) (Fin 2) ℤ => N 0 1) EZ
   have e11 := congrArg (fun N : Matrix (Fin 2) (Fin 2) ℤ => N 1 1) EZ
@@ -560,7 +563,7 @@ def sigmaLow (σ : Gamma0 M) (hσ : ((ℓ * M : ℕ) : ℤ) ∣ (σ : SL(2, ℤ)
 theorem gamma0Units_sigmaLow (σ : Gamma0 M) (hσ : ((ℓ * M : ℕ) : ℤ) ∣ (σ : SL(2, ℤ)) 1 0) :
     CohCarrier.gamma0Units M (sigmaLow M ℓ σ hσ) = CohCarrier.gamma0Units M σ := by
   apply Units.ext
-  simp [CohCarrier.gamma0Units, Gamma0Map, sigmaLow, CohCarrier.conjLowerMat]
+  simp [Gamma0Map, sigmaLow, CohCarrier.conjLowerMat]
 
 noncomputable def sfac (S : Subgroup ↥(CohCarrier.GammaH M H)) (g : ↥(CohCarrier.GammaH M H)) : S :=
   ⟨g * (CohCarrier.rep S (CohCarrier.cls S g))⁻¹, by

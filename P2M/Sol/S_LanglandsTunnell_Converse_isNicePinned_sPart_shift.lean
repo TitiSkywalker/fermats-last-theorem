@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Theorems.Thm_LanglandsTunnell_Converse_sPart_shift
-import Theorems.Thm_LanglandsTunnell_Converse_sPartDual_eq_sPart_inv
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Theorems.Thm_LanglandsTunnell_Converse_sPart_shift
+public import Theorems.Thm_LanglandsTunnell_Converse_sPartDual_eq_sPart_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_isNicePinned_sPart_shift
 
 set_option autoImplicit false
@@ -107,7 +112,7 @@ private theorem shiftMonoDual_mul_sPartDual (S : Finset (HeightOneSpectrum (𝓞
     (Ad : (↥S → ℤ) → ℂ) (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (k : ↥S → ℤ) (s : ℂ) :
     shiftMonoDual K S μ k s * sPartDual K S Ad μ s = sPartDual K S (fun n => Ad (n + k)) μ s := by
   have hd := sPartDual_shift K S Ad μ s (-k)
-  simp only [Pi.neg_apply, sub_neg_eq_add] at hd
+  simp only [sub_neg_eq_add] at hd
   exact hd
 
 private theorem differentiable_shiftMono (S : Finset (HeightOneSpectrum (𝓞 K)))

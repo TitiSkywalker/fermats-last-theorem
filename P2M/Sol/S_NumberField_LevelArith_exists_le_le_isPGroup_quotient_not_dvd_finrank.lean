@@ -1,17 +1,19 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
-import Definitions.Def_GroupCohomology_ContinuousH2Inflation
-import Definitions.Def_NumberField_SUnitsMax
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Theorems.Thm_NumberField_LevelArith_normal_levelField_of_isNormalLevel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
+public import Definitions.Def_NumberField_SUnitsMax
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Theorems.Thm_NumberField_LevelArith_normal_levelField_of_isNormalLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_exists_le_le_isPGroup_quotient_not_dvd_finrank
 
 set_option autoImplicit false
@@ -77,7 +79,7 @@ theorem solution
     obtain ⟨γ, hγ, hγg⟩ := hg
     obtain ⟨n, hn⟩ := P.isPGroup' ⟨QuotientGroup.mk' U γ, hγ⟩
     refine ⟨n, ?_⟩
-    have hn' : (QuotientGroup.mk' U γ) ^ p ^ n = 1 := by simpa using congrArg Subtype.val hn
+    have hn' : (QuotientGroup.mk' U γ) ^ p ^ n = 1 := congrArg Subtype.val hn
     rw [← map_pow, QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff] at hn'
     rw [← QuotientGroup.mk_pow, QuotientGroup.eq_one_iff]
     show ((g ^ p ^ n : ↥L'.fixingSubgroup) : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) ∈ F.fixingSubgroup

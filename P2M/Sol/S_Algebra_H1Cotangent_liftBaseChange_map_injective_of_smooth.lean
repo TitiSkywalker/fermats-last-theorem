@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_H1Cotangent_liftBaseChange_map_injective_of_etale
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_H1Cotangent_liftBaseChange_map_injective_of_etale
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_H1Cotangent_liftBaseChange_map_injective_of_smooth
 
 set_option autoImplicit false
@@ -37,8 +42,7 @@ noncomputable def polyEquiv :
 
 theorem polyEquiv_tmul (p : MvPolynomial (Fin n) R) (s : S) :
     polyEquiv R S n (p ⊗ₜ s) = s • MvPolynomial.map (algebraMap R S) p := by
-  simp only [polyEquiv, AlgEquiv.ofRingEquiv_apply, RingEquiv.trans_apply, AlgEquiv.toRingEquiv_eq_coe,
-    AlgEquiv.coe_ringEquiv, Algebra.TensorProduct.comm_tmul, MvPolynomial.algebraTensorAlgEquiv_tmul]
+  simp only [polyEquiv, AlgEquiv.ofRingEquiv_apply, RingEquiv.trans_apply, AlgEquiv.coe_ringEquiv, Algebra.TensorProduct.comm_tmul, MvPolynomial.algebraTensorAlgEquiv_tmul]
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -102,7 +106,7 @@ theorem poly_step :
     | add y z hy hz => simp only [map_add, hy, hz]
     | tmul p x =>
       rw [hθ']
-      simp only [c₀, Φ, LinearMap.liftBaseChange_tmul, map_smul, key₁]
+      simp only [c₀, LinearMap.liftBaseChange_tmul, map_smul, key₁]
       have htm := Algebra.tensorH1CotangentOfFlat_tmul R S R' p x
       have i1 : IsScalarTower (R' ⊗[R] S) D (Algebra.H1Cotangent R' D) := inferInstance
       have i2 : IsScalarTower R' D (Algebra.H1Cotangent R' D) := inferInstance

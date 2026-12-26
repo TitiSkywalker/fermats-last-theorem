@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Theorems.Thm_ModularCurve_exists_qExpansion_slash_coeff_eq_and_eq_apply_of_gamma_of_even
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Theorems.Thm_ModularCurve_exists_qExpansion_slash_coeff_eq_and_eq_apply_of_gamma_of_even
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_ratCast_slash_conjElemN_eq_sum_exp_pow_smul_of_mem_Gamma0_of_eq_levelH_inf_ker
 
 open scoped MatrixGroups ModularForm
@@ -30,7 +35,7 @@ def Dr : GL (Fin 2) ℝ :=
 @[scoped simp] theorem Dr_coe : ((Dr q : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![(q : ℝ), 0; 0, 1] := rfl
 
 theorem det_Dr : ((Dr q).det : ℝ) = q := by
-  simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two_of]
+  simp [Matrix.det_fin_two_of]
 
 theorem det_Dr_pos : 0 < ((Dr q).det : ℝ) := by
   rw [det_Dr]; exact_mod_cast qpos q
@@ -40,7 +45,7 @@ theorem det_Dr_pos : 0 < ((Dr q).det : ℝ) := by
 
 theorem Dr_mul_conjElem (γ : SL(2, ℤ)) : Dr q * conjElemN q γ = (γ : GL (Fin 2) ℝ) * Dr q := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe, conjElem_coe]
+  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, mul_div_assoc', mul_div_cancel_left₀ _ (qne q), mul_comm]
 
@@ -56,7 +61,7 @@ theorem det_upMat (δ : SL(2, ℤ)) (h : (q : ℤ) ∣ δ 1 0) : (upMat (q := q)
   have hdet := Matrix.SpecialLinearGroup.det_coe δ
   rw [Matrix.det_fin_two] at hdet ⊢
   have h1 : (q : ℤ) * c / q = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c (qneZ q)
-  simp only [upMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [upMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
   linear_combination hdet
 
@@ -70,7 +75,7 @@ theorem det_downMat (ε : SL(2, ℤ)) (h : (q : ℤ) ∣ ε 0 1) : (downMat (q :
   rw [Matrix.det_fin_two] at hdet ⊢
   have h1 : (q : ℤ) * b / q = b := by rw [mul_comm]; exact Int.mul_ediv_cancel b (qneZ q)
   simp only [downMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one, hb, h1] at hdet ⊢
+    hb, h1] at hdet ⊢
   linear_combination hdet
 
 def downSL (ε : SL(2, ℤ)) (h : (q : ℤ) ∣ ε 0 1) : SL(2, ℤ) := ⟨downMat (q := q) ε, det_downMat ε h⟩
@@ -82,7 +87,7 @@ theorem upSL_coe (δ : SL(2, ℤ)) (h : (q : ℤ) ∣ δ 1 0) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, upSL, upMat, hc, h1] <;> ring
+    simp [Matrix.mul_apply, upSL, upMat, hc, h1] <;> ring
 
 theorem downSL_coe (ε : SL(2, ℤ)) (h : (q : ℤ) ∣ ε 0 1) :
     Dr q * ((downSL ε h : SL(2, ℤ)) : GL (Fin 2) ℝ) = (ε : GL (Fin 2) ℝ) * Dr q := by
@@ -91,7 +96,7 @@ theorem downSL_coe (ε : SL(2, ℤ)) (h : (q : ℤ) ∣ ε 0 1) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, downSL, downMat, hb, h1] <;> ring
+    simp [Matrix.mul_apply, downSL, downMat, hb, h1] <;> ring
 
 theorem downSL_eq (ε : SL(2, ℤ)) (h : (q : ℤ) ∣ ε 0 1) :
     ((downSL ε h : SL(2, ℤ)) : GL (Fin 2) ℝ) = (Dr q)⁻¹ * (ε : GL (Fin 2) ℝ) * Dr q := by
@@ -190,17 +195,17 @@ theorem mem_GH_iff (A : SL(2, ℤ)) :
     obtain ⟨hH, hL⟩ := hHL
     refine ⟨Gamma0_mem.mp hA, ?_, ?_⟩
     · have := congrArg (fun u : (ZMod q)ˣ => (u : ZMod q)) hH
-      simpa [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map] using this
+      simpa [ZMod.unitsMap_def, Gamma0Map] using this
     · have := congrArg (fun u : (ZMod ℓg)ˣ => (u : ZMod ℓg)) hL
-      simpa [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map] using this
+      simpa [ZMod.unitsMap_def, Gamma0Map] using this
   · rintro ⟨h10, h11, h11'⟩
     refine ⟨Gamma0_mem.mpr h10, ?_⟩
     rw [Subgroup.mem_inf, MonoidHom.mem_ker, mem_levelH_iff]
     refine ⟨?_, ?_⟩
     · ext
-      simp [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map, h11]
+      simp [ZMod.unitsMap_def, Gamma0Map, h11]
     · ext
-      simp [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map, h11']
+      simp [ZMod.unitsMap_def, Gamma0Map, h11']
 
 theorem upperLeft_of_mem_GH {δ : SL(2, ℤ)} (hδ : δ ∈ GH q M' H₁) : ((δ 0 0 : ℤ) : ZMod q) = 1 := by
   obtain ⟨h10, h11, -⟩ := (mem_GH_iff hqM' δ).mp hδ
@@ -457,11 +462,11 @@ theorem σ_Dr : UpperHalfPlane.σ (Dr q) = ContinuousAlgEquiv.refl ℝ ℂ := by
   rw [UpperHalfPlane.σ, if_pos (det_Dr_pos q)]
 
 theorem denom_Dr (τ : ℍ) : denom (Dr q) (τ : ℂ) = 1 := by
-  simp [denom, Dr_coe]
+  simp [denom]
 
 theorem coe_Dr_smul (τ : ℍ) : ((Dr q • τ : ℍ) : ℂ) = (q : ℂ) * (τ : ℂ) := by
   rw [coe_smul_of_det_pos (det_Dr_pos q)]
-  simp [num, denom, Dr_coe]
+  simp [num, denom]
 
 theorem slash_Dr_apply {k : ℤ} (φ : ℍ → ℂ) (τ : ℍ) :
     (φ ∣[k] Dr q) τ = (q : ℂ) ^ (k - 1) * φ (Dr q • τ) := by
@@ -484,7 +489,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
   have h2 : HasFPowerSeriesAt (cuspFunction h g)
       (FormalMultilinearSeries.ofScalars ℂ fun m => (qExpansion h g).coeff m) 0 := by
     simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using hg.hasFPowerSeriesAt
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using
+  simpa using
     congr_arg (FormalMultilinearSeries.coeff · m) (h1.eq_formalMultilinearSeries h2)
 
 theorem qParam_one_eq_pow (L : ℕ) [NeZero L] (τ : ℍ) :
@@ -580,7 +585,7 @@ theorem exists_ratCast_qExpansion_FF {k : ℤ} (f : ModularForm (Γ q M' H₁) k
     refine (hinj.hasSum_iff hsupp).1 ?_
     convert h2 using 1 <;> first | (with_reducible_and_instances rfl) | rfl | skip
     funext n
-    simp only [Function.comp_apply, hc, ha, dvd_mul_right, ↓reduceIte, Nat.mul_div_cancel_left _ hM'pos, smul_eq_mul]
+    simp only [Function.comp_apply, hc, dvd_mul_right, ↓reduceIte, Nat.mul_div_cancel_left _ hM'pos, smul_eq_mul]
     rw [qParam_one_Dr_inv_smul hqM' τ, ← pow_mul]
     ring
   have hcoef := ModularFormClass.qExpansion_coeff_unique (levelN_pos hqM') level_mem_strictPeriods_GamR
@@ -621,7 +626,7 @@ theorem coeff_qExpansion_sl {k : ℤ} (f : ModularForm (Γ q M' H₁) k) {γ₁ 
     rw [← hgG τ] at h2
     convert h2 using 1 <;> first | (with_reducible_and_instances rfl) | rfl | skip
     funext m
-    simp only [hC, smul_eq_mul, qParam_levelN_Dr_smul hqM' τ]
+    simp only [smul_eq_mul, qParam_levelN_Dr_smul hqM' τ]
     ring
   have hcoefM := ModularFormClass.qExpansion_coeff_unique hM'posR (natCast_mem_strictPeriods M') (f := g)
     hsum (M' * n)
@@ -736,7 +741,7 @@ theorem liftSL_spec (X : SL(2, ZMod (q * M'))) :
 theorem liftSL_entry (X : SL(2, ZMod (q * M'))) (i j : Fin 2) :
     (((liftSL X) i j : ℤ) : ZMod (q * M')) = X i j := by
   have := congrArg (fun Y : SL(2, ZMod (q * M')) => Y i j) (liftSL_spec X)
-  simpa using this
+  exact this
 
 def red (γ : SL(2, ℤ)) (i j : Fin 2) : ZMod (q * M') := ((γ i j : ℤ) : ZMod (q * M'))
 
@@ -787,7 +792,7 @@ theorem γt_cong (γ : SL(2, ℤ)) (t : (ZMod (q * M'))ˣ) :
   have e11 := γt_red11 (q := q) (M' := M') γ t
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, e00, e01, e10, e11, mul_comm]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, e00, e01, e10, e11, mul_comm]
 
 theorem γt_mem_Gamma0 {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M') (t : (ZMod (q * M'))ˣ) : γt (q := q) γ t ∈ Gamma0 M' := by
   rw [Gamma0_mem] at hγ ⊢
@@ -849,8 +854,7 @@ theorem SLq_eq_Yq_of_hyp (γ γ' : SL(2, ℤ)) (s : ℕ) (hs : s.Coprime q)
   have h01 := congrFun (congrFun h 0) 1
   have h10 := congrFun (congrFun h 1) 0
   have h11 := congrFun (congrFun h 1) 1
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, one_mul, zero_mul, add_zero,
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, one_mul, zero_mul, add_zero,
     zero_add, mul_one, mul_zero] at h00 h01 h10 h11
   rw [hsu] at h10 h11 h01
   ext i j
@@ -1099,7 +1103,7 @@ theorem sum_exp_smul_hh (hqM' : Hyp q M' ℓg H₁) {k : ℤ} (f : ModularForm (
     ∑ j ∈ Finset.range q, Complex.exp (2 * Real.pi * Complex.I * ((s * j : ℕ) : ℂ) / q) • (⇑(hh hqM' f hγ j) : ℍ → ℂ)
       = (⇑f : ℍ → ℂ) ∣[k] conjElemN q (γt γ (ι (M' := M') (ZMod.unitOfCoprime s hs))) := by
   funext τ
-  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, coe_hh_apply, exp_eq_zq_pow]
+  simp only [Finset.sum_apply, Pi.smul_apply, coe_hh_apply, exp_eq_zq_pow]
   set g : (ZMod q)ˣ → ℂ := fun u => ((⇑f : ℍ → ℂ) ∣[k] conjElemN q (γt γ (ι (M' := M') u))) τ with hg
   calc ∑ j ∈ Finset.range q, zq q ^ (s * j) * ((q : ℂ)⁻¹ * ∑ u : (ZMod q)ˣ, cc j u * g u)
       = (q : ℂ)⁻¹ * ∑ u : (ZMod q)ˣ, (∑ j ∈ Finset.range q, zq q ^ (s * j) * cc j u) * g u := by
@@ -1293,7 +1297,7 @@ theorem solution
     subst hq
     refine ⟨fun _ => R4RRN.sl hyp γ hγ f, fun _ n => R4RRN.sl_rat_one hyp hk f hf hγ n, fun s γ' _ hγ' hγ'ℓ _ => ?_⟩
     rw [Finset.sum_range_one]
-    simp only [Nat.cast_one, div_one, mul_zero, Nat.cast_zero, Complex.exp_zero, one_smul, R4RRN.coe_sl]
+    simp only [Nat.cast_one, div_one, mul_zero, Nat.cast_zero, Complex.exp_zero, one_smul]
     exact R4RRN.slash_conjElem_eq_of_SLq_eq hyp f hγ' hγ
       ((R4RRN.SLq_eq_iff _ _).mpr fun _ _ => Subsingleton.elim _ _) hγ'ℓ
 

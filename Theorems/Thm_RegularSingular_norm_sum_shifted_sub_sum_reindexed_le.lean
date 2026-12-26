@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Tactic
-import P2M.Util
-import P2M.Sol.S_RegularSingular_norm_sum_shifted_sub_sum_reindexed_le
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Tactic
+public import P2M.Util
+public import P2M.Sol.S_RegularSingular_norm_sum_shifted_sub_sum_reindexed_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem RegularSingular.norm_sum_shifted_sub_sum_reindexed_le
     {n J : ℕ} (e : Fin n → ℂ) (he : Function.Injective e) (ρ δ : ℝ) (hδ : 0 < δ)

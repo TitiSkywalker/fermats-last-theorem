@@ -1,31 +1,25 @@
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_ResidualSpan
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_TateGlobalZeta
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.Calculus.Deriv.Star
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Definitions.Def_NumberField_NormPowChar
-import Theorems.Thm_AutomorphicForm_setIntegral_pseudoEisenstein_mul_conj_eq_sum_integral_maximalCompact_pairing_slab
-import Theorems.Thm_AutomorphicForm_exists_polynomial_bound_intertwining_continuation_of_isInducedSection
-import Theorems.Thm_AutomorphicForm_exists_isOpen_analyticOnNhd_continuousOn_intertwining_continuation_of_isInducedSection
-import Theorems.Thm_AutomorphicForm_setIntegral_residualProj_mul_conj_eq_sum_integral_maximalCompact_residue_pairing_slab
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_ResidualSpan
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_NumberField_NormPowChar
+public import Theorems.Thm_AutomorphicForm_setIntegral_pseudoEisenstein_mul_conj_eq_sum_integral_maximalCompact_pairing_slab
+public import Theorems.Thm_AutomorphicForm_exists_polynomial_bound_intertwining_continuation_of_isInducedSection
+public import Theorems.Thm_AutomorphicForm_exists_isOpen_analyticOnNhd_continuousOn_intertwining_continuation_of_isInducedSection
+public import Theorems.Thm_AutomorphicForm_setIntegral_residualProj_mul_conj_eq_sum_integral_maximalCompact_residue_pairing_slab
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setIntegral_pseudoEisenstein_mul_conj_eq_inner_residualProj_add_sum_integral_axis_pairing_slab
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass
 attribute [-instance] instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal
@@ -71,7 +65,7 @@ private theorem integral_vertical_eq_of_differentiableOn (R : ℂ → ℂ) (a b 
       (hR.mono (by
         intro s hs
         exact (mem_reProdIm.1 hs).1))
-    simpa [hH, hVa, hVb] using this
+    simpa [hH, hVa] using this
 
   have hHlim : ∀ sgn : ℝ, (sgn = 1 ∨ sgn = -1) → Tendsto (fun T => H (sgn * T)) atTop (𝓝 0) := by
     intro sgn hsgn
@@ -86,12 +80,12 @@ private theorem integral_vertical_eq_of_differentiableOn (R : ℂ → ℂ) (a b 
       refine intervalIntegral.norm_integral_le_of_norm_le_const fun x hx => ?_
       have hx' : x ∈ uIcc a b := uIoc_subset_uIcc hx
       have := hT₀ (sgn * T) habs x hx'
-      simpa using this
+      exact this
     rw [dist_zero_right]
     calc ‖H (sgn * T)‖ ≤ ε / (|b - a| + 1) * |b - a| := hbound
       _ < ε := by
         rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-        nlinarith [abs_nonneg (b - a)]
+        linarith [abs_nonneg (b - a)]
   have hH1 : Tendsto (fun T => H T) atTop (𝓝 0) := by
     simpa using hHlim 1 (Or.inl rfl)
   have hH2 : Tendsto (fun T => H (-T)) atTop (𝓝 0) := by
@@ -420,7 +414,7 @@ private theorem integral_vertical_sub_integral_vertical_eq_two_pi_mul_residue
     have hs1 : s - (s₀ - L) ≠ 0 := by
       intro h
       have := congrArg Complex.re h
-      simp [hL] at this
+      simp at this
       linarith [hs'.1]
     refine ((hR s hsU).add ?_).mono (fun z hz => hUstrip (by simpa [uIcc_of_le hab] using hz))
     exact ((differentiableAt_const ρ).div ((differentiableAt_id).sub (differentiableAt_const _)) hs1)
@@ -458,7 +452,7 @@ private theorem integral_vertical_sub_integral_vertical_eq_two_pi_mul_residue
       have hCpos : 0 < (max 1 (Real.sqrt (L * (2 * (‖ρ‖ + 1)) / ε))) ^ 2 := by positivity
       rw [div_le_div_iff₀ hCpos hden]
       rw [div_le_iff₀ hε] at hsq
-      nlinarith
+      linarith
     refine ⟨max T₀ (|s₀.im| + C), fun T hT σ hσ => ?_⟩
     have hσ' : a ≤ σ ∧ σ ≤ b := by simpa [uIcc_of_le hab] using hσ
     have hT1 : T₀ ≤ |T| := le_trans (le_max_left _ _) hT
@@ -555,7 +549,7 @@ private theorem integral_integral_shift
   set U' : Set ℂ := {s | conj s ∈ U} with hU'
   have hU'open : IsOpen U' := hU.preimage continuous_conj
   have hpU' : p ∈ U' := by simpa [hU', hp] using hqU
-  have hU'sub : {s : ℂ | 0 ≤ s.re ∧ s.re ≤ 1} ⊆ U' := fun s hs => hUsub (by simpa using hs.1)
+  have hU'sub : {s : ℂ | 0 ≤ s.re ∧ s.re ≤ 1} ⊆ U' := fun s hs => hUsub (hs.1)
 
   have hMeq : ∀ s ∈ U, s ≠ q → ∀ k, M s k = Mreg s k / (s - q) := by
     intro s hs hsq k
@@ -610,7 +604,7 @@ private theorem integral_integral_shift
       have := sub_smul_dslope (Nf k) p s
       rw [smul_eq_mul] at this
       rw [this]; ring
-    simp only [hg, hR, hρ]
+    simp only [hg, hR]
     rw [hM, map_div₀, hconjden]
     have : φ s k * (conj (Mreg (conj s) k) / (s - p)) = Nf k s / (s - p) := by
       simp only [hNf]; ring
@@ -777,7 +771,7 @@ private theorem integral_integral_shift
     intro σ hσ
     refine Integrable.mono' ((hmφ.mul_const C).mul_prod (integrable_const (1 : ℝ)))
       (hjoint σ hσ).aestronglyMeasurable (ae_of_all _ fun z => ?_)
-    simp only [Function.uncurry, mul_one]
+    simp only [mul_one]
     exact hline_bd σ z.1 z.2 hσ
   have hline_int : ∀ σ : ℝ, σ = 0 ∨ σ = 1 → ∀ k : K,
       Integrable fun t : ℝ => g ((σ : ℂ) + (t : ℂ) * I) k := by
@@ -796,7 +790,7 @@ private theorem integral_integral_shift
     refine (hfar_bd σ T k h0 h1 hT1).trans ?_
     rw [div_le_iff₀ hpos1]
     rw [div_le_iff₀ hε] at hT2
-    nlinarith [mul_nonneg hBφk hC0]
+    linarith [mul_nonneg hBφk hC0]
   have hU'sub01 : {s : ℂ | (0 : ℝ) ≤ s.re ∧ s.re ≤ (1 : ℝ)} ⊆ U' := hU'sub
   have hper : ∀ k : K,
       (∫ t : ℝ, g (((1 : ℝ) : ℂ) + (t : ℂ) * I) k) - (∫ t : ℝ, g (((0 : ℝ) : ℂ) + (t : ℂ) * I) k)
@@ -816,7 +810,7 @@ private theorem integral_integral_shift
   have hρint : Integrable (fun k => 2 * π * ρ k) μK := by
     have := (hKint 1 (Or.inr rfl)).sub (hKint 0 (Or.inl rfl))
     refine this.congr (ae_of_all _ fun k => ?_)
-    simp only [Pi.sub_apply]
+    simp only
     exact hper k
   have hK1 : (∫ k, (∫ t : ℝ, g (((1 : ℝ) : ℂ) + (t : ℂ) * I) k) ∂μK)
       = (∫ k, (∫ t : ℝ, g (((0 : ℝ) : ℂ) + (t : ℂ) * I) k) ∂μK) + 2 * π * (w * ∫ k, Nf k p ∂μK) := by
@@ -1093,7 +1087,7 @@ theorem solution
     have hone : ∀ x ∈ NumberField.TateGlobal.normOneIdeles F, ν e x = μ e x := by
       intro x hx
       have h := congrArg (fun χ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ => χ x) ht
-      simp only [MonoidHom.mul_apply, MonoidHom.inv_apply, hr1, hr2] at h
+      simp only [MonoidHom.mul_apply, hr1, hr2] at h
       rw [NumberField.TateGlobal.normPowChar_eq_one_of_ideleNorm_eq_one t
         ((NumberField.TateGlobal.mem_normOneIdeles_iff x).1 hx)] at h
       exact mul_inv_eq_one.1 h
@@ -1128,7 +1122,7 @@ theorem solution
       rw [(Complex.ofReal_log hz0.le).symm] at hn
       have him : Real.log (NumberField.TateGlobal.ideleNorm F z) * τ = (n : ℝ) * (2 * Real.pi) := by
         have h := congrArg Complex.im hn
-        simpa [Complex.mul_im, Complex.mul_re] using h
+        simpa [Complex.mul_re] using h
       have hl0 : 0 < Real.log (NumberField.TateGlobal.ideleNorm F z) := Real.log_pos hz.1
       have hl1 : Real.log (NumberField.TateGlobal.ideleNorm F z) < 2 * Real.pi / |τ| := by
         have := Real.log_lt_log hz0 hz.2

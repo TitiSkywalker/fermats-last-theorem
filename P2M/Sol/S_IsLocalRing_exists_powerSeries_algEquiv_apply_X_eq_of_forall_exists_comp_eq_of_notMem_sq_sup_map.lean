@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_exists_mvPowerSeries_algHom_apply_X_eq_and_surjective_of_span
-import Theorems.Thm_MvPowerSeries_exists_algEquiv_powerSeries_fin_succ
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_exists_mvPowerSeries_algHom_apply_X_eq_and_surjective_of_span
+public import Theorems.Thm_MvPowerSeries_exists_algEquiv_powerSeries_fin_succ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_powerSeries_algEquiv_apply_X_eq_of_forall_exists_comp_eq_of_notMem_sq_sup_map
 
 set_option autoImplicit false
@@ -155,7 +160,7 @@ theorem ker_le : RingHom.ker φ ≤ (maximalIdeal (PowerSeries Λ)) := by
   intro f hf
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
   intro hu
-  have hf' : φ f = 0 := by simpa [RingHom.mem_ker] using hf
+  have hf' : φ f = 0 := by simpa using hf
   have h1 : IsUnit (φ f) := hu.map φ
   rw [hf'] at h1
   exact not_isUnit_zero h1
@@ -190,7 +195,7 @@ theorem ker_le_mul_sup_pow (hφ : Function.Surjective φ)
   rcases Nat.eq_zero_or_pos N with rfl | hN
   · rw [pow_zero, Ideal.one_eq_top, sup_top_eq]; exact le_top
   intro f hfK
-  have hφf : φ f = 0 := by simpa [RingHom.mem_ker] using hfK
+  have hφf : φ f = 0 := by simpa using hfK
   set 𝔫 : Ideal (PowerSeries Λ) := maximalIdeal (PowerSeries Λ) with h𝔫def
   set K : Ideal (PowerSeries Λ) := RingHom.ker φ with hKdef
   set I : Ideal (PowerSeries Λ) := 𝔫 * K ⊔ 𝔫 ^ N with hIdef

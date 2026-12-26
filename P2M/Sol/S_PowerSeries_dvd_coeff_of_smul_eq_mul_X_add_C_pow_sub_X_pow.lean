@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_dvd_coeff_of_smul_eq_mul_X_add_C_pow_sub_X_pow
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem exists_X_add_C_pow_succ_eq_add_mul_sq (d : A) (N : ℕ) :
     obtain ⟨R, hR⟩ := ih
     refine ⟨(X + C d) * R + C ((N + 1 : A)) * X ^ N, ?_⟩
     rw [pow_succ, hR]
-    simp only [map_mul, map_pow, map_add, map_one, map_natCast, Nat.cast_add, Nat.cast_one]
+    simp only [map_mul, map_pow, map_add, map_one, Nat.cast_add, Nat.cast_one]
     ring
 
 theorem exists_coeff_eq_of_smul_eq_mul_X_add_C_pow_sub_X_pow {N : ℕ} {d e : A} {u F : A⟦X⟧}

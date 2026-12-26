@@ -1,27 +1,30 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_M4aHerbrand_AdeleBaseChange
-import Definitions.Def_NumberField_NormPowChar
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_NumberField_TateGlobal_exists_differentiable_eq_partialEulerProduct_of_exists_mem_normOneIdeles_ne_one
-import Theorems.Thm_NumberField_TateGlobal_exists_eq_normPowChar_of_forall_mem_normOneIdeles
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_hasProd_inv_eval_inducedEulerPoly_of_hasProd
-import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
-import Theorems.Thm_M4aHerbrand_exists_idelicNorm_uniformizerIdele_eq_pow_inertiaDeg_mul_localUnit
-import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
-import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
-import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
-import Theorems.Thm_NumberField_TateGlobal_ite_isUnramifiedCharAt_normPowChar_apply_uniformizerIdele_eq_absNorm_cpow_neg
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_eval_inducedEulerPoly_eq_of_finrank_le_three
-import Theorems.Thm_LanglandsTunnell_CubicInduction_finite_setOf_isBadPlace_of_continuous
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_NormPowChar
+public import Theorems.Thm_NumberField_TateGlobal_exists_differentiable_eq_partialEulerProduct_of_exists_mem_normOneIdeles_ne_one
+public import Theorems.Thm_NumberField_TateGlobal_exists_eq_normPowChar_of_forall_mem_normOneIdeles
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_hasProd_inv_eval_inducedEulerPoly_of_hasProd
+public import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
+public import Theorems.Thm_M4aHerbrand_exists_idelicNorm_uniformizerIdele_eq_pow_inertiaDeg_mul_localUnit
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
+public import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
+public import Theorems.Thm_NumberField_TateGlobal_ite_isUnramifiedCharAt_normPowChar_apply_uniformizerIdele_eq_absNorm_cpow_neg
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_eval_inducedEulerPoly_eq_of_finrank_le_three
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_finite_setOf_isBadPlace_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_entire_eulerTwist_induced_of_not_exists_eq_pow_inertiaDeg
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers
 attribute [-simp] LanglandsTunnell.ArchPlace.complexTestFun_zero_apply LanglandsTunnell.ArchPlace.norm_anglePhase LanglandsTunnell.ArchPlace.realTestFun_zero_apply NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -112,7 +115,7 @@ private theorem continuous_normPowChar (t : ℝ) : Continuous (normPowChar ℚ t
     Continuous.cpow (Complex.continuous_ofReal.comp (continuous_ideleNorm ℚ)) continuous_const
       fun x => Complex.ofReal_mem_slitPlane.2 (ideleNorm_pos x)
   refine Units.continuous_iff.2 ⟨hval, ?_⟩
-  simp only [Units.val_inv_eq_inv_val, coe_normPowChar_apply]
+  simp only [Units.val_inv_eq_inv_val]
   exact hval.inv₀ fun x => ofReal_ideleNorm_cpow_ne_zero ℚ x _
 
 private theorem isUnramifiedCharAt_normPowChar (F : Type) [Field F] [NumberField F] (t : ℝ)
@@ -167,7 +170,7 @@ private theorem isIdeleClassChar_comp_idelicNorm (η : (AdeleRing (𝓞 ℚ) ℚ
     have h__af := (adelicNorm_genuineBaseChange_algebraMap ℚ K (u : K))
     simp at h__af ⊢
     exact h__af
-  simpa [MonoidHom.comp_apply, hnorm] using hη (Units.map (Algebra.norm ℚ (S := K)) u)
+  simpa [hnorm] using hη (Units.map (Algebra.norm ℚ (S := K)) u)
 
 private theorem continuous_comp_idelicNorm (η : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ) (hcη : Continuous η) :
     Continuous (η.comp (genuineBaseChange ℚ K).idelicNorm) := by
@@ -242,7 +245,7 @@ private theorem inducedEulerPoly_eq_comp (c d : HeightOneSpectrum (𝓞 K) → �
     finprod_mem_eq_finite_toFinset_prod _ (primeFibre_finite K p), Polynomial.prod_comp]
   refine Finset.prod_congr rfl fun 𝔓 h𝔓 => ?_
   rw [Set.Finite.mem_toFinset] at h𝔓
-  simp only [inducedFactor, h 𝔓 h𝔓, sub_comp, C_comp, mul_comp, pow_comp, X_comp, C_mul, C_pow, mul_pow]
+  simp only [inducedFactor, h 𝔓 h𝔓, sub_comp, C_comp, mul_comp, pow_comp, X_comp, C_mul, C_pow]
   ring
 
 private theorem exists_differentiable_hasProd (ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (hν : IsAdmissibleTwist K ν)

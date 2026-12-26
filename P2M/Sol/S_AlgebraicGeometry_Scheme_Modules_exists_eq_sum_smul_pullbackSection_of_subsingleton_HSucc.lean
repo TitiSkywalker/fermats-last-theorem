@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_comp_d
-import Theorems.Thm_AlgebraicGeometry_Scheme_OrderedAffineCover_nonempty_of_compactSpace
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_zero_ofModules_eq_zero_iff_existsUnique
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_flat_cochain_ofModules_of_locallyTrivial
-import Theorems.Thm_Module_ker_baseChange_field_of_subsingleton_H1
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_cochain_baseChange_equiv_of_locallyTrivial
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_comp_d
+public import Theorems.Thm_AlgebraicGeometry_Scheme_OrderedAffineCover_nonempty_of_compactSpace
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_zero_ofModules_eq_zero_iff_existsUnique
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_flat_cochain_ofModules_of_locallyTrivial
+public import Theorems.Thm_Module_ker_baseChange_field_of_subsingleton_H1
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_cochain_baseChange_equiv_of_locallyTrivial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_eq_sum_smul_pullbackSection_of_subsingleton_HSucc
 attribute [-simp] TwoChartCech.Mumford.dK_apply TwoChartCech.Mumford.ι0_apply TwoChartCech.Mumford.ι1_apply TwoChartCech.KerCoprod.dK_apply TwoChartCech.KerCoprod.ι1_apply TwoChartCech.KerCoprod.ι0_apply AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
@@ -149,7 +154,7 @@ theorem solution
       intro s
       have h1 : cK = E 0 y := ((E 0).apply_symm_apply cK).symm
       rw [h1, ← hw, hS, map_sum, map_sum]
-      simp only [LinearMap.baseChange_tmul, Submodule.coe_subtype]
+      simp only [Submodule.coe_subtype]
       rw [Finset.sum_apply]
       change ∑ q ∈ S, E 0 (q.1 ⊗ₜ[R] (q.2 : F.cochain 𝒰 0)) s = FK.res le_top (∑ q ∈ S, q.1 • uTop (g q.2))
       rw [map_sum]

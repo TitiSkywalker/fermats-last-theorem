@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_flowChart_add_single_eq_mul_conj
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ theorem prod_ofFn_update {G : Type*} [Group G] :
       have htail : (List.ofFn fun i : Fin n => g i.succ) = List.ofFn fun i : Fin n => f i.succ := by
         congr 1; funext i; exact hne _ (Fin.succ_ne_zero i)
       rw [htail, hj]
-      simp only [Fin.val_zero, zero_add, List.drop_succ_cons, List.drop_zero]
+      simp only [Fin.val_zero, List.drop_succ_cons, List.drop_zero]
       group
     · intro hne hj
       have ih := prod_ofFn_update n (fun i => f i.succ) (fun i => g i.succ) j' c

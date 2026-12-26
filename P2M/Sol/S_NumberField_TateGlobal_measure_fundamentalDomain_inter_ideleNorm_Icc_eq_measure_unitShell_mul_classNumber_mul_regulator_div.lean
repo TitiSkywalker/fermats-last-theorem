@@ -1,9 +1,11 @@
-import Theorems.Thm_NumberField_TateGlobal_measure_unitIdeles_inter_fundamentalDomain_inter_ideleNorm_Icc_eq_measure_unitShell_mul_regulator_div
-import Theorems.Thm_NumberField_TateGlobal_index_unitIdelesOutside_sup_range_unitsMap_algebraMap_eq_classNumber
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Definitions.Def_NumberField_IdeleProductMeasure
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_TateGlobal_measure_unitIdeles_inter_fundamentalDomain_inter_ideleNorm_Icc_eq_measure_unitShell_mul_regulator_div
+public import Theorems.Thm_NumberField_TateGlobal_index_unitIdelesOutside_sup_range_unitsMap_algebraMap_eq_classNumber
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_measure_fundamentalDomain_inter_ideleNorm_Icc_eq_measure_unitShell_mul_classNumber_mul_regulator_div
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff
@@ -210,7 +212,7 @@ theorem isFundamentalDomain_unitFD (ν : Measure (AdeleRing (𝓞 K) K)ˣ) [ν.I
       have := congrArg (fun z => (t' : Kx K) * z * (t : Kx K)) heq
       simpa [mul_assoc] using this
     have := (eq_one_of_mul_eq hT (t := t') (t' := t) (e := ⟨g', hgE⟩) h2).1
-    exact hg'1 (by simpa using congrArg (fun z : (E K).subgroupOf (Kx K) => (z : Kx K)) this)
+    exact hg'1 (congrArg (fun z : (E K).subgroupOf (Kx K) => (z : Kx K)) this)
   · intro g
     have : (fun x : (AdeleRing (𝓞 K) K)ˣ => g • x) = fun x => (g : (AdeleRing (𝓞 K) K)ˣ) * x := rfl
     rw [this]
@@ -257,7 +259,7 @@ theorem iUnion_smul_U {T : Set (Kx K)}
     refine ⟨t, u * ((e : Kx K) : (AdeleRing (𝓞 K) K)ˣ), mul_mem hu ((Subgroup.mem_subgroupOf).1 e.2).2, ?_⟩
     have hk' : k = ((t : Kx K) : (AdeleRing (𝓞 K) K)ˣ) * ((e : Kx K) : (AdeleRing (𝓞 K) K)ˣ) := by
       have := congrArg (fun z : Kx K => (z : (AdeleRing (𝓞 K) K)ˣ)) hte
-      simpa using this.symm
+      exact this.symm
     show ((t : Kx K) : (AdeleRing (𝓞 K) K)ˣ) * (u * _) = u * k
     rw [hk']
     simp only [mul_left_comm]
@@ -370,7 +372,7 @@ theorem measure_inter_band (ν : Measure (AdeleRing (𝓞 K) K)ˣ) [hν : ν.IsH
     exact eq_comm
   have hcover : Ω ∩ band K a b = ⋃ q : Q, (Ω ∩ band K a b ∩ P q) := by
     ext y
-    simp only [Set.mem_iUnion, Set.mem_inter_iff]
+    simp only [Set.mem_iUnion]
     constructor
     · intro hy
       exact ⟨QuotientGroup.mk y, hy, (hP _ y).2 rfl⟩

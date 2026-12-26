@@ -1,6 +1,11 @@
-import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
-import Mathlib.AlgebraicGeometry.Properties
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_isIntegral_subscheme_vanishingIdeal
 
 set_option autoImplicit false
@@ -44,9 +49,7 @@ theorem isReduced_vanishingIdeal (Z : Closeds V) :
 
 theorem irreducible_vanishingIdeal (Z : Closeds V)
     (hZ : IsIrreducible (Z : Set V)) :
-    IrreducibleSpace (IdealSheafData.vanishingIdeal Z).subscheme := by
-
-  exact Subtype.irreducibleSpace hZ
+    IrreducibleSpace (IdealSheafData.vanishingIdeal Z).subscheme := Subtype.irreducibleSpace hZ
 
 theorem isIntegral_vanishingIdeal (Z : Closeds V)
     (hZ : IsIrreducible (Z : Set V)) :

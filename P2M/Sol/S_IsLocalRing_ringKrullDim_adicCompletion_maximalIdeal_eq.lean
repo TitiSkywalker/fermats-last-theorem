@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import Theorems.Thm_IsLocalRing_exists_isLocalRing_adicCompletion_isAdicComplete_map_maximalIdeal_eq
-import Theorems.Thm_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+public import Theorems.Thm_IsLocalRing_exists_isLocalRing_adicCompletion_isAdicComplete_map_maximalIdeal_eq
+public import Theorems.Thm_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
 
 set_option autoImplicit false

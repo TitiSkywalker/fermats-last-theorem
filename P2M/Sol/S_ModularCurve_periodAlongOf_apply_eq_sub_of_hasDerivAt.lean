@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodOf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodAlongOf_apply_eq_sub_of_hasDerivAt
 
 set_option autoImplicit false

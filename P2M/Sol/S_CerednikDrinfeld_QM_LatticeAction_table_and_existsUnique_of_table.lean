@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMLatticeAction
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
-import Definitions.Def_QuaternionAlgebra_Order
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMLatticeAction
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_LatticeAction_table_and_existsUnique_of_table
 
 set_option autoImplicit false
@@ -231,13 +236,13 @@ theorem solution
   have hprodΛ : ∀ j k : Fin (2 * 2), (⟨(β j : ℍ[ℚ, a, b]) * (β k : ℍ[ℚ, a, b]), hmul j k⟩ : ↥Λ) = ∑ l, c j k l • β l := by
     intro j k; apply Subtype.ext
     first
-      | (simp only [Submodule.coe_sum, Submodule.coe_smul_of_tower]; exact hc j k)
+      | (simp only [Submodule.coe_sum]; exact hc j k)
       | (push_cast; simp only [Submodule.coe_sum, Submodule.coe_smul_of_tower]; exact hc j k)
       | simpa [Submodule.coe_sum] using hc j k
   have honeΛ : (⟨(1 : ℍ[ℚ, a, b]), hΛ.one_mem⟩ : ↥Λ) = ∑ l, u l • β l := by
     apply Subtype.ext
     first
-      | (simp only [Submodule.coe_sum, Submodule.coe_smul_of_tower]; exact hu)
+      | (simp only [Submodule.coe_sum]; exact hu)
       | (push_cast; simp only [Submodule.coe_sum, Submodule.coe_smul_of_tower]; exact hu)
       | simpa [Submodule.coe_sum] using hu
   refine ⟨?_, ?_⟩
@@ -262,7 +267,7 @@ theorem solution
 
     have hx : ∀ x : ↥Λ, (x : ℍ[ℚ, a, b]) = ∑ j, coord β hβ x j • (β j : ℍ[ℚ, a, b]) := fun x => by
       have h := congrArg Subtype.val (coord_spec β hβ x)
-      simp only [Submodule.coe_sum, Submodule.coe_smul_of_tower] at h
+      simp only [Submodule.coe_sum] at h
       exact h
 
     let actB : ↥Λ → SchemeHomOver f' f' := fun x => ∏ j, E j ^ coord β hβ x j
@@ -292,7 +297,7 @@ theorem solution
           fun l => ∑ j, ∑ k, coord β hβ x j * coord β hβ y k * c j k l := by
         apply coord_eq_of_eq
         apply Subtype.ext
-        simp only [Submodule.coe_sum, Submodule.coe_smul_of_tower]
+        simp only [Submodule.coe_sum]
         rw [hx x, hx y]
         exact mul_coords (fun j => (β j : ℍ[ℚ, a, b])) c hc _ _
       rw [actB_def, hco]

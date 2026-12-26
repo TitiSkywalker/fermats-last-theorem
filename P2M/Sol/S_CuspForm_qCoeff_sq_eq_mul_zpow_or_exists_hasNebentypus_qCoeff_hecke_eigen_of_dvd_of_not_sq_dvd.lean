@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Theorems.Thm_ModularForm_mdifferentiable_heckeU
-import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
-import Theorems.Thm_ModularForm_mdifferentiable_alSlash
-import Theorems.Thm_ModularForm_isZeroAt_alSlash
-import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
-import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
-import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Theorems.Thm_ModularForm_mdifferentiable_heckeU
+public import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
+public import Theorems.Thm_ModularForm_mdifferentiable_alSlash
+public import Theorems.Thm_ModularForm_isZeroAt_alSlash
+public import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
+public import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
+public import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_qCoeff_sq_eq_mul_zpow_or_exists_hasNebentypus_qCoeff_hecke_eigen_of_dvd_of_not_sq_dvd
 
 set_option autoImplicit false
@@ -55,7 +60,7 @@ theorem denom_SL_ne_zero (γ : SL(2, ℤ)) (τ : ℍ) :
 
 theorem isUnit_entry {N : ℕ} {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) :
     IsUnit ((γ 1 1 : ℤ) : ZMod N) := by
-  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := by simpa using Gamma0_mem.mp hγ
+  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := Gamma0_mem.mp hγ
   have := congrArg (Int.cast : ℤ → ZMod N) (det_entries γ)
   push_cast at this
   rw [hc, mul_zero, sub_zero] at this
@@ -168,7 +173,7 @@ theorem repMat_unique {ℓ : ℕ} (hℓ : 1 < ℓ) {E : Matrix (Fin 2) (Fin 2) �
     | some j' =>
       exfalso
       have h00 := congrFun (congrFun h 0) 0
-      simp [repMat, Matrix.mul_apply, Fin.sum_univ_two] at h00
+      simp [Matrix.mul_apply, Fin.sum_univ_two] at h00
       have hdvd : (ℓ : ℤ) ∣ 1 := ⟨E 0 0, by linarith⟩
       have := Int.le_of_dvd one_pos hdvd
       omega
@@ -178,7 +183,7 @@ theorem repMat_unique {ℓ : ℕ} (hℓ : 1 < ℓ) {E : Matrix (Fin 2) (Fin 2) �
       exfalso
       have h10 := congrFun (congrFun h 1) 0
       have h11 := congrFun (congrFun h 1) 1
-      simp [repMat, Matrix.mul_apply, Fin.sum_univ_two] at h10 h11
+      simp [repMat, Matrix.mul_apply] at h10 h11
       rw [← h10, zero_mul, zero_add] at h11
       have hdvd : (ℓ : ℤ) ∣ 1 := ⟨E 1 1, by linear_combination h11⟩
       have := Int.le_of_dvd one_pos hdvd
@@ -186,7 +191,7 @@ theorem repMat_unique {ℓ : ℕ} (hℓ : 1 < ℓ) {E : Matrix (Fin 2) (Fin 2) �
     | some j' =>
       have h00 := congrFun (congrFun h 0) 0
       have h01 := congrFun (congrFun h 0) 1
-      simp [repMat, Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
+      simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
       have hcast : ((j' : ℕ) : ZMod ℓ) = ((j : ℕ) : ZMod ℓ) := by
         have : ((j' : ℤ) : ZMod ℓ) = ((E 0 0 * (j : ℤ) + E 0 1 * (ℓ : ℤ) : ℤ) : ZMod ℓ) := by
           exact_mod_cast congrArg (Int.cast : ℤ → ZMod ℓ) h01
@@ -778,13 +783,12 @@ theorem alSlash_phi {p : ℕ} (hp : p.Prime) (hpM : ¬ p ∣ M) (ε' : Dirichlet
               * (((δ i₁)⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * repMat p i₁ * W.mat := by
             simp only [mul_assoc]
     have hadj := congrArg (· * W.mat.adjugate) hcomb
-    simp only [mul_assoc, Matrix.mul_adjugate, AtkinLehnerDatum.det_mat, Matrix.mul_smul,
-      mul_one] at hadj
+    simp only [mul_assoc, Matrix.mul_adjugate, AtkinLehnerDatum.det_mat, Matrix.mul_smul] at hadj
     have hXY : repMat p i₂
         = ((δ i₂ * (δ i₁)⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * repMat p i₁ := by
       refine Matrix.ext fun x y => mul_left_cancel₀ hq0 ?_
       have hxy := congrFun (congrFun hadj x) y
-      simpa [Matrix.smul_apply, smul_eq_mul, mul_assoc] using hxy
+      simpa [Matrix.smul_apply, smul_eq_mul] using hxy
     exact (repMat_unique hp.one_lt hXY).symm
   have hbij : Function.Bijective m := Finite.injective_iff_bijective.mp hinj
 
@@ -923,7 +927,7 @@ theorem scalarGL_smul (hq : 0 < q) (τ : ℍ) : scalarGL q hq • τ = τ := by
   apply UpperHalfPlane.ext
   rw [coe_smul_of_det_pos (det_scalarGL_pos hq)]
   simp only [UpperHalfPlane.num, UpperHalfPlane.denom, scalarGL_coe, Matrix.of_apply,
-    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     Complex.ofReal_zero, add_zero, zero_mul, zero_add]
   rw [mul_div_cancel_left₀ _ hqC]
 
@@ -936,7 +940,7 @@ theorem slash_scalarGL (k : ℤ) (hq : 0 < q) (f : ℍ → ℂ) :
     rw [UpperHalfPlane.σ, if_pos (det_scalarGL_pos hq)]
     rfl
   have hden : denom (scalarGL q hq) τ = (q : ℝ) := by
-    simp [UpperHalfPlane.denom, scalarGL_coe]
+    simp [UpperHalfPlane.denom]
   rw [hσ, scalarGL_smul, val_det_scalarGL, hden,
     abs_of_pos (by positivity : (0 : ℝ) < (q : ℝ) ^ 2)]
   have h1 : (((q : ℝ) ^ 2 : ℝ) : ℂ) = (q : ℂ) ^ (2 : ℕ) := by push_cast; ring
@@ -952,7 +956,7 @@ theorem alGL_mul_alGL [NeZero M] :
     AtkinLehnerDatum.sqUnitSL_coe, ← map_int_mul, W.mat_sq]
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, AtkinLehnerDatum.sqUnit]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, AtkinLehnerDatum.sqUnit]
 
 theorem alSlash_alSlash [NeZero M] (ε' : DirichletCharacter ℂ W.R) {F : ℍ → ℂ}
     (hF : IsOfType M k ε' F) :
@@ -1018,7 +1022,7 @@ section Phi
 variable {L : ℕ} {k : ℤ} {p : ℕ}
 
 theorem T_mem_Gamma1 (N : ℕ) : ModularGroup.T ∈ Gamma1 N := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem T_pow_mem_Gamma1 (N n : ℕ) : ModularGroup.T ^ n ∈ Gamma1 N :=
   pow_mem (T_mem_Gamma1 N) n
@@ -1081,7 +1085,7 @@ theorem periodic_add_smul {F G : ℍ → ℂ} (hF : Periodic (F ∘ ofComplex) 1
   intro w
   have h1 := hF w
   have h2 := hG w
-  simp only [comp_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h1 h2 ⊢
+  simp only [comp_apply, Pi.add_apply, Pi.smul_apply] at h1 h2 ⊢
   rw [h1, h2]
 
 theorem periodic_smul {G : ℍ → ℂ} (hG : Periodic (G ∘ ofComplex) 1) (c : ℂ) :
@@ -1266,7 +1270,7 @@ theorem main (M : ℕ) [NeZero M] (k : ℤ) {p : ℕ} (hp : p.Prime) (hpM : p �
       push Not at hall
       exact hf0' (funext hall)
     have := congrFun hsq τ
-    simp only [Pi.smul_apply, smul_eq_mul] at this
+    simp only [Pi.smul_apply] at this
     rw [sq]
     exact mul_right_cancel₀ hτ this
   ·

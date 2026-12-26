@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_CommGroup_index_range_powMonoidHom_eq_pow_finrank
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_CommGroup_index_range_powMonoidHom_eq_pow_finrank
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem CommGroup.index_range_powMonoidHom_eq_pow_finrank {F : Type*} [CommGroup F] [Group.FG F]

@@ -1,9 +1,11 @@
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.Dual.Defs
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.RingTheory.Ideal.Quotient.Basic
+module
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -38,11 +40,9 @@ section Basic
 variable {k : Type*} [Field k] {M : Type*} [AddCommGroup M] [Module k M]
 variable (D : VerFrobPair k M)
 
-theorem ver_frob_apply (x : M) : D.ver (D.frob x) = 0 := by
-  simpa using LinearMap.congr_fun D.ver_comp_frob x
+theorem ver_frob_apply (x : M) : D.ver (D.frob x) = 0 := LinearMap.congr_fun D.ver_comp_frob x
 
-theorem frob_ver_apply (x : M) : D.frob (D.ver x) = 0 := by
-  simpa using LinearMap.congr_fun D.frob_comp_ver x
+theorem frob_ver_apply (x : M) : D.frob (D.ver x) = 0 := LinearMap.congr_fun D.frob_comp_ver x
 
 end Basic
 

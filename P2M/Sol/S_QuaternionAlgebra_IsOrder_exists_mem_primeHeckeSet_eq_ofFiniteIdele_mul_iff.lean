@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_Submodule_finiteAdeleBox_ofFiniteIdele
-import Theorems.Thm_Submodule_relIndex_toAddSubgroup_eq_finprod_relIndex_localBox
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_PadicInt_natCard_quotient_range_eq_pow_valuation_det
-import Theorems.Thm_Submodule_fg_and_span_eq_top_ofFiniteIdele
-import Theorems.Thm_Submodule_mem_localBox_ofFiniteIdele_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Definitions.Def_Submodule_LocalBox
+public import Theorems.Thm_Submodule_finiteAdeleBox_ofFiniteIdele
+public import Theorems.Thm_Submodule_relIndex_toAddSubgroup_eq_finprod_relIndex_localBox
+public import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
+public import Theorems.Thm_PadicInt_natCard_quotient_range_eq_pow_valuation_det
+public import Theorems.Thm_Submodule_fg_and_span_eq_top_ofFiniteIdele
+public import Theorems.Thm_Submodule_mem_localBox_ofFiniteIdele_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_mem_primeHeckeSet_eq_ofFiniteIdele_mul_iff
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 
@@ -90,7 +95,7 @@ theorem finiteAdeleEvalAt_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : 
   | mem x hx' =>
     obtain ⟨z, hz, c, hc, rfl⟩ := hx'
     refine Submodule.subset_span ⟨z, hz, c v, hc v, ?_⟩
-    simp [Submodule.finiteAdeleEvalAt, Submodule.finiteAdeleEvalAlgHom_apply]
+    simp [Submodule.finiteAdeleEvalAlgHom_apply]
   | zero => rw [map_zero]; exact zero_mem _
   | add x₁ x₂ _ _ h₁ h₂ => rw [map_add]; exact add_mem h₁ h₂
   | smul m x₁ _ h₁ => rw [map_zsmul]; exact Submodule.smul_mem _ _ h₁
@@ -287,8 +292,8 @@ theorem det_mulLeft_fin_two {R : Type*} [CommRing R] (h : Matrix (Fin 2) (Fin 2)
     rw [Matrix.toLin_self, LinearMap.mulLeft_apply]
     ext i l
     simp only [hb, Matrix.sum_apply, Matrix.smul_apply, Fintype.sum_prod_type, Fin.sum_univ_two,
-      Matrix.stdBasis_eq_single, Matrix.blockDiagonal_apply', Matrix.mul_apply, smul_eq_mul]
-    fin_cases i <;> fin_cases k <;> fin_cases l <;> fin_cases l' <;> simp [Matrix.single_apply]
+      Matrix.stdBasis_eq_single, Matrix.blockDiagonal_apply', smul_eq_mul]
+    fin_cases i <;> fin_cases k <;> fin_cases l <;> fin_cases l' <;> simp
   rw [← key, LinearMap.det_toLin, Matrix.det_blockDiagonal, Finset.prod_const, Finset.card_univ,
     Fintype.card_fin]
 

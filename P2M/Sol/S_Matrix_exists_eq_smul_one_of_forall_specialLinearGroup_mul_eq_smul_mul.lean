@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_eq_smul_one_of_forall_specialLinearGroup_mul_eq_smul_mul
 
 set_option autoImplicit false
@@ -12,9 +18,9 @@ theorem solution
     ∃ a : k, B = a • (1 : Matrix (Fin 2) (Fin 2) k) := by
 
   let u : Matrix.SpecialLinearGroup (Fin 2) (ZMod q) :=
-    ⟨!![1, 1; 0, 1], by simp [Matrix.det_fin_two_of]⟩
+    ⟨!![1, 1; 0, 1], by simp⟩
   let v : Matrix.SpecialLinearGroup (Fin 2) (ZMod q) :=
-    ⟨!![1, 0; 1, 1], by simp [Matrix.det_fin_two_of]⟩
+    ⟨!![1, 0; 1, 1], by simp⟩
   have hu : ((u : Matrix (Fin 2) (Fin 2) (ZMod q)).map φ) = !![(1 : k), 1; 0, 1] := by
     ext i j; fin_cases i <;> fin_cases j <;> simp [u]
   have hv : ((v : Matrix (Fin 2) (Fin 2) (ZMod q)).map φ) = !![(1 : k), 0; 1, 1] := by
@@ -42,7 +48,7 @@ theorem solution
   have f01 := congrFun (congrFun hc' 0) 1
   have f10 := congrFun (congrFun hc' 1) 0
   have f11 := congrFun (congrFun hc' 1) 1
-  simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply] at e00 e01 e10 e11 f00 f01 f10 f11
+  simp [Matrix.mul_apply, Matrix.smul_apply] at e00 e01 e10 e11 f00 f01 f10 f11
 
   have hp0 : p = 0 := by
     by_contra hp'

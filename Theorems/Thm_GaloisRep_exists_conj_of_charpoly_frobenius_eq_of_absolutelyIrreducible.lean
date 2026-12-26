@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_TaylorWiles_Primes
-import P2M.Util
-import P2M.Sol.S_GaloisRep_exists_conj_of_charpoly_frobenius_eq_of_absolutelyIrreducible
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_TaylorWiles_Primes
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_exists_conj_of_charpoly_frobenius_eq_of_absolutelyIrreducible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 attribute [-simp] ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq
 

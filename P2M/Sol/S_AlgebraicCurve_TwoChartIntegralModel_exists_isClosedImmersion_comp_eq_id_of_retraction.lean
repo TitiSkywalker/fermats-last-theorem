@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicGeometry_exists_comp_eq_of_isOpenImmersion_of_isProper_of_isDiscreteValuationRing_stalk
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_isClosed
-import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicGeometry_exists_comp_eq_of_isOpenImmersion_of_isProper_of_isDiscreteValuationRing_stalk
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_isClosed
+public import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_isClosedImmersion_comp_eq_id_of_retraction
 
 set_option autoImplicit false
@@ -138,7 +143,7 @@ theorem solution
     · rw [Category.assoc, Category.assoc, hc₀snd, hπκsnd, hcsnd, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
       congr 2
       ext a
-      simp [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.includeLeftRingHom_apply]
+      simp [Algebra.TensorProduct.includeLeftRingHom_apply]
 
   have hσSpec : Spec.map (CommRingCat.ofHom σ₀.toRingHom) ≫
       Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.map (AlgHom.id κ κ) ι).toRingHom) = 𝟙 _ := by

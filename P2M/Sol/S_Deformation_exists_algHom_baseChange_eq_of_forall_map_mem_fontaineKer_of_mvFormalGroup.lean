@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_Dieudonne_FontaineHodge
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_Deformation_exists_wittVector_ghostComponent_truncate_map_mem_wittHom_fontaineKer_of_mvFormalGroup
-import Theorems.Thm_MvFormalGroup_eventually_aeval_boxTrunc_mem_of_forall_adicEval_scaledLogTrunc_mem
-import Theorems.Thm_MvFormalGroup_Points_exists_nsmul_eq_zero_and_sub_mem_iff_of_rescaledLog
-import Theorems.Thm_MvFormalGroup_natCast_mul_coeff_add_single_mem_span_pow_degree_of_subst_rescale_eq_add
-import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_Dieudonne_FontaineHodge
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_Deformation_exists_wittVector_ghostComponent_truncate_map_mem_wittHom_fontaineKer_of_mvFormalGroup
+public import Theorems.Thm_MvFormalGroup_eventually_aeval_boxTrunc_mem_of_forall_adicEval_scaledLogTrunc_mem
+public import Theorems.Thm_MvFormalGroup_Points_exists_nsmul_eq_zero_and_sub_mem_iff_of_rescaledLog
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_exists_algHom_baseChange_eq_of_forall_map_mem_fontaineKer_of_mvFormalGroup
 
 set_option autoImplicit false
@@ -266,7 +269,7 @@ theorem main : ∃ x : R →ₐ[𝓞] Y, Algebra.TensorProduct.map (AlgHom.id (Z
       rw [Deformation.TruncWitt.map_truncate]
       congr 1
       ext k
-      simp only [WittVector.map_coeff, RingHom.comp_apply]
+      simp only [WittVector.map_coeff]
       exact (RingHom.congr_fun hθ (ℓ.coeff k))
     have hind := Deformation.TruncWitt.ghostComponent_pred_mem_of_truncate_map_eq
       (ker_includeRight_le p hker Y) hT hZg

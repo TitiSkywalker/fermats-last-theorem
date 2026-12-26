@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_exists_linearMap_forall_val_apply_eq_mk_apply
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem solution
     refine Submodule.smul_le.mpr fun a ha g _ => ?_
     rw [LinearMap.mem_ker]
     ext m
-    simp only [β, LinearMap.compRight_apply, LinearMap.comp_apply, LinearMap.smul_apply,
+    simp only [LinearMap.compRight_apply, LinearMap.comp_apply, LinearMap.smul_apply,
       Submodule.mkQ_apply, LinearMap.zero_apply]
     exact (Submodule.Quotient.mk_eq_zero _).mpr (Submodule.smul_mem_smul ha Submodule.mem_top)
   let α : ∀ n : ℕ, (M →ₗ[A] N) ⧸ (I ^ n • ⊤ : Submodule A (M →ₗ[A] N)) →ₗ[A]

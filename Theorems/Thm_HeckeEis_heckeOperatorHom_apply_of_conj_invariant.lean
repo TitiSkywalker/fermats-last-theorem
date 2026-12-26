@@ -1,6 +1,12 @@
-import Definitions.Def_Gamma0HeckeOperatorHom
-import P2M.Util
-import P2M.Sol.S_HeckeEis_heckeOperatorHom_apply_of_conj_invariant
+module
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import P2M.Util
+public import P2M.Sol.S_HeckeEis_heckeOperatorHom_apply_of_conj_invariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CongruenceSubgroup Subgroup
 theorem HeckeEis.heckeOperatorHom_apply_of_conj_invariant (N ℓ : ℕ) [NeZero ℓ] {A : Type*}

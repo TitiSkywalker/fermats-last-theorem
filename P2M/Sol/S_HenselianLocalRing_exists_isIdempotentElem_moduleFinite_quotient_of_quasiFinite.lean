@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HenselianLocalRing_exists_isIdempotentElem_moduleFinite_quotient_of_quasiFinite
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ theorem exists_isIdempotentElem_notMem_iff {C : Type*} [CommRing C] [IsArtinianR
 
   haveI : 𝔫.IsMaximal := h𝔫
   rw [← Ideal.Quotient.eq_zero_iff_mem, ← h1]
-  simp only [χ, I]
+  simp only [χ]
   constructor
   · intro h
     by_contra hT

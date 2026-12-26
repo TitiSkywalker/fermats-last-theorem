@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicGeometry_KwSmoothIrredRelDimConstantEngine
-import Definitions.Def_SmoothOfClosedPoints
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_fromSpecStalk_specializes_and_mem_iff_residue_eq_zero_and_eq_genericPoint_iff
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
-import Theorems.Thm_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace
-import Theorems.Thm_AlgebraicCurve_SemistableModel_finrank_kaehlerDifferential_eq_of_smoothOfRelativeDimension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicGeometry_KwSmoothIrredRelDimConstantEngine
+public import Definitions.Def_SmoothOfClosedPoints
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_fromSpecStalk_specializes_and_mem_iff_residue_eq_zero_and_eq_genericPoint_iff
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
+public import Theorems.Thm_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace
+public import Theorems.Thm_AlgebraicCurve_SemistableModel_finrank_kaehlerDifferential_eq_of_smoothOfRelativeDimension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_existsUnique_place_residue_localRing_surjective_of_mem_smoothLocus_of_valuationSubring
 
 set_option autoImplicit false
@@ -759,15 +763,15 @@ theorem solution
       intro f
       have hf : f = eS (eS.symm f) := (RingEquiv.apply_symm_apply eS f).symm
       have e1 : f ∈ maximalIdeal ↥S ↔ eS.symm f ∈ maximalIdeal B := by
-        simp only [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
+        simp only [IsLocalRing.mem_maximalIdeal]
         constructor
         · intro h hu; exact h (by rw [hf]; exact hu.map eS)
-        · intro h hu; exact h (by simpa using hu.map eS.symm)
+        · intro h hu; exact h (hu.map eS.symm)
       have e2 : resd ⟨(f : F), hSR f⟩ = ρ (eS.symm f) := by
         rw [hρ]; congr 1; apply Subtype.ext; change (f : F) = ψ (eS.symm f); rw [← heS, ← hf]
       rw [e1, e2, hmk𝔪, ← hθ, ValuationSubring.coe_mem_nonunits_iff]
       change _ ↔ eO (Ideal.Quotient.mk I (eS.symm f)) ∈ maximalIdeal ↥O
-      simp only [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
+      simp only [IsLocalRing.mem_maximalIdeal]
       constructor
       · intro h hu; exact h (by simpa using hu.map eO.symm)
       · intro h hu; exact h (hu.map eO)
@@ -780,7 +784,7 @@ theorem solution
         congr 1
         exact Subtype.ext (hconst a)
       rw [← h1]
-      simp only [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at ha ⊢
+      simp only [IsLocalRing.mem_maximalIdeal] at ha ⊢
       intro hu
       exact ha (by simpa using hu.map eS.symm)
   obtain ⟨hOtop, hOpir, hO, hloc, hrat⟩ := key

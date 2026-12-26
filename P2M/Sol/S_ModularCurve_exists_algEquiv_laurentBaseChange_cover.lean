@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algEquiv_laurentBaseChange_cover
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ private theorem sum_C_mul_coeffEmb_eq_zero {J : Type*} (b : Module.Basis J ℚ L
     (linearIndependent_iff'.mp b.linearIndependent) g.support (fun j => (g j).coeff n) (hn n)
   ext j n
   by_cases hj : j ∈ g.support
-  · simpa using hcoeff n j hj
+  · exact hcoeff n j hj
   · rw [Finsupp.notMem_support_iff.mp hj]
     simp
 
@@ -134,10 +140,10 @@ private theorem map_mul_of_span {K A : Type*} [Field K] [CommRing A] [Algebra K 
     have key : f ∘ₗ LinearMap.mulRight K y = LinearMap.mulRight K (f y) ∘ₗ f :=
       LinearMap.ext_on hT fun x hx => by simp [hmul x hx y hy]
     intro x
-    simpa using LinearMap.congr_fun key x
+    exact LinearMap.congr_fun key x
   have step2 : f ∘ₗ LinearMap.mulLeft K x = LinearMap.mulLeft K (f x) ∘ₗ f :=
     LinearMap.ext_on hT fun y hy => by simp [step1 y hy x]
-  simpa using LinearMap.congr_fun step2 y
+  exact LinearMap.congr_fun step2 y
 
 section Abstract
 
@@ -402,7 +408,7 @@ private theorem linearIndependent_comp {F : Type u} [Field F] [Algebra ℚ F]
 private theorem ld (F₀ : IntermediateField ℚ (LaurentSeries ℚ)) : S3d.LD L F₀ := by
   intro ι v hv
   have h := S4A.linearIndependent_coeffEmb (L := L) (linearIndependent_comp (SubringClass.subtype F₀) hv)
-  simp only [S3d.φ₀, RingHom.coe_comp, Function.comp_assoc]
+  simp only [S3d.φ₀, Function.comp_assoc]
   exact S4C.linearIndependent_of_hahn L h
 
 end S4H
@@ -416,8 +422,7 @@ theorem solution
         ((τ ⟨ModularCurve.coeffEmb L (y : LaurentSeries ℚ),
               ModularCurve.coeffEmb_mem_laurentBaseChange L y.2⟩ :
             ↥(ModularCurve.laurentBaseChange L F₀)) : LaurentSeries L)
-          = ModularCurve.coeffEmb L ((σ₀ y : ↥F₀) : LaurentSeries ℚ) := by
-  exact S3d.solution_of_LD L F₀ (S4H.ld F₀) σ₀
+          = ModularCurve.coeffEmb L ((σ₀ y : ↥F₀) : LaurentSeries ℚ) := S3d.solution_of_LD L F₀ (S4H.ld F₀) σ₀
 
 end
 p2m_reactivate "P2MW.S_ModularCurve_exists_algEquiv_laurentBaseChange_cover.S3d"

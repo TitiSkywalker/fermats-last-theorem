@@ -1,27 +1,21 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Definitions.Def_GaloisRep_TameCharacter
-import Theorems.Thm_GaloisRepAdic_eq_one_of_pow_eq_one_of_coprime_of_wild_of_charpoly_map_eq
-import Theorems.Thm_GaloisRepAdic_apply_eq_one_of_wild_of_charpoly_eq
-import Theorems.Thm_CuspForm_IsNewform_exists_linearMap_psCarrier_ne_zero_of_charpoly_inertia_eq_of_pow_sub_one_eq_one_of_factorization_eq_two_of_irreducible_odd_of_ne_two
-import Theorems.Thm_GaloisRepAdic_exists_charpoly_inertia_eq_and_pow_sq_sub_one_eq_one_of_forall_mem_inertiaSubgroupIn_wild_apply_eq_one
-import Theorems.Thm_ValuationSubring_tameCharacter_mul_of_mem_inertiaSubgroupIn
-import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_forall_frobenius_det_eq
-import Theorems.Thm_GaloisRepAdic_det_eq_one_of_mem_inertiaSubgroupIn
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.Algebra.Polynomial.Degree.SmallDegree
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Theorems.Thm_GaloisRepAdic_eq_one_of_pow_eq_one_of_coprime_of_wild_of_charpoly_map_eq
+public import Theorems.Thm_GaloisRepAdic_apply_eq_one_of_wild_of_charpoly_eq
+public import Theorems.Thm_CuspForm_IsNewform_exists_linearMap_psCarrier_ne_zero_of_charpoly_inertia_eq_of_pow_sub_one_eq_one_of_factorization_eq_two_of_irreducible_odd_of_ne_two
+public import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_forall_frobenius_det_eq
+public import Theorems.Thm_GaloisRepAdic_det_eq_one_of_mem_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_exists_charpoly_inertia_eq_and_pow_sub_one_ne_one_of_forall_linearMap_psCarrier_eq_zero_of_factorization_eq_two_of_irreducible_odd_of_ne_two
 attribute [-instance] FullLevelTate.Datum.instFinite FullLevelTate.Datum.instAddCommGroup FullLevelTate.Datum.instFree FullLevelTate.Datum.instModule FullLevelTate.Datum.DrinfeldSpecialization.instFinite DrinfeldCurve.instAlgebraCoordRing DrinfeldCurve.instCommRingCoordRing AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup TateModule.instModule TateModule.instSMul ModularCurve.FullLevel.instAddCommGroupJac ModularCurve.FullLevel.instFintypeIdx ModularCurve.FullLevel.instMulActionAlgEquivRatAlgebraicClosureIdx ModularCurve.FullLevel.instDecidableEqIdx AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex
 attribute [-instance] CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.CellDissection.fintypeV AlgebraicCurve.CellDissection.fintypeC
@@ -179,13 +173,13 @@ private theorem roots_pair_of_mul_eq {a b c d : R}
 
 private theorem eq_zero_of_smul_vec_eq_zero {c : R} {v : Fin 2 → R} (h : c • v = 0) (hv : v ≠ 0) : c = 0 := by
   obtain ⟨k, hk⟩ := Function.ne_iff.mp hv
-  have hk' : c * v k = 0 := by simpa using congrFun h k
+  have hk' : c * v k = 0 := congrFun h k
   exact (mul_eq_zero.mp hk').resolve_right hk
 
 private theorem vec_eq_zero_of_smul_eq_zero {c : R} {v : Fin 2 → R} (h : c • v = 0) (hc : c ≠ 0) : v = 0 := by
   funext k
-  have hk' : c * v k = 0 := by simpa using congrFun h k
-  simpa using (mul_eq_zero.mp hk').resolve_left hc
+  have hk' : c * v k = 0 := congrFun h k
+  exact (mul_eq_zero.mp hk').resolve_left hc
 
 private theorem parallel_of_mulVec_eq_zero {N : Matrix (Fin 2) (Fin 2) R} (hN : N ≠ 0)
     {x y : Fin 2 → R} (hx : N.mulVec x = 0) (hy : N.mulVec y = 0) : x 0 * y 1 = x 1 * y 0 := by
@@ -194,7 +188,7 @@ private theorem parallel_of_mulVec_eq_zero {N : Matrix (Fin 2) (Fin 2) R} (hN : 
     intro i
     have ex := congrFun hx i
     have ey := congrFun hy i
-    simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.zero_apply] at ex ey
+    simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at ex ey
     exact ⟨ex, ey⟩
   by_contra hne
   apply hN
@@ -239,17 +233,17 @@ private theorem mulVec_eq_smul_or_of_commute {N B : Matrix (Fin 2) (Fin 2) R} (h
       funext l
       rw [Pi.zero_apply]
       fin_cases k <;> fin_cases l
-      · simpa using huk
-      · have h0 : u 0 = 0 := by simpa using huk
+      · exact huk
+      · have h0 : u 0 = 0 := huk
         have : u 1 * v 0 = 0 := by rw [← hpar, h0, zero_mul]
-        exact (mul_eq_zero.mp this).resolve_right (by simpa using hk)
-      · have h1 : u 1 = 0 := by simpa using huk
+        exact (mul_eq_zero.mp this).resolve_right (hk)
+      · have h1 : u 1 = 0 := huk
         have : u 0 * v 1 = 0 := by rw [hpar, h1, zero_mul]
-        exact (mul_eq_zero.mp this).resolve_right (by simpa using hk)
-      · simpa using huk
+        exact (mul_eq_zero.mp this).resolve_right (hk)
+      · exact huk
     have hvec : v k • u = u k • v := by
       funext l
-      simp only [Pi.smul_apply, smul_eq_mul]
+      simp only [Pi.smul_apply]
       fin_cases k <;> fin_cases l
       · exact mul_comm _ _
       · simp only [Fin.zero_eta, Fin.mk_one]
@@ -647,7 +641,7 @@ private theorem exists_isLocalHom_injective_forall_monic_natDegree_two_splits
 
 private theorem coeff_zero_X_sub_C_mul_X_sub_C {R : Type} [CommRing R] (a b : R) :
     ((X - C a) * (X - C b)).coeff 0 = a * b := by
-  simp [mul_coeff_zero]
+  simp
 
 end W2Road
 

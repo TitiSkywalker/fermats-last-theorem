@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Mumford_PeriodDatum_comp_pushforward_mem_periodLattice_of_forall_eq
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
+public import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Mumford_PeriodDatum_comp_pushforward_mem_periodLattice_of_forall_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

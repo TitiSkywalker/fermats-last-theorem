@@ -1,9 +1,12 @@
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_norm_chiDet_le_of_mem_setOf_ideleNorm_det_inter_iUnion_image_centreCutSiegelSet
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -34,7 +37,7 @@ theorem isCompact_units {M : Type*} [Monoid M] [TopologicalSpace M] [ContinuousM
   refine IsCompact.inter_right (hB.prod ?_) Units.isClosedEmbedding_embedProduct.isClosed_range
   have : MulOpposite.unop ⁻¹' B' = MulOpposite.opHomeomorph '' B' := by
     ext p
-    simp only [Set.mem_preimage, Set.mem_image]
+    simp only [Set.mem_preimage]
     constructor
     · intro h; exact ⟨p.unop, h, rfl⟩
     · rintro ⟨x, hx, rfl⟩; exact hx
@@ -274,7 +277,7 @@ theorem solution
   obtain ⟨A₃, hA₃⟩ := hTc.exists_bound_of_continuousOn hc3.continuousOn
   refine ⟨max A₁ 0 * max A₂ 0 * max A₃ 0, fun x hx => ?_⟩
   obtain ⟨hxslab, hx⟩ := hx
-  simp only [Set.mem_iUnion, Set.mem_image] at hx
+  simp only [Set.mem_iUnion] at hx
   obtain ⟨y, hy, s, hs, rfl⟩ := hx
 
   have hle : α₀ ≤ NumberField.TateGlobal.ideleNorm L (Matrix.GeneralLinearGroup.det s) := by

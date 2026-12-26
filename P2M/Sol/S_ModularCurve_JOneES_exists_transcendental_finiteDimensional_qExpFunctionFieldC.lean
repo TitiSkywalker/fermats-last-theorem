@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JOneES_exists_transcendental_finiteDimensional_qExpFunctionFieldC
 
 set_option autoImplicit false
@@ -50,10 +56,10 @@ theorem eq_C_of_isAlgebraic {y : LaurentSeries K} (hy : IsAlgebraic K y) :
 
   have hy1 := valuation_le_one_of_isAlgebraic hy
   have hy0 : ∀ m < (0 : ℤ), y.coeff m = 0 :=
-    (LaurentSeries.valuation_le_iff_coeff_lt_eq_zero K (D := 0) (f := y)).1 (by simpa using hy1)
+    (LaurentSeries.valuation_le_iff_coeff_lt_eq_zero K (D := 0) (f := y)).1 (hy1)
   have hcoef : ∀ n < (1 : ℤ), z.coeff n = 0 := by
     intro n hn
-    rcases lt_or_eq_of_le (Int.lt_add_one_iff.mp (by simpa using hn) : n ≤ 0) with h | h
+    rcases lt_or_eq_of_le (Int.lt_add_one_iff.mp (hn) : n ≤ 0) with h | h
     · simp [hz, HahnSeries.coeff_sub, hy0 n h, HahnSeries.C_apply, HahnSeries.coeff_single_of_ne h.ne]
     · subst h; simp [hz, HahnSeries.C_apply]
   have hzval : Valued.v z ≤ WithZero.exp (-(1 : ℤ)) :=
@@ -95,7 +101,7 @@ theorem linearIndependent_map {ι : Type*} {v : ι → LaurentSeries K} (hv : Li
     have h1 := b.sum_repr ⟨c j, hcW j⟩
     have h2 := congrArg (Submodule.subtype W) h1
     rw [map_sum] at h2
-    simp only [Submodule.subtype_apply, Submodule.coe_smul] at h2
+    simp only [Submodule.subtype_apply] at h2
     exact h2.symm
 
   have hcoeff : ∀ n : ℤ, ∑ j ∈ s, c j * algebraMap K L ((v j).coeff n) = 0 := by
@@ -290,7 +296,7 @@ theorem one_mem_strictPeriods (hT : ModularGroup.T ∈ Γ) : (1 : ℝ) ∈ (Γ :
   rw [Subgroup.mem_strictPeriods_iff]
   refine ⟨ModularGroup.T, hT, ?_⟩
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]
+  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T]
 
 section Linear
 
@@ -521,7 +527,7 @@ theorem qExpansion_coeffForm_card_ne_zero (hg : g ≠ 0) :
   intro h
   rw [ModularForm.qExpansion_eq_zero_iff one_pos one_mem_strictPeriods_SL] at h
   exact ModularForm.norm_ne_zero 𝒮ℒ (f := g) (by
-    intro h0; exact hg (DFunLike.coe_injective (by simpa using h0))) h
+    intro h0; exact hg (DFunLike.coe_injective (h0))) h
 
 end Linear
 
@@ -908,7 +914,7 @@ theorem exists_rat_relation {k : ℤ} (f g : ModularForm (Γ : Subgroup (GL (Fin
     rfl
   have hdep : ¬ LinearIndependent ℂ (fun ib => HahnSeries.map (v ib) (algebraMap ℚ ℂ)) := by
     rw [Fintype.not_linearIndependent_iff]
-    refine ⟨fun ib => c ib.1 ib.2, ?_, ⟨(Fin.last μ, b₀), by simpa using hb₀⟩⟩
+    refine ⟨fun ib => c ib.1 ib.2, ?_, ⟨(Fin.last μ, b₀), hb₀⟩⟩
     simp_rw [hvmap]
     exact hsum
   have hdepQ : ¬ LinearIndependent ℚ v := fun h => hdep (JOneESAlg.linearIndependent_map h)

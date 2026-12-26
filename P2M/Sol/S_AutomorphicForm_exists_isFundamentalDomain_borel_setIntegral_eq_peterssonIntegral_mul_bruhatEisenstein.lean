@@ -1,23 +1,24 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_PeterssonIntegral
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Definitions.Def_AutomorphicForm_BorelSubgroup
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_PeterssonIntegral
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
 
-import Theorems.Thm_MeasureTheory_IsFundamentalDomain_iUnion_inv_smul_of_leftCosetRepresentatives
-import Theorems.Thm_MeasureTheory_IsFundamentalDomain_setLIntegral_iUnion_inv_smul_eq_and_setIntegral_eq_of_leftCosetRepresentatives
-import Theorems.Thm_AutomorphicForm_existsUnique_bruhatRepresentative_mul_mem_borelSubgroup
-import Theorems.Thm_AutomorphicForm_IsInducedSection_apply_globalPoints_mul_of_mem_borelSubgroup_and_apply_unipotentGL2_mul
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import P2M.Util
+public import Theorems.Thm_MeasureTheory_IsFundamentalDomain_iUnion_inv_smul_of_leftCosetRepresentatives
+public import Theorems.Thm_MeasureTheory_IsFundamentalDomain_setLIntegral_iUnion_inv_smul_eq_and_setIntegral_eq_of_leftCosetRepresentatives
+public import Theorems.Thm_AutomorphicForm_existsUnique_bruhatRepresentative_mul_mem_borelSubgroup
+public import Theorems.Thm_AutomorphicForm_IsInducedSection_apply_globalPoints_mul_of_mem_borelSubgroup_and_apply_unipotentGL2_mul
+public import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isFundamentalDomain_borel_setIntegral_eq_peterssonIntegral_mul_bruhatEisenstein
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -117,7 +118,7 @@ theorem globalPoints_injective : Function.Injective (globalPoints (𝓞 F) F) :=
   apply Units.ext
   ext i j
   have hij := congrArg (fun g : AdelicGL2 (𝓞 F) F => (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j) h
-  simp only [globalPoints, Matrix.GeneralLinearGroup.map_apply] at hij
+  simp only [globalPoints] at hij
   exact NumberField.AdeleRing.algebraMap_injective (𝓞 F) F hij
 
 theorem isFundamentalDomain_top_of_range {S : Set (AdelicGL2 (𝓞 F) F)} {μ : Measure (AdelicGL2 (𝓞 F) F)}
@@ -127,7 +128,7 @@ theorem isFundamentalDomain_top_of_range {S : Set (AdelicGL2 (𝓞 F) F)} {μ : 
   let e : (⊤ : Subgroup (Matrix.GeneralLinearGroup (Fin 2) F)) ≃ (globalPoints (𝓞 F) F).range :=
     Subgroup.topEquiv.toEquiv.trans (MonoidHom.ofInjective hinj).toEquiv
   have h := hS.image_of_equiv (ν := μ) (Equiv.refl _)
-    (by exact (MeasurePreserving.id μ).quasiMeasurePreserving) e (fun γ g => ?_)
+    ((MeasurePreserving.id μ).quasiMeasurePreserving) e (fun γ g => ?_)
   · simpa using h
   · show ((MonoidHom.ofInjective hinj (Subgroup.topEquiv γ) : (globalPoints (𝓞 F) F).range) : AdelicGL2 (𝓞 F) F) * g =
       globalPoints (𝓞 F) F (γ : Matrix.GeneralLinearGroup (Fin 2) F) * g
@@ -522,8 +523,8 @@ theorem solution
     rw [hEbe_eq, Real.enorm_eq_ofReal (mul_nonneg (mul_nonneg (sq_nonneg _) hEb0) (hωpos g).le),
       ENNReal.ofReal_mul (mul_nonneg (sq_nonneg _) hEb0), ENNReal.ofReal_mul (sq_nonneg _)]
     ring
-  have hGx_fin := hmaj x (by simpa only [hEb] using hintx)
-  have hGy_fin := hmaj y (by simpa only [hEb] using hinty)
+  have hGx_fin := hmaj x (by simpa only using hintx)
+  have hGy_fin := hmaj y (by simpa only using hinty)
 
   have hconj : ∀ (z : AdelicGL2 (𝓞 F) F → ℂ), Continuous z →
       (∀ (γ : Matrix.GeneralLinearGroup (Fin 2) F) (g : AdelicGL2 (𝓞 F) F), z (globalPoints (𝓞 F) F γ * g) = z g) →

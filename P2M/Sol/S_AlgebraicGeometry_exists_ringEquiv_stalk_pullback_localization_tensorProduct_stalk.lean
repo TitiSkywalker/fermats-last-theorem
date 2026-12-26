@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk
 
 set_option autoImplicit false
@@ -166,11 +172,11 @@ theorem solution
     rw [← hyx, ← hw, Scheme.coe_homeoOfIso, hι]; rfl
   have hιfst : ι ≫ (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k)))) =
       Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom (R := A) (A := (Rj : Type u)) (B := k))) ≫ fj := by
-    simp only [hι, eT, ec, 𝒱, Iso.trans_hom, Iso.symm_hom, pullback.congrHom_hom,
+    simp only [hι, eT, 𝒱, Iso.trans_hom, Iso.symm_hom, pullback.congrHom_hom,
       Scheme.Pullback.openCoverOfLeft_f, Category.assoc]
     erw [pullback.lift_fst]
     erw [pullback.lift_fst_assoc]
-    simp only [Category.comp_id, Category.assoc]
+    simp only [Category.comp_id]
     erw [pullbackSpecIso_inv_fst_assoc]
     rfl
   set T : Type u := (Rj : Type u) ⊗[A] k with hT
@@ -213,7 +219,7 @@ theorem solution
     have s1 : eZ.hom (X.presheaf.germ ⊤ ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k)))).base (ι.base w)) trivial
         (f.appTop ((Scheme.ΓSpecIso (CommRingCat.of A)).inv a))) =
         X.presheaf.germ ⊤ (fj.base w₁) trivial (f.appTop ((Scheme.ΓSpecIso (CommRingCat.of A)).inv a)) := by
-      simp only [eZ, TopCat.Presheaf.stalkCongr_hom]
+      simp only [eZ]
       exact TopCat.Presheaf.germ_stalkSpecializes_apply X.presheaf (U := ⊤) trivial (Inseparable.of_eq hzpt).ge _
     rw [s1]
 
@@ -268,7 +274,7 @@ theorem solution
     have t6 := congrArg (fun g : (Spec Rj).presheaf.stalk w₁ ⟶ (Spec (CommRingCat.of T)).presheaf.stalk w =>
       (Spec.stalkIso (CommRingCat.of T) w).hom (g ((Spec.stalkIso Rj w₁).inv (algebraMap Rj (Localization.AtPrime w₁.asIdeal) r))))
       (Scheme.localRingHom_comp_stalkIso incl w).symm
-    simp only [CommRingCat.comp_apply, Iso.inv_hom_id_apply, Iso.hom_inv_id_apply] at t6
+    simp only [CommRingCat.comp_apply, Iso.hom_inv_id_apply] at t6
     erw [t6]
     change (Spec.stalkIso (CommRingCat.of T) w).hom ((Spec.stalkIso (CommRingCat.of T) w).inv
       (Localization.localRingHom w₁.asIdeal w.asIdeal incl.hom rfl ((Spec.stalkIso Rj w₁).hom ((Spec.stalkIso Rj w₁).inv

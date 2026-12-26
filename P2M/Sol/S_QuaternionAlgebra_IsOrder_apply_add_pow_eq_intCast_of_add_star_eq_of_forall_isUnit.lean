@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_apply_add_pow_eq_intCast_of_add_star_eq_of_forall_isUnit
 
 set_option autoImplicit false
@@ -52,16 +57,16 @@ theorem exists_dual_apply_eq_one_apply_one_eq_zero (y : ℍ[ℚ, a, b]) (hy : ¬
     ∃ φ : Module.Dual ℚ ℍ[ℚ, a, b], φ y = 1 ∧ φ 1 = 0 := by
   by_cases hI : y.imI ≠ 0
   · refine ⟨y.imI⁻¹ • QuaternionAlgebra.imIₗ a 0 b, ?_, ?_⟩
-    · simp [QuaternionAlgebra.imIₗ, hI]
-    · simp [QuaternionAlgebra.imIₗ]
+    · simp [hI]
+    · simp
   by_cases hJ : y.imJ ≠ 0
   · refine ⟨y.imJ⁻¹ • QuaternionAlgebra.imJₗ a 0 b, ?_, ?_⟩
-    · simp [QuaternionAlgebra.imJₗ, hJ]
-    · simp [QuaternionAlgebra.imJₗ]
+    · simp [hJ]
+    · simp
   by_cases hK : y.imK ≠ 0
   · refine ⟨y.imK⁻¹ • QuaternionAlgebra.imKₗ a 0 b, ?_, ?_⟩
-    · simp [QuaternionAlgebra.imKₗ, hK]
-    · simp [QuaternionAlgebra.imKₗ]
+    · simp [hK]
+    · simp
   push Not at hI hJ hK
   exact absurd ⟨y.re, by ext <;> simp [hI, hJ, hK]⟩ hy
 

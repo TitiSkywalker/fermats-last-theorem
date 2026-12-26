@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_pointClosure_of_isGaloisInvariant_rat_algebraicClosure
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_pointClosure_of_isGaloisInvariant_rat_algebraicClosure
+public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_bialgHom_surjective_finiteFlat_model_addSubgroup_of_stable
 
 set_option autoImplicit false
@@ -88,7 +93,7 @@ theorem solution
       rw [← hΓ]
       have h := (huniv' ((WithConv.ofConv f).comp (π : H →ₐ[GaloisRep.ratLocalizedAt p] H'))).mp
         ⟨WithConv.ofConv f, rfl⟩
-      simpa using h⟩
+      exact h⟩
   have hfwd : ∀ f, ((fwd f : ↥N') : N) =
       e (WithConv.toConv ((WithConv.ofConv f).comp (π : H →ₐ[GaloisRep.ratLocalizedAt p] H'))) := fun _ => rfl
   have hinj : Function.Injective fwd := by
@@ -104,7 +109,7 @@ theorem solution
   have hsurj : Function.Surjective fwd := by
     intro n
     have hmem : e.symm (n : N) ∈ Γ := by rw [hΓ, Equiv.apply_symm_apply]; exact n.2
-    have h := (huniv' (WithConv.ofConv (e.symm (n : N)))).mpr (by simpa using hmem)
+    have h := (huniv' (WithConv.ofConv (e.symm (n : N)))).mpr (hmem)
     obtain ⟨f', hf'⟩ := h
     refine ⟨WithConv.toConv f', ?_⟩
     apply Subtype.ext
@@ -127,7 +132,7 @@ theorem solution
         rw [hφ t ν _ (fun h => rfl)]
         exact hN'act t _ hν
       have := hx' _ hνφ
-      simpa [RingHom.mem_ker] using this
+      simpa using this
     exact this
   let φ'r : T → (H' →+* H') := fun t =>
     (π : H →ₐ[GaloisRep.ratLocalizedAt p] H').toRingHom.liftOfSurjective hπ

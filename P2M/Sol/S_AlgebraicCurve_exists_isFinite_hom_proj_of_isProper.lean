@@ -1,10 +1,14 @@
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
-import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
-import Mathlib.AlgebraicGeometry.Birational.RationalMap
-import Theorems.Thm_AlgebraicCurve_exists_place_range_stalk_eq
-import Theorems.Thm_AlgebraicCurve_finite_compl_of_isOpen
-import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
+public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+public import Mathlib.AlgebraicGeometry.Birational.RationalMap
+public import Theorems.Thm_AlgebraicCurve_exists_place_range_stalk_eq
+public import Theorems.Thm_AlgebraicCurve_finite_compl_of_isOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_isFinite_hom_proj_of_isProper
 
 set_option autoImplicit false
@@ -54,7 +58,7 @@ private scoped instance finiteType_gradeZero : Algebra.FiniteType (𝒜 K 0) (A 
 private def ev0 : 𝒜 K 0 →+* K := MvPolynomial.constantCoeff.comp (algebraMap (𝒜 K 0) (A K))
 
 private lemma ev0_algebraMap (r : K) : ev0 K (algebraMap K (𝒜 K 0) r) = r := by
-  simp [ev0, MvPolynomial.algebraMap_eq]
+  simp [ev0]
 
 private lemma ev0_surjective : Function.Surjective (ev0 K) := fun r => ⟨_, ev0_algebraMap K r⟩
 
@@ -107,7 +111,7 @@ private lemma p_toSpecZero (f : C.functionField) :
       MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp htd
     have hval : (HomogeneousLocalization.fromZeroRingHom (𝒜 K) (Submonoid.powers (MvPolynomial.X 0))
         a).val = algebraMap (A K) (Localization.Away (MvPolynomial.X 0 : A K)) (a : A K) := by
-      simp only [HomogeneousLocalization.fromZeroRingHom, RingHom.coe_mk, MonoidHom.coe_mk,
+      simp only [HomogeneousLocalization.fromZeroRingHom, MonoidHom.coe_mk,
         OneHom.coe_mk, HomogeneousLocalization.val_mk]
       exact Localization.mk_one_eq_algebraMap _
     simp only [RingHom.comp_apply]
@@ -175,7 +179,7 @@ private lemma mem_domain (f : C.functionField) (x : C) (hx : IsClosed ({x} : Set
   have hl₂' : l ≫ Proj.toSpecZero (𝒜 K) = C.fromSpecStalk x ≫ c ≫ sK K := hl₂
 
   let gx := Scheme.PartialMap.ofFromSpecStalk (x := x) (c ≫ sK K) (Proj.toSpecZero (𝒜 K))
-    (l : Spec (C.presheaf.stalk x) ⟶ P1 K) (by simpa only [Category.assoc] using hl₂')
+    (l : Spec (C.presheaf.stalk x) ⟶ P1 K) (by simpa only using hl₂')
   have hmem : x ∈ gx.domain := Scheme.PartialMap.mem_domain_ofFromSpecStalk _ _ _ _
 
   have hgx : gx.toRationalMap = R c f := by

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Theorems.Thm_ModularForm_exists_not_dvd_and_forall_isIntegral_mul_qExpansion_alSlash_of_isIntegralQExp_of_even
-import Theorems.Thm_ModularCurve_exists_sum_smul_eq_of_isIntegralQExp_gammaH
-import Theorems.Thm_ModularForm_exists_GammaH_coe_eq_alSlash_of_forall_unitsMap_atkinLehnerFactor_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Theorems.Thm_ModularForm_exists_not_dvd_and_forall_isIntegral_mul_qExpansion_alSlash_of_isIntegralQExp_of_even
+public import Theorems.Thm_ModularCurve_exists_sum_smul_eq_of_isIntegralQExp_gammaH
+public import Theorems.Thm_ModularForm_exists_GammaH_coe_eq_alSlash_of_forall_unitsMap_atkinLehnerFactor_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_forall_exists_eq_mul_qExpansion_alSlash_of_mem_maximal_of_forall_unitsMap_of_even
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply ModularCurve.coe_heckeAlphaHBar ModularCurve.coe_heckeBetaHBarOf AlgebraicCurve.ConstantReduction.toRegularProlongation_residue AlgebraicCurve.RegularProlongation.mk.sizeOf_spec AlgebraicCurve.ConstantReduction.toRegularProlongation_integers AlgebraicCurve.RegularProlongation.mk.injEq AlgebraicCurve.ConstantReduction.mk.injEq AlgebraicCurve.ConstantReduction.mk.sizeOf_spec AlgebraicCurve.ConstantReduction.divMap_apply AlgebraicCurve.ConstantReduction.coe_degZeroMap ModularCurve.toRingAut_coeffSemilinearAut ModularCurve.baseAut_arithFrobC_apply ModularCurve.coe_coeffRingAut_apply ModularCurve.baseAut_coeffSemilinearAut AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk
@@ -35,14 +40,14 @@ theorem exists_cols_isUnit_det {K : Type*} [Field K] {ι : Type*} {s : ℕ}
     have hrel : ∑ j, φ (bf j) • B j = 0 := by
       funext a
       rw [Finset.sum_apply, Pi.zero_apply]
-      simp only [Pi.smul_apply, smul_eq_mul]
+      simp only [Pi.smul_apply]
       have h := hcol a
       have hx : col a = ∑ j, (col a j) • bf j := by
         have := (bf.sum_repr (col a)).symm
         simpa only [bf, Pi.basisFun_repr] using this
       rw [hx, map_sum] at h
-      simp only [map_smul, smul_eq_mul] at h
-      simpa [col, mul_comm] using h
+      simp only [map_smul] at h
+      simpa [mul_comm] using h
     have hzero : ∀ j, φ (bf j) = 0 := Fintype.linearIndependent_iff.mp hB _ hrel
     exact hφ0 (bf.ext fun j => by rw [hzero, LinearMap.zero_apply])
 
@@ -131,7 +136,7 @@ theorem exists_int_saturatedBasis_det_not_dvd
     have hy : ∀ l, (Matrix.vecMul c A₀) l = x (cols₀ l) := by
       intro l
       rw [← hc, Finset.sum_apply]
-      simp [Matrix.vecMul, dotProduct, A₀, Pi.smul_apply]
+      simp [Matrix.vecMul, dotProduct, A₀]
     choose y hyx using fun l => hxint (cols₀ l)
 
     have hcr : A₀.det • c = Matrix.vecMul (Matrix.vecMul c A₀) A₀.adjugate := by
@@ -147,7 +152,7 @@ theorem exists_int_saturatedBasis_det_not_dvd
       have hyv : Matrix.vecMul c A₀ = fun l => (y l : ℚ) := funext fun l => by rw [hy, hyx]
       rw [h, hyv, hadj, RingHom.mapMatrix_apply]
       push_cast
-      simp [Matrix.vecMul, dotProduct, Matrix.map_apply]
+      simp [Matrix.vecMul, dotProduct]
     choose m hm using hcj
     rw [← hc]
     refine Submodule.sum_mem _ fun j _ => ?_
@@ -191,9 +196,9 @@ theorem exists_int_saturatedBasis_det_not_dvd
       intro a
       rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
       have h := congrFun hg a
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at h
+      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h
       push_cast
-      simpa [hlam, Bp] using h
+      simpa [hlam] using h
     choose z hz using hdvd
 
     let wv : ι → ℚ := fun a => (z a : ℚ)
@@ -222,11 +227,11 @@ theorem exists_int_saturatedBasis_det_not_dvd
         rw [Submodule.coe_smul_of_tower, Pi.smul_apply, zsmul_eq_mul]; push_cast; rfl
       have rhs : ((∑ j, lam j • bΛ j : Λ) : ι → ℚ) a = (∑ j, lam j • ((bΛ j : Λ) : ι → ℚ)) a := by
         rw [Submodule.coe_sum, Finset.sum_apply, Finset.sum_apply]
-        simp only [Submodule.coe_smul_of_tower, Pi.smul_apply]
+        simp only [Submodule.coe_smul_of_tower]
       rw [lhs, rhs, hsum a]
     have hrepr : (p : ℤ) * bΛ.repr (⟨wv, hwvΛ⟩ : Λ) j₀ = lam j₀ := by
       have h := congrArg (fun x : Λ => bΛ.equivFun x j₀) hpΛ
-      simp only [map_smul, Pi.smul_apply, smul_eq_mul, LinearEquiv.apply_symm_apply,
+      simp only [map_smul, smul_eq_mul, LinearEquiv.apply_symm_apply,
         Basis.equivFun_apply] at h
       exact h
     rw [← hlam j₀, ZMod.intCast_zmod_eq_zero_iff_dvd]
@@ -237,7 +242,7 @@ theorem exists_int_saturatedBasis_det_not_dvd
   ·
     intro j a
     rw [← hB j a, ← ht j]
-    simp [Finset.sum_apply, Pi.smul_apply, vQ]
+    simp [Pi.smul_apply, vQ]
   ·
     intro i a
     have h := congrArg (fun x : Λ => (x : ι → ℚ) a) (bΛ.sum_repr ⟨vQ i, hvQ_mem i⟩).symm
@@ -262,13 +267,13 @@ open UpperHalfPlane
 
 theorem T_mem_GammaH (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) : ModularGroup.T ∈ CohCarrier.GammaH M H := by
   have hT0 : ModularGroup.T ∈ CongruenceSubgroup.Gamma0 M := by
-    rw [CongruenceSubgroup.Gamma0_mem]; simp [ModularGroup.T]
+    rw [CongruenceSubgroup.Gamma0_mem]; simp
   refine ⟨⟨ModularGroup.T, hT0⟩, ?_, rfl⟩
   show (⟨ModularGroup.T, hT0⟩ : CongruenceSubgroup.Gamma0 M) ∈ Subgroup.comap (CohCarrier.gamma0Units M) H
   rw [Subgroup.mem_comap]
   have : CohCarrier.gamma0Units M ⟨ModularGroup.T, hT0⟩ = 1 := by
     ext
-    simp [CohCarrier.gamma0Units, CongruenceSubgroup.Gamma0Map, ModularGroup.T]
+    simp [CongruenceSubgroup.Gamma0Map, ModularGroup.T]
   rw [this]; exact one_mem H
 
 theorem one_mem_strictPeriods_GammaH (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) :
@@ -432,7 +437,7 @@ theorem locSpan (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) 
     intro l
     rw [hcoeffF, Matrix.mulVec, dotProduct]
     refine Finset.sum_congr rfl fun j _ => ?_
-    simp [Ac, A, Matrix.transpose_apply, Matrix.map_apply, mul_comm]
+    simp [Ac, A, Matrix.transpose_apply, mul_comm]
   have hcramer : ∀ j, (Ac.det : ℂ) * c' j = (Ac.transpose.adjugate.mulVec (Ac.transpose.mulVec c')) j := by
     intro j
     rw [Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.det_transpose, Matrix.smul_mulVec, Matrix.one_mulVec,
@@ -450,7 +455,7 @@ theorem locSpan (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) 
         rw [RingHom.map_adjugate]
         rfl
       rw [this]
-      exact isLoc_of_mem h𝔪.ne_top (by simp only [RingHom.mapMatrix_apply, Matrix.map_apply]; exact Subalgebra.intCast_mem _ _)
+      exact isLoc_of_mem h𝔪.ne_top (by simp only [RingHom.mapMatrix_apply]; exact Subalgebra.intCast_mem _ _)
     · rw [hw]; exact hF (cols l)
   exact ⟨s, c', 𝔅, fun j => PowerSeries.mk (B j), h𝔅int, hc'loc, by rw [hFeq, coe_sum_smul]⟩
 

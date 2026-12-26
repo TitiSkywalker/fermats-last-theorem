@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_eq_of_muBaseChange_residue_comp_eq
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_baseChange_of_field
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_addMonoidAlgebra_pi_int
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_eq_of_muBaseChange_residue_comp_eq
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_baseChange_of_field
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_addMonoidAlgebra_pi_int
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_mem_finPts_and_mem_toricPts_of_schemeHomOver_baseChange_pts
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra
 attribute [-simp] CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -27,7 +32,7 @@ private def _root_.KToricStable.lift (t m : ℕ) (g : Fin t → ZMod m) : Fin t 
 p2m_export "KToricStable" "lift"
 theorem red_lift (t m : ℕ) [NeZero m] (g : Fin t → ZMod m) : red t m (lift t m g) = g := by
   funext i
-  simp [red_apply, lift, ZMod.intCast_zmod_cast]
+  simp [red_apply, lift]
 
 theorem red_map_eq_of_red_eq (t m : ℕ) (M₀ : (Fin t → ℤ) →+ (Fin t → ℤ)) (z z' : Fin t → ℤ)
     (h : red t m z = red t m z') : red t m (M₀ z) = red t m (M₀ z') := by
@@ -63,7 +68,7 @@ theorem conv_single {S T : Type} [CommRing S] [CommRing T] [Algebra S T] {M : Ty
     (χ ψ : WithConv (AddMonoidAlgebra S M →ₐ[S] T)) (g : M) :
     (χ * ψ).ofConv (AddMonoidAlgebra.single g 1) = χ.ofConv (AddMonoidAlgebra.single g 1) * ψ.ofConv (AddMonoidAlgebra.single g 1) := by
   rw [AlgHom.convMul_def]
-  simp [AddMonoidAlgebra.comul_single, Algebra.TensorProduct.lmul'_apply_tmul]
+  simp [Algebra.TensorProduct.lmul'_apply_tmul]
 
 theorem conv_comp_mapDomain {S T : Type} [CommRing S] [CommRing T] [Algebra S T] {M N : Type} [AddCommMonoid M] [AddCommMonoid N]
     (f : M →+ N) (χ ψ : WithConv (AddMonoidAlgebra S N →ₐ[S] T)) :
@@ -123,7 +128,7 @@ theorem eq_zero_of_forall_lift_eq_zero (h : HasEnoughChars κ G) (d : AddMonoidA
   rw [Finsupp.linearCombination_apply, Finsupp.sum, Finset.sum_apply, Pi.zero_apply]
   have := hd F
   rw [AddMonoidAlgebra.lift_apply, Finsupp.sum] at this
-  simpa [evHom, smul_eq_mul, mul_comm] using this
+  simpa [evHom, smul_eq_mul] using this
 
 end separation
 
@@ -229,7 +234,7 @@ theorem exists_addMonoidHom_single_eq (hsep : HasEnoughChars κ (G × G))
       let F : Multiplicative G →* κ := Ψ.comp (AddMonoidHom.toMultiplicative (AddMonoidHom.inl G G))
       let F' : Multiplicative G →* κ := Ψ.comp (AddMonoidHom.toMultiplicative (AddMonoidHom.inr G G))
       have h1 : AddMonoidAlgebra.lift κ κ (G × G) Ψ P = AddMonoidAlgebra.lift κ κ G (F * F') a := by
-        simp only [P, AddMonoidAlgebra.lift_apply, AddMonoidAlgebra.mapDomain, AddMonoidAlgebra.coeff_ofCoeff]
+        simp only [P, AddMonoidAlgebra.lift_apply, AddMonoidAlgebra.mapDomain]
         rw [Finsupp.sum_mapDomain_index (by simp) (by simp [add_mul])]
         refine Finsupp.sum_congr fun v _ ↦ ?_
         congr 1
@@ -326,7 +331,7 @@ theorem torusPt_injective : Function.Injective (torusPt S t) := by
   have h1 := congrArg Subtype.val h
   change Spec.map (CommRingCat.ofHom χ.toRingHom) = Spec.map (CommRingCat.ofHom χ'.toRingHom) at h1
   have h2 := congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
-  simp only [CommRingCat.hom_ofHom] at h2
+  simp only at h2
   exact AlgHom.ext fun x ↦ congrFun (congrArg DFunLike.coe h2) x
 
 theorem torusPt_comp_specMap (χ : torusCoord S t →ₐ[S] S) (E : torusCoord S t →ₐ[S] torusCoord S t)
@@ -469,7 +474,7 @@ theorem exists_addMonoidHom_specMap_mapDomain_eq
     apply Subtype.ext
     haveI := O.torusFibre_isClosedImmersion
     have h1 := congrArg Subtype.val h
-    simp only [NeronModelInfra.schemeHomOverComp_coe] at h1
+    simp only at h1
     exact (cancel_mono O.torusFibre.1).mp h1
 
   have hpts : ∀ χ χ' : WithConv (torusCoord (ResidueField ↥A) O.toricRank →ₐ[ResidueField ↥A] ResidueField ↥A),
@@ -550,10 +555,10 @@ theorem tFA_snd (O : JHNeronObjectAtP p M H hpM A hA Λ) :
 theorem muBaseChange_muStr (A : ValuationSubring (AlgebraicClosure ℚ)) (t m : ℕ) :
     muBaseChange (residue ↥A) t m ≫ muStr ↥A t m =
       muToTorus (ResidueField ↥A) t m ≫ torusStr (ResidueField ↥A) t ≫ resPt A := by
-  simp only [muBaseChange, muStr, muToTorus, torusStr, resPt, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [muStr, muToTorus, torusStr, resPt, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 2
   refine RingHom.ext fun a => ?_
-  simp [AddMonoidAlgebra.coe_algebraMap, AddMonoidAlgebra.mapRingHom_single, AddMonoidAlgebra.mapDomainRingHom_apply,
+  simp [AddMonoidAlgebra.coe_algebraMap, AddMonoidAlgebra.mapDomainRingHom_apply,
     AddMonoidAlgebra.mapDomain_single]
 
 theorem muBaseChange_toricLift (O : JHNeronObjectAtP p M H hpM A hA Λ) (m : ℕ) (hm : 0 < m) :
@@ -639,7 +644,7 @@ theorem toBase_comp_Wκ (O : JHNeronObjectAtP p M H hpM A hA Λ)
   simp only [RelativeGroupLaw.baseChangePointToBase_coe, NeronModelInfra.schemeHomOverComp_coe, castOver,
     Category.assoc, Wκ_fst]
   rw [← Category.assoc x.1 (jκ O), hx]
-  simp only [RelativeGroupLaw.baseChangePointOfBase_coe, castOver, RelativeGroupLaw.baseChangePointToBase_coe,
+  simp only [castOver, RelativeGroupLaw.baseChangePointToBase_coe,
     Category.assoc]
 
 theorem Wκ_mul (O : JHNeronObjectAtP p M H hpM A hA Λ)
@@ -789,11 +794,10 @@ theorem ModularCurve.JHNeronObjectAtP.exists_comp_toricLift_eq_toricLift_comp_ma
     congr 2
     apply AddMonoidAlgebra.ringHom_ext
     · intro b
-      simp [ψ, AddMonoidAlgebra.mapRingHom_single, AddMonoidAlgebra.mapDomainRingHom_apply, AddMonoidAlgebra.mapDomainAlgHom_apply,
+      simp [ψ, AddMonoidAlgebra.mapRingHom_single, AddMonoidAlgebra.mapDomainAlgHom_apply,
         AddMonoidAlgebra.mapDomain_single]
     · intro g
-      simp [ψ, AddMonoidAlgebra.mapRingHom_single, AddMonoidAlgebra.mapDomainRingHom_apply, AddMonoidAlgebra.mapDomainAlgHom_apply,
-        AddMonoidAlgebra.mapDomain_single]
+      simp [ψ, AddMonoidAlgebra.mapRingHom_single, AddMonoidAlgebra.mapDomainRingHom_apply, AddMonoidAlgebra.mapDomain_single]
   have hI2 : Spec.map (CommRingCat.ofHom (AddMonoidAlgebra.mapDomainRingHom κ Mb)) ≫ muToTorus κ O.toricRank m =
       muToTorus κ O.toricRank m ≫ Spec.map (CommRingCat.ofHom (AddMonoidAlgebra.mapDomainRingHom κ M₀)) := by
     rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
@@ -876,7 +880,7 @@ theorem solution
           · simp only [RelativeGroupLaw.baseChangePointOfBase_coe, Category.assoc, pullback.lift_snd, Category.comp_id]
         rw [hWpts]
         simp only [genOfBaseChangePt, castOver, RelativeGroupLaw.baseChangePointToBase_coe,
-          NeronModelInfra.schemeHomOverComp_coe, Category.assoc] at hpt ⊢
+          NeronModelInfra.schemeHomOverComp_coe] at hpt ⊢
         rw [hpt]
         simp only [Category.assoc]
     exact hle hx

@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_GaloisRep_DeformationRingData
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
-import Theorems.Thm_IsLocalRing_exists_generators_maximalIdeal_natCard_algHom_dualNumber_eq_pow
-import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_baseChangeAlong
-import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_iff_forall_trace_dualLiftToCochain_eq_zero
-import Theorems.Thm_ResidualGaloisRep_H1Pi_adZero_eq_iff_exists_dualNumber_conj
-import Theorems.Thm_GaloisRep_DeformationRingData_algHom_eq_of_isEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Theorems.Thm_IsLocalRing_exists_generators_maximalIdeal_natCard_algHom_dualNumber_eq_pow
+public import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_baseChangeAlong
+public import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_iff_forall_trace_dualLiftToCochain_eq_zero
+public import Theorems.Thm_ResidualGaloisRep_H1Pi_adZero_eq_iff_exists_dualNumber_conj
+public import Theorems.Thm_GaloisRep_DeformationRingData_algHom_eq_of_isEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_DeformationRingData_exists_generators_maximalIdeal_card_le_finrank_span_dualNumberClasses
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ theorem isAdicComplete_of_pow_eq_bot {A : Type} [CommRing A] (I : Ideal A) {N : 
   case haus =>
     have h := hx N
     rw [SModEq.sub_mem, sub_zero, hbot N le_rfl] at h
-    simpa using h
+    exact h
   case prec =>
     rcases le_total n N with hn | hn
     · exact hf hn
@@ -121,7 +126,7 @@ theorem unframe_frame (bbar : Module.Basis n k V) (X : Matrix n n k[ε]) :
 noncomputable abbrev inlMat : Matrix n n k →+* Matrix n n k[ε] := (algebraMap k k[ε]).mapMatrix
 
 theorem inlMat_apply (P : Matrix n n k) (i j : n) : inlMat P i j = inl (P i j) := by
-  simp [RingHom.mapMatrix_apply, algebraMap_eq_inl]
+  simp [algebraMap_eq_inl]
 
 theorem dualNumberEquiv_symm_inl_zero (P : Matrix n n k) :
     Matrix.dualNumberEquiv.symm (⟨P, 0⟩ : DualNumber (Matrix n n k)) = inlMat P := by
@@ -334,7 +339,7 @@ theorem toMatrix_basis_map {ι K W : Type} [Fintype ι] [DecidableEq ι] [CommRi
     LinearMap.toMatrix (b₀.map g) (b₀.map g) f =
       LinearMap.toMatrix b₀ b₀ ((g.symm : W →ₗ[K] W) ∘ₗ f ∘ₗ (g : W →ₗ[K] W)) := by
   ext i j
-  simp [LinearMap.toMatrix_apply, Module.Basis.map_apply, Module.Basis.map_repr]
+  simp [LinearMap.toMatrix_apply, Module.Basis.map_apply]
 
 variable (D : GaloisRep.DeformationRingData 𝒪 ρbar 𝒟)
 

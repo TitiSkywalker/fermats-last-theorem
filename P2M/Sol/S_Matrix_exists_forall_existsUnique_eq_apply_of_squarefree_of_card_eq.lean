@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_forall_existsUnique_eq_apply_of_squarefree_of_card_eq
 
 set_option autoImplicit false
@@ -57,7 +63,7 @@ theorem exponent_eq (hN : Squarefree N) (M : Type) [AddCommGroup M] [Module (ZMo
 theorem span_singleton_eq_zmultiples (M : Type) [AddCommGroup M] [Module (ZMod N) M] (m : M) :
     ((Submodule.span (ZMod N) {m}) : Set M) = AddSubgroup.zmultiples m := by
   ext x
-  simp only [SetLike.mem_coe, Submodule.mem_span_singleton, AddSubgroup.mem_zmultiples_iff]
+  simp only [SetLike.mem_coe, Submodule.mem_span_singleton]
   constructor
   · rintro ⟨r, rfl⟩
     refine ⟨(r.val : ℤ), ?_⟩
@@ -108,17 +114,17 @@ variable (V : Type) [AddCommGroup V] [Module (ZMod N) V]
 abbrev E (i j : Fin 2) : Matrix (Fin 2) (Fin 2) (ZMod N) := Matrix.single i j 1
 
 theorem E_mul_E_same (i j k : Fin 2) : E i j * E j k = (E i k : Matrix (Fin 2) (Fin 2) (ZMod N)) := by
-  simp [E, Matrix.single_mul_single_same]
+  simp [Matrix.single_mul_single_same]
 
 theorem E_mul_E_ne (i j k l : Fin 2) (h : j ≠ k) : E i j * E k l = (0 : Matrix (Fin 2) (Fin 2) (ZMod N)) := by
-  ext a b; fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> first | exact absurd rfl h | (fin_cases a <;> fin_cases b <;> simp [Matrix.single, Matrix.mul_apply, Fin.sum_univ_two])
+  ext a b; fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> first | exact absurd rfl h | (fin_cases a <;> fin_cases b <;> simp [Matrix.mul_apply, Fin.sum_univ_two])
 
 theorem E_add_E : E 0 0 + E 1 1 = (1 : Matrix (Fin 2) (Fin 2) (ZMod N)) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [E, Matrix.single, Matrix.one_apply]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [E, Matrix.one_apply]
 
 theorem mul_E (a : Matrix (Fin 2) (Fin 2) (ZMod N)) (j : Fin 2) :
     a * E j 0 = a 0 j • E 0 0 + a 1 j • E 1 0 := by
-  ext i k; fin_cases i <;> fin_cases k <;> fin_cases j <;> simp [E, Matrix.single, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i k; fin_cases i <;> fin_cases k <;> fin_cases j <;> simp [E, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem α_smul (r : ZMod N) (a : Matrix (Fin 2) (Fin 2) (ZMod N)) : α (r • a) = r • α a := by
   rw [← ZMod.natCast_zmod_val r, Nat.cast_smul_eq_nsmul, Nat.cast_smul_eq_nsmul, map_nsmul]
@@ -208,5 +214,4 @@ open MoritaFree in
 theorem solution
     (N : ℕ) [NeZero N] (hN : Squarefree N) (V : Type) [AddCommGroup V] [Module (ZMod N) V] [Finite V]
     (hV : Nat.card V = N ^ 4) (α : Matrix (Fin 2) (Fin 2) (ZMod N) →+* Module.End (ZMod N) V) :
-    ∃ v₀ : V, ∀ w : V, ∃! a : Matrix (Fin 2) (Fin 2) (ZMod N), w = α a v₀ := by
-  exact MoritaFree.main hN V hV α
+    ∃ v₀ : V, ∀ w : V, ∃! a : Matrix (Fin 2) (Fin 2) (ZMod N), w = α a v₀ := MoritaFree.main hN V hV α

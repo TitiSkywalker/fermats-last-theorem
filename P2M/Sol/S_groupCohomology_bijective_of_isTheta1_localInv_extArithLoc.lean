@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GroupCohomology_ContinuousDuality
-import Definitions.Def_GroupCohomology_LocalInvariant
-import Theorems.Thm_groupCohomology_bijective_theta_dualTwist_of_primeLocal
-import Theorems.Thm_groupCohomology_exists_theta0_and_theta2
-import Theorems.Thm_groupCohomology_isLocalInv_localInv_and_bijective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GroupCohomology_ContinuousDuality
+public import Definitions.Def_GroupCohomology_LocalInvariant
+public import Theorems.Thm_groupCohomology_bijective_theta_dualTwist_of_primeLocal
+public import Theorems.Thm_groupCohomology_isLocalInv_localInv_and_bijective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_bijective_of_isTheta1_localInv_extArithLoc
 attribute [-instance] ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal groupCohomology.normal_comap_fixingSubgroup groupCohomology.finiteIndex_comap_fixingSubgroup ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity
 attribute [-simp] ExtCitation.LocalLevel.coe_smul_OO WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply groupCohomology.Kummer.coe_kummerCocycleRoots groupCohomology.Kummer.mem_powerSubgroup_iff groupCohomology.Kummer.val_smul_units groupCohomology.Kummer.kummerHom_apply groupCohomology.Kummer.coe_smul_rootsOfUnity IsLocalRing.principalUnits_zero
@@ -19,13 +23,13 @@ theorem eval_isEquivariantBilinear {k G : Type} [Field k] [Group G] (A : Rep.{0}
       (Module.Dual.eval k A : A →ₗ[k] A.dualTwist χ →ₗ[k] ofChar (k := k) χ) := by
   intro g a b
   simp [Representation.twist_apply_apply, Module.Dual.eval_apply, Module.Dual.transpose_apply,
-    ← Module.End.mul_apply, ← map_mul]
+    ← map_mul]
 
 theorem dual_twist_comp {k G H V : Type} [Field k] [Group G] [Group H] [AddCommGroup V] [Module k V]
     (ρ : Representation k G V) (χ : G →* kˣ) (f : H →* G) :
     Representation.twist (Representation.dual (ρ.comp f)) (χ.comp f) = (ρ.dual.twist χ).comp f := by
   refine MonoidHom.ext fun g => LinearMap.ext fun x => ?_
-  simp [Representation.twist_apply_apply, Representation.dual_apply, map_inv]
+  simp [Representation.twist_apply_apply, map_inv]
 
 theorem bijective_of_isTheta1_of_eq
     {p : ℕ} [Fact p.Prime] (q : Nat.Primes) [Fact ((q : ℕ)).Prime]

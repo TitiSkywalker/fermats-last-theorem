@@ -1,10 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Theorems.Thm_AutomorphicForm_exists_units_mul_sigmaTensor_eq_of_norm_eq_one
-import Theorems.Thm_AutomorphicForm_exists_finset_forall_eq_mul_algebraMap_mul_of_sigmaTensor_eq_mul
-import Theorems.Thm_AutomorphicForm_exists_isCompact_isOpen_one_mem_mul_mem_norm_eq_one_tensor_adicCompletion
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_exists_units_mul_sigmaTensor_eq_of_norm_eq_one
+public import Theorems.Thm_AutomorphicForm_exists_finset_forall_eq_mul_algebraMap_mul_of_sigmaTensor_eq_mul
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_isOpen_one_mem_mul_mem_norm_eq_one_tensor_adicCompletion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isCompact_forall_exists_includeRight_mul_mem_of_sigmaTensor_mul_inv_mem_adicCompletion
 
 open NumberField IsDedekindDomain
@@ -126,7 +130,7 @@ theorem solution
 
     have : AutomorphicForm.sigmaTensor K L (v.adicCompletion K) σ (y : (L ⊗[K] v.adicCompletion K)) = (u : (L ⊗[K] v.adicCompletion K)) * (y : (L ⊗[K] v.adicCompletion K)) := by
       have := congrArg (fun z => (u : (L ⊗[K] v.adicCompletion K)) * z) hy
-      simpa [← mul_assoc] using this
+      simpa using this
     rw [this, mul_assoc, ← Units.val_mul, mul_inv_cancel, Units.val_one, mul_one]
 
   let V : (L ⊗[K] v.adicCompletion K)ˣ → Set (L ⊗[K] v.adicCompletion K)ˣ := fun u =>
@@ -135,7 +139,7 @@ theorem solution
   have hV : ∀ u ∈ C, V u ∈ nhds u := by
     intro u _
     by_cases hu : Algebra.norm (v.adicCompletion K) (u : (L ⊗[K] v.adicCompletion K)) = 1
-    · simp only [V, hu, if_true]
+    · simp only [V, hu]
       refine ((hG₀o.preimage (Units.continuous_val.mul continuous_const))).mem_nhds ?_
       show (u : (L ⊗[K] v.adicCompletion K)) * ((u⁻¹ : (L ⊗[K] v.adicCompletion K)ˣ) : (L ⊗[K] v.adicCompletion K)) ∈ G₀
       rw [← Units.val_mul, mul_inv_cancel, Units.val_one]; exact hG₀1
@@ -172,9 +176,9 @@ theorem solution
   obtain ⟨u, huT, hau⟩ : ∃ u ∈ tC, q a ∈ V u := by simpa only [Set.mem_iUnion, exists_prop] using hcov ha
   have hNu : Algebra.norm (v.adicCompletion K) (u : (L ⊗[K] v.adicCompletion K)) = 1 := by
     by_contra hNu
-    simp only [V, hNu, if_false, Set.mem_setOf_eq] at hau
+    simp only [V, hNu, if_false] at hau
     exact hau (H90P.norm_twist K L σ v a)
-  simp only [V, hNu, if_true, Set.mem_setOf_eq] at hau
+  simp only [V, hNu, Set.mem_setOf_eq] at hau
 
   have hquu : q (cu u) = u := hcu u hNu
   let σU : (L ⊗[K] v.adicCompletion K)ˣ →* (L ⊗[K] v.adicCompletion K)ˣ := Units.map (AutomorphicForm.sigmaTensor K L (v.adicCompletion K) σ).toMonoidHom

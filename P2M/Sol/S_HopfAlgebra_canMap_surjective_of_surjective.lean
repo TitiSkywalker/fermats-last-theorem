@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_canMap_surjective_of_surjective
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem canAlgHom_antipode_comul (a' : A) :
               (Algebra.TensorProduct.map (AlgHom.id R A) (π : A →ₐ[R] B)) z
             = Φ ((TensorProduct.assoc R A A A).symm (u ⊗ₜ[R] z)) := fun z => by
         induction z with
-        | zero => simp [hΦ]
+        | zero => simp
         | add x y hx hy =>
             simp only [map_add, mul_add, TensorProduct.tmul_add] at *; rw [hx, hy]
         | tmul x y =>
@@ -48,7 +54,7 @@ theorem canAlgHom_antipode_comul (a' : A) :
               LinearMap.lTensor_tmul, LinearMap.mul'_apply, AlgHom.toLinearMap_apply]
       simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.rTensor_tmul,
         LinearMap.lTensor_tmul, AlgHom.toLinearMap_apply, LinearEquiv.coe_coe,
-        canAlgHom_tmul, HopfAlgebra.coaction, AlgHom.comp_apply]
+        canAlgHom_tmul, AlgHom.comp_apply]
       exact inner _
 
   have step2 : canAlgHom π ((HopfAlgebra.antipode R).rTensor A (Coalgebra.comul a'))

@@ -1,11 +1,16 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Theorems.Thm_CerednikDrinfeld_QM_exists_comp_eq_of_forall_factorsThrough_of_isReduced
-import Theorems.Thm_AlgebraicGeometry_exists_comp_fromSpecResidueField_eq_of_range_subset_singleton
-import Theorems.Thm_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isReduced_isFinite_isClosedImmersion_forall_iff_mem_of_finite_of_isAlgClosed
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Theorems.Thm_CerednikDrinfeld_QM_exists_comp_eq_of_forall_factorsThrough_of_isReduced
+public import Theorems.Thm_AlgebraicGeometry_exists_comp_fromSpecResidueField_eq_of_range_subset_singleton
+public import Theorems.Thm_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isReduced_isFinite_isClosedImmersion_forall_iff_mem_of_finite_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_image_closedSubgroup_of_isFinite
 
 set_option autoImplicit false
@@ -189,7 +194,7 @@ theorem natCard_sections_eq_natCard_algHom {C : Scheme.{u}} (z : C ⟶ Spec (Com
       have := congrArg (fun φ : Γ(C, ⊤) →ₐ[k] k => φ.toRingHom) hxy
       have h2 : (x.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom) = (y.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom) := by
         ext1; exact this
-      simpa [← Iso.eq_comp_inv] using h2
+      simpa using h2
     apply Subtype.ext
     have hx := Scheme.isoSpec_hom_naturality x.1
     have hy := Scheme.isoSpec_hom_naturality y.1
@@ -304,7 +309,7 @@ theorem solution
   haveI : CompactSpace ↥C := by
     haveI : QuasiCompact (j ≫ f₀) := inferInstance
     have := QuasiCompact.isCompact_preimage (f := j ≫ f₀) (U := ⊤) isOpen_univ CompactSpace.isCompact_univ
-    exact ⟨by simpa using this⟩
+    exact ⟨this⟩
   haveI : DiscreteTopology ↥C := C1aux.discreteTopology_of_isFinite (j ≫ f₀)
   haveI : Finite ↥C := finite_of_compact_of_discrete
   have hCpts_fin : Set.Finite {P : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f₀ | FactorsThrough j P} := by
@@ -470,4 +475,4 @@ theorem solution
       exact this
     obtain ⟨zQ, rfl⟩ := (hFT t Q).1 hQ
     obtain ⟨am, ham⟩ := hact
-    exact ⟨zQ.1 ≫ am, by simp only [mapPt_coe, Category.assoc, ham]; rfl⟩
+    exact ⟨zQ.1 ≫ am, by simp only [Category.assoc, ham]; rfl⟩

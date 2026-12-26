@@ -1,7 +1,12 @@
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckePair
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
+module
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalGL2_unipotentGL2_mem_doubleCoset_diagPi_zpow_neg_mul_localRepInf_zpow
 
 set_option autoImplicit false
@@ -21,7 +26,7 @@ theorem coe_z :
       algebraMap R K ϖ • (1 : Matrix (Fin 2) (Fin 2) K) := by
   rw [Units.val_mul, coe_diagPi, coe_localRepInf]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem coe_z_pow (n : ℕ) :
     (((diagPi ϖ hϖ0 * localRepInf ϖ hϖ0) ^ n : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) =
@@ -100,8 +105,7 @@ theorem key (u : Rˣ) (r : ℕ) :
   apply Matrix.GeneralLinearGroup.ext
   intro i j
   have hu0 : algebraMap R K u ≠ 0 := (Units.map (algebraMap R K : R →* K) u).ne_zero
-  simp only [Units.val_mul, coe_z_pow, coe_localRepInf_pow, AutomorphicForm.unipotentGL2_coe,
-    Matrix.smul_mul, Matrix.one_mul]
+  simp only [Units.val_mul, coe_z_pow, coe_localRepInf_pow, Matrix.smul_mul, Matrix.one_mul]
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, lowerR, rightR, map_mul, map_pow, map_neg] <;>
     field_simp <;> ring

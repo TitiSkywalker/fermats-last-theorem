@@ -1,24 +1,27 @@
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import Theorems.Thm_FreyPackage_freyCurveInt_discr_ne_zero
-import Theorems.Thm_FreyPackage_dvd_freyCurveInt_discr_iff
-import Theorems.Thm_FreyPackage_not_dvd_freyCurveInt_c4
-import Theorems.Thm_FreyPackage_padicValInt_two_freyCurveInt_discr
-import Theorems.Thm_FreyPackage_not_p_dvd_padicValInt_two_freyCurveInt_discr
-import Theorems.Thm_WeierstrassCurve_exists_criticalCentre_of_multiplicativeReduction
-import Theorems.Thm_WeierstrassCurve_exists_torsion_not_inZeroComponentAt_of_multiplicativeReduction
-import Theorems.Thm_WeierstrassCurve_not_inZeroComponentAt_some_iff_of_criticalCentre
-import Theorems.Thm_WeierstrassCurve_valuation_pow_eq_of_torsion_of_not_inZeroComponentAt
-import Theorems.Thm_ValuationSubring_valuation_intCast_eq_pow_padicValInt
-import Theorems.Thm_ValuationSubring_valuation_natCast_eq_one_of_not_dvd
-import Theorems.Thm_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_mem_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
-import Theorems.Thm_NumberField_exists_lift_mem_inertia_integralClosure
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_ZeroComponentAt
+public import Theorems.Thm_FreyPackage_freyCurveInt_discr_ne_zero
+public import Theorems.Thm_FreyPackage_dvd_freyCurveInt_discr_iff
+public import Theorems.Thm_FreyPackage_not_dvd_freyCurveInt_c4
+public import Theorems.Thm_FreyPackage_padicValInt_two_freyCurveInt_discr
+public import Theorems.Thm_FreyPackage_not_p_dvd_padicValInt_two_freyCurveInt_discr
+public import Theorems.Thm_WeierstrassCurve_exists_criticalCentre_of_multiplicativeReduction
+public import Theorems.Thm_WeierstrassCurve_exists_torsion_not_inZeroComponentAt_of_multiplicativeReduction
+public import Theorems.Thm_WeierstrassCurve_valuation_pow_eq_of_torsion_of_not_inZeroComponentAt
+public import Theorems.Thm_ValuationSubring_valuation_intCast_eq_pow_padicValInt
+public import Theorems.Thm_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_mem_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
+public import Theorems.Thm_NumberField_exists_lift_mem_inertia_integralClosure
+public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyPackage_frey_exists_inertia_not_fixed_at_two
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -208,7 +211,7 @@ private lemma exists_inertia_ne_of_pow_eq (A : ValuationSubring (AlgebraicClosur
     have h2span : (2 : ℤ) ∈ Ideal.span {(2 : ℤ)} := Ideal.subset_span rfl
     have := hQover.over ▸ h2span
     rw [Ideal.mem_comap] at this
-    simpa using this
+    exact this
   have h2Qne : (2 : NumberField.RingOfIntegers L) ≠ 0 := by
     intro h
     have : ((2 : NumberField.RingOfIntegers L) : L) = 0 := by rw [h]; simp
@@ -369,7 +372,7 @@ private lemma exists_inertia_ne_of_pow_eq (A : ValuationSubring (AlgebraicClosur
         (Ideal.span {(2 : NumberField.RingOfIntegers L)})).count Q := by
       have hc := congrArg
         (fun I => (UniqueFactorizationMonoid.normalizedFactors I).count Q) hspan
-      simpa [UniqueFactorizationMonoid.normalizedFactors_pow, Multiset.count_nsmul] using hc
+      simpa [UniqueFactorizationMonoid.normalizedFactors_pow] using hc
     rw [hcount2, mul_one] at hcounts
     exact hm ⟨_, hcounts.symm⟩
   obtain ⟨τbar, hτbar, hτbarne⟩ := hclaim

@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_ell_add_of_forall_eq_ord
 
 open AlgebraicCurve
@@ -40,7 +46,7 @@ theorem lSpace_add_map_mulLeft {D P : Divisor K F} {f : F} (hf : f ≠ 0)
       · exact absurd h hg0
       · have := h v
         rw [v.ord_mul (inv_ne_zero hf) hg0, v.ord_inv, ← hP v]
-        simp only [Finsupp.coe_add, Pi.add_apply, neg_add]
+        simp only [Finsupp.coe_add, Pi.add_apply]
         linarith
 
 theorem ell_add_of_forall_eq_ord {D P : Divisor K F} {f : F} (hf : f ≠ 0)

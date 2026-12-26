@@ -1,13 +1,16 @@
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RepresentationTheory.Irreducible
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.RepresentationTheory.Character
-import Mathlib.RepresentationTheory.Invariants
-import P2M.Util
+module
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Mathlib.RepresentationTheory.Irreducible
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Mathlib.RepresentationTheory.Character
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_finrank_eq_of_irreducible_of_cuspidal
 
 set_option autoImplicit false
@@ -56,7 +59,7 @@ variable {q}
 
 private theorem w2_mul_w2 : w2 q * w2 q = 1 :=
   Units.ext <| by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [w2_val, Matrix.mul_apply, Fin.sum_univ_two]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [w2_val, Matrix.mul_apply]
 
 private theorem w2_mul_w2_mul (x : GL2 q) : w2 q * (w2 q * x) = x := by
   rw [← mul_assoc, w2_mul_w2, one_mul]
@@ -78,7 +81,7 @@ private theorem iota_val (x : GL2 q) :
 private theorem unipotent_add (s t : ZMod q) : unipotent q (s + t) = unipotent q s * unipotent q t :=
   Units.ext <| by
     ext i j; fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+      simp [Matrix.mul_apply, add_comm]
 
 private theorem unipotent_zero : unipotent q 0 = 1 :=
   Units.ext <| by
@@ -103,7 +106,7 @@ private theorem unipotent_mul_diag2 (s : ZMod q) (a c : (ZMod q)ˣ) :
     unipotent q (s * a) * diag2 q a c = diag2 q a c * unipotent q (s * c) :=
   Units.ext <| by
     rw [Units.val_mul, Units.val_mul, unipotent_val, unipotent_val, diag2_val]
-    ext i j; (fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]); ring
+    ext i j; (fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]); ring
 
 private theorem unipotent_mul_diag2' (t : ZMod q) (a c : (ZMod q)ˣ) :
     unipotent q t * diag2 q a c = diag2 q a c * unipotent q (t * (a : ZMod q)⁻¹ * c) := by
@@ -119,7 +122,7 @@ private theorem bruhat_of_eq_zero (x : GL2 q) (h : (x : Matrix (Fin 2) (Fin 2) (
   obtain ⟨h00, h11⟩ := mul_ne_zero_iff.mp hdet
   refine ⟨m 0 1 * (m 1 1)⁻¹, Units.mk0 _ h00, Units.mk0 _ h11, Units.ext ?_⟩
   rw [Units.val_mul, unipotent_val, diag2_val, Units.val_mk0, Units.val_mk0, ← hm]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h]
   rw [mul_assoc, inv_mul_cancel₀ h11, mul_one]
 
 private theorem bruhat_of_ne_zero (x : GL2 q) (h : (x : Matrix (Fin 2) (Fin 2) (ZMod q)) 1 0 ≠ 0) :
@@ -135,7 +138,7 @@ private theorem bruhat_of_ne_zero (x : GL2 q) (h : (x : Matrix (Fin 2) (Fin 2) (
     rw [this, mul_assoc, mul_assoc, inv_mul_cancel₀ h, mul_one, sub_self]
   refine ⟨m 0 0 * (m 1 0)⁻¹, m 1 1 * (m 1 0)⁻¹, Units.mk0 _ h, Units.mk0 _ hβ, Units.ext ?_⟩
   rw [Units.val_mul, Units.val_mul, unipotent_val, unipotent_val, adiag2_val, Units.val_mk0, Units.val_mk0, ← hm]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   ·
     rw [mul_assoc, inv_mul_cancel₀ h, mul_one]
   ·
@@ -325,7 +328,7 @@ private theorem sum_Pψ_mulShift (hψ : ψ.IsPrimitive) : ∑ c : ZMod q, Pψ ρ
       (q : K)⁻¹ • ∑ t : ZMod q, ψ.mulShift (-t) c • ρ (unipotent q t) := by
     intro c
     rw [Pψ_eq]
-    simp only [AddChar.mulShift_apply, neg_mul, mul_comm c]
+    simp only [AddChar.mulShift_apply, mul_comm c]
   simp_rw [h1]
   rw [← Finset.smul_sum, Finset.sum_comm]
   simp_rw [← Finset.sum_smul]
@@ -596,7 +599,7 @@ private theorem sum_Pgen_mulShift (hU0 : U 0 = 1) (hn : (n : K) ≠ 0) {ψ : Add
   have h1 : ∀ c : ZMod n, Pgen U (ψ.mulShift c) = (n : K)⁻¹ • ∑ t : ZMod n, ψ.mulShift (-t) c • U t := by
     intro c
     rw [Pgen]
-    simp only [AddChar.mulShift_apply, neg_mul, mul_comm c]
+    simp only [AddChar.mulShift_apply, mul_comm c]
   simp_rw [h1]
   rw [← Finset.smul_sum, Finset.sum_comm]
   simp_rw [← Finset.sum_smul]
@@ -708,7 +711,7 @@ private theorem diag2_self_eq_scalarElem (a : (ZMod q)ˣ) : diag2 q a a = scalar
   rw [diag2_val, scalarElem, Units.coe_map]
   change _ = Matrix.scalar (Fin 2) (a : ZMod q)
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply]
 
 variable [CharZero K] (ψ : AddChar (ZMod q) K)
 

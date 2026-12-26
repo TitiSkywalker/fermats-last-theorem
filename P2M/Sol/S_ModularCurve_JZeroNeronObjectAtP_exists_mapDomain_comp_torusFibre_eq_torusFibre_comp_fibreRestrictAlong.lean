@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_baseChange_of_field
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_addMonoidAlgebra_pi_int
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_baseChange_of_field
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_addMonoidAlgebra_pi_int
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_exists_mapDomain_comp_torusFibre_eq_torusFibre_comp_fibreRestrictAlong
 attribute [-simp] AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -57,7 +62,7 @@ theorem eq_zero_of_forall_lift_eq_zero (h : HasEnoughChars κ G) (d : AddMonoidA
   rw [Finsupp.linearCombination_apply, Finsupp.sum, Finset.sum_apply, Pi.zero_apply]
   have := hd F
   rw [AddMonoidAlgebra.lift_apply, Finsupp.sum] at this
-  simpa [evHom, smul_eq_mul, mul_comm] using this
+  simpa [evHom, smul_eq_mul] using this
 
 end separation
 
@@ -163,7 +168,7 @@ theorem exists_addMonoidHom_single_eq (hsep : HasEnoughChars κ (G × G))
       let F : Multiplicative G →* κ := Ψ.comp (AddMonoidHom.toMultiplicative (AddMonoidHom.inl G G))
       let F' : Multiplicative G →* κ := Ψ.comp (AddMonoidHom.toMultiplicative (AddMonoidHom.inr G G))
       have h1 : AddMonoidAlgebra.lift κ κ (G × G) Ψ P = AddMonoidAlgebra.lift κ κ G (F * F') a := by
-        simp only [P, AddMonoidAlgebra.lift_apply, AddMonoidAlgebra.mapDomain, AddMonoidAlgebra.coeff_ofCoeff]
+        simp only [P, AddMonoidAlgebra.lift_apply, AddMonoidAlgebra.mapDomain]
         rw [Finsupp.sum_mapDomain_index (by simp) (by simp [add_mul])]
         refine Finsupp.sum_congr fun v _ ↦ ?_
         congr 1
@@ -176,8 +181,7 @@ theorem exists_addMonoidHom_single_eq (hsep : HasEnoughChars κ (G × G))
     have hcoeff : ∀ v w : G, (if v = w then a v else 0) = a v * a w := by
       intro v w
       have := congrArg (fun x : AddMonoidAlgebra κ (G × G) ↦ x (v, w)) hPQ
-      simp only [P, Q, AddMonoidAlgebra.mapDomain, AddMonoidAlgebra.coeff_ofCoeff,
-        finsuppTensorFinsupp'_apply_apply] at this
+      simp only [P, Q, AddMonoidAlgebra.mapDomain, finsuppTensorFinsupp'_apply_apply] at this
       rw [← this]
       split_ifs with hvw
       · subst hvw
@@ -276,7 +280,7 @@ theorem torusPt_injective : Function.Injective (torusPt S t) := by
   have h1 := congrArg Subtype.val h
   change Spec.map (CommRingCat.ofHom χ.toRingHom) = Spec.map (CommRingCat.ofHom χ'.toRingHom) at h1
   have h2 := congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
-  simp only [CommRingCat.hom_ofHom] at h2
+  simp only at h2
   exact AlgHom.ext fun x ↦ congrFun (congrArg DFunLike.coe h2) x
 
 theorem torusPt_comp_specMap (χ : torusCoord S t →ₐ[S] S) (E : torusCoord S t →ₐ[S] torusCoord S t)
@@ -425,7 +429,7 @@ theorem exists_addMonoidHom_specMap_mapDomain_eq
     apply Subtype.ext
     haveI := O.torusFibre_isClosedImmersion
     have h1 := congrArg Subtype.val h
-    simp only [NeronModelInfra.schemeHomOverComp_coe] at h1
+    simp only at h1
     exact (cancel_mono O.torusFibre.1).mp h1
 
   have hpts : ∀ χ χ' : WithConv (torusCoord (ResidueField ↥A) O.toricRank →ₐ[ResidueField ↥A] ResidueField ↥A),

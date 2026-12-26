@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
-import Mathlib.Analysis.Complex.PhragmenLindelof
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import Mathlib.Analysis.Complex.PhragmenLindelof
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
 
 set_option autoImplicit false
@@ -241,9 +245,9 @@ private theorem norm_Gamma_le_base {w : ℂ} (h1 : 1 / 2 ≤ w.re) (h2 : w.re �
   rcases le_or_gt 0 w.im with hw | hw
   · exact key w h1 h2 hw
   ·
-    have hc := key ((starRingEnd ℂ) w) (by simpa using h1) (by simpa using h2) (by simp; linarith)
+    have hc := key ((starRingEnd ℂ) w) (h1) (h2) (by simp; linarith)
     rw [Complex.Gamma_conj, Complex.norm_conj] at hc
-    simpa [abs_neg] using hc
+    simpa using hc
 
 private theorem exists_bound_strip (k : ℕ) :
     ∃ A : ℝ, 0 ≤ A ∧ ∃ N : ℕ, ∀ w : ℂ, 1 / 2 - (k : ℝ) ≤ w.re → w.re ≤ 3 / 2 + (k : ℝ) → 1 ≤ |w.im| →
@@ -356,7 +360,7 @@ theorem solution
     have hsin0 : Complex.sin ((Real.pi : ℂ) * w) ≠ 0 := by
       intro h
       obtain ⟨m, hm⟩ := Complex.sin_eq_zero_iff.1 h
-      have h0 : w.im = 0 := by simpa [Real.pi_ne_zero] using congrArg Complex.im hm
+      have h0 : w.im = 0 := by simpa using congrArg Complex.im hm
       rw [h0] at h3
       norm_num at h3
     have hrefl := Complex.Gamma_mul_Gamma_one_sub w

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_isLocalization_chartAlg
 
 set_option autoImplicit false
@@ -126,8 +132,7 @@ theorem solution
     obtain ⟨m, hm⟩ := exists_algebraMap_mul_mem_chartAlg_of_isLocalization R F R' M S z.2
     refine ⟨(⟨_, hm⟩, ⟨algebraMap R (chartAlg R F S) m, Submonoid.mem_map_of_mem _ m.2⟩),
       Subtype.ext ?_⟩
-    simp only [RingHom.algebraMap_toAlgebra, Subalgebra.coe_mul, coe_chartBaseChange,
-      Subalgebra.coe_algebraMap]
+    simp only [RingHom.algebraMap_toAlgebra, Subalgebra.coe_mul, Subalgebra.coe_algebraMap]
     exact mul_comm _ _
   · intro x y h
     rw [RingHom.algebraMap_toAlgebra] at h

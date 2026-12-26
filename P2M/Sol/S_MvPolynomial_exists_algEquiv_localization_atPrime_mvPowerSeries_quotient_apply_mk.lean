@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_exists_algEquiv_localization_atPrime_mvPowerSeries_quotient_apply_mk
 
 set_option autoImplicit false
@@ -133,7 +139,7 @@ theorem main (g : Fin r → MvPolynomial (Fin m) K)
     rw [Ideal.map_span]
     congr 1
     ext f
-    simp only [Set.mem_range, Set.mem_image]
+    simp only [Set.mem_image]
     constructor
     · rintro ⟨i, rfl⟩; exact ⟨g i, ⟨i, rfl⟩, rfl⟩
     · rintro ⟨_, ⟨i, rfl⟩, rfl⟩; exact ⟨i, rfl⟩

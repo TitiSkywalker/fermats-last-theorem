@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_OmegaTubes
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_OmegaTubes
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_v_apply_div_sub_one_lt_of_isUnit_of_mem_stdEdgeTube
 
 set_option autoImplicit false
@@ -181,7 +186,7 @@ theorem exists_ratPair_pu (f : ↥(holRing ϖ)) (hf : IsUnit f) (n : ℕ) :
   have hpt : ∀ z : ↥(upperHalfPlane K₀ K),
       (f : ↥(upperHalfPlane K₀ K) → K) z * (g : ↥(upperHalfPlane K₀ K) → K) z = 1 := fun z => by
     have := congrArg (fun h : ↥(holRing ϖ) => (h : ↥(upperHalfPlane K₀ K) → K) z) hfg
-    simpa using this
+    exact this
   obtain ⟨r, hr, -, hlim⟩ := f.2 n
   obtain ⟨B, hB⟩ := (g.2 n).bounded
   by_cases hB0 : B = 0

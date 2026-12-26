@@ -1,24 +1,23 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_iotaGL_diagUnitGL2_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_archZeta30_one_eq_mul_integral_quasiChar_of_isArchCompAt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_integrable_majorant_jacquetIntegrand3_and_aestronglyMeasurable_prod
-import Mathlib.Topology.Instances.Sign
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.Algebra.MvPolynomial
-import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
-import Theorems.Thm_LanglandsTunnell_CubicInduction_godementInner3_eq_mul_exp_of_blockPoly_mul_colLinear_gaussian3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_godementInner3_eq_mul_exp_of_blockPoly_mul_colHarmonic_gaussian3
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_matrixTwo_eq_setIntegral_iwasawaInv_unconditional
-import Theorems.Thm_LanglandsTunnell_integral_exp_neg_pi_sq_div_sq_mul_affine_pow_mul_cexp_eq_mul_hermiteMoment
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_one_eq_integral_xMoment_of_conjBlockHarmonic_pow_colHarmonic_gaussian3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_iotaGL_diagUnitGL2_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_archZeta30_one_eq_mul_integral_quasiChar_of_isArchCompAt
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_integrable_majorant_jacquetIntegrand3_and_aestronglyMeasurable_prod
+public import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_godementInner3_eq_mul_exp_of_blockPoly_mul_colLinear_gaussian3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_godementInner3_eq_mul_exp_of_blockPoly_mul_colHarmonic_gaussian3
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_matrixTwo_eq_setIntegral_iwasawaInv_unconditional
+public import Theorems.Thm_LanglandsTunnell_integral_exp_neg_pi_sq_div_sq_mul_affine_pow_mul_cexp_eq_mul_hermiteMoment
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_one_eq_integral_xMoment_of_conjBlockHarmonic_pow_colHarmonic_gaussian3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_archZeta30_jacquetVector3_eq_mul_integral_twoSheet_hermiteBracket_of_conjBlockHarmonic_pow_colHarmonic_gaussian3
 attribute [-simp] LanglandsTunnell.CubicLambda.ResolventDatum.s3.injEq LanglandsTunnell.CubicLambda.ResolventDatum.s3.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.injEq
 
@@ -328,7 +327,7 @@ noncomputable def gM (x y₁ y₂ θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 noncomputable def rotM (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![Real.cos θ, -Real.sin θ; Real.sin θ, Real.cos θ]
 
 theorem det_rotM (θ : ℝ) : (rotM θ).det = 1 := by
-  rw [rotM, Matrix.det_fin_two_of]; have := Real.sin_sq_add_cos_sq θ; nlinarith [this]
+  rw [rotM, Matrix.det_fin_two_of]; have := Real.sin_sq_add_cos_sq θ; linarith [this]
 
 noncomputable def rotGL (θ : ℝ) : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero (rotM θ) (by rw [det_rotM]; exact one_ne_zero)
@@ -341,7 +340,7 @@ theorem rotGL_mem (θ : ℝ) : rotGL θ ∈ rowIsometrySubgroup₀ ℝ := by
   refine ⟨by rw [rotGL_coe, det_rotM], ?_, ?_⟩
   · rw [rotGL_coe, det_rotM, norm_one]
   · intro x y
-    simp only [rotGL_coe, rotM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [rotGL_coe, rotM, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     linear_combination (x ^ 2 + y ^ 2) * h
 
@@ -380,7 +379,7 @@ theorem W_diagOne_mul_gM_weight {P : RealArchParam} (D : ArchDatumR P) (m : ℕ)
     rw [Units.val_mul, hXc, archWeightCharℝ_coe m (rotGL_mem θ), rotGL_coe] at h
     rw [h]
     congr 2
-    simp only [rotM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+    simp only [rotM, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
       Matrix.cons_val_fin_one]
     push_cast
     ring
@@ -412,7 +411,7 @@ theorem eM_mul_gM (hy₁ : y₁ ≠ 0) (hy₂ : y₂ ≠ 0) : eM x y₁ y₂ θ 
     linear_combination (-(Real.cos θ * Real.sin θ)) * h1 + (Real.cos θ * Real.sin θ) * h2
   · simp [Matrix.mul_apply, Fin.sum_univ_two]
     linear_combination (-(Real.sin θ * Real.cos θ)) * h1 + (Real.cos θ * Real.sin θ) * h2
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
     linear_combination (Real.sin θ ^ 2) * h1 + (Real.cos θ ^ 2) * h2 + h
 
 theorem inv_eM (hy₁ : y₁ ≠ 0) (hy₂ : y₂ ≠ 0) : (eM x y₁ y₂ θ)⁻¹ = gM x y₁ y₂ θ :=
@@ -421,7 +420,7 @@ theorem inv_eM (hy₁ : y₁ ≠ 0) (hy₂ : y₂ ≠ 0) : (eM x y₁ y₂ θ)�
 theorem sumsq_eM : ∑ i : Fin 2, ∑ j : Fin 2, eM x y₁ y₂ θ i j ^ 2 = (1 + x ^ 2) / y₁ ^ 2 + 1 / y₂ ^ 2 := by
   have h := Real.sin_sq_add_cos_sq θ
   simp only [Fin.sum_univ_two, eM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.cons_val_fin_one]
   linear_combination ((1 + x ^ 2) / y₁ ^ 2 + 1 / y₂ ^ 2) * h
 
 theorem gM_one_zero : gM x y₁ y₂ θ 1 0 = y₂ * Real.sin θ := by simp [gM]
@@ -465,7 +464,7 @@ theorem harmF_eM (x y₁ y₂ θ : ℝ) :
         Complex.I * (((eM x y₁ y₂ θ 0 1 : ℝ) : ℂ) - Complex.I * ((eM x y₁ y₂ θ 1 1 : ℝ) : ℂ))) =
       (((Real.cos θ : ℝ) : ℂ) + Complex.I * ((Real.sin θ : ℝ) : ℂ)) *
         ((((1 / y₁ - 1 / y₂ : ℝ) : ℂ)) + Complex.I * (((x / y₁ : ℝ) : ℂ))) := by
-  simp only [eM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+  simp only [eM, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
     Matrix.cons_val_fin_one]
   push_cast
   linear_combination (Complex.cos (θ : ℂ) / ((y₂ : ℝ) : ℂ)) * Complex.I_mul_I
@@ -845,7 +844,7 @@ theorem integrable_XKY (hG : Integrable (Gfun psiInf D u₃ a₃ S c)) :
     rw [ae_restrict_iff' hRm]
     filter_upwards [hae] with p hp hpR
     obtain ⟨x, y₁, y₂, θ⟩ := p
-    simp only [hR, mem_prod, mem_univ, mem_Ioi, mem_Ioc, true_and] at hpR
+    simp only [hR, mem_prod, mem_univ, mem_Ioi, true_and] at hpR
     exact pointwise a psiInf hpsiInf D k₀ m n ε' hcol hDW u₃ a₃ S hS c hc hp hpR.1
   have hF'int : Integrable F' (volume.restrict R) := hF.congr hptw
   have hμ : (volume.restrict R : Measure (ℝ × ℝ × ℝ × ℝ)) =
@@ -966,7 +965,7 @@ theorem solution
   have hΦ : ∀ τ : ℝ, τ ≠ 0 → Ws23Z0.Phi a psiInf D u₃ a₃ S τ =
       2 * (Real.pi : ℂ) * ((ε' : ℂ) * (a : ℂ)) ^ n * ∫ y₁ : ℝ, ∫ y₂ in Ioi (0 : ℝ), Q τ y₁ y₂ := by
     intro τ hτ
-    simp only [Ws23Z0.Phi, hQ]
+    simp only [Ws23Z0.Phi]
     exact LanglandsTunnell.CubicInduction.jacquetVector3_one_eq_integral_xMoment_of_conjBlockHarmonic_pow_colHarmonic_gaussian3
       a ha psiInf hpsiInf D k₀ hDW m n ε' hcol u₃ a₃ S hS τ hτ
 
@@ -1000,7 +999,7 @@ theorem solution
 
   set G : ℝ → ℝ → ℂ := fun τ y₁ => ∫ y₂ in Ioi (0 : ℝ), Q τ y₁ y₂ with hG
   have hGint : ∀ τ : ℝ, τ ≠ 0 → Integrable (G τ) := fun τ hτ => by
-    simpa only [hG] using (hIQ τ hτ).integral_prod_left
+    simpa only using (hIQ τ hτ).integral_prod_left
   have hsplit : ∀ τ : ℝ, τ ≠ 0 → ∫ y₁ : ℝ, G τ y₁ = ∫ y₁ in Ioi (0 : ℝ), (G τ y₁ + G τ (-y₁)) := by
     intro τ hτ
     have hI := hGint τ hτ
@@ -1059,7 +1058,7 @@ theorem solution
   have P3 : ∀ y₁ y₂ : ℝ, 0 < y₁ → 0 < y₂ →
       Q (-y) y₁ y₂ = Fst y₁ y₂ * fm y₁ y₂ * He (1 / y₁ - 1 / y₂ + (a : ℝ) * y * y₁) := by
     intro y₁ y₂ hy₁ hy₂
-    simp only [hQ, hFst, hfm]
+    simp only [hQ, hFst]
     rw [hX (-y) y₁ y₂ hy₁.ne', abs_of_pos hy₁, abs_of_pos hy₂,
       show (a : ℝ) * -y * y₁ / y₂ = -((a : ℝ) * y * y₁ / y₂) by ring,
       hHe_congr (1 / y₁ - 1 / y₂ - (a : ℝ) * -y * y₁) (1 / y₁ - 1 / y₂ + (a : ℝ) * y * y₁) (by ring),

@@ -1,36 +1,29 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelSubPicPresheaf
-import Definitions.Def_CategoryTheory_OverTotalPresheaf
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModuleMaps
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_pullback_invModule_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isIso_pullbackModuleComparison
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_comap_of_isOpenImmersion
-import Theorems.Thm_AlgebraicGeometry_prodKerGraph_comap_mapOnProdOver
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_of_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
-import Definitions.Def_AlgebraicGeometry_LocalRepresentabilityULift
-import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_DescentAction
-import Definitions.Def_AlgebraicGeometry_RelPicardChartSections
-import Definitions.Def_AlgebraicGeometry_LocalRepresentabilityULift
-import Definitions.Def_CategoryTheory_OverTotalPresheaf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelSubPicPresheaf
+public import Definitions.Def_CategoryTheory_OverTotalPresheaf
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModuleMaps
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_pullback_invModule_iso
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_comap_of_isOpenImmersion
+public import Theorems.Thm_AlgebraicGeometry_prodKerGraph_comap_mapOnProdOver
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_of_iso
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
+public import Definitions.Def_AlgebraicGeometry_LocalRepresentabilityULift
+public import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_DescentAction
+public import Definitions.Def_AlgebraicGeometry_RelPicardChartSections
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_forall_exists_isAffineOpen_forall_act_mem_of_blocks_of_isInvertible
 
 set_option autoImplicit false
@@ -411,7 +404,7 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.comap_prod_of_isIso {X Y : Schem
     (I : ι → X.IdealSheafData) : (∏ i ∈ s, I i).comap φ = ∏ i ∈ s, (I i).comap φ := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [Scheme.IdealSheafData.comap_top]
+  | empty => simp
   | insert a s ha ih => rw [Finset.prod_insert ha, Finset.prod_insert ha, Scheme.IdealSheafData.comap_mul_of_isIso, ih]
 
 variable {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R)) [IsSeparated c]
@@ -552,7 +545,7 @@ theorem exists_algHom_v_fst_eq {Bi : Type u} [CommRing Bi] [Algebra R Bi]
     exact congrArg CommRingCat.Hom.hom h2
   have hcomm : ∀ a : R, ψ₀.toFun (algebraMap R Bi a) = algebraMap R Ω a := fun a => by
     have := congrArg (fun h : R →+* Ω => h a) hcomp
-    simpa using this
+    exact this
   refine ⟨AlgHom.mk ψ₀ hcomm, ?_⟩
   show _ = Spec.map (CommRingCat.ofHom ψ₀) ≫ z
   rw [hψ₀, v_fst, hy, Category.assoc]
@@ -592,13 +585,13 @@ def fibreIso : pullback (pullback.snd c'' t₀) y ≅ pullback c'' x :=
 @[reassoc]
 theorem fibreIso_hom_snd : (fibreIso c'' t₀ y x hx).hom ≫ pullback.snd c'' x = fibreAt c'' t₀ y := by
   subst hx
-  simp [fibreIso, fibreAt, pullback.congrHom_hom]
+  simp [fibreIso, fibreAt]
 
 @[reassoc]
 theorem fibreIso_hom_fst :
     (fibreIso c'' t₀ y x hx).hom ≫ pullback.fst c'' x = pullback.fst (pullback.snd c'' t₀) y ≫ pullback.fst c'' t₀ := by
   subst hx
-  simp [fibreIso, pullback.congrHom_hom]
+  simp [fibreIso]
 
 theorem fibreIso_hom_baseChangeSnd :
     (fibreIso c'' t₀ y x hx).hom ≫ baseChangeSnd c'' (⟨y, hx⟩ : SchemeHomOver x t₀)
@@ -716,7 +709,7 @@ theorem nonempty_pullbackAlong_act_iso_pullbackAlong_fst
   let g' : Over.mk b ⟶ (Over.map s).obj (Over.mk (pullback.snd (D'.toBase ≫ s) s)) :=
     Over.homMk g hb
   have H' := congrArg (G.map g'.op) H
-  simp only [← types_comp_apply (G.map _) (G.map _), ← G.map_comp, ← op_comp] at H'
+  simp only [← types_comp_apply (G.map _) (G.map _), ← G.map_comp] at H'
   have H'' := congrArg Subtype.val H'
   rw [relSubPicPresheaf_map_coe, relSubPicPresheaf_map_coe, ← h𝓛] at H''
   exact Quotient.exact H''
@@ -1011,9 +1004,9 @@ theorem solution
         rw [← Scheme.IdealSheafData.comap_comp]
         congr 1
         apply pullback.hom_ext
-        · simp only [baseChangeSnd, mapOnProdOver, pullback.map, Category.assoc, pullback.lift_fst,
+        · simp only [baseChangeSnd, mapOnProdOver, Category.assoc, pullback.lift_fst,
             pullback.lift_fst_assoc, Category.comp_id]
-        · simp only [baseChangeSnd, mapOnProdOver, pullback.map, Category.assoc, pullback.lift_snd,
+        · simp only [baseChangeSnd, mapOnProdOver, Category.assoc, pullback.lift_snd,
             pullback.lift_snd_assoc, Category.comp_id]
           rfl
       haveI := Scheme.IdealSheafData.IsInvertible.isIso_pullbackModuleComparison

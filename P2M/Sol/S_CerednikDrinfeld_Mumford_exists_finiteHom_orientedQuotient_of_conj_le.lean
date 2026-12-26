@@ -1,10 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
-import Theorems.Thm_CerednikDrinfeld_Mumford_exists_finiteHom_quotientDegeneracyData_of_subgroup
-import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
+public import Theorems.Thm_CerednikDrinfeld_Mumford_exists_finiteHom_quotientDegeneracyData_of_subgroup
+public import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_exists_finiteHom_orientedQuotient_of_conj_le
 
 set_option autoImplicit false
@@ -148,7 +153,7 @@ theorem solution
     intro x₁ x₂ h
     have h' : g⁻¹ * (x₁ : G) * g = g⁻¹ * x₂ * g := by
       have := congrArg (fun z : ↥X' => ((z : ↥Y) : G)) h; simpa [hcj] using this
-    exact Subtype.ext (by simpa [mul_assoc] using h')
+    exact Subtype.ext (by simpa using h')
   let cjE : ↥X ≃ ↥X' := Equiv.ofBijective cj ⟨hcj_inj, fun z => hX'elim z⟩
 
   have hstabX : ∀ d : 𝒯.Dart, Nat.card (stabilizer (↥X') (g⁻¹ • d)) = Nat.card (stabilizer (↥X) d) := by

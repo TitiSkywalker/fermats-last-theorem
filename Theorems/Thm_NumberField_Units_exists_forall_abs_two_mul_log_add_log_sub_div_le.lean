@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-import P2M.Util
-import P2M.Sol.S_NumberField_Units_exists_forall_abs_two_mul_log_add_log_sub_div_le
+module
+public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+public import P2M.Util
+public import P2M.Sol.S_NumberField_Units_exists_forall_abs_two_mul_log_add_log_sub_div_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

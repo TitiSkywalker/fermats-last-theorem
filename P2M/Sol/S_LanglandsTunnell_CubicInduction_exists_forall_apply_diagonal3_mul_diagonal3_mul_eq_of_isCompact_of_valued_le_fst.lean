@@ -1,9 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_RatIdele_Normalizer
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Definitions.Def_RatIdele_Normalizer
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_apply_diagonal3_mul_diagonal3_mul_eq_of_isCompact_of_valued_le_fst
 
@@ -353,7 +356,7 @@ theorem valued_mul_le_of_left_integral {a b : Matrix (Fin 3) (Fin 3) 𝕂} {C : 
 theorem valued_transvection_le_one (i j : Fin 3) (c : 𝕂) (hc : Valued.v c ≤ 1) (a b : Fin 3) :
     Valued.v (Matrix.transvection i j c a b) ≤ 1 := by
   simp only [Matrix.transvection, Matrix.add_apply, Matrix.single_apply, Matrix.one_apply]
-  split_ifs <;> simp_all [Valuation.map_one, Valuation.map_zero]
+  split_ifs <;> simp_all [Valuation.map_one]
   ·
     exact le_trans (Valuation.map_add _ _ _) (max_le (by rw [Valuation.map_one]) hc)
 
@@ -647,7 +650,7 @@ theorem solution
   have hrew : α * ((s : v.adicCompletion ℚ) / (t : v.adicCompletion ℚ) - 1) * x =
       ((a 0 : v.adicCompletion ℚ) / (a 1 : v.adicCompletion ℚ)) * (((δ 0 : v.adicCompletion ℚ) * x) *
         ((δ 1 : v.adicCompletion ℚ))⁻¹) * ((s : v.adicCompletion ℚ) / (t : v.adicCompletion ℚ) - 1) := by
-    simp only [hα, hA0, hA1, div_eq_mul_inv, mul_inv]
+    simp only [hα, hA0, hA1, mul_inv]
     ring
   rw [hrew, map_mul, map_mul, map_mul]
   calc Valued.v ((a 0 : v.adicCompletion ℚ) / (a 1 : v.adicCompletion ℚ)) *

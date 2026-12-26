@@ -1,7 +1,12 @@
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Theorems.Thm_QuaternionAlgebra_exists_eq_smul_one_of_forall_mem_awayUnits_commute
-import P2M.Util
+module
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Theorems.Thm_QuaternionAlgebra_exists_eq_smul_one_of_forall_mem_awayUnits_commute
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_eq_units_map_mul_and_forall_conj_eq_of_forall_exists_zpow_smul_conj_eq_of_awayUnits
 attribute [-simp] QuaternionAlgebra.nrd_coe QuaternionAlgebra.nrd_one QuaternionAlgebra.trd_mk QuaternionAlgebra.nrd_mk QuaternionAlgebra.nrd_neg QuaternionAlgebra.nrd_zero QuaternionAlgebra.nrd_star QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -38,7 +43,7 @@ theorem solution
   have hcen : ∀ (d : K₀ˣ) (w : Matrix.GeneralLinearGroup (Fin 2) K₀), sc d * w = w * sc d := by
     intro d w
     apply Units.ext
-    simp only [Units.val_mul, sc, Units.coe_map, MonoidHom.coe_coe]
+    simp only [Units.val_mul, Units.coe_map, MonoidHom.coe_coe]
     exact Algebra.commutes _ _
 
   have hsc : ∀ k : ℤ, ((sc (ru ^ k) : Matrix.GeneralLinearGroup (Fin 2) K₀) : Matrix (Fin 2) (Fin 2) K₀) =
@@ -89,7 +94,7 @@ theorem solution
     have hk' : g * U γ * g⁻¹ = g' * U γ * g'⁻¹ := mul_left_cancel hk
 
     have := congrArg (fun w => g'⁻¹ * w * g) hk'
-    simp only [mul_assoc, inv_mul_cancel_left, mul_inv_cancel_left, inv_mul_cancel, mul_one] at this
+    simp only [mul_assoc, inv_mul_cancel_left, inv_mul_cancel, mul_one] at this
 
     simpa [mul_assoc] using this
 
@@ -106,7 +111,7 @@ theorem solution
   have hH : g'⁻¹ * g = sc (Units.mk0 c hc0) := by
     apply Units.ext
     rw [hc]
-    simp only [sc, Units.coe_map, MonoidHom.coe_coe, Units.val_mk0]
+    simp only [sc, MonoidHom.coe_coe, Units.val_mk0]
     exact (Algebra.algebraMap_eq_smul_one c).symm
   have hconj : ∀ (d : K₀ˣ) (w : Matrix.GeneralLinearGroup (Fin 2) K₀), sc d * w * (sc d)⁻¹ = w := by
     intro d w

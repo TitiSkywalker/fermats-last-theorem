@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_grpObj_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_grpObj_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_algEquiv_globalSections_of_isAffineHom
 attribute [-simp] GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
@@ -36,7 +41,7 @@ lemma lift_unop_hom_toLinearMap {X Y Z : (CommAlgCat.{u} R)ᵒᵖ} (f : Z ⟶ X)
         TensorProduct.map f.unop.hom.toLinearMap g.unop.hom.toLinearMap := by
   apply TensorProduct.ext'
   intro a b
-  simp [CommAlgCat.lift_unop_hom, Algebra.TensorProduct.lift_tmul]
+  simp [CommAlgCat.lift_unop_hom]
 
 noncomputable scoped instance hopfAlgebraUnop (A : (CommAlgCat.{u} R)ᵒᵖ) [GrpObj A] :
     HopfAlgebra R A.unop where

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_iteratedFDerivWithin_comp_equivPerm_of_contDiffOn_of_convex
-import Theorems.Thm_iteratedFDeriv_smul_comp_apply_append_inl_inr
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_iteratedFDerivWithin_comp_equivPerm_of_contDiffOn_of_convex
+public import Theorems.Thm_iteratedFDeriv_smul_comp_apply_append_inl_inr
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_contDiff_forall_iteratedFDerivWithin_sub_sum_pow_smul_halfSpace_eq_zero
 
 set_option autoImplicit false
@@ -159,7 +164,7 @@ local notation "H" => ({p : E × ℝ | 0 ≤ p.2} : Set (E × ℝ))
 theorem convex_H : Convex ℝ H := by
   intro a ha b hb s t hs ht _
   show (0 : ℝ) ≤ (s • a + t • b).2
-  simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]
+  simp only [Prod.snd_add, Prod.smul_snd]
   exact add_nonneg (mul_nonneg hs ha) (mul_nonneg ht hb)
 
 theorem interior_H_nonempty : (interior H).Nonempty := by
@@ -297,7 +302,7 @@ theorem solution
 
   have hsum : (fun p : E × ℝ => Ψ p - ∑ k ∈ Finset.range (n + 1), (p.2 ^ k / (k.factorial : ℝ)) • a k p.1) =
       Ψ - ∑ k ∈ Finset.range (n + 1), P k := by
-    funext p; simp [P, Finset.sum_apply]
+    funext p; simp [P]
   have hg : ContDiffWithinAt ℝ m (∑ k ∈ Finset.range (n + 1), P k) {p : E × ℝ | 0 ≤ p.2} (e, 0) := by
     rw [Finset.sum_fn]
     exact ContDiffWithinAt.sum fun k _ => ((hPs k).of_le (by exact_mod_cast le_top)).contDiffAt.contDiffWithinAt

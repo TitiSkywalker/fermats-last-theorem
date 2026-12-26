@@ -1,18 +1,19 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import Theorems.Thm_QuaternionAlgebra_IsOrder_finite_setOf_exists_mem_quotientMk_eq_of_subset_primeHeckeSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
+public import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+public import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_finite_setOf_exists_mem_quotientMk_eq_of_subset_primeHeckeSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_pushforward_classSetHeckeMatrix_primeHeckeSet_meetOrder_mulVecLin
 
 set_option autoImplicit false
@@ -60,7 +61,7 @@ theorem disjoint_placesOf_of_coprime {ℓ ℓ' : ℕ} (hℓ : ℓ ≠ 0) (hℓ' 
   rw [mem_placesOf_iff hℓ'] at hv'
   have hcop : IsCoprime (ℓ : 𝓞 ℚ) (ℓ' : 𝓞 ℚ) := by
     have := (Nat.isCoprime_iff_coprime.mpr h : IsCoprime (ℓ : ℤ) (ℓ' : ℤ))
-    simpa using this.map (Int.castRingHom (𝓞 ℚ))
+    exact this.map (Int.castRingHom (𝓞 ℚ))
   obtain ⟨x, y, hxy⟩ := hcop
   apply v.isPrime.ne_top
   rw [Ideal.eq_top_iff_one, ← hxy]
@@ -230,7 +231,7 @@ theorem finiteAdeleEvalAt_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : 
   | mem x hx' =>
     obtain ⟨z, hz, c, hc, rfl⟩ := hx'
     refine Submodule.subset_span ⟨z, hz, c v, hc v, ?_⟩
-    simp [Submodule.finiteAdeleEvalAt, Submodule.finiteAdeleEvalAlgHom_apply]
+    simp [Submodule.finiteAdeleEvalAlgHom_apply]
   | zero => rw [map_zero]; exact zero_mem _
   | add x₁ x₂ _ _ h₁ h₂ => rw [map_add]; exact add_mem h₁ h₂
   | smul m x₁ _ h₁ => rw [map_zsmul]; exact Submodule.smul_mem _ _ h₁
@@ -445,7 +446,7 @@ theorem mem_finiteIdeleStabilizer_iff_of_isSupportedOn {X Y : Submodule ℤ ℍ[
   · simp only [Submodule.mem_localBoxUnits_iff, hXY v hv]
   · have e : Units.map (ev v).toRingHom.toMonoidHom u = 1 := Units.ext (hu v hv)
     rw [e]
-    simp only [Submodule.mem_localBoxUnits_iff, Units.val_one, inv_one]
+    simp only [Submodule.mem_localBoxUnits_iff, Units.val_one]
     exact ⟨fun _ => ⟨HeckeLocal.one_mem_localBox hY v, HeckeLocal.one_mem_localBox hY v⟩,
       fun _ => ⟨HeckeLocal.one_mem_localBox hX v, HeckeLocal.one_mem_localBox hX v⟩⟩
 
@@ -562,7 +563,7 @@ theorem conj_mem_finiteIdeleStabilizer_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (h
 theorem one_mem_localBoxUnits {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (v : HeightOneSpectrum (𝓞 ℚ)) :
     (1 : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) ∈ Submodule.localBoxUnits Λ v := by
   rw [Submodule.mem_localBoxUnits_iff]
-  exact ⟨HeckeLocal.one_mem_localBox hΛ v, by simpa using HeckeLocal.one_mem_localBox hΛ v⟩
+  exact ⟨HeckeLocal.one_mem_localBox hΛ v, HeckeLocal.one_mem_localBox hΛ v⟩
 
 theorem exists_isSupportedOn_mul_eq {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
     {ℓ : ℕ} (hℓ : ℓ ≠ 0) {h : (ℍ𝔸)ˣ} (hh : h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ) :
@@ -713,7 +714,7 @@ theorem pushforward_classSetHeckeMatrix_mulVec
       rw [hσc, mul_assoc, ← hτm c hc, ← mul_assoc]
       exact hv
 
-  simp only [CerednikDrinfeld.pushforward, Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, CerednikDrinfeld.degeneracyMatrix,
+  simp only [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, CerednikDrinfeld.degeneracyMatrix,
     Matrix.of_apply]
 
   calc ∑ e, (if QuaternionAlgebra.ClassSet.mk UR (e.out * m) = v then (1 : ℤ) else 0) *

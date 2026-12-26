@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_EllipticCurve_TateModule
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_EllipticCurve_TateModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +31,7 @@ theorem translation_mem_GammaH : ModularGroup.T ∈ CohCarrier.GammaH M H := by
   refine ⟨hT0, ?_⟩
   have : CohCarrier.gamma0Units M ⟨ModularGroup.T, hT0⟩ = 1 := by
     ext
-    simp [CohCarrier.gamma0Units, Gamma0Map, ModularGroup.T]
+    simp [Gamma0Map, ModularGroup.T]
   rw [this]
   exact one_mem H
 
@@ -38,7 +44,7 @@ theorem Gamma1_le_GammaH : Gamma1 M ≤ CohCarrier.GammaH M H := by
   refine ⟨hA0, ?_⟩
   have : CohCarrier.gamma0Units M ⟨A, hA0⟩ = 1 := by
     ext
-    simp only [CohCarrier.gamma0Units, MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
+    simp only [MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
     exact h11
   rw [this]
   exact one_mem H
@@ -50,7 +56,7 @@ theorem GammaH_bot : CohCarrier.GammaH M ⊥ = Gamma1 M := by
   rw [Subgroup.mem_bot] at hAH
   have h11 : ((A 1 1 : ℤ) : ZMod M) = 1 := by
     have := congrArg (fun u : (ZMod M)ˣ => (u : ZMod M)) hAH
-    simpa [CohCarrier.gamma0Units, Gamma0Map] using this
+    simpa [Gamma0Map] using this
   have h10 : ((A 1 0 : ℤ) : ZMod M) = 0 := Gamma0_mem.mp hA0
   rw [Gamma1_mem]
   refine ⟨?_, h11, h10⟩

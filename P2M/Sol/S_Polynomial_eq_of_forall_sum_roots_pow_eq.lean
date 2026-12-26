@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_eq_of_forall_sum_roots_pow_eq
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ theorem multiset_eq_of_forall_sum_pow_eq (s t : Multiset K) (hcard : Multiset.ca
       rw [← e.sum_comp]
       apply Finset.sum_congr rfl
       intro j _
-      simp only [hv, hf]
+      simp only [hv]
       ring
     rw [h1]
     have h2 : ∑ u ∈ U, w u * u ^ ((i : ℕ) + 1) =

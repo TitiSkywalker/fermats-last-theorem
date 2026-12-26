@@ -1,24 +1,15 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isLocalZeta31ConvergentAbove_dualWhittakerFn3_of_norm_eq_one
-import Theorems.Thm_LanglandsTunnell_CubicInduction_localZetaDual31_one_sub_eq_mul_localZeta30_of_mem_strip
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_laurent_localZetaDual31_one_sub_eq_of_norm_eq_one
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eventually_threefold_twistedDifference_torusJacquetValueFn_eq_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_laurent_localZeta_eq_prod_localLFactorAt_mul_of_twistedDifference
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integrable_mul_charExt_mul_modulus_cpow_of_twistedDifference
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isLocalZeta31ConvergentAbove_dualWhittakerFn3_of_norm_eq_one
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_localZetaDual31_one_sub_eq_mul_localZeta30_of_mem_strip
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_laurent_localZetaDual31_one_sub_eq_of_norm_eq_one
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eventually_threefold_twistedDifference_torusJacquetValueFn_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_laurent_localZeta_fe_of_jacquetWhittaker3_mul_antidiagonal3
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply
@@ -225,7 +216,7 @@ private theorem torusFn_zero : torusFn v ν Φ 0 = 0 := by
 
 private theorem torusFn_coe_units (a : (v.adicCompletion ℚ)ˣ) :
     torusFn v ν Φ a = jacquetValue v (torusTranslate v ν Φ a) * ((modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ)⁻¹ := by
-  simp [torusFn, a.ne_zero]
+  simp [torusFn]
 
 private theorem jacquetTruncated3_torusTranslate (c : ℤ) (a : (v.adicCompletion ℚ)ˣ) :
     letI := localBorel ℚ v
@@ -423,8 +414,8 @@ private theorem exists_forall_cellSectionOf_torusCellPoint_add
     have hΦne : Φ (cellRatio v (torusCellPoint v x y z a)) ≠ 0 := right_ne_zero_of_mul hne
     have hb := hR _ hΦne
     rw [cellRatio_torusCellPoint] at hb
-    have h1 : ‖(a : v.adicCompletion ℚ) / z‖ ≤ R := by simpa using hb 1
-    have h2 : ‖(a : v.adicCompletion ℚ) * y / (x * y - z)‖ ≤ R := by simpa using hb 2
+    have h1 : ‖(a : v.adicCompletion ℚ) / z‖ ≤ R := hb 1
+    have h2 : ‖(a : v.adicCompletion ℚ) * y / (x * y - z)‖ ≤ R := hb 2
     have hR0 : (0 : ℝ) ≤ R := (norm_nonneg _).trans h1
     set m : v.adicCompletion ℚ := x * y - z with hm_def
     set t : v.adicCompletion ℚ := ε' * y / m with ht_def
@@ -576,7 +567,7 @@ private theorem exists_forall_cellSectionOf_torusCellPoint_mul
   have hu_small : ‖(u : v.adicCompletion ℚ) - 1‖ * R' ≤ δ := by
     refine le_trans ?_ hk₁
     gcongr
-    calc ‖(u : v.adicCompletion ℚ) - 1‖ ≤ q ^ (-(k : ℤ)) := by simpa using norm_le_zpow_of_valued_le v hu
+    calc ‖(u : v.adicCompletion ℚ) - 1‖ ≤ q ^ (-(k : ℤ)) := norm_le_zpow_of_valued_le v hu
       _ = q⁻¹ ^ k := by rw [zpow_neg, zpow_natCast, inv_pow]
       _ ≤ q⁻¹ ^ k₁ := pow_le_pow_of_le_one (inv_nonneg.mpr hq0.le) (inv_le_one_of_one_le₀ hq1.le) hk₁k
   have hexp₀ : WithZero.exp (-(k : ℤ)) ≤ WithZero.exp (-(k₀ : ℤ)) := WithZero.exp_le_exp.mpr (by omega)
@@ -597,8 +588,8 @@ private theorem exists_forall_cellSectionOf_torusCellPoint_mul
     have hΦne : Φ (cellRatio v (torusCellPoint v x y z a)) ≠ 0 := right_ne_zero_of_mul hne
     have hb := hR _ hΦne
     rw [cellRatio_torusCellPoint] at hb
-    have h1 : ‖(a : v.adicCompletion ℚ) / z‖ ≤ R := by simpa using hb 1
-    have h2 : ‖(a : v.adicCompletion ℚ) * y / (x * y - z)‖ ≤ R := by simpa using hb 2
+    have h1 : ‖(a : v.adicCompletion ℚ) / z‖ ≤ R := hb 1
+    have h2 : ‖(a : v.adicCompletion ℚ) * y / (x * y - z)‖ ≤ R := hb 2
     have hbound : ∀ w : v.adicCompletion ℚ, ‖w‖ ≤ R → ‖w * (u : v.adicCompletion ℚ) - w‖ ≤ δ := by
       intro w hw
       calc ‖w * (u : v.adicCompletion ℚ) - w‖ = ‖w‖ * ‖(u : v.adicCompletion ℚ) - 1‖ := by
@@ -909,7 +900,7 @@ private theorem eq_of_eqOn_strip {r : ℝ} (hr : 1 < r) {P₁ P₂ : ℂ → ℂ
 
   have hroots : ∀ σ : ℝ, σ₀ < σ → σ < σ₁ → D.IsRoot ((r : ℂ) ^ (-(σ : ℂ))) := by
     intro σ hσ₀ hσ₁
-    have hs : P₁ (σ : ℂ) = P₂ (σ : ℂ) := hagree (σ : ℂ) (by simpa using hσ₀) (by simpa using hσ₁)
+    have hs : P₁ (σ : ℂ) = P₂ (σ : ℂ) := hagree (σ : ℂ) (hσ₀) (hσ₁)
     have hk := hkey (σ : ℂ)
     rw [sub_eq_zero.mpr hs] at hk
     have hpow : (r : ℂ) ^ (((m₁ + m₂ : ℕ) : ℂ) * (σ : ℂ)) ≠ 0 := fun h =>

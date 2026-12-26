@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_trace_eq_intCast_of_add_star_eq_of_finrank_eq_two
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -53,7 +58,7 @@ variable {V : Type*} [AddCommGroup V] [Module k V] [FiniteDimensional k V]
 theorem one_eq_single_add_single :
     (1 : Matrix (Fin 2) (Fin 2) F) = Matrix.single 0 0 1 + Matrix.single 1 1 1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.single]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem eq_sum_val_smul_single {ℓ : ℕ} [NeZero ℓ] (X : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) :
     X = ∑ i : Fin 2, ∑ j : Fin 2, (X i j).val • Matrix.single i j (1 : ZMod ℓ) := by
@@ -96,7 +101,7 @@ theorem trace_eq_cast_trace {ℓ : ℕ} [Fact ℓ.Prime] [CharP k ℓ] (hV : Mod
       rw [LinearMap.mem_ker] at hx
       refine ⟨x, ?_⟩
       have := congrArg (fun f : Module.End k V => f x) hsum
-      simp only [LinearMap.add_apply, Module.End.one_apply, hx, zero_add] at this
+      simp only [LinearMap.add_apply, hx, zero_add] at this
       exact this
     · rintro ⟨y, rfl⟩
       rw [LinearMap.mem_ker]
@@ -179,7 +184,7 @@ theorem sq_eq_trace_smul_sub_det_smul {F : Type*} [CommRing F] (X : Matrix (Fin 
   ext i j
   rw [Matrix.trace_fin_two, Matrix.det_fin_two]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, Matrix.sub_apply] <;> ring
 
 theorem mem_range_scalar_of_smul_eq_smul_one {F : Type*} [Field F] (X : Matrix (Fin 2) (Fin 2) F) {t s : F}
     (ht : t ≠ 0) (h : t • X = s • (1 : Matrix (Fin 2) (Fin 2) F)) : X ∈ Set.range (Matrix.scalar (Fin 2)) := by
@@ -269,7 +274,7 @@ theorem trace_reduction_eq_intCast
 
     have hre1 : 2 * (m : ℍ[ℚ, a, b]).re = (n : ℚ) := by
       have := congrArg QuaternionAlgebra.re hn
-      simp only [QuaternionAlgebra.re_star, mul_zero, add_zero, QuaternionAlgebra.re_coe] at this
+      simp only [mul_zero, add_zero, QuaternionAlgebra.re_coe] at this
 
       have h2 : ((m : ℍ[ℚ, a, b]) + star (m : ℍ[ℚ, a, b])).re = (m : ℍ[ℚ, a, b]).re + (m : ℍ[ℚ, a, b]).re := by
         simp

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_fromSpecStalk_specializes_and_mem_iff_residue_eq_zero_and_eq_genericPoint_iff
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem solution
     have keyb : ((X.fromSpecStalk x).stalkMap ⟨P, hP⟩).hom ((X.presheaf.stalkSpecializes hη).hom b) =
         (StructureSheaf.toStalk (X.presheaf.stalk x) ⟨P, hP⟩).hom b := by
       have := congrArg (fun φ => φ.hom b) key
-      simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at this
+      simp only [RingHom.coe_comp, Function.comp_apply] at this
       exact this
 
     letI : Algebra (X.presheaf.stalk x) ((Spec (X.presheaf.stalk x)).presheaf.stalk ⟨P, hP⟩) :=

@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_WeierstrassCurve_VeluQuotientMap
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_veluQuotient_descent_of_smul_mem_zmultiples
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_veluQuotient_descent_of_smul_mem_zmultiples
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine
 theorem WeierstrassCurve.exists_veluQuotient_descent_of_smul_mem_zmultiples

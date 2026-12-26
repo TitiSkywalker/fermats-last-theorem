@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionFlag
-import Definitions.Def_MazurAdmissible_GaloisModule
-import P2M.Util
-import P2M.Sol.S_ModularCurve_JZeroNeronPrimaryTorsionFlag_exists_admissibleChain_filtAlpha_eq
+module
+public import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionFlag
+public import Definitions.Def_MazurAdmissible_GaloisModule
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_JZeroNeronPrimaryTorsionFlag_exists_admissibleChain_filtAlpha_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open ModularCurve AlgebraicCurve MazurAdmissible AlgebraicGeometry AlgebraicGeometry.Scheme ValuationSubring
 theorem ModularCurve.JZeroNeronPrimaryTorsionFlag.exists_admissibleChain_filtAlpha_eq (p : ℕ) [Fact p.Prime]
     (hcomm : HeckeOperatorsCommuteBar p) (q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2)

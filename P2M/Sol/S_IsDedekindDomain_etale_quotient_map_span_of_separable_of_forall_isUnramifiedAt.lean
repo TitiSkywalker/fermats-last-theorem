@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsDedekindDomain_etale_quotient_map_span_of_forall_isUnramifiedAt
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsDedekindDomain_etale_quotient_map_span_of_forall_isUnramifiedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_etale_quotient_map_span_of_separable_of_forall_isUnramifiedAt
 
 set_option autoImplicit false

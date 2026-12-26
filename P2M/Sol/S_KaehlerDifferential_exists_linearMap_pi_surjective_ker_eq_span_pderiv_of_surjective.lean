@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_KaehlerDifferential_exists_linearMap_pi_surjective_ker_eq_span_pderiv_of_surjective
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ noncomputable def coords : (Fin m → S) ≃ₗ[S] S ⊗[P] Ω[P⁄R] :=
 
 theorem coords_single (j : Fin m) : coords R m S (Pi.single j 1) = (1 : S) ⊗ₜ[P] D R P (MvPolynomial.X j) := by
   have h1 : (Finsupp.linearEquivFunOnFinite S S (Fin m)).symm (Pi.single j 1) = Finsupp.single j 1 := by
-    ext i; simp [Finsupp.linearEquivFunOnFinite, Pi.single_apply, Finsupp.single_apply, eq_comm]
+    ext i; simp [Pi.single_apply, Finsupp.single_apply, eq_comm]
   rw [coords, LinearEquiv.trans_apply, h1, Module.Basis.repr_symm_single_one, bS, Module.Basis.baseChange_apply,
     mvPolynomialBasis_apply]
 

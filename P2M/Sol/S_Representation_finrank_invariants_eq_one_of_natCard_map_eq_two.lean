@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Deformations_MatrixRepresentation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_finrank_invariants_eq_one_of_natCard_map_eq_two
 
 set_option autoImplicit false
@@ -105,9 +111,9 @@ theorem solution
   have hgg : (g : Matrix (Fin 2) (Fin 2) k) * g = 1 := by
     have : g * g = 1 := by
       have := congrArg (fun x : I.map ρ => (x : GL (Fin 2) k)) hg'sq
-      simpa using this
+      exact this
     have := congrArg (fun x : GL (Fin 2) k => (x : Matrix (Fin 2) (Fin 2) k)) this
-    simpa using this
+    exact this
 
   have himg : ∀ σ ∈ I, ρ σ = 1 ∨ ρ σ = g := by
     intro σ hσ
@@ -136,8 +142,8 @@ theorem solution
   constructor
   · intro hv
     have := hv ⟨τ, hτI⟩
-    simpa [Deformation.matrixRepresentation_apply, hτ] using this
+    simpa [hτ] using this
   · intro hv x
     rcases himg x.1 x.2 with h | h
-    · simp [Deformation.matrixRepresentation_apply, h]
-    · simp [Deformation.matrixRepresentation_apply, h, hv]
+    · simp [h]
+    · simp [h, hv]

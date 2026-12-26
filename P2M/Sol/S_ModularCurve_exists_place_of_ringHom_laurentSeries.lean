@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_place_of_ringHom_laurentSeries
 
 set_option autoImplicit false
@@ -108,7 +114,7 @@ theorem isUnit_pullbackVS_iff {x : pullbackVS θ} (hx : (x : F) ≠ 0) :
     obtain ⟨b, hb⟩ := isUnit_iff_exists_inv.mp h
     have hb' : (x : F) * (b : F) = 1 := by
       have := congrArg (fun z : pullbackVS θ => (z : F)) hb
-      simpa using this
+      exact this
     have hbne : (b : F) ≠ 0 := fun h0 => by rw [h0, mul_zero] at hb'; exact zero_ne_one hb'
     have hθb : θ (b : F) ≠ 0 := fun h => hbne (θ.injective (by simp [h]))
     have hsum : (θ (x : F)).order + (θ (b : F)).order = 0 := by

@@ -1,8 +1,13 @@
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_RatIdele_Normalizer
-import Mathlib.NumberTheory.Padics.Hensel
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Definitions.Def_RatIdele_Normalizer
+public import Mathlib.NumberTheory.Padics.Hensel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_le_three_of_pow_two_eq_one
 
 set_option autoImplicit false
@@ -63,9 +68,9 @@ theorem exists_sq_eq_of_mem_higherUnitsAt_three (v : HeightOneSpectrum (𝓞 ℚ
   set y : ℤ_[q] := ⟨E u, hEu⟩ with hy
   set F : Polynomial ℤ_[q] := X ^ 2 - C y with hF
   have hF1 : F.aeval (1 : ℤ_[q]) = 1 - y := by
-    simp [hF, Polynomial.coe_aeval_eq_eval]
+    simp [hF]
   have hF'1 : F.derivative.aeval (1 : ℤ_[q]) = 2 := by
-    simp [hF, Polynomial.coe_aeval_eq_eval]
+    simp [hF]
     norm_num
   have h2 : ((q : ℕ) : ℝ)⁻¹ ≤ ‖(2 : ℤ_[q])‖ := by
     by_cases hq2 : (q : ℕ) = 2
@@ -100,7 +105,7 @@ theorem exists_sq_eq_of_mem_higherUnitsAt_three (v : HeightOneSpectrum (𝓞 ℚ
       simp only [hF, Polynomial.coe_aeval_eq_eval, eval_sub, eval_pow, eval_X, eval_C, sub_eq_zero] at this
       exact this
     have h' := congrArg (fun w : ℤ_[q] => (w : ℚ_[q])) h
-    simpa [hy] using h'
+    simpa using h'
 
   set w₀ : v.adicCompletion ℚ := E.symm (z : ℚ_[q]) with hw₀
   have hw₀sq : w₀ ^ 2 = (u : v.adicCompletion ℚ) := by

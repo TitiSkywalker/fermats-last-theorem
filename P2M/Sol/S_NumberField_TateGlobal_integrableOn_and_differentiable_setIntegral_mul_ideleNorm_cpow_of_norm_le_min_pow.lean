@@ -1,6 +1,11 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_integrableOn_and_differentiable_setIntegral_mul_ideleNorm_cpow_of_norm_le_min_pow
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -30,13 +35,13 @@ theorem differentiable_integral_mul_exp {α : Type*} [MeasurableSpace α] {μ : 
     intro s a
     rw [norm_mul, Complex.norm_exp]
     congr 2
-    simp [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im]
+    simp [Complex.mul_re, Complex.ofReal_im]
   have hnorm' : ∀ (s : ℂ) (a : α), ‖w a * ℓ a * Complex.exp (s * ℓ a)‖
       = |ℓ a| * (‖w a‖ * Real.exp (s.re * ℓ a)) := by
     intro s a
     rw [norm_mul, norm_mul, Complex.norm_exp, Complex.norm_real, Real.norm_eq_abs]
     have : (s * (ℓ a : ℂ)).re = s.re * ℓ a := by
-      simp [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im]
+      simp [Complex.mul_re, Complex.ofReal_im]
     rw [this]
     ring
   have hF_int : Integrable (fun a => w a * Complex.exp (s₀ * ℓ a)) μ := by
@@ -63,7 +68,7 @@ theorem differentiable_integral_mul_exp {α : Type*} [MeasurableSpace α] {μ : 
           ≤ (1 + |ℓ a|) * (‖w a‖ * Real.exp (s.re * ℓ a)) := by
             have h1 : (0:ℝ) ≤ ‖w a‖ * Real.exp (s.re * ℓ a) :=
               mul_nonneg (norm_nonneg _) (Real.exp_pos _).le
-            nlinarith [abs_nonneg (ℓ a)]
+            linarith [abs_nonneg (ℓ a)]
         _ ≤ b a := ha s hs)
     hb_int
     (by

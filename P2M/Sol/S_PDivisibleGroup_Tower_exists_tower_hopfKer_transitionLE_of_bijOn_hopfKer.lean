@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Tower
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import Theorems.Thm_PDivisibleGroup_Tower_map_hopfKer_transitionLE_succ_eq
-import Theorems.Thm_PDivisibleGroup_Tower_transition_apply_eq_zero_iff_mem_span_nsmulAlgHom_image_of_bijOn_hopfKer_of_isPrincipalIdealRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Tower
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
+public import Theorems.Thm_PDivisibleGroup_Tower_map_hopfKer_transitionLE_succ_eq
+public import Theorems.Thm_PDivisibleGroup_Tower_transition_apply_eq_zero_iff_mem_span_nsmulAlgHom_image_of_bijOn_hopfKer_of_isPrincipalIdealRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_Tower_exists_tower_hopfKer_transitionLE_of_bijOn_hopfKer
 attribute [-instance] HopfAlgebra.IsHopfTower.refl
 attribute [-simp] HopfAlgebra.HopfTower.quotientMap_mk HopfAlgebra.IsHopfSubalgebra.ι₂_comulK HopfAlgebra.IsHopfTower.toBialgHom_apply HopfAlgebra.IsHopfTower.reprMap_right HopfAlgebra.IsHopfSubalgebra.counitK_apply HopfAlgebra.IsHopfSubalgebra.coe_antipodeK HopfAlgebra.HopfTower.galoisInv_tmul HopfAlgebra.HopfTower.galoisFwd_tmul HopfAlgebra.mem_augIdeal HopfAlgebra.IsHopfTower.reprMap_index HopfAlgebra.HopfTower.antipodeAlgHom_apply HopfAlgebra.IsHopfTower.reprMap_left HopfAlgebra.IsHopfSubalgebra.ι₂_tmul HopfAlgebra.HopfTower.θ₁_tmul HopfAlgebra.HopfTower.fwdB_apply HopfAlgebra.HopfTower.invQuot_mk HopfAlgebra.HopfTower.translateEquiv_apply HopfAlgebra.HopfTower.θ₂_tmul HopfAlgebra.IsHopfSubalgebra.ι₃_tmul
@@ -360,5 +365,4 @@ theorem solution
       (∀ v, Function.Injective (ι v)) ∧
       (∀ v, (ι v : L v →ₐ[R] B (i₀ + v)).range =
         HopfAlgebra.hopfKer (PDivisibleGroup.Tower.transitionLE t i₀ v)) ∧
-      (∀ v, (ι v).comp (t' v) = (t (i₀ + v)).comp (ι (v + 1))) := by
-  exact Ws47.Gamma.parent' p h' i₀ B t ht m hmt htm hkill hmaps hbij hrank
+      (∀ v, (ι v).comp (t' v) = (t (i₀ + v)).comp (ι (v + 1))) := Ws47.Gamma.parent' p h' i₀ B t ht m hmt htm hkill hmaps hbij hrank

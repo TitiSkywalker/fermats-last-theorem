@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Theorems.Thm_Algebra_isPushout_of_forall_existsUnique_algHom_comp_eq
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Theorems.Thm_Algebra_isPushout_of_forall_existsUnique_algHom_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_chartERing_existsUnique_isPushout_quotient_baseChange
 
 set_option autoImplicit false

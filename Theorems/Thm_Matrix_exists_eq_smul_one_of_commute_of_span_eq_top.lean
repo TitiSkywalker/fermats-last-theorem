@@ -1,9 +1,15 @@
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Matrix.Basis
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.RingTheory.LocalRing.Basic
-import P2M.Util
-import P2M.Sol.S_Matrix_exists_eq_smul_one_of_commute_of_span_eq_top
+module
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.RingTheory.Ideal.Operations
+public import Mathlib.RingTheory.LocalRing.Basic
+public import P2M.Util
+public import P2M.Sol.S_Matrix_exists_eq_smul_one_of_commute_of_span_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Matrix.exists_eq_smul_one_of_commute_of_span_eq_top
     {n : Type*} [Fintype n] [DecidableEq n] {A : Type*} [CommRing A]

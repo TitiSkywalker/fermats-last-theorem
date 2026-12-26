@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_IsOrder_forall_tmul_one_mem_localBox_iff_exists_pow_smul_mem
-import Theorems.Thm_Submodule_exists_mem_add_one_tmul_pow_mul_of_mem_localBox
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_ringEquiv_generalLinearGroup_forall_mem_localBox_iff_of_inf_eq_of_dvd_of_squarefree
-import Theorems.Thm_Matrix_exists_iwahori_conj_diagonal_not_mem_of_exists_iwahori_conj_not_mem
-import Theorems.Thm_Matrix_forall_iwahori_conj_mem_of_exists_iwahori_conj_not_mem
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_forall_tmul_one_mem_localBox_iff_exists_pow_smul_mem
+public import Theorems.Thm_Submodule_exists_mem_add_one_tmul_pow_mul_of_mem_localBox
+public import Theorems.Thm_Submodule_localBox_inf
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_ringEquiv_generalLinearGroup_forall_mem_localBox_iff_of_inf_eq_of_dvd_of_squarefree
+public import Theorems.Thm_Matrix_exists_iwahori_conj_diagonal_not_mem_of_exists_iwahori_conj_not_mem
+public import Theorems.Thm_Matrix_forall_iwahori_conj_mem_of_exists_iwahori_conj_not_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsEichlerOrder_forall_exists_pow_smul_star_mul_mul_eq_smul_of_forall_pow_smul_mul_mul_star_ne_smul_of_inf_eq_of_dvd
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
@@ -398,5 +401,4 @@ theorem solution
     (hz : ∃ z : ℍ[ℚ, a₁, b₁], z ∈ R₁ ∧ ∀ (c : ℕ) (y : ℍ[ℚ, a₁, b₁]), y ∈ Λ₁ →
       ((r ^ c : ℕ) : ℚ) • (s * z * star s) ≠ (ℓ : ℚ) • y) :
     ∀ z : ℍ[ℚ, a₁, b₁], z ∈ R₁ → ∃ (K : ℕ) (y : ℍ[ℚ, a₁, b₁]), y ∈ Λ₁ ∧
-      ((r ^ K : ℕ) : ℚ) • (star s * z * s) = (ℓ : ℚ) • y := by
-  exact TypeU.main hrN hrbarN hN hdef Λ₁ R₁ hΛ₁ hR₁ hRΛ₁ Λ₁s hΛ₁s hR₁Λ₁s htwin ℓ hℓ hℓN s hns hsR hsR' hz
+      ((r ^ K : ℕ) : ℚ) • (star s * z * s) = (ℓ : ℚ) • y := TypeU.main hrN hrbarN hN hdef Λ₁ R₁ hΛ₁ hR₁ hRΛ₁ Λ₁s hΛ₁s hR₁Λ₁s htwin ℓ hℓ hℓN s hns hsR hsR' hz

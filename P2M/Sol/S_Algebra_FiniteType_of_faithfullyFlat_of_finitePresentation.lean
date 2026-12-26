@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
 
 set_option autoImplicit false
@@ -37,7 +42,7 @@ theorem coeff_mem_of_coeffSet_subset (E : Subalgebra R A) (g : MvPolynomial σ A
   classical
   by_cases hm : m ∈ g.support
   · apply h
-    simp only [coeffSet, Finset.coe_image, Set.mem_image, Finset.mem_coe]
+    simp only [coeffSet, Finset.coe_image, Finset.mem_coe]
     exact ⟨m, hm, rfl⟩
   · rw [MvPolynomial.notMem_support_iff.mp hm]
     exact zero_mem E
@@ -187,8 +192,7 @@ theorem toTop_comp_algebraMap (E : Subalgebra R₀ A) :
       = (algebraMap A (A ⊗[R₀] Bq)).comp (algebraMap E A) := by
   apply RingHom.ext
   intro e
-  simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply,
-    Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, toTop_tmul]
+  simp only [RingHom.coe_comp, RingHom.coe_coe, Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, toTop_tmul]
   rfl
 
 theorem toTop_surjective
@@ -279,10 +283,10 @@ theorem fg_top_of_faithfullyFlat [Module.FaithfullyFlat A (A ⊗[R₀] Bq)]
   have hEE' : E ≤ E' := by
     rw [← hgE]
     refine Algebra.adjoin_le fun x hx => hsub ?_
-    simp only [Finset.coe_union, Finset.coe_image, Set.mem_union, Finset.mem_coe]
+    simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe]
     exact Or.inl hx
   have hcf : ∀ a ∈ t, cf a ∈ E' := fun a ha => hsub (by
-    simp only [Finset.coe_union, Finset.coe_image, Set.mem_union, Set.mem_image, Finset.mem_coe]
+    simp only [Finset.coe_union, Finset.coe_image, Set.mem_image, Finset.mem_coe]
     exact Or.inr ⟨a, ha, rfl⟩)
 
   have hU' : ∀ 𝔮' : PrimeSpectrum E',
@@ -298,7 +302,7 @@ theorem fg_top_of_faithfullyFlat [Module.FaithfullyFlat A (A ⊗[R₀] Bq)]
       intro a ha
       obtain ⟨j, hj, rfl⟩ := hts ha
       refine ⟨⟨cf _, hcf _ ha⟩ * Subalgebra.inclusion hEE' j, ?_, ?_⟩
-      · simp only [Subalgebra.coe_mul, smul_eq_mul]
+      · simp only [smul_eq_mul]
         rfl
       · exact Ideal.mul_mem_left _ _ (hz hj)
     choose x hx hx' using key
@@ -422,7 +426,7 @@ theorem finiteType_of_faithfullyFlat_of_finitePresentation
   haveI : Algebra.FiniteType R R₀ := ⟨(Subalgebra.fg_top R₀).mpr (Subalgebra.fg_adjoin_finset c)⟩
   have hck : ∀ g ∈ tk, ∀ m, g.coeff m ∈ R₀ := fun g hg =>
     coeff_mem_of_coeffSet_subset R₀ g (fun a ha => Algebra.subset_adjoin (by
-      simp only [c, Finset.coe_union, Finset.coe_biUnion, Finset.mem_coe, Set.mem_union,
+      simp only [c, Finset.coe_union, Finset.coe_biUnion, Set.mem_union,
         Set.mem_iUnion]
       exact Or.inl ⟨g, hg, ha⟩))
   have hcP : ∀ b ∈ sB, ∀ m, (P b).coeff m ∈ R₀ := fun b hb =>

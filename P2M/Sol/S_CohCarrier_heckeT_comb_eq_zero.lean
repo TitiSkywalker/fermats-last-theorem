@@ -1,8 +1,13 @@
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_CohCarrier_heckeT_iDeg_interchange
-import Theorems.Thm_CohCarrier_heckeT_iDeg_one_comm_of_dvd
-import Theorems.Thm_CohCarrier_heckeT_iDeg_q_eq_smul
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_CohCarrier_heckeT_iDeg_interchange
+public import Theorems.Thm_CohCarrier_heckeT_iDeg_one_comm_of_dvd
+public import Theorems.Thm_CohCarrier_heckeT_iDeg_q_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_heckeT_comb_eq_zero
 
 set_option autoImplicit false

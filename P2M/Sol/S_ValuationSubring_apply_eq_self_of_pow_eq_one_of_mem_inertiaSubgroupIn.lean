@@ -1,10 +1,14 @@
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Data.Int.GCD
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.Valuation.RamificationGroup
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_apply_eq_self_of_pow_eq_one_of_mem_inertiaSubgroupIn
 
 open scoped Pointwise
@@ -108,7 +112,7 @@ theorem apply_eq_self_of_pow_eq_one {A : ValuationSubring L} {σ : L ≃ₐ[K] L
       exact this
     have hmem : (n : A) ∈ IsLocalRing.maximalIdeal A := Ideal.Quotient.eq_zero_iff_mem.mp hresn
     have := ValuationSubring.coe_mem_nonunits_iff.mpr hmem
-    simpa using this
+    exact this
   ·
     have h1 : σ ζ * ζ⁻¹ = 1 := by
       have := congrArg (fun t : A => (t : L)) (sub_eq_zero.mp he1)

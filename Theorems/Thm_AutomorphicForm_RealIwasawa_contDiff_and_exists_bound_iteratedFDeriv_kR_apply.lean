@@ -1,6 +1,12 @@
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_RealIwasawa_contDiff_and_exists_bound_iteratedFDeriv_kR_apply
+module
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_RealIwasawa_contDiff_and_exists_bound_iteratedFDeriv_kR_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped ContDiff
 

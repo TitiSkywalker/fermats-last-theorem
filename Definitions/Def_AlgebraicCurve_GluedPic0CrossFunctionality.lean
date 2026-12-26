@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import Definitions.Def_AlgebraicCurve_GluedPic0SliceOps
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
+public import Definitions.Def_AlgebraicCurve_GluedPic0SliceOps
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -106,12 +112,12 @@ theorem crossGluingMap_mem_admissible (hstab : IsCrossStable S g₀ g₁) {x : G
     have h := congrArg Prod.snd (crossPerm_symm_apply hstab ⟨t, ht⟩)
     dsimp only at h
     rw [h] at hz₂
-    simpa using hz₂
+    exact hz₂
   · rw [show (crossGluingMap S g₀ g₁ hstab x).2.1 = g₀ • x.1 from rfl, divisor_smul_apply]
     have h := congrArg Prod.fst (crossPerm_symm_apply hstab ⟨t, ht⟩)
     dsimp only at h
     rw [h] at hz₁
-    simpa using hz₁
+    exact hz₁
 
 theorem crossGluingMap_mem_gluedPrincipal (hstab : IsCrossStable S g₀ g₁) (hβ : baseAut g₀ = baseAut g₁)
     {x : GluingData K F S} (hx : GluingData.IsGluedPrincipal S x) :
@@ -140,7 +146,7 @@ theorem crossGluingMap_mem_gluedPrincipal (hstab : IsCrossStable S g₀ g₁) (h
   · rw [show (crossGluingMap S g₀ g₁ hstab x).2.2
         = fun t => -baseAutUnitsHom g₀ (x.2.2 ((crossPerm hstab).symm t)) from rfl, hw]
     funext t
-    simp [div_eq_mul_inv, hβ]
+    simp [hβ]
 
 variable (S g₀ g₁) in
 

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
-import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_self
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
+public import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_self
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_theta_self_eq_one
 
 set_option autoImplicit false

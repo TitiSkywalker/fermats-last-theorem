@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_Deformations_MatrixRepresentation
-import Definitions.Def_Representation_AbsolutelyIrreducible
-import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
-import Theorems.Thm_Representation_span_range_baseChange_eq_top_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Definitions.Def_Representation_AbsolutelyIrreducible
+public import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
+public import Theorems.Thm_Representation_span_range_baseChange_eq_top_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_span_range_eq_top_of_isAbsolutelyIrreducible_matrix
 
 open scoped TensorProduct
@@ -31,7 +36,7 @@ theorem solution
   have hrange : Set.range ⇑σ = Matrix.toLin' '' Set.range fun g => (ρ g).val := by
     rw [← Set.range_comp]
     refine congrArg Set.range (funext fun g => ?_)
-    simp [hσ, Deformation.matrixRepresentation_apply, Matrix.toLin'_apply']
+    simp [hσ, Matrix.toLin'_apply']
   set e : Matrix n n k ≃ₗ[k] ((n → k) →ₗ[k] (n → k)) := Matrix.toLin' with he
   have h2 : Submodule.map e.toLinearMap (Submodule.span k (Set.range fun g => (ρ g).val)) = ⊤ := by
     rw [Submodule.map_span, LinearEquiv.coe_toLinearMap, ← hrange]

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_eq_zero_of_forall_algHom_apply_eq_zero_of_isReduced_tensorProduct
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem solution
   have hjac : (⊥ : Ideal A).jacobson = ⊥ := by
     rw [IsArtinianRing.jacobson_eq_radical]
     exact nilradical_eq_zero A
-  have : a ∉ (⊥ : Ideal A).jacobson := by rw [hjac]; simpa using hne
+  have : a ∉ (⊥ : Ideal A).jacobson := by rw [hjac]; exact hne
   rw [Ideal.jacobson, Submodule.mem_sInf] at this
   push Not at this
   obtain ⟨𝔪, ⟨-, h𝔪⟩, ha𝔪⟩ := this
@@ -49,7 +55,7 @@ theorem solution
   let j : (A ⧸ 𝔪) →ₐ[K] Ω := IsAlgClosed.lift (R := K) (S := A ⧸ 𝔪) (M := Ω)
   have h0 : j (Ideal.Quotient.mk 𝔪 a) = 0 := by
     have := hpts (j.comp (Ideal.Quotient.mkₐ K 𝔪))
-    simpa using this
+    exact this
   have h1 : Ideal.Quotient.mk 𝔪 a ≠ 0 := by
     rwa [Ne, Ideal.Quotient.eq_zero_iff_mem]
 

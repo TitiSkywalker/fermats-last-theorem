@@ -1,6 +1,11 @@
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_AdelicBox_exists_eq_sum_indicator_image_integralFiniteAdeles
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_NumberField_AdelicBox_exists_eq_sum_indicator_image_integralFiniteAdeles
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicBox_exists_eq_sum_indicator_pi_image_integralFiniteAdeles
 
 set_option autoImplicit false
@@ -208,7 +213,7 @@ theorem exists_open_periods {X : Type*} [AddCommGroup X] [TopologicalSpace X] [I
   by_cases hx : x ∈ K
   · exact hper x hx w hw.1
   · by_cases hxw : x + w ∈ K
-    · have := hper (x + w) hxw (-w) (by simpa using hw.2)
+    · have := hper (x + w) hxw (-w) (hw.2)
       rw [add_neg_cancel_right] at this
       exact this.symm
     · rw [image_eq_zero_of_notMem_tsupport hx, image_eq_zero_of_notMem_tsupport hxw]

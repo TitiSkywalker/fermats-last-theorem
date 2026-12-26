@@ -1,34 +1,26 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_mem_gl3CyclicSubspace_congruenceK1_invariant_iotaGL_eq_bump_of_localZeta31_fe_one
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_gauge_of_mem_gl3CyclicSubspace_coefficientFn_principalSeries3
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_localZeta31_fe_one_twist_coefficientFn_principalSeries3_of_exactConductor
-import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_of_mem_gl3CyclicSubspace_coefficientFn
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_finset_coefficientFn_mem_span_of_isOpen
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_mem_gl3CyclicSubspace_congruenceK1_invariant_iotaGL_eq_bump_of_localZeta31_fe_one
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_gauge_of_mem_gl3CyclicSubspace_coefficientFn_principalSeries3
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_localZeta31_fe_one_twist_coefficientFn_principalSeries3_of_exactConductor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_mem_gl3CyclicSubspace_twist_coefficientFn_principalSeries3_congruenceK1_invariant_iotaGL_bump_of_pos_of_level
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instFinite LocalNewvector.PSCarrier.instModuleComplex LocalNewvector.PSCarrier.instAddCommGroup LocalNewvector.PSCarrier.instSMulCommClassGeneralLinearGroupFinOfNatNatPadicComplex LocalNewvector.PSCarrier.instDistribMulActionGeneralLinearGroupFinOfNatNatPadic FLT.SmoothVectors.nonarchimedeanGroup_gl2Padic FLT.SpectralSide.instCompactSpaceMatrix
 attribute [-simp] AutomorphicForm.ArchDir.E.sizeOf_spec AutomorphicForm.ArchDir.H.sizeOf_spec AutomorphicForm.ArchDir.Fm.sizeOf_spec LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val FLT.SmoothAdmissibleSchurCommutant.mem_repStabilizer FLT.SmoothAdmissibleSchurCommutant.mem_fixedVectors ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq TestFunctionAction.coe_convolution TestFunctionAction.check_apply TestFunctionAction.measureCoeff_empty LanglandsTunnell.CubicInduction.AutomorphyDatum31.mk.injEq LanglandsTunnell.CubicInduction.AutomorphyDatum31.mk.sizeOf_spec LocalNewvector.coe_borelElem LocalNewvector.halfModulus_one LocalNewvector.borelElem_one LocalNewvector.PSCarrier.toFn_csmul LocalNewvector.PSCarrier.toFn_smul LocalNewvector.coe_borelElem_inv FLT.SmoothVectors.coe_gl2UnipotentPadic_inv FLT.SmoothVectors.coe_gl2UnipotentPadic LocalNewvector.unitValuation_apply LocalNewvector.valChar_apply LanglandsTunnell.CubicInduction.fnTwist3_apply
@@ -59,12 +51,12 @@ theorem tw_ne_zero (η : (p.adicCompletion ℚ)ˣ →* ℂˣ) (g : LocalGL3 p) :
 theorem det_upperUnipotent3 (x y z : p.adicCompletion ℚ) :
     Matrix.GeneralLinearGroup.det (upperUnipotent3 x y z : LocalGL3 p) = 1 := by
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_three]
+  simp [Matrix.det_fin_three]
 
 theorem det_diagonal3 (a : Fin 3 → (p.adicCompletion ℚ)ˣ) :
     Matrix.GeneralLinearGroup.det (diagonal3 p a) = a 0 * a 1 * a 2 := by
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_diagonal, Fin.prod_univ_three]
+  simp [Matrix.GeneralLinearGroup.val_det_apply, Fin.prod_univ_three]
 
 theorem tw_upperUnipotent3 (η : (p.adicCompletion ℚ)ˣ →* ℂˣ) (x y z : p.adicCompletion ℚ) : tw p η (upperUnipotent3 x y z) = 1 := by
   simp only [tw, det_upperUnipotent3, map_one, Units.val_one]
@@ -77,7 +69,7 @@ theorem continuous_det3 : Continuous (Matrix.GeneralLinearGroup.det : LocalGL3 p
     rw [this]; exact Units.continuous_val.matrix_det
   · have : (fun g : LocalGL3 p => (((Matrix.GeneralLinearGroup.det g)⁻¹ : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ)) =
         fun g : LocalGL3 p => (((g⁻¹ : LocalGL3 p) : Matrix (Fin 3) (Fin 3) (p.adicCompletion ℚ))).det := by
-      funext g; rw [← map_inv]; simp [Matrix.GeneralLinearGroup.val_det_apply]
+      funext g; rw [← map_inv]; simp
     refine (continuous_congr (fun g => congrFun this g)).2 ?_
     exact Units.continuous_coe_inv.matrix_det
 
@@ -197,11 +189,11 @@ theorem exists_eq_coefficientFn_of_mem_gl3CyclicSubspace {lam : Fin 3 → ((p.ad
     congr 1
     apply Subtype.ext
     funext k
-    simp [gl3AmbientRightTranslate, mul_assoc]
+    simp [mul_assoc]
   | zero =>
     refine ⟨0, ?_⟩
     funext g
-    simp only [coefficientFn, Pi.zero_apply]
+    simp only [Pi.zero_apply]
     rw [← map_zero Λ]
     congr 1
   | add x y _ _ hx hy =>
@@ -339,12 +331,12 @@ theorem main
       W₃ (Matrix.GeneralLinearGroup.scalar (Fin 3) t * h) = (((lam'' 0 * lam'' 1 * lam'' 2) t : ℂˣ) : ℂ) * W₃ h := by
     intro t h
     have hscal : Matrix.GeneralLinearGroup.scalar (Fin 3) t = diagonal3 p (fun _ => t) := by
-      apply Units.ext; simp [Matrix.GeneralLinearGroup.scalar]
+      apply Units.ext; simp
     have hcomm : ∀ k : LocalGL3 p, k * Matrix.GeneralLinearGroup.scalar (Fin 3) t =
         Matrix.GeneralLinearGroup.scalar (Fin 3) t * k := by
       intro k; apply Units.ext
-      simp [Matrix.GeneralLinearGroup.scalar]
-      ext i j; simp [Matrix.mul_diagonal, Matrix.diagonal_mul, mul_comm]
+      simp
+      ext i j; simp [Matrix.diagonal_mul, mul_comm]
     have h1 : halfModulus3 p (fun _ => t) = 1 := by
       simp only [halfModulus3]
       rw [div_self (norm_ne_zero_iff.2 (Units.ne_zero t))]; simp
@@ -365,7 +357,7 @@ theorem main
 
   have Lirr : ∀ W ∈ gl3CyclicSubspace W₃, W ≠ 0 → W₃ ∈ gl3CyclicSubspace W := by
     have := LanglandsTunnell.CubicInduction.forall_mem_gl3CyclicSubspace_of_mem_gl3CyclicSubspace_coefficientFn p lam'' hunit''
-      Λ'' f'' W₃ (by rw [hW₃eq]; exact Submodule.subset_span ⟨1, by funext g; simp [gl3AmbientRightTranslate]⟩)
+      Λ'' f'' W₃ (by rw [hW₃eq]; exact Submodule.subset_span ⟨1, by funext g; simp⟩)
     exact this
   have Ladm : ∀ Uv : Subgroup (LocalGL3 p), IsOpen (Uv : Set (LocalGL3 p)) →
       ∃ Bs : Finset (LocalGL3 p → ℂ), ∀ W ∈ gl3CyclicSubspace W₃,
@@ -385,7 +377,7 @@ theorem main
   have hω₃u : ∀ z : (p.adicCompletion ℚ)ˣ, ‖(((lam'' 0 * lam'' 1 * lam'' 2) z : ℂˣ) : ℂ)‖ = 1 := by
     intro z; simp only [MonoidHom.mul_apply, Units.val_mul, norm_mul, hunit'']; simp
   have Lgauge := LanglandsTunnell.CubicInduction.exists_gauge_of_mem_gl3CyclicSubspace_coefficientFn_principalSeries3 p lam'' hlam''lc
-    hω₃u Λ'' hΛ'' f'' W₃ (by rw [hW₃eq]; exact Submodule.subset_span ⟨1, by funext g; simp [gl3AmbientRightTranslate]⟩)
+    hω₃u Λ'' hΛ'' f'' W₃ (by rw [hW₃eq]; exact Submodule.subset_span ⟨1, by funext g; simp⟩)
 
   have hℓ1 : 1 ≤ 3 * B := by omega
   have hω₃ℓ : ∀ u : (p.adicCompletion ℚ)ˣ, Valued.v (u : p.adicCompletion ℚ) = 1 →

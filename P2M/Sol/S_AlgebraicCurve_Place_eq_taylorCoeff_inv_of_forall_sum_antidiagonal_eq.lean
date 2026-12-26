@@ -1,12 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
-import Theorems.Thm_AlgebraicCurve_Place_mk_taylorCoeff_evalEval
-import Theorems.Thm_AlgebraicCurve_Place_mk_taylorCoeff_eq_C_add_X
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_mul
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_add
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_evalEval_C_add_X_mk_taylorCoeff_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
+public import Theorems.Thm_AlgebraicCurve_Place_mk_taylorCoeff_evalEval
+public import Theorems.Thm_AlgebraicCurve_Place_mk_taylorCoeff_eq_C_add_X
+public import Theorems.Thm_AlgebraicCurve_Place_evalEval_C_add_X_mk_taylorCoeff_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_eq_taylorCoeff_inv_of_forall_sum_antidiagonal_eq
 
 set_option autoImplicit false
@@ -45,7 +47,7 @@ theorem eq_taylorCoeff_inv {K F : Type*} [Field K] [Field F] [Algebra K F]
     intro h0; apply hs0; rw [h0]
     have := taylorCoeff_algebraMap v t (0 : K) 0
     rw [map_zero] at this
-    simpa using this
+    exact this
 
   have hτ : ∀ r, ∑ x ∈ Finset.HasAntidiagonal.antidiagonal r, taylorCoeff v t x.1 s⁻¹ * taylorCoeff v t x.2 s
       = if r = 0 then 1 else 0 := by

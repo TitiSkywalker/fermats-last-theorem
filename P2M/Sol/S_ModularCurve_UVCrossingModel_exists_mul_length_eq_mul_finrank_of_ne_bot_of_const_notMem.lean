@@ -1,16 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import Definitions.Def_ModularCurve_UVCrossingDominantIndices
-import Definitions.Def_ModularCurve_UVCrossingChart
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_range_chartHom_eq_fixedSubring
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_mem_fixedSubring_eq_add_mul_U
-import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_C
-import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
-import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_mul
-import Theorems.Thm_ModularCurve_UVCrossingModel_sInf_dominantIndices_zero_mul_and_sSup_dominantIndices_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import Definitions.Def_ModularCurve_UVCrossingDominantIndices
+public import Definitions.Def_ModularCurve_UVCrossingChart
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
+public import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_mul
+public import Theorems.Thm_ModularCurve_UVCrossingModel_sInf_dominantIndices_zero_mul_and_sSup_dominantIndices_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_mul_length_eq_mul_finrank_of_ne_bot_of_const_notMem
 
 set_option maxHeartbeats 800000
@@ -85,12 +86,12 @@ variable {W : Type*} [CommRing W]
 
 noncomputable abbrev ij (i j : ℕ) : Fin 2 →₀ ℕ := Finsupp.single 0 i + Finsupp.single 1 j
 
-theorem ij_apply_zero (i j : ℕ) : ij i j 0 = i := by simp [ij]
+theorem ij_apply_zero (i j : ℕ) : ij i j 0 = i := by simp
 theorem ij_apply_one (i j : ℕ) : ij i j 1 = j := by simp [ij]
 
 theorem eq_ij (d : Fin 2 →₀ ℕ) : d = ij (d 0) (d 1) := by
   ext k
-  fin_cases k <;> simp [ij]
+  fin_cases k <;> simp
 
 theorem exists_coherent {I : Ideal W} [IsAdicComplete I W] (c : ℕ → ℕ → W) (π : W) (hπ : π ∈ I) :
     ∃ H : ℕ → ℕ → W, ∀ i j, H i j = c i j + π * H (i + 1) (j + 1) := by
@@ -113,13 +114,13 @@ theorem coeff_X_mul_X_mul (G : MvPowerSeries (Fin 2) W) (d : Fin 2 →₀ ℕ) :
   rw [hXX, MvPowerSeries.coeff_monomial_mul]
   have hle : ij 1 1 ≤ d ↔ 1 ≤ d 0 ∧ 1 ≤ d 1 := by
     constructor
-    · intro h; exact ⟨by simpa [ij] using h 0, by simpa [ij] using h 1⟩
-    · rintro ⟨h0, h1⟩ k; fin_cases k <;> simp [ij, h0, h1]
+    · intro h; exact ⟨by simpa using h 0, by simpa [ij] using h 1⟩
+    · rintro ⟨h0, h1⟩ k; fin_cases k <;> simp [h0, h1]
   by_cases h : 1 ≤ d 0 ∧ 1 ≤ d 1
   · rw [if_pos (hle.2 h), if_pos h, one_mul]
     congr 1
     rw [eq_ij (d - ij 1 1)]
-    simp [ij]
+    simp
   · rw [if_neg (fun h' => h (hle.1 h')), if_neg h]
 
 theorem exists_normalForm (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ) (he : 1 ≤ e)
@@ -242,7 +243,7 @@ theorem exists_eq_mul_C_pow_of_ne_zero (ϖ : W) (hϖ : Irreducible ϖ) (g : Powe
     obtain ⟨k, hk⟩ : ∃ k, PowerSeries.coeff k g ≠ 0 := by
       by_contra h
       push_neg at h
-      exact hg (PowerSeries.ext fun k => by simpa using h k)
+      exact hg (PowerSeries.ext fun k => h k)
     obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.mp
       (mt IsDiscreteValuationRing.addVal_eq_top_iff.mp hk)
     exact ⟨m, k, hm.symm⟩
@@ -405,7 +406,7 @@ theorem coeff_nfExponent (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries
   cases n with
   | ofNat i =>
     rw [Int.ofNat_eq_natCast, nfExponent_natCast, nfCoeff_natCast, coeff_inU_add_inV]
-    simp only [Finsupp.single_apply, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, if_false, if_true]
+    simp only [Finsupp.single_apply, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, if_true]
     by_cases hi : i = 0
     · subst hi; simp [hb]
     · simp [hi]
@@ -583,8 +584,8 @@ theorem keepHom_one_inU_add_inV (a b : PowerSeries W) (hb : PowerSeries.constant
   rw [coeff_keepHom, map_add, coeff_inU, coeff_inV, map_add]
   simp only [Finsupp.single_apply]
   by_cases hn : n = 0
-  · subst hn; simp [hb]
-  · simp [hn, PowerSeries.coeff_C]
+  · subst hn; simp
+  · simp [PowerSeries.coeff_C]
 
 variable [IsLocalRing W]
 
@@ -736,7 +737,7 @@ theorem coeff_X_zero_mul (G : MvPowerSeries (Fin 2) W) (d : Fin 2 →₀ ℕ) :
   · rw [if_pos (hle.2 h), if_pos h, one_mul]
     congr 1
     rw [eq_ij (d - ij 1 0)]
-    simp [ij]
+    simp
   · rw [if_neg (fun h' => h (hle.1 h')), if_neg h]
 
 theorem coeff_X_one_mul (G : MvPowerSeries (Fin 2) W) (d : Fin 2 →₀ ℕ) :
@@ -1087,7 +1088,7 @@ theorem coeffs_mem_of_combination_mem (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) 
       branchRed 1 ϖ hϖm e he r * PowerSeries.map (residue W) ab.2 := by
     have h := congrArg (branchRed 1 ϖ hϖm e he) hrs
     simp only [map_add, map_mul, map_sum, map_pow, branchRed_const, branchRed_one_U, branchRed_one_V, hx1, hres0,
-      mul_zero, add_zero] at h
+      mul_zero] at h
     rw [Fin.sum_univ_succ] at h
     simp only [Fin.val_zero, pow_zero, mul_one, Fin.val_succ, ne_eq, Nat.succ_ne_zero, not_false_eq_true, zero_pow,
       mul_zero, Finset.sum_const_zero, add_zero] at h
@@ -1437,7 +1438,7 @@ theorem length_quotient_span_pair_of_good (ϖ : W) (hϖ : Irreducible ϖ) (e : �
         rw [Fintype.sum_sum_type, RingHom.map_add,
           map_sum (Ideal.Quotient.mk (Ideal.span {x, const (ϖ ^ e) ϖ})) _ Finset.univ,
           map_sum (Ideal.Quotient.mk (Ideal.span {x, const (ϖ ^ e) ϖ})) _ Finset.univ]
-        simp only [Sum.elim_inl, Sum.elim_inr]
+        simp only [Sum.elim_inr]
         congr 1 <;> refine Finset.sum_congr rfl fun k _ => ?_ <;> exact (quotient_mk_const_mul _ _ _ _).symm
       rw [hsum] at hf
       have hmem := Ideal.Quotient.eq_zero_iff_mem.mp hf

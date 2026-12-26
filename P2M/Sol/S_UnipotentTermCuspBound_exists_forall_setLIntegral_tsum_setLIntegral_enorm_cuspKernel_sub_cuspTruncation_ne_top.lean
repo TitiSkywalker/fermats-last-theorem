@@ -1,7 +1,10 @@
-import Theorems.Thm_UnipotentTermCuspBound_exists_forall_setLIntegral_tsum_setLIntegral_enorm_mul_tsum_tsum_enorm_sub_ne_top
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import P2M.Util
+module
+public import Theorems.Thm_UnipotentTermCuspBound_exists_forall_setLIntegral_tsum_setLIntegral_enorm_mul_tsum_tsum_enorm_sub_ne_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UnipotentTermCuspBound_exists_forall_setLIntegral_tsum_setLIntegral_enorm_cuspKernel_sub_cuspTruncation_ne_top
 attribute [-instance] FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension
 attribute [-instance] NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
@@ -264,15 +267,13 @@ theorem fibre_iff (δ : GL (Fin 2) L) (i : Lˣ × NormOne K L) :
     refine ⟨⟨h10, hnorm⟩, ?_⟩
     rw [diagClass, dif_pos ⟨h10, hnorm⟩]
     refine Prod.ext (Units.ext ?_) (Subtype.ext (Units.ext ?_))
-    · simpa using h11
-    · simpa using hratio
+    · exact h11
+    · exact hratio
   · rintro ⟨⟨h10, hnorm⟩, hcls⟩
     rw [diagClass, dif_pos ⟨h10, hnorm⟩] at hcls
     obtain ⟨hs, ha⟩ := Prod.mk.inj hcls
-    have h11 : (δ : Matrix (Fin 2) (Fin 2) L) 1 1 = (s : L) := by
-      simpa using congrArg (fun u : Lˣ => (u : L)) hs
-    have hq : (δ : Matrix (Fin 2) (Fin 2) L) 0 0 / (δ : Matrix (Fin 2) (Fin 2) L) 1 1 = ((a : Lˣ) : L) := by
-      simpa using congrArg (fun u : NormOne K L => ((u : Lˣ) : L)) ha
+    have h11 : (δ : Matrix (Fin 2) (Fin 2) L) 1 1 = (s : L) := congrArg (fun u : Lˣ => (u : L)) hs
+    have hq : (δ : Matrix (Fin 2) (Fin 2) L) 0 0 / (δ : Matrix (Fin 2) (Fin 2) L) 1 1 = ((a : Lˣ) : L) := congrArg (fun u : NormOne K L => ((u : Lˣ) : L)) ha
     refine ⟨h10, h11, ?_⟩
     rw [← h11, ← hq, mul_div_cancel₀ _ (apply_one_one_ne_zero h10)]
 
@@ -320,7 +321,7 @@ theorem continuous_unipotentGL2_adele :
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [unipotentGL2] <;> first | exact continuous_const | exact continuous_id
+      simp <;> first | exact continuous_const | exact continuous_id
   · have h : ∀ x : AdeleRing (𝓞 L) L,
         (((unipotentGL2 x)⁻¹ : AdelicGL2 (𝓞 L) L) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) =
           !![1, -x; 0, 1] := fun x => rfl
@@ -394,11 +395,11 @@ theorem integrable_ctIntegrand (hφc : Continuous φ) (hφs : HasCompactSupport 
     exact continuous_const.mul ((continuous_sigmaAdelicAct K L D σ).comp
       (continuous_unipotentGL2_adele.mul continuous_const))
   have hEq : Set.EqOn G (ctIntegrand D σ φ P g p) C := fun t ht => by
-    simp only [hG, ctIntegrand]
+    simp only [hG]
     symm
     refine finsum_mem_eq_sum_of_subset _ ?_ ?_
     · rintro δ ⟨hδP, hne⟩
-      simp only [hΔP, Finset.coe_filter, Set.Finite.mem_toFinset, Set.mem_setOf_eq]
+      simp only [hΔP, Finset.coe_filter, Set.Finite.mem_toFinset]
       exact ⟨⟨t, ht, hne⟩, hδP⟩
     · intro δ hδ
       simp only [hΔP, Finset.coe_filter, Set.mem_setOf_eq] at hδ
@@ -484,7 +485,7 @@ theorem enorm_mul_cuspKernel_sub_cuspTruncation_le
   have hCKdef : TwistedBruhat.cuspKernel K L D σ hgen φ z g = ∑ᶠ β ∈ S, f β := rfl
   have htF_eq : ∀ i, tF i = {δ | δ ∈ S ∧ diagClass K δ = i} := fun i => by
     ext δ
-    simp only [htF, hS, Set.mem_setOf_eq, Set.mem_inter_iff, SetLike.mem_coe, mem_borelSubgroup_iff]
+    simp only [htF, Set.mem_setOf_eq, Set.mem_inter_iff, SetLike.mem_coe, mem_borelSubgroup_iff]
     constructor
     · rintro ⟨hU, h10, h11, h00⟩
       exact ⟨⟨hU, h10⟩, ((fibre_iff δ i).1 ⟨h10, h11, h00⟩).2⟩

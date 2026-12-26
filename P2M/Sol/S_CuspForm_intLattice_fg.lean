@@ -1,8 +1,13 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_IntegralStructure
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import Theorems.Thm_ModularForm_sturm_bound_Gamma0
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+public import Theorems.Thm_ModularForm_sturm_bound_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_intLattice_fg
 
 set_option autoImplicit false
@@ -59,7 +64,7 @@ theorem trunc_injective (N : ℕ) [NeZero N] (k : ℤ) : Function.Injective (tru
     simpa [trunc, qCoeff] using this
   have hcoe : (⇑f : ℍ → ℂ) = 0 := by
     have := congrArg (fun F : ModularForm Γ₀(N) k ↦ (⇑F : ℍ → ℂ)) hmf
-    simpa using this
+    exact this
   exact DFunLike.coe_injective (hcoe.trans CuspForm.coe_zero.symm)
 
 end W3WsD

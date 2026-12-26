@@ -1,9 +1,14 @@
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_ModularForm_alSlash_alSlash
-import Theorems.Thm_ModularForm_alSlash_heckeT_comm
-import Theorems.Thm_ModularFormClass_heckeT_heckeU_comm
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_ModularForm_alSlash_alSlash
+public import Theorems.Thm_ModularForm_alSlash_heckeT_comm
+public import Theorems.Thm_ModularFormClass_heckeT_heckeU_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_heckeT_trace_alSlash_of_eigen
 
 set_option autoImplicit false
@@ -22,7 +27,7 @@ theorem solution (q : ℕ) {M : ℕ} [NeZero M]
     fun γ hγ => SlashInvariantForm.slash_action_eqn F γ hγ
   have hTF : ModularForm.heckeT k ℓ ⇑F = lam • ⇑F := by
     have h := congrArg DFunLike.coe hF
-    simpa using h
+    exact h
   have hqM : q ∣ M := ⟨A.R, A.hM⟩
   have hcop : Nat.Coprime ℓ q := (Nat.Prime.coprime_iff_not_dvd hℓ).mpr fun h => hℓM (h.trans hqM)
   have hΓ : (1 : ℝ) ∈

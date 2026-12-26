@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
-import Theorems.Thm_ProjSpaceCech_GradedModule_d_sq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
+public import Theorems.Thm_ProjSpaceCech_GradedModule_d_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ProjSpaceCech_GradedModule_Presentation_finite_H_of_ses
 
 set_option autoImplicit false
@@ -157,7 +162,7 @@ theorem GradedModule.ker_delta0_le (i : ℕ) :
   classical
   intro z hz
 
-  simp only [GradedModule.delta0, LinearMap.mem_ker, LinearMap.coe_mk, AddHom.coe_mk] at hz
+  simp only [LinearMap.mem_ker, LinearMap.coe_mk, AddHom.coe_mk] at hz
 
   obtain ⟨h', hh'⟩ := (Submodule.Quotient.mk_eq_zero _).mp hz
   simp only [Submodule.coe_subtype] at hh'
@@ -191,7 +196,7 @@ theorem GradedModule.delta0_vanish_on_bdry (j : ℕ)
   obtain ⟨_, _, _, hany⟩ :=
     Classical.choose_spec (GradedModule.snake_data σ (j + 1) z)
   obtain ⟨h, hh⟩ := hany _ hπf
-  simp only [GradedModule.delta0, LinearMap.coe_mk, AddHom.coe_mk]
+  simp only [GradedModule.delta0, AddHom.coe_mk]
   refine (Submodule.Quotient.mk_eq_zero _).mpr ⟨h,
     GradedModule.iotaC_injective σ (j + 2) ?_⟩
   have hsq : (GradedModule.d σ.F (j + 1)) ((GradedModule.d σ.F j) w') = 0 := by
@@ -239,7 +244,7 @@ theorem GradedModule.Presentation.finite_H_of_ses' [IsNoetherianRing R] (i : ℕ
     intro z hz
     obtain ⟨w, rfl⟩ := Submodule.Quotient.mk_surjective _ z
     have hw0 : GradedModule.delta0 σ (j + 1) w = 0 := by
-      simp [Submodule.liftQ_apply] at hz
+      simp at hz
       exact hz
     obtain ⟨f', hf'⟩ := GradedModule.ker_delta0_le σ (j + 1) (LinearMap.mem_ker.mpr hw0)
     exact ⟨Submodule.Quotient.mk f', congrArg Submodule.Quotient.mk hf'⟩

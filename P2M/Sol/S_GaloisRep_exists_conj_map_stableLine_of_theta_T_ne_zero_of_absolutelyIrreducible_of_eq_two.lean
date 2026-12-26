@@ -1,23 +1,25 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_GaloisRep_FrobeniusPowerDense
-import Definitions.Def_ModularCurve_JZeroTorsionFinite
-import Theorems.Thm_ModularCurve_exists_ordinaryFiltration_heckeTorsion_jZero_of_heckeGen_notMem_of_ne_two
-import Theorems.Thm_ModularCurve_exists_isMaximal_heckeTorsion_jZero_ne_bot_of_ringHom_heckeAlgebra_two
-import Theorems.Thm_ModularCurve_exists_blrDecomposition_heckeTorsion_of_span_eq_top_of_frobeniusQuadratic_of_dense
-import Theorems.Thm_ModularCurve_frobeniusQuadratic_JZero
-import Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
-import Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
-import Theorems.Thm_ModularCurve_mTorsionGaloisRep_jZero_galoisFactorsThroughFiniteLevel
-import Theorems.Thm_ModularCurve_jZeroTorsionFinite
-import Theorems.Thm_FrobeniusDensity_frobeniusPowerDense_of_le_ker
-import Theorems.Thm_GaloisRep_det_eq_pow_of_forall_rootsOfUnity_of_det_frobenius_eq_pow
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
-import Theorems.Thm_Representation_exists_map_eq_conj_and_span_range_eq_top_of_charpoly_coeff_mem_range_of_finite_fin_two
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_GaloisRep_FrobeniusPowerDense
+public import Definitions.Def_ModularCurve_JZeroTorsionFinite
+public import Theorems.Thm_ModularCurve_exists_ordinaryFiltration_heckeTorsion_jZero_of_heckeGen_notMem_of_ne_two
+public import Theorems.Thm_ModularCurve_exists_isMaximal_heckeTorsion_jZero_ne_bot_of_ringHom_heckeAlgebra_two
+public import Theorems.Thm_ModularCurve_exists_blrDecomposition_heckeTorsion_of_span_eq_top_of_frobeniusQuadratic_of_dense
+public import Theorems.Thm_ModularCurve_frobeniusQuadratic_JZero
+public import Theorems.Thm_ModularCurve_mTorsionGaloisRep_jZero_galoisFactorsThroughFiniteLevel
+public import Theorems.Thm_ModularCurve_jZeroTorsionFinite
+public import Theorems.Thm_FrobeniusDensity_frobeniusPowerDense_of_le_ker
+public import Theorems.Thm_GaloisRep_det_eq_pow_of_forall_rootsOfUnity_of_det_frobenius_eq_pow
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
+public import Theorems.Thm_Representation_exists_map_eq_conj_and_span_range_eq_top_of_charpoly_coeff_mem_range_of_finite_fin_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_conj_map_stableLine_of_theta_T_ne_zero_of_absolutelyIrreducible_of_eq_two
 attribute [-instance] ValuationSubring.instIsAlgClosedResidueField AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.instIsDomainTensorProduct ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
 attribute [-instance] ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.instIsScalarTowerJAdjoin FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par HeckeEis.instFiniteIndexHeckeUpper WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite
@@ -125,7 +127,7 @@ private theorem frobeniusPowerDense_ker_inf_fixingSubgroup
     rw [mem_fixingSubgroup_iff]
     intro y hy
     have h := congrArg (fun f => ((f ⟨y, hy⟩ : heckeTorsion J 𝔪) : J)) hσ1
-    simpa using h
+    exact h
 
 private theorem charpoly_coeff_mem_of_frobenius {K : Type} [Field K] (R : Subring K)
     (ρ : Γ →* GL (Fin 2) K) (hfin : GaloisFactorsThroughFiniteLevel ρ) (S : Finset ℕ)
@@ -163,7 +165,7 @@ private theorem charpoly_coeff_mem_of_frobenius {K : Type} [Field K] (R : Subrin
     · have h2 : q.coeff 2 = 1 := by simp [hq]
       rw [h2]
       exact R.one_mem
-    · have h3 : q.coeff (i + 3) = 0 := by simp [hq, Polynomial.coeff_X_pow]
+    · have h3 : q.coeff (i + 3) = 0 := by simp [hq]
       rw [h3]
       exact R.zero_mem
 
@@ -232,7 +234,7 @@ private theorem mem_span_of_mulVec_eq_smul {k : Type} [Field k] (A : Matrix (Fin
       ext a b
       have h := congrFun (hall (Pi.single b 1)) a
       rw [Matrix.mulVec_single] at h
-      simpa [Matrix.one_apply, Pi.single_apply, eq_comm] using h
+      simpa [Matrix.one_apply, Pi.single_apply] using h
     have hd : A.det = c * c := by
       rw [hA, Matrix.det_smul, Matrix.det_one, Fintype.card_fin, mul_one, sq]
     exact hcc (hd.symm.trans hdet)
@@ -340,14 +342,14 @@ private theorem mulVec_map_mem_span_of_forall {k K : Type} [CommRing k] [CommRin
     have h := map_mem_span_singleton ι (hB (fun l => if j = l then (1 : k) else 0))
     have hδ : (fun l => if j = l then (1 : K) else 0) = ι ∘ (fun l => if j = l then (1 : k) else 0) := by
       funext l
-      by_cases hjl : j = l <;> simp [hjl]
+      by_cases hjl : j = l <;> simp
     convert h using 1
     funext i
     rw [hδ, ← RingHom.map_mulVec]
   rw [pi_eq_sum_univ u, ← Matrix.mulVecLin_apply, map_sum]
   refine Submodule.sum_mem _ (fun j _ => ?_)
   rw [map_smul]
-  exact Submodule.smul_mem _ _ (by simpa using hbasis j)
+  exact Submodule.smul_mem _ _ (hbasis j)
 
 private theorem natCast_two_mul_two_ne_two {F : Type} [Field F] (p : ℕ) [Fact p.Prime] [CharP F p] (hp2 : p ≠ 2) :
     ((2 : ℕ) : F) * ((2 : ℕ) : F) ≠ ((2 : ℕ) : F) := by
@@ -356,7 +358,7 @@ private theorem natCast_two_mul_two_ne_two {F : Type} [Field F] (p : ℕ) [Fact 
   have h' : ((2 * 2 - 2 : ℕ) : F) = 0 := by
     rw [Nat.cast_sub (by norm_num), h, sub_self]
   have hdvd : p ∣ 2 * 2 - 2 := (CharP.cast_eq_zero_iff F p _).mp h'
-  exact hp2 ((Nat.prime_dvd_prime_iff_eq (Fact.out : p.Prime) Nat.prime_two).mp (by simpa using hdvd))
+  exact hp2 ((Nat.prime_dvd_prime_iff_eq (Fact.out : p.Prime) Nat.prime_two).mp (hdvd))
 
 private theorem natCast_two_fact_map {A B : Type} [CommRing A] [CommRing B] (f : A →+* B) (hf : Function.Injective f)
     (h : ((2 : ℕ) : A) * ((2 : ℕ) : A) ≠ ((2 : ℕ) : A)) : ((2 : ℕ) : B) * ((2 : ℕ) : B) ≠ ((2 : ℕ) : B) := by
@@ -632,7 +634,7 @@ theorem solution
 
   have hρ'm : ∀ σ, (ρ' σ).val = (ρ₀m σ).map ι := by
     intro σ
-    simp only [ρ₀m, MonoidHom.comp_apply, Units.coeHom_apply]
+    simp only [ρ₀m, Units.coeHom_apply]
     exact hρ' σ
   have hL' := WeightTwoOrdinaryLine.exists_line_map ι hιinj p (⇑ρ₀m) (fun σ => (ρ' σ).val) hρ'm P _ _
     (hι p Fact.out hpN hpS) v hv0 hv₂ hv₃ hv₄ hv₅

@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import Theorems.Thm_AlgebraicGeometry_Scheme_existsUnique_section_algebraMap_germ_eq_of_forall_mem_range
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_mem_and_sub_algebraMap_appLE_mem_nonunits_pointEquivPlace
-import Theorems.Thm_AlgebraicCurve_CurveModel_surjective_and_eq_genericPoint_or_isClosed_singleton_of_isIso_stalkMap
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_eq_of_appLE_eq_and_exists_appLE_eq_of_ringHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import Theorems.Thm_AlgebraicGeometry_Scheme_existsUnique_section_algebraMap_germ_eq_of_forall_mem_range
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_mem_and_sub_algebraMap_appLE_mem_nonunits_pointEquivPlace
+public import Theorems.Thm_AlgebraicCurve_CurveModel_surjective_and_eq_genericPoint_or_isClosed_singleton_of_isIso_stalkMap
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
+public import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_eq_of_appLE_eq_and_exists_appLE_eq_of_ringHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_exists_opens_hom_comp_eq_of_existsUnique_evalAt_eq_appLE
 
 set_option autoImplicit false
@@ -216,7 +221,7 @@ theorem val_fromSpec {M : Scheme.{0}} {U : M.Opens} (hU : IsAffineOpen U)
   have e1 : (Spec (M.presheaf.obj (op U))).presheaf.map (eqToHom hU.fromSpec_preimage_self).op ≫
       (Spec.map σ).appLE (hU.fromSpec ⁻¹ᵁ U) ⊤ h = (Spec.map σ).appTop := by
     rw [Scheme.Hom.map_appLE]
-    simp [Scheme.Hom.appLE, Scheme.Hom.appTop]
+    simp [Scheme.Hom.appLE]
   have key : (((Scheme.ΓSpecIso (M.presheaf.obj (op U))).inv ≫
       (Spec (M.presheaf.obj (op U))).presheaf.map (eqToHom hU.fromSpec_preimage_self).op) ≫
         (Spec.map σ).appLE (hU.fromSpec ⁻¹ᵁ U) ⊤ h) ≫ (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom = σ := by
@@ -224,14 +229,14 @@ theorem val_fromSpec {M : Scheme.{0}} {U : M.Opens} (hU : IsAffineOpen U)
     rw [← Category.assoc ((Spec (M.presheaf.obj (op U))).presheaf.map _), e1, Scheme.ΓSpecIso_naturality]
     erw [Iso.inv_hom_id_assoc]
   have := congrFun (congrArg (fun k => (CommRingCat.Hom.hom k : _ → _)) key) a
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at this
+  simp only [RingHom.coe_comp, Function.comp_apply] at this
   exact this
 
 theorem fromSpec_comp_eq_SpecMap {Y : Scheme.{0}} {R : CommRingCat.{0}} (pY : Y ⟶ Spec R) (U : Y.Opens) (hU : IsAffineOpen U) :
     hU.fromSpec ≫ pY = Spec.map ((Scheme.ΓSpecIso R).inv ≫ pY.appLE ⊤ U le_top) := by
   rw [hom_eq_toSpecΓ (hU.fromSpec ≫ pY)]
   rw [← hU.isoSpec_inv_ι]
-  simp only [Scheme.Hom.comp_appTop, Category.assoc, IsAffineOpen.isoSpec_inv_appTop, Scheme.Opens.ι_appTop]
+  simp only [Scheme.Hom.comp_appTop, Category.assoc, IsAffineOpen.isoSpec_inv_appTop]
 
   rw [← SpecMap_ΓSpecIso_hom, ← Spec.map_comp]
   congr 1
@@ -332,7 +337,7 @@ theorem exists_hom_piece (U : Y.Opens) (hU : IsAffineOpen U)
   let σ : Γ(Y, U) ⟶ CommRingCat.of ℂ :=
     CommRingCat.ofHom Θ' ≫ q.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom
   have hqW : q ≫ W = Spec.map σ ≫ hU.fromSpec := by
-    simp only [W, σ, ← Category.assoc]
+    simp only [W, ← Category.assoc]
     congr 1
     rw [Scheme.toSpecΓ_naturality, ← SpecMap_ΓSpecIso_hom, Category.assoc, ← Spec.map_comp, ← Spec.map_comp]
     rfl

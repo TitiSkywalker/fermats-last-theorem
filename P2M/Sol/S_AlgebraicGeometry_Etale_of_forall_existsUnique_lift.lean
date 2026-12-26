@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Etale_of_forall_existsUnique_lift
 
 set_option autoImplicit false
@@ -61,11 +67,11 @@ theorem formallySmooth_appLE {U : Y.Opens} (hU : IsAffineOpen U) {V : X.Opens} (
 
   let φ : B →+* B ⧸ I := Ideal.Quotient.mk I
   have hφ : Function.Surjective φ := Ideal.Quotient.mk_surjective
-  have hker : RingHom.ker φ ^ 2 = ⊥ := by simpa [φ, Ideal.mk_ker] using hI
+  have hker : RingHom.ker φ ^ 2 = ⊥ := by simpa [φ] using hI
   let a : Spec (CommRingCat.of (B ⧸ I)) ⟶ X := Spec.map (CommRingCat.ofHom g.toRingHom) ≫ hV.fromSpec
   let b : Spec (CommRingCat.of B) ⟶ Y := Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, U) B)) ≫ hU.fromSpec
   have hsq : a ≫ f = Spec.map (CommRingCat.ofHom φ) ≫ b := by
-    simp only [a, b, Category.assoc]
+    simp only [a, Category.assoc]
     rw [← IsAffineOpen.SpecMap_appLE_fromSpec f hU hV e, ← Spec.map_comp_assoc, ← Spec.map_comp_assoc]
     congr 2
     rw [← CommRingCat.ofHom_comp]

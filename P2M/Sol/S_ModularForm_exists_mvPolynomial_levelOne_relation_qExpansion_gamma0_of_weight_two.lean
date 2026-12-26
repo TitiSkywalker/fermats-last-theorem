@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_TateFormal
-import Theorems.Thm_ModularForm_heckeU_add_slash_fricke_eq_zero
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
-import Theorems.Thm_ModularForm_exists_isWeightedHomogeneous_aeval_eq_of_map_eq_qExpansion_levelOne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_TateFormal
+public import Theorems.Thm_ModularForm_heckeU_add_slash_fricke_eq_zero
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+public import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
+public import Theorems.Thm_ModularForm_exists_isWeightedHomogeneous_aeval_eq_of_map_eq_qExpansion_levelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_mvPolynomial_levelOne_relation_qExpansion_gamma0_of_weight_two
 
 set_option autoImplicit false
@@ -32,16 +37,16 @@ def psumF (ρ : σ → A) (k : ℕ) : A := ∑ i, ρ i ^ k
 
 theorem aeval_psum (ρ : σ → A) (k : ℕ) :
     MvPolynomial.aeval ρ (MvPolynomial.psum σ ℤ k) = psumF ρ k := by
-  simp [MvPolynomial.psum, psumF, map_sum]
+  simp [MvPolynomial.psum, psumF]
 
 @[scoped simp] theorem esymmF_zero (ρ : σ → A) : esymmF ρ 0 = 1 := by
-  simp [esymmF, MvPolynomial.esymm_zero]
+  simp [esymmF]
 
 theorem newton [DecidableEq σ] (ρ : σ → A) (k : ℕ) :
     (k : A) * esymmF ρ k = (-1) ^ (k + 1) *
       ∑ a ∈ Finset.HasAntidiagonal.antidiagonal k with a.1 < k, (-1) ^ a.1 * esymmF ρ a.1 * psumF ρ a.2 := by
   have := congrArg (MvPolynomial.aeval ρ) (MvPolynomial.mul_esymm_eq_sum σ ℤ k)
-  simpa [esymmF, aeval_psum, map_sum, map_mul, map_pow, map_neg] using this
+  simpa [esymmF, aeval_psum, map_mul, map_pow, map_neg] using this
 
 theorem esymmF_eq_multiset_esymm (ρ : σ → A) (k : ℕ) :
     esymmF ρ k = ((Finset.univ : Finset σ).val.map ρ).esymm k :=
@@ -63,7 +68,7 @@ theorem newton_unique {A : Type*} [CommRing A] (x y s : ℕ → A)
       rw [hx, hy]
       congr 1
       refine Finset.sum_congr rfl fun a ha ↦ ?_
-      simp only [Finset.mem_filter, Finset.HasAntidiagonal.mem_antidiagonal] at ha
+      simp only [Finset.mem_filter] at ha
       rw [ih a.1 ha.2]
 
 end Newton
@@ -83,7 +88,7 @@ def Useries (p : ℕ) (D : PowerSeries R) : PowerSeries R :=
 
 theorem map_Useries (f : R →+* S) (p : ℕ) (D : PowerSeries R) :
     (Useries p D).map f = Useries p (D.map f) := by
-  ext n; simp [coeff_map]
+  ext n; simp
 
 theorem sum_rescale_eq {K : Type*} [Field K] {p : ℕ} (hp : p.Prime) {ζ : K}
     (hζ : IsPrimitiveRoot ζ p) (D : PowerSeries K) :
@@ -146,7 +151,7 @@ theorem fricke_mul_mapGL (p : ℕ) (W : GL (Fin 2) ℝ)
   rw [Units.val_mul, Units.val_mul, hW, Matrix.SpecialLinearGroup.mapGL_coe_matrix,
     Matrix.SpecialLinearGroup.mapGL_coe_matrix]
   fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, frickeConj] <;> linarith [hc]
+    simp [Matrix.mul_apply, frickeConj] <;> linarith [hc]
 
 open ConjAct Pointwise in
 theorem le_conj (p : ℕ) (W : GL (Fin 2) ℝ)
@@ -277,14 +282,14 @@ theorem pow_slash_fricke (h : ModularForm (Γ p) 2) (b : ℕ) :
       (p : ℂ) ^ b • (⇑(kForm p h)) ^ (b + 1) := by
   induction b with
   | zero =>
-    simp only [zero_add, pow_one, Nat.cast_one, mul_one, pow_zero, one_smul]
+    simp only [zero_add, pow_one, Nat.cast_one, pow_zero, one_smul]
     rfl
   | succ b ih =>
     have hw : (2 : ℤ) * ((b + 1 + 1 : ℕ) : ℤ) = 2 * ((b + 1 : ℕ) : ℤ) + 2 := by push_cast; ring
     rw [pow_succ, hw, ModularForm.mul_slash, ih, abs_det_fricke, ← kForm_eq_slash,
       pow_succ _ (b + 1), pow_succ]
     ext τ
-    simp only [Pi.smul_apply, Pi.mul_apply, smul_eq_mul, Complex.real_smul]
+    simp only [Pi.smul_apply, Pi.mul_apply, Complex.real_smul]
     push_cast
     ring
 
@@ -404,7 +409,7 @@ theorem hasSum_twist {D : PowerSeries ℂ} {g : ℍ → ℂ}
       exact hm ⟨c, mul_comm c p⟩)).2 h1
   convert h3 using 1
   funext n
-  simp only [Function.comp_apply, smul_eq_mul, hq]
+  simp only [Function.comp_apply, hq]
   rw [if_pos ⟨n, mul_comm n p⟩, pow_mul', qParam_p_pow]
   ring
 
@@ -420,7 +425,7 @@ theorem qExpansion_psumF (h : ModularForm (Γ p) 2) {B : PowerSeries ℤ}
     intro τ
     have := (hasSum_of_isMF (h.pow b) hΓ τ).mul_left ((p : ℂ) ^ b)
     rw [ModularForm.qExpansion_pow one_pos hΓ, ← hB, ← map_pow] at this
-    simp only [PowerSeries.coeff_map, eq_intCast, ModularForm.coe_pow, Pi.pow_apply] at this
+    simp only [PowerSeries.coeff_map, eq_intCast, ModularForm.coe_pow] at this
     convert this using 1 <;> try rfl
     · funext m; simp only [smul_eq_mul]; ring
     · simp [mul_pow]
@@ -444,7 +449,7 @@ theorem qExpansion_psumF (h : ModularForm (Γ p) 2) {B : PowerSeries ℤ}
   convert this using 1
   funext n
   simp only [Sser, map_add, map_nsmul, coeff_Useries, PowerSeries.coeff_map, eq_intCast]
-  simp only [smul_eq_mul, nsmul_eq_mul]
+  simp only [smul_eq_mul]
   push_cast
   ring
 
@@ -585,7 +590,7 @@ theorem val_Wp_mul_val_Wp :
       !![-(p : ℝ), 0; 0, -(p : ℝ)] := by
   rw [coe_fricke]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem val_Wp_mul_Wp :
     ((Wp p * Wp p : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![-(p : ℝ), 0; 0, -(p : ℝ)] := by
@@ -609,7 +614,7 @@ theorem slash_Wp_mul_Wp (f : ℍ → ℂ) : f ∣[(2 : ℤ)] (Wp p * Wp p) = f :
   have hσ : UpperHalfPlane.σ (Wp p * Wp p) = .refl ℝ ℂ := by
     rw [UpperHalfPlane.σ, if_pos (det_Wp_mul_Wp_pos p)]
   have hden : UpperHalfPlane.denom (Wp p * Wp p) τ = -(p : ℂ) := by
-    simp [UpperHalfPlane.denom, Units.val_mul, val_Wp_mul_val_Wp]
+    simp [UpperHalfPlane.denom, val_Wp_mul_val_Wp]
   have hp' : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (p_ne_zero p)
   rw [ModularForm.slash_apply, hσ, Wp_mul_Wp_smul, hden, det_Wp_mul_Wp]
   simp only [ContinuousAlgEquiv.refl_apply]
@@ -648,7 +653,7 @@ theorem vieta (ρ : σ → A) (i₀ : σ) :
   rw [← h0]
   refine Finset.sum_congr rfl fun r _ ↦ ?_
   rw [esymmF_eq_multiset_esymm, ← hs]
-  simp [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C, Polynomial.eval_X, mul_assoc]
+  simp [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X, mul_assoc]
 
 end Vieta
 
@@ -677,7 +682,7 @@ theorem map_aeval_pair_rat {A B' : Type*} [CommRing A] [CommRing B'] [Algebra �
   · rename_i P Q hP hQ
     simp only [map_add, hP, hQ]
   · rename_i P i hP
-    simp only [map_mul, MvPolynomial.aeval_X, hP]
+    simp only [map_mul, MvPolynomial.aeval_X]
     congr 1
     fin_cases i <;> rfl
 
@@ -795,8 +800,8 @@ theorem main_rat (h : ModularForm (Γ p) 2) {B : PowerSeries ℤ}
   · intro r
     by_cases hr : r = 0
     · subst hr
-      simpa using MvPolynomial.isWeightedHomogeneous_one ℚ (![4, 6] : Fin 2 → ℕ)
-    · simp only [hr, if_false]
+      exact MvPolynomial.isWeightedHomogeneous_one ℚ (![4, 6] : Fin 2 → ℕ)
+    · simp only [hr]
       exact hΦh r
   ·
     have hterm : ∀ r : ℕ,
@@ -808,7 +813,7 @@ theorem main_rat (h : ModularForm (Γ p) 2) {B : PowerSeries ℤ}
       by_cases hr0 : r = 0
       · subst hr0
         simp [Phi_zero]
-      · simp only [hr0, if_false]
+      · simp only [hr0]
         rw [map_aeval_pair_rat (PowerSeries.map (algebraMap ℚ ℂ)), PowerSeries.map_expand,
           PowerSeries.map_expand, ← hΦev r, map_aeval_pair_rat (PowerSeries.map (algebraMap ℚ ℂ))]
         exact (map_aeval_pair_rat (PowerSeries.expand p (p_ne_zero p) :
@@ -861,7 +866,7 @@ theorem main_int (h : ModularForm (Γ p) 2) {B : PowerSeries ℤ}
     simp
   have hP0 : P 0 = MvPolynomial.C c := by
     have h0 : (0 : ℕ) ∈ N := by simp [hN]
-    simp only [P, Q', if_true, mul_one]
+    simp only [P, Q', if_true]
     rw [← hcD 0 h0]
     simp [d']
   refine ⟨c, P, hc, hP0, fun r ↦ ?_, ?_⟩

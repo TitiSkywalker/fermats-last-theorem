@@ -1,5 +1,10 @@
-import Mathlib.NumberTheory.NumberField.AdeleRing
-import Mathlib.Topology.Algebra.Module.ModuleTopology
+module
+public import Mathlib.NumberTheory.NumberField.AdeleRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace M4aHerbrand.Bridge
 

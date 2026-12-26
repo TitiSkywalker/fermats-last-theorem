@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff
-import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_HopfAlgebra_rational_separating_dense_algHom_algebraicClosure_of_forall_ringEquiv_apply_eq
-import Theorems.Thm_HopfAlgebra_ringHom_ratLocalizedAt_eq_of_forall_sub_mem_span_of_natCard_algHom_eq_of_ne_two
-import Theorems.Thm_RingHom_existsUnique_apply_eq_of_completeOrthogonalIdempotents_of_corner_denominators
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff
+public import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Theorems.Thm_HopfAlgebra_rational_separating_dense_algHom_algebraicClosure_of_forall_ringEquiv_apply_eq
+public import Theorems.Thm_HopfAlgebra_ringHom_ratLocalizedAt_eq_of_forall_sub_mem_span_of_natCard_algHom_eq_of_ne_two
+public import Theorems.Thm_RingHom_existsUnique_apply_eq_of_completeOrthogonalIdempotents_of_corner_denominators
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_completeOrthogonalIdempotents_zmod_of_natCard_algHom_eq_of_ne_two
 
 open scoped TensorProduct
@@ -293,7 +298,7 @@ theorem isCoprime_P (ψ ψ' : Pt K) (hne : ψ ≠ ψ') :
       rw [sub_sub_sub_cancel_left] at this
       simpa using this
     have haa'Z : (a - a' : ℤ) ∈ Ideal.span {(ℓ : ℤ)} := by
-      rw [← hcomap, Ideal.mem_comap]; simpa using haa'
+      rw [← hcomap, Ideal.mem_comap]; exact haa'
     obtain ⟨t, ht⟩ := Ideal.mem_span_singleton'.mp haa'Z
     have haa'L : ((a : GaloisRep.ratLocalizedAt ℓ)) - a' ∈
         Ideal.span {(ℓ : GaloisRep.ratLocalizedAt ℓ)} := by
@@ -366,7 +371,7 @@ theorem pt_injective : Function.Injective (pt (K := K) hq) := (pt_bijective hq).
 
 theorem toConv_pt_add (a b : ZMod q) :
     toConv (pt hq (a + b)) = toConv (pt hq a) * toConv (pt (K := K) hq b) := by
-  simp only [pt, unitsEquivPt, Equiv.coe_fn_mk, toConv_ofConv, ofAdd_add, map_mul, Units.val_mul]
+  simp only [pt, unitsEquivPt, Equiv.coe_fn_mk, ofAdd_add, map_mul, Units.val_mul]
 
 theorem toConv_pt_zero : toConv (pt (K := K) hq 0) = 1 := by
   simp only [pt, unitsEquivPt, Equiv.coe_fn_mk, toConv_ofConv, ofAdd_zero, map_one, Units.val_one]
@@ -528,7 +533,7 @@ def pairChar (ψ ψ' : Pt K) : KK K →ₐ[ℤ] ℚ :=
 
 theorem pairChar_tmul (ψ ψ' : Pt K) (k k' : K) :
     pairChar hrat ψ ψ' (tmulKK k k') = ψ₀ hrat ψ k * ψ₀ hrat ψ' k' := by
-  simp [pairChar, tmulKK]
+  simp [pairChar]
 
 theorem convMul_χQ_apply (ψ ψ' : Pt K) (k : K) :
     (χQ hrat ψ * χQ hrat ψ') k = pairChar hrat ψ ψ' (Coalgebra.comul (R := ℤ) k) :=
@@ -638,7 +643,7 @@ include hc hε in
 theorem ψ₀_g (a b : ZMod q) (n : ℕ) :
     ψ₀ hrat (pt hq b) (g hq ε w a n) = if b = a then (((d a : ℚ)) ^ n)⁻¹ else 0 := by
   rw [g, map_mul, map_pow, ψ₀_pt_e hrat hq hε, hc.val]
-  split_ifs <;> simp [inv_pow]
+  split_ifs <;> simp
 
 include hc hε hsep in
 theorem pow_mul_g (a : ZMod q) (n j : ℕ) :

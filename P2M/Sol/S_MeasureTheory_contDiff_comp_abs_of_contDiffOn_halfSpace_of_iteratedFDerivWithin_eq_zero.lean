@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_contDiff_comp_abs_of_contDiffOn_halfSpace_of_iteratedFDerivWithin_eq_zero
 
 set_option autoImplicit false
@@ -113,7 +119,7 @@ theorem solution
             (show x ∈ {p : E × ℝ | p.2 < 0} from hlt)) fun p hp => show p.2 ≤ 0 from le_of_lt hp
         exact ((h2 x hx).hasFDerivAt hn).hasFDerivWithinAt
       · have hu : H ∪ H' = univ := by
-          ext p; simp only [mem_union, hH, hH', mem_setOf_eq, mem_univ, iff_true]; exact le_total _ _
+          ext p; simp only [mem_union, hH, mem_setOf_eq, mem_univ, iff_true]; exact le_total _ _
         rw [← hu]
         exact (h1 x (le_of_eq heq.symm)).union (h2 x (le_of_eq heq))
       · have hx : x ∈ H := le_of_lt hgt
@@ -123,7 +129,7 @@ theorem solution
         exact ((h1 x hx).hasFDerivAt hn).hasFDerivWithinAt
     · intro m hm
       have hu : H ∪ H' = univ := by
-        ext p; simp only [mem_union, hH, hH', mem_setOf_eq, mem_univ, iff_true]; exact le_total _ _
+        ext p; simp only [mem_union, hH, mem_setOf_eq, mem_univ, iff_true]; exact le_total _ _
       rw [← hu]
       refine ContinuousOn.union_of_isClosed ?_ ?_ hHc hH'c
       · exact (hP.cont m hm).congr (fun y hy => by show Q y m = P y m; rw [hQH y hy])

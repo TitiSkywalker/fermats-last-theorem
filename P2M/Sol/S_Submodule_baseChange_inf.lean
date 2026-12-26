@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_baseChange_inf
 
 set_option autoImplicit false
@@ -57,7 +63,7 @@ theorem solution
       induction z using TensorProduct.induction_on with
       | zero => simp only [map_zero]; rfl
       | tmul a m =>
-          simp only [LinearMap.baseChange_tmul, π, LinearMap.prod_apply, e]
+          simp only [LinearMap.baseChange_tmul, LinearMap.prod_apply, e]
           exact TensorProduct.prodRight_tmul ..
       | add z₁ z₂ h₁ h₂ => rw [map_add, map_add, h₁, h₂, map_add, map_add, Prod.mk_add_mk]
     apply e.injective

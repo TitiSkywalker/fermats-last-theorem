@@ -1,11 +1,15 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_weylIntertwiningIntegrand_finiteAdeleSlice_integrable_of_re_gt_half
 
 set_option autoImplicit false
@@ -349,7 +353,7 @@ theorem borelDiagSnd_bFactor (h : SelRel ε y z x) : borelDiagSnd ⟨bFactor h, 
 theorem mMat_mul_mInvMat (h : SelRel ε y z x) : mMat ε z x * mInvMat ε z x = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [mMat, mInvMat, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [mMat, mInvMat, Matrix.mul_apply]
   · linear_combination (4 - (2 * ε - 1) * x + (2 * ε - 1) * z) * h.idem
   · ring
   · ring
@@ -425,7 +429,7 @@ theorem coe_adelicWeyl_mul_unipotent (u : 𝔸) :
   have hw : ((adelicWeyl (𝓞 F) F : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) 𝔸) = !![0, 1; 1, 0] := by
     ext i j
     rw [adelicWeyl, globalPoints_apply]
-    fin_cases i <;> fin_cases j <;> simp [gl2Weyl]
+    fin_cases i <;> fin_cases j <;> simp
   rw [hw]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
@@ -1140,7 +1144,7 @@ theorem measure_addSubgroup_eq_relIndex_mul [MeasurableSpace (FiniteAdeleRing (�
   have hcard : Nat.card s = A.relIndex B := hs.card_left
   have hcover : (B : Set 𝔸f) = ⋃ c : s, ((c : B) : 𝔸f) +ᵥ (A : Set 𝔸f) := by
     ext b
-    simp only [Set.mem_iUnion, Set.mem_vadd_set, SetLike.mem_coe]
+    simp only [Set.mem_iUnion, SetLike.mem_coe]
     constructor
     · intro hb
       have hmem : (⟨b, hb⟩ : B) ∈ (Set.univ : Set B) := Set.mem_univ _

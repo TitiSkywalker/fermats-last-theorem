@@ -1,8 +1,13 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRep_ratLocalizedAt_isUnit_iff
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_isUnit_iff
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_toProjective_isElliptic_map_of_isGoodPrimeFor
 
 set_option autoImplicit false

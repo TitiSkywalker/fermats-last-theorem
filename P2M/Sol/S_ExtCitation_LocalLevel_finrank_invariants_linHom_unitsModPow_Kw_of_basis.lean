@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Definitions.Def_LocalRing_PrincipalUnits
-import Theorems.Thm_IsLocalRing_finrank_invariants_linHom_fieldUnits_modPow_eq
-import Theorems.Thm_ExtCitation_LocalLevel_algEquiv_apply_mem_Rw_iff
-import Theorems.Thm_ExtCitation_LocalLevel_index_toAddSubgroup_maximalIdeal_pow_Rw
-import Theorems.Thm_ExtCitation_LocalLevel_finiteIndex_toAddSubgroup_span_pow_Rw
-import Theorems.Thm_ExtCitation_LocalLevel_exists_ramification_principalUnits_Rw
-import Theorems.Thm_ExtCitation_LocalLevel_index_principalUnits_Rw
-import Theorems.Thm_ExtCitation_LocalLevel_exists_valuation_units_Kw
-import Theorems.Thm_ExtCitation_LocalLevel_mem_Rw_iff_isIntegral
-import Theorems.Thm_ExtCitation_LocalLevel_exists_pow_smul_mem_span_of_linearIndependent_of_mem_Rw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Definitions.Def_LocalRing_PrincipalUnits
+public import Theorems.Thm_IsLocalRing_finrank_invariants_linHom_fieldUnits_modPow_eq
+public import Theorems.Thm_ExtCitation_LocalLevel_algEquiv_apply_mem_Rw_iff
+public import Theorems.Thm_ExtCitation_LocalLevel_index_toAddSubgroup_maximalIdeal_pow_Rw
+public import Theorems.Thm_ExtCitation_LocalLevel_finiteIndex_toAddSubgroup_span_pow_Rw
+public import Theorems.Thm_ExtCitation_LocalLevel_exists_ramification_principalUnits_Rw
+public import Theorems.Thm_ExtCitation_LocalLevel_index_principalUnits_Rw
+public import Theorems.Thm_ExtCitation_LocalLevel_exists_valuation_units_Kw
+public import Theorems.Thm_ExtCitation_LocalLevel_exists_pow_smul_mem_span_of_linearIndependent_of_mem_Rw
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_LocalLevel_finrank_invariants_linHom_unitsModPow_Kw_of_basis
 
 set_option autoImplicit false
@@ -180,7 +184,7 @@ theorem solution
     { toFun := fun d => Finsupp.lmapDomain (ZMod q) (ZMod q) (fun x : Δ × ι => (d * x.1, x.2))
       map_one' := by
         apply LinearMap.ext; intro c
-        simp only [one_mul, Prod.mk.eta, Finsupp.lmapDomain_apply, Module.End.one_apply]
+        simp only [one_mul, Prod.mk.eta, Finsupp.lmapDomain_apply]
         try exact Finsupp.mapDomain_id
       map_mul' := fun d d' => by
         apply LinearMap.ext; intro c

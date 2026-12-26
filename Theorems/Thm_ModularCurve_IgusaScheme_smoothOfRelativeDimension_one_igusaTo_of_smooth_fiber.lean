@@ -1,8 +1,13 @@
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_GaloisRep_Flat
-import Mathlib.AlgebraicGeometry.Morphisms.SmoothFiber
-import P2M.Util
-import P2M.Sol.S_ModularCurve_IgusaScheme_smoothOfRelativeDimension_one_igusaTo_of_smooth_fiber
+module
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Mathlib.AlgebraicGeometry.Morphisms.SmoothFiber
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_IgusaScheme_smoothOfRelativeDimension_one_igusaTo_of_smooth_fiber
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ModularCurve ModularCurve.IgusaScheme
 

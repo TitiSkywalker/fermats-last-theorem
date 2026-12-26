@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_CuspForm_vadd_inv_pow_eq_of_slash_heckeDiagMatrix_invariant
-import Theorems.Thm_CuspForm_eq_zero_of_forall_vadd_inv_pow_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_CuspForm_vadd_inv_pow_eq_of_slash_heckeDiagMatrix_invariant
+public import Theorems.Thm_CuspForm_eq_zero_of_forall_vadd_inv_pow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_eq_zero_of_coe_add_slash_heckeDiagMatrix_eq_zero
 attribute [-instance] Ihara.instGroupIharaAmalgam
 attribute [-simp] Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.coe_iota1 Ihara.coe_iota1SL Ihara.iota1Mat_apply_one_zero Ihara.iota1Mat_apply_zero_zero Ihara.iota1Mat_apply_zero_one Ihara.iota1Mat_apply_one_one Ihara.coe_iota0 Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway
@@ -28,4 +33,4 @@ theorem solution
     rw [← neg_eq_zero, ← hyδ, hy0]
     show ((⇑(0 : CuspForm ((Gamma0 R : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) k) : ℍ → ℂ) ∣[k] heckeDiagMatrix q') = 0
     rw [CuspForm.coe_zero, SlashAction.zero_slash]
-  exact DFunLike.ext x 0 (fun τ => by simpa using congrFun hx τ)
+  exact DFunLike.ext x 0 (fun τ => congrFun hx τ)

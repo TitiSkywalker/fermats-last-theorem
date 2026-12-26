@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_fin_of_isNoetherianRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_fin_of_isNoetherianRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_exists_notMem_and_forall_span_pair_map_eq_map_of_forall_exists_coeff_sub_mem
 
 set_option autoImplicit false
@@ -34,7 +39,7 @@ theorem constantCoeff_mem_of_mem_emm (𝔫 : Ideal R) {t : MvPowerSeries (Fin 2)
     · rw [Ideal.map_le_iff_le_comap]
       intro n hn
       simp only [Ideal.mem_comap, MvPowerSeries.algebraMap_apply, MvPowerSeries.constantCoeff_C,
-        Algebra.algebraMap_self, RingHom.id_apply]
+        RingHom.id_apply]
       exact hn
   exact h ht
 
@@ -55,7 +60,7 @@ theorem mem_mul_of_coeff_mem [IsNoetherianRing R] (J : Ideal (MvPowerSeries (Fin
   let E : Fin k → MvPowerSeries (Fin 2) R := fun l => show MvPowerSeries (Fin 2) R from fun d => u d l
   have hE : e = ∑ l, n l • E l := by
     ext d
-    simp only [map_sum, map_smul, smul_eq_mul]
+    simp only [map_sum, smul_eq_mul]
     rw [← hu d]
     refine Finset.sum_congr rfl fun l _ => ?_
     rw [mul_comm]
@@ -64,8 +69,7 @@ theorem mem_mul_of_coeff_mem [IsNoetherianRing R] (J : Ideal (MvPowerSeries (Fin
   haveI := hproj
   obtain ⟨s, hs⟩ := Module.projective_lifting_property
     (Ideal.Quotient.mkₐ R J).toLinearMap LinearMap.id (Ideal.Quotient.mkₐ_surjective R J)
-  have h2 : ∀ y, Ideal.Quotient.mk J (s y) = y := fun y => by
-    simpa using LinearMap.congr_fun hs y
+  have h2 : ∀ y, Ideal.Quotient.mk J (s y) = y := fun y => LinearMap.congr_fun hs y
   let π : MvPowerSeries (Fin 2) R →ₗ[R] MvPowerSeries (Fin 2) R :=
     LinearMap.id - s ∘ₗ (Ideal.Quotient.mkₐ R J).toLinearMap
   have hπJ : ∀ a, π a ∈ J := by

@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_AdelicLevel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_WhittakerModel_exists_finset_span_mod_unipotentCoinvariants_of_irreducible_admissible
 
@@ -41,7 +45,7 @@ theorem weyl_coe : ((weyl p : G) : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, 0] :=
 
 theorem unipotent_add (s t : F) : (unipotent s : G) * unipotent t = unipotent (s + t) := by
   exact Matrix.GeneralLinearGroup.ext fun i j => by
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, unipotent_coe, add_comm]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, unipotent_coe, add_comm]
 
 theorem unipotent_zero : (unipotent (0 : F) : G) = 1 := by
   exact Matrix.GeneralLinearGroup.ext fun i j => by
@@ -49,26 +53,26 @@ theorem unipotent_zero : (unipotent (0 : F) : G) = 1 := by
 
 theorem lowerUni_add (s t : F) : lowerUni p s * lowerUni p t = lowerUni p (s + t) := by
   exact Matrix.GeneralLinearGroup.ext fun i j => by
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, lowerUni_coe]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, lowerUni_coe]
 
 theorem diagU_mul (a d a' d' : (p.adicCompletion ℚ)ˣ) :
     diagU p a d * diagU p a' d' = diagU p (a * a') (d * d') := by
   exact Matrix.GeneralLinearGroup.ext fun i j => by
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, diagU_coe, Matrix.diagonal]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, diagU_coe]
 
 theorem diagU_one : diagU p 1 1 = 1 := by
   exact Matrix.GeneralLinearGroup.ext fun i j => by
-    fin_cases i <;> fin_cases j <;> simp [diagU_coe, Matrix.diagonal]
+    fin_cases i <;> fin_cases j <;> simp [diagU_coe]
 
 theorem diagU_mul_unipotent (a d : (p.adicCompletion ℚ)ˣ) (t : F) :
     diagU p a d * unipotent t = unipotent ((a : F) * t * ((d⁻¹ : (p.adicCompletion ℚ)ˣ) : F)) * diagU p a d := by
   exact Matrix.GeneralLinearGroup.ext fun i j => by
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, unipotent_coe, diagU_coe, Matrix.diagonal]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, unipotent_coe, diagU_coe]
 
 theorem lowerUni_mul_diagU (a d : (p.adicCompletion ℚ)ˣ) (c : F) :
     lowerUni p c * diagU p a d = diagU p a d * lowerUni p (c * (a : F) * ((d⁻¹ : (p.adicCompletion ℚ)ˣ) : F)) := by
   exact Matrix.GeneralLinearGroup.ext fun i j => by
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, lowerUni_coe, diagU_coe, Matrix.diagonal]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, lowerUni_coe, diagU_coe]
     field_simp
 
 theorem v_one_apply_le (i j : Fin 2) : 𝕧 ((1 : Matrix (Fin 2) (Fin 2) F) i j) ≤ 1 := by
@@ -114,7 +118,7 @@ theorem mem_Kc_zero_iff (g : G) : g ∈ Kc p 0 ↔
   have key : ∀ M : Matrix (Fin 2) (Fin 2) F,
       (∀ i j, 𝕧 ((M - 1) i j) ≤ WithZero.exp (-((0 : ℕ) : ℤ))) ↔ ∀ i j, 𝕧 (M i j) ≤ 1 := by
     intro M
-    simp only [Nat.cast_zero, neg_zero, WithZero.exp_zero, Matrix.sub_apply]
+    simp only [Nat.cast_zero, neg_zero, Matrix.sub_apply]
     constructor
     · intro h i j
       have := Valuation.map_add_le _ (h i j) (v_one_apply_le p i j)
@@ -140,7 +144,7 @@ private theorem C_isClopen_le {γ : WithZero (Multiplicative ℤ)} (hγ : γ ≠
   have h0 : (Valued.v : Valuation F (WithZero (Multiplicative ℤ))).restrict x₀ ≠ 0 := by
     rw [ne_eq, Valuation.restrict_eq_zero_iff, hx₀]; exact hγ
   have : {x : F | 𝕧 x ≤ γ} = {x : F | Valued.v.restrict x ≤ Valued.v.restrict x₀} := by
-    ext x; simp only [Set.mem_setOf_eq, Valuation.restrict_le_iff, hx₀]
+    ext x; simp only [Valuation.restrict_le_iff, hx₀]
   rw [this]
   exact Valued.isClopen_closedBall F h0
 
@@ -148,7 +152,7 @@ private theorem C_coe_congMonoid (n : ℕ) : (congMonoid p n : Set (Matrix (Fin 
     ⋂ i, ⋂ j, (fun M : Matrix (Fin 2) (Fin 2) F => (M - 1) i j) ⁻¹'
       {x : F | 𝕧 x ≤ WithZero.exp (-(n : ℤ))} := by
   ext M
-  simp only [Set.mem_iInter, Set.mem_preimage, Set.mem_setOf_eq]
+  simp only [Set.mem_iInter, Set.mem_preimage]
   rfl
 
 private theorem C_continuous_entry (i j : Fin 2) :
@@ -190,7 +194,7 @@ private theorem C_isCompact_congMonoid (n : ℕ) :
     hM'.trans (by rw [← WithZero.exp_zero, WithZero.exp_le_exp]; omega)
   have h2 : 𝕧 ((1 : Matrix (Fin 2) (Fin 2) F) i j) ≤ 1 := by
     rw [Matrix.one_apply]; split_ifs <;> simp
-  have : M i j = (M - 1) i j + (1 : Matrix (Fin 2) (Fin 2) F) i j := by simp [Matrix.sub_apply]
+  have : M i j = (M - 1) i j + (1 : Matrix (Fin 2) (Fin 2) F) i j := by simp
   show 𝕧 (M i j) ≤ 1
   rw [this]
   exact Valuation.map_add_le _ h1 h2
@@ -251,10 +255,10 @@ theorem conj_mem_Kc {n : ℕ} {k g : G} (hk : k ∈ Kc p 0) (hg : g ∈ Kc p n) 
     have h2 := v_mul_apply_le p h1 hk.2 i j
     simpa using h2
   constructor
-  · simpa [Matrix.GeneralLinearGroup.coe_mul] using key _ hg.1
+  · simpa using key _ hg.1
   · have : (k * g * k⁻¹)⁻¹ = k * g⁻¹ * k⁻¹ := by group
     rw [this]
-    simpa [Matrix.GeneralLinearGroup.coe_mul] using key _ hg.2
+    simpa using key _ hg.2
 
 theorem finite_quotient_Kc {n m : ℕ} (h : n ≤ m) :
     Finite (Kc p n ⧸ (Kc p m).subgroupOf (Kc p n)) := by
@@ -275,14 +279,14 @@ theorem diagU_inv_coe (a d : (p.adicCompletion ℚ)ˣ) :
       Matrix.diagonal ![((a⁻¹ : (p.adicCompletion ℚ)ˣ) : F), ((d⁻¹ : (p.adicCompletion ℚ)ˣ) : F)] := rfl
 
 theorem weyl_mul_weyl : weyl p * weyl p = 1 :=
-  Units.ext (by simp [weyl_coe, Matrix.one_fin_two, Matrix.mul_fin_two])
+  Units.ext (by simp [weyl_coe, Matrix.one_fin_two])
 
 theorem weyl_inv : (weyl p)⁻¹ = weyl p := inv_eq_of_mul_eq_one_right (weyl_mul_weyl p)
 
 theorem lowerUni_mem_Kc {n : ℕ} {c : F} (hc : 𝕧 c ≤ WithZero.exp (-(n : ℤ))) : lowerUni p c ∈ Kc p n := by
   rw [mem_Kc_iff, lowerUni_inv, lowerUni_coe, lowerUni_coe]
   refine ⟨?_, ?_⟩ <;> intro i j <;> fin_cases i <;> fin_cases j <;>
-    first | (simp [Matrix.one_fin_two]; done) | simpa [Matrix.one_fin_two] using hc
+    first | (simp; done) | simpa [Matrix.one_fin_two] using hc
 
 theorem diagU_mem_Kc {n : ℕ} (hn : 1 ≤ n) {a d : (p.adicCompletion ℚ)ˣ} (ha : 𝕧 ((a : F) - 1) ≤ WithZero.exp (-(n : ℤ)))
     (hd : 𝕧 ((d : F) - 1) ≤ WithZero.exp (-(n : ℤ))) : diagU p a d ∈ Kc p n := by
@@ -303,17 +307,17 @@ theorem diagU_mem_Kc {n : ℕ} (hn : 1 ≤ n) {a d : (p.adicCompletion ℚ)ˣ} (
   rw [mem_Kc_iff, diagU_coe, diagU_inv_coe]
   refine ⟨?_, ?_⟩ <;> intro i j <;> fin_cases i <;> fin_cases j <;>
     first
-    | (simp [Matrix.one_fin_two, Matrix.diagonal]; done)
-    | simpa [Matrix.one_fin_two, Matrix.diagonal] using ha
-    | simpa [Matrix.one_fin_two, Matrix.diagonal] using hd
-    | simpa [Matrix.one_fin_two, Matrix.diagonal] using ha'
-    | simpa [Matrix.one_fin_two, Matrix.diagonal] using hd'
+    | (simp [Matrix.one_fin_two]; done)
+    | simpa [Matrix.one_fin_two] using ha
+    | simpa [Matrix.one_fin_two] using hd
+    | simpa [Matrix.one_fin_two] using ha'
+    | simpa [Matrix.diagonal] using hd'
 
 theorem diagU_mem_Kc_zero {a d : (p.adicCompletion ℚ)ˣ} (ha : 𝕧 (a : F) = 1) (hd : 𝕧 (d : F) = 1) :
     diagU p a d ∈ Kc p 0 := by
   rw [mem_Kc_zero_iff, diagU_coe, diagU_inv_coe]
   refine ⟨?_, ?_⟩ <;> intro i j <;> fin_cases i <;> fin_cases j <;>
-    simp [Matrix.diagonal, Units.val_inv_eq_inv_val, map_inv₀, ha, hd]
+    simp [Units.val_inv_eq_inv_val, map_inv₀, ha, hd]
 
 theorem weyl_mem_Kc_zero : weyl p ∈ Kc p 0 := by
   rw [mem_Kc_zero_iff, weyl_inv, weyl_coe]
@@ -336,10 +340,10 @@ theorem iwahori {n : ℕ} (hn : 1 ≤ n) {k : G} (hk : k ∈ Kc p n) :
   rw [mem_Kc_iff] at hk
   obtain ⟨hk1, -⟩ := hk
   set m : Matrix (Fin 2) (Fin 2) F := (k : Matrix (Fin 2) (Fin 2) F) with hm
-  have h00 : 𝕧 (m 0 0 - 1) ≤ WithZero.exp (-(n : ℤ)) := by simpa [Matrix.one_fin_two] using hk1 0 0
+  have h00 : 𝕧 (m 0 0 - 1) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hk1 0 0
   have h01 : 𝕧 (m 0 1) ≤ WithZero.exp (-(n : ℤ)) := by simpa [Matrix.one_fin_two] using hk1 0 1
   have h10 : 𝕧 (m 1 0) ≤ WithZero.exp (-(n : ℤ)) := by simpa [Matrix.one_fin_two] using hk1 1 0
-  have h11 : 𝕧 (m 1 1 - 1) ≤ WithZero.exp (-(n : ℤ)) := by simpa [Matrix.one_fin_two] using hk1 1 1
+  have h11 : 𝕧 (m 1 1 - 1) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hk1 1 1
   have hv11 : 𝕧 (m 1 1) = 1 := by
     have := Valuation.map_one_add_of_lt Valued.v (lt_of_le_of_lt h11 he1)
     simpa using this
@@ -401,7 +405,7 @@ theorem iwasawa (g : G) :
   ·
     have h' : 𝕧 (((g * weyl p : G) : Matrix (Fin 2) (Fin 2) F) 1 0) ≤
         𝕧 (((g * weyl p : G) : Matrix (Fin 2) (Fin 2) F) 1 1) := by
-      simpa [Matrix.mul_apply, Fin.sum_univ_two, weyl_coe] using h
+      simpa [Matrix.mul_apply, weyl_coe] using h
     obtain ⟨t, a, d, k, hk, hgw⟩ := iwasawa_of_le p (g * weyl p) h'
     refine ⟨t, a, d, k * (weyl p)⁻¹, (Kc p 0).mul_mem hk ((Kc p 0).inv_mem (weyl_mem_Kc_zero p)), ?_⟩
     rw [← mul_assoc, ← hgw, mul_inv_cancel_right]
@@ -487,7 +491,7 @@ theorem rt_VN_le_of_conj (V : Submodule ℂ (G → ℂ)) (hstab : ∀ W ∈ V, �
     (VN p V).map (rt p h) ≤ VN p V := by
   rw [Submodule.map_le_iff_le_comap, VN, Submodule.span_le]
   rintro f ⟨W', hW', t, rfl⟩
-  simp only [Set.mem_preimage, SetLike.mem_coe, Submodule.mem_comap]
+  simp only [SetLike.mem_coe, Submodule.mem_comap]
   have hmul : h * unipotent t = unipotent (φ t) * h := by
     rw [← hφ t]; group
   have : rt p h ((fun g => W' (g * unipotent t)) - W') = (fun g => (rt p h W') (g * unipotent (φ t))) - rt p h W' := by
@@ -523,7 +527,7 @@ theorem exists_average {Kn Km : Subgroup G} (hle : Km ≤ Kn) [Finite (Kn ⧸ Km
     fun a b h => hsinj (Subtype.val_injective h)
   refine ⟨∑ q : Kn ⧸ Km.subgroupOf Kn, ψ q, Finset.univ.image (fun q => ((s q : Kn) : G)), ?_, ?_, ?_, ?_, ?_⟩
   · intro x hx
-    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range] at hx
+    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ] at hx
     obtain ⟨q, rfl⟩ := hx
     exact (s q).2
   · rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, Nat.card_eq_fintype_card]
@@ -544,7 +548,7 @@ theorem exists_average {Kn Km : Subgroup G} (hle : Km ≤ Kn) [Finite (Kn ⧸ Km
       | h a =>
         change rt p k (φ a) = ψ (QuotientGroup.mk (kk * a))
         rw [hψ]
-        simp only [φ, Subgroup.coe_mul, rt_mul]
+        simp only [φ, rt_mul]
         rfl
     simp_rw [hσ]
     exact Fintype.sum_equiv σ _ _ (fun q => rfl)
@@ -572,7 +576,7 @@ local notation "𝕧" => (Valued.v : p.adicCompletion ℚ → WithZero (Multipli
 
 theorem diagU_central (z : (p.adicCompletion ℚ)ˣ) (g : G) : diagU p z z * g = g * diagU p z z := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Units.val_mul, diagU_coe, Matrix.mul_apply, Fin.sum_univ_two]
+  simp only [Units.val_mul, diagU_coe, Fin.sum_univ_two]
   fin_cases i <;> fin_cases j <;> simp [mul_comm]
 
 theorem diagU_comm (a d a' d' : (p.adicCompletion ℚ)ˣ) : diagU p a d * diagU p a' d' = diagU p a' d' * diagU p a d := by
@@ -638,8 +642,7 @@ theorem exists_finset_span_eq_of_le_span {K V : Type*} [Field K] [AddCommGroup V
 
 theorem finiteDimensional_of_le_span_finset {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
     (N : Submodule K V) (B : Finset V) (h : N ≤ Submodule.span K (B : Set V)) :
-    FiniteDimensional K N := by
-  exact Submodule.finiteDimensional_of_le h
+    FiniteDimensional K N := Submodule.finiteDimensional_of_le h
 
 theorem le_map_of_map_le_of_injective {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
     (f : V →ₗ[K] V) (hf : Function.Injective f) (L : Submodule K V) [FiniteDimensional K L]
@@ -710,7 +713,7 @@ theorem rt_mem_fixedIn_of_mem_Kc_zero (V : Submodule ℂ (G → ℂ))
     rt p k y ∈ fixedIn p V (Kc p n) := by
   refine rt_mem_fixedIn_of_conj p V hstab n (fun k' hk' => ?_) hy
   have := conj_mem_Kc p ((Kc p 0).inv_mem hk) hk'
-  simpa using this
+  exact this
 
 theorem rt_mem_Mn_of_conj (V : Submodule ℂ (G → ℂ)) (hstab : ∀ W ∈ V, ∀ h : G, (fun g => W (g * h)) ∈ V)
     (n : ℕ) {h : G} (hK : ∀ k ∈ Kc p n, h⁻¹ * k * h ∈ Kc p n)
@@ -729,7 +732,7 @@ theorem rt_diagU_unit_mem_Mn (V : Submodule ℂ (G → ℂ)) (hstab : ∀ W ∈ 
   refine rt_mem_Mn_of_conj p V hstab n (fun k hk => ?_) _ (diagU_conj_unipotent p u₁ u₂) hx
   have hmem : (diagU p u₁ u₂)⁻¹ ∈ Kc p 0 := (Kc p 0).inv_mem (diagU_mem_Kc_zero p h1 h2)
   have := conj_mem_Kc p hmem hk
-  simpa using this
+  exact this
 
 theorem rt_diagU_central_mem_Mn (V : Submodule ℂ (G → ℂ)) (hstab : ∀ W ∈ V, ∀ h : G, (fun g => W (g * h)) ∈ V)
     (n : ℕ) (z : (p.adicCompletion ℚ)ˣ) {x : G → ℂ} (hx : x ∈ Mn p V n) : rt p (diagU p z z) x ∈ Mn p V n := by
@@ -915,7 +918,7 @@ theorem diagU_unit_mem_Stab (V : Submodule ℂ (G → ℂ)) (hstab : ∀ W ∈ V
   ⟨rt_diagU_unit_mem_Mn p V hstab n h1 h2 hx, by
     rw [diagU_inv]
     refine rt_diagU_unit_mem_Mn p V hstab n ?_ ?_ hx <;>
-      simp [Units.val_inv_eq_inv_val, map_inv₀, h1, h2]⟩
+      simp [Units.val_inv_eq_inv_val, h1, h2]⟩
 
 theorem diagU_central_mem_Stab (V : Submodule ℂ (G → ℂ)) (hstab : ∀ W ∈ V, ∀ h : G, (fun g => W (g * h)) ∈ V)
     (n : ℕ) (z : (p.adicCompletion ℚ)ˣ) : diagU p z z ∈ Stab p V n := fun x hx =>

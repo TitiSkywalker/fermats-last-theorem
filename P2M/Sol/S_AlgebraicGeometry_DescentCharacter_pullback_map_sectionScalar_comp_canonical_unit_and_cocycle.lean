@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DescentCharacter
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DescentCharacter
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_DescentCharacter_pullback_map_sectionScalar_comp_canonical_unit_and_cocycle
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem assoc_app (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W) (M : W.Modules) :
   have H := congr_app (congr_arg Iso.hom
     (SheafOfModules.pullback_assoc.{u} h.toRingCatSheafHom g.toRingCatSheafHom f.toRingCatSheafHom)) M
   simp only [Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom,
-    Functor.whiskerLeft_app, Functor.whiskerRight_app, Functor.associator_inv_app] at H
+    Functor.whiskerLeft_app, Functor.whiskerRight_app] at H
   erw [Category.id_comp] at H
   exact H.symm
 
@@ -72,7 +78,7 @@ theorem star2 (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W) (M : W.Modules) :
     dsimp only [Functor.comp_obj, sa] at A C1 ⊢
     rw [reassoc_of% A, C1]
     try simp only [Category.comp_id]
-  dsimp only [Functor.comp_obj, sa] at B C2 ⊢
+  dsimp only [sa] at B C2 ⊢
   rw [← B]
   try simp only [Category.assoc]
   rw [reassoc_of% C2]
@@ -143,7 +149,7 @@ theorem canon_pull (q : X ⟶ Y) (M : Y.Modules) (p₁ p₂ : P ⟶ X) (hp : p�
   have s1 := FRC.star1 g p₁ q M
   have s2 := FRC.star2 g p₂ q M
   have mid := FRC.comp_inv_eqToHom_comp_hom g hp M
-  dsimp only [Functor.comp_obj, FRC.sa] at s1 s2 mid ⊢
+  dsimp only [FRC.sa] at s1 s2 mid ⊢
   rw [reassoc_of% s1, s2, reassoc_of% mid]
 
 end G1C

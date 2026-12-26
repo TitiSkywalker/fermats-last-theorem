@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_exists_ne_zero_natCast_smul_mem_finiteAdeleBox
-import Theorems.Thm_Submodule_ofFiniteIdele_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_Submodule_FiniteAdeleBox
+public import Theorems.Thm_Submodule_localBox_inf
+public import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
+public import Theorems.Thm_Submodule_exists_ne_zero_natCast_smul_mem_finiteAdeleBox
+public import Theorems.Thm_Submodule_ofFiniteIdele_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_conjByFiniteIdele_inf_and_conjByFiniteIdele_mono
 
 set_option autoImplicit false
@@ -75,7 +80,7 @@ theorem conjByFiniteIdele_inf (Λ Λ' : Submodule ℤ D) (hfg : Λ.FG) (hsp : Su
 
   have hxx' : x = x' := by
     have h := hxz.trans hx'z.symm
-    simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.coe_mulLeft,
+    simp only [AddMonoidHom.coe_comp, AddMonoidHom.coe_mulLeft,
       AddMonoidHom.coe_mulRight] at h
     exact (Units.mul_right_inj g).mp ((Units.mul_left_inj g⁻¹).mp h)
   subst hxx'

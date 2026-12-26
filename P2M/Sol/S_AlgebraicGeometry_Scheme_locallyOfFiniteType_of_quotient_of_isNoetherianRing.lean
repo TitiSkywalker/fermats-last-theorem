@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_IsInvariant_moduleFinite_and_finiteType_of_finiteType
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_IsInvariant_moduleFinite_and_finiteType_of_finiteType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_locallyOfFiniteType_of_quotient_of_isNoetherianRing
 
 set_option autoImplicit false

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_SemistableCovering_isOfFinAddOrder_mk_quotient_lap_of_sum_eq_zero_of_forall_exists_src_mem_iff
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_SemistableCovering_isOfFinAddOrder_mk_quotient_lap_of_sum_eq_zero_of_forall_exists_src_mem_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

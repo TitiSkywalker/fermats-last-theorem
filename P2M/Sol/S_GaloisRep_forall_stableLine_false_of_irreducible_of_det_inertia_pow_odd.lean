@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_Matrix_mul_comm_of_forall_map_mulVec_mem_span_of_forall_exists_mulVec_not_mem_span
-import Theorems.Thm_GaloisRep_character_pow_sub_one_eq_one_of_mem_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_Matrix_mul_comm_of_forall_map_mulVec_mem_span_of_forall_exists_mulVec_not_mem_span
+public import Theorems.Thm_GaloisRep_character_pow_sub_one_eq_one_of_mem_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_forall_stableLine_false_of_irreducible_of_det_inertia_pow_odd
 
 set_option autoImplicit false
@@ -90,7 +94,7 @@ theorem eq_zero_of_det_eq_zero_of_forall_mul_comm {F : Type*} [Field F] {ι : Ty
     · exact (h' r).1
     · exact (h' r).2
   have hrow : ∀ w : Fin 2 → F, X.mulVec w = 0 → X r 0 * w 0 + X r 1 * w 1 = 0 := fun w hw0 => by
-    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using congr_fun hw0 r
+    simpa [Matrix.mulVec, Fin.sum_univ_two] using congr_fun hw0 r
   obtain ⟨c, hc⟩ := exists_smul_vecCons_eq_of_mul_add_mul_eq_zero _ _ v hr (hrow v hv)
   obtain ⟨d, hd⟩ := exists_smul_vecCons_eq_of_mul_add_mul_eq_zero _ _ _ hr (hrow _ hw)
   have hc0 : c ≠ 0 := by

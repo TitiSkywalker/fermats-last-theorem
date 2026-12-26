@@ -1,13 +1,15 @@
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Flat.Equalizer
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Prod
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import Mathlib.Algebra.Module.Projective
-import Mathlib.Algebra.Module.FinitePresentation
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.RingTheory.Flat.Equalizer
+public import Mathlib.RingTheory.LocalRing.Module
+public import Mathlib.LinearAlgebra.TensorProduct.Prod
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_exists_twoTermComplex_kerMapBaseChange_bijective
 
 set_option autoImplicit false
@@ -39,7 +41,7 @@ theorem flat_prod {M N : Type u} [AddCommGroup M] [Module R M] [AddCommGroup N] 
           (TensorProduct.prodRight R R Q M N).toLinearMap := by
     apply TensorProduct.ext'
     intro a mn
-    simp [TensorProduct.prodRight_tmul]
+    simp
   intro x y hxy
   have hL : ((TensorProduct.prodRight R R P M N).toLinearMap ∘ₗ (Q.subtype.rTensor (M × N))) x
       = ((TensorProduct.prodRight R R P M N).toLinearMap ∘ₗ (Q.subtype.rTensor (M × N))) y := by
@@ -111,8 +113,8 @@ def iota0 : K0 d →ₗ[R] C0 := (LinearMap.fst R C0 (Fin (rank d) → R)).comp 
 theorem comm : d ∘ₗ iota0 d = (-(lift d)) ∘ₗ dK d := by
   ext ⟨⟨x, v⟩, hxv⟩
   have hxv' : d x + lift d v = 0 := by
-    have := (LinearMap.mem_ker).mp hxv; simpa [LinearMap.coprod_apply] using this
-  simp only [LinearMap.comp_apply, iota0_apply, dK_apply, LinearMap.neg_apply, eq_neg_iff_add_eq_zero]
+    have := (LinearMap.mem_ker).mp hxv; simpa using this
+  simp only [LinearMap.comp_apply, dK_apply, LinearMap.neg_apply, eq_neg_iff_add_eq_zero]
   exact hxv'
 
 def h0ToK0 : LinearMap.ker d →ₗ[R] K0 d :=
@@ -184,7 +186,7 @@ theorem prodRight_apply_eq_baseChange {M N : Type u} [AddCommGroup M] [Module R 
       = (((LinearMap.fst R M N).baseChange A) w, ((LinearMap.snd R M N).baseChange A) w) := by
   induction w using TensorProduct.induction_on with
   | zero => simp only [map_zero]; exact rfl
-  | tmul a x => simp [TensorProduct.prodRight_tmul]
+  | tmul a x => simp
   | add x y hx hy => simp only [map_add, hx, hy, Prod.mk_add_mk]
 
 omit [Module.Flat R C1] in

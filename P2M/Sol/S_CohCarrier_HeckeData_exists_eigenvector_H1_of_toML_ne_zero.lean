@@ -1,14 +1,15 @@
-import Definitions.Def_CohCarrier_Inst
-import Theorems.Thm_CohCarrier_H1_moduleFinite
-import Theorems.Thm_CohCarrier_heckeT_comp_coeff
-import Theorems.Thm_CohCarrier_HeckeData_nonempty_idempotentSplitting_opSubalgebra
-import Theorems.Thm_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
-import Theorems.Thm_DeligneSerre_OperatorAlgebra_exists_eigenvector_baseChange_of_algHom
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Inst
+public import Theorems.Thm_CohCarrier_H1_moduleFinite
+public import Theorems.Thm_CohCarrier_heckeT_comp_coeff
+public import Theorems.Thm_CohCarrier_HeckeData_nonempty_idempotentSplitting_opSubalgebra
+public import Theorems.Thm_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
+public import Theorems.Thm_DeligneSerre_OperatorAlgebra_exists_eigenvector_baseChange_of_algHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_HeckeData_exists_eigenvector_H1_of_toML_ne_zero
 
 set_option autoImplicit false
@@ -192,7 +193,7 @@ theorem coeffMapW_injective [NeZero M] [IsDomain 𝒪] [IsPrincipalIdealRing �
       apply H1_eq_of_eqOn (s : Set ↥(CohCarrier.GammaH M H)) hs
       intro g hg
       have := congr_fun hy ⟨g, hg⟩
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, v] at this
+      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at this
       rw [AddMonoidHom.finsetSum_apply, AddMonoidHom.zero_apply]
       simpa [AddMonoidHom.smul_apply] using this
     have hzero : ∑ i, y i • b i = 0 := by
@@ -212,7 +213,7 @@ theorem coeffMapW_injective [NeZero M] [IsDomain 𝒪] [IsPrincipalIdealRing �
     have h1 := congrArg (fun ψ : CohCarrier.H1 M H F => ψ (Additive.ofMul g)) hx
     simp only [AddMonoidHom.zero_apply] at h1
     rw [hxrepr, map_sum, AddMonoidHom.finsetSum_apply] at h1
-    simp only [Finset.sum_apply, Pi.smul_apply, Function.comp_apply, smul_eq_mul, Pi.zero_apply]
+    simp only [Finset.sum_apply, Pi.smul_apply, Function.comp_apply, Pi.zero_apply]
     rw [← h1]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [map_smul, AddMonoidHom.smul_apply, coeffMapW_tmul, coeffBilW_apply, one_mul, smul_eq_mul]
@@ -557,7 +558,7 @@ theorem main [IsAdicComplete (maximalIdeal 𝒪) 𝒪] [Finite (ResidueField �
     · refine Or.inr (Subtype.ext (LinearMap.ext fun x => ?_))
       have hx : a • ((t : Module.End 𝒪 W) x) = 0 := by
         have := congrArg (fun s : TT D W hW => (s : Module.End 𝒪 W) x) hat
-        simpa using this
+        exact this
       rw [ZeroMemClass.coe_zero, LinearMap.zero_apply]
       exact (smul_eq_zero_iff_right ha).mp hx
 

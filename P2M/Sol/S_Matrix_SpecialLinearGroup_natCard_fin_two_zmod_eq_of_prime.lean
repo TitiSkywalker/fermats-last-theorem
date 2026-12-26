@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_SpecialLinearGroup_natCard_fin_two_zmod_eq_of_prime
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem range_toGL_eq_ker_det :
     rw [MonoidHom.mem_ker] at hg
     have hdet : Matrix.det (g : Matrix (Fin 2) (Fin 2) F) = 1 := by
       have := congrArg Units.val hg
-      simpa using this
+      exact this
     refine ⟨⟨(g : Matrix (Fin 2) (Fin 2) F), hdet⟩, ?_⟩
     apply Units.ext
     rfl

@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_PeriodHomPair
-import Theorems.Thm_ModularCurve_periodMap_add
-import Theorems.Thm_ModularCurve_periodMap_smul
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PeriodHomPair
+public import Theorems.Thm_ModularCurve_periodMap_add
+public import Theorems.Thm_ModularCurve_periodMap_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_existsPeriodMapLinear
 
 set_option autoImplicit false

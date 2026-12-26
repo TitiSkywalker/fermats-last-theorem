@@ -1,13 +1,19 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_SUnitsModule
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_LocalBridge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_SUnitsModule
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_LocalBridge
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_SUnits_locRes_isLocalBridge1_apply_eq_of_finite
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
@@ -273,7 +279,7 @@ theorem solution
       γ • Additive.toMul (ιE x)
     rw [NumberField.SUnits.val_rho, hιE]
     ext
-    simp only [Units.coe_map, MonoidHom.coe_coe, AlgEquiv.smul_units_def]
+    simp only [MonoidHom.coe_coe, AlgEquiv.smul_units_def]
     exact AlgEquiv.restrictNormal_commutes γ ↥F _
   let n : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) → M := LB1EX.nOf (AlgEquiv.restrictNormalHom ↥F) g κ ψ
   have hn : ∀ γ y, κ (g.hom y) (n γ) = LB1EX.cob (AlgEquiv.restrictNormalHom ↥F) ψ γ y :=
@@ -297,7 +303,7 @@ theorem solution
     rw [hψqa, hψa, hιE]
     erw [hφw]
     ext
-    simp only [jq, Units.coe_map, MonoidHom.coe_coe, AlgEquiv.smul_units_def, hΦF]
+    simp only [jq, Units.coe_map, MonoidHom.coe_coe, hΦF]
     rfl
 
   let nq : primeLocalGaloisGroup q → M := fun τ => M.ρ σ (n (σ⁻¹ * primeLocalToGlobal q τ * σ))
@@ -315,7 +321,7 @@ theorem solution
     have hjq : ∀ (u : (AlgebraicClosure ℚ)ˣ),
         (show PadicAlgCl q ≃ₐ[ℚ_[q]] PadicAlgCl q from τ) • jq u = jq (primeLocalToGlobal q τ • u) := by
       intro u; ext
-      simp only [jq, AlgEquiv.smul_units_def, Units.coe_map, MonoidHom.coe_coe]
+      simp only [jq, AlgEquiv.smul_units_def, MonoidHom.coe_coe]
       exact (padicEmbedding_localGaloisToGlobal (q : ℕ) _ _).symm
 
     have hPρ : (((Rep.resFunctor (NumberField.PlaceDecomp.decomp ℚ ↥F w).subtype).obj P).ρ (π τ⁻¹)) y =

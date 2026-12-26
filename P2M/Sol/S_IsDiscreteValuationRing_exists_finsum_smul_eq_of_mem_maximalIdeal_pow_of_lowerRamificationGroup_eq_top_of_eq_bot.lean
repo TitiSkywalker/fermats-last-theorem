@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
-import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringGaloisGroup
-import Definitions.Def_DifferentFiltrationMonogenicDischarge
-import Theorems.Thm_FixedPoints_isDiscreteValuationRing_subring
-import Theorems.Thm_IsDiscreteValuationRing_addVal_coe_eq_lowerRamificationCard_zero_mul_addVal_fixedPoints
-import Theorems.Thm_IsDiscreteValuationRing_exists_adjoin_singleton_eq_top_of_isSeparable_residueField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
+public import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringGaloisGroup
+public import Definitions.Def_DifferentFiltrationMonogenicDischarge
+public import Theorems.Thm_FixedPoints_isDiscreteValuationRing_subring
+public import Theorems.Thm_IsDiscreteValuationRing_addVal_coe_eq_lowerRamificationCard_zero_mul_addVal_fixedPoints
+public import Theorems.Thm_IsDiscreteValuationRing_exists_adjoin_singleton_eq_top_of_isSeparable_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_exists_finsum_smul_eq_of_mem_maximalIdeal_pow_of_lowerRamificationGroup_eq_top_of_eq_bot
 
 set_option autoImplicit false
@@ -323,7 +328,7 @@ theorem finsum_smul_eq_algebraMap_trace (K L : Type*) [Field K] [Field L] [Algeb
   rw [finsum_eq_sum_of_fintype, trace_eq_sum_automorphisms,
     ← Fintype.sum_equiv (IsGaloisGroup.mulEquivAlgEquiv G K L).toEquiv (fun σ : G => σ • y) (fun τ : (L ≃ₐ[K] L) => τ y)]
   intro σ
-  simp [IsGaloisGroup.mulEquivAlgEquiv]
+  simp
 end galsum
 
 end IsDiscreteValuationRing.TraceOntoSol

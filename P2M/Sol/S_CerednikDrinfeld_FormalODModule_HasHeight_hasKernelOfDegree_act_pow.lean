@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_frobSeries
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_frobSeries
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_HasHeight_hasKernelOfDegree_act_pow
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -26,7 +31,7 @@ theorem solution
       show (MvPowerSeries.X i : MvPowerSeries (Fin 2) B) = MvPowerSeries.X i ^ (p ^ 0)
       rw [pow_zero, pow_one]
     rw [hid, Nat.mul_zero]
-    simpa using CerednikDrinfeld.FormalODModule.hasKernelOfDegree_frobSeries (r := p) B 0
+    exact CerednikDrinfeld.FormalODModule.hasKernelOfDegree_frobSeries (r := p) B 0
   | succ m ih =>
     rw [X.act_pow_add, Nat.mul_succ, pow_add, pow_one, mul_comm (p ^ (h * m)) (p ^ h)]
     exact FormalODModule.HasKernelOfDegree.comp (h0 _) (h0 _) hX ih

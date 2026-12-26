@@ -1,20 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_LambdaNodeLocalized
-import Definitions.Def_ModularCurve_LambdaNodeDescent
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_LambdaModularPolynomialData
-import Definitions.Def_ModularCurve_KroneckerTransport
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_isLocalization_atPrime_lambdaLocalizedAtPoint_of_isIntegralElem
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_isNoetherianRing_isLocalRing_lambdaLocalizedAtPoint_coeffSubring
-import Theorems.Thm_ModularCurve_qExpand_two_jq_mul_lambdaModC_sq
-import Theorems.Thm_ModularCurve_NodeLocalized_pointEval_eq_zero_of_modularEval_eq_zero
-import Theorems.Thm_pow_sq_eq_self_of_level_two_value_of_eq_zero_or_eq_1728
-import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import Theorems.Thm_ModularCurve_exists_lambdaKroneckerCongruence
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeLocalized
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Definitions.Def_ModularCurve_LambdaNodeLocalized
+public import Definitions.Def_ModularCurve_LambdaNodeDescent
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_LambdaModularPolynomialData
+public import Theorems.Thm_ModularCurve_LambdaNodeLocalized_isLocalization_atPrime_lambdaLocalizedAtPoint_of_isIntegralElem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LambdaNodeLocalized_exists_level_two_value_sub_const_mem_of_isMaximal
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt
 attribute [-instance] AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint
@@ -95,7 +92,7 @@ theorem isUnit_coeffSubring_iff (red : A →+* k) (K : IntermediateField ℚ Qb)
     have hmul : (((u⁻¹ : Aˣ) : A) : Qb) * (c : Qb) = 1 := by
       have h := congrArg (fun z : A => (z : Qb)) u.inv_mul
       rw [hu] at h
-      simpa using h
+      exact h
     have hinv : (c : Qb)⁻¹ = (((u⁻¹ : Aˣ) : A) : Qb) := inv_eq_of_mul_eq_one_left hmul
     have hinvmem : (c : Qb)⁻¹ ∈ coeffSubring A K :=
       (mem_coeffSubring_iff' (A := A) K).mpr ⟨hinv ▸ ((u⁻¹ : Aˣ) : A).2, K.inv_mem hcK⟩
@@ -264,7 +261,7 @@ theorem lambdaEval_psiT : lambdaEval q A (psiT A data) = 0 := by
     congr 1
     apply Polynomial.ringHom_ext
     · intro n
-      simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C, hθ,
+      simp only [Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C, hθ,
         map_intCast, eq_intCast]
     · rw [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, hθ,
         Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, hgen0]
@@ -276,7 +273,7 @@ theorem lambdaEval_psiT : lambdaEval q A (psiT A data) = 0 := by
     apply Polynomial.ringHom_ext
     · intro n
       simp only [RingHom.coe_comp, Function.comp_apply, hθ, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C,
-        map_intCast, eq_intCast, evalAtLambdaInt]
+        map_intCast, eq_intCast]
     · rw [RingHom.coe_comp, Function.comp_apply, RingHom.coe_comp, Function.comp_apply, evalAtLambdaInt_X, hE,
         laurentMap_laurentMap, hZ, hθ, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, lambdaModC]
   have hΨ : data.Ψ.eval₂ θ (lambdaNModC L q) = 0 := by
@@ -303,7 +300,7 @@ theorem ev_mem_maximalIdeal_of_pointEval_eq_zero [IsLocalRing ↥(R₀ q A red a
   have h1 : modularEval (1 * q) (coeffSubring A K) s = modularEval (1 * q) (coeffSubring A K) (p * r) := by
     have hw' : ((ev q A red a K p : ↥(R₀ q A red a K)) : LQ) * (w : LQ) = 1 := by
       have := congrArg (fun z : ↥(R₀ q A red a K) => (z : LQ)) hw
-      simpa using this
+      exact this
     have h := congrArg (fun z : LQ => ((ev q A red a K p : ↥(R₀ q A red a K)) : LQ) * z) hws
     simp only at h
     rw [← mul_assoc, hw'] at h
@@ -695,7 +692,7 @@ theorem solution
     apply Polynomial.ringHom_ext
     · intro n
       simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C,
-        map_intCast, eq_intCast, θκ]
+        map_intCast, eq_intCast]
     · rw [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, hχ0]
       simp only [θκ, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X]
 
@@ -705,10 +702,10 @@ theorem solution
     have hcomp : ρ.comp (reduceModBivar q) = Polynomial.eval₂RingHom θκ mq := by
       refine Polynomial.ringHom_ext' ?_ ?_
       · refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-        simp [hρd, reduceModBivar, θκ]
-      · simp [hρd, reduceModBivar, θκ]
+        simp [hρd, θκ]
+      · simp [hρd, reduceModBivar]
     have := congrArg (fun g => g data.Ψ) hcomp
-    simpa using this
+    exact this
   have hprod : (m ^ q - mq) * (m - mq ^ q) = 0 := by
     have h0 : data.Ψ.eval₂ θκ mq = 0 := by
       rw [← hχΨ]
@@ -718,7 +715,7 @@ theorem solution
     have e1 : ρ (Polynomial.C Polynomial.X ^ q - Polynomial.X) = m ^ q - mq := by
       rw [hρd]; simp [Polynomial.eval₂_pow]
     have e2 : ρ (Polynomial.C Polynomial.X - Polynomial.X ^ q) = m - mq ^ q := by
-      rw [hρd]; simp [Polynomial.eval₂_pow]
+      rw [hρd]; simp
     rw [e1, e2] at h0
     exact h0
   have hmq : mq = m ^ q := by

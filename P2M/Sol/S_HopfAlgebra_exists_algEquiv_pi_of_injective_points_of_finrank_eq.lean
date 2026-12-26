@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_point_eq_one_of_pow_prime_pow_eq_one_of_sub_counit_mem_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_point_eq_one_of_pow_prime_pow_eq_one_of_sub_counit_mem_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_algEquiv_pi_of_injective_points_of_finrank_eq
 
 set_option autoImplicit false
@@ -134,7 +139,7 @@ theorem surjective_of_surjective_residue {ι : Type*} [Finite ι] [Module.Finite
       haveI : Fintype ι := Fintype.ofFinite ι
       have : t - φ a = ∑ i, (t - φ a) i • (Pi.single i 1 : ι → O) := by
         ext j
-        simp [Finset.sum_apply, Pi.single_apply]
+        simp [Pi.single_apply]
       rw [this]
       exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem_smul (hcomp i) Submodule.mem_top
     have : t = φ a + (t - φ a) := by abel

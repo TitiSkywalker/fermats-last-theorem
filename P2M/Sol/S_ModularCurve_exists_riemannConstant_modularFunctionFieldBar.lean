@@ -1,26 +1,22 @@
-import Definitions.Def_ModularCurve_AtkinLehner
-import Mathlib.Algebra.Ring.Action.Submonoid
-import Mathlib.FieldTheory.KrullTopology
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_full
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero
-import Theorems.Thm_AlgebraicCurve_Divisor_degree_eq_sum
-import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
-import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Theorems.Thm_AlgebraicCurve_Place_ord_add_eq_of_lt
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndex_mul_inertiaDeg_le_finrank
-import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_Place_exists_ord_eq_one
-import Mathlib.Algebra.Polynomial.Basis
-import Theorems.Thm_ModularCurve_jCoordinate_spec_modularFunctionFieldBar
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Mathlib.FieldTheory.KrullTopology
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_full
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+public import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero
+public import Theorems.Thm_AlgebraicCurve_Divisor_degree_eq_sum
+public import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
+public import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
+public import Theorems.Thm_AlgebraicCurve_Place_ord_add_eq_of_lt
+public import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_Place_exists_ord_eq_one
+public import Theorems.Thm_ModularCurve_jCoordinate_spec_modularFunctionFieldBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_riemannConstant_modularFunctionFieldBar
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.jqNModC_one ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.aeval_heckeGen ModularCurve.coe_mTorsionGaloisRep_apply ModularCurve.eisensteinSystem_of_dvd
@@ -163,7 +159,7 @@ private theorem mul_zpow_mem (N : ℕ) [NeZero N]
   · subst hf0; rw [zero_mul]; exact zero_mem _
   rcases (mem_rieszSubmodule_iff N _).mp hf with h | hall; · exact absurd h hf0
   have hπF : ((π : v.toValuationSubring) : modularFunctionFieldBar N) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ne_eq] using hπ.ne_zero
   have hord : 0 ≤ v.ord (f * (π : modularFunctionFieldBar N) ^ (D v + 1)) := by
     rw [v.ord_mul hf0 (zpow_ne_zero _ hπF), v.ord_zpow, v.ord_coe_irreducible hπ, mul_one]
     have h1 := hall v
@@ -201,7 +197,7 @@ private theorem residueShift_apply (N : ℕ) [NeZero N]
     residueShift N D v hπ g = IsLocalRing.residue v.toValuationSubring
       ⟨(g : modularFunctionFieldBar N) * (π : modularFunctionFieldBar N) ^ (D v + 1),
         mul_zpow_mem N D v hπ g.2⟩ := by
-  simp only [residueShift, residueShiftToRing]
+  simp only [residueShift]
   rfl
 
 set_option maxHeartbeats 3200000 in
@@ -512,7 +508,7 @@ private theorem fd_riesz_of_effective_aux (N : ℕ) [NeZero N] (k : ℕ) :
   induction k with
   | zero =>
       intro E hE hk
-      rw [eq_zero_of_effective_of_degree_eq_zero N E hE (by simpa using hk)]
+      rw [eq_zero_of_effective_of_degree_eq_zero N E hE (hk)]
       exact fd_riesz_zero N
   | succ k ih =>
       intro E hE hk
@@ -705,7 +701,7 @@ private theorem exists_massaged_li_family (N : ℕ) [NeZero N] :
       (modularFunctionFieldBar N)) →
       (IntermediateField.adjoin (AlgebraicClosure ℚ) {jb N})ˣ :=
     fun i => Units.mk0 ⟨gf i, hgmem i⟩
-      (fun h => hg0 i (by simpa using congrArg Subtype.val h))
+      (fun h => hg0 i (congrArg Subtype.val h))
   have hz : ∀ i, (u • ⇑b) i = gf i * b i := by
     intro i
     rw [Pi.smul_apply', Units.smul_def, IntermediateField.smul_def, smul_eq_mul]
@@ -827,7 +823,7 @@ private theorem staircase_finrank_riesz_zsmul (N : ℕ) [NeZero N]
       have hkey : 0 ≤ ((l : ℤ) - (a : ℤ) - (m : ℤ)) * (-v.ord (jb N)) :=
         mul_nonneg (by omega) (by omega)
       rw [hBv] at hzb ⊢
-      nlinarith [hzb, hkey]
+      linarith [hzb, hkey]
   haveI hWfd := fd_riesz_of_effective N ((l : ℤ) • B)
     (fun v => by
       rw [Finsupp.smul_apply, smul_eq_mul]
@@ -1234,7 +1230,7 @@ private theorem exists_defect_bounded_of_staircase (N : ℕ) [NeZero N]
         ≤ (Module.finrank (AlgebraicClosure ℚ) (rieszSubmodule N (((m + k : ℕ) : ℤ) • B)) : ℤ) := by
       exact_mod_cast h
     push_cast at h1 h2 ⊢
-    nlinarith
+    linarith
 
 private theorem one_le_finrank_adjoin_jb (N : ℕ) [NeZero N] :
     1 ≤ Module.finrank (IntermediateField.adjoin (AlgebraicClosure ℚ) {jb N})

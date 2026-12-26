@@ -1,14 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_RatPointHom
-import Definitions.Def_DualIsogenyAPI
-import Theorems.Thm_WeierstrassCurve_comp_eq_comp_of_mem_rationalHomSet_of_char_nsmul_eq_zero
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_exists_isDualPair_of_mem_rationalHomSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_RatPointHom
+public import Definitions.Def_DualIsogenyAPI
+public import Theorems.Thm_WeierstrassCurve_comp_eq_comp_of_mem_rationalHomSet_of_char_nsmul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_comp_ratPointHom_iterateFrobenius_eq_of_comp_eq_comp
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two AddMonoid.End.dualEndDataOfSurjective_trace AddMonoid.End.dualEndDataOfSurjective_norm WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero
@@ -35,11 +35,11 @@ variable {F : Type*} [Field F] (k : Type*) [Field k] [Algebra F k] [DecidableEq 
 theorem isRationallyRepresented_neg_id (W : WeierstrassCurve F) :
     IsRationallyRepresented k W W (-(AddMonoidHom.id _)) := by
   refine ⟨C X, 1, -X - C (C W.a₁ * X + C W.a₃), 1, ∅, Set.finite_empty, fun x y h _ => ?_⟩
-  have e0 : evalEvalBC k (1 : F[X][Y]) x y = 1 := by simp [evalEvalBC, Polynomial.evalEval]
+  have e0 : evalEvalBC k (1 : F[X][Y]) x y = 1 := by simp [evalEvalBC]
   have e1 : evalEvalBC k (C X : F[X][Y]) x y = x := by simp [evalEvalBC, Polynomial.evalEval]
   have e2 : evalEvalBC k (-X - C (C W.a₁ * X + C W.a₃) : F[X][Y]) x y =
       (W.baseChange k).toAffine.negY x y := by
-    simp [evalEvalBC, Polynomial.evalEval, Affine.negY, WeierstrassCurve.baseChange]
+    simp [evalEvalBC, Polynomial.evalEval, WeierstrassCurve.baseChange]
     ring
   refine ⟨by rw [e0]; exact one_ne_zero, by rw [e0]; exact one_ne_zero, ?_⟩
   rw [e0, e1, e2, div_one, div_one, AddMonoidHom.neg_apply, AddMonoidHom.id_apply,
@@ -149,7 +149,7 @@ theorem zsmul_id_ne_zero (W : WeierstrassCurve k) [W.IsElliptic] {N : ℤ} (hN :
   obtain ⟨Q, hQ0, hQℓ⟩ := exists_ne_zero_zsmul_eq_zero W hℓ hℓk
   have hNQ : N • Q = 0 := by
     have := DFunLike.congr_fun h Q
-    simpa using this
+    exact this
   exact hQ0 (eq_zero_of_prime_zsmul_of_zsmul hℓ hN hNℓ hQℓ hNQ)
 
 theorem exists_zsmul_eq (W : WeierstrassCurve k) [W.IsElliptic] {N : ℤ} (hN : N ≠ 0)
@@ -157,7 +157,7 @@ theorem exists_zsmul_eq (W : WeierstrassCurve k) [W.IsElliptic] {N : ℤ} (hN : 
   obtain ⟨P, hP⟩ : ∃ P : W.toAffine.Point, (N • AddMonoidHom.id _ : W.toAffine.Point →+ _) P = Q :=
     WeierstrassCurve.surjective_of_mem_rationalHomSet k
       (zsmul_id_mem_rationalHomSet (k := k) W N) (zsmul_id_ne_zero W hN) Q
-  exact ⟨P, by exact hP⟩
+  exact ⟨P, hP⟩
 
 end Torsion
 
@@ -172,11 +172,11 @@ theorem ratPointHom_iterateFrobenius_mem (W : WeierstrassCurve k) :
       rationalHomSet k W (W.map (iterateFrobenius k p n)) := by
   right
   refine ⟨C (X ^ p ^ n), 1, X ^ p ^ n, 1, ∅, Set.finite_empty, fun x y h _ => ?_⟩
-  have e0 : evalEvalBC (F := k) k (1 : k[X][Y]) x y = 1 := by simp [evalEvalBC, Polynomial.evalEval]
+  have e0 : evalEvalBC (F := k) k (1 : k[X][Y]) x y = 1 := by simp [evalEvalBC]
   have e1 : evalEvalBC (F := k) k (C (X ^ p ^ n) : k[X][Y]) x y = x ^ p ^ n := by
     simp [evalEvalBC, Polynomial.evalEval]
   have e2 : evalEvalBC (F := k) k (X ^ p ^ n : k[X][Y]) x y = y ^ p ^ n := by
-    simp [evalEvalBC, Polynomial.evalEval]
+    simp [evalEvalBC]
   refine ⟨by rw [e0]; exact one_ne_zero, by rw [e0]; exact one_ne_zero, ?_⟩
   have key : ratPointHom (iterateFrobenius k p n) (W₀ := W) (.some x y h) =
       .some (iterateFrobenius k p n x) (iterateFrobenius k p n y)

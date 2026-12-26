@@ -1,8 +1,12 @@
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Mathlib.Algebra.Ring.Action.Submonoid
-import P2M.Util
-import P2M.Sol.S_ModularCurve_JZero_isPrincipal_sub_of_isRepOf
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_JZero_isPrincipal_sub_of_isRepOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

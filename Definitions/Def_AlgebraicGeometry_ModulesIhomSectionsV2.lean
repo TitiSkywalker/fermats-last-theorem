@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_PresheafOfModules_InternalHom
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import Definitions.Def_AlgebraicGeometry_ModulesIhomSections
+module
+public import Mathlib
+public import Definitions.Def_PresheafOfModules_InternalHom
+public import Definitions.Def_SheafOfModules_MonoidalV2
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
+public import Definitions.Def_AlgebraicGeometry_ModulesIhomSections
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

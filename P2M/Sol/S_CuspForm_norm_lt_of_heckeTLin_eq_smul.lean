@@ -1,17 +1,21 @@
-import Definitions.Def_CuspForm_Petersson
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_petersson_add_left
-import Theorems.Thm_CuspForm_petersson_smul_left
-import Theorems.Thm_CuspForm_petersson_conj_symm
-import Theorems.Thm_CuspForm_petersson_self_re_nonneg
-import Theorems.Thm_CuspForm_petersson_self_eq_zero_iff
-import Theorems.Thm_CuspForm_petersson_heckeTLin
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_Petersson
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
+public import Theorems.Thm_CuspForm_petersson_add_left
+public import Theorems.Thm_CuspForm_petersson_smul_left
+public import Theorems.Thm_CuspForm_petersson_conj_symm
+public import Theorems.Thm_CuspForm_petersson_self_re_nonneg
+public import Theorems.Thm_CuspForm_petersson_self_eq_zero_iff
+public import Theorems.Thm_CuspForm_petersson_heckeTLin
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_norm_lt_of_heckeTLin_eq_smul
 
 set_option autoImplicit false
@@ -94,15 +98,14 @@ theorem lowerLeft_γ₂_T_mul (t : ℤ) (γ : SL(2, ℤ)) :
       = N * ((γ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 + t * (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0)
         + p * (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 := by
   rw [mul_apply_10, Matrix.SpecialLinearGroup.coe_mul, γ₂_coe, T_zpow_coe, Matrix.mul_fin_two]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one]
+  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
 
 theorem lowerLeft_γ₂_T_γ₂_inv (t : ℤ) :
     ((Z.γ₂ * ModularGroup.T ^ t * Z.γ₂⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0
       = -((N : ℤ) * N * t) := by
   rw [lowerLeft_γ₂_T_mul, Matrix.SpecialLinearGroup.coe_inv, γ₂_coe, Matrix.adjugate_fin_two]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one]
   ring
 
@@ -219,7 +222,7 @@ theorem eMap_bijective : Function.Bijective (eMap (Γ := Γ) (Λ := Λ) r) := by
   · rintro ⟨q, i⟩ ⟨q', i'⟩ h
     have hmem : r i * q.out⁻¹ * q'.out * (r i')⁻¹ ∈ Λ := by
       have := QuotientGroup.eq.mp h
-      simpa [mul_assoc, mul_inv_rev] using this
+      simpa [mul_assoc] using this
     have hqq : q = q' := by
       have hΓ : q.out⁻¹ * q'.out ∈ Γ := by
         have h1 : (r i)⁻¹ * (r i * q.out⁻¹ * q'.out * (r i')⁻¹) * r i' ∈ Γ :=
@@ -241,7 +244,7 @@ theorem eMap_bijective : Function.Bijective (eMap (Γ := Γ) (Λ := Λ) r) := by
     rw [← QuotientGroup.out_eq' y]
     show QuotientGroup.mk (q.out * (r i)⁻¹) = QuotientGroup.mk σ
     rw [QuotientGroup.eq]
-    simpa [mul_assoc, mul_inv_rev] using hi
+    simpa [mul_assoc] using hi
 
 variable [Fintype (SL(2, ℤ) ⧸ Γ)] [Fintype (SL(2, ℤ) ⧸ Λ)] [Fintype ι]
 
@@ -275,7 +278,7 @@ theorem heckeDiagMatrix_mul_γ₂ (hp : p ≠ 0) :
   rw [Units.val_mul, Units.val_mul, val_heckeDiagMatrix hp, val_heckeMatrix hp, mapGL_coe_eq,
     mapGL_coe_eq, Bez.γ₂_coe, Bez.γ₁_coe]
   ext i k; fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 theorem heckeMatrix_eq (hp : p ≠ 0) (j : ℕ) :
     heckeMatrix p j
@@ -284,7 +287,7 @@ theorem heckeMatrix_eq (hp : p ≠ 0) (j : ℕ) :
   apply Units.ext
   rw [Units.val_mul, val_heckeMatrix hp, val_heckeMatrix hp, mapGL_coe_eq, Bez.T_zpow_coe]
   ext i k; fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply]
+    simp [Matrix.mul_apply, Matrix.map_apply]
 
 variable {k : ℤ}
 
@@ -696,7 +699,7 @@ theorem K_mul_Kadj : Z.K * Z.Kadj = !![(p : ℤ), 0; 0, p] := by
   rw [K, Kadj, Matrix.mul_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Fin.isValue, Fin.mk_one, Fin.zero_eta]
   · linear_combination (p : ℤ) * Z.huv
   · ring
@@ -707,7 +710,7 @@ theorem Kadj_mul_K : Z.Kadj * Z.K = !![(p : ℤ), 0; 0, p] := by
   rw [K, Kadj, Matrix.mul_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Fin.isValue, Fin.mk_one, Fin.zero_eta]
   · linear_combination (p : ℤ) * Z.huv
   · ring
@@ -729,7 +732,7 @@ theorem smul_cancel {p : ℕ} (hp : p ≠ 0) {A B : Matrix (Fin 2) (Fin 2) ℤ}
   have hp0 : (p : ℤ) ≠ 0 := by exact_mod_cast hp
   ext i j
   have := congrFun (congrFun h i) j
-  simp only [Matrix.smul_apply, smul_eq_mul] at this
+  simp only [Matrix.smul_apply] at this
   exact mul_left_cancel₀ hp0 this
 
 section entries
@@ -770,7 +773,7 @@ theorem smul_Xmat (h : CongruenceSubgroup.Gamma0 (N * p)) :
   rw [eta, K, Kadj, Xmat, Matrix.mul_fin_two, Matrix.mul_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.smul_apply, smul_eq_mul, Fin.isValue, Fin.mk_one, Fin.zero_eta]
   · ring
   · linear_combination (-(Z.v ^ 2) : ℤ) * ht
@@ -784,7 +787,7 @@ theorem smul_Ymat (h : CongruenceSubgroup.Gamma0 (N * p)) :
   rw [eta, K, Kadj, Ymat, Matrix.mul_fin_two, Matrix.mul_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.smul_apply, smul_eq_mul, Fin.isValue, Fin.mk_one, Fin.zero_eta]
   · ring
   · linear_combination (-(Z.v ^ 2) : ℤ) * ht
@@ -828,7 +831,7 @@ theorem Xmat_mem (h : CongruenceSubgroup.Gamma0 (N * p)) :
   have ht := et_spec h
   push_cast at ht
   refine ⟨ea h - N * eb h - ed h + p * et h, ?_⟩
-  simp only [Xmat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Xmat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one,
     Matrix.cons_val_fin_one]
   push_cast
   linear_combination (-(p : ℤ)) * ht
@@ -839,7 +842,7 @@ theorem Ymat_mem (h : CongruenceSubgroup.Gamma0 (N * p)) :
   have ht := et_spec h
   push_cast at ht
   refine ⟨-(ea h * Z.u) - N * eb h + Z.u * ed h + Z.u ^ 2 * p * et h, ?_⟩
-  simp only [Ymat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Ymat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one]
   push_cast
   linear_combination (-(p * Z.u ^ 2 : ℤ)) * ht
@@ -888,7 +891,7 @@ theorem κ_val (hp0 : p ≠ 0) :
   rw [κ_def, Units.val_mul, mapGL_coe_eq, γ₂_coe, val_heckeDiagMatrix hp0, K]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply]
+    simp [Matrix.mul_apply, Matrix.map_apply]
   all_goals ring
 
 theorem κ_mul (h : CongruenceSubgroup.Gamma0 (N * p)) :
@@ -1062,7 +1065,7 @@ theorem petersson_rescale_p_self (f : CuspForm (CongruenceSubgroup.Gamma0 N) k) 
     refine Finset.sum_congr rfl fun q _ => ?_
     rw [UpperHalfPlane.petersson_slash_SL, hFp, hF1, UpperHalfPlane.petersson_slash, σ_heckeDiagMatrix,
       det_heckeDiagMatrix hp0]
-    simp only [ContinuousAlgEquiv.refl_apply, Nat.abs_cast, Complex.ofReal_natCast]
+    simp only [ContinuousAlgEquiv.refl_apply, Nat.abs_cast]
     congr 1
     rw [κ_def, mul_smul, mapGL_smul, petersson_smul_SL k ⇑f ⇑f Z.γ₂, slash_mem f Z.γ₂_mem]
   have hR : CuspForm.peterssonIntegrand F1 F1
@@ -1181,7 +1184,7 @@ theorem main (hp : p.Prime) (hpN : ¬ p ∣ N) {f : CuspForm (CongruenceSubgroup
   have hsq : r ^ 2 < ((p : ℝ) + 1) ^ 2 := by
     have h2 : r * r / ((p : ℝ) + 1) < (p : ℝ) + 1 := by linarith
     rw [div_lt_iff₀ hp1R] at h2
-    nlinarith
+    linarith
   have habs : |r| < (p : ℝ) + 1 := abs_lt_of_sq_lt_sq hsq hp1R.le
   rw [haR, Complex.norm_real, Real.norm_eq_abs]
   exact habs

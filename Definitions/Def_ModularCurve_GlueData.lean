@@ -1,5 +1,11 @@
-import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
-import Definitions.Def_ModularCurve_PlaceSpecialization
+module
+public import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
+public import Definitions.Def_ModularCurve_PlaceSpecialization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -85,7 +91,7 @@ theorem sndDiv_zero : P.sndDiv 0 = 0 := by
 theorem glueData_zero
     (S : Finset (Place k (modularFunctionFieldC k N) × Place k (modularFunctionFieldC k N))) :
     P.glueData S 0 = 0 := by
-  simp only [glueData, fstDiv_zero, sndDiv_zero, Finsupp.mapDomain_zero]
+  simp only [glueData, fstDiv_zero, Finsupp.mapDomain_zero]
   rfl
 
 theorem isGoodDiv_zero : P.IsGoodDiv 0 := fun W hW => absurd hW (by simp)

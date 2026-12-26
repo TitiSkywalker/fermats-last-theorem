@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ringHom_originChartRing_ext
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ringHom_originChartRing_ext
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_graphOver_base_closedPoint_eq_of_reducesToOrigin
 
 set_option autoImplicit false
@@ -42,7 +46,7 @@ theorem solution
     rw [Proj.awayι_toSpecZero, ← Spec.map_comp, ← Spec.map_comp, ← Spec.map_id, Spec.map_inj] at h2
     intro t
     have := congrArg (fun φ : CommRingCat.of T ⟶ CommRingCat.of T => φ.hom t) h2
-    simpa using this
+    exact this
 
   have hΦmax : ∀ f : OriginChartRing W, f ∈ Ideal.comap Φ (maximalIdeal (PowerSeries T)) ↔
       IsLocalRing.residue T (PowerSeries.constantCoeff (Φ f)) = 0 := by

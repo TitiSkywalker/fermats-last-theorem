@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_comp_stalkMap_eq_localRingHom
 
 set_option autoImplicit false
@@ -95,8 +101,8 @@ theorem solution
     rfl
   refine ⟨e, e₁, fun r => ?_, fun r => ?_, key3⟩
   · have h := congrArg (fun f => f.hom r) key1
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h
+    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h
     exact h
   · have h := congrArg (fun f => f.hom r) key2
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h
+    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h
     exact h

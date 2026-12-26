@@ -1,7 +1,13 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FiniteFlat_ClosureHopf
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_comp_of_avg_descent
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_FiniteFlat_ClosureHopf
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_comp_of_avg_descent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem HopfAlgebra.exists_finiteFlat_bialgHom_surjective_comp_of_avg_descent
     {R : Type} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]

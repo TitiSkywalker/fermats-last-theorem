@@ -1,11 +1,17 @@
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Quotient.Pi
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.RingTheory.Length
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Quotient.Pi
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgHom_length_quotient_congruenceIdeal_le_length_cotangent
 
 open IsLocalRing Module
@@ -95,7 +101,7 @@ theorem smul_cotangent_eq (r : R) (m : (RingHom.ker π).Cotangent) : r • m = (
   rw [← IsScalarTower.algebraMap_smul R (π r), ← sub_eq_zero, ← sub_smul, ← map_smul,
     Ideal.toCotangent_eq_zero, sq]
   refine Ideal.mul_mem_mul ?_ x.2
-  simp [RingHom.mem_ker]
+  simp
 
 variable {n : ℕ} (a : Fin n → R) (hI : Ideal.span (Set.range a) = RingHom.ker π)
 
@@ -141,7 +147,7 @@ theorem exists_syzygy_of_psi_eq_zero (w : Fin n → 𝒪) (hw : psi π a hI w = 
   obtain ⟨cf, hcf, hsum⟩ := (Submodule.mem_ideal_smul_span_iff_exists_sum _ _ _).mp hw'
   refine ⟨fun i => cf i, hcf, ?_⟩
   rw [Finsupp.sum_fintype _ _ (by simp)] at hsum
-  simp only [sub_mul, Finset.sum_sub_distrib, sub_eq_zero]
+  simp only [sub_mul, Finset.sum_sub_distrib]
   rw [← hsum]
   simp [smul_eq_mul]
 
@@ -152,14 +158,14 @@ theorem det_mem_eta (v : Fin n → (Fin n → 𝒪)) (hv : ∀ j, psi π a hI (v
   let V : Matrix (Fin n) (Fin n) R := Matrix.of fun j i => algebraMap 𝒪 R (v j i) - C j i
   have hVa : V *ᵥ a = 0 := by
     ext j
-    simp only [V, Matrix.mulVec, dotProduct, Matrix.of_apply, Pi.zero_apply]
+    simp only [V, Matrix.mulVec, Matrix.of_apply, Pi.zero_apply]
     exact hCsum j
   have hdet : ∀ i, V.det * a i = 0 := by
     intro i
     have h := congrArg (fun u => (V.adjugate *ᵥ u) i) hVa
     simp only [Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.mulVec_zero, Pi.zero_apply] at h
     rw [Matrix.smul_mulVec, Matrix.one_mulVec] at h
-    simpa using h
+    exact h
   have hann : V.det ∈ (RingHom.ker π).annihilator := by
     rw [← hI, show Ideal.span (Set.range a) = Submodule.span R (Set.range a) from rfl,
       Submodule.mem_annihilator_span]
@@ -170,7 +176,7 @@ theorem det_mem_eta (v : Fin n → (Fin n → 𝒪)) (hv : ∀ j, psi π a hI (v
     congr 1
     ext i j
     have : π (C j i) = 0 := hC j i
-    simp [V, Matrix.transpose_apply, AlgHom.mapMatrix_apply, this]
+    simp [V, Matrix.transpose_apply, this]
   rw [← hmap]
   exact Ideal.mem_map_of_mem _ hann
 
@@ -238,7 +244,7 @@ theorem length_quotient_eta_le_length_cotangent (π : R →ₐ[𝒪] 𝒪) (hfg 
 
     refine Module.length_le_of_surjective
       (Submodule.mapQ (Ideal.span {∏ i, c i}) ((RingHom.ker π).annihilator.map π) LinearMap.id ?_) ?_
-    · simpa [Ideal.span_le] using hprod
+    · simpa using hprod
     · intro y; obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ y
       exact ⟨Submodule.Quotient.mk y, rfl⟩
   ·
@@ -291,7 +297,7 @@ theorem solution
   calc Module.length 𝒪 (𝒪 ⧸ (RingHom.ker πT).annihilator.map πT)
       ≤ Module.length 𝒪 (𝒪 ⧸ (RingHom.ker πR).annihilator.map πR) :=
         Module.length_le_of_surjective
-          (Submodule.mapQ _ _ LinearMap.id (by simpa using hη))
+          (Submodule.mapQ _ _ LinearMap.id (hη))
           (by intro y; obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ y
               exact ⟨Submodule.Quotient.mk y, rfl⟩)
     _ ≤ Module.length 𝒪 (RingHom.ker πR).Cotangent :=

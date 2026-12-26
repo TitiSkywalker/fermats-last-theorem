@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_atPrime_of_iotaFin_apply_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_atPrime_of_iotaFin_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_exists_pow_map_germ_mem_span_of_mem_asIdeal_of_ringEquiv_adicCompletion_stalk
 
 set_option autoImplicit false
@@ -28,10 +33,10 @@ theorem mem_span_X_of_constantCoeff_eq_zero {W : Type} [CommRing W]
     · have hm0 : m = 0 := by
         ext i
         fin_cases i
-        · simpa using h0
-        · simpa using hm
+        · exact h0
+        · exact hm
       subst hm0
-      simpa [MvPowerSeries.coeff_zero_eq_constantCoeff_apply] using hp
+      simpa using hp
     · rfl
   have h0 : (MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) ∣ (p - p₁) := by
     rw [MvPowerSeries.X_dvd_iff]
@@ -70,7 +75,7 @@ theorem mem_span_of_not_isUnit {W : Type} [CommRing W] [IsLocalRing W] (ϖ : W)
   rw [Ideal.map_span, Set.image_insert_eq, Set.image_singleton] at him
   refine (Ideal.span_mono ?_) him
   intro t ht
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at ht ⊢
+  simp only [Set.mem_insert_iff] at ht ⊢
   tauto
 
 theorem pow_mem_of_mem_span {S : Type} [CommRing S] (g t₀ t₁ x : S) (N : Ideal S) (n : ℕ)
@@ -82,7 +87,7 @@ theorem pow_mem_of_mem_span {S : Type} [CommRing S] (g t₀ t₁ x : S) (N : Ide
   have hx'' : Ideal.Quotient.mk N x ∈ Ideal.span {Ideal.Quotient.mk N g} := by
     refine (Ideal.span_le.mpr ?_) hx'
     intro t ht
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at ht
+    simp only [Set.mem_insert_iff] at ht
     rcases ht with rfl | rfl | rfl
     · exact Ideal.subset_span (by simp)
     · exact zero_mem _

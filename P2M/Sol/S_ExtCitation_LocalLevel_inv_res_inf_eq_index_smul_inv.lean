@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Definitions.Def_GroupCohomology_CyclicCarry
-import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
-import Theorems.Thm_groupCohomology_exists_carry_H2pi_eq
-import Theorems.Thm_groupCohomology_map_carry_H2pi_eq_smul_carry
-import Theorems.Thm_groupCohomology_map_two_injective_and_range_eq_ker_of_isZero_H1
-import Theorems.Thm_ExtCitation_LocalLevel_isZero_groupCohomology_one_res_units
-import Theorems.Thm_ExtCitation_LocalLevel_exists_ramificationIdx_inertiaDeg_mk_eq_mk_pow
-import Theorems.Thm_IntermediateField_exists_uniformiser_padic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Definitions.Def_GroupCohomology_CyclicCarry
+public import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
+public import Theorems.Thm_groupCohomology_exists_carry_H2pi_eq
+public import Theorems.Thm_groupCohomology_map_carry_H2pi_eq_smul_carry
+public import Theorems.Thm_groupCohomology_map_two_injective_and_range_eq_ker_of_isZero_H1
+public import Theorems.Thm_ExtCitation_LocalLevel_isZero_groupCohomology_one_res_units
+public import Theorems.Thm_ExtCitation_LocalLevel_exists_ramificationIdx_inertiaDeg_mk_eq_mk_pow
+public import Theorems.Thm_IntermediateField_exists_uniformiser_padic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_LocalLevel_inv_res_inf_eq_index_smul_inv
 
 set_option autoImplicit false
@@ -34,8 +39,8 @@ theorem exists_norm_eq_zpow (q : ℕ) [Fact q.Prime]
   obtain ⟨π₀, hπ₀0, hπ₀1, hπ₀⟩ := IntermediateField.exists_uniformiser_padic q K
   have hπK : (π : PadicAlgCl q) ∈ K := (hK π).mpr hπG
   have haK : (a : PadicAlgCl q) ∈ K := (hK a).mpr haG
-  obtain ⟨i, hi⟩ := hπ₀ ⟨(π : PadicAlgCl q), hπK⟩ (fun h => hπ0 (by simpa using congrArg Subtype.val h))
-  obtain ⟨l, hl⟩ := hπ₀ ⟨(a : PadicAlgCl q), haK⟩ (fun h => ha0 (by simpa using congrArg Subtype.val h))
+  obtain ⟨i, hi⟩ := hπ₀ ⟨(π : PadicAlgCl q), hπK⟩ (fun h => hπ0 (congrArg Subtype.val h))
+  obtain ⟨l, hl⟩ := hπ₀ ⟨(a : PadicAlgCl q), haK⟩ (fun h => ha0 (congrArg Subtype.val h))
   simp only at hi hl
   have hπ₀L : (π₀ : PadicAlgCl q) ∈ L := hKL π₀.2
   have hfix : ∀ g : G, g • (⟨(π₀ : PadicAlgCl q), hπ₀L⟩ : L) = ⟨(π₀ : PadicAlgCl q), hπ₀L⟩ :=

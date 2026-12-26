@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_cocycle_forall_comp_eq_specMap_comp_of_forall_existsUnique_conv_eq
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem torsorSch_exists_algHom {R P C : Type} [CommRing R] [CommRing P] [Algebr
   have hcomm : ∀ r : R, ψ.hom (algebraMap R P r) = algebraMap R C r := by
     intro r
     have h3 := congrArg (fun f => f.hom r) h2
-    simpa using h3
+    exact h3
   refine ⟨⟨ψ.hom, hcomm⟩, ?_⟩
   show Spec.map (CommRingCat.ofHom ψ.hom) = m
   rw [CommRingCat.ofHom_hom, hψ]
@@ -154,7 +160,7 @@ theorem solution
     have halg : Algebra.TensorProduct.includeLeftRingHom.comp (algebraMap R P) =
         algebraMap R (TensorProduct R P P) := by
       ext r
-      simp [Algebra.TensorProduct.algebraMap_apply]
+      simp
     simp only [g1, Category.assoc]
     rw [hu, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hcUalg, ← cancel_epi e.inv, e.inv_hom_id_assoc,
       ← Category.assoc, he1, hq, ← Spec.map_comp, ← CommRingCat.ofHom_comp, halg]

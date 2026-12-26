@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import Theorems.Thm_Rep_exact_tateH0Map_tateH0Map
-import Theorems.Thm_Rep_exact_tateHneg1Map_tateHneg1Map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import Theorems.Thm_Rep_exact_tateH0Map_tateH0Map
+public import Theorems.Thm_Rep_exact_tateHneg1Map_tateHneg1Map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_exact_tateMap_tateMap
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_ker_aeval_eq_span_sub_one_of_squarefree_of_isWeightedHomogeneous
 
 namespace MvPolynomial
@@ -88,7 +94,7 @@ lemma weightedTotalDegree_mul {φ ψ : MvPolynomial σ K} (hφ : φ ≠ 0) (hψ 
   obtain ⟨d, hd⟩ : ∃ d, coeff d (top w φ * top w ψ) ≠ 0 := by
     by_contra h
     push Not at h
-    exact hne (MvPolynomial.ext _ _ (by simpa using h))
+    exact hne (MvPolynomial.ext _ _ (h))
   have hwd : weight w d = weightedTotalDegree w φ + weightedTotalDegree w ψ :=
     ((top_isWeightedHomogeneous w φ).mul (top_isWeightedHomogeneous w ψ)) hd
   rw [← coeff_mul_of_weight_eq w φ ψ hwd] at hd
@@ -234,7 +240,7 @@ theorem irreducible_sub_one {N : ℕ} (hN : 0 < N) {ζ : K} (hζ : IsPrimitiveRo
     · obtain ⟨d, hd⟩ : ∃ d, coeff d A ≠ 0 := by
         by_contra h
         push Not at h
-        exact hA0 (MvPolynomial.ext _ _ (by simpa using h))
+        exact hA0 (MvPolynomial.ext _ _ (h))
       have hwd : weight 𝔴 d = N := hA hd
       have hd0 : (0 : Fin 2 →₀ ℕ) ≠ d := by
         rintro rfl

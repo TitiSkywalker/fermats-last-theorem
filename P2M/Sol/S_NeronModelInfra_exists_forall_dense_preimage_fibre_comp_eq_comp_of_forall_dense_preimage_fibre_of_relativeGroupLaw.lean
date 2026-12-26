@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_forall_dense_preimage_fibre_comp_eq_comp_of_forall_dense_preimage_fibre_of_relativeGroupLaw
 
 set_option autoImplicit false
@@ -701,7 +706,7 @@ theorem assoc_of_FF_eq_GG (hFG : FF y D M = GG y D M)
   have hq : q.1 = τ ≫ dG y D M := by
     rw [← cancel_mono D.ι, Category.assoc, dG_ι, reassoc_of% hτ, hG]
   have key := congrArg (fun φ => τ ≫ φ) hFG
-  simp only [FF, GG] at key
+  simp only [FF] at key
   rw [hp, hq, Category.assoc, Category.assoc]
   exact key
 

@@ -1,10 +1,12 @@
-import Mathlib
-import Theorems.Thm_FormalGroup_exists_isUnit_derivative_nthSeries_eq_natCast_mul
-import Theorems.Thm_FormalGroup_exists_ringHom_evalSeries_eq
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_FormalGroup_exists_isUnit_derivative_nthSeries_eq_natCast_mul
+public import Theorems.Thm_FormalGroup_exists_ringHom_evalSeries_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_derivative_eval_ne_zero_of_nthSeries_eq_mul
 
 set_option autoImplicit false

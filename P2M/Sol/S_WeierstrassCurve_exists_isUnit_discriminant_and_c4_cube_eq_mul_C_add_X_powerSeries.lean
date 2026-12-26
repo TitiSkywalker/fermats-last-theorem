@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_isUnit_discriminant_and_c4_cube_eq_mul_C_add_X_powerSeries
 
 set_option autoImplicit false
@@ -14,7 +20,7 @@ theorem solution (K : Type*) [Field K] (a : K) (ha0 : a ≠ 0) (ha1728 : a ≠ 1
     exact ha0
   have hdu : IsUnit (PowerSeries.C a + PowerSeries.X - 1728 : PowerSeries K) := by
     refine PowerSeries.isUnit_iff_constantCoeff.mpr (isUnit_iff_ne_zero.mpr ?_)
-    simp only [map_sub, map_add, PowerSeries.constantCoeff_C, PowerSeries.constantCoeff_X, add_zero, map_ofNat]
+    simp only [map_sub, map_add, PowerSeries.constantCoeff_C, PowerSeries.constantCoeff_X, add_zero]
     exact sub_ne_zero.mpr ha1728
   obtain ⟨u, hrel⟩ : ∃ u : PowerSeries K, u * (PowerSeries.C a + PowerSeries.X - 1728) = 1 := by
     obtain ⟨d, hd⟩ := hdu

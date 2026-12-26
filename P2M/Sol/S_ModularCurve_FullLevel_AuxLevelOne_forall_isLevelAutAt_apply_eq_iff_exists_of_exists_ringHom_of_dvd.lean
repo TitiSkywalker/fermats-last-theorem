@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
-import Theorems.Thm_ModularCurve_FullLevel_exists_ratCast_slash_conjElemN_eq_sum_exp_pow_smul_of_mem_Gamma0_of_eq_levelH_inf_ker
-import Theorems.Thm_ModularForm_exists_mul_eq_mul_norm_of_forall_slash_mul_eq
-import Theorems.Thm_ModularCurve_exists_mem_laurentBaseChange_coeffMap_mul_qExpansion_eq_of_forall_coeff_mem_range
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
+public import Theorems.Thm_ModularForm_exists_mul_eq_mul_norm_of_forall_slash_mul_eq
+public import Theorems.Thm_ModularCurve_exists_mem_laurentBaseChange_coeffMap_mul_qExpansion_eq_of_forall_coeff_mem_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_forall_isLevelAutAt_apply_eq_iff_exists_of_exists_ringHom_of_dvd
 
 open scoped MatrixGroups ModularForm Manifold
@@ -42,7 +45,7 @@ theorem Dr_mul_conjElem (γ : SL(2, ℤ)) : Dr m * conjElemN m γ = (γ : GL (Fi
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe, conjElemN_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, mul_div_assoc', mul_div_cancel_left₀ _ (mne m), mul_comm]
+    simp [Matrix.mul_apply, mul_div_assoc', mul_div_cancel_left₀ _ (mne m), mul_comm]
 
 theorem conjElemN_eq (γ : SL(2, ℤ)) : conjElemN m γ = (Dr m)⁻¹ * (γ : GL (Fin 2) ℝ) * Dr m := by
   rw [mul_assoc, ← Dr_mul_conjElem, inv_mul_cancel_left]
@@ -93,7 +96,7 @@ theorem det_upMat (δ : SL(2, ℤ)) (h : (m : ℤ) ∣ δ 1 0) : (upMat (m := m)
   rw [Matrix.det_fin_two] at hdet ⊢
   have h1 : (m : ℤ) * c / m = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c (mneZ m)
   simp only [upMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
+    hc, h1] at hdet ⊢
   linear_combination hdet
 
 def upSL (δ : SL(2, ℤ)) (h : (m : ℤ) ∣ δ 1 0) : SL(2, ℤ) := ⟨upMat (m := m) δ, det_upMat δ h⟩
@@ -127,7 +130,7 @@ theorem downSL_coe (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, downSL, downMat, hb, h1] <;> ring
+    simp [Matrix.mul_apply, downSL, downMat, hb, h1] <;> ring
 
 theorem conjElemN_upSL (δ : SL(2, ℤ)) (h : (m : ℤ) ∣ δ 1 0) : conjElemN m (upSL δ h) = (δ : GL (Fin 2) ℝ) := by
   rw [conjElemN_eq, mul_assoc, upSL_coe, ← mul_assoc, inv_mul_cancel, one_mul]
@@ -156,12 +159,12 @@ theorem mem_GH₀_iff (A : SL(2, ℤ)) :
     refine ⟨Gamma0_mem.mp hA, ?_⟩
     rw [mem_levelH_iff] at hH
     have := congrArg (fun u : (ZMod m)ˣ => (u : ZMod m)) hH
-    simpa [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map] using this
+    simpa [ZMod.unitsMap_def, Gamma0Map] using this
   · rintro ⟨h10, h11⟩
     refine ⟨Gamma0_mem.mpr h10, ?_⟩
     rw [mem_levelH_iff]
     ext
-    simp [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map, h11]
+    simp [ZMod.unitsMap_def, Gamma0Map, h11]
 
 scoped instance GH₀_finiteIndex (m M' : ℕ) [NeZero m] [NeZero M'] : (GH₀ m M').FiniteIndex :=
   Subgroup.finiteIndex_of_le (Gamma1_le_GammaH _ _)
@@ -307,17 +310,17 @@ theorem mem_GH_iff (A : SL(2, ℤ)) :
     obtain ⟨hH', hL⟩ := hHL
     refine ⟨Gamma0_mem.mp hA, ?_, ?_⟩
     · have := congrArg (fun u : (ZMod m)ˣ => (u : ZMod m)) hH'
-      simpa [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map] using this
+      simpa [ZMod.unitsMap_def, Gamma0Map] using this
     · have := congrArg (fun u : (ZMod ℓg)ˣ => (u : ZMod ℓg)) hL
-      simpa [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map] using this
+      simpa [ZMod.unitsMap_def, Gamma0Map] using this
   · rintro ⟨h10, h11, h11'⟩
     refine ⟨Gamma0_mem.mpr h10, ?_⟩
     rw [Subgroup.mem_inf, MonoidHom.mem_ker, mem_levelH_iff]
     refine ⟨?_, ?_⟩
     · ext
-      simp [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map, h11]
+      simp [ZMod.unitsMap_def, Gamma0Map, h11]
     · ext
-      simp [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map, h11']
+      simp [ZMod.unitsMap_def, Gamma0Map, h11']
 
 theorem m_dvd_lowerLeft_of_mem_GH {δ : SL(2, ℤ)} (hδ : δ ∈ GH m M' H₁) : (m : ℤ) ∣ δ 1 0 :=
   m_dvd_lowerLeft_of_mem_GH₀ (GH_le_GH₀ hH hδ)
@@ -489,14 +492,14 @@ theorem sl_neg_coe {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f : Mod
 theorem sl_one_coe (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') :
     ⇑(sl hmM' γ hγ (1 : ModularForm (Γ m M' H₁) 0)) = 1 := by
   funext τ
-  simp only [coe_sl, ModularForm.one_coe_eq_one, ModularForm.slash_def, Pi.one_apply, σ_conjElemN_apply,
+  simp only [coe_sl, ModularForm.one_coe_eq_one, ModularForm.slash_def, σ_conjElemN_apply,
     det_conjElemN_val]
   simp
 
 theorem sl_const_coe (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (c : ℂ) :
     ⇑(sl hmM' γ hγ (ModularForm.const c : ModularForm (Γ m M' H₁) 0)) = ⇑(ModularForm.const c : ModularForm (Γ m M' H₁) 0) := by
   funext τ
-  simp only [coe_sl, ModularForm.slash_def, ModularForm.coe_const, Function.const_apply, σ_conjElemN_apply,
+  simp only [coe_sl, ModularForm.slash_def, ModularForm.coe_const, σ_conjElemN_apply,
     det_conjElemN_val]
   simp
 
@@ -512,7 +515,7 @@ theorem sl_ne_zero {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') {f : Mod
   apply hf
   rw [← sl_sl_inv hmM' γ hγ f, h]
   ext τ
-  simp [coe_sl]
+  simp
 
 end Slash
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_AuxLevelOne_forall_isLevelAutAt_apply_eq_iff_exists_of_exists_ringHom_of_dvd.R4H1"
@@ -544,7 +547,7 @@ theorem qC_one : qC (1 : ℍ → ℂ) = 1 := by rw [qC, qExpansion_one, map_one]
 theorem coe_const_eq_smul_one (c : ℂ) :
     ((ModularForm.const c : ModularForm (Γ m M' H₁) 0) : ℍ → ℂ) = c • ((1 : ModularForm (Γ m M' H₁) 0) : ℍ → ℂ) := by
   funext z
-  simp [ModularForm.one_coe_eq_one]
+  simp
 
 theorem qC_const (c : ℂ) : qC ((ModularForm.const c : ModularForm (Γ m M' H₁) 0) : ℍ → ℂ) = HahnSeries.C c := by
   rw [coe_const_eq_smul_one, qC_smul, ModularForm.one_coe_eq_one, qC_one, mul_one]
@@ -607,7 +610,7 @@ abbrev ιB : LaurentSeries L →+* LaurentSeries ℂ := coeffMap ι₀
 theorem ιB_injective : Function.Injective (ιB ι₀) := fun x y h =>
   HahnSeries.ext (funext fun n => ι₀.injective (by
     have := congrArg (fun z : LaurentSeries ℂ => z.coeff n) h
-    simpa using this))
+    exact this))
 
 theorem ιB_coeffEmb (x : LaurentSeries ℚ) : ιB ι₀ (coeffEmb L x) = ιC x := by
   rw [coeffEmb, coeffMap_coeffMap]
@@ -625,7 +628,7 @@ theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQE
   simp only [intSeriesC, coeffMap_coeff, PowerSeries.coeff_coe]
   split_ifs
   · exact map_zero _
-  · simp [PowerSeries.coeff_map]
+  · simp
 
 abbrev em (m : ℕ) : ℂ := Complex.exp (2 * Real.pi * Complex.I / m)
 

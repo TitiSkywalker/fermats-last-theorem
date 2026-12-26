@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_exists_analyticOnNhd_comp_pow_of_forall_mul_eq
 
 open Metric
@@ -21,7 +27,7 @@ theorem solution {e : ℕ} (he : 0 < e) {ω : ℂ} (hω : IsPrimitiveRoot ω e)
       intro z hz
       have hmem : ω ^ j * z ∈ Metric.ball (0 : ℂ) r := by
         rw [mem_ball_zero_iff] at hz ⊢
-        simpa [norm_mul, norm_pow, hω1] using hz
+        simpa [norm_pow, hω1] using hz
       rw [pow_succ', mul_assoc, hinv _ hmem, ih z hz]
 
   have hroots : ∀ a b : ℂ, b ≠ 0 → a ^ e = b ^ e → ∃ j : ℕ, a = ω ^ j * b := by

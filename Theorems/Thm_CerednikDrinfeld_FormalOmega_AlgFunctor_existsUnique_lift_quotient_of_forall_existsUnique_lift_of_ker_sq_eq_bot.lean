@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneCharts
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_FormalOmega_AlgFunctor_existsUnique_lift_quotient_of_forall_existsUnique_lift_of_ker_sq_eq_bot
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneCharts
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_FormalOmega_AlgFunctor_existsUnique_lift_quotient_of_forall_existsUnique_lift_of_ker_sq_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

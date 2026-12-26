@@ -1,14 +1,15 @@
-import Definitions.Def_AutomorphicForm_SplitFibreIntegral
-import Theorems.Thm_AutomorphicForm_SplitPlace_continuous_coords_and_coords_sigmaGL_and_coords_normString_and_exists_pos_map_coords_eq_smul_pi
-import Theorems.Thm_AutomorphicForm_integral_twistedConj_mul_eq_integral_conj_fibreIntegral_mul
-import Theorems.Thm_AutomorphicForm_integral_mul_eq_integral_mul_of_forall_integral_subgroup_mul_eq_one
-import Theorems.Thm_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
-import Theorems.Thm_AutomorphicForm_isInvInvariant_of_coupled_of_isInvInvariant
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SplitFibreIntegral
+public import Theorems.Thm_AutomorphicForm_SplitPlace_continuous_coords_and_coords_sigmaGL_and_coords_normString_and_exists_pos_map_coords_eq_smul_pi
+public import Theorems.Thm_AutomorphicForm_integral_twistedConj_mul_eq_integral_conj_fibreIntegral_mul
+public import Theorems.Thm_AutomorphicForm_integral_mul_eq_integral_mul_of_forall_integral_subgroup_mul_eq_one
+public import Theorems.Thm_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
+public import Theorems.Thm_AutomorphicForm_isInvInvariant_of_coupled_of_isInvInvariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_pos_forall_isOrbitalIntegralOn_smul_splitFibreIntegral_of_isTwistedOrbitalIntegralOn_of_algHom_of_prime_of_forall_exists_isSectionFnOn_of_isMulRightInvariant
 
 set_option autoImplicit false
@@ -142,7 +143,7 @@ theorem sigmaTensor_mul_apply (σ σ' : L ≃ₐ[K] L) (z : L ⊗[K] A) :
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.mul_apply]
+    simp [sigmaTensor, AlgEquiv.mul_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -150,7 +151,7 @@ theorem sigmaTensor_one_apply (z : L ⊗[K] A) : sigmaTensor K L A 1 z = z := by
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.one_apply]
+    simp [sigmaTensor, AlgEquiv.one_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -367,7 +368,7 @@ theorem coe_toTensorGL (g : GL (Fin 2) A) :
     ((toTensorGL K L A g : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A))
       = (g : Matrix (Fin 2) (Fin 2) A).map (algebraMap A (L ⊗[K] A)) := by
   ext i j
-  simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply, TensorProduct.RightActions.algebraMap_eval]
+  simp [toTensorGL, TensorProduct.RightActions.algebraMap_eval]
 
 theorem continuous_toTensorGL : Continuous (toTensorGL K L A) := by
   rw [Units.continuous_iff]
@@ -1101,7 +1102,7 @@ theorem solution
 
     have hγeq : γ = y₀⁻¹ * (List.ofFn δ).prod * y₀ := by
       have h := congrArg (fun g => Θ g 0) hy
-      simp only [map_mul, map_inv, Pi.mul_apply, Pi.inv_apply] at h
+      simp only [map_mul, map_inv, Pi.inv_apply] at h
       rw [hΘ1] at h
       rw [← hΘN0 δ']; exact h
 
@@ -1188,7 +1189,7 @@ theorem solution
       rw [h]
       apply hw'1
       rw [← htwcΘ]
-      simpa [hΦ] using hξ
+      simpa using hξ
 
     let f : GL (Fin 2) A → ℂ := fun h => ∫ cc : Fin (Module.finrank K L - 1) → GL (Fin 2) A,
       Φ (Fin.snoc cc (((List.ofFn cc).prod)⁻¹ * h)) ∂(Measure.pi fun _ => μA)
@@ -1214,7 +1215,7 @@ theorem solution
 
     have hfF : AutomorphicForm.splitFibreIntegral K L hdeg σ hσ A ι μA φ = f := by
       funext h
-      simp only [AutomorphicForm.splitFibreIntegral, AutomorphicForm.SplitPlace.string, AutomorphicForm.SplitPlace.listProd, hΦ]
+      simp only [AutomorphicForm.splitFibreIntegral, AutomorphicForm.SplitPlace.string, AutomorphicForm.SplitPlace.listProd]
       rfl
     refine ⟨w₀, ⟨hw₀0, hw₀m, hw₀cs, ?_⟩, ?_⟩
     · intro x hx
@@ -1241,7 +1242,7 @@ theorem solution
 
     have hγeq : (Matrix.GeneralLinearGroup.scalar (Fin 2) z) = y₀⁻¹ * (List.ofFn δ).prod * y₀ := by
       have h := congrArg (fun g => Θ g 0) hy
-      simp only [map_mul, map_inv, Pi.mul_apply, Pi.inv_apply] at h
+      simp only [map_mul, map_inv, Pi.inv_apply] at h
       rw [hΘ1] at h
       rw [← hΘN0 δ']; exact h
 
@@ -1268,7 +1269,7 @@ theorem solution
       simp only [h2] at h1
       have h3 : Measure.map (⇑Θm) μL = Measure.map (⇑Θ) μL := by congr 1
       rw [← h1, h3, hcμ, MeasureTheory.integral_smul_nnreal_measure]
-      simp [Complex.real_smul, NNReal.smul_def]
+      simp [NNReal.smul_def]
 
     obtain ⟨w', hw', hI'eq⟩ := hI'
 
@@ -1364,7 +1365,7 @@ theorem solution
       rw [h]
       apply hw'1
       rw [← htwcΘ]
-      simpa [hΦ] using hξ
+      simpa using hξ
 
     let f : GL (Fin 2) A → ℂ := fun h => ∫ cc : Fin (Module.finrank K L - 1) → GL (Fin 2) A,
       Φ (Fin.snoc cc (((List.ofFn cc).prod)⁻¹ * h)) ∂(Measure.pi fun _ => μA)
@@ -1389,7 +1390,7 @@ theorem solution
 
     have hfF : AutomorphicForm.splitFibreIntegral K L hdeg σ hσ A ι μA φ = f := by
       funext h
-      simp only [AutomorphicForm.splitFibreIntegral, AutomorphicForm.SplitPlace.string, AutomorphicForm.SplitPlace.listProd, hΦ]
+      simp only [AutomorphicForm.splitFibreIntegral, AutomorphicForm.SplitPlace.listProd, hΦ]
       rfl
     have hcentral : ∀ h : GL (Fin 2) A, h⁻¹ * (Matrix.GeneralLinearGroup.scalar (Fin 2) z) * h = (Matrix.GeneralLinearGroup.scalar (Fin 2) z) := by
       intro h

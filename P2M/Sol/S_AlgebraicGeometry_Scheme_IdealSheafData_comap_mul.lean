@@ -1,8 +1,11 @@
-import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-import Mathlib.Algebra.Category.Ring.Constructions
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import Mathlib.RingTheory.IsTensorProduct
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
 
 set_option autoImplicit false
@@ -28,7 +31,7 @@ theorem w2a3_ker_algebraMap_eq_map_ker
   have h1 : algebraMap B P = e.toRingEquiv.toRingHom.comp
       (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := B) (B := C)).toRingHom := by
     ext b
-    simp [e]
+    simp
   rw [h1, RingHom.ker_comp_of_injective _ e.toRingEquiv.injective]
 
   let g : R →ₐ[R] C := Algebra.ofId R C
@@ -36,7 +39,7 @@ theorem w2a3_ker_algebraMap_eq_map_ker
       (Algebra.TensorProduct.map (AlgHom.id R B) g).toRingHom.comp
         (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := B) (B := R)).toRingHom := by
     ext b
-    simp [g]
+    simp
   have h3 : RingHom.ker (Algebra.TensorProduct.map (AlgHom.id R B) g).toRingHom =
       (RingHom.ker (algebraMap R C)).map
         (Algebra.TensorProduct.includeRight (R := R) (A := B) (B := R)).toRingHom := by
@@ -117,11 +120,11 @@ theorem w2a3_ideal_comap_of_le (I : X.IdealSheafData) (f : Y ⟶ X) (U : X.affin
   rw [← comap_comp, Scheme.Hom.resLE_comp_ι, comap_comp,
     ideal_comap_of_isOpenImmersion (I.comap f) (V : Y.Opens).ι,
     ideal_comap_of_isOpenImmersion I (U : X.Opens).ι] at h
-  simp only [Scheme.Opens.ι_appIso, Iso.refl_inv, Scheme.Hom.appTop,
+  simp only [Scheme.Opens.ι_appIso, Scheme.Hom.appTop,
     Scheme.Hom.resLE_app_top] at h
   convert h using 2 <;> try rfl
   congr 1
-  simp only [Scheme.Opens.topIso_hom, Scheme.Opens.topIso_inv, eqToHom_op, Scheme.Hom.appLE_map,
+  simp only [Scheme.Opens.topIso_hom, Scheme.Opens.topIso_inv, Scheme.Hom.appLE_map,
     Scheme.Hom.map_appLE]
 
 end AlgebraicGeometry.Scheme.IdealSheafData

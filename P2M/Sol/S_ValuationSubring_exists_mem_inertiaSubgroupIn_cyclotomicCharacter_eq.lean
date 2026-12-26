@@ -1,13 +1,14 @@
-import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.FieldTheory.KrullTopology
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.FieldTheory.Galois.Profinite
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Topology.Compactness.Compact
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
-import P2M.Util
+module
+public import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Mathlib.FieldTheory.Galois.Profinite
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_mem_inertiaSubgroupIn_cyclotomicCharacter_eq
 
 set_option autoImplicit false
@@ -36,7 +37,7 @@ theorem mem_inertiaSubgroupIn_iff (A : ValuationSubring L) (τ : L ≃ₐ[K] L) 
     refine ⟨(mem_decompositionSubgroup_iff A _).1 d.2, fun a ha => ?_⟩
     have hker : ∀ x : IsLocalRing.ResidueField A, d • x = x := fun x => by
       have := RingEquiv.congr_fun (MonoidHom.mem_ker.1 hd) x
-      simpa using this
+      exact this
     have h1 := hker (IsLocalRing.residue A ⟨a, ha⟩)
     rw [← IsLocalRing.ResidueField.residue_smul, residue_eq_iff] at h1
     simp at h1
@@ -44,7 +45,7 @@ theorem mem_inertiaSubgroupIn_iff (A : ValuationSubring L) (τ : L ≃ₐ[K] L) 
   · rintro ⟨hτ, h⟩
     have hτ' : τ ∈ A.decompositionSubgroup K := (mem_decompositionSubgroup_iff A τ).2 hτ
     refine ⟨⟨τ, hτ'⟩, ?_, rfl⟩
-    simp only [ValuationSubring.inertiaSubgroup, SetLike.mem_coe, MonoidHom.mem_ker]
+    simp only [ValuationSubring.inertiaSubgroup, MonoidHom.mem_ker]
     ext x
     obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective x
     change (⟨τ, hτ'⟩ : A.decompositionSubgroup K) • IsLocalRing.residue A a = IsLocalRing.residue A a

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateResCor
-import P2M.Util
-import P2M.Sol.S_Rep_tateH0Cores_comp_tateH0Res
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateResCor
+public import P2M.Util
+public import P2M.Sol.S_Rep_tateH0Cores_comp_tateH0Res
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 universe u v w

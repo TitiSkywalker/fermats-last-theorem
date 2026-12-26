@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.FieldTheory.Galois.Basic
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois
+module
+public import Mathlib.RingTheory.Valuation.RamificationGroup
+public import Mathlib.FieldTheory.Galois.Basic
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ValuationSubring.normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois
     {E F : Type*} [Field E] [Field F] [Algebra E F]

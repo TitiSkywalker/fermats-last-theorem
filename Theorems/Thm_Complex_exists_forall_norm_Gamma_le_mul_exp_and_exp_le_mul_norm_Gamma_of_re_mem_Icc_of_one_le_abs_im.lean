@@ -1,6 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import P2M.Util
-import P2M.Sol.S_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
+module
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import P2M.Util
+public import P2M.Sol.S_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

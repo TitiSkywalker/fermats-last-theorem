@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_UVCrossingChart
-import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_C
-import Theorems.Thm_ModularCurve_UVCrossingModel_range_chartHom_le_fixedSubring
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_UVCrossingChart
+public import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_C
+public import Theorems.Thm_ModularCurve_UVCrossingModel_range_chartHom_le_fixedSubring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_uvSwapEquiv_eq_and_mk_eq_of_mem_fixedSubring
 
 universe u

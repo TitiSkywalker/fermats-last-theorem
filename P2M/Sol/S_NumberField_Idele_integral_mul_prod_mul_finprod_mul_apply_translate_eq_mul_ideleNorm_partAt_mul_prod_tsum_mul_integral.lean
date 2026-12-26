@@ -1,7 +1,12 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Theorems.Thm_NumberField_Idele_integral_mul_indicator_unitIdelesOutside_mul_prod_translate_eq_mul_integral_mul_prod_tsum
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_partAt_mul_prod_norm_mul_finprod_norm_eq_one
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Theorems.Thm_NumberField_Idele_integral_mul_indicator_unitIdelesOutside_mul_prod_translate_eq_mul_integral_mul_prod_tsum
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_partAt_mul_prod_norm_mul_finprod_norm_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_integral_mul_prod_mul_finprod_mul_apply_translate_eq_mul_ideleNorm_partAt_mul_prod_tsum_mul_integral
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -205,7 +210,7 @@ theorem main [DecidableEq (HeightOneSpectrum (𝓞 K))]
         simp only [hGdef, Set.indicator_of_mem hzU]
       have hzU' : ∀ v ∉ S ∪ T, ‖((w : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) v‖ = 1 := by
         intro v hv
-        exact (mem_unitIdelesOutside_iff_norm K _ w).mp hzU v (by simpa using hv)
+        exact (mem_unitIdelesOutside_iff_norm K _ w).mp hzU v (hv)
       have huv : ∀ v ∉ S ∪ T, ‖algebraMap K (v.adicCompletion K) (u : K)‖ = 1 := by
         intro v hv
         rw [Finset.mem_union, not_or] at hv
@@ -255,7 +260,7 @@ theorem main [DecidableEq (HeightOneSpectrum (𝓞 K))]
         constructor
         · rw [hU, SetLike.mem_coe, mem_unitIdelesOutside_iff_norm]
           intro v hv
-          exact (hcon v (by simpa using hv)).1
+          exact (hcon v (hv)).1
         · intro v hvS hvT
           rw [ord_eq_zero_iff_norm, huAv]
           exact (hcon v (by simp [hvS, hvT])).2

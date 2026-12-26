@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_mem_span_map_ringEquiv_pi_iff_of_span_eq_range_includeRight
 
 set_option autoImplicit false
@@ -110,13 +116,13 @@ theorem exists_of_mem_span_range (w : InfinitePlace K) (Z : Matrix (Fin 2) (Fin 
         Y.map (fun x : w.Completion => (1 : L) ⊗ₜ[K] x))
       add_mem' := by
         rintro _ _ ⟨Y₁, rfl⟩ ⟨Y₂, rfl⟩
-        exact ⟨Y₁ + Y₂, by ext a b; simp [Matrix.map_apply, TensorProduct.tmul_add]⟩
-      zero_mem' := ⟨0, by ext a b; simp [Matrix.map_apply]⟩
+        exact ⟨Y₁ + Y₂, by ext a b; simp [TensorProduct.tmul_add]⟩
+      zero_mem' := ⟨0, by ext a b; simp⟩
       smul_mem' := by
         rintro r _ ⟨Y, rfl⟩
         refine ⟨Matrix.of fun a b => ((algebraMap ℝ (F K) r * (@id (F K) (Pi.single w (Y a b)))) w), ?_⟩
         ext a b
-        simp only [Matrix.map_apply, Matrix.smul_apply, Matrix.of_apply]
+        simp only [Matrix.map_apply, Matrix.of_apply]
         rw [← smul_one_tmul K L Ξ hΞt hΞr w r (@id (F K) (Pi.single w (Y a b)))]
         congr 2
         exact Pi.single_eq_same w (Y a b) }
@@ -150,14 +156,14 @@ theorem kspan {n₁ : ℕ} (e₁ : Fin n₁ → Matrix (Fin 2) (Fin 2) (EK K L))
     simp only [Matrix.map_apply, Algebra.TensorProduct.includeRight_apply] at h1
     have h2 := congrArg (fun z : EK K L => Ξ z w) h1
     simp only [RingEquiv.apply_symm_apply, hΞt] at h2
-    simp only [Matrix.map_apply] at h2 ⊢
+    simp only at h2 ⊢
     exact h2
   · intro hX
     have hY := fun w => exists_of_mem_span_range K L Ξ hΞt hΞr w _ (hX w)
     choose Yw hYw using hY
     refine ⟨Matrix.of fun a b => (fun w => Yw w a b : F K), ?_⟩
     ext a b
-    simp only [Matrix.map_apply, Matrix.of_apply, Algebra.TensorProduct.includeRight_apply]
+    simp only [Matrix.map_apply, Algebra.TensorProduct.includeRight_apply]
     apply Ξ.injective
     rw [RingEquiv.apply_symm_apply]
     funext w
@@ -203,5 +209,4 @@ theorem solution
         X ∈ Submodule.span ℝ (Set.range (fun a => (e₁ a).map Ξ)) ↔
           ∀ w : InfinitePlace K, X.map (Pi.evalRingHom (fun w : InfinitePlace K => L ⊗[K] w.Completion) w) ∈
             Submodule.span ℝ (Set.range (fun Y : Matrix (Fin 2) (Fin 2) w.Completion =>
-              Y.map (fun x : w.Completion => (1 : L) ⊗ₜ[K] x))) := by
-  exact P2mXiSpan.kspan K L Ξ hΞt hΞr e₁ hK
+              Y.map (fun x : w.Completion => (1 : L) ⊗ₜ[K] x))) := P2mXiSpan.kspan K L Ξ hΞt hΞr e₁ hK

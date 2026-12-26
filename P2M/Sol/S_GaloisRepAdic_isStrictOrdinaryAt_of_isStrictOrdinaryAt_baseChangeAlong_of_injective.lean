@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_StrictOrdinary
-import Definitions.Def_EllipticCurve_TateModule
-import Theorems.Thm_exists_inertiaSubgroupIn_rootOfUnity_pow_ne_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_StrictOrdinary
+public import Definitions.Def_EllipticCurve_TateModule
+public import Theorems.Thm_exists_inertiaSubgroupIn_rootOfUnity_pow_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_isStrictOrdinaryAt_of_isStrictOrdinaryAt_baseChangeAlong_of_injective
 
 set_option autoImplicit false
@@ -70,7 +75,7 @@ theorem sub_zc_smul_mem {f : V →ₗ[A] V} (hf : Pres b f) (v : V) :
   have h := b.sum_repr v
   rw [Fin.sum_univ_two] at h
   rw [← h]
-  simp only [map_add, map_sub, map_smul, smul_add, Finsupp.add_apply, Finsupp.sub_apply,
+  simp only [map_add, map_sub, map_smul, Finsupp.add_apply, Finsupp.sub_apply,
     Finsupp.smul_apply, smul_eq_mul, apply_b0 hf, apply_b1 f, repr_b0_one, repr_b1_one]
   ring
 
@@ -160,7 +165,7 @@ theorem exists_basis_of_notMem (e : Module.Basis (Fin 2) A V) (w : V)
     have hdet : IsUnit (LinearMap.toMatrix e e f).det := by
       rw [Matrix.det_fin_two]
       simp only [LinearMap.toMatrix_apply, hf0, hf1, e.repr_self, Finsupp.single_apply]
-      simp only [Fin.zero_eq_one_iff, OfNat.ofNat_ne_one, ↓reduceIte, mul_zero, ↓reduceIte, one_mul,
+      simp only [Fin.zero_eq_one_iff, OfNat.ofNat_ne_one, ↓reduceIte, mul_zero, one_mul,
         zero_sub, IsUnit.neg_iff]
       exact h1
     refine ⟨e.map (LinearEquiv.ofIsUnitDet hdet), ?_⟩

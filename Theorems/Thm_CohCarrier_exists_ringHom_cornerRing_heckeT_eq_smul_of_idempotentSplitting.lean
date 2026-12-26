@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Definitions.Def_ModularCurve_PeriodMap
-import P2M.Util
-import P2M.Sol.S_CohCarrier_exists_ringHom_cornerRing_heckeT_eq_smul_of_idempotentSplitting
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Definitions.Def_ModularCurve_PeriodMap
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_exists_ringHom_cornerRing_heckeT_eq_smul_of_idempotentSplitting
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

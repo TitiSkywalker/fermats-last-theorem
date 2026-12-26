@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_isComm_log_mvPolynomial_padic
 
 set_option autoImplicit false
@@ -104,11 +109,11 @@ theorem coeff_single_ψ (hf0 : ∀ i, (f i).constantCoeff = 0)
   have hX : (fun i => subst f (ψ i)) = fun i => (X i : MvPowerSeries (Fin d) A) := funext hfψ
   have hf1' : MvFormalGroup.linearPart f = 1 := by
     refine Matrix.ext fun i' j' => ?_
-    simp only [MvFormalGroup.linearPart, Matrix.of_apply, Matrix.one_apply]
+    simp only [Matrix.of_apply, Matrix.one_apply]
     exact hf1 i' j'
   rw [hX, MvFormalGroup.linearPart_X, hf1', Matrix.mul_one] at hlin
   have h := congrFun (congrFun hlin i) j
-  simp only [MvFormalGroup.linearPart, Matrix.of_apply, Matrix.one_apply] at h
+  simp only [Matrix.of_apply, Matrix.one_apply] at h
   exact h.symm
 
 theorem coeff_single_inl_lawSeries (hf0 : ∀ i, (f i).constantCoeff = 0)
@@ -124,9 +129,9 @@ theorem coeff_single_inl_lawSeries (hf0 : ∀ i, (f i).constantCoeff = 0)
     unfold addLog
     rw [map_add, MvFormalGroup.coeff_single_subst (fun l => constantCoeff_X _),
       MvFormalGroup.coeff_single_subst (fun l => constantCoeff_X _)]
-    simp only [coeff_index_single_X, Sum.inl.injEq, reduceCtorEq, if_false, mul_zero,
+    simp only [coeff_index_single_X, reduceCtorEq, if_false, mul_zero,
       Finset.sum_const_zero, add_zero, hf1, mul_ite, mul_one, mul_zero]
-    simp [Finset.sum_ite_eq]
+    simp
   simp only [hin, coeff_single_ψ f ψ hf0 hf1 hfψ, mul_ite, mul_one, mul_zero,
     Finset.sum_ite_eq', Finset.mem_univ, if_true]
 
@@ -143,9 +148,9 @@ theorem coeff_single_inr_lawSeries (hf0 : ∀ i, (f i).constantCoeff = 0)
     unfold addLog
     rw [map_add, MvFormalGroup.coeff_single_subst (fun l => constantCoeff_X _),
       MvFormalGroup.coeff_single_subst (fun l => constantCoeff_X _)]
-    simp only [coeff_index_single_X, Sum.inr.injEq, reduceCtorEq, if_false, mul_zero,
+    simp only [coeff_index_single_X, reduceCtorEq, if_false, mul_zero,
       Finset.sum_const_zero, zero_add, hf1, mul_ite, mul_one, mul_zero]
-    simp [Finset.sum_ite_eq]
+    simp
   simp only [hin, coeff_single_ψ f ψ hf0 hf1 hfψ, mul_ite, mul_one, mul_zero,
     Finset.sum_ite_eq', Finset.mem_univ, if_true]
 
@@ -173,11 +178,11 @@ theorem lawSeries_assoc (hf0 : ∀ i, (f i).constantCoeff = 0)
   have hzB : ∀ s : Fin d ⊕ Fin d, ((Sum.elim
           (fun l => (X (Sum.inl l) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) A))
           fun l => X (Sum.inr (Sum.inl l))) s).constantCoeff = 0 := by
-    rintro (l | l) <;> simp [constantCoeff_X]
+    rintro (l | l) <;> simp
   have hzC : ∀ s : Fin d ⊕ Fin d, ((Sum.elim
           (fun l => (X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) A))
           fun l => X (Sum.inr (Sum.inr l))) s).constantCoeff = 0 := by
-    rintro (l | l) <;> simp [constantCoeff_X]
+    rintro (l | l) <;> simp
   have hzT : ∀ s : Fin d ⊕ Fin d, ((Sum.elim
         (fun j => subst
           (Sum.elim
@@ -228,7 +233,7 @@ theorem law_isComm (hf0 : ∀ i, (f i).constantCoeff = 0) (hψ0 : ∀ i, (ψ i).
   have hz : ∀ s : Fin d ⊕ Fin d, ((Sum.elim
         (fun j => (X (Sum.inr j) : MvPowerSeries (Fin d ⊕ Fin d) A))
         fun j => X (Sum.inl j)) s).constantCoeff = 0 := by
-    rintro (l | l) <;> simp [constantCoeff_X]
+    rintro (l | l) <;> simp
   show subst (Sum.elim
         (fun j => (X (Sum.inr j) : MvPowerSeries (Fin d ⊕ Fin d) A))
         fun j => X (Sum.inl j)) (lawSeries f ψ i) = lawSeries f ψ i
@@ -324,7 +329,7 @@ theorem constantCoeff_f (i : Fin d) : (f p d i).constantCoeff = 0 := by
   apply coeff_f_eq_zero
   intro j k h
   have := congrArg (fun e : Fin d →₀ ℕ => e j) h
-  simp only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.single_eq_same] at this
+  simp only [Pi.zero_apply, Finsupp.single_eq_same] at this
   exact absurd this.symm (pow_ne_zero k hp.out.pos.ne')
 
 theorem linearPart_f : MvFormalGroup.linearPart (f p d) = 1 := by

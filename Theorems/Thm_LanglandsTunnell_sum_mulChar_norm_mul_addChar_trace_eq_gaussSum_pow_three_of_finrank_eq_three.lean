@@ -1,8 +1,12 @@
-import Mathlib.NumberTheory.GaussSum
-import Mathlib.RingTheory.Norm.Defs
-import Mathlib.RingTheory.Trace.Defs
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_sum_mulChar_norm_mul_addChar_trace_eq_gaussSum_pow_three_of_finrank_eq_three
+module
+public import Mathlib.NumberTheory.GaussSum
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_sum_mulChar_norm_mul_addChar_trace_eq_gaussSum_pow_three_of_finrank_eq_three
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

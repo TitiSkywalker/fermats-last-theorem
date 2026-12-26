@@ -1,22 +1,26 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_GoodReductionJacobian_IsRegluingBy
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
-import Definitions.Def_Algebra_PointDerivations
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_tangentCoords_comp_map_trivSqZeroExt_map_apply
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_isTangentOfPair_specMap_comp_of_isPullback_ringHom_of_comp_eq_bare
-import Theorems.Thm_AlgebraicGeometry_RelTangentPoints_comp_translate_eq_translate_comp
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_GoodReductionJacobian_IsRegluingBy
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
+public import Definitions.Def_Algebra_PointDerivations
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_tangentCoords_comp_map_trivSqZeroExt_map_apply
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_isTangentOfPair_specMap_comp_of_isPullback_ringHom_of_comp_eq_bare
+public import Theorems.Thm_AlgebraicGeometry_RelTangentPoints_comp_translate_eq_translate_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_exists_isTangentCoordsOfPairAt_comp_of_isPullback_ringHom_of_comp_eq_of_over_over_bare
 
 set_option autoImplicit false
@@ -100,8 +104,7 @@ theorem solution
     simp only [AlgebraicGeometry.SmallExtension.thickeningSnd, SquareZero.toBase, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
     refine RingHom.ext fun z => ?_
-    simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.includeRight_apply,
-      Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq, AlgHom.commutes]
+    simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq, AlgHom.commutes]
 
   have h2 : (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.map (AlgHom.id (ResidueField B) ((ResidueField B) ⊗[B] ((Γ(D₀.A, 𝒰.inter s) : CommRingCat) : Type))) (TrivSqZeroExt.map (R' := (ResidueField B)) φV)).toRingHom)) ≫ (AlgebraicGeometry.SmallExtension.thickeningSnd B V ((Γ(D₀.A, 𝒰.inter s) : CommRingCat) : Type)) = (AlgebraicGeometry.SmallExtension.thickeningSnd B V ((Γ(D₀.A, 𝒰.inter s) : CommRingCat) : Type)) ≫ Spec.map (CommRingCat.ofHom (TrivSqZeroExt.map (R' := (ResidueField B)) φV).toRingHom) := by
     simp only [AlgebraicGeometry.SmallExtension.thickeningSnd, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
@@ -110,9 +113,9 @@ theorem solution
     simp only [SquareZero.basePoint, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
     refine RingHom.ext fun z => ?_
-    simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
+    simp only [RingHom.comp_apply, RingHom.coe_coe]
     show TrivSqZeroExt.fstHom (ResidueField B) (ResidueField B) V (TrivSqZeroExt.map φV z) = TrivSqZeroExt.fstHom (ResidueField B) (ResidueField B) V z
-    simp [TrivSqZeroExt.fstHom, TrivSqZeroExt.fst_map]
+    simp [TrivSqZeroExt.fst_map]
 
   have hSz : SquareZero.zeroSection V (AlgebraicGeometry.SmallExtension.reductionBase B ((Γ(D₀.A, 𝒰.inter s) : CommRingCat) : Type)) (AlgebraicGeometry.SmallExtension.thickeningFst B V ((Γ(D₀.A, 𝒰.inter s) : CommRingCat) : Type)) (AlgebraicGeometry.SmallExtension.thickeningSnd B V ((Γ(D₀.A, 𝒰.inter s) : CommRingCat) : Type)) (AlgebraicGeometry.SmallExtension.thickening_isPullback V ((Γ(D₀.A, 𝒰.inter s) : CommRingCat) : Type)) ≫ (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.map (AlgHom.id (ResidueField B) ((ResidueField B) ⊗[B] ((Γ(D₀.A, 𝒰.inter s) : CommRingCat) : Type))) (TrivSqZeroExt.map (R' := (ResidueField B)) φV)).toRingHom)) =
       SquareZero.zeroSection V (AlgebraicGeometry.SmallExtension.reductionBase B ((Γ(D₀.A, 𝒰.inter s) : CommRingCat) : Type)) (AlgebraicGeometry.SmallExtension.thickeningFst B V ((Γ(D₀.A, 𝒰.inter s) : CommRingCat) : Type)) (AlgebraicGeometry.SmallExtension.thickeningSnd B V ((Γ(D₀.A, 𝒰.inter s) : CommRingCat) : Type)) (AlgebraicGeometry.SmallExtension.thickening_isPullback V ((Γ(D₀.A, 𝒰.inter s) : CommRingCat) : Type)) := by

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_LevelSubgroup
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -84,7 +90,7 @@ lemma levelInflate₂_mem_cocycles₂
   rw [mem_cocycles₂_iff] at hx ⊢
   intro g h j
   have := congrArg Subtype.val (hx (g : G ⧸ _) (h : G ⧸ _) (j : G ⧸ _))
-  simpa only [levelInflate₂_apply, Submodule.coe_add, qti_coe, qti_coe', QuotientGroup.mk_mul] using this
+  simpa only [levelInflate₂_apply, Submodule.coe_add, qti_coe', QuotientGroup.mk_mul] using this
 
 lemma levelInflate₂_mem_levelCocycles₂
     {x : (G ⧸ F.fixingSubgroup.comap r) × (G ⧸ F.fixingSubgroup.comap r) → M.quotientToInvariants _}

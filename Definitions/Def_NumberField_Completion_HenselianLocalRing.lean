@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_NumberField_Completion_Finite
+module
+public import Mathlib
+public import Definitions.Def_NumberField_Completion_Finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option maxHeartbeats 1200000
 set_option synthInstance.maxHeartbeats 400000
@@ -93,7 +99,7 @@ theorem exists_nthRoot_of_isUnit_natCast {u : R} (hu : IsUnit u) {n : ℕ}
 
   set f : R[X] := X ^ n - C u with hfdef
   have hfmonic : f.Monic := by
-    simpa [hfdef] using monic_X_pow_sub_C u hn0
+    simpa using monic_X_pow_sub_C u hn0
   have hfeval : f.eval a₀ ∈ maximalIdeal R := by simpa [hfdef] using ha₀
   have hfderiv : IsUnit (f.derivative.eval a₀) := by
     simp only [hfdef, derivative_sub, derivative_X_pow, derivative_C, sub_zero,

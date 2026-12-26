@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_HaarQuotient_setLIntegral_eq_lintegral_setLIntegral_mul_out
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_HaarQuotient_setLIntegral_eq_lintegral_setLIntegral_mul_out
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HaarQuotient_integrable_setIntegral_mul_out_and_setIntegral_eq_integral_setIntegral_mul_out
 
 set_option autoImplicit false
@@ -221,8 +226,7 @@ theorem solution
     have humm : Measurable um := ENNReal.measurable_ofReal.comp hu.neg
     have hupΓ : ∀ γ ∈ Γ, ∀ g : G, up (γ * g) = up g := fun γ hγ g => by simp only [hup, huΓ γ hγ g]
     have humΓ : ∀ γ ∈ Γ, ∀ g : G, um (γ * g) = um g := fun γ hγ g => by simp only [hum, huΓ γ hγ g]
-    have hup_le : ∀ g, up g ≤ ‖u g‖ₑ := fun g => by
-      exact Real.ofReal_le_enorm (u g)
+    have hup_le : ∀ g, up g ≤ ‖u g‖ₑ := fun g => Real.ofReal_le_enorm (u g)
     have hum_le : ∀ g, um g ≤ ‖u g‖ₑ := fun g => by
       rw [← enorm_neg]; exact Real.ofReal_le_enorm (-u g)
     have hup_fin : ∫⁻ g in S, up g ∂μ < ∞ := lt_of_le_of_lt (lintegral_mono fun g => hup_le g) hufin
@@ -273,7 +277,7 @@ theorem solution
         ((∫ x in T, (f ((x : G) * q.out)).im ∂μH : ℝ) : ℂ) * Complex.I := by
     filter_upwards [hint_fib] with q hq
     have h := (integral_re_add_im (𝕜 := ℂ) hq).symm
-    simp only [RCLike.re_to_complex, RCLike.im_to_complex, RCLike.I_to_complex] at h
+    simp only [RCLike.re_to_complex, RCLike.I_to_complex] at h
     exact h
   have hIre : Integrable (fun q : MulAction.orbitRel.Quotient H G =>
       ((∫ x in T, (f ((x : G) * q.out)).re ∂μH : ℝ) : ℂ)) ν := by
@@ -298,5 +302,5 @@ theorem solution
   beta_reduce at hre' him'
   rw [← hre', ← him']
   have h := (integral_re_add_im (𝕜 := ℂ) hS_int).symm
-  simp only [RCLike.re_to_complex, RCLike.im_to_complex, RCLike.I_to_complex] at h
+  simp only [RCLike.re_to_complex, RCLike.im_to_complex] at h
   exact h

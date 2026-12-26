@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_pushforward_of_forall_exists_isPullback
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_pushforward_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_tilde
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_of_iso
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_pushforward_of_forall_exists_isPullback
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_pushforward_of_locallyTrivial
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_tilde
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_pushforward_of_isFinite_of_flat_of_locallyTrivialOver
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
@@ -116,8 +120,8 @@ theorem finrank_Bmod [IsFinite (Spec.map φ)] [Flat (Spec.map φ)] (n : ℕ)
 
   let ψ : I.ResidueField →+* K := Ideal.ResidueField.lift I (algebraMap A K) le_rfl (by
     intro a ha
-    simp only [Submonoid.mem_comap, IsUnit.mem_submonoid_iff]
-    exact isUnit_iff_ne_zero.mpr (fun h0 => ha (by simpa [I, RingHom.mem_ker] using h0)))
+    simp only [Submonoid.mem_comap]
+    exact isUnit_iff_ne_zero.mpr (fun h0 => ha (by simpa [I] using h0)))
   letI : Algebra I.ResidueField K := ψ.toAlgebra
   haveI : IsScalarTower A I.ResidueField K := IsScalarTower.of_algebraMap_eq (fun a =>
     (Ideal.ResidueField.lift_algebraMap I (algebraMap A K) le_rfl _ a).symm)
@@ -170,7 +174,7 @@ theorem main {Z T : Scheme.{u}} (q : Z ⟶ T) [IsFinite q] [Flat q] [LocallyOfFi
       (by rw [IsAffineOpen.opensRange_fromSpec, IsAffineOpen.opensRange_fromSpec])).flip
   refine ⟨W, hyW, Spec (Γ(T, W)), Spec (Γ(Z, q ⁻¹ᵁ W)), hW.isoSpec.symm, Spec.map φ, hW'.fromSpec,
     ?_, ?_⟩
-  · simpa [IsAffineOpen.isoSpec_inv_ι] using hsq
+  · simpa using hsq
   ·
     haveI : IsFinite (Spec.map φ) := MorphismProperty.of_isPullback hsq inferInstance
     haveI : Flat (Spec.map φ) := MorphismProperty.of_isPullback hsq inferInstance

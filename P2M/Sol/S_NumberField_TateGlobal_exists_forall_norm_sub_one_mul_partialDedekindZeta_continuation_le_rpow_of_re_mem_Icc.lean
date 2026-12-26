@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_EulerProduct_norm_tprod_inv_one_sub_mul_natCast_cpow_neg_le_exp
-import Theorems.Thm_PhragmenLindelof_exists_norm_le_mul_one_add_abs_im_rpow_of_vertical_strip
-import Theorems.Thm_NumberField_exists_norm_sub_one_mul_dedekindZeta_continuation_le_mul_exp_mul_im_sq
-import Theorems.Thm_NumberField_exists_forall_norm_sub_one_mul_dedekindZeta_continuation_le_rpow_on_re_eq_neg_half
-import Theorems.Thm_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero
-import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
-import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_EulerProduct_norm_tprod_inv_one_sub_mul_natCast_cpow_neg_le_exp
+public import Theorems.Thm_PhragmenLindelof_exists_norm_le_mul_one_add_abs_im_rpow_of_vertical_strip
+public import Theorems.Thm_NumberField_exists_norm_sub_one_mul_dedekindZeta_continuation_le_mul_exp_mul_im_sq
+public import Theorems.Thm_NumberField_exists_forall_norm_sub_one_mul_dedekindZeta_continuation_le_rpow_on_re_eq_neg_half
+public import Theorems.Thm_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_exists_forall_norm_sub_one_mul_partialDedekindZeta_continuation_le_rpow_of_re_mem_Icc
 
 set_option autoImplicit false
@@ -27,7 +30,7 @@ theorem sq_le_four_mul_exp_abs (t : ℝ) : t ^ 2 ≤ 4 * Real.exp |t| := by
   have h3 : Real.exp (|t| / 2) ^ 2 = Real.exp |t| := by
     rw [← Real.exp_nat_mul]; congr 1; ring
   have h4 : t ^ 2 = |t| ^ 2 := (sq_abs t).symm
-  nlinarith [abs_nonneg t, h2, h3, h4]
+  linarith [abs_nonneg t, h2, h3, h4]
 
 theorem gaussian_le_doubleExp (B C : ℝ) :
     ∃ B' : ℝ, ∀ t : ℝ, max B 1 * Real.exp (max C 0 * t ^ 2) ≤ Real.exp (B' * Real.exp (1 * |t|)) := by
@@ -47,7 +50,7 @@ theorem gaussian_le_doubleExp (B C : ℝ) :
     rw [one_mul]
     have := sq_le_four_mul_exp_abs t
     nlinarith
-  nlinarith
+  linarith
 
 theorem two_le_absNorm {K : Type} [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) :
     2 ≤ Ideal.absNorm v.asIdeal := by

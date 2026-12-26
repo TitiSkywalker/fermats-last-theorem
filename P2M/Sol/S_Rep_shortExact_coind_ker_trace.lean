@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_shortExact_coind_ker_trace
 
 set_option autoImplicit false
@@ -129,7 +135,7 @@ theorem solution {k G : Type u} [Field k] [Group G]
     show β.hom (B.ρ (g * s g) (σ ((y : G → C) ((s g)⁻¹)))) = (y : G → C) g
     rw [Rep.hom_comm_apply, hσ']
     have := y.2 ⟨g * s g, hsU g⟩ ((s g)⁻¹)
-    have e : (U.subtype ⟨g * s g, hsU g⟩) * (s g)⁻¹ = g := by simp [mul_assoc]
+    have e : (U.subtype ⟨g * s g, hsU g⟩) * (s g)⁻¹ = g := by simp
     rw [e] at this
     exact this.symm
   have hYex : ∀ y : Rep.coind U.subtype (Rep.res U.subtype B),

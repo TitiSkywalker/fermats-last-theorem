@@ -1,12 +1,12 @@
-import Mathlib.NumberTheory.RamificationInertia.HilbertTheory
-import Mathlib.RingTheory.Frobenius
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.FieldTheory.KrullTopology
-import Mathlib.NumberTheory.NumberField.Basic
-import Theorems.Thm_NumberField_exists_equiv_orbitRel_zpowers_quotient_fixingSubgroup_primeFibre_of_isArithFrobAt
-import P2M.Util
+module
+public import Mathlib.NumberTheory.RamificationInertia.HilbertTheory
+public import Mathlib.RingTheory.Frobenius
+public import Theorems.Thm_NumberField_exists_equiv_orbitRel_zpowers_quotient_fixingSubgroup_primeFibre_of_isArithFrobAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_sign_toPerm_quotient_fixingSubgroup_fieldRange_eq_neg_one_pow_of_isArithFrobAt
 
 set_option autoImplicit false
@@ -166,7 +166,7 @@ theorem hosCongr_under {R A B : Type*} [CommRing R] [IsDedekindDomain R] [CommRi
     (ψ : A ≃ₐ[R] B) (w : HeightOneSpectrum A) :
     (hosCongr (ψ : A ≃+* B) w).under R = w.under R := by
   ext x
-  simp only [HeightOneSpectrum.under_asIdeal, Ideal.under_def, Ideal.mem_comap]
+  simp only [HeightOneSpectrum.under_asIdeal, Ideal.mem_comap]
   show ((ψ : A ≃+* B).symm : B →+* A) (algebraMap R B x) ∈ w.asIdeal ↔ _
   have : ((ψ : A ≃+* B).symm : B →+* A) (algebraMap R B x) = algebraMap R A x := by simp
   rw [this]

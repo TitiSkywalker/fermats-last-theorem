@@ -1,9 +1,12 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
-import Theorems.Thm_WeierstrassProjModel_kw_a2_checks
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_kw_a2_checks
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_a2_productMap_sixU_inl_eq_neg_add
 
 set_option autoImplicit false

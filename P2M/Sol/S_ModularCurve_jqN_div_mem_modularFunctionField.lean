@@ -1,14 +1,15 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Theorems.Thm_Polynomial_mem_range_of_unique_common_root
-import Theorems.Thm_ModularCurve_coeffMap_injective
-import Theorems.Thm_ModularCurve_exists_phiIrreducible_evalSymm
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_coeffMap_qExpand
+public import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
+public import Theorems.Thm_Polynomial_mem_range_of_unique_common_root
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_jqN_div_mem_modularFunctionField
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -530,7 +531,7 @@ private theorem ModularCurve.jqN_div_mem_modularFunctionField (M : ℕ) [NeZero 
         have hord : (M * p) ∣ b * M := by
           have hval : (ζ : K) ^ (b * (M * p / p)) = 1 := by
             have := congrArg Units.val hw
-            simpa using this
+            exact this
           rw [Nat.mul_div_cancel M hp.out.pos] at hval
           exact (hζ.pow_eq_one_iff_dvd _).mp hval
         have hpb : p ∣ b := by

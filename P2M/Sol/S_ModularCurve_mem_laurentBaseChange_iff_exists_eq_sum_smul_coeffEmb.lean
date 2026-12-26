@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mem_laurentBaseChange_iff_exists_eq_sum_smul_coeffEmb
 
 set_option autoImplicit false
@@ -67,8 +73,7 @@ theorem C_mem_T (ℓ : L) : HahnSeries.C ℓ ∈ T b F₀ := by
   rw [hℓ]
   exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
 
-theorem one_mem_T : (1 : LaurentSeries L) ∈ T b F₀ := by
-  simpa using C_mem_T b F₀ (1 : L)
+theorem one_mem_T : (1 : LaurentSeries L) ∈ T b F₀ := C_mem_T b F₀ (1 : L)
 
 theorem mul_mem_T {s t : LaurentSeries L} (hs : s ∈ T b F₀) (ht : t ∈ T b F₀) : s * t ∈ T b F₀ := by
   letI := modF₀ F₀ (L := L)

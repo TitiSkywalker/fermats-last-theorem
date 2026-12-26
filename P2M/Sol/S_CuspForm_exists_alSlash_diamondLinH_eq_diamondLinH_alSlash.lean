@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspForm_TwoCuspLattice
-import Theorems.Thm_CuspForm_stableD
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_TwoCuspLattice
+public import Theorems.Thm_CuspForm_stableD
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_alSlash_diamondLinH_eq_diamondLinH_alSlash
 
 set_option autoImplicit false

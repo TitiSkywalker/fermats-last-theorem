@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Theorems.Thm_ModularCurve_XHDRModelAtP_isIntegral_xO_of_mem_maximalIdeal
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_fromSpecStalk_specializes_and_mem_iff_residue_eq_zero_and_eq_genericPoint_iff
-import Theorems.Thm_ValuationSubring_exists_ringHom_comp_eq_and_subtype_comp_eq_and_isLocalHom_of_isDiscreteValuationRing
-import Theorems.Thm_AlgebraicGeometry_Scheme_range_pullbackMap_id_id_eq_preimage_range
-import Theorems.Thm_AlgebraicGeometry_Scheme_mem_asIdeal_base_iff_residue_germ_appTop_eq_zero
-import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
-import Theorems.Thm_AlgebraicCurve_CurveModel_isRational_pointEquivPlace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_isIntegral_xO_of_mem_maximalIdeal
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_fromSpecStalk_specializes_and_mem_iff_residue_eq_zero_and_eq_genericPoint_iff
+public import Theorems.Thm_ValuationSubring_exists_ringHom_comp_eq_and_subtype_comp_eq_and_isLocalHom_of_isDiscreteValuationRing
+public import Theorems.Thm_AlgebraicGeometry_Scheme_range_pullbackMap_id_id_eq_preimage_range
+public import Theorems.Thm_AlgebraicGeometry_Scheme_mem_asIdeal_base_iff_residue_germ_appTop_eq_zero
+public import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
+public import Theorems.Thm_AlgebraicCurve_CurveModel_isRational_pointEquivPlace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_section_forall_mem_iff_stalkClosedPointTo_eq_zero_of_point
 
 set_option autoImplicit false
@@ -46,9 +51,9 @@ private theorem flat_pullbackMap' {X S T T' : Scheme.{0}} (f : X ⟶ S) (g : T �
   let e2 := pullbackLeftPullbackSndIso f g i ≪≫ pullback.congrHom rfl hcomp
   have : pullback.map f g' f g (𝟙 X) i (𝟙 S) e₁ e₂ = e2.inv ≫ pullback.fst _ _ := by
     apply pullback.hom_ext
-    · simp only [pullback.lift_fst, Category.comp_id, e2, Iso.trans_inv, Category.assoc, pullback.congrHom_inv,
+    · simp only [pullback.lift_fst, e2, Iso.trans_inv, Category.assoc, pullback.congrHom_inv,
         pullbackLeftPullbackSndIso_inv_fst, pullback.map]
-    · simp only [pullback.map, pullback.lift_snd, e2, Iso.trans_inv, Category.assoc, pullback.congrHom_inv,
+    · simp only [pullback.lift_snd, e2, Iso.trans_inv, Category.assoc, pullback.congrHom_inv,
         pullback.condition, pullbackLeftPullbackSndIso_inv_snd_snd_assoc, pullback.lift_snd_assoc, Category.comp_id]
   rw [this]; infer_instance
 
@@ -130,7 +135,7 @@ theorem solution
     rw [C1] at ha2
     have ha3 := ha2.map (stalkClosedPointIso (CommRingCat.of O')).hom.hom
     rw [← CommRingCat.comp_apply, germ_stalkClosedPointIso_hom, ← CommRingCat.comp_apply, Iso.inv_hom_id] at ha3
-    simpa using ha3
+    exact ha3
 
   obtain ⟨hη, hPker, hgeniff⟩ :=
     AlgebraicGeometry.Scheme.exists_fromSpecStalk_specializes_and_mem_iff_residue_eq_zero_and_eq_genericPoint_iff x' P
@@ -252,7 +257,7 @@ theorem solution
         (XO (ΓM M H) hj ρO').residue _ ≫ (((XO (ΓM M H) hj ρO').residueFieldCongr hq).inv ≫
         (XO (ΓM M H) hj ρO').descResidueField (Scheme.stalkClosedPointTo q)) = CommRingCat.ofHom jO' := by
       rw [k0, k12, reassoc_of% k3, hq2]
-      simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom, eqToHom_op, Category.assoc]
+      simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom, Category.assoc]
       erw [eqToHom_refl, CategoryTheory.Functor.map_id, Category.id_comp]
       have h3 : (Scheme.ΓSpecIso (CommRingCat.of O')).inv ≫ (Spec.map (CommRingCat.ofHom jO')).appTop ≫
           (Scheme.ΓSpecIso (CommRingCat.of (AlgebraicClosure ℚ))).hom = CommRingCat.ofHom jO' := by
@@ -261,7 +266,7 @@ theorem solution
     apply RingHom.ext
     intro a
     have h4 := DFunLike.congr_fun (congrArg CommRingCat.Hom.hom main) a
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h4
+    simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at h4
     rw [← hιA'j] at h4
     exact h4
   obtain ⟨e₀, he₀⟩ := he₀
@@ -322,8 +327,8 @@ theorem solution
     show (pullback.lift (Qτ ≫ pullback.fst _ _) (𝟙 _) hQτbase ≫ inv 𝔛.eeta) ≫ 𝔛.eeta ≫ prJ' = Qτ
     rw [Category.assoc, IsIso.inv_hom_id_assoc]
     apply pullback.hom_ext
-    · simp only [prJ', Category.assoc, pullback.map, pullback.lift_fst, Category.comp_id]
-    · simp only [prJ', Category.assoc, pullback.map, pullback.lift_snd, pullback.lift_snd_assoc, Category.id_comp, hQτsnd]
+    · simp only [prJ', Category.assoc, pullback.lift_fst, Category.comp_id]
+    · simp only [prJ', Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, Category.id_comp, hQτsnd]
   let W : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) := (𝔛.Meta).pointEquivPlace xτ
   have hrat : W.IsRational := AlgebraicCurve.CurveModel.isRational_pointEquivPlace (𝔛.Meta) xτ
 
@@ -340,6 +345,6 @@ theorem solution
     intro V hV
     rw [TopCat.Presheaf.germ_stalkSpecializes_assoc, Scheme.germ_stalkClosedPointTo_Spec_fromSpecStalk]
   have := congrArg (fun φ => φ.hom b) hχ
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at this
+  simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at this
   rw [← this]
   rfl

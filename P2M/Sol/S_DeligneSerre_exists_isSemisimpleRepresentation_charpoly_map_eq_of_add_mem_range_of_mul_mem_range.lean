@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Deformations_MatrixRepresentation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DeligneSerre_exists_isSemisimpleRepresentation_charpoly_map_eq_of_add_mem_range_of_mul_mem_range
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem charpoly_fin_two (M : Matrix (Fin 2) (Fin 2) K) :
     simp [this]
   · have hlt : M.charpoly.natDegree < n + 3 := by omega
     rw [Polynomial.coeff_eq_zero_of_natDegree_lt hlt]
-    simp [coeff_X_pow]
+    simp
 
 end TwoByTwo
 
@@ -91,13 +97,13 @@ theorem isSemisimpleRepresentation_of_forall_exists_isCompl (ρ : G →* GL (Fin
   have hA : ∀ g, ∀ v ∈ A.toSubmodule, (ρ g : Matrix (Fin 2) (Fin 2) κ).mulVec v ∈ A.toSubmodule := by
     intro g v hv
     have := A.apply_mem_toSubmodule g hv
-    simpa [Deformation.matrixRepresentation_apply] using this
+    simpa using this
   obtain ⟨W', hW', hc⟩ := h A.toSubmodule hA
   let B : Subrepresentation (Deformation.matrixRepresentation ρ) :=
     { toSubmodule := W'
       apply_mem_toSubmodule := by
         intro g v hv
-        simpa [Deformation.matrixRepresentation_apply] using hW' g v hv }
+        simpa using hW' g v hv }
   refine ⟨B, ?_, ?_⟩
   · rw [disjoint_iff]
     apply Subrepresentation.toSubmodule_injective
@@ -312,16 +318,16 @@ noncomputable def pullbackChar (χ : G →* Ωˣ) (h : ∀ g, (χ g : Ω) ∈ ι
 theorem map_pullbackChar (χ : G →* Ωˣ) (h : ∀ g, (χ g : Ω) ∈ ι.range) (g : G) :
     ι (pullbackChar ι χ h g : κ) = χ g := by
   have hinj : Function.Injective (Units.map (ι : κ →* Ω)) := fun u v huv =>
-    Units.ext (ι.injective (by simpa using congrArg Units.val huv))
+    Units.ext (ι.injective (congrArg Units.val huv))
   have key : Units.map (ι : κ →* Ω) (pullbackChar ι χ h g) = χ g := by
     unfold pullbackChar
-    simp only [MonoidHom.coe_comp, MulEquiv.coe_toMonoidHom, Function.comp_apply]
+    simp only [MonoidHom.coe_comp, MulEquiv.coe_toMonoidHom]
     have := MonoidHom.apply_ofInjective_symm hinj (χ.codRestrict _ (fun g => by
       obtain ⟨a, ha⟩ := h g
       have ha0 : a ≠ 0 := by rintro rfl; rw [map_zero] at ha; exact (χ g).ne_zero ha.symm
-      exact ⟨Units.mk0 a ha0, Units.ext (by simpa using ha)⟩) g)
-    simpa using this
-  simpa using congrArg Units.val key
+      exact ⟨Units.mk0 a ha0, Units.ext (ha)⟩) g)
+    exact this
+  exact congrArg Units.val key
 
 def diagGL (u v : κˣ) : GL (Fin 2) κ where
   val := Matrix.diagonal ![(u : κ), v]
@@ -412,10 +418,10 @@ theorem elt_mul {κ : Type} [Field κ] (t d a b a' b' : κ) :
     elt t d a b * elt t d a' b' = elt t d (a * a' - b * b' * d) (a * b' + b * a' + b * b' * t) := by
   simp only [elt]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [comp, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;> ring
+    simp [comp, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 theorem trace_elt {κ : Type} [Field κ] (t d a b : κ) : (elt t d a b).trace = 2 * a + b * t := by
-  simp [elt, comp, Matrix.trace_fin_two]; ring
+  simp [elt, comp]; ring
 
 theorem det_elt {κ : Type} [Field κ] (t d a b : κ) : (elt t d a b).det = a * a + a * b * t + b * b * d := by
   simp [elt, comp, Matrix.det_fin_two]; ring
@@ -568,7 +574,7 @@ theorem charpoly_map_mat (g : G) :
     ((D.mat g).map D.ι).charpoly = (X - C (D.χ₁ g : Ω)) * (X - C (D.χ₂ g : Ω)) := by
   rw [charpoly_fin_two, ← AddMonoidHom.map_trace, ← RingHom.mapMatrix_apply, ← RingHom.map_det,
     D.map_trace_mat, D.map_det_mat, D.chi2_eq g]
-  simp only [map_add, map_mul, map_pow]
+  simp only [map_add, map_mul]
   ring
 
 theorem charpoly_map_repB (g : G) :
@@ -615,7 +621,7 @@ theorem repB_isSemisimple : (Deformation.matrixRepresentation D.repB).IsSemisimp
     exact h__af
 
   have hsc : (Matrix.scalar (Fin 2) c).mulVec (w : Fin 2 → κ) = c • (w : Fin 2 → κ) := by
-    ext i; simp [Matrix.scalar_apply, Matrix.mulVec_diagonal]
+    ext i; simp [Matrix.scalar_apply]
   have hker : (Matrix.scalar (Fin 2) c - D.mat D.g₀).mulVec w = 0 := by
     rw [Matrix.sub_mulVec, hsc, hc', sub_self]
   have hdet : (Matrix.scalar (Fin 2) c - D.mat D.g₀).det = 0 :=

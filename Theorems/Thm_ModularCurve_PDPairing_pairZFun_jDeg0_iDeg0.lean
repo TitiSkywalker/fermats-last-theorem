@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_PDPairing
-import P2M.Util
-import P2M.Sol.S_ModularCurve_PDPairing_pairZFun_jDeg0_iDeg0
+module
+public import Definitions.Def_ModularCurve_PDPairing
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_PDPairing_pairZFun_jDeg0_iDeg0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CongruenceSubgroup ModularCurve.Period in
 theorem ModularCurve.PDPairing.pairZFun_jDeg0_iDeg0 (N N' d : ℕ) [NeZero N] [NeZero N'] [NeZero d]

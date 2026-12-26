@@ -1,20 +1,25 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Definitions.Def_CerednikDrinfeld_CartierQuadruple
-import Definitions.Def_CerednikDrinfeld_PeriodMapSpec
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_CartierQuadrupleVia
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsCartierQuadrupleVia_exists_linearEquiv_lie_apply_tau_eq_of_iso
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_addEquiv_lieQuot_forall_apply_mkQ_eq_tangent
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsCartierQuadrupleVia_exists_uZero_eq_mk_and_awayHom_tauZero_eq_mul_tangent_of_isEtaSection_nMk_awayHom_one
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsCartierQuadrupleVia_exists_uOne_eq_mk_and_awayHom_tauOne_eq_mul_tangent_of_isEtaSection_nMk_awayHom_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Definitions.Def_CerednikDrinfeld_CartierQuadruple
+public import Definitions.Def_CerednikDrinfeld_PeriodMapSpec
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_CartierQuadrupleVia
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsCartierQuadrupleVia_exists_linearEquiv_lie_apply_tau_eq_of_iso
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_addEquiv_lieQuot_forall_apply_mkQ_eq_tangent
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsCartierQuadrupleVia_exists_uZero_eq_mk_and_awayHom_tauZero_eq_mul_tangent_of_isEtaSection_nMk_awayHom_one
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsCartierQuadrupleVia_exists_uOne_eq_mk_and_awayHom_tauOne_eq_mul_tangent_of_isEtaSection_nMk_awayHom_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_IsCartierQuadruple_exists_linearMap_lieQuot_injective_apply_mkQ_eq_of_isEtaSection_nMk_of_isIsomorphic_awayHom_one
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 
@@ -79,14 +84,14 @@ theorem solution
   have hσf_add : ∀ w w', σf (w + w') = σf w + σf w' := by
     intro w w'; funext l
     have hh : (fun j => eκ.symm ((w + w') j)) = (fun j => eκ.symm (w j)) + (fun j => eκ.symm (w' j)) := by
-      funext j; simp [map_add]
+      funext j; simp
     show eκ (σ (fun j => eκ.symm ((w + w') j)) l) = eκ (σ (fun j => eκ.symm (w j)) l) + eκ (σ (fun j => eκ.symm (w' j)) l)
     rw [hh, map_add, Pi.add_apply, map_add]
   have hσf_smul : ∀ (c : Rigidified.Baway (1 : κ)) w, σf (c • w) = c • σf w := by
     intro c w; funext l
     simp only [σf, Pi.smul_apply, smul_eq_mul]
     have : (fun j => eκ.symm (c * w j)) = eκ.symm c • (fun j => eκ.symm (w j)) := by
-      funext j; simp [map_mul, Pi.smul_apply, smul_eq_mul]
+      funext j; simp [map_mul, smul_eq_mul]
     rw [this, map_smul, Pi.smul_apply, smul_eq_mul, map_mul, AlgEquiv.apply_symm_apply]
   let σ₁ : (Fin 2 → Rigidified.Baway (1 : κ)) →ₗ[Rigidified.Baway (1 : κ)] (Fin 2 → Rigidified.Baway (1 : κ)) :=
     { toFun := σf, map_add' := hσf_add, map_smul' := hσf_smul }

@@ -1,16 +1,17 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_WhittakerModelMultiplicityOne
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_IsCuspConstituent_exists_irreducible_admissible_isotypicAt
-import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_mem_span_sub_of_apply_one_eq_zero_of_irreducible_of_admissible
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_WhittakerModelMultiplicityOne
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_IsCuspConstituent_exists_irreducible_admissible_isotypicAt
+public import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_mem_span_sub_of_apply_one_eq_zero_of_irreducible_of_admissible
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_IsCuspConstituent_localSpaceAt_cyclic_finite_fixed_smooth_of_hasMultiplicityOneAt
@@ -119,7 +120,7 @@ theorem globalPoints_unipotentGL2 (β : ℚ) :
         (algebraMap ℚ (NumberField.AdeleRing (NumberField.RingOfIntegers ℚ) ℚ) β) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [AutomorphicForm.globalPoints, Matrix.GeneralLinearGroup.map, AutomorphicForm.unipotentGL2]
+    simp [AutomorphicForm.globalPoints, AutomorphicForm.unipotentGL2]
 
 theorem apply_globalPoints_mul_eq_of_mem_cuspKFiniteSubmodule (F : Type) [Field F] [NumberField F]
     (pins : AutomorphicForm.CarrierPins F) (ξ : pins.Z →* ℂˣ)
@@ -196,7 +197,7 @@ theorem finEmbed_localEmbed_mul_comm
     intro w
     by_cases hw : w = v
     · subst hw
-      simp only [map_mul, AdelicDock.finComponent_localEmbed_self, hv, one_mul, mul_one]
+      simp only [map_mul, hv, one_mul, mul_one]
     · simp only [map_mul, AdelicDock.finComponent_localEmbed_of_ne (NumberField.RingOfIntegers ℚ) ℚ v g hw,
         one_mul, mul_one]
 
@@ -252,7 +253,7 @@ theorem finEmbed_localEmbed_unipotentGL2
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [AdelicDock.finMat, AdelicDock.localMat, splice_zero_zero_eq_zero, splice_one_one_eq_one,
-      singlePlaceAdeleAt, Matrix.one_apply] <;> rfl
+      Matrix.one_apply] <;> rfl
 
 theorem psiQ_singlePlaceAdeleAt
     (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)) (x : v.adicCompletion ℚ) :

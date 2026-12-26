@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_AdicThickening
-import P2M.Util
-import P2M.Sol.S_GoodReductionJacobian_lift_comp_mul_eq_of_forall_relativeGroupLaw_adicThickening_of_isAdicComplete
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_AdicThickening
+public import P2M.Util
+public import P2M.Sol.S_GoodReductionJacobian_lift_comp_mul_eq_of_forall_relativeGroupLaw_adicThickening_of_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

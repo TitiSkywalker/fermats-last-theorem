@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
-import Definitions.Def_AlgebraicGeometry_ModulesGlueOfCocycle
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_pullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_of_forall_pullback_iso_of_isOpenImmersion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
+public import Definitions.Def_AlgebraicGeometry_ModulesGlueOfCocycle
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_pullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_of_forall_pullback_iso_of_isOpenImmersion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_isInvertible_transition_eq_of_inf_cocycle
 
 set_option autoImplicit false
@@ -100,7 +105,7 @@ theorem rFIP_hom_app_Q (U : Y.Opens) (m : Γ(M, U)) :
   have h := Adjunction.unit_leftAdjointUniq_hom_app (Scheme.Modules.restrictAdjunction V.ι)
     (Scheme.Modules.pullbackPushforwardAdjunction V.ι) M
   have h' := congrArg (fun k => Scheme.Modules.Hom.app k U m) h
-  simp only [Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply] at h'
+  simp only [Scheme.Modules.Hom.comp_app] at h'
   exact h'
 
 theorem rFIP_inv_app_P (U : Y.Opens) (m : Γ(M, U)) :
@@ -190,7 +195,7 @@ theorem genRestrict_hom_app_P (ι : V ⟶ Y) (j : B ⟶ Y) (k : B ⟶ V) (e : k 
   have hG := pullbackUnitIso_hom_app_pls k (ι ⁻¹ᵁ U) ((ι.app U).hom g)
   have hcomp : (k.app (ι ⁻¹ᵁ U)).hom ((ι.app U).hom g) = ((k ≫ ι).app U).hom g := by
     rfl
-  simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom]
+  simp only [genRestrict, Iso.trans_hom, Iso.symm_hom]
   rw [hC]
   change (pullbackUnitIso k).hom.app (k ⁻¹ᵁ ι ⁻¹ᵁ U) (((Scheme.Modules.pullback k).map τ.hom).app (k ⁻¹ᵁ ι ⁻¹ᵁ U)
     (((pullbackComp k ι).app M).inv.app (k ⁻¹ᵁ ι ⁻¹ᵁ U) ((𝟙 ((Scheme.Modules.pullback (k ≫ ι)).obj M) :

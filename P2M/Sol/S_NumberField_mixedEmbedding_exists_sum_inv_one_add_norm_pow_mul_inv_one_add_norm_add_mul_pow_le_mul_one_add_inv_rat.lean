@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_mixedEmbedding_exists_sum_inv_one_add_norm_pow_mul_inv_one_add_norm_add_mul_pow_le_mul_one_add_inv_rat
 
 open scoped NumberField Classical
@@ -35,7 +41,7 @@ theorem E_embedding (q : ℚ) : E (mixedEmbedding ℚ q) = (q : ℝ) := by
 theorem norm_eq_abs_E (x : mixedSpace ℚ) : ‖x‖ = |E x| := by
   rw [Prod.norm_def]
   have h2 : ‖x.2‖ = 0 := by
-    rw [Pi.norm_def]; simp [Finset.univ_eq_empty]
+    rw [Pi.norm_def]; simp
   have h1 : ‖x.1‖ = |E x| := by
     rw [Pi.norm_def, Finset.univ_unique, Finset.sup_singleton]
     show ((‖x.1 default‖₊ : NNReal) : ℝ) = |x.1 w₀|
@@ -89,8 +95,8 @@ theorem summable_Z₂ : Summable (fun z : ℤ => ((1 + |(z : ℝ)|) ^ 2)⁻¹) :
     refine (h2.congr fun n => ?_)
     push_cast; rw [one_div, add_comm]
   refine summable_int_iff_summable_nat_and_neg.2 ⟨?_, ?_⟩
+  · refine hnat.congr fun n => ?_; simp
   · refine hnat.congr fun n => ?_; simp [Nat.abs_cast]
-  · refine hnat.congr fun n => ?_; simp [abs_neg, Nat.abs_cast]
 
 theorem Z₂_nonneg : 0 ≤ Z₂ := tsum_nonneg fun z => by positivity
 
@@ -193,7 +199,7 @@ theorem transl_count {s : 𝓞 ℚ} (hs : s ≠ 0) {β : ℝ} (hβ : 0 < |β|) (
   refine (count_shift S (fun ξ => β * (ξ : ℝ)) hr hsep t).trans ?_
   rw [mul_inv, inv_inv]
   have hZ := Z₂_nonneg
-  have : 1 + |β|⁻¹ * |((s : ℚ) : ℝ)| ≤ |((s : ℚ) : ℝ)| * (1 + |β|⁻¹) := by nlinarith [inv_pos.2 hβ]
+  have : 1 + |β|⁻¹ * |((s : ℚ) : ℝ)| ≤ |((s : ℚ) : ℝ)| * (1 + |β|⁻¹) := by linarith [inv_pos.2 hβ]
   calc 8 * Z₂ * (1 + |β|⁻¹ * |((s : ℚ) : ℝ)|) ≤ 8 * Z₂ * (|((s : ℚ) : ℝ)| * (1 + |β|⁻¹)) :=
         mul_le_mul_of_nonneg_left this (by positivity)
     _ = 8 * Z₂ * |((s : ℚ) : ℝ)| * (1 + |β|⁻¹) := by ring
@@ -242,7 +248,7 @@ theorem decay_count {s : 𝓞 ℚ} (hs : s ≠ 0) {γ : ℝ} (hγ : 0 < |γ|) (N
         mul_le_mul hdec hcount (Finset.sum_nonneg fun _ _ => by positivity) (by positivity)
     _ ≤ (σ ^ N * min 1 (|γ|⁻¹ ^ N)) * (8 * Z₂ * (σ * (1 + |γ|⁻¹))) := by
         refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ (by positivity)) (by positivity)
-        rw [mul_inv, inv_inv]; nlinarith [inv_pos.2 hγ]
+        rw [mul_inv, inv_inv]; linarith [inv_pos.2 hγ]
     _ = 8 * Z₂ * σ ^ (N + 1) * (1 + |γ|⁻¹) * min 1 (|γ|⁻¹ ^ N) := by rw [pow_succ]; ring
 
 end LSQ

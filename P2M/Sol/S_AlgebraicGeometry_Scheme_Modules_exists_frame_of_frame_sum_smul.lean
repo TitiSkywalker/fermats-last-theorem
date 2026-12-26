@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_frame_of_frame_sum_smul
 
 set_option autoImplicit false
@@ -15,7 +21,7 @@ variable {X : Scheme.{u}} (M : X.Modules)
 noncomputable abbrev res (m : Γ(M, ⊤)) (W : X.Opens) : Γ(M, W) := M.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op m
 
 theorem res_map (m : Γ(M, ⊤)) {W W' : X.Opens} (i : W' ⟶ W) : M.presheaf.map i.op (res M m W) = res M m W' := by
-  simp only [res, ← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
+  simp only [res, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
   rfl
 
 theorem smul_res (m : Γ(M, ⊤)) {W W' : X.Opens} (i : W' ⟶ W) (g : Γ(X, W)) :
@@ -41,7 +47,7 @@ theorem main {ι : Type*} [Fintype ι] (a : ι → Γ(X, ⊤)) (t : ι → Γ(M,
     rw [one_smul, Finset.sum_smul]
     simp_rw [mul_smul, hhj']
     rw [hs]
-    simp only [res, map_sum, Scheme.Modules.map_smul]
+    simp only [map_sum, Scheme.Modules.map_smul]
 
   obtain ⟨j, hju⟩ : ∃ j, IsUnit (X.presheaf.germ U x hxU (hj j)) := by
     by_contra hcon

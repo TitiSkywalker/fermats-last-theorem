@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_continuous_and_isSmoothCuspAutomorphicFnAt_rightTranslate_of_mem_cuspKFiniteSubmodule
 
 set_option autoImplicit false
@@ -109,7 +114,7 @@ theorem isSmoothCuspAutomorphicFnAt_smul (c : ℂ) {φ : AdelicGL2 (𝓞 F) F �
     rw [lsXiMemberAt_iff] at hφa ⊢
     refine ⟨⟨fun γ g => ?_, fun z g => ?_⟩, hφa.2.const_smul c⟩
     · simp only [Pi.smul_apply, hφa.1.left_invariant]
-    · simp only [Pi.smul_apply, hφa.1.central_transform, smul_eq_mul]; ring
+    · simp only [Pi.smul_apply, hφa.1.central_transform]; ring
   · intro g
     have h1 := hφcusp g
     unfold constantTerm constantTermIntegrand at h1 ⊢

@@ -1,12 +1,18 @@
-import Mathlib
-import Definitions.Def_CuspForm_EigenformCoefficientRing
-import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_ringHom_heckeAlgebra
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_EigenformCoefficientRing
+public import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_ringHom_heckeAlgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_eigenCoeffRing_moduleFinite
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped CongruenceSubgroup
 

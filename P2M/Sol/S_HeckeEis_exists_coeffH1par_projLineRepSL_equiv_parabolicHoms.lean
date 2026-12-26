@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_ProjectiveLineMatrixAction
-import Definitions.Def_IharaIota
-import Theorems.Thm_Int_exists_modEq_and_modEq_and_isCoprime
-import Theorems.Thm_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
-import Theorems.Thm_HeckeEis_mem_coeffCoboundaries_of_forall_apply_infty_eq_zero
-import Theorems.Thm_HeckeEis_exists_mem_coeffParabolicCocycles_forall_apply_infty_eq
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
-import Theorems.Thm_HeckeEis_coeffHeckeFun_projLineAlphaAdj_apply_iota0_infty_eq_heckeOperatorHom
-import Theorems.Thm_ModularCurve_Period_heckeOperatorHom_preserves_parabolic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_ProjectiveLineMatrixAction
+public import Definitions.Def_IharaIota
+public import Theorems.Thm_Int_exists_modEq_and_modEq_and_isCoprime
+public import Theorems.Thm_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
+public import Theorems.Thm_HeckeEis_mem_coeffCoboundaries_of_forall_apply_infty_eq_zero
+public import Theorems.Thm_HeckeEis_exists_mem_coeffParabolicCocycles_forall_apply_infty_eq
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_projLineAlphaAdj_apply_iota0_infty_eq_heckeOperatorHom
+public import Theorems.Thm_ModularCurve_Period_heckeOperatorHom_preserves_parabolic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_coeffH1par_projLineRepSL_equiv_parabolicHoms
 
 set_option autoImplicit false
@@ -120,7 +125,7 @@ theorem alphaAdj_mul_heckeConjMat (g : Matrix (Fin 2) (Fin 2) ℤ) (hg : (ℓ : 
     !![(ℓ : ℤ), 0; 0, 1] * heckeConjMat ℓ g = g * !![(ℓ : ℤ), 0; 0, 1] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, heckeConjMat_apply_zero_zero, heckeConjMat_apply_zero_one,
+    simp [Matrix.mul_apply, Fin.sum_univ_two, heckeConjMat_apply_zero_one,
       heckeConjMat_apply_one_zero, heckeConjMat_apply_one_one, Int.mul_ediv_cancel' hg, mul_comm]
 
 include hpN in
@@ -130,7 +135,7 @@ theorem compat (hℓp : Nat.Coprime ℓ p) (u : ↥(heckeUpper N ℓ)) :
   apply LinearMap.ext
   intro f
   funext P
-  simp only [LinearMap.comp_apply, projLineAlphaAdj_apply, rho_apply]
+  simp only [LinearMap.comp_apply, rho_apply]
   show f (projLineAct p ((heckeConj N ℓ u : Gamma0 N) : SL(2, ℤ)) (projLineAct p !![(ℓ : ℤ), 0; 0, 1] P))
     = f (projLineAct p !![(ℓ : ℤ), 0; 0, 1] (projLineAct p (((u : Gamma0 N) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) P))
   congr 1

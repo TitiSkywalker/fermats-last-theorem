@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_sum_norm_sq_integral_mul_conj_le_integral_norm_sq_of_orthonormal
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_sum_norm_sq_integral_mul_conj_le_integral_norm_sq_of_orthonormal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_sum_norm_sq_sum_conj_integral_mul_conj_mul_le_sum_norm_sq_of_orthonormal
 
 set_option autoImplicit false
@@ -63,7 +68,7 @@ theorem solution
   set w : X → ℂ := fun y => ∑ j', x j' * f j' y with hw
   have hw2 : MemLp w 2 μ := by
     have := memLp_finset_sum (Finset.univ : Finset (Fin m)) (fun j _ => (_hf j).const_mul (x j))
-    simpa only [hw] using this
+    simpa only using this
   have hwsq : Integrable (fun y => ‖w y‖ ^ 2) μ := (memLp_two_iff_integrable_sq_norm hw2.1).mp hw2
   have hwe : ∀ i, Integrable (fun y => w y * conj (e i y)) μ := fun i => hw2.integrable_mul (_he i).star
 

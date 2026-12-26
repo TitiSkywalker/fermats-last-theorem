@@ -1,7 +1,11 @@
-import Mathlib
-import Theorems.Thm_PeriodPair_weierstrassP_torsion_modularForm_slash_tendsto_atImInfty
-import Theorems.Thm_WLight_weierstrassP_qExpansion_package
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_PeriodPair_weierstrassP_torsion_modularForm_slash_tendsto_atImInfty
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
 
 set_option autoImplicit false
@@ -22,7 +26,7 @@ theorem indep (τ : ℍ) : LinearIndependent ℝ ![(τ : ℂ), 1] := by
   have him := congrArg Complex.im h
   have hre := congrArg Complex.re h
   simp only [Complex.add_im, Complex.smul_im, Complex.one_im, smul_eq_mul, mul_zero, add_zero,
-    Complex.zero_im, Complex.add_re, Complex.smul_re, Complex.one_re, mul_one, Complex.zero_re] at him hre
+    Complex.add_re, Complex.smul_re, Complex.one_re, mul_one, Complex.zero_re] at him hre
   have hs : s = 0 := by
     rcases mul_eq_zero.mp him with h | h
     · exact h
@@ -57,7 +61,7 @@ def Wfun (t : ZMod M) (τ : ℍ) : ℂ := cst * (L τ).weierstrassP ((t.val : �
 
 theorem Wfun_eq (t : ZMod M) : Wfun M t = cst • Wraw M ![0, t] := by
   funext τ
-  simp [Wfun, Wraw, Pi.smul_apply, smul_eq_mul]
+  simp [Wfun, Wraw, Pi.smul_apply]
 
 abbrev redN (γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) (ZMod M) :=
   ((γ : SL(2, ZMod M)) : Matrix (Fin 2) (Fin 2) (ZMod M))
@@ -73,7 +77,7 @@ theorem vecMul_redN (t : ZMod M) (γ : SL(2, ℤ)) :
     (![0, t] ᵥ* redN M γ : Fin 2 → ZMod M) =
       ![t * ((γ 1 0 : ℤ) : ZMod M), t * ((γ 1 1 : ℤ) : ZMod M)] := by
   ext i
-  fin_cases i <;> simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two]
+  fin_cases i <;> simp [Matrix.vecMul, dotProduct]
 
 theorem Wfun_slash (t : ZMod M) (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) :
     Wfun M t ∣[(2 : ℤ)] γ = Wfun M (t * ((γ 1 1 : ℤ) : ZMod M)) := by
@@ -181,10 +185,10 @@ theorem Wfun_eq_tsum (t : ZMod M) (ht : t ≠ 0) (τ : ℍ) :
   have htv : t.val ≠ 0 := fun h => ht ((ZMod.val_eq_zero t).mp h)
   obtain ⟨hexp, -⟩ := h23 L hL M 0 t.val (NeZero.pos M) (ZMod.val_lt t) (Or.inr htv)
   have h := hexp τ
-  simp only [Nat.cast_zero, zero_mul, zero_add, pow_zero, mul_one, add_zero, Nat.sub_zero] at h
+  simp only [Nat.cast_zero, zero_mul, zero_add, mul_one, add_zero, Nat.sub_zero] at h
   have hI : (2 * π * I : ℂ) ^ 2 ≠ 0 := by
     apply pow_ne_zero
-    simp [Real.pi_ne_zero, Complex.I_ne_zero]
+    simp [Real.pi_ne_zero]
 
   have hterm : (fun p : ℕ+ × ℕ+ => ((p.2 : ℕ) : ℂ) *
       (cexp (2 * π * I / M) ^ (t.val * (p.2 : ℕ)) * cexp (2 * π * I * (τ : ℂ) / M) ^ ((p.1 : ℕ) * M * (p.2 : ℕ)) +
@@ -246,7 +250,7 @@ theorem hasSum_wc (t : ZMod M) (ht : t ≠ 0) (τ : ℍ) :
       rw [hG, this]; simp
     rw [← PNat.coe_injective.hasSum_iff hzero]
     refine h.congr_fun fun n => ?_
-    simp [hG, n.ne_zero]
+    simp [hG]
   have hG0 : HasSum (fun n : ℕ => if n = 0 then A else 0) A := hasSum_ite_eq 0 A
   have hsum := hG0.add hG1
   refine hsum.congr_fun fun n => ?_
@@ -254,11 +258,11 @@ theorem hasSum_wc (t : ZMod M) (ht : t ≠ 0) (τ : ℍ) :
   by_cases hn : n = 0
   · subst hn
     simp [hG, wc, hA]
-  · simp only [hG, if_neg hn, wc_of_ne_zero M t hn, zero_add, smul_eq_mul]
+  · simp only [hG, if_neg hn, wc_of_ne_zero M t hn, zero_add]
     ring
 
 theorem T_mem_Gamma1 : ModularGroup.T ∈ Gamma1 M := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem one_mem_strictPeriods : (1 : ℝ) ∈ (Γ₁ᴳ).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (T_mem_Gamma1 M)]

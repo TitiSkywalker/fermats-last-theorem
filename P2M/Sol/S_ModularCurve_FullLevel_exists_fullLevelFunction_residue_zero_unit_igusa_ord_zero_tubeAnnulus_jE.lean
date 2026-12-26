@@ -1,18 +1,15 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ModularCurve_QAdicPlaceMod
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_fullLevelFunction_residue_zero_unit_igusa_ord_zero_tubeAnnulus_jE
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -65,7 +62,7 @@ theorem prod_mem_valuationSubring (v : Place K F) {ι : Type*} (s : Finset ι) (
     (hg : ∀ i ∈ s, g i ∈ v.toValuationSubring) : (∏ i ∈ s, g i) ∈ v.toValuationSubring := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [one_mem]
+  | empty => simp
   | insert a s ha ih =>
     rw [Finset.prod_insert ha]
     exact mul_mem (hg a (Finset.mem_insert_self a s)) (ih fun i hi => hg i (Finset.mem_insert_of_mem hi))
@@ -454,14 +451,14 @@ theorem key_algebra {Γ : Type*} [CommGroupWithZero Γ] (t μ c c' Φ Kp Km : Γ
   rw [h3] at E2
 
   have h4 : c * (μ ^ (a' - N) * t ^ (-(a' - N)) * Kp) = c' * t ^ a * Km := by
-    rw [E2, ← hF]; simp only [mul_comm, mul_left_comm, mul_assoc]
+    rw [E2, ← hF]; simp only [mul_left_comm, mul_assoc]
 
   have h5 : t ^ (a' - N) * t ^ (-(a' - N)) = 1 := by
     rw [← zpow_add₀ ht, add_neg_cancel, zpow_zero]
   have h6 : t ^ (a + a' - N) = t ^ a * t ^ (a' - N) := by
     rw [← zpow_add₀ ht]; congr 1; omega
   calc t ^ (a + a' - N) * (c' * Km) = t ^ (a' - N) * (c' * t ^ a * Km) := by
-        rw [h6]; simp only [mul_comm, mul_left_comm, mul_assoc]
+        rw [h6]; simp only [mul_left_comm, mul_assoc]
     _ = t ^ (a' - N) * (c * (μ ^ (a' - N) * t ^ (-(a' - N)) * Kp)) := by rw [h4]
     _ = c * μ ^ (a' - N) * Kp * (t ^ (a' - N) * t ^ (-(a' - N))) := by
         simp only [mul_comm, mul_left_comm, mul_assoc]
@@ -727,7 +724,7 @@ theorem solution
   have htC' : t⁻¹ ∈ C.integers := by
     obtain ⟨w, hw⟩ := hunitC.exists_right_inv
     have hw' : (t : ↥(fieldBar q M')) * (w : ↥(fieldBar q M')) = 1 := by
-      have := congrArg Subtype.val hw; simpa using this
+      have := congrArg Subtype.val hw; exact this
     rw [← eq_inv_of_mul_eq_one_right hw']; exact w.2
   have hunit : t ∈ OIg ℓ ∧ t⁻¹ ∈ OIg ℓ := ⟨hCO ▸ htC, hCO ▸ htC'⟩
 

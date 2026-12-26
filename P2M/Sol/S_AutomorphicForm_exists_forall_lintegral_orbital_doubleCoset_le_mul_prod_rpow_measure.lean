@@ -1,54 +1,37 @@
-import Theorems.Thm_AutomorphicForm_IsArchTestFactor_exists_isArchTestFactor_nonneg_norm_le
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_sub_norm_mul_le_mul_rpow_mul_log_pow_of_isTwistedOrbitalIntegral_indicator_doubleCoset
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_sub_norm_mul_le_of_isTwistedOrbitalIntegral_of_isSemiLocalTestFn
-import Theorems.Thm_AutomorphicForm_exists_forall_prod_infinitePlace_norm_sub_norm_mul_le_of_isTwistedOrbitalIntegralOn_tensorArch_scalar_mul
-import Theorems.Thm_AutomorphicForm_isTwistedOrbitalIntegral_scalar_mul_of_isTwistedOrbitalIntegral_comp_scalar_mul
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_idelicNorm_det_mul_mem_of_isSemiLocalFactorization_indicator_doubleCoset
-import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_twistedCentralizer_tensorArch_integral_eq_integral_prod_toTensorGL_diagUnits2
-import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_twistedCentralizer_tensorPlace_preimage_semiLocalIntegralSet_eq_one
-import Theorems.Thm_AutomorphicForm_exists_isTwistedOrbitalIntegralOn_baseChange_eq_mul_prod_of_isSemiLocalFactorization
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_exists_isHaarMeasure_twistedCentralizer_integral_eq_mul_integral_prod_toTensorGL_diagUnits2
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_integral_comp_baseChangeGL_eq_mul_integral_adelicGLHaar
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_integral_sigmaCentraliser_eq_mul_integral_prod_centralScalar_mul_baseChangeGL_diagUnits2
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_integral_twistedCentralizer_eq_mul_integral_tensorArch_mul_prod_integral_tensorPlace_of_diagonal
-import Theorems.Thm_AutomorphicForm_idelicNorm_det_centralScalar_mul_baseChangeGL_inv_mul_mul_sigmaGL
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
-import Theorems.Thm_NumberField_exists_finset_forall_ramificationIdx_eq_one
-import Theorems.Thm_M4aHerbrand_GenuineDescent_isClosedEmbedding_unitsMap_genuineBaseChange
-import Theorems.Thm_AutomorphicForm_isRegularSemisimple_normString_of_baseChangeGL_eq_globalPoints_of_norm_ne_one
-import Theorems.Thm_AutomorphicForm_exists_isSemiLocalFactorization_comp_centralScalar_mul
-import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_adeleRing_of_isRegularSemisimple_normString
-import Theorems.Thm_AutomorphicForm_integrable_integral_character_mul_twistedOrbital_haarQuotient_of_norm_ne_one_of_trivial_on_principal
-import Theorems.Thm_AutomorphicForm_integral_haarQuotient_twistedOrbital_eq_const_mul_integral_quotient_ker_idelicNorm_of_isTwistedOrbitalIntegralOn
-import Theorems.Thm_AutomorphicForm_lintegral_lintegral_ofReal_norm_twistedOrbital_eq_ofReal_re_integral_integral_of_nonneg
-import Theorems.Thm_AutomorphicForm_norm_sub_norm_mul_le_of_isTwistedOrbitalIntegral_indicator_semiLocalIntegralSet_of_ramificationIdx_eq_one
-import Theorems.Thm_AutomorphicForm_norm_tensorPlace_apply_eq_algebraMap_norm_of_baseChangeGL_eq_globalPoints
-import Theorems.Thm_AutomorphicForm_exists_integral_baseChange_eq_mul_integral_mul_prod_integral_semiLocalHaar_of_isHaarMeasure
-import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_pos_forall_integral_ker_idelicNorm_eq_mul_integral_haarQuotient_unitsAct_mul_inv
-import Theorems.Thm_NumberField_exists_forall_haarQuotient_ker_idelicNorm_setOf_idelicNorm_sq_mul_mem_le
-import Theorems.Thm_NumberField_exists_finset_forall_prod_infinitePlace_pow_mul_prod_norm_algebraMap_adicCompletion_eq_one
-import Theorems.Thm_AutomorphicForm_norm_sub_norm_mul_le_of_isTwistedOrbitalIntegral_comp_scalar_mul
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_IsArchTestFactor_exists_isArchTestFactor_nonneg_norm_le
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_sub_norm_mul_le_mul_rpow_mul_log_pow_of_isTwistedOrbitalIntegral_indicator_doubleCoset
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_sub_norm_mul_le_of_isTwistedOrbitalIntegral_of_isSemiLocalTestFn
+public import Theorems.Thm_AutomorphicForm_exists_forall_prod_infinitePlace_norm_sub_norm_mul_le_of_isTwistedOrbitalIntegralOn_tensorArch_scalar_mul
+public import Theorems.Thm_AutomorphicForm_isTwistedOrbitalIntegral_scalar_mul_of_isTwistedOrbitalIntegral_comp_scalar_mul
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_idelicNorm_det_mul_mem_of_isSemiLocalFactorization_indicator_doubleCoset
+public import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_twistedCentralizer_tensorArch_integral_eq_integral_prod_toTensorGL_diagUnits2
+public import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_twistedCentralizer_tensorPlace_preimage_semiLocalIntegralSet_eq_one
+public import Theorems.Thm_AutomorphicForm_exists_isTwistedOrbitalIntegralOn_baseChange_eq_mul_prod_of_isSemiLocalFactorization
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_exists_isHaarMeasure_twistedCentralizer_integral_eq_mul_integral_prod_toTensorGL_diagUnits2
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_integral_comp_baseChangeGL_eq_mul_integral_adelicGLHaar
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_integral_sigmaCentraliser_eq_mul_integral_prod_centralScalar_mul_baseChangeGL_diagUnits2
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_integral_twistedCentralizer_eq_mul_integral_tensorArch_mul_prod_integral_tensorPlace_of_diagonal
+public import Theorems.Thm_AutomorphicForm_idelicNorm_det_centralScalar_mul_baseChangeGL_inv_mul_mul_sigmaGL
+public import Theorems.Thm_NumberField_exists_finset_forall_ramificationIdx_eq_one
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_isClosedEmbedding_unitsMap_genuineBaseChange
+public import Theorems.Thm_AutomorphicForm_isRegularSemisimple_normString_of_baseChangeGL_eq_globalPoints_of_norm_ne_one
+public import Theorems.Thm_AutomorphicForm_exists_isSemiLocalFactorization_comp_centralScalar_mul
+public import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_adeleRing_of_isRegularSemisimple_normString
+public import Theorems.Thm_AutomorphicForm_integrable_integral_character_mul_twistedOrbital_haarQuotient_of_norm_ne_one_of_trivial_on_principal
+public import Theorems.Thm_AutomorphicForm_integral_haarQuotient_twistedOrbital_eq_const_mul_integral_quotient_ker_idelicNorm_of_isTwistedOrbitalIntegralOn
+public import Theorems.Thm_AutomorphicForm_lintegral_lintegral_ofReal_norm_twistedOrbital_eq_ofReal_re_integral_integral_of_nonneg
+public import Theorems.Thm_AutomorphicForm_norm_sub_norm_mul_le_of_isTwistedOrbitalIntegral_indicator_semiLocalIntegralSet_of_ramificationIdx_eq_one
+public import Theorems.Thm_AutomorphicForm_exists_integral_baseChange_eq_mul_integral_mul_prod_integral_semiLocalHaar_of_isHaarMeasure
+public import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_pos_forall_integral_ker_idelicNorm_eq_mul_integral_haarQuotient_unitsAct_mul_inv
+public import Theorems.Thm_NumberField_exists_forall_haarQuotient_ker_idelicNorm_setOf_idelicNorm_sq_mul_mem_le
+public import Theorems.Thm_NumberField_exists_finset_forall_prod_infinitePlace_pow_mul_prod_norm_algebraMap_adicCompletion_eq_one
+public import Theorems.Thm_AutomorphicForm_norm_sub_norm_mul_le_of_isTwistedOrbitalIntegral_comp_scalar_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_lintegral_orbital_doubleCoset_le_mul_prod_rpow_measure
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex
 attribute [-instance] ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv JacobiSumStickelberger.instModuleZModModP WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers
@@ -317,7 +300,7 @@ theorem AutomorphicForm.PerClassReduce.loc_bound_cases
               AutomorphicForm.semiLocalIntegralSet K L v)).toReal ^ ((1 : ℝ) / 2)) ?_ _ _ h10 h01 hreg _ hτ' hτ'1 _ hTOI
       intro δ' h1 h2 h3 τ'' hτ'' hτ''1 I' hI'
       refine (hCT δ' h1 h2 h3 τ'' hτ'' hτ''1 I' hI').trans_eq ?_
-      dsimp only [AutomorphicForm.PerClassReduce.nrm]
+      dsimp only
       rw [Real.mul_rpow (norm_nonneg _) ENNReal.toReal_nonneg]; ring
     · by_cases hvS : v ∈ S
       ·
@@ -816,7 +799,7 @@ theorem AutomorphicForm.PerClassReduce.per_class
   have hole_φp_nonneg : ∀ g : AdelicGL2 (𝓞 L) L, 0 ≤ (φp g).re ∧ (φp g).im = 0 := by
     intro g
     obtain ⟨h1, h2⟩ := hΨ0 (AdelicLevel.glArch (𝓞 L) L g)
-    simp only [φp, φfabs, Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, h2,
+    simp only [φp, φfabs, Complex.mul_re, Complex.mul_im, Complex.ofReal_im, h2,
       mul_zero, sub_zero, zero_mul, add_zero]
     exact ⟨mul_nonneg h1 (norm_nonneg _), trivial⟩
   have hole_dom : ∀ g : AdelicGL2 (𝓞 L) L, ‖φ g‖ ≤ (φp g).re := by
@@ -839,7 +822,7 @@ theorem AutomorphicForm.PerClassReduce.per_class
 
   have hole_ξ1c : Continuous fun z : (AdeleRing (𝓞 L) L)ˣ =>
       (((1 : (⊤ : Subgroup (AdeleRing (𝓞 L) L)ˣ) →* ℂˣ) ⟨z, Subgroup.mem_top z⟩ : ℂˣ) : ℂ) := by
-    simp only [MonoidHom.one_apply, Units.val_one]; exact continuous_const
+    simp only [MonoidHom.one_apply]; exact continuous_const
   have hξ1σ : ∀ z : (AdeleRing (𝓞 L) L)ˣ,
       (1 : (⊤ : Subgroup (AdeleRing (𝓞 L) L)ˣ) →* ℂˣ) ⟨D.unitsAct σ z, Subgroup.mem_top _⟩ =
         (1 : (⊤ : Subgroup (AdeleRing (𝓞 L) L)ˣ) →* ℂˣ) ⟨z, Subgroup.mem_top z⟩ := fun _ => rfl
@@ -998,7 +981,7 @@ theorem AutomorphicForm.PerClassReduce.per_class
     refine (Complex.re_le_norm _).trans ?_
     rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hκ]
     refine (mul_le_mul_of_nonneg_left hint hκ).trans ?_
-    simp only [Cbig, Cfin]
+    simp only [Cbig]
     exact PerClassReduce.slack_bound T κ Cvol cG cT⁻¹ CA ((∏ v ∈ S \ T, if h : v ∈ S ∧ v ∉ T then CS v h.1 h.2 else 1) * (∏ v ∈ Ram \ (S ∪ T), CR v)) CT
       (fun v => (1 + Real.log (AutomorphicForm.semiLocalHaar K L v
               (semiLocalIntegralSet K L v * {(semiLocalComponent K L v (AdelicDock.localEmbed (𝓞 L) L (ws v).1 (ρ v)))} *

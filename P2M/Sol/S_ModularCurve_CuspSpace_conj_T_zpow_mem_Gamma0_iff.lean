@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CuspSpace
-import Definitions.Def_ModularCurve_GenusNumerics
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CuspSpace
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CuspSpace_conj_T_zpow_mem_Gamma0_iff
 
 set_option autoImplicit false
@@ -52,7 +58,7 @@ theorem conj_T_zpow_apply_one_zero (σ : SL(2, ℤ)) (m : ℤ) :
   have hT : ((T ^ m : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = !![1, m; 0, 1] := coe_T_zpow m
   show ((σ * T ^ m * σ⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = _
   rw [coe_mul, coe_mul, hinv, hT]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
   ring
 
 theorem conj_T_zpow_mem_Gamma0_iff_raw (hN : N ≠ 0) (σ : SL(2, ℤ)) (m : ℤ) :

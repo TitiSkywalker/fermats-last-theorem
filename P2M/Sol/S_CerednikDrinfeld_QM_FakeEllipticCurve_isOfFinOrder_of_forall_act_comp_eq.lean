@@ -1,10 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_forall_mapPt_mapPt_mul_zpow_eq_zpow_of_forall_act_comp_eq
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_forall_mapPt_eq_zpow_of_forall_act_comp_eq_of_four_mul_le_sq
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_natCard_isTorsionPoint_eq_pow_of_natCast_ne_zero
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_smoothOfRelativeDimension_two
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_forall_mapPt_mapPt_mul_zpow_eq_zpow_of_forall_act_comp_eq
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_forall_mapPt_eq_zpow_of_forall_act_comp_eq_of_four_mul_le_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_isOfFinOrder_of_forall_act_comp_eq
 attribute [-instance] AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing
 attribute [-instance] TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral
@@ -41,29 +44,29 @@ theorem key_alg (σ τ : G →* G) (hτσ : ∀ P, τ (σ P) = P) (t n t' n' : �
     σ P ^ (t' - t * n') = P ^ (1 - n * n') := by
   have a : MonoidHom.toAdditive σ (MonoidHom.toAdditive σ (Additive.ofMul P)) + n • Additive.ofMul P = t • MonoidHom.toAdditive σ (Additive.ofMul P) := by
     have := congrArg Additive.ofMul (h1 P)
-    simpa [ofMul_mul, ofMul_zpow] using this
+    simpa [ofMul_zpow] using this
   have b : Additive.ofMul P + n' • MonoidHom.toAdditive σ (MonoidHom.toAdditive σ (Additive.ofMul P)) =
       t' • MonoidHom.toAdditive σ (Additive.ofMul P) := by
     have := congrArg Additive.ofMul (h2 (σ (σ P)))
     rw [hτσ, hτσ] at this
-    simpa [ofMul_mul, ofMul_zpow] using this
+    simpa [ofMul_zpow] using this
   have c : (t' - t * n') • MonoidHom.toAdditive σ (Additive.ofMul P) = (1 - n * n') • Additive.ofMul P := by
     linear_combination (norm := module) (-1 : ℤ) • b + n' • a
   have := congrArg Additive.toMul c
-  simpa [toMul_zsmul] using this
+  simpa using this
 
 theorem disc_alg (σ : G →* G) (t n s M : ℤ)
     (h1 : ∀ P, σ (σ P) * P ^ n = σ P ^ t) (hK : ∀ P, σ P ^ s = P ^ M) (P : G) :
     P ^ (M ^ 2 - M * t * s + n * s ^ 2) = 1 := by
   have a : MonoidHom.toAdditive σ (MonoidHom.toAdditive σ (Additive.ofMul P)) + n • Additive.ofMul P = t • MonoidHom.toAdditive σ (Additive.ofMul P) := by
     have := congrArg Additive.ofMul (h1 P)
-    simpa [ofMul_mul, ofMul_zpow] using this
+    simpa [ofMul_zpow] using this
   have b : s • MonoidHom.toAdditive σ (Additive.ofMul P) = M • Additive.ofMul P := by
     have := congrArg Additive.ofMul (hK P)
-    simpa [ofMul_zpow] using this
+    simpa using this
   have c : s • MonoidHom.toAdditive σ (MonoidHom.toAdditive σ (Additive.ofMul P)) = M • MonoidHom.toAdditive σ (Additive.ofMul P) := by
     have := congrArg Additive.ofMul (hK (σ P))
-    simpa [ofMul_zpow] using this
+    simpa using this
   have d : (M ^ 2 - M * t * s + n * s ^ 2) • Additive.ofMul P = 0 := by
     linear_combination (norm := module) (s ^ 2) • a + (t * s - M) • b - s • c
   have := congrArg Additive.toMul d
@@ -110,7 +113,7 @@ theorem scalar_alg (σ τ : G →* G) (hτσ : ∀ P, τ (σ P) = P) (c c' : ℤ
   rw [zpow_sub_one, h, mul_inv_cancel]
 
 theorem four_mul_le_sq_of (M t s n : ℤ) (hs : s ≠ 0) (h : M ^ 2 - M * t * s + n * s ^ 2 = 0) : 4 * n ≤ t ^ 2 := by
-  have h1 : 4 * n * s ^ 2 ≤ t ^ 2 * s ^ 2 := by nlinarith [sq_nonneg (t * s - 2 * M), sq_nonneg s]
+  have h1 : 4 * n * s ^ 2 ≤ t ^ 2 * s ^ 2 := by linarith [sq_nonneg (t * s - 2 * M), sq_nonneg s]
   have hs2 : 0 < s ^ 2 := by positivity
   exact le_of_mul_le_mul_right h1 hs2
 
@@ -297,7 +300,7 @@ theorem main
           (fun R => hA1 E.f R) _
     · right
       exact CerednikDrinfeld.QM.FakeEllipticCurve.exists_forall_mapPt_eq_zpow_of_forall_act_comp_eq_of_four_mul_le_sq
-        hqq' hB Λ hΛ k E e.hom he hmul hact t (-1) hA1 (by nlinarith [sq_nonneg t])
+        hqq' hB Λ hΛ k E e.hom he hmul hact t (-1) hA1 (by linarith [sq_nonneg t])
   ·
     by_cases hs : t' - t * n' = 0
     · exfalso

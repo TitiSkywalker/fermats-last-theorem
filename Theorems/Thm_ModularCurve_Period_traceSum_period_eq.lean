@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_ModularCurve_PeriodTransfer
-import P2M.Util
-import P2M.Sol.S_ModularCurve_Period_traceSum_period_eq
+module
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_ModularCurve_PeriodTransfer
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_Period_traceSum_period_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open scoped MatrixGroups
 theorem ModularCurve.Period.traceSum_period_eq :
     ∀ {Γ Δ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)}

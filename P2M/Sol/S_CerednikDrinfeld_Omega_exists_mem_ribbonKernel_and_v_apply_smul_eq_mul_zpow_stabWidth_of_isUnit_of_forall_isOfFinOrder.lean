@@ -1,18 +1,19 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_int_neighbours_sum_eq_zero_v_apply_smul_eq
-import Theorems.Thm_CerednikDrinfeld_Omega_pmoebius_mem_affinoid_zero_of_smul_stdVertex_eq
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Mathlib.GroupTheory.OrderOfElement
-import Theorems.Thm_CerednikDrinfeld_Mumford_exists_mem_ribbonKernel_and_sub_eq_sum_stabWidth_mul_walkCycle_of_dvd
-import Theorems.Thm_CerednikDrinfeld_Omega_natCard_dvd_of_v_apply_smul_eq_mul_zpow_of_forall_smul_eq
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_adj_min_le_v_apply_le_max_of_isUnit
-import Theorems.Thm_CerednikDrinfeld_Omega_v_apply_eq_of_mem_holOn_affinoid_zero_of_mul_eq_one
-import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_int_neighbours_sum_eq_zero_v_apply_smul_eq
+public import Theorems.Thm_CerednikDrinfeld_Mumford_exists_mem_ribbonKernel_and_sub_eq_sum_stabWidth_mul_walkCycle_of_dvd
+public import Theorems.Thm_CerednikDrinfeld_Omega_natCard_dvd_of_v_apply_smul_eq_mul_zpow_of_forall_smul_eq
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_adj_min_le_v_apply_le_max_of_isUnit
+public import Theorems.Thm_CerednikDrinfeld_Omega_v_apply_eq_of_mem_holOn_affinoid_zero_of_mul_eq_one
+public import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_mem_ribbonKernel_and_v_apply_smul_eq_mul_zpow_stabWidth_of_isUnit_of_forall_isOfFinOrder
 
 set_option autoImplicit false
@@ -232,7 +233,7 @@ theorem holRing_eq_holRing (ϖ ϖ' : PseudoUniformizer K₀ K) : holRing ϖ = ho
 
 theorem affinoid_zero_eq (ϖa ϖb : PseudoUniformizer K₀ K) : affinoid ϖa 0 = affinoid ϖb 0 := by
   ext z
-  simp only [affinoid, pow_zero, Set.mem_setOf_eq]
+  simp only [affinoid, pow_zero]
 
 theorem v_apply_eq_of_isUnit [DecidableEq K] [IsAlgClosed K] (Q : PseudoUniformizer K₀ K) (F : ↥(holRing Q))
     (hF : IsUnit F) {w w' : K} (hw : w ∈ affinoid Q 0) (hw' : w' ∈ affinoid Q 0) :
@@ -583,5 +584,5 @@ theorem solution
   refine ⟨c, hmem, h2, fun hcz => ?_⟩
   refine UAP.v_apply_eq_of_current_eq_zero R K₀ ϖ hϖ K hint hv hq hrk ϖ₁ hex τ eE f hf 0 rfl fun g p w w' hw hw' => ?_
   have := h2 g p w w' hw hw'
-  simp only [hcz, Pi.zero_apply, mul_zero, zero_mul, Finset.sum_const_zero] at this ⊢
+  simp only [hcz, Pi.zero_apply, mul_zero, zero_mul] at this ⊢
   exact this

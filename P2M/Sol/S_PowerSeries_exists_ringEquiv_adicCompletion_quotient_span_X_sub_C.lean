@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_PowerSeries_isAdicComplete_quotient_span_X_sub_C_of_irreducible
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_PowerSeries_isAdicComplete_quotient_span_X_sub_C_of_irreducible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_exists_ringEquiv_adicCompletion_quotient_span_X_sub_C
 set_option autoImplicit false
 
@@ -42,12 +47,12 @@ theorem mk_pow_zero_eq (x y : O) :
 
 theorem psum_C (ϖ : O) {n : ℕ} (hn : 1 ≤ n) (o : O) : psum ϖ n (C o) = o := by
   induction n, hn using Nat.le_induction with
-  | base => simp [psum, coeff_C]
+  | base => simp [psum]
   | succ m hm ih => rw [psum_succ, ih, coeff_C, if_neg (by omega), zero_mul, add_zero]
 
 theorem psum_X (ϖ : O) {n : ℕ} (hn : 2 ≤ n) : psum ϖ n (X : PowerSeries O) = ϖ := by
   induction n, hn using Nat.le_induction with
-  | base => simp [psum, Finset.sum_range_succ, coeff_X]
+  | base => simp [psum, Finset.sum_range_succ]
   | succ m hm ih => rw [psum_succ, ih, coeff_X, if_neg (by omega), zero_mul, add_zero]
 
 theorem psum_mul_sub_mem (ϖ : O) (n : ℕ) (F G : PowerSeries O) :
@@ -88,7 +93,7 @@ theorem psi_apply (ϖ : O) (hϖ : Irreducible ϖ) (n : ℕ) (F : PowerSeries O) 
 theorem psi_compat (ϖ : O) (hϖ : Irreducible ϖ) {m n : ℕ} (hle : m ≤ n) :
     (Ideal.Quotient.factorPow (IsLocalRing.maximalIdeal O) hle).comp (psi ϖ hϖ n) = psi ϖ hϖ m := by
   ext F
-  simp only [RingHom.comp_apply, psi_apply, Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk]
+  simp only [RingHom.comp_apply, psi_apply, Ideal.Quotient.factor_mk]
   rw [Ideal.Quotient.eq, (IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).mp hϖ, Ideal.span_singleton_pow]
   exact psum_sub_psum_mem ϖ hle F
 
@@ -118,7 +123,7 @@ theorem Phi_X (ϖ : O) (hϖ : Irreducible ϖ) : Phi ϖ hϖ X = algebraMap O Ô �
     interval_cases n
     · exact mk_pow_zero_eq _ _
     · rw [Ideal.Quotient.eq, pow_one]
-      have : psum ϖ 1 (X : PowerSeries O) = 0 := by simp [psum, coeff_X]
+      have : psum ϖ 1 (X : PowerSeries O) = 0 := by simp [psum]
       rw [this, zero_sub]
       exact neg_mem ((IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).mp hϖ ▸ Ideal.mem_span_singleton_self ϖ)
   · rw [psum_X ϖ hn]
@@ -151,7 +156,7 @@ theorem Phi_surjective (ϖ : O) (hϖ : Irreducible ϖ) : Function.Surjective (Ph
 
       rw [Submodule.Quotient.eq] at h
       have h' : (b : ℕ → O) (n + 1) - (b : ℕ → O) n ∈ (IsLocalRing.maximalIdeal O) ^ n := by
-        simpa [smul_eq_mul, Ideal.mul_top] using h
+        simpa [smul_eq_mul] using h
       have h'' : (b : ℕ → O) (n + 1) - (b : ℕ → O) n ∈ Ideal.span {ϖ ^ n} := by
         rw [← Ideal.span_singleton_pow, ← hmax]; exact h'
       exact Ideal.mem_span_singleton'.mp h'' |>.imp fun d hd => by rw [← hd, mul_comm]
@@ -166,9 +171,9 @@ theorem Phi_surjective (ϖ : O) (hϖ : Irreducible ϖ) : Function.Surjective (Ph
           rw [psum_succ, ih, map_add, coeff_mk, coeff_C]
           simp only [Nat.succ_ne_zero, if_false]
           rcases Nat.eq_zero_or_pos n with rfl | hn
-          · simp only [if_true, zero_add]
+          · simp only [if_true]
             linear_combination -(hd 0)
-          · simp only [hn.ne', if_false, zero_add]
+          · simp only [hn.ne', if_false]
             linear_combination -(hd n)
     refine AdicCompletion.ext_evalₐ fun n => ?_
     rw [evalₐ_Phi, AdicCompletion.evalₐ_mk, htel]

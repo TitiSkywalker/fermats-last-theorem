@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PDPairing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PDPairing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CupPairing_cuspSum_eq_sum_finsum_of_le
 
 set_option autoImplicit false
@@ -225,7 +231,7 @@ theorem width_mul (g : SL(2, ℤ)) (γ : Γ) :
         (MulAction.pow_smul_eq_iff_minimalPeriod_dvd).mpr ⟨t, rfl⟩
       rw [MulAction.Quotient.smul_coe, smul_eq_mul, eq_comm, QuotientGroup.eq, ← mul_assoc] at hfix
       have hmem' := Subgroup.mem_subgroupOf.mp hfix
-      simp only [Subgroup.coe_mul, Subgroup.coe_inv, Subgroup.coe_pow] at hmem'
+      simp only [Subgroup.coe_mul, Subgroup.coe_inv] at hmem'
       rwa [hu]
 
   have hpos : 0 < w * ℓ := Nat.pos_of_ne_zero (mul_ne_zero hw0 hℓ0)
@@ -352,7 +358,7 @@ theorem rhs_eq :
   obtain ⟨δ, hδ, hout⟩ := exists_out_T_zpow_smul Γ k ζ
   have hgen : genΔ Γ (ModularGroup.T ^ k • ζ).out = (⟨δ, hδ⟩ : Γ)⁻¹ * genΔ Γ ζ.out * ⟨δ, hδ⟩ := by
     apply Subtype.ext
-    simp only [coe_genΔ, Subgroup.coe_mul, Subgroup.coe_inv, hout]
+    simp only [coe_genΔ, Subgroup.coe_inv, hout]
     exact gen_T_zpow_mul Γ ζ.out δ hδ k
   rw [hgen, Φ_conj Γ' Γ F hF]
 

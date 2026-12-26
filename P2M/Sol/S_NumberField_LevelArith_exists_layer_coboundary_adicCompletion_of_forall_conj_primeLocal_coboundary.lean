@@ -1,18 +1,19 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_SUnitsMax
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_SUnitsModule
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_NumberField_existsUnique_heightOneSpectrum_forall_map_mem_iff_valuation_le_one
-import Theorems.Thm_ValuationSubring_decompositionSubgroup_padicPlace_le_closure_range_localGaloisToGlobal
-import Theorems.Thm_ValuationSubring_map_restrictNormalHom_decompositionSubgroup_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_NumberField_SUnitsMax
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Theorems.Thm_NumberField_existsUnique_heightOneSpectrum_forall_map_mem_iff_valuation_le_one
+public import Theorems.Thm_ValuationSubring_decompositionSubgroup_padicPlace_le_closure_range_localGaloisToGlobal
+public import Theorems.Thm_ValuationSubring_map_restrictNormalHom_decompositionSubgroup_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_exists_layer_coboundary_adicCompletion_of_forall_conj_primeLocal_coboundary
 
 set_option autoImplicit false
@@ -896,7 +897,7 @@ theorem solution
       intro h0
       apply (sUnitsMaxRep.val S L (c d)).ne_zero
       have h1 := congrArg (fun z : ↥(levelField L Kbig hLK) => (z : AlgebraicClosure ℚ)) h0
-      simp only [coe_levelFieldEquiv, ZeroMemClass.coe_zero] at h1
+      simp only [coe_levelFieldEquiv] at h1
       exact h1)
 
   have hc₁ : ∀ g s, HasseLevelFurniture.resHom L Kbig hLK q σ w'' hrange s = 1 → c₁ (g * s) = c₁ g := by
@@ -904,7 +905,7 @@ theorem solution
     have hfix := HasseLevelFurniture.mem_fixingSubgroup_of_resHom_eq_one L Kbig hLK q σ w'' hrange s hs
     apply Units.ext
     apply Subtype.ext
-    simp only [c₁, Units.val_mk0, coe_levelFieldEquiv, map_mul]
+    simp only [c₁, coe_levelFieldEquiv, map_mul]
     exact hcconst g s hfix
 
   have hF : ∀ g h, Units.map (algebraMap ↥(levelField L F hLF) ↥(levelField L Kbig hLK)).toMonoidHom
@@ -934,7 +935,7 @@ theorem solution
       fun _ _ => rfl
     apply Units.ext
     apply Subtype.ext
-    simp only [Units.coe_map, MonoidHom.coe_coe, Units.val_mul, Units.val_inv_eq_inv_val, c₁, Units.val_mk0,
+    simp only [Units.coe_map, MonoidHom.coe_coe, Units.val_mul, Units.val_inv_eq_inv_val, Units.val_mk0,
       HasseLevelFurniture.coe_resHom, HasseLevelFurniture.restrictNormalHom_levelGal, map_mul]
     rw [h5, hιg, hιg]
     push_cast

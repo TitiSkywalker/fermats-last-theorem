@@ -1,24 +1,25 @@
-import Definitions.Def_ModularCurve_SpecializationMap
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.Algebra.Ring.GeomSum
-import Theorems.Thm_ModularCurve_arithmeticGalois_smul_coeffEmb
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_spPlace_d0_j
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_place_eq_of_forall_infChart_mem_nonunits_iff
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_place_eq_of_forall_finChart_mem_nonunits_iff
-import Theorems.Thm_ModularCurve_mem_integralCoeffs_of_integral_affineBaseFin
-import Theorems.Thm_ModularCurve_exists_ord_sub_pos_of_integral_affineBaseFin
-import Theorems.Thm_ModularCurve_valuation_lt_one_of_ord_sub_pos_of_coeff_lt_one
-import Theorems.Thm_ModularCurve_mem_integralCoeffs_of_integral_affineBaseInf
-import Theorems.Thm_ModularCurve_exists_sub_mem_nonunits_of_integral_affineBaseInf
-import Theorems.Thm_ModularCurve_valuation_lt_one_of_sub_mem_nonunits_of_coeff_lt_one_inf
-import Theorems.Thm_ModularCurve_exists_ord_sub_pos_or_exists_ord_inv_sub_pos_of_dataAll
-import Theorems.Thm_ModularCurve_coeffMap_pow_char_eq_qExpand_of_frobenius
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_coe_piFin_eq_coeffRed
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_coe_piInf_eq_coeffRed_of_cuspChart
-import Definitions.Def_ModularCurve_FibreModelCuspChart
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Definitions.Def_ModularCurve_CharPReduction
+public import Theorems.Thm_ModularCurve_arithmeticGalois_smul_coeffEmb
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_spPlace_d0_j
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_place_eq_of_forall_infChart_mem_nonunits_iff
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_place_eq_of_forall_finChart_mem_nonunits_iff
+public import Theorems.Thm_ModularCurve_mem_integralCoeffs_of_integral_affineBaseFin
+public import Theorems.Thm_ModularCurve_exists_ord_sub_pos_of_integral_affineBaseFin
+public import Theorems.Thm_ModularCurve_valuation_lt_one_of_ord_sub_pos_of_coeff_lt_one
+public import Theorems.Thm_ModularCurve_mem_integralCoeffs_of_integral_affineBaseInf
+public import Theorems.Thm_ModularCurve_exists_sub_mem_nonunits_of_integral_affineBaseInf
+public import Theorems.Thm_ModularCurve_valuation_lt_one_of_sub_mem_nonunits_of_coeff_lt_one_inf
+public import Theorems.Thm_ModularCurve_exists_ord_sub_pos_or_exists_ord_inv_sub_pos_of_dataAll
+public import Theorems.Thm_ModularCurve_coeffMap_pow_char_eq_qExpand_of_frobenius
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_coe_piFin_eq_coeffRed
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_coe_piInf_eq_coeffRed_of_cuspChart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_spPlace_d6_frobenius_of_cuspChart
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularCurve.coe_cuspidalDivisor₀ ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.qExpandAlgHomC_apply HahnSeries.ramScale_apply AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some
@@ -42,8 +43,7 @@ private theorem mem_nonunits_pointwise_smul_iff {G : Type*} [Group G] [MulSemiri
     ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, smul_inv'', smul_eq_zero_iff_eq]
 
 private theorem mem_nonunits_smul_place_iff (g : SemilinearAut K F) (w : Place K F) (x : F) :
-    x ∈ (g • w).toValuationSubring.nonunits ↔ g⁻¹ • x ∈ w.toValuationSubring.nonunits := by
-  exact mem_nonunits_pointwise_smul_iff g w.toValuationSubring x
+    x ∈ (g • w).toValuationSubring.nonunits ↔ g⁻¹ • x ∈ w.toValuationSubring.nonunits := mem_nonunits_pointwise_smul_iff g w.toValuationSubring x
 
 private def Centre (M : AddSubgroup F) (w : Place K F) (b : F) : Prop :=
   ∃ m ∈ M, b - m ∈ w.toValuationSubring.nonunits
@@ -93,7 +93,7 @@ private theorem pow_sub_pow_mem_nonunits (O : ValuationSubring F) {x a : F} (ha 
   obtain ⟨S, hS⟩ := sub_dvd_pow_sub_pow (⟨x, hx⟩ : O) ⟨a, ha⟩ n
   have hS' : x ^ n - a ^ n = (x - a) * (S : F) := by
     have := congrArg (fun z : O => (z : F)) hS
-    simpa using this
+    exact this
   rw [hS']
   exact d6f_mul_mem_nonunits O h S.2
 
@@ -204,7 +204,7 @@ private noncomputable def maxIdealImage : AddSubgroup (FN N) :=
 private theorem mem_maxIdealImage {x : FN N} :
     x ∈ maxIdealImage N A ↔ ∃ a : A, a ∈ IsLocalRing.maximalIdeal A ∧
       algebraMap (AlgebraicClosure ℚ) (FN N) (a : AlgebraicClosure ℚ) = x := by
-  simp only [maxIdealImage, AddSubgroup.mem_map, Submodule.mem_toAddSubgroup, RingHom.toAddMonoidHom_eq_coe,
+  simp only [maxIdealImage, AddSubgroup.mem_map, RingHom.toAddMonoidHom_eq_coe,
     AddMonoidHom.coe_coe]
   rfl
 
@@ -635,7 +635,7 @@ private theorem spPlace_smul_eq_frob (ℓ : ℕ) [Fact ℓ.Prime]
       = frobOnPlacesGeomLevel k N data hKr (fm.spPlace hred dataAll hsep w) := by
   set g := arithmeticGalois (modularFunctionFieldFull N) φ with hg
   have hℓA := valuation_lt_one_of_red_eq_zero red hred (a := (ℓ : A)) (by rw [map_natCast, CharP.cast_eq_zero])
-  have _hℓA' : A.valuation ((ℓ : ℕ) : AlgebraicClosure ℚ) < 1 := by simpa using hℓA
+  have _hℓA' : A.valuation ((ℓ : ℕ) : AlgebraicClosure ℚ) < 1 := hℓA
   have _ := hlN
   have hφA : ∀ a ∈ A, φ a ∈ A := fun a ha => frob_mem hφ ha
   have hφA' : ∀ a ∈ A, φ.symm a ∈ A := fun a ha => frob_inv_mem hφ ha

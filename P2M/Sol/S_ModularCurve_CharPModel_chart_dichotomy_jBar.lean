@@ -1,14 +1,14 @@
-import Definitions.Def_ModularCurve_FibreModel
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_AlgebraicCurve_Place_finite_residueField_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FibreModel
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
+public import Theorems.Thm_AlgebraicCurve_Place_finite_residueField_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_chart_dichotomy_jBar
 attribute [-instance] ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularCurve.coe_cuspidalDivisor₀ ModularCurve.baseAut_arithmeticGalois ModularCurve.JZero.torsionGaloisRep_apply ModularCurve.coe_arithmeticRingAut_apply ModularCurve.toRingAut_arithmeticGalois AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut AlgebraicCurve.SemilinearAut.torsionRep_apply AlgebraicCurve.SemilinearAut.toRingAut_one AlgebraicCurve.SemilinearAut.deg_smul AlgebraicCurve.SemilinearAut.degree_smul AlgebraicCurve.SemilinearAut.coe_degZeroSMulHom AlgebraicCurve.SemilinearAut.baseAut_mul AlgebraicCurve.SemilinearAut.coe_smulValuationSubringEquiv_apply AlgebraicCurve.SemilinearAut.baseAut_one AlgebraicCurve.SemilinearAut.ofAlgAut_smul AlgebraicCurve.SemilinearAut.coe_torsion_smul AlgebraicCurve.SemilinearAut.toRingAut_mul ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left
@@ -56,7 +56,7 @@ private theorem laurentMap_injective {f : R →+* S} (hf : Function.Injective f)
     (h : x.map f = y.map f) : x = y := by
   ext g
   have hg := congrArg (fun z : LaurentSeries S => z.coeff g) h
-  simpa only [HahnSeries.map_coeff] using hf hg
+  simpa only using hf hg
 
 private theorem map_eval₂Bivar (Φ : Polynomial (Polynomial ℤ)) (f : R →+* S) (u v : LaurentSeries R) :
     (Φ.eval₂ (Polynomial.aeval (R := ℤ) u).toRingHom v).map f
@@ -155,7 +155,7 @@ private theorem transcendental_subtype {K L : Type*} [Field K] [Field L] [Algebr
   refine ⟨p, hp0, ?_⟩
   have h2 := congrArg S.val hp
   rw [map_zero, ← Polynomial.aeval_algHom_apply] at h2
-  simpa using h2
+  exact h2
 
 private theorem transcendental_jBar (N : ℕ) [NeZero N] :
     Transcendental (AlgebraicClosure ℚ) (jBar N) :=
@@ -192,7 +192,7 @@ private theorem fibreEval_subtype (k : Type*) [Field k] (N : ℕ) [NeZero N]
         (⟨jqNModC k N, jqNModC_mem k N⟩ : modularFunctionFieldC k N)) = 0 := by
     rw [h, hcomp]
     exact fibreEval_eq_zero N data k
-  simpa using h0
+  exact h0
 
 private theorem adjoin_pair_subtype_eq_top {K L : Type*} [Field K] [Field L] [Algebra K L]
     (x y : L) :
@@ -301,7 +301,7 @@ private theorem barEvalD_subtype (N : ℕ) [NeZero N] (d : ℕ) [NeZero d] (hd :
       (data.Φ.eval₂ (Polynomial.aeval (R := ℤ) (jBar N)).toRingHom (jdBar N d hd)) = 0 := by
     rw [h, hcomp]
     exact barEval_laurent d data
-  simpa using h0
+  exact h0
 
 set_option maxHeartbeats 3200000 in
 set_option synthInstance.maxHeartbeats 1600000 in
@@ -461,7 +461,7 @@ private theorem _root_.AlgebraicCurve.Place.algebraMap_mem_nonunits_iff (a : K) 
     · exact (map_eq_zero _).mp h0
     · exact absurd (by simpa using w.algebraMap_mem a⁻¹) hinv
   · rintro rfl
-    simp [ZeroMemClass.zero_mem]
+    simp
 
 p2m_export "AlgebraicCurve.Place" "algebraMap_mem_nonunits_iff"
 
@@ -522,7 +522,7 @@ private theorem hasValueAt_of_ord_pos {f : F} {a : K} (h : 0 < w.ord (f - algebr
   exact (w.hasValueAt_iff_ord_pos hne).mpr h
 
 private theorem _root_.AlgebraicCurve.Place.hasValueAt_algebraMap (a : K) : w.HasValueAt (algebraMap K F a) a := by
-  simp [HasValueAt, ZeroMemClass.zero_mem]
+  simp [HasValueAt]
 
 p2m_export "AlgebraicCurve.Place" "hasValueAt_algebraMap"
 
@@ -597,7 +597,7 @@ private theorem _root_.AlgebraicCurve.Place.HasValueAt.inv {f : F} {a : K} (hf :
     ha (hf.unique ((w.hasValueAt_zero_iff f).mpr hfn))
   have hfinv : f⁻¹ ∈ w.toValuationSubring := by
     by_contra hne
-    exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (by simpa using hne)))
+    exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (hne)))
   have hprod : (f - algebraMap K F a) * (f⁻¹ * algebraMap K F a⁻¹)
       ∈ w.toValuationSubring.nonunits :=
     w.mul_mem_nonunits hf (mul_mem hfinv (w.algebraMap_mem _))
@@ -865,7 +865,7 @@ private theorem _root_.ValuationSubring.map_eq_zero_of_rat_mem_maximalIdeal (ℓ
       exact (IsLocalRing.mem_maximalIdeal _).mp hnum_mem hu
     have h1 : (ℓ : ℤ) ∣ (Int.gcd r.num (r.den : ℤ) : ℤ) := Int.dvd_coe_gcd hℓnum h
     have hg : Int.gcd r.num (r.den : ℤ) = 1 := by
-      simpa [Int.gcd, Int.natAbs_natCast] using r.reduced
+      simpa [Int.gcd] using r.reduced
     rw [hg] at h1
     have := Int.eq_one_of_dvd_one (by positivity) h1
     have hℓ1 : ℓ = 1 := by exact_mod_cast this
@@ -929,7 +929,7 @@ private theorem _root_.ValuationSubring.ker_eq_maximalIdeal_of_isAlgebraic [Alge
   rw [RingHom.mem_ker]
   rcases eq_or_ne x 0 with rfl | hx0
   · exact map_zero red
-  have hxK : (x : K) ≠ 0 := by simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hx0
+  have hxK : (x : K) ≠ 0 := by simpa [ZeroMemClass.coe_eq_zero] using hx0
   obtain ⟨p, hp0, hpx⟩ := Algebra.IsAlgebraic.isAlgebraic (R := ℚ) (x : K)
   obtain ⟨n, hn, r, hr0, hval⟩ :=
     A.exists_pow_valuation_eq_of_isRoot (algebraMap ℚ K) hxK hp0 (by rwa [← aeval_def])

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_iteratedFDerivWithin_comp_equivPerm_of_contDiffOn_of_convex
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem decomposeFin_symm_eq {n : ℕ} (p : Fin (n + 1)) (e : Equiv.Perm (Fin n)
     Equiv.Perm.decomposeFin.symm (p, e) = Equiv.swap 0 p * liftPerm e := by
   ext i
   refine Fin.cases ?_ (fun k => ?_) i
-  · simp [liftPerm]
+  · simp
   · rw [Equiv.Perm.decomposeFin_symm_apply_succ, Equiv.Perm.coe_mul, comp_apply, liftPerm_succ]
 
 theorem swap_one_succ_succ_eq_liftPerm {n : ℕ} (q : Fin (n + 1)) :

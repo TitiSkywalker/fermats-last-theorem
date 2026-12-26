@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_TwistedNorm_sigmaConjClasses_mk_eq_of_normClassMap_eq_mk_of_mem_centralCell
 
 set_option autoImplicit false
@@ -139,7 +145,7 @@ theorem σM_coe (P : GL (Fin 2) L) :
 
 theorem σM_smul (x : L) (M : Matrix (Fin 2) (Fin 2) L) : σM σ (x • M) = σ x • σM σ M := by
   ext i j
-  simp [σM_apply, Matrix.smul_apply]
+  simp [σM_apply]
 
 theorem σM_iterate_apply (r : ℕ) (M : Matrix (Fin 2) (Fin 2) L) (i j : Fin 2) :
     ((σM σ)^[r] M) i j = (⇑σ)^[r] (M i j) := by
@@ -240,7 +246,7 @@ theorem exists_fixed_det_ne_zero (m : ℕ) :
         rw [hp, ← Polynomial.coe_evalRingHom, RingHom.map_det]
         congr 1
         ext i j
-        simp [hQ, Matrix.map_apply, Matrix.add_apply, Matrix.smul_apply]
+        simp [hQ, Matrix.map_apply, Matrix.smul_apply]
         ring
       have hp0 : p ≠ 0 := by
         intro h0

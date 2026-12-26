@@ -1,15 +1,18 @@
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
-import Theorems.Thm_AutomorphicForm_integrableOn_tsum_and_setIntegral_tsum_comp_globalPoints_inv_mul_eq_integral_haarQuotient_setIntegral
-import Theorems.Thm_AutomorphicForm_isFundamentalDomain_boxSheet_rationalTorusUnipotent
-import Theorems.Thm_AutomorphicForm_isClosed_rationalTorusUnipotent
-import Theorems.Thm_AutomorphicForm_isHaarMeasure_rationalTorusUnipotentHaar_and_isMulRightInvariant
-import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_globalPoints_mul_of_mem_borelSubgroup
-import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_unipotentGL2_mul
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import Theorems.Thm_AutomorphicForm_integrableOn_tsum_and_setIntegral_tsum_comp_globalPoints_inv_mul_eq_integral_haarQuotient_setIntegral
+public import Theorems.Thm_AutomorphicForm_isFundamentalDomain_boxSheet_rationalTorusUnipotent
+public import Theorems.Thm_AutomorphicForm_isClosed_rationalTorusUnipotent
+public import Theorems.Thm_AutomorphicForm_isHaarMeasure_rationalTorusUnipotentHaar_and_isMulRightInvariant
+public import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_globalPoints_mul_of_mem_borelSubgroup
+public import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_unipotentGL2_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setIntegral_mul_pseudoEisenstein_eq_integral_rationalTorusUnipotentQuotient_constantTerm_mul
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -57,19 +60,19 @@ theorem mul_unipotent_mul_weyl_apply_one_zero (A : Matrix (Fin 2) (Fin 2) F) (x 
     (A * ((unipotentGL2 x : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)
       * ((gl2Weyl : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)) 1 0 = A 1 0 * x + A 1 1 := by
   simp only [Matrix.mul_apply, Fin.sum_univ_two]
-  simp [unipotentGL2_coe, gl2Weyl_val]
+  simp [gl2Weyl_val]
 
 theorem weyl_mul_unipotent_mul_apply_one_zero (A : Matrix (Fin 2) (Fin 2) F) (ξ : F) :
     (((gl2Weyl : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)
       * ((unipotentGL2 ξ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) * A) 1 0 = A 0 0 + ξ * A 1 0 := by
-  simp only [Matrix.mul_apply, Fin.sum_univ_two]
-  simp [unipotentGL2_coe, gl2Weyl_val]
+  simp only [Matrix.mul_apply]
+  simp [unipotentGL2_coe]
 
 theorem weyl_mul_unipotent_mul_apply_one (A : Matrix (Fin 2) (Fin 2) F) (ξ : F) (j : Fin 2) :
     (((gl2Weyl : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)
       * ((unipotentGL2 ξ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) * A) 1 j = A 0 j + ξ * A 1 j := by
-  simp only [Matrix.mul_apply, Fin.sum_univ_two]
-  fin_cases j <;> simp [unipotentGL2_coe, gl2Weyl_val]
+  simp only [Matrix.mul_apply]
+  fin_cases j <;> simp [unipotentGL2_coe]
 
 theorem rep_mem_borel_iff (Q : OnePoint F) : rep Q ∈ borelSubgroup F ↔ Q = ∞ := by
   induction Q using OnePoint.rec with
@@ -158,7 +161,7 @@ theorem tsum_onePoint {X : Type} {M : Type*} [AddCommMonoid M] [TopologicalSpace
   let e : X ⊕ PUnit.{1} ≃ OnePoint X := (Equiv.optionEquivSumPUnit.{0, 0} X).symm
   have h1 : Summable ((h ∘ e) ∘ Sum.inl) := by
     have : (h ∘ e) ∘ Sum.inl = fun ξ : X => h ξ := by
-      funext ξ; simp [e]; rfl
+      funext ξ; simp; rfl
     rw [this]; exact hs
   have h2 : Summable ((h ∘ e) ∘ Sum.inr) := Summable.of_finite
   rw [← Equiv.tsum_eq e h]
@@ -168,7 +171,7 @@ theorem tsum_onePoint {X : Type} {M : Type*} [AddCommMonoid M] [TopologicalSpace
   rw [hsplit, add_comm]
   congr 1
   rw [tsum_fintype]
-  simp [e]
+  simp
   rfl
 
 variable {F : Type} [Field F] [NumberField F]
@@ -212,7 +215,7 @@ theorem continuous_unipotentGL2_adele :
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [unipotentGL2] <;> first | exact continuous_const | exact continuous_id
+      simp <;> first | exact continuous_const | exact continuous_id
   · have h : ∀ u : AdeleRing (𝓞 F) F,
         (((unipotentGL2 u)⁻¹ : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) = !![1, -u; 0, 1] :=
       fun u => rfl

@@ -1,7 +1,11 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Theorems.Thm_AutomorphicForm_exists_finset_mem_nhds_forall_tensorPlace_mem_semiLocalIntegralSet
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Theorems.Thm_AutomorphicForm_exists_finset_mem_nhds_forall_tensorPlace_mem_semiLocalIntegralSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_measure_semiLocalIntegralSet_eq_one_and_tendsto_prod_lintegral_twistedCentralizer_of_forall_integral_eq_mul_prod_integral
 
 set_option autoImplicit false
@@ -613,7 +617,7 @@ theorem lintegral_indicator_eq_of_integrable (h : RP K L σ δ τa τf τ c S₀
         · have hIa00 : Ia = 0 := le_antisymm (not_lt.1 hIa') hIa0
           rw [← ofReal_integral_eq_lintegral_ofReal hpai (ae_of_all _ hpa0), ← hIa, hIa00, ENNReal.ofReal_zero,
             mul_zero, zero_mul]
-        · simp only [not_forall, not_lt, exists_prop] at hIf'
+        · simp only [not_forall, not_lt] at hIf'
           obtain ⟨v, hv, hv0⟩ := hIf'
           have hIf00 : If v = 0 := le_antisymm hv0 (hIf0 v)
           rw [Finset.prod_eq_zero hv, mul_zero]

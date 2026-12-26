@@ -1,6 +1,12 @@
-import Definitions.Def_HopfAlgebra_FVectStructure
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_fVectStructure_isFCompatible_of_bialgEquiv
+module
+public import Definitions.Def_HopfAlgebra_FVectStructure
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_fVectStructure_isFCompatible_of_bialgEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v w x
 theorem HopfAlgebra.exists_fVectStructure_isFCompatible_of_bialgEquiv

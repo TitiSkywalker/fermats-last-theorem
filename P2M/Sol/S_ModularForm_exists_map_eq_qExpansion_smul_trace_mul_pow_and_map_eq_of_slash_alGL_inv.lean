@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import Theorems.Thm_SlashInvariantForm_coe_trace_gammaH_eq_add_heckeU_slash_alGL_inv
-import Theorems.Thm_ModularFormClass_qExpansion_heckeU_eq_heckeU
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+public import Theorems.Thm_SlashInvariantForm_coe_trace_gammaH_eq_add_heckeU_slash_alGL_inv
+public import Theorems.Thm_ModularFormClass_qExpansion_heckeU_eq_heckeU
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_map_eq_qExpansion_smul_trace_mul_pow_and_map_eq_of_slash_alGL_inv
 
 set_option autoImplicit false
@@ -20,13 +25,13 @@ namespace SerreTraceV
 theorem T_mem_GammaH (M : ℕ) (H : Subgroup (ZMod M)ˣ) : ModularGroup.T ∈ CohCarrier.GammaH M H := by
   rw [CohCarrier.mem_GammaH_iff]
   have h0 : ModularGroup.T ∈ Gamma0 M := by
-    rw [Gamma0_mem]; simp [ModularGroup.T]
+    rw [Gamma0_mem]; simp
   refine ⟨h0, ?_⟩
   have : CohCarrier.gamma0Units M ⟨ModularGroup.T, h0⟩ = 1 := by
     ext
     rw [CohCarrier.val_gamma0Units]
     show ((ModularGroup.T 1 1 : ℤ) : ZMod M) = ((1 : (ZMod M)ˣ) : ZMod M)
-    simp [ModularGroup.T]
+    simp
   rw [this]; exact one_mem H
 
 theorem one_mem_strictPeriods (M : ℕ) (H : Subgroup (ZMod M)ˣ) :
@@ -41,7 +46,7 @@ theorem map_heckeU {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (ℓ 
 
 theorem real_smul_fun (r : ℝ) (f : UpperHalfPlane → ℂ) : r • f = ((r : ℂ)) • f := by
   funext τ
-  simp [Pi.smul_apply, Complex.real_smul]
+  simp [Complex.real_smul]
 
 theorem mul_pow_slash (k₁ k₂ : ℤ) (A : GL (Fin 2) ℝ) (g ε : UpperHalfPlane → ℂ) (i : ℕ) :
     (g * ε ^ i) ∣[k₁ + (i : ℤ) * k₂] A =
@@ -62,7 +67,7 @@ theorem mul_pow_slash (k₁ k₂ : ℤ) (A : GL (Fin 2) ℝ) (g ε : UpperHalfPl
   have hz : ((d ^ ((i : ℤ) - 1) : ℝ) : ℂ) = (d : ℂ) ^ ((i : ℤ) - 1) := by push_cast; rfl
   rw [hz]
   ext τ
-  simp only [Pi.smul_apply, Pi.mul_apply, smul_eq_mul, Pi.pow_apply]
+  simp only [Pi.smul_apply, Pi.mul_apply, smul_eq_mul]
   have hdC : (d : ℂ) ≠ 0 := by exact_mod_cast hd0
   have : (d : ℂ) * (d : ℂ) ^ ((i : ℤ) - 1) = (d : ℂ) ^ i := by
     rw [← zpow_natCast, ← zpow_one_add₀ hdC]; congr 1; ring
@@ -173,11 +178,11 @@ theorem main (hp : p.Prime)
       congr 1
       · rw [map_mul, map_mul, map_pow, PowerSeries.map_C, hg, hε, PowerSeries.smul_eq_C_mul,
           PowerSeries.smul_eq_C_mul, mul_pow, ← map_pow]
-        simp only [map_mul, map_pow]; ring
+        simp only [map_mul]; ring
       · congr 1
         rw [map_mul, map_mul, map_pow, PowerSeries.map_C, hgW', hεW'', PowerSeries.smul_eq_C_mul, mul_pow,
           ← map_pow, map_mul, map_pow, map_natCast]
-        simp only [map_mul, map_pow]; ring
+        simp only [map_mul]; ring
     have hR : qExpansion 1 (φ (u * v * s ^ i) • (⇑(ModularForm.trace (Γ' W H) F) : UpperHalfPlane → ℂ)) =
         PowerSeries.C (φ v * φ u * φ s ^ i) * (qg * qε ^ i) +
           PowerSeries.heckeU p (PowerSeries.C (φ v * φ u * φ s ^ i * ((p : ℂ) ^ i)⁻¹) * (qgW * qεW ^ i)) := by

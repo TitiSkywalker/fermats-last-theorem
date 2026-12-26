@@ -1,10 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Mathlib.Geometry.Manifold.Notation
-import Theorems.Thm_WLight_exists_analyticOnNhd_div_of_monicRel
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Mathlib.Analysis.Meromorphic.NormalForm
+public import Theorems.Thm_WLight_exists_analyticOnNhd_div_of_monicRel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WLight_exists_mdifferentiable_div_of_monicRel
 
 set_option autoImplicit false
@@ -56,14 +59,13 @@ theorem solution {a b : ℍ → ℂ} {c : ℕ → ℍ → ℂ} {d : ℕ}
   have hrel' : Set.EqOn (a' ^ d + ∑ k ∈ Finset.range d, c' k * b' ^ (d - k) * a' ^ k) 0
       upperHalfPlaneSet := by
     intro z hz
-    simp only [Pi.add_apply, Pi.pow_apply, Finset.sum_apply, Pi.mul_apply, Pi.zero_apply,
-      a', b', c', comp_ofComplex_of_im_pos _ z hz]
+    simp only [Pi.add_apply, Pi.pow_apply, Finset.sum_apply, Pi.mul_apply, a', b', c', comp_ofComplex_of_im_pos _ z hz]
     exact hrelH ⟨z, hz⟩
   obtain ⟨H', hH'an, hH'eq⟩ := exists_analyticOnNhd_div_of_monicRel isOpen_upperHalfPlaneSet
     (convex_halfSpace_im_gt 0).isPreconnected (analyticOnNhd_comp_ofComplex hahol)
     (analyticOnNhd_comp_ofComplex hbhol)
     ⟨(τ₀ : ℂ), τ₀.im_pos, by
-      simpa [b', comp_ofComplex_of_im_pos b _ τ₀.im_pos] using hτ₀⟩
+      simpa [b'] using hτ₀⟩
     (fun k hk ↦ analyticOnNhd_comp_ofComplex (hc k hk)) hrel'
   have hHmem : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun τ : ℍ ↦ H' ↑τ) := by
     apply mdifferentiable_of_analyticOnNhd

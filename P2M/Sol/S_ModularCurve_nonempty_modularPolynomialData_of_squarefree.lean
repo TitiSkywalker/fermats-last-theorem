@@ -1,11 +1,12 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_modularPolynomialFamily
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.RingTheory.Polynomial.Resultant.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_modularPolynomialFamily
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_nonempty_modularPolynomialData_of_squarefree
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -276,7 +277,7 @@ private theorem coeff_biResultant_natDegree_mul_natDegree
     (biResultant Φ Φ').coeff (Φ.natDegree * Φ'.natDegree) = 1 := by
   have h := intPoly_eq_C_of_forall_algebraicClosure_eval
     ((biResultant Φ Φ').coeff (Φ.natDegree * Φ'.natDegree)) 1 ?_
-  · simpa using h
+  · exact h
   intro a
   rw [eval₂_coeff_biResultant_eq_coeff_compositeFibrePoly hΦ a, Int.cast_one,
     ← natDegree_compositeFibrePoly hΦ hΦ' a]

@@ -1,12 +1,17 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_FreyPackage
-import Mathlib.Algebra.Module.Torsion.Basic
-import Theorems.Thm_FreyPackage_dvd_freyCurveInt_discr_iff
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Theorems.Thm_FreyPackage_dvd_freyCurveInt_discr_iff
 
-import Theorems.Thm_WeierstrassCurve_card_torsionBy_two_eq_card_option_Psi2Sq_roots
+public import Theorems.Thm_WeierstrassCurve_card_torsionBy_two_eq_card_option_Psi2Sq_roots
 
-import Theorems.Thm_FreyCurve_eight_mul_Psi2Sq_eval_reductionMod
-import P2M.Util
+public import Theorems.Thm_FreyCurve_eight_mul_Psi2Sq_eval_reductionMod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyCurve_card_two_torsion_reductionMod
 
 open WeierstrassCurve Polynomial

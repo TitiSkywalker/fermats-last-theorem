@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_LubinTateModule
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_LubinTateModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 section BoxBasisLemmaAppendix
 
@@ -427,7 +433,7 @@ theorem isLawHom_of_comm {φ : Series 𝕆} (h0 : ∀ i, constantCoeff (φ i) = 
     simp only [Sum.elim_inl, Sum.elim_inr, coeff_single_lawSeries]
     rw [MvFormalGroup.coeff_single_subst (fun l => constantCoeff_X _),
       MvFormalGroup.coeff_single_subst (fun l => constantCoeff_X _)]
-    simp only [coeff_index_single_X, mul_add, Finset.sum_add_distrib, mul_ite, mul_one, mul_zero]
+    simp only [coeff_index_single_X, mul_add, Finset.sum_add_distrib, mul_one, mul_zero]
 
 def standard : FormalODModule p 𝕆 where
   F := law
@@ -565,7 +571,7 @@ theorem lieAct_apply (a : 𝕆) (m : (modB j).Lie) (i : Fin 2) :
   classical
   show (Matrix.mulVecLin (MvFormalGroup.linearPart ((modB j).act a))) m i = _
   rw [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct]
-  simp only [MvFormalGroup.linearPart, Matrix.of_apply]
+  simp only [MvFormalGroup.linearPart]
   show ∑ s, coeff (Finsupp.single s 1) (MvPowerSeries.map j ((standard (p := p)).act a i)) * m s = _
   simp only [MvPowerSeries.coeff_map, coeff_single_standard_act, apply_ite j, map_zero, ite_mul,
     zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]

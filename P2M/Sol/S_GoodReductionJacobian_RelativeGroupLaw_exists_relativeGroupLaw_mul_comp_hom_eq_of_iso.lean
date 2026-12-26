@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_mul_comp_hom_eq_of_iso
 
 set_option autoImplicit false
@@ -36,12 +42,12 @@ def toA' {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (x : SchemeHomOver
 theorem toA_comp {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {t' : T' ⟶ Spec (CommRingCat.of R)} (ψ : T' ⟶ T)
     (hψ : ψ ≫ t = t') (x' : SchemeHomOver t f') :
     toA e he (schemeHomOverComp ψ hψ x') = schemeHomOverComp ψ hψ (toA e he x') :=
-  Subtype.ext (by simp [schemeHomOverComp_coe])
+  Subtype.ext (by simp)
 
 theorem toA'_comp {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {t' : T' ⟶ Spec (CommRingCat.of R)} (ψ : T' ⟶ T)
     (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     toA' e he (schemeHomOverComp ψ hψ x) = schemeHomOverComp ψ hψ (toA' e he x) :=
-  Subtype.ext (by simp [schemeHomOverComp_coe])
+  Subtype.ext (by simp)
 
 def transport (L : RelativeGroupLaw R f) : RelativeGroupLaw R f' where
   mul t x' y' := toA' e he (L.mul t (toA e he x') (toA e he y'))

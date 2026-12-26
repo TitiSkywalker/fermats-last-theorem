@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import P2M.Util
-import P2M.Sol.S_MvFormalGroup_exists_map_eq_and_existsUnique_hom_of_pullback_of_surjective
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import P2M.Util
+public import P2M.Sol.S_MvFormalGroup_exists_map_eq_and_existsUnique_hom_of_pullback_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

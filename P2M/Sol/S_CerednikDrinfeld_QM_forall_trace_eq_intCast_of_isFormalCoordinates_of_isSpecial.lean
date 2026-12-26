@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Theorems.Thm_CerednikDrinfeld_QM_forall_trace_eq_apply_trace_linearPart_of_isFormalCoordinates
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Theorems.Thm_CerednikDrinfeld_QM_forall_trace_eq_apply_trace_linearPart_of_isFormalCoordinates
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_forall_trace_eq_intCast_of_isFormalCoordinates_of_isSpecial
 
 set_option autoImplicit false
@@ -62,7 +67,7 @@ theorem trace_linearPart_eq (j : Zp2 r →+* k) (X : FormalODModule r k) (hX : X
     change linearPart (fun i => MvPowerSeries.subst (X.act a) (X.varpi i)) =
       linearPart (fun i => MvPowerSeries.subst X.varpi (X.act (WittVector.frobenius a) i)) at h
     rw [e1, e2] at h
-    simpa only [hM, hP] using h
+    simpa only [hP] using h
 
   set L₀ : Submodule k (Fin 2 → k) := X.lieZero j with hL₀
   set L₁ : Submodule k (Fin 2 → k) := X.lieOne j with hL₁

@@ -1,34 +1,36 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.GroupTheory.Perm.Fin
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_PhiGen_exists_galoisPerm
-import Theorems.Thm_ModularCurve_PhiGen_mem_range_coeffEmb_of_forall_coeffMap_eq
-import Theorems.Thm_ModularCurve_PhiGen_mem_range_coeffEmb_qExpand_of_mem_inter
-import Theorems.Thm_ModularCurve_PhiGen_conj_injective
-import Theorems.Thm_ModularCurve_mem_range_qExpand_of_qTwist_eq
-import Theorems.Thm_ModularCurve_hasSum_jq_qParam
-import Theorems.Thm_ModularCurve_E4_cube_div_discriminant_smul
-import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
-import Theorems.Thm_ModularCurve_hasSum_qParam_heckeMatrix_smul
-import Theorems.Thm_ModularCurve_hasSum_qParam_heckeDiagMatrix_smul
-import Theorems.Thm_ModularCurve_mem_adjoin_jq_of_hasSum_of_slash_invariant
-import Theorems.Thm_ModularCurve_exists_perm_gamma0_cosetReps
-import Theorems.Thm_ModularCurve_exists_sl2_heckeDiagMatrix_smul_eq
-import Theorems.Thm_ModularCurve_laurent_qParam_coeff_unique
-import Definitions.Def_ModularCurve_AtkinLehner
-import Theorems.Thm_ModularCurve_isFrickeAutFull_frickeInvolutionFull_prime
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.NumberTheory.Cyclotomic.Basic
+public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Theorems.Thm_ModularCurve_coeffMap_qExpand
+public import Theorems.Thm_ModularCurve_coeffEmb_qExpand
+public import Theorems.Thm_ModularCurve_PhiGen_exists_galoisPerm
+public import Theorems.Thm_ModularCurve_PhiGen_mem_range_coeffEmb_of_forall_coeffMap_eq
+public import Theorems.Thm_ModularCurve_PhiGen_mem_range_coeffEmb_qExpand_of_mem_inter
+public import Theorems.Thm_ModularCurve_PhiGen_conj_injective
+public import Theorems.Thm_ModularCurve_mem_range_qExpand_of_qTwist_eq
+public import Theorems.Thm_ModularCurve_hasSum_jq_qParam
+public import Theorems.Thm_ModularCurve_E4_cube_div_discriminant_smul
+public import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
+public import Theorems.Thm_ModularCurve_hasSum_qParam_heckeMatrix_smul
+public import Theorems.Thm_ModularCurve_hasSum_qParam_heckeDiagMatrix_smul
+public import Theorems.Thm_ModularCurve_mem_adjoin_jq_of_hasSum_of_slash_invariant
+public import Theorems.Thm_ModularCurve_exists_perm_gamma0_cosetReps
+public import Theorems.Thm_ModularCurve_exists_sl2_heckeDiagMatrix_smul_eq
+public import Theorems.Thm_ModularCurve_laurent_qParam_coeff_unique
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Theorems.Thm_ModularCurve_isFrickeAutFull_frickeInvolutionFull_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coe_frickeInvolutionFull_eq_of_hasSum_of_gamma0_invariant
 
 set_option autoImplicit false
@@ -57,7 +59,7 @@ omit [CommRing L'] in
 lemma prod_erase_perm (e : Equiv.Perm (Fin n)) (G : Fin n → L[X]) (i : Fin n) :
     ∏ m ∈ Finset.univ.erase i, G (e m) = ∏ m ∈ Finset.univ.erase (e i), G m := by
   refine Finset.prod_equiv e (fun m => ?_) (fun m _ => rfl)
-  simp [e.injective.eq_iff]
+  simp
 
 lemma interpPoly_map (φ : L →+* L') (H Y : Fin n → L) :
     (interpPoly H Y).map φ = interpPoly (φ ∘ H) (φ ∘ Y) := by
@@ -234,7 +236,7 @@ lemma single (h : ℝ) (a : ℂ) (n : ℤ) :
   refine (hasSum_ite_eq n (a * 𝕢 h (τ : ℂ) ^ n)).congr_fun fun m => ?_
   by_cases hm : m = n
   · subst hm; simp
-  · simp [HahnSeries.coeff_single_of_ne hm, hm]
+  · simp [hm]
 
 lemma C (h : ℝ) (a : ℂ) : RealL h (HahnSeries.C a) (fun _ => a) := by
   simpa using single h a 0
@@ -242,7 +244,7 @@ lemma C (h : ℝ) (a : ℂ) : RealL h (HahnSeries.C a) (fun _ => a) := by
 lemma one (h : ℝ) : RealL h 1 1 := by
   simpa [Pi.one_def] using C h 1
 
-lemma zero (h : ℝ) : RealL h 0 0 := fun τ => by simp [hasSum_zero]
+lemma zero (h : ℝ) : RealL h 0 0 := fun τ => by simp
 
 lemma congr {A' : LaurentSeries ℂ} {F' : ℍ → ℂ} (hA : RealL h A F) (h1 : A = A') (h2 : ∀ τ, F τ = F' τ) :
     RealL h A' F' := fun τ => by rw [← h1, ← h2]; exact hA τ
@@ -336,7 +338,7 @@ lemma realL_one_of_realL_qExpand (x : LaurentSeries ℂ) (F : ℍ → ℂ) (hx :
     congr 1
     rw [zpow_mul, zpow_natCast]
     congr 1
-    simp only [Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
+    simp only [Periodic.qParam, Complex.ofReal_one, Complex.ofReal_natCast]
     rw [← Complex.exp_nat_mul]
     congr 1
     field_simp [(Nat.cast_ne_zero.mpr hℓ.out.ne_zero : (ℓ : ℂ) ≠ 0)]
@@ -354,7 +356,7 @@ lemma realL_qExpand_of_realL_one (x : LaurentSeries ℂ) (F : ℍ → ℂ) (hx :
     congr 1
     rw [zpow_mul, zpow_natCast]
     congr 1
-    simp only [Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
+    simp only [Periodic.qParam, Complex.ofReal_one, Complex.ofReal_natCast]
     rw [← Complex.exp_nat_mul]
     congr 1
     field_simp [(Nat.cast_ne_zero.mpr hℓ.out.ne_zero : (ℓ : ℂ) ≠ 0)]
@@ -477,7 +479,7 @@ lemma heckeDiag_smul_S_T_pow_smul [NeZero ℓ] (b : ℕ) (τ : ℍ) :
   have hg' : (g : Matrix (Fin 2) (Fin 2) ℤ) = !![0, -1; 1, (b : ℤ)] := by
     rw [hg, Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_S, hT]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   have h00 : g 0 0 = 0 := congrFun (congrFun hg' 0) 0
   have h01 : g 0 1 = -1 := congrFun (congrFun hg' 0) 1
   have h10 : g 1 0 = 1 := congrFun (congrFun hg' 1) 0
@@ -488,7 +490,7 @@ lemma heckeDiag_smul_S_T_pow_smul [NeZero ℓ] (b : ℕ) (τ : ℍ) :
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [Matrix.mul_apply, Fin.sum_univ_two, ModularForm.val_heckeDiagMatrix (NeZero.ne ℓ),
-        ModularForm.val_heckeMatrix (NeZero.ne ℓ), ModularGroup.coe_S, h00, h01, h10, h11]
+        ModularForm.val_heckeMatrix (NeZero.ne ℓ), h00, h01, h10, h11]
   have h1 : ModularForm.heckeDiagMatrix ℓ • g • τ =
       (ModularForm.heckeDiagMatrix ℓ * Matrix.SpecialLinearGroup.mapGL ℝ g) • τ := by
     rw [mul_smul]; rfl
@@ -654,7 +656,7 @@ lemma natDegree_interpPoly_lt {L : Type*} [CommRing L] {n : ℕ} (H Y : Fin (n +
   refine Nat.lt_succ_of_le (Polynomial.natDegree_sum_le_of_forall_le _ _ fun i _ => ?_)
   refine (Polynomial.natDegree_C_mul_le _ _).trans ((Polynomial.natDegree_prod_le _ _).trans ?_)
   refine (Finset.sum_le_sum fun m _ => Polynomial.natDegree_X_sub_C_le (Y m)).trans ?_
-  simp [Finset.card_erase_of_mem (Finset.mem_univ i)]
+  simp
 
 variable {K : Type} [Field K] [Algebra ℚ K] [IsGalois ℚ K] [FiniteDimensional ℚ K]
   (ℓ : ℕ) [hℓ : Fact (Nat.Prime ℓ)] (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) ℓ) (σ : K →+* ℂ)
@@ -696,7 +698,7 @@ lemma realL_sum_qExpand_mul_jq_pow (n : ℕ) (ξ : ℕ → LaurentSeries ℚ) (�
       have h := RealL.prod hℓpos (Finset.range k) (fun _ _ => realL_jtN_S ℓ)
       refine h.congr ?_ fun τ => ?_
       · rw [Finset.prod_const, Finset.card_range, map_pow]
-      · simp [Finset.prod_const, Finset.card_range]
+      · simp [Finset.card_range]
     exact (h1.mul hℓpos h2).congr (map_mul _ _ _).symm fun τ => rfl
   exact (RealL.sum (Finset.range n) hk).congr (map_sum _ _ _).symm fun τ => rfl
 
@@ -855,7 +857,7 @@ theorem fricke_transport (w : modularFunctionFieldFull ℓ ≃ₐ[ℚ] modularFu
     have : (⟨d, hdmem⟩ : modularFunctionFieldFull ℓ) =
         ∑ k ∈ Finset.range (ℓ + 1), ⟨ξ1 k, hadj (hξ1mem k)⟩ * ⟨jqN ℓ, hFle (jqN_mem ℓ)⟩ ^ k := by
       apply Subtype.ext
-      simp only [hd]
+      simp only
       push_cast
       rfl
     rw [this, map_sum, hd']

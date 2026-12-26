@@ -1,8 +1,14 @@
-import Mathlib.Data.Int.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_casimir_pos_or_discrete_or_zero_of_weightSet
+module
+public import Mathlib.Data.Int.Basic
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_casimir_pos_or_discrete_or_zero_of_weightSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

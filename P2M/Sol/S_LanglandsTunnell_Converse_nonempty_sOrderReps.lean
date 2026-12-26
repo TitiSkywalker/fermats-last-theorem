@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_JLData
-import Theorems.Thm_LanglandsTunnell_Converse_exists_ne_zero_valuation_eq_exp_neg
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLData
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_ne_zero_valuation_eq_exp_neg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_nonempty_sOrderReps
 
 set_option autoImplicit false

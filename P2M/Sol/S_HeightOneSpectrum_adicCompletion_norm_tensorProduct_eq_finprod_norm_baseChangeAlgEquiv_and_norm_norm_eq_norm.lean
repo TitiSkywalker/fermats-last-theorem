@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeightOneSpectrum_adicCompletion_norm_tensorProduct_eq_finprod_norm_baseChangeAlgEquiv_and_norm_norm_eq_norm
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem det_blockDiagonal' {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] [D
   rw [← Matrix.det_submatrix_equiv_self (sigmaFiberEquiv m k)]
   congr 1
   ext i j
-  simp only [Matrix.submatrix_apply, Matrix.toSquareBlock_def]
+  simp only [Matrix.toSquareBlock_def]
   exact Matrix.blockDiagonal'_apply_eq d k i j
 
 theorem norm_pi_eq_prod {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] {S : ι → Type*}
@@ -212,7 +218,7 @@ theorem valued_norm (y : w.1.adicCompletion L) :
     have hyu : y = u * π ^ j := by rw [hu, div_mul_cancel₀ _ hπj0]
     rw [hyu, map_mul, map_pow, map_mul, map_mul, map_pow, valued_norm_eq_one K L v w hvu, one_mul, hvu, one_mul,
       valued_norm_uniformiser K L v w hπw, hvπj]
-    simp only [← WithZero.coe_pow, ← ofAdd_nsmul, nsmul_eq_mul, WithZero.coe_inj]
+    simp only [← WithZero.coe_pow, ← ofAdd_nsmul, WithZero.coe_inj]
     congr 1
     ring
   by_cases hy0 : y = 0

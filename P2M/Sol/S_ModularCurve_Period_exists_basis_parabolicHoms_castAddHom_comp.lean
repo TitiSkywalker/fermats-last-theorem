@@ -1,15 +1,11 @@
-import Definitions.Def_ModularCurve_PeriodMap
-import Theorems.Thm_Matrix_SpecialLinearGroup_exists_generators_free_mod_neg_one_of_forall_trace_ne
-import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.GroupTheory.Schreier
-import Mathlib.GroupTheory.FreeGroup.Basic
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.Algebra.Module.Torsion.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Theorems.Thm_Matrix_SpecialLinearGroup_exists_generators_free_mod_neg_one_of_forall_trace_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_Period_exists_basis_parabolicHoms_castAddHom_comp
 
 set_option autoImplicit false
@@ -22,7 +18,7 @@ namespace L2
 private theorem neg_one_mem_Gamma_two : (-1 : SL(2, ℤ)) ∈ CongruenceSubgroup.Gamma 2 := by
   rw [CongruenceSubgroup.Gamma_mem]
   simp only [Matrix.SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_one,
-    Matrix.neg_apply, Matrix.one_apply_eq, ne_eq, zero_ne_one, not_false_eq_true,
+    Matrix.one_apply_eq, ne_eq, zero_ne_one, not_false_eq_true,
     Matrix.one_apply_ne, one_ne_zero, neg_zero, Int.cast_zero, Int.cast_neg, Int.cast_one]
   decide
 
@@ -135,7 +131,7 @@ private theorem pair_single (i : Fin n) (z : Fin n → A) : pair (Pi.single i 1)
 
 private theorem pair_map {B : Type*} [AddCommGroup B] (f : A →+ B) (c : Fin n → ℤ) (z : Fin n → A) :
     f (pair c z) = pair c (f ∘ z) := by
-  simp [pair, map_sum, map_zsmul]
+  simp [pair, map_sum]
 
 private def pairHom (z : Fin n → A) : (Fin n → ℤ) →+ A where
   toFun c := pair c z
@@ -149,7 +145,7 @@ private theorem toAdd_Lz (z : Fin n → A) (w : FreeGroup (Fin n)) :
     Multiplicative.toAdd (Lz z w) = pair (ab w) z := by
   have key : Lz z = (AddMonoidHom.toMultiplicative (pairHom z)).comp abHom := by
     refine FreeGroup.ext_hom _ _ fun i => ?_
-    simp only [Lz, FreeGroup.lift_apply_of, MonoidHom.coe_comp, Function.comp_apply]
+    simp only [Lz, FreeGroup.lift_apply_of, Function.comp_apply]
     show Multiplicative.ofAdd (z i) = Multiplicative.ofAdd (pairHom z (ab (FreeGroup.of i)))
     rw [ab_of]; show _ = Multiplicative.ofAdd (pair (Pi.single i 1) z); rw [pair_single]
   rw [key]; rfl
@@ -162,7 +158,7 @@ private theorem apply_π (φ : Additive Γ →+ A) (w : FreeGroup (Fin n)) :
     simp only [MonoidHom.coe_comp, Function.comp_apply, π, FreeGroup.lift_apply_of, Lz]
     rfl
   have := congrArg (fun f => Multiplicative.toAdd (f w)) key
-  simp only [MonoidHom.coe_comp, Function.comp_apply] at this
+  simp only [MonoidHom.coe_comp] at this
   rw [toAdd_Lz] at this
   exact this
 
@@ -387,7 +383,7 @@ private theorem pair_add_right {A : Type*} [AddCommGroup A] (c : Fin n → ℤ) 
 private theorem pair_smul_right {A : Type*} [AddCommGroup A] {S : Type*} [Monoid S] [DistribMulAction S A]
     [SMulCommClass ℤ S A] (c : Fin n → ℤ) (r : S) (z : Fin n → A) :
     pair c (r • z) = r • pair c z := by
-  simp only [pair, Pi.smul_apply, Finset.smul_sum]
+  simp only [pair, Finset.smul_sum]
   exact Finset.sum_congr rfl fun i _ => smul_comm (c i) r (z i)
 
 private theorem Λ_add {A : Type*} [AddCommGroup A] (z z' : Fin n → A) : Λ g (z + z') = Λ g z + Λ g z' := by

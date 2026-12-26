@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingHom_Finite_finite_localRingHom_of_forall_comap_eq
 
 set_option autoImplicit false
@@ -51,7 +57,7 @@ theorem solution
   haveI : IsLocalization.AtPrime C' 𝔮 :=
     IsLocalization.of_le M' 𝔮.primeCompl (by
       rintro _ ⟨b, hb, rfl⟩
-      exact fun h => hb (by exact h)) hunit
+      exact fun h => hb (h)) hunit
   let e : C' ≃ₐ[C] Localization.AtPrime 𝔮 := IsLocalization.algEquiv 𝔮.primeCompl C' (Localization.AtPrime 𝔮)
   haveI : IsLocalization (Algebra.algebraMapSubmonoid C 𝔭.primeCompl) (Localization.AtPrime 𝔮) :=
     IsLocalization.isLocalization_of_algEquiv M' e

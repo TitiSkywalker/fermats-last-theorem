@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_qCoeff_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_CuspForm_qCoeff_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_qCoeff_eq_of_forall_prime_qCoeff_eq
 
 open ModularFormClass

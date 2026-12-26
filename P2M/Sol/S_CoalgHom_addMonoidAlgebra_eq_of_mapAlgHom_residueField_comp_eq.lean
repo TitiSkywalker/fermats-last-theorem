@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Theorems.Thm_CartierDual_exists_isIdempotentElem_eq_sum_single_of_coalgHom_addMonoidAlgebra
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Theorems.Thm_CartierDual_exists_isIdempotentElem_eq_sum_single_of_coalgHom_addMonoidAlgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CoalgHom_addMonoidAlgebra_eq_of_mapAlgHom_residueField_comp_eq
 
 set_option autoImplicit false

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroupDepth
-import Definitions.Def_RamificationChain_Wild
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroupDepth
+public import Definitions.Def_RamificationChain_Wild
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_hasseArfChain_of_isCyclic_of_dvd_of_modEq
 
 set_option autoImplicit false
@@ -183,7 +189,7 @@ theorem abel {p : ℕ} (a : ℕ → ℤ) : ∀ m : ℕ, 1 ≤ m →
         refine Finset.sum_congr rfl fun k hk => ?_
         rw [Finset.mem_range] at hk
         rw [show m + 1 - k = (m - k) + 1 by omega, show m - k = (m - k - 1) + 1 by omega]
-        simp only [Nat.add_sub_cancel, pow_succ]
+        simp only [Nat.add_sub_cancel]
         ring
       have e2 : ∑ k ∈ Finset.Ico 1 m, (p : ℤ) ^ (m + 1 - k) * (a k - a (k - 1)) =
           (p : ℤ) * ∑ k ∈ Finset.Ico 1 m, (p : ℤ) ^ (m - k) * (a k - a (k - 1)) := by
@@ -296,7 +302,7 @@ theorem class_sum [Fintype G] (T : Subgroup G) (τ : ↥T) (hτ : ∀ t : ↥T, 
   rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (Nat.succ_pos m)]
   have h0 : ((⟨fun s => p ^ s, Nat.pow_right_injective hp.two_le⟩ : ℕ ↪ ℕ) 0).totient *
       H ((⟨fun s => p ^ s, Nat.pow_right_injective hp.two_le⟩ : ℕ ↪ ℕ) 0) = 0 := by
-    simp only [Function.Embedding.coeFn_mk, pow_zero, Nat.totient_one, one_mul, Nat.div_one, H]
+    simp only [Function.Embedding.coeFn_mk, pow_zero, one_mul, Nat.div_one, H]
     have h1 : ((τ : G) ^ p ^ m) = 1 := by
       rw [← hoτ, ← Subgroup.coe_pow, pow_orderOf_eq_one, Subgroup.coe_one]
     rw [h1, (ramificationDepth_eq_top_iff (R := R) (G := G)).2 rfl]
@@ -463,7 +469,7 @@ theorem solution
       have e3 : 1 + k - 1 = k := by omega
       have e4 : m - (1 + k) = m - 1 - k := by omega
       rw [e1, Nat.add_sub_cancel, e3, e4]
-      simp only [hu, Nat.cast_sub hp.one_lt.le, Nat.cast_one, pow_succ]
+      simp only [hu, Nat.cast_sub hp.one_lt.le, Nat.cast_one]
       ring
     rw [heq] at hZ
     exact_mod_cast hZ

@@ -1,10 +1,14 @@
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_RatIdele_Normalizer
-import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_mem_span_sub_of_apply_one_eq_zero_of_irreducible_of_admissible
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_RatIdele_Normalizer
+public import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_mem_span_sub_of_apply_one_eq_zero_of_irreducible_of_admissible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalFunctionSpace_eq_zero_of_forall_apply_diagOne_eq_zero_of_irreducible_of_admissible
 
 set_option autoImplicit false
@@ -249,7 +253,7 @@ theorem nU_zero : (nU (0 : F) : G) = 1 := AutomorphicForm.unipotentGL2_zero
 
 theorem diagOne_mul_nU (a : Fˣ) (x : F) :
     (AdelicLevel.diagOne a : G) * nU x = nU ((a : F) * x) * AdelicLevel.diagOne a := by
-  apply gl_eq_of_entries <;> simp [mul_coe_apply, nU_coe, diagOne_coe]
+  apply gl_eq_of_entries <;> simp [mul_coe_apply, diagOne_coe]
 
 theorem nU_mul_diagOne (a : Fˣ) (x : F) :
     (nU x : G) * AdelicLevel.diagOne a = AdelicLevel.diagOne a * nU ((a : F)⁻¹ * x) := by
@@ -269,7 +273,7 @@ theorem continuous_nU : Continuous fun x : F => (nU x : G) := by
   constructor
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
-    all_goals simp only [Function.comp_apply, nU_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    all_goals simp only [nU_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val_fin_one]
     all_goals fun_prop
   · have : (fun x : F => (((nU x : G)⁻¹ : G) : Mat)) = fun x => !![1, -x; 0, 1] := by
@@ -280,12 +284,12 @@ theorem continuous_nU : Continuous fun x : F => (nU x : G) := by
     rw [this]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
-    all_goals simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    all_goals simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_fin_one]
     all_goals fun_prop
 
 theorem lowU_add (x y : F) : (lowU (x + y) : G) = lowU x * lowU y := by
-  apply gl_eq_of_entries <;> simp [mul_coe_apply, lowU_coe] <;> ring
+  apply gl_eq_of_entries <;> simp [mul_coe_apply] <;> ring
 
 theorem lowU_zero : (lowU (0 : F) : G) = 1 := by
   apply gl_eq_of_entries <;> simp [lowU_coe]
@@ -298,7 +302,7 @@ theorem continuous_lowU : Continuous fun y : F => (lowU y : G) := by
   constructor
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
-    all_goals simp only [Function.comp_apply, lowU_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    all_goals simp only [Function.comp_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val_fin_one]
     all_goals fun_prop
   · have : (fun y : F => (((lowU y : G)⁻¹ : G) : Mat)) = fun y => !![1, 0; -y, 1] := by
@@ -306,7 +310,7 @@ theorem continuous_lowU : Continuous fun y : F => (lowU y : G) := by
     rw [this]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
-    all_goals simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    all_goals simp only [Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_fin_one]
     all_goals fun_prop
 
@@ -616,7 +620,7 @@ theorem jacquet {W : G → ℂ} (hW : W ∈ S) (hW0 : ∀ y : Fˣ, W (AdelicLeve
   set d : G := AdelicLevel.diagOne (Units.mk0 a ha) with hd
   set U : G → ℂ := fun g => W (g * d) with hU
   have hUS : U ∈ S := hstab W hW d
-  have hU1 : U 1 = 0 := by simp only [hU, one_mul, hd]; exact hW0 _
+  have hU1 : U 1 = 0 := by simp only [hU, one_mul]; exact hW0 _
   have hmem := AutomorphicForm.LocalFunctionSpace.mem_span_sub_of_apply_one_eq_zero_of_irreducible_of_admissible
     p S hstab hsm hpsi hirr hadm U hUS hU1
   have hJP : JP a U := by
@@ -745,7 +749,7 @@ theorem eq_zero {W : G → ℂ} (hW : W ∈ S) (hW0 : ∀ y : Fˣ, W (AdelicLeve
     have hconj : (gl2 0 (-y₀⁻¹) y₀ 0 hw'det : G) * nU (-(y₀⁻¹ * (y₀⁻¹ * z))) * (gl2 0 (-y₀⁻¹) y₀ 0 hw'det)⁻¹
         = lowU z := by
       rw [mul_inv_eq_iff_eq_mul]
-      apply gl_eq_of_entries <;> simp [mul_coe_apply, nU_coe, lowU_coe, hy₀] <;> ring
+      apply gl_eq_of_entries <;> simp [mul_coe_apply, lowU_coe, hy₀] <;> ring
     rw [← hconj]
     exact (stab W).mul_mem ((stab W).mul_mem hw' (hN _)) ((stab W).inv_mem hw')
 
@@ -788,7 +792,7 @@ theorem eq_zero {W : G → ℂ} (hW : W ∈ S) (hW0 : ∀ y : Fˣ, W (AdelicLeve
 
     have hcomm : ∀ t : F, (nU t : G) * g₁ = g₁ * lowU (t * (g : Mat) 1 0 / e) := by
       intro t
-      apply gl_eq_of_entries <;> simp [mul_coe_apply, nU_coe, lowU_coe, g₁, hγ, he0] <;> field_simp
+      apply gl_eq_of_entries <;> simp [mul_coe_apply, lowU_coe, g₁, hγ, he0] <;> field_simp
     have h1 : W (nU (unif p)⁻¹ * g₁) = W g₁ := by rw [hcomm, hlow]
     rw [hpsi W hW] at h1
     have h2 : (ψ (unif p)⁻¹ - 1) * W g₁ = 0 := by rw [sub_mul, one_mul, h1, sub_self]

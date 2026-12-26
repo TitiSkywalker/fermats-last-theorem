@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_BigWittLaw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_BigWittLaw
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_BigWittLaw_subst_addFam_verschiebungFam
 
 set_option autoImplicit false
@@ -138,7 +144,7 @@ theorem subst_addFam_vFam (hn : 0 < n) (k : ℕ) :
     have hd : n ∣ k + 1 := ⟨m + 1, hq⟩
     have hdiv : (k + 1) / n - 1 = m := by rw [hq, Nat.mul_div_cancel_left _ hn, Nat.add_sub_cancel]
     rw [vFam, if_pos hd, hdiv, subst_X (BigWittLaw.hasSubst_addFam R), BigWittLaw.addFam_eq]
-    simp only [if_pos hd, hdiv]
+    simp only [if_pos hd]
     rw [sum_cross_eq R n hn m k hq]
   · rw [vFam, if_neg hk, ← coe_substAlgHom (BigWittLaw.hasSubst_addFam R), map_zero]
     simp only [if_neg hk]

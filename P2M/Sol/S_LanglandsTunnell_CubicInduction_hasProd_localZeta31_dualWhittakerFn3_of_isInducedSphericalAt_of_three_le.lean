@@ -1,24 +1,19 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_LanglandsTunnell_CubicInduction_dualWhittakerFn3_spherical_and_iotaTorusLocal_eq_of_torusValues
-import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedE_inducedCoeff_inv_eq_of_not_isBadPlace
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_of_iotaGL_diagUnitGL2_mul_lowerUnipotent21_ne_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn
-import Theorems.Thm_LanglandsTunnell_TateLocal_integrable_and_hasSum_setIntegral_shell_of_isLocallyConstant_of_norm_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_mk_sphericalTorusValue_mul_coe_eq_one_and_hasSum
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_eval_inducedEulerPoly_eq_of_finrank_le_three
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_dualWhittakerFn3_spherical_and_iotaTorusLocal_eq_of_torusValues
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedE_inducedCoeff_inv_eq_of_not_isBadPlace
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_of_iotaGL_diagUnitGL2_mul_lowerUnipotent21_ne_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn
+public import Theorems.Thm_LanglandsTunnell_TateLocal_integrable_and_hasSum_setIntegral_shell_of_isLocallyConstant_of_norm_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_mk_sphericalTorusValue_mul_coe_eq_one_and_hasSum
+public import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_eval_inducedEulerPoly_eq_of_finrank_le_three
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_hasProd_localZeta31_dualWhittakerFn3_of_isInducedSphericalAt_of_three_le
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -172,7 +167,7 @@ variable (v : HeightOneSpectrum (𝓞 ℚ))
 theorem range_val :
     Set.range (Units.val : (v.adicCompletion ℚ)ˣ → v.adicCompletion ℚ) = ({0}ᶜ : Set (v.adicCompletion ℚ)) := by
   ext x
-  simp only [Set.mem_range, Set.mem_compl_iff, Set.mem_singleton_iff]
+  simp only [Set.mem_range, Set.mem_compl_iff]
   exact ⟨fun ⟨u, hu⟩ => hu ▸ u.ne_zero, fun hx => ⟨Units.mk0 x hx, rfl⟩⟩
 
 theorem measurableEmbedding_val :
@@ -192,7 +187,7 @@ theorem locMul_USet :
   haveI : BorelSpace (v.adicCompletion ℚ) := borelSpace_localBorel ℚ v
   have himg : Units.val '' USet v = {u : v.adicCompletion ℚ | Valued.v u = 1} := by
     ext x
-    simp only [Set.mem_image, USet, Set.mem_setOf_eq]
+    simp only [Set.mem_image, USet]
     constructor
     · rintro ⟨u, hu, rfl⟩; exact hu
     · intro hx
@@ -205,7 +200,7 @@ theorem locMul_USet :
     Measure.restrict_restrict hS]
   have hsub : {u : v.adicCompletion ℚ | Valued.v u = 1} ∩ {0}ᶜ = {u : v.adicCompletion ℚ | Valued.v u = 1} := by
     ext x
-    simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_compl_iff, Set.mem_singleton_iff, and_iff_left_iff_imp]
+    simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_singleton_iff, and_iff_left_iff_imp]
     intro hx h0
     rw [h0, map_zero] at hx
     exact zero_ne_one hx
@@ -239,8 +234,7 @@ theorem absNorm_span_intCast' (z : ℤ) : Ideal.absNorm (Ideal.span {(z : 𝓞 �
   rw [Ideal.absNorm_span_singleton, ← eq_intCast (algebraMap ℤ (𝓞 ℚ)) z, Algebra.norm_algebraMap,
     RingOfIntegers.rank, Module.finrank_self, pow_one]
 
-theorem absNorm_span_natCast' (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := by
-  simpa using absNorm_span_intCast' (n : ℤ)
+theorem absNorm_span_natCast' (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := absNorm_span_intCast' (n : ℤ)
 
 theorem intValuation_absNorm' :
     v.intValuation (Ideal.absNorm v.asIdeal : 𝓞 ℚ) = WithZero.exp (-1 : ℤ) := by
@@ -288,7 +282,7 @@ theorem coe_iotaGL_diagUnitGL2 (a : (v.adicCompletion ℚ)ˣ) :
       Matrix.diagonal ![(a : v.adicCompletion ℚ), 1, 1] := by
   rw [coe_iotaGL]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, diagUnitGL2]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 theorem iotaGL_diagUnitGL2_mem {u : (v.adicCompletion ℚ)ˣ} (hu : Valued.v (u : v.adicCompletion ℚ) = 1) :
     iotaGL (diagUnitGL2 u) ∈ localMaximalCompact3 (𝓞 ℚ) ℚ v := by
@@ -636,7 +630,7 @@ theorem perPlace (ψv : AddChar (v.adicCompletion ℚ) ℂ)
     have h0 : t 0 * x ^ 0 = 1 := by simp [ht, sphericalTorusValue]
     have htail : HasSum (fun n : ℕ => t (n + 1) * x ^ (n + 1)) ((P.eval x)⁻¹ - 1) := by
       have := (hasSum_nat_add_iff' 1).mpr hHS
-      simp [h0] at this
+      simp at this
       exact this
     have hgeo : HasSum (fun n : ℕ => (7 * ‖x‖) ^ (n + 1)) (7 * ‖x‖ / (1 - 7 * ‖x‖)) := by
       have hr : 7 * ‖x‖ < 1 := by linarith [hxle, norm_nonneg x]
@@ -735,10 +729,10 @@ theorem solution
 
     set Pc : Polynomial ℂ := C 1 - C (inducedE1 ℚ (inducedCoeff K μ⁻¹) v) * X + C (inducedE2 ℚ (inducedCoeff K μ⁻¹) v) * X ^ 2 -
       C (inducedE3 ℚ (inducedCoeff K μ⁻¹) v) * X ^ 3 with hPc
-    have hc0 : Pc.coeff 0 = 1 := by simp [hPc, coeff_one, coeff_X, coeff_C, coeff_X_pow]
-    have hc1 : Pc.coeff 1 = -inducedE1 ℚ (inducedCoeff K μ⁻¹) v := by simp [hPc, coeff_one, coeff_X, coeff_C, coeff_X_pow]
-    have hc2 : Pc.coeff 2 = inducedE2 ℚ (inducedCoeff K μ⁻¹) v := by simp [hPc, coeff_one, coeff_X, coeff_C, coeff_X_pow]
-    have hc3 : Pc.coeff 3 = -inducedE3 ℚ (inducedCoeff K μ⁻¹) v := by simp [hPc, coeff_one, coeff_X, coeff_C, coeff_X_pow]
+    have hc0 : Pc.coeff 0 = 1 := by simp [hPc, coeff_X, coeff_C, coeff_X_pow]
+    have hc1 : Pc.coeff 1 = -inducedE1 ℚ (inducedCoeff K μ⁻¹) v := by simp [hPc, coeff_one, coeff_C, coeff_X_pow]
+    have hc2 : Pc.coeff 2 = inducedE2 ℚ (inducedCoeff K μ⁻¹) v := by simp [hPc, coeff_one, coeff_X, coeff_X_pow]
+    have hc3 : Pc.coeff 3 = -inducedE3 ℚ (inducedCoeff K μ⁻¹) v := by simp [hPc, coeff_one, coeff_X, coeff_X_pow]
     have hdeg3 : Pc.natDegree ≤ 3 := by
       rw [hPc]
       refine (natDegree_sub_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le ((natDegree_sub_le _ _).trans

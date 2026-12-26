@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_algebraMap_norm_eq_prod_apply_of_card_eq_finrank
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ theorem solution
     | zero => simp
     | tmul l t =>
         rw [LinearMap.baseChange_tmul]
-        simp [Algebra.TensorProduct.tmul_mul_tmul]
+        simp
     | add x y hx hy => rw [map_add, map_add, hx, hy]
   rw [h1]
 
@@ -52,7 +58,7 @@ theorem solution
   let σ' : ι → (L ⊗[W] T →ₐ[L] L) := fun i =>
     Algebra.TensorProduct.lift (AlgHom.id L L) (σ i) (fun _ _ => Commute.all _ _)
   have hσ't : ∀ i (l : L) (t : T), σ' i (l ⊗ₜ[W] t) = l * σ i t := fun i l t => by
-    simp [σ', Algebra.TensorProduct.lift_tmul]
+    simp [σ']
   have hσ'inj : Function.Injective σ' := by
     intro i j h
     apply hσ

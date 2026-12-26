@@ -1,20 +1,23 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_NormPowChar
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_Mathlib_RingTheory_Ideal_Quotient_Basic
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_NumberField_AdelicFourier_comp_mul_mem_schwartzBruhat
-import Theorems.Thm_NumberField_AdelicFourier_tsum_sub_inv_measure_mul_integral_eq_inv_measure_mul_tsum_fourierIntegral_ne_zero
-import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_comp_mul_left
-import Theorems.Thm_NumberField_TateGlobal_integrable_zetaIntegrand
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_mem_schwartzBruhat_of_apply_eq_fourierChar_trace
-import Theorems.Thm_MeasureTheory_Measure_exists_eq_prod_of_forall_map_add_left
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_NormPowChar
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Theorems.Thm_NumberField_AdelicFourier_comp_mul_mem_schwartzBruhat
+public import Theorems.Thm_NumberField_AdelicFourier_tsum_sub_inv_measure_mul_integral_eq_inv_measure_mul_tsum_fourierIntegral_ne_zero
+public import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_comp_mul_left
+public import Theorems.Thm_NumberField_TateGlobal_integrable_zetaIntegrand
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_MeasureTheory_Measure_exists_eq_prod_of_forall_map_add_left
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_NumberField_TateGlobal_exists_eq_normPowChar_of_forall_mem_normOneIdeles
 
@@ -119,6 +122,7 @@ end Fold_TateSDecomp
 section Fold_ValuationOrd
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -266,7 +270,7 @@ theorem ord_ofMul_of_mem {x : Lˣ} (hx : (x : L) ∈ A) {n : ℕ}
   have h := ord_spec A (coe_mk_ne_zero A x hx rfl) one_ne_zero
     (b := 1) (by push_cast; exact mul_one _) hspan
     (by rw [span_singleton_eq_top.mpr isUnit_one, pow_zero, one_eq_top])
-  simpa using h
+  exact h
 
 theorem ord_ofMul_mk0_of_irreducible {ϖ : A} (hϖ : Irreducible ϖ)
     (h0 : ((ϖ : A) : L) ≠ 0) :
@@ -317,7 +321,7 @@ theorem ord_eq_zero_iff (x : Lˣ) :
         from Subtype.ext rfl]
       rw [span_singleton_eq_top.mpr u.isUnit, pow_zero, one_eq_top]
     have := ord_ofMul_of_mem A hmem hspan
-    simpa using this
+    exact this
 
 end ValuationOrd
 
@@ -511,8 +515,7 @@ theorem measure_integers_eq_card_mul [MeasurableSpace (v.adicCompletion F)]
       = (Nat.card (ResidueField (v.adicCompletionIntegers F)) : ℝ≥0∞)
         * μ (((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) •
             (v.adicCompletionIntegers F : Set (v.adicCompletion F))) := by
-  have hϖ0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := by
-    simpa using (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
+  have hϖ0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
   have hTopen : IsOpen (((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) •
       (v.adicCompletionIntegers F : Set (v.adicCompletion F))) :=
     (NumberField.isOpenAdicCompletionIntegers F v).smul₀ hϖ0
@@ -537,8 +540,7 @@ theorem measure_integers_eq_card_mul [MeasurableSpace (v.adicCompletion F)]
     _ = ∑' k : ResidueField (v.adicCompletionIntegers F),
           μ (((Quotient.out k : v.adicCompletionIntegers F) : v.adicCompletion F) +ᵥ
             (((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) •
-              (v.adicCompletionIntegers F : Set (v.adicCompletion F)))) := by
-        exact tsum_congr fun k => by rw [hbridge k]
+              (v.adicCompletionIntegers F : Set (v.adicCompletion F)))) := tsum_congr fun k => by rw [hbridge k]
     _ = ∑' _ : ResidueField (v.adicCompletionIntegers F),
           μ (((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) •
             (v.adicCompletionIntegers F : Set (v.adicCompletion F))) := by
@@ -630,8 +632,7 @@ theorem distribHaarChar_adicCompletion (x : (v.adicCompletion F)ˣ) :
       = ((Ideal.absNorm v.asIdeal : ℝ≥0))
           ^ (-(ValuationOrd.ord (v.adicCompletionIntegers F) (Additive.ofMul x))) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible (v.adicCompletionIntegers F)
-  have h0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := by
-    simpa using (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
+  have h0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
   set w : (v.adicCompletion F)ˣ := Units.mk0 _ h0 with hw
   set k : ℤ := ValuationOrd.ord (v.adicCompletionIntegers F) (Additive.ofMul x) with hk
   set y : (v.adicCompletion F)ˣ := x * w ^ (-k) with hy
@@ -756,7 +757,7 @@ theorem preimage_adeleSingle_add_coordAt (c : v.adicCompletion F) (E : Set (v.ad
 theorem coordAt_preimage_integers_inter_slab (B : Set (InfiniteAdeleRing F)) :
     coordAt v ⁻¹' (v.adicCompletionIntegers F : Set (v.adicCompletion F)) ∩ slab v B = box B := by
   ext x
-  simp only [Set.mem_inter_iff, Set.mem_preimage, slab, box, Set.mem_setOf_eq, coordAt]
+  simp only [Set.mem_inter_iff, Set.mem_preimage, slab, box, coordAt]
   constructor
   · rintro ⟨hv, hB, hw⟩
     refine ⟨hB, fun w => ?_⟩
@@ -1270,7 +1271,7 @@ theorem archCoord_preimage_inter_archSlab (B : (w' : InfinitePlace F) → Set (w
     archCoord w ⁻¹' (B w) ∩ archSlab w B = archBox B := by
   ext x
   rw [mem_archBox_iff]
-  simp only [Set.mem_inter_iff, Set.mem_preimage, archSlab, Set.mem_setOf_eq, archCoord]
+  simp only [Set.mem_inter_iff, Set.mem_preimage, archSlab, Set.mem_setOf_eq]
   constructor
   · rintro ⟨hw, hB, hv⟩
     refine ⟨fun w' => ?_, hv⟩
@@ -1704,25 +1705,20 @@ theorem exists_irreducible_valued :
     have hane : (a : v.adicCompletion F) ≠ 0 := by
       intro h0
       apply hy0
-      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := by
-        simpa using congrArg Subtype.val hab
+      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := congrArg Subtype.val hab
       rw [this, h0, zero_mul]
     have hbne : (b : v.adicCompletion F) ≠ 0 := by
       intro h0
       apply hy0
-      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := by
-        simpa using congrArg Subtype.val hab
+      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := congrArg Subtype.val hab
       rw [this, h0, mul_zero]
     have hmul : Valued.v ((a : v.adicCompletion F)) * Valued.v ((b : v.adicCompletion F))
         = WithZero.exp (-1 : ℤ) := by
       rw [← map_mul]
-      have : (a : v.adicCompletion F) * (b : v.adicCompletion F) = y := by
-        simpa using (congrArg Subtype.val hab).symm
+      have : (a : v.adicCompletion F) * (b : v.adicCompletion F) = y := (congrArg Subtype.val hab).symm
       rw [this, hy]
-    have hva0 : Valued.v ((a : v.adicCompletion F)) ≠ 0 := by
-      exact valued_ne_zero_of_ne_zero hane
-    have hvb0 : Valued.v ((b : v.adicCompletion F)) ≠ 0 := by
-      exact valued_ne_zero_of_ne_zero hbne
+    have hva0 : Valued.v ((a : v.adicCompletion F)) ≠ 0 := valued_ne_zero_of_ne_zero hane
+    have hvb0 : Valued.v ((b : v.adicCompletion F)) ≠ 0 := valued_ne_zero_of_ne_zero hbne
     set s : ℤ := WithZero.log (Valued.v ((a : v.adicCompletion F))) with hs
     set t : ℤ := WithZero.log (Valued.v ((b : v.adicCompletion F))) with ht
     have hexps : Valued.v ((a : v.adicCompletion F)) = WithZero.exp s :=
@@ -1759,8 +1755,7 @@ theorem valued_coe_of_irreducible (hϖ : Irreducible ϖ) :
   obtain ⟨π₀, hπ₀, hv₀⟩ := exists_irreducible_valued (v := v)
   have hϖK : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 :=
     coe_ne_zero_of_irreducible hϖ
-  have hϖv0 : Valued.v ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := by
-    exact valued_ne_zero_of_ne_zero hϖK
+  have hϖv0 : Valued.v ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := valued_ne_zero_of_ne_zero hϖK
   have hle : Valued.v ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≤ 1 :=
     valued_le_one_of_mem ϖ.2
   have hne1 : Valued.v ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 1 := by
@@ -1792,8 +1787,7 @@ theorem valued_coe_of_irreducible (hϖ : Irreducible ϖ) :
         = (c : v.adicCompletion F) from rfl] at this
     have hcoe : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F)
         = ((π₀ : v.adicCompletionIntegers F) : v.adicCompletion F)
-          * ((c : v.adicCompletionIntegers F) : v.adicCompletion F) := by
-      simpa using congrArg Subtype.val hc
+          * ((c : v.adicCompletionIntegers F) : v.adicCompletion F) := congrArg Subtype.val hc
     rw [hcoe, map_mul, hv₀, h1, mul_one]
 
 theorem valued_coe_units_eq_exp_neg_ord (x : (v.adicCompletion F)ˣ) :
@@ -1958,10 +1952,10 @@ variable (μ : Measure ℝ) [μ.IsAddHaarMeasure]
 
 theorem distribHaarChar_real (t : ℝˣ) : distribHaarChar ℝ t = ‖(t : ℝ)‖₊ := by
   refine distribHaarChar_eq_of_measure_smul_eq_mul (μ := volume) (s := Icc (0 : ℝ) 1)
-    (by simp [Real.volume_Icc]) (by simp [Real.volume_Icc]) ?_
+    (by simp) (by simp) ?_
   have hset : t • Icc (0 : ℝ) 1 = (t : ℝ) • Icc (0 : ℝ) 1 := by
     ext x
-    simp only [Set.mem_smul_set, Units.smul_def]
+    simp only [Units.smul_def]
   rw [hset, Measure.addHaar_smul volume (t : ℝ) (Icc (0 : ℝ) 1),
     Module.finrank_self, pow_one, Real.volume_Icc]
   rw [← Real.norm_eq_abs, ofReal_norm]
@@ -2008,7 +2002,7 @@ theorem det_lmul_complex (c : ℂ) :
   rw [← LinearMap.det_toMatrix Complex.basisOneI]
   rw [Matrix.det_fin_two]
   simp only [LinearMap.toMatrix_apply, Complex.coe_basisOneI_repr, hap]
-  simp [Complex.normSq_apply, Complex.mul_re, Complex.mul_im]
+  simp [Complex.normSq_apply, Complex.mul_im]
 
 theorem smul_set_eq_image_lmul (c : ℂ) (s : Set ℂ) :
     c • s = (Algebra.lmul ℝ ℂ c) '' s := by
@@ -2030,7 +2024,7 @@ theorem distribHaarChar_complex (t : ℂˣ) : distribHaarChar ℂ t = ‖(t : �
     (ne_of_gt (Metric.measure_ball_pos volume 0 one_pos)) measure_ball_lt_top.ne ?_
   have hset : t • Metric.ball (0 : ℂ) 1 = ((t : ℂ)) • Metric.ball (0 : ℂ) 1 := by
     ext x
-    simp only [Set.mem_smul_set, Units.smul_def]
+    simp only [Units.smul_def]
   rw [hset, measure_smul_complex volume (t : ℂ)]
   norm_cast
 
@@ -2092,7 +2086,7 @@ theorem distribHaarChar_eq_of_ringEquiv {K L : Type} [Field K] [Field L]
     intro S hS
     have hpre : ⇑e ⁻¹' (⇑Φ ⁻¹' S) = S := by
       ext x
-      simp only [Set.mem_preimage, he]
+      simp only [Set.mem_preimage]
       rw [show (Φ.symm.toAddEquiv x : K) = Φ.symm x from rfl, RingEquiv.apply_symm_apply]
     rw [show μK = μL.map e from rfl,
       Measure.map_apply hecont.measurable (hΦ.measurable hS), hpre]
@@ -2162,7 +2156,7 @@ theorem distribHaarChar_completion_of_isReal (hv : w.IsReal) (t : (w.Completion)
     (B := Metric.ball 0 1) measurableSet_ball
     ((Metric.isOpen_ball.measure_pos volume (Metric.nonempty_ball.mpr one_pos)).ne')
     measure_ball_lt_top.ne t, ArchMulHaarReal.distribHaarChar_real, pow_one]
-  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+  simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
   exact nnnorm_ringEquivReal hv _
 
 theorem distribHaarChar_completion_of_isComplex (hv : w.IsComplex) (t : (w.Completion)ˣ) :
@@ -2176,7 +2170,7 @@ theorem distribHaarChar_completion_of_isComplex (hv : w.IsComplex) (t : (w.Compl
     (B := Metric.ball 0 1) measurableSet_ball
     ((Metric.isOpen_ball.measure_pos volume (Metric.nonempty_ball.mpr one_pos)).ne')
     measure_ball_lt_top.ne t, ArchMulHaarComplex.distribHaarChar_complex]
-  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+  simp only [Units.coe_map, MonoidHom.coe_coe]
   exact congrArg (fun a => a ^ 2) (nnnorm_ringEquivComplex hv _)
 
 variable {μ : Measure w.Completion} [μ.IsAddHaarMeasure] [μ.Regular]
@@ -2289,7 +2283,7 @@ theorem secondCountableTopology_restrictedProduct {ι : Type*} [Countable ι]
     rw [Filter.eventually_principal]
     intro i hi
     by_contra hmem
-    exact hi (by simpa using hfin.mem_toFinset.mpr hmem)
+    exact hi (hfin.mem_toFinset.mpr hmem)
   exact TopologicalSpace.secondCountableTopology_of_countable_cover hUopen hcover
 
 open IsDedekindDomain in
@@ -3910,11 +3904,11 @@ noncomputable def expUnit (x : ℝ) : ℝ≥0ˣ :=
 
 theorem expUnit_zero : expUnit 0 = 1 := by
   ext
-  simp [Real.exp_zero]
+  simp
 
 theorem expUnit_add (x y : ℝ) : expUnit (x + y) = expUnit x * expUnit y := by
   ext
-  simp [Units.val_mul, Real.exp_add]
+  simp [Real.exp_add]
 
 theorem pos_val_units (t : ℝ≥0ˣ) : (0 : ℝ) < ((t : ℝ≥0) : ℝ) := by
   have h0 : (t : ℝ≥0) ≠ 0 := t.ne_zero
@@ -4016,8 +4010,7 @@ theorem unitary_char_eq_exp (η : ℝ≥0ˣ →* ℂˣ)
   set lam : ℂ := c⁻¹ * (L δ - 1) with hlamdef
   have hLderiv : ∀ x : ℝ, HasDerivAt L (L x * lam) x := by
     intro x
-    have hshift : HasDerivAt (fun u : ℝ => P (u + δ)) (L (x + δ)) x := by
-      exact (hP (x + δ)).comp_add_const
+    have hshift : HasDerivAt (fun u : ℝ => P (u + δ)) (L (x + δ)) x := (hP (x + δ)).comp_add_const
     have hrhs : HasDerivAt (fun u => c⁻¹ * (P (u + δ) - P u)) (c⁻¹ * (L (x + δ) - L x)) x :=
       (hshift.sub (hP x)).const_mul (c⁻¹)
     have hval : c⁻¹ * (L (x + δ) - L x) = L x * lam := by
@@ -4030,8 +4023,7 @@ theorem unitary_char_eq_exp (η : ℝ≥0ˣ →* ℂˣ)
   have hLexp : ∀ x : ℝ, L x = Complex.exp (lam * x) := by
     have hg : ∀ x : ℝ, HasDerivAt (fun u : ℝ => L u * Complex.exp (-(lam * u))) 0 x := by
       intro x
-      have hid : HasDerivAt (fun u : ℝ => ((u : ℝ) : ℂ)) 1 x := by
-        exact (hasDerivAt_id x).ofReal_comp
+      have hid : HasDerivAt (fun u : ℝ => ((u : ℝ) : ℂ)) 1 x := (hasDerivAt_id x).ofReal_comp
       have hinner : HasDerivAt (fun u : ℝ => -(lam * (u : ℂ))) (-lam) x := by
         have h7 := (hid.const_mul lam).fun_neg
         simpa using h7

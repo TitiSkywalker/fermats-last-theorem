@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_BigWittLaw
-import Definitions.Def_SymmetricPowerPowerSeriesFTSym
-import Definitions.Def_SymmetricPowerBlockwiseFTSym
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_BigWittLaw
+public import Definitions.Def_SymmetricPowerPowerSeriesFTSym
+public import Definitions.Def_SymmetricPowerBlockwiseFTSym
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_BigWittLaw_exists_hom_subst_curveFam_eq
 
 set_option autoImplicit false
@@ -353,7 +359,7 @@ theorem subst_lowFam_subst_lowFam {r r' : ℕ} (h : r ≤ r') (f : MvPowerSeries
   rw [subst_comp_subst_apply (hasSubst_killFam _) (hasSubst_killFam _)]
   congr 1
   funext n
-  simp only [lowFam, killFam]
+  simp only [killFam]
   split_ifs with h1 h2 h2
   · rw [subst_X (hasSubst_killFam _), killFam, if_pos h2]
   · rw [subst_X (hasSubst_killFam _), killFam, if_neg h2]

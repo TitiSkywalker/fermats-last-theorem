@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_mem_inertiaSubgroupIn_tameCharacter_eq_one_coe_eq_of_ringEquiv
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem mem_decompositionSubgroup (P : ValuationSubring (AlgebraicClosure ℚ))
   · rintro ⟨s, hs, rfl⟩
     exact (hτP s).1 hs
   · intro ha
-    refine ⟨τ.symm a, (hτP _).2 (by simpa using ha), by simp [AlgEquiv.smul_def]⟩
+    refine ⟨τ.symm a, (hτP _).2 (by simpa using ha), by simp⟩
 
 theorem mem_inertiaSubgroupIn (P : ValuationSubring (AlgebraicClosure ℚ))
     (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)

@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_exists_twist_rpow_absNorm_exceptionalSet_eq_toFun_eq_ideleNorm_det_rpow_mul
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_exists_twist_rpow_absNorm_exceptionalSet_eq_toFun_eq_ideleNorm_det_rpow_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archOccursInClassOf_hasArchCharacterAtZero_archCasimirAt_iff_twist_rpow_absNorm
 attribute [-instance] LanglandsTunnell.isScalarTower_fixFldDetKer_fixFldQuatH_L LanglandsTunnell.isScalarTower_rat_fixFldSylowH_fixFldQuatH LanglandsTunnell.detKer_normal LanglandsTunnell.isScalarTower_rat_fixFldDetKer_fixFldQuatH LanglandsTunnell.algebra_fixFldDetKer_fixFldQuatH LanglandsTunnell.isScalarTower_fixFldSylowH_fixFldQuatH_L LanglandsTunnell.algebra_fixFldSylowH_fixFldQuatH LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] AutomorphicForm.JPSSCubicLiftPackage.mk.sizeOf_spec AutomorphicForm.formalBaseChange_a AutomorphicForm.JPSSCubicLiftPackage.mk.injEq AutomorphicForm.formalBaseChange_b NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply LanglandsTunnell.TateLocal.conductorExponentAt_one LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero LanglandsTunnell.signEpsilon_one LanglandsTunnell.RealArchParam.epsilonFactor_principal LanglandsTunnell.RealArchParam.epsilonFactor_discrete LanglandsTunnell.signEpsilon_zero AutomorphicForm.rightTranslationEmbed_smul_apply AutomorphicForm.fnTwist_zero AutomorphicForm.fnTwist_apply
@@ -107,11 +111,11 @@ theorem det_archFlowMatrix (d : ArchDir) (t : ℝ) :
     ((archFlowMatrix d t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
   cases d
   · show ((splitTorusGL2 t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1
-    simp [splitTorusGL2, Matrix.det_fin_two_of, ← Real.exp_add]
+    simp [splitTorusGL2, ← Real.exp_add]
   · show ((unipotentGL2 t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1
-    simp [unipotentGL2, Matrix.det_fin_two_of]
+    simp [Matrix.det_fin_two_of]
   · show ((lowerUnipotentGL2 t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1
-    simp [lowerUnipotentGL2, Matrix.det_fin_two_of]
+    simp [lowerUnipotentGL2]
 
 theorem nu_mul_archFlowAt {w : InfinitePlace F} (hw : w.IsReal) (d : ArchDir) (t : ℝ) (g : AdelicGL2 (𝓞 F) F) :
     nu (g * archFlowAt hw d t) = nu g := by
@@ -150,15 +154,15 @@ theorem archDerivAt_twistFn {w : InfinitePlace F} (hw : w.IsReal) (d : ArchDir) 
 theorem archCasimirAt_twistFn {w : InfinitePlace F} (hw : w.IsReal) (t : ℝ) (φ : AdelicGL2 (𝓞 F) F → ℂ) :
     archCasimirAt hw (twistFn t φ) = twistFn t (archCasimirAt hw φ) := by
   funext g
-  simp only [archCasimirAt, archDerivAt_twistFn, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-  simp only [twistFn, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [archCasimirAt, archDerivAt_twistFn, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
+  simp only [twistFn, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 theorem archCasimirAt_twistFn_of_eq {w : InfinitePlace F} (hw : w.IsReal) (t : ℝ) {φ : AdelicGL2 (𝓞 F) F → ℂ} {lam : ℂ}
     (h : archCasimirAt hw φ = lam • φ) : archCasimirAt hw (twistFn t φ) = lam • twistFn t φ := by
   rw [archCasimirAt_twistFn, h]
   funext g
-  simp only [twistFn, Pi.smul_apply, smul_eq_mul]
+  simp only [twistFn, Pi.smul_apply]
   ring
 
 theorem contDiff_det_of : ContDiff ℝ (⊤ : ℕ∞) (fun e : Fin 2 → Fin 2 → ℝ => (Matrix.of e).det) := by
@@ -189,7 +193,7 @@ theorem isArchSmoothAt_twistFn {w : InfinitePlace F} (hw : w.IsReal) (t : ℝ) {
   have hdet : ContDiffOn ℝ (⊤ : ℕ∞) (fun e : Fin 2 → Fin 2 → ℝ => ((nu (g * archRealLiftAt hw e) ^ t : ℝ) : ℂ))
       {e | (Matrix.of e).det ≠ 0} := by
     refine (Complex.ofRealCLM.contDiff.comp_contDiffOn hreal).congr fun e he => ?_
-    simp only [Function.comp_apply, Complex.ofRealCLM_apply]
+    simp only [Function.comp_apply]
     exact hform e he
   exact hdet.mul (h g)
 

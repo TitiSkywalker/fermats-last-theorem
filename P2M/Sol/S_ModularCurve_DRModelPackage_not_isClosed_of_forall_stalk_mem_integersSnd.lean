@@ -1,13 +1,16 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_jFun_sub_jQFun_sub
-import Definitions.Def_ModularCurve_DRModelPackage
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModelCharts
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_jFun_sub_jQFun_sub
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModelCharts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackage_not_isClosed_of_forall_stalk_mem_integersSnd
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -68,7 +71,7 @@ theorem Scheme.exists_monic_eval₂_mem_maximalIdeal_of_isClosed_singleton
     have hmem : ψ.hom a ∈ (closedPoint (X.residueField c)).asIdeal := by
       have : a ∈ (PrimeSpectrum.comap ψ.hom (closedPoint (X.residueField c))).asIdeal := by
         rw [hpt]; exact ha
-      simpa [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap] using this
+      simpa [PrimeSpectrum.comap_asIdeal] using this
     by_contra hne
     exact (IsLocalRing.mem_maximalIdeal _).mp hmem (isUnit_iff_ne_zero.mpr hne)
 
@@ -284,7 +287,7 @@ theorem solution
     · rw [hw] at hint'
       apply hjtr
       refine IsAlgebraic.of_pow hp0 ?_
-      simpa using hint'.isAlgebraic
+      exact hint'.isAlgebraic
     · have halg : IsAlgebraic k (((jGeomGen k 1 ^ p : ↥(modularFunctionFieldC k 1)) : LaurentSeries k)) := by
         have hne : ((θ w : ↥(modularFunctionFieldC k 1)) : LaurentSeries k) ≠ 0 := fun h => by
           have := congrArg (fun z : ↥(modularFunctionFieldC k 1) => (z : LaurentSeries k)) hw
@@ -297,7 +300,7 @@ theorem solution
         exact hint'.isAlgebraic.inv
       apply hjtr
       refine IsAlgebraic.of_pow hp0 ?_
-      simpa using halg
+      exact halg
   by_cases hcU : c ∈ ((pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ ((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ''ᵁ ⊤))
   ·
     haveI : Nonempty (((pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ ((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ''ᵁ ⊤)) : X.Opens) := ⟨⟨c, hcU⟩⟩
@@ -355,7 +358,7 @@ theorem solution
         rw [← hjres]
         have : (⟨(ProlongationTuple.jFun 1 p : FB), hjmem⟩ : ↥V) = 0 := Subtype.ext h0
         rw [this, map_zero]; rfl
-      have h' : (jqModC k) ^ p = 0 := by simpa using this
+      have h' : (jqModC k) ^ p = 0 := this
       rw [h']; exact isAlgebraic_zero
     have hwc : φ (algebraMap _ ↥X.functionField wc) = (ProlongationTuple.jFun 1 p : FB)⁻¹ := by
       rw [hgerm]

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_WeilPairingFun
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_WeilPairingFun
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_exists_ringHom_functionField_baseChange_of_algHom
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem solution
   let φ : (W⁄K).CoordinateRing →+* (W⁄K').CoordinateRing := ι.toRingHom.comp φ₀
   have hφmk : ∀ p : K[X][Y], φ (CoordinateRing.mk (W⁄K) p) = CoordinateRing.mk (W⁄K') (p.map (mapRingHom (f : K →+* K'))) := by
     intro p
-    simp only [φ, φ₀, ι, RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+    simp only [φ, φ₀, RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
       WeierstrassCurve.Affine.CoordinateRing.map_mk]
     exact Ideal.quotEquivOfEq_mk _ _
   have hφinj : Function.Injective φ :=

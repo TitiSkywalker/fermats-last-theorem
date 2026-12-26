@@ -1,13 +1,18 @@
-import Mathlib
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_WLight_qExpansion_sigmaTransport_package
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
-import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_frickeFunction_intBaseChange
-import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WLight_frickeFunction_modularity_package
+public import Theorems.Thm_WLight_qExpansion_sigmaTransport_package
+public import Theorems.Thm_WLight_levelN_structure_package
+public import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
+public import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
+public import Theorems.Thm_WLight_frickeFunction_intBaseChange
+public import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
+public import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_ratCast_qExpansion_comp_smul_of_mem_Gamma0
 
 set_option autoImplicit false
@@ -501,7 +506,7 @@ theorem exists_twist_conj {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) (s : ℕ) :
   simp only [vm, redN_mul, hT, hγm, ds]
   fin_cases i
   · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two]
-  · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, ht]
+  · simp [Matrix.vecMul, dotProduct, ht]
     linear_combination (v 0 * ((γ 0 1 : ℤ) : ZMod N) * ((s : ZMod N) - 1)) * hdet
 
 end Group
@@ -694,7 +699,7 @@ theorem cw_aeval {ι : Type} (g : ι → ℍ → ℂ) (R : MvPolynomial ι ℂ) 
     cw (MvPolynomial.aeval g R) α = MvPolynomial.aeval (fun i => cw (g i) α) R := by
   have := MvPolynomial.comp_aeval g (cwAlgHom α)
   have h := congrArg (fun F => F R) this
-  simpa using h
+  exact h
 
 theorem gen_cw_eq (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) (α : SL(2, ℤ)) :
     (fun o => cw (gen N t o) α) = gen N (vm N α ∘ t) :=

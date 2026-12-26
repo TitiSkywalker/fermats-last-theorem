@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_EllipticCurve_FrobeniusTrace
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -88,7 +94,7 @@ theorem inertiaPullback_smul_eq_of_pow_eq_one {σ : primeLocalGaloisGroup q}
     rw [this]
     rw [ValuationSubring.inertiaSubgroup, MonoidHom.mem_ker] at hτ
     have := congrArg (fun e => (e : IsLocalRing.ResidueField ↥(primeLocalPlace q) ≃+* _) (IsLocalRing.residue _ z)) hτ
-    simpa using this
+    exact this
 
   have hw : (toDecomp q σ • z) * z ^ (m - 1) = 1 := by
     apply primeLocalPlace_eq_one_of_residue_eq_one q (m := m) _ hm

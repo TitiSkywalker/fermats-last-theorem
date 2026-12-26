@@ -1,18 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
-import Theorems.Thm_ModularCurve_UVCrossingModel_const_mem_nonZeroDivisors
-import Theorems.Thm_ModularCurve_UVCrossingModel_U_mem_nonZeroDivisors
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
-import Theorems.Thm_ModularCurve_UVCrossingModel_isRegularLocalRing
-import Theorems.Thm_ModularCurve_UVCrossingModel_ringKrullDim_eq_two
-import Theorems.Thm_ModularCurve_UVCrossingModel_ringKrullDim_le_two
-import Theorems.Thm_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
-import Theorems.Thm_Ideal_finite_setOf_height_eq_one_and_mem
-import Theorems.Thm_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one
-import Theorems.Thm_IsRegularLocalRing_isPrincipal_of_isPrime_of_height_eq_one_of_ringKrullDim_le_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
+public import Theorems.Thm_ModularCurve_UVCrossingModel_const_mem_nonZeroDivisors
+public import Theorems.Thm_ModularCurve_UVCrossingModel_U_mem_nonZeroDivisors
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isRegularLocalRing
+public import Theorems.Thm_ModularCurve_UVCrossingModel_ringKrullDim_le_two
+public import Theorems.Thm_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
+public import Theorems.Thm_Ideal_finite_setOf_height_eq_one_and_mem
+public import Theorems.Thm_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one
+public import Theorems.Thm_IsRegularLocalRing_isPrincipal_of_isPrime_of_height_eq_one_of_ringKrullDim_le_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_pow_eq_unit_mul_U_of_isCyclic_of_isUnramifiedAt_of_residue_thicknessOne
 
 set_option autoImplicit false
@@ -158,7 +162,7 @@ theorem liftHom_C (n : ℕ) (hn : n ≠ 0) (c : Fin 2 → W) (w : W) :
 
 theorem liftHom_X (n : ℕ) (hn : n ≠ 0) (c : Fin 2 → W) (i : Fin 2) :
     liftHom n hn c (MvPowerSeries.X i) = MvPowerSeries.C (c i) * MvPowerSeries.X i ^ n := by
-  simp [liftHom, rescale_X', MvPowerSeries.expand_C, MvPowerSeries.expand_X]
+  simp [liftHom, rescale_X', MvPowerSeries.expand_C]
 
 theorem liftHom_crossing_mem (n : ℕ) (hn : n ≠ 0) (c : Fin 2 → W) (hc : c 0 * c 1 = 1)
     (π : W) (m : ℕ) :
@@ -255,15 +259,15 @@ theorem sum_monomial_mul_expand_blockPart (n : ℕ) (hn : n ≠ 0) (F : MvPowerS
       ext k
       rw [Finsupp.tsub_apply, Finsupp.smul_apply, smul_eq_mul]
       fin_cases k
-      · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, ev0]; omega
-      · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, ev1]; omega
+      · simp only [Fin.zero_eta, Fin.isValue, ev0]; omega
+      · simp only [Fin.zero_eta, Fin.mk_one, ev1]; omega
     have he : n • (Finsupp.single (0 : Fin 2) (e 0 / n) + Finsupp.single 1 (e 1 / n)) +
         (Finsupp.single (0 : Fin 2) (e 0 % n) + Finsupp.single 1 (e 1 % n)) = e := by
       ext k
       rw [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
       fin_cases k
-      · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, ev0]; omega
-      · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, ev1]; omega
+      · simp only [Fin.zero_eta, Fin.mk_one, ev0]; omega
+      · simp only [Fin.isValue, Fin.mk_one, ev1]; omega
     rw [hq, MvPowerSeries.coeff_expand_smul, coeff_blockPart, he]
   ·
     intro j hj hne
@@ -337,7 +341,7 @@ theorem moduleFinite_modelMap (c' : Fin 2 → W) (hc' : ∀ i, c' i * c i = 1) :
   rw [this]
   refine Submodule.smul_mem _ _ (Submodule.subset_span ?_)
   simp only [S, Finset.coe_image, Finset.coe_product, Finset.coe_range, Set.mem_image,
-    Set.mem_prod, Set.mem_Iio, Prod.exists]
+    Set.mem_prod, Prod.exists]
   exact ⟨i, j, ⟨Finset.mem_range.mp hi, Finset.mem_range.mp hj⟩, rfl⟩
 
 end Generation
@@ -371,7 +375,7 @@ theorem coeff_single_liftHom (n : ℕ) (hn : n ≠ 0) (c : Fin 2 → W) (s : Fin
       c s ^ k * MvPowerSeries.coeff (Finsupp.single s k) G := by
   have : Finsupp.single s (n * k) = n • Finsupp.single s k := by
     rw [Finsupp.smul_single, smul_eq_mul]
-  simp only [liftHom, RingHom.coe_comp, Function.comp_apply]
+  simp only [liftHom, RingHom.coe_comp]
   rw [this]
   erw [MvPowerSeries.coeff_expand_smul]
   rw [MvPowerSeries.coeff_rescale, Finsupp.prod_single_index (h := fun s m => c s ^ m) (pow_zero _)]
@@ -404,12 +408,12 @@ theorem exists_eq_C_mul_add_X_mul_X_mul (π : W) (G : MvPowerSeries (Fin 2) W)
       rcases he with h0 | h1
       · refine ⟨1, e 1, ?_⟩
         ext k; fin_cases k
-        · simp only [Fin.zero_eta, Fin.isValue]; simp [h0]
-        · simp only [Fin.mk_one, Fin.isValue]; simp
+        · simp only [Fin.zero_eta]; simp [h0]
+        · simp only [Fin.mk_one]; simp
       · refine ⟨0, e 0, ?_⟩
         ext k; fin_cases k
-        · simp only [Fin.zero_eta, Fin.isValue]; simp
-        · simp only [Fin.mk_one, Fin.isValue]; simp [h1]
+        · simp only [Fin.isValue]; simp
+        · simp only [Fin.isValue]; simp [h1]
     obtain ⟨s, k, rfl⟩ := this
     exact Ideal.mem_span_singleton'.mp (h s k)
   choose b hb using hax
@@ -438,8 +442,7 @@ theorem U_mul_V_eq_const (c : W) : U c * V c = const c c := by
   change _ ∈ Ideal.span _
   exact Ideal.subset_span rfl
 
-theorem const_mul (c a b : W) : const c a * const c b = const c (a * b) := by
-  exact (map_mul (constHom c) a b).symm
+theorem const_mul (c a b : W) : const c a * const c b = const c (a * b) := (map_mul (constHom c) a b).symm
 
 theorem const_mem_nonZeroDivisors_of_pow (c π : W) (m : ℕ) (hm : m ≠ 0)
     (h : const c (π ^ m) ∈ nonZeroDivisors (UVCrossingModel W c)) :
@@ -597,7 +600,7 @@ theorem twist_modelMap (n : ℕ) (hn : n ≠ 0) (hzn : z ^ n = 1) (π : W) (m : 
   obtain ⟨G, rfl⟩ := UVCrossingModel.mk_surjective _ r
   rw [modelMap_mk, twist_mk]
   congr 1
-  simp only [liftHom, RingHom.coe_comp, Function.comp_apply, MvPowerSeries.rescale_one, RingHom.id_apply]
+  simp only [liftHom, RingHom.coe_comp, Function.comp_apply, MvPowerSeries.rescale_one]
   show MvPowerSeries.rescale z (MvPowerSeries.expand n hn G) = MvPowerSeries.expand n hn G
   rw [rescale_expand z n hn, hzn, MvPowerSeries.rescale_one]; rfl
 
@@ -1242,8 +1245,7 @@ theorem descent_cocycle (π : W) (m n : ℕ) (hn : 0 < n) (hnW : IsUnit (n : W))
       (map_ne_zero_iff _ hRK).mpr tu.ne_zero
     rw [div_pow, div_eq_iff (pow_ne_zero _ hg₁), Units.val_mul, map_mul]
     have hinv : algebraMap _ (FractionRing (UVCrossingModel W (π ^ m))) ((tu⁻¹ : (UVCrossingModel W (π ^ m))ˣ) : UVCrossingModel W (π ^ m)) =
-        (algebraMap _ (FractionRing (UVCrossingModel W (π ^ m))) (tu : UVCrossingModel W (π ^ m)))⁻¹ := by
-      exact eq_inv_of_mul_eq_one_left (by rw [← map_mul, Units.inv_mul, map_one])
+        (algebraMap _ (FractionRing (UVCrossingModel W (π ^ m))) (tu : UVCrossingModel W (π ^ m)))⁻¹ := eq_inv_of_mul_eq_one_left (by rw [← map_mul, Units.inv_mul, map_one])
     rw [hinv]
     field_simp
 
@@ -1415,7 +1417,7 @@ theorem descent (π : W) (m n : ℕ) (hn : 0 < n) (hnW : IsUnit (n : W))
   have hφu : algebraMap _ (FractionRing (UVCrossingModel W (π ^ m))) (φ u₀') =
       algebraMap _ _ (uR : UVCrossingModel W (π ^ m)) := congrArg _ hu₀'
   rw [Units.val_mkOfMulEqOne, hmain]
-  simp only [map_mul ι, map_pow ι, hιalg]
+  simp only [map_mul ι, hιalg]
   erw [hφu]
   ring
 

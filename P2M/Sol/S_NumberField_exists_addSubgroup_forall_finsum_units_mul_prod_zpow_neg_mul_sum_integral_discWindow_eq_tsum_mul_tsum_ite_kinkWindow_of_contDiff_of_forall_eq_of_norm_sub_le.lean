@@ -1,47 +1,41 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
-import Definitions.Def_M4aHerbrand_GenuineDescent
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
 
-import Theorems.Thm_Valued_finite_image_v_of_isCompact_of_zero_notMem
-import Theorems.Thm_Subgroup_existsUnique_eq_mul_mul_and_finsum_mem_eq_sum_sum_finsum_mem_of_existsUnique_mul_inv_mem
-import Theorems.Thm_NumberField_mixedEmbedding_exists_contDiff_periodic_forall_apply_eq_prod_zpow_neg_mul_apply_mul_of_polarCoord
-import Theorems.Thm_NumberField_Idele_exists_linearMap_exp_apply_eq_prod_norm_sqrt_mul_zpow_neg_of_apply_det_heckeGen_pow_eq
-import Theorems.Thm_NumberField_mixedEmbedding_exists_addMonoidHom_addCircle_lift_arg_of_injOn
-import Theorems.Thm_NumberField_mixedEmbedding_sgn_eq_one_of_forall_pos_of_polarCoord
-import Theorems.Thm_AddSubgroup_finite_setOf_mem_forall_abs_le_snd_eq_of_discreteTopology
-import Theorems.Thm_NumberField_exists_addSubgroup_discreteTopology_units_log_valuation_div_sum_eq_neg_sum_log_pow_mul
-import Theorems.Thm_NumberField_exists_addSubgroup_discreteTopology_units_log_valuation_sum_eq_neg_sum_log_absNorm_mul
-import Theorems.Thm_NumberField_exists_subgroup_units_valuationOfNeZero_eq_one_inf_torsion_eq_bot_existsUnique_coset_of_isOpen
-import Theorems.Thm_NumberField_mixedEmbedding_exists_contDiff_periodic_normAtPlace_eq_exp_div_mult_polarCoord_units
-import Theorems.Thm_NumberField_Idele_contDiff_and_exists_isCompact_and_isLocallyConstant_integral_mul_window_prod_map_partAt_of_isCompact
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_isOpen_subgroup_forall_apply_mul_eq_of_isLocallyConstant_of_hasCompactSupport
-import Theorems.Thm_NumberField_mixedEmbedding_exists_contDiff_periodic_normAtPlace_eq_exp_polarCoord_units_and_fst_eq_and_snd_eq
-import Theorems.Thm_NumberField_mixedEmbedding_contDiff_comp_ringInverse_and_contDiff_mul_twist_of_tsupport_subset_units
-import Theorems.Thm_NumberField_Idele_integral_mul_kinkWindow_prod_map_partAt_eq_add_sum_real_add_sum_complex_of_isCompact
-import Theorems.Thm_Real_abs_one_sub_exp_inv_eq_exp_neg_mul_abs_one_sub_exp_and_contDiff
-import Theorems.Thm_Complex_norm_one_sub_inv_exp_and_sq_mul_log_eq_and_contDiff
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_subgroups_shells_finset_card_le_of_units_adicCompletion
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_isLocallyConstant_add_shell_defect_of_cells_of_norm_sub_le
-import Theorems.Thm_NumberField_Idele_integrable_and_contDiff_integral_mul_comp_ringEquiv_mixedSpace_mul_prod_map_partAt
-import Theorems.Thm_NumberField_Idele_exists_contDiff_integral_mul_discArchWindow_prod_eq_add_sum_norm_sub_inv_mul_add_sum_of_isCompact
-import Theorems.Thm_NumberField_mixedEmbedding_exists_kinkWindows_forall_add_sum_abs_one_sub_exp_mul_add_sum_norm_one_sub_cexp_sq_mul_log_mul_eq_prod_zpow_neg_mul_of_polarCoord
-import Theorems.Thm_Subgroup_sum_sum_mul_ite_inv_mul_mem_and_eq_of_pairwise_inv_mul_notMem
-import P2M.Util
+public import Theorems.Thm_Valued_finite_image_v_of_isCompact_of_zero_notMem
+public import Theorems.Thm_Subgroup_existsUnique_eq_mul_mul_and_finsum_mem_eq_sum_sum_finsum_mem_of_existsUnique_mul_inv_mem
+public import Theorems.Thm_NumberField_mixedEmbedding_exists_contDiff_periodic_forall_apply_eq_prod_zpow_neg_mul_apply_mul_of_polarCoord
+public import Theorems.Thm_NumberField_Idele_exists_linearMap_exp_apply_eq_prod_norm_sqrt_mul_zpow_neg_of_apply_det_heckeGen_pow_eq
+public import Theorems.Thm_NumberField_mixedEmbedding_exists_addMonoidHom_addCircle_lift_arg_of_injOn
+public import Theorems.Thm_NumberField_mixedEmbedding_sgn_eq_one_of_forall_pos_of_polarCoord
+public import Theorems.Thm_AddSubgroup_finite_setOf_mem_forall_abs_le_snd_eq_of_discreteTopology
+public import Theorems.Thm_NumberField_exists_addSubgroup_discreteTopology_units_log_valuation_div_sum_eq_neg_sum_log_pow_mul
+public import Theorems.Thm_NumberField_exists_subgroup_units_valuationOfNeZero_eq_one_inf_torsion_eq_bot_existsUnique_coset_of_isOpen
+public import Theorems.Thm_NumberField_mixedEmbedding_exists_contDiff_periodic_normAtPlace_eq_exp_div_mult_polarCoord_units
+public import Theorems.Thm_NumberField_Idele_contDiff_and_exists_isCompact_and_isLocallyConstant_integral_mul_window_prod_map_partAt_of_isCompact
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_isOpen_subgroup_forall_apply_mul_eq_of_isLocallyConstant_of_hasCompactSupport
+public import Theorems.Thm_NumberField_mixedEmbedding_exists_contDiff_periodic_normAtPlace_eq_exp_polarCoord_units_and_fst_eq_and_snd_eq
+public import Theorems.Thm_NumberField_mixedEmbedding_contDiff_comp_ringInverse_and_contDiff_mul_twist_of_tsupport_subset_units
+public import Theorems.Thm_NumberField_Idele_integral_mul_kinkWindow_prod_map_partAt_eq_add_sum_real_add_sum_complex_of_isCompact
+public import Theorems.Thm_Real_abs_one_sub_exp_inv_eq_exp_neg_mul_abs_one_sub_exp_and_contDiff
+public import Theorems.Thm_Complex_norm_one_sub_inv_exp_and_sq_mul_log_eq_and_contDiff
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_subgroups_shells_finset_card_le_of_units_adicCompletion
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_isLocallyConstant_add_shell_defect_of_cells_of_norm_sub_le
+public import Theorems.Thm_NumberField_Idele_exists_contDiff_integral_mul_discArchWindow_prod_eq_add_sum_norm_sub_inv_mul_add_sum_of_isCompact
+public import Theorems.Thm_NumberField_mixedEmbedding_exists_kinkWindows_forall_add_sum_abs_one_sub_exp_mul_add_sum_norm_one_sub_cexp_sq_mul_log_mul_eq_prod_zpow_neg_mul_of_polarCoord
+public import Theorems.Thm_Subgroup_sum_sum_mul_ite_inv_mul_mem_and_eq_of_pairwise_inv_mul_notMem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_addSubgroup_forall_finsum_units_mul_prod_zpow_neg_mul_sum_integral_discWindow_eq_tsum_mul_tsum_ite_kinkWindow_of_contDiff_of_forall_eq_of_norm_sub_le
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -114,7 +108,7 @@ theorem norm_sub_one_mul_inv_kink {F : Type*} [NormedField F] (x : F) (hx0 : x �
   have hs : Real.sqrt ‖x‖ ≠ 0 := (Real.sqrt_pos.2 hxn).ne'
   have hsq : Real.sqrt ‖x‖ * Real.sqrt ‖x‖ = ‖x‖ := Real.mul_self_sqrt hxn.le
   field_simp
-  nlinarith [hsq, hs, hn, hxn]
+  linarith [hsq, hs, hn, hxn]
 
 theorem local_kink_ratio (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
     (a t : (v.adicCompletion K)ˣ) (ht1 : (t : v.adicCompletion K) ≠ 1) :
@@ -683,7 +677,7 @@ theorem solution
     obtain ⟨t, ht, φ, hφ, h⟩ := hF_dec u ((hA_mem u).1 hu).1
     refine ⟨Units.map (algebraMap (𝓞 K) K : 𝓞 K →* K) t, (hμ_mem _).2 ⟨t, ht, rfl⟩, φ, hφ, ?_⟩
     ext
-    simpa using h
+    exact h
 
   have hpos_mul : ∀ (a b : Kˣ) (w : {w : NumberField.InfinitePlace K // w.IsReal}),
       (NumberField.mixedEmbedding K ((a * b : Kˣ) : K)).1 w =
@@ -856,7 +850,7 @@ theorem solution
     intro n
     apply finsum_mem_inter_support_eq'
     intro u hu
-    simp only [In, I', Set.mem_setOf_eq]
+    simp only [I', Set.mem_setOf_eq]
     have hu1 : (u : K) ≠ 1 := by
       intro h1
       have : u = 1 := Units.ext h1
@@ -937,7 +931,7 @@ theorem solution
     congr 1
     refine Finset.sum_congr rfl fun α _ => Finset.sum_congr rfl fun τ _ => ?_
     rw [← hφv v (ιK u), ← hφv v zS, (hΦc v k α τ hv).2.2.2.1]
-    simp only [mul_inv_rev, inv_inv]
+    simp only [inv_inv]
 
   let ARCH : Kˣ → (AdeleRing (𝓞 K) K)ˣ → ℂ := fun u zS =>
     ((((∏ w : InfinitePlace K, ‖AdelicLevel.adeleArch (𝓞 K) K (algebraMap K (AdeleRing (𝓞 K) K) (u : K)) w - 1‖ ^ w.mult : ℝ)) : ℂ) * ((((∏ w : InfinitePlace K, (‖NumberField.AdelicLevel.archEval K w ((1 : InfiniteAdeleRing K) - AdelicLevel.adeleArch (𝓞 K) K (algebraMap K (AdeleRing (𝓞 K) K) ((u⁻¹ : Kˣ) : K)))‖ / Real.sqrt ‖NumberField.AdelicLevel.archEval K w (AdelicLevel.adeleArch (𝓞 K) K (algebraMap K (AdeleRing (𝓞 K) K) ((u⁻¹ : Kˣ) : K)))‖) ^ w.mult : ℝ)) : ℂ))⁻¹ * (Bd ![InfiniteAdeleRing.ringEquiv_mixedSpace K (AdelicLevel.adeleArch (𝓞 K) K (algebraMap K (AdeleRing (𝓞 K) K) ((u⁻¹ : Kˣ) : K))), InfiniteAdeleRing.ringEquiv_mixedSpace K (AdelicLevel.adeleArch (𝓞 K) K (((zS : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K) * (algebraMap K (AdeleRing (𝓞 K) K) (u : K))))] +
@@ -986,7 +980,7 @@ theorem solution
                   Units.map (AutomorphicForm.adelePlaceAlgHom K v).toRingHom.toMonoidHom (ιK u)⁻¹) *
             ∏ v' ∈ SK.erase v, Φf v' (bS u v', (((zS : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) v')) := by
     intro u hu zS
-    simp only [DISC, ARCH]
+    simp only [DISC]
     congr 1
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun v hv => ?_
@@ -1031,8 +1025,8 @@ theorem solution
   have hvec : ContDiff ℝ (⊤ : ℕ∞) (fun q : mixedEmbedding.mixedSpace K × mixedEmbedding.mixedSpace K => ![q.1, q.2]) := by
     refine contDiff_pi.2 fun i => ?_
     fin_cases i
-    · simpa using (contDiff_fst : ContDiff ℝ (⊤ : ℕ∞) (Prod.fst : mixedEmbedding.mixedSpace K × mixedEmbedding.mixedSpace K → _))
-    · simpa using (contDiff_snd : ContDiff ℝ (⊤ : ℕ∞) (Prod.snd : mixedEmbedding.mixedSpace K × mixedEmbedding.mixedSpace K → _))
+    · exact (contDiff_fst : ContDiff ℝ (⊤ : ℕ∞) (Prod.fst : mixedEmbedding.mixedSpace K × mixedEmbedding.mixedSpace K → _))
+    · exact (contDiff_snd : ContDiff ℝ (⊤ : ℕ∞) (Prod.snd : mixedEmbedding.mixedSpace K × mixedEmbedding.mixedSpace K → _))
   have hGa : ContDiff ℝ (⊤ : ℕ∞) Ga := hΦa_smooth.comp hvec
   have hpair : Continuous fun p : Fin 2 → mixedEmbedding.mixedSpace K => (p 0, p 1) :=
     (continuous_apply 0).prodMk (continuous_apply 1)
@@ -1046,7 +1040,7 @@ theorem solution
       Ga (x, InfiniteAdeleRing.ringEquiv_mixedSpace K y) ≠ 0 → y ∈ Units.val '' (Prod.snd '' Ca) := by
     intro x y h
     have := hΦa0 ![x, InfiniteAdeleRing.ringEquiv_mixedSpace K y] h
-    simp only [Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.head_cons, RingEquiv.symm_apply_apply] at this
+    simp only [Matrix.cons_val_one, Matrix.cons_val_zero, RingEquiv.symm_apply_apply] at this
     exact this
   have hK7 : ∀ (ξ : ↥Ξ) (F : ∀ v' : HeightOneSpectrum (𝓞 K), (v'.adicCompletion K) × (v'.adicCompletion K) → ℂ),
       (∀ v' ∈ SK, IsLocallyConstant (F v') ∧ HasCompactSupport (F v') ∧ ∀ p, F v' p ≠ 0 → p.1 ≠ 0 ∧ p.2 ≠ 0) →
@@ -1321,7 +1315,7 @@ theorem solution
     intro v g hg
     have hcl : IsClosed (Function.support g) := by
       have : Function.support g = (g ⁻¹' {0})ᶜ := by
-        ext x; simp [Function.mem_support]
+        ext x; simp
       rw [this, isClosed_compl_iff]
       exact hg.isOpen_fiber 0
     exact hcl.closure_eq
@@ -1597,7 +1591,7 @@ theorem solution
         rw [map_mul, map_inv, ha v hv, ha₀ v hv, inv_one, mul_one]
       obtain ⟨t, ht, hta⟩ := (hLog_tors _ hqT).1 hq
       refine ⟨t, ht, ?_⟩
-      have : Units.map (algebraMap (𝓞 K) K : 𝓞 K →* K) t = a * a₀⁻¹ := by ext; simpa using hta
+      have : Units.map (algebraMap (𝓞 K) K : 𝓞 K →* K) t = a * a₀⁻¹ := by ext; exact hta
       show Units.map (algebraMap (𝓞 K) K : 𝓞 K →* K) t * a₀ = a
       rw [this, inv_mul_cancel_right]
     · refine Set.Finite.subset Set.finite_empty fun a ha => hne ⟨a, ha⟩

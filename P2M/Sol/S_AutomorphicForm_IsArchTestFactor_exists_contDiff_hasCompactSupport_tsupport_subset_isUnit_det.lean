@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_IsArchTestFactor_exists_contDiff_hasCompactSupport_tsupport_subset_isUnit_det
 
 set_option autoImplicit false
@@ -131,13 +137,13 @@ private theorem finite_badParameters (E : Fin 2 → Fin 2 → mixedEmbedding.mix
     refine (hfin.preimage (Complex.ofReal_injective.injOn)).subset ?_
     intro t ht
     simp only [Set.mem_setOf_eq] at ht
-    simp only [Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage]
     rwa [snd_det_add_smul] at ht
   refine ((Set.finite_iUnion hreal).union (Set.finite_iUnion hcomplex)).subset ?_
   intro t ht
   simp only [Set.mem_setOf_eq] at ht
   by_contra hnot
-  simp only [Set.mem_union, Set.mem_iUnion, Set.mem_setOf_eq, not_or, not_exists] at hnot
+  simp only [Set.mem_union, Set.mem_iUnion, not_or, not_exists] at hnot
   exact ht (isUnit_of_coordinates_ne_zero F _ hnot.1 hnot.2)
 
 open scoped Classical in

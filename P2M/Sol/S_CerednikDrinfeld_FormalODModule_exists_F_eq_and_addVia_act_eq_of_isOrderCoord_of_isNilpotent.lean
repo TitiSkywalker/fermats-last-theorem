@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_MvFormalGroup_existsUnique_hom_apply_eq_adicEval_of_natural_of_isNilpotent
-import Theorems.Thm_CerednikDrinfeld_QM_IsOrderCoord_exists_eq_pow_smul_and_exists_nsmul_mem_and_exists_coprime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_MvFormalGroup_existsUnique_hom_apply_eq_adicEval_of_natural_of_isNilpotent
+public import Theorems.Thm_CerednikDrinfeld_QM_IsOrderCoord_exists_eq_pow_smul_and_exists_nsmul_mem_and_exists_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_F_eq_and_addVia_act_eq_of_isOrderCoord_of_isNilpotent
 
 set_option autoImplicit false
@@ -26,7 +31,7 @@ theorem isAdicComplete_of_isNilpotent (J : Ideal C) (hJ : IsNilpotent J) : IsAdi
   haveI : IsHausdorff J C := ⟨fun x hx => by
     have := hx n
     rw [hn] at this
-    simpa [SModEq.zero] using this⟩
+    simpa using this⟩
   haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f n, fun m => by
     by_cases hm : m ≤ n
     · exact hf hm
@@ -86,7 +91,7 @@ theorem le_degree_of_not_mem_Iic [Fintype σ] [DecidableEq σ] (N : ℕ) (d : σ
   have : ∃ s, N < d s := by
     by_contra h
     push Not at h
-    exact hd fun s => by simpa using h s
+    exact hd fun s => h s
   obtain ⟨s, hs⟩ := this
   calc N ≤ d s := hs.le
     _ ≤ d.degree := by
@@ -398,7 +403,7 @@ theorem cong_tw {M : ℕ} {c c' d d' : Zp2 q × Zp2 q} (h : Cong M c c') (h' : C
 theorem tw_nsmul_left (n : ℕ) (c c' : Zp2 q × Zp2 q) : tw (n • c) c' = n • tw c c' := by
   obtain ⟨c₁, c₂⟩ := c
   obtain ⟨d₁, d₂⟩ := c'
-  simp only [tw, Prod.smul_mk, nsmul_eq_mul, Prod.mk.injEq]
+  simp only [tw, Prod.smul_mk, Prod.mk.injEq]
   constructor <;> ring
 
 end Cong
@@ -516,7 +521,7 @@ theorem fam_nat (hK₀ : ((q : ℕ) : B) ^ K₀ = 0) (hsat : Sat coord) (c : Zp2
       (cong_symm (cong_mono (Nat.mul_le_mul_left K₀ (min_le_left _ _)) (cong_apx hcoord _ c))))
   funext i
   have h1 := congrFun (congrArg Points.val key) i
-  simp only [Hom.val_evalPoints, X'] at h1
+  simp only [Hom.val_evalPoints] at h1
   show MvFormalGroup.adicEval J' (φ ∘ x) _ = φ (MvFormalGroup.adicEval J x _)
   rw [h1, map_adicEval J hJ J' hJ' φ hφ hx]
 
@@ -665,7 +670,7 @@ theorem exists_actRingHom (hK₀ : ((q : ℕ) : B) ^ K₀ = 0) (hsat : Sat coord
       map_zero' := ?_
       map_add' := fun x y => ?_ }, fun x => rfl⟩
   · have h := psi_tw hcoord F ρ hK₀ hsat hmul hprod (x, 0) (y, 0)
-    simp only [tw, mul_zero, map_zero, zero_mul, add_zero] at h
+    simp only [tw, mul_zero, zero_mul, add_zero] at h
     exact h
   · exact (psiA hcoord F ρ hK₀ hsat).map_zero
   · have h := psi_add hcoord F ρ hK₀ hsat (x, 0) (y, 0)

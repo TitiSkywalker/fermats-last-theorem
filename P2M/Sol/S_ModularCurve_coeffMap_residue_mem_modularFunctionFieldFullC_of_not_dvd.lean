@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_relfinrank_laurentBaseChange_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_relfinrank_full_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_relfinrank_laurentBaseChange_modularFunctionFieldFull
+public import Theorems.Thm_ModularCurve_relfinrank_full_eq_dedekindPsi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coeffMap_residue_mem_modularFunctionFieldFullC_of_not_dvd
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply
@@ -157,7 +161,7 @@ theorem transfer {ι : Type*} [Fintype ι] (x : ι → LaurentSeries A) (c : ι 
     obtain ⟨n, hn⟩ : ∃ n, (c i).coeff n ≠ 0 := by
       by_contra h
       push Not at h
-      exact hi (Polynomial.ext (by simpa using h))
+      exact hi (Polynomial.ext (h))
     exact ⟨(c i).coeff n, Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ _, coeff_mem_coeffs hn⟩, hn⟩
   obtain ⟨a, has, ha0, hscale⟩ := exists_scale A s hs
 
@@ -179,7 +183,7 @@ theorem transfer {ι : Type*} [Fintype ι] (x : ι → LaurentSeries A) (c : ι 
   have hrelA : ∑ i, aeval (jqModC A) (Cp i) * x i = 0 := by
     apply coeffMap_subtype_injective A
     rw [map_sum, map_zero]
-    simp only [map_mul, coeffMap_aeval, hCp_map, map_mul, Polynomial.aeval_C, mul_assoc]
+    simp only [map_mul, coeffMap_aeval, hCp_map, Polynomial.aeval_C, mul_assoc]
     rw [← Finset.mul_sum, hrel, mul_zero]
   refine ⟨fun i => (Cp i).map (IsLocalRing.residue A), ?_, ?_⟩
   ·
@@ -194,7 +198,7 @@ theorem transfer {ι : Type*} [Fintype ι] (x : ι → LaurentSeries A) (c : ι 
       rw [this, Polynomial.coeff_C_mul, ← hn₀, inv_mul_cancel₀ ha0]
       rfl
     have := congrArg (fun p : kA[X] => p.coeff n₀) h
-    simp only [Polynomial.coeff_map, h1, map_one, Polynomial.coeff_zero] at this
+    simp only [Polynomial.coeff_map, h1, Polynomial.coeff_zero] at this
     exact one_ne_zero this
   · have := congrArg (coeffMap (IsLocalRing.residue A)) hrelA
     rw [map_sum, map_zero] at this
@@ -464,10 +468,10 @@ theorem main (N : ℕ) [NeZero N] {ℓ : ℕ} [Fact ℓ.Prime] (hℓN : ¬ ℓ �
   set k := IsLocalRing.ResidueField A with hk
 
   have hℓk : ((ℓ : ℕ) : k) = 0 := by
-    have h1 : ((ℓ : A) : ℚbar) ∈ A.nonunits := by first | simpa using hA | (have h_1 := hA; simp at h_1; exact h_1) | (have h_1 := hA; simp at h_1 ⊢; exact h_1) | exact (hA)
+    have h1 : ((ℓ : A) : ℚbar) ∈ A.nonunits := by first | exact hA | (have h_1 := hA; simp at h_1; exact h_1) | (have h_1 := hA; simp at h_1 ⊢; exact h_1) | exact (hA)
     have h2 : (ℓ : A) ∈ IsLocalRing.maximalIdeal A := ValuationSubring.coe_mem_nonunits_iff.mp h1
     have h3 : IsLocalRing.residue A (ℓ : A) = 0 := (IsLocalRing.residue_eq_zero_iff _).mpr h2
-    simpa using h3
+    exact h3
   haveI : CharP k ℓ := (CharP.charP_iff_prime_eq_zero Fact.out).mpr hℓk
   have hNk : (N : k) ≠ 0 := fun h => hℓN ((CharP.cast_eq_zero_iff k ℓ N).mp h)
 

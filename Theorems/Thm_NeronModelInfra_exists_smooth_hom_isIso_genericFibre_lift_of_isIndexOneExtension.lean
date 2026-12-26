@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_WeakNeronModel
-import P2M.Util
-import P2M.Sol.S_NeronModelInfra_exists_smooth_hom_isIso_genericFibre_lift_of_isIndexOneExtension
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_WeakNeronModel
+public import P2M.Util
+public import P2M.Sol.S_NeronModelInfra_exists_smooth_hom_isIso_genericFibre_lift_of_isIndexOneExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AffineDilatation.coe_divElem
 
 set_option autoImplicit false

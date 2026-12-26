@@ -1,8 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_QMStructureOnPolarised
+module
+public import Definitions.Def_CerednikDrinfeld_QMStructureOnPolarised
 
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
-import P2M.Util
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_QMStructure_Iso_refl_symm_trans
 
 set_option autoImplicit false

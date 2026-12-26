@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Ideal_height_eq_one_iff_mem_minimalPrimes_span_singleton_of_mem
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_height_eq_one_iff_mem_minimalPrimes_span_singleton_of_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_ringKrullDim_stalk_eq_one_of_forall_specializes_notMem_basicOpen
 
 set_option autoImplicit false

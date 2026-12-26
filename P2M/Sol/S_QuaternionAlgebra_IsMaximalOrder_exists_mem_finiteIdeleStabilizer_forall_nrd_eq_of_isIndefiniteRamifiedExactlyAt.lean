@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_ringEquiv_mem_localBox_iff_of_isIndefiniteRamifiedExactlyAt_of_prime
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_exists_nrd_eq
-import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
-import Theorems.Thm_Submodule_eq_of_forall_finiteAdeleEvalAt_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_ringEquiv_mem_localBox_iff_of_isIndefiniteRamifiedExactlyAt_of_prime
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_exists_nrd_eq
+public import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
+public import Theorems.Thm_Submodule_eq_of_forall_finiteAdeleEvalAt_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_mem_finiteIdeleStabilizer_forall_nrd_eq_of_isIndefiniteRamifiedExactlyAt
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -49,7 +53,7 @@ theorem nrd_smul' (r : K) (x : ℍ[K, c₁, c₃]) :
 theorem sq_sub_trd_smul_add_nrd (x : ℍ[K, c₁, c₃]) :
     x * x - QuaternionAlgebra.trd x • x + QuaternionAlgebra.nrd x • (1 : ℍ[K, c₁, c₃]) = 0 := by
   obtain ⟨x0, x1, x2, x3⟩ := x
-  ext <;> simp [QuaternionAlgebra.nrd, QuaternionAlgebra.trd] <;> ring
+  ext <;> simp [QuaternionAlgebra.trd] <;> ring
 
 end NrdAlgebra
 
@@ -280,7 +284,7 @@ theorem IsCoord.nrd_eq_det {w : HeightOneSpectrum (𝓞 ℚ)}
       rw [RingEquiv.symm_apply_eq, hφ.one_tmul]
     simp only [hθ, RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, Function.comp_apply, h1, hψ]
   have hinj : Function.Injective θ := by
-    simp only [hθ, RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
+    simp only [hθ, RingHom.coe_comp, RingHom.coe_coe]
     exact ψ.injective.comp φ.symm.injective
   have := det_eq_nrd_of_ringHom θ hθ1 hinj (φ x)
   rw [← this]

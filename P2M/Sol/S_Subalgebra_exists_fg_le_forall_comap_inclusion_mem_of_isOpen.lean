@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subalgebra_exists_fg_le_forall_comap_inclusion_mem_of_isOpen
 
 set_option autoImplicit false
@@ -54,7 +60,7 @@ theorem solution
     apply Subtype.ext
     rw [Subalgebra.coe_one]
     rw [← ha]
-    simp only [AddSubmonoidClass.coe_finsetSum, Subalgebra.coe_mul]
+    simp only [AddSubmonoidClass.coe_finsetSum]
     rfl
   have hex : ∃ i : ↥t, ψ (x i) ∉ q.asIdeal := by
     by_contra hall

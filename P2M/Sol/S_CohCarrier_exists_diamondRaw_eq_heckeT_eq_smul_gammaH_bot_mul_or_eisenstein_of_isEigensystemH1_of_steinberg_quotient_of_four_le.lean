@@ -1,22 +1,26 @@
-import Mathlib
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_GroupCohomology_TransferHecke
-import Definitions.Def_GroupCohomology_DClassCoeff
-import Theorems.Thm_HeckeEis_exists_ne_zero_map_conjHom_eq_and_heckeH1_gammaH_bot_eq_smul_of_isEigensystemH1
-import Theorems.Thm_CuspidalType_eq_zero_of_forall_specialLinearGroup_apply_eq_of_steinberg_quotient
-import Theorems.Thm_HeckeCohomology_exists_eigenvector_H1_of_eigenvector_H1_of_shortExact_gammaH
-import Theorems.Thm_HeckeCohomology_exists_eigenvector_H1_or_forall_eq_of_eigenvector_H1_of_shortExact
-import Theorems.Thm_HeckeCohomology_heckeInvD_sub_card_smul
-import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-import Theorems.Thm_CohCarrier_injective_iDeg_one_of_isUnit_relIndex
-import Theorems.Thm_CohCarrier_iDeg_diamondRaw_comm
-import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
-import Theorems.Thm_HeckeCohomology_exists_shapiro_ind_ker_unitsMap_bijective_linear_and_conjHom_eq_diamondRaw_and_heckeH1_eq_heckeT
-import Theorems.Thm_HeckeCohomology_commute_of_forall_eq_heckeH1_cTop_or_eq_heckeH1_conjHom_of_forall_rep_eq_monoidHom_submonoid
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_GroupCohomology_TransferHecke
+public import Definitions.Def_GroupCohomology_DClassCoeff
+public import Theorems.Thm_HeckeEis_exists_ne_zero_map_conjHom_eq_and_heckeH1_gammaH_bot_eq_smul_of_isEigensystemH1
+public import Theorems.Thm_CuspidalType_eq_zero_of_forall_specialLinearGroup_apply_eq_of_steinberg_quotient
+public import Theorems.Thm_HeckeCohomology_exists_eigenvector_H1_of_eigenvector_H1_of_shortExact_gammaH
+public import Theorems.Thm_HeckeCohomology_exists_eigenvector_H1_or_forall_eq_of_eigenvector_H1_of_shortExact
+public import Theorems.Thm_HeckeCohomology_heckeInvD_sub_card_smul
+public import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
+public import Theorems.Thm_CohCarrier_injective_iDeg_one_of_isUnit_relIndex
+public import Theorems.Thm_CohCarrier_iDeg_diamondRaw_comm
+public import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
+public import Theorems.Thm_HeckeCohomology_exists_shapiro_ind_ker_unitsMap_bijective_linear_and_conjHom_eq_diamondRaw_and_heckeH1_eq_heckeT
+public import Theorems.Thm_HeckeCohomology_commute_of_forall_eq_heckeH1_cTop_or_eq_heckeH1_conjHom_of_forall_rep_eq_monoidHom_submonoid
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_diamondRaw_eq_heckeT_eq_smul_gammaH_bot_mul_or_eisenstein_of_isEigensystemH1_of_steinberg_quotient_of_four_le
 
 set_option autoImplicit false
@@ -100,7 +104,7 @@ theorem diagElem_mul_red_cTop (ℓ : ℕ) [NeZero ℓ] (hℓq : ((ℓ : ℕ) : Z
   obtain ⟨b', hb'⟩ := hb
   have hℓ0 : (ℓ : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne ℓ
   fin_cases i <;> fin_cases j <;>
-    simp [CohCarrier.conjUpperMat, hb', Int.mul_ediv_cancel_left _ hℓ0, Int.mul_ediv_cancel _ hℓ0, mul_comm]
+    simp [CohCarrier.conjUpperMat, hb', Int.mul_ediv_cancel _ hℓ0, mul_comm]
 
 theorem isTwist_pull_diagElem (ρW : Representation κ (CuspidalType.GL2 q) W) (ℓ : ℕ) [NeZero ℓ]
     (hℓq : ((ℓ : ℕ) : ZMod q) ≠ 0) :
@@ -343,7 +347,7 @@ theorem heckeZ1_conjTop_apply (σ : ↥(Gamma0 N)) (f : cocycles₁ (A N ρ₀))
 
 theorem conjGam_mul_apply (a b : ↥(Gamma0 N)) (γ : Gam N) : conjGam N (a * b) γ = conjGam N b (conjGam N a γ) := by
   apply Subtype.ext
-  simp only [coe_conjGam, Subgroup.coe_mul, mul_inv_rev]
+  simp only [coe_conjGam, Subgroup.coe_mul]
   group
 
 theorem conjAct_mul (a b : ↥(Gamma0 N)) (f : cocycles₁ (A N ρ₀)) :

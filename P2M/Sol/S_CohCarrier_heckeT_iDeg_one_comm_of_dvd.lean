@@ -1,5 +1,11 @@
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_heckeT_iDeg_one_comm_of_dvd
 
 set_option autoImplicit false
@@ -26,9 +32,9 @@ theorem coe_slip (q : Quotient (QuotientGroup.rightRel S₂)) (γ : Γ) :
 
 theorem cls_rep_mul (x δ : Γ) : cls S₂ (rep S₂ (cls S₂ x) * δ) = cls S₂ (x * δ) := by
   apply Quotient.sound'
-  have h : QuotientGroup.rightRel S₂ (rep S₂ (cls S₂ x)) x := Quotient.exact' (by simp [rep, cls])
+  have h : QuotientGroup.rightRel S₂ (rep S₂ (cls S₂ x)) x := Quotient.exact' (by simp [rep])
   rw [QuotientGroup.rightRel_apply] at h ⊢
-  simpa [mul_assoc] using h
+  simpa using h
 
 noncomputable def mulRight (γ : Γ) : Quotient (QuotientGroup.rightRel S₂) ≃ Quotient (QuotientGroup.rightRel S₂) where
   toFun := Quotient.map' (· * γ) fun x y h => by
@@ -108,7 +114,7 @@ namespace IharaMintIdx
 theorem mul_inv_apply_01 (x y : SL(2, ℤ)) : (x * y⁻¹) 0 1 = -(x 0 0 * y 0 1) + x 0 1 * y 0 0 := by
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two,
     Matrix.mul_apply, Fin.sum_univ_two]
-  simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
+  simp only [Fin.isValue, Matrix.of_apply, Matrix.empty_val', Matrix.cons_val_fin_one,
     Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
 
@@ -212,7 +218,7 @@ theorem coe_iotaDeg_one_impl (γ : ↥(GammaH (N * q) ⊤)) :
     ((iotaDeg N (N * q) ⊤ ⊤ 1 h₁ γ : ↥(GammaH N ⊤)) : SL(2, ℤ)) = (γ : SL(2, ℤ)) := by
   refine Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [iotaDeg, conjLowerMat, Matrix.of_apply, Fin.isValue]
+    simp [iotaDeg, conjLowerMat, Fin.isValue]
 
 omit [NeZero N] [NeZero q] [NeZero (N * q)] in
 
@@ -225,7 +231,7 @@ theorem iotaDeg_one_conjL_eq (s : ↥(GammaHUpper (N * q) ⊤ q)) :
 omit [NeZero N] [NeZero q] [NeZero (N * q)] in
 theorem iotaDeg_one_mem_GammaHUpper_iff (z : ↥(GammaH (N * q) ⊤)) :
     iotaDeg N (N * q) ⊤ ⊤ 1 h₁ z ∈ GammaHUpper N ⊤ q ↔ z ∈ GammaHUpper (N * q) ⊤ q := by
-  simp only [GammaHUpper, Subgroup.mem_subgroupOf, mem_Gamma0Upper, coe_iotaDeg_one_impl h₁]
+  simp only [GammaHUpper, Subgroup.mem_subgroupOf, coe_iotaDeg_one_impl h₁]
 
 omit [NeZero N] [NeZero q] [NeZero (N * q)] in
 

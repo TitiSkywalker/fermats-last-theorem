@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelNFunctionField
-import Definitions.Def_ModularCurve_JqCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelNFunctionField
+public import Definitions.Def_ModularCurve_JqCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelN_exists_monic_eval_eq_zero_coeff_eq_aeval_inv_div_of_forall_valuation_le_one
 
 set_option autoImplicit false
@@ -108,11 +114,11 @@ theorem valinf_draft (M : ℕ) [NeZero M]
       rw [HahnSeries.coeff_single_mul_add, one_mul, show (0 : ℤ) = ((0 : ℕ) : ℤ) from rfl,
         HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map,
         PowerSeries.coeff_zero_eq_constantCoeff_apply, ModularCurve.constantCoeff_jNum, map_one]
-    simpa using h
+    exact h
   have hvj : 1 < Valued.v (E jK) := by
     by_contra h
     push Not at h
-    have h' : Valued.v (E jK) ≤ WithZero.exp (-(0 : ℤ)) := by simpa using h
+    have h' : Valued.v (E jK) ≤ WithZero.exp (-(0 : ℤ)) := h
     have := (LaurentSeries.valuation_le_iff_coeff_lt_eq_zero ℂ).mp h' (-(M : ℤ))
       (by have := NeZero.ne M; omega)
     rw [hcoeff] at this
@@ -190,7 +196,7 @@ theorem N3Prep.exists_monic_eval_eq_zero_coeff_mem_fixedField
     have hmap : (∏ h : H, (X - C ((h : K ≃ₐ[F] K) z))).map (g : K →+* K) =
         ∏ h : H, (X - C ((h : K ≃ₐ[F] K) z)) := by
       rw [Polynomial.map_prod]
-      simp only [Polynomial.map_sub, Polynomial.map_X, Polynomial.map_C, RingHom.coe_coe]
+      simp only [Polynomial.map_sub, Polynomial.map_X, Polynomial.map_C]
       exact Fintype.prod_bijective (fun h : H => (⟨g, hg⟩ : H) * h) (Group.mulLeft_bijective _)
         _ _ fun h => rfl
     have := congrArg (fun P : K[X] => P.coeff i) hmap

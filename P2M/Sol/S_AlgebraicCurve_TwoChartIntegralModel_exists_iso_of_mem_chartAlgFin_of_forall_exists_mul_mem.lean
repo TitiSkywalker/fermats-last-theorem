@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_hom_of_mem_chartAlgFin_of_forall_pow_mul_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_hom_of_mem_chartAlgFin_of_forall_pow_mul_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_iso_of_mem_chartAlgFin_of_forall_exists_mul_mem
 
 set_option autoImplicit false
@@ -73,7 +78,7 @@ theorem exists_uniform [Algebra.FiniteType R (chartAlgInf R F j')]
       exact mul_mem hm hn
   obtain ⟨a, ha, hsa⟩ := hs1
   refine ⟨⟨sF, hsA⟩, ⟨⟨a, ha⟩, Subtype.ext ?_⟩, fun y hy => hall ⟨y, hy⟩⟩
-  simpa using hsa
+  exact hsa
 
 omit [Fact (j' ≠ 0)] in
 

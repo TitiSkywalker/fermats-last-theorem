@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_Hopf_exists_forall_comp_transition_surjective_ker_eq_torsionIdeal
 
 set_option autoImplicit false
@@ -163,7 +169,7 @@ theorem ker_T (v : ℕ) : ∀ w,
       exact Ideal.zero_mem _
     rw [h0]
     ext a
-    simp [RingHom.mem_ker]
+    simp
   | w + 1 => by
     rw [T_succ]
     have hcomp : RingHom.ker ((G.T v w).comp (G.transition (v + w))) =

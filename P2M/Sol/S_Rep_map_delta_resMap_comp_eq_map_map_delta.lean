@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_RelationModule
-import Definitions.Def_GroupCohomology_RelationModuleRes
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_RelationModule
+public import Definitions.Def_GroupCohomology_RelationModuleRes
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_map_delta_resMap_comp_eq_map_map_delta
 
 set_option autoImplicit false
@@ -77,7 +83,7 @@ theorem solution {G G' : Type} [Group G] [Group G'] [Fintype G] [Fintype G']
 
   have e₁ := congrArg (fun F => F.hom ((groupCohomology.map π (𝟙 (Rep.res π B)) 1).hom y)) n₁
   have e₂ := congrArg (fun F => F.hom y) n₂
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at e₁ e₂
+  simp only [LinearMap.comp_apply] at e₁ e₂
   rw [show ((cochainsFunctor ℤ G').mapShortComplex.map ρ₁).τ₃ = 𝟙 _ from (cochainsFunctor ℤ G').map_id _] at e₁
   erw [HomologicalComplex.homologyMap_id] at e₁
   erw [ModuleCat.id_apply] at e₁
@@ -93,5 +99,5 @@ theorem solution {G G' : Type} [Group G] [Group G'] [Fintype G] [Fintype G']
     rw [← groupCohomology.map_comp, ← groupCohomology.map_comp]
     rfl
   have := congrArg (fun F => F.hom ((δ hX 1 2 rfl).hom y)) hmaps
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at this
+  simp only [LinearMap.comp_apply] at this
   exact this

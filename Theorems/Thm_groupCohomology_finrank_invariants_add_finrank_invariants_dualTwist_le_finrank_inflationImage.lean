@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_LocallyConstantClasses
-import Definitions.Def_GroupCohomology_Selmer
-import Definitions.Def_GroupCohomology_TateTwist
-import P2M.Util
-import P2M.Sol.S_groupCohomology_finrank_invariants_add_finrank_invariants_dualTwist_le_finrank_inflationImage
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_LocallyConstantClasses
+public import Definitions.Def_GroupCohomology_Selmer
+public import Definitions.Def_GroupCohomology_TateTwist
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_finrank_invariants_add_finrank_invariants_dualTwist_le_finrank_inflationImage
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory Module groupCohomology

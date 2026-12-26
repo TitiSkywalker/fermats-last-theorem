@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_forall_isUnit_polynomialEval2_comap_of_residuallyNonconstant
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem isUnit_of_isUnit_incl (F₀ : Subfield F) (O : ValuationSubring F)
   obtain ⟨u, hu⟩ := hy
   have hy0 : ((y : ↥F₀) : F) ≠ 0 := by
     intro h
-    have : (incl F₀ O y : ↥O) = 0 := Subtype.ext (by simpa using h)
+    have : (incl F₀ O y : ↥O) = 0 := Subtype.ext (h)
     rw [← hu] at this
     exact u.ne_zero this
 
@@ -34,14 +40,14 @@ theorem isUnit_of_isUnit_incl (F₀ : Subfield F) (O : ValuationSubring F)
     have h1 : ((u⁻¹ : (↥O)ˣ) : ↥O) * (incl F₀ O y) = 1 := by rw [← hu, Units.inv_mul]
     have h2 : (((u⁻¹ : (↥O)ˣ) : ↥O) : F) * ((y : ↥F₀) : F) = 1 := by
       have := congrArg (fun z : ↥O => (z : F)) h1
-      simpa using this
+      exact this
     have h3 : (((u⁻¹ : (↥O)ˣ) : ↥O) : F) = ((y : ↥F₀) : F)⁻¹ :=
       eq_inv_of_mul_eq_one_left h2
     rw [← h3]
     exact ((u⁻¹ : (↥O)ˣ) : ↥O).2
   have hinv : (y : ↥F₀)⁻¹ ∈ O.comap F₀.subtype := by
     rw [ValuationSubring.mem_comap]
-    simpa using hinvO
+    exact hinvO
   refine IsUnit.of_mul_eq_one (⟨(y : ↥F₀)⁻¹, hinv⟩ : ↥(O.comap F₀.subtype)) ?_
   apply Subtype.ext
   change (y : ↥F₀) * (y : ↥F₀)⁻¹ = 1
@@ -231,7 +237,7 @@ theorem solution
     refine ⟨Q₁.map ψE, ?_, ?_⟩
     · intro h0
       have := congrArg (fun R => R.coeff i₀) h0
-      simp only [Polynomial.coeff_map, hQ₁i₀, map_one, Polynomial.coeff_zero] at this
+      simp only [Polynomial.coeff_map, hQ₁i₀, Polynomial.coeff_zero] at this
       exact one_ne_zero this
     · rw [Polynomial.aeval_def, Polynomial.eval₂_map, hψE]
       change Q₁.eval₂ (res.comp (incl F₀ O)) (res x) = 0
@@ -258,7 +264,7 @@ theorem solution
     refine ⟨p.map φk, ?_, ?_⟩
     · intro h0
       have h1 := congrArg (fun R => ((R.coeff i : ↥k) : κ)) h0
-      simp only [Polynomial.coeff_map, hφk_coe, Polynomial.coeff_zero, ZeroMemClass.coe_zero] at h1
+      simp only [Polynomial.coeff_map, Polynomial.coeff_zero, ZeroMemClass.coe_zero] at h1
       obtain ⟨u, hu⟩ := hi
       have : IsUnit (φ (p.coeff i)) := by rw [← hu]; exact (Units.map (φ : A₀ →* κ) u).isUnit
       exact this.ne_zero h1

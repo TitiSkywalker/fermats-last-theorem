@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FreyPackage_LevelRaising
-import Definitions.Def_FreyPackage_GaloisRep
-import Definitions.Def_GaloisRep_GlobalUnramifiedAt
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_HeckeInputsAll
-import Definitions.Def_ModularCurve_MazurPrincipleCore
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FreyPackage_LevelRaising
+public import Definitions.Def_FreyPackage_GaloisRep
+public import Definitions.Def_GaloisRep_GlobalUnramifiedAt
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ModularCurve_HeckeInputsAll
+public import Definitions.Def_ModularCurve_MazurPrincipleCore
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

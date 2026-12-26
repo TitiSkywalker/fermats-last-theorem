@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PDPairing
-import Definitions.Def_ModularCurve_PeriodTransfer
-import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PDPairing
+public import Definitions.Def_ModularCurve_PeriodTransfer
+public import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CupPairing_cuspSum_comp_eq_of_conjRel
 
 set_option autoImplicit false
@@ -152,18 +157,18 @@ theorem eq_T_zpow_of_commute (B : SL(2, ℤ)) (a : ℤ) (ha : a ≠ 0)
     rw [ModularGroup.coe_T_zpow]
     ext i j
     fin_cases i <;> fin_cases j
-    · simpa using h1
+    · exact h1
     · simp
-    · simpa using hc0
+    · exact hc0
     · simpa [hdiag] using h1
   · refine ⟨-(B 0 1), Or.inr ?_⟩
     apply Subtype.ext
     rw [Matrix.SpecialLinearGroup.coe_neg, ModularGroup.coe_T_zpow]
     ext i j
     fin_cases i <;> fin_cases j
-    · simpa using h1
+    · exact h1
     · simp
-    · simpa using hc0
+    · exact hc0
     · simpa [hdiag] using h1
 
 theorem frame_unique (z z₂ : SL(2, ℤ)) (h h₂ : ℤ) (hh : h ≠ 0)
@@ -180,7 +185,7 @@ theorem frame_unique (z z₂ : SL(2, ℤ)) (h h₂ : ℤ) (hh : h ≠ 0)
   have h00 := congrFun (congrFun hm 0) 0
   have h01 := congrFun (congrFun hm 0) 1
   have h11 := congrFun (congrFun hm 1) 1
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h01 h11
+  simp [Matrix.mul_apply] at h00 h01 h11
 
   have hc0 : β 1 0 = 0 := h11.resolve_right hh
   have hdet := Matrix.SpecialLinearGroup.det_coe β
@@ -202,10 +207,10 @@ theorem frame_unique (z z₂ : SL(2, ℤ)) (h h₂ : ℤ) (hh : h ≠ 0)
       rw [ModularGroup.coe_T_zpow]
       ext i j
       fin_cases i <;> fin_cases j
-      · simpa using h1
+      · exact h1
       · simp
-      · simpa using hc0
-      · simpa using h4
+      · exact hc0
+      · exact h4
     rw [← hβT, hβ, inv_mul_cancel_right]
   · have h4 : β 1 1 = -1 := by
       rw [h1] at hdet'
@@ -220,10 +225,10 @@ theorem frame_unique (z z₂ : SL(2, ℤ)) (h h₂ : ℤ) (hh : h ≠ 0)
       rw [Matrix.SpecialLinearGroup.coe_neg, ModularGroup.coe_T_zpow]
       ext i j
       fin_cases i <;> fin_cases j
-      · simpa using h1
+      · exact h1
       · simp
-      · simpa using hc0
-      · simpa using h4
+      · exact hc0
+      · exact h4
     rw [← neg_mul, ← hβT, hβ, inv_mul_cancel_right]
 
 theorem frame_eq_of_commute (z y : SL(2, ℤ)) (a b : ℤ) (ha : a ≠ 0) (hb : b ≠ 0)
@@ -290,7 +295,7 @@ theorem inv_mul_J (g : GL (Fin 2) ℝ) :
     smul_mul_assoc]
   congr 1
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [J, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [J, Matrix.mul_apply]
 
 theorem posPar_conj_iff (g : GL (Fin 2) ℝ) (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℝ).det)
     (M : Matrix (Fin 2) (Fin 2) ℝ) :
@@ -345,9 +350,9 @@ theorem posPar_T_zpow_iff (h : ℤ) :
     intro v
     have : (!![1, (h : ℝ); 0, 1] - 1) * J = !![(h : ℝ), 0; 0, 0] := by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [J, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+      fin_cases i <;> fin_cases j <;> simp [J, Matrix.mul_apply, Fin.sum_univ_two]
     rw [this]
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    simp [dotProduct, Fin.sum_univ_two]
     ring
   unfold PosPar
   rw [hmat]
@@ -412,7 +417,7 @@ theorem conjRel_neg_one : conjRel g (-1) (-1) := by
   unfold conjRel
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, coe_mapGL]
-  simp [Matrix.map_neg, Matrix.map_one]
+  simp [Matrix.map_neg]
 
 end ConjRel
 
@@ -541,7 +546,7 @@ theorem frame_rel_of_mem_orbit {z₁ z₂ : SL(2, ℤ)}
         ((frame Γ' Γ'' g e hg he z₁ : SL(2, ℤ)) : SL(2, ℤ) ⧸ Γ'') := by
   obtain ⟨n, δ, hδ, rfl⟩ := exists_of_mem_orbit Γ' h
   refine frame_rel Γ' Γ'' hneg g e hg he ⟨δ, hδ⟩ (Subtype.ext ?_)
-  simp only [coe_genΔ, Subgroup.coe_mul, Subgroup.coe_inv]
+  simp only [coe_genΔ, Subgroup.coe_inv]
   exact gen_T_zpow_mul Γ' z₁ δ hδ n
 
 include hg he hneg in
@@ -636,7 +641,7 @@ theorem Ψ_surjective : Function.Surjective (Ψ Γ' Γ'' g e hg he) := by
     simp only [Subgroup.coe_mul, coe_genΔ, gen, hu'eq]
     group
   have hcomm'' := congrArg (fun γ : Γ' => ((e γ : Γ'') : SL(2, ℤ))) hcomm'
-  simp only [map_mul, Subgroup.coe_mul, hu', MulEquiv.apply_symm_apply, coe_genΔ, gen,
+  simp only [map_mul, Subgroup.coe_mul, hu', MulEquiv.apply_symm_apply, gen,
     e_genΔ Γ' Γ'' g e hg he] at hcomm''
   obtain ⟨m, hm⟩ := frame_eq_of_commute z'' f _ k
     (by exact_mod_cast width_ne_zero Γ'' _) (kexp_pos Γ' Γ'' g e hg he z').ne' hcomm''.symm
@@ -687,7 +692,7 @@ theorem e_genΔ_eq_genΔ_frame (z₁ : SL(2, ℤ)) :
     rw [map_mul e p' (genΔ Γ' z₁), map_mul e (genΔ Γ' z₁) p', Subgroup.coe_mul, Subgroup.coe_mul]
     exact hcomm''
   have hcommSL := congrArg (fun γ : Γ' => (γ : SL(2, ℤ))) hcomm'
-  simp only [Subgroup.coe_mul, coe_genΔ, gen, hp'eq] at hcommSL
+  simp only [Subgroup.coe_mul, gen, hp'eq] at hcommSL
   obtain ⟨n, hn⟩ := frame_eq_of_commute z₁ y _ b (by exact_mod_cast width_ne_zero Γ' _) hb hcommSL.symm
 
   have hp'z : (p' : SL(2, ℤ)) = z₁⁻¹ * ModularGroup.T ^ b * z₁ := by
@@ -731,7 +736,7 @@ theorem F_e_cuspGen (F : Γ'' → ℚ)
   obtain ⟨n, δ, hδ, hout⟩ := exists_of_mem_orbit Γ'' horb
   have hgen : genΔ Γ'' (Ψ Γ' Γ'' g e hg he Q').out.out = (⟨δ, hδ⟩ : Γ'')⁻¹ * genΔ Γ'' f₁ * ⟨δ, hδ⟩ := by
     apply Subtype.ext
-    simp only [coe_genΔ, Subgroup.coe_mul, Subgroup.coe_inv, hout]
+    simp only [coe_genΔ, Subgroup.coe_inv, hout]
     exact gen_T_zpow_mul Γ'' f₁ δ hδ n
   rw [hgen]
   have := hF (genΔ Γ'' f₁) (⟨δ, hδ⟩ : Γ'')⁻¹ (trace_gen_sq Γ'' f₁)

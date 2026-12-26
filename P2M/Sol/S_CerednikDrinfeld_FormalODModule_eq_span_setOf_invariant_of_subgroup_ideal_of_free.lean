@@ -1,15 +1,18 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_hopfAlgebra_ker_eq_of_subgroup_ideal
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_levelCoaction_of_subgroup_ideal_of_ne_zero
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_sub_mem_and_firstOrder_invariant
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_mem_pow_and_invariant_succ
-import Theorems.Thm_MvPowerSeries_mem_span_image_subst_inr_of_forall_adicEval_eq_zero_of_surjective
-import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_hopfAlgebra_ker_eq_of_subgroup_ideal
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_levelCoaction_of_subgroup_ideal_of_ne_zero
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_sub_mem_and_firstOrder_invariant
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_mem_pow_and_invariant_succ
+public import Theorems.Thm_MvPowerSeries_mem_span_image_subst_inr_of_forall_adicEval_eq_zero_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_eq_span_setOf_invariant_of_subgroup_ideal_of_free
 
 set_option autoImplicit false
@@ -73,7 +76,7 @@ theorem coeff_trunc'_ne_zero_le (q : ℕ) (G : MvPowerSeries σ B) (d : σ →�
     ∀ j, d j ≤ q := by
   rw [MvPolynomial.mem_support_iff, MvPowerSeries.coeff_trunc'] at hd
   split_ifs at hd with h
-  · intro j; have := h j; simpa using this
+  · intro j; have := h j; exact this
   · exact absurd rfl hd
 
 theorem moduleFinite_quotient_of_X_pow_mem (J : Ideal (MvPowerSeries σ B)) (q : ℕ)
@@ -182,7 +185,7 @@ theorem eq_adicEval_of_X_pow_mem_ker {B : Type} [CommRing B] {S : Type} [CommRin
     θ G = MvFormalGroup.adicEval (⊥ : Ideal S) (fun i => θ (MvPowerSeries.X i)) G := by
   obtain ⟨N, hN⟩ := hθ
   exact MvFormalGroup.algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical (⊥ : Ideal S) θ
-    (fun s => ⟨N, by simpa [RingHom.mem_ker, map_pow] using hN s⟩) G
+    (fun s => ⟨N, by simpa [map_pow] using hN s⟩) G
 
 section Calculus
 
@@ -203,7 +206,7 @@ theorem wpt_nil {S L : Type} [CommRing S] [Algebra B S] [CommRing L] [Algebra B 
   rintro (j | j)
   · obtain ⟨n, hn⟩ := ha j
     refine ⟨n, ?_⟩
-    simp [wpt, Algebra.TensorProduct.tmul_pow, hn]
+    simp [wpt, hn]
   · obtain ⟨n, hn⟩ := hb j
     refine ⟨n, ?_⟩
     simp [wpt, Algebra.TensorProduct.tmul_pow, hn]
@@ -340,7 +343,7 @@ theorem inv_of_inv_of_le (p : ℕ) [Fact p.Prime] (X : FormalODModule p B) (I : 
   have key := congrArg (Algebra.TensorProduct.map pr (AlgHom.id B L)) hg
   rw [hδf M hM] at key
   erw [map_adicEval_ptF X.F pr (nil_mk_pow I hq M) hπnil] at key
-  simp only [Algebra.TensorProduct.map_tmul, hpr, map_one] at key
+  simp only [hpr, map_one] at key
   rw [hδf N hN]
   exact key
 
@@ -381,7 +384,7 @@ theorem clause_of_forall_inv (p : ℕ) [Fact p.Prime] (X : FormalODModule p B) (
   have key := congrArg (Algebra.TensorProduct.map ρ (AlgHom.id B L)) (hinv (n + 1) (Nat.succ_ne_zero n))
   rw [hδf (n + 1) (Nat.succ_ne_zero n)] at key
   erw [map_adicEval_ptF X.F ρ (nil_mk_pow I hq (n + 1)) hπnil] at key
-  simp only [Algebra.TensorProduct.map_tmul, hρ, map_one] at key
+  simp only [hρ, map_one] at key
   have e1 := eq_adicEval_of_X_pow_mem_ker (Ideal.Quotient.mkₐ B (augX B ^ (n + 1)))
     ⟨n + 1, fun i => by
       rw [RingHom.mem_ker]

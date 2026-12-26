@@ -1,14 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Tactic.LinearCombination
-import Theorems.Thm_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Theorems.Thm_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_linearDependent_string_of_gl2Complex_whittaker_system_of_moderateGrowth
 
 set_option autoImplicit false
@@ -99,7 +97,7 @@ private theorem scale_derivs {F : ℝ → ℂ} {c : ℝ} (hc : 0 < c)
   have hd1 : ∀ Y : ℝ, 0 < Y → HasDerivAt (fun Y => F (Y / c)) ((c⁻¹ : ℂ) * deriv F (Y / c)) Y := by
     intro Y hY
     have h := ((hF.differentiableAt (Ioi_mem_nhds (hpos hY))).hasDerivAt).scomp Y (hdiv Y)
-    simp [Complex.real_smul] at h
+    simp at h
     exact h
   have hderiv : ∀ Y : ℝ, 0 < Y → deriv (fun Y => F (Y / c)) Y = (c⁻¹ : ℂ) * deriv F (Y / c) :=
     fun Y hY => (hd1 Y hY).deriv
@@ -108,7 +106,7 @@ private theorem scale_derivs {F : ℝ → ℂ} {c : ℝ} (hc : 0 < c)
     intro Y hY
     have h := ((hF'.differentiableAt (Ioi_mem_nhds (hpos hY))).hasDerivAt).scomp Y (hdiv Y)
     have h' : HasDerivAt (fun Y => deriv F (Y / c)) ((c⁻¹ : ℂ) * deriv (deriv F) (Y / c)) Y := by
-      simp [Complex.real_smul] at h
+      simp at h
       exact h
     exact h'.const_mul _
   refine ⟨fun Y hY => (hd1 Y hY).differentiableAt.differentiableWithinAt, ?_, hderiv, ?_⟩

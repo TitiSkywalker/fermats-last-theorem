@@ -1,6 +1,11 @@
-import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import P2M.Util
+module
+public import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_FiniteAdeleRing_exists_sub_algebraMap_mem_adicCompletionIntegers
 
 set_option autoImplicit false
@@ -145,7 +150,7 @@ theorem exists_sub_algebraMap_mem_adicCompletionIntegers (a : FiniteAdeleRing A 
 
   have hsupp : {v : HeightOneSpectrum A | v.intValuation d < 1}.Finite := by
     have h := Ideal.finite_factors (I := Ideal.span {d})
-      (by simpa [Ideal.span_singleton_eq_bot] using hd0)
+      (by simpa using hd0)
     refine h.subset fun v hv ↦ ?_
     rw [Set.mem_setOf_eq, intValuation_lt_one_iff_mem] at hv
     exact (Ideal.dvd_span_singleton).mpr hv
@@ -168,7 +173,7 @@ theorem exists_sub_algebraMap_mem_adicCompletionIntegers (a : FiniteAdeleRing A 
     by_cases hv : v.intValuation d < 1
     ·
       have h := hc v (hsupp.mem_toFinset.mpr hv)
-      simp only [id_eq, Units.val_mk0] at h
+      simp only [id_eq] at h
       rw [valuedAdicCompletion_eq_valuation, valuation_of_algebraMap]
       calc Valued.v ((d : v.adicCompletion K) * a v - ((c : A) : v.adicCompletion K))
           = Valued.v (((c : A) : v.adicCompletion K) - (d : v.adicCompletion K) * a v) := by
@@ -213,5 +218,4 @@ theorem solution
     {A : Type*} (K : Type*) [CommRing A] [IsDedekindDomain A] [Field K] [Algebra A K]
     [IsFractionRing A K] (a : IsDedekindDomain.FiniteAdeleRing A K) :
     ∃ x : K, ∀ v : IsDedekindDomain.HeightOneSpectrum A,
-      a v - algebraMap K (v.adicCompletion K) x ∈ v.adicCompletionIntegers K := by
-  exact M4aP1R.Approx.exists_sub_algebraMap_mem_adicCompletionIntegers_impl K a
+      a v - algebraMap K (v.adicCompletion K) x ∈ v.adicCompletionIntegers K := M4aP1R.Approx.exists_sub_algebraMap_mem_adicCompletionIntegers_impl K a

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_Mathlib_Algebra_IsDirectLimit
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_AlgebraicGeometry_exists_algEquiv_sections_pullback_fst_preimage_tensor_of_isAffineOpen
-import Theorems.Thm_Algebra_TensorProduct_isDirectLimit_map_of_isDirectLimit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_Algebra_IsDirectLimit
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_AlgebraicGeometry_exists_algEquiv_sections_pullback_fst_preimage_tensor_of_isAffineOpen
+public import Theorems.Thm_Algebra_TensorProduct_isDirectLimit_map_of_isDirectLimit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_iSup_preimage_eq_top_of_isDirectLimit
 
 set_option autoImplicit false
@@ -124,7 +129,7 @@ theorem solution
     exact (Algebra.TensorProduct.comm_comp_map_apply _ _ _).symm
 
   obtain ⟨S, hSfin, htop⟩ := (isCompact_iff_finite_and_eq_biUnion_affineOpens (U := (⊤ : X.Opens))).1
-    (by simpa using isCompact_univ)
+    (isCompact_univ)
   haveI : Finite ↥S := hSfin.to_subtype
   have hcov' : ⨆ k, (Limits.pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) R)))) ⁻¹ᵁ W k = ⊤ := hcov
   haveI : IsAffineHom (Limits.pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) R)))) := MorphismProperty.pullback_fst _ _ inferInstance

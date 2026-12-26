@@ -1,7 +1,12 @@
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_NumberField_denseRange_algebraMap_adicCompletion_pi_prod_infinitePlace_pi
-import P2M.Util
+module
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_NumberField_AdelicLevel
+public import Theorems.Thm_NumberField_denseRange_algebraMap_adicCompletion_pi_prod_infinitePlace_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCharacter_eq_of_forall_apply_localUnit_uniformizerUnit_eq
 
 set_option autoImplicit false

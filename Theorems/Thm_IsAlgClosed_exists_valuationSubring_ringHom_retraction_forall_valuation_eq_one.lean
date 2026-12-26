@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_IsAlgClosed_exists_valuationSubring_ringHom_retraction_forall_valuation_eq_one
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_IsAlgClosed_exists_valuationSubring_ringHom_retraction_forall_valuation_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem IsAlgClosed.exists_valuationSubring_ringHom_retraction_forall_valuation_eq_one
     (K E : Type*) [Field K] [Field E] [Algebra K E] [IsAlgClosed K]

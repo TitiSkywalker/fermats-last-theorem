@@ -1,10 +1,13 @@
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import P2M.Util
+module
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_forall_cpow_mul_eval_eq_of_forall_lt_re
 
 theorem solution
@@ -41,5 +44,5 @@ theorem solution
   have hzero := han.eqOn_of_preconnected_of_eventuallyEq analyticOnNhd_const isPreconnected_univ (Set.mem_univ z₀) hev
   intro u
   have := hzero (Set.mem_univ u)
-  simp only [hf] at this
+  simp only at this
   exact sub_eq_zero.1 this

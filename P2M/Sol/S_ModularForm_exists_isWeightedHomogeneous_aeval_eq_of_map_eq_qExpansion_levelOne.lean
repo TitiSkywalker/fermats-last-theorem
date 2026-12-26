@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
-import Theorems.Thm_ModularCurve_qExpansion_E6_eq_map_mk
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
+public import Theorems.Thm_ModularCurve_qExpansion_E6_eq_map_mk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_isWeightedHomogeneous_aeval_eq_of_map_eq_qExpansion_levelOne
 
 set_option autoImplicit false
@@ -78,19 +83,19 @@ lemma qExpansion_discriminant :
     rw [← h1, smul_smul, inv_mul_cancel₀ (by norm_num), one_smul]
   rw [h2, qExpansion_E4, qExpansion_E6, dQ, map_mul, PowerSeries.map_C, map_sub, map_pow, map_pow]
   ext n
-  simp [PowerSeries.coeff_C_mul]
+  simp
 
 lemma coeff_zero_e4Q : PowerSeries.coeff 0 e4Q = 1 := by
-  simp [e4Q, e4, PowerSeries.coeff_mk]
+  simp [e4Q, e4]
 
 lemma coeff_zero_e6Q : PowerSeries.coeff 0 e6Q = 1 := by
-  simp [e6Q, e6, PowerSeries.coeff_mk]
+  simp [e6Q, e6]
 
 lemma coeff_one_e4Q : PowerSeries.coeff 1 e4Q = 240 := by
-  simp [e4Q, e4, PowerSeries.coeff_mk]
+  simp [e4Q, e4]
 
 lemma coeff_one_e6Q : PowerSeries.coeff 1 e6Q = -504 := by
-  simp [e6Q, e6, PowerSeries.coeff_mk]
+  simp [e6Q, e6]
 
 lemma constantCoeff_e4Q : PowerSeries.constantCoeff e4Q = 1 := by
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply]; exact coeff_zero_e4Q
@@ -134,7 +139,7 @@ lemma iso_monomial (r : ℚ) (a b : ℕ) :
   have h1 := (MvPolynomial.isWeightedHomogeneous_X ℚ 𝔴 (1 : Fin 2)).pow b
   have h := (h0.mul h1).C_mul r
   convert h using 1
-  simp [smul_eq_mul, mul_comm]
+  simp [mul_comm]
 
 lemma iso_delta :
     (MvPolynomial.C ((1728 : ℚ)⁻¹) * (MvPolynomial.X 0 ^ 3 - MvPolynomial.X 1 ^ 2) :
@@ -163,7 +168,7 @@ lemma ev_X0 : ev (MvPolynomial.X 0) = e4Q := by simp [ev]
 
 lemma ev_X1 : ev (MvPolynomial.X 1) = e6Q := by simp [ev]
 
-lemma ev_C (r : ℚ) : ev (MvPolynomial.C r) = PowerSeries.C r := by simp [ev]
+lemma ev_C (r : ℚ) : ev (MvPolynomial.C r) = PowerSeries.C r := by simp
 
 lemma ev_monomial (t : ℚ) (a b : ℕ) :
     ev (MvPolynomial.C t * (MvPolynomial.X 0 ^ a * MvPolynomial.X 1 ^ b)) =

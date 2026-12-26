@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ofReal_mul_inf_twistedCentralizer_detBand_eq_twistedCentralizer_detShell_of_weilConst
 
 set_option autoImplicit false
@@ -81,7 +87,7 @@ theorem entries_of_twRel_D0 (c : ℝ) (hc : c ≠ 0) (t : GL (Fin 2) ℂ) (ht : 
   have h00 := congrFun (congrFun hm 0) 0
   have h10 := congrFun (congrFun hm 1) 0
   simp only [Matrix.mul_apply, Fin.sum_univ_two, cjGL_apply] at h00 h10
-  simp [Matrix.of_apply] at h00 h10
+  simp at h00 h10
   exact ⟨by rw [h00], by rw [h10]⟩
 
 theorem det_of_twRel_D0 (c : ℝ) (hc : c ≠ 0) (t : GL (Fin 2) ℂ) (ht : TwRel (D0 c hc) t) :
@@ -132,7 +138,7 @@ theorem normEq (i j : Fin 2) :
       if i = j then (c : ℂ) else 0 := by
   have h := congrFun (congrFun hD i) j
   rw [Units.val_mul, Matrix.mul_apply, cjGL_val] at h
-  simp only [Matrix.map_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_ite, mul_one, mul_zero] at h
+  simp only [Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_ite, mul_one, mul_zero] at h
   exact h
 
 include hc hD in
@@ -162,10 +168,10 @@ theorem conj_eq : D * cjGL (xD c hc D hD) = xD c hc D hD * D0 c hc.ne := by
   have h00 := normEq c D hD 0 0
   have h10 := normEq c D hD 1 0
   rw [Fin.sum_univ_two] at h00 h10
-  simp only [if_pos, if_neg, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, not_false_eq_true, reduceIte] at h00 h10
+  simp only [if_pos, if_neg, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, not_false_eq_true] at h00 h10
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply]
+    simp [Matrix.mul_apply, Matrix.map_apply]
   · exact h00
   · exact h10
 
@@ -217,7 +223,7 @@ def ρr : TT ≃+* ℂ :=
   @AlgEquiv.toRingEquiv ℝ (ℂ ⊗[ℝ] ℝ) ℂ _ _ _ Algebra.TensorProduct.leftAlgebra _ (Algebra.TensorProduct.rid ℝ ℝ ℂ)
 
 theorem ρr_tmul (z : ℂ) (s : ℝ) : ρr (z ⊗ₜ s) = (s : ℂ) * z := by
-  simp [ρr, Algebra.TensorProduct.rid_tmul, Algebra.smul_def]
+  simp [ρr, Algebra.TensorProduct.rid_tmul]
 
 theorem ρr_symm_apply (z : ℂ) : ρr.symm z = z ⊗ₜ 1 := by
   simp [ρr]
@@ -294,8 +300,7 @@ theorem ρr_sigma (e : TT) :
   | zero => simp
   | tmul z s =>
       rw [AutomorphicForm.sigmaTensor]
-      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq,
-        ρr_tmul]
+      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, ρr_tmul]
       simp [Complex.conj_ofReal]
   | add x y hx hy => simp only [map_add, hx, hy]
 
@@ -327,7 +332,7 @@ theorem band_iff (e : TT) :
   constructor
   · rintro ⟨d, hd, rfl⟩
     rw [ρr_one_tmul]
-    exact ⟨Complex.ofReal_im d, by simpa using hd⟩
+    exact ⟨Complex.ofReal_im d, hd⟩
   · rintro ⟨him, hre⟩
     refine ⟨(ρr e).re, hre, ?_⟩
     apply ρr.injective
@@ -371,8 +376,7 @@ theorem det_toTensorGL_scalar (a : ℝˣ) :
       Matrix (Fin 2) (Fin 2) TT) = ((1 : ℂ) ⊗ₜ[ℝ] ((a : ℝ) ^ 2) : TT) := by
   rw [Matrix.det_fin_two, toTensorGL_apply, toTensorGL_apply, toTensorGL_apply, toTensorGL_apply,
     Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
-  simp only [Matrix.diagonal_apply_eq, Matrix.diagonal_apply_ne _ (by decide : (0 : Fin 2) ≠ 1),
-    Matrix.diagonal_apply_ne _ (by decide : (1 : Fin 2) ≠ 0), TensorProduct.tmul_zero, mul_zero, sub_zero,
+  simp only [Matrix.diagonal_apply_eq, Matrix.diagonal_apply_ne _ (by decide : (1 : Fin 2) ≠ 0), TensorProduct.tmul_zero, mul_zero, sub_zero,
     Algebra.TensorProduct.tmul_mul_tmul, one_mul, sq]
 
 def Shell (c : ℝ) : Set (ℂ × ℂ) := {p | ‖p.1‖ ^ 2 - c * ‖p.2‖ ^ 2 ∈ Set.Icc (1 : ℝ) (Real.exp 2)}
@@ -383,13 +387,13 @@ theorem isCompact_Shell (c : ℝ) (hc : c < 0) : IsCompact (Shell c) := by
   · exact isClosed_Icc.preimage (by fun_prop)
   · refine (Metric.isBounded_closedBall (x := (0 : ℂ × ℂ)) (r := max (Real.exp 1) (Real.sqrt (Real.exp 2 / -c)))).subset ?_
     intro p hp
-    simp only [Shell, Set.mem_setOf_eq, Set.mem_Icc] at hp
+    simp only [Shell, Set.mem_setOf_eq] at hp
     rw [Metric.mem_closedBall, dist_zero_right, Prod.norm_def, max_le_iff]
     have hc' : 0 < -c := by linarith
     have ha : ‖p.1‖ ^ 2 ≤ Real.exp 2 := by nlinarith [norm_nonneg p.2, sq_nonneg ‖p.2‖, hp.2]
     have he : ‖p.2‖ ^ 2 ≤ Real.exp 2 / -c := by
       rw [div_eq_mul_inv, le_mul_inv_iff₀ hc']
-      nlinarith [sq_nonneg ‖p.1‖, hp.2]
+      linarith [sq_nonneg ‖p.1‖, hp.2]
     constructor
     · refine le_trans ?_ (le_max_left _ _)
       rw [← Real.sqrt_sq (norm_nonneg p.1), show Real.exp 1 = Real.sqrt (Real.exp 2) by
@@ -479,7 +483,7 @@ theorem solution
 
   have hN : AutomorphicForm.normString ℝ ℂ ℝ Complex.conjAe δ = δ * AutomorphicForm.sigmaGL ℝ ℂ ℝ Complex.conjAe δ := by
     rw [AutomorphicForm.normString, Complex.finrank_real_complex]
-    simp [List.range_succ, Function.iterate_zero]
+    simp [List.range_succ]
   have hδ' : δ * AutomorphicForm.sigmaGL ℝ ℂ ℝ Complex.conjAe δ =
       y * AutomorphicForm.toTensorGL ℝ ℂ ℝ (Matrix.GeneralLinearGroup.scalar (Fin 2) c) * y⁻¹ := by
     rw [AutomorphicForm.IsNormConjugator, hN] at hδ

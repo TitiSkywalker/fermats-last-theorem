@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_HeckeGalois_EichlerShimura
+module
+public import Mathlib
+public import Definitions.Def_HeckeGalois_EichlerShimura
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +18,7 @@ def eisensteinEval (N : ℕ) : HeckeAlg →ₐ[ℤ] ℤ :=
 
 @[simp] lemma eisensteinEval_heckeGen (N : ℕ) (ℓ : Nat.Primes) :
     eisensteinEval N (heckeGen ℓ) = eisensteinSystem N ℓ := by
-  simp [eisensteinEval, heckeGen]
+  simp [eisensteinEval]
 
 def eisensteinMaximalIdeal (N p : ℕ) : Ideal HeckeAlg :=
   Ideal.comap (eisensteinEval N) (Ideal.span {(p : ℤ)})

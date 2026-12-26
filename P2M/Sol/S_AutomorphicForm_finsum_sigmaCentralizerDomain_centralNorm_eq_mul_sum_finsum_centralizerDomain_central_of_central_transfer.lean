@@ -1,22 +1,22 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
-import Theorems.Thm_NumberField_AdelicHaar_exists_measure_fundamentalDomain_inter_ideleNorm_det_Icc_eq_mul_log
-import Theorems.Thm_LT_TwistedNorm_exists_eq_sigmaConj_of_sigmaNormPow_eq_of_forall_mem_zpowers
-import Theorems.Thm_NumberField_exists_algebraNorm_eq_of_mem_range_idelicNorm_of_isCyclic
-import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
-import Theorems.Thm_AutomorphicForm_setIntegral_sigmaCentralizerDomain_eq_mul_apply_centralScalar_of_normClassMap_eq_mk_scalar_of_central_transfer
-import Theorems.Thm_AutomorphicForm_mem_range_idelicNorm_of_isNormOf_centralScalar_of_odd
-import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_and_isOrbitalIntegralOn_centralScalar_smul_adelicGLHaar
-import Theorems.Thm_NumberField_sum_integral_mul_eq_mul_finsum_setIntegral_comp_idelicNorm_of_setIntegral_comp_idelicNorm_eq_mul
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
+public import Theorems.Thm_NumberField_AdelicHaar_exists_measure_fundamentalDomain_inter_ideleNorm_det_Icc_eq_mul_log
+public import Theorems.Thm_LT_TwistedNorm_exists_eq_sigmaConj_of_sigmaNormPow_eq_of_forall_mem_zpowers
+public import Theorems.Thm_NumberField_exists_algebraNorm_eq_of_mem_range_idelicNorm_of_isCyclic
+public import Theorems.Thm_AutomorphicForm_setIntegral_sigmaCentralizerDomain_eq_mul_apply_centralScalar_of_normClassMap_eq_mk_scalar_of_central_transfer
+public import Theorems.Thm_AutomorphicForm_mem_range_idelicNorm_of_isNormOf_centralScalar_of_odd
+public import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_and_isOrbitalIntegralOn_centralScalar_smul_adelicGLHaar
+public import Theorems.Thm_NumberField_sum_integral_mul_eq_mul_finsum_setIntegral_comp_idelicNorm_of_setIntegral_comp_idelicNorm_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_finsum_sigmaCentralizerDomain_centralNorm_eq_mul_sum_finsum_centralizerDomain_central_of_central_transfer
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN
 attribute [-instance] LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN LanglandsTunnell.P2.Artin.primeAbove_liesOver LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal LanglandsTunnell.P2.Artin.primeAbove_finite Deep.NTSupply.instNormalRayClassSubgroup instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 FrobeniusDensity.isMaximal_ratPrimeIdeal LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO
@@ -77,7 +77,7 @@ p2m_export "AutomorphicForm.CentralLedgerK" "conj_scalar"
 private theorem _root_.AutomorphicForm.CentralLedgerK.scalar_injective : Function.Injective (Matrix.GeneralLinearGroup.scalar (Fin 2) : Kˣ → GL (Fin 2) K) := by
   intro a b h
   have := congrArg (fun g : GL (Fin 2) K => (g : Matrix (Fin 2) (Fin 2) K) 0 0) h
-  simpa [Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply] using Units.ext this
+  simpa [Matrix.GeneralLinearGroup.coe_scalar] using Units.ext this
 
 p2m_export "AutomorphicForm.CentralLedgerK" "scalar_injective"
 variable (RK : Set (GL (Fin 2) K))
@@ -260,7 +260,7 @@ theorem conj_scalar_mul (c : Kˣ) (g h k : GL (Fin 2) K) :
 theorem scalar_injective : Function.Injective (Matrix.GeneralLinearGroup.scalar (Fin 2) : Kˣ → GL (Fin 2) K) := by
   intro a b h
   have := congrArg (fun g : GL (Fin 2) K => (g : Matrix (Fin 2) (Fin 2) K) 0 0) h
-  simpa [Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply] using Units.ext this
+  simpa [Matrix.GeneralLinearGroup.coe_scalar] using Units.ext this
 
 theorem map_scalar {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (c : Aˣ) :
     Matrix.GeneralLinearGroup.map f (sc c) = sc (Units.map (f : A →* B) c) := by
@@ -360,7 +360,7 @@ theorem nu_eq_one_of_rel (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers
   have h3 := congrArg (fun x : Lˣ => (x : L)) h2
   simp only [Units.coe_map, MonoidHom.coe_coe, Units.val_one, map_eq_one_iff _ (algebraMap F L).injective]
     at h3
-  simpa using h3
+  exact h3
 
 omit [FiniteDimensional F L] [IsGalois F L] in
 theorem coe_R_apply (w : Lˣ) :
@@ -427,7 +427,7 @@ theorem antidiag_mul_antidiag (b : Fˣ) : antidiag (L := L) b * antidiag b = sc 
   ext i j
   rw [Units.val_mul, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
   fin_cases i <;> fin_cases j <;>
-    simp [antidiag, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
+    simp [antidiag, Matrix.mul_apply, Fin.sum_univ_two]
 
 omit [FiniteDimensional F L] [IsGalois F L] in
 
@@ -489,7 +489,7 @@ theorem isClosedEmbedding_centralScalar : Topology.IsClosedEmbedding (Automorphi
     have := congrArg (fun g : AutomorphicForm.AdelicGL2 (𝓞 K) K =>
       (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 0 0) h
     refine Units.ext ?_
-    simpa [AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply] using this
+    simpa [AutomorphicForm.centralScalar, Matrix.scalar_apply] using this
   refine ⟨⟨hind, hinj⟩, ?_⟩
 
   have hrange : Set.range (AutomorphicForm.centralScalar (𝓞 K) K) =
@@ -502,15 +502,15 @@ theorem isClosedEmbedding_centralScalar : Topology.IsClosedEmbedding (Automorphi
     constructor
     · rintro ⟨u, rfl⟩
       refine ⟨?_, ?_, ?_⟩ <;>
-        simp [AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
+        simp [AutomorphicForm.centralScalar, Matrix.scalar_apply]
     · rintro ⟨h01, h10, h00⟩
       set a : AdeleRing (𝓞 K) K := (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 0 0 with ha
       have hg : (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) = Matrix.diagonal fun _ => a := by
         ext i j
         fin_cases i <;> fin_cases j
         · simp [ha]
-        · simpa using h01
-        · simpa using h10
+        · exact h01
+        · exact h10
         · simp only [Matrix.diagonal_apply_eq]
           exact h00.symm.trans ha
       have hdet : Matrix.det (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) = a * a := by
@@ -521,7 +521,7 @@ theorem isClosedEmbedding_centralScalar : Topology.IsClosedEmbedding (Automorphi
       refine ⟨ha.unit, Units.ext ?_⟩
       rw [hg]
       ext i j
-      simp [AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply, Matrix.diagonal_apply]
+      simp [AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
   rw [hrange]
   refine IsClosed.inter (isClosed_eq (Units.continuous_val.matrix_elem 0 1)
     continuous_const) (IsClosed.inter (isClosed_eq (Units.continuous_val.matrix_elem 1 0)

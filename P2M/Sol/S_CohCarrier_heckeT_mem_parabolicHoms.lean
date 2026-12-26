@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_ModularCurve_PeriodMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_ModularCurve_PeriodMap
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_heckeT_mem_parabolicHoms
 
 set_option autoImplicit false
@@ -17,9 +23,9 @@ theorem sq_eq_trace_smul_sub_one' (A : Matrix (Fin 2) (Fin 2) ℤ) (hdet : A.det
   ext i j
   rw [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two]
   fin_cases i <;> fin_cases j <;>
-    simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.one_apply_eq, ne_eq, zero_ne_one, one_ne_zero,
+    simp only [Fin.zero_eta, Fin.mk_one, Matrix.one_apply_eq, ne_eq, zero_ne_one, one_ne_zero,
       not_false_eq_true, Matrix.one_apply_ne] <;>
-    nlinarith [hdet]
+    linarith [hdet]
 
 theorem sq_eq_trace_smul_sub_one (g : SL(2, ℤ)) :
     ((g : Matrix (Fin 2) (Fin 2) ℤ) * g) = (g : Matrix (Fin 2) (Fin 2) ℤ).trace • (g : Matrix (Fin 2) (Fin 2) ℤ) - 1 :=
@@ -38,7 +44,7 @@ theorem trace_pow_sq_eq_four (g : SL(2, ℤ)) (hg : (g : Matrix (Fin 2) (Fin 2) 
   set t := (g : Matrix (Fin 2) (Fin 2) ℤ).trace with ht
 
   have ht2 : t = 2 ∨ t = -2 := by
-    have : (t - 2) * (t + 2) = 0 := by nlinarith [hg]
+    have : (t - 2) * (t + 2) = 0 := by linarith [hg]
     rcases mul_eq_zero.mp this with h | h
     · left; linarith
     · right; linarith
@@ -52,7 +58,7 @@ theorem trace_pow_sq_eq_four (g : SL(2, ℤ)) (hg : (g : Matrix (Fin 2) (Fin 2) 
     induction n with
     | zero =>
       refine ⟨?_, ?_⟩
-      · simp [Matrix.trace_fin_two]
+      · simp
       · simp [← ht, htε]
     | succ n ih =>
       refine ⟨ih.2, ?_⟩
@@ -60,7 +66,7 @@ theorem trace_pow_sq_eq_four (g : SL(2, ℤ)) (hg : (g : Matrix (Fin 2) (Fin 2) 
       linear_combination (2 * ε ^ n) * hε
   rw [(key n).1]
   have : (ε ^ n) ^ 2 = 1 := by rw [← pow_mul, mul_comm, pow_mul, hε, one_pow]
-  nlinarith [this]
+  linarith [this]
 
 theorem trace_conj (σ g : SL(2, ℤ)) :
     (((σ * g * σ⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)).trace = (g : Matrix (Fin 2) (Fin 2) ℤ).trace := by

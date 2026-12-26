@@ -1,8 +1,12 @@
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ResidualEquiv
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_tateModuleRep_baseChangeAlong_residual_isEquiv
+module
+public import Definitions.Def_EllipticCurve_TateModule
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_tateModuleRep_baseChangeAlong_residual_isEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point IsLocalRing
 theorem WeierstrassCurve.tateModuleRep_baseChangeAlong_residual_isEquiv (W : WeierstrassCurve ℚ) (p : ℕ)

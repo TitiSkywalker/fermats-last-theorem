@@ -1,17 +1,14 @@
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.Algebra.Algebra.Bilinear
-import Theorems.Thm_IharaLemma_nonempty_idempotentSplitting_of_finite
-import Theorems.Thm_IharaLemma_IdempotentSplitting_eq_smul_of_smul_eq_zero
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Theorems.Thm_IharaLemma_nonempty_idempotentSplitting_of_finite
+public import Theorems.Thm_IharaLemma_IdempotentSplitting_eq_smul_of_smul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_hdata_corner_of_subfamily_corner_top
 
 set_option autoImplicit false

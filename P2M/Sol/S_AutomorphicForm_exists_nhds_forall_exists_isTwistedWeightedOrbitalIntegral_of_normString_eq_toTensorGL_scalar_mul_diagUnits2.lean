@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Theorems.Thm_AutomorphicForm_exists_nhds_forall_exists_pow_eq_of_isRegularSemisimple
-import Theorems.Thm_IsLocallyConstant_exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport
-import Theorems.Thm_AutomorphicForm_twistedCentralizer_scalar_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_exists_nhds_forall_exists_pow_eq_of_isRegularSemisimple
+public import Theorems.Thm_IsLocallyConstant_exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport
+public import Theorems.Thm_AutomorphicForm_twistedCentralizer_scalar_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_nhds_forall_exists_isTwistedWeightedOrbitalIntegral_of_normString_eq_toTensorGL_scalar_mul_diagUnits2
 
 set_option autoImplicit false
@@ -29,7 +32,7 @@ theorem scalar_comm {R : Type*} [CommRing R] (c : Rˣ) (g : GL (Fin 2) R) :
   apply Units.ext
   have h : ((Matrix.GeneralLinearGroup.scalar (Fin 2) c : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) =
       Matrix.scalar (Fin 2) (c : R) := rfl
-  simp only [Units.val_mul, h]
+  simp only [Units.val_mul]
   exact (Matrix.scalar_commute (c : R) (fun r' => mul_comm _ _) _).eq
 
 theorem map_scalar {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (z : Rˣ) :
@@ -152,7 +155,7 @@ theorem exists_nhds_root (K : Type) [Field K] [NumberField K] (v : HeightOneSpec
   have hreg : IsRegularSemisimple γ₀ := by
     show IsUnit _
     rw [hγ₀val, Matrix.trace_fin_two, Matrix.det_fin_two]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.empty_val']
     have : ((a : v.adicCompletion K) + 1) ^ 2 - 4 * ((a : v.adicCompletion K) * 1 - 0 * 0) =
         ((a : v.adicCompletion K) - 1) ^ 2 := by ring
@@ -163,7 +166,7 @@ theorem exists_nhds_root (K : Type) [Field K] [NumberField K] (v : HeightOneSpec
       nhds (1 : GL (Fin 2) (v.adicCompletion K)) := by
     have hc : Continuous fun g : GL (Fin 2) (v.adicCompletion K) => (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 0 :=
       Units.continuous_val.matrix_elem 0 0
-    exact hc.continuousAt.preimage_mem_nhds (by simpa using hV)
+    exact hc.continuousAt.preimage_mem_nhds (hV)
   obtain ⟨W₂, hW₂, hroot⟩ :=
     AutomorphicForm.exists_nhds_forall_exists_pow_eq_of_isRegularSemisimple K v γ₀ hreg 1 n hn _ hV'
 
@@ -179,10 +182,10 @@ theorem exists_nhds_root (K : Type) [Field K] [NumberField K] (v : HeightOneSpec
       rfl
   have hW₁ : (fun ε : (v.adicCompletion K)ˣ => Matrix.GeneralLinearGroup.scalar (Fin 2) ε) ⁻¹' W₂ ∈
       nhds (1 : (v.adicCompletion K)ˣ) :=
-    hsc.continuousAt.preimage_mem_nhds (by simpa only [map_one] using hW₂)
+    hsc.continuousAt.preimage_mem_nhds (by simpa only using hW₂)
   rw [Units.isEmbedding_val₀.nhds_eq_comap, Filter.mem_comap] at hW₁
   obtain ⟨W, hW, hWsub⟩ := hW₁
-  refine ⟨W, by simpa using hW, fun ε hε => ?_⟩
+  refine ⟨W, hW, fun ε hε => ?_⟩
   have hεW : Matrix.GeneralLinearGroup.scalar (Fin 2) ε ∈ W₂ := hWsub hε
   have hcent : Matrix.GeneralLinearGroup.scalar (Fin 2) ε ∈ localCentralizer K v γ₀ := by
     rw [Subgroup.mem_centralizer_iff]
@@ -278,7 +281,7 @@ theorem solution
   rw [Units.isEmbedding_val₀.nhds_eq_comap, Filter.mem_comap] at hpre
   obtain ⟨V, hV, hVsub⟩ := hpre
 
-  obtain ⟨W, hW, hroot⟩ := S6b.exists_nhds_root K v a ha (Module.finrank K L) Module.finrank_pos V (by simpa using hV)
+  obtain ⟨W, hW, hroot⟩ := S6b.exists_nhds_root K v a ha (Module.finrank K L) Module.finrank_pos V (hV)
   refine ⟨W, hW, ?_⟩
   intro ε hε b δ hN τ' hτ' hτ'1 J hJ
   obtain ⟨η, hηV, hηpow⟩ := hroot ε hε

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DifferentialPushPull
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DifferentialPushPull
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Differential_pullbackAlong_traceAlong_pullbackAlong_eq_traceAlong_pullbackAlong_pullbackAlong_of_swap
 
 set_option autoImplicit false
@@ -72,7 +78,7 @@ theorem pullbackAlong_traceAlong_of_conj (φ φ' : F →ₐ[K] F') (hφ : Separa
 
     rw [Differential.pullbackAlong_smul, ← pullbackAlong_comp,
       pullbackAlong_congr (f := (w' : F' →ₐ[K] F').comp φ) (g := φ'.comp (w : F →ₐ[K] F))
-        (fun x => by simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom]; exact hconj x),
+        (fun x => by simp only [AlgHom.comp_apply]; exact hconj x),
       pullbackAlong_comp, Differential.traceAlong_smul_pullbackAlong φ' hφ']
     show _ = (letI := algebraAlong φ'; Algebra.trace F F' (w' u)) • _
     rw [htrace]
@@ -91,5 +97,5 @@ theorem solution
   have h := E3WBody.pullbackAlong_traceAlong_of_conj α β hα hβ w w' hswapα (Differential.pullbackAlong β ω)
   rw [h, ← E3WBody.pullbackAlong_comp,
     E3WBody.pullbackAlong_congr (f := (w' : F' →ₐ[K] F').comp β) (g := α.comp (w : F →ₐ[K] F))
-      (fun x => by simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom]; exact hswapβ x),
+      (fun x => by simp only [AlgHom.comp_apply]; exact hswapβ x),
     E3WBody.pullbackAlong_comp]

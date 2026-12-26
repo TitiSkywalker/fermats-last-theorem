@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Theorems.Thm_PDivisibleGroup_exists_algEquiv_range_nsmulAlgHom_and_finite_projective_rankAtStalk_of_ker_eq_torsionIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Theorems.Thm_PDivisibleGroup_exists_algEquiv_range_nsmulAlgHom_and_finite_projective_rankAtStalk_of_ker_eq_torsionIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_finrank_connectedComponent_succ_eq_mul_of_ker_eq_span_one_sub
 attribute [-simp] HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul
 
@@ -91,7 +96,7 @@ theorem projective_of_surjective_scalars {C : Type*} [CommRing C] {S : Type*} [C
   have hF : ∀ (c : C) (f : M →₀ C), F (c • f) = ψ c • F f := by
     intro c f
     ext m
-    simp [F, Finsupp.mapRange.addMonoidHom_apply, smul_eq_mul, map_mul]
+    simp [F, Finsupp.mapRange.addMonoidHom_apply, map_mul]
   let s' : M →ₗ[S] (M →₀ S) :=
     { toFun := fun m => F (s m)
       map_add' := fun x y => by rw [map_add, map_add]

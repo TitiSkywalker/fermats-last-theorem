@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UniformizedHeckeCurve
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UniformizedHeckeCurve
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UniformizedHeckeCurve_exists_mul_prod_smul_eq_of_forall_mem_support_corr
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem exists_heckePoint_of_mem_support (U : UniformizedHeckeCurve Γ Fc) (ℓ 
 theorem prod_reverse_ofFn_snoc (e : ℕ) (δ' : Fin e → GL (Fin 2) ℝ) (x : GL (Fin 2) ℝ) :
     (List.ofFn (Fin.snoc δ' x : Fin (e + 1) → GL (Fin 2) ℝ)).reverse.prod = x * (List.ofFn δ').reverse.prod := by
   rw [List.ofFn_succ']
-  simp [Fin.snoc_castSucc, Fin.snoc_last, List.concat_eq_append, List.reverse_append]
+  simp [Fin.snoc_castSucc, Fin.snoc_last, List.concat_eq_append]
 
 theorem exists_heckePoints_pt_prod_smul_eq (U : UniformizedHeckeCurve Γ Fc) :
     ∀ (e : ℕ) (ℓ : Fin e → ℕ) (hℓ : ∀ j, (ℓ j).Prime) (P : Fin (e + 1) → AlgebraicCurve.Place ℂ Fc)
@@ -56,7 +62,7 @@ theorem exists_heckePoints_pt_prod_smul_eq (U : UniformizedHeckeCurve Γ Fc) :
       intro ℓ hℓ P τ₀ h0 hstep
 
       obtain ⟨δ', hδ', hpt'⟩ := ih (fun j => ℓ j.castSucc) (fun j => hℓ j.castSucc) (fun j => P j.castSucc) τ₀ h0
-        (fun j => by simpa [Fin.castSucc_succ] using hstep j.castSucc)
+        (fun j => by simpa using hstep j.castSucc)
 
       have hlast := hstep (Fin.last e)
       rw [Fin.succ_last, ← hpt'] at hlast
@@ -64,8 +70,8 @@ theorem exists_heckePoints_pt_prod_smul_eq (U : UniformizedHeckeCurve Γ Fc) :
       refine ⟨Fin.snoc δ' x, ?_, ?_⟩
       · intro j
         induction j using Fin.lastCases with
-        | last => simpa [Fin.snoc_last] using hx
-        | cast j => simpa [Fin.snoc_castSucc] using hδ' j
+        | last => simpa using hx
+        | cast j => simpa using hδ' j
       · rw [prod_reverse_ofFn_snoc, mul_smul, ← hPx]
 
 end P2mKcHeckeFixedPoint

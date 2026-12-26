@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackage
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
-import Theorems.Thm_AlgebraicGeometry_exists_isUnit_mul_eq_mem_closure_of_stalk_pullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
+public import Theorems.Thm_AlgebraicGeometry_exists_isUnit_mul_eq_mem_closure_of_stalk_pullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackage_evalAt_eq_stalkClosedPointTo_of_schemeHomOver
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
@@ -31,7 +36,7 @@ theorem stalkClosedPointTo_germ_const {O : Type u} [CommRing O] [IsLocalRing O]
   show ((Y.presheaf.germ ⊤ (t.base (IsLocalRing.closedPoint O)) trivial) ≫
     Scheme.stalkClosedPointTo t).hom (u.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of O)).inv.hom a)) = a
   rw [Scheme.germ_stalkClosedPointTo t ⊤ trivial]
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Iso.trans_hom, Functor.mapIso_hom,
+  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Functor.mapIso_hom,
     Iso.op_hom, eqToIso.hom, hsec]
   try simp only [RingHom.id_apply]
   change ((Scheme.ΓSpecIso (CommRingCat.of O)).inv ≫ (Scheme.ΓSpecIso (CommRingCat.of O)).hom).hom a = a
@@ -76,7 +81,7 @@ theorem map_stalkClosedPointTo_germ {O K' : Type u} [CommRing O] [IsLocalRing O]
   have hnat := congrArg (fun ψ => ψ.hom ((t.appLE U ⊤ (by rw [Scheme.preimage_eq_top_of_closedPoint_mem t hU])).hom f))
     (Scheme.ΓSpecIso_naturality φ)
   simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at hnat
-  simpa using hnat.symm
+  exact hnat.symm
 
 theorem algebraMap_germ_eq_germToFunctionField {X : Scheme.{u}} [IsIntegral X] (U : X.Opens) (x : X) (hx : x ∈ U)
     [Nonempty U] (f : Γ(X, U)) :

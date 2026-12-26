@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_exists_isLocalRing_and_existsUnique_lift_of_isArtinianRing
 
 set_option autoImplicit false
@@ -17,7 +22,7 @@ theorem apply_eq_zero_of_mem_map_pow {B T : Type} [CommRing B] [CommRing T] (�
     χ y = 0 := by
   have h : χ y ∈ ((𝔭 ^ n).map (algebraMap B (AdicCompletion 𝔭 B))).map χ := Ideal.mem_map_of_mem χ hy
   rw [Ideal.map_map, hχ, hφ] at h
-  simpa using h
+  exact h
 
 end COMPFAC
 

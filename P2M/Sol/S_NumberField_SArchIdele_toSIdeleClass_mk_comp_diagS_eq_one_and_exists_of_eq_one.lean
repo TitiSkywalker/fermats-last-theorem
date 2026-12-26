@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_NumberField_SIdeleModule
-import Definitions.Def_NumberField_SArchIdeleModule
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_PlaceTransport
-import Definitions.Def_NumberField_InfinitePlaceTransport
+module
+public import Mathlib
+public import Definitions.Def_NumberField_SIdeleModule
+public import Definitions.Def_NumberField_SArchIdeleModule
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_NumberField_PlaceTransport
+public import Definitions.Def_NumberField_InfinitePlaceTransport
 
-import Theorems.Thm_NumberField_PlaceTransport_under_smul
-import Theorems.Thm_NumberField_PlaceTransport_orbit_eq_setOf_under_eq
-import P2M.Util
+public import Theorems.Thm_NumberField_PlaceTransport_under_smul
+public import Theorems.Thm_NumberField_PlaceTransport_orbit_eq_setOf_under_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_NumberField_SArchIdele_toSIdeleClass_mk_comp_diagS_eq_one_and_exists_of_eq_one
 
@@ -217,7 +222,7 @@ theorem solution
         ·
           have e1 := congrArg (fun t : (AdeleRing (𝓞 K) K)ˣ => (t : AdeleRing (𝓞 K) K).2 w) hPu
           have e2 := congrArg (fun t : (AdeleRing (𝓞 K) K)ˣ => (t : AdeleRing (𝓞 K) K).2 w) hPu'
-          simp only [Units.val_mul] at e1 e2
+          simp only at e1 e2
           rw [hz1 w hw] at e1
           rw [hz'1 w hw] at e2
           have hk0 : ((Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) k : (AdeleRing (𝓞 K) K)ˣ) :

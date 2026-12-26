@@ -1,7 +1,12 @@
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import P2M.Util
-import P2M.Sol.S_Height_inv_finrank_mul_logHeight_inclusion
+module
+public import Mathlib.NumberTheory.Height.NumberField
+public import P2M.Util
+public import P2M.Sol.S_Height_inv_finrank_mul_logHeight_inclusion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Height.inv_finrank_mul_logHeight_inclusion
     {K L : IntermediateField ℚ (AlgebraicClosure ℚ)} [NumberField ↥K] [NumberField ↥L]

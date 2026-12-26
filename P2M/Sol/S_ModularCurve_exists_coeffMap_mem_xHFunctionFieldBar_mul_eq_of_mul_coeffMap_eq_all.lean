@@ -1,9 +1,13 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_exists_mem_qExpFunctionFieldC_single_mul_intSeriesC_mul_eq_of_mem_intFormRatiosC
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_exists_mem_qExpFunctionFieldC_single_mul_intSeriesC_mul_eq_of_mem_intFormRatiosC
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_coeffMap_mem_xHFunctionFieldBar_mul_eq_of_mul_coeffMap_eq_all
 
 set_option autoImplicit false
@@ -177,7 +181,7 @@ theorem exists_coeff_valuation_max (v : Valuation K Γ₀) (hv : ∀ z : ℤ, v 
     rw [← hTspan]
     apply Submodule.span_le.mpr
     intro t ht
-    have h := (hS t (by exact ht)).2
+    have h := (hS t (ht)).2
     refine Submodule.span_mono ?_ h
     intro s hs
     simp only [S₀, Finset.coe_biUnion, Set.mem_iUnion]
@@ -193,7 +197,7 @@ theorem exists_coeff_valuation_max (v : Valuation K Γ₀) (hv : ∀ z : ℤ, v 
     have : a.coeff n ∈ N' := Submodule.subset_span ⟨n, rfl⟩
     have := hN'S₀ this
     rw [hbot, Submodule.mem_bot] at this
-    simpa using this
+    exact this
   obtain ⟨s₁, hs₁, hs₁0⟩ := hne
   obtain ⟨s₀, hs₀, hmax⟩ := Finset.exists_max_image S₀ v ⟨s₁, hs₁⟩
   obtain ⟨n₀, hn₀⟩ := hS₀sub hs₀

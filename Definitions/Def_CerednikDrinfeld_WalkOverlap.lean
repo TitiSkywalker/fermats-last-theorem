@@ -1,7 +1,11 @@
-import Mathlib.Combinatorics.SimpleGraph.Walk.Maps
-import Mathlib.Combinatorics.SimpleGraph.Walk.Operations
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Combinatorics.SimpleGraph.Walk.Maps
+public import Mathlib.Tactic.Ring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

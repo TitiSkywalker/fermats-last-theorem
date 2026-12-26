@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_linearEquiv_baseChange_piece_map
-import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_free_piece_of_isLocalRing_of_forall_relation_mem_span
-import Theorems.Thm_MvPolynomial_relation_mem_span_of_forall_finrank_piece_succ_le
-import Theorems.Thm_MvPolynomial_finrank_piece_eq_of_maximal_growth
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_linearEquiv_baseChange_piece_map
+public import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_free_piece_of_isLocalRing_of_forall_relation_mem_span
+public import Theorems.Thm_MvPolynomial_relation_mem_span_of_forall_finrank_piece_succ_le
+public import Theorems.Thm_MvPolynomial_finrank_piece_eq_of_maximal_growth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_HilbertFunctor_exists_point_I_eq_of_projective_piece_succ
 
 set_option autoImplicit false
@@ -52,7 +57,7 @@ theorem natCard_degree_eq (d : ℕ) : Nat.card {s : Fin (n + 1) →₀ ℕ // s.
         rw [Multiset.toFinsupp_toMultiset] at h1
         rw [Finsupp.degree_apply]
         have h2 : (t : Multiset (Fin (n + 1))).card = d := t.2
-        simpa [Finsupp.sum, h2] using h1.symm⟩
+        simpa [h2] using h1.symm⟩
       left_inv := fun s => by
         apply Subtype.ext
         simp
@@ -102,10 +107,10 @@ theorem exists_equiv_prod_ker {Q₁ Q₂ : Type} [AddCommGroup Q₁] [Module A Q
     [Module.Projective A Q₂] (π : Q₁ →ₗ[A] Q₂) (hπ : Function.Surjective π) :
     ∃ e : Q₁ ≃ₗ[A] Q₂ × LinearMap.ker π, ∀ x, (e x).1 = π x := by
   obtain ⟨s, hs⟩ := Module.projective_lifting_property π LinearMap.id hπ
-  have hs' : ∀ y, π (s y) = y := fun y => by simpa using LinearMap.congr_fun hs y
+  have hs' : ∀ y, π (s y) = y := fun y => LinearMap.congr_fun hs y
   refine ⟨{ toFun := fun x => (π x, ⟨x - s (π x), by simp [hs']⟩)
             invFun := fun yk => s yk.1 + yk.2
-            map_add' := fun x y => by ext <;> simp [map_add]; abel
+            map_add' := fun x y => by ext <;> simp; abel
             map_smul' := fun a x => by ext <;> simp [map_smul, smul_sub]
             left_inv := fun x => by simp
             right_inv := fun yk => by

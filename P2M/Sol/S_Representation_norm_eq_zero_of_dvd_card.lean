@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_LocallyConstantClasses
-import Theorems.Thm_groupCohomology_inflationImage_antitone
-import Theorems.Thm_groupCohomology_finiteDimensional_inflationImage
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_LocallyConstantClasses
+public import Theorems.Thm_groupCohomology_inflationImage_antitone
+public import Theorems.Thm_groupCohomology_finiteDimensional_inflationImage
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_norm_eq_zero_of_dvd_card
 
 set_option autoImplicit false

@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_relrank_adjoin_qExpansion_div_le_relIndex
-import Theorems.Thm_ModularCurve_qExpansion_div_mem_laurentBaseChange_xHFunctionField
-import Theorems.Thm_ModularCurve_relIndex_gamma0_le_relrank_adjoin_insert_jqNModC
-import Theorems.Thm_ModularCurve_relfinrank_laurentBaseChange
-import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_ModularCurve_qExpand_image_intFormRatiosC_subset
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_relrank_adjoin_qExpansion_div_le_relIndex
+public import Theorems.Thm_ModularCurve_qExpansion_div_mem_laurentBaseChange_xHFunctionField
+public import Theorems.Thm_ModularCurve_relIndex_gamma0_le_relrank_adjoin_insert_jqNModC
+public import Theorems.Thm_ModularCurve_relfinrank_laurentBaseChange
+public import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin
+public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
+public import Theorems.Thm_ModularCurve_qExpand_image_intFormRatiosC_subset
+public import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_relfinrank_xHHeckeCompositum_eq_mul
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver
@@ -32,7 +37,7 @@ theorem mem_Gamma0_iff_dvd (n : ℕ) (A : SL(2, ℤ)) : A ∈ Gamma0 n ↔ (n : 
   rw [Gamma0_mem, ZMod.intCast_zmod_eq_zero_iff_dvd]
 
 theorem T_mem_Gamma1 (M : ℕ) : ModularGroup.T ∈ Gamma1 M := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem T_mem_Gamma0 (n : ℕ) : ModularGroup.T ∈ Gamma0 n := by
   simp [Gamma0_mem, ModularGroup.T]
@@ -223,7 +228,7 @@ theorem exists_mul_eq_of_mem_Gamma1 (M ℓ ℓ' : ℕ) [NeZero ℓ'] (hcop : Nat
     rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul,
       ModularGroup.coe_T_zpow]
     fin_cases i <;> fin_cases j' <;>
-      simp [a, b₀, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [a, b₀, Matrix.mul_apply]
     · linear_combination (-(g 0 0 : ℤ)) * hxy
     · linear_combination (-(g 0 1 + j * g 0 0 : ℤ)) * hxy
     · linear_combination (-(g 1 0 : ℤ)) * hxy
@@ -266,7 +271,7 @@ theorem exists_delta (M : ℕ) [NeZero M] (K : ℕ) [NeZero K] {g : SL(2, ℤ)} 
   have e00 : ((g * δ⁻¹) 0 0 : ℤ) = g 0 0 * D - g 0 1 * ((M : ℤ) * K) := by
     simp [δ, Matrix.SpecialLinearGroup.SL2_inv_expl, Matrix.mul_apply, Fin.sum_univ_two]; ring
   have e11 : ((g * δ⁻¹) 1 1 : ℤ) = g 1 0 * x + g 1 1 * y := by
-    simp [δ, Matrix.SpecialLinearGroup.SL2_inv_expl, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [δ, Matrix.SpecialLinearGroup.SL2_inv_expl, Matrix.mul_apply]
   have e10 : ((g * δ⁻¹) 1 0 : ℤ) = g 1 0 * D - g 1 1 * ((M : ℤ) * K) := by
     simp [δ, Matrix.SpecialLinearGroup.SL2_inv_expl, Matrix.mul_apply, Fin.sum_univ_two]; ring
   have h10 : ((g 1 0 : ℤ) : ZMod M) = 0 := by rw [hc']; push_cast; rw [ZMod.natCast_self, zero_mul]
@@ -527,7 +532,7 @@ theorem intSeriesC_eq_zero_iff (K : Type*) [Field K] [CharZero K] (p : PowerSeri
     ext n
     have := congrArg (PowerSeries.coeff n) h1
     simp only [PowerSeries.coeff_map, map_zero, eq_intCast, Int.cast_eq_zero] at this
-    simpa using this
+    exact this
   · rintro rfl; simp
 
 theorem coeffEmb_image_intFormRatiosC (Γ : Subgroup SL(2, ℤ)) :
@@ -568,7 +573,7 @@ theorem laurentBaseChange_map (ℓ : ℕ) [NeZero ℓ] (X : IntermediateField �
     Set.image_image, Set.image_image]
   congr 1
   ext y
-  simp only [Set.mem_image, qExpAlg_apply, coeffEmb_qExpand]
+  simp only [qExpAlg_apply, coeffEmb_qExpand]
 
 theorem laurentBaseChange_sup (X Y : IntermediateField ℚ (LaurentSeries ℚ)) :
     laurentBaseChange L (X ⊔ Y) = laurentBaseChange L X ⊔ laurentBaseChange L Y := by

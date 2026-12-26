@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_WeilDatum
-import Definitions.Def_AlgebraicCurve_JacobianH1Autoduality
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+module
+public import Definitions.Def_AlgebraicCurve_WeilDatum
+public import Definitions.Def_AlgebraicCurve_JacobianH1Autoduality
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -439,7 +445,7 @@ theorem pair_zero_left (y : Pic0.torsion K F n) : e.pair 0 y = 1 := by
 
   set d : WeilDatum K F n :=
     ⟨0, (D₂ : Divisor K F), 1, f₂, one_ne_zero, hf₂0,
-      fun v => by simp [Place.ord_one],
+      fun v => by simp,
       hf₂, fun v => Or.inl rfl,
       fun v hv => by
         rcases hv with h1 | h2

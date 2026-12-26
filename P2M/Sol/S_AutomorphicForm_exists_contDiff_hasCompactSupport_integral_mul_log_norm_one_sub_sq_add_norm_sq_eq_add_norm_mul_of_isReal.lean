@@ -1,13 +1,14 @@
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_NumberField_AdelicLevel
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
-import Theorems.Thm_NumberField_mixedEmbedding_exists_continuousLinearEquiv_measurePreserving_fst_eq_of_isReal
-import Theorems.Thm_MeasureTheory_exists_contDiff_integral_mul_log_sq_add_sq_eq_add_abs_mul_of_hasCompactSupport
-import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
-import Theorems.Thm_NumberField_InfiniteAdeleRing_isEmbedding_units_val
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
+public import Theorems.Thm_NumberField_mixedEmbedding_exists_continuousLinearEquiv_measurePreserving_fst_eq_of_isReal
+public import Theorems.Thm_MeasureTheory_exists_contDiff_integral_mul_log_sq_add_sq_eq_add_abs_mul_of_hasCompactSupport
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_isEmbedding_units_val
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_contDiff_hasCompactSupport_integral_mul_log_norm_one_sub_sq_add_norm_sq_eq_add_norm_mul_of_isReal
 
 set_option autoImplicit false
@@ -378,7 +379,7 @@ theorem solution
     rw [hS2, hU2]
     rintro _ ⟨p, hp, rfl⟩
     obtain ⟨q, -, h0, h1⟩ := hCar p hp
-    simp only [Set.mem_setOf_eq, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, h0, h1,
+    simp only [Set.mem_setOf_eq, Matrix.cons_val_zero, Matrix.cons_val_one, h0, h1,
       RingEquiv.symm_apply_apply]
     exact ⟨Units.isUnit _, Units.isUnit _⟩
   obtain ⟨χ, hχ, hχc, hχ1, hχU⟩ := MLPR.exists_smooth_bump (E := Fin 2 → NumberField.mixedEmbedding.mixedSpace K) hS2c hU2o hS2U

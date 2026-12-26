@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_charpolyRev_mul_prod_pow_eq_prod_pow_of_forall_trace_pow_eq
 set_option autoImplicit false
 
@@ -96,7 +102,7 @@ theorem linear_factor (r : E) :
   | zero => simp
   | succ k =>
     rw [PowerSeries.coeff_succ_X_mul, coeff_mk, PowerSeries.coeff_C]
-    simp [pow_succ]; ring
+    simp; ring
 
 theorem multiset_prod (R : Multiset E) :
     (((R.map fun r => (1 - C r * X : E[X])).prod : E[X]) : E⟦X⟧) *
@@ -104,7 +110,7 @@ theorem multiset_prod (R : Multiset E) :
       -(d⁄dX E (((R.map fun r => (1 - C r * X : E[X])).prod : E[X]) : E⟦X⟧)) := by
   induction R using Multiset.induction_on with
   | empty =>
-    simp only [Multiset.map_zero, Multiset.prod_zero, Multiset.sum_zero, Polynomial.coe_one, one_mul]
+    simp only [Multiset.map_zero, Multiset.prod_zero, Multiset.sum_zero, one_mul]
     ext k; simp
   | cons r R ih =>
     rw [Multiset.map_cons, Multiset.prod_cons, Polynomial.coe_mul]
@@ -119,14 +125,14 @@ theorem reverse_X_sub_C (r : E) : (X - C r : E[X]).reverse = 1 - C r * X := by
     have := reverse_mul_X (1 : E[X])
     rw [one_mul] at this
     rw [this]
-    simpa using reverse_C (1 : E)
+    exact reverse_C (1 : E)
   rw [sub_eq_add_neg, ← C_neg, reverse_add_C, h1, natDegree_X, pow_one, C_neg]
   ring
 
 theorem reverse_multiset_prod (R : Multiset E) :
     ((R.map fun r => (X - C r : E[X])).prod).reverse = (R.map fun r => (1 - C r * X : E[X])).prod := by
   induction R using Multiset.induction_on with
-  | empty => simpa using reverse_C (1 : E)
+  | empty => exact reverse_C (1 : E)
   | cons r R ih =>
     rw [Multiset.map_cons, Multiset.prod_cons, Multiset.map_cons, Multiset.prod_cons,
       reverse_mul_of_domain, ih, reverse_X_sub_C]
@@ -159,7 +165,7 @@ theorem charpolyRev_map {E : Type*} [Field E] (f : K →+* E) {n : Type*} [Finty
   congr 1
   ext i j
   simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.sub_apply, Matrix.one_apply,
-    Matrix.smul_apply, smul_eq_mul, map_sub, Polynomial.coe_mapRingHom]
+    Matrix.smul_apply, smul_eq_mul, Polynomial.coe_mapRingHom]
   split_ifs <;> simp
 
 private theorem _root_.ArtinNewtonProof.main {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n n K) :
@@ -195,7 +201,7 @@ theorem eq_of_mul_eq_neg_derivative [CharZero K] {F G S : K⟦X⟧}
 
   set R := F - G with hR
   have hRS : R * S = -(d⁄dX K R) := by
-    simp only [hR, sub_mul, hF, hG, map_sub, neg_sub_neg]; ring
+    simp only [hR, sub_mul, hF, hG, map_sub]; ring
   have hR0 : constantCoeff R = 0 := by simp [hR, h0]
   by_contra hne
   have hRne : R ≠ 0 := sub_ne_zero.mpr hne
@@ -205,7 +211,7 @@ theorem eq_of_mul_eq_neg_derivative [CharZero K] {F G S : K⟦X⟧}
     have hex : ∃ d : ℕ, coeff d R ≠ 0 := by
       by_contra hall
       push Not at hall
-      exact hRne (PowerSeries.ext fun n => by simpa using hall n)
+      exact hRne (PowerSeries.ext fun n => hall n)
     refine ⟨Nat.find hex, Nat.find_spec hex, fun u hu => ?_⟩
     have := Nat.find_min hex hu
     simpa using this
@@ -285,7 +291,7 @@ private theorem _root_.ArtinVirtProof.main [CharZero K] {α β : Type*} [Fintype
     exact h k
   rw [hST] at h1
   have hc : constantCoeff (∏ i, (P i : K⟦X⟧) ^ a i) = constantCoeff (∏ j, (Q j : K⟦X⟧) ^ b j) := by
-    simp only [map_prod, map_pow]
+    simp only [map_prod]
     have eP : ∀ i, constantCoeff ((P i : K[X]) : K⟦X⟧) = 1 := fun i => by
       rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, Polynomial.coeff_coe, hP₀]
     have eQ : ∀ j, constantCoeff ((Q j : K[X]) : K⟦X⟧) = 1 := fun j => by
@@ -294,7 +300,7 @@ private theorem _root_.ArtinVirtProof.main [CharZero K] {α β : Type*} [Fintype
   have heq := eq_of_mul_eq_neg_derivative h1 h2 hc
   apply Polynomial.coe_injective
   simp only [Polynomial.coeToPowerSeries.ringHom_apply.symm, map_prod, map_pow] at heq ⊢
-  simpa using heq
+  exact heq
 
 p2m_export "ArtinVirtProof" "main"
 end ArtinVirtProof

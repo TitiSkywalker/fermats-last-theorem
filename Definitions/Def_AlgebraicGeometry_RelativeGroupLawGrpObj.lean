@@ -1,4 +1,10 @@
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+module
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -196,7 +202,7 @@ theorem relativeGroupLawOfGrpObj_grpObjOverMk_mul {R : Type u} [CommRing R] {A :
   letI := G.grpObjOverMk
   have h := G.overHomToSchemeHomOver_mul t (schemeHomOverToOverHom x)
     (schemeHomOverToOverHom y)
-  simpa using h
+  exact h
 
 theorem relativeGroupLawOfGrpObj_mul_comm_of_isCommMonObj {R : Type u} [CommRing R]
     {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} [GrpObj (Over.mk f)]

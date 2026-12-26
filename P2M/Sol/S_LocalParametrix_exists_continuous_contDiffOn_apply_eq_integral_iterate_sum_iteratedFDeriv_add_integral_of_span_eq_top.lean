@@ -1,6 +1,11 @@
-import Theorems.Thm_LocalParametrix_exists_symbol_norm_iteratedFDeriv_le_integrable_iterate_sub_one_of_span_eq_top
-import Theorems.Thm_LocalParametrix_continuous_fourier_and_contDiffOn_compl_zero_of_norm_iteratedFDeriv_le
-import P2M.Util
+module
+public import Theorems.Thm_LocalParametrix_exists_symbol_norm_iteratedFDeriv_le_integrable_iterate_sub_one_of_span_eq_top
+public import Theorems.Thm_LocalParametrix_continuous_fourier_and_contDiffOn_compl_zero_of_norm_iteratedFDeriv_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalParametrix_exists_continuous_contDiffOn_apply_eq_integral_iterate_sum_iteratedFDeriv_add_integral_of_span_eq_top
 
 set_option autoImplicit false
@@ -53,7 +58,7 @@ theorem fourier_Mr (a : V) (f : 𝓢(V, ℂ)) :
 
   rw [FourierSMul.fourier_smul, ← Mr_eq_smulLeftCLM_real] at h
   have hc : (-(2 * (π : ℂ) * Complex.I)) ≠ 0 := by
-    simp [Real.pi_ne_zero, Complex.I_ne_zero]
+    simp [Complex.I_ne_zero]
   rw [Dd_apply, h, smul_smul, inv_mul_cancel₀ hc, one_smul]
 
 variable {ι : Type*} [Fintype ι] {κ : Type*} [Fintype κ]
@@ -71,7 +76,7 @@ def Malpha (i : ι) (k : κ) : 𝓢(V, ℂ) →L[ℂ] 𝓢(V, ℂ) :=
 
 theorem Malpha_apply_apply (i : ι) (k : κ) (f : 𝓢(V, ℂ)) (y : V) :
     Malpha B v b i k f y = ((⟪B i y + v i, b k⟫_ℝ : ℝ) : ℂ) * f y := by
-  simp only [Malpha, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+  simp only [Malpha, ContinuousLinearMap.smul_apply,
     ContinuousLinearMap.id_apply, SchwartzMap.add_apply, SchwartzMap.smul_apply, smul_eq_mul,
     Mr_apply_apply, inner_avec, cst, inner_add_left]
   push_cast
@@ -230,12 +235,12 @@ theorem dual_Chat (i : ι) (k : κ) (g : 𝓢(V, ℂ)) {r : V → ℂ} (hr : r.H
       cst v b i k * (g ξ * r ξ) + (-(2 * π * Complex.I))⁻¹ * (Dd (avec B b i k) g ξ * r ξ) := by
     funext ξ
     simp only [Chat, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-      ContinuousLinearMap.id_apply, SchwartzMap.add_apply, SchwartzMap.smul_apply, smul_eq_mul]
+      ContinuousLinearMap.id_apply, SchwartzMap.add_apply, SchwartzMap.smul_apply]
     ring
   have rhs : (fun ξ => g ξ * ChatT B v b i k r ξ) = fun ξ =>
       cst v b i k * (g ξ * r ξ) + (-(2 * π * Complex.I))⁻¹ * (g ξ * -fderiv ℝ r ξ (avec B b i k)) := by
     funext ξ; simp only [ChatT]; ring
-  have hI3' : Integrable fun ξ => g ξ * -fderiv ℝ r ξ (avec B b i k) := by simpa using hI3
+  have hI3' : Integrable fun ξ => g ξ * -fderiv ℝ r ξ (avec B b i k) := hI3
   rw [lhs, rhs, integral_add (hI1.const_mul _) (hI2.const_mul _),
     integral_add (hI1.const_mul _) (hI3'.const_mul _)]
   simp only [integral_const_mul]
@@ -261,8 +266,7 @@ theorem dual_LapHat (g : 𝓢(V, ℂ)) {r : V → ℂ} (hr : r.HasTemperateGrowt
       (2 * π * Complex.I) ^ 2 * ((Chat B v b i k (Chat B v b i l (Mr (b k) (Mr (b l) g)))) ξ * r ξ) := by
     funext ξ
     simp only [LapHat, ContinuousLinearMap.sum_apply, ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.smul_apply, SchwartzMap.sum_apply, SchwartzMap.smul_apply, smul_eq_mul,
-      Finset.sum_mul]
+      ContinuousLinearMap.smul_apply, SchwartzMap.sum_apply, SchwartzMap.smul_apply, Finset.sum_mul]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun k _ =>
       Finset.sum_congr rfl fun l _ => ?_
     ring
@@ -538,7 +542,7 @@ theorem coe_LapS_iterate (B : ι → V →L[ℝ] V) (v : ι → V) (b : Orthonor
 theorem cardOp_translate (A : ι → V →L[ℝ] V) (x₀ : V) (G : V → ℂ) :
     cardOp A (fun i => A i x₀) (fun z => G (z + x₀)) = fun y => linOp A G (y + x₀) := by
   funext y
-  simp only [cardOp, linOp]
+  simp only [linOp]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [iteratedFDeriv_comp_add_right]
   congr 1

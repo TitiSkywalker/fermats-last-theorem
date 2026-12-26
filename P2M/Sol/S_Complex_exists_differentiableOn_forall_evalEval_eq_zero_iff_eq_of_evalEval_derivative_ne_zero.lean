@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_exists_differentiableOn_forall_evalEval_eq_zero_iff_eq_of_evalEval_derivative_ne_zero
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem solution
     | add p q hp hq =>
       have : (fun v : ℂ × ℂ => (p + q).evalEval v.1 v.2) =
           (fun v : ℂ × ℂ => p.evalEval v.1 v.2) + fun v : ℂ × ℂ => q.evalEval v.1 v.2 := by
-        funext v; simp [evalEval_add]
+        funext v; simp
       rw [this]; exact hp.add hq
     | monomial n a =>
       have : (fun v : ℂ × ℂ => (monomial n a).evalEval v.1 v.2) = fun v : ℂ × ℂ => aeval v.1 a * v.2 ^ n := by
@@ -80,6 +86,6 @@ theorem solution
     have hv : (z, w) ∈ Metric.ball (z₀, w₀) ε := by
       rw [← ball_prod_same]; exact ⟨h4, hw⟩
     have h5 := hεsub hv
-    simp only [Set.mem_setOf_eq] at h5
+    simp only at h5
     rw [f00] at h5
     exact (h5.1 hw').symm

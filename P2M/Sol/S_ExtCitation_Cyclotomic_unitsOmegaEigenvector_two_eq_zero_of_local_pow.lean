@@ -1,6 +1,11 @@
-import Definitions.Def_ExtCitation_CyclotomicUnits
-import Theorems.Thm_ExtCitation_Cyclotomic_finrank_unitsOmegaEigenspace_two
-import P2M.Util
+module
+public import Definitions.Def_ExtCitation_CyclotomicUnits
+public import Theorems.Thm_ExtCitation_Cyclotomic_finrank_unitsOmegaEigenspace_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_Cyclotomic_unitsOmegaEigenvector_two_eq_zero_of_local_pow
 
 set_option autoImplicit false
@@ -160,7 +165,7 @@ private theorem pow_sub_one_mem_pow_three_of_local_pow
 
   have hle : 𝔭.intValuation ((u : R) ^ (p - 1) - 1) ≤ exp (-(3 : ℕ) : ℤ) := by
     rw [← hwR]
-    simpa using hfinal
+    exact hfinal
   exact (intValuation_le_pow_iff_mem 𝔭 _ 3).mp hle
 
 end ExtCitation.Cyclotomic.B2Con
@@ -196,7 +201,7 @@ private theorem tlog_mul {J : Ideal Q} (hJ : ∀ a ∈ J, ∀ b ∈ J, ∀ c ∈
 
 private theorem map_tlog {Q' : Type*} [CommRing Q'] (f : Q →+* Q') (h : Q) (z : Q) :
     f (tlog h z) = tlog (f h) (f z) := by
-  simp [tlog, map_sub, map_mul, map_pow]
+  simp [tlog, map_sub, map_mul]
 
 private theorem tlog_mem {J : Ideal Q} (h : Q) {z : Q} (hz : z - 1 ∈ J) : tlog h z ∈ J := by
   unfold tlog
@@ -394,7 +399,7 @@ private theorem mk_mem_span_tQ {x : 𝓞 K} (hx : x ∈ PP p K) :
 
 private theorem f0_sub_one_mem (u : (𝓞 K)ˣ) : f0 p K u - 1 ∈ Ideal.span {tQ p K} := by
   have h := mk_mem_span_tQ p K (units_pow_sub_one_mem_PP p K u)
-  simpa using h
+  exact h
 
 private noncomputable def LamT (hp5 : 5 ≤ p) : Additive (𝓞 K)ˣ →+ 𝓞 K ⧸ PP p K ^ 3 :=
   tlogHom (J_cube p K) (two_mul_hh p K hp5) (f0 p K) (f0_sub_one_mem p K)
@@ -511,7 +516,7 @@ private theorem LamT_conj (hp5 : 5 ≤ p) (σ : 𝓞 K ≃+* 𝓞 K) (a : ℕ) (
   haveI := charP_Q p K hp5
   rw [LamT_apply]
   have hcoe : ((Units.mapEquiv σ.toMulEquiv (c2 p K hp5) : (𝓞 K)ˣ) : 𝓞 K) = σ (1 + zeta0 p K) := by
-    simp [Units.coe_mapEquiv]
+    simp
   rw [hcoe, map_add, map_one, hσ, map_add, map_one, map_pow, mk_zeta0]
   exact tlog_conj_eval p (by omega) (two_mul_hh p K hp5) (tQ_pow_three p K) a
 

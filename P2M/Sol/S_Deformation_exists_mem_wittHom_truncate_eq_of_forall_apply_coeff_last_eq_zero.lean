@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Theorems.Thm_Deformation_convPow_prime_apply_coeff_of_mem_wittHom
-import Theorems.Thm_HopfAlgebra_exists_forall_apply_mul_eq_of_symm_cocycle_of_forall_apply_pow_pred_eq_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Theorems.Thm_Deformation_convPow_prime_apply_coeff_of_mem_wittHom
+public import Theorems.Thm_HopfAlgebra_exists_forall_apply_mul_eq_of_symm_cocycle_of_forall_apply_pow_pred_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_exists_mem_wittHom_truncate_eq_of_forall_apply_coeff_last_eq_zero
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul
@@ -456,7 +461,7 @@ theorem lift_cv_j₁_j₂_j₃_tmul (a b : B) :
     Bialgebra.comulAlgHom_apply, AlgHom.id_apply, ← (Coalgebra.Repr.arbitrary k a).eq]
   simp only [map_sum, Finset.sum_mul, TensorProduct.sum_tmul]
   refine Finset.sum_congr rfl fun i _ => ?_
-  simp [Algebra.TensorProduct.tmul_mul_tmul]
+  simp
 
 theorem lift_j₁_cv_j₂_j₃_tmul (a b : B) :
     lift (j₁ k B) (cv (T := B3 k B) k (j₂ k B) (j₃ k B)) (fun _ _ => comm₃ k B _ _) (a ⊗ₜ[k] b) =
@@ -465,7 +470,7 @@ theorem lift_j₁_cv_j₂_j₃_tmul (a b : B) :
     Bialgebra.comulAlgHom_apply, AlgHom.id_apply, ← (Coalgebra.Repr.arbitrary k b).eq]
   simp only [map_sum, Finset.mul_sum, TensorProduct.tmul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  simp [Algebra.TensorProduct.one_def, Algebra.TensorProduct.tmul_mul_tmul]
+  simp [Algebra.TensorProduct.tmul_mul_tmul]
 
 theorem lift_cv_j₁_j₂_j₃ (z : B ⊗[k] B) :
     lift (cv (T := B3 k B) k (j₁ k B) (j₂ k B)) (j₃ k B) (fun _ _ => comm₃ k B _ _) z =
@@ -534,14 +539,14 @@ theorem map_comul_id_apply (z : B ⊗[k] B) :
   induction z with
   | zero => simp
   | add x y hx hy => simp [hx, hy]
-  | tmul a b => simp [LinearMap.rTensor_tmul]
+  | tmul a b => simp
 
 theorem map_id_comul_apply (z : B ⊗[k] B) :
     map (AlgHom.id k B) (Bialgebra.comulAlgHom k B) z = LinearMap.lTensor B (Coalgebra.comul (R := k)) z := by
   induction z with
   | zero => simp
   | add x y hx hy => simp [hx, hy]
-  | tmul a b => simp [LinearMap.lTensor_tmul]
+  | tmul a b => simp
 
 theorem assoc_apply_eq (z : (B ⊗[k] B) ⊗[k] B) :
     Algebra.TensorProduct.assoc k k k B B B z = TensorProduct.assoc k B B B z := by
@@ -668,7 +673,7 @@ theorem counit_left_C (b : B) :
     induction Coalgebra.comul (R := k) b with
     | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
-    | tmul c d => simp [LinearMap.rTensor_tmul]
+    | tmul c d => simp
   rw [h, Coalgebra.rTensor_counit_comul, map_tmul]
   rfl
 
@@ -681,7 +686,7 @@ theorem counit_left_T :
         map (AlgHom.id k k) (Cₐ γ) (map (Bialgebra.counitAlgHom k B) (AlgHom.id k B) γ.c) := by
       rw [← AlgHom.comp_apply, ← Algebra.TensorProduct.map_comp, AlgHom.id_comp, AlgHom.comp_id]
     rw [h, γ.counit_left, map_zero]
-  simp only [comul'_T, map_add, map_tmul, counit'_T, map_one, AlgHom.id_apply, TensorProduct.zero_tmul,
+  simp only [comul'_T, map_add, map_tmul, counit'_T, map_one, TensorProduct.zero_tmul,
     zero_add, hc, add_zero]
   rfl
 
@@ -694,7 +699,7 @@ theorem counit_right_C (b : B) :
     induction Coalgebra.comul (R := k) b with
     | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
-    | tmul c d => simp [LinearMap.lTensor_tmul]
+    | tmul c d => simp
   rw [h, Coalgebra.lTensor_counit_comul, map_tmul]
   rfl
 
@@ -707,7 +712,7 @@ theorem counit_right_T :
         map (Cₐ γ) (AlgHom.id k k) (map (AlgHom.id k B) (Bialgebra.counitAlgHom k B) γ.c) := by
       rw [← AlgHom.comp_apply, ← Algebra.TensorProduct.map_comp, AlgHom.id_comp, AlgHom.comp_id]
     rw [h, γ.counit_right, map_zero]
-  simp only [comul'_T, map_add, map_tmul, counit'_T, map_one, AlgHom.id_apply, TensorProduct.tmul_zero,
+  simp only [comul'_T, map_add, map_tmul, counit'_T, map_one, TensorProduct.tmul_zero,
     add_zero, hc]
   rfl
 
@@ -1008,7 +1013,7 @@ theorem pair_obs_symm (r s : CartierDual k A) : pair (obs k x) r s = pair (obs k
       (Algebra.TensorProduct.includeLeft : A →ₐ[k] A ⊗[k] A) (fun _ _ => Commute.all _ _) =
       (Algebra.TensorProduct.comm k A A).toAlgHom := by
     refine Algebra.TensorProduct.ext' fun a b => ?_
-    simp [Algebra.TensorProduct.tmul_mul_tmul]
+    simp
   rw [obsPt_eq_lift_obs, hl] at h
   change (Algebra.TensorProduct.comm k A A) (obs k x) = obs k x at h
   have h' : (TensorProduct.comm k A A) (obs k x) = obs k x := h

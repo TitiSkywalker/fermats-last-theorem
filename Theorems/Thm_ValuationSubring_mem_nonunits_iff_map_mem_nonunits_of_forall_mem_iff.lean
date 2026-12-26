@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_mem_nonunits_iff_map_mem_nonunits_of_forall_mem_iff
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_mem_nonunits_iff_map_mem_nonunits_of_forall_mem_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ValuationSubring.mem_nonunits_iff_map_mem_nonunits_of_forall_mem_iff
     (K K' : Type) [Field K] [Field K'] (ι : K →+* K')

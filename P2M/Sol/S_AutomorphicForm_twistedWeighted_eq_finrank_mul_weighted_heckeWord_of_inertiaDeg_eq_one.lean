@@ -1,20 +1,24 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_SplitFibreIntegral
-import Definitions.Def_DedekindDomain_IntegralClosure
-import Theorems.Thm_AutomorphicForm_eq_of_isWeightedOrbitalIntegral_of_isWeightedOrbitalIntegral_diagonal_of_measure_preimage_localIntegralSet_eq_one
-import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_centralizer_twistedCentralizer_of_isNormConjugator
-import Theorems.Thm_AutomorphicForm_exists_isWeightedOrbitalIntegral_and_integral_pi_mul_prod_indicator_cyclicString_eq_mul_of_forall_mul_eq
-import Theorems.Thm_AutomorphicForm_isLocalTestFn_sum_indicator_localIntegralSet_prod_mul_zpow_inv_mul
-import Theorems.Thm_AutomorphicForm_SatakeCombination_sum_slotCoeff_mul_sum_indicator_heckeWord_eq_sum_indicator_map_heckeWord_of_inertiaDeg_eq_one
-import Theorems.Thm_AutomorphicForm_SplitPlace_continuous_coords_and_coords_sigmaGL_and_coords_normString_and_exists_pos_map_coords_eq_smul_pi
-import Theorems.Thm_AutomorphicForm_SplitPlace_exists_ringEquiv_coords_semiLocalComponent_localEmbed_eq_mulSingle
-import Theorems.Thm_AutomorphicForm_SplitPlace_mem_semiLocalIntegralSet_iff_coords_and_semiLocalWeight_eq_sum_and_map_coords_semiLocalHaar
-import Theorems.Thm_NumberField_nonempty_algHom_adicCompletion_of_nontrivial_extension_of_prime
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_SplitFibreIntegral
+public import Theorems.Thm_AutomorphicForm_eq_of_isWeightedOrbitalIntegral_of_isWeightedOrbitalIntegral_diagonal_of_measure_preimage_localIntegralSet_eq_one
+public import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_centralizer_twistedCentralizer_of_isNormConjugator
+public import Theorems.Thm_AutomorphicForm_exists_isWeightedOrbitalIntegral_and_integral_pi_mul_prod_indicator_cyclicString_eq_mul_of_forall_mul_eq
+public import Theorems.Thm_AutomorphicForm_isLocalTestFn_sum_indicator_localIntegralSet_prod_mul_zpow_inv_mul
+public import Theorems.Thm_AutomorphicForm_SatakeCombination_sum_slotCoeff_mul_sum_indicator_heckeWord_eq_sum_indicator_map_heckeWord_of_inertiaDeg_eq_one
+public import Theorems.Thm_AutomorphicForm_SplitPlace_continuous_coords_and_coords_sigmaGL_and_coords_normString_and_exists_pos_map_coords_eq_smul_pi
+public import Theorems.Thm_AutomorphicForm_SplitPlace_exists_ringEquiv_coords_semiLocalComponent_localEmbed_eq_mulSingle
+public import Theorems.Thm_AutomorphicForm_SplitPlace_mem_semiLocalIntegralSet_iff_coords_and_semiLocalWeight_eq_sum_and_map_coords_semiLocalHaar
+public import Theorems.Thm_NumberField_nonempty_algHom_adicCompletion_of_nontrivial_extension_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_twistedWeighted_eq_finrank_mul_weighted_heckeWord_of_inertiaDeg_eq_one
 attribute [-instance] IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing
 attribute [-simp] AutomorphicForm.adeleArchAlgHom_apply AutomorphicForm.tensorPlaceHom_tmul AutomorphicForm.tensorArchHom_tmul AutomorphicForm.adelePlaceAlgHom_apply M4aHerbrand.AdeleBaseChange.mk.sizeOf_spec M4aHerbrand.AdeleBaseChange.mk.injEq M4aHerbrand.Bridge.prodTensorAlgEquiv_tmul M4aHerbrand.Bridge.genuineβ_fst M4aHerbrand.Bridge.genuineβ_snd M4aHerbrand.Bridge.finiteConorm_apply M4aHerbrand.Bridge.tensorAdeleRingEquiv_apply M4aHerbrand.Bridge.flattenPlaces_apply M4aHerbrand.Bridge.congrPlaces_apply M4aHerbrand.Bridge.integralTensorRingEquiv_tmul M4aHerbrand.Bridge.moduleStructureBridge_apply RestrictedProduct.lTensorEquivLeft_tmul RestrictedProduct.lTensorEquiv_tmul RestrictedProduct.lTensorLeft_tmul RestrictedProduct.lTensor_tmul IsDirectLimit.Module.linearEquiv_symm_apply IsDirectLimit.linearEquiv_symm_apply IsDirectLimit.lift_of IsDirectLimit.Module.linearEquiv_apply IsDirectLimit.Module.lift_of IsDirectLimit.Equiv_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply
@@ -38,9 +42,9 @@ theorem isRegularSemisimple_diagUnits2 {F : Type*} [Field F] (a b : Fˣ) (hab : 
     AutomorphicForm.IsRegularSemisimple (diagUnits2 a b) := by
   unfold AutomorphicForm.IsRegularSemisimple
   have htr : ((diagUnits2 a b : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F).trace = a + b := by
-    simp [diagUnits2, Matrix.trace, Fin.sum_univ_two]
+    simp [diagUnits2, Fin.sum_univ_two]
   have hdet : ((diagUnits2 a b : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F).det = a * b := by
-    simp [diagUnits2, Matrix.det_fin_two]
+    simp [diagUnits2]
   rw [htr, hdet, isUnit_iff_ne_zero]
   have : ((a : F) + b) ^ 2 - 4 * (a * b) = ((a : F) - b) ^ 2 := by ring
   rw [this]
@@ -348,7 +352,7 @@ theorem solution
       ((δs j' : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 0 = 0 := by
     intro j'
     simp only [hδs, hΨ, AutomorphicForm.SplitPlace.coords_apply_val, LanglandsTunnell.CubicInduction.diagUnits2,
-      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+      Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
       Matrix.empty_val', map_zero, Pi.zero_apply, and_self]
   have hγs : ∀ j' : Fin (Module.finrank K L - 1 + 1),
       (List.ofFn fun k' : Fin (Module.finrank K L - 1 + 1) => δs (j' + k')).prod = diagUnits2 a b := by
@@ -500,7 +504,7 @@ theorem solution
   have hJF : AutomorphicForm.IsWeightedOrbitalIntegral K v (diagUnits2 a b) τ F J := by rw [hF]; exact hJ
   have hdiag : ((diagUnits2 a b : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 1 = 0 ∧
       ((diagUnits2 a b : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 0 = 0 := by
-    constructor <;> simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
+    constructor <;> simp
   have hJJ : J₁ = J :=
     AutomorphicForm.eq_of_isWeightedOrbitalIntegral_of_isWeightedOrbitalIntegral_diagonal_of_measure_preimage_localIntegralSet_eq_one
       K v (diagUnits2 a b) hreg hdiag.1 hdiag.2 τt τ hτt hτ hτt1 hτ1 F hFtest J₁ J hJ₁w hJF

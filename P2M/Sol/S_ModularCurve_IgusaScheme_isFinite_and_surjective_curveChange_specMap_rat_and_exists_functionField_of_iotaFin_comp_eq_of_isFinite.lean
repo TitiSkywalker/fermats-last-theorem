@@ -1,18 +1,20 @@
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Theorems.Thm_ModularCurve_IgusaScheme_exists_iso_pullback_igusaTo_rat_twoChartIntegralModel_and_iotaFin
-import Theorems.Thm_ModularCurve_IgusaScheme_isProper_igusaTo
-import Theorems.Thm_ModularCurve_IgusaScheme_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_ModularCurve_IgusaScheme_isIntegral_and_isLocallyNoetherian_and_forall_stalk_pullback_igusaTo_specMap_rat
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_jFull_modularFunctionFieldFull
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_algEquiv_tensor_chartAlg
-import Theorems.Thm_ModularCurve_IgusaScheme_chartAlg_eq_and_mem_iff_and_exists_ringEquiv_quotient_span_natCast
-import Theorems.Thm_AlgebraicGeometry_Scheme_finite_of_isClosed_of_genericPoint_notMem
-import Theorems.Thm_Algebra_finrank_tensorProduct_eq_finrank_of_isFractionRing_of_finite
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Theorems.Thm_ModularCurve_IgusaScheme_exists_iso_pullback_igusaTo_rat_twoChartIntegralModel_and_iotaFin
+public import Theorems.Thm_ModularCurve_IgusaScheme_isProper_igusaTo
+public import Theorems.Thm_ModularCurve_IgusaScheme_finiteType_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_ModularCurve_IgusaScheme_isIntegral_and_isLocallyNoetherian_and_forall_stalk_pullback_igusaTo_specMap_rat
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_algEquiv_tensor_chartAlg
+public import Theorems.Thm_AlgebraicGeometry_Scheme_finite_of_isClosed_of_genericPoint_notMem
+public import Theorems.Thm_Algebra_finrank_tensorProduct_eq_finrank_of_isFractionRing_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_isFinite_and_surjective_curveChange_specMap_rat_and_exists_functionField_of_iotaFin_comp_eq_of_isFinite
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing
 attribute [-instance] TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free instIsScalarTowerIntegralClosure instNeZeroIdealUnderOfNontrivialOfIsDomainOfIsIntegral_definitions instAlgebraIntegralClosure_1 isInvariant_integralClosure instAlgebraIntegralClosure continuousSMulDiscrete_integralClosure mulSemiringActionIntegralClosure smulCommClass_integralClosure instIsDomainIntegralClosure instIsIntegralIntegralClosure instCommRingIntegralClosure instFaithfulSMulIntegralClosure instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions
@@ -199,7 +201,7 @@ private lemma finite_iotaRat (hιfin : IsFinite (Spec.map (CommRingCat.ofHom ι.
     | zero => rw [map_zero]; exact N.zero_mem
     | add t₁ t₂ h₁ h₂ => rw [map_add]; exact N.add_mem h₁ h₂
     | tmul c b =>
-      have hb : (b : FF M') ∈ IgusaScheme.chartAlgFin M' q := (IgusaScheme.mem_chartAlg_iff M' q).mpr (by exact b.2)
+      have hb : (b : FF M') ∈ IgusaScheme.chartAlgFin M' q := (IgusaScheme.mem_chartAlg_iff M' q).mpr (b.2)
       have h1 : e (c ⊗ₜ b) = c • emb ⟨b, hb⟩ := by
         apply Subtype.ext
         rw [he, Subalgebra.coe_smul, emb_coe]
@@ -298,7 +300,7 @@ private lemma preimage_Ufin [IsIntegral (Xr M' q)] :
     κ'.hom ≫ Spec.map (CommRingCat.ofHom (iotaRat M M' q ι φ hιφ).toRingHom) ≫ κ.inv with hh
 
   have hfinι : IsFinite (Spec.map (CommRingCat.ofHom (iotaRat M M' q ι φ hιφ).toRingHom)) :=
-    (IsFinite.SpecMap_iff _).mpr (by simpa using finite_iotaRat M M' q ι φ hιφ hιfin)
+    (IsFinite.SpecMap_iff _).mpr (finite_iotaRat M M' q ι φ hιφ hιfin)
   haveI : IsFinite h := inferInstance
 
   set V : (Xr M' q).Opens := πr ⁻¹ᵁ Ufin M q with hV
@@ -366,7 +368,7 @@ private lemma isFinite_curveChange
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd (IgusaScheme.igusaTo M' q) (specMap (R q) ℚ))
 
   have hfinι : IsFinite (Spec.map (CommRingCat.ofHom (iotaRat M M' q ι φ hιφ).toRingHom)) :=
-    (IsFinite.SpecMap_iff _).mpr (by simpa using finite_iotaRat M M' q ι φ hιφ hιfin)
+    (IsFinite.SpecMap_iff _).mpr (finite_iotaRat M M' q ι φ hιφ hιfin)
   set h : P M' q ⟶ P M q :=
     κ'.hom ≫ Spec.map (CommRingCat.ofHom (iotaRat M M' q ι φ hιφ).toRingHom) ≫ κ.inv with hh
   haveI : IsFinite h := inferInstance
@@ -485,13 +487,13 @@ private lemma finrank_eq [IsIntegral (Xr M' q)] [IsIntegral (Xr M q)] [Nonempty 
   let aY : CommRingCat.of ↥(Aq M) ≅ Γ(Xr M q, Ufin M q) :=
     { hom := Spec.preimage βY.hom
       inv := Spec.preimage βY.inv
-      hom_inv_id := Spec.map_injective (by simp [Spec.map_comp])
-      inv_hom_id := Spec.map_injective (by simp [Spec.map_comp]) }
+      hom_inv_id := Spec.map_injective (by simp)
+      inv_hom_id := Spec.map_injective (by simp) }
   let aX : CommRingCat.of ↥(Aq M') ≅ Γ(Xr M' q, (curveChange π.1 π.2 (specMap (R q) ℚ)) ⁻¹ᵁ Ufin M q) :=
     { hom := Spec.preimage βX.hom
       inv := Spec.preimage βX.inv
-      hom_inv_id := Spec.map_injective (by simp [Spec.map_comp])
-      inv_hom_id := Spec.map_injective (by simp [Spec.map_comp]) }
+      hom_inv_id := Spec.map_injective (by simp)
+      inv_hom_id := Spec.map_injective (by simp) }
 
   have hkey : aY.hom ≫ (curveChange π.1 π.2 (specMap (R q) ℚ)).appLE (Ufin M q) ((curveChange π.1 π.2 (specMap (R q) ℚ)) ⁻¹ᵁ Ufin M q) le_rfl =
       CommRingCat.ofHom (iotaRat M M' q ι φ hιφ).toRingHom ≫ aX.hom := by
@@ -543,7 +545,7 @@ private lemma finrank_eq [IsIntegral (Xr M' q)] [IsIntegral (Xr M q)] [Nonempty 
     intro a
     obtain ⟨z, rfl⟩ := eYr.surjective a
     rw [hkey' z]
-    simp [algA, algB, RingHom.algebraMap_toAlgebra, iotaRat_coe]
+    simp [algA, RingHom.algebraMap_toAlgebra, iotaRat_coe]
 
   haveI := functionField_isFractionRing_of_isAffineOpen (Xr M q) (Ufin M q) hU
   exact Algebra.finrank_tensorProduct_eq_finrank_of_isFractionRing_of_finite (Xr M q).functionField φ hφ'

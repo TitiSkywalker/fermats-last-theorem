@@ -1,15 +1,20 @@
-import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_GelfandInvolution
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_and_isHeckeCosetSystem_mul_inv_of_conj_eq
-import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
-import Theorems.Thm_LocalGL2_existsUnique_mem_doubleCoset_zpow
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_LocalLanglands_GelfandInvolution
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_and_isHeckeCosetSystem_mul_inv_of_conj_eq
+public import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
+public import Theorems.Thm_LocalGL2_existsUnique_mem_doubleCoset_zpow
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+public import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isHeckeCosetEigenfunctionAt_rightConv_of_isBiInvariantUnder_principalLevel_of_not_dvd
 
 set_option autoImplicit false
@@ -374,7 +379,7 @@ theorem loc_mem_integralSubgroup {M : Ideal (𝓞 L)} {u : AdelicGL2 (𝓞 L) L}
   have hrange : Set.range (algebraMap (w.adicCompletionIntegers L) (w.adicCompletion L)) =
       (w.adicCompletionIntegers L : Set (w.adicCompletion L)) := Subtype.range_val
   rw [FLT.SpectralSide.mem_integralSubgroup_iff_entries_mem hinj]
-  simp only [hrange, SetLike.mem_coe]
+  simp only [hrange]
   have h1 := mem_levelOne_iff.mp hu
   refine ⟨fun i j => h1.1.integral i j w, fun i j => ?_⟩
   have h2 : (loc L w u)⁻¹ = finComponent (𝓞 L) L w (glFin (𝓞 L) L u)⁻¹ := by

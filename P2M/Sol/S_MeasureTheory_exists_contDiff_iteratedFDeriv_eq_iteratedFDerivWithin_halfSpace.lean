@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_exists_contDiff_forall_iteratedFDerivWithin_sub_sum_pow_smul_halfSpace_eq_zero
-import Theorems.Thm_MeasureTheory_exists_contDiff_forall_iteratedFDeriv_sub_sum_pow_smul_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_exists_contDiff_forall_iteratedFDerivWithin_sub_sum_pow_smul_halfSpace_eq_zero
+public import Theorems.Thm_MeasureTheory_exists_contDiff_forall_iteratedFDeriv_sub_sum_pow_smul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_contDiff_iteratedFDeriv_eq_iteratedFDerivWithin_halfSpace
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ theorem solution
       rw [mem_interior_iff_mem_nhds]
       have ho : IsOpen {p : E × ℝ | 0 < p.2} := isOpen_lt continuous_const continuous_snd
       exact Filter.mem_of_superset (ho.mem_nhds (by simp)) (fun p hp => by
-        simp only [hH, Set.mem_setOf_eq] at hp ⊢
+        simp only [Set.mem_setOf_eq] at hp ⊢
         exact le_of_lt hp)
   have hmem : ((e, (0 : ℝ)) : E × ℝ) ∈ H := by simp [hH]
 

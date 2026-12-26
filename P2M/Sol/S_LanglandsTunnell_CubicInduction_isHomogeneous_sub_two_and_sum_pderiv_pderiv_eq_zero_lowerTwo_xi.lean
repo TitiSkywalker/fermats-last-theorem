@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isHomogeneous_sub_two_and_sum_pderiv_pderiv_eq_zero_lowerTwo_xi
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem pderiv_comm (i j : Fin 3) (p : R3) :
     split_ifs <;> simp
   have h2 := congrArg (fun D : Derivation ℂ R3 R3 => D p) h
   simp only [Derivation.commutator_apply] at h2
-  have h3 : pderiv i (pderiv j p) - pderiv j (pderiv i p) = 0 := by simpa using h2
+  have h3 : pderiv i (pderiv j p) - pderiv j (pderiv i p) = 0 := h2
   exact sub_eq_zero.mp h3
 
 theorem sort10 (q : R3) : pderiv 0 (pderiv 1 q) = pderiv 1 (pderiv 0 q) := pderiv_comm 0 1 q
@@ -127,7 +133,7 @@ theorem main (ν : Fin 3 → ℂ) (ℓ : ℕ) (p : MvPolynomial (Fin 3) ℂ) (hp
     have H211 := congrArg (fun q => pderiv 2 (pderiv 1 (pderiv 1 q))) hharm
     simp only [Fin.sum_univ_three, map_add, map_zero, sort10, sort20, sort21] at H00 H11 H22 H110 H100 H220 H200 H221 H211
     simp only [Fin.sum_univ_three, map_add, map_sub, map_zero, pderiv_mul, pderiv_C, pderiv_one,
-      Derivation.map_one_eq_zero, pderiv_X_self,
+      pderiv_X_self,
       pderiv_X_of_ne ne01, pderiv_X_of_ne ne10, pderiv_X_of_ne ne02, pderiv_X_of_ne ne20,
       pderiv_X_of_ne ne12, pderiv_X_of_ne ne21, zero_mul, mul_zero, one_mul, zero_add, add_zero,
       sort10, sort20, sort21]
@@ -151,5 +157,4 @@ theorem solution
     let lower₂ : Matrix (Fin 3) (Fin 3) (MvPolynomial (Fin 3) ℂ) → MvPolynomial (Fin 3) ℂ :=
       fun M => ∑ c : Fin 3, ∑ d : Fin 3, MvPolynomial.pderiv c (MvPolynomial.pderiv d (M c d))
     (lower₂ (Ξ ν p)).IsHomogeneous (ℓ - 2) ∧
-      (∑ i : Fin 3, MvPolynomial.pderiv i (MvPolynomial.pderiv i (lower₂ (Ξ ν p)))) = 0 := by
-  exact WsB.L2H.main ν ℓ p hp hharm
+      (∑ i : Fin 3, MvPolynomial.pderiv i (MvPolynomial.pderiv i (lower₂ (Ξ ν p)))) = 0 := WsB.L2H.main ν ℓ p hp hharm

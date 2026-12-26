@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_PrimCosetReps
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_ModularPolynomialData_exists_isPrimitiveRoot_forall_isRoot_cosetConj_complex
-import Theorems.Thm_ModularCurve_ModularPolynomialData_forall_isRoot_cosetConj_jqModC_of_complex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_PrimCosetReps
+public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_exists_isPrimitiveRoot_forall_isRoot_cosetConj_complex
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_forall_isRoot_cosetConj_jqModC_of_complex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_map_mem_chartAlgFin_of_isLevelAutAt
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -141,7 +146,7 @@ theorem coeffMap_injective' {R S : Type*} [CommRing R] [CommRing S] (f : R →+*
     (hf : Function.Injective f) : Function.Injective (coeffMap f) := fun x y h =>
   HahnSeries.ext (funext fun n => hf (by
     have := congrArg (fun z : LaurentSeries S => z.coeff n) h
-    simpa using this))
+    exact this))
 
 theorem coeffMap_jqModC {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) :
     coeffMap f (jqModC R) = jqModC S :=
@@ -270,9 +275,9 @@ theorem σ_mul_β : ((σSL m γ : SL(2, ℤ)) : GL (Fin 2) ℝ) * βup m γ = co
         (gg m γ : ℝ) * ((γ 0 1 : ℤ) : ℝ) := by linear_combination i1
     exact mul_left_cancel₀ hg this
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Matrix.GeneralLinearGroup.coe_mul, βup_coe, conjElemN_coe]
+  simp only [βup_coe, conjElemN_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, σSL, σmat]
+    simp [Matrix.mul_apply, σSL, σmat]
   · rw [ha]; ring
   · rw [div_eq_mul_inv, div_eq_mul_inv, hmD, mul_inv]
     linear_combination ((gg m γ : ℝ)⁻¹ * (DD m γ : ℝ)⁻¹) * i1' + ((vv m γ : ℝ) * (gg m γ : ℝ)⁻¹) * hDinv
@@ -350,18 +355,18 @@ theorem σ_βmat : UpperHalfPlane.σ (βmat s hs c) = .refl ℝ ℂ := by
   rw [UpperHalfPlane.σ, if_pos (det_βmat_pos s hs c)]
 
 theorem denom_βmat (z : ℍ) : UpperHalfPlane.denom (βmat s hs c) z = 1 := by
-  simp [UpperHalfPlane.denom, βmat_coe]
+  simp [UpperHalfPlane.denom]
 
 theorem βmat_smul (z : ℍ) : βmat s hs c • z = shiftPt s hs c z := by
   apply UpperHalfPlane.ext
   rw [UpperHalfPlane.coe_smul_of_det_pos (det_βmat_pos s hs c), coe_shiftPt]
-  simp [UpperHalfPlane.num, UpperHalfPlane.denom, βmat_coe]
+  simp [UpperHalfPlane.num, UpperHalfPlane.denom]
   ring
 
 theorem slash_βmat : (⇑F : ℍ → ℂ) ∣[k] βmat s hs c = fun z => ((s : ℂ) ^ (k - 1)) * stretch s hs c F z := by
   funext z
   rw [ModularForm.slash_apply, σ_βmat, det_βmat, denom_βmat, βmat_smul, stretch_apply]
-  simp only [ContinuousAlgEquiv.refl_apply, _root_.one_zpow, mul_one]
+  simp only [ContinuousAlgEquiv.refl_apply, _root_.one_zpow]
   rw [abs_of_pos (by exact_mod_cast Nat.pos_of_ne_zero hs : (0 : ℝ) < s)]
   push_cast
   ring
@@ -394,7 +399,7 @@ def ωu : ℂˣ := Units.mk0 (ω c) (ω_ne_zero c)
 
 theorem qParam_shiftPt (z : ℍ) :
     Periodic.qParam 1 ((shiftPt s hs c z : ℍ) : ℂ) = ω c * (Periodic.qParam 1 (z : ℂ)) ^ s := by
-  simp only [Periodic.qParam, coe_shiftPt, Complex.ofReal_one, div_one, ω]
+  simp only [Periodic.qParam, coe_shiftPt, Complex.ofReal_one, ω]
   rw [← Complex.exp_nat_mul, ← Complex.exp_add]
   congr 1
   ring
@@ -417,7 +422,7 @@ theorem hasSum_stretch (z : ℍ) :
     simp only [bcoeff, if_neg hn', zero_smul]
   · convert hF using 1
     funext m
-    simp only [Function.comp_apply, bcoeff_mul s hs c F, qParam_shiftPt, smul_eq_mul, mul_pow, pow_mul]
+    simp only [Function.comp_apply, bcoeff_mul s hs c F, qParam_shiftPt, smul_eq_mul, pow_mul]
     ring
 
 theorem qExpansion_stretch_coeff (n : ℕ) : (qExpansion 1 (stretch s hs c F)).coeff n = bcoeff s c F n := by
@@ -427,7 +432,7 @@ theorem qExpansion_stretch_coeff (n : ℕ) : (qExpansion 1 (stretch s hs c F)).c
       (FormalMultilinearSeries.ofScalars ℂ fun m => (qExpansion 1 (stretch s hs c F)).coeff m) 0 := by
     simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using han.hasFPowerSeriesAt
   have := congr_arg (FormalMultilinearSeries.coeff · n) (h1.eq_formalMultilinearSeries h2)
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using this.symm
+  simpa using this.symm
 
 theorem laurent_qExpansion_stretch [NeZero s] :
     ofPowerSeries ℤ ℂ (qExpansion 1 (stretch s hs c F)) =
@@ -490,7 +495,7 @@ theorem σ_βup : UpperHalfPlane.σ (βup m γ) = .refl ℝ ℂ := by
   rw [UpperHalfPlane.σ, if_pos (by rw [det_βup]; exact one_pos)]
 
 theorem denom_βup (z : ℍ) : UpperHalfPlane.denom (βup m γ) z = (((gg m γ : ℝ))⁻¹ : ℝ) := by
-  simp [UpperHalfPlane.denom, βup_coe]
+  simp [UpperHalfPlane.denom]
 
 theorem coe_βup_smul (z : ℍ) :
     ((βup m γ • z : ℍ) : ℂ) = ((BB m γ : ℝ) / (DD m γ : ℝ) : ℝ) + ((gg m γ ^ 2 : ℕ) : ℂ) * z := by
@@ -498,8 +503,7 @@ theorem coe_βup_smul (z : ℍ) :
   have hD : (DD m γ : ℂ) ≠ 0 := by exact_mod_cast DD_ne_zero m γ
   have hmD : (m : ℂ) = (gg m γ : ℂ) * (DD m γ : ℂ) := by exact_mod_cast m_eq m γ
   rw [UpperHalfPlane.coe_smul_of_det_pos (by rw [det_βup]; exact one_pos)]
-  simp only [UpperHalfPlane.num, UpperHalfPlane.denom, βup_coe, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Complex.ofReal_zero, zero_mul,
+  simp only [UpperHalfPlane.num, UpperHalfPlane.denom, βup_coe, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Complex.ofReal_zero, zero_mul,
     zero_add, Complex.ofReal_inv, Complex.ofReal_natCast, Complex.ofReal_div, Complex.ofReal_intCast]
   rw [hmD]
   field_simp
@@ -516,7 +520,7 @@ theorem slash_conjElemN :
   funext z
   rw [ModularForm.slash_apply, σ_βup, det_βup, denom_βup, stretch_apply]
   simp only [ContinuousAlgEquiv.refl_apply, abs_one, Complex.ofReal_one, _root_.one_zpow, mul_one,
-    Complex.ofReal_inv, Complex.ofReal_natCast, _root_.inv_zpow', neg_neg]
+    Complex.ofReal_inv, _root_.inv_zpow', neg_neg]
   rw [mul_comm]
   congr 1
 
@@ -548,7 +552,7 @@ theorem laurent_qExpansion_slash_conjElemN :
   rw [slash_conjElemN m γ F]
   have h1 : (fun z : ℍ => ((gg m γ : ℂ) ^ k) * stretch (gg m γ ^ 2) (gsq_ne_zero m γ) (cc m γ) F z) =
       ((gg m γ : ℂ) ^ k) • stretch (gg m γ ^ 2) (gsq_ne_zero m γ) (cc m γ) F := by
-    funext z; simp [Pi.smul_apply, smul_eq_mul]
+    funext z; simp [Pi.smul_apply]
   rw [h1, UpperHalfPlane.qExpansion_smul (stretch_analytic _ _ _ F), PowerSeries.smul_eq_C_mul, map_mul,
     HahnSeries.ofPowerSeries_C, laurent_qExpansion_stretch]
 

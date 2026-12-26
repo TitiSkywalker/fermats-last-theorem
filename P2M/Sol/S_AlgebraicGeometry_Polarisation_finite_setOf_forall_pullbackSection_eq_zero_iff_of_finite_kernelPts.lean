@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_PolarisationPicZero
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_isIntegral_of_field
-import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk
-import Theorems.Thm_AlgebraicGeometry_Polarisation_mem_kernelPts_iff_nonempty_pullback_translate_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_preimage_support_zeroSchemeIdeal_eq_of_forall_pullbackSection_eq_zero_iff_comp
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_pullback_iso_of_forall_maximal_isIrreducible_image_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_PolarisationPicZero
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
+public import Definitions.Def_SheafOfModules_MonoidalV2
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_isIntegral_of_field
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_mem_kernelPts_iff_nonempty_pullback_translate_iso
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_preimage_support_zeroSchemeIdeal_eq_of_forall_pullbackSection_eq_zero_iff_comp
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_pullback_iso_of_forall_maximal_isIrreducible_image_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_finite_setOf_forall_pullbackSection_eq_zero_iff_of_finite_kernelPts
 attribute [-instance] SheafOfModules.isIso_ihomModelToIhom
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left PresheafOfModules.InternalHom.IsSheafAux.appAt_toPresheafHom SheafOfModules.ihomSectionsEquivFamily_unit AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_apply SheafOfModules.ihomEval_unit_app AlgebraicGeometry.Scheme.Modules.ihomEval_zero_right AlgebraicGeometry.Scheme.Modules.ihomEval_zero_left AlgebraicGeometry.Scheme.Modules.homOfFamily_app_apply SheafOfModules.unit_ihomSectionsEquivFamily AlgebraicGeometry.Scheme.Modules.familyOfHom_app AlgebraicGeometry.Scheme.Modules.restrictUnitIso_hom_app_apply AlgebraicGeometry.Scheme.Modules.restrictUnitIso_inv_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomOfFamily_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_symm_apply
@@ -129,14 +133,13 @@ theorem left_rt_eq_translate (L : RelativeGroupLaw k f) (x : Over.mk (𝟙 (Spec
     (CartesianMonoidalCategory.toUnit (Over.mk f) ≫ x))
   have hw : (CartesianMonoidalCategory.toUnit (Over.mk f)).left = f := by
     simpa using Over.w (CartesianMonoidalCategory.toUnit (Over.mk f))
-  have hx : x.left ≫ f = 𝟙 _ := by
-    simpa using Over.w x
+  have hx : x.left ≫ f = 𝟙 _ := Over.w x
   have e1 : overHomEquivSchemeHomOver (Over.mk f) f (𝟙 (Over.mk f)) =
       (⟨𝟙 A, by simp⟩ : SchemeHomOver f f) := Subtype.ext rfl
   have e2 : overHomEquivSchemeHomOver (Over.mk f) f (CartesianMonoidalCategory.toUnit (Over.mk f) ≫ x) =
       (⟨f ≫ x.left, by erw [Category.assoc, Over.w x]; simp⟩ : SchemeHomOver f f) := by
     apply Subtype.ext
-    simp only [overHomEquivSchemeHomOver_apply_coe, Over.comp_left, hw]
+    simp only [Over.comp_left, hw]
     try rfl
   rw [e1, e2] at h
   exact h
@@ -181,7 +184,7 @@ theorem solution
     refine AlgebraicGeometry.Scheme.Modules.IsInvertible.preimage_support_zeroSchemeIdeal_eq_of_forall_pullbackSection_eq_zero_iff_comp
       f h𝓜 θ (rt (Over.mk f) x).left ?_
     intro z hz
-    let z' : Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ Over.mk f := Over.homMk z (by simpa using hz)
+    let z' : Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ Over.mk f := Over.homMk z (hz)
     have h2 := hx z'
     rw [mul_left f z' x] at h2
     exact h2

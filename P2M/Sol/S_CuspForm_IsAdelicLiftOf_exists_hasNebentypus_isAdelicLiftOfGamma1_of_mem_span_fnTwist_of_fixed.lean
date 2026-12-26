@@ -1,13 +1,17 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_apply_mul_finEmbed_levelZero_eq_of_mem_span_fnTwist_of_fixed
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_AdelicLiftGamma1
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_apply_mul_finEmbed_levelZero_eq_of_mem_span_fnTwist_of_fixed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_exists_hasNebentypus_isAdelicLiftOfGamma1_of_mem_span_fnTwist_of_fixed
 attribute [-simp] AutomorphicForm.rightTranslationEmbed_smul_apply
 
@@ -173,7 +177,7 @@ private theorem slash_map_mem_slashSpan (β : GL (Fin 2) ℚ) : (⇑g) ∣[(2 : 
   Submodule.subset_span ⟨β, rfl⟩
 
 private theorem coe_mem_slashSpan : (⇑g : UpperHalfPlane → ℂ) ∈ slashSpan g := by
-  simpa [SlashAction.slash_one] using slash_map_mem_slashSpan (g := g) 1
+  simpa using slash_map_mem_slashSpan (g := g) 1
 
 private def HasReading (y : AdelicSpan φ) (F : UpperHalfPlane → ℂ) : Prop :=
   ∀ h : AdelicGL2 (𝓞 ℚ) ℚ, glFin (𝓞 ℚ) ℚ h = 1 → LanglandsTunnell.ratArchGL2 h ∈ Matrix.GLPos (Fin 2) ℝ →
@@ -291,7 +295,7 @@ private theorem dense_ratPoints :
     Rat.denseRange_cast.prod Rat.denseRange_cast
   have h2 : {w : ℂ | w.re ∈ Set.range ((↑) : ℚ → ℝ) ∧ w.im ∈ Set.range ((↑) : ℚ → ℝ)} =
       Complex.equivRealProdCLM ⁻¹' (Set.range ((↑) : ℚ → ℝ) ×ˢ Set.range ((↑) : ℚ → ℝ)) := by
-    ext w; simp [Set.mem_prod]
+    ext w; simp
   have hS : Dense {w : ℂ | w.re ∈ Set.range ((↑) : ℚ → ℝ) ∧ w.im ∈ Set.range ((↑) : ℚ → ℝ)} := by
     rw [h2]; exact h1.preimage Complex.equivRealProdCLM.toHomeomorph.isOpenMap
   exact hS.preimage UpperHalfPlane.isOpenEmbedding_coe.isOpenMap
@@ -305,7 +309,7 @@ private theorem exists_glFin_eq_one_and_smul_I_eq (z : UpperHalfPlane) (hx : (z 
   have hy0 : (0 : ℝ) < y := by rw [hy]; exact z.im_pos
   have hyq : (0 : ℚ) < y := by exact_mod_cast hy0
   let A : Matrix (Fin 2) (Fin 2) ℚ := !![y, x; 0, 1]
-  have hdetA : A.det = y := by simp [A, Matrix.det_fin_two_of]
+  have hdetA : A.det = y := by simp [A]
   let γ : GL (Fin 2) ℚ := Matrix.GeneralLinearGroup.mkOfDetNeZero A (by rw [hdetA]; exact hyq.ne')
   let h : AdelicGL2 (𝓞 ℚ) ℚ :=
     globalPoints (𝓞 ℚ) ℚ γ * finEmbed (𝓞 ℚ) ℚ (glFin (𝓞 ℚ) ℚ (globalPoints (𝓞 ℚ) ℚ γ))⁻¹
@@ -327,8 +331,7 @@ private theorem exists_glFin_eq_one_and_smul_I_eq (z : UpperHalfPlane) (hx : (z 
   rw [UpperHalfPlane.coe_im] at hy
   apply UpperHalfPlane.ext
   rw [UpperHalfPlane.coe_smul_of_det_pos hdetpos]
-  simp only [UpperHalfPlane.num, UpperHalfPlane.denom, hPmat, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, UpperHalfPlane.coe_I,
+  simp only [UpperHalfPlane.num, UpperHalfPlane.denom, hPmat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, UpperHalfPlane.coe_I,
     Complex.ofReal_zero, zero_mul, zero_add, Complex.ofReal_one, div_one]
   apply Complex.ext <;> simp [← hx, ← hy]
 
@@ -418,7 +421,7 @@ private theorem map_algebraMap_scalar_eq_centralGL {q : ℕ} [Fact q.Prime] (d :
       = LocalNewvector.centralGL q (Units.map (algebraMap ℤ_[q] ℚ_[q]).toMonoidHom d) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Matrix.GeneralLinearGroup.map_apply]
-  simp only [LocalNewvector.centralGL, Units.coe_map, RingHom.toMonoidHom_eq_coe,
+  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe,
     MonoidHom.coe_coe, Matrix.algebraMap_matrix_apply,
     apply_ite (algebraMap ℤ_[q] ℚ_[q]), map_zero]
   rfl
@@ -538,14 +541,14 @@ private theorem glFin_globalPoints_eq_map (δ : GL (Fin 2) ℚ) :
 
 private theorem mapGL_entry_int (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (a b : Fin 2) :
     ∃ n : ℤ, ((Matrix.SpecialLinearGroup.mapGL ℚ γ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) a b = n :=
-  ⟨γ a b, by simp [Matrix.SpecialLinearGroup.mapGL]⟩
+  ⟨γ a b, by simp⟩
 
 private theorem mapGL_lowerLeft_of_mem_Gamma0 {N : ℕ} {γ : Matrix.SpecialLinearGroup (Fin 2) ℤ}
     (hγ : γ ∈ CongruenceSubgroup.Gamma0 N) :
     ∃ m : ℤ, ((Matrix.SpecialLinearGroup.mapGL ℚ γ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) 1 0 = (N : ℚ) * m := by
   obtain ⟨m, hm⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd (γ 1 0) N).mp (CongruenceSubgroup.Gamma0_mem.mp hγ)
   refine ⟨m, ?_⟩
-  simp [Matrix.SpecialLinearGroup.mapGL, hm]
+  simp [hm]
 
 private theorem glFin_globalPoints_mapGL_mem_finiteLevelZero {N : ℕ} (hN : N ≠ 0) {γ : Matrix.SpecialLinearGroup (Fin 2) ℤ}
     (hγ : γ ∈ CongruenceSubgroup.Gamma0 N) :
@@ -562,12 +565,12 @@ private theorem map_castHom_mapGL (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
     Matrix.GeneralLinearGroup.map (Rat.castHom ℝ) (Matrix.SpecialLinearGroup.mapGL ℚ γ)
       = Matrix.SpecialLinearGroup.mapGL ℝ γ := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp [Matrix.SpecialLinearGroup.mapGL]
+  simp
 
 private theorem mapGL_mem_GLPos (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
     (Matrix.SpecialLinearGroup.mapGL ℝ γ : GL (Fin 2) ℝ) ∈ Matrix.GLPos (Fin 2) ℝ := by
   rw [Matrix.mem_glpos]
-  simp [Matrix.SpecialLinearGroup.mapGL]
+  simp
 
 end DescentEngine
 
@@ -603,7 +606,7 @@ private theorem apply_map_archHom_eq_one (hη : IsFiniteOrderHeckeChar ℚ η) (
     rw [Units.val_pow_eq_pow_val, Units.val_mk0, Real.rpow_inv_natCast_pow hu.le hn.ne']
   have h1 : η (Units.map archHom (Units.mk0 _ hs.ne')) ^ n = 1 := by
     have h2 := congrArg (fun χ : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ => χ (Units.map archHom (Units.mk0 _ hs.ne'))) hηn
-    simpa using h2
+    exact h2
   rw [hu', map_pow, map_pow, h1]
 
 private theorem det_eq_map_archHom {h : AdelicGL2 (𝓞 ℚ) ℚ} (hh : glFin (𝓞 ℚ) ℚ h = 1) :
@@ -613,7 +616,7 @@ private theorem det_eq_map_archHom {h : AdelicGL2 (𝓞 ℚ) ℚ} (hh : glFin (�
     rfl
   have h2 : (h.det : AdeleRing (𝓞 ℚ) ℚ).2 = 1 := by
     have h3 := congrArg (fun g : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ) => (g.det : FiniteAdeleRing (𝓞 ℚ) ℚ)) hh
-    simp only [glFin, Matrix.GeneralLinearGroup.map_det, Units.coe_map, map_one, Units.val_one] at h3
+    simp only [glFin, Matrix.GeneralLinearGroup.map_det, map_one, Units.val_one] at h3
     exact h3
   ext1
   refine Prod.ext ?_ ?_
@@ -863,10 +866,10 @@ private theorem theta_eq_one_of_sub_one_mem
     rw [LocalNewvector.mem_congruenceK1_iff]
     refine ⟨Units.map (algebraMap ℤ_[q] (Matrix (Fin 2) (Fin 2) ℤ_[q])).toMonoidHom t,
       DescentSupportB.map_algebraMap_scalar_eq_centralGL t, ?_, ?_⟩
-    · simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Matrix.algebraMap_matrix_apply,
+    · simp only [Units.coe_map, MonoidHom.coe_coe, Matrix.algebraMap_matrix_apply,
         if_neg (show (1 : Fin 2) ≠ 0 by decide)]
       exact Ideal.zero_mem _
-    · simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Matrix.algebraMap_matrix_apply]
+    · simp only [Units.coe_map, MonoidHom.coe_coe, Matrix.algebraMap_matrix_apply]
       exact ht
   have h1 : (θ t : ℂ) • y = y := by rw [← hcent t, mem_fixedSubmodule_iff.mp hfix _ hmem]
   have h2 : ((θ t : ℂ) - 1) • y = 0 := by rw [sub_smul, one_smul, h1, sub_self]
@@ -882,7 +885,7 @@ private theorem ker_red_le
   refine theta_eq_one_of_sub_one_mem ηc hfix hcent hy₀ u ?_
   have hval : PadicInt.toZModPow (max a 1) (u : ℤ_[q]) = 1 := by
     have := congrArg (fun r : (ZMod (q ^ max a 1))ˣ => (r : ZMod (q ^ max a 1))) hu
-    simp only [Units.coe_map, Units.val_one] at this
+    simp only [Units.val_one] at this
     exact this
   rw [← PadicInt.ker_toZModPow, RingHom.mem_ker, map_sub, map_one, hval, sub_self]
 

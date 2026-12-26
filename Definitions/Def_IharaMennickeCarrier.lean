@@ -1,7 +1,12 @@
-import Definitions.Def_Gamma0Away
-import Definitions.Def_IharaAmalgamMap
-import Definitions.Def_Gamma0AwayUnitsChar
-import Mathlib.GroupTheory.Subgroup.Simple
+module
+public import Definitions.Def_Gamma0Away
+public import Definitions.Def_IharaAmalgamMap
+public import Definitions.Def_Gamma0AwayUnitsChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Matrix
 
@@ -61,7 +66,7 @@ theorem slToAway_mennickeA_pow_mem (hNq : Nat.Coprime N q) :
     Matrix.SpecialLinearGroup.coe_one]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.map_apply, Function.comp_apply]
+    simp [Matrix.map_apply]
 
 theorem normalClosure_le_principalCongruenceAway (hNq : Nat.Coprime N q) :
     Subgroup.normalClosure ({(slToAway q mennickeA) ^ N} : Set SL(2, ZAway q)) ≤

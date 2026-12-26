@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_PointChart
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_comp_projMap_mul_eq_mul_comp_projMap_of_one_comp_eq
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_comp_projMap_eq_of_isOriginChartSection
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
-import Theorems.Thm_WeierstrassProjModel_exists_isCoefficientHom
-import Theorems.Thm_WeierstrassProjModel_RelativeGroupLaw_exists_isOriginChartSection_iff_one_eq_kwZeroSect
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_comp_projMap_mul_eq_mul_comp_projMap_of_one_comp_eq
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_comp_projMap_eq_of_isOriginChartSection
+public import Theorems.Thm_WeierstrassProjModel_exists_isCoefficientHom
+public import Theorems.Thm_WeierstrassProjModel_RelativeGroupLaw_exists_isOriginChartSection_iff_one_eq_kwZeroSect
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_exists_isPullback_comp_nsmul_isSectionThrough_iff_of_one_eq_kwZeroSect
 
 set_option autoImplicit false
@@ -58,8 +62,8 @@ theorem isSectionThrough_iff_comp_projMap (S : Section (V.map f)) (x y : T) :
       ∃ χ : ZChartRing V →+* T, S.1 ≫ Proj.map φ hφ = Spec.map (CommRingCat.ofHom χ) ≫ zChartι V ∧
         χ (xOverZ V) = x ∧ χ (yOverZ V) = y := by
   have h₂ : φ (coord V 2) ∈ projModelGradingCR (V.map f) 1 := φ.2 (coord_mem V 2)
-  have h₀ : φ (coord V 0) ∈ projModelGradingCR (V.map f) (1 • 1) := by simpa using φ.2 (coord_mem V 0)
-  have h₁ : φ (coord V 1) ∈ projModelGradingCR (V.map f) (1 • 1) := by simpa using φ.2 (coord_mem V 1)
+  have h₀ : φ (coord V 0) ∈ projModelGradingCR (V.map f) (1 • 1) := φ.2 (coord_mem V 0)
+  have h₁ : φ (coord V 1) ∈ projModelGradingCR (V.map f) (1 • 1) := φ.2 (coord_mem V 1)
   rw [isSectionThrough_iff_of_eq V f S x y (φ (coord V 0)) (φ (coord V 1)) (φ (coord V 2))
     (hcoef.2 0) (hcoef.2 1) (hcoef.2 2) h₂ h₀ h₁]
   have hmkx : Away.map φ (coord V 2) (xOverZ V) = Away.mk (projModelGradingCR (V.map f)) h₂ 1 (φ (coord V 0)) h₀ := by
@@ -97,7 +101,7 @@ theorem isSectionThrough_iff_comp_projMap (S : Section (V.map f)) (x y : T) :
       have heq : χ₀ = χ₁.hom.comp (Away.map φ (coord V 2)) := by
         have h1 := (cancel_mono (zChartι V)).mp hcmp
         have h2 := congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
-        simpa using h2
+        exact h2
     · rw [← hmkx, ← RingHom.comp_apply, ← heq, hx]
     · rw [← hmky, ← RingHom.comp_apply, ← heq, hy]
 

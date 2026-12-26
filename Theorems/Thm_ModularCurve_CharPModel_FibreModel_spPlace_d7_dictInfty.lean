@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_SpecializationMap
-import Definitions.Def_ModularCurve_FibreModelCuspChart
-import P2M.Util
-import P2M.Sol.S_ModularCurve_CharPModel_FibreModel_spPlace_d7_dictInfty
+module
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Definitions.Def_ModularCurve_FibreModelCuspChart
+public import P2M.Sol.S_ModularCurve_CharPModel_FibreModel_spPlace_d7_dictInfty
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicCurve ModularCurve CharPModel
 

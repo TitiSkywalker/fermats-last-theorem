@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
-import P2M.Util
-import P2M.Sol.S_Module_rankAtStalk_eq_of_forall_localizedModule_equiv
+module
+public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
+public import P2M.Util
+public import P2M.Sol.S_Module_rankAtStalk_eq_of_forall_localizedModule_equiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

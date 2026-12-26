@@ -1,8 +1,13 @@
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_FLTPrelim_Modularity
-import Mathlib.NumberTheory.Bernoulli
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_ModPForms
+public import Mathlib.NumberTheory.Bernoulli
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_gamma0_qCoeff_intCast_and_dvd_sub_one_of_five_le
 set_option autoImplicit false
 

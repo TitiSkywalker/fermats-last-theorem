@@ -1,7 +1,11 @@
-import Mathlib
-import Theorems.Thm_groupCohomology_map_coindFunctor_map_comp_coindIso_hom
-import Theorems.Thm_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_groupCohomology_map_coindFunctor_map_comp_coindIso_hom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_corestriction_map_map_res_eq_map_norm
 set_option autoImplicit false
 p2m_open "CategoryTheory groupCohomology P2MW.S_groupCohomology_exists_corestriction_map_map_res_eq_map_norm.groupCohomology"
@@ -76,7 +80,7 @@ lemma indRes_counit_mk (C : Rep.{0} k G) (h : G) (b : C) :
   change (Rep.Hom.hom ((Rep.indResHomEquiv S.subtype (Rep.res S.subtype C) C).symm (𝟙 _)))
     (Representation.IndV.mk S.subtype (Rep.res S.subtype C).ρ h b) = C.ρ h⁻¹ b
   rw [Rep.indResHomEquiv_symm_apply]
-  simp [Representation.IndV.mk, Representation.Coinvariants.lift_mk, TensorProduct.lift.tmul]
+  simp [Representation.IndV.mk, Representation.Coinvariants.lift_mk]
 
 lemma coindRes_counit_apply (C : Rep.{0} k G) (f : Rep.coind S.subtype (Rep.res S.subtype C)) :
     ((Rep.coindResAdjunction k S).counit.app C).hom f =

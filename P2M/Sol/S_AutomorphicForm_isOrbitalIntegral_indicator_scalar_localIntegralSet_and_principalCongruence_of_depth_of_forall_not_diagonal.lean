@@ -1,14 +1,18 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LatticeTreeOrbital
-import Definitions.Def_LatticeTreeBaseChange
-import Theorems.Thm_AutomorphicForm_exists_finset_isOrbitalIntegral_sum_mul_div_of_forall_mul_eq_of_isOpen
-import Theorems.Thm_LT_LatticeTree_unitOrbitalCount_eq_relIndex_mul_sum_relIndex_of_det_eq_algebraMap
-import Theorems.Thm_MeasureTheory_Measure_measure_coe_eq_relIndex_mul_of_le_of_isMulLeftInvariant
-import Theorems.Thm_LT_LatticeTree_exists_conj_eq_zpow_smul_of_not_isSquare_discr
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_natCard_adicCompletionIntegers_quot_span_eq_absNorm
-import Theorems.Thm_LT_LatticeTree_unitOrbitalCount_eq_of_anisotropic_and_eq_of_eisenstein_of_depth
-import Mathlib.Topology.Algebra.OpenSubgroup
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LatticeTreeOrbital
+public import Definitions.Def_LatticeTreeBaseChange
+public import Theorems.Thm_AutomorphicForm_exists_finset_isOrbitalIntegral_sum_mul_div_of_forall_mul_eq_of_isOpen
+public import Theorems.Thm_LT_LatticeTree_unitOrbitalCount_eq_relIndex_mul_sum_relIndex_of_det_eq_algebraMap
+public import Theorems.Thm_MeasureTheory_Measure_measure_coe_eq_relIndex_mul_of_le_of_isMulLeftInvariant
+public import Theorems.Thm_LT_LatticeTree_exists_conj_eq_zpow_smul_of_not_isSquare_discr
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_natCard_adicCompletionIntegers_quot_span_eq_absNorm
+public import Theorems.Thm_LT_LatticeTree_unitOrbitalCount_eq_of_anisotropic_and_eq_of_eisenstein_of_depth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isOrbitalIntegral_indicator_scalar_localIntegralSet_and_principalCongruence_of_depth_of_forall_not_diagonal
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
 
@@ -72,7 +76,7 @@ theorem conj_scalar_inv_mul (c : (v.adicCompletion K)ˣ) (γ x : GL (Fin 2) (v.a
 theorem centralizer_scalar_inv_mul (c : (v.adicCompletion K)ˣ) (γ : GL (Fin 2) (v.adicCompletion K)) :
     localCentralizer K v ((Matrix.GeneralLinearGroup.scalar (Fin 2) c)⁻¹ * γ) = localCentralizer K v γ := by
   ext t
-  simp only [localCentralizer, Subgroup.mem_centralizer_singleton_iff]
+  simp only [Subgroup.mem_centralizer_singleton_iff]
   have e1 : t * ((Matrix.GeneralLinearGroup.scalar (Fin 2) c)⁻¹ * γ) =
       (Matrix.GeneralLinearGroup.scalar (Fin 2) c)⁻¹ * (t * γ) := by
     rw [← mul_assoc, ← scalar_inv_mul_comm K v c t, mul_assoc]
@@ -209,7 +213,7 @@ theorem mem_Tc (δ t : GL (Fin 2) (v.adicCompletion K)) :
     t ∈ Tc K v δ ↔ t ∈ Subgroup.centralizer ({δ} : Set (GL (Fin 2) (v.adicCompletion K))) ∧
       ∃ w : (v.adicCompletionIntegers K)ˣ,
         Matrix.det (t : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) = algebraMap (v.adicCompletionIntegers K) (v.adicCompletion K) w := by
-  simp only [Tc, Subgroup.mem_inf, Subgroup.mem_comap, MonoidHom.mem_range]
+  simp only [Tc, Subgroup.mem_inf, MonoidHom.mem_range]
   refine and_congr_right fun _ => ⟨?_, ?_⟩
   · rintro ⟨w, hw⟩
     refine ⟨w, ?_⟩
@@ -540,7 +544,7 @@ theorem mul_eq_mul_iff_exists_eq_smul_one_add_smul (A g : Matrix (Fin 2) (Fin 2)
           exact hA ⟨A 0 0, (mat2_eq_smul_one_iff A (A 0 0)).2 ⟨rfl, hb, hc, by linear_combination (-1 : F) * had⟩⟩
         refine ⟨g 0 0 - (g 0 0 - g 1 1) / (A 0 0 - A 1 1) * A 0 0, (g 0 0 - g 1 1) / (A 0 0 - A 1 1), ?_⟩
         rw [mat2_eq_smul_one_add_smul_iff]
-        simp only [hb, hc, mul_zero, zero_mul, add_zero, zero_add] at h00 h01 h10 h11
+        simp only [hb, hc, mul_zero, zero_mul, add_zero] at h00 h01 h10 h11
         have hq : g 0 1 = 0 := by
           have : g 0 1 * (A 0 0 - A 1 1) = 0 := by linear_combination (-1 : F) * h01
           exact (mul_eq_zero.1 this).resolve_right had
@@ -553,7 +557,7 @@ theorem mul_eq_mul_iff_exists_eq_smul_one_add_smul (A g : Matrix (Fin 2) (Fin 2)
       ·
         refine ⟨g 0 0 - g 1 0 / A 1 0 * A 0 0, g 1 0 / A 1 0, ?_⟩
         rw [mat2_eq_smul_one_add_smul_iff]
-        simp only [hb, mul_zero, zero_mul, add_zero, zero_add] at h00 h01 h10 h11
+        simp only [hb, mul_zero, zero_mul, zero_add] at h00 h01 h10 h11
         have hq : g 0 1 = 0 := by
           have : g 0 1 * A 1 0 = 0 := by linear_combination h00
           exact (mul_eq_zero.1 this).resolve_right hc
@@ -638,7 +642,7 @@ theorem not_exists_eq_smul_one_of_forall_not_diagonal (γ₀ : GL (Fin 2) F)
 theorem det_smul_one_add_smul (a b : F) (Y : Matrix (Fin 2) (Fin 2) F) :
     (a • (1 : Matrix (Fin 2) (Fin 2) F) + b • Y).det = a ^ 2 + a * b * Y.trace + b ^ 2 * Y.det := by
   simp only [Matrix.det_fin_two, Matrix.trace_fin_two, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply_eq,
-    Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), smul_eq_mul]
+    Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0)]
   ring
 
 theorem trace_smul_one_add_smul (a b : F) (Y : Matrix (Fin 2) (Fin 2) F) :
@@ -1400,10 +1404,10 @@ theorem torus_A8a {ϖ : v.adicCompletion K} (hϖ : Valued.v ϖ = Multiplicative.
     have key := hanis (Ideal.Quotient.mk _ (Y₁ 0 0)) (Pi.single 0 1) (by
       ext i
       fin_cases i <;>
-        simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply, h10, Pi.single_apply])
+        simp [Matrix.mulVec, Fin.sum_univ_two, Matrix.map_apply, h10, Pi.single_apply])
     have h1 : (1 : v.adicCompletionIntegers K ⧸ Ideal.span {ϖR}) = 0 := by
       have := congrFun key 0
-      simpa using this
+      exact this
     exact hϖirr.not_isUnit (Ideal.span_singleton_eq_top.mp
       ((Ideal.Quotient.zero_eq_one_iff).mp h1.symm))
 
@@ -1938,7 +1942,7 @@ theorem core
     · congr 1
       rw [hBT]
       ext t
-      simp only [Set.mem_preimage, Set.mem_setOf_eq, mem_Tc]
+      simp only [Set.mem_setOf_eq, mem_Tc]
       constructor
       · rintro ⟨-, h1, -⟩
         refine ⟨?_, exists_units_eq_of_valuation_eq_one K v h1⟩
@@ -1974,7 +1978,7 @@ theorem core
                 (v.adicCompletionIntegers K : Set (v.adicCompletion K)) ∩
             (fun g : GL (Fin 2) (v.adicCompletion K) => Matrix.trace (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K))) ⁻¹' (v.adicCompletionIntegers K : Set (v.adicCompletion K)))) := by
         ext g
-        simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage, SetLike.mem_coe,
+        simp only [Set.mem_inter_iff, Set.mem_preimage, SetLike.mem_coe,
           HeightOneSpectrum.mem_adicCompletionIntegers]
         constructor
         · rintro ⟨hg, h1, h2⟩
@@ -2032,7 +2036,7 @@ def f1 (c : (v.adicCompletion K)ˣ) : GL (Fin 2) (v.adicCompletion K) → ℂ :=
 
 theorem trace_smul_one_add_smul_Kv (a b : v.adicCompletion K) (Y : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) :
     (a • (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) + b • Y).trace = 2 * a + b * Y.trace := by
-  simp [Matrix.trace_fin_two]; ring
+  simp; ring
 
 theorem det_smul_one_add_smul_Kv (a b : v.adicCompletion K) (Y : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) :
     (a • (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) + b • Y).det = a ^ 2 + a * b * Y.trace + b ^ 2 * Y.det := by
@@ -2149,7 +2153,7 @@ theorem kp_clause
       rw [← hM, ← hcg, smul_smul, Units.mul_inv, one_smul]
     have key : ∀ (s : v.adicCompletion K) (N : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)),
         (s • N).trace ^ 2 - 4 * (s • N).det = s ^ 2 * (N.trace ^ 2 - 4 * N.det) := by
-      intro s N; simp [Matrix.det_fin_two, Matrix.trace_fin_two]; ring
+      intro s N; simp [Matrix.trace_fin_two]; ring
     rw [e1, key, discr_smul_one_add_smul_Kv] at hγreg
     rw [e2, key, discr_smul_one_add_smul_Kv]
     have hdisc : D.Y.trace ^ 2 - 4 * D.Y.det ≠ 0 := fun h => hγreg (by rw [h]; ring)

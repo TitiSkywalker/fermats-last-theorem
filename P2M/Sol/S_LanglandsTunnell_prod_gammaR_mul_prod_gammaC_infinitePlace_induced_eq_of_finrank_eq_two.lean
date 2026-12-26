@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_ArchParam
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_ArchParam
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_prod_gammaR_mul_prod_gammaC_infinitePlace_induced_eq_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -121,7 +127,7 @@ theorem solution
         (p := fun w : InfinitePlace E => w.IsReal) (by simp)]
       exact Finset.prod_congr rfl fun w _ => by simp only [Φ, dif_pos w.2]
     · rw [Finset.prod_subtype (Finset.univ.filter fun w : InfinitePlace E => ¬ w.IsReal)
-        (p := fun w : InfinitePlace E => w.IsComplex) (by simp [not_isReal_iff_isComplex])]
+        (p := fun w : InfinitePlace E => w.IsComplex) (by simp)]
       exact Finset.prod_congr rfl fun w _ => by
         simp only [Φ, dif_neg (not_isReal_iff_isComplex.mpr w.2)]
 
@@ -177,7 +183,7 @@ theorem solution
       have hne' : (⟨w₁, h₁⟩ : {w' : InfinitePlace M // w'.IsReal}) ≠ ⟨w₂, h₂⟩ :=
         fun h => hne (congrArg Subtype.val h)
       rw [hRM, hCM, Finset.prod_empty, mul_one, Finset.prod_pair hne']
-      simp only [Φ, dif_pos hw, hA, hR]
+      simp only [Φ, dif_pos hw, hA]
       have eU₁ : U' w₁ h₁ = U w hw := by rw [hU']; exact depfun_congr U hc₁ _ _
       have eU₂ : U' w₂ h₂ = U w hw := by rw [hU']; exact depfun_congr U hc₂ _ _
       have ea₁ : a' w₁ h₁ = a w hw + d w₁ h₁ := by rw [ha']; congr 1; exact depfun_congr a hc₁ _ _
@@ -264,6 +270,6 @@ theorem solution
     rw [eV, ek, Nat.cast_zero, zero_div, add_zero, ← Complex.Gammaℝ_mul_Gammaℝ_add_one]
     rcases hv (a w hw) with ha | ha
     · rw [ha]
-      simp only [signShift_zero, add_zero, show (1 : ZMod 2) + 0 = 1 by decide, signShift_one, add_assoc]
+      simp only [signShift_zero, add_zero, signShift_one, add_assoc]
     · rw [ha, signShift_one, show (1 : ZMod 2) + 1 = 0 by decide, signShift_zero, add_zero, add_assoc,
         mul_comm]

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_DieudonneDatum_exists_free_cover_of_isNilpotent
 
 set_option autoImplicit false

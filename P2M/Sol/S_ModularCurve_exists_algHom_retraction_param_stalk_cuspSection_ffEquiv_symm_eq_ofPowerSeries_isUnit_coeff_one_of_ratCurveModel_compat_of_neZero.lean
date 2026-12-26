@@ -1,31 +1,33 @@
-import Mathlib
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_ModularCurve_HeckeProj
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_ModularCurve_QAdicPlace
-import Theorems.Thm_AlgebraicGeometry_exists_algHom_retraction_stalk_and_ker_le_span_sup_sq_of_section_of_smoothOfRelativeDimension_one
-import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
-import Theorems.Thm_AlgebraicGeometry_Scheme_mem_range_algebraMap_stalk_functionField_of_forall_specializes_isUnit_of_exists_mul_eq
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
-import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_AlgebraicGeometry_genericPoint_mem_preimage_comp_pullback_fst_of_injective_algebraMap
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import Theorems.Thm_ModularCurve_exists_notMem_span_germ_and_ffEquiv_symm_stalkMap_stalkSpecializes_eq_jq_mul_cuspSection_of_ratCurveModel_compat_of_neZero
-import Theorems.Thm_ModularCurve_exists_isUnit_stalk_ffEquiv_symm_stalkMap_genericPoint_eq_jq_of_specializes_cuspSection_of_ratCurveModel_compat_of_neZero
-import Theorems.Thm_ModularCurve_exists_isUnit_stalk_ffEquiv_symm_stalkMap_mul_stalkSpecializes_eq_jq_inv_cuspSection_of_ratCurveModel_compat_of_neZero
-import Theorems.Thm_AlgebraicGeometry_isPrime_span_germ_and_ne_zero_of_isIntegral_fibre_of_smoothOfRelativeDimension_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_ModularCurve_HeckeProj
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Theorems.Thm_AlgebraicGeometry_exists_algHom_retraction_stalk_and_ker_le_span_sup_sq_of_section_of_smoothOfRelativeDimension_one
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
+public import Theorems.Thm_AlgebraicGeometry_Scheme_mem_range_algebraMap_stalk_functionField_of_forall_specializes_isUnit_of_exists_mul_eq
+public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+public import Theorems.Thm_AlgebraicGeometry_genericPoint_mem_preimage_comp_pullback_fst_of_injective_algebraMap
+public import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
+public import Theorems.Thm_ModularCurve_exists_notMem_span_germ_and_ffEquiv_symm_stalkMap_stalkSpecializes_eq_jq_mul_cuspSection_of_ratCurveModel_compat_of_neZero
+public import Theorems.Thm_ModularCurve_exists_isUnit_stalk_ffEquiv_symm_stalkMap_genericPoint_eq_jq_of_specializes_cuspSection_of_ratCurveModel_compat_of_neZero
+public import Theorems.Thm_ModularCurve_exists_isUnit_stalk_ffEquiv_symm_stalkMap_mul_stalkSpecializes_eq_jq_inv_cuspSection_of_ratCurveModel_compat_of_neZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algHom_retraction_param_stalk_cuspSection_ffEquiv_symm_eq_ofPowerSeries_isUnit_coeff_one_of_ratCurveModel_compat_of_neZero
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_zp ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure
 attribute [-instance] AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation
@@ -226,7 +228,7 @@ theorem solution
       ((X.presheaf.germ ⊤ (εinf.1.base s) trivial).hom (c.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of ↥(GaloisRep.ratLocalizedAt p))).inv.hom r)))) :
         ↥(modularFunctionFieldFull N)) : LaurentSeries ℚ) = HahnSeries.C (algebraMap ↥(GaloisRep.ratLocalizedAt p) ℚ r) := by
     intro r
-    simp only [hΘ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+    simp only [hΘ, RingHom.comp_apply, RingEquiv.coe_toRingHom]
     rw [RingHom.algebraMap_toAlgebra]
     erw [← CommRingCat.comp_apply (X.presheaf.stalkSpecializes _) (X.presheaf.stalkSpecializes hξX), TopCat.Presheaf.stalkSpecializes_comp]
     erw [← CommRingCat.comp_apply (X.presheaf.germ ⊤ (εinf.1.base s) trivial) (X.presheaf.stalkSpecializes _),
@@ -418,7 +420,7 @@ theorem solution
       intro x' h
       have e1 := congrArg (fun g => g.base (IsLocalRing.closedPoint (X.presheaf.stalk x')))
         (Scheme.SpecMap_stalkSpecializes_fromSpecStalk (X := X) h)
-      simp only [Scheme.Hom.comp_base, TopCat.comp_app, Scheme.fromSpecStalk_closedPoint] at e1
+      simp only [Scheme.Hom.comp_base, Scheme.fromSpecStalk_closedPoint] at e1
       exact e1
 
     have hπsurj : Function.Surjective π := fun r => ⟨_, π.commutes r⟩
@@ -427,7 +429,7 @@ theorem solution
       intro 𝔮 h𝔮 hle hϖ
       apply le_antisymm _ hle
       haveI := h𝔮
-      have hmp : (𝔮.map π).IsPrime := Ideal.map_isPrime_of_surjective hπsurj (by simpa using hle)
+      have hmp : (𝔮.map π).IsPrime := Ideal.map_isPrime_of_surjective hπsurj (hle)
       by_cases hbot : 𝔮.map π = ⊥
       · intro q hq
         rw [RingHom.mem_ker, ← Ideal.mem_bot, ← hbot]
@@ -521,10 +523,10 @@ theorem solution
     apply hβ0
     apply hΘinj
     rw [map_zero]
-    exact hcoeinj (by simpa using h)
+    exact hcoeinj (h)
   have hjq0 : (jq : LaurentSeries ℚ) ≠ 0 := by
     intro h; rw [h, zero_mul] at hΘab
-    exact hα0 (hΘinj (by rw [map_zero]; exact hcoeinj (by simpa using hΘab)))
+    exact hα0 (hΘinj (by rw [map_zero]; exact hcoeinj (hΘab)))
   have hΘdiv : ((Θ (β / α) : ↥(modularFunctionFieldFull N)) : LaurentSeries ℚ) = (jq : LaurentSeries ℚ)⁻¹ := by
     rw [map_div₀]
     push_cast
@@ -543,7 +545,7 @@ theorem solution
       obtain ⟨g, hgu, hg⟩ :=
         ModularCurve.exists_isUnit_stalk_ffEquiv_symm_stalkMap_mul_stalkSpecializes_eq_jq_inv_cuspSection_of_ratCurveModel_compat_of_neZero
           N p hpN c M₀ e₀ he₀ εinf x₀ y hx₀ hy hyε hyx₀ Mη eη heη hgal hcompat ρ hρ Ms es hes_iso hes hsp s hs hspec
-          π.toRingHom (fun r => by exact π.commutes r) hker t₀ hπt₀ hcot
+          π.toRingHom (fun r => π.commutes r) hker t₀ hπt₀ hcot
       have hgτ : algebraMap (X.presheaf.stalk ((e₀ ≫ pullback.fst c _).base x₀.1)) X.functionField g * τ = β / α := by
         have h1 : ((Θ (algebraMap (X.presheaf.stalk ((e₀ ≫ pullback.fst c _).base x₀.1)) X.functionField g * τ) : ↥(modularFunctionFieldFull N)) : LaurentSeries ℚ) =
             (jq : LaurentSeries ℚ)⁻¹ := by

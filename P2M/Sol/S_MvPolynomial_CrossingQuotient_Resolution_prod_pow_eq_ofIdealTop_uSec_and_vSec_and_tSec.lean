@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_ofIdealTop_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_ofIdealTop_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_prod_pow_eq_ofIdealTop_uSec_and_vSec_and_tSec
 set_option autoImplicit false
 universe u
@@ -56,7 +61,7 @@ theorem ι_appTop_toCrossing_appTop (i : Fin e) (c : CrossingQuotient W (t ^ e))
   show (Spec.map (CommRingCat.ofHom (resolutionChart t e i).toRingHom)).appTop.hom _ = _
   have := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (resolutionChart t e i).toRingHom)
   have h2 := congrArg (fun φ => φ.hom c) this
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h2
+  simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at h2
   exact h2.symm
 
 theorem ι_appTop_uSec (i : Fin e) :
@@ -76,7 +81,7 @@ theorem ι_appTop_tSec (i : Fin e) :
   rw [h, ι_toSpec]
   have := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap W (CrossingQuotient W t)))
   have h2 := congrArg (fun φ => φ.hom t) this
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h2
+  simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at h2
   rw [← algebraMap_eq_U_mul_V]
   exact h2.symm
 
@@ -201,10 +206,10 @@ theorem prod_chartTable_pow (i : Fin e) (n : Fin (e + 1) → ℕ) :
       obtain ⟨hc1, hc2⟩ := hc
       have h1 : (c : ℕ) ≠ i := fun h => hc1 (Fin.ext h)
       have h2 : (c : ℕ) ≠ (i : ℕ) + 1 := fun h => hc2 (Fin.ext h)
-      simp only [chartTable, h1, h2, if_false, Ideal.one_eq_top]
+      simp only [chartTable, h1, h2, Ideal.one_eq_top]
       exact Ideal.top_pow _ _)
     (fun h => (h (Finset.mem_univ _)).elim) (fun h => (h (Finset.mem_univ _)).elim)]
-  simp only [chartTable, Fin.val_mk, if_true, if_false, show ¬ ((i : ℕ) + 1 = (i : ℕ)) from Nat.succ_ne_self _]
+  simp only [chartTable, if_true, if_false, show ¬ ((i : ℕ) + 1 = (i : ℕ)) from Nat.succ_ne_self _]
   rw [Ideal.span_singleton_pow, Ideal.span_singleton_pow, Ideal.span_singleton_mul_span_singleton]
 
 variable (F : Fin (e + 1) → (Resolution t e).IdealSheafData)

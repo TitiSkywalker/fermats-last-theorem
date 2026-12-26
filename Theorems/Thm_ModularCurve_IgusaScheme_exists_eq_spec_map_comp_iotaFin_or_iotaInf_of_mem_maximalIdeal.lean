@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import P2M.Util
-import P2M.Sol.S_ModularCurve_IgusaScheme_exists_eq_spec_map_comp_iotaFin_or_iotaInf_of_mem_maximalIdeal
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_IgusaScheme_exists_eq_spec_map_comp_iotaFin_or_iotaInf_of_mem_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ModularCurve ModularCurve.IgusaScheme
 

@@ -1,7 +1,12 @@
-import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_degeneracy_Gamma0
 
 p2m_open_scoped "MatrixGroups ModularForm P2MW.S_CuspForm_exists_degeneracy_Gamma0.ModularForm Pointwise"
@@ -71,7 +76,7 @@ theorem Gamma0_le_conj_Gamma0 {M N d : ℕ} (hd : d ≠ 0) (hdiv : d * M ∣ N) 
     simp only [Units.val_mul, Matrix.SpecialLinearGroup.mapGL_coe_matrix, val_heckeDiagMatrix hd]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, B, hc', mul_comm]
+      simp [Matrix.mul_apply, B, hc', mul_comm]
 
 theorem exists_cuspForm {M N d : ℕ} [NeZero N] (hdiv : d * M ∣ N)
     (f : CuspForm (CongruenceSubgroup.Gamma0 M) k) :

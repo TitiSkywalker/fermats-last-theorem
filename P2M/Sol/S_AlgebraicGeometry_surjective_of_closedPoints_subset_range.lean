@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_surjective_of_closedPoints_subset_range
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem FinLC.inter {s t : Set X} (hs : FinLC s) (ht : FinLC t) : FinLC (s ∩ t
   · rintro z ⟨a, ha, b, hb, rfl⟩
     exact (hSl a ha).inter (hTl b hb)
   · ext x
-    simp only [Set.mem_inter_iff, Set.mem_sUnion, Set.mem_image2, exists_exists_and_exists_and_eq_and]
+    simp only [Set.mem_sUnion, Set.mem_image2, exists_exists_and_exists_and_eq_and]
     constructor
     · rintro ⟨⟨a, ha, hxa⟩, ⟨b, hb, hxb⟩⟩
       exact ⟨a, ha, b, hb, hxa, hxb⟩
@@ -95,7 +101,7 @@ theorem surjective_of_closedPoints_subset_range {X Y : Scheme.{u}} (f : X ⟶ Y)
   refine ⟨fun y => ?_⟩
   by_contra hy
   have hlc : IsLocallyConstructible (Set.range f.base) := by
-    simpa [Set.image_univ] using f.isLocallyConstructible_image (s := Set.univ) (by simp)
+    simpa using f.isLocallyConstructible_image (s := Set.univ) (by simp)
   have hne : ((Set.range f.base)ᶜ).Nonempty := ⟨y, hy⟩
   obtain ⟨z, hz, hzc⟩ :=
     nonempty_inter_closedPoints_of_isLocallyConstructible (isLocallyConstructible_compl hlc) hne

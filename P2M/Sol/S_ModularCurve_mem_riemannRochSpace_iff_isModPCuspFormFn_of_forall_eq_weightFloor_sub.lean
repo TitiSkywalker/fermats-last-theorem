@@ -1,28 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_WeightDivisor
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_ModularCurve_ModPFormFn
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_ModularCurve_stackOrd_nonneg_and_le_ord_of_isModPFormFn
-import Theorems.Thm_ModularCurve_isModPFormFn_of_forall_stackOrd_nonneg_of_forall_le_ord
-import Theorems.Thm_ModularCurve_isModPFormFn_zero_and_add_and_smul
-import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidth_of_ord_pos
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_AlgebraicCurve_Place_mem_toValuationSubring_of_isIntegral_adjoin
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_ord_neg
-import Theorems.Thm_AlgebraicCurve_Place_ord_add_eq_of_lt
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_forall_mem_toValuationSubring
-import Theorems.Thm_ModularCurve_finiteDimensional_and_isSeparable_adjoin_jGeomGen_of_isSeparable_jqNModC
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
-import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_isIntegral_adjoin_of_ord_nonneg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_WeightDivisor
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_ModularCurve_ModPFormFn
+public import Theorems.Thm_ModularCurve_stackOrd_nonneg_and_le_ord_of_isModPFormFn
+public import Theorems.Thm_ModularCurve_isModPFormFn_of_forall_stackOrd_nonneg_of_forall_le_ord
+public import Theorems.Thm_ModularCurve_isModPFormFn_zero_and_add_and_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mem_riemannRochSpace_iff_isModPCuspFormFn_of_forall_eq_weightFloor_sub
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL WeierstrassCurve.twoVeluCurve_a₁ WeierstrassCurve.twoVeluCurve_a₂ WeierstrassCurve.twoVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₂ WeierstrassCurve.xVeluCurve_a₁ WeierstrassCurve.veluWSum_empty WeierstrassCurve.veluQuotient_a₁ WeierstrassCurve.veluQuotient_a₃ WeierstrassCurve.veluQuotient_empty WeierstrassCurve.veluTSum_empty WeierstrassCurve.veluQuotient_a₂ WeierstrassCurve.veluQuotient2_a₂ WeierstrassCurve.veluQuotient2_a₃ WeierstrassCurve.veluQuotient2_a₁ WeierstrassCurve.veluPointMap2_zero WeierstrassCurve.Affine.Point.coordsOrZero_some WeierstrassCurve.Affine.Point.coordsOrZero_zero WeierstrassCurve.veluY_empty WeierstrassCurve.veluX_empty WeierstrassCurve.map_veluU WeierstrassCurve.map_veluT WeierstrassCurve.map_veluW WeierstrassCurve.map_veluGy WeierstrassCurve.map_veluGx WeierstrassCurve.map_veluWSum_singleton WeierstrassCurve.map_veluTSum_singleton WeierstrassCurve.veluPointMap3_zero WeierstrassCurve.vcInvEmbedding_apply compl₂EDSAux_neg_two
@@ -309,7 +297,7 @@ private theorem _root_.CuspDict.WDRR.main (p : ℕ) [hp : Fact p.Prime] (hp5 : 5
 
   by_cases hG0 : G = 0
   · subst hG0
-    simp only [true_or, ZeroMemClass.coe_zero]
+    simp only [true_or]
     exact ⟨fun _ => (isModPFormFn_zero_and_add_and_smul K m).1, fun _ _ => trivial⟩
 
   have hj0 := jGeomGen_ne_zero K N
@@ -490,17 +478,17 @@ theorem cusp_ineq_strict {G : ↥(modularFunctionFieldC K N)} (hG0 : G ≠ 0) {M
 
   set w : ℤ := -(x.ord (jGeomGen K N)) with hw
   have hwpos : 0 < w := by omega
-  have h1 : w * (2 * (m : ℤ) * M + 1) ≤ 2 * M * x.ord G := by nlinarith [h0]
+  have h1 : w * (2 * (m : ℤ) * M + 1) ≤ 2 * M * x.ord G := by linarith [h0]
   have hMpos : 0 < (M : ℤ) := by
     by_contra hM
     have hM0 : (M : ℤ) = 0 := by have := Int.natCast_nonneg M; omega
     rw [hM0] at h1
-    nlinarith
+    linarith
   by_contra hlt
   push_neg at hlt
   have h2 : x.ord G ≤ (m : ℤ) * w := by omega
   have h3 : 2 * (M : ℤ) * x.ord G ≤ 2 * M * ((m : ℤ) * w) := by nlinarith
-  nlinarith
+  linarith
 
 theorem exists_width_bound :
     ∃ B : ℕ, ∀ x : Place K ↥(modularFunctionFieldC K N), x.ord (jGeomGen K N) < 0 → -(x.ord (jGeomGen K N)) ≤ (B : ℤ) := by
@@ -539,7 +527,7 @@ theorem YM_mem (hp5 : 5 ≤ p) (hpN : ¬ p ∣ N) (G : ↥(modularFunctionFieldC
     have hordj : x.ord (jGeomGen K N) = -w := by omega
     rw [hordj]
     have hMnn : (0 : ℤ) ≤ M := Int.natCast_nonneg M
-    nlinarith [hc, hw, hMnn, mul_nonneg hMnn (show (0:ℤ) ≤ x.ord G - ((m : ℤ) * w + 1) by linarith)]
+    linarith [hc, hw, hMnn, mul_nonneg hMnn (show (0:ℤ) ≤ x.ord G - ((m : ℤ) * w + 1) by linarith)]
   ·
     unfold YM
     rw [x.ord_mul (mul_ne_zero (pow_ne_zero _ hG0) (pow_ne_zero _ hj0)) (pow_ne_zero _ hj1),

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_map_frobenius_dualNumber_eq_map_map_map
 
 set_option autoImplicit false
@@ -13,7 +19,7 @@ theorem solution
   have key : frobenius (DualNumber k) q =
       (algebraMap k (DualNumber k)).comp ((frobenius k q).comp (TrivSqZeroExt.fstHom k k k).toRingHom) := by
     refine RingHom.ext fun x => ?_
-    simp only [RingHom.comp_apply, frobenius_def]
+    simp only [frobenius_def]
     have hx : x = algebraMap k (DualNumber k) x.fst + TrivSqZeroExt.inr x.snd := by
       rw [TrivSqZeroExt.algebraMap_eq_inl]; exact (TrivSqZeroExt.inl_fst_add_inr_snd_eq x).symm
     have hn : (TrivSqZeroExt.inr x.snd : DualNumber k) ^ q = 0 := by

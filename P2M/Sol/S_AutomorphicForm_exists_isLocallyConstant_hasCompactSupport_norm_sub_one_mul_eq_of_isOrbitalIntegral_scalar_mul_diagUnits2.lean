@@ -1,17 +1,18 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_AutomorphicForm_exists_subgroup_isOpen_subset_localIntegralSet_forall_mul_eq_of_isLocalTestFn
-import Theorems.Thm_AutomorphicForm_eq_norm_inv_mul_integral_localIntegralSet_integral_conj_unipotentGL2_of_isOrbitalIntegral_of_diagonal
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_exists_subgroup_isOpen_subset_localIntegralSet_forall_mul_eq_of_isLocalTestFn
+public import Theorems.Thm_AutomorphicForm_eq_norm_inv_mul_integral_localIntegralSet_integral_conj_unipotentGL2_of_isOrbitalIntegral_of_diagonal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isLocallyConstant_hasCompactSupport_norm_sub_one_mul_eq_of_isOrbitalIntegral_scalar_mul_diagUnits2
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -47,12 +48,12 @@ theorem psi_val {R : Type*} [CommRing R] (q : Rˣ × Rˣ) (i j : Fin 2) :
   rw [val_mul_apply]
   change Matrix.scalar (Fin 2) (q.2 : R) i 0 * (!![(q.1 : R), 0; 0, ((1 : Rˣ) : R)] : Matrix (Fin 2) (Fin 2) R) 0 j +
     Matrix.scalar (Fin 2) (q.2 : R) i 1 * (!![(q.1 : R), 0; 0, ((1 : Rˣ) : R)] : Matrix (Fin 2) (Fin 2) R) 1 j = _
-  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply]
 
 theorem psi_mul {R : Type*} [CommRing R] (p q : Rˣ × Rˣ) : psi (p * q) = psi p * psi q := by
   apply Units.ext; ext i j
   rw [psi_val, val_mul_apply, psi_val, psi_val, psi_val, psi_val]
-  fin_cases i <;> fin_cases j <;> simp [mul_comm, mul_assoc, mul_left_comm]
+  fin_cases i <;> fin_cases j <;> simp [mul_assoc, mul_left_comm]
 
 theorem psi_mul_unipotent {R : Type*} [CommRing R] (q : Rˣ × Rˣ) (x : R) :
     psi q * unipotentGL2 x = unipotentGL2 ((q.1 : R) * x) * psi q := by
@@ -60,7 +61,7 @@ theorem psi_mul_unipotent {R : Type*} [CommRing R] (q : Rˣ × Rˣ) (x : R) :
   rw [val_mul_apply, val_mul_apply, psi_val, psi_val, psi_val, psi_val]
   change _ * (!![1, x; 0, 1] : Matrix (Fin 2) (Fin 2) R) 0 j + _ * (!![1, x; 0, 1] : Matrix (Fin 2) (Fin 2) R) 1 j =
     (!![1, (q.1 : R) * x; 0, 1] : Matrix (Fin 2) (Fin 2) R) i 0 * _ + (!![1, (q.1 : R) * x; 0, 1] : Matrix (Fin 2) (Fin 2) R) i 1 * _
-  fin_cases i <;> fin_cases j <;> simp [mul_comm, mul_assoc, mul_left_comm]
+  fin_cases i <;> fin_cases j <;> simp [mul_comm, mul_left_comm]
 
 theorem det_psi_mul_unipotent_conj {R : Type*} [CommRing R] (q : Rˣ × Rˣ) (x : R) (k : GL (Fin 2) R) :
     Matrix.det ((k⁻¹ * psi q * unipotentGL2 x * k : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) =
@@ -242,7 +243,7 @@ theorem isCompact_annulus (a b : ℝ) (ha : 0 < a) :
       rw [Metric.mem_closedBall, dist_zero_right]; exact hx.2
   convert hB using 1
   ext x
-  simp only [Set.mem_image, Set.mem_setOf_eq]
+  simp only [Set.mem_setOf_eq]
   constructor
   · rintro ⟨u, hu, rfl⟩; exact hu
   · intro hx
@@ -415,8 +416,7 @@ theorem solution
   have hu1 : (u : v.adicCompletion K) - 1 ≠ 0 := sub_ne_zero.mpr hu
   have hreg : AutomorphicForm.IsRegularSemisimple (Matrix.GeneralLinearGroup.scalar (Fin 2) z * diagUnits2 u 1) := by
     rw [AutomorphicForm.isRegularSemisimple_iff_ne_zero, Matrix.trace_fin_two, Matrix.det_fin_two, hγv, hγv, hγv, hγv]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
-      Matrix.empty_val']
+    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
     have : ((z : v.adicCompletion K) * u + z) ^ 2 - 4 * ((z : v.adicCompletion K) * u * z - 0 * 0) =
         ((z : v.adicCompletion K) * (u - 1)) ^ 2 := by ring
     rw [this]
@@ -438,8 +438,7 @@ theorem solution
         Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 0‖ =
       ‖(u : v.adicCompletion K) - 1‖ / ‖(u : v.adicCompletion K)‖ := by
     rw [hγv, hγv]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
-      Matrix.empty_val']
+    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
     rw [← norm_div]
     congr 1
     field_simp

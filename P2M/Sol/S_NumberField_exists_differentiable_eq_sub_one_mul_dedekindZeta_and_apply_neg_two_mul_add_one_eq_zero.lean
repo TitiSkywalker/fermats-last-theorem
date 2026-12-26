@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_NumberField_exists_completedDedekindZeta_package
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_NumberField_exists_completedDedekindZeta_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero
 
 set_option autoImplicit false

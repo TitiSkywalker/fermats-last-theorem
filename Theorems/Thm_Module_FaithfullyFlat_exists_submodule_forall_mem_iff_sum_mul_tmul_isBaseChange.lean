@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Algebra_DescentCofaces
-import P2M.Util
-import P2M.Sol.S_Module_FaithfullyFlat_exists_submodule_forall_mem_iff_sum_mul_tmul_isBaseChange
+module
+public import Mathlib
+public import Definitions.Def_Algebra_DescentCofaces
+public import P2M.Util
+public import P2M.Sol.S_Module_FaithfullyFlat_exists_submodule_forall_mem_iff_sum_mul_tmul_isBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

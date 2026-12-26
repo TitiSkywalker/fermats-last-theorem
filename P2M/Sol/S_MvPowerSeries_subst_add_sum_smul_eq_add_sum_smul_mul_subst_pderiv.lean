@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Theorems.Thm_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
-import Theorems.Thm_MvPowerSeries_coeff_sumElim_zero_subst_add_sum_X_mul_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Theorems.Thm_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
+public import Theorems.Thm_MvPowerSeries_coeff_sumElim_zero_subst_add_sum_X_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
 
 set_option autoImplicit false
@@ -128,7 +133,7 @@ theorem K1Aux_coeff_subst_elim {R τ κ : Type} [CommRing R] [Fintype τ] [Finty
   rw [finsum_eq_sum_of_support_subset _ hsupp, Finset.sum_image (fun o _ o' _ h => hemb h), Fintype.sum_option]
   have hsingle : ∀ k : κ, (Finsupp.single k 1).prod (fun k e => j k ^ e) = j k ^ 1 := fun k =>
     Finsupp.prod_single_index (pow_zero _)
-  simp only [emb, Option.elim, if_true, eq_self_iff_true, Finsupp.prod_zero_index, mul_one]
+  simp only [emb, Option.elim, if_true, Finsupp.prod_zero_index, mul_one]
   congr 1
   refine Finset.sum_congr rfl (fun k _ => ?_)
   rw [hsingle, pow_one, mul_comm]

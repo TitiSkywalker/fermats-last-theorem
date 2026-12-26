@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_exists_baseChangeAlong_isEquiv_of_forall_trace_eq
 
 set_option autoImplicit false
@@ -310,9 +315,8 @@ theorem exists_eq_sum_smul (X : Matrix m m 𝔸) : ∃ c : κ → 𝔸, X = ∑ 
   refine ⟨fun a i => c i a, ?_⟩
   ext j l i
   have := congrFun (congrFun (hc i) j) l
-  simp only [Matrix.map_apply, Pi.evalRingHom_apply, Matrix.sum_apply, Matrix.smul_apply,
-    smul_eq_mul] at this
-  simp only [Matrix.sum_apply, Finset.sum_apply, Matrix.smul_apply, smul_eq_mul, Pi.mul_apply]
+  simp only [Matrix.map_apply, Pi.evalRingHom_apply, Matrix.sum_apply, Matrix.smul_apply] at this
+  simp only [Matrix.sum_apply, Finset.sum_apply, Matrix.smul_apply, smul_eq_mul]
   exact this
 
 def coordA (X : Matrix m m 𝔸) : κ → 𝔸 :=

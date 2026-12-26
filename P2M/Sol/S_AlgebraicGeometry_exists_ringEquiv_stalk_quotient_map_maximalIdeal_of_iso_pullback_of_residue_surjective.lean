@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_ringEquiv_stalk_quotient_map_maximalIdeal_of_iso_pullback_of_residue_surjective
 
 set_option autoImplicit false
@@ -291,8 +296,7 @@ theorem inj_core
     rw [Ideal.map_map, Ideal.map_span, Ideal.map, ← Set.image_comp]
     congr 1
     ext y
-    simp only [Set.mem_image, Function.comp_apply, RingHom.coe_comp, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom, SetLike.mem_coe]
+    simp only [Set.mem_image, Function.comp_apply, RingHom.coe_comp, RingEquiv.coe_toRingHom, SetLike.mem_coe]
     constructor
     · rintro ⟨m, hm, rfl⟩; exact ⟨m, hm, (hc m).symm⟩
     · rintro ⟨m, hm, rfl⟩; exact ⟨m, hm, hc m⟩

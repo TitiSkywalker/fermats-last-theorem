@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Definitions.Def_GroupCohomology_ContinuousH1
-import P2M.Util
-import P2M.Sol.S_groupCohomology_comp_mem_coboundaries1_iff_exists_invariants_sub_deltaCochain0
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_comp_mem_coboundaries1_iff_exists_invariants_sub_deltaCochain0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

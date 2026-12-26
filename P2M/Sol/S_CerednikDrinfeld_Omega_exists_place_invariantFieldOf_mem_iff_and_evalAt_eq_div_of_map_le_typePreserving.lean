@@ -1,18 +1,19 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 
-import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_coordSub_pow_ordAt_mul_and_apply_ne_zero
-import Theorems.Thm_Valuation_exists_le_one_iff_exists_eq_mk_of_forall_exists_eq_pow_mul
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_finset_forall_v_sub_lt_of_finite_residueField
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Valuation.Discrete.Basic
-import P2M.Util
+public import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_coordSub_pow_ordAt_mul_and_apply_ne_zero
+public import Theorems.Thm_Valuation_exists_le_one_iff_exists_eq_mk_of_forall_exists_eq_pow_mul
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_finset_forall_v_sub_lt_of_finite_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_place_invariantFieldOf_mem_iff_and_evalAt_eq_div_of_map_le_typePreserving
 
 set_option autoImplicit false
@@ -183,7 +184,7 @@ theorem solution
       ⟨⟨Units.mk0 (w y) hwy0, MonoidWithZeroHom.mem_valueGroup (.ofClass w) (b := Units.mk0 (w y) hwy0) ⟨y, rfl⟩⟩, 1,
         fun h => hy1.ne (by
         have := congrArg (fun u : ↥(MonoidWithZeroHom.valueGroup (.ofClass w)) => ((u : (ℤᵐ⁰)ˣ) : ℤᵐ⁰)) h
-        simpa using this)⟩
+        exact this)⟩
 
     obtain ⟨P, hP⟩ : ∃ P : Place K FC, P.toValuationSubring = w.valuationSubring :=
      ⟨{ toValuationSubring := w.valuationSubring

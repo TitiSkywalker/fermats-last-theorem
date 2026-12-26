@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange_qExpFunctionFieldC_of_T_mem
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ theorem qL_ne_zero {k : ℤ} (f : ModularForm Γ k) (hf : f ≠ 0) : qL f ≠ 0 
   apply hf
   rw [← ModularForm.qExpansion_eq_zero_iff one_pos (one_mem_strictPeriods hT)]
   apply (HahnSeries.ofPowerSeries_injective (Γ := ℤ) (R := ℂ))
-  simpa [qL] using h
+  simpa using h
 
 theorem qL_mul {a b : ℤ} (f : ModularForm Γ a) (g : ModularForm Γ b) : qL (f.mul g) = qL f * qL g := by
   simp only [qL, ModularForm.coe_mul,
@@ -59,7 +64,7 @@ omit hT in
 theorem one_ne_zero' : (1 : ModularForm Γ 0) ≠ 0 := by
   intro h
   have := congrArg (fun F : ModularForm Γ 0 => (F : ℍ → ℂ) UpperHalfPlane.I) h
-  simp [ModularForm.one_coe_eq_one] at this
+  simp at this
 
 theorem mul_ne_zero' {a b : ℤ} (f : ModularForm Γ a) (g : ModularForm Γ b) (hf : f ≠ 0) (hg : g ≠ 0) :
     f.mul g ≠ 0 := by
@@ -159,7 +164,7 @@ theorem isRatio_coeffEmb_of_mem_intFormRatiosC {y : LaurentSeries ℚ} (hy : y �
     have := congrArg (fun s : LaurentSeries ℂ => s.coeff (n : ℤ)) h
     simp only [intSeriesC, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map, eq_intCast,
       HahnSeries.coeff_zero, Int.cast_eq_zero] at this
-    simpa using this
+    exact this
   have hgne : g ≠ 0 := by
     intro h0
     apply hgC

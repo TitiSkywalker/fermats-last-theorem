@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_binaryFormRepSL_neg_one_apply
 
 set_option autoImplicit false
@@ -15,7 +21,7 @@ theorem solution (K : Type*) [CommRing K] (n : ℕ) (P : ↥(HeckeEis.BinaryForm
   rw [binaryFormRepSL_apply_coe, Submodule.coe_smul]
   have hhom : (P : MvPolynomial (Fin 2) K).IsHomogeneous n := (mem_homogeneousSubmodule n _).mp P.2
   have h0 : binarySubst K ((-1 : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) (X 0) = -X 0 := by
-    rw [binarySubst_X]; simp [Fin.sum_univ_two, Matrix.one_apply]
+    rw [binarySubst_X]; simp [Fin.sum_univ_two]
   have h1 : binarySubst K ((-1 : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) (X 1) = -X 1 := by
     rw [binarySubst_X]; simp [Fin.sum_univ_two, Matrix.one_apply]
   conv_lhs => rw [(P : MvPolynomial (Fin 2) K).as_sum]

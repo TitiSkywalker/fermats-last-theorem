@@ -1,10 +1,14 @@
-import Mathlib.LinearAlgebra.Countable
-import Theorems.Thm_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Countable
+public import Theorems.Thm_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_norm_whittaker3_archRealLift3_diag_mul_eq_norm_whittaker3_comp_transposeInv3
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -78,7 +82,7 @@ theorem punit_mul_transposeInv3_upperUnipotent3 (x y z : A) :
 theorem upperUnipotent3_mul (p q r x y z : A) :
     upperUnipotent3 p q r * upperUnipotent3 x y z = upperUnipotent3 (p + x) (q + y) (r + z + p * y) := by
   apply Units.ext
-  simp only [Units.val_mul, upperUnipotent3_coe]
+  simp only [Units.val_mul]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
@@ -213,7 +217,7 @@ theorem pmat_mul_diagonal_mul_pmat {A : Type*} [CommRing A] (d : Fin 3 → A) :
     (pmat : Matrix (Fin 3) (Fin 3) A) * Matrix.diagonal d * pmat = Matrix.diagonal ![d 2, d 1, d 0] := by
   ext i j
   simp only [Matrix.mul_apply, Fin.sum_univ_three]
-  fin_cases i <;> fin_cases j <;> simp [pmat, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [pmat]
 
 theorem pmat_mul_dA_mul_pmat (w : Fin 3 → ℝ) :
     (pmat : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) * dA w * pmat = dA ![w 2, w 1, w 0] := by

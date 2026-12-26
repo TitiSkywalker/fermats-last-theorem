@@ -1,25 +1,29 @@
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
-import Theorems.Thm_AutomorphicForm_ComplexIwasawa_weyl_mul_unipotent_mul_eq_borel_mul_kC
-import Theorems.Thm_AutomorphicForm_ComplexIwasawa_kC_mem_specialUnitaryGroup
-import Theorems.Thm_AutomorphicForm_ComplexIwasawa_norm_fourierIntegral_cpow_radC_mul_le_polyDecay
-import Theorems.Thm_Matrix_UnitaryGroup_exists_polynomial_eq_of_continuous_of_rightFinite
-import Theorems.Thm_AutomorphicForm_exists_sum_prod_mul_of_rightTranslatesSpanFinite
-import Theorems.Thm_AutomorphicForm_RealIwasawa_norm_fourierIntegral_cpow_rad_mul_le_polyDecay
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
-import Theorems.Thm_MeasureTheory_Measure_exists_eq_prod_of_forall_map_add_left
-import Theorems.Thm_NumberField_AdelicFourier_exists_ne_zero_apply_eq_fourierChar_trace_of_isGlobalAddChar
-import Theorems.Thm_AutomorphicForm_ComplexIwasawa_contDiff_and_exists_bound_iteratedFDeriv_kC_apply
-import Theorems.Thm_AutomorphicForm_RealIwasawa_contDiff_and_exists_bound_iteratedFDeriv_kR_apply
-import Theorems.Thm_Matrix_OrthogonalGroup_exists_polynomial_eq_of_continuous_of_rightFinite
-import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_finiteAdeleSlice_integrable_of_re_gt_half
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
+public import Theorems.Thm_AutomorphicForm_ComplexIwasawa_weyl_mul_unipotent_mul_eq_borel_mul_kC
+public import Theorems.Thm_AutomorphicForm_ComplexIwasawa_kC_mem_specialUnitaryGroup
+public import Theorems.Thm_AutomorphicForm_ComplexIwasawa_norm_fourierIntegral_cpow_radC_mul_le_polyDecay
+public import Theorems.Thm_Matrix_UnitaryGroup_exists_polynomial_eq_of_continuous_of_rightFinite
+public import Theorems.Thm_AutomorphicForm_exists_sum_prod_mul_of_rightTranslatesSpanFinite
+public import Theorems.Thm_AutomorphicForm_RealIwasawa_norm_fourierIntegral_cpow_rad_mul_le_polyDecay
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
+public import Theorems.Thm_MeasureTheory_Measure_exists_eq_prod_of_forall_map_add_left
+public import Theorems.Thm_NumberField_AdelicFourier_exists_ne_zero_apply_eq_fourierChar_trace_of_isGlobalAddChar
+public import Theorems.Thm_AutomorphicForm_ComplexIwasawa_contDiff_and_exists_bound_iteratedFDeriv_kC_apply
+public import Theorems.Thm_AutomorphicForm_RealIwasawa_contDiff_and_exists_bound_iteratedFDeriv_kR_apply
+public import Theorems.Thm_Matrix_OrthogonalGroup_exists_polynomial_eq_of_continuous_of_rightFinite
+public import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_finiteAdeleSlice_integrable_of_re_gt_half
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_norm_integral_weyl_unipotent_mul_addChar_le_polyDecay_of_unitary
@@ -565,7 +569,7 @@ private theorem WeylUnipotentDecay.commute_archGLIncl_of_ne {v w : InfinitePlace
   · simp [Function.update_of_ne hvw]
   · rcases eq_or_ne u w with rfl | huw
     · simp [Function.update_of_ne huv]
-    · simp [Function.update_of_ne huv, Function.update_of_ne huw]
+    · simp [Function.update_of_ne huw]
 
 private theorem WeylUnipotentDecay.commute_archRowIsometrySubgroup_of_ne {v w : InfinitePlace F} (hvw : v ≠ w)
     {x : AdelicGL2 (𝓞 F) F} (hx : x ∈ archRowIsometrySubgroup F v)
@@ -598,7 +602,7 @@ private theorem mem_unitaryGroup_of_isRowIsometry {k : GL (Fin 2) ℂ} (hk : IsR
   have H2 := h 0 1
   have H3 := h 1 1
   have H4 := h 1 Complex.I
-  simp only [one_mul, zero_mul, add_zero, zero_add, norm_one, norm_zero, Complex.norm_I, one_pow, ne_eq,
+  simp only [one_mul, zero_mul, zero_add, norm_one, norm_zero, Complex.norm_I, one_pow, ne_eq,
     OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, Complex.sq_norm, Complex.normSq_apply, Complex.add_re,
     Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, zero_sub, add_zero, zero_add] at H1 H2 H3 H4
   rw [Matrix.mem_unitaryGroup_iff, ← Matrix.ext_iff]
@@ -606,7 +610,7 @@ private theorem mem_unitaryGroup_of_isRowIsometry {k : GL (Fin 2) ℂ} (hk : IsR
     Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
     Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), RCLike.star_def, Complex.ext_iff, Complex.add_re,
     Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im, Complex.one_re, Complex.one_im,
-    Complex.zero_re, Complex.zero_im, mul_neg, sub_neg_eq_add]
+    Complex.zero_re, Complex.zero_im, sub_neg_eq_add]
   repeat' constructor
   all_goals linarith [H1, H2, H3, H4]
 
@@ -616,7 +620,7 @@ private theorem mem_orthogonalGroup_of_isRowIsometry {k : GL (Fin 2) ℝ} (hk : 
   have H1 := h 1 0
   have H2 := h 0 1
   have H3 := h 1 1
-  simp only [one_mul, zero_mul, add_zero, zero_add, norm_one, norm_zero, one_pow, ne_eq, OfNat.ofNat_ne_zero,
+  simp only [one_mul, zero_mul, add_zero, zero_add, norm_zero, one_pow, ne_eq, OfNat.ofNat_ne_zero,
     not_false_eq_true, zero_pow, Real.norm_eq_abs, sq_abs] at H1 H2 H3
   rw [Matrix.mem_unitaryGroup_iff, ← Matrix.ext_iff]
   simp only [Fin.forall_fin_two, Fin.isValue, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply, star_trivial,
@@ -635,8 +639,7 @@ private theorem isRowIsometry_of_mem_unitaryGroup {k : GL (Fin 2) ℂ}
   have h10 := e 1 0
   have h11 := e 1 1
   simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply, Matrix.one_apply_eq,
-    Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), Fin.isValue,
-    Complex.star_def] at h00 h01 h10 h11
+    Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), Complex.star_def] at h00 h01 h10 h11
   rw [Complex.sq_norm, Complex.sq_norm, Complex.sq_norm, Complex.sq_norm, ← Complex.ofReal_inj]
   push_cast
   simp only [← Complex.mul_conj, map_add, map_mul]
@@ -651,7 +654,7 @@ private theorem isRowIsometry_of_mem_orthogonalGroup {k : GL (Fin 2) ℝ}
   have h00 := e 0 0
   have h01 := e 0 1
   have h11 := e 1 1
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply, star_trivial, Matrix.one_apply_eq,
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply, Matrix.one_apply_eq,
     Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Fin.isValue] at h00 h01 h11
   simp only [Real.norm_eq_abs, sq_abs]
   linear_combination (x ^ 2) * h00 + (y ^ 2) * h11 + (2 * x * y) * h01
@@ -946,9 +949,9 @@ private theorem SmoothBdd.listProd_clm_matrix (l : List (Matrix (Fin 2) (Fin 2) 
     {k : E → Matrix (Fin 2) (Fin 2) R} (hk : ∀ i j, SmoothBdd (fun x => k x i j)) :
     SmoothBdd (fun x => (l.map (fun φ => φ (k x))).prod) := by
   induction l with
-  | nil => simpa using SmoothBdd.const (E := E) (1 : ℂ)
+  | nil => exact SmoothBdd.const (E := E) (1 : ℂ)
   | cons φ l ih =>
-      simp only [List.map_cons, List.prod_cons]
+      simp only [List.map_cons]
       exact (SmoothBdd.clm_matrix φ hk).mul ih
 
 private theorem SmoothBdd.comp_of_mem_span_listProd {k : E → Matrix (Fin 2) (Fin 2) R} (hk : ∀ i j, SmoothBdd (fun x => k x i j))
@@ -961,7 +964,7 @@ private theorem SmoothBdd.comp_of_mem_span_listProd {k : E → Matrix (Fin 2) (F
   | mem F hF =>
       obtain ⟨l, rfl⟩ := hF
       exact SmoothBdd.listProd_clm_matrix l hk
-  | zero => simpa using SmoothBdd.const (E := E) (0 : ℂ)
+  | zero => exact SmoothBdd.const (E := E) (0 : ℂ)
   | add F F' _ _ hF hF' => simpa only [Pi.add_apply] using hF.add hF'
   | smul c F _ hF => simpa only [Pi.smul_apply, smul_eq_mul] using hF.const_mul c
 
@@ -1019,7 +1022,7 @@ private theorem exists_finset_span_comp_monoidHom (ι : H →* G) (S : Subgroup 
   refine ⟨t.image (fun f => f ∘ ι), fun k => ?_⟩
   have heq : (fun x => a (ι (x * k))) = (fun g => a (g * ι k)) ∘ ι := by
     funext x
-    simp [map_mul]
+    simp
   rw [heq, Finset.coe_image]
   exact Submodule.apply_mem_span_image_of_mem_span (LinearMap.funLeft ℂ ℂ ι) (ht (ι k) (hι k))
 
@@ -1107,7 +1110,7 @@ private theorem rpow_negNat_one_add_mul_le {c : ℝ} (hc : 0 < c) {t : ℝ} (ht 
           Real.rpow_le_rpow_of_nonpos (by linarith) (by nlinarith) (by simp)
       _ ≤ max 1 (c ^ (-(N : ℝ))) * (1 + t) ^ (-(N : ℝ)) :=
           le_mul_of_one_le_left (rpow_negNat_pos ht N).le (le_max_left _ _)
-  · have h1 : c * (1 + t) ≤ 1 + c * t := by nlinarith
+  · have h1 : c * (1 + t) ≤ 1 + c * t := by linarith
     calc (1 + c * t) ^ (-(N : ℝ)) ≤ (c * (1 + t)) ^ (-(N : ℝ)) :=
           Real.rpow_le_rpow_of_nonpos (by positivity) h1 (by simp)
       _ = c ^ (-(N : ℝ)) * (1 + t) ^ (-(N : ℝ)) := Real.mul_rpow hc.le (by linarith)
@@ -1282,7 +1285,7 @@ private theorem archComponent_glArch_adelicWeyl (w : InfinitePlace F) :
   show archEval F w (adeleArch (𝓞 F) F
       (algebraMap F (AdeleRing (𝓞 F) F) (((gl2Weyl : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) i j))) =
     ((gl2Weyl : GL (Fin 2) w.Completion) : Matrix (Fin 2) (Fin 2) w.Completion) i j
-  fin_cases i <;> fin_cases j <;> simp [gl2Weyl]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem glFin_adelicWeyl_coe :
     ((glFin (𝓞 F) F (adelicWeyl (𝓞 F) F) : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F)) :
@@ -1291,7 +1294,7 @@ private theorem glFin_adelicWeyl_coe :
   show adeleFin (𝓞 F) F
       (algebraMap F (AdeleRing (𝓞 F) F) (((gl2Weyl : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) i j)) =
     (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) i j
-  fin_cases i <;> fin_cases j <;> simp [gl2Weyl]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem archComponent_glArch_adelicArchGLInclAt_self (w : InfinitePlace F) (k : GL (Fin 2) w.Completion) :
     archComponent F w (glArch (𝓞 F) F (adelicArchGLInclAt F w k)) = k := by
@@ -1458,8 +1461,7 @@ private theorem pairingC_self (ξ : ℂ) : pairingC ξ ξ = ‖ξ‖ ^ 2 := by
 
 private theorem two_mul_re_mul_eq_neg_pairingC (c z : ℂ) :
     2 * (c * z).re = -(pairingC z ((-2 : ℝ) • conj c)) := by
-  simp only [pairingC_apply, Complex.mul_re, Complex.real_smul, Complex.ofReal_neg, Complex.ofReal_ofNat, neg_mul,
-    Complex.neg_re, Complex.neg_im, Complex.mul_im, Complex.conj_re, Complex.conj_im, Complex.re_ofNat, Complex.im_ofNat]
+  simp only [pairingC_apply, Complex.mul_re, Complex.real_smul, Complex.ofReal_neg, Complex.ofReal_ofNat, Complex.neg_re, Complex.neg_im, Complex.mul_im, Complex.conj_re, Complex.conj_im, Complex.re_ofNat, Complex.im_ofNat]
   ring
 
 private theorem fourierChar_two_mul_re_mul (c z : ℂ) :
@@ -1542,7 +1544,7 @@ private theorem real_weyl_mul_unipotent_mul_eq_borel_mul_smul {g : Matrix (Fin 2
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul, Matrix.det_fin_two, Matrix.of_apply,
       Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
-      Fin.isValue, Fin.mk_one, Fin.zero_eta, one_mul, zero_mul, add_zero, zero_add]
+      Fin.mk_one, Fin.zero_eta, one_mul, zero_mul, add_zero, zero_add]
   · field_simp
     linear_combination (g 1 0) * hr
   · field_simp
@@ -1782,9 +1784,9 @@ private theorem radC_pos_of_det_ne_zero {g : Matrix (Fin 2) (Fin 2) ℂ} (hg : g
   · exact h
   · exfalso
     have hP : Complex.normSq (ComplexIwasawa.botP g z) = 0 := by
-      nlinarith [Complex.normSq_nonneg (ComplexIwasawa.botP g z), Complex.normSq_nonneg (ComplexIwasawa.botQ g z)]
+      linarith [Complex.normSq_nonneg (ComplexIwasawa.botP g z), Complex.normSq_nonneg (ComplexIwasawa.botQ g z)]
     have hQ : Complex.normSq (ComplexIwasawa.botQ g z) = 0 := by
-      nlinarith [Complex.normSq_nonneg (ComplexIwasawa.botP g z), Complex.normSq_nonneg (ComplexIwasawa.botQ g z)]
+      linarith [Complex.normSq_nonneg (ComplexIwasawa.botP g z), Complex.normSq_nonneg (ComplexIwasawa.botQ g z)]
     have hP0 := Complex.normSq_eq_zero.1 hP
     have hQ0 := Complex.normSq_eq_zero.1 hQ
     rw [ComplexIwasawa.botP] at hP0
@@ -2101,9 +2103,9 @@ private theorem cplxBotNormSq_pos (hg : g.det ≠ 0) : 0 < cplxBotNormSq g := by
   · exact h
   · exfalso
     have hc : Complex.normSq (g 1 0) = 0 := by
-      nlinarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
+      linarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
     have hd : Complex.normSq (g 1 1) = 0 := by
-      nlinarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
+      linarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
     apply hg
     rw [Matrix.det_fin_two, Complex.normSq_eq_zero.1 hc, Complex.normSq_eq_zero.1 hd,
       mul_zero, mul_zero, sub_zero]
@@ -2147,7 +2149,7 @@ private theorem contDiff_radC_of_det_ne_zero (hg : g.det ≠ 0) : ContDiff ℝ �
     rw [← radC_sq_eq_normSq_add g z]
     exact (pow_pos (radC_pos_of_det_ne_zero hg z) 2).ne'
   have h := (Real.contDiffAt_sqrt hpos).comp z hinner.contDiffAt
-  simp [radC, Function.comp_def] at h
+  simp [Function.comp_def] at h
   exact h
 
 private theorem integrable_rpow_neg_radC_of_det_ne_zero (hg : g.det ≠ 0) {κ : ℝ} (hκ : 2 < κ) :
@@ -2360,7 +2362,7 @@ private theorem integral_phaseAt_mul_eq_fourierIntegral_of_isComplex {w : Infini
   refine integral_congr_ae (Filter.Eventually.of_forall fun z => ?_)
   have key : extensionEmbedding w ((ringEquivComplexOfIsComplex hw).symm z) = z :=
     (ringEquivComplexOfIsComplex hw).apply_symm_apply z
-  simp only [phaseAt_of_isComplex F hw, map_mul, key, RingEquiv.apply_symm_apply, fourierChar_two_mul_re_mul,
+  simp only [phaseAt_of_isComplex F hw, map_mul, key, fourierChar_two_mul_re_mul,
     Circle.smul_def, smul_eq_mul, ContinuousLinearMap.toLinearMap₁₂_apply, ringEquivComplexOfIsComplex_apply,
     LinearMap.coe_comp, Function.comp_apply, ContinuousLinearMap.coeLMₛₗ_apply, ContinuousLinearMap.coe_coe]
 
@@ -2374,7 +2376,7 @@ private theorem integral_phaseAt_mul_eq_fourierIntegral_of_isReal {w : InfiniteP
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   have key : extensionEmbeddingOfIsReal hw ((ringEquivRealOfIsReal hw).symm x) = x :=
     (ringEquivRealOfIsReal hw).apply_symm_apply x
-  simp only [phaseAt_of_isReal F hw, map_mul, key, RingEquiv.apply_symm_apply, fourierChar_mul,
+  simp only [phaseAt_of_isReal F hw, map_mul, key, fourierChar_mul,
     Circle.smul_def, smul_eq_mul, ContinuousLinearMap.toLinearMap₁₂_apply, ringEquivRealOfIsReal_apply,
     LinearMap.coe_comp, Function.comp_apply, ContinuousLinearMap.coeLMₛₗ_apply, ContinuousLinearMap.coe_coe]
 
@@ -2534,7 +2536,7 @@ private theorem rotBlock_mul_transpose (a b : ℝ) :
       = (a ^ 2 + b ^ 2) • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
+    simp [Matrix.mul_apply] <;>
     ring
 
 private theorem realIwasawaK_mem_orthogonalGroup {g : Matrix (Fin 2) (Fin 2) ℝ} (hg : g.det ≠ 0)
@@ -2680,7 +2682,7 @@ private theorem archChar_factorization (F : Type) [Field F] [NumberField F]
   have hχpl_mul : ∀ i (a b : ℝ), 0 < a → 0 < b → χpl i (a * b) = χpl i a * χpl i b := by
     intro i a b ha hb
     rw [hχpl, hχpl, hχpl, hrU_mul a b i ha.ne' hb.ne', WeylUnipotentDecay.ideleAt_mul]
-    simp only [map_mul, mul_inv]
+    simp only [map_mul]
     ring
   have hχpl_norm : ∀ i (r : ℝ), 0 < r → ‖χpl i r‖ = 1 := by
     intro i r _
@@ -3343,8 +3345,7 @@ theorem solution
               : GL (Fin 2) (eW i).Completion) : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ)
           = AutomorphicForm.ComplexIwasawa.kC (gwC i hw) (e (y (eW i))) :=
         Matrix.ext fun a b => by
-          simp only [kRI, dif_neg hv, WeylUnipotentDecay.glMapRingEquiv_coe_apply,
-            WeylUnipotentDecay.coe_rowIsometryEquivUnitary_symm]
+          simp only [kRI, dif_neg hv, WeylUnipotentDecay.glMapRingEquiv_coe_apply]
           exact e.apply_symm_apply _
       exact WeylUnipotentDecay.placeEntries_complex e (WeylUnipotentDecay.norm_ringEquivComplexOfIsComplex hw)
         (gwW i)
@@ -3374,7 +3375,7 @@ theorem solution
         map_inv (NumberField.AdelicLevel.archComponent F (eW i)),
         hbAInf_arch, hxBF_bArch, inv_mul_cancel]
     · simp only [map_mul (NumberField.AdelicLevel.glFin (𝓞 F) F),
-        map_inv (NumberField.AdelicLevel.glFin (𝓞 F) F), hbAInf_fin, inv_one, one_mul, hxBF_fin]
+        map_inv (NumberField.AdelicLevel.glFin (𝓞 F) F), hbAInf_fin, inv_one, hxBF_fin]
   have hbT_split : ∀ y t m, bT m (xBF y t)
       = ((etaFst μc α hα s (borelDiagFst (⟨bAInf y, hbAInf_mem y⟩ : ↥(adelicBorel (𝓞 F) F)))
             : ℂˣ) : ℂ)

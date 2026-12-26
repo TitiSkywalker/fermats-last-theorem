@@ -1,7 +1,12 @@
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import Mathlib.RingTheory.TensorProduct.Basic
-import P2M.Util
-import P2M.Sol.S_Ideal_map_comap_eq_self_of_map_includeLeft_eq_map_includeRight
+module
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+public import P2M.Util
+public import P2M.Sol.S_Ideal_map_comap_eq_self_of_map_includeLeft_eq_map_includeRight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

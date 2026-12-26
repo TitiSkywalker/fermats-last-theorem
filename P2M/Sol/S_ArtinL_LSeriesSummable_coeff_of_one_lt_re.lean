@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ArtinL_EulerFactor
-import Definitions.Def_GaloisRep_Residual
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_EulerFactor
+public import Definitions.Def_GaloisRep_Residual
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_LSeriesSummable_coeff_of_one_lt_re
 
 set_option autoImplicit false
@@ -108,7 +114,7 @@ theorem reverse_X_sub_C (α : ℂ) : (X - C α : ℂ[X]).reverse = 1 - C α * X 
 
 theorem reverse_multiset_prod (S : Multiset ℂ[X]) : S.prod.reverse = (S.map Polynomial.reverse).prod := by
   induction S using Multiset.induction_on with
-  | empty => simpa using reverse_C (1 : ℂ)
+  | empty => exact reverse_C (1 : ℂ)
   | cons p S ih => rw [Multiset.prod_cons, Multiset.map_cons, Multiset.prod_cons,
       reverse_mul_of_domain, ih]
 
@@ -126,7 +132,7 @@ theorem coe_charpolyRev_eq_prod_roots (M : Matrix ι ι ℂ) :
   rw [charpolyRev_eq_prod_roots, ← Polynomial.coeToPowerSeries.ringHom_apply, map_multiset_prod,
     Multiset.map_map]
   refine congrArg Multiset.prod (Multiset.map_congr rfl fun α _ => ?_)
-  simp [Polynomial.coe_sub, Polynomial.coe_C, Polynomial.coe_X]
+  simp [Polynomial.coe_C, Polynomial.coe_X]
 
 theorem norm_eq_one_of_mem_roots_charpoly (M : Matrix ι ι ℂ) {N : ℕ} (hN : N ≠ 0) (hM : M ^ N = 1)
     {α : ℂ} (hα : α ∈ M.charpoly.roots) : ‖α‖ = 1 := by

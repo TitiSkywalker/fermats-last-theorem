@@ -1,5 +1,11 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_laurentBaseChange_gamma0_le_fieldBar
 
 set_option autoImplicit false

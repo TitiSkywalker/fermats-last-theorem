@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsFreeGroup_surjective_transfer_and_transfer_eq_one_iff_mem_closure
 
 set_option autoImplicit false
@@ -272,7 +278,7 @@ theorem exists_isDer_apply_of (v : IsFreeGroup.Generators F → V R A) :
       simp only [s, IsFreeGroup.lift_of, SemidirectProduct.rightHom_eq_right]
     intro g
     have := DFunLike.congr_fun hcomp g
-    simpa using this
+    exact this
   refine ⟨fun g => (s g).left, fun g h => ?_, fun i => ?_⟩
   · show (s (g * h)).left = (s g).left * g • (s h).left
     rw [map_mul, SemidirectProduct.mul_left, hs, actV_apply]

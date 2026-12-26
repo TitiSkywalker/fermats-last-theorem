@@ -1,40 +1,35 @@
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_QMModuliPropsD
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_CerednikDrinfeld_DescentIntertwining_v2
-import Definitions.Def_CerednikDrinfeld_DescentIntertwiningBase
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
-import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
-import Theorems.Thm_NeronModelInfra_existsUnique_schemeHomOver_comp_eq_of_isProper_valuationSubring
-import Theorems.Thm_CerednikDrinfeld_ShimuraCurveModel_ModuliWitnessD_pt_frobeniusTwist_eq_specMap_frobenius_comp_pt
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_isLevelIsogeny_of_isPullback
-import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_iso_frobeniusTwist_frobeniusTwist_of_forall_nsmulPt_eq_one
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_iso_frobeniusTwist_of_isLevelIsogeny_of_forall_factorsThrough_eq_one
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_hasFrobeniusVerschiebung_of_isLevelIsogeny_of_exists_factorsThrough_ne_one
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_hasFrobeniusVerschiebung_of_prime_not_dvd
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_isLevelIsogeny_of_isPullback_valuationSubring_of_coprime_of_one_mem_of_isPullback_inf
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_valuationSubring_of_isUnit_with_numberField_model
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isPullback_of_isPullback_comp_of_isPullback
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_torsionPoints_eq_pow_four
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_or_forall_reducesToZero_of_extraLevels
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_levelIff
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_of_exists_comp_eq_of_isPullback
-import Theorems.Thm_AlgebraicGeometry_exists_section_comp_eq_of_finite_flat_valuationSubring
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Definitions.Def_CerednikDrinfeld_QMModuliPropsD
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotient
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_DescentIntertwining_v2
+public import Definitions.Def_CerednikDrinfeld_DescentIntertwiningBase
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
+public import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
+public import Theorems.Thm_NeronModelInfra_existsUnique_schemeHomOver_comp_eq_of_isProper_valuationSubring
+public import Theorems.Thm_CerednikDrinfeld_ShimuraCurveModel_ModuliWitnessD_pt_frobeniusTwist_eq_specMap_frobenius_comp_pt
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_isLevelIsogeny_of_isPullback
+public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_iso_frobeniusTwist_frobeniusTwist_of_forall_nsmulPt_eq_one
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_hasFrobeniusVerschiebung_of_isLevelIsogeny_of_exists_factorsThrough_ne_one
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_isLevelIsogeny_of_isPullback_valuationSubring_of_coprime_of_one_mem_of_isPullback_inf
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_valuationSubring_of_isUnit_with_numberField_model
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isPullback_of_isPullback_comp_of_isPullback
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_torsionPoints_eq_pow_four
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_or_forall_reducesToZero_of_extraLevels
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_ShimuraCurveModel_mapDomain_placeMap_corrBar_single_eq_of_frobenius_of_two_mul_dvd
 attribute [-instance] instTopologicallyFGOfFiniteType GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower
 attribute [-instance] TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
@@ -171,7 +166,7 @@ theorem solution
 
   have hu : IsUnit ((((N * q * q' : ℕ) : ℤ)) : ↥𝔅) := by
     have hℓmax : ((ℓ : ℕ) : ↥𝔅) ∈ IsLocalRing.maximalIdeal ↥𝔅 := by
-      rw [← ValuationSubring.coe_mem_nonunits_iff]; first | simpa using h𝔅ℓ | (have h_1 := h𝔅ℓ; simp at h_1; exact h_1) | (have h_1 := h𝔅ℓ; simp at h_1 ⊢; exact h_1) | exact (h𝔅ℓ)
+      rw [← ValuationSubring.coe_mem_nonunits_iff]; first | exact h𝔅ℓ | (have h_1 := h𝔅ℓ; simp at h_1; exact h_1) | (have h_1 := h𝔅ℓ; simp at h_1 ⊢; exact h_1) | exact (h𝔅ℓ)
     have hℓnu : ¬ IsUnit ((ℓ : ℕ) : ↥𝔅) := (IsLocalRing.mem_maximalIdeal _).mp hℓmax
     have hcop : IsCoprime ((ℓ : ℕ) : ℤ) ((N * q * q' : ℕ) : ℤ) :=
       Nat.isCoprime_iff_coprime.mpr ((Nat.Prime.coprime_iff_not_dvd hℓ).mpr hℓNqq)
@@ -308,7 +303,7 @@ theorem solution
           NeronModelInfra.existsUnique_schemeHomOver_comp_eq_of_isProper_valuationSubring 𝔅 𝒜.f (𝟙 _)
             (Spec.map (CommRingCat.ofHom 𝔅.subtype) ≫ z ≫ 𝒦.levK) hx₀f'
         have hA : (⟨z ≫ 𝒦.levK, hz1'⟩ : SchemeHomOver (𝟙 (Spec (CommRingCat.of ↥𝔅))) 𝒜.f) = xt₀ :=
-          huq _ (by simp only [Category.assoc])
+          huq _ (by simp only)
         have hB : xt' = xt₀ := huq _ (hxt'1.trans hxg)
         have hred1 : Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥𝔅)) ≫ (z ≫ 𝒦.levK) =
             (Abar.L.one (𝟙 _)).1 ≫ gbar := by

@@ -1,7 +1,11 @@
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
+module
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_IdeleGaloisDescent_exists_ringEquiv_adeleRing_eqLocus_act
 
 set_option autoImplicit false

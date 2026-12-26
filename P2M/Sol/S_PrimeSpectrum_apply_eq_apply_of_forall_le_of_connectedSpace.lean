@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PrimeSpectrum_apply_eq_apply_of_forall_le_of_connectedSpace
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem solution
 
   have hSeq : S = ⋃ T ∈ {T ∈ irreducibleComponents (PrimeSpectrum R) | (T ∩ S).Nonempty}, T := by
     ext x
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+    simp only [Set.mem_iUnion, exists_prop]
     constructor
     · intro hx
       exact ⟨irreducibleComponent x, ⟨irreducibleComponent_mem_irreducibleComponents x,
@@ -47,7 +53,7 @@ theorem solution
 
   have hCeq : Sᶜ = ⋃ T ∈ {T ∈ irreducibleComponents (PrimeSpectrum R) | ¬ (T ∩ S).Nonempty}, T := by
     ext x
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop, Set.mem_compl_iff]
+    simp only [Set.mem_iUnion, exists_prop, Set.mem_compl_iff]
     constructor
     · intro hx
       refine ⟨irreducibleComponent x, ⟨irreducibleComponent_mem_irreducibleComponents x, ?_⟩,

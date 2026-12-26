@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
-import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
-import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LocalLanglands_LocalHeckeInstance
+public import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
+public import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_isOrbitalIntegralOn_localHaar_mul_eq_finsum_indicator_of_heckeAlgebra_of_diagonal
 
@@ -83,7 +88,7 @@ private theorem mul_unipOf_upper (α β : (v.adicCompletion K)ˣ) (γ : GL (Fin 
     ((γ * unipOf y : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 0 = 0 ∧
     ((γ * unipOf y : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 0 = α ∧
     ((γ * unipOf y : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 1 = β := by
-  simp [Units.val_mul, hγ, coe_unipOf]
+  simp [hγ, coe_unipOf]
 
 end Unipotent
 
@@ -191,7 +196,7 @@ private theorem diagOf_mem_iff (a b : (v.adicCompletion K)ˣ) :
   rw [mem_integralSubgroup_iff, coe_diagOf, coe_diagOf_inv]
   constructor
   · rintro ⟨h, h'⟩
-    exact ⟨⟨by simpa using h 0 0, by simpa using h 1 1⟩, by simpa using h' 0 0, by simpa using h' 1 1⟩
+    exact ⟨⟨h 0 0, h 1 1⟩, h' 0 0, h' 1 1⟩
   · rintro ⟨⟨ha, hb⟩, ha', hb'⟩
     refine ⟨fun i j => ?_, fun i j => ?_⟩
     · fin_cases i <;> fin_cases j <;> simp [ha, hb]
@@ -208,7 +213,7 @@ private theorem diagOf_mul_unipOf_mem_iff (a b : (v.adicCompletion K)ˣ) (z : v.
     rw [coe_diagOf_mul_unipOf, coe_diagOf_mul_unipOf_inv] at h'
     have hd : diagOf a b ∈ LocalGL2.integralSubgroup (v.adicCompletionIntegers K) (v.adicCompletion K) := by
       rw [diagOf_mem_iff]
-      exact ⟨⟨by simpa using h'.1 0 0, by simpa using h'.1 1 1⟩, by simpa using h'.2 0 0, by simpa using h'.2 1 1⟩
+      exact ⟨⟨h'.1 0 0, h'.1 1 1⟩, h'.2 0 0, h'.2 1 1⟩
     refine ⟨hd, mem_of_unipOf_mem ?_⟩
     have hu := mul_mem (inv_mem hd) h
     rwa [inv_mul_cancel_left] at hu
@@ -677,7 +682,7 @@ private theorem finsum_out_mul_eq_pow_mul (ψ : v.adicCompletion K → ℂ)
     have hset : ((P.filter fun q => scaleClass hc' q = r : Finset _) : Set (v.adicCompletion K ⧸ intAdd v)) =
         scaleClass hc' ⁻¹' {r} := by
       ext q
-      simp only [Finset.coe_filter, hmemP, Set.mem_setOf_eq, Set.mem_preimage, Set.mem_singleton_iff]
+      simp only [Finset.coe_filter, hmemP, Set.mem_preimage, Set.mem_singleton_iff]
       refine ⟨fun h => h.2, fun h => ⟨?_, h⟩⟩
       rw [h]
       exact hr
@@ -836,7 +841,7 @@ private theorem continuous_unipOf : Continuous (unipOf : v.adicCompletion K → 
   rw [Units.continuous_iff]
   constructor
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp only [Function.comp_def, coe_unipOf] <;> simp <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp only [Function.comp_def] <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     show Continuous fun y : v.adicCompletion K => (!![1, -y; 0, 1] : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
@@ -896,7 +901,7 @@ private theorem mem_sliceSet_iff {D : v.adicCompletion K} (A B : (v.adicCompleti
       exact mul_mem hw (mul_mem hA hB')
     · have hw' : (A : v.adicCompletion K) * (-w) =
           -(w * ((A : v.adicCompletion K) * ((B⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K))) * B := by
-        simp only [neg_mul, mul_neg, mul_assoc, Units.inv_mul, mul_one]
+        simp only [neg_mul, mul_assoc, Units.inv_mul, mul_one]
         ring
       rw [← mul_assoc, mul_mem_cancel_right hk, coe_unipOf_inv, ← mul_assoc,
         unipOf_mul_diagOf A B _ (-w) hw', mul_assoc, unipOf_mul, neg_add_cancel, unipOf_zero, mul_one]
@@ -1171,7 +1176,7 @@ theorem solution
       (f : GL (Fin 2) (v.adicCompletion K) → ℂ)
       ((mτ⁻¹ : ℂ) * ∑ᶠ q : v.adicCompletion K ⧸ intAdd v,
         (f : GL (Fin 2) (v.adicCompletion K) → ℂ) (γ * unipOf (c * Quotient.out q))) := by
-    simp only [AutomorphicForm.IsOrbitalIntegralOn, AutomorphicForm.IsSectionFnOn]
+    simp only [AutomorphicForm.IsOrbitalIntegralOn]
     refine ⟨fun x => (sliceSet v D).indicator (fun _ => mτ⁻¹) x, ⟨fun x => ?_, ?_, ?_, fun x hx => ?_⟩, ?_⟩
     · exact Set.indicator_nonneg (fun _ _ => (inv_nonneg.2 hmτ_pos.le)) x
     · letI := AutomorphicForm.glBorelOf (v.adicCompletion K)

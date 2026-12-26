@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_unique_centred_of_isDiscreteValuationRing_of_isFractionRing
 
 set_option autoImplicit false
@@ -37,8 +43,7 @@ theorem mul_mem_nonunits (A : ValuationSubring F) {x y : F} (hx : x ∈ A) (hy :
     x * y ∈ A.nonunits := by
   rw [ValuationSubring.mem_nonunits_iff] at hy ⊢
   rw [map_mul]
-  calc A.valuation x * A.valuation y ≤ 1 * A.valuation y := by
-        exact mul_le_mul_left ((A.valuation_le_one_iff x).mpr hx) _
+  calc A.valuation x * A.valuation y ≤ 1 * A.valuation y := mul_le_mul_left ((A.valuation_le_one_iff x).mpr hx) _
     _ = A.valuation y := one_mul _
     _ < 1 := hy
 

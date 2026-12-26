@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_finite_compl_of_isOpen
 
 universe u

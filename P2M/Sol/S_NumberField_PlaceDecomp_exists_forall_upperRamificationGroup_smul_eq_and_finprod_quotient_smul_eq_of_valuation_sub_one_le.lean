@@ -1,16 +1,18 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Theorems.Thm_NumberField_PlaceDecomp_valuationSubring_herbrandPhi_eq_herbrandPhi_under_herbrandPhi
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_stabilizer_asIdeal_eq_decompositionSubgroup_valuationSubring
-import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
-import Theorems.Thm_NumberField_PlaceDecomp_forall_exists_finprod_smul_eq_and_of_ramificationIdx_eq_one
-import Theorems.Thm_NumberField_PlaceDecomp_exists_finprod_smul_eq_of_valuation_sub_one_le_of_jump_lt_of_prime_card_decomp
-import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroupDepth
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_map_subtype_inertiaSubgroup_valuationSubring_eq_inertia
-import Theorems.Thm_NumberField_PlaceDecomp_map_restrictNormalHom_upperRamificationGroup_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Theorems.Thm_NumberField_PlaceDecomp_valuationSubring_herbrandPhi_eq_herbrandPhi_under_herbrandPhi
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_stabilizer_asIdeal_eq_decompositionSubgroup_valuationSubring
+public import Theorems.Thm_NumberField_PlaceDecomp_forall_exists_finprod_smul_eq_and_of_ramificationIdx_eq_one
+public import Theorems.Thm_NumberField_PlaceDecomp_exists_finprod_smul_eq_of_valuation_sub_one_le_of_jump_lt_of_prime_card_decomp
+public import Theorems.Thm_NumberField_PlaceDecomp_map_restrictNormalHom_upperRamificationGroup_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_PlaceDecomp_exists_forall_upperRamificationGroup_smul_eq_and_finprod_quotient_smul_eq_of_valuation_sub_one_le
 attribute [-instance] FixedPoints.isLocalRing_subring FixedPoints.isLocalHom_subring_subtype NumberField.AdelicHaar.locallyCompactSpace_adeleRing NumberField.AdelicHaar.finite_residueField_adicCompletionIntegers NumberField.AdelicHaar.locallyCompactSpace_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_finiteAdeleRing NumberField.AdelicHaar.compactSpace_adicCompletionIntegers NumberField.AdelicHaar.t2Space_finiteAdeleRing NumberField.AdelicHaar.t2Space_matrix_adeleRing NumberField.AdelicHaar.t2Space_adeleRing NumberField.AdelicHaar.fact_isOpen_adicCompletionIntegers NumberField.AdelicHaar.t2Space_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_matrix_adeleRing NumberField.AdelicHaar.t2Space_infiniteAdeleRing NumberField.AdelicHaar.properSpace_adicCompletion
 attribute [-simp] IsLocalRing.lowerRamificationGroup_subgroupOf IsLocalRing.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_subgroupOf NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply LanglandsTunnell.TateLocal.conductorExponentAt_one LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero
@@ -217,7 +219,7 @@ theorem finprod_smul_eq_adicCompletionSemialgHom_finprod_smul
       rw [MonoidHom.mem_ker, map_mul, map_inv, h, inv_mul_cancel]
 
     obtain ⟨t, -, ht⟩ := Subgroup.isComplement_iff_existsUnique_inv_mul_mem.1 hS (s' : ↥(NumberField.PlaceDecomp.decomp E L w))
-    have h1 := ht s (by simpa using hmem)
+    have h1 := ht s (hmem)
     have h2 := ht s' (by simp)
     exact h1.trans h2.symm
   · intro τ
@@ -263,7 +265,7 @@ theorem rung_core_unram (v : HeightOneSpectrum (𝓞 E)) (wL : HeightOneSpectrum
   obtain ⟨b', hb1, hb2, hb3⟩ := hsurj a'' hu (Or.inr hlev)
   refine ⟨b', hb1, ?_, ?_⟩
   · rcases hb2 with h0 | h
-    · subst h0; simpa using (Valued.v.map_sub_le hb1.le (by simp)).trans (by simp)
+    · subst h0; exact (Valued.v.map_sub_le hb1.le (by simp)).trans (by simp)
     · exact h
   · rw [coe_finprod_smul_units] at hb3
     rw [finprod_smul_eq_adicCompletionSemialgHom_finprod_smul E K L wL (a'' : (wL.under (𝓞 K)).adicCompletion K) b' hb3.symm, hprod]
@@ -801,8 +803,7 @@ theorem rung_dichotomy (hprime : (H'.relIndex H'').Prime) :
     (wH E F w H'').asIdeal.ramificationIdx' (wH E F w H').asIdeal = 1 ∨
     ((Nat.card ↥(NumberField.PlaceDecomp.decomp ↥(Lf E F w H'') ↥(Lf E F w H') (wH E F w H'))).Prime ∧
       ∃ t : ℕ, (((wH E F w H').valuation ↥(Lf E F w H')).valuationSubring).lowerRamificationGroup ↥(Lf E F w H'') t = ⊤ ∧
-        (((wH E F w H').valuation ↥(Lf E F w H')).valuationSubring).lowerRamificationGroup ↥(Lf E F w H'') (t + 1) = ⊥) := by
-  exact rung_dichotomy_eng_p3 E F w H' H'' hle hprime
+        (((wH E F w H').valuation ↥(Lf E F w H')).valuationSubring).lowerRamificationGroup ↥(Lf E F w H'') (t + 1) = ⊥) := rung_dichotomy_eng_p3 E F w H' H'' hle hprime
 
 include hw hle in
 

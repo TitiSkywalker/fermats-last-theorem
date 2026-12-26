@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_MvPolynomial_bijective_algHom_truncated_of_forall_exists_sub_mem_sq
-import Theorems.Thm_MvPolynomial_nonempty_truncated_quotient_span_singleton_algEquiv_truncated_of_not_mem_sq
-import Theorems.Thm_Ideal_exists_map_mk_span_singleton_eq_span_of_not_mem_smul
-import Theorems.Thm_Algebra_exists_algEquiv_comp_eq_of_surjective_of_ker_le_sq_truncated
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPolynomial_bijective_algHom_truncated_of_forall_exists_sub_mem_sq
+public import Theorems.Thm_MvPolynomial_nonempty_truncated_quotient_span_singleton_algEquiv_truncated_of_not_mem_sq
+public import Theorems.Thm_Ideal_exists_map_mk_span_singleton_eq_span_of_not_mem_smul
+public import Theorems.Thm_Algebra_exists_algEquiv_comp_eq_of_surjective_of_ker_le_sq_truncated
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_ker_eq_span_of_surjective_truncated_of_ker_eq_span
 
 set_option autoImplicit false
@@ -328,7 +333,7 @@ theorem linForm_surjective (n M : ℕ) : Function.Surjective (linForm (k := k) n
   refine ⟨c, ?_⟩
   rw [linForm_apply, Ideal.toCotangent_eq]
   have : -(x - Ideal.Quotient.mk (NN k n ^ (M + 1)) (lin n c)) ∈ tt k n M ^ 2 := (Ideal.neg_mem_iff _).mpr hc
-  simpa only [linElt, Submodule.coe_sub, neg_sub] using this
+  simpa only [linElt, neg_sub] using this
 
 theorem linForm_injective (hM : 1 ≤ M) (n : ℕ) : Function.Injective (linForm (k := k) n M) := by
   intro c c' h

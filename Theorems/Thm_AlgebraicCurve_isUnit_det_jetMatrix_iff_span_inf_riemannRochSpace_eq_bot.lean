@@ -1,7 +1,13 @@
-import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
-import Definitions.Def_AlgebraicCurve_Repartitions
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_isUnit_det_jetMatrix_iff_span_inf_riemannRochSpace_eq_bot
+module
+public import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_isUnit_det_jetMatrix_iff_span_inf_riemannRochSpace_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

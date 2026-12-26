@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -85,7 +91,7 @@ lemma norm_eq_norm_res_cosetTransfer [Fintype G] [Fintype S] (v : V) :
   calc ∑ g : G, ρ g v = ∑ g : G, ρ g⁻¹ v := (Fintype.sum_equiv (Equiv.inv G) _ _ fun g => by simp).symm
     _ = ∑ q : G ⧸ S, ∑ s : S, ρ (q.out * s)⁻¹ v := sum_eq_sum_sum S fun g => ρ g⁻¹ v
     _ = ∑ q : G ⧸ S, ∑ s : S, ρ (s * q.out⁻¹) v := Finset.sum_congr rfl fun q _ =>
-        Fintype.sum_equiv (Equiv.inv S) _ _ fun s => by simp [mul_inv_rev]
+        Fintype.sum_equiv (Equiv.inv S) _ _ fun s => by simp
 
 lemma self_cosetNorm_apply [Fintype G] (g : G) (v : V) (hv : ∀ s : S, ρ s v = v) :
     ρ g (cosetNorm ρ S v) = cosetNorm ρ S v := by
@@ -126,7 +132,7 @@ lemma range_normBar_le_comap_inclusion :
   rintro x ⟨y, rfl⟩
   obtain ⟨v, rfl⟩ := TateResCor.mk_surjective _ y
   refine ⟨Coinvariants.mk _ (cosetTransfer ρ S v), Subtype.ext ?_⟩
-  simp only [normBar_mk, Submodule.coe_inclusion, coe_normToInvariants_apply]
+  simp only [Submodule.coe_inclusion, coe_normToInvariants_apply]
   exact (norm_eq_norm_res_cosetTransfer ρ S v).symm
 
 noncomputable def tateH0Res : ρ.tateH0 →ₗ[k] Representation.tateH0 (ρ.comp S.subtype) :=
@@ -149,7 +155,7 @@ lemma range_normBar_res_le_comap_cosetNormInvariants :
   rintro x ⟨y, rfl⟩
   obtain ⟨v, rfl⟩ := TateResCor.mk_surjective _ y
   refine ⟨Coinvariants.mk _ v, Subtype.ext ?_⟩
-  simp only [normBar_mk, coe_cosetNormInvariants_apply, coe_normToInvariants_apply]
+  simp only [coe_cosetNormInvariants_apply, coe_normToInvariants_apply]
   exact norm_eq_cosetNorm_norm_res ρ S v
 
 noncomputable def tateH0Cores : Representation.tateH0 (ρ.comp S.subtype) →ₗ[k] ρ.tateH0 :=

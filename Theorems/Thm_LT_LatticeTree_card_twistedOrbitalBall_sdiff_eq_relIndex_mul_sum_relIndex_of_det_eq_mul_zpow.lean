@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import Definitions.Def_LatticeTreeBaseChange
-import Mathlib.Algebra.Group.Pointwise.Set.Basic
-import P2M.Util
-import P2M.Sol.S_LT_LatticeTree_card_twistedOrbitalBall_sdiff_eq_relIndex_mul_sum_relIndex_of_det_eq_mul_zpow
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_SigmaCentralizer
+public import Definitions.Def_LatticeTreeBaseChange
+public import P2M.Util
+public import P2M.Sol.S_LT_LatticeTree_card_twistedOrbitalBall_sdiff_eq_relIndex_mul_sum_relIndex_of_det_eq_mul_zpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

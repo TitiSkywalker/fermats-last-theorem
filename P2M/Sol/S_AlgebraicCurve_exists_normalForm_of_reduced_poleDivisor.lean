@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_isAlgClosed_of_transcendental
-import Theorems.Thm_AlgebraicCurve_exists_separating_transcendental_of_perfectField
-import Theorems.Thm_AlgebraicCurve_ell_eq_degree_add_one_sub_genusFF_of_isAlgClosed_of_isSeparable
-import Theorems.Thm_AlgebraicCurve_exists_ell_nsmul_eq_of_isAlgClosed_of_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_isAlgClosed_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_ell_eq_degree_add_one_sub_genusFF_of_isAlgClosed_of_isSeparable
+public import Theorems.Thm_AlgebraicCurve_exists_ell_nsmul_eq_of_isAlgClosed_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_normalForm_of_reduced_poleDivisor
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
@@ -38,7 +42,7 @@ theorem exists_compl_within {V W : Submodule K F} (h : V ≤ W) :
     have htop : (⟨w, hw⟩ : W) ∈ (V.comap W.subtype) ⊔ Q := by rw [hQ.sup_eq_top]; exact Submodule.mem_top
     obtain ⟨a, ha, b, hb, hab⟩ := Submodule.mem_sup.mp htop
     have : w = (a : F) + (b : F) := by
-      have := congrArg Subtype.val hab; simpa using this.symm
+      have := congrArg Subtype.val hab; exact this.symm
     rw [this]
     exact Submodule.add_mem_sup ha ⟨b, hb, rfl⟩
   · rw [eq_bot_iff]
@@ -77,7 +81,7 @@ theorem mem_toValuationSubring_iff_ord (v : Place K F) {f : F} (hf : f ≠ 0) :
       apply hmem
       have hwF : (f⁻¹ : F) * (w : F) = 1 := by
         have := congrArg (fun z : v.toValuationSubring => (z : F)) hw
-        simpa using this
+        exact this
       have hwf : (w : F) = f := by
         have h2 := congrArg (fun z => f * z) hwF
         simp only [← mul_assoc, mul_inv_cancel₀ hf, one_mul, mul_one] at h2
@@ -108,7 +112,7 @@ theorem pow_mul_aeval_eq_aeval_rev {d : ℕ} {q : K[X]} (hq : q.natDegree ≤ d)
     (hwt : w * t = 1) : w ^ d * Polynomial.aeval t q = Polynomial.aeval w (rev d q) := by
   have hq' : Polynomial.aeval t q = ∑ n ∈ Finset.range (d + 1), algebraMap K F (q.coeff n) * t ^ n := by
     conv_lhs => rw [Polynomial.as_sum_range' q (d + 1) (Nat.lt_succ_of_le hq)]
-    simp [Polynomial.aeval_monomial]
+    simp
   rw [hq', Finset.mul_sum]
   simp only [rev, map_sum, map_mul, Polynomial.aeval_C, map_pow, Polynomial.aeval_X]
   refine Finset.sum_congr rfl fun n hn => ?_
@@ -245,7 +249,7 @@ theorem solution
   have hdegD : D.degree = m := by
     show Divisor.degree (∑ j, Finsupp.single (P j) 1) = m
     rw [map_sum]
-    simp only [Divisor.degree_single, hdeg1, mul_one, Finset.sum_const, Finset.card_univ, Fintype.card_fin]
+    simp only [Divisor.degree_single, hdeg1, Finset.sum_const, Finset.card_univ, Fintype.card_fin]
     simp [hm]
   have hx0 : x ≠ 0 := by
     intro h
@@ -273,7 +277,7 @@ theorem solution
       · rw [hDout v hv, mul_zero, neg_zero]; exact h2 v hv
   have hLmono : ∀ k, L k ≤ L (k + 1) := fun k =>
     lSpace_mono fun v => by
-      simp only [Finsupp.coe_smul, Pi.smul_apply]
+      simp only [Finsupp.coe_smul]
       exact nsmul_le_nsmul_left (hDnn v) (Nat.le_succ k)
   have hLmono' : ∀ {j k}, j ≤ k → L j ≤ L k := by
     intro j k hjk
@@ -372,10 +376,10 @@ theorem solution
     constructor
     · rintro ⟨c, rfl⟩
       refine ⟨c 0, c 1, ?_⟩
-      simp [Fin.sum_univ_succ, Algebra.smul_def]
+      simp [Algebra.smul_def]
     · rintro ⟨a, b, rfl⟩
       refine ⟨![a, b], ?_⟩
-      simp [Fin.sum_univ_succ, Algebra.smul_def]
+      simp [Algebra.smul_def]
 
   obtain ⟨U, hUle, hUsup, hUinf⟩ := exists_compl_within hV₁le
   haveI : Module.Finite K U := Submodule.finiteDimensional_of_le hUle
@@ -544,7 +548,7 @@ theorem solution
     have hrepr := uB.sum_repr ⟨u, hu⟩
     have : u = ∑ l, (uB.repr ⟨u, hu⟩ l) • ((uB l : U) : F) := by
       have h := congrArg (fun z : U => (z : F)) hrepr
-      simp only [Submodule.coe_sum, Submodule.coe_smul] at h
+      simp only [Submodule.coe_sum] at h
       exact h.symm
     rw [this]
     refine Submodule.sum_mem _ fun l _ => Submodule.smul_mem _ _ ?_
@@ -568,7 +572,7 @@ theorem solution
     have hrepr := eB.sum_repr ⟨u, hu⟩
     have : u = ∑ l, (eB.repr ⟨u, hu⟩ l) • ((eB l : E) : F) := by
       have h := congrArg (fun z : E => (z : F)) hrepr
-      simp only [Submodule.coe_sum, Submodule.coe_smul] at h
+      simp only [Submodule.coe_sum] at h
       exact h.symm
     rw [this]
     refine Submodule.sum_mem _ fun l _ => Submodule.smul_mem _ _ ?_
@@ -886,7 +890,7 @@ theorem solution
         ∑ k, β k * ⟨r k, hrmem j k⟩ := by
       apply Subtype.ext
       push_cast
-      simp only [hβ, hr]
+      simp only [hβ]
       have : w ^ d i * e i * (w ^ d i' * e i') = w ^ (d i + d i') * (e i * e i') := by ring
       rw [this, hmulE i i', Finset.mul_sum]
       refine Finset.sum_congr rfl fun k _ => ?_

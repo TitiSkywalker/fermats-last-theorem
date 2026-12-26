@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
 
 set_option autoImplicit false
@@ -18,7 +23,7 @@ noncomputable abbrev XI : Ideal (MvPolynomial (Fin n) R) := MvPolynomial.idealOf
 
 noncomputable abbrev ev : MvPolynomial (Fin n) R →+* R := (MvPolynomial.aeval f).toRingHom
 
-lemma ev_C (r : R) : ev f (C r) = r := by simp [ev]
+lemma ev_C (r : R) : ev f (C r) = r := by simp
 
 lemma ev_surjective : Function.Surjective (ev f) := fun r => ⟨C r, ev_C f r⟩
 
@@ -26,7 +31,7 @@ lemma map_XI_eq : Ideal.map (ev f) (XI) = Ideal.span (Set.range f) := by
   rw [Ideal.map_span, ← Set.range_comp]
   congr 1
   ext i
-  simp [ev]
+  simp
 
 variable (hf : Ideal.span (Set.range f) = I)
 include hf
@@ -47,7 +52,7 @@ noncomputable def phi (k : ℕ) : MvPowerSeries (Fin n) R →+* R ⧸ I ^ k :=
 
 lemma phi_apply (k : ℕ) (p : MvPowerSeries (Fin n) R) :
     phi I f hf k p = Ideal.Quotient.mk (I ^ k) (ev f (truncTotal k p)) := by
-  simp [phi, Ideal.quotientMap_mk]
+  simp [phi]
 
 lemma phi_eq_of_sub_mem (k : ℕ) (p : MvPowerSeries (Fin n) R) (P : MvPolynomial (Fin n) R)
     (h : truncTotal k p - P ∈ (XI : Ideal (MvPolynomial (Fin n) R)) ^ k) :
@@ -58,8 +63,7 @@ lemma phi_eq_of_sub_mem (k : ℕ) (p : MvPowerSeries (Fin n) R) (P : MvPolynomia
 lemma phi_compat {k l : ℕ} (hkl : k ≤ l) :
     (Ideal.Quotient.factorPow I hkl).comp (phi I f hf l) = phi I f hf k := by
   ext p
-  simp only [RingHom.coe_comp, Function.comp_apply, phi_apply, Ideal.Quotient.factorPow,
-    Ideal.Quotient.factor_mk]
+  simp only [RingHom.coe_comp, Function.comp_apply, phi_apply, Ideal.Quotient.factor_mk]
   rw [Ideal.Quotient.eq, ← map_sub]
   exact XI_pow_le_comap I f hf k
     (truncTotal_sub_truncTotal_mem_pow_idealOfVars hkl le_rfl _)
@@ -103,7 +107,7 @@ lemma Phi_surjective : Function.Surjective (Phi I f hf) := by
     change (∑ j ∈ Finset.range (Finsupp.degree x + 1), MvPolynomial.coeff x (P j)) = _
     apply Finset.sum_subset (Finset.range_subset_range.mpr (by omega))
     intro j hj hj'
-    simp only [Finset.mem_range, not_lt] at hj hj'
+    simp only [Finset.mem_range] at hj hj'
     exact (MvPolynomial.mem_pow_idealOfVars_iff' j (P j)).mp (hPmem j) x (by omega)
   rw [phi_eq_of_sub_mem I f hf k g _ hg, map_sum]
   simp_rw [hPev]

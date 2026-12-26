@@ -1,15 +1,19 @@
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ResidualSpan
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ResidualSpan
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+public import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
+public import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ae_constantTerm_eq_zero_of_ae_eq_restrict_slab
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff
@@ -134,7 +138,7 @@ private theorem _root_.AutomorphicForm.IsAutomorphicFnAt.const_smul {pins : Carr
   · intro γ g
     simp only [Pi.smul_apply, hφ₁.left_invariant γ g]
   · intro z g
-    simp only [Pi.smul_apply, hφ₁.central_transform z g, smul_eq_mul]
+    simp only [Pi.smul_apply, hφ₁.central_transform z g]
     ring
 
 end IsAutomorphicFnAt
@@ -229,7 +233,7 @@ private theorem discreteTopology_range_globalPoints :
     simp only [Set.mem_singleton_iff, Set.mem_preimage]
     constructor
     · intro h1
-      have h1' : h = 1 := by simpa using congrArg Subtype.val h1
+      have h1' : h = 1 := congrArg Subtype.val h1
       rw [h1']
       exact hN1
     · intro hmem
@@ -287,7 +291,7 @@ private theorem exists_encard_globalPoints_mul_mem_le_of_isCompact (C : Set (Ade
       Set.mul_mem_mul hγ (Set.inv_mem_inv.2 hγ₀)
     show ((γ * γ₀⁻¹ : (globalPoints (𝓞 F) F).range) : AdelicGL2 (𝓞 F) F) ∈ C * C⁻¹
     convert hmem using 1
-    simp [mul_assoc]
+    simp
   · rw [Set.not_nonempty_iff_eq_empty.1 hne, Set.encard_empty]
     exact zero_le
 
@@ -1001,7 +1005,7 @@ private theorem ae_constantTerm_eq_zero_of_ae_eq_restrict
   have hslabeq : v₁ =ᵐ[slabHaar F d₁ d₂] v₂ := by
     have hnull : (adelicGLHaar (Fin 2) (𝓞 F) F).restrict Φ {g | v₁ g ≠ v₂ g} = 0 := by
       rw [Filter.EventuallyEq, ae_iff] at h₁₂
-      simpa using h₁₂
+      exact h₁₂
     have hinv : ∀ γ : Γ F, γ • {g | v₁ g ≠ v₂ g} = {g | v₁ g ≠ v₂ g} := by
       intro γ
       ext g
@@ -1016,7 +1020,7 @@ private theorem ae_constantTerm_eq_zero_of_ae_eq_restrict
         _ = 0 := hnull
     have := hΦ.measure_zero_of_invariant _ hinv hΦnull
     rw [Filter.EventuallyEq, ae_iff]
-    simpa using this
+    exact this
   have hCT := constantTerm_congr_ae F d₁ d₂ Φ hslab hshear v₁ v₂ hslabeq
   have hc₁' : ∀ᵐ g ∂(slabHaar F d₁ d₂), constantTerm (pins F Φ).ν unipotentGL2 v₁ g = 0 := ae_restrict_of_ae hc₁
   have hc₂' : ∀ᵐ g ∂(slabHaar F d₁ d₂), constantTerm (pins F Φ).ν unipotentGL2 v₂ g = 0 := by
@@ -1667,7 +1671,7 @@ private theorem setIntegral_comp_mul_right_mul_conj_eq
     _ = ∫ g in (· * y) '' Φ, u g * (starRingEnd ℂ) (w (g * y⁻¹))
           ∂(slabHaar F (d₁ * NumberField.TateGlobal.ideleNorm F (Matrix.GeneralLinearGroup.det y))
             (d₂ * NumberField.TateGlobal.ideleNorm F (Matrix.GeneralLinearGroup.det y))) := by
-        simp only [slabHaar, Measure.restrict_restrict_of_subset hA1]
+        simp only [Measure.restrict_restrict_of_subset hA1]
     _ = ∫ g in (centralScalar (𝓞 F) F (z : (AdeleRing (𝓞 F) F)ˣ) * ·) '' Φ,
           u g * (starRingEnd ℂ) (w (g * y⁻¹))
           ∂(slabHaar F (d₁ * NumberField.TateGlobal.ideleNorm F (Matrix.GeneralLinearGroup.det y))
@@ -1857,7 +1861,7 @@ private theorem isAutomorphicFnAt_sub (v w : AdelicGL2 (𝓞 F) F → ℂ) (hv :
   have h := isAutomorphicFnAt_add F Φ ξ v ((-1 : ℂ) • w) hv (isAutomorphicFnAt_smul F Φ ξ (-1) w hw)
   have heq : v + (-1 : ℂ) • w = v - w := by
     funext g
-    simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
+    simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply]
     ring
   rw [heq] at h
   exact h

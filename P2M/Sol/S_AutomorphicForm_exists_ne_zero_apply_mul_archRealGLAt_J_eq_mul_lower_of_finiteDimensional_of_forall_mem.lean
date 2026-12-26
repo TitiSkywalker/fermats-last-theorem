@@ -1,11 +1,14 @@
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_AutomorphicForm_archCasimirAt_eq_smul_of_lower_eq_zero_of_hasArchCharacterAt
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_AutomorphicForm_archCasimirAt_eq_smul_of_lower_eq_zero_of_hasArchCharacterAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_ne_zero_apply_mul_archRealGLAt_J_eq_mul_lower_of_finiteDimensional_of_forall_mem
 
 set_option autoImplicit false
@@ -30,14 +33,14 @@ theorem lower_add {w : InfinitePlace F} {hw : w.IsReal} {x y : AdelicGL2 (𝓞 F
     (hx : IsArchSmoothAt hw x) (hy : IsArchSmoothAt hw y) : lower hw (x + y) = lower hw x + lower hw y := by
   simp only [lower, archDerivAt_add hx hy]
   funext g
-  simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply]
   ring
 
 theorem lower_smul {w : InfinitePlace F} (hw : w.IsReal) (c : ℂ) (x : AdelicGL2 (𝓞 F) F → ℂ) :
     lower hw (c • x) = c • lower hw x := by
   simp only [lower, archDerivAt_smul]
   funext g
-  simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply]
   ring
 
 theorem archRealGLAt_J_mul_J {w : InfinitePlace F} (hw : w.IsReal) :
@@ -86,7 +89,7 @@ theorem solution
       lower hw v g = μ * (v : AdelicGL2 (𝓞 F) F → ℂ) (g * archRealGLAt hw UpperHalfPlane.J) := by
     intro g
     have h := congrFun hAv (g * archRealGLAt hw UpperHalfPlane.J)
-    simp only [Afun, mul_assoc, archRealGLAt_J_mul_J, mul_one, Pi.smul_apply, smul_eq_mul] at h
+    simp only [Afun, mul_assoc, archRealGLAt_J_mul_J, mul_one, smul_eq_mul] at h
     exact h
 
   have hμ0 : μ ≠ 0 := by

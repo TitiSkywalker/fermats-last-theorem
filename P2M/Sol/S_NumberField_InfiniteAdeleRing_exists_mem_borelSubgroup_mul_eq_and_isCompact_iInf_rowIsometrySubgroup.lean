@@ -1,16 +1,15 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
-import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
-import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_rowIsometrySubgroup_orthogonalGroup_of_isReal
-import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_rowIsometrySubgroup_unitaryGroup_of_isComplex
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
+public import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_rowIsometrySubgroup_orthogonalGroup_of_isReal
+public import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_rowIsometrySubgroup_unitaryGroup_of_isComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_InfiniteAdeleRing_exists_mem_borelSubgroup_mul_eq_and_isCompact_iInf_rowIsometrySubgroup
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
 
@@ -37,7 +36,7 @@ theorem matrix_eq_of_arch_fin_eq {M N : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 
   ext i j
   have hw₁ := congrFun (congrFun h₁ i) j
   have hw₂ := congrFun (congrFun h₂ i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
+  simp only [RingHom.mapMatrix_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
   exact Prod.ext hw₁ hw₂
 
 def pairMat (a : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) (b : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) :
@@ -121,8 +120,8 @@ theorem isCompact_orthogonalGroup :
     simp only [Matrix.star_apply, star_trivial] at hjj
     have hsq : ∀ i : Fin 2, A i j * A i j ≤ 1 := by
       intro i; fin_cases i
-      · show A 0 j * A 0 j ≤ 1; nlinarith [mul_self_nonneg (A 0 j), mul_self_nonneg (A 1 j)]
-      · show A 1 j * A 1 j ≤ 1; nlinarith [mul_self_nonneg (A 0 j), mul_self_nonneg (A 1 j)]
+      · show A 0 j * A 0 j ≤ 1; linarith [mul_self_nonneg (A 0 j), mul_self_nonneg (A 1 j)]
+      · show A 1 j * A 1 j ≤ 1; linarith [mul_self_nonneg (A 0 j), mul_self_nonneg (A 1 j)]
     exact abs_le.mp (abs_le_one_iff_mul_self_le_one.mpr (hsq i))
   exact hK.of_isClosed_subset hclosed hsub
 
@@ -137,7 +136,7 @@ theorem isCompact_unitaryGroup :
     exact (isClosed_eq (hc.mul continuous_id) continuous_const).inter (isClosed_eq (continuous_id.mul hc) continuous_const)
   have hK : IsCompact (Matrix.of '' Set.pi Set.univ (fun _ : Fin 2 => Set.pi Set.univ (fun _ : Fin 2 => Metric.closedBall (0 : ℂ) 1)) :
       Set (Matrix (Fin 2) (Fin 2) ℂ)) :=
-    (isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_closedBall (0 : ℂ) 1).image (by exact continuous_id)
+    (isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_closedBall (0 : ℂ) 1).image (continuous_id)
   have hsub : ((Matrix.unitaryGroup (Fin 2) ℂ : Submonoid (Matrix (Fin 2) (Fin 2) ℂ)) : Set (Matrix (Fin 2) (Fin 2) ℂ)) ⊆
       Matrix.of '' Set.pi Set.univ (fun _ : Fin 2 => Set.pi Set.univ (fun _ : Fin 2 => Metric.closedBall (0 : ℂ) 1)) := by
     intro A hA
@@ -153,8 +152,8 @@ theorem isCompact_unitaryGroup :
     rw [hns, hns, ← Complex.ofReal_add, ← Complex.ofReal_one, Complex.ofReal_inj] at hjj
     have key : ∀ i : Fin 2, ‖A i j‖ ^ 2 ≤ 1 := by
       intro i; fin_cases i
-      · show ‖A 0 j‖ ^ 2 ≤ 1; nlinarith [sq_nonneg ‖A 0 j‖, sq_nonneg ‖A 1 j‖]
-      · show ‖A 1 j‖ ^ 2 ≤ 1; nlinarith [sq_nonneg ‖A 0 j‖, sq_nonneg ‖A 1 j‖]
+      · show ‖A 0 j‖ ^ 2 ≤ 1; linarith [sq_nonneg ‖A 0 j‖, sq_nonneg ‖A 1 j‖]
+      · show ‖A 1 j‖ ^ 2 ≤ 1; linarith [sq_nonneg ‖A 0 j‖, sq_nonneg ‖A 1 j‖]
     nlinarith [norm_nonneg (A i j), key i]
   exact hK.of_isClosed_subset hclosed hsub
 
@@ -226,7 +225,7 @@ theorem part2 :
     constructor
     · intro hg
       refine ⟨fun w => archComponent K w g, ?_, glue_archComponent K g⟩
-      simp only [Set.mem_pi, Set.mem_univ, true_implies, SetLike.mem_coe]
+      simp only [Set.mem_pi, Set.mem_univ, true_implies]
       exact fun w => (Subgroup.mem_comap.1 (hg w))
     · rintro ⟨k, hk, rfl⟩ w
       rw [Subgroup.mem_comap, archComponent_glue]

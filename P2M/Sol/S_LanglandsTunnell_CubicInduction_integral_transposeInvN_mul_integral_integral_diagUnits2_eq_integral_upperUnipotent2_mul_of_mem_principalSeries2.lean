@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_integral_diagUnits2_longWeyl3_upperUnipotent3_weylPrime3_eq_mul_of_central
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_integral_diagUnits2_longWeyl3_upperUnipotent3_weylPrime3_eq_mul_of_central
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integral_transposeInvN_mul_integral_integral_diagUnits2_eq_integral_upperUnipotent2_mul_of_mem_principalSeries2
 
 set_option autoImplicit false
@@ -103,7 +106,7 @@ theorem measurableEmbedding_val :
 
 theorem range_val : Set.range (Units.val : (v.adicCompletion ℚ)ˣ → v.adicCompletion ℚ) = {0}ᶜ := by
   ext x
-  simp only [Set.mem_range, Set.mem_compl_iff, Set.mem_singleton_iff]
+  simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
   constructor
   · rintro ⟨u, rfl⟩; exact u.ne_zero
   · intro hx; exact ⟨Units.mk0 x hx, rfl⟩
@@ -136,12 +139,12 @@ theorem integral_eq_integral_modulus_smul (ν : Measure (v.adicCompletion ℚ)) 
       have hx0 : x ≠ 0 := hx
       have hne : ((modulus x : ℝ≥0) : ℝ≥0∞) ≠ 0 := by
         exact_mod_cast (modulus_ne_zero hx0)
-      simp only [Pi.mul_apply, Pi.one_apply]
+      simp only [Pi.mul_apply]
       exact ENNReal.inv_mul_cancel hne ENNReal.coe_ne_top
     rw [withDensity_congr_ae hae, withDensity_one]
     exact (Measure.restrict_eq_self_of_ae_mem (by
       rw [ae_iff]
-      simp only [Set.mem_compl_iff, Set.mem_singleton_iff, not_not, Set.setOf_eq_eq_singleton]
+      simp only [Set.mem_compl_iff, not_not, Set.setOf_eq_eq_singleton]
       exact measure_zero_singleton v ν)).symm
   conv_lhs => rw [hν]
   exact integral_withDensity_eq_integral_smul (measurable_modulus v) G
@@ -155,7 +158,7 @@ theorem integral_units_neg_inv (ν : Measure (v.adicCompletion ℚ)) [ν.IsAddHa
     (Measure.measurePreserving_inv (unitsMeasure v ν)).trans (measurePreserving_mul_left _ (-1))
   have h := hpres.integral_comp' H
   have hθ' : ∀ u, θ u = -u⁻¹ := fun u => by
-    simp [hθ, MeasurableEquiv.trans_apply, MeasurableEquiv.inv, MeasurableEquiv.coe_mulLeft]
+    simp [hθ, MeasurableEquiv.trans_apply, MeasurableEquiv.coe_mulLeft]
   simp only [hθ'] at h
   exact h
 
@@ -207,7 +210,7 @@ theorem w₀p_mul_self : w₀p * w₀p = 1 := by
   refine Units.ext ?_
   rw [Units.val_mul, hw₀p, Units.val_one]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem w₀p_inv : w₀p⁻¹ = w₀p := inv_eq_of_mul_eq_one_right (w₀p_mul_self w₀p hw₀p)
 
@@ -220,17 +223,17 @@ theorem w₀p_mul_transposeInvN (y : v.adicCompletion ℚ) :
   rw [Units.val_mul, AutomorphicForm.coe_transposeInvN, _root_.mul_inv_rev, Units.val_mul, coe_inv_upperUnipotent2,
     coe_inv_w₀p w₀p hw₀p, hw₀p, lowerUnipotent2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.transpose_apply]
 
 theorem lowerUnipotent2_eq (u : (v.adicCompletion ℚ)ˣ) :
     lowerUnipotent2 (((u⁻¹ : (v.adicCompletion ℚ)ˣ) : v.adicCompletion ℚ)) =
       upperUnipotent2 v (u : v.adicCompletion ℚ) *
         (diagonal2 v ![-u, u⁻¹] * (w₀p * upperUnipotent2 v (u : v.adicCompletion ℚ))) := by
   refine Units.ext ?_
-  simp only [Units.val_mul, lowerUnipotent2_coe, upperUnipotent2_coe, diagonal2_coe, hw₀p]
+  simp only [Units.val_mul, upperUnipotent2_coe, diagonal2_coe, hw₀p]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.cons_val_zero, Matrix.cons_val_one]
+    simp [Matrix.mul_apply, Matrix.diagonal, Matrix.cons_val_zero, Matrix.cons_val_one]
 
 theorem section_lower (χ : Fin 2 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) (f : LocalGL2 v → ℂ)
     (hf : f ∈ principalSeries2 v χ) (u : (v.adicCompletion ℚ)ˣ) :
@@ -303,7 +306,7 @@ theorem solution
         ((χ 0 (-1) : ℂˣ) : ℂ) * ((χ 0 u : ℂˣ) : ℂ) * ((χ 1 u : ℂˣ) : ℂ)⁻¹ *
           (((modulus (u : p.adicCompletion ℚ) : ℝ) : ℂ))⁻¹ * R (((u⁻¹ : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ)) := by
     intro u
-    simp only [hL, hR]
+    simp only [hR]
     exact integral_integral_diagUnits2_longWeyl3_upperUnipotent3_weylPrime3_eq_mul_of_central μ ψ W hW ω hω (χ 0) (χ 1) s u
 
   change (∫ y : p.adicCompletion ℚ,
@@ -314,7 +317,7 @@ theorem solution
   refine integral_congr_ae ?_
   have hae : ∀ᵐ u ∂ν, u ≠ (0 : p.adicCompletion ℚ) := by
     rw [ae_iff]
-    simp only [ne_eq, not_not, Set.setOf_eq_eq_singleton]
+    simp only [not_not, Set.setOf_eq_eq_singleton]
     exact measure_zero_singleton p ν
   filter_upwards [hae] with x hx
 

@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Theorems.Thm_Localization_Away_existsUnique_forall_algebraMap_eq_of_span_eq_top
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Theorems.Thm_Localization_Away_existsUnique_forall_algebraMap_eq_of_span_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_ModuliPackage_GPoint_exists_forall_map_eq_of_span_eq_top
 
 set_option autoImplicit false
@@ -71,7 +76,7 @@ theorem solution
     obtain ⟨⟨c, n', hn'⟩, hc⟩ := (IsLocalization.eq_iff_exists (Submonoid.powers (f i)) (L i)).mp (hb i)
     refine Set.disjoint_left.mp disj ?_ ⟨n', hn'⟩
     show c • b₁ = c • b₂
-    simpa [smul_eq_mul] using hc
+    simpa using hc
 
   have glue : ∀ z : ∀ i, L i, (∀ i j, l i j (z i) = r i j (z j)) → ∃ b : B, ∀ i, algebraMap B (L i) b = z i := by
     intro z hz

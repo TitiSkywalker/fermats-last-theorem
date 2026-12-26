@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import Definitions.Def_GroupCohomology_TateDimensionShift
-import Theorems.Thm_Rep_nonempty_iso_indBot_trivial_of_isPGroup
-import Theorems.Thm_Rep_isZero_tateCohomology_ihom_indBot_trivial
-import Theorems.Thm_Rep_nonempty_tateCohomology_iso_of_iso
-import Theorems.Thm_Rep_exact_tateMap_tateMap
-import Theorems.Thm_Rep_exact_tateMap_tateDelta
-import Theorems.Thm_Rep_exact_tateDelta_tateMap
-import Theorems.Thm_Rep_card_smul_eq_zero_of_tateCohomology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import Definitions.Def_GroupCohomology_TateDimensionShift
+public import Theorems.Thm_Rep_nonempty_iso_indBot_trivial_of_isPGroup
+public import Theorems.Thm_Rep_isZero_tateCohomology_ihom_indBot_trivial
+public import Theorems.Thm_Rep_exact_tateMap_tateMap
+public import Theorems.Thm_Rep_exact_tateMap_tateDelta
+public import Theorems.Thm_Rep_exact_tateDelta_tateMap
+public import Theorems.Thm_Rep_card_smul_eq_zero_of_tateCohomology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_isZero_tateCohomology_ihom_of_isPGroup
 
 set_option autoImplicit false
@@ -86,8 +90,7 @@ theorem solution {P : Type} [Group P] [Fintype P] {p : ℕ} [Fact p.Prime]
     (h2 : CategoryTheory.Limits.IsZero ((Rep.of ρA).tateCohomology (-2))) (q : ℤ) :
     CategoryTheory.Limits.IsZero (((ihom (Rep.of ρA)).obj (Rep.of ρR)).tateCohomology q) := by
   classical
-  have zelt : ∀ {N : ModuleCat.{0} ℤ}, CategoryTheory.Limits.IsZero N → ∀ x : N, x = 0 := fun hN x => by
-    simpa using congrArg (fun ψ => ψ.hom x) (hN.eq_of_src (𝟙 _) 0)
+  have zelt : ∀ {N : ModuleCat.{0} ℤ}, CategoryTheory.Limits.IsZero N → ∀ x : N, x = 0 := fun hN x => congrArg (fun ψ => ψ.hom x) (hN.eq_of_src (𝟙 _) 0)
   have hp0 : (p : ℤ) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
   let A : Rep ℤ P := Rep.of ρA
   let R : Rep ℤ P := Rep.of ρR

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DualAssembly_injective_gram_of_forall_joint_eigenvector_mul
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ theorem injective_sq_sub_mul_of_forall_joint_eigenvector
   let E := AU.eigenspace a
   have hEB : Set.MapsTo BU E E := by
     have := Module.End.mapsTo_genEigenspace_of_comm hcommU a 1
-    simpa using this
+    exact this
   haveI : Nontrivial E := Submodule.nontrivial_iff_ne_bot.2 (Module.End.hasEigenvalue_iff.1 ha)
   obtain ⟨b, hb⟩ := Module.End.exists_eigenvalue (BU.restrict hEB)
   obtain ⟨y, hy⟩ := hb.exists_hasEigenvector
@@ -128,7 +134,7 @@ theorem solution (p : ℕ) [Fact p.Prime]
     apply bb.repr.injective
     ext i
     have := congrArg (fun w => bb.repr w i) hz
-    simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, map_zero, Finsupp.zero_apply] at this
+    simp only [map_smul, smul_eq_mul, map_zero, Finsupp.zero_apply] at this
     rw [map_zero, Finsupp.zero_apply]
     exact (mul_eq_zero.1 this).resolve_left hc
   apply DualAssembly.injective_block_of_injective_sq_sub_mul' c hc' A B

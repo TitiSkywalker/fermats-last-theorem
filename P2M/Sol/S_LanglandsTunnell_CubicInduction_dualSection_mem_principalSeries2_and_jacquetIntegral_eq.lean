@@ -1,8 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_dualSection_mem_principalSeries2_and_jacquetIntegral_eq
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ theorem w0_mul_w0 : w₀ * w₀ = 1 := by
   apply Units.ext
   rw [Units.val_mul, hw₀, Units.val_one]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem w0_inv : w₀⁻¹ = w₀ := inv_eq_of_mul_eq_one_right (w0_mul_w0 p w₀ hw₀)
 
@@ -66,7 +71,7 @@ theorem w0_mul_transposeInvN_diagonal2 (a : Fin 2 → (p.adicCompletion ℚ)ˣ) 
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, coe_transposeInvN, coe_inv_diagonal2, hw₀, diagonal2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem w0_mul_transposeInvN_word (y : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)) :
     w₀ * transposeInvN (Fin 2) (w₀ * unipotentGL2 y * g) =
@@ -92,7 +97,7 @@ theorem continuous_transposeInvN : Continuous (transposeInvN (Fin 2) : GL (Fin 2
 theorem torusChar2_dual (χ : Fin 2 → ((p.adicCompletion ℚ)ˣ →* ℂˣ)) (a : Fin 2 → (p.adicCompletion ℚ)ˣ) :
     torusChar2 p χ ![(a 1)⁻¹, (a 0)⁻¹] = torusChar2 p ![(χ 1)⁻¹, (χ 0)⁻¹] a := by
   simp only [torusChar2, Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-    map_inv, MonoidHom.inv_apply, Units.val_inv_eq_inv_val]
+    map_inv, MonoidHom.inv_apply]
   ring
 
 omit hw₀ in

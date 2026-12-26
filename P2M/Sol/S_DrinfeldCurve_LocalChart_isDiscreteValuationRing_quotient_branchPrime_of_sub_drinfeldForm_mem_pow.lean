@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_DrinfeldCurve_LocalChart_card_eq_and_prod_linear_eq_drinfeldForm_and_isUnit_det_of_prod_X_sub_C_eq
-import Theorems.Thm_MvPowerSeries_exists_isUnit_mul_prod_eq_of_sub_prod_linear_mem_pow
-import Theorems.Thm_MvPowerSeries_span_singleton_isPrime_of_sub_linear_mem_sq
-import Theorems.Thm_MvPowerSeries_exists_ringEquiv_quotient_quotient_span_C_of_maximalIdeal_eq_span
-import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Theorems.Thm_DrinfeldCurve_LocalChart_card_eq_and_prod_linear_eq_drinfeldForm_and_isUnit_det_of_prod_X_sub_C_eq
+public import Theorems.Thm_MvPowerSeries_exists_isUnit_mul_prod_eq_of_sub_prod_linear_mem_pow
+public import Theorems.Thm_MvPowerSeries_exists_ringEquiv_quotient_quotient_span_C_of_maximalIdeal_eq_span
+public import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_isDiscreteValuationRing_quotient_branchPrime_of_sub_drinfeldForm_mem_pow
 
 set_option autoImplicit false
@@ -203,7 +207,7 @@ theorem B2_node13.core
 
   have hcbar : residue W c = 0 := (residue_eq_zero_iff c).mpr hc
   have hredg : red g = -(red u * w) * ∏ i, L i := by
-    simp only [g, red, map_sub, map_mul, MvPowerSeries.map_C, hcbar, map_zero, zero_mul, zero_sub]
+    simp only [g, red, map_sub, map_mul, MvPowerSeries.map_C, hcbar, map_zero, zero_mul]
     rw [show (MvPowerSeries.map (residue W)) f = red f from rfl, hfac]; ring
   have hunit : IsUnit (-(red u * w)) := ((hu.map red).mul hw).neg
 
@@ -244,7 +248,7 @@ theorem B2_node13.core
       red (C ((a : ℤ) : W) * X 0 + C ((b : ℤ) : W) * X 1 + h) =
         C ((a : ℤ) : ResidueField W) * X 0 + C ((b : ℤ) : ResidueField W) * X 1 + red h := by
     intro a b h
-    simp only [red, map_add, map_mul, MvPowerSeries.map_C, MvPowerSeries.map_X, map_intCast]
+    simp only [red, map_add, map_mul, MvPowerSeries.map_X, map_intCast]
 
   have hφint : ∀ n : ℤ, ((n : ℤ) : ResidueField W) = φ (n : ZMod q) := fun n => (map_intCast φ n).symm
   have hcast0 : ∀ n : ℤ, ((n : ℤ) : ResidueField W) = 0 ↔ (q : ℤ) ∣ n := fun n =>

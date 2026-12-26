@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_gammaH_inf_gamma0_mul_eq_gammaH_comap_unitsMap
 
 set_option autoImplicit false

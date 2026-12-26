@@ -1,11 +1,14 @@
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_forall_cpow_mul_eval_eq_of_forall_lt_re
+module
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_forall_cpow_mul_eval_eq_of_forall_lt_re
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem LanglandsTunnell.forall_cpow_mul_eval_eq_of_forall_lt_re
     (N : ℕ) (hN : 1 < N) (P Q : Polynomial ℂ) (m n : ℤ) (c : ℝ)

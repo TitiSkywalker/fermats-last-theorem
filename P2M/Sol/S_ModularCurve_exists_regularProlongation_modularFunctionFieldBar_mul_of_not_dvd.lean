@@ -1,17 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
-import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
-import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
-import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import Theorems.Thm_ModularCurve_exists_algEquiv_modularFunctionFieldBar_atkinLehner
-import Theorems.Thm_ValuationSubring_charP_residueField_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
+public import Theorems.Thm_ModularCurve_exists_algEquiv_modularFunctionFieldBar_atkinLehner
+public import Theorems.Thm_ValuationSubring_charP_residueField_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_regularProlongation_modularFunctionFieldBar_mul_of_not_dvd
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul
@@ -51,11 +53,11 @@ theorem ϖ_eq_zero_iff (y : LaurentSeries A) :
   constructor
   · intro h n
     have h1 := congrArg (fun s : LaurentSeries (IsLocalRing.ResidueField A) => s.coeff n) h
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h1
+    simp only [HahnSeries.coeff_zero] at h1
     exact (IsLocalRing.residue_eq_zero_iff _).mp h1
   · intro h
     ext n
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero]
+    simp only [coeffMap_coeff]
     exact (IsLocalRing.residue_eq_zero_iff _).mpr (h n)
 
 theorem ι_C (a : A) : ι A (HahnSeries.C a) = algebraMap L (LaurentSeries L) (a : L) := by
@@ -162,7 +164,7 @@ theorem exists_primitive_scaling {x : LaurentSeries L} (hx : x ≠ 0) (M : Submo
   obtain ⟨n₁, hn₁⟩ : ∃ n, x.coeff n ≠ 0 := by
     by_contra h
     push Not at h
-    exact hx (by ext n; simpa using h n)
+    exact hx (by ext n; exact h n)
   have hcoeffN' : ∀ n, x.coeff n ∈ Submodule.span ℤ (T : Set L) := fun n => by
     rw [hTspan]; exact Submodule.subset_span ⟨n, rfl⟩
   have hTne : T.Nonempty := by
@@ -197,12 +199,12 @@ theorem exists_primitive_form {x : LaurentSeries L} (hx : x ≠ 0) (M : Submodul
   refine ⟨c, hc0, y, ?_, ?_⟩
   · intro h
     have h1 := congrArg (fun s : LaurentSeries (IsLocalRing.ResidueField A) => s.coeff n₀) h
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h1
+    simp only [coeffMap_coeff] at h1
     have h2 : (y.coeff n₀ : L) = 1 := by
       have := congrArg (fun s : LaurentSeries L => s.coeff n₀) hy
-      simp only [coeffMap_coeff, hcoeff] at this
+      simp only [hcoeff] at this
       rw [← hn₀]; exact this
-    have h3 : y.coeff n₀ = 1 := Subtype.ext (by simpa using h2)
+    have h3 : y.coeff n₀ = 1 := Subtype.ext (h2)
     rw [h3, map_one] at h1
     exact one_ne_zero h1
   · rw [hy, ← mul_assoc, ← map_mul, mul_inv_cancel₀ hc0, map_one, one_mul]
@@ -571,7 +573,7 @@ local notation "kk" => IsLocalRing.ResidueField A
 
 theorem dedekindPsi_pos : 0 < dedekindPsi N := by
   have h1 : (1 : ℕ) ∈ N.divisors.filter Squarefree := by
-    simp [Nat.mem_divisors, NeZero.ne N]
+    simp [NeZero.ne N]
   calc 0 < N / 1 := by simpa using Nat.pos_of_ne_zero (NeZero.ne N)
     _ ≤ dedekindPsi N := Finset.single_le_sum (f := fun d => N / d) (fun _ _ => Nat.zero_le _) h1
 
@@ -707,7 +709,7 @@ theorem le_finrank_adjoin_pow
       have := congrArg (fun z : extendScalars (adjoin_pow_le K p) => (z : LaurentSeries K)) hg
       first
         | simpa only [AddSubmonoidClass.coe_finsetSum, ZeroMemClass.coe_zero] using this
-        | (simp only [AddSubmonoidClass.coe_finsetSum, ZeroMemClass.coe_zero] at this; exact this)
+        | (simp only [AddSubmonoidClass.coe_finsetSum] at this; exact this)
     have hd : ∀ i, ∃ d : LaurentSeries K, qExpand K p d = ((g i : K₀) : LaurentSeries K) :=
       fun i => exists_qExpand_eq_of_mem_adjoin_pow K p (g i).2
     choose d hd using hd
@@ -715,7 +717,7 @@ theorem le_finrank_adjoin_pow
       (fun i : Fin p => ((g i : K₀) : LaurentSeries K) * (jqModC K) ^ (i : ℕ)) ?_ hsum
     · have hi := hall i
       rcases mul_eq_zero.mp hi with h0 | h0
-      · exact Subtype.ext (by simpa using h0)
+      · exact Subtype.ext (h0)
       · exact absurd h0 (jqModC_pow_ne_zero K _)
     · intro i j hi hj hij
       have hgi : ((g i : K₀) : LaurentSeries K) ≠ 0 := left_ne_zero_of_mul hi

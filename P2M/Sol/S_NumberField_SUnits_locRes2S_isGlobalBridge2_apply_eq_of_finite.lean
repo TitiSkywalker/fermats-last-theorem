@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_SUnitsModule
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_LocalBridge
-import Definitions.Def_GroupCohomology_GlobalBridge
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Theorems.Thm_IntermediateField_isUnramifiedOutside_normalClosure_1
-import Theorems.Thm_NumberField_SUnits_exists_ihom_extension_fixed_of_sLevel_of_injective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_SUnitsModule
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_LocalBridge
+public import Definitions.Def_GroupCohomology_GlobalBridge
+public import Theorems.Thm_IntermediateField_isUnramifiedOutside_normalClosure_1
+public import Theorems.Thm_NumberField_SUnits_exists_ihom_extension_fixed_of_sLevel_of_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_SUnits_locRes2S_isGlobalBridge2_apply_eq_of_finite
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
@@ -401,7 +405,7 @@ theorem hjq (τ : primeLocalGaloisGroup q) (u : Additive (AlgebraicClosure ℚ)�
       Units.map (padicEmbedding q : AlgebraicClosure ℚ →* PadicAlgCl q) (Additive.toMul u) =
     Units.map (padicEmbedding q : AlgebraicClosure ℚ →* PadicAlgCl q) (primeLocalToGlobal q τ • Additive.toMul u)
   ext
-  simp only [AlgEquiv.smul_units_def, Units.coe_map, MonoidHom.coe_coe]
+  simp only [Units.coe_map, MonoidHom.coe_coe]
   exact (padicEmbedding_localGaloisToGlobal (q : ℕ) _ _).symm
 
 variable {R P B : Rep ℤ (↥F ≃ₐ[ℚ] ↥F)} (f : R ⟶ P) (g : P ⟶ B)
@@ -682,7 +686,7 @@ theorem global_reading
       γ • Additive.toMul (ιE x)
     rw [NumberField.SUnits.val_rho, hιE]
     ext
-    simp only [Units.coe_map, MonoidHom.coe_coe, AlgEquiv.smul_units_def]
+    simp only [MonoidHom.coe_coe, AlgEquiv.smul_units_def]
     exact AlgEquiv.restrictNormal_commutes γ ↥F _
 
   have hπF : ∀ s : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ), s ∈ F.fixingSubgroup → AlgEquiv.restrictNormalHom ↥F s = 1 := by

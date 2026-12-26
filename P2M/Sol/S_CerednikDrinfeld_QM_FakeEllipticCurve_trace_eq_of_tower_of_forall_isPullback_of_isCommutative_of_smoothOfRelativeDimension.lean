@@ -1,23 +1,22 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_CerednikDrinfeld_QMLatticeAction
-import Theorems.Thm_CerednikDrinfeld_QM_exists_forall_trace_eq_apply_of_isLocalRing_of_smooth_of_isCommutative
-import Theorems.Thm_CerednikDrinfeld_QM_trace_sub_mul_sq_sub_eq_zero_of_smoothOfRelativeDimension_two
-import Theorems.Thm_CerednikDrinfeld_QM_trace_eq_intCast_of_charZero_of_smoothOfRelativeDimension_two
-import Theorems.Thm_IsLocalRing_mem_of_mul_sq_sub_intCast_mem_of_forall_charZero
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_trace_eq_of_isPullback_of_comp_eq
-import Theorems.Thm_CerednikDrinfeld_QM_LatticeAction_forall_trace_eq_iff_forall_apply_eq_of_smoothOfRelativeDimension
-import Theorems.Thm_CerednikDrinfeld_QM_exists_injective_range_iff_isTangentVector
-import Theorems.Thm_CerednikDrinfeld_QM_existsUnique_linearMap_forall_eq_pushPt
-import Theorems.Thm_CerednikDrinfeld_QM_finrank_eq_of_range_iff_isTangentVector_of_smoothOfRelativeDimension
-import Theorems.Thm_QuaternionAlgebra_IsOrder_star_mem_and_exists_int_trd_nrd
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_QMLatticeAction
+public import Theorems.Thm_CerednikDrinfeld_QM_exists_forall_trace_eq_apply_of_isLocalRing_of_smooth_of_isCommutative
+public import Theorems.Thm_CerednikDrinfeld_QM_trace_sub_mul_sq_sub_eq_zero_of_smoothOfRelativeDimension_two
+public import Theorems.Thm_CerednikDrinfeld_QM_trace_eq_intCast_of_charZero_of_smoothOfRelativeDimension_two
+public import Theorems.Thm_IsLocalRing_mem_of_mul_sq_sub_intCast_mem_of_forall_charZero
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_trace_eq_of_isPullback_of_comp_eq
+public import Theorems.Thm_CerednikDrinfeld_QM_LatticeAction_forall_trace_eq_iff_forall_apply_eq_of_smoothOfRelativeDimension
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_star_mem_and_exists_int_trd_nrd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_trace_eq_of_tower_of_forall_isPullback_of_isCommutative_of_smoothOfRelativeDimension
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup AlgebraicGeometry.SquareZero.isLocalRing' AlgebraicGeometry.SquareZero.isLocalRing
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec AlgebraicGeometry.TangentPoints.map_coe AlgebraicGeometry.SquareZero.basePoint_toBase_assoc AlgebraicGeometry.SquareZero.basePoint_toBase AlgebraicGeometry.SquareZero.basePoint_specMap AlgebraicGeometry.SquareZero.basePointOver_coe AlgebraicGeometry.SquareZero.specMap_toBase_assoc AlgebraicGeometry.SquareZero.specMapOver_coe AlgebraicGeometry.RelPicard.TrivialModDeformations.map_coe AlgebraicGeometry.SquareZero.specMap_toBase AlgebraicGeometry.SquareZero.basePoint_specMap_assoc
@@ -107,8 +106,7 @@ theorem solution
   obtain ⟨-, -, ν, -, hν⟩ := QuaternionAlgebra.IsOrder.star_mem_and_exists_int_trd_nrd hΛ.isOrder x.2
   have hν' : (x : ℍ[ℚ, a, b]) * Star.star (x : ℍ[ℚ, a, b]) = ((ν : ℚ) : ℍ[ℚ, a, b]) := by
     rw [QuaternionAlgebra.mul_star_eq_coe_nrd, hν]
-  have hone : (1 : ℍ[ℚ, a, b]) ∈ Λ := by
-    exact hΛ.isOrder.one_mem
+  have hone : (1 : ℍ[ℚ, a, b]) ∈ Λ := hΛ.isOrder.one_mem
 
   have hgeom : ∀ 𝔭 : Ideal R, 𝔭.IsPrime → ∃ (K : Type) (_ : Field K) (_ : IsAlgClosed K) (s : R →+* K),
       RingHom.ker s = 𝔭 ∧ (CharZero (R ⧸ 𝔭) → CharZero K) := by

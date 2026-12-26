@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Ideal_height_eq_height_under_of_finiteType_of_isIntegral
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Ideal_height_eq_height_under_of_finiteType_of_isIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 theorem Ideal.height_eq_height_under_of_finiteType_of_isIntegral

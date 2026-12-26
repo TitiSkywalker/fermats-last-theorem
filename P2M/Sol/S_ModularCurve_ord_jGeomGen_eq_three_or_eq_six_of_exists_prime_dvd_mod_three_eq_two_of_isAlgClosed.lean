@@ -1,23 +1,25 @@
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import Definitions.Def_ModularCurve_PlaceWidth
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_surjective
-import Theorems.Thm_ModularCurve_dedekindPsi_pos
-import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_three
-import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_two
-import Theorems.Thm_ModularCurve_exists_orbitMap_cyclicAddSubgroup_places_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_finite_setOf_ord_jGeomGen_sub_pos
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
-import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_relfinrank_modularFunctionFieldFullC_mul_dedekindPsi
-import Theorems.Thm_ModularCurve_zero_mem_ssJSet_of_lt_five
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
+public import Definitions.Def_ModularCurve_PlaceWidth
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_X0ModL
+public import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_surjective
+public import Theorems.Thm_ModularCurve_dedekindPsi_pos
+public import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_three
+public import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_two
+public import Theorems.Thm_ModularCurve_exists_orbitMap_cyclicAddSubgroup_places_modularFunctionFieldFullC
+public import Theorems.Thm_ModularCurve_finite_setOf_ord_jGeomGen_sub_pos
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField
+public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
+public import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
+public import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_relfinrank_modularFunctionFieldFullC_mul_dedekindPsi
+public import Theorems.Thm_ModularCurve_zero_mem_ssJSet_of_lt_five
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ord_jGeomGen_eq_three_or_eq_six_of_exists_prime_dvd_mod_three_eq_two_of_isAlgClosed
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL WeierstrassCurve.twoVeluCurve_a₁ WeierstrassCurve.twoVeluCurve_a₂ WeierstrassCurve.twoVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₂ WeierstrassCurve.xVeluCurve_a₁ WeierstrassCurve.veluWSum_empty WeierstrassCurve.veluQuotient_a₁ WeierstrassCurve.veluQuotient_a₃ WeierstrassCurve.veluQuotient_empty WeierstrassCurve.veluTSum_empty WeierstrassCurve.veluQuotient_a₂ WeierstrassCurve.veluQuotient2_a₂ WeierstrassCurve.veluQuotient2_a₃ WeierstrassCurve.veluQuotient2_a₁ WeierstrassCurve.veluPointMap2_zero WeierstrassCurve.Affine.Point.coordsOrZero_some WeierstrassCurve.Affine.Point.coordsOrZero_zero WeierstrassCurve.veluY_empty WeierstrassCurve.veluX_empty WeierstrassCurve.map_veluU WeierstrassCurve.map_veluT WeierstrassCurve.map_veluW WeierstrassCurve.map_veluGy WeierstrassCurve.map_veluGx WeierstrassCurve.map_veluWSum_singleton
@@ -28,6 +30,7 @@ attribute [-simp] TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ 
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 open AlgebraicCurve ModularCurve
@@ -99,8 +102,7 @@ private theorem toC_jq (k : Type u) [Field k] (q : ℕ) [Fact q.Prime] [CharP k 
     (N : ℕ) [NeZero N] (hqN : ¬ q ∣ N) :
     toC k q N hqN ((⟨jqModC k, jqModC_mem_full k N⟩ : modularFunctionFieldFullC k N) -
         algebraMap k (modularFunctionFieldFullC k N) 0) =
-      jGeomGen k N - algebraMap k (modularFunctionFieldC k N) 0 := by
-  exact Subtype.ext rfl
+      jGeomGen k N - algebraMap k (modularFunctionFieldC k N) 0 := Subtype.ext rfl
 
 private theorem ramificationIndexAlong_toC (k : Type u) [Field k] (q : ℕ) [Fact q.Prime]
     [CharP k q] (N : ℕ) [NeZero N] (hqN : ¬ q ∣ N) (w : Place k (modularFunctionFieldC k N)) :
@@ -596,7 +598,7 @@ private theorem smul_modelThree_eq_iff [CharP K 3] (γ : VariableChange K) :
   simp only [variableChange_a₁, variableChange_a₂, variableChange_a₃, variableChange_a₄, variableChange_a₆,
     Units.val_inv_eq_inv_val, h3]
 
-  simp only [zero_add, add_zero, mul_zero, zero_mul, sub_zero, zero_sub, mul_one, mul_neg]
+  simp only [zero_add, add_zero, mul_zero, zero_mul, sub_zero, mul_one, mul_neg]
   constructor
   · rintro ⟨h₁, h₂, h₃, h₄, h₆⟩
     have hs : γ.s = 0 := by
@@ -654,7 +656,7 @@ private theorem natCard_fourthRoots_dvd : Nat.card {u : Kˣ // ((u : K)) ^ 4 = 1
   rw [Nat.card_congr e]
   have hexp : Monoid.exponent (rootsOfUnity 4 K) ∣ 4 :=
     Monoid.exponent_dvd_of_forall_pow_eq_one fun ζ =>
-      Subtype.ext (by simpa using (mem_rootsOfUnity 4 ζ.1).mp ζ.2)
+      Subtype.ext ((mem_rootsOfUnity 4 ζ.1).mp ζ.2)
   exact (IsCyclic.exponent_eq_card (α := rootsOfUnity 4 K)) ▸ hexp
 
 omit [DecidableEq K] in
@@ -753,12 +755,12 @@ private theorem transAut_cube [CharP K 3] :
   · show (transVC * transVC * transVC).u = (1 : VariableChange K).u
     simp only [mul_u, transVC_u, one_u, mul_one]
   · show (transVC * transVC * transVC).r = (1 : VariableChange K).r
-    simp only [mul_r, transVC_u, transVC_r, one_r, Units.val_one, one_pow, mul_one]
+    simp only [mul_r, transVC_u, transVC_r, one_r, Units.val_one, one_pow]
     linear_combination h3
   · show (transVC * transVC * transVC).s = (1 : VariableChange K).s
-    simp only [mul_s, transVC_u, transVC_s, one_s, Units.val_one, mul_zero, add_zero]
+    simp only [mul_s, transVC_s, one_s, Units.val_one, mul_zero, add_zero]
   · show (transVC * transVC * transVC).t = (1 : VariableChange K).t
-    simp only [mul_t, mul_r, transVC_u, transVC_r, transVC_s, transVC_t, one_t, Units.val_one, one_pow, mul_one,
+    simp only [mul_t, transVC_u, transVC_r, transVC_s, transVC_t, one_t, Units.val_one, one_pow, mul_one,
       mul_zero, add_zero]
 
 omit [DecidableEq K] in

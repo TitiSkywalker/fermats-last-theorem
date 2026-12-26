@@ -1,4 +1,10 @@
-import Definitions.Def_NarrowRayClassGroup
+module
+public import Definitions.Def_NarrowRayClassGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
@@ -26,7 +32,7 @@ theorem norm_int_cast_eq_one_of_sub_one_mem {α : 𝓞 K}
       : Matrix (Module.Free.ChooseBasisIndex ℤ (𝓞 K))
         (Module.Free.ChooseBasisIndex ℤ (𝓞 K)) (ZMod q)) = 0 := by
     ext i j
-    simp [Matrix.smul_apply, nsmul_eq_mul]
+    simp [nsmul_eq_mul]
   rw [h1, hαeq, map_add, map_one, map_nsmul, map_add, map_one, map_nsmul, h0, add_zero,
     Matrix.det_one]
 
@@ -79,7 +85,7 @@ theorem norm_int_pos_of_totPos {α : 𝓞 K} (h0 : α ≠ 0)
     rw [Algebra.norm_eq_prod_embeddings ℚ ℂ x,
       ← Fintype.prod_equiv (RingHom.equivRatAlgHom K ℂ) (fun φ : K →+* ℂ => φ x)
         (fun σ : K →ₐ[ℚ] ℂ => σ x)
-        (fun φ => by simp [RingHom.equivRatAlgHom_apply]),
+        (fun φ => by simp),
       ← Finset.prod_fiberwise Finset.univ InfinitePlace.mk (fun φ : K →+* ℂ => φ x),
       Finset.prod_congr rfl fun w _ => hreq w, ← Complex.ofReal_prod]
 
@@ -140,7 +146,7 @@ theorem raySymbol_normClass_coe {I : Ideal (𝓞 K)} (hI : I ≠ ⊥)
     ((raySymbol K (normClass K q) (I : FractionalIdeal ((𝓞 K)⁰) K) : (ZMod q)ˣ) : ZMod q)
       = (Ideal.absNorm I : ZMod q) := by
   classical
-  have hI0 : I ≠ 0 := by simpa using hI
+  have hI0 : I ≠ 0 := hI
   have hvcop : ∀ v : HeightOneSpectrum (𝓞 K), v.asIdeal ∣ I →
       Nat.Coprime (Ideal.absNorm v.asIdeal) q := by
     intro v hvI
@@ -250,7 +256,7 @@ theorem normClassKillsRay {𝔣 : Ideal (𝓞 K)} (hq𝔣 : Ideal.span {(q : �
         ((Ideal.span {α} : Ideal (𝓞 K)) : FractionalIdeal ((𝓞 K)⁰) K) = 1 := by
   intro α hα0 hα1 hpos
   have hspan : (Ideal.span {α} : Ideal (𝓞 K)) ≠ ⊥ := by
-    simpa [Ideal.span_singleton_eq_bot] using hα0
+    simpa using hα0
   have hα1q : α - 1 ∈ Ideal.span {(q : 𝓞 K)} := Ideal.le_of_dvd hq𝔣 hα1
   have hcop : (Ideal.span {α} : Ideal (𝓞 K)) ⊔ Ideal.span {(q : 𝓞 K)} = ⊤ := by
     rw [Ideal.eq_top_iff_one]

@@ -1,42 +1,27 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackage
-import Definitions.Def_ModularCurve_DRModelLegTwoInput
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_LevelOneGlueData
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_JWidth
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
-import Definitions.Def_ModularCurve_X0MqResolvedTable
-import Definitions.Def_ModularCurve_SpecializeModuli
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_ModularCurve_eq_charLGeomPlaceOfPoint_or_eq_charLGeomPlaceEquiv_placeInfty
-import Theorems.Thm_ModularCurve_ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_families_isStrictFst_isStrictSnd_notMem_forall_inertia_smul_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Definitions.Def_ModularCurve_DRModelLegTwoInput
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Definitions.Def_ModularCurve_LevelOneGlueData
+public import Definitions.Def_ModularCurve_JWidth
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
+public import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
+public import Theorems.Thm_ModularCurve_eq_charLGeomPlaceOfPoint_or_eq_charLGeomPlaceEquiv_placeInfty
+public import Theorems.Thm_ModularCurve_ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_families_isStrictFst_isStrictSnd_notMem_forall_inertia_smul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackage_exists_swap_forall_isStrict_section_mem_range_comp_of_reading
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.GaussReduction.isLocalHom_constToGauss AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.B3.instIsElliptic_goodModel
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.GaussReduction.constToGauss_coe AlgebraicCurve.ComponentChart.ofConstantReductionNodes_dom AlgebraicCurve.ComponentChart.ofConstantReductionNodes_placeMap AlgebraicCurve.ComponentChart.ofConstantReductionNodes_nodes AlgebraicCurve.ComponentChart.ofConstantReductionNodes_residue AlgebraicCurve.ComponentChart.ofConstantReductionNodes_integers ModularCurve.FinitePlaceLift.traceHom_coe ModularCurve.FinitePlaceLift.mk.injEq ModularCurve.FinitePlaceLift.mk.sizeOf_spec WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply AlgebraicCurve.ComponentChart.ofConstantReduction_integers AlgebraicCurve.ComponentChart.mk.sizeOf_spec AlgebraicCurve.ComponentChart.ofConstantReduction_placeMap AlgebraicCurve.ComponentChart.ofConstantReduction_nodes AlgebraicCurve.ComponentChart.mk.injEq AlgebraicCurve.ComponentChart.ofConstantReduction_dom AlgebraicCurve.Annulus.mk.sizeOf_spec AlgebraicCurve.Annulus.mk.injEq AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coe_towerInclBar
@@ -140,7 +125,7 @@ private theorem stalkClosedPointTo_const (M : CurveModel K L)
     subst hf
     have h := Scheme.germ_stalkClosedPointTo_Spec (𝟙 (CommRingCat.of K))
     have h' := congrArg (fun φ : Γ(Spec (CommRingCat.of K), ⊤) ⟶ CommRingCat.of K => φ.hom t) h
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, Category.comp_id] at h'
+    simp only [RingHom.comp_apply, Category.comp_id] at h'
     exact h'
   have hy : Spec.map (𝟙 (CommRingCat.of K)) = y.1 ≫ M.toBase := by rw [Spec.map_id, y.2]
   change (Scheme.stalkClosedPointTo (y.1 ≫ M.toBase)).hom
@@ -372,7 +357,7 @@ private theorem secFin_mul_secInf [IsIntegral (TwoChartIntegralModel R F j)] :
     congr 1
     have hn := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (inclFin R F j).toRingHom)
     have hn' := congrArg (fun φ => φ.hom (jChartFin R F j)) hn
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at hn'
+    simp only [RingHom.comp_apply] at hn'
     exact hn'.symm
 
   have hI : (m.stalkMap z₀).hom ((X.presheaf.germ (ιInf R F j ''ᵁ ⊤) (m.base z₀) hzI).hom
@@ -392,7 +377,7 @@ private theorem secFin_mul_secInf [IsIntegral (TwoChartIntegralModel R F j)] :
     congr 1
     have hn := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (inclInf R F j).toRingHom)
     have hn' := congrArg (fun φ => φ.hom (jInvChartInf R F j)) hn
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at hn'
+    simp only [RingHom.comp_apply] at hn'
     exact hn'.symm
   rw [hF, hI, ← map_mul, ← map_mul]
   have h1 : inclFin R F j (jChartFin R F j) * inclInf R F j (jInvChartInf R F j) = 1 := by
@@ -475,7 +460,7 @@ private theorem closedPoint_mem_range_ιFin [IsIntegral (TwoChartIntegralModel R
             (homOfLE (inf_le_right : overlap R F j ≤ _)).op (secOf (ιInf R F j) (jInvChartInf R F j))) := by
         have := h.naturality (homOfLE (inf_le_right : overlap R F j ≤ ιInf R F j ''ᵁ ⊤)).op
         have := congrArg (fun φ => φ.hom (secOf (ιInf R F j) (jInvChartInf R F j))) this
-        simp only [CommRingCat.hom_comp, RingHom.comp_apply] at this
+        simp only [CommRingCat.hom_comp] at this
         exact this.symm
       have nF : M.C.presheaf.map (homOfLE (show h ⁻¹ᵁ overlap R F j ≤ h ⁻¹ᵁ (ιFin R F j ''ᵁ ⊤)
             from fun _ hx => hx.1)).op ((h.app (ιFin R F j ''ᵁ ⊤)).hom (secOf (ιFin R F j) (jChartFin R F j))) =
@@ -483,7 +468,7 @@ private theorem closedPoint_mem_range_ιFin [IsIntegral (TwoChartIntegralModel R
             (homOfLE (inf_le_left : overlap R F j ≤ _)).op (secOf (ιFin R F j) (jChartFin R F j))) := by
         have := h.naturality (homOfLE (inf_le_left : overlap R F j ≤ ιFin R F j ''ᵁ ⊤)).op
         have := congrArg (fun φ => φ.hom (secOf (ιFin R F j) (jChartFin R F j))) this
-        simp only [CommRingCat.hom_comp, RingHom.comp_apply] at this
+        simp only [CommRingCat.hom_comp] at this
         exact this.symm
       rw [nI, nF, ← map_mul, mul_comm, secFin_mul_secInf R F j, map_one, map_one]
     rw [key, map_one]
@@ -894,8 +879,8 @@ private theorem jpFull_mem (data : ModularPolynomialData p) : jpFull p ∈ Bfin 
         ↥(modularFunctionFieldFull p)).comp φ) = ModularCurve.evalAtJ := by
     apply Polynomial.ringHom_ext
     · intro a
-      simp [φ, ModularCurve.evalAtJ]
-    · simp [φ, jS, ModularCurve.evalAtJ]
+      simp [ModularCurve.evalAtJ]
+    · simp [φ, jS]
   rw [h1]
   exact data.eval_eq_zero
 
@@ -917,8 +902,8 @@ private theorem Φ_eval_aJ_aJp (data : ModularCurve.ModularPolynomialData p) :
         (Polynomial.eval₂RingHom (Int.castRingHom (Bfin p)) (aJ p)) = ModularCurve.evalAtJ := by
     apply Polynomial.ringHom_ext
     · intro a
-      simp [ModularCurve.evalAtJ]
-    · simp [ModularCurve.evalAtJ]
+      simp
+    · simp
   rw [h1]
   exact data.eval_eq_zero
 
@@ -939,17 +924,17 @@ private theorem kronecker_mem_or {R : Type} [CommRing R] {data : ModularCurve.Mo
   have hfactor : e'.comp (ModularCurve.reduceModBivar p) = e := by
     apply Polynomial.ringHom_ext
     · intro c
-      simp only [ModularCurve.reduceModBivar, RingHom.comp_apply, Polynomial.coe_mapRingHom, Polynomial.map_C, e, e',
+      simp only [ModularCurve.reduceModBivar, RingHom.comp_apply, Polynomial.coe_mapRingHom, e, e',
         Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C, Polynomial.eval₂_map]
       rw [show (ZMod.castHom (dvd_refl p) (R ⧸ q)).comp (Int.castRingHom (ZMod p)) = Int.castRingHom (R ⧸ q) from
         RingHom.ext_int _ _]
-    · simp [ModularCurve.reduceModBivar, e, e']
+    · simp [e, e']
   have hinner : π.comp (Polynomial.eval₂RingHom (Int.castRingHom R) x) =
       Polynomial.eval₂RingHom (Int.castRingHom (R ⧸ q)) (π x) := by
     apply Polynomial.ringHom_ext
     · intro a
-      simp [π]
-    · simp [π]
+      simp
+    · simp
   have h1 : e data.Φ = 0 := by
     have : e data.Φ = π (Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom R) x) y data.Φ) := by
       rw [Polynomial.hom_eval₂, hinner]
@@ -1021,7 +1006,7 @@ private theorem mem_Z_uu_or_mem_Z_vv {data : ModularPolynomialData p} (hKr : Kro
         simp at hpO ⊢
         exact hpO
       rw [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap] at h4
-      simpa using h4
+      exact h4
 
     have hmem : ∀ a : Bfin p, y ∈ (DRModel p).basicOpen (sec p a) → a ∉ q.asIdeal := by
       intro a ha
@@ -1315,11 +1300,11 @@ private theorem exists_swap_of_cover {X : Type*} {F RI RZ Zu Zv : Set X}
   · obtain ⟨x, hxF, hxu⟩ := hwu
     exact (hxu ((hcov x hxF).elim (fun h => hIu h) (fun h => hZu h))).elim
   · refine ⟨false, fun x hxF => ?_⟩
-    simp only [Bool.false_eq_true, if_false]
+    simp only [Bool.false_eq_true]
     exact ⟨fun hxv => ⟨(hcov x hxF).resolve_right (fun h => hxv (hZv h)), fun h => hxv (hZv h)⟩,
       fun hxu => ⟨(hcov x hxF).resolve_left (fun h => hxu (hIu h)), fun h => hxu (hIu h)⟩⟩
   · refine ⟨true, fun x hxF => ?_⟩
-    simp only [if_true]
+    simp only
     exact ⟨fun hxv => ⟨(hcov x hxF).resolve_left (fun h => hxv (hIv h)), fun h => hxv (hIv h)⟩,
       fun hxu => ⟨(hcov x hxF).resolve_right (fun h => hxu (hZu h)), fun h => hxu (hZu h)⟩⟩
   · obtain ⟨x, hxF, hxv⟩ := hwv
@@ -1681,9 +1666,9 @@ theorem solution
     have hnot := not_mem_Z_of_section p O k toκ hker s ψ hzero (vv p data) hne'
     have hV := glueV.1 hnot
     cases swap
-    · simp only [Bool.false_eq_true, if_false] at hV ⊢
+    · simp only [if_false] at hV ⊢
       exact hV
-    · simp only [if_true] at hV ⊢
+    · simp only at hV ⊢
       exact hV
   · obtain ⟨a, b, ha, hb, hab, hne⟩ := (key V).2 hst
     obtain ⟨ψ, hval, hzero⟩ := sect a ha
@@ -1693,9 +1678,9 @@ theorem solution
     have hnot := not_mem_Z_of_section p O k toκ hker s ψ hzero (uu p data) hne'
     have hV := glueV.2 hnot
     cases swap
-    · simp only [Bool.false_eq_true, if_false] at hV ⊢
+    · simp only [if_false] at hV ⊢
       exact hV
-    · simp only [if_true] at hV ⊢
+    · simp only at hV ⊢
       exact hV
 
 end

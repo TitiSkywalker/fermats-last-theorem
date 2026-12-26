@@ -1,5 +1,11 @@
-import Definitions.Def_NormIndex_AdmissibleExpOfDegree
-import P2M.Util
+module
+public import Definitions.Def_NormIndex_AdmissibleExpOfDegree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_NormIndex_IsAdmissibleModulusOfDegree_of_dvd_degree
 
 set_option autoImplicit false

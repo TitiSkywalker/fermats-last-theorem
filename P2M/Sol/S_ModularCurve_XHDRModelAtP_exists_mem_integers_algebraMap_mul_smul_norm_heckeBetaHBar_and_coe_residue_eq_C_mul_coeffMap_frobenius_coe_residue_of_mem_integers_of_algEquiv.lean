@@ -1,33 +1,26 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_exists_qExpand_coe_smul_norm_heckeBetaHBar_inv_smul_eq_C_mul_prod_qTwist
-import Theorems.Thm_ModularCurve_coeffMap_residue_eq_C_mul_coeffMap_frobenius_of_qExpand_eq_C_mul_prod_qTwist
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_ModularCurve_XHHeckeOperator
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_exists_qExpand_coe_smul_norm_heckeBetaHBar_inv_smul_eq_C_mul_prod_qTwist
+public import Theorems.Thm_ModularCurve_coeffMap_residue_eq_C_mul_coeffMap_frobenius_of_qExpand_eq_C_mul_prod_qTwist
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_mem_integers_algebraMap_mul_smul_norm_heckeBetaHBar_and_coe_residue_eq_C_mul_coeffMap_frobenius_coe_residue_of_mem_integers_of_algEquiv
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply ModularCurve.ProjectiveLine.map_mk ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.coe_jqNGen
@@ -50,7 +43,7 @@ theorem exists_unit_isPrimitiveRoot (p : ℕ) [Fact p.Prime] (Pl : ValuationSubr
     have hp : (Pl.valuation ζ₀) ^ p = 1 := by rw [← map_pow, hζ₀.pow_eq_one, map_one]
     exact not_lt.mp fun h => (one_lt_pow₀ h (NeZero.ne p)).ne' hp
   have hζPl : IsPrimitiveRoot (⟨ζ₀, hmem⟩ : ↥Pl) p :=
-    IsPrimitiveRoot.of_map_of_injective (f := Pl.subtype) (by exact hζ₀) Subtype.val_injective
+    IsPrimitiveRoot.of_map_of_injective (f := Pl.subtype) (hζ₀) Subtype.val_injective
   let u : (↥Pl)ˣ := (hζPl.isUnit (NeZero.ne p)).unit
   have hu : (u : ↥Pl) = ⟨ζ₀, hmem⟩ := IsUnit.unit_spec _
   have huprim : IsPrimitiveRoot u p := IsPrimitiveRoot.coe_units_iff.mp (hu ▸ hζPl)
@@ -329,7 +322,7 @@ theorem solution
   have hfrobinj : Function.Injective (ModularCurve.coeffMap (frobenius (IsLocalRing.ResidueField ↥Pl) p)) := by
     intro a b h
     ext k
-    exact frobenius_inj (IsLocalRing.ResidueField ↥Pl) p (by simpa using congrArg (fun s : LaurentSeries (IsLocalRing.ResidueField ↥Pl) => s.coeff k) h)
+    exact frobenius_inj (IsLocalRing.ResidueField ↥Pl) p (congrArg (fun s : LaurentSeries (IsLocalRing.ResidueField ↥Pl) => s.coeff k) h)
   have hY₀0 : ModularCurve.coeffMap (IsLocalRing.residue ↥Pl) Y₀ ≠ 0 := by
     rw [hresY, ← map_zero (ModularCurve.coeffMap (frobenius (IsLocalRing.ResidueField ↥Pl) p))]
     exact fun h0 => hY0 (hfrobinj h0)

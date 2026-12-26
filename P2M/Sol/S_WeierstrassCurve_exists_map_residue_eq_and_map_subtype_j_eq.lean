@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_map_residue_eq_and_map_subtype_j_eq
 
 set_option autoImplicit false
@@ -131,7 +137,7 @@ theorem exists_model {L : Type*} [Field L] [IsAlgClosed L] (A : ValuationSubring
   set E : WeierstrassCurve A := ⟨r, a₂, a₃, a₄, a₆⟩ with hE
   have hEred : E.map (residue A) = W := by
     rw [hE]
-    ext <;> simp [WeierstrassCurve.map, hr0, ha₂, ha₃, ha₄, ha₆]
+    ext <;> simp [hr0, ha₂, ha₃, ha₄, ha₆]
 
   have hGr : (G β a₂ a₃ a₄ a₆).eval r = 0 := by
     rw [hs, eval_multiset_prod, Multiset.map_map, Multiset.prod_eq_zero_iff, Multiset.mem_map]
@@ -147,7 +153,7 @@ theorem exists_model {L : Type*} [Field L] [IsAlgClosed L] (A : ValuationSubring
   have hΔL : (E.map A.subtype).Δ ≠ 0 := by
     rw [WeierstrassCurve.map_Δ]
     intro h0
-    have : E.Δ = 0 := Subtype.ext (by simpa using h0)
+    have : E.Δ = 0 := Subtype.ext (h0)
     exact hΔunit.ne_zero this
   haveI hEll : (E.map A.subtype).IsElliptic := ⟨isUnit_iff_ne_zero.mpr hΔL⟩
   refine ⟨E, hEll, hEred, ?_⟩
@@ -155,7 +161,7 @@ theorem exists_model {L : Type*} [Field L] [IsAlgClosed L] (A : ValuationSubring
   have hc4L : (E.map A.subtype).c₄ ^ 3 = (β : L) * (E.map A.subtype).Δ := by
     rw [WeierstrassCurve.map_c₄, WeierstrassCurve.map_Δ]
     have := congrArg (fun x : A => (x : L)) hc4
-    simpa using this
+    exact this
   have hj := j_mul_Δ_eq (E.map A.subtype)
   rw [hc4L] at hj
   exact mul_right_cancel₀ hΔL hj

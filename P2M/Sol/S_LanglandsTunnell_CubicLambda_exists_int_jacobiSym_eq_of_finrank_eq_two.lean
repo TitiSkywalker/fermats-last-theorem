@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicLambda_exists_int_jacobiSym_eq_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ private theorem exists_sqrt_generator_of_finrank_eq_two (L : Type) [Field L] [Nu
   have hq : ((minpoly ℚ x).coeff 0 : L) + ((minpoly ℚ x).coeff 1 : L) * x + x ^ 2 = 0 := by
     have h := minpoly.aeval ℚ x
     rw [Polynomial.aeval_eq_sum_range, hnat] at h
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero, pow_one, hc2,
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_one, hc2,
       Algebra.smul_def, eq_ratCast, mul_one, Rat.cast_one, one_mul] at h
     linear_combination h
   obtain ⟨c₀, c₁, hq⟩ : ∃ c₀ c₁ : ℚ, (c₀ : L) + (c₁ : L) * x + x ^ 2 = 0 := ⟨_, _, hq⟩
@@ -88,7 +94,7 @@ private theorem exists_sqrt_generator_of_finrank_eq_two (L : Type) [Field L] [Nu
   refine ⟨⟨(D.den : L) * (2 * x + (c₁ : L)), hzint⟩, D.num * D.den, ?_, hz, ?_⟩
   · exact mul_ne_zero (Rat.num_ne_zero.mpr hD0) (by exact_mod_cast D.den_nz)
   · apply RingOfIntegers.ext
-    simp only [map_pow, map_intCast, RingOfIntegers.map_mk]
+    simp only [map_intCast, RingOfIntegers.map_mk]
     exact hz2
 
 private theorem adjoin_singleton_eq_top_of_not_mem_range (L : Type) [Field L] [NumberField L]
@@ -228,7 +234,7 @@ private theorem ramificationIdx_eq_ramificationIdx_under_int (L : Type) [Field L
     rw [Ideal.mem_span_singleton, hpk k]
     constructor
     · intro h
-      simpa using map_dvd (Int.castRingHom (𝓞 ℚ)) h
+      exact map_dvd (Int.castRingHom (𝓞 ℚ)) h
     · intro h
       simpa using map_dvd Rat.ringOfIntegersEquiv h
   have h1 : Ideal.map (algebraMap (𝓞 ℚ) (𝓞 L)) p.asIdeal = Ideal.span {((ℓ : ℤ) : 𝓞 L)} := by

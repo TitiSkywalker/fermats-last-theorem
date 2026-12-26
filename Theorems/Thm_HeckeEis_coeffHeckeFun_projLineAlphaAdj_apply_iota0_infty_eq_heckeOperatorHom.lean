@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_ProjectiveLineMatrixAction
-import Definitions.Def_IharaIota
-import P2M.Util
-import P2M.Sol.S_HeckeEis_coeffHeckeFun_projLineAlphaAdj_apply_iota0_infty_eq_heckeOperatorHom
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_ProjectiveLineMatrixAction
+public import Definitions.Def_IharaIota
+public import P2M.Util
+public import P2M.Sol.S_HeckeEis_coeffHeckeFun_projLineAlphaAdj_apply_iota0_infty_eq_heckeOperatorHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

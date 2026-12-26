@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_CharLDegeneracyHecke
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_charLDegeneracyRoof_eq_modularFunctionFieldC_mul
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -27,7 +32,7 @@ theorem solution
     unfold ModularCurve.charLDegeneracyRoof
     rw [IntermediateField.adjoin_le_iff]
     intro x hx
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    simp only [Set.mem_insert_iff] at hx
     rcases hx with rfl | rfl | rfl | rfl
     · exact ModularCurve.jqModC_mem_full κ (N * ℓ)
     · exact ModularCurve.jqModCd_mem_full κ (N * ℓ) (dvd_mul_right N ℓ)
@@ -37,7 +42,7 @@ theorem solution
     unfold ModularCurve.modularFunctionFieldC ModularCurve.charLDegeneracyRoof
     apply IntermediateField.adjoin.mono
     intro x hx
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx ⊢
+    simp only [Set.mem_insert_iff] at hx ⊢
     rcases hx with rfl | rfl
     · exact Or.inl rfl
     · exact Or.inr (Or.inr (Or.inr rfl))

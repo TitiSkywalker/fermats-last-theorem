@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_P_eq_pushPt_act_and_isTwist
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_P_eq_pushPt_act_and_isTwist
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsFineModuli_mem_of_ptF_comp_eq_of_rigid
 
 set_option autoImplicit false
@@ -135,11 +140,11 @@ theorem solution
       rw [sub_eq_add_neg, f_add, f_neg, f_one]
       have : f (χ g) = P.P := by
         show pushPt (E.act (χ g)) (E.act_over (χ g)) P.P = P.P
-        rw [← e_P']; apply Subtype.ext; simp [mapPt, h1]
+        rw [← e_P']; apply Subtype.ext; simp [h1]
       rw [this]; exact GLUEgrp.mul_inv_cancel E.L _ P.P
     · refine ⟨⟨-1, Λ.neg_mem hO.one_mem⟩, Or.inr (by simp), ?_⟩
       have : (χ g - ⟨-1, Λ.neg_mem hO.one_mem⟩ : ↥Λ) = χ g + ⟨1, hO.one_mem⟩ := by
-        apply Subtype.ext; simp [sub_eq_add_neg]
+        apply Subtype.ext; simp
       rw [this, f_add, f_one]
       have : f (χ g) = E.L.inv _ P.P := by
         show pushPt (E.act (χ g)) (E.act_over (χ g)) P.P = _
@@ -150,7 +155,7 @@ theorem solution
   let bc₀ : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) E.f → SchemeHomOver (geomPoint k (RingHom.id k)) E.f :=
     fun S => schemeHomOverComp (geomPoint k (RingHom.id k)) (Category.comp_id _) S
   have bc₀_act : ∀ (x : ↥Λ) S, bc₀ (pushPt (E.act x) (E.act_over x) S) = pushPt (E.act x) (E.act_over x) (bc₀ S) := by
-    intro x S; apply Subtype.ext; simp [bc₀, schemeHomOverComp, pushPt, mapPt, Category.assoc]
+    intro x S; apply Subtype.ext; simp [bc₀, pushPt, mapPt, Category.assoc]
   have bc₀_one : bc₀ (E.L.one _) = E.L.one _ := E.L.one_natural _ _ (geomPoint k (RingHom.id k)) (Category.comp_id _)
   have hsec0 : FakeEllipticCurve.sectionAt P.P k (RingHom.id k) = bc₀ P.P := rfl
   have hann : pushPt (E.act (χ g - ε)) (E.act_over _) (FakeEllipticCurve.sectionAt P.P k (RingHom.id k)) = E.L.one _ := by

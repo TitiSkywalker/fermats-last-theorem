@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ArtinL_EulerFactor
-import Definitions.Def_ArtinL_Abelian
-import P2M.Util
-import P2M.Sol.S_ArtinL_lSeries_mul_prod_pow_eq_prod_pow_of_trace_eq_sum
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_EulerFactor
+public import Definitions.Def_ArtinL_Abelian
+public import P2M.Util
+public import P2M.Sol.S_ArtinL_lSeries_mul_prod_pow_eq_prod_pow_of_trace_eq_sum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instFinite
 attribute [-simp] ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq
 

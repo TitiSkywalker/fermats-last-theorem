@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_TwoChartCech_GluedLines
-import Theorems.Thm_CommRing_Pic_exists_surjective_hom_pic_twoAffineLinesGluedAt_eq_one_iff_const
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TwoChartCech_GluedLines
+public import Theorems.Thm_CommRing_Pic_exists_surjective_hom_pic_twoAffineLinesGluedAt_eq_one_iff_const
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_exists_linearEquiv_gluedLinesM1_of_invertible
 
 set_option autoImplicit false
@@ -257,7 +262,7 @@ theorem solution (k : Type u) [Field k] {s : ℕ} (a b : Fin s → kˣ)
       rw [hθ, hlaur_coe]
       show (ι₁ ((r : Polynomial k × Polynomial k) * (n : Polynomial k × Polynomial k)).1,
             ι₁ ((r : Polynomial k × Polynomial k) * (n : Polynomial k × Polynomial k)).2) = _
-      simp [map_mul])
+      simp)
   have hlaur_bij : Function.Bijective laurFun := by
     constructor
     · intro n₁ n₂ h

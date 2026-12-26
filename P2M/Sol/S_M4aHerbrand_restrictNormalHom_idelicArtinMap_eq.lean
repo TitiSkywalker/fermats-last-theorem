@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_NormIndex_AdmissibleExpOfDegree
-import Theorems.Thm_HeckeCharacter_exists_isAdjuster
-import Theorems.Thm_LT_Artin_eq_artinFrob_of_isArithFrobAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_NormIndex_AdmissibleExpOfDegree
+public import Theorems.Thm_HeckeCharacter_exists_isAdjuster
+public import Theorems.Thm_LT_Artin_eq_artinFrob_of_isArithFrobAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_restrictNormalHom_idelicArtinMap_eq
 set_option autoImplicit false
 p2m_open "NumberField IsDedekindDomain M4aHerbrand P2MW.S_M4aHerbrand_restrictNormalHom_idelicArtinMap_eq.M4aHerbrand M4aHerbrand.GenuineDescent HeckeCharacter LanglandsTunnell.P2.Artin"

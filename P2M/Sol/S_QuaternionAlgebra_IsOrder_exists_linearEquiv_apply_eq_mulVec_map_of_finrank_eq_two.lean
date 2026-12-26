@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_linearEquiv_apply_eq_mulVec_map_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ theorem cx_one : cx (1 : Matrix (Fin 2) (Fin 2) ℝ) = 1 := by
 theorem cx_add (A B : Matrix (Fin 2) (Fin 2) ℝ) : cx (A + B) = cx A + cx B := by ext i j; simp [cx]
 theorem cx_neg (A : Matrix (Fin 2) (Fin 2) ℝ) : cx (-A) = -cx A := by ext i j; simp [cx]
 theorem cx_smul (r : ℝ) (A : Matrix (Fin 2) (Fin 2) ℝ) : cx (r • A) = (r : ℂ) • cx A := by
-  ext i j; simp [cx, Matrix.map_apply]
+  ext i j; simp [cx]
 
 theorem exists_nsmul_mem_of_mem_span {W : Type*} [AddCommGroup W] [Module ℚ W]
     (M : Submodule ℤ W) {y : W} (hy : y ∈ Submodule.span ℚ (M : Set W)) :
@@ -100,7 +105,7 @@ theorem exists_basis_of_anticommute {W : Type*} [AddCommGroup W] [Module ℂ W]
         · exact absurd h4 hs0
         · exact h4
     have h3 := congrArg (fun f : W →ₗ[ℂ] W => f w₀) hY
-    simp only [LinearMap.comp_apply, hY0, map_zero, LinearMap.smul_apply, LinearMap.id_apply] at h3
+    simp only [LinearMap.comp_apply, hY0, map_zero, LinearMap.smul_apply] at h3
     exact hw₀ ((smul_eq_zero.mp h3.symm).resolve_left hβ)
   obtain ⟨w, hw⟩ := hne
   set u : W := X w + s • w with hu

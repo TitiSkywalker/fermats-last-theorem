@@ -1,11 +1,15 @@
-import Definitions.Def_ModularCurve_EisensteinTwoCoeff
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.SplitIfs
-import Mathlib.Tactic.Set
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EisensteinTwoCoeff
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_dvd_sub_sigmaPrimeTo_mul_of_eisenstein_eigen_mod
 
 set_option autoImplicit false
@@ -26,7 +30,7 @@ theorem sigmaPrimeTo_one (hp : p.Prime) : ModularCurve.sigmaPrimeTo p 1 = 1 := b
   rw [sigmaPrimeTo_eq]
   have : pdiv p 1 = {1} := by
     ext d
-    simp only [pdiv, mem_filter, Nat.mem_divisors, Nat.dvd_one, ne_eq, one_ne_zero, not_false_eq_true, and_true,
+    simp only [mem_filter, Nat.mem_divisors, Nat.dvd_one, ne_eq, one_ne_zero, not_false_eq_true, and_true,
       mem_singleton]
     constructor
     · rintro ⟨rfl, -⟩; rfl
@@ -38,7 +42,7 @@ theorem sigmaPrimeTo_mul_self (hp : p.Prime) {n : ℕ} (hn : n ≠ 0) :
   rw [sigmaPrimeTo_eq, sigmaPrimeTo_eq]
   congr 1
   ext d
-  simp only [pdiv, mem_filter, Nat.mem_divisors, ne_eq, mul_eq_zero, hn, hp.ne_zero, or_self, not_false_eq_true,
+  simp only [mem_filter, Nat.mem_divisors, ne_eq, mul_eq_zero, hn, hp.ne_zero, or_self, not_false_eq_true,
     and_true]
   constructor
   · rintro ⟨hd, hpd⟩
@@ -49,7 +53,7 @@ theorem sigmaPrimeTo_mul_self (hp : p.Prime) {n : ℕ} (hn : n ≠ 0) :
 theorem pdiv_mul (hp : p.Prime) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓp : ℓ ≠ p) {n : ℕ} (hn : n ≠ 0) :
     pdiv p (n * ℓ) = pdiv p n ∪ (pdiv p n).image (fun d => ℓ * d) := by
   ext d
-  simp only [pdiv, mem_union, mem_image, mem_filter, Nat.mem_divisors, ne_eq, mul_eq_zero, hn, hℓ.ne_zero, or_self,
+  simp only [mem_union, mem_image, mem_filter, Nat.mem_divisors, ne_eq, mul_eq_zero, hn, hℓ.ne_zero, or_self,
     not_false_eq_true, and_true]
   constructor
   · rintro ⟨hd, hpd⟩
@@ -75,7 +79,7 @@ theorem pdiv_inter_image (hp : p.Prime) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓp : 
   · obtain ⟨n', rfl⟩ := hℓn
     have hn' : n' ≠ 0 := by rintro rfl; simp at hn
     rw [Nat.mul_div_cancel_left n' hℓ.pos]
-    simp only [pdiv, mem_inter, mem_image, mem_filter, Nat.mem_divisors, ne_eq, mul_eq_zero, hℓ.ne_zero, hn', or_self,
+    simp only [mem_inter, mem_image, mem_filter, Nat.mem_divisors, ne_eq, mul_eq_zero, hℓ.ne_zero, hn', or_self,
       not_false_eq_true, and_true]
     constructor
     · rintro ⟨⟨hd, hpd⟩, e, ⟨-, -⟩, rfl⟩
@@ -84,7 +88,7 @@ theorem pdiv_inter_image (hp : p.Prime) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓp : 
       refine ⟨⟨Nat.mul_dvd_mul_left ℓ he, ?_⟩, e, ⟨Dvd.dvd.mul_left he ℓ, hpe⟩, rfl⟩
       intro h
       exact hpe (Nat.Coprime.dvd_of_dvd_mul_left ((Nat.coprime_primes hp hℓ).mpr (Ne.symm hℓp)) h)
-  · simp only [pdiv, mem_inter, mem_image, mem_filter, Nat.mem_divisors, ne_eq, hn, not_false_eq_true, and_true,
+  · simp only [mem_inter, mem_image, mem_filter, Nat.mem_divisors, ne_eq, hn, not_false_eq_true, and_true,
       notMem_empty, iff_false, not_and, not_exists]
     rintro ⟨hd, -⟩ e ⟨-, -⟩ rfl
     exact hℓn (dvd_trans (Dvd.intro e rfl) hd)

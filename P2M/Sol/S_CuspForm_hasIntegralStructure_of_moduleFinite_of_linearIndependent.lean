@@ -1,9 +1,14 @@
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeT
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+public import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_hasIntegralStructure_of_moduleFinite_of_linearIndependent
 
 set_option autoImplicit false
@@ -150,7 +155,7 @@ private theorem pairVec_injective (G : Set (Module.End K W)) (e : W →ₗ[K] K)
   intro w hw
   refine hright w fun g hg => ?_
   have := congrArg (fun φ => φ ⟨g, Submodule.subset_span hg⟩) hw
-  simpa using this
+  exact this
 
 variable [FiniteDimensional K W]
 
@@ -169,7 +174,7 @@ private theorem finrank_span_le (G : Set (Module.End K W)) (e : W →ₗ[K] K)
     rintro ⟨T, hT⟩ h0
     refine Subtype.ext (end_eq_zero_of_forall_pair_eq_zero G e hcomm hright T hT fun w => ?_)
     have := congrArg (fun φ => φ w) h0
-    simpa using this
+    exact this
   have h2 := LinearMap.finrank_le_finrank_of_injective hinj
   rwa [Subspace.dual_finrank_eq] at h2
 
@@ -192,7 +197,7 @@ private theorem exists_vec_of_functional (G : Set (Module.End K W)) (e : W →�
   obtain ⟨w, hw⟩ := hsurj (φ.domRestrict (Submodule.span K G))
   refine ⟨w, fun T hT => ?_⟩
   have := congrArg (fun ψ => ψ ⟨T, hT⟩) hw
-  simpa using this.symm
+  exact this.symm
 
 end QIntReduce
 p2m_reactivate "P2MW.S_CuspForm_hasIntegralStructure_of_moduleFinite_of_linearIndependent.QIntReduce"
@@ -211,7 +216,7 @@ private theorem cuspForm_eq_zero_of_forall_qCoeff_eq_zero [NeZero N']
     (qExpansion_eq_zero_iff one_pos (SlashInvariantFormClass.periodic_comp_ofComplex f hΓ)
       (holo f) (bdd_at_infty f)).mp hqe
   ext τ
-  simpa using congrFun hf0 τ
+  exact congrFun hf0 τ
 
 private theorem heckeAlgebra_commute (N' : ℕ) [NeZero N'] (k : ℤ) :
     ∀ g ∈ (CuspForm.heckeAlgebra N' k (∅ : Set ℕ) :
@@ -255,7 +260,7 @@ private theorem exists_form_of_functional_span_heckeAlgebra (N' : ℕ) [NeZero N
   haveI := CuspForm.finiteDimensional_Gamma0 N' k
   obtain ⟨f, hf⟩ := exists_vec_of_functional _ (qCoeffL N' k 1) (heckeAlgebra_commute N' k)
     (heckeAlgebra_pair_right_nondeg N' k hk) φ
-  exact ⟨f, fun T hT => by simpa using hf T hT⟩
+  exact ⟨f, fun T hT => hf T hT⟩
 
 end QIntReduce
 p2m_reactivate "P2MW.S_CuspForm_hasIntegralStructure_of_moduleFinite_of_linearIndependent.QIntReduce"
@@ -382,12 +387,12 @@ private theorem hasIntegralStructure_of_hyps_core (N' : ℕ) [NeZero N'] (k : �
       have h1 := congrArg (fun ψ => ψ (Bsp j)) (hΨ i)
       simp only [LinearMap.comp_apply, Submodule.subtype_apply] at h1
       rw [h1]
-      simp [Basis.coord_apply, Basis.repr_self, Finsupp.single_apply]
+      simp [Basis.repr_self, Finsupp.single_apply]
     have key := congrArg (fun g => qCoeffL N' k 1
       (((Bsp j : Submodule.span ℂ (CuspForm.heckeAlgebra N' k (∅ : Set ℕ) :
         Set (Module.End ℂ (CuspForm (Gamma0 N') k)))) :
           Module.End ℂ (CuspForm (Gamma0 N') k)) g)) hsum
-    simp only [map_sum, map_smul, smul_eq_mul, map_zero] at key
+    simp only [map_sum, map_smul, map_zero] at key
     simpa [hterm, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, hj] using key
 
   have hspanF : Submodule.span ℂ (Set.range F) = ⊤ :=

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
 
 set_option autoImplicit false
@@ -76,7 +82,7 @@ theorem summable_absNorm_rpow {σ : ℝ} (hσ : 1 < σ) :
   · exact Summable.of_finite
   · simp_rw [hfib, tsum_fiber_const, nsmul_eq_mul]
     have hL : Summable fun n => ‖LSeries.term (fun n => (idealCount K n : ℂ)) σ n‖ :=
-      summable_norm_iff.mpr (LSeriesSummable_idealCount K (z := σ) (by simpa using hσ))
+      summable_norm_iff.mpr (LSeriesSummable_idealCount K (z := σ) (hσ))
     refine hL.congr fun n => ?_
     rw [LSeries.norm_term_eq]
     split_ifs with h0

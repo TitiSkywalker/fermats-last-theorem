@@ -1,4 +1,10 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -256,7 +262,7 @@ theorem nodeUnit_const (c : Kˣ) : nodeUnit S (fun _ => Additive.ofMul c) = 0 :=
   refine ⟨algebraMap K F c, 1, fun _ => c, 1, (map_ne_zero _).mpr c.ne_zero, one_ne_zero,
     fun v => by simp, fun v => by simp, fun s => ⟨?_, ?_⟩, ?_⟩
   · exact (s : Place K F × Place K F).1.hasValue_algebraMap (c : K)
-  · simpa using (s : Place K F × Place K F).2.hasValue_one
+  · exact (s : Place K F × Place K F).2.hasValue_one
   · funext s
     simp
 

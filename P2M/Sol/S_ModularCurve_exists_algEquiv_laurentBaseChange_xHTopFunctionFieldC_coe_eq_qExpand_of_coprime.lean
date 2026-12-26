@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_atkinLehnerSlash_of_even
-import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_atkinLehnerSlash_of_even
+public import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algEquiv_laurentBaseChange_xHTopFunctionFieldC_coe_eq_qExpand_of_coprime
 
 set_option autoImplicit false
@@ -64,12 +68,12 @@ theorem det_conjMat (δ : SL(2, ℤ)) (h : (t : ℤ) ∣ δ 1 0) : (conjMat t δ
   have hdet := Matrix.SpecialLinearGroup.det_coe δ
   rw [Matrix.det_fin_two] at hdet ⊢
   rcases eq_or_ne (t : ℤ) 0 with h0 | h0
-  · simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  · simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h0, zero_mul, Int.zero_ediv,
       mul_zero, sub_zero] at hdet ⊢
     linear_combination hdet
   · have h1 : (t : ℤ) * c / t = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c h0
-    simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
     linear_combination hdet
 
@@ -136,7 +140,7 @@ theorem heckeDiag_mul_mul_inv {δ : SL(2, ℤ)} (h : (t : ℤ) ∣ δ 1 0) (ht :
     rw [hc]; exact Int.mul_ediv_cancel_left _ ht'
   simp only [Matrix.GeneralLinearGroup.coe_mul, ModularForm.val_heckeDiagMatrix ht]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, h10, hc] <;> ring
+    simp [Matrix.mul_apply, h10, hc] <;> ring
 
 theorem conj_apply_10 (γ z : SL(2, ℤ)) :
     (γ * z * γ⁻¹) 1 0 = γ 1 0 * z 0 0 * γ 1 1 + γ 1 1 * z 1 0 * γ 1 1
@@ -201,8 +205,7 @@ theorem alForm_mul_apply {k₁ k₂ : ℤ} (f : ModularForm (Γt M H t) k₁) (g
 theorem alForm_add (f g : ModularForm (Γt M H t) k) :
     alForm γ hγ hγt (f + g) = alForm γ hγ hγt f + alForm γ hγ hγt g := by
   ext τ
-  simp only [alForm_apply, ModularForm.coe_add, SlashAction.add_slash, Pi.add_apply,
-    ModularForm.add_apply]
+  simp only [alForm_apply, ModularForm.coe_add, SlashAction.add_slash, Pi.add_apply]
 
 theorem alForm_zero : alForm γ hγ hγt (0 : ModularForm (Γt M H t) k) = 0 := by
   ext τ; simp [alForm_apply]
@@ -268,22 +271,22 @@ theorem alGL_γ₁_mul (ht : t ≠ 0) :
   ext i j
   simp only [alGL, Units.val_mul, ModularForm.val_heckeDiagMatrix ht, ModularForm.val_heckeMatrix ht]
   fin_cases i <;> fin_cases j
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; linear_combination (t : ℝ) * hrel
+  · simp [Matrix.mul_apply, γ₁, γ₁']; linear_combination (t : ℝ) * hrel
+  · simp [Matrix.mul_apply, γ₁, γ₁']; ring
   · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; ring
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; ring
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; linear_combination (t : ℝ) * hrel
+  · simp [Matrix.mul_apply, γ₁, γ₁']; linear_combination (t : ℝ) * hrel
 
 theorem alGL_γ₁'_mul (ht : t ≠ 0) :
     alGL d.γ₁' t * alGL d.γ₁ t = ModularForm.heckeDiagMatrix t * ModularForm.heckeMatrix t 0 := by
   have hrel := d.rel_real
   apply Units.ext
   ext i j
-  simp only [alGL, Units.val_mul, ModularForm.val_heckeDiagMatrix ht, ModularForm.val_heckeMatrix ht]
+  simp only [Units.val_mul, ModularForm.val_heckeDiagMatrix ht, ModularForm.val_heckeMatrix ht]
   fin_cases i <;> fin_cases j
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; linear_combination (t : ℝ) * hrel
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; ring
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; ring
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; linear_combination (t : ℝ) * hrel
+  · simp [Matrix.mul_apply, γ₁, γ₁']; linear_combination (t : ℝ) * hrel
+  · simp [Matrix.mul_apply, γ₁, γ₁']; ring
+  · simp [Matrix.mul_apply, γ₁, γ₁']; ring
+  · simp [Matrix.mul_apply, γ₁, γ₁']; linear_combination (t : ℝ) * hrel
 
 end ALData
 p2m_reactivate "P2MW.S_ModularCurve_exists_algEquiv_laurentBaseChange_xHTopFunctionFieldC_coe_eq_qExpand_of_coprime.ALGenT.ALData"
@@ -424,7 +427,7 @@ theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQE
   simp only [intSeriesC, coeffMap_coeff, PowerSeries.coeff_coe]
   split_ifs
   · exact map_zero _
-  · simp [PowerSeries.coeff_map]
+  · simp
 
 theorem ιC_C (c : ℚ) : ιC (HahnSeries.C c) = HahnSeries.C (c : ℂ) := by
   rw [ιC, coeffMap]
@@ -619,7 +622,7 @@ theorem alForm_ne_zero (hq : QuasiInv H γ hγ hγt γ' hγ' hγ't) {k : ℤ} {f
   have : (⇑f : ℍ → ℂ) = 0 := by
     funext τ
     have := congrFun h1 τ
-    simp only [Pi.zero_apply, Pi.smul_apply, smul_eq_mul] at this
+    simp only [Pi.zero_apply, smul_eq_mul] at this
     exact (mul_eq_zero.mp this.symm).resolve_left hc
   exact DFunLike.ext' (by rw [this, ModularForm.coe_zero])
 
@@ -1003,7 +1006,7 @@ theorem w_apply_of_mem (x : laurentBaseChange L (xHTopFunctionFieldC ℚ M H (M 
   have hxeq : x = IntermediateField.inclusion (bot_le_top (M := M) (H := H) (t := t)) ⟨x, hx⟩ :=
     Subtype.ext rfl
   have h := DFunLike.congr_fun (val_comp_w_comp_inclusion d w hw) ⟨(x : LaurentSeries L), hx⟩
-  simp only [AlgHom.coe_comp, Function.comp_apply, IntermediateField.coe_val,
+  simp only [AlgHom.coe_comp, IntermediateField.coe_val,
     qExpandAlgHomC_apply] at h
   rw [hxeq]
   exact h

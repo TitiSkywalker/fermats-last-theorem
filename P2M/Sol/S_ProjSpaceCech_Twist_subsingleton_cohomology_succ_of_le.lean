@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ProjSpaceCech_Twist_subsingleton_cohomology_succ_of_le
 
 set_option autoImplicit false
@@ -48,7 +54,7 @@ theorem Twist.img_face {i : ℕ} (s : Idx n (i + 1))
       = (Idx.img n s).erase (s.1 j) := by
   ext x
   simp only [Idx.img, Idx.face, mem_image, mem_univ, true_and,
-    mem_erase, Function.comp_apply]
+    mem_erase]
   constructor
   · rintro ⟨k, rfl⟩
     exact ⟨s.2.injective.ne (Fin.succAbove_ne j k), Fin.succAbove j k, rfl⟩
@@ -153,7 +159,7 @@ theorem Twist.coeff_add {i : ℕ} (f g : Twist.cochain R n d i)
     (s : Idx n i) (a : Twist.MonExp n) :
     Twist.coeff R d (f + g) s a
       = Twist.coeff R d f s a + Twist.coeff R d g s a := by
-  unfold Twist.coeff; split_ifs <;> simp [Pi.add_apply, Finsupp.add_apply]
+  unfold Twist.coeff; split_ifs <;> simp [Finsupp.add_apply]
 
 p2m_open_scoped "ProjSpaceCech.Twist" in
 theorem Twist.coeff_smul {i : ℕ} (r : R) (f : Twist.cochain R n d i)
@@ -486,7 +492,7 @@ theorem Twist.dh_hd_coeff (j₁ : Fin (n + 1)) (i : ℕ)
           Finset.filter_erase, hP_def]
         split_ifs with h
         · rw [Finset.card_erase_of_mem (Finset.mem_filter.mpr ⟨hms, h⟩)]
-        · rw [Finset.erase_eq_of_notMem (by simp [mem_filter, h])]; omega
+        · rw [Finset.erase_eq_of_notMem (by simp [h])]; omega
       have hPpos : (if m < j₁ then 1 else 0) ≤ P := by
         split_ifs with h
         · exact Nat.one_le_iff_ne_zero.mpr

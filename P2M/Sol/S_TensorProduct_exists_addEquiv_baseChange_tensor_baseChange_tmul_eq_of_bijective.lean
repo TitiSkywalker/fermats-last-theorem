@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TensorProduct_exists_addEquiv_baseChange_tensor_baseChange_tmul_eq_of_bijective
 
 set_option autoImplicit false
@@ -59,13 +65,13 @@ noncomputable def psi (q : Q) : A ⊗[k] B →ₗ[k] A ⊗[k] Q :=
   TensorProduct.map LinearMap.id ((LinearMap.toSpanSingleton B Q q).restrictScalars k)
 
 theorem psi_tmul (q : Q) (a : A) (b : B) : psi (A := A) (k := k) Q q (a ⊗ₜ b) = a ⊗ₜ (b • q) := by
-  simp [psi, LinearMap.toSpanSingleton_apply]
+  simp [psi]
 
 theorem psi_add (q q' : Q) (x : A ⊗[k] B) : psi (A := A) Q (q + q') x = psi Q q x + psi Q q' x := by
   induction x using TensorProduct.induction_on with
   | zero => simp
-  | tmul a b => simp [psi_tmul, smul_add, tmul_add]
-  | add x y hx hy => simp [map_add, hx, hy]; abel
+  | tmul a b => simp [psi_tmul, tmul_add]
+  | add x y hx hy => simp [hx, hy]; abel
 
 theorem psi_mul_tmul (q : Q) (a' : A) (b' : B) (x : A ⊗[k] B) :
     psi (A := A) Q q ((a' ⊗ₜ b') * x) = a' • psi Q (b' • q) x := by

@@ -1,6 +1,10 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.GroupTheory.QuotientGroup.Defs
-import Mathlib.Algebra.Group.AddChar
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

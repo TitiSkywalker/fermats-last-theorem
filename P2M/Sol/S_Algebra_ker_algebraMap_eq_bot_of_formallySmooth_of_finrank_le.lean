@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_ker_algebraMap_eq_bot_of_formallySmooth_of_finrank_le
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem solution
   have hgs : Function.Surjective g := KaehlerDifferential.mapBaseChange_surjective k P S hPS
   obtain ⟨l, hl⟩ := (Algebra.FormallySmooth.iff_split_injection hPS).mp ‹Algebra.FormallySmooth k S›
   have hlι : ∀ c, l (ι c) = c := fun c => by
-    have := congrArg (fun f => f c) hl; simpa using this
+    have := congrArg (fun f => f c) hl; exact this
   have hιinj : Function.Injective ι := fun a b h => by rw [← hlι a, ← hlι b, h]
 
   set N : Submodule S (S ⊗[P] Ω[P⁄k]) := LinearMap.ker g with hN

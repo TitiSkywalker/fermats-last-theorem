@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_injective_liftBaseChange_h1CotangentMap_of_span_eq_top_of_forall_exists_isWeaklyRegular
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_injective_liftBaseChange_h1CotangentMap_of_span_eq_top_of_forall_exists_isWeaklyRegular
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_H1Cotangent_liftBaseChange_map_injective_of_etale
 
 set_option autoImplicit false

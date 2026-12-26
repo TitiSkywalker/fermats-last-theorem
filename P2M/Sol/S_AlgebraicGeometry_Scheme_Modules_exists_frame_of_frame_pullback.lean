@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_unit_app_comp_pullbackComp_inv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_unit_app_comp_pullbackComp_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_frame_of_frame_pullback
 
 set_option autoImplicit false
@@ -55,7 +60,7 @@ theorem isFrame_of_iso_unit {M : X.Modules} (e : M ≅ SheafOfModules.unit X.rin
     change Function.Bijective fun g : Γ(X, W) => g * 1
     simp only [mul_one]
     exact Function.bijective_id
-  simpa using h1.of_iso e.symm
+  exact h1.of_iso e.symm
 
 theorem isUnit_germ_of_isFrame_smul {M : X.Modules} {T : Γ(M, ⊤)} {U : X.Opens} (hT : IsFrame M T U)
     (H : Γ(X, ⊤)) {z : X} {V : X.Opens} (hzV : z ∈ V) (hVU : V ≤ U) (hHT : IsFrame M (H • T) V) :
@@ -87,7 +92,7 @@ theorem exists_isFrame_smul_of_isUnit_germ {M : X.Modules} {T : Γ(M, ⊤)} {U :
     have hcomp : X.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op H =
         X.presheaf.map (homOfLE hV).op (X.presheaf.map (homOfLE (X.basicOpen_le _)).op
           (X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op H)) := by
-      simp only [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
+      simp only [← ConcreteCategory.comp_apply, ← Functor.map_comp]
       rfl
     rw [hcomp]
     exact h0.map (CommRingCat.Hom.hom (X.presheaf.map (homOfLE hV).op))
@@ -221,7 +226,7 @@ theorem main {X' : Scheme.{u}} (p : X' ⟶ X) (M : X.Modules) (hM : Scheme.Modul
     rfl
 
   obtain ⟨V, hzV, hV⟩ := exists_isFrame_smul_of_isUnit_germ hτ hf (z := pU z') (U := ⊤) trivial
-    (by simp [res_top] at h6 ⊢; exact h6)
+    (by simp at h6 ⊢; exact h6)
   rw [← hmU] at hV
 
   refine ⟨j ''ᵁ V, ?_, IsFrame.of_openImmersion j M m hV⟩

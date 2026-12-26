@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GroupCohomology_Kummer
-import Theorems.Thm_groupCohomology_Kummer_exists_kummerCocycle_eq_of_monoidHom_fixingSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_GroupCohomology_Kummer
+public import Theorems.Thm_groupCohomology_Kummer_exists_kummerCocycle_eq_of_monoidHom_fixingSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_kummer_generator_of_additive_inertia_character
 
 set_option autoImplicit false
@@ -120,7 +125,7 @@ theorem isClosed_inertiaSubgroupIn (A : ValuationSubring (AlgebraicClosure ℚ))
     by_cases hy : y ∈ A
     · have : {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ | σ⁻¹ y ∈ A ↔ y ∈ A} =
           {σ | σ⁻¹ y ∈ A} := by
-        ext σ; simp only [Set.mem_setOf_eq, hy, iff_true]
+        ext σ; simp only [hy, iff_true]
       rw [this, hV]
       exact hWc.preimage continuous_inv
     · have : {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ | σ⁻¹ y ∈ A ↔ y ∈ A} =

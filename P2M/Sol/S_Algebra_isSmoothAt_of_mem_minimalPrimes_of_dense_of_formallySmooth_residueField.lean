@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_FormallySmooth_linearIndepOn_pow_of_linearIndepOn_id
-import Theorems.Thm_Algebra_linearIndepOn_pow_localization_atPrime_of_mem_minimalPrimes_of_dense
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_FormallySmooth_linearIndepOn_pow_of_linearIndepOn_id
+public import Theorems.Thm_Algebra_linearIndepOn_pow_localization_atPrime_of_mem_minimalPrimes_of_dense
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_isSmoothAt_of_mem_minimalPrimes_of_dense_of_formallySmooth_residueField
 
 set_option autoImplicit false

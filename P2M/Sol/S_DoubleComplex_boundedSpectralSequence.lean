@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DoubleComplex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DoubleComplex_boundedSpectralSequence
 
 set_option autoImplicit false
@@ -151,7 +157,7 @@ theorem edge_ker_rev (p : ℕ) (x : D.C p 0)
     rcases p with _ | p'
     · obtain rfl : q' = 0 := by omega
       rw [dTot_apply_zero_succ]
-      simpa only [edgeSingle, Pi.single_eq_same] using LinearMap.mem_ker.mp hV
+      simpa only [Pi.single_eq_same] using LinearMap.mem_ker.mp hV
     · have h0 : (0 : ℕ) < p' + 1 := Nat.succ_pos p'
       rw [dTot_apply_zero_succ, hc ⟨(0, q'), by omega⟩ h0, map_zero]
   | pp' + 1, 0, h =>
@@ -168,7 +174,7 @@ theorem edge_ker_rev (p : ℕ) (x : D.C p 0)
       obtain rfl : q' = 0 := by omega
       have hVx : D.dV (pp' + 1) 0
           (edgeSingle D (pp' + 1) x ⟨(pp' + 1, 0), by omega⟩) = 0 := by
-        simpa only [edgeSingle, Pi.single_eq_same] using LinearMap.mem_ker.mp hV
+        simpa only [Pi.single_eq_same] using LinearMap.mem_ker.mp hV
       simp only [hc ⟨(pp', 1), by omega⟩ hlt, map_zero, hVx, smul_zero, add_zero]
 
 end Edge
@@ -307,12 +313,12 @@ theorem toE₂_dH_kerV (p : ℕ) (y : D.C p 0) (hy : y ∈ LinearMap.ker (D.dV p
   refine (Submodule.Quotient.mk_eq_zero _).mpr ?_
   refine Submodule.mem_comap.mpr ⟨(colB D p 0).mkQ ⟨y, hy⟩, ?_⟩
 
-  simp only [Submodule.coe_subtype, LinearMap.codRestrict_apply]
+  simp only [Submodule.coe_subtype]
   exact congrArg (colB D (p + 1) 0).mkQ (Subtype.ext rfl)
 
 theorem B_one (p : ℕ) : B D 1 p = ⊥ := by
   refine le_antisymm (fun z hz => ?_) bot_le
-  simp only [B, Submodule.mem_map, Submodule.mem_comap] at hz
+  simp only [B, Submodule.mem_comap] at hz
   obtain ⟨⟨b, hbT⟩, hbA, rfl⟩ := hz
 
   have hbV : D.dV p 0 (b (edgeSlot p)) = 0 :=
@@ -344,7 +350,7 @@ theorem θ_dH_mem_colB (p a q' : ℕ) (haq : a + (q' + 1) = p)
       : ↥(LinearMap.ker (D.dV (a + 1) (q' + 1))))
         ∈ colB D (a + 1) (q' + 1) := by
   refine Submodule.mem_comap.mpr ?_
-  simp only [Submodule.coe_subtype, LinearMap.mem_range]
+  simp only [Submodule.coe_subtype]
   exact ⟨((-1 : ℤ) ^ a) • b ⟨(a + 1, q'), by omega⟩, by
     rw [map_zsmul, ← zigzag_dH D p a q' haq b hbT]⟩
 
@@ -460,8 +466,7 @@ theorem ψ_eq_zero_iff (p a q' : ℕ) (haq : a + (q' + 1) = p)
             exact θ_dH_mem_colB D p a q' haq b.1 b.2.2
               (LinearMap.mem_ker.mp (ψ₁ D p a q' haq b).2)⟩
           : ↥(LinearMap.ker (colHdH D a (q' + 1))))
-        ∈ E₂IB D a (q' + 1) := by
-  exact Submodule.Quotient.mk_eq_zero _
+        ∈ E₂IB D a (q' + 1) := Submodule.Quotient.mk_eq_zero _
 
 theorem η_mem_B_of_zigOut_eq (p a q' : ℕ) (haq : a + (q' + 1) = p)
     (bT : ↥(zigTarget D p)) (c : Tot D p)

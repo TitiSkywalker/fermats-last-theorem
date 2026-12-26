@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_MvPolynomial_CrossingQuotient_existsUnique_ringHom_comp_algebraMap_eq_and_apply_U_eq_and_apply_V_eq
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_existsUnique_ringHom_comp_algebraMap_eq_and_apply_U_eq_and_apply_V_eq
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_two_le_ringKrullDim_stalk_crossingScheme_of_mem_asIdeal
 
 set_option autoImplicit false
@@ -105,7 +110,7 @@ theorem solution
       intro mo hmo
       by_contra hcon
       push_neg at hcon
-      have hmo0 : mo = 0 := by ext i; simpa using hcon i (Set.mem_univ i)
+      have hmo0 : mo = 0 := by ext i; exact hcon i (Set.mem_univ i)
       rw [hmo0, MvPolynomial.mem_support_iff, MvPolynomial.coeff_sub, MvPolynomial.coeff_C, if_pos rfl, sub_self] at hmo
       exact hmo rfl
     have hXm : Ideal.map (CrossingQuotient.mk a) (Ideal.span (Set.range (X : Fin 2 → (MvPolynomial (Fin 2) O)))) ≤ m.asIdeal := by
@@ -185,4 +190,4 @@ theorem solution
       (ringKrullDim_eq_of_ringEquiv (AlgebraicGeometry.StructureSheaf.stalkIso (CommRingCat.of (CrossingQuotient O a)) m).toRingEquiv).symm,
     IsLocalization.AtPrime.ringKrullDim_eq_height m.asIdeal (Localization.AtPrime m.asIdeal), PrimeSpectrum.height_eq_orderHeight]
   have h2 := (WithBot.coe_le_coe (α := ℕ∞)).mpr hL
-  simpa using h2
+  exact h2

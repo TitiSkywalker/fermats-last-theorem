@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
-import P2M.Sol.S_ExtCitation_exists_level_dvd_of_frobenius_pow_mem_inertia_sup
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import P2M.Util
+public import P2M.Sol.S_ExtCitation_exists_level_dvd_of_frobenius_pow_mem_inertia_sup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ExtCitation
 theorem ExtCitation.exists_level_dvd_of_frobenius_pow_mem_inertia_sup (q : Nat.Primes)

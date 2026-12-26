@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_isIntegrallyClosed_adjoinRoot_X_sq_sub_C_X_mul_X_add_C_C_pow
 
 set_option autoImplicit false
@@ -225,7 +231,7 @@ theorem trace_αL : Algebra.trace (Kf D) (Lq c) (αL c) = algebraMap B (Kf D) Po
   rw [pbShift_gen, map_zero, sub_zero] at h
   rw [h, minpoly_K_αL hc0 hcu, Polynomial.nextCoeff_map (IsFractionRing.injective B (Kf D)),
     Polynomial.nextCoeff_of_natDegree_pos (by rw [cq_natDegree]; norm_num), cq_natDegree]
-  simp [coeff_one_cq]
+  simp
 
 theorem αL_sq : αL c ^ 2 = algebraMap B (Lq c) PowerSeries.X * αL c - algebraMap B (Lq c) (PowerSeries.C c) := by
   have h := aeval_αL c
@@ -343,7 +349,7 @@ theorem cq_prime {c : D} (hc0 : c ≠ 0) (hcu : ¬IsUnit c) : Prime (cq c) := by
 theorem prime_X_sub_C (a : D) (ha : ¬IsUnit a) : Prime (PowerSeries.X - PowerSeries.C a : B) := by
   set g : B := PowerSeries.X - PowerSeries.C a with hg
   have hg0 : PowerSeries.constantCoeff g = -a := by simp [hg]
-  have hg1 : PowerSeries.coeff 1 g = 1 := by simp [hg, PowerSeries.coeff_X]
+  have hg1 : PowerSeries.coeff 1 g = 1 := by simp [hg]
   have hgirr : Irreducible g := by
     refine irreducible_iff.mpr ⟨?_, ?_⟩
     · intro hu
@@ -381,7 +387,7 @@ theorem isEisensteinAt_of {p u v : B} (hp : Prime p) (hv : ¬ p ∣ v) :
     · simp [Ideal.mem_span_singleton]
     · simp [Ideal.mem_span_singleton]
   · rw [Ideal.span_singleton_pow, Ideal.mem_span_singleton]
-    simp only [Polynomial.coeff_add, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul_X, Polynomial.coeff_C_zero]
+    simp only [Polynomial.coeff_add, Polynomial.coeff_C_mul_X, Polynomial.coeff_C_zero]
     norm_num
     intro h
     apply hv
@@ -396,9 +402,9 @@ theorem not_X_sub_C_dvd_C (t r : D) (hr0 : r ≠ 0) (hru : ¬IsUnit r) :
   rintro ⟨h, hh⟩
   have e0 := congrArg PowerSeries.constantCoeff hh
   have e1 := congrArg (PowerSeries.coeff 1) hh
-  simp only [PowerSeries.constantCoeff_C, map_mul, map_sub, PowerSeries.constantCoeff_X, zero_sub] at e0
+  simp only [PowerSeries.constantCoeff_C, map_mul, map_sub, PowerSeries.constantCoeff_X] at e0
   simp only [PowerSeries.coeff_C, PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,
-    Finset.sum_range_succ, Finset.sum_range_zero, zero_add, map_sub, PowerSeries.coeff_X] at e1
+    Finset.sum_range_succ, Finset.sum_range_zero, map_sub, PowerSeries.coeff_X] at e1
   norm_num at e1
 
   have key : r * (1 + t ^ 2 * r * PowerSeries.coeff 1 h) = 0 := by
@@ -430,12 +436,12 @@ theorem isIntegrallyClosed_Sq_sq (r : D) (hr0 : r ≠ 0) (hru : ¬IsUnit r) :
   have hcomp_m : (cq (r ^ 2)).comp (Polynomial.X + Polynomial.C (PowerSeries.C r)) =
       Polynomial.X ^ 2 + Polynomial.C ((-1) * pm) * Polynomial.X + Polynomial.C ((-PowerSeries.C r) * pm) := by
     simp only [cq, hpm_def, Polynomial.add_comp, Polynomial.sub_comp, Polynomial.mul_comp, Polynomial.pow_comp,
-      Polynomial.X_comp, Polynomial.C_comp, map_mul, map_pow, map_neg, map_sub, map_add, map_ofNat, map_one]
+      Polynomial.X_comp, Polynomial.C_comp, map_mul, map_pow, map_neg, map_sub, map_ofNat, map_one]
     ring
   have hcomp_p : (cq (r ^ 2)).comp (Polynomial.X + Polynomial.C (-PowerSeries.C r)) =
       Polynomial.X ^ 2 + Polynomial.C ((-1) * pp) * Polynomial.X + Polynomial.C ((PowerSeries.C r) * pp) := by
     simp only [cq, hpp_def, Polynomial.add_comp, Polynomial.sub_comp, Polynomial.mul_comp, Polynomial.pow_comp,
-      Polynomial.X_comp, Polynomial.C_comp, map_mul, map_pow, map_neg, map_sub, map_add, map_ofNat, map_one]
+      Polynomial.X_comp, Polynomial.C_comp, map_mul, map_pow, map_neg, map_sub, map_ofNat, map_one]
     ring
   have heis_m : ((cq (r ^ 2)).comp (Polynomial.X + Polynomial.C (PowerSeries.C r))).IsEisensteinAt (Ideal.span {pm}) := by
     rw [hcomp_m]
@@ -503,7 +509,7 @@ noncomputable abbrev sL (c : D) : Lq c := algebraMap B (Lq c) PowerSeries.X
 theorem aeval_conj : Polynomial.aeval (sL c - αL c) ((cq c).map (algebraMap B (Kf D))) = 0 := by
   rw [Polynomial.aeval_map_algebraMap]
   have h := aeval_αL c
-  simp only [cq, map_add, map_sub, map_mul, map_pow, Polynomial.aeval_X, Polynomial.aeval_C] at h ⊢
+  simp only [map_add, map_sub, map_mul, map_pow, Polynomial.aeval_X, Polynomial.aeval_C] at h ⊢
   rw [← h]; ring
 
 include hc0 hcu in
@@ -668,12 +674,12 @@ theorem prime_Δ_of_odd' (h2 : (2 : D) ≠ 0) (ϖ : D) (hϖ : Irreducible ϖ) (e
       have ha : a = a2 + a2 := by
         apply IsDiscreteValuationRing.unit_mul_pow_congr_pow hϖ hϖ u4 (u2 * u2) a (a2 + a2)
         rw [← h4eq, show (4 : D) = 2 * 2 by norm_num, h2eq]
-        simp only [Units.val_mul, pow_add]; ring
+        simp only [Units.val_mul]; ring
 
       have hev : a + e = m + n := by
         apply IsDiscreteValuationRing.unit_mul_pow_congr_pow hϖ hϖ (-u4) (ug * uh) (a + e) (m + n)
         rw [hgm, hhn, h4eq] at c0
-        simp only [Units.val_mul, Units.val_neg, pow_add]
+        simp only [Units.val_mul, Units.val_neg]
         linear_combination c0
       rw [hmn, ha] at hev
       exact (Nat.not_even_iff_odd.mpr hodd) ⟨n - a2, by omega⟩
@@ -683,7 +689,7 @@ theorem prime_Δ_of_odd' (h2 : (2 : D) ≠ 0) (ϖ : D) (hϖ : Irreducible ϖ) (e
 theorem two_αL_sub_sL_sq (c : D) [IsDomain (Sq c)] :
     (2 * αL c - sL c) ^ 2 = algebraMap B (Lq c) (PowerSeries.X ^ 2 - 4 * PowerSeries.C c) := by
   have h := αL_sq (c := c)
-  simp only [map_sub, map_mul, map_pow, map_ofNat, sL]
+  simp only [map_sub, map_mul, map_pow, map_ofNat]
   linear_combination (4 : Lq c) * h
 
 theorem isIntegrallyClosed_of_odd_of_two_ne_zero (h2 : (2 : D) ≠ 0) (ϖ : D) (hϖ : Irreducible ϖ) (e : ℕ)
@@ -776,7 +782,7 @@ theorem eq_zero_of_sq_add_sq_mul_pow (ϖ : D) (hϖ : Irreducible ϖ) (e : ℕ) (
     have hmn : m + m = n + n + e := by
       apply IsDiscreteValuationRing.unit_mul_pow_congr_pow hϖ hϖ (ua * ua) (-(ub * ub)) (m + m) (n + n + e)
       rw [ham, hbn] at h
-      simp only [Units.val_mul, Units.val_neg, pow_add]
+      simp only [Units.val_mul, Units.val_neg]
       linear_combination h
     exact (Nat.not_even_iff_odd.mpr hodd) ⟨m - n, by omega⟩
 
@@ -862,7 +868,7 @@ theorem isIntegrallyClosed_of_odd_of_two_eq_zero (h2 : (2 : D) = 0) (ϖ : D) (h�
   have hcc : (PowerSeries.constantCoeff x₁) ^ 2 + (PowerSeries.constantCoeff t) ^ 2 * ϖ ^ e = 0 := by
     have h := congrArg PowerSeries.constantCoeff hNB2
     simp only [map_add, map_mul, map_pow, PowerSeries.constantCoeff_X, PowerSeries.constantCoeff_C,
-      zero_mul, mul_zero, add_zero, zero_pow (two_ne_zero)] at h
+      mul_zero, add_zero, zero_pow (two_ne_zero)] at h
     rw [← hc]
     linear_combination h
   obtain ⟨hx0, ht0⟩ := eq_zero_of_sq_add_sq_mul_pow ϖ hϖ e hodd hcc

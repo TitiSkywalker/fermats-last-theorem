@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmoothProperCurve_exists_sections_injective_of_tensorProduct_algEquiv_pi
 
 set_option autoImplicit false
@@ -125,7 +131,7 @@ theorem sec_injective [IsClosedImmersion ι] (k : Type u) [Field k]
   have h4 := Spec.map_injective h3
   have E : ∀ b : B, θ.hom (coord φ i b) = θ.hom (coord φ j b) := fun b => by
     have := congrArg (fun f : CommRingCat.of B ⟶ CommRingCat.of k => f.hom b) h4
-    simpa using this
+    exact this
 
   exact eq_of_apply_coord_eq φ θ.hom E
 

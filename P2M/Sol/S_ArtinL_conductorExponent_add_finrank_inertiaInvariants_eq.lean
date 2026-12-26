@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ArtinL_Conductor
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
-import Theorems.Thm_IsLocalRing_pow_mem_lowerRamificationGroup_succ
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_Conductor
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
+public import Theorems.Thm_IsLocalRing_pow_mem_lowerRamificationGroup_succ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_conductorExponent_add_finrank_inertiaInvariants_eq
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ theorem mem_inertiaSubgroupIn_iff (A : ValuationSubring L) (τ : L ≃ₐ[K] L) 
     refine ⟨(mem_decompositionSubgroup_iff A _).1 d.2, fun a ha => ?_⟩
     have hker : ∀ x : IsLocalRing.ResidueField A, d • x = x := fun x => by
       have := RingEquiv.congr_fun (MonoidHom.mem_ker.1 hd) x
-      simpa using this
+      exact this
     have h1 := hker (IsLocalRing.residue A ⟨a, ha⟩)
     rw [← IsLocalRing.ResidueField.residue_smul, residue_eq_iff] at h1
     simp at h1
@@ -43,7 +48,7 @@ theorem mem_inertiaSubgroupIn_iff (A : ValuationSubring L) (τ : L ≃ₐ[K] L) 
   · rintro ⟨hτ, h⟩
     have hτ' : τ ∈ A.decompositionSubgroup K := (mem_decompositionSubgroup_iff A τ).2 hτ
     refine ⟨⟨τ, hτ'⟩, ?_, rfl⟩
-    simp only [ValuationSubring.inertiaSubgroup, SetLike.mem_coe, MonoidHom.mem_ker]
+    simp only [SetLike.mem_coe, MonoidHom.mem_ker]
     ext x
     obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective x
     change (⟨τ, hτ'⟩ : A.decompositionSubgroup K) • IsLocalRing.residue A a = IsLocalRing.residue A a
@@ -68,7 +73,7 @@ theorem conj_mem_inertiaSubgroupIn {A : ValuationSubring L} {τ : L ≃ₐ[K] L}
   rw [mem_nonunits_smul_iff, map_sub]
   have hx' : g⁻¹ x ∈ A := (mem_smul_iff g A x).1 hx
   have := h _ hx'
-  simpa [AlgEquiv.aut_mul, AlgEquiv.aut_inv, AlgEquiv.mul_apply] using this
+  simpa [AlgEquiv.aut_inv, AlgEquiv.mul_apply] using this
 
 theorem inv_conj_mem_inertiaSubgroupIn {A : ValuationSubring L} {τ : L ≃ₐ[K] L} (g : L ≃ₐ[K] L)
     (h : τ ∈ (g • A).inertiaSubgroupIn K) : g⁻¹ * τ * g ∈ A.inertiaSubgroupIn K := by
@@ -81,7 +86,7 @@ theorem inertiaSubgroupIn_smul (A : ValuationSubring L) (g : L ≃ₐ[K] L) :
   rw [Subgroup.mem_map]
   constructor
   · intro h
-    exact ⟨g⁻¹ * τ * g, inv_conj_mem_inertiaSubgroupIn g h, by simp [MulAut.conj_apply]; group⟩
+    exact ⟨g⁻¹ * τ * g, inv_conj_mem_inertiaSubgroupIn g h, by simp; group⟩
   · rintro ⟨τ', hτ', rfl⟩
     exact conj_mem_inertiaSubgroupIn hτ' g
 
@@ -107,7 +112,7 @@ theorem π_mul_apply (σ τ : Γℚ) (v : Fin n → ℂ) : π ρ (σ * τ) v = �
   rw [map_mul]; rfl
 
 theorem π_eq_one_of {σ : Γℚ} (h : ρ σ = 1) (v : Fin n → ℂ) : π ρ σ v = v := by
-  simp [Deformation.matrixRepresentation_apply, h]
+  simp [h]
 
 theorem apply_mem_inertiaInvariants_smul (A : ValuationSubring ℚbar) (g : Γℚ) {v : Fin n → ℂ}
     (hv : v ∈ ArtinL.inertiaInvariants ρ A) : π ρ g v ∈ ArtinL.inertiaInvariants ρ (g • A) := by
@@ -154,7 +159,7 @@ theorem card_map_inertia_smul (A : ValuationSubring ℚbar) (g : Γℚ) :
     Nat.card (((g • A).inertiaSubgroupIn ℚ).map ρ) = Nat.card ((A.inertiaSubgroupIn ℚ).map ρ) := by
   rw [inertiaSubgroupIn_smul, Subgroup.map_map]
   have hcomp : ρ.comp (MulAut.conj g).toMonoidHom = (MulAut.conj (ρ g)).toMonoidHom.comp ρ := by
-    ext1 τ; simp [MulAut.conj_apply]
+    ext1 τ; simp
   rw [hcomp, ← Subgroup.map_map]
   exact Nat.card_congr
     (((A.inertiaSubgroupIn ℚ).map ρ).equivMapOfInjective _ (MulAut.conj (ρ g)).injective).toEquiv.symm
@@ -212,7 +217,7 @@ theorem mem_ker_of_forall_smul_eq (hρ : GaloisFactorsThroughFiniteLevel ρ) {σ
     rw [IntermediateField.mem_fixingSubgroup_iff]
     intro x hx
     have := congrArg (fun y : ArtinL.splittingField ρ => (y : ℚbar)) (h ⟨x, hx⟩)
-    simpa using this
+    exact this
   have key := InfiniteGalois.fixingSubgroup_fixedField (⟨ρ.ker, isClosed_ker ρ hρ⟩ : ClosedSubgroup Γℚ)
   change (IntermediateField.fixedField ρ.ker).fixingSubgroup = ρ.ker at key
   rwa [key] at hfix
@@ -263,7 +268,7 @@ theorem primeBelow_ne_bot (R : ValuationSubring F) {p : ℕ} (hp : p.Prime)
     (hpR : (p : F) ∈ R.nonunits) : primeBelow R ≠ ⊥ := by
   intro h
   have hmem : ((p : ℕ) : 𝓞 F) ∈ primeBelow R := by
-    rw [mem_primeBelow_iff]; simpa using hpR
+    rw [mem_primeBelow_iff]; exact hpR
   rw [h, Ideal.mem_bot] at hmem
   exact (Nat.cast_ne_zero.2 hp.ne_zero) hmem
 
@@ -328,7 +333,7 @@ theorem le_loc (R : ValuationSubring F) {p : ℕ} (hp : p.Prime) (hpR : (p : F) 
       rw [mem_loc_iff]
       refine ⟨s, a, ha, ?_⟩
       have := congrArg (fun y : F => y⁻¹) hxs
-      simpa [mul_inv, mul_comm] using this
+      simpa [mul_inv] using this
 
 theorem toSubring_eq_loc (R : ValuationSubring F) {p : ℕ} (hp : p.Prime)
     (hpR : (p : F) ∈ R.nonunits) : R.toSubring = (loc R).toSubring := by
@@ -390,7 +395,7 @@ theorem natCast_mem_maximalIdeal_placeUnder {A : ValuationSubring ℚbar} {p : �
     (hA : A.LiesOverPrime p) :
     ((p : ArtinL.placeUnder ρ A)) ∈ IsLocalRing.maximalIdeal (ArtinL.placeUnder ρ A) := by
   rw [← ValuationSubring.coe_mem_nonunits_iff]
-  simpa using natCast_mem_nonunits_placeUnder ρ hA
+  exact natCast_mem_nonunits_placeUnder ρ hA
 
 theorem pow_prime_pow_mem {R : Type*} [CommRing R] [IsLocalRing R] {G : Type*} [Group G]
     [MulSemiringAction G R] {p : ℕ} (hp : (p : R) ∈ IsLocalRing.maximalIdeal R) {e : G}
@@ -415,7 +420,7 @@ theorem smul_splittingField_eq_of_forall (A : ValuationSubring ℚbar) {d : A.de
   · have := hd ⟨x, (ArtinL.mem_placeUnder_iff ρ A x).2 hx⟩
     exact congrArg (fun r : ArtinL.placeUnder ρ A => (r : ArtinL.splittingField ρ)) this
   · have hx' : x⁻¹ ∈ ArtinL.placeUnder ρ A := by
-      rw [ArtinL.mem_placeUnder_iff]; simpa using hx
+      rw [ArtinL.mem_placeUnder_iff]; exact hx
     have := hd ⟨x⁻¹, hx'⟩
     have h2 : (d : Γℚ) • x⁻¹ = x⁻¹ :=
       congrArg (fun r : ArtinL.placeUnder ρ A => (r : ArtinL.splittingField ρ)) this

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_NormClass
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_NormClass
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_ncard_primesOver_eq_finrank_of_isCyclotomicExtension_of_absNorm_modEq_one
 
 set_option autoImplicit false
@@ -162,7 +168,7 @@ theorem main (m : ℕ) [NeZero m] [IsCyclotomicExtension {m} K L]
         exact h
       have hφζ : φ ζ = ζ := by
         have h := congrArg (fun x : 𝓞 L => (x : L)) hφζ'
-        simp [hζ'def, hζ.coe_toInteger] at h
+        simp [hζ'def] at h
         exact h
       have hφ1 : φ = 1 := algEquiv_eq_of_apply_eq m hζ (by rw [hφζ, AlgEquiv.one_apply])
       have hpow : ∀ y : 𝓞 L ⧸ w, y ^ q = y := by

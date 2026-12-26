@@ -1,7 +1,11 @@
-import Definitions.Def_ModularCurve_GenusNumerics
-import Mathlib.Data.Nat.Totient
-import Mathlib.NumberTheory.Divisors
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_cuspCount_mul_of_coprime
 
 open ModularCurve

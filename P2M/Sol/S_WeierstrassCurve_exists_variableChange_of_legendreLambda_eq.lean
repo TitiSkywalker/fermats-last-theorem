@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Definitions.Def_WeierstrassCurve_LegendreModulus
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Definitions.Def_WeierstrassCurve_LegendreModulus
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_of_legendreLambda_eq
 
 set_option autoImplicit false
@@ -39,8 +45,7 @@ theorem legendreVariableChange_smul (h2 : (2 : F) ≠ 0) (E : WeierstrassCurve F
   simp only [WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆] at hq hr₁
   ext
   ·
-    simp only [mCurve, variableChange_a₁, legendreVariableChange, Units.val_inv_eq_inv_val,
-      Units.val_mk0]
+    simp only [mCurve, variableChange_a₁, legendreVariableChange, Units.val_mk0]
     field_simp
     ring
   ·
@@ -49,8 +54,7 @@ theorem legendreVariableChange_smul (h2 : (2 : F) ≠ 0) (E : WeierstrassCurve F
     field_simp
     ring
   ·
-    simp only [mCurve, variableChange_a₃, legendreVariableChange, Units.val_inv_eq_inv_val,
-      Units.val_mk0]
+    simp only [mCurve, variableChange_a₃, legendreVariableChange, Units.val_mk0]
     field_simp
     ring
   ·
@@ -137,7 +141,7 @@ theorem legendreVariableChange_image₁ (h2 : (2 : F) ≠ 0) {E V : WeierstrassC
   rw [equivOfVariableChangeEq_some hV h₀ (nonsingular_vc hV h₀)]
   apply some_congr
   · simp [vcX]
-  · simp only [vcY, legendreVariableChange_u, legendreVariableChange_s, legendreVariableChange_t]
+  · simp only [vcY, legendreVariableChange_u, legendreVariableChange_t]
     field_simp
     linear_combination -hy₁
 
@@ -161,7 +165,7 @@ theorem nonsingular_image₁ (h2 : (2 : F) ≠ 0) {E V : WeierstrassCurve F} {x�
   refine (nonsingular_variableChange_iff 0 0).mpr ?_
   convert h₁ using 1
   · simp [vcX]
-  · simp only [vcY, legendreVariableChange_u, legendreVariableChange_s, legendreVariableChange_t]
+  · simp only [vcY, legendreVariableChange_u, legendreVariableChange_t]
     field_simp
     linear_combination -hy₁
 

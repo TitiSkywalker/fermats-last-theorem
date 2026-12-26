@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_finite_setOf_forall_mem_iff_mul_mem_of_isClosed_of_compl_subset_of_isAffineOpen
 
 set_option autoImplicit false
@@ -101,8 +107,7 @@ lemma finite_of_isClosed_of_subset_affineOpen [IsProper t] {C : Set X} (hC : IsC
 
   have htop : I.subschemeι ⁻¹ᵁ U = ⊤ := by
     ext y
-    simp only [TopologicalSpace.Opens.map_coe, Set.mem_preimage, SetLike.mem_coe,
-      TopologicalSpace.Opens.coe_top, Set.mem_univ, iff_true]
+    simp only [TopologicalSpace.Opens.map_coe, Set.mem_preimage, TopologicalSpace.Opens.coe_top, Set.mem_univ, iff_true]
     exact hCU (hrange ▸ Set.mem_range_self y)
   have hAff : IsAffine I.subscheme := by
     have h1 : IsAffineOpen (I.subschemeι ⁻¹ᵁ U) := hU.preimage I.subschemeι
@@ -117,7 +122,7 @@ lemma finite_of_isClosed_of_subset_affineOpen [IsProper t] {C : Set X} (hC : IsC
   have huniv : (Set.univ : Set I.subscheme).Finite := by
     have := (I.subschemeι ≫ t).finite_preimage_singleton (IsLocalRing.closedPoint k)
     refine this.subset fun y _ => ?_
-    simp only [Set.mem_preimage, Set.mem_singleton_iff]
+    simp only [Set.mem_preimage]
     exact Subsingleton.elim _ _
   rw [← hrange, ← Set.image_univ]
   exact huniv.image _

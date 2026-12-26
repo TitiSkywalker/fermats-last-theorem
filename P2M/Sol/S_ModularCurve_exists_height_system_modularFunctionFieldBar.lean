@@ -1,50 +1,28 @@
-import Definitions.Def_ModularCurve_AtkinLehner
-import Definitions.Def_ModularCurve_JZeroNaiveHeight
-import Mathlib.Algebra.Ring.Action.Submonoid
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.Algebra.Polynomial.Degree.Support
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_AlgebraicCurve_Place_ord_norm_eq_sum_fiberOver
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_ofHeightOneSpectrum_of_span
-import Theorems.Thm_AlgebraicCurve_Place_ord_ofHeightOneSpectrum_ne_zero_iff
-import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
-import Theorems.Thm_ModularCurve_ord_cuspInftyBar_coeffEmb_jq
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_arithmeticGalois_smul_cuspInftyBar
-import Mathlib.NumberTheory.Height.MvPolynomial
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Theorems.Thm_ModularCurve_arithmeticGalois_smul_coeffEmb
-import Theorems.Thm_AlgebraicCurve_Place_transcendental_of_ord_ne_zero
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.RingTheory.Norm.Basic
-import Mathlib.RingTheory.Localization.Module
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import Mathlib.RingTheory.Trace.Basic
-import Mathlib.Algebra.Polynomial.Reverse
-import Theorems.Thm_AlgebraicCurve_Place_mem_toValuationSubring_of_isIntegral_adjoin
-import Mathlib.FieldTheory.Galois.Infinite
-import Theorems.Thm_ModularCurve_deg_cuspInftyBar
-import Theorems.Thm_AlgebraicCurve_Place_deg_ne_zero_of_finiteDimensional_adjoin
-import Theorems.Thm_ModularCurve_jCoordinate_spec_modularFunctionFieldBar
-import Theorems.Thm_Height_logHeight_coeff_factor_le
-import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
-import Mathlib.RingTheory.Polynomial.Vieta
-import Mathlib.RingTheory.MvPolynomial.Tower
-import Theorems.Thm_AlgebraicCurve_Divisor_exists_symmValue_rows_kernel_iff
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Definitions.Def_ModularCurve_JZeroNaiveHeight
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_AlgebraicCurve_Place_ord_norm_eq_sum_fiberOver
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_ofHeightOneSpectrum_of_span
+public import Theorems.Thm_AlgebraicCurve_Place_ord_ofHeightOneSpectrum_ne_zero_iff
+public import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
+public import Theorems.Thm_ModularCurve_ord_cuspInftyBar_coeffEmb_jq
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+public import Theorems.Thm_ModularCurve_arithmeticGalois_smul_cuspInftyBar
+public import Theorems.Thm_ModularCurve_arithmeticGalois_smul_coeffEmb
+public import Theorems.Thm_AlgebraicCurve_Place_transcendental_of_ord_ne_zero
+public import Theorems.Thm_AlgebraicCurve_Place_mem_toValuationSubring_of_isIntegral_adjoin
+public import Theorems.Thm_ModularCurve_deg_cuspInftyBar
+public import Theorems.Thm_AlgebraicCurve_Place_deg_ne_zero_of_finiteDimensional_adjoin
+public import Theorems.Thm_ModularCurve_jCoordinate_spec_modularFunctionFieldBar
+public import Theorems.Thm_Height_logHeight_coeff_factor_le
+public import Theorems.Thm_AlgebraicCurve_Divisor_exists_symmValue_rows_kernel_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_height_system_modularFunctionFieldBar
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.aeval_heckeGen ModularCurve.coe_mTorsionGaloisRep_apply ModularCurve.eisensteinSystem_of_dvd ModularCurve.eisensteinSystem_of_not_dvd FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff
@@ -93,7 +71,7 @@ private theorem mwRED_logHeight_coeff_mul_le (K : Type*) [Field K] [NumberField 
     rw [finsetSum_coeff]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [monomial_mul_monomial, coeff_monomial]
-    simp only [A, t, x, y]
+    simp only [A, x, y]
     by_cases h : (i : ℕ) + j = k
     · rw [if_pos h, if_pos h, one_mul]
     · rw [if_neg h, if_neg h, zero_mul]
@@ -809,7 +787,7 @@ private theorem mwBR2M_exists_basis {j : F} (hj : Transcendental k j) (n : ℕ) 
     have hcli := hcl i
     rw [hr0, map_zero] at hcli
     rcases mul_eq_zero.mp hcli with h | h
-    · exact Subtype.ext (by simpa using h)
+    · exact Subtype.ext (h)
     · exact absurd h (hane (hs0 i))
   have hsp : ⊤ ≤ Submodule.span (IntermediateField.adjoin k ({j} : Set F)) (Set.range b) := by
     intro x _
@@ -1715,7 +1693,7 @@ private theorem mwBR2M_glue9_surj
       ext k
       by_cases hk : k ≤ 2 * g'' + B
       · have := congrFun h0 (i, ⟨k, by omega⟩)
-        simpa using this
+        exact this
       · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by have := hcdeg' i; omega)]
         simp
     have : f * Polynomial.aeval (mwREDjbar N) (symPoly N D)
@@ -2491,10 +2469,10 @@ theorem mwBR2N_exists_eq_or_ord_sub_pos_of_isIntegral [IsAlgClosed k] (v : Place
     have h1 : Polynomial.eval (π X') (p₀.map (algebraMap k (IsLocalRing.ResidueField O))) = 0 := by
       rw [hp₀]; exact hev'
     rw [Polynomial.eval_map, hsplit, Polynomial.eval₂_multiset_prod, Multiset.map_map] at h1
-    simpa [Function.comp_def, Polynomial.eval₂_sub, Polynomial.eval₂_X, Polynomial.eval₂_C] using h1
+    simpa [Polynomial.eval₂_sub, Polynomial.eval₂_X, Polynomial.eval₂_C] using h1
   obtain ⟨α, -, hα⟩ : ∃ α ∈ p₀.roots, π X' - algebraMap k (IsLocalRing.ResidueField O) α = 0 := by
     have := Multiset.prod_eq_zero_iff.mp hzero
-    simpa [Multiset.mem_map] using this
+    simpa using this
   refine ⟨α, ?_⟩
   have hZ : X' - algebraMap k O α ∈ IsLocalRing.maximalIdeal O := by
     rw [← IsLocalRing.residue_eq_zero_iff, map_sub]
@@ -2910,7 +2888,7 @@ theorem map_rename_chiAt {r : ℕ} (χ : Polynomial (Polynomial K)) (e : Equiv.P
   rw [Polynomial.map_map]
   congr 1
   refine Polynomial.ringHom_ext (fun a => ?_) ?_
-  · simp [MvPolynomial.algebraMap_eq]
+  · simp
   · simp
 
 theorem isSymmetric_coeff_Qpoly (r : ℕ) (χ : Polynomial (Polynomial K)) (k : ℕ) :
@@ -3463,7 +3441,7 @@ theorem mwBR2N_glue8 {K₀ : Type*} [Field K₀] (K : Type*) [Field K] [NumberFi
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hsum
     have h1aC : 0 ≤ 1 + (a : ℝ) * C₁m := by positivity
     have hkey := mul_le_mul_of_nonneg_left hH0 h1aC
-    nlinarith [hcat', hsum, hkey, hH0, Height.logHeight_nonneg (fun k : Fin (g + 1) => (Ms 0).coeff k)]
+    linarith [hcat', hsum, hkey, hH0, Height.logHeight_nonneg (fun k : Fin (g + 1) => (Ms 0).coeff k)]
 
   have hchow := hP r xD (hone 0)
   have hchow_eq : (fun j => MvPolynomial.eval xD
@@ -3688,7 +3666,7 @@ private theorem mwBR2_IF_FAM_bundled (N : ℕ) [NeZero N]
       funext k
       apply (algebraMap K (AlgebraicClosure ℚ)).injective
       rw [← Polynomial.coeff_map, hPKmap, Function.comp_apply]
-      simp only [IntermediateField.algebraMap_apply, symVec, Fin.revPerm_apply, Fin.val_rev]
+      simp only [symVec, Fin.revPerm_apply, Fin.val_rev]
       congr 1
       omega
     rw [hbridge, Height.logHeight_comp_equiv] at h8
@@ -3728,7 +3706,7 @@ private theorem mwBR2_IF_FAM_bundled (N : ℕ) [NeZero N]
       ·
         intro hHull ρ
         have h := hHull 1 (Subgroup.one_mem K.fixingSubgroup) ρ
-        simpa using h
+        exact h
       ·
         intro hYbare σ hσ ρ
 

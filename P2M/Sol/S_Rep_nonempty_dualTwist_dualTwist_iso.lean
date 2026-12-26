@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DualSelmer_ExtConditions
+public import Definitions.Def_ExtCitation_KummerBridge
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_nonempty_dualTwist_dualTwist_iso
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem solution
     apply LinearMap.ext
     intro φ
     obtain ⟨m, rfl⟩ := (Module.evalEquiv (ZMod p) M).surjective φ
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, e]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
     rw [Module.evalEquiv_apply, key, ← Module.evalEquiv_apply, ← Module.evalEquiv_apply,
       LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
   exact ⟨Rep.mkIso (Representation.Equiv.mk e h)⟩

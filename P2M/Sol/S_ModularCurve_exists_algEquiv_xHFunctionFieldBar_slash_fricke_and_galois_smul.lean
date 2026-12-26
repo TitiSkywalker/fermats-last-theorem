@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_CohCarrier_Fricke
-import Theorems.Thm_ModularCurve_exists_qExpansion_slash_fricke_eq_and_conj_eq_slash_gamma0
-import Theorems.Thm_ModularCurve_exists_slash_fricke_eq_sum_smul_of_ratCast_qExpansion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_CohCarrier_Fricke
+public import Theorems.Thm_ModularCurve_exists_qExpansion_slash_fricke_eq_and_conj_eq_slash_gamma0
+public import Theorems.Thm_ModularCurve_exists_slash_fricke_eq_sum_smul_of_ratCast_qExpansion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algEquiv_xHFunctionFieldBar_slash_fricke_and_galois_smul
 
 set_option autoImplicit false
@@ -59,7 +64,7 @@ theorem frickeGL_mul_mul_inv [NeZero M] (γ : SL(2, ℤ)) (h : (M : ℤ) ∣ γ 
   obtain ⟨c, hc⟩ := h
   have hc' : (γ 1 0 / M : ℤ) = c := by rw [hc, Int.mul_ediv_cancel_left _ (by exact_mod_cast NeZero.ne M)]
   fin_cases i <;> fin_cases j <;>
-    (simp [Matrix.mul_apply, Fin.sum_univ_two, CohCarrier.frickeMat, hc]; try ring)
+    (simp [Matrix.mul_apply, Fin.sum_univ_two, hc]; try ring)
 
 theorem le_conj_frickeGL [NeZero M] :
     ΓGL (CohCarrier.GammaH M H) ≤ ConjAct.toConjAct (frickeGL M)⁻¹ • ΓGL (CohCarrier.GammaH M H) := by
@@ -94,7 +99,7 @@ theorem scalarGL_smul (a : ℝ) (ha : a ≠ 0) (τ : ℍ) : scalarGL a ha • τ
   apply UpperHalfPlane.ext
   rw [coe_smul_of_det_pos hdet]
   simp only [num, denom, val_scalarGL, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val_fin_one, Complex.ofReal_zero, zero_mul, add_zero, zero_add]
+    Matrix.cons_val_one, Complex.ofReal_zero, zero_mul, add_zero, zero_add]
   rw [mul_div_assoc, mul_div_cancel₀ _ (by exact_mod_cast ha)]
 
 theorem slash_scalarGL (k : ℤ) (a : ℝ) (ha : a ≠ 0) (φ : ℍ → ℂ) :
@@ -105,14 +110,14 @@ theorem slash_scalarGL (k : ℤ) (a : ℝ) (ha : a ≠ 0) (φ : ℍ → ℂ) :
   have hσ : σ (scalarGL a ha) = ContinuousAlgEquiv.refl ℝ ℂ := by
     rw [σ, if_pos hdet]
   rw [hσ, ContinuousAlgEquiv.refl_apply, det_scalarGL]
-  simp only [denom, val_scalarGL, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  simp only [denom, val_scalarGL, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_fin_one, Complex.ofReal_zero, zero_mul, zero_add]
   ring
 
 theorem frickeGL_mul_frickeGL [NeZero M] :
     frickeGL M * frickeGL M = scalarGL (-(M : ℝ)) (neg_ne_zero.mpr (by exact_mod_cast NeZero.ne M)) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 def frickeSqConst (M : ℕ) (k : ℤ) : ℂ :=
   ((|(-(M : ℝ)) * (-(M : ℝ))| : ℝ) : ℂ) ^ (k - 1) * ((-(M : ℝ) : ℝ) : ℂ) ^ (-k)
@@ -286,7 +291,7 @@ variable (ι : Qb →+* ℂ)
 
 theorem coeffMap_injective : Function.Injective (coeffMap ι) := fun x y h => by
   ext k
-  exact ι.injective (by simpa using congrArg (fun z => z.coeff k) h)
+  exact ι.injective (congrArg (fun z => z.coeff k) h)
 
 private theorem _root_.A2FRE.coeffMap_coeffEmb (y : LaurentSeries ℚ) :
     coeffMap ι (coeffEmb Qb y) = coeffMap (algebraMap ℚ ℂ) y := by
@@ -302,7 +307,7 @@ theorem coeffMap_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsInteg
   simp only [intSeriesC, coeffMap_coeff, PowerSeries.coeff_coe]
   split_ifs
   · exact map_zero _
-  · simp [PowerSeries.coeff_map]
+  · simp
 
 theorem coeffMap_coeffEmb_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQExp F p) :
     coeffMap ι (coeffEmb Qb (intSeriesC ℚ p)) = qC F := by
@@ -431,7 +436,7 @@ theorem coe_slashForm {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (f : M
 theorem coe_slashForm_mul {k₁ k₂ : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M)
     (f : ModularForm (ΓGL (CohCarrier.GammaH M H)) k₁) (g : ModularForm (ΓGL (CohCarrier.GammaH M H)) k₂) :
     ⇑((slashForm γ hγ f).mul (slashForm γ hγ g)) = ⇑(f.mul g) ∣[k₁ + k₂] (γ : GL (Fin 2) ℝ) := by
-  simp only [coe_slashForm, ModularForm.coe_mul, ← ModularForm.SL_slash]
+  simp only [coe_slashForm, ModularForm.coe_mul]
   exact (ModularForm.mul_slash_SL2 k₁ k₂ γ f g).symm
 
 theorem slashForm_ne_zero {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M)
@@ -465,7 +470,7 @@ theorem DiaP.apply_rep {x : LBC (CohCarrier.GammaH M H)} (hx : DiaP ι D γ hγ 
   · have hG0 : G = 0 := (qC_eq_zero_iff hT' G).mp hG
     have hF0 : F = 0 := (qC_eq_zero_iff hT' F).mp (by rw [← h', hG, mul_zero])
     subst hG0 hF0
-    simp [coe_slashForm, ModularForm.coe_zero, qC_zero]
+    simp [ModularForm.coe_zero, qC_zero]
   have hfun := cross_mul_eq hT' h h'
 
   have hsl : (⇑(slashForm γ hγ f) * ⇑(slashForm γ hγ G) : ℍ → ℂ) =
@@ -807,7 +812,7 @@ theorem qW_cross {k k' : ℤ} {f g : ModularForm (ΓGL (CohCarrier.GammaH M H)) 
   have h2 : (⇑((frickeForm f).mul (frickeForm G)) : ℍ → ℂ) = ⇑((frickeForm F).mul (frickeForm g)) := by
     funext τ
     have := congrFun h1 τ
-    simp only [Pi.smul_apply, smul_eq_mul] at this
+    simp only [Pi.smul_apply] at this
     exact mul_left_cancel₀ hM this
   have h3 := congrArg qC h2
   rwa [ModularForm.coe_mul, ModularForm.coe_mul, qC_mul hT', qC_mul hT'] at h3
@@ -1128,7 +1133,7 @@ theorem galois_law (σ : Qb ≃ₐ[ℚ] Qb) (c : ℕ) (hc : c.Coprime M)
   have hφ : conjAlgHom (arithmeticGalois (qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)) σ) (wEquiv ι) =
       D.toAlgHom.comp (wEquiv ι).toAlgHom := by
     refine algHom_ext_gen hT' fun k f g pf pg hf hg hg0 => ?_
-    simp only [conjAlgHom_apply, AlgHom.comp_apply, AlgEquiv.coe_algHom]
+    simp only [conjAlgHom_apply, AlgHom.comp_apply]
     have hfix : arithmeticGalois (qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)) σ • gen f g hf hg hg0 =
         gen f g hf hg hg0 :=
       Subtype.ext (ModularCurve.coeffMap_coeffEmb σ _)

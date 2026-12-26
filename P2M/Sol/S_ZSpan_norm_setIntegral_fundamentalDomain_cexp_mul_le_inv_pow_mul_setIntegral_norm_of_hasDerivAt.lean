@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ZSpan_norm_setIntegral_fundamentalDomain_cexp_mul_le_inv_pow_mul_setIntegral_norm_of_hasDerivAt
 
 set_option autoImplicit false
@@ -107,7 +113,7 @@ theorem setIntegral_deriv_eq_zero (b : Module.Basis ι ℝ E) (μ : Measure E) [
     have key := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := μ.restrict FD) (x₀ := (0 : ℝ))
       (F := fun (t : ℝ) (x : E) => G (x + t • v)) (F' := fun (t : ℝ) (x : E) => G' (x + t • v))
       (bound := fun _ => B) (s := Metric.ball (0 : ℝ) 1) (Metric.ball_mem_nhds 0 zero_lt_one) ?_ ?_ ?_ ?_ ?_ ?_
-    · simpa [hI] using key.2
+    · simpa using key.2
     · exact Eventually.of_forall fun t =>
         (hG.comp (continuous_id.add continuous_const)).aestronglyMeasurable
     · have h__af := integrableOn_fundamentalDomain b μ hG

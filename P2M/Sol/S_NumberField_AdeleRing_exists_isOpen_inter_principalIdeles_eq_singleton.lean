@@ -1,5 +1,11 @@
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
+module
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdeleRing_exists_isOpen_inter_principalIdeles_eq_singleton
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ theorem adelicZeroNbhd_inter_principal :
   simp only [Set.mem_inter_iff, Set.mem_singleton_iff]
   constructor
   · rintro ⟨⟨harch, hfin⟩, x, rfl⟩
-    simp only [Set.mem_setOf_eq, Set.mem_preimage] at harch hfin
+    simp only [Set.mem_setOf_eq] at harch hfin
     have hxint : x ∈ (algebraMap (𝓞 F) F).range := by
       refine HeightOneSpectrum.mem_integers_of_valuation_le_one F x fun v => ?_
       have hv := hfin v
@@ -110,7 +116,7 @@ theorem solution
     rw [hav, hm, map_one, Units.val_one]
   refine ⟨V, hVopen, ?_⟩
   ext p
-  simp only [Set.mem_inter_iff, SetLike.mem_coe, Set.mem_singleton_iff]
+  simp only [Set.mem_inter_iff, Set.mem_singleton_iff]
   constructor
   · rintro ⟨hpV, hp⟩
     exact hVP p hp hpV

@@ -1,16 +1,20 @@
-import Definitions.Def_ModularCurve_SpecialisationVocab
-import Definitions.Def_ModularCurve_TatePoint
-import Definitions.Def_HahnSeries_Monodromy
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_ModularCurve_B3_goodModel_zero_spec
-import Theorems.Thm_ModularCurve_B3_goodModel_1728_spec
-import Theorems.Thm_ModularCurve_B3_goodModel_generic_spec
-import Theorems.Thm_ModularCurve_B3_nearCurve_eq_ofJNe0Or1728
-import Theorems.Thm_ModularCurve_B3_exists_variableChange_specialFibre_goodModel
-import Theorems.Thm_ModularCurve_B3_isElliptic_specialFibre_goodModel
-import Theorems.Thm_ModularCurve_B3_isElliptic_specialFibre
-import Theorems.Thm_ModularCurve_B3_exists_torsionBy_reduction_addEquiv
+module
+public import Definitions.Def_ModularCurve_SpecialisationVocab
+public import Definitions.Def_HahnSeries_Monodromy
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+public import Theorems.Thm_ModularCurve_B3_goodModel_zero_spec
+public import Theorems.Thm_ModularCurve_B3_goodModel_1728_spec
+public import Theorems.Thm_ModularCurve_B3_goodModel_generic_spec
+public import Theorems.Thm_ModularCurve_B3_nearCurve_eq_ofJNe0Or1728
+public import Theorems.Thm_ModularCurve_B3_exists_variableChange_specialFibre_goodModel
+public import Theorems.Thm_ModularCurve_B3_isElliptic_specialFibre_goodModel
+public import Theorems.Thm_ModularCurve_B3_isElliptic_specialFibre
+public import Theorems.Thm_ModularCurve_B3_exists_torsionBy_reduction_addEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -46,7 +50,7 @@ theorem equation_specialFibre (W : WeierstrassCurve H) (hW : IntegralCoeffs W) {
     push_cast
     exact h
   have e := congrArg resO h₀
-  simp only [map_add, map_mul, map_pow, resO_apply] at e
+  simp only [map_add, map_mul, map_pow] at e
   exact e
 
 theorem nonsingular_specialFibre (W : WeierstrassCurve H) (hW : IntegralCoeffs W)

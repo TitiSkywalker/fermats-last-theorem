@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Definitions.Def_Nat_MacaulayPow
-import Theorems.Thm_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le
-import Theorems.Thm_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow
-import Theorems.Thm_MvPolynomial_finrank_piece_succ_le_macaulayPow
-import Theorems.Thm_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow
-import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_linearEquiv_baseChange_piece_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Definitions.Def_Nat_MacaulayPow
+public import Theorems.Thm_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le
+public import Theorems.Thm_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow
+public import Theorems.Thm_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow
+public import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_linearEquiv_baseChange_piece_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_relation_mem_span_of_forall_finrank_piece_succ_le
 
 set_option autoImplicit false
@@ -60,7 +64,7 @@ theorem map_homogeneousComponent (φ : MvPolynomial σ K →ₐ[K] MvPolynomial 
     exact hc_of_isHomogeneous_ne (hφh e _ (homogeneousComponent_isHomogeneous e p)) (Ne.symm hed)
   · intro hd
     have : p.totalDegree < d := by
-      simp only [Finset.mem_range, not_lt] at hd
+      simp only [Finset.mem_range] at hd
       omega
     rw [homogeneousComponent_eq_zero _ _ this, map_zero, map_zero]
 
@@ -179,14 +183,14 @@ theorem lift_linear_relation (r' : ι → MvPolynomial τ K) (hr'1 : ∀ i, (r' 
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [hc_mul_right_of_le (hF i) le_rfl, Nat.sub_self, homogeneousComponent_zero]
   have hhom : ∀ i, (ψ (r' i) - C (coeff 0 (p i)) * ℓ).IsHomogeneous 1 := fun i =>
-    (hψh 1 _ (hr'1 i)).sub (by simpa using (isHomogeneous_C σ (coeff 0 (p i))).mul hℓ)
+    (hψh 1 _ (hr'1 i)).sub ((isHomogeneous_C σ (coeff 0 (p i))).mul hℓ)
   refine ⟨fun i => ψ (r' i) - C (coeff 0 (p i)) * ℓ, ⟨⟨1, le_rfl, hhom⟩, ?_⟩, hhom, fun i => ?_⟩
   · calc ∑ i, (ψ (r' i) - C (coeff 0 (p i)) * ℓ) * F i
           = ∑ i, ψ (r' i) * F i - ℓ * ∑ i, C (coeff 0 (p i)) * F i := by
             rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
             exact Finset.sum_congr rfl fun i _ => by ring
       _ = 0 := by rw [← hR, ← hGsum, hRG, sub_self]
-  · simp [map_sub, map_mul, hφψ, hφℓ]
+  · simp [map_mul, hφψ, hφℓ]
 
 include hφψ hℓ hφℓ hker hψh hF hcol in
 
@@ -224,8 +228,7 @@ theorem claimA (y : ι → MvPolynomial τ K) (hy : y ∈ V (fun i => φ (F i)))
           (p := fun x _ => ∃ v₁ ∈ V F, ∀ i, x * C (w₀ i) = φ (v₁ i)) ?_ ?_ ?_ ?_ hq
         · intro x hx
           obtain ⟨k, rfl⟩ := hx
-          have h1 : ∀ i, (X k * C (w₀ i) : MvPolynomial τ K).IsHomogeneous 1 := fun i => by
-            simpa using (isHomogeneous_X K k).mul (isHomogeneous_C τ (w₀ i))
+          have h1 : ∀ i, (X k * C (w₀ i) : MvPolynomial τ K).IsHomogeneous 1 := fun i => (isHomogeneous_X K k).mul (isHomogeneous_C τ (w₀ i))
           have h2 : ∑ i, X k * C (w₀ i) * φ (F i) = 0 := by
             simp only [mul_assoc, ← Finset.mul_sum, hw₀, mul_zero]
           obtain ⟨r, hrgen, -, hφr⟩ := hlift (fun i => X k * C (w₀ i)) h1 h2
@@ -519,7 +522,7 @@ theorem ell_isHomogeneous : (ell a).IsHomogeneous 1 :=
   IsHomogeneous.sum _ _ _ fun i _ => isHomogeneous_C_mul_X (a i) i
 
 theorem eval_ell (x : Fin (n + 1) → K) : eval x (ell a) = ∑ i, a i * x i := by
-  simp [ell, map_sum]
+  simp [ell]
 
 variable (ha : a (Fin.last n) ≠ 0)
 include ha
@@ -547,7 +550,7 @@ theorem ker_phi (p : MvPolynomial (Fin (n + 1)) K) (hp : phi a p = 0) : ∃ q, p
     exact ⟨q, by rwa [hp, map_zero, sub_zero] at hq⟩
   intro p
   induction p using MvPolynomial.induction_on with
-  | C c => exact ⟨0, by simp [psi, phi]⟩
+  | C c => exact ⟨0, by simp [psi]⟩
   | add p q hp hq =>
       obtain ⟨r, hr⟩ := hp
       obtain ⟨s, hs⟩ := hq

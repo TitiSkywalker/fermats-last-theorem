@@ -1,9 +1,12 @@
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.RingTheory.TensorProduct.Finite
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_finrank_iInf_maxGenEigenspace_map_tensorProduct_eq_mul
 
 set_option autoImplicit false
@@ -30,7 +33,7 @@ theorem comap_maxGenEigenspace_eq_of_comm
     | succ k ih =>
       intro x
       rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply, ih]
-      simp [LinearMap.sub_apply, hc]
+      simp [hc]
   ext x
   simp only [Submodule.mem_comap, Module.End.mem_maxGenEigenspace, hk, map_eq_zero_iff ι hι]
 
@@ -45,7 +48,7 @@ p2m_export "GeneigTensorAux" "coord"
 theorem coord_tmul (M : Type) [AddCommGroup M] [Module F M]
     (b : Fin (Module.finrank F W)) (m : M) (w : W) :
     coord M b (m ⊗ₜ[F] w) = (Module.finBasis F W).repr w b • m := by
-  simp [coord, Module.Basis.coord]
+  simp [coord]
 
 theorem coord_map {M M' : Type} [AddCommGroup M] [Module F M] [AddCommGroup M'] [Module F M']
     (g : M' →ₗ[F] M) (b : Fin (Module.finrank F W)) (x : M' ⊗[F] W) :

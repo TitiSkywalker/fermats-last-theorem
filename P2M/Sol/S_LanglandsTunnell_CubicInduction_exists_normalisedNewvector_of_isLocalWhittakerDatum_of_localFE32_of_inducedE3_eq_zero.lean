@@ -1,75 +1,38 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalWhittakerDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_forall_sum_mul_pow_mul_heckeRecursionSeq_eq_zero
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_eval_inducedEulerPoly_eq_of_finrank_le_three
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_hasSum_cell_terms_rsLocalIntegral
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_unipotent_localLevelOne_scalarPi_diagZ_torusFactor_of_ne_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedLevelAt_pos
-import Theorems.Thm_LanglandsTunnell_CubicInduction_mul_mem_congruenceK1
-import Theorems.Thm_LanglandsTunnell_CubicInduction_inv_mem_congruenceK1
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isCompact_congruenceK1
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_iotaGL_bump
-import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedE3_inducedCoeff_eq_zero_of_isTwistRamifiedAbove
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_mk_twoRowCauchySum_mul_coe_rsEulerPoly_eq_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_norm_stdRootNumberAt_eq_one
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isCompact_localMaximalCompact3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_iotaGL_mem_congruenceK1_iff
-import Theorems.Thm_LanglandsTunnell_CubicInduction_iotaGL_mem_localMaximalCompact3_of_mem_localLevelOne
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_dualWhittakerFn3
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_mul_of_hasConductorExponentAt_zero
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
-import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_HaarQuotient
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Mathlib.Analysis.Analytic.OfScalars
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.Polynomial.Degree.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Algebra.BigOperators.NatAntidiagonal
-import Mathlib.MeasureTheory.Group.LIntegral
-import Mathlib.Topology.Algebra.Group.Pointwise
-import Mathlib.Data.Complex.Basic
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Polynomial.Eval.Coeff
-import Mathlib.Algebra.Polynomial.Degree.Operations
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.Topology.Algebra.Constructions
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalWhittakerDatum
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_forall_sum_mul_pow_mul_heckeRecursionSeq_eq_zero
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_eval_inducedEulerPoly_eq_of_finrank_le_three
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_hasSum_cell_terms_rsLocalIntegral
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_unipotent_localLevelOne_scalarPi_diagZ_torusFactor_of_ne_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedLevelAt_pos
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_mul_mem_congruenceK1
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_inv_mem_congruenceK1
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isCompact_congruenceK1
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_iotaGL_bump
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedE3_inducedCoeff_eq_zero_of_isTwistRamifiedAbove
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_mk_twoRowCauchySum_mul_coe_rsEulerPoly_eq_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_norm_stdRootNumberAt_eq_one
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_iotaGL_mem_congruenceK1_iff
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_iotaGL_mem_localMaximalCompact3_of_mem_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_dualWhittakerFn3
+public import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_mul_of_hasConductorExponentAt_zero
+public import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_normalisedNewvector_of_isLocalWhittakerDatum_of_localFE32_of_inducedE3_eq_zero
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
@@ -222,7 +185,7 @@ private theorem mk_mul_coe_eq_one_of_forall_tsum_mul_eval_eq_one (F : ℕ → �
     intro n
     exact congrFun hfun n
   ext n
-  simpa [hG] using hC n
+  simpa using hC n
 
 private theorem exists_re_lt_and_cpow_neg_eq {N : ℝ} (hN : 1 < N) (σ : ℝ) {X : ℂ} (hX : X ≠ 0)
     (hXr : ‖X‖ < N ^ (-σ)) : ∃ s : ℂ, σ < s.re ∧ ((N : ℂ) ^ (-s)) = X := by
@@ -1679,8 +1642,7 @@ private theorem coeff_reverse_of_eq_quadratic (a b : ℂ) (ha : a ≠ 0) (hb : b
   rw [Polynomial.coeff_reverse, Polynomial.coeff_reverse, Polynomial.coeff_reverse, hnat]
   generalize a * b = e
   refine ⟨?_, ?_, ?_⟩ <;>
-    simp [Polynomial.revAt_le, Polynomial.coeff_X, Polynomial.coeff_C, Polynomial.coeff_X_pow,
-      Polynomial.coeff_one]
+    simp [Polynomial.revAt_le, Polynomial.coeff_X, Polynomial.coeff_C, Polynomial.coeff_one]
 
 private theorem coeff_reverse_of_eq_linear (a : ℂ) (ha : a ≠ 0) (E : Polynomial ℂ)
     (hE : E = Polynomial.C (-a) * Polynomial.X + Polynomial.C 1) :
@@ -1689,7 +1651,7 @@ private theorem coeff_reverse_of_eq_linear (a : ℂ) (ha : a ≠ 0) (E : Polynom
   have hnat := Polynomial.natDegree_linear (b := (1 : ℂ)) (neg_ne_zero.2 ha)
   rw [Polynomial.coeff_reverse, Polynomial.coeff_reverse, Polynomial.coeff_reverse, hnat]
   refine ⟨?_, ?_, ?_⟩ <;>
-    simp [Polynomial.revAt_le, Polynomial.revAt_eq_self_of_lt, Polynomial.coeff_X, Polynomial.coeff_C,
+    simp [Polynomial.revAt_le, Polynomial.revAt_eq_self_of_lt, Polynomial.coeff_C,
       Polynomial.coeff_one]
 
 private theorem coeff_reverse_of_eq_one (E : Polynomial ℂ) (hE : E = Polynomial.C 1) :
@@ -2361,8 +2323,8 @@ private theorem exists_radicalP21_mul_iotaGL_of_mem_integralMirabolic3 {p : GL (
   refine ⟨![P 0 2, P 1 2], A, ?_, ?_, ?_⟩
   · intro i
     fin_cases i
-    · simpa using hP 0 2
-    · simpa using hP 1 2
+    · exact hP 0 2
+    · exact hP 1 2
   · refine (mem_localMaximalCompact3_iff (NumberField.RingOfIntegers ℚ) ℚ v).2 ⟨?_, ?_⟩
     · intro i j
       rw [coe_iotaGL]
@@ -2411,7 +2373,7 @@ private theorem iotaGL_mul_radicalP21' (h : GL (Fin 2) F) (z : Fin 2 → F) :
   rw [Units.val_mul, Units.val_mul, coe_iotaGL, radicalP21_coe, radicalP21_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, Matrix.mul_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Fin.sum_univ_three]
+    simp [embedMat2, Matrix.mul_apply, Matrix.mulVec, Fin.sum_univ_two, Fin.sum_univ_three]
 
 end TransposeInverse
 
@@ -2870,9 +2832,9 @@ private theorem bottomRowUnipotent_mem_congruenceK1 {ℓ : ℕ} {c : Fin 2 → v
       rw [bottomRowUnipotent_inv_coe]
       fin_cases i <;> fin_cases j <;> simp [hc1]
   · rw [bottomRowUnipotent_coe]
-    simpa using hc 0
+    exact hc 0
   · rw [bottomRowUnipotent_coe]
-    simpa using hc 1
+    exact hc 1
   · rw [bottomRowUnipotent_coe]
     simp
 
@@ -2927,7 +2889,7 @@ private theorem torus_mul_unipotentGL2 {t : GL (Fin 2) (v.adicCompletion ℚ)} {
   refine Units.ext ?_
   rw [Units.val_mul, Units.val_mul, ht, AutomorphicForm.unipotentGL2_coe, AutomorphicForm.unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   ring
 
 private theorem iotaGL_unipotentGL2_mem_localMaximalCompact3 {x : v.adicCompletion ℚ} (hx : Valued.v x ≤ 1) :
@@ -3012,7 +2974,7 @@ private theorem scalarPi_zpow_coe (π : F) (hπ : π ≠ 0) (n : ℤ) :
   | pred k ih =>
     rw [zpow_sub_one, Units.val_mul, ih, hsi]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, zpow_sub_one₀ hπ]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, zpow_sub_one₀ hπ]
 
 private theorem _root_.LanglandsTunnell.CubicInduction.diagZ_mul_scalarPi_zpow_coe (π : F) (hπ : π ≠ 0) (m n : ℤ) :
     ((UnramifiedWhittaker.diagZ π hπ m * UnramifiedWhittaker.scalarPi π hπ ^ n : GL (Fin 2) F) :
@@ -3230,7 +3192,7 @@ private theorem bottomScalar_eq_mul_iotaGL_invScalar2 {d : F} (hd : d ≠ 0) {z 
   rw [Units.val_mul, hz, coe_iotaGL, invScalar2_coe, bottomScalar_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.scalar_apply, embedMat2, Matrix.mul_apply, Fin.sum_univ_three, hd]
+    simp [Matrix.scalar_apply, embedMat2, Fin.sum_univ_three, hd]
 
 private theorem iotaGL_coe_two_zero (A : GL (Fin 2) F) :
     ((iotaGL A : GL (Fin 3) F) : Matrix (Fin 3) (Fin 3) F) 2 0 = 0 := by
@@ -3514,7 +3476,7 @@ private theorem iotaGL_mul_iotaGL_scalarPi_zpow_comm {π : v.adicCompletion ℚ}
   refine Units.ext ?_
   rw [Units.val_mul, Units.val_mul, scalarPi_zpow_coe]
   ext i j'
-  fin_cases i <;> fin_cases j' <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  fin_cases i <;> fin_cases j' <;> simp [Matrix.mul_apply, mul_comm]
 
 private theorem rawNewvector_iotaGL_mul_unipotentGL2_and_levelOne
     {χ : AddChar (v.adicCompletion ℚ) ℂ} {W₀ : LocalGL3 v → ℂ}
@@ -7135,8 +7097,7 @@ private theorem absNorm_span_intCast_eq (z : ℤ) : Ideal.absNorm (Ideal.span {(
   rw [Ideal.absNorm_span_singleton, ← eq_intCast (algebraMap ℤ (𝓞 ℚ)) z, Algebra.norm_algebraMap,
     RingOfIntegers.rank, Module.finrank_self, pow_one]
 
-private theorem absNorm_span_natCast_eq (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := by
-  simpa using absNorm_span_intCast_eq (n : ℤ)
+private theorem absNorm_span_natCast_eq (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := absNorm_span_intCast_eq (n : ℤ)
 
 private theorem valued_natCast_eq_intValuation (n : ℕ) :
     Valued.v ((n : ℕ) : v.adicCompletion ℚ) = v.intValuation (n : 𝓞 ℚ) := by

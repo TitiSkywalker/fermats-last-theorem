@@ -1,30 +1,28 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_AutomorphicForm_exists_forall_setIntegral_lambdaT_pseudoEisenstein_mul_conj_sub_eq_maassSelberg_sub_and_sub_eq_twoTerm_sub_and_sub_eq_cross_sub_and_sub_eq_zero_two_pairs_slab
-import Theorems.Thm_AutomorphicForm_exists_forall_integrableOn_and_setIntegral_lambdaT_pseudoEisenstein_mul_conj_eq_cross_and_eq_zero_two_pairs_slab_of_re_lt_re
-import Theorems.Thm_AutomorphicForm_exists_forall_integrableOn_and_setIntegral_lambdaT_pseudoEisenstein_mul_conj_eq_twoTerm_slab_of_exists_ideleNorm_eq_one_ne
-import Theorems.Thm_AutomorphicForm_exists_forall_integrableOn_and_setIntegral_lambdaT_pseudoEisenstein_mul_conj_eq_maassSelberg_slab
-import Theorems.Thm_AutomorphicForm_memLp_two_lambdaT_and_tendsto_eLpNorm_lambdaT_sub_restrict_canonicalTruncationDomain_of_axis_continuation_family
-import Theorems.Thm_AutomorphicForm_analyticOnNhd_constantTerm_and_eq_add_of_axis_continuation_family
-import Theorems.Thm_Complex_differentiableOn_integral_mul_of_memLp_two_of_tendsto_eLpNorm_of_forall_differentiableOn
-import Theorems.Thm_Complex_differentiableOn_integral_of_continuousOn_of_forall_differentiableOn
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_AutomorphicForm_exists_forall_setIntegral_lambdaT_pseudoEisenstein_mul_conj_sub_eq_maassSelberg_sub_and_sub_eq_twoTerm_sub_and_sub_eq_cross_sub_and_sub_eq_zero_two_pairs_slab
+public import Theorems.Thm_AutomorphicForm_exists_forall_integrableOn_and_setIntegral_lambdaT_pseudoEisenstein_mul_conj_eq_cross_and_eq_zero_two_pairs_slab_of_re_lt_re
+public import Theorems.Thm_AutomorphicForm_exists_forall_integrableOn_and_setIntegral_lambdaT_pseudoEisenstein_mul_conj_eq_twoTerm_slab_of_exists_ideleNorm_eq_one_ne
+public import Theorems.Thm_AutomorphicForm_exists_forall_integrableOn_and_setIntegral_lambdaT_pseudoEisenstein_mul_conj_eq_maassSelberg_slab
+public import Theorems.Thm_AutomorphicForm_memLp_two_lambdaT_and_tendsto_eLpNorm_lambdaT_sub_restrict_canonicalTruncationDomain_of_axis_continuation_family
+public import Theorems.Thm_AutomorphicForm_analyticOnNhd_constantTerm_and_eq_add_of_axis_continuation_family
+public import Theorems.Thm_Complex_differentiableOn_integral_mul_of_memLp_two_of_tendsto_eLpNorm_of_forall_differentiableOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_setIntegral_lambdaT_axis_continuation_mul_conj_eq_maassSelberg_and_eq_twoTerm_and_eq_cross_and_eq_zero_two_pairs_slab_of_ne
 attribute [-instance] FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions
 attribute [-instance] instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
@@ -47,8 +45,7 @@ attribute [local instance] NumberField.AdelicHaar.glBorel NumberField.AdelicHaar
 
 namespace R4TwoPairAxis
 
-theorem conj_mem_half {u : ℂ} (hu : (1 : ℝ) / 2 < u.re) : (1 : ℝ) / 2 < (conj u).re := by
-  simpa using hu
+theorem conj_mem_half {u : ℂ} (hu : (1 : ℝ) / 2 < u.re) : (1 : ℝ) / 2 < (conj u).re := hu
 
 theorem sesqui_identity_lt {O₁ O₂ : Set ℂ} (h₁ : IsOpen O₁) (h₁c : IsPreconnected O₁)
     (h₁h : {s : ℂ | 1 / 2 < s.re} ⊆ O₁)
@@ -189,7 +186,7 @@ theorem exists_step (Y : ℂ) (hY : Y ≠ 0) :
   by_cases hre : Y.re = 0
   · have hy : Y.im ≠ 0 := by
       intro him
-      exact hY (Complex.ext (by simpa using hre) (by simpa using him))
+      exact hY (Complex.ext (hre) (him))
     set y : ℝ := Y.im with hydef
     have hY' : Y = (y : ℂ) * Complex.I := by
       apply Complex.ext <;> simp [hre, hydef]
@@ -249,7 +246,7 @@ theorem kappa4_eq_zero (d κ a b a' b' X Y : ℂ) (R₁ : ℝ) (hXY : |Y.re| < X
     nlinarith
   have hlt3 : -(h₀ * Y.re) < h₀ * X.re := by
     have := neg_le_abs Y.re
-    nlinarith
+    linarith
   have hlt4 : -(h₀ * X.re) < -(h₀ * Y.re) := by linarith
   have hpos : 0 < h₀ * X.re := mul_pos hh₀ hXre
 
@@ -322,7 +319,7 @@ theorem kappa4_eq_zero (d κ a b a' b' X Y : ℂ) (R₁ : ℝ) (hXY : |Y.re| < X
     have := h (R₁ + (i : ℕ) * h₀) hρ
     rw [hexpX, hexpX', hexpY, hexpY'] at this
     simp only [hw, hz, Fin.sum_univ_five, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-      Matrix.cons_val_two, Matrix.tail_cons, Matrix.cons_val_three, Matrix.cons_val_four, one_pow]
+      Matrix.cons_val_two, Matrix.tail_cons, Matrix.cons_val_three, Matrix.cons_val_four]
     linear_combination this
   have hw0 : w = 0 := Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero hzinj hsum
   have := congrFun hw0 4
@@ -846,7 +843,7 @@ theorem solution
         (fun x => conj (TRUNC[R] (Eφ s) x)) (memLp_conj (hL2φ _ hs)) hTψ_meas hL2ψ hL2ψc hTψ_hol
     have h := differentiableOn_conj_conj hOψ hJd
     refine h.congr fun u _ => ?_
-    simp only [hIfun, hJ]
+    simp only [hJ]
     rw [← integral_conj]
     refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
     simp only [map_mul, Complex.conj_conj]
@@ -998,11 +995,11 @@ theorem solution
         obtain ⟨_, hA⟩ := habs' ρ hρ2
         have hI' : 𝓘 ρ - 𝓘 R = c * (𝓑 ρ - 𝓑 R) := by
           have := hI
-          simp only [h𝓘, h𝓑]
+          simp only [h𝓑]
           linear_combination this
         have hA' : 𝓘 ρ = c₄ * 𝓑 ρ := by
           have := hA
-          simp only [h𝓘, h𝓑]
+          simp only [h𝓑]
           linear_combination this
         linear_combination hI' - hA'
       have hx1 : 1 < X.re := by
@@ -1029,7 +1026,7 @@ theorem solution
       have hPeq : Pfun s u = P₁ := by
         simp only [hPfun, hP₁, ← hs'def, hφ₁, hψ₁]
       have hQeq : Qfun s u = Q₁ := by
-        simp only [hQfun, hQ₁, ← hs'def, hvC]
+        simp only [hQfun, ← hs'def, hvC]
         refine integral_congr_ae (Filter.Eventually.of_forall fun k => ?_)
         simp only [hN1, hN2]
       have hPCeq : PCfun s u = PC₁ := by
@@ -1148,11 +1145,11 @@ theorem solution
         obtain ⟨_, hA⟩ := habs' (R₁ + n) hρ2
         have hI' : 𝓘 (R₁ + n) - 𝓘 R = c * (𝓑 (R₁ + n) - 𝓑 R) := by
           have := hI
-          simp only [h𝓘, h𝓑]
+          simp only [h𝓑]
           linear_combination this
         have hA' : 𝓘 (R₁ + n) = c₂ * 𝓑 (R₁ + n) := by
           have := hA
-          simp only [h𝓘, h𝓑]
+          simp only [h𝓑]
           linear_combination this
         linear_combination hI' - hA'
       have hx1 : 1 < x.re := by
@@ -1278,11 +1275,11 @@ theorem solution
         obtain ⟨_, hA⟩ := hC3 rfl rfl hμν
         have hI' : 𝓘 (R₁ + n) - 𝓘 R = c * (𝓑 (R₁ + n) - 𝓑 R) := by
           have := hI
-          simp only [h𝓘, h𝓑]
+          simp only [h𝓑]
           linear_combination this
         have hA' : 𝓘 (R₁ + n) = c₃ * 𝓑 (R₁ + n) := by
           have := hA
-          simp only [h𝓘, h𝓑]
+          simp only [h𝓑]
           linear_combination this
         linear_combination hI' - hA'
       have hEy : ‖Complex.exp Y‖ ≠ 1 := by

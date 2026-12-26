@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicCurve_finrank_frobeniusSubfield_eq_of_transcendental
-import Theorems.Thm_Algebra_IsSeparable_of_finrank_fieldRange_frobenius_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicCurve_finrank_frobeniusSubfield_eq_of_transcendental
+public import Theorems.Thm_Algebra_IsSeparable_of_finrank_fieldRange_frobenius_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_separating_transcendental_of_perfectField
 
 open IntermediateField
@@ -20,7 +25,7 @@ theorem isTranscendenceBasis_of_transcendental {x : F} (hx : Transcendental K x)
   refine hind.isTranscendenceBasis_iff_isAlgebraic.mpr ?_
   have hr : Set.range (fun _ : Fin 1 => x) = ({x} : Set F) := by
     ext y
-    simp [eq_comm]
+    simp
   rw [hr, ← IntermediateField.isAlgebraic_adjoin_iff_top]
   haveI := hfd
   exact Algebra.IsAlgebraic.of_finite K⟮x⟯ F
@@ -31,7 +36,7 @@ theorem isAlgebraic_adjoin_of_transcendental {x : F} (hx : Transcendental K x)
   classical
   have htind : AlgebraicIndepOn K id ({t} : Set F) := by
     refine algebraicIndependent_unique_type_iff.mpr ?_
-    simpa using ht
+    exact ht
   obtain ⟨s, hts, hbasis⟩ := exists_isTranscendenceBasis_superset htind
   have hcard := hbasis.lift_cardinalMk_eq (isTranscendenceBasis_of_transcendental hx hfd)
   simp only [Cardinal.mk_fin, Nat.cast_one, Cardinal.lift_one, Cardinal.lift_eq_one] at hcard

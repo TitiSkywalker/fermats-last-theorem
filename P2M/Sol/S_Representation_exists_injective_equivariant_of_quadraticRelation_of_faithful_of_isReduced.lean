@@ -1,9 +1,13 @@
-import Mathlib
-import Theorems.Thm_Representation_exists_injective_equivariant_of_quadraticRelation_of_isArtinianRing_of_isReduced
-import Theorems.Thm_Module_exists_isArtinianRing_isReduced_faithful_baseChange_of_quadraticRelation
-import Theorems.Thm_LinearMap_baseChange_free_finrank_two_and_span_eq_top_and_trace_eq
-import Theorems.Thm_LinearMap_exists_injective_comp_eq_smul_of_forall_exists_smul_mem_range
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Representation_exists_injective_equivariant_of_quadraticRelation_of_isArtinianRing_of_isReduced
+public import Theorems.Thm_Module_exists_isArtinianRing_isReduced_faithful_baseChange_of_quadraticRelation
+public import Theorems.Thm_LinearMap_exists_injective_comp_eq_smul_of_forall_exists_smul_mem_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_exists_injective_equivariant_of_quadraticRelation_of_faithful_of_isReduced
 
 set_option autoImplicit false
@@ -37,7 +41,7 @@ theorem solution
   haveI : Nontrivial R := by
     rcases subsingleton_or_nontrivial R with h | h
     · exfalso
-      have : Module.finrank R V = 1 := by simp [Module.finrank]
+      have : Module.finrank R V = 1 := by simp
       omega
     · exact h
   haveI : Nontrivial k := Function.Injective.nontrivial hinj

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ToricDichotomyData
-import Theorems.Thm_ModularCurve_mazurPrinciple_toric_exclusion_of_scalar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ToricDichotomyData
+public import Theorems.Thm_ModularCurve_mazurPrinciple_toric_exclusion_of_scalar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mazurPrinciple_of_ne_one_of_toricDichotomy
 
 open ModularCurve

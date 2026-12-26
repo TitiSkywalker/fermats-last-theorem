@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_weilRestriction_points_equiv
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ theorem sum_basis_tmul_coord (z : B ⊗[A] T) : ∑ i, β i ⊗ₜ[A] coord β i
       simp only [map_add, TensorProduct.tmul_add, Finset.sum_add_distrib, hx, hy]
 
 theorem coord_sum_basis_tmul (x : ι → T) (i : ι) : coord β i (∑ j, β j ⊗ₜ[A] x j) = x i := by
-  simp [map_sum, coord_tmul, Module.Basis.repr_self, Finsupp.single_apply]
+  simp [coord_tmul, Module.Basis.repr_self, Finsupp.single_apply]
 
 theorem ext_coord {z z' : B ⊗[A] T} (h : ∀ i, coord β i z = coord β i z') : z = z' := by
   rw [← sum_basis_tmul_coord β z, ← sum_basis_tmul_coord β z']
@@ -79,7 +85,7 @@ structure IsCoords (x : H → ι → T) : Prop where
   one : ∀ i, x 1 i = algebraMap A T (β.repr 1 i)
 
 theorem isCoords_coord (φ : H →ₐ[B] B ⊗[A] T) : IsCoords β (fun h i => coord β i (φ h)) where
-  add h h' i := by simp [map_add]
+  add h h' i := by simp
   smul b h i := by rw [map_smul, coord_smul]
   mul h h' i := by rw [map_mul, coord_mul]
   one i := by rw [map_one, coord_one]
@@ -205,7 +211,7 @@ theorem isCoords_apply_gen (f : WR β H →ₐ[A] T) : IsCoords β (fun h i => f
   have hfm : (f.comp (Ideal.Quotient.mkₐ A (relIdeal β H))) = aeval (fun p : H × ι => f (gen β p.1 p.2)) := by
     apply MvPolynomial.algHom_ext
     intro p
-    simp only [AlgHom.comp_apply, aeval_X]
+    simp only [aeval_X]
     rfl
   have hr0 : (Ideal.Quotient.mkₐ A (relIdeal β H) : MvPolynomial (H × ι) A →ₐ[A] WR β H) r = 0 :=
     Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span hr)

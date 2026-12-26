@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_SUnitsModule
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_LocalBridge
-import Definitions.Def_GroupCohomology_GlobalBridge
-import Theorems.Thm_NumberField_SUnits_exists_ihom_extension_fixed_of_sLevel_of_injective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_SUnitsModule
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_LocalBridge
+public import Definitions.Def_GroupCohomology_GlobalBridge
+public import Theorems.Thm_NumberField_SUnits_exists_ihom_extension_fixed_of_sLevel_of_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_SUnits_isGlobalBridge2_apply_inflation_eq
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
@@ -156,7 +161,7 @@ lemma isLevelConstantS₂_of_forall_κ (r : H →* (AlgebraicClosure ℚ ≃ₐ[
   intro b
   obtain ⟨x, rfl⟩ := hg b
   rw [hm, hm, cob₂_apply, cob₂_apply]
-  simp only [Function.comp_apply, map_mul π, map_inv π, hs₁, hs'₁, mul_one, mul_inv_rev, inv_one, one_mul, map_mul (A.ρ),
+  simp only [Function.comp_apply, map_mul π, map_inv π, hs₁, hs'₁, mul_one, inv_one, one_mul, map_mul (A.ρ),
     Module.End.mul_apply, hs₂]
 
 end hyps
@@ -174,7 +179,7 @@ lemma ev_infl (t : (ihom (Rep.res πF P)).obj A) (y : P') : ev πF' (infl πF π
 lemma cob₂_infl (hπ : ∀ h : H, π (πF' h) = πF h) (ψ : D → (ihom (Rep.res πF P)).obj A) (g₁ g₂ : H) (x' : P') :
     cob₂ πF' ((fun d' => infl πF πF' π ρP (ψ (π d'))) ∘ πF') g₁ g₂ x' = cob₂ πF (ψ ∘ πF) g₁ g₂ (ρP.hom x') := by
   rw [cob₂_apply, cob₂_apply]
-  simp only [Function.comp_apply, ev_infl, hπ, map_inv, Rep.hom_comm_apply ρP, Rep.res_obj_ρ, MonoidHom.comp_apply, map_mul]
+  simp only [Function.comp_apply, ev_infl, hπ, Rep.hom_comm_apply ρP, Rep.res_obj_ρ, MonoidHom.comp_apply, map_mul]
 
 end infl
 
@@ -225,10 +230,10 @@ theorem core (S : Finset Nat.Primes)
   let ψ' : D' → (ihom (Rep.res πF' P')).obj A := fun d' => infl πF πF' π ρP (ψ (π d'))
   have hρfx : ∀ x' : R', ρP.hom (f'.hom x') = f.hom (ρR.hom x') := fun x' => by
     have := congrArg (fun χ => Rep.Hom.hom χ x') hρf
-    simpa using this
+    exact this
   have hρgx : ∀ x' : P', g'.hom x' = g.hom (ρP.hom x') := fun x' => by
     have := congrArg (fun χ => Rep.Hom.hom χ x') hρg
-    simpa using this
+    exact this
   have hψ' : ∀ (d' : D') (x' : R'), ev πF' (ψ' d') (f'.hom x') = ι' (evD ((a' : D' → _) d') x') := by
     intro d' x'
     rw [ha', hjE]

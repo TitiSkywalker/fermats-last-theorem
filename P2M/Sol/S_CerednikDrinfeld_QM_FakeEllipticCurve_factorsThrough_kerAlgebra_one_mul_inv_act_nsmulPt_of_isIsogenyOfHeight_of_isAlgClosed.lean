@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_kerAlgebra_iff_nilEval_eq_zero_of_isIsogenyOfHeight_of_isAlgClosed
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isODHom_comp_eq_act_pow_of_isIsogenyOfHeight_of_field
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_QMIsogeny
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_kerAlgebra_iff_nilEval_eq_zero_of_isIsogenyOfHeight_of_isAlgClosed
+public import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isODHom_comp_eq_act_pow_of_isIsogenyOfHeight_of_field
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_kerAlgebra_one_mul_inv_act_nsmulPt_of_isIsogenyOfHeight_of_isAlgClosed
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup instTopologicallyFGOfFiniteType
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec
@@ -56,7 +61,7 @@ theorem nilEval_X {B : Type} [CommRing B] {σ : Type} [Fintype σ] [DecidableEq 
       have := Ideal.pow_mem_pow (hs i) 1
       rwa [hJ, Ideal.mem_bot, pow_one] at this
     rw [MvPowerSeries.truncFinset_monomial_eq_zero, map_zero, hs0]
-    simp [Finsupp.single_le_iff]
+    simp
   · rw [MvPowerSeries.truncFinset_monomial, ← MvPolynomial.X, MvPolynomial.aeval_X]
     simp only [Finset.mem_Iic, Finsupp.single_le_iff]
     show 1 ≤ (Finsupp.equivFunOnFinite.symm fun _ : σ => n) i
@@ -517,4 +522,4 @@ theorem solution
     obtain ⟨W₀, hW₀⟩ := act_univ x
     refine ⟨P₀ ≫ W₀, ?_⟩
     rw [Category.assoc, hW₀]
-    simp only [pushPt, mapPt_coe, GoodReductionJacobian.schemeHomOverComp_coe, Category.assoc]
+    simp only [mapPt_coe, GoodReductionJacobian.schemeHomOverComp_coe, Category.assoc]

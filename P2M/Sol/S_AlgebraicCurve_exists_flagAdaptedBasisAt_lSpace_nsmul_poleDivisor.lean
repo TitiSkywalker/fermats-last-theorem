@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_AlgebraicCurve_exists_flagAdaptedBasisAt_lSpace_nsmul_poleDivisor_succ
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_exists_flagAdaptedBasisAt_lSpace_nsmul_poleDivisor_succ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_flagAdaptedBasisAt_lSpace_nsmul_poleDivisor
 
 set_option autoImplicit false
@@ -37,14 +42,14 @@ theorem solution
         (Submodule.span_le.mpr (Set.singleton_subset_iff.mpr hvmem))
         (by rw [finrank_span_singleton hvne, hfr0])).symm
     refine ⟨1, fun _ => v, fun _ => 0, fun _ => le_refl 0, ?_, ?_, ?_⟩
-    · intro σ; simpa using hvmem
+    · intro σ; exact hvmem
     · intro M hM; obtain rfl : M = 0 := Nat.le_zero.mp hM
       rw [hLv]; refine Submodule.span_mono ?_
       rintro w rfl; exact ⟨0, 0, le_refl 0, by simp⟩
     · intro M hM; obtain rfl : M = 0 := Nat.le_zero.mp hM
       letI hU : Unique {p : Fin 1 × ℕ // p.2 + (fun _ => 0) p.1 ≤ 0} :=
         ⟨⟨⟨(0, 0), by simp⟩⟩, by
-          rintro ⟨⟨a, j⟩, ha⟩; simp only [add_zero] at ha
+          rintro ⟨⟨a, j⟩, ha⟩; simp only at ha
           exact Subtype.ext (Prod.ext (Subsingleton.elim a 0) (Nat.le_zero.mp ha))⟩
       refine linearIndependent_unique_iff.mpr ?_
       have : (default : {p : Fin 1 × ℕ // p.2 + (fun _ => 0) p.1 ≤ 0}).val.2 = 0 := rfl

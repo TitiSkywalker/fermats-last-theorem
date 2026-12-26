@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_CartierDuality
-import Definitions.Def_PDivisibleGroup_CompletedPoints
-import Definitions.Def_PDivisibleGroup_PrimaryTorsion
-import Theorems.Thm_PDivisibleGroup_exists_toCPoints_pointsMkAdd_eq_of_nsmul_eq_zero_of_isIntegral_iff
-import Theorems.Thm_PDivisibleGroup_CartierDuality_pair_pointMap_eq_one_of_forall_isNilpotent_of_isIntegral_iff
-import Theorems.Thm_PDivisibleGroup_CartierDuality_mem_of_forall_pair_eq_one_and_exists_tateModule_forall_pair_eq_one
-import Theorems.Thm_PDivisibleGroup_exists_nsmul_eq_of_forall_isNilpotent_cpointsProj_one_of_isIntegral_iff
-import Theorems.Thm_PDivisibleGroup_CartierDuality_exists_points_tateModule_pairing_eq_pair
-import Theorems.Thm_PDivisibleGroup_CartierDuality_eq_one_of_forall_pair_eq_one_and_exists_pair_eq_of_isAlgClosed
-import Theorems.Thm_PDivisibleGroup_bijective_pointsMap_val_integralClosure_and_exists_tateModule_equiv
-import Theorems.Thm_CartierDual_basisPairing_eq_and_map_convMul_and_comp_and_transpose
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_CartierDuality
+public import Definitions.Def_PDivisibleGroup_CompletedPoints
+public import Definitions.Def_PDivisibleGroup_PrimaryTorsion
+public import Theorems.Thm_PDivisibleGroup_exists_toCPoints_pointsMkAdd_eq_of_nsmul_eq_zero_of_isIntegral_iff
+public import Theorems.Thm_PDivisibleGroup_CartierDuality_pair_pointMap_eq_one_of_forall_isNilpotent_of_isIntegral_iff
+public import Theorems.Thm_PDivisibleGroup_CartierDuality_mem_of_forall_pair_eq_one_and_exists_tateModule_forall_pair_eq_one
+public import Theorems.Thm_PDivisibleGroup_exists_nsmul_eq_of_forall_isNilpotent_cpointsProj_one_of_isIntegral_iff
+public import Theorems.Thm_PDivisibleGroup_CartierDuality_exists_points_tateModule_pairing_eq_pair
+public import Theorems.Thm_PDivisibleGroup_bijective_pointsMap_val_integralClosure_and_exists_tateModule_equiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_CartierDuality_nsmul_mem_and_eq_zero_and_exists_nsmul_eq_of_forall_pair_eq_one_of_isIntegral_iff
 attribute [-simp] HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul
 
@@ -632,7 +635,7 @@ theorem KerA.map (σ : Gal p) (σ' : O p R ≃ₐ[R] O p R) (hσ : Restricts p �
         (G'.pointMap (Ideal.Quotient.mkₐ R (Ideal.span {(p : O p R) ^ i})) w
           (G'.pointMap σ'.symm.toAlgHom w (liftO p G' y w))) := by
     refine Point.ext fun a => ?_
-    simp only [toAlgHom_pointMap, AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, mapModPow_mk]
+    simp only [toAlgHom_pointMap, AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk]
     change _ = Ideal.Quotient.mk _ (σ' (σ'.symm (Point.toAlgHom (liftO p G' y w) a)))
     rw [AlgEquiv.apply_symm_apply]
   change cv p D (G.cpointsMap σ'.toAlgHom Y) y i = 1

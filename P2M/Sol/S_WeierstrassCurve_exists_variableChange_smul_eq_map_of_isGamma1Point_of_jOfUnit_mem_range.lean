@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_ModularCurve_LevelNormalForm
-import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
-import Theorems.Thm_ModularCurve_IsGamma1Point_existsUnique_variableChange_isNormalForm
-import Theorems.Thm_WeierstrassCurve_exists_dvr_extension_variableChange_smul_eq_map_of_jOfUnit_mem_range
-import Theorems.Thm_ModularCurve_exists_map_eq_and_isGamma1Point_of_isGamma1Point_map
-import Theorems.Thm_ModularCurve_IsGamma1Point_variableChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_ModularCurve_LevelNormalForm
+public import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
+public import Theorems.Thm_ModularCurve_IsGamma1Point_existsUnique_variableChange_isNormalForm
+public import Theorems.Thm_WeierstrassCurve_exists_dvr_extension_variableChange_smul_eq_map_of_jOfUnit_mem_range
+public import Theorems.Thm_ModularCurve_exists_map_eq_and_isGamma1Point_of_isGamma1Point_map
+public import Theorems.Thm_ModularCurve_IsGamma1Point_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_smul_eq_map_of_isGamma1Point_of_jOfUnit_mem_range
 attribute [-instance] WeierstrassCurve.Generic.isElliptic_curve WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-simp] WeierstrassCurve.Generic.poly_map_classify WeierstrassCurve.Generic.poly_a₆ WeierstrassCurve.Generic.poly_a₁ WeierstrassCurve.Generic.classify_X WeierstrassCurve.Generic.coeffs_two WeierstrassCurve.Generic.coeffs_one WeierstrassCurve.Generic.curve_a₄ WeierstrassCurve.Generic.coeffs_three WeierstrassCurve.Generic.poly_a₄ WeierstrassCurve.Generic.poly_a₃ WeierstrassCurve.Generic.poly_a₂ WeierstrassCurve.Generic.coeffs_zero WeierstrassCurve.Generic.curve_a₂ WeierstrassCurve.Generic.coeffs_four WeierstrassCurve.Generic.curve_a₆ WeierstrassCurve.Generic.curve_a₁ WeierstrassCurve.Generic.curve_a₃ WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four WeierstrassCurve.Universal.coeff_halveX WeierstrassCurve.Universal.specialize_X_three WeierstrassCurve.Universal.specialize_X_zero compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one
@@ -48,17 +53,17 @@ theorem exists_eq_map_of_map_eq_map {R₀ K A' K' : Type*} [CommRing R₀] [Comm
     (hA'K : ∀ x : K, algebraMap K K' x ∈ Set.range (algebraMap A' K') → x ∈ Set.range (algebraMap R₀ K))
     (V : WeierstrassCurve K) (V' : WeierstrassCurve A') (h : V.map (algebraMap K K') = V'.map (algebraMap A' K')) :
     ∃ V₀ : WeierstrassCurve R₀, V = V₀.map (algebraMap R₀ K) := by
-  have h1 : algebraMap K K' V.a₁ = algebraMap A' K' V'.a₁ := by simpa [WeierstrassCurve.map] using congrArg WeierstrassCurve.a₁ h
-  have h2 : algebraMap K K' V.a₂ = algebraMap A' K' V'.a₂ := by simpa [WeierstrassCurve.map] using congrArg WeierstrassCurve.a₂ h
-  have h3 : algebraMap K K' V.a₃ = algebraMap A' K' V'.a₃ := by simpa [WeierstrassCurve.map] using congrArg WeierstrassCurve.a₃ h
-  have h4 : algebraMap K K' V.a₄ = algebraMap A' K' V'.a₄ := by simpa [WeierstrassCurve.map] using congrArg WeierstrassCurve.a₄ h
-  have h6 : algebraMap K K' V.a₆ = algebraMap A' K' V'.a₆ := by simpa [WeierstrassCurve.map] using congrArg WeierstrassCurve.a₆ h
+  have h1 : algebraMap K K' V.a₁ = algebraMap A' K' V'.a₁ := by simpa using congrArg WeierstrassCurve.a₁ h
+  have h2 : algebraMap K K' V.a₂ = algebraMap A' K' V'.a₂ := by simpa using congrArg WeierstrassCurve.a₂ h
+  have h3 : algebraMap K K' V.a₃ = algebraMap A' K' V'.a₃ := by simpa using congrArg WeierstrassCurve.a₃ h
+  have h4 : algebraMap K K' V.a₄ = algebraMap A' K' V'.a₄ := by simpa using congrArg WeierstrassCurve.a₄ h
+  have h6 : algebraMap K K' V.a₆ = algebraMap A' K' V'.a₆ := by simpa using congrArg WeierstrassCurve.a₆ h
   obtain ⟨b₁, hb₁⟩ := hA'K _ ⟨_, h1.symm⟩
   obtain ⟨b₂, hb₂⟩ := hA'K _ ⟨_, h2.symm⟩
   obtain ⟨b₃, hb₃⟩ := hA'K _ ⟨_, h3.symm⟩
   obtain ⟨b₄, hb₄⟩ := hA'K _ ⟨_, h4.symm⟩
   obtain ⟨b₆, hb₆⟩ := hA'K _ ⟨_, h6.symm⟩
-  exact ⟨⟨b₁, b₂, b₃, b₄, b₆⟩, by ext <;> simp [WeierstrassCurve.map, hb₁, hb₂, hb₃, hb₄, hb₆]⟩
+  exact ⟨⟨b₁, b₂, b₃, b₄, b₆⟩, by ext <;> simp [hb₁, hb₂, hb₃, hb₄, hb₆]⟩
 
 end WeierstrassCurve.GoodModelG1
 

@@ -1,8 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Mathlib.Analysis.MellinInversion
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_Converse_ArchDatumR_exists_lt_mellin_W_diagOne_ne_zero_of_weightZero_of_parity
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_Converse_ArchDatumR_exists_lt_mellin_W_diagOne_ne_zero_of_weightZero_of_parity
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

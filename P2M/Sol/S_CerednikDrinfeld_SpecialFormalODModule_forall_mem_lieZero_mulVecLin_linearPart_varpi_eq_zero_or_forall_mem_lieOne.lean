@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_forall_mem_lieZero_mulVecLin_linearPart_varpi_eq_zero_or_forall_mem_lieOne
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ theorem solution
     rw [linearPart_comp _ _ hcv, FormalODModule.act_natCast, MvFormalGroup.linearPart_nthSeries] at h
     rw [h]
     ext i i'
-    simp [Matrix.smul_apply, nsmul_eq_mul, CharP.cast_eq_zero k q]
+    simp [Matrix.smul_apply, nsmul_eq_mul]
 
   have hMA : ∀ a, MvFormalGroup.linearPart X.varpi * MvFormalGroup.linearPart (X.act a) =
       MvFormalGroup.linearPart (X.act (WittVector.frobenius a)) * MvFormalGroup.linearPart X.varpi := by
@@ -92,10 +98,9 @@ theorem solution
   have hmem : MvFormalGroup.linearPart X.varpi *ᵥ m₀ ∈ X.lieOne j := hmap0 m₀ hm₀
   have hne' : (⟨MvFormalGroup.linearPart X.varpi *ᵥ m₀, hmem⟩ : ↥(X.lieOne j)) ≠ 0 := by
     intro h0
-    exact hne₀ (by simpa using congrArg Subtype.val h0)
+    exact hne₀ (congrArg Subtype.val h0)
   obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' _ hne').1 hfin ⟨m₁, hm₁⟩
-  have hc' : c • (MvFormalGroup.linearPart X.varpi *ᵥ m₀) = m₁ := by
-    simpa using congrArg Subtype.val hc
+  have hc' : c • (MvFormalGroup.linearPart X.varpi *ᵥ m₀) = m₁ := congrArg Subtype.val hc
   apply hne₁
   rw [← hc', Matrix.mulVec_smul, Matrix.mulVec_mulVec, hMM, Matrix.zero_mulVec, smul_zero]
 

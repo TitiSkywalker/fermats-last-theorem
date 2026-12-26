@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
 
 set_option autoImplicit false
@@ -78,9 +84,8 @@ theorem det_P_ne_zero : (P F M b e).det ≠ 0 := by
   intro k
   have hk := congrFun hc k
   simp only [vecMul, dotProduct, P] at hk
-  simp only [LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply, AlgHom.toLinearMap_apply,
-    LinearMap.zero_apply, smul_eq_mul]
-  simpa [AlgEquiv.coe_algHom] using hk
+  simp only [LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply, LinearMap.zero_apply, smul_eq_mul]
+  simpa using hk
 
 variable (bR : Module.Basis (Fin n) R (R ⊗[F] M)) (hbR : ∀ i, bR i = 1 ⊗ₜ[F] b i)
 

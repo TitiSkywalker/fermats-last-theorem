@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_TwoGluedCurvesNodeUnitModule
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_isNodeUnitModule_one_unit
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_exists_isInvertible_isNodeUnitModule
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_nonempty_iso
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_pullback_baseChangeSnd
-import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_TwoGluedCurvesNodeUnitModule
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_isNodeUnitModule_one_unit
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_exists_isInvertible_isNodeUnitModule
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_nonempty_iso
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_pullback_baseChangeSnd
+public import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_fibrewiseAlgEquivZero
 attribute [-instance] PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left PresheafOfModules.InternalHom.presheaf_map_apply PresheafOfModules.InternalHom.curryFamily_app PresheafOfModules.InternalHom.add_app PresheafOfModules.InternalHom.smul_app PresheafOfModules.InternalHom.zero_app PresheafOfModules.ihomObj_map_val PresheafOfModules.ihomFunctor_map PresheafOfModules.InternalHom.restrict_app PresheafOfModules.InternalHom.postcomp_app PresheafOfModules.InternalHom.neg_app PresheafOfModules.curry'_app_val PresheafOfModules.InternalHom.presheaf_obj PresheafOfModules.ihomFunctor_obj PresheafOfModules.ihomObj_obj PresheafOfModules.InternalHom.sub_app PresheafOfModules.ihomMap_app_val SheafOfModules.tensorUnit_eq AlgebraicGeometry.Scheme.Modules.tensorUnit_eq AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ
@@ -76,7 +80,7 @@ theorem exists_point_of_units (w : Fin n → Γ(Spec (CommRingCat.of k'), ⊤)ˣ
     rw [appTop_ΓSpecIso_inv]
     change (Scheme.ΓSpecIso (CommRingCat.of k')).inv (φ _) = _
     simp only [φ, AddMonoidAlgebra.lift_of, m, MonoidHom.coe_comp, Function.comp_apply, unitsMonoidHom_single,
-      Units.coeHom_apply, w', Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+      Units.coeHom_apply, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
     first | rfl | exact Iso.hom_inv_id_apply (C := CommRingCat) _ _
 
 end torus
@@ -101,7 +105,7 @@ theorem square {κ : Type u} [Field κ] {X : Scheme.{u}} (x : X ⟶ Spec (.of κ
   · simp only [Category.assoc, baseChangeSnd, pullback.lift_fst, Category.comp_id, pullbackLeftPullbackSndIso_hom_fst,
       pullback.lift_fst_assoc]
   · simp only [Category.assoc, baseChangeSnd, pullback.lift_snd, pullbackLeftPullbackSndIso_hom_snd,
-      pullbackLeftPullbackSndIso_hom_snd_assoc, pullback.lift_snd_assoc]
+      pullbackLeftPullbackSndIso_hom_snd_assoc]
 
 theorem fst_eq {κ : Type u} [Field κ] {X : Scheme.{u}} (x : X ⟶ Spec (.of κ))
     {k' : Type u} [Field k'] (t₁ : Spec (.of k') ⟶ Spec (.of κ)) :
@@ -111,7 +115,7 @@ theorem fst_eq {κ : Type u} [Field κ] {X : Scheme.{u}} (x : X ⟶ Spec (.of κ
   apply pullback.hom_ext
   · simp only [Category.assoc, baseChangeSnd, pullback.lift_fst, Category.comp_id, pullbackLeftPullbackSndIso_hom_fst]
   · simp only [Category.assoc, baseChangeSnd, pullback.lift_snd, pullbackLeftPullbackSndIso_hom_snd_assoc,
-      pullback.condition, Category.comp_id, pullbackLeftPullbackSndIso_hom_snd]
+      pullback.condition, pullbackLeftPullbackSndIso_hom_snd]
 
 end AlgebraicGeometry.TwoGluedCurves.AlgEquivAux
 

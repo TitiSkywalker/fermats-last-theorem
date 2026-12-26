@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coeff_two_mul_tateUnivY_add_tateUnivX
 
 set_option autoImplicit false
@@ -14,7 +20,7 @@ abbrev R2 := MvPowerSeries (Fin 2) ℤ
 def wt (e : Fin 2 →₀ ℕ) : ℤ := (e 0 : ℤ) - (e 1 : ℤ)
 
 theorem wt_single (i k : ℕ) : wt (Finsupp.single 0 i + Finsupp.single 1 k) = (i : ℤ) - k := by
-  simp [wt, Finsupp.add_apply, Finsupp.single_apply]
+  simp [wt, Finsupp.add_apply]
 
 def D (f : R2) : R2 := fun e => wt e * MvPowerSeries.coeff e f
 
@@ -37,7 +43,7 @@ theorem two_mul_Y_add_X : 2 * tateUnivY + tateUnivX = D tateUnivX := by
   rw [map_add, coeff_two_mul, coeff_D, tateUnivX_apply, tateUnivY_apply]
   by_cases h : e 0 = e 1
   · rw [if_pos h, if_pos h]
-    simp only [wt, h, sub_self, zero_mul]
+    simp only [wt, h, sub_self]
     ring
   · rw [if_neg h, if_neg h]
     by_cases hlt : e 1 < e 0

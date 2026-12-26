@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.NumberField.Ideal.Asymptotics
-import P2M.Util
-import P2M.Sol.S_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
+module
+public import Mathlib.NumberTheory.NumberField.Ideal.Asymptotics
+public import P2M.Util
+public import P2M.Sol.S_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField IsDedekindDomain
 open scoped ENNReal

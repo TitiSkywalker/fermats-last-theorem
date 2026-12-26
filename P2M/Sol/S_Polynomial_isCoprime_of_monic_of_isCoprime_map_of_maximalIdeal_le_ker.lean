@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_isCoprime_of_monic_of_isCoprime_map_of_maximalIdeal_le_ker
 set_option autoImplicit false
 
@@ -24,7 +30,7 @@ private theorem isCoprime_of_monic_of_isCoprime_map_residue
     have h0 : e.map (IsLocalRing.residue R) = 0 := by
       simp only [he, Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_one, hAB, sub_self]
     have := congrArg (fun p => p.coeff i) h0
-    simpa [Polynomial.coeff_map, IsLocalRing.residue_eq_zero_iff] using this
+    simpa [Polynomial.coeff_map] using this
   have hemem : e ∈ (IsLocalRing.maximalIdeal R).map (Polynomial.C : R →+* R[X]) :=
     Ideal.mem_map_C_iff.mpr hecoeff
 
@@ -37,7 +43,7 @@ private theorem isCoprime_of_monic_of_isCoprime_map_residue
       have : AdjoinRoot.mk f (a * f + b * g - e) = 1 := by
         simp [he]
       rw [← this]
-      simp [map_sub, map_add, map_mul, AdjoinRoot.mk_self]
+      simp [map_sub, map_add, map_mul]
     have hs : s = s * AdjoinRoot.mk f b * AdjoinRoot.mk f g - s * AdjoinRoot.mk f e := by
       calc s = s * 1 := (mul_one s).symm
         _ = _ := by rw [h1]; ring

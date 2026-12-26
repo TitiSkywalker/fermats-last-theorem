@@ -1,43 +1,24 @@
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
-import Theorems.Thm_ModularCurve_coeffEmb_jq
-import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Theorems.Thm_ModularCurve_coeff_jqModC_pow_of_lt
-import Theorems.Thm_ModularCurve_exists_phiIrreducible
-import Theorems.Thm_ModularCurve_PhiGen_aeval_jq_intCoeffs_descent
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_functionFieldGeneration
-import Theorems.Thm_ModularCurve_functionFieldGeneration_iff_full_eq
-import Theorems.Thm_ModularCurve_minpoly_jqN_eq_toAdjoin
-import Theorems.Thm_ModularCurve_minpoly_jqN_map_eq_prod_slots
-import Theorems.Thm_ModularCurve_phiIrreducible_all
-import Theorems.Thm_ModularCurve_pow_char_eq_map_frobenius_qExpand
-import Theorems.Thm_ModularCurve_transcendental_jq
-import Mathlib.Algebra.CharP.Algebra
-import Mathlib.Algebra.CharP.Quotient
-import Mathlib.Algebra.Group.Int.Units
-import Mathlib.FieldTheory.Extension
-import Mathlib.FieldTheory.Normal.Basic
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.RingTheory.Polynomial.ScaleRoots
-import Mathlib.RingTheory.Polynomial.Vieta
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
+public import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
+public import Theorems.Thm_ModularCurve_coeffEmb_jq
+public import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
+public import Theorems.Thm_ModularCurve_coeff_jqModC_pow_of_lt
+public import Theorems.Thm_ModularCurve_exists_phiIrreducible
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_functionFieldGeneration
+public import Theorems.Thm_ModularCurve_minpoly_jqN_eq_toAdjoin
+public import Theorems.Thm_ModularCurve_phiIrreducible_all
+public import Theorems.Thm_ModularCurve_pow_char_eq_map_frobenius_qExpand
+public import Mathlib.Algebra.CharP.Quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_kroneckerPairIntegral
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -221,7 +202,7 @@ private theorem exists_multiset_minpoly_map_eq_prod_of_mem_adjoin
     have h1 : IsAlgebraic k (⟨C, hC⟩ : IntermediateField.adjoin k ({θ} : Set L)) :=
       halg.isAlgebraic _
     have h3 := h1.isIntegral.map (IntermediateField.adjoin k ({θ} : Set L)).val
-    simpa using h3
+    exact h3
   have hCsplits : ((minpoly k C).map (algebraMap k Ω)).Splits :=
     IntermediateField.splits_of_mem_adjoin k L hK hC
   have hmono : ((minpoly k C).map (algebraMap k Ω)).Monic :=
@@ -252,7 +233,7 @@ private theorem coeff_multiset_sum {R : Type*} [CommRing R]
     s.sum.coeff k = (s.map fun A => A.coeff k).sum := by
   induction s using Multiset.induction with
   | empty => simp
-  | cons a t ih => simp [Multiset.sum_cons, HahnSeries.coeff_add, ih]
+  | cons a t ih => simp [Multiset.sum_cons, ih]
 
 private theorem pow_card_dvd_coeff_multiset_prod {R : Type*} [CommRing R] {r : R}
     {t : Multiset (LaurentSeries R)} (h : ∀ A ∈ t, ∀ k : ℤ, r ∣ A.coeff k) (k : ℤ) :
@@ -1148,7 +1129,7 @@ private theorem subMaster
   have hkC : IsIntegral (↥ℚ⟮jq⟯) C := by
     have h1 := (halg.isAlgebraic ⟨C, hC⟩).isIntegral.map
       (IntermediateField.adjoin ℚ⟮jq⟯ ({jqN (N * ℓ)} : Set (LaurentSeries ℚ))).val
-    simpa using h1
+    exact h1
   set d := (minpoly (↥ℚ⟮jq⟯) C).natDegree with hd
 
   obtain ⟨m, hfac, hτs⟩ := S2 hC
@@ -1310,11 +1291,11 @@ private theorem subMaster
         have h2 := (minpoly.monic hkC).coeff_natDegree
         rwa [← hd, ← hi] at h2
       rw [h1]
-      simpa using isIntegral_one
+      exact isIntegral_one
     · have h0' : (minpoly (↥ℚ⟮jq⟯) C).coeff i = 0 :=
         Polynomial.coeff_eq_zero_of_natDegree_lt (by rwa [hd] at hi)
       rw [h0']
-      simpa using isIntegral_zero
+      exact isIntegral_zero
 
   have hdvd_coeff : ∀ i < d, ∀ g : ℤ,
       ∃ z : ℤ, (((minpoly (↥ℚ⟮jq⟯) C).coeff i : ↥ℚ⟮jq⟯) : LaurentSeries ℚ).coeff g
@@ -1458,7 +1439,7 @@ private theorem subMaster
               * evalAtJ (Sz k) := by
         rw [map_mul, Polynomial.aeval_C, hevalcast]
       rw [hval, hP k, hSz k hk, hrhs]
-      simp [map_mul, map_pow]
+      simp [map_mul]
     · rw [if_pos hk, if_neg (by simp [hk]), add_zero, map_one]
       have h1 : (minpoly (↥ℚ⟮jq⟯) C).coeff k = 1 := by
         have h2 := (minpoly.monic hkC).coeff_natDegree

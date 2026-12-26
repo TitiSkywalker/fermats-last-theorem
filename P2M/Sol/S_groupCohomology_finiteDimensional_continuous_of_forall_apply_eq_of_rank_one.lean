@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Definitions.Def_GroupCohomology_ContinuousH1
-import Theorems.Thm_groupCohomology_finiteDimensional_continuous_of_shortExact
-import Theorems.Thm_Rep_exists_devissage_of_not_simple
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Theorems.Thm_groupCohomology_finiteDimensional_continuous_of_shortExact
+public import Theorems.Thm_Rep_exists_devissage_of_not_simple
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finiteDimensional_continuous_of_forall_apply_eq_of_rank_one
 
 set_option autoImplicit false

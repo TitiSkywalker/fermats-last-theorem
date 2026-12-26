@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_modularForm_eq_const_and_eq_zero_of_isCompact
 
 set_option autoImplicit false
@@ -54,7 +60,7 @@ theorem convex_U : Convex ℝ U := by
   rcases ha.eq_or_lt with rfl | ha'
   · simp only [zero_add] at hab; subst hab; (simp at hy ⊢; exact hy)
   · have : 0 ≤ b * y.im := mul_nonneg hb hy.le
-    nlinarith [mul_pos ha' hx]
+    linarith [mul_pos ha' hx]
 
 omit [Γ.HasDetOne] in
 theorem differentiableOn_comp_ofComplex (f : ModularForm Γ k) :
@@ -140,7 +146,7 @@ theorem solution
     have hkey : ∀ z ∈ U, 4 * z.im * y₀ ≤ ‖z - w‖ ^ 2 := by
       intro z hz
       rw [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im, hw_im]
-      nlinarith [sq_nonneg (z.re - w.re), sq_nonneg (z.im - y₀)]
+      linarith [sq_nonneg (z.re - w.re), sq_nonneg (z.im - y₀)]
 
     set c2 : ℝ := M / (4 * y₀) ^ n with hc2
     have hG_le : ∀ z ∈ U, ‖G z‖ ^ 2 ≤ c2 := by

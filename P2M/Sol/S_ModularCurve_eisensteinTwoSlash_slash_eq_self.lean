@@ -1,13 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.SlashActions
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Abel
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eisensteinTwoSlash_slash_eq_self
 set_option autoImplicit false
 open UpperHalfPlane Matrix MatrixGroups
@@ -93,7 +92,7 @@ private theorem ModularCurve.eisensteinTwoSlash_slash_eq_self (p : ℕ) [NeZero 
     rw [hval]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Int.ediv_mul_cancel hc, mul_comm]
+      simp [Matrix.mul_apply, Int.ediv_mul_cancel hc, mul_comm]
   have hconj := S09RD.heckeDiag_mul_mapGL p hp γ₀ γ' hZ
   rw [S09RD.sub_slash, ← SlashAction.slash_mul, hconj, SlashAction.slash_mul,
     S09RD.slash_mapGL, S09RD.slash_mapGL,

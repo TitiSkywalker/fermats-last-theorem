@@ -1,20 +1,23 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicHeight
-import Theorems.Thm_AutomorphicForm_exists_continuous_iwasawa_weyl_unipotent
-import Theorems.Thm_AutomorphicForm_exists_pos_eventually_le_sub_one_half_mul_setIntegral_adelicHeight_weyl_unipotent_rpow
-import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
-import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import Theorems.Thm_AutomorphicForm_exists_apply_weylInv_mul_unipotentGL2_ne_zero_of_isInducedSection_of_isKfSmooth
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_AdelicHeight
+public import Theorems.Thm_AutomorphicForm_exists_continuous_iwasawa_weyl_unipotent
+public import Theorems.Thm_AutomorphicForm_exists_pos_eventually_le_sub_one_half_mul_setIntegral_adelicHeight_weyl_unipotent_rpow
+public import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
+public import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+public import Theorems.Thm_AutomorphicForm_exists_apply_weylInv_mul_unipotentGL2_ne_zero_of_isInducedSection_of_isKfSmooth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_pos_eventually_le_re_sub_one_half_mul_weylIntertwiningIntegral_one_of_nonneg_of_isArchKFinite_family
 attribute [-instance] instCountableOfNumberField_definitions FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec LanglandsTunnell.TateLocal.conductorExponentAt_one NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
@@ -95,7 +98,7 @@ theorem exists_finset_fixing (φ₀ : AdelicGL2 (𝓞 F) F → ℂ) (hsm : IsKfS
     refine ⟨S ∪ S', fun k hk v hv => hk v (Finset.mem_union_left _ hv), fun k hk v hv => hk v (Finset.mem_union_right _ hv)⟩
   have hst : (Cpt F ∩ Vᶜ) ∩ ⋂ S, t S = ∅ := by
     ext k
-    simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_compl_iff, Set.mem_empty_iff_false, iff_false, not_and]
+    simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_empty_iff_false, iff_false, not_and]
     intro hk hall
     apply hk.2
     have : k = 1 := by
@@ -212,7 +215,7 @@ theorem continuous_unipotentGL2 :
     Continuous (fun y : AdeleRing (𝓞 F) F => (unipotentGL2 y : AdelicGL2 (𝓞 F) F)) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_pi fun i => continuous_pi fun j => ?_
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · have : ∀ y : AdeleRing (𝓞 F) F, (↑((unipotentGL2 y : AdelicGL2 (𝓞 F) F)⁻¹) :
         Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) = !![1, -y; 0, 1] := fun y => rfl
     simp_rw [this]
@@ -290,7 +293,7 @@ theorem main :
     have him : (φ (1 / 2) (κ x₀)).im = 0 := (hpos (κ x₀) (hκK x₀).1 (hκK x₀).2).2
     rcases (hψ₀nn x₀).lt_or_eq with h | h
     · exact h
-    · exfalso; apply hne; exact Complex.ext (by simpa [hψ₀] using h.symm) (by simpa using him)
+    · exfalso; apply hne; exact Complex.ext (by simpa [hψ₀] using h.symm) (him)
   set δ₀ : ℝ := ψ₀ x₀ / 4 with hδ₀
   have hδ₀pos : 0 < δ₀ := by positivity
   obtain ⟨U, U₀, hU, hU₀o, hU₀ne, hcyl⟩ := exists_cylinder F S₂ ψ₀ hψ₀c hψ₀loc x₀ δ₀ hδ₀pos.le (by rw [hδ₀]; linarith)
@@ -320,11 +323,11 @@ theorem main :
   have hunif := eventually_norm_sub_lt F φ hφjc (isCompact_adelicMaximalCompact F) ε hεpos
   filter_upwards [hmass, nhdsWithin_le_nhds hunif, self_mem_nhdsWithin] with σ hσmass hσunif hσgt
   rw [Set.mem_Ioi] at hσgt
-  have hσre : (1 / 2 : ℝ) < ((σ : ℂ)).re := by simpa using hσgt
+  have hσre : (1 / 2 : ℝ) < ((σ : ℂ)).re := hσgt
 
   have hIφ : Integrable (fun x => φ (σ : ℂ) ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 x)) (adelicAddHaar (𝓞 F) F) := by
     have := hint (σ : ℂ) hσre (φ σ) (hφ σ) (hφc σ) 1
-    simpa [mul_one] using this
+    simpa using this
   set hσ : AdeleRing (𝓞 F) F → ℝ := fun x => Hf x ^ (σ + 1 / 2) with hhσ
   have hcpow : ∀ x, ((Hf x : ℝ) : ℂ) ^ ((σ : ℂ) + 1 / 2) = ((hσ x : ℝ) : ℂ) := by
     intro x
@@ -338,7 +341,7 @@ theorem main :
     have h2 : Integrable (fun x => ((hσ x : ℝ) : ℂ)) (adelicAddHaar (𝓞 F) F) := by
       refine this.congr (Filter.Eventually.of_forall fun x => ?_)
       simp only [mul_one]; exact hcpow x
-    simpa using h2.re
+    exact h2.re
 
   have hψσ : ∀ x, (φ (σ : ℂ) ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 x)).re = hσ x * (φ (σ : ℂ) (κ x)).re := by
     intro x
@@ -383,7 +386,7 @@ theorem main :
       mul_le_mul_of_nonneg_left hm0 hδ₀pos.le
     have h3 : ε * ((σ - 1 / 2) * ∫ x, hσ x ∂(adelicAddHaar (𝓞 F) F)) ≤ ε * |m₁| :=
       mul_le_mul_of_nonneg_left (hm1.trans (le_abs_self m₁)) hεpos.le
-    nlinarith
+    linarith
 
   have hsc : (((σ : ℂ) - 1 / 2) * weylIntertwiningIntegral (𝓞 F) F (adelicAddHaar (𝓞 F) F) (φ (σ : ℂ)) 1).re =
       (σ - 1 / 2) * (weylIntertwiningIntegral (𝓞 F) F (adelicAddHaar (𝓞 F) F) (φ (σ : ℂ)) 1).re := by

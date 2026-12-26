@@ -1,10 +1,14 @@
-import Definitions.Def_GaloisRep_DeformationCondition
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRep_tangentFinite_of_uniform_level
-import Theorems.Thm_AlgebraicClosure_exists_uniform_level_of_characters_unramified_outside
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_DeformationCondition
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_tangentFinite_of_uniform_level
+public import Theorems.Thm_AlgebraicClosure_exists_uniform_level_of_characters_unramified_outside
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_tangentFinite_unramifiedOutside
 
 set_option autoImplicit false

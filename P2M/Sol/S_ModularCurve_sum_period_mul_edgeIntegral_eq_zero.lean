@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodLattice
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import Theorems.Thm_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt
-import Theorems.Thm_ModularCurve_gammaFundamentalSet_boundary_sidePairing_of_slash_eq_add
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
-import Theorems.Thm_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import Theorems.Thm_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt
+public import Theorems.Thm_ModularCurve_gammaFundamentalSet_boundary_sidePairing_of_slash_eq_add
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
+public import Theorems.Thm_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_sum_period_mul_edgeIntegral_eq_zero
 
 noncomputable section
@@ -161,7 +166,7 @@ theorem decay_weaken {φ : ℂ → ℂ} {a c δ C : ℝ} (hC : 0 ≤ C) (hδ : �
   intro z hz
   refine (h z hz).trans ?_
   gcongr
-  nlinarith [ha.trans hz]
+  linarith [ha.trans hz]
 
 theorem deriv_slashC_decay {a : ℝ} (ha : 0 < a) :
     ∃ c > 0, ∃ C, 0 ≤ C ∧ ∀ z : ℂ, a ≤ z.im →
@@ -267,7 +272,7 @@ theorem continuous_D : Continuous fun p : ℂ × ℂ => D p.1 p.2 :=
   (continuous_fst.smul continuous_const).add (continuous_snd.smul continuous_const)
 
 theorem I_smul_D_sub (a b : ℂ) : Complex.I • D a b 1 - D a b Complex.I = 2 * Complex.I * b := by
-  simp only [D_apply, smul_eq_mul, map_one, Complex.conj_I]
+  simp only [D_apply, map_one, Complex.conj_I]
   ring
 
 theorem hasFDerivAt_mul_holo {V₀ G : ℂ → ℂ} {z K G' : ℂ} (hV : HasDerivAt V₀ K z)
@@ -462,7 +467,7 @@ theorem cχ_coe (γ : CongruenceSubgroup.Gamma0 N) : cχ N k γ = ModularCurve.p
 theorem g_smul {γ : SL(2, ℤ)} (hγ : γ ∈ CongruenceSubgroup.Gamma0 N) (τ : ℍ) :
     g (γ • τ) = denom (γ : GL (Fin 2) ℝ) τ ^ 2 * g τ := by
   have := SlashInvariantForm.slash_action_eqn_SL'' g hγ τ
-  simpa using this
+  exact this
 
 variable (hU : ModularCurve.HasEquivariantPrimitive N k U)
 include hU

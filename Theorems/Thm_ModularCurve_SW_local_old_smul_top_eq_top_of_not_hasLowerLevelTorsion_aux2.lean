@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_ToricMonodromyPart
-import Definitions.Def_ModularCurve_ToricDescentData
-import Definitions.Def_ModularCurve_ComponentGroupHecke
-import Definitions.Def_ModularCurve_SSDegeneracyHecke
-import Definitions.Def_ModularCurve_MazurPrincipleCore
-import P2M.Util
-import P2M.Sol.S_ModularCurve_SW_local_old_smul_top_eq_top_of_not_hasLowerLevelTorsion_aux2
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ModularCurve_ToricMonodromyPart
+public import Definitions.Def_ModularCurve_ToricDescentData
+public import Definitions.Def_ModularCurve_ComponentGroupHecke
+public import Definitions.Def_ModularCurve_SSDegeneracyHecke
+public import P2M.Sol.S_ModularCurve_SW_local_old_smul_top_eq_top_of_not_hasLowerLevelTorsion_aux2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open ModularCurve

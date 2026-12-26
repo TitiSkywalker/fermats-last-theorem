@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringLink
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringLink
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_linkMatrix_mul_inv
 set_option autoImplicit false
 
@@ -46,7 +51,7 @@ theorem M_mul_Minv : (Matrix.of (M ht hst)) * (Matrix.of (Minv hs hst)) = 1 := b
   set l : Fin r →₀ K := Finsupp.equivFunOnFinite.symm (fun k => ∑ j, M ht hst i j * Minv hs hst j k) with hl
   have hcomb : Finsupp.linearCombination K s l = s i := by
     rw [Finsupp.linearCombination_apply, Finsupp.sum_fintype _ _ (fun j => zero_smul K (s j))]
-    simp only [hl, Finsupp.coe_equivFunOnFinite_symm]
+    simp only [hl]
     calc ∑ k, (∑ j, M ht hst i j * Minv hs hst j k) • s k
         = ∑ j, M ht hst i j • ∑ k, Minv hs hst j k • s k := by
           simp_rw [Finset.sum_smul, mul_smul, Finset.smul_sum]

@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_ModularEquationQ
-import Definitions.Def_ModularCurve_PrimCosetReps
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_ModularPolynomialData_map_adjoin_jqNModC_eq_cosetTwoVarPoly
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_ModularEquationQ
+public import Definitions.Def_ModularCurve_PrimCosetReps
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_map_adjoin_jqNModC_eq_cosetTwoVarPoly
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_relfinrank_sup_adjoin_qExpand_jqModC_eq_one_or_eq_add_one
 attribute [-instance] AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply AlgebraicCurve.Place.mk.injEq AlgebraicCurve.Divisor.degree_single AlgebraicCurve.Divisor.smul_single AlgebraicCurve.Place.smul_toValuationSubring AlgebraicCurve.Place.heightOneSpectrum_asIdeal AlgebraicCurve.Place.coe_algebraMap AlgebraicCurve.Place.ord_one AlgebraicCurve.Place.coe_smulRingEquiv_apply AlgebraicCurve.Pic0.coe_degZeroSMulHom AlgebraicCurve.Place.deg_smul AlgebraicCurve.Pic0.mk_zero AlgebraicCurve.Place.mk.sizeOf_spec AlgebraicCurve.Divisor.degree_smul AlgebraicCurve.Pic0.mk_add AlgebraicCurve.Place.ord_zero AlgebraicCurve.Place.ofHeightOneSpectrum_toValuationSubring ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -105,7 +109,7 @@ theorem core (hζ : IsPrimitiveRoot ζ ℓ) (g : Polynomial (LaurentSeries L)) (
     have hall : ∀ k, g.IsRoot (Rram L ζ (c₀ + k)) := by
       intro k
       induction k with
-      | zero => simpa using hc₀
+      | zero => exact hc₀
       | succ k ih => rw [← add_assoc, ← hshift]; exact hstab _ ih
     have hper : ∀ n m, Rram L ζ (n + ℓ * m) = Rram L ζ n := by
       intro n m
@@ -158,7 +162,7 @@ theorem core (hζ : IsPrimitiveRoot ζ ℓ) (g : Polynomial (LaurentSeries L)) (
       · exact absurd ((Polynomial.mem_roots g0).mp hr) (hram c)
     have hle : g.roots ≤ {Runr L ℓ} :=
       (Multiset.le_iff_subset (Polynomial.nodup_roots gsep)).mpr (fun r hr => Multiset.mem_singleton.mpr (hsub r hr))
-    have hcard : g.roots.card ≤ 1 := by simpa using Multiset.card_le_card hle
+    have hcard : g.roots.card ≤ 1 := Multiset.card_le_card hle
     have hpos : 0 < g.roots.card :=
       Multiset.card_pos_iff_exists_mem.mpr ⟨_, (Polynomial.mem_roots g0).mpr hroot⟩
     rw [Polynomial.Splits.natDegree_eq_card_roots gsplit]

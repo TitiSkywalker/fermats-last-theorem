@@ -1,11 +1,12 @@
-import Theorems.Thm_LT_TwistedNorm_sigmaConjClasses_mk_eq_of_normClassMap_eq_mk_of_mem_ellipticCell
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Mathlib.RingTheory.Norm.Basic
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Data.Complex.Basic
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
-import P2M.Util
+module
+public import Theorems.Thm_LT_TwistedNorm_sigmaConjClasses_mk_eq_of_normClassMap_eq_mk_of_mem_ellipticCell
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_TwistedNorm_finsum_inv_card_mul_eq_finsum_inv_card_mul_of_normClassMap_eq_of_mem_ellipticCell
 
 set_option autoImplicit false
@@ -47,7 +48,7 @@ theorem scalar_mul_mem_ellipticCell (a : Kˣ) {γ : GL (Fin 2) K}
       (a : K) • (γ : Matrix (Fin 2) (Fin 2) K) := by
     rw [Units.val_mul, Matrix.GeneralLinearGroup.coe_scalar]
     ext i j
-    simp [Matrix.diagonal_mul]
+    simp
   rw [hval] at hr
   rw [Polynomial.IsRoot, Matrix.charpoly_fin_two] at hr ⊢
   simp only [Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X,
@@ -95,10 +96,10 @@ theorem sq_eq_one_of_mem_stab {γ₀ : GL (Fin 2) K} {a : Kˣ} (ha : a ∈ stab 
   have h1 : a ^ 2 = 1 := mul_right_cancel (hdet.trans (one_mul _).symm)
   have h2 : (a : K) ^ 2 = 1 := by
     have := congrArg Units.val h1
-    simpa using this
+    exact this
   rcases sq_eq_one_iff.mp h2 with h | h
-  · left; exact Units.ext (by simpa using h)
-  · right; exact Units.ext (by simpa using h)
+  · left; exact Units.ext (h)
+  · right; exact Units.ext (h)
 
 theorem stab_finite (γ₀ : GL (Fin 2) K) : (stab γ₀ : Set Kˣ).Finite :=
   ((Set.finite_singleton (-1 : Kˣ)).insert 1).subset fun a ha => by
@@ -162,7 +163,7 @@ theorem map_algebraMap_scalar_norm (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgro
   · subst hij
     simp only [Matrix.scalar_apply, Matrix.diagonal_apply_eq, Units.coe_map]
     rw [coe_sigmaNormPow_units_eq_algebraMap_norm hgen u]
-  · simp [hij, Matrix.scalar_apply]
+  · simp [hij]
 
 theorem isNormRep_scalar_mul (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ)
     {γ : GL (Fin 2) F} {δ : GL (Fin 2) L} (h : IsNormRep σ γ δ) (u : Lˣ) :
@@ -256,12 +257,12 @@ theorem mk_eq_mk_of_nu_eq (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpower
   haveI : IsCyclic (L ≃ₐ[K] L) := ⟨⟨σ, hgen⟩⟩
   have h1 : Algebra.norm K (((u⁻¹ * u' : Lˣ)) : L) = 1 := by
     have := congrArg (fun x : Kˣ => (x : K)) (show nu K L (u⁻¹ * u') = 1 by rw [map_mul, map_inv, h, inv_mul_cancel])
-    simpa only [Units.coe_map, MonoidHom.coe_coe, Units.val_one] using this
+    simpa only [Units.coe_map, Units.val_one] using this
   obtain ⟨y, hy⟩ := groupCohomology.exists_div_of_norm_eq_one hgen h1
   refine QuotientGroup.eq.mpr ⟨y⁻¹, Units.ext ?_⟩
   rw [coe_R_apply, ← hy]
   have hy0 : (y : L) ≠ 0 := y.ne_zero
-  have hσy0 : σ (y : L) ≠ 0 := by simp [hy0]
+  have hσy0 : σ (y : L) ≠ 0 := by simp
   rw [Units.val_inv_eq_inv_val, map_inv₀]
   field_simp
 
@@ -365,7 +366,7 @@ theorem finsum_comp_eq_card_smul_finsum {α β : Type*} (π : α → β) (hπ : 
     have hbsupp' : g b ≠ 0 := hbsupp
     have hset : (sA.filter fun a => π a = b) = (hfibfin b).toFinset := by
       ext a
-      simp only [Finset.mem_filter, Set.Finite.mem_toFinset, Set.mem_preimage, Set.mem_singleton_iff, hsA,
+      simp only [Finset.mem_filter, Set.Finite.mem_toFinset, Set.mem_preimage, hsA,
         Function.mem_support, Function.comp_apply]
       constructor
       · exact fun h => h.2
@@ -539,7 +540,7 @@ theorem main (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
           rw [Set.inter_eq_right.mpr hsupp2, Set.univ_inter]
       _ = ∑ᶠ c, (m₀ : ℂ)⁻¹ * Φ₂ c := by rw [finsum_mem_inter_support, finsum_mem_univ]
 
-  let Φ₁ : Kˣ ⧸ N → ℂ := fun q => Φ₂ (QuotientGroup.map N SN (MonoidHom.id Kˣ) (by simpa using hNSN) q)
+  let Φ₁ : Kˣ ⧸ N → ℂ := fun q => Φ₂ (QuotientGroup.map N SN (MonoidHom.id Kˣ) (hNSN) q)
   have hΦ₁ : ∀ a : Kˣ, Φ₁ (QuotientGroup.mk a) = Φ a := by
     intro a
     show Φ₂ (QuotientGroup.map N SN (MonoidHom.id Kˣ) _ (QuotientGroup.mk a)) = Φ a
@@ -570,7 +571,7 @@ theorem main (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
     rw [finsum_mem_univ] at key
     exact key
 
-  set π : Kˣ ⧸ N →* Kˣ ⧸ SN := QuotientGroup.map N SN (MonoidHom.id Kˣ) (by simpa using hNSN) with hπ
+  set π : Kˣ ⧸ N →* Kˣ ⧸ SN := QuotientGroup.map N SN (MonoidHom.id Kˣ) (hNSN) with hπ
   have hπsurj : Function.Surjective π := by
     intro c
     induction c using QuotientGroup.induction_on with

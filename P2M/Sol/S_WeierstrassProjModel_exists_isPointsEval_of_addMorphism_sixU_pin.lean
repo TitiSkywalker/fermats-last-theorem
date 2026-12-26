@@ -1,10 +1,13 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_kw_a2_pin_map_mul_of_ne
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_kw_a2_pin_map_mul_of_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_exists_isPointsEval_of_addMorphism_sixU_pin
 
 set_option autoImplicit false
@@ -755,7 +758,7 @@ theorem kw_lrApt_WF_map_σ (σ : L ≃ₐ[K] L) :
     (W_L).map σ.toAlgHom.toRingHom = W_L := by
   have h : ∀ r : R, σ.toAlgHom.toRingHom (algebraMap R L r) = algebraMap R L r := fun r => by
     show σ _ = _; rw [IsScalarTower.algebraMap_apply R K L]; exact σ.commutes _
-  ext <;> simp only [WeierstrassCurve.map, WeierstrassCurve.baseChange, kw_lrApt_WF] <;>
+  ext <;> simp only [WeierstrassCurve.map, kw_lrApt_WF] <;>
     exact h _
 
 theorem kw_lrApt_nonsingular_map_σ (σ : L ≃ₐ[K] L) (P : Fin 3 → L) :
@@ -777,7 +780,7 @@ theorem kw_lrApt_toAffine_map_comp (σ : L ≃ₐ[K] L) (P : Fin 3 → L)
         (show (σ ∘ P) 2 = 0 by simp only [Function.comp_apply, hz, map_zero]),
       (Affine.Point.map σ.toAlgHom).map_zero]
   · have hz' : (σ ∘ P) 2 ≠ 0 :=
-      fun h => hz (hσinj (by simpa using h.trans (map_zero σ).symm))
+      fun h => hz (hσinj (h.trans (map_zero σ).symm))
     have hPσ : (W_L).Nonsingular (σ ∘ P) := (kw_lrApt_nonsingular_map_σ W L σ P).mpr hP
     have hx : (σ ∘ P) 0 / (σ ∘ P) 2 = σ.toAlgHom (P 0 / P 2) := by
       simp only [Function.comp_apply, map_div₀]; rfl
@@ -944,7 +947,7 @@ theorem kw_pinpe_toPointClass_precomp_ext (ι : F →ₐ[R] L)
 theorem kw_pinpe_WF_map_ext (ι : F →ₐ[R] L) :
     (kw_lrApt_WF W F).map ι.toRingHom = kw_lrApt_WF W L := by
   have h : ∀ r : R, ι.toRingHom (algebraMap R F r) = algebraMap R L r := fun r => ι.commutes r
-  ext <;> simp only [WeierstrassCurve.map, WeierstrassCurve.baseChange, kw_lrApt_WF] <;>
+  ext <;> simp only [WeierstrassCurve.baseChange, kw_lrApt_WF] <;>
     exact h _
 
 theorem kw_pinpe_nonsingular_map_ext (ι : F →ₐ[R] L) (P : Fin 3 → F) :
@@ -965,7 +968,7 @@ theorem kw_pinpe_toAffine_map_comp_ext [DecidableEq F] [DecidableEq L] (ι : F �
         (show (ι ∘ P) 2 = 0 by simp only [Function.comp_apply, hz, map_zero]),
       (Affine.Point.map ι).map_zero]
   · have hz' : (ι ∘ P) 2 ≠ 0 :=
-      fun h => hz (hinj (by simpa using h.trans (map_zero ι).symm))
+      fun h => hz (hinj (h.trans (map_zero ι).symm))
     have hPι : (kw_lrApt_WF W L).Nonsingular (ι ∘ P) :=
       (kw_pinpe_nonsingular_map_ext W F L ι P).mpr hP
     have hx : (ι ∘ P) 0 / (ι ∘ P) 2 = ι (P 0 / P 2) := by

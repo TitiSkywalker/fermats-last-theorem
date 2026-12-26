@@ -1,8 +1,12 @@
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_lintegral_ite_bottomRow_maximalCompactHaar_eq_mul_lintegral_maximalCompactAtHaar_empty
 
 set_option autoImplicit false
@@ -136,7 +140,7 @@ theorem isClosed_cond_and_nhds :
       ⋂ v ∈ S, {g : AdelicGL2 (𝓞 K) K | ‖(((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 1 0)).2 v‖ ≤
         ‖(((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 1 1)).2 v‖ * ‖δ v‖} := by
     ext g
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, Cond]
+    simp only [Set.mem_setOf_eq, Set.mem_iInter]
     exact forall₂_congr fun v _ => hiff v _ _
   refine ⟨?_, ?_⟩
   · rw [hset]
@@ -146,7 +150,7 @@ theorem isClosed_cond_and_nhds :
         ‖(((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 1 1)).2 v‖ * ‖δ v‖}, ?_, ?_, ?_⟩
     · exact isOpen_biInter_finset fun v _ => isOpen_lt (continuous_norm.comp (continuous_entry_snd 1 0 v))
         ((continuous_norm.comp (continuous_entry_snd 1 1 v)).mul continuous_const)
-    · simp only [Set.mem_iInter, Set.mem_setOf_eq]
+    · simp only [Set.mem_iInter]
       intro v _
       show ‖(0 : v.adicCompletion K)‖ < ‖(1 : v.adicCompletion K)‖ * ‖δ v‖
       rw [norm_zero, norm_one, one_mul]

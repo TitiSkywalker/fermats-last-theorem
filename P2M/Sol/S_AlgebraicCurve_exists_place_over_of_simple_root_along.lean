@@ -1,11 +1,15 @@
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_AlgebraicCurve_normFormulaAlong
-import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_normFormulaAlong
+public import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_place_over_of_simple_root_along
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X
@@ -81,7 +85,7 @@ theorem exists_taylor (v : Place K F) (Q : Polynomial v.toValuationSubring) (b :
     ∃ S : Polynomial v.toValuationSubring,
       Q - C (Q.eval b) = (X - C b) * S ∧ S.eval b = Q.derivative.eval b := by
   have h : (X - C b) * ((Q - C (Q.eval b)) /ₘ (X - C b)) = Q - C (Q.eval b) := by
-    rw [mul_divByMonic_eq_iff_isRoot]; simp [IsRoot]
+    rw [mul_divByMonic_eq_iff_isRoot]; simp
   refine ⟨(Q - C (Q.eval b)) /ₘ (X - C b), h.symm, ?_⟩
   have hd := congrArg Polynomial.derivative h
   simp only [derivative_mul, derivative_sub, derivative_C, derivative_X, sub_zero, one_mul] at hd
@@ -103,7 +107,7 @@ theorem aeval_taylor (v : Place K F) {Q S : Polynomial v.toValuationSubring} {b 
     aeval x (Q.map (algebraMap v.toValuationSubring F)) - algebraMap F F' ((Q.eval b : v.toValuationSubring) : F)
       = (x - algebraMap F F' (b : F)) * aeval x (S.map (algebraMap v.toValuationSubring F)) := by
   have h := congrArg (fun P : Polynomial v.toValuationSubring => aeval x (P.map (algebraMap v.toValuationSubring F))) hS
-  simpa [Polynomial.map_sub, Polynomial.map_mul, aeval_C, aeval_X, ← IsScalarTower.algebraMap_apply] using h
+  simpa [Polynomial.map_sub, Polynomial.map_mul, aeval_C, aeval_X] using h
 
 variable [Algebra.IsIntegral F F']
 
@@ -276,5 +280,4 @@ end Along
 
 end S09SR
 
-theorem solution {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F'] [CharZero F] [HasPrincipalDivisors K F'] (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (hfin : FiniteAlong K φ) (v : Place K F) {Q : Polynomial v.toValuationSubring} (hQ : Q.Monic) {x : F'} (hx : (Q.map (algebraMap v.toValuationSubring F)).eval₂ φ.toRingHom x = 0) (b : v.toValuationSubring) (hroot : 0 < v.ord ((Q.eval b : v.toValuationSubring) : F)) (hsimple : IsUnit ((Polynomial.derivative Q).eval b)) (hnorm : letI := algebraAlong φ; v.ord (Algebra.norm F (x - φ (b : F))) = v.ord ((Q.eval b : v.toValuationSubring) : F)) : ∃ w₀ : Place K F', w₀.restrictAlong φ hφ = v ∧ 0 < w₀.ord (x - φ (b : F)) ∧ w₀.ramificationIndexAlong φ = 1 ∧ w₀.inertiaDegAlong φ hφ = 1 ∧ ∀ w : Place K F', w.restrictAlong φ hφ = v → 0 < w.ord (x - φ (b : F)) → w = w₀ := by
-  exact S09SR.exists_place_of_simple_root_along φ hφ hfin v hQ hx b hroot hsimple hnorm
+theorem solution {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F'] [CharZero F] [HasPrincipalDivisors K F'] (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (hfin : FiniteAlong K φ) (v : Place K F) {Q : Polynomial v.toValuationSubring} (hQ : Q.Monic) {x : F'} (hx : (Q.map (algebraMap v.toValuationSubring F)).eval₂ φ.toRingHom x = 0) (b : v.toValuationSubring) (hroot : 0 < v.ord ((Q.eval b : v.toValuationSubring) : F)) (hsimple : IsUnit ((Polynomial.derivative Q).eval b)) (hnorm : letI := algebraAlong φ; v.ord (Algebra.norm F (x - φ (b : F))) = v.ord ((Q.eval b : v.toValuationSubring) : F)) : ∃ w₀ : Place K F', w₀.restrictAlong φ hφ = v ∧ 0 < w₀.ord (x - φ (b : F)) ∧ w₀.ramificationIndexAlong φ = 1 ∧ w₀.inertiaDegAlong φ hφ = 1 ∧ ∀ w : Place K F', w.restrictAlong φ hφ = v → 0 < w.ord (x - φ (b : F)) → w = w₀ := S09SR.exists_place_of_simple_root_along φ hφ hfin v hQ hx b hroot hsimple hnorm

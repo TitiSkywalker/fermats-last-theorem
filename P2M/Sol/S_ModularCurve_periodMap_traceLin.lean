@@ -1,10 +1,13 @@
-import Definitions.Def_ModularCurve_PeriodTransfer
-import Definitions.Def_CuspForm_LevelLoweringTrace
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
-import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
-import Theorems.Thm_ModularCurve_Period_traceSum_period_eq
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PeriodTransfer
+public import Definitions.Def_CuspForm_LevelLoweringTrace
+public import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
+public import Theorems.Thm_ModularCurve_Period_traceSum_period_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodMap_traceLin
 
 set_option autoImplicit false
@@ -97,7 +100,7 @@ theorem alGL_mul_heckeMatrix [NeZero M] (hq : q ≠ 0) (j : ℕ) :
   ext i j'
   rw [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, ModularForm.AtkinLehnerDatum.alGL_entry,
     ModularForm.AtkinLehnerDatum.alGL_entry, ModularForm.val_heckeMatrix hq]
-  fin_cases i <;> fin_cases j' <;> simp [hmat, betaSL, betaMat] <;> ring
+  fin_cases i <;> fin_cases j' <;> simp [hmat, betaMat] <;> ring
 
 end Reps
 
@@ -383,7 +386,7 @@ theorem hasDerivAt_traceSum [Fintype (↥(Gamma0 W.R) ⧸ (Gamma0 M).subgroupOf 
       ∑ x : ↥(Gamma0 W.R) ⧸ (Gamma0 M).subgroupOf (Gamma0 W.R),
         (conjPrimitive (((traceRep x : ↥(Gamma0 W.R)) : SL(2, ℤ)) : GL (Fin 2) ℝ) F ∘ ofComplex) z := by
     ext z
-    simp only [Function.comp_apply, traceSum, conjPrimitive]
+    simp only [Function.comp_apply, conjPrimitive]
     rfl
   rw [hfun, Finset.sum_apply]
   refine HasDerivAt.fun_sum fun x _ => ?_

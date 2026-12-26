@@ -1,15 +1,16 @@
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_IsNewform_sum_slash_S_mul_T_zpow_mul_S_inv_eq_zero
-import Theorems.Thm_CuspForm_sum_range_slash_heckeDiagMatrix_heckeDiagMatrix_conj_eq
-import Theorems.Thm_CuspForm_IsNewform_sum_range_slash_heckeDiagMatrix_conj_eq_qCoeff_smul
-import Theorems.Thm_CuspForm_norm_lt_of_heckeTLin_eq_smul
-import Theorems.Thm_CuspForm_newformBadPrimeCoeff
-import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_CuspForm_IsNewform_sum_slash_S_mul_T_zpow_mul_S_inv_eq_zero
+public import Theorems.Thm_CuspForm_sum_range_slash_heckeDiagMatrix_heckeDiagMatrix_conj_eq
+public import Theorems.Thm_CuspForm_IsNewform_sum_range_slash_heckeDiagMatrix_conj_eq_qCoeff_smul
+public import Theorems.Thm_CuspForm_norm_lt_of_heckeTLin_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_rescaleLin_sub_rescaleLin_notMem_span_sup_span
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero CuspForm.coe_traceLin_apply ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply FreyPackage.ModMCarrier.coe_levelInclusionLin FreyPackage.ModMCarrier.atkinLehnerDatumOfPrimeNotDvd_R FreyPackage.ModMCarrier.latticeRed.mk_eq_tmul CuspForm.coe_heckeULowerLin_apply
@@ -361,7 +362,7 @@ theorem lowSL_mul_S (c : ℤ) : lowSL c * ModularGroup.S = ModularGroup.S * Modu
   show (lowSL c : Matrix (Fin 2) (Fin 2) ℤ) * (ModularGroup.S : Matrix (Fin 2) (Fin 2) ℤ)
     = (ModularGroup.S : Matrix (Fin 2) (Fin 2) ℤ) * ((ModularGroup.T ^ (-c) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)
   rw [lowSL_coe, ModularGroup.coe_S, ModularGroup.coe_T_zpow]
-  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply]
 
 theorem lowSL_eq (c : ℤ) : lowSL c = ModularGroup.S * ModularGroup.T ^ (-c) * ModularGroup.S⁻¹ := by
   rw [eq_mul_inv_iff_mul_eq, lowSL_mul_S]
@@ -428,13 +429,13 @@ theorem heckeDiagMatrix_mul {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) :
   apply Units.ext
   rw [Units.val_mul, val_heckeDiagMatrix (Nat.mul_ne_zero ha hb), val_heckeDiagMatrix ha,
     val_heckeDiagMatrix hb]
-  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply]
 
 theorem lowSL_mul_lowSL (x y : ℤ) : lowSL x * lowSL y = lowSL (x + y) := by
   apply Subtype.ext
   show (lowSL x : Matrix (Fin 2) (Fin 2) ℤ) * (lowSL y : Matrix (Fin 2) (Fin 2) ℤ) = lowSL (x + y)
   rw [lowSL_coe, lowSL_coe, lowSL_coe]
-  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply]
 
 section reindex
 

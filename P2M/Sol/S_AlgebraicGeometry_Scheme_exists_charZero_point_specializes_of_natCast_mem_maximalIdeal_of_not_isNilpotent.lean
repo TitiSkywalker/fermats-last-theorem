@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_charZero_point_specializes_of_natCast_mem_maximalIdeal_of_not_isNilpotent
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem exists_ringHom_field_charZero {A : Type u} [CommRing A] [IsLocalRing A] 
       IsLocalRing.le_maximalIdeal hPprime.ne_top hℓP
     by_cases hdvd : ℓ ∣ n
     · obtain ⟨c, rfl⟩ := hdvd
-      exact hnP (by simpa [Nat.cast_mul] using P.mul_mem_right (c : A) hℓP)
+      exact hnP (by simpa using P.mul_mem_right (c : A) hℓP)
     · have hcop : Nat.Coprime ℓ n := (Nat.coprime_or_dvd_of_prime hprime n).resolve_right hdvd
       have hcopA : IsCoprime (ℓ : A) (n : A) := by
         simpa using (Nat.isCoprime_iff_coprime.mpr hcop).map (Int.castRingHom A)

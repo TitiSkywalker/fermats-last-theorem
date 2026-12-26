@@ -1,11 +1,16 @@
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Definitions.Def_ModularCurve_HeckeOperator
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_coeffEmb_jqN
-import Theorems.Thm_ModularCurve_laurentBaseChange_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_isIntegral_jqNModC_mul
-import P2M.Util
+module
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
+public import Definitions.Def_ModularCurve_HeckeOperator
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_coeffEmb_jqN
+public import Theorems.Thm_ModularCurve_laurentBaseChange_modularFunctionFieldFull
+public import Theorems.Thm_ModularCurve_isIntegral_jqNModC_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finiteAlong_heckeAlphaBar_of_modularPolynomialData
 
 open ModularCurve AlgebraicCurve IntermediateField Polynomial

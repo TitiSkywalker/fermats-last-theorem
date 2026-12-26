@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_NumberField_exists_prime_absNorm_eq_and_apply_eq_pow_of_isCyclotomicExtension
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_NumberField_exists_prime_absNorm_eq_and_apply_eq_pow_of_isCyclotomicExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_prime_isArithFrobAt_of_isCyclotomicExtension
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -117,7 +122,7 @@ theorem exists_isArithFrobAt_int [IsGalois K L] {ζ : L} (hζ : IsPrimitiveRoot 
   have hφζ : φ ζ = ζ ^ p := by
     have h := congrArg (fun x : 𝓞 L => (x : L)) hφζ'
     simp only [map_pow] at h
-    simp [hζ'def, hζ.coe_toInteger] at h
+    simp [hζ'def] at h
     exact h
 
   have hφτ : φ = τ := algEquiv_eq_of_apply_eq m hζ (hφζ.trans hτ.symm)

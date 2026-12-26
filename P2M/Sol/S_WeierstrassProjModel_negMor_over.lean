@@ -1,7 +1,12 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_negMor_over
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -26,7 +31,7 @@ private theorem sol_Away_map_fromZeroRingHom {A : Type u} [CommRing A] {σ : Typ
         ⟨0, g.gradedZeroRingHom a, 1, one_mem _⟩
           : HomogeneousLocalization 𝒢 (.powers (g s))).val
   rw [HomogeneousLocalization.map_mk]
-  simp only [HomogeneousLocalization.val_mk, GradedRingHom.gradedZeroRingHom_apply_coe]
+  simp only [HomogeneousLocalization.val_mk]
   congr 1
   exact Subtype.ext (by simp)
 
@@ -38,7 +43,7 @@ private theorem sol_Proj_map_toSpecZero {A : Type u} [CommRing A] {σ : Type u}
     Proj.map g hg ≫ Proj.toSpecZero 𝒢
       = Proj.toSpecZero 𝒢 ≫ Spec.map (CommRingCat.ofHom g.gradedZeroRingHom) := by
   refine (Proj.mapAffineOpenCover g hg).openCover.hom_ext _ _ fun s => ?_
-  simp only [Scheme.AffineOpenCover.openCover_X, Scheme.AffineOpenCover.openCover_f,
+  simp only [Scheme.AffineOpenCover.openCover_f,
     Proj.mapAffineOpenCover_f, Proj.awayι_comp_map_assoc g hg s.1.2 _ s.2.2,
     Proj.awayι_toSpecZero, Proj.awayι_toSpecZero_assoc]
   rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,

@@ -1,9 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Definitions.Def_CerednikDrinfeld_JPrimeTorsionDatum
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
+public import Definitions.Def_CerednikDrinfeld_JPrimeTorsionDatum
+public import Definitions.Def_ValuationSubring_CompletionDecompositionAction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_PowerSeries_exists_map_algebraMap_eq_of_digits
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_PowerSeries_exists_map_algebraMap_eq_of_digits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingHom_exists_powerSeries_map_eq_and_constantCoeff_eq_of_retraction_of_ker_le_span_sup_sq
 
 set_option autoImplicit false
@@ -19,10 +24,10 @@ theorem solution
   set I : Ideal R' := RingHom.ker π with hIdef
   have hπι : ∀ r : R, π (ι r) = r := fun r => by
     simpa using RingHom.congr_fun hπ r
-  have htI : t ∈ I := by simpa [hIdef, RingHom.mem_ker] using ht
+  have htI : t ∈ I := by simpa [hIdef] using ht
 
   have hsubI : ∀ w : R', w - ι (π w) ∈ I := fun w => by
-    simp [hIdef, RingHom.mem_ker, hπι]
+    simp [hIdef, hπι]
 
   have hspan_le : ∀ n : ℕ, Ideal.span {t ^ n} ≤ I ^ n := fun n =>
     (Ideal.span_singleton_le_iff_mem _).mpr (Ideal.pow_mem_pow htI n)

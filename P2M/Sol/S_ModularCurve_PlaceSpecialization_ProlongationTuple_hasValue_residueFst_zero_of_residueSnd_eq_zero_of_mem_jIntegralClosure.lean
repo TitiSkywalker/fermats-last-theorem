@@ -1,22 +1,21 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Theorems.Thm_IsIntegrallyClosed_exists_isPrime_height_eq_one_mem_ne_of_mul_eq_pow_mul
-import Theorems.Thm_ModularCurve_jIntegralClosure_isNoetherianRing_and_isIntegrallyClosed_level
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_forall_mem_iff_residueFst_eq_zero_or_forall_mem_iff_residueSnd_eq_zero_of_height_one
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_mem_nodeIntegers_and_residue_mem_of_mem_jIntegralClosure
-import Theorems.Thm_ModularCurve_exists_crossingPresentation_modularLocalizedAtPoint_coeffSubring
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
-import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mem_nodeIntegersOver_of_mem_modularLocalizedAtPoint
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_jFun_sub_jQFun_sub
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_functionFieldGeneration
-import Theorems.Thm_ModularCurve_NodeLocalized_exists_forall_redRestrict_eq_zero_iff_and_natCast_eq_pow_mul
-import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_two
-import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_three
-import Theorems.Thm_ModularCurve_exists_crossingPresentation_modularLocalizedAtPoint_coeffSubring_of_q_eq_two
-import Theorems.Thm_ModularCurve_exists_crossingPresentation_modularLocalizedAtPoint_coeffSubring_of_q_eq_three
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Theorems.Thm_IsIntegrallyClosed_exists_isPrime_height_eq_one_mem_ne_of_mul_eq_pow_mul
+public import Theorems.Thm_ModularCurve_jIntegralClosure_isNoetherianRing_and_isIntegrallyClosed_level
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_forall_mem_iff_residueFst_eq_zero_or_forall_mem_iff_residueSnd_eq_zero_of_height_one
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_mem_nodeIntegers_and_residue_mem_of_mem_jIntegralClosure
+public import Theorems.Thm_ModularCurve_exists_crossingPresentation_modularLocalizedAtPoint_coeffSubring
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mem_nodeIntegersOver_of_mem_modularLocalizedAtPoint
+public import Theorems.Thm_ModularCurve_NodeLocalized_exists_forall_redRestrict_eq_zero_iff_and_natCast_eq_pow_mul
+public import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_two
+public import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_three
+public import Theorems.Thm_ModularCurve_exists_crossingPresentation_modularLocalizedAtPoint_coeffSubring_of_q_eq_two
+public import Theorems.Thm_ModularCurve_exists_crossingPresentation_modularLocalizedAtPoint_coeffSubring_of_q_eq_three
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValue_residueFst_zero_of_residueSnd_eq_zero_of_mem_jIntegralClosure
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instFinite AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin
 attribute [-instance] AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal
@@ -280,7 +279,7 @@ theorem isIntegral_jRing_jqNModC' (A : ValuationSubring (AlgebraicClosure ℚ)) 
   have hcomp : (algebraMap ↥(jRing A K) (LaurentSeries (AlgebraicClosure ℚ))).comp φ
       = (Polynomial.aeval (R := ℤ) (jqNModC (AlgebraicClosure ℚ) 1)).toRingHom := by
     apply Polynomial.ringHom_ext
-    · intro n; simp [φ]
+    · intro n; simp
     · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, Polynomial.aeval_X]
       show ((φ Polynomial.X : ↥(jRing A K)) : LaurentSeries (AlgebraicClosure ℚ)) = jqNModC (AlgebraicClosure ℚ) 1
       rw [show φ Polynomial.X = ⟨_, hj⟩ from Polynomial.eval₂_X _ _]
@@ -318,7 +317,7 @@ theorem jGeomGen_sub_pow_ne_zero : jGeomGen k N - (jGeomGen k N ^ q) ^ q ≠ 0 :
   apply FiniteField.X_pow_card_sub_X_ne_zero k hq
   refine transcendental_iff.mp (transcendental_jqModC k) _ ?_
   have hc := congrArg (fun z : ↥(modularFunctionFieldC k N) => (z : LaurentSeries k)) h
-  simp only [AddSubgroupClass.coe_sub, SubmonoidClass.coe_pow, coe_jGeomGen, ZeroMemClass.coe_zero] at hc
+  simp only [AddSubgroupClass.coe_sub, coe_jGeomGen, ZeroMemClass.coe_zero] at hc
   have hc' : (jqModC k ^ q) ^ q = jqModC k := (sub_eq_zero.mp hc).symm
   rw [map_sub, map_pow, Polynomial.aeval_X, pow_two, pow_mul, hc', sub_self]
 
@@ -513,7 +512,7 @@ theorem datum_of_crossing (a : k) (ha : w.evalAt (jGeomGen k N) = a) (ha2 : a ^ 
   obtain ⟨rv, sv, hsv, hvp⟩ := (mem_modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q)).mp v.2
   have hv' : (w₀ : LaurentSeries (AlgebraicClosure ℚ)) * (v : LaurentSeries (AlgebraicClosure ℚ)) = 1 := by
     have := congrArg Subtype.val hv
-    simp only [Subring.coe_mul, Subring.coe_one] at this
+    simp only [Subring.coe_one] at this
     exact this
   have hrw : (pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q)) rw ≠ 0 := by
     have h1 : (modularEval (1 * q) (coeffSubring A K)) (rw * rv) = (modularEval (1 * q) (coeffSubring A K)) (sw * sv) := by
@@ -542,7 +541,7 @@ theorem datum_of_crossing (a : k) (ha : w.evalAt (jGeomGen k N) = a) (ha2 : a ^ 
   have hrH0 : (pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q)) rH = 0 := by
     have h2 := hwd key1
     simp only [map_mul, map_add, map_sub, map_pow, pointEval, MvPolynomial.eval₂Hom_C,
-      MvPolynomial.eval₂Hom_X', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at h2
+      MvPolynomial.eval₂Hom_X', Matrix.cons_val_zero, Matrix.cons_val_one] at h2
     rw [← pow_mul, ← sq, ha2, sub_self, mul_zero, add_zero, hϖ0, mul_zero] at h2
     rcases mul_eq_zero.mp h2 with h3 | h3
     · rcases mul_eq_zero.mp h3 with h4 | h4
@@ -557,7 +556,7 @@ theorem datum_of_crossing (a : k) (ha : w.evalAt (jGeomGen k N) = a) (ha2 : a ^ 
       + (δ : LaurentSeries (AlgebraicClosure ℚ)) * (H' : LaurentSeries (AlgebraicClosure ℚ))
       = (modularEval (1 * q) (coeffSubring A K)) (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q) := by
     have := congrArg Subtype.val hγδ
-    simp only [Subring.coe_add, Subring.coe_mul] at this
+    simp only [Subring.coe_add] at this
     exact this
   have key2 : (modularEval (1 * q) (coeffSubring A K)) ((MvPolynomial.X 0 - MvPolynomial.X 1 ^ q) * sγ * sδ * sH)
       = (modularEval (1 * q) (coeffSubring A K)) (rγ * sδ * sH * MvPolynomial.C ϖ + rδ * sγ * rH) := by
@@ -627,7 +626,7 @@ theorem levelOne_datum (a : k) (ha : w.evalAt (jGeomGen k N) = a)
     rw [h0, zero_pow (Nat.one_le_iff_ne_zero.mp heK), zero_mul] at hqϖ
     have : ((q : ℕ) : AlgebraicClosure ℚ) = 0 := by
       have := congrArg (fun z : ↥(coeffSubring A K) => (z : AlgebraicClosure ℚ)) hqϖ
-      simpa using this
+      exact this
     exact (Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero) this
   have hqd : ∃ d : ↥(jIntegralClosure (N * q) A K), ((q : ℕ) : ↥(jIntegralClosure (N * q) A K)) = cst K ϖ * d := by
     refine ⟨cstHom (N := N) (q := q) K (ϖ ^ (eK - 1) * ε), ?_⟩

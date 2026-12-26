@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_NumberField_PrincipalLevel
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_NumberField_PrincipalLevel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isotypicCuspSubmodule_principal_bot_eq_bot_of_productionPinsOf
 
 set_option autoImplicit false
@@ -97,10 +103,10 @@ theorem principalLevel_bot_inf_finiteAdelicGL2Subgroup_eq_bot :
     refine Units.ext (Matrix.ext fun i j => ?_)
     show m i j = (1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) i j
     fin_cases i <;> fin_cases j
-    · simpa using hup.2
-    · simpa using hup.1
-    · simpa using hlow.1
-    · simpa using hlow.2
+    · exact hup.2
+    · exact hup.1
+    · exact hlow.1
+    · exact hlow.2
   have harch : glArch (𝓞 F) F g = 1 := (mem_finiteAdelicGL2Subgroup_iff F g).mp hgA
 
   refine Subgroup.mem_bot.mpr (Units.ext (Matrix.ext fun i j => Prod.ext ?_ ?_))

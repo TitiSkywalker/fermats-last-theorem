@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VeluPointMap2
-import Definitions.Def_WeierstrassCurve_VeluOrderTwoShortNF
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_VeluVariableChange
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VeluPointMap2
+public import Definitions.Def_WeierstrassCurve_VeluOrderTwoShortNF
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_WeierstrassCurve_VeluVariableChange
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_eq_veluQuotient2_veluQuotient2_comp_eq_two_smul
 
 set_option autoImplicit false
@@ -13,6 +18,7 @@ set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
 set_option maxHeartbeats 1600000
 set_option Elab.async false
+set_option Elab.async true
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
 
@@ -148,7 +154,7 @@ theorem smul_eq_doubleQuotient (h2 : (2 : F) ≠ 0) :
     (scalingHalf h2) • W = (W.veluQuotient2 e 0).veluQuotient2 (-2 * e) 0 := by
   ext <;> simp only [variableChange_a₁, variableChange_a₂, variableChange_a₃,
     variableChange_a₄, variableChange_a₆, scalingHalf, inv_inv, Units.val_mk0,
-    veluQuotient2_a₁, veluQuotient2_a₂, veluQuotient2_a₃, a₁_of_isShortNF, a₂_of_isShortNF,
+    veluQuotient2_a₂, veluQuotient2_a₃, a₁_of_isShortNF, a₂_of_isShortNF,
     a₃_of_isShortNF, doubleQuotient_a₄, doubleQuotient_a₆ W he, mul_zero, zero_mul, sub_zero,
     add_zero, zero_add] <;> ring
 
@@ -516,7 +522,7 @@ theorem variableChange_veluQuotient2_of_veluGy_eq_zero (hgy : W.veluGy x₀ y₀
       veluQuotient2_a₃, hgx, Units.val_inv_eq_inv_val]
     field_simp; ring
   · simp only [veluQuotient2_a₆, veluQuotient2_a₄, veluQuotient2_a₁, veluQuotient2_a₂,
-      veluQuotient2_a₃, hgx]
+      hgx]
     simp only [variableChange_a₆, variableChange_a₁, variableChange_a₂, veluQuotient2_a₁,
       veluQuotient2_a₂, veluQuotient2_a₃, veluQuotient2_a₄, veluQuotient2_a₆, b₂, vcXInv,
       Units.val_inv_eq_inv_val]
@@ -545,7 +551,7 @@ theorem variableChange_velu2Y_of_veluGy_eq_zero (hgy : W.veluGy x₀ y₀ = 0) {
   have hd : x - x₀ ≠ 0 := sub_ne_zero.mpr hne
   rw [velu2Y, velu2Y, velu2X, variableChange_veluGx_of_veluGy_eq_zero C W hgy,
     vcXInv_sub_vcXInv]
-  simp only [vcXInv, vcYInv, variableChange_a₁, Units.val_inv_eq_inv_val]
+  simp only [vcYInv, variableChange_a₁, Units.val_inv_eq_inv_val]
   field_simp; ring
 
 end VCCompat

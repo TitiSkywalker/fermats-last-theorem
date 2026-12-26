@@ -1,13 +1,18 @@
-import Definitions.Def_RepTheory_SmoothVectors
-import Definitions.Def_RepTheory_GL2CongruenceSubgroup
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
-import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
-import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_LocalNewvector_CharConductor
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import P2M.Util
+module
+public import Definitions.Def_RepTheory_SmoothVectors
+public import Definitions.Def_RepTheory_GL2CongruenceSubgroup
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
+public import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
+public import Definitions.Def_LocalNewvector_ConductorDatum
+public import Definitions.Def_LocalNewvector_CharConductor
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalNewvector_PSCarrier_fixedSubmodule_padicK1_zero_eq_bot
 
 set_option autoImplicit false
@@ -52,7 +57,7 @@ lemma lowerUnipotentInt_mem (r : R) : lowerUnipotentInt K r ∈ integralSubgroup
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [lowerUnipotentR, lowerUnipotentInt, Matrix.GeneralLinearGroup.map]
+    simp [lowerUnipotentR, lowerUnipotentInt]
 
 variable [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K]
 

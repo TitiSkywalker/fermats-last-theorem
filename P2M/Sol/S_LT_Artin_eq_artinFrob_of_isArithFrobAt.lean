@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_ArtinFrobenius
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArtinFrobenius
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_Artin_eq_artinFrob_of_isArithFrobAt
 
 set_option autoImplicit false
@@ -99,5 +104,4 @@ theorem solution
     [Q.IsPrime] (H : IsArithFrobAt (NumberField.RingOfIntegers K) σ Q)
     (hQ : Q.under (NumberField.RingOfIntegers K) = v.asIdeal)
     (hI : Q.inertia (M ≃ₐ[K] M) = ⊥) :
-    σ = LanglandsTunnell.P2.Artin.artinFrob K M v := by
-  exact M4aP2R.ArtinRows.eq_artinFrob_of_isArithFrobAt_impl K M v H hQ hI
+    σ = LanglandsTunnell.P2.Artin.artinFrob K M v := M4aP2R.ArtinRows.eq_artinFrob_of_isArithFrobAt_impl K M v H hQ hI

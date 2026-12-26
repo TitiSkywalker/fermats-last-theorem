@@ -1,7 +1,11 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_WeierstrassCurve_Delta_ne_one_and_Delta_ne_neg_one
-import Mathlib.Data.Nat.Prime.Int
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_WeierstrassCurve_Delta_ne_one_and_Delta_ne_neg_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_c4_ne_zero_and_c6_ne_zero_of_isSemistableModel
 
 namespace M4cP4E2
@@ -13,8 +17,8 @@ theorem false_of_forall_prime_not_dvd (W : WeierstrassCurve ℤ)
     obtain ⟨p, hp, hpd⟩ := Nat.exists_prime_and_dvd hne
     exact hno p hp (Int.ofNat_dvd_left.mpr hpd)
   rcases Int.natAbs_eq_iff.mp h1 with h | h
-  · exact (WeierstrassCurve.Delta_ne_one_and_Delta_ne_neg_one W).1 (by simpa using h)
-  · exact (WeierstrassCurve.Delta_ne_one_and_Delta_ne_neg_one W).2 (by simpa using h)
+  · exact (WeierstrassCurve.Delta_ne_one_and_Delta_ne_neg_one W).1 (h)
+  · exact (WeierstrassCurve.Delta_ne_one_and_Delta_ne_neg_one W).2 (h)
 
 theorem main (W : WeierstrassCurve ℤ) (hW : W.IsSemistableModel) : W.c₄ ≠ 0 ∧ W.c₆ ≠ 0 := by
   refine ⟨fun hc4 => ?_, fun hc6 => ?_⟩

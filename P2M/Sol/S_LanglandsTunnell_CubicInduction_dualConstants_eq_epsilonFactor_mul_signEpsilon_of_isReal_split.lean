@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_ArchEpsilon
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_dualConstants_eq_epsilonFactor_mul_signEpsilon_of_isReal_split
 
 set_option autoImplicit false

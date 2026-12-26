@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_CuspForm_TwoCuspLattice
-import Theorems.Thm_CuspForm_stableD
-import Theorems.Thm_CuspForm_stableT
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_CuspForm_TwoCuspLattice
+public import Theorems.Thm_CuspForm_stableD
+public import Theorems.Thm_CuspForm_stableT
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_alSlash_coe_heckeTLinH_eq_coe_heckeTLinH
 
 set_option autoImplicit false
@@ -33,7 +38,7 @@ def g1 (ℓ t s E : ℤ) : Matrix (Fin 2) (Fin 2) ℤ :=
 theorem case1 (ℓ t s E : ℤ) (hb : p * a - R * b = 1) (hE : ℓ * E = b + t * p - s * (p * a + t * (p * R))) :
     Lt ℓ t * Wm p R a b = g1 p R a b ℓ t s E * Wm p R a b * Lt ℓ s := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Lt, Wm, g1, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Lt, Wm, g1, Matrix.mul_apply]
   · linear_combination (-(p * a + p * t * R)) * hb
   · linear_combination (-(b + t * p)) * hb + (b * R - p * a) * hE
   · linear_combination (-(ℓ * p * R)) * hb
@@ -48,7 +53,7 @@ def g2 (ℓ t F x y z : ℤ) : Matrix (Fin 2) (Fin 2) ℤ :=
 theorem case2 (ℓ t F x y z : ℤ) (hb : p * a - R * b = 1) (hρ : x * ℓ - y * (p * R * z) = 1) (hF : ℓ * F = p * a + t * (p * R)) :
     Lt ℓ t * Wm p R a b = g2 p R a b ℓ t F x y z * Wm p R a b * Linf p R ℓ x y z := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Lt, Wm, g2, Linf, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Lt, Wm, g2, Linf, Matrix.mul_apply]
   · linear_combination (-(p * ℓ * (a * x + R * b * z)) + p * R * z * y) * hF +
       (p * R * ℓ * F * z * y - (p * a + t * (p * R)) * ℓ * x) * hb + (-(p * a + t * (p * R))) * hρ
   · linear_combination (-(b * (ℓ + R * y))) * hF + (-((b + t * p) * (x * ℓ - y * (p * R * z)))) * hb + (-(b + t * p)) * hρ
@@ -66,7 +71,7 @@ theorem case3 (ℓ s G x y z : ℤ) (hb : p * a - R * b = 1) (hG : ℓ * G = 1 -
 
   have key : !![ℓ, 0; 0, 1] * Wm p R a b = e3 p R a b ℓ s G * Wm p R a b * Lt ℓ s := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Lt, Wm, e3, Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Lt, Wm, e3, Matrix.mul_apply]
     · linear_combination (-(ℓ * p * a)) * hb
     · linear_combination (-(ℓ * b)) * hb
     · linear_combination (-(p * R)) * hb
@@ -88,7 +93,7 @@ theorem g2_11 (ℓ t F x y z : ℤ) (hb : p * a - R * b = 1) (hρ : x * ℓ - y 
   simp [g2]; linear_combination (ℓ * x) * hb + hρ
 theorem g3_10 (ℓ s G x y z : ℤ) : g3 p R a b ℓ s G x y z 1 0 =
     (p * R) * (z * (ℓ * p * a - R * (b - s * p * a)) + ℓ * (1 - G)) := by
-  simp [g3, e3, Matrix.mul_apply, Fin.sum_univ_two]; ring
+  simp [g3, e3, Matrix.mul_apply]; ring
 theorem g3_11 (ℓ s G x y z : ℤ) (hb : p * a - R * b = 1) (hG : ℓ * G = 1 - s * R) : g3 p R a b ℓ s G x y z 1 1 - 1 =
     R * (p * z * (-(ℓ * a * b) + a * (b - s * p * a)) - ℓ * b - s + b - s * R * b) := by
   simp [g3, e3, Matrix.mul_apply, Fin.sum_univ_two]; linear_combination (1 - s * R) * hb + (p * a) * hG
@@ -147,8 +152,8 @@ theorem int_reps (M : ℕ) [NeZero M] (p : ℕ) (W : ModularForm.AtkinLehnerDatu
     | some t => if ((u t : ℤ) : ZMod ℓ) = 0 then none else some (sOf t)
 
   have hsOf : ∀ t, ((((sOf t : ℕ) : ℤ)) : ZMod ℓ) = ((q t : ℤ) : ZMod ℓ) * ((u t : ℤ) : ZMod ℓ)⁻¹ := by
-    intro t; simp [sOf, ZMod.natCast_zmod_val]
-  have hs0 : ((((s0 : ℕ) : ℤ)) : ZMod ℓ) = ((W.R : ℤ) : ZMod ℓ)⁻¹ := by simp [s0, ZMod.natCast_zmod_val]
+    intro t; simp [sOf]
+  have hs0 : ((((s0 : ℕ) : ℤ)) : ZMod ℓ) = ((W.R : ℤ) : ZMod ℓ)⁻¹ := by simp [s0]
   have hE : ∀ t, ((u t : ℤ) : ZMod ℓ) ≠ 0 → (ℓ : ℤ) ∣ q t - ((sOf t : ℕ) : ℤ) * u t := by
     intro t hu
     apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp
@@ -242,7 +247,7 @@ theorem int_reps (M : ℕ) [NeZero M] (p : ℕ) (W : ModularForm.AtkinLehnerDatu
     exact Fin.ext (Nat.ModEq.eq_of_lt_of_lt ((ZMod.natCast_eq_natCast_iff _ _ _).mp h) t.2 t'.2)
   have hpnz : ((pp : ℤ) : ZMod ℓ) ≠ 0 := by rw [hpp]; exact hℓp
   have hRnz : ((R : ℤ) : ZMod ℓ) ≠ 0 := by rw [hR]; exact hℓR
-  have huq : ∀ t, u t - R * q t = 1 := by intro t; simp only [u, q]; linear_combination hb
+  have huq : ∀ t, u t - R * q t = 1 := by intro t; simp only [q]; linear_combination hb
 
   have hs0ne : ∀ t, ((u t : ℤ) : ZMod ℓ) ≠ 0 → sOf t ≠ s0 := by
     intro t hu he
@@ -263,7 +268,7 @@ theorem int_reps (M : ℕ) [NeZero M] (p : ℕ) (W : ModularForm.AtkinLehnerDatu
       rwa [inv_mul_cancel_right₀ hu, mul_assoc, mul_comm (((u t : ℤ) : ZMod ℓ)), ← mul_assoc, inv_mul_cancel_right₀ hu'] at this
     have e3 : (((q t * u t' - q t' * u t : ℤ)) : ZMod ℓ) = 0 := by rw [Int.cast_sub, Int.cast_mul, Int.cast_mul, e2, sub_self]
     have e4 : q t * u t' - q t' * u t = (((t : ℕ) : ℤ) - ((t' : ℕ) : ℤ)) * pp := by
-      simp only [u, q]; linear_combination ((((t : ℕ) : ℤ) - ((t' : ℕ) : ℤ)) * pp) * hb
+      simp only [u]; linear_combination ((((t : ℕ) : ℤ) - ((t' : ℕ) : ℤ)) * pp) * hb
     rw [e4, Int.cast_mul, mul_eq_zero] at e3
     rcases e3 with e3 | e3
     · rw [Int.cast_sub, sub_eq_zero] at e3; exact finEq t t' e3
@@ -324,7 +329,7 @@ theorem sum_slash {ι : Type*} (s : Finset ι) (k : ℤ) (F : ι → UpperHalfPl
     (∑ i ∈ s, F i) ∣[k] g = ∑ i ∈ s, (F i) ∣[k] g := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [SlashAction.zero_slash]
+  | empty => simp
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, SlashAction.add_slash, ih]
 
 def rep (ℓ : ℕ) (σ : GL (Fin 2) ℝ) : Option (Fin ℓ) → GL (Fin 2) ℝ
@@ -439,7 +444,7 @@ theorem CuspForm.alSlash_coe_heckeTLinH_eq_coe_heckeTLinH_of_int
     have hR : W.R = M / p := (Nat.div_eq_of_eq_mul_left (Fact.out : p.Prime).pos (W.hM.trans (Nat.mul_comm p W.R))).symm
     have h1 := (hg i).2
     rw [hR] at h1
-    simp only [ZMod.unitsMap, Units.coe_map, MonoidHom.coe_coe, CohCarrier.val_gamma0Units, Units.val_one]
+    simp only [ZMod.unitsMap, Units.coe_map, MonoidHom.coe_coe, CohCarrier.val_gamma0Units]
     have e1 : ((CongruenceSubgroup.Gamma0Map M) ⟨g i, (hg i).1⟩ : ZMod M) = (((g i : SL(2, ℤ)) 1 1 : ℤ) : ZMod M) := rfl
     rw [ZMod.castHom_apply, e1, ZMod.cast_intCast (Nat.div_dvd_of_dvd hpM)]
     exact h1

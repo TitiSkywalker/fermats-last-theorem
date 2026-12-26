@@ -1,8 +1,13 @@
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.RingTheory.PowerSeries.Order
-import Theorems.Thm_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj
-import Theorems.Thm_ModularForm_eq_zero_of_lt_order_qExpansion_of_isArithmetic
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Mathlib.RingTheory.PowerSeries.Order
+public import Theorems.Thm_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj
+public import Theorems.Thm_ModularForm_eq_zero_of_lt_order_qExpansion_of_isArithmetic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_finiteDimensional_of_isArithmetic
 
 p2m_open "UpperHalfPlane ModularForm P2MW.S_ModularForm_finiteDimensional_of_isArithmetic.ModularForm SlashInvariantForm Matrix.SpecialLinearGroup ConjAct"

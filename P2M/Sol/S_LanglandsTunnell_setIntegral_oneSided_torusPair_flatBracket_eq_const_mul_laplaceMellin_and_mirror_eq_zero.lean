@@ -1,13 +1,15 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Theorems.Thm_LanglandsTunnell_setIntegral_oneSided_torusPair_eq_setIntegral_fiber
-import Theorems.Thm_LanglandsTunnell_setIntegral_setIntegral_cpow_mul_pow_mul_exp_mul_gaussianAverage_eq_Gamma_mul_exp_mul_eval_of_isHomogeneous
-import Theorems.Thm_LanglandsTunnell_exists_forall_integrable_oneSided_torusPair_integrand_of_torusBound_of_polyBound
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Theorems.Thm_LanglandsTunnell_setIntegral_oneSided_torusPair_eq_setIntegral_fiber
+public import Theorems.Thm_LanglandsTunnell_setIntegral_setIntegral_cpow_mul_pow_mul_exp_mul_gaussianAverage_eq_Gamma_mul_exp_mul_eval_of_isHomogeneous
+public import Theorems.Thm_LanglandsTunnell_exists_forall_integrable_oneSided_torusPair_integrand_of_torusBound_of_polyBound
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_setIntegral_oneSided_torusPair_flatBracket_eq_const_mul_laplaceMellin_and_mirror_eq_zero
 
 set_option autoImplicit false
@@ -31,7 +33,7 @@ lemma norm_bracket_pow_le (m : ℕ) (x z : ℝ) :
   rw [norm_pow]
   apply pow_le_pow_left₀ (norm_nonneg _)
   calc ‖((x : ℝ) : ℂ) + Complex.I * (z : ℂ)‖ ≤ ‖((x : ℝ) : ℂ)‖ + ‖Complex.I * (z : ℂ)‖ := norm_add_le _ _
-    _ = |x| + |z| := by simp [Complex.norm_real, Real.norm_eq_abs]
+    _ = |x| + |z| := by simp [Complex.norm_real]
 
 lemma bracketMinus_bound (m : ℕ) (p q r z : ℝ) :
     ‖(((p - q + r : ℝ) : ℂ) + Complex.I * (z : ℂ)) ^ m‖
@@ -68,7 +70,7 @@ lemma pPlus_isHomogeneous (m : ℕ) : (pPlus m).IsHomogeneous m := by
   have h1 : (MvPolynomial.X (R := ℂ) (0 : Fin 2) - MvPolynomial.X 1).IsHomogeneous 1 :=
     (MvPolynomial.isHomogeneous_X ℂ 0).sub (MvPolynomial.isHomogeneous_X ℂ 1)
   have h2 := h1.pow m
-  simpa only [pPlus, mul_one, one_mul] using h2
+  simpa only [pPlus, one_mul] using h2
 
 lemma eval_pMinus (m : ℕ) (a b : ℂ) : MvPolynomial.eval ![a, b] (pMinus m) = (-(a + b)) ^ m := by
   simp [pMinus, MvPolynomial.eval_pow]

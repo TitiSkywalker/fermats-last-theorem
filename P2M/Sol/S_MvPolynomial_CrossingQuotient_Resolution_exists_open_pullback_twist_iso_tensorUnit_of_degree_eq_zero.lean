@@ -1,29 +1,28 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import Theorems.Thm_eq_add_sub_mul_natCast_of_sub_two_mul_add_eq_zero
-import Theorems.Thm_AlgebraicGeometry_isOpenImmersion_and_isClosedImmersion_of_comp_eq_id
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_tensor_invModule_pow_tensor_module_iso_of_forall_notMem_support
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
-import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_isProper_toCrossing
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_and_isInvertible_of_mul_of_sup_eq_top
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_comap_of_isIntegral
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_hom_tensorUnit_app_eq_smul
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_eq_ofIdealTop_of_app_eq_smul
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_module_iso_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_invModule_iso_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_ev_app_tensorUnit
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_nonempty_invModule_prod_pow_iso_tensorUnit_of_prod_pow_eq_zeroSchemeIdeal
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_nonempty_invModule_prod_pow_tensor_module_prod_pow_iso_tensorUnit_of_arithProg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+public import Theorems.Thm_eq_add_sub_mul_natCast_of_sub_two_mul_add_eq_zero
+public import Theorems.Thm_AlgebraicGeometry_isOpenImmersion_and_isClosedImmersion_of_comp_eq_id
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_tensor_invModule_pow_tensor_module_iso_of_forall_notMem_support
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_isProper_toCrossing
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_and_isInvertible_of_mul_of_sup_eq_top
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_comap_of_isIntegral
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_hom_tensorUnit_app_eq_smul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_eq_ofIdealTop_of_app_eq_smul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_module_iso_tensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_invModule_iso_tensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_nonempty_invModule_prod_pow_iso_tensorUnit_of_prod_pow_eq_zeroSchemeIdeal
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_nonempty_invModule_prod_pow_tensor_module_prod_pow_iso_tensorUnit_of_arithProg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_exists_open_pullback_twist_iso_tensorUnit_of_degree_eq_zero
 attribute [-instance] AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial SheafOfModules.isIso_ihomModelToIhom
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.ProjPresentation.mk.injEq AlgebraicGeometry.Scheme.Modules.ProjPresentation.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq PresheafOfModules.InternalHom.IsSheafAux.appAt_toPresheafHom SheafOfModules.ihomSectionsEquivFamily_unit AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_apply SheafOfModules.ihomEval_unit_app AlgebraicGeometry.Scheme.Modules.ihomEval_zero_right AlgebraicGeometry.Scheme.Modules.ihomEval_zero_left AlgebraicGeometry.Scheme.Modules.homOfFamily_app_apply SheafOfModules.unit_ihomSectionsEquivFamily AlgebraicGeometry.Scheme.Modules.familyOfHom_app AlgebraicGeometry.Scheme.Modules.restrictUnitIso_hom_app_apply AlgebraicGeometry.Scheme.Modules.restrictUnitIso_inv_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomOfFamily_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_symm_apply
@@ -137,7 +136,7 @@ theorem support_inter_fibre_eq_empty {Y M T : Scheme.{u}} (πY : Y ⟶ T) (πM :
   rw [hsupp, Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage, Scheme.Hom.support_ker,
     t.isClosedEmbedding.isClosed_range.closure_eq]
   ext y
-  simp only [Set.mem_inter_iff, Set.mem_diff, Set.mem_preimage, Set.mem_singleton_iff, Set.mem_empty_iff_false,
+  simp only [Set.mem_inter_iff, Set.mem_diff, Set.mem_singleton_iff, Set.mem_empty_iff_false,
     iff_false, not_and, and_imp]
   rintro ⟨s', hs'⟩ hy2 hy3
   have hs0 : s' = s₀ := by
@@ -381,7 +380,7 @@ theorem exists_arithProg_of_hdeg (e : ℕ) {m : ℕ} (pos neg d : Fin m → ℕ)
     intro k hk
     rw [hb k (by omega), hb (k + 1) (by omega), hb (k + 2) (by omega)]
     have H := hdeg (k + 1) (by omega) hk
-    simp only [Nat.add_sub_cancel] at H
+    simp only at H
     have hs : ∀ j, ((pos j : ℤ) - neg j) * min (k : ℤ) (d j) - 2 * (((pos j : ℤ) - neg j) * min ((k + 1 : ℕ) : ℤ) (d j)) +
         ((pos j : ℤ) - neg j) * min ((k + 2 : ℕ) : ℤ) (d j) = -(if d j = k + 1 then ((pos j : ℤ) - neg j) else 0) := by
       intro j
@@ -733,9 +732,9 @@ theorem exists_open_trivial
     have hPi2 : (∏ j, P j ^ neg j).IsInvertible := hprod _ fun j => (hPinv j).pow _
 
     have I1 : KP * Fvp * C = (∏ j, P j ^ pos j) * (HN * W₁) := by
-      simp only [KP, Fvp, C, P, HN, W₁, K, mul_pow, pow_add, Finset.prod_mul_distrib]; ring
+      simp only [KP, Fvp, C, P, HN, W₁, mul_pow, pow_add, Finset.prod_mul_distrib]; ring
     have I2 : KN * Fvn * C = (∏ j, P j ^ neg j) * (HP * W₂) := by
-      simp only [KN, Fvn, C, P, HP, W₂, K, mul_pow, pow_add, Finset.prod_mul_distrib]; ring
+      simp only [KN, Fvn, C, P, HP, W₂, mul_pow, pow_add, Finset.prod_mul_distrib]; ring
     have I3 : ∀ (q : Fin m → ℕ) (w : Fin (e + 1) → ℕ),
         (∏ j, Vj j ^ q j) * ∏ k, Fk k ^ w k = ∏ k, Fk k ^ (w k + ∑ j, q j * min (k : ℕ) (d j)) := by
       intro q w

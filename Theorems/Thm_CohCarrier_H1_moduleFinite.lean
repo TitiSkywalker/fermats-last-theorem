@@ -1,8 +1,12 @@
-import Definitions.Def_CohCarrier_Level
-import Mathlib.Algebra.Module.Hom
-import Mathlib.RingTheory.Noetherian.Basic
-import P2M.Util
-import P2M.Sol.S_CohCarrier_H1_moduleFinite
+module
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_H1_moduleFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CohCarrier

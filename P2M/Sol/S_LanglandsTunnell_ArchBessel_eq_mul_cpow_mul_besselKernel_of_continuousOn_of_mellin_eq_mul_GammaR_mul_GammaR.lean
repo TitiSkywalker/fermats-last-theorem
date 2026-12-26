@@ -1,7 +1,11 @@
-import Definitions.Def_LanglandsTunnell_ArchBessel
-import Theorems.Thm_LanglandsTunnell_ArchBessel_mellin_besselKernel_eq_mul_Gamma_mul_Gamma
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchBessel
+public import Theorems.Thm_LanglandsTunnell_ArchBessel_mellin_besselKernel_eq_mul_Gamma_mul_Gamma
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_ArchBessel_eq_mul_cpow_mul_besselKernel_of_continuousOn_of_mellin_eq_mul_GammaR_mul_GammaR
 
 set_option autoImplicit false
@@ -114,7 +118,7 @@ theorem solution
   obtain ⟨g, hg⟩ : ∃ g : ℝ → ℂ, g = fun t : ℝ => 2 * A * ((t : ℂ) ^ m) * besselKernel ν (2 * Real.pi * t) :=
     ⟨_, rfl⟩
   have hgE : g = fun t : ℝ => (2 * A) • ((t : ℂ) ^ m • (fun x : ℝ => besselKernel ν x) (2 * Real.pi * t)) := by
-    funext t; simp only [hg, smul_eq_mul]; ring
+    funext t; simp only [hg]; ring
   have hGconv : ∀ s : ℂ, |ν.re| - m.re < s.re → MellinConvergent g s := by
     intro s hs
     rw [hgE]

@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_Submodule_ofFiniteIdele_one
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_Submodule_ofFiniteIdele_one
+public import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_isOrder_le_localBox_iff_conj_apply_mem_adicCompletionIntegers
 
 set_option autoImplicit false
@@ -126,8 +129,7 @@ theorem la_exists_basis_of_isLattice (M : Submodule ℤ K) [Submodule.IsLattice 
   refine ⟨n, bZ.extendOfIsLattice ℚ, ?_⟩
   have hrange : Set.range (bZ.extendOfIsLattice ℚ) = M.subtype '' Set.range bZ := by
     ext x
-    simp only [Set.mem_range, Module.Basis.extendOfIsLattice_apply, Set.mem_image,
-      Submodule.coe_subtype]
+    simp only [Set.mem_range, Module.Basis.extendOfIsLattice_apply, Submodule.coe_subtype]
     exact ⟨fun ⟨k, hk⟩ => ⟨bZ k, ⟨k, rfl⟩, hk⟩, fun ⟨y, ⟨k, hk⟩, hy⟩ => ⟨k, by rw [hk]; exact hy⟩⟩
   rw [hrange, ← Submodule.map_span, bZ.span_eq, Submodule.map_top, Submodule.range_subtype]
 
@@ -335,7 +337,7 @@ theorem pz_exists_int_sub_eq_pow_mul {ℓ : ℕ} (hℓ : ℓ.Prime) (v : HOS) (h
       rw [Valued.mem_nhds]
       refine ⟨Units.mk0 (Valued.v.restrict ((ℓ : v.adicCompletion ℚ) ^ e))
         ((Valuation.ne_zero_iff _).mpr hℓe0), fun y hy => ?_⟩
-      simp only [Set.mem_setOf_eq, Units.val_mk0] at hy ⊢
+      simp only [Set.mem_setOf_eq] at hy ⊢
       exact (Valuation.restrict_lt_iff _).mp hy
     have hd : Dense (Set.range (algebraMap ℚ (v.adicCompletion ℚ))) :=
       HeightOneSpectrum.denseRange_algebraMap (K := ℚ) (v := v)

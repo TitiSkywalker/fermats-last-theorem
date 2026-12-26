@@ -1,8 +1,12 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AutomorphicForm_mem_localIntegralSet_mul_singleton_diagonal_mul_localIntegralSet_iff_norm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Theorems.Thm_AutomorphicForm_mem_localIntegralSet_mul_singleton_diagonal_mul_localIntegralSet_iff_norm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_unipotentGL2_conj_diagonal_mem_doubleCoset_iff_and_norm_sub_mul_measureReal_le
 
@@ -146,7 +150,7 @@ def ball (ϖ : v.adicCompletionIntegers K) (n : ℤ) : Set Kv := {u | ‖u‖ �
 
 theorem ball_eq_closedBall (ϖ : v.adicCompletionIntegers K) (n : ℤ) :
     ball K v ϖ n = Metric.closedBall (0 : Kv) (‖(ϖ : Kv)‖ ^ n) := by
-  ext u; simp [ball, Metric.mem_closedBall, dist_zero_right]
+  ext u; simp [ball, dist_zero_right]
 
 theorem ball_zero (ϖ : v.adicCompletionIntegers K) : ball K v ϖ 0 = (v.adicCompletionIntegers K : Set Kv) := by
   rw [ball_eq_closedBall, zpow_zero, coe_integers_eq_closedBall]
@@ -379,7 +383,7 @@ theorem conj_mem_doubleCoset_iff {ϖ : v.adicCompletionIntegers K} (hϖ : Irredu
   have hpos : 0 < ‖(ϖ : Kv)‖ ^ m₂ := zpow_pos (norm_uniformiser_pos K v hϖ) m₂
   rw [AutomorphicForm.mem_localIntegralSet_mul_singleton_diagonal_mul_localIntegralSet_iff_norm K v (ϖ : Kv) hπ0
     hπ1.le m₁ m₂ hm dl hdl, conj_diagonal_coe K v ht u, Matrix.det_fin_two_of, mul_zero, sub_zero]
-  simp only [Fin.forall_fin_two, Fin.exists_fin_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  simp only [Fin.forall_fin_two, Fin.exists_fin_two, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_fin_one, norm_zero]
   constructor
   · rintro ⟨hdet, ⟨⟨ha, hy⟩, -, hb⟩, hex⟩

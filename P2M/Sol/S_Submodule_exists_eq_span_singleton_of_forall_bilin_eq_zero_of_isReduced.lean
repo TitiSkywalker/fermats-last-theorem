@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_exists_eq_span_singleton_of_forall_bilin_eq_zero_of_isReduced
 
 set_option autoImplicit false
@@ -112,8 +118,8 @@ theorem solution
         rw [map_smul, map_zero]
         funext k
         fin_cases k
-        · simpa using hc.1
-        · simpa using hc.2
+        · exact hc.1
+        · exact hc.2
       have hm := hmin n hn n' hn'
       rcases hcoord with ha | hb
       · obtain ⟨u, hu⟩ := hε_unit i (e n 0) (fun h0 => ha (hε_zero i _ h0))

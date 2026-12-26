@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_injective_liftBaseChange_h1CotangentMap_of_ker_eq_span_range_of_forall_exists_alternating
 
 set_option autoImplicit false
@@ -277,7 +283,7 @@ lemma alpha_theta (y : (Q.comp P).Ring ⊗[P.Ring] P.ker) :
   induction y using TensorProduct.induction_on with
   | zero =>
     rw [map_zero, map_zero, eq_comm, Extension.Cotangent.mk_eq_zero_iff]
-    simp only [map_zero]
+    simp only
     exact Ideal.zero_mem _
   | tmul q a =>
     rw [theta_tmul, LinearMap.liftBaseChange_tmul, Extension.Cotangent.map_mk, algebraMap_smul]

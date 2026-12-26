@@ -1,18 +1,17 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_valuationSubring_gaussType_unramified_laurentBaseChange_xHFunctionField
 
 set_option autoImplicit false
@@ -130,7 +129,7 @@ theorem gaussType_and_unramified
       rw [hcf, mul_inv, mul_comm ((algebraMap L F c)⁻¹), ← mul_assoc, mul_inv_cancel₀ hf0, one_mul]
     have hval1 : R.integers.valuation (c • f) = 1 := by
       have := R.integers.valuation_unit hcu.unit
-      simpa using this
+      exact this
     have hgnu : algebraMap L F c⁻¹ ∈ R.integers.nonunits := by
       rw [map_inv₀, hginv, R.integers.mem_nonunits_iff, map_mul, map_inv₀, hval1, inv_one, mul_one]
       exact (R.integers.mem_nonunits_iff).mp hf

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_isStandardEtale_polynomial_localizationAway_of_smooth_of_kaehlerDifferential
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem mem_smul_top_of_mk_mem {M : Type} [AddCommGroup M] [Module S M] (𝔪 : 
   obtain ⟨c, hc⟩ := hms
   have hcx : ((c : S) * (s : S)) • x = (c : S) • m := by
     have := hc
-    simp only [one_smul, Submonoid.smul_def, smul_smul] at this
+    simp only [one_smul, smul_smul] at this
     exact this
   have hnot : (c : S) * (s : S) ∉ 𝔪 := ‹𝔪.IsMaximal›.isPrime.mul_notMem c.2 s.2
   obtain ⟨y, i, hi, hyi⟩ := Ideal.IsMaximal.exists_inv ‹𝔪.IsMaximal› hnot

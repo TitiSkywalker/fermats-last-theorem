@@ -1,12 +1,15 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isCompact_localMaximalCompact3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_localMaximalCompact3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_finiteDimensional_fixedPoints_principalSeries3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.GroupTheory.GroupAction.Quotient
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isCompact_localMaximalCompact3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_localMaximalCompact3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_finiteDimensional_fixedPoints_principalSeries3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_finset_coefficientFn_mem_span_of_isOpen
 
@@ -289,7 +292,7 @@ private theorem gl3AmbientRightTranslate_mul_apply (a b : LocalGL3 v) (f : Local
     gl3AmbientRightTranslate (R := ℂ) (a * b) f =
       gl3AmbientRightTranslate (R := ℂ) a (gl3AmbientRightTranslate (R := ℂ) b f) := by
   funext x
-  simp [gl3AmbientRightTranslate_apply, mul_assoc]
+  simp [mul_assoc]
 
 private noncomputable def coeffL (Λ : ↥(principalSeries3 v χ) →ₗ[ℂ] ℂ) : ↥(principalSeries3 v χ) →ₗ[ℂ] (LocalGL3 v → ℂ) where
   toFun f := coefficientFn Λ f

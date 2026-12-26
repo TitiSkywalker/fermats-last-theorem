@@ -1,11 +1,12 @@
-import Definitions.Def_GaloisRep_Adic
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
-import Mathlib.RingTheory.Nakayama
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Adic
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
+public import Mathlib.RingTheory.Nakayama
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_span_range_eq_top_of_residual_isAbsolutelyIrreducible
 
 set_option autoImplicit false

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_tensorProduct_eq_of_forall_lift_apply_eq_of_flat_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_tensorProduct_eq_of_forall_lift_apply_eq_of_flat_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finiteFlatModel_comul_comp_heckeEndo
 
 set_option autoImplicit false
@@ -62,7 +67,7 @@ theorem solution
     rw [k7]
     induction (Coalgebra.comul (R := (GaloisRep.ratLocalizedAt p)) x) using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [Algebra.TensorProduct.lift_tmul, TensorProduct.map_tmul]
+    | tmul a b => simp [TensorProduct.map_tmul]
     | add a b ha hb => simp only [map_add, ha, hb]
   · let u : WithConv (H →ₐ[(GaloisRep.ratLocalizedAt p)] (AlgebraicClosure ℚ)) := 1
     let g : WithConv (H →ₐ[(GaloisRep.ratLocalizedAt p)] (AlgebraicClosure ℚ)) := toConv ((ofConv u).comp (φ t))

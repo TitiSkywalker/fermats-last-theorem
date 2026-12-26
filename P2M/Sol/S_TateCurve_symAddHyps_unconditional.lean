@@ -1,7 +1,11 @@
-import Definitions.Def_TateCurve_XMultSeparation
-import Theorems.Thm_TateCurve_symAdd_sum_allParams_unconditional
-import Theorems.Thm_TateCurve_diffHyp_unconditional
-import P2M.Util
+module
+public import Definitions.Def_TateCurve_XMultSeparation
+public import Theorems.Thm_TateCurve_symAdd_sum_allParams_unconditional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_symAddHyps_unconditional
 
 open TateCurve

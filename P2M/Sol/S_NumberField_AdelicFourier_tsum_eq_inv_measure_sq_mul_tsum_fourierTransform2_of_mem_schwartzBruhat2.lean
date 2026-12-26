@@ -1,13 +1,15 @@
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_AdelicBox_exists_eq_sum_indicator_pi_image_integralFiniteAdeles
-import Theorems.Thm_NumberField_AdelicBox_map_ringEquiv_mixedSpace_eq_smul_volume_prod
-import Theorems.Thm_NumberField_AdelicFourier_tsum_eq_inv_measure_sq_mul_tsum_fourierTransform2_schwartzMap_mul_indicator_pi
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Theorems.Thm_NumberField_AdelicBox_isLocallyConstant_and_hasCompactSupport_indicator_image_integralFiniteAdeles
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_NumberField_AdelicBox_exists_eq_sum_indicator_pi_image_integralFiniteAdeles
+public import Theorems.Thm_NumberField_AdelicBox_map_ringEquiv_mixedSpace_eq_smul_volume_prod
+public import Theorems.Thm_NumberField_AdelicFourier_tsum_eq_inv_measure_sq_mul_tsum_fourierTransform2_schwartzMap_mul_indicator_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_tsum_eq_inv_measure_sq_mul_tsum_fourierTransform2_of_mem_schwartzBruhat2
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -196,10 +198,10 @@ omit [BorelSpace (AdeleRing (𝓞 F) F)] [μ.IsAddHaarMeasure] in
 theorem P_smul (c : ℂ) {Φ : (Fin 2 → AdeleRing (𝓞 F) F) → ℂ} (h : P μ ψ Φ) : P μ ψ (c • Φ) := by
   obtain ⟨hint, hs1, hs2, heq⟩ := h
   refine ⟨hint.smul c, ?_, ?_, ?_⟩
-  · simpa [Pi.smul_apply, smul_eq_mul] using hs1.mul_left c
+  · simpa [smul_eq_mul] using hs1.mul_left c
   · unfold fourierTransform2 at hs2 ⊢
     rw [fourierIntegral_smul]
-    simpa [Pi.smul_apply, smul_eq_mul] using hs2.mul_left c
+    simpa [Pi.smul_apply] using hs2.mul_left c
   · unfold fourierTransform2 at heq hs2 ⊢
     rw [fourierIntegral_smul]
     simp only [Pi.smul_apply, smul_eq_mul]
@@ -239,9 +241,9 @@ theorem P_add (hψc : Continuous ψ) (hψu : ∀ x, ‖ψ x‖ = 1)
     exact fourierIntegral_add _ _ w (integrable_kernel_mul hψc hψu hint w)
       (integrable_kernel_mul hψc hψu hint' w)
   refine ⟨hint.add hint', ?_, ?_, ?_⟩
-  · simpa [Pi.add_apply] using hs1.add hs1'
+  · simpa using hs1.add hs1'
   · rw [hadd]
-    simpa [Pi.add_apply] using hs2.add hs2'
+    simpa using hs2.add hs2'
   · rw [hadd]
     simp only [Pi.add_apply]
     rw [hs1.tsum_add hs1', hs2.tsum_add hs2', heq, heq']
@@ -253,7 +255,7 @@ theorem P_sum (hψc : Continuous ψ) (hψu : ∀ x, ‖ψ x‖ = 1)
     (h : ∀ i ∈ s, P μ ψ (Φ i)) : P μ ψ (∑ i ∈ s, c i • Φ i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using (P_zero : P μ ψ 0)
+  | empty => exact (P_zero : P μ ψ 0)
   | insert a s ha ih =>
     rw [Finset.sum_insert ha]
     exact P_add hψc hψu (P_smul (c a) (h a (Finset.mem_insert_self a s)))
@@ -297,7 +299,7 @@ theorem P_pureTensor
                 (1 : (Fin 2 → FiniteAdeleRing (𝓞 F) F) → ℂ) (fun i => (x i).2) := by
     funext x
     rw [hh]
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, coset]
+    simp only [Finset.sum_apply, Pi.smul_apply, Finset.mul_sum, coset]
     refine Finset.sum_congr rfl fun k _ => ?_
     ring
   rw [key]

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_tsum_subtype_eq_zero_of_forall_mem_starAlgebra_adjoin_coord_tsum_mul_eq_of_noAtom
 
 set_option autoImplicit false

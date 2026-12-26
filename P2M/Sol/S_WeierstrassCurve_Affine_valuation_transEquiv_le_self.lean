@@ -1,5 +1,11 @@
-import Definitions.Def_EllipticCurve_FunctionFieldPullback
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_FunctionFieldPullback
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_valuation_transEquiv_le_self
 
 namespace WeierstrassCurve
@@ -97,7 +103,7 @@ theorem eval_derivative_wAtY (a b : K) : (derivative (wAtY W K b)).eval a =
     (W⁄K).a₁ * b - (3 * a ^ 2 + 2 * (W⁄K).a₂ * a + (W⁄K).a₄) := by
   simp only [wAtY, derivative_add, derivative_sub, derivative_mul, derivative_pow, derivative_C,
     derivative_X, eval_add, eval_sub, eval_mul, eval_pow, eval_C, eval_X,
-    Nat.cast_ofNat, zero_mul, mul_zero, mul_one, zero_add, add_zero]
+    zero_mul, mul_zero, mul_one, zero_add, add_zero]
   ring
 
 omit [DecidableEq K] [IsAlgClosed K] [IsDedekindDomain (W⁄K).CoordinateRing] in

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Algebra_TensorProduct_injective_map_fixedPoints_val_and_range_eq_of_flat
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Algebra_TensorProduct_injective_map_fixedPoints_val_and_range_eq_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

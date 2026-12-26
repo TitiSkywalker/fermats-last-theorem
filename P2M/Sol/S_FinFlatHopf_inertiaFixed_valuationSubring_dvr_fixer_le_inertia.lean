@@ -1,13 +1,19 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Mathlib.FieldTheory.KrullTopology
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Theorems.Thm_ValuationSubring_exists_eq_pow_mul_of_forall_mem_inertiaSubgroupIn
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Mathlib.FieldTheory.KrullTopology
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Theorems.Thm_ValuationSubring_exists_eq_pow_mul_of_forall_mem_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FinFlatHopf_inertiaFixed_valuationSubring_dvr_fixer_le_inertia
 
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped Pointwise
 

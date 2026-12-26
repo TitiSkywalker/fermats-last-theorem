@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgEquiv_algebraMap_det_toLinearMap_sub_smul_id_eq_of_orderOf_eq_finrank
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ theorem sub_smul_eq_comp (c : E) :
     (σ : E →ₐ[F] E).toLinearMap - c • (LinearMap.id : E →ₗ[F] E) =
       (σ : E →ₐ[F] E).toLinearMap ∘ₗ (1 - T σ c) := by
   ext y
-  simp [T_apply, map_mul]
+  simp [T_apply]
 
 variable (hσ : orderOf σ = finrank F E)
 include hσ

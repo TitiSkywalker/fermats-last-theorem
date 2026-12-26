@@ -1,4 +1,10 @@
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 
@@ -25,7 +31,7 @@ theorem anglePhase_ne_zero (z : ℂˣ) : anglePhase z ≠ 0 := fun h => by
   have := norm_anglePhase z; rw [h, norm_zero] at this; exact one_ne_zero this.symm
 
 theorem anglePhase_mul (z w : ℂˣ) : anglePhase (z * w) = anglePhase z * anglePhase w := by
-  simp only [anglePhase, Units.val_mul, norm_mul, Complex.ofReal_mul, div_eq_mul_inv, mul_inv]
+  simp only [anglePhase, Units.val_mul, norm_mul, Complex.ofReal_mul, mul_inv]
   ring
 
 def complexCharFun (u : ℂ) (k : ℤ) : ℂˣ →* ℂˣ where

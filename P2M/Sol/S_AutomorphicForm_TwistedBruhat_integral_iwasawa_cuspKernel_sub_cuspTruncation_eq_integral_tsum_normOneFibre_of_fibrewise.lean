@@ -1,20 +1,20 @@
-import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_AdelicTracePushforward
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_AdelicTracePushforward
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+public import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_TwistedBruhat_integral_iwasawa_cuspKernel_sub_cuspTruncation_eq_integral_tsum_normOneFibre_of_fibrewise
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -110,8 +110,7 @@ theorem trace_det_of_charpoly_eq {M : Matrix (Fin 2) (Fin 2) K} {a : K} (h : M.c
   rw [Matrix.charpoly_fin_two, X_sub_C_sq] at h
   have h1 := congrArg (fun p : K[X] => p.coeff 1) h
   have h0 := congrArg (fun p : K[X] => p.coeff 0) h
-  simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_X_one, coeff_C, if_true,
-    mul_one] at h1 h0
+  simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_X_one, coeff_C, if_true] at h1 h0
   norm_num at h1 h0
   exact ⟨h1, h0⟩
 theorem isCentralType_smul_iff {M : Matrix (Fin 2) (Fin 2) K} {t : K} (ht : t ≠ 0) :
@@ -244,7 +243,7 @@ theorem sigmaPartialNorm_upper (σ : L ≃ₐ[K] L) (δ : GL (Fin 2) L) (d₀ d�
         Matrix (Fin 2) (Fin 2) L) 1 1 = (sigmaPartialNorm (Units.map ((σ : L →+* L) : L →* L)) d₁ r : Lˣ) := by
   induction r with
   | zero =>
-      simp only [sigmaPartialNorm_zero, Matrix.GeneralLinearGroup.coe_one, Units.val_one]
+      simp only [sigmaPartialNorm_zero, Units.val_one]
       exact ⟨Matrix.one_apply_ne (by decide), Matrix.one_apply_eq 0, Matrix.one_apply_eq 1⟩
   | succ r ih =>
       obtain ⟨i10, i00, i11⟩ := ih
@@ -411,10 +410,10 @@ def J1 (a : {α : Lˣ // Algebra.norm K (α : L) = 1}) : Set (GL (Fin 2) L) :=
     (δ : Matrix (Fin 2) (Fin 2) L) 0 0 = ((a : Lˣ) : L)}
 
 theorem Iset_one (a : {α : Lˣ // Algebra.norm K (α : L) = 1}) : Iset K L σ hgen 1 a = I1 K L σ hgen a := by
-  ext δ; simp only [Iset, I1, Set.mem_setOf_eq, Units.val_one, one_mul]
+  ext δ; simp only [Iset, I1, Units.val_one, one_mul]
 
 theorem Jset_one (a : {α : Lˣ // Algebra.norm K (α : L) = 1}) : Jset K L 1 a = J1 K L a := by
-  ext δ; simp only [Jset, J1, Set.mem_setOf_eq, Units.val_one, one_mul]
+  ext δ; simp only [Jset, J1, Units.val_one, one_mul]
 
 def Kgen (T : Set (GL (Fin 2) L)) (φ : AdelicGL2 (𝓞 L) L → ℂ) (z : (AdeleRing (𝓞 L) L)ˣ) (g : AdelicGL2 (𝓞 L) L) : ℂ :=
   ∑ᶠ δ ∈ T, φ (g⁻¹ * globalPoints (𝓞 L) L δ * sigmaAdelicAct K L D σ (centralScalar (𝓞 L) L z * g))
@@ -839,7 +838,7 @@ theorem Tgen_eq_tsum_fib (hloc : AutomorphicForm.AdelicKernelLocalFiniteness L) 
     have hfil : ∀ i, (sT.filter fun δ => δ ∈ fib L T ind i) = sT.filter fun δ => ind δ = i := by
       intro i
       ext δ
-      simp only [Finset.mem_filter, fib, Set.mem_setOf_eq, and_congr_right_iff]
+      simp only [Finset.mem_filter, Set.mem_setOf_eq, and_congr_right_iff]
       intro hδ
       exact ⟨fun h => h.2, fun h => ⟨(hΓT.mem_toFinset.mp hδ).2, h⟩⟩
     have hfilT : (sT.filter fun δ => δ ∈ T) = sT := by
@@ -904,7 +903,7 @@ theorem fib_cusp_eq_Iset (p : Lˣ × N1 K L) :
     fib L (normUnipotentSet K L σ hgen ∩ (borelSubgroup L : Set (GL (Fin 2) L))) (ind₂ K L) p =
       Iset K L σ hgen p.1 p.2 := by
   ext δ
-  simp only [fib, Iset, ind₂, Set.mem_setOf_eq, Set.mem_inter_iff, SetLike.mem_coe, Prod.ext_iff]
+  simp only [fib, Iset, ind₂, Set.mem_setOf_eq, Set.mem_inter_iff, Prod.ext_iff]
   constructor
   · rintro ⟨⟨hNU, hB⟩, hu, ha⟩
     have h10 : (δ : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 := hB
@@ -917,7 +916,7 @@ theorem fib_cusp_eq_Iset (p : Lˣ × N1 K L) :
 theorem fib_borelNormOne_eq_Jset (p : Lˣ × N1 K L) :
     fib L (borelNormOneSet K L) (ind₂ K L) p = Jset K L p.1 p.2 := by
   ext δ
-  simp only [fib, Jset, ind₂, borelNormOneSet, Set.mem_setOf_eq, Prod.ext_iff]
+  simp only [fib, Jset, ind₂, Set.mem_setOf_eq, Prod.ext_iff]
   constructor
   · rintro ⟨⟨h10, hN⟩, hu, ha⟩
     have h11 := (u11_eq_iff L (ne_zero_of_upper L δ h10).2).mp hu
@@ -933,7 +932,7 @@ def J1u : Set (GL (Fin 2) L) :=
     Algebra.norm K ((δ : Matrix (Fin 2) (Fin 2) L) 0 0 / (δ : Matrix (Fin 2) (Fin 2) L) 1 1) = 1}
 theorem fib_I1u_eq_I1 (a : N1 K L) : fib L (I1u K L σ hgen) (aOf K L) a = I1 K L σ hgen a := by
   ext δ
-  simp only [fib, I1, I1u, Set.mem_setOf_eq]
+  simp only [fib, I1, Set.mem_setOf_eq]
   constructor
   · rintro ⟨⟨hNU, h10, h11⟩, ha⟩
     have h11' : (δ : Matrix (Fin 2) (Fin 2) L) 1 1 = ((1 : Lˣ) : L) := h11
@@ -947,7 +946,7 @@ theorem fib_I1u_eq_I1 (a : N1 K L) : fib L (I1u K L σ hgen) (aOf K L) a = I1 K 
     exact ⟨⟨hNU, h10, h11⟩, (aOf_eq_iff K L h11' hN a).mpr (by rw [h00, Units.val_one, one_mul])⟩
 theorem fib_J1u_eq_J1 (a : N1 K L) : fib L (J1u K L) (aOf K L) a = J1 K L a := by
   ext δ
-  simp only [fib, J1, J1u, Set.mem_setOf_eq]
+  simp only [fib, J1, Set.mem_setOf_eq]
   constructor
   · rintro ⟨⟨h10, h11, hN⟩, ha⟩
     have h11' : (δ : Matrix (Fin 2) (Fin 2) L) 1 1 = ((1 : Lˣ) : L) := h11

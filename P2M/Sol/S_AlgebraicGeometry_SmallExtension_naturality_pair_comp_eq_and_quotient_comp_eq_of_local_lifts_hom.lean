@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAtVia
-import Definitions.Def_Algebra_PointDerivations
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Theorems.Thm_AlgebraicGeometry_IsPullback_exists_iso_Spec_quotient_comp_morphismRestrict_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAtVia
+public import Definitions.Def_Algebra_PointDerivations
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Theorems.Thm_AlgebraicGeometry_IsPullback_exists_iso_Spec_quotient_comp_morphismRestrict_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_naturality_pair_comp_eq_and_quotient_comp_eq_of_local_lifts_hom
 
 set_option autoImplicit false
@@ -310,7 +313,7 @@ theorem solution
       have hx : V'.ι.base x ∈ ((V' : (↑(𝒱.U (t.1 0)) : Scheme.{u}).Opens) : Set ↑(𝒱.U (t.1 0))) := by
         rw [← Scheme.Opens.range_ι V']; exact ⟨x, rfl⟩
       rw [hV'set] at hx
-      simpa using hx
+      exact hx
     have hVt2 : (𝒱.inter t) ≤ 𝒱.U (t.1 0) ⊓ 𝒱.U (t.1 1) := le_inf (𝒱.inter_le t 0) (𝒱.inter_le t 1)
 
     obtain ⟨κ, hκ⟩ : ∃ κ : (↑V' : Scheme.{u}) ⟶ ↑(𝒱.U (t.1 0) ⊓ 𝒱.U (t.1 1)), κ ≫ (𝒱.U (t.1 0) ⊓ 𝒱.U (t.1 1)).ι = V'.ι ≫ (𝒱.U (t.1 0)).ι := by
@@ -337,7 +340,7 @@ theorem solution
         show ((A₀.homOfLE ha ≫ (𝒰.U a).ι).base p) ∈ (((𝒰.U (lam (t.1 0)) ⊓ 𝒰.U (lam (t.1 1))) : A₀.Opens) : Set A₀)
         rw [Scheme.homOfLE_ι, ← Scheme.Opens.range_ι ((𝒰.U (lam (t.1 0)) ⊓ 𝒰.U (lam (t.1 1))))]
         exact ⟨p, rfl⟩
-      simpa [Scheme.Hom.comp_base] using hp
+      simpa using hp
     obtain ⟨γ, hγ⟩ := hγex (lam (t.1 0)) inf_le_left
     obtain ⟨γ', hγ'⟩ := hγex (lam (t.1 1)) inf_le_right
     obtain ⟨γX, γX', hγX, hγX', hφγX⟩ := hφXg (t.1 0) (t.1 1) (t.2 (by decide))

@@ -1,8 +1,12 @@
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Theorems.Thm_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_map
-import Mathlib.AlgebraicGeometry.EllipticCurve.ModelsWithJ
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Theorems.Thm_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_formalGroupLawFixed_comm_of_commRing
 
 set_option autoImplicit false
@@ -17,7 +21,7 @@ theorem commW_swap_map {U R : Type*} [CommRing U] [CommRing R] (φ : U →+* R) 
     (fun i => MvPowerSeries.map φ ((![MvPowerSeries.X 1, MvPowerSeries.X 0] : Fin 2 → MvPowerSeries (Fin 2) U) i)) =
       (![MvPowerSeries.X 1, MvPowerSeries.X 0] : Fin 2 → MvPowerSeries (Fin 2) R) := by
   funext i
-  fin_cases i <;> simp [MvPowerSeries.map_X]
+  fin_cases i <;> simp
 
 theorem commW_of_map {U R : Type*} [CommRing U] [CommRing R] (φ : U →+* R) (Wu : WeierstrassCurve U)
     (hU : Wu.formalGroupLawFixed =
@@ -48,7 +52,7 @@ theorem commW_univ_Δ_ne_zero : commW_univ.Δ ≠ 0 := by
   intro h0
   have h1 : (commW_univ.map (MvPolynomial.eval ![(0 : ℤ), 0, 1, 0, 0])).Δ = (WeierstrassCurve.ofJ0 ℤ).Δ := by
     congr 1
-    ext <;> simp [commW_univ, WeierstrassCurve.ofJ0, MvPolynomial.eval_X]
+    ext <;> simp [commW_univ, WeierstrassCurve.ofJ0]
   rw [WeierstrassCurve.map_Δ, h0, map_zero, WeierstrassCurve.ofJ0_Δ] at h1
   norm_num at h1
 
@@ -72,7 +76,7 @@ theorem solution
       MvPowerSeries.subst ![MvPowerSeries.X 1, MvPowerSeries.X 0] W.formalGroupLawFixed := by
   have hW : WeierstrassCurve.commW_univ.map
       (MvPolynomial.eval₂Hom (Int.castRingHom R) ![W.a₁, W.a₂, W.a₃, W.a₄, W.a₆]) = W := by
-    ext <;> simp [WeierstrassCurve.commW_univ, MvPolynomial.eval₂Hom_X']
+    ext <;> simp [WeierstrassCurve.commW_univ]
   have h := WeierstrassCurve.commW_of_map
     (MvPolynomial.eval₂Hom (Int.castRingHom R) ![W.a₁, W.a₂, W.a₃, W.a₄, W.a₆])
     WeierstrassCurve.commW_univ WeierstrassCurve.commW_univ_comm

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Deformations_ProartinianCat
-import Definitions.Def_CategoryTheory_Subfunctor_OfIsTerminal
+module
+public import Mathlib
+public import Definitions.Def_Deformations_ProartinianCat
+public import Definitions.Def_CategoryTheory_Subfunctor_OfIsTerminal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

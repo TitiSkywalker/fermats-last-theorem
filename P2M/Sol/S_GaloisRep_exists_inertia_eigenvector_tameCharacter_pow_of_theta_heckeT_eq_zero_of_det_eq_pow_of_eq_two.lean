@@ -1,22 +1,25 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_GaloisRep_TameCharacter
-import Theorems.Thm_CuspForm_exists_galoisRepAdic_inertia_eigenvector_tameCharacter_of_not_isUnit_heckeT_of_ne_two
-import Theorems.Thm_CuspForm_heckeAlgebra_exists_ringHom_ker_residue_comp_eq_ker_of_one_le
-import Theorems.Thm_ResidualGaloisRep_exists_basis_monoidHom_toMatrix_eq_baseChangeAlong
-import Theorems.Thm_RingHom_exists_forall_eq_pow_prime_pow_of_ker_eq_of_finite_range
-import Theorems.Thm_GaloisRep_exists_inertia_eigenvector_tameCharacter_pow_map_of_forall_eq_pow
-import Theorems.Thm_GaloisRep_forall_stableLine_false_of_inertia_eigenvector_tameCharacter_pow
-import Theorems.Thm_GaloisRep_exists_conj_of_charpoly_frobenius_eq_of_absolutelyIrreducible
-import Theorems.Thm_GaloisRep_exists_inertia_eigenvector_tameCharacter_pow_of_conj_map
-import Theorems.Thm_FrobeniusDensity_statement
-import Theorems.Thm_GaloisRepAdic_charpoly_residual
-import Theorems.Thm_CuspForm_hasIntegralStructure_of_two_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Theorems.Thm_CuspForm_exists_galoisRepAdic_inertia_eigenvector_tameCharacter_of_not_isUnit_heckeT_of_ne_two
+public import Theorems.Thm_CuspForm_heckeAlgebra_exists_ringHom_ker_residue_comp_eq_ker_of_one_le
+public import Theorems.Thm_ResidualGaloisRep_exists_basis_monoidHom_toMatrix_eq_baseChangeAlong
+public import Theorems.Thm_RingHom_exists_forall_eq_pow_prime_pow_of_ker_eq_of_finite_range
+public import Theorems.Thm_GaloisRep_exists_inertia_eigenvector_tameCharacter_pow_map_of_forall_eq_pow
+public import Theorems.Thm_GaloisRep_forall_stableLine_false_of_inertia_eigenvector_tameCharacter_pow
+public import Theorems.Thm_GaloisRep_exists_conj_of_charpoly_frobenius_eq_of_absolutelyIrreducible
+public import Theorems.Thm_GaloisRep_exists_inertia_eigenvector_tameCharacter_pow_of_conj_map
+public import Theorems.Thm_FrobeniusDensity_statement
+public import Theorems.Thm_GaloisRepAdic_charpoly_residual
+public import Theorems.Thm_CuspForm_hasIntegralStructure_of_two_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_inertia_eigenvector_tameCharacter_pow_of_theta_heckeT_eq_zero_of_det_eq_pow_of_eq_two
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra
 attribute [-instance] CartierDual.instModuleFiniteViaBialgebra AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois instIsScalarTowerTensorProduct_definitions HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange
@@ -146,7 +149,7 @@ theorem solution
       (CuspForm.hasIntegralStructure_of_two_le N' 2 le_rfl) p θ
 
   have hTp_ker : CuspForm.heckeAlgebra.T hp hpN' (by simp : p ∉ (S : Set ℕ) \ {p}) ∈ RingHom.ker θ := by
-    simpa [RingHom.mem_ker] using hap0
+    simpa using hap0
   have hap : ¬ IsUnit (χ₀ (CuspForm.heckeAlgebra.T hp hpN' (by simp : p ∉ (S : Set ℕ) \ {p}))) := by
     intro hu
     have : CuspForm.heckeAlgebra.T hp hpN' (by simp : p ∉ (S : Set ℕ) \ {p}) ∈
@@ -198,7 +201,7 @@ theorem solution
       exact map_eq_zero_iff _ (RingHom.injective _)
     have e3 : IsLocalRing.residue 𝒪' (χ₀ t) = 0 ↔ θ t = 0 := by
       have := congrArg (fun I : Ideal (CuspForm.heckeAlgebra N' 2 ((S : Set ℕ) \ {p})) => t ∈ I) hkerχ
-      simpa [RingHom.mem_ker] using this
+      simpa using this
     rw [RingHom.mem_ker, RingHom.mem_ker, e1, e3, e2]
   have hfinrange : (Set.range f₁).Finite := by
     refine (Set.finite_range (fun y : IsLocalRing.ResidueField 𝒪' =>
@@ -268,7 +271,7 @@ theorem solution
         ((ρ₁ σ).val.map (RingHom.id (IsLocalRing.ResidueField P))).mulVec v₁ = P.tameCharacter π σ ^ (2 - 1) • v₁) ∨
       (∀ σ ∈ P.inertiaSubgroupIn ℚ,
         ((ρ₁ σ).val.map (RingHom.id (IsLocalRing.ResidueField P))).mulVec v₁ = (P.tameCharacter π σ ^ p) ^ (2 - 1) • v₁) := by
-    simpa [hρ₁val, Matrix.map_id, RingHom.coe_id] using hv₁I
+    simpa [hρ₁val, Matrix.map_id] using hv₁I
   have habs := GaloisRep.forall_stableLine_false_of_inertia_eigenvector_tameCharacter_pow
     p ρ₁ hfin₁ P hP π hπ (RingHom.id (IsLocalRing.ResidueField P)) 2 le_rfl (by have := hp.two_le; omega) ⟨v₁, hv₁, hv₁I'⟩
 

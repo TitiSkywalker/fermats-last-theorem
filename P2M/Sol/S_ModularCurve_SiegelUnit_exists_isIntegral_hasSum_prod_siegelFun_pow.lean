@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SiegelFunction
-import Theorems.Thm_ModularCurve_SiegelUnit_exists_isIntegral_hasSum_siegelFun
-import Theorems.Thm_ModularCurve_hasSum_qParam_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SiegelFunction
+public import Theorems.Thm_ModularCurve_SiegelUnit_exists_isIntegral_hasSum_siegelFun
+public import Theorems.Thm_ModularCurve_hasSum_qParam_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SiegelUnit_exists_isIntegral_hasSum_prod_siegelFun_pow
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ theorem IsIntPS.mul {A B : PowerSeries ℂ} (hA : IsIntPS A) (hB : IsIntPS B) : 
 
 theorem IsIntPS.pow {A : PowerSeries ℂ} (hA : IsIntPS A) (k : ℕ) : IsIntPS (A ^ k) := by
   induction k with
-  | zero => simpa using IsIntPS.one
+  | zero => exact IsIntPS.one
   | succ k ih => rw [pow_succ]; exact ih.mul hA
 
 theorem IsIntPS.prod {ι : Type*} (s : Finset ι) (A : ι → PowerSeries ℂ) (h : ∀ i ∈ s, IsIntPS (A i)) :
@@ -55,7 +60,7 @@ theorem Expands.one : Expands h 1 (fun _ => 1) := by
       fun m => if m = 0 then 1 else 0 := by
     funext m; rw [PowerSeries.coeff_one]; split_ifs with hm <;> simp [hm]
   rw [this]
-  simpa using hasSum_ite_eq 0 (1 : ℂ)
+  exact hasSum_ite_eq 0 (1 : ℂ)
 
 include hh in
 theorem Expands.mul {A B : PowerSeries ℂ} {F G : UpperHalfPlane → ℂ} (hA : Expands h A F) (hB : Expands h B G) :
@@ -66,7 +71,7 @@ include hh in
 theorem Expands.pow {A : PowerSeries ℂ} {F : UpperHalfPlane → ℂ} (hA : Expands h A F) (k : ℕ) :
     Expands h (A ^ k) (fun τ => F τ ^ k) := by
   induction k with
-  | zero => simpa using (Expands.one (h := h))
+  | zero => exact (Expands.one (h := h))
   | succ k ih =>
     have := Expands.mul hh ih hA
     simpa [pow_succ] using this
@@ -77,7 +82,7 @@ theorem Expands.prod {ι : Type*} (s : Finset ι) {A : ι → PowerSeries ℂ} {
     Expands h (∏ i ∈ s, A i) (fun τ => ∏ i ∈ s, F i τ) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using (Expands.one (h := h))
+  | empty => exact (Expands.one (h := h))
   | insert a s ha ih =>
     have := Expands.mul hh (hAF a (Finset.mem_insert_self a s)) (ih fun i hi => hAF i (Finset.mem_insert_of_mem hi))
     simpa [Finset.prod_insert ha] using this
@@ -214,7 +219,7 @@ theorem main (N : ℕ) [NeZero N] (e : ZMod N → ZMod N → ℕ) (he : e 0 0 = 
     by_cases h00 : r = 0 ∧ s = 0
     · obtain ⟨rfl, rfl⟩ := h00
       rw [hk00]
-      simpa using (Expands.one (h := (N : ℝ)))
+      exact (Expands.one (h := (N : ℝ)))
     · exact Expands.pow hNpos (hA_exp r s h00) (k r s)
 
   let Pser : PowerSeries ℂ := ∏ r : ZMod N, ∏ s : ZMod N, A r s ^ k r s
@@ -327,7 +332,7 @@ theorem main (N : ℕ) [NeZero N] (e : ZMod N → ZMod N → ℕ) (he : e 0 0 = 
     refine tendsto_finset_prod _ fun r _ => tendsto_finset_prod _ fun s _ => ?_
     by_cases h00 : r = 0 ∧ s = 0
     · obtain ⟨rfl, rfl⟩ := h00
-      simp only [hk00, pow_zero]
+      simp only [hk00]
       exact tendsto_const_nhds
     · exact ((hc1 r s h00).2.2.2.2).pow (k r s)
 

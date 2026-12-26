@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_EisensteinSeries_EisensteinG
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EisensteinSeries_EisensteinG
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinSeries_sum_eisensteinG_vecCons_eq_mul_tsum_divisorSum_mul_cexp_pow
 
 set_option autoImplicit false
@@ -53,7 +59,7 @@ theorem solution
         intro h
         apply hne
         have := congrFun h 1
-        simpa using this.symm
+        exact this.symm
       · intro h; exact absurd (Finset.mem_univ _) h
     · rw [if_neg hv]
       refine Finset.sum_eq_zero fun e _ => ?_
@@ -90,7 +96,7 @@ theorem solution
 
     have hall : Summable (f ∘ (finTwoArrowEquiv ℤ).symm) := (Equiv.summable_iff _).mpr hfsum.of_norm
     refine hall.prod.congr fun m => ?_
-    simp only [Function.comp_apply, finTwoArrowEquiv_symm_apply]
+    simp only [finTwoArrowEquiv_symm_apply]
     rfl
   have hrow_neg : ∀ m : ℤ, row (-m) = row m := by
     intro m
@@ -122,7 +128,7 @@ theorem solution
 
     have := hrowsum.comp_injective Nat.cast_injective
     refine Summable.of_norm_bounded this.norm fun m => ?_
-    simp only [Function.comp_apply, norm_mul]
+    simp only [Function.comp_apply]
     split_ifs <;> simp
   have h3 : ∑' m : ℤ, G m =
       ∑' m : ℕ, ((if ((m : ℕ) : ZMod N) = a then (1 : ℂ) else 0) +
@@ -173,12 +179,12 @@ theorem solution
     intro m
     have hm : 0 < (m : ℕ) := m.pos
     have hz' : 0 < (((m : ℕ) : ℂ) * (z : ℂ)).im := by
-      simpa [Complex.mul_im] using mul_pos (Nat.cast_pos.mpr hm : (0 : ℝ) < m) z.im_pos
+      simpa using mul_pos (Nat.cast_pos.mpr hm : (0 : ℝ) < m) z.im_pos
     have H := EisensteinSeries.qExpansion_identity (k := k - 1) hk1 ⟨((m : ℕ) : ℂ) * z, hz'⟩
     rw [hkk] at H
     have hlhs : row m = ∑' n : ℤ, 1 / (((⟨((m : ℕ) : ℂ) * z, hz'⟩ : UpperHalfPlane) : ℂ) + n) ^ k := by
       refine tsum_congr fun n => ?_
-      simp only [f, EisensteinSeries.eisSummand, Matrix.cons_val_zero, Matrix.cons_val_one]
+      simp only [f, EisensteinSeries.eisSummand, Matrix.cons_val_zero]
       rw [zpow_neg, zpow_natCast, one_div]
       push_cast
       rfl
@@ -264,7 +270,7 @@ theorem solution
   ·
     have := (Equiv.pnatEquivNat.symm.summable_iff).mpr hfin
     refine this.congr fun n => ?_
-    simp only [Function.comp_apply, Equiv.pnatEquivNat_symm_apply, Nat.succPNat_coe, Nat.succ_eq_add_one, hw]
+    simp only [Function.comp_apply, Equiv.pnatEquivNat_symm_apply, Nat.succPNat_coe, hw]
     congr 1
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [add_mul, boole_mul, boole_mul]

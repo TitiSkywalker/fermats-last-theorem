@@ -1,11 +1,16 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_FullLevel_levelAutInputs_of_not_dvd
-import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_ModularCurve_FullLevel_laurentBaseChange_gamma0_le_fieldBar
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_FullLevel_levelAutInputs_of_not_dvd
+public import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_ModularCurve_FullLevel_laurentBaseChange_gamma0_le_fieldBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_levelAutBar_apply_eq_self_of_dvd_of_coe_mem_laurentBaseChange_gamma0
 
 set_option autoImplicit false
@@ -97,7 +102,7 @@ private theorem conjElem_smul_eq (δ : SL(2, ℤ)) (a' : ℤ) (ha : (δ : Matrix
   have hD : (q : ℂ) * ((δ 1 0 : ℤ) : ℂ) * (τ : ℂ) + ((δ 1 1 : ℤ) : ℂ) ≠ 0 := by
     rw [← denom_conjElem]; exact denom_ne_zero _ _
   simp only [num, denom, val_mapGL, Matrix.map_apply, cofactor, ModularForm.coe_heckeDiagMatrix_smul hq2]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, Matrix.empty_val']
   have ha' : ((δ 0 0 : ℤ) : ℂ) = (q : ℂ) * (a' : ℂ) := by exact_mod_cast ha
   push_cast
@@ -119,7 +124,7 @@ private theorem slash_conjElem_of_gamma0 {M' : ℕ} {k : ℤ}
       ((ModularForm.heckeDiagMatrix (q ^ 2) • τ : ℍ) : ℂ) = (q : ℂ) * denom (conjElem q δ) τ := by
     rw [denom_conjElem]
     simp only [denom, val_mapGL, Matrix.map_apply, cofactor, ModularForm.coe_heckeDiagMatrix_smul hq2]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.empty_val']
     push_cast
     ring
@@ -344,7 +349,7 @@ private theorem conjElem_eq_mapGL_sharpInt (b' : ℤ) (hb' : (γ : Matrix (Fin 2
   simp only [Matrix.map_apply, sharpInt]
   fin_cases i <;> fin_cases j
   · rfl
-  · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.empty_val']
     rw [hb']; push_cast; field_simp
   · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SiegelFunction
-import Theorems.Thm_ModularCurve_SiegelUnit_exists_isIntegral_hasSum_prod_siegelFun_pow
-import Theorems.Thm_UpperHalfPlane_qExpansion_coeff_mul_width
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SiegelFunction
+public import Theorems.Thm_ModularCurve_SiegelUnit_exists_isIntegral_hasSum_prod_siegelFun_pow
+public import Theorems.Thm_UpperHalfPlane_qExpansion_coeff_mul_width
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SiegelUnit_qExpansion_one_coeff_of_coe_eq_prod_siegelFun_pow_mul_discriminant_pow
 
 set_option autoImplicit false
@@ -89,7 +94,7 @@ theorem qExpansion_discriminant_eq :
   have hcoe : (ModularForm.discriminant : UpperHalfPlane → ℂ) = (1728 : ℂ)⁻¹ • (⇑G) := by
     ext z
     simp only [hG, Pi.smul_apply, ModularForm.coe_sub, ModularForm.coe_mcast, ModularForm.coe_pow,
-      Pi.sub_apply, Pi.pow_apply, smul_eq_mul, discriminant_eq_E₄_cube_sub_E₆_sq z]
+      Pi.sub_apply, Pi.pow_apply, discriminant_eq_E₄_cube_sub_E₆_sq z]
     ring
   rw [hcoe, UpperHalfPlane.qExpansion_smul
     (ModularFormClass.analyticAt_cuspFunction_zero G one_pos one_mem_strictPeriods_SL), hGq]
@@ -162,11 +167,10 @@ theorem EvA_X_pow (q : ℂ) (k : ℕ) : EvA (X ^ k) q (q ^ k) := by
   · rw [hf]; exact hasSum_ite_eq k (q ^ k)
   · rw [hg]; exact (hasSum_ite_eq k ‖q ^ k‖).summable
 
-theorem EvA_one (q : ℂ) : EvA 1 q 1 := by
-  simpa using EvA_X_pow q 0
+theorem EvA_one (q : ℂ) : EvA 1 q 1 := EvA_X_pow q 0
 
 theorem EvA.pow {S : PowerSeries ℂ} {q v : ℂ} (hS : EvA S q v) : ∀ n : ℕ, EvA (S ^ n) q (v ^ n)
-  | 0 => by simpa using EvA_one q
+  | 0 => EvA_one q
   | n + 1 => by
     rw [pow_succ, pow_succ]
     exact (EvA.pow hS n).mul hS
@@ -224,7 +228,7 @@ theorem qParam_natCast_zpow (N : ℕ) (τ : ℍ) (z : ℤ) :
   ring
 
 theorem T_mem_Gamma1 (N : ℕ) : ModularGroup.T ∈ CongruenceSubgroup.Gamma1 N := by
-  simp [CongruenceSubgroup.Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem strictPeriods_Gamma1 (N : ℕ) :
     ((CongruenceSubgroup.Gamma1 N : Subgroup (GL (Fin 2) ℝ))).strictPeriods =
@@ -331,7 +335,7 @@ theorem CoeffMem.smul {A : Subalgebra ℤ ℂ} {S : PowerSeries ℂ} (hS : Coeff
 
 theorem isIntegral_natCast (n : ℕ) : IsIntegral ℤ (n : ℂ) := by
   have := isIntegral_algebraMap (R := ℤ) (A := ℂ) (x := (n : ℤ))
-  simpa using this
+  exact this
 
 end INTINF
 

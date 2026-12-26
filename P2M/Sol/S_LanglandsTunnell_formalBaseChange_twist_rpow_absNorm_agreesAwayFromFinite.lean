@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_LanglandsTunnell_BcWeight
-import Theorems.Thm_LanglandsTunnell_agrees_formalBaseChange_twist
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_LanglandsTunnell_BcWeight
+public import Theorems.Thm_LanglandsTunnell_agrees_formalBaseChange_twist
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_formalBaseChange_twist_rpow_absNorm_agreesAwayFromFinite
 
 set_option autoImplicit false

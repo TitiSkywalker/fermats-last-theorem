@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_QMRigidificationLevel
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_QMRigidificationLevel
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_section_nsmulPt_pow_eq_of_corr_of_nsmulPt_pow_eq
 
 set_option autoImplicit false
@@ -318,7 +323,7 @@ theorem solution
   have hrp : r.Prime := Fact.out
   have hsid' : Spec.map (CommRingCat.ofHom (RingHom.id (B ⧸ Ideal.span {algebraMap 𝒪 B π}))) = 𝟙 _ := by
     rw [CommRingCat.ofHom_id]; exact Spec.map_id _
-  have h1Λ : (1 : ℍ[ℚ, a, b]) ∈ Λ := by simpa using hΛℤ 1
+  have h1Λ : (1 : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ 1
   have hnat : ∀ m : ℕ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := fun m => by
     have := hΛℤ (m : ℤ); rwa [Int.cast_natCast] at this
 
@@ -370,7 +375,7 @@ theorem solution
 
   have himg : img hgA Qp = schemeHomOverComp sA hb1 P₀.P := by
     apply Subtype.ext
-    simp only [img_coe, schemeHomOverComp_coe, hQp]
+    simp only [img_coe, hQp]
     exact hQ'g
   have hQpt : Qp ^ n = 1 := by
     apply img_injective hgA

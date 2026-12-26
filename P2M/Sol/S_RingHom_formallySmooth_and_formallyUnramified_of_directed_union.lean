@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingHom_formallySmooth_and_formallyUnramified_of_directed_union
 
 set_option autoImplicit false
@@ -29,11 +35,11 @@ theorem solution
   haveI fsSn : ∀ i, Algebra.FormallySmooth (Polynomial (An i)) (Sn i) := fun i => hφs i
   haveI fuSn : ∀ i, Algebra.FormallyUnramified (Polynomial (An i)) (Sn i) := fun i => hφu i
   have hφ' : ∀ i (p : Polynomial (An i)), s i (φn i p) = φ (Polynomial.map (a i) p) := fun i p => by
-    have := congrArg (fun f : Polynomial (An i) →+* S => f p) (hφ i); simpa using this
+    have := congrArg (fun f : Polynomial (An i) →+* S => f p) (hφ i); exact this
   have hφn' : ∀ i j (h : r i j) (p : Polynomial (An i)), ss i j h (φn i p) = φn j (Polynomial.map (aa i j h) p) :=
-    fun i j h p => by have := congrArg (fun f : Polynomial (An i) →+* Sn j => f p) (hφn i j h); simpa using this
+    fun i j h p => by have := congrArg (fun f : Polynomial (An i) →+* Sn j => f p) (hφn i j h); exact this
   have hss' : ∀ i j (h : r i j) (y : Sn i), s j (ss i j h y) = s i y := fun i j h y => by
-    have := congrArg (fun f : Sn i →+* S => f y) (hss i j h); simpa using this
+    have := congrArg (fun f : Sn i →+* S => f y) (hss i j h); exact this
   have haa' : ∀ i j (h : r i j) (p : Polynomial (An i)), Polynomial.map (a j) (Polynomial.map (aa i j h) p) = Polynomial.map (a i) p := by
     intro i j h p
     rw [Polynomial.map_map, haa i j h]
@@ -156,7 +162,7 @@ theorem solution
         show Ideal.Quotient.mk I (g₁i y') = Ideal.Quotient.mk I (g₂i y')
         rw [hg₁i, hg₂i]
         have := congrArg (fun f : S →ₐ[Polynomial A] B ⧸ I => f (s i y')) h12
-        simpa using this
+        exact this
       rw [← hg₁i, ← hg₂i, this]
   constructor
   ·

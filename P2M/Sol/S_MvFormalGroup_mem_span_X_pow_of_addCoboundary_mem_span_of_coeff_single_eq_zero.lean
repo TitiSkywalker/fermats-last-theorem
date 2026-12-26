@@ -1,9 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_FormalGroup_NSeries
-import Theorems.Thm_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_FormalGroup_NSeries
+public import Theorems.Thm_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
+import all Mathlib.Algebra.MvPolynomial.Rename
+import all Mathlib.RingTheory.MvPowerSeries.Rename
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_mem_span_X_pow_of_addCoboundary_mem_span_of_coeff_single_eq_zero
 
 set_option autoImplicit false
@@ -164,7 +171,7 @@ theorem coeff_subst_elim_X_zero [Fintype α] [Fintype β] (f : MvPowerSeries (α
       rintro ⟨a, ha⟩
       exact Sum.inl_ne_inr ha
   have hs : HasSubst (Sum.elim (fun a => (X a : MvPowerSeries α R)) fun (_ : β) => (0 : MvPowerSeries α R)) :=
-    hasSubst_of_constantCoeff_zero (by rintro (a | b) <;> simp [constantCoeff_X])
+    hasSubst_of_constantCoeff_zero (by rintro (a | b) <;> simp)
   have key := aeval_unique hcont
   have haev : ∀ {a b : α ⊕ β → MvPowerSeries α R} (ha : HasEval a) (hb : HasEval b),
       a = b → (aeval (R := R) ha : MvPowerSeries (α ⊕ β) R →ₐ[R] MvPowerSeries α R) = aeval (R := R) hb := by
@@ -404,7 +411,7 @@ theorem coeff_eq_zero_of_pderiv (p : ℕ) [Fact p.Prime] [CharP k p] (g : MvPowe
   rw [MvPowerSeries.kw_coeff_pderiv, nsmul_eq_mul, hmd] at h
   have hmi : ((d - Finsupp.single i 1 : Fin n →₀ ℕ) i) + 1 = d i := by
     have := congrArg (fun f => f i) hmd
-    simpa [Finsupp.add_apply, Finsupp.single_apply] using this
+    simpa [Finsupp.add_apply] using this
   rw [hmi] at h
   have hne : ((d i : ℕ) : k) ≠ 0 := by
     rw [Ne, CharP.cast_eq_zero_iff k p]
@@ -474,5 +481,4 @@ theorem solution
     (hglin : ∀ m, MvPowerSeries.coeff (Finsupp.single m 1) g = 0)
     (hprim : F.addCoboundary g ∈ Ideal.span (Set.range fun s : Fin n ⊕ Fin n =>
       (MvPowerSeries.X s : MvPowerSeries (Fin n ⊕ Fin n) k) ^ p)) :
-    g ∈ Ideal.span (Set.range fun i : Fin n => (MvPowerSeries.X i : MvPowerSeries (Fin n) k) ^ p) := by
-  exact P2mOSPrim.prim_frob_ker p F g hg0 hglin hprim
+    g ∈ Ideal.span (Set.range fun i : Fin n => (MvPowerSeries.X i : MvPowerSeries (Fin n) k) ^ p) := P2mOSPrim.prim_frob_ker p F g hg0 hglin hprim

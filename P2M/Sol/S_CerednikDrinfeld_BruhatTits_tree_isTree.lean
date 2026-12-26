@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_tree_isTree
 
 set_option autoImplicit false
@@ -57,11 +63,11 @@ theorem colen_eq_add {N' N L : Submodule R M} (h1 : N' ≤ N) (h2 : N ≤ L) :
   have hex : Function.Exact f g := by
     intro y
     induction y using Submodule.Quotient.induction_on with | _ l => ?_
-    simp only [g, Submodule.mapQ_apply, LinearMap.id_apply, Submodule.Quotient.mk_eq_zero, Set.mem_range]
+    simp only [g, Submodule.mapQ_apply, LinearMap.id_apply, Submodule.Quotient.mk_eq_zero]
     constructor
     · intro hl
       refine ⟨Submodule.Quotient.mk ⟨(l : M), hl⟩, ?_⟩
-      simp only [f, Submodule.mapQ_apply]
+      simp only [f]
       congr 1
     · rintro ⟨x, hx⟩
       induction x using Submodule.Quotient.induction_on with | _ n => ?_
@@ -82,7 +88,7 @@ theorem colen_map (f : M →ₗ[R] M') (hf : Function.Injective f) (N L : Submod
   symm
   refine LinearEquiv.length_eq (Submodule.Quotient.equiv _ _ (Submodule.equivMapOfInjective f hf L) ?_)
   ext y
-  simp only [Submodule.mem_map, Submodule.mem_comap, Submodule.subtype_apply]
+  simp only [Submodule.mem_comap, Submodule.subtype_apply]
   constructor
   · rintro ⟨x, hx, rfl⟩
     exact ⟨x, hx, (Submodule.coe_equivMapOfInjective_apply f hf L x).symm⟩
@@ -131,7 +137,7 @@ omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
 theorem comap_subtype_pointwise_smul (r : R) (L : Submodule R (Fin 2 → K)) :
     (r • L).comap L.subtype = r • (⊤ : Submodule R ↥L) := by
   ext x
-  simp only [Submodule.mem_comap, Submodule.subtype_apply, Submodule.mem_smul_pointwise_iff_exists,
+  simp only [Submodule.subtype_apply, Submodule.mem_smul_pointwise_iff_exists,
     Submodule.mem_top, true_and]
   constructor
   · rintro ⟨y, hy, hyx⟩

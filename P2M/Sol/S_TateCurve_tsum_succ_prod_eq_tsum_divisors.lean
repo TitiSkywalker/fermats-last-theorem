@@ -1,7 +1,11 @@
-import Mathlib.NumberTheory.TsumDivisorsAntidiagonal
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.NumberTheory.Divisors
-import P2M.Util
+module
+public import Mathlib.NumberTheory.TsumDivisorsAntidiagonal
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_tsum_succ_prod_eq_tsum_divisors
 
 set_option autoImplicit false

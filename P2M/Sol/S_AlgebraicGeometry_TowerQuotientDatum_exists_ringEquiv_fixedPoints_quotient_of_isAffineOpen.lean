@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TowerQuotientDatum_exists_ringEquiv_fixedPoints_quotient_of_isAffineOpen
 
 set_option autoImplicit false
@@ -568,7 +574,7 @@ theorem ρY_sY (n : ℕ) (o : 𝒪) : ρY D V hV n (sY D V (n + 1) o) = sY D V n
   rw [htop]
   have hnat := Scheme.ΓSpecIso_inv_naturality φ
   have := congrArg (fun k => k.hom (Ideal.Quotient.mk (Ideal.span {π ^ (n + 1 + 1)}) o)) hnat
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at this
+  simp only [CommRingCat.hom_comp] at this
   erw [← this]
   show (Scheme.ΓSpecIso (CommRingCat.of (𝒪 ⧸ Ideal.span {π ^ (n + 1)}))).inv
       (Ideal.Quotient.factor (Ideal.span_singleton_le_span_singleton.mpr (pow_dvd_pow π (Nat.le_succ (n + 1))))
@@ -669,7 +675,7 @@ theorem ρX_sX
   rw [htop]
   have hnat := Scheme.ΓSpecIso_inv_naturality φ
   have := congrArg (fun k => k.hom (Ideal.Quotient.mk (Ideal.span {π ^ (n + 1 + 1)}) o)) hnat
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at this
+  simp only [RingHom.comp_apply] at this
   erw [← this]
   show (Scheme.ΓSpecIso (CommRingCat.of (𝒪 ⧸ Ideal.span {π ^ (n + 1)}))).inv
       (Ideal.Quotient.factor (Ideal.span_singleton_le_span_singleton.mpr (pow_dvd_pow π (Nat.le_succ (n + 1))))

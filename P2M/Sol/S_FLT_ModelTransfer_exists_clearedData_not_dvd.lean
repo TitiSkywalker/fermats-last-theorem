@@ -1,6 +1,11 @@
-import Definitions.Def_ModelTransfer_ClearedData
-import Mathlib.Tactic.IntervalCases
-import P2M.Util
+module
+public import Definitions.Def_ModelTransfer_ClearedData
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FLT_ModelTransfer_exists_clearedData_not_dvd
 
 open WeierstrassCurve
@@ -75,7 +80,7 @@ private lemma delta_num_den_identity
     have h1 : (W.map (Int.castRingHom ℚ)).Δ = (C • (V.map (Int.castRingHom ℚ))).Δ := by
       rw [hC]
     rw [variableChange_Δ, map_Δ, map_Δ] at h1
-    simpa [Units.val_inv_eq_inv_val, eq_intCast] using h1
+    simpa [Units.val_inv_eq_inv_val] using h1
   have hden : (((C.u : ℚ)).den : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (C.u : ℚ).den_nz
   have hnum : ((C.u : ℚ)) * (((C.u : ℚ)).den : ℚ) = (((C.u : ℚ)).num : ℚ) :=
     (eq_div_iff hden).mp (Rat.num_div_den _).symm
@@ -107,7 +112,7 @@ private lemma not_dvd_num_u (hq : q.Prime)
     have hcop := (C.u : ℚ).reduced
     have : (q : ℕ) ∣ Nat.gcd ((C.u : ℚ)).num.natAbs ((C.u : ℚ)).den :=
       Nat.dvd_gcd (Int.natCast_dvd_natCast.mp (Int.dvd_natAbs.mpr hdvd))
-        (Int.natCast_dvd_natCast.mp (by simpa using hd))
+        (Int.natCast_dvd_natCast.mp (hd))
     rw [hcop] at this
     exact hq.one_lt.ne' (Nat.eq_one_of_dvd_one this)
 
@@ -148,21 +153,21 @@ private lemma isLocalInt_u_inv (hq : q.Prime)
 private lemma a1_formula (hC : C • (V.map (Int.castRingHom ℚ)) = W.map (Int.castRingHom ℚ)) :
     (W.a₁ : ℚ) = ((C.u : ℚ))⁻¹ * ((V.a₁ : ℚ) + 2 * C.s) := by
   have h := congrArg WeierstrassCurve.a₁ hC
-  simp only [variableChange_def, map_a₁, eq_intCast, Units.val_inv_eq_inv_val] at h
+  simp only [variableChange_def, eq_intCast, Units.val_inv_eq_inv_val] at h
   exact h.symm
 
 private lemma a2_formula (hC : C • (V.map (Int.castRingHom ℚ)) = W.map (Int.castRingHom ℚ)) :
     (W.a₂ : ℚ) = ((C.u : ℚ))⁻¹ ^ 2 *
       ((V.a₂ : ℚ) - C.s * (V.a₁ : ℚ) + 3 * C.r - C.s ^ 2) := by
   have h := congrArg WeierstrassCurve.a₂ hC
-  simp only [variableChange_def, map_a₁, map_a₂, eq_intCast, Units.val_inv_eq_inv_val] at h
+  simp only [variableChange_def, map_a₁, map_a₂, Units.val_inv_eq_inv_val] at h
   exact h.symm
 
 private lemma a3_formula (hC : C • (V.map (Int.castRingHom ℚ)) = W.map (Int.castRingHom ℚ)) :
     (W.a₃ : ℚ) = ((C.u : ℚ))⁻¹ ^ 3 *
       ((V.a₃ : ℚ) + C.r * (V.a₁ : ℚ) + 2 * C.t) := by
   have h := congrArg WeierstrassCurve.a₃ hC
-  simp only [variableChange_def, map_a₁, map_a₃, eq_intCast, Units.val_inv_eq_inv_val] at h
+  simp only [variableChange_def, map_a₁, map_a₃, Units.val_inv_eq_inv_val] at h
   exact h.symm
 
 private lemma not_dvd_two (hq : q.Prime) (hq2 : q ≠ 2) : ¬ (q : ℤ) ∣ (2 : ℤ) := by

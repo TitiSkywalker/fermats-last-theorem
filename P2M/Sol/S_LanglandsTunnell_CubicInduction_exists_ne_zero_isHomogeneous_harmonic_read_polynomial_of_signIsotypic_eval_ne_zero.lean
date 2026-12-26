@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_det_pow_mul_columnRealisation_mem_of_finiteDimensional_of_orthogonalRightStable
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_det_pow_mul_columnRealisation_mem_of_finiteDimensional_of_orthogonalRightStable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_ne_zero_isHomogeneous_harmonic_read_polynomial_of_signIsotypic_eval_ne_zero
 
 set_option autoImplicit false
@@ -370,7 +375,7 @@ theorem rotM_zero (c : Fin 3) : rotM c 0 = 1 := by
   ext i k
   rcases fin3_cases c with hc | hc | hc <;> subst hc <;>
     rcases fin3_cases i with hi | hi | hi <;> rcases fin3_cases k with hk | hk | hk <;> subst hi hk <;>
-    simp [rotM, rotArr, pl0, pl1, pl2, Matrix.one_apply]
+    simp [rotM, rotArr, pl0, pl1, pl2]
 
 def Ar (c₁ c₂ : Fin 3) (a l : Fin 3) : ℝ := if a = c₁ ∧ l = c₂ then -1 else if a = c₂ ∧ l = c₁ then 1 else 0
 
@@ -495,12 +500,10 @@ theorem bracket02 : ⁅Dder 0, Dder 2⁆ = -Dder 1 := by
   refine MvPolynomial.derivation_ext fun kl => ?_
   obtain ⟨k, l⟩ := kl
   rw [bracket_X, Derivation.neg_apply, Dder_X]
-  simp only [velP, Ar, pl0, pl1, pl2, Fin.sum_univ_three, f01, f02, f10, f12, f20, f21, if_true, if_false, true_and,
-    false_and, and_true, and_false]
+  simp only [velP, Ar, pl0, pl1, pl2, Fin.sum_univ_three, f01, f02, f10, f12, f20, f21, if_true, if_false, false_and, and_true, and_false]
   rcases fin3_cases l with h | h | h <;> subst h <;>
     simp only [f01, f02, f10, f12, f20, f21, if_true, if_false] <;> push_cast <;>
-    simp only [map_zero, map_one, map_neg, zero_mul, mul_zero, mul_one, one_mul, zero_add, add_zero, sub_zero,
-      zero_sub] <;> ring
+    simp only [map_zero, map_one, map_neg, zero_mul, mul_zero, mul_one, one_mul, zero_add, add_zero, zero_sub] <;> ring
 
 theorem bracket12 : ⁅Dder 1, Dder 2⁆ = Dder 0 := by
   refine MvPolynomial.derivation_ext fun kl => ?_
@@ -509,9 +512,8 @@ theorem bracket12 : ⁅Dder 1, Dder 2⁆ = Dder 0 := by
   simp only [velP, Ar, pl0, pl1, pl2, Fin.sum_univ_three, f01, f02, f10, f12, f20, f21, if_true, if_false, true_and,
     false_and, and_true, and_false]
   rcases fin3_cases l with h | h | h <;> subst h <;>
-    simp only [f01, f02, f10, f12, f20, f21, if_true, if_false] <;> push_cast <;>
-    simp only [map_zero, map_one, map_neg, zero_mul, mul_zero, mul_one, one_mul, zero_add, add_zero, sub_zero,
-      zero_sub] <;> ring
+    simp only [f02, f10, f12, f20, f21, if_true, if_false] <;> push_cast <;>
+    simp only [map_zero, map_one, map_neg, zero_mul, mul_zero, mul_one, one_mul, zero_add, add_zero, zero_sub] <;> ring
 
 end
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_ne_zero_isHomogeneous_harmonic_read_polynomial_of_signIsotypic_eval_ne_zero.WsE P2MW.S_LanglandsTunnell_CubicInduction_exists_ne_zero_isHomogeneous_harmonic_read_polynomial_of_signIsotypic_eval_ne_zero.WsE.PN"

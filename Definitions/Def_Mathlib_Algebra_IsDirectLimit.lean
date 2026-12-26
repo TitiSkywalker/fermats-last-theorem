@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 section
 
@@ -63,7 +69,7 @@ noncomputable def Equiv [h₁ : IsDirectLimit f g₁] [h₂ : IsDirectLimit f g�
 @[simp]
 lemma Equiv_apply (i : ι) (x : M i) [IsDirectLimit f g₁] [IsDirectLimit f g₂] :
   Equiv f g₁ g₂ (g₁ i x) = g₂ i x := by
-  simp [Equiv, Equiv.coe_fn_mk, compatibility', implies_true, lift_of]
+  simp [Equiv, Equiv.coe_fn_mk, compatibility', implies_true]
 
 @[simp]
 lemma linearEquiv_symm_apply (i : ι) (x : M i) [IsDirectLimit f g₁]
@@ -116,7 +122,7 @@ noncomputable def lift
 @[simp]
 theorem lift_of (Hg : ∀ i j hij x, g₂ j (f i j hij x) = g₂ i x) {i} (x) :
     (Module.lift f g₁ g₂ Hg) (g₁ i x) = g₂ i x := by
-  dsimp [lift, IsDirectLimit.lift_of]
+  dsimp [lift]
   exact IsDirectLimit.lift_of (f · · ·) (g₁ · ·) (g₂ · ·) Hg x
 
 variable [h₂ : IsDirectLimit (f · · ·) (g₂ · ·)]

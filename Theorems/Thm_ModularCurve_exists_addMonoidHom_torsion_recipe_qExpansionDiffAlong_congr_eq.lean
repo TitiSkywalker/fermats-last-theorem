@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Pic0Congr
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_DifferentialPushPull
-import Definitions.Def_ModularCurve_QExpansionDiff
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_addMonoidHom_torsion_recipe_qExpansionDiffAlong_congr_eq
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Pic0Congr
+public import Definitions.Def_AlgebraicCurve_DifferentialPushPull
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_addMonoidHom_torsion_recipe_qExpansionDiffAlong_congr_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

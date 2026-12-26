@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Matrix_exists_rat_mul_eq_map_padicInt_of_isUnit_det
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Matrix_exists_rat_mul_eq_map_padicInt_of_isUnit_det
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_basis_rat_eq_basis_padicInt_of_linearEquiv_baseChange
 
 open scoped TensorProduct

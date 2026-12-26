@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_Kummer
-import Theorems.Thm_KummerTheory_isGalois_and_commute_and_pow_eq_one_of_isSplittingField_prod_X_pow_sub_C
-import Theorems.Thm_KummerTheory_natCard_algEquiv_eq_natCard_powerSubgroup_quotient
-import Theorems.Thm_KummerTheory_algEquiv_eq_one_of_forall_apply_eq_of_isSplittingField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_Kummer
+public import Theorems.Thm_KummerTheory_isGalois_and_commute_and_pow_eq_one_of_isSplittingField_prod_X_pow_sub_C
+public import Theorems.Thm_KummerTheory_natCard_algEquiv_eq_natCard_powerSubgroup_quotient
+public import Theorems.Thm_KummerTheory_algEquiv_eq_one_of_forall_apply_eq_of_isSplittingField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_KummerTheory_powerSubgroup_eq_closure_sup_range_of_isSplittingField
 
 set_option autoImplicit false
@@ -41,7 +46,7 @@ theorem solution (K L : Type) [Field K] [Field L]
       rw [Polynomial.map_prod]
       have h := Finset.dvd_prod_of_mem (fun v : Kˣ =>
         Polynomial.map (algebraMap K L) (Polynomial.X ^ n - Polynomial.C ((v : Kˣ) : K))) hu
-      simpa [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_C] using h
+      simpa [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X] using h
     obtain ⟨α, hα⟩ := (hsplit.of_dvd hne hdvd).exists_eval_eq_zero (by
       rw [Polynomial.degree_X_pow_sub_C hnpos]
       exact_mod_cast hnpos.ne')
@@ -71,8 +76,7 @@ theorem solution (K L : Type) [Field K] [Field L]
   have hfixU : ∀ (σ : L ≃ₐ[K] L) (x : Lˣ), x ^ n = 1 → σ • x = x := by
     intro σ x hx
     apply groupCohomology.Kummer.smul_units_eq_self_of_mem_range
-    have hx' : (x : L) ^ n = 1 := by
-      simpa using congrArg Units.val hx
+    have hx' : (x : L) ^ n = 1 := congrArg Units.val hx
     obtain ⟨i, -, hi⟩ := hζL.eq_pow_of_pow_eq_one hx'
     exact ⟨ζ ^ i, by rw [map_pow, hi]⟩
 
@@ -134,7 +138,7 @@ theorem solution (K L : Type) [Field K] [Field L]
         hindep τ _ _ _ (hroot_spec ⟨(u : Kˣ), huΔ⟩) hβ',
         groupCohomology.Kummer.kummerCocycle_apply, groupCohomology.Kummer.kummerCocycle_apply,
         div_left_inj, Units.ext_iff] at h1
-      simpa using h1
+      exact h1
     have hone := KummerTheory.algEquiv_eq_one_of_forall_apply_eq_of_isSplittingField K L S (τ⁻¹ * σ)
       (fun β u hu hβ => by
         rw [AlgEquiv.mul_apply, hagree β u hu hβ]

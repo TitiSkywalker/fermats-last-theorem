@@ -1,12 +1,14 @@
-import Mathlib.Analysis.Fourier.AddCircleMulti
-import Mathlib.Analysis.Fourier.PoissonSummation
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.Algebra.Module.ZLattice.Summable
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import P2M.Util
+module
+public import Mathlib.Analysis.Fourier.AddCircleMulti
+public import Mathlib.Analysis.Fourier.PoissonSummation
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Algebra.Module.ZLattice.Summable
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_SchwartzMap_tsum_eq_tsum_fourier_euclideanSpace
 
 set_option autoImplicit false
@@ -134,7 +136,7 @@ theorem mFourierCoeff_eq_piFourierIntegral (f : C((d → ℝ), ℂ))
     have : cubeIoc = Set.pi Set.univ (fun _ : d => Set.Ioc (0 : ℝ) 1) := by
       ext x; simp [cubeIoc]
     rw [this]
-    simp [volume_pi, Measure.pi_pi, Real.volume_Ioc]
+    simp [volume_pi, Real.volume_Ioc]
   have hcubeIoc_vol' : (volume : Measure (d → ℝ)).real cubeIoc = 1 := by
     simp [Measure.real, hcubeIoc_vol]
 
@@ -493,7 +495,7 @@ theorem summable_piFourierIntegral_schwartz_intVec (h : SchwartzMap (d → ℝ) 
     SchwartzMap.compCLMOfContinuousLinearEquiv ℝ (euclideanToPi (d := d)).symm g'
   have hg : ∀ ξ : d → ℝ, piFourierIntegral (⇑h) ξ = g ξ := fun ξ => by
     rw [piFourierIntegral_eq_fourier_euclidean h ξ]
-    simp only [g, g', h', SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply]
+    simp only [g, g', h', Function.comp_apply]
     rfl
   simp_rw [hg]
   exact (summable_norm_schwartz_intVec g).of_norm
@@ -530,7 +532,7 @@ theorem solution
     rfl
   have hback : SchwartzMap.compCLMOfContinuousLinearEquiv ℝ (euclideanToPi (d := ι)) h = f := by
     ext v
-    simp only [hh, SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply]
+    simp only [hh, SchwartzMap.compCLMOfContinuousLinearEquiv_apply]
     rfl
   have key := PiPoissonSummation.SchwartzMap.tsum_add_intVec_eq_tsum_piFourierIntegral h (ofLp x)
 

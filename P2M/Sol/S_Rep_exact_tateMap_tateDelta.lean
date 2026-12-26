@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import Theorems.Thm_Rep_exact_tateH0Map_tateDelta0
-import Theorems.Thm_Rep_exact_tateHneg1Map_tateDeltaNeg1
-import Theorems.Thm_Rep_exact_map_tateDeltaNeg2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import Theorems.Thm_Rep_exact_tateH0Map_tateDelta0
+public import Theorems.Thm_Rep_exact_tateHneg1Map_tateDeltaNeg1
+public import Theorems.Thm_Rep_exact_map_tateDeltaNeg2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_exact_tateMap_tateDelta
 
 set_option autoImplicit false

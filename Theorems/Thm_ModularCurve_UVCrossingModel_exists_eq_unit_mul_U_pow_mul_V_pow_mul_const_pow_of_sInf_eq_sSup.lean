@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingInitialForm
-import P2M.Util
-import P2M.Sol.S_ModularCurve_UVCrossingModel_exists_eq_unit_mul_U_pow_mul_V_pow_mul_const_pow_of_sInf_eq_sSup
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingInitialForm
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_UVCrossingModel_exists_eq_unit_mul_U_pow_mul_V_pow_mul_const_pow_of_sInf_eq_sSup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 400000

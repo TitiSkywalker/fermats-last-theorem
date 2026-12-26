@@ -1,9 +1,14 @@
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
-import Theorems.Thm_ModularCurve_exists_eq_algebraMap_of_hasValue_smul_of_generalPosition
-import Theorems.Thm_AlgebraicCurve_Place_forall_lt_taylorCoeff_eq_zero_iff_le_ord
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
+public import Theorems.Thm_ModularCurve_exists_eq_algebraMap_of_hasValue_smul_of_generalPosition
+public import Theorems.Thm_AlgebraicCurve_Place_forall_lt_taylorCoeff_eq_zero_iff_le_ord
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_eq_algebraMap_of_forall_taylorCoeff_mul_pow_eq_zero_of_generalPosition
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
@@ -39,7 +44,7 @@ theorem neg_one_le_ord (v : Place K F) (hv : v.IsRational) {t : F} (ht : v.ord t
   have hfmem : h * t ^ m ∈ v.toValuationSubring :=
     mem_of_ord_nonneg' v (by rw [hordf]; omega)
   rcases Nat.eq_zero_or_pos m with rfl | hm
-  · have hh0 : (0 : ℤ) ≤ v.ord h := by simpa using hh
+  · have hh0 : (0 : ℤ) ≤ v.ord h := hh
     omega
   · have key := (Place.forall_lt_taylorCoeff_eq_zero_iff_le_ord v hv ht hfmem (mul_ne_zero h0 htm)
       (m - 1)).mp (fun q hq => hpol q (by omega))

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_base_apply_eq_and_surjective_and_locallyQuasiFinite_and_isFinite_of_frobenius_pin
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem powHom_apply (p : ℕ) (hp : p.Prime) (R : Type*) [CommRing R] (h : (p :
 theorem isIntegral_powHom (p : ℕ) (hp : p.Prime) (R : Type*) [CommRing R] (h : (p : R) = 0) :
     (powHom p hp R h).IsIntegral := fun b =>
   ⟨Polynomial.X ^ p - Polynomial.C b, Polynomial.monic_X_pow_sub_C b hp.ne_zero, by
-    simp [Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, powHom_apply]⟩
+    simp [Polynomial.eval₂_X_pow, powHom_apply]⟩
 
 theorem finite_powHom_of_finiteType (p : ℕ) [hp : Fact p.Prime] (R : Type*) [CommRing R]
     (ψ : ZMod p →+* R) (hψ : ψ.FiniteType) (h : (p : R) = 0) : (powHom p hp.out R h).Finite := by
@@ -106,7 +112,7 @@ theorem main (p : ℕ) [hp : Fact p.Prime] {X : Scheme.{0}} (f : X ⟶ Spec (Com
     refine IsZariskiLocalAtTarget.of_openCover 𝒰 fun j => ?_
     have hrange : F ⁻¹ᵁ (ιj j).opensRange = (ιj j).opensRange := by
       ext x
-      simp only [TopologicalSpace.Opens.map_coe, Set.mem_preimage, SetLike.mem_coe]
+      simp only [TopologicalSpace.Opens.map_coe, Set.mem_preimage]
 
       rw [hbase]
     have hsq : IsPullback (Spec.map (φ j)) (ιj j) (ιj j) F :=

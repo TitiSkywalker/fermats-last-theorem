@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem eq_one_of_smul_eq_of_denom_eq_one {g : GL (Fin 2) ℝ} (hg : 0 < g.val.d
   obtain ⟨hc, hd⟩ := denom_eq_one_imp h
   have hnum : num g (τ : ℂ) = (τ : ℂ) := by
     have := coe_smul_of_det_pos (show 0 < ((Matrix.GeneralLinearGroup.det g : ℝˣ) : ℝ) by
-      simpa [Matrix.GeneralLinearGroup.val_det_apply] using hg) τ
+      simpa using hg) τ
     rw [hfix, h, div_one] at this
     exact this.symm
   have him := congrArg Complex.im hnum
@@ -105,7 +111,7 @@ theorem solution (Γ : Subgroup (GL (Fin 2) ℝ))
 
   let χ : ↥(MulAction.stabilizer ↥Γ τ) →* ℂˣ :=
     { toFun := fun g => Units.mk0 (denom ((g : ↥Γ) : GL (Fin 2) ℝ) (τ : ℂ)) (denom_ne_zero _ _)
-      map_one' := by ext; simp [denom]
+      map_one' := by ext; simp
       map_mul' := by
         intro g h
         ext
@@ -113,7 +119,7 @@ theorem solution (Γ : Subgroup (GL (Fin 2) ℝ))
         rw [denom_cocycle _ _ τ.im_ne_zero]
         congr 1
         have hh : ((h : ↥Γ) : GL (Fin 2) ℝ) • τ = τ := h.prop
-        rw [← coe_smul_of_det_pos (by simpa [Matrix.GeneralLinearGroup.val_det_apply] using hdet' h) τ]
+        rw [← coe_smul_of_det_pos (by simpa using hdet' h) τ]
         exact congrArg (fun w : ℍ => denom ((g : ↥Γ) : GL (Fin 2) ℝ) (w : ℂ)) hh }
   have hχinj : Function.Injective χ := by
     rw [← MonoidHom.ker_eq_bot_iff, Subgroup.eq_bot_iff_forall]

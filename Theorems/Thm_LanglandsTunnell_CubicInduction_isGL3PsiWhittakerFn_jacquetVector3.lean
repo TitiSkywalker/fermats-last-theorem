@@ -1,8 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_jacquetVector3
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_jacquetVector3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open NumberField LanglandsTunnell.Converse

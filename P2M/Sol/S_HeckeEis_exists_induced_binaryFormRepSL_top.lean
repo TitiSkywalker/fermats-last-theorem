@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
 
-import Theorems.Thm_HeckeEis_exists_pairing_binaryForm_linePow
-import Theorems.Thm_HeckeEis_binaryFormRepSL_neg_one_apply
-import P2M.Util
+public import Theorems.Thm_HeckeEis_exists_pairing_binaryForm_linePow
+public import Theorems.Thm_HeckeEis_binaryFormRepSL_neg_one_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_induced_binaryFormRepSL_top
 
 set_option autoImplicit false
@@ -88,7 +93,7 @@ theorem eval_binarySubst (M : Matrix (Fin 2) (Fin 2) ℤ) (v : Fin 2 → ℂ) (P
     eval v (binarySubst ℂ M P) = eval (fun j => ∑ i : Fin 2, ((M i j : ℤ) : ℂ) * v i) P := by
   have key : (eval v).comp (binarySubst ℂ M : MvPolynomial (Fin 2) ℂ →ₐ[ℂ] MvPolynomial (Fin 2) ℂ).toRingHom
       = eval (fun j => ∑ i : Fin 2, ((M i j : ℤ) : ℂ) * v i) :=
-    MvPolynomial.ringHom_ext (fun r => by simp [binarySubst_C]) (fun j => by simp [binarySubst_X, map_sum])
+    MvPolynomial.ringHom_ext (fun r => by simp) (fun j => by simp [binarySubst_X, map_sum])
   exact RingHom.congr_fun key P
 
 theorem eval_one_eq_of_T_zpow_fixed (m : ℤ) (P : Vn n) (hP : ρ n (ModularGroup.T ^ m) P = P) (k : ℕ) :
@@ -117,7 +122,7 @@ theorem eval_dehom (P : MvPolynomial (Fin 2) ℂ) (t : ℂ) : (dehom P).eval t =
 
 theorem dehom_monomial (d : Fin 2 →₀ ℕ) (c : ℂ) : dehom (monomial d c) = Polynomial.C c * Polynomial.X ^ (d 1) := by
   rw [dehom, MvPolynomial.aeval_monomial, Finsupp.prod_fintype _ _ (by simp), Fin.prod_univ_two]
-  simp [Polynomial.C_eq_algebraMap]
+  simp
 
 theorem coeff_dehom_of_isHomogeneous {P : MvPolynomial (Fin 2) ℂ} (hP : P.IsHomogeneous n) (a : ℕ) (ha : a ≤ n) :
     (dehom P).coeff a = coeff (Finsupp.single 0 (n - a) + Finsupp.single 1 a) P := by
@@ -251,7 +256,7 @@ theorem eq_zero_of_T_fixed_of_S_T_fixed (hn0 : n ≠ 0) (v : Vn n)
   set c := coeff (Finsupp.single 0 n) (v : MvPolynomial (Fin 2) ℂ) with hc
   have hSv : ((ρ n ModularGroup.S v : Vn n) : MvPolynomial (Fin 2) ℂ) = monomial (Finsupp.single 1 n) c := by
     rw [binaryFormRepSL_apply_coe, e1, ← C_mul_X_pow_eq_monomial, map_mul, binarySubst_C, map_pow, binarySubst_X]
-    simp [ModularGroup.S, Fin.sum_univ_two, C_mul_X_pow_eq_monomial]
+    simp [ModularGroup.S, C_mul_X_pow_eq_monomial]
   have hc0 : c = 0 := by
     have := congrArg (coeff (Finsupp.single 1 n)) e2
     rw [hSv, coeff_monomial, coeff_monomial, if_pos rfl, if_neg] at this
@@ -292,7 +297,7 @@ theorem Sinv_TN_S_mem : (ModularGroup.S : SL(2, ℤ))⁻¹ * ModularGroup.T ^ (N
     rw [Matrix.SpecialLinearGroup.coe_inv]
     simp [ModularGroup.S, Matrix.adjugate_fin_two_of]
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul, hS, ModularGroup.coe_T_zpow]
-  simp [ModularGroup.S, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [ModularGroup.S, Matrix.mul_apply]
 
 theorem indRep_invariants (hn0 : n ≠ 0) (f : X0 N → Vn n) (hf : ∀ g : ↥Gt, indRep N n g f = f) : f = 0 := by
   set x0 : X0 N := ((1 : SL(2, ℤ)) : X0 N) with hx0

@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_comp_eq_and_comp_eq_nsmulPt_of_frobTwist_one_sections
 
 set_option autoImplicit false
@@ -78,7 +84,7 @@ theorem solution
       (frobenius (B ⧸ Ideal.span {algebraMap 𝒪 B π}) r).comp (FakeEllipticCurve.Rigidification.residueLeg π ψ) := by
     apply Ideal.Quotient.ringHom_ext
     ext x
-    simp only [RingHom.comp_apply, FakeEllipticCurve.Rigidification.residueLeg, Ideal.quotientMap_mk, frobenius_def]
+    simp only [RingHom.comp_apply, Ideal.quotientMap_mk, frobenius_def]
     rw [← map_pow, Ideal.Quotient.eq]
     have hx : (frobTwist Onr Fr (1) ψ : Onr →+* B) x = (ψ : Onr →+* B) (Fr x) := by
       show (ψ.comp ((Fr ^ (1 : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr)) x = ψ (Fr x)

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_isNoetherianRing_and_isAdicComplete_map_maximalIdeal_quotient
 
 set_option autoImplicit false
@@ -24,9 +30,9 @@ theorem Finsupp.sumElim_injective2 :
     Function.Injective2 (Finsupp.sumElim : (α →₀ ℕ) → (β →₀ ℕ) → (α ⊕ β →₀ ℕ)) := by
   intro a a' b b' h
   constructor
-  · simpa [Finsupp.comapDomain_inl_sumElim] using
+  · simpa using
       congrArg (fun d => Finsupp.comapDomain Sum.inl d Sum.inl_injective.injOn) h
-  · simpa [Finsupp.comapDomain_inr_sumElim] using
+  · simpa using
       congrArg (fun d => Finsupp.comapDomain Sum.inr d Sum.inr_injective.injOn) h
 
 theorem Finsupp.sumElim_eq_zero_iff {a : α →₀ ℕ} {b : β →₀ ℕ} :
@@ -311,7 +317,7 @@ theorem mem_pow_span_X_of_coeff_eq_zero [Finite σ] (k : ℕ) (φ : MvPowerSerie
           refine hs m fun hsub => hm ?_
           ext j
           have : j ∉ m.support := fun hj => by simpa using hsub hj
-          simpa [Finsupp.mem_support_iff] using this
+          simpa using this
       rw [this]; exact Ideal.zero_mem _
     | insert i s hi ih =>
       intro ψ h0 hs
@@ -340,7 +346,7 @@ theorem mem_pow_span_X_of_coeff_eq_zero [Finite σ] (k : ℕ) (φ : MvPowerSerie
           split_ifs with hmi
           · refine hs m fun hsub => hm fun j hj => ?_
             rcases Finset.mem_insert.mp (hsub hj) with rfl | h
-            · exact absurd hmi (by simpa [Finsupp.mem_support_iff] using hj)
+            · exact absurd hmi (by simpa using hj)
             · exact h
           · rfl
       have : ψ = dropVar i ψ + X i * q := by rw [← hq]; ring

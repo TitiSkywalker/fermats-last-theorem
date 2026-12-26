@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,7 +22,7 @@ noncomputable def kernelPolynomial (S : Finset (R × R)) : R[X] :=
 
 theorem kernelPolynomial_cons {P : R × R} {S : Finset (R × R)} (hP : P ∉ S) :
     kernelPolynomial (Finset.cons P S hP) = (X - C P.1) * kernelPolynomial S := by
-  simp [kernelPolynomial, Finset.prod_cons]
+  simp [kernelPolynomial]
 
 @[simp] theorem kernelPolynomial_singleton (P : R × R) :
     kernelPolynomial ({P} : Finset (R × R)) = X - C P.1 := by

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_PeriodPair_Uniformization
-import Theorems.Thm_PeriodPair_discriminant_ne_zero
-import Theorems.Thm_PeriodPair_isUniformization_toPoint
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PeriodPair_Uniformization
+public import Theorems.Thm_PeriodPair_discriminant_ne_zero
+public import Theorems.Thm_PeriodPair_isUniformization_toPoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PeriodPair_exists_scale_lattice_subset_and_sublatticeIndex_eq_natCard_ker
 
 set_option autoImplicit false
@@ -374,8 +379,7 @@ private def mulLeftR (a : ℂ) : ℂ →ₗ[ℝ] ℂ := Algebra.lmul ℝ ℂ a
 @[scoped simp] private theorem mulLeftR_apply (a z : ℂ) : mulLeftR a z = a * z := rfl
 
 private theorem mulLeftR_injective {a : ℂ} (ha : a ≠ 0) :
-    Function.Injective (mulLeftR a) := fun _ _ h => by
-  simpa using mul_left_cancel₀ ha h
+    Function.Injective (mulLeftR a) := fun _ _ h => mul_left_cancel₀ ha h
 
 private def mulLeftZ (a : ℂ) : ℂ →ₗ[ℤ] ℂ := (mulLeftR a).restrictScalars ℤ
 
@@ -820,7 +824,7 @@ theorem kw_surgehgf4_hID_sublatticeIndex_scale_nat (M : PeriodPair)
     have hNz : (N : ℂ) * z ∈ M.lattice.toAddSubgroup := by
       have : (N : ℤ) • z ∈ M.lattice.toAddSubgroup := by
         rw [← QuotientAddGroup.eq_zero_iff, QuotientAddGroup.mk_zsmul]; exact hx
-      simpa [zsmul_eq_mul] using this
+      simpa using this
     refine ⟨⟨(N : ℂ) * z, hNz⟩, Subtype.ext ?_⟩
     show QuotientAddGroup.mk ((N : ℂ)⁻¹ * ((N : ℂ) * z)) = QuotientAddGroup.mk z
     rw [inv_mul_cancel_left₀ (by exact_mod_cast hN.ne' : (N : ℂ) ≠ 0)]

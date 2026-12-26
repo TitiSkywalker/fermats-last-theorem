@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_ringKrullDim_eq_toENat_trdeg_of_finiteType
 
 set_option autoImplicit false
@@ -108,7 +114,7 @@ theorem main (k : Type u) (A : Type v) [Field k] [CommRing A] [IsDomain A] [Alge
     letI : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
     haveI : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨fun a => hint a⟩
     have h := ringKrullDim_eq_of_isIntegral_of_injective (R := MvPolynomial (Fin s) k) (S := A)
-      (by exact hinj)
+      (hinj)
     rw [← h, ringKrullDim_mvPolynomial_fin]
 
   have htr : Algebra.trdeg k A = s := by

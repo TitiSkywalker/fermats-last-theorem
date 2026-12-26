@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdicCompletion_lintegral_inv_max_one_norm_sq_lt_top
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.TateLocal.conductorExponentAt_one LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
@@ -53,7 +58,7 @@ theorem solution
     have hmeasT : Measurable T := (continuous_const.mul continuous_id : Continuous fun y : w.adicCompletion L => π ^ (k + 1) * y).measurable
     have hpre : T ⁻¹' B = Metric.closedBall (0 : w.adicCompletion L) (r⁻¹ ^ (k + 1)) := by
       ext y
-      simp only [Set.mem_preimage, hB, Metric.mem_closedBall, dist_zero_right, hTapp, norm_mul, norm_pow, ← hr]
+      simp only [Set.mem_preimage, hB, Metric.mem_closedBall, dist_zero_right, hTapp, norm_mul, norm_pow]
       rw [inv_pow, ← one_div, le_div_iff₀ (pow_pos hr0 _), mul_comm]
     calc ν (Metric.closedBall (0 : w.adicCompletion L) (r⁻¹ ^ (k + 1))) = ν (T ⁻¹' B) := by rw [hpre]
       _ = Measure.map T ν B := (Measure.map_apply hmeasT measurableSet_closedBall).symm

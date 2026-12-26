@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemistableModel_isOpen_compl_closures_and_mem_iff
 
 set_option autoImplicit false
@@ -47,7 +53,7 @@ theorem solution
       (∀ j, j ≠ i → ¬ M.gen j ⤳ x) ∧ x ∉ Set.range M.nd ∧ ∀ P ∈ B, ¬ M.pt P ⤳ x := by
     intro i B x
     rw [hU₁]
-    simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_iUnion, Set.mem_setOf_eq, exists_prop,
+    simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_iUnion, exists_prop,
       not_or, not_exists, not_and]
     tauto
 
@@ -111,7 +117,7 @@ theorem solution
 
     have : Set.range M.nd = ⋃ e ∈ (Set.univ : Set ιE), {y : M.X | M.nd e ⤳ y} := by
       ext y
-      simp only [Set.mem_range, Set.mem_iUnion, Set.mem_univ, Set.mem_setOf_eq, exists_true_left]
+      simp only [Set.mem_iUnion, Set.mem_univ, Set.mem_setOf_eq, exists_true_left]
       constructor
       · rintro ⟨e, rfl⟩; exact ⟨e, specializes_rfl⟩
       · rintro ⟨e, he⟩; exact ⟨e, (M.eq_of_nd_specializes e y he).symm⟩

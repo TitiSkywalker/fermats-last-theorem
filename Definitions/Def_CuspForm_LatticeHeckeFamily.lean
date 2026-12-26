@@ -1,5 +1,11 @@
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_ModularCurve_SpecializationWitness
+module
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_ModularCurve_SpecializationWitness
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 

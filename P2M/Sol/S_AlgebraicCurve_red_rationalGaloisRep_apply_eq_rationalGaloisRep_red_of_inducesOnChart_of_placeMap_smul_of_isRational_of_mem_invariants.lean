@@ -1,9 +1,14 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ModularCurve_JZeroTateModule
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Definitions.Def_ModularCurve_JZeroTateModule
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_red_rationalGaloisRep_apply_eq_rationalGaloisRep_red_of_inducesOnChart_of_placeMap_smul_of_isRational_of_mem_invariants
 
 set_option autoImplicit false
@@ -59,7 +64,7 @@ theorem exists_eq_smul_one_tmul (w : ℚ_[ℓ] ⊗[ℤ_[ℓ]] TateModule ℓ M) 
   refine ⟨(algebraMap ℤ_[ℓ] ℚ_[ℓ] (s : ℤ_[ℓ]))⁻¹, x, ?_⟩
   have hs' : algebraMap ℤ_[ℓ] ℚ_[ℓ] (s : ℤ_[ℓ]) • w = (1 : ℚ_[ℓ]) ⊗ₜ[ℤ_[ℓ]] x := by
     rw [algebraMap_smul]
-    simp only [Submonoid.smul_def] at hs
+    simp only at hs
     exact hs
   rw [← hs', smul_smul, inv_mul_cancel₀ hs0, one_smul]
 

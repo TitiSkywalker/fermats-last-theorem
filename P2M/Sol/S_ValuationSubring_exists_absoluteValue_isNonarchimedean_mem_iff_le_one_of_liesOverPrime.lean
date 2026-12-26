@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_absoluteValue_isNonarchimedean_mem_iff_le_one_of_liesOverPrime
 set_option autoImplicit false
 set_option maxHeartbeats 800000
@@ -157,7 +163,7 @@ theorem mulArchimedean_valueGroup (hp : p.Prime) (hA : ((p : ℕ) : ℚb) ∈ A.
     have hpow : g ^ N = gp ^ m := by
       apply Subtype.ext; apply Units.ext
       simp only [SubgroupClass.coe_pow, SubgroupClass.coe_zpow, Units.val_pow_eq_pow_val, Units.val_zpow_eq_zpow_val,
-        hgp, hup, Units.val_mk0, ← ha]
+        hgp, Units.val_mk0, ← ha]
       exact hm
     have hm0 : m ≠ 0 := by
       rintro rfl

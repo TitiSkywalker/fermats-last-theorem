@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isReduced_pullback_residue_of_forall_isReduced_stalk_quotient
 
 set_option autoImplicit false
@@ -124,7 +130,7 @@ theorem isReduced_localization_quotient_of_stalk {X : Scheme.{u}} (toBase : X �
     intro t
     have h := Scheme.Hom.germ_stalkMap j ⊤ 𝔮 trivial
     have h' := congrArg (fun f => f.hom t) h
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h'
+    simp only [RingHom.comp_apply] at h'
     exact h'
 
   have hstep2 : ∀ s : Γ(Spec (CommRingCat.of A), ⊤), (j.app ⊤).hom (toBase.appTop.hom s) = (Spec.map ψ).appTop.hom s := by
@@ -136,14 +142,14 @@ theorem isReduced_localization_quotient_of_stalk {X : Scheme.{u}} (toBase : X �
       (Scheme.ΓSpecIso R).inv.hom (ψ.hom a) := by
     intro a
     have h := congrArg (fun f => f.hom a) (Scheme.ΓSpecIso_inv_naturality ψ)
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h
+    simp only [RingHom.comp_apply] at h
     exact h.symm
 
   have hstep4 : ∀ r : R, ((Spec R).presheaf.germ ⊤ 𝔮 trivial).hom ((Scheme.ΓSpecIso R).inv.hom r) =
       (StructureSheaf.toStalk R 𝔮).hom r := by
     intro r
     have h := congrArg (fun f => f.hom r) (StructureSheaf.algebraMap_germ (R := R) ⊤ 𝔮 trivial)
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h
+    simp only [RingHom.comp_apply] at h
     rw [Scheme.ΓSpecIso_inv]
     exact h
   have hchain : ∀ a : A, (j.stalkMap 𝔮).hom (G.hom a) = (StructureSheaf.toStalk R 𝔮).hom (ψ.hom a) := by
@@ -173,7 +179,7 @@ theorem isReduced_localization_quotient_of_stalk {X : Scheme.{u}} (toBase : X �
     rw [Ideal.map_map]
     congr 1
     ext a
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom]
     rw [← hT a]
     rfl
   rw [← hideal]

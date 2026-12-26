@@ -1,6 +1,11 @@
-import Definitions.Def_M4aHerbrand_GenuineBeta
-import Definitions.Def_M4aHerbrand_FiniteTensorEquiv
-import Mathlib.LinearAlgebra.TensorProduct.Prod
+module
+public import Definitions.Def_M4aHerbrand_GenuineBeta
+public import Definitions.Def_M4aHerbrand_FiniteTensorEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 

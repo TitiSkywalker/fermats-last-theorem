@@ -1,5 +1,10 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,7 +34,7 @@ theorem matrixAdele_ext {M N : Matrix ι ι (AdeleRing R K)}
   ext i j
   have hw₁ := congrFun (congrFun h₁ i) j
   have hw₂ := congrFun (congrFun h₂ i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply,
+  simp only [RingHom.mapMatrix_apply, AdelicLevel.adeleArch_apply,
     AdelicLevel.adeleFin_apply] at hw₁ hw₂
   exact Prod.ext hw₁ hw₂
 

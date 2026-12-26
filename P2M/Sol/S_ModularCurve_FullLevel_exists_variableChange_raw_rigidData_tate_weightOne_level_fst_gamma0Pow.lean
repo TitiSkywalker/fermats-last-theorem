@@ -1,34 +1,37 @@
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Theorems.Thm_ModularCurve_FullLevel_exists_variableChange_weightOne_tateBase_mem_laurentBaseChange_and_cuspData_mem_of_exists_ringHom
-import Theorems.Thm_ModularCurve_exists_isGamma0PowAt_tateBase_and_map_coeffMap_eq_prod_X_sub_C_toricPoint
-import Theorems.Thm_ModularCurve_FullLevel_coeff_kernelVariableChangeDeg_mem_range_of_variableChange_cuspData_xP_mem_range_gamma0Pow
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isDrinfeldBasis_of_isSectionThrough_of_torsion_basis
-import Theorems.Thm_ModularCurve_j_tateLaurent
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_equation_iff_exists_isSectionThrough_and_eq_iff_of_isSectionThrough
-import Theorems.Thm_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
-import Theorems.Thm_ModularCurve_indepElt_eq_zero_iff_mem_zmultiples
-import Theorems.Thm_ModularCurve_isLevelPStructure_tateBase_cuspData_neg_of_dvd
-import Theorems.Thm_ModularCurve_IsLevelPStructure_variableChange
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Theorems.Thm_ModularCurve_FullLevel_exists_variableChange_weightOne_tateBase_mem_laurentBaseChange_and_cuspData_mem_of_exists_ringHom
+public import Theorems.Thm_ModularCurve_exists_isGamma0PowAt_tateBase_and_map_coeffMap_eq_prod_X_sub_C_toricPoint
+public import Theorems.Thm_ModularCurve_FullLevel_coeff_kernelVariableChangeDeg_mem_range_of_variableChange_cuspData_xP_mem_range_gamma0Pow
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isDrinfeldBasis_of_isSectionThrough_of_torsion_basis
+public import Theorems.Thm_ModularCurve_j_tateLaurent
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_equation_iff_exists_isSectionThrough_and_eq_iff_of_isSectionThrough
+public import Theorems.Thm_ModularCurve_indepElt_eq_zero_iff_mem_zmultiples
+public import Theorems.Thm_ModularCurve_isLevelPStructure_tateBase_cuspData_neg_of_dvd
+public import Theorems.Thm_ModularCurve_IsLevelPStructure_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_variableChange_raw_rigidData_tate_weightOne_level_fst_gamma0Pow
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL TateCurve.tateTorsionPoint_zero_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one
@@ -245,8 +248,7 @@ theorem solution
   obtain ⟨b4, hb4⟩ := ha4
   obtain ⟨b6, hb6⟩ := ha6
   let W₀ : WeierstrassCurve ↥K := ⟨b1, b2, b3, b4, b6⟩
-  have hW₀ : W₀.map (algebraMap ↥K (LaurentSeries L)) = C • ModularCurve.tateBase L (q * ℓ) := by
-    exact WeierstrassCurve.ext hb1 hb2 hb3 hb4 hb6
+  have hW₀ : W₀.map (algebraMap ↥K (LaurentSeries L)) = C • ModularCurve.tateBase L (q * ℓ) := WeierstrassCurve.ext hb1 hb2 hb3 hb4 hb6
   have hΔ₀ : IsUnit W₀.Δ := by
     rw [isUnit_iff_ne_zero]
     intro h0
@@ -272,11 +274,11 @@ theorem solution
   have hqlt : q < q * ℓ := lt_mul_of_one_lt_right (Nat.pos_of_ne_zero hq0) (by omega)
   have hℓlt : ℓ < q * ℓ := lt_mul_of_one_lt_left (Nat.pos_of_ne_zero hℓ0) (by omega)
   have hv1 : (![(q : ZMod (q * ℓ)), 0] : Fin 2 → ZMod (q * ℓ)) ≠ 0 := fun h =>
-    hidx q hq0 hqlt (by simpa using congrFun h 0)
+    hidx q hq0 hqlt (congrFun h 0)
   have hv2 : (![0, -(q : ZMod (q * ℓ))] : Fin 2 → ZMod (q * ℓ)) ≠ 0 := fun h =>
     hidx q hq0 hqlt (by simpa using congrFun h 1)
   have hv3 : (![(ℓ : ZMod (q * ℓ)), 0] : Fin 2 → ZMod (q * ℓ)) ≠ 0 := fun h =>
-    hidx ℓ hℓ0 hℓlt (by simpa using congrFun h 0)
+    hidx ℓ hℓ0 hℓlt (congrFun h 0)
   have hv4 : (![0, -(ℓ : ZMod (q * ℓ))] : Fin 2 → ZMod (q * ℓ)) ≠ 0 := fun h =>
     hidx ℓ hℓ0 hℓlt (by simpa using congrFun h 1)
 
@@ -337,7 +339,7 @@ theorem solution
   have h10 : (![(1 : ZMod (q * ℓ)), 0] : Fin 2 → ZMod (q * ℓ)) ≠ 0 := fun h =>
     hidx 1 one_ne_zero (by omega) (by simpa using congrFun h 0)
   have h20 : (![(2 : ZMod (q * ℓ)), 0] : Fin 2 → ZMod (q * ℓ)) ≠ 0 := fun h =>
-    hidx 2 (by omega) h2lt (by simpa using congrFun h 0)
+    hidx 2 (by omega) h2lt (congrFun h 0)
   have hcomp : ∀ p : ↥M'.primeFactors, ∃ h₀ : Polynomial ↥K,
       ModularCurve.IsGamma0PowAt W₀ (p : ℕ) (M'.factorization (p : ℕ)) h₀ ∧
       ∀ (F' : Type) [Field F'] (f : L →+* F') (ζ : F'),

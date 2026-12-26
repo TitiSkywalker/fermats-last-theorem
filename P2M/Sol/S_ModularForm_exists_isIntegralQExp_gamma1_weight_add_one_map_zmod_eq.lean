@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularForm_exists_weightOne_eisenstein_qCoeff_eq_of_isPrimitive_of_odd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_ModularForm_exists_weightOne_eisenstein_qCoeff_eq_of_isPrimitive_of_odd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_isIntegralQExp_gamma1_weight_add_one_map_zmod_eq
 
 set_option autoImplicit false
@@ -230,11 +235,11 @@ theorem coeff_G0_pos (n : ℕ) (hn : 0 < n) :
       symm
       apply Finset.sum_eq_zero
       intro a _
-      simp only [if_neg h, mul_zero]
+      simp only [if_neg h]
   simp_rw [step1]
   rw [Finset.sum_comm]
   simp_rw [sum_odd_apply_eq, ← Finset.mul_sum, Finset.sum_sub_distrib]
-  simp only [A, B, Finset.sum_boole, Nat.cast_id]
+  simp only [A, B, Finset.sum_boole]
 
 end
 
@@ -288,7 +293,7 @@ theorem isIntegralQExp_H : ModularCurve.IsIntegralQExp (⇑(H p)) (pH p) := by
         (one_mem_strictPeriods p)),
     UpperHalfPlane.qExpansion_one, PowerSeries.map_C]
   ext n
-  simp [PowerSeries.coeff_C, Algebra.smul_def]
+  simp [Algebra.smul_def]
 
 theorem map_pH : (pH p).map (Int.castRingHom (ZMod p)) = PowerSeries.C (-2 : ZMod p) := by
   unfold pH
@@ -316,7 +321,7 @@ theorem map_pG (hp3 : 3 ≤ p) : (pG p).map (Int.castRingHom (ZMod p)) = PowerSe
   split_ifs with h
   · simp
   · push_cast
-    simp [ZMod.natCast_self]
+    simp
 
 end
 

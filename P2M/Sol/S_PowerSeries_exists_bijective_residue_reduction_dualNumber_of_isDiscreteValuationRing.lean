@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_exists_bijective_residue_reduction_dualNumber_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -46,12 +52,12 @@ theorem tauTilde_apply (f : PowerSeries O) :
 theorem tauTilde_C (a : O) : tauTilde O (C a) = algebraMap (ResidueField O) (DualNumber (ResidueField O)) (residue O a) := by
   apply TrivSqZeroExt.ext
   · simp [TrivSqZeroExt.algebraMap_eq_inl, coeff_zero_C]
-  · simp [TrivSqZeroExt.algebraMap_eq_inl, coeff_C]
+  · simp [TrivSqZeroExt.algebraMap_eq_inl]
 
 theorem tauTilde_X : tauTilde O X = DualNumber.eps := by
   apply TrivSqZeroExt.ext
-  · simp [coeff_zero_X, DualNumber.fst_eps]
-  · simp [coeff_one_X, DualNumber.snd_eps]
+  · simp [coeff_zero_X]
+  · simp [DualNumber.snd_eps]
 
 theorem fst_tauTilde_eq_zero {f : PowerSeries O} (hf : f ∈ maximalIdeal (PowerSeries O)) : (tauTilde O f).fst = 0 := by
   rw [fst_tauTilde, IsLocalRing.residue_eq_zero_iff, coeff_zero_eq_constantCoeff_apply]
@@ -70,8 +76,8 @@ theorem decomp (f : PowerSeries O) : f = C (coeff 0 f) + X * C (coeff 1 f) + X *
   ext n
   rcases n with _ | _ | n
   · simp
-  · simp [coeff_succ_X_mul, coeff_C]
-  · simp only [map_add, map_mul, coeff_C, coeff_succ_X_mul, coeff_mk]
+  · simp [coeff_succ_X_mul]
+  · simp only [map_add, coeff_C, coeff_succ_X_mul, coeff_mk]
     simp
 
 theorem mul_mem_sq {f g : PowerSeries O} (h0 : coeff 0 f ∈ maximalIdeal O) (h1 : coeff 1 f ∈ maximalIdeal O)
@@ -152,8 +158,8 @@ theorem solution
     refine ⟨Ideal.Quotient.mk _ (C a + C b * X), ?_⟩
     rw [hτmk, map_add, map_mul, tauTilde_C, tauTilde_C, tauTilde_X, ha, hb]
     apply TrivSqZeroExt.ext
-    · simp [TrivSqZeroExt.algebraMap_eq_inl, DualNumber.fst_eps, TrivSqZeroExt.fst_mul]
-    · simp [TrivSqZeroExt.algebraMap_eq_inl, DualNumber.snd_eps, DualNumber.fst_eps, TrivSqZeroExt.snd_mul]
+    · simp [TrivSqZeroExt.algebraMap_eq_inl, TrivSqZeroExt.fst_mul]
+    · simp [TrivSqZeroExt.algebraMap_eq_inl, DualNumber.snd_eps, TrivSqZeroExt.snd_mul]
   have hτsmall : RingHom.ker τ * (maximalIdeal (PowerSeries O)).map (Ideal.Quotient.mk (maximalIdeal (PowerSeries O) ^ (1 + 1))) = ⊥ := by
     rw [← le_bot_iff, Ideal.mul_le]
     intro x hx y hy

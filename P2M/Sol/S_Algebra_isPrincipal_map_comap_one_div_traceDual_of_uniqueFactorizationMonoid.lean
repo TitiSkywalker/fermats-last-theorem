@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_isPrincipal_map_comap_one_div_traceDual_of_uniqueFactorizationMonoid
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ theorem main
   have hspan : (1 : Submodule B L).restrictScalars A = Submodule.span A (Set.range bL) := by
     rw [Module.Basis.localizationLocalization_span]
     ext x
-    simp only [Submodule.restrictScalars_mem, Submodule.mem_one, LinearMap.mem_range]
+    simp only [Submodule.restrictScalars_mem, Submodule.mem_one]
     rfl
   have hC : C.restrictScalars A = Submodule.span A (Set.range bL.traceDual) :=
     Submodule.traceDual_span_of_basis A (1 : Submodule B L) bL hspan
@@ -206,5 +212,4 @@ theorem solution
     (F : Type u) [Field F] [Algebra S F] [IsFractionRing S F] [Algebra K F] [Algebra R F]
     [IsScalarTower R K F] [IsScalarTower R S F] [Algebra.IsSeparable K F]
     (x : Ideal S) [x.IsPrime] [UniqueFactorizationMonoid (Localization.AtPrime x)] :
-    (Ideal.map (algebraMap S (Localization.AtPrime x)) ((1 / Submodule.traceDual R K (1 : Submodule S F) : Submodule S F).comap (Algebra.linearMap S F))).IsPrincipal := by
-  exact KA2.main R K S F x
+    (Ideal.map (algebraMap S (Localization.AtPrime x)) ((1 / Submodule.traceDual R K (1 : Submodule S F) : Submodule S F).comap (Algebra.linearMap S F))).IsPrincipal := KA2.main R K S F x

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_finiteDimensional_mem_fieldOver_and_redRestrict_eq
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_finiteDimensional_mem_fieldOver_and_redRestrict_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.coe_cuspidalDivisor₀ ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul
 

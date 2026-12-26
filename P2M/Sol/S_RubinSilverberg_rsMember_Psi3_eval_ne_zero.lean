@@ -1,13 +1,17 @@
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import Theorems.Thm_RubinSilverberg_kleinCurve_Psi3_eval_ne_zero
-import Theorems.Thm_RatFunc_exists_algEquiv_apply_X_eq_moebius
-import Theorems.Thm_RubinSilverberg_rsBeta_sub_mul_rsGamma
-import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinH_ne_zero
-import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinT_ne_zero
-import P2M.Util
+module
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import Theorems.Thm_RubinSilverberg_kleinCurve_Psi3_eval_ne_zero
+public import Theorems.Thm_RubinSilverberg_rsBeta_sub_mul_rsGamma
+public import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinH_ne_zero
+public import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinT_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RubinSilverberg_rsMember_Psi3_eval_ne_zero
 
 open Polynomial RubinSilverberg
@@ -43,18 +47,18 @@ section maps
 variable {R S : Type*} [CommRing R] [CommRing S] {Φ : Type*} [FunLike Φ R S] [RingHomClass Φ R S]
 
 theorem map_kleinH (f : Φ) (u : R) : f (kleinH u) = kleinH (f u) := by
-  simp [kleinH, map_sub, map_add, map_mul, map_pow, map_ofNat]
+  simp [kleinH, map_sub, map_add, map_mul, map_ofNat]
 theorem map_kleinT (f : Φ) (u : R) : f (kleinT u) = kleinT (f u) := by
-  simp [kleinT, map_sub, map_add, map_mul, map_pow, map_ofNat]
+  simp [kleinT, map_sub, map_mul, map_pow, map_ofNat]
 end maps
 
 section fieldmaps
 variable {K L : Type*} [Field K] [Field L] (f : K →+* L)
 
 theorem map_rsBeta (u : K) : f (rsBeta u) = rsBeta (f u) := by
-  simp [rsBeta, map_div₀, map_sub, map_add, map_mul, map_pow, map_ofNat, map_kleinT]
+  simp [rsBeta, map_sub, map_add, map_mul, map_pow, map_ofNat, map_kleinT]
 theorem map_rsGamma (u : K) : f (rsGamma u) = rsGamma (f u) := by
-  simp [rsGamma, map_div₀, map_sub, map_add, map_mul, map_pow, map_ofNat, map_kleinT]
+  simp [rsGamma, map_div₀, map_sub, map_add, map_pow, map_ofNat, map_kleinT]
 
 theorem psi3_short_eval (A B x : K) :
     ((⟨0, 0, 0, A, B⟩ : WeierstrassCurve K).Ψ₃).eval x = 3 * x ^ 4 + 6 * A * x ^ 2 + 12 * B * x - A ^ 2 := by
@@ -71,7 +75,7 @@ local notation "FF" => RatFunc K
 
 theorem kleinCurve_map (φ : FF ≃ₐ[K] FF) (u : FF) : (kleinCurve u).map φ.toRingEquiv.toRingHom = kleinCurve (φ u) := by
   simp only [kleinCurve, WeierstrassCurve.map]
-  ext <;> simp [map_div₀, map_neg, map_kleinH, map_kleinT, map_ofNat]
+  ext <;> simp [map_neg, map_kleinH, map_kleinT, map_ofNat]
 
 theorem psi3_kleinCurve_transport (φ : FF ≃ₐ[K] FF) (y : FF) :
     ((kleinCurve (φ RatFunc.X)).Ψ₃).eval y = φ (((kleinCurve (RatFunc.X : FF)).Ψ₃).eval (φ.symm y)) := by
@@ -106,7 +110,7 @@ theorem rsMember_Psi3_eval_ne_zero (ζ : K) (hζ : IsPrimitiveRoot ζ 5) {a b u�
     intro h0
     have : (RatFunc.C (rsGamma u₀ + l) * RatFunc.X + RatFunc.C 1 : FF) =
         algebraMap K[X] FF (Polynomial.C (rsGamma u₀ + l) * Polynomial.X + Polynomial.C 1) := by
-      simp [map_add, map_mul]
+      simp [map_add]
     rw [hD_def, this, map_eq_zero_iff _ (IsFractionRing.injective K[X] FF)] at h0
     have := congrArg (fun p : K[X] ↦ p.coeff 0) h0
     simp at this

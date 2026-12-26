@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_integrable_dualFibres_of_integrable_oneSided
 
 set_option autoImplicit false
@@ -676,5 +682,5 @@ theorem solution
         ((volume.restrict (Iio (0:ℝ))).prod ((volume.restrict (Ioi (0:ℝ))).prod (volume : Measure ℝ))) :=
       (MeasurePreserving.id _).prod (Measure.measurePreserving_swap)
     exact (hσ.integrable_comp T1.aestronglyMeasurable).mpr T1
-  exact ⟨by exact T1, by simpa only [K9F2.Phi, K9F2.Zi] using T2⟩
+  exact ⟨T1, by simpa only [K9F2.Phi, K9F2.Zi] using T2⟩
 

@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GaloisRep_GlobalUnramifiedAt
-import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_conj_mem_of_isOpen
-import Theorems.Thm_GlobalGaloisRep_exists_finset_forall_isUnramifiedAt_of_isOpen_ker
-import Theorems.Thm_GlobalGaloisRep_IsUnramifiedAt_exists_apply_eq_apply_conj_of_isFrobeniusAt
-import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
-import Theorems.Thm_ExtCitation_exists_isFrobeniusAt_apply_primeLocalToGlobal
-import Theorems.Thm_ExtCitation_liesOverPrime_primeLocalPlace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GaloisRep_GlobalUnramifiedAt
+public import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_conj_mem_of_isOpen
+public import Theorems.Thm_GlobalGaloisRep_exists_finset_forall_isUnramifiedAt_of_isOpen_ker
+public import Theorems.Thm_GlobalGaloisRep_IsUnramifiedAt_exists_apply_eq_apply_conj_of_isFrobeniusAt
+public import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
+public import Theorems.Thm_ExtCitation_exists_isFrobeniusAt_apply_primeLocalToGlobal
+public import Theorems.Thm_ExtCitation_liesOverPrime_primeLocalPlace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_taylorWilesPrime_map_H1_ne_zero_of_notMem_range
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -92,7 +97,7 @@ lemma map_H1π_ne_zero_of_not_splits {C : Type} [Group C] (f : C →* G) (c₀ :
   obtain ⟨a, ha⟩ := (H1π_eq_zero_iff _).1 h0'
   refine (splits_iff x _).2 ⟨a, ?_⟩
   have := congr_fun ha c₀
-  simp [coe_mapCocycles₁ (x := x)] at this
+  simp at this
   exact this.symm
 
 end Cocycles
@@ -117,7 +122,7 @@ lemma charpoly_eq_mul_iff (hV : finrank k V = 2) (T : Module.End k V) (a b : k) 
   · intro h
     have h1 := congrArg (fun q : k[X] => q.coeff 1) h
     have h0 := congrArg (fun q : k[X] => q.coeff 0) h
-    simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_X, coeff_C] at h1 h0
+    simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_C] at h1 h0
     norm_num at h1 h0
     exact ⟨by linear_combination -h1, h0⟩
   · rintro ⟨h1, h0⟩
@@ -173,7 +178,7 @@ lemma exists_basis_toMatrix_eq_diagonal (hV : finrank k V = 2) {T : Module.End k
   ext i j
   rw [LinearMap.toMatrix_apply]
   fin_cases i <;> fin_cases j <;>
-    simp [hT0, hT1, Matrix.diagonal_apply_eq, Matrix.diagonal_apply_ne]
+    simp [hT0, hT1, Matrix.diagonal_apply_eq]
 
 lemma charpoly_pow_and (hV : finrank k V = 2) {T : Module.End k V} {α β : k}
     (hαβ : α ≠ β) (h : T.charpoly = (X - C α) * (X - C β)) (m : ℕ) :
@@ -196,8 +201,7 @@ lemma charpoly_pow_and (hV : finrank k V = 2) {T : Module.End k V} {α β : k}
   refine ⟨?_, ?_, ?_⟩
   · rw [← LinearMap.charpoly_toMatrix (T ^ m) b, hpow m, Matrix.charpoly_fin_two,
       Matrix.trace_fin_two, Matrix.det_fin_two]
-    simp only [Matrix.diagonal_apply_eq, Matrix.diagonal_apply_ne _ (by decide : (0 : Fin 2) ≠ 1),
-      Matrix.diagonal_apply_ne _ (by decide : (1 : Fin 2) ≠ 0), Matrix.cons_val_zero,
+    simp only [Matrix.diagonal_apply_eq, Matrix.diagonal_apply_ne _ (by decide : (1 : Fin 2) ≠ 0), Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, mul_zero, sub_zero, map_add, map_mul]
     ring
   · intro hγ

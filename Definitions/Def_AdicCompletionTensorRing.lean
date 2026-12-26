@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
-import Definitions.Def_AdicCompletionRingFunctoriality
-import Definitions.Def_AdicCompletionRestrictScalars
+module
+public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
+public import Definitions.Def_AdicCompletionRingFunctoriality
+public import Definitions.Def_AdicCompletionRestrictScalars
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u₁ u₂
 

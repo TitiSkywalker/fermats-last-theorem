@@ -1,11 +1,13 @@
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.MeasureTheory.Group.MeasurableEquiv
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.NumberTheory.NumberField.AdeleRing
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Topology.Algebra.Group.Basic
-import P2M.Util
+module
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.NumberTheory.NumberField.AdeleRing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_setIntegral_ideleClassChar_mul_eq_zero_of_isFundamentalDomain_of_forall_mul_eq_of_apply_ne_one
 
 set_option autoImplicit false
@@ -89,9 +91,9 @@ theorem solution
     apply ht
     apply Units.ext
     have := inv_eq_one.mp h
-    simpa using this
+    exact this
   have hfin : (1 - ((ξK ⟨t, Subgroup.mem_top t⟩ : ℂˣ) : ℂ)⁻¹) * ∫ z in ΩK, f z ∂νZK = 0 := by
     rw [sub_mul, one_mul, ← hI, sub_self]
   rcases mul_eq_zero.mp hfin with h | h
   · exact absurd (sub_eq_zero.mp h).symm hc1
-  · simpa only [f] using h
+  · simpa only using h

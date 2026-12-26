@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_cuspForm_petersson_eq
 
 open UpperHalfPlane MeasureTheory
@@ -33,7 +38,7 @@ theorem petersson_smul_left_apply (k : ℤ) (c : ℂ) (f g : ℍ → ℂ) (τ : 
 
 theorem petersson_smul_right_apply (k : ℤ) (c : ℂ) (f g : ℍ → ℂ) (τ : ℍ) :
     petersson k f (c • g) τ = c * petersson k f g τ := by
-  simp only [petersson, Pi.smul_apply, smul_eq_mul]
+  simp only [petersson, Pi.smul_apply]
   ring
 
 theorem petersson_two_self_apply (f : ℍ → ℂ) (τ : ℍ) :
@@ -103,7 +108,7 @@ theorem eq_zero_of_B_self_eq_zero (f : S2 N) (h : B f f = 0) : f = 0 := by
     fun_prop
   have hφ_int : Integrable φ (volume.restrict (FS N)) := by
     refine (integrable_petersson f f).norm.congr (ae_of_all _ fun τ => ?_)
-    simp only [hφ_def]
+    simp only
     rw [petersson_two_self_apply, Complex.norm_of_nonneg (by positivity)]
 
   have hint0 : ∫ τ in FS N, φ τ = 0 := by

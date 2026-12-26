@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_evalQuot_bijective_of_forall_exists_comp_eq
 
 set_option autoImplicit false
@@ -550,15 +556,14 @@ theorem evalQuot_surjective : Function.Surjective (evalQuot S) := by
   have hχ : Function.Injective χ := by
     intro ν ψ h
     apply Subtype.ext
-    have : WithConv.ofConv ν.1 = WithConv.ofConv ψ.1 := AlgHom.ext fun a => by
-      exact congrArg (fun m : A →* ℚ̄ => m a) h
+    have : WithConv.ofConv ν.1 = WithConv.ofConv ψ.1 := AlgHom.ext fun a => congrArg (fun m : A →* ℚ̄ => m a) h
     calc ν.1 = WithConv.toConv (WithConv.ofConv ν.1) := rfl
       _ = WithConv.toConv (WithConv.ofConv ψ.1) := by rw [this]
       _ = ψ.1 := rfl
   have hli := (linearIndependent_monoidHom A ℚ̄).comp χ hχ
   have hrel : ∑ ν, w ν • ((χ ν : A →* ℚ̄) : A → ℚ̄) = 0 := by
     funext a
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
+    simp only [Finset.sum_apply, Pi.smul_apply, Pi.zero_apply]
     have := hker ((1 : ℚ̄) ⊗ₜ[Fd D] Ideal.Quotient.mk _ a)
     rw [hexp] at this
     rw [← this]

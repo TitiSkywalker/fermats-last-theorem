@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Nat_MacaulayPow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Nat_MacaulayPow
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Finsupp_card_le_macaulayPow_card_of_forall_sub_single_mem
 
 set_option autoImplicit false
@@ -176,7 +182,7 @@ theorem low_lt_choose : ∀ (d m r : ℕ), r < (m + 1).choose (d + 1) → d + 1 
     low (d + 1) r < m.choose (d + 1)
   | 0, m, r, h, hm => by
       rw [low_succ, top_zero_left, low_zero]
-      simp only [zero_add, Nat.choose_one_right, add_zero] at h ⊢
+      simp only [zero_add, Nat.choose_one_right] at h ⊢
       omega
   | d + 1, m, r, h, hm => by
       rw [low_succ]
@@ -496,7 +502,7 @@ theorem mv_sub_single_i (u : Fin (n + 1) →₀ ℕ) (x : ℕ) (hx : 1 ≤ x) (h
 
 theorem mv_sub_single_i' (u : Fin (n + 1) →₀ ℕ) (x : ℕ) (hx : 1 ≤ x) (hu : 1 ≤ u c) :
     mv i c u x - Finsupp.single i 1 = mv i c (u - Finsupp.single c 1) (x - 1) :=
-  ext3 (i := i) (c := c) (by simp) (by rw [Finsupp.tsub_apply, mv_apply_c hic, mv_apply_c hic]; simp [hic, Ne.symm hic]; omega)
+  ext3 (i := i) (c := c) (by simp) (by rw [Finsupp.tsub_apply, mv_apply_c hic, mv_apply_c hic]; simp [Ne.symm hic]; omega)
     fun l hli hlc => by
       rw [Finsupp.tsub_apply, mv_apply_ne hli hlc, mv_apply_ne hli hlc, Finsupp.tsub_apply]
       simp [Ne.symm hli, Ne.symm hlc]
@@ -935,7 +941,7 @@ theorem stable_bound (w : ℕ) (c : Fin (n + 1)) (hcw : (c : ℕ) = w)
   · rw [hsum] at h
     exact (card_Bplus_succ_le hcw hX).trans h
   · intro h1
-    exact card_T_last_eq hcw hX hstab (by omega) (by simpa using h1)
+    exact card_T_last_eq hcw hX hstab (by omega) (h1)
   · intro k hk
     have hsub := T_subset_Bplus hcw hX hstab k (by omega)
     rw [show e + 1 - (k + 1) = e - k by omega] at hsub

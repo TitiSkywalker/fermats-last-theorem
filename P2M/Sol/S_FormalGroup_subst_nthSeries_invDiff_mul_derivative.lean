@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_subst_nthSeries_invDiff_mul_derivative
 
 set_option autoImplicit false
@@ -30,8 +36,8 @@ private theorem fin_two_finsupp_cases (d : Fin 2 →₀ ℕ) (hd : d 0 + d 1 ≤
   rcases Nat.eq_zero_or_pos (d 0) with h0 | h0
   · rcases Nat.eq_zero_or_pos (d 1) with h1 | h1
     · refine Or.inl (hext 0 ?_ ?_)
-      · simpa using h0
-      · simpa using h1
+      · exact h0
+      · exact h1
     · have h1' : d 1 = 1 := le_antisymm (by omega) h1
       refine Or.inr (Or.inr (hext _ ?_ ?_))
       · rw [Finsupp.single_eq_of_ne (by decide : (0 : Fin 2) ≠ 1)]
@@ -209,9 +215,9 @@ theorem hasSubst_pair {a b : PowerSeries R} (ha : MvPowerSeries.constantCoeff a 
     MvPowerSeries.HasSubst (![a, b] : Fin 2 → PowerSeries R) := by
   refine MvPowerSeries.hasSubst_of_constantCoeff_zero fun s => ?_
   fin_cases s
-  · simp only [Matrix.cons_val_zero] at ha ⊢
+  · simp only at ha ⊢
     exact ha
-  · simp only [Matrix.cons_val_one, Matrix.head_cons] at hb ⊢
+  · simp only [Matrix.head_cons] at hb ⊢
     exact hb
 
 private theorem _root_.FormalGroup.subst_pair_comm (F : FormalGroup R) [F.IsComm] {a b : PowerSeries R}
@@ -351,7 +357,7 @@ theorem kw_pderiv_mul [DecidableEq σ] (i : σ) (F G : MvPowerSeries σ R) :
         if_neg (by
           intro hc
           have hi := DFunLike.congr_fun hc i
-          simp [Finsupp.add_apply, Finsupp.single_eq_same, hji] at hi),
+          simp [Finsupp.add_apply, hji] at hi),
         smul_zero]
 
 p2m_export "MvPowerSeries" "pderivLin_X"
@@ -414,7 +420,7 @@ theorem pderiv_aeval [DecidableEq σ] [Fintype σ] (g : σ → MvPowerSeries τ 
         ((MvPolynomial.aeval g).toLinearMap ∘ₗ (MvPolynomial.pderiv i).toLinearMap)
       map_one_eq_zero' := by
         simp only [LinearMap.coe_sum, Finset.sum_apply, LinearMap.coe_comp, Function.comp_apply,
-          AlgHom.toLinearMap_apply, LinearMap.mulRight_apply]
+          LinearMap.mulRight_apply]
         have h1 : ∀ i : σ, (MvPolynomial.pderiv i) (1 : MvPolynomial σ R) = 0 :=
           fun i => (MvPolynomial.pderiv i).map_one_eq_zero
         simp [h1]
@@ -445,8 +451,8 @@ theorem pderiv_aeval [DecidableEq σ] [Fintype σ] (g : σ → MvPowerSeries τ 
     intro k
     rw [hD1, hD2, MvPolynomial.aeval_X]
     rw [Finset.sum_eq_single k]
-    · simp [MvPolynomial.pderiv_X, Pi.single_eq_same]
-    · intro x _ hx; simp [MvPolynomial.pderiv_X, Pi.single_eq_of_ne (Ne.symm hx)]
+    · simp [MvPolynomial.pderiv_X]
+    · intro x _ hx; simp [Pi.single_eq_of_ne (Ne.symm hx)]
     · simp
   rw [← hD1, ← hD2]
   exact DFunLike.congr_fun hext p
@@ -595,8 +601,8 @@ theorem pderiv_subst_pair_fin3 (k : Fin 3) {a b : MvPowerSeries (Fin 3) R}
   have hcc : ∀ s : Fin 2,
       MvPowerSeries.constantCoeff ((![a, b] : Fin 2 → MvPowerSeries (Fin 3) R) s) = 0 := by
     intro s; fin_cases s
-    · simpa using ha
-    · simpa using hb
+    · exact ha
+    · exact hb
   rw [MvPowerSeries.pderiv_subst hcc, Fin.sum_univ_two]
   rfl
 
@@ -635,7 +641,7 @@ private theorem _root_.FormalGroup.partialX_assoc :
       pderiv_subst_pair_fin3 (R := R) 0 (cc_X3_abs 1) (cc_X3_abs 2)] at key
   simp only [MvPowerSeries.pderivLin_X, ↓reduceIte, Fin.isValue,
     if_neg (by decide : (1 : Fin 3) ≠ 0), if_neg (by decide : (2 : Fin 3) ≠ 0),
-    mul_one, mul_zero, _root_.add_zero] at key
+    mul_zero, _root_.add_zero] at key
   unfold partialX
   linear_combination key
 
@@ -754,10 +760,10 @@ theorem hasSubst_zero_X :
   refine MvPowerSeries.hasSubst_of_constantCoeff_zero fun s => ?_
   fin_cases s
   · have h : MvPowerSeries.constantCoeff (0 : PowerSeries R) = 0 := _root_.map_zero _
-    simp only [Matrix.cons_val_zero] at h ⊢
+    simp only at h ⊢
     exact h
   · have h__af := MvPowerSeries.constantCoeff_X (R := R) ()
-    simp only [Matrix.cons_val_one, Matrix.head_cons] at h__af ⊢
+    simp only [Matrix.cons_val_one] at h__af ⊢
     exact h__af
 
 private theorem _root_.FormalGroup.subst_zero_zero (F : FormalGroup R) :
@@ -781,11 +787,11 @@ private theorem _root_.FormalGroup.subst_assoc (F : FormalGroup R) (c₀ c₁ c�
   have hc : MvPowerSeries.HasSubst (![c₀, c₁, c₂] : Fin 3 → PowerSeries R) := by
     refine MvPowerSeries.hasSubst_of_constantCoeff_zero fun s => ?_
     fin_cases s
-    · simp only [Matrix.cons_val_zero] at h₀ ⊢
+    · simp only at h₀ ⊢
       exact h₀
-    · simp only [Matrix.cons_val_one, Matrix.head_cons] at h₁ ⊢
+    · simp only [Matrix.cons_val_one] at h₁ ⊢
       exact h₁
-    · simpa using h₂
+    · exact h₂
 
   have ha₁ : MvPowerSeries.HasSubst
       (![(F.toPowerSeries).subst ![X 0, X 1], X 2] : Fin 2 → MvPowerSeries (Fin 3) R) :=
@@ -1197,8 +1203,8 @@ theorem derivative_subst_pair {a b : PowerSeries R}
   have hcc : ∀ s : Fin 2,
       MvPowerSeries.constantCoeff ((![a, b] : Fin 2 → PowerSeries R) s) = 0 := by
     intro s; fin_cases s
-    · simpa using ha
-    · simpa using hb
+    · exact ha
+    · exact hb
   rw [← pderiv_unit_eq_derivative, MvPowerSeries.pderiv_subst hcc, Fin.sum_univ_two,
     pderiv_unit_eq_derivative, pderiv_unit_eq_derivative]
   rfl
@@ -1218,8 +1224,8 @@ theorem hasSubst_pair_ps {a b : PowerSeries R}
     MvPowerSeries.HasSubst (![a, b] : Fin 2 → PowerSeries R) :=
   MvPowerSeries.hasSubst_of_constantCoeff_zero (fun s => by
     fin_cases s
-    · simpa using ha
-    · simpa using hb)
+    · exact ha
+    · exact hb)
 
 theorem subst_pair_PowerSeries_subst {a b : PowerSeries R}
     (ha : MvPowerSeries.constantCoeff a = 0) (hb : MvPowerSeries.constantCoeff b = 0)

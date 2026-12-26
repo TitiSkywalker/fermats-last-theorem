@@ -1,26 +1,20 @@
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.RingTheory.OrderOfVanishing.Basic
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.FiniteLength
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.KrullDimension.PID
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.Tactic.Group
-import P2M.Util
+module
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.RingTheory.OrderOfVanishing.Basic
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.KrullDimension.PID
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_length_quotient_le_of_inertia_additive_family
 
 set_option autoImplicit false
@@ -110,7 +104,7 @@ theorem length_quotient_range_toLin_eq_ord_det
           (Submodule.smithNormalFormTopBasis b hrk i) =
         (LinearEquiv.ofInjective (Matrix.toLin' A) hinj).symm
           (Submodule.smithNormalFormBotBasis b hrk i) := by
-      simp [Basis.equiv_symm, Basis.equiv_apply]
+      simp [Basis.equiv_symm]
     simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, h1,
       LinearEquiv.ofInjective_symm_apply, Submodule.smithNormalFormBotBasis_def,
       Matrix.toLin_self, Matrix.diagonal_apply, ite_smul, zero_smul]

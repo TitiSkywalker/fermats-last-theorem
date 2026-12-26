@@ -1,9 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_GradedOAlgebraToProj
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Proj_basicOpen_mul_eq_basicOpen_awayToSection
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_GradedOAlgebraToProj
+public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Proj_basicOpen_mul_eq_basicOpen_awayToSection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_exists_pow_mul_eq_zero_of_map_eq_zero
 
 set_option autoImplicit false
@@ -22,7 +27,7 @@ open AlgebraicGeometry.GradedOAlgebra AlgebraicGeometry.Scheme.Modules
 theorem map_app {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N) {U W : X.Opens} (i : W ⟶ U) (x : Γ(M, U)) :
     N.presheaf.map i.op (φ.app U x) = φ.app W (M.presheaf.map i.op x) := by
   have h := congr($(φ.mapPresheaf.naturality i.op) x)
-  simp only [ConcreteCategory.comp_apply, Scheme.Modules.mapPresheaf_app] at h
+  simp only [Scheme.Modules.mapPresheaf_app] at h
   exact h.symm
 
 variable {S : Type u} [CommRing S] {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of S)} {L : X.Modules}

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_groupCohomology_inf_injective_and_exact_of_isZero_res
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_groupCohomology_inf_injective_and_exact_of_isZero_res
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_nonempty_quotientToInvariants_iso_of_forall_isZero
 
 set_option autoImplicit false

@@ -1,7 +1,11 @@
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Mathlib.RepresentationTheory.Irreducible
-import Mathlib.RingTheory.SimpleModule.Isotypic
-import P2M.Util
+module
+public import Definitions.Def_LocalNewvector_ConductorDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalNewvector_exists_injective_linearMap_finsupp_of_isIrreducibleGLRep_of_iSup_range_eq_top
 
 set_option autoImplicit false
@@ -95,7 +99,7 @@ private theorem exists_injective_equivariant_finsupp_of_isIrreducible (hirr : (�
   refine ⟨ι, Finsupp.mapRange.linearMap (ρV).asModuleEquiv.toLinearMap ∘ₗ
     (e.restrictScalars ℂ).toLinearMap ∘ₗ (ρW).asModuleEquiv.symm.toLinearMap, ?_, ?_⟩
   · intro a b hab
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, Finsupp.mapRange.linearMap_apply] at hab
+    simp only [LinearMap.comp_apply, Finsupp.mapRange.linearMap_apply] at hab
     have h1 := Finsupp.mapRange_injective _ _ (ρV).asModuleEquiv.injective hab
     have h2 := (e.restrictScalars ℂ).injective h1
     exact (ρW).asModuleEquiv.symm.injective h2

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_whittaker_ode_neg_weight_zero_param_eq_zero_of_tendsto_of_mellinConvergent
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_whittaker_ode_neg_weight_zero_param_eq_zero_of_tendsto_of_mellinConvergent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

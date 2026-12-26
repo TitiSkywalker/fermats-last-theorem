@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_MultCoveringFamily
-import P2M.Util
-import P2M.Sol.S_ModularCurve_MultCovering_infChart_residue_goodFamily
+module
+public import Definitions.Def_ModularCurve_MultCoveringFamily
+public import P2M.Sol.S_ModularCurve_MultCovering_infChart_residue_goodFamily
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

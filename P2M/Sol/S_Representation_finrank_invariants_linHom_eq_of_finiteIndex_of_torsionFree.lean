@@ -1,7 +1,11 @@
-import Mathlib
-import Theorems.Thm_Representation_finrank_invariants_linHom_modP_add_torsion_eq_of_finiteIndex
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Theorems.Thm_Representation_finrank_invariants_linHom_modP_add_torsion_eq_of_finiteIndex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_finrank_invariants_linHom_eq_of_finiteIndex_of_torsionFree
 
 set_option autoImplicit false
@@ -41,7 +45,7 @@ theorem solution
       apply Subtype.ext
       apply htf
       have := congrArg (fun x : B => (x : A)) h
-      simpa using this⟩⟩
+      exact this⟩⟩
   have key := Representation.finrank_invariants_linHom_modP_add_torsion_eq_of_finiteIndex hΔ act B hB N
     PA πA hπA hkerA hπAΔ
     (Representation.trivial (ZMod p) Δ PUnit) (0 : PUnit →+ A) (fun _ _ _ => Subsingleton.elim _ _) hranA

@@ -1,9 +1,16 @@
-import Definitions.Def_WeierstrassCurve_Velu
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_Velu
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_fiberAdd_veluGx_cleared_four
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 namespace WeierstrassCurve
 p2m_export "WeierstrassCurve" "Affine a₃ a₁ a₄ a₂ a₆ toAffine Affine.equation_iff veluGx veluGy"

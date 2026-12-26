@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_exists_res_coind_linearEquiv_coind_comap
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ omit hU in
 lemma P_apply_umul (f : P (k := k) (V := V) r U) {u : Γ} (hu : u ∈ U) (x : Γ) :
     (f : Γ → V) (u * x) = (f : Γ → V) x := by
   have := f.2 ⟨u, hu⟩ x
-  simpa using this
+  exact this
 
 omit hU in
 lemma P_ρ_apply (g : G) (f : P (k := k) (V := V) r U) (x : Γ) :
@@ -40,7 +46,7 @@ omit hU in
 lemma Q_apply_dmul (φ : Q (k := k) (V := V) r U) {d : G} (hd : r d ∈ U) (h : G) :
     (φ : G → T r U → V) (d * h) = (φ : G → T r U → V) h := by
   have := φ.2 ⟨d, hd⟩ h
-  simpa using this
+  exact this
 
 include hU in
 private lemma _root_.P2MMackey.conj_mem {u : Γ} (hu : u ∈ U) (x : Γ) : x * u * x⁻¹ ∈ U := hU.conj_mem u hu x

@@ -1,7 +1,12 @@
-import Definitions.Def_ModularForm_KatzLevelOne
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_map_coeffMap_tateLaurent
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_KatzLevelOne
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Theorems.Thm_ModularCurve_map_coeffMap_tateLaurent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_KatzModularForm_toFun_eq_zero_of_weight_two_int
 
 set_option autoImplicit false
@@ -19,7 +24,7 @@ def w46 : Fin 2 → ℕ := ![4, 6]
 
 theorem weight_w46 (d : Fin 2 →₀ ℕ) : Finsupp.weight w46 d = 4 * d 0 + 6 * d 1 := by
   rw [Finsupp.weight_apply, Finsupp.sum_fintype _ _ (fun i => zero_smul ℕ (w46 i))]
-  simp only [Fin.sum_univ_two, w46_zero, w46_one, smul_eq_mul]
+  simp only [Fin.sum_univ_two, w46_zero, w46_one]
   ring
 
 variable {R : Type} [CommRing R]
@@ -228,7 +233,7 @@ theorem isUnit_sixteen {A : Type} [CommRing A] [Algebra R A] (h6 : IsUnit (6 : R
 theorem Δ_of_short {A : Type} [CommRing A] (W : WeierstrassCurve A) (h1 : W.a₁ = 0)
     (h2 : W.a₂ = 0) (h3 : W.a₃ = 0) : W.Δ = -16 * (4 * W.a₄ ^ 3 + 27 * W.a₆ ^ 2) := by
   simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈, h1, h2, h3]
+    h1, h2, h3]
   ring
 
 theorem aeval_D {A : Type} [CommRing A] [Algebra R A] (f : Fin 2 → A) :
@@ -314,18 +319,17 @@ def WSΛ : WeierstrassCurve (Lam R) := (WSL R).map (LaurentPolynomial.C)
 theorem map_sig0_eq : (WS R).map (sig0 R).toRingHom = Cee R • WSΛ R := by
   ext
   · simp [WeierstrassCurve.variableChange_a₁, WSΛ, WSL, WS]
-  · simp [WeierstrassCurve.variableChange_a₂, WSΛ, WSL, WS]
+  · simp [WeierstrassCurve.variableChange_a₂, WSΛ, WSL]
   · simp [WeierstrassCurve.variableChange_a₃, WSΛ, WSL, WS]
   · simp only [WeierstrassCurve.map_a₄, WS_a₄, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, sig0_X,
-      w46_zero, WeierstrassCurve.variableChange_a₄, Cee_u, Cee_r, Cee_s, Cee_t, Uu_inv_val,
+      w46_zero, WeierstrassCurve.variableChange_a₄, Cee_u, Cee_r, Cee_t, Uu_inv_val,
       WSΛ, WSL, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃,
       WS_a₁, WS_a₂, WS_a₃, map_zero, mul_zero, sub_zero, add_zero,
       LaurentPolynomial.T_pow, Nat.cast_ofNat]
     norm_num
   · simp only [WeierstrassCurve.map_a₆, WS_a₆, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, sig0_X,
       w46_one, WeierstrassCurve.variableChange_a₆, Cee_u, Cee_r, Cee_t, Uu_inv_val,
-      WSΛ, WSL, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃,
-      WeierstrassCurve.map_a₄, WS_a₁, WS_a₂, WS_a₃, WS_a₄, map_zero, mul_zero, zero_mul,
+      WSΛ, WSL, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₄, WS_a₁, WS_a₂, WS_a₃, WS_a₄, map_zero, mul_zero, zero_mul,
       sub_zero, add_zero, LaurentPolynomial.T_pow, Nat.cast_ofNat]
     norm_num
 
@@ -448,7 +452,7 @@ theorem extraction (h6 : IsUnit (6 : R)) (φ : KatzModularForm R 2) :
   have hD : sig0 R D = LaurentPolynomial.T 12
       * LaurentPolynomial.C (algebraMap (MvPolynomial (Fin 2) R) (L R) D) := by
     simp only [D, map_add, map_mul, map_pow, map_ofNat, sig0_X, w46_zero, w46_one,
-      Nat.cast_ofNat, mul_pow, LaurentPolynomial.T_pow]
+      mul_pow, LaurentPolynomial.T_pow]
     norm_num
     ring
   rw [hD, mul_pow, LaurentPolynomial.T_pow, iota_apply] at hσ
@@ -471,7 +475,7 @@ theorem extraction (h6 : IsUnit (6 : R)) (φ : KatzModularForm R 2) :
   have hpoly := Polynomial.toLaurent_injective hσ
 
   have hc := congrArg (fun p => Polynomial.coeff p (12 * N + 2)) hpoly
-  simp only [Polynomial.coeff_X_pow_mul', le_refl, if_true, Nat.sub_self, Polynomial.coeff_C_zero,
+  simp only [Polynomial.coeff_X_pow_mul', le_refl, Nat.sub_self, Polynomial.coeff_C_zero,
     coeff_aeval_hvL] at hc
   exact hc
 
@@ -504,28 +508,28 @@ def normVC (j : A) (W : WeierstrassCurve A) : WeierstrassCurve.VariableChange A 
 theorem normVC_a₁ {j : A} (hj : 6 * j = 1) (W : WeierstrassCurve A) :
     (normVC j W • W).a₁ = 0 := by
   simp only [WeierstrassCurve.variableChange_a₁, normVC_u, normVC_s, inv_one, Units.val_one,
-    one_mul, nS]
+    nS]
   linear_combination (-W.a₁) * hj
 
 theorem normVC_a₂ {j : A} (hj : 6 * j = 1) (W : WeierstrassCurve A) :
     (normVC j W • W).a₂ = 0 := by
   simp only [WeierstrassCurve.variableChange_a₂, normVC_u, normVC_r, normVC_s, inv_one,
-    Units.val_one, one_pow, one_mul, nR]
+    Units.val_one, one_mul, nR]
   linear_combination (-(W.a₂ - nS j W * W.a₁ - nS j W ^ 2)) * hj
 
 theorem normVC_a₃ {j : A} (hj : 6 * j = 1) (W : WeierstrassCurve A) :
     (normVC j W • W).a₃ = 0 := by
   simp only [WeierstrassCurve.variableChange_a₃, normVC_u, normVC_r, normVC_t, inv_one,
-    Units.val_one, one_pow, one_mul, nT]
+    Units.val_one, one_mul, nT]
   linear_combination (-(W.a₃ + nR j W * W.a₁)) * hj
 
 theorem normVC_map {B : Type} [CommRing B] (f : A →+* B) (j : A) (W : WeierstrassCurve A) :
     (normVC j W).map f = normVC (f j) (W.map f) := by
   ext
-  · simp [normVC, WeierstrassCurve.VariableChange.map]
-  · simp [normVC, WeierstrassCurve.VariableChange.map, nR, nS, map_ofNat f 2, map_ofNat f 3]
-  · simp [normVC, WeierstrassCurve.VariableChange.map, nS, map_ofNat f 3]
-  · simp [normVC, WeierstrassCurve.VariableChange.map, nR, nS, nT, map_ofNat f 2, map_ofNat f 3]
+  · simp [normVC]
+  · simp [normVC, nR, nS, map_ofNat f 2, map_ofNat f 3]
+  · simp [normVC, nS, map_ofNat f 3]
+  · simp [normVC, nR, nS, nT, map_ofNat f 2, map_ofNat f 3]
 
 theorem normVC_Δ (j : A) (W : WeierstrassCurve A) : (normVC j W • W).Δ = W.Δ := by
   rw [WeierstrassCurve.variableChange_Δ, normVC_u, inv_one, Units.val_one, one_pow, one_mul]
@@ -543,17 +547,17 @@ theorem normVC_smul_eq {j : A} (hj : 6 * j = 1) (W : WeierstrassCurve A) :
       (aeval ![(normVC j W • W).a₄, (normVC j W • W).a₆] :
         MvPolynomial (Fin 2) R →ₐ[R] A).toRingHom := by
   refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_
-  · rw [normVC_a₁ hj]; simp [WS]
-  · rw [normVC_a₂ hj]; simp [WS]
-  · rw [normVC_a₃ hj]; simp [WS]
+  · rw [normVC_a₁ hj]; simp
+  · rw [normVC_a₂ hj]; simp
+  · rw [normVC_a₃ hj]; simp
   · simp [WS]
-  · simp [WS]
+  · simp
 
 theorem isUnit_aeval_D (a b : A) (h : IsUnit (4 * a ^ 3 + 27 * b ^ 2)) :
     IsUnit ((aeval ![a, b] : MvPolynomial (Fin 2) R →ₐ[R] A).toRingHom D) := by
   show IsUnit (aeval ![a, b] (D : MvPolynomial (Fin 2) R))
   rw [aeval_D]
-  simpa using h
+  exact h
 
 def evL (a b : A) (h : IsUnit (4 * a ^ 3 + 27 * b ^ 2)) : L R →ₐ[R] A where
   toRingHom := IsLocalization.Away.lift D
@@ -652,8 +656,7 @@ theorem tateΔ_eq_X_mul : ∃ v : PowerSeries R, IsUnit v ∧
     ring
   have hc0 : PowerSeries.constantCoeff tatePowerSeries.Δ = 0 := by
     rw [hΔeq]
-    simp only [map_add, map_sub, map_neg, map_mul, map_pow, PowerSeries.constantCoeff_C,
-      constantCoeff_tateA4, constantCoeff_tateA6]
+    simp only [map_add, map_sub, map_neg, map_mul, map_pow, constantCoeff_tateA4, constantCoeff_tateA6]
     ring
   have hmul1 : ∀ f g : PowerSeries ℤ, PowerSeries.coeff 1 (f * g) =
       PowerSeries.coeff 0 f * PowerSeries.coeff 1 g +
@@ -725,7 +728,7 @@ theorem constantCoeff_αT (h6 : IsUnit (6 : R)) :
   show PowerSeries.constantCoeff ((normVC (PowerSeries.C (i6 h6)) (Wps (R := R)) • Wps).a₄) = _
   rw [← h]
   simp only [WeierstrassCurve.variableChange_a₄, normVC_u, normVC_r, normVC_s, normVC_t, nR, nS,
-    nT, inv_one, Units.val_one, one_pow, one_mul, mul_zero, mul_one, sub_zero, zero_sub,
+    nT, inv_one, Units.val_one, one_mul, mul_zero, mul_one, sub_zero, zero_sub,
     add_zero, zero_add]
   linear_combination (36 * i6 h6 ^ 3 - 135 * i6 h6 ^ 4 + 162 * i6 h6 ^ 5) * six_mul_i6 h6
 
@@ -739,7 +742,7 @@ theorem constantCoeff_βT (h6 : IsUnit (6 : R)) :
   show PowerSeries.constantCoeff ((normVC (PowerSeries.C (i6 h6)) (Wps (R := R)) • Wps).a₆) = _
   rw [← h]
   simp only [WeierstrassCurve.variableChange_a₆, normVC_u, normVC_r, normVC_t, nR, nS,
-    nT, inv_one, Units.val_one, one_pow, one_mul, mul_zero, mul_one, sub_zero, zero_sub,
+    nT, inv_one, Units.val_one, one_pow, one_mul, mul_zero, mul_one, zero_sub,
     add_zero, zero_add]
   linear_combination (-108 * i6 h6 ^ 5 + 540 * i6 h6 ^ 6 - 1620 * i6 h6 ^ 7 + 972 * i6 h6 ^ 8)
     * six_mul_i6 h6
@@ -886,7 +889,7 @@ def cW (W : WeierstrassCurve A) : Fin 5 → A := ![W.a₁, W.a₂, W.a₃, W.a�
 theorem WP_map_aeval (W : WeierstrassCurve A) :
     (WP R).map (MvPolynomial.aeval (cW W) : MvPolynomial (Fin 5) R →ₐ[R] A).toRingHom = W := by
   refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_ <;>
-    simp [WP, cW, Matrix.cons_val]
+    simp [WP, cW]
 
 theorem isUnit_aeval_Du (W : WeierstrassCurve A) (hW : IsUnit W.Δ) :
     IsUnit ((MvPolynomial.aeval (cW W) : MvPolynomial (Fin 5) R →ₐ[R] A).toRingHom (Du R)) := by
@@ -971,8 +974,8 @@ theorem coeffMap_ofPowerSeries (φ : R →+* R') (g : PowerSeries R) :
   · have hrange : k ∉ Set.range ((↑) : ℕ → ℤ) := by
       rintro ⟨n, rfl⟩; exact absurd (Int.natCast_nonneg n) (not_le.mpr hk)
     rw [HahnSeries.ofPowerSeries_apply, HahnSeries.ofPowerSeries_apply,
-      HahnSeries.embDomain_notin_range (by simpa using hrange),
-      HahnSeries.embDomain_notin_range (by simpa using hrange), map_zero]
+      HahnSeries.embDomain_notin_range (hrange),
+      HahnSeries.embDomain_notin_range (hrange), map_zero]
 
 open ModularCurve in
 
@@ -1023,7 +1026,7 @@ theorem cq_injective : Function.Injective cq := ZMod.castHom_injective ℚ
 abbrev cqP : MvPolynomial (Fin 5) (ZMod 0) →+* MvPolynomial (Fin 5) ℚ := MvPolynomial.map cq
 
 theorem WP_map_cqP : (WP (ZMod 0)).map cqP = WP ℚ := by
-  refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_ <;> simp [WP, MvPolynomial.map_X]
+  refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_ <;> simp [WP]
 
 theorem cqP_Du : cqP (Du (ZMod 0)) = Du ℚ := by
   show cqP (WP (ZMod 0)).Δ = (WP ℚ).Δ

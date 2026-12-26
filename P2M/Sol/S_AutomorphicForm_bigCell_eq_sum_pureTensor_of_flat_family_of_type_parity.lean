@@ -1,23 +1,23 @@
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.BigOperators
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_Matrix_UnitaryGroup_exists_polynomial_eq_of_continuous_of_rightFinite
-import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Mathlib.Analysis.Fourier.AddCircle
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_Matrix_UnitaryGroup_exists_polynomial_eq_of_continuous_of_rightFinite
+public import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_bigCell_eq_sum_pureTensor_of_flat_family_of_type_parity
@@ -25,6 +25,7 @@ attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFi
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 noncomputable section
@@ -1064,7 +1065,7 @@ private theorem eq_sum_fourier_of_vanish (h : C(AddCircle T, ℂ)) (tfin : Finse
       (∑ n ∈ tfin, fourierCoeff (⇑h) n • fourier n θ) :=
     hasSum_sum_of_ne_finset_zero fun n hn => by rw [hvan n hn, zero_smul]
   have heq := h1.unique h2
-  simpa [smul_eq_mul] using heq
+  simpa using heq
 
 section GenericClosure
 
@@ -1369,7 +1370,7 @@ private theorem unitary_entry_eqs {u : Matrix (Fin 2) (Fin 2) ℂ} (hu : u ∈ M
     u i 0 * conj (u l 0) + u i 1 * conj (u l 1) = if i = l then 1 else 0 := by
   have hmul : u * star u = 1 := Matrix.mem_unitaryGroup_iff.mp hu
   have h := congrFun (congrFun hmul i) l
-  simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose,
+  simpa [Matrix.mul_apply, Matrix.star_eq_conjTranspose,
     Matrix.conjTranspose_apply, Matrix.one_apply] using h
 
 private theorem isRowIsometry_of_mem_unitaryGroup {u : Matrix (Fin 2) (Fin 2) ℂ}
@@ -1379,16 +1380,14 @@ private theorem isRowIsometry_of_mem_unitaryGroup {u : Matrix (Fin 2) (Fin 2) �
     simpa using unitary_entry_eqs hu 0 0
   have h11 : u 1 0 * conj (u 1 0) + u 1 1 * conj (u 1 1) = 1 := by
     simpa using unitary_entry_eqs hu 1 1
-  have h01 : u 0 0 * conj (u 1 0) + u 0 1 * conj (u 1 1) = 0 := by
-    simpa using unitary_entry_eqs hu 0 1
-  have h10 : u 1 0 * conj (u 0 0) + u 1 1 * conj (u 0 1) = 0 := by
-    simpa using unitary_entry_eqs hu 1 0
+  have h01 : u 0 0 * conj (u 1 0) + u 0 1 * conj (u 1 1) = 0 := unitary_entry_eqs hu 0 1
+  have h10 : u 1 0 * conj (u 0 0) + u 1 1 * conj (u 0 1) = 0 := unitary_entry_eqs hu 1 0
   refine ⟨?_, ?_⟩
   · rw [hg]
     have hd : u.det ∈ unitary ℂ := Matrix.det_of_mem_unitary hu
     have hd' : u.det * conj u.det = 1 := by
       have h := Unitary.mul_star_self_of_mem hd
-      simpa [Complex.star_def] using h
+      simpa using h
     exact norm_eq_one_of_mul_conj_eq_one hd'
   · intro x y
     rw [hg]
@@ -1442,8 +1441,7 @@ private theorem uMat_mul_star (ζ : ℂ) : uMat ζ * star (uMat ζ) = 1 := by
   have key := ρR_key ζ
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [uMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose,
-      Matrix.conjTranspose_apply] <;>
+    simp [uMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose] <;>
     first | linear_combination key | ring1
 
 private theorem uMat_mem (ζ : ℂ) : uMat ζ ∈ Matrix.unitaryGroup (Fin 2) ℂ :=
@@ -1710,13 +1708,13 @@ private theorem locK_mul_locKinv (v : HeightOneSpectrum (𝓞 F)) : locK xf v * 
   unfold locK locKinv
   split_ifs with h
   · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private theorem locKinv_mul_locK (v : HeightOneSpectrum (𝓞 F)) : locKinv xf v * locK xf v = 1 := by
   unfold locK locKinv
   split_ifs with h
   · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private theorem locK_mem (v : HeightOneSpectrum (𝓞 F)) (i j : Fin 2) : locK xf v i j ∈ v.adicCompletionIntegers F := by
   unfold locK
@@ -1739,7 +1737,7 @@ private theorem locK_borel (v : HeightOneSpectrum (𝓞 F)) :
   split_ifs with h
   · simp [Matrix.mul_apply, Fin.sum_univ_two]
   · have hx := ne_zero_of_not_mem xf h
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hx]
+    simp [Fin.sum_univ_two, hx]
 
 private def entryF (f : ∀ v : HeightOneSpectrum (𝓞 F), v.adicCompletion F)
     (hf : ∀ v, f v ∈ v.adicCompletionIntegers F) : FiniteAdeleRing (𝓞 F) F :=
@@ -1874,7 +1872,7 @@ private theorem projFin_bigCell (x : AdeleRing (𝓞 F) F) :
     fin_cases i <;> fin_cases j <;> simp [projFin_apply, adele_one_snd, adele_zero_snd]
   rw [hn]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private def xr (x : AdeleRing (𝓞 F) F) (i : {w : InfinitePlace F // w.IsReal}) : ℝ :=
   extensionEmbeddingOfIsReal i.2 (x.1 i.1)
@@ -3248,8 +3246,8 @@ private theorem valued_locKinv_mul_locK_sub_one_le {xf xf' : FiniteAdeleRing (�
     unfold locK locKinv
     rw [if_pos hx, if_pos hx']
     fin_cases i <;> fin_cases j
-    · simp [Matrix.mul_apply, Fin.sum_univ_two]
-    · simpa [Matrix.mul_apply, Fin.sum_univ_two, sub_eq_add_neg, add_comm] using hd
+    · simp [Fin.sum_univ_two]
+    · simpa [Fin.sum_univ_two, sub_eq_add_neg, add_comm] using hd
     · simp [Matrix.mul_apply, Fin.sum_univ_two]
     · simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
   · rw [dif_pos hx, dif_neg hx'] at h
@@ -5187,7 +5185,7 @@ private theorem tMat_mul_star (θ : ℝ) : tMat θ * star (tMat θ) = 1 := by
     rw [conj_expI, mul_inv_cancel₀ (expI_ne_zero θ)]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [tMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose,
+    simp [tMat, Matrix.mul_apply, Matrix.star_eq_conjTranspose,
       Matrix.conjTranspose_apply, h1, h2, Fin.zero_eta, Fin.mk_one]
 
 private theorem tMat_mem (θ : ℝ) : tMat θ ∈ Matrix.unitaryGroup (Fin 2) ℂ :=
@@ -5886,7 +5884,7 @@ private theorem sin_add_mul_cos_θx (x : AdeleRing (𝓞 F) F) (i : {w : Infinit
   have hn : ‖(⟨xr F x i, 1⟩ : ℂ)‖ ^ 2 = 1 + xr F x i ^ 2 := norm_sq_zc _
   have hn0 : ‖(⟨xr F x i, 1⟩ : ℂ)‖ ≠ 0 := norm_ne_zero_iff.2 (zc_ne_zero _)
   field_simp
-  nlinarith [hn]
+  linarith [hn]
 
 private theorem ρR_mul_one_add (ζ : ℂ) :
     ((ρR ζ : ℝ) : ℂ) + ζ * (((ρR ζ : ℝ) : ℂ) * (starRingEnd ℂ) ζ) = (((ρR ζ : ℝ) : ℂ))⁻¹ := by
@@ -5994,7 +5992,7 @@ private theorem diagFst_fin (x : AdeleRing (𝓞 F) F) (v : IsDedekindDomain.Hei
   unfold locKinv uF
   split_ifs with h
   · simp [Matrix.mul_apply, Fin.sum_univ_two]
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
 
 private theorem diagSnd_fin (x : AdeleRing (𝓞 F) F) (v : IsDedekindDomain.HeightOneSpectrum (𝓞 F)) :
     cF v (borelDiagSnd (borelPart F x)) = (((uF x v : (v.adicCompletion F)ˣ) : v.adicCompletion F))⁻¹ := by

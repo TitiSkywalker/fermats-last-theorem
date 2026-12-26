@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ThetaGroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_ThetaGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_thetaGroup_exists_iso_pullback_translation_of_injOn_pt_of_range_pt_eq_torsion
 
 set_option autoImplicit false
@@ -37,13 +43,13 @@ variable {A : Scheme.{0}}
 theorem fib_mapComp_inv_app (a b : A ⟶ A) (N : A.Modules) :
     (Scheme.Modules.fibration.mapComp b.op.toLoc a.op.toLoc).inv.toNatTrans.app N =
       (Scheme.Modules.pullbackComp a b).hom.app N := by
-  simp [Scheme.Modules.fibration, Scheme.Modules.pseudofunctor, Pseudofunctor.comp, Bicategory.Adj.forget₁,
+  simp [Scheme.Modules.fibration, Scheme.Modules.pseudofunctor, Bicategory.Adj.forget₁,
     LocallyDiscrete.mkPseudofunctor]
   rfl
 
 theorem fib_mapId_inv_app (N : A.Modules) :
     (Scheme.Modules.fibration.mapId ⟨Opposite.op A⟩).inv.toNatTrans.app N = (Scheme.Modules.pullbackId A).inv.app N := by
-  simp [Scheme.Modules.fibration, Scheme.Modules.pseudofunctor, Pseudofunctor.comp, Bicategory.Adj.forget₁,
+  simp [Scheme.Modules.fibration, Scheme.Modules.pseudofunctor, Bicategory.Adj.forget₁,
     LocallyDiscrete.mkPseudofunctor]
 
 theorem pullbackCongr_hom_app {X Y : Scheme.{0}} {b c : X ⟶ Y} (h : b = c) (N : Y.Modules) :
@@ -61,7 +67,7 @@ variable (M : A.Modules)
 theorem id_fiber_eq :
     (𝟙 (modulePair (A := A) M) : modulePair (A := A) M ⟶ modulePair (A := A) M).fiber =
       (Scheme.Modules.pullbackId A).inv.app M := by
-  simp only [Pseudofunctor.CoGrothendieck.categoryStruct_id_fiber, modulePair_base, modulePair_fiber, fib_mapId_inv_app]
+  simp only [Pseudofunctor.CoGrothendieck.categoryStruct_id_fiber, modulePair_fiber, fib_mapId_inv_app]
 
 theorem isIso_fiber (a : Aut (modulePair (A := A) M)) :
     IsIso (show M ⟶ (Scheme.Modules.pullback a.hom.base).obj M from a.hom.fiber) := by
@@ -71,7 +77,7 @@ theorem isIso_fiber (a : Aut (modulePair (A := A) M)) :
   have e1 := Pseudofunctor.CoGrothendieck.Hom.congr h1
   have e2 := Pseudofunctor.CoGrothendieck.Hom.congr h2
   simp only [Pseudofunctor.CoGrothendieck.categoryStruct_comp_fiber, Pseudofunctor.CoGrothendieck.categoryStruct_id_fiber,
-    Pseudofunctor.CoGrothendieck.categoryStruct_comp_base, modulePair_fiber, modulePair_base,
+    modulePair_fiber, modulePair_base,
     Scheme.Modules.fibration_map_toFunctor, fib_mapComp_inv_app, fib_mapId_inv_app] at e1 e2
   change IsIso φ
   have sm' : IsSplitMono φ' := isSplitMono_of_comp_eq φ' _ _ e2
@@ -115,7 +121,7 @@ theorem comp_fiber_congr (u v : modulePair (A := A) M ⟶ modulePair (A := A) M)
   change b ≫ b' = T'' at hh
   subst hh
   simp only [Pseudofunctor.CoGrothendieck.categoryStruct_comp_fiber, Pseudofunctor.CoGrothendieck.categoryStruct_comp_base,
-    modulePair_fiber, Scheme.Modules.fibration_map_toFunctor, fib_mapComp_inv_app, pullbackCongr_hom_app, eqToHom_refl,
+    Scheme.Modules.fibration_map_toFunctor, fib_mapComp_inv_app, pullbackCongr_hom_app, eqToHom_refl,
     Category.comp_id]
 
 theorem fibreIso_mul (a a' : Aut (modulePair (A := A) M)) {T T' T'' : A ⟶ A}
@@ -124,7 +130,7 @@ theorem fibreIso_mul (a a' : Aut (modulePair (A := A) M)) {T T' T'' : A ⟶ A}
       fibreIso M a h ≪≫ (Scheme.Modules.pullback T).mapIso (fibreIso M a' h') ≪≫ (Scheme.Modules.pullbackComp T T').app M ≪≫
         ((Scheme.Modules.pullbackCongr e).app M).symm := by
   ext : 1
-  simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, fibreIso_hom]
+  simp only [Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, fibreIso_hom]
   rw [← cancel_mono ((Scheme.Modules.pullbackCongr e).hom.app M)]
   simp only [Category.assoc, Iso.inv_hom_id_app, Category.comp_id]
   exact comp_fiber_congr M a.hom a'.hom h h' hh e

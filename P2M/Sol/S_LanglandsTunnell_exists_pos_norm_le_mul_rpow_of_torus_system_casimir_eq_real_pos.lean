@@ -1,13 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Topology.Order.Compact
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_half_sub_abs_re_near_zero_of_whittaker_ode
-import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_whittaker_ode_of_forcing
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib
+public import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_half_sub_abs_re_near_zero_of_whittaker_ode
+public import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_whittaker_ode_of_forcing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_pos_norm_le_mul_rpow_of_torus_system_casimir_eq_real_pos
 
 set_option autoImplicit false
@@ -85,7 +86,7 @@ theorem bessel_normal_form (a m : ℝ) (hma : a = -2 * m) (b νsq : ℂ) (hν : 
     push_cast at e
     have h1 : (y : ℂ) * (y : ℂ)⁻¹ = 1 := mul_inv_cancel₀ hyc
     have h2 : (y : ℂ) ^ 2 * ((y : ℂ) ^ 2)⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero 2 hyc)
-    simp only [hg2def, hgdef, hν]
+    simp only [hg2def, hν]
     push_cast
     linear_combination P y * e + ((m : ℂ) + (m : ℂ) ^ 2) * P y * f y * h2 +
       (-2 * (m : ℂ) * (y : ℂ) * P y * deriv f y) * h1
@@ -94,8 +95,7 @@ theorem bessel_normal_form (a m : ℝ) (hma : a = -2 * m) (b νsq : ℂ) (hν : 
     funext Y; rfl
   rw [hGfun]
   set G : ℝ → ℂ := fun Y => g (Y / c) with hGdef
-  have hdiv : ∀ Y : ℝ, HasDerivAt (fun X : ℝ => X / c) (1 / c) Y := fun Y => by
-    simpa using (hasDerivAt_id Y).div_const c
+  have hdiv : ∀ Y : ℝ, HasDerivAt (fun X : ℝ => X / c) (1 / c) Y := fun Y => (hasDerivAt_id Y).div_const c
   have hG1 : ∀ Y : ℝ, 0 < Y → HasDerivAt G ((1 / c) • g1 (Y / c)) Y := by
     intro Y hY
     have hy : 0 < Y / c := div_pos hY hc
@@ -252,7 +252,7 @@ theorem solution
     have h := bessel_normal_form (-((n : ℝ) - 2 * p + 1)) (mt p) (by rw [hmt]; ring)
       ((((n : ℂ) - 2 * (p : ℕ)) * (((n : ℂ) - 2 * (p : ℕ)) + 4) / 4 + 4 * lam)) (ν ^ 2)
       (by rw [hν, hmt]; push_cast; ring) c hc (f p) (Ft p) hd hd' heq'
-    simpa only [hGt] using h
+    simpa only using h
 
   set mb : ℕ → ℝ := fun p => (2 * p - (n : ℝ) + 1) / 2 with hmb
   set Gb : ℕ → ℝ → ℂ := fun p Y => (((Y / c) ^ (-(mb p)) : ℝ) : ℂ) * f p (Y / c) with hGb
@@ -275,7 +275,7 @@ theorem solution
     have h := bessel_normal_form ((n : ℝ) - 2 * p - 1) (mb p) (by rw [hmb]; ring)
       ((((n : ℂ) - 2 * (p : ℕ)) * (((n : ℂ) - 2 * (p : ℕ)) - 4) / 4 + 4 * lam)) (ν ^ 2)
       (by rw [hν, hmb]; push_cast; ring) c hc (f p) (Fb p) hd hd' heq'
-    simpa only [hGb] using h
+    simpa only using h
 
   have hnormpow : ∀ (x e : ℝ), 0 < x → ‖(((x ^ e : ℝ)) : ℂ)‖ = x ^ e := fun x e hx => by
     rw [Complex.norm_real, Real.norm_of_nonneg (Real.rpow_nonneg hx.le _)]

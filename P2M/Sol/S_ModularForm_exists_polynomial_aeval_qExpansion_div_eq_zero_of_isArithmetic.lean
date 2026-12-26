@@ -1,13 +1,14 @@
-import Mathlib.NumberTheory.ModularForms.NormTrace
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import Theorems.Thm_ModularForm_exists_qExpansion_eq_aeval_mul_pow_levelOne
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.NormTrace
+public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+public import Mathlib.RingTheory.LaurentSeries
+public import Mathlib.LinearAlgebra.Lagrange
+public import Theorems.Thm_ModularForm_exists_qExpansion_eq_aeval_mul_pow_levelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_polynomial_aeval_qExpansion_div_eq_zero_of_isArithmetic
 
 open UpperHalfPlane
@@ -303,7 +304,7 @@ theorem solution {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsArithmetic] [𝒢.Ha
     ext τ
     have h1τ := congr_fun h0 τ
     simp only [Pi.pow_apply, Pi.zero_apply] at h1τ
-    simpa using (pow_eq_zero_iff (by norm_num : (12 : ℕ) ≠ 0)).mp h1τ
+    exact (pow_eq_zero_iff (by norm_num : (12 : ℕ) ≠ 0)).mp h1τ
   letI : Fintype (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) := Fintype.ofFinite _
   have h1' : (1 : ℝ) ∈ (𝒢 ⊓ 𝒮ℒ).strictPeriods := one_mem_strictPeriods_inf h1
 

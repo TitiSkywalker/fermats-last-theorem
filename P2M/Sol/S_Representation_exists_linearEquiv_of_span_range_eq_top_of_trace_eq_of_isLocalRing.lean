@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.RingTheory.FiniteType
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_exists_linearEquiv_of_span_range_eq_top_of_trace_eq_of_isLocalRing
 
 set_option autoImplicit false
@@ -46,7 +50,7 @@ theorem end_eq_of_forall_trace_mul_eq
     rw [sub_eq_zero]
     exact h g
   have hle : Submodule.span A (Set.range ⇑ρ) ≤ LinearMap.ker T :=
-    Submodule.span_le.mpr (by rintro _ ⟨g, rfl⟩; simpa [LinearMap.mem_ker] using hgen g)
+    Submodule.span_le.mpr (by rintro _ ⟨g, rfl⟩; simpa using hgen g)
   have hker : LinearMap.ker T = ⊤ := top_unique (hspan ▸ hle)
   have hT0 : T = 0 := LinearMap.ker_eq_top.mp hker
   have := congrArg (fun (f : Module.End A V₁ →ₗ[A] A) => f Y) hT0
@@ -81,10 +85,9 @@ theorem exists_pairing_linearMap
       rw [sub_eq_zero, ← map_mul, ← map_mul, htr]
     have hle : R ≤ LinearMap.ker L := by
       rw [hR]
-      exact Submodule.span_le.mpr (by rintro _ ⟨g, rfl⟩; simpa [LinearMap.mem_ker] using hgen g)
+      exact Submodule.span_le.mpr (by rintro _ ⟨g, rfl⟩; simpa using hgen g)
     have h0 := hle hx
-    simp only [LinearMap.mem_ker, hL, LinearMap.sub_apply, LinearMap.comp_apply,
-      LinearMap.fst_apply, LinearMap.snd_apply, LinearMap.mulRight_apply, sub_eq_zero] at h0
+    simp only [LinearMap.mem_ker, hL, LinearMap.sub_apply, LinearMap.fst_apply, LinearMap.snd_apply, LinearMap.mulRight_apply, sub_eq_zero] at h0
     exact h0
   have hsurj : ∀ φ : Module.End A V₁, ∃ ψ, (φ, ψ) ∈ R := by
     intro φ
@@ -170,8 +173,8 @@ theorem exists_algEquiv_of_span_range_eq_top_of_trace_eq
     have hker : LinearMap.ker L = ⊤ := top_unique (hspan₁ ▸ hle)
     have hL0 : L χ = 0 := by
       have hχ : χ ∈ LinearMap.ker L := hker ▸ Submodule.mem_top
-      simpa [LinearMap.mem_ker] using hχ
-    simp only [hL, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.mulLeft_apply,
+      simpa using hχ
+    simp only [hL, LinearMap.sub_apply, LinearMap.mulLeft_apply,
       sub_eq_zero] at hL0
     exact hL0
   have hmul : ∀ φ χ : Module.End A V₁, α₀ (φ * χ) = α₀ φ * α₀ χ := by
@@ -251,7 +254,7 @@ variable (b : Basis ι A V₁) (α : Module.End A V₁ →ₐ[A] Module.End A V�
 noncomputable def eOf (w : V₂) : V₁ →ₗ[A] V₂ := b.constr A fun i => α (E b i i₀) w
 
 theorem eOf_basis (w : V₂) (i : ι) : eOf b α i₀ w (b i) = α (E b i i₀) w := by
-  simp [eOf, b.constr_basis]
+  simp [eOf]
 
 theorem eOf_intertwines [Fintype ι] (w : V₂) (φ : Module.End A V₁) (v : V₁) :
     eOf b α i₀ w (φ v) = α φ (eOf b α i₀ w v) := by

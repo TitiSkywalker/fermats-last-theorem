@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_exists_mem_schwartzBruhat_hasDerivAt_comp_sub_smul
 
 set_option autoImplicit false
@@ -52,8 +58,8 @@ theorem solution
     convert this using 1
     · rfl
     simp only [SchwartzMap.neg_apply, SchwartzMap.lineDerivOp_apply_eq_fderiv, one_smul, map_neg]
-  · exact ⟨0, Submodule.zero_mem _, fun x t => by simpa using hasDerivAt_const t (0 : ℂ)⟩
+  · exact ⟨0, Submodule.zero_mem _, fun x t => hasDerivAt_const t (0 : ℂ)⟩
   · rintro B₁ B₂ - - ⟨B₁', h₁', hd₁⟩ ⟨B₂', h₂', hd₂⟩
     exact ⟨B₁' + B₂', Submodule.add_mem _ h₁' h₂', fun x t => (hd₁ x t).add (hd₂ x t)⟩
   · rintro c B - ⟨B', hB', hd⟩
-    exact ⟨c • B', Submodule.smul_mem _ c hB', fun x t => by simpa using (hd x t).const_mul c⟩
+    exact ⟨c • B', Submodule.smul_mem _ c hB', fun x t => (hd x t).const_mul c⟩

@@ -1,29 +1,16 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.Algebra.Support
-import Theorems.Thm_DixmierMalliavin_exists_eq_integral_mul_comp_mul_exp_smul_add
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
-import Mathlib.Topology.Algebra.Module.Determinant
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.Data.Fintype.BigOperators
-import P2M.Util
+module
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Theorems.Thm_DixmierMalliavin_exists_eq_integral_mul_comp_mul_exp_smul_add
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DixmierMalliavin_exists_eq_sum_integral_mul_comp_mul
 
 set_option autoImplicit false
@@ -101,7 +88,7 @@ private theorem contDiff_flowProd : ∀ {k : ℕ} (X : Fin k → A), ContDiff �
 private theorem hasDerivAt_flowProd_line :
     ∀ {k : ℕ} (Y : Fin k → A), HasDerivAt (fun s : ℝ => flowProd Y (fun _ => s)) (∑ i, Y i) 0
   | 0, Y => by
-    simp only [flowProd_zero, Finset.univ_eq_empty, Finset.sum_empty]
+    simp only [Finset.univ_eq_empty, Finset.sum_empty]
     exact hasDerivAt_const 0 1
   | k + 1, Y => by
     have ih := hasDerivAt_flowProd_line (fun i => Y (Fin.castSucc i))
@@ -425,9 +412,9 @@ private theorem cubeForm_zero (X : Fin 0 → A) (ε : ℝ) (Φ : A → ℂ) (hΦ
 private theorem piFinSuccAbove_last_apply (k : ℕ) (u : Fin (k + 1) → ℝ) :
     MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) (Fin.last k) u = (u (Fin.last k), Fin.init u) := by
   refine Prod.ext ?_ ?_
-  · simp [MeasurableEquiv.piFinSuccAbove_apply, Fin.insertNthEquiv]
+  · simp [MeasurableEquiv.piFinSuccAbove_apply]
   · funext j
-    simp [MeasurableEquiv.piFinSuccAbove_apply, Fin.insertNthEquiv]
+    simp [MeasurableEquiv.piFinSuccAbove_apply]
 
 private theorem hasCompactSupport_prodFun {k : ℕ} {φ : ℝ → ℂ} {F : (Fin k → ℝ) → ℂ}
     (hφ : HasCompactSupport φ) (hF : HasCompactSupport F) :
@@ -466,14 +453,14 @@ private theorem cubeForm_succ (hstep : OneParameterStep A) {ε : ℝ} (hε : 0 <
     χ w' (u (Fin.last k)) * Fw (Fin.init w') (Fin.init u)
   have hχ : ∀ w', ContDiff ℝ (⊤ : ℕ∞) (χ w') ∧ tsupport (χ w') ⊆ Set.Icc (-ε) ε := by
     intro w'
-    by_cases h : w' (Fin.last k) <;> simp only [χ, h, if_true, if_false, Bool.false_eq_true]
+    by_cases h : w' (Fin.last k) <;> simp only [χ, h, if_false, Bool.false_eq_true]
     · exact hφ _
     · exact hψ _
   have hinit : ContDiff ℝ (⊤ : ℕ∞) (Fin.init : (Fin (k + 1) → ℝ) → (Fin k → ℝ)) :=
     contDiff_pi.mpr fun i => contDiff_apply ℝ ℝ (Fin.castSucc i)
   refine ⟨Φw', Fw', ?_, ?_, ?_⟩
   · intro w'
-    by_cases h : w' (Fin.last k) <;> simp only [Φw', h, if_true, if_false, Bool.false_eq_true]
+    by_cases h : w' (Fin.last k) <;> simp only [Φw', h, if_true, Bool.false_eq_true]
     · exact ⟨(hΦ1 _).1, (hΦ1 _).2.trans (hΦw _).2⟩
     · exact hΦw _
   · intro w'
@@ -526,7 +513,7 @@ private theorem cubeForm_succ (hstep : OneParameterStep A) {ε : ℝ} (hε : 0 <
         intro t
         rw [hstep w (x * flowProd Xk t), mul_add, ← integral_const_mul, ← integral_const_mul]
         congr 1 <;> refine integral_congr_ae (Filter.Eventually.of_forall fun s => ?_) <;>
-          (simp only [g1, g0]; ring)
+          (simp only [g1]; ring)
 
       have hmp := volume_preserving_piFinSuccAbove (fun _ : Fin (k + 1) => ℝ) (Fin.last k)
       have hI : ∀ (g : ℝ × (Fin k → ℝ) → ℂ),

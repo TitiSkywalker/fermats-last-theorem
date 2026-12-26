@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Finite_exists_trace_end_eq_sum_dual_apply_of_projective
 
 set_option autoImplicit false
@@ -39,11 +45,11 @@ theorem exists_dual_family :
   refine ⟨n, fun i => π (Pi.single i 1), fun i => (LinearMap.proj i).comp s, fun m => ?_⟩
   have hsum : ∑ i, (s m i) • (Pi.single i (1 : A) : Fin n → A) = s m := by
     ext j
-    simp [Finset.sum_apply, Pi.single_apply, eq_comm]
+    simp [Finset.sum_apply, Pi.single_apply]
   calc ∑ i, ((LinearMap.proj i).comp s) m • π (Pi.single i 1)
         = π (∑ i, (s m i) • (Pi.single i (1 : A) : Fin n → A)) := by
           simp only [map_sum, map_smul, LinearMap.coe_comp, Function.comp_apply,
-            LinearMap.coe_proj, Function.eval]
+            LinearMap.coe_proj]
     _ = m := by rw [hsum, ← LinearMap.comp_apply, hπs, LinearMap.id_apply]
 
 end TraceDual

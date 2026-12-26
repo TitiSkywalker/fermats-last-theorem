@@ -1,10 +1,15 @@
-import Definitions.Def_AlgebraicGeometry_MumfordTruncation
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Flat.Equalizer
-import Mathlib.LinearAlgebra.TensorProduct.Prod
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_MumfordTruncation
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.RingTheory.Flat.Equalizer
+public import Mathlib.LinearAlgebra.TensorProduct.Prod
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_Mumford_bijective_kerMapBaseChange
 
 set_option autoImplicit false
@@ -48,7 +53,7 @@ theorem prodRight_apply_eq_baseChange {M N : Type u} [AddCommGroup M] [Module R 
       = (((LinearMap.fst R M N).baseChange A) w, ((LinearMap.snd R M N).baseChange A) w) := by
   induction w using TensorProduct.induction_on with
   | zero => simp only [map_zero]; exact rfl
-  | tmul a x => simp [TensorProduct.prodRight_tmul]
+  | tmul a x => simp
   | add x y hx hy => simp only [map_add, hx, hy, Prod.mk_add_mk]
 
 theorem prodRight_subtype_baseChange (z : A ⊗[R] K0 d) :

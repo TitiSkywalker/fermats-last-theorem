@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_forall_norm_integral_integral_cexp_mul_le_of_contDiff_of_periodic
 
 set_option autoImplicit false
@@ -359,7 +365,7 @@ theorem main (R : ℝ) (hR : 0 ≤ R) (F : ℝ × ℝ → ℂ) (hF : ContDiff �
   set e₁ : ℝ × ℝ := ((1 : ℝ), (0 : ℝ))
   set e₂ : ℝ × ℝ := ((0 : ℝ), (1 : ℝ))
   have he₁ : ‖e₁‖ ≤ 1 := by simp [e₁, Prod.norm_def]
-  have he₂ : ‖e₂‖ ≤ 1 := by simp [e₂, Prod.norm_def]
+  have he₂ : ‖e₂‖ ≤ 1 := by simp [e₂]
 
   set w0 : Fin 0 → ℝ × ℝ := Fin.elim0
   have hw0 : ∀ i, ‖w0 i‖ ≤ 1 := fun i => Fin.elim0 i
@@ -367,8 +373,8 @@ theorem main (R : ℝ) (hR : 0 ≤ R) (F : ℝ × ℝ → ℂ) (hF : ContDiff �
       ∀ i, ‖(Fin.cons v u : Fin (k + 1) → ℝ × ℝ) i‖ ≤ 1 := by
     intro k v u hv hu i
     refine Fin.cases ?_ ?_ i
-    · simpa using hv
-    · intro j; simpa using hu j
+    · exact hv
+    · intro j; exact hu j
 
   set A := ‖J ξ m w0 F‖ with hA
   have cξ : (2 * Real.pi * Complex.I * ξ) * ((2 * Real.pi * Complex.I * ξ) * J ξ m w0 F) =
@@ -437,8 +443,8 @@ theorem main (R : ℝ) (hR : 0 ≤ R) (F : ℝ × ℝ → ℂ) (hF : ContDiff �
       exact (mul_le_mul_of_nonneg_right this hA0).trans bξm
     have expand : (1 + a) ^ 2 * (1 + b) ^ 2 * A ≤ 4 * ((1 + a ^ 2) * (1 + b ^ 2)) * A := by
       apply mul_le_mul_of_nonneg_right _ hA0
-      have h1 : (1 + a) ^ 2 ≤ 2 * (1 + a ^ 2) := by nlinarith [sq_nonneg (a - 1)]
-      have h2 : (1 + b) ^ 2 ≤ 2 * (1 + b ^ 2) := by nlinarith [sq_nonneg (b - 1)]
+      have h1 : (1 + a) ^ 2 ≤ 2 * (1 + a ^ 2) := by linarith [sq_nonneg (a - 1)]
+      have h2 : (1 + b) ^ 2 ≤ 2 * (1 + b ^ 2) := by linarith [sq_nonneg (b - 1)]
       calc (1 + a) ^ 2 * (1 + b) ^ 2 ≤ (2 * (1 + a ^ 2)) * (2 * (1 + b ^ 2)) :=
             mul_le_mul h1 h2 (sq_nonneg _) (by positivity)
         _ = 4 * ((1 + a ^ 2) * (1 + b ^ 2)) := by ring

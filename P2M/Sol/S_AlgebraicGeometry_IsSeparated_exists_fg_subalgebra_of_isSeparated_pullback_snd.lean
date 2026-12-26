@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_exists_fg_subalgebra_of_isClosedImmersion_pullback_map
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_exists_fg_subalgebra_of_isClosedImmersion_pullback_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_IsSeparated_exists_fg_subalgebra_of_isSeparated_pullback_snd
 attribute [-instance] AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op
 attribute [-simp] AlgebraicGeometry.SubalgebraStages.specCone_π_app AlgebraicGeometry.SubalgebraStages.specLeg_specHom AlgebraicGeometry.SubalgebraStages.specLeg_specTrans AlgebraicGeometry.SubalgebraStages.cone_pt AlgebraicGeometry.SubalgebraStages.trans_fst AlgebraicGeometry.SubalgebraStages.diagram_obj AlgebraicGeometry.SubalgebraStages.leg_snd AlgebraicGeometry.SubalgebraStages.diagram_map AlgebraicGeometry.SubalgebraStages.specTrans_refl AlgebraicGeometry.SubalgebraStages.trans_snd AlgebraicGeometry.SubalgebraStages.specTrans_specHom AlgebraicGeometry.SubalgebraStages.specCone_pt AlgebraicGeometry.SubalgebraStages.cone_π_app AlgebraicGeometry.SubalgebraStages.specDiagram_map AlgebraicGeometry.SubalgebraStages.specDiagram_obj AlgebraicGeometry.SubalgebraStages.leg_fst AlgebraicGeometry.SubalgebraStages.leg_trans
@@ -88,7 +93,7 @@ lemma eS_hom_mY :
     (eS a b f g).hom ≫ pullback.map (pullback.mapDesc a b f ≫ pullback.fst (a ≫ f) (b ≫ f) ≫ a ≫ f) g (pullback.fst (a ≫ f) (b ≫ f) ≫ a ≫ f) g (pullback.mapDesc a b f) (𝟙 Y) (𝟙 S) (by simp) (by simp) =
       pullback.mapDesc (pullback.snd a (pullback.fst f g)) (pullback.snd b (pullback.fst f g)) (pullback.snd f g) ≫ (eT a b f g).hom := by
   have hS2 := pullback.condition_assoc (f := pullback.snd a (pullback.fst f g)) (g := pullback.snd b (pullback.fst f g)) (pullback.snd f g)
-  ext <;> simp [eS, eT, pullback.condition, hS2]
+  ext <;> simp [eS, eT, hS2]
 
 theorem isClosedImmersion_iff :
     IsClosedImmersion (pullback.mapDesc (pullback.snd a (pullback.fst f g)) (pullback.snd b (pullback.fst f g)) (pullback.snd f g)) ↔
@@ -113,10 +118,10 @@ noncomputable abbrev chartBC {Y : Scheme.{u}} (g : Y ⟶ S) :
     (by simp) (by simp)
 
 lemma chartBC_fst {Y : Scheme.{u}} (g : Y ⟶ S) :
-    chartBC a b f g ≫ pullback.fst _ _ = pullback.fst _ _ ≫ chart a b f := by simp [chartBC]
+    chartBC a b f g ≫ pullback.fst _ _ = pullback.fst _ _ ≫ chart a b f := by simp
 
 lemma chartBC_snd {Y : Scheme.{u}} (g : Y ⟶ S) :
-    chartBC a b f g ≫ pullback.snd _ _ = pullback.snd _ _ := by simp [chartBC]
+    chartBC a b f g ≫ pullback.snd _ _ = pullback.snd _ _ := by simp
 
 lemma eq_chartBC {Y : Scheme.{u}} (g : Y ⟶ S)
     (m' : pullback (chart a b f ≫ chartBase a b f) g ⟶ pullback (chartBase a b f) g)
@@ -145,7 +150,7 @@ lemma isClosedImmersion_chartBC_of_fac {Y₁ Y₂ : Scheme.{u}} (g₁ : Y₁ ⟶
       (pullback.map _ g₂ _ g₁ (𝟙 _) κ (𝟙 S) (by simp) (by simp [hκ]))
       (pullback.map _ g₂ _ g₁ (𝟙 _) κ (𝟙 S) (by simp) (by simp [hκ]))
       (chartBC a b f g₁) :=
-    IsPullback.of_right sqW (by ext <;> simp [chartBC]) sqV
+    IsPullback.of_right sqW (by ext <;> simp) sqV
   exact MorphismProperty.of_isPullback (P := @IsClosedImmersion) sq.flip H
 
 end charts

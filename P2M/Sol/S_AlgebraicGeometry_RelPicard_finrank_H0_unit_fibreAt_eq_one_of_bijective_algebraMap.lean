@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_SheafOfModules_Monoidal
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_H0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_H0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_finrank_H0_unit_fibreAt_eq_one_of_bijective_algebraMap
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ theorem solution
   obtain ⟨ψ, hψ⟩ : ∃ ψ : Y ≅ pullback c x, ψ.hom ≫ pullback.snd c x = y := by
     refine ⟨asIso (pullback.map (pullback.snd c (𝟙 (Spec (CommRingCat.of R)))) x c x
       (pullback.fst c (𝟙 (Spec (CommRingCat.of R)))) (𝟙 _) (𝟙 _)
-      (by simpa using (pullback.condition (f := c) (g := 𝟙 (Spec (CommRingCat.of R)))).symm) (by simp)), ?_⟩
+      ((pullback.condition (f := c) (g := 𝟙 (Spec (CommRingCat.of R)))).symm) (by simp)), ?_⟩
     rw [hy, asIso_hom, pullback.map, pullback.lift_snd, Category.comp_id]
 
   letI : Algebra k Γ(Y, ⊤) := Scheme.TwoAffineOpenCover.algebraOfHom y ⊤
@@ -42,7 +47,7 @@ theorem solution
 
   have happ : ∀ {Z : Scheme.{u}} (f : Z ⟶ Spec (CommRingCat.of k)), f.appLE ⊤ ⊤ le_top = f.appTop := by
     intro Z f
-    simp [Scheme.Hom.appLE, Scheme.Hom.appTop]
+    simp [Scheme.Hom.appLE]
   have hbij : Function.Bijective (algebraMap k Γ(Y, ⊤)) := by
     letI : Algebra k Γ(pullback c x, ⊤) := Scheme.TwoAffineOpenCover.algebraOfHom (pullback.snd c x) ⊤
     have hfac : (algebraMap k Γ(Y, ⊤) : k → Γ(Y, ⊤)) = (ψ.hom.appTop).hom ∘ (algebraMap k Γ(pullback c x, ⊤)) := by

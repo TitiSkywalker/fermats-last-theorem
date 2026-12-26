@@ -1,8 +1,12 @@
-import Definitions.Def_TateCurve_Defect
-import Theorems.Thm_TateCurve_pointX_qExpansion
-import Theorems.Thm_TateCurve_pointY_qExpansion
-import Mathlib.NumberTheory.TsumDivisorsAntidiagonal
-import P2M.Util
+module
+public import Definitions.Def_TateCurve_Defect
+public import Theorems.Thm_TateCurve_pointX_qExpansion
+public import Theorems.Thm_TateCurve_pointY_qExpansion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_defect_qExpansion
 
 set_option autoImplicit false
@@ -257,7 +261,7 @@ private theorem pointY_eq_tsum (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u �
   have hsum : Summable fun N => yCoeffFull u N * q ^ N :=
     (summable_norm_ySeries hq hqu hqu').of_norm
   rw [hsum.tsum_eq_zero_add]
-  simp only [yCoeffFull_zero, yCoeffFull_succ, pow_zero, mul_one]
+  simp only [yCoeffFull_succ, pow_zero, mul_one]
   exact TateCurve.pointY_qExpansion hq0 hq hu0 hu hqu hqu'
 
 private theorem a₄_eq_tsum (hq : ‖q‖₊ < 1) : a₄ q = ∑' N : ℕ, a₄Coeff (K := K) N * q ^ N := by

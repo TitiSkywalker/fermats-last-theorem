@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_FaithfullyFlat_exists_algebraMap_eq_of_tmul_one_eq_one_tmul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_FaithfullyFlat_exists_algebraMap_eq_of_tmul_one_eq_one_tmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CategoryTheory_Functor_exists_corepresentableBy_of_descentDatum_of_bijective_univ
 
 set_option autoImplicit false
@@ -97,7 +102,7 @@ theorem includeLeft_injective [Module.FaithfullyFlat R S₁] :
   intro x y hxy
   apply Module.FaithfullyFlat.tensorProduct_mk_injective (A := R) (B := S₁) B
   have := congrArg (TensorProduct.comm R B S₁) hxy
-  simpa [Algebra.TensorProduct.includeLeft_apply] using this
+  simpa using this
 
 variable {B}
 
@@ -120,13 +125,13 @@ theorem gOf_algebraMap (hbij : Function.Bijective (ι₀ S₁ C₁ φ)) (f : ↥
     gOf hbij f (algebraMap S₁ C₁ s) = (1 : B) ⊗ₜ[R] s := by
   have : algebraMap S₁ C₁ s = ι₀ S₁ C₁ φ (s ⊗ₜ[R] 1) := by rw [ι₀_tmul]; simp
   rw [this, gOf_ι₀, Algebra.TensorProduct.lift_tmul]
-  simp [Algebra.TensorProduct.includeRight_apply]
+  simp
 
 theorem gOf_coe (hbij : Function.Bijective (ι₀ S₁ C₁ φ)) (f : ↥(Cst S₁ C₁ φ) →ₐ[R] B) (a : ↥(Cst S₁ C₁ φ)) :
     gOf hbij f (a : C₁) = f a ⊗ₜ[R] (1 : S₁) := by
   have : (a : C₁) = ι₀ S₁ C₁ φ (1 ⊗ₜ[R] a) := by rw [ι₀_tmul]; simp
   rw [this, gOf_ι₀, Algebra.TensorProduct.lift_tmul]
-  simp [Algebra.TensorProduct.includeLeft_apply]
+  simp
 
 theorem gOf_comp_toAlgHom (hbij : Function.Bijective (ι₀ S₁ C₁ φ)) (f : ↥(Cst S₁ C₁ φ) →ₐ[R] B) :
     (gOf hbij f).comp (IsScalarTower.toAlgHom R S₁ C₁) = Algebra.TensorProduct.includeRight := by

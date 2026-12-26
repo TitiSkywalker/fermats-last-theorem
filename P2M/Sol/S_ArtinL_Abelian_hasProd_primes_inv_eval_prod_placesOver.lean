@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ArtinL_EulerFactor
-import Definitions.Def_ArtinL_Abelian
-import Theorems.Thm_ArtinL_Abelian_lSeriesSummable_and_lSeries_ne_zero_and_hasProd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_EulerFactor
+public import Definitions.Def_ArtinL_Abelian
+public import Theorems.Thm_ArtinL_Abelian_lSeriesSummable_and_lSeries_ne_zero_and_hasProd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_Abelian_hasProd_primes_inv_eval_prod_placesOver
 
 set_option autoImplicit false
@@ -88,7 +93,7 @@ theorem absNorm_eq (v : HeightOneSpectrum (𝓞 K)) (p : ℕ) (hp : p.Prime) (hv
     Ideal.absNorm v.asIdeal = p ^ (Ideal.span {(p : ℤ)}).inertiaDeg' v.asIdeal := by
   haveI := liesOver_of_mem K v p hp hv
   have h := Ideal.absNorm_eq_pow_inertiaDeg v.asIdeal (p := (p : ℤ)) (Nat.prime_iff_prime_int.1 hp)
-  simpa using h
+  exact h
 
 end ArtinL.Abelian.C5
 
@@ -134,7 +139,7 @@ theorem solution
     rw [if_neg (fun h => hv' ((ArtinL.Abelian.C5.under_eq_iff K v p).2 h))]
   have e1 : Polynomial.eval x (∏ᶠ v, g v) = ∏ᶠ v, Polynomial.eval x (g v) := by
     have := MonoidHom.map_finprod (Polynomial.evalRingHom x).toMonoidHom hsupp
-    simpa using this
+    exact this
   change Polynomial.eval x (∏ᶠ v, g v) = _
   rw [e1]
   have e2 : (fun v => Polynomial.eval x (g v)) =

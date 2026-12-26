@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_SchemeFibreEndo
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawFibre
-import Definitions.Def_Mathlib_RingTheory_KmfloorsGlueFiberLocalizationQuotientEngine
-import Definitions.Def_AlgebraicGeometry_Kmf2FiberSpecTensorStalkLeg1AffineDatum
-import Theorems.Thm_IsLocalRing_flat_of_isScalarTower_of_flat_of_flat_quotient_maximalIdeal_map_univ
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_fibre_schemeNsmul_eq_schemeFibreEndo
-import Theorems.Thm_GoodReductionJacobian_abelianSchemePropertyBundle_fibreStr
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_flat_schemeNsmul_of_isFinite_of_field
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_SchemeFibreEndo
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawFibre
+public import Definitions.Def_Mathlib_RingTheory_KmfloorsGlueFiberLocalizationQuotientEngine
+public import Definitions.Def_AlgebraicGeometry_Kmf2FiberSpecTensorStalkLeg1AffineDatum
+public import Theorems.Thm_IsLocalRing_flat_of_isScalarTower_of_flat_of_flat_quotient_maximalIdeal_map_univ
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_fibre_schemeNsmul_eq_schemeFibreEndo
+public import Theorems.Thm_GoodReductionJacobian_abelianSchemePropertyBundle_fibreStr
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_flat_schemeNsmul_of_isFinite_of_field
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_flat_schemeNsmul_of_isFinite_of_abelianSchemePropertyBundle
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -39,7 +44,7 @@ theorem kwFF14_map_stalkMap_congr_point {S X : Scheme.{u}} (f : X ⟶ S) (y y' :
         (X.presheaf.stalkCongr (.of_eq hyy')).hom.hom =
       (IsLocalRing.maximalIdeal (S.presheaf.stalk (f.base y'))).map (f.stalkMap y').hom := by
   subst hyy'
-  simp [TopCat.Presheaf.stalkCongr, TopCat.Presheaf.stalkSpecializes_refl, Ideal.map_id]
+  simp [TopCat.Presheaf.stalkCongr, Ideal.map_id]
 
 abbrev KwFF15FiberιStalkMapKerAffine : Prop :=
   ∀ (R : Type u) (S : Type u) [CommRing R] [CommRing S] [Algebra R S]
@@ -118,7 +123,7 @@ theorem kwFF15_kerEq_of_openImmersion {S X Z : Scheme.{u}} (f : X ⟶ S) (m : Z 
       m (((m ≫ f).fiberι s)
         ((pullbackRightPullbackFstIso f (S.fromSpecResidueField s) m).hom w')) := by
     have h1 := congrArg (· w') hcomm
-    simp only [Scheme.Hom.comp_apply] at h1; exact h1
+    simp only at h1; exact h1
 
   have hker := congrArg (fun φ => RingHom.ker (CommRingCat.Hom.hom φ))
     (Scheme.Hom.stalkMap_congr_hom _ _ hcomm w')
@@ -494,7 +499,7 @@ theorem kwFF14_map_stalkMap_congr_point {S X : Scheme.{u}} (f : X ⟶ S) (y y' :
         (X.presheaf.stalkCongr (.of_eq hyy')).hom.hom =
       (IsLocalRing.maximalIdeal (S.presheaf.stalk (f.base y'))).map (f.stalkMap y').hom := by
   subst hyy'
-  simp [TopCat.Presheaf.stalkCongr, TopCat.Presheaf.stalkSpecializes_refl, Ideal.map_id]
+  simp [TopCat.Presheaf.stalkCongr, TopCat.Presheaf.stalkSpecializes_refl]
 
 theorem kwFF14_stalkMap_stalkCongr_nat {X : Scheme.{u}} (h : X ⟶ X) (y y' z : X)
     (hyy' : y = y') (hzy : z = h.base y) (hzy' : z = h.base y') (a : X.presheaf.stalk z) :
@@ -620,7 +625,7 @@ theorem kwFF14_kmfNat_of_ker (hKer : KwFF14FiberιStalkMapKer.{u}) :
       (kwFF8_fibreEndo_fst f h hcomm (f.base (h.base x))) p
     rw [Scheme.Hom.stalkMap_comp, Scheme.Hom.stalkMap_comp] at h1
     have h2 := congrArg (CommRingCat.Hom.hom · a) h1
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h2
+    simp only [RingHom.coe_comp, Function.comp_apply] at h2
     exact h2
 
   calc ((algebraMap _ _).comp e_hx.toRingHom).comp

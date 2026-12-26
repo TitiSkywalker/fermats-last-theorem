@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_isOpen_image_and_exists_differentiableOn_leftInverse_of_injOn_ball
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ theorem deriv_ne_zero_of_injOn_of_isOpen {U : Set ℂ} (hU : IsOpen U) {f : ℂ 
       linarith
     have h1 := hball hmem
     have h0 := hball (Metric.mem_ball_self hr)
-    simp only [Set.mem_setOf_eq] at h1 h0
+    simp only at h1 h0
     have hEq : f (z₁ + (r / 2 : ℝ)) = f z₁ := by
       have := h1.1; simp only [hh, sub_eq_zero] at this; exact this
     have := hinj h1.2 h0.2 hEq
@@ -92,8 +98,7 @@ theorem deriv_ne_zero_of_injOn_of_isOpen {U : Set ℂ} (hU : IsOpen U) {f : ℂ 
   have hmap : 𝓝 (ψ z₁) ≤ Filter.map ψ (𝓝 z₁) :=
     (hψa.eventually_constant_or_nhds_le_map_nhds).resolve_left hψnc
 
-  obtain ⟨N, hN, hNsub⟩ : ∃ N ∈ 𝓝 z₁, ∀ z ∈ N, z ∈ U ∧ h z = ψ z ^ n := by
-    exact ⟨_, (Filter.eventually_mem_set.mpr hU1).and hhψ, fun z hz => hz⟩
+  obtain ⟨N, hN, hNsub⟩ : ∃ N ∈ 𝓝 z₁, ∀ z ∈ N, z ∈ U ∧ h z = ψ z ^ n := ⟨_, (Filter.eventually_mem_set.mpr hU1).and hhψ, fun z hz => hz⟩
   have himg : ψ '' N ∈ 𝓝 (0 : ℂ) := by
     rw [← hψ0]
     exact hmap (Filter.image_mem_map hN)

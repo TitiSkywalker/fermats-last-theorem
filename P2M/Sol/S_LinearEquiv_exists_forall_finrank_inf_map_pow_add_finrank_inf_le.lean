@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearEquiv_exists_forall_finrank_inf_map_pow_add_finrank_inf_le
 
 set_option autoImplicit false
@@ -85,7 +91,7 @@ theorem finiteDimensional_quot_of_monicTorsion
     Module.Finite.iff_fg.mpr (Submodule.fg_finset_sup σ Tof fun s _ =>
       Submodule.fg_span (Finset.image _ _).finite_toSet)
   have hTB : T ≤ B := Finset.sup_le fun s hs => Submodule.span_le.mpr fun x hx => by
-    simp only [Finset.coe_image, Set.mem_image, Finset.mem_range] at hx
+    simp only [Finset.coe_image, Finset.mem_range] at hx
     obtain ⟨j, _, rfl⟩ := hx
     exact mem_of_pow_map hB j (hσB s hs)
   have hBPT : B ≤ P ⊔ T := by
@@ -103,7 +109,7 @@ theorem finiteDimensional_quot_of_monicTorsion
   obtain ⟨p, hpP, t, htT, hbpt⟩ := Submodule.mem_sup.mp (hBPT hbB)
   have htB : t ∈ B := hTB htT
   refine ⟨⟨⟨t, htB⟩, Submodule.mem_comap.mpr htT⟩, ?_⟩
-  simp only [LinearMap.comp_apply, Submodule.subtype_apply, Submodule.mkQ_apply]
+  simp only [Submodule.subtype_apply, Submodule.mkQ_apply]
   refine (Submodule.Quotient.eq _).mpr ?_
   refine Submodule.mem_comap.mpr ?_
   show (t : W) - b ∈ P
@@ -162,7 +168,7 @@ theorem fitting_step
     obtain ⟨c, hcS, hc⟩ := Submodule.mem_map.mp hTmem
     have hcb : (g^M) c.2 = b := by
       have h := congrArg Prod.snd hc
-      simpa [hψ, LinearMap.prodMap_apply] using h
+      simpa [hψ] using h
     have hb0 : b = 0 :=
       Submodule.disjoint_def.mp (hN₀ M hM) b hb ⟨c.2, hcb⟩
     have ha0 : a = 0 := (Submodule.mem_bot k).mp ha
@@ -207,13 +213,13 @@ theorem pow_symm_pow (M : ℕ) (x : W) :
 
 theorem pow_pow_symm (M : ℕ) (x : W) :
     ((φ : W →ₗ[k] W) ^ M) (((φ.symm : W →ₗ[k] W) ^ M) x) = x := by
-  have := pow_symm_pow φ.symm M x; simpa using this
+  have := pow_symm_pow φ.symm M x; exact this
 
 theorem barEnd_mkQ (ψ : W →ₗ[k] W) (P B : Submodule k W)
     (hP : P.map ψ ≤ P) (hB : B.map ψ ≤ B) (x : W) (hx : x ∈ B) :
     barEnd ψ P B hP hB ((P.comap B.subtype).mkQ ⟨x, hx⟩) =
       (P.comap B.subtype).mkQ ⟨ψ x, hB ⟨x, hx, rfl⟩⟩ := by
-  simp only [barEnd, Submodule.mapQ_apply, Submodule.mkQ_apply]
+  simp only [Submodule.mapQ_apply, Submodule.mkQ_apply]
   rfl
 
 theorem barEnd_pow_mkQ (ψ : W →ₗ[k] W) (P B : Submodule k W)
@@ -261,7 +267,7 @@ theorem ker_Psi_eq (hPB : P ≤ B) (hP'B' : P' ≤ B') (M : ℕ) :
     simp only [mem_comap, coe_subtype] at h1 h2 ⊢
     exact ⟨h1, ((φ.symm:W→ₗ[k]W)^M) x, h2, pow_pow_symm φ M x⟩
   · intro hmem
-    simp only [mem_comap, coe_subtype, mem_inf] at hmem
+    simp only [mem_comap, coe_subtype] at hmem
     obtain ⟨h1, y, hyP', hy⟩ := hmem
     have hy' : ((φ.symm:W→ₗ[k]W)^M) x = y := by rw [← hy, pow_symm_pow]
     show Psi φ P B P' B' M ⟨x, hx⟩ = 0
@@ -270,7 +276,7 @@ theorem ker_Psi_eq (hPB : P ≤ B) (hP'B' : P' ≤ B') (M : ℕ) :
       rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]; exact h1
     · show (P'.comap B'.subtype).mkQ ⟨_, _⟩ = 0
       rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
-      simp only [mem_comap, coe_subtype, hy']; exact hyP'
+      simp only [coe_subtype, hy']; exact hyP'
 
 theorem Psi_fst (M : ℕ) (z : ↥(B ⊓ B'.map ((φ:W→ₗ[k]W)^M))) :
     (Psi φ P B P' B' M z).1 = (P.comap B.subtype).mkQ ⟨z.1, z.2.1⟩ := rfl
@@ -350,7 +356,7 @@ theorem solution
   haveI hfin' : FiniteDimensional k ↥(B' ⊓ B.map ((φ.symm:W→ₗ[k]W)^M₁')) := by
     have e : B' ⊓ B.map ((φ.symm:W→ₗ[k]W)^M₁') =
         (B ⊓ B'.map ((φ:W→ₗ[k]W)^M₁')).map ((φ.symm:W→ₗ[k]W)^M₁') := by
-      ext x; simp only [mem_inf, mem_map]
+      ext x; simp only [mem_inf]
       constructor
       · rintro ⟨hxB', z, hzB, hzx⟩
         refine ⟨((φ:W→ₗ[k]W)^M₁') x, ⟨?_, x, hxB', rfl⟩, pow_symm_pow φ M₁' x⟩

@@ -1,19 +1,23 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_isLevelAutAt_unique_mul_one_of_exists_ringHom
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_isLevelAutAt_of_mem_gamma0_of_exists_ringHom
-import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_mem_Gamma0_mul_inv_mem_Gamma_of_not_dvd
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_levelAut_eq_one_of_map_eq_one_or_eq_neg_one_of_exists_ringHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_isLevelAutAt_unique_mul_one_of_exists_ringHom
+public import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_mem_Gamma0_mul_inv_mem_Gamma_of_not_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_levelAut_eq_one_of_map_eq_one_or_eq_neg_one_of_exists_ringHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_blowupChart_drinfeldFibre_hAction_of_isLevelAutAt_of_fibrePackage
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -34,7 +38,7 @@ theorem map_mem_span_triple_of_linearPart {S F : Type} [CommRing S] [FunLike F S
     ∀ s : S, s ∈ Ideal.span {a, x 0, x 1} → θ s ∈ Ideal.span {a, x 0, x 1} := by
   classical
   have hsub : Ideal.span ({x 0, x 1} : Set S) ≤ Ideal.span {a, x 0, x 1} :=
-    Ideal.span_mono (by intro s hs; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hs ⊢; tauto)
+    Ideal.span_mono (by intro s hs; simp only [Set.mem_insert_iff] at hs ⊢; tauto)
   have hx : ∀ jj : Fin 2, θ (x jj) ∈ Ideal.span {a, x 0, x 1} := by
     intro jj
     have h1 : θ (x jj) = (θ (x jj) - ∑ ii : Fin 2, l ii jj * x ii) + ∑ ii : Fin 2, l ii jj * x ii := by ring
@@ -47,7 +51,7 @@ theorem map_mem_span_triple_of_linearPart {S F : Type} [CommRing S] [FunLike F S
   have : Ideal.map θ (Ideal.span {a, x 0, x 1}) ≤ Ideal.span {a, x 0, x 1} := by
     rw [Ideal.map_span, Ideal.span_le]
     rintro _ ⟨g, hg, rfl⟩
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg
+    simp only [Set.mem_insert_iff] at hg
     rcases hg with rfl | rfl | rfl
     · rw [ha]; exact Ideal.subset_span (by simp)
     · exact hx 0
@@ -81,13 +85,13 @@ theorem exists_units_algebraMap_eq_of_pow_eq_one (q : ℕ) [Fact q.Prime] (k : T
 
   set uu : kˣ := Units.mk0 u hu0 with huu
   have huu_mem : uu ∈ rootsOfUnity (q + 1) k := by
-    rw [mem_rootsOfUnity]; ext; simp [huu, Units.val_pow_eq_pow_val, hu]
+    rw [mem_rootsOfUnity]; ext; simp [huu, hu]
 
   let f : rootsOfUnity (q + 1) (GaloisField q 2) → rootsOfUnity (q + 1) k :=
     fun ζ => ⟨Units.map (algebraMap (GaloisField q 2) k : GaloisField q 2 →* k) ζ.1, by
       rw [mem_rootsOfUnity]; ext
       have := congrArg (fun x : (GaloisField q 2)ˣ => algebraMap (GaloisField q 2) k (x : GaloisField q 2)) ((mem_rootsOfUnity _ _).mp ζ.2)
-      simpa [Units.val_pow_eq_pow_val] using this⟩
+      simpa using this⟩
   have hf : Function.Injective f := by
     intro ζ₁ ζ₂ h
     apply Subtype.ext; apply Units.ext
@@ -166,8 +170,8 @@ theorem neg_one_entry (q : ℕ) [Fact q.Prime] (k : Type) [Field k] [Algebra (Ga
         DrinfeldCurve.mk q k (MvPolynomial.X ii) := by
   congr 2
   by_cases hij : ii = jj
-  · subst hij; simp [Units.val_neg]
-  · simp [Matrix.one_apply_ne hij, Units.val_neg]
+  · subst hij; simp
+  · simp [Matrix.one_apply_ne hij]
 
 end BlowupEqK5
 
@@ -572,7 +576,7 @@ theorem solution
     have hθlin' : ∀ jj : Fin 2, θ ((fun i : Fin 2 => mkS (MvPowerSeries.X i)) jj) -
           ∑ ii : Fin 2, (fun i j : Fin 2 => mkS (MvPowerSeries.C (M i j))) ii jj * (fun i : Fin 2 => mkS (MvPowerSeries.X i)) ii ∈
           (Ideal.span {(fun i : Fin 2 => mkS (MvPowerSeries.X i)) 0, (fun i : Fin 2 => mkS (MvPowerSeries.X i)) 1}) ^ 2 := by
-      intro jj; have h := hθlin jj; simp only [map_sum, map_mul] at h; exact h
+      intro jj; have h := hθlin jj; simp only [map_sum] at h; exact h
     have hθM : ∀ s : S, s ∈ Ideal.span {mkS (MvPowerSeries.C (σ₁ ϖ)), mkS (MvPowerSeries.X 0), mkS (MvPowerSeries.X 1)} → θ s ∈ Ideal.span {mkS (MvPowerSeries.C (σ₁ ϖ)), mkS (MvPowerSeries.X 0), mkS (MvPowerSeries.X 1)} :=
       BlowupEq.map_mem_span_triple_of_linearPart θ (mkS (MvPowerSeries.C (σ₁ ϖ))) (fun i => mkS (MvPowerSeries.X i))
         (hθW _) (fun i j => mkS (MvPowerSeries.C (M i j))) hθlin'
@@ -658,7 +662,7 @@ theorem solution
           rw [this]; simp only [map_mul]; rw [ihx hxB, ihy hyB]
 
     have hXle : Ideal.span {mkS (MvPowerSeries.X 0), mkS (MvPowerSeries.X 1)} ≤ Ideal.span {mkS (MvPowerSeries.C (σ₁ ϖ)), mkS (MvPowerSeries.X 0), mkS (MvPowerSeries.X 1)} :=
-      Ideal.span_mono (by intro s hs; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hs ⊢; tauto)
+      Ideal.span_mono (by intro s hs; simp only [Set.mem_insert_iff] at hs ⊢; tauto)
     have hcoef : ∀ jj : Fin 2, ∃ t₀ t₁ : S, θ (mkS (MvPowerSeries.X jj)) = mkS (MvPowerSeries.X 0) * t₀ + mkS (MvPowerSeries.X 1) * t₁ ∧
         χS t₀ = algebraMap (ResidueField A) (DrinfeldCurve.CoordRing q (ResidueField A)) (tW (M 0 jj)) ∧ χS t₁ = algebraMap (ResidueField A) (DrinfeldCurve.CoordRing q (ResidueField A)) (tW (M 1 jj)) := by
       intro jj
@@ -693,7 +697,7 @@ theorem solution
         rintro r (⟨s, rfl⟩ | hr01)
         · show θL (ιS s) ∈ Rloc
           rw [hθLι]; exact hιR _
-        · simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hr01
+        · simp only [Set.mem_insert_iff] at hr01
           rcases hr01 with rfl | rfl
           · show θL x₀ ∈ Rloc
             rw [hθLx0]
@@ -751,7 +755,7 @@ theorem solution
         obtain ⟨F, rfl⟩ := hF
         have e5 : χS (Ideal.Quotient.mk _ F) = algebraMap (ResidueField A) (DrinfeldCurve.CoordRing q (ResidueField A)) (tW (MvPowerSeries.constantCoeff F)) := hχS_mk F
         rw [e5, hactC]
-      · simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hr01
+      · simp only [Set.mem_insert_iff] at hr01
         rcases hr01 with rfl | rfl
         · have e1 : (⟨θL x₀, hθLR _ (Subring.subset_closure (Or.inr (by simp)))⟩ : ↥Rloc) =
               ιR t₀₀ * ⟨x₀, hx₀⟩ + ιR t₁₀ * ⟨x₁, hx₁⟩ := Subtype.ext hθLx0
@@ -922,7 +926,7 @@ theorem solution
   ·
     have hneg1_0 : (-1 : SL(2, ℤ)) ∈ CongruenceSubgroup.Gamma0 M' := by
       rw [CongruenceSubgroup.Gamma0_mem]
-      simp [Matrix.SpecialLinearGroup.coe_neg]
+      simp
     have hK0n := CongruenceSubgroup.exists_mem_Gamma_mem_Gamma0_mul_inv_mem_Gamma_of_not_dvd q M' hqM' ℓ hℓq (-1)
     obtain ⟨δ, hδℓ, hδ0, hnδ, -⟩ := hK0n
     have hγm0 : (-1) * δ⁻¹ ∈ CongruenceSubgroup.Gamma0 M' := mul_mem hneg1_0 (inv_mem hδ0)

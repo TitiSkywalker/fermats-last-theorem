@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PlaceWidth
-import Definitions.Def_ModularCurve_ModPFormFn
-import P2M.Util
-import P2M.Sol.S_ModularCurve_evalAt_zpow_mul_eq_zero_iff_one_le_stackOrd
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PlaceWidth
+public import Definitions.Def_ModularCurve_ModPFormFn
+public import P2M.Sol.S_ModularCurve_evalAt_zpow_mul_eq_zero_iff_one_le_stackOrd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one
 set_option autoImplicit false
 open AlgebraicCurve ModularCurve

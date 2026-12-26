@@ -1,72 +1,31 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_LanglandsTunnell_Converse_exists_isArchCompAt_of_isReal
-import Theorems.Thm_RatIdele_exists_norm_apply_eq_ideleNorm_rpow
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_NumberField_AdelicVolume
-import Theorems.Thm_AutomorphicForm_exists_finset_central_slab_covering_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Theorems.Thm_AutomorphicForm_adjoint_rightConv_weightedPairing_of_isLsXiFunction
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_denseRange_specialLinearGroup_map_finiteAdeleRing
-import Mathlib.Data.Int.Basic
-import Mathlib.Data.Nat.Find
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Theorems.Thm_LanglandsTunnell_exists_rightConv_ne_zero_mem_isotypicCuspSubmodule_mem_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_isotypicCuspSubmodule_inf_archCutSubmodule_le_iSup_isCuspConstituent
-import Theorems.Thm_AutomorphicForm_isFactorizableTestFn_comp_inv_mul_of_isFactorizableTestFn
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Calculus.MeanValue
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Theorems.Thm_AutomorphicForm_IsCuspidalFn_add
-import Theorems.Thm_AutomorphicForm_IsCuspidalFn_smul
-import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Theorems.Thm_AutomorphicForm_finiteDimensional_inf_levelInvariantSubmodule_inf_archCutSubmodule_of_isCuspConstituent
-import Mathlib.Topology.Instances.RealVectorSpace
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.MeasureTheory.Group.Integral
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
-import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range_restrict_ideleNorm_det_Icc
-import Theorems.Thm_AutomorphicForm_archCasimirAt_comp_mul_archRealGLAt
-import Theorems.Thm_AutomorphicForm_exists_finTestFactor_isUnitFactorizableAboveOfType_tendsto_rightConv_of_mem_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_rightConv_of_isFactorizableTestFn_of_support_subset_of_coversModCentre
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_isArchCompAt_of_isReal
+public import Theorems.Thm_RatIdele_exists_norm_apply_eq_ideleNorm_rpow
+public import Theorems.Thm_AutomorphicForm_exists_finset_central_slab_covering_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+public import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_adjoint_rightConv_weightedPairing_of_isLsXiFunction
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Theorems.Thm_NumberField_denseRange_specialLinearGroup_map_finiteAdeleRing
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Theorems.Thm_LanglandsTunnell_exists_rightConv_ne_zero_mem_isotypicCuspSubmodule_mem_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_isotypicCuspSubmodule_inf_archCutSubmodule_le_iSup_isCuspConstituent
+public import Theorems.Thm_AutomorphicForm_IsCuspidalFn_add
+public import Theorems.Thm_AutomorphicForm_IsCuspidalFn_smul
+public import Theorems.Thm_AutomorphicForm_archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_archCasimirAt_comp_mul_archRealGLAt
+public import Theorems.Thm_AutomorphicForm_exists_finTestFactor_isUnitFactorizableAboveOfType_tendsto_rightConv_of_mem_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_rightConv_of_isFactorizableTestFn_of_support_subset_of_coversModCentre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_exists_archCasimir_eigenvector_minimalWeight_of_continuous_realization
@@ -261,7 +220,7 @@ private theorem archWeightCharAt_apply_coe {w : InfinitePlace K} (hw : w.IsReal)
       = firstRowℂ (glEquivOfRingEquiv (ringEquivRealOfIsReal hw) (k : GL (Fin 2) w.Completion)) ^ m := by
   have h := archWeightCharℝ_apply_coe m
     (rowIsometrySubgroup₀Map (ringEquivRealOfIsReal hw) (norm_ringEquivRealOfIsReal hw) k)
-  simp only [archWeightCharAt, archWeightOneAt, archWeightCharℝ, MonoidHom.comp_apply] at h ⊢
+  simp only [archWeightOneAt, archWeightCharℝ, MonoidHom.comp_apply] at h ⊢
   exact h
 
 private theorem hasArchCharacterAt₀_of_hasRealWeight {w : InfinitePlace K} (hw : w.IsReal) (m : ℤ)
@@ -289,8 +248,8 @@ private theorem adCoeff_eq_rotCoeff {k : GL (Fin 2) ℝ} (hk : k ∈ rowIsometry
   obtain ⟨h10, h11, hab⟩ := entries_of_mem_rowIsometrySubgroup₀ hk
   have hdet : (k : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := ((mem_rowIsometrySubgroup₀_iff ℝ).mp hk).1
   cases d <;> cases d' <;>
-    simp only [adCoeff, dirEntry, rotCoeff, Matrix.coe_units_inv, coe_inv_eq, hdet, inv_one, one_smul] <;>
-    simp [archDirMatrix, Matrix.mul_apply, Fin.sum_univ_two, h10, h11] <;> ring
+    simp only [adCoeff, dirEntry, rotCoeff, Matrix.coe_units_inv, coe_inv_eq, hdet, inv_one] <;>
+    simp [archDirMatrix, Matrix.mul_apply, h10, h11] <;> ring
 
 private theorem rot_row_H (a b : ℝ) :
     (rotCoeff a b .H .H : ℂ) - Complex.I * rotCoeff a b .E .H - Complex.I * rotCoeff a b .Fm .H
@@ -353,7 +312,7 @@ private theorem hasRealWeight_lowerOp {w : InfinitePlace K} {hw : w.IsReal} {m :
     ring
 
   have hcomb : z ^ 2 * lowerOp hw ψ (x * archRealGLAt hw (k : GL (Fin 2) ℝ)) = z ^ m * lowerOp hw ψ x := by
-    simp only [lowerOp, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
+    simp only [lowerOp, Pi.sub_apply, Pi.smul_apply, Pi.add_apply]
     linear_combination
       (-1 : ℂ) * hH + Complex.I * hE + Complex.I * hF
         - archDerivAt hw .H ψ (x * archRealGLAt hw (k : GL (Fin 2) ℝ)) * rH
@@ -413,19 +372,19 @@ private theorem conjJ_coe {k : GL (Fin 2) ℝ} (hk : k ∈ rowIsometrySubgroup�
   obtain ⟨h10, h11, -⟩ := entries_of_mem_rowIsometrySubgroup₀ hk
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, UpperHalfPlane.val_J, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_two, h10, h11]
+    simp [Units.val_mul, UpperHalfPlane.val_J, Matrix.mul_apply, Matrix.vecMul, dotProduct, h10, h11]
 
 private theorem conjJ_mem {k : GL (Fin 2) ℝ} (hk : k ∈ rowIsometrySubgroup₀ ℝ) :
     UpperHalfPlane.J * k * UpperHalfPlane.J ∈ rowIsometrySubgroup₀ ℝ := by
   obtain ⟨-, -, hab⟩ := entries_of_mem_rowIsometrySubgroup₀ hk
   have hdet : ((UpperHalfPlane.J * k * UpperHalfPlane.J : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
     rw [conjJ_coe hk, Matrix.det_fin_two_of]
-    nlinarith [hab]
+    linarith [hab]
   rw [mem_rowIsometrySubgroup₀_iff]
   refine ⟨hdet, ?_, ?_⟩
   · rw [hdet, norm_one]
   · intro x y
-    simp only [conjJ_coe hk, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [conjJ_coe hk, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     nlinarith [hab]
 
@@ -482,12 +441,12 @@ private theorem exists_reflectJ_eigen {w : InfinitePlace K} {hw : w.IsReal}
       have h2 := congrFun hplus g
       simp only [Pi.add_apply, Pi.zero_apply, reflectJ_apply_mul_J] at h1
       simp only [Pi.add_apply, Pi.zero_apply] at h2
-      simp only [Pi.sub_apply, reflectJ_apply_mul_J, ZMod.val_one, pow_one]
+      simp only [Pi.sub_apply, reflectJ_apply_mul_J, ZMod.val_one]
       linear_combination h1 - h2
   · refine ⟨ψ + reflectJ hw ψ, 0, hplus, Or.inl rfl, hψ.add hR, ?_, ?_⟩
     · rw [archCasimirAt_add hψ hR, hΩ, hΩR, smul_add]
     · intro g
-      simp only [Pi.add_apply, reflectJ_apply_mul_J, ZMod.val_zero, pow_zero, one_mul]
+      simp only [Pi.add_apply, reflectJ_apply_mul_J, ZMod.val_zero, pow_zero]
       simp only [reflectJ]
       ring
 
@@ -550,7 +509,7 @@ private theorem hasRealWeight_raiseOp {w : InfinitePlace K} {hw : w.IsReal} {m :
     congr 1
 
   have hcomb : zb ^ 2 * raiseOp hw ψ (x * archRealGLAt hw (k : GL (Fin 2) ℝ)) = z ^ m * raiseOp hw ψ x := by
-    simp only [raiseOp, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [raiseOp, Pi.add_apply, Pi.smul_apply]
     linear_combination
       (-1 : ℂ) * hH - Complex.I * hE - Complex.I * hF
         - archDerivAt hw .H ψ (x * archRealGLAt hw (k : GL (Fin 2) ℝ)) * rH
@@ -689,8 +648,7 @@ private theorem archDerivAt_archDerivAt_eq {w : InfinitePlace K} {hw : w.IsReal}
             (Matrix.of.symm (archDirMatrix d * archDirMatrix d')) := by
   have hopen := isOpen_setOf_det_ne_zero
   set ψ : (Fin 2 → Fin 2 → ℝ) → ℂ := fun e => φ (x * archRealLiftAt hw e)
-  have h2 : ContDiffOn ℝ 2 ψ {e | (Matrix.of e).det ≠ 0} := by
-    simpa using contDiffOn_infty.mp (hφ x) 2
+  have h2 : ContDiffOn ℝ 2 ψ {e | (Matrix.of e).det ≠ 0} := contDiffOn_infty.mp (hφ x) 2
   have h1 : ContDiffOn ℝ 1 (fderiv ℝ ψ) {e | (Matrix.of e).det ≠ 0} :=
     h2.fderiv_of_isOpen hopen (le_of_eq one_add_one_eq_two)
 
@@ -726,8 +684,7 @@ private theorem archDerivAt_comm_E_Fm {w : InfinitePlace K} {hw : w.IsReal}
     archDerivAt hw .E (archDerivAt hw .Fm φ) x - archDerivAt hw .Fm (archDerivAt hw .E φ) x
       = archDerivAt hw .H φ x := by
   have hopen := isOpen_setOf_det_ne_zero
-  have h2 : ContDiffOn ℝ 2 (fun e : Fin 2 → Fin 2 → ℝ => φ (x * archRealLiftAt hw e)) {e | (Matrix.of e).det ≠ 0} := by
-    simpa using contDiffOn_infty.mp (hφ x) 2
+  have h2 : ContDiffOn ℝ 2 (fun e : Fin 2 → Fin 2 → ℝ => φ (x * archRealLiftAt hw e)) {e | (Matrix.of e).det ≠ 0} := contDiffOn_infty.mp (hφ x) 2
   have hsymm := (h2.contDiffAt (hopen.mem_nhds det_of_symm_one)).isSymmSndFDerivAt (by simp)
   rw [archDerivAt_archDerivAt_eq hφ .E .Fm x, archDerivAt_archDerivAt_eq hφ .Fm .E x,
     hsymm (Matrix.of.symm (archDirMatrix .Fm)) (Matrix.of.symm (archDirMatrix .E)), add_sub_add_left_eq_sub,
@@ -763,13 +720,13 @@ private theorem rotK_mem (s : ℝ) : rotK s ∈ rowIsometrySubgroup₀ ℝ := by
   have hdet : (rotK s : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
     rw [rotK_coe, Matrix.det_fin_two_of]
     field_simp
-    nlinarith [hr]
+    linarith [hr]
   rw [mem_rowIsometrySubgroup₀_iff]
   refine ⟨hdet, ?_, ?_⟩
   · rw [hdet, norm_one]
   · intro x y
     simp only [rotK_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
+      Matrix.empty_val', Real.norm_eq_abs, sq_abs]
     field_simp
     nlinarith [hr]
 
@@ -857,7 +814,7 @@ private theorem hasDerivAt_of_symm_rotK_zero :
   rw [hasDerivAt_pi]
   intro j
   fin_cases i <;> fin_cases j <;>
-    simp only [rotK_coe, Matrix.of_symm_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [rotK_coe, Matrix.of_symm_apply, Matrix.cons_val', Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue]
   · exact hasDerivAt_inv_sqrt_zero
   · exact hasDerivAt_s_mul_inv_sqrt_zero.neg
@@ -930,8 +887,7 @@ private theorem archDerivAt_comm_eq {w : InfinitePlace K} {hw : w.IsReal} {φ : 
       = fderiv ℝ (fun e : Fin 2 → Fin 2 → ℝ => φ (x * archRealLiftAt hw e)) (Matrix.of.symm 1)
           (Matrix.of.symm (archDirMatrix d * archDirMatrix d' - archDirMatrix d' * archDirMatrix d)) := by
   have hopen := isOpen_setOf_det_ne_zero
-  have h2 : ContDiffOn ℝ 2 (fun e : Fin 2 → Fin 2 → ℝ => φ (x * archRealLiftAt hw e)) {e | (Matrix.of e).det ≠ 0} := by
-    simpa using contDiffOn_infty.mp (hφ x) 2
+  have h2 : ContDiffOn ℝ 2 (fun e : Fin 2 → Fin 2 → ℝ => φ (x * archRealLiftAt hw e)) {e | (Matrix.of e).det ≠ 0} := contDiffOn_infty.mp (hφ x) 2
   have hsymm := (h2.contDiffAt (hopen.mem_nhds det_of_symm_one)).isSymmSndFDerivAt (by simp)
   rw [archDerivAt_archDerivAt_eq hφ d d' x, archDerivAt_archDerivAt_eq hφ d' d x,
     hsymm (Matrix.of.symm (archDirMatrix d')) (Matrix.of.symm (archDirMatrix d)), add_sub_add_left_eq_sub,
@@ -951,7 +907,7 @@ private theorem archDerivAt_comm_H_Fm {w : InfinitePlace K} {hw : w.IsReal} {φ 
       = -2 * archDerivAt hw .Fm φ x := by
   rw [archDerivAt_comm_eq hφ .H .Fm x, archDirMatrix_H_mul_Fm_sub, of_symm_smul, map_smul,
     ← archDerivAt_eq_fderiv hφ .Fm x]
-  simp [Complex.real_smul]
+  simp
 
 private def _root_.Ladder.lowerOp {w : InfinitePlace K} (hw : w.IsReal) (φ : AdelicGL2 (𝓞 K) K → ℂ) : AdelicGL2 (𝓞 K) K → ℂ :=
   archDerivAt hw .H φ - Complex.I • (archDerivAt hw .E φ + archDerivAt hw .Fm φ)
@@ -1008,8 +964,7 @@ private theorem archCasimirAt_eq_raiseOp_lowerOp {w : InfinitePlace K} {hw : w.I
   have hwE := hder .E x
   have hwF := hder .Fm x
   have hw0 := archDerivAt_E_sub_Fm_of_weight n hφ hk x
-  simp only [archCasimirAt, raiseOp, Pi.add_apply, Pi.sub_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul,
-    archDerivAt_lowerOp_apply hφ]
+  simp only [archCasimirAt, raiseOp, Pi.add_apply, Pi.sub_apply, Pi.neg_apply, Pi.smul_apply, archDerivAt_lowerOp_apply hφ]
   have hI : Complex.I ^ 2 = -1 := Complex.I_sq
   linear_combination (-Complex.I / 4) * hHE + (-Complex.I / 4) * hHF + (-1 / 2 : ℂ) * hEF + (1 / 4 : ℂ) * hwE
     + (-1 / 4 : ℂ) * hwF + (Complex.I * ((n : ℂ) - 2) / 4) * hw0
@@ -1057,8 +1012,7 @@ private theorem archCasimirAt_eq_lowerOp_raiseOp {w : InfinitePlace K} {hw : w.I
   have hwE := hder .E x
   have hwF := hder .Fm x
   have hw0 := archDerivAt_E_sub_Fm_of_weight n hφ hk x
-  simp only [archCasimirAt, lowerOp, Pi.add_apply, Pi.sub_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul,
-    archDerivAt_raiseOp_apply hφ]
+  simp only [archCasimirAt, lowerOp, Pi.add_apply, Pi.sub_apply, Pi.neg_apply, Pi.smul_apply, archDerivAt_raiseOp_apply hφ]
   have hI : Complex.I ^ 2 = -1 := Complex.I_sq
   linear_combination (Complex.I / 4) * hHE + (Complex.I / 4) * hHF + (-1 / 2 : ℂ) * hEF + (1 / 4 : ℂ) * hwE
     + (-1 / 4 : ℂ) * hwF + (Complex.I * ((n : ℂ) + 2) / 4) * hw0
@@ -1157,8 +1111,8 @@ private theorem globalPoints_scalar (q : ℚˣ) :
       = centralScalar (𝓞 ℚ) ℚ (Units.map (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ)) q) := by
   apply Units.ext
   ext i j
-  simp only [globalPoints, centralScalar, Matrix.GeneralLinearGroup.map_apply]
-  simp [Matrix.GeneralLinearGroup.scalar, Units.coe_map, MonoidHom.coe_coe, Matrix.scalar_apply, Matrix.diagonal_apply,
+  simp only [globalPoints, centralScalar]
+  simp [Units.coe_map, MonoidHom.coe_coe, Matrix.scalar_apply, Matrix.diagonal_apply,
     apply_ite (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ)), map_zero, Matrix.algebraMap_matrix_apply]
 
 private theorem isIdeleClassChar_ideleChar (R : SmoothCuspRealizationAt ℚ (winPins c u d₁ d₂ T) Ψ) :
@@ -1279,7 +1233,7 @@ private theorem glArch_centralScalar_archCentralUnit_negOne {w : InfinitePlace �
   by_cases h : i = j
   · subst h
     simp
-  · simp [h, Matrix.one_apply_ne h]
+  · simp [h]
 
 private theorem centralScalar_archCentralUnit_negOne {w : InfinitePlace ℚ} (hw : w.IsReal) :
     centralScalar (𝓞 ℚ) ℚ (archCentralUnit ℚ w (-1)) = archRealGLAt hw (-1) := by
@@ -1561,7 +1515,7 @@ private theorem lintegral_fd_pos [Countable F] (ξ : (⊤ : Subgroup (AdeleRing 
     have hUΦ' : (adelicGLHaar (Fin 2) (𝓞 F) F).restrict Φ₀ U = 0 := by
       refine measure_mono_null (fun h (hh : φ h ≠ 0) => ?_) hnull
       show ¬ (‖φ h‖ₑ ^ 2 = (0 : AdelicGL2 (𝓞 F) F → ℝ≥0∞) h)
-      simpa [enorm_eq_zero] using hh
+      simpa using hh
     have hsub : ν (U ∩ Φ₀) ≤ (adelicGLHaar (Fin 2) (𝓞 F) F).restrict Φ₀ U := by
       rw [Measure.restrict_apply hUopen.measurableSet]
       exact Measure.restrict_apply_le _ _
@@ -2214,13 +2168,13 @@ private theorem rotK_mem (s : ℝ) : rotK s ∈ rowIsometrySubgroup₀ ℝ := by
   have hdet : (rotK s : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
     rw [rotK_coe, Matrix.det_fin_two_of]
     field_simp
-    nlinarith [hr]
+    linarith [hr]
   rw [mem_rowIsometrySubgroup₀_iff]
   refine ⟨hdet, ?_, ?_⟩
   · rw [hdet, norm_one]
   · intro x y
     simp only [rotK_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
+      Matrix.empty_val', Real.norm_eq_abs, sq_abs]
     field_simp
     nlinarith [hr]
 
@@ -2311,8 +2265,7 @@ private theorem hasDerivAt_rotK_chart :
   rw [hasDerivAt_pi]
   intro j
   fin_cases i <;> fin_cases j <;>
-    simp only [rotK_coe, archDirMatrix, Matrix.of_symm_apply, Pi.sub_apply, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta,
+    simp only [rotK_coe, archDirMatrix, Matrix.of_symm_apply, Pi.sub_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta,
       Fin.mk_one, Fin.isValue, sub_zero, zero_sub, sub_self]
   · exact hasDerivAt_inv_sqrt_zero
   · simpa [Pi.neg_def] using hasDerivAt_mul_inv_sqrt_zero.neg
@@ -2370,13 +2323,13 @@ private theorem rotOf_mem (c d : ℝ) (h : c ^ 2 + d ^ 2 ≠ 0) : rotOf c d h �
   have hdet : (rotOf c d h : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
     rw [rotOf_coe, Matrix.det_fin_two_of]
     field_simp
-    nlinarith [hr]
+    linarith [hr]
   rw [mem_rowIsometrySubgroup₀_iff]
   refine ⟨hdet, ?_, ?_⟩
   · rw [hdet, norm_one]
   · intro x y
     simp only [rotOf_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
+      Matrix.empty_val', Real.norm_eq_abs, sq_abs]
     field_simp
     nlinarith [hr]
 
@@ -2406,25 +2359,25 @@ private theorem exists_iwasawa (m : GL (Fin 2) ℝ) (hm : (m : Matrix (Fin 2) (F
   ext i j
   fin_cases i <;> fin_cases j
   · simp only [archFlowMatrix, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe, splitTorusGL2_coe,
-      rotOf_coe, hexp, hexp', Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      rotOf_coe, hexp, hexp', Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.isValue]
     rw [← hr_def] at *
     field_simp
     linear_combination (dd * (a * dd - b * c)) * hr + (dd * (c ^ 2 + dd ^ 2)) * hdet
   · simp only [archFlowMatrix, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe, splitTorusGL2_coe,
       rotOf_coe, hexp, hexp', Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue]
+      Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue]
     rw [← hr_def] at *
     field_simp
     linear_combination (-c * (a * dd - b * c)) * hr + (-c * (c ^ 2 + dd ^ 2)) * hdet
   · simp only [archFlowMatrix, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe, splitTorusGL2_coe,
       rotOf_coe, hexp, hexp', Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue]
+      Matrix.empty_val', Fin.zero_eta, Fin.mk_one, Fin.isValue]
     rw [← hr_def] at *
     field_simp
     ring
   · simp only [archFlowMatrix, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe, splitTorusGL2_coe,
-      rotOf_coe, hexp, hexp', Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      rotOf_coe, hexp, hexp', Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Fin.mk_one, Fin.isValue]
     rw [← hr_def] at *
     field_simp
@@ -2440,13 +2393,13 @@ private theorem archDerivAt_H_eq_zero_and_E_eq_zero {w : InfinitePlace K} {hw : 
   · funext g
     have h1 := congrFun hlow g
     have h2 := congrFun hraise g
-    simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at h1 h2 ⊢
+    simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h1 h2 ⊢
     linear_combination (1 / 2 : ℂ) * h1 + (1 / 2 : ℂ) * h2
   · funext g
     have h1 := congrFun hlow g
     have h2 := congrFun hraise g
     have h3 := congrFun hEF g
-    simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at h1 h2 h3 ⊢
+    simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, Pi.zero_apply] at h1 h2 h3 ⊢
 
     have h4 : archDerivAt hw .E φ g + archDerivAt hw .Fm φ g = 0 := by
       have h5 : Complex.I * (archDerivAt hw .E φ g + archDerivAt hw .Fm φ g) = 0 := by
@@ -2996,7 +2949,7 @@ private theorem isFactorizableTestFn_lowerTest {w : InfinitePlace K} {hw : w.IsR
   obtain ⟨fF, hfF, eF⟩ := hT .Fm fa ff hfa
   refine ⟨fH - Complex.I • (fE + fF), ff,
     isArchTestFactor_sub hfH (isArchTestFactor_smul _ (isArchTestFactor_add hfE hfF)), hff, fun y => ?_⟩
-  simp only [lowerTest, eH, eE, eF, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
+  simp only [lowerTest, eH, eE, eF, Pi.sub_apply, Pi.smul_apply, Pi.add_apply]
   ring
 
 private theorem isFactorizableTestFn_casimirTest {w : InfinitePlace K} {hw : w.IsReal} (hT : LeftDerivTensor hw)
@@ -3009,7 +2962,7 @@ private theorem isFactorizableTestFn_casimirTest {w : InfinitePlace K} {hw : w.I
   refine ⟨-((1 / 4 : ℂ) • fHH - (1 / 2 : ℂ) • fH + fEF), ff,
     isArchTestFactor_neg (isArchTestFactor_add (isArchTestFactor_sub (isArchTestFactor_smul _ hfHH)
       (isArchTestFactor_smul _ hfH)) hfEF), hff, fun y => ?_⟩
-  simp only [casimirTest, eH, eHH, eF, eEF, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [casimirTest, eH, eHH, eF, eEF, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 section
@@ -3045,7 +2998,7 @@ private theorem rightConv_sub_smul_add {γ₁ γ₂ γ₃ : AdelicGL2 (𝓞 K) K
   rw [e, hadd γ₁ ((-c) • (γ₂ + γ₃)) hc₁.1 hc₁.2 ((hc₂.1.add hc₃.1).const_smul (-c))
       (hasCompactSupport_const_smul (-c) (hc₂.2.add hc₃.2)), hsmul, rightConv_add_of_isFactorizableTestFn φ hadd h₂ h₃]
   funext y
-  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 include hT hb hadd hsmul in
@@ -3068,7 +3021,7 @@ private theorem rightConv_casimir_combo {γ₁ γ₂ γ₃ : AdelicGL2 (𝓞 K) 
   have hc₃ := continuous_and_hasCompactSupport_of_isFactorizableTestFn K γ₃ h₃
   have e : -(a • γ₁ - b • γ₂ + γ₃) = (-a) • γ₁ + (b • γ₂ + (-1 : ℂ) • γ₃) := by
     funext y
-    simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
     ring
   rw [e, hadd ((-a) • γ₁) (b • γ₂ + (-1 : ℂ) • γ₃) (hc₁.1.const_smul (-a)) (hasCompactSupport_const_smul (-a) hc₁.2)
       ((hc₂.1.const_smul b).add (hc₃.1.const_smul (-1 : ℂ)))
@@ -3077,7 +3030,7 @@ private theorem rightConv_casimir_combo {γ₁ γ₂ γ₃ : AdelicGL2 (𝓞 K) 
       (hc₃.1.const_smul (-1 : ℂ))
       (hasCompactSupport_const_smul (-1 : ℂ) hc₃.2), hsmul, hsmul, hsmul]
   funext y
-  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 include hT hb hadd hsmul in
@@ -3168,7 +3121,7 @@ private theorem isFactorizableTestFn_raiseTest {w : InfinitePlace K} {hw : w.IsR
   obtain ⟨fF, hfF, eF⟩ := hT .Fm fa ff hfa
   refine ⟨fH + Complex.I • (fE + fF), ff,
     isArchTestFactor_add hfH (isArchTestFactor_smul _ (isArchTestFactor_add hfE hfF)), hff, fun y => ?_⟩
-  simp only [raiseTest, eH, eE, eF, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [raiseTest, eH, eE, eF, Pi.add_apply, Pi.smul_apply]
   ring
 
 end
@@ -3782,7 +3735,7 @@ private theorem rot_add (s t : ℝ) : rot (s + t) = rot s * rot t := by
   rw [Units.val_mul, rot_coe, rot_coe, rot_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rotM, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_add, Real.sin_add] <;> ring
+    simp [rotM, Matrix.mul_apply, Real.cos_add, Real.sin_add] <;> ring
 
 private theorem rot_mem (θ : ℝ) : rot θ ∈ rowIsometrySubgroup₀ ℝ := by
   have hdet : ((rot θ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by rw [rot_coe, det_rotM]
@@ -3790,7 +3743,7 @@ private theorem rot_mem (θ : ℝ) : rot θ ∈ rowIsometrySubgroup₀ ℝ := by
   refine ⟨hdet, ?_, ?_⟩
   · rw [hdet, norm_one]
   · intro x y
-    simp only [rot_coe, rotM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [rot_coe, rotM, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     linear_combination (x ^ 2 + y ^ 2) * Real.cos_sq_add_sin_sq θ
 
@@ -3987,7 +3940,7 @@ private theorem archWeightCharAt_apply_coe (hw : w.IsReal) (m : ℤ) (k : rowIso
       = firstRowℂ (glEquivOfRingEquiv (ringEquivRealOfIsReal hw) (k : GL (Fin 2) w.Completion)) ^ m := by
   have h := archWeightCharℝ_apply_coe m
     (rowIsometrySubgroup₀Map (ringEquivRealOfIsReal hw) (norm_ringEquivRealOfIsReal hw) k)
-  simp only [archWeightCharAt, archWeightOneAt, archWeightCharℝ, MonoidHom.comp_apply] at h ⊢
+  simp only [archWeightCharAt, archWeightCharℝ, MonoidHom.comp_apply] at h ⊢
   exact h
 
 private theorem hasArchCharacterAt₀_of_rotDeriv_eq (hw : w.IsReal) {ψ : AdelicGL2 (𝓞 K) K → ℂ}
@@ -4841,8 +4794,7 @@ private theorem casimirTest_mul_right {β : AdelicGL2 (𝓞 ℚ) ℚ → ℂ} {c
     (h : ∀ g, β (g * z) = c * β g) (g : AdelicGL2 (𝓞 ℚ) ℚ) : casimirTest hw β (g * z) = c * casimirTest hw β g := by
   have hH := leftDeriv_mul_right hw .H h
   have hF := leftDeriv_mul_right hw .Fm h
-  simp only [casimirTest, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
-    leftDeriv_mul_right hw .H hH, leftDeriv_mul_right hw .E hF, hH]
+  simp only [casimirTest, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, leftDeriv_mul_right hw .H hH, leftDeriv_mul_right hw .E hF, hH]
   ring
 
 private theorem mem_archDualCutSubmodule_ofChar_iff

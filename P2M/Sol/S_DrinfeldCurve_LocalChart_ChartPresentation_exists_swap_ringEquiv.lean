@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.MvPowerSeries.Rename
-import Definitions.Def_DrinfeldCurve_LocalChart
-import P2M.Util
+module
+public import Mathlib.RingTheory.MvPowerSeries.Rename
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_ChartPresentation_exists_swap_ringEquiv
 
 set_option autoImplicit false

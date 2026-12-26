@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_isProper_smooth_places_affineCover_glued
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IntermediateField AlgebraicCurve IsLocalRing
@@ -360,7 +366,7 @@ private theorem formallySmooth_chartRing_localization_bot' [PerfectField K] :
     FormallySmooth K (Localization.AtPrime (⊥ : Ideal ↥(chartRing K ({s} : Set L)))) := by
   let A := chartRing K ({s} : Set L)
   have heq : (⊥ : Ideal A).primeCompl = nonZeroDivisors A := by
-    ext x; simp [Ideal.primeCompl, mem_nonZeroDivisors_iff_ne_zero]
+    ext x; simp [Ideal.primeCompl]
   haveI : IsLocalization (⊥ : Ideal A).primeCompl L :=
     heq.symm ▸ (inferInstance : IsFractionRing A L)
   let e : L ≃ₐ[K] Localization.AtPrime (⊥ : Ideal A) :=

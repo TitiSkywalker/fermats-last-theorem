@@ -1,8 +1,13 @@
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_ideal_heckeAlgebra_ordCompl_of_isNewform_sq_dvd
+module
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import P2M.Sol.S_WeierstrassCurve_exists_ideal_heckeAlgebra_ordCompl_of_isNewform_sq_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU CuspForm.coe_heckeULowerLin_apply
 
 set_option autoImplicit false

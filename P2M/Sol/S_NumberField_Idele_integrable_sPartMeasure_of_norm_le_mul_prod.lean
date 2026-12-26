@@ -1,8 +1,12 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Integral.Pi
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_integrable_sPartMeasure_of_norm_le_mul_prod
 
 set_option autoImplicit false
@@ -306,7 +310,7 @@ theorem kerSet_subset_preimage :
   intro k hk
   obtain ⟨h1, -, h3⟩ := hk
   rw [mem_unitIdelesOutside_empty_iff] at h3
-  simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image]
+  simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod]
   refine ⟨⟨congrArg Units.val h1, fun w => (h3 w).1⟩, ⟨((k⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F),
     ⟨?_, fun w => (h3 w).2⟩, rfl⟩⟩
   have : M4aHerbrand.infPart k⁻¹ = 1 := by rw [map_inv, h1, inv_one]
@@ -413,7 +417,7 @@ theorem map_mul_left_restrict_unitsOff {g : (AdeleRing (𝓞 F) F)ˣ} (hg : g �
     (MeasurableEquiv.mulLeft g).measurableEmbedding
   have hpre : (fun a => g * a) ⁻¹' (unitsOff S : Set (AdeleRing (𝓞 F) F)ˣ) = unitsOff S := by
     ext a
-    simp only [Set.mem_preimage, SetLike.mem_coe]
+    simp only [Set.mem_preimage]
     exact Subgroup.mul_mem_cancel_left _ hg
   calc Measure.map (fun a => g * a) ((idelicHaar F).restrict (unitsOff S : Set (AdeleRing (𝓞 F) F)ˣ))
       = Measure.map (fun a => g * a)
@@ -448,7 +452,7 @@ theorem locMeasure_ne_zero : locMeasure (F := F) S ≠ 0 := by
   intro h
   have h1 := congrArg (fun μ : Measure (LocProd (F := F) S) => μ Set.univ) h
   simp only [locMeasure, Measure.map_apply (continuous_toLoc S).measurable MeasurableSet.univ, Set.preimage_univ,
-    Measure.restrict_apply_univ, Measure.coe_zero, Pi.zero_apply] at h1
+    Measure.restrict_apply_univ, Measure.coe_zero] at h1
   exact idelicHaar_unitIdelesOutside_ne_zero F _ h1
 
 theorem exists_locMeasure_eq_smul (νA : Measure (InfiniteAdeleRing F)ˣ) [νA.IsHaarMeasure]

@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_WindowedSiegelSet
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_NumberField_TateGlobalZeta
-import Mathlib.MeasureTheory.Group.FundamentalDomain
+module
+public import Definitions.Def_AutomorphicForm_WindowedSiegelSet
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
+public import Definitions.Def_NumberField_TateGlobalZeta
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

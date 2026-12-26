@@ -1,6 +1,11 @@
-import Mathlib.NumberTheory.NumberField.DedekindZeta
-import Mathlib.NumberTheory.NumberField.ClassNumber
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.DedekindZeta
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_isBigO_card_absNorm_le_mk_eq_sub
 
 set_option autoImplicit false
@@ -643,12 +648,12 @@ private theorem aux4_lift_cover {g : ({w : InfinitePlace K // w ≠ w₀} → �
       constructor
       · have h := Complex.neg_pi_lt_arg (x.2 w)
         have h2π : (0 : ℝ) < 2 * π := by positivity
-        have h1 : (-(1 / 2) : ℝ) * (2 * π) ≤ Complex.arg (x.2 w) := by nlinarith
+        have h1 : (-(1 / 2) : ℝ) * (2 * π) ≤ Complex.arg (x.2 w) := by linarith
         have h2 : (-(1 / 2) : ℝ) ≤ Complex.arg (x.2 w) / (2 * π) := (le_div_iff₀ h2π).mpr h1
         linarith
       · have h := Complex.arg_le_pi (x.2 w)
         have h2π : (0 : ℝ) < 2 * π := by positivity
-        have h1 : Complex.arg (x.2 w) ≤ (1 / 2 : ℝ) * (2 * π) := by nlinarith
+        have h1 : Complex.arg (x.2 w) ≤ (1 / 2 : ℝ) * (2 * π) := by linarith
         have h2 : Complex.arg (x.2 w) / (2 * π) ≤ (1 / 2 : ℝ) := (div_le_iff₀ h2π).mpr h1
         linarith
   · refine Prod.ext ?_ ?_

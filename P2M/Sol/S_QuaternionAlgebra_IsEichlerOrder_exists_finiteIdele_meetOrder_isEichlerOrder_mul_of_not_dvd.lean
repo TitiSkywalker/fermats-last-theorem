@@ -1,23 +1,23 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_conjByFiniteIdele
-import Theorems.Thm_Submodule_relIndex_toAddSubgroup_eq_finprod_relIndex_localBox
-import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import Theorems.Thm_Submodule_eq_of_forall_finiteAdeleEvalAt_eq
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_units_localBox_atkinLehner_of_prime_of_not_dvd
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_localBox_eq_localBox_of_isMaximalOrder_of_le_of_not_dvd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Definitions.Def_Submodule_LocalBox
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
+public import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
+public import Theorems.Thm_Submodule_localBox_inf
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_conjByFiniteIdele
+public import Theorems.Thm_Submodule_relIndex_toAddSubgroup_eq_finprod_relIndex_localBox
+public import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_units_localBox_atkinLehner_of_prime_of_not_dvd
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_localBox_eq_localBox_of_isMaximalOrder_of_le_of_not_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsEichlerOrder_exists_finiteIdele_meetOrder_isEichlerOrder_mul_of_not_dvd
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
@@ -348,7 +348,7 @@ theorem mem_primeHeckeSet {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlg
     rw [map_smul, ev_inv, hnu]
     by_cases h : v' = v
     · subst h; simpa using hw.qinv_mem
-    · simp only [h, ↓reduceDIte, inv_one, Units.val_one]
+    · simp only [h, ↓reduceDIte, Units.val_one]
       rw [Nat.cast_smul_eq_nsmul]
       exact AddSubgroup.nsmul_mem _ (HeckeLocal.one_mem_localBox hR v') q
   ·
@@ -431,11 +431,11 @@ theorem exists_sq {S : Submodule ℤ ℍ[ℚ, a, b]} (hS : QuaternionAlgebra.IsO
     · subst h
 
       have e : (Units.map (ev v').toRingHom.toMonoidHom n)⁻¹ = w⁻¹ := by
-        rw [inv_inj]; ext; simpa using hnv
+        rw [inv_inj]; ext; exact hnv
       rw [e, hwinv]
       exact HeckeLocal.one_mem_localBox hS _
     · have e : (Units.map (ev v').toRingHom.toMonoidHom n)⁻¹ = 1 := by
-        have : Units.map (ev v').toRingHom.toMonoidHom n = 1 := by ext; simpa using hnv' v' h
+        have : Units.map (ev v').toRingHom.toMonoidHom n = 1 := by ext; exact hnv' v' h
         rw [this, inv_one]
       rw [e, Units.val_one, one_mul, one_mul, Algebra.TensorProduct.algebraMap_apply']
       refine HeckeLocal.mul_tmul_one_mem_localBox v' ?_ (HeckeLocal.one_mem_localBox hS v') |> fun h' => by simpa using h'
@@ -506,7 +506,7 @@ theorem conj_mem_localBox_meetOrder_iff (v' : HeightOneSpectrum (𝓞 ℚ)) (x :
   · subst h
 
     have hninv : (ev v') ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = ((w⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ)ˣ) : _) := by
-      rw [ev_inv]; congr 1; rw [inv_inj]; ext; simpa using hnv
+      rw [ev_inv]; congr 1; rw [inv_inj]; ext; exact hnv
     rw [hninv, hnv, hS, AddSubgroup.mem_inf, AddSubgroup.mem_inf, hconj, hconj]
     simp only [hninv, hnv]
     have hxw : x = (w : _) * (((w⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ)ˣ) : _) * x * (w : _)) *
@@ -527,7 +527,7 @@ theorem conj_mem_localBox_meetOrder_iff (v' : HeightOneSpectrum (𝓞 ℚ)) (x :
   ·
     have h1' : (ev v') (n : ℍ𝔸) = 1 := hnv' v' h
     have h2' : (ev v') ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = 1 := by
-      rw [ev_inv]; have : Units.map (ev v').toRingHom.toMonoidHom n = 1 := by ext; simpa using h1'
+      rw [ev_inv]; have : Units.map (ev v').toRingHom.toMonoidHom n = 1 := by ext; exact h1'
       rw [this, inv_one, Units.val_one]
     rw [h1', h2', one_mul, mul_one]
 
@@ -568,12 +568,12 @@ theorem conj_mem_stabilizer_meetOrder {u : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.fi
     rw [Units.coe_map, Units.val_mul, Units.val_mul]
     simp only [RingHom.toMonoidHom_eq_coe, AlgHom.toRingHom_eq_coe, MonoidHom.coe_coe, RingHom.coe_coe, map_mul]
     rw [conj_mem_localBox_meetOrder_iff hR q hq0 v w hsq n hnv hnv']
-    simpa using h1
+    exact h1
   · rw [SetLike.mem_coe] at h2 ⊢
     rw [← map_inv, mul_inv_rev, mul_inv_rev, inv_inv, ← mul_assoc, Units.coe_map, Units.val_mul, Units.val_mul]
     simp only [RingHom.toMonoidHom_eq_coe, AlgHom.toRingHom_eq_coe, MonoidHom.coe_coe, RingHom.coe_coe, map_mul]
     rw [conj_mem_localBox_meetOrder_iff hR q hq0 v w hsq n hnv hnv']
-    simpa [← map_inv] using h2
+    simpa using h2
 
 theorem classSetShift_classSetShift_eq_self_of
     (U : Subgroup (ℍ𝔸)ˣ) (m : (ℍ𝔸)ˣ) (hnorm : ∀ u ∈ U, m⁻¹ * u * m ∈ U)
@@ -685,7 +685,7 @@ theorem meetOrder_eq_inf_conj : CerednikDrinfeld.meetOrder R n = Λ₁ ⊓ Submo
   ·
     have h1 : (ev v') (n : ℍ𝔸) = 1 := hnv' v' h
     have h2 : (ev v') ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = 1 := by
-      rw [ev_inv]; have : Units.map (ev v').toRingHom.toMonoidHom n = 1 := by ext; simpa using h1
+      rw [ev_inv]; have : Units.map (ev v').toRingHom.toMonoidHom n = 1 := by ext; exact h1
       rw [this, inv_one, Units.val_one]
     rw [h1, h2, one_mul, mul_one, hRl, AddSubgroup.mem_inf]
     tauto
@@ -710,13 +710,13 @@ theorem relIndex_meetOrder : (CerednikDrinfeld.meetOrder R n).toAddSubgroup.relI
       Submodule.localBox_inf R _ hRo.fg hRo.spanTop hRc.fg hRc.spanTop v]
     refine hdidx _ fun x => ?_
     rw [mem_localBox_conj_iff hRo, ev_inv, hnv]
-    have e : (Units.map (ev v).toRingHom.toMonoidHom n)⁻¹ = w⁻¹ := by rw [inv_inj]; ext; simpa using hnv
+    have e : (Units.map (ev v).toRingHom.toMonoidHom n)⁻¹ = w⁻¹ := by rw [inv_inj]; ext; exact hnv
     rw [e]
   · intro v' hv'
 
     have h1 : (ev v') (n : ℍ𝔸) = 1 := hnv' v' hv'
     have h2 : (ev v') ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = 1 := by
-      rw [ev_inv]; have : Units.map (ev v').toRingHom.toMonoidHom n = 1 := by ext; simpa using h1
+      rw [ev_inv]; have : Units.map (ev v').toRingHom.toMonoidHom n = 1 := by ext; exact h1
       rw [this, inv_one, Units.val_one]
     have : Submodule.localBox (CerednikDrinfeld.meetOrder R n) v' = Submodule.localBox R v' := by
       rw [show CerednikDrinfeld.meetOrder R n = R ⊓ Submodule.conjByFiniteIdele R n from rfl,

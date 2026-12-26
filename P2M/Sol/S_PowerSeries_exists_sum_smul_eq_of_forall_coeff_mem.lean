@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_exists_sum_smul_eq_of_forall_coeff_mem
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem solution
   obtain ⟨π, hπ⟩ := LinearMap.exists_leftInverse_of_injective ι (LinearMap.ker_eq_bot.mpr hι)
   have hπι : ∀ z : K₀, π (z : L) = z := fun z => by
     have := congrArg (fun f => f z) hπ
-    simp [ι] at this
+    simp at this
     exact this
   refine ⟨fun i => (π (c i) : L), fun i => (π (c i)).2, ?_⟩
   ext m

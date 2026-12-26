@@ -1,29 +1,24 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_measureReal_setOf_valued_le_exp
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_tateFourier_stdTestFunAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_eq_real_image_higherUnitsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_image_higherUnitsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_setIntegral_addChar_mul_charExt_mul_setIntegral_inv_mul_pow_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_units_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Mathlib.MeasureTheory.Group.MeasurableEquiv
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecificLimits.Normed
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_rootSize_bound_of_isGL3PsiWhittakerFn
-import Theorems.Thm_LanglandsTunnell_TateLocal_integral_comp_inv_eq_integral_modulus_inv_sq_mul_adicCompletion
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_forall_mem_higherUnitsAt_apply_eq_psiLocal_mul_sub_one_of_hasConductorExponentAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_measureReal_setOf_valued_le_exp
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_tateFourier_stdTestFunAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_eq_real_image_higherUnitsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_image_higherUnitsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_setIntegral_addChar_mul_charExt_mul_setIntegral_inv_mul_pow_eq
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_units_eq
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_rootSize_bound_of_isGL3PsiWhittakerFn
+public import Theorems.Thm_LanglandsTunnell_TateLocal_integral_comp_inv_eq_integral_modulus_inv_sq_mul_adicCompletion
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_forall_mem_higherUnitsAt_apply_eq_psiLocal_mul_sub_one_of_hasConductorExponentAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_forall_localZetaDual31_eq_mul_localZeta30_and_exists_localZeta30_ne_zero_of_ne_zero_of_principalCongruence_of_two_mul_le
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
@@ -113,7 +108,7 @@ private theorem weylPrime3_mul_iotaGL_diagUnitGL2_mul_weylPrime3 (b : Aˣ) :
     (weylPrime3 * iotaGL (diagUnitGL2 b) * weylPrime3 : GL (Fin 3) A) = iotaGL (diagUnitGL2 b) := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, coe_iotaGL, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
 end TransposeDual
 
@@ -1432,7 +1427,7 @@ private theorem forall_le_of_mixedPattern {M P : ℕ} (hMP : M ≤ P) {A : Matri
   · simpa using a00
   · simpa using a01.trans hPM
   · simpa using a10.trans hPM
-  · simpa using a11.trans hPM
+  · exact a11.trans hPM
 
 private theorem congruenceGL_le_mixedCongruence {M P : ℕ} (hMP : M ≤ P) :
     congruenceGL v (Fin 2) P ≤ mixedCongruence v M P hMP := by
@@ -2744,11 +2739,11 @@ private theorem iotaGL_diagUnitGL2_mem_congruenceGL {m : ℕ} (hm : 1 ≤ m) {w 
   refine (mem_congruenceGL_iff v).mpr ⟨fun i j => ?_, fun i j => ?_⟩
   · fin_cases i <;> fin_cases j <;>
       first
-        | (simp; done) | simpa using hw
+        | (simp; done) | exact hw
   · rw [diag3_inv, inv_one]
     fin_cases i <;> fin_cases j <;>
       first
-        | (simp; done) | simpa using hwi
+        | (simp; done) | exact hwi
 
 private theorem apply_iotaGL_diagUnitGL2_mul_mul_eq {W : LocalGL3 v → ℂ} {m : ℕ} (hm : 1 ≤ m)
     (hWm : ∀ k' ∈ congruenceGL v (Fin 3) m, ∀ g : LocalGL3 v, W (g * k') = W g)
@@ -2918,7 +2913,7 @@ private theorem lowerUnipotent3_mem_localMaximalCompact3 {x y z : v.adicCompleti
   · rw [hinv]
     fin_cases i <;> fin_cases j <;>
       first
-        | (simp; done) | simpa using hnx | simpa using hxz | simpa using hnz
+        | (simp; done) | simpa using hnx | exact hxz | simpa using hnz
 
 private theorem lowerUnipotent3_mem_congruenceGL {m : ℕ} {x y z : v.adicCompletion ℚ}
     (hx : Valued.v x ≤ WithZero.exp (-(m : ℤ))) (hy : Valued.v y ≤ WithZero.exp (-(m : ℤ)))
@@ -2968,11 +2963,11 @@ private theorem diag3_mem_congruenceGL {m : ℕ} (hm : 1 ≤ m) {w₁ w₂ w₃ 
   refine (mem_congruenceGL_iff v).mpr ⟨fun i j => ?_, fun i j => ?_⟩
   · fin_cases i <;> fin_cases j <;>
       first
-        | (simp; done) | simpa using h₁ | simpa using h₂ | simpa using h₃
+        | (simp; done) | exact h₁ | exact h₂ | exact h₃
   · rw [diag3_inv]
     fin_cases i <;> fin_cases j <;>
       first
-        | (simp; done) | simpa using h₁' | simpa using h₂' | simpa using h₃'
+        | (simp; done) | exact h₁' | exact h₂' | exact h₃'
 
 private theorem longWeyl3_mul_weylPrime3_mem_localMaximalCompact3 :
     (longWeyl3 * weylPrime3 : LocalGL3 v) ∈ localMaximalCompact3 (𝓞 ℚ) ℚ v := by
@@ -3201,7 +3196,7 @@ private theorem longWeyl3_mul_weylPrime3_mul_diag_mul_upperUnipotent3_mul_upperU
   have ht₁ : (t₁ : F) ≠ 0 := t₁.ne_zero
   refine Units.ext ?_
   simp only [Units.val_mul, longWeyl3_coe, weylPrime3_coe, coe_iotaGL, embedMat2, coe_diagUnitGL2,
-    upperUnipotent3_coe, diag3_coe, lowerUnipotent3_coe, Units.val_inv_eq_inv_val]
+    upperUnipotent3_coe, diag3_coe, Units.val_inv_eq_inv_val]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp
   ring
@@ -4486,7 +4481,7 @@ private theorem upperUnipotent3_mem_localMaximalCompact3 {x y z : v.adicCompleti
   · rw [hinv]
     fin_cases i <;> fin_cases j <;>
       first
-        | (simp; done) | simpa using hnx | simpa using hxy | simpa using hny
+        | (simp; done) | simpa using hnx | exact hxy | simpa using hny
 
 end IntegralElements
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_forall_localZetaDual31_eq_mul_localZeta30_and_exists_localZeta30_ne_zero_of_ne_zero_of_principalCongruence_of_two_mul_le.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_forall_localZetaDual31_eq_mul_localZeta30_and_exists_localZeta30_ne_zero_of_ne_zero_of_principalCongruence_of_two_mul_le.LanglandsTunnell.CubicInduction P2MW.S_LanglandsTunnell_CubicInduction_forall_localZetaDual31_eq_mul_localZeta30_and_exists_localZeta30_ne_zero_of_ne_zero_of_principalCongruence_of_two_mul_le.LanglandsTunnell.TateLocal P2MW.S_LanglandsTunnell_CubicInduction_forall_localZetaDual31_eq_mul_localZeta30_and_exists_localZeta30_ne_zero_of_ne_zero_of_principalCongruence_of_two_mul_le.LanglandsTunnell.TateLocal.RamifiedKv"
@@ -4661,7 +4656,7 @@ private theorem diag3_mul_lowerUnipotent3_mul_longWeyl3_mul_weylPrime3_eq (q b P
   have hb : (b : F) ≠ 0 := b.ne_zero
   have hP : (P : F) ≠ 0 := P.ne_zero
   refine Units.ext ?_
-  simp only [Units.val_mul, longWeyl3_coe, weylPrime3_coe, upperUnipotent3_coe, diag3_coe, lowerUnipotent3_coe,
+  simp only [Units.val_mul, longWeyl3_coe, upperUnipotent3_coe, diag3_coe, lowerUnipotent3_coe,
     Units.val_inv_eq_inv_val, Units.val_neg, Units.val_one]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
@@ -5634,8 +5629,8 @@ private theorem exists_upperUnipotent3_inv_mul_mem_lowerCongruence {n : ℕ} (hn
   have h02 : Valued.v (K 0 2) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hk₁ 0 2
   have h12 : Valued.v (K 1 2) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hk₁ 1 2
   have h21 : Valued.v (K 2 1) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hk₁ 2 1
-  have h11 : Valued.v (K 1 1 - 1) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hk₁ 1 1
-  have h22 : Valued.v (K 2 2 - 1) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hk₁ 2 2
+  have h11 : Valued.v (K 1 1 - 1) ≤ WithZero.exp (-(n : ℤ)) := hk₁ 1 1
+  have h22 : Valued.v (K 2 2 - 1) ≤ WithZero.exp (-(n : ℤ)) := hk₁ 2 2
   have h22ne : K 2 2 ≠ 0 := ne_zero_of_valued_sub_one_le hn h22
   have h22v : Valued.v (K 2 2) = 1 := valued_eq_one_of_sub_one_le hn h22
   have hm : Valued.v (K 1 1 * K 2 2 - K 1 2 * K 2 1 - 1) ≤ WithZero.exp (-(n : ℤ)) := by
@@ -5792,15 +5787,15 @@ private theorem entries_dominantDiag_inv_mul_mul_dominantDiag_le {n : ℕ} (a b 
   have e21 : Valued.v (L 2 1) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hLn 2 1
   rw [coe_dominantDiag_inv_mul_mul_dominantDiag]
   fin_cases i <;> fin_cases j
-  · simpa using hLn 0 0
+  · exact hLn 0 0
   · simp [h01]
   · simp [h02]
   · simpa using valued_varpi_pow_mul_le e10 a
-  · simpa using hLn 1 1
+  · exact hLn 1 1
   · simp [h12]
   · simpa using valued_varpi_pow_mul_le e20 (a + b)
   · simpa using valued_varpi_pow_mul_le e21 b
-  · simpa using hLn 2 2
+  · exact hLn 2 2
 
 private theorem dominantDiag_inv_mul_mul_dominantDiag_mem {n : ℕ} (a b : ℕ) {l : LocalGL3 v}
     (hl : l ∈ lowerCongruence v n) :
@@ -5839,26 +5834,26 @@ private theorem entries_conj_dominantDiag_le {N : ℕ} (a b : ℕ) {A : Matrix (
   refine ⟨fun i j => ?_, fun i j => ?_⟩
   · rw [coe_dominantDiag_inv_mul_mul_dominantDiag]
     fin_cases i <;> fin_cases j
-    · simpa using hdiag 0
+    · exact hdiag 0
     · simpa using valued_inv_varpi_pow_mul_le a (hoffa 0 1 (by decide))
     · simpa using valued_inv_varpi_pow_mul_le (a + b) (hoffab 0 2 (by decide))
     · simpa using valued_varpi_pow_mul_le (hoff 1 0 (by decide)) a
-    · simpa using hdiag 1
+    · exact hdiag 1
     · simpa using valued_inv_varpi_pow_mul_le b (hoffb 1 2 (by decide))
     · simpa using valued_varpi_pow_mul_le (hoff 2 0 (by decide)) (a + b)
     · simpa using valued_varpi_pow_mul_le (hoff 2 1 (by decide)) b
-    · simpa using hdiag 2
+    · exact hdiag 2
   · rw [coe_dominantDiag_mul_mul_dominantDiag_inv]
     fin_cases i <;> fin_cases j
-    · simpa using hdiag 0
+    · exact hdiag 0
     · simpa using valued_varpi_pow_mul_le (hoff 0 1 (by decide)) a
     · simpa using valued_varpi_pow_mul_le (hoff 0 2 (by decide)) (a + b)
     · simpa using valued_inv_varpi_pow_mul_le a (hoffa 1 0 (by decide))
-    · simpa using hdiag 1
+    · exact hdiag 1
     · simpa using valued_varpi_pow_mul_le (hoff 1 2 (by decide)) b
     · simpa using valued_inv_varpi_pow_mul_le (a + b) (hoffab 2 0 (by decide))
     · simpa using valued_inv_varpi_pow_mul_le b (hoffb 2 1 (by decide))
-    · simpa using hdiag 2
+    · exact hdiag 2
 
 private theorem dominantDiag_inv_mul_mul_dominantDiag_mem_of_mem {N : ℕ} (a b : ℕ) {k : LocalGL3 v}
     (hk : k ∈ congruenceGL v (Fin 3) (N + (a + b))) :
@@ -7830,7 +7825,7 @@ private theorem exists_forall_apply_dualCell_eq_zero_and_norm_le' {ψ : AddChar 
         (by rw [Units.val_one, Valuation.map_one])
     refine ⟨E_R, E_b, C₁, hC₁, fun b R => ?_⟩
     rw [diag3_mul_lowerUnipotent3_mul_eq_of_sub q b P₀ 1 R k]
-    simpa using hall b R
+    exact hall b R
 
 end DualGrowthAnyPivot
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_forall_localZetaDual31_eq_mul_localZeta30_and_exists_localZeta30_ne_zero_of_ne_zero_of_principalCongruence_of_two_mul_le.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_forall_localZetaDual31_eq_mul_localZeta30_and_exists_localZeta30_ne_zero_of_ne_zero_of_principalCongruence_of_two_mul_le.LanglandsTunnell.CubicInduction P2MW.S_LanglandsTunnell_CubicInduction_forall_localZetaDual31_eq_mul_localZeta30_and_exists_localZeta30_ne_zero_of_ne_zero_of_principalCongruence_of_two_mul_le.LanglandsTunnell.TateLocal P2MW.S_LanglandsTunnell_CubicInduction_forall_localZetaDual31_eq_mul_localZeta30_and_exists_localZeta30_ne_zero_of_ne_zero_of_principalCongruence_of_two_mul_le.LanglandsTunnell.TateLocal.RamifiedKv"

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LambdaNodeLocalized
-import Definitions.Def_ModularCurve_LambdaModularPolynomialData
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LambdaNodeLocalized
+public import Definitions.Def_ModularCurve_LambdaModularPolynomialData
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_lambdaEval_kroneckerRemainder
 
 set_option autoImplicit false
@@ -57,7 +63,7 @@ theorem eval₂_Ψ_eq_zero (data : LambdaModularPolynomialData q) :
     apply Polynomial.ringHom_ext
     · intro n
       simp only [RingHom.coe_comp, Function.comp_apply, hθ, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C,
-        map_intCast, eq_intCast, evalAtLambdaInt]
+        map_intCast, eq_intCast]
     · rw [RingHom.coe_comp, Function.comp_apply, RingHom.coe_comp, Function.comp_apply, evalAtLambdaInt_X, hE,
         laurentMap_laurentMap, hZ, hθ, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, lambdaModC]
   have h := congrArg E data.eval_eq_zero

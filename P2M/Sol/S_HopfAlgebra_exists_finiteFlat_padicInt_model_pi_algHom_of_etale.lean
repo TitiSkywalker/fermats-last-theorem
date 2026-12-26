@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_weilRestriction_of_etale
-import Theorems.Thm_Bialgebra_bijective_convMul_comp_includeRight_baseChange
-import Theorems.Thm_Algebra_Etale_finite_and_bijective_lift_pi_algHom_algebraicClosure
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_exists_weilRestriction_of_etale
+public import Theorems.Thm_Bialgebra_bijective_convMul_comp_includeRight_baseChange
+public import Theorems.Thm_Algebra_Etale_finite_and_bijective_lift_pi_algHom_algebraicClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_padicInt_model_pi_algHom_of_etale
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ theorem ev_comp_map (u : L →ₐ[R] L) (τ : B →ₐ[R] L) :
       u.comp (ev τ) := by
   apply Algebra.TensorProduct.ext'
   intro b y
-  simp [ev, Algebra.TensorProduct.map_tmul]
+  simp [Algebra.TensorProduct.map_tmul]
 
 variable {G : Type} [CommRing G] [Algebra R G]
 
@@ -130,10 +135,10 @@ theorem theta_bijective :
     intro b y
     funext τ
     have hI : I (b ⊗ₜ y) = y ⊗ₜ ((1 : ℚ_[p]) ⊗ₜ[ℤ_[p]] b) := by
-      simp [I, Algebra.TensorProduct.comm_tmul, Algebra.TensorProduct.cancelBaseChange_symm_tmul]
+      simp [I, Algebra.TensorProduct.cancelBaseChange_symm_tmul]
     have hΘ : ∀ ν : X₀, Θ₀ (y ⊗ₜ ((1 : ℚ_[p]) ⊗ₜ[ℤ_[p]] b)) ν = y * (WithConv.ofConv ν) ((1 : ℚ_[p]) ⊗ₜ[ℤ_[p]] b) := by
       intro ν
-      simp only [Θ₀, AlgHom.coe_restrictScalars', Algebra.TensorProduct.lift_tmul]
+      simp only [Θ₀, Algebra.TensorProduct.lift_tmul]
       rfl
     have hR : ∀ F : X₀ → PadicAlgCl p, Rx F τ = F (s τ) := fun F => rfl
     show ev τ (b ⊗ₜ y) = Rx (Θ₀ (I (b ⊗ₜ y))) τ
@@ -216,7 +221,7 @@ theorem solution
       (σ : PadicAlgCl p →ₐ[ℚ_[p]] PadicAlgCl p).restrictScalars ℤ_[p] with hu
     have hg : g = WithConv.toConv (u.comp f.ofConv) := by
       have : WithConv.ofConv g = u.comp (WithConv.ofConv f) := AlgHom.ext fun x => hfg x
-      simpa using congrArg WithConv.toConv this
+      exact congrArg WithConv.toConv this
     rw [e'_apply, e'_apply, hg, heW_nat (PadicAlgCl p) (PadicAlgCl p) u f]
 
     set φ := (eW (PadicAlgCl p) f).ofConv with hφ

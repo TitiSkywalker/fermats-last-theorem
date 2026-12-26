@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_isOrder_toIntSubmodule_range_comp_includeRight
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem includeRight_injective (O : Type*) [Ring O] [Module.Free ℤ O] :
   have h2 : Function.Injective (TensorProduct.lid ℤ O).symm := (TensorProduct.lid ℤ O).symm.injective
   have heq : ∀ o : O, (Algebra.TensorProduct.includeRight : O →ₐ[ℤ] ℚ ⊗[ℤ] O) o =
       ((Algebra.linearMap ℤ ℚ).rTensor O) ((TensorProduct.lid ℤ O).symm o) := fun o => by
-    simp [Algebra.TensorProduct.includeRight_apply, LinearMap.rTensor_tmul]
+    simp [Algebra.TensorProduct.includeRight_apply]
   intro x y hxy
   rw [heq, heq] at hxy
   exact h2 (h1 hxy)

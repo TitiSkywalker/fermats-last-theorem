@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_Dieudonne_FontaineHodge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_Dieudonne_FontaineHodge
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_exists_algHom_baseChange_eq_of_ker_eq_map_ker_counit
 
 set_option autoImplicit false
@@ -61,7 +67,7 @@ theorem cond_comp {𝒮 : Type w₁} [CommRing 𝒮] [Bialgebra 𝓞 𝒮] {ℛ 
       (qk : k ⊗[𝓞] 𝒮 →ₐ[k] k ⊗[𝓞] ℛ).toRingHom.comp
         (Algebra.TensorProduct.includeRight : 𝒮 →ₐ[𝓞] k ⊗[𝓞] 𝒮).toRingHom := by
     refine RingHom.ext fun s => ?_
-    simp [hqk, Algebra.TensorProduct.includeRight_apply]
+    simp [hqk]
   have hm' : (Deformation.wittHomMap p n qk m : TruncatedWittVector p n (k ⊗[𝓞] ℛ)) ∈
       Deformation.TruncWitt.fontaineKer p n
         (Algebra.TensorProduct.includeRight : ℛ →ₐ[𝓞] k ⊗[𝓞] ℛ).toRingHom := by

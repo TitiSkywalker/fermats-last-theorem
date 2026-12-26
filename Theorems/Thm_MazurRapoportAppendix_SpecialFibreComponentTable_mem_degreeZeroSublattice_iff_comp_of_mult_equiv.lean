@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_MazurRapoportAppendixPicNeronCarriers
-import P2M.Util
-import P2M.Sol.S_MazurRapoportAppendix_SpecialFibreComponentTable_mem_degreeZeroSublattice_iff_comp_of_mult_equiv
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_MazurRapoportAppendixPicNeronCarriers
+public import P2M.Util
+public import P2M.Sol.S_MazurRapoportAppendix_SpecialFibreComponentTable_mem_degreeZeroSublattice_iff_comp_of_mult_equiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

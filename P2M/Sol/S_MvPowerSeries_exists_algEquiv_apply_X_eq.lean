@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_exists_algEquiv_apply_X_eq
 
 set_option autoImplicit false
@@ -200,7 +206,7 @@ theorem coeff_psi_eq_coeff_S (G : MvPowerSeries σ W) (m : ℕ) (e : σ →₀ �
   rw [coeff_psi, S, map_sum]
   refine Finset.sum_subset (Finset.range_mono (Nat.succ_le_succ he)) fun k _ hk' => ?_
   have hk2 : e.degree < k := by
-    simp only [Finset.mem_range, not_lt] at hk'
+    simp only [Finset.mem_range] at hk'
     omega
   exact coeff_iterate_T g hg0 hg1 k G e hk2
 

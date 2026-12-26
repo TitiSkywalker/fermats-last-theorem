@@ -1,37 +1,31 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Theorems.Thm_NumberField_AdelicHaar_exists_lintegral_adelicGLHaar_eq_mul_lintegral_iwasawa
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Mathlib.MeasureTheory.Group.Integral
-import Theorems.Thm_MeasureTheory_norm_integral_mul_cexp_le_two_pow_mul_rpow_neg_of_contDiff_of_hasCompactSupport
-import Theorems.Thm_ContDiff_exists_forall_norm_iteratedDeriv_slice_le_of_isCompact
-import Mathlib.Analysis.Calculus.BumpFunction.Normed
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Theorems.Thm_NumberField_AdelicHaar_exists_lintegral_adelicGLHaar_eq_mul_lintegral_iwasawa
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+public import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+public import Theorems.Thm_MeasureTheory_norm_integral_mul_cexp_le_two_pow_mul_rpow_neg_of_contDiff_of_hasCompactSupport
+public import Theorems.Thm_ContDiff_exists_forall_norm_iteratedDeriv_slice_le_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_norm_iwasawa_integral_axis_add_norm_deriv_le_mul_rpow_neg_archParam_of_isUnitFactorization
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -617,7 +611,7 @@ theorem exists_bound_Iint (w : ℝ) (f₀ : AdelicGL2 (𝓞 F) F → ℂ) (hf₀
     exact mul_le_mul (mul_le_mul h1 h2 (norm_nonneg _) hM0) le_rfl hrest (mul_nonneg hM0 hB0)
   · have h0 : f₀ ((k : AdelicGL2 (𝓞 F) F)⁻¹ * word4 F ((((k, x), u), t'), k')) = 0 := by
       by_contra h; exact hW (mem_Wset_of_ne_zero F f₀ k _ h)
-    simp only [Iint, h0, mul_zero, zero_mul, norm_zero]
+    simp only [Iint, h0, mul_zero, norm_zero]
     rw [Set.indicator_of_notMem hW]
     simp
 
@@ -1937,7 +1931,7 @@ theorem lintegral_G0_eq (W : Set (AdelicGL2 (𝓞 F) F)) (hW : IsCompact W) (φ0
       ENNReal.ofReal ‖φ0 (p.1.1.1.1 : AdelicGL2 (𝓞 F) F)‖ * g ((p.1.1.1.2, p.1.1.2), p.1.2) *
         ENNReal.ofReal ‖ψ0 (p.2 : AdelicGL2 (𝓞 F) F)‖ := by
     intro p
-    simp only [G0, hg]
+    simp only [G0]
     have h1 := Set.indicator_nonneg (s := W) (f := fun _ => (1 : ℝ)) (fun _ _ => zero_le_one) (word3 F p)
     have h2 := (inv_pos.mpr (ideleNorm_pos p.1.2)).le
     rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_mul h1]
@@ -2209,7 +2203,7 @@ theorem ident_T (v : InfinitePlace F) (αm : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ
   have ec : Real.exp ((v.mult : ℝ) * ((w - 1) / 2) * s) = Real.exp ((v.mult : ℝ) * s * ((w - 1) / 2)) := by
     congr 1; ring
   rw [IintJ, Iint_scaleT_delta F v αm hαm hαN μ ν τ hτ w f₀ φ0 ψ0 t s]
-  simp only [scaleT, IintS, kap, Psi, parOf, word3, ZT] at hf0 ⊢
+  simp only [scaleT, IintS, kap, Psi, parOf, ZT] at hf0 ⊢
   rw [hlog, hf0, ec]
   push_cast
   ring
@@ -2239,7 +2233,7 @@ theorem ident_U (v : InfinitePlace F) (αm : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ
   have ec : Real.exp ((v.mult : ℝ) * ((w + 1) / 2) * s) = Real.exp ((v.mult : ℝ) * s * ((w + 1) / 2)) := by
     congr 1; ring
   rw [IintJ, Iint_scaleU_delta F v αm hαm hαN μ ν τ hτ w f₀ φ0 ψ0 t s]
-  simp only [scaleU, IintSU, kap, Psi, parOf, word3, ZU] at hf0 ⊢
+  simp only [scaleU, IintSU, kap, Psi, parOf, ZU] at hf0 ⊢
   rw [hlog, hf0, ec]
   push_cast
   ring
@@ -2566,7 +2560,7 @@ theorem perPlace_T (c : ℝ≥0∞) (hc0 : c ≠ 0) (hc_top : c ≠ ∞)
             by_contra h
             exact hp (mem_W3 F k k' _ s hs h)
           rw [IintJ, Iint_scaleT_delta F v αm hαm hαN μ ν τ hτ w f₀ φ0 ψ0 t s]
-          simp only [IintS, ZT] at h0 ⊢
+          simp only [IintS] at h0 ⊢
           rw [h0]
           simp
         · rw [rho_eq_zero_of_not_mem hs, Complex.ofReal_zero, zero_mul]
@@ -2667,7 +2661,7 @@ theorem perPlace_U (c : ℝ≥0∞) (hc0 : c ≠ 0) (hc_top : c ≠ ∞)
             by_contra h
             exact hp (mem_W3 F k k' _ s hs h)
           rw [IintJ, Iint_scaleU_delta F v αm hαm hαN μ ν τ hτ w f₀ φ0 ψ0 t s]
-          simp only [IintSU, ZU] at h0 ⊢
+          simp only [IintSU] at h0 ⊢
           rw [h0]
           simp
         · rw [rho_eq_zero_of_not_mem hs, Complex.ofReal_zero, zero_mul]
@@ -2864,7 +2858,7 @@ theorem main
     have hD0 : 0 ≤ D t := by
       show 0 ≤ ∑ v : InfinitePlace K, (|t + τμ v| + |t - τν v|)
       exact Finset.sum_nonneg fun v _ => by positivity
-    have hkey : 1 + D t ≤ (2 * (n : ℝ)) * (1 + M) := by nlinarith
+    have hkey : 1 + D t ≤ (2 * (n : ℝ)) * (1 + M) := by linarith
     have hm1 : (1 : ℝ) ≤ (v₀.mult : ℝ) := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (InfinitePlace.mult_pos).ne'
 
     have bT0 := hCT0 v₀ αm hαm hαN μ ν hμ hν hμc hνc (τμ v₀) (hτμ v₀) (φf 0) (ψf 0) hφ0 hψ0 hφfn hψfn t
@@ -2896,7 +2890,7 @@ theorem main
         _ ≤ S * ((2 * (n : ℝ)) ^ N' * (1 + D t) ^ (-(N' : ℝ))) := by
             refine mul_le_mul ?_ hcmp hx0 hS0
             have := hSv v₀; have := hCU0p v₀; have := hCU1p v₀; linarith
-        _ ≤ (2 * (n : ℝ)) ^ N' * (S + 1) * (1 + D t) ^ (-(N' : ℝ)) := by nlinarith [pow_nonneg hnpos.le N']
+        _ ≤ (2 * (n : ℝ)) ^ N' * (S + 1) * (1 + D t) ^ (-(N' : ℝ)) := by linarith [pow_nonneg hnpos.le N']
     ·
       have hMle : M ≤ |t - τν v₀| := max_le hle le_rfl
       have hcmp := rpow_neg_le_of_le_mul (1 + D t) (1 + |(v₀.mult : ℝ) * (τν v₀ - t)|) (2 * (n : ℝ)) hDpos (by positivity)
@@ -2909,7 +2903,7 @@ theorem main
         _ ≤ S * ((2 * (n : ℝ)) ^ N' * (1 + D t) ^ (-(N' : ℝ))) := by
             refine mul_le_mul ?_ hcmp hx0 hS0
             have := hSv v₀; have := hCT0p v₀; have := hCT1p v₀; linarith
-        _ ≤ (2 * (n : ℝ)) ^ N' * (S + 1) * (1 + D t) ^ (-(N' : ℝ)) := by nlinarith [pow_nonneg hnpos.le N']
+        _ ≤ (2 * (n : ℝ)) ^ N' * (S + 1) * (1 + D t) ^ (-(N' : ℝ)) := by linarith [pow_nonneg hnpos.le N']
 
 end Ws31.Unfold
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_forall_norm_iwasawa_integral_axis_add_norm_deriv_le_mul_rpow_neg_archParam_of_isUnitFactorization.Ws31 P2MW.S_AutomorphicForm_exists_forall_norm_iwasawa_integral_axis_add_norm_deriv_le_mul_rpow_neg_archParam_of_isUnitFactorization.Ws31.Unfold"

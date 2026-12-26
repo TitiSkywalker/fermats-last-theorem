@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Ideal_injective_quotient_mk_prod_and_exists_of_factor_eq_of_inf_eq_bot
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_injective_quotient_mk_prod_and_exists_of_factor_eq_of_inf_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_isAffine_of_range_union_range
 
 set_option autoImplicit false
@@ -269,7 +274,7 @@ theorem exists_basicOpen_oneSided {X Z Z' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' �
     · have hz'' : z' ∈ i ⁻¹ᵁ X.basicOpen f := hz'
       rw [Scheme.preimage_basicOpen] at hz''
       have := hCa z'
-      simp only [Set.mem_compl_iff, SetLike.mem_coe] at this
+      simp only [SetLike.mem_coe] at this
       by_contra hU
       exact this hU hz''
   · obtain ⟨w, rfl⟩ := (hcov x).resolve_left hx

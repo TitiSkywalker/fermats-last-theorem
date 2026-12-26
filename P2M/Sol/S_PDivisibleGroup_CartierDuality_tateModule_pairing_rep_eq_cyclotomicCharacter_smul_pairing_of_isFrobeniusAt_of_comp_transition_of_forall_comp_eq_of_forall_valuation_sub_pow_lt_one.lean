@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_CartierDuality
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_TateModule_nonempty_basis_pi_units_and_eq_cyclotomicCharacter_smul_of_forall_apply_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_CartierDuality
+public import Theorems.Thm_TateModule_nonempty_basis_pi_units_and_eq_cyclotomicCharacter_smul_of_forall_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_CartierDuality_tateModule_pairing_rep_eq_cyclotomicCharacter_smul_pairing_of_isFrobeniusAt_of_comp_transition_of_forall_comp_eq_of_forall_valuation_sub_pow_lt_one
 
 set_option autoImplicit false
@@ -392,8 +396,8 @@ theorem solution
   haveI : ∀ i : ℕ, HasEnoughRootsOfUnity (AlgebraicClosure ℚ) (p ^ i) := fun i => inferInstance
   let ι : TateModule p (Additive (AlgebraicClosure ℚ)ˣ) →ₗ[ℤ_[p]] TateModule p (Unit → Additive (AlgebraicClosure ℚ)ˣ) :=
     { toFun := fun z => ⟨fun v _ => (z : ℕ → Additive (AlgebraicClosure ℚ)ˣ) v, fun v =>
-        ⟨funext fun _ => by simpa using TateModule.torsion z v,
-         funext fun _ => by simpa using TateModule.compat z v⟩⟩
+        ⟨funext fun _ => TateModule.torsion z v,
+         funext fun _ => TateModule.compat z v⟩⟩
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
   have hιinj : Function.Injective ι := by

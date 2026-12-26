@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_contDiffOn_upperTriangular_pos_diag_mul_orthogonal_eq
 
 set_option autoImplicit false
@@ -54,7 +60,7 @@ theorem contDiffOn_G : ∀ i : Fin n, ContDiffOn ℝ (⊤ : ℕ∞) (fun A : Fin
       show gramSchmidt ℝ (R n A) i = _
       rw [eq_sub_iff_add_eq]
       have := gramSchmidt_def'' ℝ (R n A) i
-      simp only [RCLike.ofReal_real_eq_id, id_eq] at this
+      simp only [RCLike.ofReal_real_eq_id] at this
       exact this.symm
     rw [hrec]
     apply ((contDiff_R n i).contDiffOn).sub
@@ -148,7 +154,7 @@ theorem algebra (A : Fin n → Fin n → ℝ) (hA : (Matrix.of A).det ≠ 0) :
       rw [hinner] at this
       simp only [Matrix.transpose_apply, Matrix.of_apply, ho]
       rw [this]
-      simp [Fin.rev_inj]
+      simp
     have hcol : (Matrix.of (oF n A)).transpose * Matrix.of (oF n A) = 1 := mul_eq_one_comm.1 hrow
     intro i j
     have := congrFun (congrFun hcol i) j
@@ -159,7 +165,7 @@ theorem algebra (A : Fin n → Fin n → ℝ) (hA : (Matrix.of A).det ≠ 0) :
     have hsum : (∑ j, ⟪Ub j, R n A (Fin.rev i)⟫_ℝ • Ub j) = R n A (Fin.rev i) := Ub.sum_repr' (R n A (Fin.rev i))
     have h2 : (R n A (Fin.rev i)) c = A i c := by rw [R_apply, Fin.rev_rev]
     rw [Fintype.sum_equiv Fin.revPerm (fun j => ⟪R n A (Fin.rev i), Ub (Fin.rev j)⟫_ℝ * Ub (Fin.rev j) c)
-        (fun j => ⟪Ub j, R n A (Fin.rev i)⟫_ℝ * Ub j c) (fun j => by simp [Fin.revPerm_apply, real_inner_comm])]
+        (fun j => ⟪Ub j, R n A (Fin.rev i)⟫_ℝ * Ub j c) (fun j => by simp [real_inner_comm])]
     rw [← h2]
     conv_lhs => rw [← hsum]
     simp

@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archDerivAtComplex_commutator_of_isArchSmoothAtComplex
 
 set_option autoImplicit false
@@ -62,7 +68,7 @@ theorem hasDerivAt_archFlowMatrixComplex_apply (d : ArchDirComplex) (i j : Fin 2
   have e6 : HasDerivAt (fun s : ℝ => (s : ℂ) * I) I 0 := hasDerivAt_ofReal_mul_const I 0
   cases d <;> fin_cases i <;> fin_cases j <;>
     simp only [archFlowMatrixComplex, dirM, splitTorusGL2Complex_coe, unipotentGL2_coe,
-      lowerUnipotentGL2_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      lowerUnipotentGL2_coe, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
     first
       | exact hasDerivAt_const _ _
@@ -80,7 +86,7 @@ theorem archComplexLiftAt_mul_archComplexGLAt {e : Fin 2 → Fin 2 → ℂ}
   rw [archComplexLiftAt_of_det_ne_zero hw h, archComplexLiftAt_of_det_ne_zero hw h', ← map_mul]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 omit hw in
 
@@ -109,7 +115,7 @@ theorem archComplexLiftAt_of_symm_one :
   rw [archComplexLiftAt_of_det_ne_zero hw hdet, ← map_one (archComplexGLAt hw)]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 theorem archComplexGLAt_eq_archComplexLiftAt (M : GL (Fin 2) ℂ) :
     archComplexGLAt hw M = archComplexLiftAt hw (Matrix.of.symm (M : Matrix (Fin 2) (Fin 2) ℂ)) := by
@@ -119,7 +125,7 @@ theorem archComplexGLAt_eq_archComplexLiftAt (M : GL (Fin 2) ℂ) :
   rw [archComplexLiftAt_of_det_ne_zero hw hdet]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 def chart (φ : AdelicGL2 (𝓞 F) F → ℂ) (g : AdelicGL2 (𝓞 F) F) : (Fin 2 → Fin 2 → ℂ) → ℂ :=
   fun e => φ (g * archComplexLiftAt hw e)

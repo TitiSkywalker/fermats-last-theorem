@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_GL2RealKTypeModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_GL2RealKTypeModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isIrreducibleGL2RealKTypeModule_ne_bot_iff_even_sub
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ theorem s_add_half_int_ne_zero (m : ℤ) : s + (m : ℂ) / 2 ≠ 0 := by
   intro h
   have h6 : (2 : ℂ) + 3 * (m : ℂ) = 0 := by
     have := congrArg (fun z : ℂ => 6 * z) h
-    simp only [s, mul_add, mul_zero] at this
+    simp only [s, mul_zero] at this
     linear_combination this
   have hz : ((2 + 3 * m : ℤ) : ℂ) = 0 := by push_cast; exact h6
   have : (2 + 3 * m : ℤ) = 0 := by exact_mod_cast hz
@@ -140,7 +146,7 @@ theorem raise_lower_sub (n : ℤ) (v : ℤ →₀ ℂ) (hv : v ∈ wt e n) :
     rw [h1, h2, ← sub_smul]
     congr 1
     rw [hn]
-    simp only [cE, cL, s]
+    simp only [cE, cL]
     push_cast
     ring
   · simp
@@ -148,7 +154,7 @@ theorem raise_lower_sub (n : ℤ) (v : ℤ →₀ ℂ) (hv : v ∈ wt e n) :
 theorem refl_comp_refl : ε e ∘ₗ ε e = LinearMap.id := by
   apply Finsupp.lhom_ext
   intro j c
-  simp only [LinearMap.comp_apply, LinearMap.id_apply, single_eq_smul_b, map_smul, ε_b]
+  simp only [LinearMap.comp_apply, single_eq_smul_b, map_smul, ε_b]
   congr 2
   ring
 
@@ -225,7 +231,7 @@ theorem infinite_support : {n : ℤ | wt e n ≠ ⊥}.Infinite := by
   have hinj : Function.Injective fun j : ℕ => e + 2 * (j : ℤ) := by
     intro a b hab; simp only at hab; omega
   refine Set.infinite_of_injective_forall_mem hinj fun j => ?_
-  simp only [Set.mem_setOf_eq, wt_ne_bot_iff]
+  simp only [wt_ne_bot_iff]
   exact ⟨j, by ring⟩
 
 theorem eq_zero_of_lower_eq_zero (k : ℤ) (v : ℤ →₀ ℂ) (hv : v ∈ wt e k) (hL : L e v = 0) :

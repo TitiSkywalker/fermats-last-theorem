@@ -1,25 +1,19 @@
-import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.Algebra.CharP.Quotient
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Finsupp.VectorSpace
-import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.LinearAlgebra.StdBasis
-import Mathlib.LinearAlgebra.LinearIndependent.Basic
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.RingTheory.Nakayama
-import Mathlib.RingTheory.OrzechProperty
-import Mathlib.RingTheory.FiniteType
-import Mathlib.RingTheory.LocalRing.Module
-import P2M.Util
+module
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
+public import Mathlib.RingTheory.LocalRing.RingHom.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.Algebra.CharP.Quotient
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.RingTheory.Nakayama
+public import Mathlib.RingTheory.LocalRing.Module
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TW12_exists_groupAlgebra_basis_of_descent
 set_option autoImplicit false
 
@@ -121,7 +115,7 @@ theorem isUnit_one_sub_of_counit_eq_zero {p : ℕ} [Fact p.Prime]
       simp only [Matrix.map_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul,
         map_sub, map_mul, hp0, zero_mul, sub_zero]
       by_cases hij : i = j
-      · subst hij; simp [Matrix.one_apply_eq]
+      · subst hij; simp
       · simp [Matrix.one_apply_ne hij]
     have hdet : IsLocalRing.residue 𝒪 (LinearMap.det f) = 1 := by
       rw [← LinearMap.det_toMatrix b f, RingHom.map_det, hmat, Matrix.det_one]
@@ -139,7 +133,7 @@ theorem isUnit_one_sub_of_counit_eq_zero {p : ℕ} [Fact p.Prime]
     have h3 : (↑u * ↑u⁻¹ : MonoidAlgebra 𝒪 Δ →ₗ[𝒪] MonoidAlgebra 𝒪 Δ) = 1 := u.mul_inv
     calc ((1 : MonoidAlgebra 𝒪 Δ) - z) * ((↑u⁻¹ : MonoidAlgebra 𝒪 Δ →ₗ[𝒪] MonoidAlgebra 𝒪 Δ) 1)
         = f ((↑u⁻¹ : MonoidAlgebra 𝒪 Δ →ₗ[𝒪] MonoidAlgebra 𝒪 Δ) 1) := by
-          rw [hf]; simp [LinearMap.mulLeft_apply]
+          rw [hf]; simp
       _ = (↑u : MonoidAlgebra 𝒪 Δ →ₗ[𝒪] MonoidAlgebra 𝒪 Δ)
             ((↑u⁻¹ : MonoidAlgebra 𝒪 Δ →ₗ[𝒪] MonoidAlgebra 𝒪 Δ) 1) := by rw [hu]
       _ = (↑u * ↑u⁻¹ : MonoidAlgebra 𝒪 Δ →ₗ[𝒪] MonoidAlgebra 𝒪 Δ) 1 := rfl
@@ -308,7 +302,7 @@ theorem solution {𝒪 : Type} [CommRing 𝒪] [IsLocalRing 𝒪]
       map_add' := fun c₁ c₂ => by
         simp only [Pi.add_apply, add_smul, Finset.sum_add_distrib]
       map_smul' := fun a c => by
-        simp only [Pi.smul_apply, RingHom.id_apply, Finset.smul_sum]
+        simp only [RingHom.id_apply, Finset.smul_sum]
         exact Finset.sum_congr rfl fun i _ => smul_assoc a (c i) (b i) }
   have hφ_apply : ∀ c, φ c = ∑ i, c i • b i := fun c => rfl
   have hφsurj : Function.Surjective φ := fun x => by

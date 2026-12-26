@@ -1,11 +1,14 @@
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Theorems.Thm_LanglandsTunnell_CubicInduction_compactPicture_bottom_mem_of_transitionStable_degree_le_two
-import Theorems.Thm_LanglandsTunnell_CubicInduction_compactPicture_eq_zero_of_lowering_eq_zero_of_three_le
-import P2M.Util
+module
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_compactPicture_bottom_mem_of_transitionStable_degree_le_two
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_compactPicture_eq_zero_of_lowering_eq_zero_of_three_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_compactPicture_eq_bot_of_transitionStable_of_bottom_eq_bot
 
 set_option autoImplicit false
@@ -32,7 +35,7 @@ private theorem evenClass_eq_bot {L₂ L₁ M₂ : MvPolynomial (Fin 3) ℂ → 
     · exact hS1
     · by_contra h2
       have h1 : (1 : MvPolynomial (Fin 3) ℂ) ∈ S 0 :=
-        hA (S 0) (S 2) hS0 hS2 (fun p hp => ⟨by simpa using (htrans 2 p hp).1, hsame p hp⟩) (Or.inr h2)
+        hA (S 0) (S 2) hS0 hS2 (fun p hp => ⟨(htrans 2 p hp).1, hsame p hp⟩) (Or.inr h2)
       rw [hbot, Submodule.mem_bot] at h1
       exact one_ne_zero h1
     · refine (Submodule.eq_bot_iff _).2 fun p hp => ?_
@@ -65,7 +68,7 @@ private theorem oddClass_eq_bot {L₂ L₁ : MvPolynomial (Fin 3) ℂ → MvPoly
     · exact hbot
     · by_contra h2
       have h1 : w ∈ S 1 :=
-        hA (S 1) (S 2) hS1 hS2 (fun p hp => by simpa using (htrans 2 p hp).2) (Or.inr h2)
+        hA (S 1) (S 2) hS1 hS2 (fun p hp => (htrans 2 p hp).2) (Or.inr h2)
       rw [hbot, Submodule.mem_bot] at h1
       exact hw h1
     · refine (Submodule.eq_bot_iff _).2 fun p hp => ?_

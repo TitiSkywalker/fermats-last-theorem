@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FibreModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FibreModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_red_surjective
 
 set_option autoImplicit false
@@ -242,7 +248,7 @@ theorem red_surjective (fm : FibreModel N A ℓ k red) : Function.Surjective red
   have hQ0 : Q ≠ 0 := by
     intro h
     have := congrArg (fun q : Polynomial k => q.coeff P'.natDegree) h
-    simp only [hQ, coeff_coeffPoly, Polynomial.coeff_zero] at this
+    simp only [hQ, coeff_coeffPoly] at this
     exact hlc (HahnSeries.coeff_order_eq_zero.mp this)
   have hQc : ∀ i, Q.coeff i ∈ Set.range red := by
     intro i

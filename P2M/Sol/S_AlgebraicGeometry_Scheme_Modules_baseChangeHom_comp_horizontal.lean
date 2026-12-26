@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesBaseChangeHom
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_unit_app_comp_pullbackComp_inv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesBaseChangeHom
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_unit_app_comp_pullbackComp_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_baseChangeHom_comp_horizontal
 
 set_option autoImplicit false
@@ -41,7 +46,7 @@ theorem phE5_inv_app_map_eqToHom_hom_app {Y : Scheme.{u}} {P Q : Y.Modules} (c :
     (e : W₃ = W₁) :
     c.inv.app W₁ ≫ P.presheaf.map (eqToHom e).op ≫ c.hom.app W₃ = Q.presheaf.map (eqToHom e).op := by
   subst e
-  simp [← Scheme.Modules.Hom.comp_app]
+  simp
 
 set_option maxHeartbeats 1600000 in
 theorem _root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_baseChangeHom_comp_horizontal.solution
@@ -70,7 +75,7 @@ theorem _root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_baseChangeHom_comp_horizo
   have s1 : ((pullbackPushforwardAdjunction ψ').unit.app ((pullback ψ).obj ((pushforward π).obj F))).app (ψ ⁻¹ᵁ U) ≫ ((pullback ψ').map (baseChangeHom h₁ F)).app ((ψ' ≫ ψ) ⁻¹ᵁ U) = (baseChangeHom h₁ F).app (ψ ⁻¹ᵁ U) ≫ ((pullbackPushforwardAdjunction ψ').unit.app ((pushforward π').obj ((pullback g').obj F))).app (ψ ⁻¹ᵁ U) := by
     have n := congrArg (fun t => Scheme.Modules.Hom.app t (ψ ⁻¹ᵁ U))
       ((pullbackPushforwardAdjunction ψ').unit.naturality (baseChangeHom h₁ F))
-    simp only [Functor.id_map, Functor.comp_map, Scheme.Modules.Hom.comp_app] at n
+    simp only [Functor.id_map, Functor.comp_map] at n
     exact n.symm
   show _ = ((pullbackPushforwardAdjunction ψ).unit.app ((pushforward π).obj F)).app U ≫ (((pullbackPushforwardAdjunction ψ').unit.app ((pullback ψ).obj ((pushforward π).obj F))).app (ψ ⁻¹ᵁ U) ≫ ((pullback ψ').map (baseChangeHom h₁ F)).app ((ψ' ≫ ψ) ⁻¹ᵁ U)) ≫ (baseChangeHom h₂ ((pullback g').obj F)).app ((ψ' ≫ ψ) ⁻¹ᵁ U) ≫ ((pullbackComp g'' g').hom.app F).app (π'' ⁻¹ᵁ ((ψ' ≫ ψ) ⁻¹ᵁ U))
   erw [s1]

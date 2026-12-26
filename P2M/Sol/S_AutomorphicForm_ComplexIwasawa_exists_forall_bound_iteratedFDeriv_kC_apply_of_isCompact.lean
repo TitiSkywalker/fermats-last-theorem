@@ -1,9 +1,15 @@
-import Definitions.Def_AutomorphicForm_ComplexIwasawa
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ComplexIwasawa
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ComplexIwasawa_exists_forall_bound_iteratedFDeriv_kC_apply_of_isCompact
 
 set_option autoImplicit false
@@ -50,9 +56,9 @@ theorem botNormSqC_pos (hg : g.det ≠ 0) : 0 < botNormSqC g := by
   · exact h
   · exfalso
     have hc : Complex.normSq (g 1 0) = 0 := by
-      nlinarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
+      linarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
     have hd : Complex.normSq (g 1 1) = 0 := by
-      nlinarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
+      linarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
     apply hg
     rw [Matrix.det_fin_two, Complex.normSq_eq_zero.1 hc, Complex.normSq_eq_zero.1 hd,
       mul_zero, mul_zero, sub_zero]
@@ -82,9 +88,9 @@ theorem radC_pos (hg : g.det ≠ 0) (z : ℂ) : 0 < radC g z := by
   · exact h
   · exfalso
     have hP : Complex.normSq (botP g z) = 0 := by
-      nlinarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
+      linarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
     have hQ : Complex.normSq (botQ g z) = 0 := by
-      nlinarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
+      linarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
     have hP0 := Complex.normSq_eq_zero.1 hP
     have hQ0 := Complex.normSq_eq_zero.1 hQ
     rw [botP] at hP0
@@ -702,10 +708,10 @@ theorem affine_of_bounds (hg : g.det ≠ 0)
               mul_le_mul_of_nonneg_right
                 (div_le_self hC1.le (one_le_pow₀ hW1)) (norm_nonneg _)
           _ ≤ (‖c₀‖ + ‖L‖ * ‖centerC g‖ + ‖L‖) * C0 + ‖L‖ * C1 := by
-              nlinarith
+              linarith
     · obtain ⟨k, hk⟩ : ∃ k, n - i = k + 2 := ⟨n - i - 2, by omega⟩
       rw [hk, hq2 k, mul_zero]
-      nlinarith
+      linarith
   calc ∑ i ∈ Finset.range (n + 1), (n.choose i : ℝ)
         * ‖iteratedFDeriv ℝ i (fun w => (radC g w)⁻¹) z‖
         * ‖iteratedFDeriv ℝ (n - i) (fun w : ℂ => c₀ + L w) z‖

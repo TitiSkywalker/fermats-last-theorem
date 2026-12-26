@@ -1,24 +1,29 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_GaloisRep_ModThreeCyclotomic
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_GlobalUnramifiedAt
-import Definitions.Def_Deformations_MatrixRepresentation
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import Theorems.Thm_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_galoisRepModuleEnd_factorsThroughFiniteLevel
-import Theorems.Thm_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel
-import Theorems.Thm_WeierstrassCurve_apply_eq_pow_det_galoisRep_of_pow_eq_one
-import Theorems.Thm_WeierstrassCurve_det_galoisRep_surjOn_inertia
-import Theorems.Thm_WeierstrassCurve_galoisRep_inertia_unipotent_of_isSemistableModel
-import Theorems.Thm_GaloisRep_not_isIrreducible_matrixRepresentation_of_isUnramifiedAt_of_det_eq_modThreeCyclotomicChar
-import Theorems.Thm_Matrix_GeneralLinearGroup_surjective_of_isUnipotent_of_forall_exists_mulVec_ne_smul_of_det_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_GaloisRep_ModThreeCyclotomic
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_GlobalUnramifiedAt
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Definitions.Def_WeierstrassCurve_ReductionMap
+public import Theorems.Thm_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_galoisRepModuleEnd_factorsThroughFiniteLevel
+public import Theorems.Thm_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel
+public import Theorems.Thm_WeierstrassCurve_apply_eq_pow_det_galoisRep_of_pow_eq_one
+public import Theorems.Thm_WeierstrassCurve_det_galoisRep_surjOn_inertia
+public import Theorems.Thm_WeierstrassCurve_galoisRep_inertia_unipotent_of_isSemistableModel
+public import Theorems.Thm_GaloisRep_not_isIrreducible_matrixRepresentation_of_isUnramifiedAt_of_det_eq_modThreeCyclotomicChar
+public import Theorems.Thm_Matrix_GeneralLinearGroup_surjective_of_isUnipotent_of_forall_exists_mulVec_ne_smul_of_det_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FLT_LedgerRows_ledg5_no2_hcurve_continuous
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two FrobeniusEndo.linePencil_apply WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four
@@ -191,7 +196,7 @@ theorem noStableLine (hΔ : W.Δ ≠ 0) (hirr : W.ModRepIsIrreducible 3)
   obtain ⟨x, hxv⟩ : ∃ x : V W, ⇑((basisV W hΔ).repr x) = v :=
     ⟨(basisV W hΔ).equivFun.symm v, by
       have h := (basisV W hΔ).equivFun.apply_symm_apply v
-      simpa [Module.Basis.equivFun_apply] using h⟩
+      simpa using h⟩
   have hx0 : x ≠ 0 := by
     intro h0
     apply hv

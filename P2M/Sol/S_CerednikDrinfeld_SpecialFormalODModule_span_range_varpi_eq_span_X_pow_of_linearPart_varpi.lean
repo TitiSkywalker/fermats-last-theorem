@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_MvFormalGroup_exists_eq_subst_X_pow_of_linearPart_eq_zero
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isODHom_map_iterateFrobenius_comp_X_pow_eq_act_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_MvFormalGroup_exists_eq_subst_X_pow_of_linearPart_eq_zero
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isODHom_map_iterateFrobenius_comp_X_pow_eq_act_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_span_range_varpi_eq_span_X_pow_of_linearPart_varpi
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] MvPowerSeries.kw_coeff_pderiv FormalGroup.nthSeries_zero FormalGroup.evalNSMul_zero
@@ -72,7 +77,7 @@ theorem mem_span_range_X_of_constantCoeff [Fintype σ] {f : MvPowerSeries σ R}
   have h := mem_span_X_image (R := R) (Finset.univ : Finset σ) f (fun d hd => by
     have hd0 : d = 0 := Finsupp.ext fun s => hd s (Finset.mem_univ s)
     rw [hd0, coeff_zero_eq_constantCoeff_apply, hf])
-  simpa [Set.image_univ] using h
+  simpa using h
 
 theorem subst_mem_span_of_constantCoeff [Fintype σ] {τ : Type*} {a : σ → MvPowerSeries τ R}
     (ha : HasSubst a) {f : MvPowerSeries σ R} (hf : constantCoeff f = 0) :
@@ -225,7 +230,7 @@ theorem boxCoeff_surjective : Function.Surjective (boxCoeff k n q) := by
   show (if h : ∀ i, (Finsupp.equivFunOnFinite.symm fun i => (e i : ℕ)) i < q then
       v (fun i => ⟨(Finsupp.equivFunOnFinite.symm fun i => (e i : ℕ)) i, h i⟩) else 0) = v e
   have he : ∀ i, (Finsupp.equivFunOnFinite.symm fun i => (e i : ℕ)) i = (e i : ℕ) := fun i => by
-    simp [Finsupp.equivFunOnFinite]
+    simp
   have hlt : ∀ i, (Finsupp.equivFunOnFinite.symm fun i => (e i : ℕ)) i < q := fun i => by
     rw [he i]; exact (e i).isLt
   rw [dif_pos hlt]
@@ -243,13 +248,13 @@ theorem mem_ker_boxCoeff_iff (f : MvPowerSeries (Fin n) k) :
     have := congrFun h (fun i => ⟨d i, hd i⟩)
     rw [boxCoeff_apply] at this
     have hd' : (Finsupp.equivFunOnFinite.symm fun i => ((⟨d i, hd i⟩ : Fin q) : ℕ)) = d := by
-      ext i; simp [Finsupp.equivFunOnFinite]
+      ext i; simp
     rwa [hd'] at this
   · intro h
     funext e
     rw [boxCoeff_apply]
     refine coeff_eq_zero_of_mem_span_X_pow q h _ fun i => ?_
-    simp [Finsupp.equivFunOnFinite]
+    simp
 
 theorem ker_boxCoeff :
     LinearMap.ker (boxCoeff k n q) =
@@ -363,7 +368,7 @@ theorem contract_mul_expand (a h : MvPowerSeries σ R) :
             rw [Nat.mul_div_cancel' (hdiv i)]
           have hx1 : ∀ i, x.1 i + x.2 i = q * e i := fun i => by
             have := DFunLike.congr_fun hx i
-            simpa using this
+            exact this
           have hle : v ≤ e := fun i => by
             have h1 := hx1 i
             have h2 := hv i
@@ -517,7 +522,7 @@ theorem node_ideal {q : ℕ} [Fact q.Prime] {k : Type u} [Field k] [CharP k q] [
   have hVrk : Module.finrank k (MvPowerSeries (Fin 2) k ⧸ Ideal.span (Set.range V)) = q ^ 2 := by
     have h := hVdeg.2.2 k (RingHom.id k)
     rw [hVmap] at h
-    simpa using h
+    exact h
   have hXrk := NodeIdealM.finrank_quotient_span_X_pow k 2 q
   have hVeq : Ideal.span (Set.range V) =
       Ideal.span (Set.range fun i : Fin 2 => (MvPowerSeries.X i : MvPowerSeries (Fin 2) k) ^ q) :=
@@ -540,7 +545,7 @@ theorem node_ideal {q : ℕ} [Fact q.Prime] {k : Type u} [Field k] [CharP k q] [
   refine le_trans ?_ (le_trans hmap ?_)
   · refine Ideal.span_mono ?_
     rintro _ ⟨i, rfl⟩
-    exact ⟨X i, ⟨i, rfl⟩, by simp [expand_X]⟩
+    exact ⟨X i, ⟨i, rfl⟩, by simp⟩
   · refine Ideal.span_le.mpr ?_
     rintro _ ⟨_, ⟨j, rfl⟩, rfl⟩
     refine Ideal.subset_span ⟨j, ?_⟩
@@ -557,5 +562,4 @@ theorem solution
     (hnode₀ : ∀ m ∈ X₀.toFormalODModule.lieZero j₀, Matrix.mulVecLin (MvFormalGroup.linearPart X₀.varpi) m = 0)
     (hnode₁ : ∀ m ∈ X₀.toFormalODModule.lieOne j₀, Matrix.mulVecLin (MvFormalGroup.linearPart X₀.varpi) m = 0) :
     Ideal.span (Set.range X₀.varpi) =
-      Ideal.span (Set.range fun i : Fin 2 => (MvPowerSeries.X i : MvPowerSeries (Fin 2) k) ^ q) := by
-  exact P2mOSNode.node_ideal X₀ hnode₀ hnode₁
+      Ideal.span (Set.range fun i : Fin 2 => (MvPowerSeries.X i : MvPowerSeries (Fin 2) k) ^ q) := P2mOSNode.node_ideal X₀ hnode₀ hnode₁

@@ -1,7 +1,12 @@
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_GaloisRep_LocalConditions
-import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_forall_frobenius_det_eq
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_forall_frobenius_det_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_HeckeGaloisRepDatum_detIsCyclotomic
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -38,6 +43,6 @@ theorem solution (hp : p.Prime)
 
     rw [LinearMap.det_eq_sign_charpoly_coeff, H.ρ.finrank_eq, hcp]
     ring_nf
-    simp [Polynomial.coeff_X_pow, Polynomial.coeff_C]
+    simp [Polynomial.coeff_X_pow]
 
 end Datum

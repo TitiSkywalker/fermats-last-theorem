@@ -1,13 +1,16 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Theorems.Thm_AutomorphicForm_GL2Real_exists_map_val_centralizer_upperTriangular_eq_smul_map_diag
-import Theorems.Thm_AutomorphicForm_GL2Real_exists_map_val_centralizer_ellipticElt_eq_smul_map_ellipticElt
-import Theorems.Thm_AutomorphicForm_GL2Twisted_exists_isHaarMeasure_eq_smul_map_normSq_det_sq_inv
-import Theorems.Thm_AutomorphicForm_GL2Twisted_map_splitProductChart
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.MeasureTheory.Function.Jacobian
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Theorems.Thm_AutomorphicForm_GL2Real_exists_map_val_centralizer_upperTriangular_eq_smul_map_diag
+public import Theorems.Thm_AutomorphicForm_GL2Real_exists_map_val_centralizer_ellipticElt_eq_smul_map_ellipticElt
+public import Theorems.Thm_AutomorphicForm_GL2Twisted_exists_isHaarMeasure_eq_smul_map_normSq_det_sq_inv
+public import Theorems.Thm_AutomorphicForm_GL2Twisted_map_splitProductChart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Twisted_twistedOrbitalIntegral_eq_twistedSplitTransform_div_and_eq_twistedEllipticTransform_div
 
 set_option autoImplicit false
@@ -218,7 +221,7 @@ private theorem mem_centralizer_upperTriangular_zero_iff (a₁ a₂ : ℝ) (h : 
   · intro hg
     have h01 := hg 0 1
     have h10 := hg 1 0
-    simp [Units.val_mul, hγ, Matrix.mul_apply, Fin.sum_univ_two] at h01 h10
+    simp [hγ, Matrix.mul_apply, Fin.sum_univ_two] at h01 h10
     constructor
     · have h1 : (a₁ - a₂) * (g : Matrix (Fin 2) (Fin 2) ℝ) 0 1 = 0 := by linarith
       exact (mul_eq_zero.1 h1).resolve_left hsub
@@ -334,7 +337,7 @@ private theorem mem_centralizer_ellipticElt_iff (r θ : ℝ) (hr : 0 < r) (hθ :
   · intro hg
     have h00 := hg 0 0
     have h01 := hg 0 1
-    simp [Units.val_mul, hγ, Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
+    simp [hγ, Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
     constructor
     · have h1 : (r * Real.sin θ) *
           ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 1 - (g : Matrix (Fin 2) (Fin 2) ℝ) 0 0) = 0 := by linarith
@@ -357,7 +360,7 @@ private theorem exists_real_rotation_of_mul_eq {M : Matrix (Fin 2) (Fin 2) ℂ} 
   have e01 := congrFun (congrFun hM 0) 1
   have e10 := congrFun (congrFun hM 1) 0
   have e11 := congrFun (congrFun hM 1) 1
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at e00 e01 e10 e11
+  simp [Matrix.mul_apply] at e00 e01 e10 e11
   have r00 := congrArg Complex.re e00
   have i00 := congrArg Complex.im e00
   have r01 := congrArg Complex.re e01
@@ -441,7 +444,7 @@ private theorem twistedCentralizer_eq_map_centralizer_rotation (r θ : ℝ) (hr 
     rw [ridGL_toTensorGL]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, hx.1, hx.2, Complex.conj_ofReal, Complex.ofReal_mul,
+      simp [Matrix.mul_apply, Fin.sum_univ_two, hx.1, hx.2, Complex.ofReal_mul,
         Complex.ofReal_neg] <;> ring
 
 private theorem toTensorGL_mem_detBox_iff (g : GL (Fin 2) ℝ) :
@@ -917,7 +920,7 @@ private theorem polarModel_preimage_detBox :
           · nlinarith [hx.1]
           · have hsq : q.1 * q.1 ≤ Real.exp 1 * Real.exp 1 :=
               mul_le_mul hx.2 hx.2 (by linarith [hx.1]) (by linarith [TwistedTorus.Boxes.one_le_exp_one])
-            nlinarith [hsq]
+            linarith [hsq]
         · exact absurd hq (not_lt.2 hx)
     · rw [dif_neg hq, map_one]
       constructor
@@ -1443,7 +1446,7 @@ private theorem ridGL_glOfℂ (A : Fin 2 → Fin 2 → ℂ) (hA : (Matrix.of A).
   unfold glOfGL
   rw [dif_pos hA]
   ext i j
-  simp [Matrix.GeneralLinearGroup.map_apply, ridE]
+  simp [ridE]
 
 private theorem measurable_densℂ : Measurable densℂ := by
   have h : densℂ = fun A : Fin 2 → Fin 2 → ℂ =>
@@ -2091,7 +2094,7 @@ private theorem val_unitaryElt_mul_conjTranspose (ψ η ξ₁ ξ₂ : ℝ) :
   · simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, Complex.star_def, Matrix.of_apply,
       Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-      Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_mul, map_neg, Complex.conj_ofReal, conj_exp_mul_I,
+      map_mul, map_neg, Complex.conj_ofReal, conj_exp_mul_I,
       conj_exp_neg_mul_I]
     linear_combination (0 : ℂ) * hψ
   · simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, Complex.star_def, Matrix.of_apply,
@@ -2102,8 +2105,7 @@ private theorem val_unitaryElt_mul_conjTranspose (ψ η ξ₁ ξ₂ : ℝ) :
     linear_combination (0 : ℂ) * hψ
   · simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, Complex.star_def, Matrix.of_apply,
       Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-      Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-      Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_mul, map_neg, Complex.conj_ofReal, conj_exp_mul_I,
+      Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_mul, map_neg, Complex.conj_ofReal, conj_exp_mul_I,
       conj_exp_neg_mul_I]
     linear_combination (Complex.exp (ξ₁ * Complex.I) * Complex.exp (-(ξ₁ * Complex.I)) * (Real.cos η : ℂ) ^ 2 +
       Complex.exp (ξ₂ * Complex.I) * Complex.exp (-(ξ₂ * Complex.I)) * (Real.sin η : ℂ) ^ 2) * hψ + ((Real.cos η :
@@ -2125,28 +2127,24 @@ private theorem val_conjEntries_unitaryElt_mul_conjTranspose (ψ η ξ₁ ξ₂ 
   fin_cases i <;> fin_cases j
   · simp only [Matrix.map_apply, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, Complex.star_def,
       Matrix.of_apply, Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-      Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_mul, map_neg, Complex.conj_ofReal, conj_exp_mul_I,
+      Matrix.head_cons, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_mul, map_neg, Complex.conj_ofReal, conj_exp_mul_I,
       conj_exp_neg_mul_I]
     linear_combination (Complex.exp (ξ₁ * Complex.I) * Complex.exp (-(ξ₁ * Complex.I)) * (Real.cos η : ℂ) ^ 2 +
       Complex.exp (ξ₂ * Complex.I) * Complex.exp (-(ξ₂ * Complex.I)) * (Real.sin η : ℂ) ^ 2) * hψ + ((Real.cos η :
       ℂ) ^ 2) * hξ₁ + ((Real.sin η : ℂ) ^ 2) * hξ₂ + (1) * hcs
   · simp only [Matrix.map_apply, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, Complex.star_def,
       Matrix.of_apply, Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-      Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_mul, map_neg, Complex.conj_ofReal, conj_exp_mul_I,
+      Matrix.head_cons, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_mul, map_neg, Complex.conj_ofReal, conj_exp_mul_I,
       conj_exp_neg_mul_I]
     linear_combination (0 : ℂ) * hψ
   · simp only [Matrix.map_apply, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, Complex.star_def,
       Matrix.of_apply, Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-      Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_mul, map_neg, Complex.conj_ofReal, conj_exp_mul_I,
+      Matrix.head_cons, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_mul, map_neg, Complex.conj_ofReal, conj_exp_mul_I,
       conj_exp_neg_mul_I]
     linear_combination (0 : ℂ) * hψ
   · simp only [Matrix.map_apply, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, Complex.star_def,
       Matrix.of_apply, Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-      Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_mul, map_neg, Complex.conj_ofReal, conj_exp_mul_I,
+      Matrix.head_cons, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_mul, map_neg, Complex.conj_ofReal, conj_exp_mul_I,
       conj_exp_neg_mul_I]
     linear_combination (Complex.exp (ξ₁ * Complex.I) * Complex.exp (-(ξ₁ * Complex.I)) * (Real.cos η : ℂ) ^ 2 +
       Complex.exp (ξ₂ * Complex.I) * Complex.exp (-(ξ₂ * Complex.I)) * (Real.sin η : ℂ) ^ 2) * hψ + ((Real.cos η :
@@ -2245,7 +2243,7 @@ private theorem frobSq_twistedEllipticElt_ge (r θ ρ : ℝ) (u : ℂ) (hr : 0 <
   have hinv2 : (ρ * ρ)⁻¹ = ρ⁻¹ * ρ⁻¹ := by rw [mul_inv]
   have hsu : Complex.normSq u * (ρ⁻¹ * ρ) = Complex.normSq u := by rw [hinv, mul_one]
   have hm01 : 2 * (Complex.normSq u * Real.cos θ) ≤ (ρ * ρ)⁻¹ + Complex.normSq u * Complex.normSq u * (ρ * ρ) := by
-    nlinarith [sq_nonneg (ρ⁻¹ - Complex.normSq u * ρ), hsu, hinv2, mul_nonneg hu (sub_nonneg.2 (Real.cos_le_one θ))]
+    linarith [sq_nonneg (ρ⁻¹ - Complex.normSq u * ρ), hsu, hinv2, mul_nonneg hu (sub_nonneg.2 (Real.cos_le_one θ))]
   have hA : 0 ≤ r * (Complex.normSq u * (ρ * ρ)) := mul_nonneg hr.le (mul_nonneg hu (mul_self_nonneg ρ))
   have hB : 0 ≤ r * ((ρ * ρ)⁻¹ + Complex.normSq u * Complex.normSq u * (ρ * ρ) - 2 * (Complex.normSq u * Real.cos
       θ)) :=
@@ -2256,9 +2254,9 @@ private theorem frobSq_twistedEllipticElt_ge (r θ ρ : ℝ) (u : ℂ) (hr : 0 <
   have hrcs : r * (Real.cos θ ^ 2 + Real.sin θ ^ 2) = r := by rw [Real.cos_sq_add_sin_sq, mul_one]
   have hrinv : r * ((ρ * ρ)⁻¹ * (ρ * ρ)) = r := by rw [inv_mul_cancel₀ (mul_ne_zero hρ0 hρ0), mul_one]
   refine ⟨?_, ?_, ?_⟩
-  · nlinarith [hA, hB, hC]
-  · nlinarith [hA, hB, hC]
-  · nlinarith [hsq, hcosr, hrcs, hrinv, hA, hC]
+  · linarith [hA, hB, hC]
+  · linarith [hA, hB, hC]
+  · linarith [hsq, hcosr, hrcs, hrinv, hA, hC]
 
 private def ellipticArray (r θ : ℝ) (w : ℂ) (ρ : ℝ) (u : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![(Real.sqrt r : ℂ) * (-(u * ρ * Complex.exp (-(θ / 2 * Complex.I)))),
@@ -2282,7 +2280,7 @@ private theorem exists_bound_split (φ : GL (Fin 2) ℂ → ℂ) (hφc : HasComp
       Matrix (Fin 2) (Fin 2) ℂ)) ≤ R₀ :=
     hR₀ (Set.mem_image_of_mem _ hmem)
   rw [frobSq_twistedConj, frobSq_twistedSplitElt, Complex.normSq_eq_norm_sq] at hle
-  exact (Real.le_sqrt (norm_nonneg v) (le_max_right R₀ 0)).2 (by nlinarith [h.1, h.2, le_max_left R₀ 0])
+  exact (Real.le_sqrt (norm_nonneg v) (le_max_right R₀ 0)).2 (by linarith [h.1, h.2, le_max_left R₀ 0])
 
 private theorem exists_bound_elliptic (φ : GL (Fin 2) ℂ → ℂ) (hφc : HasCompactSupport φ) (r θ : ℝ) (hr : 0 < r)
     (hθ : Real.sin θ ≠ 0) :
@@ -2316,7 +2314,7 @@ private theorem exists_bound_elliptic (φ : GL (Fin 2) ℂ → ℂ) (hφc : HasC
       _ = ρ := Real.sqrt_sq hρ.le
   refine ⟨hερ, ?_, ?_⟩
   · calc ρ = Real.sqrt (ρ ^ 2) := (Real.sqrt_sq hρ.le).symm
-      _ ≤ Real.sqrt (max R₀ 0 / r) := Real.sqrt_le_sqrt (by rw [le_div_iff₀ hr]; nlinarith [h1, hF])
+      _ ≤ Real.sqrt (max R₀ 0 / r) := Real.sqrt_le_sqrt (by rw [le_div_iff₀ hr]; linarith [h1, hF])
       _ ≤ _ := le_add_of_nonneg_right (Real.sqrt_nonneg _)
   · have hu2 : ‖u‖ ^ 2 ≤ max R₀ 0 / (r * (r * Real.sin θ ^ 2 / (max R₀ 0 + 2 * r))) := by
       rw [le_div_iff₀ (by positivity), ← Complex.normSq_eq_norm_sq]
@@ -5009,7 +5007,7 @@ private theorem fibre_mass (φ : GL (Fin 2) ℂ → ℂ) (r α : ℝ) (hr : 0 < 
     have hpre : T ⁻¹' (Set.Ioi (0 : ℝ) ×ˢ Set.Ioo (0 : ℝ) (2 * Real.pi)) =
         Set.Ioi (0 : ℝ) ×ˢ Set.Ioo (0 : ℝ) (2 * Real.pi) := by
       ext q
-      simp only [Set.mem_preimage, Set.mem_prod, Set.mem_Ioi, Set.mem_Ioo, hT1, hT2]
+      simp only [Set.mem_preimage, Set.mem_prod, Set.mem_Ioi, hT1, hT2]
       constructor
       · rintro ⟨h₁, h₂, h₃⟩
         exact ⟨h₁, by linarith, by linarith⟩

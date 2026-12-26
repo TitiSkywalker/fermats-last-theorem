@@ -1,18 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
-import Theorems.Thm_ModularCurve_UVCrossingModel_const_mem_nonZeroDivisors
-import Theorems.Thm_ModularCurve_UVCrossingModel_U_mem_nonZeroDivisors
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
-import Theorems.Thm_ModularCurve_UVCrossingModel_isRegularLocalRing
-import Theorems.Thm_ModularCurve_UVCrossingModel_ringKrullDim_eq_two
-import Theorems.Thm_ModularCurve_UVCrossingModel_ringKrullDim_le_two
-import Theorems.Thm_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
-import Theorems.Thm_Ideal_finite_setOf_height_eq_one_and_mem
-import Theorems.Thm_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one
-import Theorems.Thm_IsRegularLocalRing_isPrincipal_of_isPrime_of_height_eq_one_of_ringKrullDim_le_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
+public import Theorems.Thm_ModularCurve_UVCrossingModel_const_mem_nonZeroDivisors
+public import Theorems.Thm_ModularCurve_UVCrossingModel_U_mem_nonZeroDivisors
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isRegularLocalRing
+public import Theorems.Thm_ModularCurve_UVCrossingModel_ringKrullDim_le_two
+public import Theorems.Thm_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
+public import Theorems.Thm_Ideal_finite_setOf_height_eq_one_and_mem
+public import Theorems.Thm_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one
+public import Theorems.Thm_IsRegularLocalRing_isPrincipal_of_isPrime_of_height_eq_one_of_ringKrullDim_le_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_eq_unit_mul_U_pow_mul_pow_of_forall_height_eq_one_of_isPrimitiveRoot_mul
 
 set_option autoImplicit false
@@ -223,7 +227,7 @@ theorem sum_monomial_mul_expand_blockPart (n : ℕ) (hn : n ≠ 0) (F : MvPowerS
       ext k
       rw [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
       fin_cases k
-      · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, ev0]; omega
+      · simp only [Fin.zero_eta, Fin.isValue, ev0]; omega
       · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, ev1]; omega
     rw [hq, MvPowerSeries.coeff_expand_smul, coeff_blockPart, he]
   ·
@@ -298,7 +302,7 @@ theorem moduleFinite_modelMap (c' : Fin 2 → W) (hc' : ∀ i, c' i * c i = 1) :
   rw [this]
   refine Submodule.smul_mem _ _ (Submodule.subset_span ?_)
   simp only [S, Finset.coe_image, Finset.coe_product, Finset.coe_range, Set.mem_image,
-    Set.mem_prod, Set.mem_Iio, Prod.exists]
+    Set.mem_prod, Prod.exists]
   exact ⟨i, j, ⟨Finset.mem_range.mp hi, Finset.mem_range.mp hj⟩, rfl⟩
 
 end Generation
@@ -365,7 +369,7 @@ theorem exists_eq_C_mul_add_X_mul_X_mul (π : W) (G : MvPowerSeries (Fin 2) W)
       rcases he with h0 | h1
       · refine ⟨1, e 1, ?_⟩
         ext k; fin_cases k
-        · simp only [Fin.zero_eta, Fin.isValue]; simp [h0]
+        · simp only [Fin.zero_eta]; simp [h0]
         · simp only [Fin.mk_one, Fin.isValue]; simp
       · refine ⟨0, e 0, ?_⟩
         ext k; fin_cases k
@@ -1757,7 +1761,7 @@ theorem descent' (π : W) (m n N : ℕ) (hn : 0 < n) (hN : 0 < N) (hNW : IsUnit 
   have hφu : algebraMap _ (FractionRing (UVCrossingModel W (π ^ m))) (φ u₀') =
       algebraMap _ _ (uR : UVCrossingModel W (π ^ m)) := congrArg _ hu₀'
   rw [Units.val_mkOfMulEqOne, hmain]
-  simp only [map_mul ι, map_pow ι, hιalg]
+  simp only [map_mul ι, hιalg]
   erw [hφu]
   ring
 

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_EisensteinSeries_WeierstrassZeta
-import Theorems.Thm_EisensteinSeries_weierstrassZeta_add_one_and_add_tau_and_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EisensteinSeries_WeierstrassZeta
+public import Theorems.Thm_EisensteinSeries_weierstrassZeta_add_one_and_add_tau_and_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinSeries_eisensteinG1_apply_smul_and_eisensteinG1_add
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ lemma om_smul (γ : SL(2, ℤ)) (v : Fin 2 → ℤ) :
 lemma coe_smul_eq (γ : SL(2, ℤ)) :
     ((γ • τ : ℍ) : ℂ) = (((γ 0 0 : ℤ) : ℂ) * τ + ((γ 0 1 : ℤ) : ℂ)) / denom γ τ := by
   have := om_smul τ γ ![1, 0]
-  simp [om, Matrix.vecMul, Matrix.vec2_dotProduct] at this
+  simp [om, Matrix.vecMul] at this
   exact this
 
 lemma denom_eq (γ : SL(2, ℤ)) :
@@ -68,10 +73,10 @@ theorem eisensteinG1_smul (N : ℕ) (γ : SL(2, ℤ)) (v : Fin 2 → ℤ) :
   have hG := G2_smul τ γ
   have hv0 : (((v ᵥ* (γ : Matrix (Fin 2) (Fin 2) ℤ)) 0 : ℤ) : ℂ) =
       (v 0 : ℂ) * ((γ 0 0 : ℤ) : ℂ) + (v 1 : ℂ) * ((γ 1 0 : ℤ) : ℂ) := by
-    simp [Matrix.vecMul, Matrix.vec2_dotProduct]
+    simp [Matrix.vecMul]
   have hv1 : (((v ᵥ* (γ : Matrix (Fin 2) (Fin 2) ℤ)) 1 : ℤ) : ℂ) =
       (v 0 : ℂ) * ((γ 0 1 : ℤ) : ℂ) + (v 1 : ℂ) * ((γ 1 1 : ℤ) : ℂ) := by
-    simp [Matrix.vecMul, Matrix.vec2_dotProduct]
+    simp [Matrix.vecMul]
   have hR : eisensteinG1 N (v ᵥ* (γ : Matrix (Fin 2) (Fin 2) ℤ)) τ =
       1 / (N : ℂ) * (weierstrassZeta τ (om τ (v ᵥ* (γ : Matrix (Fin 2) (Fin 2) ℤ)) / N) -
         ((((v ᵥ* (γ : Matrix (Fin 2) (Fin 2) ℤ)) 0 : ℤ) : ℂ) * ((τ : ℂ) * G2 τ - 2 * π * I) +

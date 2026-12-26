@@ -1,6 +1,12 @@
-import Definitions.Def_LatticeTreeOrbital
-import P2M.Util
-import P2M.Sol.S_LT_LatticeTree_unitOrbitalCount_ne_zero_of_eisenstein
+module
+public import Definitions.Def_LatticeTreeOrbital
+public import P2M.Util
+public import P2M.Sol.S_LT_LatticeTree_unitOrbitalCount_ne_zero_of_eisenstein
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
 
 set_option autoImplicit false

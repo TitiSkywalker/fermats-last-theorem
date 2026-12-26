@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinSeries_qExpansion_coeff_zero_of_apply_eq_tsum_eisSummand
 
 set_option autoImplicit false
@@ -68,7 +74,7 @@ theorem norm_eisSummand_le_of_mem_verticalStrip {k : ℤ} (hk : 0 ≤ k) (x : Fi
     {A B : ℝ} (hB : 0 < B) {z : ℍ} (hz : z ∈ verticalStrip A B) :
     ‖eisSummand k x z‖ ≤ r ⟨⟨A, B⟩, hB⟩ ^ (-k : ℝ) * ‖x‖ ^ (-k) := by
   have hk' : (0 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
-  simpa only [eisSummand, one_div, ← zpow_neg, norm_zpow, ← Real.rpow_intCast, Int.cast_neg] using
+  simpa only [eisSummand, one_div, norm_zpow, ← Real.rpow_intCast, Int.cast_neg] using
     summand_bound_of_mem_verticalStrip hk' x hB hz
 
 theorem eisSummand_of_apply_zero_eq_zero (k : ℤ) {x : Fin 2 → ℤ} (hx : x 0 = 0) (z : ℍ) :
@@ -178,7 +184,7 @@ theorem qExpansion_coeff_zero_of_apply_eq_tsum_eisSummand
       exact ⟨n, hn⟩
     rw [← (rowZero_injective N v hv).tsum_eq hsupp]
     refine tsum_congr fun n ↦ ?_
-    simp only [g, rowZero_apply_zero, if_true, rowZero_apply_one, zpow_neg, zpow_natCast, one_div]
+    simp only [g, rowZero_apply_zero, rowZero_apply_one, zpow_neg, zpow_natCast, one_div]
     push_cast
     rfl
   · have hg : ∀ x : {x : Fin 2 → ℤ // ((↑) : ℤ → ZMod N) ∘ x = v}, g x = 0 := by

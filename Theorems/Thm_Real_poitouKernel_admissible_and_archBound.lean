@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Real_poitouKernel_admissible_and_archBound
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Real_poitouKernel_admissible_and_archBound
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Real.poitouKernel_admissible_and_archBound :
     let F : ℝ → ℝ := fun x => Real.exp (-(11 / 100) * x ^ 2) / Real.cosh (x / 2)

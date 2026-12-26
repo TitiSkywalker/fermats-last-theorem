@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Theorems.Thm_LocalGL2_iwasawa_decomposition
-import Theorems.Thm_MeasureTheory_integrable_and_integral_mul_mul_eq_of_integral_subgroup_translate_eq_one_of_continuous
-import Theorems.Thm_AutomorphicForm_localHaar_setOf_unipotentGL2_mul_eq_relIndex_and_setIntegral_weight_eq_of_norm_eq_inv
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Theorems.Thm_LocalGL2_iwasawa_decomposition
+public import Theorems.Thm_MeasureTheory_integrable_and_integral_mul_mul_eq_of_integral_subgroup_translate_eq_one_of_continuous
+public import Theorems.Thm_AutomorphicForm_localHaar_setOf_unipotentGL2_mul_eq_relIndex_and_setIntegral_weight_eq_of_norm_eq_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_integral_twistedConj_map_algEquiv_mul_weight_eq_integral_unipotentGL2_of_biInvariant
 
@@ -120,7 +125,7 @@ theorem norm_sub_rep_lt_one {y : v.adicCompletion K} (hy : ‖y‖ ≤ 1) :
   have hres : IsLocalRing.residue (v.adicCompletionIntegers K) (y' - r') = 0 := by
     rw [map_sub, hr', residue_rep, sub_self]
   have := (norm_lt_one_iff_residue_eq_zero K v (y' - r')).2 hres
-  simpa [rep, hy', hr'] using this
+  simpa [rep, hr'] using this
 
 theorem rep_eq_of_norm_sub_lt_one {c c' : kv K v} (h : ‖rep K v c - rep K v c'‖ < 1) : c = c' := by
   set r : v.adicCompletionIntegers K :=
@@ -128,7 +133,7 @@ theorem rep_eq_of_norm_sub_lt_one {c c' : kv K v} (h : ‖rep K v c - rep K v c'
   set r' : v.adicCompletionIntegers K :=
     Function.surjInv (IsLocalRing.residue_surjective (R := v.adicCompletionIntegers K)) c' with hr'
   have h' : ‖((r - r' : v.adicCompletionIntegers K) : v.adicCompletion K)‖ < 1 := by
-    simpa [rep, hr, hr'] using h
+    simpa [rep, hr'] using h
   have h2 := (norm_lt_one_iff_residue_eq_zero K v (r - r')).1 h'
   rw [map_sub, sub_eq_zero, hr, hr', residue_rep, residue_rep] at h2
   exact h2
@@ -136,7 +141,7 @@ theorem rep_eq_of_norm_sub_lt_one {c c' : kv K v} (h : ‖rep K v c - rep K v c'
 theorem norm_lt_one_iff_le_inv (x : v.adicCompletion K) : ‖x‖ < 1 ↔ ‖x‖ ≤ (qv K v)⁻¹ := by
   constructor
   · intro h
-    have := norm_le_zpow_sub_one_of_lt K v (n := 0) (by simpa using h)
+    have := norm_le_zpow_sub_one_of_lt K v (n := 0) (h)
     simpa using this
   · intro h
     exact lt_of_le_of_lt h (inv_lt_one_of_one_lt₀ (one_lt_qv K v))
@@ -231,7 +236,7 @@ private theorem _root_.P2mUnitWeightK.unipotentGL2_mem_iff (y : Kv) : unipotentG
   simp only [mul_one, mul_zero, sub_zero, norm_one]
   constructor
   · rintro ⟨h1, -⟩
-    simpa using h1 0 1
+    exact h1 0 1
   · intro hy
     refine ⟨fun i j => ?_, trivial⟩
     fin_cases i <;> fin_cases j <;> simp [hy]
@@ -250,7 +255,7 @@ theorem diagUnits2_mul_unipotentGL2 (t₁ t₂ : Kvˣ) (y : Kv) :
   apply Units.ext
   simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private theorem _root_.P2mUnitWeightK.unipotentGL2_inv (y : Kv) : (unipotentGL2 y)⁻¹ = unipotentGL2 (-y) := by
   rw [eq_comm, ← mul_eq_one_iff_eq_inv, ← unipotentGL2_add, neg_add_cancel, unipotentGL2_zero]
@@ -263,7 +268,7 @@ theorem coe_unipotent_conj (a b : Kvˣ) (y : Kv) :
   rw [unipotentGL2_inv, Units.val_mul, Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2,
     unipotentGL2_coe, unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> (simp [Matrix.mul_apply, Fin.sum_univ_two]; try ring)
+  fin_cases i <;> fin_cases j <;> (simp [Matrix.mul_apply]; try ring)
 
 theorem unipotent_conj_mem_iff (a b : Kvˣ) (y : Kv) :
     (unipotentGL2 y)⁻¹ * diagUnits2 a b * unipotentGL2 y ∈ localIntegralSet K v ↔
@@ -272,8 +277,8 @@ theorem unipotent_conj_mem_iff (a b : Kvˣ) (y : Kv) :
   simp only [mul_zero, sub_zero, norm_mul]
   constructor
   · rintro ⟨h1, h2⟩
-    have ha : ‖(a : Kv)‖ ≤ 1 := by simpa using h1 0 0
-    have hb : ‖(b : Kv)‖ ≤ 1 := by simpa using h1 1 1
+    have ha : ‖(a : Kv)‖ ≤ 1 := h1 0 0
+    have hb : ‖(b : Kv)‖ ≤ 1 := h1 1 1
     have hy : ‖(a : Kv) - b‖ * ‖y‖ ≤ 1 := by simpa using h1 0 1
     have ha1 : ‖(a : Kv)‖ = 1 := by
       by_contra hne
@@ -282,10 +287,10 @@ theorem unipotent_conj_mem_iff (a b : Kvˣ) (y : Kv) :
   · rintro ⟨ha, hb, hy⟩
     refine ⟨fun i j => ?_, by rw [ha, hb, one_mul]⟩
     fin_cases i <;> fin_cases j
-    · simpa using ha.le
+    · exact ha.le
     · simpa using hy
     · simp
-    · simpa using hb.le
+    · exact hb.le
 
 end Algebra
 
@@ -320,7 +325,7 @@ private theorem _root_.P2mUnitWeightK.iwasawa (x : GL (Fin 2) Kv) :
   apply Units.ext
   rw [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hb10]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hb10]
   rw [mul_comm ((b : Matrix (Fin 2) (Fin 2) Kv) 0 0), mul_assoc, inv_mul_cancel₀ h00, mul_one]
 
 p2m_export "P2mUnitWeightK" "iwasawa"
@@ -391,7 +396,7 @@ theorem U_eq_image (s : ℕ) :
     U K v s = (fun p : Kv × GL (Fin 2) Kv => unipotentGL2 p.1 * p.2) ''
       ({y : Kv | ‖y‖ ≤ qv K v ^ s} ×ˢ localIntegralSet K v) := by
   ext x
-  simp only [U, Set.mem_setOf_eq, Set.mem_image, Set.mem_prod, Prod.exists]
+  simp only [Set.mem_setOf_eq, Set.mem_image, Set.mem_prod, Prod.exists]
   constructor
   · rintro ⟨y, k, hy, hk, rfl⟩; exact ⟨y, k, ⟨hy, hk⟩, rfl⟩
   · rintro ⟨y, k, ⟨hy, hk⟩, rfl⟩; exact ⟨y, k, hy, hk, rfl⟩
@@ -408,7 +413,7 @@ theorem isCompact_U (s : ℕ) : IsCompact (U K v s) := by
 theorem U_eq_iUnion (s : ℕ) :
     U K v s = ⋃ y : {y : Kv // ‖y‖ ≤ qv K v ^ s}, (fun k => unipotentGL2 (y : Kv) * k) '' localIntegralSet K v := by
   ext x
-  simp only [U, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_image, Subtype.exists, exists_prop]
+  simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_image, Subtype.exists, exists_prop]
   constructor
   · rintro ⟨y, k, hy, hk, rfl⟩; exact ⟨y, hy, k, hk, rfl⟩
   · rintro ⟨y, hy, k, hk, rfl⟩; exact ⟨y, k, hy, hk, rfl⟩
@@ -554,8 +559,8 @@ theorem diag_mul_mem_NK_iff (t₁ t₂ : Kvˣ) (y : Kv) {k : GL (Fin 2) Kv} (hk 
     rw [mem_localIntegralSet_iff_norm, hM, Matrix.det_fin_two_of] at hmem
     obtain ⟨h1, hdet⟩ := hmem
     simp only [mul_zero, sub_zero, norm_mul] at hdet
-    have ha : ‖(t₁ : Kv)‖ ≤ 1 := by simpa using h1 0 0
-    have hb : ‖(t₂ : Kv)‖ ≤ 1 := by simpa using h1 1 1
+    have ha : ‖(t₁ : Kv)‖ ≤ 1 := h1 0 0
+    have hb : ‖(t₂ : Kv)‖ ≤ 1 := h1 1 1
     have ha1 : ‖(t₁ : Kv)‖ = 1 := by
       by_contra hne
       exact (mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (lt_of_le_of_ne ha hne) hb).ne hdet
@@ -816,9 +821,9 @@ theorem upper_mem_iff {g : GL (Fin 2) Kv} {A B D : Kv}
   simp only [mul_zero, sub_zero, norm_mul]
   constructor
   · rintro ⟨h1, h2⟩
-    have ha : ‖A‖ ≤ 1 := by simpa using h1 0 0
-    have hb : ‖D‖ ≤ 1 := by simpa using h1 1 1
-    have hy : ‖B‖ ≤ 1 := by simpa using h1 0 1
+    have ha : ‖A‖ ≤ 1 := h1 0 0
+    have hb : ‖D‖ ≤ 1 := h1 1 1
+    have hy : ‖B‖ ≤ 1 := h1 0 1
     have ha1 : ‖A‖ = 1 := by
       by_contra hne
       exact (mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (lt_of_le_of_ne ha hne) hb).ne h2
@@ -826,10 +831,10 @@ theorem upper_mem_iff {g : GL (Fin 2) Kv} {A B D : Kv}
   · rintro ⟨ha, hb, hy⟩
     refine ⟨fun i j => ?_, by rw [ha, hb, one_mul]⟩
     fin_cases i <;> fin_cases j
-    · simpa using ha.le
-    · simpa using hy
+    · exact ha.le
+    · exact hy
     · simp
-    · simpa using hb.le
+    · exact hb.le
 
 theorem unipotentGL2_mem_iff (y : Kv) : unipotentGL2 y ∈ localIntegralSet K v ↔ ‖y‖ ≤ 1 := by
   rw [upper_mem_iff K v (A := 1) (B := y) (D := 1) (unipotentGL2_coe y)]
@@ -862,7 +867,7 @@ theorem mem_centralizer_iff {a b : Kvˣ} (hab : a ≠ b) (t : GL (Fin 2) Kv) :
     simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2] at h'
     have e01 := congrFun (congrFun h' 0) 1
     have e10 := congrFun (congrFun h' 1) 0
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at e01 e10
+    simp [Matrix.mul_apply] at e01 e10
     refine ⟨?_, ?_⟩
     · have : (t : Matrix (Fin 2) (Fin 2) Kv) 0 1 * ((b : Kv) - a) = 0 := by
         rw [mul_sub, sub_eq_zero, e01, mul_comm]
@@ -874,7 +879,7 @@ theorem mem_centralizer_iff {a b : Kvˣ} (hab : a ≠ b) (t : GL (Fin 2) Kv) :
     apply Units.ext
     simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, mul_comm]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h01, h10, mul_comm]
 
 theorem diag_ne_zero_of_offdiag {t : GL (Fin 2) Kv} (h01 : (t : Matrix (Fin 2) (Fin 2) Kv) 0 1 = 0) :
     (t : Matrix (Fin 2) (Fin 2) Kv) 0 0 ≠ 0 ∧ (t : Matrix (Fin 2) (Fin 2) Kv) 1 1 ≠ 0 := by
@@ -901,7 +906,7 @@ theorem diagUnits2_mul_unipotentGL2 (t₁ t₂ : Kvˣ) (y : Kv) :
   apply Units.ext
   simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem unipotentGL2_inv (y : Kv) : (unipotentGL2 y)⁻¹ = unipotentGL2 (-y) := by
   rw [eq_comm, ← mul_eq_one_iff_eq_inv, ← unipotentGL2_add, neg_add_cancel, unipotentGL2_zero]
@@ -924,7 +929,7 @@ theorem coe_unipotent_twist_conj (A D : Kvˣ) (y y' : Kv) :
   rw [unipotentGL2_inv, Units.val_mul, Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2,
     unipotentGL2_coe, unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> (simp [Matrix.mul_apply, Fin.sum_univ_two]; try ring)
+  fin_cases i <;> fin_cases j <;> (simp [Matrix.mul_apply]; try ring)
 
 theorem map_diagUnits2 {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (s t : Rˣ) :
     Matrix.GeneralLinearGroup.map f (diagUnits2 s t) =
@@ -973,7 +978,7 @@ theorem iwasawa (x : GL (Fin 2) Kv) :
   apply Units.ext
   rw [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hb10]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hb10]
   rw [mul_comm ((b : Matrix (Fin 2) (Fin 2) Kv) 0 0), mul_assoc, inv_mul_cancel₀ h00, mul_one]
 
 end Iwasawa
@@ -1040,7 +1045,7 @@ theorem weight_diagUnits2_mul (t₁ t₂ : Fˣ) (x : GL (Fin 2) F) :
       (t₁ : F) * (x : Matrix (Fin 2) (Fin 2) F) 0 1 * ((t₂ : F) * (x : Matrix (Fin 2) (Fin 2) F) 1 0) =
       (t₁ : F) * (t₂ : F) * (x : Matrix (Fin 2) (Fin 2) F).det := by
     rw [Matrix.det_fin_two]; ring
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, norm_mul]
   rw [hdet, norm_mul, norm_mul, ← mul_max_of_nonneg _ _ h1.le, ← mul_max_of_nonneg _ _ h2.le]
   field_simp
@@ -1330,7 +1335,7 @@ theorem isOpen_V (s : ℕ) : IsOpen (V K v Λ π s) := by
   have hV : V K v Λ π s = ⋃ y ∈ {y : Kv | y ∈ Λ ∧ π ^ s * y ∈ v.adicCompletionIntegers K},
       (fun k => unipotentGL2 y * k) '' localIntegralSet K v := by
     ext x
-    simp only [V, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_image, exists_prop]
+    simp only [V, Set.mem_iUnion, Set.mem_image, exists_prop]
     constructor
     · rintro ⟨y, k, hy, hk, rfl⟩; exact ⟨y, hy, k, hk, rfl⟩
     · rintro ⟨y, hy, k, hk, rfl⟩; exact ⟨y, k, hy, hk, rfl⟩
@@ -1448,7 +1453,7 @@ theorem torus_comm {a b : Kvˣ} (hab : a ≠ b) {α β : Lwˣ} (hT : TorusHyp K 
   change ((s : GL (Fin 2) Lw) : Matrix (Fin 2) (Fin 2) Lw) * ((t : GL (Fin 2) Lw) : Matrix (Fin 2) (Fin 2) Lw) =
     ((t : GL (Fin 2) Lw) : Matrix (Fin 2) (Fin 2) Lw) * ((s : GL (Fin 2) Lw) : Matrix (Fin 2) (Fin 2) Lw)
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, s01, s10, t01, t10, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, s01, s10, t01, t10, mul_comm]
 
 theorem weight_torus_mul {a b : Kvˣ} (hab : a ≠ b) {α β : Lwˣ} (hT : TorusHyp K L v w θ a b α β)
     (t : sigmaCentralizer θG (diagUnits2 α β)) (x : GL (Fin 2) Lw) :
@@ -1917,10 +1922,10 @@ theorem conj_unipotent (α β : Lwˣ) (y : Lw) :
       diagUnits2 α β * unipotentGL2 (θ y - ((β * α⁻¹ : Lwˣ) : Lw) * y) := by
   rw [P2mInertUnitE2.unipotentGL2_inv L w.1 y]
   apply Units.ext
-  simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, unipotentGL2_coe, Units.val_inv_eq_inv_val]
+  simp only [Units.val_mul, unipotentGL2_coe, Units.val_inv_eq_inv_val]
   have hα : (α : Lw) ≠ 0 := α.ne_zero
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp <;> ring
 
 theorem unipotentGL2_mem_sigmaCentralizer_iff (α β : Lwˣ) (y : Lw) :
     unipotentGL2 y ∈ sigmaCentralizer θG (diagUnits2 α β) ↔ θ y = ((β * α⁻¹ : Lwˣ) : Lw) * y := by
@@ -1930,7 +1935,7 @@ theorem unipotentGL2_mem_sigmaCentralizer_iff (α β : Lwˣ) (y : Lw) :
   constructor
   · intro h
     have h01 := congrArg (fun g : GL (Fin 2) Lw => (g : Matrix (Fin 2) (Fin 2) Lw) 0 1) h
-    simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, unipotentGL2_coe, Matrix.mul_apply,
+    simp only [Units.val_mul, unipotentGL2_coe, Matrix.mul_apply,
       Fin.sum_univ_two] at h01
     simp at h01
     have key : (α : Lw) * θ y = β * y := by linear_combination (-1 : Lw) * h01
@@ -1943,7 +1948,7 @@ theorem unipotentGL2_mem_sigmaCentralizer_iff (α β : Lwˣ) (y : Lw) :
     simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, unipotentGL2_coe]
     rw [Units.val_mul, Units.val_inv_eq_inv_val] at h
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
     rw [h]; field_simp; ring
 
 theorem theta_sub_ne_zero {a b : Kvˣ} (hab : a ≠ b) {α β : Lwˣ} (hT : TorusHyp K L v w θ a b α β)
@@ -1953,7 +1958,7 @@ theorem theta_sub_ne_zero {a b : Kvˣ} (hab : a ≠ b) {α β : Lwˣ} (hT : Toru
     (unipotentGL2_mem_sigmaCentralizer_iff K L v w θ α β y).2 (sub_eq_zero.1 h)
   obtain ⟨t₁, t₂, ht⟩ := (mem_torus_iff K L v w θ hab hT _).1 hmem
   have h01 := congrArg (fun g : GL (Fin 2) Lw => (g : Matrix (Fin 2) (Fin 2) Lw) 0 1) ht
-  simp only [unipotentGL2_coe, LanglandsTunnell.CubicInduction.coe_diagUnits2] at h01
+  simp only [LanglandsTunnell.CubicInduction.coe_diagUnits2] at h01
   simp at h01
   exact hy h01
 
@@ -2177,7 +2182,7 @@ theorem exists_profile_bound (hw : Ideal.ramificationIdx' (HeightOneSpectrum.und
 
   have hentry : ((diagUnits2 (t₁⁻¹ * α * θU t₁) (t₂⁻¹ * β * θU t₂) * unipotentGL2 z' : GL (Fin 2) Lw) :
       Matrix (Fin 2) (Fin 2) Lw) 0 1 = ((t₁⁻¹ * α * θU t₁ : Lwˣ) : Lw) * z' := by
-    simp [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, unipotentGL2_coe, Matrix.mul_apply,
+    simp [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.mul_apply,
       Fin.sum_univ_two]
   have h1 := hR _ (subset_tsupport _ hne)
   rw [hentry, norm_mul, norm_coe_twistUnit K L v w θ hw] at h1
@@ -2446,7 +2451,7 @@ theorem main
   have hHG : ∀ (y : w.1.adicCompletion L) (k : GL (Fin 2) (w.1.adicCompletion L)), k ∈ localIntegralSet L w.1 →
       F (unipotentGL2 y * k) * ((LocalWeight.weight (unipotentGL2 y * k) : ℝ) : ℂ) = G y := by
     intro y k hk
-    simp only [hF, hG]
+    simp only [hF]
     have h11 : (diagUnits2 1 1 : GL (Fin 2) (w.1.adicCompletion L)) = 1 := by
       apply Units.ext
       rw [LanglandsTunnell.CubicInduction.coe_diagUnits2]

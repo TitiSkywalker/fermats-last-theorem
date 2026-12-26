@@ -1,14 +1,15 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Theorems.Thm_AutomorphicForm_WhittakerModel_forall_mem_span_sub_unipotent_of_forall_diagOne_eq_zero_of_irreducible_of_admissible
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_setIntegral_translate_eq_mul_sum_linearMap_of_admissible
-import Theorems.Thm_Matrix_GeneralLinearGroup_exists_eq_mul_diagonal_natCast_pow_mul_of_forall_mem_adicCompletionIntegers
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_forall_mem_span_sub_unipotent_of_forall_diagOne_eq_zero_of_irreducible_of_admissible
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_setIntegral_translate_eq_mul_sum_linearMap_of_admissible
+public import Theorems.Thm_Matrix_GeneralLinearGroup_exists_eq_mul_diagonal_natCast_pow_mul_of_forall_mem_adicCompletionIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_isCompact_forall_setIntegral_translate_ne_zero_of_cuspidal
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul
@@ -64,7 +65,7 @@ theorem law_of_mem_span (f : H → ℂ) (a : H) (χ : ℂ) (hf : ∀ g : H, f (a
       rw [mul_assoc, hf]
   | zero => intro g; simp
   | add W₁ W₂ _ _ h₁ h₂ => intro g; simp only [Pi.add_apply, h₁ g, h₂ g]; ring
-  | smul c W _ h₁ => intro g; simp only [Pi.smul_apply, smul_eq_mul, h₁ g]; ring
+  | smul c W _ h₁ => intro g; simp only [Pi.smul_apply, h₁ g]; ring
 
 variable [TopologicalSpace H] [ContinuousMul H]
 
@@ -81,8 +82,7 @@ theorem exists_open_stabilizer_of_mem_span (f : H → ℂ) (K : Subgroup H) (hK 
         have hset : ((K.comap (MulAut.conj h⁻¹).toMonoidHom : Subgroup H) : Set H) =
             (fun k : H => h⁻¹ * k * h⁻¹⁻¹) ⁻¹' (K : Set H) := by
           ext k
-          simp only [Subgroup.coe_comap, Set.mem_preimage, MulEquiv.coe_toMonoidHom, MulAut.conj_apply,
-            SetLike.mem_coe]
+          simp only [Subgroup.coe_comap, Set.mem_preimage, MulEquiv.coe_toMonoidHom, MulAut.conj_apply]
         rw [hset]
         exact hK.preimage hc
       · intro k hk g
@@ -216,7 +216,7 @@ theorem diagZ_mul_unipotent (π : F) (hπ : π ≠ 0) (m : ℤ) (t : F) :
     diagZ π hπ m * unipotent t = unipotent (π ^ m * t) * diagZ π hπ m := by
   apply Units.ext
   change (!![π ^ m, 0; 0, 1] : M2) * !![1, t; 0, 1] = !![1, π ^ m * t; 0, 1] * !![π ^ m, 0; 0, 1]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem diagZ_eq_scalar_mul_conj (π : F) (hπ : π ≠ 0) (m : ℤ) :
     diagZ π hπ m = Matrix.GeneralLinearGroup.scalar (Fin 2) ((Units.mk0 π hπ) ^ m) * (w0 p * diagZ π hπ (-m) * (w0 p)⁻¹) := by
@@ -225,7 +225,7 @@ theorem diagZ_eq_scalar_mul_conj (π : F) (hπ : π ≠ 0) (m : ℤ) :
   rw [Units.val_mul, Units.val_mul, Units.val_mul, hw]
   change (!![π ^ m, 0; 0, 1] : M2) = Matrix.scalar (Fin 2) (((Units.mk0 π hπ) ^ m : Fˣ) : F) * (!![0, 1; 1, 0] * !![π ^ (-m), 0; 0, 1] * !![0, 1; 1, 0])
   rw [Units.val_zpow_eq_zpow_val, Units.val_mk0]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar, zpow_neg, hπ, zpow_ne_zero]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, zpow_neg, hπ, zpow_ne_zero]
 
 theorem unipotent_coe (x : F) : ((unipotent x : G) : M2) = !![1, x; 0, 1] := rfl
 
@@ -237,7 +237,7 @@ theorem unipotent_zero : (unipotent (0 : F) : G) = 1 := by
 theorem unipotent_mul_unipotent_neg (x : F) : (unipotent x : G) * unipotent (-x) = 1 := by
   apply Units.ext
   rw [Units.val_mul, unipotent_coe, unipotent_coe, Units.val_one]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem unipotent_inv (x : F) : (unipotent x : G)⁻¹ = unipotent (-x) :=
   inv_eq_of_mul_eq_one_right (unipotent_mul_unipotent_neg p x)
@@ -249,7 +249,7 @@ theorem continuous_unipotent : Continuous fun x : F => (unipotent x : G) := by
     refine continuous_matrix ?_
     intro i j; fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · show Continuous fun x : F => (((unipotent x : G)⁻¹ : G) : M2)
-    simp only [unipotent_inv, unipotent_coe]
+    simp only [unipotent_inv]
     refine continuous_matrix ?_
     intro i j; fin_cases i <;> fin_cases j <;> simp <;> fun_prop
 
@@ -315,7 +315,7 @@ theorem decay_neg (θ₀ : Fˣ →* ℂˣ) (w₂base : G → ℂ)
     have hc : Continuous fun k : G => w0 p * k * (w0 p)⁻¹ := (continuous_const.mul continuous_id).mul continuous_const
     have hset : (U' : Set G) = (fun k : G => w0 p * k * (w0 p)⁻¹) ⁻¹' (U : Set G) := by
       ext k
-      simp only [hU'def, Subgroup.coe_comap, Set.mem_preimage, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, SetLike.mem_coe]
+      simp only [hU'def, Subgroup.coe_comap, Set.mem_preimage, MulEquiv.coe_toMonoidHom, MulAut.conj_apply]
     rw [hset]; exact hU.preimage hc
   set L' : (G → ℂ) →ₗ[ℂ] ℂ := L.comp (rho p (w0 p)) with hL'def
   have hL' : ∀ k ∈ U', ∀ u ∈ V p w₂base, L' (rho p k u) = L' u := by
@@ -409,7 +409,7 @@ theorem exists_scalar_mul_eq_cartan {ℓ : ℕ} (hℓ : ℓ.Prime) (hv : ((ℓ :
     have hpow : ((ℓ : ℕ) : F) ^ e₂ * ((ℓ : ℕ) : F) ^ ((e₁ : ℤ) - (e₂ : ℤ)) = ((ℓ : ℕ) : F) ^ e₁ := by
       rw [← zpow_natCast (((ℓ : ℕ) : F)) e₂, ← zpow_add₀ hL0, add_sub_cancel, zpow_natCast]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, hpow]
+    fin_cases i <;> fin_cases j <;> simp [hpow]
   have hrhs : (((k₁ * diagZ ((ℓ : ℕ) : F) hL0 ((e₁ : ℤ) - (e₂ : ℤ)) * k₂ : G)) : M2) =
       (k₁ : M2) * ((diagZ ((ℓ : ℕ) : F) hL0 ((e₁ : ℤ) - (e₂ : ℤ)) : G) : M2) * (k₂ : M2) := by
     rw [Units.val_mul, Units.val_mul]
@@ -431,7 +431,7 @@ theorem isCompact_box {ℓ : ℕ} (hℓ : ℓ.Prime) (M : ℕ) :
             ((AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤ : Subgroup G) : Set G)) := by
     ext g
     simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_image, Set.mem_prod, Finset.mem_Icc, exists_prop,
-      SetLike.mem_coe, Prod.exists]
+      Prod.exists]
     constructor
     · rintro ⟨k₁, hk₁, k₂, hk₂, m, hm, rfl⟩
       exact ⟨m, abs_le.mp hm, k₁, k₂, ⟨hk₁, hk₂⟩, rfl⟩
@@ -468,7 +468,7 @@ theorem core (θ₀ : Fˣ →* ℂˣ) (N : Ideal (𝓞 ℚ)) (hN : N ≠ ⊥) (w
       have hc : Continuous fun k : G => r₁ * k * r₁⁻¹ := (continuous_const.mul continuous_id).mul continuous_const
       have hset : (U₁ : Set G) = (fun k : G => r₁ * k * r₁⁻¹) ⁻¹' (Ω : Set G) := by
         ext k
-        simp only [hU₁def, Subgroup.coe_comap, Set.mem_preimage, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, SetLike.mem_coe]
+        simp only [hU₁def, Subgroup.coe_comap, Set.mem_preimage, MulEquiv.coe_toMonoidHom, MulAut.conj_apply]
       rw [hset]; exact hΩo.preimage hc
     set L₁ : (G → ℂ) →ₗ[ℂ] ℂ := L.comp (rho p r₁) with hL₁def
     have hL₁ : ∀ k ∈ U₁, ∀ u ∈ V p w₂base, L₁ (rho p k u) = L₁ u := by
@@ -508,7 +508,7 @@ theorem core (θ₀ : Fˣ →* ℂˣ) (N : Ideal (𝓞 ℚ)) (hN : N ≠ ⊥) (w
     have h1 : Mf r₁ r₂ ≤ M := by
       have hmem : (r₁, r₂) ∈ R₁ ×ˢ R₂ := Finset.mem_product.2 ⟨hr₁, hr₂⟩
       have := Finset.le_sup (f := fun q : G × G => Mf q.1 q.2) hmem
-      simpa only [hMdef] using this
+      simpa only using this
     have h2 : (M : ℤ) < |m| := lt_of_not_ge hbig
     exact le_trans (by exact_mod_cast h1) h2.le
   have hzero := hMf r₁ r₂ m hMle

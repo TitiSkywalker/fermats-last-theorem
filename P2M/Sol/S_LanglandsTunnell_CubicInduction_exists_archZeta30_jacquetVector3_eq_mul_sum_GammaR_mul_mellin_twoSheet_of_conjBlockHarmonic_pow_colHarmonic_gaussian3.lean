@@ -1,16 +1,19 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
 
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Theorems.Thm_LanglandsTunnell_integral_exp_neg_pi_sq_mul_ofReal_add_I_mul_pow_eq_hermite_sum
-import Theorems.Thm_LanglandsTunnell_hermite_fourfold_twoSheet_reflection_eq_sum_filter
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integrable_and_setIntegral_twoSheet_torusMonomial_eq_mul_GammaR_mul_mellin_of_archDatumR
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_archZeta30_jacquetVector3_eq_mul_integral_twoSheet_hermiteBracket_of_conjBlockHarmonic_pow_colHarmonic_gaussian3
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_integral_exp_neg_pi_sq_mul_ofReal_add_I_mul_pow_eq_hermite_sum
+public import Theorems.Thm_LanglandsTunnell_hermite_fourfold_twoSheet_reflection_eq_sum_filter
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integrable_and_setIntegral_twoSheet_torusMonomial_eq_mul_GammaR_mul_mellin_of_archDatumR
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_archZeta30_jacquetVector3_eq_mul_integral_twoSheet_hermiteBracket_of_conjBlockHarmonic_pow_colHarmonic_gaussian3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_archZeta30_jacquetVector3_eq_mul_sum_GammaR_mul_mellin_twoSheet_of_conjBlockHarmonic_pow_colHarmonic_gaussian3
 attribute [-simp] LanglandsTunnell.CubicLambda.ResolventDatum.s3.injEq LanglandsTunnell.CubicLambda.ResolventDatum.s3.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.injEq
 
@@ -97,8 +100,8 @@ theorem solution
     refine ⟨σ₀, fun s hs => ?_⟩
     obtain ⟨h1, h2, h3⟩ := h s hs
     refine ⟨?_, h2, ?_⟩
-    · simpa only [hF, hmono, mul_assoc] using h1
-    · simpa only [hF, hmono, mul_assoc] using h3
+    · simpa only [hF, hmono] using h1
+    · simpa only [hF, hmono] using h3
   choose σT hσT using hc4
 
   obtain ⟨σ₃, hc3⟩ := LanglandsTunnell.CubicInduction.exists_archZeta30_jacquetVector3_eq_mul_integral_twoSheet_hermiteBracket_of_conjBlockHarmonic_pow_colHarmonic_gaussian3
@@ -137,7 +140,7 @@ theorem solution
     rw [h2]
     congr 1
     refine Finset.sum_congr rfl fun T _ => ?_
-    simp only [hcT, hmono, hεT]
+    simp only [hcT, hmono]
     push_cast
     ring
 
@@ -173,7 +176,7 @@ theorem solution
     rw [← integral_const_mul]
     refine setIntegral_congr_fun measurableSet_Ioi fun y₂ _ => ?_
     rw [hbr y y₁ y₂]
-    simp only [hfull, hterm, hF, Finset.mul_sum]
+    simp only [hfull, hF, Finset.mul_sum]
     refine Finset.sum_congr rfl fun T _ => ?_
     ring
   rw [hL]

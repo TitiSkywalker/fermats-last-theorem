@@ -1,22 +1,23 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_ReductionFunctor
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
-import Theorems.Thm_CuspForm_exists_linearEquiv_gamma_inf_gamma0_gammaH_slash_heckeDiagMatrix_and_periodOf_eq
-import Theorems.Thm_CuspForm_heckeTLinH_heckeULinH_diamondLinH_comm
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_apply_mul_padicToAdelic_diagOne_mul_eq_slash_inv_slash_of_component
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_eq_zero_of_forall_apply_mul_padicToAdelic_diagOne_eq_zero_of_mem_span_of_mem_fixedSubmodule
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_exists_cuspForm_gamma_inf_gamma0_apply_mul_padicToAdelic_diagOne_eq_slash_of_mem_span_of_mem_fixedSubmodule
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_heckeTLinH_eq_qCoeff_smul_of_components_of_isNewform
-import Theorems.Thm_CuspForm_stableD
-import Theorems.Thm_ModularCurve_FullLevel_exists_injective_cuspForm_dual_baseChange_tateModule_jacComp_comm
-import Theorems.Thm_ModularCurve_periodMapOf_apply_eq_periodOf
-import Theorems.Thm_ModularCurve_periodMapOf_gammaH_eq_comp_of_coe_eq_slash
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_ReductionFunctor
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
+public import Theorems.Thm_CuspForm_exists_linearEquiv_gamma_inf_gamma0_gammaH_slash_heckeDiagMatrix_and_periodOf_eq
+public import Theorems.Thm_CuspForm_heckeTLinH_heckeULinH_diamondLinH_comm
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_apply_mul_padicToAdelic_diagOne_mul_eq_slash_inv_slash_of_component
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_eq_zero_of_forall_apply_mul_padicToAdelic_diagOne_eq_zero_of_mem_span_of_mem_fixedSubmodule
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_exists_cuspForm_gamma_inf_gamma0_apply_mul_padicToAdelic_diagOne_eq_slash_of_mem_span_of_mem_fixedSubmodule
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_heckeTLinH_eq_qCoeff_smul_of_components_of_isNewform
+public import Theorems.Thm_ModularCurve_FullLevel_exists_injective_cuspForm_dual_baseChange_tateModule_jacComp_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_injective_dual_baseChange_tateModule_jac_of_isNewform_of_range_eq_span
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 Ihara.instGroupIharaAmalgam HeckeIntegralSeam.finite_padicInt_quotient_span_p AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField
 attribute [-instance] AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 HeckeEis.instFiniteIndexHeckeUpper HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par
@@ -141,11 +142,11 @@ def archMat (g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) : Matrix (Fin 2) 
 
 theorem mapMatrix_arch_archMat (g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) :
     (adeleArch R K).mapMatrix (archMat R K g) = g := by
-  ext i j; simp [archMat, RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply]
+  ext i j; simp [archMat, RingHom.mapMatrix_apply, adeleArch_apply]
 
 theorem mapMatrix_fin_archMat (g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) :
     (adeleFin R K).mapMatrix (archMat R K g) = 1 := by
-  ext i j; simp [archMat, RingHom.mapMatrix_apply, Matrix.map_apply, adeleFin_apply]
+  ext i j; simp [archMat, RingHom.mapMatrix_apply, adeleFin_apply]
 
 theorem archMat_one : archMat R K 1 = 1 :=
   matrix_eq_of_mapMatrix_arch_fin_eq R K (by rw [mapMatrix_arch_archMat, map_one]) (by rw [mapMatrix_fin_archMat, map_one])
@@ -227,7 +228,7 @@ p2m_export "Ws41.E4" "toGL"
     (toGL x y hy : GL (Fin 2) ℝ) i j = !![y, x; 0, 1] i j := rfl
 
 theorem toGL_det (x y : ℝ) (hy : 0 < y) : (toGL x y hy).det.val = y := by
-  simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two]
+  simp [Matrix.det_fin_two]
 
 theorem toGL_mem_glpos (x y : ℝ) (hy : 0 < y) : toGL x y hy ∈ Matrix.GLPos (Fin 2) ℝ := by
   rw [Matrix.mem_glpos, toGL_det]; exact hy
@@ -237,7 +238,7 @@ theorem toGL_smul_I (τ : ℍ) : toGL τ.re τ.im τ.im_pos • UpperHalfPlane.I
   rw [coe_smul_of_det_pos (by rw [toGL_det]; exact τ.im_pos)]
   simp only [num, denom, toGL_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val', UpperHalfPlane.coe_I,
-    Complex.ofReal_zero, zero_mul, Complex.ofReal_one, zero_add, div_one]
+    Complex.ofReal_zero, zero_mul, zero_add, div_one]
   apply Complex.ext <;> simp
 
 theorem slash_toGL_apply_I {k : ℤ} (F : ℍ → ℂ) (τ : ℍ) :
@@ -342,7 +343,7 @@ abbrev diagZ (u : ℤ_[q]ˣ) : GL (Fin 2) ℤ_[q] := NumberField.AdelicLevel.dia
 theorem map_diagZ (u : ℤ_[q]ˣ) :
     Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := q)) (diagZ q u) = dQ q u := by
   ext i j
-  simp only [Matrix.GeneralLinearGroup.map_apply, NumberField.AdelicLevel.diagOne_coe_apply, diagZ, dQ]
+  simp only [Matrix.GeneralLinearGroup.map_apply, NumberField.AdelicLevel.diagOne_coe_apply, dQ]
   fin_cases i <;> fin_cases j <;> simp
 
 theorem map_toZMod_diagZ (u : ℤ_[q]ˣ) :
@@ -383,7 +384,7 @@ theorem dQ_mem_gl2CongruenceSubgroup_one {w : ℤ_[q]ˣ} (hw : PadicInt.toZMod (
   rw [← map_diagZ]
   apply map_mem_gl2CongruenceSubgroup_one_of_map_toZMod_eq_one
   rw [map_toZMod_diagZ]
-  have h1 : Units.map PadicInt.toZMod.toMonoidHom w = 1 := Units.ext (by simpa using hw)
+  have h1 : Units.map PadicInt.toZMod.toMonoidHom w = 1 := Units.ext (hw)
   rw [h1]
   ext i j
   simp only [CuspidalType.diagElem, Units.val_one]
@@ -405,7 +406,7 @@ theorem toZMod_unitLift (a : (ZMod q)ˣ) : PadicInt.toZMod (unitLift q a : ℤ_[
   (exists_unit_toZMod_eq q a).choose_spec
 
 theorem map_toZMod_unitLift (a : (ZMod q)ˣ) : Units.map PadicInt.toZMod.toMonoidHom (unitLift q a) = a :=
-  Units.ext (by simpa using toZMod_unitLift q a)
+  Units.ext (toZMod_unitLift q a)
 
 end LocalKit
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_exists_injective_dual_baseChange_tateModule_jac_of_isNewform_of_range_eq_span.Ws41.E4.Arch P2MW.S_ModularCurve_FullLevel_exists_injective_dual_baseChange_tateModule_jac_of_isNewform_of_range_eq_span.Ws41 P2MW.S_ModularCurve_FullLevel_exists_injective_dual_baseChange_tateModule_jac_of_isNewform_of_range_eq_span.Ws41.E4"
@@ -438,7 +439,7 @@ theorem Idx.pow_left_injective (ζ : Idx q) : Function.Injective fun e : (ZMod q
   intro a b h
   haveI : NeZero q := ⟨(Fact.out : q.Prime).ne_zero⟩
   have h' := congrArg Idx.val h
-  simp only [Idx.val_pow] at h'
+  simp only at h'
   have := ζ.isPrimitiveRoot.pow_inj (ZMod.val_lt _) (ZMod.val_lt _) h'
   exact Units.ext (ZMod.val_injective q this)
 
@@ -475,7 +476,7 @@ theorem toFn_mul_padicToAdelic_of_mem_fixed (y : AdelicSpan Φ) {U : Subgroup (G
     (AdelicSpan.toFn Φ y).toFn (z * padicToAdelic q m) = (AdelicSpan.toFn Φ y).toFn z := by
   have h := hfix m hm
   have := congrArg (fun w => (AdelicSpan.toFn Φ w).toFn z) h
-  simpa [AdelicSpan.padic_smul_def, AdelicSpan.toFn_smul, AdelicFnCarrier.toFn_smul] using this
+  simpa [AdelicSpan.padic_smul_def, AdelicFnCarrier.toFn_smul] using this
 
 theorem toFn_padic_smul_apply (m : GL (Fin 2) ℚ_[q]) (y : AdelicSpan Φ) (z : 𝔸GL) :
     (AdelicSpan.toFn Φ (m • y)).toFn z = (AdelicSpan.toFn Φ y).toFn (z * padicToAdelic q m) := by
@@ -727,11 +728,11 @@ theorem coe_eq_conjElem_of_entries (γ γ' : SL(2, ℤ))
   rw [val_conjElem, coe_SL_GL_apply]
   fin_cases i <;> fin_cases j
   · simp [h00]
-  · simp only [Fin.zero_eta, Fin.mk_one, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one,
+  · simp only [Fin.zero_eta, Fin.mk_one, Matrix.of_apply, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.cons_val_zero]
     rw [h01]; push_cast; field_simp
   · simp only [Fin.zero_eta, Fin.mk_one, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one,
-      Matrix.cons_val_fin_one, Matrix.cons_val_zero]
+      Matrix.cons_val_fin_one]
     rw [← h10]; push_cast; ring
   · simp [h11]
 
@@ -1065,7 +1066,7 @@ theorem diagOneElem_mul (a b : (ZMod q)ˣ) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Units.val_mul, ModularCurve.FullLevel.coe_diagOneElem, ModularCurve.FullLevel.coe_diagOneElem,
     ModularCurve.FullLevel.coe_diagOneElem]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem diagOneElem_one : ModularCurve.FullLevel.diagOneElem q 1 = 1 := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
@@ -1080,7 +1081,7 @@ theorem diagElem_mul (a b : (ZMod q)ˣ) :
     CuspidalType.diagElem q (a * b) = CuspidalType.diagElem q a * CuspidalType.diagElem q b := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Units.val_mul, coe_diagElem, coe_diagElem, coe_diagElem]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem diagElem_one : CuspidalType.diagElem q 1 = 1 := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
@@ -1728,12 +1729,12 @@ theorem levelOp_pow_inv_eq_of_gl2Laws (hGL : GL2Laws q M') (ζ : Idx q) (d : (ZM
   have key' : ∀ x : Jac q M',
       slJac q M' γ'⁻¹ x = diagJac q M' d (slJac q M' γ⁻¹ (diagJac q M' d⁻¹ x)) := fun x => by
     have hx := congrArg (fun T : AddMonoid.End (Jac q M') => T x) key
-    simp only [AddMonoid.End.coe_mul, Function.comp_apply, gl2Jac_redQ hGL _ hγ'i,
+    simp only [AddMonoid.End.coe_mul, gl2Jac_redQ hGL _ hγ'i,
       gl2Jac_redQ hGL _ hγi, gl2Jac_diagOneElem hGL] at hx
     exact hx
   refine AddMonoidHom.ext fun y => ?_
   have h := congrArg (fun z : Jac q M' => z.eval ζ) (key' (Jac.mk fun _ => y))
-  simp only [slJac_eval, diagJac_eval, Jac.eval_mk, inv_inv] at h
+  simp only [slJac_eval, diagJac_eval, inv_inv] at h
   exact h.symm
 
 end LevelConj

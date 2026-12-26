@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_ComplexIwasawa
-import Mathlib.LinearAlgebra.UnitaryGroup
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_ComplexIwasawa_kC_mem_specialUnitaryGroup
+module
+public import Definitions.Def_AutomorphicForm_ComplexIwasawa
+public import Mathlib.LinearAlgebra.UnitaryGroup
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_ComplexIwasawa_kC_mem_specialUnitaryGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AutomorphicForm.ComplexIwasawa
 

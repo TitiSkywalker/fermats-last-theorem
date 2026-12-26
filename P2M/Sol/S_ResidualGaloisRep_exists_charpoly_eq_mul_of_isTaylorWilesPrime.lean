@@ -1,10 +1,15 @@
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_TaylorWiles_Primes
-import Theorems.Thm_NumberField_exists_isFrobenius_lift_arithFrobAt
-import Theorems.Thm_NumberField_exists_valuationSubring_eq_localization
-import Theorems.Thm_ValuationSubring_isFrobeniusAt_of_forall_smul_sub_pow_mem
-import Theorems.Thm_GlobalGaloisRep_IsUnramifiedAt_exists_apply_eq_apply_conj_of_isFrobeniusAt
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_TaylorWiles_Primes
+public import Theorems.Thm_NumberField_exists_isFrobenius_lift_arithFrobAt
+public import Theorems.Thm_NumberField_exists_valuationSubring_eq_localization
+public import Theorems.Thm_ValuationSubring_isFrobeniusAt_of_forall_smul_sub_pow_mem
+public import Theorems.Thm_GlobalGaloisRep_IsUnramifiedAt_exists_apply_eq_apply_conj_of_isFrobeniusAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_charpoly_eq_mul_of_isTaylorWilesPrime
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
@@ -68,11 +73,11 @@ theorem solution
   have hqQ : ((q : ℤ) : 𝓞 (↥L₀)) ∈ Q := by
     have h1 : (q : ℤ) ∈ FrobeniusDensity.ratPrimeIdeal q := Ideal.mem_span_singleton_self _
     have h1' := (Ideal.mem_of_liesOver Q (FrobeniusDensity.ratPrimeIdeal q) (q : ℤ)).mp h1
-    simpa using h1'
+    exact h1'
   have hqQt : (q : 𝓞 (AlgebraicClosure ℚ)) ∈ Qt := by
     haveI := hover
     have h2 := (Ideal.mem_of_liesOver Qt Q ((q : ℤ) : 𝓞 (↥L₀))).mp hqQ
-    simpa using h2
+    exact h2
   obtain ⟨hAq, hτ⟩ :=
     ValuationSubring.isFrobeniusAt_of_forall_smul_sub_pow_mem Qt q hq hqQt τ hstab hfr A hA
 
@@ -86,7 +91,7 @@ theorem solution
     GlobalGaloisRep.IsUnramifiedAt.exists_apply_eq_apply_conj_of_isFrobeniusAt hq hunr' hAq hP hτ hφ
   have hconj : ρbar.ρ φ = ρbar.ρ γ * ρbar.ρ τ * ρbar.ρ γ⁻¹ := by
     have := congrArg Units.val hγ
-    simp only [MonoidHom.coe_toHomUnits, map_mul] at this
+    simp only [map_mul] at this
     exact this
   have hcp : LinearMap.charpoly (ρbar.ρ φ) = LinearMap.charpoly (ρbar.ρ τ) := by
     haveI : Module.Finite k ρbar.V := inferInstance

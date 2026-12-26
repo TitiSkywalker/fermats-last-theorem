@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuotientGroup_eq_one_of_pow_char_pow_eq_one_pi_units_quotient_constRange
 
 set_option autoImplicit false
@@ -21,9 +27,9 @@ theorem solution
       refine ⟨lam i₀, funext fun i => ?_⟩
 
       have hi : (lam i) ^ (p ^ n) = c := by
-        have := congrFun hc i; simpa using this.symm
+        have := congrFun hc i; exact this.symm
       have hi₀ : (lam i₀) ^ (p ^ n) = c := by
-        have := congrFun hc i₀; simpa using this.symm
+        have := congrFun hc i₀; exact this.symm
       change lam i₀ = lam i
       apply Units.ext
       apply (iterateFrobenius_inj K p n)

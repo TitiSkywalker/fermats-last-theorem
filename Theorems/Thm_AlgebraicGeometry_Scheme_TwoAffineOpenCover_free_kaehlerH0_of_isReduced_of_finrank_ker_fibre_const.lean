@@ -1,11 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Noetherian.Defs
-import Mathlib.RingTheory.LocalRing.Basic
-import Mathlib.RingTheory.Nilpotent.Defs
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_free_kaehlerH0_of_isReduced_of_finrank_ker_fibre_const
+module
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_free_kaehlerH0_of_isReduced_of_finrank_ker_fibre_const
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

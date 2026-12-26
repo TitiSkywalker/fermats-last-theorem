@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_MumfordGlueLevel
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_FormalOmega_MumfordGlueLevel_preimage_opensRange_zeta_eq_of_forall_zeta_comp_eq
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordGlueLevel
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_FormalOmega_MumfordGlueLevel_preimage_opensRange_zeta_eq_of_forall_zeta_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
 set_option autoImplicit false

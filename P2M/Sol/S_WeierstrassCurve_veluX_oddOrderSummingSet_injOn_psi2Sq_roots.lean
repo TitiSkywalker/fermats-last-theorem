@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VeluQuotientMap
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_veluX_oddOrderSummingSet_injOn_psi2Sq_roots
 
 set_option autoImplicit false
@@ -197,7 +203,7 @@ theorem s18_card_oddOrderSummingSet (hp3 : 3 ≤ p) (hpodd : Odd p)
     (W.oddOrderSummingSet Q n).card = n := by
   have hinj : Set.InjOn (fun k : ℕ => (k • Q).coordsOrZero) (Finset.Icc 1 n : Finset ℕ) := by
     intro k hk k' hk' hcoords
-    simp only [Finset.coe_Icc, Set.mem_Icc] at hk hk'
+    simp only [Finset.coe_Icc] at hk hk'
     obtain ⟨hndvd, _⟩ := s18_not_dvd_of_le_half hp3 hpodd hk.1 (hk.2.trans hn)
     obtain ⟨hndvd', _⟩ := s18_not_dvd_of_le_half hp3 hpodd hk'.1 (hk'.2.trans hn)
     obtain ⟨x, y, h, heq, hc⟩ :=

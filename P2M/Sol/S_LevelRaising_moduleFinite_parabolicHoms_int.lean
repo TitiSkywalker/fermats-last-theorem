@@ -1,13 +1,18 @@
-import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
-import Mathlib.GroupTheory.Schreier
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+public import Mathlib.GroupTheory.Schreier
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LevelRaising_moduleFinite_parabolicHoms_int
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 open scoped MatrixGroups

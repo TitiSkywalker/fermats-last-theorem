@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_HaarMeasure_HaarChar_Ring
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_HaarMeasure_HaarChar_Ring
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_addHaar_image_vecMul_eq_ideleNorm_det_mul_and_fourierTransform2_comp_vecMul
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -61,16 +66,16 @@ theorem inv_diagT (u v : Aˣ) : (diagT u v)⁻¹ = diagT u⁻¹ v⁻¹ := by
   rfl
 
 theorem det_upperT (x : A) : Matrix.GeneralLinearGroup.det (upperT x) = 1 :=
-  Units.ext (by simp [Matrix.det_fin_two_of])
+  Units.ext (by simp)
 
 theorem det_lowerT (x : A) : Matrix.GeneralLinearGroup.det (lowerT x) = 1 :=
-  Units.ext (by simp [Matrix.det_fin_two_of])
+  Units.ext (by simp)
 
 theorem upperT_eq_commutator (u : Aˣ) (y : A) :
     upperT (((u : A) - 1) * y) = diagT u 1 * upperT y * (diagT u 1)⁻¹ * (upperT y)⁻¹ := by
   rw [inv_diagT, inv_upperT, inv_one]
   refine Units.ext ?_
-  simp only [Units.val_mul, coe_upperT, coe_diagT, Units.val_one, Matrix.mul_fin_two]
+  simp only [Units.val_mul, coe_upperT, coe_diagT, Matrix.mul_fin_two]
   congr 1
   simp
   ring
@@ -79,7 +84,7 @@ theorem lowerT_eq_commutator (u : Aˣ) (y : A) :
     lowerT (((u : A) - 1) * y) = diagT 1 u * lowerT y * (diagT 1 u)⁻¹ * (lowerT y)⁻¹ := by
   rw [inv_diagT, inv_lowerT, inv_one]
   refine Units.ext ?_
-  simp only [Units.val_mul, coe_lowerT, coe_diagT, Units.val_one, Matrix.mul_fin_two]
+  simp only [Units.val_mul, coe_lowerT, coe_diagT, Matrix.mul_fin_two]
   congr 1
   simp
   ring
@@ -116,9 +121,9 @@ theorem isUnit_apply_of_offDiag_eq_zero (g : GL (Fin 2) A)
   have hii := congrFun (congrFun hmul i) i
   rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq] at hii
   fin_cases i
-  · simp only [Fin.zero_eta, Fin.isValue, h10, mul_zero, add_zero] at hii
+  · simp only [Fin.zero_eta, h10, mul_zero, add_zero] at hii
     exact IsUnit.of_mul_eq_one_right _ hii
-  · simp only [Fin.mk_one, Fin.isValue, h01, mul_zero, zero_add] at hii
+  · simp only [Fin.mk_one, h01, mul_zero, zero_add] at hii
     exact IsUnit.of_mul_eq_one_right _ hii
 
 theorem inv_mul_apply_zero_zero (g : GL (Fin 2) A) :
@@ -153,9 +158,9 @@ theorem exists_isUnit_add_mul_pi {ι : Type*} {R : ι → Type*} [∀ i, CommRin
   have hi : ∀ i, ∃ ε : R i, IsUnit (a i + ε * c i) := fun i =>
     exists_isUnit_add_mul_of_isLocalRing (x := x i) (y := y i) (by
       have := congrFun h i
-      simpa using this)
+      exact this)
   choose ε hε using hi
-  exact ⟨ε, Pi.isUnit_iff.mpr fun i => by simpa using hε i⟩
+  exact ⟨ε, Pi.isUnit_iff.mpr fun i => hε i⟩
 
 variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
 
@@ -200,9 +205,9 @@ theorem exists_isUnit_add_mul_prod {S T : Type*} [CommRing S] [CommRing T]
     (hS : ∀ a c x y : S, x * a + y * c = 1 → ∃ ε : S, IsUnit (a + ε * c))
     (hT : ∀ a c x y : T, x * a + y * c = 1 → ∃ ε : T, IsUnit (a + ε * c))
     {a c x y : S × T} (h : x * a + y * c = 1) : ∃ ε : S × T, IsUnit (a + ε * c) := by
-  obtain ⟨ε₁, h₁⟩ := hS a.1 c.1 x.1 y.1 (by simpa using congrArg Prod.fst h)
-  obtain ⟨ε₂, h₂⟩ := hT a.2 c.2 x.2 y.2 (by simpa using congrArg Prod.snd h)
-  exact ⟨(ε₁, ε₂), Prod.isUnit_iff.mpr ⟨by simpa using h₁, by simpa using h₂⟩⟩
+  obtain ⟨ε₁, h₁⟩ := hS a.1 c.1 x.1 y.1 (congrArg Prod.fst h)
+  obtain ⟨ε₂, h₂⟩ := hT a.2 c.2 x.2 y.2 (congrArg Prod.snd h)
+  exact ⟨(ε₁, ε₂), Prod.isUnit_iff.mpr ⟨h₁, h₂⟩⟩
 
 theorem exists_isUnit_add_mul_adeleRing [NumberField K] {a c x y : AdeleRing R K}
     (h : x * a + y * c = 1) : ∃ ε : AdeleRing R K, IsUnit (a + ε * c) :=
@@ -235,7 +240,7 @@ def rowMul (g : GL (Fin 2) A) : (Fin 2 → A) ≃ₜ+ (Fin 2 → A) where
 
 theorem rowMul_one : rowMul (1 : GL (Fin 2) A) = ContinuousAddEquiv.refl (Fin 2 → A) := by
   ext x : 1
-  simp [rowMul_apply]
+  simp
 
 theorem rowMul_mul (g h : GL (Fin 2) A) : rowMul (g * h) = (rowMul g).trans (rowMul h) := by
   ext x : 1
@@ -264,9 +269,9 @@ theorem rowModulus_eq_of_offDiag_eq_zero (g : GL (Fin 2) A)
   simp only [rowMul_apply, ContinuousAddEquiv.mulLeft_apply]
   rw [Pi.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_two]
   fin_cases i
-  · simp only [Fin.zero_eta, Fin.isValue, h10, mul_zero, add_zero]
+  · simp only [Fin.zero_eta, h10, mul_zero, add_zero]
     rw [mul_comm]; rfl
-  · simp only [Fin.mk_one, Fin.isValue, h01, mul_zero, zero_add]
+  · simp only [Fin.mk_one, h01, mul_zero, zero_add]
     rw [mul_comm]; rfl
 
 theorem rowModulus_eq_ringHaarChar_det_of_pivot (hu : ∃ u : Aˣ, IsUnit ((u : A) - 1))
@@ -287,12 +292,12 @@ theorem rowModulus_eq_ringHaarChar_det_of_pivot (hu : ∃ u : Aˣ, IsUnit ((u : 
     simp only [hM, Units.val_mul, coe_lowerT, coe_upperT, hg]
   have hM01 : (M : Matrix (Fin 2) (Fin 2) A) 0 1 = 0 := by
     rw [hMval]
-    simp only [Matrix.mul_fin_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [Matrix.mul_fin_two, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val']
     linear_combination (-(b + ε * d)) * hwi
   have hM10 : (M : Matrix (Fin 2) (Fin 2) A) 1 0 = 0 := by
     rw [hMval]
-    simp only [Matrix.mul_fin_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [Matrix.mul_fin_two, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val']
     linear_combination (-c) * hwi
   have hρ : rowModulus M = rowModulus g := by
@@ -337,7 +342,7 @@ theorem exists_isUnit_sub_one_adeleRing :
   refine ⟨Units.map (algebraMap F (AdeleRing (𝓞 F) F)).toMonoidHom (Units.mk0 (2 : F) two_ne_zero), ?_⟩
   have : ((Units.map (algebraMap F (AdeleRing (𝓞 F) F)).toMonoidHom (Units.mk0 (2 : F) two_ne_zero) :
       (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F) - 1 = 1 := by
-    simp only [Units.coe_map, Units.val_mk0, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+    simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
     rw [← map_one (algebraMap F (AdeleRing (𝓞 F) F)), ← map_sub]
     norm_num
   rw [this]
@@ -447,7 +452,7 @@ theorem fourierTransform2_comp_rowMul [SecondCountableTopology (AdeleRing (𝓞 
   have hchar : ∀ z : Fin 2 → AdeleRing (𝓞 F) F,
       pairChar ψ (-(Matrix.vecMul z Gi * y)) = pairChar ψ (-(z * Matrix.mulVec Gi y)) := by
     intro z
-    simp only [pairChar_apply, Pi.neg_apply, Pi.mul_apply, ← neg_add]
+    simp only [pairChar_apply, Pi.neg_apply, ← neg_add]
     congr 2
     have h := Matrix.dotProduct_mulVec z Gi y
     simp only [dotProduct, Fin.sum_univ_two] at h

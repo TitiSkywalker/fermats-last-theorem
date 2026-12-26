@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_WeakNeronModel
-import Theorems.Thm_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
-import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_WeakNeronModel
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_isIndexOneExtension_stalk_of_smooth_of_forall_specializes
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

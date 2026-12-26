@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Theorems.Thm_WeierstrassCurve_exists_map_mk_eq_and_coeff_nthSeries_sub_eq_of_mul_maximalIdeal_eq_bot
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Theorems.Thm_WeierstrassCurve_exists_map_mk_eq_and_coeff_nthSeries_sub_eq_of_mul_maximalIdeal_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_map_mk_eq_and_coeff_nthSeries_sub_eq_of_mul_maximalIdeal_eq_bot_of_prime
 attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
 
@@ -101,7 +106,7 @@ theorem coeff_d11_pow2 {H : MvPowerSeries (Fin 2) R} (hH : (2 : ℕ∞) ≤ H.or
     apply MvPowerSeries.le_order
     intro e he
     rw [WeierstrassCurve.eq_zero_of_degree_lt_one e he, MvPowerSeries.coeff_zero_eq_constantCoeff]
-    simp [map_sub, map_neg, MvPowerSeries.constantCoeff_X]
+    simp [map_neg, MvPowerSeries.constantCoeff_X]
   have expand : (- MvPowerSeries.X (0 : Fin 2) - MvPowerSeries.X (1 : Fin 2) + H) ^ 2
       = (MvPowerSeries.X (0 : Fin 2) + MvPowerSeries.X 1) ^ 2
         + ((- MvPowerSeries.X (0 : Fin 2) - MvPowerSeries.X (1 : Fin 2)) * H * 2 + H * H) := by ring
@@ -244,7 +249,7 @@ theorem single_ne_d11 (s : Fin 2) (c : ℕ) : (Finsupp.single s c : Fin 2 →₀
 theorem d11_ne_single (s : Fin 2) (c : ℕ) : (d11 : Fin 2 →₀ ℕ) ≠ Finsupp.single s c := fun h => single_ne_d11 s c h.symm
 
 theorem zero_ne_d11 : (0 : Fin 2 →₀ ℕ) ≠ d11 := by
-  intro h; have hc := congrFun (congrArg DFunLike.coe h) 0; simp [d11, Finsupp.add_apply] at hc
+  intro h; have hc := congrFun (congrArg DFunLike.coe h) 0; simp [Finsupp.add_apply] at hc
 
 theorem zero_eq_single_iff (s : Fin 2) (c : ℕ) : ((0 : Fin 2 →₀ ℕ) = Finsupp.single s c) ↔ c = 0 := by
   rw [eq_comm, Finsupp.single_eq_zero]
@@ -288,7 +293,7 @@ theorem coeff_remainder_eq_zero {R : Type*} [CommRing R] (W : WeierstrassCurve R
   ·
     rw [show (Finsupp.single (0:Fin 2) 0 + Finsupp.single (1:Fin 2) 1 : Fin 2 →₀ ℕ) = Finsupp.single 1 1 by simp,
       W.coeff_one_formalGroupLawFixed]
-    simp [Finsupp.single_eq_single_iff, single_ne_d11, d11_ne_single, zero_ne_d11, zero_eq_single_iff]
+    simp [Finsupp.single_eq_single_iff, d11_ne_single, zero_ne_d11, zero_eq_single_iff]
   ·
     rw [show (Finsupp.single (0:Fin 2) 0 + Finsupp.single (1:Fin 2) 2 : Fin 2 →₀ ℕ) = Finsupp.single 1 2 by simp,
       W.coeff_sq_formalGroupLawFixed 1]
@@ -299,7 +304,7 @@ theorem coeff_remainder_eq_zero {R : Type*} [CommRing R] (W : WeierstrassCurve R
     simp [Finsupp.single_eq_single_iff, single_ne_d11, d11_ne_single, zero_ne_d11, zero_eq_single_iff]
   ·
     rw [show (Finsupp.single (0:Fin 2) 1 + Finsupp.single (1:Fin 2) 1 : Fin 2 →₀ ℕ) = d11 from rfl, coeff_d11_formalGroupLawFixed]
-    simp [Finsupp.single_eq_single_iff, single_ne_d11, d11_ne_single, zero_ne_d11, zero_eq_single_iff]
+    simp [Finsupp.single_eq_single_iff, single_ne_d11, zero_ne_d11, zero_eq_single_iff]
   ·
     rw [show (Finsupp.single (0:Fin 2) 2 + Finsupp.single (1:Fin 2) 0 : Fin 2 →₀ ℕ) = Finsupp.single 0 2 by simp,
       W.coeff_sq_formalGroupLawFixed 0]
@@ -335,7 +340,7 @@ theorem coeff_two_nthSeries_two {R : Type*} [CommRing R] (W : WeierstrassCurve R
   have ha1 : ∀ s, MvPowerSeries.constantCoeff ((![0, PowerSeries.X] : Fin 2 → PowerSeries R) s) = 0 := by
     intro s; fin_cases s
     · simp
-    · simp only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one]
+    · simp only [Matrix.cons_val_one, Matrix.head_cons]
       exact PowerSeries.constantCoeff_X
   have hs1 : MvPowerSeries.HasSubst (![0, PowerSeries.X] : Fin 2 → PowerSeries R) :=
     MvPowerSeries.hasSubst_of_constantCoeff_zero ha1
@@ -352,8 +357,8 @@ theorem coeff_two_nthSeries_two {R : Type*} [CommRing R] (W : WeierstrassCurve R
 
   have ha2 : ∀ s, MvPowerSeries.constantCoeff ((![G.nthSeries 1, PowerSeries.X] : Fin 2 → PowerSeries R) s) = 0 := by
     intro s; fin_cases s
-    · first | simpa using hu0 | exact hu0
-    · simp only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one]
+    · first | exact hu0 | exact hu0
+    · simp only [Matrix.cons_val_one, Matrix.cons_val_fin_one]
       exact PowerSeries.constantCoeff_X
   have hs2 : MvPowerSeries.HasSubst (![G.nthSeries 1, PowerSeries.X] : Fin 2 → PowerSeries R) :=
     MvPowerSeries.hasSubst_of_constantCoeff_zero ha2
@@ -381,7 +386,7 @@ theorem solution
   by_cases hq2 : q = 2
   · subst hq2
     refine ⟨⟨E.a₁ - c, E.a₂, E.a₃, E.a₄, E.a₆⟩, ?_, ?_⟩
-    · ext <;> simp [WeierstrassCurve.map, sub_eq_self, Ideal.Quotient.eq_zero_iff_mem.mpr hc]
+    · ext <;> simp [sub_eq_self, Ideal.Quotient.eq_zero_iff_mem.mpr hc]
     · intro G G' hG hG'
       rw [WeierstrassCurve.M5HD2.coeff_two_nthSeries_two E G hG,
         WeierstrassCurve.M5HD2.coeff_two_nthSeries_two _ G' hG']

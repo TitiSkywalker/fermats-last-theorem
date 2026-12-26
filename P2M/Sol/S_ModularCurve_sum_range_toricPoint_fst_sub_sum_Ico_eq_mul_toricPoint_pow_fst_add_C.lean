@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_sum_range_toricPoint_fst_sub_sum_Ico_eq_mul_toricPoint_pow_fst_add_C
 
 set_option autoImplicit false
@@ -193,7 +199,7 @@ theorem cbP_closed (K : Type*) [Field K] [CharZero K] (p : ℕ) (hp : 1 ≤ p) (
   have E6 := cb_star hp hζ 6 (by norm_num)
   have E7 := cb_star hp hζ 7 (by norm_num)
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, Nat.choose_zero_right, Nat.choose_one_right,
-    Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat, hb2, hb3, hb4, hb5, hb6, hb7] at E2 E3 E4 E5 E6 E7
+    Nat.cast_zero, Nat.cast_one, hb2, hb3, hb4, hb5, hb6, hb7] at E2 E3 E4 E5 E6 E7
   norm_num at E2 E3 E4 E5 E6 E7
   rw [hP0] at E2 E3 E4 E5 E6 E7
   have hP1 : cbP p ζ 1 = ((p : K) - 1) / 2 := by
@@ -426,7 +432,7 @@ theorem tP_closed [CharZero K] {ℓ : ℕ} (hp : 1 ≤ ℓ) {c ζ : K} (hζ : Is
   have E2 := t_star hp hζ hcℓ 2 (by norm_num)
   have E3 := t_star hp hζ hcℓ 3 (by norm_num)
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, Nat.choose_zero_right, Nat.choose_one_right,
-    Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat, hb2, hb3] at E1 E2 E3
+    Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat, hb2] at E1 E2 E3
   norm_num at E1 E2 E3
   rw [hP0] at E1 E2 E3
   refine ⟨?_, ?_, ?_⟩
@@ -569,7 +575,7 @@ theorem ico_sum (hℓ : 0 < ℓ) (a : K) (k : ℕ) :
     have h := t_sum_pow hξ 1 k
     simp only [one_mul, one_pow] at h
     rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot hℓ] at h
-    simp only [pow_zero, one_pow, zero_add] at h
+    simp only [pow_zero, one_pow] at h
     linear_combination h
   rw [← Finset.mul_sum, Finset.sum_add_distrib, hr ζ hζ]
   rw [Finset.sum_congr rfl fun (j : ℕ) _ => show (ζ ^ j)⁻¹ ^ k = (ζ⁻¹ ^ j) ^ k by rw [← inv_pow], hr ζ⁻¹ hζ.inv]

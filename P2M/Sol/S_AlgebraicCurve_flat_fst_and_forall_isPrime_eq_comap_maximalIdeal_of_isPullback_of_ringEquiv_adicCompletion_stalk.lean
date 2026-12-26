@@ -1,10 +1,15 @@
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_UVCrossingModel
+module
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_UVCrossingModel
 
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_specializes_isLocalization_atPrime_stalk
-import P2M.Util
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_specializes_isLocalization_atPrime_stalk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_flat_fst_and_forall_isPrime_eq_comap_maximalIdeal_of_isPullback_of_ringEquiv_adicCompletion_stalk
 
 set_option autoImplicit false
@@ -93,9 +98,9 @@ theorem solution
   refine ⟨?_, hflatπ, ?_⟩
   ·
     have h := congrArg (fun k : X ⟶ X₀ => k.base x) he₁'
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
+    simp only [Scheme.Hom.comp_base] at h
     rw [← hx₀, hπdef]
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app]
+    simp only [TopCat.comp_app]
     exact h
   ·
     intro 𝔮 h𝔮 hne
@@ -125,5 +130,5 @@ theorem solution
       rw [← h𝔓𝔮', h𝔓eq, TopCat.Presheaf.stalkSpecializes_refl]
       change Ideal.comap φ (Ideal.comap (RingHom.id _) (maximalIdeal _)) = _
       rw [Ideal.comap_id]
-      exact ((IsLocalRing.local_hom_TFAE φ).out 0 4).mp (by simp only [φ]; infer_instance)
+      exact ((IsLocalRing.local_hom_TFAE φ).out 0 4).mp (by simp only; infer_instance)
     · rw [← h𝔓𝔮', h𝔓eq, Ideal.comap_comap]

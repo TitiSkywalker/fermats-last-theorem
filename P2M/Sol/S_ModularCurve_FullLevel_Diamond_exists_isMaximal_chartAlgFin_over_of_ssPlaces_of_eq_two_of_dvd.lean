@@ -1,18 +1,18 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Theorems.Thm_ModularCurve_linearIndependent_coeffEmb_of_linearIndependent
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_ModularCurve_linearIndependent_coeffEmb_of_linearIndependent
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_exists_isMaximal_chartAlgFin_over_of_ssPlaces_of_eq_two_of_dvd
 
 set_option autoImplicit false
@@ -32,7 +32,7 @@ namespace S0A
 theorem nonneg_ord_iff_mem {K E : Type*} [Field K] [Field E] [Algebra K E] (v : Place K E) (f : E) :
     0 ≤ v.ord f ↔ f ∈ v.toValuationSubring := by
   rcases eq_or_ne f 0 with rfl | hf0
-  · simp [Place.ord_zero]
+  · simp
   constructor
   · exact Place.mem_toValuationSubring_of_ord_nonneg_alt v hf0
   · intro hf
@@ -334,7 +334,7 @@ theorem K2_isIntegral
 
   let f : ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgFin ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))) (↥K) j) →ₐ[↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))) ⊗[ℤ] ↥(N₀ M' A R₀ s k₀ K j)] ↥K :=
     { (AlgebraicCurve.TwoChartIntegralModel.chartAlgFin ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))) (↥K) j).val.toRingHom with commutes' := fun _ => rfl }
-  have hf : Function.Injective f := fun x y hxy => Subtype.ext (by exact hxy)
+  have hf : Function.Injective f := fun x y hxy => Subtype.ext (hxy)
 
   set jsh : ↥K := ⟨coeffEmb ↥k₀ jq, hjN.2.2.2.2.1⟩ with hjsh_def
   have hjj : jsh = j := Subtype.ext hj.symm

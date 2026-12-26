@@ -1,29 +1,27 @@
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_ResidualSpan
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Theorems.Thm_AutomorphicForm_exists_flat_isInducedSection_family_eq_of_isInducedSection
-import Theorems.Thm_MellinPaleyWiener_differentiable_and_forall_decay_and_inversion_of_contDiff_of_hasCompactSupport
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_mul_of_mem_adelicMaximalCompact
-import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
-import Definitions.Def_AutomorphicForm_ArchType
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+public import Definitions.Def_AutomorphicForm_AutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_ResidualSpan
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
+public import Theorems.Thm_AutomorphicForm_exists_flat_isInducedSection_family_eq_of_isInducedSection
+public import Theorems.Thm_MellinPaleyWiener_differentiable_and_forall_decay_and_inversion_of_contDiff_of_hasCompactSupport
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_mul_of_mem_adelicMaximalCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_paleyWiener_oneIndex_apply_diagOne_mul_eq_of_isInducedSection_of_contDiff_of_pos
 attribute [-instance] instCountableOfNumberField_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra
 attribute [-simp] AutomorphicForm.fnTwist_zero AutomorphicForm.fnTwist_apply LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one HeckePair.convTerm_mk HeckePair.coe_apply_add HeckePair.coe_apply_smul LocalGL2.swapUnit_val
@@ -71,7 +69,7 @@ theorem isKfSmooth_const_mul (F : Type) [Field F] [NumberField F] (c : ℂ)
   apply RightTranslationFn.ext
   intro x
   have h1 := congrArg (fun φ => RightTranslationFn.toFun φ x) hu
-  simp only [Subgroup.smul_def, RightTranslationFn.toFun_smul] at h1 ⊢
+  simp only [Subgroup.smul_def] at h1 ⊢
   show c * f (x * (u : AdelicGL2 (𝓞 F) F)) = c * f x
   have h2 : f (x * (u : AdelicGL2 (𝓞 F) F)) = f x := h1
   rw [h2]
@@ -171,7 +169,7 @@ theorem EPWAx.flatInherit
       intro k'
       have hsum := bV.sum_repr (vec k')
       have hval := congrArg (fun f : Submodule.span ℂ (S : Set (AdelicGL2 (𝓞 F) F → ℂ)) => (f : AdelicGL2 (𝓞 F) F → ℂ) k₀) hsum
-      simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at hval
+      simp only [Submodule.coe_sum, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at hval
       exact hval.symm
     have hexp : ∀ k' : ↥(archRowIsometrySubgroup F w),
         ψ s (b * k₀ * (k' : AdelicGL2 (𝓞 F) F)) =
@@ -183,7 +181,7 @@ theorem EPWAx.flatInherit
         η • ∑ i, (((bV i : Submodule.span ℂ (S : Set (AdelicGL2 (𝓞 F) F → ℂ))) : AdelicGL2 (𝓞 F) F → ℂ) k₀) • c i := by
       funext k'
       rw [hexp k']
-      simp only [Pi.smul_apply, Finset.sum_apply, smul_eq_mul]
+      simp only [Pi.smul_apply, Finset.sum_apply]
       congr 1
       exact Finset.sum_congr rfl fun i _ => by ring
     rw [hfun]
@@ -345,7 +343,7 @@ theorem solution
           rw [integral_const_mul, hI]
       _ = _ := by
           rw [hL]
-          simp only [hhdef, hc₀def]
+          simp only [hhdef]
           push_cast
           simp only [neg_neg]
           linear_combination (4 * (Real.pi : ℂ) * ((μ y₁ : ℂˣ) : ℂ) * ((ν y₂ : ℂˣ) : ℂ) * h₁ L * φ₀ k) * e2
@@ -462,7 +460,7 @@ theorem solution
     have hmem := W.smul_mem (M s) (hW s g)
     have e : (fun k : ↥(archRowIsometrySubgroup F w) => ψf₀ s (g * (k : AdelicGL2 (𝓞 F) F))) =
         (M s) • (fun k : ↥(archRowIsometrySubgroup F w) => Ψ s (g * (k : AdelicGL2 (𝓞 F) F))) := by
-      funext k; simp [hψf₀def, Pi.smul_apply, smul_eq_mul]
+      funext k; simp [hψf₀def, Pi.smul_apply]
     rw [e]; exact hmem
   ·
     intro m₀ σ₀ C hC

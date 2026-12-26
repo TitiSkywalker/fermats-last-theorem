@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AdicCompletionGaloisAction
-import Definitions.Def_AdicCompletionRingFunctoriality
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AdicCompletionGaloisAction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_isDomain_and_isIntegrallyClosed_adicCompletion_maximalIdeal_of_isLocalization_atPrime
 
 set_option autoImplicit false

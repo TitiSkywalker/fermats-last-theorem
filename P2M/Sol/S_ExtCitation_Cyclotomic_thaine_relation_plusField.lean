@@ -1,9 +1,14 @@
-import Definitions.Def_ClassGroup_GaloisAction
-import Definitions.Def_Stickelberger_Basic
-import Definitions.Def_ExtCitation_CyclotomicUnits
-import Theorems.Thm_ExtCitation_Cyclotomic_finrank_unitsOmegaEigenspace_two
-import Theorems.Thm_ExtCitation_Cyclotomic_omegaIdempotent_two_cycloUnitTwo_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_ClassGroup_GaloisAction
+public import Definitions.Def_Stickelberger_Basic
+public import Definitions.Def_ExtCitation_CyclotomicUnits
+public import Theorems.Thm_ExtCitation_Cyclotomic_finrank_unitsOmegaEigenspace_two
+public import Theorems.Thm_ExtCitation_Cyclotomic_omegaIdempotent_two_cycloUnitTwo_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_Cyclotomic_thaine_relation_plusField
 
 set_option autoImplicit false
@@ -794,7 +799,7 @@ private lemma mapEquiv_clRingAction_map (d : (ZMod p)ˣ) (u : (𝓞 Kplus)ˣ) :
       Units.map (algebraMap (𝓞 Kplus) (𝓞 (CyclotomicField p ℚ))).toMonoidHom
         (Units.mapEquiv (Δact d).toMulEquiv u) := by
   apply Units.ext
-  simpa using (DFunLike.congr_fun (hΔact d) (u : 𝓞 Kplus)).symm
+  exact (DFunLike.congr_fun (hΔact d) (u : 𝓞 Kplus)).symm
 
 omit [NumberField Kplus] in
 include hΔact hδeig in
@@ -857,7 +862,7 @@ private theorem reduceK (hDIM : Module.finrank (ZMod p) (unitsOmegaEigenspace p 
   obtain ⟨mz, hmz⟩ := (finrank_eq_one_iff_of_nonzero' _ hy0).mp hDIM ⟨x, hxmem⟩
   have hxy : x = mz • y := by
     have := congrArg Subtype.val hmz
-    simpa using this.symm
+    exact this.symm
   have hyu : y = ModP.proj p (Additive (𝓞 (CyclotomicField p ℚ))ˣ) (Additive.ofMul u₂) :=
     omegaIdempotent_proj_eq p c₂
   have hx' : x = ModP.proj p (Additive (𝓞 (CyclotomicField p ℚ))ˣ)
@@ -1271,7 +1276,7 @@ private lemma odd_of_cong_one (hℓ : ℓ.Prime) (hcong : (ℓ : ZMod p) = 1) : 
   subst h2
   have hpd : p ∣ 2 - 1 := by
     rw [← ZMod.natCast_eq_zero_iff, Nat.cast_sub one_le_two, hcong, Nat.cast_one, sub_self]
-  exact (Fact.out : p.Prime).one_lt.ne' (Nat.dvd_one.mp (by simpa using hpd))
+  exact (Fact.out : p.Prime).one_lt.ne' (Nat.dvd_one.mp (hpd))
 
 end R1b_neg_root_hyps
 p2m_reactivate "P2MW.S_ExtCitation_Cyclotomic_thaine_relation_plusField.ThaineReduce"
@@ -1886,7 +1891,7 @@ private theorem exists_mul_eq_pow_mul (𝔓 : Ideal B) [h𝔓p : 𝔓.IsPrime] (
   have hπ0 : π ≠ 0 := fun h => hπ2 (h ▸ Ideal.zero_mem _)
   have h𝔓pr : Prime (𝔓 : Ideal B) := Ideal.prime_of_isPrime h𝔓0 h𝔓p
   have hspanβ0 : (Ideal.span {β} : Ideal B) ≠ 0 := by
-    simpa [Ideal.span_singleton_eq_bot] using hβ0
+    simpa using hβ0
   have hspanπ0 : (Ideal.span {π} : Ideal B) ≠ 0 := by
     simpa [Ideal.span_singleton_eq_bot] using hπ0
   have hπcount : Multiset.count 𝔓 (normalizedFactors (Ideal.span {π})) = 1 :=
@@ -2104,7 +2109,7 @@ private theorem count_nF_finsetProd_pow (T : Finset (Ideal A))
       = if 𝔓 ∈ T then m 𝔓 else 0 := by
   classical
   induction T using Finset.induction_on with
-  | empty => simp [normalizedFactors_one, -Ideal.one_eq_top]
+  | empty => simp [-Ideal.one_eq_top]
   | insert P₀ T hP₀T ih =>
     have hP₀ : Prime P₀ := hT P₀ (Finset.mem_insert_self _ _)
     have hT' : ∀ P ∈ T, Prime P := fun P hP => hT P (Finset.mem_insert_of_mem hP)
@@ -2254,7 +2259,7 @@ private theorem count_nF_finsetProd_pow' (T : Finset (Ideal B))
       = if 𝔓 ∈ T then m 𝔓 else 0 := by
   classical
   induction T using Finset.induction_on with
-  | empty => simp [normalizedFactors_one, -Ideal.one_eq_top]
+  | empty => simp [-Ideal.one_eq_top]
   | insert P₀ T hP₀T ih =>
     have hP₀ : Prime P₀ := hT P₀ (Finset.mem_insert_self _ _)
     have hT' : ∀ P ∈ T, Prime P := fun P hP => hT P (Finset.mem_insert_of_mem hP)
@@ -2267,7 +2272,7 @@ private theorem count_nF_finsetProd_pow' (T : Finset (Ideal B))
     by_cases h1 : 𝔓 = P₀
     · subst h1
       simp [hP₀T]
-    · by_cases h2 : 𝔓 ∈ T <;> simp [Finset.mem_insert, h1, h2, Ne.symm h1]
+    · by_cases h2 : 𝔓 ∈ T <;> simp [h1, h2, Ne.symm h1]
 
 private theorem count_nF_map_algebraMap'
     (𝔔 : Ideal A) [h𝔔max : 𝔔.IsMaximal] (𝔓 : Ideal B) [h𝔓p : 𝔓.IsPrime] [h𝔓Q : 𝔓.LiesOver 𝔔]
@@ -2424,7 +2429,7 @@ private theorem eq_one_or_neg_one_of_fix [Fact p.Prime] (s : (ZMod ℓ)ˣ)
   · left
     exact Units.ext (by simpa using h)
   · right
-    exact Units.ext (by simpa using h)
+    exact Units.ext (h)
 
 end ZSide
 p2m_reactivate "P2MW.S_ExtCitation_Cyclotomic_thaine_relation_plusField.ThaineReduce"
@@ -2909,9 +2914,9 @@ private theorem fix_eq_pm_one (s : (ZMod ℓ)ˣ) (hs : ∀ x, x ∈ Subgroup.zpo
     · exact absurd h ht₀0
   rcases mul_self_eq_one_iff.mp (by linear_combination hsq) with h | h
   · left
-    exact Units.ext (by simpa using h)
+    exact Units.ext (h)
   · right
-    exact Units.ext (by simpa using h)
+    exact Units.ext (h)
 
 end G3
 p2m_reactivate "P2MW.S_ExtCitation_Cyclotomic_thaine_relation_plusField.ThaineReduce"
@@ -2961,7 +2966,7 @@ private lemma hchain_add (g : L ≃ₐ[K] L) (x : Lˣ) (a b : ℕ) :
   have hcomp : ((g ^ (a + i) : L ≃ₐ[K] L) : L →* L)
       = ((g ^ a : L ≃ₐ[K] L) : L →* L).comp ((g ^ i : L ≃ₐ[K] L) : L →* L) := by
     ext z
-    simp [pow_add, AlgEquiv.mul_apply]
+    simp [pow_add]
   rw [hcomp]
   rfl
 
@@ -2991,13 +2996,13 @@ private lemma hchain_orderOf [IsGalois K L] (g : L ≃ₐ[K] L)
       (fun i _ => rfl)
     · intro i hi j hj hij
       exact pow_injOn_Iio_orderOf (by simpa using Finset.mem_range.mp hi)
-        (by simpa using Finset.mem_range.mp hj) hij
+        (Finset.mem_range.mp hj) hij
     · intro τ _
       obtain ⟨j, hj⟩ : ∃ j : ℕ, g ^ j = τ := by
         have hτ := hg τ
         rwa [← mem_powers_iff_mem_zpowers, Submonoid.mem_powers_iff] at hτ
       refine ⟨j % orderOf g, ?_, ?_⟩
-      · simp only [Finset.coe_range, Set.mem_Iio]
+      · simp only [Finset.coe_range]
         exact Nat.mod_lt _ (by rw [hord]; exact Fintype.card_pos)
       · show g ^ (j % orderOf g) = τ
         rw [pow_mod_orderOf, hj]
@@ -3380,7 +3385,7 @@ private theorem engine_out (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p)
       (by exact_mod_cast hβ0) _ hspanB 𝔔 𝔓 hα0
   obtain ⟨W, hW0, hWrel⟩ :=
     ThaineDesk.exists_eq_finsetProd_mul_pow (A := 𝓞 Kplus) p (Ideal.span {α})
-      (by simpa [Ideal.span_singleton_eq_bot] using hα0) S hSprime
+      (by simpa using hα0) S hSprime
       (fun 𝔔 => Multiset.count 𝔔 (normalizedFactors (Ideal.span {α})))
       (fun 𝔔 _ => rfl)
       (by
@@ -3442,7 +3447,7 @@ private theorem engine_out (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p)
     intro h0
     rcases mul_eq_zero.mp h0 with h | h
     · rw [neg_eq_zero] at h
-      exact h20 (by simpa using (inv_eq_zero.mp h))
+      exact h20 ((inv_eq_zero.mp h))
     · exact ht₀0 h
   ·
 

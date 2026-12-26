@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicAlgCl_fixingSubgroup_fixedField_inertiaSubgroupIn
 
 set_option autoImplicit false
@@ -85,7 +90,7 @@ theorem solution (p : ℕ) [Fact p.Prime] :
     have heq : (I : Set (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)) =
         ⋂ a : A, {σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p | ‖σ (a : PadicAlgCl p) - a‖₊ < 1} := by
       ext σ
-      simp only [SetLike.mem_coe, Set.mem_iInter, Set.mem_setOf_eq]
+      simp only [SetLike.mem_coe, Set.mem_iInter]
       exact hmem σ
     rw [heq]
     exact isClosed_iInter fun a => (hclopen a).isClosed

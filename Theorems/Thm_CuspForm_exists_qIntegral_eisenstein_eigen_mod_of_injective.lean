@@ -1,8 +1,13 @@
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_ModularCurve_HeckeProj
-import Definitions.Def_CuspForm_IntegralLattice
-import P2M.Util
-import P2M.Sol.S_CuspForm_exists_qIntegral_eisenstein_eigen_mod_of_injective
+module
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_ModularCurve_HeckeProj
+public import Definitions.Def_CuspForm_IntegralLattice
+public import P2M.Sol.S_CuspForm_exists_qIntegral_eisenstein_eigen_mod_of_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve
 

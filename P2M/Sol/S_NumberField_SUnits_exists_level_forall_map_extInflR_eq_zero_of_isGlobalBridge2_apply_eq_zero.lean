@@ -1,32 +1,30 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_SUnitsModule
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_RelationModule
-import Definitions.Def_GroupCohomology_RelationHomDefect
-import Definitions.Def_GroupCohomology_LocalBridge
-import Definitions.Def_GroupCohomology_GlobalBridge
-import Theorems.Thm_Rep_extInflR_comp_homSeqTwo_g_eq_zero_of_forall_exists_eq_smul
-import Theorems.Thm_Rep_homSeqOne_shortExact
-import Theorems.Thm_Rep_isZero_tateCohomology_ihom_free
-import Theorems.Thm_Rep_finite_H1_ihom_relationModuleInt
-import Theorems.Thm_NumberField_SUnits_moduleFinite_sUnitsRep
-import Theorems.Thm_NumberField_SUnits_exists_sLevel_forall_sUnitsRep_map_val_eq_pow
-import Theorems.Thm_IntermediateField_isUnramifiedOutside_normalClosure_1
-import Theorems.Thm_NumberField_SUnits_algebraMap_mem_and_inv_mem_of_mem_sUnits_of_liesOverPrime
-import Theorems.Thm_NumberField_SUnits_sUnits_eq_unit
-import Theorems.Thm_NumberField_exists_valuationSubring_algebraicClosure_forall_mem_iff_valuation_le_one
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_RelationModuleRes
-import Theorems.Thm_NumberField_SUnits_isGlobalBridge2_apply_map_homSeq_f_eq_continuousH2Spi_of_eq_delta
-import Theorems.Thm_NumberField_SUnits_isGlobalBridge2_apply_inflation_eq
-import Theorems.Thm_groupCohomology_exists_isGlobalBridge2
-import Theorems.Thm_NumberField_SUnits_exists_ihom_extension_fixed_of_sLevel_of_injective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_SUnitsModule
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_RelationModule
+public import Definitions.Def_GroupCohomology_RelationHomDefect
+public import Definitions.Def_GroupCohomology_LocalBridge
+public import Definitions.Def_GroupCohomology_GlobalBridge
+public import Theorems.Thm_Rep_extInflR_comp_homSeqTwo_g_eq_zero_of_forall_exists_eq_smul
+public import Theorems.Thm_Rep_homSeqOne_shortExact
+public import Theorems.Thm_Rep_isZero_tateCohomology_ihom_free
+public import Theorems.Thm_Rep_finite_H1_ihom_relationModuleInt
+public import Theorems.Thm_NumberField_SUnits_moduleFinite_sUnitsRep
+public import Theorems.Thm_NumberField_SUnits_exists_sLevel_forall_sUnitsRep_map_val_eq_pow
+public import Theorems.Thm_NumberField_SUnits_isGlobalBridge2_apply_map_homSeq_f_eq_continuousH2Spi_of_eq_delta
+public import Theorems.Thm_NumberField_SUnits_isGlobalBridge2_apply_inflation_eq
+public import Theorems.Thm_groupCohomology_exists_isGlobalBridge2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_SUnits_exists_level_forall_map_extInflR_eq_zero_of_isGlobalBridge2_apply_eq_zero
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 attribute [-simp] Rep.coe_tateδneg2_apply
@@ -153,7 +151,7 @@ theorem inf_psi_eq_psi_homQ (η : groupCohomology (Rep.defectQ B E) 1) :
     rw [homQ_comp_f]
     rfl
   have h := congrArg (fun ψ => (ModuleCat.Hom.hom ψ) η) (h1.symm.trans (e.trans h2))
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at h
+  simp only [ModuleCat.hom_comp] at h
   exact h
 
 end naturality
@@ -287,7 +285,7 @@ theorem inf_comp (x : groupCohomology ((ihom (Rep.relationModuleInt B)).obj E) 1
   have h := groupCohomology.map_comp π π' (Rep.extInflR π B E E' φ) (Rep.extInflR π' (Rep.res π B) E' E'' φ') 1
   rw [← extInflR_comp] at h
   have h' := congrArg (fun ψ => (ModuleCat.Hom.hom ψ) x) h
-  try simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at h'
+  try simp only [LinearMap.comp_apply] at h'
   exact h'
 
 end trans
@@ -335,13 +333,12 @@ lemma mem_sUnits_of_forall_mem_and_inv_mem (S : Finset Nat.Primes) (Sℚ : Finse
 
   have hvq : w.valuation ↥F ((q : ℕ) : ↥F) < 1 := by
     have h := (HeightOneSpectrum.valuation_lt_one_iff_mem (K := ↥F) w ((q : ℕ) : 𝓞 ↥F)).2 hqw
-    simpa using h
+    exact h
 
   have hBq : B.LiesOverPrime (q : ℕ) := by
     change ((q : ℕ) : AlgebraicClosure ℚ) ∈ B.nonunits
     rw [ValuationSubring.mem_nonunits_iff]
-    have hmem : ((q : ℕ) : AlgebraicClosure ℚ) ∈ B := by
-      exact (hB ((q : ℕ) : ↥F)).2 hvq.le
+    have hmem : ((q : ℕ) : AlgebraicClosure ℚ) ∈ B := (hB ((q : ℕ) : ↥F)).2 hvq.le
     refine lt_of_le_of_ne ((B.valuation_le_one_iff _).2 hmem) fun h1 => ?_
     have hinv : ((q : ℕ) : AlgebraicClosure ℚ)⁻¹ ∈ B := by
       apply B.mem_of_valuation_le_one
@@ -354,7 +351,7 @@ lemma mem_sUnits_of_forall_mem_and_inv_mem (S : Finset Nat.Primes) (Sℚ : Finse
 
   obtain ⟨h1, h2⟩ := hx q hqS B hBq
   have hle : w.valuation ↥F (x : ↥F) ≤ 1 := (hB _).1 h1
-  have hle' : w.valuation ↥F (x : ↥F)⁻¹ ≤ 1 := (hB _).1 (by simpa using h2)
+  have hle' : w.valuation ↥F (x : ↥F)⁻¹ ≤ 1 := (hB _).1 (h2)
   have hx0 : w.valuation ↥F (x : ↥F) ≠ 0 := (map_ne_zero _).2 (Units.ne_zero x)
   rw [map_inv₀, inv_le_one₀ (zero_lt_iff.2 hx0)] at hle'
   exact le_antisymm hle hle'

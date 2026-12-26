@@ -1,19 +1,24 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
-import Theorems.Thm_ModularCurve_isFractionRing_tensorProduct_laurentBaseChange
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_flat_chartAlg
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
-import Theorems.Thm_Algebra_Smooth_isIntegrallyClosed_of_isDomain
-import Theorems.Thm_Algebra_TensorProduct_isDomain_and_isIntegrallyClosed_of_isReduced_fibre
-import Theorems.Thm_Algebra_isReduced_tensorProduct_of_perfectField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
+public import Theorems.Thm_ModularCurve_isFractionRing_tensorProduct_laurentBaseChange
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_flat_chartAlg
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
+public import Theorems.Thm_Algebra_Smooth_isIntegrallyClosed_of_isDomain
+public import Theorems.Thm_Algebra_TensorProduct_isDomain_and_isIntegrallyClosed_of_isReduced_fibre
+public import Theorems.Thm_Algebra_isReduced_tensorProduct_of_perfectField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algEquiv_tensorProduct_chartAlg_laurentBaseChange_of_smooth_genericFibre_of_isReduced_specialFibre
 
 set_option autoImplicit false
@@ -168,7 +173,7 @@ theorem away_of_irreducible (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteVal
     have hinv : algebraMap A L (↑u⁻¹ : A) = (algebraMap A L (u : A))⁻¹ :=
       eq_inv_of_mul_eq_one_right hu'
     rw [hu]
-    simp only [map_mul, map_pow]
+    simp only [map_mul]
     rw [hinv]
     field_simp
   · intro a b h

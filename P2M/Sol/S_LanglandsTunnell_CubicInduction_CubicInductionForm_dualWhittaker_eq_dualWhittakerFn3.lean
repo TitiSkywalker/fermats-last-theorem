@@ -1,9 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_CubicInductionForm_dualWhittaker_eq_dualWhittakerFn3
 
 set_option autoImplicit false
@@ -47,7 +52,7 @@ private theorem upperUnipotent3_mul_upperUnipotent3 (x y z x' y' z' : A) :
       = upperUnipotent3 (x + x') (y + y') (z + z' + x * y') := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 end Algebra
 
@@ -66,7 +71,7 @@ private theorem globalPointsGL_upperUnipotent3 (a b c : ℚ) :
           (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) c) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [globalPointsGL, Matrix.GeneralLinearGroup.map, upperUnipotent3]
+    simp [globalPointsGL, upperUnipotent3]
 
 end RationalPoints
 
@@ -270,7 +275,7 @@ private theorem continuous_upperUnipotent3_mul (w : AdelicGL 3 (𝓞 ℚ) ℚ) :
   refine Continuous.mul ?_ continuous_const
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
 
@@ -394,7 +399,7 @@ private theorem continuous_swapped_triple (Φ : AdelicGL 3 (𝓞 ℚ) ℚ → �
   refine Continuous.mul ?_ continuous_const
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
 

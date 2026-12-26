@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_ModularForm_exists_gamma1_weight_four_isIntegralQExp_partialDivisorSum_slash_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_ModularForm_exists_gamma1_weight_four_isIntegralQExp_partialDivisorSum_slash_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_intSeriesC_mul_ne_of_gamma0Units_not_mem
 
 set_option autoImplicit false
@@ -222,8 +227,7 @@ theorem solution
     have hterm : ∀ c : (ZMod M)ˣ,
         (PowerSeries.coeff n) (qExpansion 1 (⇑(R (c * v)))) = ((faithCoeff M (c * v) n : ℤ) : ℂ) :=
       fun c => by rw [hRq' (c * v), PowerSeries.coeff_map, PowerSeries.coeff_mk, eq_intCast]
-    simp only [PowerSeries.coeff_map, PowerSeries.coeff_mk, map_smul, map_sum, smul_eq_mul,
-      eq_intCast, hterm]
+    simp only [PowerSeries.coeff_map, PowerSeries.coeff_mk, map_smul, map_sum, eq_intCast, hterm]
     rw [← Int.cast_sum,
       faith_sum_even hM3 s hs (fun c => faithCoeff M (c * v) n)
         (fun c => by simp only [neg_mul, faithCoeff_neg]),

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Polynomial_mem_range_aeval_of_isCoprime_of_pow_mul_eq
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Polynomial_mem_range_aeval_of_isCoprime_of_pow_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option synthInstance.maxHeartbeats 400000
 set_option autoImplicit false
 

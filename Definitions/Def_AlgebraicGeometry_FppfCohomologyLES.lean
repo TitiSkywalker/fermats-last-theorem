@@ -1,17 +1,18 @@
-import Mathlib.AlgebraicGeometry.Sites.Fpqc
-import Mathlib.AlgebraicGeometry.Limits
-import Mathlib.Algebra.Category.Grp.AB
-import Mathlib.Algebra.Category.Grp.Ulift
-import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
-import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
-import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
-import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
-import Mathlib.RingTheory.ClassGroup
-import Mathlib.RingTheory.PicardGroup
-import Mathlib.Data.Int.Order.Units
-import Mathlib.Data.Fintype.Units
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
+public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.Algebra.Category.Grp.Ulift
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
+public import Mathlib.RingTheory.ClassGroup
+public import Mathlib.RingTheory.PicardGroup
+public import Mathlib.Data.Fintype.Units
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -170,7 +171,7 @@ theorem intUnits_powMonoidHom_ker_of_odd (p : ℕ) (hp : Odd p) :
 theorem intUnits_powMonoidHom_ker_two :
     (powMonoidHom 2 : ℤˣ →* ℤˣ).ker = ⊤ := by
   ext u
-  simp only [MonoidHom.mem_ker, powMonoidHom_apply, Subgroup.mem_top, iff_true]
+  simp only [MonoidHom.mem_ker, Subgroup.mem_top, iff_true]
   exact Int.units_sq u
 
 theorem natCard_intUnits : Nat.card ℤˣ = 2 := by

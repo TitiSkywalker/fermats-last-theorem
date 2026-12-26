@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_CohCarrier_CharInvolution
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_CohCarrier_CharInvolution
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_charInvolution_comp_opFamily
 
 set_option autoImplicit false
@@ -124,16 +130,15 @@ theorem jConjSL_conjUpperMat (A : SL(2, ℤ)) (hb : (ℓ : ℤ) ∣ A 0 1)
     fun i j => rfl
   rw [lhs]
   fin_cases i <;> fin_cases j
-  · simp [conjUpperMat, ModularCurve.Period.jConjMat, h00]
-  · simp only [conjUpperMat, ModularCurve.Period.jConjMat, Fin.zero_eta, Fin.mk_one, of_apply, cons_val',
-      cons_val_one, cons_val_fin_one, cons_val_zero]
+  · simp [conjUpperMat, h00]
+  · simp only [conjUpperMat, ModularCurve.Period.jConjMat, Fin.zero_eta, Fin.mk_one, of_apply, cons_val_one, cons_val_fin_one, cons_val_zero]
     show -(A 0 1 / ℓ) = (ModularCurve.Period.jConjSL A : SL(2, ℤ)) 0 1 / ℓ
     rw [h01, Int.neg_ediv_of_dvd hb]
-  · simp only [conjUpperMat, ModularCurve.Period.jConjMat, Fin.mk_one, Fin.zero_eta, of_apply, cons_val',
+  · simp only [conjUpperMat, Fin.mk_one, Fin.zero_eta, of_apply, cons_val',
       cons_val_zero, cons_val_fin_one, cons_val_one]
     show -(A 1 0 * ℓ) = (ModularCurve.Period.jConjSL A : SL(2, ℤ)) 1 0 * ℓ
     rw [h10, neg_mul]
-  · simp [conjUpperMat, ModularCurve.Period.jConjMat, h11]
+  · simp [ModularCurve.Period.jConjMat, h11]
 
 theorem jEquiv_conjL (γ : ↥(GammaHUpper M H ℓ)) :
     jEquiv M H (conjL M H ℓ γ) =

@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_CuspForm_QCoeffLinear
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_CuspForm_QCoeffLinear
 
-import Theorems.Thm_CuspForm_mem_intLattice_iff
-import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import P2M.Util
+public import Theorems.Thm_CuspForm_mem_intLattice_iff
+public import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_addMonoidHom_intLattice_qCoeff_saturated
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Definitions.Def_TaylorWiles_Primes
-import P2M.Util
+module
+public import Definitions.Def_TaylorWiles_Primes
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_hasDistinctRationalEigenvalues_of_isConj
 
 theorem solution {R : Type*} [CommRing R]
@@ -13,5 +19,5 @@ theorem solution {R : Type*} [CommRing R]
     rw [← key, Matrix.trace_units_conj, h1]
   · have hdet : N.det = M.det := by
       have := isConj_iff_eq.mp ((Matrix.detMonoidHom (n := Fin 2) (R := R)).map_isConj h.symm)
-      simpa [Matrix.coe_detMonoidHom] using this
+      simpa using this
     rw [hdet, h2]

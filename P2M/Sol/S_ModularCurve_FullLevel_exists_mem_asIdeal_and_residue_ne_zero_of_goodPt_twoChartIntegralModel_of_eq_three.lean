@@ -1,17 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 
-import Theorems.Thm_ModularCurve_mem_range_algebraMap_of_isAlgebraic_qExpFunctionFieldC
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import P2M.Util
+public import Theorems.Thm_ModularCurve_mem_range_algebraMap_of_isAlgebraic_qExpFunctionFieldC
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_mem_asIdeal_and_residue_ne_zero_of_goodPt_twoChartIntegralModel_of_eq_three
 
 set_option autoImplicit false
@@ -320,7 +322,7 @@ theorem solution
   have hjκ0 : jqModC (ResidueField ↥A) ≠ 0 := by
     intro h0
     have h1 := congrArg (fun s => HahnSeries.coeff s (-1 : ℤ)) h0
-    simp only [hcoeffκ, HahnSeries.coeff_zero] at h1
+    simp only [hcoeffκ] at h1
     exact one_ne_zero h1
   have hj₁L : ((j₁ : ↥(fieldBar q M')) : LaurentSeries (AlgebraicClosure ℚ)) = coeffEmb (AlgebraicClosure ℚ) jq := by rw [hj₁]; rfl
   have hjL0 : coeffEmb (AlgebraicClosure ℚ) jq ≠ 0 := by

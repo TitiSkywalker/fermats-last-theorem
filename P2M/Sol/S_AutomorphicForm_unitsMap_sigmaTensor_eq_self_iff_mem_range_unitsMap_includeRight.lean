@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_unitsMap_sigmaTensor_eq_self_iff_mem_range_unitsMap_includeRight
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ def Φ (τ : L ≃ₐ[K] L) : (L ⊗[K] InfiniteAdeleRing K) → (L ⊗[K] Infin
 theorem Φ_one (x : (L ⊗[K] InfiniteAdeleRing K)) : Φ K L 1 x = x := by
   induction x using TensorProduct.induction_on with
   | zero => simp [Φ]
-  | tmul l c => simp [Φ, Algebra.TensorProduct.map_tmul]
+  | tmul l c => simp [Φ]
   | add x y hx hy =>
     simp only [Φ, map_add] at hx hy ⊢
     rw [hx, hy]
@@ -33,7 +39,7 @@ theorem Φ_one (x : (L ⊗[K] InfiniteAdeleRing K)) : Φ K L 1 x = x := by
 theorem Φ_mul (τ₁ τ₂ : L ≃ₐ[K] L) (x : (L ⊗[K] InfiniteAdeleRing K)) : Φ K L (τ₁ * τ₂) x = Φ K L τ₁ (Φ K L τ₂ x) := by
   induction x using TensorProduct.induction_on with
   | zero => simp [Φ]
-  | tmul l c => simp [Φ, Algebra.TensorProduct.map_tmul, AlgEquiv.mul_apply]
+  | tmul l c => simp [Φ, Algebra.TensorProduct.map_tmul]
   | add x y hx hy =>
     simp only [Φ, map_add] at hx hy ⊢
     rw [hx, hy]

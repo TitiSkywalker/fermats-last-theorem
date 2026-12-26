@@ -1,12 +1,16 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_iotaGL_bump
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_iotaGL_bump
+public import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_rsLocalIntegral_sum_translate_eq_const_of_apply_one_ne_zero
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -45,7 +49,7 @@ private theorem det_eq_one_of_mem_range_unipotentGL2Hom {n : GL (Fin 2) F}
     Matrix.GeneralLinearGroup.det n = 1 := by
   obtain ⟨x, rfl⟩ := hn
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, unipotentGL2Hom, Matrix.det_fin_two]
+  simp [Matrix.GeneralLinearGroup.val_det_apply, unipotentGL2Hom]
 
 variable (v : HeightOneSpectrum (𝓞 ℚ))
 
@@ -307,7 +311,7 @@ private theorem continuous_unitOfPair (v : HeightOneSpectrum (𝓞 ℚ)) : Conti
 private theorem range_unitOfPair (v : HeightOneSpectrum (𝓞 ℚ)) :
     Set.range (unitOfPair v) = (AdelicDock.localLevelOne (𝓞 ℚ) ℚ v ⊤ : Set (GL (Fin 2) (v.adicCompletion ℚ))) := by
   ext g
-  simp only [Set.mem_range, SetLike.mem_coe, AdelicDock.mem_localLevelOne_iff, isLocalLevelOne_top_iff]
+  simp only [SetLike.mem_coe, AdelicDock.mem_localLevelOne_iff, isLocalLevelOne_top_iff]
   constructor
   · rintro ⟨q, rfl⟩
     exact ⟨fun i j => (q.1.1 i j).2, fun i j => (q.1.2 i j).2⟩
@@ -345,7 +349,7 @@ private theorem isClosed_unipotent_range (v : HeightOneSpectrum (𝓞 ℚ)) :
         ({g : GL (Fin 2) (v.adicCompletion ℚ) | (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 1 1 = 1} ∩
           {g : GL (Fin 2) (v.adicCompletion ℚ) | (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 1 0 = 0}) := by
     ext g
-    simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_inter_iff, Set.mem_setOf_eq]
+    simp only [MonoidHom.mem_range, Set.mem_inter_iff, Set.mem_setOf_eq]
     constructor
     · rintro ⟨x, rfl⟩
       simp [AutomorphicForm.unipotentGL2Hom, AutomorphicForm.unipotentGL2]
@@ -354,7 +358,7 @@ private theorem isClosed_unipotent_range (v : HeightOneSpectrum (𝓞 ℚ)) :
       apply Matrix.GeneralLinearGroup.ext
       intro i j
       fin_cases i <;> fin_cases j <;>
-        simp [AutomorphicForm.unipotentGL2Hom, AutomorphicForm.unipotentGL2, h₀₀, h₁₁, h₁₀]
+        simp [AutomorphicForm.unipotentGL2Hom, h₀₀, h₁₁, h₁₀]
   have hval : Continuous fun g : GL (Fin 2) (v.adicCompletion ℚ) =>
       (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) := Units.continuous_val
   have hc : ∀ i j : Fin 2, Continuous fun g : GL (Fin 2) (v.adicCompletion ℚ) =>

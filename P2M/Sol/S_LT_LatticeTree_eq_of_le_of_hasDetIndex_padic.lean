@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_eq_of_le_of_hasDetIndex_padic
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ theorem solution
   set h₀ : Matrix (Fin 2) (Fin 2) ℤ_[p] := Matrix.of h₀f with hh₀
   have hmap : h₀.map (algebraMap ℤ_[p] ℚ_[p]) = (h : Matrix (Fin 2) (Fin 2) ℚ_[p]) := by
     ext i j
-    simp only [Matrix.map_apply, hh₀, Matrix.of_apply]
+    simp only [Matrix.map_apply, hh₀]
     exact hh₀f i j
 
   have hp0 : (algebraMap ℤ_[p] ℚ_[p] (p : ℤ_[p])) ≠ 0 := by

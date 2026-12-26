@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_adelicGL3_archComponent3_eq_one_componentAt3_eq
 
@@ -29,7 +35,7 @@ noncomputable def localMat3 (g : Matrix (Fin 3) (Fin 3) (v.adicCompletion K)) : 
 theorem mapMatrix_localMat3_self (g : Matrix (Fin 3) (Fin 3) (v.adicCompletion K)) :
     (AdelicLevel.finAdeleEval R K v).mapMatrix (localMat3 R K v g) = g := by
   ext i j
-  simp [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.finAdeleEval_apply, localMat3]
+  simp [RingHom.mapMatrix_apply, AdelicLevel.finAdeleEval_apply, localMat3]
 
 theorem mapMatrix_localMat3_of_ne (g : Matrix (Fin 3) (Fin 3) (v.adicCompletion K))
     {w : HeightOneSpectrum R} (hw : w ≠ v) :
@@ -73,7 +79,7 @@ theorem adelic_matrix_eq {n : ℕ} {M N : Matrix (Fin n) (Fin n) (AdeleRing R K)
   ext i j
   have hw₁ := congrFun (congrFun h₁ i) j
   have hw₂ := congrFun (congrFun h₂ i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply,
+  simp only [RingHom.mapMatrix_apply, AdelicLevel.adeleArch_apply,
     AdelicLevel.adeleFin_apply] at hw₁ hw₂
   exact Prod.ext hw₁ hw₂
 

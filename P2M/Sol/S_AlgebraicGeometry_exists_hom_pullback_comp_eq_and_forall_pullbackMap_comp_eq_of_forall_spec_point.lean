@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_hom_pullback_comp_eq_and_forall_pullbackMap_comp_eq_of_forall_spec_point
 
 set_option autoImplicit false
@@ -19,9 +24,9 @@ theorem isPullback_map {W W' : Scheme.{u}} (t : W ⟶ B) (d : W' ⟶ W) (t' : W'
     (h : t' ≫ 𝟙 B = d ≫ t) :
     IsPullback (pullback.map f t' f t (𝟙 X) d (𝟙 B) (by rw [Category.comp_id, Category.id_comp]) h)
       (pullback.snd f t') (pullback.snd f t) d := by
-  refine IsPullback.of_right ?_ (by simp [pullback.map]) (IsPullback.of_hasPullback f t)
+  refine IsPullback.of_right ?_ (by simp) (IsPullback.of_hasPullback f t)
   have e : pullback.map f t' f t (𝟙 X) d (𝟙 B) (by rw [Category.comp_id, Category.id_comp]) h ≫ pullback.fst f t =
-      pullback.fst f t' := by simp [pullback.map]
+      pullback.fst f t' := by simp
   rw [e, ← hd]
   exact IsPullback.of_hasPullback f t'
 
@@ -113,12 +118,12 @@ theorem solution
       isPullback_map f (M.affineCover.f i ≫ πM) (pullback.fst (M.affineCover.f i) (M.affineCover.f j)) (pullback.fst (M.affineCover.f i) (M.affineCover.f j) ≫ (M.affineCover.f i ≫ πM)) rfl htQi
     have sbig : IsPullback (pullback.snd f (pullback.fst (M.affineCover.f i) (M.affineCover.f j) ≫ (M.affineCover.f i ≫ πM)) ≫ pullback.snd (M.affineCover.f i) (M.affineCover.f j)) (pullback.map f (pullback.fst (M.affineCover.f i) (M.affineCover.f j) ≫ (M.affineCover.f i ≫ πM)) f (M.affineCover.f i ≫ πM) (𝟙 X) (pullback.fst (M.affineCover.f i) (M.affineCover.f j)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) htQi) (M.affineCover.f j) (pullback.snd f (M.affineCover.f i ≫ πM) ≫ M.affineCover.f i) :=
       sqA.flip.paste_horiz (IsPullback.of_hasPullback (M.affineCover.f i) (M.affineCover.f j)).flip
-    have e1 : (pullback.map f (pullback.fst (M.affineCover.f i) (M.affineCover.f j) ≫ (M.affineCover.f i ≫ πM)) f (M.affineCover.f j ≫ πM) (𝟙 X) (pullback.snd (M.affineCover.f i) (M.affineCover.f j)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) htQj) ≫ pullback.snd f (M.affineCover.f j ≫ πM) = pullback.snd f (pullback.fst (M.affineCover.f i) (M.affineCover.f j) ≫ (M.affineCover.f i ≫ πM)) ≫ pullback.snd (M.affineCover.f i) (M.affineCover.f j) := by simp [pullback.map]
+    have e1 : (pullback.map f (pullback.fst (M.affineCover.f i) (M.affineCover.f j) ≫ (M.affineCover.f i ≫ πM)) f (M.affineCover.f j ≫ πM) (𝟙 X) (pullback.snd (M.affineCover.f i) (M.affineCover.f j)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) htQj) ≫ pullback.snd f (M.affineCover.f j ≫ πM) = pullback.snd f (pullback.fst (M.affineCover.f i) (M.affineCover.f j) ≫ (M.affineCover.f i ≫ πM)) ≫ pullback.snd (M.affineCover.f i) (M.affineCover.f j) := by simp
     have e3 : (pullback.map f (pullback.fst (M.affineCover.f i) (M.affineCover.f j) ≫ (M.affineCover.f i ≫ πM)) f (M.affineCover.f j ≫ πM) (𝟙 X) (pullback.snd (M.affineCover.f i) (M.affineCover.f j)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) htQj) ≫ (Scheme.Pullback.openCoverOfRight M.affineCover f πM).f j = (pullback.map f (pullback.fst (M.affineCover.f i) (M.affineCover.f j) ≫ (M.affineCover.f i ≫ πM)) f (M.affineCover.f i ≫ πM) (𝟙 X) (pullback.fst (M.affineCover.f i) (M.affineCover.f j)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) htQi) ≫ (Scheme.Pullback.openCoverOfRight M.affineCover f πM).f i := by
-      apply pullback.hom_ext <;> simp [Scheme.Pullback.openCoverOfRight_f, pullback.map, pullback.condition]
+      apply pullback.hom_ext <;> simp [Scheme.Pullback.openCoverOfRight_f, pullback.condition]
     have sqQ : IsPullback (pullback.map f (pullback.fst (M.affineCover.f i) (M.affineCover.f j) ≫ (M.affineCover.f i ≫ πM)) f (M.affineCover.f i ≫ πM) (𝟙 X) (pullback.fst (M.affineCover.f i) (M.affineCover.f j)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) htQi) (pullback.map f (pullback.fst (M.affineCover.f i) (M.affineCover.f j) ≫ (M.affineCover.f i ≫ πM)) f (M.affineCover.f j ≫ πM) (𝟙 X) (pullback.snd (M.affineCover.f i) (M.affineCover.f j)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) htQj) ((Scheme.Pullback.openCoverOfRight M.affineCover f πM).f i) ((Scheme.Pullback.openCoverOfRight M.affineCover f πM).f j) := by
       have e2 : (Scheme.Pullback.openCoverOfRight M.affineCover f πM).f i ≫ pullback.snd f πM = pullback.snd f (M.affineCover.f i ≫ πM) ≫ M.affineCover.f i := by
-        simp [Scheme.Pullback.openCoverOfRight_f, pullback.map]
+        simp [Scheme.Pullback.openCoverOfRight_f]
       refine (IsPullback.of_right ?_ e3 (tV j).flip).flip
       erw [e1, e2]
       exact sbig
@@ -136,9 +141,9 @@ theorem solution
         erw [P1 i _ _ _ hci, P1 j _ _ _ hcj]
         erw [Category.assoc, Category.assoc, pullback.condition]
       have ei : (Scheme.Pullback.openCoverOfRight (pullback (M.affineCover.f i) (M.affineCover.f j)).affineCover f (pullback.fst (M.affineCover.f i) (M.affineCover.f j) ≫ (M.affineCover.f i ≫ πM))).f k ≫ (pullback.map f (pullback.fst (M.affineCover.f i) (M.affineCover.f j) ≫ (M.affineCover.f i ≫ πM)) f (M.affineCover.f i ≫ πM) (𝟙 X) (pullback.fst (M.affineCover.f i) (M.affineCover.f j)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) htQi) = pullback.map f ((pullback (M.affineCover.f i) (M.affineCover.f j)).affineCover.f k ≫ (pullback.fst (M.affineCover.f i) (M.affineCover.f j) ≫ (M.affineCover.f i ≫ πM))) f (M.affineCover.f i ≫ πM) (𝟙 X) ((pullback (M.affineCover.f i) (M.affineCover.f j)).affineCover.f k ≫ pullback.fst (M.affineCover.f i) (M.affineCover.f j)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) hci := by
-        apply pullback.hom_ext <;> simp [Scheme.Pullback.openCoverOfRight_f, pullback.map]
+        apply pullback.hom_ext <;> simp [Scheme.Pullback.openCoverOfRight_f]
       have ej : (Scheme.Pullback.openCoverOfRight (pullback (M.affineCover.f i) (M.affineCover.f j)).affineCover f (pullback.fst (M.affineCover.f i) (M.affineCover.f j) ≫ (M.affineCover.f i ≫ πM))).f k ≫ (pullback.map f (pullback.fst (M.affineCover.f i) (M.affineCover.f j) ≫ (M.affineCover.f i ≫ πM)) f (M.affineCover.f j ≫ πM) (𝟙 X) (pullback.snd (M.affineCover.f i) (M.affineCover.f j)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) htQj) = pullback.map f ((pullback (M.affineCover.f i) (M.affineCover.f j)).affineCover.f k ≫ (pullback.fst (M.affineCover.f i) (M.affineCover.f j) ≫ (M.affineCover.f i ≫ πM))) f (M.affineCover.f j ≫ πM) (𝟙 X) ((pullback (M.affineCover.f i) (M.affineCover.f j)).affineCover.f k ≫ pullback.snd (M.affineCover.f i) (M.affineCover.f j)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) hcj := by
-        apply pullback.hom_ext <;> simp [Scheme.Pullback.openCoverOfRight_f, pullback.map]
+        apply pullback.hom_ext <;> simp [Scheme.Pullback.openCoverOfRight_f]
       have ei' := congrArg (· ≫ φ i) ei
       have ej' := congrArg (· ≫ φ j) ej
       simp only [Category.assoc] at ei' ej'
@@ -159,7 +164,7 @@ theorem solution
     intro i
     rw [← Category.assoc]
     erw [Scheme.Cover.ι_glueMorphisms, hφ i]
-    simp [Scheme.Pullback.openCoverOfRight_f, pullback.map]
+    simp [pullback.map]
   · intro S' _ s φ₁ hφ₁
     apply Scheme.Cover.hom_ext (Scheme.Pullback.openCoverOfRight ((M.affineCover.pullback₁ (pt S' s φ₁ hφ₁).1).bind (fun j => ((M.affineCover.pullback₁ (pt S' s φ₁ hφ₁).1).X j).affineCover)) f s)
     rintro ⟨j, l⟩
@@ -179,8 +184,7 @@ theorem solution
 
     have eL : (Scheme.Pullback.openCoverOfRight ((M.affineCover.pullback₁ (pt S' s φ₁ hφ₁).1).bind (fun j => ((M.affineCover.pullback₁ (pt S' s φ₁ hφ₁).1).X j).affineCover)) f s).f ⟨j, l⟩ ≫ pullback.map f s f πM (𝟙 X) (pt S' s φ₁ hφ₁).1 (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, (pt S' s φ₁ hφ₁).2]) = pullback.map f (((pullback (pt S' s φ₁ hφ₁).1 (M.affineCover.f j)).affineCover.f l ≫ pullback.fst (pt S' s φ₁ hφ₁).1 (M.affineCover.f j)) ≫ s) f (M.affineCover.f j ≫ πM) (𝟙 X) ((pullback (pt S' s φ₁ hφ₁).1 (M.affineCover.f j)).affineCover.f l ≫ pullback.snd (pt S' s φ₁ hφ₁).1 (M.affineCover.f j)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) hD ≫ (Scheme.Pullback.openCoverOfRight M.affineCover f πM).f j := by
       apply pullback.hom_ext <;>
-        simp [Scheme.Pullback.openCoverOfRight_f, pullback.map, PreZeroHypercover.bind_f, Precoverage.ZeroHypercover.bind,
-          pullback.condition]
+        simp [Scheme.Pullback.openCoverOfRight_f, pullback.map, PreZeroHypercover.bind_f, pullback.condition]
     have eR : (Scheme.Pullback.openCoverOfRight ((M.affineCover.pullback₁ (pt S' s φ₁ hφ₁).1).bind (fun j => ((M.affineCover.pullback₁ (pt S' s φ₁ hφ₁).1).X j).affineCover)) f s).f ⟨j, l⟩ ≫ φ₁ = pullback.map f (((pullback (pt S' s φ₁ hφ₁).1 (M.affineCover.f j)).affineCover.f l ≫ pullback.fst (pt S' s φ₁ hφ₁).1 (M.affineCover.f j)) ≫ s) f s (𝟙 X) ((pullback (pt S' s φ₁ hφ₁).1 (M.affineCover.f j)).affineCover.f l ≫ pullback.fst (pt S' s φ₁ hφ₁).1 (M.affineCover.f j)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) hC ≫ φ₁ := rfl
     have s1 : (Scheme.Pullback.openCoverOfRight ((M.affineCover.pullback₁ (pt S' s φ₁ hφ₁).1).bind (fun j => ((M.affineCover.pullback₁ (pt S' s φ₁ hφ₁).1).X j).affineCover)) f s).f ⟨j, l⟩ ≫ (pullback.map f s f πM (𝟙 X) (pt S' s φ₁ hφ₁).1 (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, (pt S' s φ₁ hφ₁).2]) ≫ Scheme.Cover.glueMorphisms (Scheme.Pullback.openCoverOfRight M.affineCover f πM) φ hcompat) = (pullback.map f (((pullback (pt S' s φ₁ hφ₁).1 (M.affineCover.f j)).affineCover.f l ≫ pullback.fst (pt S' s φ₁ hφ₁).1 (M.affineCover.f j)) ≫ s) f (M.affineCover.f j ≫ πM) (𝟙 X) ((pullback (pt S' s φ₁ hφ₁).1 (M.affineCover.f j)).affineCover.f l ≫ pullback.snd (pt S' s φ₁ hφ₁).1 (M.affineCover.f j)) (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) hD ≫ (Scheme.Pullback.openCoverOfRight M.affineCover f πM).f j) ≫ Scheme.Cover.glueMorphisms (Scheme.Pullback.openCoverOfRight M.affineCover f πM) φ hcompat :=
       (Category.assoc _ _ _).symm.trans (congrArg (· ≫ Scheme.Cover.glueMorphisms (Scheme.Pullback.openCoverOfRight M.affineCover f πM) φ hcompat) eL)

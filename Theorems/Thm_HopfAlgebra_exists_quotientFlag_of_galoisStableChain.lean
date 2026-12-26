@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_quotientFlag_of_galoisStableChain
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_quotientFlag_of_galoisStableChain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem HopfAlgebra.exists_quotientFlag_of_galoisStableChain
     (R : Type) [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]

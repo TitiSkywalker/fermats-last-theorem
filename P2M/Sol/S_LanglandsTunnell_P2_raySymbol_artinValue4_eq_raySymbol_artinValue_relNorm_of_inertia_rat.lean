@@ -1,8 +1,13 @@
-import Definitions.Def_LanglandsTunnell_C4Character
-import Definitions.Def_LanglandsTunnell_ArtinFrobenius
-import Theorems.Thm_AlgebraicCurve_relNorm_eq_pow_of_isMaximal_of_isSeparable
-import Theorems.Thm_LanglandsTunnell_artinValue4_eq_artinValue_under_pow
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_C4Character
+public import Definitions.Def_LanglandsTunnell_ArtinFrobenius
+public import Theorems.Thm_AlgebraicCurve_relNorm_eq_pow_of_isMaximal_of_isSeparable
+public import Theorems.Thm_LanglandsTunnell_artinValue4_eq_artinValue_under_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_P2_raySymbol_artinValue4_eq_raySymbol_artinValue_relNorm_of_inertia_rat
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

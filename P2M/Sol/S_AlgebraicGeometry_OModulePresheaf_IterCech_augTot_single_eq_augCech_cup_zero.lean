@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import Definitions.Def_AlgebraicGeometry_BiCech
-import Definitions.Def_AlgebraicGeometry_BoundedCochainTensor
-import Definitions.Def_AlgebraicGeometry_IterCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechOrdered
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_od_oext
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_ores_ounitPullback_oext
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
+public import Definitions.Def_AlgebraicGeometry_DoubleComplex
+public import Definitions.Def_AlgebraicGeometry_BiCech
+public import Definitions.Def_AlgebraicGeometry_BoundedCochainTensor
+public import Definitions.Def_AlgebraicGeometry_IterCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechOrdered
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_od_oext
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_ores_ounitPullback_oext
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_IterCech_augTot_single_eq_augCech_cup_zero
 
 set_option autoImplicit false
@@ -150,7 +155,7 @@ theorem aval_zero_eq (α : (unit πX).cochain 𝔘 0) (hα : (unit πX).d 𝔘 0
   have h0 : 𝔘.oface w 0 = u := by
     funext j
     simp only [Scheme.OrderedAffineCover.oface, Function.comp_apply, Fin.succAbove_zero, w, Fin.val_succ,
-      Nat.succ_ne_zero, if_false]
+      Nat.succ_ne_zero]
     exact congrArg u (Fin.eq_zero j).symm
   have h1 : 𝔘.oface w 1 = v := by
     funext j

@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
-import Theorems.Thm_NumberField_nonempty_algHom_adicCompletion_of_nontrivial_extension_of_prime
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_AdelicHaar
+public import Theorems.Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
+public import Theorems.Thm_NumberField_nonempty_algHom_adicCompletion_of_nontrivial_extension_of_prime
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_ne_and_normString_diagUnits2_eq_toTensorGL_and_norm_eq_pow_inertiaDeg_mul_of_ramificationIdx_eq_one_of_prime
 
 set_option autoImplicit false
@@ -95,7 +98,7 @@ def psi : L ⊗[K] A →ₐ[K] (Fin (Module.finrank K L) → A) :=
 
 @[scoped simp] theorem psi_tmul (x : L) (a : A) (i : Fin (Module.finrank K L)) :
     psi K L A σ ι (x ⊗ₜ a) i = ι ((σ ^ (i : ℕ)) x) * a := by
-  simp [psi, Algebra.TensorProduct.lift_tmul]
+  simp [psi]
 
 theorem psi_smul (a : A) (z : L ⊗[K] A) : psi K L A σ ι (a • z) = a • psi K L A σ ι z := by
   induction z using TensorProduct.induction_on with
@@ -103,10 +106,10 @@ theorem psi_smul (a : A) (z : L ⊗[K] A) : psi K L A σ ι (a • z) = a • ps
   | tmul x b =>
       have h : a • (x ⊗ₜ[K] b) = x ⊗ₜ[K] (a * b) := by
         rw [TensorProduct.RightActions.smul_def]
-        simp [TensorProduct.smul_tmul', smul_eq_mul]
+        simp [TensorProduct.smul_tmul']
       rw [h]
       funext i
-      simp only [psi_tmul, Pi.smul_apply, smul_eq_mul]
+      simp only [psi_tmul, Pi.smul_apply]
       ring
   | add z w hz hw => rw [smul_add, map_add, hz, hw, map_add, smul_add]
 
@@ -141,7 +144,7 @@ theorem psi_sigmaTensor (hℓ : σ ^ Module.finrank K L = 1) (z : L ⊗[K] A)
   | tmul x b =>
       have hs : AutomorphicForm.sigmaTensor K L A σ (x ⊗ₜ[K] b) = σ x ⊗ₜ[K] b := rfl
       rw [hs, psi_tmul, psi_tmul, val_finRotate, pow_mod_apply K L σ hℓ, pow_succ, AlgEquiv.mul_apply]
-  | add z w hz hw => simp [map_add, hz, hw]
+  | add z w hz hw => simp [hz, hw]
 
 end Split
 
@@ -155,7 +158,7 @@ noncomputable def aBasis : Module.Basis (Fin (Module.finrank K L)) A (L ⊗[K] A
 
 theorem aBasis_apply (j : Fin (Module.finrank K L)) :
     aBasis K L A j = (Module.finBasis K L j) ⊗ₜ[K] (1 : A) := by
-  simp [aBasis, TensorProduct.RightActions.Algebra.TensorProduct.basis, Algebra.TensorProduct.basis_apply]
+  simp [aBasis, TensorProduct.RightActions.Algebra.TensorProduct.basis]
 
 noncomputable def dedekindMatrix : Matrix (Fin (Module.finrank K L)) (Fin (Module.finrank K L)) L :=
   Matrix.of fun i j => (σ ^ (i : ℕ)) (Module.finBasis K L j)
@@ -178,8 +181,8 @@ theorem det_dedekindMatrix_ne_zero (hdeg : (Module.finrank K L).Prime) (hσ : σ
   apply (Module.finBasis K L).ext
   intro j
   have hj := congrFun hc j
-  simp only [Matrix.vecMul, dotProduct, dedekindMatrix_apply, Pi.zero_apply] at hj
-  simpa [LinearMap.sum_apply, LinearMap.smul_apply] using hj
+  simp only [Matrix.vecMul, dotProduct, Pi.zero_apply] at hj
+  simpa [LinearMap.sum_apply] using hj
 
 theorem toMatrix_psiLinear :
     LinearMap.toMatrix (aBasis K L A) (Pi.basisFun A (Fin (Module.finrank K L))) (psiLinear K L A σ ι) =
@@ -602,10 +605,10 @@ theorem exists_diagUnits2_eq_normPreimage (ι : L →ₐ[K] A) (hdeg : (Module.f
   rw [coe_diagUnits2]
   ext p q
   fin_cases p <;> fin_cases q
-  · simp [IsUnit.unit_spec]
+  · simp
   · simp [hoff 0 1 (by decide)]
   · simp [hoff 1 0 (by decide)]
-  · simp [IsUnit.unit_spec]
+  · simp
 
 end Diag
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_ne_and_normString_diagUnits2_eq_toTensorGL_and_norm_eq_pow_inertiaDeg_mul_of_ramificationIdx_eq_one_of_prime.P2mArchSplitBrick"

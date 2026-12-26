@@ -1,4 +1,10 @@
-import Definitions.Def_AdicCompletionRingFunctoriality
+module
+public import Definitions.Def_AdicCompletionRingFunctoriality
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u₁ u₂ u₃
 

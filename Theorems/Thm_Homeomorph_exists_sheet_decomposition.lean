@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Homeomorph_exists_sheet_decomposition
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Homeomorph_exists_sheet_decomposition
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Homeomorph.exists_sheet_decomposition {E X I : Type*} [TopologicalSpace E]
     [TopologicalSpace X] [TopologicalSpace I] [DiscreteTopology I] {f : E → X} {U : Set X}

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Representation_exists_trace_ne_one_add_det_of_irreducible
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Representation_exists_trace_ne_one_add_det_of_irreducible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Representation.exists_trace_ne_one_add_det_of_irreducible {k G V : Type*} [Field k] [Group G]
     [AddCommGroup V] [Module k V] (ρ : Representation k G V) (hfr : Module.finrank k V = 2)

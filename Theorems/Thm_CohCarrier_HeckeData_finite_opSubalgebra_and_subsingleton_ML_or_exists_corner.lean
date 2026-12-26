@@ -1,11 +1,15 @@
-import Definitions.Def_CohCarrier_HeckeData
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.Noetherian.Defs
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
-import P2M.Util
-import P2M.Sol.S_CohCarrier_HeckeData_finite_opSubalgebra_and_subsingleton_ML_or_exists_corner
+module
+public import Definitions.Def_CohCarrier_HeckeData
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.RingTheory.Noetherian.Defs
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_HeckeData_finite_opSubalgebra_and_subsingleton_ML_or_exists_corner
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

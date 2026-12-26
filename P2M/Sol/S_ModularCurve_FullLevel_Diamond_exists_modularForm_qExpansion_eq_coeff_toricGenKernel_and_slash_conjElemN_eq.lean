@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
-import Theorems.Thm_ModularCurve_toricPoint_level_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
+public import Theorems.Thm_ModularCurve_toricPoint_level_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_exists_modularForm_qExpansion_eq_coeff_toricGenKernel_and_slash_conjElemN_eq
 
 set_option autoImplicit false
@@ -130,7 +135,7 @@ theorem heckeDiagMatrix_mul_mapGL (hN : N ≠ 0) (γ : SL(2, ℤ)) (e : ℤ) (he
   have he' : ((γ 1 0 : ℤ) : ℝ) = (N : ℝ) * (e : ℝ) := by exact_mod_cast he
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [hN, Matrix.mul_apply, Fin.sum_univ_two, conjUp, he'] <;> ring
+    simp [hN, Matrix.mul_apply, Fin.sum_univ_two, he'] <;> ring
 
 def diagQ (hN : N ≠ 0) : GL (Fin 2) ℚ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero !![(N : ℚ), 0; 0, 1]
@@ -184,7 +189,7 @@ theorem exists_conjUp_mem [NeZero N] (γ : SL(2, ℤ))
     exact h
   refine Subgroup.mem_inf.mpr ⟨?_, ?_⟩
   · rw [Gamma1_mem]
-    refine ⟨by simpa using ha, by simpa using hd, ?_⟩
+    refine ⟨ha, hd, ?_⟩
     rw [conjUp_apply_one_zero]
     push_cast
     rw [mul_comm (N : ZMod N) (M : ZMod N), ZMod.natCast_self, mul_zero, zero_mul]
@@ -462,12 +467,12 @@ open Finset
 def A (p k : ℕ) : Finset ℕ := (Finset.Icc 1 (p ^ k / 2)).filter (fun a => ¬ p ∣ a)
 
 theorem mem_A {p k a : ℕ} : a ∈ A p k ↔ (1 ≤ a ∧ a ≤ p ^ k / 2) ∧ ¬ p ∣ a := by
-  simp [A, Finset.mem_filter, Finset.mem_Icc]
+  simp [A, Finset.mem_Icc]
 
 theorem card_filter_not_dvd_Icc (p h : ℕ) (hp : 0 < p) :
     ((Finset.Icc 1 h).filter (fun a => ¬ p ∣ a)).card = h - h / p := by
   have h1 : Finset.Icc 1 h = Finset.Ioc 0 h := by
-    ext a; simp [Finset.mem_Icc, Finset.mem_Ioc]; omega
+    ext a; simp [Finset.mem_Icc]; omega
   rw [h1]
   have hdvd : ((Finset.Ioc 0 h).filter (fun a => p ∣ a)).card = h / p := Nat.Ioc_filter_dvd_card_eq_div h p
   have htot := Finset.card_filter_add_card_filter_not (s := Finset.Ioc 0 h) (fun a => p ∣ a)

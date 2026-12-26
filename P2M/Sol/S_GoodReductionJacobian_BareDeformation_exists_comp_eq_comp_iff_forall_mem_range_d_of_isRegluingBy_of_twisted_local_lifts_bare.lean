@@ -1,26 +1,30 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_GoodReductionJacobian_IsRegluingBy
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
-import Definitions.Def_Algebra_PointDerivations
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_hom_lift_iff_forall_mem_range_d_of_local_lifts
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_comp_of_flat
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_iff_isTangentCoordsOfPairAtVia_top
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_unitPullback
-import Theorems.Thm_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_ringEquiv_tensor_sections_baseChange_inter
-import Theorems.Thm_AlgebraicGeometry_isClosedImmersion_and_surjective_and_isProper_of_isPullback_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_GoodReductionJacobian_IsRegluingBy
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
+public import Definitions.Def_Algebra_PointDerivations
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_hom_lift_iff_forall_mem_range_d_of_local_lifts
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_comp_of_flat
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_iff_isTangentCoordsOfPairAtVia_top
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_unitPullback
+public import Theorems.Thm_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_ringEquiv_tensor_sections_baseChange_inter
+public import Theorems.Thm_AlgebraicGeometry_isClosedImmersion_and_surjective_and_isProper_of_isPullback_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_exists_comp_eq_comp_iff_forall_mem_range_d_of_isRegluingBy_of_twisted_local_lifts_bare
 
 set_option autoImplicit false
@@ -709,7 +713,7 @@ theorem solution
         (Ψ.inv ≫ pullback.fst D₀.f (specMap B (ResidueField B))) (𝒰.inter s)
         ((𝒲.baseChange D.f (ResidueField B)).inter s) ⊤ ((hinter s).trans (Ψ.inv.preimage_mono (𝒰.baseChange_inter_le D₀.f (ResidueField B) s)))
         (fun x _ => x.2), ι_appLE_top] at E
-      simp only [CommRingCat.hom_comp, RingHom.comp_apply] at E
+      simp only [CommRingCat.hom_comp] at E
       have hcancel : ∀ u v : Γ(pullback D.f (specMap B (ResidueField B)), (𝒲.baseChange D.f (ResidueField B)).inter s),
           (((𝒲.baseChange D.f (ResidueField B)).inter s).topIso.hom).hom ((((𝒲.baseChange D.f (ResidueField B)).inter s).topIso.inv).hom u) =
           (((𝒲.baseChange D.f (ResidueField B)).inter s).topIso.hom).hom ((((𝒲.baseChange D.f (ResidueField B)).inter s).topIso.inv).hom v) → u = v := by

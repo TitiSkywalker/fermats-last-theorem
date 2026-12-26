@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
 
-import Theorems.Thm_MvFormalGroup_CartierModule_tangent_eq_zero_iff_exists_verschiebung_eq
-import P2M.Util
+public import Theorems.Thm_MvFormalGroup_CartierModule_tangent_eq_zero_iff_exists_verschiebung_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_CartierModule_existsUnique_eq_sum_verschiebungInt_iterate_homothety_add_of_charP
 
 set_option autoImplicit false
@@ -101,7 +106,7 @@ theorem main (hf : IsUnit (Matrix.of fun i j => tangent (f i) j).det) :
     intro g
     refine ⟨(Fin.elim0, g), by simp, ?_⟩
     rintro ⟨c', h'⟩ hg
-    simp only [Finset.univ_eq_empty, Finset.sum_empty, Function.iterate_zero, id_eq, zero_add] at hg
+    simp only [Finset.univ_eq_empty, Finset.sum_empty, Function.iterate_zero, zero_add] at hg
     exact Prod.ext (funext fun i => i.elim0) hg.symm
   | succ N ih =>
     intro g

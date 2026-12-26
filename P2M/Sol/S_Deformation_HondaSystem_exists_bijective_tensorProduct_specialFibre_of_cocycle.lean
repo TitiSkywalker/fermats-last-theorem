@@ -1,20 +1,26 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_Dieudonne_FontaineHodge
-import Definitions.Def_Dieudonne_UnipotentWittCovector
-import Definitions.Def_Dieudonne_FontaineFunctor
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_Deformation_SplitCoordinates
-import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
-import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_Dieudonne_FontaineHodge
+public import Definitions.Def_Dieudonne_UnipotentWittCovector
+public import Definitions.Def_Dieudonne_FontaineFunctor
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_Deformation_SplitCoordinates
+public import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
+public import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
+import all Mathlib.RingTheory.MvPowerSeries.Evaluation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_HondaSystem_exists_bijective_tensorProduct_specialFibre_of_cocycle
 
 set_option autoImplicit false
@@ -27,6 +33,7 @@ universe u v
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 namespace MvFormalGroup
 p2m_export "MvFormalGroup" "IsComm map nthSeries nthSeries_zero nthSeries_succ mk toPowerSeries constantCoeff_eq_zero constantCoeff_nthSeries adicEval adicEval_mem_radical map_adicEval Points Points.val_zero Points.val_add Points.add_zero algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical"
@@ -67,7 +74,7 @@ theorem nthSeries_map (f : R →+* S) (F : MvFormalGroup g R) (n : ℕ) (i : Fin
     funext s
     rcases s with j | j
     · exact ih j
-    · simp [map_X]
+    · simp
 
 end MvFormalGroup
 p2m_reactivate "P2MW.S_Deformation_HondaSystem_exists_bijective_tensorProduct_specialFibre_of_cocycle.MvFormalGroup"

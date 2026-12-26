@@ -1,10 +1,14 @@
-import Theorems.Thm_AlgebraicGeometry_Scheme_isSheaf_smallFppfTopology_specInt_pullback_forget_comp
-import Theorems.Thm_exists_sub_one_mem_span_and_mul_sub_one_eq_zero_of_pow_eq_one_of_sub_one_mem_span_pow
-import Theorems.Thm_ZMod_natCard_dvd_of_forall_pow_eq_one_units_prime_pow
-import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
-import Definitions.Def_AlgebraicGeometry_FppfH0Identification
-import Mathlib
-import P2M.Util
+module
+public import Theorems.Thm_AlgebraicGeometry_Scheme_isSheaf_smallFppfTopology_specInt_pullback_forget_comp
+public import Theorems.Thm_exists_sub_one_mem_span_and_mul_sub_one_eq_zero_of_pow_eq_one_of_sub_one_mem_span_pow
+public import Theorems.Thm_ZMod_natCard_dvd_of_forall_pow_eq_one_units_prime_pow
+public import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
+public import Definitions.Def_AlgebraicGeometry_FppfH0Identification
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_shortExact_natCard_fppfCohomology_zero_dvd_of_injective_of_range_iff
 
 set_option autoImplicit false
@@ -50,7 +54,7 @@ abbrev bc : specInt.Fppf ⥤ Scheme.{0} :=
 @[reassoc]
 theorem bc_map_fst {V U : specInt.Fppf} (k : V ⟶ U) :
     (bc p q).map k ≫ pullback.fst U.hom (ιT p q) = pullback.fst V.hom (ιT p q) ≫ k.left := by
-  dsimp [Over.pullback, Scheme.Fppf.forget]
+  dsimp [Scheme.Fppf.forget]
   erw [pullback.lift_fst]
   try rfl
 
@@ -124,7 +128,7 @@ theorem unitOf_map {X Y : Scheme.{0}} (g : Y ⟶ X)
   simp only [unitOf]
   have hn := (kernel.ι (FppfKummerSES.gmPowSelf.{0} q)).hom.naturality g.op
   have hn' := ConcreteCategory.congr_hom hn y
-  simp only [AddCommGrpCat.hom_comp, AddMonoidHom.coe_comp, Function.comp_apply] at hn'
+  simp only [AddCommGrpCat.hom_comp, Function.comp_apply] at hn'
   erw [hn']
   rfl
 
@@ -202,7 +206,7 @@ theorem φ_app_eq_zero_of_mem_range (U : specInt.Fppf) (c : C.obj.obj (op U))
   apply eq_zero_of_unitOf_eq_one
   rw [unitOf_map]
   apply Units.ext
-  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Units.val_one]
+  simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Units.val_one]
 
   exact map_eq_one_of_mul_sub_one_eq_zero (pullback.fst U.hom (ιT p q)).appTop.hom p (lvl p q)
     (natCast_pow_lvl_eq_zero p q U) a t _ ht.symm ha

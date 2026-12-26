@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_exists_grid_reProdIm
 
 open Set
@@ -138,7 +144,7 @@ theorem solution {a₁ a₂ b₁ b₂ δ : ℝ} (ha : a₁ ≤ a₂) (hb : b₁ 
   ·
     rintro ⟨⟨i, hi⟩, ⟨j, hj⟩⟩
     rw [Complex.mem_reProdIm]
-    simp only [Set.mem_Icc]
+    simp only
     have h1 := pt_mem (a := a₁) hℓ₁ (Nat.lt_succ_iff.mp hi)
     have h2 := pt_mem (a := b₁) hℓ₂ (Nat.lt_succ_iff.mp hj)
     refine ⟨⟨h1.1, ?_⟩, ⟨h2.1, ?_⟩⟩ <;> linarith [h1.2, h2.2]

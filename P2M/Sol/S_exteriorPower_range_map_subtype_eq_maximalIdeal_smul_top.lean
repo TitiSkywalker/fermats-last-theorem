@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_exteriorPower_range_map_subtype_eq_maximalIdeal_smul_top
 
 set_option autoImplicit false
@@ -13,7 +19,7 @@ theorem exteriorPower.ιMulti_family_smul_basis {R : Type*} [CommRing R] {M : Ty
     {d : ℕ} (b : Module.Basis (Fin d) R M) (a : Fin d → R) (s : Set.powersetCard (Fin d) d) :
     exteriorPower.ιMulti_family R d (fun i => a i • b i) s = (∏ i, a i) • exteriorPower.ιMulti_family R d b s := by
   apply Subtype.ext
-  simp only [exteriorPower.ιMulti_family_apply_coe, ExteriorAlgebra.ιMulti_family]
+  simp only [exteriorPower.ιMulti_family_apply_coe]
   set e := ⇑(Set.powersetCard.ofFinEmbEquiv.symm s) with he_def
   change ExteriorAlgebra.ιMulti R d (fun i => a (e i) • b (e i)) = _
   rw [AlternatingMap.map_smul_univ, Submodule.coe_smul]
@@ -32,7 +38,7 @@ theorem exteriorPower.range_map_subtype_span_smul_basis {R : Type*} [CommRing R]
   have hrange : Set.range (exteriorPower.ιMulti_family R d fun i => a i • b i) =
       (∏ i, a i) • Set.range (exteriorPower.ιMulti_family R d b) := by
     ext x
-    simp only [Set.mem_range, Set.mem_smul_set, exteriorPower.ιMulti_family_smul_basis]
+    simp only [Set.mem_range, exteriorPower.ιMulti_family_smul_basis]
     constructor
     · rintro ⟨s, rfl⟩; exact ⟨_, ⟨s, rfl⟩, rfl⟩
     · rintro ⟨_, ⟨s, rfl⟩, rfl⟩; exact ⟨s, rfl⟩

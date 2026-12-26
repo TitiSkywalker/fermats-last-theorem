@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_clm_opNorm_le_noAtomicMass_apply_eq_tsum_integral_mul_fourier_of_summable_of_ae_measure_fibre_eq_zero
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ lemma chr_add {d : ℕ} (n : Fin d → ℤ) (θ θ' : Tor d) : chr n (θ + θ') 
   unfold chr
   rw [← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun i _ => ?_
-  simpa using fourier_add_point (n := n i) (θ i) (θ' i)
+  exact fourier_add_point (n := n i) (θ i) (θ' i)
 
 lemma chr_add_index {d : ℕ} (n n' : Fin d → ℤ) (θ : Tor d) : chr (n + n') θ = chr n θ * chr n' θ := by
   unfold chr
@@ -96,7 +102,7 @@ lemma norm_innerF_le_measure (g : C(Tor d, ℂ)) (B : Set (Tor d)) (hB : Measura
         · exact (integrable_indicator_iff hS).mpr (integrableOn_const (hs := by simp))
         · refine Filter.Eventually.of_forall fun q => ?_
           by_cases hq : p + q ∈ B
-          · simp only [Set.indicator, Set.mem_setOf_eq, hq, if_true]
+          · simp only [Set.indicator, Set.mem_setOf_eq, hq]
             rw [norm_mul, norm_chr, mul_one]
             exact hg1 _
           · simp only [Set.indicator, Set.mem_setOf_eq, hq, if_false]
@@ -135,7 +141,7 @@ lemma innerF_smul (cst : ℂ) (g : C(Tor d, ℂ)) (p : Tor d) :
   rw [← integral_const_mul]
   congr 1
   funext q
-  simp only [ContinuousMap.smul_apply, smul_eq_mul]
+  simp only [ContinuousMap.smul_apply]
   ring
 
 variable (vol : Measure Y) (P : (Fin a → ℤ) → Y → Tor d) (hP : ∀ κ, Continuous (P κ))
@@ -237,7 +243,7 @@ def box (τ : Tor d) (j : ℕ) : Set (Tor d) := {θ | ∀ i, dist (θ i) (τ i) 
 
 lemma isOpen_box (τ : Tor d) (j : ℕ) : IsOpen (box τ j) := by
   have : box τ j = Set.univ.pi fun i => Metric.ball (τ i) (1 / ((j : ℝ) + 1)) := by
-    ext θ; simp [box, Metric.mem_ball]
+    ext θ; simp [box]
   rw [this]
   exact isOpen_set_pi Set.finite_univ fun i _ => Metric.isOpen_ball
 
@@ -251,7 +257,7 @@ lemma box_antitone (τ : Tor d) : Antitone (box τ) := by
 
 lemma iInter_box (τ : Tor d) : ⋂ j, box τ j = {τ} := by
   ext θ
-  simp only [Set.mem_iInter, Set.mem_singleton_iff]
+  simp only [Set.mem_iInter]
   constructor
   · intro h
     funext i
@@ -273,8 +279,8 @@ lemma iInter_translate_box (τ p : Tor d) :
     ⋂ j, {q : Tor d | p + q ∈ box τ j} = {q | p + q = τ} := by
   ext q
   have := Set.ext_iff.mp (iInter_box τ) (p + q)
-  simp only [Set.mem_iInter, Set.mem_singleton_iff] at this
-  simp only [Set.mem_iInter, Set.mem_setOf_eq]
+  simp only [Set.mem_iInter] at this
+  simp only [Set.mem_iInter]
   exact this
 
 lemma tendsto_measure_translate_box (τ p : Tor d) :
@@ -352,7 +358,7 @@ theorem noAtom_LamCLM
     apply hg0
     simp only [box, Set.mem_setOf_eq, not_forall] at hθ
     obtain ⟨i, hi⟩ := hθ
-    exact ⟨i, by simpa [Metric.mem_ball] using hi⟩
+    exact ⟨i, by simpa using hi⟩
 
   have hint_h : ∀ κ, Integrable (fun y => ‖c κ y‖ * h j κ y) vol := by
     intro κ

@@ -1,14 +1,17 @@
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicHaar
+public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
+public import Definitions.Def_NumberField_AdelicHeight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
 
 set_option Elab.async false
+set_option Elab.async true
 
 section RHMODFold_JE2aFlatAdelic
 
@@ -450,6 +453,7 @@ p2m_reactivate "P2MW.S_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mu
 section RHMODFold_JE2aHMod2
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -547,7 +551,7 @@ theorem secondCountableTopology_restrictedProduct {ι : Type*} [Countable ι]
     rw [Filter.eventually_principal]
     intro i hi
     by_contra hmem
-    exact hi (by simpa using hfin.mem_toFinset.mpr hmem)
+    exact hi (hfin.mem_toFinset.mpr hmem)
   exact TopologicalSpace.secondCountableTopology_of_countable_cover hUopen hcover
 
 open IsDedekindDomain in
@@ -1020,7 +1024,7 @@ theorem hasTransversal (y : (FiniteAdeleRing (𝓞 F) F)ˣ)
         : zhatAddSubgroup F) : FiniteAdeleRing (𝓞 F) F), ?_, ?_⟩
       · exact Finset.mem_image.mpr ⟨⟦zc⟧, Finset.mem_univ _, rfl⟩
       · refine ⟨z - ((Quotient.out (⟦zc⟧ : _ ⧸ H) : zhatAddSubgroup F) : _), ?_, by
-          simp [vadd_eq_add]⟩
+          simp⟩
 
         have : zc - Quotient.out (⟦zc⟧ : _ ⧸ H) ∈ H :=
           QuotientAddGroup.eq_iff_sub_mem.mp (Quotient.out_eq _).symm

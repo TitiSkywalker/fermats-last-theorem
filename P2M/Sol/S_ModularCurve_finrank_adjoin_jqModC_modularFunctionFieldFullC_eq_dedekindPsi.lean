@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0ModL
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqNModC_eq_dedekindPsi_of_socket
-import Theorems.Thm_ModularCurve_StarBank_starBank
-import Theorems.Thm_ModularCurve_jqNModC_prime_not_mem_adjoin_of_charZero
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0ModL
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqNModC_eq_dedekindPsi_of_socket
+public import Theorems.Thm_ModularCurve_StarBank_starBank
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -141,7 +144,7 @@ theorem mem_adjoin_mul_prime (d p : ℕ) [NeZero d] [hp : Fact p.Prime]
   rw [dedekindPsi_prime p]
   have hppsi := mul_dedekindPsi_le p d hp.out.ne_zero (NeZero.ne d)
   have h2 : 2 * dedekindPsi d ≤ p * dedekindPsi d := Nat.mul_le_mul_right _ hp.out.two_le
-  nlinarith [hppsi, h2, hpsi]
+  linarith [hppsi, h2, hpsi]
 
 theorem mem_adjoin_of_mul_dvd (N : ℕ) (hN : (N : K) ≠ 0) :
     ∀ (k d : ℕ) [NeZero d] [NeZero k], d * k ∣ N →

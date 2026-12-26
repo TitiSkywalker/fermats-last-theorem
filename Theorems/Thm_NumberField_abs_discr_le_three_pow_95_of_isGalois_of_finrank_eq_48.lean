@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_NumberField_abs_discr_le_three_pow_95_of_isGalois_of_finrank_eq_48
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_NumberField_abs_discr_le_three_pow_95_of_isGalois_of_finrank_eq_48
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem NumberField.abs_discr_le_three_pow_95_of_isGalois_of_finrank_eq_48
     (K : Type) [Field K] [NumberField K] [IsGalois ℚ K]

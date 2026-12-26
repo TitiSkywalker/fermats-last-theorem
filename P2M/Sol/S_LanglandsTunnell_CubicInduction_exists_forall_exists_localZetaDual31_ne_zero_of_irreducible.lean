@@ -1,9 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_localZeta30_selfDual_ne_zero_of_isGL3PsiWhittakerFn_of_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_localZeta30_selfDual_ne_zero_of_isGL3PsiWhittakerFn_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_exists_localZetaDual31_ne_zero_of_irreducible
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul
@@ -105,7 +108,7 @@ theorem iotaDiag_mul_lower_mul_upper (a : Aˣ) (x z : A) :
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, embedMat2]
+    simp [Matrix.mul_apply, Fin.sum_univ_three, embedMat2]
 
 theorem apply_iotaDiag_lower_upper {R : Type*} [CommRing R] {ψ : AddChar A R} {W : GL (Fin 3) A → R}
     (hW : IsGL3PsiWhittakerFn ψ W) (a : Aˣ) (x z : A) (h : GL (Fin 3) A) :
@@ -121,7 +124,7 @@ theorem upperUnipotent3_zero_zero_add (z e : A) :
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, add_comm]
+    simp [Matrix.mul_apply, Fin.sum_univ_three, add_comm]
 
 theorem lowerUnipotent21_zero : lowerUnipotent21 (0 : A) = 1 := by
   refine Units.ext ?_
@@ -141,7 +144,7 @@ theorem isClopen_le {γ : WithZero (Multiplicative ℤ)} (hγ : γ ≠ 0) :
     IsClopen {x : 𝕂 | Valued.v x ≤ γ} := by
   obtain ⟨y, hy⟩ := surjV v γ
   have h : {x : 𝕂 | Valued.v x ≤ γ} = {x : 𝕂 | Valued.v.restrict x ≤ Valued.v.restrict y} := by
-    ext x; simp [Valuation.restrict_le_iff, hy]
+    ext x; simp [hy]
   rw [h]
   have hy0 : y ≠ 0 := by
     intro h0; rw [h0, Valuation.map_zero] at hy; exact hγ hy.symm
@@ -417,7 +420,7 @@ theorem continuous_upperUnipotent3_left :
   constructor
   · change Continuous fun y : 𝕂 => ((upperUnipotent3 y 0 0 : LocalGL3 v) : Matrix (Fin 3) (Fin 3) 𝕂)
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · change Continuous fun y : 𝕂 => (upperUnipotent3 y 0 0 : LocalGL3 v).inv
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
@@ -428,7 +431,7 @@ theorem continuous_upperUnipotent3_right :
   constructor
   · change Continuous fun z : 𝕂 => ((upperUnipotent3 0 0 z : LocalGL3 v) : Matrix (Fin 3) (Fin 3) 𝕂)
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · change Continuous fun z : 𝕂 => (upperUnipotent3 0 0 z : LocalGL3 v).inv
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
@@ -439,7 +442,7 @@ theorem continuous_lowerUnipotent21 :
   constructor
   · change Continuous fun x : 𝕂 => ((lowerUnipotent21 x : LocalGL3 v) : Matrix (Fin 3) (Fin 3) 𝕂)
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [lowerUnipotent21] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · change Continuous fun x : 𝕂 => (lowerUnipotent21 x : LocalGL3 v).inv
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [lowerUnipotent21] <;> fun_prop
@@ -646,7 +649,7 @@ theorem solution
   set Fq : (p.adicCompletion ℚ)ˣ × p.adicCompletion ℚ → ℂ := fun q =>
     Wd (iotaGL (diagUnitGL2 q.1) * lowerUnipotent21 q.2 * h₀) * ((χ q.1 : ℂˣ) : ℂ) *
       ((modulus (q.1 : p.adicCompletion ℚ) : ℝ) : ℂ) ^ ((t : ℂ) - 1) with hFq
-  have hF : Integrable Fq (μ.prod ν) := hσ₁ (t : ℂ) (by simpa using htσ₁)
+  have hF : Integrable Fq (μ.prod ν) := hσ₁ (t : ℂ) (htσ₁)
 
   set νm : Measure (p.adicCompletion ℚ) := ν.restrict (lat p m) with hνm
   haveI : IsFiniteMeasure νm := isFiniteMeasure_restrict.mpr (isCompact_lat p m).measure_lt_top.ne
@@ -691,7 +694,7 @@ theorem solution
     rw [← integral_mul_const, ← integral_mul_const]
     refine integral_congr_ae (ae_of_all _ fun x => ?_)
     show ψ₀ (x * z) * Fq (a, x) = _
-    simp only [hFq]
+    simp only
     rw [apply_iotaDiag_lower_upper hWdlaw]
     ring
 
@@ -764,4 +767,4 @@ theorem solution
     rcases mul_eq_zero.mp h1 with h2 | h2
     · exact absurd h2 hnu0
     · exact h2
-  exact hZ0 (t : ℂ) (by simpa using htσ') hzero
+  exact hZ0 (t : ℂ) (htσ') hzero

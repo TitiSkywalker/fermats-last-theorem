@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_Etale_exists_finite_etale_faithfullyFlat_tensorProduct_algEquiv_pi_of_rankAtStalk_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Etale_exists_finite_etale_faithfullyFlat_tensorProduct_algEquiv_pi_of_rankAtStalk_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Finite_of_algHom_equiv_isIdempotentElem_tensorProduct_of_etale_of_rankAtStalk_eq
 
 set_option autoImplicit false
@@ -25,7 +30,7 @@ noncomputable def Ψ (A : Type u) [CommRing A] [Algebra R A] [Algebra R₁ A] [I
 lemma Ψ_tmul (A : Type u) [CommRing A] [Algebra R A] [Algebra R₁ A] [IsScalarTower R R₁ A]
     (a : A) (q : Q) (k : Fin r) :
     Ψ φ A (a ⊗ₜ q) k = φ (1 ⊗ₜ q) k • a := by
-  simp [Ψ, Algebra.TensorProduct.cancelBaseChange_symm_tmul, Algebra.TensorProduct.piRight_tmul]
+  simp [Ψ, Algebra.TensorProduct.cancelBaseChange_symm_tmul]
 
 lemma Ψ_natural (A B : Type u) [CommRing A] [Algebra R A] [Algebra R₁ A] [IsScalarTower R R₁ A]
     [CommRing B] [Algebra R B] [Algebra R₁ B] [IsScalarTower R R₁ B] (i : A →ₐ[R₁] B) (x : A ⊗[R] Q) (k : Fin r) :

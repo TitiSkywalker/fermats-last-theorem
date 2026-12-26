@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsCoarseModuliT_existsUnique_hom_comp_eq_specMap_ringEquiv
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem spec_comp_symm {K : Type} [CommRing K] (τ : K ≃+* K) :
 theorem spec_symm_comp {K : Type} [CommRing K] (τ : K ≃+* K) :
     Spec.map (CommRingCat.ofHom (τ.symm : K →+* K)) ≫ Spec.map (CommRingCat.ofHom (τ : K →+* K)) = 𝟙 _ := by
   have := spec_comp_symm τ.symm
-  simpa using this
+  exact this
 
 end GalCoarseT
 

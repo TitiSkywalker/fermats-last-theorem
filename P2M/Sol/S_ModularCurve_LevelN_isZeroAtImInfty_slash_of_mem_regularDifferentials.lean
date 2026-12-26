@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelNFunctionField
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_WLight_frickeFunction_orbit_package
-import Theorems.Thm_AlgebraicCurve_Place_exists_of_orderMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelNFunctionField
+public import Definitions.Def_AlgebraicCurve_RegularDifferentials
+public import Theorems.Thm_WLight_levelN_structure_package
+public import Theorems.Thm_AlgebraicCurve_Place_exists_of_orderMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelN_isZeroAtImInfty_slash_of_mem_regularDifferentials
 
 set_option autoImplicit false
@@ -85,7 +88,7 @@ theorem jAnalytic_smul (γ : SL(2, ℤ)) (τ : ℍ) : jAnalytic (γ • τ) = jA
   have h12 : ModularForm.discriminant ((γ : GL (Fin 2) ℝ) • τ) =
       denom (γ : GL (Fin 2) ℝ) τ ^ (12 : ℤ) * ModularForm.discriminant τ := by
     have := SlashInvariantForm.slash_action_eqn'' CuspForm.discriminant hmem τ
-    simpa using this
+    exact this
   have hd : denom (γ : GL (Fin 2) ℝ) τ ≠ 0 := denom_ne_zero _ _
   have hΔ : ModularForm.discriminant τ ≠ 0 := ModularForm.discriminant_ne_zero τ
   rw [jAnalytic, jAnalytic, ModularGroup.sl_moeb, h4, h12]
@@ -132,7 +135,7 @@ theorem precomp_mem (g : SL(2, ℤ)) {F : ℍ → ℂ} (hF : F ∈ ring N) : pre
 
 theorem precomp_precomp_inv (g : SL(2, ℤ)) (F : ℍ → ℂ) : precomp g⁻¹ (precomp g F) = F := by
   funext τ
-  simp [smul_smul]
+  simp
 
 theorem precomp_ne_zero (g : SL(2, ℤ)) {F : ℍ → ℂ} (hF : F ≠ 0) : precomp g F ≠ 0 := fun h =>
   hF (by rw [← precomp_precomp_inv g F, h, map_zero])
@@ -179,7 +182,7 @@ theorem isBoundedAtImInfty_discriminant : IsBoundedAtImInfty ModularForm.discrim
 theorem isBoundedAtImInfty_discriminant_pow (m : ℕ) :
     IsBoundedAtImInfty (ModularForm.discriminant ^ m) := by
   induction m with
-  | zero => first | simpa using Filter.const_boundedAtFilter atImInfty (1 : ℂ) | (simp only [pow_zero]; exact Filter.const_boundedAtFilter atImInfty (1 : ℂ)) | (simp; exact Filter.const_boundedAtFilter atImInfty (1 : ℂ))
+  | zero => first | exact Filter.const_boundedAtFilter atImInfty (1 : ℂ) | (simp only [pow_zero]; exact Filter.const_boundedAtFilter atImInfty (1 : ℂ)) | (simp; exact Filter.const_boundedAtFilter atImInfty (1 : ℂ))
   | succ m ih => rw [pow_succ]; exact ih.mul isBoundedAtImInfty_discriminant
 
 theorem exists_isBoundedAtImInfty {F : ℍ → ℂ} (hF : F ∈ ring N) :
@@ -193,7 +196,7 @@ theorem exists_isBoundedAtImInfty {F : ℍ → ℂ} (hF : F ∈ ring N) :
   | algebraMap c =>
       refine ⟨0, ?_⟩
       have : (algebraMap ℂ (ℍ → ℂ) c) * ModularForm.discriminant ^ 0 = Function.const ℍ c := by
-        funext τ; simp [Algebra.algebraMap_eq_smul_one]
+        funext τ; simp
       rw [this]
       exact Filter.const_boundedAtFilter atImInfty c
   | add x y hx hy ihx ihy =>
@@ -307,7 +310,7 @@ theorem meromorphicOrderAt_cf_ne_top {P : ℍ → ℂ} (hP : P ∈ ring N) (hP0 
       have : A ≤ max A 0 := le_max_left _ _
       linarith
     have := hA _ hA' ⟨z, hzpos⟩ rfl
-    simpa [comp_apply, ofComplex_apply_of_im_pos hzpos] using this
+    simpa [ofComplex_apply_of_im_pos hzpos] using this
   have hanal : AnalyticOnNhd ℂ (P ∘ ofComplex) {z : ℂ | 0 < z.im} := by
     intro z hz
     exact (UpperHalfPlane.mdifferentiable_iff.mp (mdifferentiable_of_mem N hP)).analyticAt
@@ -317,7 +320,7 @@ theorem meromorphicOrderAt_cf_ne_top {P : ℍ → ℂ} (hP : P ∈ ring N) (hP0 
   apply hP0
   funext τ
   have := hall τ.im_pos
-  simpa [comp_apply, ofComplex_apply] using this
+  simpa [comp_apply] using this
 
 section OrderMap
 
@@ -360,7 +363,7 @@ theorem cross_mul_eq {a b a' b' : ring N} (hb : (b : ℍ → ℂ) ≠ 0) (hb' : 
   rw [div_eq_div_iff (algebraMap_ne_zero N K hb) (algebraMap_ne_zero N K hb'), ← map_mul,
     ← map_mul] at h
   have := algebraMap_injective N K h
-  simpa using congrArg Subtype.val this
+  exact congrArg Subtype.val this
 
 variable (δ : SL(2, ℤ))
 
@@ -405,7 +408,7 @@ theorem realq_const (c : ℂ) : realq N K δ (algebraMap ℂ K c) =ᶠ[𝓝[≠]
   filter_upwards [realq_algebraMap N K δ (algebraMap ℂ (ring N) c), self_mem_nhdsWithin]
     with q hq hq0
   rw [hq]
-  simp only [cfδ, cf_eq_T N _ hq0, precomp_apply]
+  simp only [cf_eq_T N _ hq0, precomp_apply]
   simp [Algebra.algebraMap_eq_smul_one]
 
 theorem realq_mul (k l : K) :
@@ -532,7 +535,7 @@ theorem cf_G_zero : cf N G 0 = 1 := by
       | (simpa [G] using ((tendsto_E4_atImInfty).pow 3 :))
       | (simpa [Function.comp_def] using (tendsto_E4_atImInfty).pow 3)
       | exact (tendsto_E4_atImInfty).pow 3
-      | (have h__ := (tendsto_E4_atImInfty).pow 3; (try simp [G] at h__); (try simp [G]); exact h__)
+      | (have h__ := (tendsto_E4_atImInfty).pow 3; (try simp at h__); (try simp [G]); exact h__)
   exact this.limUnder_eq
 
 theorem meromorphicOrderAt_cf_G : meromorphicOrderAt (cf N G) 0 = 0 := by
@@ -565,7 +568,7 @@ theorem ν_jK_neg : ν N K δ (jK N K) < 0 := by
       (cf N G * (cf N ModularForm.discriminant)⁻¹) := by
     filter_upwards [realq_algebraMap N K δ (jGen N), self_mem_nhdsWithin] with q hq hq0
     rw [jK, hq]
-    simp only [cfδ, Pi.mul_apply, Pi.inv_apply, cf_eq_T N _ hq0, precomp_apply, coe_jGen,
+    simp only [Pi.mul_apply, Pi.inv_apply, cf_eq_T N _ hq0, precomp_apply, coe_jGen,
       jAnalytic_smul]
     rw [jAnalytic, G, div_eq_mul_inv]
   rw [ν, meromorphicOrderAt_congr hev,
@@ -656,7 +659,7 @@ theorem coe_mem_𝕌 (τ : ℍ) : (τ : ℂ) ∈ 𝕌 := τ.im_pos
 def up (F : ℍ → ℂ) : ℂ → ℂ := F ∘ ofComplex
 
 theorem up_apply_coe (F : ℍ → ℂ) (τ : ℍ) : up F τ = F τ := by
-  simp [up, ofComplex_apply]
+  simp [up]
 
 theorem up_apply_of_mem (F : ℍ → ℂ) {z : ℂ} (hz : z ∈ 𝕌) : up F z = F ⟨z, hz⟩ := by
   simp [up, ofComplex_apply_of_im_pos hz]
@@ -670,7 +673,7 @@ theorem differentiableAt_up {F : ℍ → ℂ} (hF : F ∈ ring N) (τ : ℍ) :
 def moeb (g : SL(2, ℤ)) (z : ℂ) : ℂ := ((g • ofComplex z : ℍ) : ℂ)
 
 theorem moeb_coe (g : SL(2, ℤ)) (τ : ℍ) : moeb g τ = ((g • τ : ℍ) : ℂ) := by
-  simp [moeb, ofComplex_apply]
+  simp [moeb]
 
 theorem hasDerivAt_moeb (γ : SL(2, ℤ)) (τ : ℍ) :
     HasDerivAt (moeb γ) (denom (Matrix.SpecialLinearGroup.mapGL ℝ γ) ↑τ ^ (-2 : ℤ)) ↑τ := by
@@ -699,7 +702,7 @@ theorem hasDerivAt_qParam (h : ℝ) (z : ℂ) :
     HasDerivAt (𝕢 h) (𝕢 h z * (2 * ↑Real.pi * Complex.I / h)) z := by
   have qdiff : HasStrictDerivAt (𝕢 h) (𝕢 h z * (2 * ↑Real.pi * Complex.I / h)) z := by
     have h0 := (((hasStrictDerivAt_id z).const_mul (2 * ↑Real.pi * Complex.I)).div_const (h : ℂ)).cexp
-    simp only [id_eq, mul_one] at h0
+    simp only [mul_one] at h0
     first
       | exact h0
       | (simp only [Function.Periodic.qParam]; exact h0)
@@ -713,7 +716,7 @@ theorem deriv_up_precomp {c : ℍ → ℂ} (hc : c ∈ ring N) (τ : ℍ) :
       deriv (up c) ↑(δ • τ) * denom (Matrix.SpecialLinearGroup.mapGL ℝ δ) ↑τ ^ (-2 : ℤ) := by
   have hcomp : up (precomp δ c) = up c ∘ moeb δ := by
     funext z
-    simp [up, moeb, ofComplex_apply]
+    simp [up, moeb]
   have h1 : HasDerivAt (up c ∘ moeb δ)
       (deriv (up c) (moeb δ τ) * denom (Matrix.SpecialLinearGroup.mapGL ℝ δ) ↑τ ^ (-2 : ℤ)) τ := by
     refine HasDerivAt.comp (τ : ℂ) ?_ (hasDerivAt_moeb δ τ)

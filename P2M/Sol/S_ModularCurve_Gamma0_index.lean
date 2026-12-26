@@ -1,12 +1,13 @@
-import Definitions.Def_ModularCurve_ProjectiveLine
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularCurve_card_projectiveLine_zmod
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.GroupTheory.Index
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Nat.Factorization.PrimePow
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ProjectiveLine
+public import Definitions.Def_ModularCurve_X0
+public import Theorems.Thm_ModularCurve_card_projectiveLine_zmod
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_Gamma0_index
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single
@@ -144,7 +145,7 @@ private theorem sl2_surj (N : ℕ) [NeZero N] :
   refine ⟨⟨!![α, β; γ, δ], by rw [Matrix.det_fin_two_of]; exact h1⟩, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simpa [Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply]
+    simpa [RingHom.mapMatrix_apply, Matrix.map_apply]
       using ‹_›
 
 section QuotientBorel
@@ -220,9 +221,9 @@ private theorem Gamma0_eq_comap_borel (N : ℕ) :
   rw [Gamma0_mem, Subgroup.mem_comap, mem_borel_iff]
   constructor
   · intro hA
-    show (Int.castRingHom (ZMod N)).mapMatrix A.1 1 0 = 0; simpa using hA
+    show (Int.castRingHom (ZMod N)).mapMatrix A.1 1 0 = 0; exact hA
   · intro hA
-    have hA' : (Int.castRingHom (ZMod N)).mapMatrix A.1 1 0 = 0 := hA; simpa using hA'
+    have hA' : (Int.castRingHom (ZMod N)).mapMatrix A.1 1 0 = 0 := hA; exact hA'
 
 theorem solution (N : ℕ) [NeZero N] : (CongruenceSubgroup.Gamma0 N).index = dedekindPsi N := by
   have h1 : (Gamma0 N).index = (borel (ZMod N)).index := by

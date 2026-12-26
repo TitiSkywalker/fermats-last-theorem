@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_PowerSeries_norm_coeff_mul_mul_pow_le
-import Theorems.Thm_PowerSeries_taylorShift_add
-import Theorems.Thm_PowerSeries_taylorShift_mul
-import Theorems.Thm_PowerSeries_norm_coeff_sum_C_mul_prod_mul_pow_le
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_PowerSeries_norm_coeff_mul_mul_pow_le
+public import Theorems.Thm_PowerSeries_taylorShift_add
+public import Theorems.Thm_PowerSeries_taylorShift_mul
+public import Theorems.Thm_PowerSeries_norm_coeff_sum_C_mul_prod_mul_pow_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_taylorShift_sum_C_mul_prod
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem c1s_bdd_prod [CompleteSpace L] [IsUltrametricDist L] {κ : Type*} (u : F
     ‖PowerSeries.coeff n (∏ j ∈ u, G j)‖ * ρ ^ n ≤ 1 := by
   classical
   induction u using Finset.induction_on generalizing n with
-  | empty => simpa using c1s_bdd_one (L := L) ρ n
+  | empty => exact c1s_bdd_one (L := L) ρ n
   | insert b u hb ih =>
     rw [Finset.prod_insert hb]
     have h := PowerSeries.norm_coeff_mul_mul_pow_le (G b) (∏ j ∈ u, G j) hρ
@@ -68,12 +73,11 @@ theorem c1s_shift_zero [CompleteSpace L] [IsUltrametricDist L] (a : L) :
     (PowerSeries.mk fun n => ∑' k : ℕ,
         PowerSeries.coeff (n + k) (0 : PowerSeries L) * ((n + k).choose n : L) * a ^ k) = 0 := by
   ext n
-  simp [PowerSeries.coeff_mk]
+  simp
 
 theorem c1s_shift_one [CompleteSpace L] [IsUltrametricDist L] (a : L) :
     (PowerSeries.mk fun n => ∑' k : ℕ,
-        PowerSeries.coeff (n + k) (1 : PowerSeries L) * ((n + k).choose n : L) * a ^ k) = 1 := by
-  simpa using c1s_shift_C (1 : L) a
+        PowerSeries.coeff (n + k) (1 : PowerSeries L) * ((n + k).choose n : L) * a ^ k) = 1 := c1s_shift_C (1 : L) a
 
 theorem c1s_shift_prod [CompleteSpace L] [IsUltrametricDist L] {κ : Type*} (u : Finset κ)
     (G : κ → PowerSeries L) {ρ : ℝ} (hρ : 0 < ρ)
@@ -82,7 +86,7 @@ theorem c1s_shift_prod [CompleteSpace L] [IsUltrametricDist L] {κ : Type*} (u :
       = ∏ j ∈ u, (PowerSeries.mk fun n => ∑' k : ℕ, PowerSeries.coeff (n + k) (G j) * ((n + k).choose n : L) * a ^ k) := by
   classical
   induction u using Finset.induction_on with
-  | empty => simpa using c1s_shift_one (L := L) a
+  | empty => exact c1s_shift_one (L := L) a
   | insert b u hb ih =>
     rw [Finset.prod_insert hb, Finset.prod_insert hb,
       PowerSeries.taylorShift_mul (G b) (∏ j ∈ u, G j) hρ (hG b (Finset.mem_insert_self b u))
@@ -100,7 +104,7 @@ theorem solution
       = ∑ i ∈ s, PowerSeries.C (c i) * ∏ j, (PowerSeries.mk fun n => ∑' k : ℕ, PowerSeries.coeff (n + k) (F i j) * ((n + k).choose n : L) * a ^ k) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using c1s_shift_zero (L := L) a
+  | empty => exact c1s_shift_zero (L := L) a
   | insert b s hb ih =>
     have hFb : ∀ j ∈ (Finset.univ : Finset κ), ∀ n, ‖PowerSeries.coeff n (F b j)‖ * ρ ^ n ≤ 1 :=
       fun j _ => hF b (Finset.mem_insert_self b s) j

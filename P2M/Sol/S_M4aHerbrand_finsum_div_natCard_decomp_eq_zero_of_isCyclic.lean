@@ -1,22 +1,20 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Definitions.Def_GroupCohomology_CyclicCarry
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_NormIndex_AdmissibleExpOfDegree
-import Theorems.Thm_M4aHerbrand_exists_localCoordinate_carry_eq_zsmul_and_div_natCard_decomp_eq_of_idelicArtinMap
-import Theorems.Thm_M4aHerbrand_prod_idelicArtinMap_single_eq_one
-import Theorems.Thm_groupCohomology_exists_carry_H2pi_eq
-import Theorems.Thm_NumberField_exists_idelicArtinMap_ker_eq_and_surjective_and_eq_finprod_artinFrob_of_isAdmissibleModulusOfDegree_finrank
-import Theorems.Thm_LanglandsTunnell_P2_Artin_exists_dvd_and_isAdmissibleModulusOfDegree_of_ramified_dvd
-import Theorems.Thm_LanglandsTunnell_P2_Artin_exists_ne_bot_forall_inertia_primeAbove_ne_bot_dvd
-import Theorems.Thm_ExtCitation_LocalLevel_isZero_H1_and_natCard_H2_and_span_res_of_isLocalFundamentalClass
-import Theorems.Thm_NumberField_PlaceDecomp_faithfulSMul_decomp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_ArchimedeanIdeleModule
+public import Definitions.Def_NumberField_PlaceAbove
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_NormIndex_AdmissibleExpOfDegree
+public import Theorems.Thm_M4aHerbrand_exists_localCoordinate_carry_eq_zsmul_and_div_natCard_decomp_eq_of_idelicArtinMap
+public import Theorems.Thm_M4aHerbrand_prod_idelicArtinMap_single_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_finsum_div_natCard_decomp_eq_zero_of_isCyclic
 attribute [-instance] LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 FrobeniusDensity.isMaximal_ratPrimeIdeal LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
 attribute [-simp] AutomorphicForm.CuspidalityNotion.mk.injEq AutomorphicForm.HeckeEigensystem.twist_b AutomorphicForm.satakePow_zero AutomorphicForm.HeckeEigensystem.twist_a AutomorphicForm.HeckeEigensystem.mk.injEq AutomorphicForm.HeckeEigensystem.mk.sizeOf_spec AutomorphicForm.DescentPackage.mk.injEq AutomorphicForm.DescentPackage.mk.sizeOf_spec AutomorphicForm.CuspidalityNotion.mk.sizeOf_spec AutomorphicForm.satakePow_one TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec NumberField.FiniteSIdele.fibre_inr NumberField.FiniteSIdele.fibre_inl Rep.coe_invariantsMap_apply Rep.tateH0Map_mk Rep.coe_tateHneg1Map_apply Representation.coe_normToInvariants_apply Representation.normBar_mk NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent IsLocalRing.principalUnits_zero groupCohomology.Cores.Transversal.mk.sizeOf_spec groupCohomology.Cores.Transversal.mk.injEq
@@ -254,8 +252,7 @@ theorem solution
             ((groupCohomology.map (MonoidHom.id ↥(NumberField.PlaceDecomp.decomp E F (NumberField.PlaceAbove.above E F v))) (θ v) 2).hom y) = y := by
           intro y
           have hc := congrArg (fun T => (ModuleCat.Hom.hom T) y) (groupCohomology.map_id_comp (θ v) θ' 2)
-          simp only [hθθ', groupCohomology.map_id, ModuleCat.hom_comp, ModuleCat.hom_id, LinearMap.comp_apply,
-            LinearMap.id_apply] at hc
+          simp only [hθθ', groupCohomology.map_id, ModuleCat.hom_comp, ModuleCat.hom_id, LinearMap.id_apply] at hc
           exact hc.symm
         intro m hm
         have h := congrArg ((groupCohomology.map (MonoidHom.id ↥(NumberField.PlaceDecomp.decomp E F (NumberField.PlaceAbove.above E F v))) θ' 2).hom) hm
@@ -312,10 +309,10 @@ theorem solution
       · left
         exact h
     refine ⟨(hf𝔣.union hfa).toFinset, fun v hv => ?_, fun v hv => ?_⟩
-    · simp only [Set.Finite.mem_toFinset, Set.mem_union, Set.mem_setOf_eq]
+    · simp only [Set.Finite.mem_toFinset, Set.mem_setOf_eq]
       exact Or.inl hv
     · by_contra h
-      exact hv (by simp only [Set.Finite.mem_toFinset, Set.mem_union, Set.mem_setOf_eq]; exact Or.inr h)
+      exact hv (by simp only [Set.Finite.mem_toFinset, Set.mem_union]; exact Or.inr h)
   have hroff : ∀ v : HeightOneSpectrum (𝓞 E), v ∉ S → r (x v) = 1 := by
     intro v hvS
     have hfin1 : ∀ v' : HeightOneSpectrum (𝓞 E), v' ≠ v →
@@ -323,14 +320,14 @@ theorem solution
       intro v' hv'
       have h := ((M4aHerbrand.mem_idelesTrivialOn_iff _ _).mp (hx v)).2 v' (Set.mem_compl_singleton_iff.mpr hv')
       have h' := congrArg (fun u : (v'.adicCompletion E)ˣ => (u : v'.adicCompletion E)) h
-      simpa using h'
+      exact h'
     have hinf1 : (x v : AdeleRing (𝓞 E) E).1 = 1 := by
       have h := ((M4aHerbrand.mem_idelesTrivialOn_iff _ _).mp (hx v)).1
       have h' := congrArg (fun u : (InfiniteAdeleRing E)ˣ => (u : InfiniteAdeleRing E)) h
-      simpa using h'
+      exact h'
     have hv1 : Valued.v (((x v : AdeleRing (𝓞 E) E).2 : FiniteAdeleRing (𝓞 E) E) v) = 1 := by
       have h := congrArg (fun u : (v.adicCompletion E)ˣ => (u : v.adicCompletion E)) (hxv v)
-      simp only [M4aHerbrand.coe_finPart_apply, Units.coe_map, MonoidHom.coe_coe] at h
+      simp only [M4aHerbrand.coe_finPart_apply, MonoidHom.coe_coe] at h
       rw [h]
       erw [HeightOneSpectrum.valuedAdicCompletion_eq_valuation']
       exact hSa v hvS

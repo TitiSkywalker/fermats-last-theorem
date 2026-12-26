@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_exists_ker_linearEquiv_and_quotient_linearEquiv_of_surjective_of_forall_exact
 
 set_option autoImplicit false
@@ -60,7 +66,7 @@ abbrev bd (d : ∀ n, C n →ₗ[R] C (n + 1)) (n : ℕ) : Submodule R (LinearMa
 theorem bd_le_comap (n : ℕ) :
     bd dC n ≤ (bd dD n).comap (kerMap dC dD f hf (n + 1)) := by
   intro x hx
-  simp only [Submodule.mem_comap, Submodule.coe_subtype, LinearMap.mem_range, kerMap_apply] at hx ⊢
+  simp only [Submodule.mem_comap, Submodule.coe_subtype, kerMap_apply] at hx ⊢
   obtain ⟨w, hw⟩ := hx
   exact ⟨f n w, by rw [← hf, hw]⟩
 
@@ -81,7 +87,7 @@ theorem quotMap_bijective (n : ℕ) : Function.Bijective (quotMap dC dD f hf n) 
     induction q using Submodule.Quotient.induction_on with
     | H x =>
       rw [LinearMap.mem_ker, quotMap_mk, Submodule.Quotient.mk_eq_zero] at hq
-      simp only [Submodule.mem_comap, Submodule.coe_subtype, LinearMap.mem_range, kerMap_apply] at hq
+      simp only [Submodule.mem_comap, Submodule.coe_subtype, kerMap_apply] at hq
       obtain ⟨z, hz⟩ := hq
       obtain ⟨w, hw⟩ := hsurj n z
 
@@ -91,7 +97,7 @@ theorem quotMap_bijective (n : ℕ) : Function.Bijective (quotMap dC dD f hf n) 
         rw [map_sub, LinearMap.mem_ker.mp x.2, hdC, sub_zero]
       obtain ⟨y, -, hy⟩ := hexS n _ hfx hdx
       rw [Submodule.mem_bot, Submodule.Quotient.mk_eq_zero]
-      simp only [Submodule.mem_comap, Submodule.coe_subtype, LinearMap.mem_range]
+      simp only [Submodule.mem_comap, Submodule.coe_subtype]
       exact ⟨y + w, by rw [map_add, hy, sub_add_cancel]⟩
   · intro q
     induction q using Submodule.Quotient.induction_on with

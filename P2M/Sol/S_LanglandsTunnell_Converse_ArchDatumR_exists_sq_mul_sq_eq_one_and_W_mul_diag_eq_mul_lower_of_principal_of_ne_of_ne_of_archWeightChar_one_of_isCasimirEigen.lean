@@ -1,15 +1,17 @@
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_laws_and_torus_ode_of_archWeightChar_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_Converse_ArchR_eq_mul_of_unip_law_of_central_law_of_archWeightChar_of_torus_eq_of_sign_det
-import Theorems.Thm_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam
-import Theorems.Thm_LanglandsTunnell_exists_mellin_whittakerProfile_eq_archFactor_of_whittaker_ode_weightOne
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_laws_and_torus_ode_of_archWeightChar_of_isCasimirEigen
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchR_eq_mul_of_unip_law_of_central_law_of_archWeightChar_of_torus_eq_of_sign_det
+public import Theorems.Thm_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam
+public import Theorems.Thm_LanglandsTunnell_exists_mellin_whittakerProfile_eq_archFactor_of_whittaker_ode_weightOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_exists_sq_mul_sq_eq_one_and_W_mul_diag_eq_mul_lower_of_principal_of_ne_of_ne_of_archWeightChar_one_of_isCasimirEigen
 
 set_option autoImplicit false
@@ -34,7 +36,7 @@ theorem sqrt_smul_ray {ε y : ℝ} (hy : 0 < y) : Real.sqrt y • ray ε y = Arc
   have hs : Real.sqrt y ≠ 0 := (Real.sqrt_pos.2 hy).ne'
   rw [ArchR.diagOne, ray]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.smul_apply, hs]
+    simp [hs]
   rw [mul_left_comm, Real.mul_self_sqrt hy.le]
 
 theorem centralChar_of_pos (t : ℝ) (ht : 0 < t) : ArchR.centralChar P t = (t : ℂ) ^ P.centralExponent := by
@@ -152,8 +154,7 @@ theorem lowP_lowM_eq (ν : ℂ) (g : ℝ → ℂ)
     lowP (lowM g) y = 4 * ν ^ 2 * g y := by
   have h1 : HasDerivAt g (deriv g y) y := (hg.differentiableAt (isOpen_Ioi.mem_nhds hy)).hasDerivAt
   have h2 : HasDerivAt (deriv g) (deriv (deriv g) y) y := (hg'.differentiableAt (isOpen_Ioi.mem_nhds hy)).hasDerivAt
-  have hc : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 y := by
-    simpa using (hasDerivAt_id y).ofReal_comp
+  have hc : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 y := (hasDerivAt_id y).ofReal_comp
   have hL : HasDerivAt (lowM g)
       (2 * 1 * deriv g y + 2 * (y : ℂ) * deriv (deriv g) y
         - ((4 * (π : ℂ) * 1 + 0) * g y + (4 * (π : ℂ) * (y : ℂ) + 1) * deriv g y)) y := by
@@ -183,8 +184,7 @@ theorem lowM_ode (ν : ℂ) (g : ℝ → ℂ) (hg : ContDiffOn ℝ (⊤ : ℕ∞
   obtain ⟨hg1, hg2c⟩ := contDiffOn_top_iff_deriv.mp hg1c
   obtain ⟨hg2, hg3c⟩ := contDiffOn_top_iff_deriv.mp hg2c
   have hofr : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => (t : ℂ)) := Complex.ofRealCLM.contDiff
-  have hc : ∀ t : ℝ, HasDerivAt (fun t : ℝ => (t : ℂ)) 1 t := fun t => by
-    simpa using (hasDerivAt_id t).ofReal_comp
+  have hc : ∀ t : ℝ, HasDerivAt (fun t : ℝ => (t : ℂ)) 1 t := fun t => (hasDerivAt_id t).ofReal_comp
   refine ⟨?_, fun y hy => ?_⟩
   · have : lowM g = fun y : ℝ => 2 * (y : ℂ) * deriv g y - (4 * (π : ℂ) * (y : ℂ) + 1) * g y := rfl
     rw [this]
@@ -294,7 +294,7 @@ theorem lowM_growth (ν : ℂ) (k : ℝ) (g : ℝ → ℂ)
     have ht0 : 0 ≤ t := le_trans zero_le_one ht
     have ht2 : t ≤ t ^ 2 := by nlinarith
     have h1 : ‖(1 / 4 : ℂ) - ν ^ 2‖ ≤ ‖(1 / 4 : ℂ) - ν ^ 2‖ * t ^ 2 := by
-      have : (1 : ℝ) ≤ t ^ 2 := by nlinarith
+      have : (1 : ℝ) ≤ t ^ 2 := by linarith
       nlinarith [norm_nonneg ((1 / 4 : ℂ) - ν ^ 2)]
     have h2 : ‖2 * (π : ℂ) * (k : ℂ) * (t : ℂ)‖ ≤ 2 * π * |k| * t ^ 2 := by
       rw [norm_mul, norm_mul, norm_mul, Complex.norm_real, Complex.norm_real, Complex.norm_real, Complex.norm_ofNat,
@@ -321,7 +321,7 @@ theorem lowM_growth (ν : ℂ) (k : ℝ) (g : ℝ → ℂ)
       rw [hmul]
       exact mul_le_mul (hQ t ht) (hb' t ht) (norm_nonneg _) (by positivity)
     have ht2 : 0 < t ^ 2 := by positivity
-    have : t ^ 2 * ‖deriv (deriv g) t‖ ≤ t ^ 2 * (A * C' * t ^ N') := by nlinarith
+    have : t ^ 2 * ‖deriv (deriv g) t‖ ≤ t ^ 2 * (A * C' * t ^ N') := by linarith
     exact le_of_mul_le_mul_left this ht2
 
   have hg1 : ∀ y : ℝ, 1 ≤ y → ‖deriv g y‖ ≤ (‖deriv g 1‖ + A * C') * y ^ (N' + 1) := by
@@ -352,7 +352,7 @@ theorem lowM_growth (ν : ℂ) (k : ℝ) (g : ℝ → ℂ)
           have hY : (1 : ℝ) ≤ y ^ N' * y := by nlinarith
           have e1 : ‖deriv g 1‖ ≤ ‖deriv g 1‖ * (y ^ N' * y) := le_mul_of_one_le_right h2 hY
           have e2 : A * C' * y ^ N' * (y - 1) ≤ A * C' * (y ^ N' * y) := by
-            have : y ^ N' * (y - 1) ≤ y ^ N' * y := by nlinarith
+            have : y ^ N' * (y - 1) ≤ y ^ N' * y := by linarith
             nlinarith
           linarith
 
@@ -395,8 +395,8 @@ theorem lowM_growth (ν : ℂ) (k : ℝ) (g : ℝ → ℂ)
           have f2 : 1 * (C' * Y) ≤ C' * Y * (y * y) := by
             have : (1 : ℝ) ≤ y * y := by nlinarith
             nlinarith
-          nlinarith
-        nlinarith
+          linarith
+        linarith
 
 def LW (W : Matrix (Fin 2) (Fin 2) ℝ → ℂ) (x : Matrix (Fin 2) (Fin 2) ℝ) : ℂ :=
   ArchCasimir.matrixFlowDeriv ArchDir.H W x -
@@ -423,11 +423,11 @@ theorem kRot_mem (t : ℝ) : kRot t ∈ rowIsometrySubgroup₀ ℝ := by
     rw [← mul_inv, Real.mul_self_sqrt hp0.le, inv_mul_cancel₀ hp0.ne']
   have hdet : ((kRot t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
     rw [kRot_coe, Matrix.det_fin_two_of]
-    nlinarith [hpp]
+    linarith [hpp]
   refine (mem_rowIsometrySubgroup₀_iff ℝ).2 ⟨hdet, ?_, ?_⟩
   · rw [hdet, norm_one]
   · intro x y
-    simp only [kRot_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [kRot_coe, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     linear_combination (x ^ 2 + y ^ 2) * hpp
 
@@ -468,12 +468,12 @@ theorem flowH_ray (ε : ℝ) {y : ℝ} (hy : 0 < y) (hd : DifferentiableAt ℝ (
     rw [show (archFlowMatrix ArchDir.H s : Matrix (Fin 2) (Fin 2) ℝ) = !![Real.exp s, 0; 0, Real.exp (-s)] from rfl,
       ray, ray, hf]
     simp only [hsqrt]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Real.exp_neg, mul_comm] <;> ring
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Real.exp_neg] <;> ring
   rw [ArchCasimir.matrixFlowDeriv, hfun]
   have hf0 : f 0 = y := by simp [hf]
   have hfd : HasDerivAt f (y * (Real.exp (2 * 0) * 2)) 0 := by
     have := ((hasDerivAt_id (0 : ℝ)).const_mul 2).exp.const_mul y
-    simpa [Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.inv_def, Pi.div_def, Pi.pow_def] using this
+    simpa [Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.inv_def, Pi.div_def, Pi.pow_def] using this
   have hg : HasDerivAt (fun t => W (ray ε t)) (deriv (fun t => W (ray ε t)) y) (f 0) := by
     rw [hf0]; exact hd.hasDerivAt
   have h2 : HasDerivAt (fun s => W (ray ε (f s))) ((y * (Real.exp (2 * 0) * 2)) • deriv (fun t => W (ray ε t)) y) 0 :=
@@ -502,7 +502,7 @@ theorem flowE_ray (ε : ℝ) {y : ℝ} (hy : 0 < y) :
   apply HasDerivAt.deriv
   have h1 : HasDerivAt (fun s : ℝ => (((ε * y) * s : ℝ) : ℂ)) (((ε * y) : ℝ) : ℂ) 0 := by
     have := ((hasDerivAt_id (0 : ℝ)).const_mul (ε * y)).ofReal_comp
-    simpa [Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.inv_def, Pi.div_def, Pi.pow_def] using this
+    simpa [Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.inv_def, Pi.pow_def] using this
   have h2 := ((h1.const_mul (2 * (π : ℂ) * Complex.I)).cexp).mul_const (W (ray ε y))
   convert h2 using 1
   all_goals try rfl
@@ -561,13 +561,13 @@ theorem flowF_ray (ε : ℝ) (hε : ε = 1 ∨ ε = -1) {y : ℝ} (hy : 0 < y)
     have h1 : HasDerivAt (fun t : ℝ => 1 + t ^ 2) (0 : ℝ) 0 := by
       simpa using ((hasDerivAt_pow 2 (0 : ℝ)).const_add 1)
     have := (hasDerivAt_id (0 : ℝ)).fun_div h1 (by norm_num)
-    simpa [Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.inv_def, Pi.div_def, Pi.pow_def] using this
+    simpa [Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.inv_def, Pi.div_def, Pi.pow_def] using this
   have hA : HasDerivAt (fun t : ℝ => Complex.exp (2 * (π : ℂ) * Complex.I * ((ε * y * (t / (1 + t ^ 2)) : ℝ) : ℂ)))
       (2 * (π : ℂ) * Complex.I * ((ε * y : ℝ) : ℂ)) 0 := by
     have h1 : HasDerivAt (fun t : ℝ => ((ε * y * (t / (1 + t ^ 2)) : ℝ) : ℂ)) ((ε * y * 1 : ℝ) : ℂ) 0 :=
       (hA0.const_mul (ε * y)).ofReal_comp
     have := (h1.const_mul (2 * (π : ℂ) * Complex.I)).cexp
-    simpa [Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.inv_def, Pi.div_def, Pi.pow_def] using this
+    simpa [Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.inv_def, Pi.div_def, Pi.pow_def] using this
   have hB : HasDerivAt (fun t : ℝ =>
       ((((Real.sqrt (1 + t ^ 2))⁻¹ : ℝ) : ℂ) + (((-t * (Real.sqrt (1 + t ^ 2))⁻¹) : ℝ) : ℂ) * Complex.I))
       (-Complex.I) 0 := by
@@ -575,31 +575,31 @@ theorem flowF_ray (ε : ℝ) (hε : ε = 1 ∨ ε = -1) {y : ℝ} (hy : 0 < y)
       simpa using ((hasDerivAt_pow 2 (0 : ℝ)).const_add 1)
     have h2 : HasDerivAt (fun t : ℝ => Real.sqrt (1 + t ^ 2)) 0 0 := by
       have := h1.sqrt (by norm_num)
-      simpa [Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.inv_def, Pi.div_def, Pi.pow_def] using this
+      simpa [Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.inv_def, Pi.div_def] using this
     have h3 : HasDerivAt (fun t : ℝ => (Real.sqrt (1 + t ^ 2))⁻¹) 0 0 := by
       have := h2.inv (by norm_num)
-      simpa [Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.inv_def, Pi.div_def, Pi.pow_def] using this
+      simpa [Pi.mul_def, Pi.sub_def, Pi.neg_def, Pi.inv_def, Pi.div_def, Pi.pow_def] using this
     have h4 : HasDerivAt (fun t : ℝ => -t * (Real.sqrt (1 + t ^ 2))⁻¹) (-1) 0 := by
       have := ((hasDerivAt_id (0 : ℝ)).neg.mul h3)
-      simpa [Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.inv_def, Pi.div_def, Pi.pow_def] using this
+      simpa [Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.div_def, Pi.pow_def] using this
     have := h3.ofReal_comp.add (h4.ofReal_comp.mul_const Complex.I)
-    simpa [Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.inv_def, Pi.div_def, Pi.pow_def] using this
+    simpa [Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.inv_def, Pi.div_def, Pi.pow_def] using this
   have hC : HasDerivAt (fun t : ℝ => W (ray ε (y / (1 + t ^ 2)))) 0 0 := by
     have h1 : HasDerivAt (fun t : ℝ => 1 + t ^ 2) (0 : ℝ) 0 := by
       simpa using ((hasDerivAt_pow 2 (0 : ℝ)).const_add 1)
     have h2 : HasDerivAt (fun t : ℝ => y / (1 + t ^ 2)) 0 0 := by
       have := (hasDerivAt_const (0 : ℝ) y).div h1 (by norm_num)
-      simpa [Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.inv_def, Pi.div_def, Pi.pow_def] using this
+      simpa [Pi.mul_def, Pi.add_def, Pi.neg_def, Pi.inv_def, Pi.div_def, Pi.pow_def] using this
     have hpt : y / (1 + (0 : ℝ) ^ 2) = y := by norm_num
     have hg : HasDerivAt (fun t => W (ray ε t)) (deriv (fun t => W (ray ε t)) y) (y / (1 + (0 : ℝ) ^ 2)) := by
       rw [hpt]; exact hd.hasDerivAt
     have := hg.scomp 0 h2
-    simp only [Function.comp_def, zero_smul] at this
+    simp only [zero_smul] at this
     exact this
   have := (hA.mul hB).mul hC
   convert this using 1
   all_goals try rfl
-  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_div, add_zero, mul_zero, neg_zero,
+  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero, mul_zero, neg_zero,
     zero_mul, Real.sqrt_one, inv_one, Complex.ofReal_one, Complex.ofReal_zero, Complex.exp_zero, mul_one, one_mul,
     Pi.mul_apply, div_one]
   push_cast
@@ -639,7 +639,7 @@ theorem hasDerivAt_archFlowMatrix (d : ArchDir) :
   have hid : HasDerivAt (fun t : ℝ => t) 1 0 := hasDerivAt_id 0
   rw [hasDerivAt_pi]; intro i; rw [hasDerivAt_pi]; intro j
   cases d <;> fin_cases i <;> fin_cases j <;>
-    simp [archFlowMatrix, splitTorusGL2_coe, lowerUnipotentGL2_coe, unipotentGL2, Xmat, hasDerivAt_const, he, he', hid]
+    simp [archFlowMatrix, splitTorusGL2_coe, lowerUnipotentGL2_coe, Xmat, hasDerivAt_const, he, he', hid]
 
 def conjCLM (A B : Matrix (Fin 2) (Fin 2) ℝ) : (Fin 2 → Fin 2 → ℝ) →L[ℝ] (Fin 2 → Fin 2 → ℝ) :=
   LinearMap.toContinuousLinearMap
@@ -727,7 +727,7 @@ theorem LW_weight (hsm : ContDiffOn ℝ (⊤ : ℕ∞) (ArchR.asPi W) ArchR.glSe
   have hR'm : R' = !![a, -b; b, a] := by
     have h1 : R * !![a, -b; b, a] = 1 := by
       rw [hRm]
-      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> nlinarith [hab]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> linarith [hab]
     have hRu : IsUnit R.det := by
       rw [hR, ← Matrix.GeneralLinearGroup.val_det_apply]; exact Units.isUnit _
     calc R' = R⁻¹ * (R * R') := by rw [← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hRu, Matrix.one_mul]
@@ -764,7 +764,7 @@ theorem LW_weight (hsm : ContDiffOn ℝ (⊤ : ℕ∞) (ArchR.asPi W) ArchR.glSe
       (a ^ 2 - b ^ 2) • Matrix.of.symm (X * Xmat ArchDir.H) -
         (2 * a * b) • (Matrix.of.symm (X * Xmat ArchDir.E) + Matrix.of.symm (X * Xmat ArchDir.Fm)) := by
     rw [hRm, hR'm]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Xmat] <;> ring
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Xmat] <;> ring
   have hE : Matrix.of.symm (X * R * Xmat ArchDir.E * R') =
       (a * b) • Matrix.of.symm (X * Xmat ArchDir.H) + (a ^ 2) • Matrix.of.symm (X * Xmat ArchDir.E) -
         (b ^ 2) • Matrix.of.symm (X * Xmat ArchDir.Fm) := by
@@ -874,7 +874,7 @@ theorem coeff_eq_zero (u₁ u₂ : ℂ) (h2 : ∀ n : ℕ, u₁ - u₂ ≠ -(2 *
     exact this (Set.mem_univ s)
 
   have hval := congrFun heq (-u₂)
-  simp only [hI₀, hI₁] at hval
+  simp only [hI₁] at hval
   have h0 : Gammaℝ (-u₂ + u₂) = 0 := by
     rw [neg_add_cancel, Gammaℝ_eq_zero_iff]; exact ⟨0, by simp⟩
   rw [h0, inv_zero, mul_zero, mul_zero, zero_mul, add_zero] at hval
@@ -1086,7 +1086,7 @@ theorem mellin_pin (u₁ u₂ : ℂ) (a₁ a₂ : ZMod 2) (ha : a₁ ≠ a₂) (
     rw [h1, h2] at hZ
     have hd0 := hdict 0 s hsm
     have hd1 := hdict 1 s hsm
-    simp only [ZMod.val_zero, pow_zero, one_mul] at hd0
+    simp only [ZMod.val_zero, one_mul] at hd0
     simp only [ZMod.val_one, pow_one, neg_one_mul] at hd1
     rw [← hZ, ← hd0, ← hd1]
     ring
@@ -1107,7 +1107,7 @@ theorem mellin_pin (u₁ u₂ : ℂ) (a₁ a₂ : ZMod 2) (ha : a₁ ≠ a₂) (
 
   have hL0 : ∀ s : ℂ, ((RealArchParam.principal u₁ 0 u₂ (0 + 1)).twist 0 0).archFactor s =
       Gammaℝ (s + u₁) * Gammaℝ (s + u₂ + 1) := by
-    intro s; rw [archFactor_principal_twist]; simp [signShift, add_assoc]
+    intro s; rw [archFactor_principal_twist]; simp [add_assoc]
   have hL1 : ∀ s : ℂ, ((RealArchParam.principal u₁ 1 u₂ (1 + 1)).twist 0 0).archFactor s =
       Gammaℝ (s + u₁ + 1) * Gammaℝ (s + u₂) := by
     intro s; rw [archFactor_principal_twist]
@@ -1117,7 +1117,7 @@ theorem mellin_pin (u₁ u₂ : ℂ) (a₁ a₂ : ZMod 2) (ha : a₁ ≠ a₂) (
       Gammaℝ (s + u₁ + 1) * Gammaℝ (s + u₂) := by
     intro s; rw [archFactor_principal_twist]
     have : (1 : ZMod 2) + 1 = 0 := by decide
-    simp [signShift, add_assoc, this]
+    simp [add_assoc, this]
   have hA11 : ∀ s : ℂ, ((RealArchParam.principal u₁ 1 u₂ (1 + 1)).twist 0 1).archFactor s =
       Gammaℝ (s + u₁) * Gammaℝ (s + u₂ + 1) := by
     intro s; rw [archFactor_principal_twist]
@@ -1125,22 +1125,22 @@ theorem mellin_pin (u₁ u₂ : ℂ) (a₁ a₂ : ZMod 2) (ha : a₁ ≠ a₂) (
     simp [signShift, add_assoc, this]
   have hsw0 : ∀ s : ℂ, ((RealArchParam.principal u₁ (0 + 1) u₂ 0).twist 0 0).archFactor s =
       Gammaℝ (s + u₁ + 1) * Gammaℝ (s + u₂) := by
-    intro s; rw [archFactor_principal_twist]; simp [signShift, add_assoc]
+    intro s; rw [archFactor_principal_twist]; simp [add_assoc]
   have hsw0' : ∀ s : ℂ, ((RealArchParam.principal u₁ (0 + 1) u₂ 0).twist 0 1).archFactor s =
       Gammaℝ (s + u₁) * Gammaℝ (s + u₂ + 1) := by
     intro s; rw [archFactor_principal_twist]
     have : (1 : ZMod 2) + 1 = 0 := by decide
-    simp [signShift, add_assoc, this]
+    simp [add_assoc, this]
   have hsw1 : ∀ s : ℂ, ((RealArchParam.principal u₁ (1 + 1) u₂ 1).twist 0 0).archFactor s =
       Gammaℝ (s + u₁) * Gammaℝ (s + u₂ + 1) := by
     intro s; rw [archFactor_principal_twist]
     have : (1 : ZMod 2) + 1 = 0 := by decide
-    simp [signShift, add_assoc, this]
+    simp [add_assoc, this]
   have hsw1' : ∀ s : ℂ, ((RealArchParam.principal u₁ (1 + 1) u₂ 1).twist 0 1).archFactor s =
       Gammaℝ (s + u₁ + 1) * Gammaℝ (s + u₂) := by
     intro s; rw [archFactor_principal_twist]
     have : (1 : ZMod 2) + 1 = 0 := by decide
-    simp [signShift, add_assoc, this]
+    simp [add_assoc, this]
   have h2ρ : (2 : ℂ) * ρ ≠ 0 := mul_ne_zero two_ne_zero hρ
   rcases ha1 with rfl | rfl
   ·
@@ -1322,7 +1322,7 @@ theorem diagonal_mul_self : Matrix.diagonal ![(-1 : ℝ), 1] * Matrix.diagonal !
 
 theorem ray_mul_diagonal (ε y : ℝ) : ray ε y * Matrix.diagonal ![(-1 : ℝ), 1] = ray (-ε) y := by
   rw [ray, ray]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem J_coe_eq_diagonal :
     ((UpperHalfPlane.J : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = Matrix.diagonal ![(-1 : ℝ), 1] := by
@@ -1336,7 +1336,7 @@ theorem J_mul_mul_J (r : rowIsometrySubgroup₀ ℝ) :
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, Units.val_mul, J_coe_eq_diagonal, Units.val_one]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, h10, h11] <;> nlinarith [hab]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, h10, h11] <;> linarith [hab]
 
 theorem main_sq (u₁ u₂ : ℂ) (a₁ a₂ : ZMod 2) (ha : a₁ ≠ a₂) (hu : u₁ ≠ u₂)
     (htype : |(u₁ - u₂).re| < 1)

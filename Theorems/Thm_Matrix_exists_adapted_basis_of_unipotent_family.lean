@@ -1,11 +1,16 @@
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.RingTheory.Valuation.ValuationRing
-import P2M.Util
-import P2M.Sol.S_Matrix_exists_adapted_basis_of_unipotent_family
+module
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.RingTheory.Valuation.ValuationRing
+public import P2M.Util
+public import P2M.Sol.S_Matrix_exists_adapted_basis_of_unipotent_family
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Matrix.exists_adapted_basis_of_unipotent_family
     {R : Type} [CommRing R] [IsDomain R]

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_basis_padicValRat_apply_nonneg_iff_pair
 
 set_option autoImplicit false
@@ -176,7 +182,7 @@ theorem exists_latticeBasis [FiniteDimensional ℚ M] (p : ℕ) [Fact p.Prime]
     intro i x
     have hx : x = g (T x) := by
       have := congrArg (fun f => f x) hg
-      simpa using this.symm
+      exact this.symm
     conv_lhs => rw [hx]
     have hTx : T x = ∑ s : S, a s.1 x • (Pi.single s (1 : ℚ) : S → ℚ) := by
       ext s
@@ -230,7 +236,7 @@ theorem exists_latticeBasis [FiniteDimensional ℚ M] (p : ℕ) [Fact p.Prime]
     apply e.ext_elem
     intro i
     have h := congrArg (fun v : Fin r → intSubring p => ((v i : intSubring p) : ℚ)) hxy
-    simp only [Φ, LinearMap.coe_mk, AddHom.coe_mk] at h
+    simp only [Φ, AddHom.coe_mk] at h
     have h' := mul_left_cancel₀ (pow_ne_zero N₁ hpq) h
     exact h'
   obtain ⟨n, bN⟩ := Submodule.basisOfPid (Pi.basisFun (intSubring p) (Fin r)) (LinearMap.range Φ)
@@ -304,7 +310,7 @@ theorem exists_basis_of_latticeBasis (p : ℕ) [Fact p.Prime] (a : ℤ → M →
     set d : Fin n → ℚ := fun j => ((bΛ.repr ⟨_, hx⟩ j : intSubring p) : ℚ) with hd
     have hsum : ∑ j, d j • b j = ∑ j, c j • b j := by
       have := congrArg (fun y : ↥(lattice p a) => (y : M)) (bΛ.sum_repr ⟨_, hx⟩)
-      simp only [Submodule.coe_sum, Submodule.coe_smul_of_tower] at this
+      simp only [Submodule.coe_sum] at this
       rw [← this]
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [hb]
@@ -495,7 +501,7 @@ theorem exists_basis_pair [FiniteDimensional ℚ M] (p : ℕ) [Fact p.Prime]
       intro x y hxy
       have h : ((p : ℚ) ^ K) • (x : M) = ((p : ℚ) ^ K) • (y : M) := by
         have := congrArg (fun z : ↥O => (z : M)) hxy
-        simpa [φ, hpK, Subring.smul_def] using this
+        simpa [φ, Subring.smul_def] using this
       exact Subtype.ext (smul_right_injective M (pow_ne_zero K hpq) h)
     have hle : LinearMap.range φ ≤ N := by
       rintro _ ⟨x, rfl⟩

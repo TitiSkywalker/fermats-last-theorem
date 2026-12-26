@@ -1,6 +1,12 @@
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_formalGroupLawFixed_comm_of_commRing
+module
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_formalGroupLawFixed_comm_of_commRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] WeierstrassCurve.instIsCommFormalGroup
 
 set_option autoImplicit false

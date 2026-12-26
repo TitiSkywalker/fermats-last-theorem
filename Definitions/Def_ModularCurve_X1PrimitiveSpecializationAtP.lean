@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_ModularCurve_X1PrimitiveSpecialization
-import Definitions.Def_ModularCurve_QExpFrobeniusModL
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_EllipticCurve_TateModule
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import Definitions.Def_ModularCurve_X1PrimitiveSpecialization
+public import Definitions.Def_ModularCurve_QExpFrobeniusModL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

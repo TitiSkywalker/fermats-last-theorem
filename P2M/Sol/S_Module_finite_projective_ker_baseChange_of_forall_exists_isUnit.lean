@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_finite_projective_ker_baseChange_of_forall_exists_isUnit
 
 set_option autoImplicit false
@@ -50,10 +56,10 @@ theorem solution
     fun a => IsLocalizedModule.of_linearEquiv _ _ _
   have hf0 : ∀ (a : t) (x : A) (c : C0), f0 a (x ⊗ₜ c) = algebraMap A (L a) x ⊗ₜ c := by
     intro a x c
-    simp [f0, e0, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul, Algebra.smul_def]
+    simp [f0, e0, Algebra.smul_def]
   have hf1 : ∀ (a : t) (x : A) (c : C1), f1 a (x ⊗ₜ c) = algebraMap A (L a) x ⊗ₜ c := by
     intro a x c
-    simp [f1, e1, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul, Algebra.smul_def]
+    simp [f1, e1, Algebra.smul_def]
 
   have hmap : ∀ a : t, IsLocalizedModule.map (Submonoid.powers (a : A)) (f0 a) (f1 a) (δ.baseChange A) =
       (δ.baseChange (L a)).restrictScalars A := by
@@ -62,7 +68,7 @@ theorem solution
     rw [IsLocalizedModule.map_comp]
     apply TensorProduct.AlgebraTensorModule.curry_injective
     ext x c
-    simp [hf0, hf1, LinearMap.baseChange_tmul]
+    simp [hf0, hf1]
 
   let eF : ∀ a : t, (L a) ⊗[A] (A ⊗[R] F) ≃ₗ[A] (L a) ⊗[R] F :=
     fun a => (TensorProduct.AlgebraTensorModule.cancelBaseChange R A (L a) (L a) F).restrictScalars A
@@ -71,7 +77,7 @@ theorem solution
     fun a => IsLocalizedModule.of_linearEquiv _ _ _
   have hfF : ∀ (a : t) (x : A) (c : F), fF a (x ⊗ₜ c) = algebraMap A (L a) x ⊗ₜ c := by
     intro a x c
-    simp [fF, eF, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul, Algebra.smul_def]
+    simp [fF, eF, Algebra.smul_def]
   have hmapΘ : ∀ a : t, IsLocalizedModule.map (Submonoid.powers (a : A)) (fF a) (f0 a) (Θ.baseChange A) =
       (Θ.baseChange (L a)).restrictScalars A := by
     intro a
@@ -79,7 +85,7 @@ theorem solution
     rw [IsLocalizedModule.map_comp]
     apply TensorProduct.AlgebraTensorModule.curry_injective
     ext x c
-    simp [hf0, hfF, LinearMap.baseChange_tmul]
+    simp [hf0, hfF]
 
   let Kl : ∀ a : t, Submodule A ((L a) ⊗[R] C0) := fun a => (LinearMap.ker (δ.baseChange (L a))).restrictScalars A
   have hkerEq : ∀ a : t, LinearMap.ker (IsLocalizedModule.map (Submonoid.powers (a : A)) (f0 a) (f1 a) (δ.baseChange A)) = Kl a := by
@@ -124,8 +130,7 @@ theorem solution
     haveI : Module.Flat (L a) ↥(Kl a) := Module.Flat.of_projective
     haveI : Module.Flat A (L a) := IsLocalization.flat (L a) (Submonoid.powers (a : A))
     exact Module.Flat.trans A (L a) ↥(Kl a)
-  have hproj : Module.Projective A ↥(LinearMap.ker (δ.baseChange A)) := by
-    exact Module.Flat.projective_of_finitePresentation (R := A) (M := ↥(LinearMap.ker (δ.baseChange A)))
+  have hproj : Module.Projective A ↥(LinearMap.ker (δ.baseChange A)) := Module.Flat.projective_of_finitePresentation (R := A) (M := ↥(LinearMap.ker (δ.baseChange A)))
 
   have hrank : ∀ 𝔮 : PrimeSpectrum A, Module.rankAtStalk ↥(LinearMap.ker (δ.baseChange A)) 𝔮 = r := by
     intro 𝔮

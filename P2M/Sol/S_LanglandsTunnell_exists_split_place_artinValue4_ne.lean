@@ -1,8 +1,12 @@
-import Definitions.Def_LanglandsTunnell_C4Character
-import Theorems.Thm_FrobeniusDensity_statement
-import Theorems.Thm_FrobeniusDensity_stabilizer_eq_zpowers_arithFrobAt
-import Theorems.Thm_LanglandsTunnell_exists_finset_forall_inertia_eq_bot
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_C4Character
+public import Theorems.Thm_FrobeniusDensity_statement
+public import Theorems.Thm_LanglandsTunnell_exists_finset_forall_inertia_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_split_place_artinValue4_ne
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow
 
@@ -237,11 +241,11 @@ private theorem exists_split_pair {L : Type} [Field L] [NumberField L] [IsGalois
       (P := Q) (g := (⟨s, hsN⟩ : ↥N))
   · have hx : (⟨LanglandsTunnell.P2.seedFrob H (QL.under _), LanglandsTunnell.P2.seedFrob_mem H _⟩ : ↥H)
         = ⟨τ₁, hτ₁⟩ * ⟨arithFrobAt ℤ (L ≃ₐ[ℚ] L) Q, hF⟩ * ⟨τ₁, hτ₁⟩⁻¹ :=
-      Subtype.ext (by simpa using hseed₁)
+      Subtype.ext (hseed₁)
     rw [hx, map_mul, map_mul, map_inv, mul_inv_cancel_comm]
   · have hx : (⟨LanglandsTunnell.P2.seedFrob H (QsL.under _), LanglandsTunnell.P2.seedFrob_mem H _⟩ : ↥H)
         = ⟨τ₂, hτ₂⟩ * ⟨s * arithFrobAt ℤ (L ≃ₐ[ℚ] L) Q * s⁻¹, hsF⟩ * ⟨τ₂, hτ₂⟩⁻¹ :=
-      Subtype.ext (by simpa using hseed₂)
+      Subtype.ext (hseed₂)
     rw [hx, map_mul, map_mul, map_inv, mul_inv_cancel_comm]
 
 end IndexTwoSplitting

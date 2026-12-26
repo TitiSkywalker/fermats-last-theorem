@@ -1,40 +1,30 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_NormPowChar
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Probability.ConditionalProbability
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Theorems.Thm_NumberField_mixedEmbedding_exists_forall_tsum_fractionalIdeal_weight_le_rpow_neg
-import Theorems.Thm_LanglandsTunnell_Converse_FinWhittakerDatum_exists_norm_Wf_globalPoints_diagOne_mul_le
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Theorems.Thm_LanglandsTunnell_Converse_exists_archParams_of_continuous
-import Theorems.Thm_LanglandsTunnell_Converse_exists_isJLTwist
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_LanglandsTunnell_JLSynthesis
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumC_exists_W_eq_fderivWithin_mul
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_exists_W_eq_fderivWithin_mul
-import Theorems.Thm_LanglandsTunnell_Converse_CuspSynthesis_exists_growth_exponent_and_local_majorant_and_bounded_on_siegel_of_isJLNice
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_le_mul_prod_rpow_neg_of_hasDerivAt_chains_of_constantTerm_eq_zero_of_mem_idealBall
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumC_norm_iteratedFDerivWithin_diagOne_le
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_norm_iteratedFDerivWithin_diagOne_le
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_GaussTwist
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_NumberField_NormPowChar
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Theorems.Thm_NumberField_mixedEmbedding_exists_forall_tsum_fractionalIdeal_weight_le_rpow_neg
+public import Theorems.Thm_LanglandsTunnell_Converse_FinWhittakerDatum_exists_norm_Wf_globalPoints_diagOne_mul_le
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_archParams_of_continuous
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_isJLTwist
+public import Definitions.Def_AutomorphicForm_ArchType
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import Definitions.Def_LanglandsTunnell_JLSynthesis
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumC_exists_W_eq_fderivWithin_mul
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_exists_W_eq_fderivWithin_mul
+public import Theorems.Thm_LanglandsTunnell_Converse_CuspSynthesis_exists_growth_exponent_and_local_majorant_and_bounded_on_siegel_of_isJLNice
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_le_mul_prod_rpow_neg_of_hasDerivAt_chains_of_constantTerm_eq_zero_of_mem_idealBall
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumC_norm_iteratedFDerivWithin_diagOne_le
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_norm_iteratedFDerivWithin_diagOne_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_Converse_CuspSynthesis_memLp_translateSum
@@ -43,6 +33,7 @@ attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseC
 attribute [-simp] AutomorphicForm.CuspidalSpectrum.fdPins_ν AutomorphicForm.CuspidalSpectrum.fdPins_gen AutomorphicForm.CuspidalSpectrum.fdPins_U AutomorphicForm.CuspidalSpectrum.fdPins_D AutomorphicForm.CuspidalSpectrum.fdPins_Z AutomorphicForm.CuspidalSpectrum.mem_detNormSlab AutomorphicForm.CuspidalSpectrum.fdPins_eq AutomorphicForm.CuspidalSpectrum.fdPins_mS AutomorphicForm.CuspidalConstituent.rightRegular_apply AutomorphicForm.IsStableLinearOn.coe_toEnd_apply AutomorphicForm.ArchRepAt.mk.sizeOf_spec AutomorphicForm.IsIsotypicCuspFormAt.toRealization_toFun AutomorphicForm.ArchTypeFamily.mk.sizeOf_spec AutomorphicForm.charRep_apply AutomorphicForm.ArchRepAt.mk.injEq AutomorphicForm.ArchTypeFamily.mk.injEq ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply
 attribute [-simp] RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -1470,7 +1461,7 @@ private theorem kOf_mem (hg : g.det ≠ 0) : kOf g ∈ Matrix.unitaryGroup (Fin 
   rw [Matrix.mem_unitaryGroup_iff]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [kOf, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply] <;>
+    simp [kOf, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply] <;>
     field_simp <;> (try rw [hsq]) <;> ring
 
 private theorem eq_unip_mul (hg : g.det ≠ 0) :
@@ -1479,7 +1470,7 @@ private theorem eq_unip_mul (hg : g.det ≠ 0) :
   have hsq := ofReal_rowNorm_sq (g := g)
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [kOf, xOf, yOf, Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two] <;>
+    simp [kOf, xOf, yOf, Matrix.mul_apply, Matrix.det_fin_two] <;>
     field_simp <;> (try rw [hsq]) <;> ring
 
 private theorem norm_yOf : ‖yOf g‖ = ‖g.det‖ / rowNorm g ^ 2 := by
@@ -2931,7 +2922,7 @@ variable {E : Type*} [Field E]
 private theorem sliceCoef_unip_eq (b : E) :
     (!![1, b; 0, 1] : Matrix (Fin 2) (Fin 2) E) = 1 + b • Matrix.single 0 1 (1 : E) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.single, Matrix.one_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply]
 
 private theorem sliceCoef_smul_single_eq (c : E) :
     c • Matrix.single 0 1 (1 : E) = (!![0, c; 0, 0] : Matrix (Fin 2) (Fin 2) E) := by
@@ -3460,7 +3451,7 @@ private theorem hasDerivAt_inv_norm {z : ℝ → ℂ} {z' : ℂ} {t : ℝ} (hz :
       simp [Complex.mul_re, Complex.conj_re, Complex.conj_im]
       ring
     field_simp
-    nlinarith [hre, sq_nonneg ‖z t‖]
+    linarith [hre, sq_nonneg ‖z t‖]
   have := hnorm.inv hn0
   convert this using 1 <;> try first | with_reducible_and_instances rfl | rfl
   field_simp
@@ -3673,7 +3664,7 @@ private theorem hasDerivAt_localFactor'_real
   have hnfC : HasDerivAt (fun s => ((Real.sqrt |(R * M s).det| : ℝ) : ℂ)⁻¹)
       (((-(1 / 2 * (coefR hw Γ DR t).trace) * (Real.sqrt |(R * M t).det|)⁻¹ : ℝ) : ℂ)) t := by
     have h := hnf.ofReal_comp
-    simpa [Complex.ofReal_inv] using h
+    simpa using h
   have hprod := hW'.mul hnfC
   have hfun : (fun s : ℝ => localFactor' archR archC dR dC w (g * adelicArchGLIncl K (Γ s))) =
       fun s => (dR w hw).W (R * M s) * ((Real.sqrt |(R * M s).det| : ℝ) : ℂ)⁻¹ := by
@@ -4171,7 +4162,7 @@ private theorem hasDerivAt_jlSeries'_mul_adelicArchGLIncl {S : Finset (HeightOne
     coefR_zero w.2 hΓ₀ _
   have hC0 : ∀ w : {w : InfinitePlace K // w.IsComplex}, coefC w.2 Γ (DC w.1 w.2) 0 = DC w.1 w.2 0 := fun w =>
     coefC_zero w.2 hΓ₀ _
-  simp only [termDeriv, hmove₀, hR0, hC0, jlSeries'_eq_tsum_seriesTerm]
+  simp only [termDeriv, hmove₀, hR0, hC0]
   have hA_s : Summable fun α : Kˣ => ∑ w : {w : InfinitePlace K // w.IsReal}, ∑ ι : Fin 2 × Fin 2,
       ((DR w.1 w.2 0 ι.1 ι.2 : ℝ) : ℂ) * seriesTerm d archR archC (dR' w.1 w.2 ι) dC dF q α :=
     summable_sum fun w _ => summable_sum fun ι _ => (hsR w ι).mul_left _
@@ -5283,7 +5274,7 @@ private theorem cellHeights_rowNormSq_mul_le (A B : Matrix (Fin 2) (Fin 2) E) :
   rw [norm_mul, norm_mul, mul_pow, mul_pow] at e0 e1
   unfold rowNormSq topNormSq
   rw [h0, h1]
-  nlinarith [e0, e1]
+  linarith [e0, e1]
 
 private theorem cellHeights_topNormSq_eq (g : GL (Fin 2) E) :
     topNormSq (g : Matrix (Fin 2) (Fin 2) E) =
@@ -5314,7 +5305,7 @@ private theorem cellHeights_dominate {p q xw h c u : ℝ} (hp : 0 ≤ p) (hq : 0
   have hq' : q ≤ q / c ^ 2 * h ^ 2 := by
     calc q ≤ q * (h ^ 2 / c ^ 2) := le_mul_of_one_le_right hq h1
       _ = q / c ^ 2 * h ^ 2 := by ring
-  nlinarith [mul_le_mul_of_nonneg_left (hx.trans hu) hp, hq']
+  linarith [mul_le_mul_of_nonneg_left (hx.trans hu) hp, hq']
 
 private noncomputable def cellHeightsWeight (γ g : GL (Fin 2) E) : ℝ :=
   2 * (‖(γ : Matrix (Fin 2) (Fin 2) E) 1 0‖ ^ 2 * (xWindowSq g + localHeight g ^ 2) +
@@ -5364,7 +5355,7 @@ private theorem cellHeights_le_mul_right (M B : GL (Fin 2) E) :
         (2 * (topNormSq (B : Matrix (Fin 2) (Fin 2) E) + rowNormSq (B : Matrix (Fin 2) (Fin 2) E))) := by
     rw [hcoe]
     refine (cellHeights_rowNormSq_mul_le _ _).trans ?_
-    nlinarith [mul_le_mul_of_nonneg_right h10 htop, mul_le_mul_of_nonneg_right h11 hrowB]
+    linarith [mul_le_mul_of_nonneg_right h10 htop, mul_le_mul_of_nonneg_right h11 hrowB]
   have hdet : ‖((M * B : GL (Fin 2) E) : Matrix (Fin 2) (Fin 2) E).det‖ =
       ‖(M : Matrix (Fin 2) (Fin 2) E).det‖ * ‖(B : Matrix (Fin 2) (Fin 2) E).det‖ := by
     rw [hcoe, Matrix.det_mul, norm_mul]
@@ -5421,8 +5412,8 @@ private theorem cellHeights_exists_right (B : GL (Fin 2) E) :
     rw [mul_div_assoc', le_div_iff₀ hdBi]
     exact hMi
   constructor
-  · nlinarith [e1, mul_nonneg ht0 hq2, ht0]
-  · nlinarith [e2, mul_nonneg hm0 hq1, hm0]
+  · linarith [e1, mul_nonneg ht0 hq2, ht0]
+  · linarith [e2, mul_nonneg hm0 hq1, hm0]
 
 private theorem cellHeights_exists_upper (γ : GL (Fin 2) E) {c : ℝ} (hc : 0 < c) :
     ∃ Cu : ℝ, 0 ≤ Cu ∧
@@ -5461,7 +5452,7 @@ private theorem cellHeights_exists_lower (γ : GL (Fin 2) E) {c : ℝ} (u : ℝ)
   have F2 := hE' g hg hx
   have key : ‖(γ : Matrix (Fin 2) (Fin 2) E).det‖ * localHeight g ≤
       localHeight (γ * g) * localHeight g * (E' + 1) * localHeight g := by
-    nlinarith [F1, mul_le_mul_of_nonneg_left F2 hX.le, mul_nonneg hX.le (mul_nonneg hh.le hh.le)]
+    linarith [F1, mul_le_mul_of_nonneg_left F2 hX.le, mul_nonneg hX.le (mul_nonneg hh.le hh.le)]
   have key' : ‖(γ : Matrix (Fin 2) (Fin 2) E).det‖ ≤ localHeight (γ * g) * localHeight g * (E' + 1) :=
     le_of_mul_le_mul_right key hh
   rw [mul_div_assoc', le_div_iff₀ hδ, one_mul]
@@ -5488,7 +5479,7 @@ private theorem cellHeights_exists_pair (A B : GL (Fin 2) E) {c : ℝ} (u : ℝ)
       hm2.trans (mul_le_mul_of_nonneg_left hu hKb.le)
     have s2 : localHeight (A * (S * B)) ≤ Kb * (Cu * (Kb * localHeight (S * B))) :=
       s1.trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hb1 hCu) hKb.le)
-    nlinarith [s2, mul_nonneg (mul_nonneg (mul_nonneg hKb.le hKb.le) hCl.le) ha0.le, ha0.le]
+    linarith [s2, mul_nonneg (mul_nonneg (mul_nonneg hKb.le hKb.le) hCl.le) ha0.le, ha0.le]
   · have p1 : localHeight (A * S) * localHeight S ≤ Kb * localHeight (A * (S * B)) * localHeight S :=
       mul_le_mul_of_nonneg_right hm1 hb0.le
     have p2 : Kb * localHeight (A * (S * B)) * localHeight S ≤
@@ -5551,7 +5542,7 @@ private theorem exists_height_comparison_of_finset (R : Finset (GL (Fin 2) K)) {
   simp only [pow_one]
   refine ⟨hup.trans (mul_le_mul_of_nonneg_right hCfC ha0.le), ?_⟩
   rw [inv_eq_one_div, div_div, div_le_iff₀ (mul_pos ha0 (by linarith))]
-  nlinarith [hlow, mul_le_mul_of_nonneg_left hCfC (mul_nonneg ht0.le ha0.le)]
+  linarith [hlow, mul_le_mul_of_nonneg_left hCfC (mul_nonneg ht0.le ha0.le)]
 
 end CellHeights
 
@@ -5725,7 +5716,7 @@ private theorem unipotentGL2_coe_eq (y : FiniteAdeleRing (𝓞 K) K) :
       = 1 + y • Matrix.single (0 : Fin 2) (1 : Fin 2) (1 : FiniteAdeleRing (𝓞 K) K) := by
   rw [unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.single, Matrix.one_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply]
 
 private theorem conj_unipotentGL2_coe (k : GL (Fin 2) (FiniteAdeleRing (𝓞 K) K)) (y : FiniteAdeleRing (𝓞 K) K) :
     ((k⁻¹ * unipotentGL2 y * k : GL (Fin 2) (FiniteAdeleRing (𝓞 K) K)) :
@@ -7999,9 +7990,9 @@ private theorem exists_family_sliceDeriv_theForm (c u d₁ d₂ : ℝ) (T : Fins
           fun w h => Finset.single_le_sum (f := fun w' => mixedEmbedding.normAtPlace w' v / hgt w' h)
             (fun w' _ => div_nonneg (mixedEmbedding.normAtPlace_nonneg _ _) (hgt_nonneg w' h)) (Finset.mem_univ w)
         rintro (⟨w, ι⟩ | ⟨w, ι⟩) h
-        · simp only [entry, Sum.elim_inl, Complex.norm_real, Real.norm_eq_abs]
+        · simp only [entry, Sum.elim_inl, Complex.norm_real]
           exact (abs_sliceCoefR_apply_le w.1 w.2 v h ι.1 ι.2).trans (hterm w.1 h)
-        · simp only [entry, Sum.elim_inr, Complex.norm_real, Real.norm_eq_abs]
+        · simp only [entry, Sum.elim_inr, Complex.norm_real]
           refine le_trans ?_ ((norm_sliceCoefC_apply_le w.1 w.2 v h ι.1.1 ι.1.2).trans (hterm w.1 h))
           unfold cplxCoeff
           split_ifs

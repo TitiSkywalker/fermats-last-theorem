@@ -1,10 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.Complex.RealDeriv
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exp_neg_pi_mul_sq_mul_integral_sub_I_mul_pow_mul_exp_eq_iteratedDeriv
 
 set_option autoImplicit false
@@ -31,7 +34,7 @@ theorem pow_le_exp_half (k : ℕ) {x : ℝ} (hx : 0 ≤ x) :
     have hπ := Real.pi_pos
     have : 0 ≤ (Real.pi * x - 1) ^ 2 := sq_nonneg _
     rw [div_add' _ _ _ (by positivity), le_div_iff₀ (by positivity)]
-    nlinarith
+    linarith
   calc x ^ k ≤ (k.factorial : ℝ) * Real.exp x := h2
     _ ≤ (k.factorial : ℝ) * Real.exp (1 / (2 * Real.pi) + Real.pi / 2 * x ^ 2) :=
         mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr h3) hk.le
@@ -76,7 +79,7 @@ theorem integrable_bound (A : ℝ) (hA : 0 ≤ A) (n j : ℕ) :
   have h1 := (integrable_abs_pow_mul_g j).const_mul (2 ^ n * A ^ n)
   have h2 := (integrable_abs_pow_mul_g (n + j)).const_mul ((2 : ℝ) ^ n)
   refine (h1.add h2).congr (ae_of_all _ fun z => ?_)
-  simp only [Pi.add_apply, pow_add]
+  simp only [Pi.add_apply]
   ring
 
 theorem norm_integrand_le (A : ℝ) {x : ℝ} (hx : |x| ≤ A) (z : ℝ) (n j : ℕ) :
@@ -143,7 +146,7 @@ theorem hasDerivAt_H (n : ℕ) (σ : ℝ) : HasDerivAt (H (n + 1)) ((n + 1 : ℕ
   · refine ae_of_all _ fun z (x : ℝ) _ => ?_
     have h1 : HasDerivAt (fun y : ℝ => ((y : ℂ) - I * (z : ℂ))) 1 x := by
       have := (hasDerivAt_id (x : ℂ)).comp_ofReal
-      simpa using (this.sub_const (I * (z : ℂ)))
+      exact (this.sub_const (I * (z : ℂ)))
     have h2 := (h1.pow (n + 1)).mul_const ((g z : ℂ))
     convert h2 using 1 <;> first | rfl | (push_cast; ring1)
 
@@ -198,7 +201,7 @@ theorem ibp (n : ℕ) (σ : ℝ) :
       simpa using ((hasDerivAt_id (z : ℂ)).comp_ofReal).const_mul I
     have h2 : HasDerivAt (fun y : ℝ => (σ : ℂ) - I * (y : ℂ)) (-I) z := h1.const_sub (σ : ℂ)
     have h3 := h2.pow n
-    simp only [hu, hu']
+    simp only [hu]
     convert h3 using 1
     rfl
     rfl
@@ -217,14 +220,14 @@ theorem ibp (n : ℕ) (σ : ℝ) :
     simp only [hu', hv, Pi.mul_apply]; ring
   have hbot : Tendsto (u * v) atBot (𝓝 0) := by
     have := tendsto_uv σ n atBot (by rw [cocompact_eq_atBot_atTop]; exact le_sup_left)
-    simp only [hu, hv] at this ⊢
+    simp only [hu] at this ⊢
     exact this
   have htop : Tendsto (u * v) atTop (𝓝 0) := by
     have := tendsto_uv σ n atTop (by rw [cocompact_eq_atBot_atTop]; exact le_sup_right)
     simp only [hu, hv] at this ⊢
     exact this
   have h := integral_mul_deriv_eq_deriv_mul (fun z _ => hdu z) (fun z _ => hdv z) huv' hu'v hbot htop
-  simp only [hu, hu', hv, hv', sub_zero] at h
+  simp only [hu, hv, hv', sub_zero] at h
   have lhs : (∫ z : ℝ, ((σ : ℂ) - I * (z : ℂ)) ^ n * (z : ℂ) * (g z : ℂ)) =
       ∫ z : ℝ, ((σ : ℂ) - I * (z : ℂ)) ^ n * ((z : ℂ) * (g z : ℂ)) := by
     congr 1; funext z; ring

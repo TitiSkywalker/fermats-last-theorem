@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SigmaCentralizer
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_prod_eq_and_coupled_of_coupled_prod
 
 set_option autoImplicit false
@@ -326,7 +332,7 @@ theorem solution
     exact (Homeomorph.isClosedMap _) _ hTc
   have hψr : IsClosed (Set.range ψ) := by
     have : Set.range ψ = (φ₁.prodMap φ₂) '' ((Subgroup.centralizer ({(γ₁, γ₂)} : Set (G₁ × G₂))) : Set (G₁ × G₂)) := by
-      ext z; simp only [Set.mem_range, Set.mem_image, SetLike.mem_coe]
+      ext z; simp only [Set.mem_range, SetLike.mem_coe]
       constructor
       · rintro ⟨s, rfl⟩; exact ⟨s, s.2, rfl⟩
       · rintro ⟨s, hs, rfl⟩; exact ⟨⟨s, hs⟩, rfl⟩
@@ -347,7 +353,7 @@ theorem solution
       rw [← this]; group
     have h1 := ((mem_sigmaCentralizer_prodMap_iff η₁ η₂ δ₁ δ₂ (t : H₁ × H₂)).1 t.2).1
     rw [ht'] at h1
-    simpa using h1
+    exact h1
   have hTC₁ : ∀ t ∈ (sigmaCentralizer η₁ δ₁), ∃ s ∈ (Subgroup.centralizer ({γ₁} : Set G₁)), φ₁ s = y₁⁻¹ * t * y₁ := by
     intro t ht
     have hmem : ((t, (1 : H₂)) : H₁ × H₂) ∈ (sigmaCentralizer (η₁.prodMap η₂) (δ₁, δ₂)) :=
@@ -365,7 +371,7 @@ theorem solution
       rw [← this]; group
     have h2 := ((mem_sigmaCentralizer_prodMap_iff η₁ η₂ δ₁ δ₂ (t : H₁ × H₂)).1 t.2).2
     rw [ht'] at h2
-    simpa using h2
+    exact h2
   have hTC₂ : ∀ t ∈ (sigmaCentralizer η₂ δ₂), ∃ s ∈ (Subgroup.centralizer ({γ₂} : Set G₂)), φ₂ s = y₂⁻¹ * t * y₂ := by
     intro t ht
     have hmem : (((1 : H₁), t) : H₁ × H₂) ∈ (sigmaCentralizer (η₁.prodMap η₂) (δ₁, δ₂)) :=

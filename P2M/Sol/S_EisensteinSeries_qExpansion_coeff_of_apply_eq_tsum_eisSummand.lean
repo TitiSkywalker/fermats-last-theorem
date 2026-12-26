@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinSeries_qExpansion_coeff_of_apply_eq_tsum_eisSummand
 
 set_option autoImplicit false
@@ -68,17 +74,17 @@ theorem comp_vecCons_eq_iff (i j : ℤ) :
     (((↑) : ℤ → ZMod N) ∘ ![i, j] = v) ↔ ((i : ZMod N) = v 0 ∧ (j : ZMod N) = v 1) := by
   constructor
   · intro h
-    exact ⟨by simpa using congr_fun h 0, by simpa using congr_fun h 1⟩
+    exact ⟨congr_fun h 0, congr_fun h 1⟩
   · rintro ⟨h0, h1⟩
     funext t
     fin_cases t
-    · simpa using h0
-    · simpa using h1
+    · exact h0
+    · exact h1
 
 theorem setOf_intCast_eq_range (r : ZMod N) :
     {j : ℤ | ((j : ℤ) : ZMod N) = r} = Set.range (fun n : ℤ ↦ ((r.val : ℕ) : ℤ) + (N : ℤ) * n) := by
   ext j
-  simp only [Set.mem_setOf_eq, Set.mem_range]
+  simp only [Set.mem_range]
   constructor
   · intro hj
     have h1 : ((j : ℤ) : ZMod N) = ((((r.val : ℕ) : ℤ)) : ZMod N) := by
@@ -87,7 +93,7 @@ theorem setOf_intCast_eq_range (r : ZMod N) :
     exact ⟨-t, by linarith⟩
   · rintro ⟨n, rfl⟩
     push_cast
-    simp [ZMod.natCast_self]
+    simp
 
 theorem injective_affine (b : ℤ) : Function.Injective (fun n : ℤ ↦ b + (N : ℤ) * n) := by
   intro x y h
@@ -213,7 +219,7 @@ theorem rows (hk : 3 ≤ k) (τ : UpperHalfPlane) :
       simp_rw [this]
       rw [tsum_ite_intCast_eq (v 1) (fun j ↦ eisSummand (k : ℤ) ![i, j] τ)]
       refine tsum_congr fun n ↦ ?_
-      simp only [eisSummand, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+      simp only [eisSummand, Matrix.cons_val_zero, Matrix.cons_val_one]
       push_cast
       ring_nf
     · rw [if_neg hi]
@@ -402,7 +408,7 @@ theorem hasSum_qExpansion (hk : 3 ≤ k)
   rw [hG τ, rows N k v hk τ]
   convert h1.add (hnat.mul_left (K N k)) using 1
   funext n
-  simp only [coef, smul_eq_mul]
+  simp only [coef]
   ring
 
 end EisensteinSeries.QExp

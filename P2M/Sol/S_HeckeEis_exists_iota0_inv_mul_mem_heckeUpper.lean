@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_IharaIota
-import Theorems.Thm_Int_exists_modEq_and_modEq_and_isCoprime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_IharaIota
+public import Theorems.Thm_Int_exists_modEq_and_modEq_and_isCoprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_iota0_inv_mul_mem_heckeUpper
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem iota0_inv_mul_apply (N q : ℕ) (h : Gamma0 (N * q)) (γ : Gamma0 N) :
   rw [h1]
   simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv,
     Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
-    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.empty_val', Matrix.cons_val_fin_one]
   ring
 

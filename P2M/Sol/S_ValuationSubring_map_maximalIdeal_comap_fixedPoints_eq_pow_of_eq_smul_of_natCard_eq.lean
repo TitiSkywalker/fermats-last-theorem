@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_map_maximalIdeal_comap_fixedPoints_eq_maximalIdeal_pow_card_inertia
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_map_maximalIdeal_comap_fixedPoints_eq_maximalIdeal_pow_card_inertia
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_map_maximalIdeal_comap_fixedPoints_eq_pow_of_eq_smul_of_natCard_eq
 
 set_option autoImplicit false
@@ -97,7 +102,7 @@ theorem TRUNK_isDiscreteValuationRing_smul (P : ValuationSubring F) [IsDiscreteV
   refine E9B5.isDiscreteValuationRing_of_isPrincipalIdealRing (g • P) hPIR (g • (ϖ : F)) ?_ ?_
   · apply TRUNK_smul_mem_nonunits_smul
     rw [TRUNK_mem_nonunits_iff]
-    exact ⟨ϖ.2, by simpa using hϖ.not_isUnit⟩
+    exact ⟨ϖ.2, hϖ.not_isUnit⟩
   · intro h0
     apply hϖ.ne_zero
     have : (ϖ : F) = 0 := by simpa using congrArg (g⁻¹ • ·) h0

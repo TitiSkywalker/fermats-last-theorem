@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_PadicInt_KummerCarrier
-import Theorems.Thm_PadicInt_KummerCarrier_bialgebra_axioms
-import Theorems.Thm_PadicInt_KummerCarrier_exists_antipode
-import Theorems.Thm_PadicInt_KummerCarrier_evalAt_bijective_convHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_PadicInt_KummerCarrier
+public import Theorems.Thm_PadicInt_KummerCarrier_bialgebra_axioms
+public import Theorems.Thm_PadicInt_KummerCarrier_exists_antipode
+public import Theorems.Thm_PadicInt_KummerCarrier_evalAt_bijective_convHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicInt_exists_finiteFlat_kummerHopf_withConv_aeval
 
 open scoped NNReal TensorProduct

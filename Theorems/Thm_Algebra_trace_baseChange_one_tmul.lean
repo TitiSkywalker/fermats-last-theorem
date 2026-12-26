@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Algebra_trace_baseChange_one_tmul
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Algebra_trace_baseChange_one_tmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open scoped TensorProduct
 
 theorem Algebra.trace_baseChange_one_tmul {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] (S : Type*) [CommRing S] [Algebra A S]

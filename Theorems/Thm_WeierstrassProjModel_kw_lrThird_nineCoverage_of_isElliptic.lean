@@ -1,7 +1,12 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_ThirdLawCharts
-import Mathlib.RingTheory.Noetherian.Defs
-import P2M.Util
-import P2M.Sol.S_WeierstrassProjModel_kw_lrThird_nineCoverage_of_isElliptic
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_ThirdLawCharts
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassProjModel_kw_lrThird_nineCoverage_of_isElliptic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra WeierstrassProjModel
 open MvPolynomial WeierstrassCurve HomogeneousLocalization

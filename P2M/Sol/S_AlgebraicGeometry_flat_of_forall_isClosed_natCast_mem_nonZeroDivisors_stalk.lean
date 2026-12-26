@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_flat_of_forall_isClosed_germ_mul_eq_zero_of_isDedekindDomain
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_flat_of_forall_isClosed_germ_mul_eq_zero_of_isDedekindDomain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_flat_of_forall_isClosed_natCast_mem_nonZeroDivisors_stalk
 
 set_option autoImplicit false

@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_ModularCurve_JZeroTateModule
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_TateModule_finite_free_finrank_eq_of_natCard_torsionBy_pow_eq
-import Theorems.Thm_TateModule_sub_one_pow_rep_eq_zero_of_pow_sub_one_pow_eq_zero_of_forall_torsionBy_smul_eq
-import Theorems.Thm_Module_End_exists_isNilpotent_pow_sub_one_of_mul_eq_pow_mul_of_isUnit
-import Theorems.Thm_Module_End_pow_eq_one_of_isNilpotent_pow_sub_one_of_forall_commute_of_forall_isUnit_of_finrank_eq
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_pow_forall_inertiaSubgroupIn_conj_mul_pow_inv_wild_of_isDiscreteValuationRing
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
-import Theorems.Thm_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_TateModule
+public import Definitions.Def_ModularCurve_JZeroTateModule
+public import Theorems.Thm_TateModule_finite_free_finrank_eq_of_natCard_torsionBy_pow_eq
+public import Theorems.Thm_TateModule_sub_one_pow_rep_eq_zero_of_pow_sub_one_pow_eq_zero_of_forall_torsionBy_smul_eq
+public import Theorems.Thm_Module_End_exists_isNilpotent_pow_sub_one_of_mul_eq_pow_mul_of_isUnit
+public import Theorems.Thm_Module_End_pow_eq_one_of_isNilpotent_pow_sub_one_of_forall_commute_of_forall_isUnit_of_finrank_eq
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_pow_forall_inertiaSubgroupIn_conj_mul_pow_inv_wild_of_isDiscreteValuationRing
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_smul_eq_of_mem_inertiaSubgroupIn_of_mem_torsionBy_of_forall_isUnit_tensorProduct_padic_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -69,7 +72,7 @@ theorem forall_smul_eq_of_rep_eq_one {d : ℕ}
   intro m hm
   obtain ⟨x, hx⟩ := proj_surjective hcard n m hm
   have h := congrArg (fun f : Module.End ℤ_[p] (TateModule p M) => ((f x : TateModule p M) : ℕ → M) n) hg
-  simp only [TateModule.rep_apply, Module.End.one_apply] at h
+  simp only [TateModule.rep_apply] at h
   rw [TateModule.proj_apply] at hx
   rw [← hx]
   exact h

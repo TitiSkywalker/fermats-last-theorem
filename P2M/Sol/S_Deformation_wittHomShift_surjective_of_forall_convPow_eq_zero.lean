@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Theorems.Thm_Deformation_convPow_prime_apply_coeff_of_mem_wittHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Theorems.Thm_Deformation_convPow_prime_apply_coeff_of_mem_wittHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_wittHomShift_surjective_of_forall_convPow_eq_zero
 
 set_option autoImplicit false

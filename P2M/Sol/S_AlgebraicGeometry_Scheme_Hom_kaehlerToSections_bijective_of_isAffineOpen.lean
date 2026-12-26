@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_PresheafOfModules_ExteriorPower
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import Theorems.Thm_IsLocalizedModule_existsUnique_forall_eq_of_span_range_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PresheafOfModules_ExteriorPower
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import Theorems.Thm_IsLocalizedModule_existsUnique_forall_eq_of_span_range_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_kaehlerToSections_bijective_of_isAffineOpen
 
 set_option autoImplicit false
@@ -239,5 +244,4 @@ set_option maxHeartbeats 3200000 in
 theorem solution
     {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
     {U : X.Opens} (hU : IsAffineOpen U) :
-    Function.Bijective (f.kaehlerToSections U) := by
-  exact ⟨T0aKS.toSh_injective f hU, T0aKS.toSh_surjective f hU⟩
+    Function.Bijective (f.kaehlerToSections U) := ⟨T0aKS.toSh_injective f hU, T0aKS.toSh_surjective f hU⟩

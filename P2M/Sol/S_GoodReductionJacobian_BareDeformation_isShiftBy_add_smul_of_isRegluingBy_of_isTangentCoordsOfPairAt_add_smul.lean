@@ -1,37 +1,40 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_GoodReductionJacobian_IsRegluingBy
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
-import Definitions.Def_Algebra_PointDerivations
-import Definitions.Def_MvFormalGroup_IsShiftBy
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_isRegluingBy_of_isRegluingBy_of_isPullback
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_overlap_isos_comap_of_sections
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_cocycle_of_isRegluingBy
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_appTop_eq_add_mul_sub_of_slices
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_add_smul_of_apply_eq_add_mul_sub
-import Theorems.Thm_AlgebraicGeometry_specMap_comp_fromSpec_eq_specMap_comp_of_morphismRestrict_comp_eq
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_isPullback_isFormalCoordinates_map_of_ringHom_comp_eq
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_glued_scheme_of_overlap_isos
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_relativeGroupLaw_of_isPullback_of_smooth
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_deformation_isFormalCoordinates_liftsCoordinates
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_isIso_of_isRegluingBy_of_forall_comp_hom_eq
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_iso_one_comp_eq_mapPt_mul_of_isIso
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_isFormalCoordinates_and_liftsCoordinates_mapPt_inv
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_isIso_of_isFormalCoordinates_of_liftsCoordinates
-import Theorems.Thm_MvFormalGroup_Deformation_isShiftBy_of_isIso_of_isIso
-import Theorems.Thm_MvFormalGroup_Deformation_isIso_equivalence
-import Theorems.Thm_MvFormalGroup_Deformation_isShiftBy_add_smul_of_toPowerSeries_eq_add_smul_sub
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_isShiftBy_of_isShiftBy_of_isRegluingBy_of_exists_d_eq_sub
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_GoodReductionJacobian_IsRegluingBy
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
+public import Definitions.Def_Algebra_PointDerivations
+public import Definitions.Def_MvFormalGroup_IsShiftBy
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_isRegluingBy_of_isRegluingBy_of_isPullback
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_overlap_isos_comap_of_sections
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_cocycle_of_isRegluingBy
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_appTop_eq_add_mul_sub_of_slices
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_add_smul_of_apply_eq_add_mul_sub
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_isPullback_isFormalCoordinates_map_of_ringHom_comp_eq
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_glued_scheme_of_overlap_isos
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_relativeGroupLaw_of_isPullback_of_smooth
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_deformation_isFormalCoordinates_liftsCoordinates
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_isIso_of_isRegluingBy_of_forall_comp_hom_eq
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_iso_one_comp_eq_mapPt_mul_of_isIso
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_isFormalCoordinates_and_liftsCoordinates_mapPt_inv
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_isIso_of_isFormalCoordinates_of_liftsCoordinates
+public import Theorems.Thm_MvFormalGroup_Deformation_isShiftBy_of_isIso_of_isIso
+public import Theorems.Thm_MvFormalGroup_Deformation_isIso_equivalence
+public import Theorems.Thm_MvFormalGroup_Deformation_isShiftBy_add_smul_of_toPowerSeries_eq_add_smul_sub
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_isShiftBy_of_isShiftBy_of_isRegluingBy_of_exists_d_eq_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_isShiftBy_add_smul_of_isRegluingBy_of_isTangentCoordsOfPairAt_add_smul
 attribute [-instance] PresheafOfModules.ExteriorPower.instModulePresheafAb AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.acg ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup
 attribute [-instance] ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AdicCompletion.instIsLocalRingMaximalIdeal
@@ -186,11 +189,11 @@ theorem isUnit_of_isUnit_p₀ (hker : IsNilpotent (RingHom.ker (algebraMap B B�
 
 theorem isLocalRing [IsLocalRing B] (hker : IsNilpotent (RingHom.ker (algebraMap B B₁))) : IsLocalRing (T B B₁) := by
   haveI : Nontrivial (T B B₁) :=
-    nontrivial_of_ne (0 : T B B₁) 1 fun h => (zero_ne_one (α := B)) (by simpa using congrArg (p₀ B B₁) h)
+    nontrivial_of_ne (0 : T B B₁) 1 fun h => (zero_ne_one (α := B)) (congrArg (p₀ B B₁) h)
   refine IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun x => ?_
   rcases IsLocalRing.isUnit_or_isUnit_one_sub_self (p₀ B B₁ x) with h | h
   · exact Or.inl (isUnit_of_isUnit_p₀ B B₁ hker x h)
-  · exact Or.inr (isUnit_of_isUnit_p₀ B B₁ hker (1 - x) (by simpa using h))
+  · exact Or.inr (isUnit_of_isUnit_p₀ B B₁ hker (1 - x) (h))
 
 theorem surjective_algebraMap (hπ : Function.Surjective (algebraMap B B₁)) : Function.Surjective (algebraMap (T B B₁) B₁) := by
   rw [algebraMap_eq]; exact hπ.comp (p₀_surjective B B₁)
@@ -220,7 +223,7 @@ theorem isNilpotent_ker (hker : IsNilpotent (RingHom.ker (algebraMap B B₁))) :
   have h1 := hle (p₁ B B₁) (fun x hx => (p_mem_ker B B₁ x hx).2.1) hx
   have h2 := hle (p₂ B B₁) (fun x hx => (p_mem_ker B B₁ x hx).2.2) hx
   rw [RingHom.mem_ker] at h0 h1 h2
-  exact (Submodule.mem_bot _).mpr (ext_of_p B B₁ (by simpa using h0) (by simpa using h1) (by simpa using h2))
+  exact (Submodule.mem_bot _).mpr (ext_of_p B B₁ (h0) (h1) (h2))
 
 theorem isLocalHom_p₀ (hker : IsNilpotent (RingHom.ker (algebraMap B B₁))) : IsLocalHom (p₀ B B₁) :=
   ⟨fun x hx => isUnit_of_isUnit_p₀ B B₁ hker x hx⟩
@@ -249,8 +252,8 @@ theorem ker_mul_maximalIdeal [IsLocalRing B] (hker : IsNilpotent (RingHom.ker (a
     rw [this]; exact Ideal.add_mem _ hm0 (hI (sub_mem_ker₂ B B₁ m))
   have hz : ∀ a b : B, a ∈ RingHom.ker (algebraMap B B₁) → b ∈ maximalIdeal B → a * b = 0 := fun a b ha hb => by
     have := Ideal.mul_mem_mul ha hb; rwa [hsmall, Ideal.mem_bot] at this
-  exact (Submodule.mem_bot _).mpr (ext_of_p B B₁ (by simpa using hz _ _ hk0 hm0) (by simpa using hz _ _ hk1 hm1)
-    (by simpa using hz _ _ hk2 hm2))
+  exact (Submodule.mem_bot _).mpr (ext_of_p B B₁ (hz _ _ hk0 hm0) (hz _ _ hk1 hm1)
+    (hz _ _ hk2 hm2))
 
 scoped instance algebraB : Algebra B (T B B₁) := (δ B B₁).toAlgebra
 
@@ -406,7 +409,7 @@ theorem exists_algHom_of_over {B : Type u} [CommRing B] {X : Scheme.{u}} (f : X 
     rw [Spec.map_comp, hover]
   refine ⟨{ toRingHom := (U.topIso.inv ≫ τ.appTop ≫ U.topIso.hom).hom, commutes' := fun b => ?_ }, rfl, ?_⟩
   · have := congrArg (fun φ : CommRingCat.of B ⟶ Γ(X, U) => φ.hom b) hcomm
-    simpa using this
+    exact this
   · show Spec.map (CommRingCat.ofHom (U.topIso.inv ≫ τ.appTop ≫ U.topIso.hom).hom) ≫ hU.fromSpec = _
     rw [CommRingCat.ofHom_hom, key]
 
@@ -717,7 +720,7 @@ theorem _root_.P2MW.S_GoodReductionJacobian_BareDeformation_isShiftBy_add_smul_o
       have heq := Spec.map_injective hmono
       intro x
       have := congrArg (fun φ : CommRingCat.of Γ(D₀.A, 𝒰.inter s) ⟶ CommRingCat.of _ => φ.hom x) heq
-      simpa using this.symm
+      exact this.symm
     have hψ := hcong ψ (τ s).hom (hD.2.1 s) hψS
     have hψ' := hcong ψ' (τ' s).hom (hD'.2.1 s) hψ'S
 
@@ -757,7 +760,7 @@ theorem _root_.P2MW.S_GoodReductionJacobian_BareDeformation_isShiftBy_add_smul_o
           (𝒰.baseChange D₀.f (ResidueField B)) 1)) a ξ
         ∈ LinearMap.ker ((OModulePresheaf.unit (pullback.snd D₀.f (specMap B (ResidueField B)))).d (𝒰.baseChange D₀.f (ResidueField B)) 1) := by
     intro a ξ
-    simp only [LinearMap.add_apply, LinearMap.smul_apply]
+    simp only [LinearMap.add_apply]
     exact Submodule.add_mem _ (hc a ξ) (Submodule.smul_mem _ r (hc' a ξ))
   exact BareDeformation.isShiftBy_of_isShiftBy_of_isRegluingBy_of_exists_d_eq_sub B B₁ hπ hker hsmall hq f₁ L₁ hc₁ h₁ F θ₁ hθ₁ hinf₁ hheight
     hI V ι hι hιI D₀ 𝒰 i₀ e₀ he₀ e₁ he₁ σ hσ₁ hσ₂ G₀ θ₀ hθ₀ hl₀ (c + r • c') hc'' (c + r • c') hc'' τqα τ'' Dqα D'' hDqα hD'' hτqα'' hτ''

@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_mem_span_range_algebraMap_of_constantFieldExtension
-import Theorems.Thm_AlgebraicCurve_Place_exists_comap_algebraMap_eq_of_constantFieldExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_mem_span_range_algebraMap_of_constantFieldExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Divisor_isPrincipal_of_constantFieldExtension
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint
@@ -29,7 +33,7 @@ theorem ord_nonneg_of_mem {f : L} (hf : f ∈ w.toValuationSubring) : 0 ≤ w.or
     exact IsDedekindDomain.HeightOneSpectrum.intValuation_le_one _ _
   have hne := w.adicValuation_ne_zero hf0
   have h2 : WithZero.log (w.adicValuation f) ≤ 0 :=
-    (WithZero.log_le_iff_le_exp hne).2 (by simpa using h1)
+    (WithZero.log_le_iff_le_exp hne).2 (h1)
   simp only [Place.ord]
   omega
 
@@ -173,8 +177,7 @@ theorem ord_sum_le [IsAlgClosed K] [IsCurveOver K F]
       apply isUnit_of_ord_eq_zero P
       · intro h
         apply hui₀
-        have h' : u i₀ * (π : F) ^ (-m) = 0 := by
-          simpa using congrArg Subtype.val h
+        have h' : u i₀ * (π : F) ^ (-m) = 0 := congrArg Subtype.val h
         rcases mul_eq_zero.1 h' with h'' | h''
         · exact h''
         · exact absurd h'' (zpow_ne_zero _ hπ0)
@@ -271,7 +274,7 @@ theorem exists_linearIndependent_repr {z : F'}
   have hcf : ∀ f : F, c f = ∑ k, b.repr ⟨c f, hcW f⟩ k • (b k : K') := by
     intro f
     have h2 := congrArg Subtype.val (b.sum_repr ⟨c f, hcW f⟩)
-    simp only [Submodule.coe_sum, Submodule.coe_smul] at h2
+    simp only [Submodule.coe_sum] at h2
     exact h2.symm
   simp only [Finsupp.sum, map_sum, Finset.mul_sum]
   rw [Finset.sum_comm]
@@ -287,7 +290,7 @@ variable {K F} in
 
 theorem degree_eq_sum [IsAlgClosed K] [IsCurveOver K F] (E : Divisor K F) :
     E.degree = E.sum fun _ n => n := by
-  simp [Divisor.degree, Finsupp.liftAddHom_apply, IsCurveOver.deg_eq_one_of_isAlgClosed]
+  simp [Divisor.degree, IsCurveOver.deg_eq_one_of_isAlgClosed]
 
 theorem isPrincipal_of_constantFieldExtension [IsAlgClosed K] [CharZero K] [IsAlgClosed K']
     (hfg : ∃ x : F, Transcendental K x ∧ FiniteDimensional (IntermediateField.adjoin K ({x} : Set F)) F)

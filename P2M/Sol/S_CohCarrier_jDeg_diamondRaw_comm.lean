@@ -1,6 +1,11 @@
-import Definitions.Def_CohCarrier_Level
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_jDeg_diamondRaw_comm
 
 set_option autoImplicit false
@@ -179,7 +184,7 @@ theorem compensator_apply_10 (σ' : Gamma0 M') :
   unfold compensator
   rw [Matrix.SpecialLinearGroup.SL2_inv_expl (σ' : SL(2, ℤ))]
   simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two,
-    conjLowerMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    conjLowerMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one]
   ring
 
@@ -196,8 +201,7 @@ theorem compensator_apply_11 (σ' : Gamma0 M') :
     rw [Matrix.det_fin_two] at this
     linarith
   simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two,
-    conjLowerMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one]
+    conjLowerMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one]
   linarith [hdet]
 
 omit [NeZero ℓ] [NeZero M'] in
@@ -233,7 +237,7 @@ omit [NeZero ℓ] [NeZero d] [NeZero M'] in
 theorem dvd_inv_lowerLeft (X : SL(2, ℤ)) (hX : (d : ℤ) ∣ X 1 0) :
     (d : ℤ) ∣ (X⁻¹ : SL(2, ℤ)) 1 0 := by
   rw [Matrix.SpecialLinearGroup.SL2_inv_expl]
-  simpa using dvd_neg.mpr hX
+  exact dvd_neg.mpr hX
 
 omit [NeZero ℓ] [NeZero d] [NeZero M'] in
 
@@ -277,7 +281,7 @@ theorem conjHom_iotaDeg_eq (σ' : Gamma0 M') (γ : ↥(GammaH M' H')) :
           conjLowerMat_mul d (σ' : SL(2, ℤ)) (γ : SL(2, ℤ)) hdσ hdγ hdσγ,
           conjLowerMat_inv' d (σ' : SL(2, ℤ)) hdσ]
 
-  simp only [Subgroup.coe_mul, Subgroup.coe_inv, eLHS]
+  simp only [Subgroup.coe_inv, eLHS]
   show _ = compensator M M' H H' d h σ'
     * ((σ' : SL(2, ℤ)) * conjLowerMat d (γ : SL(2, ℤ)) hdγ * (σ' : SL(2, ℤ))⁻¹)
     * (compensator M M' H H' d h σ')⁻¹

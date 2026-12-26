@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_JZeroGoodReductionV2
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_ModularCurve_StepThreeDoorPredicates
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroGoodReductionV2
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Definitions.Def_ModularCurve_StepThreeDoorPredicates
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mazurQuotientSpecialization_heckeModuleBar_of_doorV2
 
 open ModularCurve AlgebraicCurve IsLocalRing

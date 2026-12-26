@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_KmfloorsFiberPolynomialRegularAscent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_KmfloorsFiberPolynomialRegularAscent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_isRegularLocalRing_localization_atPrime_mvPolynomial
 
 set_option autoImplicit false

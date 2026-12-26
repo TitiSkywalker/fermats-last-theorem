@@ -1,14 +1,19 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_finite_cover_isPullback_inEdgeChart_of_finite
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_algHom_chartERing_line_eq_of_inEdgeChart_of_finite
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_existsUnique_glue_of_span_eq_top
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_map_injective_of_injective
-import Theorems.Thm_IsDiscreteValuationRing_of_isAdicComplete_span_singleton_of_isMaximal
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_finite_cover_isPullback_inEdgeChart_of_finite
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_algHom_chartERing_line_eq_of_inEdgeChart_of_finite
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_existsUnique_glue_of_span_eq_top
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_map_injective_of_injective
+public import Theorems.Thm_IsDiscreteValuationRing_of_isAdicComplete_span_singleton_of_isMaximal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_exists_finset_map_adjoin_eq_prod_corep_omega_of_irreducible
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
@@ -235,12 +240,12 @@ theorem part1_flow
   let ρ₁ : ∀ i j : Fin k, Localization.Away (fS i) →ₐ[↥S] Localization.Away (fS i * fS j) := fun i j =>
     { toRingHom := IsLocalization.Away.awayToAwayRight (fS i) (fS j)
       commutes' := fun a => by
-        simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe]
+        simp only [OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe]
         exact IsLocalization.Away.lift_eq _ _ a }
   let ρ₂ : ∀ i j : Fin k, Localization.Away (fS j) →ₐ[↥S] Localization.Away (fS i * fS j) := fun i j =>
     { toRingHom := IsLocalization.Away.awayToAwayLeft (fS j) (fS i)
       commutes' := fun a => by
-        simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe]
+        simp only [OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe]
         exact IsLocalization.Away.lift_eq _ _ a }
   have hcompat : ∀ i j : Fin k, (Omega K₀ π).map ((ρ₁ i j).restrictScalars 𝒪) (e' i) = (Omega K₀ π).map ((ρ₂ i j).restrictScalars 𝒪) (e' j) := by
     intro i j
@@ -299,12 +304,12 @@ theorem part1_flow
   let σB₁ : ∀ i j : Fin k, Localization.Away (f i) →ₐ[B] Localization.Away (f i * f j) := fun i j =>
     { toRingHom := IsLocalization.Away.awayToAwayRight (f i) (f j)
       commutes' := fun a => by
-        simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe]
+        simp only [OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe]
         exact IsLocalization.Away.lift_eq _ _ a }
   let σB₂ : ∀ i j : Fin k, Localization.Away (f j) →ₐ[B] Localization.Away (f i * f j) := fun i j =>
     { toRingHom := IsLocalization.Away.awayToAwayLeft (f j) (f i)
       commutes' := fun a => by
-        simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe]
+        simp only [OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe]
         exact IsLocalization.Away.lift_eq _ _ a }
   have hτ₁ : ∀ i j, ((σB₁ i j).restrictScalars 𝒪).comp (τ i) = IsScalarTower.toAlgHom 𝒪 B (Localization.Away (f i * f j)) := by
     intro i j; apply AlgHom.ext; intro b
@@ -455,7 +460,7 @@ theorem part3
   letI : Algebra Onr B := ψ.toRingHom.toAlgebra
   haveI : IsScalarTower 𝒪 Onr B := IsScalarTower.of_algebraMap_eq (fun x => (ψ.commutes x).symm)
   have hrange : Set.range ψ = ↑(IsScalarTower.toAlgHom 𝒪 Onr B).range := by
-    ext b; simp only [Set.mem_range, AlgHom.coe_range, IsScalarTower.coe_toAlgHom']; rfl
+    ext b; simp only [AlgHom.coe_range, IsScalarTower.coe_toAlgHom']; rfl
   have hS' : S = (Algebra.adjoin Onr (↑s : Set B)).restrictScalars 𝒪 := by
     rw [hS, hrange, ← Algebra.restrictScalars_adjoin, IsScalarTower.adjoin_range_toAlgHom]
   haveI : Algebra.FiniteType Onr ↥(Algebra.adjoin Onr (↑s : Set B)) :=

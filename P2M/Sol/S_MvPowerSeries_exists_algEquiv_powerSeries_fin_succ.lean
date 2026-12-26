@@ -1,8 +1,12 @@
-import Mathlib.RingTheory.MvPowerSeries.Rename
-import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Data.Finsupp.Option
-import Mathlib.Logic.Equiv.Fin.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.MvPowerSeries.Rename
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_exists_algEquiv_powerSeries_fin_succ
 
 universe u v w
@@ -64,7 +68,7 @@ theorem optFun_mul (φ ψ : MvPowerSeries (Option σ) R) : optFun (φ * ψ) = op
   · intro p _
     simp only [optionElim_some]
   · intro q _
-    simp only [some_optionElim, optionElim_apply_none, Prod.mk.eta]
+    simp only [some_optionElim, optionElim_apply_none]
   · intro p _
     simp only [optionElim_some]
 
@@ -204,7 +208,7 @@ theorem sumFun_mul (φ ψ : MvPowerSeries (σ ⊕ τ) R) : sumFun (φ * ψ) = su
   · intro p _
     simp only [Prod.mk.eta, AddEquiv.symm_apply_apply]
   · intro q _
-    simp only [AddEquiv.apply_symm_apply, Prod.mk.eta]
+    simp only [AddEquiv.apply_symm_apply]
   · intro p _
     simp only [Prod.mk.eta, AddEquiv.symm_apply_apply]
 

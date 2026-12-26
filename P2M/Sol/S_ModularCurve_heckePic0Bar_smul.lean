@@ -1,8 +1,13 @@
-import Definitions.Def_ModularCurve_HeckeOperator
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_pic0_correspondence_smul
-import Theorems.Thm_ModularCurve_arithmeticGalois_smul_heckeAlphaBar
-import Theorems.Thm_ModularCurve_arithmeticGalois_smul_heckeBetaBar
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_HeckeOperator
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_pic0_correspondence_smul
+public import Theorems.Thm_ModularCurve_arithmeticGalois_smul_heckeAlphaBar
+public import Theorems.Thm_ModularCurve_arithmeticGalois_smul_heckeBetaBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_heckePic0Bar_smul
 
 open ModularCurve AlgebraicCurve AlgebraicCurve.SemilinearAut

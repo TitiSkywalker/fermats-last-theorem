@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_TensorProduct_eq_zero_of_forall_lift_apply_eq_zero
 set_option autoImplicit false
 open scoped TensorProduct
@@ -32,7 +38,7 @@ theorem eq_zero_of_forall_lift_apply_eq_zero'
     intro i
     rw [Algebra.TensorProduct.basis_apply, hev, Algebra.TensorProduct.lift_tmul]
     ext p
-    simp [f, Algebra.ofId_apply]
+    simp [f]
   have hli : LinearIndependent L f := by
     have h := (Algebra.TensorProduct.basis L b).linearIndependent.map' ev.toLinearMap
       (LinearMap.ker_eq_bot.mpr hinj)
@@ -63,7 +69,7 @@ theorem eq_zero_of_forall_lift_apply_eq_zero'
     intro q
     have hrel : ∑ i, (∑ j, algebraMap K L (c (i, j)) * pt q (b j)) • f i = 0 := by
       ext p
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, f]
+      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
       rw [← hsum p q, Fintype.sum_prod_type]
       simp only [Finset.sum_mul]
       refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
@@ -74,7 +80,7 @@ theorem eq_zero_of_forall_lift_apply_eq_zero'
     rintro ⟨i, j⟩
     have hrel : ∑ j', (algebraMap K L (c (i, j'))) • f j' = 0 := by
       ext q
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, f]
+      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
       exact hd q i
     have := (Fintype.linearIndependent_iff.mp hli) _ hrel j
     exact (map_eq_zero_iff _ (algebraMap K L).injective).mp this

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_QuatH
-import Definitions.Def_LanglandsTunnell_C8Tower
-import Theorems.Thm_LanglandsTunnell_P2_Artin_exists_ne_bot_forall_inertia_ne_bot_dvd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_QuatH
+public import Definitions.Def_LanglandsTunnell_C8Tower
+public import Theorems.Thm_LanglandsTunnell_P2_Artin_exists_ne_bot_forall_inertia_ne_bot_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_resolventSignChar_sylowH
 set_option autoImplicit false
 
@@ -33,7 +38,7 @@ theorem MulAction.ncard_orbit_zpowers_eq_two_iff {G α : Type*} [Group G] [MulAc
   haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   rw [Set.ncard_eq_toFinset_card', Set.toFinset_card, ← MulAction.minimalPeriod_eq_card,
     Function.minimalPeriod_eq_prime_iff]
-  simp only [Function.IsPeriodicPt, Function.IsFixedPt, Function.iterate_succ, Function.iterate_zero,
+  simp only [Function.IsPeriodicPt, Function.IsFixedPt, Function.iterate_zero,
     Function.comp_apply, id_eq]
   exact and_comm
 
@@ -54,7 +59,7 @@ theorem Equiv.Perm.sign_eq_neg_one_iff_exists_period_two_of_card_eq_three {X : T
       simpa using congrArg e.symm this
   · rintro ⟨x, hx1, hx2⟩
     refine ⟨e x, fun h => hx1 ?_, ?_⟩
-    · simpa [Equiv.permCongr_apply] using h
+    · simpa using h
     · simp [Equiv.permCongr_apply, hx2]
 
 p2m_open_scoped "Equiv Equiv.Perm" in
@@ -311,7 +316,7 @@ variable {L : Type} [Field L] [NumberField L]
 
 theorem card_GL2_F3 : Nat.card (GL (Fin 2) (ZMod 3)) = 48 := by
   rw [Matrix.card_GL_field]
-  simp [ZMod.card, Fin.prod_univ_two]
+  simp [Fin.prod_univ_two]
 
 p2m_open_scoped "LanglandsTunnell" in
 
@@ -402,7 +407,7 @@ theorem orbit_zpowers_quotient_ncard_eq_one_iff (N : Subgroup (L ≃ₐ[ℚ] L))
     have h2 := ‹N.Normal›.conj_mem _ hτg g
     have h3 : g * ((τ * g)⁻¹ * g) * g⁻¹ = τ⁻¹ := by group
     rw [h3] at h2
-    simpa using N.inv_mem h2
+    exact N.inv_mem h2
   · intro hτ
     rw [Set.ncard_eq_one]
     refine ⟨((g : L ≃ₐ[ℚ] L) : (L ≃ₐ[ℚ] L) ⧸ N), ?_⟩

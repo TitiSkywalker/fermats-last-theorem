@@ -1,12 +1,16 @@
-import Definitions.Def_AlgebraicGeometry_ThetaReframe
-import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_of_iSup_eq_top
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_isClosedImmersion_toProj_of_isSectionBasis_of_closedImmersionBySections
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_frame_of_frame_sum_smul
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_mem_isFrameOn
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_smul_of_forall_exists_bijective_smul
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaReframe
+public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_of_iSup_eq_top
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_isClosedImmersion_toProj_of_isSectionBasis_of_closedImmersionBySections
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_frame_of_frame_sum_smul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_mem_isFrameOn
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_smul_of_forall_exists_bijective_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_isReframe
 
 set_option autoImplicit false
@@ -57,7 +61,7 @@ theorem isSectionBasis_σ' (U : Matrix (Fin (N + 1)) (Fin (N + 1)) S) (hU : IsUn
   refine Function.Bijective.comp hb ?_
   refine Function.bijective_iff_has_inverse.mpr ⟨fun c => Matrix.vecMul c (↑u⁻¹ : Matrix (Fin (N + 1)) (Fin (N + 1)) S), fun c => ?_, fun c => ?_⟩
   · simp [Matrix.vecMul_vecMul]
-  · simp [Matrix.vecMul_vecMul]
+  · simp
 
 abbrev RawFrame (s : Γ(X.pol, ⊤)) (W : X.A.Opens) : Prop :=
   ∀ V : X.A.Opens, V ≤ W →

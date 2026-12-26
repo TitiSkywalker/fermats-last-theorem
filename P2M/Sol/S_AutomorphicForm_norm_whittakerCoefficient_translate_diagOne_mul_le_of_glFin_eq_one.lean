@@ -1,15 +1,18 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Theorems.Thm_AutomorphicForm_exists_uniform_iwasawa_mul_of_glFin_eq_one
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Theorems.Thm_AutomorphicForm_exists_uniform_iwasawa_mul_of_glFin_eq_one
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_norm_whittakerCoefficient_translate_diagOne_mul_le_of_glFin_eq_one
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
@@ -52,7 +55,7 @@ theorem diagOne_mul_unipotentGL2 (a : (AdeleRing (𝓞 K) K)ˣ) (ν : (AdeleRing
     diagOne a * unipotentGL2 ν = unipotentGL2 ((a : (AdeleRing (𝓞 K) K)) * ν) * diagOne a := by
   apply Units.ext
   ext i j
-  simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe_apply, unipotentGL2_coe]
+  simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe_apply]
   fin_cases i <;> fin_cases j <;> simp
 
 theorem snd_units_mul (a b : (AdeleRing (𝓞 K) K)ˣ) : (((a * b : (AdeleRing (𝓞 K) K)ˣ) : (AdeleRing (𝓞 K) K))).2 = ((a : (AdeleRing (𝓞 K) K))).2 * ((b : (AdeleRing (𝓞 K) K))).2 := rfl

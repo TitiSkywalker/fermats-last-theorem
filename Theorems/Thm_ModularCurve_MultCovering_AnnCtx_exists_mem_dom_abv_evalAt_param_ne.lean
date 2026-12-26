@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringAnnuli
-import P2M.Util
-import P2M.Sol.S_ModularCurve_MultCovering_AnnCtx_exists_mem_dom_abv_evalAt_param_ne
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringAnnuli
+public import P2M.Sol.S_ModularCurve_MultCovering_AnnCtx_exists_mem_dom_abv_evalAt_param_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 open AlgebraicCurve IsLocalRing ModularCurve ModularCurve.MultCovering

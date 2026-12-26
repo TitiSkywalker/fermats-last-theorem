@@ -1,8 +1,13 @@
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
-import Theorems.Thm_ModularCurve_Period_IsEquivariantPrimitive_periodHom_eq_of_hasDerivAt
-import Mathlib.NumberTheory.ModularForms.NormTrace
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
+public import Theorems.Thm_ModularCurve_Period_IsEquivariantPrimitive_periodHom_eq_of_hasDerivAt
+public import Mathlib.NumberTheory.ModularForms.NormTrace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_Period_CuspForm_periodHom_ne_zero_of_ne_zero
 
 set_option autoImplicit false
@@ -33,7 +38,7 @@ theorem periodHom_eq_zero_iff (hF : IsEquivariantPrimitive Γ F) :
   · intro h γ
     have : hF.periodHom (Additive.ofMul γ) = (0 : Additive Γ →+ ℂ) (Additive.ofMul γ) := by
       rw [h]
-    simpa [hF.periodHom_apply] using this
+    simpa using this
   · intro h
     refine DFunLike.ext _ _ fun γ => ?_
     show hF.period (Additive.toMul γ) = 0
@@ -122,7 +127,7 @@ theorem eq_zero_of_periodHom_eq_zero_of_tendsto
     exists_const_of_invariant_of_tendsto (CongruenceSubgroup.Gamma0 N) hholo hinv hlim
   ext τ
   have := eq_zero_of_const_of_hasDerivAt hc hFf τ
-  simpa using this
+  exact this
 
 theorem eq_zero_of_periodHom_eq_zero_of_hasDerivAt
     {f : CuspForm (CongruenceSubgroup.Gamma0 N) 2}

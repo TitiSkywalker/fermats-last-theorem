@@ -1,9 +1,12 @@
-import Theorems.Thm_NumberField_mixedEmbedding_trace_mixedEmbedding
-import Theorems.Thm_NumberField_mixedEmbedding_traceForm_mixedSpace_nondegenerate
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import Mathlib.RingTheory.DedekindDomain.Different
-import Mathlib.LinearAlgebra.BilinearForm.DualLattice
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_mixedEmbedding_trace_mixedEmbedding
+public import Theorems.Thm_NumberField_mixedEmbedding_traceForm_mixedSpace_nondegenerate
+public import Mathlib.RingTheory.DedekindDomain.Different
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_mixedEmbedding_coe_dualSubmodule_flip_traceForm_idealLattice
 
 set_option autoImplicit false

@@ -1,10 +1,11 @@
-import Theorems.Thm_WeierstrassCurve_reducePoint_some_add_some_of_le_one
-import Theorems.Thm_WeierstrassCurve_reducePoint_some_add_some_of_not_le_one
-import Theorems.Thm_WeierstrassCurve_valuation_le_one_of_equation
-import Theorems.Thm_WeierstrassCurve_reducePoint_some
-import Theorems.Thm_WeierstrassCurve_reducePoint_some_eq_zero_iff
-import Definitions.Def_EllipticCurve_PointReduction
-import P2M.Util
+module
+public import Theorems.Thm_WeierstrassCurve_reducePoint_some_add_some_of_le_one
+public import Theorems.Thm_WeierstrassCurve_reducePoint_some_add_some_of_not_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_reducePoint_add
 
 set_option autoImplicit false

@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_CuspForm_TwoCuspLattice
-import Theorems.Thm_ModularCurve_exists_slash_fricke_eq_sum_smul_of_ratCast_qExpansion
-import Theorems.Thm_ModularCurve_exists_qExpansion_slash_fricke_eq_and_conj_eq_slash_gamma0
-import Theorems.Thm_ModularFormClass_qExpansion_heckeU_eq_heckeU
-import Theorems.Thm_ModularForm_exists_coe_eq_slash_of_mem_gamma0_gammaH
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_TwoCuspLattice
+public import Theorems.Thm_ModularCurve_exists_slash_fricke_eq_sum_smul_of_ratCast_qExpansion
+public import Theorems.Thm_ModularFormClass_qExpansion_heckeU_eq_heckeU
+public import Theorems.Thm_ModularForm_exists_coe_eq_slash_of_mem_gamma0_gammaH
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_qCoeff_sum_slash_heckeDiagMatrix_mul_transpose_mem_range_of_forall_qCoeff_mem_range
 attribute [-instance] TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-simp] ModularCurve.JH.torsionGaloisRep_apply TateModule.smul_apply TateModule.coe_mulP TateModule.proj_apply TateModule.coe_add TateModule.coe_sub WeierstrassCurve.tateModuleRepOfBasis_V TateModule.coe_zero TateModule.rep_apply WeierstrassCurve.tateModuleRep_V WeierstrassCurve.tateModuleRepOfBasis_ρ_apply GaloisRep.padicIntToRingLevel_apply TateModule.coe_neg WeierstrassCurve.tateModuleRep_ρ_apply GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
@@ -60,7 +64,7 @@ theorem exists_mem_Gamma0_apply_eq (M : ℕ) [NeZero M] {c : ℕ} (hc : c.Coprim
   let u : (ZMod M)ˣ := ZMod.unitOfCoprime c hc
   refine ⟨(CuspForm.gammaLift M u : CongruenceSubgroup.Gamma0 M), (CuspForm.gammaLift M u).2, ?_⟩
   have h := congrArg (fun v : (ZMod M)ˣ => (v : ZMod M)) (CuspForm.gamma0Units_gammaLift (M := M) u)
-  simp [u, CohCarrier.val_gamma0Units] at h
+  simp [CohCarrier.val_gamma0Units] at h
   exact h
 
 section QExp
@@ -105,7 +109,7 @@ theorem sum_slash {ι : Type*} (s : Finset ι) (k : ℤ) (F : ι → UpperHalfPl
     (∑ i ∈ s, F i) ∣[k] A = ∑ i ∈ s, F i ∣[k] A := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [SlashAction.zero_slash]
+  | empty => simp
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, SlashAction.add_slash, ih]
 
 noncomputable def upperMat (r : ℕ) (hr : r ≠ 0) (x : ℤ) : GL (Fin 2) ℝ :=
@@ -127,7 +131,7 @@ theorem mapGL_T_mul_upperMat (r : ℕ) (hr : r ≠ 0) (x : ℤ) :
   rw [Units.val_mul, val_upperMat, val_upperMat, Matrix.SpecialLinearGroup.mapGL_coe_matrix,
     Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, ModularGroup.coe_T]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem coe_transpose_T_pow (n : ℕ) :
     ((Matrix.SpecialLinearGroup.transpose (ModularGroup.T ^ n) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) =
@@ -148,7 +152,7 @@ theorem heckeDiag_mul_transpose_mul_fricke (M : ℕ) (r : ℕ) (hr : r ≠ 0) (j
     coe_transpose_T_pow]
   ext i j'
   fin_cases i <;> fin_cases j' <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.vecMul, dotProduct]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct]
 
 theorem slash_fricke_slash_T_zpow (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) (k : ℤ)
     (W : GL (Fin 2) ℝ) (hW : (W : Matrix (Fin 2) (Fin 2) ℝ) = !![(0 : ℝ), -1; (M : ℝ), 0])
@@ -156,7 +160,7 @@ theorem slash_fricke_slash_T_zpow (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ)
     (hφ : ∀ γ ∈ (CohCarrier.GammaH M H : Subgroup (GL (Fin 2) ℝ)), φ ∣[k] γ = φ) (m : ℤ) :
     (φ ∣[k] W) ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ (ModularGroup.T ^ m) : GL (Fin 2) ℝ) = φ ∣[k] W := by
 
-  let L : SL(2, ℤ) := ⟨!![1, 0; -((M : ℤ) * m), 1], by simp [Matrix.det_fin_two_of]⟩
+  let L : SL(2, ℤ) := ⟨!![1, 0; -((M : ℤ) * m), 1], by simp⟩
   have hL1 : L ∈ CongruenceSubgroup.Gamma1 M := by
     rw [CongruenceSubgroup.Gamma1_mem]
     refine ⟨?_, ?_, ?_⟩ <;> simp [L]
@@ -166,7 +170,7 @@ theorem slash_fricke_slash_T_zpow (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ)
     rw [CohCarrier.mem_GammaH_iff]
     refine ⟨hL0, ?_⟩
     have : CohCarrier.gamma0Units M ⟨L, hL0⟩ = 1 := by
-      ext; simp [CohCarrier.gamma0Units, CongruenceSubgroup.Gamma0Map, L]
+      ext; simp [CongruenceSubgroup.Gamma0Map, L]
     rw [this]; exact one_mem H
   have hLH : (Matrix.SpecialLinearGroup.mapGL ℝ L : GL (Fin 2) ℝ) ∈
       (CohCarrier.GammaH M H : Subgroup (GL (Fin 2) ℝ)) :=
@@ -179,7 +183,7 @@ theorem slash_fricke_slash_T_zpow (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ)
       Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.SpecialLinearGroup.mapGL_coe_matrix,
       Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, ModularGroup.coe_T_zpow]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [L, Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [L, Matrix.mul_apply]
   rw [← SlashAction.slash_mul, ← hmat, SlashAction.slash_mul, hφ _ hLH]
 
 theorem sum_slash_transpose_slash_fricke_eq_heckeU_slash_fricke
@@ -265,7 +269,7 @@ theorem fricke_mul_fricke (M : ℕ) [NeZero M] (W : GL (Fin 2) ℝ)
   rw [Units.val_mul, hW]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.scalar, Matrix.natCast_apply]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.natCast_apply]
 
 theorem slash_fricke_slash_fricke (M : ℕ) [NeZero M] (k : ℤ) (W : GL (Fin 2) ℝ)
     (hW : (W : Matrix (Fin 2) (Fin 2) ℝ) = !![(0 : ℝ), -1; (M : ℝ), 0]) (φ : UpperHalfPlane → ℂ) :
@@ -303,7 +307,7 @@ theorem exists_fricke_conj (M : ℕ) [NeZero M] (W : GL (Fin 2) ℝ)
     have hc₀R : ((g 1 0 : ℤ) : ℝ) = (M : ℝ) * (c₀ : ℝ) := by exact_mod_cast hc₀
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [g', Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, hc₀R] <;> ring
+      simp [g', Matrix.mul_apply, Fin.sum_univ_two, hc₀R] <;> ring
   ·
     apply Units.ext
     first
@@ -361,7 +365,7 @@ theorem exists_ratGL_fricke (M : ℕ) [NeZero M] (W : GL (Fin 2) ℝ)
   apply Units.ext
   rw [hW]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem exists_ratGL_heckeMatrix (r : ℕ) (hr : r ≠ 0) (j : ℕ) :
     ∃ AQ : GL (Fin 2) ℚ, Matrix.GeneralLinearGroup.map (Rat.castHom ℝ) AQ = ModularForm.heckeMatrix r j := by
@@ -370,7 +374,7 @@ theorem exists_ratGL_heckeMatrix (r : ℕ) (hr : r ≠ 0) (j : ℕ) :
   apply Units.ext
   rw [ModularForm.val_heckeMatrix hr]
   ext i j'
-  fin_cases i <;> fin_cases j' <;> simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  fin_cases i <;> fin_cases j' <;> simp
 
 theorem exists_modularForm_coe_eq_slash_fricke (M : ℕ) [NeZero M] {k : ℤ} (W : GL (Fin 2) ℝ)
     (hW : (W : Matrix (Fin 2) (Fin 2) ℝ) = !![(0 : ℝ), -1; (M : ℝ), 0])
@@ -450,14 +454,14 @@ theorem exists_gamma1_heckeMatrix_mul (M : ℕ) (r : ℕ) (hr : r ≠ 0) (hrM : 
   have ha₁' : g 0 0 = 1 + (M : ℤ) * a₁ := by linear_combination ha₁
   have hd₁' : g 1 1 = 1 + (M : ℤ) * d₁ := by linear_combination hd₁
   have hbr : b'' * r = g 0 1 + j * g 1 1 - a'' * j' := by
-    simp only [a'', b'']
+    simp only [a'']
     rw [ha₁', hd₁', hc₁, hM] at *
     linear_combination (-1 : ℤ) * ht
   have hdet'' : a'' * d'' - b'' * c'' = 1 := by
     have : b'' * c'' = (g 0 1 + j * g 1 1 - a'' * j') * g 1 0 := by
       simp only [c'']; rw [← hbr]; ring
     rw [this]
-    simp only [a'', d'']
+    simp only [d'']
     linear_combination hdet
   let g₁ : SL(2, ℤ) := ⟨!![a'', b''; c'', d''], by rw [Matrix.det_fin_two_of]; exact hdet''⟩
   have hg₁ : g₁ ∈ CongruenceSubgroup.Gamma1 M := by
@@ -479,7 +483,7 @@ theorem exists_gamma1_heckeMatrix_mul (M : ℕ) (r : ℕ) (hr : r ≠ 0) (hrM : 
   ext i i'
   simp only [a''] at hbrR; push_cast at hbrR
   fin_cases i <;> fin_cases i' <;>
-    simp [g₁, a'', c'', d'', Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply] <;> push_cast <;>
+    simp [g₁, a'', c'', d'', Matrix.mul_apply, Fin.sum_univ_two] <;> push_cast <;>
     (first | ring | skip)
   all_goals linear_combination (-1 : ℝ) * hbrR
 
@@ -547,7 +551,7 @@ theorem zmod_mul_eq_one_of_det {M r : ℕ} (hrM : r ∣ M) (γ : SL(2, ℤ)) (c�
     exact this
   have hM0 : ((M : ℕ) : ZMod r) = 0 := (ZMod.natCast_eq_zero_iff M r).mpr hrM
   have h := congrArg (fun z : ℤ => (z : ZMod r)) hdet
-  simp only [Int.cast_sub, Int.cast_mul, Int.cast_one, hc₀] at h
+  simp only [Int.cast_sub, Int.cast_mul, hc₀] at h
   push_cast at h
   rw [hM0] at h
   linear_combination h
@@ -586,7 +590,7 @@ theorem exists_gamma0_transposeRep_mul (M : ℕ) [NeZero M] (r : ℕ) (hr : r.Pr
   have hdet'' : a'' * d'' - b'' * c'' = 1 := by
     have : b'' * c'' = γ 0 1 * (M * j * γ 0 0 + γ 1 0 - M * j' * (M * j * γ 0 1 + γ 1 1)) := by
       simp only [b'']; rw [← hcr]; ring
-    rw [this]; simp only [a'', d'']; linear_combination hdet
+    rw [this]; simp only [a'']; linear_combination hdet
   let γ'' : SL(2, ℤ) := ⟨!![a'', b''; c'', d''], by rw [Matrix.det_fin_two_of]; exact hdet''⟩
 
   have had : ((γ 0 0 : ℤ) : ZMod r) * ((γ 1 1 : ℤ) : ZMod r) = 1 := zmod_mul_eq_one_of_det ⟨m, hm⟩ γ c₀ hc₀
@@ -627,7 +631,7 @@ theorem exists_gamma0_transposeRep_mul (M : ℕ) [NeZero M] (r : ℕ) (hr : r.Pr
     rw [hγ''coe]
     ext i i'
     fin_cases i <;> fin_cases i' <;>
-      simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.of_apply, Matrix.cons_val',
+      simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
         Matrix.head_cons, Matrix.head_fin_const] <;>
       simp [a'', b'', d''] <;> push_cast <;>
@@ -741,7 +745,7 @@ theorem gamma1_le_gammaH (M : ℕ) (H : Subgroup (ZMod M)ˣ) : CongruenceSubgrou
   refine ⟨hA0, ?_⟩
   have : CohCarrier.gamma0Units M ⟨A, hA0⟩ = 1 := by
     ext
-    simp only [CohCarrier.gamma0Units, MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, CongruenceSubgroup.Gamma0Map]
+    simp only [MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, CongruenceSubgroup.Gamma0Map]
     exact h11
   rw [this]
   exact one_mem H
@@ -806,7 +810,7 @@ theorem sum_smul_slash {ι : Type*} (s : Finset ι) (k : ℤ) (A : GL (Fin 2) �
     (∑ i ∈ s, a i • f i) ∣[k] A = ∑ i ∈ s, a i • (f i ∣[k] A) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [SlashAction.zero_slash]
+  | empty => simp
   | insert x s hx ih => rw [Finset.sum_insert hx, Finset.sum_insert hx, SlashAction.add_slash, ih, ModularForm.smul_slash, σ_apply_of_det_pos hA]
 
 theorem heckeU_sum_smul {ι : Type*} (s : Finset ι) (k : ℤ) (r : ℕ) (a : ι → ℂ) (f : ι → ℍ → ℂ) :
@@ -823,7 +827,7 @@ theorem det_fricke_pos (M : ℕ) [NeZero M] (W : GL (Fin 2) ℝ) (hW : (W : Matr
   linarith
 
 theorem det_mapGL_pos (γ : SL(2, ℤ)) : 0 < ((Matrix.SpecialLinearGroup.mapGL ℝ γ : GL (Fin 2) ℝ).det : ℝ) := by
-  simp [Matrix.SpecialLinearGroup.mapGL, Matrix.GeneralLinearGroup.val_det_apply]
+  simp [Matrix.GeneralLinearGroup.val_det_apply]
 
 end UTRatIhl
 p2m_reactivate "P2MW.S_CuspForm_qCoeff_sum_slash_heckeDiagMatrix_mul_transpose_mem_range_of_forall_qCoeff_mem_range.UTRatIhl P2MW.S_CuspForm_qCoeff_sum_slash_heckeDiagMatrix_mul_transpose_mem_range_of_forall_qCoeff_mem_range.TTU"

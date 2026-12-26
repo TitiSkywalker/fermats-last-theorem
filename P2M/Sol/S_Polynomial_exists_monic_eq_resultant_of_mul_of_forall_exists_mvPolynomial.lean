@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_monic_eq_resultant_of_mul_of_forall_exists_mvPolynomial
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem map_Nev {m : ℕ} (N : MvPolynomial (Fin m) ℚ) (G : R[X]) (j : R →�
   rw [← AlgHom.comp_apply, MvPolynomial.comp_aeval]
   congr 2
   funext i
-  simp [Polynomial.coeff_map]
+  simp
 
 end Nev
 
@@ -52,7 +58,7 @@ theorem coeff_vec_X_sub_C (c : R) :
     (fun i : Fin 1 => (X - C c).coeff (i : ℕ)) = fun _ => -c := by
   funext i
   fin_cases i
-  simp [coeff_X]
+  simp
 
 theorem eval_map_Pof (N₁ : MvPolynomial (Fin 1) ℚ) (c : R) :
     ((Pof N₁).map (algebraMap ℚ R)).eval c = Nev N₁ (X - C c) := by
@@ -273,7 +279,7 @@ theorem Psi_eq_zero (b : ℕ) :
     simp [hjx]
   have hW : (W b).map (jA : _ →+* ℚ) = G₂.map (Int.castRingHom ℚ) := by
     rw [map_W, hG₂, Polynomial.map_add, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_sum]
-    simp [hjx, Polynomial.map_mul]
+    simp [hjx]
 
   have hmon₁ : G₁.Monic := monic_X_add_C (c 0)
   have hdeg₁ : G₁.natDegree = 1 := natDegree_X_add_C _

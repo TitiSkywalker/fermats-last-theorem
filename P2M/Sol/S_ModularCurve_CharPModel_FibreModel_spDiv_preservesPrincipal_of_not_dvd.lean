@@ -1,13 +1,15 @@
-import Definitions.Def_ModularCurve_SpecializationMap
-import Definitions.Def_ModularCurve_FibreModelCuspChart
-import Definitions.Def_ValuationSubring_ReduceAt
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_mapDomain_spPlace_eq_ord_coeffMap
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_modularFunctionFieldBar_eq_modularFunctionFieldC
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Definitions.Def_ModularCurve_FibreModelCuspChart
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_mapDomain_spPlace_eq_ord_coeffMap
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
+public import Theorems.Thm_ModularCurve_modularFunctionFieldBar_eq_modularFunctionFieldC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_spDiv_preservesPrincipal_of_not_dvd
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one AlgebraicCurve.ConstantReduction.toRegularProlongation_residue AlgebraicCurve.RegularProlongation.mk.sizeOf_spec AlgebraicCurve.ConstantReduction.toRegularProlongation_integers AlgebraicCurve.RegularProlongation.mk.injEq AlgebraicCurve.ConstantReduction.mk.injEq AlgebraicCurve.ConstantReduction.mk.sizeOf_spec AlgebraicCurve.ConstantReduction.divMap_apply AlgebraicCurve.ConstantReduction.coe_degZeroMap AlgebraicCurve.TranscendenceTower.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.injEq AlgebraicCurve.TranscendenceTower.mk.injEq AlgebraicCurve.PoleDivisorPackage.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.sizeOf_spec AlgebraicCurve.PoleDivisorPackage.mk.injEq AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one ModularCurve.reductionDivAlong_apply ModularCurve.coe_reductionDegZeroAlong ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.coe_cuspidalDivisor₀ ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero
@@ -33,7 +35,7 @@ variable (K : Type*) [Field K] (N : ℕ) [NeZero N]
 omit [NeZero N] in
 private theorem dedekindPsi_pos [NeZero N] : 0 < dedekindPsi N := by
   unfold dedekindPsi
-  have h1 : 1 ∈ N.divisors.filter Squarefree := by simp [Nat.mem_divisors, NeZero.ne N]
+  have h1 : 1 ∈ N.divisors.filter Squarefree := by simp [NeZero.ne N]
   refine lt_of_lt_of_le ?_ (Finset.single_le_sum (f := fun d => N / d) (fun _ _ => Nat.zero_le _) h1)
   simpa using Nat.pos_of_ne_zero (NeZero.ne N)
 
@@ -171,7 +173,7 @@ private theorem repr (hlN : ¬ ℓ ∣ N) (g : LaurentSeries K) (hg : g ∈ modu
   refine ⟨fun i => r i * ∏ i' ∈ Finset.univ.erase i, s i', ∏ i, s i, ?_, ?_⟩
   · rw [← coe_aeval_J K N, map_prod]
     intro h0
-    exact (Finset.prod_ne_zero_iff.mpr fun i _ => hs i) (Subtype.ext (by simpa using h0) : (∏ i, aeval (J K N) (s i)) = 0)
+    exact (Finset.prod_ne_zero_iff.mpr fun i _ => hs i) (Subtype.ext (h0) : (∏ i, aeval (J K N) (s i)) = 0)
   · have hT : ∀ i, aeval (J K N) (r i * ∏ i' ∈ Finset.univ.erase i, s i')
         = ((P.coeff i : KJ K N) : modularFunctionFieldFullC K N) * ∏ i', aeval (J K N) (s i') := by
       intro i
@@ -328,7 +330,7 @@ theorem solution
         Algebra.adjoin Kb {jqModC Kb} ≤ (modularFunctionFieldC Kb N).toSubalgebra)
           (Polynomial.aeval_mem_adjoin_singleton Kb _)
     obtain ⟨B, hB⟩ : ∃ B : modularFunctionFieldBar N, B = ⟨aeval (jqModC Kb) b, hbj⟩ := ⟨_, rfl⟩
-    have hB0 : B ≠ 0 := fun h => hb (by have := congrArg Subtype.val h; rw [hB] at this; simpa using this)
+    have hB0 : B ≠ 0 := fun h => hb (by have := congrArg Subtype.val h; rw [hB] at this; exact this)
     have hyu : coeffMap A.subtype y = algebraMap Kb (LaurentSeries Kb) c⁻¹ * ((g : LaurentSeries Kb) * aeval (jqModC Kb) b) := by
       rw [hy, SpecializationPrincipal.coeffMap_sum A A.subtype q N, hgab, Finset.mul_sum]
       refine Finset.sum_congr rfl fun i _ => ?_
@@ -367,7 +369,7 @@ theorem solution
       rw [hy, SpecializationPrincipal.coeffMap_sum A (residue A) q N] at h0
       have h2 := SpecializationPrincipal.indep k N ℓ hℓN (fun i => (q i).map (residue A)) h0 i₀
       have h3 := congrArg (fun p => p.coeff n₀) h2
-      simp only [coeff_map, hq1, map_one, coeff_zero] at h3
+      simp only [coeff_map, hq1, coeff_zero] at h3
       exact one_ne_zero h3
     have hyne' : coeffMap (residue A) y' ≠ 0 := by
       intro h0
@@ -378,7 +380,7 @@ theorem solution
       have hi : i₀' = 0 := Subsingleton.elim _ _
       have h3 := congrArg (fun p => p.coeff n₀') h2
       rw [hi] at hq1'
-      simp only [coeff_map, hq1', map_one, coeff_zero] at h3
+      simp only [coeff_map, hq1', coeff_zero] at h3
       exact one_ne_zero h3
 
     obtain ⟨Du, hDu, -⟩ := (IsCurveOver.hasPrincipalDivisors (K := Kb) (F := modularFunctionFieldBar N)).exists_divisor

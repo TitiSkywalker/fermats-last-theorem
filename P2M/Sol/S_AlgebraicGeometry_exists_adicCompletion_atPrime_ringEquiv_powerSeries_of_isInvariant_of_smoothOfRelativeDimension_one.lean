@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AdicCompletionGaloisAction
-import Definitions.Def_InvariantBaseChange
-import Theorems.Thm_Algebra_IsInvariant_isInvariant_adicCompletion_stabilizer_and_injective_and_finite
-import Theorems.Thm_AlgebraicGeometry_exists_adicCompletion_stalk_ringEquiv_powerSeries_of_smoothOfRelativeDimension_one
-import Theorems.Thm_PowerSeries_nonempty_algEquiv_of_forall_mem_iff_forall_apply_eq
-import Theorems.Thm_AdicCompletion_exists_ringEquiv_of_isLocalization_atPrime_of_isMaximal
-import Theorems.Thm_Algebra_IsInvariant_moduleFinite_and_finiteType_of_finiteType
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AdicCompletionGaloisAction
+public import Definitions.Def_InvariantBaseChange
+public import Theorems.Thm_Algebra_IsInvariant_isInvariant_adicCompletion_stabilizer_and_injective_and_finite
+public import Theorems.Thm_AlgebraicGeometry_exists_adicCompletion_stalk_ringEquiv_powerSeries_of_smoothOfRelativeDimension_one
+public import Theorems.Thm_PowerSeries_nonempty_algEquiv_of_forall_mem_iff_forall_apply_eq
+public import Theorems.Thm_AdicCompletion_exists_ringEquiv_of_isLocalization_atPrime_of_isMaximal
+public import Theorems.Thm_Algebra_IsInvariant_moduleFinite_and_finiteType_of_finiteType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_adicCompletion_atPrime_ringEquiv_powerSeries_of_isInvariant_of_smoothOfRelativeDimension_one
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 attribute [-simp] AdicCompletion.tensorRingEquiv_tmul AdicCompletion.completionOfAlgHom_apply AdicCompletion.completionBaseChangeHom_of AdicCompletion.tensorRingHom_tmul
@@ -32,7 +37,7 @@ theorem stalk_compat {W A : Type} [CommRing W] [CommRing A] [Algebra W A]
       (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (algebraMap W A w) := by
     have := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap W A))
     have h := congrArg (fun k => k.hom w) this
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h
+    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at h
     exact h.symm
   rw [h1]
   rfl

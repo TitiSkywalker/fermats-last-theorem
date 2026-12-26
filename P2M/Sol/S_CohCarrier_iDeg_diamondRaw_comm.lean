@@ -1,5 +1,11 @@
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_iDeg_diamondRaw_comm
 
 set_option autoImplicit false
@@ -47,11 +53,11 @@ theorem solution
   have hσγ : (d : ℤ) ∣ ((σ' : SL(2, ℤ)) * (γ' : SL(2, ℤ))) 1 0 := by
     have e : ((σ' : SL(2, ℤ)) * (γ' : SL(2, ℤ))) 1 0 =
         (σ' : SL(2, ℤ)) 1 0 * (γ' : SL(2, ℤ)) 0 0 + (σ' : SL(2, ℤ)) 1 1 * (γ' : SL(2, ℤ)) 1 0 := by
-      simp [Matrix.mul_apply, Fin.sum_univ_two]
+      simp [Matrix.mul_apply]
     rw [e]
     exact dvd_add (dvd_mul_of_dvd_left hd _) (dvd_mul_of_dvd_right (h.dvd_entry γ') _)
   have hσi : (d : ℤ) ∣ ((σ' : SL(2, ℤ))⁻¹ : SL(2, ℤ)) 1 0 := by
     rw [Matrix.SpecialLinearGroup.SL2_inv_expl]
-    simp only [Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
     exact (dvd_neg).mpr hd
   rw [conjLowerMat_mul d _ _ hσγ hσi, conjLowerMat_mul d _ _ hd (h.dvd_entry γ'), conjLowerMat_inv d _ hd hσi, hσ]

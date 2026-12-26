@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
-import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
+public import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_exists_isHomogeneous_forall_xMul_pow_apply_eq_of_isClosedImmersion
 
 set_option autoImplicit false
@@ -142,7 +148,7 @@ theorem basicOpen_frameUnit_le (i j : Fin (n + 1)) :
   let e := Proj.basicOpenIsoSpec 𝒜 (X i) hXi one_pos
   have ht : ProjSpace.ratio A n i j = Away.isLocalizationElem hXi hXj := by
     apply HomogeneousLocalization.val_injective
-    simp [ProjSpace.ratio, Away.isLocalizationElem, HomogeneousLocalization.Away.val_mk, pow_one]
+    simp [ProjSpace.ratio, Away.isLocalizationElem, pow_one]
 
   have ha : Proj.awayι 𝒜 (X i) hXi one_pos ⁻¹ᵁ Proj.basicOpen 𝒜 (X j) =
       PrimeSpectrum.basicOpen (Away.isLocalizationElem hXi hXj) :=
@@ -202,7 +208,7 @@ theorem frameUnit_pow_mul_pullAway_frac (i j : Fin (n + 1)) (N d : ℕ) (p : ↥
   rw [val_mul, val_pow, ProjSpace.ratio, HomogeneousLocalization.Away.val_mk, val_frac, val_frac,
     Localization.mk_pow, Localization.mk_mul, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   refine ⟨1, ?_⟩
-  simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow]
+  simp only [one_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow]
   ring
 
 end Main
@@ -289,7 +295,7 @@ theorem solution
       Localization.mk_pow, Localization.mk_pow, Localization.mk_mul, Localization.mk_mul, Localization.mk_eq_mk_iff,
       Localization.r_iff_exists]
     refine ⟨1, ?_⟩
-    simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow]
+    simp only [one_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow]
     ring
 
   have hkill : ∀ i : Fin (n + 1), ∃ N : ℕ, ProjSpace.frameUnit ι i j ^ N *

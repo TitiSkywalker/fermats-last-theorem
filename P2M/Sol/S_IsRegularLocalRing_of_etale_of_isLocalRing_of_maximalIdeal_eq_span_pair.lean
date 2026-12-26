@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_of_etale_of_isLocalRing_of_maximalIdeal_eq_span_pair
 
 set_option autoImplicit false
@@ -43,7 +48,7 @@ theorem exists_lift (hinj : Function.Injective (algebraMap A B)) :
       rw [← RingHom.ker_eq_comap_bot, (RingHom.injective_iff_ker_eq_bot _).mp hinj]
       exact bot_le
     obtain ⟨Q, -, hQp, hQ⟩ := Ideal.exists_ideal_over_prime_of_isIntegral p.last.asIdeal ⊥ hbot
-    exact ⟨RelSeries.singleton _ ⟨Q, hQp⟩, rfl, by simpa using hQ⟩
+    exact ⟨RelSeries.singleton _ ⟨Q, hQp⟩, rfl, hQ⟩
   | succ n ih =>
     intro p hp
     have hpos : p.length ≠ 0 := by omega
@@ -103,8 +108,7 @@ theorem solution
     rw [← hm, hmax, Ideal.map_span, Set.image_insert_eq, Set.image_singleton]
 
   haveI : Module.FaithfullyFlat R R₁ := Module.FaithfullyFlat.of_flat_of_isLocalHom
-  have hinj : Function.Injective (algebraMap R R₁) := by
-    exact FaithfulSMul.algebraMap_injective R R₁
+  have hinj : Function.Injective (algebraMap R R₁) := FaithfulSMul.algebraMap_injective R R₁
   have hdim₁ : ringKrullDim R₁ = 2 := by
     rw [← hdim]
     exact le_antisymm KFDimFin.le_dim (KFDimFin.dim_le hinj)

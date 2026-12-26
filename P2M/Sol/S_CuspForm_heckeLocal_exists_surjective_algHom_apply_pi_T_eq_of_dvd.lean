@@ -1,9 +1,13 @@
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Theorems.Thm_CuspForm_heckeTLin_rescaleLin
-import Theorems.Thm_CuspForm_heckeAlgebra_ringHom_ext_of_primeFactors_subset
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Theorems.Thm_CuspForm_heckeTLin_rescaleLin
+public import Theorems.Thm_CuspForm_heckeAlgebra_ringHom_ext_of_primeFactors_subset
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_heckeLocal_exists_surjective_algHom_apply_pi_T_eq_of_dvd
 
 set_option autoImplicit false
@@ -120,7 +124,7 @@ theorem φ_surjective (hMM' : M ∣ M') (hS : ∀ q : ℕ, q.Prime → q ∣ M' 
     refine ⟨algebraMap ℤ _ n, ?_⟩
     rw [Algebra.algebraMap_eq_smul_one, map_zsmul, map_one]
     apply Subtype.ext
-    simp [Algebra.algebraMap_eq_smul_one]
+    simp
   | add x y hx hy ihx ihy =>
     obtain ⟨a, ha⟩ := ihx
     obtain ⟨b, hb⟩ := ihy

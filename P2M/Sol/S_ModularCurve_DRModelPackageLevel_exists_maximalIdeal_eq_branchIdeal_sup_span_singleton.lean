@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import Definitions.Def_AlgebraicGeometry_RegularLocalRingFaithfullyFlatDescent
-import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_exists_iso_hom_comp_eq_of_range_eq
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_isClosed
-import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
-import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_finite_crossings
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_isReduced_pullback_toBase_of_isAlgClosed
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_range_comp_bcMap_eq_closure_and_isClosed
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_preimage_closure_image_range_comp_eq_of_comp_fst_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
+public import Definitions.Def_AlgebraicGeometry_RegularLocalRingFaithfullyFlatDescent
+public import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_exists_iso_hom_comp_eq_of_range_eq
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_isClosed
+public import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
+public import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_finite_crossings
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_isReduced_pullback_toBase_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_range_comp_bcMap_eq_closure_and_isClosed
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_preimage_closure_image_range_comp_eq_of_comp_fst_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_exists_maximalIdeal_eq_branchIdeal_sup_span_singleton
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.coe_heckeBetaBarRingHom ModularCurve.coe_heckeBetaBar ModularCurve.coe_heckeAlphaBar ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec
@@ -673,8 +678,8 @@ abbrev bcκ : XK O κ toκ XZ toBaseZ τO ⟶ XF O XZ toBaseZ τO :=
 
 theorem bcκ_bck : bcκ q O hϖ κ toκ XZ toBaseZ τO ≫ bck O XZ toBaseZ τO = bc O κ toκ XZ toBaseZ τO := by
   apply pullback.hom_ext
-  · simp only [bcκ, bck, bc, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, Category.comp_id]
-  · simp only [bcκ, bck, bc, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc]
+  · simp only [bcκ, bck, bc, Category.assoc, pullback.lift_fst, Category.comp_id]
+  · simp only [bcκ, bck, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc]
     rw [← specMap_toκ_eq q O hϖ κ toκ]
 
 theorem isPullback_bcκ :
@@ -744,7 +749,7 @@ def sZF (c : R ⟶ XK O κ toκ XZ toBaseZ τO) : (Zb O κ toκ XZ toBaseZ τO c
 theorem sZF_bck (c : R ⟶ XK O κ toκ XZ toBaseZ τO) : sZF q O hϖ κ toκ XZ toBaseZ τO c ≫ bck O XZ toBaseZ τO = (Zb O κ toκ XZ toBaseZ τO c).subschemeι := by
   apply pullback.hom_ext
   · simp only [sZF, bck, Category.assoc, pullback.lift_fst, Category.comp_id]
-  · simp only [sZF, bck, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc]
+  · simp only [sZF, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc]
     rw [← ι_πX_eq_sZ_iB]
 
 @[reassoc (attr := simp)]

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Theorems.Thm_ExtCitation_LocalLevel_isZero_H1_and_natCard_H2_and_span_res_of_isLocalFundamentalClass
-import Theorems.Thm_NumberField_PlaceDecomp_faithfulSMul_decomp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Theorems.Thm_ExtCitation_LocalLevel_isZero_H1_and_natCard_H2_and_span_res_of_isLocalFundamentalClass
+public import Theorems.Thm_NumberField_PlaceDecomp_faithfulSMul_decomp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_PlaceDecomp_zsmul_map_eq_zero_iff_natCard_decomp_dvd_of_isLocalFundamentalClass
 attribute [-simp] groupCohomology.Cores.Transversal.mk.sizeOf_spec groupCohomology.Cores.Transversal.mk.injEq IsLocalRing.principalUnits_zero
 set_option autoImplicit false
@@ -70,7 +75,7 @@ theorem zsmul_eq_zero_iff (c : ℤ) : c • u = 0 ↔ (Nat.card ↥(NumberField.
           ((groupCohomology.map (⊤ : Subgroup (↥(NumberField.PlaceDecomp.decomp E K w))).subtype (𝟙 (Rep.res (⊤ : Subgroup (↥(NumberField.PlaceDecomp.decomp E K w))).subtype (Rep.ofMulDistribMulAction (↥(NumberField.PlaceDecomp.decomp E K w)) (↥L)ˣ))) 2).hom y) = y := by
       intro y
       have hy := congrArg (fun T => (ModuleCat.Hom.hom T) y) key
-      simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at hy
+      simp only [ModuleCat.hom_comp] at hy
       exact hy
     exact Function.LeftInverse.injective hleft
   have hy : AddSubgroup.zmultiples (r u) = ⊤ := by
@@ -149,7 +154,7 @@ theorem solution
   have hback : (groupCohomology.map (MonoidHom.id (↥(NumberField.PlaceDecomp.decomp E K w))) θ' 2).hom
       ((groupCohomology.map (MonoidHom.id (↥(NumberField.PlaceDecomp.decomp E K w))) θ 2).hom u) = u := by
     have hc' := congrArg (fun T => (ModuleCat.Hom.hom T) u) (groupCohomology.map_id_comp θ θ' 2)
-    simp only [hθ', groupCohomology.map_id, ModuleCat.hom_comp, ModuleCat.hom_id, LinearMap.comp_apply,
+    simp only [hθ', groupCohomology.map_id, ModuleCat.hom_id, LinearMap.comp_apply,
       LinearMap.id_apply] at hc'
     exact hc'.symm
   rw [← zsmul_eq_zero_iff E K w hsolv q L' Φ h1 h2 h3 K₀ base u hu m]

@@ -1,17 +1,21 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_NumberField_TateGlobalZeta
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Definitions.Def_NumberField_IdeleBox
-import Theorems.Thm_AutomorphicForm_hasDerivAt_whittakerCoefficient_archFlowComplex_of_continuous_archDerivAtComplex
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_single_infinitePlace_of_isComplex
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_sum_smul_of_continuous
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import Definitions.Def_NumberField_IdeleBox
+public import Theorems.Thm_AutomorphicForm_hasDerivAt_whittakerCoefficient_archFlowComplex_of_continuous_archDerivAtComplex
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+public import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_single_infinitePlace_of_isComplex
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_sum_smul_of_continuous
+public import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_whittakerCoefficient_su2String_gl2Complex_whittaker_system_hypotheses
@@ -91,7 +95,7 @@ def casBarCoeff : Fin 10 → ℂ :=
 theorem archCasimirAtComplex_eq_sum {φ : AdelicGL2 (𝓞 K) K → ℂ} (hφ : IsArchSmoothAtComplex hw φ) :
     archCasimirAtComplex hw φ = fun g => ∑ j : Fin 10, casCoeff j * casWords hw φ j g := by
   funext g
-  simp only [archCasimirAtComplex, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [archCasimirAtComplex, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   rw [archDelAt_apply' hw .H (ψ := archDelAt hw .H φ), archDerivAtComplex_archDelAt' hw hφ, archDerivAtComplex_archDelAt' hw hφ,
     archDelAt_apply' hw .H (ψ := φ), archDelAt_apply' hw .E (ψ := archDelAt hw .Fm φ), archDerivAtComplex_archDelAt' hw hφ,
     archDerivAtComplex_archDelAt' hw hφ]
@@ -103,7 +107,7 @@ theorem archCasimirAtComplex_eq_sum {φ : AdelicGL2 (𝓞 K) K → ℂ} (hφ : I
 theorem archCasimirBarAtComplex_eq_sum {φ : AdelicGL2 (𝓞 K) K → ℂ} (hφ : IsArchSmoothAtComplex hw φ) :
     archCasimirBarAtComplex hw φ = fun g => ∑ j : Fin 10, casBarCoeff j * casWords hw φ j g := by
   funext g
-  simp only [archCasimirBarAtComplex, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [archCasimirBarAtComplex, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   rw [archDelBarAt_apply' hw .H (ψ := archDelBarAt hw .H φ), archDerivAtComplex_archDelBarAt' hw hφ, archDerivAtComplex_archDelBarAt' hw hφ,
     archDelBarAt_apply' hw .H (ψ := φ), archDelBarAt_apply' hw .E (ψ := archDelBarAt hw .Fm φ), archDerivAtComplex_archDelBarAt' hw hφ,
     archDerivAtComplex_archDelBarAt' hw hφ]
@@ -186,7 +190,7 @@ theorem unipotentGL2_algebraMap_eq_globalPoints (β : K) :
     unipotentGL2 (algebraMap K (AdeleRing (𝓞 K) K) β) = globalPoints (𝓞 K) K (unipotentGL2 β) := by
   refine Units.ext ?_
   ext i j
-  simp only [unipotentGL2_coe, globalPoints, Matrix.GeneralLinearGroup.map_apply,
+  simp only [globalPoints, Matrix.GeneralLinearGroup.map_apply,
     Matrix.map_apply]
   fin_cases i <;> fin_cases j <;> simp
 
@@ -264,7 +268,7 @@ theorem archComplexGLAt_eq_lift_rot {w : InfinitePlace K} (hw : w.IsComplex) (s 
       (k : Matrix (Fin 2) (Fin 2) ℂ) := by
     rw [hk]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Complex.ofReal_cos, Complex.ofReal_sin]
+    fin_cases i <;> fin_cases j <;> simp [Complex.ofReal_sin]
   have hdet : (Matrix.of !![(Real.cos s : ℂ), -(Real.sin s : ℂ); (Real.sin s : ℂ), (Real.cos s : ℂ)] : Matrix (Fin 2) (Fin 2) ℂ).det ≠ 0 := by
     rw [hmat, ← Matrix.GeneralLinearGroup.val_det_apply]; exact Units.ne_zero _
   rw [archComplexLiftAt_of_det_ne_zero hw hdet]
@@ -280,7 +284,7 @@ theorem archComplexGLAt_eq_lift_irot {w : InfinitePlace K} (hw : w.IsComplex) (s
       Matrix (Fin 2) (Fin 2) ℂ) = (k : Matrix (Fin 2) (Fin 2) ℂ) := by
     rw [hk]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Complex.ofReal_cos, Complex.ofReal_sin, mul_comm]
+    fin_cases i <;> fin_cases j <;> simp [Complex.ofReal_sin, mul_comm]
   have hdet : (Matrix.of !![(Real.cos s : ℂ), (Real.sin s : ℂ) * Complex.I; (Real.sin s : ℂ) * Complex.I, (Real.cos s : ℂ)] :
       Matrix (Fin 2) (Fin 2) ℂ).det ≠ 0 := by
     rw [hmat, ← Matrix.GeneralLinearGroup.val_det_apply]; exact Units.ne_zero _
@@ -463,7 +467,7 @@ theorem solution
       fun a b' => by simpa only [List.foldr] using (hreg p [a, b']).2
     have h1 : ∀ a : ArchDirComplex, Continuous (archDerivAtComplex hw a (x p)) :=
       fun a => by simpa only [List.foldr] using (hreg p [a]).2
-    fin_cases j <;> simp only [casWords, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val_one, Matrix.head_cons,
+    fin_cases j <;> simp only [Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val_one, Matrix.head_cons,
       Fin.isValue] <;> first | exact h2 _ _ | exact h1 _
   have hsm : ∀ p : Fin (n + 1), IsArchSmoothAtComplex hw (x p) := fun p => by simpa only [List.foldr] using (hreg p []).1
 
@@ -477,7 +481,7 @@ theorem solution
     have h := AutomorphicForm.whittakerCoefficient_sum_smul_of_continuous K D (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K)
       (fun v => heckeGen (𝓞 K) K v) _ hψ 1 (fun _ => x p) (fun _ => hxc p) (fun _ => c) 1 g
     simp only [Fin.sum_univ_one] at h
-    rw [show (c • x p) = fun g' => c * x p g' from funext fun g' => by simp [Pi.smul_apply, smul_eq_mul]]
+    rw [show (c • x p) = fun g' => c * x p g' from funext fun g' => by simp [smul_eq_mul]]
     exact h
   have hWsum : ∀ (p : Fin (n + 1)) (cf : Fin 10 → ℂ) (g : AdelicGL2 (𝓞 K) K),
       whittakerCoefficient K (productionPinsOf K D
@@ -505,7 +509,7 @@ theorem solution
       rw [← hWsum, ← hWsmul, ← archCasimirAtComplex_eq_sum hw (hsm p), (hcas p).1]
     rw [← key]
     simp only [casCoeff, casWords, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ,
-      Matrix.cons_val_one, Matrix.head_cons, Fin.isValue, Fin.succ_zero_eq_one, Fin.succ_one_eq_two]
+      Matrix.cons_val_one, Matrix.head_cons, Fin.succ_zero_eq_one, Fin.succ_one_eq_two]
     linear_combination (-(1 / 16 : ℂ) * whittakerCoefficient K (productionPinsOf K D
         (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) (fun v => heckeGen (𝓞 K) K v) (adelicBox K))
         (NumberField.StandardAddChar.stdAddChar K) (archDerivAtComplex hw .iH (archDerivAtComplex hw .iH (x p))) 1 g -
@@ -522,7 +526,7 @@ theorem solution
       rw [← hWsum, ← hWsmul, ← archCasimirBarAtComplex_eq_sum hw (hsm p), (hcas p).2]
     rw [← key]
     simp only [casBarCoeff, casWords, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ,
-      Matrix.cons_val_one, Matrix.head_cons, Fin.isValue, Fin.succ_zero_eq_one, Fin.succ_one_eq_two]
+      Matrix.cons_val_one, Fin.isValue, Fin.succ_zero_eq_one, Fin.succ_one_eq_two]
     linear_combination (-(1 / 16 : ℂ) * whittakerCoefficient K (productionPinsOf K D
         (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) (fun v => heckeGen (𝓞 K) K v) (adelicBox K))
         (NumberField.StandardAddChar.stdAddChar K) (archDerivAtComplex hw .iH (archDerivAtComplex hw .iH (x p))) 1 g -

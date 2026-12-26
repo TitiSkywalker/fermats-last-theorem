@@ -1,6 +1,11 @@
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_surjective_schemeNsmul_of_flat_of_field
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.nsmul_coe {T : Sch
     (G.nsmul t n x).1 = x.1 ≫ G.schemeNsmul n := by
   have hx : schemeHomOverComp x.1 x.2 (idPoint (f := f)) = x := by
     apply Subtype.ext
-    simp [schemeHomOverComp]
+    simp
   have := G.nsmul_natural f t x.1 x.2 n idPoint
   rw [hx] at this
   rw [← this]
@@ -269,7 +274,7 @@ private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.nn_translateInv (h
     rw [← Category.assoc, nn_fst, Category.assoc, L.schemeNsmul_over]
   have hA : schemeHomOverComp (L.nn n) hb (qA g idPoint) = L.nsmul _ n (qA g (f := g) idPoint) := by
     apply Subtype.ext
-    rw [L.nsmul_coe]; simp [schemeHomOverComp, idPoint]
+    rw [L.nsmul_coe]; simp [schemeHomOverComp]
   have hY : schemeHomOverComp (L.nn n) hb (qY g) = L.nsmul _ n (qY g (f := g)) := by
     apply Subtype.ext
     rw [L.nsmul_coe]; simp [schemeHomOverComp]

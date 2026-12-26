@@ -1,16 +1,14 @@
-import Definitions.Def_ModularCurve_ComponentGroup
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_CerednikDrinfeld_Ribbon
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Data.PNat.Defs
-import Mathlib.Algebra.Module.Submodule.LinearMap
-import Mathlib.LinearAlgebra.Quotient.Defs
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.RingTheory.Finiteness.Basic
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_ribbon_kernelEquiv
+module
+public import Definitions.Def_ModularCurve_ComponentGroup
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_CerednikDrinfeld_Ribbon
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_ribbon_kernelEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open ModularCurve
 universe u_1 u_2 u_3 u_4

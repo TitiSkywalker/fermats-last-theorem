@@ -1,16 +1,17 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Theorems.Thm_ValuationSubring_exists_le_and_le_toLocalSubring_of_toSubring_le
-import Theorems.Thm_ModularCurve_FullLevel_exists_subalgebra_drinfeldRing_iff_localization_formallySmooth_card_le_descent
-import Theorems.Thm_ModularCurve_FullLevel_exists_nodeChart_point_specializes_iff_adicCompletion_stalk_of_normalModel_gen_j_local
-import Theorems.Thm_AlgebraicGeometry_exists_localRing_eq_localization_of_normal_affineModel_of_map_maximalIdeal_le
-import Theorems.Thm_AlgebraicGeometry_Scheme_eq_of_forall_mem_valuationSubring_of_isSeparated
-import Theorems.Thm_AlgebraicGeometry_mem_smoothLocus_iff_formallySmooth_of_ringEquiv_stalk
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Theorems.Thm_ValuationSubring_exists_le_and_le_toLocalSubring_of_toSubring_le
+public import Theorems.Thm_ModularCurve_FullLevel_exists_subalgebra_drinfeldRing_iff_localization_formallySmooth_card_le_descent
+public import Theorems.Thm_ModularCurve_FullLevel_exists_nodeChart_point_specializes_iff_adicCompletion_stalk_of_normalModel_gen_j_local
+public import Theorems.Thm_AlgebraicGeometry_exists_localRing_eq_localization_of_normal_affineModel_of_map_maximalIdeal_le
+public import Theorems.Thm_AlgebraicGeometry_mem_smoothLocus_iff_formallySmooth_of_ringEquiv_stalk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_drinfeldChart_localRing_eq_localization_formallySmooth_of_normalModel_gen_j
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA DrinfeldCurve.instAlgebraCoordRing DrinfeldCurve.instCommRingCoordRing AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions CuspForm.GammaH_finiteIndex ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero
 attribute [-instance] ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul ModularCurve.LevelModuliDatum.Twist.instCommRing ModularCurve.LevelModuliDatum.Twist.instAlgebra ModularCurve.LevelModuliPackageAbs.instCommRing ModularCurve.LevelModuliPackageAbs.instAlgebra HomogeneousIdealQuotientGrading.quotGradingSubmoduleGradedMonoid HomogeneousIdealQuotientGrading.quotGradingGradedMonoid HomogeneousIdealQuotientGrading.quotGradingSubmoduleGradedAlgebraOfHomogeneous HomogeneousIdealQuotientGrading.quotGradingGradedRingOfHomogeneous AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType ModularCurve.LevelP.instCommRingUnivBase ModularCurve.LevelP.instAwayMvPolynomialFinOfNatNatIntPDeltaUnivBase
@@ -123,7 +124,7 @@ variable {X} {φ}
 theorem mem_maximalIdeal_iff_locEquiv (x : X) (s : X.presheaf.stalk x) :
     s ∈ maximalIdeal (X.presheaf.stalk x) ↔
       (locEquiv X φ x s) ∈ maximalIdeal ↥(SemistableModel.localRing X φ x) := by
-  simp only [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
+  simp only [IsLocalRing.mem_maximalIdeal]
   exact (MulEquiv.isUnit_map (locEquiv X φ x).toMulEquiv (x := s)).not.symm
 
 theorem centre_of_LR_le (x : X) (V : ValuationSubring F) (hV : LR X φ x ≤ V.toLocalSubring) :
@@ -489,7 +490,7 @@ theorem solution
       exact (ValuationSubring.coe_mem_nonunits_iff (a := (⟨(b : ↥F₀), hBV b⟩ : ↥V))).symm
     have h𝔪p : 𝔪.IsPrime := Ideal.comap_isPrime φV (maximalIdeal ↥V)
     have hϖ𝔪 : algebraMap A₀ ↥B ϖ₀ ∈ 𝔪 :=
-      (hcen _).mpr (by simpa using ϖ₀_nonunit x hx V hVR)
+      (hcen _).mpr (ϖ₀_nonunit x hx V hVR)
     have h𝔭 : Ideal.map (algebraMap A₀ ↥B) (maximalIdeal A₀) ≤ 𝔪 := by
       rw [hϖ₀, Ideal.map_span, Set.image_singleton, Ideal.span_le, Set.singleton_subset_iff]
       exact hϖ𝔪

@@ -1,13 +1,13 @@
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
-import Mathlib.Analysis.SpecificLimits.Normed
-import Theorems.Thm_UnramifiedWhittaker_tsum_heckeRecursionSeq_mul_heckeRecursionSeq_mul_pow_mul_rsEulerPoly_eval
-import Theorems.Thm_UnramifiedWhittaker_summable_heckeRecursionSeq_mul_heckeRecursionSeq_mul_pow
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Theorems.Thm_UnramifiedWhittaker_tsum_heckeRecursionSeq_mul_heckeRecursionSeq_mul_pow_mul_rsEulerPoly_eval
+public import Theorems.Thm_UnramifiedWhittaker_summable_heckeRecursionSeq_mul_heckeRecursionSeq_mul_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_nonneg_hasSum_mul_pow_inv_eval_rsEulerPoly_conj_self
 
 set_option autoImplicit false
@@ -77,7 +77,7 @@ theorem e_zero (a b : ℂ) : e a b 0 = 1 := by
 
 theorem e_one (a b : ℂ) : e a b 1 = ‖a‖ ^ 2 := by
   rw [e, Nat.antidiagonal_succ, sum_cons, sum_map]
-  simp [w, t_zero, t_one]
+  simp [w, t_one]
 
 theorem e_nonneg (a b : ℂ) (n : ℕ) : 0 ≤ e a b n :=
   sum_nonneg fun _ _ => mul_nonneg (sq_nonneg _) (w_nonneg b _)
@@ -172,7 +172,7 @@ theorem main (a b : ℂ) :
   set G : ℕ → ℂ := fun j => ((w b j : ℝ) : ℂ) * y ^ j with hG
   have hGeq : G = fun j : ℕ => if Even j then z ^ j else 0 := by
     funext j
-    simp only [hG, w, hz]
+    simp only [hG, w]
     split_ifs with hj
     · push_cast; ring
     · simp
@@ -189,7 +189,7 @@ theorem main (a b : ℂ) :
     rw [e, Complex.ofReal_sum, sum_mul]
     refine sum_congr rfl fun ij hij => ?_
     rw [mem_antidiagonal] at hij
-    simp only [hF, hG]
+    simp only [hF]
     push_cast
     rw [← hij, pow_add]; ring
 

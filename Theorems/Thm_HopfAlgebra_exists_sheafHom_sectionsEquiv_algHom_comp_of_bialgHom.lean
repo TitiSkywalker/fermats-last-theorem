@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_sheafHom_sectionsEquiv_algHom_comp_of_bialgHom
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_sheafHom_sectionsEquiv_algHom_comp_of_bialgHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.Scheme CategoryTheory
 

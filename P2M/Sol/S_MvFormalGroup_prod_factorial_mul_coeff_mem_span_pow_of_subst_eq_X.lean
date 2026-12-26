@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_prod_factorial_mul_coeff_mem_span_pow_of_subst_eq_X
 
 set_option autoImplicit false
@@ -516,13 +522,13 @@ private theorem coeff_sumElim_single_prod_σfam (hψ0 : ∀ i, (ψ i).constantCo
       subst (inlX d R) (a.prod fun l e => ψ l ^ e) := by
     rw [← coe_substAlgHom hasSubst_inlX, map_finsuppProd]
     refine Finset.prod_congr rfl fun l _ => ?_
-    simp only [Function.comp_apply, map_pow, coe_substAlgHom]
+    simp only [map_pow, coe_substAlgHom]
     rfl
   have h2 : (b.prod fun l e => ((fun s e => σfam ψ s ^ e) ∘ Sum.inr) l e) =
       subst (inrX d R) (b.prod fun l e => ψ l ^ e) := by
     rw [← coe_substAlgHom hasSubst_inrX, map_finsuppProd]
     refine Finset.prod_congr rfl fun l _ => ?_
-    simp only [Function.comp_apply, map_pow, coe_substAlgHom]
+    simp only [map_pow, coe_substAlgHom]
     rfl
   rw [h1, h2, coeff_sumElim_subst_inlX_mul_subst_inrX, coeff_single_finsuppProd_pow hψ0 hψ1,
     mul_ite, mul_one, mul_zero]

@@ -1,8 +1,13 @@
-import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
-import Theorems.Thm_AlgebraicGeometry_exists_addMonoidHom_tmul_sections_preimage_of_isPullback
-import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_quotient_sections_of_isPullback_of_flat
-import Theorems.Thm_AlgebraicGeometry_TowerQuotientDatum_isAdicComplete_fixedPoints_and_exists_ringEquiv_quotient_basicOpen
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import Theorems.Thm_AlgebraicGeometry_exists_addMonoidHom_tmul_sections_preimage_of_isPullback
+public import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_quotient_sections_of_isPullback_of_flat
+public import Theorems.Thm_AlgebraicGeometry_TowerQuotientDatum_isAdicComplete_fixedPoints_and_exists_ringEquiv_quotient_basicOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TowerQuotientDatum_exists_ringEquiv_fixedPoints_quotient_basicOpen_of_isPullback_of_flat
 
 set_option autoImplicit false
@@ -17,7 +22,7 @@ theorem smul_injective_of_flat (𝒪 : Type) [CommRing 𝒪] [IsDomain 𝒪] (π
   intro s hs
   have hinj0 : Function.Injective (π • (LinearMap.id : 𝒪 →ₗ[𝒪] 𝒪)) := by
     intro x y hxy
-    simp only [LinearMap.smul_apply, LinearMap.id_apply, smul_eq_mul] at hxy
+    simp only [LinearMap.smul_apply, LinearMap.id_apply] at hxy
     exact mul_left_cancel₀ hπ hxy
   have hinj := Module.Flat.rTensor_preserves_injective_linearMap (M := S) _ hinj0
   have h1 : LinearMap.rTensor S (π • (LinearMap.id : 𝒪 →ₗ[𝒪] 𝒪)) ((1 : 𝒪) ⊗ₜ[𝒪] s) = 0 := by

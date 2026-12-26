@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_InfiniteAdeleRing_traceForm_nondegenerate_and_traceForm_tensorProduct_nondegenerate
 
 set_option autoImplicit false
@@ -121,7 +127,7 @@ theorem separatingLeft_traceForm_mixedSpace :
         x₂ w * starRingEnd ℂ (x₂ w) := by
       rw [Finset.sum_eq_single w]
       · simp
-      · intro v _ hv; simp [Pi.single_apply, hv]
+      · intro v _ hv; simp [hv]
       · intro h'; exact absurd (Finset.mem_univ w) h'
     rw [hsum, Complex.mul_conj, Complex.ofReal_re] at h
     have h2 : Complex.normSq (x₂ w) = 0 := by linarith [Complex.normSq_nonneg (x₂ w)]

@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_Deformations_ContinuousSMulDiscrete
+module
+public import Mathlib
+public import Definitions.Def_Deformations_ContinuousSMulDiscrete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -70,7 +76,7 @@ theorem IsSmoothVector.smul [MulAction G M] [ContinuousMul G] {v : M}
   have hset : ((MulAction.stabilizer G (g • v) : Subgroup G) : Set G)
       = (fun h : G => g⁻¹ * h * g) ⁻¹' ((MulAction.stabilizer G v : Subgroup G) : Set G) := by
     ext h
-    simp only [SetLike.mem_coe, Set.mem_preimage, MulAction.mem_stabilizer_iff]
+    simp only [Set.mem_preimage, MulAction.mem_stabilizer_iff]
     constructor
     · intro hh
       calc (g⁻¹ * h * g) • v = g⁻¹ • h • g • v := by rw [mul_smul, mul_smul]
@@ -88,7 +94,7 @@ theorem isSmoothVector_zero [AddMonoid M] [DistribMulAction G M] :
   rw [isSmoothVector_iff_isOpen_stabilizer]
   have h : ((MulAction.stabilizer G (0 : M) : Subgroup G) : Set G) = Set.univ := by
     ext g
-    simp [MulAction.mem_stabilizer_iff]
+    simp
   rw [h]
   exact isOpen_univ
 
@@ -158,7 +164,7 @@ theorem IsSmoothVector.of_isOpen_subgroup [ContinuousMul G] {v : M} (H : Subgrou
   · obtain ⟨h, hh, rfl⟩ := Subgroup.mem_map.mp hg
     rw [MulAction.mem_stabilizer_iff] at hh ⊢
     rw [Subgroup.smul_def] at hh
-    simpa using hh
+    exact hh
   · rw [Subgroup.coe_map, Subgroup.coe_subtype]
     exact hH.isOpenEmbedding_subtypeVal.isOpenMap _ hv
 

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Mathlib_Algebra_IsDirectLimit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_Algebra_IsDirectLimit
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_eq_comp_hom_pullback_specMap_of_isDirectLimit_of_locallyOfFinitePresentation
 
 set_option autoImplicit false
@@ -156,22 +162,22 @@ theorem stageDiag_obj (X : J i) : (stageDiag φ i w).obj X = pullback (trS φ X)
 theorem stageDiag_map_fst {X Y : J i} (f : X ⟶ Y) :
     (stageDiag φ i w).map f ≫ pullback.fst (trS φ Y) w =
       pullback.fst (trS φ X) w ≫ Spec.map (CommRingCat.ofHom (φ (idx Y) (idx X) f.left.unop.le)) := by
-  simp only [stageDiag, Functor.comp_map, Over.forget_map, Over.pullback_map_left]
+  simp only [stageDiag, Over.forget_map, Over.pullback_map_left]
   exact pullback.lift_fst _ _ _
 
 theorem stageDiag_map_snd {X Y : J i} (f : X ⟶ Y) :
     (stageDiag φ i w).map f ≫ pullback.snd (trS φ Y) w = pullback.snd (trS φ X) w := by
-  simp only [stageDiag, Functor.comp_map, Over.forget_map, Over.pullback_map_left]
+  simp only [stageDiag, Over.forget_map, Over.pullback_map_left]
   exact pullback.lift_snd _ _ _
 
 theorem stageCone_π_app_fst (X : J i) :
     (stageCone φ g hR i w).π.app X ≫ pullback.fst (trS φ X) w = pullback.fst (spS g i) w ≫ spS g (idx X) := by
-  simp only [stageCone, Functor.mapCone_π_app, Functor.comp_map, Over.forget_map, Over.pullback_map_left]
+  simp only [stageCone, Functor.comp_map, Over.forget_map, Over.pullback_map_left]
   exact pullback.lift_fst _ _ _
 
 theorem stageCone_π_app_snd (X : J i) :
     (stageCone φ g hR i w).π.app X ≫ pullback.snd (trS φ X) w = pullback.snd (spS g i) w := by
-  simp only [stageCone, Functor.mapCone_π_app, Functor.comp_map, Over.forget_map, Over.pullback_map_left]
+  simp only [stageCone, Functor.comp_map, Over.forget_map, Over.pullback_map_left]
   exact pullback.lift_snd _ _ _
 
 def stageOver : stageDiag φ i w ⟶ (Functor.const (J i)).obj (Spec (CommRingCat.of (G i))) where
@@ -229,8 +235,7 @@ theorem exists_eq_comp {V : Scheme.{u}} (v : V ⟶ Spec (CommRingCat.of (G i)))
     exact (congrArg (σ'.hom ≫ ·) ha'₂).trans (pullbackSymmetry_hom_comp_snd_assoc _ _ _)
   refine ⟨idx X, le_idx X, σ'.hom ≫ a', h₂, ?_⟩
   intro κ hκ₁ hκ₂
-  have hσ : a = σ.inv ≫ (stageCone φ g hR i w).π.app X ≫ a' := by
-    exact ((congrArg (σ.inv ≫ ·) ha'₁).trans (σ.inv_hom_id_assoc a)).symm
+  have hσ : a = σ.inv ≫ (stageCone φ g hR i w).π.app X ≫ a' := ((congrArg (σ.inv ≫ ·) ha'₁).trans (σ.inv_hom_id_assoc a)).symm
   rw [hσ, ← Category.assoc, ← Category.assoc]
   congr 1
   apply pullback.hom_ext

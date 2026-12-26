@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_Measure_gram_smul_map_volume_eq_of_span_eq
-import Theorems.Thm_MeasureTheory_volume_setOf_mvPolynomial_eval_eq_zero
-import Theorems.Thm_Algebra_exists_mvPolynomial_forall_eval_eq_norm_det_sum_smul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_Measure_gram_smul_map_volume_eq_of_span_eq
+public import Theorems.Thm_MeasureTheory_volume_setOf_mvPolynomial_eval_eq_zero
+public import Theorems.Thm_Algebra_exists_mvPolynomial_forall_eval_eq_norm_det_sum_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_Measure_map_withDensity_gram_trace_matrix_pi_eq_pi_of_span_eq
 
 set_option autoImplicit false
@@ -37,7 +42,7 @@ theorem split_mul (X Y : Matrix (Fin 2) (Fin 2) ((i : ι) → E i)) (i : ι) :
 
 theorem matrix_trace_apply (X : Matrix (Fin 2) (Fin 2) ((i : ι) → E i)) (i : ι) :
     Matrix.trace X i = Matrix.trace (split E X i) := by
-  simp [Matrix.trace, split, Finset.sum_apply]
+  simp [Matrix.trace, split]
 
 theorem det_apply (X : Matrix (Fin 2) (Fin 2) ((i : ι) → E i)) (i : ι) :
     Matrix.det X i = Matrix.det (split E X i) :=
@@ -356,7 +361,7 @@ theorem sigmaFinite_gram_withDensity (i : ι) (W : Submodule ℝ (Matrix (Fin 2)
   have hnull := MeasureTheory.volume_setOf_mvPolynomial_eval_eq_zero P hP0
   rw [ae_iff]
   refine measure_mono_null (fun c hc => ?_) hnull
-  simp only [Set.mem_setOf_eq, rho_ne_top_iff, not_not] at hc
+  simp only [rho_ne_top_iff, not_not] at hc
   show MvPolynomial.eval c P = 0
   rw [hP c]; exact hc
 
@@ -498,7 +503,7 @@ theorem main
         Matrix.reindex σ.symm σ.symm
           (Matrix.blockDiagonal' fun i => Matrix.of fun a b : Fin (n i) => trForm (E i) (e i a) (e i b)) := by
       ext a b
-      simp only [Matrix.reindex_apply, Equiv.symm_symm, Matrix.of_apply, Matrix.submatrix_apply]
+      simp only [Matrix.reindex_apply, Equiv.symm_symm, Matrix.submatrix_apply]
       change trForm ((i : ι) → E i) (g (σ a)) (g (σ b)) = Matrix.blockDiagonal' _ (σ a) (σ b)
       generalize σ a = κa
       generalize σ b = κb

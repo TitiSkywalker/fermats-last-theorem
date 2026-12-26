@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
+module
+public import Mathlib
+public import Definitions.Def_Submodule_FiniteAdeleBox
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_GaloisRep_Adic
-import Theorems.Thm_CuspForm_IsEigenformWith_exists_galoisRepAdic_charpoly_frobenius_eq_and_isUnramifiedAt
-import Theorems.Thm_GaloisRepAdic_charpoly_eq_of_charpoly_frobenius_eq
-import Theorems.Thm_IntegralClosure_exists_extend_ringHom_dvr_finite
-import Theorems.Thm_CuspForm_IsEigenformWith_fg_adjoin_qCoeff
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime_algebraicClosure_rat
-import Theorems.Thm_CuspForm_IsEigenformWith_exists_isPrimitiveForm_sq_sub_mul_add_eq_zero_of_eigenpacketOccursAt_div
-import Theorems.Thm_CuspForm_norm_sq_lt_of_hasNebentypus_qCoeff_hecke_eigen
-import Theorems.Thm_GaloisRepAdic_apply_eq_one_of_mem_inertiaSubgroupIn_of_charpoly_mul_eq_of_ne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_GaloisRep_Adic
+public import Theorems.Thm_CuspForm_IsEigenformWith_exists_galoisRepAdic_charpoly_frobenius_eq_and_isUnramifiedAt
+public import Theorems.Thm_GaloisRepAdic_charpoly_eq_of_charpoly_frobenius_eq
+public import Theorems.Thm_IntegralClosure_exists_extend_ringHom_dvr_finite
+public import Theorems.Thm_CuspForm_IsEigenformWith_fg_adjoin_qCoeff
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime_algebraicClosure_rat
+public import Theorems.Thm_CuspForm_IsEigenformWith_exists_isPrimitiveForm_sq_sub_mul_add_eq_zero_of_eigenpacketOccursAt_div
+public import Theorems.Thm_GaloisRepAdic_apply_eq_one_of_mem_inertiaSubgroupIn_of_charpoly_mul_eq_of_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsEigenformWith_inertia_eq_one_and_isRoot_charpoly_of_eigenpacketOccursAt_div
 attribute [-instance] TateModule.instModule TateModule.instSMul AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.CellDissection.fintypeV AlgebraicCurve.CellDissection.fintypeC AlgebraicCurve.CellDissection.fintypeE AlgebraicCurve.CellDissection.decEqV AlgebraicCurve.CellDissection.decEqC AlgebraicCurve.CellDissection.decEqE ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid CohCarrier.HeckeData.V_isScalarTower
@@ -59,7 +63,7 @@ theorem quad_coeff {A : Type} [CommRing A] {a b a' b' : A}
     (h : (X ^ 2 - C a * X + C b : A[X]) = X ^ 2 - C a' * X + C b') : a = a' ∧ b = b' := by
   have h1 := congrArg (fun p : A[X] => p.coeff 1) h
   have h0 := congrArg (fun p : A[X] => p.coeff 0) h
-  simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_X_one, coeff_C_zero,
+  simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_C_zero,
     coeff_X_zero, coeff_C_succ] at h1 h0
   norm_num at h1 h0
   exact ⟨h1, h0⟩
@@ -241,7 +245,7 @@ theorem main
     intro ℓ hℓ _ hℓS
     by_cases hℓq : ℓ = q
     · subst hℓq
-      simp only [bE, if_pos rfl, htoCE_apply]
+      simp only [bE, if_pos rfl]
       rfl
     · have hT := hS''T ℓ hℓ hℓS hℓq
       simp only [bE, if_neg hℓq, dif_pos hT, htoCE_apply, hzR_coe]
@@ -250,7 +254,7 @@ theorem main
     intro ℓ hℓ _ hℓS
     by_cases hℓq : ℓ = q
     · subst hℓq
-      simp only [eE, if_pos rfl, htoCE_apply]
+      simp only [eE, if_pos rfl]
       rfl
     · have hT := hS''T ℓ hℓ hℓS hℓq
       simp only [eE, if_neg hℓq, dif_pos hT, htoCE_apply, hzR_coe]
@@ -327,7 +331,7 @@ theorem main
       refine (RingHom.injective_iff_ker_eq_bot _).mp ?_
       intro a b hab
       have hab' : ((a : ℤ) : O'') = b := by
-        simpa only [RingHom.coe_comp, Function.comp_apply, eq_intCast, map_intCast] using hab
+        simpa only [RingHom.coe_comp, Function.comp_apply, eq_intCast] using hab
       exact Int.cast_injective hab'
     exact (RingHom.injective_iff_ker_eq_bot φ').mpr hker
 
@@ -356,7 +360,7 @@ theorem main
       apply hφ'inj
       apply hinj₂
       rw [map_zero, map_zero]
-      simp only [map_sub, map_mul, map_pow, map_add, map_natCast, map_one]
+      simp only [map_sub, map_mul, map_pow, map_add, map_one]
       rw [sub_eq_zero]
       simpa only [map_mul, map_natCast] using h2
     have h4 := congrArg toCE h3
@@ -406,7 +410,7 @@ theorem main
     have hrel3 : ι (φ (b q)) ^ 2 - algebraMap O'' O₃ (φ' AQ) * ι (φ (b q)) +
         algebraMap O'' O₃ (φ' EQ * (q : O'')) = 0 := by
       have h2 := congrArg (fun x => algebraMap O'' O₃ (φ' x)) hrel
-      simp only [map_sub, map_mul, map_pow, map_add, map_natCast, map_zero, hAH] at h2
+      simp only [map_sub, map_mul, map_pow, map_add, map_zero, hAH] at h2
       rw [hι_apply]
       simpa only [map_mul, map_natCast] using h2
     show (LinearMap.charpoly (ρ.ρ τ)).IsRoot (φ (b q))

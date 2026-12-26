@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_integral_rightConv_eq_rightConv
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -59,7 +64,7 @@ theorem eq_of_glArch_eq_of_glFin_eq {a b : AdelicGL2 (𝓞 F) F}
     (fun m : GL (Fin 2) (InfiniteAdeleRing F) => (m : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) i j) h1
   have e2 := congrArg
     (fun m : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F) => (m : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) i j) h2
-  simp only [glArch_apply, glFin_apply] at e1 e2
+  simp only [glFin_apply] at e1 e2
   exact Prod.ext e1 e2
 
 theorem commute_of_glArch_eq_one_of_glFin_eq_one {g k : AdelicGL2 (𝓞 F) F}
@@ -246,7 +251,7 @@ theorem isFactorizableTestFn_subgroup_biAverage
       (fun v : U => ∫ v', f ((v : AdelicGL2 (𝓞 F) F)⁻¹ * x * (v' : AdelicGL2 (𝓞 F) F)) ∂μ) (⟨u, hu⟩⁻¹)
     show (∫ v, ∫ v', f ((v : AdelicGL2 (𝓞 F) F)⁻¹ * (u * x) * (v' : AdelicGL2 (𝓞 F) F)) ∂μ ∂μ)
       = ∫ v, ∫ v', f ((v : AdelicGL2 (𝓞 F) F)⁻¹ * x * (v' : AdelicGL2 (𝓞 F) F)) ∂μ ∂μ
-    simp only [Subgroup.coe_mul, Subgroup.coe_inv, mul_inv_rev, inv_inv, mul_assoc] at h ⊢
+    simp only [Subgroup.coe_mul, mul_inv_rev, inv_inv, mul_assoc] at h ⊢
     exact h
   ·
     show (∫ v, ∫ v', f ((v : AdelicGL2 (𝓞 F) F)⁻¹ * (x * u) * (v' : AdelicGL2 (𝓞 F) F)) ∂μ ∂μ)
@@ -256,7 +261,7 @@ theorem isFactorizableTestFn_subgroup_biAverage
       funext v
       have h := integral_mul_left_eq_self (μ := μ)
         (fun v' : U => f ((v : AdelicGL2 (𝓞 F) F)⁻¹ * x * (v' : AdelicGL2 (𝓞 F) F))) ⟨u, hu⟩
-      simp only [Subgroup.coe_mul, mul_assoc] at h ⊢
+      simp only [mul_assoc] at h ⊢
       exact h
     rw [hfun]
 

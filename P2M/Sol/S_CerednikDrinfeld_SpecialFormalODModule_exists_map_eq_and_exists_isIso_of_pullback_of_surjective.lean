@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_MvFormalGroup_exists_map_eq_and_existsUnique_hom_of_pullback_of_surjective
-import Theorems.Thm_MvFormalGroup_Hom_eq_of_map_eq_of_ker_pow_eq_bot_of_finrank_eq_pow
-import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_MvFormalGroup_exists_map_eq_and_existsUnique_hom_of_pullback_of_surjective
+public import Theorems.Thm_MvFormalGroup_Hom_eq_of_map_eq_of_ker_pow_eq_bot_of_finrank_eq_pow
+public import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_map_eq_and_exists_isIso_of_pullback_of_surjective
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -397,7 +402,7 @@ include hcomm hpb in
 theorem eq_of_proj_eq {b₁ b₂ : B} (h' : p' b₁ = p' b₂) (h'' : p'' b₁ = p'' b₂) : b₁ = b₂ := by
   have hc : q' (p' b₁) = q'' (p'' b₁) := by
     have := congrArg (fun g => g b₁) hcomm
-    simpa using this
+    exact this
   obtain ⟨b, -, huniq⟩ := hpb (p' b₁) (p'' b₁) hc
   exact (huniq b₁ ⟨rfl, rfl⟩).trans (huniq b₂ ⟨h'.symm, h''.symm⟩).symm
 

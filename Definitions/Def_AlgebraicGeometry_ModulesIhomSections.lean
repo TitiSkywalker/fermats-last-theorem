@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_PresheafOfModules_InternalHom
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+module
+public import Mathlib
+public import Definitions.Def_PresheafOfModules_InternalHom
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -140,7 +146,7 @@ theorem unitIsoSelf_hom_eq (X : C) :
   have h := conjugateEquiv_counit (ihom.adjunction (𝟙_ C)) (Adjunction.id (C := C))
     (leftUnitorNatIso C).inv X
   simp only [Functor.comp_obj, Functor.id_obj, Functor.id_map, Adjunction.id_counit,
-    NatTrans.id_app, Category.comp_id, leftUnitorNatIso_inv_app, ihom.ihom_adjunction_counit] at h
+    NatTrans.id_app, Category.comp_id, leftUnitorNatIso_inv_app] at h
   exact h
 
 end CategoryTheory.MonoidalClosed
@@ -380,7 +386,7 @@ theorem ihomSectionsEquivFamily_curry_app (θ : M ⊗ P ⟶ N) (X : Cᵒᵖ) (p 
     (((toPMod 𝒪 h𝒪).map (MonoidalClosed.curry θ)).app X p)).1 f x = _
   rw [h]
   simp only [Functor.comp_map, Functor.id_map, Adjunction.comp_unit_app, unitIhomNatIso_hom_app,
-    sheafifyTensorNatIso_hom_app, PresheafOfModules.comp_app, ConcreteCategory.comp_apply]
+    sheafifyTensorNatIso_hom_app, ConcreteCategory.comp_apply]
   erw [ihomSectionsEquivFamily_unit]
   rfl
 
@@ -445,7 +451,7 @@ lemma sheafifyTensorIso_hom_leftUnitor_hom :
   rw [Functor.Monoidal.μIso_inv, MonoidalCategory.tensorHom_def, Category.assoc, Category.assoc,
     MonoidalCategory.leftUnitor_naturality]
   erw [Functor.LaxMonoidal.left_unitality (sheafifyFunctor 𝒪 h𝒪) ((toPMod 𝒪 h𝒪).obj P)]
-  simp only [Functor.comp_obj, Category.assoc]
+  simp only [Category.assoc]
   rw [← MonoidalCategory.comp_whiskerRight_assoc, ε_sheafifyFunctor,
     ← sheafifyUnitIso_hom_eq_counit, Iso.hom_inv_id, MonoidalCategory.id_whiskerRight,
     Category.id_comp]
@@ -469,12 +475,12 @@ theorem leftUnitor_inv_val_app (X : Cᵒᵖ) (p : P.val.obj X) :
     (λ_ P).inv.val.app X p = tmulSection 𝒪 h𝒪 (𝟙_ _) P X (1 : 𝒪.obj X) p := by
   have hli : Function.LeftInverse ((λ_ P).inv.val.app X) ((λ_ P).hom.val.app X) := fun a => by
     have h := congr($((λ_ P).hom_inv_id).val.app X a)
-    simp only [SheafOfModules.comp_val, PresheafOfModules.comp_app, ConcreteCategory.comp_apply] at h
+    simp only [SheafOfModules.comp_val, ConcreteCategory.comp_apply] at h
     exact h
   apply hli.injective
   rw [leftUnitor_hom_val_app_tmulSection, one_smul]
   have h := congr($((λ_ P).inv_hom_id).val.app X p)
-  simp only [SheafOfModules.comp_val, PresheafOfModules.comp_app, ConcreteCategory.comp_apply] at h
+  simp only [SheafOfModules.comp_val, ConcreteCategory.comp_apply] at h
   exact h
 
 set_option maxHeartbeats 400000 in
@@ -586,7 +592,7 @@ lemma map_restrictHomAppLE (ψ : M.restrict U.ι ⟶ N.restrict U.ι) {V V' : X.
   have hle : U.ι ⁻¹ᵁ V' ≤ U.ι ⁻¹ᵁ V := fun p hp => i.le hp
   have nat := congr($(ψ.mapPresheaf.naturality (homOfLE hle).op)
     (M.presheaf.map (eqToHom (image_preimage_eq_of_le h)).op x))
-  simp only [ConcreteCategory.comp_apply, Modules.mapPresheaf_app, Opposite.unop_op,
+  simp only [Modules.mapPresheaf_app, Opposite.unop_op,
     Modules.restrict_map] at nat
   have eM : M.presheaf.map (U.ι.opensFunctor.map (homOfLE hle)).op
       (M.presheaf.map (eqToHom (image_preimage_eq_of_le h)).op x) =
@@ -613,7 +619,7 @@ lemma restrictHomAppLE_image (ψ : M.restrict U.ι ⟶ N.restrict U.ι) (W : (U 
   have hle : W ≤ U.ι ⁻¹ᵁ (U.ι ''ᵁ W) := (U.ι.preimage_image_eq W).ge
   have nat := congr($(ψ.mapPresheaf.naturality (homOfLE hle).op)
     (M.presheaf.map (eqToHom (image_preimage_eq_of_le (U.ι_image_le W))).op x))
-  simp only [ConcreteCategory.comp_apply, Modules.mapPresheaf_app, Opposite.unop_op,
+  simp only [Modules.mapPresheaf_app, Opposite.unop_op,
     Modules.restrict_map] at nat
   have eM : M.presheaf.map (U.ι.opensFunctor.map (homOfLE hle)).op
       (M.presheaf.map (eqToHom (image_preimage_eq_of_le (U.ι_image_le W))).op x) = x := by

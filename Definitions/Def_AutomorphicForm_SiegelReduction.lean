@@ -1,4 +1,10 @@
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
+module
+public import Definitions.Def_AutomorphicForm_SiegelCoordinates
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField IsDedekindDomain Matrix
 

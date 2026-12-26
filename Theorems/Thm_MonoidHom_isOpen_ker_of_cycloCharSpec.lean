@@ -1,8 +1,13 @@
-import Mathlib.FieldTheory.KrullTopology
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import P2M.Util
-import P2M.Sol.S_MonoidHom_isOpen_ker_of_cycloCharSpec
+module
+public import Mathlib.FieldTheory.KrullTopology
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import P2M.Util
+public import P2M.Sol.S_MonoidHom_isOpen_ker_of_cycloCharSpec
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ValuationSubring_exists_layer_isDiscreteValuationRing_of_finite_of_isAlgebraic_of_irreducible
-import Theorems.Thm_AlgebraicCurve_NodeRingLayers_isMaximal_and_exists_isNoetherianRing_isLocalRing_localization_closure_union_layer
-import Theorems.Thm_IsLocalRing_isDiscreteValuationRing_localization_of_ringEquiv_adicCompletion_uvCrossingModel_of_mem_of_ne
-import Theorems.Thm_IsLocalRing_exists_ringEquiv_adicCompletion_uvCrossingModel_of_isLocalHom_of_layer
-import Theorems.Thm_IsLocalRing_isIntegrallyClosed_of_ringEquiv_adicCompletion_uvCrossingModel
-import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ValuationSubring_exists_layer_isDiscreteValuationRing_of_finite_of_isAlgebraic_of_irreducible
+public import Theorems.Thm_AlgebraicCurve_NodeRingLayers_isMaximal_and_exists_isNoetherianRing_isLocalRing_localization_closure_union_layer
+public import Theorems.Thm_IsLocalRing_isDiscreteValuationRing_localization_of_ringEquiv_adicCompletion_uvCrossingModel_of_mem_of_ne
+public import Theorems.Thm_IsLocalRing_exists_ringEquiv_adicCompletion_uvCrossingModel_of_isLocalHom_of_layer
+public import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_NodeRingLayers_mem_of_isIntegral_and_exists_valuationSubring_localization_of_uvCrossingModel
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -24,7 +28,7 @@ def CS (A : ValuationSubring L) (C' : Subring L) (S : Finset L) : Subring L :=
 
 theorem mem_CS_iff (A : ValuationSubring L) (C' : Subring L) (S : Finset L) (c : L) :
     c ∈ CS A C' S ↔ c ∈ A ∧ c ∈ Subfield.closure ((C' : Set L) ∪ (↑S : Set L)) := by
-  simp [CS, Subring.mem_inf]
+  simp [CS]
 
 theorem CS_mono (A : ValuationSubring L) (C' : Subring L) {S S' : Finset L} (h : S ⊆ S') :
     CS A C' S ≤ CS A C' S' := by
@@ -197,7 +201,7 @@ theorem exists_layer
     have h1 : ψ (const (πW ^ E) πW) = 0 := by
       show Ideal.Quotient.lift _ ψ₀ hψ₀ (Ideal.Quotient.mk _ (MvPowerSeries.C πW)) = 0
       rw [Ideal.Quotient.lift_mk]
-      simp only [ψ₀, RingHom.comp_apply, MvPowerSeries.constantCoeff_C]
+      simp only [ψ₀, MvPowerSeries.constantCoeff_C]
       exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self πW)
     have h2 : IsUnit (const (πW ^ E) πW) := by
       have h := (hu.map (algebraMap ↥N₀ (AdicCompletion (maximalIdeal ↥N₀) ↥N₀))).map ιc

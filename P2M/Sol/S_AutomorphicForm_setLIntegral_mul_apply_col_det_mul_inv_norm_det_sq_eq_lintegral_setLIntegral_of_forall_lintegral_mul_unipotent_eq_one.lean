@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setLIntegral_mul_apply_col_det_mul_inv_norm_det_sq_eq_lintegral_setLIntegral_of_forall_lintegral_mul_unipotent_eq_one
 
 set_option autoImplicit false
@@ -42,11 +48,11 @@ lemma mk_mul_un (c₁ c₂ b d x : A) :
   apply Matrix.of.injective
   rw [Equiv.apply_symm_apply, of_mk, of_mk, un]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 lemma un_mul_un (x y : A) : un x * un y = un (x + y) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [un, Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+  fin_cases i <;> fin_cases j <;> simp [un, Matrix.mul_apply, add_comm]
 
 lemma of_symm_mul_un_mul_un (Y : Fin 2 → Fin 2 → A) (x y : A) :
     Matrix.of.symm (Matrix.of (Matrix.of.symm (Matrix.of Y * un y)) * un x) =
@@ -96,7 +102,7 @@ lemma continuous_mulUn :
 lemma continuous_mk4 :
     Continuous fun p : (A × A) × (A × A) => mk p.1.1 p.2.1 p.1.2 p.2.2 := by
   refine continuous_pi fun i => continuous_pi fun j => ?_
-  fin_cases i <;> fin_cases j <;> simp [mk] <;> fun_prop
+  fin_cases i <;> fin_cases j <;> simp <;> fun_prop
 
 lemma measurable_mk4 :
     Measurable fun p : (A × A) × (A × A) => mk p.1.1 p.2.1 p.1.2 p.2.2 :=
@@ -369,7 +375,7 @@ theorem main (hA : ∀ᵐ a ∂μ, IsUnit a)
         {δ : A | IsUnit δ}.indicator (fun δ => Ψ (p.1, δ) * ρ δ) p.2) =
         (Prod.snd ⁻¹' {δ : A | IsUnit δ}).indicator fun p => Ψ p * ρ p.2 := by
       funext p
-      simp only [Set.indicator, Set.mem_preimage, Set.mem_setOf_eq, Prod.mk.eta]
+      simp only [Set.indicator, Set.mem_preimage, Prod.mk.eta]
     rw [h2]
     exact h1.indicator (measurableSet_isUnit.preimage measurable_snd)
   have hRHS : (∫⁻ c, ∫⁻ δ in {δ | IsUnit δ}, Ψ (c, δ) * ρ δ ∂μ ∂(Measure.pi fun _ : Fin 2 => μ)) =

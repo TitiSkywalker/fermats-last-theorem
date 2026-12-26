@@ -1,6 +1,12 @@
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import P2M.Util
-import P2M.Sol.S_MeasureTheory_Measure_map_eq_self_of_involutive_of_isHaarMeasure
+module
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import P2M.Util
+public import P2M.Sol.S_MeasureTheory_Measure_map_eq_self_of_involutive_of_isHaarMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory
 

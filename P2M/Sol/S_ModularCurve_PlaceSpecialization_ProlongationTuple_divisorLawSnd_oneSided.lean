@@ -1,17 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_divisor_oneSidedFst_laws_modularUnit
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_pow_mul_zpow_mem_integersSnd_residue_ne_zero
-import Theorems.Thm_ModularCurve_PlaceSpecialization_isStrictFst_atkinLehnerBar_smul_iff
-import Theorems.Thm_ModularCurve_PlaceSpecialization_reduceFst_atkinLehnerBar_smul
-import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
-import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_modularUnitSeries
-import Theorems.Thm_ModularCurve_modularUnitSeries_mem_modularFunctionFieldFull
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_divisor_oneSidedFst_laws_modularUnit
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_pow_mul_zpow_mem_integersSnd_residue_ne_zero
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_isStrictFst_atkinLehnerBar_smul_iff
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_modularUnitSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_divisorLawSnd_oneSided
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.B3.instIsElliptic_goodModel WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ValuationSubring.instIsAlgClosedResidueField
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.tateLaurent_a₆ ModularCurve.tatePowerSeries_a₄ ModularCurve.tatePowerSeries_a₆ ModularCurve.tateLaurent_a₄ ModularCurve.tatePowerSeries_a₁ ModularCurve.tatePowerSeries_a₂ ModularCurve.tatePowerSeries_a₃ ModularCurve.tateUnivCurve_a₂ ModularCurve.tateUnivCurve_a₃ ModularCurve.tateUnivCurve_a₆ ModularCurve.nonToricPoint_fst ModularCurve.toricPoint_snd ModularCurve.tateUnivCurve_a₁ ModularCurve.nonToricPoint_snd ModularCurve.tateUnivCurve_a₄ ModularCurve.toricPoint_fst TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero
@@ -132,7 +132,7 @@ private theorem _root_.ModularCurve.PlaceSpecialization.ProlongationTuple.coe_un
     (((x ^ j : R.R₁.integersˣ) : R.R₁.integers) : modularFunctionFieldBar (N * q))
       = ((x : R.R₁.integers) : modularFunctionFieldBar (N * q)) ^ j := by
   rcases Int.eq_nat_or_neg j with ⟨n, rfl | rfl⟩
-  · simp [zpow_natCast]
+  · simp
   · rw [zpow_neg, zpow_natCast, zpow_neg, zpow_natCast, ← inv_pow, ← inv_pow, Units.val_pow_eq_pow_val,
       SubmonoidClass.coe_pow, coe_units_inv]
 
@@ -562,7 +562,7 @@ private theorem _root_.ModularCurve.PlaceSpecialization.ProlongationTuple.upkg_r
     rwa [upkg_atkinLehnerBar_u_mul_u N q hqN] at this
   have hprod : (⟨atkinLehnerBar N q (upkg_u N q), hσ⟩ : R.R₁.integers) * ⟨upkg_u N q, h₁⟩
       = ⟨_, hc⟩ := Subtype.ext (by
-    simp only [MulMemClass.coe_mul]
+    simp only
     exact upkg_atkinLehnerBar_u_mul_u N q hqN)
   have h0 := congrArg R.R₁.residue hprod
   rw [map_mul, R.upkg_residue₁_qpow hc] at h0
@@ -590,7 +590,7 @@ private theorem _root_.ModularCurve.PlaceSpecialization.ProlongationTuple.upkg_e
   intro h0
 
   have hser : coeffMap (IsLocalRing.residue A) y = 0 :=
-    hh.symm.trans (by simpa using congrArg Subtype.val h0)
+    hh.symm.trans (congrArg Subtype.val h0)
 
   have hZ : (UpkgZ.upkgZ_unit q).coeff (1 - (q : ℤ)) = 1 := by
     have h1 := congrArg (fun z : LaurentSeries ℚ => z.coeff (1 - (q : ℤ))) (UpkgZ.upkgZ_coeffMap_rat_unit q)

@@ -1,10 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import Theorems.Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
-import Theorems.Thm_AutomorphicForm_areMatchingLocal_central_transfer_and_eq_zero_of_not_exists_isNormOf
-import Theorems.Thm_AutomorphicForm_exists_normString_scalar_eq_toTensorGL_centralScalar_of_forall_of_finrank_ne_two
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+public import Theorems.Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
+public import Theorems.Thm_AutomorphicForm_areMatchingLocal_central_transfer_and_eq_zero_of_not_exists_isNormOf
+public import Theorems.Thm_AutomorphicForm_exists_normString_scalar_eq_toTensorGL_centralScalar_of_forall_of_finrank_ne_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_apply_centralScalar_eq_zero_of_not_exists_isNormOf_of_isUnitFactorization_of_prime
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
@@ -128,7 +132,7 @@ theorem det_scalar_two {R : Type*} [CommRing R] (r : Rˣ) :
   refine Units.ext ?_
   show Matrix.det (Matrix.scalar (Fin 2) (r : R)) = ((r ^ 2 : Rˣ) : R)
   rw [Matrix.scalar_apply, Matrix.det_diagonal]
-  simp [pow_two]
+  simp
 
 theorem exists_scalar_of_isNormOf_scalar (hodd : Odd (Module.finrank K L)) (r : Aˣ)
     (δ : GL (Fin 2) (L ⊗[K] A)) (h : IsNormOf K L A σ (Matrix.GeneralLinearGroup.scalar (Fin 2) r) δ) :
@@ -185,7 +189,7 @@ theorem companion_mul_self (u : Rˣ) :
     companion u * companion u = Matrix.GeneralLinearGroup.scalar (Fin 2) u := by
   refine Units.ext ?_
   show !![0, (u : R); 1, 0] * !![0, (u : R); 1, 0] = Matrix.scalar (Fin 2) (u : R)
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.scalar_apply]
 
 end Central
 
@@ -367,8 +371,8 @@ theorem main
       · simp only [hφv_def, hfv_def, hv, if_false]; exact hunit v hv
     have hφv : IsSemiLocalTestFn K L v φv := by
       by_cases hv : v ∈ S
-      · simp only [hφv_def, hv, if_true]; exact hφS v hv
-      · simp only [hφv_def, hv, if_false]; exact isSemiLocalTestFn_indicator_semiLocalIntegralSet K L v
+      · simp only [hφv_def, hv]; exact hφS v hv
+      · simp only [hφv_def, hv]; exact isSemiLocalTestFn_indicator_semiLocalIntegralSet K L v
     have hfv : IsLocalTestFn K v fv := by
       by_cases hv : v ∈ S
       · simp only [hfv_def, hv, if_true]; exact hfS v hv

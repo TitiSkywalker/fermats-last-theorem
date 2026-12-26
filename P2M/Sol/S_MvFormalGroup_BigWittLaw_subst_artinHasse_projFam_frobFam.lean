@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BigWittLaw
-import Definitions.Def_MvFormalGroup_BigWittFrobenius
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_ArtinHasse
-import Theorems.Thm_MvFormalGroup_ArtinHasse_map_series_eq_map_exp_subst
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BigWittLaw
+public import Definitions.Def_MvFormalGroup_BigWittFrobenius
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_ArtinHasse
+public import Theorems.Thm_MvFormalGroup_ArtinHasse_map_series_eq_map_exp_subst
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_BigWittLaw_subst_artinHasse_projFam_frobFam
 
 set_option autoImplicit false
@@ -40,7 +45,7 @@ theorem eq_gh {f g : A⟦X⟧} (hf : constantCoeff f = 1) (h : f * g = X * d⁄d
 
 @[scoped simp] theorem gh_one : gh (1 : A⟦X⟧) = 0 := by
   symm; apply eq_gh (by simp)
-  simp [Derivation.map_one_eq_zero]
+  simp
 
 theorem gh_mul {f g : A⟦X⟧} (hf : constantCoeff f = 1) (hg : constantCoeff g = 1) :
     gh (f * g) = gh f + gh g := by
@@ -364,7 +369,7 @@ theorem coeff_gh_geomSeries (c : A) {e : ℕ} (he : e ≠ 0) (m : ℕ) :
       rw [show e * r + e = e * (r + 1) by ring, Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero he),
         Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero he), pow_succ]
       ring
-    · have hd' : ¬ (e ∣ m' + e) := fun h => hd (by simpa using (Nat.dvd_add_right (dvd_refl e)).mp (by rwa [add_comm] at h))
+    · have hd' : ¬ (e ∣ m' + e) := fun h => hd ((Nat.dvd_add_right (dvd_refl e)).mp (by rwa [add_comm] at h))
       rw [if_neg hd, if_neg (fun h => hd' h.1), mul_zero]
   · rw [coeff_X_pow_mul', if_neg hem, mul_zero, if_neg]
     rintro ⟨⟨r, rfl⟩, h0⟩
@@ -382,7 +387,7 @@ theorem coeff_gh_genSeries (m : ℕ) (hm : m ≠ 0) :
     gh_prod _ _ (fun k _ => constantCoeff_geomSeries _ _), map_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [coeff_gh_geomSeries _ (Nat.succ_ne_zero k)]
-  simp only [hm, ne_eq, not_false_eq_true, and_true, Nat.cast_succ]
+  simp only [hm, ne_eq, not_false_eq_true, and_true]
 
 variable (n : ℕ)
 
@@ -839,7 +844,7 @@ theorem subst_coe_map_eq (g : ℕ → MvPolynomial ℕ ℤ_[p]) (Q : MvPolynomia
       ((MvPolynomial.map (algebraMap ℤ_[p] R)).comp (MvPolynomial.aeval g).toRingHom)
   have hψ : ψ₁ = ψ₂ := by
     refine MvPolynomial.ringHom_ext (fun r => ?_) (fun j => ?_)
-    · simp [ψ₁, ψ₂, MvPolynomial.algebraMap_eq]
+    · simp [ψ₁, ψ₂]
       rw [MvPowerSeries.c_eq_algebraMap]
     · simp [ψ₁, ψ₂]
   exact RingHom.congr_fun hψ Q

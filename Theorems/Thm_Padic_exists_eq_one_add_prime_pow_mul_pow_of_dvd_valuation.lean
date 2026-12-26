@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Padic_exists_eq_one_add_prime_pow_mul_pow_of_dvd_valuation
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Padic_exists_eq_one_add_prime_pow_mul_pow_of_dvd_valuation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem Padic.exists_eq_one_add_prime_pow_mul_pow_of_dvd_valuation (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2)

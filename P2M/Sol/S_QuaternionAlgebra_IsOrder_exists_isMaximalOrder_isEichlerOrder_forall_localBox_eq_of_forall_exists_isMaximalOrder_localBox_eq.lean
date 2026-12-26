@@ -1,19 +1,22 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_localBox_iff_and_localBox_iff_conj_diagonal_of_linearMap_matrix_zmod
-import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_conjByFiniteIdele
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_Submodule_relIndex_toAddSubgroup_eq_finprod_relIndex_localBox
-import Theorems.Thm_Matrix_relIndex_inf_conj_diagonal_pow_eq
-import Theorems.Thm_Submodule_exists_finset_forall_not_mem_localBox_eq
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_ringEquiv_mem_localBox_iff_of_notMem
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_prime_and_asIdeal_eq_span_ringOfIntegers_rat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_localBox_iff_and_localBox_iff_conj_diagonal_of_linearMap_matrix_zmod
+public import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
+public import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_conjByFiniteIdele
+public import Theorems.Thm_Submodule_localBox_inf
+public import Theorems.Thm_Submodule_relIndex_toAddSubgroup_eq_finprod_relIndex_localBox
+public import Theorems.Thm_Matrix_relIndex_inf_conj_diagonal_pow_eq
+public import Theorems.Thm_Submodule_exists_finset_forall_not_mem_localBox_eq
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_ringEquiv_mem_localBox_iff_of_notMem
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_prime_and_asIdeal_eq_span_ringOfIntegers_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_isMaximalOrder_isEichlerOrder_forall_localBox_eq_of_forall_exists_isMaximalOrder_localBox_eq
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
@@ -257,7 +260,7 @@ theorem assembly
   let xM : ∀ w : HeightOneSpectrum (𝓞 ℚ), Matrix (Fin 2) (Fin 2) (Kv w) := fun w =>
     Matrix.diagonal ![(1 : Kv w), (primeOf w : Kv w)]
   have hxMdet : ∀ w, (xM w).det ≠ 0 := by
-    intro w; simp [xM, Matrix.det_diagonal, Fin.prod_univ_two, hp0 w]
+    intro w; simp [xM, Fin.prod_univ_two, hp0 w]
   let xG : ∀ w : HeightOneSpectrum (𝓞 ℚ), GL (Fin 2) (Kv w) := fun w =>
     Matrix.GeneralLinearGroup.mkOfDetNeZero (xM w) (hxMdet w)
 
@@ -327,7 +330,7 @@ theorem assembly
     rw [hΛ₁w w hw, map_mul, map_mul]
     have e1 : φw w hw (Y : ℍ[ℚ, a₁, b₁] ⊗[ℚ] (Kv w)) = (G : Matrix (Fin 2) (Fin 2) (Kv w)) := by
       have := congrArg Units.val hY
-      simpa using this
+      exact this
     have e2 : φw w hw ((Y⁻¹ : (ℍ[ℚ, a₁, b₁] ⊗[ℚ] (Kv w))ˣ) : ℍ[ℚ, a₁, b₁] ⊗[ℚ] (Kv w)) =
         ((G⁻¹ : GL (Fin 2) (Kv w)) : Matrix (Fin 2) (Fin 2) (Kv w)) := by
       rw [← hY, Units.coe_map_inv]; rfl
@@ -453,5 +456,4 @@ theorem solution
     (R₀ : Submodule ℤ ℍ[ℚ, a₁, b₁]) (hR₀ : ∀ x : ↥R, (x : ℍ[ℚ, a₁, b₁]) ∈ R₀ ↔ φ x 1 0 = 0) (hR₀R : R₀ ≤ R) :
     ∃ Λ' R' : Submodule ℤ ℍ[ℚ, a₁, b₁], IsMaximalOrder Λ' ∧ IsEichlerOrder R' N ∧ R' ≤ Λ' ∧
       ∀ w : HeightOneSpectrum (𝓞 ℚ), w ≠ v →
-        Submodule.localBox R' w = Submodule.localBox R₀ w ∧ Submodule.localBox Λ' w = Submodule.localBox R w := by
-  exact S4Assembly.assembly hrr hrN hrbarN hN hdef v hv R hR Λ₁ hΛ₁ hmax φ hφ1 hφmul hφsurj hφker R₀ hR₀ hR₀R
+        Submodule.localBox R' w = Submodule.localBox R₀ w ∧ Submodule.localBox Λ' w = Submodule.localBox R w := S4Assembly.assembly hrr hrN hrbarN hN hdef v hv R hR Λ₁ hΛ₁ hmax φ hφ1 hφmul hφsurj hφker R₀ hR₀ hR₀R

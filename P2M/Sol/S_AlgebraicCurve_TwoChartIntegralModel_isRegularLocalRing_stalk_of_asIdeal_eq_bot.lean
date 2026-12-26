@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isRegularLocalRing_localization_fractionRing_tensor_chartAlgFin
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isRegularLocalRing_localization_fractionRing_tensor_chartAlgInf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isRegularLocalRing_localization_fractionRing_tensor_chartAlgFin
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isRegularLocalRing_localization_fractionRing_tensor_chartAlgInf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_isRegularLocalRing_stalk_of_asIdeal_eq_bot
 
 set_option autoImplicit false
@@ -142,7 +147,7 @@ theorem solution
     rw [IsScalarTower.algebraMap_eq R K₀ F]
     exact (algebraMap K₀ F).injective.comp (IsFractionRing.injective R K₀)
   have hinjS : ∀ (S : Set F), Function.Injective (algebraMap R ↥(chartAlg R F S)) := fun S r s h =>
-    hinjF (by simpa using congrArg (fun a : ↥(chartAlg R F S) => (a : F)) h)
+    hinjF (congrArg (fun a : ↥(chartAlg R F S) => (a : F)) h)
   rcases mem_range_ιFin_or_mem_range_ιInf R F j x with ⟨y, rfl⟩ | ⟨y, rfl⟩
   · refine RegGenA7c1.isRegularLocalRing_stalk_of_chart (ιFin R F j) (toBase R F j) (ιFin_toBase R F j) ?_ y hx
     intro q _ hq

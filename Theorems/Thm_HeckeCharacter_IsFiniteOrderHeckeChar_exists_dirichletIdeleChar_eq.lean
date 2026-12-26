@@ -1,7 +1,13 @@
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_DirichletCharacter_DirichletIdeleChar
-import P2M.Util
-import P2M.Sol.S_HeckeCharacter_IsFiniteOrderHeckeChar_exists_dirichletIdeleChar_eq
+module
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_DirichletCharacter_DirichletIdeleChar
+public import P2M.Util
+public import P2M.Sol.S_HeckeCharacter_IsFiniteOrderHeckeChar_exists_dirichletIdeleChar_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

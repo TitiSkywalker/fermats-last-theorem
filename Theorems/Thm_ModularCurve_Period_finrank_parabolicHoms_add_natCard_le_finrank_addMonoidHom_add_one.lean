@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodMap
-import P2M.Util
-import P2M.Sol.S_ModularCurve_Period_finrank_parabolicHoms_add_natCard_le_finrank_addMonoidHom_add_one
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodMap
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_Period_finrank_parabolicHoms_add_natCard_le_finrank_addMonoidHom_add_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem ModularCurve.Period.finrank_parabolicHoms_add_natCard_le_finrank_addMonoidHom_add_one

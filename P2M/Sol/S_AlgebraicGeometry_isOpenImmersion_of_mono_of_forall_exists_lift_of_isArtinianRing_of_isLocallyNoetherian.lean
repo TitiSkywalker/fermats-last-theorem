@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isOpenImmersion_of_mono_of_forall_exists_lift_of_isArtinianRing_of_isLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isOpenImmersion_of_mono_of_forall_exists_lift_of_isArtinianRing_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isOpenImmersion_of_mono_of_forall_exists_lift_of_isArtinianRing_of_isLocallyNoetherian
 
 set_option autoImplicit false
@@ -41,7 +46,7 @@ theorem solution
       show ϖ.base (m₁.base t) ∈ (U : X.Opens)
       have ht : ϖ.base (m₁.base t) = (U : X.Opens).ι.base (e.inv.base (s.base t)) := by
         have := congrArg (fun φ => φ.base t) hm₁
-        simpa using this
+        exact this
       rw [ht]
       exact (e.inv.base (s.base t)).2
     refine ⟨IsOpenImmersion.lift (ϖ ⁻¹ᵁ (U : X.Opens)).ι m₁ hrange, ?_, ?_⟩

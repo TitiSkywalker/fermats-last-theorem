@@ -1,6 +1,11 @@
-import Mathlib.Algebra.Field.Subfield.Basic
-import Mathlib.Algebra.Group.Units.Hom
-import P2M.Util
+module
+public import Mathlib.Algebra.Field.Subfield.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MonoidHom_exists_subfield_units_coe_eq
 
 set_option autoImplicit false
@@ -17,6 +22,6 @@ theorem solution
   have hu : ∀ α β, (((u α β : (↥K)ˣ) : ↥K) : L) = F α β := fun _ _ => rfl
   refine ⟨{ toFun := fun α => { toFun := u α, map_one' := ?_, map_mul' := ?_ }, map_one' := ?_, map_mul' := ?_ }, hu⟩
   · ext; simp [u]
-  · intro β₁ β₂; ext; simp [u, Units.val_mul]
+  · intro β₁ β₂; ext; simp [u]
   · ext β; simp [u]
-  · intro α₁ α₂; ext β; simp [u, Units.val_mul]
+  · intro α₁ α₂; ext β; simp [u]

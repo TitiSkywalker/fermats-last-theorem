@@ -1,7 +1,13 @@
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import P2M.Util
+module
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_relIndex_span_mul_eq_sq_of_nrd_eq
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem det4 {R : Type} [CommRing R] (M : Matrix (Fin 4) (Fin 4) R) :
           - M 0 3 * (M 1 0 * M 2 1 * M 3 2 - M 1 0 * M 2 2 * M 3 1 - M 1 1 * M 2 0 * M 3 2 + M 1 1 * M 2 2 * M 3 0 + M 1 2 * M 2 0 * M 3 1 - M 1 2 * M 2 1 * M 3 0) := by
   rw [Matrix.det_succ_row_zero]
   simp only [Fin.sum_univ_four, Matrix.det_fin_three, Matrix.submatrix_apply]
-  simp [Fin.succAbove, Fin.succ, Fin.lt_def]
+  simp [Fin.succAbove, Fin.succ]
   ring
 
 set_option maxHeartbeats 6400000 in
@@ -36,7 +42,7 @@ theorem det_mulRight (a b : ℚ) (x : ℍ[ℚ, a, b]) :
     ext i j
     rw [LinearMap.toMatrix_apply, coe_basisOneIJK_repr]
     fin_cases i <;> fin_cases j <;>
-      simp [basisOneIJK, LinearMap.mulRight_apply] <;> ring
+      simp [basisOneIJK] <;> ring
   rw [hM, det4]
   simp [nrd]
   ring
@@ -52,7 +58,7 @@ theorem star_mul_eq_nrd {a b : ℚ} (x : ℍ[ℚ, a, b]) : star x * x = ((nrd x 
   rw [star_star] at this
   rw [this]
   congr 1
-  simp [nrd]
+  simp
 
 end IndexNrdAux
 
@@ -119,7 +125,7 @@ theorem solution
       intro y hy
       have := AddSubgroup.nsmul_index_mem (L₁.toAddSubgroup.addSubgroupOf A.toAddSubgroup) ⟨y, hy⟩
       rw [AddSubgroup.mem_addSubgroupOf] at this
-      simpa using this
+      exact this
     set m : ℕ := (L₁.toAddSubgroup.addSubgroupOf A.toAddSubgroup).index with hm
     have hm0 : (m : ℚ) ≠ 0 := by exact_mod_cast hne
     have hspan : Submodule.span ℚ (A : Set ℍ[ℚ, a, b]) ≤ (LinearMap.range Rx) := by

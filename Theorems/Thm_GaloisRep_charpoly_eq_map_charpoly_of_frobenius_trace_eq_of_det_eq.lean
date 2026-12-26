@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import P2M.Util
-import P2M.Sol.S_GaloisRep_charpoly_eq_map_charpoly_of_frobenius_trace_eq_of_det_eq
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_charpoly_eq_map_charpoly_of_frobenius_trace_eq_of_det_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal AlgebraicClosure.Rat.isGalois FrobeniusDensity.liesOver_ratBelow
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
 

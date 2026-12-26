@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicCurve_exists_separating_transcendental_of_perfectField
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicCurve_exists_separating_transcendental_of_perfectField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_finiteDimensional_isSeparable_adjoin_of_constantFieldExtension_of_perfectField
 
 set_option autoImplicit false

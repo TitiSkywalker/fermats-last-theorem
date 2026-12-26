@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
-import Theorems.Thm_IsLocalRing_isAdicComplete_map_maximalIdeal_quotient
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_fin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
+public import Theorems.Thm_IsLocalRing_isAdicComplete_map_maximalIdeal_quotient
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_fin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeTreeWalk_cast_walkCount_add_sum_mul_pow_sub_pow_eq_choose_mul_pow
 
 set_option autoImplicit false
@@ -68,7 +74,7 @@ theorem main (q : ℕ) (W : ℕ → ℕ → ℕ) (h00 : W 0 0 = 1) (h0s : ∀ d 
         ring
       rw [e0, Finset.sum_congr rfl (fun r _ => by rw [e2 r])]
       have hT := telescope (q : ℤ) (fun r => (W k (2 * r + 1) : ℤ)) μ'
-      simp only [Nat.mul_zero, zero_add] at hT
+      simp only [Nat.mul_zero] at hT
       rw [hT, hvan k (2 * (μ' + 1) + 1) (by omega)]
       have hih := ih 1 μ' (by omega)
       have hre : ∀ r : ℕ, (1 + 2 * (r + 1)) = 2 * (r + 1) + 1 := fun r => by ring

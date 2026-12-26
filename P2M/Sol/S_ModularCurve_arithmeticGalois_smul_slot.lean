@@ -1,10 +1,15 @@
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_QAdicPlace
-import Definitions.Def_ModularCurve_AtkinLehner
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_arithmeticGalois_smul_slot
 
 set_option autoImplicit false

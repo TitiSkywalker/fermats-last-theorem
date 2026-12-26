@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_GaloisRep_DeformationCondition
-import Definitions.Def_GaloisRep_ConditionLifts
-import Definitions.Def_Deformations_ConjQuotSubfunctor
-import Definitions.Def_Representation_AbsolutelyIrreducible
-import Definitions.Def_Deformations_MatrixRepresentation
-import Theorems.Thm_GaloisRepAdic_galoisActionIsAdicContinuous_toLin_of_continuous
-import Theorems.Thm_Deformation_isLocalProartinianAlgebra_of_isAdicComplete
-import Theorems.Thm_GaloisRepAdic_continuous_unitsMap_toMatrix_of_isAdicContinuous
-import Definitions.Def_Deformations_ProartinianCompact
-import Theorems.Thm_IsProartinian_finite_quotient_of_isOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_DeformationCondition
+public import Definitions.Def_GaloisRep_ConditionLifts
+public import Definitions.Def_Deformations_ConjQuotSubfunctor
+public import Definitions.Def_Representation_AbsolutelyIrreducible
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Theorems.Thm_GaloisRepAdic_galoisActionIsAdicContinuous_toLin_of_continuous
+public import Theorems.Thm_Deformation_isLocalProartinianAlgebra_of_isAdicComplete
+public import Theorems.Thm_GaloisRepAdic_continuous_unitsMap_toMatrix_of_isAdicContinuous
+public import Definitions.Def_Deformations_ProartinianCompact
+public import Theorems.Thm_IsProartinian_finite_quotient_of_isOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_algHom_baseChangeAlong_isEquiv_of_corepresentableBy
 
 set_option autoImplicit false
@@ -109,7 +114,7 @@ theorem discreteTopology_of_isArtinianRing (B : ProartinianCat 𝒪) [IsArtinian
     exact hJsub (hle J hJopen hx) rfl
 
   rw [hbot] at hI₀open
-  have h0 : IsOpen ({0} : Set B) := by simpa using hI₀open
+  have h0 : IsOpen ({0} : Set B) := hI₀open
   exact discreteTopology_iff_isOpen_singleton_zero.mpr h0 |> fun h => h
 
 theorem isArtinianTestAlgebra_obj (B : ProartinianCat 𝒪) [IsArtinianRing B] :
@@ -250,7 +255,7 @@ theorem toMatrix_map_map {R : Type} [CommRing R] {V W : Type} [AddCommGroup V] [
     (b : Module.Basis (Fin 2) R V) (e : V ≃ₗ[R] W) (T : Module.End R W) :
     LinearMap.toMatrix (b.map e) (b.map e) T = LinearMap.toMatrix b b (e.symm.toLinearMap ∘ₗ T ∘ₗ e.toLinearMap) := by
   ext i j
-  simp [LinearMap.toMatrix_apply, Module.Basis.map_apply]
+  simp [LinearMap.toMatrix_apply]
 
 end GaloisRep.SolAuxC9a
 

@@ -1,14 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import Theorems.Thm_ValuationSubring_exists_units_mul_eq_and_residue_eq_tameCharacter_of_mem_inertiaSubgroupIn
-import Theorems.Thm_ModularCurve_arithmeticGalois_smul_coeffEmb
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelOneProlongationPair
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Theorems.Thm_ValuationSubring_exists_units_mul_eq_and_residue_eq_tameCharacter_of_mem_inertiaSubgroupIn
+public import Theorems.Thm_ModularCurve_arithmeticGalois_smul_coeffEmb
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_exists_tubeEquation_smul_sub_self_of_annulus
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
@@ -52,7 +53,7 @@ theorem exists_mem_mul_inv_residue_eq (O : RegularProlongation A F Fbar) (f g : 
   have hvF : (v : F) = ((g : F))⁻¹ := by
     apply eq_inv_of_mul_eq_one_right
     have := congrArg (fun z : O.integers => (z : F)) hgv
-    simpa using this
+    exact this
   have hresv : O.residue v = (O.residue g)⁻¹ := by
     apply eq_inv_of_mul_eq_one_right
     rw [← map_mul, hgv, map_one]

@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import Definitions.Def_ModularCurve_UVCrossingDominantIndices
-import Theorems.Thm_ModularCurve_UVCrossingModel_repGaussOrder_normalForm_eq_iInf_termOrder
-import Theorems.Thm_ModularCurve_UVCrossingModel_dominantIndices_scale
-import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_scaled_eq_repGaussOrder_normalForm
-import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_succ_sub_eq_sInf_dominantIndices
-import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_sub_pred_eq_sSup_dominantIndices
-import Theorems.Thm_ModularCurve_UVCrossingModel_dominantIndices_finite_nonempty
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import Definitions.Def_ModularCurve_UVCrossingDominantIndices
+public import Theorems.Thm_ModularCurve_UVCrossingModel_repGaussOrder_normalForm_eq_iInf_termOrder
+public import Theorems.Thm_ModularCurve_UVCrossingModel_dominantIndices_scale
+public import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_scaled_eq_repGaussOrder_normalForm
+public import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_succ_sub_eq_sInf_dominantIndices
+public import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_sub_pred_eq_sSup_dominantIndices
+public import Theorems.Thm_ModularCurve_UVCrossingModel_dominantIndices_finite_nonempty
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_slopeDrop_sub_eq_circleIndexDrop_sub_of_forall_circleIndexDrop_eq
 
 set_option autoImplicit false
@@ -147,7 +152,7 @@ theorem le_of_mem_of_mem (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E : ℕ) {t t' : 
   have key' : (-m).toNat * d + n.toNat * d ≤ (-n).toNat * d + m.toNat * d := by exact_mod_cast key
   have e1 : (m.toNat : ℤ) - ((-m).toNat : ℤ) = m := Int.toNat_sub_toNat_neg m
   have e2 : (n.toNat : ℤ) - ((-n).toNat : ℤ) = n := Int.toNat_sub_toNat_neg n
-  have key'' : ((-m).toNat + n.toNat) * d ≤ ((-n).toNat + m.toNat) * d := by nlinarith [key']
+  have key'' : ((-m).toNat + n.toNat) * d ≤ ((-n).toNat + m.toNat) * d := by linarith [key']
   have := Nat.le_of_mul_le_mul_right key'' hdpos
   omega
 
@@ -388,7 +393,7 @@ theorem exists_nfCoeff_finite (ϖ : W) (e q : ℕ) (hq : 1 ≤ q) (x : UVCrossin
     | succ k => exact hall (Int.negSucc k)
   have hF : inU ab.1 + inV ab.2 = 0 := by
     ext d
-    simp only [map_add, coeff_inU, coeff_inV, ha, hb', map_zero]
+    simp only [map_add, coeff_inU, coeff_inV, ha, hb']
     simp
   rw [hF, map_zero]
 
@@ -593,7 +598,7 @@ private theorem _root_.AnnulusG3.main
   have hrightend : δ (R * p) = sSup (dominantIndices Vq (q * e) (p + 1) ab) -
       sSup (dominantIndices Vq (q * e) (p + 1) ab') := by
     rw [← hblk (R - 1) (by omega)]
-    simp only [hδ, hσ]
+    simp only [hδ]
     have e1 : R * (p + 1) - 1 = R * p + (R - 1) := by rw [Nat.mul_succ]; omega
     rw [← dominantIndices_scale' R q e (p + 1) hR ab, ← dominantIndices_scale' R q e (p + 1) hR ab',
       sup1 (R * (p + 1)) (by omega) hRpe, sup2 (R * (p + 1)) (by omega) hRpe, e1]

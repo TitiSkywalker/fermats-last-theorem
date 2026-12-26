@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import Theorems.Thm_KaehlerDifferential_span_D_eq_top_of_transcendental
-import Theorems.Thm_KaehlerDifferential_D_ne_zero_of_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
+public import Theorems.Thm_KaehlerDifferential_span_D_eq_top_of_transcendental
+public import Theorems.Thm_KaehlerDifferential_D_ne_zero_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
 
 set_option autoImplicit false
@@ -473,7 +478,7 @@ private theorem _root_.AlgebraicCurve.Place.modelAlgebra_isScalarTower :
   letI := v.modelAlgebra A hA
   refine IsScalarTower.of_algebraMap_eq fun c => ?_
   apply Subtype.ext
-  simp only [coe_modelInclusion, RingHom.algebraMap_toAlgebra]
+  simp only [RingHom.algebraMap_toAlgebra]
   rfl
 
 p2m_export "AlgebraicCurve.Place" "modelAlgebra_isScalarTower"
@@ -1653,5 +1658,4 @@ p2m_reactivate "P2MW.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.Algebra
 theorem solution
     {K F : Type*} [Field K] [Field F] [Algebra K F]
     [PerfectField K] [Algebra.EssFiniteType K F] [AlgebraicCurve.IsCurveOver K F] :
-    AlgebraicCurve.HasCanonicalDivisor (K := K) (F := F) := by
-  exact AlgebraicCurve.hasCanonicalDivisor_of_isCurveOver_s12
+    AlgebraicCurve.HasCanonicalDivisor (K := K) (F := F) := AlgebraicCurve.hasCanonicalDivisor_of_isCurveOver_s12

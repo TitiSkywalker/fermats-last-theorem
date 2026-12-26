@@ -1,5 +1,11 @@
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+module
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -40,7 +46,7 @@ theorem continuous_finAdeleSingleAt : Continuous (finAdeleSingleAt K v) := by
     fun x => ⟨Pi.single v x, by
       rw [Filter.eventually_principal]
       intro w hw
-      rw [Pi.single_eq_of_ne (by simpa using hw)]
+      rw [Pi.single_eq_of_ne (hw)]
       exact zero_mem _⟩
   have he : Continuous e := by
     rw [RestrictedProduct.continuous_rng_of_principal]

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_exists_basis_smul_pushforward
 
 set_option autoImplicit false
@@ -44,7 +49,7 @@ theorem solution
   refine ⟨b₀.map ψ, fun i => ?_⟩
   rw [Module.Basis.map_apply, hb₀ i]
 
-  simp only [Scheme.Modules.pushforward_obj_presheaf_map]
+  simp only
   set j : π ⁻¹ᵁ W ⟶ π ⁻¹ᵁ V := (TopologicalSpace.Opens.map π.base).map (homOfLE hW) with hj
   have hsW : sW = L.presheaf.map j.op s := congrArg (fun k => L.presheaf.map k s) (Subsingleton.elim _ _)
 

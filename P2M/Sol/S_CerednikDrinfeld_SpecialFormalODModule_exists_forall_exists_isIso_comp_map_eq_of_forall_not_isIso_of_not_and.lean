@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_injective_deformations_dualNumber_fin_one_of_not_and
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_injective_deformations_dualNumber_fin_one_of_not_and
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_forall_exists_isIso_comp_map_eq_of_forall_not_isIso_of_not_and
 attribute [-instance] instTopologicallyFGOfFiniteType MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec ModpDieudonneRealization.mk.sizeOf_spec ModpDieudonneRealization.mk.injEq Deformation.DieudonneDatum.mk.sizeOf_spec Deformation.HondaSystem.mk.injEq Deformation.DieudonneDatum.mk.injEq Deformation.HondaSystem.mk.sizeOf_spec CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul MvPowerSeries.kw_coeff_pderiv FormalGroup.nthSeries_zero FormalGroup.evalNSMul_zero
@@ -145,13 +150,13 @@ theorem main     {q : ℕ} [Fact q.Prime] {k : Type u} [Field k] [CharP k q] [Is
       ((w₁.map (algebraMap k (DualNumber k))).comp (castHomT hT.symm v))
     exact h₁ θ (isIso_comp (isIso_map _ hw₁) (castHomT_isIso _ _ hv))
   have ha : e X₁ w₁ hw₁ 0 ≠ 0 := by
-    intro h; apply hne; funext i; fin_cases i; simpa using h
+    intro h; apply hne; funext i; fin_cases i; exact h
   refine ⟨e X w hw 0 * (e X₁ w₁ hw₁ 0)⁻¹, fun μ hμ₁ hμ₂ => ?_⟩
   have hXμ : (X₁.map μ).map (TrivSqZeroExt.fstHom k k k).toRingHom = X₁.map (TrivSqZeroExt.fstHom k k k).toRingHom := by rw [FormalODModule.map_map, hμ₁]
   have hcμ := hhom _ μ hμ₁ hμ₂ X₁ w₁ hw₁ (castHom hXμ.symm w₁) (castHom_isIso _ _ hw₁) rfl
   have heq : e X w hw = e (X₁.map μ) (castHom hXμ.symm w₁) (castHom_isIso _ _ hw₁) := by
     rw [hcμ]; funext i; fin_cases i
-    simp only [Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.smul_apply]
     show e X w hw 0 = e X w hw 0 * (e X₁ w₁ hw₁ 0)⁻¹ * e X₁ w₁ hw₁ 0
     rw [inv_mul_cancel_right₀ ha]
   obtain ⟨v, hv, hc⟩ := hinj _ _ _ _ _ _ heq

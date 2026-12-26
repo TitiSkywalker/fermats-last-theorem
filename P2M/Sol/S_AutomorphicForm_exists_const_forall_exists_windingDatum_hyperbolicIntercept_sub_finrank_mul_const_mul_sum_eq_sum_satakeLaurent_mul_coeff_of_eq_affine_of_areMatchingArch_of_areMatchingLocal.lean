@@ -1,96 +1,70 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_TwistedGeometricRemainder
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Theorems.Thm_AutomorphicForm_exists_finset_forall_slope_eq_sum_twistedClassIntegral_and_intercept_eq_sum_weightedTwistedClassIntegral_haarQuotient_of_eq_affine
-import Theorems.Thm_AutomorphicForm_exists_finset_forall_slope_eq_sum_classIntegral_and_intercept_eq_sum_weightedClassIntegral_of_hyperbolicTerm_eq_affine
-import Theorems.Thm_M4aHerbrand_GenuineDescent_exists_ideleChar_comp_idelicNorm_eq_of_unitsAct_invariant
-import Theorems.Thm_AutomorphicForm_exists_finset_forall_apply_conj_centralScalar_mul_diagUnits2_eq_zero_of_hasCompactSupport
-import Theorems.Thm_NumberField_exists_pos_forall_lintegral_comp_idelicNorm_haarQuotient_ker_eq_mul_setLIntegral_range
-import Theorems.Thm_AutomorphicForm_forall_exists_isHaarMeasure_centralizer_globalPoints_integral_eq_mul_integral_prod_diagUnits2
-import Theorems.Thm_AutomorphicForm_exists_integral_eq_mul_integral_mul_prod_integral_localHaar_of_isHaarMeasure
-import Theorems.Thm_AutomorphicForm_exists_integral_baseChange_eq_mul_integral_mul_prod_integral_semiLocalHaar_of_isHaarMeasure
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_exists_isSectionFnOn_adeleRing_of_isRegularSemisimple
-import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_adeleRing_of_isRegularSemisimple_normString
-import Theorems.Thm_AutomorphicForm_isRegularSemisimple_normString_of_baseChangeGL_eq_globalPoints_of_norm_ne_one
-import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
-import Theorems.Thm_AutomorphicForm_exists_subgroup_isClosed_and_mem_iff_diagonal_and_sigmaAdelicAct_mul_inv_mem_center_and_exists_isHaarMeasure
-import Theorems.Thm_M4aHerbrand_GenuineDescent_isClosedEmbedding_unitsMap_genuineBaseChange
-import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_pos_forall_integral_ker_idelicNorm_eq_mul_integral_haarQuotient_unitsAct_mul_inv
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_exists_isHaarMeasure_twistedCentralizer_integral_eq_mul_integral_prod_toTensorGL_diagUnits2
-import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
-import Theorems.Thm_AutomorphicForm_continuous_injective_norm_pow_principal_range_eq_fixed_unitsMap_genuineBaseChange
-import Theorems.Thm_AutomorphicForm_forall_integral_sigmaCentraliser_eq_mul_integral_prod_centralScalar_mul_baseChangeGL_diagUnits2_of_forall_lintegral_eq_idelesBaseChange
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_lintegral_sigmaCentraliser_eq_mul_lintegral_lintegral_centralScalar_mul_diagOne
-import Theorems.Thm_AutomorphicForm_exists_pos_isFundamentalDomain_forall_setIntegral_indicator_slab_bracket_eq_mul_of_sigmaCentraliser
-import Theorems.Thm_LT_TwistedNorm_setOf_exists_mem_center_subset_and_exists_and_eq_iff_of_diagonal
-import Theorems.Thm_AutomorphicForm_exists_diagonal_classReps_and_normMap_injOn_of_pairwise_disjoint_sigmaClasses
-import Theorems.Thm_AutomorphicForm_areMatchingLocal_indicator_semiLocalIntegralSet_of_ramificationIdx_eq_one_of_prime
-import Theorems.Thm_AutomorphicForm_sum_mul_integral_haarQuotient_ker_idelicNorm_eq_slopeFactor_mul_sum_sum_mul_integral_of_forall_eq_mul_comp_idelicNorm
-import Theorems.Thm_AutomorphicForm_areMatchingOn_and_central_adeleRing_of_areMatchingAt_of_prime_of_factorization
-import Theorems.Thm_AutomorphicForm_exists_diagonal_normString_eq_toTensorGL_globalPoints_of_baseChangeGL_eq_globalPoints
-import Theorems.Thm_NumberField_sum_apply_eq_zero_of_not_mem_principalIdeles_sup_range_idelicNorm_and_sum_apply_mul_idelicNorm_eq_card_mul
-import Theorems.Thm_AutomorphicForm_centralEllipticConstant_eq_of_factorization_of_normFibre_of_exists_ne_zero
-import Theorems.Thm_AutomorphicForm_exists_windingDatum_forall_heckeWord_mul_sum_slotFamilyCoeff_mul_sum_windowClassIntegral_eq_sum_satakeLaurent_mul_coeff
-import Theorems.Thm_AutomorphicForm_exists_twistedTorusFamily_lift_centralScalar_mul_diagUnits2_coupled_massOne_restrictedProduct
-import Theorems.Thm_AutomorphicForm_sum_slotFamilyCoeff_mul_prod_eq_prod_of_isOrbitalIntegral_heckeWord_of_isOrbitalIntegral_sum_coeff_univWord
-import Theorems.Thm_AutomorphicForm_twistedWeightedClassIntegral_eq_finrank_mul_ratio_mul_weightedClassIntegral_add_mul_window_of_coupled_of_isSemiLocalFactorization
-import Theorems.Thm_AutomorphicForm_sum_mul_integral_haarQuotient_ker_idelicNorm_weighted_eq_finrank_mul_slopeFactor_mul_sum_sum_add_window_of_forall_eq_add
-import Theorems.Thm_AutomorphicForm_exists_eq_archHaarK_torusFamily_isOrbitalIntegral_centralScalar_mul_diagUnits2_of_isArchTestFactor_of_isLocalTestFn
-import Theorems.Thm_AutomorphicForm_torusShell_const_eq_of_forall_lintegral_eq
-import Theorems.Thm_AutomorphicForm_apply_det_heckeGen_pow_inertiaDeg_eq_apply_det_heckeGen_of_comp_idelicNorm_of_unramified
-import Theorems.Thm_AutomorphicForm_baseChangeGL_toTensorGL_self
-import Theorems.Thm_AutomorphicForm_glArch_centralScalar_mul_diagUnits2
-import Theorems.Thm_AutomorphicForm_exists_isSectionFnOn_infiniteAdeleRing_and_continuous_of_isRegularSemisimple_of_hasCompactSupport
-import Theorems.Thm_AutomorphicForm_isRegularSemisimple_finComponent_glFin_centralScalar_mul_diagUnits2_of_ne_one
-import Theorems.Thm_AutomorphicForm_exists_isOrbitalIntegral_of_isRegularSemisimple_of_isLocalTestFn
-import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_infiniteAdeleRing_and_continuous_of_isRegularSemisimple_normString_of_hasCompactSupport
-import Theorems.Thm_Algebra_isReduced_tensorProduct_of_perfectField
-import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_and_continuous_of_isRegularSemisimple_normString_of_hasCompactSupport_of_isArtinianRing
-import Theorems.Thm_AutomorphicForm_isWeightedOrbitalIntegralOn_sum_mul_centralScalar_mul_and_measurable_of_diagonal
-import Theorems.Thm_AutomorphicForm_isLocalTestFn_sum_indicator_localIntegralSet_prod_mul_zpow_inv_mul
-import Theorems.Thm_NumberField_isOpen_range_idelicNorm
-import Theorems.Thm_AutomorphicForm_measurable_window_values_of_ne_one_of_prime
-import Theorems.Thm_AutomorphicForm_isSemiLocalTestFn_sum_indicator_semiLocalIntegralSet_word
-import Theorems.Thm_AutomorphicForm_areMatchingLocal_heckeWord_sum_coeff_univWord_mul_heckeWord_of_ramificationIdx_eq_one_of_prime
-import Theorems.Thm_AutomorphicForm_isLocalTestFn_indicator_scalar_mul_localIntegralSet_and_indicator_principalCongruence
-import Theorems.Thm_AutomorphicForm_twistedWeighted_eq_finrank_mul_weighted_indicator_of_unramified
-import Theorems.Thm_AutomorphicForm_twistedWeighted_eq_finrank_mul_weighted_heckeWord_of_unramified
-import Theorems.Thm_AutomorphicForm_finrank_mul_ratio_mul_weightedClassIntegral_add_mul_window_eq_zero_of_mem_sup_of_not_mem_range_of_prime
-import Theorems.Thm_AutomorphicForm_finrank_mul_ratio_mul_weightedClassIntegral_add_mul_window_eq_zero_of_ratio_not_mem_range_norm_of_prime
-import Theorems.Thm_AutomorphicForm_exists_mem_ratio_eq_or_eq_inv_and_ratio_ne_of_ne_of_classReps
-import Theorems.Thm_AutomorphicForm_isLocallyConstant_finprod_unitValue_and_integrable_window_product_of_ne_one_of_isLocalTestFn
-import Theorems.Thm_AutomorphicForm_exists_finset_forall_window_product_eq_zero_of_not_mem
-import Theorems.Thm_AutomorphicForm_exists_isNormOf_glArch_centralScalar_mul_diagUnits2_iff_inv_and_finComponent_iff_inv
-import Theorems.Thm_AutomorphicForm_window_values_inv_mul_unitsMap_eq_of_ne_one_of_prime
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TwistedGeometricRemainder
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Theorems.Thm_AutomorphicForm_exists_finset_forall_slope_eq_sum_twistedClassIntegral_and_intercept_eq_sum_weightedTwistedClassIntegral_haarQuotient_of_eq_affine
+public import Theorems.Thm_AutomorphicForm_exists_finset_forall_slope_eq_sum_classIntegral_and_intercept_eq_sum_weightedClassIntegral_of_hyperbolicTerm_eq_affine
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_exists_ideleChar_comp_idelicNorm_eq_of_unitsAct_invariant
+public import Theorems.Thm_AutomorphicForm_exists_finset_forall_apply_conj_centralScalar_mul_diagUnits2_eq_zero_of_hasCompactSupport
+public import Theorems.Thm_NumberField_exists_pos_forall_lintegral_comp_idelicNorm_haarQuotient_ker_eq_mul_setLIntegral_range
+public import Theorems.Thm_AutomorphicForm_forall_exists_isHaarMeasure_centralizer_globalPoints_integral_eq_mul_integral_prod_diagUnits2
+public import Theorems.Thm_AutomorphicForm_exists_integral_eq_mul_integral_mul_prod_integral_localHaar_of_isHaarMeasure
+public import Theorems.Thm_AutomorphicForm_exists_integral_baseChange_eq_mul_integral_mul_prod_integral_semiLocalHaar_of_isHaarMeasure
+public import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_adeleRing_of_isRegularSemisimple_normString
+public import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_pos_forall_integral_ker_idelicNorm_eq_mul_integral_haarQuotient_unitsAct_mul_inv
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_exists_isHaarMeasure_twistedCentralizer_integral_eq_mul_integral_prod_toTensorGL_diagUnits2
+public import Theorems.Thm_AutomorphicForm_continuous_injective_norm_pow_principal_range_eq_fixed_unitsMap_genuineBaseChange
+public import Theorems.Thm_AutomorphicForm_forall_integral_sigmaCentraliser_eq_mul_integral_prod_centralScalar_mul_baseChangeGL_diagUnits2_of_forall_lintegral_eq_idelesBaseChange
+public import Theorems.Thm_AutomorphicForm_exists_diagonal_classReps_and_normMap_injOn_of_pairwise_disjoint_sigmaClasses
+public import Theorems.Thm_AutomorphicForm_areMatchingLocal_indicator_semiLocalIntegralSet_of_ramificationIdx_eq_one_of_prime
+public import Theorems.Thm_AutomorphicForm_sum_mul_integral_haarQuotient_ker_idelicNorm_eq_slopeFactor_mul_sum_sum_mul_integral_of_forall_eq_mul_comp_idelicNorm
+public import Theorems.Thm_AutomorphicForm_areMatchingOn_and_central_adeleRing_of_areMatchingAt_of_prime_of_factorization
+public import Theorems.Thm_AutomorphicForm_exists_diagonal_normString_eq_toTensorGL_globalPoints_of_baseChangeGL_eq_globalPoints
+public import Theorems.Thm_NumberField_sum_apply_eq_zero_of_not_mem_principalIdeles_sup_range_idelicNorm_and_sum_apply_mul_idelicNorm_eq_card_mul
+public import Theorems.Thm_AutomorphicForm_centralEllipticConstant_eq_of_factorization_of_normFibre_of_exists_ne_zero
+public import Theorems.Thm_AutomorphicForm_exists_windingDatum_forall_heckeWord_mul_sum_slotFamilyCoeff_mul_sum_windowClassIntegral_eq_sum_satakeLaurent_mul_coeff
+public import Theorems.Thm_AutomorphicForm_exists_twistedTorusFamily_lift_centralScalar_mul_diagUnits2_coupled_massOne_restrictedProduct
+public import Theorems.Thm_AutomorphicForm_sum_slotFamilyCoeff_mul_prod_eq_prod_of_isOrbitalIntegral_heckeWord_of_isOrbitalIntegral_sum_coeff_univWord
+public import Theorems.Thm_AutomorphicForm_twistedWeightedClassIntegral_eq_finrank_mul_ratio_mul_weightedClassIntegral_add_mul_window_of_coupled_of_isSemiLocalFactorization
+public import Theorems.Thm_AutomorphicForm_sum_mul_integral_haarQuotient_ker_idelicNorm_weighted_eq_finrank_mul_slopeFactor_mul_sum_sum_add_window_of_forall_eq_add
+public import Theorems.Thm_AutomorphicForm_exists_eq_archHaarK_torusFamily_isOrbitalIntegral_centralScalar_mul_diagUnits2_of_isArchTestFactor_of_isLocalTestFn
+public import Theorems.Thm_AutomorphicForm_torusShell_const_eq_of_forall_lintegral_eq
+public import Theorems.Thm_AutomorphicForm_apply_det_heckeGen_pow_inertiaDeg_eq_apply_det_heckeGen_of_comp_idelicNorm_of_unramified
+public import Theorems.Thm_AutomorphicForm_baseChangeGL_toTensorGL_self
+public import Theorems.Thm_AutomorphicForm_isWeightedOrbitalIntegralOn_sum_mul_centralScalar_mul_and_measurable_of_diagonal
+public import Theorems.Thm_AutomorphicForm_measurable_window_values_of_ne_one_of_prime
+public import Theorems.Thm_AutomorphicForm_isSemiLocalTestFn_sum_indicator_semiLocalIntegralSet_word
+public import Theorems.Thm_AutomorphicForm_areMatchingLocal_heckeWord_sum_coeff_univWord_mul_heckeWord_of_ramificationIdx_eq_one_of_prime
+public import Theorems.Thm_AutomorphicForm_twistedWeighted_eq_finrank_mul_weighted_indicator_of_unramified
+public import Theorems.Thm_AutomorphicForm_twistedWeighted_eq_finrank_mul_weighted_heckeWord_of_unramified
+public import Theorems.Thm_AutomorphicForm_finrank_mul_ratio_mul_weightedClassIntegral_add_mul_window_eq_zero_of_mem_sup_of_not_mem_range_of_prime
+public import Theorems.Thm_AutomorphicForm_finrank_mul_ratio_mul_weightedClassIntegral_add_mul_window_eq_zero_of_ratio_not_mem_range_norm_of_prime
+public import Theorems.Thm_AutomorphicForm_exists_mem_ratio_eq_or_eq_inv_and_ratio_ne_of_ne_of_classReps
+public import Theorems.Thm_AutomorphicForm_isLocallyConstant_finprod_unitValue_and_integrable_window_product_of_ne_one_of_isLocalTestFn
+public import Theorems.Thm_AutomorphicForm_exists_finset_forall_window_product_eq_zero_of_not_mem
+public import Theorems.Thm_AutomorphicForm_exists_isNormOf_glArch_centralScalar_mul_diagUnits2_iff_inv_and_finComponent_iff_inv
+public import Theorems.Thm_AutomorphicForm_window_values_inv_mul_unitsMap_eq_of_ne_one_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_const_forall_exists_windingDatum_hyperbolicIntercept_sub_finrank_mul_const_mul_sum_eq_sum_satakeLaurent_mul_coeff_of_eq_affine_of_areMatchingArch_of_areMatchingLocal
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions LanglandsTunnell.P2.Artin.primeAbove_liesOver LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal LanglandsTunnell.P2.Artin.primeAbove_finite Deep.NTSupply.instNormalRayClassSubgroup LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN
 attribute [-instance] LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO
@@ -195,14 +169,14 @@ theorem exists_Lambda0 (K L : Type*) [Field K] [Field L] [Algebra K L] :
     obtain ⟨ha00, ha11⟩ := hnz a ha10
     obtain ⟨hb00, hb11⟩ := hnz b hb10
     refine ⟨?_, ?_, ka * kb, ?_⟩
-    · simp [Matrix.mul_apply, Fin.sum_univ_two, ha10, hb10]
-    · simp [Matrix.mul_apply, Fin.sum_univ_two, ha01, hb01]
+    · simp [Matrix.mul_apply, ha10, hb10]
+    · simp [Matrix.mul_apply, ha01, hb01]
     · have h00 : ((a * b : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 0 =
           (a : Matrix (Fin 2) (Fin 2) L) 0 0 * (b : Matrix (Fin 2) (Fin 2) L) 0 0 := by
-        simp [Matrix.mul_apply, Fin.sum_univ_two, ha01, hb10]
+        simp [Matrix.mul_apply, Fin.sum_univ_two, hb10]
       have h11 : ((a * b : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 1 =
           (a : Matrix (Fin 2) (Fin 2) L) 1 1 * (b : Matrix (Fin 2) (Fin 2) L) 1 1 := by
-        simp [Matrix.mul_apply, Fin.sum_univ_two, ha10, hb01]
+        simp [Matrix.mul_apply, Fin.sum_univ_two, hb01]
       rw [h00, h11, map_mul, hka, hkb]
       field_simp
   · refine ⟨by simp, by simp, 1, by simp⟩
@@ -218,7 +192,7 @@ theorem exists_Lambda0 (K L : Type*) [Field K] [Field L] [Algebra K L] :
     · rw [hinv, Matrix.inv_def, Matrix.adjugate_fin_two]; simp [ha10]
     · rw [hinv, Matrix.inv_def, Matrix.adjugate_fin_two]; simp [ha01]
     · rw [hinv, Matrix.inv_def, Matrix.adjugate_fin_two]
-      simp only [Matrix.smul_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      simp only [Matrix.smul_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_fin_one, Matrix.empty_val', smul_eq_mul, Ring.inverse_eq_inv']
       rw [map_inv₀, hka]
       have hd : (a : Matrix (Fin 2) (Fin 2) L).det ≠ 0 := by rw [hdet]; exact mul_ne_zero ha00 ha11
@@ -247,7 +221,7 @@ theorem isRegularSemisimple_map_of_diagonal {K A : Type*} [Field K] [CommRing A]
       4 * ((Matrix.GeneralLinearGroup.map f γ : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A).det =
       f (((γ : Matrix (Fin 2) (Fin 2) K) 0 0 - (γ : Matrix (Fin 2) (Fin 2) K) 1 1) ^ 2) := by
     simp only [Matrix.trace, Matrix.det_fin_two, Fin.sum_univ_two, Matrix.diag_apply, Matrix.GeneralLinearGroup.map_apply,
-      h10, h01, map_zero, mul_zero, sub_zero, map_pow, map_sub]
+      h10, h01, map_zero, mul_zero, map_pow, map_sub]
     ring
   rw [key]
   exact (IsUnit.pow 2 (isUnit_iff_ne_zero.mpr hdiff)).map f
@@ -342,7 +316,7 @@ theorem isRegularSemisimple_scalar_mul_diagUnits2_w47 {A : Type} [CommRing A] (z
       4 * ((Matrix.GeneralLinearGroup.scalar (Fin 2) z * diagUnits2 a b : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A).det =
       ((z : A) * ((a : A) - (b : A))) ^ 2 := by
     simp [Matrix.trace_fin_two, Matrix.det_fin_two, diagUnits2, Matrix.GeneralLinearGroup.scalar, Units.val_mul,
-      Matrix.mul_apply, Matrix.diagonal]
+      Matrix.mul_apply]
     ring
   rw [key]
   exact ((Units.isUnit z).mul h).pow 2
@@ -366,7 +340,7 @@ theorem isRegularSemisimple_glArch_centralScalar_mul_diagUnits2_w47 (K : Type) [
       (AutomorphicForm.centralScalar (𝓞 K) K z * diagUnits2 (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) u) 1)) := by
   rw [AutomorphicForm.glArch_centralScalar_mul_diagUnits2]
   refine isRegularSemisimple_scalar_mul_diagUnits2_w47 _ _ _ ?_
-  simpa [Units.coe_map, MonoidHom.coe_coe] using isUnit_adeleArch_algebraMap_sub_one_w47 K u hu
+  simpa [Units.coe_map] using isUnit_adeleArch_algebraMap_sub_one_w47 K u hu
 
 end H5ASMw47
 
@@ -378,7 +352,7 @@ theorem isRegularSemisimple_map_ringHom_w47 {A B : Type} [CommRing A] [CommRing 
   have key : ((Matrix.GeneralLinearGroup.map f g : GL (Fin 2) B) : Matrix (Fin 2) (Fin 2) B).trace ^ 2 -
       4 * ((Matrix.GeneralLinearGroup.map f g : GL (Fin 2) B) : Matrix (Fin 2) (Fin 2) B).det =
       f ((g : Matrix (Fin 2) (Fin 2) A).trace ^ 2 - 4 * (g : Matrix (Fin 2) (Fin 2) A).det) := by
-    simp [Matrix.trace_fin_two, Matrix.det_fin_two, map_sub, map_mul, map_pow, map_ofNat]
+    simp [Matrix.trace_fin_two, Matrix.det_fin_two, map_sub, map_mul, map_ofNat]
   rw [key]
   exact hg.map f
 theorem isRegularSemisimple_toTensorGL_w47 (K L : Type) [Field K] [Field L] [Algebra K L]
@@ -891,8 +865,8 @@ theorem solution
       (γ : Matrix (Fin 2) (Fin 2) K) 0 0 / (γ : Matrix (Fin 2) (Fin 2) K) 1 1 ≠ 1
   let γ₀ : GL (Fin 2) K := diagUnits2 (Units.mk0 (2 : K) two_ne_zero) 1
   have hγ₀ : goodK γ₀ := by
-    refine ⟨⟨by simp [γ₀, diagUnits2], by simp [γ₀, diagUnits2]⟩, ?_⟩
-    simp [γ₀, diagUnits2]
+    refine ⟨⟨by simp [γ₀], by simp [γ₀]⟩, ?_⟩
+    simp [γ₀]
   let repK : GL (Fin 2) K → {γ : GL (Fin 2) K // goodK γ} := fun γ => if h : goodK γ then ⟨γ, h⟩ else ⟨γ₀, hγ₀⟩
   have hrepK : ∀ γ, goodK γ → ((repK γ : {γ : GL (Fin 2) K // goodK γ}) : GL (Fin 2) K) = γ := by
     intro γ hγ
@@ -993,10 +967,10 @@ theorem solution
       Algebra.norm K ((t : Matrix (Fin 2) (Fin 2) L) 0 0 / (t : Matrix (Fin 2) (Fin 2) L) 1 1) ≠ 1
   let t₀ : GL (Fin 2) L := diagUnits2 (Units.mk0 (2 : L) two_ne_zero) 1
   have ht₀ : good t₀ := by
-    refine ⟨⟨by simp [t₀, diagUnits2], by simp [t₀, diagUnits2]⟩, ?_⟩
+    refine ⟨⟨by simp [t₀], by simp [t₀]⟩, ?_⟩
     have h2 : ((t₀ : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 0 / ((t₀ : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 1 =
         algebraMap K L 2 := by
-      simp [t₀, diagUnits2, map_ofNat]
+      simp [t₀, map_ofNat]
     rw [h2, Algebra.norm_algebraMap]
     have hℓ : 0 < Module.finrank K L := Module.finrank_pos
     intro h
@@ -1081,7 +1055,7 @@ theorem solution
   have hcτKv : cτK = cτ := rfl
   have hlamR : lam = (((κ₀ * (cN * cτ / (cH * 1)) * Cfib * (cL / cK)) / (κ₀K * (cτ / cHK) * Ξ.card) : ℝ) : ℂ) := by
     have hcc : ((c₀' : ℝ) : ℂ) = ((cL : ℝ) : ℂ) / ((cK : ℝ) : ℂ) := by rw [hc₀'v, Complex.ofReal_div]
-    simp only [lam, hcτKv, hcc]
+    simp only [lam, hcc]
     push_cast
     ring
   have CONST : (∃ S' : Finset (HeightOneSpectrum (𝓞 K)), SK ⊆ S' ∧
@@ -1509,7 +1483,7 @@ theorem solution
       refine Finset.sum_eq_zero fun m hm => ?_
       rw [(hffm m hm).2.2.1 h hbad, mul_zero]
     · intro g
-      simp only [F, Finset.mul_sum]
+      simp only [Finset.mul_sum]
       refine Finset.sum_congr rfl fun m hm => ?_
       rw [(hffm m hm).2.2.2 g]
       ring
@@ -1652,13 +1626,12 @@ theorem solution
 
   have hΔKrat : ∀ u : Kˣ, (u : K) ≠ 1 → ∃ t ∈ ΔK,
       (t : Matrix (Fin 2) (Fin 2) K) 0 0 / (t : Matrix (Fin 2) (Fin 2) K) 1 1 = (u : K) ∨
-      (t : Matrix (Fin 2) (Fin 2) K) 0 0 / (t : Matrix (Fin 2) (Fin 2) K) 1 1 = (u : K)⁻¹ := by
-    exact fun u hu => (AutomorphicForm.exists_mem_ratio_eq_or_eq_inv_and_ratio_ne_of_ne_of_classReps K hgenK ΔK hΔKd hΔKdisj hΔKcov).1 u hu
+      (t : Matrix (Fin 2) (Fin 2) K) 0 0 / (t : Matrix (Fin 2) (Fin 2) K) 1 1 = (u : K)⁻¹ := fun u hu => (AutomorphicForm.exists_mem_ratio_eq_or_eq_inv_and_ratio_ne_of_ne_of_classReps K hgenK ΔK hΔKd hΔKdisj hΔKcov).1 u hu
   let rep : Kˣ → Finset (GL (Fin 2) K) := fun u => if h : (u : K) ≠ 1 then {(hΔKrat u h).choose} else ∅
   have hrep : ∀ u : Kˣ, (↑(rep u) : Set (GL (Fin 2) K)) ⊆ ΔK := by
     intro u γ hγ
     by_cases h : (u : K) ≠ 1
-    · simp only [rep, dif_pos h, Finset.coe_singleton, Set.mem_singleton_iff] at hγ
+    · simp only [rep, dif_pos h, Finset.coe_singleton] at hγ
       rw [hγ]; exact (hΔKrat u h).choose_spec.1
     · simp only [rep, dif_neg h, Finset.coe_empty, Set.mem_empty_iff_false] at hγ
   let SK0 : Finset (GL (Fin 2) K) := ((Ξ ×ˢ SatakeCombination.slotIndex K L ws ks js T).biUnion (fun p => Δf p.1 p.2) ∪ Δφ.image nK) ∪ Uall.biUnion rep
@@ -1961,7 +1934,7 @@ theorem solution
     intro γ hγ
     have hg := goodK_of_mem γ (hSKf hγ)
     obtain ⟨h0, h1⟩ := H5ASMw47.det_diag_ne_w47 γ hg.1.1
-    simp only [uKg, dif_pos (div_ne_zero h0 h1), Units.val_mk0]
+    simp only [uKg, dif_pos (div_ne_zero h0 h1)]
     exact hg.2
   have FMEAS := AutomorphicForm.measurable_window_values_of_ne_one_of_prime
         K L σ.symm hgen hdeg νZK SK T hTdisj faK hfaK fSK hfSK φa hφa φS hφS hmatchA hmatchS fT hfT hmatchT' hunit F ffF hFUF

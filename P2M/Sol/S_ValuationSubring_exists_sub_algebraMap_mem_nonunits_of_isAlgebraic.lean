@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_sub_algebraMap_mem_nonunits_of_isAlgebraic
 
 set_option autoImplicit false
@@ -134,7 +140,7 @@ theorem exists_sub_algebraMap_mem_nonunits [Algebra.IsAlgebraic Ω Ω']
   have hr0 : r ≠ 0 := by
     intro h0
     have := congrArg (fun s : Polynomial K => s.coeff i₀) h0
-    simp only [hrcoeff, hi₀q, if_true, Polynomial.coeff_zero] at this
+    simp only [hrcoeff, hi₀q, Polynomial.coeff_zero] at this
     exact hci₀ this
 
   have hPOmap : PO.map O.subtype = q.map (algebraMap Ω Ω') := by

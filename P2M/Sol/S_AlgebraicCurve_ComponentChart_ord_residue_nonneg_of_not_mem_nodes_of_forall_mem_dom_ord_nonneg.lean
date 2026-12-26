@@ -1,10 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_ComponentChart_ord_residue_nonneg_of_not_mem_nodes_of_forall_mem_dom_ord_nonneg
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 open AlgebraicCurve IsLocalRing
 

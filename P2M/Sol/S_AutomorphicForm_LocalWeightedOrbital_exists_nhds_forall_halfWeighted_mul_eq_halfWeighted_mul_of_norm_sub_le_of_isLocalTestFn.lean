@@ -1,10 +1,13 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Theorems.Thm_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_LocalWeightedOrbital_exists_nhds_forall_halfWeighted_mul_eq_halfWeighted_mul_of_norm_sub_le_of_isLocalTestFn
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
@@ -24,7 +27,7 @@ variable (K : Type) [Field K] [NumberField K] (v : IsDedekindDomain.HeightOneSpe
 theorem scalar_mul_comm (u : (v.adicCompletion K)ˣ) (g : GL (Fin 2) (v.adicCompletion K)) :
     Matrix.GeneralLinearGroup.scalar (Fin 2) u * g = g * Matrix.GeneralLinearGroup.scalar (Fin 2) u := by
   refine Units.ext ?_
-  simp only [Matrix.GeneralLinearGroup.scalar, Units.val_mul, Units.coe_map, RingHom.toMonoidHom_eq_coe,
+  simp only [Units.val_mul, Units.coe_map, RingHom.toMonoidHom_eq_coe,
     MonoidHom.coe_coe, Matrix.scalar_apply]
   exact (Matrix.scalar_commute (u : (v.adicCompletion K)) (fun _ => Commute.all _ _) _).eq
 
@@ -39,10 +42,10 @@ theorem diag_mul_unipotent (a t a' t' : (v.adicCompletion K)ˣ) (x : (v.adicComp
   have ht' : (t' : (v.adicCompletion K)) ≠ 0 := t'.ne_zero
   simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, AutomorphicForm.unipotentGL2_coe,
     Matrix.GeneralLinearGroup.scalar, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe,
-    Units.val_inv_eq_inv_val, mul_inv, inv_inv, Units.val_one]
+    Units.val_inv_eq_inv_val, inv_inv, Units.val_one]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply, Matrix.one_apply] <;> field_simp <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply] <;> field_simp <;> ring
 
 theorem arg_eq (k : GL (Fin 2) (v.adicCompletion K)) (a t a' t' : (v.adicCompletion K)ˣ) (x : (v.adicCompletion K)) :
     AutomorphicForm.LocalWeightedOrbital.arg k a' (a' * t') x =
@@ -109,7 +112,7 @@ theorem solution
     intro φ ψ hφ hψ
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp only [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one, Matrix.head_fin_const] <;>
       first | exact continuous_const | exact Units.continuous_val.comp hφ | exact Units.continuous_val.comp hψ
   have hinvd : ∀ x y : (v.adicCompletion K)ˣ, (diagUnits2 x y)⁻¹ = diagUnits2 x⁻¹ y⁻¹ := fun x y => Units.ext rfl

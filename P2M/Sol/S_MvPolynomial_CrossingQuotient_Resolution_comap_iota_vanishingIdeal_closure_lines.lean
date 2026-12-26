@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Theorems.Thm_MvPolynomial_CrossingQuotient_exists_algEquiv_quotient_span_U_and_span_V_polynomial
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_exists_algEquiv_quotient_span_U_and_span_V_polynomial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_comap_iota_vanishingIdeal_closure_lines
 
 set_option autoImplicit false
@@ -198,7 +203,7 @@ theorem mem_chartLine_of_U_mem {i k : ℕ} (hk : k = i + 1) {y : chartScheme t} 
 
 theorem preimage_ι_compSet (i : Fin e) (k : ℕ) : (ι t e i) ⁻¹' compSet t e k = chartLine t i k := by
   ext y
-  simp only [compSet, Set.mem_preimage, Set.mem_union, Set.mem_iUnion, Set.mem_image]
+  simp only [compSet, Set.mem_preimage, Set.mem_union, Set.mem_iUnion]
   constructor
   · rintro (⟨j, hjk, z, hz, hzy⟩ | ⟨j, hjk, z, hz, hzy⟩)
     · replace hz := (mem_zeroLocus_singleton_iff t z _).mp hz

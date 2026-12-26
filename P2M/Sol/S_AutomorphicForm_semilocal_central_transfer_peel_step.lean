@@ -1,24 +1,15 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_integral_twistedConj_prod_mul_eq_mul_integral_integral_of_sigmaCentralizer
-import Theorems.Thm_AutomorphicForm_exists_prod_eq_and_coupled_of_coupled_prod
-import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
-import Theorems.Thm_AutomorphicForm_isInvInvariant_of_coupled_of_isInvInvariant
-import Theorems.Thm_AutomorphicForm_exists_isSigmaConjugate_scalar_of_coupled
-import Theorems.Thm_AutomorphicForm_integral_mul_eq_integral_mul_of_forall_integral_subgroup_mul_eq_one
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Constructions.Pi
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_integral_twistedConj_prod_mul_eq_mul_integral_integral_of_sigmaCentralizer
+public import Theorems.Thm_AutomorphicForm_exists_prod_eq_and_coupled_of_coupled_prod
+public import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
+public import Theorems.Thm_AutomorphicForm_isInvInvariant_of_coupled_of_isInvInvariant
+public import Theorems.Thm_AutomorphicForm_exists_isSigmaConjugate_scalar_of_coupled
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_semilocal_central_transfer_peel_step
 
 set_option autoImplicit false
@@ -336,7 +327,7 @@ theorem sigmaTensor_mul_apply (σ σ' : L ≃ₐ[K] L) (z : L ⊗[K] A) :
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.mul_apply]
+    simp [sigmaTensor, Algebra.TensorProduct.map_tmul]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -344,7 +335,7 @@ theorem sigmaTensor_one_apply (z : L ⊗[K] A) : sigmaTensor K L A 1 z = z := by
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.one_apply]
+    simp [sigmaTensor, AlgEquiv.one_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -535,7 +526,7 @@ theorem coe_toTensorGL (g : GL (Fin 2) A) :
     ((toTensorGL K L A g : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A))
       = (g : Matrix (Fin 2) (Fin 2) A).map (algebraMap A (L ⊗[K] A)) := by
   ext i j
-  simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply, TensorProduct.RightActions.algebraMap_eval]
+  simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply]
 
 theorem continuous_toTensorGL : Continuous (toTensorGL K L A) := by
   rw [Units.continuous_iff]
@@ -775,7 +766,7 @@ theorem exists_continuous_leftInverse_algebraMap_tensor :
     simpa using this
   let r₀ : L ⊗[K] A →ₗ[K] A := (TensorProduct.lid K A).toLinearMap ∘ₗ TensorProduct.map ℓ LinearMap.id
   have hr₀ : ∀ (x : L) (a : A), r₀ (x ⊗ₜ a) = ℓ x • a := fun x a => by
-    simp [r₀, TensorProduct.map_tmul, TensorProduct.lid_tmul]
+    simp [r₀, TensorProduct.map_tmul]
 
   let r : L ⊗[K] A →ₗ[A] A :=
     { toFun := r₀
@@ -825,7 +816,7 @@ theorem isClosedEmbedding_toTensorGL : IsClosedEmbedding (toTensorGL K L A) := b
       (Prod.map mapM (fun z : (Matrix (Fin 2) (Fin 2) A)ᵐᵒᵖ => MulOpposite.op (mapM (MulOpposite.unop z)))) ∘
         (Units.embedProduct (Matrix (Fin 2) (Fin 2) A)) := by
     funext g
-    simp only [Function.comp_apply, Units.embedProduct_apply, Prod.map_apply, MulOpposite.unop_op]
+    simp only [Function.comp_apply, Units.embedProduct_apply, Prod.map_apply]
     refine Prod.ext ?_ ?_
     · exact Carriers.CentralizerEmbedding.coe_toTensorGL K L A g
     · simp only
@@ -1939,7 +1930,7 @@ theorem exists_contDiff_one_of_isCompact {K : Set E} (hK : IsCompact K) :
     have hxU : x ∉ U := fun h => hx (subset_closure h)
     have : f x = 0 := by
       have : x ∉ Function.support f := hfsupp.symm ▸ hxU
-      simpa [Function.mem_support] using this
+      simpa using this
     simp [this, Real.smoothTransition.zero_of_nonpos (le_refl 0)]
   · intro x hx
     apply Real.smoothTransition.one_of_one_le
@@ -2216,7 +2207,7 @@ theorem exists_haarRatio (μ : @Measure (G₁ × G₂) (borel (G₁ × G₂))) (
   have hμeq : μ = c • μ₁.prod μ₂ := Measure.isMulLeftInvariant_eq_smul μ (μ₁.prod μ₂)
   refine ⟨c, Measure.haarScalarFactor_pos_of_isHaarMeasure μ (μ₁.prod μ₂), fun g hg hgc => ?_⟩
   rw [hμeq, integral_smul_nnreal_measure, integral_prod _ (hg.integrable_of_hasCompactSupport hgc)]
-  simp only [NNReal.smul_def, Complex.real_smul, smul_eq_mul]
+  simp only [NNReal.smul_def, Complex.real_smul]
 
 end HaarRatio
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_peel_step.S30SemilocalCent"
@@ -2677,7 +2668,7 @@ theorem isMulCommutative_sigmaCentralizer_η'_of_regular (δ' : ∀ j : {j // j 
   have hc := (isMulCommutative_twistedCentralizer_of_regular K L σ A j (δ' j) (hδ' j)).is_comm.comm
     (⟨x.1 j, hx⟩ : sigmaCentralizer (θfam K L σ A (j : ι)) (δ' j)) ⟨y.1 j, hy⟩
   have := congrArg Subtype.val hc
-  simpa using this
+  exact this
 
 theorem isInvInvariant_of_regular_head (δ₀ : Hi K L A i₀) (hδ₀ : IsRegularSemisimple (normString K L (A i₀) σ δ₀))
     (τ : @Measure (sigmaCentralizer (θfam K L σ A i₀) δ₀) (borel _)) (hτ : @Measure.IsHaarMeasure _ _ _ (borel _) τ) :
@@ -3653,7 +3644,7 @@ theorem step_ONE
       beta_reduce
       rw [← integral_mul_const]
       refine integral_congr_ae (Filter.Eventually.of_forall fun x₁ => ?_)
-      simp only [hkL]
+      simp only
       ring
     · exact Filter.Eventually.of_forall fun p => by
         obtain ⟨a, b⟩ := p
@@ -3670,7 +3661,7 @@ theorem step_ONE
       rw [mul_assoc, ← integral_mul_const]
       congr 1
       refine integral_congr_ae (Filter.Eventually.of_forall fun x₁ => ?_)
-      simp only [hkK]
+      simp only
       ring
     · exact Filter.Eventually.of_forall fun p => by
         obtain ⟨a, b⟩ := p
@@ -4555,7 +4546,7 @@ theorem solution
     obtain ⟨i₀⟩ := hne
     let ι' : Type := {j : ι // j ≠ i₀}
     have hlt : Fintype.card ι' < Fintype.card ι := by
-      simp only [ι', Fintype.card_subtype_compl, Fintype.card_unique]
+      simp only [ι', Fintype.card_subtype_compl]
       exact Nat.sub_lt hpos Nat.one_pos
     have ih' := ih (κ := ι') (fun j => A j) (fun j => X j) (fun j => Y j) (fun j => εK j) (fun j => hεK j)
       (fun j => εL j) (fun j => hεL j) (fun j => c j) (fun j => μ j) (fun j => hμ j) (fun j => hμr j)

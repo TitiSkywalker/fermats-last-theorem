@@ -1,29 +1,26 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import Definitions.Def_AlgebraicCurve_GluedPic0SliceOps
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_CharacterLatticePairings
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_AddMonoidHom_finite_setOf_pushPull_eq_zero
-import Theorems.Thm_ModularCurve_finite_setOf_diamond_qExpFrobeniusPushforwardModL_sq_eq_self
-import Theorems.Thm_ModularCurve_finite_setOf_diamondInv_frobeniusInvSmul_sq_eq_self
-import Theorems.Thm_ModularCurve_qExpFrobeniusPushforwardModL_ofAlgAut_diamondActionModL_smul
-import Theorems.Thm_ModularCurve_diamondActionModL_gammaLift_mul_and_eq_one_of_mem_and_ofAlgAut_smul
-import Theorems.Thm_ValuationSubring_exists_pow_pow_eq_self_residueField_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_AlgebraicCurve_GluedPic0SliceOps
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Theorems.Thm_AddMonoidHom_finite_setOf_pushPull_eq_zero
+public import Theorems.Thm_ModularCurve_finite_setOf_diamond_qExpFrobeniusPushforwardModL_sq_eq_self
+public import Theorems.Thm_ModularCurve_finite_setOf_diamondInv_frobeniusInvSmul_sq_eq_self
+public import Theorems.Thm_ModularCurve_diamondActionModL_gammaLift_mul_and_eq_one_of_mem_and_ofAlgAut_smul
+public import Theorems.Thm_ValuationSubring_exists_pow_pow_eq_self_residueField_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_exists_nsmul_eq_zero_of_forall_degPts_pull_add_pull_eq_zero
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub
 attribute [-instance] AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulNat AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instZero TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsLocallyInjectiveFunUliftYonedaGluedToSheaf AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsLocallySurjectiveFunUliftYonedaGluedToSheafOfIsLocallySurjectiveZariskiTopologyDescFunctorOppositeType AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsOpenImmersionToGlued AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsIsoSheafZariskiTopologyTypeUliftYonedaGluedToSheaf AlgebraicGeometry.RelPicard.instIsOpenImmersionToGlued PresheafOfModules.ExteriorPower.instModulePresheafAb AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero AlgebraicGeometry.FGSubalgebra.instIsDirectedLe AlgebraicGeometry.FGSubalgebra.instQuasiSeparatedSpaceCarrierCarrierCommRingCatObjOppositeSchemeSpecDiagram AlgebraicGeometry.FGSubalgebra.instIsCofilteredOpposite
@@ -59,7 +56,7 @@ theorem comp_eq_id_of_comp_eq_id {K : Type u} [Field K] (ψ : Ω →+* K) (φ : 
   ext c
   apply φ.injective
   have := congrArg (fun r => r (φ c)) h
-  simpa using this
+  exact this
 
 theorem section_ext {σ σ' : Spec (CommRingCat.of Ω) ⟶ W} (hσ : σ ≫ f = 𝟙 _) (hσ' : σ' ≫ f = 𝟙 _)
     (h : σ.base (IsLocalRing.closedPoint Ω) = σ'.base (IsLocalRing.closedPoint Ω)) : σ = σ' := by
@@ -92,7 +89,7 @@ theorem section_ext {σ σ' : Spec (CommRingCat.of Ω) ⟶ W} (hσ : σ ≫ f = 
     rw [← hψ, ← Spec.map_comp] at hχ
     have h1 : ψ ≫ χ = 𝟙 _ := Spec.map_injective (by rw [hχ, Spec.map_id])
     have := congrArg (fun m => (m : CommRingCat.of Ω ⟶ CommRingCat.of Ω).hom) h1
-    simpa using this
+    exact this
   have hφ : φ.hom.comp ψ.hom = RingHom.id Ω := hret φ (by rw [← Category.assoc, ← hσe]; exact hσ)
   have hφ' : φ'.hom.comp ψ.hom = RingHom.id Ω := hret φ' (by rw [← Category.assoc, ← hσe']; exact hσ')
   have e1 := comp_eq_id_of_comp_eq_id ψ.hom φ.hom hφ
@@ -102,10 +99,10 @@ theorem section_ext {σ σ' : Spec (CommRingCat.of Ω) ⟶ W} (hσ : σ ≫ f = 
 
     have h3 : ψ.hom (φ'.hom c) = c := by
       have := congrArg (fun r => r c) e2
-      simpa using this
+      exact this
     have h4 : φ.hom (ψ.hom (φ'.hom c)) = φ'.hom c := by
       have := congrArg (fun r => r (φ'.hom c)) hφ
-      simpa using this
+      exact this
     rw [h3] at h4
     exact h4
   rw [hσe, hσe', hφφ]
@@ -744,7 +741,7 @@ theorem finite_specialPoints_kernelScheme [NeZero (M / p)] (hA' : A.LiesOverPrim
     rw [c0.2, c1.2, ← hF, ← hF, hFV, ← dia_apply, ← dia_apply, hδiδ] at r1
     refine ⟨?_, ?_⟩
     · rw [add_nsmul, one_nsmul]
-      simpa only [add_assoc] using r0
+      simpa only using r0
     · rw [add_nsmul, one_nsmul, add_comm (Λ.ptsSp.symm (PPprimeKernelScheme.sndPt z.1 z.2))
         (p • Λ.ptsSp.symm (PPprimeKernelScheme.sndPt z.1 z.2))]
       simpa only [add_assoc] using r1
@@ -941,5 +938,5 @@ theorem solution
     exact h2
   have h1 := congrArg Prod.fst h'
   have h2 := congrArg Prod.snd h'
-  simp only [Prod.smul_fst, Prod.smul_snd, Prod.fst_zero, Prod.snd_zero] at h1 h2
+  simp only [Prod.smul_fst, Prod.smul_snd, Prod.snd_zero] at h1 h2
   exact ⟨h1, h2⟩

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Submodule_natCard_quotient_pow_smul_top_linear_of_finite_quotient
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Submodule_natCard_quotient_pow_smul_top_linear_of_finite_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Submodule.natCard_quotient_pow_smul_top_linear_of_finite_quotient
     (R : Type*) [CommRing R] [IsNoetherianRing R] (q : ℕ) [Fact q.Prime]

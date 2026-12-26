@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_WeierstrassCurve_VeluQuotientMap
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_veluQuotient_descent_of_smul_mem_zmultiples
 
 p2m_open "WeierstrassCurve P2MW.S_WeierstrassCurve_exists_veluQuotient_descent_of_smul_mem_zmultiples.WeierstrassCurve WeierstrassCurve.Affine"
@@ -283,7 +289,7 @@ lemma veluW_eq_of_equation {x y : F} (h : W.toAffine.Equation x y) :
         + x * (6 * x ^ 2 + W.b₂ * x + W.b₄) := by
   rw [veluW, veluT_eq, veluU_eq_Ψ₂Sq_eval W h]
   congr 1
-  simp only [Ψ₂Sq, b₂, b₄, b₆, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow,
+  simp only [Ψ₂Sq, b₄, b₆, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow,
     Polynomial.eval_C, Polynomial.eval_X]
 
 variable [DecidableEq F] (S : Finset (F × F))

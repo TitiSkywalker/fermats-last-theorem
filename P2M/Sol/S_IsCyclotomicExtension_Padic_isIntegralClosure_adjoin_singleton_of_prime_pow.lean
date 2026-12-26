@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsCyclotomicExtension_Padic_isIntegralClosure_adjoin_singleton_of_prime_pow
 
 set_option autoImplicit false
@@ -72,7 +78,7 @@ lemma irreducible_cyclotomic (k : ℕ) : Irreducible (cyclotomic (p ^ (k + 1)) �
 
   have hcomp : (algEquivAevalXAddC (1 : ℚ_[p])) (cyclotomic (p ^ (k + 1)) ℚ_[p]) =
       (cyclotomic (p ^ (k + 1)) ℚ_[p]).comp (X + 1) := by
-    simp [algEquivAevalXAddC, comp_eq_aeval]
+    simp [comp_eq_aeval]
   rw [← hcomp] at hirrQ
   exact (MulEquiv.irreducible_iff (algEquivAevalXAddC (1 : ℚ_[p])).toMulEquiv).mp hirrQ
 
@@ -134,7 +140,7 @@ theorem mem_adjoin_of_isIntegral (k : ℕ) [hcycl : IsCyclotomicExtension {p ^ k
 
   cases k with
   | zero =>
-    haveI : IsCyclotomicExtension {1} ℚ_[p] K := by simpa using hcycl
+    haveI : IsCyclotomicExtension {1} ℚ_[p] K := hcycl
     have hx : x ∈ (⊥ : Subalgebra ℚ_[p] K) := by
       rw [IsCyclotomicExtension.singleton_one ℚ_[p] K]
       exact Algebra.mem_top

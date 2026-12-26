@@ -1,8 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import P2M.Util
-import P2M.Sol.S_GoodReductionJacobian_BareDeformation_appTop_eq_add_mul_sub_of_slices
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import P2M.Util
+public import P2M.Sol.S_GoodReductionJacobian_BareDeformation_appTop_eq_add_mul_sub_of_slices
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] PresheafOfModules.ExteriorPower.instModulePresheafAb
 attribute [-simp] AlgebraicGeometry.Scheme.Hom.kaehlerPresheaf_obj PresheafOfModules.exteriorPower_map_ιMulti PresheafOfModules.ExteriorPower.appₗ_apply AlgebraicGeometry.Scheme.Modules.exteriorPower_obj
 

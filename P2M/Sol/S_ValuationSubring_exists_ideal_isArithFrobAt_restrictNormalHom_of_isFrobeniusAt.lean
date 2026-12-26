@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_TaylorWiles_Primes
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_TaylorWiles_Primes
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_ideal_isArithFrobAt_restrictNormalHom_of_isFrobeniusAt
 
 set_option autoImplicit false
@@ -49,7 +55,7 @@ theorem algebraMap_ringOfIntegers_mem (x : 𝓞 F) :
   have hint : IsIntegral ℤ (algebraMap F L (algebraMap (𝓞 F) F x)) :=
     (RingOfIntegers.isIntegral_coe x).map ((algebraMap F L).toIntAlgHom)
   haveI : IsScalarTower ℤ A L := IsScalarTower.of_algebraMap_eq fun n => by
-    simp only [algebraMap_int_eq, eq_intCast, map_intCast]
+    simp only [eq_intCast, map_intCast]
   have hintA : IsIntegral A (algebraMap F L (algebraMap (𝓞 F) F x)) := hint.tower_top
   obtain ⟨a, ha⟩ := IsIntegrallyClosed.isIntegral_iff.mp hintA
   exact ha ▸ a.2

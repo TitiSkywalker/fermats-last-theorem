@@ -1,9 +1,15 @@
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_M4aHerbrand_GenuineBeta
-import P2M.Util
-import P2M.Sol.S_NumberField_TateGlobal_exists_hasConductorExponentAt_localChar_comp_genuineBeta_le
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_M4aHerbrand_GenuineBeta
+public import P2M.Util
+public import P2M.Sol.S_NumberField_TateGlobal_exists_hasConductorExponentAt_localChar_comp_genuineBeta_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

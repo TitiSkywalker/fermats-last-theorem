@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_CuspForm_QCoeffLinear
-import Theorems.Thm_CuspForm_exists_addMonoidHom_intLattice_qCoeff_saturated
-import Theorems.Thm_CuspForm_intLattice_free_and_finite
-import Theorems.Thm_CuspForm_hasIntegralStructure_of_two_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_CuspForm_QCoeffLinear
+public import Theorems.Thm_CuspForm_exists_addMonoidHom_intLattice_qCoeff_saturated
+public import Theorems.Thm_CuspForm_intLattice_free_and_finite
+public import Theorems.Thm_CuspForm_hasIntegralStructure_of_two_le
+import all Mathlib.Data.Complex.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_addMonoidHom_baseChange_intLattice_qExpansion_injective_of_ratLocalizedAt
 attribute [-instance] CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree HeckeEis.instFiniteProjLineCusps ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par HeckeEis.instFiniteIndexHeckeUpper FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange
 attribute [-instance] ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.Gamma0Pair.isElliptic AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.instIsScalarTowerJAdjoin ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.numberField_of_finiteDimensional AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap
@@ -55,7 +61,7 @@ theorem eq_of_forall_qCoeff_eq {N : ℕ} {k : ℤ} (F G : CuspForm (CongruenceSu
     (UpperHalfPlane.qExpansion_eq_zero_iff one_pos
       (SlashInvariantFormClass.periodic_comp_ofComplex (F - G) hper)
       (ModularFormClass.holo (F - G)) (ModularFormClass.bdd_at_infty (F - G))).mp h0
-  have : F - G = 0 := DFunLike.ext _ _ fun z => by simpa using congrFun h1 z
+  have : F - G = 0 := DFunLike.ext _ _ fun z => congrFun h1 z
   exact sub_eq_zero.mp this
 
 variable (p : ℕ)
@@ -165,7 +171,7 @@ theorem E_injective (N : ℕ) [NeZero N] : Function.Injective (E p N) := by
     apply hainj
     rw [map_sum, map_zero]
     funext n
-    simp only [Finset.sum_apply, map_zsmul, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
+    simp only [Finset.sum_apply, map_zsmul, Pi.smul_apply, smul_eq_mul]
     have : ((∑ i, m i * a (b i) n : ℤ) : ℚ) = 0 := by
       push_cast
       simp only [hm, mul_assoc]
@@ -205,7 +211,7 @@ theorem exists_preimage (N : ℕ) [NeZero N] [hp : Fact p.Prime] (ι₀ : Algebr
       have hs' : s = ∑ i, (b.repr ⟨s, hs⟩ i : ℤ) • (b i : CuspForm (CongruenceSubgroup.Gamma0 N) 2) := by
         have h := congrArg Subtype.val this
         rw [Submodule.coe_sum] at h
-        simp only [SetLike.val_smul] at h
+        simp only at h
         exact h
       rw [hs']
       refine Submodule.sum_mem _ fun i _ => ?_
@@ -220,7 +226,7 @@ theorem exists_preimage (N : ℕ) [NeZero N] [hp : Fact p.Prime] (ι₀ : Algebr
     (LinearMap.ker_eq_bot.mpr (algebraMap ℚ ℂ).injective)
   have hπq : ∀ q : ℚ, π (q : ℂ) = q := fun q => by
     have := LinearMap.congr_fun hπ q
-    simpa using this
+    exact this
   have hπmul : ∀ (z : ℂ) (q : ℚ), π (z * q) = π z * q := fun z q => by
     rw [mul_comm z, show (q : ℂ) * z = q • z from rfl, map_smul, smul_eq_mul, mul_comm]
 
@@ -246,7 +252,7 @@ theorem exists_preimage (N : ℕ) [NeZero N] [hp : Fact p.Prime] (ι₀ : Algebr
     intro n
     show CuspForm.qCoeffLinear N 2 n F' = ModularFormClass.qCoeff (⇑F) n
     rw [hr' n, hF', map_sum]
-    simp only [map_smul, smul_eq_mul]
+    simp only [map_smul]
     have h2 : ∀ i, CuspForm.qCoeffLinear N 2 n (b i : CuspForm (CongruenceSubgroup.Gamma0 N) 2) = ((a (b i) n : ℚ) : ℂ) :=
       fun i => by
         rw [show CuspForm.qCoeffLinear N 2 n (b i : CuspForm (CongruenceSubgroup.Gamma0 N) 2) =

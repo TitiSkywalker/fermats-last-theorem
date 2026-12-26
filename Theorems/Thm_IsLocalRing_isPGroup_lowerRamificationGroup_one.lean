@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroup
-import P2M.Util
-import P2M.Sol.S_IsLocalRing_isPGroup_lowerRamificationGroup_one
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroup
+public import P2M.Util
+public import P2M.Sol.S_IsLocalRing_isPGroup_lowerRamificationGroup_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem IsLocalRing.isPGroup_lowerRamificationGroup_one
     {R : Type*} [CommRing R] [IsLocalRing R]

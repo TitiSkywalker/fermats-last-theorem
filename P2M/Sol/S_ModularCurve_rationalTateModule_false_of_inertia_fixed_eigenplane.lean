@@ -1,21 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronTorsionSheafV4
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_JZeroTateModule
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_ModularCurve_JZeroTorsionFinite
-import Definitions.Def_ModularCurve_EichlerShimuraData
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_eigenPlane_det_congruent_cyclotomic_of_frobenius_det
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_three_of_pow_four_eq_one
-import Theorems.Thm_ModularCurve_JZero_exists_finiteDimensional_fixingSubgroup_smul_eq
-import Theorems.Thm_ModularCurve_jZeroTorsionFinite
-import Theorems.Thm_PadicInt_exists_completeDVR_finiteResidueField_isFractionRing_of_finiteDimensional
-import Theorems.Thm_TensorProduct_mulMap_injOn_and_surjOn_diagonal_of_isSeparable
-import Theorems.Thm_exists_residueField_of_isMaximal_of_finiteDimensional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronTorsionSheafV4
+public import Definitions.Def_EllipticCurve_TateModule
+public import Definitions.Def_ModularCurve_JZeroTateModule
+public import Definitions.Def_ModularCurve_JZeroTorsionFinite
+public import Definitions.Def_ModularCurve_EichlerShimuraData
+public import Theorems.Thm_eigenPlane_det_congruent_cyclotomic_of_frobenius_det
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_three_of_pow_four_eq_one
+public import Theorems.Thm_ModularCurve_JZero_exists_finiteDimensional_fixingSubgroup_smul_eq
+public import Theorems.Thm_ModularCurve_jZeroTorsionFinite
+public import Theorems.Thm_PadicInt_exists_completeDVR_finiteResidueField_isFractionRing_of_finiteDimensional
+public import Theorems.Thm_TensorProduct_mulMap_injOn_and_surjOn_diagonal_of_isSeparable
+public import Theorems.Thm_exists_residueField_of_isMaximal_of_finiteDimensional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_rationalTateModule_false_of_inertia_fixed_eigenplane
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.CellDissection.fintypeV AlgebraicCurve.CellDissection.fintypeC AlgebraicCurve.CellDissection.fintypeE
 attribute [-instance] AlgebraicCurve.CellDissection.decEqV AlgebraicCurve.CellDissection.decEqC AlgebraicCurve.CellDissection.decEqE ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.PhiGen.instNeZeroPhiGenCosetA CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
@@ -352,7 +353,7 @@ theorem mulMap_baseChange (g : P →ₗ[K] P) (w : K ⊗[F] P) :
     mulMap F K P ((g.restrictScalars F).baseChange K w) = g (mulMap F K P w) := by
   induction w using TensorProduct.induction_on with
   | zero => simp
-  | add u v hu hv => simp [map_add, hu, hv]
+  | add u v hu hv => simp [hu, hv]
   | tmul a v => rw [LinearMap.baseChange_tmul, mulMap_tmul, mulMap_tmul]; simp
 
 end TensorProduct.DiagEigen
@@ -664,13 +665,13 @@ theorem false_of_inertia_trivial_on_plane
     (fun σ x y h b => rhoMES_tmul p O σ x y h b) (rhoMES_isAdicContinuous p O h2) W hW2 hW hfrobdet
   obtain ⟨σ₀, hσ₀, hζ⟩ :=
     ValuationSubring.exists_mem_inertiaSubgroupIn_apply_eq_pow_three_of_pow_four_eq_one B hB
-  obtain ⟨d, hd, hd3⟩ := H σ₀ 2 3 (fun μ hμ => hζ μ (by simpa using hμ))
+  obtain ⟨d, hd, hd3⟩ := H σ₀ 2 3 (fun μ hμ => hζ μ (hμ))
 
   have hid : ((rhoMES p O σ₀).baseChange K).restrict (hW σ₀) = LinearMap.id := by
     apply LinearMap.ext
     rintro ⟨w, hw⟩
     apply Subtype.ext
-    simp only [LinearMap.coe_restrict_apply, LinearMap.id_coe, id_eq]
+    simp only [LinearMap.coe_restrict_apply, LinearMap.id_coe]
     exact hfix σ₀ hσ₀ w hw
   rw [hid, LinearMap.det_id] at hd
   have hd1 : d = 1 := IsFractionRing.injective O K (by rw [hd, map_one])
@@ -790,7 +791,7 @@ theorem l5_main (p : ℕ) [Fact p.Prime]
       refine LinearMap.ext fun w => ?_
       obtain ⟨u, rfl⟩ := Ψ.surjective w
       apply Subtype.ext
-      simp only [LinearMap.coe_restrict_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
         LinearEquiv.symm_apply_apply]
       exact hΨ u
     exact (congrArg (@LinearMap.det (↥(Wplane p O K j)) _ K _ _) hR).trans
@@ -811,7 +812,7 @@ theorem l5_main (p : ℕ) [Fact p.Prime]
       show j _ = j u
       congr 1
       funext i
-      fin_cases i <;> simp [M1, Fin.sum_univ_two]
+      fin_cases i <;> simp [M1]
     obtain ⟨e, he, rfl⟩ := (mem_Wplane_iff p O K j).mp hw
     rw [((Wplane_stable p O K j σ LinearMap.id hid) _ hw).2 e he rfl]
     simp

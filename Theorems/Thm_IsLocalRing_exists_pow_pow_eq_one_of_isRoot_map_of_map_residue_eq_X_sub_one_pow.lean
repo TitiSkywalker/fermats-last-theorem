@@ -1,9 +1,15 @@
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.Algebra.CharP.Defs
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.Polynomial.Degree.Defs
-import P2M.Util
-import P2M.Sol.S_IsLocalRing_exists_pow_pow_eq_one_of_isRoot_map_of_map_residue_eq_X_sub_one_pow
+module
+public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
+public import Mathlib.Algebra.CharP.Defs
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Algebra.Polynomial.Degree.Defs
+public import P2M.Util
+public import P2M.Sol.S_IsLocalRing_exists_pow_pow_eq_one_of_isRoot_map_of_map_residue_eq_X_sub_one_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

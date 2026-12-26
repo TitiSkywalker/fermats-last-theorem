@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_fixedPoints_frobenius_levels
 
 set_option autoImplicit false
@@ -326,7 +332,7 @@ theorem existsUnique_coeffs (k : ℕ) (hk : 0 < k) (ζ : T) (σ : T ≃ₐ[R] T)
       V.mulVec (fun i => algebraMap R T (c i)) = vec := by
     intro c hc
     funext j
-    simp only [hvec, Matrix.mulVec, dotProduct, hV, Matrix.vandermonde_apply]
+    simp only [hvec, Matrix.mulVec, hV, Matrix.vandermonde_apply]
     rw [hc, map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [map_smul, map_pow, Algebra.smul_def, mul_comm]
@@ -347,7 +353,7 @@ theorem existsUnique_coeffs (k : ℕ) (hk : 0 < k) (ζ : T) (σ : T ≃ₐ[R] T)
     have h1 : V.mulVec (fun i => σ (c' i)) = V.mulVec c' := by
       funext j
       rw [hVc']
-      simp only [Matrix.mulVec, dotProduct, hV, Matrix.vandermonde_apply, hvec]
+      simp only [dotProduct, hV, Matrix.vandermonde_apply, hvec]
       have h2 := congrArg σ (hrow ((j : ℕ) + (k - 1)))
       rw [map_sum] at h2
       simp only [map_mul, map_pow] at h2
@@ -396,7 +402,7 @@ theorem exists_galois_equiv (k : ℕ) (ζ : T) (σ : T ≃ₐ[R] T)
     conv_lhs => rw [hw]
     rw [map_sum]
     funext j
-    simp only [Finset.sum_apply, he₀, Matrix.mulVec, dotProduct, hV, Matrix.vandermonde_apply, map_pow]
+    simp only [Finset.sum_apply, he₀, Matrix.mulVec, hV, Matrix.vandermonde_apply, map_pow]
     refine Finset.sum_congr rfl fun i _ => mul_comm _ _
   have hbij : Function.Bijective e₀ := by
     have h1 : (e₀ : T ⊗[R] T → (Fin k → T)) = (fun c => V.mulVec c) ∘ (fun w => (fun i => bB.repr w i)) :=
@@ -418,7 +424,7 @@ abbrev Lev (F : S ≃ₐ[R] S) (k : ℕ) : Subalgebra R S :=
   AlgHom.equalizer ((F ^ k : S ≃ₐ[R] S) : S →ₐ[R] S) (AlgHom.id R S)
 
 theorem mem_Lev {F : S ≃ₐ[R] S} {k : ℕ} {x : S} : x ∈ Lev F k ↔ (F ^ k) x = x := by
-  simp [AlgHom.mem_equalizer]
+  simp
 
 theorem pow_mul_apply_of_fixed (F : S ≃ₐ[R] S) (k l : ℕ) (x : S) (h : (F ^ k) x = x) :
     (F ^ (k * l)) x = x := by
@@ -489,7 +495,7 @@ theorem algebraMap_lev_injective (F : S ≃ₐ[R] S) (k : ℕ) (hinj : Function.
   intro a b h
   apply hinj
   have := congrArg (fun t : Lev F k => (t : S)) h
-  simpa using this
+  exact this
 
 end Levels
 

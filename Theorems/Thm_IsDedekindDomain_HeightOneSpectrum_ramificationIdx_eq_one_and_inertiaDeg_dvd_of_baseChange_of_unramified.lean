@@ -1,6 +1,12 @@
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import P2M.Util
-import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_ramificationIdx_eq_one_and_inertiaDeg_dvd_of_baseChange_of_unramified
+module
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import P2M.Util
+public import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_ramificationIdx_eq_one_and_inertiaDeg_dvd_of_baseChange_of_unramified
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

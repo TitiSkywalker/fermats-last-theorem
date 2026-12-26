@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isIsotypicCuspFormAt_hasArchCharacterAt_whittakerCoefficient_eq_of_whittakerCoefficient_mul_archIncl_eq
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -54,20 +59,20 @@ theorem rot_two_pi (θ : ℝ) : rot (θ + 2 * Real.pi) = rot θ := by
 theorem rot_mem (θ : ℝ) : rot θ ∈ rowIsometrySubgroup₀ ℝ := by
   have hdet : ((rot θ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
     rw [rot_coe, Matrix.det_fin_two_of]
-    nlinarith [Real.sin_sq_add_cos_sq θ]
+    linarith [Real.sin_sq_add_cos_sq θ]
   rw [mem_rowIsometrySubgroup₀_iff]
   refine ⟨hdet, ?_, ?_⟩
   · rw [hdet, norm_one]
   · intro x y
     simp only [rot_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
+      Matrix.empty_val', Real.norm_eq_abs, sq_abs]
     nlinarith [Real.sin_sq_add_cos_sq θ]
 
 theorem continuous_rot : Continuous rot := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [rot_coe] <;> fun_prop
+      simp <;> fun_prop
   · have h : ∀ θ, ((rot θ)⁻¹ : GL (Fin 2) ℝ) = rot (-θ) := fun θ => by
       rw [eq_comm, ← mul_eq_one_iff_eq_inv, ← rot_add, neg_add_cancel, rot_zero]
     simp_rw [h]
@@ -320,12 +325,12 @@ open NumberField.AdelicHaar
 theorem continuous_unipotentGL2 : Continuous fun x : AdeleRing (𝓞 F) F => (unipotentGL2 x : AdelicGL2 (𝓞 F) F) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · have : ∀ x : AdeleRing (𝓞 F) F, ((unipotentGL2 x)⁻¹ : AdelicGL2 (𝓞 F) F) = unipotentGL2 (-x) := fun x => by
       rw [eq_comm, ← mul_eq_one_iff_eq_inv, ← unipotentGL2_add, neg_add_cancel, unipotentGL2_zero]
     simp_rw [this]
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
 
 theorem integral_proj_mul_eq {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : Continuous φ)
     {β : AdeleRing (𝓞 F) F → ℂ} (hβ : Continuous β)
@@ -343,7 +348,7 @@ theorem integral_proj_mul_eq {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : Continuo
       (((hu.comp continuous_fst).mul continuous_const).prodMk continuous_snd)).mul (hβ.comp continuous_fst)
   have step1 : ∀ x, proj hw n φ (u x * g) * β x = ((2 * Real.pi)⁻¹ : ℝ) • ∫ θ in (0 : ℝ)..2 * Real.pi, G x θ := by
     intro x
-    simp only [hG, proj]
+    simp only [proj]
     rw [intervalIntegral.integral_mul_const, smul_mul_assoc]
   simp_rw [step1]
   rw [integral_smul]
@@ -461,7 +466,7 @@ theorem memLp_two_proj {D : Set (AdelicGL2 (𝓞 F) F)}
   rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top h2 h2']
   have hE : ∫⁻ g, ‖φ g‖ₑ ^ (2 : ℝ) ∂(μ.restrict D) < ⊤ := by
     have := lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top h2 h2' hφ.2
-    simpa using this
+    exact this
   simp only [ENNReal.toReal_ofNat]
 
   have hmeas : AEMeasurable (Function.uncurry fun (g : AdelicGL2 (𝓞 F) F) (θ : ℝ) =>

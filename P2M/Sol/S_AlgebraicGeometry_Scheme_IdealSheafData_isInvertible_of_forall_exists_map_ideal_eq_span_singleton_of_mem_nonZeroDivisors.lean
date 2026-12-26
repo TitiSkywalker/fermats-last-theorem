@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RelCartier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_of_forall_exists_map_ideal_eq_span_singleton_of_mem_nonZeroDivisors
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem exists_not_mem_forall_map_eq_span
     have h1 : algebraMap A (Localization.AtPrime 𝔭) (u * x) = algebraMap A (Localization.AtPrime 𝔭) (c * g) := by
       rw [map_mul, map_mul, ← hq, ← hcu]; ring
     obtain ⟨⟨v, hv⟩, hvx⟩ := (IsLocalization.eq_iff_exists 𝔭.primeCompl (Localization.AtPrime 𝔭)).1 h1
-    refine ⟨v * u, 𝔭.primeCompl.mul_mem hv u.2, v * c, by simpa [mul_assoc, mul_comm, mul_left_comm] using hvx⟩
+    refine ⟨v * u, 𝔭.primeCompl.mul_mem hv u.2, v * c, by simpa [mul_assoc, mul_left_comm] using hvx⟩
   choose! u hu c hc using hx
   refine ⟨∏ x ∈ s, u x, fun hmem => ?_, fun S _ _ hunit => ?_⟩
   · obtain ⟨x, hxs, hxp⟩ := Ideal.IsPrime.prod_mem_iff.1 hmem
@@ -62,7 +68,7 @@ theorem exists_not_mem_forall_mem_nonZeroDivisors
     have haN : a ∈ N := hs ▸ Ideal.subset_span has
     have hag : a * g = 0 := by
       have := (Submodule.mem_annihilator_span_singleton g a).1 haN
-      simpa [smul_eq_mul] using this
+      simpa using this
 
     have h0 : algebraMap A (Localization.AtPrime 𝔭) a = 0 := by
       have : algebraMap A (Localization.AtPrime 𝔭) a * algebraMap A (Localization.AtPrime 𝔭) g = 0 := by

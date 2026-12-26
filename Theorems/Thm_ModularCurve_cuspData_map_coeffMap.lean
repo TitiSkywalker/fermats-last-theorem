@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import P2M.Util
-import P2M.Sol.S_ModularCurve_cuspData_map_coeffMap
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_cuspData_map_coeffMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.cuspData_map_coeffMap {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     (p : ℕ) [Fact p.Prime] (hp : IsUnit (p : R)) (ζ : Rˣ)

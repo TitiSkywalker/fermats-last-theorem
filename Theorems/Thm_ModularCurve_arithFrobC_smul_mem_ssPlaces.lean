@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import P2M.Util
-import P2M.Sol.S_ModularCurve_arithFrobC_smul_mem_ssPlaces
+module
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import P2M.Sol.S_ModularCurve_arithFrobC_smul_mem_ssPlaces
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.arithFrobC_smul_mem_ssPlaces (q N : ℕ) [NeZero N] (K : Type) [Field K]
     [DecidableEq K] [Fact q.Prime] [CharP K q] [PerfectField K] :

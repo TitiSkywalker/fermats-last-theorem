@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_idealSheafData_comap_eq_bot_iff_of_isClosedImmersion_of_isFinite_of_flat
 
 set_option autoImplicit false
@@ -58,8 +64,7 @@ theorem map_eq_zero_of_forall_contentIdeal [Algebra A B] [Module.Projective A B]
     (hχ : ∀ a ∈ contentIdeal (algebraMap A B) I, χ (algebraMap A B a) = 0) {b : B} (hb : b ∈ I) :
     χ b = 0 := by
   obtain ⟨s, hs⟩ := Module.projective_def'.mp ‹Module.Projective A B›
-  have hb' : Finsupp.linearCombination A id (s b) = b := by
-    simpa using LinearMap.congr_fun hs b
+  have hb' : Finsupp.linearCombination A id (s b) = b := LinearMap.congr_fun hs b
   rw [← hb', Finsupp.linearCombination_apply, Finsupp.sum, map_sum]
   refine Finset.sum_eq_zero fun p _ => ?_
   rw [id, Algebra.smul_def, map_mul]
@@ -72,7 +77,7 @@ theorem algebraMap_eq_zero_of_tmul_eq_zero [Algebra A B] {A' : Type*} [CommRing 
   let μ : A' ⊗[A] B →ₗ[A] A' :=
     LinearMap.mul' A A' ∘ₗ LinearMap.lTensor A' ((Algebra.linearMap A A') ∘ₗ ψ)
   have hμ : μ ((1 : A') ⊗ₜ[A] b) = algebraMap A A' (ψ b) := by
-    simp [μ, LinearMap.mul'_apply]
+    simp [μ]
   rw [← hμ, h, map_zero]
 
 end Algebra
@@ -146,7 +151,7 @@ theorem contentIdeal_map_localization (r : A) [IsLocalization.Away r Aᵣ] (φ :
         Module.FinitePresentation.exists_lift_of_isLocalizedModule (Submonoid.powers r) fA χ
       have hx' : algebraMap A Aᵣ (χ₀ x) = algebraMap A Aᵣ (s : A) * ψ' (algebraMap B Bᵣ x) := by
         have := LinearMap.congr_fun hχ x
-        simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.smul_apply] at this
+        simp only [LinearMap.coe_comp, Function.comp_apply] at this
         change algebraMap A Aᵣ (χ₀ x) = (s : A) • ψl (fB x) at this
         rw [this, Algebra.smul_def]
         rfl
@@ -378,7 +383,7 @@ theorem tmul_eq_zero (U : T.affineOpens) (W : T'.Opens) (hW : IsAffineOpen W) (h
     apply RingHom.ext
     intro a
     rw [Scheme.Hom.appLE_eq_app]
-    simp only [ιR, ιL, CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply]
+    simp only [ιL, CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply]
     rw [← hφ, ← hσ]
     exact ((Algebra.TensorProduct.includeRight :
       Γ(D, g ⁻¹ᵁ (U : T.Opens)) →ₐ[T.presheaf.obj (Opposite.op (U : T.Opens))]

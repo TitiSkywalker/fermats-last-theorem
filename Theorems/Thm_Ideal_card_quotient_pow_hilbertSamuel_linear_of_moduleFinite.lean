@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Ideal_card_quotient_pow_hilbertSamuel_linear_of_moduleFinite
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Ideal_card_quotient_pow_hilbertSamuel_linear_of_moduleFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Ideal.card_quotient_pow_hilbertSamuel_linear_of_moduleFinite
     (R : Type*) [CommRing R] [Module.Finite ℤ R]

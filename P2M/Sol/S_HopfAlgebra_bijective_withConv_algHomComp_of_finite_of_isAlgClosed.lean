@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_bijective_withConv_algHomComp_of_finite_of_isAlgClosed
 
 private theorem convMul_apply_repr' {K L : Type} [CommRing K] [CommRing L] [Algebra K L]
@@ -61,5 +67,5 @@ theorem solution
                             (WithConv.toConv (ι.comp g.ofConv)) a 𝓡,
         map_sum]
     exact Finset.sum_congr rfl fun i _ => by
-      simp only [WithConv.ofConv_toConv, AlgHom.comp_apply]
+      simp only [WithConv.ofConv_toConv]
       exact ι.map_mul _ _

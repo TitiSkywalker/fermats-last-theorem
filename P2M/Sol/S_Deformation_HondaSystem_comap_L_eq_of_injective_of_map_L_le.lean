@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Theorems.Thm_LinearMap_length_quotient_range_eq_of_injective_of_comp_eq_comp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Theorems.Thm_LinearMap_length_quotient_range_eq_of_injective_of_comp_eq_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_HondaSystem_comap_L_eq_of_injective_of_map_L_le
 
 set_option autoImplicit false
@@ -100,7 +105,7 @@ private theorem length_quotient_range_F :
     Submodule.pi Set.univ (fun _ : Fin s => (Ideal.span {ℓ} : Submodule A A))
   have hmap : (LinearMap.ker ψ).map (e : ↥H.L →ₗ[A] (Fin s → A)) = PiL := by
     ext v
-    simp only [Submodule.mem_map, Submodule.mem_pi, Set.mem_univ, true_implies, PiL]
+    simp only [Submodule.mem_pi, Set.mem_univ, true_implies, PiL]
     constructor
     · rintro ⟨x, hx, rfl⟩ i
       obtain ⟨y, rfl⟩ := (hker x).1 hx

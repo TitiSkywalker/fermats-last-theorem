@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_finrank_quotient_span_pow_prime_eq_pow_finrank_cotangent
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_finrank_quotient_span_pow_prime_eq_pow_finrank_cotangent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_finrank_le_finrank_span_pow_prime_mul_pow_finrank_cotangent
 
 set_option autoImplicit false
@@ -80,7 +85,7 @@ theorem finrank_le_mul_finrank [Finite (MaximalSpectrum R)] (K : Type*) [Field K
   let g : (Fin n → R) →ₗ[K] M :=
     { toFun := fun c => ∑ i, c i • b i
       map_add' := fun c c' => by simp [add_smul, Finset.sum_add_distrib]
-      map_smul' := fun a c => by simp [Finset.smul_sum, smul_assoc] }
+      map_smul' := fun a c => by simp [Finset.smul_sum] }
   have hg : Function.Surjective g := fun m => by
     obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun R).mp
       (show m ∈ Submodule.span R (Set.range b) by rw [hb]; exact Submodule.mem_top)

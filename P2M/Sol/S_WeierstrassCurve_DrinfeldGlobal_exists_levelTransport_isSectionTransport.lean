@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
-import Theorems.Thm_WeierstrassProjModel_exists_isCoefficientHom
-import Theorems.Thm_WeierstrassProjModel_exists_isVariableChangeHom_isIso_projMap
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isLevel_map_of_comp_projMap_eq
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isLevel_act_of_comp_projMap_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
+public import Theorems.Thm_WeierstrassProjModel_exists_isCoefficientHom
+public import Theorems.Thm_WeierstrassProjModel_exists_isVariableChangeHom_isIso_projMap
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isLevel_map_of_comp_projMap_eq
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isLevel_act_of_comp_projMap_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_exists_levelTransport_isSectionTransport
 
 set_option autoImplicit false
@@ -318,15 +323,15 @@ theorem actRaw_mul {T : Type u} [CommRing T] [Algebra A T] (C C' : WeierstrassCu
     have h0 : MvPolynomial.bind₁ (vcGens C) (vcGens C' 0) = vcGens (C * C') 0 := by
       simp only [vcGens, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.tail_cons,
         Matrix.head_cons, map_add, map_mul, bind₁_C_right, bind₁_X_right, WeierstrassCurve.VariableChange.mul_def,
-        Units.val_mul, map_pow, MvPolynomial.C_mul, MvPolynomial.C_pow, MvPolynomial.C_add]
+        Units.val_mul, map_pow, MvPolynomial.C_mul, MvPolynomial.C_pow]
       ring
     have h1 : MvPolynomial.bind₁ (vcGens C) (vcGens C' 1) = vcGens (C * C') 1 := by
       simp only [vcGens, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.tail_cons,
         Matrix.head_cons, map_add, map_mul, bind₁_C_right, bind₁_X_right, WeierstrassCurve.VariableChange.mul_def,
-        Units.val_mul, map_pow, MvPolynomial.C_mul, MvPolynomial.C_pow, MvPolynomial.C_add]
+        Units.val_mul, map_pow, MvPolynomial.C_mul, MvPolynomial.C_pow]
       ring
     have h2 : MvPolynomial.bind₁ (vcGens C) (vcGens C' 2) = vcGens (C * C') 2 := by
-      simp only [vcGens, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.tail_cons,
+      simp only [vcGens, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.tail_cons,
         Matrix.head_cons, bind₁_X_right]
     intro i
     fin_cases i
@@ -373,7 +378,7 @@ theorem mapRaw_act {T T' : Type u} [CommRing T] [Algebra A T] [CommRing T'] [Alg
     congr 1
     fin_cases i <;>
       simp [vcGens, map_add, map_mul, MvPolynomial.map_C, MvPolynomial.map_X, WeierstrassCurve.VariableChange.map,
-        map_pow, map_mul]
+        map_mul]
   have hgen₂ : ∀ i : Fin 3, ((vφ (x.curve.map f.toRingHom) (C.map f.toRingHom)).comp (cφ x.curve f.toRingHom)) (cls x.curve (X i)) =
       cls (C.map f.toRingHom • x.curve.map f.toRingHom) (vcGens (C.map f.toRingHom) i) := by
     intro i

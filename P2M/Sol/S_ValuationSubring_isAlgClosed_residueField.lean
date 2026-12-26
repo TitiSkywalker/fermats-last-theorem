@@ -1,8 +1,12 @@
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.Algebra.Polynomial.Lifts
-import Theorems.Thm_ValuationSubring_exists_root_mem_of_monic
-import P2M.Util
+module
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Theorems.Thm_ValuationSubring_exists_root_mem_of_monic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_isAlgClosed_residueField
 
 set_option autoImplicit false
@@ -26,5 +30,5 @@ theorem solution {K : Type*} [Field K] [IsAlgClosed K] (A : ValuationSubring K) 
     have h1 : (algebraMap A K) (f.eval x) = 0 := by
       rw [← hx, Polynomial.aeval_def]
       exact (Polynomial.eval₂_at_apply (algebraMap A K) x).symm
-    exact Subtype.coe_injective (by simpa using h1)
+    exact Subtype.coe_injective (h1)
   rw [← hmap, Polynomial.eval_map, Polynomial.eval₂_at_apply, hx0, map_zero]

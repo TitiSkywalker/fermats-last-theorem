@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Ideal_exists_mem_and_map_eq_span_singleton_and_mem_nonZeroDivisors_of_map_eq_span_singleton
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_exists_mem_and_map_eq_span_singleton_and_mem_nonZeroDivisors_of_map_eq_span_singleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_mem_ideal_and_map_eq_span_singleton_and_mem_nonZeroDivisors_of_map_germ_eq_span_singleton
 
 set_option autoImplicit false

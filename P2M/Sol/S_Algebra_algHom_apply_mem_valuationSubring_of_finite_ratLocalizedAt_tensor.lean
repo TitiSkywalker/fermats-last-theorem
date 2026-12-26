@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ValuationSubring_ReduceAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_algHom_apply_mem_valuationSubring_of_finite_ratLocalizedAt_tensor
 open scoped TensorProduct
 
@@ -25,7 +30,7 @@ noncomputable def muT (h : H) :
 
 theorem muT_tmul (h : H) (c : ↥(GaloisRep.ratLocalizedAt ℓ)) (x : H) :
     muT H ℓ h (c ⊗ₜ[ℤ] x) = c ⊗ₜ[ℤ] (h * x) := by
-  simp [muT, LinearMap.baseChange_tmul, LinearMap.mulLeft_apply]
+  simp [muT, LinearMap.mulLeft_apply]
 
 theorem muT_pow_tmul (h : H) (i : ℕ) (x : H) :
     ((muT H ℓ h) ^ i) ((1 : ↥(GaloisRep.ratLocalizedAt ℓ)) ⊗ₜ[ℤ] x)

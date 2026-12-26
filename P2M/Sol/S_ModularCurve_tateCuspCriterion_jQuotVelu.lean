@@ -1,10 +1,15 @@
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Theorems.Thm_WeierstrassCurve_veluQuotient_oddOrderSummingSet_discriminant_prod_veluU_pow
-import Theorems.Thm_WeierstrassCurve_valuation_prod_veluU_oddOrderSummingSet_of_multiplicative
-import Theorems.Thm_WeierstrassCurve_valuation_veluQuotient_oddOrderSummingSet_c4_of_multiplicative
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import Theorems.Thm_WeierstrassCurve_veluQuotient_oddOrderSummingSet_discriminant_prod_veluU_pow
+public import Theorems.Thm_WeierstrassCurve_valuation_prod_veluU_oddOrderSummingSet_of_multiplicative
+public import Theorems.Thm_WeierstrassCurve_valuation_veluQuotient_oddOrderSummingSet_c4_of_multiplicative
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_tateCuspCriterion_jQuotVelu
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] WeierstrassCurve.veluX_empty WeierstrassCurve.vcInvEmbedding_apply WeierstrassCurve.Affine.vcY_vcYInv WeierstrassCurve.Affine.vcXInv_vcX WeierstrassCurve.Affine.Point.vcFun_zero WeierstrassCurve.Affine.vcX_vcXInv WeierstrassCurve.Affine.vcYInv_vcY WeierstrassCurve.Affine.Point.vcInvFun_zero WeierstrassCurve.map_veluU WeierstrassCurve.map_veluT WeierstrassCurve.map_veluW WeierstrassCurve.map_veluGy WeierstrassCurve.map_veluGx WeierstrassCurve.map_veluWSum_singleton WeierstrassCurve.map_veluTSum_singleton WeierstrassCurve.veluPointMap3_zero WeierstrassCurve.veluY_empty compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two
@@ -34,7 +39,7 @@ private lemma n5asm_valuation_c₄_eq_one (W : WeierstrassCurve ℤ)
     A.valuation ((W.c₄ : ℤ) : AlgebraicClosure ℚ) = 1 := by
   have hℓK : ((ℓ : ℕ) : AlgebraicClosure ℚ) ∈ A.nonunits := hA
   have hℓmem : ((ℓ : ℕ) : A) ∈ IsLocalRing.maximalIdeal A :=
-    A.coe_mem_nonunits_iff.mp (by simpa using hℓK)
+    A.coe_mem_nonunits_iff.mp (hℓK)
   have hunit : IsUnit ((W.c₄ : ℤ) : A) := by
     by_contra hunit
     have hmem : ((W.c₄ : ℤ) : A) ∈ IsLocalRing.maximalIdeal A := by
@@ -48,7 +53,7 @@ private lemma n5asm_valuation_c₄_eq_one (W : WeierstrassCurve ℤ)
       exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ hℓmem) (Ideal.mul_mem_left _ _ hmem)
     exact (IsLocalRing.maximalIdeal.isMaximal A).ne_top ((Ideal.eq_top_iff_one _).mpr h1)
   have h := (A.valuation_eq_one_iff _).mp hunit
-  simpa using h
+  exact h
 
 private lemma n5asm_valuation_Δ_lt_one (W : WeierstrassCurve ℤ)
     (A : ValuationSubring (AlgebraicClosure ℚ)) {ℓ : ℕ}
@@ -56,13 +61,13 @@ private lemma n5asm_valuation_Δ_lt_one (W : WeierstrassCurve ℤ)
     A.valuation ((W.Δ : ℤ) : AlgebraicClosure ℚ) < 1 := by
   have hℓK : ((ℓ : ℕ) : AlgebraicClosure ℚ) ∈ A.nonunits := hA
   have hℓmem : ((ℓ : ℕ) : A) ∈ IsLocalRing.maximalIdeal A :=
-    A.coe_mem_nonunits_iff.mp (by simpa using hℓK)
+    A.coe_mem_nonunits_iff.mp (hℓK)
   obtain ⟨m, hm⟩ := hℓΔ
   have hmem : ((W.Δ : ℤ) : A) ∈ IsLocalRing.maximalIdeal A := by
     rw [hm, Int.cast_mul, Int.cast_natCast]
     exact Ideal.mul_mem_right _ _ hℓmem
   have h := (A.valuation_lt_one_iff _).mp hmem
-  simpa using h
+  exact h
 
 private lemma n5asm_baseChange_Δ_intCast (W : WeierstrassCurve ℤ) :
     ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Δ

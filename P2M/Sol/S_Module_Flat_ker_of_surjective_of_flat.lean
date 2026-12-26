@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_Flat_lTensor_injective_of_exact_of_surjective_of_flat
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_Flat_lTensor_injective_of_exact_of_surjective_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Flat_ker_of_surjective_of_flat
 
 set_option autoImplicit false

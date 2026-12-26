@@ -1,12 +1,15 @@
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Algebra.Module.Submodule.Ker
-import Mathlib.Algebra.Module.Rat
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_Submodule_mem_of_forall_prime_exists_smul_mem
-import Theorems.Thm_Submodule_mem_span_ratLocalizedAt_iff
-import P2M.Util
+module
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.RingTheory.Int.Basic
+public import Mathlib.Algebra.Module.Rat
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_Submodule_mem_of_forall_prime_exists_smul_mem
+public import Theorems.Thm_Submodule_mem_span_ratLocalizedAt_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_eq_of_forall_prime_span_ratLocalizedAt_eq
 
 set_option autoImplicit false

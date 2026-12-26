@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_RegularProlongation_exists_mem_nonunit_ord_residue_eq_zero_of_ne_centre
+module
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_RegularProlongation_exists_mem_nonunit_ord_residue_eq_zero_of_ne_centre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

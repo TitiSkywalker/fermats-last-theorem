@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_conj_app_top_one_eq_appTop
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq
-import Theorems.Thm_AlgebraicGeometry_IsPullback_surjective_app_and_ker_app_eq_map_ker_of_isAffineOpen
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_IsFibreReading_eq_of_isFibreReading_of_flat
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isFibreReading_zero_add_mul_neg_restrict_and_exists_isFibreReading
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_comap_transition
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_conj_app_top_one_eq_appTop
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq
+public import Theorems.Thm_AlgebraicGeometry_IsPullback_surjective_app_and_ker_app_eq_map_ker_of_isAffineOpen
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_IsFibreReading_eq_of_isFibreReading_of_flat
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isFibreReading_zero_add_mul_neg_restrict_and_exists_isFibreReading
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_comap_transition
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_exists_isPicDeformationCocycle_of_cechTrivialisation
 
 set_option autoImplicit false
@@ -48,7 +53,7 @@ theorem uapp_mul (W : Y.Opens)
 theorem uapp_trans (W : Y.Opens)
     (e e' : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
     (x : (W : Scheme.{u}).presheaf.obj (op ⊤)) : uapp W (e ≪≫ e') x = uapp W e' (uapp W e x) := by
-  simp only [uapp, Iso.trans_hom, SheafOfModules.comp_val, PresheafOfModules.comp_app]
+  simp only [uapp, Iso.trans_hom, SheafOfModules.comp_val]
   rfl
 
 theorem uapp_refl (W : Y.Opens) (x : (W : Scheme.{u}).presheaf.obj (op ⊤)) : uapp W (Iso.refl _) x = x := by
@@ -97,7 +102,7 @@ lemma congr_unit {f f' : T' ⟶ T} (H : f = f') :
 lemma congr_nat {f f' : T' ⟶ T} (H : f = f') {M N : T.Modules} (φ : M ⟶ N) :
     (pullbackCongr H).hom.app M ≫ (Scheme.Modules.pullback f').map φ =
       (Scheme.Modules.pullback f).map φ ≫ (pullbackCongr H).hom.app N := by
-  subst H; simp [pullbackCongr]
+  subst H; simp
 
 end coh
 
@@ -174,7 +179,7 @@ theorem unitAutSection_conj {W W' : Y.Opens} (h' : W' ≤ W)
     exact pullbackUnitIso_hom_app_pls (Y.homOfLE h') ⊤ _
   rw [uASm_eq, uASm_eq, step]
 
-  simp only [Scheme.Hom.appTop, Scheme.homOfLE_app, Scheme.Opens.topIso_hom, ← CategoryTheory.comp_apply]
+  simp only [Scheme.homOfLE_app, Scheme.Opens.topIso_hom, ← CategoryTheory.comp_apply]
   exact presheaf_comp_apply_eq _ _ _ _ _
 
 end PV1TL
@@ -246,7 +251,7 @@ lemma app_res {X Y : Scheme.{u}} (g : X ⟶ Y) {U V : Y.Opens} (h : V ≤ U) (x 
     (g.app V).hom ((Y.presheaf.map (homOfLE h).op).hom x) =
       (X.presheaf.map (homOfLE (g.preimage_mono h : g ⁻¹ᵁ V ≤ g ⁻¹ᵁ U)).op).hom ((g.app U).hom x) := by
   have e := congrArg (fun φ => φ.hom x) (Scheme.Hom.naturality g (U := V) (U' := U) (homOfLE h).op)
-  simp only [CategoryTheory.comp_apply] at e
+  simp only at e
   exact e.trans (presheaf_map_op_apply_eq _ _ _)
 
 lemma res_congr {X : Scheme.{u}} {I : Type*} (O : I → X.Opens) (u : ∀ s, X.presheaf.obj (op (O s))) {s s' : I}
@@ -501,7 +506,7 @@ theorem main
   have key := AlgebraicGeometry.SmallExtension.IsFibreReading.eq_of_isFibreReading_of_flat V ι hι f fk i hi
     (𝒰.inter t) (haff t) ((𝒰.comap i).inter t) (𝒰.comap_inter_le i t) 0 _ _ Rsum hzero
   have key' := congrArg (fun φ => φ ξ) key
-  simp only [LinearMap.add_apply, LinearMap.neg_apply, LinearMap.comp_apply, LinearMap.zero_apply] at key'
+  simp only [LinearMap.neg_apply, LinearMap.comp_apply, LinearMap.zero_apply] at key'
 
   rw [OModulePresheaf.d_apply, Fin.sum_univ_three]
   have e0 : ((-1 : ℤ) ^ ((0 : Fin 3) : ℕ)) = 1 := by norm_num

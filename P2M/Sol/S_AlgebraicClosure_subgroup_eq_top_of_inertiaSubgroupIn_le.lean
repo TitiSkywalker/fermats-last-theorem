@@ -1,13 +1,15 @@
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.FieldTheory.KrullTopology
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.Algebra.CharP.Lemmas
-import Theorems.Thm_NumberField_subgroup_eq_top_of_forall_inertia_le
-import Theorems.Thm_NumberField_exists_lift_mem_inertia_integralClosure
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.FieldTheory.KrullTopology
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Theorems.Thm_NumberField_subgroup_eq_top_of_forall_inertia_le
+public import Theorems.Thm_NumberField_exists_lift_mem_inertia_integralClosure
+public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicClosure_subgroup_eq_top_of_inertiaSubgroupIn_le
 
 open scoped Pointwise NumberField

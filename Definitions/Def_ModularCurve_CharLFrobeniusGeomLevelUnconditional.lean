@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
+public import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000
@@ -156,8 +162,7 @@ theorem frobeniusPushforwardGeomLevelUnconditional_single
     (w : Place K (modularFunctionFieldC K N)) (n : ℤ) :
     frobeniusPushforwardGeomLevelUnconditional K N (ℓ := ℓ) (Finsupp.single w n)
       = Finsupp.single (frobOnPlacesGeomLevelUnconditional K N (ℓ := ℓ) w) n := by
-  simp [frobeniusPushforwardGeomLevelUnconditional, Finsupp.mapDomain.addMonoidHom_apply,
-    Finsupp.mapDomain_single]
+  simp [frobeniusPushforwardGeomLevelUnconditional, Finsupp.mapDomain_single]
 
 @[simp]
 theorem frobeniusPullbackGeomLevelUnconditional_single

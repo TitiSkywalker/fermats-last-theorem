@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_EisensteinTwoCoeff
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_EisensteinTwoCoeff
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_modularForm_qCoeff_eq_eisensteinTwoCoeff_of_neZero
 
 set_option autoImplicit false
@@ -182,7 +188,7 @@ theorem isBoundedAtImInfty_slash_upperTriangular {f : ℍ → ℂ} (hf : IsBound
   rw [him, le_div_iff₀ hd]
   rw [div_le_iff₀ ha] at hτ
   have hA : A * d ≤ max A 0 * d := by gcongr; exact le_max_left _ _
-  nlinarith [mul_comm a τ.im]
+  linarith [mul_comm a τ.im]
 
 theorem exists_SL2Z_mul_upper (M : Matrix (Fin 2) (Fin 2) ℤ) (hM : 0 < M.det) :
     ∃ (γ : SL(2, ℤ)) (a b d : ℤ), 0 < a ∧ 0 < d ∧
@@ -347,7 +353,7 @@ theorem isBoundedAtImInfty_eisTwo_slash (γ : SL(2, ℤ)) :
     simp only [Matrix.GeneralLinearGroup.coe_mul, val_gN, val_coe_SL, ModularForm.val_upperTriangularGL]
     rw [hMdef] at hij
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two] at hij ⊢ <;>
+      simp [Matrix.mul_apply] at hij ⊢ <;>
       (try (have := congrArg (fun z : ℤ => (z : ℝ)) hij; push_cast at this; linarith))
   unfold eisTwo
   rw [sub_slash', ← SlashAction.slash_mul, hGL, SlashAction.slash_mul,

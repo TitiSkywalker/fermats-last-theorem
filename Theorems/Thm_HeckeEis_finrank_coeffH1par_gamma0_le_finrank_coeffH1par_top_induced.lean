@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_BinaryFormRep
-import P2M.Util
-import P2M.Sol.S_HeckeEis_finrank_coeffH1par_gamma0_le_finrank_coeffH1par_top_induced
+module
+public import Mathlib
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import P2M.Util
+public import P2M.Sol.S_HeckeEis_finrank_coeffH1par_gamma0_le_finrank_coeffH1par_top_induced
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,16 +1,19 @@
-import Mathlib.RingTheory.Norm.Basic
-import Mathlib.RingTheory.Norm.Transitivity
-import Mathlib.RingTheory.Trace.Basic
-import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.RingTheory.Derivation.MapCoeffs
-import Mathlib.FieldTheory.Separable
-import Mathlib.RingTheory.Etale.Kaehler
-import Mathlib.RingTheory.Etale.Field
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Theorems.Thm_AlgebraicCurve_traceDiff_apply
-import Theorems.Thm_Algebra_trace_inv_mul_derivation_eq_inv_norm_mul_derivation_norm
-import P2M.Util
+module
+public import Mathlib.RingTheory.Norm.Basic
+public import Mathlib.RingTheory.Norm.Transitivity
+public import Mathlib.RingTheory.Trace.Basic
+public import Mathlib.RingTheory.Derivation.Basic
+public import Mathlib.RingTheory.Derivation.MapCoeffs
+public import Mathlib.RingTheory.Etale.Kaehler
+public import Mathlib.RingTheory.Etale.Field
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Theorems.Thm_AlgebraicCurve_traceDiff_apply
+public import Theorems.Thm_Algebra_trace_inv_mul_derivation_eq_inv_norm_mul_derivation_norm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_traceDiff_inv_smul_D_eq_inv_norm_smul_D_norm
 
 open Module

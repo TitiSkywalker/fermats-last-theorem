@@ -1,5 +1,11 @@
-import Definitions.Def_GaloisRep_Residual
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Residual
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_iSup_range_sub_one_eq_top_and_trace_quotient_eq_zero_of_forall_stable
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem map_le_iSup_range (ρ : G →* Module.End k V) (I : Subgroup G) {σ : G}
   rintro _ ⟨v, rfl⟩
   rw [Submodule.mem_comap]
   have key : ρ σ ((ρ τ - 1) v) = (ρ (σ * τ * σ⁻¹) - 1) (ρ σ v) := by
-    simp only [LinearMap.sub_apply, Module.End.one_apply, map_sub, map_mul]
+    simp only [LinearMap.sub_apply, map_sub, map_mul]
     congr 1
     change _ = ρ σ (ρ τ (ρ σ⁻¹ (ρ σ v)))
     rw [← Module.End.mul_apply (ρ σ⁻¹) (ρ σ) v, ← map_mul, inv_mul_cancel, map_one,

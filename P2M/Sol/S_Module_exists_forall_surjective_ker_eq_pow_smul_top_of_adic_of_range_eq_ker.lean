@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_Module_existsUnique_compatible_lift_of_range_eq_ker_of_ker_le_pow_smul
-import Theorems.Thm_AdicCompletion_map_ker_subtype_injective_and_range_eq_ker_map
-import Theorems.Thm_Module_exists_submodule_pi_forall_surjective_ker_eq_pow_smul_top_of_adic_system
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_existsUnique_compatible_lift_of_range_eq_ker_of_ker_le_pow_smul
+public import Theorems.Thm_AdicCompletion_map_ker_subtype_injective_and_range_eq_ker_map
+public import Theorems.Thm_Module_exists_submodule_pi_forall_surjective_ker_eq_pow_smul_top_of_adic_system
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_forall_surjective_ker_eq_pow_smul_top_of_adic_of_range_eq_ker
 
 set_option autoImplicit false
@@ -284,8 +289,8 @@ theorem solution
 
   refine ⟨ψ, hsurj, hkerψ, fun k => ?_, fun k => ?_⟩
   · ext x
-    simp only [LinearMap.coe_comp, Function.comp_apply, hψ]
+    simp only [Function.comp_apply, hψ]
     exact hΦc x k
   · ext x
-    simp only [LinearMap.coe_comp, Function.comp_apply, hψ]
+    simp only [LinearMap.coe_comp, hψ]
     exact hΦu x k

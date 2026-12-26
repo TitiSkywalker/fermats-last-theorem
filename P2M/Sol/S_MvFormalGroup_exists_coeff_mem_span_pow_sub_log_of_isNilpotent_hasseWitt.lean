@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Theorems.Thm_MvFormalGroup_natCast_mul_coeff_add_single_mem_span_pow_degree_of_subst_rescale_eq_add
-import Theorems.Thm_MvFormalGroup_exists_forall_coeff_nthSeries_pow_mem_span_of_isNilpotent_hasseWitt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Theorems.Thm_MvFormalGroup_natCast_mul_coeff_add_single_mem_span_pow_degree_of_subst_rescale_eq_add
+public import Theorems.Thm_MvFormalGroup_exists_forall_coeff_nthSeries_pow_mem_span_of_isNilpotent_hasseWitt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_coeff_mem_span_pow_sub_log_of_isNilpotent_hasseWitt
 attribute [-instance] MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing
 attribute [-simp] MvFormalGroup.Hom.toPowerSeries_sub MvFormalGroup.linearPartHom_intCast MvFormalGroup.constantCoeff_negSeries MvFormalGroup.toPowerSeries_invHom MvFormalGroup.linearPartHom_neg MvFormalGroup.End.toPowerSeries_sub MvFormalGroup.End.toPowerSeries_neg MvFormalGroup.constantCoeff_invSeries MvFormalGroup.negApprox_zero MvFormalGroup.Hom.toPowerSeries_neg MvFormalGroup.Hom.toPowerSeries_neg'
@@ -439,7 +444,7 @@ theorem main :
     intro j
     apply eq_of_smul_eq_smul p hpR
     have hρsmul : ∀ S : MvPowerSeries (Fin d) 𝓞, rho p ((p : 𝓞) • S) = (p : 𝓞) • rho p S := fun S => by
-      ext n; simp only [coeff_rho, map_smul, smul_eq_mul]; ring
+      ext n; simp only [coeff_rho, map_smul]; ring
     rw [hH, ← rho_nthSeries Fp hFp0 F hFp (p ^ A) j, hTGP, map_add, hρG, hρsmul, smul_add]
 
   have hWG : ∀ j, Wt p 1 (Gt j) := fun j n => by

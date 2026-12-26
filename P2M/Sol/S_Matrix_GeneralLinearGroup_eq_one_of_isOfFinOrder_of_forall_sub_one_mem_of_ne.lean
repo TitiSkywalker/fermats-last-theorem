@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_GeneralLinearGroup_eq_one_of_isOfFinOrder_of_forall_sub_one_mem_of_ne
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ theorem eq_one_of_pow_prime_eq_one {A : Type} [CommRing A] [IsDomain A] {n : Typ
     simp only [Matrix.smul_apply, smul_eq_mul, Matrix.zero_apply, mul_eq_zero] at this
     rcases this with h | h
     · exact absurd h hdet
-    · simpa using h
+    · exact h
   exact sub_eq_zero.1 h3
 
 end Selb4_13
@@ -84,12 +90,12 @@ theorem solution
     have hφ : φ (g : Matrix n n A) = 1 := by
       ext i j
       have := (Ideal.Quotient.eq (I := 𝔪)).2 (h i j)
-      simpa [φ, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.one_apply] using this
+      simpa [φ, Matrix.map_apply, Matrix.one_apply] using this
     have hφ' : φ (g' : Matrix n n A) = 1 := by
       rw [hg', Units.val_pow_eq_pow_val, map_pow, hφ, one_pow]
     have := congrFun (congrFun hφ' i) j
     apply (Ideal.Quotient.eq (I := 𝔪)).1
-    simpa [φ, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.one_apply] using this
+    simpa [φ, Matrix.map_apply, Matrix.one_apply] using this
 
   have key : ∀ (𝔪 : Ideal A) (p : ℕ), 𝔪.IsMaximal → p.Prime → (p : A) ∈ 𝔪 → (ℓ : A) ∈ 𝔪 → ℓ = p := by
     intro 𝔪 p hmax hp hp𝔪 hℓ𝔪

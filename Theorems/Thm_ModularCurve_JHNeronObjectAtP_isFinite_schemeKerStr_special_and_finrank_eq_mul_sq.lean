@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKerPair
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
-import P2M.Sol.S_ModularCurve_JHNeronObjectAtP_isFinite_schemeKerStr_special_and_finrank_eq_mul_sq
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKerPair
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import P2M.Sol.S_ModularCurve_JHNeronObjectAtP_isFinite_schemeKerStr_special_and_finrank_eq_mul_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularCurve.JZeroNeronAtPData.mk.sizeOf_spec ModularCurve.JZeroNeronAtPData.mk.injEq
 
 set_option autoImplicit false

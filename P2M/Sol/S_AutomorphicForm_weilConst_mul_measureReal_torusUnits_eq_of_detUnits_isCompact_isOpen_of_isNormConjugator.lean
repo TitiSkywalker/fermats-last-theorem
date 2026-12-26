@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_twistedCentralizer_eq_scalar_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_twistedCentralizer_eq_scalar_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_weilConst_mul_measureReal_torusUnits_eq_of_detUnits_isCompact_isOpen_of_isNormConjugator
 
 set_option autoImplicit false
@@ -164,7 +169,7 @@ theorem exists_continuous_retraction :
   let B : L →ₗ[K] A →ₗ[K] A := (LinearMap.lsmul K A).comp f
   let r₀ : L ⊗[K] A →ₗ[K] A := TensorProduct.lift B
   have hr₀ : ∀ (l : L) (a : A), r₀ (l ⊗ₜ[K] a) = f l • a := fun l a => by
-    simp [r₀, B, TensorProduct.lift.tmul]
+    simp [r₀, B]
 
   let rA : L ⊗[K] A →ₗ[A] A :=
     { toFun := r₀
@@ -207,7 +212,7 @@ theorem det_coe_glScalar (F₀ : Type) [CommRing F₀] (e : F₀ˣ) :
   have h : ((Matrix.GeneralLinearGroup.scalar (Fin 2) e : GL (Fin 2) F₀) : Matrix (Fin 2) (Fin 2) F₀) =
       Matrix.diagonal fun _ => (e : F₀) := by
     ext i j
-    simp [Matrix.GeneralLinearGroup.scalar, Matrix.scalar_apply]
+    simp [Matrix.scalar_apply]
   rw [h, Matrix.det_diagonal, Fin.prod_univ_two, pow_two]
 
 end Main
@@ -337,7 +342,7 @@ theorem main
       r ((t : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)).det) = (s : v.adicCompletion K) := by
     intro t s h
     have h' := congrArg (fun u : (L ⊗[K] v.adicCompletion K)ˣ => (u : L ⊗[K] v.adicCompletion K)) h
-    simp only [Matrix.GeneralLinearGroup.val_det_apply, Units.coe_map, MonoidHom.coe_coe] at h'
+    simp only [Matrix.GeneralLinearGroup.val_det_apply, Units.coe_map] at h'
     rw [h']
     exact hr1 s
   set ν : GL (Fin 2) (L ⊗[K] v.adicCompletion K) → WithZero (Multiplicative ℤ) :=
@@ -490,7 +495,7 @@ theorem main
     intro k
     rw [det_coe_glScalar, map_pow, Units.val_zpow_eq_zpow_val, map_zpow₀, Units.val_mk0, hπv,
       ← WithZero.exp_zsmul, ← WithZero.exp_nsmul]
-    congr 1; simp only [smul_eq_mul, nsmul_eq_mul]; push_cast; ring
+    congr 1; simp only [nsmul_eq_mul]; push_cast; ring
   have hdet_zpow : ∀ (m : GL (Fin 2) (v.adicCompletion K)) (k : ℤ),
       Valued.v (((m ^ k : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K))).det =
         Valued.v ((m : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det) ^ k := by
@@ -592,7 +597,7 @@ theorem main
           ν (s : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) = γ} = ∅ := by
     intro γ h
     ext s
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+    simp only [Set.mem_empty_iff_false, iff_false]
     exact fun hs => h ⟨s, hs⟩
 
   have hsection : ∀ (W : Set ↥(twistedCentralizer K L (v.adicCompletion K) σ δ)), IsOpen W → IsCompact W →
@@ -677,7 +682,7 @@ theorem main
           Valued.v ((g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det) = 1 ∧
           Valued.v ((g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).trace) ≤ 1} = TU := by
       ext m
-      simp only [Set.mem_preimage, Set.mem_setOf_eq, hTU]
+      simp only [Set.mem_setOf_eq, hTU]
       exact ⟨fun h => h.2.1, fun h => ⟨m.2, h, htr _ m.2 h⟩⟩
     rw [this, ← hlinkB, hm₀]
 

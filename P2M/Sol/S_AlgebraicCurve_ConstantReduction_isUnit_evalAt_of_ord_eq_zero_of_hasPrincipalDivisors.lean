@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_FinitePlaceLift
-import Theorems.Thm_AlgebraicCurve_ConstantReduction_isPointwise_of_hasPrincipalDivisors
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FinitePlaceLift
+public import Theorems.Thm_AlgebraicCurve_ConstantReduction_isPointwise_of_hasPrincipalDivisors
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_ConstantReduction_isUnit_evalAt_of_ord_eq_zero_of_hasPrincipalDivisors
 
 set_option autoImplicit false

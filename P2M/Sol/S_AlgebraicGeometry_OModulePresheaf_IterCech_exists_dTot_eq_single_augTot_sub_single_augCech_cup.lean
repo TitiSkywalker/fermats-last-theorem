@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import Definitions.Def_AlgebraicGeometry_BiCech
-import Definitions.Def_AlgebraicGeometry_BoundedCochainTensor
-import Definitions.Def_AlgebraicGeometry_IterCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechOrdered
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_od_oext
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_ores_ounitPullback_oext
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
+public import Definitions.Def_AlgebraicGeometry_DoubleComplex
+public import Definitions.Def_AlgebraicGeometry_BiCech
+public import Definitions.Def_AlgebraicGeometry_BoundedCochainTensor
+public import Definitions.Def_AlgebraicGeometry_IterCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechOrdered
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_od_oext
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_ores_ounitPullback_oext
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_IterCech_exists_dTot_eq_single_augTot_sub_single_augCech_cup
 
 set_option autoImplicit false
@@ -220,7 +225,7 @@ theorem aval_zero_eq (α : (unit πX).cochain 𝔘 0) (hα : (unit πX).d 𝔘 0
     · simp only [w, hj, if_false]; exact hOu
   have h0 : 𝔘.oface w 0 = u := by
     funext j
-    simp only [Scheme.OrderedAffineCover.oface, Function.comp_apply, Fin.succAbove_zero, w, Fin.val_succ,
+    simp only [Scheme.OrderedAffineCover.oface, Fin.succAbove_zero, w, Fin.val_succ,
       Nat.succ_ne_zero, if_false]
     exact congrArg u (Fin.eq_zero j).symm
   have h1 : 𝔘.oface w 1 = v := by
@@ -282,7 +287,7 @@ theorem Fin.val_succAbove_ite' {n : ℕ} (p : Fin (n + 1)) (i : Fin n) :
     ((p.succAbove i : Fin (n + 1)) : ℕ) = if (i : ℕ) < p then (i : ℕ) else (i : ℕ) + 1 := by
   by_cases hlt : (i : ℕ) < p
   · rw [Fin.succAbove_of_castSucc_lt _ _ (Fin.lt_def.2 (by simpa using hlt)), if_pos hlt, Fin.val_castSucc]
-  · rw [Fin.succAbove_of_le_castSucc _ _ (Fin.le_def.2 (by simpa using not_lt.1 hlt)), if_neg hlt,
+  · rw [Fin.succAbove_of_le_castSucc _ _ (Fin.le_def.2 (not_lt.1 hlt)), if_neg hlt,
       Fin.val_succ]
 
 scoped macro "tup_close" : tactic =>
@@ -352,7 +357,7 @@ theorem tupB_face_K_le (r b p q : ℕ) (h : p ≤ r) (h' : r + b + 1 = p + q) (K
   funext j
   have hv := Fin.val_succAbove_ite' i j
   rw [hi] at hv
-  simp only [Function.comp_apply, tupA, tupK, tupB, tupT, tupKB]
+  simp only [Function.comp_apply, tupA, tupK, tupB, tupKB]
   split_ifs with h1 h2 h2 <;> simp only [hv] at h1 h2 ⊢ <;> (try split_ifs at h1 h2 ⊢) <;> tup_close
 
 theorem tupB_face_K_ge (r b p q : ℕ) (h : p ≤ r) (h' : r + b + 1 = p + q) (K : Fin (r + 2) → ιP)
@@ -362,7 +367,7 @@ theorem tupB_face_K_ge (r b p q : ℕ) (h : p ≤ r) (h' : r + b + 1 = p + q) (K
   funext j
   have hv := Fin.val_succAbove_ite' i j
   rw [hi] at hv
-  simp only [Function.comp_apply, tupA, tupK, tupB, tupT, tupKB]
+  simp only [Function.comp_apply, tupA, tupB, tupT, tupKB]
   split_ifs with h1 h2 h2 <;> simp only [hv] at h1 h2 ⊢ <;> (try split_ifs at h1 h2 ⊢) <;> tup_close
 
 theorem tupB_face_t (r b p q : ℕ) (h : p ≤ r) (h' : r + b + 1 = p + q) (K : Fin (r + 1) → ιP)
@@ -372,7 +377,7 @@ theorem tupB_face_t (r b p q : ℕ) (h : p ≤ r) (h' : r + b + 1 = p + q) (K : 
   funext x
   have hv := Fin.val_succAbove_ite' i x
   rw [hi] at hv
-  simp only [Function.comp_apply, tupA, tupK, tupB, tupT, tupKB]
+  simp only [Function.comp_apply, tupA, tupB, tupT, tupKB]
   split_ifs with h1 h2 h2 <;> simp only [hv] at h1 h2 ⊢ <;> (try split_ifs at h1 h2 ⊢) <;> tup_close
 
 theorem tupB_self_face_zero (b p : ℕ) (K : Fin (p + 1) → ιP) (t : Fin (b + 1) → ιV) (i : Fin (b + 2))
@@ -449,7 +454,7 @@ theorem cocycle_split (n : ℕ) (Xv : (Fin (n + 1) → ι) → M) (u : Fin (n + 
   have he₂' : ∀ j, e₂ j = ⟨c + j, by omega⟩ := fun j => Fin.ext (by rw [he₂])
   simp only [he₁', he₂']
   rw [sum_fin_split c d (n + 2) hcd] at hX
-  simp only [Fin.val_mk, pow_add, ← smul_smul] at hX
+  simp only [pow_add, ← smul_smul] at hX
   rw [Finset.smul_sum]
   exact hX
 
@@ -593,7 +598,7 @@ theorem slot_VERT_A (p q : ℕ) (α : (unit πX).cochain 𝔘 p) (β : (unit πY
     (sum_avalD_oface (pullback.snd πX πY) 𝔙 q β hβ t.1 (OO πX πY 𝔘 𝔙 haff hcov K s t) hO)
   dsimp only at key
   rw [mul_zero, smul_zero, Finset.mul_sum, Finset.smul_sum] at key
-  simp only [tupT_self, Scheme.OrderedOpenFamily.face_val]
+  simp only [Scheme.OrderedOpenFamily.face_val]
   refine (Finset.sum_congr rfl fun j _ => ?_).trans key
   rw [mul_smul_comm]
   exact smul_comm _ _ _
@@ -605,7 +610,7 @@ theorem slot_HOR_B (p q : ℕ) (α : (unit πX).cochain 𝔘 p) (β : (unit πY)
       (avalD (pullback.fst πX πY) 𝔘 p α (tupK (fun ij => (ofLex ij).1) r p hB K.1) (OO πX πY 𝔘 𝔙 haff hcov K s t)
         * avalD (pullback.snd πX πY) 𝔙 q β (tupB (fun ij => (ofLex ij).2) r b p q hB hb K.1 t.1) (OO πX πY 𝔘 𝔙 haff hcov K s t))) = 0 := by
   rw [Fin.sum_univ_two]
-  simp only [Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_smul, neg_smul, add_neg_cancel]
+  simp only [Fin.val_zero, Fin.val_one, pow_zero, pow_one, neg_smul, add_neg_cancel]
 
 theorem slot_TOP_A (a q : ℕ) (α : (unit πX).cochain 𝔘 (a + 1)) (hα : (unit πX).d 𝔘 (a + 1) α = 0)
     (β : (unit πY).cochain 𝔙 q)
@@ -625,9 +630,9 @@ theorem slot_TOP_A (a q : ℕ) (α : (unit πX).cochain 𝔘 (a + 1)) (hα : (un
       0 rfl
   have hface0 : u ∘ Fin.succAbove (0 : Fin (a + 3)) = s.1 := by
     funext j
-    simp only [hudef, Function.comp_apply, Fin.succAbove_zero, tupA]
+    simp only [hudef, Function.comp_apply, tupA]
     rw [dif_neg (by simp [Fin.val_succ])]
-    exact congrArg s.1 (Fin.ext (by simp [Fin.val_succ]))
+    exact congrArg s.1 (Fin.ext (by simp))
   have e0 : avalD (pullback.fst πX πY) 𝔘 (a + 1) α (u ∘ Fin.succAbove 0) O
       = avalD (pullback.fst πX πY) 𝔘 (a + 1) α s.1 O := congrArg (fun v => avalD (pullback.fst πX πY) 𝔘 (a + 1) α v O) hface0
   have ej : ∀ j : Fin (a + 2),
@@ -705,7 +710,7 @@ theorem slot_INT_A (p q : ℕ) (α : (unit πX).cochain 𝔘 p) (hα : (unit πX
         (by show r + 2 + (j : ℕ) = r + 1 + 1 + j; omega))
   have hT : avalD (pullback.snd πX πY) 𝔙 q β (tupT q q rfl t.1) O = avalD (pullback.snd πX πY) 𝔙 q β t.1 O :=
     congrArg (fun v => avalD (pullback.snd πX πY) 𝔙 q β v O) (tupT_self q rfl t.1)
-  simp only [e1, e2, hT]
+  simp only [e1, e2]
   rw [sum_smul_smul_mul_const, sum_smul_smul_mul_const, smul_smul, ← pow_add,
     (show Even (r + 1 + (r + 1)) from ⟨r + 1, rfl⟩).neg_one_pow, one_smul,
     eq_neg_of_add_eq_zero_left hsplit, neg_mul, smul_neg, smul_mul_assoc, smul_smul, ← pow_add,
@@ -829,35 +834,35 @@ theorem slot_INT_B (p q : ℕ) (α : (unit πX).cochain 𝔘 p) (hα : (unit πX
         = avalD (pullback.snd πX πY) 𝔙 (d + b + 2) β (V ∘ Fin.succAbove (Fin.castLE hle 0)) O :=
     fun l => congrArg (fun v => avalD (pullback.snd πX πY) 𝔙 (d + b + 2) β v O)
       (tupB_face_K_le (fun ij => (ofLex ij).2) (p + d) (b + 1) p (d + b + 2) hB hb K.1 t.1 ⟨l, by omega⟩
-        (by simp only [Fin.val_mk]; omega) (Fin.castLE hle 0) (by simp))
+        (by simp only; omega) (Fin.castLE hle 0) (by simp))
   have hb2 : ∀ j : Fin (d + 1),
       avalD (pullback.fst πX πY) 𝔘 p α (tupK (fun ij => (ofLex ij).1) (p + d) p hB
         ((((𝔘.preimageFamily (pullback.fst πX πY)).prodCover (𝔙.preimageFamily (pullback.snd πX πY)) haff hcov).toOpenFamily.face K ⟨p + 1 + j, by omega⟩).1)) O
         = AK :=
     fun j => congrArg (fun v => avalD (pullback.fst πX πY) 𝔘 p α v O)
       (tupK_face_gt (fun ij => (ofLex ij).1) (p + d) p hB (by omega) K.1 ⟨p + 1 + j, by omega⟩
-        (by simp only [Fin.val_mk]; omega))
+        (by simp only; omega))
   have hb2' : ∀ j : Fin (d + 1),
       avalD (pullback.snd πX πY) 𝔙 (d + b + 2) β (tupB (fun ij => (ofLex ij).2) (p + d) (b + 1) p (d + b + 2) hB hb
         ((((𝔘.preimageFamily (pullback.fst πX πY)).prodCover (𝔙.preimageFamily (pullback.snd πX πY)) haff hcov).toOpenFamily.face K ⟨p + 1 + j, by omega⟩).1) t.1) O
         = avalD (pullback.snd πX πY) 𝔙 (d + b + 2) β (V ∘ Fin.succAbove (Fin.castLE hle j.succ)) O :=
     fun j => congrArg (fun v => avalD (pullback.snd πX πY) 𝔙 (d + b + 2) β v O)
       (tupB_face_K_ge (fun ij => (ofLex ij).2) (p + d) (b + 1) p (d + b + 2) hB hb K.1 t.1 ⟨p + 1 + j, by omega⟩
-        (by simp only [Fin.val_mk]; omega) (Fin.castLE hle j.succ)
-        (by simp only [Fin.coe_castLE, Fin.val_succ, Fin.val_mk]; omega))
+        (by simp only; omega) (Fin.castLE hle j.succ)
+        (by simp only [Fin.coe_castLE, Fin.val_succ]; omega))
   have hb3 : ∀ j : Fin (b + 2),
       avalD (pullback.snd πX πY) 𝔙 (d + b + 2) β (tupB (fun ij => (ofLex ij).2) (p + d + 1) b p (d + b + 2) hB' hb' K.1
         (((𝔙.preimageFamily (pullback.snd πX πY)).restr (((𝔘.preimageFamily (pullback.fst πX πY)).prodCover (𝔙.preimageFamily (pullback.snd πX πY)) haff hcov).toOpenFamily.inter K)).face t j).1) O
         = avalD (pullback.snd πX πY) 𝔙 (d + b + 2) β (V ∘ Fin.succAbove (⟨d + 2 + j, by omega⟩ : Fin (d + b + 2 + 2))) O :=
     fun j => congrArg (fun v => avalD (pullback.snd πX πY) 𝔙 (d + b + 2) β v O)
       (tupB_face_t (fun ij => (ofLex ij).2) (p + d + 1) b p (d + b + 2) hB' hb' K.1 t.1 j ⟨d + 2 + j, by omega⟩
-        (by simp only [Fin.val_mk]; omega))
+        (by simp only; omega))
 
   rw [sum_fin_split (p + 1) (d + 1) (p + d + 2) (by omega)]
-  simp only [Fin.val_mk, hb1, hb1', hb2, hb2', hb3]
+  simp only [hb1, hb1', hb2, hb2', hb3]
   rw [sum_smul_smul_mul_const, hα1, sum_negpow_add_smul_smul_const_mul, sum_smul_smul_const_mul]
 
-  simp only [zsmul_eq_mul, Int.cast_mul, Int.cast_pow, Int.cast_neg, Int.cast_one] at hβ1 ⊢
+  simp only [zsmul_eq_mul, Int.cast_mul, Int.cast_pow, Int.cast_one] at hβ1 ⊢
   linear_combination ((-1 : Γ(pullback πX πY, O)) ^ p * (-1 : Γ(pullback πX πY, O)) ^ p *
     (-1 : Γ(pullback πX πY, O)) ^ d * AK) * hβ1
 
@@ -938,7 +943,7 @@ theorem slot_BOT_B (p b m : ℕ) (h : p + (b + 1) = m + 1) (α : (unit πX).coch
         + ((-1 : ℤ) ^ (b + 1)) • BK := by
     have e := hβ0
     rw [Fin.sum_univ_one, Fin.sum_univ_castSucc] at e
-    simp only [Fin.val_zero, pow_zero, one_smul, pow_one, neg_smul, Fin.val_castSucc, Fin.val_last, eK] at e
+    simp only [Fin.val_zero, pow_zero, one_smul, pow_one, neg_smul, Fin.val_castSucc, eK] at e
     rw [add_neg_eq_zero] at e
     exact e
 
@@ -955,30 +960,30 @@ theorem slot_BOT_B (p b m : ℕ) (h : p + (b + 1) = m + 1) (α : (unit πX).coch
         = avalD (pullback.snd πX πY) 𝔙 (b + 1) β (w ∘ Fin.succAbove 0) O :=
     fun l => congrArg (fun v => avalD (pullback.snd πX πY) 𝔙 (b + 1) β v O)
       (tupB_face_K_le (fun ij => (ofLex ij).2) m 0 p (b + 1) hB hb K.1 t.1 ⟨l, by omega⟩
-        (by simp only [Fin.val_mk]; omega) 0 rfl)
+        (by simp only; omega) 0 rfl)
   have hb2 : ∀ j : Fin (b + 1),
       avalD (pullback.fst πX πY) 𝔘 p α (tupK (fun ij => (ofLex ij).1) m p hB
         ((((𝔘.preimageFamily (pullback.fst πX πY)).prodCover (𝔙.preimageFamily (pullback.snd πX πY)) haff hcov).toOpenFamily.face K ⟨p + 1 + j, by omega⟩).1)) O
         = AK :=
     fun j => congrArg (fun v => avalD (pullback.fst πX πY) 𝔘 p α v O)
       (tupK_face_gt (fun ij => (ofLex ij).1) m p hB (by omega) K.1 ⟨p + 1 + j, by omega⟩
-        (by simp only [Fin.val_mk]; omega))
+        (by simp only; omega))
   have hb2' : ∀ j : Fin (b + 1),
       avalD (pullback.snd πX πY) 𝔙 (b + 1) β (tupB (fun ij => (ofLex ij).2) m 0 p (b + 1) hB hb
         ((((𝔘.preimageFamily (pullback.fst πX πY)).prodCover (𝔙.preimageFamily (pullback.snd πX πY)) haff hcov).toOpenFamily.face K ⟨p + 1 + j, by omega⟩).1) t.1) O
         = avalD (pullback.snd πX πY) 𝔙 (b + 1) β (w ∘ Fin.succAbove (Fin.castSucc j).succ) O :=
     fun j => congrArg (fun v => avalD (pullback.snd πX πY) 𝔙 (b + 1) β v O)
       (tupB_face_K_ge (fun ij => (ofLex ij).2) m 0 p (b + 1) hB hb K.1 t.1 ⟨p + 1 + j, by omega⟩
-        (by simp only [Fin.val_mk]; omega) (Fin.castSucc j).succ
-        (by simp only [Fin.val_succ, Fin.val_castSucc, Fin.val_mk]; omega))
+        (by simp only; omega) (Fin.castSucc j).succ
+        (by simp only [Fin.val_succ, Fin.val_castSucc]; omega))
 
   rw [sum_fin_split (p + 1) (b + 1) (m + 2) (by omega)]
-  simp only [Fin.val_mk, hb1, hb1', hb2, hb2']
+  simp only [hb1, hb1', hb2, hb2']
   rw [sum_smul_smul_mul_const, hα1, sum_negpow_add_smul_smul_const_mul, eq_sub_of_add_eq hβ1.symm, hb', pow_add]
 
   have h2p := negpow_sq (S := Γ(pullback πX πY, O)) p
   have h2b := negpow_sq (S := Γ(pullback πX πY, O)) b
-  simp only [zsmul_eq_mul, Int.cast_mul, Int.cast_pow, Int.cast_neg, Int.cast_one]
+  simp only [zsmul_eq_mul, Int.cast_mul, Int.cast_pow, Int.cast_one]
   linear_combination (-(AK * BK) * ((-1 : Γ(pullback πX πY, O)) ^ b * (-1 : Γ(pullback πX πY, O)) ^ b)) * h2p
     + (-(AK * BK)) * h2b
 

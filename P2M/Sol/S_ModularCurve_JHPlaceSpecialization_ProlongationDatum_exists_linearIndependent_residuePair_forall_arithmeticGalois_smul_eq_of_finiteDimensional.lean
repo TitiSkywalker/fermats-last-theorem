@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_ProlongationDatum_exists_linearIndependent_residuePair_forall_arithmeticGalois_smul_eq_of_finiteDimensional
 
 set_option autoImplicit false
@@ -46,7 +51,7 @@ private theorem span_range_colAt_eq_top (f : Fin n → ι → k) (hf : LinearInd
     ext i
     have hi : φ (colAt f i) = 0 := hle (Submodule.subset_span ⟨i, rfl⟩)
     rw [hφ] at hi
-    simpa [colAt, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_comm] using hi
+    simpa [colAt, Finset.sum_apply, smul_eq_mul, mul_comm] using hi
   have hc0 : ∀ j, c j = 0 := Fintype.linearIndependent_iff.mp hf c hsum
   apply hφ0
   apply LinearMap.pi_ext'
@@ -56,7 +61,7 @@ private theorem span_range_colAt_eq_top (f : Fin n → ι → k) (hf : LinearInd
     LinearMap.zero_apply]
   have := hc0 j
   simp only [hc] at this
-  simpa using this
+  exact this
 
 private theorem exists_submatrix_det_ne_zero_of_linearIndependent (f : Fin n → ι → k) (hf : LinearIndependent k f) :
     ∃ s : Fin n → ι, Function.Injective s ∧ (Matrix.of fun l j => f j (s l)).det ≠ 0 := by
@@ -118,7 +123,7 @@ private theorem linearIndependent_map_of_linearIndependent {k' k : Type*} [Field
     have := congrFun hc (s l)
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at this
     rw [Matrix.mulVec, Pi.zero_apply]
-    simp only [dotProduct, Matrix.map_apply, hM, Matrix.of_apply]
+    simp only [Matrix.map_apply, hM, Matrix.of_apply]
     rw [← this]
     exact Finset.sum_congr rfl fun j _ => mul_comm _ _
   have := Matrix.eq_zero_of_mulVec_eq_zero hdet' hcol
@@ -161,11 +166,11 @@ private theorem exists_basis_residue_linearIndependent (M : Submodule A₀ (ι �
     by_cases hc : c = 0
     · exact Or.inl hc
     · right
-      have : c • (x : ι → A₀) = 0 := by simpa using congrArg Subtype.val h
+      have : c • (x : ι → A₀) = 0 := congrArg Subtype.val h
       ext i
       have := congrFun this i
       simp only [Pi.smul_apply, smul_eq_mul, Pi.zero_apply, mul_eq_zero] at this
-      simpa using this.resolve_left hc
+      exact this.resolve_left hc
   haveI : Module.Free A₀ M := Module.free_of_finite_type_torsion_free'
   set n := Module.finrank A₀ M
   let b : Module.Basis (Fin n) A₀ M := Module.finBasis A₀ M
@@ -177,11 +182,11 @@ private theorem exists_basis_residue_linearIndependent (M : Submodule A₀ (ι �
   set v : M := ∑ j, c j • b j with hvdef
   have hvi : ∀ i, ((v : M) : ι → A₀) i = ∑ j, c j * ((b j : M) : ι → A₀) i := by
     intro i
-    simp [hvdef, Submodule.coe_sum, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    simp [hvdef, Submodule.coe_sum, Finset.sum_apply, smul_eq_mul]
   have hv𝔪 : ∀ i, ((v : M) : ι → A₀) i ∈ maximalIdeal A₀ := by
     intro i
     have hi := congrFun hrel i
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at hi
+    simp only [Finset.sum_apply, smul_eq_mul, Pi.zero_apply] at hi
     rw [← Ideal.Quotient.eq_zero_iff_mem, hvi i, map_sum]
     simp only [map_mul, hc]
     exact hi
@@ -450,7 +455,7 @@ private theorem exists_linearIndependent_residue_of_integral
           funext l
           have hl := congrFun hc (s l)
           rw [hΦ, hv0 (s l) (Finset.mem_image_of_mem _ (Finset.mem_univ _)), map_zero] at hl
-          simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at hl
+          simp only [Finset.sum_apply, smul_eq_mul] at hl
           rw [Matrix.mulVec, Pi.zero_apply]
           simp only [dotProduct, Matrix.of_apply]
           rw [show (∑ x, B x (s l) * c x) = ∑ j, c j * B j (s l) from
@@ -545,7 +550,7 @@ private theorem exists_linearIndependent_residue_of_integral
     have heG : ∀ l i, e (G l) i = ((ψA (((m' l : M) : ι → A₀) i) : A) : K) := by
       intro l i
       rw [← hcompat, ← hΦ, ← hc l, hGdef]
-      simp only [map_sum, map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+      simp only [map_sum, map_smul, Finset.sum_apply, smul_eq_mul]
       push_cast
       refine Finset.sum_congr rfl fun j _ => ?_
       rfl
@@ -580,7 +585,7 @@ private theorem coeffIn_zero : CoeffIn S (0 : LaurentSeries K) := fun n => by si
 private theorem coeffIn_one : CoeffIn S (1 : LaurentSeries K) := by
   intro n
   rw [HahnSeries.coeff_one]
-  split_ifs <;> simp [S.one_mem, S.zero_mem]
+  split_ifs <;> simp [S.one_mem]
 private theorem coeffIn_add {x y : LaurentSeries K} (hx : CoeffIn S x) (hy : CoeffIn S y) : CoeffIn S (x + y) :=
   fun n => by rw [HahnSeries.coeff_add]; exact S.add_mem (hx n) (hy n)
 private theorem coeffIn_neg {x : LaurentSeries K} (hx : CoeffIn S x) : CoeffIn S (-x) :=
@@ -746,7 +751,7 @@ private theorem exists_coeffMap_eq {K : Type*} [Field K] (A : ValuationSubring K
   refine ⟨⟨fun k => ⟨x.coeff k, hx k⟩, ?_⟩, ?_⟩
   · have : (Function.support fun k => (⟨x.coeff k, hx k⟩ : A)) = Function.support x.coeff := by
       ext k
-      simp only [Function.mem_support, ne_eq]
+      simp only [Function.mem_support]
       rw [not_iff_not]
       exact ⟨fun h => congrArg Subtype.val h, fun h => Subtype.ext h⟩
     rw [this]
@@ -841,7 +846,7 @@ private theorem solutionCore
       rw [← this]; exact SetLike.coe_mem _
     have hint2 : ∀ k, c' * ((w (b i) : laurentBaseChange (AlgebraicClosure ℚ) F₀) : LaurentSeries (AlgebraicClosure ℚ)).coeff k ∈ A := fun k => by
       have := congrArg (fun z => HahnSeries.coeff z k) hy'
-      simp only [coeffMap_coeff, HahnSeries.coeff_smul, smul_eq_mul] at this
+      simp only [HahnSeries.coeff_smul, smul_eq_mul] at this
       rw [← this]; exact SetLike.coe_mem _
     obtain ⟨N, hN, hNA⟩ := exists_int_mul_inv_mem A hc
     obtain ⟨N', hN', hN'A⟩ := exists_int_mul_inv_mem A hc'
@@ -909,12 +914,12 @@ private theorem solutionCore
     have hc1 : ∀ k, σ (((b j : laurentBaseChange (AlgebraicClosure ℚ) F₀) : LaurentSeries (AlgebraicClosure ℚ)).coeff k)
         = ((b j : laurentBaseChange (AlgebraicClosure ℚ) F₀) : LaurentSeries (AlgebraicClosure ℚ)).coeff k := fun k => by
       have := congrArg (fun z : laurentBaseChange (AlgebraicClosure ℚ) F₀ => (z : LaurentSeries (AlgebraicClosure ℚ)).coeff k) hb1
-      simp only [coe_arithmeticGalois_smul, coeffMap_coeff] at this
+      simp only [coe_arithmeticGalois_smul] at this
       exact this
     have hc2 : ∀ k, σ (((w (b j) : laurentBaseChange (AlgebraicClosure ℚ) F₀) : LaurentSeries (AlgebraicClosure ℚ)).coeff k)
         = ((w (b j) : laurentBaseChange (AlgebraicClosure ℚ) F₀) : LaurentSeries (AlgebraicClosure ℚ)).coeff k := fun k => by
       have := congrArg (fun z : laurentBaseChange (AlgebraicClosure ℚ) F₀ => (z : LaurentSeries (AlgebraicClosure ℚ)).coeff k) hb2
-      simp only [coe_arithmeticGalois_smul, coeffMap_coeff] at this
+      simp only [coe_arithmeticGalois_smul] at this
       exact this
     rcases i with k | k
     · rw [pairCoeff_inl, hcoef_b', map_mul, map_intCast, hc1]

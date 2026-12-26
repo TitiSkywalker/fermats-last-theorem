@@ -1,9 +1,11 @@
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.MeasureTheory.Group.Measure
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicBox_exists_eq_sum_indicator_image_integralFiniteAdeles
 
 set_option autoImplicit false
@@ -37,7 +39,7 @@ theorem isCompact_dBox (d : 𝓞 F) : IsCompact (dBox F d) :=
 theorem dBox_mul_subset (d e : 𝓞 F) : dBox F (d * e) ⊆ dBox F d := by
   rintro _ ⟨z, hz, rfl⟩
   refine ⟨algebraMap F (FiniteAdeleRing (𝓞 F) F) (e : F) * z, mul_mem_integralFiniteAdeles F e hz, ?_⟩
-  simp only [RingOfIntegers.coe_eq_algebraMap, map_mul, mul_assoc]
+  simp only [map_mul, mul_assoc]
 
 theorem eq_zero_of_forall_mem_dBox {x : FiniteAdeleRing (𝓞 F) F}
     (hx : ∀ d : 𝓞 F, d ≠ 0 → x ∈ dBox F d) : x = 0 := by

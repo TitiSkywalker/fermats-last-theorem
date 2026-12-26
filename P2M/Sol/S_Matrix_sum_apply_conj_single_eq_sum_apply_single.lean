@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_sum_apply_conj_single_eq_sum_apply_single
 
 set_option autoImplicit false
@@ -13,7 +19,7 @@ abbrev s (i j : Fin 3) : Matrix (Fin 3) (Fin 3) K := Matrix.single i j (1 : K)
 theorem single_mul_eq (D : Matrix (Fin 3) (Fin 3) K) (i j : Fin 3) :
     s i j * D = ∑ b : Fin 3, D j b • (s i b : Matrix (Fin 3) (Fin 3) K) := by
   ext x y
-  simp only [s, Matrix.mul_apply, Matrix.single_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul,
+  simp only [Matrix.mul_apply, Matrix.single_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul,
     ite_mul, one_mul, zero_mul, mul_ite, mul_one, mul_zero]
   by_cases hx : i = x
   · subst hx
@@ -27,7 +33,7 @@ theorem mul_single_eq (C : Matrix (Fin 3) (Fin 3) K) (j k : Fin 3) :
     C * s j k = ∑ c : Fin 3, C c j • (s c k : Matrix (Fin 3) (Fin 3) K) := by
   ext x y
   simp only [s, Matrix.mul_apply, Matrix.single_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul,
-    mul_ite, mul_one, mul_zero]
+    mul_ite, mul_zero]
   by_cases hy : k = y
   · subst hy
     rw [Finset.sum_eq_single j (fun n _ hn => if_neg (fun h => hn h.1.symm)) (fun h => absurd (Finset.mem_univ j) h),

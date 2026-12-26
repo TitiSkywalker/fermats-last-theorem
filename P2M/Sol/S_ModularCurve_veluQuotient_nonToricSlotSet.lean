@@ -1,12 +1,15 @@
-import Definitions.Def_ModularCurve_TateFormal
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_ModularCurve_TateSlots
-import Mathlib.RingTheory.MvPowerSeries.Substitution
-import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
-import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_TateFormal
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_ModularCurve_TateSlots
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_veluQuotient_nonToricSlotSet
 
 set_option autoImplicit false
@@ -146,10 +149,10 @@ theorem tateTheta_tateUnivA6 : tateTheta tateUnivA6 = 0 :=
     simp only [MvPowerSeries.coeff_apply, tateUnivA6, if_neg he]
 
 theorem tateUnivCurve_b₂ : tateUnivCurve.b₂ = 1 := by
-  simp [WeierstrassCurve.b₂, tateUnivCurve_a₁, tateUnivCurve_a₂]
+  simp [WeierstrassCurve.b₂, tateUnivCurve_a₂]
 
 theorem tateUnivCurve_b₄ : tateUnivCurve.b₄ = 2 * tateUnivA4 := by
-  simp [WeierstrassCurve.b₄, tateUnivCurve_a₁, tateUnivCurve_a₃, tateUnivCurve_a₄]
+  simp [WeierstrassCurve.b₄, tateUnivCurve_a₃, tateUnivCurve_a₄]
 
 theorem coeff_tateTheta_iterate (k : ℕ) (f : MvPowerSeries (Fin 2) ℤ) (e : Fin 2 →₀ ℕ) :
     MvPowerSeries.coeff e (tateTheta^[k] f) =
@@ -305,7 +308,7 @@ theorem tateTheta_tateUnivY_of_equation
   have hEq := tateUniv_equation hE
   have hθE := congrArg tateTheta hEq
   simp only [tateTheta_add, tateTheta_mul, tateTheta_sq, tateTheta_cube,
-    tateTheta_tateUnivA4, tateTheta_tateUnivA6, zero_mul, add_zero] at hθE
+    tateTheta_tateUnivA4, tateTheta_tateUnivA6, zero_mul] at hθE
   have key : tateTheta tateUnivX *
       (tateTheta tateUnivY + tateUnivY - (3 * tateUnivX ^ 2 + tateUnivA4)) = 0 := by
     linear_combination hθE + tateTheta tateUnivY * tateTheta_tateUnivX
@@ -644,7 +647,7 @@ theorem nonToricPoint_injOn [Nontrivial K] (p : ℕ) (u : ℕ → Kˣ) :
   rw [Finset.coe_Icc, Set.mem_Icc] at hk hk'
   have hx : slotSubst K p (u k) k tateUnivX = slotSubst K p (u k') k' tateUnivX := by
     have h1 := congrArg Prod.fst h
-    simp only [nonToricPoint_fst] at h1
+    simp only at h1
     exact HahnSeries.ofPowerSeries_injective h1
   by_contra hne
   rcases lt_or_gt_of_ne hne with hlt | hlt
@@ -1051,7 +1054,7 @@ theorem tateA6_eq (h : ∀ d, tateB d = (d : ℤ) ^ 3 + 7 * tateC d) :
   ext n
   rw [coeff_tateA6, map_sub, map_neg, map_zsmul, PowerSeries.coeff_mk, PowerSeries.coeff_mk]
   show _ = -(∑ d ∈ n.divisors, (d : ℤ) ^ 3) - (7 : ℤ) • (∑ d ∈ n.divisors, tateC d)
-  simp only [zsmul_eq_mul, Int.cast_ofNat, Finset.mul_sum, ← Finset.sum_neg_distrib,
+  simp only [zsmul_eq_mul, Finset.mul_sum, ← Finset.sum_neg_distrib,
     ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun d _ => by rw [h d]; ring
 

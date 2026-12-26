@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import P2M.Util
-import P2M.Sol.S_ModularCurve_PlaceSpecialization_exists_ord_sub_pow_sq_eq_one_of_ord_jqModC
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import P2M.Sol.S_ModularCurve_PlaceSpecialization_exists_ord_sub_pow_sq_eq_one_of_ord_jqModC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 open AlgebraicCurve

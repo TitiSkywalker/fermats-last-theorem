@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ArchLowestWeight
-import Definitions.Def_AutomorphicForm_ArchLoweringAnnihilated
-import Theorems.Thm_AutomorphicForm_mdifferentiable_im_cpow_mul_iff_forall_lowering_fderiv_eq
-import Theorems.Thm_AutomorphicForm_contDiffAt_of_mdifferentiable_im_cpow_mul_of_weight_of_central
-import Theorems.Thm_AutomorphicForm_lowering_fderiv_mul_rotation_eq_exp_mul_of_weight
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ArchLowestWeight
+public import Definitions.Def_AutomorphicForm_ArchLoweringAnnihilated
+public import Theorems.Thm_AutomorphicForm_mdifferentiable_im_cpow_mul_iff_forall_lowering_fderiv_eq
+public import Theorems.Thm_AutomorphicForm_contDiffAt_of_mdifferentiable_im_cpow_mul_of_weight_of_central
+public import Theorems.Thm_AutomorphicForm_lowering_fderiv_mul_rotation_eq_exp_mul_of_weight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isArchLowestWeightAt_iff_isArchLoweringAnnihilatedAt_of_hasArchCharacterAt
 
 set_option autoImplicit false
@@ -94,7 +99,7 @@ def rotMat (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 theorem det_rotMat (θ : ℝ) : (rotMat θ).det = 1 := by
   have h : Real.cos θ * Real.cos θ + Real.sin θ * Real.sin θ = 1 := by
     rw [← sq, ← sq]; exact Real.cos_sq_add_sin_sq θ
-  simp [rotMat, Matrix.det_fin_two]
+  simp [rotMat]
   linarith
 
 def rotGL (θ : ℝ) : GL (Fin 2) ℝ :=
@@ -357,7 +362,7 @@ theorem scalarIdele_exp_zero (w : InfinitePlace F) (hw : w.IsReal) :
   by_cases hv : v = w
   · subst hv
     simp only [Function.update_self, Real.exp_zero, map_one]
-  · simp [Function.update_of_ne hv]
+  · simp
 
 theorem scalarIdele_exp_neg (w : InfinitePlace F) (hw : w.IsReal) (a : ℝ) :
     scalarIdele w hw (Real.exp (-a)) (Real.exp_pos _).ne' = (scalarIdele w hw (Real.exp a) (Real.exp_pos _).ne')⁻¹ := by
@@ -582,7 +587,7 @@ theorem main (F : Type) [Field F] [NumberField F] (w : InfinitePlace F) (hw : w.
         (Matrix.GeneralLinearGroup.map (ringEquivRealOfIsReal hw).symm.toRingHom mGL)) UpperHalfPlane.I
       have hsec1 : (!![UpperHalfPlane.I.im, UpperHalfPlane.I.re; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ) = 1 := by
         ext i j
-        fin_cases i <;> fin_cases j <;> simp [UpperHalfPlane.I]
+        fin_cases i <;> fin_cases j <;> simp
       simp only [hf] at h1 ⊢
       rw [slice_mul_incl, hsec1] at h1
       have hG : DifferentiableAt ℝ (archSliceAt w hw φ g)

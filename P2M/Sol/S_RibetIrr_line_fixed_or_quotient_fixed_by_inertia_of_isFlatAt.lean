@@ -1,32 +1,22 @@
-import Theorems.Thm_FinFlatHopf_exists_subgroup_inertia_trivial_quotient_cyclotomic
-import Theorems.Thm_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_self_of_wild
-import Theorems.Thm_ValuationSubring_exists_algEquiv_conj_mul_pow_inv_wild_of_liesOverPrime
-import Definitions.Def_GaloisRep_Flat
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Definitions.Def_GaloisRep_Adic
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
-import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.RingTheory.Localization.Module
-import Mathlib.RingTheory.Localization.Integer
-import Mathlib.LinearAlgebra.FreeModule.PID
-import P2M.Util
+module
+public import Theorems.Thm_FinFlatHopf_exists_subgroup_inertia_trivial_quotient_cyclotomic
+public import Theorems.Thm_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_self_of_wild
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_conj_mul_pow_inv_wild_of_liesOverPrime
+public import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RibetIrr_line_fixed_or_quotient_fixed_by_inertia_of_isFlatAt
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra AlgebraicClosure.Rat.isGalois
 attribute [-simp] CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 open IsLocalRing
 
@@ -401,7 +391,7 @@ lemma mem_ideal_smul_top_iff_repr (b : Module.Basis (Fin 2) 𝒪' V) (I : Ideal 
       simp only [LinearEquiv.map_smul, Finsupp.smul_apply]
       exact I.mul_mem_right _ hr
     · intro x y hx hy
-      simp only [map_add, Finsupp.add_apply]
+      simp only [map_add]
       exact I.add_mem hx hy
   · intro h
     have : v = ∑ i, b.repr v i • b i := (b.sum_repr v).symm
@@ -716,7 +706,7 @@ theorem eq_one_or_eq_one_of_levelwise (e e' d : 𝒪'ˣ)
   have : (e' : 𝒪') - 1 ∈ ⨅ m : ℕ, maximalIdeal 𝒪' ^ m :=
     Submodule.mem_iInf _ |>.mpr key
   rw [iInf_maxIdeal_pow_eq_bot] at this
-  have h0 : (e' : 𝒪') - 1 = 0 := by simpa using this
+  have h0 : (e' : 𝒪') - 1 = 0 := this
   exact Units.ext (by rw [Units.val_one, ← sub_eq_zero]; exact h0)
 
 end Dichotomy
@@ -875,7 +865,7 @@ theorem etaFun'_mul (hstab : ∀ σ : G, ∃ c : 𝒪', ρ σ (b 0) = c • b 0)
   conv_lhs => rw [rho_apply_b1 ρ b τ]
   rw [map_add, map_smul, map_smul, rho_apply_b0 ρ b hstab σ]
   conv_lhs => rw [rho_apply_b1 ρ b σ]
-  simp [Module.Basis.repr_self, etaFun', smul_smul, mul_comm]
+  simp [etaFun', smul_smul, mul_comm]
 
 noncomputable def eta' (hstab : ∀ σ : G, ∃ c : 𝒪', ρ σ (b 0) = c • b 0) : G →* 𝒪'ˣ where
   toFun σ :=
@@ -902,7 +892,7 @@ theorem det_eq_eta_mul_eta' (hstab : ∀ σ : G, ∃ c : 𝒪', ρ σ (b 0) = c 
   have h10 : LinearMap.toMatrix b b (ρ σ) 1 0 = 0 := by
     rw [LinearMap.toMatrix_apply]
     rw [rho_apply_b0 ρ b hstab σ]
-    simp [Module.Basis.repr_self]
+    simp
   rw [h00, h11, h10]
   ring
 
@@ -925,10 +915,10 @@ theorem exists_pow_datum (p : ℕ) [Fact p.Prime] (k : ℕ)
   · have htmem : Units.mk0 μ hμ0 ∈ rootsOfUnity (p ^ k) (AlgebraicClosure ℚ) := by
       rw [mem_rootsOfUnity]
       ext
-      simpa using hμ
+      exact hμ
     have hspec := modularCyclotomicCharacter'.spec' (AlgebraicClosure ℚ) (p ^ k)
       (σ : AlgebraicClosure ℚ ≃+* AlgebraicClosure ℚ) htmem
-    simpa using hspec
+    exact hspec
 
 end ADatum
 p2m_reactivate "P2MW.S_RibetIrr_line_fixed_or_quotient_fixed_by_inertia_of_isFlatAt.W5bT P2MW.S_RibetIrr_line_fixed_or_quotient_fixed_by_inertia_of_isFlatAt.Sol5bL"

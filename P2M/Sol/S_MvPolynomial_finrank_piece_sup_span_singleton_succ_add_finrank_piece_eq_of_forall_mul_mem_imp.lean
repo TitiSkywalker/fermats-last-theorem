@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Definitions.Def_Nat_MacaulayPow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Definitions.Def_Nat_MacaulayPow
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_finrank_piece_sup_span_singleton_succ_add_finrank_piece_eq_of_forall_mul_mem_imp
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ abbrev Jd (J : Ideal (MvPolynomial (Fin (n + 1)) K)) (d : ℕ) : Submodule K ↥
   Submodule.comap (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) K d).subtype (J.restrictScalars K)
 
 theorem mem_Jd (J : Ideal (MvPolynomial (Fin (n + 1)) K)) (d : ℕ) (p : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) K d)) : p ∈ Jd J d ↔ (p : MvPolynomial (Fin (n + 1)) K) ∈ J := by
-  simp [Jd, Submodule.mem_comap, Submodule.restrictScalars_mem]
+  simp [Jd, Submodule.restrictScalars_mem]
 
 scoped instance finite_homogeneousSubmodule (d : ℕ) : Module.Finite K ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) K d) := by
   have hle : MvPolynomial.homogeneousSubmodule (Fin (n + 1)) K d ≤ MvPolynomial.restrictTotalDegree (Fin (n + 1)) K d := by

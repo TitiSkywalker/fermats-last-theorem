@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import P2M.Util
-import P2M.Sol.S_groupCohomology_exists_unitsInflate2_eq_of_le
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_exists_unitsInflate2_eq_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

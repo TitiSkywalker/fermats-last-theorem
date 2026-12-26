@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_app_basicOpen_injective_and_range_eq_invariants_of_flat
 
 set_option autoImplicit false
@@ -30,13 +36,13 @@ theorem injective_map_equalizer_val_and_range_eq
     intro x i
     induction x using TensorProduct.induction_on with
     | zero => simp
-    | tmul t a => simp [p, act, Algebra.TensorProduct.piRight_tmul]
+    | tmul t a => simp [p, act]
     | add x y hx hy => simp only [map_add, Pi.add_apply, hx, hy]
   have h2 : ∀ (x : T ⊗[R] A) (i : ι), p (Algebra.TensorProduct.map (AlgHom.id T T) diag x) i = x := by
     intro x i
     induction x using TensorProduct.induction_on with
     | zero => simp
-    | tmul t a => simp [p, diag, Algebra.TensorProduct.piRight_tmul]
+    | tmul t a => simp [p, diag]
     | add x y hx hy => simp only [map_add, Pi.add_apply, hx, hy]
   have key : ∀ x : T ⊗[R] A,
       x ∈ AlgHom.equalizer (Algebra.TensorProduct.map (AlgHom.id T T) act)
@@ -56,7 +62,7 @@ theorem injective_map_equalizer_val_and_range_eq
     rw [hfac, hfac] at hxy
     exact e.injective (Subtype.ext hxy)
   · ext z
-    simp only [Set.mem_range, Set.mem_setOf_eq]
+    simp only [Set.mem_setOf_eq]
     constructor
     · rintro ⟨x, rfl⟩
       rw [hfac]
@@ -95,7 +101,7 @@ theorem algebraMap_tensor_injective_and_range_eq
       Algebra.TensorProduct.map (AlgHom.id T T) E.val
         (Algebra.TensorProduct.map (AlgHom.id T T) (ψe : R →ₐ[R] E) ((Algebra.TensorProduct.rid R T T).symm t)) := by
     intro t
-    simp [Algebra.TensorProduct.algebraMap_apply, ψe, ψ]
+    simp [Algebra.TensorProduct.algebraMap_apply, ψe]
 
   have hc1 : (Algebra.TensorProduct.map (AlgHom.id T T) (ψe.symm : E →ₐ[R] R)).comp
       (Algebra.TensorProduct.map (AlgHom.id T T) (ψe : R →ₐ[R] E)) = AlgHom.id T (T ⊗[R] R) := by
@@ -241,7 +247,7 @@ theorem solution
   have hΘr' : ∀ a : A, Θ.hom ((1 : T) ⊗ₜ[R] a) = gM.appLE (π ⁻¹ᵁ V) (π' ⁻¹ᵁ D) (by simp [hD'le]) a := by
     intro a
     have := congrArg (fun φ => φ.hom a) hΘr
-    simpa using this
+    exact this
 
   have hinter : ∀ (h : H) (x : T ⊗[R] A),
       Θ.hom (Algebra.TensorProduct.map (AlgHom.id T T) (σ h) x) =

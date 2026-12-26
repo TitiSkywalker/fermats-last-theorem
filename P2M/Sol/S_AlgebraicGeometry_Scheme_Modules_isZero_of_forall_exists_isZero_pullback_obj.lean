@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_isZero_of_forall_exists_isZero_pullback_obj
 
 set_option autoImplicit false
@@ -54,6 +60,6 @@ theorem _root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_isZero_of_forall_exists_i
     exact sections_eq_zero_of_isZero_pullback_ι (U x.1) (hU x.1) (W ⊓ U x.1) inf_le_right _
   rw [IsZero.iff_id_eq_zero]
   ext W s
-  simpa using hsec W s
+  exact hsec W s
 
 end AlgebraicGeometry.Scheme.Modules

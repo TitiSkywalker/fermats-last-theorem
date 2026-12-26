@@ -1,20 +1,16 @@
-import Mathlib
-import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_exists_continuousLinearEquiv_forall_norm_archEval_resolvent_eq_norm_fst_add_of_isComplex_of_isComplex_comap
-import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
-import Theorems.Thm_NumberField_InfiniteAdeleRing_isEmbedding_units_val
-import Theorems.Thm_MeasureTheory_exists_contDiff_integral_integral_mul_log_normSq_clm_add_normSq_eq_add_normSq_mul_log_mul_of_hasCompactSupport
-import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_forall_apply_norm_eq_integral_ker_norm_prod_of_contDiff
-import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_continuousLinearEquiv_forall_norm_archEval_resolvent_eq_norm_fst_add_of_isComplex_of_isComplex_comap
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_isEmbedding_units_val
+public import Theorems.Thm_MeasureTheory_exists_contDiff_integral_integral_mul_log_normSq_clm_add_normSq_eq_add_normSq_mul_log_mul_of_hasCompactSupport
+public import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_forall_apply_norm_eq_integral_ker_norm_prod_of_contDiff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_contDiff_hasCompactSupport_integral_ker_norm_integral_mul_log_sq_add_norm_resolvent_sq_eq_add_norm_sq_mul_log_mul_of_isComplex_isComplex
 
 set_option autoImplicit false
@@ -145,7 +141,7 @@ theorem exists_cutoff
     obtain ⟨q, -, h0, h1⟩ := hCar p hp
     refine ⟨?_, ?_⟩
     · show IsUnit ((![p 0, p 1] : Fin 2 → NumberField.mixedEmbedding.mixedSpace L) 0)
-      simp only [Matrix.cons_val_zero, h0]
+      simp only [h0]
       exact isUnit_iotaL K L (Units.isUnit _)
     · show IsUnit ((![p 0, p 1] : Fin 2 → NumberField.mixedEmbedding.mixedSpace L) 1)
       simp only [Matrix.cons_val_one, Matrix.head_cons, h1]
@@ -605,7 +601,7 @@ theorem comm_sigmaTensor_pow (σ : L ≃ₐ[K] L) (i : ℕ) (x : L ⊗[K] A) :
       Algebra.TensorProduct.map (AlgHom.id K A) ((σ ^ i : L ≃ₐ[K] L) : L →ₐ[K] L) (Algebra.TensorProduct.comm K L A x) := by
   induction i generalizing x with
   | zero =>
-    simp only [Function.iterate_zero, id_eq, pow_zero]
+    simp only [Function.iterate_zero, id_eq]
     induction (Algebra.TensorProduct.comm K L A x) using TensorProduct.induction_on with
     | zero => simp only [map_zero]
     | tmul a l => rw [Algebra.TensorProduct.map_tmul]; rfl
@@ -679,7 +675,7 @@ theorem diagUnits2_isDiag {A : Type} [CommRing A] (α β : Aˣ) :
     ((diagUnits2 α β : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 1 0 = 0 ∧
     ((diagUnits2 α β : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 0 0 = α ∧
     ((diagUnits2 α β : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 1 1 = β := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [diagUnits2]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp
 
 theorem norm_eq_of_normString_diagUnits2 (σ : L ≃ₐ[K] L) (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
     (α β : (L ⊗[K] InfiniteAdeleRing K)ˣ) (a b : (InfiniteAdeleRing K)ˣ)
@@ -716,7 +712,7 @@ theorem norm_inv_mul_eq (σ : L ≃ₐ[K] L) (hgen : ∀ τ : L ≃ₐ[K] L, τ 
     intro v
     have h := congrArg Units.val (v.2 : Units.map (Algebra.norm (InfiniteAdeleRing K) :
       (L ⊗[K] InfiniteAdeleRing K) →* InfiniteAdeleRing K) (v : (L ⊗[K] InfiniteAdeleRing K)ˣ) = 1)
-    simpa [Units.coe_map] using h
+    simpa using h
   have hαu : Algebra.norm (InfiniteAdeleRing K) (((α * (u.1 : (L ⊗[K] InfiniteAdeleRing K)ˣ)) : (L ⊗[K] InfiniteAdeleRing K)ˣ) :
       L ⊗[K] InfiniteAdeleRing K) = a := by
     rw [Units.val_mul, map_mul, hα, hu, mul_one]
@@ -870,7 +866,7 @@ theorem solution
         (contDiff_apply ℝ ℂ (⟨w, hw⟩ : {v : NumberField.InfinitePlace K // v.IsComplex})).comp contDiff_snd
       exact h3.contDiffAt.comp p h2
     · intro a t α β hN u
-      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
       rw [show (NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L
               (((α * (u.1 : (L ⊗[K] InfiniteAdeleRing K)ˣ)) : (L ⊗[K] InfiniteAdeleRing K)ˣ) : L ⊗[K] InfiniteAdeleRing K)))⁻¹ *
             NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L
@@ -995,7 +991,7 @@ theorem solution
       obtain ⟨m, hm⟩ := hsh
       have hχP : χ ![P0, P1] = 1 := by
         have := hχ1 _ hm
-        simpa only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] using this
+        simpa only [Matrix.cons_val_zero, Matrix.cons_val_one] using this
       have hgF : ∀ zv : ℂ × EuclideanSpace ℝ (Fin d),
           g (![P0, P1], zv) * (Real.log (‖(fun _ : Fin 2 → NumberField.mixedEmbedding.mixedSpace L => ContinuousLinearMap.id ℝ ℂ)
             ![P0, P1] zv.1 + φ ![P0, P1] zv.2‖ ^ 2 + ‖rt ![P0, P1]‖ ^ 2) : ℂ) = F zv := by

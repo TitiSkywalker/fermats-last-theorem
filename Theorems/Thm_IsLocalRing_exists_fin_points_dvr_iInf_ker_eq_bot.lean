@@ -1,13 +1,14 @@
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.RingTheory.Nilpotent.Defs
-import Mathlib.Algebra.NoZeroSMulDivisors.Defs
-import P2M.Util
-import P2M.Sol.S_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
+module
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
+public import P2M.Util
+public import P2M.Sol.S_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open IsLocalRing

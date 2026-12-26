@@ -1,11 +1,15 @@
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_ArchSpherical
-import Theorems.Thm_AutomorphicForm_exists_linearMap_archCutProjector_comm_rightTranslate
-import Theorems.Thm_AutomorphicForm_finiteDimensional_span_rightTranslate_of_mem_archCutSubmodule
-import Theorems.Thm_MeasureTheory_exists_integral_eq_inv_card_mul_sum_of_isOpen_subgroup
-import Theorems.Thm_AutomorphicForm_isCompact_levelOne_inf_finiteAdelicGL2Subgroup
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import Definitions.Def_AutomorphicForm_ArchSpherical
+public import Theorems.Thm_AutomorphicForm_exists_linearMap_archCutProjector_comm_rightTranslate
+public import Theorems.Thm_AutomorphicForm_finiteDimensional_span_rightTranslate_of_mem_archCutSubmodule
+public import Theorems.Thm_MeasureTheory_exists_integral_eq_inv_card_mul_sum_of_isOpen_subgroup
+public import Theorems.Thm_AutomorphicForm_isCompact_levelOne_inf_finiteAdelicGL2Subgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_iSup_inf_levelInvariantSubmodule_inf_archCutSubmodule_le
 attribute [-instance] AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar
 attribute [-simp] AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed
@@ -210,7 +214,7 @@ theorem exists_reps {ι : Type} [Finite ι] (Φ : ι → (AdelicGL2 (𝓞 F) F �
         exact hv i y
       · intro hv i y
         have := congrArg (fun f => FLT.SmoothVectors.RightTranslationFn.toFun f y) (hv i)
-        simp only [Subgroup.smul_def, FLT.SmoothVectors.RightTranslationFn.toFun_smul,
+        simp only [FLT.SmoothVectors.RightTranslationFn.toFun_smul,
           FLT.SmoothVectors.RightTranslationFn.toFun_mk] at this
         exact this
     rw [hset]
@@ -242,7 +246,7 @@ theorem exists_levelAverage (D : Set (AdelicGL2 (𝓞 F) F)) {ι : Type} [Finite
       have h2 := hσ j'
       rw [← hjj] at h2
       have := H.mul_mem (H.inv_mem h1) h2
-      simpa [mul_assoc] using this
+      simpa using this
     have hσbij : Function.Bijective σ := (Finite.injective_iff_bijective).mp hσinj
     let e : Fin n ≃ Fin n := Equiv.ofBijective σ hσbij
     show (n : ℂ)⁻¹ * ∑ j, Φ i (x * u * (r j : AdelicGL2 (𝓞 F) F)) = (n : ℂ)⁻¹ * ∑ j, Φ i (x * (r j : AdelicGL2 (𝓞 F) F))

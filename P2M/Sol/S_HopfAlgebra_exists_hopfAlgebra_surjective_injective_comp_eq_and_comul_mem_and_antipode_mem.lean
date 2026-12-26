@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq_and_comul_mem_and_antipode_mem
 
 set_option autoImplicit false
@@ -67,7 +73,7 @@ private theorem map_ι_ι_injective : Function.Injective (Algebra.TensorProduct.
     induction z using TensorProduct.induction_on with
     | zero => simp
     | tmul a b => simp
-    | add x y hx hy => simp [map_add, hx, hy]
+    | add x y hx hy => simp [hx, hy]
   intro z w hzw
   rw [h3, h3] at hzw
   exact h1 (h2 hzw)
@@ -179,7 +185,7 @@ private theorem coassocQ :
     | tmul a b => simp
     | add x y hx hy => simp only [map_add, hx, hy]
   have hco := congrArg (fun f : H →ₗ[R] H ⊗[R] (H ⊗[R] H) => f x) (Coalgebra.coassoc (R := R) (A := H))
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hco
+  simp only [LinearMap.comp_apply] at hco
   rw [comulQ_p, E1, E2, ← hco]
   exact assoc_nat (π φ).toLinearMap _
 
@@ -261,7 +267,7 @@ private theorem map_antipode (φ : H →ₐc[R] H') (x : H) :
     let ρ := Coalgebra.Repr.arbitrary R c
     have hs := HopfAlgebra.sum_antipode_mul_eq_algebraMap_counit ρ
     rw [← ρ.eq, map_sum, map_sum]
-    simp only [TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.comp_apply]
+    simp only [TensorProduct.map_tmul, LinearMap.mul'_apply]
     calc ∑ i ∈ ρ.index, φL (HopfAlgebra.antipode R (ρ.left i)) * φL (ρ.right i)
         = φ (∑ i ∈ ρ.index, HopfAlgebra.antipode R (ρ.left i) * ρ.right i) := by
           rw [map_sum]
@@ -290,7 +296,7 @@ private theorem map_antipode (φ : H →ₐc[R] H') (x : H) :
     have hcu : Coalgebra.counit (φ c) = Coalgebra.counit (R := R) c := by
       simp
     rw [← ρ.eq, map_sum, map_sum]
-    simp only [TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.comp_apply]
+    simp only [TensorProduct.map_tmul, LinearMap.mul'_apply]
     rw [← hcu, ← hs]
     rfl
   have hLR : L = Rt := left_inv_eq_right_inv hL hR
@@ -401,7 +407,7 @@ private theorem ι_comul :
     intro t
     induction t using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [ι_π]; rfl
+    | tmul a b => simp; rfl
     | add x y hx hy => simp only [map_add, hx, hy]
   rw [E]
   have hmap := congrArg (fun f : H →ₗ[R] H' ⊗[R] H' => f x) (CoalgHomClass.map_comp_comul φ)

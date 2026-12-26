@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_coeff_eq_zero_of_linearPart_eq_zero_of_subst_eq_charP
 
 set_option autoImplicit false
@@ -413,14 +419,14 @@ private theorem key_identity (hθ0 : ∀ i, (θ i).constantCoeff = 0)
           ∘ Sum.inl) l e) = subst (inlX d R) (a.prod fun l e => θ l ^ e) := by
       rw [← coe_substAlgHom hasSubst_inlX, map_finsuppProd]
       refine Finset.prod_congr rfl fun l _ => ?_
-      simp only [Function.comp_apply, map_pow, coe_substAlgHom, Sum.elim_inl]
+      simp only [Function.comp_apply, map_pow, Sum.elim_inl]
     have h2 : (b.prod fun l e => ((fun s e => (Sum.elim
         (fun j => subst (fun l => (X (Sum.inl l) : MvPowerSeries (Fin d ⊕ Fin d) R)) (θ j))
         (fun j => subst (fun l => (X (Sum.inr l) : MvPowerSeries (Fin d ⊕ Fin d) R)) (θ j)) s) ^ e)
           ∘ Sum.inr) l e) = subst (inrX d R) (b.prod fun l e => θ l ^ e) := by
       rw [← coe_substAlgHom hasSubst_inrX, map_finsuppProd]
       refine Finset.prod_congr rfl fun l _ => ?_
-      simp only [Function.comp_apply, map_pow, coe_substAlgHom, Sum.elim_inr]
+      simp only [Function.comp_apply, map_pow, Sum.elim_inr]
     rw [h1, h2, coeff_sumElim_subst_inlX_mul_subst_inrX,
       coeff_single_finsuppProd_pow_eq_zero θ hθ0 hθ1, mul_zero, smul_zero]
 

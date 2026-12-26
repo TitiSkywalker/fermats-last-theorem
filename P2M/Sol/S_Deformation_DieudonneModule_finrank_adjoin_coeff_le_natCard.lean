@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_DieudonneModule_finrank_adjoin_coeff_le_natCard
 
 set_option autoImplicit false
@@ -319,7 +325,7 @@ theorem s_mul_mono_mem_range
       have hsum₀ : (∑ j, (b₀ j : ℕ)) ≤ t := by
         have h1 : (∑ j, (b₀ j : ℕ)) + (b i : ℕ) = ∑ j, (b j : ℕ) := by
           rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i), ← Finset.add_sum_erase _ _ (Finset.mem_univ i)]
-          simp only [hb₀, Function.update_self, Fin.val_mk, zero_add]
+          simp only [hb₀, Function.update_self, zero_add]
           rw [add_comm]
           congr 1
           exact Finset.sum_congr rfl fun j hj => by
@@ -551,7 +557,7 @@ theorem main : ∀ (c : ℕ) (N : AddSubgroup M) [Finite N], Nat.card N = c →
           nsmul_mem (ν i).2 _)⟩ : N) : N) = z - ∑ i, m i • ν i := by
         apply Subtype.ext; simp
       have h1 : ψ (z - ∑ i, m i • ν i) = 0 := by
-        rw [← hw]; exact hψN' _ (by simpa using hm)
+        rw [← hw]; exact hψN' _ (hm)
       rw [map_sub, map_sum, sub_eq_zero] at h1
       simp only [map_nsmul] at h1
       change Submodule.Quotient.mk _ = ∑ i, m i • Submodule.Quotient.mk (s i) at h1

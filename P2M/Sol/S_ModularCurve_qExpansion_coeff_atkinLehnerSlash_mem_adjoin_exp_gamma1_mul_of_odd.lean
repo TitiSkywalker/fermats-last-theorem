@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_exists_odd_isIntegralQExp_qExpansion_atkinLehnerSlash_coeff_mem_adjoin_exp
-import Theorems.Thm_ModularCurve_qExpansion_coeff_atkinLehnerSlash_mem_adjoin_exp_gamma1_mul_of_even
-import Theorems.Thm_ModularCurve_exists_modularForm_coe_eq_atkinLehnerSlash_gamma1_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_exists_odd_isIntegralQExp_qExpansion_atkinLehnerSlash_coeff_mem_adjoin_exp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpansion_coeff_atkinLehnerSlash_mem_adjoin_exp_gamma1_mul_of_odd
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion
 attribute [-simp] ModularCurve.IntegralWeightOneForm.mk.injEq ModularCurve.IntegralWeightOneForm.mk.sizeOf_spec ModularCurve.IgusaCover.IgusaDiamondData.mk.sizeOf_spec ModularCurve.IgusaCover.coe_incl ModularCurve.IgusaCover.IgusaDiamondData.mk.injEq AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom
@@ -23,7 +26,7 @@ theorem coeff_mem_of_mul_eq {S : Subfield ℂ} {x a b : PowerSeries ℂ}
   have hex : ∃ r, b.coeff r ≠ 0 := by
     by_contra hno
     push Not at hno
-    exact hb0 (PowerSeries.ext fun n => by simpa using hno n)
+    exact hb0 (PowerSeries.ext fun n => hno n)
   let r := Nat.find hex
   have hr : b.coeff r ≠ 0 := Nat.find_spec hex
   have hlt : ∀ j, j < r → b.coeff j = 0 := fun j hj => by
@@ -72,7 +75,7 @@ theorem coe_eq_zero_of_odd {N : ℕ} (hN : N ∣ 2) {k : ℤ} (hk : Odd k) (f : 
   have : f τ = 0 := by
     have : (2 : ℂ) * f τ = 0 := by linear_combination h
     simpa using this
-  simpa using this
+  exact this
 
 theorem isIntegralQExp_mul {N : ℕ} {k k' : ℤ} {f : ModularForm (Γ1 N) k} {h : ModularForm (Γ1 N) k'}
     {r s : PowerSeries ℤ} (hf : ModularCurve.IsIntegralQExp f r) (hh : ModularCurve.IsIntegralQExp h s) :
@@ -103,7 +106,7 @@ theorem solution
       rw [this]
     have hf0 : (⇑f : ℍ → ℂ) = 0 := coe_eq_zero_of_odd hN hk f
     have : (fun τ : ℍ => ((⇑f : ℍ → ℂ) ∣[k] γ) (ModularForm.heckeDiagMatrix p • τ)) = 0 := by
-      ext τ; simp [hf0, SlashAction.zero_slash]
+      ext τ; simp [hf0]
     rw [this, UpperHalfPlane.qExpansion_zero]
     simp
   ·
@@ -142,7 +145,7 @@ theorem solution
           rw [mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr hp0)]
         have := congrFun hFh τ'
         rw [hFh0, hτ] at this
-        simpa using this.symm
+        exact this.symm
       have : (⇑h : ℍ → ℂ) = (((⇑h : ℍ → ℂ) ∣[k'] γ) ∣[k'] γ⁻¹) := by
         rw [← SlashAction.slash_mul, mul_inv_cancel, SlashAction.slash_one]
       rw [this, hslash, SlashAction.zero_slash]

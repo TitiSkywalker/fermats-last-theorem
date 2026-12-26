@@ -1,22 +1,27 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Definitions.Def_CerednikDrinfeld_EdgeFamilyConstants
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecialCartierModule_toGradedCartierModuleData
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isHomogeneousVBasis
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_endAct_varpiEnd_eq_teichmuller_sub_smul_add_verschiebungInt_of_hasStructureConstants_edgeConstants
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Definitions.Def_CerednikDrinfeld_EdgeFamilyConstants
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecialCartierModule_toGradedCartierModuleData
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isHomogeneousVBasis
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_endAct_varpiEnd_eq_teichmuller_sub_smul_add_verschiebungInt_of_hasStructureConstants_edgeConstants
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_basis_cartierModule_eq_of_hasStructureConstants_edgeConstants
 attribute [-instance] MvFormalGroup.SeriesPoint.instAddCommGroup MvFormalGroup.SeriesPoint.instNeg MvFormalGroup.SeriesPoint.instAdd MvFormalGroup.SeriesPoint.instZero MvFormalGroup.WittLaw.charP_mvPowerSeries MvFormalGroup.SeriesPoint.instAddGroup
 attribute [-simp] MvFormalGroup.BigWittLaw.projPoly_zero MvFormalGroup.BigWittLaw.constantCoeff_frobFactor MvFormalGroup.BigWittLaw.constantCoeff_geomSeries MvFormalGroup.BigWittLaw.wittCoordFam_apply MvFormalGroup.BigWittLaw.wittCoord_zero MvFormalGroup.BigWittLaw.constantCoeff_killProd MvFormalGroup.BigWittLaw.constantCoeff_genSeries MvFormalGroup.BigWittLaw.coeff_genSeries_zero MvFormalGroup.BigWittLaw.frobFam_apply MvFormalGroup.BigWittLaw.coeff_genSeries_succ MvFormalGroup.BigWittLaw.projFam_apply MvPowerSeries.blockPermEmbed_apply MvFormalGroup.WittLaw.pairSeries_one MvFormalGroup.SeriesPoint.val_neg MvFormalGroup.WittLaw.coe_verPt MvFormalGroup.WittLaw.coeff_curveTautPt MvFormalGroup.WittLaw.coe_wittSMulPt MvFormalGroup.WittLaw.coe_frobPt MvFormalGroup.WittLaw.coeff_tautPt MvFormalGroup.WittLaw.coe_add_coeff MvFormalGroup.SeriesPoint.val_substPt MvFormalGroup.WittLaw.coeff_frobPt MvFormalGroup.WittLaw.pairSeries_zero MvFormalGroup.WittLaw.coeff_teichPt MvFormalGroup.SeriesPoint.val_mapPt MvFormalGroup.CartierModule.val_evalPtFun MvFormalGroup.CartierModule.presPiHom_apply MvFormalGroup.SeriesPoint.val_zero MvFormalGroup.SeriesPoint.val_add MvFormalGroup.CartierModule.val_evalPt MvFormalGroup.WittLaw.coeff_substPt MvFormalGroup.SeriesPoint.mk.injEq MvFormalGroup.SeriesPoint.mk.sizeOf_spec
@@ -197,7 +202,7 @@ theorem Dv4_A3 {k : ℕ} {a : Fin 4 → 𝕎} (h : Dv4 k k k k a) :
 theorem Dv4_A3q (q : ℕ) {a : Fin 4 → 𝕎} {k : ℕ} (h : Dv4 k k k k a) :
     Dv4 (k + q) (k + q) (k + q) (k + q) ((A e₀ 0)^[3 * q] a) := by
   induction q with
-  | zero => simpa using h
+  | zero => exact h
   | succ q ih =>
     have : 3 * (q + 1) = 3 + 3 * q := by ring
     rw [this, Function.iterate_add_apply, ← add_assoc]
@@ -359,7 +364,7 @@ theorem V_L_psiVec (h : Rel δ₀ δ₁ e₀ e₁) (a : Fin 4 → 𝕎) (r0 r1 :
   rw [h.1, h.2, map_add, map_add, V_smul, V_smul]
   unfold L
   rw [psiVec_0, psiVec_1, psiVec_2, psiVec_3, map_add, map_add, map_add, V_smul, V_smul, V_smul, V_smul]
-  simp only [τ_add, τ_mul, τ_frob, h0, h1]
+  simp only [τ_add, τ_mul, τ_frob, h0]
   module
 
 theorem psi_step (hU : Digits δ₀ δ₁) (h : Rel δ₀ δ₁ e₀ e₁) {a : Fin 4 → 𝕎} (ha : L δ₀ δ₁ a = 0) :
@@ -376,13 +381,13 @@ theorem psi_step (hU : Digits δ₀ δ₁) (h : Rel δ₀ δ₁ e₀ e₁) {a : 
   obtain ⟨cy, hcy, huniq⟩ := hU 0
   have e1 : ((fun _ => (0 : κ)), (0 : M)) = cy := huniq _ (by simp)
   have e2 : (![d0, d1], L δ₀ δ₁ (psiVec e₀ e₁ a r0 r1)) = cy := huniq _ (by
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
     rw [← key, ha])
   have e3 := e2.trans e1.symm
   rw [Prod.ext_iff] at e3
   obtain ⟨e3a, e3b⟩ := e3
-  have hd0' : d0 = 0 := by have := congr_fun e3a 0; simpa using this
-  have hd1' : d1 = 0 := by have := congr_fun e3a 1; simpa using this
+  have hd0' : d0 = 0 := by have := congr_fun e3a 0; exact this
+  have hd1' : d1 = 0 := by have := congr_fun e3a 1; exact this
   refine ⟨psiVec e₀ e₁ a r0 r1, e3b, ?_⟩
   funext l
   fin_cases l
@@ -471,7 +476,7 @@ theorem digits_of_model
         (verschiebungInt (p := p) (Φ := X.F)) cy.2 := by
     intro x
     have h := hVB.2 x
-    simp only [Fin.sum_univ_two, FormalODModule.toGradedCartierModuleData_verschiebung_apply] at h
+    simp only [Fin.sum_univ_two] at h
     exact h
   refine ⟨h2, ?_⟩
   intro x

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IrreducibleSpace_genericPoint_mem_range_of_denseRange
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem solution
     (IrreducibleSpace.isIrreducible_univ Y)) t
     (by
       intro z hz
-      simp only [t, Finset.mem_image, Set.Finite.mem_toFinset] at hz
+      simp only [t, Finset.mem_image] at hz
       obtain ⟨Z, -, rfl⟩ := hz
       exact isClosed_closure) hcov
   simp only [t, Finset.mem_image, Set.Finite.mem_toFinset] at hz

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_choose_two_le_of_basis_ker_linearCombination
 
 set_option autoImplicit false
@@ -100,7 +106,7 @@ theorem main [IsLocalRing R]
     let c : Fin m → Fin m → R := fun i j => if h : i < j then G ⟨(i, j), h⟩ else 0
     have hwc : (w : Fin m → R) = ∑ q : Fin m × Fin m, c q.1 q.2 • kvec σ q := by
       rw [hw, Submodule.coe_sum]
-      simp only [Submodule.coe_smul, hkv]
+      simp only [Submodule.coe_smul]
       have hGc : ∀ p : LtPair m, G p • kvec σ p.1 =
           (fun q : Fin m × Fin m => c q.1 q.2 • kvec σ q) p.1 := by
         rintro ⟨⟨i, j⟩, hij⟩

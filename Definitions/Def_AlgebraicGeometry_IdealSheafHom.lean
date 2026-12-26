@@ -1,4 +1,10 @@
-import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
+module
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
 

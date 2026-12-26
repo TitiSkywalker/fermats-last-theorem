@@ -1,17 +1,20 @@
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
-import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Algebra.Algebra.Tower
-import Mathlib.RingTheory.HopkinsLevitzki
-import Mathlib.RingTheory.Ideal.NatInt
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.TensorProduct.Maps
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.RingTheory.Noetherian.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
+public import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
+public import Mathlib.RingTheory.Artinian.Module
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.RingTheory.HopkinsLevitzki
+public import Mathlib.RingTheory.Ideal.NatInt
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_exists_ne_zero_forall_apply_eq_smul_of_ringHom
 
 open Ideal
@@ -26,7 +29,7 @@ theorem FrobChareqEngine.engine3
     intro a b hab
     refine FaithfulSMul.eq_of_smul_eq_smul (α := V) fun v => ?_
     have := congrArg (fun f : Module.End K V => f v) hab
-    simpa using this
+    exact this
   haveI : Module.Finite K A :=
     Module.Finite.of_injective (Algebra.lsmul K K V : A →ₐ[K] Module.End K V).toLinearMap hinj
   haveI : IsArtinianRing A := IsArtinianRing.of_finite K A
@@ -59,7 +62,7 @@ theorem FrobChareqEngine.engine3
     exact Submodule.zero_mem _
   · have : a ∈ (⊥ : Submodule A V).colon {x} := hx ▸ ha
     rw [Submodule.mem_colon_singleton] at this
-    simpa using this
+    exact this
 
 theorem FrobChareqEngine.engine4
     {K A V : Type*} [Field K] [CommRing A] [Algebra K A] [AddCommGroup V] [Module K V]
@@ -153,7 +156,7 @@ theorem solution {K V T : Type*} [Field K] [CharZero K] [AddCommGroup V] [Module
     apply Subtype.ext
     apply IsAddTorsionFree.nsmul_right_injective hn
     have := congrArg Subtype.val hab
-    simpa using this
+    exact this
 
   haveI : Module.Finite ℤ L := Module.Finite.iff_fg.mpr hL
   let eL : L ≃ₗ[ℤ] LT :=
@@ -174,8 +177,7 @@ theorem solution {K V T : Type*} [Field K] [CharZero K] [AddCommGroup V] [Module
     apply hfaith
     intro x hx
     have h := congrArg (fun f : Module.End ℤ LT => ((f ⟨x, hx⟩ : LT) : V)) hst
-    simp only [RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_toIntLinearMap,
-      AddMonoidHom.coe_coe, ψ, Module.toModuleEnd_apply, DistribSMul.toLinearMap_apply] at h
+    simp only [RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe, ψ, Module.toModuleEnd_apply, DistribSMul.toLinearMap_apply] at h
     rw [map_sub, LinearMap.sub_apply, sub_eq_zero]
     exact h
   haveI : Module.Finite ℤ T := Module.Finite.of_injective _ hψ

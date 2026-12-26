@@ -1,22 +1,19 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_ReductionFunctor
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Mathlib
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_sum_toFn_mul_eq_qCoeff_mul_of_mem_span_of_isHeckeCosetSystem
-import Theorems.Thm_CuspForm_sum_slash_map_inv_slash_heckeDiagMatrix_eq_coe_heckeTLinH
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_ReductionFunctor
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_sum_toFn_mul_eq_qCoeff_mul_of_mem_span_of_isHeckeCosetSystem
+public import Theorems.Thm_CuspForm_sum_slash_map_inv_slash_heckeDiagMatrix_eq_coe_heckeTLinH
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+public import Definitions.Def_CuspForm_Newforms
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_heckeTLinH_eq_qCoeff_smul_of_components_of_isNewform
@@ -388,11 +385,11 @@ theorem shapeA_q {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓq' : ℓ ≠ q) (ℓq : ℤ
     have n01 : ‖((k : Matrix (Fin 2) (Fin 2) ℚ_[q]) - 1) 0 1‖ ≤ (q : ℝ)⁻¹ := by
       rw [e01, norm_div, norm_neg, hunorm, div_one, norm_intCast_le_inv_iff]; exact htq
     have n00 : ‖((k : Matrix (Fin 2) (Fin 2) ℚ_[q]) - 1) 0 0‖ ≤ (q : ℝ)⁻¹ := by
-      rw [hk_val]; simp [Matrix.one_apply]
+      rw [hk_val]; simp
     have n10 : ‖((k : Matrix (Fin 2) (Fin 2) ℚ_[q]) - 1) 1 0‖ ≤ (q : ℝ)⁻¹ := by
-      rw [hk_val]; simp [Matrix.one_apply]
+      rw [hk_val]; simp
     have n11 : ‖((k : Matrix (Fin 2) (Fin 2) ℚ_[q]) - 1) 1 1‖ ≤ (q : ℝ)⁻¹ := by
-      rw [hk_val]; simp [Matrix.one_apply]
+      rw [hk_val]; simp
     intro i j
     rw [show ((q : ℝ) ^ (-((1 : ℕ) : ℤ))) = (q : ℝ)⁻¹ by simp]
     fin_cases i <;> fin_cases j
@@ -404,7 +401,7 @@ theorem shapeA_q {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓq' : ℓ ≠ q) (ℓq : ℤ
     have hprod : Matrix.GeneralLinearGroup.map (algebraMap ℚ ℚ_[q]) γ * du' * k = du := by
       refine Matrix.GeneralLinearGroup.ext fun i j => ?_
       rw [Units.val_mul, Units.val_mul, hγ_val, hdu'_val, hk_val, hdu_val]
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp) <;> ring
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> (try field_simp) <;> ring
     rw [← hprod]
     simp only [map_inv, mul_assoc, inv_mul_cancel_left]
 
@@ -452,11 +449,11 @@ theorem shapeB_q {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓq' : ℓ ≠ q) (ℓq : ℤ
     rw [hdu', diagOne_val, coe_unitsMap_mul_inv q ℓq hℓq]
   refine ⟨k, ?_, ?_⟩
   · rw [FLT.SmoothVectors.mem_gl2CongruenceSubgroup_iff_of_one_le q le_rfl]
-    have e00 : (K - 1) 0 0 = (((ℓ : ℤ) * d - 1 : ℤ) : ℚ_[q]) := by simp [hK, Matrix.one_apply]
+    have e00 : (K - 1) 0 0 = (((ℓ : ℤ) * d - 1 : ℤ) : ℚ_[q]) := by simp [hK]
     have e01 : (K - 1) 0 1 = -(ℓ : ℚ_[q]) * uq⁻¹ * b := by simp [hK, Matrix.one_apply]
-    have e10 : (K - 1) 1 0 = -(ℓ : ℚ_[q])⁻¹ * uq * c := by simp [hK, Matrix.one_apply]
+    have e10 : (K - 1) 1 0 = -(ℓ : ℚ_[q])⁻¹ * uq * c := by simp [hK]
     have e11 : (K - 1) 1 1 = (ℓ : ℚ_[q])⁻¹ * (((a - ℓ : ℤ)) : ℚ_[q]) := by
-      simp [hK, Matrix.one_apply]; field_simp
+      simp [hK]; field_simp
     have hℓd : (q : ℤ) ∣ ℓ * d - 1 := by
       have h1 : ((a : ℤ) : ZMod q) * (d : ZMod q) - (b : ZMod q) * (c : ZMod q) = 1 := by exact_mod_cast congrArg (fun z : ℤ => (z : ZMod q)) hdet
       rw [hσa, (ZMod.intCast_zmod_eq_zero_iff_dvd b q).mpr hσb, zero_mul, sub_zero] at h1
@@ -484,7 +481,7 @@ theorem shapeB_q {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓq' : ℓ ≠ q) (ℓq : ℤ
       rw [Units.val_mul, Units.val_mul, hγ_val, hdu'_val, hk_val, hK, hdu_val]
       have : (a : ℚ_[q]) * d - b * c = 1 := by exact_mod_cast hdet
       fin_cases i <;> fin_cases j
-      all_goals (simp [Matrix.mul_apply, Fin.sum_univ_two]; try field_simp)
+      all_goals (simp [Matrix.mul_apply]; try field_simp)
       all_goals (first | linear_combination this | ring1 | linear_combination uq * this)
     rw [← hprod]
     simp only [map_inv, mul_assoc, inv_mul_cancel_left]
@@ -606,7 +603,7 @@ theorem isLocalLevelZero_shapeA (N : ℕ)
     rw [Units.val_mul, map_coe_eq, coe_gammaA_inv t γ hγ, LocalGL2.coe_localRepSome]
     ext i j : 1
     fin_cases i <;> fin_cases j
-    all_goals simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val', Matrix.head_cons, Matrix.head_fin_const, map_neg, map_mul, map_inv₀, map_one, map_zero, mul_one, mul_zero, zero_mul, add_zero, zero_add, one_mul, Fin.isValue, Fin.zero_eta, Fin.mk_one]
+    all_goals simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val', Matrix.head_cons, Matrix.head_fin_const, map_neg, map_mul, map_inv₀, map_one, map_zero, mul_one, mul_zero, zero_mul, add_zero, zero_add, Fin.isValue, Fin.zero_eta, Fin.mk_one]
     all_goals (first | rfl | ring1 | skip)
   have hCi : ((((Matrix.GeneralLinearGroup.map (algebraMap ℚ Kℓ) γ⁻¹ * LocalGL2.localRepSome ϖ hϖ0 s)⁻¹ : GL (Fin 2) Kℓ)) :
       Matrix (Fin 2) (Fin 2) Kℓ) = !![ϖ'⁻¹ * ℓ', ϖ'⁻¹ * (t' - s'); 0, 1] := by
@@ -615,7 +612,7 @@ theorem isLocalLevelZero_shapeA (N : ℕ)
         LocalGL2.coe_localRepSome_inv ϖ hϖ0 s]
     ext i j : 1
     fin_cases i <;> fin_cases j
-    all_goals simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val', Matrix.head_cons, Matrix.head_fin_const, map_neg, map_mul, map_inv₀, map_one, map_zero, mul_one, mul_zero, zero_mul, add_zero, zero_add, one_mul, Fin.isValue, Fin.zero_eta, Fin.mk_one]
+    all_goals simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val', Matrix.head_cons, Matrix.head_fin_const, map_neg, map_inv₀, map_one, map_zero, mul_one, mul_zero, zero_mul, add_zero, zero_add, one_mul, Fin.isValue, Fin.zero_eta, Fin.mk_one]
     all_goals (first | rfl | ring1 | skip)
   have hst' : Valued.v (s' - t') ≤ Valued.v ℓ' := hℓval ▸ hst
   have hts' : Valued.v (t' - s') ≤ Valued.v ϖ' := by rw [Valuation.map_sub_swap]; exact hval ▸ hst
@@ -643,7 +640,7 @@ variable {ℓ : ℕ} [hℓF : Fact ℓ.Prime]
 theorem coe_gammaB (σ : SL(2, ℤ)) (γ : GL (Fin 2) ℚ)
     (hγ : (γ : Matrix (Fin 2) (Fin 2) ℚ) = ((σ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).map (Int.cast : ℤ → ℚ) * !![1, 0; 0, (ℓ : ℚ)]) :
     (γ : Matrix (Fin 2) (Fin 2) ℚ) = !![(σ 0 0 : ℚ), (σ 0 1 : ℚ) * ℓ; (σ 1 0 : ℚ), (σ 1 1 : ℚ) * ℓ] := by
-  rw [hγ]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  rw [hγ]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem coe_gammaB_inv (σ : SL(2, ℤ)) (c₀ : ℤ) (hc : σ 1 0 = ℓ * c₀) (γ : GL (Fin 2) ℚ)
     (hγ : (γ : Matrix (Fin 2) (Fin 2) ℚ) = ((σ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).map (Int.cast : ℤ → ℚ) * !![1, 0; 0, (ℓ : ℚ)]) :
@@ -655,7 +652,7 @@ theorem coe_gammaB_inv (σ : SL(2, ℤ)) (c₀ : ℤ) (hc : σ 1 0 = ℓ * c₀)
   have hdet' : (σ 0 0 : ℚ) * σ 1 1 - σ 0 1 * (ℓ * c₀) = 1 := by rw [← hc']; exact hdet
   apply coe_inv_of_mul_eq_one
   rw [coe_gammaB σ γ hγ, hc']; ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp)
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> (try field_simp)
   all_goals first
     | ring1
     | (linear_combination hdet')
@@ -706,7 +703,7 @@ theorem isLocalLevelZero_shapeB {N : ℕ} (hbound : idealBound (𝓞 ℚ) (ratLe
     rw [Units.val_mul, map_coe_eq, coe_gammaB_inv σ c₀ hc γ hγ, LocalGL2.coe_localRepInf]
     ext i j
     fin_cases i <;> fin_cases j
-    all_goals simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val', Matrix.head_cons, Matrix.head_fin_const, map_neg, map_mul, map_inv₀, map_one, map_zero, mul_one, mul_zero, zero_mul, add_zero, zero_add, one_mul, Fin.isValue, Fin.zero_eta, Fin.mk_one]
+    all_goals simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val', Matrix.head_cons, Matrix.head_fin_const, map_neg, map_mul, map_inv₀, map_one, map_zero, mul_one, mul_zero, zero_mul, add_zero, zero_add, Fin.isValue, Fin.zero_eta, Fin.mk_one]
     all_goals (first | rfl | ring1 | skip)
   have hCi : ((((Matrix.GeneralLinearGroup.map (algebraMap ℚ Kℓ) γ⁻¹ * LocalGL2.localRepInf ϖ hϖ0)⁻¹ : GL (Fin 2) Kℓ)) :
       Matrix (Fin 2) (Fin 2) Kℓ) = !![a', b' * ℓ'; ϖ'⁻¹ * (ℓ' * c₀'), ϖ'⁻¹ * (d' * ℓ')] := by
@@ -714,7 +711,7 @@ theorem isLocalLevelZero_shapeB {N : ℕ} (hbound : idealBound (𝓞 ℚ) (ratLe
     rw [mul_inv_rev, Units.val_mul, ← map_inv, inv_inv, map_coe_eq, coe_gammaB σ γ hγ, hc', coe_localRepInf_inv' ϖ hϖ0]
     ext i j
     fin_cases i <;> fin_cases j
-    all_goals simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val', Matrix.head_cons, Matrix.head_fin_const, map_neg, map_mul, map_inv₀, map_one, map_zero, mul_one, mul_zero, zero_mul, add_zero, zero_add, one_mul, Fin.isValue, Fin.zero_eta, Fin.mk_one]
+    all_goals simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val', Matrix.head_cons, map_neg, map_mul, map_inv₀, map_one, map_zero, mul_one, mul_zero, zero_mul, add_zero, zero_add, one_mul, Fin.isValue, Fin.zero_eta, Fin.mk_one]
     all_goals (first | rfl | ring1 | skip)
   have key1 : Valued.v (ℓ'⁻¹ * ϖ') ≤ 1 := v_inv_mul_le_one hℓ0 (by rw [hval, hℓval])
   have key2 : Valued.v (ϖ'⁻¹ * ℓ') ≤ 1 := v_inv_mul_le_one hϖ0 (by rw [hval, hℓval])
@@ -722,8 +719,8 @@ theorem isLocalLevelZero_shapeB {N : ℕ} (hbound : idealBound (𝓞 ℚ) (ratLe
   · rw [hC, mem_integers_iff]
     fin_cases i <;> fin_cases j
     · exact hd1
-    · simpa [map_neg, map_mul] using mul_le_one' hb1 hϖ1
-    · simpa [map_neg] using hc1
+    · simpa [map_mul] using mul_le_one' hb1 hϖ1
+    · simpa using hc1
     · show Valued.v (a' * ℓ'⁻¹ * ϖ') ≤ 1
       rw [mul_assoc, map_mul]; exact mul_le_one' ha1 key1
   · rw [hCi, mem_integers_iff]
@@ -734,7 +731,7 @@ theorem isLocalLevelZero_shapeB {N : ℕ} (hbound : idealBound (𝓞 ℚ) (ratLe
       rw [← mul_assoc, map_mul]; exact mul_le_one' key2 hc1
     · show Valued.v (ϖ'⁻¹ * (d' * ℓ')) ≤ 1
       rw [mul_left_comm, map_mul]; exact mul_le_one' hd1 key2
-  · rw [hC, hbound]; simpa [map_neg] using hc1
+  · rw [hC, hbound]; simpa using hc1
   · rw [hCi, hbound]
     show Valued.v (ϖ'⁻¹ * (ℓ' * c₀')) ≤ 1
     rw [← mul_assoc, map_mul]; exact mul_le_one' key2 hc1
@@ -1113,7 +1110,7 @@ theorem isLocalLevelZero_shapeB_of_ne {p : ℕ} [Fact p.Prime] (hpq : p ≠ q) (
   · intro i j
     rw [coe_gammaB_inv σ _ hc γ hγ]
     fin_cases i <;> fin_cases j
-    · simpa using hint (σ 1 1)
+    · exact hint (σ 1 1)
     · simpa using hint (σ 0 1)
     · simpa [Rat.cast_natCast] using hint ((q * M' : ℕ) : ℤ)
     · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,

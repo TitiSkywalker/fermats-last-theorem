@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Definitions.Def_Nat_MacaulayPow
-import Theorems.Thm_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Definitions.Def_Nat_MacaulayPow
+public import Theorems.Thm_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le
 
 set_option autoImplicit false
@@ -51,7 +56,7 @@ theorem exists_generic_rank [Module.Finite K E] (g : Fin N → E →ₗ[K] F) :
     have hmem : w i ∈ Submodule.span K (Set.range w) := Submodule.subset_span ⟨i, rfl⟩
     have h1 : π (w i) = bW.equivFun ⟨w i, hmem⟩ := by
       have := LinearMap.congr_fun hπ ⟨w i, hmem⟩
-      simpa using this
+      exact this
     have h2 : (⟨w i, hmem⟩ : ↥(Submodule.span K (Set.range w))) = bW i := by
       apply Subtype.ext; simp [bW, Module.Basis.span_apply]
     rw [h1, h2, Module.Basis.equivFun_self]
@@ -63,7 +68,7 @@ theorem exists_generic_rank [Module.Finite K E] (g : Fin N → E →ₗ[K] F) :
     intro a
     ext i j
     simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, PM, Mx, map_sum, map_mul, eval_C,
-      MvPolynomial.eval_X, fam_apply, map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+      MvPolynomial.eval_X, fam_apply, map_smul, Finset.sum_apply, Pi.smul_apply]
     exact Finset.sum_congr rfl fun k _ => mul_comm _ _
   have hdet : ∀ a, eval a PM.det = (Mx a).det := fun a => by rw [RingHom.map_det, hMx]
   have hMx₀ : Mx a₀ = 1 := by
@@ -224,7 +229,7 @@ theorem finrank_map_add {X' : Type*} [AddCommGroup X'] [Module K X']
   rw [LinearMap.range_domRestrict, LinearMap.ker_domRestrict] at h
   have hk : (LinearMap.ker f).comap p.subtype = W.comap p.subtype := by
     ext ⟨x, hx⟩
-    simp only [Submodule.mem_comap, Submodule.subtype_apply, LinearMap.mem_ker]
+    simp only [Submodule.mem_comap, Submodule.subtype_apply]
     exact hker x hx
   rw [hk, (Submodule.comapSubtypeEquivOfLe hW).finrank_eq] at h
   exact h
@@ -282,8 +287,7 @@ theorem exists_generic_codim (m : ℕ) (V : Submodule K (MvPolynomial (Fin M) K)
     apply LinearMap.ext
     intro p
     rw [fam_apply]
-    simp only [g, LinearMap.comp_apply, LinearMap.domRestrict_apply, LinearMap.mulLeft_apply, ← map_smul,
-      ← map_sum]
+    simp only [g, LinearMap.comp_apply, LinearMap.domRestrict_apply, LinearMap.mulLeft_apply, ← map_smul]
     congr 1
     simp [lin, Finset.sum_mul, smul_eq_C_mul, mul_assoc]
   have hrange : ∀ a, LinearMap.range (fam g a) = (mulSub (lin a) m).map V.mkQ := by
@@ -487,7 +491,7 @@ theorem finrank_HS_succ (m : ℕ) :
   have hker : LinearMap.ker (gA e m) = BA e m := by
     apply le_antisymm _ (BA_le_ker heN m)
     rintro ⟨p, hp⟩ hk
-    simp only [LinearMap.mem_ker, gA, LinearMap.domRestrict_apply, AlgHom.toLinearMap_apply] at hk
+    simp only [gA, LinearMap.domRestrict_apply, AlgHom.toLinearMap_apply] at hk
     show p ∈ mulSub (lin e) m
     rw [hle]
     refine mem_mulSub_X_of_φ_eq_zero e ?_ hp hk
@@ -508,7 +512,7 @@ theorem φ_eq_zero_iff {a : Fin (N + 1) → K} (ha : a (Fin.last N) ≠ 0) {m : 
   constructor
   · intro h0
     have : (⟨p, hp⟩ : ↥(HS K (N + 1) (m + 1))) ∈ LinearMap.ker (gA a m) := by
-      simp only [LinearMap.mem_ker, gA, LinearMap.domRestrict_apply, AlgHom.toLinearMap_apply]; exact h0
+      simp only [gA, LinearMap.domRestrict_apply, AlgHom.toLinearMap_apply]; exact h0
     rw [← hker] at this
     exact this
   · intro hB

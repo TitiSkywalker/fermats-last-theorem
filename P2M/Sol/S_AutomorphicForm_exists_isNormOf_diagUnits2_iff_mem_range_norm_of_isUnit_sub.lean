@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_AutomorphicForm_normString_apply_eq_one_tmul_norm_apply_of_diagonal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_normString_apply_eq_one_tmul_norm_apply_of_diagonal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isNormOf_diagUnits2_iff_mem_range_norm_of_isUnit_sub
 
 set_option autoImplicit false
@@ -150,10 +155,10 @@ theorem one_tmul_injective : Function.Injective fun a : A => ((1 : L) ⊗ₜ[K] 
   obtain ⟨g, hg⟩ := LinearMap.exists_leftInverse_of_injective _ hker
   have hg1 : g 1 = 1 := by
     have := LinearMap.congr_fun hg (1 : K)
-    simpa [LinearMap.toSpanSingleton_apply] using this
+    simpa using this
   intro a b hab
   have h := congrArg (fun z : L ⊗[K] A => TensorProduct.lid K A (LinearMap.rTensor A g z)) hab
-  simpa [LinearMap.rTensor_tmul, hg1] using h
+  simpa [hg1] using h
 
 end Inj
 
@@ -222,7 +227,7 @@ theorem solution
     obtain ⟨-, -, h00, h11⟩ :=
       AutomorphicForm.normString_apply_eq_one_tmul_norm_apply_of_diagonal K L σ hgen A t h10 h01
     rw [hNt, hγ, hd] at h00 h11
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one] at h00 h11
     refine ⟨⟨hα.unit, ?_⟩, ⟨hβ.unit, ?_⟩⟩
     · change Algebra.norm A ((hα.unit : (L ⊗[K] A)ˣ) : L ⊗[K] A) = (x : A)

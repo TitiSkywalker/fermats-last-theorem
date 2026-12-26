@@ -1,6 +1,10 @@
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
-import Mathlib.RepresentationTheory.Invariants
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -63,7 +67,7 @@ noncomputable def selmer (L : ∀ v, Submodule k (H1 (Rep.res (loc v) M))) :
 omit [Fintype ι] in
 lemma mem_selmer_iff (L : ∀ v, Submodule k (H1 (Rep.res (loc v) M))) (x : H1 M) :
     x ∈ selmer loc M L ↔ ∀ v, (locRes loc M v).hom x ∈ L v := by
-  simp [selmer, Submodule.mem_iInf]
+  simp [selmer]
 
 def orthogonal {V W : Type u} [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]
     (B : V →ₗ[k] W →ₗ[k] k) (L : Submodule k V) : Submodule k W :=

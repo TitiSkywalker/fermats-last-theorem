@@ -1,8 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_rows_exact
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_dV_comp_biAug
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_rows_exact
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_dV_comp_biAug
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_HTot_equiv
 
 set_option autoImplicit false
@@ -142,7 +146,7 @@ theorem stair_surj (n : ℕ)
       have h0 := congrFun hc ⟨(0, n + 2), by omega⟩
       rwa [Pi.zero_apply, DoubleComplex.dTot_apply_zero_succ] at h0
     refine ⟨y, 0, hdy, funext fun ⟨⟨pp, q⟩, hpq⟩ => ?_⟩
-    simp only [Pi.add_apply, map_zero, Pi.zero_apply, add_zero]
+    simp only [map_zero, Pi.zero_apply, add_zero]
     match pp, hpq with
     | 0, hpq =>
       obtain rfl : q = n + 1 := by omega

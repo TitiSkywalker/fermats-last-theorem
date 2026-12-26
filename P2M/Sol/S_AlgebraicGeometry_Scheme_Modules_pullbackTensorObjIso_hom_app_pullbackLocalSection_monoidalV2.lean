@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_PresheafOfModules_InternalHom
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_PresheafOfModules_PullbackMonoidal
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PresheafOfModules_InternalHom
+public import Definitions.Def_SheafOfModules_MonoidalV2
+public import Definitions.Def_PresheafOfModules_PullbackMonoidal
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection_monoidalV2
 
 set_option autoImplicit false
@@ -129,7 +134,7 @@ lemma cmpIso_hom_comp_tensorHom {L L' M M' : Y.Modules} (φ : L ⟶ L') (ψ : M 
       (Modules.sheafify Y).map ((ι Y).map φ ⊗ₘ (ι Y).map ψ) ≫ (cmpIso L' M').hom := by
   have hφ := (adj Y).counit.naturality φ
   have hψ := (adj Y).counit.naturality ψ
-  simp only [Functor.comp_map, Functor.id_map] at hφ hψ
+  simp only [Functor.id_map] at hφ hψ
   have hε : ((adj Y).counit.app L ⊗ₘ (adj Y).counit.app M) ≫ (φ ⊗ₘ ψ) =
       ((Modules.sheafify Y).map ((ι Y).map φ) ⊗ₘ (Modules.sheafify Y).map ((ι Y).map ψ)) ≫
         ((adj Y).counit.app L' ⊗ₘ (adj Y).counit.app M') := by

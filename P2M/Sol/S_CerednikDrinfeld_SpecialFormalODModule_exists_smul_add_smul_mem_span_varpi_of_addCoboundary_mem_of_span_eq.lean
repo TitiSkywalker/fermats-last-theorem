@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_smul_add_smul_mem_span_varpi_of_addCoboundary_mem_of_span_eq
 
 set_option autoImplicit false
@@ -28,7 +33,7 @@ theorem exists_natCast_of_pow_eq {K : Type*} [Field K] [CharP K q] (a : K) (ha :
   have hq1 : 1 < q := hq.out.one_lt
   have hPdeg : P.natDegree = q := by
     rw [hP, Polynomial.natDegree_sub_eq_left_of_natDegree_lt] <;>
-      simp [Polynomial.natDegree_X_pow, Polynomial.natDegree_X, hq1]
+      simp [Polynomial.natDegree_X, hq1]
   have hP0 : P ≠ 0 := by
     intro h; rw [h, Polynomial.natDegree_zero] at hPdeg; exact hq.out.ne_zero hPdeg.symm
   have hroot : ∀ b : K, b ^ q = b → b ∈ P.roots := by
@@ -105,7 +110,7 @@ theorem coeff_single_one_mul (f g : MvPowerSeries (Fin 2) k) (hg : constantCoeff
       have ha' : a.degree ≠ 0 := fun h => ha ((Finsupp.degree_eq_zero_iff a).mp h)
       have hb : b = 0 := (Finsupp.degree_eq_zero_iff b).mp (by omega)
       rw [hb, MvPowerSeries.coeff_zero_eq_constantCoeff_apply, hg, mul_zero]
-  · simp [Finset.HasAntidiagonal.mem_antidiagonal]
+  · simp
 
 abbrev A (a : Zp2 q) : Matrix (Fin 2) (Fin 2) k := MvFormalGroup.linearPart (X₀.act a)
 
@@ -186,7 +191,7 @@ theorem exists_lam_ne_zero : ∃ i : Fin 2, MvFormalGroup.linearPart X₀.varpi 
 theorem A_one_zero (b : Zp2 q) : A X₀ b 1 0 = 0 := by
   obtain ⟨i, hi⟩ := exists_lam_ne_zero X₀ hI
   have h := congrFun (congrFun (lam_mul_A X₀ b) i) 0
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, lam_col_zero X₀ hI, zero_mul, mul_zero, add_zero, zero_add] at h
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, lam_col_zero X₀ hI, zero_mul, mul_zero, zero_add] at h
   exact (mul_eq_zero.mp h).resolve_left hi
 
 def tchar : Zp2 q →+* k where
@@ -473,8 +478,8 @@ theorem span_pair_eq_J :
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_range]
   constructor
   · rintro (rfl | rfl)
-    · exact ⟨1, by simp [expo]⟩
-    · exact ⟨0, by simp [expo]⟩
+    · exact ⟨1, by simp⟩
+    · exact ⟨0, by simp⟩
   · rintro ⟨s, rfl⟩
     fin_cases s <;> simp [expo]
 
@@ -747,7 +752,7 @@ theorem dXY_lt_expo₂ (i j : ℕ) (hi : i < q ^ 2) (hj : j < q ^ 2) (t : Fin 2 
     dXY i j t < expo₂ q t := by
   have hq := one_lt_q_sq (q := q)
   rcases t with l | l <;> fin_cases l <;>
-    simp [dXY, expo₂, expo, hi, hj, Finsupp.single_apply]
+    simp [dXY, expo₂, hi, hj, Finsupp.single_apply]
 
 private theorem _root_.CountSol.exists_coeff_X_add_X_pow_ne_zero (n : ℕ) (h2 : 2 ≤ n) (hn : n < q ^ 2) (hnq : n ≠ q) :
     ∃ i : ℕ, 0 < i ∧ i < n ∧
@@ -802,8 +807,8 @@ theorem cf_eq_zero_of_lowest (g : MvPowerSeries (Fin 2) k) (hP : X₀.F.addCobou
   · rw [map_smul, map_sub, map_sub, coeff_dXY_law_pow _ n i hin.le, coeff_X_pow, coeff_X_pow,
       if_neg, if_neg, sub_zero, sub_zero, smul_eq_mul] at hz
     · exact (mul_eq_zero.1 hz).resolve_right hcoef
-    · intro h; have := congrArg (fun d => d (Sum.inl 0)) h; simp [dXY] at this; omega
-    · intro h; have := congrArg (fun d => d (Sum.inr 0)) h; simp [dXY] at this; omega
+    · intro h; have := congrArg (fun d => d (Sum.inl 0)) h; simp at this; omega
+    · intro h; have := congrArg (fun d => d (Sum.inr 0)) h; simp at this; omega
   · intro j hj hjn
     rcases lt_or_gt_of_ne hjn with hlt | hgt
     · rw [hlow j hlt, zero_smul, map_zero]
@@ -811,7 +816,7 @@ theorem cf_eq_zero_of_lowest (g : MvPowerSeries (Fin 2) k) (hP : X₀.F.addCobou
         coeff_pow_eq_zero_of_constantCoeff _ (X₀.F.constantCoeff_eq_zero 0) j _ (by rw [degree_dXY]; omega),
         smul_zero]
       · intro h; have := congrArg (fun d => d (Sum.inl 0)) h; simp [dXY] at this; omega
-      · intro h; have := congrArg (fun d => d (Sum.inr 0)) h; simp [dXY] at this; omega
+      · intro h; have := congrArg (fun d => d (Sum.inr 0)) h; simp at this; omega
 
 theorem cf_eq_zero_below_q (g : MvPowerSeries (Fin 2) k) (hP : X₀.F.addCoboundary (red q g) ∈ J₂ q k)
     (h0 : cf g 0 = 0) (h1 : cf g 1 = 0) : ∀ j < q, cf g j = 0 := by
@@ -866,12 +871,12 @@ theorem cf_q_subst_act (a : Zp2 q) (g : MvPowerSeries (Fin 2) k) (hlow : ∀ j <
     have hHdeg : ∀ e : Fin 2 →₀ ℕ, e.degree < 2 → coeff e H = 0 := by
       refine coeff_eq_zero_of_degree_lt_two H ?_ (fun t => ?_)
       · rw [hH]
-        simp only [map_sub, map_add, smul_eq_C_mul, map_mul, constantCoeff_C, constantCoeff_X, mul_zero,
+        simp only [map_sub, map_add, smul_eq_C_mul, map_mul, constantCoeff_X, mul_zero,
           add_zero, sub_zero]
         rw [hα]
         exact constantCoeff_act X₀ a 0
       · rw [hH, map_sub, map_add, map_smul, map_smul, coeff_X, coeff_X]
-        fin_cases t <;> simp [Finsupp.single_eq_single_iff, hb, tc, hα]
+        fin_cases t <;> simp [Finsupp.single_eq_single_iff, hb, hα]
     have hαeq : α = (tc X₀ a • (X 0 : MvPowerSeries (Fin 2) k) + b • X 1) + H := by rw [hH]; ring
     rw [hαeq, add_pow_char, add_pow_char, smul_pow, smul_pow, map_add, map_add, map_smul, map_smul,
       coeff_X_pow, coeff_X_pow, if_pos rfl, if_neg, smul_zero, add_zero, smul_eq_mul, mul_one,
@@ -903,7 +908,7 @@ structure RedFacts (g : MvPowerSeries (Fin 2) k) : Prop where
   type : ∀ a, subst (X₀.act a) (red q g) - ψ a • red q g ∈ J q k
 
 theorem single_zero_lt_expo (j : ℕ) (hj : j < q ^ 2) (s : Fin 2) : (Finsupp.single (0 : Fin 2) j) s < expo q s := by
-  fin_cases s <;> simp [expo, hj]
+  fin_cases s <;> simp [hj]
 
 theorem type_eq_tc {g : MvPowerSeries (Fin 2) k} (hg : RedFacts X₀ ψ g) (h1 : cf g 1 ≠ 0) (a : Zp2 q) :
     ψ a = tc X₀ a := by
@@ -932,7 +937,7 @@ theorem red_eq_zero_of_facts {g : MvPowerSeries (Fin 2) k} (hg : RedFacts X₀ �
 
 theorem cf_comb (c c' : k) (g g' : MvPowerSeries (Fin 2) k) (j : ℕ) :
     cf (c • g + c' • g') j = c * cf g j + c' * cf g' j := by
-  simp only [cf, map_add, map_smul, smul_eq_mul]
+  simp only [map_add, map_smul, smul_eq_mul]
 
 private theorem _root_.CountSol.main (hI : Ideal.span (Set.range X₀.varpi) = J q k) (htc : ∃ a, tc X₀ a ^ q ≠ tc X₀ a)
     (g g' : MvPowerSeries (Fin 2) k)

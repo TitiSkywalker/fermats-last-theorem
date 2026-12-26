@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Definitions.Def_ModularCurve_AtkinLehner
-import Definitions.Def_ModularCurve_X0ModL
-import Theorems.Thm_ModularCurve_qExpand_jq_div_pow_mem_chartAlgInf_and_coeff_zero_and_mem_nonunits_gauss
-import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
-import Theorems.Thm_ModularCurve_XHDRLevel_exists_valuationSubring_gauss_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_modularFunctionFieldFullC_le_qExpFunctionFieldC_gamma0
-import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Theorems.Thm_ModularCurve_qExpand_jq_div_pow_mem_chartAlgInf_and_coeff_zero_and_mem_nonunits_gauss
+public import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
+public import Theorems.Thm_ModularCurve_XHDRLevel_exists_valuationSubring_gauss_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_modularFunctionFieldFullC_le_qExpFunctionFieldC_gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRLevel_exists_chartAlgInf_coe_eq_qExpand_jqModC_mul_inv_pow_and_coeffMap_eq_one_add
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ
@@ -152,7 +155,7 @@ theorem coeffMap_ofPowerSeries {K K' : Type*} [CommRing K] [CommRing K'] (f : K 
 theorem coeffMap_natCast_smul {K K' : Type*} [CommRing K] [CommRing K'] (f : K →+* K') (n : ℕ) (x : LaurentSeries K) :
     coeffMap f ((n : K) • x) = (n : K') • coeffMap f x := by
   ext i
-  simp [coeffMap_coeff]
+  simp
 
 section Generic
 
@@ -209,13 +212,13 @@ theorem exists_T_int_eq_one_add_smul (p : ℕ) [Fact p.Prime] :
     have h1 : coeffMap (Int.castRingHom (ZMod p)) D = 0 := by
       rw [hD, map_sub, map_one, coeffMap_T, T_zmod_eq_one, sub_self]
     have := congrArg (fun x : LaurentSeries (ZMod p) => x.coeff i) h1
-    simpa [coeffMap_coeff] using this
+    simpa using this
   choose w hw using hdvd
   let W : LaurentSeries ℤ :=
     { coeff := w
       isPWO_support' := D.isPWO_support.mono (by
         intro i hi
-        simp only [Function.mem_support, ne_eq] at hi ⊢
+        simp only [Function.mem_support] at hi ⊢
         intro h0
         apply hi
         have h := hw i
@@ -243,7 +246,7 @@ theorem exists_coeffMap_eq_and_eq_one_add (p : ℕ) [Fact p.Prime] :
   · rw [← coeffMap_T (Int.castRingHom (R p)) p, hW, map_add, map_one]
     congr 1
     have := coeffMap_natCast_smul (Int.castRingHom (R p)) p W
-    simpa using this
+    exact this
 
 end TInfCongPen14
 p2m_reactivate "P2MW.S_ModularCurve_XHDRLevel_exists_chartAlgInf_coe_eq_qExpand_jqModC_mul_inv_pow_and_coeffMap_eq_one_add.TInfMemPen14"

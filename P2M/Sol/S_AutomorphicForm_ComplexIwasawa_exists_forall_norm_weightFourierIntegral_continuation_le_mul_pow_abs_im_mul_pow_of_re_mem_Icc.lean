@@ -1,13 +1,11 @@
-import Mathlib
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Theorems.Thm_AutomorphicForm_ComplexIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AutomorphicForm_ComplexIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ComplexIwasawa_exists_forall_norm_weightFourierIntegral_continuation_le_mul_pow_abs_im_mul_pow_of_re_mem_Icc
 
 open Set MeasureTheory
@@ -143,8 +141,7 @@ theorem Ec_mk (ζ : ℂ) (x y : ℝ) :
     Ec ζ ⟨x, y⟩ = Complex.exp (-(((4 * Real.pi * (ζ.re * x - ζ.im * y) : ℝ) : ℂ) * Complex.I)) := by
   rw [Ec, re_mul_mk]
 
-theorem hasDerivAt_ofReal (x : ℝ) : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 x := by
-  simpa using (hasDerivAt_id x).ofReal_comp
+theorem hasDerivAt_ofReal (x : ℝ) : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 x := (hasDerivAt_id x).ofReal_comp
 
 theorem one_add_sq_sq_pos (x y : ℝ) : 0 < 1 + (x ^ 2 + y ^ 2) := by positivity
 
@@ -243,14 +240,14 @@ theorem GxEc_eq (a b : ℕ) (w ζ z : ℂ) : Gx a b w z * Ec ζ z =
     (a : ℂ) * F (a - 1) b w ζ z + (b : ℂ) * F a (b - 1) w ζ z
       - w * (F (a + 1) b (w + 1) ζ z + F a (b + 1) (w + 1) ζ z) := by
   have hre := two_re_eq z
-  simp only [Gx, F, Bc_cpow_neg_add_one, pow_succ]
+  simp only [Gx, F, Bc_cpow_neg_add_one]
   linear_combination (-w * z ^ a * conj z ^ b * Bc z ^ (-w - 1) * Ec ζ z) * hre
 
 theorem GyEc_eq (a b : ℕ) (w ζ z : ℂ) : Gy a b w z * Ec ζ z =
     Complex.I * (a : ℂ) * F (a - 1) b w ζ z - Complex.I * (b : ℂ) * F a (b - 1) w ζ z
       + Complex.I * w * (F (a + 1) b (w + 1) ζ z - F a (b + 1) (w + 1) ζ z) := by
   have him := two_im_eq z
-  simp only [Gy, F, Bc_cpow_neg_add_one, pow_succ]
+  simp only [Gy, F, Bc_cpow_neg_add_one]
   linear_combination (-w * z ^ a * conj z ^ b * Bc z ^ (-w - 1) * Ec ζ z) * him
 
 theorem comb_eq (a b : ℕ) (w ζ z : ℂ) : (Gx a b w z + Complex.I * Gy a b w z) * Ec ζ z =
@@ -319,7 +316,7 @@ theorem tendsto_F_x (a b : ℕ) {w : ℂ} (hw : ((a + b : ℕ) : ℝ) / 2 + 1 < 
       (Filter.tendsto_atTop_add_const_right Filter.atBot (y ^ 2)
         ((Filter.tendsto_pow_atTop two_ne_zero).comp Filter.tendsto_abs_atBot_atTop))
     refine h.congr' (Filter.Eventually.of_forall fun x => ?_)
-    simp [sq_abs]
+    simp
   constructor
   · refine squeeze_zero_norm (fun x => (norm_F_mk_le a b w ζ x y).trans (le_of_eq (e x))) ?_
     exact hr.comp hbot
@@ -674,7 +671,7 @@ theorem strip_base (N : ℕ) : ∀ (a b : ℕ) (σ₁ σ₂ : ℝ), ((a + b : �
         have hPX : 0 ≤ P * (P ^ N * D) := by positivity
         have e3 : (R * P) * (C₂ * (P ^ N * D)) = R * C₂ * (P * (P ^ N * D)) := by ring
         rw [e3] at hwC
-        nlinarith
+        linarith
       rw [hjj, norm_mul, hDs]
       calc ‖(cZ ζ)⁻¹‖ * ‖(b : ℂ) * jj a (b - 1) w ζ - w * jj (a + 1) b (w + 1) ζ‖
           ≤ (2 * (1 + ‖ζ‖)⁻¹) * ((C₁ + R * C₂ + 1) * (P * (P ^ N * D))) :=
@@ -761,7 +758,7 @@ theorem strip_tower (n : ℕ) : ∀ (a b : ℕ) (σ₁ σ₂ : ℝ), ((a + b : �
       have hPX : 0 ≤ P * (P ^ A * M ^ n * D) := by positivity
       have e3 : (R * P) * (C₂ * (P ^ A * M ^ n * D)) = R * C₂ * (P * (P ^ A * M ^ n * D)) := by ring
       rw [e3] at hwC
-      nlinarith
+      linarith
     calc ‖(cZ ζ)⁻¹‖ * ‖(b : ℂ) * J n a (b - 1) w ζ - w * J n (a + 1) b (w + 1) ζ‖
         ≤ M * ((C₁ + R * C₂ + 1) * (P * (P ^ A * M ^ n * D))) :=
           mul_le_mul (norm_inv_cZ_le hζ) step (norm_nonneg _) (le_trans zero_le_one hM1)

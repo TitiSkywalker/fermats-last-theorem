@@ -1,15 +1,15 @@
-import Definitions.Def_NumberTheory_DedekindSum
-import Mathlib.NumberTheory.ModularForms.DedekindEta
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import Theorems.Thm_ModularForm_logEta_modular_S_smul
-import Theorems.Thm_ModularForm_logEta_add_intCast
-import Theorems.Thm_Complex_log_add_log_eq_log_sub_of_re_pos
-import Theorems.Thm_rademacher_phi_step
-import P2M.Util
+module
+public import Definitions.Def_NumberTheory_DedekindSum
+public import Mathlib.NumberTheory.ModularForms.DedekindEta
+public import Theorems.Thm_ModularForm_logEta_modular_S_smul
+public import Theorems.Thm_ModularForm_logEta_add_intCast
+public import Theorems.Thm_Complex_log_add_log_eq_log_sub_of_re_pos
+public import Theorems.Thm_rademacher_phi_step
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_logEta_specialLinearGroup_smul
 
 set_option autoImplicit false
@@ -32,7 +32,7 @@ theorem log_add_log_eq {u v w : ℂ} (hu : 0 < u.re) (hv : 0 < v.re) (hw : 0 < w
     (h : u * v = -I * w) : log u + log v = log w - π * I / 2 := Complex.log_add_log_eq_log_sub_of_re_pos hu hv hw h
 
 lemma coe_S_smul (z : ℍ) : ((ModularGroup.S • z : ℍ) : ℂ) = -(z : ℂ)⁻¹ := by
-  rw [modular_S_smul]; simp [inv_neg]
+  rw [modular_S_smul]; simp
 
 lemma neg_I_mul_re (ζ : ℂ) : (-I * ζ).re = ζ.im := by simp
 
@@ -111,7 +111,7 @@ lemma logLaw_step (γ : SL(2, ℤ)) (hc : 2 ≤ (γ 1 0 : ℤ))
     ext i j
     simp only [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_zpow, ModularGroup.coe_S, γ₁]
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, ← ha, ← hb, ← hcdef, ← hd, hr] <;> ring
+      simp [Matrix.mul_apply, Fin.sum_univ_two, ← ha, ← hb, ← hcdef, ← hd] <;> ring
   have ih₁ : LogLaw γ₁ := ih γ₁ (hγ₁10 ▸ hrpos) (hγ₁10 ▸ hrc)
   intro z
   show logEta ((γ • z : ℍ) : ℂ) =

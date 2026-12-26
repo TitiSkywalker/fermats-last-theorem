@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Complex_contDiffOn_one_of_differentiableOn_pi
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_contDiffOn_one_of_differentiableOn_pi
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_existsUnique_linearMap_forall_pointEquiv_mapPt_eq_of_differentiableOn_appLE
 
 set_option autoImplicit false

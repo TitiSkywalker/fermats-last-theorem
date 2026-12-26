@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddCommGroup_exists_addEquiv_prod_torsionBy_apply_eq_of_forall_exists_ne_smul
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem coe_e_Sg (v : ZMod n × ZMod n) : ((e (Sg e σ v) : Submodule.torsionBy 
   simp [Sg]
 
 theorem zsmul_eq_nsmul (c : ZMod n) (v : ZMod n × ZMod n) : c • v = c.val • v := by
-  ext <;> simp [nsmul_eq_mul]
+  ext <;> simp
 
 theorem Sg_smul (c : ZMod n) (v : ZMod n × ZMod n) : Sg e σ (c • v) = c • Sg e σ v := by
   rw [zsmul_eq_nsmul, map_nsmul, ← zsmul_eq_nsmul]
@@ -121,8 +127,8 @@ theorem exists_eq_add_of_rV_eq {v v' : ZMod n × ZMod n} (h : rV hpn v = rV hpn 
 theorem rV_p_smul (t : ZMod n × ZMod n) : rV hpn ((p : ZMod n) • t) = 0 := by
   rw [rV_apply]
   ext
-  · simp only [Prod.smul_fst, smul_eq_mul, Prod.fst_zero]; exact cast_p_mul hpn _
-  · simp only [Prod.smul_snd, smul_eq_mul, Prod.snd_zero]; exact cast_p_mul hpn _
+  · simp only [smul_eq_mul, Prod.fst_zero]; exact cast_p_mul hpn _
+  · simp only [Prod.smul_snd, smul_eq_mul]; exact cast_p_mul hpn _
 
 theorem cast_d_eq_of_rV_eq {v v' : ZMod n × ZMod n} (h : rV hpn v = rV hpn v') :
     ZMod.castHom hpn (ZMod p) (d e σ v) = ZMod.castHom hpn (ZMod p) (d e σ v') := by
@@ -167,9 +173,9 @@ theorem exists_cast_d_ne_zero (hp : p.Prime)
     rfl
 
   obtain ⟨u₁, hu₁⟩ := exists_eq_mul_of_p_mul_eq_zero hpn hp w.1
-    (by have := congrArg Prod.fst hpw; simpa using this)
+    (by have := congrArg Prod.fst hpw; exact this)
   obtain ⟨u₂, hu₂⟩ := exists_eq_mul_of_p_mul_eq_zero hpn hp w.2
-    (by have := congrArg Prod.snd hpw; simpa using this)
+    (by have := congrArg Prod.snd hpw; exact this)
   set q : ZMod n := ((n / p : ℕ) : ZMod n) with hq
   set u : ZMod n × ZMod n := (u₁, u₂) with hu
   have hwu : w = q • u := by ext <;> simp [hu, hu₁, hu₂]
@@ -188,15 +194,15 @@ theorem exists_cast_d_ne_zero (hp : p.Prime)
     · by_cases h1 : ub.1 ≠ 0
       · refine ⟨-sb.1, ub.1, Or.inr h1, ?_⟩
         ext
-        · simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul, Prod.fst_zero]; ring
-        · simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul, Prod.snd_zero]; linear_combination hdet
+        · simp only [Prod.fst_add, Prod.smul_fst, Prod.fst_zero]; ring
+        · simp only [Prod.snd_add, Prod.smul_snd, Prod.snd_zero]; linear_combination hdet
       · push Not at h1
         have h2 : ub.2 ≠ 0 := by
           intro h2; exact hub0 (Prod.ext h1 h2)
         refine ⟨-sb.2, ub.2, Or.inr h2, ?_⟩
         ext
-        · simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul, Prod.fst_zero]; linear_combination -hdet
-        · simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul, Prod.snd_zero]; ring
+        · simp only [Prod.fst_add, Prod.smul_fst, Prod.fst_zero]; linear_combination -hdet
+        · simp only [Prod.snd_add, Prod.smul_snd, Prod.snd_zero]; ring
   obtain ⟨αb, βb, hnz, hrel⟩ := hdep
 
   set α : ZMod n := (αb.val : ZMod n) with hα
@@ -222,7 +228,7 @@ theorem exists_cast_d_ne_zero (hp : p.Prime)
       ∃ γ' t' : ZMod n, γ' * γ = 1 + (p : ZMod n) * t' := by
     intro γb hγb γ hγ
     set γ' : ZMod n := ((γb⁻¹).val : ZMod n)
-    have hr' : r γ' = γb⁻¹ := by simp [γ', hr]
+    have hr' : r γ' = γb⁻¹ := by simp [γ']
     obtain ⟨t', ht'⟩ := exists_eq_mul_of_cast_eq_zero hpn (γ' * γ - 1)
       (by rw [map_sub, map_mul, map_one, ← hr, hr', hγ, inv_mul_cancel₀ hγb, sub_self])
     exact ⟨γ', t', by linear_combination ht'⟩

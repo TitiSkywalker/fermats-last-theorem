@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Theorems.Thm_ModularForm_heckeU_add_smul_slash_heckeDiagMatrix_slash_of_mem_Gamma0
-import Theorems.Thm_CuspForm_finiteDimensional_of_isArithmetic
-import Theorems.Thm_ModularForm_mdifferentiable_heckeU
-import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
-import Theorems.Thm_CuspFormClass_isZeroAt_heckeT
-import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
-import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import Theorems.Thm_CuspForm_exists_gamma1_coe_eq_heckeU_of_dvd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Theorems.Thm_ModularForm_heckeU_add_smul_slash_heckeDiagMatrix_slash_of_mem_Gamma0
+public import Theorems.Thm_CuspForm_finiteDimensional_of_isArithmetic
+public import Theorems.Thm_ModularForm_mdifferentiable_heckeU
+public import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
+public import Theorems.Thm_CuspFormClass_isZeroAt_heckeT
+public import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
+public import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
+public import Theorems.Thm_CuspForm_exists_gamma1_coe_eq_heckeU_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_hasNebentypus_qCoeff_hecke_eigen_forall_of_qCoeff_hecke_eigen_of_not_mem
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ private theorem det_eq (g : SL(2, ℤ)) : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := b
 
 private theorem det_mod (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 N) :
     ((γ 0 0 : ℤ) : ZMod N) * ((γ 1 1 : ℤ) : ZMod N) = 1 := by
-  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := by simpa using Gamma0_mem.mp hγ
+  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := Gamma0_mem.mp hγ
   have := congrArg (Int.cast : ℤ → ZMod N) (det_eq γ)
   push_cast at this
   rw [hc] at this
@@ -53,11 +58,11 @@ private theorem mem_Gamma1_iff_dd {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) :
     γ ∈ Gamma1 N ↔ dd (N := N) γ = 1 := by
   rw [Gamma1_mem, dd]
   constructor
-  · rintro ⟨-, h, -⟩; simpa using h
+  · rintro ⟨-, h, -⟩; exact h
   · intro hd
     have ha : ((γ 0 0 : ℤ) : ZMod N) = 1 := by
       have := det_mod γ hγ; rw [hd, mul_one] at this; exact this
-    exact ⟨by simpa using ha, by simpa using hd, by simpa using Gamma0_mem.mp hγ⟩
+    exact ⟨ha, hd, Gamma0_mem.mp hγ⟩
 
 private theorem dd_eq_one_of_mem_Gamma1 {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma1 N) : dd (N := N) γ = 1 :=
   (mem_Gamma1_iff_dd (Gamma1_in_Gamma0 N hγ)).mp hγ
@@ -142,7 +147,7 @@ section Periodicity
 variable {k : ℤ} {p : ℕ}
 
 private theorem T_mem_Gamma1 (N : ℕ) : ModularGroup.T ∈ Gamma1 N := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 private theorem T_pow_mem_Gamma1 (N n : ℕ) : ModularGroup.T ^ n ∈ Gamma1 N :=
   pow_mem (T_mem_Gamma1 N) n
@@ -538,7 +543,7 @@ private theorem heckeLin_eq_smul_iff {p : ℕ} (hp : p.Prime) (hpN : ¬ p ∣ N)
   · intro hL n
     have hfun : heckeFun k ε p ⇑(f : CuspForm (Gamma1 N) k) = c • ⇑(f : CuspForm (Gamma1 N) k) := by
       have := congrArg (fun w : nebSpace N k ε => (⇑(w : CuspForm (Gamma1 N) k) : ℍ → ℂ)) hL
-      simp only [Submodule.coe_smul, CuspForm.IsGLPos.coe_smul] at this
+      simp only [Submodule.coe_smul] at this
       exact this
     have hq := congrArg (fun F : ℍ → ℂ => ModularFormClass.qCoeff F n) hfun
     rw [qCoeff_heckeFun hp hpN ε _ f.2 n, qCoeff_smul_coe] at hq
@@ -612,7 +617,7 @@ private theorem exists_mem_common_eigenvector (S : Set (Module.End K V))
       refine ⟨hWinv t ht y hy.1, ?_⟩
       have hc : s (t y) = t (s y) := by
         have := congrArg (fun φ : Module.End K V => φ y) (hS s hs t ht).eq
-        simpa using this
+        exact this
       rw [hc, hy.2, map_smul]
     obtain ⟨v, hvW', hv0, hv⟩ := ih _ hrank W' rfl hW'bot hW'inv
     exact ⟨v, hW'le hvW', hv0, hv⟩

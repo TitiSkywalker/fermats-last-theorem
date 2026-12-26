@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_toSubring_eq_integralClosure_and_finite_and_isDiscreteValuationRing_of_henselian
-import Theorems.Thm_HenselianLocalRing_of_isIntegral_of_isLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_toSubring_eq_integralClosure_and_finite_and_isDiscreteValuationRing_of_henselian
+public import Theorems.Thm_HenselianLocalRing_of_isIntegral_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_and_henselianLocalRing_comap_of_finiteDimensional
 
 set_option autoImplicit false

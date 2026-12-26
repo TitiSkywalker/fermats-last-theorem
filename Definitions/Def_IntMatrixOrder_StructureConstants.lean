@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -31,7 +37,7 @@ def Lm (a : Fin K → R') : Matrix (Fin K) (Fin K) R' := Matrix.of fun m l => �
 
 theorem Lm_mulVec (a b : Fin K → R') : Lm c R' a *ᵥ b = cstar c R' a b := by
   funext m
-  simp only [Lm, cstar, Matrix.mulVec, dotProduct, Matrix.of_apply, Finset.sum_mul]
+  simp only [Lm, Matrix.mulVec, dotProduct, Matrix.of_apply, Finset.sum_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
   ring
@@ -51,17 +57,17 @@ theorem elemM_single (k : Fin K) : elemM u R' (Pi.single k 1) = uC u R' k := by
 theorem elemM_map {R'' : Type*} [CommRing R''] (f : R' →+* R'') (a : Fin K → R') :
     (elemM u R' a).map f = elemM u R'' (f ∘ a) := by
   ext i j
-  simp [elemM, uC, Matrix.map_apply, Matrix.sum_apply, map_sum]
+  simp [elemM, Matrix.map_apply, Matrix.sum_apply, map_sum]
 
 theorem cstar_map {R'' : Type*} [CommRing R''] (f : R' →+* R'') (a b : Fin K → R') :
     f ∘ cstar c R' a b = cstar c R'' (f ∘ a) (f ∘ b) := by
   funext m
-  simp [cstar, map_sum]
+  simp [cstar]
 
 theorem Lm_map {R'' : Type*} [CommRing R''] (f : R' →+* R'') (a : Fin K → R') :
     (Lm c R' a).map f = Lm c R'' (f ∘ a) := by
   ext m l
-  simp [Lm, Matrix.map_apply, map_sum]
+  simp [Lm, map_sum]
 
 variable (hu_mul : ∀ k l : Fin K, u k * u l = ∑ m, c k l m • u m) (hu_one : ∑ m, c₁ m • u m = 1)
   (hu_T : ∀ g : G, ∑ m, cT g m • u m = T g)

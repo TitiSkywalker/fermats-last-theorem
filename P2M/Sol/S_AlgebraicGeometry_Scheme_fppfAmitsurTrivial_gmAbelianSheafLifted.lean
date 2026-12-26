@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
-import Definitions.Def_AlgebraicGeometry_FppfAmitsurTrivial
-import Theorems.Thm_Module_FaithfullyFlat_exists_eq_inv_tmul_of_amitsur_cocycle
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
+public import Definitions.Def_AlgebraicGeometry_FppfAmitsurTrivial
+public import Theorems.Thm_Module_FaithfullyFlat_exists_eq_inv_tmul_of_amitsur_cocycle
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_fppfAmitsurTrivial_gmAbelianSheafLifted
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ noncomputable def ofUnit (R : CommRingCat.{0}) (v : (R : Type)ˣ) : ToType (G.ob
 
 theorem toUnit_ofUnit (R : CommRingCat.{0}) (v : (R : Type)ˣ) : toUnit R (ofUnit R v) = v := by
   apply Units.ext
-  simp only [toUnit, ofUnit, gmLiftedSectionUnit, Units.coe_map, RingHom.toMonoidHom_eq_coe,
+  simp only [toUnit, ofUnit, gmLiftedSectionUnit, RingHom.toMonoidHom_eq_coe,
     MonoidHom.coe_coe, toMul_ofMul]
   exact congrArg (fun f : R ⟶ R => f.hom (v : R)) (Scheme.ΓSpecIso R).inv_hom_id
 
@@ -32,7 +37,7 @@ theorem ofUnit_toUnit (R : CommRingCat.{0}) (s : ToType (G.obj (op (Spec R)))) :
   have : Units.map (Scheme.ΓSpecIso R).inv.hom.toMonoidHom
       (Units.map (Scheme.ΓSpecIso R).hom.hom.toMonoidHom (gmLiftedSectionUnit s)) = gmLiftedSectionUnit s := by
     apply Units.ext
-    simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+    simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
     exact congrArg (fun f : Γ(Spec R, ⊤) ⟶ Γ(Spec R, ⊤) => f.hom _) (Scheme.ΓSpecIso R).hom_inv_id
   simp only [ofUnit, toUnit, this]
   rfl
@@ -60,7 +65,7 @@ theorem toUnit_sub (R : CommRingCat.{0}) (s t : ToType (G.obj (op (Spec R)))) :
 theorem toUnit_map {R S : CommRingCat.{0}} (φ : R ⟶ S) (s : ToType (G.obj (op (Spec R)))) :
     toUnit S (G.map (Spec.map φ).op s) = Units.map φ.hom.toMonoidHom (toUnit R s) := by
   apply Units.ext
-  simp only [toUnit, gmLiftedSectionUnit, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+  simp only [gmLiftedSectionUnit, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
   rw [gmLifted_map_apply]
   simp only [RingHom.toMonoidHom_eq_coe]
   exact congrArg (fun f : Γ(Spec R, ⊤) ⟶ S => f.hom _) (Scheme.ΓSpecIso_naturality φ)
@@ -84,7 +89,7 @@ theorem main (A : Type) [CommRing A] [Module.FaithfullyFlat ℤ A] :
   rw [toUnit_sub, toUnit_map, toUnit_map, toUnit_ofUnit, ← map_inv, inv_inv]
   apply Units.ext
   rw [ha, Units.val_mul, Units.coe_map, Units.coe_map]
-  simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+  simp only [MonoidHom.coe_coe]
   change _ = (i₁ ℤ A).hom (↑a⁻¹ : A) * (i₂ ℤ A).hom (a : A)
   rw [i₁_apply, i₂_apply, Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one]
 

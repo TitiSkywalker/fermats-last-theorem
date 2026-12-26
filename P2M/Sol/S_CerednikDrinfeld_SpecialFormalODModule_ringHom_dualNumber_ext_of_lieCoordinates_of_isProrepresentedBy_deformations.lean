@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_isIso_map_fstHom_eq_id_of_linearPart_varpi_eq
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_map_eq_and_exists_isIso_of_pullback_of_surjective
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecial_and_hasHeight_four_of_isIso_of_isArtinianRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_isIso_map_fstHom_eq_id_of_linearPart_varpi_eq
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_map_eq_and_exists_isIso_of_pullback_of_surjective
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecial_and_hasHeight_four_of_isIso_of_isArtinianRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_ringHom_dualNumber_ext_of_lieCoordinates_of_isProrepresentedBy_deformations
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] MvPowerSeries.kw_coeff_pderiv FormalGroup.nthSeries_zero FormalGroup.evalNSMul_zero
@@ -100,7 +105,7 @@ theorem exists_inv {f : X.Hom Y} (hf : f.IsIso) :
   obtain ⟨g, hg₁, hg₂⟩ := hf
   have e1 := congrArg FormalODModule.Hom.toSeries hg₁
   have e2 := congrArg FormalODModule.Hom.toSeries hg₂
-  simp only [comp_toSeries, id_toSeries] at e1 e2
+  simp only [id_toSeries] at e1 e2
   exact ⟨g, e1, e2⟩
 
 end homs
@@ -179,7 +184,7 @@ theorem linearPart_comp (ψ φ : Series B) (hφ : ∀ i, constantCoeff (φ i) = 
 theorem linearPart_map (f : B →+* B') (φ : Series B) :
     MvFormalGroup.linearPart (φ.map f) = (MvFormalGroup.linearPart φ).map f := by
   ext i j
-  simp [MvFormalGroup.linearPart, Series.map, MvPowerSeries.coeff_map]
+  simp [MvFormalGroup.linearPart, Series.map]
 
 theorem linearPart_id : MvFormalGroup.linearPart (Series.id B) = 1 := by
   unfold Series.id
@@ -198,7 +203,7 @@ section MatrixLemmas
 variable {R S : Type} [CommRing R] [CommRing S]
 
 theorem eq_zero_of_forall_mulVec_eq_zero (A : Matrix (Fin 2) (Fin 2) R) (h : ∀ v, A *ᵥ v = 0) : A = 0 := by
-  have : Matrix.toLin' A = 0 := LinearMap.ext fun v => by simpa [Matrix.toLin'_apply] using h v
+  have : Matrix.toLin' A = 0 := LinearMap.ext fun v => by simpa using h v
   exact (LinearEquiv.map_eq_zero_iff Matrix.toLin').mp this
 
 end MatrixLemmas
@@ -217,7 +222,7 @@ open scoped Matrix
 theorem dual_mulVec_congr (L : Matrix (Fin 2) (Fin 2) (DualNumber k)) (hL : ∀ i j, fst (L i j) = 0)
     (z z' : Fin 2 → DualNumber k) (h : ∀ j, fst (z j) = fst (z' j)) : L *ᵥ z = L *ᵥ z' := by
   funext i
-  simp only [Matrix.mulVec, dotProduct]
+  simp only [Matrix.mulVec]
   refine Finset.sum_congr rfl fun j _ => ?_
   apply TrivSqZeroExt.ext
   · rw [fst_mul, fst_mul, h j]
@@ -351,8 +356,7 @@ theorem solution
       simp only [smul_zero, zero_add] at h1 h2
       have h10 := congrFun h1 0; have h11 := congrFun h1 1
       have h20 := congrFun h2 0; have h21 := congrFun h2 1
-      simp only [Pi.single_eq_same, Pi.smul_apply, smul_eq_mul, ne_eq, Pi.single_eq_of_ne (show (1 : Fin 2) ≠ 0 by decide),
-        Pi.single_eq_of_ne (show (0 : Fin 2) ≠ 1 by decide)] at h10 h11 h20 h21
+      simp only [Pi.single_eq_same, Pi.smul_apply, smul_eq_mul, ne_eq, Pi.single_eq_of_ne (show (1 : Fin 2) ≠ 0 by decide)] at h10 h11 h20 h21
 
       have hc₁ : c₁ ≠ 0 := fun h => by rw [h, zero_mul] at h10; exact one_ne_zero h10
       have hb1 : b 1 = 0 := (mul_eq_zero.mp h11.symm).resolve_left hc₁
@@ -420,7 +424,7 @@ theorem solution
       have h : L.map (TrivSqZeroExt.fstHom (IsLocalRing.ResidueField Onr) (IsLocalRing.ResidueField Onr) (IsLocalRing.ResidueField Onr)).toRingHom = 0 := by
         rw [hL, ← linearPart_map, ← FormalODModule.map_varpi, hN, hPi0]
       have := congrFun (congrFun h i) j
-      simpa using this
+      exact this
     have hGf : G.map (TrivSqZeroExt.fstHom (IsLocalRing.ResidueField Onr) (IsLocalRing.ResidueField Onr) (IsLocalRing.ResidueField Onr)).toRingHom = MvFormalGroup.linearPart wu.toSeries := by
       have h1 : MvFormalGroup.linearPart wu.toSeries * V.map (TrivSqZeroExt.fstHom (IsLocalRing.ResidueField Onr) (IsLocalRing.ResidueField Onr) (IsLocalRing.ResidueField Onr)).toRingHom = 1 := by
         have h := congrArg MvFormalGroup.linearPart hcN
@@ -431,7 +435,7 @@ theorem solution
         _ = MvFormalGroup.linearPart wu.toSeries := by rw [mul_assoc, h2, mul_one]
     have hψres : ∀ r : R, TrivSqZeroExt.fst (ψ r) = resR r := fun r => by
       have := congrArg (fun f : R →+* IsLocalRing.ResidueField Onr => f r) hψ.1
-      simpa using this
+      exact this
     have hfg₀ : (fun i => TrivSqZeroExt.fst (g₀ i)) = gb₀ := by
       rw [hg₀, fst_comp_mulVec, hGf, hgb₀]
       congr 1; funext i; exact hψres _
@@ -442,7 +446,7 @@ theorem solution
     have hLf : ∀ z : Fin 2 → (DualNumber (IsLocalRing.ResidueField Onr)), (fun i => TrivSqZeroExt.fst ((L *ᵥ z) i)) = 0 := by
       intro z
       rw [fst_comp_mulVec]
-      have : L.map (TrivSqZeroExt.fstHom (IsLocalRing.ResidueField Onr) (IsLocalRing.ResidueField Onr) (IsLocalRing.ResidueField Onr)).toRingHom = 0 := by ext i j; simpa using hL0 i j
+      have : L.map (TrivSqZeroExt.fstHom (IsLocalRing.ResidueField Onr) (IsLocalRing.ResidueField Onr) (IsLocalRing.ResidueField Onr)).toRingHom = 0 := by ext i j; exact hL0 i j
       rw [this, Matrix.zero_mulVec]
     have hfu : TrivSqZeroExt.fst (ψ u) = 0 := by
       have h := hLf g₀
@@ -454,7 +458,7 @@ theorem solution
       have h := hLf g₁
       rw [hLg₁] at h
       have h' : TrivSqZeroExt.fst (ψ v) • gb₀ = 0 := by
-        rw [← hfg₀]; funext i; have := congrFun h i; simpa [TrivSqZeroExt.fst_mul] using this
+        rw [← hfg₀]; funext i; have := congrFun h i; simpa using this
       exact (smul_eq_zero.mp h').resolve_right hgbne.1
     refine ⟨hfu, hfv, ?_⟩
 
@@ -472,7 +476,7 @@ theorem solution
     funext i
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     apply TrivSqZeroExt.ext
-    · simp [TrivSqZeroExt.fst_mul, hfu, hfv]
+    · simp [hfu, hfv]
     · rw [TrivSqZeroExt.snd_add, DualNumber.snd_mul, DualNumber.snd_mul, DualNumber.snd_mul, DualNumber.snd_mul,
         hfu, hfv, TrivSqZeroExt.snd_inl, TrivSqZeroExt.snd_inl, TrivSqZeroExt.fst_inl, TrivSqZeroExt.fst_inl,
         TrivSqZeroExt.snd_inr, ← congrFun hfg₀ i, ← congrFun hfg₁ i]

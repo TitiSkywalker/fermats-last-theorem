@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_minpoly_jqN_map_eq_prod_slots
-import Theorems.Thm_ModularCurve_minpoly_jqN_eq_toAdjoin
-import Theorems.Thm_ModularCurve_phiIrreducible_all
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_modularFunctionField_eq_full
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_minpoly_jqN_map_eq_prod_slots
+public import Theorems.Thm_ModularCurve_minpoly_jqN_eq_toAdjoin
+public import Theorems.Thm_ModularCurve_phiIrreducible_all
+public import Theorems.Thm_ModularCurve_modularFunctionField_eq_full
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ModularPolynomialData_natDegree_coeff_lt_of_le_and_natDegree_coeff_sub_one_eq
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -79,7 +82,7 @@ theorem good_prod {B : ℤ} {ι : Type*} (s : Finset ι) (r : ι → LaurentSeri
     Good B (∏ j ∈ s, (X - C (r j))) s.card := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using good_one B
+  | empty => exact good_one B
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.card_insert_of_notMem ha, Nat.add_comm]
     exact good_mul (good_X_sub_C _ (hr a (Finset.mem_insert_self a s)))
@@ -178,7 +181,7 @@ theorem main (N : ℕ) [NeZero N] (hN : 2 ≤ N) (data : ModularPolynomialData N
   set ζ : ℂ := Complex.exp (2 * Real.pi * Complex.I / N) with hζ_def
   have hζ : IsPrimitiveRoot ζ N := Complex.isPrimitiveRoot_exp N hN0
   have hζ0 : ζ ≠ 0 := hζ.ne_zero hN0
-  have hζu : IsPrimitiveRoot ((Units.mk0 ζ hζ0 : ℂˣ) : ℂ) N := by simpa using hζ
+  have hζu : IsPrimitiveRoot ((Units.mk0 ζ hζ0 : ℂˣ) : ℂ) N := hζ
   have hprod := minpoly_jqN_map_eq_prod_slots (K := ℂ) N (Units.mk0 ζ hζ0) hζu
     (fun d _ _ => ⟨finrank_adjoin_jqN_eq_dedekindPsi d, modularFunctionField_eq_full d⟩)
   rw [minpoly_jqN_eq_toAdjoin data (phiIrreducible_all N data), Finset.prod_sigma'] at hprod
@@ -202,10 +205,10 @@ theorem main (N : ℕ) [NeZero N] (hN : 2 ≤ N) (data : ModularPolynomialData N
   have hyeq : ∀ k, coeffEmb ℂ (qExpand ℚ N (evalAtJ (data.Φ.coeff k))) = (∏ x ∈ S, (X - C (r x))).coeff k := by
     intro k
     rw [← hprod', coeff_map, ModularPolynomialData.toAdjoin, coeff_map, hφ]
-    simp only [RingHom.coe_comp, Function.comp_apply]
+    simp only [RingHom.coe_comp]
     congr 2
     have := congrArg (fun f : Polynomial ℤ →+* LaurentSeries ℚ => f (data.Φ.coeff k)) algebraMap_comp_evalAtJGen
-    simpa using this.symm
+    exact this.symm
   have hycoeff : ∀ k, (coeffEmb ℂ (qExpand ℚ N (evalAtJ (data.Φ.coeff k)))).coeff ((N : ℤ) * (-((data.Φ.coeff k).natDegree : ℤ))) =
       (((data.Φ.coeff k).leadingCoeff : ℚ) : ℂ) := by
     intro k
@@ -308,16 +311,16 @@ theorem main (N : ℕ) [NeZero N] (hN : 2 ≤ N) (data : ModularPolynomialData N
         rw [hcoef0, HahnSeries.orderTop_neg]
         refine le_trans ?_ HahnSeries.orderTop_add_le_mul
         refine le_trans ?_ (add_le_add (hgood 0) hr₀ord)
-        rw [← WithTop.coe_add, WithTop.coe_le_coe]; push_cast [Nat.cast_sub hψ1]; nlinarith [hBlt, hB0]
+        rw [← WithTop.coe_add, WithTop.coe_le_coe]; push_cast [Nat.cast_sub hψ1]; linarith [hBlt, hB0]
       · obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
         rw [hcoef]
         refine le_trans ?_ (HahnSeries.min_orderTop_le_orderTop_sub)
         refine le_min ?_ ?_
         · refine le_trans ?_ (hgood k')
-          rw [WithTop.coe_le_coe]; push_cast [Nat.cast_sub hψ1]; nlinarith [hBlt, hB0]
+          rw [WithTop.coe_le_coe]; push_cast [Nat.cast_sub hψ1]; linarith [hBlt, hB0]
         · refine le_trans ?_ HahnSeries.orderTop_add_le_mul
           refine le_trans ?_ (add_le_add (hgood (k' + 1)) hr₀ord)
-          rw [← WithTop.coe_add, WithTop.coe_le_coe]; push_cast [Nat.cast_sub hψ1]; nlinarith [hBlt, hB0]
+          rw [← WithTop.coe_add, WithTop.coe_le_coe]; push_cast [Nat.cast_sub hψ1]; linarith [hBlt, hB0]
     have hineq := WithTop.coe_le_coe.mp (hlowk.trans (hyup k hc))
     have hψk : (2 : ℤ) ≤ (dedekindPsi N : ℤ) - k := by
       have : k + 2 ≤ dedekindPsi N := hk
@@ -348,7 +351,7 @@ theorem main (N : ℕ) [NeZero N] (hN : 2 ≤ N) (data : ModularPolynomialData N
       split_ifs with h
       · simp
       · refine le_trans ?_ (hgood (dedekindPsi N - 2))
-        rw [WithTop.coe_le_coe]; push_cast [Nat.cast_sub (by omega : 2 ≤ dedekindPsi N), Nat.cast_sub hψ1]; nlinarith [hBlt, hB0]
+        rw [WithTop.coe_le_coe]; push_cast [Nat.cast_sub (by omega : 2 ≤ dedekindPsi N), Nat.cast_sub hψ1]; linarith [hBlt, hB0]
     have hQc : ∀ m ≤ -((N : ℤ) * N), Q.coeff m = 0 := fun m hm =>
       HahnSeries.coeff_eq_zero_of_lt_orderTop (lt_of_lt_of_le (by exact_mod_cast (by linarith : m < -B)) hQord)
     have hyc : y.coeff (-((N : ℤ) * N)) = -1 := by

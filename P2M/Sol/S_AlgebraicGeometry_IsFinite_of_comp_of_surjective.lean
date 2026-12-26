@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_IsFinite_of_comp_of_surjective
 
 set_option autoImplicit false
@@ -19,6 +25,6 @@ theorem solution {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     have hsub : g.base ⁻¹' {z} ⊆ f.base '' ((f ≫ g).base ⁻¹' {z}) := by
       intro y hy
       obtain ⟨x, rfl⟩ := f.surjective y
-      exact ⟨x, by simpa [Scheme.Hom.comp_apply] using hy, rfl⟩
+      exact ⟨x, by simpa using hy, rfl⟩
     exact (hfin.image _).subset hsub
   exact IsFinite.of_isProper_of_locallyQuasiFinite g

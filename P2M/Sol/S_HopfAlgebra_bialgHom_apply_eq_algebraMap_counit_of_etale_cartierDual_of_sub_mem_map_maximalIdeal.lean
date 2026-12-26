@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_bialgHom_apply_eq_algebraMap_counit_of_etale_cartierDual_of_sub_mem_map_maximalIdeal
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ theorem algHom_eq_of_forall_sub_mem_of_le_jacobson
   have h1 : ∀ s, (g s - f s) * m t = 0 := by
     intro s
     have := congrArg m (ht₁ s)
-    simpa [m, map_mul, map_sub, Algebra.TensorProduct.productMap_apply_tmul] using this
+    simpa [m, map_sub, Algebra.TensorProduct.productMap_apply_tmul] using this
 
   have h2 : 1 - m t ∈ I := by
     have hmem : 1 - t ∈ Ideal.span (Set.range fun s : A => (1 : A) ⊗ₜ[R] s - s ⊗ₜ[R] (1 : A)) := by
@@ -40,7 +46,7 @@ theorem algHom_eq_of_forall_sub_mem_of_le_jacobson
       rw [SetLike.mem_coe, this]
       exact I.neg_mem (hfg s)
     have := hle (Ideal.mem_map_of_mem m hmem)
-    simpa [map_sub, map_one] using this
+    simpa [map_one] using this
   have hunit : IsUnit (m t) := by
     apply Ideal.isUnit_of_sub_one_mem_jacobson_bot
     have : -(1 - m t) ∈ Ideal.jacobson (⊥ : Ideal B) := hI (I.neg_mem h2)

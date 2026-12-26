@@ -1,24 +1,20 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_CerednikDrinfeld_DescentIntertwining_v2
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_atkinLehner_relations_levelGroups_place
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_CerednikDrinfeld_DescentIntertwining_v2
+public import Definitions.Def_Submodule_LocalBox
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_atkinLehner_relations_levelGroups_place
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_symmetryGroup_semilinearAction_invariantFieldOf_of_descentIntertwining_zero_one
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
 
@@ -165,7 +161,7 @@ def toSign : Z2 →* ℤˣ := pwHom (-1) (by simp)
 theorem toSign_eq_one_iff (a : Z2) : toSign a = 1 ↔ a = 1 := by
   rcases z2_cases a with rfl | rfl
   · simp
-  · simp only [toSign, pwHom_apply, pw_g2, g2_ne_one, iff_false]; decide
+  · simp only [pwHom_apply, pw_g2, g2_ne_one, iff_false]; decide
 
 end Abstract
 
@@ -927,7 +923,7 @@ theorem main
     exact (even_padicValRat_nrd_iff hqq' (w₂ j) (wbar₂ j) (hnrdw j) (hnrdwb j) (χ₂ σ.1) σ.2.1 σ.2.2).symm
 
   · intro τ hτ
-    rw [hsgn1]; simpa using hτ
+    rw [hsgn1]; exact hτ
 
   · intro τ hτ
     have hτ' : χ₂ τ = g2 := by

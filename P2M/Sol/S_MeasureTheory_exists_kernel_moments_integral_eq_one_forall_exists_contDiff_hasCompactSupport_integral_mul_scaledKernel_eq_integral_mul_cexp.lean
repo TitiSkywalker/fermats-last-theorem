@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_kernel_moments_integral_eq_one_forall_exists_contDiff_hasCompactSupport_integral_mul_scaledKernel_eq_integral_mul_cexp
 
 set_option autoImplicit false
@@ -74,7 +80,7 @@ lemma Φ_decay₂ (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ w : ℝ, |w| ^ n * �
   have := h₂ w
   have e : |w| ^ (n + 2) = |w| ^ n * w ^ 2 := by rw [pow_add, sq_abs]
   rw [e] at this
-  nlinarith [h₀ w, norm_nonneg (Φ w), pow_nonneg (abs_nonneg w) n]
+  linarith [h₀ w, norm_nonneg (Φ w), pow_nonneg (abs_nonneg w) n]
 
 lemma integrable_pow_mul_norm_Φ (n : ℕ) : Integrable (fun t : ℝ => |t| ^ n * ‖Φ t‖) := by
   obtain ⟨C, hC, h⟩ := Φ_decay₂ n
@@ -201,7 +207,7 @@ lemma kernel_identity (δ : ℝ) (hδ : 0 < δ) (s : ℝ) :
         Complex.exp ((s : ℂ) * Complex.I * (z : ℂ)) * g (c * z)) := by
     rw [← integral_const_mul]
     refine integral_congr_ae (ae_of_all _ fun z => ?_)
-    simp only [Gs, hcdef]
+    simp only [Gs]
     ring
   rw [e3, hcdef]
   push_cast
@@ -263,7 +269,7 @@ theorem solution :
       (u x * (BK9.Gs δ z * Complex.exp (((t - x : ℝ) : ℂ) * Complex.I * (z : ℂ)))) with hF
     have step1 : (∫ x : ℝ, u x * ((δ⁻¹ * BK9.ρ ((t - x) / δ) : ℝ) : ℂ)) = ∫ x : ℝ, ∫ z : ℝ, F x z := by
       refine integral_congr_ae (ae_of_all _ fun x => ?_)
-      simp only [hF]
+      simp only
       rw [BK9.kernel_identity δ hδ (t - x), ← integral_const_mul, ← integral_const_mul]
       refine integral_congr_ae (ae_of_all _ fun z => ?_)
       simp only
@@ -290,7 +296,7 @@ theorem solution :
     have hpt : ∀ x : ℝ, F x z = ((((2 * Real.pi)⁻¹ : ℝ) : ℂ) * BK9.Gs δ z * Complex.exp ((t : ℂ) * Complex.I * (z : ℂ))) *
         (Complex.exp (((-2 * Real.pi * x * (z / (2 * Real.pi)) : ℝ) : ℂ) * Complex.I) • u x) := by
       intro x
-      simp only [hF, smul_eq_mul]
+      simp only [hF]
       have : Complex.exp (((t - x : ℝ) : ℂ) * Complex.I * (z : ℂ)) =
           Complex.exp ((t : ℂ) * Complex.I * (z : ℂ)) * Complex.exp (((-2 * Real.pi * x * (z / (2 * Real.pi)) : ℝ) : ℂ) * Complex.I) := by
         rw [← Complex.exp_add]

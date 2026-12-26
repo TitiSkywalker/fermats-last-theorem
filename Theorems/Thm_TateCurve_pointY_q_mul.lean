@@ -1,6 +1,12 @@
-import Definitions.Def_TateCurve_PointSeries
-import P2M.Util
-import P2M.Sol.S_TateCurve_pointY_q_mul
+module
+public import Definitions.Def_TateCurve_PointSeries
+public import P2M.Util
+public import P2M.Sol.S_TateCurve_pointY_q_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open TateCurve
 open scoped NNReal

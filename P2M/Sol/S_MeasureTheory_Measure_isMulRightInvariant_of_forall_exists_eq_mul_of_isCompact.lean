@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_Measure_isMulRightInvariant_of_forall_exists_eq_mul_of_isCompact
 
 set_option autoImplicit false
@@ -35,7 +41,7 @@ theorem solution
     have h2 := hmap z
     rw [h] at h2
     have h3 := congrArg (fun ν : Measure G => ν (K₀ : Set G)) h2
-    simp only [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul] at h3
+    simp only [Measure.smul_apply, ENNReal.smul_def] at h3
     rw [← one_mul (μ (K₀ : Set G))] at h3
     conv_rhs at h3 => rw [one_mul]
     have h4 : (1 : ℝ≥0∞) = (Δ z : ℝ≥0∞) := (ENNReal.mul_left_inj hm0.ne' hmtop.ne).1 h3

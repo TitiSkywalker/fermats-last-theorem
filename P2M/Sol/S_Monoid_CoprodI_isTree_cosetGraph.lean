@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Monoid_CoprodI_isTree_cosetGraph
 
 set_option autoImplicit false
@@ -324,7 +330,7 @@ theorem fromRel_eq_graph {G : Fin 2 → Type*} [∀ i, Group (G i)] :
       rw [hx, hy]
       exact ⟨Ne.symm hji, g, rfl, rfl⟩
   · rintro ⟨hij, g, hx, hy⟩
-    simp only [Vertex.mk, Sigma.mk.inj_iff, heq_eq_eq, true_and] at hx hy
+    simp only [Sigma.mk.inj_iff, heq_eq_eq, true_and] at hx hy
     refine ⟨fun h => hij (congrArg Sigma.fst h), Or.inl ⟨hij, g, hx.symm, hy.symm⟩⟩
 
 end GroupTheory.BassSerre

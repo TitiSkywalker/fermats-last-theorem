@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory Set
 open scoped MatrixGroups Pointwise NNReal ENNReal
@@ -66,7 +72,7 @@ private lemma isOpen_box (n : ℤ) : IsOpen (box n) :=
 
 private lemma box_nonempty (n : ℤ) : (box n).Nonempty := by
   refine ⟨UpperHalfPlane.mk ⟨(n : ℝ) + 1 / 2, 3 / 2⟩ (by norm_num), ?_, ?_⟩ <;>
-      simp only [Set.mem_preimage, UpperHalfPlane.mk_re, UpperHalfPlane.mk_im, Set.mem_Ioo]
+      simp only [Set.mem_preimage, UpperHalfPlane.mk_re, UpperHalfPlane.mk_im]
   · exact ⟨by norm_num, by norm_num⟩
   · exact ⟨by norm_num, by norm_num⟩
 
@@ -90,8 +96,7 @@ private lemma pairwise_disjoint_box : Pairwise (Function.onFun Disjoint box) := 
 private lemma box_eq_smul (n : ℤ) : box n = (ModularGroup.T ^ n) • box 0 := by
   ext z
   rw [Set.mem_smul_set_iff_inv_smul_mem, ← zpow_neg]
-  simp only [box, Set.mem_inter_iff, Set.mem_preimage, Set.mem_Ioo,
-    ModularGroup.re_T_zpow_smul, ModularGroup.im_T_zpow_smul, Int.cast_neg, Int.cast_zero]
+  simp only [box, Set.mem_inter_iff, Set.mem_preimage, ModularGroup.re_T_zpow_smul, ModularGroup.im_T_zpow_smul, Int.cast_neg, Int.cast_zero]
   constructor
   · rintro ⟨⟨h1, h2⟩, h3⟩
     exact ⟨⟨by linarith, by linarith⟩, h3⟩

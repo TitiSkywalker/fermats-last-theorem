@@ -1,8 +1,12 @@
-import Definitions.Def_M4aHerbrand_ModuleTopologyBridge
-import Mathlib.Topology.Algebra.Group.OpenMapping
-import Mathlib.Topology.Baire.LocallyCompactRegular
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+module
+public import Definitions.Def_M4aHerbrand_ModuleTopologyBridge
+public import Mathlib.Topology.Algebra.Group.OpenMapping
+public import Mathlib.Topology.Baire.LocallyCompactRegular
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace M4aHerbrand.Bridge
 

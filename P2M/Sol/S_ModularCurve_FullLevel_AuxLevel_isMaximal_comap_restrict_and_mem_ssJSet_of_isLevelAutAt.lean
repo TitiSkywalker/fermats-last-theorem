@@ -1,30 +1,29 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularCurve_FullLevel_map_mem_chartAlgFin_of_isLevelAutAt
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_isLevelAutAt_unique_mul_one_of_exists_ringHom
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_isLevelAutAt_of_mem_gamma0_of_exists_ringHom
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_forall_isLevelAutAt_apply_eq_iff_exists_eq_qExpand_gamma0_of_exists_ringHom
-import Theorems.Thm_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_FullLevel_jqNModC_mem_laurentBaseChange_xHFunctionField_levelH_of_dvd
-import Theorems.Thm_ModularCurve_jqNModC_mem_chartAlgFin_of_mem
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_ModularPolynomialData_map_map_intCast_eq_of_charP
-import Theorems.Thm_ModularCurve_mem_ssJSet_iff_of_isRoot_map_modularPolynomialData
-import Theorems.Thm_ModularCurve_pow_mem_ssJSet_iff
-import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_FullLevel_map_mem_chartAlgFin_of_isLevelAutAt
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_isLevelAutAt_unique_mul_one_of_exists_ringHom
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_forall_isLevelAutAt_apply_eq_iff_exists_eq_qExpand_gamma0_of_exists_ringHom
+public import Theorems.Thm_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
+public import Theorems.Thm_ModularCurve_FullLevel_jqNModC_mem_laurentBaseChange_xHFunctionField_levelH_of_dvd
+public import Theorems.Thm_ModularCurve_jqNModC_mem_chartAlgFin_of_mem
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_map_map_intCast_eq_of_charP
+public import Theorems.Thm_ModularCurve_mem_ssJSet_iff_of_isRoot_map_modularPolynomialData
+public import Theorems.Thm_ModularCurve_pow_mem_ssJSet_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_isMaximal_comap_restrict_and_mem_ssJSet_of_isLevelAutAt
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.qExpandAlgHomC_apply ModularCurve.ProjectiveLine.map_mk ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe
@@ -98,8 +97,8 @@ theorem isRoot_of_evalPhi_eq_zero {Ω : Type*} [CommRing Ω] [Algebra ℤ Ω] (�
     apply Polynomial.ringHom_ext
     · intro n
       show (Polynomial.aeval (R := ℤ) x) (Polynomial.C n) = _
-      rw [Polynomial.aeval_C]; simp [Polynomial.eval₂RingHom]
-    · simp [Polynomial.eval₂RingHom]
+      rw [Polynomial.aeval_C]; simp
+    · simp
   show Polynomial.eval y (Φ.map (Polynomial.eval₂RingHom (Int.castRingHom Ω) x)) = 0
   rw [← e, ← Polynomial.eval₂_eq_eval_map]
   exact h
@@ -111,8 +110,8 @@ theorem evalPhi_eq_zero_of_isRoot {Ω : Type*} [CommRing Ω] [Algebra ℤ Ω] (�
     apply Polynomial.ringHom_ext
     · intro n
       show (Polynomial.aeval (R := ℤ) x) (Polynomial.C n) = _
-      rw [Polynomial.aeval_C]; simp [Polynomial.eval₂RingHom]
-    · simp [Polynomial.eval₂RingHom]
+      rw [Polynomial.aeval_C]; simp
+    · simp
   rw [Polynomial.eval₂_eq_eval_map, e]
   exact h
 
@@ -121,8 +120,8 @@ theorem isRoot_map_of_isRoot {R S : Type*} [CommRing R] [CommRing S] (g : R →+
     (Φ.map (Polynomial.eval₂RingHom (Int.castRingHom S) (g x))).IsRoot (g y) := by
   have e : g.comp (Polynomial.eval₂RingHom (Int.castRingHom R) x) = Polynomial.eval₂RingHom (Int.castRingHom S) (g x) := by
     apply Polynomial.ringHom_ext
-    · intro n; simp [Polynomial.eval₂RingHom]
-    · simp [Polynomial.eval₂RingHom]
+    · intro n; simp
+    · simp
   have := h.map (f := g)
   rwa [Polynomial.map_map, e] at this
 
@@ -131,8 +130,8 @@ theorem map_eval_mapPhi {R S : Type*} [CommRing R] [CommRing S] (g : R →+* S) 
       (Φ.map (Polynomial.eval₂RingHom (Int.castRingHom S) (g x))).eval (g y) := by
   have e : g.comp (Polynomial.eval₂RingHom (Int.castRingHom R) x) = Polynomial.eval₂RingHom (Int.castRingHom S) (g x) := by
     apply Polynomial.ringHom_ext
-    · intro n; simp [Polynomial.eval₂RingHom]
-    · simp [Polynomial.eval₂RingHom]
+    · intro n; simp
+    · simp
   rw [← Polynomial.eval₂_eq_eval_map, Polynomial.hom_eval₂, e, Polynomial.eval₂_eq_eval_map]
 
 theorem isRoot_of_isRoot_map {R S : Type*} [CommRing R] [CommRing S] (g : R →+* S) (hg : Function.Injective g)
@@ -204,7 +203,7 @@ theorem solution
   have hinj : Function.Injective ((τ : ↥K →+* ↥K).restrict (AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K) j) (AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K) j) (hpres γ hγ τ hτ)) := by
     intro a b h
     apply Subtype.ext
-    exact τ.injective (by simpa using congrArg Subtype.val h)
+    exact τ.injective (congrArg Subtype.val h)
   haveI := hy'
   refine ⟨Ideal.comap_isMaximal_of_surjective _ hsurj, ?_, ?_⟩
   ·

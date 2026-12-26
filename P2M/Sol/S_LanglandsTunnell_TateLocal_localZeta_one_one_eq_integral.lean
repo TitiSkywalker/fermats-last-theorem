@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_NumberField_Completion_Finite
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Definitions.Def_NumberField_Completion_Finite
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_localZeta_one_one_eq_integral
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
 
@@ -93,14 +98,14 @@ theorem localZeta_one_one_eq_integral (F : v.adicCompletion K → ℂ) (hF : Int
     show ((modulus x : ℝ≥0∞))⁻¹ < ∞
     rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm, ENNReal.inv_lt_top, ENNReal.coe_pos,
       nnnorm_pos]
-    simpa using hx
+    exact hx
   show (∫ x, F x * charExt 1 x * ((modulus x : ℝ) : ℂ) ^ (1 : ℂ) ∂(mulMeasure μ)) = ∫ x, F x ∂μ
   rw [mulMeasure, integral_withDensity_eq_integral_toReal_smul hdm hdlt]
 
   have heq : ∀ x ∈ ({0}ᶜ : Set (v.adicCompletion K)),
       (((modulus x : ℝ≥0∞))⁻¹).toReal • (F x * charExt 1 x * ((modulus x : ℝ) : ℂ) ^ (1 : ℂ)) = F x := by
     intro x hx
-    have hx0 : x ≠ 0 := by simpa using hx
+    have hx0 : x ≠ 0 := hx
     have hxn : (‖x‖ : ℝ) ≠ 0 := norm_ne_zero_iff.mpr hx0
     rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm, ENNReal.toReal_inv, ENNReal.coe_toReal,
       coe_nnnorm, charExt_one_of_ne_zero hx0, Complex.cpow_one, mul_one, Complex.real_smul]

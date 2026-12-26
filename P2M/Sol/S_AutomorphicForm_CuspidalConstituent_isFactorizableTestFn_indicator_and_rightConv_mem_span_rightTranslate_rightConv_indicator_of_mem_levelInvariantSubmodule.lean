@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Theorems.Thm_NumberField_AdelicHaar_exists_integral_glArch_mul_glFin_eq_mul_integral_mul_integral
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Theorems.Thm_NumberField_AdelicHaar_exists_integral_glArch_mul_glFin_eq_mul_integral_mul_integral
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_isFactorizableTestFn_indicator_and_rightConv_mem_span_rightTranslate_rightConv_indicator_of_mem_levelInvariantSubmodule
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -292,7 +297,7 @@ theorem solution
         obtain ⟨k, hk⟩ := QuotientGroup.mk_out_eq_mul Kf (AdelicLevel.glFin (𝓞 F) F y)
         have hrq : r (AdelicLevel.glFin (𝓞 F) F y : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F) ⧸ Kf)
             = AdelicLevel.glFin (𝓞 F) F y * k := hk
-        simp only [hΦ, hf]
+        simp only [hΦ]
         rw [hrq, map_mul]
         simp only [mul_assoc]
         rw [show x * (archLift F (AdelicLevel.glArch (𝓞 F) F y) * (finLift F (AdelicLevel.glFin (𝓞 F) F y) * finLift F ↑k))
@@ -308,7 +313,7 @@ theorem solution
       Ψ (x * finLift F (r q) * y) * f₀ y = Φ x q (AdelicLevel.glArch (𝓞 F) F y) *
         Set.indicator (Kf : Set (GL (Fin 2) (FiniteAdeleRing (𝓞 F) F))) (fun _ => (1 : ℂ)) (AdelicLevel.glFin (𝓞 F) F y) := by
     intro x q y
-    simp only [hf₀, hΦ]
+    simp only [hf₀]
     by_cases hy : AdelicLevel.glFin (𝓞 F) F y ∈ (Kf : Set (GL (Fin 2) (FiniteAdeleRing (𝓞 F) F)))
     · rw [Set.indicator_of_mem hy, mul_one, mul_one]
       have hy' : x * finLift F (r q) * y =

@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_LanglandsTunnell_ExplicitLift
+module
+public import Definitions.Def_AutomorphicForm_HeckeEigensystem
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

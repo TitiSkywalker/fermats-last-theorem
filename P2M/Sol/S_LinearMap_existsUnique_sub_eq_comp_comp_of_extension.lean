@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_existsUnique_sub_eq_comp_comp_of_extension
 
 set_option autoImplicit false
@@ -68,7 +74,7 @@ theorem solution
     apply hϑ'
     have h1 : ϑ' (γ (θ m)) = δ m := by
       have := congrArg (fun f : M →ₗ[R] M' => f m) hγ
-      simp only [LinearMap.coe_comp, Function.comp_apply] at this
+      simp only [LinearMap.coe_comp] at this
       exact this.symm
     have h2 : ϑ' ((e'.symm.toLinearMap ∘ₗ ι) (θ m)) = δ m := by
       simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]

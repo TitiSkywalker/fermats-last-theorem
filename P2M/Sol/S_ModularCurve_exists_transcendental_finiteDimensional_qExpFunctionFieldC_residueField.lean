@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_X0ModL
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_X0ModL
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
+public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_residueField
 
 set_option linter.unusedSectionVars false
@@ -176,7 +181,7 @@ theorem exists_primitive_scaling {x : LaurentSeries L} (hx : x ≠ 0) (M : Submo
   obtain ⟨n₁, hn₁⟩ : ∃ n, x.coeff n ≠ 0 := by
     by_contra h
     push Not at h
-    exact hx (by ext n; simpa using h n)
+    exact hx (by ext n; exact h n)
   have hcoeffN' : ∀ n, x.coeff n ∈ Submodule.span ℤ (T : Set L) := fun n => by
     rw [hTspan]; exact Submodule.subset_span ⟨n, rfl⟩
   have hTne : T.Nonempty := by
@@ -214,9 +219,9 @@ theorem exists_primitive_form {x : LaurentSeries L} (hx : x ≠ 0) (M : Submodul
     simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h1
     have h2 : (y.coeff n₀ : L) = 1 := by
       have := congrArg (fun s : LaurentSeries L => s.coeff n₀) hy
-      simp only [coeffMap_coeff, hcoeff] at this
+      simp only [hcoeff] at this
       rw [← hn₀]; exact this
-    have h3 : y.coeff n₀ = 1 := Subtype.ext (by simpa using h2)
+    have h3 : y.coeff n₀ = 1 := Subtype.ext (h2)
     rw [h3, map_one] at h1
     exact one_ne_zero h1
   · rw [hy, ← mul_assoc, ← map_mul, mul_inv_cancel₀ hc0, map_one, one_mul]
@@ -525,7 +530,7 @@ theorem exists_primitive_poly {r : L[X]} (hr : r ≠ 0) :
       have := congrArg (fun p : L[X] => p.coeff n₀) hr₀
       simp only [Polynomial.coeff_map, Polynomial.coeff_C_mul, inv_mul_cancel₀ hc0] at this
       exact this
-    have h3 : r₀.coeff n₀ = 1 := Subtype.ext (by simpa using h2)
+    have h3 : r₀.coeff n₀ = 1 := Subtype.ext (h2)
     rw [h3, map_one] at h1
     exact one_ne_zero h1
 
@@ -592,7 +597,7 @@ theorem intSeriesC_ne_zero_rat {K : Type*} [Field K] {p : PowerSeries ℤ} (hp :
     have h1 := congrArg (fun z : LaurentSeries ℚ => z.coeff (n : ℤ)) h0
     simp only [intSeriesC, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map,
       HahnSeries.coeff_zero, eq_intCast, Int.cast_eq_zero] at h1
-    simpa using h1
+    exact h1
   rw [hp0, intSeriesC_zero]
 
 theorem exists_resHom_eq {z : LaurentSeries kk} (hz : z ∈ qExpFunctionFieldC kk Γ) :
@@ -860,7 +865,7 @@ theorem isAlgebraic_of_sum_aeval_mul_pow_eq_zero {x t : F} (ht : Transcendental 
     obtain ⟨m, hm⟩ : ∃ m, (c i₁).coeff m ≠ 0 := by
       by_contra h
       push Not at h
-      exact hc (Polynomial.ext fun m => by simpa using h m)
+      exact hc (Polynomial.ext fun m => h m)
     have hcoeff := congrArg (fun p : Kt[X] => ((p.coeff m : Kt) : F)) hq
     simp only [q, finsetSum_coeff, coeff_C_mul, coeff_map, coeff_zero, ZeroMemClass.coe_zero] at hcoeff
     rw [AddSubmonoidClass.coe_finsetSum] at hcoeff
@@ -879,7 +884,7 @@ theorem isAlgebraic_of_sum_aeval_mul_pow_eq_zero {x t : F} (ht : Transcendental 
       if_pos rfl, mul_one] at hcm
     exact hm hcm
   · have h1 : (aeval x q : F) = ∑ i : Fin n, aeval x (c i) * t ^ (i : ℕ) := by
-      simp only [q, map_sum, map_mul, aeval_C, map_pow]
+      simp only [q, map_sum, map_mul, aeval_C]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [aeval_map_algebraMap, mul_comm]
       rfl

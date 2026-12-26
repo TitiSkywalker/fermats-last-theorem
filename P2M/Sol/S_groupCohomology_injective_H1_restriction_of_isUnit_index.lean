@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_groupCohomology_H1_subsingleton_of_isUnit_card
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_groupCohomology_H1_subsingleton_of_isUnit_card
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_injective_H1_restriction_of_isUnit_index
 
 universe u

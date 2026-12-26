@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRLevel_chart_comp_fibreMap_eq_specMap_tensor_comp_chart
 
 set_option autoImplicit false
@@ -48,4 +53,4 @@ theorem solution
         (Algebra.TensorProduct.includeLeftRingHom (R := R p) (A := κ) (B := ↥(chartAlgFin p Γ' hj))))
     congr 1
     ext a
-    simp [Algebra.TensorProduct.includeLeftRingHom_apply, Algebra.TensorProduct.map_tmul]
+    simp [Algebra.TensorProduct.includeLeftRingHom_apply]

@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_eq_torusChar3_mul_halfModulus3_of_linearIndependent_domRestrict_of_le_card
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_eq_torusChar3_mul_halfModulus3_of_linearIndependent_domRestrict_of_le_card
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply
 
 set_option autoImplicit false

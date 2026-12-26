@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Theorems.Thm_LocalizedModule_exists_linearMap_mk_tmul_eq_smul_of_forall_exists_eq_mk
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Theorems.Thm_LocalizedModule_exists_linearMap_mk_tmul_eq_smul_of_forall_exists_eq_mk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_exists_compatible_linearMap_pair_mk_tmul_eq_smul
 
 set_option autoImplicit false

@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_LaurentSeries_XAdic
-import Definitions.Def_TateCurve_PointSeries
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LaurentSeries_XAdic
+public import Definitions.Def_TateCurve_PointSeries
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_tateCurve_pointX_C_eq_tateToricPoint_fst
 
 set_option autoImplicit false
@@ -313,7 +319,7 @@ theorem xSeries_identity (a : F) :
     simp only [coeff_one_sub_C_mul_X_mul, PowerSeries.coeff_mk]
     rcases k with _ | k
     · simp
-    · simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel, pow_succ]
+    · simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel]
       push_cast
       ring
   rw [sq, mul_assoc, h1]
@@ -324,7 +330,7 @@ theorem xSeries_identity (a : F) :
   · simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel, Nat.succ_inj]
     rcases k with _ | k
     · simp
-    · simp only [Nat.succ_ne_zero, if_false, pow_succ]
+    · simp only [Nat.succ_ne_zero, if_false]
       ring
 
 theorem one_sub_single_ne_zero {N : ℕ} (hN : 0 < N) (a : F) :
@@ -508,11 +514,11 @@ theorem pointX_toric (p : ℕ) [NeZero p] (c : Fˣ) (hc : (c : F) ≠ 1) :
   ext M
   simp only [map_add, map_sub, PowerSeries.coeff_mk, PowerSeries.coeff_C]
   rcases Nat.eq_zero_or_pos M with rfl | hM
-  · simp [Ring.inverse_eq_inv, div_eq_mul_inv]
+  · simp [div_eq_mul_inv]
   · have hpM : p * M ≠ 0 := Nat.mul_ne_zero hp.ne' hM.ne'
     rw [if_neg hM.ne', if_neg hpM, if_pos (Dvd.intro M rfl), Nat.mul_div_cancel_left _ hp,
       sum_divisors_mul_ite p hp M (fun k => ((k : ℕ) : F) * ((c : F) ^ k + ((c⁻¹ : Fˣ) : F) ^ k))]
-    simp only [Units.val_inv_eq_inv_val, mul_add, Finset.sum_add_distrib, zero_add]
+    simp only [Units.val_inv_eq_inv_val, mul_add, Finset.sum_add_distrib]
     ring
 
 end ModularCurve.BridgeX

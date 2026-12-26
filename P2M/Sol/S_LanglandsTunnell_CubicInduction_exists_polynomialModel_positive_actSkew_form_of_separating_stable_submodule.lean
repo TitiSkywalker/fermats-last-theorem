@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_upperTriangular_equivariant_and_signIsotypic_signProjection
-import Theorems.Thm_LanglandsTunnell_CubicInduction_hasDerivAt_archFlow_eq_eval_inducedPicture_act_of_upperTriangular_equivariant
-import Theorems.Thm_Matrix_exists_mvPolynomial_eval_eq_of_continuousOn_orthogonal_of_finite_span_translates
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_continuousOn_archRealLift3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_archRealLift3_mul_eq_mul_archRealLift3_conj
-import Theorems.Thm_LanglandsTunnell_CubicInduction_componentAt3_archRealLift3_eq_one_and_realMat_archComponent3_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_upperTriangular_equivariant_and_signIsotypic_signProjection
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_hasDerivAt_archFlow_eq_eval_inducedPicture_act_of_upperTriangular_equivariant
+public import Theorems.Thm_Matrix_exists_mvPolynomial_eval_eq_of_continuousOn_orthogonal_of_finite_span_translates
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_continuousOn_archRealLift3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_archRealLift3_mul_eq_mul_archRealLift3_conj
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_componentAt3_archRealLift3_eq_one_and_realMat_archComponent3_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_polynomialModel_positive_actSkew_form_of_separating_stable_submodule
 
 set_option autoImplicit false
@@ -44,9 +48,9 @@ theorem eval_aeval_rtSub (o r : Fin 3 → Fin 3 → ℝ) (P : Poly) :
     rw [comp_aeval]
     congr 1
     funext ij
-    simp [rtSub, pt, mulArr, map_sum, map_mul, Complex.ofReal_sum, Complex.ofReal_mul]
+    simp [rtSub, pt, mulArr, map_sum, map_mul, Complex.ofReal_mul]
   have h := congrArg (fun φ : Poly →ₐ[ℂ] ℂ => φ P) hc
-  simpa [coe_aeval_eq_eval] using h
+  simpa using h
 
 theorem isOrth_iff (o : Fin 3 → Fin 3 → ℝ) : IsOrth o ↔ (Matrix.of o).transpose * Matrix.of o = 1 := by
   constructor
@@ -341,7 +345,7 @@ theorem solution
   have hrep_mem : ∀ P, P ∈ W → rep P ∈ M := fun P hP => hle (hrep P hP).1
   let β : MvPolynomial (Fin 3 × Fin 3) ℂ → MvPolynomial (Fin 3 × Fin 3) ℂ → ℂ := fun P Q => B (rep P) (rep Q)
 
-  have hMcont : ∀ u ∈ M, Continuous u := fun u hu => by simpa using (h1 u hu).2.2.1 []
+  have hMcont : ∀ u ∈ M, Continuous u := fun u hu => (h1 u hu).2.2.1 []
   have hΛcont : ∀ u ∈ M, Continuous (Λ' u) := by
     intro u hu
     obtain ⟨N, hN⟩ := h13 u hu
@@ -444,7 +448,7 @@ theorem solution
       have hl : ContinuousOn (fun o : Fin 3 → Fin 3 → ℝ => WhittakerBlock.archRealLift3 o * k₁)
           {o : Fin 3 → Fin 3 → ℝ | ∀ i j : Fin 3, ∑ a : Fin 3, o a i * o a j = if i = j then 1 else 0} :=
         (WhittakerBlock.continuousOn_archRealLift3.mono fun o ho => det_ne_zero_of_isOrth ho).mul continuousOn_const
-      simp only [f, Psg]
+      simp only [f]
       refine continuousOn_const.mul (continuousOn_finsetSum _ fun τ _ => continuousOn_const.mul ?_)
       exact (hΛcont u huM).continuousOn.comp (continuousOn_const.mul hl) (Set.mapsTo_univ _ _)
 
@@ -475,7 +479,7 @@ theorem solution
           ∑ l, a l • (bT l : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) := by
         have h0 := congrArg Subtype.val (bT.sum_repr ⟨_, hmemT⟩)
         rw [Submodule.coe_sum] at h0
-        simp only [Submodule.coe_smul] at h0
+        simp only at h0
         exact h0.symm
       have hΛsum : Λ' (∑ l, a l • (bT l : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)) = ∑ l, a l • Λ' (bT l) := by
         have hmem' : ∀ s : Finset (Fin (Module.finrank ℂ T)), (∑ l ∈ s, a l • (bT l : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)) ∈ M :=

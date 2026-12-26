@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_exists_forall_eq_pow_smul_of_forall_smul_mem_of_faithful
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_exists_forall_eq_pow_smul_of_forall_smul_mem_of_faithful
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem exists_forall_eq_pow_smul_of_forall_smul_mem_of_faithful
     {R : Type} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]

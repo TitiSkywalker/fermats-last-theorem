@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfOrder_finite_and_comul_mem_and_antipode_mem_and_counit_mem_range_comp_includeRight
 
 set_option autoImplicit false
@@ -22,8 +28,7 @@ noncomputable def tensorSqHom (S : Subalgebra R A) : (S ⊗[R] S) →ₐ[R] (A �
 @[scoped simp]
 lemma tensorSqHom_tmul (S : Subalgebra R A) (t t' : S) :
     tensorSqHom S (t ⊗ₜ[R] t') = (t : A) ⊗ₜ[K] (t' : A) := by
-  simp [tensorSqHom, Algebra.TensorProduct.productMap_apply_tmul,
-    Algebra.TensorProduct.tmul_mul_tmul]
+  simp [tensorSqHom, Algebra.TensorProduct.tmul_mul_tmul]
 
 lemma tmul_mem_range_tensorSqHom {S : Subalgebra R A} {x y : A} (hx : x ∈ S) (hy : y ∈ S) :
     x ⊗ₜ[K] y ∈ (tensorSqHom S).range :=
@@ -59,7 +64,7 @@ theorem map_antipode (φ : H →ₐc[R] H') (x : H) :
     let ρ := Coalgebra.Repr.arbitrary R c
     have hs := HopfAlgebra.sum_antipode_mul_eq_algebraMap_counit ρ
     rw [← ρ.eq, map_sum, map_sum]
-    simp only [TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.comp_apply]
+    simp only [TensorProduct.map_tmul, LinearMap.mul'_apply]
     calc ∑ i ∈ ρ.index, φL (HopfAlgebra.antipode R (ρ.left i)) * φL (ρ.right i)
         = φ (∑ i ∈ ρ.index, HopfAlgebra.antipode R (ρ.left i) * ρ.right i) := by
           rw [map_sum]
@@ -87,9 +92,9 @@ theorem map_antipode (φ : H →ₐc[R] H') (x : H) :
     have hs := HopfAlgebra.sum_mul_antipode_eq_algebraMap_counit ρ'
     have hcu : Coalgebra.counit (φ c) = Coalgebra.counit (R := R) c := by
       have h := congrArg (fun f : H →ₗ[R] R => f c) (CoalgHomClass.counit_comp φ)
-      simpa using h
+      exact h
     rw [← ρ.eq, map_sum, map_sum]
-    simp only [TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.comp_apply]
+    simp only [TensorProduct.map_tmul, LinearMap.mul'_apply]
     rw [← hcu, ← hs]
     rfl
   have hLR : L = Rt := left_inv_eq_right_inv hL hR
@@ -165,6 +170,6 @@ theorem solution
     obtain ⟨h, rfl⟩ := (hS x).mp hx
     have hcu : Coalgebra.counit (ψ ((1 : F) ⊗ₜ[R] h)) = Coalgebra.counit (R := F) ((1 : F) ⊗ₜ[R] h) := by
       have h' := congrArg (fun g : (F ⊗[R] H) →ₗ[F] F => g ((1 : F) ⊗ₜ[R] h)) (CoalgHomClass.counit_comp ψ)
-      simpa using h'
+      exact h'
     rw [hcu, TensorProduct.counit_tmul, CommSemiring.counit_apply, Algebra.smul_def, mul_one]
     exact ⟨_, rfl⟩

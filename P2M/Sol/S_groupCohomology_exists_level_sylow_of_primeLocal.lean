@@ -1,8 +1,13 @@
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_ExtCitation_LocalLevelSubgroupsPD
-import Theorems.Thm_Representation_exists_isGalois_level_forall_apply_eq_self
-import Theorems.Thm_groupCohomology_exists_level_ofChar_cycloChar_comp
-import P2M.Util
+module
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_ExtCitation_LocalLevelSubgroupsPD
+public import Theorems.Thm_Representation_exists_isGalois_level_forall_apply_eq_self
+public import Theorems.Thm_groupCohomology_exists_level_ofChar_cycloChar_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_level_sylow_of_primeLocal
 
 set_option autoImplicit false
@@ -75,6 +80,6 @@ theorem solution
     refine ⟨n, ?_⟩
     have h1 : (QuotientGroup.mk' U s) ^ p ^ n = 1 := by
       have := congrArg Subtype.val hn
-      simpa using this
+      exact this
     rw [← map_pow, QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff] at h1
     exact h1

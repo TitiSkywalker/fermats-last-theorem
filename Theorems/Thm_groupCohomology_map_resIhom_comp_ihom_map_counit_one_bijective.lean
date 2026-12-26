@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_RepPi
-import Definitions.Def_GroupCohomology_RelationModule
-import Definitions.Def_GroupCohomology_RelationModuleRes
-import P2M.Util
-import P2M.Sol.S_groupCohomology_map_resIhom_comp_ihom_map_counit_one_bijective
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_RepPi
+public import Definitions.Def_GroupCohomology_RelationModule
+public import Definitions.Def_GroupCohomology_RelationModuleRes
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_map_resIhom_comp_ihom_map_counit_one_bijective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory

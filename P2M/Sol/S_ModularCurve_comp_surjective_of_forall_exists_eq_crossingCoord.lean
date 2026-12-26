@@ -1,8 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_ComponentGroup
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeDepth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_comp_surjective_of_forall_exists_eq_crossingCoord
 
 set_option autoImplicit false
@@ -33,7 +36,7 @@ theorem dual_eq_sum_smul_crossingCoord {ι : Type*} [Fintype ι] [DecidableEq ι
     apply Subtype.ext
     have h0 : ∑ x, (γ : ι → ℤ) x = 0 := mem_characterLattice.mp γ.2
     show π₀ γ = γ
-    simp [π₀, h0]
+    simp [π₀]
   let g : (ι → ℤ) →ₗ[ℤ] ℤ := f.comp π
   refine ⟨fun s => g (Pi.single s 1), ?_⟩
   ext γ
@@ -45,7 +48,7 @@ theorem dual_eq_sum_smul_crossingCoord {ι : Type*} [Fintype ι] [DecidableEq ι
     refine Finset.sum_congr rfl (fun s _ => ?_)
     rw [map_smul, smul_eq_mul]
   rw [h1, h2, LinearMap.sum_apply]
-  simp only [LinearMap.smul_apply, crossingCoord_apply, smul_eq_mul]
+  simp only [crossingCoord_apply, smul_eq_mul]
   exact Finset.sum_congr rfl fun s _ => mul_comm _ _
 
 theorem span_componentGroupProj_crossingCoord_eq_top {ι : Type*} [Fintype ι] [DecidableEq ι] (e : ι → ℕ) :
@@ -80,5 +83,4 @@ end PhiKirchhoff
 theorem solution
     {ι : Type*} [Fintype ι] [DecidableEq ι] (e : ι → ℕ) {G : Type*} [AddCommGroup G] (comp : G →+ componentGroup e)
     (h : ∀ s : ι, ∃ x : G, comp x = componentGroupProj e (crossingCoord s)) :
-    Function.Surjective comp := by
-  exact PhiKirchhoff.comp_surjective_of_forall_exists_eq_crossingCoord e comp h
+    Function.Surjective comp := PhiKirchhoff.comp_surjective_of_forall_exists_eq_crossingCoord e comp h

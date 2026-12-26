@@ -1,21 +1,23 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Mathlib.Analysis.Matrix.Normed
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_tateFourier
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_tateFourier
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_rowSlice_shell_profile_of_isLocallyConstant_of_hasCompactSupport
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul
@@ -41,7 +43,7 @@ theorem level_zero :
   have hk : ∃ k : ℤ, ∀ x : Qp, Valued.v x ≤ WithZero.exp k → NumberField.StandardAddChar.psiLocal ℚ p x = 1 := by
     refine ⟨0, fun x hx => LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers ℚ p x ?_⟩
     rw [HeightOneSpectrum.mem_adicCompletionIntegers]
-    simpa using hx
+    exact hx
   have h := LanglandsTunnell.TateLocal.forall_eq_one_and_exists_ne_one_of_addCharLevel ℚ p
     (NumberField.StandardAddChar.psiLocal ℚ p) hk (LanglandsTunnell.TateLocal.psiLocal_ne_one ℚ p)
   rwa [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat p] at h
@@ -261,7 +263,7 @@ theorem diagZ_eq_diagU (hπ : algebraMap (O) (F) ϖ ≠ 0) (d : ℤ) :
     diagZ (algebraMap (O) (F) ϖ) hπ d = diagU v (piUnit hπ ^ d) 1 := by
   refine Units.ext ?_
   rw [coe_diagU]
-  simp [diagZ, piUnit, Units.val_zpow_eq_zpow_val]
+  simp [diagZ, Units.val_zpow_eq_zpow_val]
 
 end Torus
 
@@ -304,7 +306,7 @@ theorem isLocallyConstant_psiLocal : IsLocallyConstant (fun t : F => (psiLocal �
   have hopen : IsOpen ((fun y : F => y - x) ⁻¹' (p.adicCompletionIntegers ℚ : Set F)) :=
     (Valued.isOpen_valuationSubring _).preimage (continuous_id.sub continuous_const)
   have hmem : x ∈ (fun y : F => y - x) ⁻¹' (p.adicCompletionIntegers ℚ : Set F) := by
-    simp only [Set.mem_preimage, sub_self, SetLike.mem_coe]; exact zero_mem _
+    simp only [Set.mem_preimage, sub_self]; exact zero_mem _
   filter_upwards [hopen.mem_nhds hmem] with y hy
   have h1 : psiLocal ℚ p (y - x) = 1 := by
     apply (E3ReduceSupplyF.level_zero p).1
@@ -344,7 +346,7 @@ theorem exists_support_exponent (Φ : Mat → ℂ) (hΦc : HasCompactSupport Φ)
   obtain ⟨n, hn⟩ : ∃ n : ℕ, R < RCgB.qR p ^ n := pow_unbounded_of_one_lt R (RCgB.one_lt_qR p)
   refine ⟨n, fun X hX i j => ?_⟩
   have hXs : X ∈ tsupport Φ := subset_tsupport _ (Function.mem_support.2 hX)
-  have h1 : ‖X‖ ≤ R := by simpa [Metric.mem_closedBall, dist_zero_right] using hR hXs
+  have h1 : ‖X‖ ≤ R := by simpa [dist_zero_right] using hR hXs
   rw [zpow_natCast]
   exact ((Matrix.norm_entry_le_entrywise_sup_norm X).trans h1).trans hn.le
 
@@ -403,12 +405,12 @@ theorem continuous_unipotent_mul_coe (g : G) : Continuous fun x : F => ((unipote
   refine continuous_matrix ?_
   intro i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    simp only [Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
       Matrix.head_cons, Matrix.head_fin_const] <;>
     first | exact continuous_const | exact continuous_id
 
 theorem norm_sub_le_max' (a b : F) : ‖a - b‖ ≤ max ‖a‖ ‖b‖ := by
-  simpa [sub_eq_add_neg, norm_neg] using IsUltrametricDist.norm_add_le_max a (-b)
+  simpa [sub_eq_add_neg] using IsUltrametricDist.norm_add_le_max a (-b)
 
 theorem norm_add_mul_le {a b c d : F} {B : ℝ} (hc : ‖c‖ ≤ 1) (hd : ‖d‖ ≤ 1) (ha : ‖a‖ ≤ B) (hb : ‖b‖ ≤ B) :
     ‖a * c + b * d‖ ≤ B := by
@@ -430,11 +432,11 @@ theorem norm_diag_le_of_kzero (x : F) (a b : (HeightOneSpectrum.adicCompletion �
   have e00 : (a : F) = N 0 0 * ((k⁻¹ : G) : Mat) 0 0 + N 0 1 * ((k⁻¹ : G) : Mat) 1 0 := by
     have := congrFun (congrFun hprod 0) 0
     rw [Matrix.mul_apply, Fin.sum_univ_two, hval] at this
-    simpa using this.symm
+    exact this.symm
   have e01 : x * (b : F) = N 0 0 * ((k⁻¹ : G) : Mat) 0 1 + N 0 1 * ((k⁻¹ : G) : Mat) 1 1 := by
     have := congrFun (congrFun hprod 0) 1
     rw [Matrix.mul_apply, Fin.sum_univ_two, hval] at this
-    simpa using this.symm
+    exact this.symm
   exact ⟨e00 ▸ norm_add_mul_le p (hkinv 0 0) (hkinv 1 0) h0 h1, e01 ▸ norm_add_mul_le p (hkinv 0 1) (hkinv 1 1) h0 h1⟩
 
 variable {ϖ : HeightOneSpectrum.adicCompletionIntegers ℚ p}
@@ -530,7 +532,7 @@ theorem solution
     set R : ℝ := max (RCgB.qR p ^ M) ‖(g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 j‖ /
       ‖(g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 j‖ with hR
     refine HasCompactSupport.intro (isCompact_closedBall (0 : p.adicCompletion ℚ) R) (fun x hx => ?_)
-    have hxR : R < ‖x‖ := by simpa [Metric.mem_closedBall, dist_zero_right] using hx
+    have hxR : R < ‖x‖ := by simpa [dist_zero_right] using hx
     suffices hΦ0 : Φ ((unipotent x * g : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) = 0 by
       rw [hΦ0, mul_zero]
     apply hM'
@@ -576,7 +578,7 @@ theorem solution
         have : V = ⋂ i : Fin 2, ⋂ j : Fin 2,
             (fun k' : GL (Fin 2) (p.adicCompletion ℚ) => ((k' : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) - 1) i j) ⁻¹'
               Metric.closedBall 0 (RCgB.qR p ^ (-(M + c))) := by
-          ext k'; simp [hV, Metric.mem_closedBall, dist_zero_right]
+          ext k'; simp [hV, Metric.mem_closedBall]
         rw [this]
         refine isOpen_iInter_of_finite fun i => isOpen_iInter_of_finite fun j => ?_
         exact (IsUltrametricDist.isOpen_closedBall _ hr.ne').preimage
@@ -628,7 +630,7 @@ theorem solution
 
   ·
     obtain ⟨t, ht1, hψt⟩ := (E3ReduceSupplyF.level_zero p).2
-    have htn : ‖t‖ ≤ RCgB.qR p ^ (1 : ℤ) := (norm_le_zpow_iff p hϖ t 1).2 (by simpa using ht1)
+    have htn : ‖t‖ ≤ RCgB.qR p ^ (1 : ℤ) := (norm_le_zpow_iff p hϖ t 1).2 (ht1)
 
     set Bx : Set (p.adicCompletion ℚ) := Metric.closedBall 0 (RCgB.qR p ^ (M + c)) with hBx
     have hBxc : IsCompact Bx := isCompact_closedBall _ _
@@ -693,8 +695,8 @@ theorem solution
               _ ≤ RCgB.qR p ^ (-c) := zpow_le_zpow_right₀ hq1.le (by omega)
           intro i j
           fin_cases i <;> fin_cases j
-          · simp only [hY, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]; exact key 0
-          · simp only [hY, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero, Matrix.head_cons]; exact key 1
+          · simp only [hY, Matrix.cons_val', Matrix.cons_val_zero]; exact key 0
+          · simp only [Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero, Matrix.head_cons]; exact key 1
           · simp [hY, le_of_lt (zpow_pos hq0 _)]
           · simp [hY, le_of_lt (zpow_pos hq0 _)]
         rw [hf]
@@ -782,8 +784,8 @@ theorem solution
           exact (mul_le_of_le_one_right (norm_nonneg _) (hkle 0 l)).trans hdiff
         intro i j
         fin_cases i <;> fin_cases j
-        · simp only [hY, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]; exact key 0
-        · simp only [hY, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero, Matrix.head_cons]; exact key 1
+        · simp only [hY, Matrix.cons_val_zero, Matrix.cons_val_fin_one]; exact key 0
+        · simp only [hY, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.head_cons]; exact key 1
         · simp [hY, le_of_lt (zpow_pos hq0 _)]
         · simp [hY, le_of_lt (zpow_pos hq0 _)]
       rw [hmat, hc _ Y hsmall]

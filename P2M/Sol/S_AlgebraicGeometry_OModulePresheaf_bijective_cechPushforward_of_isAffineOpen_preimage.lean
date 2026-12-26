@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafCechPushforward
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_zero_eq_zero_iff_existsUnique_of_isQuasicoherent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafCechPushforward
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_zero_eq_zero_iff_existsUnique_of_isQuasicoherent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_bijective_cechPushforward_of_isAffineOpen_preimage
 
 set_option autoImplicit false
@@ -224,7 +229,7 @@ theorem image_inter_le {b : ℕ} (s : (KW q p W K').Idx b) (k : Fin (b + 1)) :
 theorem image_inf (O₁ O₂ : ((pW p W) : Scheme.{u}).Opens) :
     (pW p W).ι ''ᵁ (O₁ ⊓ O₂) = (pW p W).ι ''ᵁ O₁ ⊓ (pW p W).ι ''ᵁ O₂ := by
   apply TopologicalSpace.Opens.ext
-  simp only [Scheme.Hom.coe_image, TopologicalSpace.Opens.coe_inf]
+  simp only [TopologicalSpace.Opens.coe_inf]
   exact Set.image_inter (pW p W).ι.isOpenEmbedding.injective
 
 theorem chW_inf_le_image_inter (s : (KW q p W K').Idx 1) :
@@ -402,7 +407,7 @@ theorem solution
     let c : (GW q p W G).cochain (KW q p W K') 0 := fun s => (GW q p W G).res le_top x'
     have hc : (GW q p W G).d (KW q p W K') 0 c = 0 := by
       refine (d0_eq_zero_iff q p W G K' c).2 fun i j => ?_
-      simp only [e0_apply, c, GW_res_apply, x']
+      simp only [e0_apply, c, GW_res_apply]
       rw [G.res_res, G.res_res, G.res_res, G.res_res, G.res_res, G.res_res]
     obtain ⟨z, hz, huniq⟩ :=
       (d_zero_eq_zero_iff_existsUnique_of_isQuasicoherent (GW q p W G) hqW (KW q p W K') c).1 hc

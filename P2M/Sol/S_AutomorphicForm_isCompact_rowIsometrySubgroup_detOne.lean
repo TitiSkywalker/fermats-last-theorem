@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isCompact_rowIsometrySubgroup_detOne
 
 set_option autoImplicit false
@@ -39,5 +45,5 @@ theorem solution
     intro k hk i j
     exact ((mem_rowIsometrySubgroup₀_iff _).1 hk).2.norm_apply_le_one i j
   intro k hk
-  simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image]
+  simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod]
   exact ⟨hmemC k hk, _, hmemC k⁻¹ ((rowIsometrySubgroup₀ w.Completion).inv_mem hk), rfl⟩

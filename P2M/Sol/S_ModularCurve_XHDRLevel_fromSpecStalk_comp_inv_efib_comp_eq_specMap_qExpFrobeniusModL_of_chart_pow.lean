@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Theorems.Thm_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Theorems.Thm_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRLevel_fromSpecStalk_comp_inv_efib_comp_eq_specMap_qExpFrobeniusModL_of_chart_pow
 
 set_option autoImplicit false
@@ -96,7 +101,7 @@ theorem ModularCurve.FGMBody.appIso_hom_res_app_appIso_inv_apply
   rw [CategoryTheory.comp_apply, CategoryTheory.comp_apply] at e6
   erw [← e6]
 
-  simp only [← CategoryTheory.comp_apply, ← Functor.map_comp]
+  simp only [← Functor.map_comp]
   rfl
 
 namespace ModularCurve
@@ -217,7 +222,7 @@ theorem chartFin_baseChange (R : Type u) [CommRing R] (F : Type u) [Field F] [Al
     rw [e1, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Set.range_eq_univ.mpr hs1, Set.image_univ,
       Scheme.Pullback.range_snd]
     ext x
-    simp only [Set.mem_preimage, Set.mem_range]
+    simp only [Set.mem_preimage]
     constructor
     · rintro ⟨y, hy⟩; exact ⟨y, trivial, hy⟩
     · rintro ⟨y, -, hy⟩; exact ⟨y, hy⟩
@@ -485,7 +490,7 @@ theorem solution
   have hψρ : ∀ z, ψ z = ρ₁ (φ z) := by
     intro z
     have h := germToFunctionField_appIso_inv_chart G G πM (CommRingCat.ofHom φ.toRingHom) hGπ hGle z
-    simp only [CommRingCat.hom_ofHom] at h
+    simp only at h
     rw [hψapply, hρ₁apply]
     exact h.symm
   have key : ψ = Fc.comp ρ₁ := by

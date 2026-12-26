@@ -1,7 +1,12 @@
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Theorems.Thm_CuspForm_stableU
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Theorems.Thm_CuspForm_stableU
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_heckeULinH_comm
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ theorem one_mem_strictPeriods_GammaH (M : ℕ) (H : Subgroup (ZMod M)ˣ) :
     (1 : ℝ) ∈ ((CohCarrier.GammaH M H : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
   have hT : ModularGroup.T ∈ CohCarrier.GammaH M H := by
     apply Gamma1_le_GammaH
-    simp [CongruenceSubgroup.Gamma1_mem, ModularGroup.T]
+    simp [ModularGroup.T]
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem hT]
   exact AddSubgroup.mem_zmultiples 1
 

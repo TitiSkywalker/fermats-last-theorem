@@ -1,12 +1,16 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_LaurentSeries_coeff_pow_char
-import Theorems.Thm_ModularCurve_map_intCast_pow_char_eq_qExpand
-import Theorems.Thm_ModularCurve_FullLevel_coe_levelAutBar_apply_eq_qExpand_sq_jqModC_of_dvd
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
+public import Theorems.Thm_LaurentSeries_coeff_pow_char
+public import Theorems.Thm_ModularCurve_map_intCast_pow_char_eq_qExpand
+public import Theorems.Thm_ModularCurve_FullLevel_coe_levelAutBar_apply_eq_qExpand_sq_jqModC_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_comap_levelAutBar_ne_of_dvd_of_eq_two
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -90,7 +94,7 @@ private theorem isUnit_of_isUnit_map {F : Type*} [Field F] (O : ValuationSubring
   obtain ⟨b, hb⟩ := isUnit_iff_exists_inv.mp hU
   have hb' : τ u * (b : F) = 1 := by
     have := congrArg (fun z : O => (z : F)) hb
-    simpa using this
+    exact this
   have hbO : τ.symm (b : F) ∈ O := by rw [hτ, RingEquiv.apply_symm_apply]; exact b.2
   refine isUnit_iff_exists_inv.mpr ⟨⟨τ.symm (b : F), hbO⟩, Subtype.ext ?_⟩
   change u * τ.symm (b : F) = 1
@@ -103,7 +107,7 @@ private theorem isUnit_map_of_isUnit {F : Type*} [Field F] (O : ValuationSubring
   obtain ⟨b, hb⟩ := isUnit_iff_exists_inv.mp hU
   have hb' : u * (b : F) = 1 := by
     have := congrArg (fun z : O => (z : F)) hb
-    simpa using this
+    exact this
   refine isUnit_iff_exists_inv.mpr ⟨⟨τ (b : F), (hτ _).mp b.2⟩, Subtype.ext ?_⟩
   change τ u * τ (b : F) = 1
   rw [← map_mul, hb', map_one]
@@ -205,7 +209,7 @@ theorem solution
     have h1 : (⟨τ (D : fieldBar q M'), (hτ _).mp D.2⟩ : R.integers) ∈ maximalIdeal R.integers := by
       rw [hτD, ← R.ker_residue]; exact hres0
     have := mem_maximalIdeal_of_map_mem R.integers τ hτ (D : fieldBar q M') D.2 h1
-    simpa using this
+    exact this
   have hresD : R.residue D = 0 := by
     have : D ∈ RingHom.ker R.residue := by rw [R.ker_residue]; exact hDmax
     exact this

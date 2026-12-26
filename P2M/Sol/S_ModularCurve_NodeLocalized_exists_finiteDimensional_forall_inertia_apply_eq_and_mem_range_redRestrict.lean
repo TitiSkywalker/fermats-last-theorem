@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_NodeLocalized_exists_finiteDimensional_forall_inertia_apply_eq_and_mem_range_redRestrict
 
 set_option autoImplicit false
@@ -84,7 +90,7 @@ theorem solution
       rw [← pow_mul, mul_comm, pow_mul, hζ.pow_eq_one, one_pow]
     have hzi : (⟨ζ ^ i, hζA i⟩ : ↥A) * η = ⟨ζ ^ j, hζA j⟩ := by
       apply Subtype.ext
-      simp only [η, MulMemClass.coe_mul]
+      simp only [MulMemClass.coe_mul]
       rw [← pow_add, show i + (j + (n - 1) * i) = j + n * i by
         have : 1 ≤ n := Nat.one_le_iff_ne_zero.mpr hn0
         zify [this]; ring]

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_exists_ringEquiv_quotient_map_adicCompletion_quotient
 
 set_option autoImplicit false
@@ -25,12 +31,12 @@ noncomputable def lev (n : ℕ) : AdicCompletion I N →+* (N ⧸ 𝔭) ⧸ (Iba
 lemma lev_mk (n : ℕ) (s : AdicCauchySequence I N) :
     lev I 𝔭 n (AdicCompletion.mk I N s) =
       Ideal.Quotient.mk ((Ibar I 𝔭) ^ n) (Ideal.Quotient.mk 𝔭 (s n)) := by
-  simp [lev, Ideal.quotientMap_mk]
+  simp [lev]
 
 lemma lev_of (n : ℕ) (x : N) :
     lev I 𝔭 n (AdicCompletion.of I N x) =
       Ideal.Quotient.mk ((Ibar I 𝔭) ^ n) (Ideal.Quotient.mk 𝔭 x) := by
-  simp [lev, Ideal.quotientMap_mk]
+  simp [lev]
 
 lemma lev_compat {m n : ℕ} (hle : m ≤ n) :
     (Ideal.Quotient.factorPow (Ibar I 𝔭) hle).comp (lev I 𝔭 n) = lev I 𝔭 m := by
@@ -42,7 +48,7 @@ lemma lev_compat {m n : ℕ} (hle : m ≤ n) :
 
     have h' := congrArg (Ideal.quotientMap ((Ibar I 𝔭) ^ m) (Ideal.Quotient.mk 𝔭)
       (pow_le_comap I 𝔭 m)) h
-    simpa [Ideal.quotientMap_mk] using h'
+    simpa using h'
 
 noncomputable def phi : AdicCompletion I N →+* AdicCompletion (Ibar I 𝔭) (N ⧸ 𝔭) :=
   AdicCompletion.liftRingHom (Ibar I 𝔭) (lev I 𝔭) (fun hle => lev_compat I 𝔭 hle)

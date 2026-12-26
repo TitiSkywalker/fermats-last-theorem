@@ -1,21 +1,13 @@
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.Algebra.Group.Pointwise.Set.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.Topology.Baire.CompleteMetrizable
-import Mathlib.Topology.Baire.Lemmas
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_NumberField_AdelicBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isOpen_forall_exists_apply_eq_sum_of_isArchKFinite_of_continuous
 set_option autoImplicit false
 
@@ -100,8 +92,7 @@ private theorem eq_sum_inv_evalMatrix_mulVec_smul {n : ℕ} (v : Fin n → X →
   obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun (R := 𝕜)).mp hg
   have hvals : (fun i => (∑ j, c j • v j) (x i)) = (evalMatrix v x).mulVec c := by
     funext i
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Matrix.mulVec, dotProduct,
-      evalMatrix_apply]
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Matrix.mulVec, dotProduct]
     exact Finset.sum_congr rfl fun j _ => mul_comm _ _
   have hinv : (evalMatrix v x)⁻¹.mulVec ((evalMatrix v x).mulVec c) = c := by
     rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hx), Matrix.one_mulVec]
@@ -476,7 +467,7 @@ private theorem slices_mem_pi_coeffSpan {r : ℕ} (ι : Q →* G) (reps : Finset
         = ∑ j, d j • (fun x : Q => u s (ι x * (c : G) * ι (κ j))) := by
       funext x
       have h := congrFun hd (ι x * (c : G))
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, map_one, mul_one] at h ⊢
+      simp only [Finset.sum_apply, smul_eq_mul, map_one, mul_one] at h ⊢
       exact h.symm
     rw [hfun]
     exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩)
@@ -710,7 +701,7 @@ private theorem translatesFinite_range_incl (φ : AdelicGL2 (𝓞 F) F → ℂ) 
         exact Set.mul_mem_mul h₁ h₂
       · intro a ha g hg
         obtain ⟨k', -, hk'1, rfl⟩ := hg
-        simp only [archRowIsometrySubgroup, SetLike.mem_coe, Subgroup.mem_map] at ha
+        simp only [archRowIsometrySubgroup, SetLike.mem_coe] at ha
         obtain ⟨a₀, -, rfl⟩ := ha
         have hcomm : archGLIncl F w a₀ * k' = k' * archGLIncl F w a₀ := by
           refine eq_of_forall_archComponent_eq F fun u => ?_
@@ -944,7 +935,7 @@ variable (ι : Q →* G) (u : ℂ → G → ℂ) (κ : Fin r → Q) (x : Fin r �
 
 private theorem Nm_one (s : ℂ) : Nm ι u κ x s 1 = Mm ι u κ x s := by
   ext k j
-  simp only [Nm, Mm, Matrix.of_apply, map_one, mul_one]
+  simp only [Nm, Mm, map_one, mul_one]
 
 private theorem eval_sum (e : Fin r → ℂ) :
     (fun k => ∑ i, e i * u s (x k * ι (κ i))) = (Mm ι u κ x s).mulVec e := by

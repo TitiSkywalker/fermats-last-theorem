@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ValuationSubring_CompletionDecompositionAction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_valuation_completion_smul_sub_self_lt_one_of_mem_inertiaSubgroup
 
 set_option autoImplicit false
@@ -19,18 +25,18 @@ theorem valuation_smul_sub_lt_one_of_mem_inertiaSubgroup {σ : A.decompositionSu
   have h1 : σ • IsLocalRing.residue A a = IsLocalRing.residue A a := by
     have := MonoidHom.mem_ker.mp hσ
     have h := RingEquiv.congr_fun this (IsLocalRing.residue A a)
-    simpa using h
+    exact h
   rw [← IsLocalRing.ResidueField.residue_smul] at h1
   rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff] at h1
   have h2 := (ValuationSubring.valuation_lt_one_iff A (σ • a - a)).mp h1
-  simpa using h2
+  exact h2
 
 theorem exists_valuation_sub_coe_lt_one (x : A.valuation.Completion) (hx : Valued.v x ≤ 1) :
     ∃ a : A, Valued.v (x - ((a : K) : A.valuation.Completion)) < 1 := by
   have hnhds : {z : A.valuation.Completion | Valued.v (z - x) < 1} ∈ nhds x := by
     rw [Valued.mem_nhds]
     refine ⟨1, fun z hz => ?_⟩
-    simp only [Set.mem_setOf_eq, Units.val_one] at hz
+    simp only [Units.val_one] at hz
     exact (Valuation.restrict_lt_one_iff _).mp hz
   obtain ⟨y, hy⟩ :=
     (UniformSpace.Completion.denseRange_coe (α := WithVal A.valuation)).mem_nhds hnhds

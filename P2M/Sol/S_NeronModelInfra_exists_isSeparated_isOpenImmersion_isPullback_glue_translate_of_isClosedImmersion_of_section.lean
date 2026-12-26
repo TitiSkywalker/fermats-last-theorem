@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_isSeparated_isOpenImmersion_isPullback_glue_translate_of_isClosedImmersion_of_section
 
 set_option autoImplicit false
@@ -307,7 +312,7 @@ theorem quasiCompact_yg [QuasiCompact y] : QuasiCompact (yg y γ a ha) := by
   have h : (Set.univ : Set ↑(Yg y γ a ha)) =
       Set.range (ιg y γ a ha).base ∪ Set.range (τg y γ a ha).base := by
     ext p
-    simp only [Set.mem_univ, Set.mem_union, true_iff]
+    simp only [Set.mem_univ, true_iff]
     exact cover y γ a ha p
   rw [h]
   exact (isCompact_range (ιg y γ a ha).base.hom.continuous).union

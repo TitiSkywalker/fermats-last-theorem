@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_PresheafOfModules_ExteriorPower
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import Definitions.Def_NeronModelInfra_TopFormOrder
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_map_topToSections_eq_topToSections_topFormMap
-import Theorems.Thm_NeronModelInfra_TopFormOrder_topFormMap_topFormMap
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_topToSections_bijective_of_isAffineOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PresheafOfModules_ExteriorPower
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import Definitions.Def_NeronModelInfra_TopFormOrder
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_map_topToSections_eq_topToSections_topFormMap
+public import Theorems.Thm_NeronModelInfra_TopFormOrder_topFormMap_topFormMap
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_topToSections_bijective_of_isAffineOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_topFormMap_eq_topFormMap_of_specMap_comp_fromSpec_eq
 
 set_option autoImplicit false
@@ -48,7 +53,7 @@ theorem isScalarTower_sections {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X
   have hnat := f.constToPresheaf.naturality (homOfLE h).op
 
   have := congrArg (fun g => CommRingCat.Hom.hom g) hnat
-  simp only [Functor.const_obj_map, Category.id_comp, CommRingCat.hom_comp] at this
+  simp only [Category.id_comp, CommRingCat.hom_comp] at this
   exact this
 
 end BenchOCC

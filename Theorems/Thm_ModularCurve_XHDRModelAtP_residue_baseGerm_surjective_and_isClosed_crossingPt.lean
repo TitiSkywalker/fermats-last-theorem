@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import P2M.Util
-import P2M.Sol.S_ModularCurve_XHDRModelAtP_residue_baseGerm_surjective_and_isClosed_crossingPt
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import P2M.Sol.S_ModularCurve_XHDRModelAtP_residue_baseGerm_surjective_and_isClosed_crossingPt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,13 @@
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Probability.ConditionalProbability
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
+module
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ theorem setIntegral_adelicBox_comp_add_right (G : AdeleRing (𝓞 F) F → ℂ)
   have hFD' : IsAddFundamentalDomain (AdeleRing.principalSubgroup (𝓞 F) F)
       ((fun u => u + x) '' adelicBox F) μ := by
     refine hFD.image_of_equiv (ν := μ) (Equiv.addRight x) ?_ (Equiv.refl _) ?_
-    · simpa using (measurePreserving_add_right μ (-x)).quasiMeasurePreserving
+    · exact (measurePreserving_add_right μ (-x)).quasiMeasurePreserving
     · intro γ u
       show (γ +ᵥ u) + x = γ +ᵥ (u + x)
       simp only [AddSubgroup.vadd_def, vadd_eq_add, add_assoc]

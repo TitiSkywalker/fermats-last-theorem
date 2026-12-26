@@ -1,10 +1,12 @@
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_GaloisRep_LocalConditions
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_TateModule
+public import Definitions.Def_GaloisRep_LocalConditions
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_tateModuleRep_isUnipotentOnInertiaAt
 
 p2m_open "WeierstrassCurve P2MW.S_WeierstrassCurve_tateModuleRep_isUnipotentOnInertiaAt.WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point"

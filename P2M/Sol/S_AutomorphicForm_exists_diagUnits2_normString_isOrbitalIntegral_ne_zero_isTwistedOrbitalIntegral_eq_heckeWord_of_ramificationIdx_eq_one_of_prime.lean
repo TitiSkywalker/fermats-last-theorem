@@ -1,23 +1,20 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Theorems.Thm_AutomorphicForm_exists_isOrbitalIntegral_of_isRegularSemisimple_of_isLocalTestFn
-import Theorems.Thm_AutomorphicForm_exists_isTwistedOrbitalIntegral_of_isRegularSemisimple_normString_of_isSemiLocalTestFn
-import Theorems.Thm_AutomorphicForm_eq_of_isTwistedOrbitalIntegral_of_isOrbitalIntegral_diagUnits2_of_areMatchingLocal_of_measure_eq_one_of_prime
-import Theorems.Thm_AutomorphicForm_norm_sub_mul_absNorm_pow_mul_eq_T_add_T_neg_one_pow_apply_of_isOrbitalIntegral_sum_indicator_heckeWord_diagonal
-import Theorems.Thm_AutomorphicForm_areMatchingLocal_heckeWord_sum_coeff_univWord_mul_heckeWord_of_ramificationIdx_eq_one_of_prime
-import Theorems.Thm_AutomorphicForm_isLocalTestFn_sum_indicator_localIntegralSet_prod_mul_zpow_inv_mul
-import Theorems.Thm_AutomorphicForm_isSemiLocalTestFn_sum_indicator_semiLocalIntegralSet_word
-import Theorems.Thm_AutomorphicForm_exists_isSectionFn_and_isLocallyConstant_of_isRegularSemisimple_of_isLocalTestFn
-import Theorems.Thm_AutomorphicForm_eq_of_isOrbitalIntegral_of_isOrbitalIntegral_of_isRegularSemisimple
-import Theorems.Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
-import Theorems.Thm_AutomorphicForm_exists_ne_and_normString_diagUnits2_eq_toTensorGL_and_norm_eq_pow_inertiaDeg_mul_of_ramificationIdx_eq_one_of_prime
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Theorems.Thm_AutomorphicForm_exists_isOrbitalIntegral_of_isRegularSemisimple_of_isLocalTestFn
+public import Theorems.Thm_AutomorphicForm_exists_isTwistedOrbitalIntegral_of_isRegularSemisimple_normString_of_isSemiLocalTestFn
+public import Theorems.Thm_AutomorphicForm_eq_of_isTwistedOrbitalIntegral_of_isOrbitalIntegral_diagUnits2_of_areMatchingLocal_of_measure_eq_one_of_prime
+public import Theorems.Thm_AutomorphicForm_norm_sub_mul_absNorm_pow_mul_eq_T_add_T_neg_one_pow_apply_of_isOrbitalIntegral_sum_indicator_heckeWord_diagonal
+public import Theorems.Thm_AutomorphicForm_areMatchingLocal_heckeWord_sum_coeff_univWord_mul_heckeWord_of_ramificationIdx_eq_one_of_prime
+public import Theorems.Thm_AutomorphicForm_isLocalTestFn_sum_indicator_localIntegralSet_prod_mul_zpow_inv_mul
+public import Theorems.Thm_AutomorphicForm_isSemiLocalTestFn_sum_indicator_semiLocalIntegralSet_word
+public import Theorems.Thm_AutomorphicForm_eq_of_isOrbitalIntegral_of_isOrbitalIntegral_of_isRegularSemisimple
+public import Theorems.Thm_AutomorphicForm_exists_ne_and_normString_diagUnits2_eq_toTensorGL_and_norm_eq_pow_inertiaDeg_mul_of_ramificationIdx_eq_one_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_diagUnits2_normString_isOrbitalIntegral_ne_zero_isTwistedOrbitalIntegral_eq_heckeWord_of_ramificationIdx_eq_one_of_prime
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers
 attribute [-simp] HeckePair.IsGelfandInvolution.reindex_mk HeckePair.IsGelfandInvolution.reindexInv_mk LT.LatticeTree.IntegralAut.refl_toField LT.LatticeTree.vecPair_one LT.LatticeTree.IntegralAut.mk.sizeOf_spec LT.LatticeTree.galVec_refl LT.LatticeTree.mulVecPair_zero LT.LatticeTree.galVec_apply LT.LatticeTree.vecPair_zero LT.LatticeTree.IntegralAut.refl_toBase LT.LatticeTree.scalarGL_coe LT.LatticeTree.IntegralAut.mk.injEq LT.LatticeTree.IntegralAut.comp_toBase_apply LT.LatticeTree.IntegralAut.unitMap_coe LT.LatticeTree.latticeGal_refl LT.LatticeTree.gammaZero_coe LT.LatticeTree.Vertex.act_mk LT.LatticeTree.Vertex.galAct_mk LT.LatticeTree.transvectionGate_coe LT.LatticeTree.mulVecPair_one LT.LatticeTree.diagSnd_coe LT.LatticeTree.unitOfNeZero_coe LT.LatticeTree.IntegralAut.comp_toField_apply LT.LatticeTree.mulVecLinR_apply LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq
@@ -231,7 +228,7 @@ theorem hv_shell_value
     ext i j'; fin_cases i <;> fin_cases j' <;> simp
   have hreg : IsRegularSemisimple t := by
     rw [isRegularSemisimple_iff_ne_zero, Matrix.trace_fin_two, Matrix.det_fin_two, ht, hdiag]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one]
     have : (a + b) ^ 2 - 4 * (a * b - 0 * 0) = (a - b) ^ 2 := by ring
     rw [this]
@@ -282,7 +279,7 @@ theorem hv_shell_value
     · exact ((hWtest r).1.continuous.comp hconj).mul hw₀c
     · exact (hw₀cs.comp_left (g := fun s : ℝ => (s : ℂ)) Complex.ofReal_zero).mul_left
   have hlin : ∫ x, hv (x⁻¹ * t * x) * (w₀ x : ℂ) ∂(localHaar K v) = ∑ r ∈ S, c r * Ir r := by
-    simp only [hhv, hIr, Finset.sum_mul]
+    simp only [hhv, Finset.sum_mul]
     rw [integral_finset_sum S (fun r _ => ((hint r).const_mul (c r)).congr (ae_of_all _ fun x => by ring))]
     refine Finset.sum_congr rfl fun r _ => ?_
     rw [← integral_const_mul]
@@ -413,7 +410,7 @@ theorem isSemiLocalTestFn_sum_indicator_translate (K L : Type) [Field K] [Number
     rw [this]
     exact h0.2.comp_homeomorph _
   induction s using Finset.induction_on with
-  | empty => simpa using isSemiLocalTestFn_zero K L v
+  | empty => exact isSemiLocalTestFn_zero K L v
   | insert i s hi ih =>
     have : (fun x => ∑ i' ∈ insert i s, (semiLocalIntegralSet K L v).indicator (fun _ => (1 : ℂ)) (g i' * x)) =
         (fun x => (semiLocalIntegralSet K L v).indicator (fun _ => (1 : ℂ)) (g i * x)) +

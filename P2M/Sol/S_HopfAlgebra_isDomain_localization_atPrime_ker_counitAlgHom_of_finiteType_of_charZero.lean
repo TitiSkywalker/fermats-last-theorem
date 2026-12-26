@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_mul_not_mem_ker_counitAlgHom_pow_succ_of_lift_basis_charZero
-import Theorems.Thm_HopfAlgebra_exists_fin_lift_basis_ker_counitAlgHom_sq_of_finiteType
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_mul_not_mem_ker_counitAlgHom_pow_succ_of_lift_basis_charZero
+public import Theorems.Thm_HopfAlgebra_exists_fin_lift_basis_ker_counitAlgHom_sq_of_finiteType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_isDomain_localization_atPrime_ker_counitAlgHom_of_finiteType_of_charZero
 
 open Bialgebra
@@ -57,7 +62,7 @@ theorem solution
       rw [hJ]; exact Localization.AtPrime.map_eq_maximalIdeal
     have hJne : J ≠ ⊤ := hJmax ▸ (IsLocalRing.maximalIdeal.isMaximal S).ne_top
     have hKrull : ⨅ n, J ^ n = ⊥ := J.iInf_pow_eq_bot_of_isLocalRing hJne
-    have hnotbot : algebraMap A S a ∉ (⊥ : Ideal S) := by simpa [Ideal.mem_bot] using ha
+    have hnotbot : algebraMap A S a ∉ (⊥ : Ideal S) := by simpa using ha
     rw [← hKrull, Ideal.mem_iInf] at hnotbot
     simp only [not_forall] at hnotbot
     obtain ⟨n, hn⟩ := hnotbot

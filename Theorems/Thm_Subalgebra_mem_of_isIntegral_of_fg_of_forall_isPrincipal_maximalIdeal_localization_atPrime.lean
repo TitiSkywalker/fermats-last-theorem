@@ -1,8 +1,14 @@
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.Adjoin.FG
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
-import P2M.Util
-import P2M.Sol.S_Subalgebra_mem_of_isIntegral_of_fg_of_forall_isPrincipal_maximalIdeal_localization_atPrime
+module
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+public import Mathlib.RingTheory.Adjoin.FG
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+public import P2M.Util
+public import P2M.Sol.S_Subalgebra_mem_of_isIntegral_of_fg_of_forall_isPrincipal_maximalIdeal_localization_atPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

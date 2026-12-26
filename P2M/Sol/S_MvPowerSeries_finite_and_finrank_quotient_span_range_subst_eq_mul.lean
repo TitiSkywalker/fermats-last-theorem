@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
-import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
+public import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_eq_mul
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -44,7 +49,7 @@ theorem φ_sub_C_mem (c : MvPowerSeries (Fin d) 𝓞) :
     rw [Ideal.map_span]
     congr 1
     ext y
-    simp only [Set.mem_image, Set.mem_range]
+    simp only [Set.mem_range]
     constructor
     · rintro ⟨_, ⟨i, rfl⟩, rfl⟩
       exact ⟨i, (K.φ_X i).symm⟩

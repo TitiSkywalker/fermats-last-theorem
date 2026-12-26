@@ -1,19 +1,14 @@
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Algebra.Group.Commutator
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.IsPerfect
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Algebra.IsPrimePow
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.NormNum.Prime
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.GroupTheory.IsPerfect
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum.Prime
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_isPerfect_SL2_ZMod_prime_pow
 
 open Matrix
@@ -301,7 +296,7 @@ theorem isPerfect_SL2_ZMod_of_coprime (hm : IsPrimePow m) (hco : Nat.Coprime m 1
   constructor
   rw [← Abelianization.ker_of (SL(2, ZMod m))]
   ext x
-  simp only [MonoidHom.mem_ker, Subgroup.mem_top, iff_true]
+  simp only [Subgroup.mem_top, iff_true]
   exact Subsingleton.elim _ _
 
 theorem not_dvd_twelve_of_five_le {q : ℕ} (hq : q.Prime) (h5 : 5 ≤ q) : ¬q ∣ 12 := by

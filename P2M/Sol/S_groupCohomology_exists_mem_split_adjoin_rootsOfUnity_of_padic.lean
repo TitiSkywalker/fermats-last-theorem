@@ -1,24 +1,29 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Definitions.Def_GroupCohomology_CyclicCarry
-import Theorems.Thm_groupCohomology_unitsInflate2_mem_levelCocycles2
-import Theorems.Thm_groupCohomology_mem_coboundaries2_of_unitsInflate2_mem_levelCoboundaries2
-import Theorems.Thm_groupCohomology_exists_linearMap_H2_continuousH2_ofAlgebraAutOnUnits
-import Theorems.Thm_groupCohomology_mem_split_of_restrict_mem_levelCoboundaries2
-import Theorems.Thm_ExtCitation_LocalLevel_natCard_H2_units_eq_natCard_of_isCyclic
-import Theorems.Thm_ExtCitation_LocalLevel_finite_H2_units_and_natCard_le_of_isSolvable
-import Theorems.Thm_IntermediateField_isSolvable_algEquiv_of_padic
-import Theorems.Thm_IntermediateField_finiteDimensional_normal_adjoin_rootsOfUnity_padic
-import Theorems.Thm_IntermediateField_exists_generator_frobenius_adjoin_rootsOfUnity_padic
-import Theorems.Thm_IntermediateField_exists_norm_eq_adjoin_rootsOfUnity_padic
-import Theorems.Thm_IntermediateField_exists_finrank_adjoin_rootsOfUnity_padic_eq
-import Theorems.Thm_IntermediateField_norm_algebraNorm_eq_pow_finrank_padic
-import Theorems.Thm_IntermediateField_exists_uniformiser_padic
-import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
-import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
-import Theorems.Thm_groupCohomology_unitsInflate2_carryFun_restrict_mem_levelCoboundaries2_of_dvd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Definitions.Def_GroupCohomology_CyclicCarry
+public import Theorems.Thm_groupCohomology_unitsInflate2_mem_levelCocycles2
+public import Theorems.Thm_groupCohomology_mem_coboundaries2_of_unitsInflate2_mem_levelCoboundaries2
+public import Theorems.Thm_groupCohomology_exists_linearMap_H2_continuousH2_ofAlgebraAutOnUnits
+public import Theorems.Thm_groupCohomology_mem_split_of_restrict_mem_levelCoboundaries2
+public import Theorems.Thm_ExtCitation_LocalLevel_natCard_H2_units_eq_natCard_of_isCyclic
+public import Theorems.Thm_ExtCitation_LocalLevel_finite_H2_units_and_natCard_le_of_isSolvable
+public import Theorems.Thm_IntermediateField_isSolvable_algEquiv_of_padic
+public import Theorems.Thm_IntermediateField_finiteDimensional_normal_adjoin_rootsOfUnity_padic
+public import Theorems.Thm_IntermediateField_exists_generator_frobenius_adjoin_rootsOfUnity_padic
+public import Theorems.Thm_IntermediateField_exists_norm_eq_adjoin_rootsOfUnity_padic
+public import Theorems.Thm_IntermediateField_exists_finrank_adjoin_rootsOfUnity_padic_eq
+public import Theorems.Thm_IntermediateField_norm_algebraNorm_eq_pow_finrank_padic
+public import Theorems.Thm_IntermediateField_exists_uniformiser_padic
+public import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
+public import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
+public import Theorems.Thm_groupCohomology_unitsInflate2_carryFun_restrict_mem_levelCoboundaries2_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_mem_split_adjoin_rootsOfUnity_of_padic
 attribute [-instance] ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
 attribute [-simp] IsLocalRing.principalUnits_zero
@@ -188,7 +193,7 @@ private theorem exists_normal_unitsInflate₂_eq {K Ω : Type} [Field K] [Field 
   have hr1 : r 1 ∈ Fc.fixingSubgroup := by rw [map_one]; exact Fc.fixingSubgroup.one_mem
   have hR : ∀ g g' s : Ω ≃ₐ[K] Ω, s ∈ E₂.fixingSubgroup →
       c.1 (g * s, g') = c.1 (g, g') ∧ c.1 (g, g' * s) = c.1 (g, g') := fun g g' s hs =>
-    ⟨by simpa using hclc g g' s 1 (hinv2 s hs) hr1, by simpa using hclc g g' 1 s hr1 (hinv2 s hs)⟩
+    ⟨hclc g g' s 1 (hinv2 s hs) hr1, hclc g g' 1 s hr1 (hinv2 s hs)⟩
 
   haveI : E₂.fixingSubgroup.FiniteIndex := finiteIndex_fixingSubgroup' E₂
   haveI : Finite ((Ω ≃ₐ[K] Ω) ⧸ E₂.fixingSubgroup) := Subgroup.finite_quotient_of_finiteIndex

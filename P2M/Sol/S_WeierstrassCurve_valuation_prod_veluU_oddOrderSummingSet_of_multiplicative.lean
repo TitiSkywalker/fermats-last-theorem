@@ -1,17 +1,20 @@
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Theorems.Thm_WeierstrassCurve_exists_criticalCentre_of_multiplicativeReduction
-import Theorems.Thm_WeierstrassCurve_valuation_discriminant_eq_of_criticalCentre
-import Theorems.Thm_WeierstrassCurve_not_inZeroComponentAt_some_iff_of_criticalCentre
-import Theorems.Thm_WeierstrassCurve_valuation_pow_eq_of_prime_torsion_of_not_inZeroComponentAt
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_add_of_level_eq_of_branch_ne
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_sub_of_level_eq_of_branch_eq
-import Theorems.Thm_WeierstrassCurve_torsion_integral_of_not_dvd
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_sub
-import Theorems.Thm_WeierstrassCurve_exists_reduction_inZeroComponentAt
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_ZeroComponentAt
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import Theorems.Thm_WeierstrassCurve_exists_criticalCentre_of_multiplicativeReduction
+public import Theorems.Thm_WeierstrassCurve_valuation_discriminant_eq_of_criticalCentre
+public import Theorems.Thm_WeierstrassCurve_not_inZeroComponentAt_some_iff_of_criticalCentre
+public import Theorems.Thm_WeierstrassCurve_valuation_pow_eq_of_prime_torsion_of_not_inZeroComponentAt
+public import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_sub_of_level_eq_of_branch_eq
+public import Theorems.Thm_WeierstrassCurve_torsion_integral_of_not_dvd
+public import Theorems.Thm_WeierstrassCurve_exists_reduction_inZeroComponentAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_valuation_prod_veluU_oddOrderSummingSet_of_multiplicative
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -113,8 +116,7 @@ variable (W : WeierstrassCurve ℤ) (A : ValuationSubring (AlgebraicClosure ℚ)
 private lemma zeroMem : W.InZeroComponentAt A 0 := Or.inl rfl
 
 private lemma negMem {P : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point}
-    (hP : W.InZeroComponentAt A P) : W.InZeroComponentAt A (-P) := by
-  exact W.inZeroComponentAt_sub A (zeroMem W A) hP
+    (hP : W.InZeroComponentAt A P) : W.InZeroComponentAt A (-P) := W.inZeroComponentAt_sub A (zeroMem W A) hP
 
 private lemma addMem {P Q : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point}
     (hP : W.InZeroComponentAt A P) (hQ : W.InZeroComponentAt A Q) :
@@ -130,7 +132,7 @@ private lemma nsmulMem (n : ℕ) {P : ((W.map (Int.castRingHom ℚ))⁄(Algebrai
 private lemma zsmulMem (a : ℤ) {P : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point}
     (hP : W.InZeroComponentAt A P) : W.InZeroComponentAt A (a • P) := by
   cases a with
-  | ofNat n => simpa using nsmulMem W A n hP
+  | ofNat n => exact nsmulMem W A n hP
   | negSucc n => rw [negSucc_zsmul]; exact negMem W A (nsmulMem W A (n + 1) hP)
 
 private lemma mem_of_nsmul_mem {p : ℕ} (hp : p.Prime)
@@ -214,7 +216,7 @@ private lemma valuation_veluU_eq_one {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
   have hrednsmul : ∀ n : ℕ, red (n • (.some x y h)) = n • red (.some x y h) := by
     intro n
     induction n with
-    | zero => simpa using hred0
+    | zero => exact hred0
     | succ n ih =>
       calc red ((n + 1) • (.some x y h))
           = red (n • (.some x y h) + (.some x y h)) := by rw [succ_nsmul]
@@ -244,7 +246,7 @@ private lemma valuation_veluU_eq_one {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     have hYeq : yb = (W.map (Int.castRingHom (IsLocalRing.ResidueField A))).toAffine.negY xb yb := by
       have hz : 2 * yb + (W.a₁ : IsLocalRing.ResidueField A) * xb
           + (W.a₃ : IsLocalRing.ResidueField A) = 0 := by rw [← hres_g]; exact hcase
-      simp only [Affine.negY, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₃, eq_intCast]
+      simp only [Affine.negY, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₃]
       linear_combination hz
     have h2tor : Point.some xb yb hns + Point.some xb yb hns = 0 := add_self_of_Y_eq hYeq
     have hord2 : addOrderOf (Point.some xb yb hns) ∣ 2 := by
@@ -266,7 +268,7 @@ private lemma valuation_veluU_eq_one {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
       simp [WeierstrassCurve.baseChange, WeierstrassCurve.map_a₁, eq_intCast, map_intCast]
     have hcoeff3 : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).a₃
         = (W.a₃ : AlgebraicClosure ℚ) := by
-      simp [WeierstrassCurve.baseChange, WeierstrassCurve.map_a₃, eq_intCast, map_intCast]
+      simp [WeierstrassCurve.baseChange, eq_intCast, map_intCast]
     have hval_u : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).veluU x y
         = (-(gA : AlgebraicClosure ℚ)) ^ 2 := by
       simp only [veluU, veluGy, hcoeff1, hcoeff3, hgA_coe]
@@ -591,7 +593,7 @@ theorem solution
   ·
     have hpQ : p • Q = 0 := by rw [← hQord]; exact addOrderOf_nsmul_eq_zero Q
     have h2np' : 2 * (p / 2) < p := by omega
-    simp only [S, Wb]
+    simp only [Wb]
     rw [N5aux.prod_veluU_eq_prod_Icc _ hQord h2np']
     exact N5aux.valuation_prod_veluU_pow_of_not_inZeroComponentAt W hΔ hℓ hℓΔ hℓc₄ A hA hp hp2 Q
       hQord (N5aux.mem_of_nsmul_mem' W A hp hpQ) hQ0

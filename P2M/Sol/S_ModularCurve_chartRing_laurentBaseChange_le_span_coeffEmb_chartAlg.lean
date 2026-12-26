@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_JacJ1_ChartAlgebra
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_JacJ1_ChartAlgebra
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_chartRing_laurentBaseChange_le_span_coeffEmb_chartAlg
 
 open ModularCurve AlgebraicCurve
@@ -26,7 +32,7 @@ private theorem exists_algHom_extends [IsAlgClosed kb] [Algebra.IsAlgebraic k kb
     ⟨(Algebra.IsAlgebraic.isAlgebraic x).isIntegral, IsAlgClosed.splits _⟩
   refine ⟨σ.liftNormal kb, fun x => ?_⟩
   have h := AlgHom.liftNormal_commutes σ kb x
-  simpa using h
+  exact h
 
 omit [Algebra k F] in
 
@@ -60,8 +66,7 @@ private theorem closure_mem_adjoin (S : Set F) {x : F} (hx : x ∈ Submonoid.clo
   | mul a b _ _ ha hb => exact mul_mem ha hb
 
 private theorem isIntegral_of_mem {R B : Type} [CommRing R] [CommRing B] [Algebra R B]
-    (A : Subalgebra R B) {x : B} (hx : x ∈ A) : IsIntegral A x := by
-  simpa using isIntegral_algebraMap (A := B) (x := (⟨x, hx⟩ : A))
+    (A : Subalgebra R B) {x : B} (hx : x ∈ A) : IsIntegral A x := isIntegral_algebraMap (A := B) (x := (⟨x, hx⟩ : A))
 
 private theorem sum_embeddings_smul [CharZero k] [IsAlgClosed kb]
     (K' : IntermediateField k kb) [FiniteDimensional k K'] (w : K') (x : Fb) :
@@ -107,7 +112,7 @@ private theorem dual_expansion {E : Type} [Field E] [Algebra k E] [FiniteDimensi
     rw [Finset.sum_congr rfl fun s _ => ((Algebra.traceForm k E) _).map_smul (b.repr x s) (b s)]
     rw [Finset.sum_congr rfl fun s _ => by
       rw [LinearMap.BilinForm.apply_dualBasis_left]]
-    simp [Finset.sum_ite_eq', smul_eq_mul]
+    simp [smul_eq_mul]
   rw [Finset.sum_congr rfl fun t _ => by rw [hco t]]
   exact b.sum_repr x
 

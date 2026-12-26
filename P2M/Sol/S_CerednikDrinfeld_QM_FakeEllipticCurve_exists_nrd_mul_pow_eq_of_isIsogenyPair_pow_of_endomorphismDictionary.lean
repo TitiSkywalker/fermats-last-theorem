@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_mem_awayUnits_iff_exists_pow_smul_mem_of_forall_localBox_eq
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_exists_nrd_mul_pow_eq_pow_of_mem_awayUnits
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isPullbackVia_id
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_QMIsogeny
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_mem_awayUnits_iff_exists_pow_smul_mem_of_forall_localBox_eq
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_exists_nrd_mul_pow_eq_pow_of_mem_awayUnits
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isPullbackVia_id
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_nrd_mul_pow_eq_of_isIsogenyPair_pow_of_endomorphismDictionary
 
 set_option autoImplicit false
@@ -114,7 +118,7 @@ theorem solution
 
   have hsm : ∀ (q : ℚ) (y : ℍ[ℚ, a₁, b₁]), ((q : ℚ) : ℍ[ℚ, a₁, b₁]) * y = q • y := fun q y => (Algebra.smul_def q y).symm
   have hnrd_smul : ∀ (q : ℚ) (y : ℍ[ℚ, a₁, b₁]), nrd (q • y) = q ^ 2 * nrd y := by
-    intro q y; rcases y with ⟨y₀, y₁, y₂, y₃⟩; simp [nrd]; ring
+    intro q y; rcases y with ⟨y₀, y₁, y₂, y₃⟩; simp; ring
   rw [hsm, hsm, hnrd_smul, hnrd_smul, hnrd_smul] at hn
 
   rcases hγ with hγ | hγ

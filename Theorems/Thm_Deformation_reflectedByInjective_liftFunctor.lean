@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Deformations_ConjQuotSubfunctor
-import P2M.Util
-import P2M.Sol.S_Deformation_reflectedByInjective_liftFunctor
+module
+public import Mathlib
+public import Definitions.Def_Deformations_ConjQuotSubfunctor
+public import P2M.Util
+public import P2M.Sol.S_Deformation_reflectedByInjective_liftFunctor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CategoryTheory IsLocalRing
 

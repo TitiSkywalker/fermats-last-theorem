@@ -1,10 +1,11 @@
-import Mathlib.AlgebraicGeometry.Modules.Sheaf
-import Mathlib.AlgebraicGeometry.AffineScheme
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.RingTheory.Ideal.Span
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial
 
 set_option autoImplicit false
@@ -199,7 +200,7 @@ theorem finite_sections_of_locallyTrivial'
       have hcoef : rO hle (hOf x ^ (k + n x)) * ψ M (VOf x) (eOf x) (hDV x) (rM M hle m)
           = rO hle b * rO hle (hOf x ^ n x) := by
         rw [← hab']
-        simp only [rO, map_pow, map_mul, pow_add]
+        simp only [rO, map_pow, map_mul]
         ring
       rw [hcoef, sub_self, zero_smul]
     obtain ⟨N, hN⟩ := (hloc x).2 _ hzero

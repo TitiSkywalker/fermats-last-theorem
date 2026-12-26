@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_Algebra_map_span_le_radical_mul_map_comap_one_div_traceDual_of_isUnramifiedAt_of_charZero
-import Theorems.Thm_Algebra_mk_mem_pow_ramificationIdx_sub_one_of_mem_comap_one_div_traceDual
-import Theorems.Thm_IsLocalRing_uniqueFactorizationMonoid_of_isPrincipalIdealRing_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_map_span_le_radical_mul_map_comap_one_div_traceDual_of_isUnramifiedAt_of_charZero
+public import Theorems.Thm_Algebra_mk_mem_pow_ramificationIdx_sub_one_of_mem_comap_one_div_traceDual
+public import Theorems.Thm_IsLocalRing_uniqueFactorizationMonoid_of_isPrincipalIdealRing_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_existsUnique_prime_le_map_sup_span_eq_maximalIdeal_of_isUnramifiedAt_of_isDedekindDomain_quotient_of_isLocalRing
 
 set_option autoImplicit false
@@ -100,7 +105,7 @@ theorem exists_prime_radical_eq_span_and_span_pair_eq_maximalIdeal
       intro h; apply hn; rw [hmu, Ideal.span_singleton_pow, Ideal.mem_span_singleton]; exact h
     rw [← IsDiscreteValuationRing.addVal_le_iff_dvd, IsDiscreteValuationRing.addVal_pow,
       IsDiscreteValuationRing.addVal_uniformizer hu, not_le] at h1
-    have h2 : v (mk t) < (n : ℕ∞) + 1 := by simpa [hv] using h1
+    have h2 : v (mk t) < (n : ℕ∞) + 1 := by simpa using h1
     have htop : v (mk t) ≠ ⊤ := by rw [hv, Ne, IsDiscreteValuationRing.addVal_eq_top_iff]; exact htbar0
     obtain ⟨k, hk⟩ := ENat.ne_top_iff_exists.mp htop
     rw [← hk] at h2 ⊢
@@ -139,7 +144,7 @@ theorem exists_prime_radical_eq_span_and_span_pair_eq_maximalIdeal
     have key : ∀ s : Finset T, v (mk (s.prod id)) = s.sum (fun p => v (mk p)) := by
       intro s
       induction s using Finset.induction_on with
-      | empty => simp [hv]
+      | empty => simp
       | insert a s ha ih =>
         rw [Finset.prod_insert ha, Finset.sum_insert ha, map_mul, hv, IsDiscreteValuationRing.addVal_mul, ← hv, ih]
         rfl
@@ -174,7 +179,7 @@ theorem exists_prime_radical_eq_span_and_span_pair_eq_maximalIdeal
     apply le_antisymm
     · rw [Ideal.span_le]
       rintro z hz
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
+      simp only [Set.mem_insert_iff] at hz
       rcases hz with rfl | rfl
       · exact (mem_maximalIdeal _).mpr hpprime.not_unit
       · exact (mem_maximalIdeal _).mpr hϖnu
@@ -308,7 +313,7 @@ theorem main
     intro ht
     have hmI : maximalIdeal R ≤ Ideal.span ({ϖ} : Set R) := by
       rw [hmax, Ideal.span_le]; rintro z hz
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
+      simp only [Set.mem_insert_iff] at hz
       rcases hz with rfl | rfl
       · exact Ideal.mem_span_singleton_self _
       · exact ht
@@ -537,5 +542,4 @@ theorem solution
     ∃ 𝔔 : Ideal S, 𝔔.IsPrime ∧ 𝔔 ≤ x ∧ algebraMap R S t ∈ 𝔔 ∧ algebraMap R S ϖ ∉ 𝔔 ∧
       (∀ (O : Type u) [CommRing O] [IsLocalRing O] [Algebra S O] [IsLocalization.AtPrime O x],
         Ideal.map (algebraMap S O) 𝔔 ⊔ Ideal.span {algebraMap S O (algebraMap R S ϖ)} = maximalIdeal O) ∧
-      ∀ 𝔔' : Ideal S, 𝔔'.IsPrime → 𝔔' ≤ x → algebraMap R S t ∈ 𝔔' → algebraMap R S ϖ ∉ 𝔔' → 𝔔' = 𝔔 := by
-  exact CoreLocal.main R K S F ϖ t hϖ0 hmax hϖ htp hfib x hunr
+      ∀ 𝔔' : Ideal S, 𝔔'.IsPrime → 𝔔' ≤ x → algebraMap R S t ∈ 𝔔' → algebraMap R S ϖ ∉ 𝔔' → 𝔔' = 𝔔 := CoreLocal.main R K S F ϖ t hϖ0 hmax hϖ htp hfib x hunr

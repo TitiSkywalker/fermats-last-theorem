@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroup
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -176,7 +182,7 @@ noncomputable def upperRamificationGroup (v : ℚ) : Subgroup G :=
 
 theorem upperRamificationIndex_of_nonpos {v : ℚ} (h : v ≤ 0) :
     upperRamificationIndex R G v = 0 :=
-  Nat.sInf_eq_zero.mpr (Or.inl (by simpa using h))
+  Nat.sInf_eq_zero.mpr (Or.inl (h))
 
 @[simp] theorem upperRamificationIndex_zero : upperRamificationIndex R G 0 = 0 :=
   upperRamificationIndex_of_nonpos le_rfl

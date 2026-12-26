@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Annulus_sum_eq_ord_add_ord_and_prod_valuation_evalAt_zpow_eq_of_regularProlongation
 
 set_option autoImplicit false
@@ -72,7 +78,7 @@ theorem inv_mem_and_evalAt_inv' (v : Place K F) (hv : v.IsRational) {f : F} (hf 
     rw [show (0 : F) = algebraMap K F 0 from (map_zero _).symm, v.evalAt_algebraMap_eq]
   have hval : ((u⁻¹ : v.toValuationSubringˣ) : v.toValuationSubring).1 = f⁻¹ := by
     have h1 := congrArg (fun t : v.toValuationSubring => (t : F)) u.mul_inv
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h1
+    simp only [OneMemClass.coe_one] at h1
     rw [hu] at h1
     exact (eq_inv_of_mul_eq_one_right h1)
   have hmem : f⁻¹ ∈ v.toValuationSubring := hval ▸ ((u⁻¹ : v.toValuationSubringˣ) : v.toValuationSubring).2

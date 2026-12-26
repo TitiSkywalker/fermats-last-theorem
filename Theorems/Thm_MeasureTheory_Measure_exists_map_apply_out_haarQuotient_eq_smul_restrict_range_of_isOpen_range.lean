@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HaarQuotient
-import P2M.Util
-import P2M.Sol.S_MeasureTheory_Measure_exists_map_apply_out_haarQuotient_eq_smul_restrict_range_of_isOpen_range
+module
+public import Mathlib
+public import Definitions.Def_HaarQuotient
+public import P2M.Util
+public import P2M.Sol.S_MeasureTheory_Measure_exists_map_apply_out_haarQuotient_eq_smul_restrict_range_of_isOpen_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

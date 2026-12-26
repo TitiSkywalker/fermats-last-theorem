@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_smul_algHom_eq_of_isInvariant_of_isDomain
 
 set_option autoImplicit false
@@ -85,7 +91,7 @@ theorem solution
   haveI : (RingHom.ker (s' : D →+* R)).IsPrime := RingHom.ker_isPrime _
   have hunder : (RingHom.ker (s : D →+* R)).under A = (RingHom.ker (s' : D →+* R)).under A := by
     ext a
-    simp only [Ideal.under_def, Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe, AlgHom.commutes]
+    simp only [Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe, AlgHom.commutes]
   obtain ⟨g₀, hg₀⟩ := Algebra.IsInvariant.exists_smul_of_under_eq A D G
     (RingHom.ker (s : D →+* R)) (RingHom.ker (s' : D →+* R)) hunder
 

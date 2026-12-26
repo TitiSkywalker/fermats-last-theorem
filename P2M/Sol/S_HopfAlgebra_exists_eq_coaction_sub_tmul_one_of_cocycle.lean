@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_HopfAlgebra_bijective_lift_coinvariants_and_bijective_mkQ_of_isHopfModule
-import Theorems.Thm_Coalgebra_eq_lTensor_comul_sub_tmul_one_of_cocycle
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_HopfAlgebra_bijective_lift_coinvariants_and_bijective_mkQ_of_isHopfModule
+public import Theorems.Thm_Coalgebra_eq_lTensor_comul_sub_tmul_one_of_cocycle
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_eq_coaction_sub_tmul_one_of_cocycle
 
 set_option autoImplicit false

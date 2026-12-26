@@ -1,15 +1,17 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GaloisRep_LocalFlatClasses
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_ExtCitation_KummerBridge
-import Theorems.Thm_CartierDual_exists_equiv_algHom_padicAlgCl_monoidHom_units
-import Theorems.Thm_ExtCitation_exists_isPrimitiveRoot_smul_eq_pow_cycloChar_localGaloisToGlobal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GaloisRep_LocalFlatClasses
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Theorems.Thm_CartierDual_exists_equiv_algHom_padicAlgCl_monoidHom_units
+public import Theorems.Thm_ExtCitation_exists_isPrimitiveRoot_smul_eq_pow_cycloChar_localGaloisToGlobal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_nonempty_localFlatClassesAd_linearEquiv_of_dualTwist
 
 set_option autoImplicit false
@@ -70,7 +72,7 @@ lemma coe_pow_val_dlogChar (ψ : P →* Lˣ) (f : P) :
   rw [← ZMod.natCast_zmod_val (dlogChar ζ hζ hP ψ (Additive.ofMul f)),
     IsPrimitiveRoot.zmodEquivZPowers_apply_coe_nat] at h
   have h' := congrArg (fun x => (((Additive.toMul x : Subgroup.zpowers ζ) : Lˣ) : L)) h
-  simpa using h'
+  exact h'
 
 lemma dlogChar_mul (ψ₁ ψ₂ : P →* Lˣ) :
     dlogChar ζ hζ hP (ψ₁ * ψ₂) = dlogChar ζ hζ hP ψ₁ + dlogChar ζ hζ hP ψ₂ := by
@@ -129,7 +131,7 @@ lemma trPush_injective : Function.Injective (trPush p k M) := by
   refine hnd.1 _ fun a => ?_
   rw [Algebra.traceForm_apply]
   have := congrArg (fun φ : M →+ ZMod p => φ (a • m)) hfg
-  simp only [trPush_apply, map_smul, smul_eq_mul] at this
+  simp only [trPush_apply, smul_eq_mul] at this
   rw [LinearMap.sub_apply, sub_mul, map_sub, sub_eq_zero, mul_comm]
   simpa [mul_comm] using this
 
@@ -371,8 +373,8 @@ theorem isLocallyFlatCocycleAd_of_dual (ρ₁ ρ₂ : ResidualGaloisRep k)
     intro w
     have h1 := LinearMap.congr_fun hF' (0, w)
     rw [LinearMap.comp_apply, LinearMap.smul_apply, hA, hact] at h1
-    simp only [map_zero, zero_add] at h1
-    simpa [LinearMap.comp_apply] using h1
+    simp only [zero_add] at h1
+    simpa using h1
   have hα : ∀ v, (Fof φ' ∘ₗ LinearMap.inl k ρ₁.V ρ₁.V) (ρσ v) +
       (Fof φ' ∘ₗ LinearMap.inr k ρ₁.V ρ₁.V) ((c.val σ) (ρσ v)) =
       s • (Fof φ ∘ₗ LinearMap.inl k ρ₁.V ρ₁.V) v := by
@@ -381,7 +383,7 @@ theorem isLocallyFlatCocycleAd_of_dual (ρ₁ ρ₂ : ResidualGaloisRep k)
     rw [LinearMap.comp_apply, LinearMap.smul_apply, hA, hact] at h1
     simp only [map_zero, add_zero] at h1
     rw [hsplit] at h1
-    simpa [LinearMap.comp_apply] using h1
+    simpa using h1
 
   rw [he'_apply, he'_apply, hact']
   have coord1 : θ.symm (Fof φ' ∘ₗ LinearMap.inr k ρ₁.V ρ₁.V) =
@@ -391,7 +393,7 @@ theorem isLocallyFlatCocycleAd_of_dual (ρ₁ ρ₂ : ResidualGaloisRep k)
     ext v
     have h := hβ (ρ₁.ρ g⁻¹ v)
     rw [hinv] at h
-    simp only [LinearMap.smul_apply, LinearMap.comp_apply] at h ⊢
+    simp only [LinearMap.smul_apply] at h ⊢
     exact h
   refine Prod.ext coord1 ?_
   show θ.symm (Fof φ' ∘ₗ LinearMap.inl k ρ₁.V ρ₁.V) =
@@ -404,7 +406,7 @@ theorem isLocallyFlatCocycleAd_of_dual (ρ₁ ρ₂ : ResidualGaloisRep k)
   ext v
   have h2 := hα (ρ₁.ρ g⁻¹ v)
   rw [hinv] at h2
-  simp only [LinearMap.add_apply, LinearMap.neg_apply, LinearMap.comp_apply, LinearMap.smul_apply] at h2 ⊢
+  simp only [LinearMap.add_apply, LinearMap.neg_apply, LinearMap.smul_apply] at h2 ⊢
   linear_combination h2
 
 end Core
@@ -451,7 +453,7 @@ def Tlin (η : W ≃ₗ[K] Module.Dual K V) : Module.End K V →ₗ[K] Module.En
 
 @[scoped simp] theorem Tlin_apply (η : W ≃ₗ[K] Module.Dual K V) (φ : Module.End K V) (w : W) :
     Tlin η φ w = -η.symm ((η w) ∘ₗ φ) := by
-  simp [Tlin, LinearEquiv.conj_apply, Module.Dual.transpose_apply]
+  simp [Tlin, Module.Dual.transpose_apply]
 
 theorem apply_Tlin (η : W ≃ₗ[K] Module.Dual K V) (φ : Module.End K V) (w : W) :
     η (Tlin η φ w) = -((η w) ∘ₗ φ) := by

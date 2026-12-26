@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_iso_baseChange_baseChange_of_isLocalization
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_iso_baseChange_baseChange_of_isLocalization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_geometricallyConnected_pullback_snd_toBase_int_of_pullback_snd_igusaTo
 
 set_option autoImplicit false
@@ -24,13 +29,13 @@ theorem solution
     (AlgebraicCurve.TwoChartIntegralModel.baseChangeToBase ℤ ↥(modularFunctionFieldFull N) (jFull N) k)
   letI : Algebra ↥(GaloisRep.ratLocalizedAt ℓ) k := φ.toAlgebra
   haveI : IsScalarTower ℤ ↥(GaloisRep.ratLocalizedAt ℓ) k :=
-    IsScalarTower.of_algebraMap_eq fun z => by simp [RingHom.algebraMap_toAlgebra]
+    IsScalarTower.of_algebraMap_eq fun z => by simp
   haveI : IsScalarTower ℤ ↥(GaloisRep.ratLocalizedAt ℓ) ↥(modularFunctionFieldFull N) :=
     IsScalarTower.of_algebraMap_eq fun z => by simp
   haveI : (Ideal.span {(ℓ : ℤ)}).IsPrime := by
     have hq : Prime (ℓ : ℤ) := by
       rw [Int.prime_iff_natAbs_prime]
-      simpa using (Fact.out : ℓ.Prime)
+      exact (Fact.out : ℓ.Prime)
     exact (Ideal.span_singleton_prime hq.ne_zero).mpr hq
   haveI := GaloisRep.isLocalization_ratLocalizedAt (p := ℓ) Fact.out
   obtain ⟨u, e, -, -, he, -⟩ :=

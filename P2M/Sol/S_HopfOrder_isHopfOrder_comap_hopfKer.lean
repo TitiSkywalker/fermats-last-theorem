@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfOrder_isHopfOrder_comap_hopfKer
 
 set_option autoImplicit false
@@ -22,8 +28,7 @@ noncomputable def tensorSqHom (S : Subalgebra R A) : (S ⊗[R] S) →ₐ[R] (A �
 @[scoped simp]
 lemma tensorSqHom_tmul (S : Subalgebra R A) (t t' : S) :
     tensorSqHom (K := K) S (t ⊗ₜ[R] t') = (t : A) ⊗ₜ[K] (t' : A) := by
-  simp [tensorSqHom, Algebra.TensorProduct.productMap_apply_tmul,
-    Algebra.TensorProduct.tmul_mul_tmul]
+  simp [tensorSqHom, Algebra.TensorProduct.tmul_mul_tmul]
 
 lemma tensorSqHom_sum_smul_tmul (S : Subalgebra R A) {n : ℕ} (s : Fin n → S)
     (r : Fin n × Fin n → R) :

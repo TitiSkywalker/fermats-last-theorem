@@ -1,8 +1,13 @@
-import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.Data.Finsupp.Order
-import P2M.Util
-import P2M.Sol.S_MvPowerSeries_mem_span_C_sup_ofList_take_iff
+module
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import P2M.Util
+public import P2M.Sol.S_MvPowerSeries_mem_span_C_sup_ofList_take_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MvPowerSeries
 theorem MvPowerSeries.mem_span_C_sup_ofList_take_iff {R : Type*} [CommRing R] (ϖ : R) (n k : ℕ) (F : MvPowerSeries (Fin n) R) :

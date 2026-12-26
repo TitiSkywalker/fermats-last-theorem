@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodLattice
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import Definitions.Def_AutomorphicForm_SiegelSetCover
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_finset_orbitReps_of_meromorphicOrderAt_ne_zero
 
 noncomputable section
@@ -117,8 +121,7 @@ theorem isPreconnected_H : IsPreconnected H := (convex_halfSpace_im_gt 0).isPrec
 
 theorem meromorphicOn_H (F : ℍ → ℂ)
     (hF : ∀ τ : ℍ, MeromorphicAt (fun z : ℂ => F (ofComplex z)) (τ : ℂ)) :
-    MeromorphicOn (fun z : ℂ => F (ofComplex z)) H := fun z hz => by
-  simpa using hF ⟨z, hz⟩
+    MeromorphicOn (fun z : ℂ => F (ofComplex z)) H := fun z hz => hF ⟨z, hz⟩
 
 theorem exists_meromorphicOrderAt_ne_top (F : ℍ → ℂ)
     {L : ℂ} (hL : L ≠ 0) (h : Tendsto F atImInfty (𝓝 L)) :
@@ -218,7 +221,7 @@ theorem finite_setOf_order_ne_zero (f : ℂ → ℂ) (hf : MeromorphicOn f H) {K
     change ((MeromorphicOn.divisor f H).restrict hVH) τ ≠ 0
     rw [Function.locallyFinsuppWithin.restrict_apply, if_pos hτV,
       MeromorphicOn.divisor_apply hf (hVH hτV)]
-    simp [WithTop.untop₀_eq_zero, h0, htop]
+    simp [h0, htop]
   exact (hfin.preimage (UpperHalfPlane.coe_injective.injOn)).subset hsub
 
 theorem exists_finset_inequiv {G X : Type*} [Group G] [MulAction G X] (S : Finset X) :
@@ -272,7 +275,7 @@ theorem exists_finset_orbitReps {N : ℕ} [NeZero N] (F : ℍ → ℂ)
   set K : Set ℍ := FLT.Gamma0FundamentalSet.truncatedGammaFundamentalSet
     (CongruenceSubgroup.Gamma0 N) M with hKdef
   have hK : IsCompact K := FLT.Gamma0FundamentalSet.isCompact_truncatedGamma0 N M
-  have hfH : MeromorphicOn f H := fun z hz => by simpa [hfdef] using hF ⟨z, hz⟩
+  have hfH : MeromorphicOn f H := fun z hz => by simpa using hF ⟨z, hz⟩
   obtain ⟨L₁, hL₁, hT₁⟩ := hcusp 1
   simp only [one_smul] at hT₁
   have hntop : ∀ τ : ℍ, meromorphicOrderAt f τ ≠ ⊤ := meromorphicOrderAt_ne_top F hF hL₁ hT₁

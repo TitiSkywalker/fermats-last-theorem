@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_IsDiscreteValuationRing_index_range_powMonoidHom_units_eq
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsDiscreteValuationRing_index_range_powMonoidHom_units_eq
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_natCard_units_adicCompletionIntegers_quotient_range_powMonoidHom
 attribute [-simp] IsLocalRing.principalUnits_zero
 
@@ -22,7 +27,7 @@ theorem natCast_adicCompletionIntegers_ne_zero {K : Type*} [Field K] [NumberFiel
     exact Nat.cast_ne_zero.2 hn
   apply h'
   have h2 := congrArg ((↑) : v.adicCompletionIntegers K → v.adicCompletion K) h
-  simpa using h2
+  exact h2
 
 theorem pos_of_primitiveRoots_nonempty {M : Type*} [CommRing M] [IsDomain M] {n : ℕ}
     (h : (primitiveRoots n M).Nonempty) : 0 < n := by
@@ -59,7 +64,7 @@ theorem solution {K : Type*} [Field K] [NumberField K]
   let ζR : v.adicCompletionIntegers K :=
     ⟨ζ, (IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers (NumberField.RingOfIntegers K) K v).2 hvζ.le⟩
   have hζR : IsPrimitiveRoot ζR n :=
-    IsPrimitiveRoot.of_map_of_injective (f := (v.adicCompletionIntegers K).subtype) (by exact hζ')
+    IsPrimitiveRoot.of_map_of_injective (f := (v.adicCompletionIntegers K).subtype) (hζ')
       Subtype.coe_injective
   have hG1 := IsDiscreteValuationRing.index_range_powMonoidHom_units_eq (R := v.adicCompletionIntegers K) hnR
   change (powMonoidHom n : (v.adicCompletionIntegers K)ˣ →* (v.adicCompletionIntegers K)ˣ).range.index = _

@@ -1,33 +1,24 @@
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_CerednikDrinfeld_DescentIntertwining_v2
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+module
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_CerednikDrinfeld_DescentIntertwining_v2
+public import Definitions.Def_Submodule_LocalBox
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
 
-import Theorems.Thm_QuaternionAlgebra_nrd_mul
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_awayUnits_meetOrder_finiteIdeleDiagonal_eq_inf_map_conj
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBox_eq_localBox_of_forall_isUnit
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_awayUnits_meetOrder_eq_inf_map_conj_of_finiteAdeleEvalAt_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_eq_natCast_smul_of_two_le_padicValRat_nrd
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import P2M.Util
+public import Theorems.Thm_QuaternionAlgebra_nrd_mul
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_awayUnits_meetOrder_finiteIdeleDiagonal_eq_inf_map_conj
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBox_eq_localBox_of_forall_isUnit
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_awayUnits_meetOrder_eq_inf_map_conj_of_finiteAdeleEvalAt_eq
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_eq_natCast_smul_of_two_le_padicValRat_nrd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_CosetGraph_atkinLehner_relations_levelGroups_place
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
 
@@ -102,7 +93,7 @@ theorem exists_eq_pow_smul_of_padicValRat_nrd_eq {q' : ℕ} [Fact q'.Prime] (hde
   induction e with
   | zero =>
     intro h hh _ hv
-    exact ⟨h, hh, by rw [pow_zero, one_smul], by simpa using hv⟩
+    exact ⟨h, hh, by rw [pow_zero, one_smul], hv⟩
   | succ e ih =>
     intro h hh hn0 hv
     have h2 : 2 ≤ padicValRat q' (QuaternionAlgebra.nrd h) := by rw [hv]; push_cast; omega
@@ -278,7 +269,7 @@ theorem mem_awayUnits_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlg
     (γ : (ℍ[ℚ, a, b])ˣ) :
     γ ∈ awayUnits R v ↔ ∀ w : HeightOneSpectrum (𝓞 ℚ), w ≠ v → toLoc w γ ∈ Submodule.localBoxUnits R w := by
   have hcl : ∀ w, Subgroup.closure (Submodule.localBoxUnits R w) = localUnits hR w := fun w => (localUnits hR w).closure_eq
-  simp only [awayUnits, Subgroup.mem_iInf, Subgroup.mem_comap, hcl]
+  simp only [awayUnits, Subgroup.mem_iInf, hcl]
   rfl
 
 theorem localBox_mono {Λ Λ' : Submodule ℤ ℍ[ℚ, a, b]} (h : Λ ≤ Λ') (w : HeightOneSpectrum (𝓞 ℚ)) :
@@ -627,8 +618,8 @@ theorem conj_mem_awayUnits_of_normalizes {S : Submodule ℤ ℍ[ℚ, a, b]} {v :
   · intro u hu
     rw [map_mul, map_mul, map_inv]
     have := conj_mem_closure_of (g := (toLoc u n)⁻¹) (S := Submodule.localBoxUnits S u)
-      (fun U hU => by simpa using (conj_mem_localBoxUnits (hn u hu) U hU).2) (hx u hu)
-    simpa using this
+      (fun U hU => (conj_mem_localBoxUnits (hn u hu) U hU).2) (hx u hu)
+    exact this
 
 theorem core {S : Submodule ℤ ℍ[ℚ, a, b]} {v : HeightOneSpectrum (𝓞 ℚ)} {p : ℕ} [Fact p.Prime] {Γ : Subgroup (ℍ[ℚ, a, b])ˣ}
     (hΓ : ∀ x : (ℍ[ℚ, a, b])ˣ, x ∈ Γ ↔ x ∈ awayUnits S v ∧ Even (padicValRat p (nrd (x : ℍ[ℚ, a, b]))))
@@ -644,13 +635,13 @@ theorem core {S : Submodule ℤ ℍ[ℚ, a, b]} {v : HeightOneSpectrum (𝓞 ℚ
       exact ⟨mul_mem (mul_mem hw hx.1) (inv_mem hw), even_padicValRat_nrd_conj (p := p) w x hx.2⟩
     · rw [hΓ] at hx ⊢
       refine ⟨mul_mem (mul_mem (inv_mem hw) hx.1) hw, ?_⟩
-      simpa using even_padicValRat_nrd_conj (p := p) w⁻¹ x hx.2
+      exact even_padicValRat_nrd_conj (p := p) w⁻¹ x hx.2
   · refine map_conj_eq_self_of (fun x hx => ?_) (fun x hx => ?_)
     · rw [hΓ] at hx ⊢
       exact ⟨(conj_mem_awayUnits_of_normalizes hn hx.1).1, even_padicValRat_nrd_conj (p := p) n x hx.2⟩
     · rw [hΓ] at hx ⊢
       refine ⟨(conj_mem_awayUnits_of_normalizes hn hx.1).2, ?_⟩
-      simpa using even_padicValRat_nrd_conj (p := p) n⁻¹ x hx.2
+      exact even_padicValRat_nrd_conj (p := p) n⁻¹ x hx.2
   · rw [hΓ]; exact ⟨mul_mem hw hw, even_padicValRat_nrd_mul_self (p := p) w⟩
   · rw [hΓ]
     refine ⟨?_, even_padicValRat_nrd_comm (p := p) w n⟩

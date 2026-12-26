@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Theorems.Thm_WeierstrassProjModel_isOriginChartSection_kwZeroSect_kwYChartEval
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ker_eq_span_of_originChartRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Theorems.Thm_WeierstrassProjModel_isOriginChartSection_kwZeroSect_kwYChartEval
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ker_eq_span_of_originChartRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_isFinite_pullback_snd_kwZeroSect_flat_finrank_eq_of_zChart_pow_originChart_pow_of_ringEquiv_adjoinRoot
 
 set_option autoImplicit false
@@ -37,7 +41,7 @@ theorem affine_tail (e : Q ≃+* AdjoinRoot ((Polynomial.X : Polynomial T) ^ q))
   haveI hfp : Algebra.FinitePresentation T Q := Algebra.FinitePresentation.equiv e'.symm
   have hrank : Module.finrank T Q = q := by
     rw [e'.toLinearEquiv.finrank_eq, (AdjoinRoot.powerBasis' hmonic).finrank]
-    simp [AdjoinRoot.powerBasis']
+    simp
   have hσ : σ = algebraMap T Q := rfl
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [IsFinite.SpecMap_iff]; exact RingHom.finite_algebraMap.mpr hfin
@@ -65,7 +69,7 @@ theorem isPushout_quotient (ψ : A' →+* A) (χ : A' →+* T) (c' : T →+* A')
     exact Ideal.mem_map_of_mem _ (by rw [RingHom.mem_ker, map_sub, hχc', sub_self])
   have w : CommSq (CommRingCat.ofHom ψ) (CommRingCat.ofHom χ) (CommRingCat.ofHom (Ideal.Quotient.mk I))
       (CommRingCat.ofHom ((Ideal.Quotient.mk I).comp c)) :=
-    ⟨by ext a; simpa using hcomm a⟩
+    ⟨by ext a; exact hcomm a⟩
   refine IsPushout.of_isColimit' w (PushoutCocone.IsColimit.mk _ (fun s => ?_) (fun s => ?_) (fun s => ?_) ?_)
   ·
     have hker : I ≤ RingHom.ker s.inl.hom := by
@@ -78,7 +82,7 @@ theorem isPushout_quotient (ψ : A' →+* A) (χ : A' →+* T) (c' : T →+* A')
     exact CommRingCat.ofHom (Ideal.Quotient.lift I s.inl.hom fun a ha => hker ha)
   · ext a; rfl
   · ext t
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom,
+    simp only [RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom,
       Ideal.Quotient.lift_mk]
     have := CategoryTheory.congr_fun s.condition (c' t)
     simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom, hχc',
@@ -87,7 +91,7 @@ theorem isPushout_quotient (ψ : A' →+* A) (χ : A' →+* T) (c' : T →+* A')
   · intro s m hm₁ hm₂
     ext a
     have := CategoryTheory.congr_fun hm₁ a
-    simpa using this
+    exact this
 
 end Pushout
 
@@ -166,7 +170,7 @@ theorem mem_basicOpen_or (x : Proj (projModelGradingCR V)) :
 theorem isLocalizationElem_eq_zOverY :
     Away.isLocalizationElem (coord_mem V 1) (coord_mem V 2) = zOverY V := by
   apply HomogeneousLocalization.val_injective
-  simp [Away.isLocalizationElem, zOverY, Away.mk, HomogeneousLocalization.val_mk, pow_one]
+  simp [Away.isLocalizationElem, zOverY, HomogeneousLocalization.val_mk, pow_one]
 
 end Cover
 
@@ -263,7 +267,7 @@ theorem main (q : ℕ) [Fact q.Prime] (T : Type) [CommRing T] [CharP T q] (W : W
       Spec.map_injective (by rw [Spec.map_comp]; exact h2)
     intro t
     have := congrArg (fun f : CommRingCat.of T ⟶ CommRingCat.of (OriginChartRing V) => f.hom t) h3
-    simpa using this
+    exact this
 
   have hker : RingHom.ker χ₀ = Ideal.span {xOverY V', zOverY V'} := by
     have := WeierstrassCurve.DrinfeldGlobal.ker_eq_span_of_originChartRing (W.map (frobenius T q)) χ₀ hχc'

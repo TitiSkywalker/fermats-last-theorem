@@ -1,15 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Theorems.Thm_CerednikDrinfeld_QM_exists_isFineModuli_of_isUnit_two_of_isUnit_three
-import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_exists_isLevelTwistAction
-import Theorems.Thm_AlgebraicGeometry_Scheme_forall_exists_isAffineOpen_invariant_of_isSeparated_of_finset
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_quotient_of_finite_of_forall_exists_isAffineOpen_invariant
-import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_exists_isCoarseModuli_of_quotient_of_isIndefiniteRamifiedExactlyAt
-import Theorems.Thm_CerednikDrinfeld_QM_IsCoarseModuli_existsUnique_comp_eq_and_isIso
-import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_exists_isFineModuli_of_isPullback
-import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_exists_iso_quotient_pullback_of_flat_pointCompat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_CerednikDrinfeld_QM_exists_isFineModuli_of_isUnit_two_of_isUnit_three
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_exists_isLevelTwistAction
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_exists_isCoarseModuli_of_quotient_of_isIndefiniteRamifiedExactlyAt
+public import Theorems.Thm_CerednikDrinfeld_QM_IsCoarseModuli_existsUnique_comp_eq_and_isIso
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_exists_iso_quotient_pullback_of_flat_pointCompat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsCoarseModuli_exists_isCoarseModuli_pullback_fst_eq_of_injective_of_isUnit_of_isUnit_two_of_isUnit_three
 attribute [-instance] MvFormalGroup.instIsCommAddMv CerednikDrinfeld.BruhatTits.instGraphActionGLTree CerednikDrinfeld.BruhatTits.instMulActionGLVertex CerednikDrinfeld.BruhatTits.instGraphActionPGLTree CerednikDrinfeld.BruhatTits.instMulActionPGLVertex CerednikDrinfeld.Mumford.dartAction CerednikDrinfeld.FormalODModule.isComm MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing MvFormalGroup.End.instMonoid MvFormalGroup.End.instSemiring MvFormalGroup.End.instAddCommMonoid MvFormalGroup.Hom.instZero MvFormalGroup.Hom.instAdd MvFormalGroup.Hom.instAddCommMonoid AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA
 attribute [-instance] TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.SquareZero.isLocalRing' AlgebraicGeometry.SquareZero.isLocalRing AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed
@@ -61,7 +63,7 @@ theorem ringHom_flat_of_injective (𝒪 k : Type) [CommRing 𝒪] [IsDomain 𝒪
   haveI : IsScalarTower 𝒪 K k := by
     refine IsScalarTower.of_algebraMap_eq (fun x => ?_)
     change i x = j (algebraMap 𝒪 K x)
-    simp [j, IsFractionRing.lift_algebraMap]
+    simp [j]
   have hK : Module.Flat 𝒪 K := IsLocalization.flat K (nonZeroDivisors 𝒪)
   have hk : Module.Flat K k := inferInstance
   have : Module.Flat 𝒪 k := Module.Flat.trans 𝒪 K k
@@ -70,7 +72,7 @@ theorem ringHom_flat_of_injective (𝒪 k : Type) [CommRing 𝒪] [IsDomain 𝒪
 theorem flat_specMap_of_injective (𝒪 k : Type) [CommRing 𝒪] [IsDomain 𝒪] [Field k] (i : 𝒪 →+* k)
     (hi : Function.Injective i) : Flat (Spec.map (CommRingCat.ofHom i)) := by
   rw [HasRingHomProperty.Spec_iff (P := @Flat)]
-  simpa using ringHom_flat_of_injective 𝒪 k i hi
+  exact ringHom_flat_of_injective 𝒪 k i hi
 
 section BaseChangeAction
 

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_natCast_mem_asIdeal_of_continuous_ringHom_adicCompletion_padicAlgCl
 set_option autoImplicit false
 open NumberField IsDedekindDomain
@@ -29,7 +35,7 @@ theorem solution
   have hcoe : ((ℓ : K) : w.adicCompletion K) = ((ℓ : ℕ) : w.adicCompletion K) := by
     have h1 := map_natCast (algebraMap K (w.adicCompletion K)) ℓ
     rw [HeightOneSpectrum.algebraMap_adicCompletion] at h1
-    simpa using h1
+    exact h1
   have ht : Tendsto (fun n : ℕ => ((ℓ : ℕ) : w.adicCompletion K) ^ n) atTop (𝓝 0) := by
     rw [← hcoe]
     exact Valued.tendsto_zero_pow_of_v_lt_one hv
@@ -38,12 +44,12 @@ theorem solution
     have h := (hΦ.tendsto 0).comp ht
     rw [map_zero] at h
     refine h.congr (fun n => ?_)
-    simp [map_pow, map_natCast]
+    simp [map_natCast]
 
   have hnorm : ‖((ℓ : ℕ) : PadicAlgCl q)‖ < 1 := tendsto_pow_atTop_nhds_zero_iff_norm_lt_one.1 ht'
   have hnorm' : ‖((ℓ : ℕ) : ℚ_[q])‖ < 1 := by
     rw [← PadicAlgCl.norm_extends]
-    simpa using hnorm
+    exact hnorm
   have hdvd : q ∣ ℓ := Padic.norm_natCast_lt_one_iff.1 hnorm'
   have hq : q = ℓ := (Nat.prime_dvd_prime_iff_eq (Fact.out) hℓ).1 hdvd
   rw [hq]

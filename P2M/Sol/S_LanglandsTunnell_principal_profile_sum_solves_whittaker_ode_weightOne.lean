@@ -1,12 +1,11 @@
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Complex.RealDeriv
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchParam
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_principal_profile_sum_solves_whittaker_ode_weightOne
 
 set_option autoImplicit false
@@ -303,7 +302,7 @@ private theorem tendsto_term_atTop (g q : ℂ) (y : ℝ) (hy : 0 < y) :
   rw [norm_term g q y t hy ht]
   have h1 : Real.exp (-(π * t ^ 2)) ≤ Real.exp (-π * t) := by
     apply Real.exp_le_exp.2
-    nlinarith [Real.pi_pos, mul_nonneg (mul_nonneg Real.pi_pos.le ht.le) (sub_nonneg.2 ht1)]
+    linarith [Real.pi_pos, mul_nonneg (mul_nonneg Real.pi_pos.le ht.le) (sub_nonneg.2 ht1)]
   have h2 : Real.exp (-(π * (y / t) ^ 2)) ≤ 1 := by
     rw [Real.exp_le_one_iff]; nlinarith [Real.pi_pos, sq_nonneg (y / t)]
   have hA : 0 ≤ t ^ g.re := Real.rpow_nonneg ht.le _
@@ -503,7 +502,7 @@ theorem solution (u₁ u₂ : ℂ) (c ν : ℂ)
   have e6 : I (γ₀ - 2 - 2) (M + 1 - 1 + 1) y = I (γ₀ - 4) (M + 1) y := by congr 1 <;> ring
   have e7 : I (γ₀ - 2 - 2) (M + 1 + 1 - 1) y = I (γ₀ - 4) (M + 1) y := by congr 1 <;> ring
   have e8 : I (γ₀ - 2 - 2 - 2) (M + 1 + 1 + 1) y = I (γ₀ - 6) (M + 3) y := by congr 1 <;> ring
-  simp only [hF₂, hF, e1, e2, e3, e4, e5, e6, e7, e8]
+  simp only [hF₂, e1, e2, e3, e4, e5, e6, e7, e8]
 
   have s1 : (y : ℂ) ^ 2 * I γ₀ (M - 2) y = I γ₀ M y := by rw [I_sq γ₀ (M - 2) y hy]; congr 1; ring
   have s2 : (y : ℂ) ^ 2 * I (γ₀ - 2) M y = I (γ₀ - 2) (M + 2) y := I_sq (γ₀ - 2) M y hy

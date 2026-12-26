@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_Measure_exists_eq_smul_map_smul_of_forall_map_smul_eq_of_isCompact_stabilizer
 
 set_option autoImplicit false
@@ -120,7 +126,7 @@ theorem solution
       · intro hx
         exact ⟨sec x, hx, hsec x⟩
       · rintro ⟨l, hl, rfl⟩
-        simp only [mem_preimage, mem_Ioi] at hl ⊢
+        simp only [mem_preimage] at hl ⊢
         rwa [hF_sec]
     rw [this]
     exact hπo _ hlsc
@@ -172,7 +178,7 @@ theorem solution
       exact prob_le_one
     · have : (fun t : S => sec x * (t : L)) ⁻¹' closure K = ∅ := by
         ext t
-        simp only [mem_preimage, mem_empty_iff_false, iff_false]
+        simp only [mem_empty_iff_false, iff_false]
         intro ht
         exact hx ⟨_, ht, hfib x t⟩
       rw [fib_def, this, measure_empty]

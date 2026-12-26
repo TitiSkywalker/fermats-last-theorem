@@ -1,5 +1,11 @@
-import Definitions.Def_EllipticCurve_TateModule
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_TateModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateModule_exists_basis_span_eq_of_filtration
 
 open IsLocalRing Submodule Module
@@ -224,7 +230,7 @@ private theorem exists_indep_snd
     exact proj_mem_torsionBy 1 v
   obtain ⟨w₁, hw₁⟩ := exists_indep_of_ne_zero h1card
     (v := (⟨(v : ℕ → M) 1, hv1mem⟩ : torsionBy ℤ M ((p ^ 1 : ℕ) : ℤ)))
-    (fun h => hv (by simpa [Subtype.ext_iff] using h))
+    (fun h => hv (by simpa using h))
   obtain ⟨w, hw⟩ := proj_surjective hcard 1 (w₁ : M) w₁.2
   have hwcoe : (w₁ : M) = (w : ℕ → M) 1 := by
     rw [← hw]

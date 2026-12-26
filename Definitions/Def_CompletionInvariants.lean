@@ -1,6 +1,12 @@
-import Definitions.Def_InvariantBaseChange
-import Definitions.Def_AdicCompletionTensorRing
-import Definitions.Def_StabilizerCompletionAction
+module
+public import Definitions.Def_InvariantBaseChange
+public import Definitions.Def_AdicCompletionTensorRing
+public import Definitions.Def_StabilizerCompletionAction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u₁ u₂ u₃
 
@@ -57,7 +63,7 @@ theorem selfCompletion_smul_completionBaseChangeHom (g : G) (x : AdicCompletion 
     have hbc : Ideal.Quotient.mk ((𝔭.map (algebraMap A B)) ^ n)
         (algebraMap A B (a.val n)) =
         evalₐ (𝔭.map (algebraMap A B)) n (completionBaseChangeHom B 𝔭 (mk 𝔭 A a)) := by
-      simp [completionBaseChangeHom, Algebra.ofId_apply]
+      simp [completionBaseChangeHom]
     rw [show (g • completionBaseChangeHom B 𝔭 (mk 𝔭 A a) :
           AdicCompletion (𝔭.map (algebraMap A B)) B) =
         stabAut A B G _ (toStabilizerExtended A B G 𝔭 g)

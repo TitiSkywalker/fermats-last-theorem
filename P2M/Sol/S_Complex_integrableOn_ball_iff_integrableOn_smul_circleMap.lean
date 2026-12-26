@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_integrableOn_ball_iff_integrableOn_smul_circleMap
 
 open MeasureTheory Metric Real Set
@@ -71,7 +77,7 @@ theorem solution {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : ℂ
   have heq : EqOn (fun p : ℝ × ℝ ↦ |p.1| • G (Complex.polarCoord.symm p))
       ((Ioo 0 R ×ˢ Ioo (-π) π).indicator (fun q : ℝ × ℝ ↦ q.1 • f (circleMap c q.1 q.2)))
       polarCoord.target := fun p hp ↦ by
-    simp only [hG]
+    simp only
     rw [abs_of_pos (show 0 < p.1 from hp.1)]
     exact indicator_ball_comp_polarCoord_symm f c R hp
   rw [integrableOn_congr_fun heq polarCoord.open_target.measurableSet]

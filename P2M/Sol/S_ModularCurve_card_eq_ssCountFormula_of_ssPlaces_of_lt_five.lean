@@ -1,27 +1,27 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_EichlerMass
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_ModularCurve_GenusNumerics
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_ModularCurve_natCard_moduliPoint_j_eq_eq_natCard_quot_addOrderOf_eq
-import Theorems.Thm_ModularCurve_card_places_modularFunctionFieldFullC_over_eq_natCard_moduliPoint_j_eq
-import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
-import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_two
-import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_three
-import Theorems.Thm_ModularCurve_zero_mem_ssJSet_of_lt_five
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import Theorems.Thm_AddCommGroup_natCard_isAddCyclic_addSubgroup_eq_dedekindPsi_of_addEquiv_torsionBy
-import Theorems.Thm_AddCommGroup_natCard_isAddCyclic_addSubgroup_map_eq_of_sq_add_self_add_id_eq_zero_eq_nuThree
-import Theorems.Thm_WeierstrassCurve_natCard_isAddCyclic_addSubgroup_card_eq_fixed_vcInvFun_eq_nuTwo_of_ne_zero
-import Theorems.Thm_WeierstrassCurve_natCard_isAddCyclic_addSubgroup_card_eq_fixed_vcInvFun_eq_nuTwo_of_char_two
-import Theorems.Thm_WeierstrassCurve_natCard_isAddCyclic_addSubgroup_card_eq_fixed_vcInvFun_eq_nuThree_of_char_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_ModularCurve_EichlerMass
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
+public import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+public import Theorems.Thm_ModularCurve_natCard_moduliPoint_j_eq_eq_natCard_quot_addOrderOf_eq
+public import Theorems.Thm_ModularCurve_card_places_modularFunctionFieldFullC_over_eq_natCard_moduliPoint_j_eq
+public import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
+public import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_two
+public import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_three
+public import Theorems.Thm_ModularCurve_zero_mem_ssJSet_of_lt_five
+public import Theorems.Thm_AddCommGroup_natCard_isAddCyclic_addSubgroup_map_eq_of_sq_add_self_add_id_eq_zero_eq_nuThree
+public import Theorems.Thm_WeierstrassCurve_natCard_isAddCyclic_addSubgroup_card_eq_fixed_vcInvFun_eq_nuTwo_of_ne_zero
+public import Theorems.Thm_WeierstrassCurve_natCard_isAddCyclic_addSubgroup_card_eq_fixed_vcInvFun_eq_nuTwo_of_char_two
+public import Theorems.Thm_WeierstrassCurve_natCard_isAddCyclic_addSubgroup_card_eq_fixed_vcInvFun_eq_nuThree_of_char_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_card_eq_ssCountFormula_of_ssPlaces_of_lt_five
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL WeierstrassCurve.twoVeluCurve_a₁ WeierstrassCurve.twoVeluCurve_a₂ WeierstrassCurve.twoVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₂ WeierstrassCurve.xVeluCurve_a₁ WeierstrassCurve.veluWSum_empty WeierstrassCurve.veluQuotient_a₁ WeierstrassCurve.veluQuotient_a₃ WeierstrassCurve.veluQuotient_empty WeierstrassCurve.veluTSum_empty WeierstrassCurve.veluQuotient_a₂ WeierstrassCurve.veluQuotient2_a₂ WeierstrassCurve.veluQuotient2_a₃ WeierstrassCurve.veluQuotient2_a₁ WeierstrassCurve.veluPointMap2_zero WeierstrassCurve.Affine.Point.coordsOrZero_some WeierstrassCurve.Affine.Point.coordsOrZero_zero WeierstrassCurve.veluY_empty WeierstrassCurve.veluX_empty
@@ -52,7 +52,7 @@ theorem xy_injective {W : WeierstrassCurve K} : Function.Injective (xy (W := W))
   · rfl
   · exact absurd hh (by simp [xy])
   · exact absurd hh (by simp [xy])
-  · simp only [xy, Option.some.injEq, Prod.mk.injEq] at hh
+  · simp only [xy, Prod.mk.injEq] at hh
     obtain ⟨rfl, rfl⟩ := hh
     rfl
 
@@ -70,7 +70,7 @@ theorem exists_eq_some_of_xy_eq {W : WeierstrassCurve K} {Q : W.toAffine.Point} 
     (h : xy Q = some (x, y)) : ∃ h', Q = Point.some x y h' := by
   rcases Q with _ | ⟨x', y', h'⟩
   · exact absurd h (by simp [xy])
-  · simp only [xy, Option.some.injEq, Prod.mk.injEq] at h
+  · simp only [xy, Prod.mk.injEq] at h
     obtain ⟨rfl, rfl⟩ := h
     exact ⟨h', rfl⟩
 
@@ -106,7 +106,7 @@ section CharThree
 
 variable [CharP K 3]
 
-theorem three_eq_zero : (3 : K) = 0 := by simpa using CharP.cast_eq_zero K 3
+theorem three_eq_zero : (3 : K) = 0 := CharP.cast_eq_zero K 3
 
 theorem two_eq_neg_one : (2 : K) = -1 := by
   have h3 : (3 : K) = 0 := three_eq_zero
@@ -119,8 +119,7 @@ abbrev E0 (K : Type*) [Field K] : WeierstrassCurve K := ⟨0, 0, 0, -1, 0⟩
 
 theorem E0_Δ : (E0 K).Δ = 1 := by
   have h3 : (3 : K) = 0 := three_eq_zero
-  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈]
+  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]
   linear_combination (21 : K) * h3
 
 scoped instance E0_isElliptic : (E0 K).IsElliptic := by
@@ -150,7 +149,7 @@ theorem stab_iff (γ : VariableChange K) :
       rcases mul_eq_zero.mp this with h | h
       · exact absurd h (pow_ne_zero _ hui0)
       · exact (mul_eq_zero.mp h).resolve_left h2
-    simp only [hs, ht, mul_zero, sub_zero, add_zero, zero_add] at h4 h6
+    simp only [ht, mul_zero, sub_zero, add_zero, zero_add] at h4 h6
     refine ⟨hs, ht, ?_, ?_⟩
     ·
       have h4' : ((γ.u⁻¹ : Kˣ) : K) ^ 4 * (-1 + 3 * γ.r ^ 2) = -1 := by
@@ -174,7 +173,7 @@ theorem stab_iff (γ : VariableChange K) :
     · simp [variableChange_a₁, hs]
     · simp [variableChange_a₂, hs, h3]
     · simp [variableChange_a₃, ht]
-    · simp only [variableChange_a₄, hs, ht]
+    · simp only [variableChange_a₄, ht]
       ring_nf
       rw [hui4]; linear_combination (-(3 : K) * γ.r ^ 2 + 3 * γ.r ^ 2) * hui4 + γ.r ^ 2 * h3
     · simp only [variableChange_a₆, ht]
@@ -304,8 +303,7 @@ theorem vcHom_mul (γ γ' : VariableChange K) {W : WeierstrassCurve K} (hγ : γ
       some (vcXInv γ (vcXInv γ' x), vcYInv γ (vcXInv γ' x) (vcYInv γ' x y))
     have hu : (γ.u : K) ≠ 0 := γ.u.ne_zero
     have hu' : (γ'.u : K) ≠ 0 := γ'.u.ne_zero
-    simp only [vcXInv, vcYInv, mul_u, mul_r, mul_s, mul_t, Units.val_mul, mul_inv,
-      Units.val_inv_eq_inv_val, Option.some.injEq, Prod.mk.injEq]
+    simp only [vcXInv, vcYInv, mul_u, mul_r, mul_s, mul_t, Units.val_mul, Units.val_inv_eq_inv_val, Option.some.injEq, Prod.mk.injEq]
     constructor
     · field_simp; ring
     · field_simp; ring
@@ -699,13 +697,13 @@ theorem WeierstrassCurve.natCard_isAddCyclic_addSubgroup_card_eq_fixed_vcInvFun_
       = nuThree N := by
   obtain ⟨i, hi⟩ := IsAlgClosed.exists_pow_nat_eq (-1 : L) (n := 2) two_pos
   have hi0 : i ≠ 0 := fun h => by simp [h] at hi
-  exact P2MKcFixChar3.main_β (Units.mk0 i hi0) (by simpa using hi) N hN
+  exact P2MKcFixChar3.main_β (Units.mk0 i hi0) (hi) N hN
 
 theorem P2MKcFixChar3.exists_units_sq_eq_neg_one (L : Type*) [Field L] [IsAlgClosed L] :
     ∃ i : Lˣ, (i : L) ^ 2 = -1 := by
   obtain ⟨i, hi⟩ := IsAlgClosed.exists_pow_nat_eq (-1 : L) (n := 2) two_pos
   have hi0 : i ≠ 0 := fun h => by simp [h] at hi
-  exact ⟨Units.mk0 i hi0, by simpa using hi⟩
+  exact ⟨Units.mk0 i hi0, hi⟩
 
 p2m_open_scoped "WeierstrassCurve" in
 
@@ -1203,7 +1201,7 @@ theorem smul_E2_eq_self_iff [CharP L 2] (γ : VariableChange L) :
     have e6 := congrArg WeierstrassCurve.a₆ h
     simp only [WeierstrassCurve.variableChange_a₂, WeierstrassCurve.variableChange_a₃,
       WeierstrassCurve.variableChange_a₄, WeierstrassCurve.variableChange_a₆,
-      mul_zero, add_zero, zero_add, sub_zero, mul_one] at e2 e3 e4 e6
+      mul_zero, add_zero, sub_zero, mul_one] at e2 e3 e4 e6
     have hu2 : ((γ.u⁻¹ : Lˣ) : L) ^ 2 ≠ 0 := pow_ne_zero _ (Units.ne_zero _)
     have hu4 : ((γ.u⁻¹ : Lˣ) : L) ^ 4 ≠ 0 := pow_ne_zero _ (Units.ne_zero _)
     have hu6 : ((γ.u⁻¹ : Lˣ) : L) ^ 6 ≠ 0 := pow_ne_zero _ (Units.ne_zero _)
@@ -1239,20 +1237,20 @@ theorem smul_E2_eq_self_iff [CharP L 2] (γ : VariableChange L) :
       simp only [zero_add]
       linear_combination ((γ.u⁻¹ : Lˣ) : L) * γ.s * cast2 (L := L)
     · rw [WeierstrassCurve.variableChange_a₂]
-      simp only [mul_zero, sub_zero, zero_add]
+      simp only [mul_zero, sub_zero]
       linear_combination ((γ.u⁻¹ : Lˣ) : L) ^ 2 * γ.r * cast2 (L := L)
         + ((γ.u⁻¹ : Lˣ) : L) ^ 2 * hr
     · rw [WeierstrassCurve.variableChange_a₃]
       simp only
       linear_combination ((γ.u⁻¹ : Lˣ) : L) ^ 3 * γ.t * cast2 (L := L) + hu3'
     · rw [WeierstrassCurve.variableChange_a₄]
-      simp only [mul_zero, sub_zero, add_zero, mul_one]
+      simp only [mul_zero, add_zero, mul_one]
       have hr2 : γ.r ^ 2 = γ.s := by rw [hr]; linear_combination hs4
       linear_combination ((γ.u⁻¹ : Lˣ) : L) ^ 4 * γ.r ^ 2 * cast2 (L := L)
         + ((γ.u⁻¹ : Lˣ) : L) ^ 4 * hr2
         - ((γ.u⁻¹ : Lˣ) : L) ^ 4 * γ.s * γ.t * cast2 (L := L)
     · rw [WeierstrassCurve.variableChange_a₆]
-      simp only [mul_zero, sub_zero, add_zero, zero_add, mul_one]
+      simp only [mul_zero, add_zero, zero_add, mul_one]
       have hr3 : γ.r ^ 3 = γ.s ^ 6 := by rw [hr]; ring
       linear_combination ((γ.u⁻¹ : Lˣ) : L) ^ 6 * (hr3 - ht)
         + ((γ.u⁻¹ : Lˣ) : L) ^ 6 * γ.s ^ 6 * cast2 (L := L)
@@ -1360,15 +1358,14 @@ theorem vcInvFun_one (W : WeierstrassCurve.Affine L) (T : W.Point) :
 
 theorem vcXInv_vcXInv (γ δ : VariableChange L) (x : L) :
     Affine.vcXInv γ (Affine.vcXInv δ x) = Affine.vcXInv (γ * δ) x := by
-  simp only [Affine.vcXInv, VariableChange.mul_def, Units.val_inv_eq_inv_val, Units.val_mul,
-    mul_inv]
+  simp only [Affine.vcXInv, VariableChange.mul_def, Units.val_inv_eq_inv_val, Units.val_mul]
   field_simp
   ring
 
 theorem vcYInv_vcYInv (γ δ : VariableChange L) (x y : L) :
     Affine.vcYInv γ (Affine.vcXInv δ x) (Affine.vcYInv δ x y) = Affine.vcYInv (γ * δ) x y := by
   simp only [Affine.vcXInv, Affine.vcYInv, VariableChange.mul_def, Units.val_inv_eq_inv_val,
-    Units.val_mul, mul_inv]
+    Units.val_mul]
   field_simp
   ring
 
@@ -1476,7 +1473,7 @@ theorem inv_smul_self (γ : VariableChange L) (W : WeierstrassCurve L) (hγ : γ
 theorem map_zmultiples {G G' : Type*} [AddGroup G] [AddGroup G'] (f : G →+ G') (x : G) :
     (AddSubgroup.zmultiples x).map f = AddSubgroup.zmultiples (f x) := by
   ext y
-  simp only [AddSubgroup.mem_map, AddSubgroup.mem_zmultiples_iff]
+  simp only [AddSubgroup.mem_zmultiples_iff]
   constructor
   · rintro ⟨g, ⟨m, hm⟩, rfl⟩
     exact ⟨m, by rw [← hm, map_zsmul]⟩
@@ -1576,7 +1573,7 @@ theorem exists_generator_of_isAddCyclic (G : Type*) [AddGroup G] (H : AddSubgrou
     · exact (AddSubgroup.zmultiples_le).mpr hTH
     · intro x hx
       obtain ⟨m, hm⟩ := hgen ⟨x, hx⟩
-      exact ⟨m, by simpa using congrArg Subtype.val hm⟩
+      exact ⟨m, congrArg Subtype.val hm⟩
   refine ⟨T, hTH, hzm, ?_⟩
   rw [← Nat.card_zmultiples T, hzm, hcard]
 
@@ -1797,7 +1794,7 @@ theorem natCard_fixedBy_conj {G X : Type*} [Group G] [MulAction G X] (g γ : G) 
     rw [← smul_smul, ← smul_smul] at hx
 
     have := congrArg (g⁻¹ • ·) hx
-    simpa [smul_smul, mul_assoc] using this
+    simpa [mul_assoc] using this
   · have hy := y.2
     rw [MulAction.mem_fixedBy] at hy ⊢
     rw [← smul_smul, ← smul_smul]
@@ -1877,8 +1874,7 @@ theorem conjA_mul (s t : L) (hs : s ^ 3 = 1) :
         * ⟨1, s ^ 2, s, t⟩
       = (⟨1, 1, 1, t⟩ : VariableChange L)
         * ⟨Units.mk0 s (ne_zero_of_pow_eq_one hs (by norm_num)), 0, 0, 0⟩ := by
-  ext <;> (try simp only [VariableChange.mul_def, Units.val_mul, Units.val_mk0, Units.val_one,
-    one_mul, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero, one_pow])
+  ext <;> (try simp only [VariableChange.mul_def, Units.val_mul, Units.val_mk0, one_mul, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero, one_pow])
   case t => rw [hs, mul_one]
 
 theorem conjB_mul (u s t c d : L) (h2 : (2 : L) = 0) (hu3 : u ^ 3 = 1) (hc : c * (u + 1) = s) :
@@ -1889,7 +1885,7 @@ theorem conjB_mul (u s t c d : L) (h2 : (2 : L) = 0) (hu3 : u ^ 3 = 1) (hc : c *
         * ⟨1, c ^ 2, c, d⟩ := by
   subst hc
   ext <;> (try simp only [VariableChange.mul_def, Units.val_mul, Units.val_mk0, Units.val_one,
-    one_mul, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero, one_pow])
+    one_mul, mul_one, mul_zero, add_zero, zero_add, neg_zero, one_pow])
   case r => ring_nf; rw [h2]; ring
   case s => ring_nf; rw [h2]; ring
   case t => rw [hu3]; ring
@@ -1897,8 +1893,7 @@ theorem conjB_mul (u s t c d : L) (h2 : (2 : L) = 0) (hu3 : u ^ 3 = 1) (hc : c *
 theorem conjC_mul (u r : L) (h3 : (3 : L) = 0) (hu2 : u ^ 2 = -1) (hu0 : u ≠ 0) :
     (⟨1, -r, 0, 0⟩ : VariableChange L) * ⟨Units.mk0 u hu0, r, 0, 0⟩
       = (⟨Units.mk0 u hu0, 0, 0, 0⟩ : VariableChange L) * ⟨1, -r, 0, 0⟩ := by
-  ext <;> (try simp only [VariableChange.mul_def, Units.val_mul, Units.val_mk0, Units.val_one,
-    one_mul, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero, one_pow])
+  ext <;> (try simp only [VariableChange.mul_def, Units.val_mul, Units.val_mk0, one_mul, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero, one_pow])
   case r =>
     rw [hu2, mul_neg_one, neg_neg, eq_neg_iff_add_eq_zero,
       show r + r + r = 3 * r from by ring, h3, zero_mul]
@@ -1907,14 +1902,14 @@ theorem conjD_mul (u r : L) (hu2 : u ^ 2 = -1) (hu0 : u ≠ 0) :
     (⟨Units.mk0 u hu0, 0, 0, 0⟩ : VariableChange L) * ⟨1, r, 0, 0⟩
       = (⟨1, -r, 0, 0⟩ : VariableChange L) * ⟨Units.mk0 u hu0, 0, 0, 0⟩ := by
   ext <;> (try simp only [VariableChange.mul_def, Units.val_mul, Units.val_mk0, Units.val_one,
-    one_mul, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero, one_pow])
+    one_mul, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero])
   case r => rw [hu2, mul_neg_one, neg_neg]
 
 theorem negE2_mul (u : L) (h2 : (2 : L) = 0) (hu3 : u ^ 3 = 1) (hu0 : u ≠ 0) :
     (⟨-1, 0, -(0 : L), -(1 : L)⟩ : VariableChange L) * ⟨Units.mk0 u hu0, 0, 0, 0⟩
       = ⟨Units.mk0 u hu0, 0, 0, 1⟩ := by
   ext <;> (try simp only [VariableChange.mul_def, Units.val_mul, Units.val_mk0, Units.val_neg,
-    Units.val_one, one_mul, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero])
+    Units.val_one, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero])
   case u =>
     rw [neg_one_mul, show (-u : L) = u - 2 * u from by ring, h2, zero_mul, sub_zero]
   case t =>
@@ -1923,8 +1918,7 @@ theorem negE2_mul (u : L) (h2 : (2 : L) = 0) (hu3 : u ^ 3 = 1) (hu0 : u ≠ 0) :
 theorem negE3_mul (r : L) :
     (⟨-1, 0, -(0 : L), -(0 : L)⟩ : VariableChange L) * ⟨1, r, 0, 0⟩
       = ⟨-1, r, 0, 0⟩ := by
-  ext <;> (try simp only [VariableChange.mul_def, Units.val_mul, Units.val_neg, Units.val_one,
-    one_mul, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero])
+  ext <;> (try simp only [VariableChange.mul_def, Units.val_mul, Units.val_neg, one_mul, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero])
   all_goals (try rfl)
   all_goals ring
 
@@ -1981,8 +1975,7 @@ variable (k : Type*) [Field k] [CharP k 2] [DecidableEq k]
 
 theorem E2_Δ : ((⟨0, 0, 1, 0, 0⟩ : WeierstrassCurve k)).Δ = 1 := by
   have h2 : (2 : k) = 0 := CharP.cast_eq_zero k 2
-  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈]
+  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]
   linear_combination (-14 : k) * h2
 
 scoped instance E2_isElliptic : ((⟨0, 0, 1, 0, 0⟩ : WeierstrassCurve k)).IsElliptic := by
@@ -2005,8 +1998,7 @@ variable (k : Type*) [Field k] [CharP k 3] [DecidableEq k]
 
 theorem E3_Δ : ((⟨0, 0, 0, -1, 0⟩ : WeierstrassCurve k)).Δ = 1 := by
   have h3 : (3 : k) = 0 := CharP.cast_eq_zero k 3
-  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈]
+  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]
   linear_combination (21 : k) * h3
 
 scoped instance E3_isElliptic : ((⟨0, 0, 0, -1, 0⟩ : WeierstrassCurve k)).IsElliptic := by
@@ -2207,7 +2199,7 @@ theorem value_lemma_c3 (N : ℕ) (hN : 0 < N)
         by show (-g.1.r) ^ 3 = -g.1.r; linear_combination (-1 : L) * hr3, rfl, rfl⟩
     have hstρ : (⟨Units.mk0 (g.1.u : L) hu0, 0, 0, 0⟩ : VariableChange L) •
         (E3 : WeierstrassCurve L) = E3 :=
-      (hroster _).mpr ⟨by simp only [Units.val_mk0]; exact hu4, by ring, rfl, rfl⟩
+      (hroster _).mpr ⟨by simp only; exact hu4, by ring, rfl, rfl⟩
     have hgγ : g = ⟨⟨Units.mk0 (g.1.u : L) hu0, g.1.r, 0, 0⟩, by
         rw [mk0_val]; rw [← hgmk]; exact hg⟩ := by
       refine Subtype.ext ?_
@@ -2246,8 +2238,7 @@ theorem exists_sqrt_neg_one : ∃ i : L, i ^ 2 = -1 := by
     (by rw [degree_quadratic one_ne_zero]; decide)
   refine ⟨x, ?_⟩
   have h := hx
-  simp only [IsRoot, eval_add, eval_mul, eval_pow, eval_X, eval_C, one_mul, map_zero,
-    zero_mul, add_zero] at h
+  simp only [IsRoot, eval_add, eval_mul, eval_pow, eval_X, eval_C, one_mul, zero_mul, add_zero] at h
   linear_combination h
 
 theorem twelve_mul_natCard_quotSub (N : ℕ) (hN : 0 < N) (hNL : (N : L) ≠ 0) :

@@ -1,6 +1,12 @@
-import Definitions.Def_MvFormalGroup_Deformation
-import P2M.Util
-import P2M.Sol.S_MvFormalGroup_Deformation_isIso_equivalence
+module
+public import Definitions.Def_MvFormalGroup_Deformation
+public import P2M.Util
+public import P2M.Sol.S_MvFormalGroup_Deformation_isIso_equivalence
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem MvFormalGroup.Deformation.isIso_equivalence

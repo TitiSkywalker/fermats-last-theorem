@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mul_eq_of_mem_integers_nodeResidueSnd_ne_zero
 
 set_option autoImplicit false
@@ -394,10 +399,10 @@ theorem cross_identity (a b sa ta sb tb ϖB : ↥(R.nodeIntegersOver K w)) (ma m
       (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ ma * (ta : ↥(modularFunctionFieldBar (N * q))) * (sb : ↥(modularFunctionFieldBar (N * q))) := by
   have h1 : (b : ↥(modularFunctionFieldBar (N * q))) * (sb : ↥(modularFunctionFieldBar (N * q))) = (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * (tb : ↥(modularFunctionFieldBar (N * q))) := by
     have := congrArg (fun v : ↥(R.nodeIntegersOver K w) => (v : ↥(modularFunctionFieldBar (N * q)))) hfb
-    simpa using this
+    exact this
   have h2 : (a : ↥(modularFunctionFieldBar (N * q))) * (sa : ↥(modularFunctionFieldBar (N * q))) = (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ ma * (ta : ↥(modularFunctionFieldBar (N * q))) := by
     have := congrArg (fun v : ↥(R.nodeIntegersOver K w) => (v : ↥(modularFunctionFieldBar (N * q)))) hfa
-    simpa using this
+    exact this
   calc z * (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * ↑tb * ↑sa = z * (↑b * ↑sb) * ↑sa := by rw [h1]; ring
     _ = (↑a * ↑sa) * ↑sb := by rw [← hzab]; ring
     _ = _ := by rw [h2]

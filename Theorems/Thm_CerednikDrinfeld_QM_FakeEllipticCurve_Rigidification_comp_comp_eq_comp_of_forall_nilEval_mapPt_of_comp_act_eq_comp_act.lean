@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_comp_comp_eq_comp_of_forall_nilEval_mapPt_of_comp_act_eq_comp_act
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_comp_comp_eq_comp_of_forall_nilEval_mapPt_of_comp_act_eq_comp_act
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

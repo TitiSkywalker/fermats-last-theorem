@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_mul_mul_rs22Kernel_centralScalar_mul_eq_and_mul_godementSection_eq_integral
 
 set_option autoImplicit false
@@ -24,12 +29,12 @@ theorem det_centralScalar_mul (t : (AdeleRing (𝓞 F) F)ˣ) (g : AdelicGL2 (�
   rw [map_mul]
   congr 1
   apply Units.ext
-  simp [centralScalar, Matrix.GeneralLinearGroup.det, Matrix.GeneralLinearGroup.scalar, Matrix.det_fin_two]
+  simp [centralScalar, Matrix.GeneralLinearGroup.det, Matrix.det_fin_two]
 
 theorem bottomRowVec_centralScalar_mul (t : (AdeleRing (𝓞 F) F)ˣ) (g : AdelicGL2 (𝓞 F) F) :
     bottomRowVec F (centralScalar (𝓞 F) F t * g) 1 = bottomRowVec F g t := by
   funext j
-  simp [bottomRowVec, centralScalar, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [bottomRowVec, centralScalar, Matrix.GeneralLinearGroup.scalar, Fin.sum_univ_two]
 
 theorem cpowChar_sq_val (α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ)) (w : ℂ)
     (t : (AdeleRing (𝓞 F) F)ˣ) :
@@ -70,7 +75,7 @@ theorem solution
         (((μ * ν⁻¹) t : ℂˣ) : ℂ) := by
     intro t
     have h := congrArg (fun χ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ => ((χ t : ℂˣ) : ℂ)) hωμν
-    simp only [MonoidHom.mul_apply, MonoidHom.one_apply, Units.val_mul, Units.val_one] at h
+    simp only [MonoidHom.one_apply, Units.val_mul, Units.val_one] at h
     have h' : ((ω t : ℂˣ) : ℂ) * ((ω' t : ℂˣ) : ℂ) * ((μ t : ℂˣ) : ℂ) = (((ν t : ℂˣ) : ℂ))⁻¹ :=
       eq_inv_of_mul_eq_one_left h
     have hr : (((μ * ν⁻¹) t : ℂˣ) : ℂ) = ((μ t : ℂˣ) : ℂ) * (((ν t : ℂˣ) : ℂ))⁻¹ := by

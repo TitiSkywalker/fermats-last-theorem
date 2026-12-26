@@ -1,6 +1,12 @@
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RubinSilverberg_isIcoSymmetry_icoS
 
 open RubinSilverberg
@@ -27,7 +33,7 @@ theorem solution {K : Type*} [Field K] [CharZero K] (ζ : K) (hζ : IsPrimitiveR
       show ζ ^ 45 = 1 from h 9, show ζ ^ 40 = 1 from h 8]
     ring
   · intro n d
-    simp only [icoS, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [icoS, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, kleinTHom]
     ring_nf
     simp only [show ζ ^ 90 = 1 from h 18, show ζ ^ 85 = 1 from h 17, show ζ ^ 80 = 1 from h 16,

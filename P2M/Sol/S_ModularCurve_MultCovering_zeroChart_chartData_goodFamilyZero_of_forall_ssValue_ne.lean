@@ -1,18 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringFamily
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Theorems.Thm_ModularCurve_exists_chartData_of_lineResidues
-import Theorems.Thm_ModularCurve_eq_charLGeomPlaceOfPoint_or_eq_charLGeomPlaceEquiv_placeInfty
-import Theorems.Thm_ModularCurve_MultCovering_cuspInftyBar_not_mem_zeroChart_dom
-import Theorems.Thm_ModularCurve_MultCovering_cuspInftyBar_mem_infChart_dom
-import Theorems.Thm_ModularCurve_MultCovering_mem_zeroChart_nodes_iff
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringFamily
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Theorems.Thm_ModularCurve_exists_chartData_of_lineResidues
+public import Theorems.Thm_ModularCurve_eq_charLGeomPlaceOfPoint_or_eq_charLGeomPlaceEquiv_placeInfty
+public import Theorems.Thm_ModularCurve_MultCovering_cuspInftyBar_not_mem_zeroChart_dom
+public import Theorems.Thm_ModularCurve_MultCovering_cuspInftyBar_mem_infChart_dom
+public import Theorems.Thm_ModularCurve_MultCovering_mem_zeroChart_nodes_iff
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_zeroChart_chartData_goodFamilyZero_of_forall_ssValue_ne
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.GaussReduction.isLocalHom_constToGauss ValuationSubring.instIsAlgClosedResidueField ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one AlgebraicCurve.TranscendenceTower.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.injEq AlgebraicCurve.TranscendenceTower.mk.injEq AlgebraicCurve.PoleDivisorPackage.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.sizeOf_spec AlgebraicCurve.PoleDivisorPackage.mk.injEq AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.GaussReduction.constToGauss_coe AlgebraicCurve.ComponentChart.ofConstantReductionNodes_dom AlgebraicCurve.ComponentChart.ofConstantReductionNodes_placeMap AlgebraicCurve.ComponentChart.ofConstantReductionNodes_nodes AlgebraicCurve.ComponentChart.ofConstantReductionNodes_residue AlgebraicCurve.ComponentChart.ofConstantReductionNodes_integers ModularCurve.PlaceSpecialization.ProlongationTuple.mk.injEq ModularCurve.PlaceSpecialization.ProlongationTuple.ExceptionalProlongations.mk.sizeOf_spec ModularCurve.PlaceSpecialization.ProlongationTuple.mk.sizeOf_spec ModularCurve.PlaceSpecialization.ProlongationTuple.residue₂_apply ModularCurve.PlaceSpecialization.ProlongationTuple.ExceptionalProlongations.mk.injEq ModularCurve.PlaceSpecialization.ProlongationTuple.residue₁_apply ModularCurve.toRingAut_coeffSemilinearAut ModularCurve.baseAut_arithFrobC_apply ModularCurve.coe_coeffRingAut_apply ModularCurve.baseAut_coeffSemilinearAut ValuationSubring.reduceAt_coe
@@ -63,7 +63,7 @@ theorem exists_rootMultiplicity_eq_one (hm : 0 < m) (D : k[X]) (x₀ : k) (hDx :
   have hφsum : ∀ c : Fin r → k, φ (∑ l, c l • P l) = ∑ l, c l • φ (P l) := by
     intro c
     simp only [hφ, smul_eq_C_mul, Finset.sum_mul, eval_finset_sum, eval_C_mul, map_sum, map_mul, Finset.mul_sum,
-      ← Finset.sum_sub_distrib, mul_sub]
+      ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl (fun l _ => ?_)
     ring
   have hroot : ∀ Q, (φ Q).IsRoot x₀ := by
@@ -90,7 +90,7 @@ theorem exists_rootMultiplicity_eq_one (hm : 0 < m) (D : k[X]) (x₀ : k) (hDx :
     rwa [hc] at h'
 
   have hφX : φ (X - C x₀) = C (D.eval x₀) * (X - C x₀) := by
-    simp only [hφ, eval_sub, eval_X, eval_C, sub_self, map_zero, mul_zero, sub_zero]
+    simp only [hφ, eval_sub, eval_X, eval_C, sub_self, map_zero, sub_zero]
     ring
   rw [hφX] at hdvd'
   have hne0 : C (D.eval x₀) * (X - C x₀) ≠ 0 := mul_ne_zero (by rwa [Ne, C_eq_zero]) (X_sub_C_ne_zero x₀)
@@ -151,7 +151,7 @@ theorem exists_eval_coeff_minor_ne (hm : 0 < m) (l₀ : Fin r) (hmon : (P l₀).
     simp [Nat.pos_iff_ne_zero.mp hm]
   rw [eval_finset_sum] at hx
   rw [finset_sum_coeff] at hcoef
-  simp only [eval_smul, smul_eq_mul] at hx
+  simp only [eval_smul] at hx
   simp only [coeff_smul, smul_eq_mul] at hcoef
   have : (1 : k) * ((P l₀).eval x₀)⁻¹ = 0 := by
     rw [← hx, ← hcoef, Finset.sum_mul]
@@ -317,7 +317,7 @@ theorem mapDomain_filter_apply_congr {α β M : Type*} [AddCommMonoid M] (g : α
   · simp only [Finsupp.filter_add, Finsupp.mapDomain_add, Finsupp.add_apply, h₁, h₂]
   · have key := hPQ a
     by_cases hP : P a <;> by_cases hQ : Q a <;> by_cases hg : g a = b <;>
-      simp_all [Finsupp.mapDomain_single, Finsupp.single_apply]
+      simp_all [Finsupp.mapDomain_single]
 
 theorem zeroChart_chartData (p : ℕ) [Fact p.Prime] (A : ValuationSubring (AlgebraicClosure ℚ))
     (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p]

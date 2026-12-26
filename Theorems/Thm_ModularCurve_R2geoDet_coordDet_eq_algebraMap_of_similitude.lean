@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ModularCurve_R2geoDet_coordDet_eq_algebraMap_of_similitude
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_R2geoDet_coordDet_eq_algebraMap_of_similitude
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.R2geoDet.coordDet_eq_algebraMap_of_similitude
     {K : Type} [Field K] [CharZero K]

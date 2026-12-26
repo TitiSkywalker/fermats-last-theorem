@@ -1,46 +1,39 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Theorems.Thm_LanglandsTunnell_CubicInduction_conj_transposeInvN_mem_principalSeries2
-import Theorems.Thm_LanglandsTunnell_CubicInduction_matFourier22_comp_mul_right_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_matFourier22_comp_inv_mul_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isSchwartzBruhat_matFourier22
-import Theorems.Thm_AutomorphicForm_map_transposeInvN_eq_self_of_isHaarMeasure_fin_two
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_of_isHaarMeasure_fin_two
-import Theorems.Thm_AutomorphicForm_secondCountableTopology_and_locallyCompactSpace_gl_two_and_isClosed_range_unipotentGL2Hom
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_and_godementZeta2_eq_mul_twoVarZeta_slice_of_mem_principalSeries2
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_matFourier22_lowerTriangular_eq_integral_integral_upperTriangular_mul_psiLocal
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_conj_transposeInvN_mem_principalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_matFourier22_comp_mul_right_eq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_matFourier22_comp_inv_mul_eq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isSchwartzBruhat_matFourier22
+public import Theorems.Thm_AutomorphicForm_map_transposeInvN_eq_self_of_isHaarMeasure_fin_two
+public import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_of_isHaarMeasure_fin_two
+public import Theorems.Thm_AutomorphicForm_secondCountableTopology_and_locallyCompactSpace_gl_two_and_isClosed_range_unipotentGL2Hom
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_and_godementZeta2_eq_mul_twoVarZeta_slice_of_mem_principalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_matFourier22_lowerTriangular_eq_integral_integral_upperTriangular_mul_psiLocal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_integrable_and_godementZeta2_transposeInv_matFourier22_eq_mul_twoVarZeta_fourierSlice_of_mem_principalSeries2
 
 set_option autoImplicit false
@@ -117,7 +110,7 @@ theorem level_zero :
   have hk : ∃ k : ℤ, ∀ x : F, Valued.v x ≤ WithZero.exp k → ψp x = 1 := by
     refine ⟨0, fun x hx => LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers ℚ p x ?_⟩
     rw [HeightOneSpectrum.mem_adicCompletionIntegers]
-    simpa using hx
+    exact hx
   have h := LanglandsTunnell.TateLocal.forall_eq_one_and_exists_ne_one_of_addCharLevel ℚ p ψp hk
     (LanglandsTunnell.TateLocal.psiLocal_ne_one ℚ p)
   rwa [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat p] at h
@@ -128,7 +121,7 @@ def w0 : G := ⟨!![0, 1; 1, 0], !![0, 1; 1, 0],
 
 theorem w0_coe : ((w0 p : G) : Mat) = !![0, 1; 1, 0] := rfl
 theorem w0_mul_w0 : w0 p * w0 p = 1 := Units.ext (by
-  rw [Units.val_mul, w0_coe, Units.val_one]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two])
+  rw [Units.val_mul, w0_coe, Units.val_one]; ext i j; fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two])
 theorem w0_inv : (w0 p)⁻¹ = w0 p := inv_eq_of_mul_eq_one_right (w0_mul_w0 p)
 theorem w0_coe_inv : (((w0 p)⁻¹ : G) : Mat) = !![0, 1; 1, 0] := by rw [w0_inv, w0_coe]
 theorem w0M_transpose : (!![0, 1; 1, 0] : Mat).transpose = !![0, 1; 1, 0] := by
@@ -233,7 +226,7 @@ theorem coe_modulus_eq_norm (x : F) : ((modulus x : NNReal) : ℝ) = ‖x‖ := 
   rw [modulus_adicCompletion_eq_nnnorm ℚ p x, coe_nnnorm]
 
 theorem w0M_entry_mem (i j : Fin 2) : (!![0, 1; 1, 0] : Mat) i j ∈ (O) := by
-  fin_cases i <;> fin_cases j <;> simp [zero_mem, one_mem]
+  fin_cases i <;> fin_cases j <;> simp [one_mem]
 
 theorem w0_mem_K0 : w0 p ∈ kzero p := by
   rw [mem_kzero_iff, w0_coe_inv, w0_coe]
@@ -253,7 +246,7 @@ theorem tauW_mem_K0 {k : G} (hk : k ∈ kzero p) : tauW p k ∈ kzero p :=
 
 theorem tauW_preimage_K0 : tauW p ⁻¹' K0 = K0 := by
   ext k
-  simp only [Set.mem_preimage, SetLike.mem_coe]
+  simp only [SetLike.mem_coe]
   constructor
   · intro h; have := tauW_mem_K0 p h; rwa [tauW_tauW] at this
   · exact tauW_mem_K0 p
@@ -306,7 +299,7 @@ theorem continuous_cW : Continuous fun Y : Mat => (!![0, 1; 1, 0] : Mat) * Y * !
 
 theorem cW_cW (Y : Mat) : (!![0, 1; 1, 0] : Mat) * ((!![0, 1; 1, 0] : Mat) * Y * !![0, 1; 1, 0]) * !![0, 1; 1, 0] = Y := by
   have h : (!![0, 1; 1, 0] : Mat) * !![0, 1; 1, 0] = 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   rw [← mul_assoc, ← mul_assoc, h, one_mul, mul_assoc, h, mul_one]
 
 theorem isSchwartzBruhat_PhiC (Φ : Mat → ℂ) (hlc : IsLocallyConstant Φ) (hcs : HasCompactSupport Φ) :
@@ -328,7 +321,7 @@ theorem matFourier22_PhiC (Φ : Mat → ℂ) (hΦ : IsSchwartzBruhat Φ) (X : Ma
   rw [hfun, LanglandsTunnell.CubicInduction.matFourier22_comp_inv_mul_eq p ψp (w0 p) Φ₁ X, modulus_det_w0, hΦ₁,
     LanglandsTunnell.CubicInduction.matFourier22_comp_mul_right_eq p ψp 0 h0 h0' Φ hΦ (w0 p), modulus_det_w0,
     transposeInvN_w0, w0_coe, w0M_transpose]
-  simp [mul_assoc]
+  simp
 
 theorem det_transposeInvN (k : G) :
     Matrix.GeneralLinearGroup.det (transposeInvN (Fin 2) k) = (Matrix.GeneralLinearGroup.det k)⁻¹ :=
@@ -346,10 +339,10 @@ theorem coe_tauW (k : G) : ((tauW p k : G) : Mat) = !![0, 1; 1, 0] * ((k⁻¹ : 
   rw [tauW, coe_conjW, coe_transposeInvN]
 
 theorem w0M_mul_w0M : (!![0, 1; 1, 0] : Mat) * !![0, 1; 1, 0] = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem w0M_upper_w0M (a x d : F) : (!![0, 1; 1, 0] : Mat) * !![a, x; 0, d] * !![0, 1; 1, 0] = !![d, 0; x, a] := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two]
 
 theorem isSchwartzBruhat_comp_mul_right (Φ : Mat → ℂ) (hΦ : IsSchwartzBruhat Φ) (k : G) :
     IsSchwartzBruhat fun X : Mat => Φ (X * (k : Mat)) := by
@@ -506,7 +499,7 @@ theorem fubini_slice
         calc _ ≤ R₀ * 1 := mul_le_mul (hentry _ hX i 1) (hkinv 1 j) (norm_nonneg _) hR₀0
           _ = R₀ := mul_one _
       exact add_le_add e1 e2
-    exact ⟨by simpa using hbound 0 0, by simpa using hbound 0 1, by simpa using hbound 1 1⟩
+    exact ⟨by simpa using hbound 0 0, hbound 0 1, hbound 1 1⟩
 
   set ball : Set F := Metric.closedBall (0 : F) R with hball
   have hball_meas : MeasurableSet ball := Metric.isClosed_closedBall.measurableSet
@@ -561,7 +554,7 @@ theorem fubini_slice
     exact hq.1
   refine hmaj.mono' hmeas ?_
   filter_upwards [hae] with q hq
-  simp only [Function.uncurry, hH]
+  simp only [Function.uncurry]
   rw [norm_mul, norm_mul, norm_mul, norm_psiLocal', mul_one, hC]
   have h1 := hMF q.1 hq
   have h2 := hMχ q.1 hq
@@ -698,8 +691,8 @@ theorem solution
     rw [this]; exact hf.comp _
   have hlam' : ∀ i, IsLocallyConstant ((![(lam 1)⁻¹, (lam 0)⁻¹] : Fin 2 → ((p.adicCompletion ℚ)ˣ →* ℂˣ)) i) := by
     intro i; fin_cases i
-    · simpa using hinv _ (hlam 1)
-    · simpa using hinv _ (hlam 0)
+    · exact hinv _ (hlam 1)
+    · exact hinv _ (hlam 0)
   set Fv : GL (Fin 2) (p.adicCompletion ℚ) → ℂ :=
     fun h => Fsec (U2Dual.w0 p * transposeInvN (Fin 2) h * U2Dual.w0 p) with hFvdef
   have hFv : Fv ∈ principalSeries2 p ![(lam 1)⁻¹, (lam 0)⁻¹] :=
@@ -759,7 +752,7 @@ theorem solution
               (((χ * lam 0)⁻¹ ad.1 : ℂˣ) : ℂ) * (((χ * lam 1)⁻¹ ad.2 : ℂˣ) : ℂ) *
               ((modulus (ad.1 : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ (1 + s) * ((modulus (ad.2 : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ (1 + s)) ad.swap := by
     intro ad
-    simp only [Prod.fst_swap, Prod.snd_swap, hchar0, hchar1, hFvdef, hΨdef]
+    simp only [Prod.fst_swap, Prod.snd_swap, hchar0, hchar1, hFvdef]
     rw [hsl, add_comm s 1]
     ring
   refine ⟨?_, ?_, ?_⟩

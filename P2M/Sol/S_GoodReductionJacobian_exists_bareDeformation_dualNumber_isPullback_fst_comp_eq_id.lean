@@ -1,10 +1,15 @@
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_of_isPullback
-import P2M.Util
+module
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_of_isPullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_exists_bareDeformation_dualNumber_isPullback_fst_comp_eq_id
 attribute [-simp] AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -26,7 +31,7 @@ theorem fstHom_comp_algebraMap :
 theorem mapc_comp_algebraMap (c : k) :
     (TrivSqZeroExt.map (R' := k) (c • (LinearMap.id : k →ₗ[k] k))).toRingHom.comp (algebraMap k (DualNumber k)) =
       algebraMap k (DualNumber k) := by
-  refine RingHom.ext fun a => TrivSqZeroExt.ext ?_ ?_ <;> simp [TrivSqZeroExt.algebraMap_eq_inl]
+  refine RingHom.ext fun a => TrivSqZeroExt.ext ?_ ?_ <;> simp
 
 theorem fstHom_comp_mapc (c : k) :
     (TrivSqZeroExt.fstHom k k k).toRingHom.comp

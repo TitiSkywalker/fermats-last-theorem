@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isDedekindDomain_ringHom_flat_and_forall_exists_isDiscreteValuationRing_of_isUnit_of_charZero
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem away_lift (n : ℕ) (hn0 : (n : ℤ) ≠ 0) (T : Type) [CommRing T] [IsD
   have hnT : IsUnit (Int.castRingHom T (n : ℤ)) := by simpa using hT
   let i : Localization.Away (n : ℤ) →+* T := Localization.awayLift (Int.castRingHom T) (n : ℤ) hnT
   have hi_alg : ∀ z : ℤ, i (algebraMap ℤ _ z) = (z : T) := fun z => by
-    simp [i, Localization.awayLift, IsLocalization.Away.lift, IsLocalization.lift_eq]
+    simp [Localization.awayLift, IsLocalization.Away.lift, IsLocalization.lift_eq]
   have hinj : Function.Injective i := by
     intro x y hxy
     obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective (Submonoid.powers (n : ℤ)) x

@@ -1,14 +1,16 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_CuspForm_exists_basis_hasNebentypus_qCoeff_hecke_eigen
-import Theorems.Thm_CuspForm_exists_hasNebentypus_qCoeff_eq_sum_primeFactors_of_forall_coprime_qCoeff_eq_zero
-import Theorems.Thm_CuspForm_exists_degeneracy_gamma1_hasNebentypus
-import Theorems.Thm_CuspForm_exists_gamma1_coe_eq_heckeU_of_dvd
-import Theorems.Thm_CuspForm_HasNebentypus_sum_filter_eq_of_sum_eq
-import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_CuspForm_exists_basis_hasNebentypus_qCoeff_hecke_eigen
+public import Theorems.Thm_CuspForm_exists_hasNebentypus_qCoeff_eq_sum_primeFactors_of_forall_coprime_qCoeff_eq_zero
+public import Theorems.Thm_CuspForm_exists_gamma1_coe_eq_heckeU_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_qCoeff_eq_sum_isPrimitiveForm_of_hasNebentypus
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 Ihara.instGroupIharaAmalgam
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.coe_iota1 Ihara.coe_iota1SL Ihara.iota1Mat_apply_one_zero Ihara.iota1Mat_apply_zero_zero Ihara.iota1Mat_apply_zero_one Ihara.iota1Mat_apply_one_one Ihara.coe_iota0 Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat
@@ -246,7 +248,7 @@ theorem cf_add (f g : CuspForm Γ₁(L) k) : cf (f + g) = cf f + cf g := by
 
 theorem cf_smul (c : ℂ) (f : CuspForm Γ₁(L) k) : cf (c • f) = c • cf f := by
   funext n
-  simp only [cf, Pi.smul_apply, qCoeff, CuspForm.IsGLPos.coe_smul, smul_eq_mul]
+  simp only [cf, Pi.smul_apply, qCoeff, CuspForm.IsGLPos.coe_smul]
   rw [ModularForm.qExpansion_smul one_pos (one_mem_strictPeriods L) c f, map_smul, smul_eq_mul]
 
 def cfLin : CuspForm Γ₁(L) k →ₗ[ℂ] (ℕ → ℂ) where
@@ -283,7 +285,7 @@ theorem hasNebentypus_add {ε : DirichletCharacter ℂ L} {f g : CuspForm Γ₁(
 theorem hasNebentypus_smul {ε : DirichletCharacter ℂ L} {f : CuspForm Γ₁(L) k}
     (hf : CuspForm.HasNebentypus ε f) (c : ℂ) : CuspForm.HasNebentypus ε (c • f) := by
   intro γ hγ τ
-  simp only [CuspForm.IsGLPos.smul_apply, smul_eq_mul]
+  simp only [CuspForm.IsGLPos.smul_apply]
   rw [hf γ hγ τ]
   ring
 
@@ -373,7 +375,7 @@ theorem stretchLin_mem_span {L M' d : ℕ} [NeZero L] (hd : M' * d ∣ L) {ε' :
     rw [h0, zero_mul] at hd; exact hd))⟩
   have hd0 : d ≠ 0 := by
     rintro rfl
-    exact (NeZero.ne L) (Nat.eq_zero_of_zero_dvd (by simpa using hd))
+    exact (NeZero.ne L) (Nat.eq_zero_of_zero_dvd (hd))
   have himage : (stretchLin d) '' primSet k M' ε' Q ⊆ primSet k L ε Q' := by
     rintro _ ⟨_, ⟨x, rfl⟩, rfl⟩
     have hML : x.M * (x.d * d) ∣ L := by
@@ -698,7 +700,7 @@ theorem solution
     fun i => (x i).g, c, fun i => ⟨(x i).prim, (x i).hch⟩, fun m => ?_⟩
   have := congrFun hsum m
   rw [Finset.sum_apply] at this
-  simp only [Pi.smul_apply, smul_eq_mul] at this
+  simp only [Pi.smul_apply] at this
   rw [show ModularFormClass.qCoeff (⇑f) m = cf f m from rfl, ← this]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [← hx i]

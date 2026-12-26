@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_PresheafOfModules_InternalHom
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PresheafOfModules_InternalHom
+public import Definitions.Def_SheafOfModules_MonoidalV2
+public import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections_monoidalV2
 
 set_option autoImplicit false
@@ -58,8 +63,7 @@ lemma tensorSections_eq_tsApp {W : X.Opens} (s : Γ(L, W)) (t : Γ(M, W)) :
   rfl
 
 lemma tsApp_smul {W : X.Opens} (g : Γ(X, W)) (z : (L.val ⊗ M.val).obj (op W)) :
-    tsApp L M W (g • z) = g • tsApp L M W z := by
-  exact ((tensorSectionsHom L M).app (op W)).hom.map_smul g z
+    tsApp L M W (g • z) = g • tsApp L M W z := ((tensorSectionsHom L M).app (op W)).hom.map_smul g z
 
 lemma map_smul_tmul {W W' : X.Opens} (i : W' ⟶ W) (g : Γ(X, W)) (s : Γ(L, W)) (t : Γ(M, W)) :
     (L.val ⊗ M.val).map i.op (g • ((s : L.val.obj (op W)) ⊗ₜ[Γ(X, W)] (t : M.val.obj (op W)))) =
@@ -202,7 +206,7 @@ lemma map_τW (W' : X.Opens) (h : W' ≤ W) :
     (L ⊗ M).presheaf.map (homOfLE h).op (τW (s := s) (t := t) W hWU) =
       tsApp L M W' ((resL (s := s) W hWU W' h : L.val.obj (op W')) ⊗ₜ[Γ(X, W')]
         (resM (t := t) W hWU W' h : M.val.obj (op W'))) := by
-  dsimp only [τW]
+  dsimp only
   rw [map_homOfLE_tensorSections, tensorSections_eq_tsApp]
   congr 2
   · change (L.presheaf.map _ ≫ L.presheaf.map _) s = _

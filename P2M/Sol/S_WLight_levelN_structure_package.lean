@@ -1,31 +1,27 @@
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.Unramified.Field
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Mathlib.RingTheory.Discriminant
-import Mathlib.RingTheory.Adjoin.PowerBasis
-import Mathlib.FieldTheory.PrimitiveElement
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.FieldTheory.LinearDisjoint
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
-import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.RingTheory.PowerSeries.Order
-import Mathlib.RingTheory.Polynomial.IsIntegral
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Theorems.Thm_WLight_levelOne_hauptmodul_package
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_WLight_frickeFunction_orbit_package
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+public import Mathlib.RingTheory.Unramified.Field
+public import Mathlib.Analysis.Meromorphic.NormalForm
+public import Mathlib.RingTheory.Discriminant
+public import Mathlib.RingTheory.Adjoin.PowerBasis
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.FieldTheory.LinearDisjoint
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.RingTheory.Polynomial.IsIntegral
+public import Theorems.Thm_WLight_levelOne_hauptmodul_package
+public import Theorems.Thm_WLight_frickeFunction_modularity_package
+public import Theorems.Thm_WLight_frickeFunction_orbit_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WLight_levelN_structure_package
 
 set_option autoImplicit false
@@ -111,8 +107,7 @@ lemma denomZ_ne_zero (γ : SL(2, ℤ)) (τ : ℍ) : denomZ γ (τ : ℂ) ≠ 0 :
   intro h
   have him : ((γ 1 0 : ℤ) : ℝ) * (τ : ℂ).im = 0 := by
     have := congrArg Complex.im h
-    simp only [denomZ, Complex.add_im, Complex.mul_im, Complex.intCast_im, zero_mul,
-      Complex.intCast_re, add_zero, Complex.zero_im] at this
+    simp only [denomZ, Complex.add_im, Complex.mul_im, Complex.intCast_im, Complex.intCast_re, add_zero, Complex.zero_im] at this
     linarith
   have hc0 : (γ 1 0 : ℤ) = 0 := by
     rcases mul_eq_zero.mp him with h | h
@@ -132,7 +127,7 @@ def vecMulSL (N : ℕ) (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) : Fin 2 → ZMod
 
 lemma vecMulSL_apply (N : ℕ) (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) (j : Fin 2) :
     vecMulSL N a γ j = a 0 * (γ 0 j : ℤ) + a 1 * (γ 1 j : ℤ) := by
-  simp [vecMulSL, Matrix.vecMul, dotProduct, Fin.sum_univ_two, Matrix.map_apply]
+  simp [vecMulSL, Matrix.vecMul, dotProduct, Matrix.map_apply]
 
 section B3_spelling2
 
@@ -247,11 +242,11 @@ theorem mem_Gamma_or_neg_mem_of_vecMulSL {N : ℕ} [NeZero N] (γ : SL(2, ℤ))
   rcases Nat.lt_or_ge 1 N with hN | hN
   · haveI : Fact (1 < N) := ⟨hN⟩
     have h10 : (1 : ZMod N) ≠ 0 := one_ne_zero
-    have r1 := h ![1, 0] (fun e ↦ h10 (by simpa using congrFun e 0))
-    have r2 := h ![0, 1] (fun e ↦ h10 (by simpa using congrFun e 1))
-    have r3 := h ![1, 1] (fun e ↦ h10 (by simpa using congrFun e 0))
+    have r1 := h ![1, 0] (fun e ↦ h10 (congrFun e 0))
+    have r2 := h ![0, 1] (fun e ↦ h10 (congrFun e 1))
+    have r3 := h ![1, 1] (fun e ↦ h10 (congrFun e 0))
     simp only [funext_iff, Fin.forall_fin_two, vecMulSL_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_fin_one, one_mul, zero_mul, add_zero, zero_add,
+      Matrix.cons_val_one, one_mul, zero_mul, add_zero, zero_add,
       Pi.neg_apply, neg_zero] at r1 r2 r3
     have e01 : ((γ 0 1 : ℤ) : ZMod N) = 0 := by rcases r1 with ⟨_, e⟩ | ⟨_, e⟩ <;> exact e
     have e10 : ((γ 1 0 : ℤ) : ZMod N) = 0 := by rcases r2 with ⟨e, _⟩ | ⟨e, _⟩ <;> exact e
@@ -356,7 +351,7 @@ lemma PoleBounded.mul {f g : ℍ → ℂ} (hf : PoleBounded f) (hg : PoleBounded
   have hshape : ((f * g) * ⇑CuspForm.discriminant ^ (m1 + m2) : ℍ → ℂ) =
       (f * ⇑CuspForm.discriminant ^ m1) * (g * ⇑CuspForm.discriminant ^ m2) := by
     funext τ
-    simp only [Pi.mul_apply, Pi.pow_apply, pow_add]
+    simp only [Pi.mul_apply, Pi.pow_apply]
     ring
   rw [hshape]
   exact hf2.mul hg2
@@ -442,10 +437,10 @@ theorem HolFn.eq_zero_or_eq_zero_of_mul_eq_zero {f g : ℍ → ℂ} (hf : f ∈ 
   have key := AnalyticOnNhd.eq_zero_or_eq_zero_of_mul_eq_zero (hf.analyticOnNhd hU)
     (hg.analyticOnNhd hU) (fun z hz ↦ by
       have := congrFun h (ofComplex z)
-      simpa using this) (convex_halfSpace_im_gt 0).isPreconnected
+      exact this) (convex_halfSpace_im_gt 0).isPreconnected
   rcases key with k | k
-  · left; funext τ; simpa [ofComplex_apply] using k (τ : ℂ) τ.im_pos
-  · right; funext τ; simpa [ofComplex_apply] using k (τ : ℂ) τ.im_pos
+  · left; funext τ; simpa using k (τ : ℂ) τ.im_pos
+  · right; funext τ; simpa using k (τ : ℂ) τ.im_pos
 
 scoped instance : NoZeroDivisors ↥HolFn where
   eq_zero_or_eq_zero_of_mul_eq_zero {f g} h := by
@@ -834,7 +829,7 @@ theorem transcendental_jA (N : ℕ) [NeZero N] : Transcendental ℂ (jA N) := by
   apply Polynomial.eq_zero_of_infinite_isRoot
   have : {x : ℂ | P.IsRoot x} = Set.univ := by
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true, Polynomial.IsRoot.def]
+    simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
     obtain ⟨τ, rfl⟩ := j_surjective z
     exact congrFun hfun τ
   rw [this]
@@ -1098,7 +1093,7 @@ private theorem r5_fixed_frac_polynomial {N : ℕ} [NeZero N] {a b : ℍ → ℂ
   have hbR0 : bR ≠ 0 := fun h ↦ hb0 (congrArg Subtype.val h)
   have hinvR : ∀ γ : SL(2, ℤ), aR * (γ • bR) = (γ • aR) * bR := fun γ ↦ by
     apply Subtype.ext
-    simp only [Subalgebra.coe_mul, levelRing_coe_smul, sl_smul_def]
+    simp only [Subalgebra.coe_mul, levelRing_coe_smul]
     exact hinv γ⁻¹
   set x : levelField N := (algebraMap _ (levelField N) aR) / (algebraMap _ (levelField N) bR)
   have hbRK : algebraMap _ (levelField N) bR ≠ 0 := fun h ↦ hbR0

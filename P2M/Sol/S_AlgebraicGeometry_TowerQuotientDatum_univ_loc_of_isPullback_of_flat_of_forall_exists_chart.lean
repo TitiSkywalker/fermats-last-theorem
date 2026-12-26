@@ -1,8 +1,13 @@
-import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
-import Theorems.Thm_AlgebraicGeometry_epi_morphismRestrict_of_isPullback_of_flat
-import Theorems.Thm_AlgebraicGeometry_isAffineOpen_of_isAffineOpen_preimage_of_isPullback_of_flat
-import Theorems.Thm_AlgebraicGeometry_flat_specMap_quotientMap_pow_of_flat
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import Theorems.Thm_AlgebraicGeometry_epi_morphismRestrict_of_isPullback_of_flat
+public import Theorems.Thm_AlgebraicGeometry_isAffineOpen_of_isAffineOpen_preimage_of_isPullback_of_flat
+public import Theorems.Thm_AlgebraicGeometry_flat_specMap_quotientMap_pow_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TowerQuotientDatum_univ_loc_of_isPullback_of_flat_of_forall_exists_chart
 
 set_option autoImplicit false
@@ -31,11 +36,11 @@ noncomputable def secOf {Z : Scheme.{0}} (V : Z.Opens) (B : CommRingCat.{0}) (w 
 theorem secOf_resLE {Z Z' : Scheme.{0}} (q : Z ⟶ Z') (V : Z.Opens) (V' : Z'.Opens) (e : V ≤ q ⁻¹ᵁ V')
     (B : CommRingCat.{0}) (w : (↑V' : Scheme.{0}) ⟶ Spec B) (b : B) :
     secOf V B (q.resLE V' V e ≫ w) b = q.appLE V' V e (secOf V' B w b) := by
-  simp only [secOf, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply]
+  simp only [secOf, Scheme.Hom.comp_appTop, RingHom.comp_apply]
   have key := Scheme.Hom.resLE_app_top q e
   rw [← Scheme.Hom.appTop] at key
   rw [key]
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply]
+  simp only [CommRingCat.hom_comp]
   exact Iso.inv_hom_id_apply V.topIso _
 
 theorem eq_of_secOf_eq {Z : Scheme.{0}} (V : Z.Opens) (B : CommRingCat.{0}) (w w' : (↑V : Scheme.{0}) ⟶ Spec B)
@@ -141,12 +146,12 @@ theorem univ_chart (B : CommRingCat.{0})
   have hψt : ∀ (m : ℕ) (b : B), (xts m).appLE ((ps (m + 1)) ⁻¹ᵁ (Vp (m + 1))) ((ps m) ⁻¹ᵁ (Vp m))
       (by rw [← Scheme.Hom.comp_preimage, hps_xt, Scheme.Hom.comp_preimage, hVp]) (ψ (m + 1) b) = ψ m b := by
     intro m b
-    simp only [ψ]
+    simp only
     rw [← secOf_resLE, hwt]
   have hψg : ∀ (m : ℕ) (g : G) (b : B), (as m g⁻¹).hom.appLE ((ps m) ⁻¹ᵁ (Vp m)) ((ps m) ⁻¹ᵁ (Vp m))
       (by rw [← Scheme.Hom.comp_preimage, hps_inv]) (ψ m b) = ψ m b := by
     intro m g b
-    simp only [ψ]
+    simp only
     rw [← secOf_resLE, hwg]
   obtain ⟨Φ, hΦ, hΦG⟩ := exists_lift t ps xts yts as hps_inv hps_xt Vp hVp R' hR'c lvl' hl_xt hl_smul B ψ hψt hψg
   let ΦA : (B : Type) →+* ↥(FixedPoints.subalgebra S R' G) :=
@@ -532,7 +537,7 @@ theorem univ_loc_Spec
           (by rw [← Scheme.Hom.comp_preimage, hp'_inv]) ≫ (X' m).homOfLE (hW m) =
           (X' m).homOfLE (hW m) ≫ (a' m g).hom.resLE ((p' m) ⁻¹ᵁ (U m)) ((p' m) ⁻¹ᵁ (U m))
             (by rw [← Scheme.Hom.comp_preimage, hp'_inv]) := by
-        simp [← cancel_mono (Scheme.Opens.ι _)]
+        simp
       simp only [w]
       rw [← Category.assoc, e1, Category.assoc, hug]
     have hwt : ∀ m : ℕ, (xt' m).resLE ((p' (m + 1)) ⁻¹ᵁ ((Y' (m + 1)).basicOpen (φ (m + 1) c))) ((p' m) ⁻¹ᵁ ((Y' m).basicOpen (φ m c)))
@@ -542,7 +547,7 @@ theorem univ_loc_Spec
           (by rw [← Scheme.Hom.comp_preimage, hp'_xt, Scheme.Hom.comp_preimage, hV']) ≫ (X' (m + 1)).homOfLE (hW (m + 1)) =
           (X' m).homOfLE (hW m) ≫ (xt' m).resLE ((p' (m + 1)) ⁻¹ᵁ (U (m + 1))) ((p' m) ⁻¹ᵁ (U m))
             (by rw [← Scheme.Hom.comp_preimage, hp'_xt, Scheme.Hom.comp_preimage, hU]) := by
-        simp [← cancel_mono (Scheme.Opens.ι _)]
+        simp
       simp only [w]
       rw [← Category.assoc, e1, Category.assoc, hut]
     obtain ⟨v, hv⟩ := univ_chart (algebraMap 𝒪 S π) p' xt' yt' a' hp'_inv hp'_xt (fun m => (Y' m).basicOpen (φ m c)) hV'
@@ -844,7 +849,7 @@ theorem univ_loc
         (by rw [← Scheme.Hom.comp_preimage, hp'_inv]) ≫ (X' n).homOfLE (hle' j n) =
         (X' n).homOfLE (hle' j n) ≫ Scheme.Hom.resLE (a' n g).hom ((p' n) ⁻¹ᵁ (U n)) ((p' n) ⁻¹ᵁ (U n))
         (by rw [← Scheme.Hom.comp_preimage, hp'_inv]) := by
-      simp [← cancel_mono (Scheme.Opens.ι _)]
+      simp
     rw [← Category.assoc, e1, Category.assoc, hug]
   have hut' : ∀ (j : J) (n : ℕ),
       Scheme.Hom.resLE (xt' n) ((p' (n + 1)) ⁻¹ᵁ (U' j (n + 1))) ((p' n) ⁻¹ᵁ (U' j n))
@@ -855,7 +860,7 @@ theorem univ_loc
         (by rw [← Scheme.Hom.comp_preimage, hp'_xt, Scheme.Hom.comp_preimage, hU'c]) ≫ (X' (n + 1)).homOfLE (hle' j (n + 1)) =
         (X' n).homOfLE (hle' j n) ≫ Scheme.Hom.resLE (xt' n) ((p' (n + 1)) ⁻¹ᵁ (U (n + 1))) ((p' n) ⁻¹ᵁ (U n))
         (by rw [← Scheme.Hom.comp_preimage, hp'_xt, Scheme.Hom.comp_preimage, hU]) := by
-      simp [← cancel_mono (Scheme.Opens.ι _)]
+      simp
     rw [← Category.assoc, e1, Category.assoc, hut]
 
   have hv' := fun j : J => by

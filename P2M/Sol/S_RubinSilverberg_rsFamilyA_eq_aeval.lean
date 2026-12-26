@@ -1,10 +1,14 @@
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import P2M.Util
+module
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RubinSilverberg_rsFamilyA_eq_aeval
 
 open Polynomial RubinSilverberg
@@ -14,7 +18,7 @@ namespace Glue
 section maps
 variable {R S : Type*} [CommRing R] [CommRing S] {Φ : Type*} [FunLike Φ R S] [RingHomClass Φ R S]
 theorem map_kleinH (f : Φ) (u : R) : f (kleinH u) = kleinH (f u) := by
-  simp [kleinH, map_sub, map_add, map_mul, map_pow, map_ofNat]
+  simp [kleinH, map_sub, map_add, map_mul, map_ofNat]
 theorem map_kleinT (f : Φ) (u : R) : f (kleinT u) = kleinT (f u) := by
   simp [kleinT, map_sub, map_add, map_mul, map_pow, map_ofNat]
 theorem map_kleinHHom (f : Φ) (n d : R) : f (kleinHHom n d) = kleinHHom (f n) (f d) := by

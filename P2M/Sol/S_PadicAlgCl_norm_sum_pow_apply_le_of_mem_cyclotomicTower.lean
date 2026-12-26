@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_PadicAlgCl_CyclotomicTower
-import Theorems.Thm_PadicAlgCl_finrank_cyclotomicTower_and_pow_mem_fixingSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicAlgCl_CyclotomicTower
+public import Theorems.Thm_PadicAlgCl_finrank_cyclotomicTower_and_pow_mem_fixingSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicAlgCl_norm_sum_pow_apply_le_of_mem_cyclotomicTower
 
 set_option autoImplicit false
@@ -284,7 +289,7 @@ lemma combo_apply (n : ℕ) (π : Ω) (v : Fin (d p n) → L n) :
   simp only [combo, LinearMap.coe_mk, AddHom.coe_mk]
   rw [Finset.sum_range]
   refine Finset.sum_congr rfl fun i _ => ?_
-  simp [i.2]
+  simp
 
 lemma exists_coeff {n n' : ℕ} (hn' : n' = n + 1) (hVG : VG p n) {π : Ω} (hπmem : π ∈ L n')
     (hπ : ‖π‖ = (p : ℝ) ^ (-(1 : ℝ) / (e p n' : ℝ))) (y : Ω) (hy : y ∈ L n') :
@@ -457,7 +462,7 @@ theorem T_pi_pow {k : ℕ} {ζ : Ω} (hζ : IsPrimitiveRoot ζ (p ^ (k + 2))) (�
     · exact hu h
   rw [Finset.sum_eq_zero hzero, zero_add, T_mul_intCast, pow_zero, T_one]
   push_cast
-  simp only [Nat.sub_zero, Nat.choose_zero_right, Nat.cast_one, mul_one]
+  simp only [Nat.sub_zero, Nat.choose_zero_right, mul_one]
   ring
 
 theorem main (m : ℕ) (σ : Γ)
@@ -567,7 +572,7 @@ theorem main (m : ℕ) (σ : Γ)
     apply one_div_le_one_div_of_le (by positivity)
     have : (p : ℝ) ^ (m + 2) = (p : ℝ) ^ (m + 1) * p := by ring
     rw [this]
-    nlinarith [one_lt_p p]
+    linarith [one_lt_p p]
   calc ‖(p : ℚ_[p])‖ * ‖∑ i ∈ Finset.range p, (-1) ^ i * c i‖
       ≤ ‖(p : ℚ_[p])‖ * (‖y‖ / ‖π‖ ^ (p - 1)) := mul_le_mul_of_nonneg_left hB (norm_nonneg _)
     _ ≤ ‖(p : ℚ_[p])‖ * ((p : ℝ) ^ (1 / (((p : ℝ) - 1) * (p : ℝ) ^ (m + 1))) * ‖y‖) :=

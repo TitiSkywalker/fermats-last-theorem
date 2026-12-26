@@ -1,14 +1,16 @@
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_AutomorphicForm_CarrierPins
+public import Definitions.Def_AutomorphicForm_HeckeEigensystem
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isotypicCuspSubmodule_productionPinsOf_levelOne_eq_bot_of_dvd
 
 set_option autoImplicit false
@@ -268,7 +270,7 @@ private theorem mk_eq_of_mk_top_eq {N : Ideal (𝓞 F)} {x y : GL (Fin 2) (Adele
     obtain ⟨hzarch, hzfin⟩ := components_of_mem_U F hzU
     obtain ⟨-, hmfin⟩ := components_of_mem_U F hmtop
     refine mem_U_of_components F ?_ fun w => ?_
-    · simp only [map_mul, map_inv, glArch_finEmbed, hzarch]
+    · simp only [map_mul, map_inv, hzarch]
       simp
     · by_cases hw : w = v
       · subst hw

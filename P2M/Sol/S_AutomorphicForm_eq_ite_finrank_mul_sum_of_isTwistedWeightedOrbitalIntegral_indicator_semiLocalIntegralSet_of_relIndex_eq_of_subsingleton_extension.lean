@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Theorems.Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
-import Theorems.Thm_AutomorphicForm_integral_indicator_localIntegralSet_twistedConj_map_algEquiv_mul_weight_eq_ite_finrank_mul_sum_of_relIndex_eq
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Theorems.Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
+public import Theorems.Thm_AutomorphicForm_integral_indicator_localIntegralSet_twistedConj_map_algEquiv_mul_weight_eq_ite_finrank_mul_sum_of_relIndex_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_eq_ite_finrank_mul_sum_of_isTwistedWeightedOrbitalIntegral_indicator_semiLocalIntegralSet_of_relIndex_eq_of_subsingleton_extension
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
@@ -197,7 +202,7 @@ theorem sigmaGL_diagUnits2 (x y : (L ⊗[K] A)ˣ) :
     sigmaGL K L A σ (diagUnits2 x y) = diagUnits2 (sigmaUnits K L A σ x) (sigmaUnits K L A σ y) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   change sigmaTensor K L A σ ((diagUnits2 x y : GL (Fin 2) (L ⊗[K] A)) i j) = _
-  fin_cases i <;> fin_cases j <;> simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem sigmaGL_iterate_diagUnits2 (i : ℕ) (x y : (L ⊗[K] A)ˣ) :
     (⇑(sigmaGL K L A σ))^[i] (diagUnits2 x y) =
@@ -213,11 +218,11 @@ theorem diagUnits2_mul (x y x' y' : (L ⊗[K] A)ˣ) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Units.val_mul]
   fin_cases i <;> fin_cases j <;>
-    simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.mul_apply]
 
 theorem diagUnits2_one : (diagUnits2 1 1 : GL (Fin 2) (L ⊗[K] A)) = 1 := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem list_prod_map_diagUnits2 (n : ℕ) (f g : ℕ → (L ⊗[K] A)ˣ) :
     ((List.range n).map fun i => diagUnits2 (f i) (g i)).prod =
@@ -263,14 +268,13 @@ theorem toTensorGL_diagUnits2 (a b : Aˣ) :
         (Units.map (Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A).toMonoidHom b) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   change (Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A) ((diagUnits2 a b : GL (Fin 2) A) i j) = _
-  fin_cases i <;> fin_cases j <;> simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem diagUnits2_injective {x y x' y' : (L ⊗[K] A)ˣ} (h : diagUnits2 x y = diagUnits2 x' y') :
     x = x' ∧ y = y' := by
   have h00 := congrArg (fun g : GL (Fin 2) (L ⊗[K] A) => (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) 0 0) h
   have h11 := congrArg (fun g : GL (Fin 2) (L ⊗[K] A) => (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) 1 1) h
-  simp only [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h00 h11
+  simp only [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h00 h11
   exact ⟨Units.ext h00, Units.ext h11⟩
 
 theorem prod_iterate_sigmaTensor_eq (α β : (L ⊗[K] A)ˣ) (a b : Aˣ)
@@ -354,8 +358,7 @@ theorem continuous_Φ : Continuous (Φ K L v hinert) := by
   haveI : ContinuousAdd (L ⊗[K] Kv) := IsModuleTopology.toContinuousAdd Kv _
   exact IsModuleTopology.continuous_of_linearMap (Φ K L v hinert).toLinearEquiv.toLinearMap
 
-theorem continuous_Φ_symm : Continuous (Φ K L v hinert).symm := by
-  exact IsModuleTopology.continuous_of_linearMap (Φ K L v hinert).symm.toLinearEquiv.toLinearMap
+theorem continuous_Φ_symm : Continuous (Φ K L v hinert).symm := IsModuleTopology.continuous_of_linearMap (Φ K L v hinert).symm.toLinearEquiv.toLinearMap
 
 def matPhi : Matrix (Fin 2) (Fin 2) (L ⊗[K] Kv) ≃ₜ* Matrix (Fin 2) (Fin 2) Lw :=
   { (Φ K L v hinert).toRingEquiv.mapMatrix.toMulEquiv with
@@ -453,7 +456,7 @@ theorem glPhi_diagUnits2 :
         (Units.map (Φ K L v hinert).toRingEquiv.toRingHom.toMonoidHom β) := by
   ext p q
   rw [glPhi_val]
-  fin_cases p <;> fin_cases q <;> simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
+  fin_cases p <;> fin_cases q <;> simp
 
 theorem sigmaCentralizer_eq_map :
     sigmaCentralizer (thetaGL K L v hinert σ) (glPhi K L v hinert (diagUnits2 α β)) =
@@ -623,7 +626,7 @@ theorem main (a b : Kvˣ) (hab : a ≠ b) (m : ℤ)
     rw [hτEdef, Measure.map_apply hme hmeas, ← hτ'1]
     congr 1
     ext t
-    simp only [Set.mem_preimage, Set.mem_setOf_eq, heT_val]
+    simp only [Set.mem_setOf_eq, heT_val]
     exact (mem_semiLocalIntegralSet_iff K L v hinert _).symm
 
   have hidxE : ‖(a : Kv)‖ = 1 → ‖(b : Kv)‖ = 1 → ∀ ϖ : Kv, ‖ϖ‖ = (Ideal.absNorm v.asIdeal : ℝ)⁻¹ → ∀ s : ℕ,

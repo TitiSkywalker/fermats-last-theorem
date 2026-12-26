@@ -1,6 +1,12 @@
-import Definitions.Def_CohCarrier_Lower
-import P2M.Util
-import P2M.Sol.S_CohCarrier_heckeT_heckeTlower_eq_add_smul_iDeg_jDeg_of_prime
+module
+public import Definitions.Def_CohCarrier_Lower
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_heckeT_heckeTlower_eq_add_smul_iDeg_jDeg_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

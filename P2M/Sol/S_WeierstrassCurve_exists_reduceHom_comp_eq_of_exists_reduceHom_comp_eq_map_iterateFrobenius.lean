@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_RatPointHom
-import Definitions.Def_WeierstrassCurve_PointAddEquivOfEq
-import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_and_residue_eq_of_ringEquiv_residueField
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_WeierstrassCurve_RatPointHom
+public import Definitions.Def_WeierstrassCurve_PointAddEquivOfEq
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_and_residue_eq_of_ringEquiv_residueField
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_reduceHom_comp_eq_of_exists_reduceHom_comp_eq_map_iterateFrobenius
 
 set_option autoImplicit false
@@ -340,7 +345,7 @@ theorem equivOfVariableChangeEq_symm_ratPointHom (f : F →+* k) (C : VariableCh
     simp only [Affine.Point.vcInvFun, ratPointHom_apply, ratPointMap_some]
     rw [pointAddEquivOfEq_some]
     refine some_congr' ?_ ?_ _ _
-    · simp [Affine.vcXInv, VariableChange.map]
+    · simp [Affine.vcXInv]
     · simp [Affine.vcYInv, VariableChange.map]
 
 end FrobPoints

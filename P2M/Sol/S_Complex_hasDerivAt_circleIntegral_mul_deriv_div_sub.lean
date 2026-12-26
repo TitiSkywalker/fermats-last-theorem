@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_hasDerivAt_circleIntegral_mul_deriv_div_sub
 
 open scoped Real
@@ -22,7 +28,7 @@ theorem exists_pos_le_norm_sub (hr : 0 < r) (hΦ : ∀ z ∈ sphere z₀ r, Anal
 
 theorem norm_deriv_circleMap_le (hr : 0 < r) (θ : ℝ) : ‖deriv (circleMap z₀ r) θ‖ ≤ r := by
   rw [deriv_circleMap]
-  simp [circleMap, abs_of_pos hr]
+  simp [abs_of_pos hr]
 
 theorem circleIntegral_mul_deriv_div_sq_eq (hr : 0 < r)
     (hΦ : ∀ z ∈ sphere z₀ r, AnalyticAt ℂ Φ z) (hG : ∀ z ∈ sphere z₀ r, AnalyticAt ℂ G z)
@@ -152,14 +158,13 @@ theorem solution
       refine Filter.Eventually.of_forall fun θ _ t ht => ?_
       have hz := hsph θ
       have hne0 : Φ (circleMap z₀ r θ) - t ≠ 0 := hne' t ht _ hz
-      have h1 : HasDerivAt (fun s : ℂ => Φ (circleMap z₀ r θ) - s) (-1) t := by
-        simpa using (hasDerivAt_id t).const_sub (Φ (circleMap z₀ r θ))
+      have h1 : HasDerivAt (fun s : ℂ => Φ (circleMap z₀ r θ) - s) (-1) t := (hasDerivAt_id t).const_sub (Φ (circleMap z₀ r θ))
       have h2 := (h1.inv hne0).const_mul (G (circleMap z₀ r θ) * deriv Φ (circleMap z₀ r θ))
       have h3 := h2.const_smul (deriv (circleMap z₀ r) θ)
       refine (h3.congr_deriv ?_).congr_of_eventuallyEq ?_
       · simp only [hF', neg_neg, one_mul, div_eq_mul_inv]
       · exact Filter.Eventually.of_forall fun s => by
-          simp only [hF, div_eq_mul_inv, Pi.smul_apply, Pi.inv_apply, smul_eq_mul])
+          simp only [hF, div_eq_mul_inv, Pi.smul_apply, Pi.inv_apply])
   have hd := key.2
 
   have hval : (∫ θ in (0 : ℝ)..2 * π, F' t₀ θ) = ∮ z in C(z₀, r), deriv G z / (Φ z - t₀) := by

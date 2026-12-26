@@ -1,13 +1,17 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Theorems.Thm_LanglandsTunnell_CubicInduction_continuous_and_norm_iterate_archDeriv_sum_translate_le_of_isCentreFinite
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_words_whittaker3_diag_hasDerivAt_systems_of_casimir_relations_natDegree_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_norm_whittaker3_archRealLift3_diag_mul_le_of_isCompact
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_isCompact_orth3_norm_whittaker3_le_of_systems
-import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_isCompact_norm_whittaker3_le_of_forall_isCompact_orth3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_casimir1_eq_smul_of_isArchSmooth3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_continuous_and_norm_iterate_archDeriv_sum_translate_le_of_isCentreFinite
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_words_whittaker3_diag_hasDerivAt_systems_of_casimir_relations_natDegree_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_norm_whittaker3_archRealLift3_diag_mul_le_of_isCompact
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_isCompact_orth3_norm_whittaker3_le_of_systems
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_isCompact_norm_whittaker3_le_of_forall_isCompact_orth3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_casimir1_eq_smul_of_isArchSmooth3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_norm_whittaker3_diag_le_of_isCentreFinite_of_forall_rayOrder
 attribute [-instance] WhittakerBlock.sigmaCompactSpace_adelicGL3 M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableHeightOneSpectrumRingOfIntegers_definitions instCountableHeightOneSpectrumRingOfIntegersRat_definitions instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.CubicInduction.WhittakerBlock.coe_archDerivₗ_apply ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply IsLocalization.map_moduleTensorEquiv_symm_tmul
@@ -67,17 +71,17 @@ theorem solution
     · obtain ⟨a, ha, h⟩ := hrel₃; exact ⟨N₃, a, ha, h⟩
   have hmg : IsModerateGrowth3 ℚ u := by
     obtain ⟨C, hC⟩ := hgr []
-    exact ⟨C, N, fun g _ => by simpa using hC g⟩
+    exact ⟨C, N, fun g _ => hC g⟩
   have hcw : ∀ w : List (Fin 3 × Fin 3),
       Continuous (List.foldr (fun ij φ => WhittakerBlock.archDeriv ij.1 ij.2 φ) u w) := by
     have h := (continuous_and_norm_iterate_archDeriv_sum_translate_le_of_isCentreFinite u hc hmg hsa hKf
       1 (fun _ => 1) (fun _ => 1) (fun _ => map_one _) ?_).1
     · have hu : (fun x : AdelicGL 3 (𝓞 ℚ) ℚ => ∑ i : Fin 1, (fun _ : Fin 1 => (1 : ℂ)) i * u (x * (fun _ : Fin 1 => (1 : AdelicGL 3 (𝓞 ℚ) ℚ)) i)) = u := by
         funext x; simp
-      simpa [hu] using h
+      simpa using h
     · have hu : (fun x : AdelicGL 3 (𝓞 ℚ) ℚ => ∑ i : Fin 1, (fun _ : Fin 1 => (1 : ℂ)) i * u (x * (fun _ : Fin 1 => (1 : AdelicGL 3 (𝓞 ℚ) ℚ)) i)) = u := by
         funext x; simp
-      simpa [hu] using hz
+      simpa using hz
 
   obtain ⟨a₂, ha₂, hrel₂⟩ := hrel₂
   obtain ⟨a₃, ha₃, hrel₃⟩ := hrel₃

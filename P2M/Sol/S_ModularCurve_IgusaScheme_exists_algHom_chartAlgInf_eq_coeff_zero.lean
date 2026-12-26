@@ -1,10 +1,12 @@
-import Definitions.Def_ModularCurve_IgusaScheme
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_exists_algHom_chartAlgInf_eq_coeff_zero
 
 set_option autoImplicit false

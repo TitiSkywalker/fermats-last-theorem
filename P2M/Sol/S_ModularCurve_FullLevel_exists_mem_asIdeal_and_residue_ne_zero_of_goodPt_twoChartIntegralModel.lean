@@ -1,17 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 
-import Theorems.Thm_ModularCurve_mem_range_algebraMap_of_isAlgebraic_qExpFunctionFieldC
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import P2M.Util
+public import Theorems.Thm_ModularCurve_mem_range_algebraMap_of_isAlgebraic_qExpFunctionFieldC
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_mem_asIdeal_and_residue_ne_zero_of_goodPt_twoChartIntegralModel
 
 set_option autoImplicit false
@@ -84,7 +86,7 @@ theorem isAlgebraic_of_forall_mem_residue_eq_zero
     have hpB : p.eval₂ θ b = 0 := by
       apply Subtype.val_injective
       rw [show ((p.eval₂ θ b : ↥B) : T) = (algebraMap ↥B T) (p.eval₂ θ b) from rfl, Polynomial.hom_eval₂]
-      first | simpa using hp0 | exact hp0
+      first | exact hp0 | exact hp0
     have hpE : (p.map ((ψ.comp θ).rangeRestrict)).eval₂ (algebraMap ↥Sθ ↥ψ.range) r = 0 := by
       apply Subtype.val_injective
       rw [show ((Polynomial.eval₂ (algebraMap ↥Sθ ↥ψ.range) r (p.map (ψ.comp θ).rangeRestrict) : ↥ψ.range) : E) =
@@ -123,7 +125,7 @@ theorem isAlgebraic_of_forall_mem_residue_eq_zero
     rfl
   have hρs : ρ * (s : E) = 1 := by
     have := congrArg Subtype.val hs
-    simpa using this
+    exact this
 
   refine ⟨Polynomial.X * P.map c₀ - 1, ?_, ?_⟩
   · intro h0

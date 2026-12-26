@@ -1,7 +1,11 @@
-import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
-import Mathlib.AlgebraicGeometry.ResidueField
-import Mathlib.RingTheory.Artinian.Module
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_finrank_comp_of_finrank_eq_const
 
 set_option autoImplicit false
@@ -103,7 +107,7 @@ theorem finrank_comp_of_field {X Y : Scheme.{u}} (K : Type u) [Field K] (f : X �
   have hf' : ∀ y, (Spec.map φ).finrank y = m := by
     intro y
     rw [← hφ, Scheme.Hom.finrank_comp_left_of_isIso]
-    obtain ⟨y, rfl⟩ : ∃ y₀ : Y, Y.isoSpec.hom y₀ = y := ⟨Y.isoSpec.inv y, by simp [← Scheme.Hom.comp_apply]⟩
+    obtain ⟨y, rfl⟩ : ∃ y₀ : Y, Y.isoSpec.hom y₀ = y := ⟨Y.isoSpec.inv y, by simp⟩
     rw [finrank_comp_right_of_isIso]
     exact hf y
   rw [hfg, hg, Scheme.Hom.finrank_comp_left_of_isIso X.isoSpec.hom,

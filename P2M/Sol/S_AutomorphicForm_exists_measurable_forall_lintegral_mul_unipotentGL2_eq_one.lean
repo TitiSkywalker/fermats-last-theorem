@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_RestrictedProduct_measurable_iff_forall_measurable_apply
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_AdelicHaar
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_RestrictedProduct_measurable_iff_forall_measurable_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_measurable_forall_lintegral_mul_unipotentGL2_eq_one
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -237,7 +241,7 @@ theorem eq_mul_unipotentGL2_of_proj_eq {g g' : Gp} (hgg : proj K g = proj K g') 
   have hmu : m = unipotentGL2 ((m : Matrix (Fin 2) (Fin 2) 𝔸) 0 1) := by
     apply Units.ext
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe, h00, h10, h11]
+    fin_cases i <;> fin_cases j <;> simp [h00, h10, h11]
   calc g' = g * m := by rw [hm, mul_inv_cancel_left]
     _ = g * unipotentGL2 ((m : Matrix (Fin 2) (Fin 2) 𝔸) 0 1) := by rw [← hmu]
 
@@ -443,7 +447,7 @@ theorem measurableSet_eventually_cofinite {ι α : Type*} [MeasurableSpace α] [
     MeasurableSet {a | ∀ᶠ i in cofinite, P i a} := by
   have : {a | ∀ᶠ i in cofinite, P i a} = ⋃ T : Finset ι, ⋂ i, {a | i ∉ T → P i a} := by
     ext a
-    simp only [Set.mem_setOf_eq, eventually_cofinite, Set.mem_iUnion, Set.mem_iInter]
+    simp only [eventually_cofinite, Set.mem_iUnion, Set.mem_iInter]
     constructor
     · intro h
       refine ⟨h.toFinset, fun i hi => ?_⟩
@@ -615,7 +619,7 @@ theorem measurable_secMat : Measurable fun p : Xp => secMat p := by
   · exact (hδ.mul (hr 1)).neg
   · simpa [secMat] using hc 1
   · have h__af := hδ.mul (hr 0)
-    simp [secMat] at h__af ⊢
+    simp at h__af ⊢
     exact h__af
 
 theorem measurableSet_isUnimod_fst : MeasurableSet {p : Xp | IsUnimod p.1} :=

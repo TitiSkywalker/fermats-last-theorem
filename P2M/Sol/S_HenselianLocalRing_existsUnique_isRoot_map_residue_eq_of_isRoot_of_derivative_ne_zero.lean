@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HenselianLocalRing_existsUnique_isRoot_map_residue_eq_of_isRoot_of_derivative_ne_zero
 
 set_option autoImplicit false
@@ -58,5 +64,5 @@ theorem solution
     exact this
   have : t' - t = 0 := by
     have := congrArg (· * hunit.unit⁻¹.val) hfac
-    simpa [mul_assoc, IsUnit.mul_val_inv] using this
+    simpa [mul_assoc] using this
   exact (sub_eq_zero.mp this)

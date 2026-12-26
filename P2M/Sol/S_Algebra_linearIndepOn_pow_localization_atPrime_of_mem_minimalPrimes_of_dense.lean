@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_linearIndepOn_pow_localization_atPrime_of_mem_minimalPrimes_of_dense
 
 set_option autoImplicit false
@@ -104,7 +110,7 @@ theorem PR.of_field (K : Type u) [Field K] [Algebra k K] (hp : p.Prime) [CharP K
     intro j
     have := bV.sum_repr ⟨y j, hyV j⟩
     have := congrArg (fun v : V => (v : K)) this
-    simp only [Submodule.coe_sum, Submodule.coe_smul] at this
+    simp only [Submodule.coe_sum] at this
     exact this.symm
 
   have hyp : ∀ j, y j ^ p = ∑ i, μ j i ^ p • w i ^ p := by
@@ -155,7 +161,7 @@ theorem linearIndepOn_pow_of_PR (L : Type u) [Field L] [Algebra k L] (hp : p.Pri
     intro x
     have := bW.sum_repr ⟨g x, hgW x⟩
     have := congrArg (fun v : W => (v : k)) this
-    simp only [Submodule.coe_sum, Submodule.coe_smul] at this
+    simp only [Submodule.coe_sum] at this
     exact this.symm
 
   have hκ : ∀ x m, ∃ e : k, e ^ p = (κ x m : k) := by

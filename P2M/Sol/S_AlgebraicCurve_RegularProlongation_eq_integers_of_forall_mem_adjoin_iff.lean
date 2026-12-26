@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_eq_integers_of_forall_mem_adjoin_iff
 
 p2m_open "AlgebraicCurve P2MW.S_AlgebraicCurve_RegularProlongation_eq_integers_of_forall_mem_adjoin_iff.AlgebraicCurve IsLocalRing"
@@ -220,7 +226,7 @@ theorem linearIndependent_residue_frame :
   have hfun : (fun p : ℕ × Fin n => R.residue (frame R x y p)) =
       fun p : ℕ × Fin n => xb ^ p.1 * R.residue (y p.2) := by
     funext p
-    simp [frame, map_mul, map_pow, xb]
+    simp [frame, map_mul, xb]
   rw [hfun]
   convert h using 1
   funext p
@@ -333,7 +339,7 @@ theorem exists_normalize_aeval (q : Polynomial L) (hq : q ≠ 0) :
     refine Finset.sum_congr rfl fun j hj => ?_
     have hj' : j ∈ t := hj
     rw [Algebra.smul_def, Algebra.smul_def]
-    simp only [a, dif_pos hj', map_mul]
+    simp only [a, dif_pos hj']
     push_cast
     ring
 
@@ -420,7 +426,7 @@ theorem exists_unit_mul_mem_span
   intro v hv
   have hvsum : v = ∑ a, bV.repr ⟨v, hv⟩ a • ((bV a : V) : F) := by
     have h := congrArg (fun w : V => (w : F)) (bV.sum_repr ⟨v, hv⟩)
-    simp only [Submodule.coe_sum, Submodule.coe_smul] at h
+    simp only [Submodule.coe_sum] at h
     exact h.symm
   rw [hvsum, Finset.mul_sum]
   refine S.sum_mem fun a _ => ?_

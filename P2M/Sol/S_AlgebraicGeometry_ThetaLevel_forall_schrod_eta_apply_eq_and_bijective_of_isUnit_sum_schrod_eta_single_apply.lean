@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ThetaLevel_forall_schrod_eta_apply_eq_and_bijective_of_isUnit_sum_schrod_eta_single_apply
 
 set_option autoImplicit false
@@ -15,17 +21,17 @@ variable {g : ℕ} (δ : Fin g → ℕ) [∀ i, NeZero (δ i)] (d : ℕ) [NeZero
 
 omit [NeZero d] in
 theorem eta_mul_eta (k k' : HH δ) : (Heis.eta k * Heis.eta k' : Heis δ d) = Heis.eta (k + k') := by
-  refine Heis.ext ?_ ?_ ?_ <;> simp [Heis.eta, pair_zero_right]
+  refine Heis.ext ?_ ?_ ?_ <;> simp [pair_zero_right]
 
 omit [NeZero d] in
 theorem theta_zero : (Heis.theta (0 : HH δ) : Heis δ d) = 1 := by
-  refine Heis.ext ?_ ?_ ?_ <;> simp [Heis.theta]
+  refine Heis.ext ?_ ?_ ?_ <;> simp
 
 omit [NeZero d] in
 
 theorem mul_theta_eq (w : Heis δ d) (x : HH δ) :
     w * Heis.theta x = Heis.cen (w.a + pair δ d w.k x) * Heis.theta (w.h + x) * Heis.eta w.k := by
-  refine Heis.ext ?_ ?_ ?_ <;> simp [Heis.cen, Heis.theta, Heis.eta, pair_zero_left, pair_zero_right]
+  refine Heis.ext ?_ ?_ ?_ <;> simp [Heis.cen, Heis.eta, pair_zero_left, pair_zero_right]
 
 omit [NeZero d] in
 theorem schrod_cen (a : ZMod (2 * d)) : schrod δ d B ω (Heis.cen a) = omegaPow d B ω a • LinearMap.id := by
@@ -100,7 +106,7 @@ theorem exists_isUnit_thetaChar_sub (hδd : ∏ i, δ i = d) (ζ : B) (hζ : ζ 
     rw [this, iota_natCast δ d i hdvd2, ← Nat.cast_mul, omegaPow_natCast d B ω hω2d,
       Nat.mul_div_assoc 2 hdvd, mul_assoc, pow_mul, hω]
   have hu1 : IsUnit (thetaChar δ d B ω (Pi.single i 1) y) := by
-    simp only [thetaChar, omegaPow]
+    simp only [thetaChar]
     exact (IsUnit.of_pow_eq_one hω2d (mul_ne_zero two_ne_zero (NeZero.ne d))).pow _
   rw [hsplit, hval, ← mul_sub_one, ← neg_sub, mul_neg]
   exact (hu1.mul (hζu m hm0 hmd)).neg
@@ -108,7 +114,7 @@ theorem exists_isUnit_thetaChar_sub (hδd : ∏ i, δ i = d) (ζ : B) (hζ : ζ 
 omit [NeZero d] in
 theorem card_HH (hδd : ∏ i, δ i = d) : Fintype.card (HH δ) = d := by
   rw [← hδd]
-  simp [HH, Fintype.card_pi, ZMod.card]
+  simp [HH, ZMod.card]
 
 theorem sum_thetaChar (hδd : ∏ i, δ i = d) (ζ : B) (hζ : ζ ^ d = 1)
     (hζu : ∀ j : ℕ, 0 < j → j < d → IsUnit (1 - ζ ^ j)) (hω : ω ^ 2 = ζ) (x : HH δ) :
@@ -166,7 +172,7 @@ theorem solution
     ∑ x : HH δ, (LinearMap.proj x : (HH δ → B) →ₗ[B] B).smulRight (schrod δ d B ω (γ (Heis.theta x)) v)
   have hΦ : ∀ c : HH δ → B, Φ c = ∑ x : HH δ, c x • schrod δ d B ω (γ (Heis.theta x)) v := by
     intro c
-    simp [Φ, LinearMap.sum_apply, LinearMap.smulRight_apply]
+    simp [Φ, LinearMap.smulRight_apply]
   have hΦ' : (fun c : HH δ → B => ∑ x : HH δ, c x • schrod δ d B ω (γ (Heis.theta x)) v) = ⇑Φ :=
     funext fun c => (hΦ c).symm
   rw [hΦ']
@@ -213,7 +219,7 @@ theorem solution
     rw [← hproj]
     exact W.sum_mem fun k _ => W.smul_mem _ (hWstab _ _ hvW)
   have hδ₀W : (Pi.single y₀ 1 : HH δ → B) ∈ W := by
-    have hu : IsUnit (((d : ℕ) : B) * v y₀) := hd.mul (by simpa [hv] using hy₀)
+    have hu : IsUnit (((d : ℕ) : B) * v y₀) := hd.mul (by simpa using hy₀)
     obtain ⟨b, hb⟩ := hu.exists_left_inv
     have : (Pi.single y₀ 1 : HH δ → B) = b • ((((d : ℕ) : B) * v y₀) • Pi.single y₀ 1) := by
       rw [smul_smul, hb, one_smul]

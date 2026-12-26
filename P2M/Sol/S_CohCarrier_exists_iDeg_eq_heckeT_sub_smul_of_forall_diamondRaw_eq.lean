@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_CohCarrier_Inst
-import Theorems.Thm_CohCarrier_coresAdd_comp_subtype
-import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
-import Theorems.Thm_CohCarrier_heckeT_comp_coeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_CohCarrier_Inst
+public import Theorems.Thm_CohCarrier_coresAdd_comp_subtype
+public import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
+public import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
+public import Theorems.Thm_CohCarrier_heckeT_comp_coeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_iDeg_eq_heckeT_sub_smul_of_forall_diamondRaw_eq
 
 set_option autoImplicit false
@@ -99,7 +104,7 @@ theorem index_range_iotaDeg_one : (iotaDeg L L H' H 1 h).range.index = H.relInde
   have : (iotaDeg L L H' H 1 h).range = (H.subgroupOf H').comap (unitsChar' L H') := by
     rw [range_iotaDeg_one_eq_comap]
     ext x
-    simp only [Subgroup.mem_comap, Subgroup.mem_subgroupOf]
+    simp only [Subgroup.mem_comap]
     rfl
   rw [this, Subgroup.index_comap_of_surjective _ (unitsChar'_surjective L H')]
   rfl
@@ -208,7 +213,7 @@ theorem iDeg_jDeg_of_invariant :
       Additive.toMul.symm ((MonoidHom.transfer (AddMonoidHom.toMultiplicativeRight ψa))
         (k : ↥(GammaH L H'))) := rfl
   rw [hL, transfer_apply_of_normal K (AddMonoidHom.toMultiplicativeRight ψa) hψ k]
-  simp only [AddMonoidHom.toMultiplicativeRight_apply_apply, ← ofAdd_nsmul]
+  simp only [AddMonoidHom.toMultiplicativeRight_apply_apply]
   rw [pushChar_apply L H H' h A φ k γ rfl, ha, AddMonoidHom.nsmul_apply]
   rfl
 
@@ -236,7 +241,7 @@ variable (L : ℕ) [NeZero L] (H H' : Subgroup (ZMod L)ˣ) (h : LevelLE L L H' H
 theorem unitsChar_conjL (κ : ↥(GammaHUpper L H' ℓ)) :
     unitsChar L H' (conjL L H' ℓ κ) = unitsChar L H' (κ : ↥(GammaH L H')) := by
   ext
-  simp only [unitsChar, MonoidHom.coe_comp, Function.comp_apply, val_gamma0Units, Gamma0Map]
+  simp only [unitsChar, Function.comp_apply, val_gamma0Units, Gamma0Map]
   show (((conjL L H' ℓ κ : ↥(GammaH L H')) : SL(2, ℤ)) 1 1 : ZMod L) = _
   simp only [conjL, MonoidHom.coe_mk, OneHom.coe_mk, conjUpperMat_apply_11]
   rfl

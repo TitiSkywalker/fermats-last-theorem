@@ -1,10 +1,15 @@
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_CuspForm_Gamma1HeckeOperators
-import Theorems.Thm_CuspForm_IsEigenformWith_heckeU_add_smul_slash_heckeDiagMatrix_degeneracy_eq_qCoeff_smul
-import Theorems.Thm_CuspForm_exists_degeneracy_gamma1_hasNebentypus
-import Theorems.Thm_CuspForm_HasNebentypus_diamondLinOne_apply_eq_smul
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_CuspForm_Gamma1HeckeOperators
+public import Theorems.Thm_CuspForm_IsEigenformWith_heckeU_add_smul_slash_heckeDiagMatrix_degeneracy_eq_qCoeff_smul
+public import Theorems.Thm_CuspForm_exists_degeneracy_gamma1_hasNebentypus
+public import Theorems.Thm_CuspForm_HasNebentypus_diamondLinOne_apply_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_linearIndependent_degeneracy_of_isEigenformWith_of_pairwise_qCoeff_ne
 attribute [-simp] FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat
 
@@ -92,7 +97,7 @@ private theorem qCoeff_sum {α : Type*} (s : Finset α) (F : α → CuspForm (Ga
     ModularFormClass.qCoeff (⇑(∑ i ∈ s, F i)) m = ∑ i ∈ s, ModularFormClass.qCoeff (F i) m := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using qCoeff_zero_form (M := M) (k := k) m
+  | empty => exact qCoeff_zero_form (M := M) (k := k) m
   | insert a s ha ih =>
       rw [Finset.sum_insert ha, Finset.sum_insert ha, qCoeff_add, ih]
 

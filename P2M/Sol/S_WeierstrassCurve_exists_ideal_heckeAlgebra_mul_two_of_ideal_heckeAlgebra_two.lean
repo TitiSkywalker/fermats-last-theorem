@@ -1,8 +1,11 @@
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.RingTheory.Ideal.Maps
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_CuspForm_HeckeAlgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_ideal_heckeAlgebra_mul_two_of_ideal_heckeAlgebra_two
 
 set_option autoImplicit false
@@ -98,7 +101,7 @@ omit [NeZero D] in
 private theorem heckeGenerators_small_eq :
     heckeGenerators N k S = (heckeAlgebra N k S).val '' Set.range (genSmall N D k S) := by
   ext T
-  simp only [Set.mem_image, Set.mem_range, exists_exists_eq_and, Subalgebra.coe_val]
+  simp only [Set.mem_image, Set.mem_range, exists_exists_eq_and]
   constructor
   · rintro (⟨ℓ, hℓ, hℓN, hℓS, rfl⟩ | ⟨q, hqN, hq, hqS, rfl⟩)
     · have hℓND : ¬ ℓ ∣ N * D := fun h => by
@@ -143,7 +146,7 @@ private theorem evBig_comp_oldEmb (P : MvPolynomial (GoodIdx N D S) ℤ) :
       Algebra.algebraMap_eq_smul_one, LinearMap.smul_apply, LinearMap.smul_apply,
       Module.End.one_apply, Module.End.one_apply, map_zsmul]
   | add p q hp hq =>
-    simp only [evBig, evSmall] at hp hq ⊢
+    simp only [evBig] at hp hq ⊢
     rw [map_add, map_add, Subalgebra.coe_add, Subalgebra.coe_add, LinearMap.add_comp,
       LinearMap.comp_add, hp, hq]
   | mul_X p ℓ hp =>
@@ -165,7 +168,7 @@ private theorem ker_evBig_le_ker_evSmall :
   intro f
   apply oldEmb_injective k (dvd_mul_right N D)
   have h := congrArg (fun T => T f) (evBig_comp_oldEmb N D k S P)
-  simp only [LinearMap.comp_apply, hP, ZeroMemClass.coe_zero, LinearMap.zero_apply] at h
+  simp only [LinearMap.comp_apply, hP, LinearMap.zero_apply] at h
   rw [ZeroMemClass.coe_zero, LinearMap.zero_apply, map_zero]
   exact h.symm
 

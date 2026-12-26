@@ -1,67 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.Field.Defs
-import Mathlib.Algebra.Group.AddChar
-import Mathlib.Algebra.Group.Basic
-import Mathlib.Algebra.Group.Units.Defs
-import Mathlib.Algebra.GroupWithZero.Basic
-import Mathlib.Algebra.GroupWithZero.Units.Basic
-import Mathlib.Algebra.Module.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Data.Matrix.Diagonal
-import Mathlib.Data.Set.Basic
-import Mathlib.Data.Set.Defs
-import Mathlib.Data.Set.Disjoint
-import Mathlib.Data.Set.Image
-import Mathlib.GroupTheory.Coset.Basic
-import Mathlib.GroupTheory.Index
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.RingTheory.Valuation.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Set
-import Mathlib.Tactic.Tauto
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Algebra.Group.Pointwise
-import Mathlib.Topology.Algebra.Group.Quotient
-import Mathlib.Topology.Algebra.GroupWithZero
-import Mathlib.Topology.Algebra.Monoid.Defs
-import Mathlib.Topology.Algebra.Nonarchimedean.Basic
-import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
-import Mathlib.Topology.Algebra.Ring.Basic
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Topology.Algebra.Valued.ValuationTopology
-import Mathlib.Topology.Algebra.Valued.ValuedField
-import Mathlib.Topology.Basic
-import Mathlib.Topology.Clopen
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.Connected.TotallyDisconnected
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.Continuous
-import Mathlib.Topology.ContinuousOn
-import Mathlib.Topology.Homeomorph.Defs
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.LocallyConstant.Basic
-import Mathlib.Topology.Separation.Basic
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.Separation.Profinite
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_apply_comp_longWeyl3_conj_transpose_eq_apply_of_ne_one
 
 set_option autoImplicit false
@@ -7185,7 +7129,7 @@ variable {F : Type*} [Field F] (a b c t₁ t₂ t₃ p q r : F) (g : Matrix (Fin
 section BigCell
 
 private theorem lowerLeftMinor1_bigCellChart : lowerLeftMinor1 (bigCellChart a b c t₁ t₂ t₃ p q r) = t₃ := by
-  simp [lowerLeftMinor1, bigCellChart, unitriangular, torus, longestWeyl, Matrix.mul_apply, Fin.sum_univ_succ]
+  simp [lowerLeftMinor1, bigCellChart, torus, longestWeyl, Matrix.mul_apply, Fin.sum_univ_succ]
 
 private theorem lowerLeftMinor2_bigCellChart : lowerLeftMinor2 (bigCellChart a b c t₁ t₂ t₃ p q r) = -(t₂ * t₃) := by
   simp [lowerLeftMinor2, bigCellChart, unitriangular, torus, longestWeyl, Matrix.mul_apply, Fin.sum_univ_succ]
@@ -7204,7 +7148,7 @@ private theorem bigCellInverse_bigCellChart (h₂ : t₂ ≠ 0) (h₃ : t₃ ≠
     bigCellInverse (bigCellChart a b c t₁ t₂ t₃ p q r) = ((a, b, c), (t₁, t₂, t₃), (p, q, r)) := by
   simp only [bigCellInverse]
   rw [lowerLeftMinor2_bigCellChart, det_bigCellChart]
-  ext <;> simp [bigCellChart, unitriangular, torus, longestWeyl, Matrix.mul_apply, Fin.sum_univ_succ] <;>
+  ext <;> simp [bigCellChart, torus, longestWeyl, Matrix.mul_apply, Fin.sum_univ_succ] <;>
     (try field_simp) <;> ring
 
 private theorem bigCellChart_bigCellInverse (hg : g ∈ bigCell) :
@@ -7225,7 +7169,7 @@ p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_apply_comp_longWeyl3_conj
 section CycleCell123
 
 private theorem lowerLeftMinor1_cycleCell123Chart : lowerLeftMinor1 (cycleCell123Chart a b c t₁ t₂ t₃ q r) = 0 := by
-  simp [lowerLeftMinor1, cycleCell123Chart, unitriangular, torus, cycle123, Matrix.mul_apply, Fin.sum_univ_succ]
+  simp [lowerLeftMinor1, cycleCell123Chart, torus, cycle123, Matrix.mul_apply, Fin.sum_univ_succ]
 
 private
 theorem lowerLeftMinor2_cycleCell123Chart : lowerLeftMinor2 (cycleCell123Chart a b c t₁ t₂ t₃ q r) = t₂ * t₃ := by
@@ -7271,7 +7215,7 @@ p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_apply_comp_longWeyl3_conj
 section CycleCell132
 
 private theorem lowerLeftMinor1_cycleCell132Chart : lowerLeftMinor1 (cycleCell132Chart a b c t₁ t₂ t₃ p r) = t₃ := by
-  simp [lowerLeftMinor1, cycleCell132Chart, unitriangular, torus, cycle132, Matrix.mul_apply, Fin.sum_univ_succ]
+  simp [lowerLeftMinor1, cycleCell132Chart, torus, cycle132, Matrix.mul_apply, Fin.sum_univ_succ]
 
 private theorem lowerLeftMinor2_cycleCell132Chart : lowerLeftMinor2 (cycleCell132Chart a b c t₁ t₂ t₃ p r) = 0 := by
   simp [lowerLeftMinor2, cycleCell132Chart, unitriangular, torus, cycle132, Matrix.mul_apply,
@@ -7297,7 +7241,7 @@ private theorem cycleCell132Inverse_cycleCell132Chart (h₂ : t₂ ≠ 0) (h₃ 
     cycleCell132Inverse (cycleCell132Chart a b c t₁ t₂ t₃ p r) = ((a, b, c), (t₁, t₂, t₃), (p, r)) := by
   simp only [cycleCell132Inverse]
   rw [cycleCell132Chart_denominator]
-  ext <;> simp [cycleCell132Chart, unitriangular, torus, cycle132, Matrix.mul_apply, Fin.sum_univ_succ] <;>
+  ext <;> simp [cycleCell132Chart, torus, cycle132, Matrix.mul_apply, Fin.sum_univ_succ] <;>
     (try field_simp) <;> ring
 
 private theorem cycleCell132_denominator_ne_zero (hg : g ∈ cycleCell132) (hdet : g.det ≠ 0) :
@@ -7340,8 +7284,7 @@ private theorem reflCell12Chart_mem (h₂ : t₂ ≠ 0) : reflCell12Chart a b c 
 
 private theorem reflCell12Inverse_reflCell12Chart (h₂ : t₂ ≠ 0) (h₃ : t₃ ≠ 0) :
     reflCell12Inverse (reflCell12Chart a b c t₁ t₂ t₃ p) = ((a, b, c), (t₁, t₂, t₃), p) := by
-  ext <;> simp [reflCell12Inverse, reflCell12Chart, unitriangular, torus, refl12, Matrix.mul_apply,
-    Fin.sum_univ_succ] <;> (try field_simp)
+  ext <;> simp [reflCell12Inverse, reflCell12Chart, unitriangular, torus, refl12, Fin.sum_univ_succ] <;> (try field_simp)
   ring
 
 private theorem reflCell12_apply_two_two_ne_zero (hg : g ∈ reflCell12) (hdet : g.det ≠ 0) : g 2 2 ≠ 0 := by
@@ -7381,14 +7324,14 @@ private theorem reflCell23Chart_mem (h₃ : t₃ ≠ 0) : reflCell23Chart a b c 
 private theorem reflCell23Chart_denominator :
     reflCell23Chart a b c t₁ t₂ t₃ q 1 1 * reflCell23Chart a b c t₁ t₂ t₃ q 2 2 -
         reflCell23Chart a b c t₁ t₂ t₃ q 1 2 * reflCell23Chart a b c t₁ t₂ t₃ q 2 1 = -(t₂ * t₃) := by
-  simp [reflCell23Chart, unitriangular, torus, refl23, Matrix.mul_apply, Fin.sum_univ_succ]
+  simp [reflCell23Chart, unitriangular, torus, refl23, Fin.sum_univ_succ]
   ring
 
 private theorem reflCell23Inverse_reflCell23Chart (h₂ : t₂ ≠ 0) (h₃ : t₃ ≠ 0) :
     reflCell23Inverse (reflCell23Chart a b c t₁ t₂ t₃ q) = ((a, b, c), (t₁, t₂, t₃), q) := by
   simp only [reflCell23Inverse]
   rw [reflCell23Chart_denominator]
-  ext <;> simp [reflCell23Chart, unitriangular, torus, refl23, Matrix.mul_apply, Fin.sum_univ_succ] <;>
+  ext <;> simp [reflCell23Chart, torus, refl23, Matrix.mul_apply, Fin.sum_univ_succ] <;>
     (try field_simp)
   ring
 
@@ -7430,7 +7373,7 @@ private theorem borelCellChart_mem : borelCellChart a b c t₁ t₂ t₃ ∈ bor
 
 private theorem borelCellInverse_borelCellChart (h₂ : t₂ ≠ 0) (h₃ : t₃ ≠ 0) :
     borelCellInverse (borelCellChart a b c t₁ t₂ t₃) = ((a, b, c), (t₁, t₂, t₃)) := by
-  ext <;> simp [borelCellInverse, borelCellChart, unitriangular, torus, Matrix.mul_apply, Fin.sum_univ_succ] <;>
+  ext <;> simp [borelCellInverse, borelCellChart, unitriangular, torus, Fin.sum_univ_succ] <;>
     (try field_simp)
 
 private theorem borelCell_apply_one_one_ne_zero (hg : g ∈ borelCell) (hdet : g.det ≠ 0) : g 1 1 ≠ 0 := by
@@ -7684,35 +7627,35 @@ private theorem continuous_bigCellChart :
     Continuous fun x : (F × F × F) × (F × F × F) × (F × F × F) =>
       bigCellChart x.1.1 x.1.2.1 x.1.2.2 x.2.1.1 x.2.1.2.1 x.2.1.2.2 x.2.2.1 x.2.2.2.1 x.2.2.2.2 :=
   continuous_matrix fun i j => by
-    fin_cases i <;> fin_cases j <;> simp [bigCellChart, unitriangular, torus, longestWeyl, Matrix.mul_apply,
+    fin_cases i <;> fin_cases j <;> simp [bigCellChart, torus, longestWeyl, Matrix.mul_apply,
         Fin.sum_univ_succ] <;> fun_prop
 
 private theorem continuous_cycleCell123Chart :
     Continuous fun x : (F × F × F) × (F × F × F) × (F × F) =>
       cycleCell123Chart x.1.1 x.1.2.1 x.1.2.2 x.2.1.1 x.2.1.2.1 x.2.1.2.2 x.2.2.1 x.2.2.2 :=
   continuous_matrix fun i j => by
-    fin_cases i <;> fin_cases j <;> simp [cycleCell123Chart, unitriangular, torus, cycle123, Matrix.mul_apply,
+    fin_cases i <;> fin_cases j <;> simp [cycleCell123Chart, torus, cycle123, Matrix.mul_apply,
         Fin.sum_univ_succ] <;> fun_prop
 
 private theorem continuous_cycleCell132Chart :
     Continuous fun x : (F × F × F) × (F × F × F) × (F × F) =>
       cycleCell132Chart x.1.1 x.1.2.1 x.1.2.2 x.2.1.1 x.2.1.2.1 x.2.1.2.2 x.2.2.1 x.2.2.2 :=
   continuous_matrix fun i j => by
-    fin_cases i <;> fin_cases j <;> simp [cycleCell132Chart, unitriangular, torus, cycle132, Matrix.mul_apply,
+    fin_cases i <;> fin_cases j <;> simp [cycleCell132Chart, torus, cycle132, Matrix.mul_apply,
         Fin.sum_univ_succ] <;> fun_prop
 
 private theorem continuous_reflCell12Chart :
     Continuous fun x : (F × F × F) × (F × F × F) × F =>
       reflCell12Chart x.1.1 x.1.2.1 x.1.2.2 x.2.1.1 x.2.1.2.1 x.2.1.2.2 x.2.2 :=
   continuous_matrix fun i j => by
-    fin_cases i <;> fin_cases j <;> simp [reflCell12Chart, unitriangular, torus, refl12, Matrix.mul_apply,
+    fin_cases i <;> fin_cases j <;> simp [reflCell12Chart, torus, refl12, Matrix.mul_apply,
         Fin.sum_univ_succ] <;> fun_prop
 
 private theorem continuous_reflCell23Chart :
     Continuous fun x : (F × F × F) × (F × F × F) × F =>
       reflCell23Chart x.1.1 x.1.2.1 x.1.2.2 x.2.1.1 x.2.1.2.1 x.2.1.2.2 x.2.2 :=
   continuous_matrix fun i j => by
-    fin_cases i <;> fin_cases j <;> simp [reflCell23Chart, unitriangular, torus, refl23, Matrix.mul_apply,
+    fin_cases i <;> fin_cases j <;> simp [reflCell23Chart, torus, refl23, Matrix.mul_apply,
         Fin.sum_univ_succ] <;> fun_prop
 
 private theorem continuous_borelCellChart :

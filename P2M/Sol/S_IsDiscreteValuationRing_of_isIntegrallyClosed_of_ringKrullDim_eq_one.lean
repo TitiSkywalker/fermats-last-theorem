@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_of_isIntegrallyClosed_of_ringKrullDim_eq_one
 
 namespace IsDiscreteValuationRing p2m_export "IsDiscreteValuationRing" "mk TFAE" end IsDiscreteValuationRing
@@ -22,8 +28,7 @@ theorem IsDiscreteValuationRing.of_isIntegrallyClosed_of_ringKrullDim_eq_one
       exact (ringKrullDim_le_iff_isMaximal_height_le (ringKrullDim R)).mp le_rfl hm
     have hmh' : m.height ≤ (1 : ℕ) := by exact_mod_cast hmh
     rw [Ideal.height_le_iff] at hmh'
-    have hp0 : p.height = 0 := by
-      exact ENat.lt_one_iff_eq_zero.mp (hmh' p hpp hlt)
+    have hp0 : p.height = 0 := ENat.lt_one_iff_eq_zero.mp (hmh' p hpp hlt)
     rw [Ideal.height_eq_zero_iff] at hp0
     exact hp (le_bot_iff.mp (hp0.2 ⟨Ideal.isPrime_bot, le_rfl⟩ bot_le))
   have hded : IsDedekindRing R := IsDedekindRing.mk

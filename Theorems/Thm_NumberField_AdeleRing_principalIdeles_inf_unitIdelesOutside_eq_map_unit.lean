@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import P2M.Util
-import P2M.Sol.S_NumberField_AdeleRing_principalIdeles_inf_unitIdelesOutside_eq_map_unit
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdeleRing_principalIdeles_inf_unitIdelesOutside_eq_map_unit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem NumberField.AdeleRing.principalIdeles_inf_unitIdelesOutside_eq_map_unit

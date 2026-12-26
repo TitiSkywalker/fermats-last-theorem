@@ -1,12 +1,19 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Formula
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Formula
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_a2_checks_crossYZ
 
 open WeierstrassProjModel WeierstrassCurve MvPolynomial
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -36,7 +43,7 @@ theorem kw_lrApt_aeval_lrSym_cross_YZ {P : Fin 3 → F} (hP : (W_F).Equation P) 
     aeval (Sum.elim P P) (kw_lrSym_Y W) * (W_F).dblZ P
       = aeval (Sum.elim P P) (kw_lrSym_Z W) * (W_F).dblY P := by
   have heq := (Projective.equation_iff P).mp hP
-  simp only [kw_lrApt_WF_a₁, kw_lrApt_WF_a₂, kw_lrApt_WF_a₃, kw_lrApt_WF_a₄,
+  simp only [kw_lrApt_WF_a₂, kw_lrApt_WF_a₃, kw_lrApt_WF_a₄,
     kw_lrApt_WF_a₆] at heq
   rw [show (W_F).dblY P
       = -(W_F).negDblY P - (W_F).a₁ * (W_F).dblX P - (W_F).a₃ * (W_F).dblZ P from

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_eq_legendreCurve_of_isUnit_two
 
 set_option autoImplicit false
@@ -147,7 +153,7 @@ theorem variableChange_eq_legendre (h2 : (2 : M) ≠ 0)
   have hw2 : e₂ - e₁ ≠ 0 := by rw [← hw]; exact pow_ne_zero 2 hw0
   ext
   ·
-    simp only [legendreCurve, variableChange_a₁, Units.val_inv_eq_inv_val, Units.val_mk0]
+    simp only [legendreCurve, variableChange_a₁, Units.val_mk0]
     field_simp
     ring
   ·
@@ -156,7 +162,7 @@ theorem variableChange_eq_legendre (h2 : (2 : M) ≠ 0)
     field_simp
     linear_combination hV1 + 4 * hw
   ·
-    simp only [legendreCurve, variableChange_a₃, Units.val_inv_eq_inv_val, Units.val_mk0]
+    simp only [legendreCurve, variableChange_a₃, Units.val_mk0]
     field_simp
     ring
   ·

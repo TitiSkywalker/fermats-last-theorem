@@ -1,15 +1,16 @@
-import Definitions.Def_Algebra_PatchingDatum
-import Definitions.Def_GaloisRep_DeformationRingData
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_StrictOrdinary
-import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.Data.ZMod.Basic
-import P2M.Util
-import P2M.Sol.S_Algebra_nonempty_patchingDatum_of_strictOrdinaryLevelTower
+module
+public import Definitions.Def_Algebra_PatchingDatum
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Definitions.Def_GaloisRep_StrictOrdinary
+public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
+public import P2M.Util
+public import P2M.Sol.S_Algebra_nonempty_patchingDatum_of_strictOrdinaryLevelTower
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 theorem Algebra.nonempty_patchingDatum_of_strictOrdinaryLevelTower
     {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪]

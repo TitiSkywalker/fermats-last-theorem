@@ -1,8 +1,11 @@
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_AlgebraicCurve_Repartitions
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Definitions.Def_AlgebraicCurve_Repartitions
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_diffQExp_sum_smul_apply_tmul_intTwoCuspReduce_eq_ofPowerSeries_map_of_isInfReductionMap
 
 set_option autoImplicit false
@@ -20,7 +23,7 @@ theorem one_mem_strictPeriods_gammaH (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.upperRightHom, ModularGroup.T] <;> rfl
+    simp [ModularGroup.T] <;> rfl
 
 theorem analyticAt_cuspFunction_one_gammaH (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) {k : ℤ}
     (f : CuspForm (CohCarrier.GammaH M H) k) : AnalyticAt ℂ (UpperHalfPlane.cuspFunction 1 ⇑f) 0 :=
@@ -56,7 +59,7 @@ theorem eq_sum_smul_map_of_map_eq_qExpansion_sum_smul (M : ℕ) [NeZero M] (H : 
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [← (hpf i)]
   ext m
-  simp only [PowerSeries.coeff_map, map_smul, PowerSeries.coeff_smul, smul_eq_mul, Algebra.smul_def]
+  simp only [PowerSeries.coeff_map, map_smul, PowerSeries.coeff_smul, smul_eq_mul]
   simp
 
 theorem ofPowerSeries_map_sum_smul (K : Type*) [Field K] {n : ℕ} (φ : ↥(integralClosure ℤ ℂ) →+* K)
@@ -67,7 +70,7 @@ theorem ofPowerSeries_map_sum_smul (K : Type*) [Field K] {n : ℕ} (φ : ↥(int
   refine Finset.sum_congr rfl fun i _ => ?_
   have hmm : PowerSeries.map φ (PowerSeries.map (Int.castRingHom ↥(integralClosure ℤ ℂ)) (pf i)) =
       PowerSeries.map (Int.castRingHom K) (pf i) := by
-    ext m; simp [PowerSeries.coeff_map]
+    ext m; simp
   rw [PowerSeries.smul_eq_C_mul, map_mul, PowerSeries.map_C, hmm, map_mul, HahnSeries.ofPowerSeries_C,
     HahnSeries.C_mul_eq_smul]
   rfl

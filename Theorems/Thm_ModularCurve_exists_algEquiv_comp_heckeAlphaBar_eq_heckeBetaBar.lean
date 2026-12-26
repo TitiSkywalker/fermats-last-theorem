@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_ModularCurve_HeckeOperator
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_algEquiv_comp_heckeAlphaBar_eq_heckeBetaBar
+module
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
+public import Definitions.Def_ModularCurve_HeckeOperator
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_algEquiv_comp_heckeAlphaBar_eq_heckeBetaBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul
 

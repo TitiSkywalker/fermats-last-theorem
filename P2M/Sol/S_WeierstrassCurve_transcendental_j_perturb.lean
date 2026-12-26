@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_transcendental_j_perturb
 
 set_option autoImplicit false
@@ -39,10 +45,10 @@ theorem natDegree_WX_Δ_le (W : WeierstrassCurve R) : (WX W).Δ.natDegree ≤ 4 
   rw [WX_Δ]; compute_degree
 
 theorem coeff_WX_c₄_one (W : WeierstrassCurve R) : (WX W).c₄.coeff 1 = -48 := by
-  rw [WX_c₄]; simp only [coeff_add, coeff_C_mul_X, coeff_C]; norm_num
+  rw [WX_c₄]; simp only [coeff_add, coeff_C_mul_X]; norm_num
 
 theorem coeff_WX_Δ_four (W : WeierstrassCurve R) : (WX W).Δ.coeff 4 = -432 := by
-  rw [WX_Δ]; simp only [coeff_add, coeff_C_mul_X_pow, coeff_C_mul_X, coeff_C]; norm_num
+  rw [WX_Δ]; simp only [coeff_add, coeff_C_mul_X_pow, coeff_C_mul_X]; norm_num
 
 theorem map_WX {L : Type*} [CommRing L] (φ : R →+* L) (t : L) (W : WeierstrassCurve R) :
     (WX W).map (eval₂RingHom φ t) = ⟨φ W.a₁, φ W.a₂, φ W.a₃, φ W.a₄ + t, φ W.a₆ + t ^ 2⟩ := by
@@ -102,7 +108,7 @@ theorem solution
       rw [eval₂_mul, eval₂_C, eval₂_mul, eval₂_pow, eval₂_pow, map_intCast]
     have hm' : ∑ i ∈ Finset.range (d + 1), (m.coeff i : L) * (γ ^ 3 / δ) ^ i = 0 := by
       rw [aeval_def, eval₂_eq_sum_range] at hm
-      simpa using hm
+      exact hm
     have hscale : ∑ i ∈ Finset.range (d + 1), (m.coeff i : L) * (γ ^ (3 * i) * δ ^ (d - i))
         = δ ^ d * ∑ i ∈ Finset.range (d + 1), (m.coeff i : L) * (γ ^ 3 / δ) ^ i := by
       rw [Finset.mul_sum]

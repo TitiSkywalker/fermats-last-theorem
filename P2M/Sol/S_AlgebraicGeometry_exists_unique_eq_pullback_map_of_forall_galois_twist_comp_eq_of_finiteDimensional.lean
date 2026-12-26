@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_unique_eq_pullback_map_of_forall_galois_twist_comp_eq_of_finiteDimensional
 
 set_option autoImplicit false
@@ -277,7 +283,7 @@ theorem isSchemeTheoreticallyDominant_specMap_of_injective
     exact (i1.comp hφ).comp i2
   rw [(RingHom.injective_iff_ker_eq_bot _).mp hinj]
   apply Scheme.IdealSheafData.ext_of_isAffine
-  simp [Scheme.IdealSheafData.ideal_bot]
+  simp
 
 theorem eq_of_pullback_fst_comp_eq
     {k K : Type u} [Field k] [Field K] [Algebra k K]

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Theorems.Thm_WeierstrassCurve_exists_polynomial_rep_of_injective_of_mem_rationalHomSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Theorems.Thm_WeierstrassCurve_exists_polynomial_rep_of_injective_of_mem_rationalHomSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_smul_eq_and_apply_some_eq_of_comp_eq_id_of_mem_rationalHomSet
 
 open Polynomial
@@ -34,7 +39,7 @@ theorem ringHom_ext_CXY {T : Type*} [Semiring T] {φ ψ : S[X][Y] →+* T}
     (hC : ∀ c, φ (C (C c)) = ψ (C (C c))) (hX : φ (C X) = ψ (C X)) (hY : φ Y = ψ Y) : φ = ψ :=
   Polynomial.ringHom_ext (fun p => by
     have : φ.comp C = ψ.comp C :=
-      Polynomial.ringHom_ext (fun c => by simpa using hC c) (by simpa using hX)
+      Polynomial.ringHom_ext (fun c => hC c) (hX)
     exact RingHom.congr_fun this p) hY
 
 theorem evalEval_substXY (P Q G : S[X][Y]) (x y : S) :
@@ -105,7 +110,7 @@ theorem natDegree_norm_smul_basis_zero (E : Affine k) (p : k[X]) :
     (Algebra.norm k[X] (p • (1 : E.CoordinateRing) + (0 : k[X]) • CoordinateRing.mk E Y)).natDegree =
       2 * p.natDegree := by
   rw [Affine.CoordinateRing.norm_smul_basis]
-  simp [natDegree_pow]
+  simp
 
 theorem shape_of_natDegree_norm_eq_two (E : Affine k) {p q : k[X]}
     (h : (Algebra.norm k[X] (p • (1 : E.CoordinateRing) + q • CoordinateRing.mk E Y)).natDegree = 2) :
@@ -306,7 +311,7 @@ theorem coeffs_eq_zero_of_eq_zero {m₃ m₂ m₁ m₀ l₁ l₀ : k}
   have e0 := congrArg (fun f : k[X] => f.coeff 0) hp
   have f1 := congrArg (fun f : k[X] => f.coeff 1) hq
   have f0 := congrArg (fun f : k[X] => f.coeff 0) hq
-  simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C, coeff_zero] at e3 e2 e1 e0 f1 f0
+  simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_zero] at e3 e2 e1 e0 f1 f0
   norm_num at e3 e2 e1 e0 f1 f0
   exact ⟨e3, e2, e1, e0, f1, f0⟩
 
@@ -389,12 +394,12 @@ theorem descent [IsAlgClosed k] [W.IsElliptic]
   have hℓ : ∀ x : k, ((C W.a₁ * X + C W.a₃ : F[X]).map ι).eval x =
       (W.baseChange k).toAffine.a₁ * x + (W.baseChange k).toAffine.a₃ := by
     intro x
-    simp [Polynomial.map_add, Polynomial.map_mul]
+    simp [Polynomial.map_mul]
   have hc : ∀ x : k, ((X ^ 3 + C W.a₂ * X ^ 2 + C W.a₄ * X + C W.a₆ : F[X]).map ι).eval x =
       x ^ 3 + (W.baseChange k).toAffine.a₂ * x ^ 2 + (W.baseChange k).toAffine.a₄ * x
         + (W.baseChange k).toAffine.a₆ := by
     intro x
-    simp [Polynomial.map_add, Polynomial.map_mul]
+    simp [Polynomial.map_mul]
 
   have hPQ := eq_zero_of_eval_eq_zero (W.baseChange k).toAffine hB
     (p := m₀.map ι - p * e₀.map ι - q * (X ^ 3 + C W.a₂ * X ^ 2 + C W.a₄ * X + C W.a₆ : F[X]).map ι
@@ -530,7 +535,7 @@ theorem finite_setOf_equation (x : k) :
     (WeierstrassCurve.Affine.monic_polynomial.map _).ne_zero
   refine (Polynomial.finite_setOf_isRoot hne).subset ?_
   intro y hy
-  simp only [Set.mem_setOf_eq, IsRoot.def, map_evalRingHom_eval]
+  simp only [IsRoot.def, map_evalRingHom_eval]
   exact hy
 
 theorem finite_not_good {B : Set k} (hB : B.Finite) : {P : Pt k W | ¬ Good W B P}.Finite := by
@@ -543,11 +548,11 @@ theorem finite_not_good {B : Set k} (hB : B.Finite) : {P : Pt k W | ¬ Good W B 
     rfl
   refine hfin.subset ?_
   intro P hP
-  simp only [Set.mem_setOf_eq, Good, not_exists, not_and, not_not] at hP
+  simp only [Good, not_exists, not_and, not_not] at hP
   rcases P with _ | ⟨x, y, h⟩
   · exact Set.mem_insert _ _
   · refine Set.mem_insert_of_mem _ ?_
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion]
     exact ⟨x, hP x y h rfl, y, h.left, h, rfl⟩
 
 theorem infinite_point [IsAlgClosed k] [W.IsElliptic] : Infinite (Pt k W) := by
@@ -619,7 +624,7 @@ theorem mk_subst_lin (hinj : Function.Injective u) (hc : ∀ P, u' (u P) = P)
       (lin pX' qX').evalEval ((lin pX qX).evalEval x y) ((lin pY qY).evalEval x y) = x ∧
         (lin pY' qY').evalEval ((lin pX qX).evalEval x y) ((lin pY qY).evalEval x y) = y := by
     intro x y hxy hx
-    simp only [badSet, Set.mem_union, Set.mem_image, Set.mem_preimage, Set.mem_setOf_eq,
+    simp only [badSet, Set.mem_union, Set.mem_image, Set.mem_setOf_eq,
       not_or, not_exists, not_and] at hx
     obtain ⟨hxB, hx2⟩ := hx
     obtain ⟨h', hu⟩ := hrep.eval_lin hxy hxB

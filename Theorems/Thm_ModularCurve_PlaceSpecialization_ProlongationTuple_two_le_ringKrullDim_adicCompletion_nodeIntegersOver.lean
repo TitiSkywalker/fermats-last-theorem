@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import P2M.Util
-import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_two_le_ringKrullDim_adicCompletion_nodeIntegersOver
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_two_le_ringKrullDim_adicCompletion_nodeIntegersOver
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open AlgebraicCurve open IsLocalRing hiding two_le_ringKrullDim_adicCompletion_of_two_le open ModularCurve
 open ModularCurve.PlaceSpecialization ModularCurve.PlaceSpecialization.ProlongationTuple

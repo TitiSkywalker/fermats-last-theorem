@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_Gamma1HeckeOperators
-import P2M.Util
-import P2M.Sol.S_CuspForm_qCoeff_heckeTLinOne
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_Gamma1HeckeOperators
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_qCoeff_heckeTLinOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem CuspForm.qCoeff_heckeTLinOne {M : ℕ} (k : ℤ) {p : ℕ} (hp : p.Prime) (hpM : ¬ p ∣ M)
     (f : CuspForm (CongruenceSubgroup.Gamma1 M) k) (n : ℕ) :

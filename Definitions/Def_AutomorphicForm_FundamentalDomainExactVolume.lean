@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_EisensteinScattering
-import Definitions.Def_AutomorphicForm_FundamentalDomainVolume
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_EisensteinScattering
+public import Definitions.Def_AutomorphicForm_FundamentalDomainVolume
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory Set ModularGroup UpperHalfPlane
 open scoped MatrixGroups Modular Pointwise NNReal ENNReal
@@ -49,7 +55,7 @@ private lemma continuousOn_inv_sqrt :
       apply sq_le_sq'
       · linarith [hx.1]
       · linarith [hx.2]
-    have hpos : (0 : ℝ) < 1 - x ^ 2 := by nlinarith
+    have hpos : (0 : ℝ) < 1 - x ^ 2 := by linarith
     exact ne_of_gt (Real.sqrt_pos.mpr hpos)
 
 def lowerArc (x : ℝ) : ℝ := Real.sqrt (1 - x ^ 2)
@@ -59,7 +65,7 @@ lemma lowerArc_pos {x : ℝ} (hx : x ∈ Set.Icc (-(1 / 2) : ℝ) (1 / 2)) : 0 <
     apply sq_le_sq'
     · linarith [hx.1]
     · linarith [hx.2]
-  have hpos : (0 : ℝ) < 1 - x ^ 2 := by nlinarith
+  have hpos : (0 : ℝ) < 1 - x ^ 2 := by linarith
   exact Real.sqrt_pos.mpr hpos
 
 def regionD : Set (ℝ × ℝ) :=

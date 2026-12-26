@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_CanonicalDivisor
+public import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver
 
 set_option autoImplicit false
@@ -469,7 +474,7 @@ private theorem _root_.AlgebraicCurve.Place.modelAlgebra_isScalarTower :
   letI := v.modelAlgebra A hA
   refine IsScalarTower.of_algebraMap_eq fun c => ?_
   apply Subtype.ext
-  simp only [coe_modelInclusion, RingHom.algebraMap_toAlgebra]
+  simp only [RingHom.algebraMap_toAlgebra]
   rfl
 
 p2m_export "AlgebraicCurve.Place" "modelAlgebra_isScalarTower"

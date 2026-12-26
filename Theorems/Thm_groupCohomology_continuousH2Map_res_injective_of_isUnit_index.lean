@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import P2M.Util
-import P2M.Sol.S_groupCohomology_continuousH2Map_res_injective_of_isUnit_index
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_continuousH2Map_res_injective_of_isUnit_index
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] groupCohomology.normal_comap_fixingSubgroup groupCohomology.finiteIndex_comap_fixingSubgroup
 
 set_option autoImplicit false

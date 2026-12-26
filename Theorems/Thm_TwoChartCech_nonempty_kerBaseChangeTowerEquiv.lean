@@ -1,8 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import P2M.Util
-import P2M.Sol.S_TwoChartCech_nonempty_kerBaseChangeTowerEquiv
+module
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import P2M.Util
+public import P2M.Sol.S_TwoChartCech_nonempty_kerBaseChangeTowerEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

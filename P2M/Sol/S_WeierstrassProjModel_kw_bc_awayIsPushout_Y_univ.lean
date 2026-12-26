@@ -1,12 +1,12 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
-import Mathlib.RingTheory.TensorProduct.Quotient
-import Mathlib.RingTheory.TensorProduct.MvPolynomial
-import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.RingTheory.Localization.Away.Basic
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_bc_awayIsPushout_Y_univ
 
 universe u
@@ -378,7 +378,7 @@ theorem kw_no3a_wdp_mprt_aqcCR_ker_q_le_span (V : WeierstrassCurve.Projective R)
       Subtype.ext (by simp only [Submonoid.coe_mul]; rw [← pow_add, Nat.sub_add_cancel hmn])]
   rw [Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   refine ⟨1, ?_⟩
-  simp only [OneMemClass.coe_one, one_mul]
+  simp only [one_mul]
   rw [mul_comm p' V.polynomial, ← hp'_eq]
   ring
 
@@ -403,7 +403,7 @@ theorem kw_no3a_wdp_mprt_aqcCR_q_comp_ambientFromR (V : WeierstrassCurve.Project
       = kw_no3a_wdp_mprt_zcdCR_fromR V i := by
   refine RingHom.ext fun r => ?_
   rw [HomogeneousLocalization.ext_iff_val, kw_no3a_wdp_mprt_aqcCR_fromR_val, RingHom.comp_apply]
-  simp only [kw_no3a_wdp_mprt_aqcCR_q, kw_no3a_wdp_mprt_aqcCR_ambientFromR, RingHom.coe_mk,
+  simp only [kw_no3a_wdp_mprt_aqcCR_ambientFromR, RingHom.coe_mk,
     MonoidHom.coe_mk, OneHom.coe_mk, kw_no3a_wdp_mprt_aqcCR_ambientFromRElem,
     HomogeneousLocalization.Away.map]
   rfl
@@ -1285,7 +1285,7 @@ theorem kw_pmbc_dehomY_naturality (p : MvPolynomial (Fin 3) R) :
     · simp only [RingHom.comp_apply, MvPolynomial.map_C, AlgHom.toRingHom_eq_coe,
         RingHom.coe_coe, kw_no3a_wdp_mprt_ydeCR_dehomY_C]
     · fin_cases i <;>
-        simp [MvPolynomial.map_X, kw_no3a_wdp_mprt_ydeCR_dehomY_X_zero,
+        simp [kw_no3a_wdp_mprt_ydeCR_dehomY_X_zero,
           kw_no3a_wdp_mprt_ydeCR_dehomY_X_one, kw_no3a_wdp_mprt_ydeCR_dehomY_X_two]
   exact RingHom.congr_fun h p
 
@@ -1434,5 +1434,5 @@ theorem solution {R : Type u} [CommRing R]
       ((kw_pmbc_gradedRingHom W K)
         (Ideal.Quotient.mk (projModelHomogeneousIdealCR W.toProjective).toIdeal
           (X 1 : MvPolynomial (Fin 3) R))))).op.map Scheme.Spec
-  simp only [Scheme.Spec_map, Quiver.Hom.unop_op] at hpb₀
+  simp only [Scheme.Spec_map] at hpb₀
   exact hpb₀

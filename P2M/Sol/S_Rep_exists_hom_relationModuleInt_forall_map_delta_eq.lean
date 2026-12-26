@@ -1,20 +1,24 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_RelationModule
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import Definitions.Def_GroupCohomology_CochainCup
-import Definitions.Def_GroupCohomology_IsGradedCupProduct
-import Definitions.Def_GroupCohomology_IsTateCupProduct
-import Theorems.Thm_Rep_IsTateCupProduct_exists_tateNakayamaPairing_right_eq_of_shortExact
-import Theorems.Thm_Rep_IsTateCupProduct_cup_mk_right_eq_tateMap
-import Theorems.Thm_Rep_exists_isTateCupProduct
-import Theorems.Thm_Rep_isZero_tateCohomology_res_free
-import Theorems.Thm_groupCohomology_bijective_map_top_subtype
-import Theorems.Thm_groupCohomology_map_delta_eq_delta_map
-import Theorems.Thm_Rep_moduleFree_relationCarrier
-import Theorems.Thm_Rep_moduleFinite_relationCarrier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_RelationModule
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import Definitions.Def_GroupCohomology_CochainCup
+public import Definitions.Def_GroupCohomology_IsGradedCupProduct
+public import Definitions.Def_GroupCohomology_IsTateCupProduct
+public import Theorems.Thm_Rep_IsTateCupProduct_exists_tateNakayamaPairing_right_eq_of_shortExact
+public import Theorems.Thm_Rep_exists_isTateCupProduct
+public import Theorems.Thm_Rep_isZero_tateCohomology_res_free
+public import Theorems.Thm_groupCohomology_bijective_map_top_subtype
+public import Theorems.Thm_groupCohomology_map_delta_eq_delta_map
+public import Theorems.Thm_Rep_moduleFree_relationCarrier
+public import Theorems.Thm_Rep_moduleFinite_relationCarrier
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_exists_hom_relationModuleInt_forall_map_delta_eq
 attribute [-simp] Rep.splittingShortComplex_X₃ Rep.splittingShortComplex_X₁ Rep.splittingShortComplex_X₂ Rep.splittingShortComplex_f Rep.augShortComplex_f Rep.augShortComplex_X₃ Rep.cocycleTwist_single Rep.augShortComplex_X₂ Rep.splittingModuleι_hom_apply Rep.augShortComplex_X₁ Rep.splittingShortComplex_g Rep.augShortComplex_g Rep.splittingModuleπ_hom_apply Representation.TateResCor.cosetDecomp_apply Rep.coe_tateHneg1Res_apply Representation.TateResCor.coe_tateHneg1Cores_apply Representation.TateResCor.tateH0Res_mk Rep.coe_tateHneg1Cores_apply Rep.tateH0Res_mk Representation.TateResCor.coe_cosetNormInvariants_apply Rep.tateH0Cores_mk Representation.TateResCor.coinvariantsCores_mk Representation.TateResCor.coinvariantsTransfer_mk Representation.TateResCor.tateH0Cores_mk Representation.TateResCor.coe_tateHneg1Res_apply Rep.coe_dimShiftDownObjMap_apply
 
@@ -201,7 +205,7 @@ theorem solution {G : Type} [Group G] [Fintype G]
     intro φ w
     have h := (groupCohomology.resNatTrans ℤ i 2).naturality φ
     have h' := congrArg (fun f => (ModuleCat.Hom.hom f) w) h
-    simp only [Functor.comp_map, groupCohomology.functor_map, groupCohomology.resNatTrans_app] at h'
+    simp only [Functor.comp_map, groupCohomology.resNatTrans_app] at h'
     exact h'.symm
 
   let e1 : groupCohomology B 1 ≃ₗ[ℤ] groupCohomology Br 1 :=

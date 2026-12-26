@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_smul_eq_self_of_mem_inertiaSubgroupIn_of_pow_eq_one
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ theorem eq_one_of_residue_eq_one {q : ℕ} (hq : q.Prime) (hA : A.LiesOverPrime 
   apply hmκ
   have := congrArg (IsLocalRing.residue A) h2
   rw [map_sum, map_zero] at this
-  simpa [map_pow, hres] using this
+  simpa [hres] using this
 
 theorem mem_of_pow_eq_one {ζ : L} {m : ℕ} (hm : m ≠ 0) (hζ : ζ ^ m = 1) : ζ ∈ A := by
   rw [← ValuationSubring.valuation_le_one_iff]

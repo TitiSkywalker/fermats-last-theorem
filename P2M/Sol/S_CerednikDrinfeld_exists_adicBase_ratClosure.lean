@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Theorems.Thm_ValuationSubring_exists_isAlgClosed_wittVector_ringHom_completion_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_exists_ringEquiv_adicCompletion_ratClosure_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_valuation_completion_ratClosure_natCast_pos_and_lt_one_and_rankOne_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Theorems.Thm_ValuationSubring_exists_isAlgClosed_wittVector_ringHom_completion_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_exists_ringEquiv_adicCompletion_ratClosure_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_adicBase_ratClosure
 
 set_option autoImplicit false
@@ -111,7 +115,7 @@ theorem isUnit_natCast {N : ℕ} (hqN : ¬ q ∣ N) : IsUnit ((N : ℕ) : ℤ_[q
   have h1 := PadicInt.norm_le_one ((N : ℕ) : ℤ_[q])
   have h2 : ¬ ‖((N : ℕ) : ℤ_[q])‖ < 1 := by
     intro hlt
-    have : ‖((N : ℤ) : ℤ_[q])‖ < 1 := by simpa using hlt
+    have : ‖((N : ℤ) : ℤ_[q])‖ < 1 := hlt
     rw [PadicInt.norm_int_lt_one_iff_dvd] at this
     exact hqN (by exact_mod_cast this)
   exact le_antisymm h1 (not_lt.mp h2)

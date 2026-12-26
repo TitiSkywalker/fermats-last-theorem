@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Theorems.Thm_LaurentSeries_injective_of_forall_apply_tmul_eq_smul_map
-import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Theorems.Thm_LaurentSeries_injective_of_forall_apply_tmul_eq_smul_map
+public import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mem_span_tmul_intTwoCuspReduce_of_apply_eq_zero_of_diffQExp_apply_eq_intSeriesC_alSlash_diamondLinH
 
 set_option autoImplicit false
@@ -218,7 +223,7 @@ theorem exists_isIntegralQExp (f : CuspForm Γ 2) (hf : f ∈ L) : ∃ pf : Powe
     intro n
     rw [PowerSeries.coeff_mk, cast_toZ]
     rfl
-  | zero => exact ⟨0, by rw [Xf_zero]; simpa using isIntegralQExp_zero⟩
+  | zero => exact ⟨0, by rw [Xf_zero]; exact isIntegralQExp_zero⟩
   | add f g _ _ hf hg =>
     obtain ⟨pf, hpf⟩ := hf
     obtain ⟨pg, hpg⟩ := hg
@@ -320,7 +325,7 @@ theorem diffQExp_ρ_tmul_reduce {ρ : K ⊗[ZMod p] Ω₀ →ₗ[K] Ω[F̄⁄K]}
       rw [coe_Xf]; exact hpf'
     exact ⟨_, hpf, hρ f hfS _ hpf'⟩
   | zero =>
-    refine ⟨0, by rw [show ((⟨0, Submodule.zero_mem _⟩ : L) : CuspForm Γ 2) = 0 from rfl, Xf_zero]; simpa using isIntegralQExp_zero, ?_⟩
+    refine ⟨0, by rw [show ((⟨0, Submodule.zero_mem _⟩ : L) : CuspForm Γ 2) = 0 from rfl, Xf_zero]; exact isIntegralQExp_zero, ?_⟩
     have : (⟨0, Submodule.zero_mem _⟩ : L) = 0 := rfl
     rw [this, map_zero, TensorProduct.tmul_zero, map_zero, map_zero, intSeriesC_zero]
   | add f g hf' hg' hf hg =>

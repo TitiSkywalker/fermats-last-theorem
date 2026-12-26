@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_mem_inertiaSubgroupIn_and_forall_apply_algebraMap_eq
 
 set_option autoImplicit false
@@ -148,7 +154,7 @@ theorem isIntegral_horner_tail (n : ℕ) :
   | zero =>
     intro a ha x hx k
     rcases Nat.eq_zero_or_pos k with rfl | hk
-    · simp only [zero_add, Nat.Ico_zero_eq_range, Nat.sub_zero]
+    · simp only [Nat.Ico_zero_eq_range, Nat.sub_zero]
       rw [hx]; exact isIntegral_zero
     · have : Finset.Ico k (0 + 1) = ∅ := by
         ext i; simp only [Finset.mem_Ico, Finset.notMem_empty, iff_false]; omega
@@ -244,7 +250,7 @@ theorem zero_mem_nonunits (A : ValuationSubring E) : (0 : E) ∈ A.nonunits := b
   exact zero_lt_one
 
 theorem neg_mem_nonunits_iff (A : ValuationSubring E) (x : E) : -x ∈ A.nonunits ↔ x ∈ A.nonunits := by
-  simp [ValuationSubring.mem_nonunits_iff]
+  simp
 
 theorem sub_mem_nonunits (A : ValuationSubring E) {x y : E} (hx : x ∈ A.nonunits)
     (hy : y ∈ A.nonunits) : x - y ∈ A.nonunits := by
@@ -779,7 +785,7 @@ theorem smul_eq_of_mem_inertiaSubgroupIn (A₀ : ValuationSubring L) {τ : L ≃
   have hker := MonoidHom.mem_ker.mp hd
   have h1 : d • IsLocalRing.residue A₀ ⟨a, ha⟩ = IsLocalRing.residue A₀ ⟨a, ha⟩ := by
     have := RingEquiv.congr_fun hker (IsLocalRing.residue A₀ ⟨a, ha⟩)
-    simpa using this
+    exact this
   rw [← IsLocalRing.ResidueField.residue_smul] at h1
   have h2 := Ideal.Quotient.eq.mp h1
   have h3 := (ValuationSubring.coe_mem_nonunits_iff (A := A₀)).mpr h2
@@ -791,7 +797,7 @@ theorem mem_inertiaSubgroupIn_of {σ : Ω ≃ₐ[K] Ω} {A : ValuationSubring Ω
   rw [ValuationSubring.inertiaSubgroup, MonoidHom.mem_ker]
   ext r
   obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective r
-  simp only [MulSemiringAction.toRingAut_apply, RingAut.one_apply]
+  simp only [RingAut.one_apply]
   change (⟨σ, hσA⟩ : A.decompositionSubgroup K) • IsLocalRing.residue A a = _
   rw [← IsLocalRing.ResidueField.residue_smul]
   exact Ideal.Quotient.eq.mpr ((ValuationSubring.coe_mem_nonunits_iff (A := A)).mp (h a a.2))
@@ -890,7 +896,7 @@ theorem main (A₀ : ValuationSubring L) (τ : L ≃ₐ[K] L) (hτ : τ ∈ A₀
   have hz : z ∈ A := by
     have : ρ'Ω⁻¹ • y ∈ A := by
       rw [← ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, hρ'A]; exact hy
-    simpa [AlgEquiv.smul_def, AlgEquiv.aut_inv] using this
+    simpa [AlgEquiv.aut_inv] using this
   have hσy : σ y = σ₁ z := by
     rw [hσ_def, AlgEquiv.mul_apply, AlgEquiv.aut_inv, hyz]
     congr 1

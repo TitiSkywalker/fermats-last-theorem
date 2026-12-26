@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LaurentSeries_exists_basis_forall_coeff_mem_valuationSubring_and_coeff_eq_ite
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem exists_coeff_dvd (g : LaurentSeries F) (hg : g ≠ 0) (hint : ∀ n : �
   obtain ⟨t, ht⟩ := IsDiscreteValuationRing.addVal_le_iff_dvd.mp hle
   refine ⟨t, t.2, ?_⟩
   have := congrArg Subtype.val ht
-  simpa using this
+  exact this
 
 theorem coeff_linearMap_apply (n : ℤ) (x : LaurentSeries F) :
     (HahnSeries.coeff.linearMap (R := F) n) x = x.coeff n := rfl

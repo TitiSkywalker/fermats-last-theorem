@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_VeluQuotientMap
-import Definitions.Def_WeierstrassCurve_VeluPointMap
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Theorems.Thm_WeierstrassCurve_isOddVeluSet_oddOrderSummingSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+public import Definitions.Def_WeierstrassCurve_VeluPointMap
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import Theorems.Thm_WeierstrassCurve_isOddVeluSet_oddOrderSummingSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_veluPointHom_surjective_of_isAlgClosed
 
 set_option autoImplicit false
@@ -40,7 +45,7 @@ theorem monic_D : (D S).Monic :=
 
 theorem natDegree_D : (D S).natDegree = 2 * S.card := by
   rw [D, natDegree_prod_of_monic _ _ fun P _ => (monic_X_sub_C P.1).pow 2]
-  simp [natDegree_pow, Finset.sum_const, mul_comm]
+  simp [natDegree_pow, mul_comm]
 
 theorem eval_D (x : K) : (D S).eval x = ∏ P ∈ S, (x - P.1) ^ 2 := by
   simp [D, eval_prod]
@@ -66,7 +71,7 @@ theorem monic_N_sub (u : K) : (N W S - C u * D S).Monic ∧ (N W S - C u * D S).
       · rw [natDegree_C]; exact zero_le_one
     have h2 : (∏ P' ∈ S.erase P, (X - C P'.1) ^ 2).natDegree = 2 * (S.card - 1) := by
       rw [natDegree_prod_of_monic _ _ fun P' _ => (monic_X_sub_C P'.1).pow 2]
-      simp [natDegree_pow, Finset.sum_const, Finset.card_erase_of_mem hP, mul_comm]
+      simp [Finset.sum_const, Finset.card_erase_of_mem hP, mul_comm]
     refine (natDegree_mul_le).trans ?_
     rw [h2]
     have : 1 ≤ S.card := Finset.card_pos.mpr ⟨P, hP⟩

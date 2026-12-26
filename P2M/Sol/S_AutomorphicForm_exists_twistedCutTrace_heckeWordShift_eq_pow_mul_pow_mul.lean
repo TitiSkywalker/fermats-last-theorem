@@ -1,14 +1,17 @@
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Theorems.Thm_AutomorphicForm_sigmaAdelicAct_localEmbed_range_and_heckeGen_of_asIdeal_eq_smul
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import P2M.Util
+module
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_AutomorphicForm_sigmaAdelicAct_localEmbed_range_and_heckeGen_of_asIdeal_eq_smul
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_exists_twistedCutTrace_heckeWordShift_eq_pow_mul_pow_mul
@@ -65,14 +68,14 @@ private theorem compAt_inv (a : GL (Fin 2) (AdeleRing (𝓞 K) K)) : compAt K v 
 
 private theorem compAt_embAt (g : GL (Fin 2) (v.adicCompletion K)) : compAt K v (embAt K v g) = g := by
   apply Units.ext
-  simp only [compAt, embAt, AdelicDock.glFin_finEmbed, Units.coe_map]
+  simp only [compAt, embAt, Units.coe_map]
   exact AdelicDock.mapMatrix_localMat_self (𝓞 K) K v _
 
 private theorem coe_compAt (y : GL (Fin 2) (AdeleRing (𝓞 K) K)) :
     ((compAt K v y : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K))
       = (AdelicLevel.finAdeleEval (𝓞 K) K v).mapMatrix
           ((AdelicLevel.adeleFin (𝓞 K) K).mapMatrix (y : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K))) := by
-  simp only [compAt, Units.coe_map]
+  simp only [compAt]
   rfl
 
 private theorem embAt_mul_comm_of_compAt_eq_one (g : GL (Fin 2) (v.adicCompletion K))
@@ -171,8 +174,7 @@ private theorem rightConv_heckeShift (φ : AdelicGL2 (𝓞 K) K → ℂ) (hφ : 
   have hexpand : ∀ z, φ (x * z) * (∑ i, f ((reps i)⁻¹ * z)) = ∑ i, φ (x * z) * f ((reps i)⁻¹ * z) :=
     fun z => Finset.mul_sum _ _ _
   simp_rw [hexpand]
-  rw [integral_finsetSum _ (fun i _ => by
-    simpa using hint x (fun z => f ((reps i)⁻¹ * z)) (hfi i).1 (hfi i).2)]
+  rw [integral_finsetSum _ (fun i _ => hint x (fun z => f ((reps i)⁻¹ * z)) (hfi i).1 (hfi i).2)]
   have hsub : ∀ i, ∫ z, φ (x * z) * f ((reps i)⁻¹ * z) ∂μ = ∫ z, φ (x * reps i * z) * f z ∂μ := by
     intro i
     symm
@@ -183,8 +185,7 @@ private theorem rightConv_heckeShift (φ : AdelicGL2 (𝓞 K) K → ℂ) (hφ : 
       _ = ∫ w, φ (x * w) * f ((reps i)⁻¹ * w) ∂μ :=
           integral_mul_left_eq_self (μ := μ) (fun w => φ (x * w) * f ((reps i)⁻¹ * w)) (reps i)
   simp_rw [hsub]
-  rw [← integral_finsetSum _ (fun i _ => by
-    simpa using hint (x * reps i) f hf hfc)]
+  rw [← integral_finsetSum _ (fun i _ => hint (x * reps i) f hf hfc)]
   rw [← integral_const_mul]
   refine integral_congr_ae (Filter.Eventually.of_forall fun z => ?_)
   simp only
@@ -1022,9 +1023,9 @@ private theorem compAt_weyl_mem_localLevelOne {N : Ideal (𝓞 K)} (hN : N ≠ �
   rw [← SetLike.mem_coe, coe_localLevelOne_of_not_dvd K v hN hv, mem_localIntegralSet, ← compAt_inv,
     coe_compAt, coe_compAt]
   refine ⟨fun i j => ?_, fun i j => ?_⟩ <;>
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply] <;>
+    simp only [RingHom.mapMatrix_apply] <;>
     fin_cases i <;> fin_cases j <;>
-    simp only [AdelicLevel.weyl, Units.inv_mk, Units.val_mk, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [Units.inv_mk, Units.val_mk, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue, map_zero,
       map_one] <;>
     first | exact zero_mem _ | exact one_mem _
@@ -1249,8 +1250,7 @@ private theorem isUnit_of_valued_eq_one {a : v.adicCompletionIntegers K}
 private theorem irreducible_of_valued_eq_exp_neg_one (ϖ : v.adicCompletionIntegers K)
     (h : Valued.v (ϖ : v.adicCompletion K) = WithZero.exp (-1 : ℤ)) : Irreducible ϖ := by
   have hle : ∀ x : v.adicCompletionIntegers K, Valued.v (x : v.adicCompletion K) ≤ 1 := fun x => x.2
-  have hlt : WithZero.exp (-1 : ℤ) < (1 : WithZero (Multiplicative ℤ)) := by
-    simpa using (WithZero.exp_lt_exp.mpr (show (-1 : ℤ) < 0 by norm_num))
+  have hlt : WithZero.exp (-1 : ℤ) < (1 : WithZero (Multiplicative ℤ)) := (WithZero.exp_lt_exp.mpr (show (-1 : ℤ) < 0 by norm_num))
   refine ⟨fun hu => ?_, fun a b hab => ?_⟩
   · obtain ⟨u, rfl⟩ := hu
     have h1 := congrArg (fun x : v.adicCompletionIntegers K => Valued.v (x : v.adicCompletion K)) u.mul_inv
@@ -1592,7 +1592,7 @@ private theorem cosetShift_mulReps_powReps_eq {G' : Type*} [Group G'] (e : G →
     cosetShift (fun i => e (mulReps (powReps rT k) (powReps (fun _ : Fin 1 => z) j) i)) ind =
       fun x => ∑ ι : Fin k → Fin n, ind ((e ((List.ofFn fun m => rT (ι m)).prod * z ^ j))⁻¹ * x) := by
   funext x
-  simp only [cosetShift_apply, mulReps, powReps_const_apply]
+  simp only [mulReps, powReps_const_apply]
   refine (Fintype.sum_equiv
     (Fintype.equivFin (Fin (Fintype.card (Fin k → Fin n)) × Fin (Fintype.card (Fin j → Fin 1)))).symm
     (fun i => ind ((e (powReps rT k ((Fintype.equivFin
@@ -1885,7 +1885,7 @@ private theorem diagPi_mul_units (ϖ : R) (u : Rˣ) (h0 : algebraMap R K ϖ ≠ 
       LocalGL2.diagPi ϖ h0 * Matrix.GeneralLinearGroup.map (algebraMap R K) (diagUnits u 1) := by
   ext i j
   rw [Units.val_mul, coe_map_diagUnits, LocalGL2.coe_diagPi, LocalGL2.coe_diagPi]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two]
 
 variable [IsDomain R] [IsDiscreteValuationRing R]
 
@@ -2083,7 +2083,7 @@ private theorem centralScalar_det_finEmbed_localEmbed (g : GL (Fin 2) (v.adicCom
   symm
   refine finEmbed_localEmbed_eq_of_components _ _ ?_ ?_ ?_
   · ext i j
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.one_apply]
+    simp only [Matrix.map_apply, Matrix.one_apply]
     change AdelicLevel.adeleArch (𝓞 K) K (Matrix.scalar (Fin 2) (Matrix.det
       (finEmbed (𝓞 K) K (localEmbed (𝓞 K) K v g) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K))) i j) = _
     rw [Matrix.scalar_apply, Matrix.diagonal_apply]
@@ -2147,7 +2147,7 @@ variable {G G' : Type*} [Group G] [Group G']
 private theorem doubleCoset_map (φ : G ≃* G') (U : Subgroup G) (g : G) :
     HeckePair.doubleCoset (U.map (φ : G →* G')) (φ g) = φ '' HeckePair.doubleCoset U g := by
   ext x
-  simp only [HeckePair.mem_doubleCoset_iff, Set.mem_image, Subgroup.mem_map]
+  simp only [HeckePair.mem_doubleCoset_iff, Set.mem_image]
   constructor
   · rintro ⟨_, ⟨u, hu, rfl⟩, _, ⟨u', hu', rfl⟩, rfl⟩
     exact ⟨u * g * u', ⟨u, hu, u', hu', rfl⟩, by simp only [map_mul, MonoidHom.coe_coe]⟩
@@ -2281,7 +2281,7 @@ private theorem sigmaAdelicAct_injective (K L : Type) [Field K] [NumberField K] 
     rw [← sigmaAdelicAct_mul, inv_mul_cancel, sigmaAdelicAct_one]
   have ha := DFunLike.congr_fun hid a
   have hb := DFunLike.congr_fun hid b
-  simp only [MonoidHom.comp_apply, MonoidHom.id_apply] at ha hb
+  simp only [MonoidHom.id_apply] at ha hb
   exact ha.symm.trans ((congrArg (sigmaAdelicAct K L D σ⁻¹) hab).trans hb)
 
 private theorem exists_slotTransport (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]

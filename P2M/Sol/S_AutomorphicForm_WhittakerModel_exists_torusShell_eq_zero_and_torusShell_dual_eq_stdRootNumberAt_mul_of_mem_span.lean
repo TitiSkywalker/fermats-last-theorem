@@ -1,9 +1,13 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_torusShell_eq_zero_and_torusShell_dual_eq_stdRootNumberAt_mul_of_mem_localLevelOne_top
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_torusShell_eq_zero_and_torusShell_dual_eq_stdRootNumberAt_mul_of_mem_localLevelOne_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_WhittakerModel_exists_torusShell_eq_zero_and_torusShell_dual_eq_stdRootNumberAt_mul_of_mem_span
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
@@ -83,7 +87,7 @@ theorem eq_weylJ_of_coe {w : GL (Fin 2) F} (hw : (w : Matrix (Fin 2) (Fin 2) F) 
 
 theorem scalar_mul_comm (z : Fˣ) (g : GL (Fin 2) F) :
     Matrix.GeneralLinearGroup.scalar (Fin 2) z * g = g * Matrix.GeneralLinearGroup.scalar (Fin 2) z := by
-  apply gl_eq_of_entries <;> simp [mul_coe_apply, scalar_coe] <;> ring
+  apply gl_eq_of_entries <;> simp [scalar_coe] <;> ring
 
 theorem diagOne_mul_unipotent (u : Fˣ) (x : F) :
     (AdelicLevel.diagOne u : GL (Fin 2) F) * UnramifiedWhittaker.unipotent x =
@@ -94,7 +98,7 @@ theorem weylJ_mul_diagOne (r : Fˣ) :
     (weylJ : GL (Fin 2) F) * AdelicLevel.diagOne r =
       Matrix.GeneralLinearGroup.scalar (Fin 2) r * AdelicLevel.diagOne r⁻¹ * weylJ := by
   apply gl_eq_of_entries <;>
-    simp [mul_coe_apply, scalar_coe, weylJ_coe, diagOne_coe, -map_inv, Units.val_inv_eq_inv_val]
+    simp [mul_coe_apply, scalar_coe, weylJ_coe, diagOne_coe, -map_inv]
 
 theorem iwasawa {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation F Γ₀) (g : GL (Fin 2) F) :
     ∃ (x : F) (z r : Fˣ) (k : GL (Fin 2) F),
@@ -124,7 +128,7 @@ theorem iwasawa {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] (v : Valu
       intro i j
       fin_cases i <;> fin_cases j <;> simp [lowerUni_coe, he]
     · apply gl_eq_of_entries <;>
-        simp [mul_coe_apply, unipotent_coe, lowerUni_coe, diagOne_coe, scalar_coe, ← hA, ← hB, ← hC, ← hD] <;>
+        simp [mul_coe_apply, unipotent_coe, lowerUni_coe, diagOne_coe, scalar_coe, ← hA, ← hB, ← hD] <;>
         field_simp <;> ring
   ·
     rw [not_le] at hle
@@ -142,7 +146,7 @@ theorem iwasawa {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] (v : Valu
       intro i j
       fin_cases i <;> fin_cases j <;> simp [he]
     · apply gl_eq_of_entries <;>
-        simp [mul_coe_apply, unipotent_coe, diagOne_coe, scalar_coe, ← hA, ← hB, ← hC, ← hD] <;>
+        simp [mul_coe_apply, unipotent_coe, diagOne_coe, scalar_coe, ← hA, ← hB, ← hC] <;>
         field_simp <;> ring
 
 end GLtwo
@@ -202,10 +206,10 @@ theorem IsCong.entry_le {c : ℕ} {m : Matrix (Fin 2) (Fin 2) (v.adicCompletion 
 
 theorem IsCong.det_eq_one {c : ℕ} {m : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)} (h : IsCong c m) :
     Valued.v (m 0 0 * m 1 1 - m 0 1 * m 1 0) = 1 := by
-  have h00 : Valued.v (m 0 0 - 1) ≤ WithZero.exp (-((c : ℤ) + 1)) := by simpa using h 0 0
+  have h00 : Valued.v (m 0 0 - 1) ≤ WithZero.exp (-((c : ℤ) + 1)) := h 0 0
   have h01 : Valued.v (m 0 1) ≤ WithZero.exp (-((c : ℤ) + 1)) := by simpa using h 0 1
   have h10 : Valued.v (m 1 0) ≤ WithZero.exp (-((c : ℤ) + 1)) := by simpa using h 1 0
-  have h11 : Valued.v (m 1 1 - 1) ≤ WithZero.exp (-((c : ℤ) + 1)) := by simpa using h 1 1
+  have h11 : Valued.v (m 1 1 - 1) ≤ WithZero.exp (-((c : ℤ) + 1)) := h 1 1
   have hsmall : Valued.v (m 0 0 * m 1 1 - m 0 1 * m 1 0 - 1) < 1 := by
     have heq : m 0 0 * m 1 1 - m 0 1 * m 1 0 - 1 = (m 0 0 - 1) * m 1 1 + (m 1 1 - 1) - m 0 1 * m 1 0 := by ring
     rw [heq]
@@ -225,7 +229,7 @@ theorem IsCong.det_eq_one {c : ℕ} {m : Matrix (Fin 2) (Fin 2) (v.adicCompletio
 theorem IsCong.sub_one_le {c : ℕ} {m : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)} (h : IsCong c m) :
     Valued.v (m 0 0 - 1) ≤ WithZero.exp (-((c : ℤ) + 1)) ∧ Valued.v (m 0 1) ≤ WithZero.exp (-((c : ℤ) + 1)) ∧
       Valued.v (m 1 0) ≤ WithZero.exp (-((c : ℤ) + 1)) ∧ Valued.v (m 1 1 - 1) ≤ WithZero.exp (-((c : ℤ) + 1)) :=
-  ⟨by simpa using h 0 0, by simpa using h 0 1, by simpa using h 1 0, by simpa using h 1 1⟩
+  ⟨h 0 0, by simpa using h 0 1, by simpa using h 1 0, h 1 1⟩
 
 theorem isCong_of_entries {c : ℕ} {m : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)}
     (h00 : Valued.v (m 0 0 - 1) ≤ WithZero.exp (-((c : ℤ) + 1))) (h01 : Valued.v (m 0 1) ≤ WithZero.exp (-((c : ℤ) + 1)))
@@ -233,10 +237,10 @@ theorem isCong_of_entries {c : ℕ} {m : Matrix (Fin 2) (Fin 2) (v.adicCompletio
     IsCong c m := by
   intro i j
   fin_cases i <;> fin_cases j
-  · simpa using h00
+  · exact h00
   · simpa using h01
   · simpa using h10
-  · simpa using h11
+  · exact h11
 
 set_option maxHeartbeats 4000000 in
 
@@ -257,7 +261,7 @@ theorem IsCong.inv {c : ℕ} {g : GL (Fin 2) (v.adicCompletion K)}
   have hmul : (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) * B = 1 := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [B, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+      simp [B, Matrix.mul_apply] <;> field_simp <;> ring
   have hinv : ((g⁻¹ : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) = B := by
     rw [Matrix.coe_units_inv, Matrix.inv_eq_right_inv hmul]
   have hvdiv : ∀ x : v.adicCompletion K, Valued.v (x / D) = Valued.v x := by
@@ -279,7 +283,7 @@ theorem IsCong.inv {c : ℕ} {g : GL (Fin 2) (v.adicCompletion K)}
   rw [hinv]
   refine isCong_of_entries ?_ ?_ ?_ ?_
   · have : B 0 0 - 1 = ((g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 1 - 1 - (D - 1)) / D := by
-      simp only [B, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+      simp only [B, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
       field_simp; ring
     rw [this, hvdiv]
     exact valued_sub_le h11 hD1
@@ -288,7 +292,7 @@ theorem IsCong.inv {c : ℕ} {g : GL (Fin 2) (v.adicCompletion K)}
   · have : B 1 0 = -(g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 0 / D := by simp [B]
     rw [this, hvdiv, Valuation.map_neg]; exact h10
   · have : B 1 1 - 1 = ((g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 0 - 1 - (D - 1)) / D := by
-      simp only [B, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]
+      simp only [B, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one]
       field_simp; ring
     rw [this, hvdiv]
     exact valued_sub_le h00 hD1
@@ -443,7 +447,7 @@ theorem isCompact_UF : IsCompact {y : p.adicCompletion ℚ | Valued.v y = 1} := 
 
 theorem image_val_USet : Units.val '' USet p = {u : p.adicCompletion ℚ | Valued.v u = 1} := by
   ext x
-  simp only [Set.mem_image, Set.mem_setOf_eq]
+  simp only [Set.mem_setOf_eq]
   constructor
   · rintro ⟨u, hu, rfl⟩; exact hu
   · intro hx
@@ -498,21 +502,20 @@ theorem continuous_diagOne : Continuous (AdelicLevel.diagOne : (p.adicCompletion
     fin_cases i <;> fin_cases j
     · show Continuous fun y : (p.adicCompletion ℚ)ˣ =>
         ((AdelicLevel.diagOne y : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 0
-      simp only [diagOne_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+      simp only [diagOne_coe, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
       exact Units.continuous_val
     · show Continuous fun y : (p.adicCompletion ℚ)ˣ =>
         ((AdelicLevel.diagOne y : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 1
-      simp only [diagOne_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_zero,
-        Matrix.cons_val_fin_one]
+      simp only [diagOne_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_zero]
       exact continuous_const
     · show Continuous fun y : (p.adicCompletion ℚ)ˣ =>
         ((AdelicLevel.diagOne y : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 0
-      simp only [diagOne_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      simp only [diagOne_coe, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_fin_one]
       exact continuous_const
     · show Continuous fun y : (p.adicCompletion ℚ)ˣ =>
         ((AdelicLevel.diagOne y : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 1
-      simp only [diagOne_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]
+      simp only [diagOne_coe, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]
       exact continuous_const
   · have : (fun y : (p.adicCompletion ℚ)ˣ => (((AdelicLevel.diagOne y : GL (Fin 2) (p.adicCompletion ℚ))⁻¹ :
         GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)))
@@ -524,21 +527,21 @@ theorem continuous_diagOne : Continuous (AdelicLevel.diagOne : (p.adicCompletion
     fin_cases i <;> fin_cases j
     · show Continuous fun y : (p.adicCompletion ℚ)ˣ =>
         ((AdelicLevel.diagOne y⁻¹ : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 0
-      simp only [diagOne_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+      simp only [diagOne_coe, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
       exact Units.continuous_coe_inv
     · show Continuous fun y : (p.adicCompletion ℚ)ˣ =>
         ((AdelicLevel.diagOne y⁻¹ : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 1
-      simp only [diagOne_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_zero,
+      simp only [diagOne_coe, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_zero,
         Matrix.cons_val_fin_one]
       exact continuous_const
     · show Continuous fun y : (p.adicCompletion ℚ)ˣ =>
         ((AdelicLevel.diagOne y⁻¹ : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 0
-      simp only [diagOne_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      simp only [diagOne_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one,
         Matrix.cons_val_fin_one]
       exact continuous_const
     · show Continuous fun y : (p.adicCompletion ℚ)ˣ =>
         ((AdelicLevel.diagOne y⁻¹ : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 1
-      simp only [diagOne_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]
+      simp only [diagOne_coe, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one]
       exact continuous_const
 
 theorem isLocallyConstant_char {η : (p.adicCompletion ℚ)ˣ →* ℂˣ} {b : ℕ} (hη : ∀ u ∈ higherUnitsAt ℚ p b, η u = 1) :
@@ -867,7 +870,7 @@ theorem solution
 
     have hfun : (fun h => w₂base (h * g)) = ((ω z : ℂˣ) : ℂ) • fun h => Y (h * diagOne r) := by
       funext h
-      simp only [Pi.smul_apply, smul_eq_mul, hY]
+      simp only [Pi.smul_apply, smul_eq_mul]
       rw [hg]
       have hmat : h * (unipotent x * Matrix.GeneralLinearGroup.scalar (Fin 2) z * diagOne r * k)
           = Matrix.GeneralLinearGroup.scalar (Fin 2) z * (h * diagOne r * unipotent t * k) := by

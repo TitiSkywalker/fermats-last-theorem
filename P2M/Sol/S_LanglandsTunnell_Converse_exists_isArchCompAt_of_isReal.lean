@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_ConverseData
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_isArchCompAt_of_isReal
 
 set_option autoImplicit false
@@ -133,8 +139,7 @@ private theorem l9_exists_circle_eq_zpow (χ : Circle →* ℂˣ) (hχ : Continu
     rw [← hc, hφv, Circle.exp_two_pi, map_one, Units.val_one]
   obtain ⟨n, hn⟩ := Complex.exp_eq_one_iff.mp h2π
   have hc' : c = n * I := by
-    have hπ : (2 * (Real.pi : ℂ)) ≠ 0 := by
-      exact mul_ne_zero two_ne_zero (by exact_mod_cast Real.pi_ne_zero)
+    have hπ : (2 * (Real.pi : ℂ)) ≠ 0 := mul_ne_zero two_ne_zero (by exact_mod_cast Real.pi_ne_zero)
     have : c * (2 * (Real.pi : ℂ)) = (n * I) * (2 * (Real.pi : ℂ)) := by
       rw [show (n : ℂ) * I * (2 * (Real.pi : ℂ)) = n * (2 * Real.pi * I) by ring, ← hn]
       push_cast
@@ -158,7 +163,7 @@ private theorem l9_exists_realUnits (χ : ℝˣ →* ℂˣ) (hχ : Continuous fu
       simp only [hev]
       exact Real.continuous_exp
     · show Continuous fun t => (((e t)⁻¹ : ℝˣ) : ℝ)
-      simp only [Units.val_inv_eq_inv_val, hev]
+      simp only [Units.val_inv_eq_inv_val]
       exact Real.continuous_exp.inv₀ fun t => (Real.exp_pos t).ne'
   let φ : ℝ → ℂˣ := fun t => χ (e t)
   have hφv : ∀ t, φ t = χ (e t) := fun t => rfl
@@ -238,10 +243,10 @@ private theorem l9_exists_complexUnits (χ : ℂˣ →* ℂˣ) (hχ : Continuous
   have htu : Continuous (Circle.toUnits : Circle → ℂˣ) := by
     refine Units.continuous_iff.mpr ⟨?_, ?_⟩
     · show Continuous fun ζ : Circle => ((Circle.toUnits ζ : ℂˣ) : ℂ)
-      simp only [Circle.toUnits_apply, Units.val_mk0]
+      simp only [Circle.toUnits_apply]
       exact continuous_subtype_val
     · show Continuous fun ζ : Circle => (((Circle.toUnits ζ)⁻¹ : ℂˣ) : ℂ)
-      simp only [Units.val_inv_eq_inv_val, Circle.toUnits_apply, Units.val_mk0]
+      simp only [Circle.toUnits_apply, Units.val_mk0]
       exact continuous_subtype_val.inv₀ fun ζ => Circle.coe_ne_zero ζ
   have hχc : Continuous fun ζ => ((χc ζ : ℂˣ) : ℂ) := hχ.comp htu
   obtain ⟨k, hk⟩ := l9_exists_circle_eq_zpow χc hχc

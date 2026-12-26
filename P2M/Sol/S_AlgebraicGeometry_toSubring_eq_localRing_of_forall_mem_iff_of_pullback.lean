@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_toSubring_eq_localRing_of_forall_mem_iff_of_pullback
 
 set_option autoImplicit false
@@ -156,7 +162,7 @@ theorem linearIndependent_pow_of_mem_maximalIdeal
   have hcomp : ((IsScalarTower.toAlgHom k A L).toLinearMap ∘ fun i : Fin n => t ^ (i : ℕ)) =
       fun i : Fin n => (t : L) ^ (i : ℕ) := by
     funext i
-    simp only [Function.comp_apply, AlgHom.toLinearMap_apply, map_pow]
+    simp only [Function.comp_apply, AlgHom.toLinearMap_apply]
     rfl
   rw [hcomp, Fintype.linearIndependent_iff]
   intro c hc
@@ -247,13 +253,13 @@ theorem one_tmul_eq_zero_of_sum_pow_tmul
   intro i
   have := congrArg (Algebra.TensorProduct.map (IsScalarTower.toAlgHom A₀ k S) (AlgHom.id A₀ R)) (hzero i)
   rw [Algebra.TensorProduct.map_tmul, map_zero, map_one] at this
-  simpa using this
+  exact this
 
 theorem coe_unit_inv {L : Type*} [Field L] (A : ValuationSubring L) (u : (↥A)ˣ) :
     ((↑(u⁻¹) : ↥A) : L) = ((u : ↥A) : L)⁻¹ := by
   apply eq_inv_of_mul_eq_one_left
   have := congrArg (fun z : ↥A => (z : L)) u.inv_mul
-  simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at this
+  simp only [OneMemClass.coe_one] at this
   exact this
 
 end AlgebraicGeometry.ValCentre
@@ -388,7 +394,7 @@ theorem solution
     change SemistableModel.baseToFunctionField toBase t =
       X.germToFunctionField W
         ((X.presheaf.map (homOfLE le_top).op) (toBase.appTop ((Scheme.ΓSpecIso (.of ↥A)).inv t)))
-    dsimp only [SemistableModel.baseToFunctionField, Scheme.germToFunctionField, RingHom.coe_comp,
+    dsimp only [SemistableModel.baseToFunctionField, RingHom.coe_comp,
       Function.comp_apply]
     rw [TopCat.Presheaf.germ_res_apply]
   have hφA : ∀ a : Γ(X₀, U), φ₀ (algebraMap Γ(X₀, U) X₀.functionField a) =

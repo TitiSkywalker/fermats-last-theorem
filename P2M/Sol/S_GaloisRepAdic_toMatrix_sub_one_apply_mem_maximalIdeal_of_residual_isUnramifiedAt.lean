@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import Definitions.Def_GaloisRep_LocalConditions
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_toMatrix_sub_one_apply_mem_maximalIdeal_of_residual_isUnramifiedAt
 
 set_option autoImplicit false
@@ -22,5 +28,5 @@ theorem solution
 
   rw [← IsLocalRing.residue_eq_zero_iff, map_sub, ← h3]
   have h4 : IsLocalRing.residue A ((1 : Matrix (Fin 2) (Fin 2) A) i j) = (1 : Matrix (Fin 2) (Fin 2) (IsLocalRing.ResidueField A)) i j := by
-    by_cases hij : i = j <;> simp [Matrix.one_apply, hij]
+    by_cases hij : i = j <;> simp [Matrix.one_apply]
   rw [h4, sub_self]

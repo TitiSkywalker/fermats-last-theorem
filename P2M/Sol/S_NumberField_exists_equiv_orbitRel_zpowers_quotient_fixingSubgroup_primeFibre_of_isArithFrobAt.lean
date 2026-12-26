@@ -1,13 +1,13 @@
-import Mathlib.NumberTheory.RamificationInertia.HilbertTheory
-import Mathlib.RingTheory.Frobenius
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
-import Mathlib.NumberTheory.NumberField.Basic
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import P2M.Util
+module
+public import Mathlib.NumberTheory.RamificationInertia.HilbertTheory
+public import Mathlib.RingTheory.Frobenius
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_equiv_orbitRel_zpowers_quotient_fixingSubgroup_primeFibre_of_isArithFrobAt
 
 set_option autoImplicit false

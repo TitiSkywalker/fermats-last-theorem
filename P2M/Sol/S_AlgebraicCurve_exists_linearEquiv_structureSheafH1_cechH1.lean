@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import Definitions.Def_AlgebraicCurve_PlacesOf
-import Theorems.Thm_AlgebraicCurve_eq_of_range_stalk_eq
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_adicValuation_le_one
-import Theorems.Thm_AlgebraicCurve_range_algebraMap_functionField_eq_iInf_of_isAffineOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+public import Definitions.Def_AlgebraicCurve_PlacesOf
+public import Theorems.Thm_AlgebraicCurve_eq_of_range_stalk_eq
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_adicValuation_le_one
+public import Theorems.Thm_AlgebraicCurve_range_algebraMap_functionField_eq_iInf_of_isAffineOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_linearEquiv_structureSheafH1_cechH1
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint
@@ -73,7 +78,7 @@ theorem germToFunctionField_algebraMap (U : C.Opens) [Nonempty U] (r : K) :
     (C.germToFunctionField U).hom ((Scheme.TwoAffineOpenCover.algebraOfHom c U).algebraMap r)
       = baseToFunctionField c r := by
   rw [Scheme.TwoAffineOpenCover.algebraMap_algebraOfHom]
-  simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply]
+  simp only [RingHom.coe_comp, Function.comp_apply]
   change (c.appLE ⊤ U le_top ≫ C.germToFunctionField U).hom _
     = (c.appTop ≫ C.presheaf.germ ⊤ (genericPoint C) trivial).hom _
   congr 2
@@ -115,7 +120,7 @@ theorem range_germ_eq_lSpaceOn (U : C.Opens) [Nonempty U]
   have h1 : f ∈ Set.range (germLinear c U) ↔ f ∈ (C.germToFunctionField U).hom.range := by
     simp only [Set.mem_range, RingHom.mem_range, germLinear_apply]
   rw [h1, hsec, SetLike.mem_coe, mem_lSpaceOn_iff]
-  simp only [Subring.mem_iInf, Finsupp.coe_zero, Pi.zero_apply, WithZero.exp_zero]
+  simp only [Subring.mem_iInf, Pi.zero_apply, WithZero.exp_zero]
   refine forall₂_congr fun v _ => ?_
   exact (Place.mem_iff_adicValuation_le_one v)
 

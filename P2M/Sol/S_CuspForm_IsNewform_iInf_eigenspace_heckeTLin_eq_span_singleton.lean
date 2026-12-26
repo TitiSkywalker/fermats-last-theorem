@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Theorems.Thm_CuspForm_heckeTLin_comm
-import Theorems.Thm_CuspForm_span_rescaleLin_isNewform_eq_top
-import Theorems.Thm_CuspForm_heckeTLin_rescaleLin
-import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
-import Theorems.Thm_CuspForm_IsNewform_level_eq_and_qCoeff_eq_of_forall_qCoeff_eq
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_eq_of_forall_prime_qCoeff_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Theorems.Thm_CuspForm_heckeTLin_comm
+public import Theorems.Thm_CuspForm_span_rescaleLin_isNewform_eq_top
+public import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
+public import Theorems.Thm_CuspForm_IsNewform_level_eq_and_qCoeff_eq_of_forall_qCoeff_eq
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_eq_of_forall_prime_qCoeff_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_iInf_eigenspace_heckeTLin_eq_span_singleton
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero CuspForm.coe_traceLin_apply ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply FreyPackage.ModMCarrier.coe_levelInclusionLin FreyPackage.ModMCarrier.atkinLehnerDatumOfPrimeNotDvd_R FreyPackage.ModMCarrier.latticeRed.mk_eq_tmul CuspForm.coe_heckeULowerLin_apply
@@ -37,7 +41,7 @@ def Esp (μ : I M S → ℂ) : Submodule ℂ (CuspForm (CongruenceSubgroup.Gamma
 
 theorem mem_Esp {μ : I M S → ℂ} {f : CuspForm (CongruenceSubgroup.Gamma0 M) 2} :
     f ∈ Esp S μ ↔ ∀ ℓ, T S ℓ f = μ ℓ • f := by
-  simp [Esp, Submodule.mem_iInf]
+  simp [Esp]
 
 theorem iSupIndep_Esp : iSupIndep (fun μ : I M S → ℂ => Esp S μ) := by
   have h := Module.End.independent_iInf_maxGenEigenspace_of_forall_mapsTo (T (M := M) S)
@@ -53,7 +57,7 @@ theorem span_𝓑 : Submodule.span ℂ (𝓑 (M := M)) = ⊤ :=
   CuspForm.span_rescaleLin_isNewform_eq_top M
 
 theorem neZero_of_mul_dvd {R d : ℕ} (hdRM : d * R ∣ M) : NeZero R :=
-  ⟨by rintro rfl; exact NeZero.ne M (Nat.eq_zero_of_zero_dvd (by simpa using hdRM))⟩
+  ⟨by rintro rfl; exact NeZero.ne M (Nat.eq_zero_of_zero_dvd (hdRM))⟩
 
 theorem rescale_mem_Esp {R d : ℕ} (hdRM : d * R ∣ M)
     (g' : CuspForm (CongruenceSubgroup.Gamma0 R) 2) (hg' : CuspForm.IsNewform g') :

@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_NumberField_SUnitsModule
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_RelationModule
-import Definitions.Def_GroupCohomology_GlobalBridge
-import P2M.Util
-import P2M.Sol.S_NumberField_SUnits_exists_isGlobalBridge2_apply_eq_continuousH2Spi_of_forall_mul_eq
+module
+public import Mathlib
+public import Definitions.Def_NumberField_SUnitsModule
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_RelationModule
+public import Definitions.Def_GroupCohomology_GlobalBridge
+public import P2M.Util
+public import P2M.Sol.S_NumberField_SUnits_exists_isGlobalBridge2_apply_eq_continuousH2Spi_of_forall_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] Rep.coe_invariantsMap_apply Rep.tateH0Map_mk Rep.coe_tateHneg1Map_apply Representation.coe_normToInvariants_apply Representation.normBar_mk groupCohomology.unitsInflate₁_apply groupCohomology.unitsInflate₂_apply
 set_option autoImplicit false
 open CategoryTheory groupCohomology NumberField IsDedekindDomain ExtCitation

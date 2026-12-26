@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_TensorProduct_injective_map_fixedPoints_val_and_range_eq_of_flat
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem solution
   let diag : A →ₐ[B] (G → A) := Pi.algHom B (fun _ : G => A) (fun _ => AlgHom.id B A)
   have heq : FixedPoints.subalgebra B A G = AlgHom.equalizer act diag := by
     ext a
-    simp only [AlgHom.mem_equalizer, act, diag, Pi.algHom_apply, MulSemiringAction.toAlgHom_apply,
+    simp only [AlgHom.mem_equalizer, act, diag, MulSemiringAction.toAlgHom_apply,
       AlgHom.id_apply, funext_iff]
     rfl
   rw [heq]
@@ -42,7 +48,7 @@ theorem solution
     intro x g
     induction x using TensorProduct.induction_on with
     | zero => simp
-    | tmul t a => simp [p, diag, Algebra.TensorProduct.piRight_tmul]
+    | tmul t a => simp [p, diag]
     | add x y hx hy => simp only [map_add, Pi.add_apply, hx, hy]
   have key : ∀ x : T ⊗[B] A,
       x ∈ AlgHom.equalizer (Algebra.TensorProduct.map (AlgHom.id T T) act)
@@ -56,7 +62,7 @@ theorem solution
     rw [hfac, hfac] at hxy
     exact e.injective (Subtype.ext hxy)
   · ext z
-    simp only [Set.mem_range, Set.mem_setOf_eq]
+    simp only [Set.mem_setOf_eq]
     constructor
     · rintro ⟨x, rfl⟩
       rw [hfac]

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_Hopf_convPow_apply_mul_eq_sum_of_apply_mul_eq
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem sum_counit_right_smul_left {a : A} {ι : Type*} (𝓡 : Coalgebra.Repr R
     ∑ i ∈ 𝓡.index, counit (R := R) (𝓡.right i) • 𝓡.left i = a := by
   have h := congrArg (TensorProduct.rid R A) (sum_tmul_counit_eq (R := R) 𝓡)
   rw [map_sum] at h
-  simpa [TensorProduct.rid_tmul] using h
+  simpa using h
 
 theorem sum_sum_sum_comm {ι κ μ : Type*} (s : Finset ι) (t : Finset κ) (u : Finset μ)
     (F : ι → κ → μ → Λ) :

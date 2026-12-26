@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearIndependent_map_of_finrank_le_relfinrank_closure
 
 set_option autoImplicit false
@@ -120,7 +126,7 @@ theorem solution
 
   have hV_eq : V = (extendScalars hLL).toSubalgebra.toSubmodule := by
     ext ω
-    simp only [Subalgebra.mem_toSubmodule, IntermediateField.mem_toSubalgebra, mem_extendScalars]
+    simp only [Subalgebra.mem_toSubmodule, IntermediateField.mem_toSubalgebra]
     exact ⟨hV_le_Lc' ω, fun h => hLc'_le_V h⟩
   have hfinV : Module.finrank Lc V = Module.finrank Lc (extendScalars hLL) := by
     rw [hV_eq, Subalgebra.finrank_toSubmodule]
@@ -253,6 +259,6 @@ theorem solution
     (linearIndependent_algebraMap_comp_iff (S := C)).mpr hΛ
   have hrelC : ∑ i, c i • (algebraMap k C ∘ Λ i) = 0 := by
     funext q
-    simp only [Finset.sum_apply, Pi.smul_apply, Function.comp_apply, smul_eq_mul, Pi.zero_apply]
+    simp only [Finset.sum_apply, Function.comp_apply, smul_eq_mul, Pi.zero_apply]
     exact hμ q.1 q.2
   exact (Fintype.linearIndependent_iff.mp hΛC) c hrelC

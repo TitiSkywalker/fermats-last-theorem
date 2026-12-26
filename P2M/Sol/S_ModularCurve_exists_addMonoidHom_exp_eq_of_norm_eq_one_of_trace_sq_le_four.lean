@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodLattice
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_ModularCurve_GenusNumerics
-import Definitions.Def_ModularCurve_CuspSpace
-import Theorems.Thm_ModularCurve_six_mul_card_add_le_index_of_linearIndependent_of_trace_sq_le_four
-import Theorems.Thm_ModularCurve_natCard_fixedPoints_S_cosets_Gamma0_eq_nuTwo
-import Theorems.Thm_ModularCurve_natCard_fixedPoints_ST_cosets_Gamma0_eq_nuThree
-import Theorems.Thm_ModularCurve_Gamma0_index
-import Theorems.Thm_ModularCurve_CuspSpace_card_cuspSpace_eq_cuspCount
-import Theorems.Thm_CuspForm_genusFormula_le_finrank_gamma0_weight_two
-import Theorems.Thm_ModularCurve_exists_isParabolicHom_apply_eq_period
-import Theorems.Thm_ModularCurve_eq_zero_of_forall_re_period_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Definitions.Def_ModularCurve_CuspSpace
+public import Theorems.Thm_ModularCurve_six_mul_card_add_le_index_of_linearIndependent_of_trace_sq_le_four
+public import Theorems.Thm_ModularCurve_natCard_fixedPoints_S_cosets_Gamma0_eq_nuTwo
+public import Theorems.Thm_ModularCurve_natCard_fixedPoints_ST_cosets_Gamma0_eq_nuThree
+public import Theorems.Thm_ModularCurve_Gamma0_index
+public import Theorems.Thm_ModularCurve_CuspSpace_card_cuspSpace_eq_cuspCount
+public import Theorems.Thm_CuspForm_genusFormula_le_finrank_gamma0_weight_two
+public import Theorems.Thm_ModularCurve_exists_isParabolicHom_apply_eq_period
+public import Theorems.Thm_ModularCurve_eq_zero_of_forall_re_period_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_addMonoidHom_exp_eq_of_norm_eq_one_of_trace_sq_le_four
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve
 attribute [-instance] ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue
@@ -38,9 +43,9 @@ theorem mul_self_eq_trace_smul_sub_one (M : Matrix (Fin 2) (Fin 2) ℤ) (hdet : 
     Matrix.trace_fin_two, smul_eq_mul]
   fin_cases i <;> fin_cases j
   · simp; linear_combination (-1 : ℤ) * hdet
-  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, ne_eq, zero_ne_one, not_false_eq_true,
+  · simp only [Fin.zero_eta, Fin.mk_one, ne_eq, zero_ne_one, not_false_eq_true,
       Matrix.one_apply_ne, sub_zero]; ring
-  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, ne_eq, one_ne_zero, not_false_eq_true,
+  · simp only [Fin.zero_eta, Fin.mk_one, ne_eq, one_ne_zero, not_false_eq_true,
       Matrix.one_apply_ne, sub_zero]; ring
   · simp; linear_combination (-1 : ℤ) * hdet
 
@@ -55,7 +60,7 @@ theorem pow_twelve_eq_one (γ : SL(2, ℤ)) (h : (γ : Matrix (Fin 2) (Fin 2) �
   set M := (γ : Matrix (Fin 2) (Fin 2) ℤ)
   interval_cases t
   · have h3 : M ^ 3 = 1 := by
-      rw [pow_succ, sq, hM]; simp only [neg_smul, one_smul, Int.reduceNeg]
+      rw [pow_succ, sq, hM]; simp only [neg_smul, one_smul]
       rw [sub_mul, neg_mul, hM]; simp
     rw [show (12 : ℕ) = 3 * 4 from rfl, pow_mul, h3, one_pow]
   · have h4 : M ^ 2 = -1 := by rw [sq, hM]; simp
@@ -146,7 +151,7 @@ theorem hom_ext_of_basis {A : Type*} [AddCommGroup A] (ψ₁ ψ₂ : Q N →+ A)
   have hfree : ψ₁.comp (eqv.symm.toAddMonoidHom.comp (AddMonoidHom.inl _ _)) =
       ψ₂.comp (eqv.symm.toAddMonoidHom.comp (AddMonoidHom.inl _ _)) := by
     refine Finsupp.addHom_ext' fun j => AddMonoidHom.ext_int ?_
-    simpa using hb j
+    exact hb j
   refine AddMonoidHom.ext fun q => ?_
   obtain ⟨⟨v, t⟩, rfl⟩ := eqv.symm.surjective q
   have hsplit : ((v, t) : (Fin n →₀ ℤ) × DirectSum ι (fun i => ZMod (p i ^ e i))) =
@@ -163,7 +168,7 @@ theorem realChar_eq_zero (hp : ∀ i, (p i).Prime) (ψ : Q N →+ ℝ)
   haveI : ∀ i, NeZero (p i ^ e i) := fun i => ⟨pow_ne_zero _ (hp i).ne_zero⟩
   haveI : Finite (DirectSum ι fun i => ZMod (p i ^ e i)) :=
     Finite.of_equiv _ DFinsupp.equivFunOnFintype.symm
-  refine hom_ext_of_basis eqv ψ 0 (by simpa using hψ) fun t => ?_
+  refine hom_ext_of_basis eqv ψ 0 (hψ) fun t => ?_
   obtain ⟨m, hm, hmt⟩ := (isOfFinAddOrder_of_finite t).exists_nsmul_eq_zero
   rw [AddMonoidHom.zero_apply]
   refine apply_eq_zero_of_nsmul_eq_zero _ hm.ne' ?_
@@ -206,7 +211,7 @@ theorem card_succ_le_two_mul_genusFormula (i₀ : ι) (hp : (p i₀).Prime) (he 
     simp [Φ, Φs, crd, hg₀]
   have vnn : Φ none g₀ = 1 := by
     have htc : tcrd (piA N g₀) = 1 := by
-      simp [tcrd, hg₀, ← DirectSum.apply_eq_component, DirectSum.of_eq_same]
+      simp [tcrd, hg₀, ← DirectSum.apply_eq_component]
     show (ZMod.castHom (dvd_pow_self (p i₀) he) (ZMod (p i₀))) (tcrd (piA N g₀)) = 1
     rw [htc, map_one]
   have hli : LinearIndependent (ZMod (p i₀)) Φ := by
@@ -217,7 +222,7 @@ theorem card_succ_le_two_mul_genusFormula (i₀ : ι) (hp : (p i₀).Prime) (he 
     have hnone : c none = 0 := by simpa [Fintype.sum_option, vnn, vsn] using hev g₀
     rintro (_ | j)
     · exact hnone
-    · simpa [Fintype.sum_option, vns, vss] using hev (g j)
+    · simpa [vns, vss] using hev (g j)
   have hE := ModularCurve.six_mul_card_add_le_index_of_linearIndependent_of_trace_sq_le_four N
     (ZMod (p i₀)) Φ hli hΦ
   rw [Fintype.card_option, Fintype.card_fin,

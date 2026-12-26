@@ -1,15 +1,19 @@
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Data.Rat.Lemmas
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import Theorems.Thm_ModularCurve_FifteenA1_coords_of_equation
-import Theorems.Thm_ModularCurve_psiFifteen_birational_identity
-import P2M.Util
+module
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Algebra.Rat
+public import Theorems.Thm_ModularCurve_FifteenA1_coords_of_equation
+public import Theorems.Thm_ModularCurve_psiFifteen_birational_identity
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_fifteenIsogenyJ_of_hauptmodul_memberships
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] ModularCurve.FifteenA1.deltaPair_zero ModularCurve.FifteenA1.shortW_a₄ ModularCurve.FifteenA1.shortW_a₁ ModularCurve.FifteenA1.shortW_a₂ ModularCurve.FifteenA1.shortW_a₆ ModularCurve.FifteenA1.shortW_a₃ compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -116,7 +120,7 @@ theorem not_seven_dvd_num_den (q : ℚ) (ha : ((q.num : ℤ) : ZMod 7) = 0)
     (hb : (((q.den : ℕ) : ℤ) : ZMod 7) = 0) : False := by
   have ha' : (7 : ℤ) ∣ q.num := (ZMod.intCast_zmod_eq_zero_iff_dvd _ 7).mp ha
   have hb' : (7 : ℤ) ∣ (q.den : ℤ) := (ZMod.intCast_zmod_eq_zero_iff_dvd _ 7).mp hb
-  have ha'' : (7 : ℕ) ∣ q.num.natAbs := by simpa using Int.natAbs_dvd_natAbs.mpr ha'
+  have ha'' : (7 : ℕ) ∣ q.num.natAbs := Int.natAbs_dvd_natAbs.mpr ha'
   have hb'' : (7 : ℕ) ∣ q.den := by exact_mod_cast hb'
   have hg : (7 : ℕ) ∣ Nat.gcd q.num.natAbs q.den := Nat.dvd_gcd ha'' hb''
   rw [Nat.Coprime.gcd_eq_one q.reduced] at hg

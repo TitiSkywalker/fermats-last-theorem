@@ -1,8 +1,14 @@
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Analysis.Complex.Basic
-import P2M.Util
-import P2M.Sol.S_Matrix_UnitaryGroup_exists_polynomial_eq_of_continuous_of_rightFinite
+module
+public import Mathlib.LinearAlgebra.UnitaryGroup
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Analysis.Complex.Basic
+public import P2M.Util
+public import P2M.Sol.S_Matrix_UnitaryGroup_exists_polynomial_eq_of_continuous_of_rightFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Matrix.UnitaryGroup.exists_polynomial_eq_of_continuous_of_rightFinite
     (Φ : ↥(Matrix.unitaryGroup (Fin 2) ℂ) → ℂ) (hc : Continuous Φ)

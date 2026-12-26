@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_twistedCentralizer_eq_scalar_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_twistedCentralizer_eq_scalar_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_det_mem_range_and_isOpen_isCompact_detUnits_twistedCentralizer_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -306,7 +311,7 @@ theorem exists_det_eq_map (h2 : Module.finrank K L = 2) (hgen : ∀ τ : L ≃�
       zero_ne_one ((includeRight_injective K L F) h)⟩⟩
     exact not_isUnit_zero hu
   refine ⟨Units.mk0 a ha0, Units.ext ?_⟩
-  simp only [Matrix.GeneralLinearGroup.val_det_apply, Units.coe_map, MonoidHom.coe_coe, RingHom.coe_coe,
+  simp only [Matrix.GeneralLinearGroup.val_det_apply, MonoidHom.coe_coe, RingHom.coe_coe,
     Units.val_mk0]
   exact ha
 
@@ -329,7 +334,7 @@ theorem det_coe_glScalar (F₀ : Type) [CommRing F₀] (e : F₀ˣ) :
   have h : ((Matrix.GeneralLinearGroup.scalar (Fin 2) e : GL (Fin 2) F₀) : Matrix (Fin 2) (Fin 2) F₀) =
       Matrix.diagonal fun _ => (e : F₀) := by
     ext i j
-    simp [Matrix.GeneralLinearGroup.scalar, Matrix.scalar_apply]
+    simp [Matrix.scalar_apply]
   rw [h, Matrix.det_diagonal, Fin.prod_univ_two, pow_two]
 
 set_option maxHeartbeats 6400000 in
@@ -478,7 +483,7 @@ theorem main
       apply includeRight_injective K L (v.adicCompletion K)
       have ht' := congrArg (fun u : (L ⊗[K] v.adicCompletion K)ˣ => (u : L ⊗[K] v.adicCompletion K)) hst
       have hk' := congrArg (fun u : (L ⊗[K] v.adicCompletion K)ˣ => (u : L ⊗[K] v.adicCompletion K)) hsk
-      simp only [Matrix.GeneralLinearGroup.val_det_apply, Units.coe_map, MonoidHom.coe_coe] at ht' hk'
+      simp only [Matrix.GeneralLinearGroup.val_det_apply, MonoidHom.coe_coe] at ht' hk'
       have hk'' : ((k : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K))).det =
           Algebra.TensorProduct.includeRight (sk : v.adicCompletion K) := hk'
       have ht'' : (((t : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K))).det =

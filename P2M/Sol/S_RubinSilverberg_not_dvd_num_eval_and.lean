@@ -1,14 +1,13 @@
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RubinSilverberg_not_dvd_num_eval_and
 
 namespace RubinSilverberg
@@ -54,7 +53,7 @@ theorem natDegree_kleinH_X_le [Nontrivial R] : (kleinH (X : R[X])).natDegree ≤
 
 theorem coeff_kleinH_X [Nontrivial R] : (kleinH (X : R[X])).coeff 20 = 1 := by
   unfold kleinH
-  simp [coeff_X_pow, coeff_one, ← C_ofNat, coeff_C_mul]
+  simp [coeff_X_pow, coeff_one, coeff_C_mul]
 
 theorem natDegree_kleinV_X_le [Nontrivial R] : (kleinV (X : R[X])).natDegree ≤ 11 := by
   unfold kleinV
@@ -198,7 +197,7 @@ theorem eval_polyB (b u₀ l t : K) : (polyB b u₀ l).eval t = rsFamilyB b u₀
 theorem map_polyA {L : Type*} [Field L] (f : K →+* L) (a u₀ l : K) :
     (polyA a u₀ l).map f = polyA (f a) (f u₀) (f l) := by
   rw [polyA, polyA, Polynomial.map_mul, map_C, ← coe_mapRingHom, map_kleinHHom]
-  simp [map_rsBeta, map_rsGamma, map_div₀, map_kleinH]
+  simp [map_rsBeta, map_rsGamma, map_kleinH]
 
 theorem map_polyB {L : Type*} [Field L] (f : K →+* L) (b u₀ l : K) :
     (polyB b u₀ l).map f = polyB (f b) (f u₀) (f l) := by
@@ -404,7 +403,7 @@ theorem val_u_le_one : v.valuation F u ≤ 1 := by
   set D : F := 4 * (a : F) ^ 3 + 27 * (b : F) ^ 2 with hD
   have hwD : w D = 1 := by
     have := (Val.valuation_intCast_eq_one_iff v hv (4 * a ^ 3 + 27 * b ^ 2)).mpr hpD
-    simpa [hD] using this
+    simpa using this
   have hwa : w (a : F) = 1 := (Val.valuation_intCast_eq_one_iff v hv a).mpr hpa
   set P : F[X] := C D * kleinH X ^ 3 + C (6912 * (a : F) ^ 3) * kleinV X ^ 5 with hP
 
@@ -425,7 +424,7 @@ theorem val_u_le_one : v.valuation F u ≤ 1 := by
   have hPS : P ∈ S := by
     refine S.add_mem (S.mul_mem (hCS _ hwD.le) (S.pow_mem hHS 3)) (S.mul_mem (hCS _ ?_) (S.pow_mem hVS 5))
     rw [map_mul, map_pow, hwa, one_pow, mul_one]
-    have h6912 : w (6912 : F) = 1 := by simpa using val_natCast_eq_one v hv hp hp30 (c := 6912) 8 (by norm_num)
+    have h6912 : w (6912 : F) = 1 := val_natCast_eq_one v hv hp hp30 (c := 6912) 8 (by norm_num)
     exact h6912.le
   have hcoeff : ∀ i, w (P.coeff i) ≤ 1 := (Val.coeff_le_one_iff_mem_lifts w P).mpr hPS
 
@@ -492,7 +491,7 @@ theorem val_units :
       rw [hH1, one_pow] at h35
       exact (pow_lt_one₀ zero_le' hVlt (by norm_num)).ne h35.symm
     have hbez := congrArg w (bezout_HV u)
-    have h3125 : w (3125 : F) = 1 := by simpa using val_natCast_eq_one v hv hp hp30 (c := 3125) 5 (by norm_num)
+    have h3125 : w (3125 : F) = 1 := val_natCast_eq_one v hv hp hp30 (c := 3125) 5 (by norm_num)
     rw [h3125] at hbez
     have hlt : w (bezHVa u * kleinH u + bezHVb u * kleinV u) < 1 := by
       apply Valuation.map_add_lt
@@ -509,8 +508,7 @@ theorem val_units :
 
   have hT1 : w (kleinT u) = 1 := by
     have heq := congrArg w h₀.kleinT_sq_mul
-    have h46656 : w (46656 : F) = 1 := by
-      simpa using val_natCast_eq_one v hv hp hp30 (c := 46656) 6 (by norm_num)
+    have h46656 : w (46656 : F) = 1 := val_natCast_eq_one v hv hp hp30 (c := 46656) 6 (by norm_num)
     rw [map_mul, map_pow, hwD, mul_one, map_mul, map_mul, map_pow, map_pow, hwb, hV1, one_pow, one_pow,
       mul_one, mul_one, h46656] at heq
     by_contra hne
@@ -532,7 +530,7 @@ theorem val_datum :
   have hu := val_u_le_one v hv hp hp30 hpa hpD h₀
   obtain ⟨hH1, -, hT1, hu1, hF1⟩ := val_units v hv hp hp30 hpa hpb hpD h₀
   have h144 : w (144 : F) = 1 := by
-    have := val_natCast_eq_one v hv hp hp30 (c := 144) 4 (by norm_num); simpa using this
+    have := val_natCast_eq_one v hv hp hp30 (c := 144) 4 (by norm_num); exact this
   have hden₁ : w (144 * u ^ 4 * kleinF u ^ 4) = 1 := by
     rw [map_mul, map_mul, map_pow, map_pow, h144, hu1, hF1, one_pow, one_mul, one_mul]
   have hden₂ : w (144 * kleinF u ^ 4) = 1 := by
@@ -649,8 +647,7 @@ theorem not_val_lt_one_and (t₀ : ℤ) :
       rw [kleinTHom_eq_pow_mul n₀ d₀ hd0, map_mul, map_pow, hdeq, one_pow, one_mul] at hTlt
       exact hTlt
     have hbez := congrArg w (bezout_HT u₁)
-    have hbig : w (1406250000 : F) = 1 := by
-      simpa using val_natCast_eq_one v hv hp hp30 (c := 1406250000) 10 (by norm_num)
+    have hbig : w (1406250000 : F) = 1 := val_natCast_eq_one v hv hp hp30 (c := 1406250000) 10 (by norm_num)
     rw [hbig] at hbez
     have hlt : w (bezHTa u₁ * kleinH u₁ + bezHTb u₁ * kleinT u₁) < 1 := by
       apply Valuation.map_add_lt
@@ -690,7 +687,7 @@ private theorem _root_.RubinSilverberg.IsKleinDatum.isIntegral {a b : ℤ} {u₀
     rw [hP, map_add, map_mul, map_mul, aeval_C, aeval_C, map_pow, map_pow, ← AlgHom.coe_toRingHom,
       map_kleinH, map_kleinV, AlgHom.coe_toRingHom, aeval_X]
     have := h₀.1
-    simp only [hDdef, map_add, map_mul, map_pow, map_ofNat, eq_ratCast, Rat.cast_intCast]
+    simp only [hDdef, map_add, map_mul, map_pow, eq_ratCast, Rat.cast_intCast]
     linear_combination this
   exact IsAlgebraic.isIntegral (K := ℚ) ⟨P, hP0, heval⟩
 

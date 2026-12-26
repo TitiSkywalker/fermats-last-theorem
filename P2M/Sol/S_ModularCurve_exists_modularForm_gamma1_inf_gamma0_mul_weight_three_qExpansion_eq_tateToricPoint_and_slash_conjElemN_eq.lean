@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Theorems.Thm_EisensteinSeries_exists_modularForm_gamma_apply_eq_tsum_eisSummand
-import Theorems.Thm_EisensteinSeries_qExpansion_coeff_of_apply_eq_tsum_eisSummand
-import Theorems.Thm_EisensteinSeries_qExpansion_coeff_zero_of_apply_eq_tsum_eisSummand
-import Theorems.Thm_Complex_tsum_one_div_add_int_pow_three
-import Theorems.Thm_ModularCurve_ofPowerSeries_qExpansion_natCast_eq_qExpand_of_one_mem_strictPeriods
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Theorems.Thm_EisensteinSeries_exists_modularForm_gamma_apply_eq_tsum_eisSummand
+public import Theorems.Thm_EisensteinSeries_qExpansion_coeff_of_apply_eq_tsum_eisSummand
+public import Theorems.Thm_EisensteinSeries_qExpansion_coeff_zero_of_apply_eq_tsum_eisSummand
+public import Theorems.Thm_Complex_tsum_one_div_add_int_pow_three
+public import Theorems.Thm_ModularCurve_ofPowerSeries_qExpansion_natCast_eq_qExpand_of_one_mem_strictPeriods
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_modularForm_gamma1_inf_gamma0_mul_weight_three_qExpansion_eq_tateToricPoint_and_slash_conjElemN_eq
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ scoped instance (N n : ℕ) [NeZero N] [NeZero n] : (levelGroup N n).FiniteIndex
 theorem T_mem_levelGroup (N n : ℕ) : ModularGroup.T ∈ levelGroup N n := by
   refine ⟨?_, ?_⟩
   · simp [Gamma1_mem, ModularGroup.T]
-  · simp [Gamma0_mem, ModularGroup.T]
+  · simp [ModularGroup.T]
 
 def diagInt (N : ℕ) : Matrix (Fin 2) (Fin 2) ℤ := !![(N : ℤ), 0; 0, 1]
 
@@ -300,7 +305,7 @@ theorem heckeDiag_mul_conjElemN (ρ : SL(2, ℤ)) :
   rw [Units.val_mul, Units.val_mul, val_heckeDiagMatrix hN]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, ModularCurve.FullLevel.conjElemN, mul_comm] <;> field_simp
+    simp [Matrix.mul_apply, Fin.sum_univ_two, ModularCurve.FullLevel.conjElemN] <;> field_simp
 
 theorem σ_conjElemN (ρ : SL(2, ℤ)) (z : ℂ) : UpperHalfPlane.σ (ModularCurve.FullLevel.conjElemN N ρ) z = z := by
   have hdet : ((ModularCurve.FullLevel.conjElemN N ρ).det : ℝ) = 1 := by

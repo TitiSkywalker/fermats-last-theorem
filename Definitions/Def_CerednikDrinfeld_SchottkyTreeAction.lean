@@ -1,5 +1,10 @@
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Mathlib.Algebra.Group.Action.Faithful
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -113,13 +118,12 @@ theorem walkCycle_cons {u v w : W} (h : 𝒯.Adj u v) (p : 𝒯.Walk v w) (e : E
 
 theorem walkCycle_append {u v w : W} (p : 𝒯.Walk u v) (q : 𝒯.Walk v w) :
     walkCycle 𝒯 orb (p.append q) = walkCycle 𝒯 orb p + walkCycle 𝒯 orb q := by
-  funext e; simp [walkCycle, SimpleGraph.Walk.darts_append, List.sum_append]
+  funext e; simp [walkCycle, SimpleGraph.Walk.darts_append]
 
 theorem walkCycle_reverse {u v : W} (p : 𝒯.Walk u v) :
     walkCycle 𝒯 orb p.reverse = -walkCycle 𝒯 orb p := by
   funext e
-  simp only [walkCycle, SimpleGraph.Walk.darts_reverse, List.map_reverse, List.sum_reverse, List.map_map,
-    Pi.neg_apply]
+  simp only [walkCycle, SimpleGraph.Walk.darts_reverse, List.map_reverse, List.sum_reverse, Pi.neg_apply]
   induction p.darts with
   | nil => simp
   | cons d l ih => simp only [List.map_cons, List.sum_cons, Function.comp_apply, ih, dartIndex_symm]; ring

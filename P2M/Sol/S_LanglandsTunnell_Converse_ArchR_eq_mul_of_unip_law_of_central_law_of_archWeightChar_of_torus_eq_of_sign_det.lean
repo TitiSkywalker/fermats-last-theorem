@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchR_eq_mul_of_unip_law_of_central_law_of_archWeightChar_of_torus_eq_of_sign_det
 
 set_option autoImplicit false
@@ -20,7 +24,7 @@ open LanglandsTunnell LanglandsTunnell.RealArchParam LanglandsTunnell.Converse A
 def rot (p q : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![p, q; -q, p]
 
 theorem det_rot (p q : ℝ) (h : p ^ 2 + q ^ 2 = 1) : (rot p q).det = 1 := by
-  rw [rot, Matrix.det_fin_two_of]; nlinarith [h]
+  rw [rot, Matrix.det_fin_two_of]; linarith [h]
 
 def rotGL (p q : ℝ) (h : p ^ 2 + q ^ 2 = 1) : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero (rot p q) (by rw [det_rot p q h]; exact one_ne_zero)
@@ -31,7 +35,7 @@ theorem rotGL_mem (p q : ℝ) (h : p ^ 2 + q ^ 2 = 1) : rotGL p q h ∈ rowIsome
   refine (mem_rowIsometrySubgroup₀_iff ℝ).mpr ⟨by rw [coe_rotGL, det_rot p q h], ?_, ?_⟩
   · rw [coe_rotGL, det_rot p q h, norm_one]
   · intro x y
-    simp only [coe_rotGL, rot, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [coe_rotGL, rot, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     nlinarith [h]
 
@@ -85,7 +89,7 @@ theorem main (A B : Matrix (Fin 2) (Fin 2) ℝ → ℂ) (k : ℤ) (e z : ℂ)
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp only [rot, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue]
+        Matrix.cons_val_one, Matrix.empty_val', Fin.zero_eta, Fin.mk_one, Fin.isValue]
     · rw [ha', hb']; linear_combination (-(x 0 0)) * hpq
     · rw [ha', hb']; linear_combination (-(x 0 1)) * hpq
     · show x 1 0 = _
@@ -124,7 +128,7 @@ theorem main (A B : Matrix (Fin 2) (Fin 2) ℝ → ℂ) (k : ℤ) (e z : ℂ)
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp only [ArchR.unip, Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul, Matrix.of_apply,
-        Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
         Fin.zero_eta, Fin.mk_one, Fin.isValue]
     ·
       have : lam * (ε * Real.sqrt y) = a' := by

@@ -1,9 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_hasDerivAt_comp_archRealLift3_rotation_of_isArchSmooth3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_hasDerivAt_comp_archRealLift3_rotation_of_isArchSmooth3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_isotypicProjector_natural_of_orthFinite_of_derivStable
 
 set_option autoImplicit false
@@ -204,7 +208,7 @@ theorem rot_mem_Vspan {u : Fn} (hu : u ∈ X) {v : Fn} (hv : v ∈ Vspan u) (i j
     have : F t = (((t - 0)⁻¹ : ℝ) : ℂ) • ((fun g => v (g * WhittakerBlock.archRealLift3 (Matrix.of (rotArr j i t)))) -
         fun g => v (g * WhittakerBlock.archRealLift3 (Matrix.of (rotArr j i 0)))) := by
       funext g
-      simp only [F, Pi.smul_apply, Pi.sub_apply, Complex.real_smul, smul_eq_mul]
+      simp only [Pi.smul_apply, Pi.sub_apply, Complex.real_smul, smul_eq_mul]
       rfl
     rw [this]
     exact h3
@@ -555,7 +559,7 @@ theorem det_rotArr {c₁ c₂ : Fin 3} (hne : c₁ ≠ c₂) (s : ℝ) : (Matrix
   rcases fin3_cases c₁ with rfl | rfl | rfl <;> rcases fin3_cases c₂ with rfl | rfl | rfl <;>
     first
     | exact absurd rfl hne
-    | (simp [Matrix.det_fin_three, rotArr]; nlinarith [hsc])
+    | (simp [Matrix.det_fin_three, rotArr]; linarith [hsc])
 
 theorem det_mulA (o r : Fin 3 → Fin 3 → ℝ) :
     (Matrix.of (mulA o r)).det = (Matrix.of o).det * (Matrix.of r).det := by
@@ -618,7 +622,7 @@ theorem along_rot_eq (a : ℕ) (c : Fin 3 → Fin 3 → ℂ) (G : (Fin 3 → Fin
   funext s
   rw [hG _ (colOrth_mulA ho (colOrth_rotArr hpq s)), det_coe, det_mulA, det_rotArr hpq, mul_one]
   rcases hpqr with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;>
-  · simp only [mulA, rotArr, Fin.sum_univ_three, Fin.isValue, Fin.reduceEq, and_true, and_false, true_and, false_and,
+  · simp only [mulA, rotArr, Fin.sum_univ_three, Fin.isValue, Fin.reduceEq, and_true, and_false, false_and,
       if_true, if_false, and_self]
     push_cast
     ring
@@ -731,12 +735,12 @@ theorem Lx_Lx_eq (c₁ c₂ : Fin 3) (x : ↥X) :
       (-1 : ℂ) • (WhittakerBlock.archDeriv c₁ c₂ (x : Fn) - WhittakerBlock.archDeriv c₂ c₁ (x : Fn)) := by
     funext g
     show WhittakerBlock.archDeriv c₂ c₁ (x : Fn) g - WhittakerBlock.archDeriv c₁ c₂ (x : Fn) g = _
-    simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; ring
+    simp only [Pi.smul_apply, Pi.sub_apply]; ring
   have hsmul := (WhittakerBlock.isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate).2.2.1
   funext g
   show WhittakerBlock.archDeriv c₂ c₁ ((Lx hD c₁ c₂ x) : Fn) g - WhittakerBlock.archDeriv c₁ c₂ ((Lx hD c₁ c₂ x) : Fn) g = _
   rw [hL, hsmul, hsmul]
-  simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
+  simp only [Pi.smul_apply, Pi.sub_apply]
   ring
 
 end Transport

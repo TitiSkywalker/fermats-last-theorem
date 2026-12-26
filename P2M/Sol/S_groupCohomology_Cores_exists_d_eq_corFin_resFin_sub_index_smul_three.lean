@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_CorestrictionFin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_CorestrictionFin
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_Cores_exists_d_eq_corFin_resFin_sub_index_smul_three
 
 set_option autoImplicit false
@@ -69,7 +75,7 @@ lemma d23_apply (b : (Fin 2 → G) → A) (a c e : G) :
     ((inhomogeneousCochains A).d 2 3).hom b ![a, c, e]
       = A.ρ a (b ![c, e]) - b ![a * c, e] + b ![a, c * e] - b ![a, c] := by
   rw [inhomogeneousCochains.d_def, inhomogeneousCochains.d_hom_apply]
-  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero, Matrix.cons_val_zero, Fin.succ_zero_eq_one,
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Fin.succ_zero_eq_one,
     Fin.succ_one_eq_two]
   have e0 : (fun i : Fin 2 => (![a, c, e] : Fin 3 → G) i.succ) = ![c, e] := by
     funext i; fin_cases i <;> rfl
@@ -80,7 +86,7 @@ lemma d23_apply (b : (Fin 2 → G) → A) (a c e : G) :
   have e3 : Fin.contractNth (2 : Fin 3) (· * ·) (![a, c, e] : Fin 3 → G) = ![a, c] := by
     funext i; fin_cases i <;> simp [Fin.contractNth]
   rw [e0, e1, e2, e3]
-  simp only [Fin.val_zero, Fin.val_one, Fin.val_two, pow_succ, pow_zero, one_mul, mul_neg, mul_one, neg_neg,
+  simp only [Fin.val_zero, Fin.val_one, Fin.val_two, pow_succ, pow_zero, mul_neg, mul_one, neg_neg,
     neg_smul, one_smul]
   abel
 
@@ -88,7 +94,7 @@ lemma d34_apply (f : (Fin 3 → G) → A) (a c e r : G) :
     ((inhomogeneousCochains A).d 3 4).hom f ![a, c, e, r]
       = A.ρ a (f ![c, e, r]) - f ![a * c, e, r] + f ![a, c * e, r] - f ![a, c, e * r] + f ![a, c, e] := by
   rw [inhomogeneousCochains.d_def, inhomogeneousCochains.d_hom_apply]
-  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero, Matrix.cons_val_zero, Fin.succ_zero_eq_one,
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Fin.succ_zero_eq_one,
     Fin.succ_one_eq_two]
   have e0 : (fun i : Fin 3 => (![a, c, e, r] : Fin 4 → G) i.succ) = ![c, e, r] := by
     funext i; fin_cases i <;> rfl
@@ -104,7 +110,7 @@ lemma d34_apply (f : (Fin 3 → G) → A) (a c e r : G) :
   simp only [e33]
   rw [e0, e1, e2, e3, e4]
   simp only [Fin.val_zero, Fin.val_one, Fin.val_two, show ((3 : Fin 4) : ℕ) = 3 from rfl, pow_succ, pow_zero,
-    one_mul, mul_neg, mul_one, neg_neg, neg_smul, one_smul]
+    mul_neg, mul_one, neg_neg, neg_smul, one_smul]
   abel
 
 lemma core_identity (u : (Fin 3 → G) → A) (hu : ((inhomogeneousCochains A).d 3 4).hom u = 0)
@@ -148,7 +154,7 @@ lemma coe_lam_frame_mul (q : G ⧸ H) (g g' : G) :
   rw [← mul_assoc, τ.coe_lam_mul ((τ.σ q)⁻¹ * g) g', τ.qinv_σ_inv_mul]
 
 lemma hvec3_zero (q : G ⧸ H) (a c e : G) : (hvec τ q ![a, c, e] 0 : G) = τ.lam ((τ.σ q)⁻¹ * a) := by
-  rw [coe_hvec_eq]; simp [Fin.partialProd_zero]
+  rw [coe_hvec_eq]; simp
 lemma hvec3_one (q : G ⧸ H) (a c e : G) : (hvec τ q ![a, c, e] 1 : G) = τ.lam ((τ.σ (a⁻¹ • q))⁻¹ * c) := by
   rw [coe_hvec_eq]
   have : Fin.partialProd ![a, c, e] (Fin.castSucc 1) = a := by
@@ -201,7 +207,7 @@ theorem d_bFin3 (u : (Fin 3 → G) → A) (hu : ((inhomogeneousCochains A).d 3 4
     show A.ρ (τ.σ q) (A.ρ (τ.lam ((τ.σ q)⁻¹ * a) : G) (beta A τ u (a⁻¹ • q) c e)) = A.ρ a (A.ρ (τ.σ (a⁻¹ • q)) (beta A τ u (a⁻¹ • q) c e))
     rw [← Module.End.mul_apply, ← map_mul, ← τ.mul_σ q a, map_mul, Module.End.mul_apply]
   rw [hhead, hidx, ← Finset.sum_sub_distrib]
-  simp only [neg_sub_neg, sub_neg_eq_add, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib, ← Finset.sum_neg_distrib,
+  simp only [neg_sub_neg, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib, ← Finset.sum_neg_distrib,
     ← map_add, ← map_sub, ← map_neg]
   refine Finset.sum_congr rfl fun q _ => ?_
   congr 1
@@ -226,9 +232,9 @@ theorem d_bFin3 (u : (Fin 3 → G) → A) (hu : ((inhomogeneousCochains A).d 3 4
   have c1 : (a * c)⁻¹ • q = c⁻¹ • a⁻¹ • q := by rw [mul_inv_rev, mul_smul]
   have c2 : (c * e)⁻¹ • a⁻¹ • q = e⁻¹ • c⁻¹ • a⁻¹ • q := by rw [mul_inv_rev, mul_smul]
   have c3 : e⁻¹ • (a * c)⁻¹ • q = e⁻¹ • c⁻¹ • a⁻¹ • q := by rw [c1]
-  simp only [resFin, hv, beta, ← hx0, ← hx1, c1, c2, c3, ← hx2, ← hx3, e1, e2, ← hh0, ← hh1, ← hh2]
+  simp only [resFin, hv, beta, ← hx0, ← hx1, c1, c2, ← hx2, ← hx3, e1, e2, ← hh0, ← hh1, ← hh2]
   have key := core_identity A u hu x0 a c e x1 x2 x3 h0 h1 h2 r1 r2 r3
-  simp only [map_sub, map_add, map_neg] at key ⊢
+  simp only [map_sub, map_neg] at key ⊢
 
   linear_combination (norm := abel) -key
 
@@ -272,9 +278,9 @@ lemma beta_mul {U : Subgroup G} [U.Normal] (hUH : U ≤ H) (u : (Fin 3 → G) �
   have e3 : (![(τ.lam ((τ.σ q)⁻¹ * v) : G) * t0, (τ.lam ((τ.σ (v⁻¹ • q))⁻¹ * w) : G) * t1, (τ.σ (w⁻¹ • v⁻¹ • q))⁻¹] : Fin 3 → G)
       = ![(τ.lam ((τ.σ q)⁻¹ * v) : G), (τ.lam ((τ.σ (v⁻¹ • q))⁻¹ * w) : G), (τ.σ (w⁻¹ • v⁻¹ • q))⁻¹] * ![t0, t1, 1] := by
     rw [vec3_mul, mul_one]
-  rw [e1, e2, e3, hu _ _ (by intro i; fin_cases i <;> simp [ht0, ht1, hs0, hs1, U.one_mem]),
-    hu _ _ (by intro i; fin_cases i <;> simp [ht0, ht1, hs0, hs1, U.one_mem]),
-    hu _ _ (by intro i; fin_cases i <;> simp [ht0, ht1, hs0, hs1, U.one_mem])]
+  rw [e1, e2, e3, hu _ _ (by intro i; fin_cases i <;> simp [ht0, hs0, hs1, U.one_mem]),
+    hu _ _ (by intro i; fin_cases i <;> simp [ht0, ht1, hs1, U.one_mem]),
+    hu _ _ (by intro i; fin_cases i <;> simp [ht0, ht1, hs1, U.one_mem])]
 
 lemma isSlotInvariant_bFin3 (U : Subgroup G) [U.Normal] (hUH : U ≤ H) (u : (Fin 3 → G) → A)
     (hu : IsSlotInvariant U u) : IsSlotInvariant U (bFin3 A τ u) := by

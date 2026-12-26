@@ -1,10 +1,13 @@
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.RingTheory.SimpleModule.Basic
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
-import P2M.Util
-import P2M.Sol.S_RepresentationTheory_Admissible_exists_sum_translate_eq_of_linearIndependent
+module
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.RepresentationTheory.Basic
+public import P2M.Util
+public import P2M.Sol.S_RepresentationTheory_Admissible_exists_sum_translate_eq_of_linearIndependent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] FLT.SmoothAdmissibleSchurCommutant.mem_repStabilizer FLT.SmoothAdmissibleSchurCommutant.mem_fixedVectors
 
 theorem RepresentationTheory.Admissible.exists_sum_translate_eq_of_linearIndependent

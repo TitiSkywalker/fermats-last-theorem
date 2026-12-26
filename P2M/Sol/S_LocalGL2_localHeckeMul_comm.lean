@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_LocalLanglands_CartanDecomposition
-import Definitions.Def_LocalLanglands_HeckePair
-import Definitions.Def_LocalLanglands_GelfandInvolution
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LocalLanglands_CartanDecomposition
+public import Definitions.Def_LocalLanglands_HeckePair
+public import Definitions.Def_LocalLanglands_GelfandInvolution
+public import Definitions.Def_LocalLanglands_LocalHeckeInstance
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalGL2_localHeckeMul_comm
 
 open Matrix LocalGL2 HeckePair
@@ -56,7 +62,7 @@ private theorem cartanRel_of_corner_dvd {ϖ : R} (hϖ : Irreducible ϖ)
   have hL : IsUnit (!![1, 0; -γ, 1] : Matrix (Fin 2) (Fin 2) R) :=
     (Matrix.isUnit_iff_isUnit_det _).mpr (by simp [Matrix.det_fin_two_of])
   have hU : IsUnit (!![1, -β; 0, 1] : Matrix (Fin 2) (Fin 2) R) :=
-    (Matrix.isUnit_iff_isUnit_det _).mpr (by simp [Matrix.det_fin_two_of])
+    (Matrix.isUnit_iff_isUnit_det _).mpr (by simp)
   set d : R := g 1 1 - γ * (g 0 0 * β) with hd_def
   have hred : hL.unit.val * g * hU.unit.val = !![g 0 0, 0; 0, d] := by
     rw [IsUnit.unit_spec, IsUnit.unit_spec]
@@ -65,7 +71,7 @@ private theorem cartanRel_of_corner_dvd {ϖ : R} (hϖ : Irreducible ϖ)
     rw [hgeta]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      (simp [Matrix.mul_apply, Fin.sum_univ_two, hd_def]; try ring)
+      (simp [Matrix.mul_apply, Fin.sum_univ_two]; try ring)
   have hrel : CartanRel g (!![g 0 0, 0; 0, d]) := by
     rw [← hred]; exact (cartanRel_unit_mul_mul hL.unit hU.unit g).symm
   have hpd : g 0 0 ∣ d := by
@@ -92,7 +98,7 @@ private theorem cartanRel_of_corner_dvd {ϖ : R} (hϖ : Irreducible ϖ)
     rw [IsUnit.unit_spec]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      (simp [cartanDiag, Matrix.mul_apply, Fin.sum_univ_two, hu, hv]; try ring)
+      (simp [cartanDiag, Matrix.mul_apply, hu, hv]; try ring)
   refine ⟨a, m, ham, hrel.trans ?_⟩
   rw [hsplit]
   have : hW.unit.val * cartanDiag ϖ a m =
@@ -139,10 +145,10 @@ theorem existsCartan
     simp [Matrix.mul_apply, Fin.sum_univ_two]
   · refine key swapUnit 1 ?_
     rw [Units.val_one, mul_one, swapUnit_val, h]
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   · refine key swapUnit swapUnit ?_
     rw [swapUnit_val, h]
-    simp [Matrix.mul_apply, Matrix.vecMul_eq_sum, Fin.sum_univ_two]
+    simp [Matrix.mul_apply, Matrix.vecMul_eq_sum]
 
 end LocalGL2Exists
 
@@ -172,7 +178,7 @@ private theorem exists_transposeGL_fixed_mem_doubleCoset (g : GL (Fin 2) K) :
   have hN : N.map φ = φ (c : R) • (g : Matrix (Fin 2) (Fin 2) K) := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp only [hN_def, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul] <;>
+      simp only [Matrix.map_apply, Matrix.smul_apply, smul_eq_mul] <;>
       [exact hn00.trans (Algebra.smul_def _ _); exact hn01.trans (Algebra.smul_def _ _);
         exact hn10.trans (Algebra.smul_def _ _); exact hn11.trans (Algebra.smul_def _ _)]
   have hgdet : (g : Matrix (Fin 2) (Fin 2) K).det ≠ 0 := Matrix.GeneralLinearGroup.det_ne_zero g
@@ -192,7 +198,7 @@ private theorem exists_transposeGL_fixed_mem_doubleCoset (g : GL (Fin 2) K) :
     show Dᵀ = D
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hD_def, cartanDiag, Matrix.transpose_apply, Matrix.smul_apply, Matrix.map_apply]
+      simp [hD_def, cartanDiag, Matrix.transpose_apply, Matrix.map_apply]
   · refine HeckePair.mem_doubleCoset_iff.mpr
       ⟨Matrix.GeneralLinearGroup.map φ k₁, ⟨k₁, rfl⟩,
         Matrix.GeneralLinearGroup.map φ k₂, ⟨k₂, rfl⟩, ?_⟩

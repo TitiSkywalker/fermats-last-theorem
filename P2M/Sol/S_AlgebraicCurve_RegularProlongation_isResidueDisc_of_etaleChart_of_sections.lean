@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_isResidueDisc_of_etaleChart_of_sections
 
 set_option autoImplicit false
@@ -469,7 +474,7 @@ theorem solution
     have hordc : Q.ord (algebraMap (ResidueField ↥A) Fbar (IsLocalRing.residue ↥A ⟨c, hcA'⟩)) = 0 :=
       DiscGenBody.ord_algebraMap Q hresc0
     have key2 := congrArg Q.ord hres_eq
-    rw [Q.ord_mul (by exact (map_ne_zero _).mpr hresc0) hf0, Q.ord_mul hresune hresW0, hordc, hresu0, zero_add, zero_add,
+    rw [Q.ord_mul ((map_ne_zero _).mpr hresc0) hf0, Q.ord_mul hresune hresW0, hordc, hresu0, zero_add, zero_add,
       hresW, DiscGenBody.ord_prod _ _ _ (fun P hP => zpow_ne_zero _ ht0Q)] at key2
     simp_rw [Place.ord_zpow] at key2
     have h1 : Q.ord (R.residue ⟨t, hSR (φ Polynomial.X)⟩) = 1 := hordQ

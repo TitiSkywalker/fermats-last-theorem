@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_LocalLevel_exists_valuation_units_Kw
 
 set_option autoImplicit false
@@ -119,7 +124,7 @@ theorem solution (q : ℕ) [Fact q.Prime]
 
     have hπle : val π ≤ 1 := by rw [hπ]; exact le_of_lt (WithZero.exp_lt_exp.mpr (by norm_num) |>.trans_eq WithZero.exp_zero)
     have hπR : π ∈ Rw q Kw := hmem_of_le π hπle
-    have hunit : IsUnit (⟨π, hπR⟩ : Rw q Kw) := isUnit_of_norm_eq_one q Kw (by exact h1)
+    have hunit : IsUnit (⟨π, hπR⟩ : Rw q Kw) := isUnit_of_norm_eq_one q Kw (h1)
     have hlt : val π < 1 := by rw [hπ, ← WithZero.exp_zero]; exact WithZero.exp_lt_exp.mpr (by norm_num)
     have hmem : (⟨π, hπR⟩ : Rw q Kw) ∈ w.asIdeal := (HeightOneSpectrum.valuation_lt_one_iff_mem w ⟨π, hπR⟩).mp hlt
     have : w.asIdeal = IsLocalRing.maximalIdeal (Rw q Kw) := rfl

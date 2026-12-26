@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_GradedCartierModuleData_exists_varpi_eq_teichmuller_smul_add_verschiebung_mul_eq
 
 set_option autoImplicit false
@@ -55,8 +61,8 @@ theorem fin2_add_one_ne : ∀ i : Fin 2, i + 1 ≠ i := by decide
 theorem sum_univ_fin2 {M : Type} [AddCommMonoid M] (l : Fin 2) (f : Fin 2 → M) :
     ∑ i : Fin 2, f i = f l + f (l + 1) := by
   fin_cases l
-  · simp [Fin.sum_univ_two]
-  · simp [Fin.sum_univ_two, add_comm]
+  · simp
+  · simp [add_comm]
 
 theorem isCompl_piece_succ (D : GradedCartierModuleData p S jS) (i : Fin 2) :
     IsCompl (D.piece i) (D.piece (i + 1)) := by
@@ -109,7 +115,7 @@ theorem teichmuller_smul_add_verschiebung_inj (D : GradedCartierModuleData p S j
       (∑ i : Fin 2, teichmuller p (Function.update (fun _ : Fin 2 => (0 : S)) l c₀ i) • γ i) + D.verschiebung y₀ := by
     intro c₀ y₀
     rw [sum_univ_fin2 l, Function.update_self, Function.update_of_ne (fin2_add_one_ne l)]
-    simp [map_zero]
+    simp
   have h1 := huniq (Function.update (fun _ : Fin 2 => (0 : S)) l c, y) (e c y)
   have h2 := huniq (Function.update (fun _ : Fin 2 => (0 : S)) l c', y') (h.trans (e c' y'))
   have h12 := h1.trans h2.symm

@@ -1,8 +1,13 @@
-import Definitions.Def_NumberTheory_DedekindSum
-import Theorems.Thm_dedekindSum_add_dedekindSum
-import Theorems.Thm_exists_intCast_eq_six_mul_dedekindSum
-import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import P2M.Util
+module
+public import Definitions.Def_NumberTheory_DedekindSum
+public import Theorems.Thm_dedekindSum_add_dedekindSum
+public import Theorems.Thm_exists_intCast_eq_six_mul_dedekindSum
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_dedekindSum_jacobiSym_mod_eight
 
 set_option autoImplicit false

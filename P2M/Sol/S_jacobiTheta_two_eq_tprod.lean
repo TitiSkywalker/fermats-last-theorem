@@ -1,8 +1,13 @@
-import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Analysis.Normed.Group.Tannery
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
+public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_jacobiTheta_two_eq_tprod
 
 set_option autoImplicit false
@@ -506,7 +511,7 @@ private lemma norm_q_lt_one (hτ : 0 < τ.im) : ‖q τ‖ < 1 := by
   unfold q
   rw [Complex.norm_exp]
   have him : (↑π * I * τ).re = -π * τ.im := by
-    simp [Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im,
+    simp [Complex.mul_re, Complex.I_re, Complex.I_im,
           Complex.ofReal_re, Complex.ofReal_im]
   rw [him]
   have : (0 : ℝ) < π * τ.im := mul_pos Real.pi_pos hτ

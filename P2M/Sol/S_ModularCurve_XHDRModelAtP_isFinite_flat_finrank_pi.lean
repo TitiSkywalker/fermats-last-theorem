@@ -1,32 +1,36 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_ringKrullDim_stalk_le
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
-import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk_of_isDiscreteValuationRing
-import Theorems.Thm_AlgebraicGeometry_flat_and_locallyOfFinitePresentation_of_isFinite_of_forall_free_localizedModule
-import Theorems.Thm_AlgebraicGeometry_isIso_stalkMap_pullback_fst_and_ringKrullDim_stalk_le_of_isFractionRing
-import Theorems.Thm_AlgebraicGeometry_isReduced_sections_quotient_of_isReduced_pullback
-import Theorems.Thm_AlgebraicGeometry_ker_fiberIota_stalkMap_eq_maximalIdeal_map
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
-import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
-import Theorems.Thm_IsLocalRing_exists_ofList_pair_eq_maximalIdeal_and_isRegular_of_isDiscreteValuationRing_quotient
-import Theorems.Thm_Module_free_of_isRegular_of_span_eq_maximalIdeal
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_Subalgebra_ringKrullDim_localization_tensor_eq_one_of_irreducible
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_chartAlg
-import Theorems.Thm_ModularCurve_transcendental_jq
-import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
-import Theorems.Thm_ModularCurve_XHDRModelAtP_isFinite_and_locallyOfFinitePresentation_pi
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_ringHom_functionField_fromSpecStalk_comp_pi_eq_and_finrank_eq_add_one
-import Theorems.Thm_ModularCurve_XHDRLevel_isIntegral_X
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_finrank_eq_finrank_functionField_of_flat_morphismRestrict
-import Theorems.Thm_RingTheory_Sequence_isRegular_pair_of_isSMulRegular_of_isReduced_of_forall_notMem_minimalPrimes
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_ringKrullDim_stalk_le
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk_of_isDiscreteValuationRing
+public import Theorems.Thm_AlgebraicGeometry_flat_and_locallyOfFinitePresentation_of_isFinite_of_forall_free_localizedModule
+public import Theorems.Thm_AlgebraicGeometry_isIso_stalkMap_pullback_fst_and_ringKrullDim_stalk_le_of_isFractionRing
+public import Theorems.Thm_AlgebraicGeometry_isReduced_sections_quotient_of_isReduced_pullback
+public import Theorems.Thm_AlgebraicGeometry_ker_fiberIota_stalkMap_eq_maximalIdeal_map
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
+public import Theorems.Thm_IsLocalRing_exists_ofList_pair_eq_maximalIdeal_and_isRegular_of_isDiscreteValuationRing_quotient
+public import Theorems.Thm_Module_free_of_isRegular_of_span_eq_maximalIdeal
+public import Theorems.Thm_Subalgebra_ringKrullDim_localization_tensor_eq_one_of_irreducible
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_chartAlg
+public import Theorems.Thm_ModularCurve_transcendental_jq
+public import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_isFinite_and_locallyOfFinitePresentation_pi
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_ringHom_functionField_fromSpecStalk_comp_pi_eq_and_finrank_eq_add_one
+public import Theorems.Thm_ModularCurve_XHDRLevel_isIntegral_X
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_finrank_eq_finrank_functionField_of_flat_morphismRestrict
+public import Theorems.Thm_RingTheory_Sequence_isRegular_pair_of_isSMulRegular_of_isReduced_of_forall_notMem_minimalPrimes
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_isFinite_flat_finrank_pi
 attribute [-instance] kmfloorsGlue_int_three_isPrime kmfloorsGlue_int_bot_isPrime ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single
@@ -228,7 +232,7 @@ theorem free_localizedModule_of_dim_two
       refine ((IsLocalRing.maximalIdeal.isMaximal A).eq_of_le (Ideal.IsPrime.ne_top inferInstance) ?_).symm
       rw [← hspan, Ideal.ofList, Ideal.span_le]
       intro x hx
-      simp only [List.mem_cons, List.not_mem_nil, or_false, Set.mem_setOf_eq] at hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
       rcases hx with rfl | rfl
       · exact hqP'
       · exact htP'
@@ -662,7 +666,7 @@ theorem injective_appTop_specMap {R S : Type} [CommRing R] [CommRing S] (φ : R 
       (Scheme.ΓSpecIso (CommRingCat.of R)).hom ≫ CommRingCat.ofHom φ ≫ (Scheme.ΓSpecIso (CommRingCat.of S)).inv := by
     rw [← Category.assoc, ← h, Category.assoc, Iso.hom_inv_id, Category.comp_id]
   rw [h']
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp]
+  simp only [CommRingCat.hom_comp]
   exact (Scheme.ΓSpecIso (CommRingCat.of S)).commRingCatIsoToRingEquiv.symm.injective.comp
     (hφ.comp (Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv.injective)
 
@@ -686,11 +690,11 @@ theorem injective_app_opensRange_of_sq {X Y U V : Scheme} (π : X ⟶ Y) (ι : U
     rw [← Scheme.Hom.comp_apply, hsq, Scheme.Hom.comp_apply]
     exact ⟨_, rfl⟩
   have e₄ : (⊤ : V.Opens) ≤ σ ⁻¹ᵁ ⊤ := le_top.trans (le_of_eq (TopologicalSpace.Opens.map_top _).symm)
-  have h1 : π.app ι.opensRange ≫ ι'.appLE (π ⁻¹ᵁ ι.opensRange) ⊤ e₁ = (ι' ≫ π).appLE ι.opensRange ⊤ (by exact e₁) := by
+  have h1 : π.app ι.opensRange ≫ ι'.appLE (π ⁻¹ᵁ ι.opensRange) ⊤ e₁ = (ι' ≫ π).appLE ι.opensRange ⊤ (e₁) := by
     rw [Scheme.Hom.app_eq_appLE]; exact Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _
-  have h2 : (ι' ≫ π).appLE ι.opensRange ⊤ (by exact e₁) = (σ ≫ ι).appLE ι.opensRange ⊤ (hsq ▸ (by exact e₁)) :=
+  have h2 : (ι' ≫ π).appLE ι.opensRange ⊤ (e₁) = (σ ≫ ι).appLE ι.opensRange ⊤ (hsq ▸ (e₁)) :=
     appLE_congrHom hsq _ _ _
-  have h3 : ι.appLE ι.opensRange ⊤ e₃ ≫ σ.appLE ⊤ ⊤ e₄ = (σ ≫ ι).appLE ι.opensRange ⊤ (hsq ▸ (by exact e₁)) :=
+  have h3 : ι.appLE ι.opensRange ⊤ e₃ ≫ σ.appLE ⊤ ⊤ e₄ = (σ ≫ ι).appLE ι.opensRange ⊤ (hsq ▸ (e₁)) :=
     Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _
   have h4 : σ.appLE ⊤ ⊤ e₄ = σ.appTop := by
     have hid : (homOfLE e₄).op = 𝟙 (op ⊤) := Subsingleton.elim _ _
@@ -699,7 +703,7 @@ theorem injective_app_opensRange_of_sq {X Y U V : Scheme} (π : X ⟶ Y) (ι : U
   have hcomp : π.app ι.opensRange ≫ ι'.appLE (π ⁻¹ᵁ ι.opensRange) ⊤ e₁ = ι.appLE ι.opensRange ⊤ e₃ ≫ σ.appTop := by
     rw [h1, h2, ← h3, h4]
   have hinj : Function.Injective (ι.appLE ι.opensRange ⊤ e₃ ≫ σ.appTop).hom := by
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp]
+    simp only [CommRingCat.hom_comp]
     exact hσ.comp (bijective_appLE_opensRange_top ι e₃).1
   rw [← hcomp] at hinj
   simp only [CommRingCat.hom_comp, RingHom.coe_comp] at hinj
@@ -942,7 +946,7 @@ theorem exists_place (p : ℕ) [Fact p.Prime] :
     have hy1 : (y : AlgebraicClosure ℚ) * f (p : R p) = 1 := by
       have := congrArg (fun z : ↥((LocalSubring.range f).toSubring) => (z : AlgebraicClosure ℚ)) hy
       simp only [Subring.coe_mul, OneMemClass.coe_one] at this
-      first | simpa [map_natCast] using this | (simp [map_natCast] at this; exact this) | exact this
+      first | simpa using this | (simp [map_natCast] at this; exact this) | exact this
     have hymem : (y : AlgebraicClosure ℚ) ∈ f.range := by rw [← hrange]; exact y.2
     obtain ⟨b, hb⟩ := hymem
     have hfinj : Function.Injective f := by
@@ -951,12 +955,12 @@ theorem exists_place (p : ℕ) [Fact p.Prime] :
     have hbp : b * (p : R p) = 1 := hfinj (by rw [map_mul, map_one, hb, hy1])
     exact IsUnit.of_mul_eq_one b (by rw [mul_comm]; exact hbp)
   exact (V.mem_nonunits_iff).2 ((V.valuation_lt_one_iff (ρ (p : R p))).1
-    ((IsLocalRing.mem_maximalIdeal _).2 (mem_nonunits_iff.2 (by simpa [map_natCast] using hpV))))
+    ((IsLocalRing.mem_maximalIdeal _).2 (mem_nonunits_iff.2 (by simpa using hpV))))
 
 theorem natCast_mem_maximalIdeal_of_liesOverPrime (p : ℕ) [Fact p.Prime] (A : ValuationSubring (AlgebraicClosure ℚ))
     (hA : A.LiesOverPrime p) : ((p : ℕ) : ↥A) ∈ IsLocalRing.maximalIdeal ↥A := by
   rw [A.valuation_lt_one_iff]
-  simpa using (A.mem_nonunits_iff).1 hA
+  exact (A.mem_nonunits_iff).1 hA
 
 theorem charP_residueField_of_liesOverPrime (p : ℕ) [Fact p.Prime] (A : ValuationSubring (AlgebraicClosure ℚ))
     (hA : A.LiesOverPrime p) : CharP (IsLocalRing.ResidueField ↥A) p := by

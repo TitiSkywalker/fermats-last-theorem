@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_forall_factorsThrough_lev_imp_eq_one_iff_of_ringHom
 
 set_option autoImplicit false
@@ -55,7 +61,7 @@ theorem solution
   have H_act : ∀ (x : ↥Λ) Q, H (pushPt (u.1.act x) (u.1.act_over x) Q) = pushPt (u.1.act x) (u.1.act_over x) (H Q) := by
     intro x Q
     apply Subtype.ext
-    simp only [H_coe, pushPt, mapPt_coe, Category.assoc]
+    simp only [H_coe, mapPt_coe, Category.assoc]
   have H_sec : H (FakeEllipticCurve.sectionAt u.2.P k sk) = FakeEllipticCurve.sectionAt u.2.P K (ι.comp sk) := by
     apply Subtype.ext
     simp only [H_coe, FakeEllipticCurve.sectionAt, schemeHomOverComp_coe, ← Category.assoc, hσ]

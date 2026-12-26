@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_adj_stdVertex_iff_eq_smul_of_uniformizer
 
 set_option autoImplicit false
@@ -53,8 +58,8 @@ theorem exists_eq_vecPair {v : Fin 2 → K₀} (hv : v ∈ Λ) : ∃ a b : R, v 
   obtain ⟨b, hb⟩ := hv 1
   refine ⟨a, b, funext fun i => ?_⟩
   fin_cases i
-  · simpa [vecPair] using ha.symm
-  · simpa [vecPair] using hb.symm
+  · simpa using ha.symm
+  · simpa using hb.symm
 
 theorem vecPair_mem_scalar_iff (hϖ0 : ϖ ≠ 0) {a b : R} :
     vecPair R K₀ a b ∈ (ϖΛ hϖ0) ↔ ϖ ∣ a ∧ ϖ ∣ b := by
@@ -62,13 +67,13 @@ theorem vecPair_mem_scalar_iff (hϖ0 : ϖ ≠ 0) {a b : R} :
   rw [mem_latticeMap_scalarGL_stdLattice hϖ0]
   intro i
   fin_cases i
-  · exact ⟨φ x, ⟨x, rfl⟩, by simp [vecPair, hx, map_mul]⟩
-  · exact ⟨φ y, ⟨y, rfl⟩, by simp [vecPair, hy, map_mul]⟩
+  · exact ⟨φ x, ⟨x, rfl⟩, by simp [hx, map_mul]⟩
+  · exact ⟨φ y, ⟨y, rfl⟩, by simp [hy, map_mul]⟩
 
 theorem vecPair_lincomb (α β a b x y : R) :
     (α • vecPair R K₀ a b + β • vecPair R K₀ x y : Fin 2 → K₀) = vecPair R K₀ (α * a + β * x) (α * b + β * y) := by
   funext i
-  fin_cases i <;> simp [vecPair, Algebra.smul_def]
+  fin_cases i <;> simp [Algebra.smul_def]
 
 theorem exists_eq_interLattice (hϖ : Irreducible ϖ) {M : Submodule R (Fin 2 → K₀)}
     (hlow : (ϖΛ hϖ.ne_zero) < M) (hup : M < Λ) :

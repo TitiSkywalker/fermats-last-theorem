@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_finset_forall_exists_mem_valued_eq_max_and_contentHomFin_mul_sq_eq
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_finset_forall_exists_mem_valued_eq_max_and_contentHomFin_mul_sq_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem AutomorphicForm.exists_finset_forall_exists_mem_valued_eq_max_and_contentHomFin_mul_sq_eq

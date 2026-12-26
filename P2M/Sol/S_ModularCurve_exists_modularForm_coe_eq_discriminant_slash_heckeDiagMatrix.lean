@@ -1,9 +1,16 @@
-import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_modularForm_coe_eq_discriminant_slash_heckeDiagMatrix
 open scoped ModularForm
 set_option Elab.async false
+set_option Elab.async true
 open scoped MatrixGroups Pointwise Manifold
 
 namespace S09C0
@@ -32,7 +39,7 @@ private theorem exists_mapGL_mul_heckeDiagMatrix_eq (p : ℕ) [NeZero p] (γ : S
       RingHom.mapMatrix_apply]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, hc] <;> ring
+      simp [Matrix.mul_apply, Matrix.map_apply, hc] <;> ring
 
 private theorem gamma0_le_conj (p : ℕ) [NeZero p] :
     (CongruenceSubgroup.Gamma0 p : Subgroup (GL (Fin 2) ℝ))
@@ -85,8 +92,7 @@ private theorem coe_deltaDiag (p : ℕ) [NeZero p] :
 
 end S09C0
 
-private theorem ModularCurve.exists_modularForm_coe_eq_discriminant_slash_heckeDiagMatrix (p : ℕ) [NeZero p] : ∃ D : ModularForm (CongruenceSubgroup.Gamma0 p) 12, ⇑D = ModularForm.discriminant ∣[(12 : ℤ)] ModularForm.heckeDiagMatrix p := by
-  exact ⟨S09C0.deltaDiag p, S09C0.coe_deltaDiag p⟩
+private theorem ModularCurve.exists_modularForm_coe_eq_discriminant_slash_heckeDiagMatrix (p : ℕ) [NeZero p] : ∃ D : ModularForm (CongruenceSubgroup.Gamma0 p) 12, ⇑D = ModularForm.discriminant ∣[(12 : ℤ)] ModularForm.heckeDiagMatrix p := ⟨S09C0.deltaDiag p, S09C0.coe_deltaDiag p⟩
 
 theorem solution (p : ℕ) [NeZero p] : ∃ D : ModularForm (CongruenceSubgroup.Gamma0 p) 12, ⇑D = ModularForm.discriminant ∣[(12 : ℤ)] ModularForm.heckeDiagMatrix p :=
   ModularCurve.exists_modularForm_coe_eq_discriminant_slash_heckeDiagMatrix p

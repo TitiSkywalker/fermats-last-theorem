@@ -1,13 +1,16 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Theorems.Thm_LocalGL2_sum_indicator_integralSubgroup_ofFn_prod_inv_mul_eq_walkCount_of_mem_doubleCoset_zpow
-import Theorems.Thm_LocalGL2_existsUnique_mem_doubleCoset_zpow
-import Theorems.Thm_NumberField_eq_absNorm_add_one_of_isHeckeCosetSystem_diagPi
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_LocalGL2_sum_indicator_integralSubgroup_ofFn_prod_inv_mul_eq_walkCount_of_mem_doubleCoset_zpow
+public import Theorems.Thm_NumberField_eq_absNorm_add_one_of_isHeckeCosetSystem_diagPi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_SatakeCombination_sum_slotCoeff_mul_sum_indicator_heckeWord_eq_sum_indicator_map_heckeWord_of_inertiaDeg_eq_one
 
@@ -201,7 +204,7 @@ theorem GLe_diagPi (ϖ : Ow) (hϖ0 : algebraMap Ow Lw ϖ ≠ 0) :
     GLe K L v w e (diagPi ϖ hϖ0) = diagPi (intEquiv K L v w e he ϖ) (algebraMap_intEquiv_ne_zero K L v w e he hϖ0) := by
   apply Units.ext; ext i j
   rw [GLe_apply, coe_diagPi, coe_diagPi]
-  fin_cases i <;> fin_cases j <;> simp [coe_intEquiv] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 theorem irreducible_intEquiv {ϖ : Ow} (hϖ : Irreducible ϖ) : Irreducible (intEquiv K L v w e he ϖ) :=
   (MulEquiv.irreducible_iff (intEquiv K L v w e he).toMulEquiv).2 hϖ
@@ -258,7 +261,7 @@ theorem commute_of_diag {g h : GL (Fin 2) Fv}
   ext i j
   rw [Units.val_mul, Units.val_mul]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hg01, hg10, hh01, hh10, mul_comm]
+    simp [Matrix.mul_apply, hg01, hg10, hh01, hh10, mul_comm]
 
 def diagU1 (u : Ovˣ) : GL (Fin 2) Fv :=
   ⟨!![algebraMap Ov Fv u, 0; 0, 1], !![algebraMap Ov Fv ((u⁻¹ : Ovˣ) : Ov), 0; 0, 1], by
@@ -286,7 +289,7 @@ theorem diagU1_mem (u : Ovˣ) : diagU1 K v u ∈ integralSubgroup Ov Fv := by
   have hinv : ((diagU1 K v u)⁻¹ : GL (Fin 2) Fv) = diagU1 K v u⁻¹ := by
     rw [inv_eq_iff_mul_eq_one]; apply Units.ext; ext i j
     rw [Units.val_mul, coe_diagU1, coe_diagU1]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, ← map_mul]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
   refine ⟨fun i j => ?_, fun i j => ?_⟩
   · rw [coe_diagU1]
     fin_cases i <;> fin_cases j <;>
@@ -300,7 +303,7 @@ theorem diag1U_mem (u : Ovˣ) : diag1U K v u ∈ integralSubgroup Ov Fv := by
   have hinv : ((diag1U K v u)⁻¹ : GL (Fin 2) Fv) = diag1U K v u⁻¹ := by
     rw [inv_eq_iff_mul_eq_one]; apply Units.ext; ext i j
     rw [Units.val_mul, coe_diag1U, coe_diag1U]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, ← map_mul]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
   refine ⟨fun i j => ?_, fun i j => ?_⟩
   · rw [coe_diag1U]
     fin_cases i <;> fin_cases j <;>
@@ -318,17 +321,17 @@ theorem doubleCoset_eq_of_mul_unit (ϖ' ϖK : Ov) (h'0 : algebraMap Ov Fv ϖ' �
   have h1 : diagPi ϖK hK0 = diagPi ϖ' h'0 * diagU1 K v u := by
     apply Units.ext; ext i j
     rw [Units.val_mul, coe_diagPi, coe_diagPi, coe_diagU1]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hu']
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hu']
   have h2 : localRepInf ϖK hK0 = localRepInf ϖ' h'0 * diag1U K v u := by
     apply Units.ext; ext i j
     rw [Units.val_mul, coe_localRepInf, coe_localRepInf, coe_diag1U]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hu']
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hu']
   have c1 : Commute (diagPi ϖ' h'0) (diagU1 K v u) :=
-    commute_of_diag K v (by simp [coe_diagPi]) (by simp [coe_diagPi]) (by simp) (by simp)
+    commute_of_diag K v (by simp) (by simp) (by simp) (by simp)
   have c2 : Commute (localRepInf ϖ' h'0) (diag1U K v u) :=
-    commute_of_diag K v (by simp [coe_localRepInf]) (by simp [coe_localRepInf]) (by simp) (by simp)
+    commute_of_diag K v (by simp) (by simp) (by simp) (by simp)
   have c3 : Commute (diagU1 K v u) (localRepInf ϖ' h'0) :=
-    commute_of_diag K v (by simp) (by simp) (by simp [coe_localRepInf]) (by simp [coe_localRepInf])
+    commute_of_diag K v (by simp) (by simp) (by simp) (by simp)
   have c4 : Commute (diagU1 K v u) (diag1U K v u) :=
     commute_of_diag K v (by simp) (by simp) (by simp) (by simp)
   rw [h1, h2, c1.mul_zpow, c2.mul_zpow]
@@ -435,7 +438,7 @@ theorem main
     ext i j
     rw [hz'def, GLe_apply, hz, Matrix.smul_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.one_apply,
       hϖ'def, algebraMap_intEquiv]
-    split_ifs <;> simp [smul_eq_mul]
+    split_ifs <;> simp
 
   have hn1 := NumberField.eq_absNorm_add_one_of_isHeckeCosetSystem_diagPi L (ws v).1 ϖ hϖ hϖ0 n rL hrL
   have hn2 := NumberField.eq_absNorm_add_one_of_isHeckeCosetSystem_diagPi K v ϖ' hϖ'irr hϖ'0 n r' hr'
@@ -558,5 +561,4 @@ theorem solution
       fun x : GL (Fin 2) (v.adicCompletion K) =>
         ∑ ι : Fin k → Fin n,
           (AutomorphicForm.localIntegralSet K v).indicator (fun _ => (1 : ℂ))
-            ((Matrix.GeneralLinearGroup.map e.toRingHom ((List.ofFn fun m => rL (ι m)).prod * z ^ j))⁻¹ * x) := by
-  exact N3Main.main K L v ws hsplit ϖ hϖ hϖ0 n rL hrL z hz ϖK hϖK hϖK0 nK rK hrK zK hzK k j e he
+            ((Matrix.GeneralLinearGroup.map e.toRingHom ((List.ofFn fun m => rL (ι m)).prod * z ^ j))⁻¹ * x) := N3Main.main K L v ws hsplit ϖ hϖ hϖ0 n rL hrL z hz ϖK hϖK hϖK0 nK rK hrK zK hzK k j e he

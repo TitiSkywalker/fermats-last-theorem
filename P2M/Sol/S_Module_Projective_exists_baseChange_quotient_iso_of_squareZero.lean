@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Projective_exists_baseChange_quotient_iso_of_squareZero
 
 universe u
@@ -57,9 +63,9 @@ theorem solution
       smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq,
       Finset.mem_univ, if_true]
   have hηη : η * η = 0 := LinearMap.ext fun v => funext fun i => by
-    simp only [Module.End.mul_apply, LinearMap.zero_apply, Pi.zero_apply]
+    simp only [Module.End.mul_apply, LinearMap.zero_apply]
     conv_lhs => rw [hbasis (η v), map_sum]
-    simp only [map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [map_smul, Finset.sum_apply, smul_eq_mul]
     exact Finset.sum_eq_zero fun j _ => hII (η v j) (hη_I v j) _ (hη_I _ i)
   let e'' : Module.End R (Fin n → R) := 3 • (e' * e') - 2 • (e' * e' * e')
   have he''_reduce : ∀ v, q (e'' v) = e (q v) := fun v => by

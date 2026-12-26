@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_chartAlg
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_chartAlg
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_le_and_height_eq_one_and_exists_div_of_valuationSubring_of_transcendental
 
 set_option autoImplicit false
@@ -119,7 +124,7 @@ theorem solution
   have heC : ∀ r : R, e (C r) = algebraMap R ↥(Algebra.adjoin R ({j} : Set F)) r := fun r => by
     rw [Polynomial.C_eq_algebraMap, AlgEquiv.commutes]
   have hecoe : ∀ P : Polynomial R, ((e P : ↥(Algebra.adjoin R ({j} : Set F))) : F) = aeval j P :=
-    fun P => by simp [e, Polynomial.algEquivOfTranscendental]
+    fun P => by simp [e]
   have hmemϖB : ∀ b : ↥(Algebra.adjoin R ({j} : Set F)),
       b ∈ Ideal.span {algebraMap R ↥(Algebra.adjoin R ({j} : Set F)) ϖ} ↔ C ϖ ∣ e.symm b := by
     intro b

@@ -1,10 +1,15 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeRepresentatives
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_localMaximalCompact3
-import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeRepresentatives
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_localMaximalCompact3
+public import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_spherical_mem_principalSeries3_isCosetEigenfunction
 
 set_option autoImplicit false
@@ -36,8 +41,7 @@ private theorem absNorm_span_intCast (z : ℤ) : Ideal.absNorm (Ideal.span {(z :
   rw [Ideal.absNorm_span_singleton, ← eq_intCast (algebraMap ℤ (𝓞 ℚ)) z, Algebra.norm_algebraMap,
     RingOfIntegers.rank, Module.finrank_self, pow_one]
 
-private theorem absNorm_span_natCast (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := by
-  simpa using absNorm_span_intCast (n : ℤ)
+private theorem absNorm_span_natCast (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := absNorm_span_intCast (n : ℤ)
 
 private theorem intValuation_intCast_eq_one {z : ℤ} (hz : z ≠ 0) (hlt : z.natAbs < Ideal.absNorm v.asIdeal) :
     v.intValuation (z : 𝓞 ℚ) = 1 := by
@@ -120,7 +124,7 @@ theorem upperUnipotent3_mul_diagonal3_apply_diag (x y z : v.adicCompletion ℚ) 
 
 theorem diagonal3_one : diagonal3 v (1 : Fin 3 → (v.adicCompletion ℚ)ˣ) = 1 := by
   apply Units.ext; rw [diagonal3_coe, Units.val_one]; ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem diagonal3_inv (a : Fin 3 → (v.adicCompletion ℚ)ˣ) : diagonal3 v a⁻¹ = (diagonal3 v a)⁻¹ := by
   rw [eq_inv_iff_mul_eq_one, ← diagonal3_mul, inv_mul_cancel, diagonal3_one]
@@ -363,7 +367,7 @@ theorem twoRowPointLocal_eq_diagonal3 (k₁ k₂ : ℕ) :
       Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) = _
   rw [coe_iotaGL, coe_diagUnits2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 theorem centralGen_eq_diagonal3 :
     centralGen v = diagonal3 v ![uniformizerUnit ℚ v, uniformizerUnit ℚ v, uniformizerUnit ℚ v] := by
@@ -371,7 +375,7 @@ theorem centralGen_eq_diagonal3 :
   rw [diagonal3_coe]
   show (Matrix.diagonal ![varpi v, varpi v, varpi v] : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) = _
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, varpi]
+  fin_cases i <;> fin_cases j <;> simp [varpi]
 
 theorem centralGen_mul_heckeGen2_inv :
     centralGen v * (heckeGen2 v)⁻¹ = diagonal3 v ![1, 1, uniformizerUnit ℚ v] := by
@@ -383,7 +387,7 @@ theorem centralGen_mul_heckeGen2_inv :
   rw [Matrix.diagonal_mul_diagonal]
   congr 1
   funext i
-  fin_cases i <;> simp [varpi]
+  fin_cases i <;> simp
 
 theorem wt_vec (a₀ a₁ a₂ : (v.adicCompletion ℚ)ˣ) :
     wt χ ![a₀, a₁, a₂] = ((χ 0 a₀ : ℂˣ) : ℂ) * ((χ 1 a₁ : ℂˣ) : ℂ) * ((χ 2 a₂ : ℂˣ) : ℂ) *

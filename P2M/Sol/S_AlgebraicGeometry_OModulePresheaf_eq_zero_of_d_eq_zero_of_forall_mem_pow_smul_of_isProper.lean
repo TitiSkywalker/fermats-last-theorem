@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_eq_zero_of_forall_res_basicOpen_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_eq_zero_of_forall_res_basicOpen_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_eq_zero_of_d_eq_zero_of_forall_mem_pow_smul_of_isProper
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ lemma face_edge_zero (i j : K.ι) (hij : i < j) : K.face (edge K i j hij) 0 = ve
 
 lemma face_edge_one (i j : K.ι) (hij : i < j) : K.face (edge K i j hij) 1 = vertex K i := by
   apply idx0_ext
-  simp only [Scheme.OrderedAffineCover.face_val, edge, vertex, Function.comp_apply]
+  simp only [Scheme.OrderedAffineCover.face_val, edge, vertex]
   rfl
 
 lemma eq_vertex (s : K.Idx 0) : s = vertex K (s.1 0) := idx0_ext K rfl
@@ -214,7 +219,7 @@ theorem solution
       exact PrimeSpectrum.zeroLocus_empty_of_one_mem (Submodule.mem_top : (1 : A) ∈ (⊤ : Ideal A))
     have : Z = ∅ := Set.image_eq_empty.mp hZe
     apply Opens.ext
-    simpa [Z, Set.compl_empty_iff] using this
+    simpa [Z] using this
 
   funext s
   have hU := isAffineOpen_inter_zero K s

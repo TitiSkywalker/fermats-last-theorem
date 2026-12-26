@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Theorems.Thm_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Theorems.Thm_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn_inf_fixingSubgroup_and_exists_mul_of_mem_maximalIdeal
 
 set_option autoImplicit false
@@ -715,8 +720,7 @@ theorem exists_mul_eq_of_valuation_lt_one
     have hvpos : (0 : P.ValueGroup) < P.valuation ϖ := (P.valuation.pos_iff).mpr hϖ0
     calc P.valuation x / P.valuation ϖ
         = P.valuation x * (P.valuation ϖ)⁻¹ := div_eq_mul_inv _ _
-      _ ≤ P.valuation ϖ * (P.valuation ϖ)⁻¹ := by
-          exact mul_le_mul_of_nonneg_right hvle (inv_nonneg.mpr hvpos.le)
+      _ ≤ P.valuation ϖ * (P.valuation ϖ)⁻¹ := mul_le_mul_of_nonneg_right hvle (inv_nonneg.mpr hvpos.le)
       _ = 1 := mul_inv_cancel₀ hvpos.ne'
 
 include hϖ1
@@ -941,5 +945,4 @@ theorem solution
     (∀ a : A, a ∈ IsLocalRing.maximalIdeal A → algebraMap A (AlgebraicClosure ℚ) a ∈ Pl.nonunits) ∧
     (∀ o : ↥(Pl.comap (algebraMap ↥(IntermediateField.fixedField (Pl.inertiaSubgroupIn ℚ ⊓ (IsScalarTower.toAlgHom ℚ L (AlgebraicClosure ℚ)).fieldRange.fixingSubgroup)) (AlgebraicClosure ℚ))), o ∈ IsLocalRing.maximalIdeal ↥(Pl.comap (algebraMap ↥(IntermediateField.fixedField (Pl.inertiaSubgroupIn ℚ ⊓ (IsScalarTower.toAlgHom ℚ L (AlgebraicClosure ℚ)).fieldRange.fixingSubgroup)) (AlgebraicClosure ℚ))) →
       ∃ (a : A) (o' : ↥(Pl.comap (algebraMap ↥(IntermediateField.fixedField (Pl.inertiaSubgroupIn ℚ ⊓ (IsScalarTower.toAlgHom ℚ L (AlgebraicClosure ℚ)).fieldRange.fixingSubgroup)) (AlgebraicClosure ℚ)))), a ∈ IsLocalRing.maximalIdeal A ∧
-        ((o : ↥(IntermediateField.fixedField (Pl.inertiaSubgroupIn ℚ ⊓ (IsScalarTower.toAlgHom ℚ L (AlgebraicClosure ℚ)).fieldRange.fixingSubgroup))) : AlgebraicClosure ℚ) = algebraMap A (AlgebraicClosure ℚ) a * ((o' : ↥(IntermediateField.fixedField (Pl.inertiaSubgroupIn ℚ ⊓ (IsScalarTower.toAlgHom ℚ L (AlgebraicClosure ℚ)).fieldRange.fixingSubgroup))) : AlgebraicClosure ℚ)) := by
-  exact UIFL.main p L A hAp Pl hPl hAPl
+        ((o : ↥(IntermediateField.fixedField (Pl.inertiaSubgroupIn ℚ ⊓ (IsScalarTower.toAlgHom ℚ L (AlgebraicClosure ℚ)).fieldRange.fixingSubgroup))) : AlgebraicClosure ℚ) = algebraMap A (AlgebraicClosure ℚ) a * ((o' : ↥(IntermediateField.fixedField (Pl.inertiaSubgroupIn ℚ ⊓ (IsScalarTower.toAlgHom ℚ L (AlgebraicClosure ℚ)).fieldRange.fixingSubgroup))) : AlgebraicClosure ℚ)) := UIFL.main p L A hAp Pl hPl hAPl

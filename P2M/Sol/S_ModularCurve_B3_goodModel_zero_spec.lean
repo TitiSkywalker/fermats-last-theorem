@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TatePoint
-import Definitions.Def_ModularCurve_SpecialisationVocab
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TatePoint
+public import Definitions.Def_ModularCurve_SpecialisationVocab
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_B3_goodModel_zero_spec
 
 set_option maxHeartbeats 6400000
@@ -83,8 +89,7 @@ theorem coeff_zero_pow_mem {x : H} (hx : x ∈ integralO) (k : ℕ) :
   coeff_zero_pow_of_integral (mem_integralO.mp hx) k
 
 theorem delta_j0 (a : Qbar) : (⟨0, 0, 0, 0, a⟩ : WeierstrassCurve Qbar).Δ = -432 * a ^ 2 := by
-  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈]
+  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]
   ring
 
 theorem c4_j0 (a : Qbar) : (⟨0, 0, 0, 0, a⟩ : WeierstrassCurve Qbar).c₄ = 0 := by

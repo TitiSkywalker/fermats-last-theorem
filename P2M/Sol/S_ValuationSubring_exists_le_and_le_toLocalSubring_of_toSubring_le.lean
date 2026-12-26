@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_le_and_le_toLocalSubring_of_toSubring_le
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem inv_mem_of_isUnit {S : Type*} [SetLike S K] [SubringClass S K] (s : S) {
     have h1 : ((u : s) * (u⁻¹ : (↥s)ˣ) : s) = 1 := Units.mul_inv u
     have h2 := congrArg (fun t : s => (t : K)) h1
     rw [hu] at h2
-    simpa using h2
+    exact h2
   rw [inv_eq_of_mul_eq_one_right hmul]
   exact ((u⁻¹ : (↥s)ˣ) : s).2
 

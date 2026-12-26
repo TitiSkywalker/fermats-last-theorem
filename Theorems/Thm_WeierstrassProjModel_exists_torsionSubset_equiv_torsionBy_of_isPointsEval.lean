@@ -1,7 +1,12 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Mathlib.Algebra.Module.Torsion.Basic
-import P2M.Util
-import P2M.Sol.S_WeierstrassProjModel_exists_torsionSubset_equiv_torsionBy_of_isPointsEval
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassProjModel_exists_torsionSubset_equiv_torsionBy_of_isPointsEval
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicGeometry CategoryTheory NeronModelInfra WeierstrassProjModel
 

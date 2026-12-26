@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_Measure_exists_isHaarMeasure_subgroup_units_map_val_eq_withDensity_of_abs_det_eq
 
 set_option autoImplicit false
@@ -35,7 +41,7 @@ theorem isUnit_of_isUnit_lmul {x : M} (h : IsUnit (Algebra.lmul ℝ M x)) : IsUn
   have hLT : ∀ y, x * T y = y := by
     intro y
     have h1 := congrArg (fun f : (M →ₗ[ℝ] M)ˣ => (f : M →ₗ[ℝ] M) y) (mul_inv_cancel u)
-    simp only [Units.val_mul, Units.val_one, Module.End.mul_apply, Module.End.one_apply, hu] at h1
+    simp only [Units.val_mul, Module.End.mul_apply, Module.End.one_apply, hu] at h1
     have h2 : ∀ z, (Algebra.lmul ℝ M x) z = x * z := fun z => rfl
     rw [h2] at h1
     exact h1
@@ -185,7 +191,7 @@ theorem equivFun_ψ (c : Fin n → ℝ) : (bA A e hli hsp).equivFun ⟨ψ e c, �
 
 theorem ψ_mulVec_of_left {g : M} {P : Matrix (Fin n) (Fin n) ℝ} (hP : ∀ j, g * e j = ∑ i, P i j • e i)
     (c : Fin n → ℝ) : ψ e (Matrix.mulVec P c) = g * ψ e c := by
-  simp only [ψ_apply, Matrix.mulVec, dotProduct]
+  simp only [ψ_apply, dotProduct]
   calc ∑ i, (∑ j, P i j * c j) • e i = ∑ j, c j • ∑ i, P i j • e i := by
         simp only [Finset.sum_smul, Finset.smul_sum, smul_smul, mul_comm (c _)]
         rw [Finset.sum_comm]
@@ -194,7 +200,7 @@ theorem ψ_mulVec_of_left {g : M} {P : Matrix (Fin n) (Fin n) ℝ} (hP : ∀ j, 
 
 theorem ψ_mulVec_of_right {g : M} {Q : Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ j, e j * g = ∑ i, Q i j • e i)
     (c : Fin n → ℝ) : ψ e (Matrix.mulVec Q c) = ψ e c * g := by
-  simp only [ψ_apply, Matrix.mulVec, dotProduct]
+  simp only [ψ_apply, dotProduct]
   calc ∑ i, (∑ j, Q i j * c j) • e i = ∑ j, c j • ∑ i, Q i j • e i := by
         simp only [Finset.sum_smul, Finset.smul_sum, smul_smul, mul_comm (c _)]
         rw [Finset.sum_comm]
@@ -408,7 +414,7 @@ theorem volume_setOf_not_isUnit_ψ
   have hT0 : ∀ t : ℝ, T (Pi.single 0 t) = t • w := by
     intro t
     rw [hT, Module.Basis.equivFun_symm_apply, Fin.sum_univ_succ, hb0]
-    simp [Pi.single_apply, Fin.succ_ne_zero]
+    simp [Fin.succ_ne_zero]
 
   set Φ : (Fin (m + 1) → ℝ) ≃ᵐ ℝ × (Fin m → ℝ) := MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) 0 with hΦ
   have hΦmp : MeasurePreserving Φ (volume : Measure (Fin (m + 1) → ℝ))
@@ -426,13 +432,13 @@ theorem volume_setOf_not_isUnit_ψ
         rw [hΦ]
         ext j
         refine Fin.cases ?_ (fun j => ?_) j <;>
-          simp [MeasurableEquiv.piFinSuccAbove, Fin.insertNthEquiv, Fin.insertNth_apply_same,
+          simp [MeasurableEquiv.piFinSuccAbove, Fin.insertNth_apply_same,
             Fin.insertNth_apply_succAbove]
       map_smul' := fun r p => by
         rw [hΦ]
         ext j
         refine Fin.cases ?_ (fun j => ?_) j <;>
-          simp [MeasurableEquiv.piFinSuccAbove, Fin.insertNthEquiv, Fin.insertNth_apply_same,
+          simp [MeasurableEquiv.piFinSuccAbove, Fin.insertNth_apply_same,
             Fin.insertNth_apply_succAbove] } with hΦL
   have hΦL_apply : ∀ p, ΦL p = Φ.symm p := fun p => rfl
   have hΦL0 : ∀ t : ℝ, ΦL (t, 0) = Pi.single 0 t := by
@@ -440,8 +446,8 @@ theorem volume_setOf_not_isUnit_ψ
     rw [hΦL_apply, hΦ]
     ext j
     refine Fin.cases ?_ (fun j => ?_) j
-    · simp [MeasurableEquiv.piFinSuccAbove, Fin.insertNthEquiv, Fin.insertNth_apply_same]
-    · simp [MeasurableEquiv.piFinSuccAbove, Fin.insertNthEquiv, Fin.insertNth_apply_succAbove, Pi.single_apply,
+    · simp [Fin.insertNthEquiv, Fin.insertNth_apply_same]
+    · simp [Fin.insertNthEquiv, Fin.insertNth_apply_succAbove, Pi.single_apply,
         Fin.succ_ne_zero]
   set θ : (ℝ × (Fin m → ℝ)) →ₗ[ℝ] M := (ψ e) ∘ₗ (T : (Fin (m + 1) → ℝ) →ₗ[ℝ] (Fin (m + 1) → ℝ)) ∘ₗ ΦL with hθ
   have hθ1 : ∀ t : ℝ, θ (t, 0) = t • (1 : M) := by
@@ -461,7 +467,7 @@ theorem volume_setOf_not_isUnit_ψ
       exact hc
     · rintro ⟨c', hc', rfl⟩
       simp only [hθ, LinearMap.comp_apply, LinearEquiv.coe_coe, hΦL_apply, MeasurableEquiv.symm_apply_apply] at hc'
-      simpa using hc'
+      exact hc'
   rw [hset, Measure.addHaar_image_linearMap, hΦmp.measure_preimage]
   · rw [hnull, mul_zero]
   · exact ((isClosed_setOf_not_isUnit.preimage θ.continuous_of_finiteDimensional).measurableSet).nullMeasurableSet
@@ -547,7 +553,7 @@ theorem ν_compl_A (hsp : Submodule.span ℝ (Set.range e) = Subalgebra.toSubmod
     rw [Measure.map_apply (measurable_ψ e) (isClosed_A A).measurableSet.compl]
     have : (ψ e) ⁻¹' ((A : Set M)ᶜ) = ∅ := by
       ext c
-      simp only [Set.mem_preimage, Set.mem_compl_iff, SetLike.mem_coe, Set.mem_empty_iff_false, iff_false, not_not]
+      simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_empty_iff_false, iff_false, not_not]
       exact ψ_mem A e hsp c
     rw [this, measure_empty]
   rw [Measure.restrict_eq_zero.2 h0, lintegral_zero_measure]
@@ -558,7 +564,7 @@ theorem ν_compl_range (hΓ : ∀ g : Mˣ, g ∈ Γ ↔ (g : M) ∈ A)
   rw [range_incl A Γ hΓ]
   have : ((A : Set M) \ {x | ¬ IsUnit x})ᶜ ⊆ (A : Set M)ᶜ ∪ ((A : Set M) ∩ {x | ¬ IsUnit x}) := by
     intro x hx
-    simp only [Set.mem_compl_iff, Set.mem_diff, Set.mem_setOf_eq, not_and, not_not] at hx
+    simp only [Set.mem_compl_iff, Set.mem_diff, not_and, not_not] at hx
     by_cases hA : x ∈ (A : Set M)
     · exact Or.inr ⟨hA, hx hA⟩
     · exact Or.inl hA
@@ -592,7 +598,7 @@ theorem τ_isMulLeftInvariant (hΓ : ∀ g : Mˣ, g ∈ Γ ↔ (g : M) ∈ A) (h
       refine ⟨t⁻¹ * s', by simpa using hs', ?_⟩
       have h1 : ((↑(t⁻¹ * s' : Γ) : Mˣ) : M) = ((↑(t⁻¹ : Γ) : Mˣ) : M) * ((s' : Mˣ) : M) := by simp
       rw [h1, hx]
-      simp [← mul_assoc]
+      simp
   rw [himg]
   exact ν_preimage_mul_left e χ A Γ hχ hli hsp hleft t.2 ((measurableEmbedding_incl A Γ hΓ).measurableSet_image' hS)
 
@@ -614,7 +620,7 @@ theorem τ_isMulRightInvariant (hΓ : ∀ g : Mˣ, g ∈ Γ ↔ (g : M) ∈ A) (
       refine ⟨s' * t⁻¹, by simpa using hs', ?_⟩
       have h1 : ((↑(s' * t⁻¹ : Γ) : Mˣ) : M) = ((s' : Mˣ) : M) * ((↑(t⁻¹ : Γ) : Mˣ) : M) := by simp
       rw [h1, hx]
-      simp [mul_assoc]
+      simp
   rw [himg]
   exact ν_preimage_mul_right e χ A Γ hχ hli hsp hright t.2 ((measurableEmbedding_incl A Γ hΓ).measurableSet_image' hS)
 
@@ -659,7 +665,7 @@ theorem τ_lt_top_of_isCompact (hΓ : ∀ g : Mˣ, g ∈ Γ ↔ (g : M) ∈ A) (
   have hKtop : K ≠ ⊤ := ENNReal.inv_ne_top.2 (ENNReal.ofReal_pos.2 hpos).ne'
   have hbound : ∀ x ∈ incl Γ '' C, dens χ x ≤ K := by
     intro x hx
-    simp only [dens, hK]
+    simp only [dens]
     exact ENNReal.inv_le_inv.2 (ENNReal.ofReal_le_ofReal (hmin hx))
   have hle : ν e χ (incl Γ '' C) ≤ K * (Measure.map (ψ e) volume) (incl Γ '' C) := by
     rw [ν, withDensity_apply _ hCM.measurableSet]

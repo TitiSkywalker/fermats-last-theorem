@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Complex_neg_re_deriv_div_le_sub_sum_re_inv_sub_of_norm_le_exp_of_ne_zero_of_lt_re
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_neg_re_deriv_div_le_sub_sum_re_inv_sub_of_norm_le_exp_of_ne_zero_of_lt_re
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_div_le_one_sub_of_apply_eq_zero_of_norm_le_exp_of_three_four_one_nonneg
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ theorem log_2048_le : Real.log 2048 ≤ 8 := by
   rw [h, Real.log_pow]
   have := Real.log_two_lt_d9
   push_cast
-  nlinarith
+  linarith
 
 theorem M_bound (r 𝓛 : ℝ) (hr : 0 < r) (hr1 : r ≤ 1) (h𝓛 : 1 ≤ r * 𝓛) :
     Real.log (Real.exp (2 * 𝓛) / (r / (2048 * 𝓛)) ^ 2) + 1 ≤ 22 * 𝓛 := by
@@ -46,7 +51,7 @@ theorem M_bound (r 𝓛 : ℝ) (hr : 0 < r) (hr1 : r ≤ 1) (h𝓛 : 1 ≤ r * �
   have h2048 := log_2048_le
   rw [hlogδ]
   push_cast
-  nlinarith
+  linarith
 
 theorem main (F₁ F₂ : ℂ → ℂ) (β γ r 𝓛 C₀ : ℝ)
     (hr : 0 < r) (hr1 : r ≤ 1) (h𝓛 : 1 ≤ r * 𝓛) (hC₀ : 0 ≤ C₀) (hC₀𝓛 : C₀ ≤ 𝓛)
@@ -83,20 +88,20 @@ theorem main (F₁ F₂ : ℂ → ℂ) (β γ r 𝓛 C₀ : ℝ)
   have hδ0 : 0 < δ := by positivity
   have hδr : δ ≤ r / 2048 := by
     rw [hδ_def, div_le_div_iff₀ (by positivity) (by norm_num)]
-    nlinarith
+    linarith
   set σ : ℝ := 1 + δ with hσ_def
   have hσ1 : 1 < σ := by linarith
   have hσr : σ ≤ 1 + r := by linarith
 
   have hgoal_small : r / (20000 * 𝓛) ≤ r / 4 := by
     rw [div_le_div_iff₀ (by positivity) (by norm_num)]
-    nlinarith
+    linarith
 
   by_cases hfar : r / 2 < σ - β
   ·
     have : r / 4 ≤ 1 - β := by
       have h1 : σ - β = 1 - β + δ := by rw [hσ_def]; ring
-      nlinarith
+      linarith
     linarith
   push Not at hfar
 
@@ -105,7 +110,7 @@ theorem main (F₁ F₂ : ℂ → ℂ) (β γ r 𝓛 C₀ : ℝ)
     rw [hM_def, Real.exp_log (by positivity)]
   have hM1 : M + 1 ≤ 22 * 𝓛 := by
     have := M_bound r 𝓛 hr hr1 h𝓛
-    simpa [hM_def, hδ_def] using this
+    simpa [hδ_def] using this
 
   have hlo₁ := h1lo σ hσ1 hσr
   have hlo₂ := h2lo σ hσ1 hσr

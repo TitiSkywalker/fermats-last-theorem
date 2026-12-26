@@ -1,7 +1,12 @@
-import Definitions.Def_CuspForm_HeckeLocal
-import Theorems.Thm_CuspForm_linearIndependent_of_mem_intLattice
-import Theorems.Thm_CuspForm_exists_heckeULin_mul_aeval_eq_zero_isIntegral_of_sq_dvd_of_not_cube_dvd
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Theorems.Thm_CuspForm_linearIndependent_of_mem_intLattice
+public import Theorems.Thm_CuspForm_exists_heckeULin_mul_aeval_eq_zero_isIntegral_of_sq_dvd_of_not_cube_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_heckeULin_mul_aeval_eq_zero_of_sq_dvd_of_not_cube_dvd
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero CuspForm.coe_traceLin_apply ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply CuspForm.coe_heckeULowerLin_apply PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
@@ -76,7 +81,7 @@ theorem exists_int_poly_of_mul_aeval_eq_zero
   have hpow : ∀ (n : ℕ) (v : V), (x ^ (n + 1)) v = 0 → x v = 0 := by
     intro n
     induction n with
-    | zero => intro v hv; simpa using hv
+    | zero => intro v hv; exact hv
     | succ n ih =>
       intro v hv
       apply ih
@@ -100,7 +105,7 @@ theorem exists_int_poly_of_mul_aeval_eq_zero
       obtain ⟨n, hn⟩ : ∃ n, m = n + 1 := ⟨m - 1, (Nat.sub_add_cancel hmpos).symm⟩
       have h : (x ^ (n + 1)) (aeval x R v) = 0 := by
         rw [← hn, ← Module.End.mul_apply, ← hfac, hχx, LinearMap.zero_apply]
-      simpa using hpow n _ h
+      exact hpow n _ h
 
   set Rc : ℂ[X] := R.map (Int.castRingHom ℂ) with hRc
   have hRcmonic : Rc.Monic := hRmonic.map _

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_LinearMap_bijective_of_forall_bijective_baseChange_quotient_maximal
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LinearMap_bijective_of_forall_bijective_baseChange_quotient_maximal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_bijective_rTensor_dual_bezoutian_of_forall_field
 
 set_option autoImplicit false
@@ -65,7 +70,7 @@ lemma bezout_aS
       ∑ j, aS a S i j * (MvPolynomial.X j ⊗ₜ[S] 1 - 1 ⊗ₜ[S] MvPolynomial.X j) := by
   intro i
   have := congrArg (psi S) (ha i)
-  simpa [map_sub, map_sum, map_mul, fS, aS] using this
+  simpa [map_sub, map_mul, fS, aS] using this
 
 noncomputable def iota : Q f →ₐ[R] Q (fS f S) :=
   Ideal.quotientMapₐ _ (mapP S) (by
@@ -168,7 +173,7 @@ lemma square :
   have hs : s ⊗ₜ[R] φ = s • ((1 : S) ⊗ₜ[R] φ) := by simp [TensorProduct.smul_tmul']
   rw [hs, map_smul, map_smul]
   congr 1
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, LinearMap.baseChange_tmul,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.baseChange_tmul,
     AlgEquiv.toLinearEquiv_apply]
   change deltaFwd f S (1 ⊗ₜ theta f a φ) = _
   rw [deltaFwd_tmul, one_smul]
@@ -184,7 +189,7 @@ lemma bijective_iff :
     funext ω
     have := congr($hsq ((gamma f S).symm ω))
     simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, LinearEquiv.apply_symm_apply] at this
-    simpa using this.symm
+    exact this.symm
   rw [hfun, EquivLike.comp_bijective, EquivLike.bijective_comp]
 
 end general

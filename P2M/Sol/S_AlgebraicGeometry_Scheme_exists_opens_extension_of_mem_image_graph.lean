@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isIntegral_image_and_isIso_stalkMap_toImage_genericPoint
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isIso_stalkMap_of_isIso_stalkMap_genericPoint
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_opens_extension_of_fromSpecStalk
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isIntegral_image_and_isIso_stalkMap_toImage_genericPoint
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isIso_stalkMap_of_isIso_stalkMap_genericPoint
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_opens_extension_of_fromSpecStalk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_opens_extension_of_mem_image_graph
 
 set_option autoImplicit false
@@ -284,7 +289,7 @@ theorem stepF {G H Γ GK S : Scheme.{u}} (g : G ⟶ S) (h : H ⟶ S) [IsIntegral
   have hrangeξ : Set.range (G.fromSpecStalk (genericPoint G)).base = {genericPoint G} := by
     rw [Scheme.range_fromSpecStalk]
     ext y
-    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
+    simp only [Set.mem_setOf_eq]
     exact ⟨fun hy => (hy.antisymm ((genericPoint_spec G).specializes (Set.mem_univ y))).eq,
       fun hy => hy ▸ le_rfl⟩
 

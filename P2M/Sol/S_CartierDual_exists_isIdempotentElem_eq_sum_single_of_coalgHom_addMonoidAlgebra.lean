@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CartierDual_exists_isIdempotentElem_eq_sum_single_of_coalgHom_addMonoidAlgebra
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem solution
 
   have hrepr : ∀ b : B, f b = ∑ m, AddMonoidAlgebra.single m ((f b).coeff m) := fun b =>
     (AddMonoidAlgebra.coeffLinearEquiv S).injective (by
-      simp only [map_sum, AddMonoidAlgebra.coeffLinearEquiv_apply, AddMonoidAlgebra.coeff_single]
+      simp only [map_sum, AddMonoidAlgebra.coeff_single]
       exact (Finsupp.univ_sum_single (f b).coeff).symm)
   have hreprL : ∀ b : B, (f : B →ₗ[S] AddMonoidAlgebra S M) b =
       ∑ m, AddMonoidAlgebra.single m ((f b).coeff m) :=
@@ -50,7 +56,7 @@ theorem solution
           (TensorProduct.map (f : B →ₗ[S] AddMonoidAlgebra S M) (f : B →ₗ[S] AddMonoidAlgebra S M)) := by
       apply TensorProduct.ext'
       intro u v
-      simp [TensorProduct.dualDistrib_apply, L]
+      simp [L]
     rw [hnat, LinearMap.comp_apply, ← LinearMap.comp_apply (TensorProduct.map _ _) comul,
       CoalgHomClass.map_comp_comul, LinearMap.comp_apply, hreprL x, map_sum, map_sum]
     simp only [AddMonoidAlgebra.comul_single, CommSemiring.comul_apply, TensorProduct.map_tmul,
@@ -64,15 +70,15 @@ theorem solution
     by_cases hac : a = c
     · subst hac
       rw [if_pos rfl, Finset.sum_eq_single a]
-      · simp [Finsupp.single_apply]
+      · simp
       · intro m _ hma
-        simp [Finsupp.single_apply, hma]
+        simp [hma]
       · intro h; exact absurd (Finset.mem_univ a) h
     · rw [if_neg hac]
       refine Finset.sum_eq_zero (fun m _ => ?_)
       by_cases hma : m = a
-      · subst hma; simp [Finsupp.single_apply, hac]
-      · simp [Finsupp.single_apply, hma]
+      · subst hma; simp [hac]
+      · simp [hma]
   refine ⟨e, ?_, ?_, ?_, ?_⟩
   ·
     intro m
@@ -95,7 +101,7 @@ theorem solution
     have h1 : (∑ m, (f x).coeff m) = counit (R := S) (f x) := by
       conv_rhs => rw [hrepr x]
       rw [map_sum]
-      simp [AddMonoidAlgebra.counit_single, CommSemiring.counit_apply]
+      simp [CommSemiring.counit_apply]
     rw [h1, CoalgHomClass.counit_comp_apply]
   · intro b
     simp only [he]

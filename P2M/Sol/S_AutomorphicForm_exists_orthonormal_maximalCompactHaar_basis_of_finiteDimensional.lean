@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_orthonormal_maximalCompactHaar_basis_of_finiteDimensional
 
 set_option autoImplicit false
@@ -99,7 +105,7 @@ theorem exists_orthonormal_basis_maximalCompact_pairing
     have hsum := B.sum_repr ⟨φ, hφ⟩
     have hval : φ = ∑ i, (B.repr ⟨φ, hφ⟩).ofLp i • (B i : AdelicGL2 (𝓞 K) K → ℂ) := by
       have := congrArg (fun v : V => (v : AdelicGL2 (𝓞 K) K → ℂ)) hsum
-      simp only [Submodule.coe_sum, Submodule.coe_smul] at this
+      simp only [Submodule.coe_sum] at this
       exact this.symm
     rw [hval]
     exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)

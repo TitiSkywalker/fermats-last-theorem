@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_kummer_degreeThree_exactness_continuousH2Sr_of_smooth_of_divisible
 
 set_option autoImplicit false
@@ -15,6 +18,7 @@ p2m_open "CategoryTheory CategoryTheory.MonoidalCategory Module groupCohomology 
 open scoped Classical NumberField.LevelArith TensorProduct Pointwise
 set_option maxHeartbeats 1600000
 set_option Elab.async false
+set_option Elab.async true
 open IsDedekindDomain
 open scoped NumberField
 
@@ -107,7 +111,7 @@ lemma exists_level_forall_fixed (hsm : ∀ a : E, IsLevelConstantSr₁ r S (fun 
     refine ⟨F, hF, hN, fun b hb s hs => ?_⟩
     rcases Set.mem_insert_iff.mp hb with rfl | hb
     · have h3 := h₂ 1 s (IntermediateField.fixingSubgroup_antitone (le_sup_right.trans hle) hs)
-      simp only [one_mul, map_one, Module.End.one_apply] at h3
+      simp only [one_mul, map_one] at h3
       exact h3
     · exact h₁ b hb s (IntermediateField.fixingSubgroup_antitone (le_sup_left.trans hle) hs)
 
@@ -202,7 +206,7 @@ lemma LCF_read₂_iff {X : Type} (f : G × G → X) : LCF r S (read₂ f) ↔ Is
     simpa [read₂] using this
   · rintro ⟨F, hF, h⟩
     refine ⟨F, hF, fun g s hs => ?_⟩
-    simp only [read₂, Pi.mul_apply]
+    simp only [read₂]
     exact h _ _ _ _ (hs 0) (hs 1)
 
 lemma LCF_unread₂ {X : Type} {b : (Fin 2 → G) → X} (hb : LCF r S b) : IsLevelConstantSr₂ r S (unread₂ b) := by
@@ -241,7 +245,7 @@ lemma d23_d12 (x : (Fin 1 → G) → E) :
     ((inhomogeneousCochains E).d 2 3).hom (((inhomogeneousCochains E).d 1 2).hom x) = 0 := by
   have h := (inhomogeneousCochains E).d_comp_d 1 2 3
   have := congrArg (fun φ => (ConcreteCategory.hom φ) x) h
-  simp only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply, ModuleCat.hom_zero, LinearMap.zero_apply] at this
+  simp only [LinearMap.coe_comp, Function.comp_apply, ModuleCat.hom_zero, LinearMap.zero_apply] at this
   exact this
 
 end bridges
@@ -255,7 +259,7 @@ abbrev valF {n : ℕ} (e : (Fin n → G) → repTorsionP p E) : (Fin n → G) �
 
 lemma p_smul_valF {n : ℕ} (e : (Fin n → G) → repTorsionP p E) : (p : k) • valF E p e = 0 := by
   funext v
-  simp only [Pi.smul_apply, Pi.zero_apply, valF]
+  simp only [Pi.smul_apply, Pi.zero_apply]
   exact (Submodule.mem_torsionBy_iff (p : k) _).mp (e v).2
 
 lemma LCF_valF_iff {n : ℕ} (e : (Fin n → G) → repTorsionP p E) : LCF r S (valF E p e) ↔ LCF r S e := by
@@ -294,7 +298,7 @@ theorem clauseA (hsm : ∀ a : E, IsLevelConstantSr₁ r S (fun g : G => E.ρ g 
       rw [Pi.sub_apply, smul_sub, hpb]
       have h0 : (p : k) • valF E p e ![x.1, x.2] = 0 := by
         have := congrFun (p_smul_valF E p e) ![x.1, x.2]
-        simpa using this
+        exact this
       rw [h0, sub_zero]
       rfl
     rw [hc, map_smul, Nat.cast_smul_eq_nsmul]
@@ -316,7 +320,7 @@ theorem clauseA (hsm : ∀ a : E, IsLevelConstantSr₁ r S (fun g : G => E.ρ g 
       have h2 := congrFun h1 v
       simp only [Pi.smul_apply] at h2
       rw [he', Pi.sub_apply, Pi.sub_apply, smul_sub, smul_sub, hpb, h2, hda]
-      simp [read₂, Pi.sub_apply, Pi.smul_apply]
+      simp [read₂, Pi.smul_apply]
     refine ⟨fun v => ⟨e' v, (Submodule.mem_torsionBy_iff (p : k) _).2 (hpe' v)⟩, ?_, ?_⟩
     · rw [← LCF_valF_iff]
       change LCF r S e'

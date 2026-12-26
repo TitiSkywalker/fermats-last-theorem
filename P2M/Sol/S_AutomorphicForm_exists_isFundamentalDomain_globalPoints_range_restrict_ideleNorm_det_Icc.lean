@@ -1,8 +1,13 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range_restrict_ideleNorm_det_Icc
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -58,7 +63,7 @@ private theorem eq_of_mul_mem_rightTranslate {V W : Set G} (hVΓ : V ∩ (Γ : S
   have hδW : ((δ : G) * z) * h⁻¹ ∈ W := hδ
   have hkey : (((γ : G) * z) * h⁻¹) * (((δ : G) * z) * h⁻¹)⁻¹ ∈ V := hWV _ hγW _ hδW
   have hsimp : (((γ : G) * z) * h⁻¹) * (((δ : G) * z) * h⁻¹)⁻¹ = (γ : G) * (δ : G)⁻¹ := by
-    simp only [mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel_left, mul_inv_cancel_left]
+    simp only [mul_inv_rev, mul_assoc, inv_mul_cancel_left, mul_inv_cancel_left]
   rw [hsimp] at hkey
   have hmemΓ : (γ : G) * (δ : G)⁻¹ ∈ Γ := mul_mem γ.2 (inv_mem δ.2)
   have hone : (γ : G) * (δ : G)⁻¹ ∈ V ∩ (Γ : Set G) := ⟨hkey, hmemΓ⟩
@@ -85,7 +90,7 @@ private theorem coe_mul_mem_orbitMeets_iff {S : Set G} (δ : ↥Γ) {x : G} :
   · rintro ⟨γ, hγ⟩
     exact ⟨γ * δ, by simpa [mul_assoc] using hγ⟩
   · rintro ⟨γ, hγ⟩
-    exact ⟨γ * δ⁻¹, by simpa [mul_assoc] using hγ⟩
+    exact ⟨γ * δ⁻¹, by simpa using hγ⟩
 
 private def fdPiece (Γ : Subgroup G) (W : Set G) (e : ℕ → G) (n : ℕ) : Set G :=
   rightTranslate W (e n) \ ⋃ m, ⋃ (_ : m < n), orbitMeets Γ (rightTranslate W (e m))
@@ -289,7 +294,7 @@ private theorem secondCountableTopology_restrictedProduct {ι : Type*} [Countabl
     rw [Filter.eventually_principal]
     intro i hi
     by_contra hmem
-    exact hi (by simpa using hfin.mem_toFinset.mpr hmem)
+    exact hi (hfin.mem_toFinset.mpr hmem)
   exact TopologicalSpace.secondCountableTopology_of_countable_cover hUopen hcover
 
 open IsDedekindDomain in
@@ -377,13 +382,13 @@ private theorem exists_isOpen_inter_range_globalPoints_eq_singleton :
       hUopen.preimage (hent i j)
   · ext g
     simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage, Set.mem_singleton_iff,
-      SetLike.mem_coe, MonoidHom.mem_range]
+      SetLike.mem_coe]
     constructor
     · rintro ⟨hg, γ, rfl⟩
       have hγ : ((γ : Matrix.GeneralLinearGroup (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) = 1 := by
         ext i j
         have := hg i j
-        simp only [ent, val_globalPoints, Units.val_one, Matrix.map_apply] at this
+        simp only [ent, val_globalPoints, Matrix.map_apply] at this
         have h' : algebraMap F (AdeleRing (𝓞 F) F)
             (((γ : Matrix.GeneralLinearGroup (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) i j
               - (1 : Matrix (Fin 2) (Fin 2) F) i j) ∈ U := by

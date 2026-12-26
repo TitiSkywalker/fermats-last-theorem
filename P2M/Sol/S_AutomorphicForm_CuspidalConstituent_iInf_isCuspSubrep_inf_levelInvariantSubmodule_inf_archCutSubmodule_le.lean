@@ -1,14 +1,17 @@
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_isCuspSubrep_span_cyclic_and_mem_and_le
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_continuous_rightConv_of_continuous_of_hasCompactSupport
-import Theorems.Thm_AutomorphicForm_exists_integral_rightTranslate_eq_inv_card_mul_sum
-import Theorems.Thm_AutomorphicForm_exists_integral_rightConv_eq_rightConv
-import Theorems.Thm_AutomorphicForm_isFactorizableTestFn_comp_inv_mul
-import Theorems.Thm_AutomorphicForm_exists_linearMap_archCutProjector
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_isCuspSubrep_span_cyclic_and_mem_and_le
+public import Theorems.Thm_AutomorphicForm_continuous_rightConv_of_continuous_of_hasCompactSupport
+public import Theorems.Thm_AutomorphicForm_exists_integral_rightTranslate_eq_inv_card_mul_sum
+public import Theorems.Thm_AutomorphicForm_exists_integral_rightConv_eq_rightConv
+public import Theorems.Thm_AutomorphicForm_isFactorizableTestFn_comp_inv_mul
+public import Theorems.Thm_AutomorphicForm_exists_linearMap_archCutProjector
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_iInf_isCuspSubrep_inf_levelInvariantSubmodule_inf_archCutSubmodule_le
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AdelicDock.coe_finEmbed AdelicDock.splice_apply_self
@@ -46,7 +49,7 @@ theorem commute_of_glArch_eq_one_of_glFin_eq_one {g k : AdelicGL2 (𝓞 F) F}
   · show adeleFin (𝓞 F) F (((g * k : AdelicGL2 (𝓞 F) F) : Matrix _ _ _) i j) =
       adeleFin (𝓞 F) F (((k * g : AdelicGL2 (𝓞 F) F) : Matrix _ _ _) i j)
     rw [Units.val_mul, Units.val_mul, Matrix.mul_apply, Matrix.mul_apply, map_sum, map_sum]
-    simp only [map_mul, hk', Matrix.one_apply, Fin.sum_univ_two, Fin.isValue]
+    simp only [map_mul, hk', Matrix.one_apply, Fin.sum_univ_two]
     fin_cases i <;> fin_cases j <;> simp
 
 variable (U : Subgroup (AdelicGL2 (𝓞 F) F)) (hU : IsCompact (U : Set (AdelicGL2 (𝓞 F) F)))
@@ -67,7 +70,7 @@ theorem levelAvg_add {φ ψ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : Continuous φ
   haveI : CompactSpace U := isCompact_iff_compactSpace.mp hU
   haveI : (subgroupProb F U hU).IsHaarMeasure := by unfold subgroupProb; infer_instance
   funext x
-  simp only [levelAvg, Pi.add_apply]
+  simp only [levelAvg]
   have hi : ∀ {θ : AdelicGL2 (𝓞 F) F → ℂ}, Continuous θ →
       Integrable (fun u : U => θ (x * (u : AdelicGL2 (𝓞 F) F))) (subgroupProb F U hU) := fun hθ =>
     (hθ.comp (continuous_const.mul continuous_subtype_val)).integrable_of_hasCompactSupport
@@ -77,7 +80,7 @@ theorem levelAvg_add {φ ψ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : Continuous φ
 theorem levelAvg_smul (c : ℂ) (φ : AdelicGL2 (𝓞 F) F → ℂ) :
     levelAvg F U hU (c • φ) = c • levelAvg F U hU φ := by
   funext x
-  simp only [levelAvg, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.smul_apply, smul_eq_mul]
   exact integral_const_mul c _
 
 theorem levelAvg_eq_self {φ : AdelicGL2 (𝓞 F) F → ℂ}

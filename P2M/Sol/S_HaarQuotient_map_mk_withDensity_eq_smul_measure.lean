@@ -1,8 +1,12 @@
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import P2M.Util
+module
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HaarQuotient_map_mk_withDensity_eq_smul_measure
 
 set_option autoImplicit false
@@ -153,5 +157,4 @@ theorem solution
     (ρ : G → ℝ≥0∞) (hρ : Measurable ρ) (c : ℝ≥0∞)
     (hρc : ∀ g : G, ∫⁻ x : H, ρ ((x : G) * g) ∂μH = c) :
     Measure.map (Quotient.mk'' : G → MulAction.orbitRel.Quotient H G) (μ.withDensity ρ) =
-      c • HaarQuotient.measure μ H μH := by
-  exact HaarQuotient.map_mk_withDensity_eq_smul_measure' μ H hH μH ρ hρ c hρc
+      c • HaarQuotient.measure μ H μH := HaarQuotient.map_mk_withDensity_eq_smul_measure' μ H hH μH ρ hρ c hρc

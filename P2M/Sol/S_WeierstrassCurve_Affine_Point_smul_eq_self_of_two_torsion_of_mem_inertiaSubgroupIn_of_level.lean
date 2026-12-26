@@ -1,13 +1,14 @@
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.Tactic.LinearCombination
-import Theorems.Thm_WeierstrassCurve_valuation_sq_eq_of_two_torsion_of_not_inZeroComponentAt
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.RingTheory.Valuation.RamificationGroup
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Theorems.Thm_WeierstrassCurve_valuation_sq_eq_of_two_torsion_of_not_inZeroComponentAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_Point_smul_eq_self_of_two_torsion_of_mem_inertiaSubgroupIn_of_level
 
 open scoped Pointwise
@@ -152,7 +153,7 @@ theorem solution
     intro u v huv
     have := huv.1
     rw [Affine.equation_iff] at this
-    simpa using this
+    exact this
   have h2 : 2 * y + (W.a₁ : (AlgebraicClosure ℚ)) * x + W.a₃ = 0 := by
     have ha₁ : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).a₁ = (W.a₁ : (AlgebraicClosure ℚ)) := by simp
     have ha₃ : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).a₃ = (W.a₃ : (AlgebraicClosure ℚ)) := by simp

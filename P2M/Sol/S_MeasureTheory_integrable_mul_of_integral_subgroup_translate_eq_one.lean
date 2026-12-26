@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_integrable_mul_of_integral_subgroup_translate_eq_one
 
 set_option autoImplicit false
@@ -126,7 +132,7 @@ theorem lintegral_enorm_mul_lt_top (F : G → ℂ) (hFm : Measurable F) {C : ℝ
           refine lintegral_congr fun x => ?_
           have hF : F ((t : G)⁻¹ * x) = F x := by
             have := hFT t⁻¹ x
-            simpa using this
+            exact this
           rw [hF]
       _ = ∫⁻ t : T, ∫⁻ x, ‖F x‖ₑ * ENNReal.ofReal (w ((t : G) * x)) * U.indicator 1 x ∂μ ∂τ := by
           rw [← lintegral_inv_eq_self]

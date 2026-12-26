@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_mem_typePreserving_iff_even_of_det_eq_mul_zpow
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_valuationSubring_ratClosure_and_irreducible_natCast_and_finite_quotient_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_mem_typePreserving_iff_even_of_det_eq_mul_zpow
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_valuationSubring_ratClosure_and_irreducible_natCast_and_finite_quotient_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_mem_typePreserving_iff_even_padicValRat_nrd
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq LocalGL2.swapUnit_val
 
@@ -29,14 +34,14 @@ variable {R : Type*} [CommRing R] {a b : R}
 theorem sq_sub_trd_smul_add_nrd (x : ℍ[R, a, b]) :
     x * x - QuaternionAlgebra.trd x • x + QuaternionAlgebra.nrd x • (1 : ℍ[R, a, b]) = 0 := by
   obtain ⟨x0, x1, x2, x3⟩ := x
-  ext <;> simp [QuaternionAlgebra.nrd, QuaternionAlgebra.trd] <;> ring
+  ext <;> simp [QuaternionAlgebra.nrd] <;> ring
 
 theorem nrd_add_add_nrd_sub (x y : ℍ[R, a, b]) :
     QuaternionAlgebra.nrd (x + y) + QuaternionAlgebra.nrd (x - y) =
       2 * QuaternionAlgebra.nrd x + 2 * QuaternionAlgebra.nrd y := by
   obtain ⟨x0, x1, x2, x3⟩ := x
   obtain ⟨y0, y1, y2, y3⟩ := y
-  simp [QuaternionAlgebra.nrd]
+  simp
   ring
 
 theorem i_mul_j_ne_j_mul_i (h2 : (2 : R) ≠ 0) :

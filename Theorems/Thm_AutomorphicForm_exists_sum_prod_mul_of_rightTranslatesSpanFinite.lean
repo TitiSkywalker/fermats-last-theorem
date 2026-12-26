@@ -1,8 +1,14 @@
-import Mathlib.Algebra.Module.Pi
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.Data.Complex.Basic
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_sum_prod_mul_of_rightTranslatesSpanFinite
+module
+public import Mathlib.Algebra.Module.Pi
+public import Mathlib.LinearAlgebra.Span.Defs
+public import Mathlib.Data.Complex.Basic
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_sum_prod_mul_of_rightTranslatesSpanFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AutomorphicForm.exists_sum_prod_mul_of_rightTranslatesSpanFinite
     {G : Type*} [Group G] {n : ℕ} (K : Fin n → Subgroup G)

@@ -1,8 +1,13 @@
-import Theorems.Thm_AlgebraicCurve_exists_D_ne_zero
-import Theorems.Thm_AlgebraicCurve_pDigits_existsUnique
-import Mathlib.NumberTheory.Wilson
-import Theorems.Thm_Derivation_add_mulLeft_pow_char
-import P2M.Util
+module
+public import Theorems.Thm_AlgebraicCurve_exists_D_ne_zero
+public import Theorems.Thm_AlgebraicCurve_pDigits_existsUnique
+public import Mathlib.NumberTheory.Wilson
+public import Theorems.Thm_Derivation_add_mulLeft_pow_char
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_dlog_of_cartierOperator_fixed
 
 set_option autoImplicit false
@@ -120,7 +125,7 @@ private lemma dcoord_iter_digit (t : F) (hdt : D K F t ≠ 0) (c : F) (i k : ℕ
       rcases i with _ | j
       · simp
       · rw [Nat.succ_descFactorial_succ]
-        simp [Nat.succ_sub_succ]
+        simp
 
 private lemma dcoord_iter_sum (t : F) (hdt : D K F t ≠ 0) (a : Fin p → F) :
     ((dcoordD (K := K) t hdt).toLinearMap ^ (p - 1)) (∑ i : Fin p, a i ^ p * t ^ (i : ℕ))

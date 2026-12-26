@@ -1,7 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
-import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_mul_crossRatio
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
+public import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_mul_crossRatio
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_theta_mul_theta_basePoint
 
 set_option autoImplicit false

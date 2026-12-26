@@ -1,11 +1,16 @@
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdelicFourier_integrable_of_mem_schwartzBruhat
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_AdelicFourier_integrable_of_mem_schwartzBruhat
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isCuspidalFn_unipotentAverage
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -46,7 +51,7 @@ p2m_open_scoped "AutomorphicForm" in
 theorem AutomorphicForm.T2Aux.det_unipotentGL2 {R : Type*} [CommRing R] (x : R) :
     Matrix.GeneralLinearGroup.det (unipotentGL2 x) = 1 := by
   ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two_of]
+  simp [Matrix.GeneralLinearGroup.val_det_apply]
 end Core
 
 theorem solution
@@ -89,7 +94,7 @@ theorem solution
   have hGle : ∀ q x : AdeleRing (𝓞 F) F, ‖G (unipotentGL2 q * g * unipotentGL2 x)‖ ≤ K := by
     intro q x
     have := hG (unipotentGL2 q * g * unipotentGL2 x)
-    simpa [map_mul, AutomorphicForm.T2Aux.det_unipotentGL2, hK] using this
+    simpa [map_mul, AutomorphicForm.T2Aux.det_unipotentGL2] using this
   have hB2 : Integrable (fun p : AdeleRing (𝓞 F) F × AdeleRing (𝓞 F) F => B p.2)
       ((ProbabilityTheory.cond (adelicAddHaar (𝓞 F) F) (adelicBox F)).prod (adelicAddHaar (𝓞 F) F)) := by
     simpa using (integrable_const (1 : ℂ)).mul_prod hBint

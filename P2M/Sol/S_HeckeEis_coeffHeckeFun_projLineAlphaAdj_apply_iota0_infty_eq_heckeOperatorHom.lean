@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_ProjectiveLineMatrixAction
-import Definitions.Def_IharaIota
-import Theorems.Thm_Int_exists_modEq_and_modEq_and_isCoprime
-import Theorems.Thm_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
-import Theorems.Thm_HeckeEis_sum_repr_sub_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_exists_iota0_inv_mul_mem_heckeUpper
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_ProjectiveLineMatrixAction
+public import Definitions.Def_IharaIota
+public import Theorems.Thm_Int_exists_modEq_and_modEq_and_isCoprime
+public import Theorems.Thm_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
+public import Theorems.Thm_HeckeEis_sum_repr_sub_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_exists_iota0_inv_mul_mem_heckeUpper
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_coeffHeckeFun_projLineAlphaAdj_apply_iota0_infty_eq_heckeOperatorHom
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem projLineAct_infty_eq_infty_iff (p : ℕ) (g : SL(2, ℤ)) :
   constructor
   · intro h
     obtain ⟨w, h1, -⟩ := Quotient.exact h
-    simp only [ProjectiveLine.vecMulRow_fst, zero_mul, one_mul, zero_add] at h1
+    simp only [ProjectiveLine.vecMulRow_fst, zero_mul, one_mul] at h1
 
     have h0 : redMat p (g : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = 0 := by
       have := congrArg (fun t => (↑w⁻¹ : ZMod p) * t) h1
@@ -185,8 +190,8 @@ theorem projLineAct_alphaAdj_infty : projLineAct p !![(ℓ : ℤ), 0; 0, 1] (inf
   · rw [infty, ProjectiveLine.vecMul_mk]
     apply Quotient.sound
     refine ⟨1, ?_, ?_⟩
-    · simp [ProjectiveLine.vecMulRow_fst, redMat]
-    · simp [ProjectiveLine.vecMulRow_snd, redMat]
+    · simp [redMat]
+    · simp [redMat]
   · rfl
 
 theorem alphaAdj_mul_heckeConjMat (g : Matrix (Fin 2) (Fin 2) ℤ) (hg : (ℓ : ℤ) ∣ g 0 1) :
@@ -194,7 +199,7 @@ theorem alphaAdj_mul_heckeConjMat (g : Matrix (Fin 2) (Fin 2) ℤ) (hg : (ℓ : 
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, heckeConjMat_apply_zero_zero, heckeConjMat_apply_zero_one,
-      heckeConjMat_apply_one_zero, heckeConjMat_apply_one_one, Int.mul_ediv_cancel' hg, mul_comm]
+      heckeConjMat_apply_one_zero, Int.mul_ediv_cancel' hg, mul_comm]
 
 include hpN in
 
@@ -203,7 +208,7 @@ theorem compat (hℓp : Nat.Coprime ℓ p) (u : ↥(heckeUpper N ℓ)) :
   apply LinearMap.ext
   intro f
   funext P
-  simp only [LinearMap.comp_apply, projLineAlphaAdj_apply, rho_apply]
+  simp only [LinearMap.comp_apply, projLineAlphaAdj_apply]
   show f (projLineAct p ((heckeConj N ℓ u : Gamma0 N) : SL(2, ℤ)) (projLineAct p !![(ℓ : ℤ), 0; 0, 1] P))
     = f (projLineAct p !![(ℓ : ℤ), 0; 0, 1] (projLineAct p (((u : Gamma0 N) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) P))
   congr 1
@@ -223,8 +228,7 @@ variable (h : Gamma0 N ⧸ heckeUpper N ℓ → Gamma0 (N * p))
   (hh : ∀ q, (Ihara.ι₀ N p (h q))⁻¹ * q.out ∈ heckeUpper N ℓ)
 
 include hh in
-theorem mk_iota0_h (q : Gamma0 N ⧸ heckeUpper N ℓ) : ((Ihara.ι₀ N p (h q) : Gamma0 N) : Gamma0 N ⧸ heckeUpper N ℓ) = q := by
-  exact (QuotientGroup.eq.mpr (hh q)).trans (QuotientGroup.out_eq' q)
+theorem mk_iota0_h (q : Gamma0 N ⧸ heckeUpper N ℓ) : ((Ihara.ι₀ N p (h q) : Gamma0 N) : Gamma0 N ⧸ heckeUpper N ℓ) = q := (QuotientGroup.eq.mpr (hh q)).trans (QuotientGroup.out_eq' q)
 
 def tOf (g : Gamma0 N) (q : Gamma0 N ⧸ heckeUpper N ℓ) : ↥(heckeUpper N ℓ) :=
   ⟨(Ihara.ι₀ N p (h (g • q)))⁻¹ * (g * Ihara.ι₀ N p (h q)), by

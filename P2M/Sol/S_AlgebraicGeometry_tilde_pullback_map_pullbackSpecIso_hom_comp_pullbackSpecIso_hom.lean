@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesTildePullback
-import Theorems.Thm_AlgebraicGeometry_tilde_pullbackSpecIso_unit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesTildePullback
+public import Theorems.Thm_AlgebraicGeometry_tilde_pullbackSpecIso_unit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_tilde_pullback_map_pullbackSpecIso_hom_comp_pullbackSpecIso_hom
 
 set_option maxHeartbeats 1600000
@@ -52,7 +57,7 @@ theorem main
       dφψ.hom.app N ≫ r.app (GT.obj N)) :
     Pψ.map βφ ≫ βψ = κ ≫ βφψ ≫ FT.map ε := by
 
-  simp only [Functor.comp_obj, Functor.id_obj, Functor.comp_map, Adjunction.comp_unit_app,
+  simp only [Functor.id_obj, Functor.comp_map, Adjunction.comp_unit_app,
     Functor.map_comp, Category.assoc] at hφ hψ hφψ hκ hε hcoh
 
   have inj : Function.Injective (fun f : Pψ.obj (Pφ.obj (FR.obj M)) ⟶ FT.obj (Eψ.obj (Eφ.obj M)) =>
@@ -74,7 +79,7 @@ theorem main
     apply (((tR.comp pφ).comp pψ).homEquiv _ _).injective
     rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit]
     simp only [Adjunction.comp_unit_app, Functor.comp_map, Functor.map_comp,
-      Functor.comp_obj, Functor.id_obj, Category.assoc]
+      Functor.comp_obj, Category.assoc]
     exact h2
   apply inj
   dsimp only
@@ -86,14 +91,13 @@ theorem main
       eφ.unit.app M ≫ Rφ.map (eψ.unit.app (Eφ.obj M)) ≫
         Rφ.map (Rψ.map (tT.unit.app (Eψ.obj (Eφ.obj M)))) := by
     have n1 := congr_arg (fun t => GR.map (Qφ.map t)) (pψ.unit_naturality βφ)
-    simp only [Functor.comp_obj, Functor.id_obj, Functor.map_comp] at n1
-    simp only [Functor.comp_obj, Functor.id_obj, Functor.map_comp, Category.assoc]
+    simp only [Functor.comp_obj, Functor.map_comp] at n1
+    simp only [Functor.id_obj, Functor.map_comp, Category.assoc]
     rw [reassoc_of% n1]
     have n2 := dφ.hom.naturality (pψ.unit.app (FS.obj (Eφ.obj M)) ≫ Qψ.map βψ)
-    simp only [Functor.comp_obj, Functor.id_obj, Functor.comp_map, Functor.map_comp,
-      Category.assoc] at n2
+    simp only [Functor.comp_obj, Functor.id_obj, Functor.comp_map, Functor.map_comp] at n2
     rw [reassoc_of% n2, reassoc_of% hφ]
-    simp only [← Functor.map_comp, Category.assoc, hψ]
+    simp only [← Functor.map_comp, hψ]
   have rhs : tR.unit.app M ≫ GR.map (pφ.unit.app (FR.obj M)) ≫
         GR.map (Qφ.map (pψ.unit.app (Pφ.obj (FR.obj M)))) ≫
         GR.map (Qφ.map (Qψ.map (κ ≫ βφψ ≫ FT.map ε))) ≫
@@ -102,17 +106,17 @@ theorem main
       eφ.unit.app M ≫ Rφ.map (eψ.unit.app (Eφ.obj M)) ≫
         Rφ.map (Rψ.map (tT.unit.app (Eψ.obj (Eφ.obj M)))) := by
     have k1 := congr_arg (fun t => GR.map t) hκ
-    simp only [Functor.comp_obj, Functor.id_obj, Functor.map_comp] at k1
-    simp only [Functor.comp_obj, Functor.id_obj, Functor.map_comp, Category.assoc]
+    simp only [Functor.comp_obj, Functor.map_comp] at k1
+    simp only [Functor.comp_obj, Functor.map_comp, Category.assoc]
     rw [reassoc_of% k1]
     have k2 := congr_arg (fun t => GR.map t) (q.naturality (βφψ ≫ FT.map ε)).symm
-    simp only [Functor.comp_obj, Functor.id_obj, Functor.comp_map, Functor.map_comp, Category.assoc] at k2
+    simp only [Functor.comp_obj, Functor.id_obj, Functor.comp_map, Functor.map_comp] at k2
     rw [reassoc_of% k2, hcoh]
     have k3 := dφψ.hom.naturality (FT.map ε)
-    simp only [Functor.comp_obj, Functor.id_obj, Functor.comp_map] at k3
+    simp only [Functor.comp_obj, Functor.comp_map] at k3
     rw [reassoc_of% k3, reassoc_of% hφψ]
     have k4 := congr_arg (fun t => Rφψ.map t) (tT.unit_naturality ε)
-    simp only [Functor.comp_obj, Functor.id_obj, Functor.map_comp] at k4
+    simp only [Functor.id_obj, Functor.map_comp] at k4
     rw [reassoc_of% k4]
     have k5 := r.naturality (tT.unit.app (Eψ.obj (Eφ.obj M)))
     simp only [Functor.comp_obj, Functor.id_obj, Functor.comp_map] at k5
@@ -158,7 +162,7 @@ theorem comp_unit_app_comp_map_pullbackComp_pullbackCongr (f : X ⟶ Y) (g : Y �
       (pullbackPushforwardAdjunction k).unit.app A ≫
         ((pushforwardCongr h).inv ≫ (pushforwardComp f g).inv).app ((pullback k).obj A) := by
   subst h
-  simp only [Functor.map_comp, NatTrans.comp_app, pushforwardCongr_rfl, Iso.refl_inv, NatTrans.id_app,
+  simp only [Functor.map_comp, pushforwardCongr_rfl, Iso.refl_inv, NatTrans.id_app,
     Category.id_comp]
   rw [← comp_unit_app_comp_map_pullbackComp]
   simp [Scheme.Modules.pullbackCongr]
@@ -217,8 +221,7 @@ theorem hcoh (N : (Spec T).Modules) :
       (ModuleCat.restrictScalarsComp φ.hom ψ.hom).hom.app ((moduleSpecΓFunctor (R := T)).obj N) := by
   ext y
   refine Eq.trans ?_ (rhs_apply φ ψ N y).symm
-  simp only [NatTrans.comp_app, Functor.map_comp, ModuleCat.hom_comp, LinearMap.coe_comp,
-    Function.comp_apply]
+  simp only [NatTrans.comp_app, Functor.map_comp, ModuleCat.hom_comp, LinearMap.coe_comp]
   refine (tail3_apply φ ψ N _).trans ?_
   exact moduleSpecΓFunctor_map_pushforwardCongr_inv_apply _ N y
 

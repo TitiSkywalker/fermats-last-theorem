@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_norm_eq_finprod_norm_quotient_pow_length
 
 set_option maxHeartbeats 800000
@@ -105,7 +111,7 @@ theorem toMatrix_prod_eq_fromBlocks {K : Type u} [CommRing K] {N P : Type v} [Ad
         (LinearMap.toMatrix bP bP ((LinearMap.snd K N P).comp (f.comp (LinearMap.inr K N P)))) := by
   ext i j
   rcases i with i | i <;> rcases j with j | j <;>
-    simp [LinearMap.toMatrix_apply, Matrix.fromBlocks, Module.Basis.prod_apply, Module.Basis.prod_repr_inl,
+    simp [LinearMap.toMatrix_apply, Module.Basis.prod_apply, Module.Basis.prod_repr_inl,
       Module.Basis.prod_repr_inr]
 
 theorem charpoly_eq_charpoly_restrict_mul_charpoly_quotient

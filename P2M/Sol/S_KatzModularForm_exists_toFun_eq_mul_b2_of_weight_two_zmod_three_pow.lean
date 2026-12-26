@@ -1,6 +1,12 @@
-import Definitions.Def_ModularForm_KatzLevelOne
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_KatzLevelOne
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_KatzModularForm_exists_toFun_eq_mul_b2_of_weight_two_zmod_three_pow
 
 set_option autoImplicit false
@@ -135,7 +141,7 @@ theorem Wτ_Δ [Algebra R S] (τ : S) : (Wτ e τ).Δ = -(τ * (algebraMap R S (
 
 theorem Wτ_map [Algebra R S] {S' : Type} [CommRing S'] [Algebra R S'] (f : S →ₐ[R] S') (τ : S) :
     (Wτ e τ).map (f : S →+* S') = Wτ e (f τ) := by
-  ext <;> simp [Wτ, f.commutes]
+  ext <;> simp [f.commutes]
 
 theorem isUnit_i4_add [Algebra R S] (τ : S) : IsUnit (algebraMap R S (i2 e) ^ 2 + 27 * τ) := by
   have h : algebraMap R S (i2 e) ^ 2 + 27 * τ
@@ -295,8 +301,7 @@ theorem tateΔ_eq_X_mul : ∃ v : PowerSeries R, IsUnit v ∧ (Wps e).Δ = Power
     ring
   have hc0 : PowerSeries.constantCoeff tatePowerSeries.Δ = 0 := by
     rw [hΔeq]
-    simp only [map_add, map_sub, map_neg, map_mul, map_pow, PowerSeries.constantCoeff_C,
-      constantCoeff_tateA4, constantCoeff_tateA6]
+    simp only [map_add, map_sub, map_neg, map_mul, map_pow, constantCoeff_tateA4, constantCoeff_tateA6]
     ring
   have hmul1 : ∀ f g : PowerSeries ℤ, PowerSeries.coeff 1 (f * g) =
       PowerSeries.coeff 0 f * PowerSeries.coeff 1 g +

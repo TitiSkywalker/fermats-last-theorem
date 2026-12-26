@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Theorems.Thm_exists_spanningTree_of_connected
-import Theorems.Thm_exists_fundamentalCycles_of_spanningTree
-import Theorems.Thm_CerednikDrinfeld_Mumford_exists_addMonoidHom_abelianization_ribbonKernel_apply_eq_pathCycle
-import Theorems.Thm_CerednikDrinfeld_Mumford_surjective_and_apply_eq_zero_iff_mem_closure_stabilizer_of_apply_eq_pathCycle
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_isTree
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Theorems.Thm_exists_spanningTree_of_connected
+public import Theorems.Thm_exists_fundamentalCycles_of_spanningTree
+public import Theorems.Thm_CerednikDrinfeld_Mumford_exists_addMonoidHom_abelianization_ribbonKernel_apply_eq_pathCycle
+public import Theorems.Thm_CerednikDrinfeld_Mumford_surjective_and_apply_eq_zero_iff_mem_closure_stabilizer_of_apply_eq_pathCycle
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_isTree
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_isUnit_det_pathCycle_and_span_pathCycle
 
 set_option autoImplicit false
@@ -66,7 +70,7 @@ theorem mem_ribbonKernel_iff {E V : Type} [Fintype E] [DecidableEq V] (D : Cered
     x ∈ CerednikDrinfeld.ribbonKernel D ↔
       (∀ v, ∑ e with D.a e = v, x e = 0) ∧ (∀ v, ∑ e with D.b e = v, x e = 0) := by
   rw [CerednikDrinfeld.mem_ribbonKernel, Fin.forall_fin_two]
-  simp only [CerednikDrinfeld.jointDelta, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+  simp only [CerednikDrinfeld.jointDelta, Matrix.cons_val_zero, Matrix.cons_val_one]
   constructor
   · rintro ⟨ha, hb⟩
     exact ⟨fun v => by rw [← pushforward_apply]; exact congrFun ha v,
@@ -292,5 +296,5 @@ theorem solution
     rw [← Finset.sum_coe_sort (Tᶜ)]
     rw [← Equiv.sum_comp ιe.symm]
     refine Fintype.sum_congr _ _ fun i => ?_
-    simp only [Function.comp_apply, smul_eq_mul, ι]
+    simp only [Function.comp_apply, smul_eq_mul]
     ring

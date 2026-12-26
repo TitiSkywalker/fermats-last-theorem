@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_GroupCohomology_TangentSpace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_isLocallyConstant_dualLiftToCochain_and_eq_zero_of_isUnramifiedAt
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem exists_level (ρA : GaloisRepAdic (DualNumber k)) :
   intro v
   have := h σ hσ v
   rw [maximalIdeal_dualNumber_sq, Submodule.bot_smul, Submodule.mem_bot, sub_eq_zero] at this
-  simpa using this
+  exact this
 
 variable (ρbar : ResidualGaloisRep k) (ρA : GaloisRepAdic (DualNumber k))
   (ρd : Γℚ →* (DualNumber (Module.End k ρbar.V))ˣ)

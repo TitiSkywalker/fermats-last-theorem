@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_ramificationIndexAlong_eq_one_of_ord_eval_derivative_eq_zero
 
 set_option autoImplicit false
@@ -71,7 +77,7 @@ theorem ord_eq_zero_of_residue_ne_zero (y : v.toValuationSubring)
   · have h0 := v.ord_coe_unit h.unit
     rwa [IsUnit.unit_spec] at h0
   · have := h.ne_zero
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using this
+    simpa [ne_eq] using this
 
 end AlgebraicCurve.Place.SimpleRootEngineAux
 
@@ -104,8 +110,7 @@ theorem solution
   set e : ℕ := Place.ramificationIndex (F := F) w with he_def
   have he_pos : 0 < e := w.ramificationIndex_pos (F := F)
   have hφalg : ∀ f : F, algebraMap F F' f = φ f := fun f => rfl
-  have hφne : ∀ {f : F}, f ≠ 0 → φ f ≠ 0 := fun hf => by
-    simpa using (map_ne_zero_iff φ.toRingHom φ.toRingHom.injective).mpr hf
+  have hφne : ∀ {f : F}, f ≠ 0 → φ f ≠ 0 := fun hf => (map_ne_zero_iff φ.toRingHom φ.toRingHom.injective).mpr hf
 
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible O
   have hπord : w.ord (φ (π : F)) = e := by
@@ -114,7 +119,7 @@ theorem solution
     exact h1
   have hπne : φ ((π : O) : F) ≠ 0 := by
     apply hφne
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ne_eq] using hπ.ne_zero
 
   have hlifts : g ∈ Polynomial.lifts (algebraMap O F) := by
     rw [Polynomial.lifts_iff_coeff_lifts]
@@ -239,7 +244,7 @@ theorem solution
         have hord : (n : ℤ) = e + w.ord (E t) := by
           have h3 := congrArg w.ord ht
           rw [w.ord_mul hEh hEr.2, w.ord_mul hπne hEt, hn, hEr.1, hπord] at h3
-          simpa using h3
+          exact h3
         have ht0 : 0 ≤ w.ord (E t) := by
           rw [← hEV]
           exact SimpleRootEngineAux.ord_nonneg_of_mem w (EV t).2
@@ -256,7 +261,7 @@ theorem solution
   obtain ⟨b, hbM, hb⟩ := IsLocalization.integerNormalization_spec (nonZeroDivisors O) (S := F) p
   have hb0 : (b : F) ≠ 0 := by
     have := nonZeroDivisors.ne_zero hbM
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using this
+    simpa [ne_eq] using this
   set h6 := IsLocalization.integerNormalization (nonZeroDivisors O) p with hh6
   have hE6 : E h6 = φ (b : F) * ((ϖ : V) : F') := by
     rw [hE, hb, Algebra.smul_def, Polynomial.algebraMap_apply, Polynomial.eval₂_mul, Polynomial.eval₂_C, hp]

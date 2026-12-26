@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_Deformations_TraceAlgebra
-import Theorems.Thm_Deformation_hom_ext_of_traceSubalgebra_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Deformations_TraceAlgebra
+public import Theorems.Thm_Deformation_hom_ext_of_traceSubalgebra_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_hom_ext_of_mk_mapRepn_eq
 
 open CategoryTheory

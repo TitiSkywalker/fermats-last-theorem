@@ -1,45 +1,31 @@
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.DiscreteValuationRing.TFAE
-import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
-import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
-import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Finiteness.Cardinality
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.Algebra.CharP.Algebra
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.Data.Matrix.Basis
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import Mathlib.LinearAlgebra.Semisimple
-import Mathlib.FieldTheory.Perfect
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Theorems.Thm_ResidualGaloisRep_charpoly_baseChangeAlong
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
-import Theorems.Thm_ResidualGaloisRep_isEquiv_of_isAbsolutelyIrreducible_of_charpoly_eq
-import Theorems.Thm_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
-import Theorems.Thm_FrobeniusDensity_statement
-import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
-import Definitions.Def_GaloisRep_Adic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.Algebra.Module.Torsion.Pi
-import Mathlib.Algebra.CharP.Lemmas
-import Theorems.Thm_IsLocalRing_isLocalProartinianAlgebra_adicTopology
-import Mathlib.RingTheory.Filtration
-import Mathlib.RingTheory.Finiteness.Ideal
-import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
-import Theorems.Thm_FrobeniusDensity_exists_frobenius_conj_pow_of_statement
-import Definitions.Def_Deformations_LiftFunctor
-import Theorems.Thm_GaloisRepAdic_continuous_unitsMap_toMatrix_of_isAdicContinuous
-import Theorems.Thm_Deformation_TraceAlgebra_descends
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_matrixRepresentation
-import Theorems.Thm_IsLocalRing_of_isDomain_of_moduleFinite_of_isAdicComplete
-import Theorems.Thm_CuspForm_isReduced_heckeAlgebra_of_primeFactors_subset
-import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
-import P2M.Util
+module
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
+public import Mathlib.RingTheory.LocalRing.Module
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+public import Mathlib.LinearAlgebra.Semisimple
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Theorems.Thm_ResidualGaloisRep_charpoly_baseChangeAlong
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
+public import Theorems.Thm_ResidualGaloisRep_isEquiv_of_isAbsolutelyIrreducible_of_charpoly_eq
+public import Theorems.Thm_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
+public import Theorems.Thm_FrobeniusDensity_statement
+public import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
+public import Theorems.Thm_IsLocalRing_isLocalProartinianAlgebra_adicTopology
+public import Definitions.Def_Deformations_LiftFunctor
+public import Theorems.Thm_GaloisRepAdic_continuous_unitsMap_toMatrix_of_isAdicContinuous
+public import Theorems.Thm_Deformation_TraceAlgebra_descends
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_matrixRepresentation
+public import Theorems.Thm_IsLocalRing_of_isDomain_of_moduleFinite_of_isAdicComplete
+public import Theorems.Thm_CuspForm_isReduced_heckeAlgebra_of_primeFactors_subset
+public import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_heckeGaloisRepDatum_pi_eq_and_isUnramifiedAt_of_exists_galoisRep_of_point
 attribute [-instance] AlgebraicClosure.Rat.isGalois FrobeniusDensity.liesOver_ratBelow Deformation.ProartinianCat.ClosedSubalgebra.instNontrivialSubtypeCarrierMemSubalgebra Deformation.ProartinianCat.ClosedSubalgebra.instIsLinearTopologySubtypeCarrierMemSubalgebra Deformation.ProartinianCat.ClosedSubalgebra.instIsTopologicalRingSubtypeCarrierMemSubalgebra Deformation.ProartinianCat.instFiniteResidueField Deformation.ProartinianCat.instCompactSpace
 attribute [-simp] Deformation.ProartinianCat.closedSubalgebraι_apply PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
@@ -70,7 +56,7 @@ theorem eq_zero_or_eq_zero_of_smul_eq_zero_of_free {x : 𝒪} {t : T} (h : x •
       ext i
       have hi := DFunLike.congr_fun hrepr i
       rw [Finsupp.smul_apply, smul_eq_mul] at hi
-      simpa using (mul_eq_zero.mp hi).resolve_left hx
+      exact (mul_eq_zero.mp hi).resolve_left hx
     exact b.repr.map_eq_zero_iff.mp ht
 
 theorem algebraMap_quotient_injective_of_mem_minimalPrimes
@@ -397,7 +383,7 @@ theorem fibreRing.residue_comp_algebraMap_surjective :
   simp only [Function.comp_apply]
   rw [eq_comm, ← sub_eq_zero, ← map_sub, residue_eq_zero_iff, mem_maximalIdeal_fibreRing_iff]
   intro j
-  simpa using hx j
+  exact hx j
 
 end Local
 p2m_reactivate "P2MW.S_CuspForm_exists_heckeGaloisRepDatum_pi_eq_and_isUnramifiedAt_of_exists_galoisRep_of_point.W3R12Sol.fibreRing"
@@ -614,7 +600,7 @@ theorem trace_pow_mem_of_charpoly_eq (hV : Module.finrank B V = 2) (T' : Subring
     have := f.aeval_self_charpoly
     rw [hf] at this
     simp only [map_add, map_sub, map_mul, aeval_X_pow, aeval_C, aeval_X,
-      Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul] at this
+      smul_mul_assoc, one_mul] at this
 
     rw [← sub_eq_zero, ← this]
     abel
@@ -883,7 +869,7 @@ theorem conjMatrixHom_level (ρ : GaloisRepAdic B) (b : Module.Basis (Fin 2) B �
   have hent : ∀ i j, (LinearMap.toMatrix b b (ρ.ρ σ) - 1) i j ∈ maximalIdeal B ^ m := by
     intro i j
     rw [← LinearMap.toMatrix_one b, ← map_sub, LinearMap.toMatrix_apply]
-    exact repr_mem_of_mem_smul_top b _ (by simpa using h σ hσ (b j)) i
+    exact repr_mem_of_mem_smul_top b _ (h σ hσ (b j)) i
   have : conjMatrixHom ρ b γ σ - 1 =
       (γ : Matrix (Fin 2) (Fin 2) B) * (LinearMap.toMatrix b b (ρ.ρ σ) - 1) *
         (↑γ⁻¹ : Matrix (Fin 2) (Fin 2) B) := by
@@ -1112,7 +1098,7 @@ theorem end_eq_zero_of_forall_trace_mul_eq_zero
   have h := hX ((LinearMap.toMatrix b b).symm (Matrix.single j i 1))
   rw [trace_eq_matrix_trace k b, Module.End.mul_eq_comp, LinearMap.toMatrix_comp b b b,
     LinearEquiv.apply_symm_apply, Matrix.trace_single_mul, one_smul] at h
-  simpa using h
+  exact h
 
 theorem span_range_eq_top_of_trace_eq (ρ₁ ρ₂ : ResidualGaloisRep k)
     (htr : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ,
@@ -1164,10 +1150,10 @@ theorem span_range_eq_top_of_trace_eq (ρ₁ ρ₂ : ResidualGaloisRep k)
       rw [mul_smul_comm, map_smul, smul_eq_mul]
     rw [this, hsum1, mul_zero, map_zero]
   have hall : (trace k ρ₂.V).comp (LinearMap.mulRight k X₂) = 0 :=
-    LinearMap.ext_on hspan (fun Y hY => by simpa using hvan ⟨Y, hY⟩)
+    LinearMap.ext_on hspan (fun Y hY => hvan ⟨Y, hY⟩)
   have hX₂0 : X₂ = 0 := by
     refine end_eq_zero_of_forall_trace_mul_eq_zero X₂ (fun Y => ?_)
-    simpa using DFunLike.congr_fun hall Y
+    exact DFunLike.congr_fun hall Y
   have hb0 : ∑ w, c w • b w = 0 := by
     have hbw : ∀ w : t, b w = (w : Module.End k ρ₂.V) := fun w => Module.Basis.mk_apply hli _ w
     calc ∑ w, c w • b w = ∑ w, c w • (w : Module.End k ρ₂.V) :=
@@ -1385,7 +1371,7 @@ theorem exists_conj_entries_mem_of_closed
   have h1 := hγ g i k
   rw [conjAct_smul_apply] at h1
   have h2 := hle h1
-  simpa [Units.val_mul] using h2
+  simpa using h2
 
 theorem H2_of_hdock [Finite (IsLocalRing.ResidueField 𝓞)]
     (ρbar : ResidualGaloisRep (IsLocalRing.ResidueField 𝓞))

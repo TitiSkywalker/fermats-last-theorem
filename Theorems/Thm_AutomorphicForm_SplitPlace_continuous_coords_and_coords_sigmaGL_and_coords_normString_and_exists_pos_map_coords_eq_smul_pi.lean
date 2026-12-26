@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_SplitFibreIntegral
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_SplitPlace_continuous_coords_and_coords_sigmaGL_and_coords_normString_and_exists_pos_map_coords_eq_smul_pi
+module
+public import Definitions.Def_AutomorphicForm_SplitFibreIntegral
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_SplitPlace_continuous_coords_and_coords_sigmaGL_and_coords_normString_and_exists_pos_map_coords_eq_smul_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

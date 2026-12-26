@@ -1,29 +1,31 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_diagOne_mul_iwasawa_eq_psi_mul_centralChar_mul_archWeightChar_mul_W_diagOne
-import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_thetaFree_iwasawaIntegrand_conjBlock_of_mulConvGaussian_profile
-import Theorems.Thm_LanglandsTunnell_Converse_integral_thetaFree_iwasawaIntegrand_conjBlock_eq_integral_postGaussian_torusTriple
-import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_postGaussian_torusTriple_conjBlock_of_mulConvGaussian_profile
-import Theorems.Thm_LanglandsTunnell_Converse_integral_postGaussian_torusTriple_conjBlock_eq_mul_prod_GammaR_of_twoSheetProfile
-import Theorems.Thm_MeasureTheory_setIntegral_iwasawaRegion_eq_two_pi_mul_of_theta_free
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_unfoldedTorusPair_eq_setIntegral_iwasawa_tateM_of_conjBlockHarmonic_colHarmonic_gaussian3
-import Theorems.Thm_LanglandsTunnell_add_pow_mul_apply_neg_eq_mul_mulConvGaussian_of_mellin_eq_archFactor
-import Theorems.Thm_LanglandsTunnell_Converse_prod_map_GammaR_twistedGammaR_archOfParamR_principal_three_real
-import Theorems.Thm_LanglandsTunnell_Converse_prod_map_GammaR_twistedGammaR_archOfParamR_principal_one_real_one_complex
-import Mathlib.Analysis.MellinTransform
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_diagOne_mul_iwasawa_eq_psi_mul_centralChar_mul_archWeightChar_mul_W_diagOne
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_thetaFree_iwasawaIntegrand_conjBlock_of_mulConvGaussian_profile
+public import Theorems.Thm_LanglandsTunnell_Converse_integral_thetaFree_iwasawaIntegrand_conjBlock_eq_integral_postGaussian_torusTriple
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_postGaussian_torusTriple_conjBlock_of_mulConvGaussian_profile
+public import Theorems.Thm_LanglandsTunnell_Converse_integral_postGaussian_torusTriple_conjBlock_eq_mul_prod_GammaR_of_twoSheetProfile
+public import Theorems.Thm_MeasureTheory_setIntegral_iwasawaRegion_eq_two_pi_mul_of_theta_free
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_unfoldedTorusPair_eq_setIntegral_iwasawa_tateM_of_conjBlockHarmonic_colHarmonic_gaussian3
+public import Theorems.Thm_LanglandsTunnell_add_pow_mul_apply_neg_eq_mul_mulConvGaussian_of_mellin_eq_archFactor
+public import Theorems.Thm_LanglandsTunnell_Converse_prod_map_GammaR_twistedGammaR_archOfParamR_principal_three_real
+public import Theorems.Thm_LanglandsTunnell_Converse_prod_map_GammaR_twistedGammaR_archOfParamR_principal_one_real_one_complex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_unfoldedTorusPair_eq_explicit_mul_gammaFactor_of_weightOne_of_conjBlockHarmonicOne_colHarmonic_gaussian3_of_weightOne_profile
 
 set_option autoImplicit false
@@ -39,7 +41,7 @@ namespace Ws14K7flatKit
 noncomputable def rotM (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![Real.cos θ, -Real.sin θ; Real.sin θ, Real.cos θ]
 
 theorem det_rotM (θ : ℝ) : (rotM θ).det = 1 := by
-  rw [rotM, Matrix.det_fin_two_of]; have := Real.sin_sq_add_cos_sq θ; nlinarith [this]
+  rw [rotM, Matrix.det_fin_two_of]; have := Real.sin_sq_add_cos_sq θ; linarith [this]
 
 noncomputable def rotGL (θ : ℝ) : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero (rotM θ) (by rw [det_rotM]; exact one_ne_zero)
@@ -52,7 +54,7 @@ theorem rotGL_mem (θ : ℝ) : rotGL θ ∈ rowIsometrySubgroup₀ ℝ := by
   refine ⟨by rw [rotGL_coe, det_rotM], ?_, ?_⟩
   · rw [rotGL_coe, det_rotM, norm_one]
   · intro x y
-    simp only [rotGL_coe, rotM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [rotGL_coe, rotM, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     linear_combination (x ^ 2 + y ^ 2) * h
 
@@ -61,13 +63,13 @@ theorem eθ_mul_conj (θ : ℝ) :
   have h := Real.sin_sq_add_cos_sq θ
   have h' : ((Real.sin θ : ℝ) : ℂ) ^ 2 + ((Real.cos θ : ℝ) : ℂ) ^ 2 = 1 := by exact_mod_cast h
   linear_combination (norm := ring_nf) h'
-  all_goals (simp [Complex.I_sq]; try ring)
+  all_goals (simp; try ring)
 
 theorem archWeightOneℝ_rotGL (θ : ℝ) :
     ((archWeightOneℝ ⟨rotGL θ, rotGL_mem θ⟩ : ℂˣ) : ℂ) = ((Real.cos θ : ℝ) : ℂ) - Complex.I * ((Real.sin θ : ℝ) : ℂ) := by
   show firstRowℂ (rotGL θ) = _
   apply Complex.ext <;>
-    simp only [firstRowℂ, rotGL_coe, rotM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [firstRowℂ, rotGL_coe, rotM, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im,
       Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im] <;> ring
 
@@ -80,7 +82,7 @@ theorem archWeightCharℝ_rotGL_mul_eθ_pow (k : ℕ) (θ : ℝ) :
       (((Real.cos θ : ℝ) : ℂ) + Complex.I * ((Real.sin θ : ℝ) : ℂ)) ^ k = 1 := by
   have h1 : ((archWeightCharℝ (k : ℤ) ⟨rotGL θ, rotGL_mem θ⟩ : ℂˣ) : ℂ) =
       (((archWeightOneℝ ⟨rotGL θ, rotGL_mem θ⟩ : ℂˣ) : ℂ)) ^ k := by
-    simp [archWeightCharℝ, zpowGroupHom, Units.val_pow_eq_pow_val]
+    simp [archWeightCharℝ, Units.val_pow_eq_pow_val]
   rw [h1, ← mul_pow, archWeightOneℝ_rotGL_mul_eθ, one_pow]
 
 theorem flat_phase (n : ℕ) (k₀ : ℤ) (hk : k₀ = (n : ℤ) + 1) (y₂ θ : ℝ) :
@@ -90,7 +92,7 @@ theorem flat_phase (n : ℕ) (k₀ : ℤ) (hk : k₀ = (n : ℤ) + 1) (y₂ θ :
       (-Complex.I * (y₂ : ℂ)) ^ n := by
   have hcol : ((y₂ * Real.sin θ : ℝ) : ℂ) + (-1 : ℂ) * Complex.I * ((y₂ * Real.cos θ : ℝ) : ℂ) =
       (-Complex.I * (y₂ : ℂ)) * (((Real.cos θ : ℝ) : ℂ) + Complex.I * ((Real.sin θ : ℝ) : ℂ)) := by
-    push_cast; ring_nf; (try simp [Complex.I_sq])
+    push_cast; ring_nf; (try simp)
   have hk' : k₀ = ((n + 1 : ℕ) : ℤ) := by rw [hk]; push_cast; ring
   rw [hcol, mul_pow, hk']
   have := archWeightCharℝ_rotGL_mul_eθ_pow (n + 1) θ
@@ -107,7 +109,7 @@ namespace Ws14K7flatKit
 
 theorem ae_ne_zero : ∀ᵐ t : ℝ, t ≠ 0 := by
   have h : ({(0 : ℝ)}ᶜ : Set ℝ) ∈ ae (volume : Measure ℝ) := compl_mem_ae_iff.2 (measure_singleton 0)
-  exact Filter.Eventually.mono h fun t ht => by simpa using ht
+  exact Filter.Eventually.mono h fun t ht => ht
 
 theorem integrand_pointwise_flat {P₂ : RealArchParam} (D : ArchDatumR P₂) (k₀ : ℤ) (n : ℕ) (hk : k₀ = (n : ℤ) + 1)
     (hDW : ∀ (r : rowIsometrySubgroup₀ ℝ) (x : GL (Fin 2) ℝ),
@@ -192,15 +194,15 @@ theorem continuous_diagOneGL :
     rw [this]
     refine Continuous.matrix_diagonal (continuous_pi fun i => ?_)
     fin_cases i
-    · simpa using Units.continuous_val
-    · simpa using continuous_const
+    · exact Units.continuous_val
+    · exact continuous_const
   · have : (fun u : ℝˣ => (((NumberField.AdelicLevel.diagOne u : GL (Fin 2) ℝ)⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)) =
         (fun u : ℝˣ => Matrix.diagonal ![((u⁻¹ : ℝˣ) : ℝ), 1]) := rfl
     rw [this]
     refine Continuous.matrix_diagonal (continuous_pi fun i => ?_)
     fin_cases i
-    · simpa using (Units.continuous_coe_inv : Continuous (fun u : ℝˣ => ((u⁻¹ : ℝˣ) : ℝ)))
-    · simpa using continuous_const
+    · exact (Units.continuous_coe_inv : Continuous (fun u : ℝˣ => ((u⁻¹ : ℝˣ) : ℝ)))
+    · exact continuous_const
 
 theorem continuousOn_Wr (WA : GL (Fin 2) ℝ → ℂ) (hWAc : Continuous WA) (Wr : ℝ → ℂ)
     (hWAt : ∀ t : ℝˣ, WA (NumberField.AdelicLevel.diagOne t) = Wr (t : ℝ)) :
@@ -534,7 +536,7 @@ theorem solution
     ν₁ ν₂ e₁ e₂ hne hK9 (uR w₀ h₀) P.centralExponent hPc (aR w₀ h₀) ((a : ℚ) : ℝ) ha' ha1'
   refine ⟨max σf σ₂, fun s hs => ?_⟩
   have h := hcore s (lt_of_le_of_lt (le_max_right _ _) hs)
-  simp only [hWf] at h
+  simp only at h
   rw [Complex.ofReal_ratCast] at h
   rw [hfr s (lt_of_le_of_lt (le_max_left _ _) hs), h]
 

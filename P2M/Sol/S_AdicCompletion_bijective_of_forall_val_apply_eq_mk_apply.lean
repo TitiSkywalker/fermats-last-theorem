@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_bijective_of_forall_val_apply_eq_mk_apply
 
 set_option autoImplicit false
@@ -91,7 +97,7 @@ theorem solution
       rw [LinearMap.quotKerEquivOfSurjective_symm_apply, Submodule.liftQ_apply]
     refine ⟨g, funext fun i => ?_⟩
     rw [j_apply, ← p_single, g_p, yt_apply]
-    simp [Pi.single_apply]
+    simp
   let dR : (Fin s → N) →ₗ[A] ↥(LinearMap.range d) := d.rangeRestrict
   have hdR : Function.Surjective dR := LinearMap.surjective_rangeRestrict d
   have sub_comp_dR : (LinearMap.range d).subtype ∘ₗ dR = d := LinearMap.ext fun _ => rfl

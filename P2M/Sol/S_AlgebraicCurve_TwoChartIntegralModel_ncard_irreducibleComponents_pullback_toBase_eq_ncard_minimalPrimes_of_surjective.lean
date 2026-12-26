@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_iotaInf_mem_range_iotaFin_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_iotaInf_mem_range_iotaFin_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_ncard_irreducibleComponents_pullback_toBase_eq_ncard_minimalPrimes_of_surjective
 
 set_option autoImplicit false
@@ -108,7 +113,7 @@ theorem ker_includeLeft (hsurj : Function.Surjective (algebraMap R κ)) (hker : 
           rw [map_mul, mul_assoc]))
     have hΦ : ∀ a : A, Φ (a ⊗ₜ[R] (1 : κ)) = Ideal.Quotient.mk J a := by
       intro a
-      simp [Φ, TensorProduct.lift.tmul]
+      simp [Φ]
     intro a ha
     rw [RingHom.mem_ker] at ha
     change a ⊗ₜ[R] (1 : κ) = 0 at ha
@@ -147,7 +152,7 @@ theorem chart {R : Type u} [CommRing R] (κ : Type u) [Field κ] [Algebra R κ]
     (pullbackSpecIso R A κ).symm ≪≫ ec
   refine ⟨eT, ?_⟩
   rw [Category.assoc, h1]
-  simp only [eT, ec, Iso.trans_hom, Iso.symm_hom, pullback.congrHom_hom, Category.assoc]
+  simp only [eT, Iso.trans_hom, Iso.symm_hom, pullback.congrHom_hom, Category.assoc]
   erw [pullback.lift_fst_assoc]
   simp only [Category.comp_id]
   erw [pullbackSpecIso_inv_fst_assoc]
@@ -186,7 +191,7 @@ theorem solution
   have hUf : 𝒰.f false = ιInf R F j := rfl
   have h1 : ∀ b, 𝒱.f b ≫ pullback.fst (toBase R F j) (Spec.map (CommRingCat.ofHom (algebraMap R κ))) =
       pullback.fst _ _ ≫ 𝒰.f b := fun b => by
-    simp only [𝒱, Scheme.Pullback.openCoverOfLeft_f]
+    simp only [𝒱]
     exact pullback.lift_fst _ _ _
   have h2 : ∀ b, Set.range (𝒱.f b).base =
       (pullback.fst (toBase R F j) (Spec.map (CommRingCat.ofHom (algebraMap R κ)))).base ⁻¹' Set.range (𝒰.f b).base := fun b => by

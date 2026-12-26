@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_neg_mem_rationalHomSet
 
 set_option autoImplicit false
@@ -35,7 +41,7 @@ theorem evalEvalBC_neg (p : F[X][Y]) (x y : k) :
 
 theorem evalEvalBC_C_C (c : F) (x y : k) :
     WeierstrassCurve.evalEvalBC k (C (C c)) x y = algebraMap F k c := by
-  simp [WeierstrassCurve.evalEvalBC, Polynomial.evalEval]
+  simp [WeierstrassCurve.evalEvalBC]
 
 theorem some_congr_y {W : WeierstrassCurve.Affine k} {x y₁ y₂ : k} (h₁ : W.Nonsingular x y₁)
     (hy : y₁ = y₂) :

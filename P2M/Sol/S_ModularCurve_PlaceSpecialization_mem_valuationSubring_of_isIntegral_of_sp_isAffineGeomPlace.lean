@@ -1,5 +1,10 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_mem_valuationSubring_of_isIntegral_of_sp_isAffineGeomPlace
 set_option autoImplicit false
 

@@ -1,5 +1,10 @@
-import Definitions.Def_ModularCurve_NodeDepth
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeDepth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_valuation_pow_crossingExponent_eq
 set_option synthInstance.maxHeartbeats 1600000
 set_option autoImplicit false
@@ -14,7 +19,7 @@ private theorem inv_mem_of_isUnit {F : Type*} [Field F] {S : ValuationSubring F}
   obtain ⟨v, hv⟩ := hu.exists_right_inv
   have hvF : y * (v : F) = 1 := by
     have h := congrArg Subtype.val hv
-    simpa using h
+    exact h
   have hv' : (v : F) = y⁻¹ := eq_inv_of_mul_eq_one_right hvF
   exact hv' ▸ v.2
 
@@ -23,7 +28,7 @@ private theorem inv_mem_subring_of_isUnit {F : Type*} [Field F] {S : Subring F} 
   obtain ⟨v, hv⟩ := hu.exists_right_inv
   have hvF : y * (v : F) = 1 := by
     have h := congrArg Subtype.val hv
-    simpa using h
+    exact h
   have hv' : (v : F) = y⁻¹ := eq_inv_of_mul_eq_one_right hvF
   exact hv' ▸ v.2
 
@@ -254,7 +259,7 @@ omit [PerfectField k] in
 
 private theorem inv_mem_nodeIntegers_of_isUnit {u : ↥(R.nodeIntegersOver K w)} (hu : IsUnit u) :
     (u : ↥(modularFunctionFieldBar (N * q)))⁻¹ ∈ R.nodeIntegers w :=
-  R.nodeIntegersOver_le K w (inv_mem_subring_of_isUnit u.2 (by simpa using hu))
+  R.nodeIntegersOver_le K w (inv_mem_subring_of_isUnit u.2 (hu))
 
 private theorem nodeEquation (ϖ : ↥(NodeLocalized.coeffSubring A K)) (E : ℕ) (u : ↥(R.nodeIntegersOver K w))
     (hxy : c.x * c.y = R.nodeConst K w ϖ ^ E * u) :
@@ -298,4 +303,4 @@ theorem solution
     (NodeDepthRatio.inv_mem_nodeIntegers_of_isUnit R hu₀) (NodeDepthRatio.nodeEquation R c ϖ E u hxy)
     (NodeDepthRatio.nodeEquation R c₁ _ E₀ u₀ hxy₁)
   rw [map_pow, map_pow] at h
-  simpa using h
+  exact h

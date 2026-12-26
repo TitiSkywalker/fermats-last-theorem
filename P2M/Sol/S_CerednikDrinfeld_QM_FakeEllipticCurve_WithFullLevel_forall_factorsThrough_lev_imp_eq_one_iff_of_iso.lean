@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_forall_factorsThrough_lev_imp_eq_one_iff_of_iso
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem solution
     intro Q Q' hQ
     apply Subtype.ext
     have := congrArg Subtype.val hQ
-    simp only [F, mapPt_coe] at this
+    simp only [F] at this
     exact (cancel_mono e.hom).mp this
   have F_mul : ∀ Q Q', F (u.1.L.mul t Q Q') = u'.1.L.mul t (F Q) (F Q') := fun Q Q' => hmul t Q Q'
   have F_one : F (u.1.L.one t) = u'.1.L.one t := by

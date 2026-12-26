@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_IsFinite_of_isFinite_comp_of_surjective_of_isProper
 
 set_option autoImplicit false
@@ -17,5 +23,5 @@ theorem solution
     refine (hfin.image i).subset ?_
     intro x hx
     obtain ⟨x₀, rfl⟩ := ‹Surjective i›.surj x
-    exact ⟨x₀, by simpa [Scheme.Hom.comp_base] using hx, rfl⟩
+    exact ⟨x₀, by simpa using hx, rfl⟩
   exact IsFinite.of_isProper_of_locallyQuasiFinite g

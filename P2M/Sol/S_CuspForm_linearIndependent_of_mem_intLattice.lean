@@ -1,9 +1,13 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_IntegralStructure
-import Theorems.Thm_CuspForm_mem_intLattice_iff
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import Theorems.Thm_ModularForm_sturm_bound_Gamma0
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Theorems.Thm_CuspForm_mem_intLattice_iff
+public import Theorems.Thm_ModularForm_sturm_bound_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_linearIndependent_of_mem_intLattice
 
 noncomputable section

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_subgroups_shells_finset_card_le_of_units_adicCompletion
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_subgroups_shells_finset_card_le_of_units_adicCompletion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_exists_isLocallyConstant_add_shell_defect_of_cells_of_norm_sub_le
 
 set_option autoImplicit false
@@ -177,7 +182,7 @@ theorem solution
           refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ (by positivity)) (le_max_right _ _)
           have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
           have hn : (0 : ℝ) ≤ n₀ := Nat.cast_nonneg n₀
-          nlinarith [mul_nonneg (mul_nonneg hk hn) hL0, hL0, hk]
+          linarith [mul_nonneg (mul_nonneg hk hn) hL0, hL0, hk]
       _ = max C 0 * qv ^ (-(n₀ : ℤ)) * (1 + ((n₀ : ℝ) + 1) * L) * ((k : ℝ) + 1) * qv ^ (-(k : ℤ)) := by ring
 
   refine ⟨Ψ₀, hΨ₀lc, hΨ₀cs, U₁, A, hU₁o, hAo, hAc, V, hVo, hVU, hVA, sh, hshU, hshc, hsh1, hshdis, hshcov, hshst,
@@ -216,7 +221,7 @@ theorem solution
                 rintro ⟨-, hτV⟩
                 apply hFtne τ₀ hτ₀ τ hτ (Ne.symm hne)
                 have := (V k).mul_mem ((V k).inv_mem hτ₀V) hτV
-                simpa [mul_assoc] using this
+                simpa using this
               rw [if_neg this, mul_zero]
           · intro α hα hne
             refine Finset.sum_eq_zero fun τ _ => ?_
@@ -224,7 +229,7 @@ theorem solution
               rintro ⟨hαA, -⟩
               apply hFane α₀ hα₀ α hα (Ne.symm hne)
               have := A.mul_mem (A.inv_mem hα₀A) hαA
-              simpa [mul_assoc] using this
+              simpa using this
             rw [if_neg this, mul_zero]
         rw [hsum]
 

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_NumberField_SUnitsMax
-import P2M.Util
-import P2M.Sol.S_groupCohomology_mem_levelCoboundaries2_sUnitsMaxRep_of_zsmul_mem_of_val_mem
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_NumberField_SUnitsMax
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_mem_levelCoboundaries2_sUnitsMaxRep_of_zsmul_mem_of_val_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] groupCohomology.normal_comap_fixingSubgroup groupCohomology.finiteIndex_comap_fixingSubgroup groupCohomology.instMulDistribMulActionGaloisSUnits
 attribute [-simp] groupCohomology.coe_smul_galoisSUnits groupCohomology.galoisSUnitsToUnits_apply
 

@@ -1,29 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SSDegeneracyHecke
-import Definitions.Def_ModularCurve_MazurPrincipleCore
-import Definitions.Def_ModularCurve_ComponentGroupHecke
-import Definitions.Def_ModularCurve_SpecializationWitness
-import Theorems.Thm_RibetLevelLowering_natCard_quotient_eq_natCard_quotient_of_eisenstein_ker_of_eisenstein_coker
-import Theorems.Thm_RibetLevelLowering_gramSnake_ker_and_coker_transfer
-import Theorems.Thm_ModularCurve_heckeComponentAction_eq_nsmul_of_offDiagDivides
-import Theorems.Thm_CerednikDrinfeld_ribbon_finrank_torsion_eq_finrank_quotient_componentGroup
-import Theorems.Thm_ModularCurve_SSLevelDatum_degeneracyMatrix_mulVec_padj_and_edgeHecke_companion_laws
-import Theorems.Thm_ModularCurve_SSLevelDatum_atkinLehnerPerm_swap_degeneracy_and_width_and_edgeHecke_adjoint
-import Theorems.Thm_ModularCurve_SSLevelDatum_exists_heckeRowSums_and_adjointPair_laws
-import Theorems.Thm_ModularCurve_SSLevelDatum_exists_mem_characterLattice_degeneracyMatrix_mulVec_eq_pair
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Theorems.Thm_ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime_of_five_le
-import Theorems.Thm_ModularCurve_placeWidthChar_dvd_correspondence_heckeAlphaC_heckeBetaC_single_of_ne_of_prime
-import Theorems.Thm_ModularCurve_SSLevelDatum_edgeHecke_apply_and_vertexHecke_apply_of_ne
-import Theorems.Thm_ModularCurve_SSLevelDatum_edgeHecke_apply_and_vertexHecke_apply_self
-import Theorems.Thm_ModularCurve_placeWidthChar_arithFrobC_smul
-import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import Theorems.Thm_ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces
-import Theorems.Thm_ModularCurve_SSLevelDatum_degeneracyMatrix_mul_correspondence_heckeAlphaC_heckeBetaC_of_dvd
-import Theorems.Thm_ModularCurve_exists_sum_ssPlaces_correspondence_heckeAlphaC_heckeBetaC_single_eq_of_dvd
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SSDegeneracyHecke
+public import Definitions.Def_ModularCurve_MazurPrincipleCore
+public import Definitions.Def_ModularCurve_ComponentGroupHecke
+public import Theorems.Thm_RibetLevelLowering_natCard_quotient_eq_natCard_quotient_of_eisenstein_ker_of_eisenstein_coker
+public import Theorems.Thm_RibetLevelLowering_gramSnake_ker_and_coker_transfer
+public import Theorems.Thm_ModularCurve_heckeComponentAction_eq_nsmul_of_offDiagDivides
+public import Theorems.Thm_CerednikDrinfeld_ribbon_finrank_torsion_eq_finrank_quotient_componentGroup
+public import Theorems.Thm_ModularCurve_SSLevelDatum_degeneracyMatrix_mulVec_padj_and_edgeHecke_companion_laws
+public import Theorems.Thm_ModularCurve_SSLevelDatum_exists_heckeRowSums_and_adjointPair_laws
+public import Theorems.Thm_ModularCurve_SSLevelDatum_exists_mem_characterLattice_degeneracyMatrix_mulVec_eq_pair
+public import Theorems.Thm_ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime_of_five_le
+public import Theorems.Thm_ModularCurve_placeWidthChar_arithFrobC_smul
+public import Theorems.Thm_ModularCurve_SSLevelDatum_degeneracyMatrix_mul_correspondence_heckeAlphaC_heckeBetaC_of_dvd
+public import Theorems.Thm_ModularCurve_exists_sum_ssPlaces_correspondence_heckeAlphaC_heckeBetaC_single_eq_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SSLevelDatum_finrank_heckeTorsion_ribbonComponentGroup_le_finrank_quotient_of_addEquiv_prod_characterLattice
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.Affine.Point.instFinite GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup ModularCurve.instIsElliptic_tateLaurent ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-instance] AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular WeierstrassCurve.Affine.instIsDiscreteValuationRingSubtypeFunctionFieldMemValuationSubringValuationSubringWithZeroMultiplicativeIntValuationInfty WeierstrassCurve.Affine.valuationInfty_isNontrivial WeierstrassCurve.veluQuotient2_isShortNF WeierstrassCurve.instIsShortNFMk ValuationSubring.instIsAlgClosedResidueField ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative
@@ -133,7 +128,7 @@ theorem commute [Fintype ι] (hw : ∀ i, 0 < w i) (hA : IsWidthAdjoint w T A) (
 
 theorem widthPairing_mulVec [Fintype ι] (hA : IsWidthAdjoint w T A) (x y : ι → ℤ) :
     widthPairing w (T.mulVec x) y = widthPairing w x (A.mulVec y) := by
-  simp only [widthPairing_apply, Matrix.mulVec, dotProduct]
+  simp only [widthPairing_apply, Matrix.mulVec]
   calc ∑ i, (w i : ℤ) * ((∑ j, T i j * x j) * y i)
       = ∑ i, ∑ j, (w i : ℤ) * T i j * x j * y i := by
         refine Finset.sum_congr rfl fun i _ => ?_
@@ -192,7 +187,7 @@ theorem permMat_transpose_mul [Fintype ι] [DecidableEq ι] (σ : Equiv.Perm ι)
 theorem permMat_mul_transpose [Fintype ι] [DecidableEq ι] (σ : Equiv.Perm ι) :
     permMat σ * (permMat σ).transpose = 1 := by
   ext i k
-  simp only [Matrix.mul_apply, Matrix.transpose_apply, permMat_apply, Matrix.one_apply]
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, permMat_apply]
   rw [Finset.sum_eq_single (σ.symm i)]
   · simp only [Equiv.apply_symm_apply]
     by_cases h : i = k
@@ -1147,7 +1142,7 @@ theorem dual_restrict_surjective_of_saturated {ι : Type} [Fintype ι] (L Y : Su
       rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
       rw [Submodule.mkQ_apply] at h
       have h' : (Submodule.Quotient.mk (n • x) : ↥L ⧸ Y'') = 0 := by
-        simpa [Submodule.Quotient.mk_smul] using h
+        simpa using h
       rw [Submodule.Quotient.mk_eq_zero] at h'
       show (x : ι → ℤ) ∈ Y
       exact htf n x hn x.2 h'
@@ -1159,7 +1154,7 @@ theorem dual_restrict_surjective_of_saturated {ι : Type} [Fintype ι] (L Y : Su
   have hπ : ∀ x, π x ∈ Y'' := fun x => by
     rw [← Submodule.ker_mkQ Y'', LinearMap.mem_ker]
     have h1 := LinearMap.congr_fun hsct (Y''.mkQ x)
-    simp only [LinearMap.comp_apply, LinearMap.id_apply] at h1
+    simp only [LinearMap.comp_apply] at h1
     show Y''.mkQ (x - sct (Y''.mkQ x)) = 0
     rw [map_sub, h1]
     exact sub_self _
@@ -1377,7 +1372,7 @@ theorem adjoint_unique {ι : Type} [Fintype ι] [DecidableEq ι] (w : ι → ℕ
   funext i
   have hi := h (Pi.single i 1)
   simp only [widthPairing_apply, Pi.single_apply, ite_mul, one_mul, zero_mul, mul_ite, mul_zero,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true] at hi
+    Finset.sum_ite_eq', Finset.mem_univ] at hi
   have hw' : (w i : ℤ) ≠ 0 := by exact_mod_cast (hw i).ne'
   exact mul_left_cancel₀ hw' hi
 
@@ -1411,9 +1406,9 @@ theorem hadj_pairing (i : Fin 2) (x : V → ℤ) (z : E → ℤ) :
 theorem TE_padj_comm (ℓ : Nat.Primes) (hℓ : ℓ ≠ Q.s) (i : Fin 2) (v : V → ℤ) :
     (Q.TE ℓ).mulVec (Q.padj i v) = Q.padj i ((Q.TV ℓ).mulVec v) := by
   fin_cases i
-  · refine Q.TE_padj_comm_aux ℓ Q.D.a (Q.padj 0) (fun x z => by simpa using Q.hadj_pairing 0 x z) (fun z => ?_) v
+  · refine Q.TE_padj_comm_aux ℓ Q.D.a (Q.padj 0) (fun x z => Q.hadj_pairing 0 x z) (fun z => ?_) v
     simpa [jointDelta, pushforward] using Q.eqvAdj ℓ hℓ 0 z
-  · refine Q.TE_padj_comm_aux ℓ Q.D.b (Q.padj 1) (fun x z => by simpa using Q.hadj_pairing 1 x z) (fun z => ?_) v
+  · refine Q.TE_padj_comm_aux ℓ Q.D.b (Q.padj 1) (fun x z => Q.hadj_pairing 1 x z) (fun z => ?_) v
     simpa [jointDelta, pushforward] using Q.eqvAdj ℓ hℓ 1 z
 
 theorem σ_law_off (ℓ : Nat.Primes) (hℓ : ℓ ≠ Q.s) (x : Q.Xp) : Q.σh (heckeGen ℓ • x) = heckeGen ℓ • Q.σh x := by
@@ -1429,11 +1424,9 @@ theorem σ_law_off (ℓ : Nat.Primes) (hℓ : ℓ ≠ Q.s) (x : Q.Xp) : Q.σh (h
     Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, (Q.commV Q.s ℓ).eq]
 
 theorem hadj0 (x : V → ℤ) (z : E → ℤ) :
-    widthPairing (fun e => (Q.D.w e : ℕ)) z (Q.padj 0 x) = widthPairing Q.wV ((degeneracyMatrix Q.D.a).mulVec z) x := by
-  simpa using Q.hadj_pairing 0 x z
+    widthPairing (fun e => (Q.D.w e : ℕ)) z (Q.padj 0 x) = widthPairing Q.wV ((degeneracyMatrix Q.D.a).mulVec z) x := Q.hadj_pairing 0 x z
 theorem hadj1 (x : V → ℤ) (z : E → ℤ) :
-    widthPairing (fun e => (Q.D.w e : ℕ)) z (Q.padj 1 x) = widthPairing Q.wV ((degeneracyMatrix Q.D.b).mulVec z) x := by
-  simpa using Q.hadj_pairing 1 x z
+    widthPairing (fun e => (Q.D.w e : ℕ)) z (Q.padj 1 x) = widthPairing Q.wV ((degeneracyMatrix Q.D.b).mulVec z) x := Q.hadj_pairing 1 x z
 
 theorem adjU_padj0 (v : V → ℤ) :
     (Q.adjE Q.s).mulVec (Q.padj 0 v) = Q.padj 0 ((Q.TV Q.s).mulVec v) - Q.padj 1 v := by
@@ -1467,7 +1460,7 @@ theorem adjU_padj1 (v : V → ℤ) :
 
 theorem U_apply_eq (z : E → ℤ) (e : E) :
     (Q.TE Q.s).mulVec z e = (Q.adjE Q.s).mulVec (z ∘ Q.π) (Q.π e) := by
-  simp only [Matrix.mulVec, dotProduct, Function.comp, Q.adjE_s, Q.c3bis_inv]
+  simp only [Matrix.mulVec, dotProduct, Q.adjE_s, Q.c3bis_inv]
   exact (Equiv.sum_comp Q.π (fun k => Q.TE Q.s e k * z k)).symm
 
 theorem padj0_comp_π (v : V → ℤ) : Q.padj 0 v ∘ Q.π = Q.padj 1 v := by
@@ -1496,7 +1489,7 @@ theorem σ_law_s (x : Q.Xp) : Q.σh (heckeGen Q.s • x) = heckeGen Q.s • Q.σ
       Q.padj 1 ((Q.TV Q.s).mulVec ((Q.TV Q.s).mulVec x₁ - x₂) - ((Q.s : ℕ) : ℤ) • x₁) =
     (Q.TE Q.s).mulVec (Q.padj 0 (-x₁) + Q.padj 1 ((Q.TV Q.s).mulVec x₁ - x₂))
   rw [Matrix.mulVec_add, U_padj0, U_padj1]
-  simp only [map_neg, map_sub, map_smul, smul_neg, smul_sub]
+  simp only [map_neg, map_sub, map_smul, smul_neg]
   abel
 
 theorem σ_law (ℓ : Nat.Primes) (x : Q.Xp) : Q.σh (heckeGen ℓ • x) = heckeGen ℓ • Q.σh x := by
@@ -1634,10 +1627,8 @@ theorem hδι (y : Q.Y) : Q.δ (Q.ι y) = 0 := by
   show Q.δ₀ (Q.ι₀ y) = 0
   exact Q.δ₀_ι₀ y
 
-theorem c3_deg0 (v : V → ℤ) : (degeneracyMatrix Q.D.a).mulVec (Q.padj 0 v) = (((Q.s : ℕ) : ℤ) + 1) • v := by
-  simpa using Q.c3_deg 0 v
-theorem c3_deg1 (v : V → ℤ) : (degeneracyMatrix Q.D.b).mulVec (Q.padj 1 v) = (((Q.s : ℕ) : ℤ) + 1) • v := by
-  simpa using Q.c3_deg 1 v
+theorem c3_deg0 (v : V → ℤ) : (degeneracyMatrix Q.D.a).mulVec (Q.padj 0 v) = (((Q.s : ℕ) : ℤ) + 1) • v := Q.c3_deg 0 v
+theorem c3_deg1 (v : V → ℤ) : (degeneracyMatrix Q.D.b).mulVec (Q.padj 1 v) = (((Q.s : ℕ) : ℤ) + 1) • v := Q.c3_deg 1 v
 
 theorem hσ (x : Q.Xp) : Q.δ (Q.σ x) = Q.η • x := by
   rw [η_smul_Xp, famX_T_s]
@@ -1848,7 +1839,7 @@ theorem tEadj_eq_charAction (ℓ : Nat.Primes) (hℓ : ℓ ∉ Q.S) (y : ↥(cha
   show (Q.adjE ℓ).mulVec y.1 = heckeDivisorAction (Q.TE ℓ).transpose y.1
   rw [Q.adjE_off ℓ hℓ]
   funext j
-  simp [heckeDivisorAction_apply, Matrix.mulVec, dotProduct, Matrix.transpose_apply]
+  simp [Matrix.mulVec, dotProduct, Matrix.transpose_apply]
 
 theorem flankL (ℓ : Nat.Primes) (hℓ : ℓ ∉ Q.S) (m : Q.Ld) :
     ∃ l : Q.L, (heckeGen ℓ - (((ℓ : ℕ) : HeckeAlg) + 1)) • m = Q.gL l := by
@@ -2167,7 +2158,7 @@ theorem jointDelta_eq {E V : Type} [Fintype E] [Fintype V] [DecidableEq V] (D : 
 theorem mulVec_eq_heckeDivisorAction {ι : Type} [Fintype ι] (T : Matrix ι ι ℤ) (x : ι → ℤ) :
     T.mulVec x = heckeDivisorAction T.transpose x := by
   funext j
-  simp [heckeDivisorAction_apply, Matrix.mulVec, dotProduct, Matrix.transpose_apply]
+  simp [Matrix.mulVec, dotProduct, Matrix.transpose_apply]
 
 theorem mulVec_mem_characterLattice_of_rowSums {ι : Type} [Fintype ι] (T : Matrix ι ι ℤ) (n : ℤ)
     (h : HeckeRowSums T.transpose n) (x : ι → ℤ) (hx : x ∈ characterLattice ι) : T.mulVec x ∈ characterLattice ι := by
@@ -2293,7 +2284,7 @@ theorem K5_primary
   let π : Equiv.Perm ↥(ssPlaces q' (M * s) (IsLocalRing.ResidueField ↥A)) := Function.Involutive.toPerm X.atkinLehnerPerm cb_inv
   have hadj0 := fun x y => hadj 0 x y
   have hadj1 := fun x y => hadj 1 x y
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at hadj0 hadj1
+  simp only [Matrix.cons_val_zero, Matrix.head_cons] at hadj0 hadj1
   have Lpadjπ : ∀ (x : ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A)) → ℤ) (e : ↥(ssPlaces q' (M * s) (IsLocalRing.ResidueField ↥A))),
       padj 1 x e = padj 0 x (π e) :=
     padj_comp_perm_of_hadj X.degeneracyData.a X.degeneracyData.b X.degeneracyData.w

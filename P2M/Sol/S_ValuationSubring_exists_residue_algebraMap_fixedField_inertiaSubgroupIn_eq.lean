@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_residue_algebraMap_fixedField_inertiaSubgroupIn_eq
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem exists_residue_apply_eq {L : Type*} [Field L] [Algebra ℚ L] (A : Valua
   have h1 : (⟨((A.decompositionSubgroup ℚ).subtype d) (a : L), hval ▸ (d • a).2⟩ : ↥A) = d • a := Subtype.ext hval.symm
   rw [h1, IsLocalRing.ResidueField.residue_smul]
   have h2 := RingEquiv.congr_fun (MonoidHom.mem_ker.mp hd) (IsLocalRing.residue ↥A a)
-  simpa using h2
+  exact h2
 
 theorem charP_residueField {L : Type*} [Field L] [CharZero L] (A : ValuationSubring L) {q : ℕ} (hq : q.Prime)
     (hA : A.LiesOverPrime q) : CharP (IsLocalRing.ResidueField ↥A) q := by
@@ -29,7 +35,7 @@ theorem charP_residueField {L : Type*} [Field L] [CharZero L] (A : ValuationSubr
   have hmem : ((q : ↥A)) ∈ IsLocalRing.maximalIdeal ↥A := by
     rw [← ValuationSubring.coe_mem_nonunits_iff]; exact_mod_cast hA
   have : IsLocalRing.residue ↥A (q : ↥A) = 0 := (IsLocalRing.residue_eq_zero_iff _).mpr hmem
-  simpa using this
+  exact this
 
 theorem exists_int_poly_map_ne_zero {L : Type*} [Field L] [CharZero L] [Algebra ℚ L] (A : ValuationSubring L)
     {q : ℕ} (hq : q.Prime) (hA : A.LiesOverPrime q) (a : ↥A) (ha : IsAlgebraic ℚ (a : L)) :
@@ -179,7 +185,7 @@ theorem solution
 
     have hP : (PA.map A.subtype).map (τ : (AlgebraicClosure ℚ) →+* (AlgebraicClosure ℚ)) = PA.map A.subtype := by
       rw [hPA, Polynomial.map_prod, Polynomial.map_prod]
-      simp only [Polynomial.map_sub, map_X, map_C, RingHom.coe_coe]
+      simp only [Polynomial.map_sub, map_X, map_C]
       refine Finset.prod_nbij' (fun b => (⟨τ (b : (AlgebraicClosure ℚ)), hstab hτ b⟩ : ↥A)) (fun b => (⟨τ⁻¹ (b : (AlgebraicClosure ℚ)), hstab hτ' b⟩ : ↥A))
         ?_ ?_ ?_ ?_ ?_
       · intro b hb

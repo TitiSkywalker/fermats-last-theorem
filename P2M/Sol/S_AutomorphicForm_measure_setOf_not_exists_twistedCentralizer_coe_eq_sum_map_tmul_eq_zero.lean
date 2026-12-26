@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_TwistedCommutant
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_AutomorphicForm_exists_homeomorph_twistedCommutant_map_mul_scalar_forall_coe_eq_sum_map_tmul_of_linearIndependent
-import Theorems.Thm_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_TwistedCommutant
+public import Theorems.Thm_AutomorphicForm_exists_homeomorph_twistedCommutant_map_mul_scalar_forall_coe_eq_sum_map_tmul_of_linearIndependent
+public import Theorems.Thm_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_measure_setOf_not_exists_twistedCentralizer_coe_eq_sum_map_tmul_eq_zero
 
 set_option autoImplicit false
@@ -36,7 +39,7 @@ theorem basis_repr_map (y : S ⊗[K] L) (i : κ) :
   induction y using TensorProduct.induction_on with
   | zero => simp
   | tmul s l =>
-      simp [Algebra.TensorProduct.basis_repr_tmul]
+      simp
   | add y z hy hz => simp [map_add, hy, hz]
 
 theorem leftMulMatrix_map (a : S ⊗[K] L) :
@@ -159,7 +162,7 @@ theorem measure_setOf_not_exists_twistedCentralizer_coe_eq_sum_eq_zero
         (∑ k, β k • b k).map (fun l : L => l ⊗ₜ[K] (1 : w.adicCompletion K)) := by
       ext i j
       simp only [Matrix.sum_apply, Matrix.map_apply, Matrix.smul_apply, TensorProduct.sum_tmul,
-        Algebra.algebraMap_eq_smul_one, TensorProduct.tmul_smul, TensorProduct.smul_tmul]
+        Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul]
     rw [hre, hβ, Matrix.map_one (fun l : L => l ⊗ₜ[K] (1 : w.adicCompletion K)) (TensorProduct.zero_tmul _ _) rfl]
 
   have hp0 : PolyAux.normPoly K (w.adicCompletion K) L ι (Fin 2) b ≠ 0 :=

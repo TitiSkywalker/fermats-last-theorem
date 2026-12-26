@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Theorems.Thm_AlgebraicGeometry_exists_intermediateField_finiteDimensional_isPullback_of_isAlgebraic
-import Theorems.Thm_AlgebraicGeometry_exists_intermediateField_finiteDimensional_comp_pullback_map_eq_of_isAlgebraic
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_intermediateField_forall_exists_relativeGroupLaw_of_isPullback_algebraMap
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_intermediateField_forall_exists_act_of_isPullback_algebraMap_of_fg
-import Theorems.Thm_AlgebraicGeometry_IsProper_descendsAlong_surjective_inf_flat_inf_quasiCompact
-import Theorems.Thm_AlgebraicGeometry_IsAffineHom_descendsAlong_surjective_inf_flat_inf_quasiCompact
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_descendsAlong_surjective_inf_flat_inf_quasiCompact
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_smoothOfRelativeDimension_two
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Theorems.Thm_AlgebraicGeometry_exists_intermediateField_finiteDimensional_isPullback_of_isAlgebraic
+public import Theorems.Thm_AlgebraicGeometry_exists_intermediateField_finiteDimensional_comp_pullback_map_eq_of_isAlgebraic
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_intermediateField_forall_exists_relativeGroupLaw_of_isPullback_algebraMap
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_intermediateField_forall_exists_act_of_isPullback_algebraMap_of_fg
+public import Theorems.Thm_AlgebraicGeometry_IsProper_descendsAlong_surjective_inf_flat_inf_quasiCompact
+public import Theorems.Thm_AlgebraicGeometry_IsAffineHom_descendsAlong_surjective_inf_flat_inf_quasiCompact
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_descendsAlong_surjective_inf_flat_inf_quasiCompact
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_smoothOfRelativeDimension_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_intermediateField_finiteDimensional_isPullback_algebraMap_of_fg
 
 set_option autoImplicit false
@@ -166,7 +169,7 @@ abbrev ιLL' {L L' : IntermediateField k K} (h : L ≤ L') : Spec (CommRingCat.o
   Spec.map (CommRingCat.ofHom (IntermediateField.inclusion h).toRingHom)
 
 theorem ιK_comp_ιLL' {L L' : IntermediateField k K} (h : L ≤ L') : ιK L' ≫ ιLL' h = ιK L := by
-  simp only [ιK, ιLL', ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [ιK, ιLL', ← Spec.map_comp]
   rfl
 
 theorem exists_relevel {L L' : IntermediateField k K} (h : L ≤ L') {X X₀ : Scheme.{u}}
@@ -234,7 +237,7 @@ theorem exists_relevel_hom_comp_eq [Algebra.IsAlgebraic k K]
     exact this
   have h : L ≤ L' := fun x hx => by
     change x ∈ L₂
-    simpa using L₂.algebraMap_mem ⟨x, hx⟩
+    exact L₂.algebraMap_mem ⟨x, hx⟩
   let ι₁₂ : Spec (CommRingCat.of ↥L₂) ⟶ Spec (CommRingCat.of ↥L) := Spec.map (CommRingCat.ofHom (algebraMap (↥L) (↥L₂)))
   have hι₁₂ : ι₁₂ = ιLL' h := rfl
   let ιK₂ : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of ↥L₂) := Spec.map (CommRingCat.ofHom (algebraMap (↥L₂) K))

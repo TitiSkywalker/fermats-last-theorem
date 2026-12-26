@@ -1,12 +1,17 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Theorems.Thm_MeasureTheory_Measure_exists_isHaarMeasure_GL_two_real_eq_smul_map_det_sq_inv
-import Theorems.Thm_AutomorphicForm_GL2Real_exists_map_val_centralizer_upperTriangular_eq_smul_map_diag
-import Theorems.Thm_AutomorphicForm_GL2Real_exists_map_val_centralizer_ellipticElt_eq_smul_map_ellipticElt
-import Theorems.Thm_AutomorphicForm_GL2Real_map_splitProduct
-import Theorems.Thm_AutomorphicForm_GL2Real_map_ellipticProduct
-import Theorems.Thm_AutomorphicForm_GL2Real_map_ellipticProduct_neg
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Theorems.Thm_MeasureTheory_Measure_exists_isHaarMeasure_GL_two_real_eq_smul_map_det_sq_inv
+public import Theorems.Thm_AutomorphicForm_GL2Real_exists_map_val_centralizer_upperTriangular_eq_smul_map_diag
+public import Theorems.Thm_AutomorphicForm_GL2Real_exists_map_val_centralizer_ellipticElt_eq_smul_map_ellipticElt
+public import Theorems.Thm_AutomorphicForm_GL2Real_map_splitProduct
+public import Theorems.Thm_AutomorphicForm_GL2Real_map_ellipticProduct
+public import Theorems.Thm_AutomorphicForm_GL2Real_map_ellipticProduct_neg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_orbitalIntegral_eq_splitTransform_div_and_eq_ellipticTransform_div
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ private theorem rotation_add_pi (θ : ℝ) : rotation (θ + Real.pi) = rotation 
 private theorem rotation_pi_mul_comm (g : GL (Fin 2) ℝ) : rotation Real.pi * g = g * rotation Real.pi :=
   Matrix.GeneralLinearGroup.ext fun i j => by
     fin_cases i <;> fin_cases j <;>
-      simp [rotation, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_pi, Real.sin_pi]
+      simp [rotation, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_pi]
 
 private theorem rotation_add_pi_mul_mul_inv (θ : ℝ) (g : GL (Fin 2) ℝ) :
     rotation (θ + Real.pi) * g * (rotation (θ + Real.pi))⁻¹ = rotation θ * g * (rotation θ)⁻¹ := by
@@ -105,15 +110,15 @@ private theorem rotation_inv (θ : ℝ) : (rotation θ)⁻¹ = rotation (-θ) :=
   refine inv_eq_of_mul_eq_one_right ?_
   exact Matrix.GeneralLinearGroup.ext fun i j => by
     fin_cases i <;> fin_cases j <;>
-      simp [rotation, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_neg, Real.sin_neg] <;>
-      nlinarith [Real.cos_sq_add_sin_sq θ]
+      simp [rotation, Matrix.mul_apply, Real.cos_neg, Real.sin_neg] <;>
+      linarith [Real.cos_sq_add_sin_sq θ]
 
 private theorem upperHalfPlaneElt_inv (x y : ℝ) (hy : 0 < y) :
     (upperHalfPlaneElt x y hy)⁻¹ = upperHalfPlaneElt (-x / y) y⁻¹ (inv_pos.2 hy) := by
   refine inv_eq_of_mul_eq_one_right ?_
   exact Matrix.GeneralLinearGroup.ext fun i j => by
     fin_cases i <;> fin_cases j <;>
-      simp [upperHalfPlaneElt, Matrix.mul_apply, Fin.sum_univ_two, hy.ne']
+      simp [upperHalfPlaneElt, Matrix.mul_apply, hy.ne']
     field_simp
     ring
 
@@ -122,7 +127,7 @@ private theorem upperTriangular_one_neg_one_inv :
       upperTriangular 1 (-1) 0 (mul_ne_zero one_ne_zero (neg_ne_zero.2 one_ne_zero)) := by
   refine inv_eq_of_mul_eq_one_right ?_
   exact Matrix.GeneralLinearGroup.ext fun i j => by
-    fin_cases i <;> fin_cases j <;> simp [upperTriangular, Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [upperTriangular, Matrix.mul_apply]
 
 private theorem det_coe_rotation (θ : ℝ) : ((rotation θ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
   rw [show ((rotation θ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
@@ -192,8 +197,8 @@ private theorem measurable_of_continuousOn_of_eq_one {P : ℝ × ℝ → GL (Fin
   have h : P = D.piecewise P (fun _ => 1) := by
     funext α
     by_cases hα : α ∈ D
-    · simp [Set.piecewise, hα]
-    · simp [Set.piecewise, hα, hP1 α hα]
+    · simp [hα]
+    · simp [hα, hP1 α hα]
   rw [h]
   exact hPD.measurable_piecewise continuousOn_const hD.measurableSet
 
@@ -254,7 +259,7 @@ private theorem measurable_polarParam :
     refine (continuous_matrix fun i j => ?_).continuousOn
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · intro q hq
-    exact dif_neg (by simpa using hq)
+    exact dif_neg (hq)
 
 end AutomorphicForm.GL2Real
 
@@ -314,7 +319,7 @@ private theorem lintegral_Icc_one_exp_ofReal_inv :
   have hcont : ContinuousOn (fun x : ℝ => x⁻¹) (Set.Icc (1 : ℝ) (Real.exp 1)) := by
     refine continuousOn_inv₀.mono ?_
     intro x hx
-    simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
+    simp only [Set.mem_compl_iff]
     exact (lt_of_lt_of_le one_pos hx.1).ne'
   have hint : IntegrableOn (fun x : ℝ => x⁻¹) (Set.Icc (1 : ℝ) (Real.exp 1)) :=
     hcont.integrableOn_compact isCompact_Icc
@@ -340,13 +345,13 @@ private theorem splitModel_preimage_splitBox :
       have hα' := hα
       simp only [Set.mem_preimage, splitBoxGL, Set.mem_setOf_eq, dif_pos hD', coe_upperTriangular] at hα'
       refine Set.mem_prod.2 ?_
-      simpa using hα'
+      exact hα'
     · intro hα
       obtain ⟨h1, h2⟩ := Set.mem_prod.1 hα
       have hD' : α.1 * α.2 ≠ 0 := (mul_pos (lt_of_lt_of_le one_pos h1.1) (lt_of_lt_of_le one_pos h2.1)).ne'
       refine ⟨?_, hD'⟩
       simp only [Set.mem_preimage, splitBoxGL, Set.mem_setOf_eq, dif_pos hD', coe_upperTriangular]
-      simpa using And.intro h1 h2
+      exact And.intro h1 h2
   rw [hset]
   calc ∫⁻ α in Set.Icc (1 : ℝ) (Real.exp 1) ×ˢ Set.Icc (1 : ℝ) (Real.exp 1), ENNReal.ofReal |α.1 * α.2|⁻¹
       = ∫⁻ α in Set.Icc (1 : ℝ) (Real.exp 1) ×ˢ Set.Icc (1 : ℝ) (Real.exp 1),
@@ -381,8 +386,7 @@ private theorem polarModel_preimage_detBox :
       obtain ⟨hq1, hq2⟩ := Set.mem_prod.1 hbox
       have hpos : 0 < q.1 := hq1
       have hq' := hq
-      simp only [Set.mem_preimage, detBoxGL, Set.mem_setOf_eq, dif_pos hpos, det_coe_ellipticElt', exp_two_eq_sq,
-        Set.mem_Icc] at hq'
+      simp only [Set.mem_preimage, detBoxGL, Set.mem_setOf_eq, dif_pos hpos, det_coe_ellipticElt', exp_two_eq_sq] at hq'
       refine Set.mem_prod.2 ⟨⟨?_, ?_⟩, hq2⟩
       · nlinarith [hq'.1, hpos]
       · nlinarith [hq'.2, hpos, Real.exp_pos 1]
@@ -396,7 +400,7 @@ private theorem polarModel_preimage_detBox :
         mul_le_mul hq1.2 hq1.2 (by linarith [hq1.1]) (by linarith [one_le_exp_one])
       constructor
       · nlinarith [hq1.1]
-      · nlinarith [hsq]
+      · linarith [hsq]
   rw [hset]
   calc ∫⁻ q in Set.Icc (1 : ℝ) (Real.exp 1) ×ˢ Set.Ioo (0 : ℝ) (2 * Real.pi), ENNReal.ofReal q.1⁻¹
       = ∫⁻ q in Set.Icc (1 : ℝ) (Real.exp 1) ×ˢ Set.Ioo (0 : ℝ) (2 * Real.pi),
@@ -436,7 +440,7 @@ private theorem toReal_splitBox_of_map_val_eq (a₁ a₂ : ℝ) (h : a₁ * a₂
       Subtype.val ⁻¹' splitBoxGL := rfl
   rw [hS, ← Measure.map_apply hval measurableSet_splitBoxGL, hτ', Measure.smul_apply,
     Measure.map_apply measurable_splitParam measurableSet_splitBoxGL, splitModel_preimage_splitBox]
-  simp [ENNReal.smul_def]
+  simp
 
 private theorem toReal_detBox_of_map_val_eq (r θ : ℝ) (hr : 0 < r)
     (τ : @Measure (Subgroup.centralizer ({ellipticElt r θ hr} : Set (GL (Fin 2) ℝ)))
@@ -500,8 +504,8 @@ private theorem entries_of_mem_so2 {k : GL (Fin 2) ℝ} (hk : k ∈ rowIsometryS
 
 private theorem exists_angle_of_sq_add_sq_eq_one (a b : ℝ) (hab : a ^ 2 + b ^ 2 = 1) :
     ∃ θ ∈ Set.Icc (-Real.pi) Real.pi, Real.cos θ = a ∧ Real.sin θ = b := by
-  have ha1 : -1 ≤ a := by nlinarith [sq_nonneg b, sq_nonneg (a + 1)]
-  have ha2 : a ≤ 1 := by nlinarith [sq_nonneg b, sq_nonneg (a - 1)]
+  have ha1 : -1 ≤ a := by linarith [sq_nonneg b, sq_nonneg (a + 1)]
+  have ha2 : a ≤ 1 := by linarith [sq_nonneg b, sq_nonneg (a - 1)]
   have hsin : Real.sin (Real.arccos a) = |b| := by
     have hb2 : (1 : ℝ) - a ^ 2 = b ^ 2 := by linear_combination (-1 : ℝ) * hab
     rw [Real.sin_arccos, hb2, Real.sqrt_sq_eq_abs]
@@ -758,7 +762,7 @@ private theorem measurable_of_continuousOn_of_eq_one' {X : Type*} [TopologicalSp
     funext x
     by_cases hx : x ∈ D
     · simp [Set.piecewise, hx]
-    · simp [Set.piecewise, hx, hP1 x hx]
+    · simp [Set.piecewise, hP1 x hx]
   rw [h]
   exact hPD.measurable_piecewise continuousOn_const hD.measurableSet
 
@@ -921,7 +925,7 @@ private theorem unipotent_inv_mul_diag_mul_unipotent (a₁ a₂ : ℝ) (h : a₁
   have hmul : upperTriangular a₁ a₂ 0 h * upperTriangular 1 1 u one_one_ne =
       upperTriangular 1 1 u one_one_ne * upperTriangular a₁ a₂ ((a₁ - a₂) * u) h :=
     Matrix.GeneralLinearGroup.ext fun i j => by
-      fin_cases i <;> fin_cases j <;> simp [upperTriangular, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+      fin_cases i <;> fin_cases j <;> simp [upperTriangular, Matrix.mul_apply] <;> ring
   rw [mul_assoc, hmul, inv_mul_cancel_left]
 
 private theorem secElt_conj (a₁ a₂ : ℝ) (h : a₁ * a₂ ≠ 0) (s : ℝ × ℝ) :
@@ -942,7 +946,7 @@ private theorem diagElt_mul_comm (a₁ a₂ : ℝ) (h : a₁ * a₂ ≠ 0) (α :
   by_cases hα : α.1 * α.2 ≠ 0
   · rw [diagElt_apply_of_ne α hα]
     exact Matrix.GeneralLinearGroup.ext fun i j => by
-      fin_cases i <;> fin_cases j <;> simp [upperTriangular, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+      fin_cases i <;> fin_cases j <;> simp [upperTriangular, Matrix.mul_apply] <;> ring
   · have h1 : diagElt α = 1 := by
       unfold diagElt
       rw [dif_neg hα]
@@ -975,7 +979,7 @@ private theorem skew_conj (a₁ a₂ u θ : ℝ) (h : a₁ * a₂ ≠ 0) :
       ((rotation θ * upperTriangular a₁ a₂ u h * (rotation θ)⁻¹ : GL (Fin 2) ℝ) :
         Matrix (Fin 2) (Fin 2) ℝ) 1 0 = u := by
   rw [rotation_inv]
-  simp [rotation, upperTriangular, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_neg, Real.sin_neg]
+  simp [rotation, upperTriangular, Matrix.mul_apply, Fin.sum_univ_two, Real.sin_neg]
   linear_combination u * Real.cos_sq_add_sin_sq θ
 
 private theorem exists_bound_conj (f : GL (Fin 2) ℝ → ℂ) (hfc : HasCompactSupport f) (a₁ a₂ : ℝ) (h : a₁ * a₂ ≠ 0) :
@@ -1070,7 +1074,7 @@ private theorem boxCoords_inter_ksDom :
     boxCoords ∩ ksDom = eqv ⁻¹' (blocks ×ˢ (Set.Ioo (0 : ℝ) Real.pi ×ˢ Set.Icc (0 : ℝ) 1)) := by
   ext p
   simp only [Set.mem_inter_iff, mem_boxCoords_iff, ksDom, Set.mem_setOf_eq, Set.mem_preimage, eqv_apply,
-    Set.mem_prod, Set.mem_Ioo]
+    Set.mem_prod]
   constructor
   · rintro ⟨⟨hb, hu⟩, -, h0, hπ⟩
     exact ⟨hb, ⟨h0, hπ⟩, hu⟩
@@ -1081,7 +1085,7 @@ omit [MeasurableSpace (GL (Fin 2) ℝ)] [BorelSpace (GL (Fin 2) ℝ)] in
 private theorem ksElt_mem_haarBox_iff (α₁ α₂ θ u : ℝ) (hα : α₁ * α₂ ≠ 0) :
     upperTriangular α₁ α₂ (α₁ * u) hα * (rotation θ)⁻¹ ∈ haarBox ↔
       (α₁, α₂) ∈ blocks ∧ u ∈ Set.Icc (0 : ℝ) 1 := by
-  simp only [haarBox, Set.mem_setOf_eq]
+  simp only [haarBox]
   constructor
   · rintro ⟨b₁, hb₁, b₂, hb₂, x, hx, k, hk⟩
     have hb₁0 : b₁ ≠ 0 := (one_pos.trans_le hb₁.1).ne'
@@ -1097,7 +1101,7 @@ private theorem ksElt_mem_haarBox_iff (α₁ α₂ θ u : ℝ) (hα : α₁ * α
     rw [coe_upperTriangular] at hU
     have e00 : α₁ = b₁ * (M : Matrix (Fin 2) (Fin 2) ℝ) 0 0 - b₁ * x * (M : Matrix (Fin 2) (Fin 2) ℝ) 0 1 := by
       have h := congrFun (congrFun hU 0) 0
-      simp [Matrix.mul_apply, Fin.sum_univ_two, h10] at h
+      simp [Matrix.mul_apply, h10] at h
       linear_combination h
     have e01 : α₁ * u = b₁ * (M : Matrix (Fin 2) (Fin 2) ℝ) 0 1 + b₁ * x * (M : Matrix (Fin 2) (Fin 2) ℝ) 0 0 := by
       have h := congrFun (congrFun hU 0) 1
@@ -1105,11 +1109,11 @@ private theorem ksElt_mem_haarBox_iff (α₁ α₂ θ u : ℝ) (hα : α₁ * α
       linear_combination h
     have e11 : α₂ = b₂ * (M : Matrix (Fin 2) (Fin 2) ℝ) 0 0 := by
       have h := congrFun (congrFun hU 1) 1
-      simp [Matrix.mul_apply, Fin.sum_univ_two, h11] at h
+      simp [Matrix.mul_apply, h11] at h
       linear_combination h
     have hb0 : (M : Matrix (Fin 2) (Fin 2) ℝ) 0 1 = 0 := by
       have h := congrFun (congrFun hU 1) 0
-      simpa [Matrix.mul_apply, Fin.sum_univ_two, h10, hb₂0] using h
+      simpa [Matrix.mul_apply, h10, hb₂0] using h
     rw [hb0] at hab e00 e01
     have ha : (M : Matrix (Fin 2) (Fin 2) ℝ) 0 0 = 1 ∨ (M : Matrix (Fin 2) (Fin 2) ℝ) 0 0 = -1 := by
       have h : ((M : Matrix (Fin 2) (Fin 2) ℝ) 0 0 - 1) * ((M : Matrix (Fin 2) (Fin 2) ℝ) 0 0 + 1) = 0 := by
@@ -1150,7 +1154,7 @@ private theorem ksElt_mem_haarBox_iff (α₁ α₂ θ u : ℝ) (hα : α₁ * α
       rw [Units.val_mul, rotation_inv, coe_upperTriangular, coe_rotation, coe_rotation]
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_two, Real.cos_pi_sub, Real.sin_pi_sub, Real.cos_neg, Real.sin_neg]
+        simp [Matrix.mul_apply, Fin.sum_univ_two, Real.cos_pi_sub, Real.sin_pi_sub, Real.cos_neg]
 
 private def boxParam (v : (ℝ × ℝ) × ℝ) : GL (Fin 2) ℝ :=
   if h : v.1.1 * v.1.2 ≠ 0 then upperTriangular v.1.1 v.1.2 (v.1.1 * v.2) h else 1
@@ -1188,7 +1192,7 @@ private theorem haarBox_eq_image : (haarBox : Set (GL (Fin 2) ℝ)) =
     rw [dif_pos hb, coe_upperTriangular]
   · rintro ⟨⟨⟨⟨b₁, b₂⟩, x⟩, k⟩, ⟨⟨⟨hb₁, hb₂⟩, hx⟩, hk⟩, rfl⟩
     have hb : b₁ * b₂ ≠ 0 := (mul_pos (one_pos.trans_le hb₁.1) (one_pos.trans_le hb₂.1)).ne'
-    simp only [haarBox, Set.mem_setOf_eq]
+    simp only [Set.mem_setOf_eq]
     refine ⟨b₁, hb₁, b₂, hb₂, x, hx, ⟨k, hk⟩, ?_⟩
     show ((boxParam ((b₁, b₂), x) * k : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
       !![b₁, b₁ * x; 0, b₂] * (k : Matrix (Fin 2) (Fin 2) ℝ)
@@ -1697,7 +1701,7 @@ private theorem ellipticElt_comm (ρ φ : ℝ) (hρ : 0 < ρ) (r θ : ℝ) (hr :
   apply Units.ext
   simp only [Units.val_mul, coe_ellipticElt]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 private theorem eps_mul_ellipticElt_mul_eps (r θ : ℝ) (hr : 0 < r) :
     upperTriangular 1 (-1) 0 (mul_ne_zero one_ne_zero (neg_ne_zero.2 one_ne_zero)) * ellipticElt r θ hr *
@@ -1706,7 +1710,7 @@ private theorem eps_mul_ellipticElt_mul_eps (r θ : ℝ) (hr : 0 < r) :
   apply Units.ext
   simp only [Units.val_mul, coe_ellipticElt, coe_upperTriangular]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Real.cos_neg, Real.sin_neg]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Real.cos_neg, Real.sin_neg]
 
 private theorem determinant_coe_inv (g : GL (Fin 2) ℝ) :
     ((g⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = ((g : Matrix (Fin 2) (Fin 2) ℝ).det)⁻¹ := by
@@ -1747,7 +1751,7 @@ private theorem conjE_entries (r θ : ℝ) (hr : 0 < r) (x y : ℝ) (hy : 0 < y)
   simp only [Units.val_mul, coe_ellipticElt, coe_upperHalfPlaneElt]
   have hy' : y ≠ 0 := hy.ne'
   constructor
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
     field_simp
   · simp [Matrix.mul_apply, Fin.sum_univ_two]
     field_simp
@@ -1827,7 +1831,7 @@ omit [MeasurableSpace (GL (Fin 2) ℝ)] [BorelSpace (GL (Fin 2) ℝ)] in
 private theorem keDom_eq : keDom = eqv ⁻¹' (torusE ×ˢ halfPlane) := by
   ext p
   simp only [keDom, Set.mem_setOf_eq, Set.mem_preimage, eqv_apply, torusE, halfPlane, Set.mem_prod, Set.mem_Ioi,
-    Set.mem_Ioo, Set.mem_univ, and_true]
+    Set.mem_Ioo, Set.mem_univ]
   tauto
 
 omit [MeasurableSpace (GL (Fin 2) ℝ)] [BorelSpace (GL (Fin 2) ℝ)] in
@@ -1851,19 +1855,19 @@ private theorem measurableSet_negLocus : MeasurableSet negLocus := isOpen_negLoc
 omit [MeasurableSpace (GL (Fin 2) ℝ)] [BorelSpace (GL (Fin 2) ℝ)] in
 private theorem volume_posLocus_ne_zero : volume posLocus ≠ 0 := by
   refine isOpen_posLocus.measure_ne_zero volume ⟨Matrix.of.symm !![1, 0; 0, 1], ?_⟩
-  simp only [posLocus, Set.mem_setOf_eq, Matrix.of_symm_apply]
+  simp only [posLocus, Set.mem_setOf_eq]
   norm_num
 
 omit [MeasurableSpace (GL (Fin 2) ℝ)] [BorelSpace (GL (Fin 2) ℝ)] in
 private theorem volume_negLocus_ne_zero : volume negLocus ≠ 0 := by
   refine isOpen_negLocus.measure_ne_zero volume ⟨Matrix.of.symm !![1, 0; 0, -1], ?_⟩
-  simp only [negLocus, Set.mem_setOf_eq, Matrix.of_symm_apply]
+  simp only [negLocus, Set.mem_setOf_eq]
   norm_num
 
 omit [MeasurableSpace (GL (Fin 2) ℝ)] [BorelSpace (GL (Fin 2) ℝ)] in
 private theorem regSet_eq_posLocus_union_negLocus : (regSet : Set (Fin 2 → Fin 2 → ℝ)) = posLocus ∪ negLocus := by
   ext A
-  simp only [Set.mem_union, posLocus, negLocus, Set.mem_setOf_eq]
+  simp only [Set.mem_union, posLocus, Set.mem_setOf_eq]
   show (Matrix.of A).det ≠ 0 ↔ _
   rw [det_of_apply]
   constructor
@@ -1878,7 +1882,7 @@ private theorem regSet_eq_posLocus_union_negLocus : (regSet : Set (Fin 2 → Fin
 omit [MeasurableSpace (GL (Fin 2) ℝ)] [BorelSpace (GL (Fin 2) ℝ)] in
 private theorem disjoint_posLocus_negLocus : Disjoint posLocus negLocus :=
   Set.disjoint_left.2 fun m h1 h2 => by
-    simp only [posLocus, negLocus, Set.mem_setOf_eq] at h1 h2
+    simp only [negLocus, Set.mem_setOf_eq] at h1 h2
     exact lt_asymm h1 h2
 
 private def keK (γ' ν : GL (Fin 2) ℝ) (f : GL (Fin 2) ℝ → ℂ) (w : GL (Fin 2) ℝ → ℝ) (z : (ℝ × ℝ) × (ℝ × ℝ)) : ℂ :=

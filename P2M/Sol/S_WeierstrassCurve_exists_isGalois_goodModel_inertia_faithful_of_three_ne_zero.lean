@@ -1,8 +1,12 @@
-import Mathlib
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_eq_deuring_of_isUnit_three
-import Theorems.Thm_WeierstrassCurve_exists_intermediateField_isGalois_card_torsion_eq_sq
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_eq_deuring_of_isUnit_three
+public import Theorems.Thm_WeierstrassCurve_exists_intermediateField_isGalois_card_torsion_eq_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_isGalois_goodModel_inertia_faithful_of_three_ne_zero
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero compl₂EDSAux_neg_two
@@ -259,7 +263,7 @@ lemma eq_one_of_cube_eq_one (h3 : IsUnit (3 : A)) {ζ : M} (hζA : A.valuation �
       rw [hkey, Valuation.map_neg, Valuation.map_mul]
       have h2 : A.valuation (ζ + 2) ≤ 1 := by
         refine le_trans (Valuation.map_add _ _ _) (max_le hζA ?_)
-        have := val_natCast_le A 2; simpa using this
+        have := val_natCast_le A 2; exact this
       calc A.valuation (ζ - 1) * A.valuation (ζ + 2) ≤ A.valuation (ζ - 1) * 1 :=
             mul_le_mul_right h2 _
         _ = A.valuation (ζ - 1) := mul_one _
@@ -408,22 +412,22 @@ theorem model_and_faithful (A : ValuationSubring M) (h3A : IsUnit (3 : A))
         simp only [VariableChange.map, VariableChange.mul_def, Units.coe_map, Units.val_mul, hε]
         show σ (κ.u : M) = σ c / c * κ.u
         rw [hκu, div_mul_cancel₀ _ hc0]
-      · simp only [VariableChange.map, VariableChange.mul_def]
+      · simp only [VariableChange.mul_def]
         show σ κ.r = 0 * (κ.u : M) ^ 2 + κ.r
         rw [hκr, hσx₀]; ring
-      · simp only [VariableChange.map, VariableChange.mul_def]
+      · simp only [VariableChange.mul_def]
         show σ κ.s = (κ.u : M) * 0 + κ.s
         rw [hκs, map_div₀]
         simp only [map_add, map_sub, map_mul, map_pow, map_ofNat, hσa₁, hσa₂, hσa₃, hσa₄, hσx₀, hσy₀]
         ring
-      · simp only [VariableChange.map, VariableChange.mul_def]
+      · simp only [VariableChange.mul_def]
         show σ κ.t = 0 * (κ.u : M) ^ 3 + 0 * κ.s * (κ.u : M) ^ 2 + κ.t
         rw [hκt, hσy₀]; ring
     have hgu : ((g.u : A) : M) = c / σ c := by
       have hgM' := hgM
       rw [hκσ, mul_inv_rev, ← mul_assoc, mul_inv_cancel, one_mul] at hgM'
       have hu := congrArg (fun C : VariableChange M => (C.u : M)) hgM'
-      simp only [VariableChange.map, VariableChange.inv_def, Units.coe_map, Units.val_inv_eq_inv_val,
+      simp only [VariableChange.inv_def, Units.coe_map, Units.val_inv_eq_inv_val,
         MonoidHom.coe_coe] at hu
       rw [hε, inv_div] at hu
       exact hu

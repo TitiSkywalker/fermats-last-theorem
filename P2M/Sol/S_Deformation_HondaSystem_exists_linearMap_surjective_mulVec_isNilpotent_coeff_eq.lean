@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_PDivisibleGroup_Basic
-import Theorems.Thm_Deformation_DieudonneModule_bijective_prod_map_of_bijective_tensorProduct_comul
-import Theorems.Thm_Deformation_DieudonneModule_exists_addMonoidHom_cotangent_surjective_ker_eq_range_frobenius_of_isLocalRing_cartierDual
-import Theorems.Thm_Deformation_DieudonneModule_frobenius_bijective_of_isReduced
-import Theorems.Thm_HopfAlgebra_isLocalRing_cartierDual_of_surjective
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import Theorems.Thm_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_ker_algebraMap_zmod_eq_span
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Theorems.Thm_Deformation_DieudonneModule_bijective_prod_map_of_bijective_tensorProduct_comul
+public import Theorems.Thm_Deformation_DieudonneModule_exists_addMonoidHom_cotangent_surjective_ker_eq_range_frobenius_of_isLocalRing_cartierDual
+public import Theorems.Thm_Deformation_DieudonneModule_frobenius_bijective_of_isReduced
+public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+public import Theorems.Thm_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_ker_algebraMap_zmod_eq_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_HondaSystem_exists_linearMap_surjective_mulVec_isNilpotent_coeff_eq
 attribute [-instance] Deformation.UnipotentWittCovector.instInhabited Deformation.UnipotentWittCovector.instAddCommGroup Deformation.TruncWitt.shiftLE_directedSystem Deformation.WittGroup.instAlgebra Deformation.WittGroup.instHopfAlgebra Deformation.WittGroup.instInhabited Deformation.WittGroup.instCommRing Deformation.WittGroup.instBialgebra Deformation.WittGroup.instIsCocomm HopfAlgebra.HopfIdealQuotient.instIsCocomm HopfAlgebra.HopfIdealQuotient.instBialgebra HopfAlgebra.HopfIdealQuotient.instHopfAlgebra Ideal.isHopfIdeal_bot HopfAlgebra.flat_quotient_bot HopfAlgebra.finiteType_quotient HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra HopfAlgebra.IsHopfTower.refl CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra
 attribute [-simp] Deformation.UnipotentWittCovector.lift_of Deformation.UnipotentWittCovector.of_shift Deformation.UnipotentWittCovector.frobenius_of Deformation.DieudonneModule.toCovector_of Deformation.TruncWitt.frobeniusAddHom_apply Deformation.UnipotentWittCovector.dieudonneDatum_F_apply Deformation.UnipotentWittCovector.map_of Deformation.UnipotentWittCovector.verschiebung_of Deformation.UnipotentWittCovector.dieudonneDatum_V_apply Deformation.DieudonneModule.evalMonoidHom_apply Deformation.DieudonneModule.eval_of Deformation.UnipotentWittCovector.of_shiftLE Deformation.WittGroup.coe_univHom Deformation.WittGroup.counit_X Deformation.WittGroup.rehom_apply Deformation.WittGroup.lift_X Deformation.WittGroup.antipode_X Deformation.WittGroup.comul_X Deformation.WittGroup.pointsEquiv_symm_apply_X Deformation.WittGroup.coeff_univ HopfAlgebra.HopfIdealQuotient.comul_mk HopfAlgebra.antipodeAlgHom_apply HopfAlgebra.quotientFactorBialgHom_apply_mk HopfAlgebra.quotientBialgHom_apply HopfAlgebra.quotientLiftPoint_mk HopfAlgebra.convCompMonoidHom_apply HopfAlgebra.HopfIdealQuotient.antipode_mk HopfAlgebra.HopfIdealQuotient.counit_mk ModpDieudonneRealization.mk.sizeOf_spec ModpDieudonneRealization.mk.injEq HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.canAlgHom_tmul
@@ -20,6 +24,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 open MvPowerSeries
@@ -86,7 +91,7 @@ theorem sub_sum_linCoeff_mem_sq (f : MvPowerSeries (Fin d) k) (hf : MvPowerSerie
   rcases Nat.lt_succ_iff.1 hm |>.eq_or_lt with h1 | h0
   · obtain ⟨j, rfl⟩ := exists_eq_single_of_degree_eq_one m h1
     rw [Finset.sum_eq_single j]
-    · simp [linCoeff]
+    · simp
     · intro i _ hij
       rw [if_neg]
       intro h
@@ -110,7 +115,7 @@ local notation "𝔪" => RingHom.ker (Bialgebra.counitAlgHom (ZMod p) B)
 theorem counit_apply_eq_constantCoeff (f : MvPowerSeries (Fin d) (ZMod p)) :
     Coalgebra.counit (R := ZMod p) (κ f) = MvPowerSeries.constantCoeff f := by
   have := algHom_apply_eq_constantCoeff ((Bialgebra.counitAlgHom (ZMod p) B).comp κ) f
-  simpa using this
+  exact this
 
 theorem apply_mem_augIdeal_iff (f : MvPowerSeries (Fin d) (ZMod p)) :
     κ f ∈ 𝔪 ↔ MvPowerSeries.constantCoeff f = 0 := by
@@ -136,7 +141,7 @@ noncomputable def xi : (Fin d → ZMod p) →ₗ[ZMod p] (𝔪).Cotangent :=
 
 theorem xi_apply (c : Fin d → ZMod p) :
     xi κ c = ∑ j, c j • (𝔪).toCotangent ⟨κ (X j), X_mem_augIdeal κ j⟩ := by
-  simp [xi, LinearMap.sum_apply]
+  simp [xi]
 
 theorem toCotangent_apply_eq_xi_linCoeff (f : MvPowerSeries (Fin d) (ZMod p))
     (hf : MvPowerSeries.constantCoeff f = 0) (hmem : κ f ∈ 𝔪) :
@@ -152,7 +157,7 @@ theorem toCotangent_apply_eq_xi_linCoeff (f : MvPowerSeries (Fin d) (ZMod p))
       ⟨κ (∑ j, MvPowerSeries.C (linCoeff f j) * X j), hlin_mem⟩ +
         ⟨κ (f - ∑ j, MvPowerSeries.C (linCoeff f j) * X j), by
           rw [map_sub]; exact Ideal.sub_mem _ hmem hlin_mem⟩ := by
-    ext; simp [map_sub]
+    ext; simp
   have hzero : (𝔪).toCotangent ⟨κ (f - ∑ j, MvPowerSeries.C (linCoeff f j) * X j), by
       rw [map_sub]; exact Ideal.sub_mem _ hmem hlin_mem⟩ = 0 := (Ideal.toCotangent_eq_zero _ _).2 hsq
   rw [hsplit, map_add, hzero, add_zero, xi_apply]
@@ -426,7 +431,7 @@ theorem solution
       θ ((DieudonneModule.verschiebung (ZMod p) p Gc₁)^[k] (DieudonneModule.map (ZMod p) p qc₁ (π 1 x))) := by
     intro k
     induction k with
-    | zero => intro x; simpa using hΛ x
+    | zero => intro x; exact hΛ x
     | succ k ih =>
       intro x
       rw [pow_succ, Module.End.mul_apply, ih, Function.iterate_succ_apply', hπV, DieudonneModule.map_verschiebung]
@@ -468,7 +473,7 @@ theorem solution
   have hliftn : ∀ c : Fin n → ZMod p, ∃ c' : Fin n → 𝓞, ∀ i, algebraMap 𝓞 (ZMod p) (c' i) = c i :=
     fun c => ⟨fun i => ((c i).val : 𝓞), fun i => by rw [map_natCast, ZMod.natCast_zmod_val]⟩
   let lamb : (Fin n → ZMod p) →ₗ[ZMod p] (Fin d → ZMod p) := ∑ k, (LinearMap.proj k).smulRight (lam₀ (β k))
-  have hlamb : ∀ w, lamb w = ∑ k, w k • lam₀ (β k) := by intro w; simp [lamb, LinearMap.sum_apply]
+  have hlamb : ∀ w, lamb w = ∑ k, w k • lam₀ (β k) := by intro w; simp [lamb]
   have hlamb_surj : Function.Surjective lamb := by
     intro c
     obtain ⟨l, rfl⟩ := hsurj c

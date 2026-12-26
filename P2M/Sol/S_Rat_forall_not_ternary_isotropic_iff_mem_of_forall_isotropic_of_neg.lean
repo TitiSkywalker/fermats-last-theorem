@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Rat_hilbertReciprocity_even_card_not_ternary_isotropic
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Rat_hilbertReciprocity_even_card_not_ternary_isotropic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rat_forall_not_ternary_isotropic_iff_mem_of_forall_isotropic_of_neg
 
 set_option autoImplicit false

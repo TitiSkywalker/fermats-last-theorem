@@ -1,10 +1,14 @@
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_AdelicBox_isAddFundamentalDomain_preimage_mul_algebraMap_adelicBox
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_whittakerCoefficient_eq_whittakerCoefficient_one_globalPoints_diagOne_mul
 
 set_option autoImplicit false
@@ -42,7 +46,7 @@ private theorem unipotentGL2_mul_globalPoints_diagGL2 (α : F) (hα : α ≠ 0) 
     rw [← map_mul, mul_inv_cancel₀ hα, map_one]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [globalPoints_coe_apply, diagGL2, Matrix.mul_apply, Fin.sum_univ_two, ← mul_assoc, hinv]
+    simp [globalPoints_coe_apply, diagGL2, Matrix.mul_apply, ← mul_assoc, hinv]
 
 private theorem globalPoints_unipotentGL2 (β : F) :
     globalPoints (𝓞 F) F (unipotentGL2 β) = unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) β) := by
@@ -183,7 +187,7 @@ omit [NumberField F] in
 private theorem diagOne_mk0_eq_diagGL2 (α : F) (hα : α ≠ 0) :
     AdelicLevel.diagOne (Units.mk0 α hα) = diagGL2 F α hα := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [AdelicLevel.diagOne_coe_apply, Matrix.diagonal, diagGL2]
+  fin_cases i <;> fin_cases j <;> simp [AdelicLevel.diagOne_coe_apply, diagGL2]
 
 end WhittakerGenericity
 p2m_reactivate "P2MW.S_AutomorphicForm_whittakerCoefficient_eq_whittakerCoefficient_one_globalPoints_diagOne_mul.WhittakerGenericity"

@@ -1,10 +1,12 @@
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Mathlib.Analysis.Meromorphic.Basic
-import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_smoothWeylIntegrand_adicCompletion
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Mathlib.Analysis.Meromorphic.Basic
+public import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_smoothWeylIntegrand_adicCompletion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalIntertwining_exists_meromorphicOn_eq_integral_smoothWeylIntegrand_adicCompletion
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -104,7 +106,7 @@ private theorem isCompact_sphere_j3 (ϖ : (v.adicCompletion F)ˣ)
         = {x : v.adicCompletion F | Valued.v.restrict x
             = Valued.v.restrict (((ϖ ^ (-(n : ℤ)) : (v.adicCompletion F)ˣ)) : v.adicCompletion F)} := by
       ext x
-      simp only [Set.mem_setOf_eq, Valuation.restrict_inj, v_uniformizer_zpow_j3 ϖ hϖ]
+      simp only [Valuation.restrict_inj, v_uniformizer_zpow_j3 ϖ hϖ]
       rfl
     rw [hset]
     apply Valued.isClosed_sphere
@@ -145,7 +147,7 @@ private theorem sphere_loc_j3 (ϖ : (v.adicCompletion F)ˣ)
     have hy0 : y ≠ 0 := by
       intro h; rw [h, Valuation.map_zero] at hvy; exact WithZero.exp_ne_zero hvy.symm
     have hyx : Valued.v (y - x) ≤ WithZero.exp r := by
-      have h := hyU; simp only [Set.mem_setOf_eq, v_uniformizer_zpow_j3 ϖ hϖ] at h; exact h
+      have h := hyU; simp only [v_uniformizer_zpow_j3 ϖ hϖ] at h; exact h
     congr 1
     ·
       rw [LanglandsTunnell.TateLocal.charExt_of_ne_zero _ hy0,
@@ -201,7 +203,7 @@ private theorem integers_loc_j3 (ϖ : (v.adicCompletion F)ˣ)
     closedBall_mem_nhds_j3 x _ (by rw [v_uniformizer_zpow_j3 ϖ hϖ]; exact WithZero.exp_ne_zero), ?_⟩
   · intro y hyU hy s
     have h : Valued.v (y - x) ≤ WithZero.exp (-(m : ℤ)) := by
-      have h := hyU; simp only [Set.mem_setOf_eq, v_uniformizer_zpow_j3 ϖ hϖ] at h; exact h
+      have h := hyU; simp only [v_uniformizer_zpow_j3 ϖ hϖ] at h; exact h
     exact hA s x hx y hy h
 
 end J3C1Sol

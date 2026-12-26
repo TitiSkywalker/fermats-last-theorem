@@ -1,12 +1,14 @@
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_free_of_torsionBySet_eq_annihilator_smul
 
 set_option autoImplicit false
@@ -25,12 +27,12 @@ theorem πT_surjective : Function.Surjective πT :=
   fun c => ⟨algebraMap 𝒪 T c, πT.commutes c⟩
 
 theorem sub_algebraMap_mem_ker (t : T) : t - algebraMap 𝒪 T (πT t) ∈ RingHom.ker πT := by
-  simp [RingHom.mem_ker]
+  simp
 
 theorem mul_eq_zero_of_mem_annihilator {i a : T} (hi : i ∈ (RingHom.ker πT).annihilator)
     (ha : a ∈ RingHom.ker πT) : i * a = 0 := by
   rw [Submodule.mem_annihilator] at hi
-  simpa [smul_eq_mul] using hi a ha
+  simpa using hi a ha
 
 theorem mul_eq_smul_of_mem_annihilator {x₀ : T} (hx₀ : x₀ ∈ (RingHom.ker πT).annihilator)
     (t : T) : t * x₀ = πT t • x₀ :=
@@ -295,7 +297,7 @@ theorem core [IsDomain 𝒪] [IsPrincipalIdealRing 𝒪] [IsLocalRing T] [Module
     show B n (m i) = c i
     have hμi : μ' (m i) = bP i := Subtype.ext (by rw [hμ', hbP])
     rw [hn, hF, hμi]
-    simp [Basis.equivFun_self, Finset.sum_ite_eq]
+    simp [Finset.sum_ite_eq]
   let ΦE : P℘ ≃ₗ[𝒪] (Fin d → 𝒪) := LinearEquiv.ofBijective Φ ⟨hΦinj, hΦsurj⟩
   have hΓunit : IsUnit (LinearMap.toMatrix bP (Pi.basisFun 𝒪 (Fin d))
       (ΦE : P℘ →ₗ[𝒪] (Fin d → 𝒪))).det :=
@@ -341,12 +343,12 @@ theorem core [IsDomain 𝒪] [IsPrincipalIdealRing 𝒪] [IsLocalRing T] [Module
       invFun := fun p => e p.1 + (p.2 : M)
       map_add' := fun a b => by
         ext
-        · simp only [map_add, Prod.fst_add, Pi.add_apply]
+        · simp only [map_add, Prod.fst_add]
         · simp only [map_add, Prod.snd_add, Submodule.coe_add]
           abel
       map_smul' := fun c a => by
         ext
-        · simp only [LinearMap.map_smul_of_tower, Prod.smul_fst, Pi.smul_apply, RingHom.id_apply]
+        · simp only [LinearMap.map_smul_of_tower, Prod.smul_fst, RingHom.id_apply]
         · simp only [LinearMap.map_smul_of_tower, Prod.smul_snd, Submodule.coe_smul,
             RingHom.id_apply, smul_sub]
       left_inv := fun m' => by simp
@@ -360,7 +362,7 @@ theorem core [IsDomain 𝒪] [IsPrincipalIdealRing 𝒪] [IsLocalRing T] [Module
     rw [Ξ.finrank_eq, Module.finrank_prod]
   have h2 : Module.finrank 𝒪 (Fin d → T) = d * Module.finrank 𝒪 T := by
     rw [Module.finrank_pi_fintype 𝒪]
-    simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
+    simp [Finset.card_univ, Fintype.card_fin]
   have hK0 : Module.finrank 𝒪 K = 0 := by omega
   have hKs : Subsingleton K := Module.finrank_zero_iff.mp hK0
 

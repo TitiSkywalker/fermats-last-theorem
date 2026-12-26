@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_X1HeckeOperator
-import Definitions.Def_ModularCurve_X1Diamond
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Theorems.Thm_ModularCurve_exists_isDiamondAut
-import Theorems.Thm_ModularCurve_exists_monoidHom_diamondAut_mem_xHFunctionField_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_X1HeckeOperator
+public import Definitions.Def_ModularCurve_X1Diamond
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Theorems.Thm_ModularCurve_exists_isDiamondAut
+public import Theorems.Thm_ModularCurve_exists_monoidHom_diamondAut_mem_xHFunctionField_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_diamondAut_congr_and_mul_and_one_and_inv_and_diamondAutBar
 
 set_option autoImplicit false
@@ -130,7 +135,7 @@ theorem solution
         ⟨ZMod.unitOfCoprime d hd, Subgroup.mem_top _⟩ * ⟨ZMod.unitOfCoprime d' hd', Subgroup.mem_top _⟩ := by
     intro d d' hd hd'
     apply Subtype.ext; apply Units.ext
-    simp [ZMod.coe_unitOfCoprime, Nat.cast_mul]
+    simp [ZMod.coe_unitOfCoprime]
   have hUone : (⟨ZMod.unitOfCoprime 1 (Nat.coprime_one_left N), Subgroup.mem_top _⟩ : (⊤ : Subgroup (ZMod N)ˣ)) = 1 := by
     apply Subtype.ext; apply Units.ext
     simp [ZMod.coe_unitOfCoprime]

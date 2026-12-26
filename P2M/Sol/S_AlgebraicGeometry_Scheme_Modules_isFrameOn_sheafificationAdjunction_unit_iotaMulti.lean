@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_isFrameOn_sheafificationAdjunction_unit_iotaMulti
 
 set_option autoImplicit false
@@ -59,7 +64,7 @@ lemma smul_ιMulti_injective (b : Module.Basis (Fin n) A M) :
   intro r r' h
   have h' := congrArg (fun y => B.repr y default) h
   simp only [← hB default] at h'
-  simpa [Module.Basis.repr_self] using h'
+  simpa using h'
 
 end ModuleLevel
 

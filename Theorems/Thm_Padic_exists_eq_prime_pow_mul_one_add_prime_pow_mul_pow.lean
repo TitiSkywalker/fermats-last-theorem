@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Padic_exists_eq_prime_pow_mul_one_add_prime_pow_mul_pow
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Padic_exists_eq_prime_pow_mul_one_add_prime_pow_mul_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Padic.exists_eq_prime_pow_mul_one_add_prime_pow_mul_pow {p : ℕ} [hp : Fact p.Prime]
     (hp2 : p ≠ 2) {x : ℚ_[p]} (hx : x ≠ 0) :

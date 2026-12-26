@@ -1,11 +1,15 @@
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import P2M.Util
+module
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isMulRightInvariant_of_isHaarMeasure_eqLocus_sigmaAdelicAct_id
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -98,7 +102,7 @@ include hτ in
 theorem exact_algebraMap_sub_id :
     Function.Exact (Algebra.linearMap F L) (τ.toLinearMap - (LinearMap.id : L →ₗ[F] L)) := by
   intro y
-  simp only [LinearMap.sub_apply, AlgEquiv.toLinearMap_apply, LinearMap.id_apply, sub_eq_zero,
+  simp only [LinearMap.sub_apply, LinearMap.id_apply, sub_eq_zero,
     Algebra.coe_linearMap]
   constructor
   · exact hτ y

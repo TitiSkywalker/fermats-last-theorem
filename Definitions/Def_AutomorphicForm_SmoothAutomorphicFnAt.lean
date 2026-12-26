@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_RepTheory_SmoothVectors
-import Definitions.Def_NumberField_AdelicLevel
+module
+public import Definitions.Def_AutomorphicForm_AutomorphicFnAt
+public import Definitions.Def_RepTheory_SmoothVectors
+public import Definitions.Def_NumberField_AdelicLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open IsDedekindDomain NumberField MeasureTheory Matrix
 open FLT.SmoothVectors

@@ -1,13 +1,15 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AutomorphicForm_exists_continuous_forall_typeSubmodule_le_iSup_and_range_eq_span_translates
-import Theorems.Thm_AutomorphicForm_isCompact_rowIsometrySubgroup_detOne
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Theorems.Thm_AutomorphicForm_exists_continuous_forall_typeSubmodule_le_iSup_and_range_eq_span_translates
+public import Theorems.Thm_AutomorphicForm_isCompact_rowIsometrySubgroup_detOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_abs_le_of_apply_mul_archCircleAt_eq_zpow_mul_of_mem_iSup_archTypeSubmoduleAt
 attribute [-instance] AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar
 
@@ -120,7 +122,7 @@ theorem exp_I_ne_one : Complex.exp Complex.I ≠ 1 := by
   obtain ⟨n, hn⟩ := Complex.exp_eq_one_iff.1 h
   have him := congrArg Complex.im hn
   simp only [Complex.I_im, Complex.mul_im, Complex.mul_re, Complex.intCast_re, Complex.intCast_im, Complex.I_re,
-    Complex.ofReal_re, Complex.ofReal_im, Complex.re_ofNat, Complex.im_ofNat, mul_zero, zero_mul, sub_zero,
+    Complex.ofReal_re, Complex.re_ofNat, Complex.im_ofNat, mul_zero, zero_mul, sub_zero,
     add_zero, mul_one, zero_add] at him
   have hpos : (0 : ℝ) < (n : ℝ) := by nlinarith [Real.pi_pos]
   have hn1 : (1 : ℤ) ≤ n := by have := Int.cast_pos.1 hpos; omega
@@ -156,13 +158,13 @@ theorem mulVec_family_eq_sum {r n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (u : F
     (fun j => A.mulVec (u j)) = ∑ ab : Fin n × Fin n, A ab.1 ab.2 • (fun j a' => if a' = ab.1 then u j ab.2 else 0) := by
   funext j a'
   rw [Finset.sum_apply, Finset.sum_apply]
-  simp only [Matrix.mulVec, dotProduct, Pi.smul_apply, smul_eq_mul, mul_ite, mul_zero]
+  simp only [dotProduct, Pi.smul_apply, smul_eq_mul, mul_ite, mul_zero]
   rw [← Finset.sum_filter, show (Finset.univ.filter fun ab : Fin n × Fin n => a' = ab.1) =
     (Finset.univ : Finset (Fin n)).map ⟨fun b => (a', b), fun b b' h => by simpa using h⟩ from ?_]
   · rw [Finset.sum_map]
     rfl
   · ext ⟨a, b⟩
-    simp [eq_comm]
+    simp
 
 theorem exists_finset_weights (m₀ : ℕ) (ρs : Fin m₀ → ArchRepAt F w) :
     ∃ Λ : Finset ℤ, ∀ f : AdelicGL2 (𝓞 F) F → ℂ, Continuous f → f ∈ ⨆ i, archTypeSubmoduleAt F w (ρs i) →

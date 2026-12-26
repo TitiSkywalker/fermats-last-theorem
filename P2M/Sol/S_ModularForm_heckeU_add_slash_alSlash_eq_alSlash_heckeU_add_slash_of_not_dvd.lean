@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspForm_TwoCuspLattice
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_TwoCuspLattice
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_heckeU_add_slash_alSlash_eq_alSlash_heckeU_add_slash_of_not_dvd
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ theorem identity_A (j j' c1 c2 : ℤ) (hc1 : ℓ * c1 = C12 Q a b ℓ j - C11 Q 
   have hMr : (M : ℝ) = Q * R := by exact_mod_cast hM
   ext i k
   fin_cases i <;> fin_cases k <;>
-    simp [gamA, C11, C21, Matrix.mul_apply, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] <;>
+    simp [gamA, C21, Matrix.mul_apply, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] <;>
     (simp only [h1, h2]; push_cast [C11, C12, C21, C22]; simp only [hb, hMr]; field_simp; ring)
 
 theorem det_gamA (j j' c1 c2 : ℤ) (hc1 : ℓ * c1 = C12 Q a b ℓ j - C11 Q R a b ℓ j * j')
@@ -81,7 +87,7 @@ theorem identity_B (j c3 c4 : ℤ) (hc3 : ℓ * c3 = C11 Q R a b ℓ j) (hc4 : �
   have hMr : (M : ℝ) = Q * R := by exact_mod_cast hM
   ext i k
   fin_cases i <;> fin_cases k <;>
-    simp [gamB, C12, C22, Matrix.mul_apply, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] <;>
+    simp [gamB, C12, Matrix.mul_apply, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] <;>
     (simp only [h3, h4]; push_cast [C11, C12, C21, C22]; simp only [hb, hMr]; field_simp; ring)
 
 theorem det_gamB (j c3 c4 : ℤ) (hc3 : ℓ * c3 = C11 Q R a b ℓ j) (hc4 : ℓ * c4 = C21 R M ℓ j)
@@ -119,7 +125,7 @@ theorem identity_C (js c5 c6 : ℤ) (hc5 : ℓ * c5 = E12 a b ℓ - E11 Q R a b 
   have hMr : (M : ℝ) = Q * R := by exact_mod_cast hM
   ext i k
   fin_cases i <;> fin_cases k <;>
-    simp [gamC, E11, E21, Matrix.mul_apply, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] <;>
+    simp [gamC, E21, Matrix.mul_apply, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] <;>
     (simp only [h5, h6]; push_cast [E11, E12, E21, E22]; simp only [hb, hMr]; field_simp; ring)
 
 theorem det_gamC (js c5 c6 : ℤ) (hc5 : ℓ * c5 = E12 a b ℓ - E11 Q R a b ℓ * js)
@@ -257,7 +263,7 @@ theorem mat_mul_eq_conjMat_mul (W : AtkinLehnerDatum M q) (A B c' D : ℤ) :
   have hbz := W.bezout
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [AtkinLehnerDatum.mat, conjMat, Matrix.mul_apply, Fin.sum_univ_two, hM]
+    simp [AtkinLehnerDatum.mat, conjMat, Matrix.mul_apply, hM]
   · linear_combination (-((q : ℤ) * (W.a * A + W.b * (W.R : ℤ) * c'))) * hbz
   · linear_combination (-((q : ℤ) * W.a * B + W.b * D)) * hbz
   · linear_combination (-((q : ℤ) * (W.R : ℤ) * (A + (q : ℤ) * c'))) * hbz
@@ -358,7 +364,7 @@ theorem solution
     | none => some js
     | some t => if ((c21 t : ℤ) : ZMod ℓ) = 0 then none else some (jOf t)
   have hjOf : ∀ t, ((((jOf t : ℕ) : ℤ)) : ZMod ℓ) = ((c22 t : ℤ) : ZMod ℓ) * ((c21 t : ℤ) : ZMod ℓ)⁻¹ := by
-    intro t; simp [jOf, ZMod.natCast_zmod_val]
+    intro t; simp [jOf]
   have hjs : ((((js : ℕ) : ℤ)) : ZMod ℓ) = ((e22 : ℤ) : ZMod ℓ) * ((e21 : ℤ) : ZMod ℓ)⁻¹ := by
     simp [js, ZMod.natCast_zmod_val]
 
@@ -481,18 +487,18 @@ theorem solution
     simp only [e21, E21]; push_cast; rw [ZMod.natCast_self]; ring
 
   have hQMz : ((M : ℤ) : ZMod (M / p)) = 0 := by
-    rw [hMZ]; simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_one, Int.cast_zero, Int.cast_natCast, Int.cast_pow]; rw [ZMod.natCast_self, zero_mul]
+    rw [hMZ]; simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_one, Int.cast_zero, Int.cast_natCast]; rw [ZMod.natCast_self, zero_mul]
   have hQM : ((M : ℕ) : ZMod (M / p)) = 0 := by exact_mod_cast hQMz
   have hQRb : (W.R : ZMod (M / p)) * (W.b : ZMod (M / p)) = -1 := by
     have := congrArg (Int.cast : ℤ → ZMod (M / p)) hbez
-    simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_one, Int.cast_zero, Int.cast_natCast, Int.cast_pow] at this; rw [ZMod.natCast_self, zero_mul, zero_sub] at this
+    simp only [Int.cast_mul, Int.cast_sub, Int.cast_neg, Int.cast_one, Int.cast_zero, Int.cast_natCast, Int.cast_pow] at this; rw [ZMod.natCast_self, zero_mul, zero_sub] at this
     linear_combination -this
   have hσQ : ((((σ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℤ)) : ZMod (M / p)) = ℓ := by
     have := congrArg (ZMod.castHom (Nat.div_dvd_of_dvd hpM) (ZMod (M / p))) hσℓ
     rw [map_intCast, map_natCast] at this
     exact this
   have hσ10Q : ((((σ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ℤ)) : ZMod (M / p)) = 0 := by
-    rw [hc']; simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_one, Int.cast_zero, Int.cast_natCast, Int.cast_pow]; rw [hQM, zero_mul]
+    rw [hc']; simp only [Int.cast_mul, Int.cast_add, Int.cast_neg, Int.cast_one, Int.cast_zero, Int.cast_natCast, Int.cast_pow]; rw [hQM, zero_mul]
   have hρ10Q : ((((ρ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ℤ)) : ZMod (M / p)) = 0 := by
     have h1 : ((((ρ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ℤ)) : ZMod M) = 0 := CongruenceSubgroup.Gamma0_mem.mp hρ
     have := congrArg (ZMod.castHom (Nat.div_dvd_of_dvd hpM) (ZMod (M / p))) h1
@@ -503,7 +509,7 @@ theorem solution
     have hd := Matrix.SpecialLinearGroup.det_coe σ
     rw [Matrix.det_fin_two] at hd
     have := congrArg (Int.cast : ℤ → ZMod (M / p)) hd
-    simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_one, Int.cast_zero, Int.cast_natCast, Int.cast_pow] at this
+    simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_one, Int.cast_zero, Int.cast_natCast, Int.cast_pow] at this
     rw [hσQ, hσ10Q, mul_zero, sub_zero] at this
     exact this
 
@@ -516,7 +522,7 @@ theorem solution
     have hw2 : (ℓ : ZMod (M / p)) * (w : ZMod (M / p)) = 1 := by
       have := congrArg (Int.cast : ℤ → ZMod (M / p)) hw1
       simp only [c22, c21, C22, C21] at this
-      simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_one, Int.cast_zero, Int.cast_natCast, Int.cast_pow] at this
+      simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_one, Int.cast_natCast, Int.cast_pow] at this
       rw [hQM, ZMod.natCast_self] at this
       linear_combination this - hQRb
     linear_combination (-(w : ZMod (M / p))) * hρℓ + ((((ρ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℤ) : ZMod (M / p))) * hw2
@@ -526,7 +532,7 @@ theorem solution
     show ((c22 t : ℤ) : ZMod (M / p)) = _
     rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
     simp only [c22, C22]
-    simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_one, Int.cast_zero, Int.cast_natCast, Int.cast_pow]
+    simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_one, Int.cast_zero, Int.cast_natCast]
     rw [hQM, ZMod.natCast_self, hρ10Q, hσQ, hρℓ]
     linear_combination -hQRb
   have hunitC : ((((σ' * γC : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℤ) : ZMod (M / p)) =
@@ -538,16 +544,16 @@ theorem solution
     have hw2 : (ℓ : ZMod (M / p)) * ((w : ZMod (M / p)) - 1) = 0 := by
       have := congrArg (Int.cast : ℤ → ZMod (M / p)) hw1
       simp only [e22, e21, E22, E21] at this
-      simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_one, Int.cast_zero, Int.cast_natCast, Int.cast_pow] at this
+      simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_one, Int.cast_zero, Int.cast_natCast, Int.cast_pow] at this
       rw [hQM, ZMod.natCast_self] at this
       linear_combination this - (ℓ : ZMod (M / p)) * hQRb
     have hw3 : (w : ZMod (M / p)) = 1 := by
       have hu : IsUnit (ℓ : ZMod (M / p)) := isUnit_iff_exists_inv.mpr ⟨_, (mul_comm _ _).trans hρℓ⟩
       have := (hu.mul_right_eq_zero).mp hw2
       exact sub_eq_zero.mp this
-    simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one]
-    simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_one, Int.cast_zero, Int.cast_natCast, Int.cast_pow]
+    simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_zero, Int.cast_natCast, Int.cast_pow]
     rw [hw3, hQM, ZMod.natCast_self]
 
     have hA : -((W.b : ZMod (M / p)) * (W.R : ZMod (M / p)) * ((((σ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℤ)) : ZMod (M / p))) =

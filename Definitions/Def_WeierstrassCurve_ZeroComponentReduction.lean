@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ReduceHom
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -532,7 +538,7 @@ theorem Affine.addX_notMem_of_sub_mem_nonunits_of_nonsingular_residue
   rw [show (W.map A.subtype).toAffine.addX x₁ x₂ ℓ =
     ℓ * (ℓ + (W.map A.subtype).toAffine.a₁) +
       (-(W.map A.subtype).toAffine.a₂ - x₁ - x₂) from by rw [Affine.addX]; ring]
-  exact A.add_notMem (A.mul_notMem hℓ (by simpa [add_comm] using A.add_notMem hℓ ha₁))
+  exact A.add_notMem (A.mul_notMem hℓ (by simpa using A.add_notMem hℓ ha₁))
     (A.toSubring.sub_mem (A.toSubring.sub_mem (A.toSubring.neg_mem ha₂) hx₁) hx₂)
 
 end Slope

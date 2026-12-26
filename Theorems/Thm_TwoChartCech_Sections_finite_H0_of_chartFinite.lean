@@ -1,9 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Mathlib.RingTheory.Adjoin.Basic
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.RingTheory.Noetherian.Basic
-import P2M.Util
-import P2M.Sol.S_TwoChartCech_Sections_finite_H0_of_chartFinite
+module
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import P2M.Util
+public import P2M.Sol.S_TwoChartCech_Sections_finite_H0_of_chartFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

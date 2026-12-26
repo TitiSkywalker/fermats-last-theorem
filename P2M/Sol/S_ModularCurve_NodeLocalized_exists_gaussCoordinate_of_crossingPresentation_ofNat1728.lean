@@ -1,22 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_NodeLocalizedPresentation
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_JWidth
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_StandardAnnulus
-import Theorems.Thm_ModularCurve_NodeLocalized_modularRedLocHom_eq_zero_iff_mem_span_branchFst
-import Theorems.Thm_ModularCurve_NodeLocalized_exists_ringEquiv_modularLocalizedAtPoint_coe_eq_frickeInvolutionBar
-import Theorems.Thm_ModularCurve_NodeLocalized_exists_sub_algebraMap_mem_nonunits_of_mem_modularLocalizedAtPoint
-import Theorems.Thm_ModularCurve_NodeLocalized_pointEval_eq_zero_of_modularEval_eq_zero
-import Theorems.Thm_ModularCurve_NodeLocalized_isNoetherianRing_isLocalRing_modularLocalizedAtPoint_coeffSubring
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeLocalized
+public import Definitions.Def_ModularCurve_NodeLocalizedPresentation
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Definitions.Def_ModularCurve_JWidth
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Definitions.Def_AlgebraicCurve_StandardAnnulus
+public import Theorems.Thm_ModularCurve_NodeLocalized_modularRedLocHom_eq_zero_iff_mem_span_branchFst
+public import Theorems.Thm_ModularCurve_NodeLocalized_exists_ringEquiv_modularLocalizedAtPoint_coe_eq_frickeInvolutionBar
+public import Theorems.Thm_ModularCurve_NodeLocalized_exists_sub_algebraMap_mem_nonunits_of_mem_modularLocalizedAtPoint
+public import Theorems.Thm_ModularCurve_NodeLocalized_isNoetherianRing_isLocalRing_modularLocalizedAtPoint_coeffSubring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_NodeLocalized_exists_gaussCoordinate_of_crossingPresentation_ofNat1728
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar
@@ -244,7 +245,7 @@ private theorem modularEval_notMem_redKer [DecidableEq k] [FiniteDimensional ℚ
           ↥(modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q)) := by
     rw [Ideal.span_le]
     rintro y hy
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hy
+    simp only [Set.mem_insert_iff] at hy
     have h1 : (⟨modularEval (1 * q) (coeffSubring A K) (MvPolynomial.C ϖ), modularEval_mem_modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) _⟩ : ↥(modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q))) ∈ IsLocalRing.maximalIdeal ↥(modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q)) := by
       rw [hmax']
       exact Ideal.subset_span (by simp)
@@ -282,7 +283,7 @@ private theorem at_leg {a b : k}
   obtain ⟨r, t, ht, hf⟩ := f.2
   refine ⟨MvPolynomial.map (Subring.inclusion inf_le_left) r, MvPolynomial.map (Subring.inclusion inf_le_left) t,
     ?_, ?_⟩
-  · simp only [pointEval, redRestrict, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_map] at ht ⊢
+  · simp only [pointEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_map] at ht ⊢
     exact ht
   · simp only [modularEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_map] at hf ⊢
     exact hf
@@ -361,7 +362,7 @@ private theorem conj1_leg [DecidableEq k] [FiniteDimensional ℚ K]
       rw [← map_mul, ← mul_pow, mul_comm]
       have h1 : ((ε : AlgebraicClosure ℚ) * (ε' : AlgebraicClosure ℚ)) = 1 := by
         have h := congrArg (fun z : ↥(coeffSubring A K) => (z : AlgebraicClosure ℚ)) hεε'
-        simpa using h
+        exact h
       rw [h1, one_pow, map_one]
     have h := congrArg (CharPReduction.modularRedLocHom (1 * q) A.toSubring red) hone
     rw [map_mul, map_one] at h
@@ -374,7 +375,7 @@ private theorem conj1_leg [DecidableEq k] [FiniteDimensional ℚ K]
       apply Subtype.ext
       show (w : LaurentSeries (AlgebraicClosure ℚ)) * (wi : LaurentSeries (AlgebraicClosure ℚ)) = 1
       have h := congrArg (fun z : ↥(modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) (1728 : k) ((1728 : k) ^ q)) => (z : LaurentSeries (AlgebraicClosure ℚ))) hwwi
-      simpa using h
+      exact h
     have h := congrArg (CharPReduction.modularRedLocHom (1 * q) A.toSubring red) hone
     rw [map_mul, map_one] at h
     exact left_ne_zero_of_mul_eq_one h
@@ -390,13 +391,13 @@ private theorem conj1_leg [DecidableEq k] [FiniteDimensional ℚ K]
   have hqL : (((q : ℕ) : AlgebraicClosure ℚ)) ≠ 0 := by exact_mod_cast (Fact.out : q.Prime).ne_zero
   have hqϖL : ((q : ℕ) : AlgebraicClosure ℚ) = (ϖ : AlgebraicClosure ℚ) ^ eK * (ε : AlgebraicClosure ℚ) := by
     have h := congrArg (fun z : ↥(coeffSubring A K) => (z : AlgebraicClosure ℚ)) hqϖ
-    simpa using h
+    exact h
   have hGHL : (G' : LaurentSeries (AlgebraicClosure ℚ)) * (H' : LaurentSeries (AlgebraicClosure ℚ)) = algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) ((ϖ : AlgebraicClosure ℚ) ^ (e * eK)) * (w : LaurentSeries (AlgebraicClosure ℚ)) := by
     have h := congrArg (fun z : ↥(modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) (1728 : k) ((1728 : k) ^ q)) => (z : LaurentSeries (AlgebraicClosure ℚ))) hGH
     simpa [modularEval, CharPReduction.constSeries, map_pow] using h
   have hεε'L : (ε : AlgebraicClosure ℚ) * (ε' : AlgebraicClosure ℚ) = 1 := by
     have h := congrArg (fun z : ↥(coeffSubring A K) => (z : AlgebraicClosure ℚ)) hεε'
-    simpa using h
+    exact h
   have hT : ((((((q : ℕ) : AlgebraicClosure ℚ) ^ e)⁻¹ • Gm : ↥(modularFunctionFieldBar (1 * q))) : ↥(modularFunctionFieldBar (1 * q))) : LaurentSeries (AlgebraicClosure ℚ))
       = algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) ((ε' : AlgebraicClosure ℚ) ^ e) * (w : LaurentSeries (AlgebraicClosure ℚ)) * ((Hm⁻¹ : ↥(modularFunctionFieldBar (1 * q))) : LaurentSeries (AlgebraicClosure ℚ)) := by
     have hHinv : ((Hm⁻¹ : ↥(modularFunctionFieldBar (1 * q))) : LaurentSeries (AlgebraicClosure ℚ)) = ((H' : LaurentSeries (AlgebraicClosure ℚ)))⁻¹ := by
@@ -527,10 +528,10 @@ private theorem conj3_leg (hker : ∀ c : A, red c = 0 ↔ c ∈ IsLocalRing.max
   have hqL : (((q : ℕ) : AlgebraicClosure ℚ)) ≠ 0 := by exact_mod_cast (Fact.out : q.Prime).ne_zero
   have hqϖL : ((q : ℕ) : AlgebraicClosure ℚ) = (ϖ : AlgebraicClosure ℚ) ^ eK * (ε : AlgebraicClosure ℚ) := by
     have h := congrArg (fun z : ↥(coeffSubring A K) => (z : AlgebraicClosure ℚ)) hqϖ
-    simpa using h
+    exact h
   have hGHL : (G' : LaurentSeries (AlgebraicClosure ℚ)) * (H' : LaurentSeries (AlgebraicClosure ℚ)) = algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) ((ϖ : AlgebraicClosure ℚ) ^ (e * eK)) * (w : LaurentSeries (AlgebraicClosure ℚ)) := by
     have h := congrArg (fun z : ↥(modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) (1728 : k) ((1728 : k) ^ q)) => (z : LaurentSeries (AlgebraicClosure ℚ))) hGH
-    simpa [modularEval, CharPReduction.constSeries, map_pow] using h
+    simpa [modularEval, CharPReduction.constSeries] using h
 
   intro W hW
   obtain ⟨⟨x, hx0, hxord⟩, ⟨y, hy0, hyord⟩⟩ := hW
@@ -553,7 +554,7 @@ private theorem conj3_leg (hker : ∀ c : A, red c = 0 ↔ c ∈ IsLocalRing.max
     apply Subtype.ext
     show (w : LaurentSeries (AlgebraicClosure ℚ)) * (wi : LaurentSeries (AlgebraicClosure ℚ)) = 1
     have h := congrArg (fun z : ↥(modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) (1728 : k) ((1728 : k) ^ q)) => (z : LaurentSeries (AlgebraicClosure ℚ))) hwwi
-    simpa using h
+    exact h
   have hwm0 : wm ≠ 0 := left_ne_zero_of_mul_eq_one hwwi'
   have hwi0 : (⟨(wi : LaurentSeries (AlgebraicClosure ℚ)), hwiF⟩ : ↥(modularFunctionFieldBar (1 * q))) ≠ 0 := right_ne_zero_of_mul_eq_one hwwi'
   have hGHm : Gm * Hm = algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)) ((ϖ : AlgebraicClosure ℚ) ^ (e * eK)) * wm := by

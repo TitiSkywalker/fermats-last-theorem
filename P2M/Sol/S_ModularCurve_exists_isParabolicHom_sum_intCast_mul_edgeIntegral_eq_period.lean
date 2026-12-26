@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodLattice
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import Definitions.Def_Gamma0CoeffCohomology
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
-import Theorems.Thm_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive
-import Theorems.Thm_HeckeEis_existsUnique_coeffCocycles_sl2z_apply_S_ST_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
+public import Theorems.Thm_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive
+public import Theorems.Thm_HeckeEis_existsUnique_coeffCocycles_sl2z_apply_S_ST_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_isParabolicHom_sum_intCast_mul_edgeIntegral_eq_period
 
 noncomputable section
@@ -49,7 +54,7 @@ theorem ST_pow_three : (ModularGroup.S * ModularGroup.T) ^ 3 = -1 := by
     simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem neg_one_mem : (-1 : SL(2, ℤ)) ∈ Γ := by
-  simp [CongruenceSubgroup.Gamma0_mem]
+  simp
 
 theorem neg_one_smul (q : Q) : (-1 : SL(2, ℤ)) • q = q := by
   induction q using QuotientGroup.induction_on with
@@ -286,7 +291,7 @@ theorem exists_conj_apply_one_zero_eq_zero (γ : SL(2, ℤ))
   refine ⟨⟨!![p, -v; r, u], by rw [Matrix.det_fin_two_of]; linear_combination huv⟩, ?_⟩
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul,
     Matrix.SpecialLinearGroup.coe_inv, hγ]
-  simp [Matrix.adjugate_fin_two_of, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.adjugate_fin_two_of, Fin.sum_univ_two]
   linear_combination hint
 
 theorem exists_eq_eps_mul_T_zpow (β : SL(2, ℤ)) (h : (β : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = 0) :

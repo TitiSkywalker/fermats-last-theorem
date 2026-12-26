@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_exists_addMonoidHom_functional_cocycle_smul_heckeOperatorHom_mul_eq
-import Theorems.Thm_ModularCurve_index_heckeUpper
-import Theorems.Thm_HeckeEis_exists_map_mul_eq_add_add_upperRightMulLowerRight_mul_of_three_dvd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_exists_addMonoidHom_functional_cocycle_smul_heckeOperatorHom_mul_eq
+public import Theorems.Thm_HeckeEis_exists_map_mul_eq_add_add_upperRightMulLowerRight_mul_of_three_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_isEigensystemH1_one_natCast_mul_of_isEigensystemH1_one_of_three_dvd
 
 set_option autoImplicit false
@@ -690,7 +694,7 @@ theorem heckeFun_Zr (ℓ : ℕ) [NeZero ℓ] (nu : κ) (hx : heckeOperatorHom M 
   letI := (heckeUpper M ℓ).fintypeQuotientOfFiniteIndex
   funext g u
   rw [coeffHeckeFun_apply, Finset.sum_apply]
-  simp only [rhoW_apply, aW_apply, Zr, Pi.smul_apply, smul_eq_mul]
+  simp only [aW_apply, Zr, Pi.smul_apply, smul_eq_mul]
   have h := heckeOperatorHom_apply M ℓ κ x g
   rw [hx, AddMonoidHom.smul_apply, smul_eq_mul] at h
   exact h.symm
@@ -932,7 +936,7 @@ theorem main (hocc : IsEigensystemH1 M (1 : Representation κ (Gamma0 M) κ) (fu
       IsEigensystemH1 M' (1 : Representation κ (Gamma0 M') κ) (fun _ => LinearMap.id) (insert 3 S₀)
         (fun ℓ => (ℓ : κ) * nu ℓ) := by
   obtain ⟨x, hx0, hTx⟩ := unpack M S₀ κ nu hocc
-  have h3κ : (3 : κ) = 0 := by simpa using CharP.cast_eq_zero κ 3
+  have h3κ : (3 : κ) = 0 := CharP.cast_eq_zero κ 3
 
   have hℓsq : ∀ ℓ : ℕ, ℓ.Prime → ¬ ℓ ∣ M → (ℓ : κ) * (ℓ : κ) = 1 := by
     intro ℓ hℓ hℓM

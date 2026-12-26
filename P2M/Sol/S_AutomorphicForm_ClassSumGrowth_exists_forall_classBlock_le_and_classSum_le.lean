@@ -1,74 +1,50 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSetAmple
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_AdelicTraceFin
-import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_of_mem_isotypicCuspSubmodule
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_count_differentIdeal
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import Theorems.Thm_AutomorphicForm_sum_norm_whittakerCoefficient_sq_le_integral_norm_sq
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_eq_whittakerCoefficient_one_globalPoints_diagOne_mul
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Theorems.Thm_AutomorphicForm_isClosed_rationalTorusUnipotent
-import Theorems.Thm_AutomorphicForm_isHaarMeasure_and_isMulRightInvariant_unipotentHaar
-import Theorems.Thm_AutomorphicForm_isHaarMeasure_rationalTorusUnipotentHaar_and_isMulRightInvariant
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_AutomorphicForm_exists_lintegral_rationalTorusUnipotentQuotientMeasure_eq_mul_setLIntegral_iwasawa
-import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
-import Theorems.Thm_AutomorphicForm_continuous_whittakerCoefficient
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_rightConv_le_mul_eLpNorm_of_isLsXiFunction_of_isCuspidalFn_of_isFundamentalDomain
-import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_whittakerCoefficient_heckeGen_pow_mul_conj_eq_heckeRecursionSeq_mul_of_rightConv_sum_translate_pair
-import Theorems.Thm_AutomorphicForm_isCuspidalFn_rightConv
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_AutomorphicForm_SiegelCovering_exists_finset_coversModCentre_iUnion_mul_centreCutSiegelSet
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_AutomorphicForm_exists_whittakerCoefficient_one_ne_zero
-import Theorems.Thm_AutomorphicForm_whittakerCoefficientIntegrable_and_summable_of_isKfSmooth_of_contDiff_mixedSpace
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_RepTheory_SmoothVectors
-import Theorems.Thm_AutomorphicForm_exists_isFactorizableTestFn_rightConv_ne_zero_of_levelOne_invariant
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_HaarQuotient
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
-import Theorems.Thm_NumberField_Idele_idelicHaar_inter_setOf_ideleNorm_mem_Icc_pos_and_lt_top
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_rightConv_le_mul_eLpNorm_of_isSmoothCuspAutomorphicFnAt_of_coversModCentre
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSetAmple
+public import Definitions.Def_AutomorphicForm_UnipotentQuotient
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_of_mem_isotypicCuspSubmodule
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+public import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_count_differentIdeal
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
+public import Theorems.Thm_AutomorphicForm_sum_norm_whittakerCoefficient_sq_le_integral_norm_sq
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_eq_whittakerCoefficient_one_globalPoints_diagOne_mul
+public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+public import Theorems.Thm_AutomorphicForm_isClosed_rationalTorusUnipotent
+public import Theorems.Thm_AutomorphicForm_isHaarMeasure_and_isMulRightInvariant_unipotentHaar
+public import Theorems.Thm_AutomorphicForm_isHaarMeasure_rationalTorusUnipotentHaar_and_isMulRightInvariant
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_AutomorphicForm_exists_lintegral_rationalTorusUnipotentQuotientMeasure_eq_mul_setLIntegral_iwasawa
+public import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
+public import Theorems.Thm_AutomorphicForm_continuous_whittakerCoefficient
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_rightConv_le_mul_eLpNorm_of_isLsXiFunction_of_isCuspidalFn_of_isFundamentalDomain
+public import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_whittakerCoefficient_heckeGen_pow_mul_conj_eq_heckeRecursionSeq_mul_of_rightConv_sum_translate_pair
+public import Theorems.Thm_AutomorphicForm_isCuspidalFn_rightConv
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Theorems.Thm_AutomorphicForm_SiegelCovering_exists_finset_coversModCentre_iUnion_mul_centreCutSiegelSet
+public import Theorems.Thm_AutomorphicForm_exists_whittakerCoefficient_one_ne_zero
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficientIntegrable_and_summable_of_isKfSmooth_of_contDiff_mixedSpace
+public import Theorems.Thm_AutomorphicForm_exists_isFactorizableTestFn_rightConv_ne_zero_of_levelOne_invariant
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
+public import Theorems.Thm_NumberField_Idele_idelicHaar_inter_setOf_ideleNorm_mem_Icc_pos_and_lt_top
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_rightConv_le_mul_eLpNorm_of_isSmoothCuspAutomorphicFnAt_of_coversModCentre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_ClassSumGrowth_exists_forall_classBlock_le_and_classSum_le
@@ -417,7 +393,7 @@ attribute [local instance] cov_countable_units
 private theorem cov_det_diagOne (t : (AdeleRing (𝓞 K) K)ˣ) :
     Matrix.GeneralLinearGroup.det (diagOne t : AdelicGL2 (𝓞 K) K) = t := by
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.det, cov_val_diagOne, Matrix.det_diagonal, Fin.prod_univ_two]
+  simp [cov_val_diagOne, Matrix.det_diagonal, Fin.prod_univ_two]
 
 end
 
@@ -437,8 +413,7 @@ attribute [local instance] cov_sigmaFinite_idelicHaar
 attribute [local instance] cov_countable_units
 
 private theorem cov_continuous_unipotentGL2 :
-    Continuous fun x : AdeleRing (𝓞 K) K => (unipotentGL2 x : AdelicGL2 (𝓞 K) K) := by
-  exact AutomorphicForm.continuous_unipotentGL2
+    Continuous fun x : AdeleRing (𝓞 K) K => (unipotentGL2 x : AdelicGL2 (𝓞 K) K) := AutomorphicForm.continuous_unipotentGL2
 
 end
 
@@ -623,11 +598,11 @@ private theorem conj_unipotent_mem_finiteLevelOne {N : Ideal (𝓞 K)}
   have hball := entry_conj_unipotent_sub_one_mem_idealBall ha hz
   have hball' := entry_conj_unipotent_sub_one_mem_idealBall ha (neg_mem_idealBall hz)
   refine mem_finiteLevelOne_iff.2 ⟨⟨⟨(mem_finiteIntegralGL2_iff.1 hm).1, ?_⟩, ?_⟩, ?_⟩
-  · simpa [Matrix.one_apply] using hball 1 0
+  · simpa using hball 1 0
   · simpa [Matrix.one_apply] using hball 1 1
   · rw [hminv]
     refine ⟨⟨(mem_finiteIntegralGL2_iff.1 hm').1, ?_⟩, ?_⟩
-    · simpa [Matrix.one_apply] using hball' 1 0
+    · simpa using hball' 1 0
     · simpa [Matrix.one_apply] using hball' 1 1
 
 end
@@ -690,8 +665,8 @@ variable {K}
 private theorem diagOne_mul_unipotentGL2 (t : (AdeleRing (𝓞 K) K)ˣ) (a : AdeleRing (𝓞 K) K) :
     diagOne t * unipotentGL2 a = unipotentGL2 ((t : AdeleRing (𝓞 K) K) * a) * diagOne t := by
   ext i j
-  simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe_apply, unipotentGL2_coe]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 end
 
@@ -1657,7 +1632,7 @@ private theorem isKfSmooth_of_finEmbed_invariant (U : Subgroup (GL (Fin 2) (Fini
   · rw [FLT.SmoothVectors.isSmoothVector_iff_isOpen_stabilizer]
     convert isOpen_univ
     ext h
-    simp only [SetLike.mem_coe, Set.mem_univ, iff_true, MulAction.mem_stabilizer_iff]
+    simp only [SetLike.mem_coe, Set.mem_univ, iff_true]
     obtain ⟨⟨g, hgfin⟩, hgU⟩ := h
     have hgU' : glFin (𝓞 K) K g ∈ U := Subgroup.mem_comap.mp hgU
     have hg : g = finEmbed (𝓞 K) K (glFin (𝓞 K) K g) := by
@@ -2041,7 +2016,7 @@ private theorem adelicGL2_ext {x y : AdelicGL2 (𝓞 K) K} (harch : glArch (𝓞
     ext i j
     have h0 := Units.val_inj.mpr (hfin w)
     have h := congrFun (congrFun h0 i) j
-    first | simpa only [finComponent_apply, glFin_apply, RingHom.mapMatrix_apply, Matrix.map_apply] using h | (simp only [finComponent_apply, glFin_apply, RingHom.mapMatrix_apply, Matrix.map_apply]; exact h) | exact h
+    first | simpa only [finComponent_apply, RingHom.mapMatrix_apply, Matrix.map_apply] using h | (simp only [finComponent_apply, glFin_apply, RingHom.mapMatrix_apply]; exact h) | exact h
 
 end
 
@@ -2116,7 +2091,7 @@ open scoped ProbabilityTheory
 private theorem globalPoints_unipotentGL2 (β : K) :
     globalPoints (𝓞 K) K (unipotentGL2 β) = unipotentGL2 (algebraMap K (AdeleRing (𝓞 K) K) β) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [globalPoints, Matrix.GeneralLinearGroup.map]
+  fin_cases i <;> fin_cases j <;> simp [globalPoints]
 
 end
 
@@ -2897,7 +2872,7 @@ private theorem upper_globalPoints_scalar_coe (a : Kˣ) :
       = Matrix.scalar (Fin 2) (algebraMap K (AdeleRing (𝓞 K) K) (a : K)) := by
   ext i j
   show algebraMap K (AdeleRing (𝓞 K) K) ((Matrix.scalar (Fin 2) (a : K) : Matrix (Fin 2) (Fin 2) K) i j) = _
-  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply]
 
 private theorem upper_unipotentGL2_mul_globalPoints_scalar (x : AdeleRing (𝓞 K) K) (a : Kˣ) :
     unipotentGL2 x
@@ -3292,7 +3267,7 @@ private theorem upper_tsum_le_tsum_tsum_dyadic {ι : Type} (n : ι → ℝ) (hn 
           (Set.indicator_of_mem hmem f).symm
       _ ≤ ∑' j : ℕ, {i | Y / 2 ^ (j + 1) < n i ∧ n i ≤ Y / 2 ^ j}.indicator f i :=
           ENNReal.le_tsum j
-  · simp [Set.indicator_apply, hi]
+  · simp [hi]
 
 end DyadicSummation
 
@@ -3541,7 +3516,7 @@ private theorem upper_exists_mem_unitsOff_whittakerCoefficient_ne_zero (D : Set 
     have hcount := upper_count_factors_prod_pow K T e v
     rw [if_neg (fun hvT => ((hmemT v).mp hvT).2 hv), Nat.cast_eq_zero] at hcount
     have hprime : Prime v.asIdeal := v.prime
-    exact (Associates.count_ne_zero_iff_dvd h𝔫ne (by simpa using hprime.irreducible)).mpr hdvd hcount
+    exact (Associates.count_ne_zero_iff_dvd h𝔫ne (hprime.irreducible)).mpr hdvd hcount
 
   have hord : ∀ v : HeightOneSpectrum (𝓞 K), v ∉ S →
       NumberField.Idele.ord K v (idealIdele K 𝔫) = NumberField.Idele.ord K v t₀ := by
@@ -3561,7 +3536,7 @@ private theorem upper_exists_mem_unitsOff_whittakerCoefficient_ne_zero (D : Set 
   · intro hzero
     have h := hrec k ((idealIdele K 𝔫)⁻¹ * t₀) ?_ ⟨𝔫, h𝔫ne, h𝔫S⟩
     · rw [mul_inv_cancel_left, hzero, norm_zero] at h
-      simp only [zero_pow two_ne_zero, mul_zero] at h
+      simp only [zero_pow two_ne_zero] at h
       exact h₀ (by simpa using h)
     · intro v hv
       rw [NumberField.Idele.valued_snd_eq_exp_neg_ord, NumberField.Idele.ord_mul, NumberField.Idele.ord_inv,
@@ -3580,7 +3555,7 @@ private theorem upper_det_centralScalar_eq (z : (AdeleRing (𝓞 K) K)ˣ) :
 
 private theorem upper_det_unipotentGL2_eq (x : AdeleRing (𝓞 K) K) :
     Matrix.GeneralLinearGroup.det (unipotentGL2 x : AdelicGL2 (𝓞 K) K) = 1 :=
-  Units.ext (by simp [Matrix.det_fin_two])
+  Units.ext (by simp)
 
 end StandardDeterminants
 
@@ -4141,8 +4116,8 @@ private theorem exists_forall_classBlock_le_and_classSum_le (α β : ℝ) (hβ :
         rw [idelePartition_ideleNorm_idealIdele_mul K 𝔫.2.1, Set.indicator_of_mem, Pi.one_apply]
         rw [Set.mem_Icc, mul_div_assoc', le_div_iff₀ hN0, div_le_iff₀ hN0]
         constructor
-        · nlinarith [mul_nonneg (sub_nonneg.mpr hlo) hY.le, mul_nonneg (sub_nonneg.mpr h2) hρ.le]
-        · nlinarith [mul_nonneg (sub_nonneg.mpr h1.le) htpos.le, mul_nonneg (sub_nonneg.mpr hhi) hN0.le]
+        · linarith [mul_nonneg (sub_nonneg.mpr hlo) hY.le, mul_nonneg (sub_nonneg.mpr h2) hρ.le]
+        · linarith [mul_nonneg (sub_nonneg.mpr h1.le) htpos.le, mul_nonneg (sub_nonneg.mpr hhi) hN0.le]
       have hmid : (∫⁻ t in unitsOff K S ∩ {t | NumberField.TateGlobal.ideleNorm K t ∈ Set.Icc
           (NumberField.TateGlobal.ideleNorm K t₂ / 2) (4 * (NumberField.TateGlobal.ideleNorm K t₂ / 2))},
             ((‖whittakerCoefficient K (productionPinsOf K (⋃ x ∈ T, (· * x) '' centreCutSiegelSet K c u 1 2) (fun N =>
@@ -4257,6 +4232,6 @@ theorem solution
           ENNReal.ofReal ((Ideal.absNorm 𝔫.1 : ℝ) ^ (1 + σ)) =
         massSeq K Ψ (1 + σ) 𝔫.1 := fun 𝔫 => by
     rw [massSeq, upper_recValue_eq_finprod_emultiplicity K Ψ 𝔫.2.1]
-  dsimp only [classBlock, classSum, GoodIdeal, GoodIdeal.cls] at h₁ h₂
+  dsimp only [classBlock, classSum, GoodIdeal] at h₁ h₂
   simp only [← hterm] at h₁ h₂
   exact ⟨h₁, h₂⟩

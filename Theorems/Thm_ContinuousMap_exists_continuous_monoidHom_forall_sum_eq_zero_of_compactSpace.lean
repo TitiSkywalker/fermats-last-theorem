@@ -1,10 +1,13 @@
-import Mathlib.Topology.ContinuousMap.Algebra
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.Topology.Instances.Complex
-import Mathlib.Algebra.BigOperators.Finsupp.Basic
-import P2M.Util
-import P2M.Sol.S_ContinuousMap_exists_continuous_monoidHom_forall_sum_eq_zero_of_compactSpace
+module
+public import Mathlib.Topology.ContinuousMap.Algebra
+public import Mathlib.Topology.Instances.Complex
+public import P2M.Util
+public import P2M.Sol.S_ContinuousMap_exists_continuous_monoidHom_forall_sum_eq_zero_of_compactSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] MeasureTheory.L2.kernelIntegralLM_apply
 
 set_option autoImplicit false

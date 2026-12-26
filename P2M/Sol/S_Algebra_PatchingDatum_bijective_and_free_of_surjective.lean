@@ -1,12 +1,16 @@
-import Definitions.Def_Algebra_PatchingDatum
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Theorems.Thm_Algebra_PatchingDatum_nonempty_patchingLevel_bot
-import Theorems.Thm_Algebra_PatchingLevel_free_and_ker_eq_span
-import Theorems.Thm_RingHom_bijective_of_surjective_of_smul_eq
-import Theorems.Thm_Module_Free_of_surjective_of_smul_eq
-import P2M.Util
+module
+public import Definitions.Def_Algebra_PatchingDatum
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
+public import Theorems.Thm_Algebra_PatchingDatum_nonempty_patchingLevel_bot
+public import Theorems.Thm_Algebra_PatchingLevel_free_and_ker_eq_span
+public import Theorems.Thm_RingHom_bijective_of_surjective_of_smul_eq
+public import Theorems.Thm_Module_Free_of_surjective_of_smul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_PatchingDatum_bijective_and_free_of_surjective
 
 theorem solution

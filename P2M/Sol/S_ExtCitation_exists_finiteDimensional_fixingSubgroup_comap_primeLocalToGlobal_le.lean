@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GaloisRep_LocalFlatClasses
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_GaloisRep_OrdinaryUnitClasses
-import Theorems.Thm_ExtCitation_forall_exists_finiteDimensional_primeLocalToGlobal_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GaloisRep_LocalFlatClasses
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_GaloisRep_OrdinaryUnitClasses
+public import Theorems.Thm_ExtCitation_forall_exists_finiteDimensional_primeLocalToGlobal_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_exists_finiteDimensional_fixingSubgroup_comap_primeLocalToGlobal_le
 
 set_option autoImplicit false
@@ -58,7 +61,7 @@ theorem solution
   have hx' : (⟨x, hx⟩ : K) = ∑ i, (b.repr ⟨x, hx⟩ i) • b i := (b.sum_repr ⟨x, hx⟩).symm
   have hxv : x = ∑ i, (b.repr ⟨x, hx⟩ i) • ((b i : K) : PadicAlgCl p) := by
     have h1 := congrArg (fun y : K => (y : PadicAlgCl p)) hx'
-    simp only [IntermediateField.coe_sum, IntermediateField.coe_smul] at h1
+    simp only [IntermediateField.coe_sum] at h1
     exact h1
   rw [hxv, map_sum]
   refine Finset.sum_congr rfl (fun i _ => ?_)

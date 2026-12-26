@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LatticeTreeOrbital
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LatticeTreeOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_exists_eq_latticeMap_scalarGL_mul_triangular_stdLattice
 
 set_option autoImplicit false
@@ -128,8 +134,7 @@ theorem exists_eq_latticeMap_of_le_stdLattice (ϖ : R) (hϖ : Irreducible ϖ)
     obtain ⟨k, hk⟩ := Submodule.mem_span_singleton.mp hmem
     have h1 := congrFun hk 1
     have h0 := congrFun hk 0
-    simp only [Pi.smul_apply, smul_eq_mul, Pi.single_eq_of_ne (show (1 : Fin 2) ≠ 0 by decide),
-      Pi.single_eq_same] at h1 h0
+    simp only [Pi.smul_apply, smul_eq_mul, Pi.single_eq_same] at h1 h0
     rcases mul_eq_zero.mp h1 with hk0 | hw0
     · rw [hk0, zero_mul] at h0; exact zero_ne_one h0
     · exact hw10 hw0
@@ -155,14 +160,14 @@ theorem exists_eq_latticeMap_of_le_stdLattice (ϖ : R) (hϖ : Irreducible ϖ)
     · intro i; fin_cases i; exacts [⟨r, rfl⟩, ⟨s, rfl⟩]
     · show A *ᵥ _ = v
       rw [hAv, hv', hw_eq]
-      ext i; fin_cases i <;> simp [e, Algebra.smul_def, map_mul, map_pow] <;> ring
+      ext i; fin_cases i <;> simp [e, Algebra.smul_def, map_pow] <;> ring
   · rintro ⟨u, hu, rfl⟩
     obtain ⟨r, hr⟩ := hu 0
     obtain ⟨s, hs⟩ := hu 1
     show A *ᵥ u ∈ L
     rw [hAv]
     have : (![algebraMap R K ϖ ^ a * u 0 + w 0 * u 1, algebraMap R K ϖ ^ b * u 1] : Fin 2 → K) = s • w + r • e (ϖ ^ a) := by
-      rw [hw_eq]; ext i; fin_cases i <;> simp [e, Algebra.smul_def, ← hr, ← hs, map_pow] <;> ring
+      rw [hw_eq]; ext i; fin_cases i <;> simp [e, Algebra.smul_def, ← hr, ← hs] <;> ring
     rw [this]
     exact L.add_mem (L.smul_mem s hwL) (L.smul_mem r hea)
 

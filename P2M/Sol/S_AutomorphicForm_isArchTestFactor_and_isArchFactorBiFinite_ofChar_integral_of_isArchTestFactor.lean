@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isArchTestFactor_and_isArchFactorBiFinite_ofChar_integral_of_isArchTestFactor
 
 set_option autoImplicit false
@@ -140,7 +145,7 @@ private theorem norm_entry_le_one {m : Matrix (Fin 2) (Fin 2) K} (hm : m ∈ row
     simpa using h
   have key : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a ^ 2 + b ^ 2 = 1 → a ≤ 1 := by
     intro a b ha hb h
-    nlinarith [sq_nonneg b, sq_nonneg (a - 1)]
+    linarith [sq_nonneg b, sq_nonneg (a - 1)]
   fin_cases i <;> fin_cases j
   · exact key _ _ (norm_nonneg _) (norm_nonneg _) hr0
   · exact key _ _ (norm_nonneg _) (norm_nonneg _) (by rw [add_comm]; exact hr0)
@@ -510,7 +515,7 @@ private theorem dconvWith_smul_left (c : ℂ) (y : H) : dconvWith μ a (c • u)
   unfold dconvWith
   rw [show (fun p : Kc × Kc => (c • u) p.1 * e₂ p.2 * ψ ((a p.1)⁻¹ * y * (a p.2)⁻¹)) =
       fun p => c * (u p.1 * e₂ p.2 * ψ ((a p.1)⁻¹ * y * (a p.2)⁻¹)) from
-    funext fun p => by simp only [Pi.smul_apply, smul_eq_mul]; ring]
+    funext fun p => by simp only [Pi.smul_apply]; ring]
   exact integral_const_mul c _
 
 end Linear

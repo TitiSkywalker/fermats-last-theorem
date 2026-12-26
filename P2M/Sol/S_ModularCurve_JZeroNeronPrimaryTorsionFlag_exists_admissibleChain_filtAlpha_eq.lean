@@ -1,8 +1,14 @@
-import Mathlib
+module
+public import Mathlib
 
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionFlag
-import Definitions.Def_MazurAdmissible_GaloisModule
-import P2M.Util
+public import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionFlag
+public import Definitions.Def_MazurAdmissible_GaloisModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronPrimaryTorsionFlag_exists_admissibleChain_filtAlpha_eq
 
 p2m_open "ModularCurve P2MW.S_ModularCurve_JZeroNeronPrimaryTorsionFlag_exists_admissibleChain_filtAlpha_eq.ModularCurve AlgebraicCurve MazurAdmissible AlgebraicGeometry AlgebraicGeometry.Scheme ValuationSubring"
@@ -30,7 +36,7 @@ variable [DecidableEq ι]
 lemma single_mul_single_of_ne {j j' : ι} (h : j ≠ j') :
     (Pi.single j (1 : R) : ι → R) * Pi.single j' 1 = 0 := by
   funext k
-  simp only [Pi.mul_apply, Pi.single_apply, Pi.zero_apply]
+  simp only [Pi.mul_apply, Pi.single_apply]
   split_ifs with h1 h2 <;> simp_all
 
 variable [IsDomain K]
@@ -163,13 +169,13 @@ theorem exists_admissibleChain_of_filtration
   · intro i
     cases hk : kind i with
     | const =>
-      simp only [decide_true, if_true]
+      simp only [if_true]
       intro σ x hx
       rw [AddSubgroup.mem_comap] at hx ⊢
       rw [map_sub, hΦ]
       exact hconst i hk σ (ι x) hx
     | mult =>
-      simp only [reduceCtorEq, decide_false, if_false, Bool.false_eq_true]
+      simp only [reduceCtorEq, if_false, Bool.false_eq_true]
       intro σ ζ hζ a ha x hx
       rw [AddSubgroup.mem_comap] at hx ⊢
       rw [map_sub, map_nsmul, hΦ]

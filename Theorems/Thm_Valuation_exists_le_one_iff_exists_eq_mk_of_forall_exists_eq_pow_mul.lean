@@ -1,8 +1,13 @@
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.RingTheory.Valuation.Discrete.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import P2M.Util
-import P2M.Sol.S_Valuation_exists_le_one_iff_exists_eq_mk_of_forall_exists_eq_pow_mul
+module
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.RingTheory.Valuation.Discrete.Basic
+public import P2M.Util
+public import P2M.Sol.S_Valuation_exists_le_one_iff_exists_eq_mk_of_forall_exists_eq_pow_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

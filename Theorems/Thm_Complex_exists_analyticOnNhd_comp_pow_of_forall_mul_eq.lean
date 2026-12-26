@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Complex_exists_analyticOnNhd_comp_pow_of_forall_mul_eq
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Complex_exists_analyticOnNhd_comp_pow_of_forall_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Complex.exists_analyticOnNhd_comp_pow_of_forall_mul_eq {e : ℕ} (he : 0 < e) {ω : ℂ} (hω : IsPrimitiveRoot ω e)
     {f : ℂ → ℂ} {r : ℝ} (hr : 0 < r) (hf : AnalyticOnNhd ℂ f (Metric.ball 0 r))

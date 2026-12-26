@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_XHDifferentialsModL
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
 
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_ModularCurve_finiteAlong_laurentBaseChange_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_GammaH_le_GammaH_div_infSubgroup
-import P2M.Util
+public import Theorems.Thm_ModularCurve_finiteAlong_laurentBaseChange_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_GammaH_le_GammaH_div_infSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algHom_xHFunctionFieldBar_div_infSubgroup_isIntegral_and_coe_eq
 
 set_option autoImplicit false
@@ -35,7 +39,7 @@ theorem finiteIndex_GammaH (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) : (Coh
 theorem T_mem_GammaH (M : ℕ) (H : Subgroup (ZMod M)ˣ) : ModularGroup.T ∈ CohCarrier.GammaH M H := by
   apply Gamma1_le_GammaH
   rw [CongruenceSubgroup.Gamma1_mem]
-  refine ⟨?_, ?_, ?_⟩ <;> simp [ModularGroup.T]
+  refine ⟨?_, ?_, ?_⟩ <;> simp
 
 end AlphaCoeH
 

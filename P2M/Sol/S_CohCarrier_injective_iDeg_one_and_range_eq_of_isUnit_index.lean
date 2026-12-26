@@ -1,9 +1,13 @@
-import Mathlib.GroupTheory.Transfer
-import Mathlib.GroupTheory.Index
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_CohCarrier_Inst
-import Theorems.Thm_CohCarrier_coresAdd_comp_subtype
-import P2M.Util
+module
+public import Mathlib.GroupTheory.Transfer
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_CohCarrier_Inst
+public import Theorems.Thm_CohCarrier_coresAdd_comp_subtype
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_injective_iDeg_one_and_range_eq_of_isUnit_index
 
 set_option autoImplicit false
@@ -166,7 +170,7 @@ theorem iotaDeg_conjHom (σ : Gamma0 M) (γ : ↥(CohCarrier.GammaH M H)) :
       ofGamma0 M σ * CohCarrier.iotaDeg M M ⊤ H 1 h γ * (ofGamma0 M σ)⁻¹ := by
   apply Subtype.ext
   rw [coe_iotaDeg_one]
-  simp only [Subgroup.coe_mul, InvMemClass.coe_inv, coe_ofGamma0, coe_iotaDeg_one]
+  simp only [Subgroup.coe_mul, InvMemClass.coe_inv, coe_iotaDeg_one]
   rfl
 
 theorem iotaDeg_conjHom_inv (g : ↥(CohCarrier.GammaH M ⊤)) (γ : ↥(CohCarrier.GammaH M H)) :
@@ -212,7 +216,7 @@ theorem iDeg_jDeg_one_of_invariant [NeZero M] (φ : CohCarrier.H1 M H A)
       Additive.toMul.symm ((MonoidHom.transfer (AddMonoidHom.toMultiplicativeRight ψa)) (k : ↥(CohCarrier.GammaH M ⊤))) := by
     rfl
   rw [hL, transfer_apply_of_normal K (AddMonoidHom.toMultiplicativeRight ψa) hψ k]
-  simp only [AddMonoidHom.toMultiplicativeRight_apply_apply, ← ofAdd_nsmul]
+  simp only [AddMonoidHom.toMultiplicativeRight_apply_apply]
   rw [pushChar_apply M H h A φ k γ rfl, ha, AddMonoidHom.nsmul_apply]
   rfl
 

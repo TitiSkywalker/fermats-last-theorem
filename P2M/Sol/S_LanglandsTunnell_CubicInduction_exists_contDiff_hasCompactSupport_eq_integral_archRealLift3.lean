@@ -1,15 +1,19 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_contDiff_hasCompactSupport_eq_integral_archRealLift3
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -903,7 +907,7 @@ private theorem archReproducing_norm_le_weight_one {n : ℕ} (ξ : EuclideanSpac
     ‖ξ‖ ≤ hcParam_weight 1 ξ := by
   unfold hcParam_weight
   rw [← Real.sqrt_eq_rpow]
-  simpa using Real.abs_le_sqrt (by nlinarith : ‖ξ‖ ^ 2 ≤ 1 + ‖ξ‖ ^ 2)
+  simpa using Real.abs_le_sqrt (by linarith : ‖ξ‖ ^ 2 ≤ 1 + ‖ξ‖ ^ 2)
 
 private theorem archReproducing_isAmplitude_mono {n : ℕ} {ν ν' : ℝ} (h : ν ≤ ν')
     {a : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℂ} (ha : hcParam_IsAmplitude ν a) :
@@ -1565,10 +1569,10 @@ private theorem archReproducing_continuous_fourier {n : ℕ} {u : EuclideanSpace
 private theorem archReproducing_one_add_pow_le (t : ℝ) (ht : 0 ≤ t) (N : ℕ) : (1 + t) ^ N ≤ 2 ^ N * (1 + t ^ N) := by
   rcases le_or_gt t 1 with h | h
   · calc (1 + t) ^ N ≤ 2 ^ N := pow_le_pow_left₀ (by positivity) (by linarith) N
-      _ ≤ 2 ^ N * (1 + t ^ N) := le_mul_of_one_le_right (by positivity) (by nlinarith [pow_nonneg ht N])
+      _ ≤ 2 ^ N * (1 + t ^ N) := le_mul_of_one_le_right (by positivity) (by linarith [pow_nonneg ht N])
   · calc (1 + t) ^ N ≤ (2 * t) ^ N := pow_le_pow_left₀ (by positivity) (by linarith) N
       _ = 2 ^ N * t ^ N := mul_pow 2 t N
-      _ ≤ 2 ^ N * (1 + t ^ N) := by nlinarith [pow_nonneg ht N, pow_pos (by norm_num : (0 : ℝ) < 2) N]
+      _ ≤ 2 ^ N * (1 + t ^ N) := by linarith [pow_nonneg ht N, pow_pos (by norm_num : (0 : ℝ) < 2) N]
 
 private theorem archReproducing_weight_le_pow {n : ℕ} (s : ℝ) (ξ : EuclideanSpace ℝ (Fin n)) :
     hcParam_weight s ξ ≤ 2 ^ ⌈s⌉₊ * (1 + ‖ξ‖ ^ ⌈s⌉₊) := by
@@ -1579,7 +1583,7 @@ private theorem archReproducing_weight_le_pow {n : ℕ} (s : ℝ) (ξ : Euclidea
   calc (1 + ‖ξ‖ ^ 2) ^ ((⌈s⌉₊ : ℝ) / 2) ≤ ((1 + ‖ξ‖) ^ (2 : ℝ)) ^ ((⌈s⌉₊ : ℝ) / 2) := by
         gcongr
         rw [Real.rpow_two]
-        nlinarith [norm_nonneg ξ]
+        linarith [norm_nonneg ξ]
     _ = (1 + ‖ξ‖) ^ ⌈s⌉₊ := by
         rw [← Real.rpow_mul h0, mul_div_cancel₀ _ (two_ne_zero' ℝ), Real.rpow_natCast]
 
@@ -1655,7 +1659,7 @@ private theorem archReproducing_norm_integrand_deriv_le {n : ℕ} {ν : ℝ}
       gcongr
     have h3 : ‖fderiv ℝ (fun z => b z ξ) x‖ ≤ C * hcParam_weight ν ξ * hcParam_weight 1 ξ :=
       h1.trans (le_mul_of_one_le_right (by positivity) hw1)
-    nlinarith [h2, h3]
+    linarith [h2, h3]
   calc ‖archReproducing_fourier u ξ‖ * (‖fderiv ℝ (fun z => b z ξ) x‖ + ‖b x ξ‖ * ‖archReproducing_kappa ξ‖)
       ≤ ‖archReproducing_fourier u ξ‖ * (C * (1 + 2 * Real.pi) * (hcParam_weight ν ξ * hcParam_weight 1 ξ)) :=
         mul_le_mul_of_nonneg_left hA hu0
@@ -1713,7 +1717,7 @@ private theorem archReproducing_fderiv_op_apply {n : ℕ} {ν : ℝ}
     ContinuousLinearMap.integral_apply (archReproducing_integrable_integrand_deriv hb hu hu' hC0 hC x),
     archReproducing_op_eq_char]
   refine MeasureTheory.integral_congr_ae (MeasureTheory.ae_of_all _ fun ξ => ?_)
-  simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.add_apply, smul_eq_mul, archReproducing_stepV]
+  simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.add_apply, archReproducing_stepV]
   ring
 
 private theorem archReproducing_continuous_op {n : ℕ} {ν : ℝ}
@@ -1774,8 +1778,7 @@ private theorem archReproducing_support_op_subset {n : ℕ} {μ : ℝ} {K : Set 
 
 private theorem archReproducing_tsupport_op_subset {n : ℕ} {μ : ℝ} {K : Set (EuclideanSpace ℝ (Fin n))}
     (hK : IsCompact K) {b : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℂ} (hb : hcParam_IsSymbol K μ b)
-    (u : EuclideanSpace ℝ (Fin n) → ℂ) : tsupport (archReproducing_op b u) ⊆ K := by
-  exact closure_minimal (archReproducing_support_op_subset hb u) hK.isClosed
+    (u : EuclideanSpace ℝ (Fin n) → ℂ) : tsupport (archReproducing_op b u) ⊆ K := closure_minimal (archReproducing_support_op_subset hb u) hK.isClosed
 
 private theorem archReproducing_hasCompactSupport_op {n : ℕ} {μ : ℝ} {K : Set (EuclideanSpace ℝ (Fin n))}
     (hK : IsCompact K) {b : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℂ} (hb : hcParam_IsSymbol K μ b)
@@ -3684,7 +3687,7 @@ private theorem hcParam_norm_iteratedFDeriv_exp_bilinear_le {P V W : Type} [Norm
     (fun i hi _ => (hcParam_norm_iteratedFDeriv_bilinear_le B f g i z).trans (by
       rw [mul_comm _ ((2 : ℝ) ^ i)]
       exact hcParam_two_pow_mul_le (by positivity) hi))
-  simpa [Function.comp_def, mul_one] using h
+  simpa [Function.comp_def] using h
 
 private theorem hcParam_iteratedFDeriv_slice {P Q : Type} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup Q] [NormedSpace ℝ Q] {G : P × Q → ℂ} (hG : ContDiff ℝ (⊤ : ℕ∞) G) (j : ℕ) (p : P) (ξ : Q) :
@@ -3705,7 +3708,7 @@ private theorem hcParam_norm_iteratedFDeriv_slice_le {P Q : Type} [NormedAddComm
       ‖iteratedFDeriv ℝ j G (p, ξ)‖ * ‖ContinuousLinearMap.inl ℝ P Q‖ ^ j := by
   rw [hcParam_iteratedFDeriv_slice hG]
   refine (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _).trans (le_of_eq ?_)
-  simp [Finset.prod_const]
+  simp
 
 private theorem hcParam_continuous_iteratedFDeriv_slice {P Q : Type} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup Q] [NormedSpace ℝ Q] {G : P × Q → ℂ} (hG : ContDiff ℝ (⊤ : ℕ∞) G) (j : ℕ) (p : P) :
@@ -3719,7 +3722,7 @@ private theorem hcParam_norm_iteratedFDeriv_comp_clm_le {P R : Type} [NormedAddC
     (z : P) : ‖iteratedFDeriv ℝ i (a ∘ L) z‖ ≤ ‖iteratedFDeriv ℝ i a (L z)‖ * ‖L‖ ^ i := by
   rw [L.iteratedFDeriv_comp_right ha z (by exact_mod_cast le_top)]
   refine (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _).trans (le_of_eq ?_)
-  simp [Finset.prod_const]
+  simp
 
 private abbrev hcParam_triple (n : ℕ) := (hcParam_space n × hcParam_space n) × hcParam_space n
 
@@ -3754,7 +3757,7 @@ private theorem hcParam_zInt_apply {n : ℕ} (b : hcParam_space n → hcParam_sp
     (p : hcParam_space n × hcParam_space n) (ξ : hcParam_space n) :
     hcParam_zInt n b (p, ξ) =
       Complex.exp (((2 * Real.pi * inner ℝ ξ (p.1 - p.2) : ℝ) : ℂ) * Complex.I) * b p.1 ξ := by
-  simp [hcParam_zInt, hcParam_zExp, hcParam_zB, hcParam_zF, hcParam_zG, hcParam_zL, LinearMap.mkContinuous₂_apply]
+  simp [hcParam_zInt, hcParam_zExp, hcParam_zB, hcParam_zF, hcParam_zG, hcParam_zL]
 
 private theorem hcParam_zExp_contDiff (n : ℕ) : ContDiff ℝ (⊤ : ℕ∞) (hcParam_zExp n) := by
   have hβ : ContDiff ℝ (⊤ : ℕ∞) fun z : hcParam_triple n => hcParam_zB n (hcParam_zF n z) (hcParam_zG n z) := by
@@ -3767,7 +3770,7 @@ private theorem hcParam_zInt_contDiff {n : ℕ} {b : hcParam_space n → hcParam
   (hcParam_zExp_contDiff n).mul (hb.comp (hcParam_zL n).contDiff)
 
 private theorem hcParam_one_add_sq_le (t : ℝ) : (1 + t) ^ 2 ≤ 2 * (1 + t ^ 2) := by
-  nlinarith [sq_nonneg (t - 1)]
+  linarith [sq_nonneg (t - 1)]
 
 private theorem hcParam_pow_mul_rpow {n : ℕ} (ξ : hcParam_space n) (j N : ℕ) :
     ((1 : ℝ) + ‖ξ‖ ^ 2) ^ j * ((1 : ℝ) + ‖ξ‖ ^ 2) ^ (-(N : ℝ) / 2) =
@@ -3825,7 +3828,7 @@ private theorem hcParam_zInt_bound {n : ℕ} {b : hcParam_space n → hcParam_sp
         pow_le_pow_left₀ (le_max_of_le_right zero_le_one) hM 2
       have h2 : (1 : ℝ) ≤ (1 + ‖ξ‖) ^ 2 := one_le_pow₀ (by linarith [norm_nonneg ξ])
       rw [hD, hA]
-      nlinarith [mul_le_mul_of_nonneg_left h1 hc0, h2, hc0]
+      linarith [mul_le_mul_of_nonneg_left h1 hc0, h2, hc0]
     calc ‖iteratedFDeriv ℝ i (hcParam_zExp n) (p, ξ)‖
         ≤ (i.factorial : ℝ) * D ^ i := hcParam_norm_iteratedFDeriv_exp_bilinear_le (hcParam_zB n) (hcParam_zF n)
             (hcParam_zG n) i (p, ξ)
@@ -4732,7 +4735,7 @@ private theorem archReproducing_fieldOf_fieldOf {U : Set (Fin 3 → Fin 3 → �
   show fderiv ℝ (archReproducing_fieldOf X F) h (archReproducing_mulArray h Y) = _
   rw [hfun, fderiv_clm_apply hd hu, (archReproducing_mulArrayRight X).fderiv]
   simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.flip_apply, archReproducing_mulArrayRight_apply]
+    archReproducing_mulArrayRight_apply]
   exact add_comm _ _
 
 private theorem archReproducing_bilinear_polarisation
@@ -5164,8 +5167,7 @@ private theorem archReproducing_sum_conj (B : (Fin 3 → Fin 3 → ℝ) →ₗ[�
     _ = ∑ i, ∑ j, (B.compl₂ ((archReproducing_rightMulₗ k).comp (archReproducing_leftMulₗ k'))).compl₂
         (archReproducing_leftMulₗ k) (archReproducing_mulArray k' (archReproducing_elemArray i j))
         (archReproducing_elemArray j i) := by
-        simp only [LinearMap.compl₂_apply, LinearMap.comp_apply, archReproducing_leftMulₗ_apply,
-            archReproducing_rightMulₗ_apply]
+        simp only [LinearMap.compl₂_apply, LinearMap.comp_apply, archReproducing_leftMulₗ_apply]
     _ = ∑ i, ∑ j, (B.compl₂ ((archReproducing_rightMulₗ k).comp (archReproducing_leftMulₗ k'))).compl₂
         (archReproducing_leftMulₗ k) (archReproducing_elemArray i j)
         (archReproducing_mulArray (archReproducing_elemArray j i) k') :=

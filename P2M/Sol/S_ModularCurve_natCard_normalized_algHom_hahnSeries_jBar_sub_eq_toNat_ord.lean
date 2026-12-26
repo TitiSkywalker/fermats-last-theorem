@@ -1,8 +1,14 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_HahnSeries_RamificationBound
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_HahnSeries_RamificationBound
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_natCard_normalized_algHom_hahnSeries_jBar_sub_eq_toNat_ord
 
 noncomputable section
@@ -322,7 +328,7 @@ private theorem finite_allNorm_and_card_le (t : F) (c : K)
     intro a b hab
     have h : a.1 θ = b.1 θ := by
       have := congrArg Subtype.val hab
-      simpa using this
+      exact this
     exact Subtype.ext (hinj a.1 b.1 a.2 b.2 h)
   refine ⟨Finite.of_injective _ hinjF, ?_⟩
   have hcard := Nat.card_le_card_of_injective _ hinjF
@@ -376,7 +382,7 @@ theorem natCard_normalized_algHom_eq_toNat_ord
         ψ t = HahnSeries.C c + HahnSeries.single (1 : ℚ) 1}))
       (fun a b hab => Subtype.ext (by
         have := congrArg Subtype.val hab
-        simpa using this))
+        exact this))
 
   have hlow : ∀ v ∈ S, (v.ord (t - algebraMap K F c)).toNat ≤
       Nat.card {ψ : F →ₐ[K] HahnSeries ℚ K //
@@ -455,7 +461,7 @@ theorem natCard_normalized_algHom_eq_toNat_ord
       rintro ⟨⟨v₁, hv₁⟩, ψ₁, hψ₁⟩ ⟨⟨v₂, hv₂⟩, ψ₂, hψ₂⟩ hab
       have hψeq : ψ₁ = ψ₂ := by
         have := congrArg Subtype.val hab
-        simpa using this
+        exact this
       subst hψeq
       obtain ⟨g₁, hg₁, hord₁⟩ := hψ₁.2
       obtain ⟨g₂, hg₂, hord₂⟩ := hψ₂.2

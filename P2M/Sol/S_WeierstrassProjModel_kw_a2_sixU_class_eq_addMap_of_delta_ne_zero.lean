@@ -1,14 +1,19 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_kw_a2_checks_addXYZ_crossXZ
-import Theorems.Thm_WeierstrassProjModel_kw_a2_checks_crossYZ
-import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_kw_a2_checks_addXYZ_crossXZ
+public import Theorems.Thm_WeierstrassProjModel_kw_a2_checks_crossYZ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_a2_sixU_class_eq_addMap_of_delta_ne_zero
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 set_option maxHeartbeats 12800000
@@ -950,7 +955,7 @@ theorem kw_lrApt_sixU_class_eq_addMap (i j : Fin 3)
       have h := (W_F).addXYZ_smul Q Q (u : F) 1
       rw [one_smul, Projective.addXYZ_self] at h
       rw [hP', h]
-      ext n; fin_cases n <;> simp [Pi.smul_apply, smul_eq_mul, mul_zero]
+      ext n; fin_cases n <;> simp [Pi.smul_apply, mul_zero]
     rw [Projective.add_of_not_equiv hnequiv]
     obtain ⟨ψres, hresFac, hresEval⟩ := kw_lrApt_chartEval_inl W F i j ψᵢ ψⱼ k hu
     have hLHS : kw_lrApt_toPointClass W F
@@ -1031,7 +1036,7 @@ theorem kw_lrApt_sixU_class_eq_addMap (i j : Fin 3)
         exact kw_lrApt_aeval_lrSym_cross_XZ W F hQeq
       have hYZ : symDQQ 1 * (W_F).dblXYZ Q 2 = symDQQ 2 * (W_F).dblXYZ Q 1 := by
         show aeval _ (kw_lrSym_vec W 1) * _ = aeval _ (kw_lrSym_vec W 2) * _
-        simp only [kw_lrSym_vec, Projective.dblXYZ_Z, Projective.dblXYZ_Y,
+        simp only [kw_lrSym_vec, Projective.dblXYZ_Y,
           Matrix.cons_val_one, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
         exact kw_lrApt_aeval_lrSym_cross_YZ W F hQeq
       exact kw_lrApt_prop_of_cross_zero W F hXZ hYZ hsymDQQE hdblQeq hsymDQQnz hdblQnz

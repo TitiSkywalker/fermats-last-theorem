@@ -1,10 +1,15 @@
-import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
-import Theorems.Thm_AlgebraicGeometry_AdmissibleAlgebra_fixedPoints_isAdicComplete_and_finite_and_finiteType
-import Theorems.Thm_AlgebraicGeometry_exists_algHom_of_finite_of_valuationRing_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_exists_smul_algHom_eq_of_isInvariant_of_isDomain
-import Theorems.Thm_AlgebraicGeometry_isSeparated_of_isFinite_of_surjective_of_comp_eq
-import Theorems.Thm_AlgebraicGeometry_isAffineOpen_of_isAffineOpen_preimage_of_isPullback_of_flat
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import Theorems.Thm_AlgebraicGeometry_AdmissibleAlgebra_fixedPoints_isAdicComplete_and_finite_and_finiteType
+public import Theorems.Thm_AlgebraicGeometry_exists_algHom_of_finite_of_valuationRing_of_isAlgClosed
+public import Theorems.Thm_AlgebraicGeometry_exists_smul_algHom_eq_of_isInvariant_of_isDomain
+public import Theorems.Thm_AlgebraicGeometry_isSeparated_of_isFinite_of_surjective_of_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_isAffineOpen_of_isAffineOpen_preimage_of_isPullback_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_nonempty_towerQuotientDatum_of_isProper_of_flat_of_forall_exists_isAffineOpen
 
 set_option autoImplicit false
@@ -3842,7 +3847,7 @@ theorem ChartRing.resLE_comp_isoSpec_hom {C : GChain X xt G a} (RC : ChartRing �
   have hring : CommRingCat.ofHom (RC.lvl m').toRingHom ≫ f.appLE (C.W m') (C.W m) e =
       CommRingCat.ofHom φ ≫ CommRingCat.ofHom (RC.lvl m).toRingHom := by
     ext r
-    simpa using hφ r
+    exact hφ r
   rw [ChartRing.isoSpec_hom, ChartRing.isoSpec_hom, ← Category.assoc,
     ← Scheme.Opens.toSpecΓ_SpecMap_appLE, Category.assoc, Category.assoc, ← Spec.map_comp, ← Spec.map_comp, hring]
 
@@ -3922,7 +3927,7 @@ theorem qChart_apply_smul (RC : ∀ C : GChain X xt G a, ChartRing 𝒪 π X xb 
   rw [← e]
   congr 1
   apply Subtype.ext
-  simp [Scheme.Hom.resLE]
+  simp
 
 omit hdvr hπ hcomplete hcart hproper hflat haff ha_over ha_xt hcov in
 
@@ -3946,7 +3951,7 @@ theorem homOfLE_comp_qChart (RC : ∀ C : GChain X xt G a, ChartRing 𝒪 π X x
         CommRingCat.ofHom (Ideal.quotientMap _ (chartRes 𝒪 π X xb xt G a RC h).toRingHom hR) ≫
           CommRingCat.ofHom ((RC C').lvl n).toRingHom := by
       ext r
-      simpa using (lvl_chartRes 𝒪 π X xb xt G a RC h n r).symm
+      exact (lvl_chartRes 𝒪 π X xb xt G a RC h n r).symm
     rw [ChartRing.isoSpec_hom, ChartRing.isoSpec_hom, ← Category.assoc,
       ← Scheme.Opens.toSpecΓ_SpecMap_presheaf_map (C'.W n) (C.W n) (h n), Category.assoc, Category.assoc,
       ← Spec.map_comp, ← Spec.map_comp, hring]

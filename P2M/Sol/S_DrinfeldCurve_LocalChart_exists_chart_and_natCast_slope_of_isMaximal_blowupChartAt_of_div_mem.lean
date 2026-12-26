@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_UVCrossingModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_exists_chart_and_natCast_slope_of_isMaximal_blowupChartAt_of_div_mem
 
 set_option autoImplicit false
@@ -145,7 +151,7 @@ theorem solution
       rw [Ideal.map_span]
       apply Ideal.span_le.mpr
       rintro x ⟨y, hy, rfl⟩
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hy
+      simp only [Set.mem_insert_iff] at hy
       rcases hy with rfl | rfl
       · exact hX0P
       · exact hX1P

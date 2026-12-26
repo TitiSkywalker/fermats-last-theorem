@@ -1,11 +1,16 @@
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Theorems.Thm_TwistedUnipotentTerm_wordIndicator_semiLocalCentral_mul_semiLocalUnipotent_eq_walkCount
-import Theorems.Thm_TwistedUnipotentTerm_wordIndicator_mul_eq_of_mem_semiLocalIntegralSet_of_isHeckeCosetSystem
-import Theorems.Thm_TwistedUnipotentTerm_semiLocalCharacter_eq_finprod_zpow_neg_log_of_forall_mem_integralUnits
-import Theorems.Thm_TwistedUnipotentTerm_isCompact_isOpen_integralUnits_and_mem_iff_forall_valued_eq_one
-import P2M.Util
+module
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import Theorems.Thm_TwistedUnipotentTerm_wordIndicator_semiLocalCentral_mul_semiLocalUnipotent_eq_walkCount
+public import Theorems.Thm_TwistedUnipotentTerm_wordIndicator_mul_eq_of_mem_semiLocalIntegralSet_of_isHeckeCosetSystem
+public import Theorems.Thm_TwistedUnipotentTerm_semiLocalCharacter_eq_finprod_zpow_neg_log_of_forall_mem_integralUnits
+public import Theorems.Thm_TwistedUnipotentTerm_isCompact_isOpen_integralUnits_and_mem_iff_forall_valued_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwistedUnipotentTerm_exists_ne_zero_forall_unipotentOrbitalFn_eq_mul_indicator_walkCount_of_forall_mem_integralUnits
 
 set_option autoImplicit false
@@ -182,7 +187,7 @@ theorem shell_iff (t : (w.1.adicCompletion L)ˣ) :
   have ht0 : Valued.v (t : w.1.adicCompletion L) ≠ 0 := (Valuation.ne_zero_iff _).2 (Units.ne_zero _)
   rw [valued_algebraMap_uniformiser L w.1 hϖ, ← WithZero.exp_log ht0, ← WithZero.exp_nsmul, ← WithZero.exp_nsmul,
     (WithZero.exp_injective).eq_iff, (WithZero.exp_injective).eq_iff]
-  simp only [nsmul_eq_mul, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, mul_neg, mul_one]
+  simp only [nsmul_eq_mul, Nat.cast_add, Nat.cast_mul, mul_neg, mul_one]
   constructor
   · intro h
     have hk : Even k := by

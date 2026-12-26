@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Padic_exists_ternary_isotropic_of_norm_eq_one_of_ne_two
 
 namespace P2HasseMinkPadicPort
@@ -27,7 +33,7 @@ theorem exists_sq_eq_of_toZMod_eq_sq (hp2 : p ≠ 2) {c : ℤ_[p]} {s : ZMod p} 
   have htwo : ‖(2 : ℤ_[p])‖ = 1 := by
     have h := (PadicInt.norm_natCast_eq_one_iff (p := p) (n := 2)).mpr
       ((Nat.coprime_primes hp.out Nat.prime_two).mpr hp2)
-    simpa using h
+    exact h
 
   set F : ℤ_[p][X] := X ^ 2 - C c with hF
   have hFeval : aeval sl F = sl ^ 2 - c := by simp [hF]
@@ -98,7 +104,7 @@ theorem solution
       rw [hc, hu.symm, mul_comm, mul_assoc, Units.inv_mul, mul_one]
     have hacQ : a * ((w : ℤ_[p]) : ℚ_[p]) ^ 2 = -b := by
       have h := congrArg (fun t : ℤ_[p] ↦ (t : ℚ_[p])) hac
-      simp only [PadicInt.coe_mul, PadicInt.coe_neg] at h
+      simp only [PadicInt.coe_neg] at h
       rw [← hw] at h
       simpa [ha₀, hb₀] using h
     refine ⟨0, (w : ℚ_[p]), 1, fun ⟨_, _, h1⟩ ↦ one_ne_zero h1, ?_⟩

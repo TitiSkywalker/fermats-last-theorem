@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_EisensteinTwoCoeff
-import Mathlib.Data.Nat.Prime.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EisensteinTwoCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eisensteinTwoCoeff_mul_level
 set_option autoImplicit false
 p2m_open "ModularCurve P2MW.S_ModularCurve_eisensteinTwoCoeff_mul_level.ModularCurve"

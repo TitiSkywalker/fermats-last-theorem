@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Theorems.Thm_AlgebraicCurve_Place_exists_forall_ord_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Theorems.Thm_AlgebraicCurve_Place_exists_forall_ord_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_genusFF_eq_of_constantFieldExtension_of_finiteDimensional
 
 set_option autoImplicit false
@@ -270,7 +275,7 @@ theorem finite_setOf_not_le_one [HasPrincipalDivisors K F] {α : Place K F → F
   induction hα using Algebra.adjoin_induction with
   | mem x hx => exact hx
   | algebraMap f =>
-    simp only [Pi.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
+    simp only [Pi.algebraMap_apply, Algebra.algebraMap_self]
     exact finite_setOf_not_le_one_const f
   | add x y _ _ hx hy =>
     refine (hx.union hy).subset fun v hv => ?_
@@ -465,14 +470,14 @@ theorem Psi_mem_iff [Algebra.IsIntegral K K'] (α : ι → ↥(repartitions K F)
     have hpsi : ∀ w, B.psi (fun i => (α i : Place K F → F)) w = (β : Place K' F' → F') w + y := by
       intro w
       have := congrArg (fun δ : ↥(repartitions K' F') => (δ : Place K' F' → F') w) hβγ
-      simp only [Subalgebra.coe_add, Pi.add_apply, hy, coe_Psi] at this
+      simp only [Subalgebra.coe_add, Pi.add_apply, hy] at this
       exact this.symm
     refine Submodule.mem_sup.mpr ⟨α i - algebraMap F _ (B.basis.repr y i), ?_,
       algebraMap F _ (B.basis.repr y i), ?_, sub_add_cancel _ _⟩
     · rw [mem_repartitionsOf_zero_iff]
       intro v
       rw [← Place.mem_iff_adicValuation_le_one]
-      simpa using B.sub_repr_mem _ _ y hβ hpsi i v
+      exact B.sub_repr_mem _ _ y hβ hpsi i v
     · exact mem_principalRepartitions_iff.mpr ⟨B.basis.repr y i, rfl⟩
   · intro h
     choose β hβ γ hγ hβγ using fun i => Submodule.mem_sup.mp (h i)

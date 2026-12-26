@@ -1,21 +1,19 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_torusShellAverage_and_dual_eq_zero_of_lt_of_isGL3PsiWhittakerFn
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_forall_torusShellAverage_eq_apply
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_polynomial_sum_coeff_smul_rightTranslate_pow_mem_span_radical_of_admissible
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_torus_eq_zero_of_mem_span_radical_of_isGL3PsiWhittakerFn
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Topology.Algebra.Valued.ValuationTopology
-import Theorems.Thm_LanglandsTunnell_CubicInduction_admissible_gl3CyclicSubspace_dualWhittakerFn3_rightTranslate
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_torusShellAverage_and_dual_eq_zero_of_lt_of_isGL3PsiWhittakerFn
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_forall_torusShellAverage_eq_apply
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_polynomial_sum_coeff_smul_rightTranslate_pow_mem_span_radical_of_admissible
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_torus_eq_zero_of_mem_span_radical_of_isGL3PsiWhittakerFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_rational_torusShellAverage_and_dual_of_admissible_of_isGL3PsiWhittakerFn
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.CubicInduction.diagonal3_coe LanglandsTunnell.CubicInduction.halfModulus3_one LanglandsTunnell.CubicInduction.torusChar3_one
@@ -43,7 +41,7 @@ theorem sum_reverse_coeff_mul_eq_zero (A : ℤ → ℂ) (C : Polynomial ℂ) (N�
     omega
   rw [sum_subset hsub (fun j _ hj => by
     have hj' : C.reverse.natDegree < j := by
-      simp only [mem_range, not_lt] at hj; omega
+      simp only [mem_range] at hj; omega
     rw [coeff_eq_zero_of_natDegree_lt hj', zero_mul])]
 
   have hterm : ∀ j ∈ range (d + 1), C.reverse.coeff j * A (x - j) = C.coeff (d - j) * A (x - j) := by
@@ -88,7 +86,7 @@ theorem rational_of_recurrences (A : ℤ × ℤ → ℂ) (N₁ : ℤ)
         (fun n₁ hn₁ => hrec₁ n₁ _ hn₁) (N₁ + m₁) (by
           have : ((N₀ - N₁).toNat : ℤ) ≥ N₀ - N₁ := Int.self_le_toNat _
           push_cast at h1 ⊢; omega)
-      simpa using this
+      exact this
     calc ∑ i ∈ range (C₁.reverse.natDegree + 1), ∑ l ∈ range (C₂.reverse.natDegree + 1),
           C₁.reverse.coeff i * C₂.reverse.coeff l * A (N₁ + (m₁ : ℤ) - (i : ℤ), N₁ + (m₂ : ℤ) - (l : ℤ))
         = ∑ l ∈ range (C₂.reverse.natDegree + 1), C₂.reverse.coeff l *
@@ -103,7 +101,7 @@ theorem rational_of_recurrences (A : ℤ × ℤ → ℂ) (N₁ : ℤ)
         (fun n₂ hn₂ => hrec₂ _ n₂ hn₂) (N₁ + m₂) (by
           have : ((N₀' - N₁).toNat : ℤ) ≥ N₀' - N₁ := Int.self_le_toNat _
           push_cast at h2 ⊢; omega)
-      simpa using this
+      exact this
     calc ∑ i ∈ range (C₁.reverse.natDegree + 1), ∑ l ∈ range (C₂.reverse.natDegree + 1),
           C₁.reverse.coeff i * C₂.reverse.coeff l * A (N₁ + (m₁ : ℤ) - (i : ℤ), N₁ + (m₂ : ℤ) - (l : ℤ))
         = ∑ i ∈ range (C₁.reverse.natDegree + 1), C₁.reverse.coeff i *
@@ -123,9 +121,9 @@ theorem scalarPi_commute_diagUnitGL2 (π : K) (hπ : π ≠ 0) (w : Kˣ) :
     Commute (UnramifiedWhittaker.scalarPi π hπ) (diagUnitGL2 w) := by
   unfold Commute SemiconjBy
   apply Units.ext
-  simp only [Units.val_mul, coe_diagUnitGL2, UnramifiedWhittaker.scalarPi, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  simp only [Units.val_mul, coe_diagUnitGL2, UnramifiedWhittaker.scalarPi]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm]
 
 theorem torus_mul_T₁ (π : K) (hπ : π ≠ 0) (n₁ n₂ : ℤ) (i : ℕ) :
     iotaGL (UnramifiedWhittaker.scalarPi π hπ ^ n₂ * diagUnitGL2 (Units.mk0 π hπ ^ n₁)) *
@@ -290,7 +288,7 @@ theorem solution
         ∑ i ∈ Finset.range (C₂.natDegree + 1), C₂.coeff i * A (n₁, n₂ + i) = 0 := by
       intro n₁ n₂ hn₂
       have h := hN₀' n₁ n₂ hn₂
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h
+      simp only [Finset.sum_apply, Pi.smul_apply] at h
       rw [← h]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [torus_mul_T₂]
@@ -310,7 +308,7 @@ theorem solution
         ∑ i ∈ Finset.range (C₁.natDegree + 1), C₁.coeff i * Ad (n₁ + i, n₂) = 0 := by
       intro n₁ n₂ hn₁
       have h := hN₀ n₁ n₂ hn₁
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h
+      simp only [Finset.sum_apply, Pi.smul_apply] at h
       rw [← h]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [torus_mul_T₁]
@@ -320,7 +318,7 @@ theorem solution
         ∑ i ∈ Finset.range (C₂.natDegree + 1), C₂.coeff i * Ad (n₁, n₂ + i) = 0 := by
       intro n₁ n₂ hn₂
       have h := hN₀' n₁ n₂ hn₂
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h
+      simp only [Finset.sum_apply, Pi.smul_apply] at h
       rw [← h]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [torus_mul_T₂]

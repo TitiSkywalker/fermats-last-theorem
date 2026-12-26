@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
-import Mathlib.LinearAlgebra.Lagrange
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
+public import Mathlib.LinearAlgebra.Lagrange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_exists_uniformizing_separating_form
 
 set_option autoImplicit false
@@ -131,7 +136,7 @@ theorem solution
   have hz1 : ∀ i, z i ∈ mwALGN_ordGe v 1 := by
     intro i
     refine Fin.cases ?_ (fun i => ?_) i
-    · simp only [z, Fin.cons_zero, mwALGN_mem_ordGe_iff]
+    · simp only [Fin.cons_zero, mwALGN_mem_ordGe_iff]
       exact Or.inr hcv
     · simp only [z, Fin.cons_succ, mwALGN_mem_ordGe_iff]
       rcases hβv i with h | h
@@ -190,7 +195,7 @@ theorem solution
     · apply h
       have h0 := congrArg (fun p : Polynomial k => p.coeff 0) hP0
       simp only [P, Polynomial.coeff_add, Polynomial.coeff_C_zero, Polynomial.finsetSum_coeff,
-        Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, Polynomial.coeff_zero] at h0
+        Polynomial.coeff_C_mul, Polynomial.coeff_zero] at h0
       exact sub_eq_zero.mp (by simpa using h0)
     · apply h
       funext i

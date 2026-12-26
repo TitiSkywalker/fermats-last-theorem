@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_TensorProduct_eq_zero_of_forall_lift_apply_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_TensorProduct_eq_zero_of_forall_lift_apply_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_bialgHom_forall_comp_eq_of_equivariant_of_forall_fixed_mem_range
 
 set_option autoImplicit false
@@ -26,7 +31,7 @@ noncomputable def ev : Qb ⊗[F′] A →ₐ[Qb] (Pt → Qb) :=
     (fun _ _ => Commute.all _ _)
 
 theorem ev_tmul (c : Qb) (a : A) (ν : Pt) : ev A (c ⊗ₜ a) ν = c * (WithConv.ofConv ν) a := by
-  simp [ev, Algebra.TensorProduct.lift_tmul]
+  simp [ev]
 
 def galF (σ : L ≃ₐ[K] L) (_hσ : σ ∈ D) : Qb ≃ₐ[F′] Qb := σ
 
@@ -60,11 +65,10 @@ theorem exists_eq_includeRight_of_forall_τ_eq [Module.Finite F′ A]
     | zero => simp
     | tmul c m =>
       rw [τ_tmul]
-      simp only [B, Algebra.TensorProduct.basis_repr_tmul, Finsupp.smul_apply, Finsupp.mapRange_apply,
-        smul_eq_mul, map_mul]
+      simp only [B, Algebra.TensorProduct.basis_repr_tmul, Finsupp.smul_apply, smul_eq_mul, map_mul]
       congr 1
       exact (σ.commutes (b.repr m i)).symm
-    | add y z hy hz => simp [map_add, hy, hz]
+    | add y z hy hz => simp [hy, hz]
 
   have hfix : ∀ i, ∃ c : F′, algebraMap F′ Qb c = B.repr x i := by
     intro i
@@ -125,12 +129,12 @@ theorem E_τ (σ : L ≃ₐ[K] L) (hσ : σ ∈ D) (x : Qb ⊗[F′] A) :
   | tmul c a =>
     funext ν
     rw [τ_tmul, E_apply, E_apply, ev_tmul]
-    simp only [galFun, ev_tmul, map_mul, galPt_apply]
+    simp only [galFun, ev_tmul, map_mul]
     congr 1
     exact (σ.apply_symm_apply _).symm
   | add x y hx hy =>
     funext ν
-    simp only [map_add, hx, hy, Pi.add_apply, galFun, map_add]
+    simp only [hx, hy, Pi.add_apply, galFun, map_add]
 
 theorem U_galFun (phi : Pt →* Pt)
     (hphi : ∀ σ : L ≃ₐ[K] L, σ ∈ D → ∀ ν ν' : Pt,
@@ -306,7 +310,7 @@ theorem map_comp_comul_u (hKfix : ∀ x : L, (∀ σ ∈ D, σ x = x) → x ∈ 
       (Bialgebra.comulAlgHom F′ A).comp (u D A hev hKfix phi hphi) := by
   apply AlgHom.ext
   intro a
-  simp only [AlgHom.coe_comp, Function.comp_apply, Bialgebra.comulAlgHom_apply]
+  simp only [AlgHom.coe_comp, Function.comp_apply]
   symm
   rw [← sub_eq_zero]
   apply Algebra.TensorProduct.eq_zero_of_forall_lift_apply_eq_zero

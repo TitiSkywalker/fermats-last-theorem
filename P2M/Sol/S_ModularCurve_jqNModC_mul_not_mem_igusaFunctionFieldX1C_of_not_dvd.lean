@@ -1,18 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_XH
-import Theorems.Thm_ModularCurve_qExpand_jqModC_not_mem_qExpFunctionFieldC_gammaH_of_not_dvd
-import Theorems.Thm_ModularCurve_isKummerGenerator_hasseRootFn_x1FunctionFieldC
-import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_ModularCurve_qExpand_image_intFormRatiosC_subset
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_XH
+public import Theorems.Thm_ModularCurve_qExpand_jqModC_not_mem_qExpFunctionFieldC_gammaH_of_not_dvd
+public import Theorems.Thm_ModularCurve_isKummerGenerator_hasseRootFn_x1FunctionFieldC
+public import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_jqNModC_mul_not_mem_igusaFunctionFieldX1C_of_not_dvd
 attribute [-instance] CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL CohCarrier.Gen.dia.sizeOf_spec CohCarrier.Gen.U.injEq CohCarrier.Gen.T.sizeOf_spec CohCarrier.Gen.U.sizeOf_spec CohCarrier.Gen.T.injEq CohCarrier.Gen.dia.injEq CohCarrier.HeckeData.mk.sizeOf_spec CohCarrier.HeckeData.opAlgHom_X CohCarrier.HeckeData.toMLₒ_apply CohCarrier.HeckeData.mk.injEq CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply ModularCurve.coe_uniformizerMod ModularCurve.qSeriesBar_jModElt ModularCurve.qInftyPlaceMod_toValuationSubring ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul
@@ -114,7 +115,7 @@ theorem mem_range_algebraMap_of_unique_root {n : ℕ} (hn : 0 < n) (hnF : ((n : 
   obtain ⟨e, he⟩ := (IsGalois.mem_range_algebraMap_iff_fixed xL).mpr hfix
   refine ⟨e, ?_⟩
   have h2 := congrArg (fun z : L => (z : Ω)) he
-  simpa using h2
+  exact h2
 
 end Kummer
 
@@ -153,7 +154,7 @@ theorem coeffMap_injective (hf : Function.Injective f) : Function.Injective (coe
   ext k
   apply hf
   have := congrArg (fun z => HahnSeries.coeff z k) h
-  simpa using this
+  exact this
 
 theorem coeffMap_algebraMap₂ {K L : Type*} [Field K] [Field L] (g : K →+* L) (r : K) :
     coeffMap g (algebraMap K (LaurentSeries K) r) = algebraMap L (LaurentSeries L) (g r) := by
@@ -173,7 +174,7 @@ theorem jqModC_coeff_neg_one : (jqModC K).coeff (-1) = 1 := by
     rw [HahnSeries.coeff_single_mul_add, one_mul, h0, PowerSeries.coeff_map,
       PowerSeries.coeff_zero_eq_constantCoeff, constantCoeff_jNum, map_one]
   rw [jqModC]
-  simpa using h
+  exact h
 
 theorem jqNModC_coeff_neg (N : ℕ) [NeZero N] : (jqNModC K N).coeff (-(N : ℤ)) = 1 := by
   rw [jqNModC, show (-(N : ℤ)) = (N : ℤ) * (-1) by ring, qExpand_coeff_mul, jqModC_coeff_neg_one]

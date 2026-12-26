@@ -1,5 +1,11 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_unipotent_localLevelOne_scalarPi_diagZ_torusFactor_of_ne_zero
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ private def W (χ : AddChar (Fv v) ℂ) (z N lam om : ℂ) (g : GL (Fin 2) (Fv v
 
 private theorem mat_mul (g k : GL (Fin 2) (Fv v)) (i j : Fin 2) :
     mat v (g * k) i j = mat v g i 0 * mat v k 0 j + mat v g i 1 * mat v k 1 j := by
-  simp [mat, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem det_ne_zero (g : GL (Fin 2) (Fv v)) : (mat v g).det ≠ 0 := (Matrix.isUnits_det_units g).ne_zero
 
@@ -130,7 +136,7 @@ private theorem chi_eq_chi_ell (χ : AddChar (Fv v) ℂ) (hχ : ∀ x : Fv v, Va
     rw [← WithZero.log_le_log (div_ne_zero (valued_det_ne_zero v g) hβ2) one_ne_zero, WithZero.log_one,
       WithZero.log_div (valued_det_ne_zero v g) hβ2, WithZero.log_pow]
     unfold mOne mTwo at hdom
-    simp only [nsmul_eq_mul, Nat.cast_ofNat]
+    simp only [nsmul_eq_mul]
     omega
   have hχ0 : χ ((mat v g 0 0 * s + mat v g 0 1 * t) - (mat v g 0 0 * s₀ + mat v g 0 1 * t₀)) = 1 :=
     hχ _ ((valued_sub_le v g h h₀ hs ht hs₀ ht₀).trans hratio)

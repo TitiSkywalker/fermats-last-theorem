@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_isIntegral_fibre_of_charZero
 set_option autoImplicit false
 set_option maxHeartbeats 3200000

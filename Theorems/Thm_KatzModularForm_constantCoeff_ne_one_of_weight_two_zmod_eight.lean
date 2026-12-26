@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularForm_KatzLevelOne
-import P2M.Util
-import P2M.Sol.S_KatzModularForm_constantCoeff_ne_one_of_weight_two_zmod_eight
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_KatzLevelOne
+public import P2M.Util
+public import P2M.Sol.S_KatzModularForm_constantCoeff_ne_one_of_weight_two_zmod_eight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem KatzModularForm.constantCoeff_ne_one_of_weight_two_zmod_eight
     (F : KatzModularForm (ZMod 8) 2) (g : PowerSeries (ZMod 8))

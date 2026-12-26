@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_CochainCup
-import Definitions.Def_GroupCohomology_IsGradedCupProduct
-import P2M.Util
-import P2M.Sol.S_groupCohomology_IsGradedCupProduct_cup_delta
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_CochainCup
+public import Definitions.Def_GroupCohomology_IsGradedCupProduct
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_IsGradedCupProduct_cup_delta
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 universe u

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_nonempty_orderedAffineCover_of_compactSpace_univ
 
 set_option autoImplicit false
@@ -22,6 +28,6 @@ theorem solution
   refine ⟨{ ι := ↥t, U := fun i => i.1.1, isAffineOpen := fun i => i.1.2, iSup_eq_top := ?_ }⟩
   refine eq_top_iff.2 fun x _ => ?_
   have hx := ht (Set.mem_univ x)
-  simp only [Set.mem_iUnion, exists_prop] at hx
+  simp only [Set.mem_iUnion] at hx
   obtain ⟨U, hUt, hxU⟩ := hx
   exact TopologicalSpace.Opens.mem_iSup.2 ⟨⟨U, hUt⟩, hxU⟩

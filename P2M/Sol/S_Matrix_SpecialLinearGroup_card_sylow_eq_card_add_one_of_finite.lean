@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SL2Elementary
-import Theorems.Thm_Matrix_SpecialLinearGroup_centralizer_semisimple_structure_of_finite
-import Theorems.Thm_Matrix_SpecialLinearGroup_borel_orbit_structure_of_sylow_eq_upper
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SL2Elementary
+public import Theorems.Thm_Matrix_SpecialLinearGroup_centralizer_semisimple_structure_of_finite
+public import Theorems.Thm_Matrix_SpecialLinearGroup_borel_orbit_structure_of_sylow_eq_upper
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_SpecialLinearGroup_card_sylow_eq_card_add_one_of_finite
 
 set_option autoImplicit false
@@ -84,7 +89,7 @@ lemma mem_torus_iff_mat (h g : H) : g ∈ torus h ↔ mat ρ g * mat ρ h = mat 
   constructor
   · intro e
     have := congrArg (mat ρ) e
-    simpa [mat, map_mul] using this
+    simpa [mat] using this
   · intro e
     apply mat_injective hρ
     simpa [mat, map_mul] using e
@@ -349,7 +354,7 @@ lemma sylow_eq_of_mem_inf {Q : Sylow p H} {y : H} (hyP : y ∈ P) (hyQ : y ∈ Q
       have := congrArg (fun z : Q => (z : H)) hk; simpa using this
     obtain ⟨k', hk'⟩ := Q.isPGroup' ⟨g * y, Q.mul_mem hg hyQ⟩
     have hgyk : (g * y) ^ p ^ k' = 1 := by
-      have := congrArg (fun z : Q => (z : H)) hk'; simpa using this
+      have := congrArg (fun z : Q => (z : H)) hk'; exact this
     have h1 := unip_of_pow_eq_one (ρ := ρ) hgk
     have h2 := unip_of_pow_eq_one (ρ := ρ) hgyk
     rw [mat_mul, ht] at h2
@@ -429,7 +434,7 @@ lemma card_not_isSS [Finite H] (hp2 : p ≠ 2) (h2 : (2 : K) ≠ 0) :
     apply Subtype.ext
     refine Zsub_eq_of_apply hρ ζ.2 ζ'.2 ?_ h2
     rcases ζ.2 with e1 | e1 <;> rcases ζ'.2 with e2 | e2 <;>
-      rw [e1, e2] at this ⊢ <;> simp only [one_mul, neg_one_mul, neg_mul, tr_neg, hx, hx'] at this ⊢
+      rw [e1, e2] at this ⊢ <;> simp only [one_mul, neg_mul, tr_neg, hx, hx'] at this ⊢
     · exfalso; exact h2 (mul_self_eq_zero.mp (by linear_combination this))
     · exfalso; exact h2 (mul_self_eq_zero.mp (by linear_combination -this))
   have hinj : Function.Injective Ψ := by
@@ -552,13 +557,13 @@ lemma case_cbar_one (n q z S w : ℕ) (hq : 4 ≤ q) (hn : 2 ≤ n) (hz : 0 < z)
   obtain ⟨q', rfl⟩ : ∃ q', q = q' + 1 := ⟨q - 1, by omega⟩
   simp only [Nat.add_sub_cancel] at hS
 
-  have hS' : S + z = z * n := by nlinarith [hS]
+  have hS' : S + z = z * n := by linarith [hS]
   nlinarith [hS', hw, hwS, hz, hn, hq]
 
 lemma case_cbar_one_empty (n q z : ℕ) (hn : 2 ≤ n) (hz : 0 < z)
     (hS : z * (1 + n * (q - 1)) = n * q * z) : False := by
   rcases Nat.eq_zero_or_pos q with rfl | hq
-  · simp at hS; nlinarith
+  · simp at hS; linarith
   obtain ⟨q', rfl⟩ : ∃ q', q = q' + 1 := ⟨q - 1, by omega⟩
   simp only [Nat.add_sub_cancel] at hS
   nlinarith
@@ -579,7 +584,7 @@ lemma case_eC_one (n q z c S wC w : ℕ) (hq : 4 ≤ q) (hn : 2 ≤ n) (hz : 0 <
   have F3 : z * n ≤ c' * n := Nat.mul_le_mul_right _ (by omega)
   have F4 : 3 * (n * z) ≤ q' * (n * z) := Nat.mul_le_mul_right _ (by omega : 3 ≤ q')
   have F5 : 2 * z ≤ n * z := Nat.mul_le_mul_right _ hn
-  nlinarith [hS, hw, hsum, hz, hn, hq, hzc, F2, F3, F4, F5]
+  linarith [hS, hw, hsum, hz, hn, hq, hzc, F2, F3, F4, F5]
 
 lemma case_eC_two_no_third (n q z c S wC w w' : ℕ) (hq : 4 ≤ q) (hn : 2 ≤ n) (hz : 0 < z)
     (hzc : 2 * z ≤ c)
@@ -600,7 +605,7 @@ lemma case_eC_two_no_third (n q z c S wC w w' : ℕ) (hq : 4 ≤ q) (hn : 2 ≤ 
   have F4 : 3 * (n * z) ≤ q' * (n * z) := Nat.mul_le_mul_right _ (by omega : 3 ≤ q')
   have F5 : 2 * z ≤ n * z := Nat.mul_le_mul_right _ hn
   have F6 : 3 * (n * c') ≤ q' * (n * c') := Nat.mul_le_mul_right _ (by omega : 3 ≤ q')
-  nlinarith [hS, hwC2, hw, hw', hsum, hz, hn, hq, hzc, F2, F3, F4, F5, F6]
+  linarith [hS, hwC2, hw, hw', hsum, hz, hn, hq, hzc, F2, F3, F4, F5, F6]
 
 lemma two_w_eq (n q' z cb₁ S wC w : ℕ) (hn : 1 ≤ n) (hz : 0 < z)
     (hS : S + z * (1 + n * q') = n * (q' + 1) * (z * (cb₁ + 1)))
@@ -618,7 +623,7 @@ lemma two_w_eq (n q' z cb₁ S wC w : ℕ) (hn : 1 ≤ n) (hz : 0 < z)
     exact Nat.eq_of_mul_eq_mul_right hzc this
   obtain ⟨n', rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by omega⟩
   rw [Nat.mul_succ 2 n', ← add_assoc, Nat.add_sub_cancel]
-  nlinarith [hS, hwC2, hsum]
+  linarith [hS, hwC2, hsum]
 
 lemma case_eC_two_e_one (n q z cb m S wC w : ℕ) (hq : 4 ≤ q) (hn : 2 ≤ n) (hz : 0 < z)
     (hcb : 2 ≤ cb) (hzm : 2 * z ≤ m)
@@ -648,7 +653,7 @@ lemma case_eC_two_e_one (n q z cb m S wC w : ℕ) (hq : 4 ≤ q) (hn : 2 ≤ n) 
     have hAdef : A + 2 = n * (q' + 1) * cb₁ + 2 * n := by rw [hA]; omega
     nlinarith [key, hAdef]
   have : A * z < m₁ * (n * (q' + 1) * cb₁ + 2 * (n * q') + 2) := by
-    calc A * z < (A + 4) * z := by nlinarith
+    calc A * z < (A + 4) * z := by linarith
       _ ≤ (n * (q' + 1) * cb₁ + 2 * (n * q') + 2) * z := Nat.mul_le_mul_right _ hA'
       _ ≤ (n * (q' + 1) * cb₁ + 2 * (n * q') + 2) * m₁ := Nat.mul_le_mul_left _ hm₁
       _ = _ := by ring
@@ -773,7 +778,7 @@ lemma case_eC_two_empty (n q z cb S wC : ℕ) (hq : 4 ≤ q) (hn : 2 ≤ n) (hz 
         _ = _ := by rw [hwC]; ring
     exact Nat.eq_of_mul_eq_mul_right hzc this
   have F : 2 * z ≤ n * z := Nat.mul_le_mul_right _ hn
-  nlinarith [hS, hle, hwC2, hz, hn, F]
+  linarith [hS, hle, hwC2, hz, hn, F]
 
 lemma four_mul_ge (T w N m z : ℕ) (hw : w * N = T * (m - z)) (hN : N ≤ 2 * m) (hzm : 2 * z ≤ m)
     (hm : 0 < m) : T ≤ 4 * w := by
@@ -1039,7 +1044,7 @@ lemma conj_unip {M A B : 𝕄} (hAB : A * B = 1) (hBA : B * A = 1) (h : (M - 1) 
 omit [Finite H] [Fact p.Prime] [CharP K p] in
 lemma mulVec_fin_two (M : 𝕄) (x y : K) :
     M *ᵥ ![x, y] = ![M 0 0 * x + M 0 1 * y, M 1 0 * x + M 1 1 * y] := by
-  funext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  funext i; fin_cases i <;> simp [dotProduct, Fin.sum_univ_two]
 
 omit [Finite H] [Fact p.Prime] [CharP K p] in
 
@@ -1047,8 +1052,8 @@ lemma eq_upper_of_fixes_e0 {Q : 𝕄} (hQ : (Q - 1) ^ 2 = 0) (hfix : Q *ᵥ ![1,
     Q = !![1, Q 0 1; 0, 1] := by
   rw [mulVec_fin_two] at hfix
   simp only [mul_one, mul_zero, add_zero] at hfix
-  have e00 : Q 0 0 = 1 := by simpa using congrFun hfix 0
-  have e10 : Q 1 0 = 0 := by simpa using congrFun hfix 1
+  have e00 : Q 0 0 = 1 := congrFun hfix 0
+  have e10 : Q 1 0 = 0 := congrFun hfix 1
   have e11 : Q 1 1 = 1 := by
     have := tr_of_unip hQ
     rw [tr, e00] at this
@@ -1108,7 +1113,7 @@ theorem exists_normData (P : Sylow p H) (hP1 : ∃ x ∈ P, x ≠ 1) :
     intro x hx
     obtain ⟨k, hk⟩ := P.isPGroup' ⟨x, hx⟩
     have : x ^ p ^ k = 1 := by
-      have := congrArg (fun z : P => (z : H)) hk; simpa using this
+      have := congrArg (fun z : P => (z : H)) hk; exact this
     exact unip_of_pow_eq_one this
   obtain ⟨h₀, hh₀P, hh₀1⟩ := hP1
   obtain ⟨v, hv0, hv⟩ := exists_fixed_vec (hunip h₀ hh₀P)

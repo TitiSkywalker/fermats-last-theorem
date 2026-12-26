@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_isRigTransport_comp_nilEval_of_isRigTransport_of_isODHom_of_constantCoeff_eq_zero
 
 set_option autoImplicit false

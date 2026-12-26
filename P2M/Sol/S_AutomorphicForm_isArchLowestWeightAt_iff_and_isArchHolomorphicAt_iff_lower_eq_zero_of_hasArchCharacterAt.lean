@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_ArchLowestWeight
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Theorems.Thm_AutomorphicForm_archDerivAt_E_sub_archDerivAt_Fm_eq_smul_of_hasArchCharacterAt
-import Theorems.Thm_AutomorphicForm_archDerivAt_commutator_of_isArchSmoothAt
-import Theorems.Thm_AutomorphicForm_isArchSmoothAt_of_mdifferentiable_cpow_mul_descent_of_hasArchCharacterAt
-import Theorems.Thm_AutomorphicForm_mdifferentiable_cpow_mul_descent_iff_lower_eq_smul_of_isArchSmoothAt
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchLowestWeight
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Theorems.Thm_AutomorphicForm_archDerivAt_E_sub_archDerivAt_Fm_eq_smul_of_hasArchCharacterAt
+public import Theorems.Thm_AutomorphicForm_archDerivAt_commutator_of_isArchSmoothAt
+public import Theorems.Thm_AutomorphicForm_isArchSmoothAt_of_mdifferentiable_cpow_mul_descent_of_hasArchCharacterAt
+public import Theorems.Thm_AutomorphicForm_mdifferentiable_cpow_mul_descent_iff_lower_eq_smul_of_isArchSmoothAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isArchLowestWeightAt_iff_and_isArchHolomorphicAt_iff_lower_eq_zero_of_hasArchCharacterAt
 
 set_option autoImplicit false
@@ -67,9 +72,9 @@ theorem smul_eq_zero_of_lower_eq_smul (hw : w.IsReal) {φ : AdelicGL2 (𝓞 F) F
   rw [hL, archDerivAt_smul, archDerivAt_smul, ← smul_sub, hm, lower_smul, hL] at h
   funext g
   have hg := congrFun h g
-  simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul, Pi.zero_apply] at hg ⊢
+  simp only [Pi.smul_apply, Pi.sub_apply, Pi.zero_apply] at hg ⊢
   have : (2 * Complex.I) * (lam * φ g) = 0 := by linear_combination hg
-  simpa [Complex.I_ne_zero] using this
+  simpa using this
 
 theorem main (hw : w.IsReal) (φ : AdelicGL2 (𝓞 F) F → ℂ) (k : ℤ) (c₀ : ℂ)
     (hk : HasArchCharacterAt₀ F w (archWeightCharAt hw k) φ)

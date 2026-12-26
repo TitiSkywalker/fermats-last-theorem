@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_finrank_sections_pullback_obj_unit_eq
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_finrank_sections_pullback_obj_unit_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

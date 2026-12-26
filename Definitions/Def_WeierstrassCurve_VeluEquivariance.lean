@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VeluBundledMap
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VeluBundledMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Polynomial
 
@@ -58,9 +64,9 @@ lemma map_veluWSum (S : Finset (R × R)) (hf : Function.Injective f) :
 lemma map_veluQuotient (S : Finset (R × R)) (hf : Function.Injective f) :
     (W.map f).veluQuotient (S.map ⟨Prod.map f f, hf.prodMap hf⟩) = (W.veluQuotient S).map f := by
   ext
-  · simp [veluQuotient]
-  · simp [veluQuotient]
-  · simp [veluQuotient]
+  · simp
+  · simp
+  · simp
   · simp only [veluQuotient_a₄, map_a₄, map_veluTSum _ _ S hf]
     map_simp
   · simp only [veluQuotient_a₆, map_a₆, map_b₂, map_veluTSum _ _ S hf, map_veluWSum _ _ S hf]

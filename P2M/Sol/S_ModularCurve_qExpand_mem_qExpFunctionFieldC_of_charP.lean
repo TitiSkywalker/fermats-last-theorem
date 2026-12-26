@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_X1
+module
+public import Definitions.Def_ModularCurve_X1
 
-import Theorems.Thm_ModularCurve_pow_char_eq_qExpand_of_coeff_fixed
-import P2M.Util
+public import Theorems.Thm_ModularCurve_pow_char_eq_qExpand_of_coeff_fixed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpand_mem_qExpFunctionFieldC_of_charP
 
 set_option autoImplicit false
@@ -54,5 +59,4 @@ end K1KidsP3
 theorem solution
     (κ : Type*) [Field κ] (q : ℕ) [Fact q.Prime] [CharP κ q] (Γ : Subgroup SL(2, ℤ))
     (e : LaurentSeries κ) (he : e ∈ ModularCurve.qExpFunctionFieldC κ Γ) :
-    ModularCurve.qExpand κ q e ∈ ModularCurve.qExpFunctionFieldC κ Γ := by
-  exact K1KidsP3.qExpand_mem_qExpFunctionFieldC κ q Γ he
+    ModularCurve.qExpand κ q e ∈ ModularCurve.qExpFunctionFieldC κ Γ := K1KidsP3.qExpand_mem_qExpFunctionFieldC κ q Γ he

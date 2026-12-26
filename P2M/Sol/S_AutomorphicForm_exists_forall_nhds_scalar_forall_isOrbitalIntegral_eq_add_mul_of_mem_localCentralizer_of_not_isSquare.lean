@@ -1,15 +1,19 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_AutomorphicForm_eq_div_mul_integral_norm_inv_smul_conj_affineChart_of_isOrbitalIntegral_of_not_isSquare
-import Theorems.Thm_AutomorphicForm_exists_forall_lintegral_localHaar_eq_mul_lintegral_pi_norm_det_inv_sq
-import Theorems.Thm_AutomorphicForm_exists_forall_lintegral_localCentralizer_eq_mul_lintegral_prod_norm_inv_of_not_isSquare
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_AutomorphicForm_exists_forall_sq_mul_eq_norm_mul_and_forall_integral_affineChart_eq_add_mul_apply_one_of_not_isSquare
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_integral_localIntegralSet_integral_unipotentGL2_conj_eq_mul_integral_affineChart
-import Theorems.Thm_AutomorphicForm_exists_subgroup_isOpen_subset_localIntegralSet_forall_mul_eq_of_isLocalTestFn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Theorems.Thm_AutomorphicForm_eq_div_mul_integral_norm_inv_smul_conj_affineChart_of_isOrbitalIntegral_of_not_isSquare
+public import Theorems.Thm_AutomorphicForm_exists_forall_lintegral_localHaar_eq_mul_lintegral_pi_norm_det_inv_sq
+public import Theorems.Thm_AutomorphicForm_exists_forall_lintegral_localCentralizer_eq_mul_lintegral_prod_norm_inv_of_not_isSquare
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+public import Theorems.Thm_AutomorphicForm_exists_forall_sq_mul_eq_norm_mul_and_forall_integral_affineChart_eq_add_mul_apply_one_of_not_isSquare
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_integral_localIntegralSet_integral_unipotentGL2_conj_eq_mul_integral_affineChart
+public import Theorems.Thm_AutomorphicForm_exists_subgroup_isOpen_subset_localIntegralSet_forall_mul_eq_of_isLocalTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_nhds_scalar_forall_isOrbitalIntegral_eq_add_mul_of_mem_localCentralizer_of_not_isSquare
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
 
@@ -59,7 +63,7 @@ theorem coe_scalar (c : Fˣ) :
       (c : F) • (1 : Matrix (Fin 2) (Fin 2) F) := by
   change Matrix.scalar (Fin 2) (c : F) = _
   rw [Matrix.scalar_apply]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem coe_scalar_mul (c : Fˣ) (g : GL (Fin 2) F) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) c * g : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) =
@@ -86,7 +90,7 @@ theorem coe_conj_torus {u : GL (Fin 2) F} {d P R : F}
   rw [Units.val_mul, Units.val_mul, hu, sGL_inv_coe, sGL_coe]
   have hb : (b : F) ≠ 0 := b.ne_zero
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Ymat, sMat, Matrix.mul_apply, Fin.sum_univ_two, Units.val_inv_eq_inv_val] <;> field_simp <;> ring
+    simp [Ymat, sMat, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
 
 theorem coe_conj_unipotent (a : F) (b : Fˣ) :
     (((sGL a b)⁻¹ * AutomorphicForm.unipotentGL2 (1 : F) * sGL a b : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) =
@@ -94,7 +98,7 @@ theorem coe_conj_unipotent (a : F) (b : Fˣ) :
   rw [Units.val_mul, Units.val_mul, AutomorphicForm.unipotentGL2_coe, sGL_inv_coe, sGL_coe]
   have hb : (b : F) ≠ 0 := b.ne_zero
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Ymat, sMat, Matrix.mul_apply, Fin.sum_univ_two, Units.val_inv_eq_inv_val] <;> field_simp <;> ring
+    simp [Ymat, sMat, Matrix.mul_apply, Units.val_inv_eq_inv_val] <;> field_simp <;> ring
 
 theorem smul_Ymat (d t a : F) (b : Fˣ) (ht : t ≠ 0) :
     t • Ymat d a b = Ymat (d * t ^ 2) (t * a) ((t : F) * b) := by
@@ -116,7 +120,7 @@ theorem coe_eq_of_commute {d : F} {u γ : GL (Fin 2) F} (hu : (u : Matrix (Fin 2
   have h00 := congr_fun (congr_fun hm 0) 0
   have h01 := congr_fun (congr_fun hm 0) 1
   simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, mul_zero, mul_one, zero_add, add_zero,
+    Matrix.cons_val_one, Matrix.empty_val', mul_zero, mul_one, zero_add, add_zero,
     zero_mul, one_mul] at h00 h01
 
   ext i j; fin_cases i <;> fin_cases j
@@ -448,7 +452,7 @@ theorem liftFn_add_of_ne_zero (fv : GL (Fin 2) F → ℂ) (c : Fˣ) (U : Subgrou
   have hmk : Matrix.GeneralLinearGroup.mkOfDetNeZero (M + E) hdet' =
       Matrix.GeneralLinearGroup.mkOfDetNeZero (1 + E') h1 * Matrix.GeneralLinearGroup.mkOfDetNeZero M hdetM := by
     apply Units.ext
-    simp only [Units.val_mul, Matrix.GeneralLinearGroup.val_mkOfDetNeZero]
+    simp only [Units.val_mul]
     exact hprod.symm
   rw [hmk, ← mul_assoc, hz, scalar_mul_comm, mul_assoc]
   have := hfU (Matrix.GeneralLinearGroup.scalar (Fin 2) c * Matrix.GeneralLinearGroup.mkOfDetNeZero M hdetM)
@@ -489,7 +493,7 @@ theorem measure_smul_eq (μ : Measure (v.adicCompletion K)) [μ.IsAddHaarMeasure
     (hs : s ≠ 0) (E : Set (v.adicCompletion K)) : μ (s • E) = (‖s‖₊ : ℝ≥0∞) * μ E := by
   have h1 : (Units.mk0 s hs : (v.adicCompletion K)ˣ) • E = s • E := by
     ext x
-    simp only [Set.mem_smul_set, Units.smul_mk0]
+    simp only [Units.smul_mk0]
   rw [← h1, ← distribHaarChar_mul μ (Units.mk0 s hs) E]
   congr 2
   have := LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm K v s
@@ -545,7 +549,7 @@ omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)]
   [MeasurableSpace (v.adicCompletion K)ˣ] [BorelSpace (v.adicCompletion K)ˣ] in
 theorem range_units_val : Set.range (Units.val : (v.adicCompletion K)ˣ → v.adicCompletion K) = {0}ᶜ := by
   ext x
-  simp only [Set.mem_range, Set.mem_compl_iff, Set.mem_singleton_iff]
+  simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
   exact ⟨fun ⟨u, hu⟩ => hu ▸ u.ne_zero, fun hx => ⟨Units.mk0 x hx, rfl⟩⟩
 
 theorem measurableEmbedding_units_val :

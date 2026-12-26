@@ -1,11 +1,16 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_LevelRelabelling
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_isSectionThrough_act_of_isSectionTransport
 
 set_option autoImplicit false
@@ -71,7 +76,7 @@ lemma scal_eq (W : WeierstrassCurve.Projective T) (a : T) :
     scal W a = fromZeroRingHom (projModelGradingCR W) _ (algebraMap T ((projModelGradingCR W) 0) a) := by
   rw [fromZeroRingHom_eq_mk _ (coord_mem W 2)]
   apply val_injective
-  simp only [scal, Away.val_mk]
+  simp only [scal]
   congr 1
 
 lemma chart_scal (W : WeierstrassCurve.Projective T) (S : Section W) (χ : ZChartRing W →+* T)
@@ -83,7 +88,7 @@ lemma chart_scal (W : WeierstrassCurve.Projective T) (S : Section W) (χ : ZChar
   rw [Proj.awayι_toSpecZero_assoc, ← Spec.map_comp, ← Spec.map_comp] at h
   have h3 := Spec.map_injective (h.trans (Spec.map_id _).symm)
   have h4 := congrArg (fun g => (CommRingCat.Hom.hom g) a) h3
-  simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, CommRingCat.hom_id, RingHom.comp_apply,
+  simp only [CommRingCat.hom_ofHom, CommRingCat.hom_id, RingHom.comp_apply,
     RingHom.id_apply] at h4
   rw [scal_eq]
   exact h4
@@ -97,7 +102,7 @@ lemma awayMk_X (W : WeierstrassCurve.Projective T) (n : ProjModelRingCR W) (u2 r
   simp only [val_add, val_mul, scal, xOverZ, Away.val_mk]
   rw [Localization.mk_mul, Localization.add_mk, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   refine ⟨1, ?_⟩
-  simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, pow_zero, pow_one, mul_one, map_add, map_mul]
+  simp only [one_mul, Submonoid.coe_mul, pow_zero, pow_one, mul_one, map_add, map_mul]
   ring
 
 lemma awayMk_Y (W : WeierstrassCurve.Projective T) (n : ProjModelRingCR W) (u3 u2s t : T)
@@ -112,7 +117,7 @@ lemma awayMk_Y (W : WeierstrassCurve.Projective T) (n : ProjModelRingCR W) (u3 u
   rw [Localization.mk_mul, Localization.mk_mul, Localization.add_mk, Localization.add_mk,
     Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   refine ⟨1, ?_⟩
-  simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, pow_zero, pow_one, mul_one, map_add, map_mul]
+  simp only [one_mul, Submonoid.coe_mul, pow_zero, pow_one, mul_one, map_add, map_mul]
   ring
 
 end Charts

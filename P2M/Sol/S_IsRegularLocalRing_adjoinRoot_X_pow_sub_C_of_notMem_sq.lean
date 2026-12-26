@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Definitions.Def_AlgebraicGeometry_RegularLocalRingQuotientNonZeroDivisorAscent
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
+public import Theorems.Thm_IsRegularLocalRing_isDomain
+public import Definitions.Def_AlgebraicGeometry_RegularLocalRingQuotientNonZeroDivisorAscent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_adjoinRoot_X_pow_sub_C_of_notMem_sq
 
 open IsLocalRing Polynomial
@@ -176,7 +181,7 @@ theorem main {t : R} (ht : t ∈ maximalIdeal R) (ht2 : t ∉ maximalIdeal R ^ 2
         intro p hp
         rw [IsDomain.minimalPrimes_eq_singleton_bot] at hp
         rw [Set.mem_singleton_iff.mp hp]
-        simpa using ht0)).1
+        exact ht0)).1
   haveI hSroot : IsRegularLocalRing (S ⧸ Ideal.span {AdjoinRoot.root f}) :=
     IsRegularLocalRing.of_ringEquiv e.symm
 

@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import Theorems.Thm_AlgebraicCurve_mem_adeleSpace_iff_mem_repartitions
-import Theorems.Thm_AlgebraicCurve_exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+public import Theorems.Thm_AlgebraicCurve_mem_adeleSpace_iff_mem_repartitions
+public import Theorems.Thm_AlgebraicCurve_exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_cechH1ToH1_bijective
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ theorem finite_setOf_not_adicValuation_le_of_mem_adeleBdd {E : Divisor K F} {β 
     {v : Place K F | ¬ v.adicValuation (β v) ≤ WithZero.exp (D v)}.Finite := by
   refine ((E - D).support.finite_toSet).subset ?_
   intro v hv
-  simp only [Set.mem_setOf_eq, not_le] at hv
+  simp only [not_le] at hv
   have hE := (mem_adeleBdd.mp hβ) v
   have hlt : WithZero.exp (D v) < WithZero.exp (E v) := lt_of_lt_of_le hv hE
   rw [WithZero.exp_lt_exp] at hlt

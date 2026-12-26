@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
+module
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -47,7 +53,7 @@ theorem riemannRochSpace_le_lSpaceOn (S : Set (Place K F)) (D : Divisor K F) :
 theorem lSpaceOn_union (S₀ S₁ : Set (Place K F)) (D : Divisor K F) :
     lSpaceOn (S₀ ∪ S₁) D = lSpaceOn S₀ D ⊓ lSpaceOn S₁ D := by
   ext f
-  simp only [mem_lSpaceOn_iff, Submodule.mem_inf, Set.mem_union]
+  simp only [Submodule.mem_inf, Set.mem_union]
   exact ⟨fun h => ⟨fun v hv => h v (Or.inl hv), fun v hv => h v (Or.inr hv)⟩,
     fun ⟨h₀, h₁⟩ v hv => hv.elim (h₀ v) (h₁ v)⟩
 

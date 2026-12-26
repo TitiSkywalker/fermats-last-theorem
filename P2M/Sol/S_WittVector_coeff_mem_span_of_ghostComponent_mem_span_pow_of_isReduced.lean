@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WittVector_coeff_mem_span_of_ghostComponent_mem_span_pow_of_isReduced
 
 set_option autoImplicit false
@@ -48,7 +54,7 @@ theorem main (hp : (p : S) ∈ nonZeroDivisors S) (hred : IsReduced (S ⧸ Ideal
     obtain ⟨t, ht⟩ := Ideal.mem_span_singleton'.1 h0
     have hz0 : (p : S) ^ 0 * z 0 ^ p ^ (N + 1 - 1 - 0) ∈ Ideal.span {(p : S) ^ (N + 1)} := by
       rw [pow_zero, one_mul, ← ht, mul_pow]
-      simp only [Nat.add_sub_cancel, Nat.sub_zero]
+      simp only [Nat.sub_zero]
       refine Ideal.mul_mem_left _ _ (Ideal.span_singleton_le_span_singleton.2 ?_ (Ideal.mem_span_singleton_self _))
       exact pow_dvd_pow _ (Nat.lt_pow_self (Nat.Prime.one_lt Fact.out))
     have hrest : (∑ j ∈ Finset.range N, (p : S) ^ (j + 1) * z (j + 1) ^ p ^ (N + 1 - 1 - (j + 1))) ∈
@@ -91,5 +97,5 @@ theorem solution
   refine S17A.main p hp hred N (fun j => z.coeff j) ?_ j hj
   have h := hz
   rw [WittVector.ghostComponent_apply, wittPolynomial_eq_sum_C_mul_X_pow, map_sum, hN] at h
-  simp only [map_mul, map_pow, MvPolynomial.aeval_C, MvPolynomial.aeval_X, map_natCast] at h
+  simp only [map_mul, map_pow, MvPolynomial.aeval_X, map_natCast] at h
   exact h

@@ -1,9 +1,13 @@
-import Mathlib.RingTheory.HopfAlgebra.TensorProduct
-import Mathlib.RingTheory.Bialgebra.Convolution
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.TensorProduct.Finite
-import Theorems.Thm_HopfAlgebra_finiteFlat_tensorProduct
-import P2M.Util
+module
+public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+public import Mathlib.RingTheory.Bialgebra.Convolution
+public import Mathlib.RingTheory.Flat.Basic
+public import Theorems.Thm_HopfAlgebra_finiteFlat_tensorProduct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_pi
 
 open scoped TensorProduct

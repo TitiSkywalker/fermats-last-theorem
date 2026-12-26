@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Projective_exists_ideal_forall_tmul_eq_zero_iff_map_eq_bot
 
 set_option autoImplicit false
@@ -53,7 +59,7 @@ theorem solution
     intro hzero
     have hx : x = p (g x) := by
       have := congrArg (fun f : M →ₗ[B] M => f x) hg
-      simpa using this.symm
+      exact this.symm
 
     have hgx : ((1 : A) ⊗ₜ[B] (g x) : A ⊗[B] (Fin n → B)) = 0 := by
       have hdecomp : g x = ∑ i : Fin n, (g x i) • (Pi.single i (1 : B) : Fin n → B) := by

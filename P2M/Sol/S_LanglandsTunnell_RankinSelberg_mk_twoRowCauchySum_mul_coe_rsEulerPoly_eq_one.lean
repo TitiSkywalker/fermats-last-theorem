@@ -1,8 +1,12 @@
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.IntervalCases
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_mk_twoRowCauchySum_mul_coe_rsEulerPoly_eq_one
 
 set_option autoImplicit false
@@ -31,7 +35,7 @@ private theorem coe_rsEulerPoly (a b e₁ e₂ e₃ : R) :
   simp only [LanglandsTunnell.RankinSelberg.rsEulerPoly, Polynomial.coe_add, Polynomial.coe_mul,
     Polynomial.coe_pow, Polynomial.coe_C,
     Polynomial.coe_X, Finset.sum_range_succ, Finset.sum_range_zero, pc]
-  simp only [map_neg, map_sub, map_add, map_mul, map_pow, map_one, map_ofNat]
+  simp only [map_neg, map_sub, map_mul, map_pow, map_one, map_ofNat]
   ring
 
 private theorem engine (a b e₁ e₂ e₃ : R) (t v : ℕ → R) (ht : ∀ m : ℕ, t (m + 2) = a * t (m + 1) - b * t m)
@@ -99,7 +103,7 @@ private theorem Q_add_six (ht : ∀ m : ℕ, t (m + 2) = a * t (m + 1) - b * t m
     ext j; simp only [Finset.mem_filter, Finset.mem_range]; omega
   have key := engine a b e₁ e₂ e₃ t (fun j => u (j + k₂) k₂) ht
     (fun j => by
-      simpa only [show j + 3 + k₂ = j + 3 + k₂ from rfl] using
+      simpa only using
         slice_rec e₁ e₂ e₃ h u hh hu0 hu k₂ j) m
   unfold Q
   rw [hfilter]
@@ -187,7 +191,7 @@ private theorem slice_even (k : ℕ) :
     show 3 + (k + 1) = k + 4 by omega,
     show 2 + (k + 1) = k + 3 by omega,
     show 1 + (k + 1) = k + 2 by omega,
-    show k + 1 + 1 = k + 2 by omega, show k + 1 + 1 + 1 = k + 3 by omega,
+    show k + 1 + 1 + 1 = k + 3 by omega,
     show 2 + (k + 2) = k + 4 by omega,
     show 1 + (k + 2) = k + 3 by omega,
     ht0, ht1, t2, t3, t4]
@@ -222,7 +226,6 @@ private theorem slice_odd (k : ℕ) :
     show 1 + (k + 2) = k + 3 by omega,
     show k + 2 + 1 + 1 = k + 4 by omega,
     show 1 + (k + 3) = k + 4 by omega,
-    show k + 3 + 1 + 1 = k + 5 by omega,
     ht0, ht1, t2, t3, t4, t5]
   rw [h7', h6', h5', h4', h3']
   ring
@@ -251,7 +254,7 @@ private theorem small_cases (n : ℕ) (hn1 : 1 ≤ n) (hn5 : n ≤ 5) :
       Nat.reduceAdd, hQ _ _ (by norm_num : (0 : ℕ) ≤ 6), hQ _ _ (by norm_num : (1 : ℕ) ≤ 6),
       hQ _ _ (by norm_num : (2 : ℕ) ≤ 6), hQ _ _ (by norm_num : (3 : ℕ) ≤ 6),
       hQ _ _ (by norm_num : (4 : ℕ) ≤ 6), hQ _ _ (by norm_num : (5 : ℕ) ≤ 6),
-      d, pc, hu0, hu, add_zero, zero_add, ht0, ht1, t2, t3, t4, t5, h5v, h4v, h3v, hh2, hh1, hh0] <;>
+      d, pc, hu0, hu, add_zero, ht0, ht1, t2, t3, t4, t5, h5v, h4v, h3v, hh2, hh1, hh0] <;>
     ring
 
 include ht0 ht1 ht hh0 hh1 hh2 hh hu0 hu in
@@ -307,7 +310,6 @@ theorem solution
     (u : ℕ → ℕ → R) (hu0 : ∀ k : ℕ, u k 0 = h k)
     (hu : ∀ k₁ k₂ : ℕ, u k₁ (k₂ + 1) = h k₁ * h (k₂ + 1) - h (k₁ + 1) * h k₂) :
     PowerSeries.mk (fun n : ℕ => ∑ k₂ ∈ Finset.range (n / 2 + 1), b ^ k₂ * t (n - 2 * k₂) * u (n - k₂) k₂) *
-        ↑(rsEulerPoly a b e₁ e₂ e₃) = (1 : PowerSeries R) := by
-  exact TwoRowCauchyProof.main_identity a b e₁ e₂ e₃ t ht0 ht1 ht h hh0 hh1 hh2 hh u hu0 hu
+        ↑(rsEulerPoly a b e₁ e₂ e₃) = (1 : PowerSeries R) := TwoRowCauchyProof.main_identity a b e₁ e₂ e₃ t ht0 ht1 ht h hh0 hh1 hh2 hh u hu0 hu
 
 end

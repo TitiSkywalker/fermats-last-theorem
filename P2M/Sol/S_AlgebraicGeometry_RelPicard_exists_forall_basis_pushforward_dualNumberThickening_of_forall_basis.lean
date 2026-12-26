@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_PicDualNumberDeformationClassSpec
-import Theorems.Thm_AlgebraicGeometry_RelPicard_existsUnique_eq_appLE_add_eps_mul_appLE_of_isAffineOpen
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_forall_exists_basis_map_eq_of_forall_isAffineOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_PicDualNumberDeformationClassSpec
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_existsUnique_eq_appLE_add_eps_mul_appLE_of_isAffineOpen
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_forall_exists_basis_map_eq_of_forall_isAffineOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_exists_forall_basis_pushforward_dualNumberThickening_of_forall_basis
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
 attribute [-simp] AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_hom_app_coe AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_inv_app_coe AlgebraicGeometry.RelPicard.BaseChange.restrict_P AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_snd AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_fst
@@ -42,7 +47,7 @@ theorem surjective_spec_fst : Surjective (Spec.map (CommRingCat.ofHom (TrivSqZer
   rw [← Scheme.Hom.comp_apply, ← Spec.map_comp]
   change PrimeSpectrum.comap _ x = x
   ext z
-  simp only [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap]
+  simp only [PrimeSpectrum.comap_asIdeal]
   change (TrivSqZeroExt.inl (TrivSqZeroExt.fst z) : DualNumber A) ∈ x.asIdeal ↔ z ∈ x.asIdeal
   have hnil : (TrivSqZeroExt.inr (TrivSqZeroExt.snd z) : DualNumber A) ∈ x.asIdeal := by
     apply x.isPrime.mem_of_pow_mem 2

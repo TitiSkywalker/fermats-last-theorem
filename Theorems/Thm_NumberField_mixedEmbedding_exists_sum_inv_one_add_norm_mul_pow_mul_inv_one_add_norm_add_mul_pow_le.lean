@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_NumberField_mixedEmbedding_exists_sum_inv_one_add_norm_mul_pow_mul_inv_one_add_norm_add_mul_pow_le
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_NumberField_mixedEmbedding_exists_sum_inv_one_add_norm_mul_pow_mul_inv_one_add_norm_add_mul_pow_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped NumberField Classical
 

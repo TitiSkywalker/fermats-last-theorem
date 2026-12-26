@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Theorems.Thm_AlgebraicCurve_CurveModel_ker_comap_eq_prod_ker_pow_ramificationIndex
-import Theorems.Thm_ModularCurve_XHDRModelAtP_fromSpecStalk_genericPoint_comp_eq_specMap_ffEquiv_degeneracyEmb_of_chartPin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ker_comap_eq_prod_ker_pow_ramificationIndex
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_fromSpecStalk_genericPoint_comp_eq_specMap_ffEquiv_degeneracyEmb_of_chartPin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_comap_curveChange_pi_ofPoint_genericFibre_eq_mul_prod_pow_of_restrictAlong_pointEquivPlace_eq
 
 set_option autoImplicit false
@@ -116,7 +119,7 @@ theorem restrictAlong_pointEquivPlace (z : {q : Spec (CommRingCat.of K) ⟶ M.C 
       φ (M'.ffEquiv.symm (algebraMap S' M'.C.functionField t))
     rw [algebraMap_stalkMap πM hξ x₀ t, hB]
     simp only [RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, Function.comp_apply, RingHom.coe_coe,
-      AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, RingEquiv.symm_apply_apply]
+      AlgHom.coe_toRingHom, RingEquiv.symm_apply_apply]
     try rfl
   set w : Place K L := M.pointEquivPlace z with hw
   have hwx : w = M.placeOfPoint x := rfl
@@ -416,7 +419,7 @@ theorem solution
     have := congrArg (· ≫ e₀ ≫ pullback.fst _ _) (h1 j)
     simp only [Category.assoc] at this
     rw [hπM₁] at this
-    simpa only [Category.assoc] using this
+    simpa only using this
   ·
 
     have hyP : graphOver (toBase p (ΓM M H) hj) (y.1 ≫ 𝔛.eeta ≫ pullback.fst _ _) (g := sa)

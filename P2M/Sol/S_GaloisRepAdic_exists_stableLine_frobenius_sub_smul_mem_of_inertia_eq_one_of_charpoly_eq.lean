@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-import Theorems.Thm_ModularCurve_exists_frobeniusAt_pow_mul_inertia_fixing_of_mem_decompositionSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
+public import Theorems.Thm_ModularCurve_exists_frobeniusAt_pow_mul_inertia_fixing_of_mem_decompositionSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_exists_stableLine_frobenius_sub_smul_mem_of_inertia_eq_one_of_charpoly_eq
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
@@ -49,14 +54,13 @@ lemma det_repr (b : Module.Basis (Fin 2) A V) (N : V →ₗ[A] V) (v w : V) :
     ext i k
     have h := congrFun (LinearMap.toMatrix_mulVec_repr b b N (![v, w] k)) i
     rw [Matrix.mul_apply]
-    simp only [Q, P, Matrix.of_apply]
+    simp only [Q, Matrix.of_apply]
     rw [← h]
     rfl
   have h1 : Q.det = LinearMap.det N * P.det := by
     rw [hQ, Matrix.det_mul, LinearMap.det_toMatrix]
   rw [Matrix.det_fin_two, Matrix.det_fin_two] at h1
-  simp only [Q, P, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one] at h1
+  simp only [Q, P, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one] at h1
   linear_combination h1
 
 variable [IsDomain A] [IsPrincipalIdealRing A]
@@ -75,7 +79,7 @@ theorem exists_basis [Module.Free A V] [Module.Finite A V] (hV : Module.finrank 
     (Matrix.charpoly_fin_two M).symm.trans hcp
   have htr : M 0 0 + M 1 1 = a := by
     have h := congrArg (fun p : A[X] => p.coeff 1) hpoly
-    simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_X_one, coeff_C,
+    simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_C,
       Matrix.trace_fin_two] at h
     simp at h
     linear_combination -h
@@ -91,15 +95,14 @@ theorem exists_basis [Module.Free A V] [Module.Finite A V] (hV : Module.finrank 
     rw [← LinearMap.det_toMatrix e, map_sub, map_smul, LinearMap.toMatrix_id, ← hM,
       Matrix.det_fin_two]
     simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply_eq, Matrix.one_apply_ne,
-      ne_eq, zero_ne_one, one_ne_zero, not_false_eq_true, smul_eq_mul, mul_one, mul_zero,
-      sub_zero]
+      ne_eq, zero_ne_one, one_ne_zero, not_false_eq_true, smul_eq_mul, mul_one, sub_zero]
     linear_combination hdet - α * htr + hα
 
   have hCH0 := LinearMap.aeval_self_charpoly F
   rw [hchar] at hCH0
   have hCHv : ∀ v, F (F v) - a • F v + d • v = 0 := fun v => by
     have h := congrArg (fun g : Module.End A V => g v) hCH0
-    simpa [Module.algebraMap_end_apply, pow_two] using h
+    simpa [pow_two] using h
   have hCH : ∀ v, F (N v) = (a - α) • N v := fun v => by
     rw [hN, map_sub, map_smul, ← sub_eq_zero]
     have h1 := hCHv v
@@ -229,7 +232,7 @@ lemma decompositionStable_of_frobeniusStable (ρ : GaloisRepAdic A) {q : ℕ} (h
       add_sub_cancel]
   have h1 : ∀ m : ℕ, (ρ.ρ φ ^ m) v ∈ A ∙ b 0 := fun m => by
     induction m with
-    | zero => simpa using hv
+    | zero => exact hv
     | succ m ih => rw [pow_succ', Module.End.mul_apply]; exact hstab _ ih
   have h2 : (ρ.ρ φ ^ k) (ρ.ρ g v - v) ∈
       (IsLocalRing.maximalIdeal A ^ n) • (⊤ : Submodule A ρ.V) := by

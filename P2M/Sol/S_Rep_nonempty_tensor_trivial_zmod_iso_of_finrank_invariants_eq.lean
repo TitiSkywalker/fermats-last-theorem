@@ -1,9 +1,13 @@
-import Mathlib
-import Theorems.Thm_Rep_exists_hom_injective_finiteIndex_of_finrank_invariants_eq
-import Theorems.Thm_Rep_nonempty_tensor_trivial_zmod_iso_of_injective_of_finiteIndex
-import Theorems.Thm_Rep_eq_of_additive_of_forall_nonempty_res_iso
-import Theorems.Thm_Rep_finrank_hom_eq_add_of_shortExact_of_card_coprime
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Rep_exists_hom_injective_finiteIndex_of_finrank_invariants_eq
+public import Theorems.Thm_Rep_nonempty_tensor_trivial_zmod_iso_of_injective_of_finiteIndex
+public import Theorems.Thm_Rep_eq_of_additive_of_forall_nonempty_res_iso
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_nonempty_tensor_trivial_zmod_iso_of_finrank_invariants_eq
 
 set_option autoImplicit false
@@ -514,7 +518,7 @@ lemma finrank_H0_res_res {V : Type} [AddCommGroup V] (ρ : Representation ℤ G 
   have hinv : (Rep.res H'.subtype (Rep.res H.subtype (Rep.of ρ))).ρ.invariants =
       (Rep.res (H'.map H.subtype).subtype (Rep.of ρ)).ρ.invariants := by
     ext v
-    simp only [Representation.mem_invariants]
+    simp only
     constructor
     · rintro hv ⟨_, ⟨h', hh', rfl⟩⟩
       exact hv ⟨h', hh'⟩

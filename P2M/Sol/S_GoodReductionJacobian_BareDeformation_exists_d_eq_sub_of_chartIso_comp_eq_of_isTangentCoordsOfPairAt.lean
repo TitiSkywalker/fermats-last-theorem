@@ -1,25 +1,29 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_GoodReductionJacobian_IsRegluingBy
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
-import Definitions.Def_Algebra_PointDerivations
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_GoodReductionJacobian_IsRegluingBy
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
+public import Definitions.Def_Algebra_PointDerivations
 
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_isTangentCoordsOfPairAt
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_comp_of_flat
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_add_eq_add_of_specMap_comp_eq
-import Theorems.Thm_AlgebraicGeometry_specMap_comp_fromSpec_eq_specMap_comp_of_morphismRestrict_comp_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_map_restrictAlgHom_eq_presheaf_map_of_tmul_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_ringEquiv_tensor_sections_baseChange_inter
-import P2M.Util
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_isTangentCoordsOfPairAt
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_comp_of_flat
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_add_eq_add_of_specMap_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_specMap_comp_fromSpec_eq_specMap_comp_of_morphismRestrict_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_map_restrictAlgHom_eq_presheaf_map_of_tmul_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_ringEquiv_tensor_sections_baseChange_inter
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_exists_d_eq_sub_of_chartIso_comp_eq_of_isTangentCoordsOfPairAt
 
 set_option autoImplicit false
@@ -78,7 +82,7 @@ theorem exists_algHom_specMap_eq {B C : Type u} [CommRing B] [CommRing C] [Algeb
     rwa [Spec.preimage_map, Spec.preimage_map] at h2
   refine ⟨{ toRingHom := (Spec.preimage θ).hom, commutes' := fun b => ?_ }, ?_⟩
   · have := congrArg (fun φ : CommRingCat.of B ⟶ CommRingCat.of C => φ.hom b) hcomm
-    simpa using this
+    exact this
   · show Spec.map (CommRingCat.ofHom (Spec.preimage θ).hom) = θ
     rw [CommRingCat.ofHom_hom, hφ]
 
@@ -356,7 +360,7 @@ theorem solution
     ((haff s).isoSpec.inv ≫ (τ s).hom ≫ (𝒰.inter s).ι) ((haff s).isoSpec.inv ≫ (τ' s).hom ≫ (𝒰.inter s).ι) (vA 0) (vA 1)
     hvT'B (hvAB 1) hA₀ hT hcomm' cs cs' _ _ hcs hcs' (hcor 0) (hcor 1)
   have hsq' := congrArg (fun f => f a ξ) hsq
-  simp only [Pi.add_apply, LinearMap.add_apply, LinearMap.comp_apply, AlgHom.toLinearMap_apply] at hsq'
+  simp only [Pi.add_apply, LinearMap.add_apply, AlgHom.toLinearMap_apply] at hsq'
 
   have hbres : ∀ (t : 𝒰.Idx 0) (i : 𝒰.ι) (e : t.1 0 = i) (ht : (UkS D₀ 𝒰).inter s ≤ (UkS D₀ 𝒰).inter t)
       (ht' : 𝒰.inter s ≤ 𝒰.inter t) (hi : 𝒰.inter s ≤ 𝒰.U i),

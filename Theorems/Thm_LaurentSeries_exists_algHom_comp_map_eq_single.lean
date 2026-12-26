@@ -1,7 +1,12 @@
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
-import P2M.Sol.S_LaurentSeries_exists_algHom_comp_map_eq_single
+module
+public import Mathlib.RingTheory.LaurentSeries
+public import P2M.Util
+public import P2M.Sol.S_LaurentSeries_exists_algHom_comp_map_eq_single
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open HahnSeries
 theorem LaurentSeries.exists_algHom_comp_map_eq_single {K F : Type*} [Field K] [IsAlgClosed K] [CharZero K]

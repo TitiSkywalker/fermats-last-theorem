@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LambdaSeries
-import Definitions.Def_ModularCurve_LambdaModularPolynomialData
-import Definitions.Def_ModularCurve_KroneckerTransport
-import P2M.Util
-import P2M.Sol.S_ModularCurve_laurentMap_evalAtLambdaInt_kroneckerRemainder_eval_X_pow
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LambdaSeries
+public import Definitions.Def_ModularCurve_LambdaModularPolynomialData
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_laurentMap_evalAtLambdaInt_kroneckerRemainder_eval_X_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option synthInstance.maxHeartbeats 400000
 set_option autoImplicit false
 

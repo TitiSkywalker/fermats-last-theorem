@@ -1,7 +1,12 @@
-import Mathlib.NumberTheory.NumberField.AdeleRing
-import Definitions.Def_AutomorphicForm_SiegelReduction
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.AdeleRing
+public import Definitions.Def_AutomorphicForm_SiegelReduction
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdeleRing_exists_finset_forall_mem_and_card_le_mul_prod_pow_of_isCompact
 
 set_option autoImplicit false

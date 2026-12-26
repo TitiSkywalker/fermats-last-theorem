@@ -1,10 +1,16 @@
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_BruhatTits_mem_typePreserving_iff_even_padicValRat_nrd
+module
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_BruhatTits_mem_typePreserving_iff_even_padicValRat_nrd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq LocalGL2.swapUnit_val
 
 set_option autoImplicit false

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_MvFormalGroup_exists_cartierDual_derivation_pow_eq_sum_hasseWitt_smul
-import Theorems.Thm_MvFormalGroup_isCocomm_of_comul_eq_adicEval_toPowerSeries
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_MvFormalGroup_exists_cartierDual_derivation_pow_eq_sum_hasseWitt_smul
+public import Theorems.Thm_MvFormalGroup_isCocomm_of_comul_eq_adicEval_toPowerSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_isNilpotent_hasseWittMatrix_nthSeries_of_isLocalRing_cartierDual
 
 set_option autoImplicit false
@@ -26,7 +31,7 @@ private theorem sum_smul_pow_prime_pow
     ∀ (n : ℕ) (c : Fin d → ZMod p), (∑ i, c i • D i) ^ (p ^ n) = ∑ k, (A ^ n).mulVec c k • D k := by
   intro n
   induction n with
-  | zero => intro c; simp [Matrix.one_mulVec]
+  | zero => intro c; simp
   | succ n ih =>
     intro c
     rw [pow_succ, pow_mul, ih, ← frobenius_def (R := Dl) (p := p), map_sum]
@@ -119,7 +124,7 @@ theorem solution
     funext j
     have h := congrArg (fun φ : CartierDual (ZMod p) (ZMod p ⊗[𝓞] R) =>
       CartierDual.toDual (ZMod p) (ZMod p ⊗[𝓞] R) φ ((1 : ZMod p) ⊗ₜ[𝓞] π (X j))) (hzero c)
-    simp only [map_sum, map_smul, map_zero, LinearMap.sum_apply, LinearMap.smul_apply, LinearMap.zero_apply,
+    simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, LinearMap.zero_apply,
       CartierDual.toDual_apply, hD1, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
       Finset.mem_univ, if_true] at h
     exact h

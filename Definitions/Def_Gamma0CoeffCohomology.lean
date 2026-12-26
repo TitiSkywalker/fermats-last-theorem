@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace HeckeEis
 
@@ -47,7 +53,7 @@ def coeffCoboundaries (ρ : Representation K G V) : Submodule K (G → V) :=
 
 theorem mem_coeffCoboundaries_iff (ρ : Representation K G V) (z : G → V) :
     z ∈ coeffCoboundaries ρ ↔ ∃ v : V, (fun g => ρ g v - v) = z := by
-  simp [coeffCoboundaries, LinearMap.mem_range]
+  simp [coeffCoboundaries]
   constructor
   · rintro ⟨v, hv⟩
     exact ⟨v, by rw [← hv]; rfl⟩
@@ -95,7 +101,7 @@ theorem coeffCoboundaries_le_coeffParabolicCocycles (ρ : Representation K Γ V)
   intro z hz
   refine ⟨coeffCoboundaries_le_coeffCocycles ρ hz, fun γ _ => ?_⟩
   obtain ⟨v, rfl⟩ := hz
-  exact ⟨v, by simp [coeffCoboundaryMap]⟩
+  exact ⟨v, by simp⟩
 
 def coeffH1par (ρ : Representation K Γ V) : Type _ :=
   ↥(coeffParabolicCocycles ρ) ⧸ (coeffCoboundaries ρ).comap (coeffParabolicCocycles ρ).subtype

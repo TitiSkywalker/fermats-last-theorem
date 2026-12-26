@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_PrimCosetReps
-import Theorems.Thm_ModularCurve_qExpansion_cosetTranslate_eq_cosetSubst
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_E4_cube_div_discriminant_coset_eq_zero
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import Theorems.Thm_ModularCurve_laurent_qParam_coeff_unique
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_PrimCosetReps
+public import Theorems.Thm_ModularCurve_qExpansion_cosetTranslate_eq_cosetSubst
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_E4_cube_div_discriminant_coset_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ModularPolynomialData_exists_isPrimitiveRoot_forall_isRoot_cosetConj_complex
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -55,7 +58,7 @@ theorem qExpansion_finset_prod {h : ℝ} {ι : Type*} (s : Finset ι) (f : ι �
     An h (∏ l ∈ s, f l) ∧ qExpansion h (∏ l ∈ s, f l) = ∏ l ∈ s, qExpansion h (f l) := by
   classical
   induction s using Finset.induction_on with
-  | empty => exact ⟨by simpa using h1, by simp [UpperHalfPlane.qExpansion_one]⟩
+  | empty => exact ⟨h1, by simp [UpperHalfPlane.qExpansion_one]⟩
   | insert a s ha ih =>
     obtain ⟨hA, hq⟩ := ih (fun l hl => hs l (Finset.mem_insert_of_mem hl))
     have hfa : An h (f a) := hs a (Finset.mem_insert_self a s)
@@ -65,14 +68,14 @@ theorem qExpansion_finset_prod {h : ℝ} {ι : Type*} (s : Finset ι) (f : ι �
 theorem qExpansion_pow' {h : ℝ} (f : ℍ → ℂ) (hf : An h f) (h1 : An h (1 : ℍ → ℂ)) (p : ℕ) :
     An h (f ^ p) ∧ qExpansion h (f ^ p) = qExpansion h f ^ p := by
   have := qExpansion_finset_prod (Finset.range p) (fun _ => f) (fun _ _ => hf) h1
-  simpa [Finset.prod_const, Finset.card_range] using this
+  simpa [Finset.card_range] using this
 
 theorem qExpansion_finset_sum_smul {h : ℝ} {ι : Type*} (s : Finset ι) (c : ι → ℂ) (f : ι → ℍ → ℂ)
     (hs : ∀ l ∈ s, An h (f l)) (h0 : An h (0 : ℍ → ℂ)) :
     An h (∑ l ∈ s, c l • f l) ∧ qExpansion h (∑ l ∈ s, c l • f l) = ∑ l ∈ s, c l • qExpansion h (f l) := by
   classical
   induction s using Finset.induction_on with
-  | empty => exact ⟨by simpa using h0, by simp [UpperHalfPlane.qExpansion_zero]⟩
+  | empty => exact ⟨h0, by simp [UpperHalfPlane.qExpansion_zero]⟩
   | insert a s ha ih =>
     obtain ⟨hA, hq⟩ := ih (fun l hl => hs l (Finset.mem_insert_of_mem hl))
     have hfa : An h (c a • f a) := (hs a (Finset.mem_insert_self a s)).smul (c a)
@@ -186,7 +189,7 @@ theorem solution
   rw [mem_primCosetReps hN] at ht'
   obtain ⟨had, hbd, hgcd⟩ := ht'
   have ha : 0 < a := Nat.pos_of_ne_zero (by rintro rfl; exact hN (by simpa using had.symm))
-  have hd : 0 < d := Nat.pos_of_ne_zero (by rintro rfl; exact hN (by simpa using had.symm))
+  have hd : 0 < d := Nat.pos_of_ne_zero (by rintro rfl; exact hN (had.symm))
   haveI : NeZero a := ⟨ha.ne'⟩
   rw [cosetConj_eq, Polynomial.IsRoot]
 
@@ -272,7 +275,7 @@ theorem solution
           ((ModularForm.E₄ : ℍ → ℂ) (cosetPt a b d ha hd τ) ^ 3 / ModularForm.discriminant (cosetPt a b d ha hd τ)) ^ p.1) := by
       intro p hp
       obtain ⟨hi, hk⟩ := hidx p hp
-      simp only [hmono, Pi.smul_apply, Pi.mul_apply, Pi.pow_apply, smul_eq_mul, hG₁, hG₂, hF₁, hF₂]
+      simp only [hmono, Pi.smul_apply, Pi.mul_apply, Pi.pow_apply, smul_eq_mul, hG₁, hG₂, hF₂]
       rw [show ModularForm.discriminant τ ^ m * ModularForm.discriminant (cosetPt a b d ha hd τ) ^ n *
             (c p.1 p.2 * ((ModularForm.E₄ : ℍ → ℂ) τ ^ 3 / ModularForm.discriminant τ) ^ p.2 *
               ((ModularForm.E₄ : ℍ → ℂ) (cosetPt a b d ha hd τ) ^ 3 / ModularForm.discriminant (cosetPt a b d ha hd τ)) ^ p.1)

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Bialgebra_exists_bialgHom_coe_eq_of_comp_convMul
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem L3b_conv_includeLeft_includeRight (R : Type u) [CommRing R] (C : Type u)
       AlgHom.id R (C ⊗[R] C) := by
     apply Algebra.TensorProduct.ext'
     intro a b
-    simp [tmul_mul_tmul]
+    simp
   rw [← AlgHom.comp_assoc, h, AlgHom.id_comp]
 
 open Algebra.TensorProduct in
@@ -35,9 +41,9 @@ theorem solution
 
   have hcounit : (Bialgebra.counitAlgHom R B).comp ψ = Bialgebra.counitAlgHom R H := by
     have h := congrArg WithConv.ofConv (hone R)
-    simp only [WithConv.ofConv_toConv] at h
+    simp only at h
     rw [AlgHom.convOne_def, AlgHom.convOne_def] at h
-    simp only [WithConv.ofConv_toConv, Algebra.ofId_self, AlgHom.id_comp] at h
+    simp only [Algebra.ofId_self, AlgHom.id_comp] at h
     exact h
 
   have hcomul : (map ψ ψ).comp (Bialgebra.comulAlgHom R H) = (Bialgebra.comulAlgHom R B).comp ψ := by

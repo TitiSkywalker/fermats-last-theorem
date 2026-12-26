@@ -1,9 +1,14 @@
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Theorems.Thm_ModularForm_heckeU_add_slash_slash_eq_self_of_mem_GammaH
-import Theorems.Thm_ModularForm_mdifferentiable_heckeU
-import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
-import Theorems.Thm_CuspFormClass_isZeroAt_slash_slash_heckeDiagMatrix_of_mem_Gamma0
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Theorems.Thm_ModularForm_heckeU_add_slash_slash_eq_self_of_mem_GammaH
+public import Theorems.Thm_ModularForm_mdifferentiable_heckeU
+public import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
+public import Theorems.Thm_CuspFormClass_isZeroAt_slash_slash_heckeDiagMatrix_of_mem_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_stableT
 
 set_option autoImplicit false

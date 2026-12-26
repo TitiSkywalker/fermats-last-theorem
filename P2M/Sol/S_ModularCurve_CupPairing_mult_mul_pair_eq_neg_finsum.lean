@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CupPairing
-import Theorems.Thm_ModularGroup_exists_apply_eq_sub_of_apply_neg_eq
-import Theorems.Thm_ModularCurve_CupPairing_pair_eq_cuspSum_div_of_isPrimitive
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CupPairing
+public import Theorems.Thm_ModularGroup_exists_apply_eq_sub_of_apply_neg_eq
+public import Theorems.Thm_ModularCurve_CupPairing_pair_eq_cuspSum_div_of_isPrimitive
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CupPairing_mult_mul_pair_eq_neg_finsum
 
 set_option autoImplicit false
@@ -170,7 +175,7 @@ theorem Qa_mul_sub (γ : Γ) (g : SL(2, ℤ))
     have h2 := P.hQ (h * γ)
     unfold cc at h1 h2
     rw [hFx, d_mul y a b hay hby] at h2
-    nlinarith [h1, h2]
+    linarith [h1, h2]
   have := eq_apply_one_of_S_U (fun h => P.Qa (h * γ) - P.Qa h - x (Additive.ofMul γ) * a h)
     (fun h => by simp only [mul_assoc, P.hQa, ha])
     (fun h => by

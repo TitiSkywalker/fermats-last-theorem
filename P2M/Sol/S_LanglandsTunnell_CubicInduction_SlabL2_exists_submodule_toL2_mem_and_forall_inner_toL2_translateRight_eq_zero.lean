@@ -1,10 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_translateRight_mem_cuspFunctions_norm_toL2_eq_and_continuous
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_and_isCompact_setOf_forall_componentAt3_finEmbedN_mem
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_translateRight_mem_cuspFunctions_norm_toL2_eq_and_continuous
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_and_isCompact_setOf_forall_componentAt3_finEmbedN_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_SlabL2_exists_submodule_toL2_mem_and_forall_inner_toL2_translateRight_eq_zero
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one AutomorphicForm.finIdeleExponentAt_one AutomorphicForm.classRepFinIdele_one AutomorphicForm.productionPinsGeneralOf_D AutomorphicForm.productionPinsGeneral_D AutomorphicForm.productionPinsGeneralOf_μ AutomorphicForm.productionPinsGeneralOf_U AutomorphicForm.productionPinsCompact_ν AutomorphicForm.productionPinsCompact_U AutomorphicForm.productionPinsCompact_D AutomorphicForm.productionPinsCompact_nS AutomorphicForm.productionPinsCompact_gen AutomorphicForm.productionPinsCompact_Z AutomorphicForm.productionPinsCompact_mS AutomorphicForm.productionPinsCompact_μ AutomorphicForm.productionPins_nS AutomorphicForm.productionPins_mS AutomorphicForm.productionPins_ν AutomorphicForm.productionPins_Z AutomorphicForm.productionPins_U AutomorphicForm.productionPins_μ AutomorphicForm.productionPins_gen AutomorphicForm.productionPins_D AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one FLT.SmoothVectors.RightTranslationFn.toFun_smul FLT.SmoothVectors.RightTranslationFn.mk_toFun FLT.SmoothVectors.RightTranslationFn.toFun_mk FLT.SmoothVectors.mem_smoothVectors_iff AutomorphicForm.HeckeEigensystem.ofRawCentral_toRawCentral AutomorphicForm.HeckeEigensystem.toRawCentral_ofRawCentral AutomorphicForm.HeckeEigensystem.ofRawCentral_a AutomorphicForm.HeckeEigensystem.ofRawCentral_b AutomorphicForm.HeckeEigensystem.toRawCentral_level AutomorphicForm.HeckeEigensystem.toRawCentral_a AutomorphicForm.HeckeEigensystem.ofRawCentral_level AutomorphicForm.HeckeEigensystem.toRawCentral_b
@@ -90,7 +93,7 @@ theorem mapMatrix_arch_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing �
 theorem mapMatrix_fin_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix (archMat3 g) = 1 := by
   ext i j
-  simp [archMat3, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply]
+  simp [archMat3, Matrix.map_apply, AdelicLevel.adeleFin_apply]
 
 theorem archMat3_one : archMat3 1 = 1 :=
   matrixAdele_ext (Fin 3) (𝓞 ℚ) ℚ (by rw [mapMatrix_arch_archMat3, map_one])
@@ -185,8 +188,7 @@ theorem continuous_unitOf (hTloc : T ⊆ {m | (Matrix.of m).det ≠ 0}) : Contin
   have hof : Continuous fun x : T => Matrix.of x.1 := continuous_subtype_val
   have hinv : Continuous fun x : T => (Matrix.of x.1)⁻¹ := by
     refine continuous_iff_continuousAt.mpr fun x => ?_
-    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := by
-      simpa using NormedRing.inverse_continuousAt (hdet x).unit
+    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := NormedRing.inverse_continuousAt (hdet x).unit
     exact (continuousAt_matrix_inv (Matrix.of x.1) hc).comp (f := fun x : T => Matrix.of x.1) hof.continuousAt
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · exact hof
@@ -399,7 +401,7 @@ theorem main :
     intro y
     have hpt : (fun x => ‖f x y‖) = fun x => ‖φ y‖ * (‖translateRight y G x‖ * ‖F' x‖) := by
       funext x
-      simp only [hf, translateRight_apply, norm_mul, map_mul, RCLike.norm_conj]
+      simp only [hf, translateRight_apply, norm_mul, RCLike.norm_conj]
       ring
     rw [hpt, integral_const_mul]
     refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
@@ -411,7 +413,7 @@ theorem main :
     refine ⟨ae_of_all _ fun y => hsec y, ?_⟩
     have hsm : AEStronglyMeasurable (fun y => ∫ x, ‖Function.uncurry f (x, y)‖ ∂ν) μG := by
       have := (h1f.norm.prod_swap (μ := μG) (ν := ν)).integral_prod_right'
-      simpa using this
+      exact this
     refine Integrable.mono' (hφi.norm.mul_const (‖u₀‖ * ‖uF‖)) hsm (ae_of_all _ fun y => ?_)
     have hnn : 0 ≤ ∫ x, ‖Function.uncurry f (x, y)‖ ∂ν := integral_nonneg fun _ => norm_nonneg _
     rw [Real.norm_of_nonneg hnn]
@@ -421,7 +423,7 @@ theorem main :
       ∫ x, ∫ y, f x y ∂μG ∂ν := by
     rw [huF, inner_toL2_eq_integral ω a b Φ₀ hφG hF']
     refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-    simp only [smoothingOperator_apply, hf]
+    simp only [smoothingOperator_apply]
     rw [← integral_conj, ← integral_mul_const]
   have hswap : ∫ x, ∫ y, f x y ∂μG ∂ν = ∫ y, ∫ x, f x y ∂ν ∂μG := integral_integral_swap hInt
   have hinner : ∀ y, ∫ x, f x y ∂ν = conj (φ y) * ⟪U y, uF⟫_ℂ := by
@@ -538,10 +540,10 @@ theorem continuous_upperUnipotent3 :
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_pi_iff.2 fun i => continuous_pi_iff.2 fun j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [upperUnipotent3, Matrix.of_apply] <;> fun_prop
+      simp [Matrix.of_apply] <;> fun_prop
   · refine continuous_pi_iff.2 fun i => continuous_pi_iff.2 fun j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [upperUnipotent3, Matrix.of_apply] <;> fun_prop
+      simp [upperUnipotent3] <;> fun_prop
 
 theorem continuous_theta21 (g : G3) : Continuous (theta21 g) := by
   have h : Continuous fun p : 𝔸ℚ × 𝔸ℚ => (radicalP21 ![p.1, p.2] : G3) := by

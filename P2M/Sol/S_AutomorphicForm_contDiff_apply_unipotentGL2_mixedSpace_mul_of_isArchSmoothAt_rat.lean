@@ -1,10 +1,15 @@
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_contDiff_apply_unipotentGL2_mixedSpace_mul_of_isArchSmoothAt_rat
 
 set_option autoImplicit false
@@ -26,7 +31,7 @@ theorem mapMatrix_unipotentGL2 {A B : Type*} [CommRing A] [CommRing B] (f : A �
       = ((unipotentGL2 (f x) : GL (Fin 2) B) : Matrix (Fin 2) (Fin 2) B) := by
   rw [unipotentGL2_coe, unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [RingHom.mapMatrix_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem coe_glFin (x : AdelicGL2 (𝓞 F) F) :
     ((glFin (𝓞 F) F x : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F)) : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F))
@@ -114,7 +119,7 @@ theorem solution
     rw [hP]
     refine contDiff_pi.2 fun i => contDiff_pi.2 fun j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe] <;> fun_prop
+      simp [Matrix.mul_apply, Fin.sum_univ_two] <;> fun_prop
   have hTsmooth : ContDiff ℝ (⊤ : ℕ∞) (fun z : mixedEmbedding.mixedSpace ℚ => z.1 ⟨w, hw⟩) := by fun_prop
 
   obtain ⟨k, hk⟩ : ∃ k : mixedEmbedding.mixedSpace ℚ → GL (Fin 2) w.Completion,

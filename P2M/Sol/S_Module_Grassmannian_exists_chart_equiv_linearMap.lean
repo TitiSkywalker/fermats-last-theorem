@@ -1,5 +1,12 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+import all Mathlib.RingTheory.Grassmannian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Grassmannian_exists_chart_equiv_linearMap
 
 open scoped TensorProduct
@@ -169,7 +176,7 @@ lemma map_ofHomX_toSubmodule (ψ : HomX R x A) :
     rw [quotEquiv_mkQ, LinearMap.liftBaseChange_tmul, one_smul]
     ext i
     simp only [TensorProduct.piScalarRight_apply, TensorProduct.piScalarRightHom_tmul, Pi.smul_apply,
-      pushHomX_apply, smul_eq_mul, Algebra.smul_def, RingHom.algebraMap_toAlgebra, mul_comm]
+      pushHomX_apply, smul_eq_mul, Algebra.smul_def, mul_comm]
     rfl
   rw [← hT, LinearEquiv.ker_comp]
 

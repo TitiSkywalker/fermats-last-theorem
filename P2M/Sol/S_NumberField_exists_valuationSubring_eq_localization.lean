@@ -1,12 +1,14 @@
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.Algebra.Lie.OfAssociative
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_valuationSubring_eq_localization
 
 open scoped NumberField
@@ -51,7 +53,7 @@ theorem comap_ne_bot (K : IntermediateField ℚ ℚ̄) [NumberField K] :
   intro h
   have hmem : ((n : ℤ) : 𝓞 K) ∈ Qt.comap (algebraMap (𝓞 K) (𝓞 ℚ̄)) := by
     rw [Ideal.mem_comap, map_intCast]
-    simpa using hn
+    exact hn
   rw [h, Ideal.mem_bot] at hmem
   exact hn0 (by exact_mod_cast hmem)
 

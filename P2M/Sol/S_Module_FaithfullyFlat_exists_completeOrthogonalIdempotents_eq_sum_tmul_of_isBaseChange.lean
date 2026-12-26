@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_FormallyUnramified_nonempty_ringHom_int
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_FormallyUnramified_nonempty_ringHom_int
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_FaithfullyFlat_exists_completeOrthogonalIdempotents_eq_sum_tmul_of_isBaseChange
 
 set_option autoImplicit false
@@ -225,7 +230,7 @@ private theorem main (faithful : Module.FaithfullyFlat ℤ A)
           refine Finset.sum_congr rfl fun m _ => ?_
           simp only [E, Finset.sum_mul, Algebra.TensorProduct.tmul_mul_tmul, mul_one, mul_comm (d _) (f _)]
       _ = ∑ m, ∑ i, (n (k - m - i) * d i) ⊗ₜ[ℤ] d (i + m) := by
-          simp only [hcoef', sub_sub]
+          simp only [hcoef']
       _ = ∑ i, ∑ m, (n (k - m - i) * d i) ⊗ₜ[ℤ] d (i + m) := Finset.sum_comm
       _ = ∑ i, ∑ j, (n (k - j) * d i) ⊗ₜ[ℤ] d j := by
           refine Finset.sum_congr rfl fun i _ => ?_

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_GenuineDescent_map_beta_unitIdelesTrivialOn_placesOverPrimes_le
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem solution
       have h' : (algebraMap (𝓞 E) (𝓞 F)) ((q : ℕ) : 𝓞 E) ∈ w.asIdeal := by rw [this]; exact h
       simpa [Ideal.mem_comap] using h'
     · intro h
-      have h' : (algebraMap (𝓞 E) (𝓞 F)) ((q : ℕ) : 𝓞 E) ∈ w.asIdeal := by simpa [Ideal.mem_comap] using h
+      have h' : (algebraMap (𝓞 E) (𝓞 F)) ((q : ℕ) : 𝓞 E) ∈ w.asIdeal := by simpa using h
       rw [this] at h'; exact h'
   rw [mem_unitIdelesTrivialOn_iff]
   refine ⟨fun w hw => ?_, ?_, fun w hw => ?_⟩

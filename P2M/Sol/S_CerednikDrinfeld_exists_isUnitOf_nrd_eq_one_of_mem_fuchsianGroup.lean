@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_det_eq_nrd_of_injective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_det_eq_nrd_of_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_isUnitOf_nrd_eq_one_of_mem_fuchsianGroup
 
 set_option autoImplicit false
@@ -17,7 +22,7 @@ theorem isUnitOf_of_mem_unitGroup {a b : ℚ} (R : Submodule ℤ ℍ[ℚ, a, b])
     (w : (ℍ[ℚ, a, b])ˣ) (hw : w ∈ unitGroup R) : IsUnitOf R (w : ℍ[ℚ, a, b]) := by
   induction hw using Subgroup.closure_induction with
   | mem u hu => exact hu
-  | one => exact ⟨by simpa using hR.one_mem, 1, hR.one_mem, by simp, by simp⟩
+  | one => exact ⟨hR.one_mem, 1, hR.one_mem, by simp, by simp⟩
   | mul u v _ _ hu hv =>
     obtain ⟨hu1, u', hu', huu', hu'u⟩ := hu
     obtain ⟨hv1, v', hv', hvv', hv'v⟩ := hv

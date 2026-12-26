@@ -1,12 +1,17 @@
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_UVCrossingModel
+module
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_UVCrossingModel
 
-import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_two_le_ringKrullDim
-import Theorems.Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
-import P2M.Util
+public import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
+public import Theorems.Thm_ModularCurve_UVCrossingModel_two_le_ringKrullDim
+public import Theorems.Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_isNoetherianRing_stalk_and_two_le_ringKrullDim_and_exists_eq_mul_pow_of_isPullback_of_ringEquiv_adicCompletion_stalk
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -74,9 +79,9 @@ theorem solution
 
   have hg : g₁.base (π.base x) = x₀ := by
     have h := congrArg (fun k : X ⟶ X₀ => k.base x) he₁'
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
+    simp only [Scheme.Hom.comp_base] at h
     rw [← hx₀, hπdef]
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app]
+    simp only [TopCat.comp_app]
     exact h
 
   haveI : LocallyOfFinitePresentation f₁ :=
@@ -132,7 +137,7 @@ theorem solution
         (maximalIdeal ↑(X₀.presheaf.stalk (g₁.base (π.base x)))) := by
       refine ⟨?_⟩
       have hcm : Ideal.comap ψ (maximalIdeal _) = maximalIdeal _ :=
-        ((IsLocalRing.local_hom_TFAE ψ).out 0 4).mp (by simp only [ψ]; infer_instance)
+        ((IsLocalRing.local_hom_TFAE ψ).out 0 4).mp (by simp only; infer_instance)
       change _ = Ideal.comap ψ _
       exact hcm.symm
     have hh := Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown

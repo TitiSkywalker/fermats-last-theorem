@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverH1BaseChange
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverH1BaseChange
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_isFrameOn_pullback_stage_of_map_eq_smul
 
 set_option autoImplicit false
@@ -45,7 +49,7 @@ theorem pullbackComp_hom_app_app_pullbackLocalSection (f : X ⟶ Y) (g : Y ⟶ Z
   rw [Scheme.Modules.conjugateEquiv_pullbackComp_inv] at h
 
   have h' := congrArg (fun k => Scheme.Modules.Hom.app k U s) h
-  simp only [Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply, Adjunction.comp_unit_app,
+  simp only [CategoryTheory.comp_apply, Adjunction.comp_unit_app,
     Scheme.Modules.pushforward_map_app, Functor.comp_obj,
     Scheme.Modules.pushforwardComp_hom_app_app, Scheme.Modules.Hom.id_app, CategoryTheory.id_apply] at h'
   have key : Scheme.Modules.pullbackLocalSection f (Scheme.Modules.pullbackLocalSection g s) =
@@ -56,7 +60,7 @@ theorem pullbackComp_hom_app_app_pullbackLocalSection (f : X ⟶ Y) (g : Y ⟶ Z
   rw [key]
   have h2 := congrArg (fun k => Scheme.Modules.Hom.app k ((f ≫ g) ⁻¹ᵁ U) (Scheme.Modules.pullbackLocalSection (f ≫ g) s))
     ((Scheme.Modules.pullbackComp f g).inv_hom_id_app L)
-  simp only [Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply, Scheme.Modules.Hom.id_app,
+  simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.id_app,
     CategoryTheory.id_apply] at h2
   exact h2
 

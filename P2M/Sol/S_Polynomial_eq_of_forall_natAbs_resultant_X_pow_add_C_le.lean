@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Polynomial_eq_of_forall_sum_roots_pow_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Polynomial_eq_of_forall_sum_roots_pow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_eq_of_forall_natAbs_resultant_X_pow_add_C_le
 
 set_option autoImplicit false

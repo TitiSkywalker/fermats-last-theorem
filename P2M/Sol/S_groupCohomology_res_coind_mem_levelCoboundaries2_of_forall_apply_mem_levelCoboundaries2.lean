@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Theorems.Thm_Rep_exists_res_coind_linearEquiv_coind_comap
-import Theorems.Thm_groupCohomology_coind_mem_levelCoboundaries2_of_eval_one_mem_levelCoboundaries2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Theorems.Thm_Rep_exists_res_coind_linearEquiv_coind_comap
+public import Theorems.Thm_groupCohomology_coind_mem_levelCoboundaries2_of_eval_one_mem_levelCoboundaries2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_res_coind_mem_levelCoboundaries2_of_forall_apply_mem_levelCoboundaries2
 
 set_option autoImplicit false
@@ -91,7 +96,7 @@ theorem main (c : G × G → P (k := k) (V := V) r U) (hc : c ∈ levelCocycles�
       rw [d₁₂_hom_apply, Rep.trivial_ρ_apply] at h1
       rw [d₁₂_hom_apply, Rep.trivial_ρ_apply, cochainsPullPush₂_apply, MonoidHom.id_apply, MonoidHom.id_apply,
         LinearEquiv.coe_toLinearMap, hef, map_one, mul_one]
-      simpa using h1
+      exact h1
   have hS : ∃ F₀ : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F₀ ∧
       F₀.fixingSubgroup.comap r ≤ U.comap r := by
     obtain ⟨F₀, hF₀, hle⟩ := hU

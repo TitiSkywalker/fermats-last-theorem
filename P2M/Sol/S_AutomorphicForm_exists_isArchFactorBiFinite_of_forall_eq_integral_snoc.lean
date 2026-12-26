@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isArchFactorBiFinite_of_forall_eq_integral_snoc
 
 set_option autoImplicit false
@@ -270,7 +276,7 @@ private theorem fibreInt_exists_fd_transpose {X H : Type*} {M : Submodule ℂ (H
       rw [b.sum_repr ⟨θ x, hθ x⟩]
     rw [h1, Submodule.coe_sum, Finset.sum_apply, Finset.sum_apply]
     refine Finset.sum_congr rfl fun J _ => ?_
-    simp only [Submodule.coe_smul, Pi.smul_apply, smul_eq_mul, Ψ]
+    simp only [Submodule.coe_smul, Pi.smul_apply, smul_eq_mul]
     ring
   rw [hexp]
   exact Submodule.sum_mem _ fun J _ =>

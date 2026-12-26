@@ -1,8 +1,12 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Mathlib.FieldTheory.Galois.Infinite
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
+public import Mathlib.FieldTheory.Galois.Infinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_natCard_algHom_int_eq_natCard_algHom_fixed_of_finite_of_liesOverPrime
 
 set_option autoImplicit false
@@ -35,7 +39,7 @@ theorem not_dvd_den_of_mem (A : ValuationSubring (AlgebraicClosure ℚ)) (p : �
   have hcop : Nat.Coprime r.num.natAbs p := Nat.Coprime.coprime_dvd_right ⟨d, hd⟩ r.reduced
   have hg : Int.gcd r.num p = 1 := by
     show r.num.natAbs.gcd (p : ℤ).natAbs = 1
-    simpa using hcop
+    exact hcop
   have hbez : (1 : ℤ) = r.num * Int.gcdA r.num p + p * Int.gcdB r.num p := by
     have := Int.gcd_eq_gcd_ab r.num p
     rwa [hg, Nat.cast_one] at this

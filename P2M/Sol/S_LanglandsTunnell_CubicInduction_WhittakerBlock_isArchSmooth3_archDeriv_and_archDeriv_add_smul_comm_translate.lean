@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
 
 set_option autoImplicit false
@@ -64,7 +69,7 @@ theorem archRealLift3_one' : archRealLift3 (fun i j : Fin 3 => if i = j then (1 
   congr 1
   refine Units.ext ?_
   ext i j
-  simp [toGL, Matrix.one_apply]
+  simp [Matrix.one_apply]
 
 theorem archRealLift3_mul (e e' : Fin 3 → Fin 3 → ℝ) (h : (Matrix.of e).det ≠ 0) (h' : (Matrix.of e').det ≠ 0) :
     archRealLift3 e * archRealLift3 e' = archRealLift3 (fun i j => (Matrix.of e * Matrix.of e') i j) := by
@@ -264,8 +269,7 @@ theorem archDeriv_eq_fderiv {φ : G3 → ℂ} (hφ : IsArchSmooth3 φ) (g : G3) 
   have := archDeriv_apply_mul_lift hφ g idA_mem_U3 i j
   rwa [archRealLift3_idA, mul_one, idA_mulA] at this
 
-theorem top_add_one_le : ((⊤ : ℕ∞) : WithTop ℕ∞) + 1 ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by
-  exact le_of_eq (by norm_cast)
+theorem top_add_one_le : ((⊤ : ℕ∞) : WithTop ℕ∞) + 1 ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := le_of_eq (by norm_cast)
 
 theorem contDiffOn_fderiv_Φ {φ : G3 → ℂ} (hφ : IsArchSmooth3 φ) (g : G3) :
     ContDiffOn ℝ (⊤ : ℕ∞) (fun e => fderiv ℝ (Φ φ g) e) U3 :=
@@ -292,7 +296,7 @@ theorem archDeriv_smul (c : ℂ) (φ : G3 → ℂ) (i j : Fin 3) : archDeriv i j
   funext g
   show deriv (fun s : ℝ => (c • φ) (g * archRealLift3 (sgl i j s))) 0 =
     c • deriv (fun s : ℝ => φ (g * archRealLift3 (sgl i j s))) 0
-  simp only [Pi.smul_apply, smul_eq_mul]
+  simp only [smul_eq_mul]
   exact deriv_const_mul_field c
 
 theorem archDeriv_archDeriv {φ : G3 → ℂ} (hφ : IsArchSmooth3 φ) (g : G3) (i j k l : Fin 3) :
@@ -322,7 +326,7 @@ theorem archDeriv_archDeriv {φ : G3 → ℂ} (hφ : IsArchSmooth3 φ) (g : G3) 
   have hfinal := (hcomp.congr_of_eventuallyEq hev).deriv
   rw [archDeriv_def, hfinal]
   simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply, mulRightL_apply,
-    ContinuousLinearMap.flip_apply, idA_mulA, hc]
+    ContinuousLinearMap.flip_apply, idA_mulA]
   ring
 
 theorem two_le_top : minSmoothness ℝ 2 ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by
@@ -417,7 +421,7 @@ theorem conjA_El (y : G3) (i j : Fin 3) :
     mul_ite, mul_one, mul_zero]
 
   rw [Finset.sum_eq_single j, Finset.sum_eq_single i]
-  · simp only [and_self, if_true]
+  · simp only [if_true]
     rw [Finset.sum_eq_single a, Finset.sum_eq_single b]
     · simp
     · intro q _ hq; simp [Ne.symm hq]

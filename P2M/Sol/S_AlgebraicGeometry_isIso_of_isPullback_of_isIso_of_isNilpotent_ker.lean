@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
-import Theorems.Thm_AlgebraicGeometry_stalkMap_surjective_and_ker_stalkMap_eq_map_ker_of_isPullback_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
+public import Theorems.Thm_AlgebraicGeometry_stalkMap_surjective_and_ker_stalkMap_eq_map_ker_of_isPullback_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isIso_of_isPullback_of_isIso_of_isNilpotent_ker
 
 set_option autoImplicit false
@@ -98,7 +103,7 @@ theorem ker_inf_smul_top_le_smul_ker {A B : Type*} [AddCommGroup A] [Module T A]
     induction δ using TensorProduct.induction_on with
     | zero => simp
     | tmul n k =>
-      simp only [LinearMap.lTensor_tmul, smulMap_tmul, Submodule.coe_subtype]
+      simp only [LinearMap.lTensor_tmul, smulMap_tmul]
       exact Submodule.smul_mem_smul n.2 k.2
     | add x y hx hy =>
       simp only [map_add]
@@ -248,7 +253,7 @@ theorem solution
         ((Spec (CommRingCat.of T')).presheaf.germ ⊤ (p (gX x₀)) trivial).hom.comp e.hom
       have hj : iA = (p.stalkMap (gX x₀)).hom.comp j := by
         ext t
-        simp only [iA, j, RingHom.comp_apply]
+        simp only [j, RingHom.comp_apply]
         rw [Scheme.Hom.germ_stalkMap_apply]
         rfl
       have hjflat : j.Flat := by
@@ -266,7 +271,7 @@ theorem solution
         (RingHom.ker π) hker hkX.le ?_ hA ?_
       ·
         ext t
-        simp only [iA, iB, RingHom.comp_apply]
+        simp only [iB, RingHom.comp_apply]
         rw [Scheme.Hom.germ_stalkMap_apply]
         subst hφ
         rfl
@@ -281,7 +286,7 @@ theorem solution
         have hiB : ((Y.presheaf.germ ⊤ (gY (φ₀ x₀)) trivial).hom.comp (q.appTop.hom.comp e.hom)) =
             ι.hom.hom.comp iB := by
           ext t
-          simp only [iB, RingHom.comp_apply]
+          simp only [iB]
           exact (hιgerm _).symm
         rw [hiB, ← Ideal.map_map] at hb'
         have := Ideal.mem_comap.mpr hb'

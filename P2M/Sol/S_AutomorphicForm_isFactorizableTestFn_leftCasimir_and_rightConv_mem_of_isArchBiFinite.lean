@@ -1,18 +1,19 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Theorems.Thm_AutomorphicForm_archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
-import Theorems.Thm_AutomorphicForm_rightConv_mem_archCutSubmodule_of_isArchBiFinite
-import Theorems.Thm_AutomorphicForm_IsFactorizableTestFn_isArchSmoothAt_and_archDerivAt_eq_tensor
-import Theorems.Thm_AutomorphicForm_leftCasimir_eq_archCasimirAt_of_isArchSmoothAt
-import Theorems.Thm_AutomorphicForm_archCasimirAt_rightTranslate_archRealGLAt
-import Theorems.Thm_AutomorphicForm_archCasimirAt_rightTranslate_rowIsometryInclAt_of_ne
-import Theorems.Thm_AutomorphicForm_apply_mem_iSup_typeSubmodule_of_isRightEquivariant_of_injective
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Theorems.Thm_AutomorphicForm_archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_rightConv_mem_archCutSubmodule_of_isArchBiFinite
+public import Theorems.Thm_AutomorphicForm_IsFactorizableTestFn_isArchSmoothAt_and_archDerivAt_eq_tensor
+public import Theorems.Thm_AutomorphicForm_leftCasimir_eq_archCasimirAt_of_isArchSmoothAt
+public import Theorems.Thm_AutomorphicForm_archCasimirAt_rightTranslate_archRealGLAt
+public import Theorems.Thm_AutomorphicForm_archCasimirAt_rightTranslate_rowIsometryInclAt_of_ne
+public import Theorems.Thm_AutomorphicForm_apply_mem_iSup_typeSubmodule_of_isRightEquivariant_of_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isFactorizableTestFn_leftCasimir_and_rightConv_mem_of_isArchBiFinite
 
 set_option autoImplicit false
@@ -221,7 +222,7 @@ theorem equivariant_mem_iSup_typeSubmodule {m : ℕ} {W : Fin m → Type*} [∀ 
     Ψ u ∈ ⨆ i, typeSubmodule ι (ρ i) := by
   have h := AutomorphicForm.apply_mem_iSup_typeSubmodule_of_isRightEquivariant_of_injective ι ι hι V
     (fun k u hu => hV k u hu) Ψ (fun k u x => congrFun (hΨ k u) x) ρ (u : G → ℂ) u.2 (hVle u.2)
-  simpa only [Subtype.coe_eta] using h
+  simpa only using h
 
 end Ws23.H1
 p2m_reactivate "P2MW.S_AutomorphicForm_isFactorizableTestFn_leftCasimir_and_rightConv_mem_of_isArchBiFinite.Ws23 P2MW.S_AutomorphicForm_isFactorizableTestFn_leftCasimir_and_rightConv_mem_of_isArchBiFinite.Ws23.H1"

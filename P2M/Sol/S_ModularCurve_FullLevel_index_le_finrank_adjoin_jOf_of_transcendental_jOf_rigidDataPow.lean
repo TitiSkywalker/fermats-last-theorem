@@ -1,23 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_JWidth
-import Theorems.Thm_WeierstrassCurve_exists_algEquiv_map_eq_zsmul_add_zsmul_of_transcendental_j
-import Theorems.Thm_ModularCurve_FullLevel_exists_levelReading_baseChange_of_isAlgClosed
-import Theorems.Thm_ModularCurve_FullLevel_two_mul_index_gammaH_levelH_sup_zpowers_neg_one_le_ncard_orbit
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_of_j_eq_of_sq
-import Theorems.Thm_WeierstrassCurve_card_stabilizer_variableChange_eq_two_mul_jWidth
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Definitions.Def_ModularCurve_JWidth
+public import Theorems.Thm_WeierstrassCurve_exists_algEquiv_map_eq_zsmul_add_zsmul_of_transcendental_j
+public import Theorems.Thm_ModularCurve_FullLevel_exists_levelReading_baseChange_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_FullLevel_two_mul_index_gammaH_levelH_sup_zpowers_neg_one_le_ncard_orbit
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_of_j_eq_of_sq
+public import Theorems.Thm_WeierstrassCurve_card_stabilizer_variableChange_eq_two_mul_jWidth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_index_le_finrank_adjoin_jOf_of_transcendental_jOf_rigidDataPow
 attribute [-instance] ModularCurve.instIsElliptic_tateBase ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType
 attribute [-simp] ModularCurve.upperElem_zero ModularCurve.lowerElem_coe ModularCurve.lowerElem_zero ModularCurve.upperElem_coe ModularCurve.tateUnivCurve_a₂ ModularCurve.tateUnivCurve_a₃ ModularCurve.tateUnivCurve_a₆ ModularCurve.nonToricPoint_fst ModularCurve.toricPoint_snd ModularCurve.tateUnivCurve_a₁ ModularCurve.nonToricPoint_snd ModularCurve.tateUnivCurve_a₄ ModularCurve.toricPoint_fst ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ WeierstrassCurve.Affine.vcY_vcYInv WeierstrassCurve.Affine.vcXInv_vcX WeierstrassCurve.Affine.Point.vcFun_zero WeierstrassCurve.Affine.vcX_vcXInv WeierstrassCurve.Affine.vcYInv_vcY WeierstrassCurve.Affine.Point.vcInvFun_zero ModularCurve.cuspData_yP ModularCurve.qTwistAlgHom_apply ModularCurve.cuspData_yQ ModularCurve.cuspData_xP ModularCurve.cuspData_xQ ModularCurve.val_cyclZeta ModularCurve.cuspShift_one ModularCurve.cuspShift_zero TateCurve.tateTorsionPoint_zero_zero TateCurve.cauchyMulInt_zero
@@ -165,7 +165,7 @@ theorem basis_of_addEquiv (N : ℕ) [NeZero N] (e : ZMod N × ZMod N ≃+ Submod
     intro t
     have := t.2
     rw [Submodule.mem_torsionBy_iff] at this
-    rw [← natCast_zsmul]; simpa using this
+    rw [← natCast_zsmul]; exact this
   have hcomb : ∀ a b : ℤ, a • ((e (1, 0) : Submodule.torsionBy ℤ V (N : ℤ)) : V) +
       b • ((e (0, 1) : Submodule.torsionBy ℤ V (N : ℤ)) : V) = ((e ((a : ZMod N), (b : ZMod N)) : _) : V) := by
     intro a b
@@ -181,7 +181,7 @@ theorem basis_of_addEquiv (N : ℕ) [NeZero N] (e : ZMod N × ZMod N ≃+ Submod
     exact ⟨(ZMod.intCast_zmod_eq_zero_iff_dvd a N).1 h0.1, (ZMod.intCast_zmod_eq_zero_iff_dvd b N).1 h0.2⟩
   · intro v hv
     have hv' : v ∈ Submodule.torsionBy ℤ V (N : ℤ) := by
-      rw [Submodule.mem_torsionBy_iff]; simpa [← natCast_zsmul] using hv
+      rw [Submodule.mem_torsionBy_iff]; simpa using hv
     obtain ⟨⟨α, β⟩, hαβ⟩ := e.surjective ⟨v, hv'⟩
     refine ⟨(α.val : ℤ), (β.val : ℤ), ?_⟩
     rw [hcomb]

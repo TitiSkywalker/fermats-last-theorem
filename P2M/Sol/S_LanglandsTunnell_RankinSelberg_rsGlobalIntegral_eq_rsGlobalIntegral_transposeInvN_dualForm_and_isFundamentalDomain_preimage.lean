@@ -1,7 +1,11 @@
-import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_rsGlobalIntegral_eq_rsGlobalIntegral_transposeInvN_dualForm_and_isFundamentalDomain_preimage
 
 set_option autoImplicit false
@@ -112,7 +116,7 @@ theorem ideleNorm_inv (x : (AdeleRing (𝓞 ℚ) ℚ)ˣ) :
     rw [mul_one] at h'
     have hp := NumberField.TateGlobal.ideleNorm_pos (F := ℚ) 1
     field_simp at h'
-    nlinarith [h', hp]
+    linarith [h', hp]
   rw [h1] at h
   have hp := NumberField.TateGlobal.ideleNorm_pos (F := ℚ) x
   field_simp

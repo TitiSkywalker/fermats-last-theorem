@@ -1,5 +1,11 @@
-import Definitions.Def_IharaIota
-import Mathlib.GroupTheory.PushoutI
+module
+public import Definitions.Def_IharaIota
+public import Mathlib.GroupTheory.PushoutI
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace Ihara
 

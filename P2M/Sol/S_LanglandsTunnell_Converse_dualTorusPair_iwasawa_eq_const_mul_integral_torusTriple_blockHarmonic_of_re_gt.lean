@@ -1,11 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Theorems.Thm_LanglandsTunnell_Converse_dualTorusPair_iwasawa_fibre_eq_const_mul_integral_torusQuadruple_blockHarmonic
-import Theorems.Thm_LanglandsTunnell_Converse_setIntegral_integral_dite_eq_const_mul_GammaR_mul_integral_triple_of_fibre
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Theorems.Thm_LanglandsTunnell_Converse_dualTorusPair_iwasawa_fibre_eq_const_mul_integral_torusQuadruple_blockHarmonic
+public import Theorems.Thm_LanglandsTunnell_Converse_setIntegral_integral_dite_eq_const_mul_GammaR_mul_integral_triple_of_fibre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_dualTorusPair_iwasawa_eq_const_mul_integral_torusTriple_blockHarmonic_of_re_gt
 
 set_option autoImplicit false
@@ -70,7 +73,7 @@ theorem solution
           ((((|t| : ℝ) : ℂ) ^ (s - 5 / 2 - cP - P₂.centralExponent)) * (((|q| : ℝ) : ℂ) ^ (u₀ + cP + P₂.centralExponent - 2 * s - 1)) *
             (((p : ℝ) : ℂ) ^ (u₀ - P₂.centralExponent - 3))) *
           ((Real.exp (-(Real.pi * t ^ 2 * p ^ 2)) : ℂ) * (Real.exp (-(Real.pi * a ^ 2 / p ^ 2)) : ℂ) * (Real.exp (-(Real.pi * a ^ 2 / q ^ 2)) : ℂ)) )
-    (by simpa only [mul_assoc] using hK4) ?hT' (fun a₁ a₂ => ((((|a₁ * a₂| : ℝ) : ℂ) *
+    (by simpa only using hK4) ?hT' (fun a₁ a₂ => ((((|a₁ * a₂| : ℝ) : ℂ) *
                     (Complex.I ^ (k : ℤ) *
                       ((((|(-a₁⁻¹ : ℝ)| : ℝ) : ℂ) ^ (cP + 1)) *
                         ((((-a₁⁻¹ : ℝ)) : ℂ) / ((|(-a₁⁻¹ : ℝ)| : ℝ) : ℂ)) ^ (sP.val : ℤ)) *

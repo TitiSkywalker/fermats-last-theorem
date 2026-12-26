@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesGlueOfCocycle
-import Theorems.Thm_AlgebraicGeometry_isLocalization_map_app_pullback_fst_preimage_of_isAffineOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesGlueOfCocycle
+public import Theorems.Thm_AlgebraicGeometry_isLocalization_map_app_pullback_fst_preimage_of_isAffineOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_UnitCocycle_exists_notMem_comap_eq_of_atPrime_of_isSeparated
 attribute [-instance] TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free
 attribute [-simp] AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0 TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq
@@ -157,7 +162,7 @@ theorem exists_mem_iSup_preimage_eq_top [CompactSpace B] {ι : Type*} (W : ι �
       ⨆ k, pr T' q ⁻¹ᵁ W k = ⊤ := by
   classical
   obtain ⟨S, hSfin, htop⟩ := (isCompact_iff_finite_and_eq_biUnion_affineOpens (U := (⊤ : B.Opens))).1
-    (by simpa using isCompact_univ)
+    (isCompact_univ)
   haveI : Fintype S := hSfin.fintype
   have key := fun Y : S => exists_mem_preimage_le_iSup_of_isAffineOpen M T q W Y Y.1.2
     (by rw [hcov]; exact le_top)
@@ -247,7 +252,7 @@ variable {𝔭} in
 theorem app_rO (T : Type u) [CommRing T] [Algebra S T] {V V' : A.Opens} (h : V' ≤ V) (y : Γ(A, V)) :
     GlueOfCocycle.rO (Scheme.Hom.preimage_mono (pr T f) h) ((pr T f).app V y) = (pr T f).app V' (GlueOfCocycle.rO h y) := by
   have := congrArg (fun k => (ConcreteCategory.hom k) y) ((pr T f).naturality (homOfLE h).op)
-  simp only [CategoryTheory.comp_apply] at this
+  simp only at this
   exact this.symm
 
 variable {𝔭} in

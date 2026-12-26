@@ -1,4 +1,10 @@
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -60,9 +66,9 @@ theorem mem_map_conj_iff (g : G) (Δ : Subgroup G) (d : G) :
     d ∈ Δ.map (MulAut.conj g).toMonoidHom ↔ g⁻¹ * d * g ∈ Δ := by
   constructor
   · rintro ⟨e, he, rfl⟩
-    simpa [MulAut.conj_apply, mul_assoc] using he
+    simpa [mul_assoc] using he
   · intro hd
-    exact ⟨g⁻¹ * d * g, hd, by simp [MulAut.conj_apply, mul_assoc]⟩
+    exact ⟨g⁻¹ * d * g, hd, by simp [mul_assoc]⟩
 
 theorem mem_iff_of_mem_normalizer (Δ : Subgroup G) {g : G} (hg : g ∈ Subgroup.normalizer (Δ : Set G)) (d : G) :
     d ∈ Δ ↔ g⁻¹ * d * g ∈ Δ :=

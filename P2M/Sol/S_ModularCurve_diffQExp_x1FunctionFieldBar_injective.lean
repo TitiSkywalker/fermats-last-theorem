@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_KaehlerDifferential_exists_unique_smul_D_of_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
+public import Theorems.Thm_KaehlerDifferential_exists_unique_smul_D_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_diffQExp_x1FunctionFieldBar_injective
 
 set_option autoImplicit false
@@ -17,7 +21,7 @@ theorem solution (M : ℕ) [NeZero M] :
       FiniteDimensional ↥(IntermediateField.adjoin (AlgebraicClosure ℚ) ({x} : Set ↥(ModularCurve.x1FunctionFieldBar M)))
         ↥(ModularCurve.x1FunctionFieldBar M) :=
     ModularCurve.JOneES.exists_transcendental_finiteDimensional_laurentBaseChange
-      (AlgebraicClosure ℚ) (CongruenceSubgroup.Gamma1 M) (by rw [CongruenceSubgroup.Gamma1_mem]; simp [ModularGroup.T])
+      (AlgebraicClosure ℚ) (CongruenceSubgroup.Gamma1 M) (by rw [CongruenceSubgroup.Gamma1_mem]; simp)
   haveI : FiniteDimensional
       ↥(IntermediateField.adjoin (AlgebraicClosure ℚ) ({x} : Set ↥(ModularCurve.x1FunctionFieldBar M)))
       ↥(ModularCurve.x1FunctionFieldBar M) := hxfd

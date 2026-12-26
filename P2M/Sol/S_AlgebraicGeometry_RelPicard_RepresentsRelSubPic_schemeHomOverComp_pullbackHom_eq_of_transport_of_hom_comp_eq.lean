@@ -1,15 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_schemeHomOverComp_pullbackHom_eq_of_transport_of_hom_comp_eq
 
 set_option autoImplicit false
@@ -206,7 +208,7 @@ theorem solution
       curveChange (c := c') (c' := c') α.inv hα' D.toBase ≫ curveChange f hf D.toBase := by
     apply pullback.hom_ext <;>
       simp only [curveChange, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, pullback.lift_snd,
-        pullback.lift_snd_assoc, Category.comp_id, hcomm']
+        Category.comp_id, hcomm']
 
   have hR : postComp θα (RepresentsRelSubPic.pullbackHom f hf hε h h') =
       h'.classify D.toBase (NW.pullbackCurve f hf hε) (FibrewiseAlgEquivZero.pullbackCurve f hf hε hNW) := by

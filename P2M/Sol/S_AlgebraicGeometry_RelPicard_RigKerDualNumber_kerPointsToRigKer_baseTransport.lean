@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RigKerDualNumberBaseTransport
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RigKerDualNumberBaseTransport
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_RigKerDualNumber_kerPointsToRigKer_baseTransport
 
 set_option autoImplicit false
@@ -128,7 +132,7 @@ theorem kerPointsToRigKer_baseTransport_liftPt
   exact ⟨BaseChange.ofR_mapIso c ε R'
       (RigidifiedLineBundle.pullbackAlong_pullbackAlong_iso _ _ _ ≪≫
         RigidifiedLineBundle.pullbackAlong_congr_hom h.poincare (postComp x.1 (idOver (tower_dualNumber R' B)))
-          (castBase (tower_dualNumber R' B) x.1) (by simp [postComp, idOver, castBase])) ≪≫
+          (castBase (tower_dualNumber R' B) x.1) (by simp [postComp, idOver])) ≪≫
     e.symm⟩
 
 end AlgebraicGeometry.RelPicard.RigKerDualNumber

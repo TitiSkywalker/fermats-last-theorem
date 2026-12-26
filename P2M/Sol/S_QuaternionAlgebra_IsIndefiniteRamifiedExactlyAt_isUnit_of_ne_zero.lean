@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ theorem solution {a b : ℚ} {q q' : ℕ}
   have hqnu : ¬ IsUnit ((q : ℕ) : 𝓞 ℚ) := by
     intro h
     have h' := h.map (Rat.ringOfIntegersEquiv : 𝓞 ℚ ≃+* ℤ).toRingHom
-    simp only [RingEquiv.toRingHom_eq_coe, map_natCast, Int.isUnit_iff] at h'
+    simp only [map_natCast, Int.isUnit_iff] at h'
     rcases h' with h' | h'
     · exact hq.one_lt.ne' (by exact_mod_cast h')
     · have : (0 : ℤ) ≤ (q : ℕ) := Int.natCast_nonneg q

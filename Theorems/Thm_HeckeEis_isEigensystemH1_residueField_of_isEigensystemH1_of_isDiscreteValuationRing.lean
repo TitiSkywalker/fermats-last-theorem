@@ -1,6 +1,12 @@
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import P2M.Util
-import P2M.Sol.S_HeckeEis_isEigensystemH1_residueField_of_isEigensystemH1_of_isDiscreteValuationRing
+module
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import P2M.Util
+public import P2M.Sol.S_HeckeEis_isEigensystemH1_residueField_of_isEigensystemH1_of_isDiscreteValuationRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

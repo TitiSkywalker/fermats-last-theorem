@@ -1,5 +1,10 @@
-import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isAddCyclic_componentGroup_of_widths
 
 open ModularCurve Finset Module

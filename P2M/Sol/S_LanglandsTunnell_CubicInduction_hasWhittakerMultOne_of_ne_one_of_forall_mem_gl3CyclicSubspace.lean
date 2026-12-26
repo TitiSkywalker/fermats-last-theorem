@@ -1,39 +1,21 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Topology.LocallyConstant.Basic
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Algebra.Group.Subgroup.Defs
-import Mathlib.Data.Complex.Basic
-import Mathlib.Algebra.Algebra.Bilinear
-import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Tactic.LinearCombination
-import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
-import Definitions.Def_RepTheory_LevelDensity
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_pairing_transposeInv3_of_isIrreducibleRep
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_LanglandsTunnell_SchwartzBruhatSpace
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Data.NNReal.Defs
-import Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.MeasureTheory.Group.ModularCharacter
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Theorems.Thm_LanglandsTunnell_CubicInduction_apply_comp_longWeyl3_conj_transpose_eq_apply_of_ne_one
-import Definitions.Def_RepTheory_MulConvolution
-import Definitions.Def_RepTheory_SchwartzBruhat_CheckConvolution
-import Definitions.Def_RepTheory_TestFunctionAction
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_RepTheory_TestFunctionActionHom
-import Theorems.Thm_TestFunctionAction_isLevelDenseAction_heckeSmul
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
+public import Definitions.Def_RepTheory_LevelDensity
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_pairing_transposeInv3_of_isIrreducibleRep
+public import Definitions.Def_LanglandsTunnell_SchwartzBruhatSpace
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_apply_comp_longWeyl3_conj_transpose_eq_apply_of_ne_one
+public import Definitions.Def_RepTheory_MulConvolution
+public import Definitions.Def_RepTheory_SchwartzBruhat_CheckConvolution
+public import Definitions.Def_RepTheory_TestFunctionAction
+public import Definitions.Def_RepTheory_TestFunctionActionHom
+public import Theorems.Thm_TestFunctionAction_isLevelDenseAction_heckeSmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_hasWhittakerMultOne_of_ne_one_of_forall_mem_gl3CyclicSubspace
 attribute [-instance] ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instFinite
 attribute [-simp] ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq
@@ -649,7 +631,7 @@ private theorem exists_isOpen_forall_eq_of_mem_gl3CyclicSubspace {W : LocalGL3 v
       show Continuous fun k : LocalGL3 v => h⁻¹ * k * h⁻¹⁻¹
       fun_prop
     · intro k hk g
-      have hk' : h⁻¹ * k * h ∈ Uv := by simpa [MulAut.conj_apply] using hk
+      have hk' : h⁻¹ * k * h ∈ Uv := by simpa using hk
       show W (g * k * h) = W (g * h)
       have := hWfix _ hk' (g * h)
       simpa only [mul_assoc, mul_inv_cancel_left] using this
@@ -839,7 +821,7 @@ private theorem antiInv_antiInv (g : LocalGL3 v) : antiInv v (antiInv v g) = g :
   have hWt : (longWeyl3 : LocalGL3 v).valᵀ = (longWeyl3 : LocalGL3 v).val := by
     ext i j; fin_cases i <;> fin_cases j <;> rfl
   have hWW : (longWeyl3 : LocalGL3 v).val * (longWeyl3 : LocalGL3 v).val = 1 := (longWeyl3 : LocalGL3 v).val_inv
-  simp only [antiInv, Units.val_mul, hτ, hw', Matrix.transpose_mul, Matrix.transpose_transpose, hWt, Matrix.mul_assoc,
+  simp only [Units.val_mul, hτ, hw', Matrix.transpose_mul, Matrix.transpose_transpose, hWt, Matrix.mul_assoc,
     hWW, Matrix.mul_one]
   rw [← Matrix.mul_assoc, hWW, Matrix.one_mul]
 
@@ -940,7 +922,7 @@ private theorem upperUnipotent3_mul (x y z a b c : A) :
     upperUnipotent3 x y z * upperUnipotent3 a b c = upperUnipotent3 (x + a) (y + b) (z + x * b + c) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
       <;> ring
 
 private theorem upperUnipotent3_inv (a b c : A) : (upperUnipotent3 a b c)⁻¹ = upperUnipotent3 (-a) (-b) (a * b - c) :=
@@ -972,7 +954,7 @@ private theorem longWeyl3_mul_transposeInv3_upperUnipotent3_mul_inv (x y z : A) 
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [longWeyl3, transposeInv3, upperUnipotent3, Units.val_mul, Units.inv_mk, Matrix.mul_apply,
-      Matrix.transpose_apply, Matrix.vecHead, Matrix.vecTail, Fin.sum_univ_three]
+      Matrix.vecHead, Matrix.vecTail, Fin.sum_univ_three]
 
 private theorem longWeyl3_mul_transposeInv3_mul_inv_mem_upperUnipotentSubgroup3 :
     ∀ n ∈ upperUnipotentSubgroup3 A, longWeyl3 * transposeInv3 n * longWeyl3⁻¹ ∈ upperUnipotentSubgroup3 A := by
@@ -1283,7 +1265,7 @@ private theorem swapUnit₀₁_mul_coordinateUnit_mul_inv (x : Fˣ) :
   rw [Units.val_mul, Units.val_mul, swapUnit₀₁_val, coordinateUnit, coordinateUnit, diagonalUnit_val,
     diagonalUnit_val]
   fin_cases i <;> fin_cases j <;>
-    simp [swapMatrix₀₁, Matrix.mul_apply, Fin.sum_univ_three, Matrix.vecMul_diagonal, Function.update_apply]
+    simp [swapMatrix₀₁, Matrix.mul_apply, Fin.sum_univ_three, Matrix.vecMul_diagonal]
 
 private theorem swapUnit₀₂_mul_coordinateUnit_mul_inv (x : Fˣ) :
     swapUnit₀₂ * coordinateUnit 0 x * swapUnit₀₂⁻¹ = coordinateUnit 2 x := by
@@ -1293,7 +1275,7 @@ private theorem swapUnit₀₂_mul_coordinateUnit_mul_inv (x : Fˣ) :
   rw [Units.val_mul, Units.val_mul, swapUnit₀₂_val, coordinateUnit, coordinateUnit, diagonalUnit_val,
     diagonalUnit_val]
   fin_cases i <;> fin_cases j <;>
-    simp [swapMatrix₀₂, Matrix.mul_apply, Fin.sum_univ_three, Matrix.vecMul_diagonal, Function.update_apply]
+    simp [swapMatrix₀₂, Matrix.mul_apply, Fin.sum_univ_three, Matrix.vecMul_diagonal]
 
 variable {N : Type*} [CommMonoid N]
 
@@ -1354,7 +1336,7 @@ private theorem coordinateUnit_mul_transvectionUnit_mul_inv (i j : Fin 3) (hij :
   intro a a'
   rw [Units.val_mul, Units.val_mul, diagonalUnit_val, diagonalUnit_val, transvectionUnit_val,
     transvectionUnit_val, mul_diagonal, diagonal_mul]
-  simp only [transvection, Matrix.add_apply, Matrix.one_apply, Matrix.single, of_apply, Function.update_apply]
+  simp only [transvection, Matrix.add_apply, Matrix.one_apply, of_apply, Function.update_apply]
   by_cases ha : a = i
   · subst ha
     by_cases ha' : a' = a
@@ -1363,7 +1345,7 @@ private theorem coordinateUnit_mul_transvectionUnit_mul_inv (i j : Fin 3) (hij :
     · by_cases hj : a' = j
       · subst hj
         simp [ha', Ne.symm ha']
-      · simp [ha', Ne.symm ha', Ne.symm hj]
+      · simp [Ne.symm ha', Ne.symm hj]
   · by_cases ha' : a' = i
     · subst ha'
       simp [ha, Ne.symm ha]
@@ -1739,7 +1721,7 @@ private theorem exists_isOpen_forall_rightTranslateTest_eq (φ : testSpace (Loca
 section Haar
 
 private theorem antiInv_mul (x y : LocalGL3 v) : antiInv v (x * y) = antiInv v y * antiInv v x := by
-  simp only [antiInv, transposeInv3_mul, _root_.mul_inv_rev]
+  simp only [antiInv, transposeInv3_mul]
   group
 
 private def antiInvolution3 : AntiInvolutionHaar.AntiInvolution (LocalGL3 v) where
@@ -1749,7 +1731,7 @@ private def antiInvolution3 : AntiInvolutionHaar.AntiInvolution (LocalGL3 v) whe
   invol := antiInv_antiInv v
 
 private theorem constructionTwist_eq_inv_antiInv (g : LocalGL3 v) : constructionTwist v g = (antiInv v g)⁻¹ := by
-  simp only [constructionTwist_apply, antiInv, _root_.mul_inv_rev, inv_inv]
+  simp only [constructionTwist_apply, _root_.mul_inv_rev, inv_inv]
   group
 
 private theorem exists_ne_zero_and_ne_one : ∃ t : v.adicCompletion ℚ, t ≠ 0 ∧ t ≠ 1 := by

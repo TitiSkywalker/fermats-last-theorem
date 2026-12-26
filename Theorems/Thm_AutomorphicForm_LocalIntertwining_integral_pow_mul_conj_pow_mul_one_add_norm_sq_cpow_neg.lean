@@ -1,6 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_LocalIntertwining_integral_pow_mul_conj_pow_mul_one_add_norm_sq_cpow_neg
+module
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_LocalIntertwining_integral_pow_mul_conj_pow_mul_one_add_norm_sq_cpow_neg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

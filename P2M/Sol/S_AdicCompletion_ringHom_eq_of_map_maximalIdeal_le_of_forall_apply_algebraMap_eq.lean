@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AdicCompletionLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AdicCompletionLocalRing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_ringHom_eq_of_map_maximalIdeal_le_of_forall_apply_algebraMap_eq
 
 set_option autoImplicit false

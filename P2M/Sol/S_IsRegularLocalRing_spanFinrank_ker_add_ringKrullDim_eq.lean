@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsRegularLocalRing_isDomain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_spanFinrank_ker_add_ringKrullDim_eq
 
 set_option autoImplicit false
@@ -130,7 +135,7 @@ theorem le_idealSpan_sup_of_cotSpan_sup_cotImage_eq_top [IsNoetherianRing A] {ι
     rw [Ideal.toCotangent_eq_zero] at hdiff
     have hsq : ((⟨m, hm⟩ - y - mk : ↥(maximalIdeal A)) : A) ∈ maximalIdeal A • maximalIdeal A := by
       rw [Submodule.coe_sub, Submodule.coe_sub] at hdiff ⊢
-      simpa [sq, Ideal.smul_eq_mul] using hdiff
+      simpa [sq] using hdiff
     have : m = ((y : A) + (mk : A)) + ((⟨m, hm⟩ - y - mk : ↥(maximalIdeal A)) : A) := by
       simp only [Submodule.coe_sub]; ring
     rw [this]

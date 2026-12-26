@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_ModularCurve_UVCrossingModel
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_NodeAnnulusEngine_exists_isUnit_sub_mul_V_pow_mem_of_ord_residue_eq_of_ringEquiv_uvCrossingModel
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_NodeAnnulusEngine_exists_isUnit_sub_mul_V_pow_mem_of_ord_residue_eq_of_ringEquiv_uvCrossingModel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 
 set_option autoImplicit false

@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.Topology.LocallyConstant.Algebra
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Mathlib.Topology.LocallyConstant.Algebra
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicBox_isLocallyConstant_and_hasCompactSupport_indicator_image_integralFiniteAdeles
 
 set_option autoImplicit false

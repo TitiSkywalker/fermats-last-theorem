@@ -1,7 +1,12 @@
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import P2M.Util
-import P2M.Sol.S_LinearMap_charpoly_eq_X_sub_one_sq_of_sub_one_mul_self_eq_zero
+module
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+public import P2M.Util
+public import P2M.Sol.S_LinearMap_charpoly_eq_X_sub_one_sq_of_sub_one_mul_self_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v
 theorem LinearMap.charpoly_eq_X_sub_one_sq_of_sub_one_mul_self_eq_zero {A : Type u} [CommRing A]

@@ -1,18 +1,22 @@
-import Mathlib
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_CuspForm_Gamma1HeckeOperators
-import Theorems.Thm_Module_End_exists_mem_adjoin_aeval_ne_zero_mul_eq_of_ratForm_of_multiplicityOne
-import Theorems.Thm_CuspForm_qCoeff_diamondLinOne_two_mem_range_ratCast_of_qCoeff_mem_range_intCast
-import Theorems.Thm_ModularCurve_exists_injective_ringHom_adjoin_heckeDiamondGenBar_cuspForm_qCoeff
-import Theorems.Thm_CuspForm_exists_basis_gamma1_two_qCoeff_mem_range_intCast
-import Theorems.Thm_CuspForm_exists_basis_hasNebentypus_qCoeff_hecke_eigen
-import Theorems.Thm_CuspForm_qCoeff_heckeTLinOne
-import Theorems.Thm_CuspForm_HasNebentypus_diamondLinOne_apply_eq_smul
-import Theorems.Thm_CuspForm_eq_smul_of_isPrimitiveForm_of_qCoeff_hecke_eigen
-import Theorems.Thm_CuspForm_conj_heckeEigenvalue_eq_of_hasNebentypus
-import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import Definitions.Def_CuspForm_Gamma1HeckeOperators
+public import Theorems.Thm_Module_End_exists_mem_adjoin_aeval_ne_zero_mul_eq_of_ratForm_of_multiplicityOne
+public import Theorems.Thm_CuspForm_qCoeff_diamondLinOne_two_mem_range_ratCast_of_qCoeff_mem_range_intCast
+public import Theorems.Thm_ModularCurve_exists_injective_ringHom_adjoin_heckeDiamondGenBar_cuspForm_qCoeff
+public import Theorems.Thm_CuspForm_exists_basis_gamma1_two_qCoeff_mem_range_intCast
+public import Theorems.Thm_CuspForm_exists_basis_hasNebentypus_qCoeff_hecke_eigen
+public import Theorems.Thm_CuspForm_HasNebentypus_diamondLinOne_apply_eq_smul
+public import Theorems.Thm_CuspForm_eq_smul_of_isPrimitiveForm_of_qCoeff_hecke_eigen
+public import Theorems.Thm_CuspForm_conj_heckeEigenvalue_eq_of_hasNebentypus
+import all Mathlib.Data.Complex.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsPrimitiveForm_exists_mem_adjoin_good_aeval_ne_zero_mul_smul_eq_smul_jOne
 attribute [-instance] ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.CellDissection.fintypeV
 attribute [-instance] AlgebraicCurve.CellDissection.fintypeC AlgebraicCurve.CellDissection.fintypeE AlgebraicCurve.CellDissection.decEqV AlgebraicCurve.CellDissection.decEqC AlgebraicCurve.CellDissection.decEqE CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 Ihara.instGroupIharaAmalgam
@@ -102,7 +106,7 @@ def ratModule : Module ℚ V := Module.compHom _ (algebraMap ℚ ℂ)
 
 attribute [local instance] ratModule
 
-theorem rat_smul_def (q : ℚ) (f : V) : q • f = (q : ℂ) • f := rfl
+theorem rat_smul_def (q : ℚ) (f : V) : q • f = (q : ℂ) • f := (rfl)
 
 scoped instance ratTower : IsScalarTower ℚ ℂ V :=
   ⟨fun q c f => by rw [rat_smul_def, smul_smul, Rat.smul_def]⟩
@@ -281,7 +285,7 @@ theorem mem_span_of_mem_VQ {n : ℕ} (b : Module.Basis (Fin n) ℂ V) (hb : ∀ 
   have hbQ : LinearIndependent ℚ (fun i => b i) :=
     b.linearIndependent.restrict_scalars (by
       intro x y hxy
-      have : ((x : ℂ)) = (y : ℂ) := by simpa [Rat.smul_one_eq_cast] using hxy
+      have : ((x : ℂ)) = (y : ℂ) := by simpa using hxy
       exact_mod_cast this)
   have h1 : LinearIndependent ℚ (Fin.cons f (fun i => b i) : Fin (n + 1) → V) :=
     linearIndependent_finCons.2 ⟨hbQ, hfn⟩
@@ -549,7 +553,7 @@ theorem hss_of_realises (hρ : Realises ρ) (S : Finset ℕ)
     refine ⟨Polynomial.X ^ Nat.totient M - 1, ?_, ?_⟩
     · have := Polynomial.separable_X_pow_sub_C (1 : ℚ) (n := Nat.totient M)
         (by exact_mod_cast (Nat.totient_pos.2 (NeZero.pos M)).ne') one_ne_zero
-      simpa using this
+      exact this
     · rw [show (MvPolynomial.X (Sum.inr d) : HeckeAlgOne) = diamondGen d from rfl, hρ.dia d hd,
         Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_one, map_sub,
         map_pow, Polynomial.aeval_X, map_one, diamondLinOne_pow_totient hd, sub_self]

@@ -1,19 +1,16 @@
-import Theorems.Thm_ModularCurve_XHDRModelAtP_not_isAffinePlace_reduceFst_of_isInftySide_prolongationDatum
-import Theorems.Thm_ModularCurve_isCurveOver_qExpFunctionFieldC_of_isAlgClosed
-import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_xHFunctionFieldBar
-import Theorems.Thm_ModularCurve_XHDRModelAtP_isCuspidal_of_not_isAffinePlace_reduceFst_prolongationDatum
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_hasValue_and_hasValue_sp_residue_of_mem_closure_chartAlgInf_of_cusp
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_mem_closure_chartAlgInf_hasValue_residue_zero_and_not_hasValue_of_not_isAffinePlace_of_ne
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_mem_integralOverPoleChart_of_mem_integers_of_forall_inv_mem_imp_mem
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_mem_integers_and_residue_mem_and_mem_of_mem_cuspChartSetInf
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_JHCuspChartSet
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_not_isAffinePlace_reduceFst_of_isInftySide_prolongationDatum
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_xHFunctionFieldBar
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_isCuspidal_of_not_isAffinePlace_reduceFst_prolongationDatum
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_hasValue_and_hasValue_sp_residue_of_mem_closure_chartAlgInf_of_cusp
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_mem_closure_chartAlgInf_hasValue_residue_zero_and_not_hasValue_of_not_isAffinePlace_of_ne
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_mem_integralOverPoleChart_of_mem_integers_of_forall_inv_mem_imp_mem
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_mem_integers_and_residue_mem_and_mem_of_mem_cuspChartSetInf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_mul_eq_of_mem_integers_of_forall_sp_eq_cuspChartSetInf_prolongationDatum
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite
 attribute [-instance] WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin ModularCurve.TwoChart.isOpenImmersion_fInf ModularCurve.TwoChart.isOpenImmersion_ιFin ModularCurve.TwoChart.isOpenImmersion_ιInf ModularCurve.TwoChart.isOpenImmersion_fFin ValuationSubring.instIsAlgClosedResidueField
@@ -47,7 +44,7 @@ theorem isUnit_mk_iff {K : Type*} [Field K] (S : ValuationSubring K) {y : K} (hy
     obtain ⟨b, hb⟩ := h.exists_right_inv
     have hb' : y * (b : K) = 1 := by
       have := congrArg (fun t : S => (t : K)) hb
-      simpa using this
+      exact this
     have : (b : K) = y⁻¹ := eq_inv_of_mul_eq_one_right hb'
     rw [← this]; exact b.2
   · intro h
@@ -377,7 +374,7 @@ theorem solution
           rw [hιN]
           have e1 : ((ρ r : ↥A) : (AlgebraicClosure ℚ)) = algebraMap (R p) (AlgebraicClosure ℚ) r := by
             have := congrArg (fun g : R p →+* (AlgebraicClosure ℚ) => g r) hρ
-            simpa using this
+            exact this
           show coeffEmb (AlgebraicClosure ℚ) (((algebraMap (R p) ↥(qExpFunctionFieldC ℚ (ΓN p M H hpM)) r : ↥(qExpFunctionFieldC ℚ (ΓN p M H hpM)))) : LaurentSeries ℚ) =
             ((algebraMap (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM)) ((ρ r : ↥A) : (AlgebraicClosure ℚ)) : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))) : (LaurentSeries (AlgebraicClosure ℚ)))
           have e2 : (((algebraMap (R p) ↥(qExpFunctionFieldC ℚ (ΓN p M H hpM)) r : ↥(qExpFunctionFieldC ℚ (ΓN p M H hpM)))) : LaurentSeries ℚ) = algebraMap ℚ (LaurentSeries ℚ) (r : ℚ) := by
@@ -615,7 +612,7 @@ theorem solution
             have e1 : ((au⁻¹ : (↥A)ˣ) : ↥A) * a₀ = 1 := by rw [← hau]; exact Units.inv_mul au
             have e2 := congrArg (fun z : ↥A => (z : (AlgebraicClosure ℚ))) e1
             simp only [Subring.coe_mul, OneMemClass.coe_one] at e2
-            exact eq_inv_of_mul_eq_one_left (by simpa using e2)
+            exact eq_inv_of_mul_eq_one_left (e2)
           rw [h1]
           have := ha₀.inv hc0
           rwa [inv_inv] at this

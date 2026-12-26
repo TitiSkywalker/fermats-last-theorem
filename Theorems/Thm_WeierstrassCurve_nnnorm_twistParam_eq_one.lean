@@ -1,8 +1,14 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
-import Mathlib.Analysis.Normed.Ring.Ultra
-import Mathlib.Tactic
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_nnnorm_twistParam_eq_one
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+public import Mathlib.Analysis.Normed.Ring.Ultra
+public import Mathlib.Tactic
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_nnnorm_twistParam_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃
 
 open scoped NNReal

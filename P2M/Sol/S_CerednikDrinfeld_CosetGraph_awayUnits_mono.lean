@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_CosetGraph_awayUnits_mono
 
 set_option autoImplicit false

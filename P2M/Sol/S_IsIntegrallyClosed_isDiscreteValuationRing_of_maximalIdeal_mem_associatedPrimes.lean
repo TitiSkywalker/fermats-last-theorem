@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsIntegrallyClosed_isDiscreteValuationRing_of_maximalIdeal_mem_associatedPrimes
 
 open IsLocalRing
@@ -34,10 +40,10 @@ theorem exists_maximalIdeal_eq_colon_of_eq_radical_colon [IsNoetherianRing B] [I
     have : m * s ∈ maximalIdeal B ^ k := by
       rw [hj, pow_succ']
       exact Ideal.mul_mem_mul hm hs
-    simpa [Submodule.mem_colon_singleton] using hk this
+    simpa using hk this
   · refine IsLocalRing.le_maximalIdeal fun htop => hsy ?_
     have h1 : (1 : B) ∈ I.colon {s * y} := by rw [htop]; trivial
-    simpa [Submodule.mem_colon_singleton] using h1
+    simpa using h1
 
 theorem colon_bot_quotient_mk_eq (I : Ideal B) (y : B) :
     (⊥ : Submodule B (B ⧸ I)).colon {Ideal.Quotient.mk I y} = I.colon {y} := by

@@ -1,32 +1,30 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import Definitions.Def_AlgebraicCurve_GluedPic0SliceOps
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_CharacterLatticePairings
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_isSeparated_of_valuationRing
-import Theorems.Thm_AlgebraicCurve_GluedPic0_ker_toPic0Pair_eq_range_nodeUnit
-import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_addSubgroup_extendsToPlace_addMonoidHom_gluedPic0_eq_ptsSp_symm
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_hasPrincipalDivisors_and_constantsAreBase_and_surjective_residueField_fbar
-import Theorems.Thm_AlgebraicCurve_GluedPic0_exists_zsmul_eq_zero_and_toPic0Pair_eq
-import Theorems.Thm_AlgebraicCurve_GluedPic0_natCard_ker_toPic0Pair_inf_torsionBy
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_toricPoint_convMul_and_injective_and_mem_toricPts_iff_and_natCard
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_nodeUnit_eq_residue_toricLift_and_mul_and_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_AlgebraicCurve_GluedPic0SliceOps
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_isSeparated_of_valuationRing
+public import Theorems.Thm_AlgebraicCurve_GluedPic0_ker_toPic0Pair_eq_range_nodeUnit
+public import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_addSubgroup_extendsToPlace_addMonoidHom_gluedPic0_eq_ptsSp_symm
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_hasPrincipalDivisors_and_constantsAreBase_and_surjective_residueField_fbar
+public import Theorems.Thm_AlgebraicCurve_GluedPic0_exists_zsmul_eq_zero_and_toPic0Pair_eq
+public import Theorems.Thm_AlgebraicCurve_GluedPic0_natCard_ker_toPic0Pair_inf_torsionBy
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_toricPoint_convMul_and_injective_and_mem_toricPts_iff_and_natCard
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_nodeUnit_eq_residue_toricLift_and_mul_and_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_exists_linearMap_finiteSubmodule_tateModule_jH_toPic0Pair_of_ne
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.TranscendenceTower.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.injEq AlgebraicCurve.TranscendenceTower.mk.injEq AlgebraicCurve.PoleDivisorPackage.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.sizeOf_spec AlgebraicCurve.PoleDivisorPackage.mk.injEq
@@ -43,11 +41,11 @@ namespace A2MidBody
 theorem convMul_single {A L G : Type*} [CommRing A] [CommRing L] [Algebra A L] [AddCommGroup G]
     (χ χ' : WithConv (AddMonoidAlgebra A G →ₐ[A] L)) (g : G) :
     (χ * χ') (AddMonoidAlgebra.single g 1) = χ (AddMonoidAlgebra.single g 1) * χ' (AddMonoidAlgebra.single g 1) := by
-  simp [AlgHom.convMul_apply, AddMonoidAlgebra.comul_single]
+  simp [AlgHom.convMul_apply]
 
 theorem convOne_single {A L G : Type*} [CommRing A] [CommRing L] [Algebra A L] [AddCommGroup G] (g : G) :
     (1 : WithConv (AddMonoidAlgebra A G →ₐ[A] L)) (AddMonoidAlgebra.single g 1) = 1 := by
-  simp [AlgHom.convOne_apply, AddMonoidAlgebra.counit_single]
+  simp [AddMonoidAlgebra.counit_single]
 
 theorem convPow_single {A L G : Type*} [CommRing A] [CommRing L] [Algebra A L] [AddCommGroup G]
     (χ : WithConv (AddMonoidAlgebra A G →ₐ[A] L)) (g : G) (n : ℕ) :
@@ -80,7 +78,7 @@ theorem exists_algHom_comp_eq (A : ValuationSubring (AlgebraicClosure ℚ)) (t m
     refine mem_of_pow_eq_one A _ m hm ?_
     rw [← map_pow, AddMonoidAlgebra.single_pow, one_pow]
     have : m • v = 0 := by
-      funext i; simp [nsmul_eq_mul]
+      funext i; simp
     rw [this]
     exact map_one χ
   let φ : Multiplicative (Fin t → ZMod m) →* ↥A :=
@@ -128,7 +126,7 @@ theorem gen_tor (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) 
     rw [e]
     simp only [JZeroNeronObjectAtP.genOfBaseChangePt, JZeroNeronObjectAtP.castOver,
       GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe, NeronModelInfra.schemeHomOverComp_coe,
-      JZeroNeronObjectAtP.muPt, Category.assoc, s]
+      JZeroNeronObjectAtP.muPt, Category.assoc]
     rw [hχring, CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
     rfl
   ·
@@ -161,7 +159,7 @@ theorem gen_tor (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) 
       show (χ (AddMonoidAlgebra.single v 1)) ^ m = 1
       rw [← map_pow, AddMonoidAlgebra.single_pow, one_pow]
       have : m • v = 0 := by
-        funext i; simp [nsmul_eq_mul]
+        funext i; simp
       rw [this]
       exact map_one χ
     rw [← hpow m, hχm, h1]

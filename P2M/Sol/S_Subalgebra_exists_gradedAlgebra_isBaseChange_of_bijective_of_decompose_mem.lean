@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subalgebra_exists_gradedAlgebra_isBaseChange_of_bijective_of_decompose_mem
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ private theorem _root_.GradedDescent.isInternal : DirectSum.IsInternal (𝒜 S' 
       intro w
       induction w using DirectSum.induction_on with
       | zero => simp
-      | of i a => simp [T, ι', DirectSum.toAddMonoid_of, DirectSum.coeAddMonoidHom_of]
+      | of i a => simp [T, ι', DirectSum.toAddMonoid_of]
       | add a b ha hb => simp only [map_add, ha, hb, Subalgebra.coe_add]
     have hTz : T z = 0 := by
       apply (DirectSum.Decomposition.isInternal 𝒜').1
@@ -61,7 +67,7 @@ private theorem _root_.GradedDescent.isInternal : DirectSum.IsInternal (𝒜 S' 
       | of j a =>
         simp only [T, DirectSum.toAddMonoid_of, AddMonoidHom.comp_apply]
         by_cases h : j = i
-        · subst h; simp [DirectSum.of_eq_same]
+        · subst h; simp
         · rw [DirectSum.of_eq_of_ne j i _ (Ne.symm h), DirectSum.of_eq_of_ne j i _ (Ne.symm h), map_zero]
       | add a b ha hb => simp only [map_add, DirectSum.add_apply, ha, hb]
     rw [hcomp] at this
@@ -69,7 +75,7 @@ private theorem _root_.GradedDescent.isInternal : DirectSum.IsInternal (𝒜 S' 
       have h3 := congrArg Subtype.val this
       simpa [ι'] using h3
     rw [DirectSum.zero_apply]
-    exact Subtype.ext (Subtype.ext (by simpa using h2))
+    exact Subtype.ext (Subtype.ext (h2))
   ·
     intro a
     refine ⟨∑ i ∈ (DirectSum.decompose 𝒜' (a : A')).support,
@@ -152,7 +158,7 @@ theorem exists_retraction (n : ℕ) :
     (DirectSum.decomposeLinearEquiv (𝒜 S' A' 𝒜' A)).toLinearMap, fun x => ?_, fun a => ?_⟩
   · simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, DirectSum.decomposeLinearEquiv_apply]
     rw [DirectSum.decompose_coe, ← DirectSum.apply_eq_component, DirectSum.of_eq_same]
-  · simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, DirectSum.decomposeLinearEquiv_apply]
+  · simp only [LinearEquiv.coe_toLinearMap, DirectSum.decomposeLinearEquiv_apply]
     rw [← coe_decompose S' A' 𝒜' A hhom a n]
     rfl
 
@@ -193,7 +199,7 @@ theorem bijective_gn (hbij : Function.Bijective (G S' A' A)) (n : ℕ) : Functio
 include hhom in
 theorem isBaseChange (hbij : Function.Bijective (G S' A' A)) (n : ℕ) : IsBaseChange S' (valn S' A' 𝒜' A n) :=
   IsBaseChange.of_equiv (LinearEquiv.ofBijective (gn S' A' 𝒜' A n) (bijective_gn S' A' 𝒜' A hhom hbij n))
-    (fun x => by simp [LinearMap.liftBaseChange_tmul])
+    (fun x => by simp)
 
 end BaseChange
 

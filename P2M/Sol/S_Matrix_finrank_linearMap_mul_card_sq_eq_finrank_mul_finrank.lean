@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_finrank_linearMap_mul_card_sq_eq_finrank_mul_finrank
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem E_mul_E_same (i j l : ι) : E k i j * E k j l = E k i l := by
   simp [E]
 
 theorem E_mul_E_of_ne (i j j' l : ι) (h : j ≠ j') : E k i j * E k j' l = 0 := by
-  simp [E, Matrix.single_mul_single_of_ne, h]
+  simp [E, h]
 
 theorem sum_E_diag : ∑ i : ι, E k i i = 1 := Matrix.sum_single_one
 
@@ -182,7 +188,7 @@ theorem extFun_smul (i₀ : ι) (g : corner k V i₀ →ₗ[k] corner k W i₀) 
   rw [map_sum]
   refine Finset.sum_congr rfl fun q _ => ?_
   have hE : Matrix.single p q (a p q) = (a p q) • E k p q := by
-    simp [E, Matrix.smul_single]
+    simp [E]
   rw [hE, smul_assoc, smul_assoc, extLin_apply, extFun_smul_k, extFun_E_smul, E_smul_extFun]
 
 variable (k V W) in

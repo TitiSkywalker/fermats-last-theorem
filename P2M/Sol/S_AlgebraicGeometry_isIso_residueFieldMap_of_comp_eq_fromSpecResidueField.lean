@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isIso_residueFieldMap_of_comp_eq_fromSpecResidueField
 
 set_option autoImplicit false
@@ -21,11 +27,11 @@ theorem solution
   have h1 : Scheme.SpecToEquivOfField (Y.residueField y) Y (u₀ ≫ f) = ⟨y, 𝟙 _⟩ := by
     rw [hu₀, ← (Scheme.SpecToEquivOfField (Y.residueField y) Y).apply_symm_apply ⟨y, 𝟙 _⟩]
     congr 1
-    simp [Scheme.SpecToEquivOfField]
+    simp
     exact (Category.id_comp _).symm
   rw [Scheme.SpecToEquivOfField_eq_iff] at h1
   obtain ⟨e, he⟩ := h1
-  simp only [Scheme.SpecToEquivOfField, Equiv.coe_fn_mk, Category.comp_id] at he e
+  simp only [Equiv.coe_fn_mk, Category.comp_id] at he e
 
   have i2 : IsLocalHom (CommRingCat.Hom.hom (Scheme.stalkClosedPointTo (u₀ ≫ f))) := Scheme.isLocalHom_stalkClosedPointTo (u₀ ≫ f)
   have h3 : Y.residue _ ≫ @Scheme.descResidueField _ _ Y _ (Scheme.stalkClosedPointTo (u₀ ≫ f)) i2 = Scheme.stalkClosedPointTo (u₀ ≫ f) :=

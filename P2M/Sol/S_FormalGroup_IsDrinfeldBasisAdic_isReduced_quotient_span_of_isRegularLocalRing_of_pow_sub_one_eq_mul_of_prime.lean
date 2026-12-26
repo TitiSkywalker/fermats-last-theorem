@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Theorems.Thm_IsLocalRing_exists_isDiscreteValuationRing_ringHom_of_finite_residueField
-import Theorems.Thm_FormalGroup_IsDrinfeldBasisAdic_exists_natCast_eq_mul_prod_pow_sub_one_of_isAdicComplete
-import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import Theorems.Thm_Associated_of_pow_eq_units_mul_pow
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_IsRegularLocalRing_exists_ringEquiv_mvPowerSeries_quotient_drinfeldForm_of_eq_mul
-import Theorems.Thm_MvPowerSeries_isReduced_residueField_tensorProduct_quotient_span_C_mul_sub_mul_of_sub_drinfeldForm_mem_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Theorems.Thm_IsLocalRing_exists_isDiscreteValuationRing_ringHom_of_finite_residueField
+public import Theorems.Thm_FormalGroup_IsDrinfeldBasisAdic_exists_natCast_eq_mul_prod_pow_sub_one_of_isAdicComplete
+public import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+public import Theorems.Thm_Associated_of_pow_eq_units_mul_pow
+public import Theorems.Thm_IsRegularLocalRing_exists_ringEquiv_mvPowerSeries_quotient_drinfeldForm_of_eq_mul
+public import Theorems.Thm_MvPowerSeries_isReduced_residueField_tensorProduct_quotient_span_C_mul_sub_mul_of_sub_drinfeldForm_mem_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_IsDrinfeldBasisAdic_isReduced_quotient_span_of_isRegularLocalRing_of_pow_sub_one_eq_mul_of_prime
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing MvFormalGroup.End.instMonoid MvFormalGroup.End.instSemiring MvFormalGroup.End.instAddCommMonoid MvFormalGroup.Hom.instZero MvFormalGroup.Hom.instAdd MvFormalGroup.Hom.instAddCommMonoid MvFormalGroup.instIsCommAddMv MvFormalGroup.instIsCommOfFormalGroup instTopologicallyFGOfFiniteType
 attribute [-simp] MvFormalGroup.Hom.toPowerSeries_sub MvFormalGroup.linearPartHom_intCast MvFormalGroup.constantCoeff_negSeries MvFormalGroup.toPowerSeries_invHom MvFormalGroup.linearPartHom_neg MvFormalGroup.End.toPowerSeries_sub MvFormalGroup.End.toPowerSeries_neg MvFormalGroup.constantCoeff_invSeries MvFormalGroup.negApprox_zero MvFormalGroup.Hom.toPowerSeries_neg MvFormalGroup.Hom.toPowerSeries_neg' MvFormalGroup.linearPartHom_apply MvFormalGroup.linearPart_zero MvFormalGroup.linearPart_X MvFormalGroup.End.toPowerSeries_mul MvFormalGroup.Hom.toPowerSeries_add MvFormalGroup.End.toPowerSeries_add MvFormalGroup.End.toPowerSeries_one MvFormalGroup.End.toPowerSeries_zero MvFormalGroup.Hom.toPowerSeries_zero MvFormalGroup.linearPartHom_natCast MvFormalGroup.Hom.toPowerSeries_zero' MvFormalGroup.End.toPowerSeries_natCast MvFormalGroup.mk.injEq MvFormalGroup.nthSeries_zero MvFormalGroup.Hom.mk.sizeOf_spec MvFormalGroup.Hom.mk.injEq MvFormalGroup.mk.sizeOf_spec MvFormalGroup.e3_one MvFormalGroup.e3_zero MvFormalGroup.e3_two MvFormalGroup.e2_one MvFormalGroup.e2_zero FormalGroup.LawHom.ofMvHom_series MvFormalGroup.e1_apply FormalGroup.LawHom.toMvHom_toPowerSeries
@@ -67,8 +71,7 @@ lemma prod_X_add_C_mul :
     (natDegree_C_mul_le _ _).trans (by simp)
   have hmonic : p.Monic := by
     apply (monic_X_pow q).sub_of_left
-    calc degree (C ((X : Polynomial (ZMod q)) ^ (q - 1)) * X) ≤ 1 := by
-            exact (degree_le_natDegree).trans (by exact_mod_cast hdeg1)
+    calc degree (C ((X : Polynomial (ZMod q)) ^ (q - 1)) * X) ≤ 1 := (degree_le_natDegree).trans (by exact_mod_cast hdeg1)
       _ < degree ((X : Polynomial (Polynomial (ZMod q))) ^ q) := by
             rw [degree_X_pow]; exact_mod_cast hq1
   have hnat : p.natDegree = q := by
@@ -108,7 +111,7 @@ lemma prod_X_add_C_mul :
 lemma prod_add_mul_eq {B : Type*} [CommRing B] (ψ : ZMod q →+* B) (a b : B) :
     ∏ c : ZMod q, (a + ψ c * b) = a ^ q - b ^ (q - 1) * a := by
   have h := congrArg (eval₂RingHom (eval₂RingHom ψ b) a) (prod_X_add_C_mul q)
-  simp only [map_prod, map_add, map_sub, map_mul, map_pow] at h
+  simp only [map_prod, map_sub, map_mul, map_pow] at h
   simpa [Polynomial.coe_eval₂RingHom, eval₂_X, eval₂_C] using h
 
 end Universal
@@ -194,14 +197,14 @@ theorem mul_prod_sub_drinfeldForm_mem_pow
     obtain ⟨k, hk⟩ := dvd_coeff_drinP q m
     have hdeg : m 0 + m 1 = q + 1 := by
       have hw := drinP_isHomogeneous q (MvPolynomial.mem_support_iff.mp hm)
-      simpa [Finsupp.weight_apply, Finsupp.sum_fintype, Fin.sum_univ_two] using hw
+      simpa [Finsupp.weight_apply, Finsupp.sum_fintype] using hw
     rw [hk, map_mul, map_natCast, Fin.prod_univ_two]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    simp only [Matrix.cons_val_one, Matrix.head_cons]
     have hmon : x₀ ^ m 0 * x₁ ^ m 1 ∈ 𝔪 ^ (q + 1) := by
       rw [← hdeg, pow_add]; exact Ideal.mul_mem_mul (Ideal.pow_mem_pow hx₀ _) (Ideal.pow_mem_pow hx₁ _)
     have : ((q : ℕ) : R) * (Int.castRingHom R k) * (x₀ ^ m 0 * x₁ ^ m 1) ∈ 𝔪 ^ (q + 2) := by
       rw [pow_succ']; exact Ideal.mul_mem_mul (𝔪.mul_mem_right _ hqm) hmon
-    simpa [mul_assoc] using this
+    simpa using this
   have hsplit : x₀ * (∏ c : ZMod q, P c) - (x₀ * x₁ ^ q - x₀ ^ q * x₁) =
       x₀ * ((∏ c : ZMod q, P c) - ∏ c : ZMod q, (x₁ + ((c.val : ℕ) : R) * x₀)) +
         (x₀ * ∏ c : ZMod q, (x₁ + ((c.val : ℕ) : R) * x₀) - (x₀ * x₁ ^ q - x₀ ^ q * x₁)) := by ring
@@ -275,7 +278,7 @@ theorem chart
     have hq1 : q - 1 ≠ 0 := by
       have := (Fact.out : q.Prime).two_le
       omega
-    exact Associated.of_pow_eq_units_mul_pow (ι ϖ) Fd (q - 1) hq1 hunit.unit (by simpa using hpow)
+    exact Associated.of_pow_eq_units_mul_pow (ι ϖ) Fd (q - 1) hq1 hunit.unit (hpow)
 
   have hπF : g (σ ϖ) = ((w⁻¹ : Rˣ) : R) * Fd := by
     have : ι ϖ = g (σ ϖ) := by rw [← RingHom.comp_apply, hgσ]
@@ -291,10 +294,10 @@ theorem chart
           Ideal.add_mem _ hx₁ (Ideal.mul_mem_left _ _ hx₀)
         simpa using Ideal.add_mem _ h2 h3
       have := Ideal.prod_mem_prod (s := (Finset.univ : Finset (ZMod q))) (fun c _ => hPc c)
-      simpa [Finset.prod_const, ZMod.card] using this
+      simpa [Finset.prod_const] using this
     have : x₀ * ∏ c : ZMod q, P c ∈ maximalIdeal R ^ (1 + q) := by
       rw [pow_add]; exact Ideal.mul_mem_mul (by simpa using hx₀) h1
-    simpa [hFd, add_comm] using this
+    simpa [add_comm] using this
   have hqmem : ((q : ℕ) : R) ∈ maximalIdeal R := by
     have hq1 : q - 1 ≠ 0 := by
       have := (Fact.out : q.Prime).two_le

@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
-import Theorems.Thm_Submodule_conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
+public import Theorems.Thm_Submodule_conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_mul_mem_uHeckeSet_and_mul_mem_uHeckeSet_of_mem_finiteIdeleStabilizer_meetOrder
 
 set_option autoImplicit false
@@ -157,8 +160,7 @@ theorem s1_exists_basis_of_isLattice (M : Submodule ℤ K) [Submodule.IsLattice 
   refine ⟨n, bZ.extendOfIsLattice ℚ, ?_⟩
   have hrange : Set.range (bZ.extendOfIsLattice ℚ) = M.subtype '' Set.range bZ := by
     ext x
-    simp only [Set.mem_range, Module.Basis.extendOfIsLattice_apply, Set.mem_image,
-      Submodule.coe_subtype]
+    simp only [Set.mem_range, Module.Basis.extendOfIsLattice_apply, Submodule.coe_subtype]
     exact ⟨fun ⟨k, hk⟩ => ⟨bZ k, ⟨k, rfl⟩, hk⟩, fun ⟨y, ⟨k, hk⟩, hy⟩ => ⟨k, by rw [hk]; exact hy⟩⟩
   rw [hrange, ← Submodule.map_span, bZ.span_eq, Submodule.map_top, Submodule.range_subtype]
 

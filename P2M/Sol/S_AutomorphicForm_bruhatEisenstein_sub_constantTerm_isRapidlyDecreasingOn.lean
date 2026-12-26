@@ -1,77 +1,41 @@
-import Mathlib.Analysis.Fourier.AddCircleMulti
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Basis.Submodule
-import Mathlib.Topology.Algebra.Group.OpenMapping
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Calculus.Deriv.ZPow
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Topology.Instances.Matrix
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Analysis.Normed.Operator.Mul
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.Algebra.Field.Periodic
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Definitions.Def_AutomorphicForm_WeylSelectors
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Mathlib.NumberTheory.NumberField.Ideal.Asymptotics
-import Mathlib.NumberTheory.LSeries.SumCoeff
-import Mathlib.Data.Finsupp.Encodable
-import Theorems.Thm_AutomorphicForm_WeylIntegrable_Dy_pos
-import Theorems.Thm_AutomorphicForm_WeylIntegrable_Dy_eq_prod_mul_relIndex
-import Theorems.Thm_AutomorphicForm_WeylIntegrable_norm_apply_weyl_unipotent_le_uniform
-import Theorems.Thm_AutomorphicForm_WeylIntegrable_dilate_finPart_of_snd_eq
-import Theorems.Thm_AutomorphicForm_WeylIntegrable_rpow_Dy_le_translate_of_le
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_WindowedSiegelSet
-import Mathlib.Algebra.Module.ZLattice.Summable
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Theorems.Thm_AutomorphicForm_WindowedSiegel_exists_isCompact_cover_of_archHeight_le
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_AutomorphicForm_archHeight_glArch_centralScalar_mul
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_AutomorphicForm_ComplexIwasawa
-import Theorems.Thm_AutomorphicForm_ComplexIwasawa_kC_mem_specialUnitaryGroup
-import Theorems.Thm_NumberField_mixedEmbedding_exists_pos_forall_le_prod_placeNorm_pow_mult_sum_mul_repr_stdBasis
-import Theorems.Thm_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import P2M.Util
+module
+public import Mathlib.Analysis.Fourier.AddCircleMulti
+public import Mathlib.Topology.Algebra.Group.OpenMapping
+public import Definitions.Def_NumberField_AdelicBox
+public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_WeylSelectors
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import Theorems.Thm_AutomorphicForm_WeylIntegrable_Dy_pos
+public import Theorems.Thm_AutomorphicForm_WeylIntegrable_Dy_eq_prod_mul_relIndex
+public import Theorems.Thm_AutomorphicForm_WeylIntegrable_norm_apply_weyl_unipotent_le_uniform
+public import Theorems.Thm_AutomorphicForm_WeylIntegrable_dilate_finPart_of_snd_eq
+public import Theorems.Thm_AutomorphicForm_WeylIntegrable_rpow_Dy_le_translate_of_le
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+public import Theorems.Thm_AutomorphicForm_WindowedSiegel_exists_isCompact_cover_of_archHeight_le
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_AutomorphicForm_archHeight_glArch_centralScalar_mul
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ComplexIwasawa
+public import Theorems.Thm_AutomorphicForm_ComplexIwasawa_kC_mem_specialUnitaryGroup
+public import Theorems.Thm_NumberField_mixedEmbedding_exists_pos_forall_le_prod_placeNorm_pow_mult_sum_mul_repr_stdBasis
+public import Theorems.Thm_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn
@@ -2189,7 +2153,7 @@ private theorem radFloor_pos (hg : g.det ≠ 0) : 0 < radFloor g := by
 
 private theorem floor_aux {A D f : ℝ} (hA : 0 < A) (hD : 0 < D) (u : ℝ) :
     min (D / (1 + 2 * f ^ 2)) (A / 2) * (1 + u ^ 2) ≤ A * (u - f) ^ 2 + D := by
-  have h1 : 1 + u ^ 2 ≤ (1 + 2 * f ^ 2) + 2 * (u - f) ^ 2 := by nlinarith [sq_nonneg (u - 2 * f), sq_nonneg f]
+  have h1 : 1 + u ^ 2 ≤ (1 + 2 * f ^ 2) + 2 * (u - f) ^ 2 := by linarith [sq_nonneg (u - 2 * f), sq_nonneg f]
   have hf2 : 0 < 1 + 2 * f ^ 2 := by positivity
   have hmin0 : 0 ≤ min (D / (1 + 2 * f ^ 2)) (A / 2) := le_min (div_nonneg hD.le hf2.le) (by linarith)
   calc min (D / (1 + 2 * f ^ 2)) (A / 2) * (1 + u ^ 2)
@@ -2822,6 +2786,7 @@ p2m_reactivate "P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapid
 section RowASol_M4aTate_WI_Coset
 
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -3011,6 +2976,7 @@ p2m_reactivate "P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapid
 section RowASol_M4aTate_WI_Dec
 
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -3075,6 +3041,7 @@ p2m_reactivate "P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapid
 section RowASol_M4aTate_WI_S4Base
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -3371,6 +3338,7 @@ p2m_reactivate "P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapid
 section RowASol_M4aTate_WI_Arch
 
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -3564,6 +3532,7 @@ p2m_reactivate "P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapid
 section RowASol_M4aTate_WI_Latt
 
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -3716,6 +3685,7 @@ p2m_reactivate "P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapid
 section RowASol_M4aTate_WI_R2
 
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -3883,6 +3853,7 @@ p2m_reactivate "P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapid
 section RowASol_M4aTate_WI_Fin
 
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -4062,6 +4033,7 @@ p2m_reactivate "P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapid
 section RowASol_M4aTate_WI_Asm
 
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -4288,6 +4260,7 @@ p2m_reactivate "P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapid
 section RowASol_M4aTate_WI_LatticeSum
 
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -4517,6 +4490,7 @@ p2m_reactivate "P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapid
 section RowASol_M4aTate_WI_DyScale
 
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -4686,6 +4660,7 @@ p2m_reactivate "P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapid
 section RowASol_M4aP3B_SliceCombination
 
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -5039,6 +5014,7 @@ p2m_reactivate "P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapid
 section RowASol_M4aP3B_SliceSum
 
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -8030,7 +8006,7 @@ private theorem exists_angle_dirFreq_eq_pairFreq (hw : w.IsComplex) (𝔫 : Idea
   have him : z.im = ℓ₁ := rfl
   rw [hre, him]
   field_simp [hm]
-  nlinarith [hsq]
+  linarith [hsq]
 
 end ArchDirTheta
 p2m_reactivate "P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.M4aP3B P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.M4aP3B.TorusCT P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.M4aP3B.TorusIBP P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.M4aP3B.RealIwasawa P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.M4aP3B.PlaceSplit P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.M4aP3B.SpanRep P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.M4aP3B.PlaceEstimate P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.AutomorphicForm P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.AutomorphicForm.WeylIntegrable P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.NumberField P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.NumberField.AdelicCountability P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.M4aS4 P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.M4aP3B.BorelSplit P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.M4aP3B.BoxEquidistribution P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.M4aP3B.Truncation P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.M4aP3B.LatticeTail P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.M4aP3B.SliceAffine P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.M4aP3B.FrameDock P2MW.S_AutomorphicForm_bruhatEisenstein_sub_constantTerm_isRapidlyDecreasingOn.M4aP3B.JT1cAssembly"
@@ -8146,7 +8122,7 @@ private theorem radFloorC_mul_le_radC_sq (hg : g.det ≠ 0) (z : ℂ) :
   have h1 : 1 + normSq z
       ≤ (1 + 2 * normSq (lineCentre g)) + 2 * normSq (z - lineCentre g) := by
     rw [normSq_apply z, normSq_apply (lineCentre g), normSq_apply (z - lineCentre g), sub_re, sub_im]
-    nlinarith [sq_nonneg (z.re - 2 * (lineCentre g).re), sq_nonneg (z.im - 2 * (lineCentre g).im)]
+    linarith [sq_nonneg (z.re - 2 * (lineCentre g).re), sq_nonneg (z.im - 2 * (lineCentre g).im)]
   rw [radC_sq_eq hg z]
   calc radFloorC g * (1 + normSq z)
       ≤ radFloorC g * ((1 + 2 * normSq (lineCentre g)) + 2 * normSq (z - lineCentre g)) :=
@@ -8159,7 +8135,7 @@ private theorem radFloorC_mul_le_radC_sq (hg : g.det ≠ 0) (z : ℂ) :
         add_le_add
           (mul_le_mul_of_nonneg_right (by rw [radFloorC]; exact min_le_left _ _) hf2.le)
           (mul_le_mul_of_nonneg_right (by rw [radFloorC]; exact min_le_right _ _)
-            (by nlinarith [normSq_nonneg (z - lineCentre g)]))
+            (by linarith [normSq_nonneg (z - lineCentre g)]))
     _ = botNormSqC g * normSq (z - lineCentre g) + normSq g.det / botNormSqC g := by
         field_simp [hf2.ne', hA.ne']
         ring
@@ -8204,7 +8180,7 @@ variable {g}
 private theorem lineDelta_pos (hg : g.det ≠ 0) (z₀ : ℂ) (θ : ℝ) : 0 < lineDelta g z₀ θ := by
   have hA := botNormSqC_pos g hg
   have h1 : 0 < normSq g.det / botNormSqC g ^ 2 := div_pos (normSq_pos.mpr hg) (by positivity)
-  exact Real.sqrt_pos.mpr (by nlinarith [sq_nonneg (lineW g z₀ θ).im])
+  exact Real.sqrt_pos.mpr (by linarith [sq_nonneg (lineW g z₀ θ).im])
 
 private theorem det_lineMat (z₀ : ℂ) (θ : ℝ) : (lineMat g z₀ θ).det = -lineDelta g z₀ θ := by
   rw [lineMat, Matrix.det_fin_two_of]
@@ -8227,7 +8203,7 @@ private theorem towerRatio_lineMat_le (hg : g.det ≠ 0) (z₀ : ℂ) (θ : ℝ)
     have h1 : (‖g.det‖ / botNormSqC g) ^ 2
         ≤ (lineW g z₀ θ).im ^ 2 + normSq g.det / botNormSqC g ^ 2 := by
       rw [div_pow, ← normSq_eq_norm_sq]
-      nlinarith [sq_nonneg (lineW g z₀ θ).im]
+      linarith [sq_nonneg (lineW g z₀ θ).im]
     calc ‖g.det‖ / botNormSqC g
         = Real.sqrt ((‖g.det‖ / botNormSqC g) ^ 2) := (Real.sqrt_sq (by positivity)).symm
       _ ≤ _ := Real.sqrt_le_sqrt h1
@@ -8383,7 +8359,7 @@ private theorem isRowIsometry_rotGLC (β : ℝ) : IsRowIsometry (rotGLC β) := b
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.of_apply]
     rw [← map_mul, ← map_mul, ← map_sub]
     have h : Real.cos β * Real.cos β - -Real.sin β * Real.sin β = 1 := by
-      nlinarith [Real.sin_sq_add_cos_sq β]
+      linarith [Real.sin_sq_add_cos_sq β]
     rw [h, map_one, norm_one]
   · intro x y
     rw [rotGLC_coe]
@@ -8456,7 +8432,7 @@ private theorem exists_smooth_circle_lift {x y : ℝ → ℝ} (hx : ContDiff ℝ
     have : Complex.normSq z₀ = 1 := by
       simp only [Complex.normSq_mk, hz₀]
       have := hcirc 0
-      nlinarith
+      linarith
     rw [Complex.norm_def, this, Real.sqrt_one]
   have hz₀ne : z₀ ≠ 0 := by
     intro h
@@ -8506,14 +8482,14 @@ private theorem exists_smooth_circle_lift {x y : ℝ → ℝ} (hx : ContDiff ℝ
       simp [hψ_def, intervalIntegral.integral_same]
     rw [hψ0, hcos₀, hsin₀]
     have := hcirc 0
-    nlinarith
+    linarith
   have hkey : ∀ t, Real.cos (ψ t) = x t ∧ Real.sin (ψ t) = y t := by
     intro t
     have hsum : (x t - Real.cos (ψ t)) ^ 2 + (y t - Real.sin (ψ t)) ^ 2 = 0 := by
       have h1 := hcirc t
       have h2 := huconst t
       have h3 := Real.sin_sq_add_cos_sq (ψ t)
-      nlinarith
+      linarith
     have h1 : (x t - Real.cos (ψ t)) ^ 2 = 0 ∧ (y t - Real.sin (ψ t)) ^ 2 = 0 := by
       constructor <;> nlinarith [sq_nonneg (x t - Real.cos (ψ t)),
         sq_nonneg (y t - Real.sin (ψ t))]
@@ -9170,8 +9146,8 @@ private theorem exists_chart_angles (hg : g.det ≠ 0) (z₀ : ℂ) (θ : ℝ) {
     have hns : (linePhat g z₀ θ (chartClamp a b η t)).im ^ 2
         ≤ normSq (linePhat g z₀ θ (chartClamp a b η t)) := by
       rw [normSq_apply]
-      nlinarith [sq_nonneg (linePhat g z₀ θ (chartClamp a b η t)).re]
-    nlinarith
+      linarith [sq_nonneg (linePhat g z₀ θ (chartClamp a b η t)).re]
+    linarith
   have hPlt : ∀ t, (linePhat g z₀ θ (chartClamp a b η t)).im ^ 2 < 1 := fun t =>
     lt_of_le_of_lt (hPbound t) (by linarith)
   have hPne1 : ∀ t, (linePhat g z₀ θ (chartClamp a b η t)).im ≠ 1 := by
@@ -9201,7 +9177,7 @@ private theorem exists_chart_angles (hg : g.det ≠ 0) (z₀ : ℂ) (θ : ℝ) {
       0 < Real.cos (-Real.arcsin ((linePhat g z₀ θ (chartClamp a b η t)).im)) := by
     intro t
     rw [hcosδ t]
-    exact Real.sqrt_pos.2 (by nlinarith [hPbound t])
+    exact Real.sqrt_pos.2 (by linarith [hPbound t])
 
   have hxs : ContDiff ℝ ∞ fun t =>
       (linePhat g z₀ θ (chartClamp a b η t)).re
@@ -9228,7 +9204,7 @@ private theorem exists_chart_angles (hg : g.det ≠ 0) (z₀ : ℂ) (θ : ℝ) {
     intro t
     have hc2 : Real.cos (-Real.arcsin ((linePhat g z₀ θ (chartClamp a b η t)).im)) ^ 2
         = 1 - (linePhat g z₀ θ (chartClamp a b η t)).im ^ 2 := by
-      rw [hcosδ t, Real.sq_sqrt (by nlinarith [hPlt t])]
+      rw [hcosδ t, Real.sq_sqrt (by linarith [hPlt t])]
     have hrow := normSq_linePhat_add_lineQSq hg z₀ θ (chartClamp a b η t)
     have hsq : Real.sqrt (lineQSq g z₀ θ (chartClamp a b η t)) ^ 2
         = lineQSq g z₀ θ (chartClamp a b η t) :=
@@ -9240,7 +9216,7 @@ private theorem exists_chart_angles (hg : g.det ≠ 0) (z₀ : ℂ) (θ : ℝ) {
       ring
     have hcne := (hcosδ_pos t).ne'
     field_simp
-    nlinarith [hc2, hrow, hsq, hns]
+    linarith [hc2, hrow, hsq, hns]
   obtain ⟨ψf, hψs, hψcos, hψsin, _⟩ := exists_smooth_circle_lift hxs hys hcircle
 
   refine ⟨μf, ψf, fun t => -Real.arcsin ((linePhat g z₀ θ (chartClamp a b η t)).im),
@@ -9491,8 +9467,8 @@ private theorem exists_chart_angles_P (hg : g.det ≠ 0) (z₀ : ℂ) (θ : ℝ)
     have hns : (lineQhat g z₀ θ (chartClamp a b η t)).im ^ 2
         ≤ lineQSq g z₀ θ (chartClamp a b η t) := by
       rw [lineQSq, normSq_apply]
-      nlinarith [sq_nonneg (lineQhat g z₀ θ (chartClamp a b η t)).re]
-    nlinarith
+      linarith [sq_nonneg (lineQhat g z₀ θ (chartClamp a b η t)).re]
+    linarith
   have hQlt : ∀ t, (lineQhat g z₀ θ (chartClamp a b η t)).im ^ 2 < 1 := fun t =>
     lt_of_le_of_lt (hQbound t) (by linarith)
   have hQne1 : ∀ t, (lineQhat g z₀ θ (chartClamp a b η t)).im ≠ 1 := by
@@ -9522,7 +9498,7 @@ private theorem exists_chart_angles_P (hg : g.det ≠ 0) (z₀ : ℂ) (θ : ℝ)
       0 < Real.cos (-Real.arcsin ((lineQhat g z₀ θ (chartClamp a b η t)).im)) := by
     intro t
     rw [hcosδ t]
-    exact Real.sqrt_pos.2 (by nlinarith [hQbound t])
+    exact Real.sqrt_pos.2 (by linarith [hQbound t])
 
   have hxs : ContDiff ℝ ∞ fun t =>
       (lineQhat g z₀ θ (chartClamp a b η t)).re
@@ -9550,7 +9526,7 @@ private theorem exists_chart_angles_P (hg : g.det ≠ 0) (z₀ : ℂ) (θ : ℝ)
     intro t
     have hc2 : Real.cos (-Real.arcsin ((lineQhat g z₀ θ (chartClamp a b η t)).im)) ^ 2
         = 1 - (lineQhat g z₀ θ (chartClamp a b η t)).im ^ 2 := by
-      rw [hcosδ t, Real.sq_sqrt (by nlinarith [hQlt t])]
+      rw [hcosδ t, Real.sq_sqrt (by linarith [hQlt t])]
     have hrow := normSq_linePhat_add_lineQSq hg z₀ θ (chartClamp a b η t)
     have hsq : Real.sqrt (normSq (linePhat g z₀ θ (chartClamp a b η t))) ^ 2
         = normSq (linePhat g z₀ θ (chartClamp a b η t)) :=
@@ -9562,7 +9538,7 @@ private theorem exists_chart_angles_P (hg : g.det ≠ 0) (z₀ : ℂ) (θ : ℝ)
       ring
     have hcne := (hcosδ_pos t).ne'
     field_simp
-    nlinarith [hc2, hrow, hsq, hns]
+    linarith [hc2, hrow, hsq, hns]
   obtain ⟨ψf, hψs, hψcos, hψsin, _⟩ := exists_smooth_circle_lift hxs hys hcircle
 
   refine ⟨μf, ψf, fun t => -Real.arcsin ((lineQhat g z₀ θ (chartClamp a b η t)).im),
@@ -10554,7 +10530,7 @@ private theorem abs_lineQSq_sub_le (hg : g.det ≠ 0) (z₀ : ℂ) (θ t : ℝ) 
       have h2 : ‖botQ g z₀‖ ^ 2 ≤ R0 ^ 2 := by
         rw [hR0, radC, Real.sq_sqrt (add_nonneg (normSq_nonneg _) (normSq_nonneg _)),
           ← normSq_eq_norm_sq]
-        nlinarith [normSq_nonneg (botP g z₀)]
+        linarith [normSq_nonneg (botP g z₀)]
       nlinarith [norm_nonneg (botQ g z₀), hR0_pos.le]
     have hRd : ‖(R0 : ℂ) - (Rt : ℂ)‖ ≤ Real.sqrt (botNormSqC g) * |t| := by
       rw [← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs, abs_sub_comm]
@@ -11363,7 +11339,7 @@ private theorem exists_psi_tower_bound {m : ℝ} (hm : 0 < m) (hm' : m < 1 / 2) 
     have h1 := hone (chartClamp a b η t)
     have h2 := Complex.im_sq_le_normSq (h₁ (chartClamp a b η t))
     have h3 := hN_ge t
-    constructor <;> nlinarith [sq_nonneg (h₁ (chartClamp a b η t)).im]
+    constructor <;> linarith [sq_nonneg (h₁ (chartClamp a b η t)).im]
   have hWpos : ∀ t, 0 < 1 - (h₁ (chartClamp a b η t)).im ^ 2 := fun t => hJpos.trans_le (hWrange t).1
 
   have hWeq : (fun t => 1 - (h₁ (chartClamp a b η t)).im ^ 2)

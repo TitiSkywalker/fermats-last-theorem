@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_ModularCurve_exists_algHom_qExpFunctionFieldC_gammaH_coe_eq_div_of_map_eq_smul_qExpansion_slash
-import Theorems.Thm_Complex_exists_ringHom_integralClosure_int_apply_eq_of_isPrimitiveRoot
-import Theorems.Thm_ModularCurve_exists_apply_eq_qExpand_of_coe_mem_qExpFunctionFieldC_gammaH_bot_of_cuspExpansion_S
-import Theorems.Thm_ModularCurve_apply_eq_qExpand_jqModC_of_coe_eq_qExpand_jqModC_of_cuspExpansion_S
-import Theorems.Thm_ModularCurve_dvd_of_qExpand_eq_qExpand_jqModC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_ModularCurve_exists_algHom_qExpFunctionFieldC_gammaH_coe_eq_div_of_map_eq_smul_qExpansion_slash
+public import Theorems.Thm_Complex_exists_ringHom_integralClosure_int_apply_eq_of_isPrimitiveRoot
+public import Theorems.Thm_ModularCurve_exists_apply_eq_qExpand_of_coe_mem_qExpFunctionFieldC_gammaH_bot_of_cuspExpansion_S
+public import Theorems.Thm_ModularCurve_apply_eq_qExpand_jqModC_of_coe_eq_qExpand_jqModC_of_cuspExpansion_S
+public import Theorems.Thm_ModularCurve_dvd_of_qExpand_eq_qExpand_jqModC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpand_jqModC_not_mem_qExpFunctionFieldC_gammaH_bot_of_charP
 attribute [-instance] CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL CohCarrier.Gen.dia.sizeOf_spec CohCarrier.Gen.U.injEq CohCarrier.Gen.T.sizeOf_spec CohCarrier.Gen.U.sizeOf_spec CohCarrier.Gen.T.injEq CohCarrier.Gen.dia.injEq CohCarrier.HeckeData.mk.sizeOf_spec CohCarrier.HeckeData.opAlgHom_X CohCarrier.HeckeData.toMLₒ_apply CohCarrier.HeckeData.mk.injEq CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply
@@ -39,7 +43,7 @@ theorem gammaH_bot_le_of_dvd {M M' : ℕ} [NeZero M] [NeZero M'] (h : M ∣ M') 
   ext
   have := congrArg (ZMod.castHom h (ZMod M)) h11
   rw [map_intCast, map_one] at this
-  first | simpa using this | simpa [Gamma0Map] using this | (simp at this ⊢; exact this)
+  first | exact this | simpa [Gamma0Map] using this | (simp at this ⊢; exact this)
 
 end NonmemPen14
 
@@ -65,8 +69,7 @@ theorem solution
       ModularGroup.S
 
   have hle : ModularCurve.qExpFunctionFieldC K (CohCarrier.GammaH N ⊥) ≤
-      ModularCurve.qExpFunctionFieldC K (CohCarrier.GammaH (N * d) ⊥) := by
-    exact ModularCurve.qExpFunctionFieldC_mono K (NonmemPen14.gammaH_bot_le_of_dvd (dvd_mul_right N d))
+      ModularCurve.qExpFunctionFieldC K (CohCarrier.GammaH (N * d) ⊥) := ModularCurve.qExpFunctionFieldC_mono K (NonmemPen14.gammaH_bot_le_of_dvd (dvd_mul_right N d))
   let x' : ModularCurve.qExpFunctionFieldC K (CohCarrier.GammaH (N * d) ⊥) :=
     ⟨ModularCurve.qExpand K d (ModularCurve.jqModC K), hle hmem⟩
   obtain ⟨y, hy⟩ :=

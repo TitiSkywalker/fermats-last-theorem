@@ -1,9 +1,16 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant
 set_option Elab.async false
+set_option Elab.async true
 open scoped MatrixGroups
 
 namespace WL12Pen

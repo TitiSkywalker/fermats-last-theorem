@@ -1,9 +1,12 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib.RingTheory.Norm.Basic
-import Mathlib.LinearAlgebra.Dimension.Free
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Mathlib.RingTheory.Norm.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -49,7 +52,7 @@ private theorem mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
 private theorem exists_ord_pos : ∃ f : F, f ≠ 0 ∧ 0 < v.ord f := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
   refine ⟨(π : F), ?_, ?_⟩
-  · simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+  · simpa [ne_eq] using hπ.ne_zero
   · rw [v.ord_coe_irreducible hπ]
     exact one_pos
 
@@ -200,7 +203,7 @@ theorem irreducible_mk_comap {g : F} (hg0 : g ≠ 0)
   ·
 
     rintro ⟨a, ha⟩ ⟨b, hb⟩ hab
-    have hab' : g = a * b := by simpa [Subtype.ext_iff] using hab
+    have hab' : g = a * b := by simpa using hab
     have ha0 : a ≠ 0 := by
       rintro rfl
       exact hg0 (by simpa using hab')

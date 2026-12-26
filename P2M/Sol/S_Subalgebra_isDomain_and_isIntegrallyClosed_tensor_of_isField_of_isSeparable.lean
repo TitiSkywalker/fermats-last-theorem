@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_TensorProduct_isDomain_and_isIntegrallyClosed_of_isField_of_isSeparable
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_TensorProduct_isDomain_and_isIntegrallyClosed_of_isField_of_isSeparable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subalgebra_isDomain_and_isIntegrallyClosed_tensor_of_isField_of_isSeparable
 
 open scoped TensorProduct

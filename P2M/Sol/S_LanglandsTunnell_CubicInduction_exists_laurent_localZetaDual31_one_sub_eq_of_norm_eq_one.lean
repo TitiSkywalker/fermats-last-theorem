@@ -1,17 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_laurent_localZeta_eq_prod_localLFactorAt_mul_of_twistedDifference
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integrable_mul_charExt_mul_modulus_cpow_of_twistedDifference
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eventually_threefold_twistedDifference_dualJacquetValueFn_eq_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_dualJacquetValueSlices_eventually_eq_and_eq_zero_and_eq_mul_sum
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_laurent_localZeta_eq_prod_localLFactorAt_mul_of_twistedDifference
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integrable_mul_charExt_mul_modulus_cpow_of_twistedDifference
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eventually_threefold_twistedDifference_dualJacquetValueFn_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_laurent_localZetaDual31_one_sub_eq_of_norm_eq_one
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply
@@ -31,7 +28,7 @@ variable (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
 private theorem range_units_val_eq :
     Set.range (Units.val : (v.adicCompletion K)ˣ → v.adicCompletion K) = {0}ᶜ := by
   ext x
-  simp only [Set.mem_range, Set.mem_compl_iff, Set.mem_singleton_iff]
+  simp only [Set.mem_range, Set.mem_compl_iff]
   constructor
   · rintro ⟨u, rfl⟩
     exact u.ne_zero
@@ -217,7 +214,7 @@ private theorem add (hq : q ≠ 0) {P₁ P₂ : ℂ → ℂ} (h₁ : IsLaurentIn
 private theorem pow (hq : q ≠ 0) {P : ℂ → ℂ} (h : IsLaurentInQPow q P) (n : ℕ) :
     IsLaurentInQPow q fun s => P s ^ n := by
   induction n with
-  | zero => simpa using const q 1
+  | zero => exact const q 1
   | succ n ih => simpa only [pow_succ] using mul hq ih h
 
 private theorem eval_comp (hq : q ≠ 0) (Q : Polynomial ℂ) {f : ℂ → ℂ} (hf : IsLaurentInQPow q f) :
@@ -289,11 +286,9 @@ private theorem modulus_eq_of_mem_shell {j : ℤ} {x : v.adicCompletion ℚ} (hx
 
 private def unitShell : Set (v.adicCompletion ℚ) := {x | Valued.v x = 1}
 
-private theorem isAddHaarMeasure_selfDualHaarAt' : (selfDualHaarAt ℚ v).IsAddHaarMeasure := by
-  exact WeylTranslateZeta.isAddHaarMeasure_selfDualHaarAt ℚ v
+private theorem isAddHaarMeasure_selfDualHaarAt' : (selfDualHaarAt ℚ v).IsAddHaarMeasure := WeylTranslateZeta.isAddHaarMeasure_selfDualHaarAt ℚ v
 
-private theorem sFinite_mulMeasure_selfDualHaarAt' : SFinite (mulMeasure (selfDualHaarAt ℚ v)) := by
-  exact WeylTranslateZeta.sFinite_mulMeasure_selfDualHaarAt ℚ v
+private theorem sFinite_mulMeasure_selfDualHaarAt' : SFinite (mulMeasure (selfDualHaarAt ℚ v)) := WeylTranslateZeta.sFinite_mulMeasure_selfDualHaarAt ℚ v
 
 attribute [local instance] sFinite_mulMeasure_selfDualHaarAt'
 
@@ -301,7 +296,7 @@ private theorem isClopen_shell (j : ℤ) : IsClopen (shell v j) := by
   obtain ⟨x₀, hx₀⟩ := HeightOneSpectrum.valuedAdicCompletion_surjective ℚ v (WithZero.exp (-j))
   have hset : shell v j = {x | Valued.v.restrict x = Valued.v.restrict x₀} := by
     ext x
-    simp only [shell, Set.mem_setOf_eq, Valuation.restrict_inj, hx₀]
+    simp only [shell, Valuation.restrict_inj, hx₀]
   have hne : Valued.v.restrict x₀ ≠ 0 := by
     intro h0
     have h1 : Valued.v x₀ = Valued.v (0 : v.adicCompletion ℚ) :=
@@ -426,7 +421,7 @@ private theorem dualFn_coe_units (a : (v.adicCompletion ℚ)ˣ) :
     dualFn v ν Φ a =
       (∫ x : v.adicCompletion ℚ, jacquetValue v (dualTranslate v ν Φ a x) ∂(selfDualHaarAt ℚ v)) *
         ((modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ)⁻¹ := by
-  simp [dualFn, a.ne_zero]
+  simp [dualFn]
 
 end DualTorusValues
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_laurent_localZetaDual31_one_sub_eq_of_norm_eq_one.LaurentZetaSlot"
@@ -615,7 +610,7 @@ private theorem eventually_twistedDiff₃_unitProj_dualFn_eq_zero (hν : ∀ i, 
     rw [LaurentZetaSlot.slotScalar, if_neg h] at h'
     exact (mul_eq_zero.mp h').resolve_right (Units.ne_zero _)
   have h__af := (h2 χ hχ α hc₀ hc₁ (dualFn v ν Φ) (dualFn_zero v ν Φ) (fun a => by rw [dualFn_coe_units]; rfl))
-  simp only [LaurentZetaSlot.twistedDiff₃, LaurentZetaSlot.unitProj, LaurentZetaSlot.unitShell] at h__af ⊢
+  simp only [LaurentZetaSlot.twistedDiff₃, LaurentZetaSlot.unitShell] at h__af ⊢
   exact h__af
 
 end WeylTranslateZeta
@@ -692,20 +687,17 @@ variable (ν : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) (Φ : (Fin 3 →
 
 private theorem eventually_dualFn_eq (hν : ∀ i, IsLocallyConstant (ν i)) (hΦl : IsLocallyConstant Φ)
     (hΦc : HasCompactSupport Φ) (t : v.adicCompletion ℚ) (ht : t ≠ 0) :
-    ∀ᶠ t' in 𝓝 t, dualFn v ν Φ t' = dualFn v ν Φ t := by
-  exact eventually_dualFn_eq' v ν Φ hν hΦl hΦc t ht
+    ∀ᶠ t' in 𝓝 t, dualFn v ν Φ t' = dualFn v ν Φ t := eventually_dualFn_eq' v ν Φ hν hΦl hΦc t ht
 
 private theorem exists_dualFn_eq_zero_of_lt (hν : ∀ i, IsLocallyConstant (ν i)) (hΦl : IsLocallyConstant Φ)
     (hΦc : HasCompactSupport Φ) :
-    ∃ B : ℝ, ∀ t : v.adicCompletion ℚ, B < (modulus t : ℝ) → dualFn v ν Φ t = 0 := by
-  exact exists_dualFn_eq_zero_of_lt' v ν Φ hν hΦl hΦc
+    ∃ B : ℝ, ∀ t : v.adicCompletion ℚ, B < (modulus t : ℝ) → dualFn v ν Φ t = 0 := exists_dualFn_eq_zero_of_lt' v ν Φ hν hΦl hΦc
 
 private theorem localZetaDual31_eq_localZeta_dualFn (χ : (v.adicCompletion ℚ)ˣ →* ℂˣ) (s : ℂ) :
     letI := localBorel ℚ v
     localZetaDual31 v (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v))) (selfDualHaarAt ℚ v)
         (fun h => jacquetWhittaker3 v ν Φ (h * antidiagonal3 v)) χ (1 - s) 1 =
-      localZeta (selfDualHaarAt ℚ v) (dualFn v ν Φ) χ⁻¹ (1 - s) := by
-  exact localZetaDual31_eq_localZeta_dualFn' v ν Φ χ s
+      localZeta (selfDualHaarAt ℚ v) (dualFn v ν Φ) χ⁻¹ (1 - s) := localZetaDual31_eq_localZeta_dualFn' v ν Φ χ s
 
 end
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_laurent_localZetaDual31_one_sub_eq_of_norm_eq_one.LaurentZetaSlot P2MW.S_LanglandsTunnell_CubicInduction_exists_laurent_localZetaDual31_one_sub_eq_of_norm_eq_one.WeylTranslateZeta"
@@ -845,7 +837,7 @@ theorem solution
       (fun t ht => eventually_dualFn_eq v ν Φ hν hΦ.1 hΦ.2 t ht) (exists_dualFn_eq_zero_of_lt v ν Φ hν hΦ.1 hΦ.2)
       (by
         have h := eventually_twistedDiff₃_unitProj_dualFn_eq_zero v ν Φ hν hΦ.1 hΦ.2 χ hχ c hα
-        simp only [LaurentZetaSlot.twistedDiff₃, LaurentZetaSlot.unitProj, LaurentZetaSlot.unitShell] at h
+        simp only [LaurentZetaSlot.twistedDiff₃, LaurentZetaSlot.unitShell] at h
         exact h)
   refine ⟨fun s => P (1 - s), ?_, fun s hs => ?_⟩
   ·

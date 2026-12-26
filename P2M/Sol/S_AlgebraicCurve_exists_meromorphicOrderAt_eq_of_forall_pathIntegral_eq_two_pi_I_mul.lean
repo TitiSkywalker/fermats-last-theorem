@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
-import Theorems.Thm_AlgebraicCurve_Place_analyticAt_evalAt_extChartAt_symm_of_mem
-import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_exists_isPrimitiveAlong_of_forall_ordDifferential_nonneg
-import Theorems.Thm_AlgebraicCurve_isPrimitiveAlong_comp_extChartAt_of_hasDerivAt_readDifferential
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_RegularDifferentials
+public import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
+public import Theorems.Thm_AlgebraicCurve_Place_analyticAt_evalAt_extChartAt_symm_of_mem
+public import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
+public import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_exists_isPrimitiveAlong_of_forall_ordDifferential_nonneg
+public import Theorems.Thm_AlgebraicCurve_isPrimitiveAlong_comp_extChartAt_of_hasDerivAt_readDifferential
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_meromorphicOrderAt_eq_of_forall_pathIntegral_eq_two_pi_I_mul
 
 set_option autoImplicit false
@@ -57,12 +62,12 @@ theorem ord_neg_of_not_mem (v : Place K F) {f : F} (hf : f ∉ v.toValuationSubr
         have := congrArg (fun a : v.toValuationSubring => (a : F)) (u.inv_mul)
         simpa [hu] using this
       have := congrArg (· * f) h1
-      simpa [inv_mul_cancel_right₀ hf0, mul_assoc, inv_mul_cancel₀ hf0] using this
+      simpa [inv_mul_cancel_right₀ hf0, mul_assoc] using this
     rw [← this]
     exact SetLike.coe_mem _
   have ha : (⟨f⁻¹, hinv⟩ : v.toValuationSubring) ≠ 0 := by
     intro h
-    exact inv_ne_zero hf0 (by simpa using congrArg Subtype.val h)
+    exact inv_ne_zero hf0 (congrArg Subtype.val h)
   have := ord_pos_of_not_isUnit v ha hu
   rw [show ((⟨f⁻¹, hinv⟩ : v.toValuationSubring) : F) = f⁻¹ from rfl, v.ord_inv] at this
   omega
@@ -78,7 +83,7 @@ theorem finite_setOf_not_mem [HasPrincipalDivisors K F] {f : F} (hf0 : f ≠ 0) 
   refine (D.support.finite_toSet).subset fun w hw => ?_
   have h := ord_neg_of_not_mem w hw
   rw [← hD w] at h
-  simpa [Finsupp.mem_support_iff] using h.ne
+  simpa using h.ne
 
 theorem isRational_of_isAlgClosed [IsAlgClosed K] (w : Place K F) [w.FiniteResidue] :
     w.IsRational := by
@@ -519,7 +524,7 @@ theorem isPathConnected_ball_diff_singleton (c : ℂ) {r : ℝ} (hr : 0 < r) :
         simp only [f, add_sub_cancel_left, norm_mul, Complex.norm_real, Real.norm_eq_abs,
           abs_of_pos hcoef]
         rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-        nlinarith
+        linarith
       · intro h
         rw [mem_singleton_iff] at h
         have : ((r / (1 + ‖y‖) : ℝ) : ℂ) * y = 0 := by
@@ -1001,7 +1006,7 @@ theorem meromorphicAt_expInt (s : Place ℂ F) :
         have h2 : HasDerivAt (fun z => Complex.exp (-(Φ₁ z - Φ₁ z₀)))
             (Complex.exp (-(Φ₁ z - Φ₁ z₀)) * (-(R z))) z := by
           have := ((hΦ₁ z hz).sub_const (Φ₁ z₀)).neg.cexp
-          simpa using this
+          exact this
         have h3 := h1.mul h2
         have hRR : R z = R' z := (hP z hzB hzc).1
         refine h3.congr_deriv ?_
@@ -1062,7 +1067,7 @@ theorem meromorphicAt_expInt (s : Place ℂ F) :
     rw [eventually_nhdsWithin_iff]
     filter_upwards [Metric.ball_mem_nhds c hr] with z hz hzc
     rw [hfKM z hz hzc]
-    simp only [hM_def, hG_def, smul_eq_mul]
+    simp only [hM_def, smul_eq_mul]
     rw [(hP z hz hzc).2.2.2.2, mul_zpow]
     ring
   have hmero : MeromorphicAt f c := by
@@ -1110,5 +1115,5 @@ theorem solution
   let X : Setup F :=
     { hfg := hfg, hF := hF', D := D, θ := θ, hθ := hθ, hres := hres, hper := hper
       P₀ := (φ v).symm z
-      hP₀ := by simpa [Finsupp.mem_support_iff] using hz }
+      hP₀ := by simpa using hz }
   exact ⟨X.expInt, fun w => X.meromorphicAt_expInt w⟩

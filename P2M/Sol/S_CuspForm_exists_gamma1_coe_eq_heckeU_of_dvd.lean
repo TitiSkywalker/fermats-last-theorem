@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
-import Theorems.Thm_ModularForm_mdifferentiable_heckeU
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
+public import Theorems.Thm_ModularForm_mdifferentiable_heckeU
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_gamma1_coe_eq_heckeU_of_dvd
 
 set_option autoImplicit false
@@ -74,7 +79,7 @@ theorem exists_cocycle {N ℓ : ℕ} (hℓ : ℓ ≠ 0) (hℓN : ℓ ∣ N) (g :
             rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at hc ⊢
             exact dvd_trans (Int.natCast_dvd_natCast.mpr hℓN) hc) x).val := by
   haveI : NeZero ℓ := ⟨hℓ⟩
-  have hcN : ((g 1 0 : ℤ) : ZMod N) = 0 := by simpa using Gamma0_mem.mp hg
+  have hcN : ((g 1 0 : ℤ) : ZMod N) = 0 := Gamma0_mem.mp hg
   have hNc : (N : ℤ) ∣ g 1 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hcN
   have hcℓ : ((g 1 0 : ℤ) : ZMod ℓ) = 0 := by
     rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
@@ -121,7 +126,7 @@ theorem heckeU_slash_eq_smul {N ℓ : ℕ} (hℓN : ℓ ∣ N) (k : ℤ) (f : �
   · simp
   haveI : NeZero ℓ := ⟨hℓ⟩
   have hcℓ : ((g 1 0 : ℤ) : ZMod ℓ) = 0 := by
-    have hc : ((g 1 0 : ℤ) : ZMod N) = 0 := by simpa using Gamma0_mem.mp hg
+    have hc : ((g 1 0 : ℤ) : ZMod N) = 0 := Gamma0_mem.mp hg
     rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at hc ⊢
     exact dvd_trans (Int.natCast_dvd_natCast.mpr hℓN) hc
   rw [heckeU_eq_sum_zmod, SlashAction.sum_slash, Finset.smul_sum]
@@ -144,7 +149,7 @@ theorem mem_Gamma1_of {N : ℕ} {γ : SL(2, ℤ)} (hc : (N : ℤ) ∣ γ 1 0) (h
     rw [hc', hd, mul_one, mul_zero, sub_zero] at this
     exact this
   rw [Gamma1_mem]
-  exact ⟨by simpa using ha, by simpa using hd, by simpa using hc'⟩
+  exact ⟨ha, hd, hc'⟩
 
 variable {N : ℕ} {k : ℤ}
 

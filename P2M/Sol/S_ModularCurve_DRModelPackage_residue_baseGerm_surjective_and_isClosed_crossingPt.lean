@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackage_residue_baseGerm_surjective_and_isClosed_crossingPt
 
 set_option autoImplicit false
@@ -70,7 +76,7 @@ theorem residue_germ_surjective_and_isClosed {O : Type u} [CommRing O] [IsLocalR
     haveI : IsClosedImmersion s := by rw [hs']; infer_instance
     have hrange : Set.range s.base = {x} := by
       ext y
-      simp only [Set.mem_range, Set.mem_singleton_iff]
+      simp only [Set.mem_singleton_iff]
       constructor
       · rintro ⟨q, rfl⟩
         rw [Subsingleton.elim q pt]

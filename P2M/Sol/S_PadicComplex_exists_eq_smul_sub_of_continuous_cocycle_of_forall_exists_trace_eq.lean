@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_PadicComplex_GaloisAction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicComplex_GaloisAction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicComplex_exists_eq_smul_sub_of_continuous_cocycle_of_forall_exists_trace_eq
 
 set_option autoImplicit false
@@ -157,7 +163,7 @@ lemma mem_USub_of_forall {σ : F.fixingSubgroup} (h : ∀ i, (σ : Γ) ((bM M₁
   have hm' : m = ∑ i, (bM M₁).repr ⟨m, hm⟩ i • ((bM M₁ i : M₁) : Ω) := by
     have := congrArg (M₁.val) hrepr
     rw [map_sum] at this
-    simp only [IntermediateField.val_mk, map_smul, IntermediateField.coe_val] at this
+    simp only [IntermediateField.val_mk, IntermediateField.coe_val] at this
     exact this
   rw [hm', map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_

@@ -1,30 +1,23 @@
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Definitions.Def_ModularCurve_HeckeAlgebraHom
-import Definitions.Def_CuspForm_EigenformCoefficientRing
-import Theorems.Thm_ModularCurve_periodMap_injective
-import Theorems.Thm_ModularCurve_periodMap_mem_parabolicHoms
-import Theorems.Thm_ModularCurve_heckeOperatorHom_periodMap_of_isNormalizedEigenform
-import Theorems.Thm_ModularCurve_heckeOperatorHom_periodMap_of_isNormalizedEigenform_of_dvd
-import Theorems.Thm_ModularCurve_Period_heckeOperatorHom_preserves_parabolic
-import Theorems.Thm_ModularCurve_periodMap_add
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.Algebra.EuclideanDomain.Int
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.GroupTheory.Finiteness
-import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
-import P2M.Util
+module
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Definitions.Def_ModularCurve_HeckeAlgebraHom
+public import Definitions.Def_CuspForm_EigenformCoefficientRing
+public import Theorems.Thm_ModularCurve_periodMap_injective
+public import Theorems.Thm_ModularCurve_periodMap_mem_parabolicHoms
+public import Theorems.Thm_ModularCurve_heckeOperatorHom_periodMap_of_isNormalizedEigenform
+public import Theorems.Thm_ModularCurve_heckeOperatorHom_periodMap_of_isNormalizedEigenform_of_dvd
+public import Theorems.Thm_ModularCurve_Period_heckeOperatorHom_preserves_parabolic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_Period_exists_parabolicRealization
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 open scoped MatrixGroups
@@ -237,7 +230,7 @@ noncomputable def parCastLin (K : Type*) [CommRing K] :
 theorem parCastLin_apply {K : Type*} [CommRing K] (c : Fin rN → K) :
     parCastLin N K c = ∑ i, c i • parCast K (Gamma0 N) (b N i) := by
   classical
-  simp only [parCastLin, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [parCastLin, LinearMap.coe_comp, Function.comp_apply,
     Finsupp.linearCombination_apply]
   rw [Finsupp.sum_fintype]
   · rfl
@@ -345,7 +338,7 @@ theorem parCastLin_injective {K : Type*} [Field K] :
       | mem s hs =>
           refine ⟨v ⟨s, hs⟩, ?_⟩
           have := congrFun hψ ⟨s, hs⟩
-          simp only [LinearMap.comp_apply, Submodule.subtype_apply, Pi.smul_apply,
+          simp only [Submodule.subtype_apply, Pi.smul_apply,
             smul_eq_mul] at this
           exact this
       | one => exact ⟨0, by simp⟩
@@ -390,8 +383,7 @@ theorem parCastLin_injective {K : Type*} [Field K] :
     have heq : snf.bN i = snf.a i • (⟨snf.bM (snf.f i), hbMmem⟩ : P) :=
       Subtype.ext (snf.snf i)
     have := congrArg (fun x => (snf.bN).repr x i) heq
-    simp only [Module.Basis.repr_self, Finsupp.single_eq_same, map_smul, Finsupp.smul_apply,
-      smul_eq_mul] at this
+    simp only [Module.Basis.repr_self, Finsupp.single_eq_same, map_smul, smul_eq_mul] at this
     exact .of_mul_eq_one _ this.symm
 
   let einj : parabolicHoms ℤ (Gamma0 N) ℤ ≃ₗ[ℤ] P :=
@@ -427,7 +419,7 @@ theorem parCastLin_injective {K : Type*} [Field K] :
       snf.bM.repr v (snf.f l) = ∑ s, (snf.bM.repr (Pi.single s 1) (snf.f l)) * v s := by
     intro l v
     have hv : v = ∑ s, v s • (Pi.single s 1 : S → ℤ) := by
-      funext s'; simp [Finset.sum_apply, Pi.single_apply]
+      funext s'; simp [Pi.single_apply]
     conv_lhs => rw [hv, map_sum]
     simp only [Finsupp.coe_finsetSum, Finset.sum_apply, map_smul, Finsupp.smul_apply,
       smul_eq_mul, mul_comm]
@@ -458,7 +450,7 @@ theorem parCastLin_injective {K : Type*} [Field K] :
       ∑ i', ((snf.bN.toMatrix bP') l (eidx.symm i') : K) * g i' = 0 := by
     intro l
     have h := hΛ l
-    simp only [hrepr, Int.cast_mul, ← mul_assoc] at h
+    simp only [hrepr, Int.cast_mul] at h
     have ha_ne : ((snf.a l : ℤ) : K) ≠ 0 := by
       rcases Int.isUnit_iff.mp (ha_unit l) with h1 | h1 <;> simp [h1]
     have h2 : ((snf.a l : ℤ) : K) * ∑ i', g i' * ((snf.bN.toMatrix bP') l (eidx.symm i') : K) = 0 := by
@@ -506,7 +498,7 @@ theorem det_submatrix_eq_zero_of_mulVec_eq_zero {A : Type*} [CommRing A] [IsDoma
   refine ⟨v, hv, ?_⟩
   ext i
   have := congrFun hSv (e i)
-  simpa [Matrix.mulVec, Matrix.submatrix] using this
+  simpa [Matrix.mulVec] using this
 
 theorem exists_mulVec_eq_zero_of_forall_det_submatrix_eq_zero {K : Type*} [Field K]
     {m r : ℕ} (S : Matrix (Fin m) (Fin r) K)
@@ -519,7 +511,7 @@ theorem exists_mulVec_eq_zero_of_forall_det_submatrix_eq_zero {K : Type*} [Field
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro v hv
     by_contra hv0
-    exact hno v hv0 (by simpa using hv)
+    exact hno v hv0 (hv)
   have hrank : S.rank = r := by
     unfold Matrix.rank
     rw [LinearMap.finrank_range_of_inj hinj, Module.finrank_fin_fun]
@@ -584,12 +576,12 @@ theorem exists_mulVec_eq_zero_map_of_map_injective' {A L k : Type*} [CommRing A]
       refine ⟨v, hv, ?_⟩
       ext i
       have := congrFun hSv (e.symm i)
-      simpa [Matrix.mulVec, Matrix.submatrix, Matrix.map] using this)
+      simpa [Matrix.mulVec, Matrix.submatrix] using this)
   obtain ⟨w, hw, hSw⟩ := h
   refine ⟨w, hw, ?_⟩
   ext i
   have := congrFun hSw (e i)
-  simpa [Matrix.mulVec, Matrix.submatrix, Matrix.map] using this
+  simpa [Matrix.mulVec, Matrix.submatrix] using this
 
 end ModularCurve.MinorsKernel
 p2m_reactivate "P2MW.S_ModularCurve_Period_exists_parabolicRealization.ModularCurve P2MW.S_ModularCurve_Period_exists_parabolicRealization.ModularCurve.SpanCast P2MW.S_ModularCurve_Period_exists_parabolicRealization.ModularCurve.SolC3c"
@@ -722,12 +714,12 @@ theorem solution (N : ℕ) [NeZero N]
         simp only [block, Matrix.map_apply, Matrix.sub_apply, Matrix.smul_apply,
           Matrix.one_apply, map_sub]
         congr 1
-        simp only [smul_eq_mul, mul_ite, mul_one, mul_zero, apply_ite ι, map_zero]
+        simp only [smul_eq_mul, mul_ite, mul_one, mul_zero, apply_ite ι]
         congr 1
         exact CuspForm.eigenLift_coe hint ℓ
       haveI : NeZero (ℓ : ℕ) := ⟨ℓ.2.ne_zero⟩
       have hrow : (S.map ι).mulVec c (⟨ℓ, hℓF⟩, i) = ((block ℓ).map ι).mulVec c i := by
-        simp only [Matrix.mulVec, S, Matrix.map_apply, dotProduct]
+        simp only [Matrix.mulVec, S, Matrix.map_apply]
       rw [hrow, hblock]
       exact congrFun (hEig ℓ) i
 
@@ -749,7 +741,7 @@ theorem solution (N : ℕ) [NeZero N]
         · simp only [smul_eq_mul, mul_ite, mul_one, mul_zero, apply_ite red, map_zero]
       funext i
       have hrow : (S.map red).mulVec w (⟨ℓ, hℓF⟩, i) = ((block ℓ).map red).mulVec w i := by
-        simp only [Matrix.mulVec, S, Matrix.map_apply, dotProduct]
+        simp only [Matrix.mulVec, S, Matrix.map_apply]
       have := congrFun hSw (⟨ℓ, hℓF⟩, i)
       rw [hrow, hblock_red] at this
       exact this

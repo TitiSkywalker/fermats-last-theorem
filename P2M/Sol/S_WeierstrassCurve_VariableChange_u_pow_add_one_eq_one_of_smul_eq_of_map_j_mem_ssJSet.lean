@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_eq_two_of_j_ne_zero_of_j_ne_1728
-import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_dvd_four_of_j_eq_1728
-import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_dvd_six_of_j_eq_zero
-import Theorems.Thm_ModularCurve_ssJSet_eq_ssJSetHasse
-import Theorems.Thm_ModularCurve_ofNat1728_mem_ssJSetHasse_iff
-import Theorems.Thm_ModularCurve_zero_mem_ssJSetHasse_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_eq_two_of_j_ne_zero_of_j_ne_1728
+public import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_dvd_four_of_j_eq_1728
+public import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_dvd_six_of_j_eq_zero
+public import Theorems.Thm_ModularCurve_ssJSet_eq_ssJSetHasse
+public import Theorems.Thm_ModularCurve_ofNat1728_mem_ssJSetHasse_iff
+public import Theorems.Thm_ModularCurve_zero_mem_ssJSetHasse_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_VariableChange_u_pow_add_one_eq_one_of_smul_eq_of_map_j_mem_ssJSet
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -33,11 +38,11 @@ theorem val_u_pow_eq_one_of_smul_eq {F : Type*} [Field F] (E : WeierstrassCurve 
     orderOf_dvd_iff_pow_eq_one.mp ((orderOf_dvd_natCard _).trans hcard)
   have h2 : C ^ n = 1 := by
     have h := congrArg Subtype.val h1
-    simpa using h
+    exact h
   have h3 : C.u ^ n = 1 := by
     rw [← u_pow, h2, VariableChange.one_def]
   have h4 := congrArg Units.val h3
-  simpa using h4
+  exact h4
 
 theorem pow_eq_one_of_pow_eq_one_of_dvd {F : Type*} [Monoid F] (x : F) (n m : ℕ) (h : x ^ n = 1)
     (hd : n ∣ m) : x ^ m = 1 := by

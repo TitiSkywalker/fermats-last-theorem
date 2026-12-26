@@ -1,8 +1,13 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_PeriodMap
-import Theorems.Thm_ModularCurve_Period_heckeOperatorHom_preserves_parabolic
-import Theorems.Thm_CohCarrier_heckeT_top_apply_eq_heckeOperatorHom
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Theorems.Thm_ModularCurve_Period_heckeOperatorHom_preserves_parabolic
+public import Theorems.Thm_CohCarrier_heckeT_top_apply_eq_heckeOperatorHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_isParabolicHom_heckeT_top
 
 set_option autoImplicit false

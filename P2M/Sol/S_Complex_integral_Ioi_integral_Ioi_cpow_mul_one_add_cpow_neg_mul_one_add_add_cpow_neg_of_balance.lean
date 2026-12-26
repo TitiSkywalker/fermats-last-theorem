@@ -1,6 +1,10 @@
-import Theorems.Thm_Complex_integrableOn_and_integral_Ioi_cpow_mul_one_add_cpow_neg_eq_Gamma_mul_Gamma_div
-import Mathlib
-import P2M.Util
+module
+public import Theorems.Thm_Complex_integrableOn_and_integral_Ioi_cpow_mul_one_add_cpow_neg_eq_Gamma_mul_Gamma_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_integral_Ioi_integral_Ioi_cpow_mul_one_add_cpow_neg_mul_one_add_add_cpow_neg_of_balance
 
 set_option autoImplicit false
@@ -223,7 +227,7 @@ theorem integrable_h (A a b D : ℂ) (hA : 0 < A.re) (hbA : 0 < (b - A).re) (haD
     refine Integrable.congr ?_ heq.symm
     refine Integrable.const_mul ?_ _
     have hI := integrableOn_betaR (a := (a + D).re - A.re) (c := D.re - A.re + b.re)
-      (by simpa using haD) (by have := hba; simp only [sub_re, add_re] at this ⊢; linarith)
+      (haD) (by have := hba; simp only [sub_re, add_re] at this ⊢; linarith)
     exact hI
 
 theorem main (A a b D : ℂ) (hA : 0 < A.re) (hbA : 0 < (b - A).re) (haD : 0 < (a + D - A).re)

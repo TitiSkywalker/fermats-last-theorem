@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Theorems.Thm_Valued_exists_forall_v_sub_eq_one_and_v_det_eq_one_of_v_sub_sum_div_lt_one
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_v_sub_sum_div_sub_le_of_forall_eq_mul_prod_zpow_mul_one_add
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_mul_prod_zpow_mul_one_add_of_isUnit
-import Theorems.Thm_CerednikDrinfeld_Omega_holRing_eq_and_affinoid_zero_eq
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_exists_smul_stdVertex_eq_fst_and_mul_smul_stdVertex_eq_snd
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_adj_stdVertex_iff_eq_smul_of_uniformizer
-import Theorems.Thm_CerednikDrinfeld_Omega_v_apply_smul_mul_zpow_sum_stabWidth_mul_pathCycle_mul_walkCycle_eq_of_isUnit_of_eq_theta
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Theorems.Thm_Valued_exists_forall_v_sub_eq_one_and_v_det_eq_one_of_v_sub_sum_div_lt_one
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_v_sub_sum_div_sub_le_of_forall_eq_mul_prod_zpow_mul_one_add
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_mul_prod_zpow_mul_one_add_of_isUnit
+public import Theorems.Thm_CerednikDrinfeld_Omega_holRing_eq_and_affinoid_zero_eq
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_exists_smul_stdVertex_eq_fst_and_mul_smul_stdVertex_eq_snd
+public import Theorems.Thm_CerednikDrinfeld_Omega_v_apply_smul_mul_zpow_sum_stabWidth_mul_pathCycle_mul_walkCycle_eq_of_isUnit_of_eq_theta
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_v_det_eq_one_of_isUnit_det_pathCycle_of_finite
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq CerednikDrinfeld.Mumford.walkOverlap_nil_right CerednikDrinfeld.Mumford.walkOverlap_nil_left LocalGL2.swapUnit_val
 
@@ -410,7 +413,7 @@ theorem coe_mk_mul_smul_eq (R K₀ : Type) [CommRing R] [Field K₀] [Algebra R 
     rw [Matrix.GeneralLinearGroup.coe_mul, hs, hn]
     ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
   rw [coe_smul_upperHalfPlane, pmoebius_mk K₀ _ _ (moebius_denom_ne_zero_of_mem K₀ z.2 _), moebius]
-  simp only [hmat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [hmat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.empty_val', Matrix.cons_val_fin_one, map_one, map_zero, one_mul, add_zero]
   rw [add_div, mul_div_cancel_right₀ _ hz0, div_eq_mul_inv]
 
@@ -557,9 +560,9 @@ theorem solution
 
   have hϖK₀ : algebraMap R K₀ ϖ ≠ 0 := (map_ne_zero_iff _ (IsFractionRing.injective R K₀)).2 hϖ.ne_zero
   let nM : GL (Fin 2) K₀ := Matrix.GeneralLinearGroup.mkOfDetNeZero !![1, 0; 0, algebraMap R K₀ ϖ]
-    (by simp [Matrix.det_fin_two, hϖK₀])
+    (by simp [hϖK₀])
   let sM : R → GL (Fin 2) K₀ := fun t => Matrix.GeneralLinearGroup.mkOfDetNeZero !![algebraMap R K₀ t, 1; 1, 0]
-    (by simp [Matrix.det_fin_two])
+    (by simp)
   have hn : (nM : Matrix (Fin 2) (Fin 2) K₀) = !![1, 0; 0, algebraMap R K₀ ϖ] := rfl
   have hs : ∀ t : R, (sM t : Matrix (Fin 2) (Fin 2) K₀) = !![algebraMap R K₀ t, 1; 1, 0] := fun t => rfl
   obtain ⟨-, -, -, hsn_iff, -⟩ := CerednikDrinfeld.BruhatTits.adj_stdVertex_iff_eq_smul_of_uniformizer R K₀ ϖ hϖ nM hn sM hs

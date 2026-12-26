@@ -1,19 +1,16 @@
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_exists_mem_sigmaCentralizer_eq_mul_of_ideleNorm_det_eq_one_of_forall_ne_scalar_of_finrank_eq_two
-import Theorems.Thm_AutomorphicForm_isMulRightInvariant_twistedCentralizer_adeleRing_of_normString_eq_toTensorGL_centralScalar_of_finrank_eq_two
-import Theorems.Thm_AutomorphicForm_map_genuineRingEquiv_sigmaGL_and_toTensorGL_and_includeLeft
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_idelesBaseChange
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_exists_mem_sigmaCentralizer_eq_mul_of_ideleNorm_det_eq_one_of_forall_ne_scalar_of_finrank_eq_two
+public import Theorems.Thm_AutomorphicForm_isMulRightInvariant_twistedCentralizer_adeleRing_of_normString_eq_toTensorGL_centralScalar_of_finrank_eq_two
+public import Theorems.Thm_AutomorphicForm_map_genuineRingEquiv_sigmaGL_and_toTensorGL_and_includeLeft
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_idelesBaseChange
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_measure_fundamentalDomain_op_twistedCentralizer_inter_ideleNorm_det_Icc_eq_mul_log_of_forall_ne_scalar_of_finrank_eq_two
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply AutomorphicForm.cpowChar_apply_val ContinuousAddEquiv.preimage_mulLeft_smul LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
@@ -405,7 +402,7 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L]
 
 theorem sigmaTensor_includeLeft (σ : L ≃ₐ[K] L) (l : L) :
     sigmaTensor K L B σ (l ⊗ₜ[K] (1 : B)) = σ l ⊗ₜ[K] (1 : B) := by
-  simp [sigmaTensor, Algebra.TensorProduct.map_tmul]
+  simp [sigmaTensor]
 
 theorem sigmaGL_map_includeLeft (σ : L ≃ₐ[K] L) (g : GL (Fin 2) L) :
     sigmaGL K L B σ (Matrix.GeneralLinearGroup.map
@@ -425,7 +422,7 @@ theorem sigmaGL_toTensorGL (σ : L ≃ₐ[K] L) (g : GL (Fin 2) B) :
   show sigmaTensor K L B σ ((Algebra.TensorProduct.includeRight : B →ₐ[K] L ⊗[K] B) (g i j)) =
     (Algebra.TensorProduct.includeRight : B →ₐ[K] L ⊗[K] B) (g i j)
   rw [Algebra.TensorProduct.includeRight_apply]
-  simp [sigmaTensor, Algebra.TensorProduct.map_tmul]
+  simp [sigmaTensor]
 
 variable {K L B} in
 theorem scalar_mul_comm {R : Type*} [CommRing R] (c : Rˣ) (g : GL (Fin 2) R) :
@@ -444,8 +441,7 @@ theorem toTensorGL_scalar (z : Bˣ) :
       (Matrix.GeneralLinearGroup.scalar (Fin 2) z) = _
   refine Units.ext (Matrix.ext fun i j => ?_)
   rw [Matrix.GeneralLinearGroup.map_apply]
-  simp only [Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply, Matrix.diagonal_apply, Units.coe_map,
-    MonoidHom.coe_coe]
+  simp only [Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply, Matrix.diagonal_apply, MonoidHom.coe_coe]
   split_ifs <;> simp
 
 theorem det_scalar_two {R : Type*} [CommRing R] (z : Rˣ) :
@@ -595,7 +591,7 @@ theorem det_map_baseChange (s : GL (Fin 2) (AdeleRing (𝓞 K) K)) :
         (Matrix.GeneralLinearGroup.map (M4aHerbrand.GenuineDescent.genuineBaseChange K L).β s) =
       AutomorphicForm.TransversalMeasure.idelesBaseChange K L (Matrix.GeneralLinearGroup.det s) := by
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, AutomorphicForm.TransversalMeasure.idelesBaseChange,
+  simp [AutomorphicForm.TransversalMeasure.idelesBaseChange,
     M4aHerbrand.GenuineDescent.genuineBaseChange_β, RingHom.map_det]
 
 theorem logNormDet_twSection (t : ℝ) : logNormDet K L σ δ₀ c (twSection K L σ δ₀ c t) = t := by
@@ -797,7 +793,7 @@ theorem main
     rw [Set.preimage_inter, fm.injective.preimage_image, Set.inter_comm]
     congr 1
     ext t
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, hfm, Set.mem_Icc]
+    simp only [Set.mem_preimage, hfm, Set.mem_Icc]
     show normDet K L σ δ₀ c t ∈ Set.Icc a b ↔ _
     rw [logNormDet, normDet_inv, Set.mem_Icc,
       Real.log_le_log_iff (inv_pos.2 hb) (inv_pos.2 (normDet_pos K L σ δ₀ c t)),

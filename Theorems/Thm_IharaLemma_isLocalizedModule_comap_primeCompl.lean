@@ -1,7 +1,13 @@
-import Mathlib.Algebra.Module.LocalizedModule.Basic
-import Mathlib.RingTheory.Ideal.Maps
-import P2M.Util
-import P2M.Sol.S_IharaLemma_isLocalizedModule_comap_primeCompl
+module
+public import Mathlib.Algebra.Module.LocalizedModule.Basic
+public import Mathlib.RingTheory.Ideal.Maps
+public import P2M.Util
+public import P2M.Sol.S_IharaLemma_isLocalizedModule_comap_primeCompl
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

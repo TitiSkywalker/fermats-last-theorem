@@ -1,4 +1,10 @@
-import Definitions.Def_CohCarrier_Level
+module
+public import Definitions.Def_CohCarrier_Level
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -34,7 +40,7 @@ theorem frickeMat_mul (A B : SL(2, ℤ)) (hA : (N : ℤ) ∣ A 1 0) (hB : (N : �
     (hAB : (N : ℤ) ∣ (A * B) 1 0) :
     frickeMat N (A * B) hAB = frickeMat N A hA * frickeMat N B hB := by
   have hmul : ∀ i j, (A * B) i j = A i 0 * B 0 j + A i 1 * B 1 j := fun i j => by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   have hcA : A 1 0 / N * N = A 1 0 := Int.ediv_mul_cancel hA
   have e1 : A 1 0 / N * (N * B 0 1) = A 1 0 * B 0 1 := by rw [← mul_assoc, hcA]
   have e2 : (N : ℤ) * A 0 1 * (B 1 0 / N) = A 0 1 * B 1 0 := by
@@ -45,7 +51,7 @@ theorem frickeMat_mul (A B : SL(2, ℤ)) (hA : (N : ℤ) ∣ A 1 0) (hB : (N : �
   apply Matrix.SpecialLinearGroup.ext
   intro i j
   fin_cases i <;> fin_cases j <;>
-    simp [frickeMat, Matrix.mul_apply, Fin.sum_univ_two, hmul, h01] <;> linarith [e1, e2]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, hmul, h01] <;> linarith [e1, e2]
 
 theorem frickeMat_frickeMat [NeZero N] (A : SL(2, ℤ)) (h : (N : ℤ) ∣ A 1 0)
     (h' : (N : ℤ) ∣ (frickeMat N A h) 1 0) :
@@ -55,13 +61,13 @@ theorem frickeMat_frickeMat [NeZero N] (A : SL(2, ℤ)) (h : (N : ℤ) ∣ A 1 0
   intro i j
   have e01 : (N : ℤ) * A 0 1 / N = A 0 1 := Int.mul_ediv_cancel_left _ hN
   fin_cases i <;> fin_cases j <;>
-    simp [frickeMat, Int.neg_ediv_of_dvd, e01, Int.mul_ediv_cancel' h]
+    simp [Int.neg_ediv_of_dvd, e01, Int.mul_ediv_cancel' h]
 
 theorem trace_frickeMat (A : SL(2, ℤ)) (h : (N : ℤ) ∣ A 1 0) :
     ((frickeMat N A h : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace =
       ((A : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace := by
   rw [Matrix.trace_fin_two, Matrix.trace_fin_two]
-  simp [frickeMat, add_comm]
+  simp [add_comm]
 
 theorem N_dvd_of_mem_Gamma0 {A : SL(2, ℤ)} (hA : A ∈ Gamma0 N) : (N : ℤ) ∣ A 1 0 :=
   (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (Gamma0_mem.mp hA)
@@ -76,7 +82,7 @@ theorem gamma0Units_frickeMat (γ : Gamma0 N) :
     gamma0Units N ⟨frickeMat N (γ : SL(2, ℤ)) (N_dvd_of_mem_Gamma0 N γ.2), frickeMat_mem_Gamma0 N γ.2⟩ =
       (gamma0Units N γ)⁻¹ := by
   apply Units.ext
-  simp [gamma0Units, Gamma0Map, frickeMat]
+  simp [gamma0Units, Gamma0Map]
 
 variable (H : Subgroup (ZMod N)ˣ)
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_ideal_forall_projective_and_rankAtStalk_eq_iff
 
 set_option autoImplicit false
@@ -17,11 +23,11 @@ theorem exists_equiv_prod_ker {Q₁ Q₂ : Type} [AddCommGroup Q₁] [Module A Q
     [Module.Projective A Q₂] (π : Q₁ →ₗ[A] Q₂) (hπ : Function.Surjective π) :
     ∃ e : Q₁ ≃ₗ[A] Q₂ × LinearMap.ker π, ∀ x, (e x).1 = π x := by
   obtain ⟨s, hs⟩ := Module.projective_lifting_property π LinearMap.id hπ
-  have hs' : ∀ y, π (s y) = y := fun y => by simpa using LinearMap.congr_fun hs y
+  have hs' : ∀ y, π (s y) = y := fun y => LinearMap.congr_fun hs y
   refine ⟨{ toFun := fun x => (π x, ⟨x - s (π x), by simp [hs']⟩)
             invFun := fun yk => s yk.1 + yk.2
-            map_add' := fun x y => by ext <;> simp [map_add]; abel
-            map_smul' := fun a x => by ext <;> simp [map_smul, smul_sub]
+            map_add' := fun x y => by ext <;> simp; abel
+            map_smul' := fun a x => by ext <;> simp [smul_sub]
             left_inv := fun x => by simp
             right_inv := fun yk => by
               obtain ⟨y, k, hk⟩ := yk

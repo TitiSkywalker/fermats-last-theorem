@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_LaurentSeries_coeff_pow_char
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LaurentSeries_coeff_pow_char
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LaurentSeries_coeff_neg_one_mul_inv_pow_uniformizer
 attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
 
@@ -32,7 +37,7 @@ theorem main (q : ℕ) [Fact q.Prime] [CharP R q]
   set u : PowerSeries R := LaurentSeries.powerSeriesPart s with hu
   have hu0 : PowerSeries.constantCoeff u = 1 := by
     rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, hu, LaurentSeries.powerSeriesPart_coeff, hsord]
-    simpa using hs1
+    exact hs1
   have hsu : s = single (1 : ℤ) (1 : R) * HahnSeries.ofPowerSeries ℤ R u := by
     have h := LaurentSeries.ofPowerSeries_powerSeriesPart s
     rw [hsord] at h

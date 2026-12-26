@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ZMod_natCard_dvd_of_forall_pow_eq_one_units_prime_pow
 set_option autoImplicit false
 
@@ -11,7 +17,7 @@ theorem solution
   haveI : NeZero (p ^ (padicValNat p q + 1)) := ⟨pow_ne_zero _ hp.ne_zero⟩
   have hexp : Monoid.exponent H ∣ q :=
     Monoid.exponent_dvd_of_forall_pow_eq_one (fun g => Subtype.ext (by
-      have := hH g.1 g.2; simpa using this))
+      have := hH g.1 g.2; exact this))
   by_cases hp2 : p = 2
   · subst hp2
     have hcardU : Nat.card (ZMod (2 ^ (padicValNat 2 q + 1)))ˣ = 2 ^ padicValNat 2 q := by

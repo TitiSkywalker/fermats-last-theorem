@@ -1,12 +1,14 @@
-import Mathlib.NumberTheory.LSeries.Convergence
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.Constructions
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-import P2M.Util
+module
+public import Mathlib.NumberTheory.LSeries.Convergence
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+public import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_nonneg_abscissa_le_hasSum_tsum_mul_absNorm_cpow_eq_lseries_of_le_mul_pow
 
 set_option autoImplicit false
@@ -64,7 +66,7 @@ theorem natCast_pow_cpow_neg (q : ℕ) (s : ℂ) (m : ℕ) :
     (((q ^ m : ℕ) : ℂ)) ^ (-s) = (((q : ℂ)) ^ (-s)) ^ m := by
   rw [Nat.cast_pow, ← Complex.cpow_nat_mul, Complex.cpow_nat_mul']
   · simp [Complex.natCast_arg, Real.pi_pos]
-  · simp [Complex.natCast_arg, Real.pi_pos.le]
+  · simp [Real.pi_pos.le]
 
 theorem cpow_pow_eq_of_fib {n : ℕ} (q : Fib K n) (s : ℂ) :
     ((((nrm q.1.1 : ℕ) : ℂ)) ^ (-s)) ^ q.1.2 = ((n : ℕ) : ℂ) ^ (-s) := by
@@ -146,7 +148,7 @@ theorem H_le_M {σ : ℝ} (hσ : 2 ≤ σ) (p : HeightOneSpectrum (𝓞 K) × �
           apply mul_le_mul_of_nonneg_left _ (mul_nonneg hB' hr0)
           exact pow_le_pow_left₀ hr0 hrh k
       _ = M (max B 0) σ (v, k + 1) := by
-          simp only [M, pow_succ]
+          simp only [M]
           ring
 
 theorem summable_M_inner (B' σ : ℝ) (v : HeightOneSpectrum (𝓞 K)) :

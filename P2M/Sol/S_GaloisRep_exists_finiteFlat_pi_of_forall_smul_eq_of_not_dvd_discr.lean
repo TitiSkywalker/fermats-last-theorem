@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRep_exists_finiteFlat_of_subalgebra_pi_algebraicClosure
-import Theorems.Thm_NumberField_exists_isIntegral_discr_mul_and_sum_algEquiv_apply_mul_eq
-import Theorems.Thm_GaloisRep_ratLocalizedAt_isUnit_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_exists_finiteFlat_of_subalgebra_pi_algebraicClosure
+public import Theorems.Thm_NumberField_exists_isIntegral_discr_mul_and_sum_algEquiv_apply_mul_eq
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_isUnit_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_finiteFlat_pi_of_forall_smul_eq_of_not_dvd_discr
 
 set_option autoImplicit false
@@ -481,7 +486,7 @@ theorem FF_add {n : ℕ} (a b : Fin n → K)
     intro δ
     rw [← Finset.mul_sum, horth γ δ, hu', hu, mul_one]
   simp_rw [h4]
-  simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
   ring
 
 end construction

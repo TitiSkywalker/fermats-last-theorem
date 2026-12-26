@@ -1,13 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Theorems.Thm_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_AutomorphicForm_hasSum_whittakerCoefficient
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Theorems.Thm_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_AutomorphicForm_hasSum_whittakerCoefficient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_lintegral_box_norm_sq_radicalP21_eq_tsum_norm_sq_radicalCoefficient
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -76,7 +76,7 @@ private theorem setIntegral_adelicBox_comp_add (h : AdeleRing (𝓞 ℚ) ℚ →
   have hFD' : IsAddFundamentalDomain (AdeleRing.principalSubgroup (𝓞 ℚ) ℚ)
       ((fun u : AdeleRing (𝓞 ℚ) ℚ => x + u) '' AdelicBox.adelicBox ℚ) μ := by
     refine hFD.image_of_equiv (ν := μ) (Equiv.addLeft x) ?_ (Equiv.refl _) ?_
-    · simpa using (measurePreserving_add_left μ (-x)).quasiMeasurePreserving
+    · exact (measurePreserving_add_left μ (-x)).quasiMeasurePreserving
     · intro γ u
       show x + (γ +ᵥ u) = γ +ᵥ (x + u)
       simp only [AddSubgroup.vadd_def, vadd_eq_add, add_left_comm]
@@ -156,8 +156,7 @@ private theorem integral_cond_adelicBox_comp_mul_add_eq_of_periodic
     (∫ u : AdeleRing (𝓞 ℚ) ℚ, h (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) (a : ℚ) * u + u₀)
         ∂(ProbabilityTheory.cond (NumberField.AdelicHaar.adelicAddHaar (𝓞 ℚ) ℚ) (AdelicBox.adelicBox ℚ))) =
       ∫ u : AdeleRing (𝓞 ℚ) ℚ, h u
-        ∂(ProbabilityTheory.cond (NumberField.AdelicHaar.adelicAddHaar (𝓞 ℚ) ℚ) (AdelicBox.adelicBox ℚ)) := by
-  exact integral_boxMeasure_comp_mul_add h _hper (a : ℚ) a.ne_zero u₀
+        ∂(ProbabilityTheory.cond (NumberField.AdelicHaar.adelicAddHaar (𝓞 ℚ) ℚ) (AdelicBox.adelicBox ℚ)) := integral_boxMeasure_comp_mul_add h _hper (a : ℚ) a.ne_zero u₀
 
 private def IsPeriodicPair (H : AdeleRing (𝓞 ℚ) ℚ → AdeleRing (𝓞 ℚ) ℚ → ℂ) : Prop :=
   (Continuous fun p : AdeleRing (𝓞 ℚ) ℚ × AdeleRing (𝓞 ℚ) ℚ => H p.1 p.2) ∧
@@ -265,15 +264,13 @@ private theorem isSubstitutionInvariant_transvection (t : Matrix.TransvectionStr
   fin_cases i <;> fin_cases j
   · exact absurd rfl hij
   ·
-    simp [substituteByMatrix, Matrix.transvection, Matrix.single_apply_same,
-      Matrix.single_apply_of_ne]
+    simp [substituteByMatrix, Matrix.transvection, Matrix.single_apply_same]
     refine integral_congr_ae (Filter.Eventually.of_forall fun z => ?_)
     exact integral_boxMeasure_comp_add_left (fun y => H z y) (fun β y => hH.2.2 β z y) _
   ·
     rw [integral_integral_swap_of_isPeriodicPair (isPeriodicPair_substituteByMatrix _ hH),
       integral_integral_swap_of_isPeriodicPair hH]
-    simp [substituteByMatrix, Matrix.transvection, Matrix.single_apply_same,
-      Matrix.single_apply_of_ne]
+    simp [substituteByMatrix, Matrix.transvection, Matrix.single_apply_same]
     refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
     exact integral_boxMeasure_comp_add (fun z => H z y) (fun β z => hH.2.1 β z y) _
   · exact absurd rfl hij
@@ -631,7 +628,7 @@ private theorem coordFn_neg (i : Module.Free.ChooseBasisIndex ℤ (𝓞 ℚ)) (x
 private theorem continuous_coordFn (i : Module.Free.ChooseBasisIndex ℤ (𝓞 ℚ)) : Continuous (coordFn i) := by
   have h := ((mixedEmbedding.latticeBasis ℚ).coord i).continuous_of_finiteDimensional.comp
     ((AdelicBox.continuous_ringEquiv_mixedSpace ℚ).comp (continuous_fst : Continuous fun x : 𝔸ℚ => x.1))
-  simp only [coordFn, Function.comp_def, Module.Basis.coord_apply] at h
+  simp only [Function.comp_def, Module.Basis.coord_apply] at h
   exact h
 
 private theorem mem_adelicBox_iff (x : 𝔸ℚ) : x ∈ AdelicBox.adelicBox ℚ ↔
@@ -1085,7 +1082,7 @@ private theorem continuous_radicalP21_pair :
     Continuous fun p : AdeleRing (𝓞 ℚ) ℚ × AdeleRing (𝓞 ℚ) ℚ => radicalP21 ![p.1, p.2] := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [radicalP21, upperUnipotent3] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp [radicalP21] <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [radicalP21, upperUnipotent3] <;> fun_prop
 

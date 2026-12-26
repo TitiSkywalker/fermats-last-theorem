@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_exists_comp_toBase_eq_id_and_base_closedPoint_eq_of_deg_eq_one
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem solution
     simp only [← Spec.map_comp]
     congr 1
     rw [Scheme.Spec.algebraMap_residueFieldIso_inv (CommRingCat.of K) (M.toBase.base x.1)]
-    simp only [ρ, Category.assoc, Scheme.residue_residueFieldMap, Scheme.Hom.germ_stalkMap_assoc]
+    simp only [Category.assoc, Scheme.residue_residueFieldMap, Scheme.Hom.germ_stalkMap_assoc]
     rfl
 
   let φ : S →+* L :=
@@ -82,7 +88,7 @@ theorem solution
 
     by_contra hns
     have hu : IsUnit (c a - s) := by
-      simpa [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] using hns
+      simpa [IsLocalRing.mem_maximalIdeal] using hns
     have hu' : IsUnit (algebraMap K A a - ψ s) := by
       have := hu.map ψ
       rwa [map_sub, hψc] at this

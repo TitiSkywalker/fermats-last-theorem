@@ -1,11 +1,13 @@
-import Mathlib.RingTheory.AdicCompletion.Functoriality
-import Mathlib.RingTheory.AdicCompletion.Noetherian
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.Finiteness.Cardinality
-import Mathlib.Algebra.Module.Projective
-import Mathlib.Algebra.BigOperators.Pi
-import P2M.Util
-import P2M.Sol.S_Module_Finite_of_finite_quotient_map_maximalIdeal
+module
+public import Mathlib.RingTheory.AdicCompletion.Functoriality
+public import Mathlib.RingTheory.AdicCompletion.Noetherian
+public import P2M.Util
+public import P2M.Sol.S_Module_Finite_of_finite_quotient_map_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v
 theorem Module.Finite.of_finite_quotient_map_maximalIdeal

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingHom_exists_casimir_map_mul_eq_one_of_surjective_of_forall_map_eq_zero_iff
 
 set_option autoImplicit false
@@ -194,7 +200,7 @@ theorem sandwichElt_eq_zero_iff (z : ι × ι → K) : sandwichElt bM z = 0 ↔ 
   let bMop : Module.Basis ι K (Matrix n n K)ᵐᵒᵖ := bM.map (MulOpposite.opLinearEquiv K)
   let bT : Module.Basis (ι × ι) K (Matrix n n K ⊗[K] (Matrix n n K)ᵐᵒᵖ) := bM.tensorProduct bMop
   have hb : ∀ p : ι × ι, bT p = bM p.1 ⊗ₜ[K] MulOpposite.op (bM p.2) := fun p => by
-    simp only [bT, bMop, Module.Basis.tensorProduct_apply', Module.Basis.map_apply]
+    simp only [bT, Module.Basis.tensorProduct_apply', Module.Basis.map_apply]
     rfl
   have hs : sandwichElt bM z = ∑ p, z p • bT p := by
     simp only [sandwichElt, hb]

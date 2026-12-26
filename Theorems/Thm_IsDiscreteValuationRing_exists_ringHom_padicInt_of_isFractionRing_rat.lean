@@ -1,8 +1,12 @@
-import Mathlib.NumberTheory.Padics.PadicIntegers
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import P2M.Util
-import P2M.Sol.S_IsDiscreteValuationRing_exists_ringHom_padicInt_of_isFractionRing_rat
+module
+public import Mathlib.NumberTheory.Padics.PadicIntegers
+public import P2M.Util
+public import P2M.Sol.S_IsDiscreteValuationRing_exists_ringHom_padicInt_of_isFractionRing_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem IsDiscreteValuationRing.exists_ringHom_padicInt_of_isFractionRing_rat
     (R : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]

@@ -1,9 +1,14 @@
-import Definitions.Def_TaylorWiles_Primes
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_GaloisRep_Residual
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import P2M.Util
-import P2M.Sol.S_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
+module
+public import Definitions.Def_TaylorWiles_Primes
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_GaloisRep_Residual
+public import P2M.Util
+public import P2M.Sol.S_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
 open scoped NumberField Pointwise

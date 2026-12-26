@@ -1,7 +1,12 @@
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.Algebra.Module.LocalizedModule.Basic
-import Mathlib.RingTheory.Localization.Defs
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.Algebra.Module.LocalizedModule.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaLemma_isLocalizedModule_comap_primeCompl
 
 theorem solution {Λ B : Type*} [CommRing Λ] [CommRing B] [Algebra Λ B]
@@ -31,10 +36,10 @@ theorem solution {Λ B : Type*} [CommRing Λ] [CommRing B] [Algebra Λ B]
     obtain ⟨⟨x, ⟨_, s, hs, rfl⟩⟩, e⟩ := IsLocalizedModule.surj
       (Algebra.algebraMapSubmonoid B (𝔭.comap (algebraMap Λ B)).primeCompl) f y
     refine ⟨⟨x, ⟨s, hs⟩⟩, ?_⟩
-    simpa [Submonoid.smul_def, algebraMap_smul] using e
+    simpa [Submonoid.smul_def] using e
   · intro x₁ x₂ e
     obtain ⟨⟨_, s, hs, rfl⟩, hc⟩ := IsLocalizedModule.exists_of_eq
       (S := Algebra.algebraMapSubmonoid B (𝔭.comap (algebraMap Λ B)).primeCompl) (f := f) e
     refine ⟨⟨s, hs⟩, ?_⟩
-    simpa [Submonoid.smul_def, algebraMap_smul] using hc
+    simpa [Submonoid.smul_def] using hc
 

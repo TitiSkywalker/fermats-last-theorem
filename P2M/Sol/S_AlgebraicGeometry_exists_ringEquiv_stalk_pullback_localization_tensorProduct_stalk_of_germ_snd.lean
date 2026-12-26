@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
 
 set_option autoImplicit false
@@ -176,16 +182,16 @@ theorem solution
     rw [← hyx, ← hw, Scheme.coe_homeoOfIso, hι]; rfl
   have hιfst : ι ≫ (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k)))) =
       Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom (R := A) (A := (Rj : Type u)) (B := k))) ≫ fj := by
-    simp only [hι, eT, ec, 𝒱, Iso.trans_hom, Iso.symm_hom, pullback.congrHom_hom,
+    simp only [hι, eT, 𝒱, Iso.trans_hom, Iso.symm_hom, pullback.congrHom_hom,
       Scheme.Pullback.openCoverOfLeft_f, Category.assoc]
     erw [pullback.lift_fst]
     erw [pullback.lift_fst_assoc]
-    simp only [Category.comp_id, Category.assoc]
+    simp only [Category.comp_id]
     erw [pullbackSpecIso_inv_fst_assoc]
     rfl
   have hιsnd : ι ≫ (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap A k)))) =
       Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := A) (A := (Rj : Type u)) (B := k)).toRingHom) := by
-    simp only [hι, eT, ec, 𝒱, Iso.trans_hom, Iso.symm_hom, pullback.congrHom_hom,
+    simp only [hι, eT, ec, 𝒱, Iso.trans_hom, pullback.congrHom_hom,
       Scheme.Pullback.openCoverOfLeft_f, Category.assoc]
     erw [pullback.lift_snd]
     erw [pullback.lift_snd]
@@ -232,7 +238,7 @@ theorem solution
     have s1 : eZ.hom (X.presheaf.germ ⊤ ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k)))).base (ι.base w)) trivial
         (f.appTop ((Scheme.ΓSpecIso (CommRingCat.of A)).inv a))) =
         X.presheaf.germ ⊤ (fj.base w₁) trivial (f.appTop ((Scheme.ΓSpecIso (CommRingCat.of A)).inv a)) := by
-      simp only [eZ, TopCat.Presheaf.stalkCongr_hom]
+      simp only [eZ]
       exact TopCat.Presheaf.germ_stalkSpecializes_apply X.presheaf (U := ⊤) trivial (Inseparable.of_eq hzpt).ge _
     rw [s1]
 
@@ -246,13 +252,13 @@ theorem solution
       rw [h1, ← hφ]
       have h2 := Scheme.ΓSpecIso_inv_naturality φ
       have h3 := congrArg (fun g : CommRingCat.of A ⟶ Γ(Spec Rj, ⊤) => g.hom a) h2
-      simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h3
+      simp only [RingHom.comp_apply] at h3
       exact h3.symm
     erw [s345]
 
     have s6 := congrArg (fun g : Γ(Spec Rj, ⊤) ⟶ CommRingCat.of (Localization.AtPrime w₁.asIdeal) =>
       g.hom ((Scheme.ΓSpecIso Rj).inv (φ a))) (Spec.germ_stalkMapIso_hom w₁)
-    simp only [CommRingCat.comp_apply] at s6
+    simp only at s6
     erw [s6]
     simp
   haveI : IsScalarTower A Rj (X.presheaf.stalk ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k)))).base (ι.base w))) :=
@@ -287,7 +293,7 @@ theorem solution
     have t6 := congrArg (fun g : (Spec Rj).presheaf.stalk w₁ ⟶ (Spec (CommRingCat.of T)).presheaf.stalk w =>
       (Spec.stalkIso (CommRingCat.of T) w).hom (g ((Spec.stalkIso Rj w₁).inv (algebraMap Rj (Localization.AtPrime w₁.asIdeal) r))))
       (Scheme.localRingHom_comp_stalkIso incl w).symm
-    simp only [CommRingCat.comp_apply, Iso.inv_hom_id_apply, Iso.hom_inv_id_apply] at t6
+    simp only [CommRingCat.comp_apply, Iso.hom_inv_id_apply] at t6
     erw [t6]
     change (Spec.stalkIso (CommRingCat.of T) w).hom ((Spec.stalkIso (CommRingCat.of T) w).inv
       (Localization.localRingHom w₁.asIdeal w.asIdeal incl.hom rfl ((Spec.stalkIso Rj w₁).hom ((Spec.stalkIso Rj w₁).inv
@@ -316,12 +322,12 @@ theorem solution
       rw [h1, hιsnd]
       have h2 := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := A) (A := (Rj : Type u)) (B := k)).toRingHom)
       have h3 := congrArg (fun g : CommRingCat.of k ⟶ Γ(Spec (CommRingCat.of ((Rj : Type u) ⊗[A] k)), ⊤) => g.hom c) h2
-      simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h3
+      simp only [RingHom.comp_apply] at h3
       exact h3.symm
     erw [s1]
     have s6 := congrArg (fun g : Γ(Spec (CommRingCat.of ((Rj : Type u) ⊗[A] k)), ⊤) ⟶ CommRingCat.of (Localization.AtPrime w.asIdeal) =>
       g.hom ((Scheme.ΓSpecIso (CommRingCat.of ((Rj : Type u) ⊗[A] k))).inv ((1 : (Rj : Type u)) ⊗ₜ[A] c))) (Spec.germ_stalkMapIso_hom w)
-    simp only [CommRingCat.comp_apply] at s6
+    simp only at s6
     erw [s6]
     simp
   refine ⟨𝔮, h𝔮, ((asIso (ι.stalkMap w)) ≪≫ Spec.stalkIso (CommRingCat.of T) w).commRingCatIsoToRingEquiv.trans e, hcomap,

@@ -1,10 +1,13 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_ReductionFunctor
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_ReductionFunctor
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_eq_zero_of_forall_apply_mul_padicToAdelic_diagOne_eq_zero_of_mem_span_of_mem_fixedSubmodule
 
 set_option autoImplicit false
@@ -24,7 +27,7 @@ def U (t : ℤ) : Matrix (Fin 2) (Fin 2) ℤ := !![1, t; 0, 1]
 
 theorem U_mul_U_neg (t : ℤ) : U t * U (-t) = 1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [U, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem U_neg_mul_U (t : ℤ) : U (-t) * U t = 1 := by
   have := U_mul_U_neg (-t)
@@ -133,14 +136,14 @@ theorem exists_uniZ_mul_eq_diagOne_mul (c : GL (Fin 2) ℤ_[q])
     rw [← ha, Units.inv_mul, sub_self]
     exact zero_mem _
   ·
-    simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.cons_val_zero, ne_eq, zero_ne_one,
+    simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, ne_eq, zero_ne_one,
       not_false_eq_true, Matrix.one_apply_ne, sub_zero]
     rw [(hm 1).1]
     have : C 0 1 + (t : ℤ_[q]) * C 1 1 = (C 0 1 + (t : ℤ_[q])) + (t : ℤ_[q]) * (C 1 1 - 1) := by ring
     rw [this]
     exact Ideal.mul_mem_left _ _ (add_mem h01 (Ideal.mul_mem_left _ _ h11))
   ·
-    simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    simp only [Fin.mk_one, Fin.zero_eta, Matrix.cons_val_one, Matrix.cons_val_fin_one,
       one_mul, ne_eq, one_ne_zero, not_false_eq_true, Matrix.one_apply_ne, sub_zero]
     rw [(hm 0).2]
     exact h10
@@ -207,7 +210,7 @@ theorem mapMatrix_injective {A B : Type*} [Semiring A] [Semiring B] {f : A →+*
     (hf : Function.Injective f) :
     Function.Injective ((RingHom.mapMatrix f : Matrix (Fin 2) (Fin 2) A →+* _)) := fun M N h => by
   ext i j
-  exact hf (by simpa [RingHom.mapMatrix_apply, Matrix.map_apply] using congrFun (congrFun h i) j)
+  exact hf (by simpa [Matrix.map_apply] using congrFun (congrFun h i) j)
 
 theorem exists_glMap_eq {R : Type*} [CommRing R] {K : Type*} [CommRing K]
     (f : R →+* K) (hf : Function.Injective f) (x : GL (Fin 2) K)

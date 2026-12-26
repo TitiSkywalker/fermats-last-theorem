@@ -1,6 +1,12 @@
-import Definitions.Def_GroupCohomology_TransferHecke
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence
-import P2M.Util
+module
+public import Definitions.Def_GroupCohomology_TransferHecke
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCohomology_heckeH1_delta0
 
 set_option autoImplicit false

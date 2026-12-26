@@ -1,18 +1,18 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
-import Definitions.Def_RamificationChain_Wild
-import Theorems.Thm_IsDiscreteValuationRing_hasseArfChain_lowerRamificationGroup_of_isMulCommutative
-import Theorems.Thm_IsDiscreteValuationRing_upperRamificationQuotientCompat_of_isSeparable_residueField
-import Theorems.Thm_IsDiscreteValuationRing_map_lowerRamificationGroup_mk_eq_of_isSeparable_residueField
-import Theorems.Thm_IsLocalRing_herbrandPhi_eq_herbrandPhi_quotient_comp_of_map_lowerRamificationGroup_mk_eq
-import Theorems.Thm_FixedPoints_faithfulSMul_and_liesOver_and_isSeparable_and_perfectField_subring
-import Theorems.Thm_FixedPoints_isDiscreteValuationRing_subring
-import Theorems.Thm_IsDiscreteValuationRing_addVal_coe_eq_lowerRamificationCard_zero_mul_addVal_fixedPoints
-import Theorems.Thm_IsDiscreteValuationRing_exists_sub_finprod_smul_mem_pow_succ_of_lowerRamificationGroup_zero_eq_bot
-import Theorems.Thm_IsDiscreteValuationRing_exists_finset_card_le_forall_exists_sub_mul_finprod_smul_mem_pow_of_prime_card
-import Theorems.Thm_IsDiscreteValuationRing_finprod_smul_sub_one_mem_maximalIdeal_pow_of_sub_one_mem_pow_herbrand_of_prime_card
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
+public import Definitions.Def_RamificationChain_Wild
+public import Theorems.Thm_IsDiscreteValuationRing_hasseArfChain_lowerRamificationGroup_of_isMulCommutative
+public import Theorems.Thm_IsDiscreteValuationRing_upperRamificationQuotientCompat_of_isSeparable_residueField
+public import Theorems.Thm_IsDiscreteValuationRing_exists_sub_finprod_smul_mem_pow_succ_of_lowerRamificationGroup_zero_eq_bot
+public import Theorems.Thm_IsDiscreteValuationRing_exists_finset_card_le_forall_exists_sub_mul_finprod_smul_mem_pow_of_prime_card
+public import Theorems.Thm_IsDiscreteValuationRing_finprod_smul_sub_one_mem_maximalIdeal_pow_of_sub_one_mem_pow_herbrand_of_prime_card
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_exists_finset_card_mul_card_upperRamificationGroup_le_forall_exists_sub_mul_finprod_smul_mem_pow
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] IsLocalRing.lowerRamificationGroup_subgroupOf IsLocalRing.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_subgroupOf SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul
@@ -88,7 +88,7 @@ lemma finprod_smul_eq_finprod_quotient_smul_normFixed (H : Subgroup G) [H.Normal
     rw [QuotientGroup.eq]
     constructor
     · intro hg; exact ⟨⟨g₀⁻¹ * g, by simpa using H.inv_mem hg⟩, by simp⟩
-    · rintro ⟨h, rfl⟩; simp [h.2]
+    · rintro ⟨h, rfl⟩; simp
   rw [hfil, Finset.prod_image (fun h₁ _ h₂ _ hh => Subtype.ext (mul_left_cancel hh))]
   refine Finset.prod_congr rfl fun h _ => ?_
   rw [Subgroup.smul_def, ← mul_smul]
@@ -133,7 +133,7 @@ omit [IsDomain B] [IsDiscreteValuationRing B] [Finite G] in
 lemma lowerRamificationGroup_subgroup [IsLocalRing B] (H : Subgroup G) (i : ℕ) :
     lowerRamificationGroup B H i = (lowerRamificationGroup B G i).subgroupOf H := by
   ext h
-  simp only [mem_lowerRamificationGroup, Subgroup.mem_subgroupOf]
+  simp only [Subgroup.mem_subgroupOf]
   rfl
 
 omit [IsDomain B] [IsDiscreteValuationRing B] in
@@ -275,7 +275,7 @@ lemma card_eq_card_map_mul_card_subgroupOf [Finite G] (H : Subgroup G) [H.Normal
   classical
   let f : X →* G ⧸ H := (QuotientGroup.mk' H).domRestrict X
   have hker : f.ker = H.subgroupOf X := by
-    ext x; simp [f, Subgroup.mem_subgroupOf]
+    ext x; simp [f]
   have hrange : f.range = X.map (QuotientGroup.mk' H) := MonoidHom.domRestrict_range X (QuotientGroup.mk' H)
   rw [Subgroup.card_eq_card_quotient_mul_card_subgroup f.ker,
     Nat.card_congr (QuotientGroup.quotientKerEquivRange f).toEquiv, hrange, hker]
@@ -418,8 +418,8 @@ theorem conclusion_of_card_eq_one
   have hN : ∀ b : B, ∏ᶠ g : G, g • b = b := fun b => by rw [finprod_unique, Subsingleton.elim (default : G) 1, one_smul]
   have hcard : ∀ X : Subgroup G, Nat.card X = 1 := fun X => by
     rw [Subsingleton.elim X ⊤, Subgroup.card_top, hG]
-  refine ⟨⟨{1}, by rw [Finset.card_singleton, one_mul, hcard, hcard], by simp, fun a ha _ ham => ⟨1, by simp, a, ha, by rw [hk]; simpa [hG] using ham, ?_⟩⟩,
-    fun u _ hu => by rw [hN]; simpa [hG, hk] using hu, ⟨m, hφ⟩⟩
+  refine ⟨⟨{1}, by rw [Finset.card_singleton, one_mul, hcard, hcard], by simp, fun a ha _ ham => ⟨1, by simp, a, ha, by rw [hk]; simpa using ham, ?_⟩⟩,
+    fun u _ hu => by rw [hN]; simpa [hk] using hu, ⟨m, hφ⟩⟩
   rw [hN, one_mul, sub_self, hG]; exact Ideal.zero_mem _
 
 theorem conclusion_of_totallyRamified (n : ℕ) :
@@ -521,7 +521,7 @@ theorem conclusion_of_totallyRamified (n : ℕ) :
             le_bot_iff.mp (ht' ▸ lowerRamificationGroup_antitone
               ((show t + 1 ≤ k'' by omega).trans (le_psiPrime hℓ.one_lt.le t k'')))
           rw [h1, h2, Subgroup.card_top, Subgroup.card_bot, mul_one, if_pos hkt] at *
-          simpa [if_pos hkt] using hSHc
+          simpa using hSHc
         · rw [if_neg hkt] at hSHc
           calc SH.card * Nat.card (lowerRamificationGroup B H (psiPrime (Nat.card H) t k''))
               ≤ 1 * Nat.card (lowerRamificationGroup B H (psiPrime (Nat.card H) t k')) := by

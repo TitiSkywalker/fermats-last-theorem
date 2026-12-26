@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import P2M.Util
-import P2M.Sol.S_CuspForm_alSlash_coe_heckeULinH_eq_coe_heckeULinH
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_alSlash_coe_heckeULinH_eq_coe_heckeULinH
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite
 
 set_option autoImplicit false

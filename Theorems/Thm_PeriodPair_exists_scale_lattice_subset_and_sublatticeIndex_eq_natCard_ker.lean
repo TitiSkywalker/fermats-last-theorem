@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_PeriodPair_Uniformization
-import P2M.Util
-import P2M.Sol.S_PeriodPair_exists_scale_lattice_subset_and_sublatticeIndex_eq_natCard_ker
+module
+public import Mathlib
+public import Definitions.Def_PeriodPair_Uniformization
+public import P2M.Util
+public import P2M.Sol.S_PeriodPair_exists_scale_lattice_subset_and_sublatticeIndex_eq_natCard_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem PeriodPair.exists_scale_lattice_subset_and_sublatticeIndex_eq_natCard_ker
     (L L' : PeriodPair) (hL : L.DiscriminantNeZero) (hL' : L'.DiscriminantNeZero) (α : ℂˣ)

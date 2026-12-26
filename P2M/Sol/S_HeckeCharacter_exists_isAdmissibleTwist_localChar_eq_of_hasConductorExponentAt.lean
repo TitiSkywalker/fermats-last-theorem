@@ -1,10 +1,14 @@
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Mathlib.NumberTheory.Padics.RingHoms
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Theorems.Thm_HeckeCharacter_exists_isFiniteOrderHeckeChar_rat_apply_uniformizerIdele_eq_apply_localUnit_eq_inv
-import Theorems.Thm_LanglandsTunnell_Converse_exists_isArchCompAt_zero_of_isOfFinOrder
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Theorems.Thm_HeckeCharacter_exists_isFiniteOrderHeckeChar_rat_apply_uniformizerIdele_eq_apply_localUnit_eq_inv
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_isArchCompAt_zero_of_isOfFinOrder
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCharacter_exists_isAdmissibleTwist_localChar_eq_of_hasConductorExponentAt
 
 set_option autoImplicit false
@@ -210,7 +214,7 @@ private theorem apply_unitTransport_eq_of_map_eq (hp : p.Prime) (ξ : ((padicPla
     have h' : Units.map (PadicInt.toZModPow n : ℤ_[p] →+* ZMod (p ^ n)).toMonoidHom (u' * u⁻¹) = 1 := by
       rw [map_mul, map_inv, ← h, mul_inv_cancel]
     have h'' := congrArg Units.val h'
-    simpa using h''
+    exact h''
   have hone : ξ (unitTransport p (u' * u⁻¹)) = 1 := hξ _ (unitTransport_mem_higherUnitsAt p hp n _ hq)
   rw [map_mul, map_inv, map_mul, map_inv] at hone
   exact (mul_inv_eq_one.mp hone).symm
@@ -296,7 +300,7 @@ private theorem isUnramifiedCharAt_of_admitsModulus (p : ℕ) [Fact p.Prime] (b 
       AdelicLevel.localUnit_apply_self (𝓞 ℚ) ℚ x t
     rw [hself, idealMultiplicity_ratLevel_eq_zero p b hw]
     refine ⟨valued_eq_one_of_mem_of_inv_mem t ht ht', ?_⟩
-    simp only [Nat.cast_zero, neg_zero, WithZero.exp_zero]
+    simp only [Nat.cast_zero, WithZero.exp_zero]
     exact Valuation.map_sub_le _ (le_of_eq (valued_eq_one_of_mem_of_inv_mem t ht ht')) (le_of_eq (Valuation.map_one _))
   · have hother : ((Units.map (AdelicLevel.finIncl (𝓞 ℚ) ℚ) (AdelicLevel.localUnit (𝓞 ℚ) ℚ w t) :
         (AdeleRing (𝓞 ℚ) ℚ)ˣ) : AdeleRing (𝓞 ℚ) ℚ).2 x = 1 :=

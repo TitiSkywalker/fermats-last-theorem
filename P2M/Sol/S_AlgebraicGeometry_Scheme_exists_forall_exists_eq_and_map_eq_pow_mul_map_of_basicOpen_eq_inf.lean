@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_forall_exists_eq_and_map_eq_pow_mul_map_of_basicOpen_eq_inf
 
 set_option autoImplicit false
@@ -68,7 +74,7 @@ theorem solution
     simp only [b, map_mul, map_pow, ha]
     rw [mul_right_comm, ← pow_add, Nat.add_sub_cancel' (hn j)]
   have hbi₀ : b i₀ = g := by
-    simp only [b, a, n, Function.update_self, hW1, one_pow, mul_one]
+    simp only [b, a, Function.update_self, hW1, one_pow, mul_one]
 
   have stepB : ∀ j m : Fin r, ∃ e : ℕ,
       Z.presheaf.map (homOfLE (inf_le_left : V j ⊓ V m ≤ V j)).op (w j i₀) ^ e *

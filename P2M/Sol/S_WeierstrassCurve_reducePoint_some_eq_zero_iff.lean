@@ -1,7 +1,11 @@
-import Theorems.Thm_WeierstrassCurve_valuation_le_one_of_equation
-import Theorems.Thm_WeierstrassCurve_reducePoint_some
-import Definitions.Def_EllipticCurve_PointReduction
-import P2M.Util
+module
+public import Theorems.Thm_WeierstrassCurve_valuation_le_one_of_equation
+public import Theorems.Thm_WeierstrassCurve_reducePoint_some
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_reducePoint_some_eq_zero_iff
 
 set_option autoImplicit false

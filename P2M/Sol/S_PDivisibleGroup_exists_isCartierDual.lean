@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_CartierDuality
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import Theorems.Thm_CartierDual_forall_hopfKer_apply_eq_zero_iff_mem_map_ker_counit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_CartierDuality
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
+public import Theorems.Thm_CartierDual_forall_hopfKer_apply_eq_zero_iff_mem_map_ker_counit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_exists_isCartierDual
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul
@@ -453,7 +458,7 @@ theorem lift_id_eq_mul'_rTensor (n : ℕ) (z : A ⊗[R] A) :
       LinearMap.mul' R A ((PDivisibleGroup.Hopf.nsmulAlgHom R A n).toLinearMap.rTensor A z) := by
   induction z using TensorProduct.induction_on with
   | zero => simp only [map_zero]
-  | tmul a b => simp [LinearMap.rTensor_tmul]
+  | tmul a b => simp
   | add x y hx hy => simp only [map_add, hx, hy]
 
 theorem dualDistrib_comul_eq (φ : CartierDual R A) (z : A ⊗[R] A) :

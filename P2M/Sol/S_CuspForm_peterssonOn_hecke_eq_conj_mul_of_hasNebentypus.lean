@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_CuspForm_PeterssonOn
-import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_CuspForm_PeterssonOn
+public import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_peterssonOn_hecke_eq_conj_mul_of_hasNebentypus
 
 set_option autoImplicit false
@@ -177,7 +183,7 @@ theorem sigP_coe (hpN : Nat.Coprime p N) :
 theorem gInf_mem (hpN : Nat.Coprime p N) : gInf hpN ∈ Gamma1 N := by
   rw [mem_Gamma1_iff, gInf_coe]
   simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one, Int.cast_one, dvd_refl, and_true]
+    Int.cast_one, dvd_refl, and_true]
   have h : (bez hpN).1 * p = 1 + (bez hpN).2 * N := by linear_combination bez_spec hpN
   rw [h]; push_cast; simp
 
@@ -214,7 +220,7 @@ theorem upperRight_T_mul (t : ℤ) (γ : SL(2, ℤ)) :
     ((ModularGroup.T ^ t * γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 0 1
       = (γ : Matrix (Fin 2) (Fin 2) ℤ) 0 1 + t * (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 := by
   rw [mul_apply_01, T_zpow_coe]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one]
   ring
 
@@ -223,7 +229,7 @@ theorem upperRight_gInf_mul (hpN : Nat.Coprime p N) (γ : SL(2, ℤ)) :
       = (bez hpN).1 * p * (γ : Matrix (Fin 2) (Fin 2) ℤ) 0 1
         + (bez hpN).2 * (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 := by
   rw [mul_apply_01, gInf_coe]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one]
 
 theorem exists_rr_mul_mem [NeZero p] (hpN : Nat.Coprime p N) (hp : p.Prime) (γ : SL(2, ℤ))
@@ -274,7 +280,7 @@ theorem rr_mul_rr_inv_mem (hpN : Nat.Coprime p N) (hp : p.Prime) (i i' : Option 
       simp only [rr] at hb
       rw [mul_apply_01, T_zpow_coe] at hb
       simp only [Matrix.SpecialLinearGroup.coe_inv, gInf_coe, Matrix.adjugate_fin_two,
-        Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_fin_one, one_mul] at hb
       apply hn
       have : (p : ℤ) ∣ ((j : ℕ) : ℤ) * ((bez hpN).1 * p) := ⟨((j : ℕ) : ℤ) * (bez hpN).1, by ring⟩
@@ -284,8 +290,7 @@ theorem rr_mul_rr_inv_mem (hpN : Nat.Coprime p N) (hp : p.Prime) (i i' : Option 
       have hb := h.2
       simp only [rr] at hb
       rw [← zpow_neg, ← zpow_add, T_zpow_coe] at hb
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_fin_one] at hb
+      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one] at hb
       congr 1
       apply Fin.ext
       have hj := j.isLt
@@ -727,7 +732,7 @@ theorem Adm.add {F G : ℍ → ℂ} (hF : Adm Λ₀ k F) (hG : Adm Λ₀ k G) : 
     rw [Pi.add_apply]
     have h2 : ‖F x + G x‖ ^ 2 ≤ (‖F x‖ + ‖G x‖) ^ 2 :=
       pow_le_pow_left₀ (norm_nonneg _) h 2
-    nlinarith [sq_nonneg (‖F x‖ - ‖G x‖)]
+    linarith [sq_nonneg (‖F x‖ - ‖G x‖)]
   calc ‖(F + G) x‖ ^ 2 * x.im ^ k ≤ (2 * ‖F x‖ ^ 2 + 2 * ‖G x‖ ^ 2) * x.im ^ k :=
         mul_le_mul_of_nonneg_right h1 hk
     _ = 2 * (‖F x‖ ^ 2 * x.im ^ k) + 2 * (‖G x‖ ^ 2 * x.im ^ k) := by ring
@@ -929,8 +934,7 @@ theorem conjSL_mem_Gamma1 (hp : p ≠ 0) {h : SL(2, ℤ)} (hh : h ∈ Lam N p) :
 theorem conjSL_lowerLeft (hp : p ≠ 0) {h : SL(2, ℤ)} (hh : (p : ℤ) ∣ (h : Matrix (Fin 2) (Fin 2) ℤ) 0 1) :
     (p : ℤ) ∣ ((conjSL hp h hh : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 := by
   rw [conjSL_coe]
-  simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one]
+  simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one]
   exact dvd_mul_right _ _
 
 theorem α_mul_conj (hp : p ≠ 0) (h : SL(2, ℤ)) (hh : (p : ℤ) ∣ (h : Matrix (Fin 2) (Fin 2) ℤ) 0 1) :
@@ -942,7 +946,7 @@ theorem α_mul_conj (hp : p ≠ 0) (h : SL(2, ℤ)) (hh : (p : ℤ) ∣ (h : Mat
   rw [Units.val_mul, Units.val_mul, val_heckeMatrix hp, mapGL_coe_eq, mapGL_coe_eq, conjSL_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    (simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, conjMat, ht,
+    (simp [Matrix.mul_apply, Fin.sum_univ_two, conjMat, ht,
       Int.mul_ediv_cancel_left _ hq']; try ring)
 
 def unconjMat (p : ℕ) (h : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ :=
@@ -967,14 +971,14 @@ theorem gInf_inv_coe (hpN : Nat.Coprime p N) :
       rw [Matrix.det_fin_two_of]; linear_combination bez_spec hpN⟩ : SL(2, ℤ)) := by
   apply Subtype.ext
   rw [Matrix.SpecialLinearGroup.coe_inv, gInf_coe]
-  simp [Matrix.adjugate_fin_two]
+  simp
 
 theorem dvd_sandwich_01 (hpN : Nat.Coprime p N) (X : SL(2, ℤ))
     (hX : (p : ℤ) ∣ (X : Matrix (Fin 2) (Fin 2) ℤ) 1 0) :
     (p : ℤ) ∣ ((gInf hpN * X * (gInf hpN)⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 0 1 := by
   obtain ⟨c, hc⟩ := hX
   rw [gInf_inv_coe, mul_apply_01, mul_apply_00, mul_apply_01, gInf_coe]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, hc]
   exact ⟨-((bez hpN).2 * (bez hpN).1 * (X : Matrix (Fin 2) (Fin 2) ℤ) 0 0)
       - (bez hpN).2 * (bez hpN).2 * c

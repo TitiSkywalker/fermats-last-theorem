@@ -1,11 +1,14 @@
-import Theorems.Thm_AutomorphicForm_hasDerivAt_whittakerCoefficient_archFlow_of_continuous_archDerivAt
-import Theorems.Thm_AutomorphicForm_gl2Real_whittaker_ode_of_casimir_of_unipotent_covariant_of_weight
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_single_infinitePlace_of_isReal
-import Theorems.Thm_NumberField_AdelicLevel_diagOne_mul_archRealGLAt_unipotent_eq_and_stdAddChar_single_half
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_hasDerivAt_whittakerCoefficient_archFlow_of_continuous_archDerivAt
+public import Theorems.Thm_AutomorphicForm_gl2Real_whittaker_ode_of_casimir_of_unipotent_covariant_of_weight
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+public import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_single_infinitePlace_of_isReal
+public import Theorems.Thm_NumberField_AdelicLevel_diagOne_mul_archRealGLAt_unipotent_eq_and_stdAddChar_single_half
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_whittakerCoefficient_diagOne_satisfies_whittaker_ode_of_archCasimirAt_eq_smul_of_hasArchCharacterAt
 
 set_option autoImplicit false
@@ -56,7 +59,7 @@ theorem whittakerCoefficient_smul (pins : CarrierPins K) (ψ : AddChar (AdeleRin
   letI := pins.nS
   unfold whittakerCoefficient
   rw [← integral_const_mul]
-  congr 1; funext x; simp [Pi.smul_apply, smul_eq_mul]; ring
+  congr 1; funext x; simp [smul_eq_mul]; ring
 
 theorem archRealGLAt_mul_comm_of_archComponent_eq_one {w : InfinitePlace K} (hw : w.IsReal) (m : GL (Fin 2) ℝ)
     {g : AdelicGL2 (𝓞 K) K} (hg : archComponent K w (glArch (𝓞 K) K g) = 1) :
@@ -88,7 +91,7 @@ theorem diagSign_mul_unipotent (ε : ℝ) (hε0 : ε ≠ 0) (x : ℝ) :
   ext i j
   simp only [Units.val_mul, unipotentGL2_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 end AutomorphicForm.TorusOdeAux
 
@@ -121,7 +124,7 @@ theorem solution
   classical
   set e := InfinitePlace.Completion.ringEquivRealOfIsReal hw with he_def
   have hε0 : ε ≠ 0 := by rcases hε with h | h <;> simp [h]
-  have hdetP : (!![ε, 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ).det ≠ 0 := by simp [Matrix.det_fin_two_of, hε0]
+  have hdetP : (!![ε, 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ).det ≠ 0 := by simp [hε0]
   let P : GL (Fin 2) ℝ := Matrix.GeneralLinearGroup.mkOfDetNeZero !![ε, 0; 0, 1] hdetP
   let g₁ : AdelicGL2 (𝓞 K) K := g₀ * archRealGLAt hw P
   let W : (AdelicGL2 (𝓞 K) K → ℂ) → AdelicGL2 (𝓞 K) K → ℂ := fun φ' g =>
@@ -230,7 +233,7 @@ theorem solution
       have hexp' : Real.exp (-(Real.log y / 2)) = (Real.sqrt y)⁻¹ := by rw [Real.exp_neg, hexp]
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_two, splitTorusGL2, hexp, hexp']
+        simp [Matrix.mul_apply, splitTorusGL2, hexp, hexp']
     show W φ (g₀ * archRealLiftAt hw _) = W φ (g₁ * archRealGLAt hw _)
     rw [archRealLiftAt_of_det_ne_zero hw hdet, hM, hFg]
   have heqOn : Set.EqOn f (fun y => F (splitTorusGL2 (Real.log y / 2))) (Set.Ioi 0) := fun y hy => heq y hy

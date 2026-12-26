@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_PowerSeries_summable_and_norm_tsum_coeff_mul_pow_le
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_PowerSeries_summable_and_norm_tsum_coeff_mul_pow_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_eq_of_forall_tsum_coeff_mul_pow_eq
 
 set_option autoImplicit false
@@ -119,7 +124,7 @@ theorem eq_zero_of_forall_tsum_coeff_mul_pow_eq_zero
   have h3 : ‖z‖ * (M / ρ ^ (n₀ + 1)) < ‖PowerSeries.coeff n₀ F‖ := by
     rw [lt_div_iff₀ (by linarith : (0:ℝ) < M + 1)] at hzc
     rw [mul_div_assoc', div_lt_iff₀ hρn]
-    nlinarith [norm_nonneg z, norm_nonneg (PowerSeries.coeff n₀ F)]
+    linarith [norm_nonneg z, norm_nonneg (PowerSeries.coeff n₀ F)]
   linarith
 
 end PowerSeries

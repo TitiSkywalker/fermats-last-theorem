@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Complex_circleIntegral_div_sub_eq_sum_div_deriv
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Complex_circleIntegral_div_sub_eq_sum_div_deriv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Complex.circleIntegral_div_sub_eq_sum_div_deriv {R Ψ : ℂ → ℂ} {c t : ℂ} {r : ℝ}
     (hr : 0 < r) (hR : ∀ z ∈ Metric.closedBall c r, AnalyticAt ℂ R z)

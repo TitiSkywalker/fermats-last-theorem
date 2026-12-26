@@ -1,6 +1,12 @@
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_DirichletCharacter_DirichletIdeleChar
-import P2M.Util
+module
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_DirichletCharacter_DirichletIdeleChar
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_mul_dirichletIdeleChar_det_rightTranslate_invariant_levelOne_sq
 
 set_option autoImplicit false
@@ -112,15 +118,15 @@ private theorem conj_apply_00 (u w : AfQˣ) (g : Matrix (Fin 2) (Fin 2) AfQ) :
 
 private theorem conj_apply_01 (u w : AfQˣ) (g : Matrix (Fin 2) (Fin 2) AfQ) :
     ((diagOne u : GL (Fin 2) AfQ) * g * (diagOne w : GL (Fin 2) AfQ)) 0 1 = (u : AfQ) * g 0 1 := by
-  simp [coe_diagOne, Matrix.mul_diagonal, Matrix.diagonal_mul]
+  simp [coe_diagOne, Matrix.diagonal_mul]
 
 private theorem conj_apply_10 (u w : AfQˣ) (g : Matrix (Fin 2) (Fin 2) AfQ) :
     ((diagOne u : GL (Fin 2) AfQ) * g * (diagOne w : GL (Fin 2) AfQ)) 1 0 = g 1 0 * (w : AfQ) := by
-  simp [coe_diagOne, Matrix.mul_diagonal, Matrix.diagonal_mul]
+  simp [coe_diagOne, Matrix.mul_diagonal]
 
 private theorem conj_apply_11 (u w : AfQˣ) (g : Matrix (Fin 2) (Fin 2) AfQ) :
     ((diagOne u : GL (Fin 2) AfQ) * g * (diagOne w : GL (Fin 2) AfQ)) 1 1 = g 1 1 := by
-  simp [coe_diagOne, Matrix.mul_diagonal, Matrix.diagonal_mul]
+  simp [coe_diagOne, Matrix.mul_diagonal]
 
 private theorem diagOne_mul_apply_zero (v : AfQˣ) (g : Matrix (Fin 2) (Fin 2) AfQ) (j : Fin 2) :
     ((diagOne v : GL (Fin 2) AfQ) * g) 0 j = (v : AfQ) * g 0 j := by
@@ -136,7 +142,7 @@ private theorem mul_diagOne_apply_zero (v : AfQˣ) (g : Matrix (Fin 2) (Fin 2) A
 
 private theorem mul_diagOne_apply_one (v : AfQˣ) (g : Matrix (Fin 2) (Fin 2) AfQ) (i : Fin 2) :
     (g * (diagOne v : GL (Fin 2) AfQ)) i 1 = g i 1 := by
-  simp [coe_diagOne, Matrix.mul_diagonal]
+  simp [coe_diagOne]
 
 private theorem units_mul_mul_inv (u : AfQˣ) (y : AfQ) : (u : AfQ) * y * ((u⁻¹ : AfQˣ) : AfQ) = y := by
   rw [mul_right_comm, Units.mul_inv, one_mul]

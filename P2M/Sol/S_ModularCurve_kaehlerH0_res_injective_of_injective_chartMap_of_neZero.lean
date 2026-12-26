@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_formallySmooth_cover_A0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_formallySmooth_cover_A0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_kaehlerH0_res_injective_of_injective_chartMap_of_neZero
 
 set_option autoImplicit false
@@ -45,12 +50,12 @@ theorem KaehlerDifferential.map_injective_of_charZero_of_field
     intro y y' h
     have := congrArg (fun z => TensorProduct.lid K Ω[K⁄R] (LinearMap.rTensor Ω[K⁄R] g z)) h
     have hg1 : g 1 = 1 := by simpa using LinearMap.congr_fun hg 1
-    simpa [LinearMap.rTensor_tmul, hg1] using this
+    simpa [hg1] using this
 
   intro y y' h
   apply h2
   apply h1
-  simpa [KaehlerDifferential.mapBaseChange_tmul] using h
+  simpa using h
 
 p2m_open_scoped "KaehlerDifferential" in
 
@@ -95,7 +100,7 @@ theorem kaehlerDifferential_map_injective_of_isFractionRing_of_flat
     intro m m' hmm'
     have : (Algebra.linearMap A K).rTensor Ω[A⁄R] ((1 : A) ⊗ₜ[A] m) =
         (Algebra.linearMap A K).rTensor Ω[A⁄R] ((1 : A) ⊗ₜ[A] m') := by
-      simpa [LinearMap.rTensor_tmul] using hmm'
+      simpa using hmm'
     have h2 := h this
     simpa using (TensorProduct.lid A Ω[A⁄R]).congr_arg h2
   intro m m' hmm'
@@ -238,7 +243,7 @@ theorem kaehlerSections_H0_eq_zero_of_fst_eq_zero
       intro m m' hmm'
       have : (Algebra.linearMap (𝒱.cover c).A1 X.functionField).rTensor _ ((1 : (𝒱.cover c).A1) ⊗ₜ[(𝒱.cover c).A1] m) =
           (Algebra.linearMap (𝒱.cover c).A1 X.functionField).rTensor _ ((1 : (𝒱.cover c).A1) ⊗ₜ[(𝒱.cover c).A1] m') := by
-        simpa [LinearMap.rTensor_tmul] using hmm'
+        simpa using hmm'
       simpa using (TensorProduct.lid (𝒱.cover c).A1 Ω[(𝒱.cover c).A1⁄R]).congr_arg (h this)
     intro m m' hmm'
     rw [hfac, hfac] at hmm'
@@ -253,7 +258,7 @@ theorem kaehlerSections_H0_eq_zero_of_fst_eq_zero
     ext r
     have e1 : algebraMap R (𝒱.cover c).A01 r = (𝒱.cover c).ρ1 (algebraMap R (𝒱.cover c).A1 r) :=
       ((𝒱.cover c).ρ1.commutes r).symm
-    simp only [RingHom.comp_apply, RingHom.id_apply]
+    simp only [RingHom.comp_apply]
     rw [e1, hgerm]
     rfl
 

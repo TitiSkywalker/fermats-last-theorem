@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_Matrix_relIndex_inf_conj_diagonal_pow_eq
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_localBox_iff_generalLinearGroup_conj_mem_adicCompletionIntegers
-import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
-import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_Matrix_relIndex_inf_conj_diagonal_pow_eq
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_localBox_iff_generalLinearGroup_conj_mem_adicCompletionIntegers
+public import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
+public import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsEichlerOrder_exists_units_localBox_atkinLehner_of_prime_of_not_dvd
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
@@ -45,7 +48,7 @@ theorem alMat_mul_alMat (q : K) : alMat K q * alMat K q = q • (1 : Matrix (Fin
   ext i j; fin_cases i <;> fin_cases j <;> simp [alMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply]
 
 theorem det_alMat (q : K) : (alMat K q).det = -q := by
-  simp [alMat, Matrix.det_fin_two]
+  simp [alMat]
 
 theorem alMat_inv (q : K) (hq : q ≠ 0) : (alMat K q)⁻¹ = !![(0 : K), q⁻¹; 1, 0] := by
   have h : alMat K q * !![(0 : K), q⁻¹; 1, 0] = 1 := by
@@ -77,7 +80,7 @@ def swapMat (K : Type*) [Field K] : Matrix (Fin 2) (Fin 2) K := !![0, 1; 1, 0]
 
 theorem swapMat_conj_apply (Y : Matrix (Fin 2) (Fin 2) K) :
     swapMat K * Y * swapMat K = !![Y 1 1, Y 1 0; Y 0 1, Y 0 0] := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [swapMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [swapMat, Matrix.mul_apply, Matrix.vecMul, dotProduct]
 
 theorem forall_swapMat_conj_mem_iff {σ : Type*} [SetLike σ K] (S : σ) (Y : Matrix (Fin 2) (Fin 2) K) :
     (∀ i j, (swapMat K * Y * swapMat K) i j ∈ S) ↔ ∀ i j, Y i j ∈ S := by
@@ -85,23 +88,23 @@ theorem forall_swapMat_conj_mem_iff {σ : Type*} [SetLike σ K] (S : σ) (Y : Ma
   constructor
   · intro h i j
     fin_cases i <;> fin_cases j
-    · simpa using h 1 1
-    · simpa using h 1 0
-    · simpa using h 0 1
-    · simpa using h 0 0
+    · exact h 1 1
+    · exact h 1 0
+    · exact h 0 1
+    · exact h 0 0
   · intro h i j
     fin_cases i <;> fin_cases j
-    · simpa using h 1 1
-    · simpa using h 1 0
-    · simpa using h 0 1
-    · simpa using h 0 0
+    · exact h 1 1
+    · exact h 1 0
+    · exact h 0 1
+    · exact h 0 0
 
 theorem alMat_inv_mul_mul_alMat (q : K) (hq : q ≠ 0) (Y : Matrix (Fin 2) (Fin 2) K) :
     (alMat K q)⁻¹ * Y * alMat K q =
       swapMat K * (Matrix.diagonal ![(1 : K), q⁻¹] * Y * Matrix.diagonal ![(1 : K), q]) * swapMat K := by
   rw [alMat_inv K q hq]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [alMat, swapMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.vecMul, dotProduct, hq, mul_comm]
+    simp [alMat, swapMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.vecMul, dotProduct, hq]
 
 theorem conj_smul_one (hm hi : Matrix (Fin 2) (Fin 2) K) (hmi : hm * hi = 1) (c : K) :
     hm * (c • (1 : Matrix (Fin 2) (Fin 2) K)) * hi = c • (1 : Matrix (Fin 2) (Fin 2) K) := by
@@ -224,7 +227,7 @@ theorem exists_atkinLehner_of_box
     · simp [alMat, zero_mem]
     · simp [alMat, one_mem]
     · simpa [alMat] using natCast_mem_adicCompletionIntegers v q
-    · simp [alMat, zero_mem]
+    · simp [alMat]
   have hAinv01 : (A⁻¹) 0 1 = ((q : v.adicCompletion ℚ))⁻¹ := by
     rw [hA, alMat_inv _ _ hqK]; simp
   have hqAinv : algebraMap ℚ (v.adicCompletion ℚ) (q : ℚ) • A⁻¹ = A := by

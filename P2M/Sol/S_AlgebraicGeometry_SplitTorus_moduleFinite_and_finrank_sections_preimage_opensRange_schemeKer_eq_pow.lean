@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SplitTorus_moduleFinite_and_finrank_sections_preimage_opensRange_schemeKer_eq_pow
 
 set_option autoImplicit false
@@ -70,7 +76,7 @@ theorem mk_single_eq_one_of_dvd (w : Fin t → ℤ) (hw : ∀ i, (m : ℤ) ∣ w
   choose a ha using hw
   have hw' : w = ∑ i, (Pi.single i ((m : ℤ) * a i) : Fin t → ℤ) := by
     funext j
-    simp [Finset.sum_apply, Pi.single_apply, ha j]
+    simp [Pi.single_apply, ha j]
   have hprod : single w (1 : k) = ∏ i, single (Pi.single i ((m : ℤ) * a i) : Fin t → ℤ) (1 : k) := by
     rw [AddMonoidAlgebra.prod_single, Finset.prod_const_one, ← hw']
   rw [hprod, map_prod]
@@ -167,7 +173,7 @@ theorem inv_fwd : (inv k t m).comp (fwd k t m) = AlgHom.id k _ := by
 
   have : ∃ q : Fin t → ℤ, liftZ t m (redHom t m v) = v + (m : ℤ) • q := by
     refine ⟨fun i => -(v i / m), funext fun i => ?_⟩
-    simp only [liftZ, redHom, Pi.smul_apply, smul_eq_mul, Pi.add_apply]
+    simp only [liftZ, Pi.smul_apply, smul_eq_mul, Pi.add_apply]
     simp only [AddMonoidHom.pi_apply, AddMonoidHom.coe_comp, Function.comp_apply, Pi.evalAddMonoidHom_apply,
       Int.coe_castAddHom, ZMod.val_intCast]
     have := Int.emod_add_mul_ediv (v i) m

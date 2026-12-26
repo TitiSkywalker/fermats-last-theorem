@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_SpecialisationVocab
-import P2M.Util
-import P2M.Sol.S_ModularCurve_B3_goodModel_zero_spec
+module
+public import Definitions.Def_ModularCurve_SpecialisationVocab
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_B3_goodModel_zero_spec
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.B3.goodModel_zero_spec :
     IntegralCoeffs (goodModel 0) ∧ (goodModel 0).Δ.orderTop = 0 ∧

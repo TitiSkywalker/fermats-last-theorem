@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_NumberField_Completion_Finite
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_NumberField_Completion_Finite
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_diagZ_mul_scalarPi_zpow_eq_sum_of_isGL3PsiWhittakerFn
 
 set_option autoImplicit false
@@ -350,7 +356,7 @@ private theorem coe_conj₁ (v : HeightOneSpectrum (𝓞 ℚ)) (ϖ : v.adicCompl
   have key : ∀ x : v.adicCompletion ℚ, (ϖ : v.adicCompletion ℚ)⁻¹ * x * ϖ = x := fun x => by
     rw [mul_comm, ← mul_assoc, mul_inv_cancel₀ hπ', one_mul]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_three, key, hπ']
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_three, key]
 
 private theorem valued_off_le (v : HeightOneSpectrum (𝓞 ℚ)) {c : ℕ} {k : LocalGL3 v} (hk : k ∈ congrSubgroup v c)
     {i j : Fin 3} (hij : i ≠ j) :
@@ -406,37 +412,37 @@ private theorem conj₁_mem_congrSubgroup (v : HeightOneSpectrum (𝓞 ℚ)) {ϖ
   refine ⟨⟨fun i j => ?_, fun i j => ?_⟩, fun i j => ?_⟩
   · rw [coe_conj₁]
     fin_cases i <;> fin_cases j
-    · simpa using valued_entry_le v hm 0 0
-    · simpa using hint (le_trans h01 (exp_deeper_le c))
-    · simpa using hint (le_trans h02 (exp_deeper_le c))
-    · simpa using hright (valued_entry_le v hm 1 0)
-    · simpa using valued_entry_le v hm 1 1
-    · simpa using valued_entry_le v hm 1 2
-    · simpa using hright (valued_entry_le v hm 2 0)
-    · simpa using valued_entry_le v hm 2 1
-    · simpa using valued_entry_le v hm 2 2
+    · exact valued_entry_le v hm 0 0
+    · exact hint (le_trans h01 (exp_deeper_le c))
+    · exact hint (le_trans h02 (exp_deeper_le c))
+    · exact hright (valued_entry_le v hm 1 0)
+    · exact valued_entry_le v hm 1 1
+    · exact valued_entry_le v hm 1 2
+    · exact hright (valued_entry_le v hm 2 0)
+    · exact valued_entry_le v hm 2 1
+    · exact valued_entry_le v hm 2 2
   · rw [hconj_inv, coe_conj₁]
     fin_cases i <;> fin_cases j
-    · simpa using valued_entry_le v hmi 0 0
-    · simpa using hint (valued_off_le v hmi (by decide : (0 : Fin 3) ≠ 1))
-    · simpa using hint (valued_off_le v hmi (by decide : (0 : Fin 3) ≠ 2))
-    · simpa using hright (valued_entry_le v hmi 1 0)
-    · simpa using valued_entry_le v hmi 1 1
-    · simpa using valued_entry_le v hmi 1 2
-    · simpa using hright (valued_entry_le v hmi 2 0)
-    · simpa using valued_entry_le v hmi 2 1
-    · simpa using valued_entry_le v hmi 2 2
+    · exact valued_entry_le v hmi 0 0
+    · exact hint (valued_off_le v hmi (by decide : (0 : Fin 3) ≠ 1))
+    · exact hint (valued_off_le v hmi (by decide : (0 : Fin 3) ≠ 2))
+    · exact hright (valued_entry_le v hmi 1 0)
+    · exact valued_entry_le v hmi 1 1
+    · exact valued_entry_le v hmi 1 2
+    · exact hright (valued_entry_le v hmi 2 0)
+    · exact valued_entry_le v hmi 2 1
+    · exact valued_entry_le v hmi 2 2
   · rw [coe_conj₁]
     fin_cases i <;> fin_cases j
-    · simpa using valued_diag_le v hm 0
+    · exact valued_diag_le v hm 0
     · simpa using hdeep h01
     · simpa using hdeep h02
     · simpa using hright (valued_off_le v hm (by decide : (1 : Fin 3) ≠ 0))
-    · simpa using valued_diag_le v hm 1
+    · exact valued_diag_le v hm 1
     · simpa using valued_off_le v hm (by decide : (1 : Fin 3) ≠ 2)
     · simpa using hright (valued_off_le v hm (by decide : (2 : Fin 3) ≠ 0))
     · simpa using valued_off_le v hm (by decide : (2 : Fin 3) ≠ 1)
-    · simpa using valued_diag_le v hm 2
+    · exact valued_diag_le v hm 2
 
 end Invariance
 
@@ -572,7 +578,7 @@ private theorem gen₂_mul_gen₂_inv (v : HeightOneSpectrum (𝓞 ℚ)) (ϖ : v
   congr 1
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [scalarPi, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_two, hπ']
+    simp [scalarPi, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, hπ']
 
 private theorem coe_gen₂_inv (v : HeightOneSpectrum (𝓞 ℚ)) (ϖ : v.adicCompletionIntegers ℚ)
     (hπ : algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ ≠ 0) :
@@ -648,37 +654,37 @@ private theorem conj₂_mem_congrSubgroup (v : HeightOneSpectrum (𝓞 ℚ)) {ϖ
   refine ⟨⟨fun i j => ?_, fun i j => ?_⟩, fun i j => ?_⟩
   · rw [coe_conj₂]
     fin_cases i <;> fin_cases j
-    · simpa using valued_entry_le v hm 0 0
-    · simpa using valued_entry_le v hm 0 1
-    · simpa using hint (le_trans h02 (exp_deeper_le c))
-    · simpa using valued_entry_le v hm 1 0
-    · simpa using valued_entry_le v hm 1 1
-    · simpa using hint (le_trans h12 (exp_deeper_le c))
-    · simpa using hright (valued_entry_le v hm 2 0)
-    · simpa using hright (valued_entry_le v hm 2 1)
-    · simpa using valued_entry_le v hm 2 2
+    · exact valued_entry_le v hm 0 0
+    · exact valued_entry_le v hm 0 1
+    · exact hint (le_trans h02 (exp_deeper_le c))
+    · exact valued_entry_le v hm 1 0
+    · exact valued_entry_le v hm 1 1
+    · exact hint (le_trans h12 (exp_deeper_le c))
+    · exact hright (valued_entry_le v hm 2 0)
+    · exact hright (valued_entry_le v hm 2 1)
+    · exact valued_entry_le v hm 2 2
   · rw [hconj_inv, coe_conj₂]
     fin_cases i <;> fin_cases j
-    · simpa using valued_entry_le v hmi 0 0
-    · simpa using valued_entry_le v hmi 0 1
-    · simpa using hint (valued_off_le v hmi (by decide : (0 : Fin 3) ≠ 2))
-    · simpa using valued_entry_le v hmi 1 0
-    · simpa using valued_entry_le v hmi 1 1
-    · simpa using hint (valued_off_le v hmi (by decide : (1 : Fin 3) ≠ 2))
-    · simpa using hright (valued_entry_le v hmi 2 0)
-    · simpa using hright (valued_entry_le v hmi 2 1)
-    · simpa using valued_entry_le v hmi 2 2
+    · exact valued_entry_le v hmi 0 0
+    · exact valued_entry_le v hmi 0 1
+    · exact hint (valued_off_le v hmi (by decide : (0 : Fin 3) ≠ 2))
+    · exact valued_entry_le v hmi 1 0
+    · exact valued_entry_le v hmi 1 1
+    · exact hint (valued_off_le v hmi (by decide : (1 : Fin 3) ≠ 2))
+    · exact hright (valued_entry_le v hmi 2 0)
+    · exact hright (valued_entry_le v hmi 2 1)
+    · exact valued_entry_le v hmi 2 2
   · rw [coe_conj₂]
     fin_cases i <;> fin_cases j
-    · simpa using valued_diag_le v hm 0
+    · exact valued_diag_le v hm 0
     · simpa using valued_off_le v hm (by decide : (0 : Fin 3) ≠ 1)
     · simpa using hdeep h02
     · simpa using valued_off_le v hm (by decide : (1 : Fin 3) ≠ 0)
-    · simpa using valued_diag_le v hm 1
+    · exact valued_diag_le v hm 1
     · simpa using hdeep h12
     · simpa using hright (valued_off_le v hm (by decide : (2 : Fin 3) ≠ 0))
     · simpa using hright (valued_off_le v hm (by decide : (2 : Fin 3) ≠ 1))
-    · simpa using valued_diag_le v hm 2
+    · exact valued_diag_le v hm 2
 
 private noncomputable def shift₂ (v : HeightOneSpectrum (𝓞 ℚ)) {ϖ : v.adicCompletionIntegers ℚ}
     (hϖ : Valued.v (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) = WithZero.exp (-1 : ℤ))
@@ -912,14 +918,14 @@ private theorem coe_scalarPi_zpow (π : K) (hπ : π ≠ 0) (m : ℤ) :
     ext i j
     fin_cases i <;> fin_cases j <;> simp [scalarPi, Matrix.scalar_apply]
   rw [h, ← map_zpow, Units.coe_map]
-  simp [Units.val_zpow_eq_zpow_val]
+  simp
 
 private theorem coe_tor (π : K) (hπ : π ≠ 0) (k m : ℤ) :
     ((tor π hπ k m : GL (Fin 3) K) : Matrix (Fin 3) (Fin 3) K) = Matrix.diagonal ![π ^ k * π ^ m, π ^ m, 1] := by
   unfold tor
   rw [coe_iotaGL, Units.val_mul, coe_scalarPi_zpow]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, diagZ, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2, diagZ, Fin.sum_univ_two]
 
 private theorem tor_mul_unipotent (π : K) (hπ : π ≠ 0) (k m : ℤ) (x y z : K) :
     tor π hπ k m * upperUnipotent3 x y z =
@@ -1037,7 +1043,7 @@ private theorem hasRec_padList {a : ℤ → ℂ} {t : ℤ} {d : ℕ} {cs : Fin d
   have h1 := h (k + 1) (by omega)
   have e : k + ((d + 1 : ℕ) : ℤ) = k + 1 + (d : ℤ) := by push_cast; ring
   rw [e, h1, Fin.sum_univ_succ]
-  simp only [padList, Fin.cons_zero, Fin.cons_succ, zero_mul, zero_add]
+  simp only [padList, Fin.cons_zero, zero_mul, zero_add]
   refine Finset.sum_congr rfl fun i _ => ?_
   congr 2
   simp only [Fin.val_succ]
@@ -1187,7 +1193,7 @@ private theorem unipotent_mem_congrSubgroup (v : HeightOneSpectrum (𝓞 ℚ)) (
       rw [Valuation.map_mul]
       exact mul_le_one' hx1 hy1
   · intro i j
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using hx | simpa using hy | simpa using hz
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact hx | exact hy | exact hz
 
 private theorem eq_zero_of_fst (v : HeightOneSpectrum (𝓞 ℚ)) {ϖ : v.adicCompletionIntegers ℚ}
     (hπ : algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ ≠ 0)

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem
 
 set_option autoImplicit false
@@ -18,8 +23,8 @@ theorem solution (Γ : Subgroup (GL (Fin 2) ℝ))
   have hfixed : ((⟨-1, hneg⟩ : ↥Γ) : ↥Γ) • τ = τ := by
     change (-1 : GL (Fin 2) ℝ) • τ = τ
     apply UpperHalfPlane.ext
-    rw [coe_smul_of_det_pos (by simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_neg, Matrix.det_one])]
-    simp [num, denom]
+    rw [coe_smul_of_det_pos (by simp [Matrix.det_neg, Matrix.det_one])]
+    simp [denom]
   let m : ↥(MulAction.stabilizer ↥Γ τ) := ⟨⟨-1, hneg⟩, hfixed⟩
   have hm1 : m ≠ 1 := by
     intro h

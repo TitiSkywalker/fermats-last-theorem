@@ -1,18 +1,20 @@
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.LinearAlgebra.Matrix.Basis
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Algebra.ZMod
-import Mathlib.Algebra.CharP.Lemmas
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_TameCharacter
-import Theorems.Thm_WeierstrassCurve_valuation_torsion_of_coeff_prePsi_dvd
-import Theorems.Thm_ValuationSubring_exists_units_mul_eq_and_residue_eq_tameCharacter_of_mem_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Algebra.Algebra.ZMod
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Theorems.Thm_WeierstrassCurve_valuation_torsion_of_coeff_prePsi_dvd
+public import Theorems.Thm_ValuationSubring_exists_units_mul_eq_and_residue_eq_tameCharacter_of_mem_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_inertia_eigenvector_tameCharacter_residualGaloisRepOf_of_supersingular
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -328,18 +330,18 @@ theorem mulVec_eq_smul_of_additive_eigenfunctional {p : ℕ} [Fact p.Prime] {E :
 
   refine ⟨fun h => ?_, ?_⟩
   · have := congrFun h 0
-    simp only [Matrix.cons_val_zero, Pi.zero_apply] at this
+    simp only [Pi.zero_apply] at this
     exact hφ1 (pow_eq_zero_iff (Fact.out : p.Prime).ne_zero |>.1 this)
   · ext i
     fin_cases i
-    · simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply]
+    · simp [dotProduct, Fin.sum_univ_two, Matrix.map_apply]
       have key : (c (a 0 0) * φ (x 1) ^ p - c (a 0 1) * φ (x 0) ^ p - θ * φ (x 1) ^ p) *
           (φ (x 0) * φ (x 1) ^ p - φ (x 1) * φ (x 0) ^ p) = 0 := by
         linear_combination (-(φ (x 1) ^ p * φ (x 1) ^ p)) * R0 + (φ (x 0) ^ p * φ (x 1) ^ p) * R1
           + (φ (x 1) * φ (x 1) ^ p) * R0' - (φ (x 1) * φ (x 0) ^ p) * R1'
       have := (mul_eq_zero.1 key).resolve_right hδ
       linear_combination this
-    · simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply]
+    · simp [dotProduct, Fin.sum_univ_two, Matrix.map_apply]
       have key : (c (a 1 0) * φ (x 1) ^ p - c (a 1 1) * φ (x 0) ^ p + θ * φ (x 0) ^ p) *
           (φ (x 0) * φ (x 1) ^ p - φ (x 1) * φ (x 0) ^ p) = 0 := by
         linear_combination (φ (x 1) ^ p * φ (x 0) ^ p) * R0 - (φ (x 0) ^ p * φ (x 0) ^ p) * R1
@@ -442,8 +444,7 @@ lemma baseChange_a (A : ValuationSubring K) :
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
   · rw [ValuationSubring.valuation_le_one_iff]
     simp only [WeierstrassCurve.baseChange, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂,
-      WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, eq_intCast,
-      map_intCast]
+      WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, map_intCast]
     exact intCast_mem A _
 
 variable (hp2 : p ≠ 2) (hgood : W.IsGoodPrimeFor p)

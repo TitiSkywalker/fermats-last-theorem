@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Theorems.Thm_ModularCurve_qExpand_mem_xHFunctionField_of_mem_div
-import Theorems.Thm_ModularCurve_qExpand_mem_laurentBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Theorems.Thm_ModularCurve_qExpand_mem_xHFunctionField_of_mem_div
+public import Theorems.Thm_ModularCurve_qExpand_mem_laurentBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_qExpand_mem_laurentBaseChange_xHFunctionField_of_mem_ker
 
 set_option autoImplicit false

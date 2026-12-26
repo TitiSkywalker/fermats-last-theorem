@@ -1,16 +1,13 @@
-import Definitions.Def_CohCarrier_Tower
-import Definitions.Def_SchurMultiplierTrivial
-import Theorems.Thm_CohCarrier_coresAdd_comp_subtype
-import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.Algebra.Group.Commutator
-import Mathlib.Tactic.Group
-import Mathlib.Data.ZMod.Units
-import Mathlib.Algebra.BigOperators.GroupWithZero.Action
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Tower
+public import Definitions.Def_SchurMultiplierTrivial
+public import Theorems.Thm_CohCarrier_coresAdd_comp_subtype
+public import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_isEis_of_iDeg_add_eq_zero
 
 set_option autoImplicit false
@@ -256,10 +253,10 @@ theorem invariantChar_extends (hperf : IsPerfectGroup (G ⧸ K)) (hstem : Ihara.
   obtain ⟨x, hx⟩ := invariantChar_extends_mul K (AddMonoidHom.toMultiplicativeRight u)
     (fun g k => by
       apply Multiplicative.toAdd.injective
-      simpa [AddMonoidHom.toMultiplicativeRight] using hu g k) hperf hstem
+      simpa using hu g k) hperf hstem
   refine ⟨MonoidHom.toAdditiveLeft x, fun k => ?_⟩
   have := congrArg Multiplicative.toAdd (hx k)
-  simpa [AddMonoidHom.toMultiplicativeRight, MonoidHom.toAdditiveLeft] using this
+  simpa [MonoidHom.toAdditiveLeft] using this
 
 end Bridge
 
@@ -375,7 +372,7 @@ theorem GLow_sup_GUp (hq : q.Prime) (hqN : ¬ q ∣ N) : GLow N q ⊔ GUp N q = 
       have hent : ((L * γ : ↥(Gamma0 N)) : SL(2, ℤ)) 1 0 = t * N * (γ : SL(2, ℤ)) 0 0 + (γ : SL(2, ℤ)) 1 0 := by
         show (Lsl * (γ : SL(2, ℤ))) 1 0 = _
         rw [Matrix.SpecialLinearGroup.coe_mul]
-        simp [Lsl, Matrix.mul_apply, Fin.sum_univ_two]
+        simp [Lsl, Matrix.mul_apply]
       rw [hent, ZMod.intCast_zmod_eq_zero_iff_dvd]
       have hNc : (N : ℤ) ∣ (γ : SL(2, ℤ)) 1 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (Gamma0_mem.mp γ.2)
       have hN : (N : ℤ) ∣ t * N * (γ : SL(2, ℤ)) 0 0 + (γ : SL(2, ℤ)) 1 0 :=
@@ -408,7 +405,7 @@ theorem GLow_sup_GUp (hq : q.Prime) (hqN : ¬ q ∣ N) : GLow N q ⊔ GUp N q = 
       have hent : ((Tg * γ : ↥(Gamma0 N)) : SL(2, ℤ)) 0 0 = (γ : SL(2, ℤ)) 0 0 + (γ : SL(2, ℤ)) 1 0 := by
         show (ModularGroup.T * (γ : SL(2, ℤ))) 0 0 = _
         rw [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T]
-        simp [Matrix.mul_apply, Fin.sum_univ_two]
+        simp [Matrix.mul_apply]
       rw [hent]
       intro h
       exact hc ((dvd_add_right ha).mp h)
@@ -552,7 +549,7 @@ theorem conj_invariant_of_mem {K : Subgroup ↥(Gamma0 N)} (hPK : GPrin N q ≤ 
   have hmul : Subgroup.inclusion hPK (MulAut.conjNormal g k) =
       ⟨g, hg⟩ * Subgroup.inclusion hPK k * ⟨g, hg⟩⁻¹ := by
     ext
-    simp [MulAut.conjNormal_apply, Subgroup.coe_inclusion]
+    simp [Subgroup.coe_inclusion]
   rw [hmul, ofMul_mul, ofMul_mul, ofMul_inv, map_add, map_add, map_neg]
   abel
 
@@ -733,7 +730,7 @@ theorem SL2_decomp_of_ne (M : Matrix.SpecialLinearGroup (Fin 2) F) (hc : M.1 1 0
   intro i j
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul]
   fin_cases i <;> fin_cases j <;>
-    simp [E12, E21, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
+    simp [E12, E21, Matrix.mul_apply] <;> field_simp
   · ring
   · linear_combination (-1 : F) * hdet
   · ring
@@ -751,7 +748,7 @@ theorem subgroup_eq_top_of_elementary (H : Subgroup (Matrix.SpecialLinearGroup (
     have hc' : M'.1 1 0 ≠ 0 := by
       have : M'.1 1 0 = M.1 0 0 + M.1 1 0 := by
         rw [hM', Matrix.SpecialLinearGroup.coe_mul]
-        simp [E21, Matrix.mul_apply, Fin.sum_univ_two]
+        simp [E21, Matrix.mul_apply]
       rw [this, hc, add_zero]; exact ha
     have hmem : M' ∈ H := by
       rw [SL2_decomp_of_ne M' hc']
@@ -774,7 +771,7 @@ theorem redq_Gamma0_surjective (hq : q.Prime) (hqN : ¬ q ∣ N) :
   rw [← MonoidHom.range_eq_top]
   apply subgroup_eq_top_of_elementary
   · intro x
-    let γsl : SL(2, ℤ) := ⟨!![1, (x.val : ℤ); 0, 1], by simp [Matrix.det_fin_two_of]⟩
+    let γsl : SL(2, ℤ) := ⟨!![1, (x.val : ℤ); 0, 1], by simp⟩
     have hγ : γsl ∈ Gamma0 N := by
       rw [Gamma0_mem]
       show (((!![(1 : ℤ), (x.val : ℤ); 0, 1] 1 0 : ℤ)) : ZMod N) = 0
@@ -787,7 +784,7 @@ theorem redq_Gamma0_surjective (hq : q.Prime) (hqN : ¬ q ∣ N) :
     fin_cases i <;> fin_cases j <;> simp [γsl, E12]
   · intro y
     let c : ℤ := (N : ℤ) * (((((N : ℕ) : ZMod q))⁻¹ * y).val : ℤ)
-    let γsl : SL(2, ℤ) := ⟨!![1, 0; c, 1], by simp [Matrix.det_fin_two_of]⟩
+    let γsl : SL(2, ℤ) := ⟨!![1, 0; c, 1], by simp⟩
     have hγ : γsl ∈ Gamma0 N := by
       rw [Gamma0_mem]
       show (((!![(1 : ℤ), 0; c, 1] 1 0 : ℤ)) : ZMod N) = 0
@@ -1055,8 +1052,7 @@ theorem conjUpperMat_upMat (hq : 0 < q) (γ : ↥(GLow N q)) (h : (q : ℤ) ∣ 
   apply Matrix.SpecialLinearGroup.ext
   intro i j
   fin_cases i <;> fin_cases j <;>
-    simp [CohCarrier.conjUpperMat, upMat, CohCarrier.conjLowerMat, Matrix.of_apply,
-      Int.ediv_mul_cancel hc, Int.mul_ediv_cancel _ hq0]
+    simp [CohCarrier.conjUpperMat, upMat, CohCarrier.conjLowerMat, Int.ediv_mul_cancel hc, Int.mul_ediv_cancel _ hq0]
 
 noncomputable def cqEquiv (hq : 0 < q) : ↥(GUp N q) ≃* ↥(GLow N q) :=
   { cqHom N q with

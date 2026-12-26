@@ -1,13 +1,18 @@
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Theorems.Thm_WeierstrassCurve_exists_veluQuotient_descent_of_smul_mem_zmultiples
-import Theorems.Thm_WeierstrassCurve_torsion_integral_of_not_dvd
-import Theorems.Thm_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
-import Theorems.Thm_WeierstrassCurve_veluQuotient_oddOrderSummingSet_discriminant_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import Theorems.Thm_WeierstrassCurve_exists_veluQuotient_descent_of_smul_mem_zmultiples
+public import Theorems.Thm_WeierstrassCurve_torsion_integral_of_not_dvd
+public import Theorems.Thm_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
+public import Theorems.Thm_WeierstrassCurve_veluQuotient_oddOrderSummingSet_discriminant_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_integral_veluQuotient_rescale_of_galois_stable
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.veluY_empty
@@ -78,7 +83,7 @@ private lemma summingSet_coords_mem
     h0 | ⟨x, y, hns, hsome, hx, hy⟩
   · exact absurd h0 hkQ
   · rw [← hkP, hsome]
-    simpa using ⟨hx, hy⟩
+    exact ⟨hx, hy⟩
 
 private lemma quotient_coeffs_mem
     (W : WeierstrassCurve ℤ) {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hqp : q ≠ p)
@@ -98,19 +103,19 @@ private lemma quotient_coeffs_mem
   have hcoords := summingSet_coords_mem W hp hq hqp A hA Q hQord hn
   have ha₁ : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).a₁
       = ((W.a₁ : ℤ) : AlgebraicClosure ℚ) := by
-    simp [WeierstrassCurve.baseChange]
+    simp
   have ha₂ : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).a₂
       = ((W.a₂ : ℤ) : AlgebraicClosure ℚ) := by
-    simp [WeierstrassCurve.baseChange]
+    simp
   have ha₃ : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).a₃
       = ((W.a₃ : ℤ) : AlgebraicClosure ℚ) := by
     simp [WeierstrassCurve.baseChange]
   have ha₄ : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).a₄
       = ((W.a₄ : ℤ) : AlgebraicClosure ℚ) := by
-    simp [WeierstrassCurve.baseChange]
+    simp
   have ha₆ : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).a₆
       = ((W.a₆ : ℤ) : AlgebraicClosure ℚ) := by
-    simp [WeierstrassCurve.baseChange]
+    simp
   have hb₂ : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).b₂
       = ((W.b₂ : ℤ) : AlgebraicClosure ℚ) := by
     simp [WeierstrassCurve.baseChange]
@@ -244,7 +249,7 @@ private lemma rescale_package (V₀ : WeierstrassCurve ℚ) {p : ℕ} (hp : p.Pr
 
     have hu : ((Units.mk0 (p : AlgebraicClosure ℚ) hp0)⁻¹ ^ e : (AlgebraicClosure ℚ)ˣ)⁻¹
         = Units.mk0 (p : AlgebraicClosure ℚ) hp0 ^ e := by
-      simp [inv_pow, inv_inv]
+      simp [inv_pow]
     have hcoe : ((Units.mk0 (p : AlgebraicClosure ℚ) hp0 ^ e : (AlgebraicClosure ℚ)ˣ)
         : AlgebraicClosure ℚ) = (p : AlgebraicClosure ℚ) ^ e := by
       simp
@@ -255,7 +260,7 @@ private lemma rescale_package (V₀ : WeierstrassCurve ℚ) {p : ℕ} (hp : p.Pr
         WeierstrassCurve.variableChange_a₃, WeierstrassCurve.variableChange_a₄,
         WeierstrassCurve.variableChange_a₆, hu, Units.val_pow_eq_pow_val, Units.val_mk0,
         WeierstrassCurve.map, WeierstrassCurve.baseChange, mul_zero, zero_mul, sub_zero,
-        add_zero, zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+        add_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
         Int.coe_castRingHom]
 
     · rw [show (algebraMap ℚ (AlgebraicClosure ℚ)) (z₁ : ℚ)

@@ -1,31 +1,32 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_apply_eq_of_isLevelAutAt_of_coeffMap_mul_qExpansion_slash_eq
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_modularForm_mul_qExpansion_eq_cuspPoint_and_slash_conjElemN_eq
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_modularForm_qExpansion_eq_coeff_toricGenKernel_and_slash_conjElemN_eq
-import Theorems.Thm_ModularCurve_coeff_zero_two_mul_cuspPoint_snd_add_fst
-import Theorems.Thm_ModularCurve_coeff_two_mul_cuspPoint_snd_add_fst
-import Theorems.Thm_ModularCurve_coeff_zero_cuspPoint_fst_add_inv_twelve_sq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_apply_eq_of_isLevelAutAt_of_coeffMap_mul_qExpansion_slash_eq
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_modularForm_mul_qExpansion_eq_cuspPoint_and_slash_conjElemN_eq
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_modularForm_qExpansion_eq_coeff_toricGenKernel_and_slash_conjElemN_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_level_fst_act_mapRing_eq_of_curve_eq_units_of_level_fst_gamma0Pow
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero
 
@@ -266,7 +267,7 @@ theorem natDegree_le_and_coeff {T : Type} [CommRing T] {W : WeierstrassCurve T} 
     simp only [ModularCurve.gamma0PowDeg, hpk, if_true]
     exact ⟨hh.natDegree_le, hh.coeff_eq_one⟩
   · rw [ModularCurve.isGamma0PowAt_of_pow_ne_two _ hpk] at hh
-    simp only [ModularCurve.gamma0PowDeg, hpk, if_false]
+    simp only [ModularCurve.gamma0PowDeg, hpk]
     exact ⟨hh.natDegree_le, hh.coeff_eq_one⟩
 
 theorem coeff_kernelVariableChangeDeg {T : Type} [CommRing T] (C : WeierstrassCurve.VariableChange T) (d : ℕ) (P : T[X])
@@ -415,7 +416,7 @@ theorem solution
     haveI : Fact (1 < q * ℓ) := ⟨hN1⟩
     intro h
     have h1 := congrFun h 0
-    simp only [Matrix.cons_val_zero, Pi.zero_apply] at h1
+    simp only [Pi.zero_apply] at h1
     exact one_ne_zero h1
   have hR0 : R0 ≠ 0 := H1Curve.R_ne_zero L (q * ℓ) hNodd ξu hξu' ![1, 0] hv10
   have hRw : Rw ≠ 0 := H1Curve.R_ne_zero L (q * ℓ) hNodd ξu hξu' w hw0
@@ -605,7 +606,7 @@ theorem solution
         mul_right_cancel₀ hu2j (by rw [mul_assoc, key])
       rw [show (PiT.coeff j : LaurentSeries ℂ) = (∏ a ∈ Aidx, (Polynomial.X - Polynomial.C (xa a + HahnSeries.C ((12 : ℂ)⁻¹)))).coeff j from rfl] at key'
       rw [← key']
-      simp only [map_pow, map_ofNat, map_mul]
+      simp only [map_pow, map_ofNat]
       ring
     have hCsl : ((⇑(((2 : ℂ) ^ (2 * m)) • S) : UpperHalfPlane → ℂ) ∣[(2 * ((d - j : ℕ) : ℤ))] ModularCurve.FullLevel.conjElemN (q * ℓ) γ⁻¹) =
         ⇑(((2 : ℂ) ^ (2 * m)) • S) := by

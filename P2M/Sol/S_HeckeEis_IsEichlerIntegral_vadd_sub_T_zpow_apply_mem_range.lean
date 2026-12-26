@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_EichlerIntegral
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_EichlerIntegral
 
-import Theorems.Thm_HeckeEis_coeff_single_one_eq_eval_of_mem_binaryForm
-import Theorems.Thm_UpperHalfPlane_apply_add_eq_apply_of_hasDerivAt_of_isZeroAtImInfty
-import Theorems.Thm_HeckeEis_mem_range_binaryFormRepSL_T_zpow_sub_one
-import P2M.Util
+public import Theorems.Thm_HeckeEis_coeff_single_one_eq_eval_of_mem_binaryForm
+public import Theorems.Thm_UpperHalfPlane_apply_add_eq_apply_of_hasDerivAt_of_isZeroAtImInfty
+public import Theorems.Thm_HeckeEis_mem_range_binaryFormRepSL_T_zpow_sub_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_IsEichlerIntegral_vadd_sub_T_zpow_apply_mem_range
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ theorem eval_binarySubst_T_zpow (h : ℤ) (P : MvPolynomial (Fin 2) ℂ) :
       (∑ i : Fin 2, C ((((ModularGroup.T ^ h : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) i j : ℤ) : ℂ) * X i))
       = (![0, 1] : Fin 2 → ℂ) := by
     funext j
-    fin_cases j <;> simp [ModularGroup.coe_T_zpow, Fin.sum_univ_two]
+    fin_cases j <;> simp [ModularGroup.coe_T_zpow]
   rw [binarySubst, MvPolynomial.aeval_eq_bind₁, MvPolynomial.eval, MvPolynomial.eval₂Hom_bind₁, key]
 
 theorem coeff_single_one_binaryFormRepSL_T_zpow (n : ℕ) (h : ℤ) (P : ↥(BinaryForm ℂ n)) :

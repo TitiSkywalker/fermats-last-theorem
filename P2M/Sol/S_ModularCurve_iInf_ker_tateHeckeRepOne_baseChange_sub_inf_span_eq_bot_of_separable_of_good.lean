@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_ModularCurve_X1HeckeModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_iInf_ker_tateHeckeRepOne_baseChange_sub_inf_span_eq_bot_of_separable_of_good
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem isCompl_ker_range {f : End K V} (hf : f.IsSemisimple) : IsCompl (LinearM
     have h1 : f x ∈ q := hq hx
     have h2 : f x ∈ LinearMap.range f := LinearMap.mem_range_self f x
     have := hc.symm.disjoint.le_bot (Submodule.mem_inf.mpr ⟨h1, h2⟩)
-    simpa using this
+    exact this
   have hdim : finrank K q = finrank K (LinearMap.ker f) := by
     have h1 := Submodule.finrank_add_eq_of_isCompl hc
     have h2 := LinearMap.finrank_range_add_finrank_ker f
@@ -62,7 +68,7 @@ theorem eq_zero_of_mem_ker_of_eq_sum {ι : Type} (s : Finset ι) (f : ι → End
     ∀ (x : V) (y : ι → V), (∀ i ∈ s, f i x = 0) → x = ∑ i ∈ s, f i (y i) → x = 0 := by
   classical
   induction s using Finset.induction_on with
-  | empty => intro x y _ hx; simpa using hx
+  | empty => intro x y _ hx; exact hx
   | @insert a s ha ih =>
     intro x y hker hx
     obtain ⟨π, hπker, hπid, hπrange, hπcomm⟩ := exists_proj (hss a (Finset.mem_insert_self a s))
@@ -247,7 +253,7 @@ theorem main
       rw [← Module.End.mul_apply, (Th_comm p J K (s i) (g i)).eq, Module.End.mul_apply]
     have R : F (u i) (Th p J K (g i) (y i)) + F (s i) (-(lam p J K Λ (t i)) • Th p J K (g i) (y i)) =
         Th p J K (g i) (Th p J K (u i) (y i)) - lam p J K Λ (t i) • Th p J K (g i) (Th p J K (s i) (y i)) := by
-      simp only [F, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, map_smul, map_neg, c1, c2, ← hlu]
+      simp only [F, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, map_smul, c1, c2, ← hlu]
       module
     exact L.trans R.symm
   have hx2 : lam p J K Λ S • x =

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_SpecialLinearGroup_centralizer_semisimple_structure_of_finite
 
 set_option autoImplicit false
@@ -271,7 +277,7 @@ lemma conj_eq_inv_of_mem_normalizer (h2 : (2 : K) ≠ 0) {h : H} (hh : IsSS ρ h
   have hdet : (x • (1 : 𝕄) + y • mat ρ h).det = 1 := by rw [← hxy]; exact (ρ _).2
   have htr : tr (x • (1 : 𝕄) + y • mat ρ h) = tr (mat ρ h) := by
     rw [← hxy]
-    simp only [mat, map_mul, map_inv, Matrix.SpecialLinearGroup.coe_mul]
+    simp only [mat, map_mul, map_inv]
     refine tr_conj ?_
     rw [← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel]; rfl
   rcases smul_one_add_eq_of_tr_eq h2 hh (ρ h).2 hdet htr with e | e

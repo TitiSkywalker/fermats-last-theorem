@@ -1,15 +1,17 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_QuaternionAlgebra_Order
-import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
-import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
+public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsEichlerOrder_forall_mul_star_mem_imp_mem_iff_not_conj_eq_and_not_conj_le_of_dvd
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -26,7 +28,7 @@ variable {F : Type*} [Field F]
 
 theorem mulVec_two (A : Matrix (Fin 2) (Fin 2) F) (v : Fin 2 → F) (i : Fin 2) :
     (A *ᵥ v) i = A i 0 * v 0 + A i 1 * v 1 := by
-  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simp [Matrix.mulVec, Fin.sum_univ_two]
 
 theorem vec_ne_zero_iff (v : Fin 2 → F) : v ≠ 0 ↔ v 0 ≠ 0 ∨ v 1 ≠ 0 := by
   constructor
@@ -74,9 +76,9 @@ theorem eq_zero_of_mulVec_eq_zero {w u : Fin 2 → F} (h : w 0 * u 1 - w 1 * u 0
   have e2 : D i 0 * u 0 + D i 1 * u 1 = 0 := by rw [← mulVec_two]; rw [hu]; rfl
   fin_cases j
   · have : D i 0 * (w 0 * u 1 - w 1 * u 0) = 0 := by linear_combination u 1 * e1 - w 1 * e2
-    simpa using (mul_eq_zero.mp this).resolve_right h
+    exact (mul_eq_zero.mp this).resolve_right h
   · have : D i 1 * (w 0 * u 1 - w 1 * u 0) = 0 := by linear_combination (-(u 0)) * e1 + w 0 * e2
-    simpa using (mul_eq_zero.mp this).resolve_right h
+    exact (mul_eq_zero.mp this).resolve_right h
 
 theorem exists_annihilator (I : Submodule (Matrix (Fin 2) (Fin 2) F) (Matrix (Fin 2) (Fin 2) F))
     (hI0 : I ≠ ⊥) (hI1 : I ≠ ⊤) :
@@ -95,7 +97,7 @@ theorem exists_annihilator (I : Submodule (Matrix (Fin 2) (Fin 2) F) (Matrix (Fi
     ext i j
     have := congrFun (h (Pi.single j 1)) i
     rw [Matrix.mulVec_single_one] at this
-    simpa using this
+    exact this
   have hcross : w 0 * u 1 - w 1 * u 0 ≠ 0 := by
     intro hc
     obtain ⟨lam, rfl⟩ := exists_eq_smul hw hc
@@ -147,7 +149,7 @@ def nsub (n : ℕ) (X : Submodule ℤ ℍ[ℚ, a, b]) : Submodule ℤ ℍ[ℚ, a
 
 theorem mem_nsub {n : ℕ} {X : Submodule ℤ ℍ[ℚ, a, b]} {x : ℍ[ℚ, a, b]} :
     x ∈ nsub n X ↔ ∃ y ∈ X, (n : ℤ) • y = x := by
-  simp [nsub, Submodule.mem_map]
+  simp [nsub]
 
 theorem nsub_mono {n : ℕ} {X Y : Submodule ℤ ℍ[ℚ, a, b]} (h : X ≤ Y) : nsub n X ≤ nsub n Y :=
   Submodule.map_mono h
@@ -167,7 +169,7 @@ theorem relIndex_nsub_nsub {n : ℕ} (hn : n ≠ 0) (X Y : Submodule ℤ ℍ[ℚ
   simp only [nsub, Submodule.map_toAddSubgroup]
   refine AddSubgroup.relIndex_map_map_of_injective _ _ ?_
   intro x y hxy
-  have : (n : ℤ) • x = (n : ℤ) • y := by simpa using hxy
+  have : (n : ℤ) • x = (n : ℤ) • y := hxy
   exact zsmul_right_cancel (Int.natCast_ne_zero.mpr hn) this
 
 theorem not_dvd_of_squarefree {N p m : ℕ} (hN : Squarefree N) (hp : p.Prime) (h : N = p * m) : ¬ p ∣ m := by
@@ -328,7 +330,7 @@ variable {F : Type*} [Field F]
 
 theorem mul_apply_two (A B : Matrix (Fin 2) (Fin 2) F) (i j : Fin 2) :
     (A * B) i j = A i 0 * B 0 j + A i 1 * B 1 j := by
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 theorem exists_matrix_col_zero (w : Fin 2 → F) (hw : w ≠ 0) :
     ∃ P Pi : Matrix (Fin 2) (Fin 2) F, P * Pi = 1 ∧ Pi * P = 1 ∧ ∀ i, P i 0 = w i := by
@@ -342,7 +344,7 @@ theorem exists_matrix_col_zero (w : Fin 2 → F) (hw : w ≠ 0) :
     · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h1]
     · intro i; fin_cases i <;> simp [h0]
   · refine ⟨!![w 0, 0; w 1, 1], !![(w 0)⁻¹, 0; -(w 1 * (w 0)⁻¹), 1], ?_, ?_, ?_⟩
-    · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h0]
+    · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h0]
     · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h0] <;> ring
     · intro i; fin_cases i <;> simp
 
@@ -470,7 +472,7 @@ theorem solution
     have : ℓ * ℓ ∣ N := by rw [← sq]; exact_mod_cast h
     exact hℓ.one_lt.ne' (Nat.isUnit_iff.1 (hN ℓ this))
   have nrd_star' : ∀ z : ℍ[ℚ, a, b], nrd (star z) = nrd z := by
-    intro z; obtain ⟨z₀, z₁, z₂, z₃⟩ := z; simp [nrd, QuaternionAlgebra.star_mk]
+    intro z; obtain ⟨z₀, z₁, z₂, z₃⟩ := z; simp [QuaternionAlgebra.star_mk]
 
   let I := lineSub φ hφmul hφsurj J' h2 h3 (N := N)
   have hImem : ∀ μ, μ ∈ I ↔ ∃ y ∈ J', μ = Φ ((N : ℤ) • y) := by
@@ -599,7 +601,7 @@ theorem solution
     have p00 : ψ z 0 0 * ψ (star z) 0 0 = 0 := by
       have := congrFun (congrFun hZZb 0) 0; rw [mul_apply_two, hZb10] at this; simpa using this
     have p01 : ψ z 0 0 * ψ (star z) 0 1 + ψ z 0 1 * ψ (star z) 1 1 = 0 := by
-      have := congrFun (congrFun hZZb 0) 1; rw [mul_apply_two] at this; simpa using this
+      have := congrFun (congrFun hZZb 0) 1; rw [mul_apply_two] at this; exact this
 
     have key1 : ψ (star z) 1 1 = ψ z 0 0 := by
       by_cases h00 : ψ z 0 0 = 0
@@ -620,7 +622,7 @@ theorem solution
           · exact hZ10
           · exact hz11
         have q01 : ψ (star z) 0 0 * ψ z 0 1 + ψ (star z) 0 1 * ψ z 1 1 = 0 := by
-          have := congrFun (congrFun hZbZ 0) 1; rw [mul_apply_two] at this; simpa using this
+          have := congrFun (congrFun hZbZ 0) 1; rw [mul_apply_two] at this; exact this
         rw [hz11, mul_zero, add_zero] at q01
         have hzb00 : ψ (star z) 0 0 = 0 := by
           rcases mul_eq_zero.1 q01 with h | h
@@ -690,7 +692,7 @@ theorem solution
     have hb00 : ψ (star (w : ℍ[ℚ, a, b])) 0 0 = 0 := (mul_eq_zero.1 q00).elim (fun h => absurd h h00) id
     have q01 : ψ (w : ℍ[ℚ, a, b]) 0 0 * ψ (star (w : ℍ[ℚ, a, b])) 0 1 +
         ψ (w : ℍ[ℚ, a, b]) 0 1 * ψ (star (w : ℍ[ℚ, a, b])) 1 1 = 0 := by
-      have := congrFun (congrFun hWWb 0) 1; rw [mul_apply_two] at this; simpa using this
+      have := congrFun (congrFun hWWb 0) 1; rw [mul_apply_two] at this; exact this
     rw [hb11, mul_zero, add_zero] at q01
     have hb01 : ψ (star (w : ℍ[ℚ, a, b])) 0 1 = 0 := (mul_eq_zero.1 q01).elim (fun h => absurd h h00) id
     ext i j; fin_cases i <;> fin_cases j
@@ -730,7 +732,7 @@ theorem solution
     have b01 : W 1 1 = W 0 0 * U'' 0 1 + W 0 1 * U'' 1 1 := by
       have := congrFun (congrFun eB 0) 1; rw [mul_apply_two, mul_apply_two] at this; simpa [hE] using this
     have b11 : W 1 1 * U'' 1 1 = 0 := by
-      have := congrFun (congrFun eB 1) 1; rw [mul_apply_two, mul_apply_two, hW10] at this; simpa [hE, hU''10] using this
+      have := congrFun (congrFun eB 1) 1; rw [mul_apply_two, mul_apply_two, hW10] at this; simpa [hE] using this
     have hW00 : W 0 0 = 0 := by
       by_contra h00
       have h11 : W 1 1 = 0 := (mul_eq_zero.1 hdetW).elim (fun h => absurd h h00) id
@@ -833,13 +835,13 @@ theorem solution
       rw [hconjΛ r hr, ψmul (hΛo.mul_mem hsxΛ (hRΛ hr)) hxΛ, ψmul hsxΛ (hRΛ hr)]
       have hr10 := hupper r hr
       ext i j; rw [mul_apply_two, mul_apply_two, mul_apply_two]
-      fin_cases i <;> fin_cases j <;> simp [hX10, hXb10, hXb00, hXb11, h11, hr10] <;> ring_nf <;>
+      fin_cases i <;> fin_cases j <;> simp [hX10, hXb10, hXb00, h11, hr10] <;> ring_nf <;>
         simp [h11, hXb00, hX10]
     · intro h11 hall
       have := (hconjΛ _ hrE).1 (hall _ hrE)
       rw [ψmul (hΛo.mul_mem hsxΛ (hRΛ hrE)) hxΛ, ψmul hsxΛ (hRΛ hrE), hEeq] at this
       have := congrFun (congrFun this 0) 1
       rw [mul_apply_two, mul_apply_two, mul_apply_two] at this
-      simp [hE, hX10, hXb00] at this
+      simp [hE, hXb00] at this
       exact h11 this
   rw [hTiff, hSiff, hX11]

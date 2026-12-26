@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_isIntegralModelOf_rat
 
 set_option maxHeartbeats 3200000
@@ -48,6 +54,6 @@ theorem solution (E : WeierstrassCurve ℚ) :
                variableChange_a₁, variableChange_a₂, variableChange_a₃,
                variableChange_a₄, variableChange_a₆,
                inv_inv, Units.val_mk0, Units.val_inv_eq_inv_val,
-               mul_zero, add_zero, zero_mul, sub_zero, zero_pow, mul_one,
+               mul_zero, add_zero, zero_mul, sub_zero, mul_one,
                hm₁, hm₂, hm₃, hm₄, hm₆] <;>
     push_cast <;> ring

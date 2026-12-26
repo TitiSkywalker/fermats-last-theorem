@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_PointChart
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_exists_eq_comp_zChartInclusion_of_eq_comp_originChartInclusion
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem solution
   have hY : coord W.toProjective 1 ∈ projModelGradingCR W.toProjective 1 := coord_mem W.toProjective 1
   have hZ : coord W.toProjective 2 ∈ projModelGradingCR W.toProjective 1 := coord_mem W.toProjective 2
   have hX1 : coord W.toProjective 0 ∈ projModelGradingCR W.toProjective (1 • 1) := by simpa using coord_mem W.toProjective 0
-  have hY1 : coord W.toProjective 1 ∈ projModelGradingCR W.toProjective (1 • 1) := by simpa using hY
+  have hY1 : coord W.toProjective 1 ∈ projModelGradingCR W.toProjective (1 • 1) := hY
   have hZ1 : coord W.toProjective 2 ∈ projModelGradingCR W.toProjective (1 • 1) := by simpa using hZ
   have hx : coord W.toProjective 1 * coord W.toProjective 2 = coord W.toProjective 1 * coord W.toProjective 2 := rfl
   have hx' : coord W.toProjective 1 * coord W.toProjective 2 = coord W.toProjective 2 * coord W.toProjective 1 :=
@@ -51,7 +57,7 @@ theorem solution
     simp only [val_mul, awayMap_mk, Away.val_mk, Localization.mk_mul, Localization.mk_eq_mk_iff,
       Localization.r_iff_exists]
     refine ⟨1, ?_⟩
-    simp only [OneMemClass.coe_one, Submonoid.coe_mul, one_mul]
+    simp only [Submonoid.coe_mul, one_mul]
     ring
   have hfracY : awayMap (projModelGradingCR W.toProjective) hY hx' (yOverZ W.toProjective) *
       awayMap (projModelGradingCR W.toProjective) hZ hx (Away.isLocalizationElem hY hZ) = 1 := by

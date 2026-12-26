@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_addSubgroup_extendsToPlace_addMonoidHom_gluedPic0_eq_ptsSp_symm
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_toricPts_le_torsion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_addSubgroup_extendsToPlace_addMonoidHom_gluedPic0_eq_ptsSp_symm
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_toricPts_le_torsion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_mem_toricPts_iff_exists_fibreMap_abqFibre_eq_one
 attribute [-simp] GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
@@ -382,7 +387,7 @@ theorem exists_torusPt_eq (y : SchemeHomOver (𝟙 (Spec (CommRingCat.of κ))) (
     { φ.hom with
       commutes' := fun a => by
         have := congrArg (fun f : CommRingCat.of κ ⟶ CommRingCat.of κ => f.hom a) hφ
-        simpa using this }
+        exact this }
   refine ⟨ψ, Subtype.ext ?_⟩
   change Spec.map (CommRingCat.ofHom ψ.toRingHom) = y.1
   have : CommRingCat.ofHom ψ.toRingHom = φ := CommRingCat.hom_ext (RingHom.ext fun a => rfl)
@@ -512,7 +517,7 @@ theorem restrictRootsOfUnity_residue_injective {m : ℕ} [NeZero m] (hmκ : (m :
     rwa [Units.val_pow_eq_pow_val, Units.val_one] at h2
   have hres : residue ↥A ((ξ : (↥A)ˣ) : ↥A) = 1 := by
     have := congrArg (fun u : rootsOfUnity m (ResidueField ↥A) => ((u : (ResidueField ↥A)ˣ) : ResidueField ↥A)) h1
-    simpa [restrictRootsOfUnity_coe_apply] using this
+    simpa using this
   by_contra hne
   have hne' : ((ξ : (↥A)ˣ) : ↥A) ≠ 1 := by
     intro e; apply hne
@@ -552,7 +557,7 @@ theorem residue_rootsLift {m : ℕ} [NeZero m] (hmκ : (m : ResidueField ↥A) �
   have h : restrictRootsOfUnity (residue ↥A) m (rootsLift (A := A) hmκ η) = η :=
     MulEquiv.apply_symm_apply (MulEquiv.ofBijective _ (restrictRootsOfUnity_residue_bijective (A := A) hmκ)) η
   have := congrArg (fun u : rootsOfUnity m (ResidueField ↥A) => ((u : (ResidueField ↥A)ˣ) : ResidueField ↥A)) h
-  simpa [restrictRootsOfUnity_coe_apply] using this
+  simpa using this
 
 end RootsLift
 
@@ -591,7 +596,7 @@ theorem ψ_single_pow (v : Fin O.toricRank → ℤ) : ψ (AddMonoidAlgebra.singl
   change (1 : WithConv (torusCoord (ResidueField ↥A) O.toricRank →ₐ[ResidueField ↥A] ResidueField ↥A))
     (AddMonoidAlgebra.single v 1) = _ at this
   rw [AlgHom.convOne_apply, AddMonoidAlgebra.counit_single] at this
-  simp only [CoalgebraStruct.counit, LinearMap.id_coe, id_eq, map_one] at this
+  simp only [CoalgebraStruct.counit, LinearMap.id_coe, id_eq] at this
   exact this.symm
 
 include hψ in

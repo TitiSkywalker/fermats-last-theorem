@@ -1,11 +1,14 @@
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_eval_eq_det_pow_mul_entry_of_odd_signClass_of_actStable
-import Theorems.Thm_LanglandsTunnell_CubicInduction_form_eq_zero_of_rotationCasimir_eigen_ne_of_actSkew
-import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedPicture_act_diag_row_eq_and_harmonic_split
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eval_rotationCasimir_det_pow_mul_columnRealisation_eq_of_harmonic
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eval_inducedPicture_act_eq_zero_of_forall_eval_orthogonal_eq_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedPicture_act_det_mul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_eval_eq_det_pow_mul_entry_of_odd_signClass_of_actStable
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_form_eq_zero_of_rotationCasimir_eigen_ne_of_actSkew
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedPicture_act_diag_row_eq_and_harmonic_split
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eval_rotationCasimir_det_pow_mul_columnRealisation_eq_of_harmonic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_forall_eval_orthogonal_eq_zero_of_odd_signClass_of_positive_actSkew_form
 
 set_option autoImplicit false
@@ -98,11 +101,11 @@ theorem perm_orth (τ : Equiv.Perm (Fin 3)) :
     ∀ i j : Fin 3, ∑ a : Fin 3, (fun a b : Fin 3 => if τ a = b then (1 : ℝ) else 0) a i *
       (fun a b : Fin 3 => if τ a = b then (1 : ℝ) else 0) a j = if i = j then 1 else 0 := by
   intro i j
-  simp only [mul_ite, mul_one, mul_zero, ite_mul, one_mul, zero_mul]
+  simp only [mul_ite, mul_zero, ite_mul, one_mul, zero_mul]
   rw [Finset.sum_eq_single_of_mem (τ.symm i) (Finset.mem_univ _)]
   · by_cases h : i = j
     · subst h; simp
-    · simp [h]
+    · simp
   · intro a _ ha
     have : τ a ≠ i := fun h' => ha (by rw [← h', Equiv.symm_apply_apply])
     simp [this]
@@ -112,14 +115,14 @@ theorem perm_det_ne_zero (τ : Equiv.Perm (Fin 3)) :
   have : (Matrix.of fun i j : Fin 3 => (((fun a b : Fin 3 => if τ a = b then (1 : ℝ) else 0) i j : ℝ) : ℂ)) =
       (τ.toPEquiv.toMatrix : Matrix (Fin 3) (Fin 3) ℂ) := by
     ext i j
-    simp only [Matrix.of_apply, PEquiv.toMatrix_apply, Equiv.toPEquiv_apply, Option.mem_def,
+    simp only [PEquiv.toMatrix_apply, Equiv.toPEquiv_apply, Option.mem_def,
       Option.some.injEq]
     by_cases h : τ i = j
     · simp [h]
     · have h' : ¬ j = τ i := fun e => h e.symm
-      simp [h, h']
+      simp [h]
   rw [this, Matrix.det_permutation]
-  rcases Int.units_eq_one_or (Equiv.Perm.sign τ) with h | h <;> simp [h]
+  rcases Int.units_eq_one_or (Equiv.Perm.sign τ) with h | h <;> simp
 
 end OddNH
 
@@ -215,7 +218,7 @@ theorem solution
     intro o ho
     simp only [map_sum, map_pow, MvPolynomial.eval_X]
     have := ho j j
-    simp only [if_true] at this
+    simp only at this
     have h' : ∑ c : Fin 3, ((o c j : ℝ) : ℂ) ^ 2 = (((∑ a : Fin 3, o a j * o a j) : ℝ) : ℂ) := by
       push_cast; exact Finset.sum_congr rfl fun c _ => by ring
     rw [h', this]; norm_num
@@ -243,7 +246,7 @@ theorem solution
     exact eval_rotationCasimir_det_pow_mul_columnRealisation_eq_of_harmonic ν 3 p₃ hp₃hom hp₃harm j (ε c₀ : ℕ) o ho
   have hXm_harm : (∑ i : Fin 3, MvPolynomial.pderiv i (MvPolynomial.pderiv i
       (MvPolynomial.X m : MvPolynomial (Fin 3) ℂ))) = 0 := by
-    simp [MvPolynomial.pderiv_X, Pi.single_apply, apply_ite]
+    simp [Pi.single_apply, apply_ite]
   have hΩQ : ∀ o : Fin 3 → Fin 3 → ℝ, (∀ i j : Fin 3, ∑ a : Fin 3, o a i * o a j = if i = j then 1 else 0) →
       MvPolynomial.eval (fun ij : Fin 3 × Fin 3 => ((o ij.1 ij.2 : ℝ) : ℂ)) (OddNH.OmP ν Q) = -(((1 : ℕ) : ℂ) * (((1 : ℕ) : ℂ) + 1)) * MvPolynomial.eval (fun ij : Fin 3 × Fin 3 => ((o ij.1 ij.2 : ℝ) : ℂ)) Q := by
     intro o ho

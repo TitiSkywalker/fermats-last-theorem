@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_addMonoidHom_coeffH1_of_equivariant_addMonoidHom
 
 set_option autoImplicit false
@@ -148,7 +154,7 @@ theorem main
       rw [hy, ← map_smul, hΦ, coeffH1Mk_eq_zero_iff]
       have h0 : carryZ N ρR ρ' red hredρ (ϖ • zy) = 0 := by
         ext g
-        simp only [coe_carryZ, Submodule.coe_smul, Pi.smul_apply, ZeroMemClass.coe_zero, Pi.zero_apply]
+        simp only [Submodule.coe_smul, Pi.smul_apply, ZeroMemClass.coe_zero, Pi.zero_apply]
         exact (hker _).mpr ⟨_, rfl⟩
       rw [h0]
       exact Submodule.zero_mem _

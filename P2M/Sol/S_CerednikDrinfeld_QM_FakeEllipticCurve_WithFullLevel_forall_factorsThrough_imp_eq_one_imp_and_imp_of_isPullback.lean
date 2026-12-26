@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_equiv_schemeHomOver_of_isPullback
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_equiv_schemeHomOver_of_isPullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_forall_factorsThrough_imp_eq_one_imp_and_imp_of_isPullback
 
 set_option autoImplicit false
@@ -103,7 +108,7 @@ theorem solution
         (pushPt (u.1.act x) (u.1.act_over x)
           (nsmulPt u.1.L (geomPoint k (sk'.comp φ)) (m / ℓ) (FakeEllipticCurve.sectionAt u.2.P k (sk'.comp φ)))).1 := by
       rw [hσact, hσnsmul]
-      simp only [pushPt, mapPt_coe]
+      simp only [mapPt_coe]
       congr 1
       refine coe_nsmulPt_eq_of_coe_eq u.1.L hbase _ _ ?_ (m / ℓ)
       rw [hσ1]

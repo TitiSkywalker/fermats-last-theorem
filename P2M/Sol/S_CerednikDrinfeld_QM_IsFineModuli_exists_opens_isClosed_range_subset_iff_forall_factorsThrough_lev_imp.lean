@@ -1,13 +1,18 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_forall_factorsThrough_lev_imp_eq_one_iff_of_isTwist
-import Theorems.Thm_QuaternionAlgebra_exists_eq_mul_add_smul_of_forall_mul_mem
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_isTwist_and_fst_eq
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_forall_factorsThrough_lev_imp_eq_one_iff_of_iso
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_forall_factorsThrough_lev_imp_eq_one_iff_of_isPullback
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_forall_factorsThrough_lev_imp_eq_one_iff_of_ringHom
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_isPullback
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_isClosed_range_subset_iff_forall_factorsThrough_lev_imp_eq_one
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_forall_factorsThrough_lev_imp_eq_one_iff_of_isTwist
+public import Theorems.Thm_QuaternionAlgebra_exists_eq_mul_add_smul_of_forall_mul_mem
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_isTwist_and_fst_eq
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_forall_factorsThrough_lev_imp_eq_one_iff_of_iso
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_forall_factorsThrough_lev_imp_eq_one_iff_of_isPullback
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_forall_factorsThrough_lev_imp_eq_one_iff_of_ringHom
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_isPullback
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_isClosed_range_subset_iff_forall_factorsThrough_lev_imp_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsFineModuli_exists_opens_isClosed_range_subset_iff_forall_factorsThrough_lev_imp
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd_assoc NeronSpecialFibreInfra.genericFibreRestrict_neronEndExtension NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -57,7 +62,7 @@ theorem solution
   let γx : ∀ x : ↥M, Spec (CommRingCat.of (kx x)) ⟶ M := fun x =>
     Spec.map (CommRingCat.ofHom (algebraMap ↑(M.residueField x) (kx x))) ≫ M.fromSpecResidueField x
   have hγx : ∀ x : ↥M, (γx x).base (IsLocalRing.closedPoint (kx x)) = x := fun x => by
-    simp only [γx, Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply]
+    simp only [γx, Scheme.Hom.comp_base, TopCat.coe_comp]
     exact Scheme.fromSpecResidueField_apply x _
   have hwx : ∀ x : ↥M, ∃ w : FakeEllipticCurve.WithFullLevel Λ N m (kx x),
       ptF (kx x) (γx x ≫ πM) w = ⟨γx x, rfl⟩ := fun x => hM.ptF_surjective _ _ _
@@ -85,7 +90,7 @@ theorem solution
         AlgHom.commutes]
       rfl
     have hfac : Spec.map (CommRingCat.ofHom ι) ≫ γx _ = γ := by
-      simp only [γx]
+      simp only
       rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hι, CommRingCat.ofHom_hom, hγφ]
     have hs : Spec.map (CommRingCat.ofHom ι) ≫ (γx _ ≫ πM) = s := by
       rw [← Category.assoc, hfac, ← hw]; exact (ptF k s w).2
@@ -138,7 +143,7 @@ theorem solution
       rw [hgp, hφ, Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply, Scheme.fromSpecResidueField_apply]
     have hrange : Set.range (geomPoint _ φ.hom).base = {z} := by
       ext y
-      simp only [Set.mem_range, Set.mem_singleton_iff]
+      simp only [Set.mem_singleton_iff]
       constructor
       · rintro ⟨p, rfl⟩; rw [Subsingleton.elim p (IsLocalRing.closedPoint _), hz]
       · rintro rfl; exact ⟨_, hz⟩

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_pow_of_isMaximalOrder_of_isDefiniteRamifiedExactlyAt_of_ne
-import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_pow_of_isMaximalOrder_of_isDefiniteRamifiedExactlyAt_of_ne
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_isDefiniteRamifiedExactlyAt_of_not_dvd
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -200,7 +205,7 @@ theorem dvd_of_natCast_mem_span {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrd
   have hNq : (N : ℚ) ≠ 0 := by exact_mod_cast hN
   have hcH : (c : ℍ[ℚ, a, b]) * (N : ℍ[ℚ, a, b]) = (k : ℍ[ℚ, a, b]) := by
     have h := congrArg Subtype.val hc
-    simpa using h
+    exact h
   have hcq : (c : ℍ[ℚ, a, b]) = ((k : ℚ) / N) • (1 : ℍ[ℚ, a, b]) := by
     have hN' : (N : ℍ[ℚ, a, b]) = algebraMap ℚ ℍ[ℚ, a, b] (N : ℚ) := (map_natCast _ N).symm
     have hk' : (k : ℍ[ℚ, a, b]) = algebraMap ℚ ℍ[ℚ, a, b] (k : ℚ) := (map_natCast _ k).symm

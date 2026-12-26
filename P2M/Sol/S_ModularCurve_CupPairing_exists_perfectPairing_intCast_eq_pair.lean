@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CupPairing
-import Theorems.Thm_ModularCurve_CupPairing_mult_mul_pair_eq_neg_finsum
-import Theorems.Thm_ModularCurve_CupPairing_exists_isParabolicHom_eq_sub_of_forall_finsum_eq_zero
-import Theorems.Thm_Submodule_exists_isPerfPair_dotProduct_of_saturated
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CupPairing
+public import Theorems.Thm_ModularCurve_CupPairing_mult_mul_pair_eq_neg_finsum
+public import Theorems.Thm_ModularCurve_CupPairing_exists_isParabolicHom_eq_sub_of_forall_finsum_eq_zero
+public import Theorems.Thm_Submodule_exists_isPerfPair_dotProduct_of_saturated
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CupPairing_exists_perfectPairing_intCast_eq_pair
 
 set_option autoImplicit false
@@ -293,7 +298,7 @@ theorem prim_mul (g : SL(2, ℤ)) (γ : Γ) : prim Γ H φ (g * γ) = prim Γ H 
       h₂ * (DoubleCoset.mk H Γ g : DoubleCoset.Quotient (H : Set SL(2, ℤ)) Γ).out * (kk Γ H (g * γ)) := by
     rw [← e₁, ← e₂]
   have := phi_eq_of_decomp φ hφ hh₁ hh₂ γ.2 heq
-  simpa using this
+  exact this
 
 include hφ in
 
@@ -376,7 +381,7 @@ theorem killS (φ : Additive Γ →+ ℤ) (o : SL(2, ℤ)) (γ : Γ) (h : o * γ
   have hS4 : S ^ 4 = 1 := by
     rw [show (4 : ℕ) = 2 + 2 by rfl, pow_add, sq, S_mul_S]; simp
   apply apply_eq_zero_of_pow_eq_one φ γ (n := 4) (by norm_num)
-  exact Subtype.ext (by simpa using pow_eq_one_of_conj_mem_zpowers hS4 h)
+  exact Subtype.ext (pow_eq_one_of_conj_mem_zpowers hS4 h)
 
 theorem killU (φ : Additive Γ →+ ℤ) (o : SL(2, ℤ)) (γ : Γ) (h : o * γ * o⁻¹ ∈ Subgroup.zpowers (S * T)) :
     φ (Additive.ofMul γ) = 0 := by
@@ -384,7 +389,7 @@ theorem killU (φ : Additive Γ →+ ℤ) (o : SL(2, ℤ)) (γ : Γ) (h : o * γ
     rw [show (6 : ℕ) = 3 + 3 by rfl, pow_add, show (3 : ℕ) = 1 + 1 + 1 by rfl, pow_add, pow_add,
       pow_one, U_cube]; simp
   apply apply_eq_zero_of_pow_eq_one φ γ (n := 6) (by norm_num)
-  exact Subtype.ext (by simpa using pow_eq_one_of_conj_mem_zpowers hU6 h)
+  exact Subtype.ext (pow_eq_one_of_conj_mem_zpowers hU6 h)
 
 theorem killB (φ : Additive Γ →+ ℤ) (hφ : IsParabolicHom Γ φ) (o : SL(2, ℤ)) (γ : Γ)
     (h : o * γ * o⁻¹ ∈ Binf) : φ (Additive.ofMul γ) = 0 := by
@@ -542,7 +547,7 @@ theorem const_of_S_U {X : Type*} (F : Qb Γ → X) (hS : ∀ q, F (S • q) = F 
   | H g =>
     have := eq_apply_one_of_S_U (fun g : SL(2, ℤ) => F (QuotientGroup.mk g))
       (fun g => by simpa [Quotient.smul_mk] using hS (QuotientGroup.mk g))
-      (fun g => by simpa [Quotient.smul_mk] using hU (QuotientGroup.mk g)) g
+      (fun g => by simpa using hU (QuotientGroup.mk g)) g
     exact this
 
 theorem sum_smul_eq (g₀ : SL(2, ℤ)) (F : Qb Γ → ℤ) : ∑ q, F (g₀ • q) = ∑ q, F q :=
@@ -603,13 +608,13 @@ theorem Bd_dot_Ec {v : Qb Γ → ℤ} (hv : v ∈ Bd Γ) {w : Qb Γ → ℤ} (hw
 theorem emod_const {n : ℤ} (a : Qb Γ → ℤ) (hS : ∀ q, a (S • q) % n = a q % n)
     (hU : ∀ q, a ((S * T) • q) % n = a q % n) (q : Qb Γ) : n ∣ a q - a (QuotientGroup.mk 1) := by
   have := const_of_S_U (fun q => a q % n) hS hU q
-  exact Int.ModEq.dvd this.symm |> fun h => by simpa using h
+  exact Int.ModEq.dvd this.symm |> fun h => h
 
 theorem Bd_saturated (n : ℤ) (v : Qb Γ → ℤ) (hn : n ≠ 0) (hv : n • v ∈ Bd Γ) : v ∈ Bd Γ := by
   rw [Bd, Submodule.mem_sup] at hv ⊢
   obtain ⟨a, ha, b, hb, hab⟩ := hv
   have hab' : ∀ q, a q + b q = n * v q := fun q => by
-    have := congrFun hab q; simpa using this
+    have := congrFun hab q; exact this
 
   set q₁ : Qb Γ := QuotientGroup.mk 1
   have hdvd : ∀ q, n ∣ a q - a q₁ := by
@@ -766,7 +771,7 @@ theorem eq_zero_of_ff_mem_Bd (y : L Γ) (hy : ff y ∈ Bd Γ) : y = 0 := by
   rw [one_mul] at h2
   change (y : Additive Γ →+ ℤ) γ = 0
   have : (y : Additive Γ →+ ℤ) (Additive.ofMul (Additive.toMul γ)) = 0 := by linarith
-  simpa using this
+  exact this
 
 theorem eq_zero_of_Xf_mem_Ec (x : L Γ) (hx : Xf x ∈ Ec Γ) : x = 0 := by
   obtain ⟨e, he, hex⟩ := (mem_Ec Γ).mp hx
@@ -798,7 +803,7 @@ theorem eq_zero_of_Xf_mem_Ec (x : L Γ) (hx : Xf x ∈ Ec Γ) : x = 0 := by
   rw [one_mul] at h2
   change (x : Additive Γ →+ ℤ) γ = 0
   have : (x : Additive Γ →+ ℤ) (Additive.ofMul (Additive.toMul γ)) = 0 := by linarith
-  simpa using this
+  exact this
 
 theorem exists_eq_smul_of_dvd (x : L Γ) (n : ℤ)
     (hdvd : ∀ γ : Γ, n ∣ (x : Additive Γ →+ ℤ) (Additive.ofMul γ)) : ∃ x' : L Γ, x = n • x' := by
@@ -915,7 +920,7 @@ theorem exists_sub_ff_mem_Bd (v : Qb Γ → ℤ) (hv : ∀ w ∈ Ec Γ, v ⬝ᵥ
     simp only [hB, Gb_U, hb']
     rfl
   · funext q
-    simp only [Pi.add_apply, Pi.neg_apply, Pi.sub_apply, descend, ff_eq, hA, hB]
+    simp only [Pi.add_apply, Pi.neg_apply, Pi.sub_apply, descend, ff_eq, hB]
     unfold ffun
     have := hvab q.out
     rw [QuotientGroup.out_eq'] at this

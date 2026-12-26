@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GaloisRep_DeformationCondition
-import Definitions.Def_GaloisRep_ConditionLifts
-import Definitions.Def_Deformations_ConjQuotSubfunctor
-import Definitions.Def_Deformations_ProartinianCompact
-import Theorems.Thm_IsProartinian_finite_quotient_of_isOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_DeformationCondition
+public import Definitions.Def_GaloisRep_ConditionLifts
+public import Definitions.Def_Deformations_ConjQuotSubfunctor
+public import Definitions.Def_Deformations_ProartinianCompact
+public import Theorems.Thm_IsProartinian_finite_quotient_of_isOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_preservesLimits_conditionSubfunctor
 
 set_option autoImplicit false
@@ -192,8 +197,7 @@ lemma hasBasis_nhds_zero_limit :
       (fun sI ↦ sI.1.pi fun j ↦ (sI.2 j : Set (D.obj j))) := hasBasis_nhds_zero_pi D
   refine (hval.basis_nhds hbasis).congr (fun _ ↦ Iff.rfl) (fun sI _ ↦ ?_)
   ext x
-  simp only [Set.mem_preimage, Set.mem_pi, SetLike.mem_coe, Submodule.mem_iInf, Ideal.mem_comap,
-    RingHom.coe_comp, Function.comp_apply]
+  simp only [Set.mem_preimage, Set.mem_pi, SetLike.mem_coe, Submodule.mem_iInf, RingHom.coe_comp, Function.comp_apply]
   rfl
 
 scoped instance : IsLinearTopology (limitSubalgebra D) (limitSubalgebra D) :=
@@ -495,7 +499,7 @@ theorem discreteTopology_of_isArtinianRing (B : ProartinianCat 𝒪) [IsArtinian
     exact hJsub (hle J hJopen hx) rfl
 
   rw [hbot] at hI₀open
-  have h0 : IsOpen ({0} : Set B) := by simpa using hI₀open
+  have h0 : IsOpen ({0} : Set B) := hI₀open
   exact discreteTopology_iff_isOpen_singleton_zero.mpr h0 |> fun h => h
 
 noncomputable def stdRep (B : ProartinianCat 𝒪) [IsArtinianRing B] (τ : Γℚ →ₜ* GL (Fin 2) B) :
@@ -1144,7 +1148,7 @@ theorem mem_conditionLifts_limitObj'
   have hKopen : IsOpen ((K : Ideal (limitObj D)) : Set (limitObj D)) := by
     have : ((K : Ideal (limitObj D)) : Set (limitObj D)) =
         ⋂ j : S, (limitProj D j).hom ⁻¹' ((I j).1 : Set (D.obj j)) := by
-      ext y; simp [K, Submodule.mem_iInf, Ideal.mem_comap]
+      ext y; simp [K, Submodule.mem_iInf]
     rw [this]
     exact isOpen_iInter_of_finite fun j => (I j).2.1.preimage (limitProj D j).hom.cont
   have hKne : K ≠ ⊤ := by

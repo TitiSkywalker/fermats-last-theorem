@@ -1,12 +1,18 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_exists_section_reducesToOrigin_originParam_eq_X
 
 set_option autoImplicit false
@@ -113,9 +119,9 @@ theorem solution
   have hχsc : ∀ t : B, χ (fromZeroRingHom (projModelGradingCR W') _ (algebraMap B ((projModelGradingCR W') 0) t)) = t :=
     fun t => (chartMapB_sc W' _ _ hrel t).trans (Algebra.algebraMap_self_apply t)
   have hsect : χ.comp ((fromZeroRingHom (projModelGradingCR W') _).comp (algebraMap B ((projModelGradingCR W') 0))) =
-      RingHom.id B := RingHom.ext fun t => by simpa using hχsc t
+      RingHom.id B := RingHom.ext fun t => hχsc t
   let P : Section W' := ⟨Spec.map (CommRingCat.ofHom χ) ≫ originChartι W', by
-    simp only [originChartι, projModelStrCR, Category.assoc]
+    simp only [projModelStrCR, Category.assoc]
     rw [← Category.assoc (Proj.awayι ..), Proj.awayι_toSpecZero, ← Spec.map_comp, ← Spec.map_comp,
       ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp, hsect, CommRingCat.ofHom_id, Spec.map_id]⟩
   have hx : χ (xOverY W') = -(MvPowerSeries.X i) := chartMapB_xOverY W' _ _ hrel

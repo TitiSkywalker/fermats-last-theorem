@@ -1,7 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_InfiniteAdeleRing_map_linearMap_eq_inv_prod_norm_archEval_det_pow_mult_smul_of_isAddHaarMeasure
 
 set_option autoImplicit false
@@ -26,7 +30,7 @@ theorem norm_pi_real {ι : Type} [Fintype ι] (f : ι → ℝ) :
   have h : (Algebra.lmul ℝ (ι → ℝ) f : (ι → ℝ) →ₗ[ℝ] (ι → ℝ)) =
       LinearMap.pi (fun i => (Algebra.lmul ℝ ℝ (f i) : ℝ →ₗ[ℝ] ℝ) ∘ₗ LinearMap.proj i) := by
     ext g i
-    simp [LinearMap.pi_apply, Algebra.coe_lmul_eq_mul]
+    simp [LinearMap.pi_apply]
   rw [h, LinearMap.det_pi]
   congr 1; ext i
   rw [← Algebra.norm_apply, Algebra.norm_self, MonoidHom.id_apply]
@@ -38,7 +42,7 @@ theorem norm_pi_complex {ι : Type} [Fintype ι] (f : ι → ℂ) :
   have h : (Algebra.lmul ℝ (ι → ℂ) f : (ι → ℂ) →ₗ[ℝ] (ι → ℂ)) =
       LinearMap.pi (fun i => (Algebra.lmul ℝ ℂ (f i) : ℂ →ₗ[ℝ] ℂ) ∘ₗ LinearMap.proj i) := by
     ext g i
-    simp [LinearMap.pi_apply, Algebra.coe_lmul_eq_mul]
+    simp [LinearMap.pi_apply]
   rw [h, LinearMap.det_pi]
   congr 1; ext i
   rw [← Algebra.norm_apply, Algebra.norm_complex_apply]
@@ -136,7 +140,7 @@ theorem main
     have h1 := LinearMap.toMatrix_mulVec_repr b b T v
     rw [← h1]
     have h2 := RingHom.map_mulVec φ.toRingHom M (⇑(b.repr v)) i
-    simp [hΨ_apply] at h2
+    simp at h2
     exact h2
 
   have hdet' : LinearMap.det T' = φ (LinearMap.det T) := by

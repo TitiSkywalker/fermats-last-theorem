@@ -1,34 +1,32 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_NumberField_PlaceTransport
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
-import Theorems.Thm_AutomorphicForm_archHeight_glArch_sigmaAdelicAct_and_glFin_sigmaAdelicAct_mem_finiteIntegralGL2
-import Definitions.Def_NumberField_InfinitePlaceTransport
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_NumberField_PlaceTransport
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
+public import Theorems.Thm_AutomorphicForm_archHeight_glArch_sigmaAdelicAct_and_glFin_sigmaAdelicAct_mem_finiteIntegralGL2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_isInducedSection_and_isArchKFinite_and_axis_continuation_comp_sigmaAdelicAct_symm_of_flat_family_of_principalLevel
@@ -229,7 +227,7 @@ theorem isKfSmooth_twist (σ : L ≃ₐ[K] L) (u : AdelicGL2 (𝓞 L) L → ℂ)
   rw [MulAction.mem_stabilizer_iff]
   refine FLT.SmoothVectors.RightTranslationFn.ext fun x => ?_
   have hx := congrArg (fun f => FLT.SmoothVectors.RightTranslationFn.toFun f (sigmaAdelicAct K L (Dg K L) σ x)) hk
-  simp only [Subgroup.smul_def, FLT.SmoothVectors.RightTranslationFn.toFun_smul,
+  simp only [FLT.SmoothVectors.RightTranslationFn.toFun_smul,
     FLT.SmoothVectors.RightTranslationFn.toFun_mk] at hx ⊢
   show u (sigmaAdelicAct K L (Dg K L) σ (x * k)) = u (sigmaAdelicAct K L (Dg K L) σ x)
   rw [map_mul]
@@ -265,7 +263,7 @@ def actHomeo (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (τ : L ≃ₐ[K]
   continuous_invFun := D.continuous_act τ⁻¹
 
 theorem regular_adelicAddHaar : (adelicAddHaar (𝓞 L) L).Regular := by
-  dsimp only [adelicAddHaar, Measure.addHaar]
+  dsimp only [adelicAddHaar]
   infer_instance
 
 attribute [local instance] regular_adelicAddHaar
@@ -323,7 +321,7 @@ theorem measurePreserving_act (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) 
   have hstop : ν s ≠ ∞ := hs_compact.measure_lt_top.ne
   have hcn : c ^ n = 1 := by
     have h := congrArg (fun m : Measure (AdeleRing (𝓞 L) L) => m s) hνn
-    simp only [Measure.smul_apply, smul_eq_mul] at h
+    simp only [Measure.smul_apply] at h
     have h' : ((c : ℝ≥0∞) ^ n) = 1 := ((ENNReal.mul_left_inj hs0 hstop).1 ((one_mul _).trans h)).symm
     exact_mod_cast h'
   have hc1 : c = 1 := (pow_left_inj₀ (zero_le (a := c)) zero_le_one hn.ne').1 (by rwa [one_pow])
@@ -457,7 +455,7 @@ theorem ideleNorm_unitsMap_act (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L)
     rw [hmap]
     congr 1
     ext a
-    simp only [Set.mem_preimage, Set.mem_image]
+    simp only [Set.mem_preimage]
     constructor
     · rintro ⟨b, hb, rfl⟩
       rwa [θ.symm_apply_apply]
@@ -546,7 +544,7 @@ theorem isRowIsometry_map {u u' : InfinitePlace L} (φ : u.Completion ≃+* u'.C
     have hd : ((k : Matrix (Fin 2) (Fin 2) u.Completion).map φ).det =
         φ (k : Matrix (Fin 2) (Fin 2) u.Completion).det := by
       have := (RingHom.map_det (φ : u.Completion →+* u'.Completion) (k : Matrix (Fin 2) (Fin 2) u.Completion)).symm
-      simpa using this
+      exact this
     rw [hd, hφ, hdet]
   · intro x y
     obtain ⟨x₀, rfl⟩ := φ.surjective x

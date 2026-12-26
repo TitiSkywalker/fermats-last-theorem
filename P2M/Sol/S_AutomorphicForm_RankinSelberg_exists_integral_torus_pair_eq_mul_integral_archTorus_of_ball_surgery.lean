@@ -1,31 +1,24 @@
-import Definitions.Def_AutomorphicForm_RankinSelbergQuotientIntegral
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Theorems.Thm_AutomorphicForm_RankinSelberg_lintegral_torus_pair_lt_top_of_ball_surgery
-import Theorems.Thm_AutomorphicForm_RankinSelberg_whittakerCoefficient_mul_conj_mul_section_diagOne_mul_eq_of_ball_surgery
-import Theorems.Thm_NumberField_Idele_exists_lintegral_ite_ball_comp_partAt_sPartMeasure_eq_mul_lintegral_sPartMeasure_empty
-import Theorems.Thm_AutomorphicForm_exists_lintegral_ite_bottomRow_maximalCompactHaar_eq_mul_lintegral_maximalCompactAtHaar_empty
-import Theorems.Thm_NumberField_Idele_measurePreserving_mul_right_sPartMeasure
-import Theorems.Thm_NumberField_Idele_integrable_sPartMeasure_empty_of_norm_le_ideleNorm_rpow_mul_prod_min_one_rpow_of_norm_le_rpow_neg
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Theorems.Thm_AutomorphicForm_continuous_whittakerCoefficient
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RankinSelbergQuotientIntegral
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Theorems.Thm_AutomorphicForm_RankinSelberg_lintegral_torus_pair_lt_top_of_ball_surgery
+public import Theorems.Thm_NumberField_Idele_exists_lintegral_ite_ball_comp_partAt_sPartMeasure_eq_mul_lintegral_sPartMeasure_empty
+public import Theorems.Thm_AutomorphicForm_exists_lintegral_ite_bottomRow_maximalCompactHaar_eq_mul_lintegral_maximalCompactAtHaar_empty
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_AutomorphicForm_continuous_whittakerCoefficient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_RankinSelberg_exists_integral_torus_pair_eq_mul_integral_archTorus_of_ball_surgery
@@ -151,7 +144,7 @@ theorem ae_partAt_eq (S : Finset (HeightOneSpectrum (𝓞 K))) :
   rw [this, NumberField.Idele.sPartMeasure, Measure.map_apply (NumberField.Idele.measurable_partAt K S) hmeas.compl]
   have hpre : NumberField.Idele.partAt K S ⁻¹' {t : (AdeleRing (𝓞 K) K)ˣ | NumberField.Idele.partAt K S t = t}ᶜ = ∅ := by
     ext a
-    simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_not]
+    simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_empty_iff_false, iff_false, not_not]
 
     refine Units.ext (Prod.ext rfl (RestrictedProduct.ext _ _ fun v => ?_))
     by_cases hv : v ∈ S
@@ -204,7 +197,7 @@ theorem Qf_eq_prod_of_partAt_eq (S : Finset (HeightOneSpectrum (𝓞 K))) {t : (
   unfold Qf
   refine finprod_eq_prod_of_mulSupport_subset _ fun v hv => ?_
   by_contra hvS
-  exact hv (show (fun v => ‖((t : AdeleRing (𝓞 K) K)).2 v‖) v = 1 by simp only [hmem v (by simpa using hvS), norm_one])
+  exact hv (show (fun v => ‖((t : AdeleRing (𝓞 K) K)).2 v‖) v = 1 by simp only [hmem v (hvS), norm_one])
 
 theorem partAt_empty_snd (t : (AdeleRing (𝓞 K) K)ˣ) (v : HeightOneSpectrum (𝓞 K)) :
     ((NumberField.Idele.partAt K ∅ t : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v = 1 :=
@@ -569,7 +562,7 @@ theorem integral_ite_bottomRow_mul_eq
       ext i j v
       have := hfin v (Finset.notMem_empty v)
       have h := congrArg (fun M : GL (Fin 2) (v.adicCompletion K) => (M : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j) this
-      simp only [finComponent_apply, Units.val_one] at h
+      simp only [finComponent_apply] at h
       rw [Units.val_one]
       have h1 : ((1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) i j) v = (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j := by
         rw [Matrix.one_apply, Matrix.one_apply]; split_ifs <;> rfl
@@ -829,7 +822,7 @@ theorem main
   have hnpos : ∀ t : (AdeleRing (𝓞 K) K)ˣ, 0 < NumberField.TateGlobal.ideleNorm K t := fun t => NumberField.TateGlobal.ideleNorm_pos t
   have hcpowc : ∀ z : ℂ, Continuous fun t : (AdeleRing (𝓞 K) K)ˣ => ((NumberField.TateGlobal.ideleNorm K t : ℝ) : ℂ) ^ z := fun z =>
     Continuous.cpow (Complex.continuous_ofReal.comp (NumberField.TateGlobal.continuous_ideleNorm K)) continuous_const
-      fun t => Or.inl (by simpa using hnpos t)
+      fun t => Or.inl (hnpos t)
   have hrpowc : ∀ r : ℝ, Continuous fun t : (AdeleRing (𝓞 K) K)ˣ => ((NumberField.TateGlobal.ideleNorm K t ^ r : ℝ) : ℂ) := fun r =>
     Complex.continuous_ofReal.comp ((NumberField.TateGlobal.continuous_ideleNorm K).rpow_const fun t => Or.inl (hnpos t).ne')
   have hglArchg₀ : glArch (𝓞 K) K (diagOne t₀ * κ) = 1 := by

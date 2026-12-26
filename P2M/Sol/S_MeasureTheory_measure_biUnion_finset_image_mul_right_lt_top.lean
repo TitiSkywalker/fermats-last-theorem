@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_measure_biUnion_finset_image_mul_right_lt_top
 
 set_option autoImplicit false
@@ -13,6 +19,6 @@ theorem solution
   refine lt_of_le_of_lt (measure_biUnion_finset_le T _) ?_
   refine ENNReal.sum_lt_top.mpr fun x _ => ?_
   have : (· * x) '' s = (· * x⁻¹) ⁻¹' s := by
-    ext g; simp [Set.mem_preimage]
+    ext g; simp
   rw [this, measure_preimage_mul_right]
   exact hs

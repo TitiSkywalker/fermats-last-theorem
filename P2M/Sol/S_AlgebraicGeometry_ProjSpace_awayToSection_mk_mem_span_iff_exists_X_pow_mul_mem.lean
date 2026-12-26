@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_awayToSection_mk_mem_span_iff_exists_X_pow_mul_mem
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ def frac (i : Fin (n + 1)) (d : ℕ) (F : ↥(homogeneousSubmodule (Fin (n + 1))
 
 theorem frac_zero (i : Fin (n + 1)) (d : ℕ) : frac (A := A) i d 0 = 0 := by
   apply HomogeneousLocalization.val_injective
-  simp only [frac, HomogeneousLocalization.val_mk, HomogeneousLocalization.val_zero, Submodule.coe_zero]
+  simp only [HomogeneousLocalization.val_mk, HomogeneousLocalization.val_zero, Submodule.coe_zero]
   exact Localization.mk_zero _
 
 theorem frac_add (i : Fin (n + 1)) (d : ℕ) (F G : ↥(homogeneousSubmodule (Fin (n + 1)) A d)) :
@@ -64,7 +70,7 @@ local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A
 
 theorem frac_xpow (i : Fin (n + 1)) (N : ℕ) : frac i N (xpow (A := A) i N) = 1 := by
   apply HomogeneousLocalization.val_injective
-  simp only [frac, HomogeneousLocalization.val_mk, HomogeneousLocalization.val_one]
+  simp only [HomogeneousLocalization.val_mk, HomogeneousLocalization.val_one]
   exact Localization.mk_self (⟨(xpow (A := A) i N : MvPolynomial (Fin (n + 1)) A), N, rfl⟩ :
     Submonoid.powers (MvPolynomial.X i : MvPolynomial (Fin (n + 1)) A))
 
@@ -87,7 +93,7 @@ theorem awayMk_eq_frac (i : Fin (n + 1)) (m : ℕ) (H : MvPolynomial (Fin (n + 1
     HomogeneousLocalization.Away.mk 𝒜 (ProjSpace.X_mem_one A n i) m H hH = frac i m ⟨H, hH'⟩ := by
   apply HomogeneousLocalization.val_injective
   rw [HomogeneousLocalization.Away.val_mk]
-  simp only [frac, HomogeneousLocalization.val_mk]
+  simp only [frac]
   rfl
 
 def InSat (I : Ideal (MvPolynomial (Fin (n + 1)) A)) (i : Fin (n + 1))
@@ -183,7 +189,7 @@ theorem solution
                   den_mem := ⟨d, rfl⟩ }) } =
       (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (X i)) '' {x | InSat I i x} := by
     ext y
-    simp only [Set.mem_image, Set.mem_setOf_eq, InSat]
+    simp only [Set.mem_image, Set.mem_setOf_eq]
     constructor
     · rintro ⟨d, F, hF, hFI, rfl⟩
       exact ⟨_, ⟨d, F, hF, hFI, rfl⟩, rfl⟩

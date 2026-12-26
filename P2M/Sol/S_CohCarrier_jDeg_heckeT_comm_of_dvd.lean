@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_jDeg_heckeT_comm_of_dvd
 
 set_option autoImplicit false
@@ -408,7 +414,7 @@ theorem subgroups_eq :
       (((GammaHUpper M H' ℓ).comap (iotaInv h).toMonoidHom).map
         (iotaDeg M M H H' 1 h).range.subtype) := by
   ext x
-  simp only [Subgroup.mem_map, Subgroup.mem_comap, Subgroup.coe_subtype]
+  simp only [Subgroup.mem_map, Subgroup.mem_comap]
   constructor
   · rintro ⟨u, hu, rfl⟩
     have hx' : ((u : ↥(GammaH M H)) : SL(2, ℤ)) ∈ GammaH M H' := (conjL_mem_range_iff h ℓ u).mp hu

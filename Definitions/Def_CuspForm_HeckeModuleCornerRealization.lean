@@ -1,10 +1,14 @@
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Definitions.Def_CuspForm_CornerPairingFamily
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_Adic
+module
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Definitions.Def_CuspForm_CornerPairingFamily
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_GaloisRep_LocalConditions
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

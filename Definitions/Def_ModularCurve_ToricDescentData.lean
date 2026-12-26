@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MazurPrincipleCore
-import Definitions.Def_ModularCurve_DeligneRapoport
-import Definitions.Def_ModularCurve_HeckeOperator
-import Definitions.Def_Isogeny_ConditionalCurrency
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MazurPrincipleCore
+public import Definitions.Def_ModularCurve_DeligneRapoport
+public import Definitions.Def_ModularCurve_HeckeOperator
+public import Definitions.Def_Isogeny_ConditionalCurrency
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,15 +1,12 @@
-import Theorems.Thm_NumberField_exists_isFrobenius_lift_arithFrobAt
-import Theorems.Thm_NumberField_exists_valuationSubring_eq_localization
-import Theorems.Thm_ValuationSubring_isFrobeniusAt_of_forall_smul_sub_pow_mem
-import Definitions.Def_TaylorWiles_Primes
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.Data.Int.GCD
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_exists_isFrobenius_lift_arithFrobAt
+public import Theorems.Thm_NumberField_exists_valuationSubring_eq_localization
+public import Theorems.Thm_ValuationSubring_isFrobeniusAt_of_forall_smul_sub_pow_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusDensity_exists_frobenius_conj_of_mul_self_eq_one_of_statement
 
 open scoped NumberField Pointwise
@@ -76,9 +73,9 @@ theorem solution
     have h1 : ((ℓ : ℤ) : 𝓞 (galoisLevel L)) ∈ Q := by
       have := (Ideal.mem_of_liesOver Q (FrobeniusDensity.ratPrimeIdeal ℓ) (ℓ : ℤ)).mp
         (Ideal.mem_span_singleton_self _)
-      simpa using this
+      exact this
     have h2 := (Ideal.mem_of_liesOver Qt Q ((ℓ : ℤ) : 𝓞 (galoisLevel L))).mp h1
-    simpa using h2
+    exact h2
   obtain ⟨hAℓ, hAτ⟩ := ValuationSubring.isFrobeniusAt_of_forall_smul_sub_pow_mem Qt ℓ hℓ hℓQt τ hstab hfrob A hA
 
   obtain ⟨c, hc⟩ := isConj_iff.mp hconj

@@ -1,7 +1,13 @@
-import Definitions.Def_DedekindDomain_IntegralClosure
-import Definitions.Def_NumberField_PlaceTransport
-import P2M.Util
-import P2M.Sol.S_NumberField_PlaceTransport_exists_pow_smul_eq_of_forall_mem_zpowers
+module
+public import Definitions.Def_DedekindDomain_IntegralClosure
+public import Definitions.Def_NumberField_PlaceTransport
+public import P2M.Util
+public import P2M.Sol.S_NumberField_PlaceTransport_exists_pow_smul_eq_of_forall_mem_zpowers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

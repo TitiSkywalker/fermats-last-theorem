@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_nonempty_linearEquiv_of_linearEquiv_baseChange_of_finite
 
 set_option autoImplicit false
@@ -31,18 +37,17 @@ theorem mem_iInf_ker_baseChange_iff {ι ι' : Type*} [DecidableEq ι'] (ℬ : Ba
     (δ : ι → V →ₗ[K] V) (w : L ⊗[K] V) :
     w ∈ (⨅ i, LinearMap.ker ((δ i).baseChange L)) ↔
       ∀ b : ι', equivFinsuppOfBasisLeft ℬ w b ∈ ⨅ i, LinearMap.ker (δ i) := by
-  simp only [Submodule.mem_iInf, LinearMap.mem_ker]
+  simp only [Submodule.mem_iInf]
   constructor
   · intro h b i
     have h1 := congrArg (fun z => equivFinsuppOfBasisLeft ℬ z b) (h i)
-    simp only [equivFinsuppOfBasisLeft_baseChange, Finsupp.mapRange_apply, map_zero,
-      Finsupp.coe_zero, Pi.zero_apply] at h1
+    simp only [equivFinsuppOfBasisLeft_baseChange, Finsupp.mapRange_apply, Finsupp.coe_zero, Pi.zero_apply] at h1
     exact h1
   · intro h i
     apply (equivFinsuppOfBasisLeft ℬ).injective
     rw [equivFinsuppOfBasisLeft_baseChange, map_zero]
     ext b
-    simp only [Finsupp.mapRange_apply, Finsupp.coe_zero, Pi.zero_apply]
+    simp only [Finsupp.mapRange_apply, Finsupp.coe_zero]
     exact h b i
 
 theorem mem_range_baseChange_subtype_iff {ι' : Type*} [DecidableEq ι'] (ℬ : Basis ι' K L)
@@ -152,7 +157,7 @@ def interL : Submodule L (L ⊗[K] X →ₗ[L] L ⊗[K] Y) := ⨅ a : A, LinearM
 
 theorem mem_interL_iff (g : L ⊗[K] X →ₗ[L] L ⊗[K] Y) :
     g ∈ interL K L A X Y ↔ ∀ a : A, g ∘ₗ (ρ K a).baseChange L = (ρ K a).baseChange L ∘ₗ g := by
-  simp only [interL, Submodule.mem_iInf, LinearMap.mem_ker]
+  simp only [interL, Submodule.mem_iInf]
   refine forall_congr' fun a => ?_
   exact sub_eq_zero (a := g ∘ₗ (ρ K a).baseChange L) (b := (ρ K a).baseChange L ∘ₗ g)
 

@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackage
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModelCharts
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
-import Theorems.Thm_AlgebraicGeometry_exists_isUnit_mul_eq_mem_closure_of_stalk_pullback
-import Theorems.Thm_ModularCurve_DRModelPackage_evalAt_eq_stalkClosedPointTo_of_schemeHomOver
-import Theorems.Thm_ModularCurve_isRational_place_modularFunctionFieldBar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModelCharts
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
+public import Theorems.Thm_AlgebraicGeometry_exists_isUnit_mul_eq_mem_closure_of_stalk_pullback
+public import Theorems.Thm_ModularCurve_DRModelPackage_evalAt_eq_stalkClosedPointTo_of_schemeHomOver
+public import Theorems.Thm_ModularCurve_isRational_place_modularFunctionFieldBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackage_mem_preimage_and_forall_evalAt_eq_stalkClosedPointTo_of_ord_sub_pos
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar
@@ -48,7 +53,7 @@ theorem map_stalkClosedPointTo_germ {O K' : Type u} [CommRing O] [IsLocalRing O]
     have h := congrArg (fun ψ => ψ.hom f) (Scheme.germ_stalkClosedPointTo r U hr)
     simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h
     rw [h]
-    simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom, CommRingCat.hom_comp, RingHom.coe_comp,
+    simp only [Iso.trans_hom, Functor.mapIso_hom, eqToIso.hom, CommRingCat.hom_comp, RingHom.coe_comp,
       Function.comp_apply]
     congr 1
   rw [key t hU, key (Spec.map φ ≫ t) hU']
@@ -60,7 +65,7 @@ theorem map_stalkClosedPointTo_germ {O K' : Type u} [CommRing O] [IsLocalRing O]
   have hnat := congrArg (fun ψ => ψ.hom ((t.appLE U ⊤ (by rw [Scheme.preimage_eq_top_of_closedPoint_mem t hU])).hom f))
     (Scheme.ΓSpecIso_naturality φ)
   simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at hnat
-  simpa using hnat.symm
+  exact hnat.symm
 
 theorem algebraMap_germ_eq_germToFunctionField {X : Scheme.{u}} [IsIntegral X] (U : X.Opens) (x : X) (hx : x ∈ U)
     [Nonempty U] (f : Γ(X, U)) :
@@ -353,7 +358,7 @@ theorem solution
       rw [map_mul, map_mul, map_natCast, map_natCast] at h1
       have : ((p : ℕ) : AlgebraicClosure ℚ) * (ιK (algebraMap O K m') * (a : AlgebraicClosure ℚ)) = 1 := by
         rw [← h1]; ring
-      simpa using this
+      exact this
     have hred : IsUnit (red ((p : ℕ) : ↥A)) := hunit.map red
     rw [map_natCast, CharP.cast_eq_zero] at hred
     exact not_isUnit_zero hred

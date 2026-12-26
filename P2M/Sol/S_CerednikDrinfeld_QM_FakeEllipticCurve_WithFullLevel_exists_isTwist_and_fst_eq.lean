@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_isTwist_and_fst_eq
 
 set_option autoImplicit false
@@ -128,7 +133,7 @@ theorem solution
   refine ⟨⟨E, Pf'⟩, ?_, rfl⟩
   have h1 : (Iso.refl E.A).hom ≫ E.f = E.f := by simp
   have hid : ∀ {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (Q : SchemeHomOver t E.f),
-      mapPt (Iso.refl E.A).hom h1 Q = Q := fun Q => Subtype.ext (by simp [mapPt_coe])
+      mapPt (Iso.refl E.A).hom h1 Q = Q := fun Q => Subtype.ext (by simp)
   refine ⟨Iso.refl _, h1, ?_, ?_, ?_, ?_⟩
   · intro T t P Q; rw [hid, hid, hid]
   · intro x; simp

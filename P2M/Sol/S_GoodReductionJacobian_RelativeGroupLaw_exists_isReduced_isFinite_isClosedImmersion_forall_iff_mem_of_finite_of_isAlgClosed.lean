@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_isReduced_isFinite_isClosedImmersion_forall_iff_mem_of_finite_of_isAlgClosed
 
 set_option autoImplicit false
@@ -544,8 +550,7 @@ theorem solution
   have hgal' : ∀ (σ : k ≃ₐ[k] k), ∀ z ∈ Z', ∀ z' : SchemeHomOver tΩ h,
       z'.1 = Spec.map (CommRingCat.ofHom (σ : k →+* k)) ≫ z.1 → z' ∈ Z' := by
     intro σ z hz z' hz'
-    have hσ : (σ : k →+* k) = RingHom.id k := RingHom.ext fun x => by
-      simpa using σ.commutes x
+    have hσ : (σ : k →+* k) = RingHom.id k := RingHom.ext fun x => σ.commutes x
     rw [hσ, CommRingCat.ofHom_id, Spec.map_id, Category.id_comp] at hz'
     have : z' = z := Subtype.ext hz'
     rw [this]; exact hz
@@ -557,7 +562,7 @@ theorem solution
   let F : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) g → ↥Z := fun y =>
     ⟨NeronModelInfra.schemeHomOverComp y i, by
       have hmem : cv (NeronModelInfra.schemeHomOverComp y i) ∈ Z' :=
-        (hpts _).mp ⟨cv y, Subtype.ext (by simp [NeronModelInfra.schemeHomOverComp])⟩
+        (hpts _).mp ⟨cv y, Subtype.ext (by simp)⟩
       obtain ⟨z, hz, hzq⟩ := hmem
       rwa [← cv_injective hzq]⟩
   have hFinj : Function.Injective F := by

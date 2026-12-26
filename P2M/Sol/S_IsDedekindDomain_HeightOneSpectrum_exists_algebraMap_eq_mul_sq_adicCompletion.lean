@@ -1,6 +1,12 @@
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_NumberField_Completion_HenselianLocalRing
-import P2M.Util
+module
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_NumberField_Completion_HenselianLocalRing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_exists_algebraMap_eq_mul_sq_adicCompletion
 
 set_option autoImplicit false
@@ -64,7 +70,7 @@ theorem exists_sq_eq_of_valued_sub_one_lt (u : v.adicCompletion K)
   obtain ⟨z, hz⟩ := exists_sq_add_self_eq K v aO hamem
   have hz' : (z : v.adicCompletion K) ^ 2 + (z : v.adicCompletion K) = (u - 1) / 4 := by
     have h := congrArg ((↑) : v.adicCompletionIntegers K → v.adicCompletion K) hz
-    simpa [haO] using h
+    simpa using h
   refine ⟨1 + 2 * (z : v.adicCompletion K), ?_⟩
   calc (1 + 2 * (z : v.adicCompletion K)) ^ 2
       = 1 + 4 * ((z : v.adicCompletion K) ^ 2 + (z : v.adicCompletion K)) := by ring

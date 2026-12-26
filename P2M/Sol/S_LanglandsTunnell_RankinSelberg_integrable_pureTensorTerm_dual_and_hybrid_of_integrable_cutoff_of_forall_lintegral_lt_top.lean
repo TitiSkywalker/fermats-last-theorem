@@ -1,50 +1,45 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_AutomorphicForm_WhittakerModelLocal
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integrable_finCell_of_integrable_of_factorsAt
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_finite_mulSupport_and_continuous_and_exists_phase_finprod_dualWhittakerFn3_away
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_AutomorphicForm_UnipotentQuotient
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_WhittakerModelLocal
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_integrable_finCell_of_integrable_of_factorsAt
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_finite_mulSupport_and_continuous_and_exists_phase_finprod_dualWhittakerFn3_away
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_integrable_pureTensorTerm_dual_and_hybrid_of_integrable_cutoff_of_forall_lintegral_lt_top
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -121,7 +116,7 @@ theorem unipotent_eq_unipotentGL2 {F : Type*} [Field F] (x : F) : unipotent x = 
   Units.ext rfl
 
 theorem det_unipotentGL2 (x : A) : Matrix.GeneralLinearGroup.det (unipotentGL2 x) = 1 :=
-  Units.ext (by simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two_of])
+  Units.ext (by simp [Matrix.det_fin_two_of])
 
 end MatrixFurniture
 
@@ -191,7 +186,7 @@ theorem continuous_placeEmbed' : Continuous (placeEmbed ℚ p) := by
       rw [Filter.le_principal_iff, Filter.mem_cofinite]
       refine (((Filter.eventually_cofinite.1 a.2)).union (Set.finite_singleton p)).subset fun w hw => ?_
       by_contra h
-      simp only [Set.mem_union, Set.mem_setOf_eq, Set.mem_singleton_iff, not_or, not_not] at h
+      simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at h
       exact hw ⟨h.2, h.1⟩
     let f₀ : p.adicCompletion ℚ →
         RestrictedProduct (fun w : HeightOneSpectrum (𝓞 ℚ) => w.adicCompletion ℚ)
@@ -246,7 +241,7 @@ theorem componentAt3_iota (v : HeightOneSpectrum (𝓞 ℚ)) (g : AdelicGL2 (�
   refine Units.ext (Matrix.ext fun i j => ?_)
   show ((finAdeleEval (𝓞 ℚ) ℚ v).comp (adeleFin (𝓞 ℚ) ℚ)) (embedMat2 (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j) =
     embedMat2 (localAt ℚ v g : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, localAt_apply] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp [localAt_apply] <;> rfl
 
 end GL3
 
@@ -467,7 +462,7 @@ theorem measurableSet_bigCell : MeasurableSet (bigCell SQ) := by
   have heq : bigCell SQ = ⋂ p : {p : HeightOneSpectrum (𝓞 ℚ) // p ∉ SQ},
       (projAt p.1) ⁻¹' ((((unipotentGL2Hom (R := p.1.adicCompletion ℚ)).range : Set _) * (localLevelOne (𝓞 ℚ) ℚ p.1 ⊤ : Set _))) := by
     ext g
-    simp only [bigCell, Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage, Subtype.forall, projAt_apply]
+    simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage, Subtype.forall, projAt_apply]
     refine forall_congr' fun p => forall_congr' fun hp => ?_
     rw [Set.mem_mul]
     constructor
@@ -534,7 +529,7 @@ theorem finprod_eq_prod_mul_Efun (Y : AdelicGL2 (𝓞 ℚ) ℚ) (fam : HeightOne
   rw [hfam, finprod_mul_distrib (SQ.finite_toSet.subset hsuppS) (finite_mulSupport_eFam hψQ hF0 hlev hBad hgood Y), Efun,
     finprod_eq_prod_of_mulSupport_subset _ hsuppS, ← Finset.prod_coe_sort SQ]
   congr 1
-  exact Finset.prod_congr rfl fun p _ => by simp [famS, p.2]
+  exact Finset.prod_congr rfl fun p _ => by simp [famS]
 
 include hSQμ
 
@@ -853,9 +848,9 @@ theorem swap_core [SecondCountableTopology (AdelicGL2 (𝓞 ℚ) ℚ)]
     have hp' : p ∉ Finset.univ \ insert p T := by simp
 
     have hfrT : ∀ X : AdelicGL2 (𝓞 ℚ) ℚ, frozen F SQ hμf R O a T α X = rlocO (O p) (localAt ℚ (p : HeightOneSpectrum (𝓞 ℚ)) X) * W' X := by
-      intro X; simp only [frozen, W', hsdiff, Finset.prod_insert hp']; ring
+      intro X; simp only [frozen, hsdiff, Finset.prod_insert hp']; ring
     have hfrT' : ∀ X : AdelicGL2 (𝓞 ℚ) ℚ, frozen F SQ hμf R O a (insert p T) α X = a p (localAt ℚ (p : HeightOneSpectrum (𝓞 ℚ)) X) * W' X := by
-      intro X; simp only [frozen, W', Finset.prod_insert hpT]; ring
+      intro X; simp only [frozen, Finset.prod_insert hpT]; ring
 
     have hne : ∀ q : ↥SQ, q ≠ p → (q : HeightOneSpectrum (𝓞 ℚ)) ≠ p := fun q hq h => hq (Subtype.ext h)
     have hW' : ∀ (x : GL (Fin 2) ((p : HeightOneSpectrum (𝓞 ℚ)).adicCompletion ℚ)) (X : AdelicGL2 (𝓞 ℚ) ℚ),
@@ -886,7 +881,7 @@ theorem swap_core [SecondCountableTopology (AdelicGL2 (𝓞 ℚ) ℚ)]
       intro x y; simp only [onel, mul_one, ha_un]
     have hn₀ : ∀ (x : (p : HeightOneSpectrum (𝓞 ℚ)).adicCompletion ℚ) (y : GL (Fin 2) ((p : HeightOneSpectrum (𝓞 ℚ)).adicCompletion ℚ)),
         ‖rlocO (O p) (unipotent x * y) * onel (unipotent x * y)‖ = ‖rlocO (O p) y * onel y‖ := by
-      intro x y; simp only [onel, mul_one, rlocO_unipotent_mul (hOinv p)]
+      intro x y; simp only [onel, rlocO_unipotent_mul (hOinv p)]
 
     have hcont : ∀ q : ↥SQ, Measurable fun g : finiteAdelicGL2Subgroup ℚ =>
         rlocO (O q) (localAt ℚ (q : HeightOneSpectrum (𝓞 ℚ)) (g : AdelicGL2 (𝓞 ℚ) ℚ)) := fun q => by
@@ -1166,7 +1161,7 @@ theorem solution
     refine hIso.congr (Filter.Eventually.of_forall fun g => ?_)
     change (bigCell SQ).indicator _ g * (bigCell SQ).indicator _ g * _ = _
     rw [indicator_bigCell_eq, indicator_bigCell_eq, hE, Finset.prod_congr rfl fun p _ => hOind p _]
-    simp only [frozen, Finset.prod_empty, one_mul, Finset.sdiff_empty, Vfun, cw]
+    simp only [frozen, one_mul, Finset.sdiff_empty, Vfun, cw]
     linear_combination (cellWt_mul_self SQ (g : AdelicGL2 (𝓞 ℚ) ℚ)) *
       (∏ p : ↥SQ, rlocO (O p) (localAt ℚ (p : HeightOneSpectrum (𝓞 ℚ)) (g : AdelicGL2 (𝓞 ℚ) ℚ))) * R α (g : AdelicGL2 (𝓞 ℚ) ℚ) *
       Efun F SQ ((g : AdelicGL2 (𝓞 ℚ) ℚ) * hμf) * ((ideleNorm ℚ (Matrix.GeneralLinearGroup.det (g : AdelicGL2 (𝓞 ℚ) ℚ)) : ℝ) : ℂ) ^ (s' - 1 / 2)
@@ -1176,7 +1171,7 @@ theorem solution
     (fun p x y => by rw [aD_unipotent_mul hψQ hw₀ _hwlaw _hWbmem]) s' (hbase _) (fun p => by
       obtain ⟨μ₂, hμ₂, μN₂, hμN₂, hfinD, -⟩ := hloc p
       refine ⟨μ₂, hμ₂, μN₂, hμN₂, ?_⟩
-      simp only [aD, mul_one] at hfinD ⊢
+      simp only [mul_one] at hfinD ⊢
       exact hfinD)
   have hH := swap_core (F := F) (SQ := SQ) (hμf := hμf) (R := R) (O := O) μf μNFin α hVmeas hVinv hVun (fun p => (hO p).1)
     (fun p => (hO p).2.1) (fun p => (hO p).2.2) (aH w Wb α) (measurable_aH _hwsm _hWbmem hlcW)
@@ -1189,7 +1184,7 @@ theorem solution
   · symm
     change (bigCell SQ).indicator _ g * (bigCell SQ).indicator _ g * _ = _
     rw [indicator_bigCell_eq, indicator_bigCell_eq, finprod_dual_split F SQ hF1 hlev hgood hμf hSQμ hψQ hBad]
-    simp only [frozen, Finset.sdiff_self, Finset.prod_empty, mul_one, Vfun, cw, aD, w₀At, Finset.prod_mul_distrib]
+    simp only [frozen, Finset.sdiff_self, mul_one, Vfun, cw, aD, w₀At, Finset.prod_mul_distrib]
     have := cellWt_mul_self SQ (g : AdelicGL2 (𝓞 ℚ) ℚ)
     linear_combination this * (∏ p : ↥SQ, ((modulus ((Matrix.GeneralLinearGroup.det (localAt ℚ (p : HeightOneSpectrum (𝓞 ℚ)) (g : AdelicGL2 (𝓞 ℚ) ℚ)) :
         ((p : HeightOneSpectrum (𝓞 ℚ)).adicCompletion ℚ)ˣ) : (p : HeightOneSpectrum (𝓞 ℚ)).adicCompletion ℚ) : ℝ) : ℂ)) *
@@ -1200,7 +1195,7 @@ theorem solution
   · symm
     change (bigCell SQ).indicator _ g * (bigCell SQ).indicator _ g * _ = _
     rw [indicator_bigCell_eq, indicator_bigCell_eq, finprod_hybrid_split F SQ hF1 hlev hgood hμf hSQμ hψQ hBad]
-    simp only [frozen, Finset.sdiff_self, Finset.prod_empty, mul_one, Vfun, cw, aH, Finset.prod_mul_distrib]
+    simp only [frozen, Finset.sdiff_self, Finset.prod_empty, Vfun, cw, aH, Finset.prod_mul_distrib]
     have := cellWt_mul_self SQ (g : AdelicGL2 (𝓞 ℚ) ℚ)
     linear_combination this * (∏ p : ↥SQ, w p α (localAt ℚ (p : HeightOneSpectrum (𝓞 ℚ)) (g : AdelicGL2 (𝓞 ℚ) ℚ))) *
       (∏ p : ↥SQ, Wb p (iotaGL (localAt ℚ (p : HeightOneSpectrum (𝓞 ℚ)) (g : AdelicGL2 (𝓞 ℚ) ℚ)))) *

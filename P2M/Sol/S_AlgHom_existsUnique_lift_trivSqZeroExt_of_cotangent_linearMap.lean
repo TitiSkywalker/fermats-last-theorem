@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.Algebra.TrivSqZeroExt.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.Algebra.TrivSqZeroExt.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgHom_existsUnique_lift_trivSqZeroExt_of_cotangent_linearMap
 
 universe u v x
@@ -62,7 +68,7 @@ theorem solution
       map_mul' := fun r s => by
         ext
         · simp
-        · simp [hF_mul r s, op_smul_eq_smul]
+        · simp [hF_mul r s]
       map_zero' := by
         ext
         · simp

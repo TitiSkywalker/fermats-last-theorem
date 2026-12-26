@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_apply_conj_of_coeffMap_ringEquiv
-import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_conj_of_isLevelAutAt_of_isPrimitiveRoot
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_apply_conj_of_coeffMap_ringEquiv
+public import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_conj_of_isLevelAutAt_of_isPrimitiveRoot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_blowupChart_centre_stable_of_coeffMap_ringEquiv_of_localCentre_stable_of_drinfeldChartWitness
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem map_mem_span_triple_of_linearPart {S F : Type} [CommRing S] [FunLike F S
     ∀ s : S, s ∈ Ideal.span {a, x 0, x 1} → θ s ∈ Ideal.span {a, x 0, x 1} := by
   classical
   have hsub : Ideal.span ({x 0, x 1} : Set S) ≤ Ideal.span {a, x 0, x 1} :=
-    Ideal.span_mono (by intro s hs; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hs ⊢; tauto)
+    Ideal.span_mono (by intro s hs; simp only [Set.mem_insert_iff] at hs ⊢; tauto)
   have hx : ∀ jj : Fin 2, θ (x jj) ∈ Ideal.span {a, x 0, x 1} := by
     intro jj
     have h1 : θ (x jj) = (θ (x jj) - ∑ ii : Fin 2, l ii jj * x ii) + ∑ ii : Fin 2, l ii jj * x ii := by ring
@@ -44,7 +49,7 @@ theorem map_mem_span_triple_of_linearPart {S F : Type} [CommRing S] [FunLike F S
   have : Ideal.map θ (Ideal.span {a, x 0, x 1}) ≤ Ideal.span {a, x 0, x 1} := by
     rw [Ideal.map_span, Ideal.span_le]
     rintro _ ⟨g, hg, rfl⟩
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg
+    simp only [Set.mem_insert_iff] at hg
     rcases hg with rfl | rfl | rfl
     · rw [ha]; exact Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp))
     · exact hx 0
@@ -331,7 +336,7 @@ theorem solution
         (Ideal.span {(fun i : Fin 2 => mkS (MvPowerSeries.X i)) 0, (fun i : Fin 2 => mkS (MvPowerSeries.X i)) 1}) ^ 2 := by
       intro jj
       have h := hθlin jj
-      simp only [map_sum, map_mul] at h
+      simp only [map_sum] at h
       exact h
     have ha' : θ (mkS (MvPowerSeries.C (σ₁ ϖt))) = mkS (MvPowerSeries.C t) * mkS (MvPowerSeries.C (σ₁ ϖt)) := by
       rw [hθC, hσWt, map_mul, map_mul]

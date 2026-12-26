@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Theorems.Thm_MvFormalGroup_coeff_eq_zero_of_linearPart_eq_zero_of_subst_eq_charP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Theorems.Thm_MvFormalGroup_coeff_eq_zero_of_linearPart_eq_zero_of_subst_eq_charP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_CartierModule_tangent_eq_zero_iff_exists_verschiebung_eq
 
 set_option autoImplicit false
@@ -76,7 +81,7 @@ theorem weightedHomogeneousComponent_zero_mul (w : τ → ℕ) (F G : MvPowerSer
       weightedHomogeneousComponent w 0 F * weightedHomogeneousComponent w 0 G := by
   have := weightedHomogeneousComponent_mul_of_le_weightedOrder (w := w) (f := F) (g := G)
     (p := 0) (q := 0) bot_le bot_le
-  simpa using this
+  exact this
 
 omit hp in
 theorem weightedHomogeneousComponent_zero_pow (w : τ → ℕ) (F : MvPowerSeries τ R) (n : ℕ) :
@@ -283,7 +288,7 @@ theorem aeval_killTo_zero_wittAdd (k : ℕ) :
     funext ⟨i, m⟩
     fin_cases i
     · rfl
-    · simp [killTo, WittVector.zero_coeff]
+    · simp [killTo]
   change MvPolynomial.aeval (Function.uncurry ![x.coeff, (0 : WittVector p A).coeff])
     (WittVector.wittAdd p k) = _ at key
   rw [hval] at key
@@ -298,7 +303,7 @@ theorem aeval_killTo_one_wittAdd (k : ℕ) :
   have hval : Function.uncurry ![(0 : WittVector p A).coeff, x.coeff] = killTo 1 := by
     funext ⟨i, m⟩
     fin_cases i
-    · simp [killTo, WittVector.zero_coeff]
+    · simp [killTo]
     · rfl
   change MvPolynomial.aeval (Function.uncurry ![(0 : WittVector p A).coeff, x.coeff])
     (WittVector.wittAdd p k) = _ at key
@@ -473,7 +478,7 @@ theorem L_pow_succ (k n : ℕ) : ∃ Q : MvPowerSeries (Fin 2 × ℕ) R,
         le_trans (le_trans hQ le_self_add) (le_weightedOrder_mul _)
       exact le_trans (le_min hA' hB) (min_weightedOrder_le_add _)
     · rw [pow_succ, hL, L]
-      simp only [map_add, map_one, map_natCast, Nat.cast_succ]
+      simp only [map_add, map_one, Nat.cast_succ]
       ring
 
 omit hp in
@@ -543,8 +548,7 @@ theorem coeff_T (e' a : ℕ →₀ ℕ) (m : ℕ) :
         by_cases hk : k = m
         · subst hk; simp [he₀m, ham]
         · have := DFunLike.congr_fun hcase k
-          simp only [Finsupp.add_apply, Finsupp.single_apply, if_neg (Ne.symm hk), zero_add,
-            add_zero] at this
+          simp only [Finsupp.add_apply, Finsupp.single_apply, if_neg (Ne.symm hk), zero_add] at this
           simp [Ne.symm hk, this]
       rw [if_pos hcase, if_pos (by rw [ham]), if_pos hx, mul_one, ham, Nat.cast_succ]
     · rw [if_neg hcase]
@@ -757,7 +761,7 @@ theorem expand_pSeries [CharP R p] (i : Fin d) :
   have hlin : MvFormalGroup.linearPart (Φ.nthSeries p) = 0 := by
     rw [MvFormalGroup.linearPart_nthSeries]
     ext i j
-    simp [Matrix.smul_apply]
+    simp
   have hF := (p : MvFormalGroup.End Φ).subst_eq
   rw [MvFormalGroup.End.toPowerSeries_natCast] at hF
   exact MvFormalGroup.coeff_eq_zero_of_linearPart_eq_zero_of_subst_eq_charP p Φ Φ

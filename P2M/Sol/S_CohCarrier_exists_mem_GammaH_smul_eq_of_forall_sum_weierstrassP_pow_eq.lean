@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_PeriodPair_Uniformization
-import Theorems.Thm_PeriodPair_sub_mem_lattice_or_add_mem_lattice_of_weierstrassP_eq
-import Theorems.Thm_PeriodPair_weierstrassP_scale
-import Theorems.Thm_PeriodPair_scale_lattice_eq_of_pow_four_eq_one_or_g2_eq_zero
-import Theorems.Thm_Polynomial_eq_of_forall_sum_roots_pow_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_PeriodPair_Uniformization
+public import Theorems.Thm_PeriodPair_sub_mem_lattice_or_add_mem_lattice_of_weierstrassP_eq
+public import Theorems.Thm_PeriodPair_weierstrassP_scale
+public import Theorems.Thm_PeriodPair_scale_lattice_eq_of_pow_four_eq_one_or_g2_eq_zero
+public import Theorems.Thm_Polynomial_eq_of_forall_sum_roots_pow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_mem_GammaH_smul_eq_of_forall_sum_weierstrassP_pow_eq
 
 set_option autoImplicit false
@@ -84,7 +89,7 @@ lemma div_notMem (N : ℕ) [NeZero N] (hN : N ≠ 1) (τ : UpperHalfPlane) (u : 
   have h := int_indep τ (m := m) (n := n) (m' := 0) (n' := 0)
 
   have him := congrArg Complex.im hmn
-  simp only [add_im, mul_im, intCast_re, intCast_im, zero_mul, add_zero, UpperHalfPlane.coe_im,
+  simp only [add_im, mul_im, intCast_im, zero_mul, add_zero, UpperHalfPlane.coe_im,
     UpperHalfPlane.coe_re, div_natCast_im, natCast_im, zero_div] at him
   have hm : m = 0 := by
     rcases mul_eq_zero.1 him with h0 | h0
@@ -127,12 +132,12 @@ theorem finish (N : ℕ) [NeZero N] (H : Subgroup (ZMod N)ˣ) (τ : UpperHalfPla
   have hz1 : ((e : ZMod N)) * (h₀ : ZMod N) = 0 := by
     have := congrArg (Int.cast : ℤ → ZMod N) hc1
     push_cast at this
-    simpa [ZMod.natCast_self, ZMod.natCast_zmod_val] using this
+    simpa [ZMod.natCast_zmod_val] using this
   have he : (e : ZMod N) = 0 := (Units.mul_left_eq_zero h₀).1 hz1
   have hz2 : ((f : ZMod N)) * (h₀ : ZMod N) = (d₀ : ZMod N) := by
     have := congrArg (Int.cast : ℤ → ZMod N) hc2
     push_cast at this
-    simpa [ZMod.natCast_self, ZMod.natCast_zmod_val] using this
+    simpa [ZMod.natCast_zmod_val] using this
 
   have hι0 : ι ≠ 0 := by
     rintro rfl; simp at hιn
@@ -165,7 +170,7 @@ theorem finish (N : ℕ) [NeZero N] (H : Subgroup (ZMod N)ˣ) (τ : UpperHalfPla
     apply UpperHalfPlane.ext
     rw [UpperHalfPlane.coe_specialLinearGroup_apply]
     simp only [ε, algebraMap_int_eq, eq_intCast, ofReal_intCast, Matrix.of_apply,
-      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
       Matrix.empty_val']
     rw [hef, hef', div_eq_iff hι0, mul_comm]
 
@@ -231,9 +236,9 @@ theorem exists_unit (L : PeriodPair) (d : ℕ)
   · exact one_case (by simpa using hxy)
   · rcases sq_eq_sq_iff_eq_or_eq_neg.1 hxy with h | h
     · exact one_case h
-    · refine ⟨Complex.I, Complex.I_ne_zero, by simp [Complex.conj_I], ?_, ?_⟩
+    · refine ⟨Complex.I, Complex.I_ne_zero, by simp, ?_, ?_⟩
       · exact PeriodPair.scale_lattice_eq_of_pow_four_eq_one_or_g2_eq_zero L _
-          (Or.inl (by simp [Complex.I_pow_four])) (Or.inr hg3)
+          (Or.inl (by simp)) (Or.inr hg3)
       · rw [h, Complex.I_sq]; ring
   · have hfac : (x - y) * (x - rho * y) * (x - rho ^ 2 * y) = 0 := by
       have h3 := rho_cube
@@ -311,11 +316,11 @@ theorem solution (N : ℕ) [NeZero N]
   have hscale : L.weierstrassP (ι * ((((h₀ : (ZMod N)ˣ) : ZMod N).val : ℂ) / N)) = (ι ^ 2)⁻¹ * φ h₀ := by
     have := PeriodPair.weierstrassP_scale L (Units.mk0 ι hι0) ((((h₀ : (ZMod N)ˣ) : ZMod N).val : ℂ) / N)
     rw [weierstrassP_congr hιΛ] at this
-    simpa only [Units.val_mk0, hφ] using this
+    simpa only [Units.val_mk0] using this
   have heqP : L.weierstrassP ((((d₀ : ZMod N)).val : ℂ) / N) =
       L.weierstrassP (ι * ((((h₀ : (ZMod N)ˣ) : ZMod N).val : ℂ) / N)) := by
     rw [hscale]
-    simpa only [hφ] using hιv
+    simpa only using hιv
   have ha : ((((d₀ : ZMod N)).val : ℂ) / N) ∉ L.lattice := div_notMem N hN τ d₀
   have hb : ι * ((((h₀ : (ZMod N)ˣ) : ZMod N).val : ℂ) / N) ∉ L.lattice := by
     intro hb

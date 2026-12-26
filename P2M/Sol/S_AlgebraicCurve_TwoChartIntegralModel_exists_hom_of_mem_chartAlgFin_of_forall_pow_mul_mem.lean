@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_hom_of_mem_chartAlgFin_of_forall_pow_mul_mem
 
 set_option autoImplicit false
@@ -69,7 +75,7 @@ theorem exists_algHom_localization_away (s : chartAlgInf R F j) (hs0 : (s : F) �
     have h1 : lam (IsLocalization.mk' L a m) * lam (algebraMap A L m) = lam (algebraMap A L a) := by
       rw [← map_mul, IsLocalization.mk'_spec]
     rw [ht, zero_mul, hlamA] at h1
-    have ha : a = 0 := Subtype.ext (by simpa using h1.symm)
+    have ha : a = 0 := Subtype.ext (h1.symm)
     subst ha
     exact IsLocalization.mk'_zero _
 
@@ -283,10 +289,10 @@ theorem exists_hom_of_compat (hfin : j' ∈ chartAlgFin R F j) (s a : chartAlgIn
   have hf : w₁ ≫ f₁ = w₂ ≫ f₂ := by
     have e1 : w₁ ≫ Spec.map (CommRingCat.ofHom κ.toRingHom) =
         Spec.map (CommRingCat.ofHom φ) ≫ fFin R F j' := by
-      simp only [w₁, fFin, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ha, κ]
+      simp only [w₁, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ha, κ]
     have e2 : w₂ ≫ Spec.map (CommRingCat.ofHom ψ.toRingHom) =
         Spec.map (CommRingCat.ofHom φ) ≫ fInf R F j' := by
-      simp only [w₂, fInf, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hb]
+      simp only [w₂, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hb]
     simp only [f₁, f₂, ← Category.assoc, e1, e2]
     simp only [Category.assoc, glue_condition]
   obtain ⟨gI, hgI₁, hgI₂⟩ := exists_hom_of_two_openImmersion (fInf R F j) u₂ w w₁ w₂ hw₁ hw₂
@@ -299,7 +305,7 @@ theorem exists_hom_of_compat (hfin : j' ∈ chartAlgFin R F j) (s a : chartAlgIn
       rw [coe_chartIncl, Subalgebra.coe_inclusion, Subalgebra.coe_inclusion])
   have compat : fFin R F j ≫ gF = fInf R F j ≫ gI := by
     rw [hgI₁]
-    simp only [gF, f₁, fFin, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hring]
+    simp only [gF, f₁, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hring]
   have hdF : ιFin R F j ≫ pushout.desc gF gI compat = gF := pushout.inl_desc _ _ _
   have hdI : ιInf R F j ≫ pushout.desc gF gI compat = gI := pushout.inr_desc _ _ _
   have eF : ιF'.toRingHom.comp (algebraMap R (chartAlgFin R F j')) = algebraMap R (chartAlgFin R F j) :=
@@ -320,7 +326,7 @@ theorem exists_hom_of_compat (hfin : j' ∈ chartAlgFin R F j) (s a : chartAlgIn
       rw [← Category.assoc, hdI, ιInf_toBase]
       refine hom_ext_of_two_openImmersion (fInf R F j) u₂ (mem_range_fInf_or R F j s a hs) ?_ ?_
       · rw [← Category.assoc, hgI₁]
-        simp only [f₁, Category.assoc, ιFin_toBase, fInf, ← Spec.map_comp, ← CommRingCat.ofHom_comp, eκ]
+        simp only [f₁, Category.assoc, ιFin_toBase, ← Spec.map_comp, ← CommRingCat.ofHom_comp, eκ]
       · rw [← Category.assoc, hgI₂]
         simp only [f₂, u₂, Category.assoc, ιInf_toBase, ← Spec.map_comp, ← CommRingCat.ofHom_comp, eψ]
   · change u₂ ≫ ιInf R F j ≫ pushout.desc gF gI compat = f₂
@@ -353,7 +359,7 @@ theorem exists_lift_injective (B : Subalgebra R F) (x : B) (hx : (x : F) ≠ 0) 
   have h1 : lam (IsLocalization.mk' _ b m) * lam (algebraMap B _ m) = lam (algebraMap B _ b) := by
     rw [← map_mul, IsLocalization.mk'_spec]
   rw [hq, zero_mul, hlamB] at h1
-  have hb : b = 0 := Subtype.ext (by simpa using h1.symm)
+  have hb : b = 0 := Subtype.ext (h1.symm)
   subst hb
   exact IsLocalization.mk'_zero _
 

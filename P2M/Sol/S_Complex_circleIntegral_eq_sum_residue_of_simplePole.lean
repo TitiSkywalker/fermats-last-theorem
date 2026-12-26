@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_circleIntegral_eq_sum_residue_of_simplePole
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ theorem solution {R : ℝ} {z₀ : ℂ} (hR : 0 < R) (h c : ℂ → ℂ) (Z : Fi
         have h₂ : ∀ᶠ w in 𝓝[≠] z, w ∈ ({z}ᶜ : Set ℂ) := eventually_mem_nhdsWithin
         filter_upwards [h₁.filter_mono nhdsWithin_le_nhds, h₂] with w hw₁ hw₂ hwZ
         simp only [Set.mem_compl_iff, Finset.coe_erase, Set.mem_diff,
-          Set.mem_singleton_iff, Finset.mem_coe, not_and, not_not] at hw₁
+          Set.mem_singleton_iff, not_and, not_not] at hw₁
         exact hw₂ (hw₁ hwZ)
       have hev : (fun w => if hw : w ∈ Z then g w hw w - ∑ b ∈ Z.erase w, c b * (w - b)⁻¹
             else h w - ∑ b ∈ Z, c b * (w - b)⁻¹)
@@ -66,8 +72,8 @@ theorem solution {R : ℝ} {z₀ : ℂ} (hR : 0 < R) (h c : ℂ → ℂ) (Z : Fi
     ·
       have hopen : ∀ᶠ w in 𝓝 z, w ∉ Z := by
         have : ∀ᶠ w in 𝓝 z, w ∈ ((Z : Set ℂ))ᶜ :=
-          hZclosed.isOpen_compl.eventually_mem (by simpa using hzZ)
-        simpa using this
+          hZclosed.isOpen_compl.eventually_mem (hzZ)
+        exact this
       have hev : (fun w => if hw : w ∈ Z then g w hw w - ∑ b ∈ Z.erase w, c b * (w - b)⁻¹
             else h w - ∑ b ∈ Z, c b * (w - b)⁻¹)
           =ᶠ[𝓝 z] fun w => h w - ∑ b ∈ Z, c b * (w - b)⁻¹ := by

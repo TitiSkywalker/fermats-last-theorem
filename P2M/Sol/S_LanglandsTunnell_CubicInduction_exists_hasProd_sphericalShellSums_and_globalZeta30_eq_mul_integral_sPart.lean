@@ -1,9 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
+public import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_hasProd_sphericalShellSums_and_globalZeta30_eq_mul_integral_sPart
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -30,8 +35,8 @@ private theorem norm_sphericalTorusValue_le (e₁ e₂ e₃ : ℂ) (B : ℝ) (hB
     | zero =>
       refine ⟨?_, ?_, ?_⟩
       · simp [sphericalTorusValue]
-      · simp only [sphericalTorusValue, zero_add, pow_one]; linarith
-      · simp only [sphericalTorusValue, zero_add]
+      · simp only [sphericalTorusValue, zero_add]; linarith
+      · simp only [sphericalTorusValue]
         calc ‖e₁ ^ 2 - e₂‖ ≤ ‖e₁ ^ 2‖ + ‖e₂‖ := norm_sub_le _ _
           _ = ‖e₁‖ ^ 2 + ‖e₂‖ := by rw [norm_pow]
           _ ≤ B ^ 2 + B := by gcongr
@@ -224,20 +229,20 @@ private theorem finite_setOf_le_of_summable_rpow_neg {N : ι → ℕ} (hN : ∀ 
     have hev := hs.tendsto_cofinite_zero.eventually (gt_mem_nhds (zero_lt_one' ℝ))
     rw [Filter.eventually_cofinite] at hev
     refine hev.subset fun i _ => ?_
-    simp only [Set.mem_setOf_eq, not_lt]
+    simp only [not_lt]
     have h1 : (1 : ℝ) ≤ N i := by exact_mod_cast hN i
     exact Real.one_le_rpow h1 (neg_nonneg.mpr hσ)
   · rcases Nat.eq_zero_or_pos n with rfl | hn
     · refine Set.finite_empty.subset fun i hi => ?_
       have := hN i
-      simp only [Set.mem_setOf_eq, nonpos_iff_eq_zero] at hi
+      simp only [Set.mem_setOf_eq] at hi
       omega
     have hnpos : (0 : ℝ) < n := by exact_mod_cast hn
     have hε : (0 : ℝ) < (n : ℝ) ^ (-σ) := Real.rpow_pos_of_pos hnpos _
     have hev := hs.tendsto_cofinite_zero.eventually (gt_mem_nhds hε)
     rw [Filter.eventually_cofinite] at hev
     refine hev.subset fun i hi => ?_
-    simp only [Set.mem_setOf_eq, not_lt]
+    simp only [not_lt]
     have hNi : (0 : ℝ) < N i := by exact_mod_cast (hN i)
     have hle : ((N i : ℕ) : ℝ) ≤ n := by exact_mod_cast hi
     exact Real.rpow_le_rpow_of_nonpos hNi hle (neg_nonpos.mpr hσ.le)
@@ -369,8 +374,7 @@ private theorem absNorm_span_intCast' (z : ℤ) : Ideal.absNorm (Ideal.span {(z 
   rw [Ideal.absNorm_span_singleton, ← eq_intCast (algebraMap ℤ (𝓞 ℚ)) z, Algebra.norm_algebraMap,
     RingOfIntegers.rank, Module.finrank_self, pow_one]
 
-private theorem absNorm_span_natCast' (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := by
-  simpa using absNorm_span_intCast' (n : ℤ)
+private theorem absNorm_span_natCast' (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := absNorm_span_intCast' (n : ℤ)
 
 private theorem intValuation_absNorm' :
     v.intValuation (Ideal.absNorm v.asIdeal : 𝓞 ℚ) = WithZero.exp (-1 : ℤ) := by
@@ -441,14 +445,14 @@ private theorem coe_iotaGL_diagUnitGL2 {A : Type*} [CommRing A] (u : Aˣ) :
     ((iotaGL (diagUnitGL2 u) : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A) = Matrix.diagonal ![(u : A), 1, 1] := by
   rw [coe_iotaGL, coe_diagUnitGL2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 private theorem coe_iotaGL_diagUnitGL2_inv {A : Type*} [CommRing A] (u : Aˣ) :
     (((iotaGL (diagUnitGL2 u))⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A) =
       Matrix.diagonal ![((u⁻¹ : Aˣ) : A), 1, 1] := by
   show embedMat2 !![((u⁻¹ : Aˣ) : A), 0; 0, 1] = _
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 private theorem valued_diagonal_entry_le_one {a : v.adicCompletion ℚ} (ha : Valued.v a ≤ 1) (i j : Fin 3) :
     Valued.v (Matrix.diagonal ![a, 1, 1] i j) ≤ 1 := by
@@ -456,7 +460,7 @@ private theorem valued_diagonal_entry_le_one {a : v.adicCompletion ℚ} (ha : Va
   split_ifs with hij
   · subst hij
     fin_cases i
-    · simpa using ha
+    · exact ha
     · simp
     · simp
   · simp
@@ -523,8 +527,8 @@ private theorem map_iotaGL_diagUnitGL2 {A B : Type*} [CommRing A] [CommRing B] (
   ext i j
   by_cases hij : i = j
   · subst hij
-    fin_cases i <;> simp [RingHom.mapMatrix_apply, Matrix.map_apply]
-  · simp [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.diagonal_apply_ne _ hij]
+    fin_cases i <;> simp [Matrix.map_apply]
+  · simp [RingHom.mapMatrix_apply, Matrix.diagonal_apply_ne _ hij]
 
 private theorem componentAt3_iotaGL_diagUnitGL2_mul (v : HeightOneSpectrum (𝓞 ℚ)) (a : (AdeleRing (𝓞 ℚ) ℚ)ˣ)
     (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
@@ -701,7 +705,7 @@ private theorem iotaGL_diagUnitGL2_evalUnits_mem_of_mem_unitIdeles (w : HeightOn
     IsDedekindDomain.FiniteAdeleRing.mem_unitIdelesOutside_iff] at hu
   obtain ⟨h1, h2⟩ := hu w (Set.notMem_empty w)
   refine iotaGL_diagUnitGL2_units_map_mem w u ?_ ?_
-  · simpa using h1
+  · exact h1
   · have h__ := h2
     try simp at h__
     try simp
@@ -715,7 +719,7 @@ private theorem iotaGL_diagUnitGL2_evalUnits_mem_of_mem_unitIdelesOutside (T : S
     IsDedekindDomain.FiniteAdeleRing.mem_unitIdelesOutside_iff] at ha
   obtain ⟨h1, h2⟩ := ha w hw
   refine iotaGL_diagUnitGL2_units_map_mem w a ?_ ?_
-  · simpa using h1
+  · exact h1
   · have h__ := h2
     try simp at h__
     try simp

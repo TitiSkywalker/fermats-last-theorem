@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_DedekindDomain_IntegralClosure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DedekindDomain_IntegralClosure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_finprod_eq_finprod_prod_extension
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem solution
   classical
   set π : HeightOneSpectrum (𝓞 M) → HeightOneSpectrum (𝓞 E) := fun w => w.under (𝓞 E) with hπ
   set s : Finset (HeightOneSpectrum (𝓞 M)) := hg.toFinset with hs
-  have hmem : ∀ w, w ∈ s ↔ g w ≠ 1 := fun w => by simp [hs, Function.mem_mulSupport]
+  have hmem : ∀ w, w ∈ s ↔ g w ≠ 1 := fun w => by simp [hs]
   set t : Finset (HeightOneSpectrum (𝓞 E)) := s.image π with ht
   set G : HeightOneSpectrum (𝓞 E) → A := fun v =>
     (letI := Extension.fintype (𝓞 E) E M (𝓞 M) v; ∏ w : v.Extension (𝓞 M), g w.1) with hG

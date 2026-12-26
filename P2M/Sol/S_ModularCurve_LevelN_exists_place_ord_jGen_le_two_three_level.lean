@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelNFunctionField
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_QAdicPlaceMod
-import Theorems.Thm_ModularCurve_LevelN_exists_algHom_laurentSeries_qExpansion
-import Theorems.Thm_ModularCurve_LevelN_exists_place_analyticOrderAt_eq_mul_ord
-import Theorems.Thm_ModularCurve_meromorphicOrderAt_E4_cube_div_discriminant_sub_eq_card_stabilizer_div_two
-import Theorems.Thm_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_algHom_laurentSeries
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelNFunctionField
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_QAdicPlaceMod
+public import Theorems.Thm_ModularCurve_LevelN_exists_algHom_laurentSeries_qExpansion
+public import Theorems.Thm_ModularCurve_LevelN_exists_place_analyticOrderAt_eq_mul_ord
+public import Theorems.Thm_ModularCurve_meromorphicOrderAt_E4_cube_div_discriminant_sub_eq_card_stabilizer_div_two
+public import Theorems.Thm_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_algHom_laurentSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelN_exists_place_ord_jGen_le_two_three_level
 attribute [-simp] HahnSeries.ramScale_apply
 
@@ -31,7 +36,7 @@ theorem E₄_smul (γ : SL(2, ℤ)) (τ : ℍ) :
     ModularForm.E₄ (γ • τ) = denom γ τ ^ (4 : ℤ) * ModularForm.E₄ τ := by
   have h := SlashInvariantForm.slash_action_eqn'' (Γ := 𝒮ℒ) (k := (4 : ℤ)) ModularForm.E₄
     (γ := (γ : GL (Fin 2) ℝ)) ⟨γ, rfl⟩ τ
-  simpa [ModularGroup.sl_moeb] using h
+  simpa using h
 
 theorem E₆_smul (γ : SL(2, ℤ)) (τ : ℍ) :
     ModularForm.E₆ (γ • τ) = denom γ τ ^ (6 : ℤ) * ModularForm.E₆ τ := by
@@ -155,7 +160,7 @@ theorem analyticAt_comp_ofComplex {G : ℍ → ℂ} (hG : MDiff G) (τ : ℍ) :
   exact (hd.analyticOnNhd isOpen_upperHalfPlaneSet) τ τ.im_pos
 
 @[scoped simp] theorem comp_ofComplex_apply_coe (G : ℍ → ℂ) (τ : ℍ) : (G ∘ ofComplex) (τ : ℂ) = G τ := by
-  simp [Function.comp_apply, ofComplex_apply]
+  simp [Function.comp_apply]
 
 theorem analyticOrderAt_jsub (τ₀ : ℍ) :
     analyticOrderAt ((fun τ : ℍ => LevelN.jAnalytic τ - LevelN.jAnalytic τ₀) ∘ ofComplex) (τ₀ : ℂ) =

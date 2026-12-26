@@ -1,10 +1,14 @@
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Algebra.Module.Submodule.Ker
-import Mathlib.Algebra.Module.Rat
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
+module
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.RingTheory.Int.Basic
+public import Mathlib.Algebra.Module.Rat
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_mem_span_ratLocalizedAt_iff
 
 set_option autoImplicit false
@@ -57,7 +61,7 @@ theorem solution
       obtain ⟨s, hs, hsy⟩ := hy
       obtain ⟨d, hd, n, hn⟩ := GaloisRep.exists_int_not_dvd_mul_mem ℓ hℓ a
       refine ⟨s * d, fun hdvd => ?_, ?_⟩
-      · rcases (Int.prime_iff_natAbs_prime.mpr (by simpa using hℓ) : Prime (ℓ : ℤ)).dvd_or_dvd hdvd with h' | h'
+      · rcases (Int.prime_iff_natAbs_prime.mpr (hℓ) : Prime (ℓ : ℤ)).dvd_or_dvd hdvd with h' | h'
         · exact hs h'
         · exact hd h'
       · have : (s * d) • (a • y) = s • (n • y) := by

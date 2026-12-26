@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_residueField
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_WeierstrassCurve_ReductionMap
+public import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_residueField
+public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_of_isAlgClosed
 
 set_option autoImplicit false
@@ -42,7 +45,7 @@ theorem Φ_intSeriesC (p : PowerSeries ℤ) : Φ φ (intSeriesC κ p) = intSerie
   rw [intSeriesC, intSeriesC, coeffMap_ofPowerSeries]
   congr 1
   ext n
-  simp [PowerSeries.coeff_map]
+  simp
 
 theorem algebraMap_laurentSeries_eq_C {K : Type*} [Field K] (a : K) :
     algebraMap K (LaurentSeries K) a = HahnSeries.C a := by
@@ -253,7 +256,7 @@ theorem isAlgebraic_residueField :
     have hdvd : ∀ i, (p : ℤ) ∣ Q.coeff i := by
       intro i
       have hi := congrArg (fun R : (ZMod p)[X] => R.coeff i) h0
-      simp only [hQbar, coeff_map, coeff_zero, eq_intCast] at hi
+      simp only [hQbar, coeff_map, eq_intCast] at hi
       exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp hi
     have hunit : IsUnit (p : ℤ) := (isPrimitive_primPart P) (p : ℤ) ((C_dvd_iff_dvd_coeff _ _).mpr hdvd)
     rw [Int.isUnit_iff_natAbs_eq, Int.natAbs_natCast] at hunit

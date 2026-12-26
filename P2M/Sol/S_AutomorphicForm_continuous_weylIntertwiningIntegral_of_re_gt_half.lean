@@ -1,14 +1,18 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicHeight
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
-import Theorems.Thm_AutomorphicForm_exists_norm_le_mul_adelicHeight_rpow_of_isInducedSection
-import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
-import Theorems.Thm_AutomorphicForm_isInducedSection_indicator_bottomRow_mul_adelicHeight_cpow
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_NumberField_AdelicHeight
+public import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
+public import Theorems.Thm_AutomorphicForm_exists_norm_le_mul_adelicHeight_rpow_of_isInducedSection
+public import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
+public import Theorems.Thm_AutomorphicForm_isInducedSection_indicator_bottomRow_mul_adelicHeight_cpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_continuous_weylIntertwiningIntegral_of_re_gt_half
 attribute [-instance] instCountableOfNumberField_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
@@ -31,7 +35,7 @@ variable (F : Type) [Field F] [NumberField F]
 theorem countable_ideal : Countable (Ideal (𝓞 F)) := by
   have h : (Set.univ : Set (Ideal (𝓞 F))) = ⋃ n : ℕ, {I : Ideal (𝓞 F) | Ideal.absNorm I = n} := by
     ext I
-    simp only [Set.mem_univ, Set.mem_iUnion, Set.mem_setOf_eq, true_iff]
+    simp only [Set.mem_univ, Set.mem_iUnion, true_iff]
     exact ⟨_, rfl⟩
   rw [← Set.countable_univ_iff, h]
   exact Set.countable_iUnion fun n => (Ideal.finite_setOf_absNorm_eq n).countable
@@ -109,13 +113,13 @@ theorem solution
   have hsph := AutomorphicForm.isInducedSection_indicator_bottomRow_mul_adelicHeight_cpow F hα (s.re : ℂ) ∅
     (fun _ => 1) (by simp)
   obtain ⟨hφ₀, hφ₀c, -⟩ := hsph
-  have hσ : (1 : ℝ) / 2 < ((s.re : ℂ)).re := by simpa using hs
+  have hσ : (1 : ℝ) / 2 < ((s.re : ℂ)).re := hs
   have hint := AutomorphicForm.weylIntertwiningIntegrand_integrable_of_re_gt_half F hα 1 1 h1 h1 (s.re : ℂ) hσ _
     hφ₀ hφ₀c 1
   have hH : Integrable (fun x : AdeleRing (𝓞 F) F =>
       adelicHeight F ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 x) ^ p) (adelicAddHaar (𝓞 F) F) := by
     refine hint.norm.congr (ae_of_all _ fun x => ?_)
-    simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true, if_true, mul_one]
+    simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true, if_true]
     rw [Complex.norm_cpow_eq_rpow_re_of_pos (adelicHeight_pos _), hp]
     simp
 

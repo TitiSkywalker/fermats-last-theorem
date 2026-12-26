@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Theorems.Thm_MvFormalGroup_CartierModule_nonempty_basis_quotient_smul_top_of_finrank_eq_pow
-import Theorems.Thm_Module_exists_basis_coe_eq_of_isAdicComplete_of_isHausdorff_of_isSMulRegular
-import Theorems.Thm_MvFormalGroup_CartierModule_map_injective_of_finite_quotient
-import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_forall_eq_sum_range_verschiebung_iterate_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Theorems.Thm_MvFormalGroup_CartierModule_nonempty_basis_quotient_smul_top_of_finrank_eq_pow
+public import Theorems.Thm_Module_exists_basis_coe_eq_of_isAdicComplete_of_isHausdorff_of_isSMulRegular
+public import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_forall_eq_sum_range_verschiebung_iterate_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_CartierModule_nonempty_basis_of_finrank_eq_pow
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
@@ -45,12 +49,12 @@ theorem eq_zero_of_forall_exists_iterate (f : CartierModule p Φ)
   have h0 : ∀ N : ℕ, ∃ t : CartierModule p Φ, (0 : CartierModule p Φ) =
       (∑ m ∈ Finset.range N, (⇑(verschiebung (p := p) (Φ := Φ)))^[m] (0 : CartierModule p Φ)) +
         (⇑(verschiebung (p := p) (Φ := Φ)))^[N] t := fun N =>
-    ⟨0, by simp [iterate_map_zero]⟩
+    ⟨0, by simp⟩
   have hf' : ∀ N : ℕ, ∃ t : CartierModule p Φ, f =
       (∑ m ∈ Finset.range N, (⇑(verschiebung (p := p) (Φ := Φ)))^[m] (0 : CartierModule p Φ)) +
         (⇑(verschiebung (p := p) (Φ := Φ)))^[N] t := fun N => by
     obtain ⟨t, ht⟩ := hf N
-    exact ⟨t, by simpa [iterate_map_zero] using ht⟩
+    exact ⟨t, by simpa using ht⟩
   rw [huniq f hf', ← huniq 0 h0]
 
 theorem isHausdorff : IsHausdorff (Ideal.span {(p : WittVector p k)}) (CartierModule p Φ) := by

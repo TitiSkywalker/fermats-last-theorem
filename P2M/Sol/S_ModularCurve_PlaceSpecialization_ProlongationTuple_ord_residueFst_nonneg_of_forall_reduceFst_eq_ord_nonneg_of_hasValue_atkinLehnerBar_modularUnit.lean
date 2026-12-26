@@ -1,23 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_AlgebraicCurve_StandardAnnulus
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_ord_residues_nonneg_of_forall_reduceFst_eq_ord_nonneg
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mem_integersFst_residue_ne_zero_of_coe_eq_modularUnitSeries_level
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_eq_zero_of_mem_integersSnd_of_coe_eq_modularUnitSeries
-import Theorems.Thm_ModularCurve_ord_coeffEmb_modularUnitSeries_eq_zero_of_not_isCusp
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_not_isAffineGeomPlace_reduceFst_of_isCuspidal
-import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
-import Theorems.Thm_ModularCurve_coe_atkinLehnerInvolutionFull_modularUnitSeries
-import Theorems.Thm_ModularCurve_modularUnitSeries_mem_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_atkinLehnerInvolutionFull_apply_apply
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_AlgebraicCurve_StandardAnnulus
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_ord_residues_nonneg_of_forall_reduceFst_eq_ord_nonneg
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mem_integersFst_residue_ne_zero_of_coe_eq_modularUnitSeries_level
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_eq_zero_of_mem_integersSnd_of_coe_eq_modularUnitSeries
+public import Theorems.Thm_ModularCurve_ord_coeffEmb_modularUnitSeries_eq_zero_of_not_isCusp
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_not_isAffineGeomPlace_reduceFst_of_isCuspidal
+public import Theorems.Thm_ModularCurve_coe_atkinLehnerInvolutionFull_modularUnitSeries
+public import Theorems.Thm_ModularCurve_atkinLehnerInvolutionFull_apply_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_ord_residueFst_nonneg_of_forall_reduceFst_eq_ord_nonneg_of_hasValue_atkinLehnerBar_modularUnit
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
@@ -72,7 +73,7 @@ private theorem inv_mem_integers_of_residue_ne_zero {L F Fbar : Type*} [Field L]
     have h1 : (((u⁻¹ : R.integersˣ) : R.integers) : F) * f = 1 := by
       have := congrArg (fun x : R.integers => (x : F)) u.inv_mul
       rw [hu] at this
-      simpa using this
+      exact this
     exact eq_inv_of_mul_eq_one_left h1
   have hmem : f⁻¹ ∈ R.integers := by rw [← hval]; exact ((u⁻¹ : R.integersˣ) : R.integers).2
   refine ⟨hmem, ?_⟩
@@ -103,7 +104,7 @@ private theorem forall_ord_sub_algebraMap_le_zero_of_isCusp {K F : Type*} [Field
 private theorem _root_.AlgebraicCurve.Place.ord_pow' {K F : Type*} [Field K] [Field F] [Algebra K F]
     (v : Place K F) {g : F} (hg : g ≠ 0) (n : ℕ) : v.ord (g ^ n) = n * v.ord g := by
   induction n with
-  | zero => simp [Place.ord_one]
+  | zero => simp
   | succ n ih =>
     rw [pow_succ, v.ord_mul (pow_ne_zero n hg) hg, ih]
     push_cast
@@ -256,7 +257,7 @@ private theorem atkinLehnerBar_atkinLehnerBar (hqN : ¬ q ∣ N) (f : modularFun
     atkinLehnerBar N q (atkinLehnerBar N q f) = f := by
   have h := congrArg (fun e : modularFunctionFieldBar (N * q) ≃ₐ[AlgebraicClosure ℚ] modularFunctionFieldBar (N * q) =>
     e f) (atkinLehnerBar_mul_self N q hqN)
-  simpa using h
+  exact h
 
 private theorem mem_integersFst_atkinLehnerBar_iff (f : modularFunctionFieldBar (N * q)) :
     atkinLehnerBar N q f ∈ R.R₁.integers ↔ f ∈ R.R₂.integers := by

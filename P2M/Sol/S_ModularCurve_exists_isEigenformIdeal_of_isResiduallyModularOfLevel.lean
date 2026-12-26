@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_ModularCurve_EigenformIdeal
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Theorems.Thm_CuspForm_fg_toSubmodule_heckeAlgebra
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeULin_apply_eq_qCoeff_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_ModularCurve_EigenformIdeal
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Theorems.Thm_CuspForm_fg_toSubmodule_heckeAlgebra
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeULin_apply_eq_qCoeff_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_isEigenformIdeal_of_isResiduallyModularOfLevel
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

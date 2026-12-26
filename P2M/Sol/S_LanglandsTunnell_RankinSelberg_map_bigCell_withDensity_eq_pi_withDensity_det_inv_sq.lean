@@ -1,13 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Definitions.Def_NumberField_AdelicLevel
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_map_bigCell_withDensity_eq_pi_withDensity_det_inv_sq
 
 set_option autoImplicit false
@@ -60,9 +60,9 @@ theorem smul_set_eq_preimage {c : F} (hc : c ≠ 0) (T : Set F) :
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
-    simpa [smul_eq_mul, inv_mul_cancel_left₀ hc] using hy
+    simpa [inv_mul_cancel_left₀ hc] using hy
   · intro hx
-    exact ⟨c⁻¹ * x, hx, by simp [smul_eq_mul, mul_inv_cancel_left₀ hc]⟩
+    exact ⟨c⁻¹ * x, hx, by simp [mul_inv_cancel_left₀ hc]⟩
 
 section Haar
 
@@ -100,7 +100,7 @@ theorem lintegral_units_eq (ν : Measure F) (G : F → ℝ≥0∞) (hG : Measura
     rw [this]; exact isOpen_compl_singleton.measurableSet
   have hrange : Set.range (Units.val : Fˣ → F) = ({0}ᶜ : Set F) := by
     ext x
-    simp only [Set.mem_range, Set.mem_compl_iff, Set.mem_singleton_iff]
+    simp only [Set.mem_range, Set.mem_singleton_iff]
     exact ⟨fun ⟨y, hy⟩ => hy ▸ y.ne_zero, fun hx => ⟨Units.mk0 x hx, rfl⟩⟩
   have hmeas0 : MeasurableSet ({0}ᶜ : Set F) := isOpen_compl_singleton.measurableSet
   calc ∫⁻ b, G ((b : Fˣ) : F) ∂(Measure.comap Units.val (mulMeasure ν))
@@ -139,18 +139,18 @@ theorem measure_zero_singleton (ν : Measure F) [ν.IsAddHaarMeasure] : ν {0} =
     intro h
     have h' : ‖(u : F)‖ = 1 := by
       have := congrArg (fun t : ℝ≥0∞ => t.toNNReal) h
-      simp only [ENNReal.toNNReal_coe, ENNReal.toNNReal_one] at this
+      simp only [ENNReal.toNNReal_coe] at this
       rw [modulus_eq_nnnorm] at this
       have := congrArg (fun t : ℝ≥0 => (t : ℝ)) this
-      simpa using this
+      exact this
     rw [norm_eq_zpow_of_valued p hvu, zpow_neg_one] at h'
     have : (Ideal.absNorm p.asIdeal : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ hN1
     exact absurd h' this.ne
   have hpre : (fun x : F => (u : F) * x) ⁻¹' ({0} : Set F) = {0} := by
-    ext x; simp [u.ne_zero]
+    ext x; simp
   have h1 : ν {0} = ((modulus (u : F) : ℝ≥0∞))⁻¹ * ν {0} := by
     have := congrArg (fun μ : Measure F => μ {0}) (map_mul_left_eq_smul p ν u)
-    simp only [Measure.smul_apply, smul_eq_mul] at this
+    simp only [Measure.smul_apply] at this
     rwa [Measure.map_apply (measurable_const_mul _) (measurableSet_singleton 0), hpre] at this
   have hfin : ν {0} ≠ ⊤ := (isCompact_singleton.measure_lt_top).ne
   by_contra h0
@@ -164,9 +164,9 @@ end Haar
 theorem coe_cellMap (x : F) (b a : Fˣ) (z : F) :
     ((lowerUnipotentGL2 z * diagUnits2 a b * unipotentGL2 x : GL (Fin 2) F) : Mat) =
       !![(a : F), (a : F) * x; z * (a : F), z * (a : F) * x + (b : F)] := by
-  simp only [Units.val_mul, lowerUnipotentGL2_coe, unipotentGL2_coe]
+  simp only [Units.val_mul, lowerUnipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [diagUnits2, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 section PiPi
 
@@ -270,7 +270,7 @@ theorem mm_eq (a : Fˣ) (y u s : F) :
     rw [this, mm, Set.indicator_of_notMem (by simp), Dn, Set.indicator_of_notMem (by simpa using h0), mul_zero]
   · have hne : s - u * ((a : F))⁻¹ * y ≠ 0 := by
       rw [hkey]; exact mul_ne_zero h0 (inv_ne_zero a.ne_zero)
-    rw [mm, Set.indicator_of_mem (by simpa using hne), Dn, Set.indicator_of_mem (by simpa using h0), hkey, mE_mul, mE_inv]
+    rw [mm, Set.indicator_of_mem (hne), Dn, Set.indicator_of_mem (h0), hkey, mE_mul, mE_inv]
     simp only [mE]
     have ha0 : (modulus (a : F) : ℝ≥0∞) ≠ 0 := modulusE_units_ne_zero p a
     have hat : (modulus (a : F) : ℝ≥0∞) ≠ ⊤ := ENNReal.coe_ne_top
@@ -288,7 +288,7 @@ theorem measurable_M4_of {α : Type*} [MeasurableSpace α] {t y u s : α → F}
     (ht : Measurable t) (hy : Measurable y) (hu : Measurable u) (hs : Measurable s) :
     Measurable fun v => M4 p (t v) (y v) (u v) (s v) := by
   refine measurable_pi_iff.mpr fun i => measurable_pi_iff.mpr fun j => ?_
-  fin_cases i <;> fin_cases j <;> simpa [M4]
+  fin_cases i <;> fin_cases j <;> simpa
 
 theorem measurable_DnMul_of {α : Type*} [MeasurableSpace α] (f : Mat → ℝ≥0∞) (hf : Measurable f) {t y u s : α → F}
     (ht : Measurable t) (hy : Measurable y) (hu : Measurable u) (hs : Measurable s) :
@@ -401,7 +401,7 @@ theorem key (f : Mat → ℝ≥0∞) (hf : Measurable f) :
   haveI : SecondCountableTopology Fˣ := Units.isEmbedding_val₀.secondCountableTopology
   have hrange : Set.range (Units.val : Fˣ → F) = ({0}ᶜ : Set F) := by
     ext x
-    simp only [Set.mem_range, Set.mem_compl_iff, Set.mem_singleton_iff]
+    simp only [Set.mem_range, Set.mem_compl_iff]
     exact ⟨fun ⟨y, hy⟩ => hy ▸ y.ne_zero, fun hx => ⟨Units.mk0 x hx, rfl⟩⟩
   have hoe : Topology.IsOpenEmbedding (Units.val : Fˣ → F) :=
     ⟨Units.isEmbedding_val₀, by rw [hrange]; exact isOpen_compl_singleton⟩

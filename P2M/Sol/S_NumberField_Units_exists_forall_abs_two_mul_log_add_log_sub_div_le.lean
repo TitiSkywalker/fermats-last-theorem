@@ -1,5 +1,11 @@
-import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Units_exists_forall_abs_two_mul_log_add_log_sub_div_le
 
 set_option autoImplicit false
@@ -108,5 +114,5 @@ theorem solution
       _ ≤ (N : ℝ) * (2 * (2 * R)) := by
           gcongr
           exact_mod_cast (Fintype.card_subtype_le _)
-      _ ≤ 4 * R * (N + 1) := by nlinarith [hRnn, (Nat.cast_nonneg N : (0:ℝ) ≤ N)]
+      _ ≤ 4 * R * (N + 1) := by linarith [hRnn, (Nat.cast_nonneg N : (0:ℝ) ≤ N)]
   · exact (hoff ⟨w, hw⟩).trans h2R

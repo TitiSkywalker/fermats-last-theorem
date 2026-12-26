@@ -1,31 +1,26 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_ModulesRigidify
-import Definitions.Def_AlgebraicGeometry_ModulesNormModule
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_LevelModel
-import Definitions.Def_ModularCurve_ToricDescentData
-import Definitions.Def_ModularCurve_HeckeOperator
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_ModularCurve_GeometricBaseChange
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_ModulesRigidify
+public import Definitions.Def_AlgebraicGeometry_ModulesNormModule
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_LevelModel
 
-import Theorems.Thm_ModularCurve_IgusaScheme_exists_algEquiv_tensor_chartAlg_chartRing
-import Theorems.Thm_AlgebraicCurve_CurveModel_exists_hom_pointEquivPlace_restrict_eq
-import P2M.Util
+public import Theorems.Thm_ModularCurve_IgusaScheme_exists_algEquiv_tensor_chartAlg_chartRing
+public import Theorems.Thm_AlgebraicCurve_CurveModel_exists_hom_pointEquivPlace_restrict_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_pointEquivPlace_eq_restrictAlong_geomAut_of_comp_w
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal
@@ -127,7 +122,7 @@ theorem chartFin_baseChange (N : ℕ) [NeZero N] (ℓ : ℕ) [Fact ℓ.Prime]
     rw [e1, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Set.range_eq_univ.mpr hs1, Set.image_univ,
       Scheme.Pullback.range_snd]
     ext x
-    simp only [Set.mem_preimage, Set.mem_range]
+    simp only [Set.mem_preimage]
     constructor
     · rintro ⟨y, hy⟩; exact ⟨y, trivial, hy⟩
     · rintro ⟨y, -, hy⟩; exact ⟨y, hy⟩
@@ -183,7 +178,7 @@ theorem AlgebraicGeometry.Scheme.appIso_hom_res_app_appIso_inv_apply
   rw [CategoryTheory.comp_apply, CategoryTheory.comp_apply] at e6
   erw [← e6]
 
-  simp only [← CategoryTheory.comp_apply, ← Functor.map_comp]
+  simp only [← Functor.map_comp]
   rfl
 
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme" in
@@ -198,8 +193,8 @@ theorem AlgebraicGeometry.Scheme.map_app_eq_of_eq_comp_comp {X Y Z T : Scheme.{u
   have nat := CategoryTheory.ConcreteCategory.congr_hom ((e ≫ g).naturality (homOfLE hV).op) ((f.app W).hom t)
   simp only [CategoryTheory.comp_apply] at nat
   rw [nat]
-  simp only [Scheme.Hom.comp_app, CategoryTheory.comp_apply]
-  simp only [← CategoryTheory.comp_apply, ← Functor.map_comp]
+  simp only [CategoryTheory.comp_apply]
+  simp only [← CategoryTheory.comp_apply]
   rfl
 
 namespace GenRestr
@@ -668,7 +663,7 @@ theorem core (M M' p : ℕ) [NeZero M] [NeZero M'] [Fact p.Prime]
     simp only [Scheme.Hom.comp_apply] at e
     have hx' : πX.base ((pullback.fst (IgusaScheme.igusaTo M' p) (genPt p)).base (e₂.base x)) ∈ V₀ := by
       apply hVV₀
-      simp only [Scheme.Hom.comp_apply] at hx ⊢
+      simp only at hx ⊢
       exact hx
     rw [← e] at hx'
     exact hx'

@@ -1,9 +1,10 @@
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.GroupTheory.Index
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FinCases
+module
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace HeckeEis
 
@@ -54,7 +55,7 @@ theorem heckeConjMat_mul_alphaMat {ℓ : ℕ} {g : Matrix (Fin 2) (Fin 2) ℤ}
     simp only [Matrix.mul_apply, Fin.sum_univ_two, alphaMat_apply_zero_zero,
       alphaMat_apply_zero_one, alphaMat_apply_one_zero, alphaMat_apply_one_one,
       heckeConjMat_apply_zero_zero, heckeConjMat_apply_zero_one, heckeConjMat_apply_one_zero,
-      heckeConjMat_apply_one_one, Fin.zero_eta, Fin.mk_one, Fin.isValue, mul_zero,
+      heckeConjMat_apply_one_one, Fin.zero_eta, Fin.mk_one, mul_zero,
       one_mul, zero_mul, add_zero, zero_add] <;>
     first
       | exact Int.ediv_mul_cancel hg
@@ -82,7 +83,7 @@ theorem det_heckeConjMat {ℓ : ℕ} (hℓ : (ℓ : ℤ) ≠ 0) {g : Matrix (Fin
 
 theorem heckeConjMat_one (ℓ : ℕ) : heckeConjMat ℓ (1 : Matrix (Fin 2) (Fin 2) ℤ) = 1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [heckeConjMat]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem heckeConjMat_injective {ℓ : ℕ} (hℓ : (ℓ : ℤ) ≠ 0) {g h : Matrix (Fin 2) (Fin 2) ℤ}
     (hg : (ℓ : ℤ) ∣ g 0 1) (hh : (ℓ : ℤ) ∣ h 0 1)
@@ -141,7 +142,7 @@ theorem ker_gammaZeroRed_le_heckeUpper : (gammaZeroRed N ℓ).ker ≤ heckeUpper
   rw [mem_heckeUpper]
   have h01 : ((((γ : SL(2, ℤ)) 0 1 : ℤ) : ZMod ℓ)) = 0 := by
     have h := congrArg (fun A : SL(2, ZMod ℓ) => A 0 1) hγ
-    simpa [gammaZeroRed, Matrix.one_apply] using h
+    simpa [gammaZeroRed] using h
   exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd _ ℓ).mp h01
 
 instance instFiniteIndexHeckeUpper [NeZero ℓ] : (heckeUpper N ℓ).FiniteIndex :=

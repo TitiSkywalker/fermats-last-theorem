@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_continuous_convolution_self_eq_forall_integral_smul_isotypic
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ theorem coeffSpan_stable {K : Type*} [Monoid K] {n : ℕ} (ρ : K →* Matrix (F
       have : (fun κ => ρ (κ * t) p.1 p.2) = ∑ k, ρ t k p.2 • fun κ : K => ρ κ p.1 k := by
         funext κ
         rw [map_mul, Matrix.mul_apply]
-        simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+        simp only [Finset.sum_apply, smul_eq_mul]
         exact Finset.sum_congr rfl fun k _ => mul_comm _ _
       show (fun κ => ρ (κ * t) p.1 p.2) ∈ V
       rw [this]
@@ -147,7 +153,7 @@ theorem exists_gram_reproducer {K : Type*} [TopologicalSpace K] [CompactSpace K]
       have h0 := congrArg conj ((hgdef κ).symm.trans (congrFun hg0 κ))
       simp only [Pi.zero_apply, map_zero, map_sum, map_mul, Complex.conj_conj] at h0
       rw [Submodule.coe_sum]
-      simp only [Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h0 ⊢
+      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h0 ⊢
       exact h0
     have hli := Fintype.linearIndependent_iff.1 bV.linearIndependent (fun l => conj ((c₁ - c₂) l)) hsum
     funext l
@@ -175,7 +181,7 @@ theorem exists_gram_reproducer {K : Type*} [TopologicalSpace K] [CompactSpace K]
       rw [this, integral_finsetSum _ fun l _ => (hGint k l).const_mul _]
       simp_rw [integral_const_mul]
       have := congrFun hGd k
-      simp only [Matrix.mulVec, dotProduct] at this
+      simp only [Matrix.mulVec] at this
       refine Eq.trans ?_ this
       exact Finset.sum_congr rfl fun l _ => mul_comm _ _
     intro a ha
@@ -504,7 +510,7 @@ theorem exists_equivariant_range (c : Fin n → Fin n → ℂ) (v : H) :
   refine ⟨LinearMap.toContinuousLinearMap (avgMap μ ρ π v), fun g x => ?_, ⟨c, ?_⟩⟩
   · simp only [LinearMap.coe_toContinuousLinearMap']
     exact avgMap_mulVec μ ρ hρ π v (hπc v) g x
-  · simp only [ContinuousLinearMap.coe_coe, LinearMap.coe_toContinuousLinearMap']
+  · simp only [ContinuousLinearMap.coe_coe]
     exact (integral_coeff_smul_eq_avgMap μ ρ hρ π v (hπc v) c).symm
 
 include hρ in
@@ -602,7 +608,7 @@ theorem solution
     ext v
     obtain ⟨m, T, hT, hmem⟩ := h5c v
     obtain ⟨x, hx⟩ := LinearMap.mem_range.mp hmem
-    have hx' : T x = A v := by simpa using hx
+    have hx' : T x = A v := hx
     rw [ContinuousLinearMap.coe_comp', Function.comp_apply, ← hx', hfix m T hT x]
   ·
     intro v
@@ -613,5 +619,5 @@ theorem solution
       exact ⟨m, T, hT, hmem⟩
     · rintro ⟨m, T, hT, hmem⟩
       obtain ⟨x, hx⟩ := LinearMap.mem_range.mp hmem
-      have hx' : T x = v := by simpa using hx
+      have hx' : T x = v := hx
       rw [← hx', hfix m T hT x]

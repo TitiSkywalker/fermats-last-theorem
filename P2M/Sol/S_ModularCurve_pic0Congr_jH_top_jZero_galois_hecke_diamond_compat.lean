@@ -1,9 +1,13 @@
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_HeckeOperatorTotal
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_Pic0Congr
-import Theorems.Thm_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_HeckeOperatorTotal
+public import Definitions.Def_AlgebraicCurve_Pic0Congr
+public import Theorems.Thm_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_pic0Congr_jH_top_jZero_galois_hecke_diamond_compat
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularCurve.jqNModC_one ModularCurve.ProjectiveLine.map_mk ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg
@@ -185,9 +189,9 @@ theorem heckeBetaBar_eq_g
 
 theorem heckeAlpha_heq : HEq (heckeAlphaHBar L M ⊤ ℓ) (heckeAlphaBar L M ℓ) := by
   have hle : laurentBaseChange L (xHFunctionField M ⊤) ≤ laurentBaseChange L (xHTopFunctionFieldC ℚ M ⊤ (M * ℓ)) :=
-    fun x hx => by simpa using (heckeAlphaHBar L M ⊤ ℓ ⟨x, hx⟩).2
+    fun x hx => (heckeAlphaHBar L M ⊤ ℓ ⟨x, hx⟩).2
   have hle' : laurentBaseChange L (modularFunctionFieldFull M) ≤ laurentBaseChange L (modularFunctionFieldFull (M * ℓ)) :=
-    fun x hx => by simpa using (heckeAlphaBar L M ℓ ⟨x, hx⟩).2
+    fun x hx => (heckeAlphaBar L M ℓ ⟨x, hx⟩).2
   rw [heckeAlphaHBar_eq_g L M ℓ ⊤ hle, heckeAlphaBar_eq_g L M ℓ hle']
   exact gAlpha_heq L (field_eq M) (topField_eq M ℓ) hle hle'
 

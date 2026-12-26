@@ -1,15 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Theorems.Thm_ModularCurve_modularPolynomial_eval_jInt_jQuotVelu_eq_zero
-import Theorems.Thm_ModularCurve_exists_place_of_modularPolynomial_eval_eq_zero
-import Theorems.Thm_ModularCurve_modularPolynomial_rootMultiplicity_jQuotVelu_eq_one
-import Theorems.Thm_ModularCurve_place_eq_of_modularPolynomial_rootMultiplicity_eq_one
-import Theorems.Thm_WeierstrassCurve_veluQuotient_j_mem_of_mem
-import Theorems.Thm_WeierstrassCurve_veluQuotient_oddOrderSummingSet_discriminant_ne_zero
-import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import Theorems.Thm_ModularCurve_modularPolynomial_eval_jInt_jQuotVelu_eq_zero
+public import Theorems.Thm_ModularCurve_exists_place_of_modularPolynomial_eval_eq_zero
+public import Theorems.Thm_ModularCurve_modularPolynomial_rootMultiplicity_jQuotVelu_eq_one
+public import Theorems.Thm_ModularCurve_place_eq_of_modularPolynomial_rootMultiplicity_eq_one
+public import Theorems.Thm_WeierstrassCurve_veluQuotient_j_mem_of_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_moduliPointExists_jQuotVelu_of_mult_two
 attribute [-instance] WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] WeierstrassCurve.Affine.IsogenyEndDatum.mk.injEq WeierstrassCurve.Affine.IsogenyHomDatum.mk.sizeOf_spec WeierstrassCurve.Affine.IsogenyHomDatum.mk.injEq WeierstrassCurve.Affine.IsogenyEndDatum.mk.sizeOf_spec AlgebraicCurve.Pic0.coe_pushforwardAlongDegZero WeierstrassCurve.Affine.pointMapOfPushforward_apply WeierstrassCurve.Affine.pointClass_zero WeierstrassCurve.Affine.pic0ToPoint_pointClass WeierstrassCurve.Affine.deg_placeOfPoint WeierstrassCurve.Affine.coe_pointDivisor WeierstrassCurve.Affine.pointEquivPlace_symm_placeOfPoint WeierstrassCurve.Affine.pointEquivPlace_apply WeierstrassCurve.Affine.genusOnePic0Equiv_symm_apply WeierstrassCurve.Affine.pointDivisor_zero WeierstrassCurve.Affine.pic0ToPoint_mk WeierstrassCurve.Affine.divisorSum_single WeierstrassCurve.Affine.genusOnePic0Equiv_apply PeriodPair.weierstrassCurve_a₆ PeriodPair.weierstrassCurve_a₃ PeriodPair.weierstrassCurve_a₁ PeriodPair.ofTau_ω₂ PeriodPair.scale_ω₂ PeriodPair.ofTau_ω₁ PeriodPair.toPoint_zero PeriodPair.toPoint_of_mem PeriodPair.weierstrassCurve_a₂ PeriodPair.ofTau_lattice PeriodPair.scale_ω₁ PeriodPair.weierstrassCurve_a₄ WeierstrassCurve.Affine.ratFuncToFunctionField_algebraMap WeierstrassCurve.Affine.vcY_vcYInv WeierstrassCurve.Affine.vcXInv_vcX WeierstrassCurve.Affine.Point.vcFun_zero WeierstrassCurve.Affine.vcX_vcXInv WeierstrassCurve.Affine.vcYInv_vcY WeierstrassCurve.Affine.Point.vcInvFun_zero AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply
@@ -112,7 +115,7 @@ private lemma jquot_mem_fixedSubfield (W' : WeierstrassCurve ℚ)
     refine coordsOrZero_mem_fixedSubfield _ fun τ => ?_
     have h := Point.algEquiv_smul_zsmul τ (k : ℤ) Q
     rw [hQfix τ] at h
-    simpa [natCast_zsmul] using h
+    simpa using h
 
   have hmemK := WeierstrassCurve.veluQuotient_j_mem_of_mem (W'⁄(AlgebraicClosure ℚ))
     fixedSubfield ((W'⁄(AlgebraicClosure ℚ)).oddOrderSummingSet Q (addOrderOf Q / 2))
@@ -160,7 +163,7 @@ theorem solution
   have hΔb : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Δ ≠ 0 := by
     have h : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Δ
         = ((W.Δ : ℤ) : AlgebraicClosure ℚ) := by
-      simp [WeierstrassCurve.baseChange, WeierstrassCurve.map_Δ]
+      simp [WeierstrassCurve.baseChange]
     rw [h]
     exact_mod_cast hΔ
   have hQodd : addOrderOf Q = 2 * (addOrderOf Q / 2) + 1 := by

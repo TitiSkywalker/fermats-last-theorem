@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_exists_leftIntegral_sum_apply_mul_eq_counit
-import Theorems.Thm_HopfAlgebra_canMap_surjective_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_exists_leftIntegral_sum_apply_mul_eq_counit
+public import Theorems.Thm_HopfAlgebra_canMap_surjective_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_finite_projective_hopfKer_of_surjective
 
 set_option autoImplicit false
@@ -44,7 +49,7 @@ theorem coaction_eq_map (a : A) :
   induction Coalgebra.comul (R := R) a with
   | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
-  | tmul x y => simp [Algebra.TensorProduct.map_tmul]; rfl
+  | tmul x y => simp; rfl
 
 theorem coaction_repr {a : A} {ι : Type*} (𝓡 : Coalgebra.Repr R a ι) :
     coaction π a = ∑ i ∈ 𝓡.index, 𝓡.left i ⊗ₜ[R] π (𝓡.right i) := by
@@ -88,7 +93,7 @@ theorem T_mem_hopfKer (φ : Module.Dual R B)
     rw [← TensorProduct.tmul_sum, TensorProduct.smul_tmul]
     congr 1
     rw [← hφ (π (𝓡.right i)), ← CoalgHomClass.map_comp_comul_apply, ← (a₂ i).eq]
-    simp only [map_sum, TensorProduct.map_tmul, LinearMap.lTensor_tmul, TensorProduct.rid_tmul]
+    simp only [map_sum, LinearMap.lTensor_tmul, TensorProduct.rid_tmul]
     rfl
   rw [lhs, key, Finset.sum_congr rfl rhs, T_repr π φ 𝓡, TensorProduct.sum_tmul]
 

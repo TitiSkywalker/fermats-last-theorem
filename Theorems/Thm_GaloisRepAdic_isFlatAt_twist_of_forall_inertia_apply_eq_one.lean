@@ -1,7 +1,13 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_Twist
-import P2M.Util
-import P2M.Sol.S_GaloisRepAdic_isFlatAt_twist_of_forall_inertia_apply_eq_one
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GaloisRep_Twist
+public import P2M.Util
+public import P2M.Sol.S_GaloisRepAdic_isFlatAt_twist_of_forall_inertia_apply_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instIsScalarTowerTensorProduct_definitions
 attribute [-simp] closureCounit_apply genericFibreAlgHom_tmul tensorInclusion_closureComul coe_closureAntipode_apply tensorToGenericFibre_tmul tensorInclusion_tmul mem_flatClosure_iff
 

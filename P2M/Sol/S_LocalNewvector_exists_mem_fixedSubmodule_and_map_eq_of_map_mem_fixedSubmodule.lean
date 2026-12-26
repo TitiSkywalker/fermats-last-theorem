@@ -1,6 +1,11 @@
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Definitions.Def_RepTheory_GL2CongruenceSubgroup
-import P2M.Util
+module
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalNewvector_exists_mem_fixedSubmodule_and_map_eq_of_map_mem_fixedSubmodule
 
 set_option autoImplicit false
@@ -20,7 +25,7 @@ theorem glMap_padicInt_injective :
   apply hf
   have := congrArg (fun M => M i j) hAB
   simpa [RingHom.mapMatrix_apply, Matrix.map_apply, RingHom.toMonoidHom_eq_coe,
-    MonoidHom.coe_comp, MonoidHom.coe_coe] using this
+    MonoidHom.coe_comp] using this
 
 variable (a : ℕ)
 
@@ -54,13 +59,13 @@ theorem entry_norm_le_of_mem_ker_reductionHom (m : ℕ) (k : LocalNewvector.padi
 
   have hred : GeneralLinearGroup.map (n := Fin 2) (PadicInt.toZModPow m) (liftK1Fun q a k) = 1 := by
     have hk' : (reductionHom q a m) k = 1 := MonoidHom.mem_ker.mp hk
-    simpa [reductionHom, liftK1_apply, MonoidHom.comp_apply] using hk'
+    simpa [reductionHom, liftK1_apply] using hk'
 
   have hentry : (PadicInt.toZModPow m) ((liftK1Fun q a k : Matrix (Fin 2) (Fin 2) ℤ_[q]) i j)
       = (1 : Matrix (Fin 2) (Fin 2) (ZMod (q ^ m))) i j := by
     have h := congrArg
       (fun g : GL (Fin 2) (ZMod (q ^ m)) => (g : Matrix (Fin 2) (Fin 2) (ZMod (q ^ m))) i j) hred
-    simpa [GeneralLinearGroup.map_apply] using h
+    simpa using h
 
   have hk1 : (((k : GL (Fin 2) ℚ_[q]) : Matrix (Fin 2) (Fin 2) ℚ_[q]) - 1) i j
       = (((liftK1Fun q a k : Matrix (Fin 2) (Fin 2) ℤ_[q]) - 1) i j : ℚ_[q]) := by
@@ -88,7 +93,7 @@ theorem finiteIndex_gl2CongruenceSubgroup_subgroupOf_padicK1 (m a : ℕ) :
 
   have hkinv : k⁻¹ ∈ (reductionHom q a m).ker := (reductionHom q a m).ker.inv_mem hk
   have := entry_norm_le_of_mem_ker_reductionHom q a m k⁻¹ hkinv
-  simpa using this
+  exact this
 
 end SolCFurniture
 

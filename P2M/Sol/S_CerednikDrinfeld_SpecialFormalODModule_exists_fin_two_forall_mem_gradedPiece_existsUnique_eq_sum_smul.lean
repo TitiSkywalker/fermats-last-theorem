@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isCompl_lieZero_lieOne
-import Theorems.Thm_MvFormalGroup_CartierModule_nonempty_basis_of_finrank_eq_pow
-import Theorems.Thm_MvFormalGroup_CartierModule_map_injective_of_finite_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isCompl_lieZero_lieOne
+public import Theorems.Thm_MvFormalGroup_CartierModule_nonempty_basis_of_finrank_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_fin_two_forall_mem_gradedPiece_existsUnique_eq_sum_smul
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
@@ -134,7 +138,7 @@ theorem free_and_finite_of_isCompl :
     ext x
     simp [s, e]
   have hsurj : Function.Surjective s := fun x => ⟨(piece Φ a).subtype x, by
-    have := LinearMap.congr_fun hs x; simpa using this⟩
+    have := LinearMap.congr_fun hs x; exact this⟩
   haveI hfin : Module.Finite (𝕎 k) (piece Φ a) := Module.Finite.of_surjective s hsurj
   haveI : Module.Projective (𝕎 k) (piece Φ a) := Module.Projective.of_split _ _ hs
   exact ⟨Module.free_of_flat_of_isLocalRing, hfin⟩

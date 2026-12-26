@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isPullback_of_iSup_eq_top
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem isPullback_of_iSup_eq_top {P X Y Z : Scheme.{u}} (fst : P ⟶ X) (snd : 
   · simp only [Iso.refl_hom, Category.comp_id, ← Category.assoc]
     congr 1
     exact pullbackRestrictIsoRestrict_hom_ι fst (U i)
-  · simp only [Iso.refl_hom, Category.comp_id]
+  · simp only [Iso.refl_hom]
     rfl
   · simp only [Iso.refl_hom, Category.comp_id, Category.id_comp]
 

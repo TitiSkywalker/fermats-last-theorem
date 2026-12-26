@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_existsUnique_schemeKer_comp_fst_eq_fst_comp_of_hom
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ theorem nsmul_coe_eq {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : S
     (L.nsmul t n x).1 = x.1 ≫ L.schemeNsmul n := by
   have hid : GoodReductionJacobian.schemeHomOverComp x.1 x.2 (idPoint : SchemeHomOver f f) = x := by
     apply Subtype.ext
-    simp [GoodReductionJacobian.schemeHomOverComp]
+    simp
   have h := L.nsmul_natural f t x.1 x.2 n idPoint
   rw [hid] at h
   rw [← h]

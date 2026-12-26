@@ -1,32 +1,27 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
 
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_sum_coeff_mul_sqrt_zpow_mul_setIntegral_units_eq_coeff_of_mellin_mul_eval_eq_cpow_mul_eval
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_sum_coeff_mul_sqrt_zpow_mul_setIntegral_units_eq_coeff_of_mellin_mul_eval_eq_cpow_mul_eval
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_localLevelOne_setIntegral_units_whittaker_diagUnitGL2_eq_zero_of_le_of_torusLaurent
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -52,7 +47,7 @@ theorem diagUnitGL2_eq_diagOne (x : (p.adicCompletion ℚ)ˣ) :
   refine Units.ext ?_
   show !![(x : p.adicCompletion ℚ), 0; 0, 1] = Matrix.diagonal ![(x : p.adicCompletion ℚ), 1]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem diagOne_mul_unipotent (y : (p.adicCompletion ℚ)ˣ) (x : p.adicCompletion ℚ) :
     (diagOne y : GL (Fin 2) (p.adicCompletion ℚ)) * unipotent x = unipotent ((y : p.adicCompletion ℚ) * x) * diagOne y := by
@@ -61,7 +56,7 @@ theorem diagOne_mul_unipotent (y : (p.adicCompletion ℚ)ˣ) (x : p.adicCompleti
   show Matrix.diagonal ![(y : p.adicCompletion ℚ), 1] * !![1, x; 0, 1] =
     !![1, (y : p.adicCompletion ℚ) * x; 0, 1] * Matrix.diagonal ![(y : p.adicCompletion ℚ), 1]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem continuous_unipotent : Continuous (fun x : p.adicCompletion ℚ => (unipotent x : GL (Fin 2) (p.adicCompletion ℚ))) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
@@ -73,10 +68,10 @@ theorem continuous_unipotent : Continuous (fun x : p.adicCompletion ℚ => (unip
       intro x
       have hinv : (unipotent x : GL (Fin 2) (p.adicCompletion ℚ))⁻¹ = unipotent (-x) := by
         refine inv_eq_of_mul_eq_one_right (Units.ext ?_)
-        simp only [Units.val_mul, Units.val_one]
+        simp only [Units.val_mul]
         show !![(1 : p.adicCompletion ℚ), x; 0, 1] * !![1, -x; 0, 1] = 1
         ext i j
-        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
       rw [hinv]; rfl
     simp_rw [this]
     refine continuous_pi fun i => continuous_pi fun j => ?_
@@ -188,7 +183,7 @@ theorem exists_stab_of_mem_span (N : Ideal (𝓞 ℚ)) (hN : N ≠ ⊥) (w₂bas
       have : ((MulAut.conj h).toMonoidHom '' (AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N : Set (GL (Fin 2) (p.adicCompletion ℚ)))) =
           (Homeomorph.mulLeft h |>.trans (Homeomorph.mulRight h⁻¹)) '' (AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N : Set _) := by
         ext g
-        simp [MulAut.conj_apply, Homeomorph.mulLeft, Homeomorph.mulRight]
+        simp [MulAut.conj_apply, Homeomorph.mulLeft]
       rw [this]
       exact (Homeomorph.isOpenMap _) _ hKo
     · rintro u ⟨k, hk, rfl⟩ g
@@ -216,7 +211,7 @@ theorem continuous_diagOne : Continuous (fun a : (p.adicCompletion ℚ)ˣ => (di
         Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))) =
         (fun a : (p.adicCompletion ℚ)ˣ => Matrix.diagonal ![(a : p.adicCompletion ℚ), 1]) ∘ (fun a => a⁻¹) := by
       funext a
-      simp only [Function.comp_apply, ← map_inv]
+      simp only [Function.comp_apply]
       rfl
     rw [this]
     exact h1.comp continuous_inv

@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_NumberField_AdicCompletion_map_matrix_mulVec_pi_eq_smul_pi
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_NumberField_AdicCompletion_map_matrix_mulVec_pi_eq_smul_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_lintegral_localCentralizer_eq_mul_lintegral_prod_norm_inv_of_not_isSquare
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.TateLocal.conductorExponentAt_one LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
@@ -61,7 +66,7 @@ private theorem _root_.KcAdicTorusHaar.mem_centralizer_iff (hd : ¬ IsSquare d) 
   · intro h
     have h00 := congrFun (congrFun h 0) 0
     have h01 := congrFun (congrFun h 0) 1
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
+    simp [Matrix.mul_apply] at h00 h01
     constructor
     · have : r₀ * ((g : Matrix (Fin 2) (Fin 2) F) 1 0 - d * (g : Matrix (Fin 2) (Fin 2) F) 0 1) = 0 := by
         linear_combination h00
@@ -228,7 +233,7 @@ theorem measurable_Ninv : Measurable (Ninv d : Q → ℝ≥0∞) :=
 
 omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in
 theorem Ninv_ne_zero {q : Q} (hq : q ∈ good d) : Ninv d q ≠ 0 := by
-  simp only [Ninv, ne_eq, ENNReal.ofReal_eq_zero, not_le]
+  simp only [Ninv, ENNReal.ofReal_eq_zero, not_le]
   have : 0 < ‖(tm d q).det‖ := norm_pos_iff.2 hq
   positivity
 
@@ -251,7 +256,7 @@ omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in
 theorem tm_mul_tm (c q : Q) :
     tm d c * tm d q = tm d (c.1 * q.1 + d * c.2 * q.2, c.2 * q.1 + c.1 * q.2) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [tm, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [tm, Matrix.mul_apply] <;> ring
 
 def Ls (d : v.adicCompletion K) (c : Q) (q : Q) : Q := (c.1 * q.1 + d * c.2 * q.2, c.2 * q.1 + c.1 * q.2)
 
@@ -266,7 +271,7 @@ theorem Ls_eq (c : Q) : (Ls d c : Q → Q) =
     (MeasurableEquiv.finTwoArrow : (Fin 2 → F) ≃ᵐ Q) ∘ (fun x : Fin 2 → F => (Ms d c).mulVec x) ∘
       (MeasurableEquiv.finTwoArrow : (Fin 2 → F) ≃ᵐ Q).symm := by
   funext q
-  simp [Ls, Ms, MeasurableEquiv.finTwoArrow, dotProduct, Fin.sum_univ_two]
+  simp [Ls, Ms, MeasurableEquiv.finTwoArrow, Fin.sum_univ_two]
 
 theorem measurable_Ls (c : Q) : Measurable (Ls d c : Q → Q) :=
   ((measurable_fst.const_mul c.1).add (measurable_snd.const_mul (d * c.2))).prodMk
@@ -326,7 +331,7 @@ theorem setLIntegral_comp_mul_left (s : T) {A : Set T} (hA : MeasurableSet A) :
     rw [← det_tm, ← hs]; exact Matrix.GeneralLinearGroup.det_ne_zero _
   set cg : ℝ≥0∞ := ENNReal.ofReal ‖nf d c‖⁻¹ with hcg
   have hcg0 : cg ≠ 0 := by
-    simp only [hcg, ne_eq, ENNReal.ofReal_eq_zero, not_le]
+    simp only [hcg, ENNReal.ofReal_eq_zero, not_le]
     have : 0 < ‖nf d c‖ := norm_pos_iff.2 hnf
     positivity
   have hmap := map_Ls (d := d) μ hnf

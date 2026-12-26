@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuliT
-import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuliT_cerednikDrinfeld_uniformization_fine_eq_of_forall_frobFixed_eq
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_finset_forall_map_eq_iff_of_map_eq
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_padicValRat_nrd_eq_zero_of_mem_awayUnits
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuliT
+public import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuliT_cerednikDrinfeld_uniformization_fine_eq_of_forall_frobFixed_eq
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_finset_forall_map_eq_iff_of_map_eq
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_padicValRat_nrd_eq_zero_of_mem_awayUnits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsFineModuliT_exists_apply_ne_zero_forall_isPullback_of_cerednikDrinfeld_uniformization_fine_eq
 attribute [-instance] CerednikDrinfeld.Omega.HolRingOf.instSMulCommClass CerednikDrinfeld.Omega.holRingAction CerednikDrinfeld.Omega.holRingSMulCommClass CerednikDrinfeld.Omega.HolRingOf.instAlgebra CerednikDrinfeld.Omega.HolRingOf.instCommRing CerednikDrinfeld.Omega.HolRingOf.instMulSemiringAction CerednikDrinfeld.Omega.holRingAlgebra CerednikDrinfeld.Omega.IsometricAut.instGroup CerednikDrinfeld.Omega.pglOmegaAction CerednikDrinfeld.Mumford.AmbientSemilinearAut.instGroup CerednikDrinfeld.Mumford.invariantFieldAlgebra CerednikDrinfeld.Mumford.invariantFieldOfAlgebra
 attribute [-simp] CerednikDrinfeld.Mumford.vertexType_self CerednikDrinfeld.Mumford.mem_typePreserving_iff
@@ -193,7 +197,7 @@ theorem exists_digits [IsDomain Onr] (hcomplete : IsAdicComplete (Ideal.span {al
       · simp only [Fin.cons_zero]; exact ⟨ht, htS⟩
       · simp only [Fin.cons_succ]; exact hts i
     · rw [Fin.sum_univ_succ]
-      simp only [Fin.cons_zero, Fin.cons_succ, Fin.val_zero, pow_zero, mul_one, Fin.val_succ]
+      simp only [Fin.cons_zero, Fin.cons_succ, Fin.val_zero, mul_one, Fin.val_succ]
       have hy' : y = t + algebraMap 𝒪 Onr π * y₁ := by rw [mul_comm, hy₁]; ring
       have hsum : ∑ j : Fin e, ts j * algebraMap 𝒪 Onr π ^ ((j : ℕ) + 1) =
           algebraMap 𝒪 Onr π * ∑ j : Fin e, ts j * algebraMap 𝒪 Onr π ^ (j : ℕ) := by

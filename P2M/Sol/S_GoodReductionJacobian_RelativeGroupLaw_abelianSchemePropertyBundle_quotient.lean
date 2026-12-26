@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawFibre
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_smooth_of_geometricallyReduced_of_locallyOfFiniteType
-import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawFibre
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_smooth_of_geometricallyReduced_of_locallyOfFiniteType
+public import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_abelianSchemePropertyBundle_quotient
 attribute [-simp] GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
@@ -163,10 +168,10 @@ noncomputable abbrev pullbackMapBoth : pullback (p ≫ g) (p ≫ g) ⟶ pullback
 theorem mapDesc_comp_pullbackMapBoth :
     pullback.mapDesc p p g ≫ pullbackMapBoth p g = pullback.fst p p ≫ p ≫ pullback.diagonal g := by
   apply pullback.hom_ext
-  · simp only [pullbackMapBoth, pullback.mapDesc, Category.assoc]
+  · simp only [pullbackMapBoth, Category.assoc]
     erw [pullback.lift_fst, pullback.lift_fst_assoc]
     simp
-  · simp only [pullbackMapBoth, pullback.mapDesc, Category.assoc]
+  · simp only [pullbackMapBoth, Category.assoc]
     erw [pullback.lift_snd, pullback.lift_snd_assoc]
     simp [pullback.condition]
 
@@ -183,12 +188,12 @@ theorem range_diagonal_eq_image_range_mapDesc [Surjective p] :
     obtain ⟨x, rfl⟩ := p.surjective y
     refine ⟨(pullback.mapDesc p p g).base ((pullback.diagonal p).base x), ⟨_, rfl⟩, ?_⟩
     have h := congrArg (fun φ => φ.base x) (diagonal_comp_mapDesc_comp_pullbackMapBoth p g)
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
+    simp only [Scheme.Hom.comp_base] at h
     exact h
   · rintro ⟨w, ⟨v, rfl⟩, rfl⟩
     refine ⟨p.base ((pullback.fst p p).base v), ?_⟩
     have h := congrArg (fun φ => φ.base v) (mapDesc_comp_pullbackMapBoth p g)
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
+    simp only [TopCat.comp_app] at h
     exact h.symm
 
 p2m_open_scoped "AlgebraicGeometry.IsSeparated" in
@@ -273,7 +278,7 @@ theorem isConnected_preimage_singleton_of_comp_surjective
   have hsurj : Function.Surjective p.base := p.surjective
   have heq : g.base ⁻¹' {s} = p.base '' ((p ≫ g).base ⁻¹' {s}) := by
     ext y
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_image, Scheme.Hom.comp_base,
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, Scheme.Hom.comp_base,
       TopCat.coe_comp, Function.comp_apply]
     constructor
     · intro hy

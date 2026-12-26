@@ -1,6 +1,12 @@
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import P2M.Util
+module
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_TwistedNorm_exists_sigmaConj_diagonal_of_mem_hyperbolicCell_of_normClassMap_eq
 
 set_option autoImplicit false
@@ -65,7 +71,7 @@ variable {F L : Type*} [Field F] [Field L] [Algebra F L] [FiniteDimensional F L]
 
 theorem det_diag_ne_zero {p q : L} (hp : p ≠ 0) (hq : q ≠ 0) :
     Matrix.det !![p, 0; 0, q] ≠ 0 := by
-  simp [Matrix.det_fin_two, hp, hq]
+  simp [hp, hq]
 
 theorem thmA (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ)
     (γ : GL (Fin 2) F) (hγ : γ ∈ AutomorphicForm.hyperbolicCell F) (δ : GL (Fin 2) L)
@@ -90,7 +96,7 @@ theorem thmA (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ)
 
   have hdetN : ((N : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L).det = p * q := by
     rw [Matrix.det_eq_sign_charpoly_coeff, hcharN]
-    simp [Fintype.card_fin]
+    simp
   have hpq0 : p * q ≠ 0 := by
     rw [← hdetN]; exact (Matrix.isUnits_det_units _).ne_zero
   have hp0 : p ≠ 0 := left_ne_zero_of_mul hpq0
@@ -147,7 +153,7 @@ theorem thmA (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ)
   have h10 := congrFun (congrFun hcomm' 1) 0
   have h01 := congrFun (congrFun hcomm' 0) 1
   rw [hD] at h10 h01
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at h10 h01
+  simp [Matrix.mul_apply] at h10 h01
 
   have hqp : q - p ≠ 0 := sub_ne_zero.mpr (Ne.symm hpq)
   have hpq' : p - q ≠ 0 := sub_ne_zero.mpr hpq

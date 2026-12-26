@@ -1,12 +1,14 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_kroneckerCongruence
-import Theorems.Thm_ModularCurve_eval_kroneckerRemainder_ne_zero_of_mem_ssJSet
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_KroneckerTransport
-import Definitions.Def_ModularCurve_SupersingularModuli
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_kroneckerCongruence
+public import Theorems.Thm_ModularCurve_eval_kroneckerRemainder_ne_zero_of_mem_ssJSet
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_natCast_mul_inv_nodeCoord_mem_integers_ord_residue_eq_one_inftyChart
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.jqNModC_one ModularCurve.coe_jGeomGen ModularCurve.coe_jNGeomGen ModularCurve.coe_uniformizerMod ModularCurve.qSeriesBar_jModElt ModularCurve.qInftyPlaceMod_toValuationSubring ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub
@@ -65,7 +67,7 @@ theorem eval₂_of_kroneckerForm {S : Type*} [CommRing S] (q : ℕ) (Φ R : Poly
   subst hR
   simp only [Polynomial.eval₂_add, Polynomial.eval₂_mul, Polynomial.eval₂_sub, Polynomial.eval₂_pow,
     Polynomial.eval₂_C, Polynomial.eval₂_X, Polynomial.coe_eval₂RingHom]
-  simp only [map_natCast, eq_intCast, Int.cast_natCast]
+  simp only [map_natCast, eq_intCast]
 
 theorem aeval_ne_zero_of_ord_eq_rootMultiplicity {k Fbar : Type*} [Field k] [IsAlgClosed k] [Field Fbar]
     [Algebra k Fbar] (X : Fbar) (xpl : k → Place k Fbar)
@@ -134,7 +136,7 @@ theorem exists_kroneckerRemainder (q : ℕ) [Fact q.Prime] (data : ModularPolyno
         = (Polynomial.C Polynomial.X ^ q - Polynomial.X) * (Polynomial.C Polynomial.X - Polynomial.X ^ q) := by
       simp only [map_mul, map_sub, map_pow, reduceModBivar_X, reduceModBivar_C_X]
     rw [← hprod] at h
-    simp only [reduceModBivar, Polynomial.coe_mapRingHom, Polynomial.coeff_map, eq_intCast] at h
+    simp only [reduceModBivar, Polynomial.coe_mapRingHom, Polynomial.coeff_map] at h
     rw [← ZMod.intCast_zmod_eq_zero_iff_dvd, Polynomial.coeff_sub, Polynomial.coeff_sub, Int.cast_sub, sub_eq_zero]
     exact h
   obtain ⟨R, hR⟩ := hdvd
@@ -232,7 +234,7 @@ theorem solution
     rw [hP_eq]
     have h := map_eval₂_eval₂RingHom_intCast ((Polynomial.aeval X).toRingHom) R
       (Polynomial.X : Polynomial (IsLocalRing.ResidueField ↥A)) (Polynomial.X ^ p)
-    simpa only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, RingHom.coe_coe, map_pow,
+    simpa only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, map_pow,
       Polynomial.aeval_X] using h
   have hresP : C.residue Rint = Polynomial.aeval X P := by
     rw [haevalP, hRint]

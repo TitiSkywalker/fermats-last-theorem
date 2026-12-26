@@ -1,9 +1,13 @@
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Theorems.Thm_Ideal_ncard_primesOver_ramificationIdx_inertiaDeg_trichotomy_of_isGalois_of_finrank_prime
-import P2M.Util
+module
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_Ideal_ncard_primesOver_ramificationIdx_inertiaDeg_trichotomy_of_isGalois_of_finrank_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_nonempty_algHom_adicCompletion_of_nontrivial_extension_of_prime
 
 set_option autoImplicit false
@@ -86,5 +90,5 @@ theorem solution
     (w₁.adicCompletionSemialgHom K L) (algebraMap K (v.adicCompletion K) k)
   rw [IsDedekindDomain.HeightOneSpectrum.algebraMap_adicCompletion,
     IsDedekindDomain.HeightOneSpectrum.algebraMap_adicCompletion]
-  simp only [Function.comp_apply, Algebra.algebraMap_self, RingHom.id_apply]
+  simp only [Algebra.algebraMap_self, RingHom.id_apply]
   exact (IsDedekindDomain.HeightOneSpectrum.Extension.adicCompletionSemialgHom_coe K L w₁ (WithVal.toVal _ k)).symm

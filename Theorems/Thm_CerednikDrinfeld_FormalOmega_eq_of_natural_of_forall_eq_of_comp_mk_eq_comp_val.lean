@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneCharts
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_FormalOmega_eq_of_natural_of_forall_eq_of_comp_mk_eq_comp_val
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneCharts
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_FormalOmega_eq_of_natural_of_forall_eq_of_comp_mk_eq_comp_val
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

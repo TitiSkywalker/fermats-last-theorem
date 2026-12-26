@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
-import Theorems.Thm_AlgebraicGeometry_Scheme_fppfKummerRow_of_epi_zsmul
-import Theorems.Thm_AlgebraicGeometry_Scheme_fppfKummerRow_naturality
-import Theorems.Thm_AlgebraicGeometry_Scheme_fppfCohomology_kernel_zsmul_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
+public import Theorems.Thm_AlgebraicGeometry_Scheme_fppfKummerRow_of_epi_zsmul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_fppfKummerRow_naturality
+public import Theorems.Thm_AlgebraicGeometry_Scheme_fppfCohomology_kernel_zsmul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_shrink_fppfKummerRow_of_epi_zsmul
 
 set_option autoImplicit false
@@ -85,7 +90,7 @@ theorem solution
     · rintro ⟨y, rfl⟩
       have hy : A0 ((n • AddMonoidHom.id _) y) ∈ δ.ker := by
         rw [hker', AddMonoidHom.mem_range]
-        exact ⟨A0 y, by simp [map_zsmul]⟩
+        exact ⟨A0 y, by simp⟩
       rw [AddMonoidHom.mem_ker] at hy
       rw [hy, ← hA1s, map_zero]
   ·
@@ -150,7 +155,7 @@ theorem solution
               (fppfCohomologyMap specInt (kernel.map (n • 𝟙 G) (n • 𝟙 G) (ρ s) (ρ s) (w (ρ s))) 1 y)
           have : kernel.map (n • 𝟙 G) (n • 𝟙 G) (ρ (r * s)) (ρ (r * s)) (w (ρ (r * s))) =
               kernel.map (n • 𝟙 G) (n • 𝟙 G) (ρ s) (ρ s) (w (ρ s)) ≫ kernel.map (n • 𝟙 G) (n • 𝟙 G) (ρ r) (ρ r) (w (ρ r)) := by
-            apply equalizer.hom_ext; simp [map_mul, End.mul_def]
+            apply equalizer.hom_ext; simp [map_mul]
           rw [this]; exact fppfCohomologyMap_comp specInt _ _ 1 y
         map_zero' := by
           ext y; show fppfCohomologyMap specInt (kernel.map (n • 𝟙 G) (n • 𝟙 G) (ρ 0) (ρ 0) (w (ρ 0))) 1 y = 0
@@ -169,7 +174,7 @@ theorem solution
           have : kernel.map (n • 𝟙 G) (n • 𝟙 G) (ρ (r + s)) (ρ (r + s)) (w (ρ (r + s))) =
               kernel.map (n • 𝟙 G) (n • 𝟙 G) (ρ r) (ρ r) (w (ρ r)) + kernel.map (n • 𝟙 G) (n • 𝟙 G) (ρ s) (ρ s) (w (ρ s)) := by
             apply equalizer.hom_ext
-            simp only [kernel.map, kernel.lift_ι, Preadditive.add_comp, hadd']
+            simp only [kernel.lift_ι, Preadditive.add_comp, hadd']
             change kernel.ι (n • 𝟙 G) ≫ (@HAdd.hAdd (G ⟶ G) (G ⟶ G) (G ⟶ G) instHAdd (ρ r) (ρ s)) = _
             exact Preadditive.comp_add _ _ _ (kernel.ι (n • 𝟙 G)) (ρ r : G ⟶ G) (ρ s : G ⟶ G)
           rw [this]

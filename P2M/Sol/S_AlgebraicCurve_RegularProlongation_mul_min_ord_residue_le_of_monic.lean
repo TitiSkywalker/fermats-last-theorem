@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_mul_min_ord_residue_le_of_monic
 
 set_option autoImplicit false
@@ -74,7 +80,7 @@ theorem mul_mem_of_monic (O : ValuationSubring E) (P : E[X]) (hP : P.Monic) (s x
   have hQmonic : Q.Monic := (monic_scaleRoots_iff s).mpr hP
   have hQroot : Q.eval (s * x) = 0 := by
     have h := scaleRoots_eval₂_eq_zero (RingHom.id E) (r := x) (s := s) (p := P) hx
-    simpa using h
+    exact h
   have hsub : (↑Q.coeffs : Set E) ⊆ O.toSubring := by
     intro c hc
     obtain ⟨n, -, rfl⟩ := mem_coeffs_iff.mp (Finset.mem_coe.mp hc)

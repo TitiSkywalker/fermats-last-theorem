@@ -1,8 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_twistedCentralizer_eq_scalar_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
-import Theorems.Thm_AutomorphicForm_isUnit_of_mul_map_sigmaTensor_eq_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
-import Theorems.Thm_AutomorphicForm_det_mem_range_and_isOpen_isCompact_detUnits_twistedCentralizer_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_twistedCentralizer_eq_scalar_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
+public import Theorems.Thm_AutomorphicForm_det_mem_range_and_isOpen_isCompact_detUnits_twistedCentralizer_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isCompact_and_exists_isOpen_maximalOrder_twistedCommutant_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -147,7 +151,7 @@ theorem solution
     obtain ⟨s, hs⟩ := hDU.1 hu.unit (hF3 x hx hu)
     refine ⟨s, ?_⟩
     have := congrArg (fun u : (L ⊗[K] v.adicCompletion K)ˣ => (u : L ⊗[K] v.adicCompletion K)) hs
-    simpa [Matrix.GeneralLinearGroup.val_det_apply] using this
+    simpa using this
 
   have hNdet : ∀ x ∈ D, ∀ s : (v.adicCompletion K)ˣ, Matrix.det x = incl K L v (s : v.adicCompletion K) →
       ‖Algebra.norm (v.adicCompletion K) (Matrix.det x)‖ = ‖(s : v.adicCompletion K)‖ ^ 2 := by
@@ -264,14 +268,14 @@ theorem solution
       isOpen_lt (continuous_normDet K L v) continuous_const, ?_⟩
     rw [hO']
     ext x
-    simp only [Set.mem_inter_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_inter_iff]
     constructor
     · rintro ⟨hxD, h⟩; exact ⟨(hle_iff_lt x hxD).1 h, hxD⟩
     · rintro ⟨h, hxD⟩; exact ⟨hxD, (hle_iff_lt x hxD).2 h⟩
   ·
     intro x
     rw [hO]
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [Set.mem_iUnion]
     have hx0 : ((x : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) ≠ 0 := fun h => by
       have := Matrix.isUnits_det_units x
       rw [h, Matrix.det_zero] at this

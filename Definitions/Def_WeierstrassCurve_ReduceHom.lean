@@ -1,4 +1,10 @@
-import Definitions.Def_WeierstrassCurve_TorsionIntegral
+module
+public import Definitions.Def_WeierstrassCurve_TorsionIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -44,10 +50,10 @@ theorem residue_eq_residue_iff_sub_mem_nonunits {a b : L} (ha : a ∈ A) (hb : b
   · intro h
     have h0 : residue A (⟨a, ha⟩ - ⟨b, hb⟩) = 0 := by rw [map_sub, h, sub_self]
     have := (A.coe_mem_nonunits_iff_residue_eq_zero _).mpr h0
-    simpa using this
+    exact this
   · intro h
     have h0 : residue A (⟨a, ha⟩ - ⟨b, hb⟩) = 0 :=
-      (A.coe_mem_nonunits_iff_residue_eq_zero _).mp (by simpa using h)
+      (A.coe_mem_nonunits_iff_residue_eq_zero _).mp (h)
     rw [map_sub, sub_eq_zero] at h0
     exact h0
 

@@ -1,6 +1,12 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FLT_ModelTransfer_card_eq_of_variableChange_smul_eq
 
 open WeierstrassCurve

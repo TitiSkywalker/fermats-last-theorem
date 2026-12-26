@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_ReductionFunctor
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_exists_cuspForm_gamma_inf_gamma0_apply_mul_padicToAdelic_diagOne_eq_slash_of_mem_span_of_mem_fixedSubmodule
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_eq_zero_of_forall_apply_mul_padicToAdelic_diagOne_eq_zero_of_mem_span_of_mem_fixedSubmodule
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_apply_mul_padicToAdelic_diagOne_mul_eq_slash_inv_slash_of_component
-import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_ReductionFunctor
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_exists_cuspForm_gamma_inf_gamma0_apply_mul_padicToAdelic_diagOne_eq_slash_of_mem_span_of_mem_fixedSubmodule
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_eq_zero_of_forall_apply_mul_padicToAdelic_diagOne_eq_zero_of_mem_span_of_mem_fixedSubmodule
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_apply_mul_padicToAdelic_diagOne_mul_eq_slash_inv_slash_of_component
+public import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_exists_linearMap_components_of_fixedSubmodule_of_range_eq_span
 attribute [-simp] AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val
 
@@ -39,7 +43,7 @@ theorem mapMatrix_arch_archMat (g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)
 theorem mapMatrix_fin_archMat (g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) :
     (adeleFin R K).mapMatrix (archMat R K g) = 1 := by
   ext i j
-  simp [archMat, RingHom.mapMatrix_apply, Matrix.map_apply, adeleFin_apply]
+  simp [archMat, RingHom.mapMatrix_apply, adeleFin_apply]
 
 theorem archMat_one : archMat R K 1 = 1 :=
   matrix_eq_of_mapMatrix_arch_fin_eq R K (by rw [mapMatrix_arch_archMat, map_one])
@@ -103,7 +107,7 @@ theorem ratArchGL2_def (g : 𝔸GL) : LanglandsTunnell.ratArchGL2 g =
 theorem ratArchGL2_realToArch (M : GL (Fin 2) ℝ) : LanglandsTunnell.ratArchGL2 (realToArch M) = M := by
   rw [ratArchGL2_def, glArch_realToArch]
   ext i j
-  simp [archComponent_apply, Matrix.GeneralLinearGroup.map_apply, realToInfAdele_apply]
+  simp [archComponent_apply, realToInfAdele_apply]
 
 end Rat
 
@@ -145,7 +149,7 @@ theorem denom_toMat (τ : ℍ) : denom (toMat τ) UpperHalfPlane.I = 1 := by
 theorem toMat_smul_I (τ : ℍ) : toMat τ • UpperHalfPlane.I = τ := by
   apply UpperHalfPlane.ext
   rw [coe_smul_of_det_pos (det_toMat_pos τ)]
-  simp only [num, denom, toMat_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [num, denom, toMat_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, UpperHalfPlane.coe_I, Complex.ofReal_zero, zero_mul, Complex.ofReal_one, zero_add, div_one]
   apply Complex.ext <;> simp
 
@@ -190,13 +194,13 @@ theorem map_mapGL_padicInt (γ : SL(2, ℤ)) :
     Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := q)) (Matrix.SpecialLinearGroup.mapGL ℤ_[q] γ) =
       Matrix.SpecialLinearGroup.mapGL ℚ_[q] γ := by
   ext i j
-  simp [Matrix.GeneralLinearGroup.map_apply, Matrix.SpecialLinearGroup.mapGL]
+  simp [Matrix.GeneralLinearGroup.map_apply]
 
 theorem map_toZMod_mapGL_apply (γ : SL(2, ℤ)) (i j : Fin 2) :
     ((Matrix.GeneralLinearGroup.map (PadicInt.toZMod (p := q)) (Matrix.SpecialLinearGroup.mapGL ℤ_[q] γ) :
         GL (Fin 2) (ZMod q)) : Matrix (Fin 2) (Fin 2) (ZMod q)) i j =
       (((γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) i j : ZMod q) := by
-  simp [Matrix.GeneralLinearGroup.map_apply, Matrix.SpecialLinearGroup.mapGL]
+  simp [Matrix.GeneralLinearGroup.map_apply]
 
 theorem coe_GL_eq_mapGL (γ : SL(2, ℤ)) : ((γ : SL(2, ℤ)) : GL (Fin 2) ℝ) = Matrix.SpecialLinearGroup.mapGL ℝ γ := rfl
 
@@ -347,7 +351,7 @@ theorem isComp_one_rho_of_isComp_one (hqM' : ¬ q ∣ M') (hΦg : g.IsAdelicLift
     intro i j
     rw [hdet, mul_one, map_one, diagElem_one, one_mul, inv_one, mul_one, gl2ReductionHom_slToK0]
     have := congrArg (fun m : SL(2, ZMod q) => (m : Matrix (Fin 2) (Fin 2) (ZMod q)) i j) hγtq
-    simpa [Matrix.SpecialLinearGroup.toGL] using this
+    simpa using this
   have hF' : ∀ h : AutomorphicForm.AdelicGL2 (NumberField.RingOfIntegers ℚ) ℚ,
       NumberField.AdelicLevel.glFin (NumberField.RingOfIntegers ℚ) ℚ h = 1 →
         LanglandsTunnell.ratArchGL2 h ∈ Matrix.GLPos (Fin 2) ℝ →
@@ -447,7 +451,7 @@ theorem diagOne_mem_K0 (u : ℤ_[q]ˣ) :
   rw [LocalNewvector.mem_gl2CongruenceSubgroup_zero_iff]
   refine ⟨fun i j => ?_, fun i j => ?_⟩
   · rw [NumberField.AdelicLevel.diagOne_coe_apply]
-    fin_cases i <;> fin_cases j <;> simp [PadicInt.norm_le_one]
+    fin_cases i <;> fin_cases j <;> simp
   · rw [← map_inv, NumberField.AdelicLevel.diagOne_coe_apply]
     fin_cases i <;> fin_cases j <;> simp [PadicInt.norm_le_one]
 

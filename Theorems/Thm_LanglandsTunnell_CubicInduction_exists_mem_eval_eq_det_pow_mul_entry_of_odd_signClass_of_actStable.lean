@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_exists_mem_eval_eq_det_pow_mul_entry_of_odd_signClass_of_actStable
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_exists_mem_eval_eq_det_pow_mul_entry_of_odd_signClass_of_actStable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

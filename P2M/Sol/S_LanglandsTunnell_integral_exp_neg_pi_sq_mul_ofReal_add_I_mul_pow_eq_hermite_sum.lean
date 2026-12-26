@@ -1,7 +1,11 @@
-import Mathlib
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.MellinTransform
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_integral_exp_neg_pi_sq_mul_ofReal_add_I_mul_pow_eq_hermite_sum
 
 set_option autoImplicit false
@@ -77,7 +81,7 @@ theorem integral_gauss_mul_I_pow (k : ℕ) (c : ℂ) :
   unfold J
   rw [← integral_complex_ofReal, ← integral_const_mul]
   congr 1; funext u
-  simp only [Complex.ofReal_mul, Complex.ofReal_pow, mul_pow]
+  simp only [Complex.ofReal_mul, Complex.ofReal_pow]
   ring
 
 theorem integrable_term (k : ℕ) (c : ℂ) :
@@ -86,7 +90,7 @@ theorem integrable_term (k : ℕ) (c : ℂ) :
     (integrable_pow_gauss k).ofReal
   have h := h0.const_mul (Complex.I ^ k * c)
   refine h.congr (Filter.Eventually.of_forall fun u => ?_)
-  simp only [Complex.ofReal_mul, Complex.ofReal_pow, mul_pow]
+  simp only [Complex.ofReal_mul, Complex.ofReal_pow]
   ring
 
 theorem filter_even_range (m : ℕ) :

@@ -1,20 +1,21 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Group.Integral
-import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
-import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
-import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_le_mul_adelicHeight_rpow_of_isInducedSection
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_AdelicHeight
+public import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
+public import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
+public import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_le_mul_adelicHeight_rpow_of_isInducedSection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isInducedSection_and_continuous_weylIntertwiningIntegral_of_re_gt_half
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply LocalGL2.coe_localRepSome LocalGL2.coe_diagPi
@@ -127,7 +128,7 @@ theorem weylInv_mul_unipotent_mul_borel (b : AdelicGL2 (𝓞 F) F) (hb : b ∈ a
     borelDiagFst_apply_val, borelDiagSnd_apply_val]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hb0]
+    simp [Matrix.mul_apply, hb0]
   linear_combination (-((b : Matrix (Fin 2) (Fin 2) 𝔸) 0 1
     + (b : Matrix (Fin 2) (Fin 2) 𝔸) 1 1 * x)) * ha
 
@@ -184,7 +185,7 @@ theorem factor_eq (α : 𝔸ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : �
     rw [← hαΔ, map_mul, map_inv, Units.val_mul, Units.val_inv_eq_inv_val, Complex.ofReal_mul,
       Complex.ofReal_inv, mul_inv, inv_inv, Complex.cpow_one, Complex.cpow_neg_one]
   rw [hmod, etaFst_apply, etaSnd_apply, etaFst_apply, etaSnd_apply]
-  simp only [Units.val_mul, cpowChar_apply_val]
+  simp only [Units.val_mul]
   have e1 : (((α d : ℝˣ) : ℝ) : ℂ) ^ (s + 1 / 2) * (((α d : ℝˣ) : ℝ) : ℂ) ^ (-1 : ℂ)
       = (((α d : ℝˣ) : ℝ) : ℂ) ^ (-(-s + 1 / 2)) := by
     rw [← Complex.cpow_add _ _ hdC]; congr 1; ring
@@ -249,8 +250,8 @@ theorem main :
       refine Continuous.cpow ?_ continuous_const ?_
       · exact Complex.continuous_ofReal.comp hHc
       · intro g
-        exact Or.inl (by simpa using adelicHeight_pos g)
-    have hσ' : 1 / 2 < ((σ : ℂ)).re := by simpa [hσ] using hs
+        exact Or.inl (adelicHeight_pos g)
+    have hσ' : 1 / 2 < ((σ : ℂ)).re := by simpa using hs
     have hwn : Continuous fun x : 𝔸 => (adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 x :=
       continuous_const.mul AutomorphicForm.continuous_unipotentGL2
 

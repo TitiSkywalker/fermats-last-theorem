@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_locallyQuasiFinite_schemeNsmul_of_forall_nsmul_eq_one_imp_eq_one
 
 set_option autoImplicit false
@@ -103,7 +109,7 @@ theorem locallyQuasiFinite_schemeNsmul_of_forall_nsmul_eq_one_imp_eq_one
   have hz : (x₁ ≫ pullback.diagonal (G.schemeNsmul n)) (default : ↥(Spec (P.residueField z))) = z := by
     rw [hw]
     exact Scheme.fromSpecResidueField_apply z _
-  simpa using hz
+  exact hz
 
 end GoodReductionJacobian.RelativeGroupLaw
 

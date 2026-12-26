@@ -1,20 +1,24 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Definitions.Def_LocalRing_PrincipalUnits
-import Theorems.Thm_ExtCitation_LocalLevel_exists_normalBasis_lattice
-import Theorems.Thm_exists_mem_addSubgroup_one_add_mul_one_add_eq_one
-import Theorems.Thm_exists_units_forall_div_sub_one_mem
-import Theorems.Thm_groupCohomology_isCoboundary1_of_addEquiv_pi
-import Theorems.Thm_groupCohomology_isCoboundary2_of_addEquiv_pi
-import Theorems.Thm_groupCohomology_isMulCoboundary1_of_filtration
-import Theorems.Thm_groupCohomology_isMulCoboundary2_of_filtration
-import Theorems.Thm_groupCohomology_exists_div_mem_of_isMulCocycle1_of_presentation
-import Theorems.Thm_groupCohomology_exists_div_mem_of_isMulCocycle2_of_presentation
-import Theorems.Thm_ExtCitation_LocalLevel_algEquiv_apply_mem_Rw_iff
-import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
-import Theorems.Thm_ExtCitation_LocalLevel_exists_ramification_inertia_Rw
-import Theorems.Thm_ExtCitation_LocalLevel_index_principalUnits_Rw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Definitions.Def_LocalRing_PrincipalUnits
+public import Theorems.Thm_ExtCitation_LocalLevel_exists_normalBasis_lattice
+public import Theorems.Thm_exists_mem_addSubgroup_one_add_mul_one_add_eq_one
+public import Theorems.Thm_exists_units_forall_div_sub_one_mem
+public import Theorems.Thm_groupCohomology_isCoboundary1_of_addEquiv_pi
+public import Theorems.Thm_groupCohomology_isCoboundary2_of_addEquiv_pi
+public import Theorems.Thm_groupCohomology_isMulCoboundary1_of_filtration
+public import Theorems.Thm_groupCohomology_isMulCoboundary2_of_filtration
+public import Theorems.Thm_groupCohomology_exists_div_mem_of_isMulCocycle1_of_presentation
+public import Theorems.Thm_groupCohomology_exists_div_mem_of_isMulCocycle2_of_presentation
+public import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
+public import Theorems.Thm_ExtCitation_LocalLevel_exists_ramification_inertia_Rw
+public import Theorems.Thm_ExtCitation_LocalLevel_index_principalUnits_Rw
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_LocalLevel_exists_subgroup_units_forall_isMulCocycle
 
 set_option autoImplicit false
@@ -77,7 +81,7 @@ noncomputable def Mn (n : ℕ) : Submodule ℤ_[q] L :=
 
 omit [FiniteDimensional ℚ_[q] L] in
 theorem mem_Mn {n : ℕ} {x : L} : x ∈ Mn q L A N n ↔ ∃ a ∈ A, ((q : ℤ_[q]) ^ (N + n)) • a = x := by
-  simp only [Mn, Submodule.mem_map]; rfl
+  simp only [Mn]; rfl
 
 omit [FiniteDimensional ℚ_[q] L] in
 theorem qsmul_eq (k : ℕ) (x : L) : ((q : ℤ_[q]) ^ k) • x = (q : L) ^ k * x := by
@@ -409,7 +413,7 @@ theorem present_eq_zero_iff {n : ℕ} {u : (↥L)ˣ} (hu : u ∈ Vn q L A c N hA
     exact (mem_Mn q L A N).mpr ⟨_, hA', rfl⟩
   · intro h
     funext g
-    simp only [present, Pi.zero_apply]
+    simp only [present]
     exact present_coord_eq_zero hG hAuniq h.1 g
 
 end PresentationProps

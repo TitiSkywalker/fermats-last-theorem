@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_existsUnique_hom_apply_eq_adicEval_of_natural_of_dense_of_isNilpotent
-import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_existsUnique_hom_apply_eq_adicEval_of_natural_of_dense_of_isNilpotent
+public import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_hom_isIso_forall_apply_eq_apply_nilEval_of_isFormalModuleVia
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ theorem isAdicComplete_of_isNilpotent (J : Ideal C) (hJ : IsNilpotent J) : IsAdi
   haveI : IsHausdorff J C := ⟨fun x hx => by
     have := hx n
     rw [hn] at this
-    simpa [SModEq.zero] using this⟩
+    simpa using this⟩
   haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f n, fun m => by
     by_cases hm : m ≤ n
     · exact hf hm
@@ -65,7 +70,7 @@ theorem aeval_mem_of_coeff_zero {σ : Type} (J : Ideal C) (p : MvPolynomial σ R
   · obtain ⟨s, hs⟩ : ∃ s, d s ≠ 0 := by
       by_contra h
       push Not at h
-      exact hd0 (Finsupp.ext fun s => by simpa using h s)
+      exact hd0 (Finsupp.ext fun s => h s)
     refine Ideal.mul_mem_left _ _ ?_
     rw [Finsupp.prod, ← Finset.mul_prod_erase _ _ (Finsupp.mem_support_iff.mpr hs)]
     refine Ideal.mul_mem_right _ _ ?_

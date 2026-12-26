@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_connectedSpace_pullback_of_comp_eq_one_iff
 
 set_option autoImplicit false
@@ -86,13 +92,13 @@ theorem connectedSpace_pullback [GeometricallyConnected (i ≫ f)] [Surjective q
       _ σ
   let tN : NK ⟶ Spec (CommRingCat.of k) := pullback.snd (i ≫ f) σ ≫ σ
   have hNcond : pullback.fst (i ≫ f) σ ≫ i ≫ f = pullback.snd (i ≫ f) σ ≫ σ := by
-    simpa only [Category.assoc] using (pullback.condition (f := i ≫ f) (g := σ))
+    simpa only using (pullback.condition (f := i ≫ f) (g := σ))
   let x1 : SchemeHomOver tN f :=
     ⟨pullback.snd (i ≫ f) σ ≫ pt ≫ prG, by
-      simp only [tN, σ, Category.assoc, ← hqf]
+      simp only [tN, Category.assoc, ← hqf]
       rw [reassoc_of% hcond]⟩
   let x2 : SchemeHomOver tN f := ⟨pullback.fst (i ≫ f) σ ≫ i, by
-      simp only [tN, Category.assoc]; exact hNcond⟩
+      simp only [Category.assoc]; exact hNcond⟩
   have hx2 : NeronModelInfra.schemeHomOverComp x2 q = LQ.one tN := by
     refine (hker tN x2).mpr ⟨⟨pullback.fst (i ≫ f) σ, hNcond⟩, ?_⟩
     exact Subtype.ext rfl
@@ -111,10 +117,10 @@ theorem connectedSpace_pullback [GeometricallyConnected (i ≫ f)] [Surjective q
   have hπ : Function.Surjective π := π.surjective
   let tF : FK ⟶ Spec (CommRingCat.of k) := π ≫ prK ≫ y ≫ fQ
   let uu : SchemeHomOver tF f := ⟨π ≫ prG, by
-      simp only [tF, Category.assoc, ← hqf]
+      simp only [Category.assoc, ← hqf]
       rw [reassoc_of% hcond]⟩
   let pK : SchemeHomOver tF f := ⟨pullback.snd prK (pt ≫ prK) ≫ pt ≫ prG, by
-      simp only [tF, Category.assoc, ← hqf]
+      simp only [Category.assoc, ← hqf]
       rw [reassoc_of% hcond, ← reassoc_of% hFKcond]⟩
   have hpu : NeronModelInfra.schemeHomOverComp pK q = NeronModelInfra.schemeHomOverComp uu q := by
     apply Subtype.ext
@@ -127,11 +133,11 @@ theorem connectedSpace_pullback [GeometricallyConnected (i ≫ f)] [Surjective q
   have hn1 : n.1 ≫ i = (L.mul tF (L.inv tF pK) uu).1 := congrArg Subtype.val hn
   have hψw : n.1 ≫ i ≫ f = pullback.snd prK (pt ≫ prK) ≫ σ := by
     rw [n.2]
-    simp only [tF, σ]
+    simp only [σ]
     rw [← reassoc_of% hFKcond]
   let ψ : FK ⟶ NK := pullback.lift n.1 (pullback.snd prK (pt ≫ prK)) hψw
   have hψt : ψ ≫ tN = tF := by
-    simp only [ψ, tN, pullback.lift_snd_assoc, tF, σ]
+    simp only [ψ, tN, pullback.lift_snd_assoc, σ]
     rw [← reassoc_of% hFKcond]
   have hψθG : ψ ≫ θG = π ≫ prG := by
     have hnat := L.mul_natural tN tF ψ hψt x1 x2

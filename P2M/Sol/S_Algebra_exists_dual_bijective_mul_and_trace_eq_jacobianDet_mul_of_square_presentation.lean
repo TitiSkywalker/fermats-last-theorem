@@ -1,10 +1,14 @@
-import Mathlib
-import Theorems.Thm_MvPolynomial_exists_tmul_one_sub_one_tmul_eq_sum_mul
-import Theorems.Thm_Algebra_bijective_rTensor_dual_bezoutian_of_square_presentation
-import Theorems.Thm_Algebra_tmul_one_mul_bezoutian_eq_one_tmul_mul
-import Theorems.Thm_Algebra_lmul_bezoutian_eq_jacobianDet
-import Theorems.Thm_Algebra_trace_eq_dual_lmul_of_bijective_rTensor
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPolynomial_exists_tmul_one_sub_one_tmul_eq_sum_mul
+public import Theorems.Thm_Algebra_bijective_rTensor_dual_bezoutian_of_square_presentation
+public import Theorems.Thm_Algebra_lmul_bezoutian_eq_jacobianDet
+public import Theorems.Thm_Algebra_trace_eq_dual_lmul_of_bijective_rTensor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_dual_bijective_mul_and_trace_eq_jacobianDet_mul_of_square_presentation
 
 set_option autoImplicit false
@@ -22,20 +26,20 @@ theorem Ws47.DLB.lid_rTensor_comp_mulLeft
     intro z
     induction z using TensorProduct.induction_on with
     | zero => simp
-    | tmul x y => simp [Algebra.TensorProduct.tmul_mul_tmul]
+    | tmul x y => simp
     | add x y hx hy => simp only [map_add, mul_add, hx, hy]
   have h3 : ∀ z : A ⊗[R] A, ((1 : A) ⊗ₜ[R] s) * z = LinearMap.lTensor A (LinearMap.mulLeft R s) z := by
     intro z
     induction z using TensorProduct.induction_on with
     | zero => simp
-    | tmul x y => simp [Algebra.TensorProduct.tmul_mul_tmul]
+    | tmul x y => simp
     | add x y hx hy => simp only [map_add, mul_add, hx, hy]
   have h4 : ∀ w : R ⊗[R] A, Algebra.TensorProduct.lid R A (LinearMap.lTensor R (LinearMap.mulLeft R s) w) =
       s * Algebra.TensorProduct.lid R A w := by
     intro w
     induction w using TensorProduct.induction_on with
     | zero => simp
-    | tmul r x => simp [Algebra.TensorProduct.lid_tmul, mul_smul_comm]
+    | tmul r x => simp [mul_smul_comm]
     | add x y hx hy => simp only [map_add, mul_add, hx, hy]
 
   have h5 : LinearMap.rTensor A φ (LinearMap.lTensor A (LinearMap.mulLeft R s) Δ) =

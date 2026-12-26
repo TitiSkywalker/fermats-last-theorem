@@ -1,17 +1,20 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_AutomorphicForm_twistedCentralizer_diagUnits2_eq_map_toTensorGL_centralizer_of_normString_eq_of_isUnit_sub
-import Theorems.Thm_AutomorphicForm_exists_tensorArch_eq_and_forall_tensorPlace_eq_of_forall_not_mem_mem_semiLocalIntegralSet_and_ext
-import Theorems.Thm_AutomorphicForm_exists_diagUnits2_mem_semiLocalIntegralSet_and_normString_eq_toTensorGL_of_ramificationIdx_eq_one
-import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_twistedCentralizer_tensorPlace_preimage_semiLocalIntegralSet_eq_one
-import Theorems.Thm_AutomorphicForm_exists_isNormOf_diagUnits2_iff_mem_range_norm_of_isUnit_sub
-import Theorems.Thm_AutomorphicForm_normString_apply_eq_one_tmul_norm_apply_of_diagonal
-import Theorems.Thm_AutomorphicForm_toTensorGL_mem_semiLocalIntegralSet_iff_mem_localIntegralSet
-import Theorems.Thm_NumberField_exists_finset_forall_ramificationIdx_eq_one
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_twistedCentralizer_diagUnits2_eq_map_toTensorGL_centralizer_of_normString_eq_of_isUnit_sub
+public import Theorems.Thm_AutomorphicForm_exists_tensorArch_eq_and_forall_tensorPlace_eq_of_forall_not_mem_mem_semiLocalIntegralSet_and_ext
+public import Theorems.Thm_AutomorphicForm_exists_diagUnits2_mem_semiLocalIntegralSet_and_normString_eq_toTensorGL_of_ramificationIdx_eq_one
+public import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_twistedCentralizer_tensorPlace_preimage_semiLocalIntegralSet_eq_one
+public import Theorems.Thm_AutomorphicForm_exists_isNormOf_diagUnits2_iff_mem_range_norm_of_isUnit_sub
+public import Theorems.Thm_AutomorphicForm_toTensorGL_mem_semiLocalIntegralSet_iff_mem_localIntegralSet
+public import Theorems.Thm_NumberField_exists_finset_forall_ramificationIdx_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_twistedTorusFamily_lift_centralScalar_mul_diagUnits2_coupled_massOne_restrictedProduct
 
 set_option autoImplicit false
@@ -56,8 +59,7 @@ theorem scalar_mul_diagUnits2 (z a b : Aˣ) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Units.val_mul, diagUnits2_apply]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.scalar, LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.mul_apply,
-      Fin.sum_univ_two]
+    simp [Matrix.GeneralLinearGroup.scalar, LanglandsTunnell.CubicInduction.coe_diagUnits2, Fin.sum_univ_two]
 
 end Algebra
 
@@ -587,7 +589,7 @@ omit [NumberField L] [FiniteDimensional K L] [IsGalois K L] in
 theorem isUnit_sub_map {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (x y : Aˣ)
     (h : IsUnit ((x : A) - (y : A))) :
     IsUnit ((Units.map (f : A →* B) x : B) - (Units.map (f : A →* B) y : B)) := by
-  simpa [← map_sub] using h.map f
+  simpa using h.map f
 
 def intUnit (v : HeightOneSpectrum (𝓞 K)) (a : (AdeleRing (𝓞 K) K)ˣ)
     (ha : (((a : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) v ∈ v.adicCompletionIntegers K)

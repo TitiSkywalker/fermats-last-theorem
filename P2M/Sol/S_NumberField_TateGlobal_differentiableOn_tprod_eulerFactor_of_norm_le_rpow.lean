@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_differentiableOn_tprod_eulerFactor_of_norm_le_rpow
 
 set_option autoImplicit false
@@ -16,7 +21,7 @@ namespace Ws1
 namespace EC
 
 theorem eval_quad (u w x : ℂ) : (C 1 - C u * X + C w * X ^ 2 : ℂ[X]).eval x = 1 - u * x + w * x ^ 2 := by
-  simp [eval_add, eval_sub, eval_mul, eval_pow, eval_C, eval_X]
+  simp [eval_add, eval_sub, eval_mul, eval_pow, eval_X]
 
 theorem exists_roots (u w : ℂ) : ∃ α β : ℂ, α + β = u ∧ α * β = w ∧ ‖α‖ ≤ (‖u‖ + ‖α - β‖) / 2 ∧ ‖β‖ ≤ (‖u‖ + ‖α - β‖) / 2
     ∧ (α - β) ^ 2 = u ^ 2 - 4 * w := by

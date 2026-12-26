@@ -1,7 +1,14 @@
-import Mathlib.FieldTheory.KummerExtension
-import P2M.Util
+module
+public import Mathlib.FieldTheory.KummerExtension
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_KummerCover_finrank_eq
 set_option Elab.async false
+set_option Elab.async true
 
 open Polynomial IntermediateField
 namespace AlgebraicCurve

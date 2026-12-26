@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_exists_ringEquiv_eqLocus_tensor_trivSqZeroExt_of_flat_of_mul_maximalIdeal_eq_bot
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_exists_ringEquiv_eqLocus_tensor_trivSqZeroExt_of_flat_of_mul_maximalIdeal_eq_bot
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_isTangentOfPair_comp_of_isTangentOfPair_of_flat
 
 set_option autoImplicit false
@@ -52,7 +57,7 @@ theorem ringHom_ext_of_pairRing (hιI : LinearMap.range ι = Submodule.restrictS
       have hc : (c, c) ∈ pairRing I C := by rw [mem_pairRing]
       have e : (⟨((0 : C), c • x), (mem_pairRing_zero_iff I C _).mpr (Submodule.smul_mem _ c hx)⟩ : pairRing I C) =
           ⟨(c, c), hc⟩ * ⟨((0 : C), x), (mem_pairRing_zero_iff I C _).mpr hx⟩ :=
-        Subtype.ext (by simp [smul_eq_mul])
+        Subtype.ext (by simp)
       rw [e, ϑ.map_mul, ϑ'.map_mul, hdiag c hc, ihx]
   apply RingHom.ext
   rintro ⟨⟨a, b⟩, hab⟩

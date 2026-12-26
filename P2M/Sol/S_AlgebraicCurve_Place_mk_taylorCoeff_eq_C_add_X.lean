@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_succ_eq_taylorCoeff_taylorRem_one
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_succ_eq_taylorCoeff_taylorRem_one
+public import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_mk_taylorCoeff_eq_C_add_X
 
 set_option autoImplicit false
@@ -25,7 +30,7 @@ theorem solution
     (PowerSeries.mk fun n => taylorCoeff v (z - algebraMap K F (v.evalAt z)) n z)
       = PowerSeries.C (v.evalAt z) + PowerSeries.X := by
   set t : F := z - algebraMap K F (v.evalAt z) with htdef
-  have ht0 : t ≠ 0 := by rintro h; rw [h] at ht; simp [Place.ord_zero] at ht
+  have ht0 : t ≠ 0 := by rintro h; rw [h] at ht; simp at ht
   have h1 : taylorRem v t z 1 = 1 := by
     show (taylorRem v t z 0 - _) * t⁻¹ = 1
     rw [taylorRem_zero, ← htdef, mul_inv_cancel₀ ht0]

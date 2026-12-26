@@ -1,7 +1,13 @@
-import Definitions.Def_Gamma0Away
-import Definitions.Def_IharaAmalgamMap
-import Definitions.Def_IharaMennickeCarrier
-import P2M.Util
+module
+public import Definitions.Def_Gamma0Away
+public import Definitions.Def_IharaAmalgamMap
+public import Definitions.Def_IharaMennickeCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_normalClosure_mennickeA_eq_top
 
 namespace SolH10
@@ -80,7 +86,7 @@ theorem slToAway_mennickeB_coe :
     ((slToAway q mennickeB : SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) =
       !![0, 1; -1, 0] := by
   rw [coe_slToAway, mennickeB_coe]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem slToAway_mennickeB_inv_coe :
     (((slToAway q mennickeB)⁻¹ : SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) =
@@ -115,7 +121,7 @@ theorem mennickeU_inv_coe :
     (((mennickeU q)⁻¹ : SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) =
       !![qInv q, 0; 0, ((q : ℕ) : ZAway q)] := by
   rw [Matrix.SpecialLinearGroup.SL2_inv_expl (mennickeU q)]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [mennickeU]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem natCast_q_pow_mul_qInv_pow (k : ℕ) :
     ((q : ℕ) : ZAway q) ^ k * qInv q ^ k = 1 := by
@@ -197,7 +203,7 @@ theorem slToAway_mennickeA_pow_eq_lowerUnip (k : ℕ) :
     (slToAway q mennickeA) ^ k = lowerUnip q ((k : ℕ) : ZAway q) := by
   apply Subtype.ext
   rw [← map_pow, coe_slToAway, mennickeA_pow_coe, lowerUnip_coe]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem slToAway_mennickeA_zpow_eq_lowerUnip (a : ℤ) :
     (slToAway q mennickeA) ^ a = lowerUnip q (algebraMap ℤ (ZAway q) a) := by

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Theorems.Thm_WeierstrassProjModel_projModelStrCR_isProper
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Theorems.Thm_WeierstrassProjModel_projModelStrCR_isProper
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_existsUnique_section_comp_eq_of_isFractionRing
 
 set_option autoImplicit false
@@ -28,8 +33,8 @@ theorem solution
     { R := R₀, K := K, i₁ := s, i₂ := 𝟙 _, commSq := ⟨by rw [Category.comp_id]; exact hs⟩ }
   obtain ⟨hU⟩ := hVC S
   let l := (default : S.commSq.LiftStruct)
-  refine ⟨⟨l.l, by simpa using l.fac_right⟩, l.fac_left, ?_⟩
+  refine ⟨⟨l.l, l.fac_right⟩, l.fac_left, ?_⟩
   intro P hP
-  have : (⟨P.1, hP, by simpa using P.2⟩ : S.commSq.LiftStruct) = l := Subsingleton.elim _ _
+  have : (⟨P.1, hP, P.2⟩ : S.commSq.LiftStruct) = l := Subsingleton.elim _ _
   apply Subtype.ext
   exact congrArg CommSq.LiftStruct.l this

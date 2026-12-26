@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Tuple_succAbove_sort_comp_succAbove_eq
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem solution
       (finSuccAboveEquiv i).apply_symm_apply _
     have h2 := congrArg Subtype.val h1
     rw [finSuccAboveEquiv_apply] at h2
-    simpa [e, Equiv.subtypeEquiv, finSuccAboveEquiv_apply] using h2
+    simpa [e, finSuccAboveEquiv_apply] using h2
   have key : τ = Tuple.sort (u ∘ i.succAbove) := by
     rw [Tuple.eq_sort_iff]
     refine ⟨?_, ?_⟩

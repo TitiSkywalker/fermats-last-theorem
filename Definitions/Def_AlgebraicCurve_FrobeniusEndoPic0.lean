@@ -1,4 +1,10 @@
-import Definitions.Def_AlgebraicCurve_FrobeniusEndo
+module
+public import Definitions.Def_AlgebraicCurve_FrobeniusEndo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -59,7 +65,7 @@ theorem IsFrobeniusEndo.ramificationIndexAlong_eq (h : IsFrobeniusEndo ℓ φ)
 
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
   have hπF : (π : F) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ne_eq] using hπ.ne_zero
   obtain ⟨y, hy⟩ := h.pow_mem_range (π : F)
   have hy0 : y ≠ 0 := by
     intro h0

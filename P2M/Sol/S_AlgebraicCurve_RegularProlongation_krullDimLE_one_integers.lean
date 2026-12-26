@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_krullDimLE_one_integers
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem solution
       have h1 : ((hu.unit⁻¹ : (↥O)ˣ) : ↥O) * ⟨c • (f : F), hc⟩ = 1 := by
         have := hu.unit.inv_mul; rwa [IsUnit.unit_spec] at this
       have h2 := congrArg (fun z : ↥O => (z : F)) h1
-      simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h2
+      simp only [OneMemClass.coe_one] at h2
       have h3 : (((hu.unit⁻¹ : (↥O)ˣ) : ↥O) : F) = (c • (f : F))⁻¹ := eq_inv_of_mul_eq_one_left h2
       rw [← h3]; exact ((hu.unit⁻¹ : (↥O)ˣ) : ↥O).2
     have hcinv_eq : algebraMap L F c⁻¹ = (f : F) * (c • (f : F))⁻¹ := by

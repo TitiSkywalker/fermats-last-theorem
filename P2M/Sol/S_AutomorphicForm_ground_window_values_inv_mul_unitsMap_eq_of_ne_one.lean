@@ -1,31 +1,28 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_M4aHerbrand_ArchSemilocal
-import Theorems.Thm_AutomorphicForm_glArch_centralScalar_mul_diagUnits2
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_AutomorphicForm_coe_finComponent_glFin_centralScalar_mul_diagUnits2
-import Theorems.Thm_AutomorphicForm_isRegularSemisimple_finComponent_glFin_centralScalar_mul_diagUnits2_of_ne_one
-import Theorems.Thm_AutomorphicForm_eq_of_isOrbitalIntegral_of_isOrbitalIntegral_of_measure_preimage_localIntegralSet_eq_one
-import Theorems.Thm_AutomorphicForm_eq_of_isWeightedOrbitalIntegral_of_isWeightedOrbitalIntegral_diagonal_of_measure_preimage_localIntegralSet_eq_one
-import Theorems.Thm_AutomorphicForm_eq_inv_mul_of_isOrbitalIntegralOn_of_isOrbitalIntegralOn_smul_infiniteAdeleRing
-import Theorems.Thm_AutomorphicForm_eq_inv_mul_of_isWeightedOrbitalIntegralOn_of_isWeightedOrbitalIntegralOn_smul_infiniteAdeleRing
-import Theorems.Thm_AutomorphicForm_archWeight_centralizer_mul_and_continuous_and_aestronglyMeasurable_of_diagonal
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Theorems.Thm_AutomorphicForm_glArch_centralScalar_mul_diagUnits2
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_AutomorphicForm_coe_finComponent_glFin_centralScalar_mul_diagUnits2
+public import Theorems.Thm_AutomorphicForm_isRegularSemisimple_finComponent_glFin_centralScalar_mul_diagUnits2_of_ne_one
+public import Theorems.Thm_AutomorphicForm_eq_of_isOrbitalIntegral_of_isOrbitalIntegral_of_measure_preimage_localIntegralSet_eq_one
+public import Theorems.Thm_AutomorphicForm_eq_of_isWeightedOrbitalIntegral_of_isWeightedOrbitalIntegral_diagonal_of_measure_preimage_localIntegralSet_eq_one
+public import Theorems.Thm_AutomorphicForm_eq_inv_mul_of_isOrbitalIntegralOn_of_isOrbitalIntegralOn_smul_infiniteAdeleRing
+public import Theorems.Thm_AutomorphicForm_eq_inv_mul_of_isWeightedOrbitalIntegralOn_of_isWeightedOrbitalIntegralOn_smul_infiniteAdeleRing
+public import Theorems.Thm_AutomorphicForm_archWeight_centralizer_mul_and_continuous_and_aestronglyMeasurable_of_diagonal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ground_window_values_inv_mul_unitsMap_eq_of_ne_one
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -216,10 +213,10 @@ theorem conj_scalar_mul_diag (w : GL (Fin 2) A) (hw : (w : Matrix (Fin 2) (Fin 2
   have hsc : ∀ c : Aˣ, ((Matrix.GeneralLinearGroup.scalar (Fin 2) c : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) =
       !![(c : A), 0; 0, (c : A)] := fun c => by
     ext i j; fin_cases i <;> fin_cases j <;> rfl
-  simp only [Units.val_mul, hw, hw', hsc, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+  simp only [Units.val_mul, hw, hw', hsc]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Units.val_mul, mul_comm]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Units.val_mul]
 
 theorem weyl_mul_self (w : GL (Fin 2) A) (hw : (w : Matrix (Fin 2) (Fin 2) A) = !![0, 1; 1, 0]) : w * w = 1 := by
   apply Units.ext
@@ -243,7 +240,7 @@ theorem weight_weyl_mul {F : Type*} [NormedField F] (w : GL (Fin 2) F)
     LocalWeight.weight (w * y) = LocalWeight.weight y := by
   unfold LocalWeight.weight AdelicHeight.rowMaxNorm
   have h00 : ((w * y : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 0 0 = (y : Matrix (Fin 2) (Fin 2) F) 1 0 := by
-    simp [Units.val_mul, hw, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [hw, Matrix.mul_apply, Fin.sum_univ_two]
   have h01 : ((w * y : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 0 1 = (y : Matrix (Fin 2) (Fin 2) F) 1 1 := by
     simp [Units.val_mul, hw, Matrix.mul_apply, Fin.sum_univ_two]
   have h10 : ((w * y : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 1 0 = (y : Matrix (Fin 2) (Fin 2) F) 0 0 := by
@@ -252,7 +249,7 @@ theorem weight_weyl_mul {F : Type*} [NormedField F] (w : GL (Fin 2) F)
     simp [Units.val_mul, hw, Matrix.mul_apply, Fin.sum_univ_two]
   have hdet : ‖((w * y : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F).det‖ = ‖(y : Matrix (Fin 2) (Fin 2) F).det‖ := by
     rw [Units.val_mul, Matrix.det_mul, norm_mul, hw]
-    simp [Matrix.det_fin_two]
+    simp
   rw [h00, h01, h10, h11, hdet, mul_comm (max _ _) (max _ _)]
 
 end generic
@@ -311,7 +308,7 @@ theorem conj_mem_localIntegralSet_iff (v : HeightOneSpectrum (𝓞 K)) (w g : GL
         !![M 1 1, M 1 0; M 0 1, M 0 0] := fun M => by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct, Matrix.vecHead, Matrix.vecTail]
+      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, Matrix.vecHead, Matrix.vecTail]
   have hval : ((w * g * w⁻¹ : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) =
       !![((g : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 1, ((g : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 0; ((g : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 1, ((g : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 0] := by
     rw [Units.val_mul, Units.val_mul, hw, hwi]; exact perm _
@@ -325,27 +322,27 @@ theorem conj_mem_localIntegralSet_iff (v : HeightOneSpectrum (𝓞 K)) (w g : GL
   · rintro ⟨h1, h2⟩
     refine ⟨fun i j => ?_, fun i j => ?_⟩
     · fin_cases i <;> fin_cases j
-      · simpa using h1 1 1
-      · simpa using h1 1 0
+      · exact h1 1 1
+      · exact h1 1 0
       · simpa using h1 0 1
       · simpa using h1 0 0
     · fin_cases i <;> fin_cases j
-      · simpa using h2 1 1
-      · simpa using h2 1 0
-      · simpa using h2 0 1
-      · simpa using h2 0 0
+      · exact h2 1 1
+      · exact h2 1 0
+      · exact h2 0 1
+      · exact h2 0 0
   · rintro ⟨h1, h2⟩
     refine ⟨fun i j => ?_, fun i j => ?_⟩
     · fin_cases i <;> fin_cases j
       · simpa using h1 1 1
-      · simpa using h1 1 0
-      · simpa using h1 0 1
+      · exact h1 1 0
+      · exact h1 0 1
       · simpa using h1 0 0
     · fin_cases i <;> fin_cases j
-      · simpa using h2 1 1
-      · simpa using h2 1 0
-      · simpa using h2 0 1
-      · simpa using h2 0 0
+      · exact h2 1 1
+      · exact h2 1 0
+      · exact h2 0 1
+      · exact h2 0 0
 
 end adelic
 p2m_reactivate "P2MW.S_AutomorphicForm_ground_window_values_inv_mul_unitsMap_eq_of_ne_one.InvSymA"
@@ -384,7 +381,7 @@ theorem conjMeasure_preimage_localIntegralSet (x γ : Gv)
   rw [Measure.map_apply he hS]
   congr 1
   ext t
-  simp only [Set.mem_preimage, InvSymA.coe_conjEquiv]
+  simp only [Set.mem_preimage]
   exact InvSymB.conj_mem_localIntegralSet_iff K v x t hx
 
 theorem plain (x γ γ' : Gv) (hx : (x : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) = !![0, 1; 1, 0])
@@ -597,7 +594,7 @@ theorem arch_facts (u : Kˣ) (hu1 : (u : K) ≠ 1) (z : (AdeleRing (𝓞 K) K)ˣ
   unfold AutomorphicForm.IsRegularSemisimple
   rw [hM, Matrix.trace_fin_two, Matrix.det_fin_two]
   simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
-    Matrix.head_cons, Matrix.head_fin_const, Units.val_one, mul_one]
+    Matrix.head_fin_const, Units.val_one, mul_one]
   have : ((a : InfiniteAdeleRing K) * x + a) ^ 2 - 4 * ((a : InfiniteAdeleRing K) * x * a - 0 * 0) =
       ((a : InfiniteAdeleRing K) * ((x : InfiniteAdeleRing K) - 1)) ^ 2 := by ring
   rw [this]
@@ -787,7 +784,7 @@ theorem solution
   have hu' : ((u⁻¹ : Kˣ) : K) ≠ 1 := by
     intro h
     apply hu
-    have h1 : u⁻¹ = 1 := Units.ext (by simpa using h)
+    have h1 : u⁻¹ = 1 := Units.ext (h)
     rw [inv_eq_one] at h1
     simp [h1]
 

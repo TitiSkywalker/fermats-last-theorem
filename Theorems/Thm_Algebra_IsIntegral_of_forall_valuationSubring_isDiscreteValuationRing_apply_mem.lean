@@ -1,10 +1,13 @@
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.FiniteType
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import P2M.Util
-import P2M.Sol.S_Algebra_IsIntegral_of_forall_valuationSubring_isDiscreteValuationRing_apply_mem
+module
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import P2M.Util
+public import P2M.Sol.S_Algebra_IsIntegral_of_forall_valuationSubring_isDiscreteValuationRing_apply_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

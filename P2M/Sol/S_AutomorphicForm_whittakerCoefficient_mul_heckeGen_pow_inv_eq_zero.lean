@@ -1,14 +1,18 @@
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_LocalLanglands_HeckeCosetSystem
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_whittakerCoefficient_mul_heckeGen_pow_inv_eq_zero
 
@@ -75,8 +79,7 @@ theorem archM_unipotentGL2_adeleSingleAt (y : v.adicCompletion F) :
     (AdelicLevel.adeleArch (𝓞 F) F).mapMatrix (unipotentGL2 (NumberField.StandardAddChar.adeleSingleAt F v y) :
       Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) = 1 := by
   ext i j : 1
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply, unipotentGL2_coe,
-    NumberField.StandardAddChar.adeleSingleAt_apply]
+  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply, unipotentGL2_coe]
   fin_cases i <;> fin_cases j <;> (try simp) <;> rfl
 
 theorem finM_unipotentGL2_adeleSingleAt_self (y : v.adicCompletion F) :
@@ -84,7 +87,7 @@ theorem finM_unipotentGL2_adeleSingleAt_self (y : v.adicCompletion F) :
       (unipotentGL2 (NumberField.StandardAddChar.adeleSingleAt F v y) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F))) = !![1, y; 0, 1] := by
   ext i j : 1
   simp only [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
-    unipotentGL2_coe, NumberField.StandardAddChar.adeleSingleAt_apply]
+    NumberField.StandardAddChar.adeleSingleAt_apply]
   fin_cases i <;> fin_cases j <;> (try simp [NumberField.StandardAddChar.finAdeleSingleAt_apply_self]) <;> rfl
 
 theorem finM_unipotentGL2_adeleSingleAt_of_ne (y : v.adicCompletion F) {w : HeightOneSpectrum (𝓞 F)} (hw : w ≠ v) :
@@ -92,7 +95,7 @@ theorem finM_unipotentGL2_adeleSingleAt_of_ne (y : v.adicCompletion F) {w : Heig
       (unipotentGL2 (NumberField.StandardAddChar.adeleSingleAt F v y) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F))) = 1 := by
   ext i j : 1
   simp only [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
-    unipotentGL2_coe, NumberField.StandardAddChar.adeleSingleAt_apply]
+    NumberField.StandardAddChar.adeleSingleAt_apply]
   fin_cases i <;> fin_cases j <;> (try simp [NumberField.StandardAddChar.finAdeleSingleAt_apply_of_ne F v y hw]) <;> rfl
 
 theorem heckeGenAt_mul_unipotentInt (t : (v.adicCompletion F)ˣ) (u : v.adicCompletionIntegers F) :
@@ -109,7 +112,7 @@ theorem heckeGenAt_mul_unipotentInt (t : (v.adicCompletion F)ˣ) (u : v.adicComp
     · subst hw
       rw [finM_heckeGenAt_self, finM_finEmbed_localEmbed_self, finM_unipotentGL2_adeleSingleAt_self, coe_unipotentInt]
       ext i j : 1
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
     · rw [finM_heckeGenAt_of_ne F v t hw, finM_finEmbed_localEmbed_of_ne F v _ hw,
         finM_unipotentGL2_adeleSingleAt_of_ne F v _ hw]
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_Point_some_add_some_eq_neg_some_of_pow_three_eq_one
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
@@ -36,5 +42,5 @@ theorem solution
     simp only [Affine.addX]
     linear_combination -x * hsum
   · rw [slope_of_X_ne hxne, sub_self, zero_div]
-    simp only [Affine.addY, Affine.negY, Affine.negAddY, Affine.addX]
+    simp only [Affine.addY, Affine.negY, Affine.negAddY]
     ring

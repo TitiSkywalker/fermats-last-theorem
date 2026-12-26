@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
-import Theorems.Thm_Algebra_ringKrullDim_eq_toENat_trdeg_of_finiteType
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
+public import Theorems.Thm_Algebra_ringKrullDim_eq_toENat_trdeg_of_finiteType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_exists_valuationSubring_valuation_lt_one_iff_mem_of_finiteType
 
 set_option autoImplicit false
@@ -264,7 +269,7 @@ theorem main (p : Ideal A) [hp : p.IsPrime] (hp0 : p ≠ ⊥) :
   have hdimBQ : ringKrullDim (B ⧸ Q) = (d : WithBot ℕ∞) := by
     have h := Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType k Q
     rw [hdimB, hQht] at h
-    exact eq_of_one_add_eq_natCast_succ (by simpa using h)
+    exact eq_of_one_add_eq_natCast_succ (h)
   haveI : IsDomain (B ⧸ Q) := Ideal.Quotient.isDomain Q
   obtain ⟨x, hx⟩ := exists_algebraicIndependent_of_ringKrullDim_eq k (B ⧸ Q) hdimBQ
   let g : Fin d → B := fun i => (Ideal.Quotient.mk_surjective (x i)).choose

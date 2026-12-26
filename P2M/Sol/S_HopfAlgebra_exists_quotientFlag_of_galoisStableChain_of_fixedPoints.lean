@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_quotientFlag_of_galoisStableChain_of_fixedPoints
 
 open scoped TensorProduct
@@ -36,7 +42,7 @@ theorem lift_antipode_id_apply (z : A ⊗[R] A) :
   induction z using TensorProduct.induction_on with
   | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
-  | tmul x y => simp [antipodeAlgHom_apply]
+  | tmul x y => simp
 
 theorem lift_id_antipode_apply (z : A ⊗[R] A) :
     (Algebra.TensorProduct.lift (AlgHom.id R A) (antipodeAlgHom R A)
@@ -45,7 +51,7 @@ theorem lift_id_antipode_apply (z : A ⊗[R] A) :
   induction z using TensorProduct.induction_on with
   | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
-  | tmul x y => simp [antipodeAlgHom_apply]
+  | tmul x y => simp
 
 theorem lift_antipode_id_comp_comulAlgHom :
     (Algebra.TensorProduct.lift (antipodeAlgHom R A) (AlgHom.id R A)
@@ -63,7 +69,7 @@ theorem lift_id_antipode_comp_comulAlgHom :
   refine AlgHom.ext fun x => ?_
   rw [AlgHom.comp_apply, lift_id_antipode_apply, Bialgebra.comulAlgHom_apply,
     HopfAlgebra.mul_antipode_lTensor_comul_apply]
-  simp [Algebra.ofId_apply]
+  simp
 
 variable (R) in
 
@@ -428,7 +434,7 @@ theorem descent_indep (hfp : FixedPointsInFrac K L R) {S ι : Type} [Fintype ι]
         · intro s
           obtain ⟨t, ht⟩ := hy σ hσ s
           simp only [hd, sub_mul, Finset.sum_sub_distrib, hc'rel s, sub_zero]
-          calc ∑ i, σ (c' i) * y i s = ∑ i, σ (c' i * y i t) := by simp [ht, map_mul]
+          calc ∑ i, σ (c' i) * y i s = ∑ i, σ (c' i * y i t) := by simp [ht]
             _ = σ (∑ i, c' i * y i t) := by rw [map_sum]
             _ = 0 := by rw [hc'rel t, map_zero]
       intro i
@@ -502,10 +508,10 @@ theorem tensor_test
   haveI : Module.Free R Q₀ := Module.free_of_finite_type_torsion_free'
   let b := Module.Free.chooseBasis R Q₀
   have hmem : ∀ x ∈ F, x.2 ∈ Q₀ := fun x hx =>
-    Submodule.subset_span (by simpa using Finset.mem_image_of_mem Prod.snd hx)
+    Submodule.subset_span (Finset.mem_image_of_mem Prod.snd hx)
   let w₀ : P ⊗[R] Q₀ := ∑ x ∈ F.attach, x.1.1 ⊗ₜ[R] (⟨x.1.2, hmem x.1 x.2⟩ : Q₀)
   have hw₀ : (Q₀.subtype).lTensor P w₀ = ∑ x ∈ F, x.1 ⊗ₜ[R] x.2 := by
-    simp only [w₀, map_sum, LinearMap.lTensor_tmul, Submodule.subtype_apply]
+    simp only [w₀, map_sum, Submodule.subtype_apply]
     exact Finset.sum_attach F (fun x => x.1 ⊗ₜ[R] x.2)
   have hli : LinearIndependent R (fun j => (b j : Q)) :=
     b.linearIndependent.map' Q₀.subtype (Submodule.ker_subtype _)
@@ -517,7 +523,7 @@ theorem tensor_test
     intro s
     have h := hw k s
     rw [← hw₀, ← sum_tcoeff_tmul b w₀, map_sum, map_sum] at h
-    simpa [LinearMap.lTensor_tmul, TensorProduct.lift.tmul] using h
+    simpa [TensorProduct.lift.tmul] using h
   rw [← hw₀, ← sum_tcoeff_tmul b w₀]
   simp [hcoef]
 
@@ -572,8 +578,8 @@ theorem PhiL_surjective {S : Type} [Fintype S] (g : S → (Q →ₐ[R] L))
   have hexp : ∀ v : S → L, lam v = ∑ s, v s * lam (Pi.single s 1) := by
     intro v
     conv_lhs => rw [show v = ∑ s, v s • (Pi.single s (1 : L) : S → L) from by
-      ext i; simp [Finset.sum_apply, Pi.single_apply]]
-    simp [map_sum, map_smul, smul_eq_mul]
+      ext i; simp [Pi.single_apply]]
+    simp [map_smul, smul_eq_mul]
   have hinj : Function.Injective fun s => (g s : Q →* L) := by
     intro s t hst
     apply hg
@@ -581,7 +587,7 @@ theorem PhiL_surjective {S : Type} [Fintype S] (g : S → (Q →ₐ[R] L))
   have hind := (linearIndependent_monoidHom Q L).comp _ hinj
   have hrel : ∑ s, lam (Pi.single s 1) • (fun q => g s q : Q → L) = 0 := by
     ext q
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
+    simp only [Finset.sum_apply, smul_eq_mul, Pi.zero_apply]
     rw [← hvan q, hexp]
     simp [mul_comm]
   have hcoef := Fintype.linearIndependent_iff.mp hind (fun s => lam (Pi.single s 1)) hrel
@@ -774,7 +780,7 @@ theorem lift_pfam_map (S : Set (H →ₐ[R] L)) (k g : S) (z : H ⊗[R] H) :
   induction z using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | tmul a b =>
-    simp only [Algebra.TensorProduct.map_tmul, TensorProduct.lift.tmul, LinearMap.compl₁₂_apply,
+    simp only [TensorProduct.lift.tmul, LinearMap.compl₁₂_apply,
       Algebra.TensorProduct.lift_tmul]
     rfl
   | add x y hx hy => simp only [map_add, hx, hy]

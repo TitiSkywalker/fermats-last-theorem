@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_inf_toSubring_of_ne_top
 
 set_option autoImplicit false
@@ -25,7 +30,7 @@ theorem solution
       intro q
       have : (algebraMap ℚ ↥K q : ↥K) ∈ O' := htop ▸ ValuationSubring.mem_top _
       rw [hmemO'] at this
-      simpa [← IsScalarTower.algebraMap_apply] using this
+      simpa using this
 
     let S : Subring (AlgebraicClosure ℚ) := O.valuation.integer
     have hS : ∀ x, x ∈ S ↔ x ∈ O := fun x => by

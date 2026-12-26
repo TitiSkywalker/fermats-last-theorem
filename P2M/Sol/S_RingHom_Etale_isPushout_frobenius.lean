@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingHom_Etale_isPushout_frobenius
 
 set_option autoImplicit false
@@ -160,7 +166,7 @@ theorem bijective_algebraMap_of_frobenius_factor
     (Algebra.FormallySmooth.iff_of_surjective hsurj).mp inferInstance
   have hfg : I.FG := by
     have := Algebra.FinitePresentation.ker_fG_of_surjective (IsScalarTower.toAlgHom A P B) hsurj
-    simpa using this
+    exact this
   have hnil : I ≤ Ideal.jacobson ⊥ := by
     intro x hx
     apply Ideal.radical_le_jacobson
@@ -241,7 +247,7 @@ theorem isPushout_frobenius_of_etale
       refine IsScalarTower.of_algebraMap_eq' ?_
       change φ = Φ.hom.comp (pushout.inl f g).hom
       have := congr($(hinlΦ).hom)
-      simpa using this.symm
+      exact this.symm
     haveI : Algebra.Etale A B := hφ
     haveI : Algebra.Etale A ↥(pushout f g) := by
       have hst : (RingHom.toMorphismProperty @RingHom.Etale).IsStableUnderCobaseChange :=

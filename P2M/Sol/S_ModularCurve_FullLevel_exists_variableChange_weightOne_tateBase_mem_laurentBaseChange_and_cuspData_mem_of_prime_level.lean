@@ -1,25 +1,26 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_TateFormal
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_exists_mem_laurentBaseChange_coeffMap_mul_qExpansion_eq_of_forall_coeff_mem_range
-import Theorems.Thm_ModularCurve_exists_modularForm_qExpansion_coeff_eq_coeff_slotSubst_tateUnivX
-import Theorems.Thm_ModularCurve_exists_modularForm_qExpansion_coeff_eq_coeff_tateToricPoint
-import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
-import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
-import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
-import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
-import Theorems.Thm_ModularCurve_qExpansion_E6_eq_map_mk
-import Theorems.Thm_ModularCurve_toricPoint_add_nonToricPoint_of_charZero
-import Theorems.Thm_ModularCurve_toricPoint_add_toricPoint_tateBase_of_charZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_exists_mem_laurentBaseChange_coeffMap_mul_qExpansion_eq_of_forall_coeff_mem_range
+public import Theorems.Thm_ModularCurve_exists_modularForm_qExpansion_coeff_eq_coeff_slotSubst_tateUnivX
+public import Theorems.Thm_ModularCurve_exists_modularForm_qExpansion_coeff_eq_coeff_tateToricPoint
+public import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
+public import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
+public import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
+public import Theorems.Thm_ModularCurve_qExpansion_E6_eq_map_mk
+public import Theorems.Thm_ModularCurve_toricPoint_add_nonToricPoint_of_charZero
+public import Theorems.Thm_ModularCurve_toricPoint_add_toricPoint_tateBase_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_variableChange_weightOne_tateBase_mem_laurentBaseChange_and_cuspData_mem_of_prime_level
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] TateCurve.tateTorsionPoint_zero_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero
@@ -63,7 +64,7 @@ theorem entries_of_mem {γ : SL(2, ℤ)} (hγ : γ ∈ Γsl N M') :
   rw [ModularCurve.FullLevel.mem_levelH_iff] at hH
   have h := congrArg (fun u : (ZMod N)ˣ => (u : ZMod N)) hH
   simp only [ZMod.unitsMap, Units.coe_map, MonoidHom.coe_coe, CohCarrier.val_gamma0Units,
-    Gamma0Map, MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one] at h
+    Gamma0Map, MonoidHom.coe_mk, OneHom.coe_mk] at h
   rwa [ZMod.castHom_apply, ZMod.cast_intCast (ModularCurve.FullLevel.dvd_sq_mul N M')] at h
 
 theorem Γsl_le_levelGroup : Γsl N M' ≤ Gamma1 N ⊓ Gamma0 (N ^ 2) := by
@@ -409,7 +410,7 @@ theorem eisenstein6_eq : eisenstein6 = 1 - 72 * tateA4 + 864 * tateA6 := by
   simp only [eisenstein6, PowerSeries.coeff_mk]
   by_cases hn : n = 0
   · subst hn; simp
-  · simp only [hn, ↓reduceIte, mul_neg, zero_sub, Finset.mul_sum, ← Finset.sum_neg_distrib,
+  · simp only [hn, ↓reduceIte, zero_sub, Finset.mul_sum, ← Finset.sum_neg_distrib,
       ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun d _ => ?_
     linear_combination (72 : ℤ) * twelve_mul_tateB d
@@ -560,7 +561,7 @@ theorem exists_add_eq (v : Fin 2 → ZMod N) (hv : v ≠ 0)
         have hdvd := (hξ.pow_eq_one_iff_dvd _).mp h
         rw [← ZMod.natCast_zmod_val (v 0 + 1), (ZMod.natCast_eq_zero_iff _ _).mpr hdvd]
       obtain ⟨hcdns, hsum'⟩ := hmul h1'
-      refine ⟨![v 0 + 1, 0], ne_zero_of_apply_ne (i := 0) (by simpa using hsum), ?_⟩
+      refine ⟨![v 0 + 1, 0], ne_zero_of_apply_ne (i := 0) (hsum), ?_⟩
       rw [hPv, hP0, hsum']
       symm
       refine Pt_eq_of_eq hξ _ ?_ hcdns
@@ -572,7 +573,7 @@ theorem exists_add_eq (v : Fin 2 → ZMod N) (hv : v ≠ 0)
       (ξ ^ (v 0).val) (v 1).val hξ1 hb0 (ZMod.val_lt _)
     have hPv : Pt hξ v hv = .some _ _ hdns := Pt_eq_of_eq hξ hv (cuspPoint_of_ne_zero _ h1) hdns
     have hP0 : Pt hξ (w₀ N) (w₀_ne_zero N) = .some _ _ hcns := Pt_eq_of_eq hξ _ (cuspPoint_w₀ N ξ) hcns
-    refine ⟨![v 0 + 1, v 1], ne_zero_of_apply_ne (i := 1) (by simpa using h1), ?_⟩
+    refine ⟨![v 0 + 1, v 1], ne_zero_of_apply_ne (i := 1) (h1), ?_⟩
     rw [hPv, hP0, add_comm, hsum]
     symm
     refine Pt_eq_of_eq hξ _ ?_ hcdns
@@ -686,7 +687,7 @@ theorem coeff_toricY_self (c : Lˣ) :
   have hN0 : N ≠ 0 := NeZero.ne N
   simp only [toricY, PowerSeries.coeff_mk, hN0, ↓reduceIte, dvd_rfl, sum_divisors_ite_dvd_eq,
     Nat.div_self (Nat.pos_of_ne_zero hN0), Nat.divisors_one, Finset.sum_singleton, Nat.cast_one, pow_one,
-    Nat.choose_succ_self, Nat.choose_self, Nat.cast_zero, zero_mul, one_mul, zero_sub]
+    Nat.choose_succ_self, Nat.choose_self, Nat.cast_zero, one_mul, zero_sub]
   ring
 
 theorem coeff_C_natCast_of_ne_zero (a : L) : (HahnSeries.C a : LaurentSeries L).coeff (N : ℤ) = 0 := by

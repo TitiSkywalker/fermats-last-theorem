@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_AdelicHaar
+public import Theorems.Thm_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_natCard_adicCompletionIntegers_quotient_span_singleton_mul_norm_eq_one
 
 set_option autoImplicit false

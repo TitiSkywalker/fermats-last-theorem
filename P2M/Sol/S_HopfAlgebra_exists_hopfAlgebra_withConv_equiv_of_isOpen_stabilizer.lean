@@ -1,12 +1,14 @@
-import Mathlib.FieldTheory.KrullTopology
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.Convolution
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.RingTheory.TensorProduct.Maps
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.Algebra.Algebra.Pi
-import P2M.Util
+module
+public import Mathlib.FieldTheory.KrullTopology
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.Convolution
+public import Mathlib.FieldTheory.Galois.Infinite
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_hopfAlgebra_withConv_equiv_of_isOpen_stabilizer
 
 set_option autoImplicit false
@@ -215,7 +217,7 @@ private theorem sum_orbitExtend_one [Finite X] :
     · have hq : ¬ (Quotient.mk'' y : MulAction.orbitRel.Quotient (L ≃ₐ[F] L) X) = q := fun h =>
         hy (horb ▸ MulAction.orbitRel.Quotient.mem_orbit.mpr h)
       rw [orbitExtendFun_of_notMem F L _ 1 hy, if_neg hq]
-  simp only [hterm, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [hterm, Finset.sum_ite_eq, Finset.mem_univ]
   rfl
 
 end orbitExtend
@@ -376,7 +378,7 @@ private theorem evalPt_bijective (X : Type) [MulAction (L ≃ₐ[F] L) X] [Finit
           rw [← map_mul]
           congr 1
           apply Subtype.ext
-          simp only [coe_orbitExtend, MulMemClass.coe_mul]
+          simp only [coe_orbitExtend]
           exact orbitExtendFun_mul F L x₀ a b (hKfix a) (hKfix b)
         map_zero' := by
           show φ (orbitExtend F L x₀ ((0 : K) : L) (hKfix 0)) = 0
@@ -391,7 +393,7 @@ private theorem evalPt_bijective (X : Type) [MulAction (L ≃ₐ[F] L) X] [Finit
           rw [← map_add]
           congr 1
           apply Subtype.ext
-          simp only [coe_orbitExtend, AddMemClass.coe_add]
+          simp only [coe_orbitExtend]
           exact orbitExtendFun_add F L x₀ a b (hKfix a) (hKfix b)
         commutes' := fun c => by
           show φ (orbitExtend F L x₀ ((algebraMap F K c : K) : L) (hKfix _)) = algebraMap F L c
@@ -539,8 +541,7 @@ private theorem prodMap_injective (X Y : Type) [MulAction (L ≃ₐ[F] L) X] [Mu
     have key : ∀ x : X, ∑ j ∈ Finset.univ, (g j : Y → L) y * (b j : X → L) x = 0 := by
       intro x
       have h := congrFun (congrArg (fun u : eqvFun F L (X × Y) => (u : X × Y → L)) ht) (x, y)
-      simp only [map_sum, AddSubmonoidClass.coe_finsetSum, Finset.sum_apply, coe_prodMap_tmul,
-        ZeroMemClass.coe_zero, Pi.zero_apply] at h
+      simp only [map_sum, AddSubmonoidClass.coe_finsetSum, Finset.sum_apply, ZeroMemClass.coe_zero, Pi.zero_apply] at h
       rw [← h]
       exact Finset.sum_congr rfl fun j _ => mul_comm _ _
     exact artin F L b.linearIndependent Finset.univ _ key i (Finset.mem_univ i)
@@ -675,14 +676,14 @@ private noncomputable def chi (x y : N) : Carrier F L N ⊗[F] Carrier F L N →
 omit [IsGalois F L] in
 @[scoped simp] private theorem chi_tmul (x y : N) (f g : Carrier F L N) :
     chi F L N x y (f ⊗ₜ g) = (f : N → L) x * (g : N → L) y := by
-  simp [chi, Algebra.TensorProduct.lift_tmul]
+  simp [chi]
 
 omit [IsGalois F L] in
 private theorem chi_eq_ev_comp_pm (x y : N) :
     chi F L N x y = (ev F L (x, y)).comp (pm F L N N) := by
   apply Algebra.TensorProduct.ext'
   intro f g
-  simp [chi_tmul, coe_pm_tmul]
+  simp [chi_tmul]
 
 private theorem ext_of_chi (hN : ∀ x : N, IsOpen (MulAction.stabilizer (L ≃ₐ[F] L) x : Set (L ≃ₐ[F] L)))
     [Finite N] {t₁ t₂ : Carrier F L N ⊗[F] Carrier F L N}
@@ -722,7 +723,7 @@ private noncomputable def counitAlg : Carrier F L N →ₐ[F] F where
 
 private theorem ofId_comp_counitAlg : (Algebra.ofId F L).comp (counitAlg F L N) = ev F L (0 : N) := by
   ext f
-  simp [counitAlg, Algebra.ofId_apply, algebraMap_counitFun]
+  simp [Algebra.ofId_apply, algebraMap_counitFun]
 
 section withN
 variable (hN : ∀ x : N, IsOpen (MulAction.stabilizer (L ≃ₐ[F] L) x : Set (L ≃ₐ[F] L))) [Finite N]
@@ -773,8 +774,7 @@ private theorem chi3_eq (x y z : N) :
   induction t using TensorProduct.induction_on with
   | zero => simp [Carrier.zero_apply]
   | tmul b c =>
-      simp [chi3, E3, Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.congr_apply,
-        Algebra.TensorProduct.map_tmul, coe_pm_tmul, chi_tmul]
+      simp [chi3, E3, Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.map_tmul, coe_pm_tmul, chi_tmul]
   | add s t hs ht => simp only [TensorProduct.tmul_add, map_add, hs, ht]
 
 private theorem algHom_ext_chi3 {B : Type} [Semiring B] [Algebra F B]
@@ -813,7 +813,7 @@ private theorem coassoc_alg :
       induction t using TensorProduct.induction_on with
       | zero => simp
       | tmul a b =>
-          simp [chi3, Algebra.TensorProduct.assoc_tmul, Algebra.TensorProduct.lift_tmul, chi_tmul,
+          simp [chi3, Algebra.TensorProduct.lift_tmul, chi_tmul,
             mul_assoc]
       | add s t hs ht => simp only [TensorProduct.add_tmul, map_add, hs, ht]
 
@@ -823,7 +823,7 @@ private theorem coassoc_alg :
         chi F L N (x + y) z := by
       apply Algebra.TensorProduct.ext'
       intro a b
-      simp [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.lift_tmul, chi_comulAlg, chi_tmul]
+      simp [Algebra.TensorProduct.lift_tmul, chi_comulAlg, chi_tmul]
     calc (chi3 F L N x y z).comp
           ((Algebra.TensorProduct.assoc F F F (Carrier F L N) (Carrier F L N) (Carrier F L N)).toAlgHom.comp
             ((Algebra.TensorProduct.map (comulAlg F L N hN) (.id F (Carrier F L N))).comp
@@ -841,8 +841,7 @@ private theorem coassoc_alg :
         (Algebra.TensorProduct.map (.id F (Carrier F L N)) (comulAlg F L N hN)) = chi F L N x (y + z) := by
       apply Algebra.TensorProduct.ext'
       intro a b
-      simp [chi3, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.lift_tmul, chi_comulAlg,
-        chi_tmul]
+      simp [chi3, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.lift_tmul, chi_comulAlg]
     rw [← AlgHom.comp_assoc, h1, chi_comp_comulAlg]
   rw [lhs, rhs, add_assoc]
 
@@ -858,7 +857,7 @@ private theorem psiL_eq (x : N) :
   apply Algebra.TensorProduct.ext'
   intro c a
   simp [psiL, Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.lid_tmul, Algebra.ofId_apply,
-    Algebra.smul_def, Carrier.mul_apply, Carrier.algebraMap_apply]
+    Algebra.smul_def, Carrier.algebraMap_apply]
 
 omit hN [IsGalois F L] [Finite N] in
 private theorem psiR_eq (x : N) :
@@ -866,7 +865,7 @@ private theorem psiR_eq (x : N) :
   apply Algebra.TensorProduct.ext'
   intro a c
   simp [psiR, Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.rid_tmul, Algebra.ofId_apply,
-    Algebra.smul_def, mul_comm, Carrier.mul_apply, Carrier.algebraMap_apply]
+    Algebra.smul_def, mul_comm, Carrier.mul_apply]
 
 omit hN [IsGalois F L] [Finite N] in
 
@@ -905,7 +904,7 @@ private theorem rTensor_alg :
     apply Algebra.TensorProduct.ext'
     intro a b
     simp [psiL, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.lift_tmul, chi_tmul, Algebra.ofId_apply,
-      counitAlg, algebraMap_counitFun]
+      algebraMap_counitFun]
   have h2 : (psiL F L N x).comp ((Algebra.TensorProduct.lid F (Carrier F L N)).symm :
       Carrier F L N →ₐ[F] F ⊗[F] Carrier F L N) = ev F L x := by
     rw [psiL_eq, AlgHom.comp_assoc]
@@ -923,7 +922,7 @@ private theorem lTensor_alg :
     apply Algebra.TensorProduct.ext'
     intro a b
     simp [psiR, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.lift_tmul, chi_tmul, Algebra.ofId_apply,
-      counitAlg, algebraMap_counitFun]
+      algebraMap_counitFun]
   have h2 : (psiR F L N x).comp ((Algebra.TensorProduct.rid F F (Carrier F L N)).symm :
       Carrier F L N →ₐ[F] Carrier F L N ⊗[F] F) = ev F L x := by
     rw [psiR_eq, AlgHom.comp_assoc]
@@ -944,7 +943,7 @@ private theorem ev_comp_mul' (x : N) :
     (ev F L x).toLinearMap ∘ₗ LinearMap.mul' F (Carrier F L N) = (chi F L N x x).toLinearMap := by
   apply TensorProduct.ext'
   intro a b
-  simp [chi_tmul, Carrier.mul_apply]
+  simp [chi_tmul]
 
 @[reducible] private noncomputable def hopfAlgebra : HopfAlgebra F (Carrier F L N) :=
   { bialgebra F L N hN with
@@ -994,7 +993,7 @@ private theorem isCocomm : @Coalgebra.IsCocomm F (Carrier F L N) _ _ _ (bialgebr
     intro t
     induction t using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [TensorProduct.comm_tmul, chi_tmul, mul_comm]
+    | tmul a b => simp [chi_tmul, mul_comm]
     | add s t hs ht => simp only [map_add, hs, ht]
   rw [h1, chi_comulAlg, chi_comulAlg, add_comm]
 

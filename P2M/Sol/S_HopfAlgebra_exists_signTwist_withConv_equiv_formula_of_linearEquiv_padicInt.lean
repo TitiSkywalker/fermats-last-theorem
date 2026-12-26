@@ -1,6 +1,11 @@
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_antipode_antipode
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_antipode_antipode
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_signTwist_withConv_equiv_formula_of_linearEquiv_padicInt
 
 open scoped NNReal TensorProduct
@@ -107,7 +112,7 @@ theorem solution
     intro φ' x
     simp only [Tlin, LinearMap.add_apply, LinearMap.smul_apply, LinearMap.comp_apply,
       LinearMap.sub_apply, LinearMap.id_apply, AlgHom.toLinearMap_apply,
-      LinearEquiv.coe_toLinearMap, smul_eq_mul, map_sub]
+      LinearEquiv.coe_toLinearMap, smul_eq_mul]
   have hTlin_one : ∀ φ', Tlin φ' 1 = 1 := by
     intro φ'
     rw [hTlin_apply, hPm1, sub_zero, he1', map_one, map_zero, map_zero, mul_zero, add_zero]
@@ -151,7 +156,7 @@ theorem solution
     intro φ h'
     simp only [Ulin, LinearMap.add_apply, LinearMap.smul_apply, LinearMap.comp_apply,
       LinearMap.sub_apply, LinearMap.id_apply, AlgHom.toLinearMap_apply,
-      LinearEquiv.coe_coe, smul_eq_mul, map_sub]
+      LinearEquiv.coe_coe, smul_eq_mul]
   have hUlin_one : ∀ φ, Ulin φ 1 = 1 := by
     intro φ
     rw [hUlin_apply, he1, hPm1, sub_zero, map_one, map_zero, mul_zero, add_zero]
@@ -196,9 +201,9 @@ theorem solution
   refine ⟨{ toFun := fun φ' => WithConv.toConv (T (WithConv.ofConv φ'))
             invFun := fun φ => WithConv.toConv (U (WithConv.ofConv φ))
             left_inv := fun φ' => by
-              simp only [WithConv.ofConv_toConv, hUT, WithConv.toConv_ofConv]
+              simp only [hUT, WithConv.toConv_ofConv]
             right_inv := fun φ => by
-              simp only [WithConv.ofConv_toConv, hTU, WithConv.toConv_ofConv] }, ?_⟩
+              simp only [WithConv.ofConv_toConv, hTU] }, ?_⟩
   intro φ' h
   simp only [Equiv.coe_fn_mk, WithConv.ofConv_toConv]
   exact hT_apply (WithConv.ofConv φ') h

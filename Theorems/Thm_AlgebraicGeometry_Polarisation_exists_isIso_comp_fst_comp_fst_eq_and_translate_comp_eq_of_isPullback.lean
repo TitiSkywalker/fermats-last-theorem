@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Polarisation_exists_isIso_comp_fst_comp_fst_eq_and_translate_comp_eq_of_isPullback
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
+public import P2M.Sol.S_AlgebraicGeometry_Polarisation_exists_isIso_comp_fst_comp_fst_eq_and_translate_comp_eq_of_isPullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

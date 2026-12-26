@@ -1,35 +1,26 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Mathlib
-import Theorems.Thm_AutomorphicForm_setIntegral_twistedCentralEllipticFold_eq_finsum_inv_card_mul_setIntegral_sigmaCentralizerDomain
-import Theorems.Thm_AutomorphicForm_setIntegral_centralEllipticFold_eq_finsum_inv_card_mul_integral_setIntegral_centralizerDomain
-import Theorems.Thm_MeasureTheory_IsFundamentalDomain_iUnion_inv_smul_of_leftCosetRepresentatives
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_AutomorphicForm_areMatchingOn_and_central_adeleRing_of_areMatchingAt_of_prime_of_factorization
-import Theorems.Thm_AutomorphicForm_finsum_sigmaCentralizerDomain_ellipticNorm_eq_mul_sum_finsum_centralizerDomain_elliptic_of_areMatchingOn_of_eq_zero
-import Theorems.Thm_AutomorphicForm_finsum_sigmaCentralizerDomain_centralNorm_eq_mul_sum_finsum_centralizerDomain_central_of_central_transfer
-import Theorems.Thm_AutomorphicForm_isNormOf_map_of_isNormOf
-import Theorems.Thm_AutomorphicForm_exists_areMatchingOn_adeleRing_of_areMatchingAt_of_prime
-import Theorems.Thm_AutomorphicForm_isNormClass_mk_of_mem_ellipticCell_of_forall_isNormOf
-import Theorems.Thm_Subgroup_exists_exact_fundamental_domain_of_secondCountableTopology
-import Theorems.Thm_NumberField_AdeleRing_exists_isOpen_inter_principalIdeles_eq_singleton
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_setLIntegral_comp_idelicNorm_fundamentalDomain_eq_measure_mul_lintegral_haarQuotient_ker
-import Theorems.Thm_NumberField_measure_fundamentalDomain_range_div_eq_mul_finrank_mul_div_of_ker_idelicNorm
-import Theorems.Thm_NumberField_AdelicHeight_exists_forall_measureReal_inter_ideleNorm_mem_Icc_eq_mul_log_and_setIntegral_weight_comp_eq
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Theorems.Thm_AutomorphicForm_setIntegral_twistedCentralEllipticFold_eq_finsum_inv_card_mul_setIntegral_sigmaCentralizerDomain
+public import Theorems.Thm_AutomorphicForm_setIntegral_centralEllipticFold_eq_finsum_inv_card_mul_integral_setIntegral_centralizerDomain
+public import Theorems.Thm_AutomorphicForm_areMatchingOn_and_central_adeleRing_of_areMatchingAt_of_prime_of_factorization
+public import Theorems.Thm_AutomorphicForm_finsum_sigmaCentralizerDomain_ellipticNorm_eq_mul_sum_finsum_centralizerDomain_elliptic_of_areMatchingOn_of_eq_zero
+public import Theorems.Thm_AutomorphicForm_finsum_sigmaCentralizerDomain_centralNorm_eq_mul_sum_finsum_centralizerDomain_central_of_central_transfer
+public import Theorems.Thm_AutomorphicForm_exists_areMatchingOn_adeleRing_of_areMatchingAt_of_prime
+public import Theorems.Thm_AutomorphicForm_isNormClass_mk_of_mem_ellipticCell_of_forall_isNormOf
+public import Theorems.Thm_NumberField_setLIntegral_comp_idelicNorm_fundamentalDomain_eq_measure_mul_lintegral_haarQuotient_ker
+public import Theorems.Thm_NumberField_measure_fundamentalDomain_range_div_eq_mul_finrank_mul_div_of_ker_idelicNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setIntegral_twistedEllipticCentralFold_eq_const_mul_sum_of_factorization_of_normFibre
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO
 attribute [-instance] ExtCitation.LocalLevel.smulOO ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv JacobiSumStickelberger.instModuleZModModP WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN
@@ -210,7 +201,7 @@ theorem subsingleton_inter_centralCell (RK : Set (GL (Fin 2) K))
     simp only [Units.val_mul, inv_one, one_mul, mul_one]
     rw [hc₂, hc₁]
     ext i j
-    simp [Matrix.GeneralLinearGroup.scalar, Matrix.smul_apply, Matrix.one_apply, div_mul_cancel₀ _ hc₁0]
+    simp [Matrix.smul_apply, Matrix.one_apply, div_mul_cancel₀ _ hc₁0]
   rw [e₁, e₂]
 
 end Cells
@@ -253,7 +244,7 @@ variable {n : Type*} [DecidableEq n] [Fintype n]
 theorem scalar_mul_comm {A : Type*} [CommRing A] (c : Aˣ) (x : GL n A) :
     Matrix.GeneralLinearGroup.scalar n c * x = x * Matrix.GeneralLinearGroup.scalar n c := by
   apply Units.ext
-  simp only [Units.val_mul, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
+  simp only [Units.val_mul, Matrix.scalar_apply]
   exact (Matrix.scalar_commute (c : A) (fun r' => Commute.all _ _) (x : Matrix n n A)).eq
 
 theorem map_scalar {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (c : Aˣ) :
@@ -396,7 +387,7 @@ theorem isRegularSemisimple_mul_scalar {A : Type*} [CommRing A] {g : GL (Fin 2) 
         Matrix (Fin 2) (Fin 2) A) = (z : A) • (g : Matrix (Fin 2) (Fin 2) A) := by
       rw [Units.val_mul, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
       ext i j
-      simp [Matrix.mul_diagonal, mul_comm]
+      simp [mul_comm]
     rw [hval, Matrix.trace_smul, Matrix.det_smul, Fintype.card_fin, smul_eq_mul]
     ring
   rw [key]
@@ -1385,14 +1376,14 @@ theorem solution
         (Units.map ((σ.symm : L →+* L) : L →* L) / MonoidHom.id Lˣ)).range).subgroupOf N1)
       ⟨Subtype.val ⁻¹' V₀, hV₀o.preimage continuous_subtype_val, by
         ext n
-        simp only [Set.mem_inter_iff, Set.mem_preimage, SetLike.mem_coe, Subgroup.mem_subgroupOf,
+        simp only [Set.mem_inter_iff, Set.mem_preimage, Subgroup.mem_subgroupOf,
           Set.mem_singleton_iff]
         constructor
         · rintro ⟨hnV, hnΓ⟩
           have hmem : (n : (AdeleRing (𝓞 L) L)ˣ) ∈ V₀ ∩ (M4aHerbrand.principalIdeles (𝓞 L) L : Set _) :=
             ⟨hnV, hΓle hnΓ⟩
           rw [hV₀, Set.mem_singleton_iff] at hmem
-          exact Subtype.ext (by simpa using hmem)
+          exact Subtype.ext (hmem)
         · rintro rfl
           have h1 : (1 : (AdeleRing (𝓞 L) L)ˣ) ∈ V₀ ∩ (M4aHerbrand.principalIdeles (𝓞 L) L : Set _) := by
             rw [hV₀]; exact Set.mem_singleton _

@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_EllipticCurve_DivisionPolynomialOmega
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_y_mul_psi_cube
-import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_Affine_Point_exists_zsmul_eq_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
-import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_EllipticCurve_DivisionPolynomialOmega
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_y_mul_psi_cube
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_exists_zsmul_eq_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
+public import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_mem_rationalHomSet_eq_smul_of_forall_smul_eq_zero
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -118,7 +122,7 @@ theorem wronskian_ne_zero {Φ S : F[X]} (hΦ : Φ.Monic) (hdeg : Φ.natDegree = 
   · have hidx : (d - 1) + (d - 1) = d + (d - 2) := by omega
     rw [hidx] at h2
     have hc := congrArg (fun p : F[X] => p.coeff (d + (d - 2))) h
-    simp only [wronskian, coeff_sub, coeff_zero, h1, h2, hlc, one_mul, coeff_derivative] at hc
+    simp only [wronskian, coeff_sub, coeff_zero, h1, h2, one_mul, coeff_derivative] at hc
     have e1 : d - 2 + 1 = d - 1 := by omega
     have e2 : d - 1 + 1 = d := by omega
     rw [e1, e2, hlc, one_mul] at hc
@@ -234,7 +238,7 @@ theorem descent [IsAlgClosed k]
       rw [this]
       exact finite_setOf_isRoot ((Polynomial.map_ne_zero_iff (algebraMap F k).injective).mpr h)
   intro x' hx'
-  simp only [Set.mem_union, Set.mem_image, Set.mem_setOf_eq, not_or, not_exists, not_and] at hx'
+  simp only [Set.mem_union, Set.mem_image, not_or, not_exists, not_and] at hx'
   obtain ⟨⟨hxT, hximg⟩, hxe⟩ := hx'
   refine ⟨hxe, fun ξ hξG hξx => ?_⟩
   set m := fibrePoly Φ S x' with hm
@@ -405,8 +409,8 @@ theorem map_ω {R S : Type*} [CommRing R] [CommRing S] (V : WeierstrassCurve R) 
   unfold WeierstrassCurve.ω
   rw [Polynomial.map_map, mapRingHom_comp]
   congr 2
-  refine MvPolynomial.ringHom_ext (fun z => by simp [Universal.specialize]) (fun i => ?_)
-  simp only [Universal.specialize, RingHom.coe_comp, Function.comp_apply,
+  refine MvPolynomial.ringHom_ext (fun z => by simp) (fun i => ?_)
+  simp only [RingHom.coe_comp, Function.comp_apply,
     MvPolynomial.eval₂Hom_X']
   fin_cases i <;> simp
 
@@ -492,7 +496,7 @@ theorem finite_setOf_aeval_eq_zero {p : F[X]} (hp : p ≠ 0) : {x : k | aeval x 
   refine (finite_setOf_isRoot
     ((Polynomial.map_ne_zero_iff (algebraMap F k).injective).mpr hp)).subset ?_
   intro x hx
-  simpa [IsRoot, eval_map_algebraMap] using hx
+  simpa [eval_map_algebraMap] using hx
 
 theorem monic_fibre {Φ S : F[X]} (hΦ : Φ.Monic) (hdeg : S.natDegree < Φ.natDegree) (r : k) :
     (Φ.map (algebraMap F k) - C r * S.map (algebraMap F k)).Monic := by
@@ -593,7 +597,7 @@ theorem w₁_ne_zero [IsAlgClosed k] [DecidableEq k] [W.IsElliptic] {N : ℕ} (h
       WeierstrassCurve.Affine.Point.neg_some h']
   obtain ⟨hnm, hy⟩ := zsmul_y W hw hξ hQ
   obtain ⟨-, hy'⟩ := zsmul_y W hw hξ hQ'
-  simp only [map_zero, zero_mul, add_zero] at hy hy'
+  simp only [map_zero, zero_mul] at hy hy'
   refine Set.mem_iUnion₂.mpr ⟨x', aeval_Ψ₂Sq_eq_zero W h'.left ?_, ?_⟩
   · exact mul_right_cancel₀ hnm (hy.trans hy'.symm)
   · simp only [Set.mem_setOf_eq]

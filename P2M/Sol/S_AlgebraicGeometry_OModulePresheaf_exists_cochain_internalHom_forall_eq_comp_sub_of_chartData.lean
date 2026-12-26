@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_LinearMap_existsUnique_sub_eq_comp_comp_of_extension
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LinearMap_existsUnique_sub_eq_comp_comp_of_extension
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_cochain_internalHom_forall_eq_comp_sub_of_chartData
 
 set_option autoImplicit false
@@ -121,7 +126,7 @@ theorem solution
           u (s.1 0) (s.1 2) ⟨W.1, W.2.trans (K.inter_le s 0)⟩ (W.2.trans (K.inter_le s 2)) x := by
     intro s W x
     have := congrArg (fun f : M (s.1 0) ⟨W.1, W.2.trans (K.inter_le s 0)⟩ →ₗ[A] M (s.1 2) ⟨W.1, W.2.trans (K.inter_le s 2)⟩ => f x) (hγu s W).1
-    simp only [LinearMap.sub_apply, LinearMap.coe_comp, Function.comp_apply] at this
+    simp only [LinearMap.sub_apply, Function.comp_apply] at this
     exact this.symm
 
   have hγs : ∀ (s : K.Idx 2) (W : {U : P.affineOpens // U.1 ≤ K.inter s}) (a : Γ(P, W.1.1)) (e : GE.obj W.1.1),

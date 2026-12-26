@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemistableCovering_isOfFinAddOrder_mk_quotient_lap_of_sum_eq_zero_of_forall_exists_src_mem_iff
 
 set_option autoImplicit false
@@ -136,7 +142,7 @@ theorem ker_lapQ_le (hconn : ∀ u v : V, (Pi.single u 1 : V → ℤ) - Pi.singl
       rw [sum_mul_bdQ]; simp [hzero]
     rw [← cast_bd ends y, hy] at h1
     simp only [Pi.sub_apply, Pi.single_apply, Int.cast_sub, Int.cast_ite, Int.cast_one, Int.cast_zero, mul_sub,
-      Finset.sum_sub_distrib, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true] at h1
+      Finset.sum_sub_distrib, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ] at h1
     exact sub_eq_zero.1 h1
   rw [Submodule.mem_span_singleton]
   exact ⟨x v₀, funext fun v => by simp [hconst v v₀]⟩
@@ -155,7 +161,7 @@ theorem range_lapQ_eq (hconn : ∀ u v : V, (Pi.single u 1 : V → ℤ) - Pi.sin
     intro c
     refine ⟨Pi.single v₀ c, ?_⟩
     rw [degQ_apply]
-    simp [Pi.single_apply]
+    simp
   have hker_deg : Module.finrank ℚ (LinearMap.ker (degQ (V := V))) + 1 = Fintype.card V := by
     have := LinearMap.finrank_range_add_finrank_ker (degQ (V := V))
     rw [hdeg_surj, finrank_top, Module.finrank_self, hV] at this
@@ -211,7 +217,7 @@ theorem exists_nsmul_mem_range_lap_of_deg_eq_zero
     rw [show (fun v => ((bd ends (cobd ends z) v : ℤ) : ℚ)) = bdQ ends (fun ε => (cobd ends z ε : ℚ)) from cast_bd ends _,
       cast_cobd ends z, hzq, LinearMap.map_smul, LinearMap.map_smul, hq]
     ext v
-    simp [Pi.smul_apply]
+    simp
   ext v
   have := congrFun hcast v
   exact_mod_cast this
@@ -360,7 +366,7 @@ theorem isOfFinAddOrder_mk_of_sum_eq_zero (n m : ℕ) (src tgt : Fin m → Fin n
   rw [isOfFinAddOrder_iff_nsmul_eq_zero]
   refine ⟨d, hd, ?_⟩
   rw [← QuotientAddGroup.mk_nsmul, QuotientAddGroup.eq_zero_iff]
-  simpa [natCast_zsmul] using hmem
+  simpa using hmem
 
 end TropCnt
 

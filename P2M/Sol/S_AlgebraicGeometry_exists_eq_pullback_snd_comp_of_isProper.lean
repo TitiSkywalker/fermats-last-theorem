@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_eq_pullback_snd_comp_of_isProper
 
 universe u
@@ -165,14 +171,14 @@ theorem solution
       refine ((((φ.imageι ≫ pullback.snd z y) ∣_ V).finite_preimage_singleton
         ⟨_, hw⟩).image (Scheme.Opens.ι _ ≫ φ.imageι)).subset ?_
       rintro a ⟨ha_pre, b, rfl⟩
-      simp only [Set.mem_preimage, Set.mem_singleton_iff] at ha_pre
+      simp only [Set.mem_singleton_iff] at ha_pre
       have hmem : φ.toImage b ∈ (φ.imageι ≫ pullback.snd z y) ⁻¹ᵁ V := by
         show (φ.imageι ≫ pullback.snd z y) (φ.toImage b) ∈ V
         rw [Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply φ.toImage, φ.toImage_imageι]
         exact ha_pre ▸ hw
       refine ⟨⟨φ.toImage b, hmem⟩, ?_, ?_⟩
       · show _ ∈ Set.preimage _ {(⟨_, hw⟩ : V)}
-        simp only [Set.mem_preimage, Set.mem_singleton_iff]
+        simp only [Set.mem_singleton_iff]
         apply Subtype.ext
         rw [morphismRestrict_base_coe]
         rw [Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply φ.toImage, φ.toImage_imageι]
@@ -186,7 +192,7 @@ theorem solution
       refine hfibr.subset ?_
       rintro _ ⟨w', hw', rfl⟩
       refine ⟨?_, Set.mem_range_self _⟩
-      simp only [Set.mem_preimage, Set.mem_singleton_iff] at hw' ⊢
+      simp only [Set.mem_preimage] at hw' ⊢
       rw [← Scheme.Hom.comp_apply, hφ_snd]
       exact hw'
     have hffib : (f.base '' ((pullback.snd x y).base ⁻¹' {(pullback.snd x y) w})).Finite := by
@@ -196,7 +202,7 @@ theorem solution
         rw [← Set.image_comp]
         refine Set.image_congr fun a _ => ?_
         have : (φ ≫ pullback.fst z y) a = f a := by rw [hφ_fst]
-        simpa [Scheme.Hom.comp_apply] using this.symm
+        simpa using this.symm
       rw [hcomp]
       exact hfib.image _
 
@@ -231,7 +237,7 @@ theorem solution
         intro w' hw'
         have hw'γ : w' ∈ Set.range γv.base := by
           rw [hγv_range]
-          simp only [Set.mem_preimage, Set.mem_singleton_iff] at hw' ⊢
+          simp only [Set.mem_singleton_iff] at hw' ⊢
           refine ⟨(pullback.snd x y) w', ?_⟩
           rw [Scheme.Hom.comp_apply]
           rw [Subsingleton.elim (y ((pullback.snd x y) w')) (IsLocalRing.closedPoint K),

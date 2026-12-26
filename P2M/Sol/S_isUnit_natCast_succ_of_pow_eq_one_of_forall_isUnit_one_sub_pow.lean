@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_isUnit_natCast_succ_of_pow_eq_one_of_forall_isUnit_one_sub_pow
 
 set_option autoImplicit false
@@ -96,8 +102,7 @@ theorem main (N : ℕ) (ζ : R) (hζ : ζ ^ (N + 1) = 1) (hζu : ∀ j : ℕ, 0 
   have hD := congrArg (fun p : R[X] => (Polynomial.derivative p).eval 1) hfac
   simp only [Polynomial.derivative_sub, Polynomial.derivative_X_pow, Polynomial.derivative_one, sub_zero,
     Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, one_pow, mul_one, Polynomial.eval_C,
-    Polynomial.derivative_prod_finset, Polynomial.eval_finset_sum, Polynomial.derivative_sub,
-    Polynomial.derivative_X, Polynomial.derivative_C] at hD
+    Polynomial.derivative_prod_finset, Polynomial.eval_finset_sum, Polynomial.derivative_X, Polynomial.derivative_C] at hD
 
   show IsUnit ((Nat.succ N : ℕ) : R)
   rw [hD, Finset.sum_eq_single_of_mem 0 (Finset.mem_range.mpr (Nat.succ_pos N))]

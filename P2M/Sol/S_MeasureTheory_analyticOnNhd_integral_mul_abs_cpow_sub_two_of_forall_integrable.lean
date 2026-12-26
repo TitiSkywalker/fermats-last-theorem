@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_analyticOnNhd_integral_mul_abs_cpow_sub_two_of_forall_integrable
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem solution
   have ae_ne0 : ∀ᵐ y : ℝ ∂volume, y ≠ (0 : ℝ) := by
     have hc : ({0} : Set ℝ)ᶜ ∈ ae (volume : Measure ℝ) := compl_mem_ae_iff.mpr Real.volume_singleton
     filter_upwards [hc] with x hx
-    simpa using hx
+    exact hx
   have rpow_le_add : ∀ t : ℝ, 0 < t → ∀ a b σ : ℝ, a ≤ σ → σ ≤ b → t ^ σ ≤ t ^ a + t ^ b := by
     intro t ht a b σ h1 h2
     rcases le_or_gt 1 t with h | h
@@ -80,8 +86,8 @@ theorem solution
       have hre : |s.re - s₀.re| < δ := by
         have := Metric.mem_ball.mp hs
         rw [Complex.dist_eq] at this
-        exact lt_of_le_of_lt (by simpa using Complex.abs_re_le_norm (s - s₀)) this
-      simp only [hF', hbound]
+        exact lt_of_le_of_lt (Complex.abs_re_le_norm (s - s₀)) this
+      simp only [hF']
       rw [norm_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg (hP0 y),
         Complex.norm_cpow_eq_rpow_re_of_pos hy', ← Complex.ofReal_log hy'.le, Complex.norm_real,
         Real.norm_eq_abs]
@@ -110,7 +116,7 @@ theorem solution
       filter_upwards [ae_ne0] with y hy
       intro s _
       have hyC : ((|y| : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (abs_ne_zero.mpr hy)
-      simp only [hF, hF']
+      simp only [hF']
       have h1 : HasDerivAt (fun s : ℂ => ((|y| : ℝ) : ℂ) ^ (s - 2))
           (((|y| : ℝ) : ℂ) ^ (s - 2) * Complex.log ((|y| : ℝ) : ℂ) * 1) s :=
         (Complex.hasStrictDerivAt_const_cpow (Or.inl hyC)).hasDerivAt.comp s ((hasDerivAt_id s).sub_const 2)
@@ -154,7 +160,7 @@ theorem solution
       have : ∀ᵐ y : ℝ ∂volume, y ∉ Function.support P := compl_mem_ae_iff.mpr h0 |> fun h => by
         filter_upwards [h] with y hy; exact hy
       filter_upwards [this] with y hy
-      simpa [Function.mem_support] using hy
+      simpa using hy
     calc (0 : ENNReal) < volume (Function.support P) := hpos
       _ = volume (Function.support P \ {0}) := (measure_diff_null Real.volume_singleton).symm
       _ ≤ volume (Function.support (fun y : ℝ => P y * |y| ^ (σ - 2))) := measure_mono hsupp

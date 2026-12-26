@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_ModpRealization
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Definitions.Def_HopfAlgebra_HopfTower
-import Theorems.Thm_HopfAlgebra_wittHomMap_surjective_of_surjective_of_forall_convPow_eq_zero
-import Theorems.Thm_Deformation_mem_wittHom_one_iff_coeff_mem_primitives
-import Theorems.Thm_HopfAlgebra_exists_ne_zero_comul_eq_tmul_one_add_one_tmul_of_isLocalRing_cartierDual
-import Theorems.Thm_HopfAlgebra_isLocalRing_cartierDual_of_surjective
-import Theorems.Thm_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_ModpRealization
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Definitions.Def_HopfAlgebra_HopfTower
+public import Theorems.Thm_HopfAlgebra_wittHomMap_surjective_of_surjective_of_forall_convPow_eq_zero
+public import Theorems.Thm_HopfAlgebra_exists_ne_zero_comul_eq_tmul_one_add_one_tmul_of_isLocalRing_cartierDual
+public import Theorems.Thm_HopfAlgebra_isLocalRing_cartierDual_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_adjoin_coeff_wittHom_eq_top_of_isLocalRing_cartierDual
 attribute [-instance] CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra
 attribute [-simp] CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply
@@ -228,8 +231,8 @@ private theorem lift_antipode_id_comp_map :
       (Ideal.Quotient.mkₐ R I).comp
         (Algebra.TensorProduct.lift (sAlgHom R) (.id R H) fun _ _ => .all _ _) := by
   ext x
-  · simp [Ideal.Quotient.mkₐ_eq_mk, antipode]
-  · simp [Ideal.Quotient.mkₐ_eq_mk]
+  · simp [antipode]
+  · simp
 
 private theorem lift_id_antipode_comp_map :
     (Algebra.TensorProduct.lift (.id R (H ⧸ I)) (antipode R I) fun _ _ => .all _ _).comp
@@ -673,7 +676,7 @@ theorem mem_augIdealOf_of_counit_eq_zero (hB : IsLocalRing (CartierDual k B)) (b
     rw [LinearMap.mem_ker]
     simp [ha]
   let xa : wittHom k p 1 (B ⧸ I) := ⟨TruncatedWittVector.mk p fun _ => a,
-    (Deformation.mem_wittHom_one_iff_coeff_mem_primitives k p (B ⧸ I) _).2 (by simpa using hamem)⟩
+    (Deformation.mem_wittHom_one_iff_coeff_mem_primitives k p (B ⧸ I) _).2 (hamem)⟩
 
   obtain ⟨z, hz⟩ := map_surjective_of_isLocalRing k p π hπ hB (of k p (B ⧸ I) 1 xa)
   obtain ⟨n, x, rfl⟩ := exists_of z

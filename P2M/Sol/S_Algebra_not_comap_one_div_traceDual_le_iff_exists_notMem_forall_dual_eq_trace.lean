@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_not_comap_one_div_traceDual_le_iff_exists_notMem_forall_dual_eq_trace
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem solution
   have hspan : (1 : Submodule B L).restrictScalars A = Submodule.span A (Set.range bL) := by
     rw [Module.Basis.localizationLocalization_span]
     ext x
-    simp only [Submodule.restrictScalars_mem, Submodule.mem_one, LinearMap.mem_range]
+    simp only [Submodule.restrictScalars_mem, Submodule.mem_one]
     rfl
   have hC : C.restrictScalars A = Submodule.span A (Set.range bL.traceDual) :=
     Submodule.traceDual_span_of_basis A (1 : Submodule B L) bL hspan
@@ -92,7 +98,7 @@ theorem solution
           (Algebra.linearMap A K) ∘ₗ φ := by
         refine bB.ext fun i => ?_
         simp only [LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply,
-          IsScalarTower.coe_toAlgHom', LinearMap.coe_restrictScalars, Algebra.linearMap_apply]
+          IsScalarTower.coe_toAlgHom', LinearMap.coe_restrictScalars]
         rw [← hbL]
         exact bL.constr_basis K _ i
       intro y

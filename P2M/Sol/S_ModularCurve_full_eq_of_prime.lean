@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularCurve_functionFieldGeneration_iff_full_eq
-import Theorems.Thm_ModularCurve_functionFieldGeneration_of_prime
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Theorems.Thm_ModularCurve_functionFieldGeneration_iff_full_eq
+public import Theorems.Thm_ModularCurve_functionFieldGeneration_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_full_eq_of_prime
 
 open ModularCurve IntermediateField

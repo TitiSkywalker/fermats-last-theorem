@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_invariant_pos_linearMap_of_torusChar3_eq_halfModulus3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_invariant_pos_linearMap_of_torusChar3_eq_halfModulus3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_sesqForm_gl3AmbientRightTranslate_invariant_of_norm_eq_one
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply
 
@@ -179,7 +184,7 @@ private theorem prodSec_self_re_nonneg {χ : Fin 3 → ((v.adicCompletion ℚ)ˣ
     (g : LocalGL3 v) :
     0 ≤ ((prodSec v hunit f f : LocalGL3 v → ℂ) g).re ∧ ((prodSec v hunit f f : LocalGL3 v → ℂ) g).im = 0 := by
   rw [prodSec_apply, Complex.mul_conj]
-  exact ⟨by simpa using Complex.normSq_nonneg _, Complex.ofReal_im _⟩
+  exact ⟨Complex.normSq_nonneg _, Complex.ofReal_im _⟩
 
 private theorem prodSec_self_ne_zero {χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)}
     (hunit : ∀ (i : Fin 3) (x : (v.adicCompletion ℚ)ˣ), ‖((χ i x : ℂˣ) : ℂ)‖ = 1) {f : ↥(principalSeries3 v χ)}
@@ -226,7 +231,7 @@ theorem solution
     (fun f₁ f₂ f' => by simp only [prodSec_add_left, map_add])
     (fun c f f' => by simp only [prodSec_smul_left, map_smul, RingHom.id_apply, smul_eq_mul])
     (fun f f₁ f₂ => by simp only [prodSec_add_right, map_add])
-    (fun c f f' => by simp only [prodSec_smul_right, map_smul, smul_eq_mul]), ?_, ?_, ?_⟩
+    (fun c f f' => by simp only [prodSec_smul_right, map_smul]), ?_, ?_, ?_⟩
   · intro f f'
     simp only [LinearMap.mk₂'ₛₗ_apply]
     rw [conj_apply_eq v I hreal]

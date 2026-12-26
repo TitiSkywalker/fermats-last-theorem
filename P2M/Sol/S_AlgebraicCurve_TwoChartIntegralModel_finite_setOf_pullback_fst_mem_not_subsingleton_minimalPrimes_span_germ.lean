@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_ringKrullDim_le_of_ringHom_isIntegral
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finite_setOf_not_subsingleton_minimalPrimes_span_germ
-import Theorems.Thm_AlgebraicGeometry_finite_setOf_pullback_fst_eq_of_isClosed_singleton
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_ringKrullDim_le_of_ringHom_isIntegral
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finite_setOf_not_subsingleton_minimalPrimes_span_germ
+public import Theorems.Thm_AlgebraicGeometry_finite_setOf_pullback_fst_eq_of_isClosed_singleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_finite_setOf_pullback_fst_mem_not_subsingleton_minimalPrimes_span_germ
 
 set_option autoImplicit false
@@ -234,12 +239,12 @@ theorem solution
       · obtain ⟨q, hq⟩ := h
         have : (ιFin R F j).base ⁻¹' {x} = {q} := by
           ext q'
-          simp only [Set.mem_preimage, Set.mem_singleton_iff]
+          simp only [Set.mem_singleton_iff]
           exact ⟨fun h' => (ιFin R F j).isOpenEmbedding.injective (h'.trans hq.symm), fun h' => h' ▸ hq⟩
         rw [this]; exact keyF q hq
       · have : (ιFin R F j).base ⁻¹' {x} = ∅ := by
           ext q'
-          simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_empty_iff_false, iff_false]
+          simp only [Set.mem_singleton_iff, Set.mem_empty_iff_false, iff_false]
           exact fun h' => h ⟨q', h'⟩
         rw [this]; exact isClosed_empty
     have hpreI : IsClosed ((ιInf R F j).base ⁻¹' {x}) := by
@@ -247,19 +252,19 @@ theorem solution
       · obtain ⟨q, hq⟩ := h
         have : (ιInf R F j).base ⁻¹' {x} = {q} := by
           ext q'
-          simp only [Set.mem_preimage, Set.mem_singleton_iff]
+          simp only [Set.mem_preimage]
           exact ⟨fun h' => (ιInf R F j).isOpenEmbedding.injective (h'.trans hq.symm), fun h' => h' ▸ hq⟩
         rw [this]; exact keyI q hq
       · have : (ιInf R F j).base ⁻¹' {x} = ∅ := by
           ext q'
-          simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_empty_iff_false, iff_false]
+          simp only [Set.mem_preimage, Set.mem_empty_iff_false, iff_false]
           exact fun h' => h ⟨q', h'⟩
         rw [this]; exact isClosed_empty
 
     have hcompl : ({x} : Set X)ᶜ = (ιFin R F j).base '' ((ιFin R F j).base ⁻¹' {x})ᶜ ∪
         (ιInf R F j).base '' ((ιInf R F j).base ⁻¹' {x})ᶜ := by
       ext y
-      simp only [Set.mem_compl_iff, Set.mem_singleton_iff, Set.mem_union, Set.mem_image, Set.mem_preimage]
+      simp only [Set.mem_compl_iff, Set.mem_singleton_iff, Set.mem_image, Set.mem_preimage]
       constructor
       · intro hy
         rcases mem_range_ιFin_or_mem_range_ιInf R F j y with ⟨q, rfl⟩ | ⟨q, rfl⟩
@@ -325,7 +330,7 @@ theorem solution
     have hyc : IsClosed ({y} : Set ↥(pullback f gκ)) := by
       have : ({y} : Set ↥(pullback f gκ)) = (pullback.fst f gκ).base ⁻¹' {(pullback.fst f gκ).base y} := by
         ext y'
-        simp only [Set.mem_singleton_iff, Set.mem_preimage]
+        simp only [Set.mem_preimage]
         exact ⟨fun h => h ▸ rfl, fun h => hinj h⟩
       rw [this]
       exact (hclosed _ hy).preimage (pullback.fst f gκ).continuous

@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_and_isAdicComplete_map_maximalIdeal_quotient
-import Theorems.Thm_FormalGroup_linCombAdic_mem_and_sub_natCast_mul_add_mem_sq_and_linCombAdic_zero
-import Theorems.Thm_Multiset_esymm_map_sub_esymm_map_mem_pow_succ
-import Theorems.Thm_DrinfeldCurve_LocalChart_exists_prod_prod_X_sub_C_eq_moore_add_C_C_mul
-import Theorems.Thm_DrinfeldCurve_LocalChart_isUnit_sum_pow_mul_pow_of_pow_mul_sub_mul_pow_mem_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_and_isAdicComplete_map_maximalIdeal_quotient
+public import Theorems.Thm_FormalGroup_linCombAdic_mem_and_sub_natCast_mul_add_mem_sq_and_linCombAdic_zero
+public import Theorems.Thm_Multiset_esymm_map_sub_esymm_map_mem_pow_succ
+public import Theorems.Thm_DrinfeldCurve_LocalChart_exists_prod_prod_X_sub_C_eq_moore_add_C_C_mul
+public import Theorems.Thm_DrinfeldCurve_LocalChart_isUnit_sum_pow_mul_pow_of_pow_mul_sub_mul_pow_mem_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_IsDrinfeldBasisAdic_exists_mem_pow_isUnit_homogeneous_of_coeff_nthSeries_of_ringEquiv_drinfeldChart
 
 set_option autoImplicit false
@@ -136,7 +141,7 @@ theorem isUnit_constantCoeff_of_isUnit_mk (π : W) (hπ : π ∈ maximalIdeal W)
   have hker : ∀ a ∈ Ideal.span {C π * v - f * u}, φ a = 0 := by
     intro a ha
     obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton'.mp ha
-    simp only [hφ, RingHom.coe_comp, Function.comp_apply, map_mul, map_sub, constantCoeff_C, hf, zero_mul, sub_zero]
+    simp only [hφ, RingHom.coe_comp, Function.comp_apply, map_mul, map_sub, constantCoeff_C, hf, sub_zero]
     rw [(residue_eq_zero_iff π).mpr hπ]; simp
   have h1 := hg.map (Ideal.Quotient.lift _ φ hker)
   rw [Ideal.Quotient.lift_mk] at h1
@@ -223,7 +228,7 @@ theorem sum_coeff_mul_pow_eq_eval {W : Type} [CommRing W] (d : ℕ) (Hp : MvPoly
   have hφ1 : ∀ i, φ i 1 = d - i := by intro i; simp [hφ]
   rw [MvPolynomial.eval_eq']
   simp only [Fin.prod_univ_two]
-  simp only [Fin.isValue, ↓reduceIte, show ¬ ((1 : Fin 2) = 0) from by decide]
+  simp only [Fin.isValue, ↓reduceIte]
   have hinj : ∀ i ∈ Finset.range (d + 1), ∀ j ∈ Finset.range (d + 1), φ i = φ j → i = j := by
     intro i _ j _ hij; have := congrArg (fun m : Fin 2 →₀ ℕ => m 0) hij; simpa [hφ0] using this
   have step : ∑ i ∈ Finset.range (d + 1), MvPolynomial.coeff (φ i) Hp * a ^ i * b ^ (d - i) =
@@ -468,7 +473,7 @@ theorem solution
     have hne1 : q ≠ q ^ 2 := by rw [sq]; exact hNq.symm
     have hne2 : (1 : ℕ) ≠ q := hprime.one_lt.ne
     simp only [Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
-      Polynomial.coeff_X, if_neg hne1, if_neg hne2, if_true, mul_one, eq_self_iff_true]
+      Polynomial.coeff_X, if_neg hne1, if_neg hne2, if_true, mul_one]
     ring
   have hPWcoeff : PW.coeff q = (-1) ^ (q * q - q) * ((Finset.univ : Finset (Fin q × Fin q)).val.map lin).esymm (q * q - q) := by
     rw [hPW, coeff_prod_X_sub_C _ _ _ (by rw [hcardN]; exact hqq), hcardN]

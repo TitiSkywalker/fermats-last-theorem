@@ -1,21 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_XHDiamondModL
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_exists_slot_algHom_modularFunctionFieldFullC_of_ord_neg
-import Theorems.Thm_ModularCurve_exists_algHom_qExpFunctionFieldC_gammaH_eq_slot_and_diamondPullbackModL_eq_qTwist
-import Theorems.Thm_ModularCurve_coe_mem_modularFunctionFieldFullC_of_forall_diamondPullbackModL_apply_eq
-import Theorems.Thm_AlgebraicCurve_Place_exists_algEquiv_smul_eq_of_restrict_eq
-import Theorems.Thm_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_algHom_laurentSeries
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_ModularCurve_order_qExpand
-import Theorems.Thm_ModularCurve_order_jqModC
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_XHDiamondModL
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_exists_slot_algHom_modularFunctionFieldFullC_of_ord_neg
+public import Theorems.Thm_ModularCurve_exists_algHom_qExpFunctionFieldC_gammaH_eq_slot_and_diamondPullbackModL_eq_qTwist
+public import Theorems.Thm_ModularCurve_coe_mem_modularFunctionFieldFullC_of_forall_diamondPullbackModL_apply_eq
+public import Theorems.Thm_AlgebraicCurve_Place_exists_algEquiv_smul_eq_of_restrict_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_injective_doubleCoset_forall_diamondPullbackModL_smul_place_eq_of_ord_neg
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero
@@ -109,7 +107,7 @@ theorem IsSlotData.gamma0_mul {g : SL(2, ℤ)} {a : ℕ} {b : ℤ} (h : IsSlotDa
   obtain ⟨hac, haM, hb⟩ := h
   have hM0 : (M : ℤ) ∣ γ₀ 1 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (Gamma0_mem.mp hγ₀)
   have e10 : (γ₀ * g) 1 0 = γ₀ 1 0 * g 0 0 + γ₀ 1 1 * g 1 0 := by
-    simp [coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [coe_mul, Matrix.mul_apply]
   have e11 : (γ₀ * g) 1 1 = γ₀ 1 0 * g 0 1 + γ₀ 1 1 * g 1 1 := by
     simp [coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
   refine ⟨?_, haM, ?_⟩
@@ -125,9 +123,9 @@ theorem IsSlotData.mul_T_zpow {g : SL(2, ℤ)} {a : ℕ} {b : ℤ} (h : IsSlotDa
     IsSlotData M (g * T ^ k) a (b + k * a) := by
   obtain ⟨hac, haM, hb⟩ := h
   have e10 : (g * T ^ k) 1 0 = g 1 0 := by
-    simp [coe_mul, Matrix.mul_apply, Fin.sum_univ_two, coe_T_zpow]
+    simp [coe_mul, Matrix.mul_apply, coe_T_zpow]
   have e11 : (g * T ^ k) 1 1 = g 1 0 * k + g 1 1 := by
-    simp [coe_mul, Matrix.mul_apply, Fin.sum_univ_two, coe_T_zpow]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, coe_T_zpow]
   refine ⟨by rw [e10]; exact hac, haM, ?_⟩
   rw [e10, e11, Int.modEq_iff_dvd]
   obtain ⟨t, ht⟩ := hb.dvd
@@ -136,8 +134,8 @@ theorem IsSlotData.mul_T_zpow {g : SL(2, ℤ)} {a : ℕ} {b : ℤ} (h : IsSlotDa
 theorem IsSlotData.neg {g : SL(2, ℤ)} {a : ℕ} {b : ℤ} (h : IsSlotData M g a b) :
     IsSlotData M (-g) a b := by
   obtain ⟨hac, haM, hb⟩ := h
-  have e10 : (-g) 1 0 = -(g 1 0) := by simp [coe_neg]
-  have e11 : (-g) 1 1 = -(g 1 1) := by simp [coe_neg]
+  have e10 : (-g) 1 0 = -(g 1 0) := by simp
+  have e11 : (-g) 1 1 = -(g 1 1) := by simp
   refine ⟨by rw [e10]; exact hac.neg_right, haM, ?_⟩
   rw [e10, e11, neg_mul, neg_mul]
   exact hb.neg
@@ -281,7 +279,7 @@ theorem exists_isSlotData (a : ℕ) [NeZero a] (haM : a ∣ M) (b : ℕ)
   · show (!![r, -p; (a : ℤ), d] : Matrix (Fin 2) (Fin 2) ℤ) 1 0 * (b : ℤ) ≡
       (!![r, -p; (a : ℤ), d] : Matrix (Fin 2) (Fin 2) ℤ) 1 1 * a [ZMOD M]
     simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_fin_one, Matrix.empty_val']
+      Matrix.cons_val_fin_one]
     rw [Int.modEq_iff_dvd, hd']
     have hMa : (M : ℤ) = (a : ℤ) * ((M / a : ℕ) : ℤ) := by
       exact_mod_cast (Nat.mul_div_cancel' haM).symm

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_FunctionField_finite_of_ratFuncAlgHom
 
 open Polynomial
@@ -14,7 +20,7 @@ theorem isTranscendenceBasis_polynomial_X (K : Type*) [Field K] :
   rw [isTranscendenceBasis_iff_algebraicIndependent_isAlgebraic]
   refine ⟨algebraicIndependent_iff_transcendental.mpr (transcendental_X K), ?_⟩
   have h : Algebra.adjoin K (Set.range ![(X : K[X])]) = ⊤ := by
-    simp [Polynomial.adjoin_X]
+    simp
   rw [h]
   exact ⟨fun x => isAlgebraic_algebraMap (⟨x, Algebra.mem_top⟩ : (⊤ : Subalgebra K K[X]))⟩
 
@@ -29,7 +35,7 @@ theorem isTranscendenceBasis_ratFunc_X (K : Type*) [Field K] :
   convert h using 1
   ext i
   fin_cases i
-  simp [RatFunc.algebraMap_X]
+  simp
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
   [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F] [FiniteDimensional (RatFunc K) F]

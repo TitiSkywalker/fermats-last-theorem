@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_CerednikDrinfeld_QMModuliPropsD
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_AlgebraicCurve_CurveModel_exists_semilinearAut_baseAut_eq_and_pointEquivPlace_eq_smul
-import Theorems.Thm_AlgebraicGeometry_genericPoint_mem_preimage_comp_pullback_fst_of_injective_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_CerednikDrinfeld_QMModuliPropsD
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Theorems.Thm_AlgebraicCurve_CurveModel_exists_semilinearAut_baseAut_eq_and_pointEquivPlace_eq_smul
+public import Theorems.Thm_AlgebraicGeometry_genericPoint_mem_preimage_comp_pullback_fst_of_injective_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_ShimuraCurveModel_ModuliWitnessD_pointEquivPlace_eq_gal_smul_of_ringEquiv_functionField
 
 set_option autoImplicit false
@@ -158,7 +162,7 @@ theorem solution
     apply pullback.hom_ext
     · simp only [Category.assoc]
       rw [hP_fst]
-      simpa only [Category.assoc] using hxy
+      simpa only using hxy
     · have hy : (y.1 ≫ e) ≫ (pullback.snd (pullback.snd w.πX (Spec.map (CommRingCat.ofHom j))) (Spec.map (CommRingCat.ofHom i))) = 𝟙 _ := by rw [Category.assoc, he, y.2]
       have hx : (((Spec.map (CommRingCat.ofHom (σ : AlgebraicClosure ℚ →+* AlgebraicClosure ℚ))) ≫ x.1) ≫ e) ≫ (pullback.snd (pullback.snd w.πX (Spec.map (CommRingCat.ofHom j))) (Spec.map (CommRingCat.ofHom i))) = (Spec.map (CommRingCat.ofHom (σ : AlgebraicClosure ℚ →+* AlgebraicClosure ℚ))) := by
         rw [Category.assoc, Category.assoc, he, x.2, Category.comp_id]
@@ -190,7 +194,7 @@ theorem solution
       haveI : Nonempty (Scheme.Opens.toScheme U) := ⟨⟨_, hηU⟩⟩
       haveI : Nonempty (Scheme.Opens.toScheme ((pullback.fst w.πX s) ⁻¹ᵁ U)) := by
         subst hs
-        exact ⟨⟨_, by simpa using genericPoint_mem_preimage hinj w.πX _ hs2 (𝟙 _) U hUne⟩⟩
+        exact ⟨⟨_, genericPoint_mem_preimage hinj w.πX _ hs2 (𝟙 _) U hUne⟩⟩
       haveI : Nonempty (Scheme.Opens.toScheme ((e ≫ (pullback.fst (pullback.snd w.πX (Spec.map (CommRingCat.ofHom j))) (Spec.map (CommRingCat.ofHom i))) ≫ (pullback.fst w.πX (Spec.map (CommRingCat.ofHom j)))) ⁻¹ᵁ U)) := by
         have hm := genericPoint_mem_preimage hinj w.πX _ hs2 (e ≫ (pullbackLeftPullbackSndIso w.πX (Spec.map (CommRingCat.ofHom j)) (Spec.map (CommRingCat.ofHom i))).hom) U hUne
         rw [Category.assoc, pullbackLeftPullbackSndIso_hom_fst] at hm

@@ -1,10 +1,15 @@
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Definitions.Def_AlgebraicGeometry_MumfordTruncation
-import Theorems.Thm_TwoChartCech_Mumford_projective_K0
-import Theorems.Thm_TwoChartCech_Mumford_bijective_kerMapBaseChange
-import Theorems.Thm_TwoChartCech_Mumford_bijective_cokerMapBaseChange
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import Definitions.Def_AlgebraicGeometry_MumfordTruncation
+public import Theorems.Thm_TwoChartCech_Mumford_projective_K0
+public import Theorems.Thm_TwoChartCech_Mumford_bijective_kerMapBaseChange
+public import Theorems.Thm_TwoChartCech_Mumford_bijective_cokerMapBaseChange
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_Mumford_projective_ker_of_fibre_surjective
 
 set_option autoImplicit false

@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PlaceSpecialization
-import Definitions.Def_ModularCurve_QAdicPlaceMod
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_ord_add_eq_of_lt
-import Theorems.Thm_ModularCurve_jqNModC_mul_pow_eq_pow
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldC_of_isSeparable_jqNModC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PlaceSpecialization
+public import Definitions.Def_ModularCurve_QAdicPlaceMod
+public import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
+public import Theorems.Thm_AlgebraicCurve_Place_ord_add_eq_of_lt
+public import Theorems.Thm_ModularCurve_jqNModC_mul_pow_eq_pow
+public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldC_of_isSeparable_jqNModC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_red_surjective_of_level
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal
@@ -65,7 +70,7 @@ private theorem redlev_exists_pos_of_degree_eq_zero {K F : Type*} [Field K] [Fie
     have h2 : (0 : ℤ) ≤ (v.deg : ℤ) := Nat.cast_nonneg _
     nlinarith
   have hsum : AlgebraicCurve.Divisor.degree D = ∑ v ∈ D.support, D v * (v.deg : ℤ) := by
-    simp [AlgebraicCurve.Divisor.degree, Finsupp.liftAddHom_apply, Finsupp.sum]
+    simp [AlgebraicCurve.Divisor.degree, Finsupp.sum]
   have hmem : v₀ ∈ D.support := Finsupp.mem_support_iff.mpr hneg.ne
   have hsplit : D v₀ * (v₀.deg : ℤ) + ∑ v ∈ D.support.erase v₀, D v * (v.deg : ℤ)
       = ∑ v ∈ D.support, D v * (v.deg : ℤ) :=

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CohCarrier_HeckeData
-import Theorems.Thm_CohCarrier_HeckeData_finite_ML_and_free_ML
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_HeckeData
+public import Theorems.Thm_CohCarrier_HeckeData_finite_ML_and_free_ML
+public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_HeckeData_exists_linearEquiv_ML_prod_of_companion
 attribute [-instance] IharaLemma.IdempotentSplitting.isScalarTower_base_cornerModule IharaLemma.IdempotentSplitting.isScalarTower_base_cornerRing IharaLemma.IdempotentSplitting.algebraBaseCornerRing IharaLemma.IdempotentSplitting.smulCornerModule IharaLemma.IdempotentSplitting.moduleCornerModule IharaLemma.IdempotentSplitting.isLocalRing_cornerRing IharaLemma.IdempotentSplitting.coeOutCornerRing IharaLemma.IdempotentSplitting.isMaximal_𝔪 IharaLemma.IdempotentSplitting.isScalarTower_cornerModule IharaLemma.IdempotentSplitting.isLocalization_cornerRing
 attribute [-simp] IharaLemma.IdempotentSplitting.cornerRingLinearEquiv_apply IharaLemma.IdempotentSplitting.cornerRingLinearEquiv_symm_apply IharaLemma.IdempotentSplitting.coe_cornerSmul IharaLemma.IdempotentSplitting.mk.injEq IharaLemma.IdempotentSplitting.mk.sizeOf_spec IharaLemma.IdempotentSplitting.coe_toCornerRing IharaLemma.toCorner_apply
@@ -101,7 +106,7 @@ theorem comp_sq (T Dinv : Module.End R M) (c : R) (h : T * Dinv = Dinv * T) (x :
     comp T Dinv c (comp T Dinv c x) = diag T (comp T Dinv c x) - c • diag Dinv x := by
   obtain ⟨x, y⟩ := x
   have h' : T (Dinv x) = Dinv (T x) := congrArg (fun f : Module.End R M => f x) h
-  ext <;> simp [map_add, map_smul, map_neg, h'] <;> abel
+  ext <;> simp [map_smul, map_neg, h'] <;> abel
 
 theorem diag_comp_comm (T Dinv f : Module.End R M) (c : R) (hT : f * T = T * f)
     (hD : f * Dinv = Dinv * f) : diag f * comp T Dinv c = comp T Dinv c * diag f := by
@@ -109,7 +114,7 @@ theorem diag_comp_comm (T Dinv f : Module.End R M) (c : R) (hT : f * T = T * f)
   have hD' : ∀ v, f (Dinv v) = Dinv (f v) := fun v => congrArg (fun g : Module.End R M => g v) hD
   apply LinearMap.ext
   rintro ⟨x, y⟩
-  ext <;> simp [map_add, map_smul, map_neg, hT', hD']
+  ext <;> simp [map_add, map_neg, hT', hD']
 end CompanionOp
 
 section SemiLift
@@ -440,7 +445,7 @@ theorem κ₁_smul (hu : IsUnit (uHat DP σP)) (hd : IsUnit (dHat DP σP d)) (f 
     obtain ⟨x, rfl⟩ := σV.surjective γ
     rcases x with g | u
     · rw [ψ_X_inl, X_smul_raw, κ₁_apply, κ₁_apply, algebraMap_smul_ML, X_smul_mk, hopP_inl]
-      simp [diag]
+      simp
     · obtain rfl : u = () := rfl
       rw [ψ_X_inr, X_smul_raw, κ₁_apply, κ₁_apply,
         ψτ_smul_mk DV DP σV σP c d Dinv hopP_inl hopP_inr hDinv hDinv' hu hd]
@@ -461,11 +466,11 @@ theorem κ₂_smul (hu : IsUnit (uHat DP σP)) (hd : IsUnit (dHat DP σP d)) (f 
     obtain ⟨x, rfl⟩ := σV.surjective γ
     rcases x with g | u
     · rw [ψ_X_inl, X_smul_raw, κ₂_apply, κ₂_apply, algebraMap_smul_ML, X_smul_mk, hopP_inl]
-      simp [diag]
+      simp
     · obtain rfl : u = () := rfl
       rw [ψ_X_inr, X_smul_raw, κ₂_apply, κ₂_apply,
         ψτ_smul_mk DV DP σV σP c d Dinv hopP_inl hopP_inr hDinv hDinv' hu hd]
-      simp [diag]
+      simp
 end Operators
 
 section Localised
@@ -701,7 +706,7 @@ theorem exists_root [Nontrivial DV.ML] (hne : α ≠ β) :
     have h2 : φV DV 1 = 0 := h1
     rw [map_one] at h2
     obtain ⟨x, hx⟩ := exists_ne (0 : DV.ML)
-    exact hx (by simpa using congrArg (fun f : Module.End 𝒪 DV.ML => f x) h2)
+    exact hx (congrArg (fun f : Module.End 𝒪 DV.ML => f x) h2)
   haveI : Nontrivial (Loc DV ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr hI_ne
   haveI : IsLocalRing (Loc DV ⧸ I) :=
     IsLocalRing.of_surjective' (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
@@ -784,7 +789,7 @@ theorem exists_root [Nontrivial DV.ML] (hne : α ≠ β) :
     intro x
     have hr : Ideal.Quotient.mk I (A * A - τHat DV σV * A + algebraMap 𝒪 (Loc DV) c *
         Ring.inverse (dHatV DV σV d)) = 0 := by
-      simpa [tt, ee] using hroot
+      simpa [ee] using hroot
     have hmem : A * A - τHat DV σV * A + algebraMap 𝒪 (Loc DV) c * Ring.inverse (dHatV DV σV d) ∈ I :=
       Ideal.Quotient.eq_zero_iff_mem.mp hr
     exact congrArg (fun f : Module.End 𝒪 DV.ML => f x) (RingHom.mem_ker.mp hmem)

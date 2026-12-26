@@ -1,18 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_frickeInvolutionBar
-import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
+public import Definitions.Def_ModularCurve_CharPReduction
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_qExpand
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_frickeInvolutionBar
+public import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coe_mem_modularLocalized_or_coe_inv_mem_modularLocalized
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -54,11 +58,11 @@ theorem ϖ_eq_zero_iff (y : LaurentSeries A) :
   constructor
   · intro h n
     have h1 := congrArg (fun s : LaurentSeries (IsLocalRing.ResidueField A) => s.coeff n) h
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h1
+    simp only [coeffMap_coeff] at h1
     exact (IsLocalRing.residue_eq_zero_iff _).mp h1
   · intro h
     ext n
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero]
+    simp only [HahnSeries.coeff_zero]
     exact (IsLocalRing.residue_eq_zero_iff _).mpr (h n)
 
 theorem ι_C (a : A) : ι A (HahnSeries.C a) = algebraMap L (LaurentSeries L) (a : L) := by
@@ -165,7 +169,7 @@ theorem exists_primitive_scaling {x : LaurentSeries L} (hx : x ≠ 0) (M : Submo
   obtain ⟨n₁, hn₁⟩ : ∃ n, x.coeff n ≠ 0 := by
     by_contra h
     push Not at h
-    exact hx (by ext n; simpa using h n)
+    exact hx (by ext n; exact h n)
   have hcoeffN' : ∀ n, x.coeff n ∈ Submodule.span ℤ (T : Set L) := fun n => by
     rw [hTspan]; exact Submodule.subset_span ⟨n, rfl⟩
   have hTne : T.Nonempty := by
@@ -203,9 +207,9 @@ theorem exists_primitive_form {x : LaurentSeries L} (hx : x ≠ 0) (M : Submodul
     simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h1
     have h2 : (y.coeff n₀ : L) = 1 := by
       have := congrArg (fun s : LaurentSeries L => s.coeff n₀) hy
-      simp only [coeffMap_coeff, hcoeff] at this
+      simp only [hcoeff] at this
       rw [← hn₀]; exact this
-    have h3 : y.coeff n₀ = 1 := Subtype.ext (by simpa using h2)
+    have h3 : y.coeff n₀ = 1 := Subtype.ext (h2)
     rw [h3, map_one] at h1
     exact one_ne_zero h1
   · rw [hy, ← mul_assoc, ← map_mul, mul_inv_cancel₀ hc0, map_one, one_mul]
@@ -542,12 +546,12 @@ theorem exists_primitive_poly {r : L[X]} (hr : r ≠ 0) :
   · rw [hr₀, ← mul_assoc, ← map_mul, mul_inv_cancel₀ hc0, map_one, one_mul]
   · intro h
     have h1 := congrArg (fun p : (IsLocalRing.ResidueField A)[X] => p.coeff n₀) h
-    simp only [Polynomial.coeff_map, Polynomial.coeff_zero] at h1
+    simp only [Polynomial.coeff_map] at h1
     have h2 : (r₀.coeff n₀ : L) = 1 := by
       have := congrArg (fun p : L[X] => p.coeff n₀) hr₀
       simp only [Polynomial.coeff_map, Polynomial.coeff_C_mul, inv_mul_cancel₀ hc0] at this
       exact this
-    have h3 : r₀.coeff n₀ = 1 := Subtype.ext (by simpa using h2)
+    have h3 : r₀.coeff n₀ = 1 := Subtype.ext (h2)
     rw [h3, map_one] at h1
     exact one_ne_zero h1
 
@@ -1120,7 +1124,7 @@ theorem map_eq_zero_of_mem_maximalIdeal [CharZero K] [Algebra ℚ K] [Algebra.Is
     simp only [ZeroMemClass.coe_zero, Nat.cast_eq_zero] at this
     exact hq.out.ne_zero this
   obtain ⟨M, b, hMb⟩ := exists_pow_eq_mul_of_mem_maximalIdeal A hqA ⟨(q : K), hqmem⟩ hq0 a ha ha0
-  have hA : a ^ M = ⟨(q : K), hqmem⟩ * b := Subtype.ext (by simpa using hMb)
+  have hA : a ^ M = ⟨(q : K), hqmem⟩ * b := Subtype.ext (hMb)
   have hred : red a ^ M = 0 := by
     rw [← map_pow, hA, map_mul, show red ⟨(q : K), hqmem⟩ = (q : k) from ?_, CharP.cast_eq_zero,
       zero_mul]
@@ -1228,12 +1232,12 @@ theorem coe_τG_mem_nonunits_gaussComap [Fact N.Prime] [CharP kk N] :
   show frickeInvolutionBar N ((τG A N : gaussRing A N) : FF) ∈ (gaussRing A N).nonunits
   rw [frickeInvolutionBar_coe_τG]
   exact ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mpr
-    ⟨(dG A N).2, by simpa using (resHom_eq_zero_iff A N (dG A N)).mp (resHom_dG A N)⟩
+    ⟨(dG A N).2, (resHom_eq_zero_iff A N (dG A N)).mp (resHom_dG A N)⟩
 
 theorem coe_τG_not_mem_nonunits [Fact N.Prime] [CharP kk N] (hp : N.Prime) :
     ((τG A N : gaussRing A N) : FF) ∉ (gaussRing A N).nonunits := fun h => by
   obtain ⟨hm, hmax⟩ := ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mp h
-  have hmax' : τG A N ∈ IsLocalRing.maximalIdeal (gaussRing A N) := by simpa using hmax
+  have hmax' : τG A N ∈ IsLocalRing.maximalIdeal (gaussRing A N) := hmax
   exact (IsLocalRing.mem_maximalIdeal _).mp hmax'
     (isUnit_of_resHom_ne_zero A N (resHom_τG_ne_zero A N hp))
 
@@ -1398,10 +1402,10 @@ theorem forall_mem_nonunits_of_sum_mem_nonunits [CharP kk N]
 
   have hrX : resHom A N X = 0 := by
     have h := (mem_nonunits_gaussRing_iff A N X.2).mp (by rw [hXc]; exact h1)
-    simpa using h
+    exact h
   have hrY : resHom A N Y = 0 := by
     have h := (mem_nonunits_gaussRing_iff A N Y.2).mp (by rw [hYc]; exact h2)
-    simpa using h
+    exact h
   have hK1 : ∑ i ∈ Finset.range (N + 1), ρ i * (jqModC kk ^ N) ^ i = 0 := by
     rw [← hfrob, ← resHom_jNF A N, ← hrX, hX, map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -1597,11 +1601,11 @@ theorem coe_mem_modularLocalized_of_mem_adjoin {κ : FF}
     obtain ⟨vP, hvP⟩ := huPu.exists_left_inv
     have hvQc : ((vQ : gaussRing A N) : FF) = uQ⁻¹ := by
       have := congrArg (fun w : gaussRing A N => (w : FF)) hvQ
-      simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at this
+      simp only [MulMemClass.coe_mul] at this
       exact eq_inv_of_mul_eq_one_left this
     have hvPc : ((vP : gaussRing A N) : FF) = uP⁻¹ := by
       have := congrArg (fun w : gaussRing A N => (w : FF)) hvP
-      simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at this
+      simp only [OneMemClass.coe_one] at this
       exact eq_inv_of_mul_eq_one_left this
     refine ⟨?_, ?_⟩
     · rw [div_eq_mul_inv, ← hvQc]; exact mul_mem huPm vQ.2
@@ -1700,7 +1704,7 @@ theorem coe_mem_modularLocalized_of_mem_gaussRing (hA : A.LiesOverPrime N)
         apply hci
         have hbc : ((b : A) : AlgebraicClosure ℚ) * c = 1 := by
           have := congrArg (fun w : A => (w : AlgebraicClosure ℚ)) hb
-          simpa using this
+          exact this
         rw [show c⁻¹ = (b : AlgebraicClosure ℚ) from (eq_inv_of_mul_eq_one_left hbc).symm]
         exact b.2
 
@@ -1730,7 +1734,7 @@ theorem coe_mem_modularLocalized_of_mem_gaussRing (hA : A.LiesOverPrime N)
         apply heA
         have hbc : ((b : A) : AlgebraicClosure ℚ) * e⁻¹ = 1 := by
           have := congrArg (fun w : A => (w : AlgebraicClosure ℚ)) hb
-          simpa using this
+          exact this
         rw [show e = (b : AlgebraicClosure ℚ) from by
           have := eq_inv_of_mul_eq_one_left hbc; rw [inv_inv] at this; exact this.symm]
         exact b.2

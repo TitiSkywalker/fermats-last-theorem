@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_AlgebraicGeometry_exists_comp_eq_of_isOpenImmersion_of_abelianSchemePropertyBundle
-import Theorems.Thm_AlgebraicGeometry_exists_eq_snd_comp_of_comp_eq_const_of_isProper
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_baseChange_of_field
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
-import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk
-import Theorems.Thm_AlgebraicGeometry_mem_of_isSeparated_of_forall_smoothProperCurve_opens_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_AlgebraicGeometry_exists_comp_eq_of_isOpenImmersion_of_abelianSchemePropertyBundle
+public import Theorems.Thm_AlgebraicGeometry_exists_eq_snd_comp_of_comp_eq_const_of_isProper
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_baseChange_of_field
+public import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
+public import Theorems.Thm_AlgebraicGeometry_mem_of_isSeparated_of_forall_smoothProperCurve_opens_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_comp_mul_eq_mul_comp_of_comp_one_eq_one_of_abelianSchemePropertyBundle
 attribute [-instance] instTopologicallyFGOfFiniteType AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin
 attribute [-instance] AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
@@ -278,7 +282,7 @@ theorem goodSet_stable
     simp only [Category.assoc, tW]
     rw [pullback.condition, reassoc_of% hψ, ← morphismRestrict_ι_assoc]⟩
   let bW : SchemeHomOver tW f := ⟨W.ι ≫ prG ≫ pullback.fst f σ, by
-    simp only [Category.assoc, tW]
+    simp only [Category.assoc]
     rw [pullback.condition, ← pullback.condition_assoc]⟩
 
   let δ : (W : Scheme.{u}) ⟶ A := (defect L LA φ tW aW bW).1
@@ -322,12 +326,12 @@ theorem goodSet_stable
         have ha : schemeHomOverComp lU htU aW =
             ⟨ψ ≫ pullback.fst f σ, by rw [Category.assoc, pullback.condition, reassoc_of% hψ]⟩ := by
           apply Subtype.ext
-          simp only [GoodReductionJacobian.schemeHomOverComp_coe, aW]
+          simp only [GoodReductionJacobian.schemeHomOverComp_coe]
           rw [liftW_res_assoc, Category.id_comp]
         have hb : schemeHomOverComp lU htU bW = L.one (U.ι ≫ c ≫ σ) := by
           rw [← L.one_natural (𝟙 _) _ _ (Category.comp_id _)]
           apply Subtype.ext
-          simp only [GoodReductionJacobian.schemeHomOverComp_coe, bW]
+          simp only [GoodReductionJacobian.schemeHomOverComp_coe]
           rw [reassoc_of% hlU, pullback.lift_snd_assoc, Category.assoc, unitPt_fst]
           simp only [Category.assoc]
         rw [ha, hb, (defect_eq_one_iff L LA φ _ _ _).mpr (isHomAt_one_right L LA φ hφ _ _),
@@ -354,7 +358,7 @@ theorem goodSet_stable
       rw [reassoc_of% hsr, pullback.lift_fst_assoc, Category.assoc, Category.assoc, reassoc_of% hr]
     have ha : schemeHomOverComp sr hst aW = cstPt σ (r ≫ ψ) hrg := by
       apply Subtype.ext
-      simp only [GoodReductionJacobian.schemeHomOverComp_coe, aW, cstPt, Category.assoc]
+      simp only [GoodReductionJacobian.schemeHomOverComp_coe, aW, cstPt]
       rw [liftW_res_assoc]
       simp only [Category.assoc, fG]
     have hb : schemeHomOverComp sr hst bW = piPt σ := by
@@ -405,11 +409,11 @@ theorem isHomAt_point [IsAlgClosed K]
   have H' := isHomAt_natural L LA φ _ σ x' hx' _ _ H
   have h1 : schemeHomOverComp x' hx' (cstPt σ g hg) = γ := by
     apply Subtype.ext
-    simp only [GoodReductionJacobian.schemeHomOverComp_coe, cstPt, x', g]
+    simp only [GoodReductionJacobian.schemeHomOverComp_coe, cstPt, g]
     rw [pullback.lift_snd_assoc, Category.id_comp, pullback.lift_fst]
   have h2 : schemeHomOverComp x' hx' (piPt σ) = x := by
     apply Subtype.ext
-    simp only [GoodReductionJacobian.schemeHomOverComp_coe, piPt, x']
+    simp only [GoodReductionJacobian.schemeHomOverComp_coe, piPt]
     rw [pullback.lift_fst]
   rwa [h1, h2] at H'
 

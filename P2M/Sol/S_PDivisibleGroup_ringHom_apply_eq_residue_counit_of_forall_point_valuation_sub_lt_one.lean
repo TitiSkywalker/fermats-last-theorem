@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_algHom_apply_mem_of_moduleFinite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_PDivisibleGroup_Points
+public import Theorems.Thm_ValuationSubring_algHom_apply_mem_of_moduleFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_ringHom_apply_eq_residue_counit_of_forall_point_valuation_sub_lt_one
 
 set_option autoImplicit false

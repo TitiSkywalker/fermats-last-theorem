@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_NumberField_AdelicHaar
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_borel_mul_gl2Weyl_mul_unipotentGL2_eq_of_integral
 
 set_option autoImplicit false
@@ -48,7 +54,7 @@ theorem solution
         * ((g⁻¹ : GL (Fin 2) (v.adicCompletion F)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) = 1) from by
           rw [← Matrix.GeneralLinearGroup.coe_mul, mul_inv_cancel, Matrix.GeneralLinearGroup.coe_one])
     simp only [hgm, hgim, Matrix.mul_fin_two] at h1
-    simpa using h1
+    exact h1
 
   have mem_iff : ∀ y : v.adicCompletion F, y ∈ v.adicCompletionIntegers F ↔ Valued.v y ≤ 1 :=
     fun y => Iff.rfl

@@ -1,13 +1,16 @@
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Theorems.Thm_AutomorphicForm_isHaarMeasure_and_isMulRightInvariant_unipotentHaar
-import Theorems.Thm_MeasureTheory_Measure_exists_isHaarMeasure_map_continuousMulEquiv_eq_prod
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_UnipotentQuotient
+public import Definitions.Def_LanglandsTunnell_DeltaLift
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
+public import Theorems.Thm_AutomorphicForm_isHaarMeasure_and_isMulRightInvariant_unipotentHaar
+public import Theorems.Thm_MeasureTheory_Measure_exists_isHaarMeasure_map_continuousMulEquiv_eq_prod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_Converse_exists_isHaarMeasure_map_unipotentHaar_eq_prod_map_val
 
@@ -275,7 +278,7 @@ open NumberField.InfinitePlace.Completion
 private theorem generalLinearGroup_map_unipotentGL2 {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (x : A) :
     Matrix.GeneralLinearGroup.map f (unipotentGL2 x) = unipotentGL2 (f x) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.map]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem unipotentGL2_mem_adelicUnipotent (x : AdeleRing (𝓞 ℚ) ℚ) : unipotentGL2 x ∈ adelicUnipotent ℚ :=
   ⟨Multiplicative.ofAdd x, rfl⟩
@@ -432,7 +435,7 @@ private theorem coe_range_unipotentGL2Hom :
   · rintro ⟨y, rfl⟩
     change Units.val (unipotentGL2 y.toAdd) 0 0 = 1 ∧ Units.val (unipotentGL2 y.toAdd) 1 0 = 0 ∧
       Units.val (unipotentGL2 y.toAdd) 1 1 = 1
-    simp [unipotentGL2]
+    simp
   · rintro ⟨h00, h10, h11⟩
     refine ⟨Multiplicative.ofAdd (Units.val g 0 1), ?_⟩
     change unipotentGL2 (Units.val g 0 1) = g

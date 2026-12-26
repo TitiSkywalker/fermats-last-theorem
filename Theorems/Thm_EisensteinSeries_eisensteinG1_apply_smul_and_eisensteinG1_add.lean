@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_EisensteinSeries_WeierstrassZeta
-import P2M.Util
-import P2M.Sol.S_EisensteinSeries_eisensteinG1_apply_smul_and_eisensteinG1_add
+module
+public import Mathlib
+public import Definitions.Def_EisensteinSeries_WeierstrassZeta
+public import P2M.Util
+public import P2M.Sol.S_EisensteinSeries_eisensteinG1_apply_smul_and_eisensteinG1_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

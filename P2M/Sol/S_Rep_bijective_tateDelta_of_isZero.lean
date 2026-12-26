@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import Theorems.Thm_Rep_exact_tateMap_tateDelta
-import Theorems.Thm_Rep_exact_tateDelta_tateMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import Theorems.Thm_Rep_exact_tateMap_tateDelta
+public import Theorems.Thm_Rep_exact_tateDelta_tateMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_bijective_tateDelta_of_isZero
 
 set_option autoImplicit false
@@ -16,8 +21,7 @@ theorem solution {k G : Type u} [CommRing k] [Group G] [Fintype G]
     (h₀ : CategoryTheory.Limits.IsZero (X.X₂.tateCohomology n))
     (h₁ : CategoryTheory.Limits.IsZero (X.X₂.tateCohomology (n + 1))) :
     Function.Bijective (Rep.tateδ hX n).hom := by
-  have zelt : ∀ {M : ModuleCat.{u} k}, CategoryTheory.Limits.IsZero M → ∀ x : M, x = 0 := fun hM x => by
-    simpa using congrArg (fun ψ => ψ.hom x) (hM.eq_of_src (𝟙 _) 0)
+  have zelt : ∀ {M : ModuleCat.{u} k}, CategoryTheory.Limits.IsZero M → ∀ x : M, x = 0 := fun hM x => congrArg (fun ψ => ψ.hom x) (hM.eq_of_src (𝟙 _) 0)
   constructor
   · have ex := Rep.exact_tateMap_tateDelta hX n
     intro y₁ y₂ h

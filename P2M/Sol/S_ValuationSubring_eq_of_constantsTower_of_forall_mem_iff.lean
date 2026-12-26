@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_existsUnique_valuationSubring_of_pow_eq_mul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_existsUnique_valuationSubring_of_pow_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_eq_of_constantsTower_of_forall_mem_iff
 
 set_option autoImplicit false
@@ -305,14 +310,14 @@ theorem solution
     have hϖint : IsIntegral k ((ϖ' : ↥L) : F) := by
       have h1 : IsIntegral k (IntermediateField.AdjoinSimple.gen k ((ϖ' : ↥L) : F)) := IsIntegral.of_finite k _
       have h2 := h1.map (IntermediateField.val _)
-      simpa using h2
+      exact h2
     have hdeg : (minpoly k ((ϖ' : ↥L) : F)).natDegree = n := by
       rw [← IntermediateField.adjoin.finrank hϖint]; exact hfin
     have huvF : ((u : ↥L) : F) * ((v : ↥L) : F) = 1 := by
-      have := congrArg (fun z : ↥L => (z : F)) huv; simpa using this
+      have := congrArg (fun z : ↥L => (z : F)) huv; exact this
     have hϖF : ((ϖ' : ↥L) : F) ^ n = algebraMap k F π₀ * ((u : ↥L) : F) := by
       have := congrArg (fun z : ↥L => (z : F)) hϖn
-      simp only [SubmonoidClass.coe_pow, MulMemClass.coe_mul] at this
+      simp only [SubmonoidClass.coe_pow] at this
       rw [this]
       rfl
     let d : LayerData F₀ W₀ π₀ :=

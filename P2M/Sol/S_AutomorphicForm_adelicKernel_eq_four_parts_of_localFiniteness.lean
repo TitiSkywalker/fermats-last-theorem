@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_adelicKernel_eq_four_parts_of_localFiniteness
 
 set_option autoImplicit false
@@ -106,7 +112,7 @@ theorem union_cells_eq_univ :
     centralCell K ∪ (ellipticCell K ∪ (hyperbolicCell K ∪ unipotentCell K)) = Set.univ := by
   ext γ
   simp only [Set.mem_union, Set.mem_univ, iff_true, centralCell, ellipticCell,
-    hyperbolicCell, unipotentCell, Set.mem_setOf_eq]
+    unipotentCell, Set.mem_setOf_eq]
   exact classification_charpoly _
 
 theorem disjoint_central_rest :
@@ -176,5 +182,4 @@ theorem solution
       = AutomorphicForm.adelicKernelCentralPart F f x y
         + AutomorphicForm.adelicKernelEllipticPart F f x y
         + AutomorphicForm.adelicKernelHyperbolicPart F f x y
-        + AutomorphicForm.adelicKernelUnipotentPart F f x y := by
-  exact M4aP3B.Rows.adelicKernel_eq_four_parts_impl F h hC hsupp x y
+        + AutomorphicForm.adelicKernelUnipotentPart F f x y := M4aP3B.Rows.adelicKernel_eq_four_parts_impl F h hC hsupp x y

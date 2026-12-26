@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1Diamond
-import Definitions.Def_ModularCurve_XH
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_slash_of_mem_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1Diamond
+public import Definitions.Def_ModularCurve_XH
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_slash_of_mem_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_monoidHom_diamondAut_mem_xHFunctionField_iff
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ def qC (F : ℍ → ℂ) : LaurentSeries ℂ :=
   HahnSeries.ofPowerSeries ℤ ℂ (qExpansion 1 F)
 
 theorem T_mem_Gamma1 (M : ℕ) : ModularGroup.T ∈ Gamma1 M := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem one_mem_strictPeriods (M : ℕ) : (1 : ℝ) ∈ (Γ₁(M)).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (T_mem_Gamma1 M)]
@@ -172,7 +177,7 @@ theorem mul_inv_mem_Gamma1 {γ γ' : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) (hγ' :
       linear_combination this⟩ := Matrix.SpecialLinearGroup.SL2_inv_expl γ'
   rw [Gamma1_mem, hinv]
   simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two,
-    Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, Matrix.empty_val', Int.cast_add, Int.cast_mul, Int.cast_neg, hc, hc',
     Fin.isValue]
   refine ⟨?_, ?_, ?_⟩
@@ -196,7 +201,7 @@ theorem mul_apply_zero_zero {γ γ' : SL(2, ℤ)} (hγ' : γ' ∈ Gamma0 M) :
     (((γ * γ') 0 0 : ℤ) : ZMod M) = ((γ 0 0 : ℤ) : ZMod M) * ((γ' 0 0 : ℤ) : ZMod M) := by
   have hc' : ((γ' 1 0 : ℤ) : ZMod M) = 0 := Gamma0_mem.mp hγ'
   simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, Int.cast_add,
-    Int.cast_mul, hc', mul_zero, add_zero, Fin.isValue]
+    Int.cast_mul, hc', mul_zero, add_zero]
 
 theorem exists_gamma0_apply_eq {d : ℕ} (hd : Nat.Coprime d M) :
     ∃ γ : SL(2, ℤ), γ ∈ Gamma0 M ∧ ((γ 0 0 : ℤ) : ZMod M) = (d : ZMod M) := by
@@ -553,7 +558,7 @@ theorem slash_listProd (F : ι → ModularForm Γ₁(M) k) (l : List ι) (γ : S
         List.map_cons, List.prod_cons]
 
 theorem smul_eq_const_mul (c : ℂ) (F : ℍ → ℂ) : c • F = (fun _ => c) * F := by
-  funext τ; simp [Pi.smul_apply, smul_eq_mul]
+  funext τ; simp [smul_eq_mul]
 
 end Products
 

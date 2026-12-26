@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 
-import Theorems.Thm_AlgebraicGeometry_exists_algEquiv_sections_pullback_fst_preimage_tensor_of_isAffineOpen
-import P2M.Util
+public import Theorems.Thm_AlgebraicGeometry_exists_algEquiv_sections_pullback_fst_preimage_tensor_of_isAffineOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_algEquiv_sections_preimage_tensor_of_isPullback_of_isAffineOpen
 
 set_option autoImplicit false
@@ -71,7 +76,7 @@ theorem solution
     rw [Scheme.Hom.appLE_comp_appLE]
     exact appLE_self_of_eq_id _ e.inv_hom_id _ _
   have hθ2 : ∀ V, θinv V ≫ θto V = 𝟙 _ := fun V => by
-    simp only [θto, θinv]
+    simp only [θinv]
     rw [Scheme.Hom.appLE_comp_appLE]
     exact appLE_self_of_eq_id _ e.hom_inv_id _ _
   let θ : ∀ V : A.Opens, Γ(pullback f g, (pullback.fst f g) ⁻¹ᵁ V) ≃+* Γ(B, π ⁻¹ᵁ V) := fun V =>

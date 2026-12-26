@@ -1,19 +1,19 @@
-import Definitions.Def_SchurMultiplierTrivial
-import Mathlib.GroupTheory.NoncommCoprod
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Data.ZMod.Basic
-import Mathlib.NumberTheory.Basic
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.LinearCombination
-import Mathlib.GroupTheory.Transfer
-import Mathlib.GroupTheory.Abelianization.Defs
-import Definitions.Def_IharaMennickeCarrier
-import Theorems.Thm_Ihara_mennickeQ_le_commutator_sup_mennickeQ_mul
-import Theorems.Thm_Ihara_mennickeLemma21
-import Theorems.Thm_Ihara_normalClosure_mennickeA_eq_top
-import P2M.Util
+module
+public import Definitions.Def_SchurMultiplierTrivial
+public import Mathlib.GroupTheory.NoncommCoprod
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.NumberTheory.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.GroupTheory.Transfer
+public import Definitions.Def_IharaMennickeCarrier
+public import Theorems.Thm_Ihara_mennickeQ_le_commutator_sup_mennickeQ_mul
+public import Theorems.Thm_Ihara_normalClosure_mennickeA_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_pow_card_mem_mennickeQ_mul
 
 namespace Ihara
@@ -45,7 +45,7 @@ theorem slToAway_mennickeA_coe :
       !![1, 0; 1, 1] := by
   rw [coe_slToAway, mennickeA_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem slToAway_mennickeA_pow_coe (k : ℕ) :
     (((slToAway q mennickeA) ^ k : SL(2, ZAway q)) :
@@ -53,7 +53,7 @@ theorem slToAway_mennickeA_pow_coe (k : ℕ) :
       !![1, 0; ((k : ℕ) : ZAway q), 1] := by
   rw [← map_pow, coe_slToAway, mennickeA_pow_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem mennickeU_mul_mennickeA_pow_sq :
     mennickeU q * (slToAway q mennickeA) ^ (q ^ 2) =
@@ -202,7 +202,7 @@ theorem slAwayReduction_eq_map_castHom (m m' : ℕ) (hdvd : m' ∣ m) (hmq : Nat
     rfl
   rw [slAwayReduction_coe, hR, Matrix.map_map]
   ext i j
-  simp only [Matrix.map_apply, Function.comp_apply]
+  simp only [Matrix.map_apply]
   exact (DFunLike.congr_fun (castHom_comp_zAwayToZMod q hmq hm'q hdvd)
     (((x : SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) i j)).symm
 
@@ -674,8 +674,7 @@ theorem stemExtension_pow_index_eq_one' {E G : Type*} [Group E] [Group G]
         (MonoidHom.transfer (MonoidHom.id ↥((Subgroup.zpowers g).comap π)))
         hxcomm)
   rw [htr] at hker1
-  have hval : x ^ ((Subgroup.zpowers g).comap π).index = 1 := by
-    simpa using congrArg Subtype.val hker1
+  have hval : x ^ ((Subgroup.zpowers g).comap π).index = 1 := congrArg Subtype.val hker1
   rw [← hidx]
   exact hval
 

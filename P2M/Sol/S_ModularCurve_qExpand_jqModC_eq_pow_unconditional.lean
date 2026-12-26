@@ -1,7 +1,11 @@
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_map_intCast_pow_char_eq_qExpand
-import Mathlib.RingTheory.Algebraic.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_map_intCast_pow_char_eq_qExpand
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpand_jqModC_eq_pow_unconditional
 
 noncomputable section

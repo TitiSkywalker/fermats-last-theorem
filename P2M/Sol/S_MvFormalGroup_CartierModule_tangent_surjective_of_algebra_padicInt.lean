@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_BigWittLaw
-import Definitions.Def_MvFormalGroup_ArtinHasse
-import Theorems.Thm_MvFormalGroup_ArtinHasse_map_series_eq_map_exp_subst
-import Theorems.Thm_MvFormalGroup_BigWittLaw_exists_hom_subst_curveFam_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_BigWittLaw
+public import Definitions.Def_MvFormalGroup_ArtinHasse
+public import Theorems.Thm_MvFormalGroup_ArtinHasse_map_series_eq_map_exp_subst
+public import Theorems.Thm_MvFormalGroup_BigWittLaw_exists_hom_subst_curveFam_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_CartierModule_tangent_surjective_of_algebra_padicInt
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 
@@ -108,7 +113,7 @@ theorem cancel_unit_left {u a b : A⟦X⟧} (hu : IsUnit u) (h : u * a = u * b) 
     a = b := by
   obtain ⟨v, rfl⟩ := hu
   have := congr_arg (fun x => (↑v⁻¹ : A⟦X⟧) * x) h
-  simpa [← mul_assoc] using this
+  simpa using this
 
 theorem logOf_mul_of_constantCoeff_one {f g : A⟦X⟧}
     (hf : constantCoeff f = 1) (hg : constantCoeff g = 1) :
@@ -575,7 +580,7 @@ theorem pairFam_famInt (b : Fin 2) (m : ℕ) :
   have hblk : WittLaw.blk (R := R) b = fun m' =>
       ((MvPolynomial.X (b, m') : MvPolynomial (Fin 2 × ℕ) R) : MvPowerSeries (Fin 2 × ℕ) R) := by
     funext m'
-    simp [WittLaw.blk, MvPolynomial.coe_X]
+    simp [WittLaw.blk]
   rw [hblk, MvPowerSeries.subst_coe, aeval_coe_eq_coe_bind₁]
 
 theorem subst_addFam_famInt (n : ℕ) :

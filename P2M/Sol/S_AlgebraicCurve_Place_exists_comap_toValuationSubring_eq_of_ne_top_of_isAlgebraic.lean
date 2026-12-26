@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring_of_finiteDimensional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring_of_finiteDimensional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_exists_comap_toValuationSubring_eq_of_ne_top_of_isAlgebraic
 
 set_option autoImplicit false
@@ -58,7 +63,7 @@ theorem solution
     intro hV
     apply hW
     rw [← hcomap, hV]
-    ext y; simp [ValuationSubring.mem_comap, ValuationSubring.mem_top]
+    ext y; simp [ValuationSubring.mem_top]
   have hVκ : ∀ a : κ, algebraMap κ E a ∈ V := fun a => by
     rw [IsScalarTower.algebraMap_apply κ k E]; exact hmemV _ (hκ a)
   obtain ⟨w, hw⟩ := AlgebraicCurve.Place.exists_of_valuationSubring_of_finiteDimensional x V hVκ hVtop

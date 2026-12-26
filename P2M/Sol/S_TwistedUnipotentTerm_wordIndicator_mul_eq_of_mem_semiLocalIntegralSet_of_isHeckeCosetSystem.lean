@@ -1,6 +1,12 @@
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import P2M.Util
+module
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwistedUnipotentTerm_wordIndicator_mul_eq_of_mem_semiLocalIntegralSet_of_isHeckeCosetSystem
 
 set_option autoImplicit false
@@ -285,7 +291,7 @@ open scoped TensorProduct.RightActions in
 theorem mem_semiLocalIntegralSet_iff_coordGL (g : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
     g ∈ semiLocalIntegralSet K L v ↔
       ∀ w : v.Extension (𝓞 L), coordGL K L v w g ∈ localIntegralSet L w.1 := by
-  simp only [semiLocalIntegralSet, mem_integralUnitsSet, mem_localIntegralSet, ← map_inv, coordGL_apply,
+  simp only [semiLocalIntegralSet, mem_integralUnitsSet, ← map_inv, coordGL_apply,
     mem_semiLocalIntegers_iff]
   constructor
   · rintro ⟨ha, hb⟩ w

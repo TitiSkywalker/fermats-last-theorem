@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_FunctionField
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_DrinfeldCurve_isDomain_coordRing_of_ne_one
-import Theorems.Thm_DrinfeldCurve_isCurveOver_drinfeldFunctionField
-import Theorems.Thm_AlgebraicCurve_exists_isCurveOver_adjoin_range_eq_top_apply_algEquiv_eq_pow_of_pow_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Theorems.Thm_DrinfeldCurve_isDomain_coordRing_of_ne_one
+public import Theorems.Thm_DrinfeldCurve_isCurveOver_drinfeldFunctionField
+public import Theorems.Thm_AlgebraicCurve_exists_isCurveOver_adjoin_range_eq_top_apply_algEquiv_eq_pow_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_exists_isCurveOver_adjoin_range_eq_top_apply_hFunctionFieldAction_eq_pow
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C
@@ -206,12 +211,12 @@ theorem apply_j_eq_j_pow (q : ℕ) [Fact q.Prime] (k : Type) [Field k] [Algebra 
     · intro c
       have hc : (mk q (GaloisField q 2) : MvPolynomial (Fin 2) (GaloisField q 2) →+* CoordRing q (GaloisField q 2))
           (MvPolynomial.C c) = algebraMap (GaloisField q 2) (CoordRing q (GaloisField q 2)) c := rfl
-      simp only [RingHom.comp_apply, hc, hg₁, hg₂, hι]
+      simp only [RingHom.comp_apply, hc, hg₁, hg₂]
       rw [iterateFrobenius_def, ← map_pow, ← map_pow, ← hcardF, FiniteField.pow_card,
         j_algebraMap, ι₀_algebraMap, ← IsScalarTower.algebraMap_apply k (CoordRing q k)]
       exact φ.commutes _
     · intro i
-      simp only [RingHom.comp_apply, hg₁, hg₂, hι, iterateFrobenius_def, map_pow]
+      simp only [RingHom.comp_apply, hg₁, hg₂, iterateFrobenius_def, map_pow]
       fin_cases i
       · change φ (j q (GaloisField q 2) k (algebraMap _ _ (x q (GaloisField q 2)))) =
           (j q (GaloisField q 2) k (algebraMap _ _ (x q (GaloisField q 2)))) ^ q ^ 2
@@ -307,11 +312,11 @@ theorem apply_hFunctionFieldAction_comm
     · intro a
       have ha : algebraMap (CoordRing q k) (drinfeldFunctionField q k) (mk q k (C a)) = algebraMap k _ a := by
         rw [algebraMap_mk, MvPolynomial.aeval_C]
-      simp only [RingHom.comp_apply, RingHom.coe_coe, AlgEquiv.coe_algHom]
+      simp only [RingHom.comp_apply, RingHom.coe_coe]
       rw [ha]
       simp only [AlgHom.commutes, AlgEquiv.commutes]
     · intro j
-      simp only [RingHom.comp_apply, RingHom.coe_coe, AlgEquiv.coe_algHom]
+      simp only [RingHom.comp_apply, RingHom.coe_coe]
       change φ (σ (gen q k j)) = σ (φ (gen q k j))
       rw [hφgen, map_pow, hσgen]
       simp only [map_add, map_mul, AlgHom.commutes, hφgen]

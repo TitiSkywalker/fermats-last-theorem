@@ -1,10 +1,15 @@
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_sum_mul_eval_sphere_eq_of_isHomogeneous
-import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedPicture_act_det_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eval_inducedPicture_act_eq_zero_of_forall_eval_orthogonal_eq_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eval_sum_act_quadric_realise_pderiv_pderiv_eq_half_eval_realise_lowerTwo
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eval_sum_act_quadric_realise_rot_pderiv_eq_half_eval_realise_lowerOne
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_sum_mul_eval_sphere_eq_of_isHomogeneous
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedPicture_act_det_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eval_inducedPicture_act_eq_zero_of_forall_eval_orthogonal_eq_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eval_sum_act_quadric_realise_pderiv_pderiv_eq_half_eval_realise_lowerTwo
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eval_sum_act_quadric_realise_rot_pderiv_eq_half_eval_realise_lowerOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_read_lowerTwo_xi_and_read_lowerOne_xi_of_read_polynomial_actStable
 
 set_option autoImplicit false
@@ -149,7 +154,7 @@ theorem eval_aeval_Lsub (o : Fin 3 → Fin 3 → ℝ) (x : Fin 3 → ℂ) (q : R
   have h := congrArg (fun φ : R3 →ₐ[ℂ] ℂ => φ q) (comp_aeval (Lsub o) (aeval (R := ℂ) x))
   have h' : eval x (aeval (Lsub o) q) = eval (fun i => aeval x (Lsub o i)) q := h
   rw [h']
-  exact congrArg (fun f : Fin 3 → ℂ => eval f q) (funext fun i => by simp [Lsub, map_sum, map_mul, eval_C, eval_X])
+  exact congrArg (fun f : Fin 3 → ℂ => eval f q) (funext fun i => by simp [Lsub, map_mul, eval_C, eval_X])
 
 def Λ (a b j : Fin 3) : R3 →ₗ[ℂ] ℂ :=
   (aeval (R := ℂ) (fun t : Fin 3 => if t = j then (1 : ℂ) else 0)).toLinearMap.comp
@@ -169,7 +174,7 @@ theorem pderiv_comm (i j : Fin 3) (p : R3) :
     split_ifs <;> simp
   have h2 := congrArg (fun D : Derivation ℂ R3 R3 => D p) h
   simp only [Derivation.commutator_apply] at h2
-  have h3 : pderiv i (pderiv j p) - pderiv j (pderiv i p) = 0 := by simpa using h2
+  have h3 : pderiv i (pderiv j p) - pderiv j (pderiv i p) = 0 := h2
   exact sub_eq_zero.mp h3
 
 theorem target_eq_Λ (o : Fin 3 → Fin 3 → ℝ) (p : R3) (a b j : Fin 3) :
@@ -446,7 +451,7 @@ theorem realise_functional (Λ : R3 →ₗ[ℂ] ℂ) (W : Submodule ℂ R9)
         eval (fun i : Fin 3 => (((Matrix.of o * HH j (u n)) i j : ℝ) : ℂ)) p := by
       rw [eval_aeval_Lsub]
       exact congrArg (fun f : Fin 3 → ℂ => eval f p) (funext fun i => by
-        simp [Matrix.mul_apply, HH_col j (u n) (hu n), Complex.ofReal_sum, Complex.ofReal_mul])
+        simp [Matrix.mul_apply, HH_col j (u n) (hu n), Complex.ofReal_mul])
     have hdet : detC o ^ α = detC (HH j (u n)) ^ α * detC (Matrix.of o * HH j (u n)) ^ α := by
       rw [detC_mul, mul_pow, mul_comm (detC (Matrix.of o) ^ α), ← mul_assoc,
         detC_pow_mul_self _ hHo, one_mul]

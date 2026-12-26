@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceLinMap
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import Theorems.Thm_AlgebraicGeometry_Proj_basicOpen_mul_eq_basicOpen_awayToSection
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_linMap_comp_pi
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_smul_of_forall_exists_bijective_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceLinMap
+public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+public import Theorems.Thm_AlgebraicGeometry_Proj_basicOpen_mul_eq_basicOpen_awayToSection
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_linMap_comp_pi
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_smul_of_forall_exists_bijective_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_sigma_eq_sum_smul_toProj_eq_comp_linMap
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ variable {M}
 
 theorem resTop_map {s : Γ(M, ⊤)} {V W : X.Opens} (h : W ≤ V) :
     M.presheaf.map (homOfLE h).op (resTop M s V) = resTop M s W := by
-  simp only [resTop, ← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
+  simp only [resTop, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
   rfl
 
 namespace IsFrameOn
@@ -64,11 +69,11 @@ theorem map_algR {V W : X.Opens} (ι : W ⟶ V) (r : R) :
     X.presheaf.map ι.op (algR f V r) = algR f W r := by
   change ((((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop ≫ X.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op) ≫
     X.presheaf.map ι.op).hom r) = _
-  simp only [algR, Category.assoc, ← Functor.map_comp, ← op_comp]
+  simp only [Category.assoc, ← Functor.map_comp, ← op_comp]
   rfl
 
 theorem algR_top (r : R) : algR f ⊤ r = f.appTop ((Scheme.ΓSpecIso (.of R)).inv r) := by
-  simp only [algR, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
+  simp only [algR, RingHom.coe_comp, Function.comp_apply]
   have : (homOfLE (le_top : (⊤ : X.Opens) ≤ ⊤)) = 𝟙 _ := rfl
   rw [this, op_id, X.presheaf.map_id]; rfl
 
@@ -181,7 +186,7 @@ abbrev ell (i : Fin (N + 1)) : MvPolynomial (Fin (N + 1)) R := ProjSpace.linSubs
 
 theorem ell_mem (i : Fin (N + 1)) : ell U i ∈ 𝒜 1 := (ProjSpace.linSubst R N U).2 (ProjSpace.X_mem_one R N i)
 
-theorem ell_mem' (i : Fin (N + 1)) : ell U i ∈ 𝒜 (1 • 1) := by simpa using ell_mem U i
+theorem ell_mem' (i : Fin (N + 1)) : ell U i ∈ 𝒜 (1 • 1) := ell_mem U i
 
 def ellOver (i k : Fin (N + 1)) : Away 𝒜 (MvPolynomial.X k) :=
   Away.mk 𝒜 (ProjSpace.X_mem_one R N k) 1 (ell U i) (ell_mem' U i)
@@ -192,7 +197,7 @@ theorem ellOver_eq_sum (i k : Fin (N + 1)) :
   have hval : (HomogeneousLocalization.val : Away 𝒜 (MvPolynomial.X k) → Localization.Away (MvPolynomial.X k))
       = (algebraMap (Away 𝒜 (MvPolynomial.X k)) (Localization.Away (MvPolynomial.X k))) := rfl
   rw [hval, map_sum]
-  simp only [map_mul, ← hval, ellOver, ell, ProjSpace.linSubst_X, ProjSpace.ratio, Away.val_mk, ProjSpace.val_algebraMap,
+  simp only [map_mul, ← hval, ellOver, ProjSpace.linSubst_X, ProjSpace.ratio, Away.val_mk, ProjSpace.val_algebraMap,
     ← Localization.mk_one_eq_algebraMap, Localization.mk_mul, ProjSpace.linForm]
   rw [← Localization.mk_sum, one_mul]
 
@@ -235,7 +240,7 @@ theorem algR_top' (r : R) : algR f ⊤ r = (f.appLE ⊤ ⊤ le_top).hom ((Scheme
 
 theorem resTop_σ' (i : Fin (N + 1)) (V : X.Opens) :
     resTop M (σ' 𝔓 U i) V = ∑ j, algR f V (U i j) • resTop M (𝔓.σ j) V := by
-  simp only [σ', resTop, map_sum, Scheme.Modules.map_smul]
+  simp only [σ', map_sum, Scheme.Modules.map_smul]
   refine Finset.sum_congr rfl fun j _ => ?_
   congr 1
   rw [← algR_top', map_algR]
@@ -317,7 +322,7 @@ theorem linMap_app_awayToSection (i : Fin (N + 1)) (z : Away 𝒜 (MvPolynomial.
   have h := Proj.awayToSection_comp_appLE (ProjSpace.linSubst R N U) (ProjSpace.irrelevant_le_map_linSubst R N U hU)
     (ProjSpace.X_mem_one R N i)
   have h' := congrArg (fun φ => φ.hom z) h
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h'
+  simp only [CommRingCat.hom_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h'
   rw [Scheme.Hom.app_eq_appLE]
   exact h'
 
@@ -337,14 +342,14 @@ theorem key_identity (i j k : Fin (N + 1)) (W : X.Opens)
     intro a
     have := congrArg (fun φ => φ.hom a)
       (Proj.awayMap_awayToSection 𝒜 (f := MvPolynomial.X k) (ell_mem U i) (x := MvPolynomial.X k * ell U i) rfl)
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
+    simp only [RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
     exact this.symm
   have eB : ∀ a, (Proj 𝒜).presheaf.map (homOfLE hDℓ).op (Proj.awayToSection 𝒜 (ell U i) a) =
       Proj.awayToSection 𝒜 (MvPolynomial.X k * ell U i) (awayMap 𝒜 (ProjSpace.X_mem_one R N k) (mul_comm _ _) a) := by
     intro a
     have := congrArg (fun φ => φ.hom a)
       (Proj.awayMap_awayToSection 𝒜 (f := ell U i) (ProjSpace.X_mem_one R N k) (x := MvPolynomial.X k * ell U i) (mul_comm _ _))
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
+    simp only [RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
     exact this.symm
 
   have e1 : 𝔓.toProj.appLE (Proj.basicOpen 𝒜 (ell U i)) W hWℓ (Proj.awayToSection 𝒜 (ell U i) (ellRatio U i j)) =
@@ -379,8 +384,7 @@ theorem app_ratio_smul_σ' (i j : Fin (N + 1)) :
   set Ui : X.Opens := 𝔓.toProj ⁻¹ᵁ Proj.basicOpen 𝒜 (ell U i) with hUi
   have hsc : (𝔓.toProj ≫ ProjSpace.linMap R N U hU).app (Proj.basicOpen 𝒜 (MvPolynomial.X i))
         (Proj.awayToSection _ (MvPolynomial.X i) (ProjSpace.ratio R N i j)) =
-      𝔓.toProj.app (Proj.basicOpen 𝒜 (ell U i)) (Proj.awayToSection 𝒜 (ell U i) (ellRatio U i j)) := by
-    exact congrArg (𝔓.toProj.app (Proj.basicOpen 𝒜 (ell U i))) (linMap_app_awayToSection U hU i _)
+      𝔓.toProj.app (Proj.basicOpen 𝒜 (ell U i)) (Proj.awayToSection 𝒜 (ell U i) (ellRatio U i j)) := congrArg (𝔓.toProj.app (Proj.basicOpen 𝒜 (ell U i))) (linMap_app_awayToSection U hU i _)
   rw [hsc]
   change (𝔓.toProj.app (Proj.basicOpen 𝒜 (ell U i)) (Proj.awayToSection 𝒜 (ell U i) (ellRatio U i j))) •
       resTop M (σ' 𝔓 U i) Ui = resTop M (σ' 𝔓 U j) Ui

@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.NumberTheory.Cyclotomic.Discriminant
-import P2M.Util
-import P2M.Sol.S_NumberField_finrank_cyclotomicField_three_eq_one_of_forall_isUnramifiedAt
+module
+public import Mathlib.NumberTheory.NumberField.Discriminant.Different
+public import Mathlib.NumberTheory.Cyclotomic.Discriminant
+public import P2M.Util
+public import P2M.Sol.S_NumberField_finrank_cyclotomicField_three_eq_one_of_forall_isUnramifiedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open scoped NumberField
 theorem NumberField.finrank_cyclotomicField_three_eq_one_of_forall_isUnramifiedAt

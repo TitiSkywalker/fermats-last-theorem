@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_trdeg_quotient_lt
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_trdeg_quotient_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgHom_injective_of_finite_of_isFractionRing
 
 set_option autoImplicit false

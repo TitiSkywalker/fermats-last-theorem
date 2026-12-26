@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_of_isOpen
-import Theorems.Thm_Representation_exists_conj_eq_of_charpoly_eq_of_finite_range
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_of_isOpen
+public import Theorems.Thm_Representation_exists_conj_eq_of_charpoly_eq_of_finite_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_conj_eq_of_charpoly_frobenius_eq_of_galoisFactorsThroughFiniteLevel
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec BrauerNesbitt.actionEndoHom_apply BrauerNesbitt.actionTrace_apply BrauerNesbitt.actionEndo_apply
@@ -26,7 +31,7 @@ theorem finite_range_of_factorsThroughFiniteLevel {M : Type} [Group M] (ρ : Γ�
     have hfix : ∀ x ∈ L, (τ⁻¹ * σ) x = x := by
       intro x hx
       have hx' := congrArg (fun φ : L →ₐ[ℚ] AlgebraicClosure ℚ => φ ⟨x, hx⟩) h
-      simp only [F, AlgHom.coe_comp, Function.comp_apply, AlgEquiv.coe_algHom] at hx'
+      simp only [F, Function.comp_apply, AlgEquiv.coe_algHom] at hx'
       change σ x = τ x at hx'
       rw [AlgEquiv.mul_apply, hx']
       exact τ.symm_apply_apply x
@@ -91,15 +96,14 @@ theorem charpoly_pow_eq_of_charpoly_eq {A B : Matrix (Fin 2) (Fin 2) R}
   have htr : A.trace = B.trace := by
     have := congrArg (fun p : Polynomial R => p.coeff 1) h
     simp only [Matrix.charpoly_fin_two, Polynomial.coeff_add, Polynomial.coeff_sub,
-      Polynomial.coeff_X_pow, Polynomial.coeff_C_mul, Polynomial.coeff_X_one,
-      Polynomial.coeff_C, if_neg (show (1 : ℕ) ≠ 2 by decide),
+      Polynomial.coeff_X_pow, Polynomial.coeff_C_mul, Polynomial.coeff_C, if_neg (show (1 : ℕ) ≠ 2 by decide),
       if_neg (show (1 : ℕ) ≠ 0 by decide)] at this
     simpa using this
   have hdet : A.det = B.det := by
     have := congrArg (fun p : Polynomial R => p.coeff 0) h
     simp only [Matrix.charpoly_fin_two, Polynomial.coeff_add, Polynomial.coeff_sub,
       Polynomial.coeff_X_pow, Polynomial.coeff_C_mul, Polynomial.coeff_X_zero,
-      Polynomial.coeff_C_zero, if_neg (show (0 : ℕ) ≠ 2 by decide)] at this
+      Polynomial.coeff_C_zero] at this
     simpa using this
   rw [Matrix.charpoly_fin_two, Matrix.charpoly_fin_two, trace_pow_eq_of_trace_eq_of_det_eq htr hdet n,
     Matrix.det_pow, Matrix.det_pow, hdet]

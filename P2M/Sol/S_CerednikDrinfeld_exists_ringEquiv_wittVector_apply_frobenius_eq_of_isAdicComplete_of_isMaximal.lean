@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_WittVector_exists_ringEquiv_comp_eq_constantCoeff_of_isAdicComplete
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WittVector_exists_ringEquiv_comp_eq_constantCoeff_of_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_ringEquiv_wittVector_apply_frobenius_eq_of_isAdicComplete_of_isMaximal
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem solution
   haveI hchar : CharP (Onr ⧸ Ideal.span {ϖ}) r :=
     (CharP.charP_iff_prime_eq_zero hrprime).2 (by
       have : q ((r : ℕ) : Onr) = 0 := (Ideal.Quotient.eq_zero_iff_mem).mpr hrmem
-      simpa using this)
+      exact this)
   haveI : ExpChar (Onr ⧸ Ideal.span {ϖ}) r := ExpChar.prime hrprime
 
   haveI halg : IsAlgClosed (Onr ⧸ Ideal.span {ϖ}) := by

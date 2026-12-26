@@ -1,13 +1,16 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Theorems.Thm_AutomorphicForm_exists_isLocalTestFn_areMatchingLocal_of_algHom
-import Theorems.Thm_AutomorphicForm_exists_isLocalTestFn_areMatchingLocal_of_isEmpty_algHom
-import Theorems.Thm_AutomorphicForm_exists_isArchTestFactor_isArchFactorBiFinite_areMatchingArch_of_algHom
-import Theorems.Thm_AutomorphicForm_exists_isArchTestFactor_isArchFactorBiFinite_areMatchingArch_of_isEmpty_algHom
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_exists_isLocalTestFn_areMatchingLocal_of_algHom
+public import Theorems.Thm_AutomorphicForm_exists_isLocalTestFn_areMatchingLocal_of_isEmpty_algHom
+public import Theorems.Thm_AutomorphicForm_exists_isArchTestFactor_isArchFactorBiFinite_areMatchingArch_of_algHom
+public import Theorems.Thm_AutomorphicForm_exists_isArchTestFactor_isArchFactorBiFinite_areMatchingArch_of_isEmpty_algHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_principalLevel_areMatchingAt_of_isUnitFactorizableAboveOfType_of_finrank_two_or_three
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
@@ -176,7 +179,7 @@ private theorem glFin_mem_finPrincipal {N : Ideal (𝓞 K)} {u : GL (Fin 2) (Ade
   refine Subgroup.mem_inf.2 ⟨AdelicLevel.mem_levelOne_iff.1 h1, ?_⟩
   obtain ⟨u₀, hu₀, rfl⟩ := Subgroup.mem_map.1 h2
   refine Subgroup.mem_map.2 ⟨AdelicLevel.glFin (𝓞 K) K u₀, AdelicLevel.mem_levelOne_iff.1 hu₀, ?_⟩
-  simp [wf, MulAut.conj_apply, map_mul, map_inv]
+  simp [wf, map_mul, map_inv]
 
 private theorem mem_unitFinSet_of_mem_finPrincipal {N : Ideal (𝓞 K)} {p : GL (Fin 2) (FiniteAdeleRing (𝓞 K) K)}
     (hp : p ∈ finPrincipal K N) : p ∈ unitFinSet K := by
@@ -209,7 +212,7 @@ private theorem sub_one_mem_idealBall_of_mem_finPrincipal {N : Ideal (𝓞 K)}
   ·
     simpa using ha.lowerLeft
   ·
-    simpa using ha.lowerRight
+    exact ha.lowerRight
 
 private def IsDeep (v : HeightOneSpectrum (𝓞 K)) (m : ℕ) (x : GL (Fin 2) (v.adicCompletion K)) : Prop :=
   ∀ i j : Fin 2, Valued.v ((x : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j
@@ -524,7 +527,7 @@ private def depthSet (m : ℕ) : Set (GL (Fin 2) (v.adicCompletion K)) :=
 
 private theorem depthSet_antitone : Antitone (depthSet K v) := by
   intro m n hmn x hx
-  simp only [depthSet, Set.mem_setOf_eq] at hx ⊢
+  simp only [depthSet] at hx ⊢
   intro i j
   refine (hx i j).trans ?_
   rw [WithZero.exp_le_exp]

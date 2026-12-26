@@ -1,11 +1,14 @@
-import Definitions.Def_ExtCitation_AdmissibleExtension
-import Definitions.Def_ExtCitation_AdmissibleExtension_v2
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import Definitions.Def_ValuationSubring_ReduceAt
-import Theorems.Thm_WeierstrassCurve_isOpen_torsionBy_fixingSubgroup
-import P2M.Util
+module
+public import Definitions.Def_ExtCitation_AdmissibleExtension
+public import Definitions.Def_ExtCitation_AdmissibleExtension_v2
+public import Definitions.Def_EllipticCurve_ZeroComponentAt
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import Theorems.Thm_WeierstrassCurve_isOpen_torsionBy_fixingSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddSubgroup_exists_towerStep_of_extVanishingCts
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -293,7 +296,7 @@ theorem solution
     rw [mul_one] at h1
     rw [← h1]
     exact Nat.card_congr (Equiv.subtypeEquiv (Equiv.refl _)
-      (fun y => by simp only [Equiv.refl_apply, r4_mem_tors, pow_one]))
+      (fun y => by simp only [Equiv.refl_apply, pow_one]))
   haveI hEp_fin : Finite (r4_tors W p) :=
     Nat.finite_of_card_ne_zero (hcard_p ▸ pow_ne_zero 2 hp.pos.ne')
 
@@ -529,7 +532,7 @@ theorem solution
       have hdisj : Disjoint (r4_C W p K) L := by
         rw [disjoint_iff]
         ext v
-        simp only [Submodule.mem_inf, Submodule.mem_bot]
+        simp only [Submodule.mem_inf]
         constructor
         · rintro ⟨hvC, hvL⟩
           obtain ⟨y, hy, rfl⟩ := (hL_mem v).mp hvL
@@ -706,8 +709,7 @@ theorem solution
     ((C'.toAddSubgroup.comap π).map (r4_preK W p K).subtype)
   have hK'_mem : ∀ x : r4_Pts W, x ∈ K' ↔
       ∃ y : r4_preK W p K, π y ∈ C' ∧ (y : r4_Pts W) = x := fun x => by
-    simp only [K', AddSubgroup.mem_map, AddSubgroup.mem_comap,
-      AddSubgroup.coe_subtype]
+    simp only [K', AddSubgroup.mem_map, AddSubgroup.coe_subtype]
     rfl
   refine ⟨K', ?_, ?_, ?_, ?_, ?_⟩
   ·
@@ -784,7 +786,7 @@ theorem solution
       r4_mem_C.mpr ⟨y, hpx, rfl⟩
     have hπy0 : (π y : r4_V W p K) = 0 := by
       have := (disjoint_iff.mp hCC'.disjoint).le ⟨hπyC, hy⟩
-      simpa using this
+      exact this
     exact (hmk_eq_zero y).mp hπy0
 
 end

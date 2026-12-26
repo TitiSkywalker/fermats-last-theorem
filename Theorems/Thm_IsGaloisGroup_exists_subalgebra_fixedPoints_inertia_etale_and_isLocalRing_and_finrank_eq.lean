@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_IsGaloisGroup_exists_subalgebra_fixedPoints_inertia_etale_and_isLocalRing_and_finrank_eq
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_IsGaloisGroup_exists_subalgebra_fixedPoints_inertia_etale_and_isLocalRing_and_finrank_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

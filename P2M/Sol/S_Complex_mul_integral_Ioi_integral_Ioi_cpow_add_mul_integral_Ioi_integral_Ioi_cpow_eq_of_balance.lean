@@ -1,7 +1,11 @@
-import Theorems.Thm_Complex_integrableOn_and_integral_Ioi_cpow_mul_one_add_cpow_neg_eq_Gamma_mul_Gamma_div
-import Theorems.Thm_Complex_integral_Ioi_integral_Ioi_cpow_mul_one_add_cpow_neg_mul_one_add_add_cpow_neg_of_balance
-import Mathlib
-import P2M.Util
+module
+public import Theorems.Thm_Complex_integrableOn_and_integral_Ioi_cpow_mul_one_add_cpow_neg_eq_Gamma_mul_Gamma_div
+public import Theorems.Thm_Complex_integral_Ioi_integral_Ioi_cpow_mul_one_add_cpow_neg_mul_one_add_add_cpow_neg_of_balance
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_mul_integral_Ioi_integral_Ioi_cpow_add_mul_integral_Ioi_integral_Ioi_cpow_eq_of_balance
 
 set_option autoImplicit false
@@ -135,7 +139,7 @@ theorem ibp (B b d : ℂ) (hB : 0 < B.re) (hb : 0 < b.re) (hd : 0 < d.re) (hlt :
     have hy' : (0:ℝ) < y := hy
     have hy1 : (0:ℝ) < 1 + y := by linarith
     have hy2 : (0:ℝ) < 1 + x + y := by linarith
-    simp only [hu_def, hu'_def, hv_def, hv'_def, kk]
+    simp only [hu_def, hu'_def, hv'_def, kk]
     have e1 : (y : ℂ) ^ B = (y : ℂ) ^ (B + 1 - 1) := by ring_nf
     have e2 : (((1 + y : ℝ)) : ℂ) ^ (-b - 1) = (((1 + y : ℝ)) : ℂ) ^ (-(b + 1)) := by ring_nf
     have e3 : (((1 + x + y : ℝ)) : ℂ) ^ (-d - 1) = (((1 + x + y : ℝ)) : ℂ) ^ (-(d + 1)) := by ring_nf
@@ -145,7 +149,7 @@ theorem ibp (B b d : ℂ) (hB : 0 < B.re) (hb : 0 < b.re) (hd : 0 < d.re) (hlt :
     have h : Integrable (fun y => B * kk B b d x y - b * kk (B + 1) (b + 1) d x y - d * kk (B + 1) b (d + 1) x y) μ0 :=
       ((I0.const_mul B).sub (I1.const_mul b)).sub (I2.const_mul d)
     refine (IntegrableOn.congr_fun h (fun y hy => ?_) measurableSet_Ioi)
-    simp only [Pi.add_apply, Pi.mul_apply]
+    simp only [Pi.add_apply]
     exact (hpt y hy).symm
 
   have hnorm : ∀ y : ℝ, 0 < y → ‖(u * v) y‖ = y ^ B.re * (1 + y) ^ (-b.re) * (1 + x + y) ^ (-d.re) := by
@@ -296,7 +300,7 @@ theorem FR_nonneg (A a' β b' d : ℝ) {x : ℝ} (hx : 0 < x) : 0 ≤ FR A a' β
 
 theorem norm_F_le (A a' β b' d : ℂ) {x : ℝ} (hx : 0 < x) :
     ‖F A a' β b' d x‖ ≤ FR A.re a'.re β.re b'.re d.re x := by
-  simp only [F, FR, norm_mul, norm_ofReal_cpow hx, sub_re, one_re]
+  simp only [F, norm_mul, norm_ofReal_cpow hx, sub_re, one_re]
   rw [norm_ofReal_cpow (by linarith), neg_re]
   have hx1 : 0 < 1 + x := by linarith
   have h0 : 0 ≤ x ^ (A.re - 1) * (1 + x) ^ (-a'.re) := by positivity

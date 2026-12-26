@@ -1,9 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.Topology.Instances.Matrix
-import P2M.Util
-import P2M.Sol.S_RegularSingular_eq_zero_of_norm_le_mul_rpow_of_forall_isRoot_re_lt
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.Topology.Instances.Matrix
+public import P2M.Util
+public import P2M.Sol.S_RegularSingular_eq_zero_of_norm_le_mul_rpow_of_forall_isRoot_re_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

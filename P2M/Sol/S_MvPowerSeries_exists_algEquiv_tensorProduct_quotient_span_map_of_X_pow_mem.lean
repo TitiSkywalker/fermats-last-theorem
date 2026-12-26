@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_exists_algEquiv_tensorProduct_quotient_span_map_of_X_pow_mem
 
 set_option autoImplicit false
@@ -74,7 +80,7 @@ theorem mem_of_forall_coeff_eq_zero_of_forall_monomial_mem (N : ℕ) (I : Ideal 
     with hD
   have hmemD : ∀ y, y ∈ D ↔ y.degree = N := by
     intro y
-    simp only [hD, Finset.mem_filter, Set.Finite.mem_toFinset, Set.mem_setOf_eq, and_iff_right_iff_imp]
+    simp only [hD, Finset.mem_filter, Set.Finite.mem_toFinset, and_iff_right_iff_imp]
     intro h; exact h.le
 
   let r : (σ →₀ ℕ) → MvPowerSeries σ R := fun y z =>
@@ -384,7 +390,7 @@ theorem F_comp_G (φ : ι → MvPowerSeries σ R) (N : ℕ)
   refine AlgHom.ext fun z => ?_
   obtain ⟨q, rfl⟩ := Ideal.Quotient.mk_surjective z
   have := congrArg (fun Ψ => Ψ (truncTotal N q)) hΨ
-  simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, coeAlgHom_apply] at this
+  simp only [AlgHom.comp_apply, coeAlgHom_apply] at this
   rw [AlgHom.comp_apply, G_mk, G0_apply, this, AlgHom.id_apply]
   exact mk_coe_truncTotal N _ (pow_span_X_le_span_map (algebraMap R S) φ N hN) q
 

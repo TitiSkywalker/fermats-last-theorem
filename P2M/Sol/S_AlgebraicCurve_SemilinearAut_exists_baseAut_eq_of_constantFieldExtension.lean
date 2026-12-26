@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemilinearAut_exists_baseAut_eq_of_constantFieldExtension
 
 open scoped TensorProduct
@@ -39,7 +44,7 @@ theorem solution
     have hcomp : (μ.toLinearMap : K' ⊗[K] F → F') ∘ (B : _ → K' ⊗[K] F) =
         fun i => algebraMap F F' (bF i) := by
       funext i
-      simp [B, Algebra.TensorProduct.basis_apply, hμ_tmul]
+      simp [B, hμ_tmul]
     have hz' : Finsupp.linearCombination K' (fun i => algebraMap F F' (bF i)) (B.repr z) = 0 := by
       rw [← hcomp, ← Finsupp.apply_linearCombination, B.linearCombination_repr]
       exact hz
@@ -63,7 +68,7 @@ theorem solution
 
   let θ : K' ⊗[K] F ≃ₐ[K] K' ⊗[K] F := Algebra.TensorProduct.congr τ AlgEquiv.refl
   have hθ : ∀ (a : K') (y : F), θ (a ⊗ₜ y) = τ a ⊗ₜ y := fun a y => by
-    simp [θ, Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.map_tmul]
+    simp [θ, Algebra.TensorProduct.congr_apply]
   let ΦS : S ≃+* S := (e.symm.toRingEquiv.trans θ.toRingEquiv).trans e.toRingEquiv
   have hΦS : ∀ z, ΦS (e z) = e (θ z) := fun z => by
     simp [ΦS]

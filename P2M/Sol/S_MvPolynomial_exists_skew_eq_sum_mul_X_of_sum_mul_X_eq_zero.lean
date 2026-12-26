@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero
 
 set_option autoImplicit false
@@ -47,10 +53,10 @@ theorem aux : ∀ (m : ℕ) (B : Type u) [CommRing B] (c : Fin m → MvPolynomia
     let ψ : MvPolynomial (Fin (n + 1)) B ≃ₐ[B] MvPolynomial (Fin n) (Polynomial B) :=
       (renameEquiv B (_root_.finSuccEquiv n)).trans (optionEquivRight B (Fin n))
     have hψ0 : ψ (X 0) = C Polynomial.X := by
-      simp [ψ, renameEquiv, rename_X, finSuccEquiv_zero]
+      simp [ψ, rename_X, finSuccEquiv_zero]
     have hψs : ∀ i : Fin n, ψ (X i.succ) = X i := by
       intro i
-      simp [ψ, renameEquiv, rename_X, finSuccEquiv_succ]
+      simp [ψ, rename_X, finSuccEquiv_succ]
 
     have hrel : ψ (c 0) * C Polynomial.X + ∑ i : Fin n, ψ (c i.succ) * X i = 0 := by
       have h := congrArg ψ hc

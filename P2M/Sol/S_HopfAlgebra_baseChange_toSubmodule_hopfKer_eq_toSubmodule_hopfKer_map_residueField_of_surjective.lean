@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_baseChange_toSubmodule_hopfKer_eq_toSubmodule_hopfKer_map_residueField_of_surjective
 
 set_option autoImplicit false
@@ -82,7 +87,7 @@ theorem one_tmul_mem_hopfKer_bc {a : A} (ha : a ∈ hopfKer π) : (1 : k) ⊗ₜ
     | zero => rw [TensorProduct.tmul_zero, LinearEquiv.map_zero, map_zero, map_zero, LinearMap.map_zero]
     | tmul a₁ a₂ =>
         rw [Algebra.TensorProduct.map_tmul, hθ]
-        simp [bc]
+        simp
     | add x y hx hy => rw [TensorProduct.tmul_add, map_add, map_add, hx, hy, map_add, map_add]
   have hcomul : Coalgebra.comul (R := k) ((1 : k) ⊗ₜ[R] a) =
       TensorProduct.AlgebraTensorModule.tensorTensorTensorComm R k R k k k A A

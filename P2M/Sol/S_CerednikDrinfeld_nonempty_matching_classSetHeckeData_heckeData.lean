@@ -1,8 +1,12 @@
-import Definitions.Def_ModularCurve_SSDegeneracyHecke
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Theorems.Thm_ModularCurve_SSLevelDatum_degeneracyData_b_eq_a_atkinLehnerPerm
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SSDegeneracyHecke
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Theorems.Thm_ModularCurve_SSLevelDatum_degeneracyData_b_eq_a_atkinLehnerPerm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_nonempty_matching_classSetHeckeData_heckeData
 
 set_option autoImplicit false

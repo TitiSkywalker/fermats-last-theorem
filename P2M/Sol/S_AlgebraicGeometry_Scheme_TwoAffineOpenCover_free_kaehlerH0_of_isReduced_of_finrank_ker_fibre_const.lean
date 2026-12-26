@@ -1,15 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import Theorems.Thm_TwoChartCech_exists_twoTermComplex_kerMapBaseChange_bijective
-import Theorems.Thm_TwoChartCech_projective_ker_of_isReduced_of_kerMapBaseChange_bijective
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Noetherian.Defs
-import Mathlib.RingTheory.LocalRing.Basic
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.Nilpotent.Defs
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.TensorProduct.Prod
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+public import Theorems.Thm_TwoChartCech_exists_twoTermComplex_kerMapBaseChange_bijective
+public import Theorems.Thm_TwoChartCech_projective_ker_of_isReduced_of_kerMapBaseChange_bijective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_free_kaehlerH0_of_isReduced_of_finrank_ker_fibre_const
 
 set_option autoImplicit false
@@ -29,13 +26,13 @@ theorem flat_prod {R : Type u} [CommRing R] {M N : Type u} [AddCommGroup M] [Mod
       ((f.rTensor M).prodMap (f.rTensor N)) ∘ₗ (TensorProduct.prodRight R R P M N).toLinearMap := by
     apply TensorProduct.ext'
     intro p mn
-    simp [TensorProduct.prodRight_tmul]
+    simp
   have hinj : Function.Injective ((TensorProduct.prodRight R R Q M N).toLinearMap ∘ₗ f.rTensor (M × N)) := by
     rw [key]
     exact (Function.Injective.prodMap (Module.Flat.rTensor_preserves_injective_linearMap f hf)
       (Module.Flat.rTensor_preserves_injective_linearMap f hf)).comp
         (TensorProduct.prodRight R R P M N).injective
-  exact fun x y h => hinj (by simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, h])
+  exact fun x y h => hinj (by simp only [LinearMap.coe_comp, Function.comp_apply, h])
 
 theorem main {R : Type u} [CommRing R] [IsNoetherianRing R] [IsLocalRing R] [_root_.IsReduced R]
     {X : Scheme.{u}} (𝒱 : X.TwoAffineOpenCover) (c : X ⟶ Spec (.of R))

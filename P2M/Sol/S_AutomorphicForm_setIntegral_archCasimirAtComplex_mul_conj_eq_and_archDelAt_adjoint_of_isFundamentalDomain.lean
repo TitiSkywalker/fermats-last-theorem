@@ -1,13 +1,15 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_AutomorphicForm_WindowedSiegelSet
-import Definitions.Def_NumberField_TateGlobalZeta
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Theorems.Thm_AutomorphicForm_setIntegral_archDerivAtComplex_mul_conj_add_eq_zero_of_isFundamentalDomain
-import Theorems.Thm_AutomorphicForm_archDerivAtComplex_commutator_of_isArchSmoothAtComplex
-import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import Theorems.Thm_AutomorphicForm_setIntegral_archDerivAtComplex_mul_conj_add_eq_zero_of_isFundamentalDomain
+public import Theorems.Thm_AutomorphicForm_archDerivAtComplex_commutator_of_isArchSmoothAtComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setIntegral_archCasimirAtComplex_mul_conj_eq_and_archDelAt_adjoint_of_isFundamentalDomain
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq
@@ -68,14 +70,14 @@ theorem archDelAt_eq {w : InfinitePlace K} (hw : w.IsComplex) (d : ArchDir) (u :
     archDelAt hw d u = (1 / 2 : ℂ) • archDerivAtComplex hw d.toComplex u +
       (-(Complex.I / 2)) • archDerivAtComplex hw d.toComplexI u := by
   funext g
-  simp only [archDelAt, Pi.smul_apply, Pi.sub_apply, Pi.add_apply, smul_eq_mul]
+  simp only [archDelAt, Pi.smul_apply, Pi.sub_apply, Pi.add_apply]
   ring
 
 theorem archDelBarAt_eq {w : InfinitePlace K} (hw : w.IsComplex) (d : ArchDir) (u : AdelicGL2 (𝓞 K) K → ℂ) :
     archDelBarAt hw d u = (1 / 2 : ℂ) • archDerivAtComplex hw d.toComplex u +
       (Complex.I / 2) • archDerivAtComplex hw d.toComplexI u := by
   funext g
-  simp only [archDelBarAt, Pi.smul_apply, Pi.sub_apply, Pi.add_apply, smul_eq_mul]
+  simp only [archDelBarAt, Pi.smul_apply, Pi.sub_apply, Pi.add_apply]
   ring
 
 theorem main
@@ -220,7 +222,7 @@ theorem main
       congr 1
       funext g
       simp only [archDelBarAt_eq, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Fin.sum_univ_two, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.head_cons]
+        Matrix.cons_val_one]
       ring
     have hR : ∫ g in 𝓕, x g * conj (archDelAt hw d x' g) ∂μ =
         ∑ i, ![(1 / 2 : ℂ), (Complex.I / 2)] i *
@@ -283,7 +285,7 @@ theorem main
       congr 1
       funext g
       simp only [archCasimirAtComplex, archDelAt_eq, ArchDir.toComplex, ArchDir.toComplexI, ddx, Pi.neg_apply, Pi.add_apply,
-        Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, add_zero]
+        Pi.sub_apply, Pi.smul_apply, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, add_zero]
       ring_nf
       simp only [Complex.I_sq]
       try ring
@@ -304,12 +306,12 @@ theorem main
       funext g
       simp only [archCasimirBarAtComplex, archDelBarAt_eq, ArchDir.toComplex, ArchDir.toComplexI, ddx', Pi.neg_apply, Pi.add_apply,
         Pi.sub_apply, Pi.smul_apply, smul_eq_mul, map_neg, map_add, map_sub, map_mul, map_div₀, Complex.conj_I,
-        map_one, map_ofNat, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, add_zero]
+        map_one, map_ofNat, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ]
       ring_nf
       simp only [Complex.I_sq]
       try ring
     rw [hL, hR]
-    simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, add_zero, RC, RA]
+    simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, RC, RA]
     linear_combination (1/4 : ℂ) * K1 - (Complex.I/4) * K2 - (Complex.I/4) * K3 - (1/4 : ℂ) * K4
   ·
     have hL : ∫ g in 𝓕, archCasimirBarAtComplex hw x g * conj (x' g) ∂μ =
@@ -328,7 +330,7 @@ theorem main
       congr 1
       funext g
       simp only [archCasimirBarAtComplex, archDelBarAt_eq, ArchDir.toComplex, ArchDir.toComplexI, ddx, Pi.neg_apply, Pi.add_apply,
-        Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, add_zero]
+        Pi.sub_apply, Pi.smul_apply, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, add_zero]
       ring_nf
       simp only [Complex.I_sq]
       try ring
@@ -354,7 +356,7 @@ theorem main
       simp only [Complex.I_sq]
       try ring
     rw [hL, hR]
-    simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, add_zero, RC, RA]
+    simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, RC, RA]
     linear_combination (1/4 : ℂ) * K1 + (Complex.I/4) * K2 + (Complex.I/4) * K3 - (1/4 : ℂ) * K4
   ·
     show ∫ g in 𝓕, (archDelAt hw .E x + archDelBarAt hw .Fm x) g * conj (x' g) ∂μ =
@@ -369,7 +371,7 @@ theorem main
       congr 1
       funext g
       simp only [archDelAt_eq, archDelBarAt_eq, ArchDir.toComplex, ArchDir.toComplexI, Pi.add_apply, Pi.smul_apply,
-        smul_eq_mul, Fin.sum_univ_four, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+        Fin.sum_univ_four, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
         Matrix.cons_val_two, Matrix.cons_val_three, Matrix.tail_cons]
       ring
     have hR : ∫ g in 𝓕, x g * conj ((archDelAt hw .Fm x' + archDelBarAt hw .E x') g) ∂μ =
@@ -403,7 +405,7 @@ theorem main
       congr 1
       funext g
       simp only [archDelAt_eq, archDelBarAt_eq, ArchDir.toComplex, ArchDir.toComplexI, Pi.add_apply, Pi.smul_apply,
-        smul_eq_mul, Fin.sum_univ_four, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+        Fin.sum_univ_four, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
         Matrix.cons_val_two, Matrix.cons_val_three, Matrix.tail_cons]
       ring
     have hR : ∫ g in 𝓕, x g * conj ((archDelAt hw .E x' + archDelBarAt hw .Fm x') g) ∂μ =

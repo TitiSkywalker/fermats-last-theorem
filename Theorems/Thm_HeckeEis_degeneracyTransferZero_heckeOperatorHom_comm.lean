@@ -1,6 +1,12 @@
-import Definitions.Def_HeckeEis_DegeneracyTransfers
-import P2M.Util
-import P2M.Sol.S_HeckeEis_degeneracyTransferZero_heckeOperatorHom_comm
+module
+public import Definitions.Def_HeckeEis_DegeneracyTransfers
+public import P2M.Util
+public import P2M.Sol.S_HeckeEis_degeneracyTransferZero_heckeOperatorHom_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CongruenceSubgroup HeckeEis

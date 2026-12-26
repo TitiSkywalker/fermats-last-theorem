@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdjoinRoot_isUnit_one_sub_root_pow_of_isUnit_of_not_dvd
 
 set_option autoImplicit false
@@ -85,6 +91,6 @@ theorem solution
   obtain ⟨α, hα⟩ := one_sub_pow_dvd_S0 m hm0 j hj
   have h := congrArg φ hα
   rw [map_natCast, map_mul, map_sub, map_one, map_pow, AdjoinRoot.lift_root] at h
-  have hm' : IsUnit ((m : ℕ) : 𝒪') := by simpa using hm.map (algebraMap 𝒪 𝒪')
+  have hm' : IsUnit ((m : ℕ) : 𝒪') := hm.map (algebraMap 𝒪 𝒪')
   rw [h] at hm'
   exact isUnit_of_mul_isUnit_left hm'

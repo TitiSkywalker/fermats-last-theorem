@@ -1,5 +1,11 @@
-import Definitions.Def_TaylorWiles_Primes
-import P2M.Util
+module
+public import Definitions.Def_TaylorWiles_Primes
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_trace_pow_eq_sum_pow
 
 theorem solution {R : Type*} [CommRing R]
@@ -9,7 +15,7 @@ theorem solution {R : Type*} [CommRing R]
   induction k using Nat.strong_induction_on with
   | _ k ih =>
     match k with
-    | 0 => simp [Matrix.trace_one, one_add_one_eq_two]
+    | 0 => simp [one_add_one_eq_two]
     | 1 => simpa using htr
     | (k + 2) =>
       rw [Matrix.trace_pow_add_two, htr, hdet, ih (k + 1) (by omega), ih k (by omega)]

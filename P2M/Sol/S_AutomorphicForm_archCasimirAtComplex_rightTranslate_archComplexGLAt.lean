@@ -1,10 +1,14 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archCasimirAtComplex_rightTranslate_archComplexGLAt
 
 set_option autoImplicit false
@@ -29,7 +33,7 @@ theorem archComplexGLAt_eq_archComplexLiftAt (M : GL (Fin 2) ℂ) :
   rw [archComplexLiftAt_of_det_ne_zero hw hdet]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 theorem archComplexGLAt_mul_archComplexLiftAt (M : GL (Fin 2) ℂ) {e : Fin 2 → Fin 2 → ℂ} (h : (Matrix.of e).det ≠ 0) :
     archComplexGLAt hw M * archComplexLiftAt hw e =
@@ -41,7 +45,7 @@ theorem archComplexGLAt_mul_archComplexLiftAt (M : GL (Fin 2) ℂ) {e : Fin 2 �
   rw [archComplexLiftAt_of_det_ne_zero hw h, archComplexLiftAt_of_det_ne_zero hw h', ← map_mul]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 def conjArr (M : GL (Fin 2) ℂ) (e : Fin 2 → Fin 2 → ℂ) : Fin 2 → Fin 2 → ℂ :=
   Matrix.of.symm (((M⁻¹ : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) * Matrix.of e * (M : Matrix (Fin 2) (Fin 2) ℂ))
@@ -298,7 +302,7 @@ theorem archDelAt_smul' (d : ArchDir) (c : ℂ) (φ : AdelicGL2 (𝓞 F) F → �
     archDelAt hw d (c • φ) = c • archDelAt hw d φ := by
   funext g
   rw [Pi.smul_apply, archDelAt_apply, archDelAt_apply, archDerivAtComplex_smul, archDerivAtComplex_smul]
-  simp only [Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.smul_apply]
   ring
 
 omit hw in
@@ -333,11 +337,11 @@ theorem Del1_smul (φ : AdelicGL2 (𝓞 F) F → ℂ) (g : AdelicGL2 (𝓞 F) F)
     Del1 hw φ g (c • Y) = c * Del1 hw φ g Y := by
   have h1 : c • Y = (c.re : ℝ) • Y + (c.im : ℝ) • (Complex.I • Y) := by
     ext i j
-    simp only [Matrix.smul_apply, Matrix.add_apply, smul_eq_mul, Complex.real_smul]
+    simp only [Matrix.smul_apply, Matrix.add_apply, Complex.real_smul]
     linear_combination -(Y i j) * Complex.re_add_im c
   have h2 : Complex.I • (c • Y) = (c.re : ℝ) • (Complex.I • Y) - (c.im : ℝ) • Y := by
     ext i j
-    simp only [Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul, Complex.real_smul]
+    simp only [Matrix.smul_apply, Matrix.sub_apply, Complex.real_smul]
     linear_combination (-(Y i j) * Complex.I) * Complex.re_add_im c + (Y i j) * (c.im : ℂ) * Complex.I_sq
   unfold Del1
   rw [h2, h1, D1_add, D1_sub, D1_smul, D1_smul, D1_smul, D1_smul]
@@ -367,7 +371,7 @@ theorem archDelAt_archDelAt_eq {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArch
       Del2 hw φ g (archDirMatrixComplex a.toComplex) (archDirMatrixComplex b.toComplex) +
         Del1 hw φ g (archDirMatrixComplex a.toComplex * archDirMatrixComplex b.toComplex) := by
   rw [archDelAt_apply, archDerivAtComplex_archDelAt hw hφ, archDerivAtComplex_archDelAt hw hφ]
-  simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
+  simp only [Pi.smul_apply, Pi.sub_apply]
   rw [archDerivAtComplex_archDerivAtComplex_eq hw hφ, archDerivAtComplex_archDerivAtComplex_eq hw hφ,
     archDerivAtComplex_archDerivAtComplex_eq hw hφ, archDerivAtComplex_archDerivAtComplex_eq hw hφ,
     archDirMatrixComplex_toComplexI, archDirMatrixComplex_toComplexI]
@@ -439,7 +443,7 @@ def AdM (M : GL (Fin 2) ℂ) (X : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Fin 2) (
 
 omit hw in
 theorem trace_archDirMatrixComplex (d : ArchDirComplex) : Matrix.trace (archDirMatrixComplex d) = 0 := by
-  cases d <;> simp [archDirMatrixComplex, Matrix.trace_fin_two]
+  cases d <;> simp [archDirMatrixComplex]
 
 omit hw in
 theorem AdM_traceless (M : GL (Fin 2) ℂ) (d : ArchDirComplex) :
@@ -464,7 +468,7 @@ theorem eq_real_smul_archDirMatrixComplex (Y : Matrix (Fin 2) (Fin 2) ℂ) (hY :
       (Y 1 0).re • archDirMatrixComplex .Fm + (Y 1 0).im • archDirMatrixComplex .iFm := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [archDirMatrixComplex, hY, Complex.real_smul]
+    simp [archDirMatrixComplex, hY]
   first
     | exact (Complex.re_add_im _).symm
     | (rw [← neg_add, Complex.re_add_im])
@@ -639,7 +643,7 @@ theorem cf_H_H (M : GL (Fin 2) ℂ) :
       (M : Matrix (Fin 2) (Fin 2) ℂ) 0 1 * (M : Matrix (Fin 2) (Fin 2) ℂ) 1 0) := by
   simp only [cf, ArchDir.toComplex, AdM_eq, Matrix.adjugate_fin_two, Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply,
     Fin.sum_univ_two, archDirMatrixComplex, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.empty_val']
   ring
 
 omit hw in
@@ -647,7 +651,7 @@ theorem cf_H_E (M : GL (Fin 2) ℂ) :
     cf M .H .E = ((M : Matrix (Fin 2) (Fin 2) ℂ)).det⁻¹ * (2 * (M : Matrix (Fin 2) (Fin 2) ℂ) 0 1 * (M : Matrix (Fin 2) (Fin 2) ℂ) 1 1) := by
   simp only [cf, ArchDir.toComplex, AdM_eq, Matrix.adjugate_fin_two, Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply,
     Fin.sum_univ_two, archDirMatrixComplex, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.empty_val']
   ring
 
 omit hw in
@@ -655,14 +659,14 @@ theorem cf_H_Fm (M : GL (Fin 2) ℂ) :
     cf M .H .Fm = ((M : Matrix (Fin 2) (Fin 2) ℂ)).det⁻¹ * (-(2 * (M : Matrix (Fin 2) (Fin 2) ℂ) 0 0 * (M : Matrix (Fin 2) (Fin 2) ℂ) 1 0)) := by
   simp only [cf, ArchDir.toComplex, AdM_eq, Matrix.adjugate_fin_two, Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply,
     Fin.sum_univ_two, archDirMatrixComplex, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.empty_val']
   ring
 
 omit hw in
 theorem cf_E_H (M : GL (Fin 2) ℂ) :
     cf M .E .H = ((M : Matrix (Fin 2) (Fin 2) ℂ)).det⁻¹ * ((M : Matrix (Fin 2) (Fin 2) ℂ) 1 0 * (M : Matrix (Fin 2) (Fin 2) ℂ) 1 1) := by
   simp only [cf, ArchDir.toComplex, AdM_eq, Matrix.adjugate_fin_two, Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply,
-    Fin.sum_univ_two, archDirMatrixComplex, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    Fin.sum_univ_two, archDirMatrixComplex, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.empty_val', Matrix.cons_val_fin_one]
   ring
 
@@ -671,7 +675,7 @@ theorem cf_E_E (M : GL (Fin 2) ℂ) :
     cf M .E .E = ((M : Matrix (Fin 2) (Fin 2) ℂ)).det⁻¹ * ((M : Matrix (Fin 2) (Fin 2) ℂ) 1 1 * (M : Matrix (Fin 2) (Fin 2) ℂ) 1 1) := by
   simp only [cf, ArchDir.toComplex, AdM_eq, Matrix.adjugate_fin_two, Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply,
     Fin.sum_univ_two, archDirMatrixComplex, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.empty_val']
   ring
 
 omit hw in
@@ -679,7 +683,7 @@ theorem cf_E_Fm (M : GL (Fin 2) ℂ) :
     cf M .E .Fm = ((M : Matrix (Fin 2) (Fin 2) ℂ)).det⁻¹ * (-((M : Matrix (Fin 2) (Fin 2) ℂ) 1 0 * (M : Matrix (Fin 2) (Fin 2) ℂ) 1 0)) := by
   simp only [cf, ArchDir.toComplex, AdM_eq, Matrix.adjugate_fin_two, Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply,
     Fin.sum_univ_two, archDirMatrixComplex, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.empty_val']
   ring
 
 omit hw in
@@ -687,7 +691,7 @@ theorem cf_Fm_H (M : GL (Fin 2) ℂ) :
     cf M .Fm .H = ((M : Matrix (Fin 2) (Fin 2) ℂ)).det⁻¹ * (-((M : Matrix (Fin 2) (Fin 2) ℂ) 0 0 * (M : Matrix (Fin 2) (Fin 2) ℂ) 0 1)) := by
   simp only [cf, ArchDir.toComplex, AdM_eq, Matrix.adjugate_fin_two, Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply,
     Fin.sum_univ_two, archDirMatrixComplex, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.empty_val']
   ring
 
 omit hw in
@@ -695,14 +699,14 @@ theorem cf_Fm_E (M : GL (Fin 2) ℂ) :
     cf M .Fm .E = ((M : Matrix (Fin 2) (Fin 2) ℂ)).det⁻¹ * (-((M : Matrix (Fin 2) (Fin 2) ℂ) 0 1 * (M : Matrix (Fin 2) (Fin 2) ℂ) 0 1)) := by
   simp only [cf, ArchDir.toComplex, AdM_eq, Matrix.adjugate_fin_two, Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply,
     Fin.sum_univ_two, archDirMatrixComplex, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.empty_val']
   ring
 
 omit hw in
 theorem cf_Fm_Fm (M : GL (Fin 2) ℂ) :
     cf M .Fm .Fm = ((M : Matrix (Fin 2) (Fin 2) ℂ)).det⁻¹ * ((M : Matrix (Fin 2) (Fin 2) ℂ) 0 0 * (M : Matrix (Fin 2) (Fin 2) ℂ) 0 0) := by
   simp only [cf, ArchDir.toComplex, AdM_eq, Matrix.adjugate_fin_two, Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply,
-    Fin.sum_univ_two, archDirMatrixComplex, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    Fin.sum_univ_two, archDirMatrixComplex, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.empty_val', Matrix.cons_val_fin_one]
   ring
 
@@ -715,7 +719,7 @@ theorem casimir_identity (M : GL (Fin 2) ℂ) {φ : AdelicGL2 (𝓞 F) F → ℂ
       (M : Matrix (Fin 2) (Fin 2) ℂ) 0 1 * (M : Matrix (Fin 2) (Fin 2) ℂ) 1 0 := Matrix.det_fin_two _
   show _ = (-((1 / 4 : ℂ) • archDelAt hw .H (archDelAt hw .H φ) - (1 / 2 : ℂ) • archDelAt hw .H φ +
     archDelAt hw .E (archDelAt hw .Fm φ))) g
-  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, DelConj_apply,
+  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, DelConj_apply,
     archDelAt_DelConj hw M _ _ hφ, rel_E_H hw hφ, rel_Fm_H hw hφ, rel_Fm_E hw hφ,
     cf_H_H, cf_H_E, cf_H_Fm, cf_E_H, cf_E_E, cf_E_Fm, cf_Fm_H, cf_Fm_E, cf_Fm_Fm]
   rw [hdetR] at hdet ⊢
@@ -742,7 +746,7 @@ theorem archCasimirAtComplex_rightTranslate (M : GL (Fin 2) ℂ) {φ : AdelicGL2
     exact archDelAt_rightTranslate_eq_DelConj hw M (isArchSmoothAtComplex_DelConj hw M .Fm hφ) .E
   rw [archCasimirAtComplex, h2, h1, h4]
   funext g
-  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, rightTranslate]
+  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, rightTranslate]
   exact casimir_identity hw M hφ (g * archComplexGLAt hw M)
 
 def conjFn (φ : AdelicGL2 (𝓞 F) F → ℂ) : AdelicGL2 (𝓞 F) F → ℂ := fun g => starRingEnd ℂ (φ g)
@@ -759,7 +763,7 @@ theorem isArchSmoothAtComplex_conjFn {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : 
     IsArchSmoothAtComplex hw (conjFn φ) := by
   intro g
   have h := Complex.conjCLE.contDiff.comp_contDiffOn (hφ g)
-  simp only [Function.comp_def, Complex.conjCLE_apply] at h
+  simp only [Function.comp_def] at h
   exact h
 
 theorem archDerivAtComplex_conjFn {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAtComplex hw φ) (d : ArchDirComplex) :
@@ -774,7 +778,7 @@ theorem archDerivAtComplex_conjFn {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsA
 theorem archDelBarAt_eq_conjFn {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAtComplex hw φ) (d : ArchDir) :
     archDelBarAt hw d φ = conjFn (archDelAt hw d (conjFn φ)) := by
   funext g
-  simp only [archDelBarAt, conjFn, Pi.smul_apply, Pi.add_apply, smul_eq_mul, archDelAt_apply,
+  simp only [archDelBarAt, conjFn, Pi.smul_apply, Pi.add_apply, archDelAt_apply,
     archDerivAtComplex_conjFn hw hφ]
   simp only [map_mul, map_sub, map_div₀, map_one, map_ofNat, Complex.conj_conj, Complex.conj_I]
   ring

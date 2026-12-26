@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_toConv_comp_hopfKer_val_mul_and_eq_iff_existsUnique
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_toConv_comp_hopfKer_val_mul_and_eq_iff_existsUnique
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped TensorProduct
 theorem HopfAlgebra.toConv_comp_hopfKer_val_mul_and_eq_iff_existsUnique

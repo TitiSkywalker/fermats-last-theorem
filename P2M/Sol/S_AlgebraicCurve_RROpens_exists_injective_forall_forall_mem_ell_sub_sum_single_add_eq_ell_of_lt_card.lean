@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_AlgebraicCurve_ell_le_ell_sub_single_add_deg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_ell_le_ell_sub_single_add_deg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RROpens_exists_injective_forall_forall_mem_ell_sub_sum_single_add_eq_ell_of_lt_card
 
 universe u v w
@@ -153,7 +158,7 @@ private theorem exists_forall_forall_mem_ell_sub_single_lt [IsCurveOver K F]
   have hle : LSpace (G θ - Finsupp.single w 1) ≤ LSpace (G θ) := lSpace_mono (sub_single_le (G θ) w)
   have hlt' : LSpace (G θ - Finsupp.single w 1) < LSpace (G θ) :=
     lt_of_le_of_ne hle fun h => hfnot (h ▸ hfG θ)
-  haveI : Module.Finite K (LSpace (G θ)) := Module.finite_of_finrank_pos (by simpa [ell] using hG θ)
+  haveI : Module.Finite K (LSpace (G θ)) := Module.finite_of_finrank_pos (by simpa using hG θ)
   exact Submodule.finrank_lt_finrank_of_lt hlt'
 
 private theorem exists_injective_forall_transversal_ell_add_le [IsCurveOver K F]

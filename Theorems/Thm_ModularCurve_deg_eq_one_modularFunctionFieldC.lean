@@ -1,7 +1,13 @@
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_JqCoeff
-import P2M.Util
-import P2M.Sol.S_ModularCurve_deg_eq_one_modularFunctionFieldC
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+module
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_JqCoeff
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_deg_eq_one_modularFunctionFieldC
+public import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicCurve ModularCurve

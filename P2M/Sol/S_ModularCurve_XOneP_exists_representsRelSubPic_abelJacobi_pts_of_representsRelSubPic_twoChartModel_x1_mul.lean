@@ -1,30 +1,30 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_representsRelSubPic_baseChange
-import Theorems.Thm_AlgebraicGeometry_RelPicard_baseChange_relativeGroupLaw_mul_compat
-import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_abelJacobi_of_representsRelSubPic
-import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_pic0_equiv_points_of_representsRelSubPic_of_abelJacobi
-import Theorems.Thm_ModularCurve_isCurveOver_x1FunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_Pic0_mem_closure_mk_single_sub_single
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_representsRelSubPic_baseChange
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_baseChange_relativeGroupLaw_mul_compat
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_abelJacobi_of_representsRelSubPic
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_pic0_equiv_points_of_representsRelSubPic_of_abelJacobi
+public import Theorems.Thm_ModularCurve_isCurveOver_x1FunctionFieldBar
+public import Theorems.Thm_AlgebraicCurve_Pic0_mem_closure_mk_single_sub_single
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_exists_representsRelSubPic_abelJacobi_pts_of_representsRelSubPic_twoChartModel_x1_mul
 attribute [-instance] PresheafOfModules.ExteriorPower.instModulePresheafAb AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulNat AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instZero TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward
 attribute [-instance] AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions SheafOfModules.isIso_ihomModelToIhom AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero
@@ -161,7 +161,7 @@ theorem solution
     pullback.lift_snd _ _ _
 
   let paste : pullback (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A (AlgebraicClosure ℚ)) ≅ pullback (baseChange A (ModularCurve.TwoChart.modelTo A (↥K) j) L) (specMap L (AlgebraicClosure ℚ)) :=
-    { hom := pullback.lift kL (pullback.snd _ _) (by simpa [baseChange] using hkL₂)
+    { hom := pullback.lift kL (pullback.snd _ _) (by simpa using hkL₂)
       inv := pullback.lift (pullback.fst _ _ ≫ pullback.fst _ _) (pullback.snd _ _)
         (by rw [Category.assoc, pullback.condition, hspec, ← Category.assoc, ← Category.assoc]
             congr 1
@@ -253,7 +253,7 @@ theorem solution
         rw [reassoc_of% heη, reassoc_of% s.2]
     obtain ⟨Dv, hDv, hptsDv⟩ := hpts_aj x s hs'
     refine ⟨Dv, hDv, ?_⟩
-    simp only [hgpts, hptsDv, Category.assoc, ajbar, fstD]
+    simp only [hgpts, hptsDv, Category.assoc, fstD]
     rw [reassoc_of% hpaste_fst]
   refine ⟨hDL, ajL, kL, ajbar, εbar, gpts, hPL, hajLε, hajL, hkL₁, hkL₂, rfl, ?_, hεbar, ?_, hgadd, ?_, hAJ⟩
 
@@ -271,7 +271,7 @@ theorem solution
       · rw [Category.assoc, hkL₁, pullback.lift_fst, Category.assoc, sectionBaseChange_coe_fst, ← Category.assoc, ← hspec]
       · rw [Category.assoc, hkL₂, pullback.lift_snd_assoc, Category.id_comp, Category.assoc, sectionBaseChange_coe_snd,
           Category.comp_id]
-    simp only [ajbar, εbar, fstD, Category.assoc, IsIso.inv_hom_id_assoc]
+    simp only [ajbar, εbar, Category.assoc, IsIso.inv_hom_id_assoc]
     rw [reassoc_of% hsec, reassoc_of% hajLε]
     change specMap L (AlgebraicClosure ℚ) ≫ pullback.lift (specMap A L ≫ D.zeroSection) (𝟙 _) _ ≫ pullback.fst _ _ = _
     rw [pullback.lift_fst, ← Category.assoc, ← hspec]
@@ -281,7 +281,7 @@ theorem solution
     let sσ : Spec (CommRingCat.of (AlgebraicClosure ℚ)) ⟶ Spec (CommRingCat.of (AlgebraicClosure ℚ)) := Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom)
     have hσL' : σ.toRingEquiv.toRingHom.comp (algebraMap L (AlgebraicClosure ℚ)) = algebraMap L (AlgebraicClosure ℚ) := RingHom.ext hσ
     have hSpecL : sσ ≫ specMap L (AlgebraicClosure ℚ) = specMap L (AlgebraicClosure ℚ) := by
-      simp only [sσ, specMap, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hσL']
+      simp only [sσ, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hσL']
     have hSpecA : sσ ≫ specMap A (AlgebraicClosure ℚ) = specMap A (AlgebraicClosure ℚ) := by
       rw [hspec, ← Category.assoc, hSpecL]
 
@@ -305,9 +305,9 @@ theorem solution
         _ = 𝟙 (Spec (CommRingCat.of (AlgebraicClosure ℚ))) ≫ specMap A (AlgebraicClosure ℚ) := by rw [hSpecA, Category.id_comp]
     let tw : {q : Spec (CommRingCat.of (AlgebraicClosure ℚ)) ⟶ Mη.C // q ≫ Mη.toBase = 𝟙 _} →
         {q : Spec (CommRingCat.of (AlgebraicClosure ℚ)) ⟶ Mη.C // q ≫ Mη.toBase = 𝟙 _} := fun x =>
-      ⟨pullback.lift (sσ ≫ x.1 ≫ eη ≫ pullback.fst (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A (AlgebraicClosure ℚ))) (𝟙 _) (by exact hlift x) ≫ inv eη, by
+      ⟨pullback.lift (sσ ≫ x.1 ≫ eη ≫ pullback.fst (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A (AlgebraicClosure ℚ))) (𝟙 _) (hlift x) ≫ inv eη, by
         rw [Category.assoc, hinv_base, pullback.lift_snd]⟩
-    have htw_val : ∀ x, (tw x).1 = pullback.lift (sσ ≫ x.1 ≫ eη ≫ pullback.fst (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A (AlgebraicClosure ℚ))) (𝟙 _) (by exact hlift x) ≫ inv eη :=
+    have htw_val : ∀ x, (tw x).1 = pullback.lift (sσ ≫ x.1 ≫ eη ≫ pullback.fst (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A (AlgebraicClosure ℚ))) (𝟙 _) (hlift x) ≫ inv eη :=
       fun x => rfl
     have htw_fst : ∀ x, (tw x).1 ≫ eη ≫ pullback.fst (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A (AlgebraicClosure ℚ)) = sσ ≫ x.1 ≫ eη ≫ pullback.fst (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A (AlgebraicClosure ℚ)) := by
       intro x; rw [htw_val, Category.assoc, IsIso.inv_hom_id_assoc, pullback.lift_fst]

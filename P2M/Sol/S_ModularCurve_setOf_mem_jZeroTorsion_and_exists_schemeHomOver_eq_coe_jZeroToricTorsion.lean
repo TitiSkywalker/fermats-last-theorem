@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroToricTorsion
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_AlgebraicGeometry_exists_section_base_closedPoint_eq_of_etale_of_henselianLocalRing
-import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_eq_of_comp_eq_of_residue_comp_eq_of_formallyUnramified
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import Theorems.Thm_ValuationSubring_mem_inertiaSubgroup_map_subtype_iff
-import Theorems.Thm_ModularCurve_eisensteinNumerator_coprime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroToricTorsion
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_AlgebraicGeometry_exists_section_base_closedPoint_eq_of_etale_of_henselianLocalRing
+public import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
+public import Theorems.Thm_AlgebraicGeometry_eq_of_comp_eq_of_residue_comp_eq_of_formallyUnramified
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+public import Theorems.Thm_ValuationSubring_mem_inertiaSubgroup_map_subtype_iff
+public import Theorems.Thm_ModularCurve_eisensteinNumerator_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_setOf_mem_jZeroTorsion_and_exists_schemeHomOver_eq_coe_jZeroToricTorsion
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian ModularCurve
@@ -368,7 +373,7 @@ theorem solution
     have h1 : 1 ≤ p - 1 := by have := hp.two_le; omega
     exact Nat.div_pos (Nat.le_of_dvd h1 (Nat.gcd_dvd_left _ _)) (Nat.gcd_pos_of_pos_left _ h1)
   ext x
-  simp only [Set.mem_setOf_eq, SetLike.mem_coe, mem_jZeroToricTorsion]
+  simp only [Set.mem_setOf_eq, SetLike.mem_coe]
   constructor
   · rintro ⟨hxm, s, hs⟩
     refine ⟨hxm, ?_⟩

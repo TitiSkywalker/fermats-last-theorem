@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LambdaSeries
-import Definitions.Def_ModularCurve_LambdaModularPolynomialData
-import Definitions.Def_ModularCurve_KroneckerTransport
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LambdaSeries
+public import Definitions.Def_ModularCurve_LambdaModularPolynomialData
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_laurentMap_evalAtLambdaInt_kroneckerRemainder_eval_X_pow
 
 set_option autoImplicit false

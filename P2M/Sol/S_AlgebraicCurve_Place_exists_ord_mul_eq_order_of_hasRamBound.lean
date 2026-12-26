@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_HahnSeries_RamificationBound
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_HahnSeries_RamificationBound
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_hasRamBound
 
 set_option autoImplicit false
@@ -92,7 +98,7 @@ def valuationSubring : ValuationSubring F where
 theorem mem_valuationSubring_iff (x : F) : x ∈ valuationSubring φ ↔ 0 ≤ (φ x).order := Iff.rfl
 
 theorem coe_ne_zero {x : valuationSubring φ} (hx : x ≠ 0) : (x : F) ≠ 0 := by
-  simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hx
+  simpa [ne_eq] using hx
 
 theorem ne_zero_of_coe_ne_zero {x : valuationSubring φ} (hx : (x : F) ≠ 0) : x ≠ 0 :=
   fun h => hx (by rw [h]; rfl)
@@ -105,7 +111,7 @@ theorem isUnit_iff_order_eq_zero {x : valuationSubring φ} (hx : x ≠ 0) :
     obtain ⟨y, hy⟩ := isUnit_iff_exists_inv.mp hu
     have hxy : ((x : F) * y) = 1 := by
       have := congrArg Subtype.val hy
-      simpa using this
+      exact this
     have hyF : (y : F) ≠ 0 := by
       intro h0
       rw [h0, mul_zero] at hxy
@@ -246,7 +252,7 @@ theorem irreducible_gen : Irreducible (⟨π, gen_mem φ hπpos⟩ : valuationSu
     exact absurd hu hπpos.ne'
   · have habF : π = (a : F) * b := by
       have := congrArg Subtype.val hab
-      simpa using this
+      exact this
     have ha0 : (a : F) ≠ 0 := by
       intro h; rw [h, zero_mul] at habF; exact hπ0 habF
     have hb0 : (b : F) ≠ 0 := by
@@ -280,7 +286,7 @@ theorem hasUnitMulPowIrreducibleFactorization :
   have humem : (x : F) * (π ^ n)⁻¹ ∈ valuationSubring φ := by
     rw [mem_valuationSubring_iff, hord]
   have hu0 : (⟨(x : F) * (π ^ n)⁻¹, humem⟩ : valuationSubring φ) ≠ 0 := by
-    simp [ne_eq, Subtype.ext_iff, hxF, hπ0]
+    simp [Subtype.ext_iff, hxF, hπ0]
   have hu : IsUnit (⟨(x : F) * (π ^ n)⁻¹, humem⟩ : valuationSubring φ) := by
     rw [isUnit_iff_order_eq_zero φ hu0]
     exact hord

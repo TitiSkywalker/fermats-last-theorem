@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_NumberField_SUnitsModule
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_NumberField_SUnitsModule
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_SUnits_algebraMap_mem_and_inv_mem_of_mem_sUnits_of_liesOverPrime
 
 set_option autoImplicit false
@@ -107,7 +113,7 @@ theorem solution
 
   have hval : v₀.valuation ↥F (u : ↥F) = 1 := by
     have := (NumberField.SUnits.mem_sUnits_iff ℚ ↥F Sℚ u).1 hu 1 v₀ hv₀S
-    simpa using this
+    exact this
 
   have key : ∀ y : ↥F, v₀.valuation ↥F y ≤ 1 → algebraMap ↥F (AlgebraicClosure ℚ) y ∈ A := by
     intro y hy

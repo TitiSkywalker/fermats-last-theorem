@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_Completion_Finite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_Completion_Finite
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalGL2_exists_whittakerFunctional_ne_zero_of_isSmoothRep_of_unipotentGL2_apply_ne
 
 set_option autoImplicit false
@@ -140,14 +146,14 @@ theorem exists_fix (hsm : IsSmoothRep π) (w : V) : ∃ k : ℤ, Fix π k w := b
     refine Units.continuous_iff.mpr ⟨?_, ?_⟩
     · refine continuous_matrix fun i j => ?_
       fin_cases i <;> fin_cases j <;>
-        simp [AutomorphicForm.unipotentGL2_coe] <;> first | exact continuous_const | exact continuous_id
+        simp <;> first | exact continuous_const | exact continuous_id
     · have : ∀ t : F, ((nU t : G)⁻¹ : G) = nU (-t) := by
         intro t
         rw [eq_comm, ← mul_eq_one_iff_eq_inv, ← nU_add, neg_add_cancel, nU_zero]
       simp_rw [this]
       refine continuous_matrix fun i j => ?_
       fin_cases i <;> fin_cases j <;>
-        simp [AutomorphicForm.unipotentGL2_coe] <;> first | exact continuous_const | exact continuous_neg
+        simp <;> first | exact continuous_const | exact continuous_neg
   have hpre : (fun t : F => (nU t : G)) ⁻¹' ((repStabilizer π w : Subgroup G) : Set G) ∈ nhds (0 : F) := by
     refine (hopen.preimage hcont).mem_nhds ?_
     show (nU (0 : F) : G) ∈ (repStabilizer π w : Subgroup G)
@@ -191,7 +197,7 @@ private def _root_.WhittakerExistence.P (j k : ℤ) (θ : AddChar (Q K v j k) �
 p2m_export "WhittakerExistence" "P"
 theorem P_apply (j k : ℤ) (θ : AddChar (Q K v j k) ℂ) (w : V) :
     P π j k θ w = ∑ q : Q K v j k, θ (-q) • π (nU ((q.out : ball K v j) : F)) w := by
-  simp [P, LinearMap.sum_apply, LinearMap.smul_apply]
+  simp [P, LinearMap.sum_apply]
 
 theorem P_act (j k : ℤ) (θ : AddChar (Q K v j k) ℂ) (x : F) (w : V) :
     P π j k θ (π (nU x) w) = π (nU x) (P π j k θ w) := by

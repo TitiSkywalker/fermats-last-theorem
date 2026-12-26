@@ -1,8 +1,13 @@
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.Analysis.Polynomial.MahlerMeasure
-import Mathlib.RingTheory.Polynomial.GaussNorm
-import Mathlib.Data.Nat.Choose.Bounds
-import P2M.Util
+module
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.Analysis.Polynomial.MahlerMeasure
+public import P2M.Util
+import all Mathlib.Algebra.FiniteSupport.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Height_logHeight_coeff_factor_le
 
 open Polynomial NumberField Height Function
@@ -60,7 +65,7 @@ private lemma mwfac_infinitePlace_iSup_coeff_le (w : InfinitePlace K) {n : ℕ}
     have hcoe : ‖(p.map φ).coeff i‖ = w (p.coeff i) := by
       rw [coeff_map, w.norm_embedding_eq]
     calc (norm ∘ (p.map φ).coeff) i = w (p.coeff i) := by
-          simpa [Function.comp_apply] using hcoe
+          simpa using hcoe
       _ ≤ ⨆ k : Fin (n + 1), w (p.coeff ↑k) :=
           Finite.le_ciSup (fun k : Fin (n + 1) ↦ w (p.coeff ↑k)) ⟨i, hin⟩
   refine ciSup_le fun k ↦ ?_
@@ -182,7 +187,7 @@ theorem solution (K : Type*) [Field K] [NumberField K] (n : ℕ) :
   have htup : (fun k : Fin (n + 1) ↦ (p * C p.leadingCoeff⁻¹).coeff k) =
       p.leadingCoeff⁻¹ • fun k : Fin (n + 1) ↦ p.coeff k := by
     funext k
-    simp only [coeff_mul_C, Pi.smul_apply, smul_eq_mul]
+    simp only [coeff_mul_C, Pi.smul_apply]
     ring
   rw [htup, Height.mulHeight_smul_eq_mulHeight _ (inv_ne_zero hlc)] at hmain
   have hlog : Height.logHeight (fun k : Fin (n + 1) => q.coeff k) ≤

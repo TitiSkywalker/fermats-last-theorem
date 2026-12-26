@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_LocalRing_PrincipalUnits
-import Theorems.Thm_Representation_finrank_invariants_linHom_eq_of_finiteIndex_of_torsionFree
-import Theorems.Thm_Representation_finrank_invariants_linHom_of_basis_regular
-import Theorems.Thm_IsLocalRing_coe_mul_sub_one_sub_mem_maximalIdeal_pow
-import Theorems.Thm_IsLocalRing_exists_mem_principalUnits_coe_sub_one_eq
-import Theorems.Thm_IsLocalRing_map_ringEquiv_mem_principalUnits_iff
-import Theorems.Thm_IsLocalRing_map_ringEquiv_mem_maximalIdeal_pow_iff
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_LocalRing_PrincipalUnits
+public import Theorems.Thm_Representation_finrank_invariants_linHom_eq_of_finiteIndex_of_torsionFree
+public import Theorems.Thm_Representation_finrank_invariants_linHom_of_basis_regular
+public import Theorems.Thm_IsLocalRing_coe_mul_sub_one_sub_mem_maximalIdeal_pow
+public import Theorems.Thm_IsLocalRing_exists_mem_principalUnits_coe_sub_one_eq
+public import Theorems.Thm_IsLocalRing_map_ringEquiv_mem_principalUnits_iff
+public import Theorems.Thm_IsLocalRing_map_ringEquiv_mem_maximalIdeal_pow_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_finrank_invariants_linHom_principalUnits_modPow_eq_finrank
 
 set_option autoImplicit false
@@ -120,7 +124,7 @@ private theorem act_apply_inv (d : Δ) (a : A) : act d (act d⁻¹ a) = a := by
 
 include hB in
 private theorem act_mem_iff (d : Δ) (a : A) : act d a ∈ B ↔ a ∈ B :=
-  ⟨fun h => by simpa [act_inv_apply] using hB d⁻¹ _ h, hB d a⟩
+  ⟨fun h => by simpa using hB d⁻¹ _ h, hB d a⟩
 
 private def subAct : Δ →* AddAut B where
   toFun d :=
@@ -247,7 +251,7 @@ private theorem exact_Tq_delta : Function.Exact (Tq (p := p) B) (delta (p := p) 
 
     have hb' : p • ((b : B) : A) = p • Quotient.out (c : C) := by
       have := congrArg (fun z : B => (z : A)) hb
-      simpa using this
+      exact this
     refine ⟨⟨Quotient.out (c : C) - b, mem_tor.mpr ?_⟩, Subtype.ext ?_⟩
     · rw [smul_sub, ← hb', sub_self]
     · show (QuotientAddGroup.mk (Quotient.out (c : C) - (b : A)) : C) = c
@@ -374,7 +378,7 @@ private theorem exists_postComp_eq (f : VA →ₗ[k] VB) (hf : ∀ d, f ∘ₗ P
   refine ⟨⟨(N.linHom PA).averageMap χ, (N.linHom PA).averageMap_invariant χ⟩, Subtype.ext ?_⟩
   show f ∘ₗ (N.linHom PA).averageMap χ = (φ : VN →ₗ[k] VB)
   have hexp : (N.linHom PA).averageMap χ = ⅟(Fintype.card Δ : k) • ∑ d : Δ, (N.linHom PA) d χ := by
-    simp [Representation.averageMap, GroupAlgebra.average, map_sum, LinearMap.sum_apply]
+    simp [GroupAlgebra.average, map_sum, LinearMap.sum_apply]
   have hterm : ∀ d : Δ, f ∘ₗ ((N.linHom PA) d χ) = (φ : VN →ₗ[k] VB) := by
     intro d
     apply LinearMap.ext
@@ -387,7 +391,7 @@ private theorem exists_postComp_eq (f : VA →ₗ[k] VB) (hf : ∀ d, f ∘ₗ P
       map_one, Module.End.one_apply]
   rw [hexp, LinearMap.comp_smul]
   have hsum : f ∘ₗ (∑ d : Δ, (N.linHom PA) d χ) = ∑ d : Δ, f ∘ₗ ((N.linHom PA) d χ) := by
-    apply LinearMap.ext; intro v; simp [LinearMap.sum_apply, map_sum]
+    apply LinearMap.ext; intro v; simp [LinearMap.sum_apply]
   rw [hsum]
   simp only [hterm, Finset.sum_const, Finset.card_univ]
   rw [← Nat.cast_smul_eq_nsmul k, smul_smul, invOf_mul_self, one_smul]
@@ -897,7 +901,7 @@ theorem solution
       refine ⟨Additive.ofMul ⟨v, hv⟩, ?_⟩
       rw [← ofMul_pow]
       congr 1
-      exact Subtype.ext (by simpa using hvu)
+      exact Subtype.ext (hvu)
     · rintro ⟨a', ha'⟩
       obtain ⟨v, rfl⟩ : ∃ v, Additive.ofMul v = a' := ⟨Additive.toMul a', rfl⟩
       rw [← ofMul_pow] at ha'

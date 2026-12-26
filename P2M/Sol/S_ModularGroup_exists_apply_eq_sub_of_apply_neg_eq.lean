@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Monoid_CoprodI_isTree_cosetGraph
-import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Monoid_CoprodI_isTree_cosetGraph
+public import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularGroup_exists_apply_eq_sub_of_apply_neg_eq
 
 set_option autoImplicit false
@@ -104,7 +109,7 @@ theorem eq_one_of_of_eq_of (x : Cx 0) (y : Cx 1)
     rw [← CoprodI.Word.cons_eq_smul (h1 := hfst) (h2 := hx)]
     simp
   rw [hw, CoprodI.Word.mem_smul_iff_of_ne (show (0 : Fin 2) ≠ 1 by simp)] at hmem
-  simp [CoprodI.Word.empty] at hmem
+  simp at hmem
 
 theorem eq_of_mk_eq_mk {g g' : P23}
     (h0 : (QuotientGroup.mk g : P23 ⧸ Rg 0) = QuotientGroup.mk g')

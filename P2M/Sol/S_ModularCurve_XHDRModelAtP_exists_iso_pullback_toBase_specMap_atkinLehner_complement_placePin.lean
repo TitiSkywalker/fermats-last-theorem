@@ -1,34 +1,35 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_SheafOfModules_Monoidal
-import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_algEquiv_eq_ofAlgAut_symm_smul
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_iso_toBase_eq_and_iotaFin_comp_eq_of_algEquiv
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_isPullback_toBase_specMap_and_iotaFin_comp_eq_of_isPushout_of_chartAlg_eq_span
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_hom_ext_of_iotaFin_comp_eq
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isProper_toBase
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_mem_chartAlg_image_iff_exists_eq_sum_mul_pow_of_powerBasis_of_isUnit_discr
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_pointEquivPlace_eq_restrictAlong_of_chartPin
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import Theorems.Thm_IsCyclotomicExtension_exists_int_dvd_pow_totient_and_algebraMap_eq_discr_powerBasis
-import Theorems.Thm_ModularCurve_finiteType_chartAlgFin_and_chartAlgInf_twoChartIntegralModel_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_mem_chartAlgFin_and_forall_mem_chartAlgInf_exists_mul_mem_of_coe_eq_coeffEmb_jq_qExpand_of_one_lt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_algEquiv_eq_ofAlgAut_symm_smul
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_iso_toBase_eq_and_iotaFin_comp_eq_of_algEquiv
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_isPullback_toBase_specMap_and_iotaFin_comp_eq_of_isPushout_of_chartAlg_eq_span
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_hom_ext_of_iotaFin_comp_eq
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isProper_toBase
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_mem_chartAlg_image_iff_exists_eq_sum_mul_pow_of_powerBasis_of_isUnit_discr
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_pointEquivPlace_eq_restrictAlong_of_chartPin
+public import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
+public import Theorems.Thm_IsCyclotomicExtension_exists_int_dvd_pow_totient_and_algebraMap_eq_discr_powerBasis
+public import Theorems.Thm_ModularCurve_finiteType_chartAlgFin_and_chartAlgInf_twoChartIntegralModel_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_mem_chartAlgFin_and_forall_mem_chartAlgInf_exists_mul_mem_of_coe_eq_coeffEmb_jq_qExpand_of_one_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_iso_pullback_toBase_specMap_atkinLehner_complement_placePin
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ
@@ -992,8 +993,7 @@ theorem germToFunctionField_app_chart_base
     _ = M.germToFunctionField (π'' ⁻¹ᵁ (ι'' ''ᵁ ⊤))
           ((M.presheaf.map (homOfLE (le_top : π'' ⁻¹ᵁ (ι'' ''ᵁ ⊤) ≤ ⊤)).op).hom
             (((π'' ≫ β).appTop).hom ((Scheme.ΓSpecIso R).inv r))) := rfl
-    _ = (M.presheaf.germ ⊤ (genericPoint M) trivial).hom (((π'' ≫ β).appTop).hom ((Scheme.ΓSpecIso R).inv r)) := by
-        exact TopCat.Presheaf.germ_res_apply M.presheaf (homOfLE le_top) _ _ _
+    _ = (M.presheaf.germ ⊤ (genericPoint M) trivial).hom (((π'' ≫ β).appTop).hom ((Scheme.ΓSpecIso R).inv r)) := TopCat.Presheaf.germ_res_apply M.presheaf (homOfLE le_top) _ _ _
     _ = (M.presheaf.germ ⊤ (genericPoint M) trivial).hom (s.appTop.hom ((Scheme.ΓSpecIso K).inv (φ r))) := by
         rw [hπ]
         change (M.presheaf.germ ⊤ (genericPoint M) trivial).hom
@@ -1274,8 +1274,7 @@ theorem W5H2.isScalarTower_R (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup
 set_option synthInstance.maxHeartbeats 1600000 in
 
 theorem W5H2.isScalarTower_R'' (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (L : Type) [Field L] [CharZero L] (ζ : L) :
-    IsScalarTower (R p) ↥(Algebra.adjoin (R p) ({ζ} : Set L)) ↥(laurentBaseChange L (qExpFunctionFieldC ℚ (ΓM M H))) := by
-  exact W5H2c.isScalarTower_Rp p ↥(Algebra.adjoin (R p) ({ζ} : Set L)) ↥(laurentBaseChange L (qExpFunctionFieldC ℚ (ΓM M H)))
+    IsScalarTower (R p) ↥(Algebra.adjoin (R p) ({ζ} : Set L)) ↥(laurentBaseChange L (qExpFunctionFieldC ℚ (ΓM M H))) := W5H2c.isScalarTower_Rp p ↥(Algebra.adjoin (R p) ({ζ} : Set L)) ↥(laurentBaseChange L (qExpFunctionFieldC ℚ (ΓM M H)))
 
 set_option maxHeartbeats 3200000 in
 set_option synthInstance.maxHeartbeats 1600000 in
@@ -1595,13 +1594,13 @@ omit [Fact (j ≠ 0)] in
 theorem fFin_comp_spec_chartBaseChange [Algebra.IsIntegral R R'] :
     fFin R' F j ≫ Spec.map (CommRingCat.ofHom (chartBaseChangeEquiv R R' F {j}).toRingHom) =
       Spec.map (CommRingCat.ofHom (chartBaseChangeEquiv R R' F {j, j⁻¹}).toRingHom) ≫ fFin R F j := by
-  simp only [fFin, ← Spec.map_comp, ← CommRingCat.ofHom_comp, inclFin_comp_chartBaseChange]
+  simp only [← Spec.map_comp, ← CommRingCat.ofHom_comp, inclFin_comp_chartBaseChange]
 
 omit [Fact (j ≠ 0)] in
 theorem fInf_comp_spec_chartBaseChange [Algebra.IsIntegral R R'] :
     fInf R' F j ≫ Spec.map (CommRingCat.ofHom (chartBaseChangeEquiv R R' F {j⁻¹}).toRingHom) =
       Spec.map (CommRingCat.ofHom (chartBaseChangeEquiv R R' F {j, j⁻¹}).toRingHom) ≫ fInf R F j := by
-  simp only [fInf, ← Spec.map_comp, ← CommRingCat.ofHom_comp, inclInf_comp_chartBaseChange]
+  simp only [← Spec.map_comp, ← CommRingCat.ofHom_comp, inclInf_comp_chartBaseChange]
 
 omit [Fact (j ≠ 0)] in
 theorem fFin_comp_spec_chartBaseChange_symm [Algebra.IsIntegral R R'] :
@@ -1854,8 +1853,7 @@ theorem solution
       exact IsScalarTower.algebraMap_apply ℚ L _ (r : ℚ))
 
   have H2c : Algebra.IsPushout (R p) ↥(Algebra.adjoin (R p) ({ζ} : Set L))
-      ↥(qExpFunctionFieldC ℚ (ΓM M H)) ↥(laurentBaseChange L (qExpFunctionFieldC ℚ (ΓM M H))) := by
-    exact W5H2.H2c_isPushout p M H L ζ hζ
+      ↥(qExpFunctionFieldC ℚ (ΓM M H)) ↥(laurentBaseChange L (qExpFunctionFieldC ℚ (ΓM M H))) := W5H2.H2c_isPushout p M H L ζ hζ
 
   have hchart : ∀ S : Set ↥(qExpFunctionFieldC ℚ (ΓM M H)),
       S = {jAt (ΓM M H) hj} ∨ S = {(jAt (ΓM M H) hj)⁻¹} ∨ S = {jAt (ΓM M H) hj, (jAt (ΓM M H) hj)⁻¹} →

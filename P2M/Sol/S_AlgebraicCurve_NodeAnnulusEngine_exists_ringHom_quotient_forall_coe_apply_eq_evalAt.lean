@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_StandardAnnulus
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_StandardAnnulus
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_NodeAnnulusEngine_exists_ringHom_quotient_forall_coe_apply_eq_evalAt
 
 set_option autoImplicit false
@@ -85,12 +91,12 @@ theorem solution
 
   let ψ : ↥𝒩₀ →+* ↥A :=
     { toFun := fun g => ⟨P.evalAt (g : F), hval g⟩
-      map_one' := Subtype.ext (by simp [Place.evalAt_one])
+      map_one' := Subtype.ext (by simp)
       map_mul' := fun a b => Subtype.ext (by
         simp only [Subring.coe_mul, MulMemClass.coe_mul]
         exact evalAt_mul_of_mem P hratP (hNP _ a.2) (hNP _ b.2))
       map_zero' := Subtype.ext (by
-        simp only [Subring.coe_zero, ZeroMemClass.coe_zero]
+        simp only [Subring.coe_zero]
         have := evalAt_algebraMap_const P hratP (0 : L)
         rwa [map_zero] at this)
       map_add' := fun a b => Subtype.ext (by

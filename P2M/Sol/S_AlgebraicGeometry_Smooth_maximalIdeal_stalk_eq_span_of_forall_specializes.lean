@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Smooth_maximalIdeal_stalk_eq_span_of_forall_specializes
 
 set_option autoImplicit false
@@ -26,7 +31,7 @@ private theorem _root_.AlgebraicGeometry.Scheme.Hom.radical_ker_of_isReduced {X 
       Scheme.IdealSheafData.map_vanishingIdeal]
     congr 1
     ext1
-    simp [Set.image_univ]
+    simp
   rw [hk]
   set Z : Closeds Y := ⟨closure (Set.range f.base), isClosed_closure⟩
   have h : (Scheme.IdealSheafData.vanishingIdeal Z).support = Z :=
@@ -63,14 +68,14 @@ theorem Scheme.ker_Spec_map_quotient_mk' {O : Type u} [CommRing O] (J : Ideal O)
     intro a b hab
     have := congrArg (Scheme.ΓSpecIso (.of (O ⧸ J))).hom.hom hab
     rw [← CommRingCat.comp_apply, ← CommRingCat.comp_apply, Iso.inv_hom_id] at this
-    simpa using this
+    exact this
 
   have hmc : J.map (Scheme.ΓSpecIso (.of O)).inv.hom = J.comap (Scheme.ΓSpecIso (.of O)).hom.hom := by
     apply le_antisymm
     · rw [Ideal.map_le_iff_le_comap]
       intro x hx
       rw [Ideal.mem_comap, Ideal.mem_comap, ← CommRingCat.comp_apply, Iso.inv_hom_id]
-      simpa using hx
+      exact hx
     · intro x hx
       rw [Ideal.mem_comap] at hx
       have : x = (Scheme.ΓSpecIso (.of O)).inv.hom ((Scheme.ΓSpecIso (.of O)).hom.hom x) := by
@@ -100,7 +105,7 @@ theorem Scheme.IdealSheafData.radical_ofIdealTop_span_appTop_of_smooth {O : Type
     IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   have h := radical_comap_ker_of_smooth' (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {ϖ})))) f
   rw [Scheme.ker_Spec_map_quotient_mk', comap_ofIdealTop, Ideal.map_map, Ideal.map_span, Set.image_singleton] at h
-  simpa using h
+  exact h
 
 p2m_open_scoped "AlgebraicGeometry.PrimeSpectrum" in
 

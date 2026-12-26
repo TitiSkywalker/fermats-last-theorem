@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_lift_comp_crossingChart_eq_specMap_lift_of_base_closedPoint_eq
 
 set_option autoImplicit false
@@ -65,7 +70,7 @@ theorem solution
   have hψalg : ∀ a : ↥A, ψ (algebraMap ↥A Q a) = a := by
     intro a
     have := congrArg (fun g => g.hom a) hret
-    simpa using this
+    exact this
   let ψa : Q →ₐ[↥A] ↥A := { ψ with commutes' := fun a => hψalg a }
 
   refine ⟨ψ (CrossingQuotient.U _), ψ (CrossingQuotient.V _), ?_, sU, ?_, ?_, hsU, ?_⟩

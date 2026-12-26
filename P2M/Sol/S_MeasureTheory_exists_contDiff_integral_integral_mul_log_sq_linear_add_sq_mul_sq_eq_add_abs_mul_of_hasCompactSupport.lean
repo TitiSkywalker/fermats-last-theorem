@@ -1,7 +1,11 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_exists_contDiff_integral_mul_log_sq_add_sq_eq_add_abs_mul_of_hasCompactSupport
-import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_exists_contDiff_integral_mul_log_sq_add_sq_eq_add_abs_mul_of_hasCompactSupport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_contDiff_integral_integral_mul_log_sq_linear_add_sq_mul_sq_eq_add_abs_mul_of_hasCompactSupport
 
 set_option autoImplicit false
@@ -187,7 +191,7 @@ namespace ParamLogPot
 theorem abs_log_sq_add_sq_le_of_abs_le (u e M : ℝ) (hu : u ≠ 0) (he : |e| ≤ M) :
     |Real.log (u ^ 2 + e ^ 2)| ≤ |Real.log (u ^ 2)| + Real.log (1 + u ^ 2) + Real.log (1 + M ^ 2) + |Real.log (M ^ 2)| := by
   have hu2 : 0 < u ^ 2 := by positivity
-  have h1 : 0 ≤ Real.log (1 + u ^ 2) := Real.log_nonneg (by nlinarith)
+  have h1 : 0 ≤ Real.log (1 + u ^ 2) := Real.log_nonneg (by linarith)
   have hM : 0 ≤ M := (abs_nonneg e).trans he
   have h2 : 0 ≤ Real.log (1 + M ^ 2) := Real.log_nonneg (by nlinarith)
   have he2 : e ^ 2 ≤ M ^ 2 := by
@@ -323,7 +327,7 @@ theorem solution
     intro v
     have h0 : ({0} : Set ℝ)ᶜ ∈ ae (volume : Measure ℝ) := compl_mem_ae_iff.mpr (measure_singleton 0)
     filter_upwards [h0] with u hu
-    exact hh_le v u (by simpa using hu)
+    exact hh_le v u (hu)
   have hh_meas : ∀ v : V, AEStronglyMeasurable (h v) (volume : Measure ℝ) := by
     intro v
     refine (((hg₀s.continuous.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable).mul ?_)

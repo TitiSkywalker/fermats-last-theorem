@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_RegularLocalRingQuotientRegular
-import Theorems.Thm_IsRegularLocalRing_isPrime_span_singleton_and_isDiscreteValuationRing_localization_of_notMem_sq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_RegularLocalRingQuotientRegular
+public import Theorems.Thm_IsRegularLocalRing_isPrime_span_singleton_and_isDiscreteValuationRing_localization_of_notMem_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_quotient_span_singleton_isAdicComplete_of_notMem_sq
 attribute [-instance] instTopologicallyFGOfFiniteType
 

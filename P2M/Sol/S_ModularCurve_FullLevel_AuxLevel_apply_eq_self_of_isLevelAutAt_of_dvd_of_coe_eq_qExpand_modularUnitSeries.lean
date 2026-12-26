@@ -1,27 +1,25 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_modularForm_gammaH_coe_eq_slash_heckeDiagMatrix
-import Theorems.Thm_ModularCurve_ofPowerSeries_qExpansion_natCast_eq_qExpand_of_one_mem_strictPeriods
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_modularForm_gammaH_coe_eq_slash_heckeDiagMatrix
+public import Theorems.Thm_ModularCurve_ofPowerSeries_qExpansion_natCast_eq_qExpand_of_one_mem_strictPeriods
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_apply_eq_self_of_isLevelAutAt_of_dvd_of_coe_eq_qExpand_modularUnitSeries
 attribute [-instance] ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul
 attribute [-simp] ModularCurve.tateUnivCurve_a₂ ModularCurve.tateUnivCurve_a₃ ModularCurve.tateUnivCurve_a₆ ModularCurve.nonToricPoint_fst ModularCurve.toricPoint_snd ModularCurve.tateUnivCurve_a₁ ModularCurve.nonToricPoint_snd ModularCurve.tateUnivCurve_a₄ ModularCurve.toricPoint_fst ModularCurve.tateLaurent_a₆ ModularCurve.tatePowerSeries_a₄ ModularCurve.tatePowerSeries_a₆ ModularCurve.tateLaurent_a₄ ModularCurve.tatePowerSeries_a₁ ModularCurve.tatePowerSeries_a₂ ModularCurve.tatePowerSeries_a₃ ModularCurve.cuspData_yP ModularCurve.qTwistAlgHom_apply ModularCurve.cuspData_yQ ModularCurve.cuspData_xP ModularCurve.cuspData_xQ ModularCurve.val_cyclZeta ModularCurve.cuspShift_one ModularCurve.cuspShift_zero ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.LevelPData.mk.sizeOf_spec ModularCurve.KatzLevelPForm.neg_toFun ModularCurve.LevelP.coe_swapW ModularCurve.KatzLevelPForm.swap_swap KatzModularForm.pullbackLevelP_toFun
@@ -59,7 +57,7 @@ noncomputable def DeltaG (N : ℕ) :
 
 theorem mapGL_apply (γ : SL(2, ℤ)) (i j : Fin 2) :
     ((Matrix.SpecialLinearGroup.mapGL ℝ γ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j = ((γ i j : ℤ) : ℝ) := by
-  simp [Matrix.SpecialLinearGroup.mapGL, Matrix.SpecialLinearGroup.map_apply_coe]
+  simp [Matrix.SpecialLinearGroup.map_apply_coe]
 
 def conjLift (d : ℕ) (γ : SL(2, ℤ)) (h : (d : ℤ) ∣ (γ 1 0 : ℤ)) (hd : d ≠ 0) : SL(2, ℤ) :=
   ⟨!![(γ 0 0 : ℤ), (d : ℤ) * (γ 0 1 : ℤ); (γ 1 0 : ℤ) / (d : ℤ), (γ 1 1 : ℤ)], by
@@ -125,7 +123,7 @@ theorem one_mem_strictPeriods_conj (d : ℕ) (hd : d ≠ 0) :
   have hT : ∀ i j : Fin 2, ((ModularGroup.T ^ (d : ℤ) : SL(2, ℤ)) i j : ℤ) = !![(1 : ℤ), d; 0, 1] i j := by
     intro i j; rw [ModularGroup.coe_T_zpow]
   have hU : ((Matrix.GeneralLinearGroup.upperRightHom (1 : ℝ) : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![1, 1; 0, 1] := by
-    simp [Matrix.GeneralLinearGroup.upperRightHom]
+    simp
   apply Matrix.GeneralLinearGroup.ext
   intro i j
   rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Matrix.mul_apply]
@@ -162,7 +160,7 @@ theorem coeff_qExpansion_N_delta (N : ℕ) [NeZero N] (n : ℕ) :
   have h2 := congrArg (fun x : LaurentSeries ℂ => x.coeff (n : ℤ)) h
   simp only [HahnSeries.ofPowerSeries_apply_coeff] at h2
   rw [h2, coeff_qExpand_ofPowerSeries, qExpansion_one_delta]
-  split_ifs <;> simp [PowerSeries.coeff_map]
+  split_ifs <;> simp
 
 theorem delta_slash_heckeDiag_eq_smul (d : ℕ) (hd : d ≠ 0) :
     (ModularForm.discriminant ∣[(12 : ℤ)] ModularForm.heckeDiagMatrix d) =
@@ -189,7 +187,7 @@ theorem coeff_qExpansion_one_delta_slash_heckeDiag (d : ℕ) (hd : d ≠ 0) (n :
 
   have hper : Function.Periodic (ModularForm.discriminant ∘ UpperHalfPlane.ofComplex) 1 := by
     have := SlashInvariantFormClass.periodic_comp_ofComplex CuspForm.discriminant one_mem_strictPeriods_SL
-    simpa only [CuspForm.coe_discriminant, Nat.cast_one, Complex.ofReal_one] using this
+    simpa only [CuspForm.coe_discriminant, Complex.ofReal_one] using this
   have hhol : MDifferentiable (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) ModularForm.discriminant := by
     have := ModularFormClass.holo CuspForm.discriminant
     simpa only [CuspForm.coe_discriminant] using this
@@ -208,7 +206,7 @@ theorem coeff_qExpansion_one_delta_slash_heckeDiag (d : ℕ) (hd : d ≠ 0) (n :
   have hc' := congrArg (fun z => (d : ℂ) ^ 11 * z) hc0
   simp only [← mul_assoc, mul_inv_cancel₀ hd11, one_mul] at hc'
   rw [hc', qExpansion_one_delta]
-  split_ifs <;> simp [PowerSeries.coeff_map]
+  split_ifs <;> simp
 
 theorem coeff_qExpansion_N_delta_slash_heckeDiag (d N : ℕ) (hd : d ≠ 0) [NeZero N] (n : ℕ) :
     PowerSeries.coeff n (qExpansion (N : ℝ) (ModularForm.discriminant ∣[(12 : ℤ)] ModularForm.heckeDiagMatrix d)) =
@@ -268,7 +266,7 @@ theorem coeffMap_injective' {R S : Type*} [Field R] [Field S] (φ : R →+* S) :
     Function.Injective (ModularCurve.coeffMap φ) := by
   intro x y h
   ext n
-  exact φ.injective (by simpa [ModularCurve.coeffMap_coeff] using congrArg (fun z => z.coeff n) h)
+  exact φ.injective (by simpa using congrArg (fun z => z.coeff n) h)
 
 theorem coeffMap_ofPowerSeries {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (p : PowerSeries R) :
     ModularCurve.coeffMap φ (HahnSeries.ofPowerSeries ℤ R p) = HahnSeries.ofPowerSeries ℤ S (p.map φ) := by
@@ -276,7 +274,7 @@ theorem coeffMap_ofPowerSeries {R S : Type*} [CommRing R] [CommRing S] (φ : R �
   rw [ModularCurve.coeffMap_coeff, PowerSeries.coeff_coe, PowerSeries.coeff_coe]
   split_ifs
   · simp
-  · simp [PowerSeries.coeff_map]
+  · simp
 
 theorem coeffMap_coeffEmb_intSeriesC {L : Type*} [Field L] [CharZero L]
     (ι : L →+* ℂ) (p : PowerSeries ℤ) {f : ℍ → ℂ} (hf : ModularCurve.IsIntegralQExp f p) :
@@ -286,7 +284,7 @@ theorem coeffMap_coeffEmb_intSeriesC {L : Type*} [Field L] [CharZero L]
   rw [ModularCurve.intSeriesC, ModularCurve.coeffEmb, coeffMap_ofPowerSeries, coeffMap_ofPowerSeries, ← hf]
   congr 1
   ext n
-  simp [PowerSeries.coeff_map]
+  simp
 
 theorem zpow_twelve_sub_one (c : ℂ) : c ^ ((12 : ℤ) - 1) = c ^ (11 : ℕ) := by
   rw [show ((12 : ℤ) - 1) = ((11 : ℕ) : ℤ) by norm_num, zpow_natCast]
@@ -336,10 +334,10 @@ theorem presentation (q ℓ M' : ℕ) [Fact q.Prime] [Fact ℓ.Prime] [NeZero M'
     · by_cases h2 : q ∣ n / (q * ℓ)
       · have h3 : (q * ℓ) * q ∣ n := (Nat.dvd_div_iff_mul_dvd h1).mp h2
         rw [if_pos h1, if_pos h2, if_pos h3, Nat.div_div_eq_div_mul]
-        simp only [eq_intCast, Int.cast_mul, Int.cast_pow, Int.cast_natCast, Int.cast_zero]; push_cast; ring
+        simp only [eq_intCast, Int.cast_mul, Int.cast_pow, Int.cast_natCast]; push_cast; ring
       · have h3 : ¬ (q * ℓ) * q ∣ n := fun h => h2 ((Nat.dvd_div_iff_mul_dvd h1).mpr h)
         rw [if_pos h1, if_neg h2, if_neg h3]
-        simp only [eq_intCast, Int.cast_mul, Int.cast_pow, Int.cast_natCast, Int.cast_zero]; push_cast; ring
+        simp only [eq_intCast, Int.cast_mul, Int.cast_pow, Int.cast_natCast]; push_cast; ring
     · have h3 : ¬ (q * ℓ) * q ∣ n := fun h => h1 (dvd_trans (dvd_mul_right _ _) h)
       rw [if_neg h1, if_neg h3]
       simp

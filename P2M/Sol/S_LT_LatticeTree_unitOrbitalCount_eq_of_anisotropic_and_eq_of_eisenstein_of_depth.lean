@@ -1,10 +1,15 @@
-import Definitions.Def_LatticeTreeBaseChange
-import Theorems.Thm_LT_LatticeTree_fixedVertexSet_eq_setOf_exists_isWithin_one_of_coe_eq_one_add_pow_succ_smul
-import Theorems.Thm_LT_LatticeTree_twistedOrbitalBall_odd_eq_and_even_eq_setOf_exists_isWithin_of_nonempty
-import Theorems.Thm_LT_LatticeTree_card_orbitalBall_sdiff_of_finite_fixedVertexSet_of_nonempty
-import Theorems.Thm_LT_LatticeTree_fixedVertexSet_eq_setOf_exists_isWithin_one_of_coe_eq_one_add_smul_of_isUnit_det
-import Theorems.Thm_LT_LatticeTree_unitOrbitalCount_eq_one_of_anisotropic_and_eq_two_of_eisenstein_of_depth_zero
-import P2M.Util
+module
+public import Definitions.Def_LatticeTreeBaseChange
+public import Theorems.Thm_LT_LatticeTree_fixedVertexSet_eq_setOf_exists_isWithin_one_of_coe_eq_one_add_pow_succ_smul
+public import Theorems.Thm_LT_LatticeTree_twistedOrbitalBall_odd_eq_and_even_eq_setOf_exists_isWithin_of_nonempty
+public import Theorems.Thm_LT_LatticeTree_card_orbitalBall_sdiff_of_finite_fixedVertexSet_of_nonempty
+public import Theorems.Thm_LT_LatticeTree_fixedVertexSet_eq_setOf_exists_isWithin_one_of_coe_eq_one_add_smul_of_isUnit_det
+public import Theorems.Thm_LT_LatticeTree_unitOrbitalCount_eq_one_of_anisotropic_and_eq_two_of_eisenstein_of_depth_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_unitOrbitalCount_eq_of_anisotropic_and_eq_of_eisenstein_of_depth
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
 
@@ -62,10 +67,9 @@ theorem finite_and_card_setOf_exists_isWithin_one (ϖ : R) (hϖ : Irreducible ϖ
   obtain ⟨hodd, heven⟩ :=
     LT.LatticeTree.card_orbitalBall_sdiff_of_finite_fixedVertexSet_of_nonempty R K ϖ hϖ h hfin hne
   have h10 : orbitalBall (R := R) (unitOfNeZero (K := K) hϖ.ne_zero) 1 h \
-      orbitalBall (R := R) (unitOfNeZero (K := K) hϖ.ne_zero) 0 h = ∅ := by
-    simpa using hodd 0
+      orbitalBall (R := R) (unitOfNeZero (K := K) hϖ.ne_zero) 0 h = ∅ := hodd 0
   obtain ⟨hfin21, hcard21⟩ := heven 0
-  simp only [Nat.mul_zero, Nat.zero_add, pow_zero, mul_one] at hfin21 hcard21
+  simp only [Nat.zero_add, pow_zero, mul_one] at hfin21 hcard21
 
   have hB0 : orbitalBall (R := R) (unitOfNeZero (K := K) hϖ.ne_zero) 0 h = fixedVertexSet (R := R) h :=
     orbitalBall_zero _ _
@@ -94,7 +98,7 @@ theorem isUnit_det_one_add_pow_succ_smul (ϖ : R) (hϖ : Irreducible ϖ) (Y : Ma
   have hdet : ((1 : Matrix (Fin 2) (Fin 2) R) + ϖ ^ (j + 1) • Y).det =
       1 - (-(ϖ * (ϖ ^ j * (Y 0 0 + Y 1 1) + ϖ ^ (2 * j + 1) * (Y 0 0 * Y 1 1 - Y 0 1 * Y 1 0)))) := by
     rw [Matrix.det_fin_two]
-    simp [Matrix.add_apply, Matrix.smul_apply]
+    simp [Matrix.smul_apply]
     ring
   rw [hdet]
   apply IsLocalRing.isUnit_one_sub_self_of_mem_nonunits
@@ -363,7 +367,7 @@ theorem unitOrbitalCount_eq_of_eisenstein (ϖ : R) (hϖ : Irreducible ϖ) [Finit
       have hexp : ((1 : R) • (1 : Matrix (Fin 2) (Fin 2) R) + Y').det =
           1 - (-(Y'.trace + Y'.det)) := by
         rw [Matrix.det_fin_two, Matrix.trace_fin_two, Matrix.det_fin_two]
-        simp [Matrix.add_apply, Matrix.smul_apply]
+        simp [Matrix.add_apply]
         ring
       rw [hexp]
       apply IsLocalRing.isUnit_one_sub_self_of_mem_nonunits

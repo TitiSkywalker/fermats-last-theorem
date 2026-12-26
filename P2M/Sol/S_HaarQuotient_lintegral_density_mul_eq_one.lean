@@ -1,5 +1,11 @@
-import Definitions.Def_HaarQuotient
-import P2M.Util
+module
+public import Definitions.Def_HaarQuotient
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HaarQuotient_lintegral_density_mul_eq_one
 
 set_option autoImplicit false
@@ -139,7 +145,7 @@ theorem orbit_ne_top (g : G) : orbit H μH g ≠ ∞ := by
   refine ne_top_of_le_ne_top ?_ (ENNReal.tsum_le_tsum hbound)
   rw [ENNReal.tsum_add, ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv]
   refine ENNReal.add_ne_top.mpr ⟨ENNReal.ofNat_ne_top, ?_⟩
-  rw [tsum_eq_sum (s := Finset.range N) (fun n hn => Set.indicator_of_notMem (by simpa using hn) _)]
+  rw [tsum_eq_sum (s := Finset.range N) (fun n hn => Set.indicator_of_notMem (hn) _)]
   refine (ENNReal.sum_lt_top.mpr fun n _ => ?_).ne
   exact lt_of_le_of_lt (Set.indicator_le_self _ _ n) hC
 

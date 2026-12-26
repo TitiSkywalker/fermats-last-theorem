@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Matrix_SpecialLinearGroup_nonempty_freeGroupBasis_map_quotient_center_of_forall_trace_ne
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Matrix_SpecialLinearGroup_nonempty_freeGroupBasis_map_quotient_center_of_forall_trace_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_SpecialLinearGroup_exists_generators_free_mod_neg_one_of_forall_trace_ne
 
 set_option autoImplicit false
@@ -36,7 +41,7 @@ theorem mem_center_iff_eq (A : SL(2, ℤ)) : A ∈ Subgroup.center SL(2, ℤ) �
   rw [Matrix.SpecialLinearGroup.mem_center_iff]
   constructor
   · rintro ⟨r, hr, hA⟩
-    have hr' : r * r = 1 := by rw [← pow_two]; simpa using hr
+    have hr' : r * r = 1 := by rw [← pow_two]; exact hr
     rcases mul_self_eq_one_iff.mp hr' with rfl | rfl
     · left
       apply Subtype.ext
@@ -57,7 +62,7 @@ theorem eq_one_or_eq_neg_of_toBar_eq_one (hneg : (-1 : SL(2, ℤ)) ∈ Γ) {x : 
     (h : toBar Γ x = 1) : x = 1 ∨ x = ⟨-1, hneg⟩ := by
   have h' : (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) (x : SL(2, ℤ)) = 1 := by
     have := congrArg Subtype.val h
-    simpa using this
+    exact this
   rw [← MonoidHom.mem_ker, QuotientGroup.ker_mk', mem_center_iff_eq] at h'
   rcases h' with h1 | h1
   · left; exact Subtype.ext h1

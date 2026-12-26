@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_HeckeOperator
-import Definitions.Def_ModularCurve_CuspidalClass
-import Theorems.Thm_AlgebraicCurve_Divisor_correspondence_single_of_forall_restrictAlong_eq
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_HeckeOperator
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Theorems.Thm_AlgebraicCurve_Divisor_correspondence_single_of_forall_restrictAlong_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_heckeDivBar_cuspidalDivisor
 
 p2m_open "AlgebraicCurve ModularCurve P2MW.S_ModularCurve_heckeDivBar_cuspidalDivisor.ModularCurve"

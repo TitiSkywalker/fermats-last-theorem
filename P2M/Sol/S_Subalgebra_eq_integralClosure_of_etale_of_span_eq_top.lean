@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
-import Theorems.Thm_HopfOrder_le_integralClosure_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+public import Theorems.Thm_HopfOrder_le_integralClosure_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subalgebra_eq_integralClosure_of_etale_of_span_eq_top
 
 set_option autoImplicit false
@@ -114,7 +119,7 @@ theorem main
       have := congrArg (fun z : ↥S => (z : A)) hu
       simp only [Subalgebra.coe_mul, Subalgebra.coe_algebraMap, ZeroMemClass.coe_zero] at this
       rw [Algebra.smul_def, mul_comm]
-      simpa using this
+      exact this
     exact u.2 (hu0 ▸ 𝔪.zero_mem)
 
   obtain ⟨p, hp, hpa⟩ := ha

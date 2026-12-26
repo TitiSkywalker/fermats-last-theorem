@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Theorems.Thm_NumberField_PlaceDecomp_smul_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Theorems.Thm_NumberField_PlaceDecomp_smul_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_PlaceDecomp_faithfulSMul_decomp
 
 set_option autoImplicit false

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_PeriodPair_weierstrassP_torsion_modularForm_slash_tendsto_atImInfty
-import Theorems.Thm_ZMod_exists_sum_units_pi_sq_div_sin_sq_mul_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_PeriodPair_weierstrassP_torsion_modularForm_slash_tendsto_atImInfty
+public import Theorems.Thm_ZMod_exists_sum_units_pi_sq_div_sin_sq_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_gamma_weight_two_forall_tendsto_slash_atImInfty
 
 set_option autoImplicit false
@@ -22,7 +27,7 @@ abbrev redN (N : ℕ) (γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) (ZMod N) :=
 theorem redN_apply (γ : SL(2, ℤ)) (i j : Fin 2) : redN N γ i j = ((γ i j : ℤ) : ZMod N) := rfl
 
 theorem redN_mul (γ δ : SL(2, ℤ)) : redN N (γ * δ) = redN N γ * redN N δ := by
-  simp [redN, Matrix.SpecialLinearGroup.coe_mul]
+  simp [redN]
 
 theorem redN_one : redN N 1 = 1 := by simp [redN]
 
@@ -43,7 +48,7 @@ theorem redN_of_mem_Gamma {γ : SL(2, ℤ)} (hγ : γ ∈ Γ(N)) : redN N γ = 1
 
 theorem vecMul_zero_s (s : ZMod N) (M : Matrix (Fin 2) (Fin 2) (ZMod N)) : ![0, s] ᵥ* M = ![s * M 1 0, s * M 1 1] := by
   funext j
-  fin_cases j <;> simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two]
+  fin_cases j <;> simp [Matrix.vecMul, dotProduct]
 
 theorem exists_mem_Gamma_of_vecMul_eq (δ : SL(2, ℤ)) (s : ℤ) (hs : s = 1 ∨ s = -1)
     (h : ![0, 1] ᵥ* redN N δ = ![0, (s : ZMod N)]) :
@@ -53,12 +58,12 @@ theorem exists_mem_Gamma_of_vecMul_eq (δ : SL(2, ℤ)) (s : ℤ) (hs : s = 1 �
     have h0 := congrFun h 0
     have h1 := congrFun h 1
     rw [vecMul_zero_s] at h0 h1
-    simp only [one_mul, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, redN_apply] at h0 h1
+    simp only [one_mul, Matrix.cons_val_zero, Matrix.cons_val_one, redN_apply] at h0 h1
     rcases hs with rfl | rfl
     · refine ⟨1, Or.inl rfl, δ, by rw [one_mul], h0, ?_⟩
       simpa using h1
     · refine ⟨-1, Or.inr rfl, -δ, by simp, ?_, ?_⟩
-      · simp [Matrix.SpecialLinearGroup.coe_neg, h0]
+      · simp [h0]
       · simp [Matrix.SpecialLinearGroup.coe_neg, h1]
   have hδ'0 : δ' ∈ Gamma0 N := by rw [Gamma0_mem]; exact h10
   have h00 : ((δ' 0 0 : ℤ) : ZMod N) = 1 := by
@@ -79,7 +84,7 @@ theorem exists_mem_Gamma_of_vecMul_eq (δ : SL(2, ℤ)) (s : ℤ) (hs : s = 1 �
       rw [hm]; simp [Matrix.mul_apply, Fin.sum_univ_two]
     have e01 : ((δ' * ModularGroup.T ^ (-b) : SL(2, ℤ)) 0 1 : ℤ) = -(δ' 0 0 * b) + δ' 0 1 := by
       change ((δ' * ModularGroup.T ^ (-b) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 0 1 = _
-      rw [hm]; simp [Matrix.mul_apply, Fin.sum_univ_two]
+      rw [hm]; simp [Matrix.mul_apply]
     have e10 : ((δ' * ModularGroup.T ^ (-b) : SL(2, ℤ)) 1 0 : ℤ) = δ' 1 0 := by
       change ((δ' * ModularGroup.T ^ (-b) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = _
       rw [hm]; simp [Matrix.mul_apply, Fin.sum_univ_two]
@@ -259,7 +264,7 @@ theorem sum_d₀ (hK_spec : ∀ s : (ZMod N)ˣ,
     have hunit : IsUnit (U 1) := by
       rw [Matrix.det_fin_two, hU0, mul_zero, sub_zero] at hdet
       have hU1 : U 1 = redN N (σ⁻¹ * ρ) 1 1 := by
-        have := congrFun hU' 1; simpa using this
+        have := congrFun hU' 1; exact this
       rw [hU1]
       exact IsUnit.of_mul_eq_one_right _ hdet
     set s : (ZMod N)ˣ := hunit.unit with hs
@@ -300,7 +305,7 @@ theorem sum_d₀ (hK_spec : ∀ s : (ZMod N)ˣ,
       · intro h'
         have := congrFun h' 1
         simp only [Matrix.cons_val_one, Matrix.cons_val_fin_one, Pi.neg_apply] at this
-        exact Units.val_injective (by simpa using this)
+        exact Units.val_injective (this)
       · intro h'; rw [h']; funext i; fin_cases i <;> simp
     rw [n, if_congr he1 rfl rfl, if_congr he2 rfl rfl]
     push_cast
@@ -369,7 +374,7 @@ theorem n_eq_n_one (σ ρ : SL(2, ℤ)) : n N σ ρ = n N 1 (σ⁻¹ * ρ) := by
 
 omit [NeZero N] in
 theorem n_one_mul_of_mem {γ : SL(2, ℤ)} (hγ : γ ∈ Γ(N)) (ρ : SL(2, ℤ)) : n N 1 (γ * ρ) = n N 1 ρ := by
-  simp only [n, u_vecMul, inv_one, one_mul, redN_mul, redN_of_mem_Gamma hγ, one_mul]
+  simp only [n, inv_one, one_mul, redN_mul, redN_of_mem_Gamma hγ, one_mul]
 
 theorem ρq_mul_mk (q : SL(2, ℤ) ⧸ Γ(N)) (σ : SL(2, ℤ)) :
     ∃ γ : SL(2, ℤ), γ ∈ Γ(N) ∧ ρq (q * QuotientGroup.mk σ) = γ * (σ⁻¹ * ρq q) := by
@@ -398,7 +403,7 @@ theorem Mcount_pos : 0 < Mcount N 1 := by
     obtain ⟨γ, hγ⟩ := QuotientGroup.mk_out_eq_mul (Γ(N)) (1 : SL(2, ℤ))
     rw [ρq, hγ, one_mul, show ((γ : SL(2, ℤ))⁻¹) = (γ : SL(2, ℤ))⁻¹ * 1 by rw [mul_one],
       n_one_mul_of_mem (Subgroup.inv_mem _ γ.2)]
-    simp [n, u, e, redN_one]
+    simp [n, u, redN_one]
   exact lt_of_lt_of_le hq (Finset.single_le_sum (f := fun q => n N 1 (ρq q)) (fun q _ => Nat.zero_le _) (Finset.mem_univ _))
 
 end Count

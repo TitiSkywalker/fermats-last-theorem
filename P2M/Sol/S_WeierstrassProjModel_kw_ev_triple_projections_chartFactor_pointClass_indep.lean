@@ -1,28 +1,20 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_kw_a2_sixU_class_eq_addMap_of_delta_ne_zero
-import Theorems.Thm_WeierstrassProjModel_sixU_toE_over
-import Theorems.Thm_WeierstrassProjModel_exists_lrSixU_ne_zero_of_isElliptic
-import Theorems.Thm_WeierstrassProjModel_isDomain_chartTensor_of_isElliptic
-import Mathlib.AlgebraicGeometry.FunctionField
-import Mathlib.AlgebraicGeometry.Geometrically.Integral
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Pullbacks
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
-import Mathlib.AlgebraicGeometry.Limits
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Formula
-import Theorems.Thm_WeierstrassProjModel_kw_ev_genericPoint_chartFactor_pointClass_ne_zero
-import Theorems.Thm_WeierstrassProjModel_kwYChartEval_gen_eq
-import Theorems.Thm_WeierstrassProjModel_projModelStrCR_smoothOfRelativeDimension_one
-import Theorems.Thm_WeierstrassProjModel_kw_hgi_geometricallyIntegral_of_baseChangeIso
-import Theorems.Thm_WeierstrassProjModel_projModel_pullback_iso_baseChange
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_kw_a2_sixU_class_eq_addMap_of_delta_ne_zero
+public import Theorems.Thm_WeierstrassProjModel_sixU_toE_over
+public import Theorems.Thm_WeierstrassProjModel_exists_lrSixU_ne_zero_of_isElliptic
+public import Theorems.Thm_WeierstrassProjModel_kw_ev_genericPoint_chartFactor_pointClass_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_ev_triple_projections_chartFactor_pointClass_indep
 
 set_option Elab.async false
+set_option Elab.async true
 
 section MEGA_DensityKit_lean
 
@@ -517,6 +509,7 @@ section MEGA_KwLRAffinePtAddEquivDischargeCore_lean
 set_option autoImplicit false
 set_option maxHeartbeats 12800000
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -691,13 +684,13 @@ variable (i j : Fin 3)
 theorem kw_lrDoc_coverf_fst :
     (C9).f (i, j) ≫ pullback.fst π π
       = pullback.fst ((coverE).f i ≫ π) ((coverE).f j ≫ π) ≫ (coverE).f i := by
-  simp only [kwProjPullbackOpenCoverCR, Scheme.Pullback.openCoverOfLeftRight_f]
+  simp only [kwProjPullbackOpenCoverCR]
   erw [pullback.lift_fst]
 
 theorem kw_lrDoc_coverf_snd :
     (C9).f (i, j) ≫ pullback.snd π π
       = pullback.snd ((coverE).f i ≫ π) ((coverE).f j ≫ π) ≫ (coverE).f j := by
-  simp only [kwProjPullbackOpenCoverCR, Scheme.Pullback.openCoverOfLeftRight_f]
+  simp only [kwProjPullbackOpenCoverCR]
   erw [pullback.lift_snd]
 
 end Projections
@@ -1473,5 +1466,4 @@ theorem solution
             : WeierstrassCurve.Projective.PointClass X3.functionField)
           ≠ (kw_lrApt_WF W X3.functionField).addMap
               ⟦kw_lrApt_chartEval W X3.functionField ib ψb⟧
-              ⟦kw_lrApt_chartEval W X3.functionField ic ψc⟧) := by
-  exact WeierstrassProjModel.kw_ev_trp_main W
+              ⟦kw_lrApt_chartEval W X3.functionField ic ψc⟧) := WeierstrassProjModel.kw_ev_trp_main W

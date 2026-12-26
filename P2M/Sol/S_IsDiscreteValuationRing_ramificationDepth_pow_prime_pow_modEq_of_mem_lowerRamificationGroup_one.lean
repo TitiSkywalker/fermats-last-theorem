@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroupDepth
-import Definitions.Def_RamificationChain_Wild
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroupDepth
+public import Definitions.Def_RamificationChain_Wild
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_ramificationDepth_pow_prime_pow_modEq_of_mem_lowerRamificationGroup_one
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem exists_eq_pow_add_mul [PerfectField (ResidueField R)]
   haveI : CharP (ResidueField R) p := by
     refine (CharP.charP_iff_prime_eq_zero hp).mpr ?_
     have : residue R (p : R) = 0 := (residue_eq_zero_iff _).mpr hpR
-    simpa using this
+    exact this
   haveI : ExpChar (ResidueField R) p := ExpChar.prime hp
   obtain ⟨ybar, hybar⟩ := surjective_frobenius (ResidueField R) p (residue R x)
   obtain ⟨y, rfl⟩ := residue_surjective ybar
@@ -42,7 +48,7 @@ theorem smul_sub_mem_sup_pow [PerfectField (ResidueField R)]
     s • x - x ∈ Ideal.span {s • ϖ - ϖ} ⊔ (IsLocalRing.maximalIdeal R) ^ (n + 1) := by
   induction n generalizing x with
   | zero =>
-    exact Ideal.mem_sup_right (by simpa using (mem_lowerRamificationGroup.mp hs) x)
+    exact Ideal.mem_sup_right ((mem_lowerRamificationGroup.mp hs) x)
   | succ n ih =>
     obtain ⟨y, z, rfl⟩ := exists_eq_pow_add_mul hp hpR hϖ x
 
@@ -136,7 +142,7 @@ theorem isUnit_natCast_of_not_dvd {p : ℕ} (hp : p.Prime) (hpR : (p : R) ∈ Is
   haveI : CharP (ResidueField R) p := by
     refine (CharP.charP_iff_prime_eq_zero hp).mpr ?_
     have : residue R (p : R) = 0 := (residue_eq_zero_iff _).mpr hpR
-    simpa using this
+    exact this
   by_contra hunit
   have hmem : (i : R) ∈ IsLocalRing.maximalIdeal R := hunit
   have : residue R (i : R) = 0 := (residue_eq_zero_iff _).mpr hmem
@@ -257,8 +263,7 @@ theorem addVal_prod_smul_uniformizer {ϖ : R} (hϖ : Irreducible ϖ) (ρ : G) (s
     ring
 
 theorem addVal_prod_pow_smul_uniformizer {ϖ : R} (hϖ : Irreducible ϖ) (ρ : G) (s : Finset ℕ) :
-    addVal R (∏ t ∈ s, ρ ^ t • ϖ) = (s.card : ℕ∞) := by
-  simpa using addVal_prod_smul_uniformizer hϖ ρ s id
+    addVal R (∏ t ∈ s, ρ ^ t • ϖ) = (s.card : ℕ∞) := addVal_prod_smul_uniformizer hϖ ρ s id
 
 end Ws45.Sen2
 
@@ -611,7 +616,7 @@ theorem w_ne_V {p n : ℕ} (hp : p.Prime) (hn : 1 ≤ n) (e : ℕ → ℕ)
     obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
     rw [pow_succ']
     refine mul_dvd_mul_left p ?_
-    simpa using hDprev
+    exact hDprev
   · have hd1 : p ^ (j + 1) ∣ e (n - 1) - e j := hchain j (n - 1) hjlt.le (by omega)
     have hd2 : p ^ (j + 1) ∣ D := (pow_dvd_pow p (by omega : j + 1 ≤ n - 1)).trans hDprev
     have hd3 : p ^ (j + 1) ∣ a := by rw [ha]; exact dvd_mul_of_dvd_right hd2 _

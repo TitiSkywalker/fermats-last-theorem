@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_iso_isoSpec_inv_comp_eq_of_specMap_comp_eq
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ theorem chart_algebraMap_of_over {R : Type u} [CommRing R] (g : Spec (CommRingCa
       ((Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom r) = F r
   rw [appLE_topIso_inv, ← Category.assoc, ← Scheme.Hom.comp_appTop, ← Category.assoc, hg]
   have := congrArg (fun φ => φ.hom r) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom F))
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at this
+  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at this
   show (Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom ((Spec.map (CommRingCat.ofHom F)).appTop.hom
     ((Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom r)) = F r
   rw [← this]
@@ -119,7 +125,7 @@ theorem solution
       apply PrimeSpectrum.ext
       show Ideal.comap (Ideal.Quotient.mk _) (p.asIdeal.map (Ideal.Quotient.mk _)) = p.asIdeal
       rw [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective]
-      simpa [← RingHom.ker_eq_comap_bot, Ideal.mk_ker] using hJp
+      simpa [← RingHom.ker_eq_comap_bot] using hJp
     have e := congrArg (fun h => h.base q) hvu
     simp only [Scheme.Hom.comp_base, TopCat.comp_app] at e
     rw [hq] at e

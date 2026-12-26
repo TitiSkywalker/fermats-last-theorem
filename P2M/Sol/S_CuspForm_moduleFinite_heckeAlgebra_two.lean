@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two
 
 namespace Fact1
@@ -56,7 +60,7 @@ lemma repMat_unique {ℓ : ℕ} (hℓ : 1 < ℓ) {E : Matrix (Fin 2) (Fin 2) ℤ
     | some j' =>
       have h00 := congrFun (congrFun h 0) 0
       have h01 := congrFun (congrFun h 0) 1
-      simp [repMat, Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
+      simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
       have hcast : ((j' : ℕ) : ZMod ℓ) = ((j : ℕ) : ZMod ℓ) := by
         have : ((j' : ℤ) : ZMod ℓ) = ((E 0 0 * (j : ℤ) + E 0 1 * (ℓ : ℤ) : ℤ) : ZMod ℓ) := by
           exact_mod_cast congrArg (Int.cast : ℤ → ZMod ℓ) h01
@@ -494,16 +498,16 @@ lemma det_repGL_pos (i : Option (Fin ℓ)) : 0 < ((repGL ℓ i).det : ℝ) := by
   exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne ℓ)
 
 lemma denom_repGL_some (j : Fin ℓ) (z : ℂ) : denom (repGL ℓ (some j)) z = (ℓ : ℂ) := by
-  simp [UpperHalfPlane.denom, repGL_entry, repMat]
+  simp [UpperHalfPlane.denom, repMat]
 
 lemma denom_repGL_none (z : ℂ) : denom (repGL ℓ none) z = 1 := by
-  simp [UpperHalfPlane.denom, repGL_entry, repMat]
+  simp [UpperHalfPlane.denom, repMat]
 
 lemma num_repGL_some (j : Fin ℓ) (z : ℂ) : num (repGL ℓ (some j)) z = z + (j : ℕ) := by
-  simp [UpperHalfPlane.num, repGL_entry, repMat]
+  simp [UpperHalfPlane.num, repMat]
 
 lemma num_repGL_none (z : ℂ) : num (repGL ℓ none) z = (ℓ : ℂ) * z := by
-  simp [UpperHalfPlane.num, repGL_entry, repMat]
+  simp [UpperHalfPlane.num, repMat]
 
 lemma coe_smul_repGL_some (j : Fin ℓ) (τ : ℍ) :
     ((repGL ℓ (some j) • τ : ℍ) : ℂ) = ((τ : ℂ) + (j : ℕ)) / (ℓ : ℂ) := by
@@ -1224,7 +1228,7 @@ private lemma isBoundedAt_finsetSum_HeckeU {ι : Type*} (s : Finset ι) {F : ι 
     IsBoundedAt c (∑ i ∈ s, F i) k := by
   classical
   induction s using Finset.cons_induction with
-  | empty => simpa using isBoundedAt_zero_HeckeU
+  | empty => exact isBoundedAt_zero_HeckeU
   | cons a s ha ih =>
     rw [Finset.sum_cons]
     exact (h a (Finset.mem_cons_self ..)).add (ih fun i hi => h i (Finset.mem_cons_of_mem hi))
@@ -1359,7 +1363,7 @@ lemma heckeU_add (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ℓ ∣ N) (f g : CuspF
       = CuspForm.heckeU ℓ hℓ hℓN f + CuspForm.heckeU ℓ hℓ hℓN g := by
   haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
   ext τ
-  simp only [heckeU_coe, CuspForm.coe_add, Pi.add_apply, heckeUSlashSum_add]
+  simp only [heckeU_coe, CuspForm.coe_add, heckeUSlashSum_add]
 
 lemma heckeU_smul (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ℓ ∣ N) (c : ℂ) (f : CuspForm (Gamma0 N) k) :
     CuspForm.heckeU ℓ hℓ hℓN (c • f) = c • CuspForm.heckeU ℓ hℓ hℓN f := by
@@ -1908,8 +1912,7 @@ theorem eq_of_mul_alphaMat_eq {ℓ : ℕ} (hℓ : (ℓ : ℤ) ≠ 0) {A B : Matr
   have h0 := congrFun (congrFun h i) 0
   have h1 := congrFun (congrFun h i) 1
   simp only [Matrix.mul_apply, Fin.sum_univ_two, alphaMat_apply_zero_zero,
-    alphaMat_apply_zero_one, alphaMat_apply_one_zero, alphaMat_apply_one_one,
-    mul_one, mul_zero, add_zero, zero_add] at h0 h1
+    alphaMat_apply_zero_one, alphaMat_apply_one_zero, mul_one, mul_zero, add_zero, zero_add] at h0 h1
   fin_cases j
   · exact h0
   · exact mul_right_cancel₀ hℓ h1
@@ -1934,7 +1937,7 @@ theorem heckeConjMat_mul_alphaMat {ℓ : ℕ} {g : Matrix (Fin 2) (Fin 2) ℤ}
     simp only [Matrix.mul_apply, Fin.sum_univ_two, alphaMat_apply_zero_zero,
       alphaMat_apply_zero_one, alphaMat_apply_one_zero, alphaMat_apply_one_one,
       heckeConjMat_apply_zero_zero, heckeConjMat_apply_zero_one, heckeConjMat_apply_one_zero,
-      heckeConjMat_apply_one_one, Fin.zero_eta, Fin.mk_one, Fin.isValue, mul_one, mul_zero,
+      heckeConjMat_apply_one_one, Fin.zero_eta, Fin.mk_one, Fin.isValue, mul_zero,
       one_mul, zero_mul, add_zero, zero_add] <;>
     first
       | exact Int.ediv_mul_cancel hg
@@ -1963,7 +1966,7 @@ theorem det_heckeConjMat {ℓ : ℕ} (hℓ : (ℓ : ℤ) ≠ 0) {g : Matrix (Fin
 theorem heckeConjMat_one (ℓ : ℕ) : heckeConjMat ℓ (1 : Matrix (Fin 2) (Fin 2) ℤ) = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [heckeConjMat]
+    simp
 end ConjMatrix
 p2m_reactivate "P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.HeckeAnalytic P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularForm P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.CuspForm P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularCurve.addChars P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularCurve"
 section HeckeSubgroup
@@ -2000,7 +2003,7 @@ theorem ker_gammaZeroRed_le_heckeUpper : (gammaZeroRed N ℓ).ker ≤ heckeUpper
   rw [mem_heckeUpper]
   have h01 : ((((γ : SL(2, ℤ)) 0 1 : ℤ) : ZMod ℓ)) = 0 := by
     have h := congrArg (fun A : SL(2, ZMod ℓ) => A 0 1) hγ
-    simpa [gammaZeroRed, Matrix.one_apply] using h
+    simpa [gammaZeroRed] using h
   exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd _ ℓ).mp h01
 
 scoped instance instFiniteIndexHeckeUpper [NeZero ℓ] : (heckeUpper N ℓ).FiniteIndex :=
@@ -2341,8 +2344,7 @@ theorem natCast_mem_strictPeriods_conj {Γ : Subgroup SL(2, ℤ)} {N : ℕ}
     norm_num
   rw [← hTN, ← map_mul, ← map_inv, ← map_mul]
   refine Subgroup.mem_map_of_mem _ (hΓ ?_)
-  have hTmem : ModularGroup.T ^ (N : ℤ) ∈ CongruenceSubgroup.Gamma N := by
-    simpa using ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
+  have hTmem : ModularGroup.T ^ (N : ℤ) ∈ CongruenceSubgroup.Gamma N := ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
   exact (Gamma_normal N).conj_mem _ hTmem δ
 
 variable {k : ℤ} {Γ : Subgroup SL(2, ℤ)} {F : Type*} [FunLike F ℍ ℂ] (f : F)
@@ -2407,7 +2409,7 @@ theorem exists_equivariantPrimitive (hΓ : CongruenceSubgroup.Gamma N ≤ Γ) :
       linear_combination this
     rw [h1]
     have : Tendsto (fun w : ℍ => (Gδ ∘ ofComplex) ↑w) atImInfty (𝓝 0) := by
-      simpa [Function.comp_def, ofComplex_apply] using hGδ0
+      simpa [Function.comp_def] using hGδ0
     simpa using this.add_const c
 end Assembly
 p2m_reactivate "P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.HeckeAnalytic P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularForm P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.CuspForm P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularCurve.addChars P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularCurve"
@@ -3342,7 +3344,7 @@ theorem IsEquivariantPrimitive.periodChar_eq_of_hasDerivAt {F G : ℍ → ℂ} {
 
   obtain ⟨c, hc⟩ := sub_eq_const_of_forall_hasDerivAt hFf hGf
   refine Subtype.ext (funext fun γ => ?_)
-  exact hF.period_congr hG c (fun z => by simpa [ofComplex_apply] using hc z) γ
+  exact hF.period_congr hG c (fun z => by simpa using hc z) γ
 
 theorem IsEquivariantPrimitive.periodChar_smul {F : ℍ → ℂ} (c : ℂ)
     (hF : IsEquivariantPrimitive Γ F) :
@@ -3486,7 +3488,7 @@ theorem CuspForm.eq_zero_of_periodChar_eq_zero_of_tendsto {f : CuspForm (Gamma0 
 
   ext τ
   have := eq_zero_of_const_of_hasDerivAt hc hFf τ
-  simpa using this
+  exact this
 
 end Worker
 p2m_reactivate "P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.HeckeAnalytic P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularForm P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.CuspForm P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularCurve.addChars P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularCurve P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularCurve.Period"

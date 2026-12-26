@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import Theorems.Thm_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
-import Theorems.Thm_IsLocalRing_exists_mvPowerSeries_algHom_apply_X_eq_and_surjective_of_span
-import Theorems.Thm_IsLocalRing_exists_ringEquiv_adicCompletion_uvCrossingModel_of_mul_eq_pow_mul_unit
-import Theorems.Thm_IsLocalRing_two_le_ringKrullDim_adicCompletion_of_two_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+public import Theorems.Thm_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
+public import Theorems.Thm_IsLocalRing_exists_mvPowerSeries_algHom_apply_X_eq_and_surjective_of_span
+public import Theorems.Thm_IsLocalRing_exists_ringEquiv_adicCompletion_uvCrossingModel_of_mul_eq_pow_mul_unit
+public import Theorems.Thm_IsLocalRing_two_le_ringKrullDim_adicCompletion_of_two_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_NodeAnnulusEngine_exists_ringEquiv_adicCompletion_uvCrossingModel_of_layer_compatibleUV
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -37,7 +42,7 @@ theorem exists_mul_eq_one_of_sub_mem (τ : W) (P Z : MvPowerSeries (Fin 2) W)
   obtain ⟨Q, hQ⟩ := h
   have := congrArg MvPowerSeries.constantCoeff hQ
   simp only [map_sub, map_mul, hP, zero_mul, map_one, MvPowerSeries.constantCoeff_X,
-    MvPowerSeries.constantCoeff_C, mul_zero, zero_sub] at this
+    MvPowerSeries.constantCoeff_C, mul_zero] at this
   refine ⟨MvPowerSeries.constantCoeff Q, ?_⟩
   linear_combination this
 
@@ -122,7 +127,7 @@ theorem eq_zero_of_const_eq_zero [IsNoetherianRing W] [IsLocalRing W] {τ : W} (
   have hne : (Ideal.span {τ} : Ideal W) ≠ ⊤ := by
     rw [Ne, Ideal.span_singleton_eq_top]; exact hτ
   rw [Ideal.iInf_pow_eq_bot_of_isLocalRing _ hne] at hmem
-  simpa using hmem
+  exact hmem
 
 noncomputable def freePart (f : MvPowerSeries (Fin 2) W) : MvPowerSeries (Fin 2) W :=
   fun m => if m 0 = 0 then MvPowerSeries.coeff m f else 0

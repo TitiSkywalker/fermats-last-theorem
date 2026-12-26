@@ -1,19 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
-import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_Affine_Point_two_smul_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_ModularCurve_ModuliPointMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
+public import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_two_smul_some_eq_zero_iff
+public import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+public import Definitions.Def_ModularCurve_ModuliPointMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ModuliPoint_map_frobenius_map_frobenius_eq_self_of_mem_ssLocus_univ
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -41,7 +46,7 @@ private theorem setOf_not_separable_sub_C_subset [IsAlgClosed F] [DecidableEq F]
   intro v hv
   obtain ⟨a, ha, hav⟩ := exists_eval_eq_of_not_separable_sub_C hv
   simp only [Finset.coe_image, Set.mem_image, Finset.mem_coe, Multiset.mem_toFinset,
-    mem_roots hf, IsRoot.def]
+    mem_roots hf]
   exact ⟨a, ha, hav⟩
 
 private theorem finite_setOf_not_separable_sub_C [IsAlgClosed F] {f : F[X]} (hf : derivative f ≠ 0) :
@@ -360,7 +365,7 @@ private lemma pow_q_sq_eq_of_Psi2Sq_eval_eq_zero [IsAlgClosed F] [DecidableEq F]
   rw [hΨ, eval_C, eq_div_iff hc] at hxx
   have hΦx : (E.Φ (q : ℤ)).eval x = x ^ q ^ 2 + β := by
     rw [hΦ]
-    simp [eval_add, eval_pow, eval_X, eval_C]
+    simp [eval_add, eval_pow, eval_C]
   linear_combination -hxx - hΦx
 
 end WeierstrassCurve
@@ -389,7 +394,7 @@ private lemma fullChange_Psi2Sq_eval (E : WeierstrassCurve F) (u₀ r s t : F) (
     {x : F} (hx : E.Ψ₂Sq.eval x = 0) :
     ((fullChange u₀ r s t hu • E).Ψ₂Sq).eval (u₀ ^ 2 * (x - r)) = 0 := by
   have hx' : 4 * x ^ 3 + E.b₂ * x ^ 2 + 2 * E.b₄ * x + E.b₆ = 0 := by
-    simpa [Ψ₂Sq, eval_add, eval_mul, eval_pow, eval_C, eval_X] using hx
+    simpa [Ψ₂Sq, eval_add, eval_mul, eval_pow, eval_C] using hx
   have huv : (((fullChange u₀ r s t hu).u⁻¹ : Fˣ) : F) = u₀ := fullChange_u_inv u₀ r s t hu
   have hrv : (fullChange u₀ r s t hu).r = r := rfl
   simp only [Ψ₂Sq, eval_add, eval_mul, eval_pow, eval_C, eval_X,
@@ -651,7 +656,7 @@ private theorem engine_core [IsAlgClosed F] [DecidableEq F] (q : ℕ) [hq : Fact
       rw [natCast_zsmul] at hmul
       have hX₁ : (E.Φ (q : ℤ)).eval x / (E.ΨSq (q : ℤ)).eval x = (x ^ q ^ 2 + β) / c := by
         rw [hΨ, hΦ]
-        simp [eval_add, eval_pow, eval_X, eval_C]
+        simp [eval_add, eval_pow, eval_X]
 
       obtain ⟨h₂, himg⟩ := equivOfVariableChangeEq_some C₀ E.toAffine hC
         ((((E.map (frobenius F q)).toAffine.map_nonsingular (frobenius F q).injective _ _).mpr
@@ -880,7 +885,7 @@ private theorem hm_descent (q N : ℕ) [NeZero N] (hqN : ¬ q ∣ N) (K : Type*)
           = n • Point.vcInvFun C P.toCurve.toAffine g := by
       intro n g
       induction n with
-      | zero => simp [zero_nsmul, Point.vcInvFun_zero]
+      | zero => simp [Point.vcInvFun_zero]
       | succ n ih => rw [succ_nsmul, succ_nsmul, Point.vcInvFun_add, ih]
     have hNgen : N • P.gen = 0 := by
       have h := addOrderOf_nsmul_eq_zero P.gen

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_NodeAnnulusEngine_linearDisjoint_and_exists_sum_smul_div_of_isAlgClosedIn
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_NodeAnnulusEngine_linearDisjoint_and_exists_sum_smul_div_of_isAlgClosedIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

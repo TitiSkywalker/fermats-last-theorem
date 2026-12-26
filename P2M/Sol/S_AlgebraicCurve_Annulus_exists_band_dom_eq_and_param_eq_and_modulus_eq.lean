@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_StandardAnnulus
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_StandardAnnulus
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Annulus_exists_band_dom_eq_and_param_eq_and_modulus_eq
 
 set_option autoImplicit false
@@ -65,7 +71,7 @@ theorem evalAt_zpow_of_ord_eq_zero (P : Place L F) (hP : P.IsRational) {f : F} (
   have hpow : ∀ k : ℕ, P.evalAt (f ^ k) = P.evalAt f ^ k := by
     intro k
     induction k with
-    | zero => simp [Place.evalAt_one]
+    | zero => simp
     | succ k ih => rw [pow_succ, pow_succ, evalAt_mul_of_mem P hP (pow_mem hmem k) hmem, ih]
   rcases Int.eq_nat_or_neg n with ⟨k, rfl | rfl⟩
   · rw [zpow_natCast, zpow_natCast, hpow]

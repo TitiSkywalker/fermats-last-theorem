@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import Definitions.Def_AlgebraicCurve_RelCartier
-import P2M.Util
-import P2M.Sol.S_ModularCurve_DRResolvedModelPackage_isFinite_and_finrank_subscheme_comap_comp_eq_natCardV4
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_DRResolvedModelPackage_isFinite_and_finrank_subscheme_comap_comp_eq_natCardV4
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Smooth_algebraMap_stalk_ne_zero_and_isPrime_span_of_apply_eq_closedPoint
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_specializes_isLocalization_atPrime_stalk
-import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_Smooth_algebraMap_stalk_ne_zero_and_isPrime_span_of_apply_eq_closedPoint
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_specializes_isLocalization_atPrime_stalk
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Smooth_exists_isDiscreteValuationRing_stalk_maximalIdeal_eq_span_germ_of_isIrreducible_fibre
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -132,7 +137,7 @@ theorem solution
       have : tξ ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk ξ) := by
         rw [hmax]; exact Ideal.subset_span (Set.mem_singleton tξ)
       rw [h0] at this
-      simpa using this
+      exact this
     have hprinc : (IsLocalRing.maximalIdeal (X.presheaf.stalk ξ)).IsPrincipal := ⟨⟨tξ, by rw [hmax]⟩⟩
     have hdvr : IsDiscreteValuationRing (X.presheaf.stalk ξ) :=
       ((IsDiscreteValuationRing.TFAE (X.presheaf.stalk ξ) hnf).out 0 4).mpr hprinc

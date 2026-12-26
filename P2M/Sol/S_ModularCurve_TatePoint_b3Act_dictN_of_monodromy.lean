@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_CycSubRootBridgeN
-import Definitions.Def_ModularCurve_SpecialisationBridge
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CycSubRootBridgeN
+public import Definitions.Def_ModularCurve_SpecialisationBridge
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_TatePoint_b3Act_dictN_of_monodromy
 
 open scoped Classical

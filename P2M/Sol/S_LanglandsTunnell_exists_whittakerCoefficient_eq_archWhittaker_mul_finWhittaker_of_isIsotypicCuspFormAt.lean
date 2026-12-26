@@ -1,14 +1,18 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
 
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_whittakerCoefficient_eq_archWhittaker_mul_finWhittaker_of_isIsotypicCuspFormAt
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -83,10 +87,10 @@ theorem iotaR_unipotentGL2 (x : ℝ) : ιR (unipotentGL2 x) = unipotentGL2 (aR x
   refine Units.ext (Matrix.ext fun i j => Prod.ext (funext fun v => ?_) ?_)
   · rw [iotaR_fst]
     show _ = ((!![(1 : 𝔸), aR x; 0, 1] i j).1) v
-    fin_cases i <;> fin_cases j <;> simp [aR] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp <;> rfl
   · rw [iotaR_snd]
     show _ = ((!![(1 : 𝔸), aR x; 0, 1] i j).2)
-    fin_cases i <;> fin_cases j <;> simp [aR] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 abbrev uR (z : ℝˣ) : (𝔸)ˣ :=
   archUnitHom w0 (Units.map (ringEquivRealOfIsReal (IsTotallyReal.isReal (default : InfinitePlace ℚ))).symm.toMonoidHom z)
@@ -106,7 +110,7 @@ theorem iotaR_scalar (z : ℝˣ) :
     fin_cases i <;> fin_cases j <;> simp [uR_fst] <;> rfl
   · rw [iotaR_snd]
     show _ = ((Matrix.scalar (Fin 2) ((uR z : (𝔸)ˣ) : 𝔸) i j).2)
-    fin_cases i <;> fin_cases j <;> simp [uR_snd] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 theorem iotaR_diagOne (t : ℝˣ) : ιR (diagOne t) = diagOne (uR t) := by
   refine Units.ext (Matrix.ext fun i j => Prod.ext (funext fun v => ?_) ?_)
@@ -115,7 +119,7 @@ theorem iotaR_diagOne (t : ℝˣ) : ιR (diagOne t) = diagOne (uR t) := by
     fin_cases i <;> fin_cases j <;> simp [uR_fst] <;> rfl
   · rw [iotaR_snd, diagOne_coe_apply]
     show _ = ((Matrix.diagonal ![((uR t : (𝔸)ˣ) : 𝔸), 1] i j).2)
-    fin_cases i <;> fin_cases j <;> simp [uR_snd] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 def kR (κ : GL (Fin 2) ℝ) (hκ : κ ∈ rowIsometrySubgroup₀ ℝ) : rowIsometrySubgroup₀ (w0).Completion :=
   ⟨glEquivOfRingEquiv (eR).symm κ,
@@ -180,7 +184,7 @@ theorem integral_cond_adelicBox_comp_add_right (P : 𝔸 → ℂ)
   have himg : IsAddFundamentalDomain (AdeleRing.principalSubgroup (𝓞 ℚ) ℚ)
       ((fun x : 𝔸 => x + a) '' adelicBox ℚ) μA := by
     refine hbox.image_of_equiv (ν := μA) (Equiv.addRight a)
-      (by simpa using (measurePreserving_add_right (μA) (-a)).quasiMeasurePreserving) (Equiv.refl _) ?_
+      ((measurePreserving_add_right (μA) (-a)).quasiMeasurePreserving) (Equiv.refl _) ?_
     intro k x
     show (k : 𝔸) + x + a = (k : 𝔸) + (x + a)
     rw [add_assoc]
@@ -282,7 +286,7 @@ theorem rot_mem (p q : ℝ) (hpq : p ^ 2 + q ^ 2 = 1) :
         (by rw [Matrix.det_fin_two_of]; nlinarith) ∈ rowIsometrySubgroup₀ ℝ := by
   rw [mem_rowIsometrySubgroup₀_iff]
   have hdet : (!![p, q; -q, p] : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
-    rw [Matrix.det_fin_two_of]; nlinarith
+    rw [Matrix.det_fin_two_of]; linarith
   refine ⟨hdet, ?_, ?_⟩
   · show ‖(!![p, q; -q, p] : Matrix (Fin 2) (Fin 2) ℝ).det‖ = 1
     rw [hdet, norm_one]
@@ -315,15 +319,14 @@ theorem iwasawa (h : GL (Fin 2) ℝ) :
   have ht0 : (a * d - b * c) / (c ^ 2 + d ^ 2) ≠ 0 := div_ne_zero hdet hDne
   refine ⟨(a * c + b * d) / (c ^ 2 + d ^ 2), Units.mk0 _ ht0, Units.mk0 r hrne,
     Matrix.GeneralLinearGroup.mkOfDetNeZero !![d / r, -c / r; -(-c / r), d / r]
-      (by rw [Matrix.det_fin_two_of]; nlinarith),
+      (by rw [Matrix.det_fin_two_of]; linarith),
     rot_mem (d / r) (-c / r) hpq, ?_⟩
   refine Units.ext ?_
   rw [hM]
   ext i j
-  simp only [Units.val_mul, unipotentGL2_coe, Matrix.GeneralLinearGroup.scalar,
-    Units.coe_map, Units.val_mk0, Matrix.mul_apply, Fin.sum_univ_two]
+  simp only [Units.val_mul, unipotentGL2_coe, Units.coe_map, Units.val_mk0, Matrix.mul_apply, Fin.sum_univ_two]
   fin_cases i <;> fin_cases j <;>
-    simp [diagOne_coe_apply, Matrix.diagonal, Matrix.GeneralLinearGroup.mkOfDetNeZero] <;>
+    simp [diagOne_coe_apply, Matrix.GeneralLinearGroup.mkOfDetNeZero] <;>
     field_simp <;> ring
 
 theorem continuous_eR_symm (v : InfinitePlace ℚ) :

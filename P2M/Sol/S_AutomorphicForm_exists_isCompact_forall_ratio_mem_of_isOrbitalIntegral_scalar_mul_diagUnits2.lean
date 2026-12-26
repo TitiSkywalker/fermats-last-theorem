@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isCompact_forall_ratio_mem_of_isOrbitalIntegral_scalar_mul_diagUnits2
 
 set_option autoImplicit false
@@ -49,7 +54,7 @@ theorem det_inv_scalar_mul_diagUnits2 {R : Type*} [CommRing R] (b a : Rˣ) :
       rw [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, LanglandsTunnell.CubicInduction.coe_diagUnits2,
         Units.val_one]
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
     rw [hd]
 
     apply Units.ext
@@ -81,7 +86,7 @@ theorem trace_scalar_mul_diagUnits2 {R : Type*} [CommRing R] (b a : Rˣ) :
   have h : ((Matrix.GeneralLinearGroup.scalar (Fin 2) b : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) =
       Matrix.scalar (Fin 2) (b : R) := rfl
   rw [Units.val_mul, h, Matrix.trace_fin_two]
-  simp [Matrix.mul_apply, Fin.sum_univ_two, LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.scalar_apply,
+  simp [Fin.sum_univ_two, LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.scalar_apply,
     Matrix.diagonal_apply]
   ring
 

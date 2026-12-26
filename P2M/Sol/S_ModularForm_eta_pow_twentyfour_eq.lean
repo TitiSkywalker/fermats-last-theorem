@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularCurve_hasSum_coeff_etaProd_pow
-import Theorems.Thm_ModularCurve_hasSum_qParam_mul
-import Theorems.Thm_ModularCurve_Gamma0_index
-import Theorems.Thm_ModularCurve_dedekindPsi_prime_pow
-import Theorems.Thm_CuspForm_exists_gamma0_four_apply_eq_eta_pow_mul
-import Theorems.Thm_ModularForm_sturm_bound_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Theorems.Thm_ModularCurve_hasSum_coeff_etaProd_pow
+public import Theorems.Thm_ModularCurve_hasSum_qParam_mul
+public import Theorems.Thm_ModularCurve_Gamma0_index
+public import Theorems.Thm_CuspForm_exists_gamma0_four_apply_eq_eta_pow_mul
+public import Theorems.Thm_ModularForm_sturm_bound_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_eta_pow_twentyfour_eq
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.ProjectiveLine.map_mk ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -127,7 +131,7 @@ theorem hasSum_etaProduct (a b c e : ℕ) (he : a + 2 * b + 4 * c = 24 * e) (z :
   rw [← S_map] at hQ
   simp only [PowerSeries.coeff_map, eq_intCast] at hQ
   convert hQ using 1
-  simp only [eta_eq, mul_pow, qParam_two_mul, qParam_four_mul]
+  simp only [eta_eq, qParam_two_mul, qParam_four_mul]
   rw [← qParam24_prefactor (z : ℂ) a b c e he]
   ring
 
@@ -184,7 +188,7 @@ theorem Rep.foldr {N : ℕ} (l : List (List ℤ × PowerSeries ℤ)) (hl : ∀ p
   induction l with
   | nil => simpa using Rep.one N
   | cons p l ih =>
-    simp only [List.map_cons, List.foldr_cons, List.prod_cons]
+    simp only [List.map_cons, List.prod_cons]
     exact (hl p (List.mem_cons_self)).mul (ih fun q hq => hl q (List.mem_cons_of_mem _ hq))
 
 def Cong (m : ℕ) (G : PowerSeries ℤ) : Prop := (PowerSeries.X : PowerSeries ℤ) ^ (m + 1) ∣ G - 1
@@ -355,7 +359,7 @@ theorem main (τ : UpperHalfPlane) :
   have h := zform ⟨(τ : ℂ) / 2, hz⟩
   have e1 : (2 : ℂ) * ((τ : ℂ) / 2) = τ := by ring
   have e2 : (4 : ℂ) * ((τ : ℂ) / 2) = 2 * τ := by ring
-  simp only [UpperHalfPlane.coe_mk, e1, e2] at h
+  simp only [e1, e2] at h
   exact h
 
 end A1proof

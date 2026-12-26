@@ -1,12 +1,16 @@
-import Definitions.Def_CuspForm_NewLattice
-import Theorems.Thm_CuspForm_hasIntegralStructure_two
-import Theorems.Thm_CuspForm_eq_zero_of_prime_not_dvd_of_qCoeff_eq_zero
-import Theorems.Thm_CuspForm_traceLin_heckeTLin
-import Theorems.Thm_ModularForm_alSlash_heckeT_comm
-import Theorems.Thm_CuspForm_mem_intLattice_of_coe_eq_heckeT
-import Theorems.Thm_CuspForm_mem_intLattice_of_coe_eq_heckeU
-import Theorems.Thm_CuspForm_exists_ratCast_qCoeff_traceLin_of_forall_intCast_qCoeff
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_NewLattice
+public import Theorems.Thm_CuspForm_hasIntegralStructure_two
+public import Theorems.Thm_CuspForm_eq_zero_of_prime_not_dvd_of_qCoeff_eq_zero
+public import Theorems.Thm_CuspForm_traceLin_heckeTLin
+public import Theorems.Thm_CuspForm_mem_intLattice_of_coe_eq_heckeT
+public import Theorems.Thm_CuspForm_mem_intLattice_of_coe_eq_heckeU
+public import Theorems.Thm_CuspForm_exists_ratCast_qCoeff_traceLin_of_forall_intCast_qCoeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_apply_eq_zero_of_traceLin_eq_zero_of_forall_mem_newLattice
 attribute [-instance] HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion
@@ -24,6 +28,7 @@ attribute [-simp] ModularCurve.Lg37.Lg37CompletionSection.mk.injEq AlgebraicCurv
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 open CongruenceSubgroup
 
 namespace INHRATS
@@ -79,7 +84,7 @@ theorem mem_span_ker_of_mem_span_finset {ι : Type*} (Φ : ι → V →ₗ[ℂ] 
     have hwit : ∀ x ∈ t, ∃ r : ℚ, (r : ℂ) = Φ i₀ x := by
       intro x hx
       obtain ⟨r, hr⟩ := hrat x hx i₀
-      exact ⟨r, by simpa using hr⟩
+      exact ⟨r, hr⟩
     set rf : V → ℚ := fun x => if hx : x ∈ t then (hwit x hx).choose else 0 with hrf
     have hrf_eq : ∀ x ∈ t, ((rf x : ℚ) : ℂ) = Φ i₀ x := by
       intro x hx
@@ -145,7 +150,7 @@ theorem mem_span_ker_of_mem_span_finset {ι : Type*} (Φ : ι → V →ₗ[ℂ] 
 
     have hα : α = 0 := by
       have h0 := hker i₀
-      simp only [map_add, map_smul, smul_eq_mul, hg_kill, add_zero] at h0
+      simp only [map_add, map_smul, hg_kill, add_zero] at h0
       rcases mul_eq_zero.mp h0 with h | h
       · exact h
       · exact absurd h hi₀
@@ -206,7 +211,7 @@ theorem atkinLehnerLin_heckeTLin_comm {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ¬
     (fun γ hγ => SlashInvariantFormClass.slash_action_eq f γ hγ)
   calc (CuspForm.atkinLehnerLin A 2 (CuspForm.heckeTLin 2 hℓ hℓM f)) τ
       = ModularForm.alSlash A 2 (ModularForm.heckeT 2 ℓ ⇑f) τ := by
-        simp [CuspForm.coe_atkinLehnerLin_apply, CuspForm.coe_heckeTLin_apply]
+        simp [CuspForm.coe_heckeTLin_apply]
     _ = ModularForm.heckeT 2 ℓ (ModularForm.alSlash A 2 ⇑f) τ := by rw [h]
     _ = (CuspForm.heckeTLin 2 hℓ hℓM (CuspForm.atkinLehnerLin A 2 f)) τ := by
         simp [CuspForm.coe_atkinLehnerLin_apply, CuspForm.coe_heckeTLin_apply]

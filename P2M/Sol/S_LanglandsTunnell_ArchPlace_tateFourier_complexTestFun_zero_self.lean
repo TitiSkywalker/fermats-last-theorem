@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_ArchPlace
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchPlace
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_ArchPlace_tateFourier_complexTestFun_zero_self
 
 set_option autoImplicit false

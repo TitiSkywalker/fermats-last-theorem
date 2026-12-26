@@ -1,7 +1,13 @@
-import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_RatIdele_Normalizer
-import P2M.Util
-import P2M.Sol.S_CuspForm_IsAdelicLiftOfGamma1_apply_centralScalar_mul_eq_of_forall_snd_eq_one_of_archCoord_pos
+module
+public import Definitions.Def_CuspForm_AdelicLiftGamma1
+public import Definitions.Def_RatIdele_Normalizer
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_IsAdelicLiftOfGamma1_apply_centralScalar_mul_eq_of_forall_snd_eq_one_of_archCoord_pos
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

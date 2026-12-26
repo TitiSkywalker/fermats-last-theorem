@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_HopfAlgebra_HopfKer
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_wittHomMap_eq_zero_iff_forall_coeff_mem_hopfKer
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ theorem main (π : A →ₐc[R] B) (x : wittHom R p n A) :
     have hx := (mem_wittHom_iff (x : TruncatedWittVector p n A)).1 x.2
     have hπ : map (π : A →ₐ[R] B).toRingHom (x : TruncatedWittVector p n A) = 0 := by
       have := congrArg Subtype.val h0
-      simpa using this
+      exact this
 
     let θ : A ⊗[R] A →ₐ[R] A ⊗[R] B :=
       Algebra.TensorProduct.map (AlgHom.id R A) (π : A →ₐ[R] B)

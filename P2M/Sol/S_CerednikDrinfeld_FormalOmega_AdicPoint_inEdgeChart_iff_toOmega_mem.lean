@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_act
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_mem_upperHalfPlane
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_act
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_mem_upperHalfPlane
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_AdicPoint_inEdgeChart_iff_toOmega_mem
 
 set_option autoImplicit false
@@ -254,7 +259,7 @@ theorem coordEquiv_tmul (b : B) (i : Fin 2) :
   · subst hij
     rw [Finsupp.single_eq_same, Pi.single_eq_same, one_smul]
   · have hij' : i ≠ j := fun h => hij h.symm
-    simp [Finsupp.single_apply, Pi.single_apply, hij, hij']
+    simp [Pi.single_apply, hij, hij']
 
 theorem coordEquiv_symm_apply (w : Fin 2 → B) :
     (coordEquiv K B).symm w = ∑ i : Fin 2, w i ⊗ₜ[𝒪] stdBasisVec K i := by
@@ -376,13 +381,13 @@ variable {B : Type} [CommRing B] {B' : Type} [CommRing B']
 theorem mem_span_vec_one_iff (c : B) (w : Fin 2 → B) : w ∈ Submodule.span B {vec 1 c} ↔ w 1 = c * w 0 := by
   rw [Submodule.mem_span_singleton]
   constructor
-  · rintro ⟨r, rfl⟩; simp [smul_vec, mul_comm]
+  · rintro ⟨r, rfl⟩; simp [mul_comm]
   · intro h; refine ⟨w 0, ?_⟩; rw [smul_vec, mul_one]; conv_rhs => rw [eq_vec w]; rw [h, mul_comm]
 
 theorem mem_span_vec_one_iff' (c : B) (w : Fin 2 → B) : w ∈ Submodule.span B {vec c 1} ↔ w 0 = c * w 1 := by
   rw [Submodule.mem_span_singleton]
   constructor
-  · rintro ⟨r, rfl⟩; simp [smul_vec, mul_comm]
+  · rintro ⟨r, rfl⟩; simp [mul_comm]
   · intro h; refine ⟨w 1, ?_⟩; rw [smul_vec, mul_one]; conv_rhs => rw [eq_vec w]; rw [h, mul_comm]
 
 theorem eq_of_span_vec_one_eq {c c' : B} (h : Submodule.span B {vec 1 c} = Submodule.span B {vec 1 c'}) : c = c' := by
@@ -819,7 +824,7 @@ theorem smul_mem_of_mem_stdLattice (M : FullLattice 𝒪 K) (c : K)
   obtain ⟨r1, hr1⟩ := hv 1
   have : v = r0 • (Pi.single 0 1 : Fin 2 → K) + r1 • (Pi.single 1 1 : Fin 2 → K) := by
     funext j
-    fin_cases j <;> simp [Pi.single_apply, ← hr0, ← hr1, Algebra.smul_def]
+    fin_cases j <;> simp [← hr0, ← hr1, Algebra.smul_def]
   rw [this, smul_add, smul_comm c r0, smul_comm c r1]
   exact add_mem (Submodule.smul_mem _ _ h0) (Submodule.smul_mem _ _ h1)
 
@@ -1010,7 +1015,7 @@ theorem lineC_eq_of_stdLine_eq (x : AdicPoint K π R) (v : Fin 2 → R) (hv : x.
     obtain ⟨r, rfl⟩ := Submodule.mem_span_singleton.mp hw
     show (fun i => algebraMap R C ((r • v) i)) ∈ _
     have : (fun i => algebraMap R C ((r • v) i)) = algebraMap R C r • fun i => algebraMap R C (v i) := by
-      funext i; simp [Algebra.smul_def]
+      funext i; simp
     rw [this]
     exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
   · rw [Submodule.span_le, Set.singleton_subset_iff]
@@ -1064,7 +1069,7 @@ theorem coordEquiv_one_tmul_vec {B : Type} [CommRing B] [Algebra 𝒪 B] (a b : 
   have : (⟨vec (algebraMap 𝒪 K a) (algebraMap 𝒪 K b), hu⟩ : ↥(stdFullLattice (𝒪 := 𝒪) K).1) =
       a • stdBasisVec (𝒪 := 𝒪) K 0 + b • stdBasisVec (𝒪 := 𝒪) K 1 := by
     apply Subtype.ext
-    simp only [Submodule.coe_add, Submodule.coe_smul, vec, algebraMap_smul]
+    simp only [Submodule.coe_smul, vec, algebraMap_smul]
     rfl
   rw [this, tmul_add, tmul_smul, tmul_smul, ← algebraMap_smul B a, ← algebraMap_smul B b, map_add, map_smul, map_smul,
     coordEquiv_tmul, coordEquiv_tmul]
@@ -1148,8 +1153,8 @@ theorem mem_smul_top_pi_iff (I : Ideal B) (z : Fin 2 → B) :
   constructor
   · intro hz
     refine Submodule.smul_induction_on hz (fun r hr n _ => ?_) (fun x y hx hy => ?_)
-    · exact ⟨by simpa using I.mul_mem_right (n 0) hr, by simpa using I.mul_mem_right (n 1) hr⟩
-    · exact ⟨by simpa using I.add_mem hx.1 hy.1, by simpa using I.add_mem hx.2 hy.2⟩
+    · exact ⟨I.mul_mem_right (n 0) hr, I.mul_mem_right (n 1) hr⟩
+    · exact ⟨I.add_mem hx.1 hy.1, I.add_mem hx.2 hy.2⟩
   · rintro ⟨h0, h1⟩
     rw [eq_vec z, vec]
     exact Submodule.add_mem _ (Submodule.smul_mem_smul h0 Submodule.mem_top)
@@ -1168,7 +1173,7 @@ theorem vec_mem_span_vec_one_sup_iff (c a b : B) (I : Ideal B) :
     rw [mem_smul_top_pi_iff] at hz
     have h0 := congrFun hyz 0
     have h1 := congrFun hyz 1
-    simp only [Pi.add_apply, smul_vec, vec_apply_zero, vec_apply_one, mul_one] at h0 h1
+    simp only [Pi.add_apply, smul_vec, vec_apply_zero, vec_apply_one] at h0 h1
     have : a - b * c = z 0 - z 1 * c := by rw [← h0, ← h1]; ring
     rw [this]
     exact I.sub_mem hz.1 (I.mul_mem_right _ hz.2)

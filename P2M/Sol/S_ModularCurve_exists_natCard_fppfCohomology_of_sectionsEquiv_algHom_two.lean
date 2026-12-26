@@ -1,22 +1,24 @@
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.Convolution
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.FiniteType
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Algebra.Field.ZMod
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.RingTheory.Valuation.Integral
-import Mathlib.RingTheory.TensorProduct.Basic
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Theorems.Thm_AlgebraicGeometry_natCard_fppfCohomology_eq_natCard_fppfH_of_iso_restriction
-import Theorems.Thm_AlgebraicGeometry_fppf_natCard_H1_muP_eq_natCard_H0_muP_of_pic_trivial
-import Theorems.Thm_AlgebraicGeometry_natCard_fppfH1_Gm_specZ_eq_one
-import Theorems.Thm_AlgebraicGeometry_subsingleton_fppfH1_constantZMod_specZ_of_prime
-import Theorems.Thm_ModularCurve_iso_restriction_or_natCard_fppfCohomology_of_sectionsEquiv_algHom_two
-import P2M.Util
+module
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.Convolution
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.Algebra.Field.ZMod
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import Definitions.Def_GaloisRep_Flat
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.RingTheory.Valuation.Integral
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Theorems.Thm_AlgebraicGeometry_natCard_fppfCohomology_eq_natCard_fppfH_of_iso_restriction
+public import Theorems.Thm_AlgebraicGeometry_fppf_natCard_H1_muP_eq_natCard_H0_muP_of_pic_trivial
+public import Theorems.Thm_AlgebraicGeometry_natCard_fppfH1_Gm_specZ_eq_one
+public import Theorems.Thm_AlgebraicGeometry_subsingleton_fppfH1_constantZMod_specZ_of_prime
+public import Theorems.Thm_ModularCurve_iso_restriction_or_natCard_fppfCohomology_of_sectionsEquiv_algHom_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_natCard_fppfCohomology_of_sectionsEquiv_algHom_two
 attribute [-simp] Algebra.DescentCofaces.i₁_apply Algebra.DescentCofaces.i₂_apply Algebra.DescentCofaces.c₁₂_tmul Algebra.DescentCofaces.c₂₃_tmul Algebra.DescentCofaces.c₁₃_tmul
 
@@ -76,7 +78,7 @@ theorem den_coprime_of_finite (K : Type) [CommRing K] [HopfAlgebra ℤ K]
   have hLtmul : ∀ (s : ↥(GaloisRep.ratLocalizedAt l)) (k' : K),
       L (s ⊗ₜ[ℤ] k') = s • ψ k' := by
     intro s k'
-    simp [L, LinearMap.toSpanSingleton_apply]
+    simp [L]
   have hrange : LinearMap.range L
       = Submodule.span ↥(GaloisRep.ratLocalizedAt l) (Set.range ⇑ψ) := by
     apply le_antisymm
@@ -154,7 +156,7 @@ theorem exists_rat_point_apply (K : Type) [CommRing K] [HopfAlgebra ℤ K]
         exact comp_counitPoint_galois K σ.symm
       rw [huniq _ h1, huniq _ hne]
   have := congrArg (fun ρ : K →ₐ[ℤ] AlgebraicClosure ℚ => ρ k) key
-  simpa using this
+  exact this
 
 theorem exists_ratAlgHom (K : Type) [CommRing K] [HopfAlgebra ℤ K]
     (φ : K →ₐ[ℤ] AlgebraicClosure ℚ)
@@ -187,7 +189,7 @@ theorem den_eq_one (p : ℕ) (A : ValuationSubring (AlgebraicClosure ℚ))
     have hyA : j x ∈ A := hψA k
     obtain ⟨d', hd'⟩ := hq_dvd
     have hcop : IsCoprime x.num (x.den : ℤ) :=
-      Int.isCoprime_iff_gcd_eq_one.mpr (by simpa [Int.gcd, Int.natAbs_natCast] using x.reduced)
+      Int.isCoprime_iff_gcd_eq_one.mpr (by simpa [Int.gcd] using x.reduced)
     obtain ⟨u, v, huv⟩ := hcop
     have hdq : (x.den : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Rat.den_pos x).ne'
     have hnum : (x.num : ℚ) = x * (x.den : ℚ) := (div_eq_iff hdq).mp (Rat.num_div_den x)
@@ -252,7 +254,7 @@ theorem natCard_algHom_int_eq (p : ℕ) (A : ValuationSubring (AlgebraicClosure 
   · intro ψ₁ ψ₂ h
     ext k
     have := congrArg (fun ρ : K →ₐ[ℤ] ↥A => ρ k) h
-    simp only [AlgHom.coe_comp, Function.comp_apply, Algebra.ofId_apply] at this
+    simp only [Function.comp_apply, Algebra.ofId_apply] at this
     exact hAinj this
   · intro φA
 
@@ -322,7 +324,7 @@ theorem natCard_algHom_int_eq (p : ℕ) (A : ValuationSubring (AlgebraicClosure 
       exact_mod_cast this
     ·
       ext k
-      simp only [AlgHom.coe_comp, Function.comp_apply, Algebra.ofId_apply]
+      simp only [Function.comp_apply, Algebra.ofId_apply]
       have h1 : ((algebraMap ℤ ↥A ((ψ k).num) : ↥A) : AlgebraicClosure ℚ) =
           (((ψ k).num : ℤ) : AlgebraicClosure ℚ) := by
         simp

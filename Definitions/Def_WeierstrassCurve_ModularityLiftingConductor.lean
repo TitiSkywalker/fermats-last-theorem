@@ -1,11 +1,15 @@
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_WeierstrassCurve_Mlc1RowStatement
-import Definitions.Def_WeierstrassCurve_ModularityProps
-import Definitions.Def_WeierstrassCurve_Semistability
-import Definitions.Def_WeierstrassCurve_ThreeFiveSwitchConditioned
+module
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_WeierstrassCurve_Mlc1RowStatement
+public import Definitions.Def_WeierstrassCurve_Semistability
+public import Definitions.Def_WeierstrassCurve_ThreeFiveSwitchConditioned
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,30 +1,30 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_hom_ext_of_field_of_apply_eq_of_surjective_zmod_residueField
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_hom_spec_comp_eq_specMap_algebraMap_and_apply_eq_of_residueField
-import Definitions.Def_ModularCurve_QAdicPlaceMod
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_AlgebraicCurve_CurveModel_exists_ringHom_functionField_ffEquiv_symm_stalkMap_eq_of_isIso_pullback
-import Theorems.Thm_AlgebraicCurve_CurveModel_surjective_and_eq_genericPoint_or_isClosed_singleton_of_isIso_stalkMap
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_ModularCurve_HeckeProj
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_ModularCurve_QAdicPlace
-import Theorems.Thm_ModularCurve_exists_liesOverPrime_schemeHomOver_comp_eq_base_closedPoint_eq_of_specializes
-import Theorems.Thm_ModularCurve_IsPlaceReductionModL_apply_cuspInftyBar_eq_and_eq_cuspInftyBar_of_apply_eq_of_ord_ne_zero
-import Theorems.Thm_ModularCurve_eq_cuspInftyBar_of_comap_toSubring_eq_cuspInftyFull
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_hom_ext_of_field_of_apply_eq_of_surjective_zmod_residueField
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_hom_spec_comp_eq_specMap_algebraMap_and_apply_eq_of_residueField
+public import Definitions.Def_ModularCurve_QAdicPlaceMod
+public import Definitions.Def_WeierstrassCurve_ReductionMap
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Theorems.Thm_AlgebraicCurve_CurveModel_exists_ringHom_functionField_ffEquiv_symm_stalkMap_eq_of_isIso_pullback
+public import Theorems.Thm_AlgebraicCurve_CurveModel_surjective_and_eq_genericPoint_or_isClosed_singleton_of_isIso_stalkMap
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_ModularCurve_HeckeProj
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_JacJ1Iface
+public import Theorems.Thm_ModularCurve_exists_liesOverPrime_schemeHomOver_comp_eq_base_closedPoint_eq_of_specializes
+public import Theorems.Thm_ModularCurve_IsPlaceReductionModL_apply_cuspInftyBar_eq_and_eq_cuspInftyBar_of_apply_eq_of_ord_ne_zero
+public import Theorems.Thm_ModularCurve_eq_cuspInftyBar_of_comap_toSubring_eq_cuspInftyFull
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_isUnit_stalk_ffEquiv_symm_stalkMap_genericPoint_eq_jq_of_specializes_cuspSection_of_ratCurveModel_compat_of_neZero
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one
@@ -175,7 +175,7 @@ theorem not_isUnit_natCast_ratLocalizedAt (p : ℕ) [hp : Fact p.Prime] :
     rw [← hu, Units.inv_mul]
   have hq : (((u⁻¹ : (↥(GaloisRep.ratLocalizedAt p))ˣ) : ↥(GaloisRep.ratLocalizedAt p)) : ℚ) = ((p : ℚ))⁻¹ := by
     have := congrArg Subtype.val hinv
-    simp only [Subring.coe_mul, Subring.coe_natCast, Subring.coe_one] at this
+    simp only [Subring.coe_mul, Subring.coe_one] at this
     exact eq_inv_of_mul_eq_one_left this
   have hmem : ((p : ℚ))⁻¹ ∈ GaloisRep.ratLocalizedAt p := by rw [← hq]; exact Subtype.mem _
   have hden : (((p : ℚ))⁻¹).den.Coprime p := hmem
@@ -453,7 +453,7 @@ theorem exists_ringHom_residueField_isAlgebraic_of_isClosed
   have hqcl : IsClosed ({q} : Set (Spec Γ(Y, V))) := by
     have hpre : hV.fromSpec.base ⁻¹' {y} = {q} := by
       ext z
-      simp only [Set.mem_preimage, Set.mem_singleton_iff]
+      simp only [Set.mem_singleton_iff]
       constructor
       · intro hz
         exact hV.fromSpec.isOpenEmbedding.injective (hz.trans hq.symm)
@@ -808,7 +808,7 @@ theorem solution
         rw [Ideal.mem_comap, ← ValuationSubring.coe_mem_nonunits_iff]
         have : ((ρ A hA ((p : ℕ) : ↥(GaloisRep.ratLocalizedAt p)) : ↥A) : (AlgebraicClosure ℚ)) = ((p : ℕ) : (AlgebraicClosure ℚ)) := by
           have := RingHom.congr_fun (hρ A hA) ((p : ℕ) : ↥(GaloisRep.ratLocalizedAt p))
-          simpa using this
+          exact this
         rw [this]
         exact hA
       have hne : Ideal.comap (ρ A hA) (IsLocalRing.maximalIdeal ↥A) ≠ ⊥ := fun h => by

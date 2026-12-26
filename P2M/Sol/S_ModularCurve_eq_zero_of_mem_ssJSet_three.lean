@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SupersingularModuli
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eq_zero_of_mem_ssJSet_three
 
 open ModularCurve
@@ -15,7 +21,7 @@ namespace SS
 theorem three {k : Type*} [Field k] [CharP k 3] [DecidableEq k]
     (a : k) (ha : a ∈ ssJSet 3 k) (ha2 : a ^ (3 ^ 2) = a) : a = 0 := by
   by_contra h0
-  have h3 : (3 : k) = 0 := by simpa using CharP.cast_eq_zero k 3
+  have h3 : (3 : k) = 0 := CharP.cast_eq_zero k 3
   have h8 : a ^ 8 = 1 := by
     have h9 : a ^ 8 * a = 1 * a := by
       rw [← pow_succ, one_mul]; norm_num at ha2; exact ha2
@@ -28,7 +34,7 @@ theorem three {k : Type*} [Field k] [CharP k 3] [DecidableEq k]
     linear_combination (21 * a⁻¹ - 144 * (a⁻¹) ^ 2) * h3
   haveI hE : W.IsElliptic := ⟨by rw [hΔ]; exact isUnit_iff_ne_zero.mpr (inv_ne_zero h0)⟩
   have hc4 : W.c₄ = 1 := by
-    simp only [hW, WeierstrassCurve.c₄, WeierstrassCurve.b₂, WeierstrassCurve.b₄]
+    simp only [WeierstrassCurve.c₄, WeierstrassCurve.b₂, WeierstrassCurve.b₄]
     linear_combination (5 : k) * h3
   have hj : W.j = a := by
     rw [WeierstrassCurve.j, Units.val_inv_eq_inv_val, WeierstrassCurve.coe_Δ', hΔ, inv_inv, hc4]

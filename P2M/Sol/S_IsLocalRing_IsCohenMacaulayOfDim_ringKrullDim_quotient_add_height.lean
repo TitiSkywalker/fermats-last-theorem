@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_Patching_CohenMacaulayOfDim
-import Theorems.Thm_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes
-import Theorems.Thm_Module_depth_quotSMulTop_succ_eq
-import Theorems.Thm_Module_depth_quotient_eq_depth
-import Theorems.Thm_Ideal_height_map_quotientMk_span_singleton_add_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Patching_CohenMacaulayOfDim
+public import Theorems.Thm_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes
+public import Theorems.Thm_Module_depth_quotSMulTop_succ_eq
+public import Theorems.Thm_Module_depth_quotient_eq_depth
+public import Theorems.Thm_Ideal_height_map_quotientMk_span_singleton_add_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_IsCohenMacaulayOfDim_ringKrullDim_quotient_add_height
 
 set_option autoImplicit false
@@ -22,7 +27,7 @@ theorem ringKrullDim_quotient_add_height_le {R : Type u} [CommRing R] (p : Ideal
     rw [ringKrullDim_quotient, Order.coheight_eq_krullDim_Ici]
     have : PrimeSpectrum.zeroLocus (p : Set R) = Set.Ici P := by
       ext q
-      simp only [PrimeSpectrum.mem_zeroLocus, Set.mem_Ici, SetLike.coe_subset_coe]
+      simp only [Set.mem_Ici, SetLike.coe_subset_coe]
       rfl
     rw [this]
   have h2 : p.height = Order.height P := PrimeSpectrum.height_eq_orderHeight P

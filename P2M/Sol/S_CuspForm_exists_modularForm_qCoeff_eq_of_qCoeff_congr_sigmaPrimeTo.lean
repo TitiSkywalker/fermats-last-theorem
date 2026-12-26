@@ -1,8 +1,13 @@
-import Definitions.Def_ModularCurve_EisensteinTwoCoeff
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_CuspForm_IntegralLattice
-import Theorems.Thm_ModularCurve_exists_modularForm_qCoeff_eq_eisensteinTwoCoeff
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EisensteinTwoCoeff
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_CuspForm_IntegralLattice
+public import Theorems.Thm_ModularCurve_exists_modularForm_qCoeff_eq_eisensteinTwoCoeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_modularForm_qCoeff_eq_of_qCoeff_congr_sigmaPrimeTo
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 set_option autoImplicit false
@@ -41,7 +46,7 @@ private theorem CuspForm.exists_modularForm_qCoeff_eq_of_qCoeff_congr_sigmaPrime
     rw [UpperHalfPlane.qExpansion_sub hA hB,
       UpperHalfPlane.qExpansion_smul hE0 (af 1 : ℂ),
       UpperHalfPlane.qExpansion_smul hf0 (24 : ℂ)]
-    simp [smul_eq_mul]
+    simp
   refine ⟨(af 1 : ℂ) • EE - (24 : ℂ) • (f : ModularForm (CongruenceSubgroup.Gamma0 p) 2),
     fun n => af 1 * eisensteinTwoCoeff p n - 24 * af n, fun n => ?_, ?_, fun n hn => ?_⟩
   · show ((af 1 * eisensteinTwoCoeff p n - 24 * af n : ℤ) : ℂ) =

@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_CohCarrier_SubfamilyHeckeData
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Theorems.Thm_CohCarrier_surjective_jDeg_one_and_jDeg_eq_zero_iff_of_four_le
-import Theorems.Thm_CohCarrier_map_jDegL_one_cornerSubmodule_eq_and_exists_algHom_cornerRing_subfamily
-import Theorems.Thm_CohCarrier_exists_iDeg_eq_heckeT_sub_smul_of_forall_diamondRaw_eq
-import Theorems.Thm_Representation_finrank_eq_card_mul_finrank_coinvariants_of_isPGroup
-import Theorems.Thm_CohCarrier_H1_moduleFinite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_SubfamilyHeckeData
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Theorems.Thm_CohCarrier_surjective_jDeg_one_and_jDeg_eq_zero_iff_of_four_le
+public import Theorems.Thm_CohCarrier_map_jDegL_one_cornerSubmodule_eq_and_exists_algHom_cornerRing_subfamily
+public import Theorems.Thm_CohCarrier_exists_iDeg_eq_heckeT_sub_smul_of_forall_diamondRaw_eq
+public import Theorems.Thm_Representation_finrank_eq_card_mul_finrank_coinvariants_of_isPGroup
+public import Theorems.Thm_CohCarrier_H1_moduleFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_finrank_cornerSubmodule_H1_eq_relIndex_mul_of_not_isEisenstein_subfamily
 
 set_option autoImplicit false
@@ -405,7 +410,7 @@ theorem iotaDeg_conjHom_inv (t : ↥(GammaH L H')) (γ : ↥(GammaH L H)) :
     iotaDeg L L H' H 1 h (conjHom L H (toGamma0 L H' t)⁻¹ γ) = t⁻¹ * iotaDeg L L H' H 1 h γ * t := by
   apply Subtype.ext
   rw [coe_iotaDeg_one]
-  simp only [Subgroup.coe_mul, InvMemClass.coe_inv, coe_iotaDeg_one]
+  simp only [Subgroup.coe_mul, coe_iotaDeg_one]
   show ((toGamma0 L H' t)⁻¹ : Gamma0 L) * (γ : SL(2, ℤ)) * (((toGamma0 L H' t)⁻¹ : Gamma0 L) : SL(2, ℤ))⁻¹ = _
   simp only [InvMemClass.coe_inv, coe_toGamma0, inv_inv]
 

@@ -1,5 +1,11 @@
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import P2M.Util
+module
+public import Definitions.Def_LocalLanglands_HeckeCosetSystem
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
 
 set_option autoImplicit false
@@ -35,5 +41,4 @@ theorem solution
     (hsys : HeckeIntegralSeam.IsHeckeCosetSystem U gv reps)
     (hsys' : HeckeIntegralSeam.IsHeckeCosetSystem U gv reps')
     {φ : G → ℂ} (hinv : ∀ g : G, ∀ u ∈ U, φ (g * u) = φ g) (g : G) :
-    ∑ i, φ (g * reps' i) = ∑ i, φ (g * reps i) := by
-  exact P1RepIndep.heckeCosetSum_eq_of_isHeckeCosetSystem_impl hsys hsys' hinv g
+    ∑ i, φ (g * reps' i) = ∑ i, φ (g * reps i) := P1RepIndep.heckeCosetSum_eq_of_isHeckeCosetSystem_impl hsys hsys' hinv g

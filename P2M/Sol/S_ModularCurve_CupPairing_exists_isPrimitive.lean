@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CupPairing
-import Theorems.Thm_ModularCurve_PDPairing_isFreeGroup_Gamma_four
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CupPairing
+public import Theorems.Thm_ModularCurve_PDPairing_isFreeGroup_Gamma_four
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CupPairing_exists_isPrimitive
 
 set_option autoImplicit false
@@ -93,7 +98,7 @@ theorem sum_omega_c (g g' : G) :
         ψ (Additive.ofMul g) * (a q - a (g' • q)) -
         φ (Additive.ofMul g') * (b (g' • q) - b (g • g' • q))) := by
     intro q
-    simp only [omega, res_apply, apply_c, ha, hb]
+    simp only [omega, res_apply, apply_c, hb]
     ring
   rw [Finset.sum_congr rfl (fun q _ => hpt q), Finset.sum_add_distrib, Finset.sum_add_distrib,
     Finset.sum_const, Finset.card_univ, nsmul_eq_mul]

@@ -1,19 +1,21 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_eq_finiteIdeleDiagonal_mul_mul_of_forall_nrd_eq_one
-import Theorems.Thm_QuaternionAlgebra_exists_nrd_eq_of_pos_of_isDefiniteRamifiedExactlyAt
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_mem_finiteIdeleStabilizer_forall_nrd_eq_of_isDefiniteRamifiedExactlyAt
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_eq_finiteIdeleDiagonal_mul_mul_of_forall_nrd_eq_one
+public import Theorems.Thm_QuaternionAlgebra_exists_nrd_eq_of_pos_of_isDefiniteRamifiedExactlyAt
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_mem_finiteIdeleStabilizer_forall_nrd_eq_of_isDefiniteRamifiedExactlyAt
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_CosetGraph_exists_mem_awayUnits_nrd_eq_of_le_isMaximalOrder
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
 
@@ -111,7 +113,7 @@ theorem exists_prime_not_isSquare (r : ℕ) (hr : r.Prime) (n : ℕ) :
       intro h
       have h' : ((4 : ℕ) : ZMod r) = 0 := by exact_mod_cast h
       rw [ZMod.natCast_eq_zero_iff] at h'
-      have : r ∣ 2 ^ 2 := by simpa using h'
+      have : r ∣ 2 ^ 2 := h'
       exact hr2 ((Nat.prime_dvd_prime_iff_eq hr Nat.prime_two).1 (hr.dvd_of_dvd_pow this))
     have hn₀0 : n₀ ≠ 0 := by rintro rfl; exact hn₀ ⟨0, by simp⟩
     set t : ℕ := ((n₀ - 1) * (4 : ZMod r)⁻¹).val with ht
@@ -159,7 +161,7 @@ def hatQ (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) : ℍ[w.adicCom
 
 theorem hatQ_star (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) : hatQ w (star x) = star (hatQ w x) := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  ext <;> simp [hatQ, map_neg]
+  ext <;> simp [hatQ]
 
 theorem hatQ_one (w : HeightOneSpectrum (𝓞 ℚ)) : hatQ w (1 : ℍ[ℚ, a, b]) = 1 := by
   ext <;> simp [hatQ]
@@ -167,12 +169,12 @@ theorem hatQ_one (w : HeightOneSpectrum (𝓞 ℚ)) : hatQ w (1 : ℍ[ℚ, a, b]
 theorem nrd_hatQ (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) :
     QuaternionAlgebra.nrd (hatQ w x) = cst w (QuaternionAlgebra.nrd x) := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  simp [hatQ, QuaternionAlgebra.nrd, map_add, map_sub, map_mul, map_pow]
+  simp [hatQ, QuaternionAlgebra.nrd, map_add, map_sub, map_mul]
 
 theorem trd_hatQ (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) :
     QuaternionAlgebra.trd (hatQ w x) = cst w (QuaternionAlgebra.trd x) := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  simp [hatQ, QuaternionAlgebra.trd, map_mul]
+  simp [hatQ, map_mul]
 
 theorem nrd_mul' {K : Type*} [CommRing K] {c₁ c₃ : K} (x y : ℍ[K, c₁, c₃]) :
     QuaternionAlgebra.nrd (x * y) = QuaternionAlgebra.nrd x * QuaternionAlgebra.nrd y := by
@@ -184,13 +186,13 @@ theorem nrd_mul' {K : Type*} [CommRing K] {c₁ c₃ : K} (x y : ℍ[K, c₁, c�
 theorem nrd_smul' {K : Type*} [CommRing K] {c₁ c₃ : K} (c : K) (x : ℍ[K, c₁, c₃]) :
     QuaternionAlgebra.nrd (c • x) = c ^ 2 * QuaternionAlgebra.nrd x := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  simp only [QuaternionAlgebra.smul_mk, QuaternionAlgebra.nrd_mk, smul_eq_mul]
+  simp only [QuaternionAlgebra.smul_mk, QuaternionAlgebra.nrd_mk]
   ring
 
 theorem trd_smul' {K : Type*} [CommRing K] {c₁ c₃ : K} (c : K) (x : ℍ[K, c₁, c₃]) :
     QuaternionAlgebra.trd (c • x) = c * QuaternionAlgebra.trd x := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  simp only [QuaternionAlgebra.smul_mk, QuaternionAlgebra.trd_mk, smul_eq_mul]
+  simp only [QuaternionAlgebra.smul_mk, QuaternionAlgebra.trd_mk]
   ring
 
 theorem trd_add' {K : Type*} [CommRing K] {c₁ c₃ : K} (x y : ℍ[K, c₁, c₃]) :
@@ -203,7 +205,7 @@ theorem trd_add' {K : Type*} [CommRing K] {c₁ c₃ : K} (x y : ℍ[K, c₁, c�
 theorem trd_neg' {K : Type*} [CommRing K] {c₁ c₃ : K} (x : ℍ[K, c₁, c₃]) :
     QuaternionAlgebra.trd (-x) = -QuaternionAlgebra.trd x := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  simp [QuaternionAlgebra.trd]
+  simp
 
 theorem trd_zero' {K : Type*} [CommRing K] {c₁ c₃ : K} :
     QuaternionAlgebra.trd (0 : ℍ[K, c₁, c₃]) = 0 := by
@@ -215,7 +217,7 @@ theorem nrd_add' {K : Type*} [CommRing K] {c₁ c₃ : K} (x y : ℍ[K, c₁, c�
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
   obtain ⟨y₀, y₁, y₂, y₃⟩ := y
   simp only [QuaternionAlgebra.mk_add_mk, QuaternionAlgebra.nrd_mk, QuaternionAlgebra.trd,
-    QuaternionAlgebra.star_mk, QuaternionAlgebra.mk_mul_mk, zero_mul, add_zero]
+    QuaternionAlgebra.star_mk, QuaternionAlgebra.mk_mul_mk, add_zero]
   ring
 
 theorem nrd_coe_add_smul {K : Type*} [CommRing K] {c₁ c₃ : K} (c ℓ : K) (Z : ℍ[K, c₁, c₃]) :

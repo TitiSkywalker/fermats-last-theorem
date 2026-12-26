@@ -1,30 +1,28 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Theorems.Thm_AutomorphicForm_finite_setOf_exists_mem_exists_inv_mul_globalPoints_out_mul_centralScalar_mul_mem_of_isCompact
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_mem_of_inv_mul_globalPoints_mul_centralScalar_mul_mem_of_isCompact
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Theorems.Thm_AutomorphicForm_finite_setOf_exists_mem_exists_inv_mul_globalPoints_out_mul_centralScalar_mul_mem_of_isCompact
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_mem_of_inv_mul_globalPoints_mul_centralScalar_mul_mem_of_isCompact
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setIntegral_finsum_integral_centralScalar_mul_eq_convOp_finsum_integral_indicator_of_hasCompactSupport
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -273,7 +271,7 @@ theorem perClass (q : GL (Fin 2) K ⧸ Subgroup.center (GL (Fin 2) K))
   ·
     have := hFi.integral_prod_left
     refine this.congr (Filter.Eventually.of_forall fun g => ?_)
-    simp only [hF]
+    simp only
     rw [← integral_mul_const]
   · refine (hG'i.integral_prod_right).congr (Filter.Eventually.of_forall fun u => ?_)
     simp only [hG']
@@ -283,12 +281,12 @@ theorem perClass (q : GL (Fin 2) K ⧸ Subgroup.center (GL (Fin 2) K))
             Ψ₀ (centralScalar (𝓞 K) K w * (γ * (x * g))) ∂νZK) * f g ∂μ
         = ∫ g, ∫ w, F (g, w) ∂νZK ∂μ := by
           refine integral_congr_ae (Filter.Eventually.of_forall fun g => ?_)
-          simp only [hF]
+          simp only
           rw [← integral_mul_const]
       _ = ∫ w, ∫ g, F (g, w) ∂μ ∂νZK := integral_integral_swap hFi
       _ = ∫ w, ∫ u, G' (w, u) ∂μ ∂νZK := by
           refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
-          simp only [hF, hG']
+          simp only [hG']
 
           have hsub := integral_mul_left_eq_self (μ := μ)
             (fun u : AdelicGL2 (𝓞 K) K => (((ξK ⟨w, Subgroup.mem_top w⟩)⁻¹ : ℂˣ) : ℂ) *
@@ -305,7 +303,7 @@ theorem perClass (q : GL (Fin 2) K ⧸ Subgroup.center (GL (Fin 2) K))
       _ = ∫ u, Ψ₀ u * ∫ w, (((ξK ⟨w, Subgroup.mem_top w⟩)⁻¹ : ℂˣ) : ℂ) *
             f (x⁻¹ * γ⁻¹ * ((centralScalar (𝓞 K) K w)⁻¹ * u)) ∂νZK ∂μ := by
           refine integral_congr_ae (Filter.Eventually.of_forall fun u => ?_)
-          simp only [hG']
+          simp only
           rw [mul_comm (Ψ₀ u), ← integral_mul_const]
 
 theorem countable_quot : Countable (GL (Fin 2) K ⧸ Subgroup.center (GL (Fin 2) K)) := by
@@ -413,7 +411,7 @@ theorem core :
     intro u
     rw [← finsum_comp_equiv (Equiv.inv (GL (Fin 2) K ⧸ Subgroup.center (GL (Fin 2) K)))]
     refine finsum_congr fun q => ?_
-    simp only [hT', hT, Equiv.inv_apply]
+    simp only [hT, Equiv.inv_apply]
     exact term_inv_eq K νZK ξK hξt f x u q
 
   symm
@@ -531,7 +529,7 @@ theorem final (α β : ℝ) (Ψ : AdelicGL2 (𝓞 K) K → ℂ) (hΨm : Measurab
           f (x⁻¹ * globalPoints (𝓞 K) K q.out * (centralScalar (𝓞 K) K z * y)) ∂νZK) * Ψ₁ y ∂μ := by
     rw [setIntegral_congr_set hae.symm, ← integral_indicator hΦ₁m]
     refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
-    simp only [hΨ₁]
+    simp only
     rw [Set.indicator_mul_right]
 
   have hnull : μ ((Φ₁ \ Φ₀) ∪ (Φ₀ \ Φ₁)) = 0 := by

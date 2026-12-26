@@ -1,13 +1,12 @@
-import Definitions.Def_M4aLocalCFT_VocabDefs
-import Theorems.Thm_M4aLocalCFT_decompositionSubgroup_exists_integralNormalBasis
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.FieldTheory.Fixed
-import Mathlib.RingTheory.Ideal.Quotient.Index
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.LinearAlgebra.SModEq.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import P2M.Util
+module
+public import Definitions.Def_M4aLocalCFT_VocabDefs
+public import Theorems.Thm_M4aLocalCFT_decompositionSubgroup_exists_integralNormalBasis
+public import Mathlib.RingTheory.Ideal.Quotient.Index
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aLocalCFT_unitsDecomp_exists_cohTrivial_finiteIndex
 
 set_option autoImplicit false
@@ -125,7 +124,7 @@ theorem unitsAct_mul (s t : G) (u : Aˣ) : unitsAct A (s * t) u = unitsAct A s (
 
 variable (K) in
 theorem unitsDerive_apply (g : G) (u : Aˣ) : unitsDerive A g u = unitsAct A g u / u := by
-  simp [unitsDerive, MonoidHom.div_apply]
+  simp [unitsDerive]
 
 variable (K) in
 theorem unitsAct_norm (g : G) (u : Aˣ) :
@@ -226,7 +225,7 @@ theorem coef_zero (s : G) : X.coef 0 s = 0 := by
 
 theorem sum_coef (x : L) : ∑ s, X.coef x s * s • X.α = x := by
   conv_rhs => rw [← X.nb.sum_repr x]
-  simp only [coef, nb_apply]
+  simp only [nb_apply]
   rfl
 
 theorem coef_sum_mul (f : G → F) (s : G) :
@@ -244,7 +243,7 @@ theorem coef_smul (t : G) (x : L) (s : G) : X.coef (t • x) s = X.coef x (t⁻�
     rw [Finset.smul_sum]
     simp only [coef, smul_mul', smul_coe_fixed, ← mul_smul]
     exact Fintype.sum_bijective _ (Group.mulLeft_bijective t) _ _ fun u => by
-      simp [inv_mul_cancel_left]
+      simp
   rw [hx, coef_sum_mul]
   rfl
 
@@ -590,7 +589,7 @@ theorem smul_mem_maximalIdeal_pow (s : G) {n : ℕ} {x : A} (hx : x ∈ (maximal
     intro hu
     apply (IsLocalRing.mem_maximalIdeal _).1 hy
     have := hu.map (MulSemiringAction.toRingHom G A s⁻¹)
-    simpa [MulSemiringAction.toRingHom_apply, inv_smul_smul] using this
+    simpa [inv_smul_smul] using this
   have := Ideal.mem_map_of_mem (MulSemiringAction.toRingHom G A s) hx
   rw [Ideal.map_pow, MulSemiringAction.toRingHom_apply] at this
   exact Ideal.pow_right_mono hle n this

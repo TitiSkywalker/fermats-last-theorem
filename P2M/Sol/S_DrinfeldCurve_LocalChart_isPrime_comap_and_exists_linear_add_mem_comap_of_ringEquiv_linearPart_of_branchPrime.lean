@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_isPrime_comap_and_exists_linear_add_mem_comap_of_ringEquiv_linearPart_of_branchPrime
 
 set_option autoImplicit false
@@ -169,7 +175,7 @@ theorem solution
     rw [Ideal.map_span]
     refine Ideal.span_le.mpr ?_
     rintro s ⟨x, hx, rfl⟩
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    simp only [Set.mem_insert_iff] at hx
     have aux : ∀ k : Fin 2, (θ : S →+* S) (mkS (MvPowerSeries.X k)) ∈ J := by
       intro k
       have : (θ : S →+* S) (mkS (MvPowerSeries.X k)) =

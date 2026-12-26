@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Definitions.Def_ModularCurve_JWidth
-import Theorems.Thm_ModularCurve_sum_inv_jWidth_of_ssJSetHasse
-import Theorems.Thm_ModularCurve_zero_mem_ssJSetHasse_iff
-import Theorems.Thm_ModularCurve_ofNat1728_mem_ssJSetHasse_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Definitions.Def_ModularCurve_JWidth
+public import Theorems.Thm_ModularCurve_sum_inv_jWidth_of_ssJSetHasse
+public import Theorems.Thm_ModularCurve_zero_mem_ssJSetHasse_iff
+public import Theorems.Thm_ModularCurve_ofNat1728_mem_ssJSetHasse_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_card_eq_of_ssJSetHasse
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ theorem two_ne_zero_of_charP_of_ne_two' (K : Type*) [Field K] {q : ℕ} [hp : Fa
     rw [Ne, CharP.cast_eq_zero_iff K q]
     intro h
     exact hq2 ((Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_two).mp h)
-  simpa using this
+  exact this
 
 theorem three_ne_zero_of_charP_of_five_le' (K : Type*) [Field K] {q : ℕ} [hp : Fact q.Prime]
     [CharP K q] (hq : 5 ≤ q) : (3 : K) ≠ 0 := by
@@ -32,7 +37,7 @@ theorem three_ne_zero_of_charP_of_five_le' (K : Type*) [Field K] {q : ℕ} [hp :
     intro h
     have := (Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_three).mp h
     omega
-  simpa using this
+  exact this
 
 theorem inv_cast_jWidth_eq' {K : Type*} [Field K] [DecidableEq K] (h1728 : (1728 : K) ≠ 0) (j : K) :
     ((jWidth j : ℚ))⁻¹

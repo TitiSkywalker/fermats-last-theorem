@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Smooth_exists_mem_and_smoothOfRelativeDimension_opensInclusion_comp
-import Theorems.Thm_topologicalKrullDim_eq_iSup_of_isOpen_of_iUnion_eq_univ
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Smooth_exists_mem_and_smoothOfRelativeDimension_opensInclusion_comp
+public import Theorems.Thm_topologicalKrullDim_eq_iSup_of_isOpen_of_iUnion_eq_univ
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isClopen_setOf_topologicalKrullDim_preimage_eq_of_smooth_of_isProper
 
 set_option autoImplicit false
@@ -86,7 +91,7 @@ theorem solution
   have hUopen : ∀ n, IsOpen (U n) := by
     intro n
     have : U n = ⋃ c : {c : Chart f // c.n = n}, (c.1.V : Set ↥X) := by
-      ext x; simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+      ext x; simp only [Set.mem_iUnion]
       constructor
       · rintro ⟨c, hc, hx⟩; exact ⟨⟨c, hc⟩, hx⟩
       · rintro ⟨⟨c, hc⟩, hx⟩; exact ⟨c, hc, hx⟩
@@ -101,7 +106,7 @@ theorem solution
   have hUclosed : ∀ n, IsClosed (U n) := by
     intro n
     have : (U n)ᶜ = ⋃ m : {m : ℕ // m ≠ n}, U m.1 := by
-      ext x; simp only [Set.mem_compl_iff, Set.mem_iUnion]
+      ext x; simp only [Set.mem_iUnion]
       constructor
       · intro hx; obtain ⟨m, hm⟩ := hcover x; exact ⟨⟨m, fun h => hx (h ▸ hm)⟩, hm⟩
       · rintro ⟨⟨m, hmn⟩, hm⟩ hn; exact hmn (hdisj x m n hm hn)
@@ -125,12 +130,12 @@ theorem solution
     intro s
     apply topologicalKrullDim_eq_iSup_of_isOpen_of_iUnion_eq_univ
     · intro c; exact c.V.2.preimage continuous_subtype_val
-    · ext y; simp only [Set.mem_iUnion, Set.mem_preimage, Set.mem_univ, iff_true]
+    · ext y; simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
       obtain ⟨n, c, -, hy⟩ := hcover y.1; exact ⟨c, hy⟩
 
   have hE : {s : ↥S | topologicalKrullDim ↥(f.base ⁻¹' {s}) = d} = f.base '' U d \ f.base '' Ugt := by
     ext s
-    simp only [Set.mem_setOf_eq, Set.mem_diff, Set.mem_image]
+    simp only [Set.mem_setOf_eq, Set.mem_diff]
     rw [hdim s]
     have hcast : ∀ a b : ℕ, ((a : WithBot ℕ∞) ≤ (b : WithBot ℕ∞)) ↔ a ≤ b := fun a b => Nat.cast_le
     have hcast' : ∀ a b : ℕ, ((a : WithBot ℕ∞) = (b : WithBot ℕ∞)) ↔ a = b := fun a b => Nat.cast_inj

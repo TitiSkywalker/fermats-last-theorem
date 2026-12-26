@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JH_exists_pow_smul_tateEnd_fricke_mem_toricLattice_of_degeneracySwap
 
 set_option autoImplicit false
@@ -95,7 +98,7 @@ theorem lift_wI (w : xHFunctionFieldBar M H ≃ₐ[AlgebraicClosure ℚ] xHFunct
       JH.tateGaloisRep M H p σ
         (JH.tateEnd M H p (DistribSMul.toAddMonoidHom (JH M H) (SemilinearAut.ofAlgAut w)) v) := by
   refine Subtype.ext (funext fun n => ?_)
-  simp only [tateEnd_w_coe, tateGaloisRep_coe]
+  simp only [tateEnd_w_coe]
   exact h _
 
 end Lifts

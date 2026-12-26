@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddCommGroup_finite_and_natCard_torsionBy_le_of_natCard_fixed_primaryComponent_le_of_divisible
 
 set_option autoImplicit false
@@ -401,7 +407,7 @@ theorem main (r : ℕ)
   have h := hsk (r * k₁ + c)
   have h' : (r + 1) * (r * k₁ + c + 1) ≤ s * (r * k₁ + c + 1) :=
     Nat.mul_le_mul_right _ hsr
-  nlinarith
+  linarith
 
 end Group
 

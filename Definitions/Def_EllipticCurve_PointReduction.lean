@@ -1,5 +1,11 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

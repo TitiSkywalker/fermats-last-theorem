@@ -1,34 +1,32 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_AutomorphicForm_integrableOn_tsum_and_setIntegral_tsum_comp_globalPoints_inv_mul_eq_integral_haarQuotient_setIntegral
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Theorems.Thm_HaarQuotient_measurable_lintegral_mul_out
-import Theorems.Thm_MeasureTheory_IsFundamentalDomain_setLIntegral_iUnion_inv_smul_eq_and_setIntegral_eq_of_leftCosetRepresentatives
-import Theorems.Thm_MeasureTheory_IsFundamentalDomain_iUnion_inv_smul_of_leftCosetRepresentatives
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_LT_TwistedNorm_exists_subgroup_and_mul_mul_map_inv_mem_center_iff_of_diagonal_of_norm_div_ne_one
-import Theorems.Thm_AutomorphicForm_integral_mul_apply_inv_mul_mul_sigmaAdelicAct_centralScalar_mul_eq_of_inv_mul_mul_sigmaAdelicAct_eq_mul_centralScalar
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_mem_borelSubgroup
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_AutomorphicForm_integrableOn_tsum_and_setIntegral_tsum_comp_globalPoints_inv_mul_eq_integral_haarQuotient_setIntegral
+public import Theorems.Thm_LT_TwistedNorm_exists_subgroup_and_mul_mul_map_inv_mem_center_iff_of_diagonal_of_norm_div_ne_one
+public import Theorems.Thm_AutomorphicForm_integral_mul_apply_inv_mul_mul_sigmaAdelicAct_centralScalar_mul_eq_of_inv_mul_mul_sigmaAdelicAct_eq_mul_centralScalar
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_mem_borelSubgroup
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integrableOn_tsum_bracket_mul_twistedOrbital_and_setIntegral_eq_mul_integral_setIntegral_indicator_bracket_mul
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -478,7 +476,7 @@ theorem diag_comm (x y : GL (Fin 2) A)
   rw [val_mul_apply, val_mul_apply]
   fin_cases i <;> fin_cases j <;>
     simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, hx10, hx01, hy10, hy01, mul_zero, zero_mul,
-      add_zero, zero_add, mul_comm]
+      zero_add, mul_comm]
 
 def diagUnit00 (x : GL (Fin 2) A)
     (hx10 : (x : Matrix (Fin 2) (Fin 2) A) 1 0 = 0) (hx01 : (x : Matrix (Fin 2) (Fin 2) A) 0 1 = 0) : Aˣ where
@@ -581,7 +579,7 @@ theorem existsUnique_fin_two (a : GL (Fin 2) L) (ha : a ∈ Λ)
       fin_cases j
       · rfl
       · exfalso
-        have hj' : a⁻¹ * l ∈ Λ₀ := by simpa using hj
+        have hj' : a⁻¹ * l ∈ Λ₀ := hj
         obtain ⟨hl10, hl01, -⟩ := (hΛ₀ l).1 hl0
         obtain ⟨h10, h01, -⟩ := (hΛ₀ _).1 hj'
 
@@ -732,7 +730,7 @@ theorem bracket_globalPoints_mul (R : ℝ) (γ : GL (Fin 2) L)
         rw [← mul_assoc, ← map_mul, ← mul_assoc, ← map_mul, mul_assoc (w * γ), hww, mul_one]
       rw [hm]
       refine Hb _ ?_ _
-      rw [mul_weyl_val, weyl_mul_val]; simpa using h01
+      rw [mul_weyl_val, weyl_mul_val]; exact h01
     have i1 : S1.indicator (fun _ => (1 : ℂ)) (gp γ * y) = S1.indicator (fun _ => (1 : ℂ)) y :=
       indicator_one_congr (by rw [hS1, Set.mem_setOf_eq, Set.mem_setOf_eq, e1])
     have i2 : S2.indicator (fun _ => (1 : ℂ)) (gp γ * y) = S2.indicator (fun _ => (1 : ℂ)) y :=
@@ -750,7 +748,7 @@ theorem bracket_globalPoints_mul (R : ℝ) (γ : GL (Fin 2) L)
         NumberField.AdelicHeight.adelicHeight L y := by
       rw [← mul_assoc, ← map_mul]
       refine Hb _ ?_ _
-      rw [weyl_mul_val]; simpa using h00
+      rw [weyl_mul_val]; exact h00
     have i1 : S1.indicator (fun _ => (1 : ℂ)) (gp γ * y) = S2.indicator (fun _ => (1 : ℂ)) y :=
       indicator_one_congr (by rw [hS1, hS2, Set.mem_setOf_eq, Set.mem_setOf_eq, hW, e1])
     have i2 : S2.indicator (fun _ => (1 : ℂ)) (gp γ * y) = S1.indicator (fun _ => (1 : ℂ)) y :=
@@ -765,7 +763,7 @@ theorem globalPoints_scalar (z : Lˣ) :
   intro i j
   by_cases hij : i = j <;>
     simp [AutomorphicForm.globalPoints, AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.map_apply,
-      Matrix.diagonal_apply, hij]
+      hij]
 
 theorem sigmaAdelicAct_globalPoints' (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
     (γ : GL (Fin 2) L) :
@@ -885,7 +883,7 @@ theorem orb_mul_of_diag_of_mem_center (h : AutomorphicForm.AdelicGL2 (𝓞 L) L)
     rw [hsh01, zero_mul, add_zero, hsh00] at hval
     have hlhs : ((AutomorphicForm.centralScalar (𝓞 L) L mm : AutomorphicForm.AdelicGL2 (𝓞 L) L) :
         Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 0 = (mm : AdeleRing (𝓞 L) L) := by
-      simp [AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.scalar]
+      simp [AutomorphicForm.centralScalar]
     rw [hlhs] at hval
     rw [hval, Units.val_mul]
     rfl

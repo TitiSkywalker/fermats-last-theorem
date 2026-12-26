@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AbsoluteValue_exists_forall_sub_lt_of_pairwise_not_isEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AbsoluteValue_exists_forall_sub_lt_of_pairwise_not_isEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_denseRange_algebraMap_adicCompletion_pi_prod_infinitePlace_pi
 
 set_option autoImplicit false
@@ -23,8 +28,7 @@ theorem denseRange_algebraMap_completion {K : Type*} [Field K] (w : InfinitePlac
     (NumberField.InfinitePlace.Completion.continuous_ofCompletion w)
 
 theorem denseRange_algebraMap_adicCompletion {K : Type*} [Field K] [NumberField K]
-    (v : HeightOneSpectrum (𝓞 K)) : DenseRange (algebraMap K (v.adicCompletion K)) := by
-  exact IsDedekindDomain.HeightOneSpectrum.denseRange_algebraMap (K := K) (v := v)
+    (v : HeightOneSpectrum (𝓞 K)) : DenseRange (algebraMap K (v.adicCompletion K)) := IsDedekindDomain.HeightOneSpectrum.denseRange_algebraMap (K := K) (v := v)
 
 theorem isNontrivial_and_pairwise_not_isEquiv {K : Type*} [Field K] [NumberField K]
     (S : Finset (HeightOneSpectrum (𝓞 K))) :

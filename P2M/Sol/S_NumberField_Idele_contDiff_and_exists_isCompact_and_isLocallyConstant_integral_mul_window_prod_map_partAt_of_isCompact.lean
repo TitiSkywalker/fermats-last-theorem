@@ -1,9 +1,14 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_NumberField_AdeleRing_isCompact_setOf_units_adeleArch_mem_and_apply_mem_inter_unitIdelesOutside
-import Theorems.Thm_MeasureTheory_contDiff_and_hasCompactSupport_integral_mul_comp_of_contDiff_of_hasCompactSupport
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Theorems.Thm_NumberField_AdeleRing_isCompact_setOf_units_adeleArch_mem_and_apply_mem_inter_unitIdelesOutside
+public import Theorems.Thm_MeasureTheory_contDiff_and_hasCompactSupport_integral_mul_comp_of_contDiff_of_hasCompactSupport
+public import Definitions.Def_NumberField_AdelicBox
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_contDiff_and_exists_isCompact_and_isLocallyConstant_integral_mul_window_prod_map_partAt_of_isCompact
 
 set_option autoImplicit false
@@ -25,7 +30,7 @@ theorem eventually_forall_eq {X Y : Type*} [TopologicalSpace X] [TopologicalSpac
     have e2 : ∀ᶠ z : X × Y in 𝓝 (b₀, y), Φ (b₀, z.2) = Φ (b₀, y) := by
       have hc : Continuous fun z : X × Y => ((b₀, z.2) : X × Y) := continuous_const.prodMk continuous_snd
       have ht : Tendsto (fun z : X × Y => ((b₀, z.2) : X × Y)) (𝓝 (b₀, y)) (𝓝 (b₀, y)) := by
-        have := hc.tendsto (b₀, y); simpa using this
+        have := hc.tendsto (b₀, y); exact this
       exact ht.eventually (((IsLocallyConstant.iff_eventually_eq Φ).1 hlc) (b₀, y))
     filter_upwards [e1, e2] with z hz1 hz2
     rw [hz2]; exact hz1
@@ -39,7 +44,7 @@ theorem eventually_forall_eq {X Y : Type*} [TopologicalSpace X] [TopologicalSpac
 theorem tsupport_eq_support {X : Type*} [TopologicalSpace X] {Φ : X → ℂ} (hlc : IsLocallyConstant Φ) :
     tsupport Φ = Function.support Φ := by
   rw [tsupport, closure_eq_iff_isClosed]
-  have : Function.support Φ = {x | Φ x = 0}ᶜ := by ext x; simp [Function.mem_support]
+  have : Function.support Φ = {x | Φ x = 0}ᶜ := by ext x; simp
   rw [this]
   exact (hlc.isOpen_fiber 0).isClosed_compl
 

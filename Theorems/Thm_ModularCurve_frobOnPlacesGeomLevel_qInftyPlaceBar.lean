@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import Definitions.Def_ModularCurve_QAdicPlace
-import P2M.Util
-import P2M.Sol.S_ModularCurve_frobOnPlacesGeomLevel_qInftyPlaceBar
+module
+public import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import P2M.Sol.S_ModularCurve_frobOnPlacesGeomLevel_qInftyPlaceBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve AlgebraicCurve
 

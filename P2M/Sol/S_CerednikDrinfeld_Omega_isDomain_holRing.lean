@@ -1,9 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Theorems.Thm_CerednikDrinfeld_Omega_eq_zero_of_mem_holOn_affinoid_of_forall_v_sub_lt_imp_eq_zero
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_forall_v_sub_lt_imp_ne_zero_of_mem_holOn
-import Theorems.Thm_CerednikDrinfeld_Omega_affinoid_nonempty_of_exists_finset_cover
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Theorems.Thm_CerednikDrinfeld_Omega_eq_zero_of_mem_holOn_affinoid_of_forall_v_sub_lt_imp_eq_zero
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_forall_v_sub_lt_imp_ne_zero_of_mem_holOn
+public import Theorems.Thm_CerednikDrinfeld_Omega_affinoid_nonempty_of_exists_finset_cover
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_isDomain_holRing
 
 set_option autoImplicit false
@@ -40,7 +44,7 @@ theorem main [CompleteSpace K] [IsAlgClosed K]
   have hz₁Ω : z₁ ∈ upperHalfPlane K₀ K := affinoid_subset_upperHalfPlane ϖ 0 hz₁
   haveI : Nontrivial ↥(holRing ϖ) := ⟨⟨0, 1, fun h => by
     have := congrArg (fun f : ↥(holRing ϖ) => (f : ↥(upperHalfPlane K₀ K) → K) ⟨z₁, hz₁Ω⟩) h
-    simp only [ZeroMemClass.coe_zero, Pi.zero_apply, OneMemClass.coe_one, Pi.one_apply] at this
+    simp only [Pi.zero_apply, OneMemClass.coe_one, Pi.one_apply] at this
     exact zero_ne_one this⟩⟩
 
   haveI : NoZeroDivisors ↥(holRing ϖ) := ⟨fun {f g} hfg => by
@@ -72,7 +76,7 @@ theorem main [CompleteSpace K] [IsAlgClosed K]
     have hpt : ∀ z : ↥(upperHalfPlane K₀ K),
         (f : ↥(upperHalfPlane K₀ K) → K) z * (g : ↥(upperHalfPlane K₀ K) → K) z = 0 := fun z => by
       have := congrArg (fun h : ↥(holRing ϖ) => (h : ↥(upperHalfPlane K₀ K) → K) z) hfg
-      simpa using this
+      exact this
 
     have hfz₀' : fn ⟨(z₀ : K), hz₀n⟩ ≠ 0 := by rw [hfn, restrictAffinoid_apply]; exact hfz₀
     obtain ⟨c, hc, hball⟩ :=

@@ -1,21 +1,23 @@
-import Mathlib
-import Definitions.Def_ArtinL_Abelian
-import Theorems.Thm_M4aHerbrand_finprod_idelicArtinMap_idelesTrivialOn_eq_one_of_totallyPositive
-import Theorems.Thm_NumberField_exists_idelicArtinMap_ker_eq_and_surjective_and_eq_finprod_artinFrob_of_isAdmissibleModulusOfDegree_finrank
-import Theorems.Thm_LanglandsTunnell_P2_Artin_exists_dvd_and_isAdmissibleModulusOfDegree_of_ramified_dvd
-import Theorems.Thm_LanglandsTunnell_P2_Artin_exists_ne_bot_forall_inertia_primeAbove_ne_bot_dvd
-import Theorems.Thm_M4aHerbrand_idelicArtinMap_single_mul_zpow_inv_mem_inertia_of_isArithFrobAt
-import Theorems.Thm_M4aHerbrand_inertia_le_map_unitIdelesTrivialOn_compl_singleton_of_idelicArtinMap
-import Theorems.Thm_NumberField_AdeleRing_mem_unitIdelesOutside_iff_forall_valued_snd_eq_one
-import Theorems.Thm_HeckeCharacter_mem_iff_forall_valued_algebraMap_finiteAdeleRing_le
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Theorems.Thm_ArtinL_Abelian_apply_idelicArtinMap_eq_one_of_isAdjuster_of_forall_valued_eq_one
-import Theorems.Thm_M4aHerbrand_exists_isAdjuster_pow_idelicArtinMap_eq_of_mem_upperRamificationGroup
-import Theorems.Thm_ArtinL_Abelian_forall_mem_upperRamificationGroup_apply_eq_one_iff_swanConductor_lt
-import Theorems.Thm_ArtinL_Abelian_natCeil_swanConductor_eq
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_sub_algebraMap_mem_adicCompletionIntegers
-import Theorems.Thm_NumberField_exists_ne_zero_and_sub_one_mem_and_lt_zero_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_Abelian
+public import Theorems.Thm_M4aHerbrand_finprod_idelicArtinMap_idelesTrivialOn_eq_one_of_totallyPositive
+public import Theorems.Thm_NumberField_exists_idelicArtinMap_ker_eq_and_surjective_and_eq_finprod_artinFrob_of_isAdmissibleModulusOfDegree_finrank
+public import Theorems.Thm_LanglandsTunnell_P2_Artin_exists_dvd_and_isAdmissibleModulusOfDegree_of_ramified_dvd
+public import Theorems.Thm_LanglandsTunnell_P2_Artin_exists_ne_bot_forall_inertia_primeAbove_ne_bot_dvd
+public import Theorems.Thm_M4aHerbrand_idelicArtinMap_single_mul_zpow_inv_mem_inertia_of_isArithFrobAt
+public import Theorems.Thm_M4aHerbrand_inertia_le_map_unitIdelesTrivialOn_compl_singleton_of_idelicArtinMap
+public import Theorems.Thm_NumberField_AdeleRing_mem_unitIdelesOutside_iff_forall_valued_snd_eq_one
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Theorems.Thm_ArtinL_Abelian_apply_idelicArtinMap_eq_one_of_isAdjuster_of_forall_valued_eq_one
+public import Theorems.Thm_M4aHerbrand_exists_isAdjuster_pow_idelicArtinMap_eq_of_mem_upperRamificationGroup
+public import Theorems.Thm_ArtinL_Abelian_forall_mem_upperRamificationGroup_apply_eq_one_iff_swanConductor_lt
+public import Theorems.Thm_ArtinL_Abelian_natCeil_swanConductor_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_Abelian_exists_apply_artinSymbol_ne_one_of_one_le_conductorExponent_u0
 attribute [-instance] LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 FrobeniusDensity.isMaximal_ratPrimeIdeal LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv
 attribute [-instance] WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv JacobiSumStickelberger.instModuleZModModP WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal FixedPoints.isLocalRing_subring FixedPoints.isLocalHom_subring_subtype
@@ -86,7 +88,7 @@ theorem infPart_iotaW (w : HeightOneSpectrum (𝓞 F)) (x : (w.adicCompletion F)
 
 theorem iotaW_mem_idelesTrivialOn (w : HeightOneSpectrum (𝓞 F)) (x : (w.adicCompletion F)ˣ) :
     iotaW F w x ∈ idelesTrivialOn (𝓞 F) F ({w}ᶜ : Set (HeightOneSpectrum (𝓞 F))) :=
-  ⟨infPart_iotaW F w x, fun w' hw' => finPart_iotaW_of_ne F w w' (by simpa using hw') x⟩
+  ⟨infPart_iotaW F w x, fun w' hw' => finPart_iotaW_of_ne F w w' (hw') x⟩
 
 end single
 
@@ -224,7 +226,7 @@ theorem solution
       (M4aHerbrand.inertia_le_map_unitIdelesTrivialOn_compl_singleton_of_idelicArtinMap K L 𝔣 hadm r hr₁ hr₂ hr₃ hr₄ v (wL v) (hwLu v) hσI)
     have hyT : y ∈ idelesTrivialOn (𝓞 K) K ({v}ᶜ : Set (HeightOneSpectrum (𝓞 K))) := unitIdelesTrivialOn_le_idelesTrivialOn _ _ _ hy
     have hyU := (NumberField.AdeleRing.mem_unitIdelesOutside_iff_forall_valued_snd_eq_one K _ y).1 hy.1
-    have hy1 : ∀ w, w ≠ v → finPart w y = 1 := fun w hw => hyT.2 w (by simpa using hw)
+    have hy1 : ∀ w, w ≠ v → finPart w y = 1 := fun w hw => hyT.2 w (hw)
     have hy2 : ∀ w, (((y : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) w) = ((finPart w y : (w.adicCompletion K)ˣ) : w.adicCompletion K) :=
       fun w => rfl
     have hyunit : ∀ w : HeightOneSpectrum (𝓞 K), Valued.v (((y : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) w) = 1 := by
@@ -454,7 +456,7 @@ theorem solution
         (M4aHerbrand.inertia_le_map_unitIdelesTrivialOn_compl_singleton_of_idelicArtinMap K L 𝔣 hadm r hr₁ hr₂ hr₃ hr₄ u (wL u) (hwLu u) hi)
       have hyT' : y' ∈ idelesTrivialOn (𝓞 K) K ({u}ᶜ : Set (HeightOneSpectrum (𝓞 K))) := unitIdelesTrivialOn_le_idelesTrivialOn _ _ _ hy'
       have hyU' := (NumberField.AdeleRing.mem_unitIdelesOutside_iff_forall_valued_snd_eq_one K _ y').1 hy'.1
-      have hy1' : ∀ w, w ≠ u → finPart w y' = 1 := fun w hw => hyT'.2 w (by simpa using hw)
+      have hy1' : ∀ w, w ≠ u → finPart w y' = 1 := fun w hw => hyT'.2 w (hw)
       have hyunit' : ∀ w : HeightOneSpectrum (𝓞 K), Valued.v (((y' : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) w) = 1 := by
         intro w
         by_cases hw : w = u
@@ -608,7 +610,7 @@ theorem solution
     obtain ⟨y, hyT, hyadj, hry⟩ := M4aHerbrand.exists_isAdjuster_pow_idelicArtinMap_eq_of_mem_upperRamificationGroup K L 𝔣 hadm r hr₁ hr₂ hr₃ hr₄
       v (wL v) (hwLu v) k hkpos (σ : L ≃ₐ[K] L) (Subgroup.mem_map_of_mem _ hσ)
 
-    have hy1 : ∀ w, w ≠ v → finPart w y = 1 := fun w hw => hyT.2 w (by simpa using hw)
+    have hy1 : ∀ w, w ≠ v → finPart w y = 1 := fun w hw => hyT.2 w (hw)
     have hyv := hyadj.cong v (dvd_pow_self _ (by omega))
     rw [map_one, inv_one, mul_one] at hyv
     have hyunit : ∀ w : HeightOneSpectrum (𝓞 K), Valued.v (((y : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) w) = 1 := by

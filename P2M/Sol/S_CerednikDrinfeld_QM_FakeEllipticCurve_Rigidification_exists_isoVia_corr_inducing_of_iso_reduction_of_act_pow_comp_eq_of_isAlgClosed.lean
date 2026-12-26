@@ -1,13 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_of_exists_comp_eq_of_isPullback
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_iff_exists_mapPt_eq_of_coprime
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_eq_pushPt_act_of_sub_eq_smul_of_nsmulPt_eq_one
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_of_exists_comp_eq_of_isPullback
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_iff_exists_mapPt_eq_of_coprime
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_eq_pushPt_act_of_sub_eq_smul_of_nsmulPt_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isoVia_corr_inducing_of_iso_reduction_of_act_pow_comp_eq_of_isAlgClosed
 
 set_option autoImplicit false
@@ -208,7 +210,7 @@ theorem solution
         (E'.L.mul t ⟨P.1 ≫ inv ρ.gb ≫ e.hom ≫ ρ'.gb, by rw [Category.assoc, hiE, P.2]⟩
           ⟨Q.1 ≫ inv ρ.gb ≫ e.hom ≫ ρ'.gb, by rw [Category.assoc, hiE, Q.2]⟩).1 := by
       rw [gmul']
-      exact FcIsoUp.mul_val_congr E' htb' _ _ _ _ (by simp [Pb, mapPt_coe]) (by simp [Qb, mapPt_coe])
+      exact FcIsoUp.mul_val_congr E' htb' _ _ _ _ (by simp [Pb, mapPt_coe]) (by simp [Qb])
     rw [← Category.assoc, s1, ← Category.assoc, s2, s3]
     rfl
   ·
@@ -234,11 +236,11 @@ theorem solution
         (fun tt P => by
           rw [← FakeEllipticCurve.pushPt_act_natCast_eq_nsmulPt ρ.Eb h1Λ (r ^ ρ.d) hm]
           apply Subtype.ext
-          simp only [mapPt_coe, pushPt, Category.assoc, (hdeg hm).1])
+          simp only [mapPt_coe, Category.assoc, (hdeg hm).1])
         ρ.preservesLevel tt Q
       obtain ⟨P₁, hP₁, rfl⟩ := key.mp hQ
       rw [show mapPt ρ.φ' hφ'o (mapPt ρ.φ hφo P₁) = pushPt (ρ.Eb.act ⟨(((r ^ ρ.d : ℕ) : ℤ) : ℚ), hΛℤ _⟩) (ρ.Eb.act_over _) P₁ from
-        Subtype.ext (by simp only [mapPt_coe, pushPt, Category.assoc, (hdeg hm).1, FcIsoUp.act_natCast_eq hΛℤ])]
+        Subtype.ext (by simp only [mapPt_coe, Category.assoc, (hdeg hm).1, FcIsoUp.act_natCast_eq hΛℤ])]
       exact ρ.Eb.lev_stable _ tt P₁ hP₁
     have hlevφ'' : ∀ {T : Scheme.{0}} (tt : T ⟶ Spec (CommRingCat.of (k ⧸ Ideal.span {algebraMap 𝒪 k π}))) (Q : SchemeHomOver tt ρ'.Ab.f),
         FactorsThrough ρ'.Ab.lev Q → FactorsThrough ρ'.Eb.lev (mapPt ρ'.φ' hφ'o' Q) := by
@@ -249,7 +251,7 @@ theorem solution
         (fun tt P => by
           rw [← FakeEllipticCurve.pushPt_act_natCast_eq_nsmulPt ρ'.Eb h1Λ (r ^ ρ'.d) hm]
           apply Subtype.ext
-          simp only [mapPt_coe, pushPt, Category.assoc, (hdeg' hm).1])
+          simp only [mapPt_coe, Category.assoc, (hdeg' hm).1])
         ρ'.preservesLevel tt Q
       obtain ⟨P₁, hP₁, rfl⟩ := key.mp hQ
       rw [show mapPt ρ'.φ' hφ'o' (mapPt ρ'.φ hφo' P₁) = pushPt (ρ'.Eb.act ⟨(((r ^ ρ'.d : ℕ) : ℤ) : ℚ), hΛℤ _⟩) (ρ'.Eb.act_over _) P₁ from
@@ -272,13 +274,13 @@ theorem solution
       have step := FakeEllipticCurve.pushPt_act_eq_pushPt_act_of_sub_eq_smul_of_nsmulPt_eq_one F h1Λ N tt P₁ (F.lev_torsion tt P₁ hP₁)
         ⟨_, hmem⟩ ⟨1, h1Λ⟩ ⟨⟨(((-Int.gcdB ((r ^ m : ℕ) : ℤ) N) : ℤ) : ℚ), hΛℤ _⟩, by
           rw [QuaternionAlgebra.smul_coe]
-          simp only [Submodule.coe_mk]
+          simp only
           exact_mod_cast congrArg (fun q : ℚ => (q : ℍ[ℚ, a, b])) hq⟩
       have hv := congrArg Subtype.val step
       simp only [pushPt, mapPt_coe] at hv
       rw [F.act_mul ⟨(((r ^ m : ℕ) : ℤ) : ℚ), hΛℤ _⟩ ⟨((Int.gcdA ((r ^ m : ℕ) : ℤ) N : ℤ) : ℚ), hΛℤ _⟩ hmem, F.act_one h1Λ,
         Category.comp_id] at hv
-      simpa only [Category.assoc] using hv
+      simpa only using hv
     set tb := t ≫ inv (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 k π})))) with htb
     let Pb : SchemeHomOver tb ρ.Eb.f := ⟨P.1 ≫ inv ρ.gb, by rw [Category.assoc, hEbf, ← Category.assoc, P.2]⟩
 
@@ -296,10 +298,10 @@ theorem solution
       constructor
       · intro h
         obtain ⟨P₀, hP₀⟩ := glev' tb (mapPt e.hom he Pb) h
-        exact ⟨P₀, by rw [hP₀]; simp [Pb, mapPt_coe]⟩
+        exact ⟨P₀, by rw [hP₀]; simp [Pb]⟩
       · rintro ⟨c₁, hc₁⟩
         exact FakeEllipticCurve.factorsThrough_lev_of_exists_comp_eq_of_isPullback _ E' ρ'.Eb ρ'.gb hsq' gmul' glev' tb
-          (mapPt e.hom he Pb) ⟨c₁, by rw [hc₁]; simp [Pb, mapPt_coe]⟩
+          (mapPt e.hom he Pb) ⟨c₁, by rw [hc₁]; simp [Pb]⟩
 
     have hvf : v ≫ ρ'.Ab.f = ρ.Ab.f := by
       have := hvpb.w; simpa only [CommRingCat.ofHom_id, Spec.map_id, Category.comp_id] using this
@@ -325,7 +327,7 @@ theorem solution
         have hR₆ : FactorsThrough ρ'.Eb.lev R₆ := ρ'.Eb.lev_stable _ tb R₅ hR₅
         refine (FcIsoUp.factorsThrough_congr _ (mapPt e.hom he Pb) R₆ ?_).mpr hR₆
         have hR6 : R₆.1 = Pb.1 ≫ ρ.Eb.act ⟨((Int.gcdA ((r ^ (c₀ + (ρ.d + c)) : ℕ) : ℤ) N : ℤ) : ℚ), hΛℤ _⟩ ≫ ρ.φ ≫ ρ.Ab.act ⟨(((r ^ c₀ : ℕ) : ℤ) : ℚ), hΛℤ _⟩ ≫ v ≫ ρ'.φ' ≫ ρ'.Eb.act ⟨(((r ^ c' : ℕ) : ℤ) : ℚ), hΛℤ _⟩ := by
-          simp only [R₆, R₅, R₄, R₃, R₂, R₁, mapPt_coe, pushPt, Category.assoc]
+          simp only [R₆, R₅, R₄, R₃, R₂, R₁, mapPt_coe, Category.assoc]
         rw [mapPt_coe, hR6, ← hαe_r, reassoc_of% Lφ, reassoc_of% hfx]
       · intro hQ
         have hfx := hfix ρ'.Eb tb (mapPt e.hom he Pb) hQ (c₀ + (ρ'.d + c'))
@@ -345,7 +347,7 @@ theorem solution
         have hR₆ : FactorsThrough ρ.Eb.lev R₆ := ρ.Eb.lev_stable _ tb R₅ hR₅
         refine (FcIsoUp.factorsThrough_congr _ Pb R₆ ?_).mpr hR₆
         have hR6 : R₆.1 = Pb.1 ≫ e.hom ≫ ρ'.Eb.act ⟨((Int.gcdA ((r ^ (c₀ + (ρ'.d + c')) : ℕ) : ℤ) N : ℤ) : ℚ), hΛℤ _⟩ ≫ ρ'.φ ≫ uA ≫ ρ.Ab.act ⟨(((r ^ c₀ : ℕ) : ℤ) : ℚ), hΛℤ _⟩ ≫ ρ.φ' ≫ ρ.Eb.act ⟨(((r ^ c : ℕ) : ℤ) : ℚ), hΛℤ _⟩ := by
-          simp only [R₆, R₅, R₄, R₃, R₂, R₁, mapPt_coe, pushPt, Category.assoc]
+          simp only [R₆, R₅, R₄, R₃, R₂, R₁, mapPt_coe, Category.assoc]
         rw [mapPt_coe] at hfx
         rw [hR6, ← hαe']
         simp only [Category.assoc]

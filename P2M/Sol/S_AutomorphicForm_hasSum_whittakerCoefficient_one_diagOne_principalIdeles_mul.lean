@@ -1,13 +1,17 @@
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Theorems.Thm_AutomorphicForm_hasSum_whittakerCoefficient
-import Theorems.Thm_AutomorphicForm_whittakerCoefficientIntegrable_and_summable_of_isKfSmooth_of_contDiff_mixedSpace
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_eq_whittakerCoefficient_one_globalPoints_diagOne_mul
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Theorems.Thm_AutomorphicForm_hasSum_whittakerCoefficient
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficientIntegrable_and_summable_of_isKfSmooth_of_contDiff_mixedSpace
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_eq_whittakerCoefficient_one_globalPoints_diagOne_mul
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_hasSum_whittakerCoefficient_one_diagOne_principalIdeles_mul
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec
@@ -28,16 +32,16 @@ theorem globalPoints_unipotentGL2 (F : Type) [Field F] [NumberField F] (β : F) 
     globalPoints (𝓞 F) F (unipotentGL2 β) = unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) β) := by
   apply Units.ext
   ext i j
-  simp only [globalPoints, Matrix.GeneralLinearGroup.map, unipotentGL2_coe]
-  fin_cases i <;> fin_cases j <;> simp [RingHom.mapMatrix_apply, unipotentGL2_coe]
+  simp only [globalPoints, unipotentGL2_coe]
+  fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe]
 
 theorem globalPoints_diagOne (F : Type) [Field F] [NumberField F] (u : Fˣ) :
     globalPoints (𝓞 F) F (diagOne u) =
       diagOne (Units.map (algebraMap F (AdeleRing (𝓞 F) F) : F →* AdeleRing (𝓞 F) F) u) := by
   apply Units.ext
   ext i j
-  simp only [globalPoints, Matrix.GeneralLinearGroup.map, diagOne_coe_apply]
-  fin_cases i <;> fin_cases j <;> simp [RingHom.mapMatrix_apply, diagOne_coe_apply, Matrix.diagonal]
+  simp only [globalPoints, diagOne_coe_apply]
+  fin_cases i <;> fin_cases j <;> simp [RingHom.mapMatrix_apply, diagOne_coe_apply]
 
 theorem principalIdeles_equiv (F : Type) [Field F] [NumberField F] :
     ∃ e : {α : F // α ≠ 0} ≃ ↥(M4aHerbrand.principalIdeles (𝓞 F) F),
@@ -52,7 +56,7 @@ theorem principalIdeles_equiv (F : Type) [Field F] [NumberField F] :
     have h1 : ((fwd a : ↥(M4aHerbrand.principalIdeles (𝓞 F) F)) : (AdeleRing (𝓞 F) F)ˣ) = fwd b :=
       congrArg Subtype.val hab
     have h2 := congrArg (fun x : (AdeleRing (𝓞 F) F)ˣ => (x : AdeleRing (𝓞 F) F)) h1
-    simp only [fwd, Units.coe_map, MonoidHom.coe_coe, Units.val_mk0] at h2
+    simp only [fwd, Units.coe_map, Units.val_mk0] at h2
     exact Subtype.ext (NumberField.AdeleRing.algebraMap_injective (𝓞 F) F h2)
   have hsurj : Function.Surjective fwd := by
     rintro ⟨_, u, rfl⟩
@@ -105,7 +109,7 @@ theorem solution
   have hsupp : Function.support
       (fun α : F => whittakerCoefficient F (productionPinsOf F D U gen (adelicBox F)) ψ φ α g) ⊆ {α : F | α ≠ 0} := by
     intro α hα
-    simp only [Function.mem_support, ne_eq] at hα
+    simp only [Function.mem_support] at hα
     intro h0
     exact hα (h0 ▸ hcusp g)
   have hF' := (hasSum_subtype_iff_of_support_subset hsupp).mpr hF

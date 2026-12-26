@@ -1,7 +1,12 @@
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckePair
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import P2M.Util
+module
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_LocalLanglands_HeckeCosetSystem
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalGL2_heckeIndicator_diagPi_mul_self
 
 set_option autoImplicit false
@@ -146,7 +151,7 @@ theorem coe_diagPi_mul_coe_localRepInf' :
       = algebraMap R K ϖ • (1 : Matrix (Fin 2) (Fin 2) K) := by
   rw [coe_diagPi, coe_localRepInf]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem diagPi_mul_localRepInf_mem_center' :
     diagPi ϖ hϖ0 * localRepInf ϖ hϖ0 ∈ Subgroup.center (GL (Fin 2) K) := by
@@ -168,7 +173,7 @@ theorem coe_localRepInf_sq :
       = !![1, 0; 0, algebraMap R K ϖ ^ 2] := by
   rw [pow_two, Units.val_mul, coe_localRepInf]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, pow_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, pow_two]
 
 theorem localRepInf_mem_doubleCoset_diagPi :
     localRepInf ϖ hϖ0 ∈ HeckePair.doubleCoset (integralSubgroup R K) (diagPi ϖ hϖ0) :=
@@ -228,11 +233,11 @@ theorem isHeckeCosetSystem_localReps (hϖ : Irreducible ϖ) :
     · exact ⟨none, by rw [hmkx, ← hbinf, localReps_none]⟩
   · rintro (_ | c) (_ | c') h
     · rfl
-    · simp only [localReps_some, localReps_none] at h
-      exact absurd h.symm (mk_localRepSome_ne_mk_localRepInf ϖ hϖ0 hϖ.not_isUnit _)
-    · simp only [localReps_some, localReps_none] at h
-      exact absurd h (mk_localRepSome_ne_mk_localRepInf ϖ hϖ0 hϖ.not_isUnit _)
     · simp only [localReps_some] at h
+      exact absurd h.symm (mk_localRepSome_ne_mk_localRepInf ϖ hϖ0 hϖ.not_isUnit _)
+    · simp only [localReps_some] at h
+      exact absurd h (mk_localRepSome_ne_mk_localRepInf ϖ hϖ0 hϖ.not_isUnit _)
+    · simp only at h
       have hd := dvd_sub_of_mk_localRepSome_eq ϖ hϖ0 h
       rw [← Ideal.Quotient.mk_out c, ← Ideal.Quotient.mk_out c']
       exact congrArg some (Ideal.Quotient.eq.mpr (by rwa [Ideal.mem_span_singleton, dvd_sub_comm]))
@@ -275,7 +280,7 @@ theorem mem_doubleCoset_localRepInf_sq_of_isUnit {x : GL (Fin 2) K}
   rw [Units.val_mul, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, Matrix.mul_apply,
     Matrix.mul_apply, Fin.sum_univ_two, Fin.sum_univ_two, coe_localRepInf_sq, ← he i j]
   simp only [hy₁v, hy₂v]
-  fin_cases i <;> fin_cases j <;> simp [map_mul]
+  fin_cases i <;> fin_cases j <;> simp
   · linear_combination (algebraMap R K (e 0 1)) * hA
   · linear_combination (algebraMap R K (e 1 1)) * hA - (algebraMap R K a') * hD
 
@@ -305,11 +310,11 @@ theorem mem_doubleCoset_sq_or_center (hϖ : Irreducible ϖ) {x : GL (Fin 2) K}
       refine mem_doubleCoset_localRepInf_sq_of_isUnit ϖ hϖ0
         (Matrix.of fun i j => e i (Equiv.swap 0 1 j)) (fun i j => ?_) (-ε) ?_ ?_
       · rw [Units.val_mul, coe_weylInt]
-        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, he]
+        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, he]
       · simp only [Matrix.of_apply, Equiv.swap_apply_left, Equiv.swap_apply_right,
           Units.val_neg]
         linear_combination (-1 : R) * hdetR
-      · simpa using hb
+      · exact hb
     have := HeckePair.doubleCoset_mul_mem hmem (inv_mem hwU)
     rwa [mul_inv_cancel_right] at this
 
@@ -320,11 +325,11 @@ theorem mem_doubleCoset_sq_or_center (hϖ : Irreducible ϖ) {x : GL (Fin 2) K}
       refine mem_doubleCoset_localRepInf_sq_of_isUnit ϖ hϖ0
         (Matrix.of fun i j => e (Equiv.swap 0 1 i) j) (fun i j => ?_) (-ε) ?_ ?_
       · rw [Units.val_mul, coe_weylInt]
-        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, he]
+        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, he]
       · simp only [Matrix.of_apply, Equiv.swap_apply_left, Equiv.swap_apply_right,
           Units.val_neg]
         linear_combination (-1 : R) * hdetR
-      · simpa using hc
+      · exact hc
     have := HeckePair.mul_mem_doubleCoset hmem (inv_mem hwU)
     rwa [inv_mul_cancel_left] at this
 
@@ -339,7 +344,7 @@ theorem mem_doubleCoset_sq_or_center (hϖ : Irreducible ϖ) {x : GL (Fin 2) K}
         fin_cases i <;> fin_cases j <;> simp [he]
       · simp only [Matrix.of_apply, Equiv.swap_apply_left, Equiv.swap_apply_right]
         linear_combination hdetR
-      · simpa using hd
+      · exact hd
     have h' := HeckePair.mul_mem_doubleCoset
       (HeckePair.doubleCoset_mul_mem hmem (inv_mem hwU)) (inv_mem hwU)
     rwa [mul_inv_cancel_right, inv_mul_cancel_left] at h'
@@ -406,7 +411,7 @@ theorem heckeIndicator_diagPi_mul_self_impl
         = algebraMap R K ϖ * algebraMap R K r := by
       rw [hr, ← diagPi_mul_localRepInf_mul_apply ϖ hϖ0, mul_inv_cancel_left]
     rw [coe_localRepInf_sq] at key
-    exact algebraMap_mul_ne_one ϖ hϖ.not_isUnit r (by simpa using key.symm)
+    exact algebraMap_mul_ne_one ϖ hϖ.not_isUnit r (key.symm)
   have hzl2 : diagPi ϖ hϖ0 * localRepInf ϖ hϖ0
       ∉ HeckePair.doubleCoset (integralSubgroup R K) (localRepInf ϖ hϖ0 ^ 2) :=
     fun h => hl2z (HeckePair.mem_doubleCoset_comm.mp h)
@@ -430,7 +435,7 @@ theorem heckeIndicator_diagPi_mul_self_impl
 
     obtain ⟨r, hr⟩ := hTint hmem 0 0
     rw [Units.val_mul, ← pow_two, coe_localRepSome_inv, coe_localRepInf_sq] at hr
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at hr
+    simp [Matrix.mul_apply] at hr
     exact algebraMap_mul_ne_one ϖ hϖ.not_isUnit r (by rw [hr, mul_inv_cancel₀ hϖ0])
   by_cases hxz : x ∈ HeckePair.doubleCoset (integralSubgroup R K)
       (diagPi ϖ hϖ0 * localRepInf ϖ hϖ0)

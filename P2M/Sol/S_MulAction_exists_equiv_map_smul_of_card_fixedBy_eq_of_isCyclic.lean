@@ -1,11 +1,18 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MulAction_exists_equiv_map_smul_of_card_fixedBy_eq_of_isCyclic
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory Module"
 open scoped Classical
@@ -56,7 +63,7 @@ theorem exists_equiv_union (C : Type) [Group C] {X Y : Type} [MulAction C X] [Mu
     simp only [Equiv.trans_apply]
     rw [Equiv.Set.union_apply_left hO (a := ⟨c • x, hcx⟩) hcxO,
       Equiv.Set.union_apply_left hO (a := ⟨x, Or.inl hxO⟩) hxO]
-    simp only [Equiv.sumCongr_apply, Sum.map_inl, Equiv.Set.union_symm_apply_left]
+    simp only [Sum.map_inl, Equiv.Set.union_symm_apply_left]
     exact h₁ c x hxO hcxO
   · have hcxS := hS'st c x hxS
     have hcxO : c • x ∉ O := fun h' => (Set.disjoint_left.mp hO) h' hcxS
@@ -64,7 +71,7 @@ theorem exists_equiv_union (C : Type) [Group C] {X Y : Type} [MulAction C X] [Mu
     simp only [Equiv.trans_apply]
     rw [Equiv.Set.union_apply_right hO (a := ⟨c • x, hcx⟩) hcxS,
       Equiv.Set.union_apply_right hO (a := ⟨x, Or.inr hxS⟩) hxS]
-    simp only [Equiv.sumCongr_apply, Sum.map_inr, Equiv.Set.union_symm_apply_right]
+    simp only [Sum.map_inr, Equiv.Set.union_symm_apply_right]
     exact h₂ c x hxS hcxS
 
 theorem ncard_inter_union {X : Type} [Finite X] (A O S' : Set X) (h : Disjoint O S') :

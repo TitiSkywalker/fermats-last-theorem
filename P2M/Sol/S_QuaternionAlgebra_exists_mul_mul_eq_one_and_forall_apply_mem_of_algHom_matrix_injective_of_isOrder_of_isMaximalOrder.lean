@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_matrix_forall_mem_iff_forall_mulVec_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_matrix_forall_mem_iff_forall_mulVec_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_mul_mul_eq_one_and_forall_apply_mem_of_algHom_matrix_injective_of_isOrder_of_isMaximalOrder
 attribute [-simp] QuaternionAlgebra.nrd_coe QuaternionAlgebra.nrd_one QuaternionAlgebra.trd_mk QuaternionAlgebra.nrd_mk QuaternionAlgebra.nrd_neg QuaternionAlgebra.nrd_zero QuaternionAlgebra.nrd_star QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
 
@@ -61,7 +66,7 @@ theorem solution
   have mul_right : ∀ (l : ℍ[ℚ, a, b]) (k : Fin 2) (o o' : ℍ[ℚ, c, d]),
       (fun i => gen l k o i * o') = gen l k (o * o') := fun l k o o' => by
     funext i
-    simp only [gen, Matrix.mulVec, dotProduct, Finset.sum_mul, Pi.single_apply, mul_ite, mul_zero, ite_mul,
+    simp only [gen, Matrix.mulVec, dotProduct, Finset.sum_mul, Pi.single_apply, mul_zero, ite_mul,
       zero_mul, mul_assoc]
   have hM : ∀ m ∈ M, ∀ o ∈ O, (fun i => m i * o) ∈ M := by
     intro m hm o ho

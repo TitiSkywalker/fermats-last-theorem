@@ -1,16 +1,17 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_finiteDimensional_and_isSeparable_adjoin_jGeomGen_of_isSeparable_jqNModC
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ValuationSubring_isPrincipalIdealRing_of_finiteDimensional_adjoin
-import Theorems.Thm_AlgebraicCurve_Place_eq_of_comap_toValuationSubring_eq_of_isRational
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField
+public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
+public import Theorems.Thm_ModularCurve_finiteDimensional_and_isSeparable_adjoin_jGeomGen_of_isSeparable_jqNModC
+public import Theorems.Thm_ValuationSubring_isPrincipalIdealRing_of_finiteDimensional_adjoin
+public import Theorems.Thm_AlgebraicCurve_Place_eq_of_comap_toValuationSubring_eq_of_isRational
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_coeff_pow_sq_eq_and_hasValue_zero_and_not_hasValue_zero_of_frobSq_fixed_of_isAffineGeomPlace_of_ne
 attribute [-simp] ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 set_option synthInstance.maxHeartbeats 1600000
@@ -229,7 +230,7 @@ private theorem exists_irreducible_map_of_comap_ne_bot {C F : Type*} [CommRing C
     have : ψ ((u⁻¹ : (Localization.AtPrime P)ˣ) : Localization.AtPrime P) * ψ (u : Localization.AtPrime P) = 1 := by
       rw [← map_mul, Units.inv_mul, map_one]
     have := congrArg (fun t : ↥V => (t : F)) this
-    simpa using this
+    exact this
   have hψu0 : ∀ u : (Localization.AtPrime P)ˣ, ((ψ (u : Localization.AtPrime P) : ↥V) : F) ≠ 0 := fun u h =>
     (u.isUnit.map ψ).ne_zero (Subtype.ext h)
 
@@ -768,7 +769,7 @@ theorem solution
     have hNk₂ : (N : ↥(frobSqFixed q k)) ≠ 0 := by
       intro h
       apply (CharP.cast_eq_zero_iff k q N).not.mpr hqN
-      simpa using congrArg (algebraMap ↥(frobSqFixed q k) k) h
+      exact congrArg (algebraMap ↥(frobSqFixed q k) k) h
     have hconst : ∀ (v : Place k ↥(modularFunctionFieldC k N)) (a : ↥(frobSqFixed q k)),
         algebraMap ↥(frobSqFixed q k) ↥(modularFunctionFieldC ↥(frobSqFixed q k) N) a
           ∈ v.toValuationSubring.comap ι := by

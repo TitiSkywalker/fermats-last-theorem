@@ -1,6 +1,12 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_a2_map_one
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NeronModelInfra WeierstrassProjModel
@@ -13,6 +19,7 @@ attribute [local instance] kw_pbac_awayAlgebra
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 6400000
 
 noncomputable section
@@ -140,7 +147,7 @@ theorem kw_lrAddZeroSect_YChartEval_gen (m : Fin 3) :
       (kw_lrAddZeroSect_YEvalRingHom_mk_X1 W ▸ isUnit_one) (kw_lrChart_gen W 1 m).val = _
   rw [kw_lrChart_gen_val, Localization.mk_eq_mk', IsLocalization.Away.lift,
     IsLocalization.lift_mk']
-  simp only [Units.mul_inv_eq_iff_eq_mul, IsUnit.coe_liftRight, RingHom.toMonoidHom_eq_coe,
+  simp only [Units.mul_inv_eq_iff_eq_mul, RingHom.toMonoidHom_eq_coe,
     MonoidHom.restrict_apply, MonoidHom.coe_coe]
   show (MvPolynomial.eval ![(0:R), 1, 0]) (X m)
     = ![(0:R), 1, 0] m * (MvPolynomial.eval ![(0:R), 1, 0]) (X 1)

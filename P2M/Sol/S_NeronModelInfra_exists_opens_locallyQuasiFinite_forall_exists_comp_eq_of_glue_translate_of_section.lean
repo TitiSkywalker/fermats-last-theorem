@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_opens_locallyQuasiFinite_forall_exists_comp_eq_of_glue_translate_of_section
 
 set_option autoImplicit false
@@ -680,7 +685,7 @@ theorem subset_closure_U2' [Smooth y] [IsSeparated y] :
   have hUb : Dense ((Ub y U a ha : Y.Opens) : Set Y) := dense_Ub y U a ha hU₁
   have hA : Dense ((pullback.snd y y ⁻¹ᵁ Ub y U a ha : (pullback y y).Opens) : Set ↑(pullback y y)) :=
     hUb.preimage (pullback.snd y y).isOpenMap
-  simp only [U2', Opens.coe_inf]
+  simp only [U2']
   intro q hq
   have := (U2 y U m a ha).isOpen.inter_closure (t := ((pullback.snd y y ⁻¹ᵁ Ub y U a ha : (pullback y y).Opens) : Set _))
   exact this ⟨hq, hA.closure_eq ▸ Set.mem_univ q⟩
@@ -689,14 +694,14 @@ include hU₁ in
 theorem closure_W01 [Smooth y] [IsSeparated y] [IsOpenImmersion (Phi y U m)] :
     ((P0 y U y' ι ⊓ P1 y U y' ι τ : (pullback y' y').Opens) : Set ↑(pullback y' y')) ⊆
       closure (W01 y U m a ha y' ι τ : Set ↑(pullback y' y')) := by
-  simp only [W01, P1, Opens.coe_inf, Scheme.Hom.coe_image]
+  simp only [W01, P1, Scheme.Hom.coe_image]
   exact inter_image_subset_closure (ch y y' τ ι).continuous (P0 y U y' ι).isOpen (subset_closure_U01 y U m a ha hU₁)
 
 include hU₁ in
 theorem closure_W02 [Smooth y] [IsSeparated y] :
     ((P0 y U y' ι ⊓ P2 y U m a ha y' ι τ : (pullback y' y').Opens) : Set ↑(pullback y' y')) ⊆
       closure (W02 y U m a ha y' ι τ : Set ↑(pullback y' y')) := by
-  simp only [W02, P2, Opens.coe_inf, Scheme.Hom.coe_image]
+  simp only [W02, P2, Scheme.Hom.coe_image]
   exact inter_image_subset_closure (ch y y' ι τ).continuous (P0 y U y' ι).isOpen (subset_closure_U2' y U m a ha hU₁)
 
 variable
@@ -752,7 +757,7 @@ theorem agree01 :
     obtain ⟨u, hu, huw⟩ := h'
     have hu' : u = u₁.base w := U.ι.isOpenEmbedding.injective huw
     subst hu'
-    simp only [Scheme.Hom.comp_apply] at hu
+    simp only at hu
     exact hu
   obtain ⟨wa, hwa⟩ : ∃ wa : (W : Scheme.{u}) ⟶ U, wa ≫ U.ι = (u₁ ≫ U.ι ≫ pullback.fst y y) ≫ jA y a ha :=
     ⟨IsOpenImmersion.lift U.ι _ hra, IsOpenImmersion.lift_fac _ _ _⟩
@@ -760,7 +765,7 @@ theorem agree01 :
     ⟨IsOpenImmersion.lift U.ι _ hrq, IsOpenImmersion.lift_fac _ _ _⟩
   have key := core01 y U m a ha ι τ hassoc htr (u₁ ≫ U.ι ≫ pullback.fst y y ≫ y) u₀ u₁ wa wq rfl h1 h2 hwa hwq
   change u₀ ≫ m.1 ≫ ι.1 = u₁ ≫ m.1 ≫ τ.1 at key
-  simp only [f0, f1, u₀, u₁, Category.assoc] at key ⊢
+  simp only [f1, u₀, u₁, Category.assoc] at key ⊢
   exact key
 
 include hassoc htr in
@@ -818,7 +823,7 @@ theorem agree02 :
     ⟨IsOpenImmersion.lift U.ι _ hrd, IsOpenImmersion.lift_fac _ _ _⟩
   have key := core02 y U m a ha ι τ hassoc htr t u₀ ub v wd ht hub₂ hv₁ h1 h2 hwd
   have goal : u₀ ≫ m.1 ≫ ι.1 = v ≫ m.1 ≫ ι.1 := by rw [reassoc_of% key]
-  simp only [f0, f2, u₀, v, p₂, Category.assoc] at goal ⊢
+  simp only [f2, u₀, v, p₂, Category.assoc] at goal ⊢
   exact goal
 
 end Agree

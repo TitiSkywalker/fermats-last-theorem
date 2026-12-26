@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Complex_integral_inv_sub_mul_dbar_eq_neg_pi_mul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_integral_inv_sub_mul_dbar_eq_neg_pi_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_integral_logDeriv_wedge_add_finsum_eq_integral_dbarLogDeriv
 
 set_option linter.unusedSectionVars false
@@ -56,10 +61,9 @@ theorem mixed_partials_symm {v : ℂ → ℂ} (hv : ContDiff ℝ 2 v) (z a b : �
   have hd : DifferentiableAt ℝ (fderiv ℝ v) z :=
     (hv.fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num) z
   rw [fderiv_clm_apply hd (differentiableAt_const _), fderiv_clm_apply hd (differentiableAt_const _)]
-  simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.comp_zero, zero_add,
-    ContinuousLinearMap.flip_apply]
+  simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.comp_zero, zero_add]
   have hs : IsSymmSndFDerivAt ℝ v z :=
-    hv.contDiffAt.isSymmSndFDerivAt (by simp [minSmoothness_of_isRCLikeNormedField])
+    hv.contDiffAt.isSymmSndFDerivAt (by simp)
   exact hs.eq b a
 
 theorem integral_wedge_eq_zero {O : Set ℂ} (hO : IsOpen O) {u v : ℂ → ℂ}
@@ -110,7 +114,7 @@ theorem integral_wedge_eq_zero {O : Set ℂ} (hO : IsOpen O) {u v : ℂ → ℂ}
     integrable_mul_of_tsupport_subset' hO huy hvxc hvxs hvxO
   calc ∫ z, (fderiv ℝ u z 1 * fderiv ℝ v z I - fderiv ℝ u z I * fderiv ℝ v z 1)
       = ∫ z, (vy z * fderiv ℝ u z 1 - vx z * fderiv ℝ u z I) := by
-        congr 1; funext z; simp only [hvx, hvy]; ring
+        congr 1; funext z; simp only [hvx]; ring
     _ = (∫ z, vy z * fderiv ℝ u z 1) - ∫ z, vx z * fderiv ℝ u z I := integral_sub hI1 hI2
     _ = 0 := by
         rw [ibp1, ibp2]
@@ -213,7 +217,7 @@ theorem fderiv_Ψ_eq {z : ℂ} (hz : z ∈ ball a r) :
     hcomp.congr_of_eventuallyEq hev.symm
   have h2 : HasFDerivAt (fun w => Ψ w * (Ψ a)⁻¹) ((Ψ a)⁻¹ • fderiv ℝ Ψ z) z := by
     have := hΨd.hasFDerivAt.mul_const (Ψ a)⁻¹
-    simpa [mul_comm] using this
+    simpa using this
   have heq := h1.unique h2
   rw [exp_Lg hΨ1 hΨa hz] at heq
   have : fderiv ℝ Ψ z = (Ψ a) • ((Ψ a)⁻¹ • fderiv ℝ Ψ z) := by
@@ -266,7 +270,7 @@ theorem fderiv_vEk {z : ℂ} (hz : z ∈ ball a r) (w : ℂ) :
   have h3 : HasFDerivAt (vEk E k) (E z • fderiv ℝ k z + k z • E' z • (1 : ℂ →L[ℝ] ℂ)) z :=
     h1.mul h2
   rw [h3.fderiv]
-  simp [smul_eq_mul, mul_comm]
+  simp [smul_eq_mul]
 
 include hE hk hkr in
 
@@ -365,7 +369,7 @@ theorem disc_identity :
       have h1 := fderiv_Φ_div hΨ hΨ1 hΨa hΦ hz hza 1
       have hI := fderiv_Φ_div hΨ hΨ1 hΨa hΦ hz hza I
       rw [div_eq_iff hΦz] at h1 hI
-      simp only [hP1, hP2, hP3, D_vEk hE hk hkr, fderiv_vEk hE hk hkr hz, D]
+      simp only [hP1, hP2, hP3, fderiv_vEk hE hk hkr hz, D]
       rw [h1, hI]
       have hII : I * I = -1 := Complex.I_mul_I
       field_simp
@@ -564,7 +568,7 @@ theorem main (U : Set ℂ) (hU : IsOpen U) (Φ : ℂ → ℂ) (n : ℂ → ℤ)
   have hfd : ∀ z w, fderiv ℝ h z w = ∑ i : ι, fderiv ℝ (k i) z w := by
     intro z w
     rw [hsum, fderiv_sum fun i _ => (hk2 i).differentiable (by norm_num) z]
-    simp [Finset.sum_apply]
+    simp
   have hhz : ∀ z, h z = ∑ i : ι, k i z := fun z => by rw [hsum, Finset.sum_apply]
 
   have hI1 : (fun z : ℂ => E z / Φ z *

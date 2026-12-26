@@ -1,17 +1,19 @@
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
-import Mathlib.Algebra.Group.MinimalAxioms
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Shapiro
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
-import Mathlib.RepresentationTheory.FiniteIndex
-import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.GroupTheory.FreeGroup.Basic
-import Mathlib.GroupTheory.FreeGroup.Reduce
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
-import Mathlib.GroupTheory.Index
-import P2M.Util
+module
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
+public import Mathlib.Algebra.Group.MinimalAxioms
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Shapiro
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+public import Mathlib.RepresentationTheory.FiniteIndex
+public import Mathlib.GroupTheory.FreeGroup.Reduce
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TW12CD1Dock_subsingleton_H2_gamma0
 
 namespace T1A22
@@ -122,7 +124,7 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 theorem unit_trace (A : Rep.{u} k G) : unitCoind S A ≫ traceHom S A = S.index • 𝟙 A := by
   ext a
-  simp only [unitCoind, traceHom, Rep.coindResAdjunction_counit_app, Adjunction.mkOfHomEquiv_unit_app,
+  simp only [traceHom, Rep.coindResAdjunction_counit_app, Adjunction.mkOfHomEquiv_unit_app,
     Rep.indResAdjunction, Adjunction.mkOfHomEquiv_counit_app]
   change ((Rep.resCoindHomEquiv S.subtype A ((Rep.resFunctor S.subtype).obj A) (𝟙 _) ≫
       (Rep.res S.subtype A).indCoindIso.inv ≫
@@ -147,8 +149,7 @@ theorem unit_trace (A : Rep.{u} k G) : unitCoind S A ≫ traceHom S A = S.index 
     | h g =>
       simp only [Quotient.liftOn_mk, LinearMap.comp_apply, TensorProduct.mk_apply,
         Representation.Coinvariants.lift_mk, TensorProduct.lift.tmul, Finsupp.lift_apply,
-        MonoidAlgebra.coeffLinearEquiv_apply, MonoidAlgebra.coeff_single, LinearMap.coe_comp,
-        Function.comp_apply, LinearEquiv.coe_coe, Finsupp.sum_single_index, zero_smul, one_smul, hunit, Rep.hom_id, Representation.IntertwiningMap.coe_toLinearMap,
+        MonoidAlgebra.coeffLinearEquiv_apply, MonoidAlgebra.coeff_single, Function.comp_apply, LinearEquiv.coe_coe, Finsupp.sum_single_index, zero_smul, one_smul, hunit, Rep.hom_id, Representation.IntertwiningMap.coe_toLinearMap,
         Representation.IntertwiningMap.id_apply]
       rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply]
 
@@ -233,7 +234,7 @@ theorem abs_lt_abs_add_two_mul {x y n : ℤ} (hn : n ≠ 0) (h : |x| < |y|) :
     rwa [add_comm] at h
   have h3 : |2 * n * y| = 2 * |n| * |y| := by
     rw [abs_mul, abs_mul]; norm_num
-  nlinarith [mul_nonneg (sub_nonneg.mpr h1) (abs_nonneg y)]
+  linarith [mul_nonneg (sub_nonneg.mpr h1) (abs_nonneg y)]
 
 theorem sanA_zpow_coe (n : ℤ) :
     ((sanA ^ n : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = !![1, 2 * n; 0, 1] := by
@@ -254,13 +255,13 @@ theorem sanB_zpow_coe (n : ℤ) :
     rw [zpow_add_one, SpecialLinearGroup.coe_mul, ih]
     ext i j
     fin_cases i <;> fin_cases j
-    all_goals simp [sanB, Matrix.mul_apply, Fin.sum_univ_succ]
+    all_goals simp [sanB, Matrix.mul_apply]
     all_goals ring
   | pred k ih =>
     rw [zpow_sub_one, SpecialLinearGroup.coe_mul, ih, SpecialLinearGroup.coe_inv]
     ext i j
     fin_cases i <;> fin_cases j
-    all_goals simp [sanB, Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_succ]
+    all_goals simp [sanB, Matrix.mul_apply, Fin.sum_univ_succ]
     all_goals ring
 
 theorem sanA_zpow_mulVec (n : ℤ) (v : Fin 2 → ℤ) :
@@ -269,7 +270,7 @@ theorem sanA_zpow_mulVec (n : ℤ) (v : Fin 2 → ℤ) :
   rw [sanA_zpow_coe]
   funext i
   fin_cases i
-  all_goals simp [Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
+  all_goals simp [Matrix.mulVec, dotProduct]
 
 theorem sanB_zpow_mulVec (n : ℤ) (v : Fin 2 → ℤ) :
     (((sanB ^ n : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)).mulVec v
@@ -277,7 +278,7 @@ theorem sanB_zpow_mulVec (n : ℤ) (v : Fin 2 → ℤ) :
   rw [sanB_zpow_coe]
   funext i
   fin_cases i
-  all_goals simp [Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
+  all_goals simp [Matrix.mulVec, dotProduct]
   all_goals ring
 
 def syllProd (L : List (Fin 2 × ℤ)) : SL(2, ℤ) :=
@@ -346,8 +347,8 @@ theorem pingInv_syllProd :
           (seedOf ((q :: t').getLast (List.cons_ne_nil q t')).1)) 1| := hdom
       have hstep := abs_lt_abs_add_two_mul hn hdom'
       constructor
-      · simpa using hstep
-      · simpa using lt_trans hgrow hstep
+      · exact hstep
+      · exact lt_trans hgrow hstep
     ·
       have hg1 : g = 1 := by
         fin_cases g
@@ -371,8 +372,8 @@ theorem pingInv_syllProd :
           (seedOf ((q :: t').getLast (List.cons_ne_nil q t')).1)) 0| := hdom
       have hstep := abs_lt_abs_add_two_mul hn hdom'
       constructor
-      · simpa using hstep
-      · simpa using lt_trans hgrow hstep
+      · exact hstep
+      · exact lt_trans hgrow hstep
 
 theorem syllProd_ne_one (L : List (Fin 2 × ℤ)) (hne : L ≠ [])
     (halt : List.IsChain (fun a b => a.1 ≠ b.1) L) (hexp : ∀ x ∈ L, x.2 ≠ 0) :
@@ -511,7 +512,7 @@ theorem toSylls_spec : ∀ L : List (Fin 2 × Bool), FreeGroup.IsReduced L →
         · intro x hx
           rcases List.mem_cons.mp hx with rfl | hx'
           · have : (g₂, n₂ + sgn b).2 ≠ 0 := by
-              cases b <;> simp [sgn] at hn ⊢ <;> omega
+              cases b <;> simp at hn ⊢ <;> omega
             exact this
           · exact ihexp x (by rw [hsyl₂]; exact List.mem_cons_of_mem _ hx')
         · intro g₀ b₀ L' h
@@ -614,7 +615,7 @@ theorem coe_sanA_zpow_mul (m : ℤ) (γ : SL(2, ℤ)) :
   rw [SpecialLinearGroup.coe_mul, sanA_zpow_coe]
   ext i j
   fin_cases i <;> fin_cases j
-  all_goals simp [Matrix.mul_apply, Fin.sum_univ_succ]
+  all_goals simp [Matrix.mul_apply]
 
 theorem coe_sanB_zpow_mul (m : ℤ) (γ : SL(2, ℤ)) :
     ((sanB ^ m * γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)
@@ -623,7 +624,7 @@ theorem coe_sanB_zpow_mul (m : ℤ) (γ : SL(2, ℤ)) :
   rw [SpecialLinearGroup.coe_mul, sanB_zpow_coe]
   ext i j
   fin_cases i <;> fin_cases j
-  all_goals simp [Matrix.mul_apply, Fin.sum_univ_succ]
+  all_goals simp [Matrix.mul_apply]
   all_goals ring
 
 theorem sanovEntries_sanA_zpow_mul (m : ℤ) (γ : SL(2, ℤ)) (h : SanovEntries γ) :
@@ -714,7 +715,7 @@ theorem mem_range_of_sanovEntries_bounded :
         omega
       have hrec := IH _ h₂ hmeas
       have hre : γ = sanA ^ m₀ * (sanB ^ m₁ * (sanB ^ (-m₁) * (sanA ^ (-m₀) * γ))) := by
-        simp [zpow_neg, mul_inv_cancel_left]
+        simp [zpow_neg]
       rw [hre]
       exact mul_mem (Subgroup.zpow_mem _ sanA_mem_range m₀)
         (mul_mem (Subgroup.zpow_mem _ sanB_mem_range m₁) hrec)
@@ -791,11 +792,11 @@ theorem Gamma4_sanovEntries {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma 4) :
   ·
     have : (4 : ℤ) ∣ γ.1 0 0 - 1 := by
       have := (ZMod.intCast_zmod_eq_zero_iff_dvd (γ.1 0 0 - 1) 4).mp (by push_cast; simp [ha])
-      simpa using this
+      exact this
     omega
   · have : (4 : ℤ) ∣ γ.1 1 1 - 1 := by
       have := (ZMod.intCast_zmod_eq_zero_iff_dvd (γ.1 1 1 - 1) 4).mp (by push_cast; simp [hd])
-      simpa using this
+      exact this
     omega
   · have h4 : (4 : ℤ) ∣ γ.1 0 1 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ 4).mp hb
     exact dvd_trans (by norm_num) h4

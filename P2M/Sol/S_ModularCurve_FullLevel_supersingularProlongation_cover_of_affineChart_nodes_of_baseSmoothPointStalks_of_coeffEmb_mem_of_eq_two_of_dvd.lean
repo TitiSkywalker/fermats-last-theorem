@@ -1,22 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Theorems.Thm_ValuationSubring_isPrincipalIdealRing_of_finiteDimensional_adjoin
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_isCurveOver_and_essFiniteType_of_exists_transcendental
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Theorems.Thm_ValuationSubring_isPrincipalIdealRing_of_finiteDimensional_adjoin
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_isCurveOver_and_essFiniteType_of_exists_transcendental
+public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_supersingularProlongation_cover_of_affineChart_nodes_of_baseSmoothPointStalks_of_coeffEmb_mem_of_eq_two_of_dvd
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -684,7 +685,7 @@ theorem solution
     have hϖm : ϖb ∈ maximalIdeal ↥Ab := hϖb ▸ Ideal.mem_span_singleton_self ϖb
     apply (IsLocalRing.mem_maximalIdeal _).mp hϖm
     have hinvA : (((ϖb : ↥Kb) : AlgebraicClosure ℚ))⁻¹ ∈ A := coe_inv_mem_of_isUnit A _ hu
-    have hinvAb : ((ϖb : ↥Kb))⁻¹ ∈ Ab := (hAb _).mpr (by simpa using hinvA)
+    have hinvAb : ((ϖb : ↥Kb))⁻¹ ∈ Ab := (hAb _).mpr (hinvA)
     have hϖ0 : (ϖb : ↥Kb) ≠ 0 := fun h => hϖb0 (Subtype.ext h)
     exact ⟨⟨ϖb, ⟨_, hinvAb⟩, Subtype.ext (mul_inv_cancel₀ hϖ0), Subtype.ext (inv_mul_cancel₀ hϖ0)⟩, rfl⟩
   have hkerB : ∀ b : ↥B, resB b = 0 → θ b = 0 := by
@@ -732,7 +733,7 @@ theorem solution
     obtain ⟨p, hp, hp1⟩ := (Ideal.mem_map_iff_of_surjective _ resB.rangeRestrict_surjective).mp h1
     have hp1' : resB p = 1 := by
       have := congrArg Subtype.val hp1
-      simpa using this
+      exact this
     have hker : θ (1 - p) = 0 := hkerB _ (by rw [map_sub, map_one, hp1', sub_self])
     rw [map_sub, map_one, (RingHom.mem_ker).mp hp, sub_zero] at hker
     exact one_ne_zero hker

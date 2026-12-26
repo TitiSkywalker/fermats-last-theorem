@@ -1,20 +1,23 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_relChart_one_differentiableOn_mul_of_analyticChart
-import Theorems.Thm_Algebra_ker_smul_top_sup_span_kaehlerDifferentialD_eq_top_of_bijOn_of_differentiableOn
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_smoothOfRelativeDimension_of_forall_topologicalKrullDim_eq
-import Theorems.Thm_LocalGroupLaw_exists_localExp_family_of_differentiableOn_of_comm_of_assoc
-import Theorems.Thm_LocalGroupLaw_exists_ball_eq_localExp_comp_fderiv_of_map_add
-import Theorems.Thm_Matrix_exists_differentiableOn_det_ne_zero_forall_intertwiner_eq_smul
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_span_range_map_algebraMap_eq_top_of_isMaximalOrder
-import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_exists_hasFDerivAt_appLE_comp_of_hasFDerivAt_appLE
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_relChart_one_differentiableOn_mul_of_analyticChart
+public import Theorems.Thm_Algebra_ker_smul_top_sup_span_kaehlerDifferentialD_eq_top_of_bijOn_of_differentiableOn
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_smoothOfRelativeDimension_of_forall_topologicalKrullDim_eq
+public import Theorems.Thm_LocalGroupLaw_exists_localExp_family_of_differentiableOn_of_comm_of_assoc
+public import Theorems.Thm_LocalGroupLaw_exists_ball_eq_localExp_comp_fderiv_of_map_add
+public import Theorems.Thm_Matrix_exists_differentiableOn_det_ne_zero_forall_intertwiner_eq_smul
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_span_range_map_algebraMap_eq_top_of_isMaximalOrder
+public import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_exists_hasFDerivAt_appLE_comp_of_hasFDerivAt_appLE
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isLocalHom_differentiableOn_uniformization_family_near_zero
 attribute [-instance] PresheafOfModules.ExteriorPower.instModulePresheafAb TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free
 attribute [-simp] AlgebraicGeometry.Scheme.Hom.kaehlerPresheaf_obj PresheafOfModules.exteriorPower_map_ιMulti PresheafOfModules.ExteriorPower.appₗ_apply AlgebraicGeometry.Scheme.Modules.exteriorPower_obj RegularLocalRingQuotientAscent.dualNumberFst_apply AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0 TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ
@@ -66,8 +69,7 @@ theorem eqOn_ball_of_map_add {E X : Type*} [NormedAddCommGroup E] [NormedSpace �
   have hk : ∀ k : ℕ, k ≤ n → (k : ℝ) • u ∈ Metric.ball (0 : E) r := by
     intro k hkn
     rw [Metric.mem_ball, dist_zero_right, norm_smul, Real.norm_natCast, hnorm_u]
-    calc (k : ℝ) * (‖w‖ / n) ≤ n * (‖w‖ / n) := by
-          exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hkn) (div_nonneg (norm_nonneg _) hnpos.le)
+    calc (k : ℝ) * (‖w‖ / n) ≤ n * (‖w‖ / n) := mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hkn) (div_nonneg (norm_nonneg _) hnpos.le)
       _ = ‖w‖ := by field_simp
       _ < r := hw
 
@@ -172,7 +174,7 @@ theorem exists_localCoord_of_pointFamily
   have h0T : (0 : Fin 2 → ℂ) ∈ T := by
     refine ⟨⟨h0A, ?_⟩, ?_⟩
     · show hcrd 0 ∈ Metric.ball v₁ ρ₄; rw [hhcrd0]; exact hc₀₄
-    · simp only [Set.mem_iInter, Set.mem_inter_iff, Set.mem_preimage]
+    · simp only [Set.mem_iInter, Set.mem_inter_iff]
       intro q _; exact ⟨h0A, Metric.mem_ball_self hη⟩
   obtain ⟨τ₀, hτ₀, hτ₀T⟩ := Metric.isOpen_iff.1 hT_open 0 h0T
   obtain ⟨τ₁, hτ₁, hinj⟩ := hφinj
@@ -376,7 +378,7 @@ theorem exists_ball_mulVec_mem_ball
     refine continuousOn_pi.2 fun i => ?_
     have : (fun q : ℂ × (Fin 2 → ℂ) => (Nm q.1).mulVec q.2 i) =
         fun q => ∑ j : Fin 2, Nm q.1 i j * q.2 j := by
-      funext q; simp [Matrix.mulVec, dotProduct]
+      funext q; simp [Matrix.mulVec]
     rw [this]
     refine continuousOn_finsetSum _ fun j _ => ?_
     refine ContinuousOn.mul ?_ ?_
@@ -414,7 +416,7 @@ theorem differentiableOn_exp_mulVec_add
     refine differentiableOn_pi.2 fun i => ?_
     have : (fun p : ℂ × (Fin 2 → ℂ) => (Nm p.1).mulVec p.2 i) =
         fun p => ∑ j : Fin 2, Nm p.1 i j * p.2 j := by
-      funext p; simp [Matrix.mulVec, dotProduct]
+      funext p; simp [Matrix.mulVec]
     rw [this]
     refine DifferentiableOn.fun_sum fun j _ => ?_
     refine DifferentiableOn.mul ?_ ?_
@@ -741,7 +743,7 @@ theorem solution
   haveI hSm : Smooth 𝒜.f := 𝒜.bundle.smooth
   have hsm : SmoothOfRelativeDimension 2 𝒜.f :=
     GoodReductionJacobian.RelativeGroupLaw.smoothOfRelativeDimension_of_forall_topologicalKrullDim_eq 𝒜.L 2
-      (fun s => by simpa using 𝒜.dim_fibre s)
+      (fun s => 𝒜.dim_fibre s)
   obtain ⟨ε₁, ρ', hε₁, hρ', hball₁, U₁, hU₁aff, s₁, v₁, ψ₁, hU₁, h1U₁, hCEN, hCOORD, hAN₁, hSURJ₁, ⟨o, ho, ho₁⟩,
       ⟨ρ₂, M, hρ₂, hρ₂', hM, hM₁⟩⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_relChart_one_differentiableOn_mul_of_analyticChart
@@ -986,7 +988,7 @@ theorem solution
         have hset : {v : Fin 2 → ℂ | ⊤ ≤ (φσ v) ⁻¹ᵁ W} =
             {v : Fin 2 → ℂ | ⊤ ≤ ((e (E (σ t))).symm (v : (Fin 2 → ℂ) ⧸ (latt (E (σ t))).toAddSubgroup)).1 ⁻¹ᵁ
               ((g (σ t)) ⁻¹ᵁ W)} := by
-          ext v; simp only [Set.mem_setOf_eq, hφσ, Scheme.Hom.comp_preimage]
+          ext v; simp only [hφσ, Scheme.Hom.comp_preimage]
         refine ⟨hset ▸ hopen, Fq, hset ▸ hFq, fun v h => ?_⟩
         have h' : ⊤ ≤ ((e (E (σ t))).symm (v : (Fin 2 → ℂ) ⧸ (latt (E (σ t))).toAddSubgroup)).1 ⁻¹ᵁ ((g (σ t)) ⁻¹ᵁ W) := by
           rw [← Scheme.Hom.comp_preimage]; exact h
@@ -1106,7 +1108,7 @@ theorem solution
         have hvτ : v ∈ Metric.ball (0 : Fin 2 → ℂ) τ₁ := Metric.ball_subset_ball hs'τ hvs
         have hιvτ : (ιC x).mulVec v ∈ Metric.ball (0 : Fin 2 → ℂ) τ₁ := Metric.ball_subset_ball hs'τ hιv
         have hpt : φσ ((ιC x).mulVec v) = φσ v ≫ 𝒜.act x := by
-          simp only [hφσ, hιC, Category.assoc]
+          simp only [hφσ, Category.assoc]
           exact (hgact σ hσ x v).symm
         have hPv := hhP v hvτ
         have hPιv := hhP _ hιvτ
@@ -1228,7 +1230,7 @@ theorem solution
         refine ⟨τₓ, hτₓ, fun u hu => ?_⟩
         have := h u hu
         rw [hσz_t z (hball₄r hz)] at this
-        simp only [Bm, dif_pos hz, LinearMap.toMatrix'_mulVec, LinearMap.comp_apply, Matrix.toLin'_apply]
+        simp only [Bm, dif_pos hz, LinearMap.toMatrix'_mulVec, Matrix.toLin'_apply]
         exact this
       exact differentiableOn_matrix_of_localConj (σ₀ t) hε₄ hr₃ hδ₃ ex lg
         (hexD.mono (Set.prod_mono (Metric.ball_subset_ball hε₄₃) subset_rfl))
@@ -1308,8 +1310,7 @@ theorem solution
 
     obtain ⟨ε₆, r', hε₆, hε₆₅, hr', hNr⟩ : ∃ ε₆ r' : ℝ, 0 < ε₆ ∧ ε₆ ≤ ε₅ ∧ 0 < r' ∧
         ∀ z ∈ Metric.ball (σ₀ t) ε₆, ∀ w ∈ Metric.ball (0 : Fin 2 → ℂ) r',
-          (Nm z).mulVec w ∈ Metric.ball (0 : Fin 2 → ℂ) (r₃ / 2) := by
-      exact exists_ball_mulVec_mem_ball (σ₀ t) hε₅ (half_pos hr₃) Nm hNd
+          (Nm z).mulVec w ∈ Metric.ball (0 : Fin 2 → ℂ) (r₃ / 2) := exists_ball_mulVec_mem_ball (σ₀ t) hε₅ (half_pos hr₃) Nm hNd
     have hε₆₄ : ε₆ ≤ ε₄ := hε₆₅.trans hε₅₄
     have hε₆₁ : ε₆ ≤ ε₁ := hε₆₄.trans hε₄₁
     have hε₆r : ε₆ ≤ r := hε₆₁.trans (le_of_ball_subset_ball hε₁ hball₁)
@@ -1368,8 +1369,7 @@ theorem solution
         have hκa : κ (σ t) • a ∈ Metric.ball (0 : Fin 2 → ℂ) (τf σ hσ hz4) := by
           rw [Metric.mem_ball, dist_zero_right] at ha ⊢
           rw [norm_smul]
-          calc ‖κ (σ t)‖ * ‖a‖ ≤ (‖κ (σ t)‖ + 1) * ‖a‖ := by
-                exact mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _)
+          calc ‖κ (σ t)‖ * ‖a‖ ≤ (‖κ (σ t)‖ + 1) * ‖a‖ := mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _)
             _ < (‖κ (σ t)‖ + 1) * (τf σ hσ hz4 / (‖κ (σ t)‖ + 1)) := mul_lt_mul_of_pos_left ha hκpos
             _ = τf σ hσ hz4 := by field_simp
         obtain ⟨-, -, hP⟩ := hP1 σ hσ hz4 _ hκa

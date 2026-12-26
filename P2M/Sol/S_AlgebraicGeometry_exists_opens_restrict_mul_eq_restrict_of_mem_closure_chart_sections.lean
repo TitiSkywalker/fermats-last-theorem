@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_opens_restrict_mul_eq_restrict_of_mem_closure_chart_sections
 
 set_option autoImplicit false
@@ -67,7 +73,7 @@ theorem closure_eq_top
     intro b
     have h1 := CommRingCat.hom_ext_iff.mp (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom : C →+* (TensorProduct R C A))))
     have h2 := RingHom.congr_fun h1 b
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h2
+    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h2
     change E.hom.appTop.hom ((Scheme.ΓSpecIso _).inv.hom (Algebra.TensorProduct.includeLeftRingHom b)) = _
     erw [h2]
     rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, hE1]
@@ -75,7 +81,7 @@ theorem closure_eq_top
     intro a
     have h1 := CommRingCat.hom_ext_iff.mp (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight : A →ₐ[R] (TensorProduct R C A)))))
     have h2 := RingHom.congr_fun h1 a
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h2
+    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h2
     change E.hom.appTop.hom ((Scheme.ΓSpecIso _).inv.hom ((RingHomClass.toRingHom (Algebra.TensorProduct.includeRight : A →ₐ[R] (TensorProduct R C A))) a)) = _
     erw [h2]
     rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, hE2]

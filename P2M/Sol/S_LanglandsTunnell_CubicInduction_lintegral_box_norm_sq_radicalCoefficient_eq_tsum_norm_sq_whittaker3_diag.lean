@@ -1,14 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Theorems.Thm_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_AutomorphicForm_hasSum_whittakerCoefficient
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Theorems.Thm_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_AutomorphicForm_hasSum_whittakerCoefficient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_lintegral_box_norm_sq_radicalCoefficient_eq_tsum_norm_sq_whittaker3_diag
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -77,7 +76,7 @@ private theorem setIntegral_adelicBox_comp_add (h : AdeleRing (𝓞 ℚ) ℚ →
   have hFD' : IsAddFundamentalDomain (AdeleRing.principalSubgroup (𝓞 ℚ) ℚ)
       ((fun u : AdeleRing (𝓞 ℚ) ℚ => x + u) '' AdelicBox.adelicBox ℚ) μ := by
     refine hFD.image_of_equiv (ν := μ) (Equiv.addLeft x) ?_ (Equiv.refl _) ?_
-    · simpa using (measurePreserving_add_left μ (-x)).quasiMeasurePreserving
+    · exact (measurePreserving_add_left μ (-x)).quasiMeasurePreserving
     · intro γ u
       show x + (γ +ᵥ u) = γ +ᵥ (x + u)
       simp only [AddSubgroup.vadd_def, vadd_eq_add, add_left_comm]
@@ -273,8 +272,7 @@ private theorem isSubstitutionInvariant_transvection (t : Matrix.TransvectionStr
   ·
     rw [integral_integral_swap_of_isPeriodicPair (isPeriodicPair_substituteByMatrix _ hH),
       integral_integral_swap_of_isPeriodicPair hH]
-    simp [substituteByMatrix, Matrix.transvection, Matrix.single_apply_same,
-      Matrix.single_apply_of_ne]
+    simp [substituteByMatrix, Matrix.transvection, Matrix.single_apply_of_ne]
     refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
     exact integral_boxMeasure_comp_add (fun z => H z y) (fun β z => hH.2.1 β z y) _
   · exact absurd rfl hij
@@ -632,7 +630,7 @@ private theorem coordFn_neg (i : Module.Free.ChooseBasisIndex ℤ (𝓞 ℚ)) (x
 private theorem continuous_coordFn (i : Module.Free.ChooseBasisIndex ℤ (𝓞 ℚ)) : Continuous (coordFn i) := by
   have h := ((mixedEmbedding.latticeBasis ℚ).coord i).continuous_of_finiteDimensional.comp
     ((AdelicBox.continuous_ringEquiv_mixedSpace ℚ).comp (continuous_fst : Continuous fun x : 𝔸ℚ => x.1))
-  simp only [coordFn, Function.comp_def, Module.Basis.coord_apply] at h
+  simp only [Function.comp_def, Module.Basis.coord_apply] at h
   exact h
 
 private theorem mem_adelicBox_iff (x : 𝔸ℚ) : x ∈ AdelicBox.adelicBox ℚ ↔
@@ -1097,33 +1095,33 @@ variable {A : Type*} [CommRing A]
 private theorem radicalP21_mul_upperUnipotent3 (x y z : A) :
     radicalP21 ![z, y] * upperUnipotent3 x 0 0 = upperUnipotent3 x y z := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem upperUnipotent3_first_mul (t x y z : A) :
     upperUnipotent3 t 0 0 * upperUnipotent3 x y z = upperUnipotent3 (t + x) y (z + t * y) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, add_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, add_comm]
 
 private theorem upperUnipotent3_second_mul (t x y z : A) :
     upperUnipotent3 0 t 0 * upperUnipotent3 x y z = upperUnipotent3 x (t + y) z := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, add_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, add_comm]
 
 private theorem upperUnipotent3_third_mul (t x y z : A) :
     upperUnipotent3 0 0 t * upperUnipotent3 x y z = upperUnipotent3 x y (t + z) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, add_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, add_comm]
 
 private theorem radicalP12_mul_upperUnipotent3 (x y b : A) :
     radicalP12 ![x, b] * upperUnipotent3 0 y 0 = upperUnipotent3 x y (b + x * y) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, add_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, add_comm]
 
 private theorem iotaGL_diagUnitGL2_mul_upperUnipotent3 (a : Aˣ) (x y z : A) :
     iotaGL (diagUnitGL2 a) * upperUnipotent3 x y z =
       upperUnipotent3 ((a : A) * x) y ((a : A) * z) * iotaGL (diagUnitGL2 a) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, embedMat2]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, embedMat2]
 
 end Unipotent
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_lintegral_box_norm_sq_radicalCoefficient_eq_tsum_norm_sq_whittaker3_diag.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_lintegral_box_norm_sq_radicalCoefficient_eq_tsum_norm_sq_whittaker3_diag.LanglandsTunnell.CubicInduction"
@@ -1134,13 +1132,13 @@ private theorem globalPointsGL_upperUnipotent3 (a b c : ℚ) :
     globalPointsGL 3 (𝓞 ℚ) ℚ (upperUnipotent3 a b c) =
       upperUnipotent3 (algebraMap ℚ 𝔸ℚ a) (algebraMap ℚ 𝔸ℚ b) (algebraMap ℚ 𝔸ℚ c) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [globalPointsGL, Matrix.GeneralLinearGroup.map]
+  fin_cases i <;> fin_cases j <;> simp [globalPointsGL]
 
 private theorem globalPointsGL_iotaGL_diagUnitGL2 (α : ℚˣ) :
     globalPointsGL 3 (𝓞 ℚ) ℚ (iotaGL (diagUnitGL2 α)) =
       iotaGL (diagUnitGL2 (Units.map (algebraMap ℚ 𝔸ℚ) α)) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [globalPointsGL, Matrix.GeneralLinearGroup.map, embedMat2]
+  fin_cases i <;> fin_cases j <;> simp [globalPointsGL, embedMat2]
 
 private theorem coe_units_map_algebraMap (α : ℚˣ) :
     ((Units.map (algebraMap ℚ 𝔸ℚ) α : 𝔸ℚˣ) : 𝔸ℚ) = algebraMap ℚ 𝔸ℚ (α : ℚ) := by
@@ -1199,7 +1197,7 @@ private theorem continuous_upperUnipotent3 :
     Continuous fun t : 𝔸ℚ × 𝔸ℚ × 𝔸ℚ => upperUnipotent3 t.1 t.2.1 t.2.2 := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
 

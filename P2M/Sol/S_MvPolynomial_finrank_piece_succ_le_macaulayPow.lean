@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Definitions.Def_Nat_MacaulayPow
-import Theorems.Thm_Finsupp_card_le_macaulayPow_card_of_forall_sub_single_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Definitions.Def_Nat_MacaulayPow
+public import Theorems.Thm_Finsupp_card_le_macaulayPow_card_of_forall_sub_single_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_finrank_piece_succ_le_macaulayPow
 
 set_option autoImplicit false
@@ -98,7 +103,7 @@ theorem finrank_W_le (J : Ideal (MvPolynomial (Fin (n + 1)) K)) (e : ℕ) :
   let ψ : ↥(W n K J e) →ₗ[K] (↥(LM n K J e) → K) :=
     { toFun := fun p a => coeff a.1 (p.1 : MvPolynomial (Fin (n + 1)) K)
       map_add' := fun p q => by ext a; simp
-      map_smul' := fun c p => by ext a; simp [coeff_smul] }
+      map_smul' := fun c p => by ext a; simp }
   have hker : LinearMap.ker ψ = ⊥ := by
     refine (Submodule.eq_bot_iff _).2 fun p hp => ?_
     rw [LinearMap.mem_ker] at hp

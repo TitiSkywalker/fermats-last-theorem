@@ -1,5 +1,11 @@
-import Definitions.Def_GroupCohomology_DClassCoeff
-import P2M.Util
+module
+public import Definitions.Def_GroupCohomology_DClassCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCohomology_heckeInvD_sub_card_smul
 
 set_option autoImplicit false

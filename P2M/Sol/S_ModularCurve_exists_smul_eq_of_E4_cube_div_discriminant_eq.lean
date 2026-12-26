@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_PeriodPair_Uniformization
-import Theorems.Thm_PeriodPair_lattice_eq_of_g2_eq_of_g3_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PeriodPair_Uniformization
+public import Theorems.Thm_PeriodPair_lattice_eq_of_g2_eq_of_g3_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_smul_eq_of_E4_cube_div_discriminant_eq
 
 set_option autoImplicit false
@@ -140,7 +145,7 @@ theorem exists_sl2z_of_lattice_rel (τ₁ τ₂ : ℍ) {u : ℂ} (hu : u ≠ 0)
   apply UpperHalfPlane.ext
   rw [coe_specialLinearGroup_apply]
   simp only [γ, algebraMap_int_eq, eq_intCast, ofReal_intCast, Matrix.of_apply,
-    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     Matrix.empty_val']
   rw [div_eq_iff hz, hτ₂]
 
@@ -155,7 +160,7 @@ theorem G_ofTau_eq {k : ℕ} (hk : 3 ≤ k) (τ : ℍ) :
       ((↑p.1 * (τ : ℂ) + ↑p.2) ^ k)⁻¹ = eisSummand k ((finTwoArrowEquiv ℤ).symm p) τ := by
     intro p
     simp only [eisSummand, finTwoArrowEquiv_symm_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_fin_one, zpow_neg, zpow_natCast]
+      Matrix.cons_val_one, zpow_neg, zpow_natCast]
   simp only [hstep]
   rw [(finTwoArrowEquiv ℤ).symm.tsum_eq (f := fun v => eisSummand (k : ℤ) v τ),
     tsum_eisSummand_eq_riemannZeta_mul_eisensteinSeries hk τ,
@@ -230,19 +235,17 @@ theorem solution (τ τ' : ℍ)
   obtain ⟨a, b, h1⟩ : ∃ a b : ℤ, u * (a * τ + b) = τ' := by
     have h := (PeriodPair.ofTau τ').ω₁_mem_lattice
     rw [hΛ, mem_scale_lattice] at h
-    simpa only [PeriodPair.ofTau_ω₁, PeriodPair.ofTau_ω₂, mul_one, huc] using h
+    simpa only [PeriodPair.ofTau_ω₁, PeriodPair.ofTau_ω₂, mul_one] using h
   obtain ⟨c, d, h2⟩ : ∃ c d : ℤ, u * (c * τ + d) = 1 := by
     have h := (PeriodPair.ofTau τ').ω₂_mem_lattice
     rw [hΛ, mem_scale_lattice] at h
-    simpa only [PeriodPair.ofTau_ω₁, PeriodPair.ofTau_ω₂, mul_one, huc] using h
+    simpa only [PeriodPair.ofTau_ω₁, PeriodPair.ofTau_ω₂, mul_one] using h
   obtain ⟨p, q, h3⟩ : ∃ p q : ℤ, p * (τ' : ℂ) + q = u * τ := by
     have h := ((PeriodPair.ofTau τ).scale uU).ω₁_mem_lattice
     rw [← hΛ, PeriodPair.mem_lattice] at h
-    simpa only [PeriodPair.ofTau_ω₁, PeriodPair.ofTau_ω₂, PeriodPair.scale_ω₁, mul_one,
-      huc] using h
+    simpa only [PeriodPair.ofTau_ω₁, PeriodPair.ofTau_ω₂, PeriodPair.scale_ω₁, mul_one] using h
   obtain ⟨r, s, h4⟩ : ∃ r s : ℤ, r * (τ' : ℂ) + s = u := by
     have h := ((PeriodPair.ofTau τ).scale uU).ω₂_mem_lattice
     rw [← hΛ, PeriodPair.mem_lattice] at h
-    simpa only [PeriodPair.ofTau_ω₁, PeriodPair.ofTau_ω₂, PeriodPair.scale_ω₂, mul_one,
-      huc] using h
+    simpa only [PeriodPair.ofTau_ω₁, PeriodPair.ofTau_ω₂, PeriodPair.scale_ω₂, mul_one] using h
   exact exists_sl2z_of_lattice_rel τ τ' hu h1 h2 h3 h4

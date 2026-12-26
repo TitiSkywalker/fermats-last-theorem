@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_isUnit_apply_V_eq_mul_V_of_ringEquiv_apply_const_eq_of_apply_U_not_mem_span
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_sub_const_mem_maximalIdeal
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_quotient_span_U_powerSeries
-import Theorems.Thm_ModularCurve_UVCrossingModel_U_mul_V
-import Theorems.Thm_ModularCurve_UVCrossingModel_V_mem_nonZeroDivisors
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_isUnit_apply_V_eq_mul_V_of_ringEquiv_apply_const_eq_of_apply_U_not_mem_span
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_sub_const_mem_maximalIdeal
+public import Theorems.Thm_ModularCurve_UVCrossingModel_V_mem_nonZeroDivisors
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_pow_eq_one_tangent_of_ringEquiv_apply_const_eq_of_iterate_apply_V_mul_eq
 
 set_option autoImplicit false
@@ -250,10 +253,9 @@ theorem solution
     rw [this]; exact sub_mem hmem h1
 
   have hn0 : n ≠ 0 := by omega
-  have hmonic : (Polynomial.X ^ n - 1 : Polynomial W).Monic := by
-    simpa using Polynomial.monic_X_pow_sub_C (1 : W) hn0
+  have hmonic : (Polynomial.X ^ n - 1 : Polynomial W).Monic := Polynomial.monic_X_pow_sub_C (1 : W) hn0
   have heval : (Polynomial.X ^ n - 1 : Polynomial W).eval lam ∈ maximalIdeal W := by
-    simpa [Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X] using hlamn
+    simpa [Polynomial.eval_sub, Polynomial.eval_pow] using hlamn
   have hderiv : IsUnit (Ideal.Quotient.mk (maximalIdeal W) ((Polynomial.X ^ n - 1 : Polynomial W).derivative.eval lam)) := by
     have hd : (Polynomial.X ^ n - 1 : Polynomial W).derivative.eval lam = (n : W) * lam ^ (n - 1) := by
       simp [Polynomial.derivative_X_pow]

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Theorems.Thm_ModularForm_exists_weightOne_eisenstein_qCoeff_eq_of_isPrimitive_of_odd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import Theorems.Thm_ModularForm_exists_weightOne_eisenstein_qCoeff_eq_of_isPrimitive_of_odd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_nonempty_integralWeightOneForm
 
 set_option autoImplicit false
@@ -362,7 +367,7 @@ theorem solution
     obtain ⟨f, hf⟩ := ModularCurve.WeightOneEisensteinSum.exists_isIntegralQExp_thetaLikeSeries 4
       (by norm_num) (ModularCurve.isPrimitive_of_ne_one_four) 4 1 (by norm_num)
     refine ModularCurve.nonempty_integralWeightOneForm_of_dvd κ hLM f _ hf 0 ?_
-    simp [ModularCurve.WeightOneEisensteinSum.thetaLikeSeries, PowerSeries.coeff_mk]
+    simp [ModularCurve.WeightOneEisensteinSum.thetaLikeSeries]
   · haveI : NeZero L := ⟨hp.ne_zero⟩
     have hL2 : 2 < L := lt_of_le_of_ne hp.two_le (fun h => by rw [← h] at hodd; exact (by decide : ¬ Odd 2) hodd)
     obtain ⟨f, hf⟩ := ModularCurve.WeightOneEisensteinSum.exists_isIntegralQExp_thetaLikeSeries L
@@ -378,8 +383,7 @@ theorem solution
         haveI : Fact (2 < L) := ⟨hL2⟩
         have hneg : ¬ ((1 : ZMod L) = -1) := fun h => ZMod.neg_one_ne_one h.symm
         simp [ModularCurve.WeightOneEisensteinSum.thetaLikeSeries, PowerSeries.coeff_mk,
-          ModularCurve.WeightOneEisensteinSum.divisorSignCount, Nat.divisors_one,
-          Finset.filter_singleton, hneg]
+          ModularCurve.WeightOneEisensteinSum.divisorSignCount, Finset.filter_singleton, hneg]
       rw [hc1]
       push_cast
 

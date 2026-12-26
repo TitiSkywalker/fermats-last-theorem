@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicInt_ncard_setOf_forall_apply_eq_nsmul_sq_eq_card_range_of_forall_sub_mem_iInf_ker
 
 set_option autoImplicit false
@@ -27,12 +33,12 @@ theorem natCard_range_eq_pow {Q G : Type*} [AddCommGroup Q] [Module ℤ_[p] Q] [
     intro v
     refine ⟨∑ i, ((v i).val : ℤ_[p]) • b i, ?_⟩
     ext i
-    simp only [Φ, AddMonoidHom.coe_mk, ZeroHom.coe_mk, map_sum, map_smul, Basis.repr_self,
+    simp only [Φ, AddMonoidHom.coe_mk, ZeroHom.coe_mk, map_sum, Basis.repr_self,
       Finset.sum_apply, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul]
     rw [Finset.sum_eq_single i]
-    · simp [Finsupp.single_eq_same]
+    · simp
     · intro j _ hji
-      simp [Finsupp.single_apply, hji, hji.symm]
+      simp [Finsupp.single_apply, hji.symm]
     · intro hi; exact absurd (Finset.mem_univ i) hi
   have hΦker : ∀ x : Q, Φ x = 0 ↔ ∃ y : Q, x = (p : ℤ_[p]) • y := by
     intro x
@@ -155,7 +161,7 @@ theorem main {ι : Type*} {P : Type*} [AddCommGroup P] [Module ℤ_[p] P]
   have hcardP : Nat.card ↥π.range = p ^ Module.finrank ℤ_[p] P := natCard_range_eq_pow π hker
   have hrangeW : (πW.range : Set G) = π '' (W : Set P) := by
     ext y
-    simp only [AddMonoidHom.coe_range, Set.mem_range, Set.mem_image, πW, AddMonoidHom.coe_comp,
+    simp only [AddMonoidHom.coe_range, Set.mem_range, Set.mem_image, AddMonoidHom.coe_comp,
       Function.comp_apply, LinearMap.toAddMonoidHom_coe, Submodule.coe_subtype, SetLike.mem_coe]
     constructor
     · rintro ⟨w, rfl⟩; exact ⟨w, w.2, rfl⟩
@@ -176,5 +182,4 @@ theorem solution
     (hker : ∀ x : P, π x = 0 ↔ ∃ y : P, x = (p : ℤ_[p]) • y)
     (g : ι → G → G) (hg : ∀ (i : ι) (x : P), π (s i x) = g i (π x))
     (c : ι → ℕ) (hc : ∀ i, (p : ℤ_[p]) ∣ a i - (c i : ℤ_[p])) :
-    Set.ncard {y : G | y ∈ π.range ∧ ∀ i, g i y = c i • y} ^ 2 = Nat.card ↥π.range := by
-  exact MRgalALG.main s a hW hrank i₀ hi₀ π hker g hg c hc
+    Set.ncard {y : G | y ∈ π.range ∧ ∀ i, g i y = c i • y} ^ 2 = Nat.card ↥π.range := MRgalALG.main s a hW hrank i₀ hi₀ π hker g hg c hc

@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Theorems.Thm_MvFormalGroup_natCast_mul_coeff_add_single_mem_span_pow_degree_of_subst_rescale_eq_add
-import Theorems.Thm_MvPowerSeries_exists_wittVector_forall_coeff_ghostComponent_eq_of_forall_natCast_mul_coeff_mem
-import Theorems.Thm_MvPowerSeries_le_mul_degree_of_coeff_coeff_ne_zero_of_forall_coeff_ghostComponent_eq
-import Theorems.Thm_MvFormalGroup_lt_degree_and_natCast_mul_coeff_subst_sub_sub_mem_of_scaledLogTrunc
-import Theorems.Thm_WittVector_coeff_mem_span_of_ghostComponent_mem_span_pow_of_isReduced
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Theorems.Thm_MvFormalGroup_natCast_mul_coeff_add_single_mem_span_pow_degree_of_subst_rescale_eq_add
+public import Theorems.Thm_MvPowerSeries_exists_wittVector_forall_coeff_ghostComponent_eq_of_forall_natCast_mul_coeff_mem
+public import Theorems.Thm_MvPowerSeries_le_mul_degree_of_coeff_coeff_ne_zero_of_forall_coeff_ghostComponent_eq
+public import Theorems.Thm_MvFormalGroup_lt_degree_and_natCast_mul_coeff_subst_sub_sub_mem_of_scaledLogTrunc
+public import Theorems.Thm_WittVector_coeff_mem_span_of_ghostComponent_mem_span_pow_of_isReduced
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_coeff_map_subst_sub_map_sub_map_mem_of_forall_coeff_ghostComponent_eq_logCovector
 attribute [-instance] MvFormalGroup.End.instMonoid MvFormalGroup.End.instSemiring MvFormalGroup.End.instAddCommMonoid MvFormalGroup.Hom.instZero MvFormalGroup.Hom.instAdd MvFormalGroup.Hom.instAddCommMonoid
 attribute [-simp] MvFormalGroup.linearPartHom_apply MvFormalGroup.linearPart_zero MvFormalGroup.linearPart_X MvFormalGroup.End.toPowerSeries_mul MvFormalGroup.Hom.toPowerSeries_add MvFormalGroup.End.toPowerSeries_add MvFormalGroup.End.toPowerSeries_one MvFormalGroup.End.toPowerSeries_zero MvFormalGroup.Hom.toPowerSeries_zero MvFormalGroup.linearPartHom_natCast MvFormalGroup.Hom.toPowerSeries_zero' MvFormalGroup.End.toPowerSeries_natCast
@@ -45,7 +50,7 @@ theorem natCast_mem_nonZeroDivisors (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞) :
   ext μ
   have := congrArg (coeff μ) hf
   rw [coeff_mul_C, coeff_zero] at this
-  simpa using (mem_nonZeroDivisors_iff_right.1 hp) _ this
+  exact (mem_nonZeroDivisors_iff_right.1 hp) _ this
 
 theorem isReduced_quotient (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞) [Algebra 𝓞 (ZMod p)]
     (hker : RingHom.ker (algebraMap 𝓞 (ZMod p)) = Ideal.span {(p : 𝓞)}) :
@@ -280,7 +285,7 @@ theorem main
       exact hcong k hk
     rw [map_sub, map_sub, sub_eq_zero] at hW
     have := congrArg (fun t => TruncatedWittVector.coeff ⟨j, hjhi⟩ t) hW
-    simp only [WittVector.coeff_truncate, WittVector.map_coeff] at this
+    simp only [WittVector.coeff_truncate] at this
     rw [← hker', map_sub, sub_eq_zero]
     exact this
 

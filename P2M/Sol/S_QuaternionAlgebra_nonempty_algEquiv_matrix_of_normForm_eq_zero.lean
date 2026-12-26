@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
 
 set_option autoImplicit false
@@ -92,7 +98,7 @@ theorem lift_apply (a b s t : K) (hst : s ^ 2 - a * t ^ 2 = b) (x : ℍ[K, a, b]
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [QuaternionAlgebra.Basis.lift, basisM, matI, matJ, Matrix.mul_apply, Fin.sum_univ_two,
-      Matrix.add_apply, Matrix.smul_apply, Algebra.algebraMap_eq_smul_one] <;> ring
+      Matrix.smul_apply, Algebra.algebraMap_eq_smul_one] <;> ring
 
 theorem lift_injective (h2 : (2 : K) ≠ 0) (a b s t : K) (ha : a ≠ 0) (hb : b ≠ 0)
     (hst : s ^ 2 - a * t ^ 2 = b) :
@@ -105,7 +111,7 @@ theorem lift_injective (h2 : (2 : K) ≠ 0) (a b s t : K) (ha : a ≠ 0) (hb : b
   have e12 := congrFun (congrFun hx 0) 1
   have e21 := congrFun (congrFun hx 1) 0
   have e22 := congrFun (congrFun hx 1) 1
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, Matrix.zero_apply] at e11 e12 e21 e22
 
   have hre : x.re = 0 := by

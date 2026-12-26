@@ -1,9 +1,13 @@
-import Definitions.Def_GaloisRep_DeformationRingData
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
-import Mathlib.LinearAlgebra.BilinearMap
-import P2M.Util
-import P2M.Sol.S_GaloisRep_DeformationRingData_length_cotangent_le_of_level_bounds
+module
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_DeformationRingData_length_cotangent_le_of_level_bounds
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem GaloisRep.DeformationRingData.length_cotangent_le_of_level_bounds
     {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪]

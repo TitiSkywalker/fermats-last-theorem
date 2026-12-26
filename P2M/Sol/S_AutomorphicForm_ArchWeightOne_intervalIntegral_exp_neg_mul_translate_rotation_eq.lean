@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ArchWeightOne_intervalIntegral_exp_neg_mul_translate_rotation_eq
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ theorem det_eps : ((Matrix.GeneralLinearGroup.det eps : ℝˣ) : ℝ) = -1 := by
   rw [det_val]; simp
 
 theorem det_rot (θ : ℝ) : ((Matrix.GeneralLinearGroup.det (rot θ) : ℝˣ) : ℝ) = 1 := by
-  rw [det_val]; simp; nlinarith [Real.cos_sq_add_sin_sq θ]
+  rw [det_val]; simp; linarith [Real.cos_sq_add_sin_sq θ]
 
 structure Good (F : GL (Fin 2) ℝ → ℂ) : Prop where
   cont : Continuous F
@@ -82,7 +88,7 @@ theorem fC_coe (F : GL (Fin 2) ℝ → ℂ) (z : UpperHalfPlane) :
 
 theorem fC_I (F : GL (Fin 2) ℝ → ℂ) : fC F Complex.I = F 1 := by
   rw [show (Complex.I : ℂ) = ((UpperHalfPlane.I : UpperHalfPlane) : ℂ) from rfl, fC_coe, S_I]
-  simp [UpperHalfPlane.I_im]
+  simp
 
 theorem differentiableOn_fC {F : GL (Fin 2) ℝ → ℂ} (hF : Good F) :
     DifferentiableOn ℂ (fC F) {z : ℂ | 0 < z.im} := by
@@ -119,7 +125,7 @@ theorem rotpar : ((x 1 1 : ℝ) / lam x) ^ 2 + (-(x 1 0 : ℝ) / lam x) ^ 2 = 1 
   have hl2 := lam_sq x hx
   unfold nsq at hl2
   field_simp
-  nlinarith [hl2]
+  linarith [hl2]
 
 def pt : UpperHalfPlane := x • UpperHalfPlane.I
 
@@ -182,9 +188,9 @@ theorem decomp :
   unfold nsq at hl2 hns ⊢
   have hl0 : lam x ≠ 0 := hl.ne'
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.scalar_apply, Matrix.diagonal]
-  · field_simp; nlinarith [hl2]
-  · field_simp; nlinarith [hl2]
+    simp [Matrix.mul_apply, Matrix.scalar_apply]
+  · field_simp; linarith [hl2]
+  · field_simp; linarith [hl2]
   · field_simp
   · field_simp
 
@@ -287,7 +293,7 @@ theorem key_lt {ζ : ℂ} (hζ : ‖ζ‖ < rad P) : ‖1 + Complex.I * P‖ * �
           mul_lt_mul_of_pos_left hζ hpos
       _ ≤ ‖1 - Complex.I * P‖ := by
           rw [← mul_div_assoc, div_le_iff₀ (by positivity)]
-          nlinarith
+          linarith
 
 include hP in
 theorem Yf_ne {ζ : ℂ} (hζ : ‖ζ‖ < rad P) : Yf P ζ ≠ 0 := by
@@ -303,7 +309,7 @@ theorem Yf_ne {ζ : ℂ} (hζ : ‖ζ‖ < rad P) : Yf P ζ ≠ 0 := by
 theorem im_formula (ζ : ℂ) :
     (Nf P ζ * (starRingEnd ℂ) (Yf P ζ)).im
       = ((1 + P.im) ^ 2 + P.re ^ 2) - ((1 - P.im) ^ 2 + P.re ^ 2) * (ζ.re ^ 2 + ζ.im ^ 2) := by
-  simp [Nf, Yf, Complex.mul_im, Complex.mul_re, Complex.add_re, Complex.add_im, Complex.sub_re,
+  simp [Nf, Yf, Complex.mul_re, Complex.add_re, Complex.add_im, Complex.sub_re,
     Complex.sub_im]
   ring
 
@@ -587,7 +593,7 @@ theorem differentiableAt_conj_negConj {f : ℂ → ℂ} {z : ℂ}
       ring
     have hr : (fun w => ‖((fun x' => x' - φ z) ∘ φ) w‖) = fun w => ‖w - z‖ := by
       funext w
-      simp only [Function.comp_apply, hφ]
+      simp only [Function.comp_apply]
       rw [show -(starRingEnd ℂ) w - -(starRingEnd ℂ) z = (starRingEnd ℂ) (z - w) by
         rw [map_sub]; ring, Complex.norm_conj, norm_sub_rev]
     rw [hl, hr] at h1n

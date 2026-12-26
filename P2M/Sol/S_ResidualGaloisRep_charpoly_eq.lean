@@ -1,6 +1,11 @@
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_LinearMap_charpoly_of_finrank_eq_two
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_LinearMap_charpoly_of_finrank_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_charpoly_eq
 
 open Polynomial

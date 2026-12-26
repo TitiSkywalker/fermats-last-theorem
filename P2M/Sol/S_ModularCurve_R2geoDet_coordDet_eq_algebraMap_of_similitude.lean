@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_R2geoDet_coordDet_eq_algebraMap_of_similitude
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ theorem solution
   have hanti : ∀ v w : V, B v w = - B w v := by
     intro v w
     have h := halt (v + w)
-    simp only [map_add, LinearMap.add_apply, halt v, halt w, zero_add, add_zero] at h
+    simp only [map_add, LinearMap.add_apply, halt v, halt w, add_zero] at h
     linear_combination h
 
   have key : ∀ (a : A) (v : V), B v (a • v) = 0 := by
@@ -106,7 +112,7 @@ theorem solution
   have h5 : (b.repr (f (b 0))) 0 * (b.repr (f (b 1))) 1
       - (b.repr (f (b 1))) 0 * (b.repr (f (b 0))) 1 - algebraMap K A c = 0 := by
     have h6 := congrArg (fun x => (b.repr x) 1) hzz
-    simpa [map_smul, Finsupp.smul_apply, b.repr_self, smul_eq_mul] using h6
+    simpa [map_smul, Finsupp.smul_apply, smul_eq_mul] using h6
   linear_combination (exp := 1) h5
 
 end

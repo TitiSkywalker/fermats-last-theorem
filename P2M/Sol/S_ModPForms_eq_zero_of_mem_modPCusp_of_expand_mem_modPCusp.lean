@@ -1,9 +1,14 @@
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_CuspForm_intLattice_fg
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeT
+public import Theorems.Thm_CuspForm_intLattice_fg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_eq_zero_of_mem_modPCusp_of_expand_mem_modPCusp
 
 set_option autoImplicit false
@@ -142,7 +147,7 @@ private theorem heckePS_add (k : ℤ) (p : ℕ) (φ ψ : PowerSeries F) :
 private theorem heckePS_smul (k : ℤ) (p : ℕ) (c : F) (φ : PowerSeries F) :
     ModPForms.heckePS k p (c • φ) = c • ModPForms.heckePS k p φ := by
   ext n
-  simp only [ModPForms.heckePS, PowerSeries.coeff_mk, map_smul, smul_eq_mul]
+  simp only [ModPForms.heckePS, PowerSeries.coeff_mk, map_smul]
   split_ifs <;> ring
 
 private theorem heckePS_zero (k : ℤ) (p : ℕ) : ModPForms.heckePS k p (0 : PowerSeries F) = 0 := by
@@ -152,7 +157,7 @@ private theorem heckePS_zero (k : ℤ) (p : ℕ) : ModPForms.heckePS k p (0 : Po
 private theorem heckePS_expandV (k : ℤ) {p : ℕ} (hp : 0 < p) (φ : PowerSeries F) :
     ModPForms.heckePS k p (expandV p φ) = φ + ((p : F) ^ (k - 1)) • expandV p (expandV p φ) := by
   ext n
-  simp only [ModPForms.heckePS, PowerSeries.coeff_mk, map_add, map_smul, smul_eq_mul]
+  simp only [ModPForms.heckePS, PowerSeries.coeff_mk, map_add, map_smul]
   rw [coeff_mul_expandV hp, coeff_expandV p (expandV p φ) n]
   split_ifs <;> ring
 
@@ -174,7 +179,7 @@ private theorem heckePS_mem_modPCusp (hk : 1 ≤ k) {φ : PowerSeries F} (hφ : 
     refine Submodule.subset_span ⟨heckeTLin k hp hpN f, b, fun n => ?_, ?_⟩
     · rw [qCoeff_heckeTLin', ModularForm.coeffHeckeT_apply, hf]
       by_cases hdiv : p ∣ n
-      · simp only [b, if_pos hdiv, hf, he, zpow_natCast]
+      · simp only [b, hf, he, zpow_natCast]
         push_cast
         ring
       · simp only [b, if_neg hdiv, add_zero]
@@ -255,7 +260,7 @@ private theorem finiteDimensional_modPCusp : FiniteDimensional F (ModPForms.modP
     exact_mod_cast h1
   have hφ : (PowerSeries.mk fun n => ((a n : ℤ) : F)) = ∑ g ∈ G, (c g : F) • red g := by
     ext n
-    simp only [PowerSeries.coeff_mk, map_sum, map_smul, smul_eq_mul, red, ha]
+    simp only [PowerSeries.coeff_mk, map_sum, map_smul, red, ha]
     push_cast
     rfl
   rw [hφ]

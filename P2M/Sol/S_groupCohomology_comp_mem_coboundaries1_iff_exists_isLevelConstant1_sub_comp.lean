@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Definitions.Def_GroupCohomology_ContinuousH1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_comp_mem_coboundaries1_iff_exists_isLevelConstant1_sub_comp
 
 set_option autoImplicit false
@@ -72,7 +78,7 @@ theorem solution {k G : Type u} [CommRing k] [Group G]
       show (d₁₂ A).hom a = 0
       have : φ.hom ∘ (d₁₂ A).hom a = 0 := by
         rw [← d₁₂_comp, ha', hb'_def, map_sub, d₁₂_cocycles₁, d₁₂_d₀₁, sub_zero]
-      funext p; apply hφ; rw [Pi.zero_apply, map_zero]; simpa using congrFun this p
+      funext p; apply hφ; rw [Pi.zero_apply, map_zero]; exact congrFun this p
     refine ⟨⟨a, ha_coc⟩, (lc_sub₁ hb (isLevelConstant₁_d₀₁ (hsm (Function.surjInv hψ m)))).comp (preimageFun φ),
       Function.surjInv hψ m, ?_⟩
     show (d₀₁ B).hom (Function.surjInv hψ m) = (b : G → B) - φ.hom ∘ a

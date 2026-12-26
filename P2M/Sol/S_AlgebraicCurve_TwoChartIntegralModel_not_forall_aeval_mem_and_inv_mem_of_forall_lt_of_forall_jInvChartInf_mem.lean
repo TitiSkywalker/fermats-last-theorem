@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_not_forall_aeval_mem_and_inv_mem_of_forall_lt_of_forall_jInvChartInf_mem
 
 set_option autoImplicit false
@@ -245,7 +251,7 @@ theorem solution
     obtain ⟨⟨q, hq⟩, hsq⟩ := isUnit_iff_exists_inv.mp hu
     have hsq' : s * q = 1 := by
       have := congrArg (fun z : ↥S₀ => (z : ResidueField ↥O)) hsq
-      simpa using this
+      exact this
     have hq' : q ∈ Algebra.adjoin R ({s} : Set (ResidueField ↥O)) := hq
     rw [Algebra.adjoin_singleton_eq_range_aeval] at hq'
     obtain ⟨Q, rfl⟩ := hq'
@@ -281,7 +287,7 @@ theorem solution
     intro hgbW
     obtain ⟨hsW', hsm⟩ := (ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal).mp hsW
     apply (mem_maximalIdeal _).mp hsm
-    exact isUnit_iff_exists_inv.mpr ⟨⟨gb, hgbW⟩, Subtype.ext (by simpa using hsg)⟩
+    exact isUnit_iff_exists_inv.mpr ⟨⟨gb, hgbW⟩, Subtype.ext (hsg)⟩
   have hρW : ∀ r : R, ρ r ∈ W := fun r => hSW (by
     show algebraMap R (ResidueField ↥O) r ∈ Algebra.adjoin R ({s} : Set (ResidueField ↥O))
     exact Subalgebra.algebraMap_mem _ r)

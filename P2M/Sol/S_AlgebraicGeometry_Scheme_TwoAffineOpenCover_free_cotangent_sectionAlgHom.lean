@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverSectional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverSectional
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_free_cotangent_sectionAlgHom
 
 set_option autoImplicit false
@@ -64,9 +70,8 @@ theorem free_tensor_kaehlerDifferential [IsLocalRing R] (e : A →ₐ[R] R)
     Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth 1
   let e' : At →+* R := IsLocalization.Away.lift t (g := e.toRingHom) hunit
   haveI : Nontrivial At := e'.domain_nontrivial
-  have hrank : Module.rank At Ω[At⁄R] = 1 := by
-    simpa using Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential (R := R) (S := At) 1
-  have hfin : Module.finrank At Ω[At⁄R] = 1 := Module.finrank_eq_of_rank_eq (by simpa using hrank)
+  have hrank : Module.rank At Ω[At⁄R] = 1 := Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential (R := R) (S := At) 1
+  have hfin : Module.finrank At Ω[At⁄R] = 1 := Module.finrank_eq_of_rank_eq (hrank)
   letI : Algebra At R := e'.toAlgebra
   haveI : IsScalarTower A At R :=
     IsScalarTower.of_algebraMap_eq' (IsLocalization.Away.lift_comp t hunit).symm

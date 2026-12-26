@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_ringAut_galois_sections_of_free_of_quotient
 
 set_option autoImplicit false
@@ -60,7 +66,7 @@ theorem solution
     have e' : π ⁻¹ᵁ V ≤ (𝟙 X) ⁻¹ᵁ (π ⁻¹ᵁ V) := le_of_eq (by simp)
     rw [keyX hmor (hle (1 : G)⁻¹) e']
     have hid : (homOfLE e').op = 𝟙 _ := Subsingleton.elim _ _
-    simp only [Scheme.Hom.appLE, hid]
+    simp only [Scheme.Hom.appLE]
     erw [CategoryTheory.Functor.map_id]
     simp
     rfl

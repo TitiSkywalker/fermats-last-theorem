@@ -1,22 +1,21 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_TwistedCommutant
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
-import Theorems.Thm_AutomorphicForm_exists_homeomorph_twistedCommutant_map_mul_scalar_forall_coe_eq_sum_map_tmul_of_linearIndependent
-import Theorems.Thm_AutomorphicForm_setLIntegral_twistedCentralizer_norm_det_mul_measure_pi_integers_eq_setLIntegral_lattice_mul_measure_preimage_of_isAddHaarMeasure
-import Theorems.Thm_AutomorphicForm_measure_setOf_algebraNorm_det_sum_map_tmul_eq_zero_eq_zero_of_isUnit
-import Theorems.Thm_MeasureTheory_Measure_measure_coe_eq_relIndex_mul_of_le_of_isAddLeftInvariant
-import Theorems.Thm_AutomorphicForm_isNormOf_scalar_tensorPlace_of_normString_eq_toTensorGL_centralScalar
-import Theorems.Thm_AutomorphicForm_isCompact_and_exists_isOpen_maximalOrder_twistedCommutant_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
-import Theorems.Thm_AutomorphicForm_zero_mem_and_one_mem_and_add_mem_and_neg_mem_and_mul_mem_and_smul_mem_maximalOrder_twistedCommutant_of_not_isSigmaConjugate_scalar
-import Theorems.Thm_AutomorphicForm_isUnit_of_mem_twistedCommutant_map_of_ne_zero_of_not_isSigmaConjugate_scalar_tensorPlace
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_TwistedCommutant
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Theorems.Thm_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
+public import Theorems.Thm_AutomorphicForm_exists_homeomorph_twistedCommutant_map_mul_scalar_forall_coe_eq_sum_map_tmul_of_linearIndependent
+public import Theorems.Thm_AutomorphicForm_setLIntegral_twistedCentralizer_norm_det_mul_measure_pi_integers_eq_setLIntegral_lattice_mul_measure_preimage_of_isAddHaarMeasure
+public import Theorems.Thm_MeasureTheory_Measure_measure_coe_eq_relIndex_mul_of_le_of_isAddLeftInvariant
+public import Theorems.Thm_AutomorphicForm_isNormOf_scalar_tensorPlace_of_normString_eq_toTensorGL_centralScalar
+public import Theorems.Thm_AutomorphicForm_isCompact_and_exists_isOpen_maximalOrder_twistedCommutant_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
+public import Theorems.Thm_AutomorphicForm_zero_mem_and_one_mem_and_add_mem_and_neg_mem_and_mul_mem_and_smul_mem_maximalOrder_twistedCommutant_of_not_isSigmaConjugate_scalar
+public import Theorems.Thm_AutomorphicForm_isUnit_of_mem_twistedCommutant_map_of_ne_zero_of_not_isSigmaConjugate_scalar_tensorPlace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_setLIntegral_lattice_norm_det_mul_relIndex_eq_setLIntegral_closure_det_mem_integers_mul_relIndex_of_not_isSigmaConjugate_scalar
@@ -175,8 +174,8 @@ theorem tensorPlace_scalar :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) (cv (v := v) c) : G) : M2) i j
   by_cases hij : i = j
   · subst hij
-    simp [Matrix.GeneralLinearGroup.scalar, cv]
-  · simp [Matrix.GeneralLinearGroup.scalar, cv, hij]
+    simp [cv]
+  · simp [Matrix.GeneralLinearGroup.scalar, hij]
 
 theorem δv_eq :
     δv (v := v) δ₀ c = Matrix.GeneralLinearGroup.map
@@ -201,7 +200,7 @@ theorem mat_eq_sum_smul (a : ι → F) : mat (v := v) b a = ∑ i, a i • B (v 
   unfold mat B
   refine Finset.sum_congr rfl fun i _ => ?_
   ext j k
-  simp only [Matrix.map_apply, Matrix.smul_apply, B]
+  simp only [Matrix.map_apply, Matrix.smul_apply]
   exact tmul_eq_smul_tmul_one (v := v) _ _
 
 def matLin : (ι → F) →ₗ[F] M2 where
@@ -451,7 +450,7 @@ theorem Gen_eq_Oloc
       X ≠ 0 → IsUnit X) :
     Gen (v := v) σ δ₀ = Oloc (v := v) σ δ₀ c := by
   ext X
-  simp only [Gen, Oloc, Set.mem_setOf_eq]
+  simp only [Gen, Set.mem_setOf_eq]
   constructor
   · rintro ⟨hXD, a, ha, hdet⟩
     refine ⟨(AutomorphicForm.mem_twistedCommutant_iff _ _).1 ((mem_Dv_iff (v := v) σ δ₀ c X).1 hXD), ?_⟩
@@ -616,7 +615,7 @@ theorem main
   have hPre : {a : ι → F | ∃ t : ↥(Tv (v := v) σ δ₀ c), (t : G) ∈ W ∧ ((t : G) : M2) = (∑ k, (b k).map fun l : L => l ⊗ₜ[K] a k)} =
       good (v := v) b ∩ (HM : Set (ι → F)) := by
     ext a
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, hWdef, hHMdef, AddSubgroup.coe_comap, Set.mem_preimage,
+    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, hWdef, AddSubgroup.coe_comap, Set.mem_preimage,
       matHom_apply]
     constructor
     · rintro ⟨t, htW, hta⟩

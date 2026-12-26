@@ -1,21 +1,23 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_exists_intermediateField_isGalois_card_torsion_eq_sq
-import Theorems.Thm_WeierstrassCurve_exists_inertia_equivariant_reduction_of_variableChange_eq_map
-import Theorems.Thm_AlgebraicCurve_Place_ord_restrictAlong_eq_natCard_algHom_of_isGalois
-import Theorems.Thm_AlgebraicCurve_Place_exists_of_isPrime_over_valuationSubring
-import Theorems.Thm_AlgebraicCurve_Place_deg_ne_zero_of_finiteDimensional_adjoin
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_WeierstrassCurve_finite_stabilizer_variableChange
-import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_eq_two_of_j_ne_zero_of_j_ne_1728
-import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_eq_two_of_j_ne_zero_of_char_two_or_three
-import Theorems.Thm_WeierstrassCurve_finite_stabilizer_and_natCard_le_of_j
-import Theorems.Thm_WeierstrassCurve_exists_isGalois_goodModel_inertia_faithful_of_two_ne_zero
-import Theorems.Thm_WeierstrassCurve_exists_isGalois_goodModel_inertia_faithful_of_three_ne_zero
-import Theorems.Thm_WeierstrassCurve_exists_isUnit_mul_pow_eight_eq_of_charTwo
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_exists_intermediateField_isGalois_card_torsion_eq_sq
+public import Theorems.Thm_WeierstrassCurve_exists_inertia_equivariant_reduction_of_variableChange_eq_map
+public import Theorems.Thm_AlgebraicCurve_Place_ord_restrictAlong_eq_natCard_algHom_of_isGalois
+public import Theorems.Thm_AlgebraicCurve_Place_exists_of_isPrime_over_valuationSubring
+public import Theorems.Thm_WeierstrassCurve_finite_stabilizer_variableChange
+public import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_eq_two_of_j_ne_zero_of_j_ne_1728
+public import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_eq_two_of_j_ne_zero_of_char_two_or_three
+public import Theorems.Thm_WeierstrassCurve_finite_stabilizer_and_natCard_le_of_j
+public import Theorems.Thm_WeierstrassCurve_exists_isGalois_goodModel_inertia_faithful_of_two_ne_zero
+public import Theorems.Thm_WeierstrassCurve_exists_isGalois_goodModel_inertia_faithful_of_three_ne_zero
+public import Theorems.Thm_WeierstrassCurve_exists_isUnit_mul_pow_eight_eq_of_charTwo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_equivariant_torsion_reduction_ofJ
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue
 attribute [-simp] WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero compl₂EDSAux_neg_two
@@ -127,12 +129,12 @@ variable {K' : Type*} [Field K'] (φ : K →+* K')
 
 lemma map_vcXInv (C : VariableChange K) (x : K) :
     φ (vcXInv C x) = vcXInv (C.map φ) (φ x) := by
-  simp only [vcXInv, VariableChange.map, Units.coe_map_inv, map_mul, map_pow, map_sub]
+  simp only [vcXInv, Units.coe_map_inv, map_mul, map_pow, map_sub]
   rfl
 
 lemma map_vcYInv (C : VariableChange K) (x y : K) :
     φ (vcYInv C x y) = vcYInv (C.map φ) (φ x) (φ y) := by
-  simp only [vcYInv, VariableChange.map, Units.coe_map_inv, map_mul, map_pow, map_sub]
+  simp only [vcYInv, Units.coe_map_inv, map_mul, map_pow, map_sub]
   rfl
 
 def negC (W : WeierstrassCurve K) : VariableChange K := ⟨-1, 0, -W.a₁, -W.a₃⟩
@@ -226,8 +228,7 @@ lemma toRatFuncAlgEquiv_mem_decompositionSubgroup_iff (σ : M ≃ₐ[K⟮tt K (M
     (A : ValuationSubring M) :
     toRatFuncAlgEquiv K σ ∈ A.decompositionSubgroup (RatFunc K) ↔
       σ ∈ A.decompositionSubgroup K⟮tt K (M := M)⟯ := by
-  simp only [ValuationSubring.decompositionSubgroup, MulAction.mem_stabilizer_iff, SetLike.ext_iff,
-    ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem]
+  simp only [ValuationSubring.decompositionSubgroup, MulAction.mem_stabilizer_iff, SetLike.ext_iff]
   exact Iff.rfl
 
 variable [IsAlgClosed K]
@@ -267,7 +268,7 @@ lemma exists_place_ord_pos [FiniteDimensional K⟮tt K (M := M)⟯ M] [IsGalois 
     let e := Polynomial.algEquivOfTranscendental K t htr
     have hge : e (Polynomial.X - Polynomial.C j₀) = g := by
       apply Subtype.ext
-      simp [e, g, Polynomial.algEquivOfTranscendental_apply]
+      simp [e, g]
     have : IsUnit (Polynomial.X - Polynomial.C j₀ : Polynomial K) := by
       rw [← hge] at hu
       exact (MulEquiv.isUnit_map e).mp hu
@@ -642,7 +643,7 @@ theorem main :
     fun P => rfl
   let gK : (Mi ≃ₐ[K⟮t⟯] Mi) → VariableChange K := fun σ => (g σ).map (algebraMap A K)
   have hgK : ∀ σ, gK σ = ((g σ).map (residue A)).map (resK W₀ hdeg).toRingHom := by
-    intro σ; simp only [gK, VariableChange.map_map]; rfl
+    intro σ; simp only [VariableChange.map_map]; rfl
   let ρ : (Mi ≃ₐ[K⟮t⟯] Mi) → VariableChange K := fun σ => γ₀ * gK σ * γ₀⁻¹
 
   have hD : ∀ σ : Mi ≃ₐ[K⟮t⟯] Mi, SemilinearAut.ofAlgAut (σ.restrictScalars K) • W₀ = W₀ →

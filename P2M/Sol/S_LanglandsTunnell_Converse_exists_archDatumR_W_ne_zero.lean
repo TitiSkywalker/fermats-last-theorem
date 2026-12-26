@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Theorems.Thm_LanglandsTunnell_Converse_exists_archDatumR_principal_W_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_archDatumR_principal_W_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_archDatumR_W_ne_zero
 attribute [-simp] LanglandsTunnell.ArchPlace.complexTestFun_zero_apply LanglandsTunnell.ArchPlace.norm_anglePhase LanglandsTunnell.ArchPlace.realTestFun_zero_apply
 
@@ -37,10 +42,10 @@ private theorem integrableOn_cpow_mul_exp_neg_mul {α w : ℂ} (hα : 0 < α.re)
       filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
       rw [Complex.norm_exp, one_mul, neg_zero, Real.rpow_zero, norm_one]
       apply Real.exp_le_one_iff.mpr
-      have : (-(α * (t : ℂ))).re = -(α.re * t) := by simp [Complex.mul_re]
+      have : (-(α * (t : ℂ))).re = -(α.re * t) := by simp
       rw [this, neg_nonpos]
       positivity
-  simpa [MellinConvergent, smul_eq_mul] using hconv
+  simpa [MellinConvergent] using hconv
 
 private def rateIntegral (w z : ℂ) : ℂ := ∫ t : ℝ in Ioi 0, (t : ℂ) ^ (w - 1) * Complex.exp (-(z * t))
 
@@ -91,7 +96,7 @@ private theorem hasDerivAt_rateIntegral {w : ℂ} (hw : 0 < w.re) {z₀ : ℂ} (
         ≤ t ^ (w.re - 1) * (Real.exp (-(δ * t)) * t) := by gcongr
       _ = t ^ (w.re - 1) * t * Real.exp (-(δ * t)) := by ring
   ·
-    have h := integrableOn_cpow_mul_exp_neg_mul (α := (δ : ℂ)) (w := w + 1) (by simpa using hδpos) hw1
+    have h := integrableOn_cpow_mul_exp_neg_mul (α := (δ : ℂ)) (w := w + 1) (hδpos) hw1
     simpa only [add_sub_cancel_right] using h.norm
   ·
     refine Eventually.of_forall fun t z _ => ?_
@@ -368,7 +373,7 @@ private theorem unip_mul_apply (x : ℝ) (g : M₂) :
   simp [unip, Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem det_unip_mul (x : ℝ) (g : M₂) : (unip x * g).det = g.det := by
-  rw [Matrix.det_mul]; simp [unip, Matrix.det_fin_two]
+  rw [Matrix.det_mul]; simp [unip]
 
 private theorem nsq_unip_mul (x : ℝ) (g : M₂) : nsq (unip x * g) = nsq g := by
   obtain ⟨-, -, h10, h11⟩ := unip_mul_apply x g
@@ -605,7 +610,7 @@ private theorem sgn_mul_det_pos {g : M₂} (h : g.det ≠ 0) : 0 < sgn g * g.det
   unfold sgn; split_ifs with hpos
   · simpa using hpos
   · have : g.det < 0 := lt_of_le_of_ne (not_lt.mp hpos) h
-    nlinarith
+    linarith
 
 private theorem sgn_mul_iy_pos {g : M₂} (h : g.det ≠ 0) : 0 < sgn g * iy g := by
   unfold iy; rw [mul_div_assoc'] ; exact div_pos (sgn_mul_det_pos h) (nsq_pos_of_det_ne_zero h)
@@ -636,7 +641,7 @@ private theorem diagOne_mul_apply (τ : ℝ) (g : M₂) :
   simp [diagOne, Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem det_diagOne_mul (τ : ℝ) (g : M₂) : (diagOne τ * g).det = τ * g.det := by
-  rw [Matrix.det_mul]; simp [diagOne, Matrix.det_fin_two]
+  rw [Matrix.det_mul]; simp [diagOne]
 
 private theorem nsq_diagOne_mul (τ : ℝ) (g : M₂) : nsq (diagOne τ * g) = nsq g := by
   obtain ⟨-, -, h10, h11⟩ := diagOne_mul_apply τ g
@@ -695,7 +700,7 @@ private theorem zetaIntegrand_eq_of_pos {g : M₂} (hg : g.det ≠ 0) (u : ℂ) 
     · rw [h1]; simp [sign_neg h2]
   set ρ : ℝ := sgn g * τ with hρ
   have hρpos : 0 < ρ := hτ
-  have hsg2 : sgn g * sgn g = 1 := by have := sgn_sq g; nlinarith [this]
+  have hsg2 : sgn g * sgn g = 1 := by have := sgn_sq g; linarith [this]
   have habsτ : |τ| = ρ := habsτ'
   have hτiy : τ * iy g = ρ * |iy g| := by
     rw [abs_iy hg, hρ]; ring_nf; rw [show sgn g ^ 2 = 1 from sgn_sq g]; ring
@@ -914,7 +919,7 @@ private theorem nsq_weyl_mul {g : M₂} (hg : g.det ≠ 0) : nsq (weyl * g) = ns
   obtain ⟨ha, hb⟩ := top_row_eq hg
   rw [weyl_mul_apply]
   unfold nsq qq
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
     Matrix.cons_val_fin_one]
 
   have hnsq : nsq g = g 1 0 ^ 2 + g 1 1 ^ 2 := rfl
@@ -954,8 +959,7 @@ private theorem kap_weyl_mul {g : M₂} (hg : g.det ≠ 0) :
   have hsq0 : (Real.sqrt (qq g) : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.mpr hq).ne'
   unfold kap
   rw [hsq, weyl_mul_apply]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
-    Matrix.cons_val_fin_one]
+  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val']
   rw [ha, hb]
   push_cast
   field_simp
@@ -1082,7 +1086,7 @@ private theorem centralSign_P : (discreteParam u₀ k₀ hk).centralSign = (k₀
 
 private theorem epsilonFactor_twist_P (u : ℂ) (a : ZMod 2) :
     ((discreteParam u₀ k₀ hk).twist u a).epsilonFactor = I ^ (k₀ + 1) := by
-  simp [discreteParam, RealArchParam.twist, RealArchParam.epsilonFactor]
+  simp [discreteParam, RealArchParam.twist]
 
 private theorem wvar_dual (u s : ℂ) : wvar u₀ k₀ (-(u + 2 * u₀)) (1 - s) = (k₀ : ℂ) + 1 - wvar u₀ k₀ u s := by
   unfold wvar shift; ring
@@ -1471,7 +1475,7 @@ private theorem asPi_W_eq_env_mul {m : X₄} (hm : m ∈ posSet) :
 
 private theorem diagOneMulCoords_apply₀ (y : ℝ) (k : Matrix (Fin 2) (Fin 2) ℝ) (j : Fin 2) :
     diagOneMulCoords y k 0 j = y * k 0 j := by
-  simp [diagOneMulCoords, diagOne, Matrix.vecMul, dotProduct, Fin.sum_univ_two]
+  simp [diagOneMulCoords, diagOne, Matrix.vecMul, dotProduct]
 
 private theorem diagOneMulCoords_apply₁ (y : ℝ) (k : Matrix (Fin 2) (Fin 2) ℝ) (j : Fin 2) :
     diagOneMulCoords y k 1 j = k 1 j := by
@@ -1484,13 +1488,13 @@ private theorem IsK.rows {k : Matrix (Fin 2) (Fin 2) ℝ} (hk : IsK k) :
   have h01 := congrFun (congrFun h 0) 1
   have h11 := congrFun (congrFun h 1) 1
   simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose] at h00 h01 h11
-  refine ⟨by nlinarith [h00], by nlinarith [h01], by nlinarith [h11]⟩
+  refine ⟨by linarith [h00], by linarith [h01], by linarith [h11]⟩
 
 private theorem IsK.entry_abs_le {k : Matrix (Fin 2) (Fin 2) ℝ} (hk : IsK k) (i j : Fin 2) : |k i j| ≤ 1 := by
   obtain ⟨h0, -, h1⟩ := IsK.rows hk
   have hsq : k i j ^ 2 ≤ 1 := by
     fin_cases i <;> fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
-      nlinarith [sq_nonneg (k 0 0), sq_nonneg (k 0 1), sq_nonneg (k 1 0), sq_nonneg (k 1 1)]
+      linarith [sq_nonneg (k 0 0), sq_nonneg (k 0 1), sq_nonneg (k 1 0), sq_nonneg (k 1 1)]
   exact (sq_le_one_iff_abs_le_one _).mp hsq
 
 private theorem tX_pt (y : ℝ) {k : Matrix (Fin 2) (Fin 2) ℝ} (hk : IsK k) : tX (diagOneMulCoords y k) = 1 := by
@@ -1548,10 +1552,10 @@ private theorem Ex.bound (p : Ex) : ∃ C : ℝ, 0 ≤ C ∧ ∃ n : ℕ, ∀ (y
     simp only [Ex.eval, Complex.norm_real, Real.norm_eq_abs, one_mul, pow_one]
     fin_cases i
     · simp only [Fin.zero_eta, diagOneMulCoords_apply₀, abs_mul]
-      have h0 : |k 0 j| ≤ 1 := by simpa using hkij
+      have h0 : |k 0 j| ≤ 1 := hkij
       nlinarith [abs_nonneg y, abs_nonneg (k 0 j), inv_nonneg.mpr (abs_nonneg y)]
     · simp only [Fin.mk_one, diagOneMulCoords_apply₁]
-      have h1 : |k 1 j| ≤ 1 := by simpa using hkij
+      have h1 : |k 1 j| ≤ 1 := hkij
       linarith
   | tinv =>
     exact ⟨1, zero_le_one, 0, fun y k _ hk => by simp [Ex.eval, tX_pt y hk]⟩
@@ -1749,7 +1753,7 @@ private theorem archDatumR_discreteMember_W_one_ne_zero (u₀ : ℂ) (k₀ : ℕ
   show W u₀ k₀ 1 ≠ 0
   have h1 : nsq (1 : Matrix (Fin 2) (Fin 2) ℝ) = 1 := by simp [nsq]
   have hiy : iy (1 : Matrix (Fin 2) (Fin 2) ℝ) = 1 := by simp [iy, h1]
-  have hix : ix (1 : Matrix (Fin 2) (Fin 2) ℝ) = 0 := by simp [ix, h1]
+  have hix : ix (1 : Matrix (Fin 2) (Fin 2) ℝ) = 0 := by simp [ix]
   have hkap : kap (1 : Matrix (Fin 2) (Fin 2) ℝ) = 1 := by simp [kap, h1]
   unfold W
   rw [if_pos (by simp), hix, hiy, hkap, h1]

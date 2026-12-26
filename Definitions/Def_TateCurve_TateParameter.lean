@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_TateCurve_QSeries
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_QSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -53,7 +59,7 @@ theorem nnnorm_Δ_sub_le (hq : ‖q‖₊ < 1) : ‖(curve q).Δ - q‖₊ ≤ �
 
 theorem nnnorm_Δ (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) : ‖(curve q).Δ‖₊ = ‖q‖₊ := by
   refine nnnorm_eq_of_nnnorm_sub_lt ((nnnorm_Δ_sub_le hq).trans_lt ?_)
-  have hq0' : 0 < ‖q‖₊ := by simpa [pos_iff_ne_zero] using hq0
+  have hq0' : 0 < ‖q‖₊ := by simpa using hq0
   calc ‖q‖₊ ^ 2 = ‖q‖₊ * ‖q‖₊ := pow_two ‖q‖₊
     _ < 1 * ‖q‖₊ := mul_lt_mul_of_pos_right hq hq0'
     _ = ‖q‖₊ := one_mul _

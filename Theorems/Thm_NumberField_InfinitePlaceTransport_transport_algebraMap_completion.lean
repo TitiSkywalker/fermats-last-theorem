@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_InfinitePlaceTransport
-import P2M.Util
-import P2M.Sol.S_NumberField_InfinitePlaceTransport_transport_algebraMap_completion
+module
+public import Mathlib
+public import Definitions.Def_NumberField_InfinitePlaceTransport
+public import P2M.Util
+public import P2M.Sol.S_NumberField_InfinitePlaceTransport_transport_algebraMap_completion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open scoped NumberField.LiesOver

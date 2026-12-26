@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemistableCovering_natCard_torsion_quotient_lap_mul_pow_le_pow_of_forall_exists_src_mem_iff
 
 set_option autoImplicit false
@@ -70,7 +76,7 @@ theorem deg_bd (y : Seg → ℤ) : deg (bd ends y) = 0 := by
   apply Finset.sum_eq_zero
   intro ε _
   rw [← Finset.mul_sum, Finset.sum_sub_distrib]
-  simp [Pi.single_apply, Finset.sum_ite_eq']
+  simp [Finset.sum_ite_eq']
 
 theorem range_bd_eq_ker_deg (hconn : ∀ u v : V, (Pi.single u 1 : V → ℤ) - Pi.single v 1 ∈ (bd ends).range) :
     (bd ends).range = (deg (V := V)).ker := by
@@ -86,7 +92,7 @@ theorem range_bd_eq_ker_deg (hconn : ∀ u v : V, (Pi.single u 1 : V → ℤ) - 
     · have : x = 0 := funext fun v => (IsEmpty.false v).elim
       rw [this]; exact zero_mem _
     · have h1 : x = ∑ v, x v • (Pi.single v 1 : V → ℤ) := by
-        ext u; simp [Finset.sum_apply, Pi.single_apply]
+        ext u; simp [Pi.single_apply]
       have h2 : x = ∑ v, x v • ((Pi.single v 1 : V → ℤ) - Pi.single v₀ 1) := by
         simp only [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, hx, zero_smul, sub_zero]
         exact h1
@@ -127,7 +133,7 @@ theorem sum_mul_bdQ (x : V → ℚ) (y : Seg → ℚ) :
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro ε _
-  simp only [mul_sub, sub_mul, Finset.sum_sub_distrib, mul_ite, mul_one, mul_zero]
+  simp only [mul_sub, sub_mul, Finset.sum_sub_distrib, mul_ite, mul_zero]
   rw [Finset.sum_ite_eq', Finset.sum_ite_eq']
   simp
 
@@ -172,7 +178,7 @@ theorem ker_lapQ_le (hconn : ∀ u v : V, (Pi.single u 1 : V → ℤ) - Pi.singl
       rw [sum_mul_bdQ]; simp [hzero]
     rw [← cast_bd ends y, hy] at h1
     simp only [Pi.sub_apply, Pi.single_apply, Int.cast_sub, Int.cast_ite, Int.cast_one, Int.cast_zero, mul_sub,
-      Finset.sum_sub_distrib, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true] at h1
+      Finset.sum_sub_distrib, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ] at h1
     exact sub_eq_zero.1 h1
   rw [Submodule.mem_span_singleton]
   exact ⟨x v₀, funext fun v => by simp [hconst v v₀]⟩
@@ -191,7 +197,7 @@ theorem range_lapQ_eq (hconn : ∀ u v : V, (Pi.single u 1 : V → ℤ) - Pi.sin
     intro c
     refine ⟨Pi.single v₀ c, ?_⟩
     rw [degQ_apply]
-    simp [Pi.single_apply]
+    simp
   have hker_deg : Module.finrank ℚ (LinearMap.ker (degQ (V := V))) + 1 = Fintype.card V := by
     have := LinearMap.finrank_range_add_finrank_ker (degQ (V := V))
     rw [hdeg_surj, finrank_top, Module.finrank_self, hV] at this
@@ -472,7 +478,7 @@ theorem finite_range_mk_comp_bd
   refine ⟨d, hd, Subtype.ext ?_⟩
   show d • ((QuotientAddGroup.mk' ((bd ends).comp (cobd ends)).range).comp (bd ends)) y = 0
   rw [AddMonoidHom.comp_apply, QuotientAddGroup.mk'_apply, ← QuotientAddGroup.mk_nsmul, QuotientAddGroup.eq_zero_iff]
-  simpa [natCast_zsmul] using hmem
+  simpa using hmem
 
 theorem card_torsion_mul_pow_le [Nonempty V]
     (hconn : ∀ u v : V, (Pi.single u 1 : V → ℤ) - Pi.single v 1 ∈ (bd ends).range) (N : ℕ) (hN : 0 < N) :
@@ -653,10 +659,10 @@ theorem subdiv_conn (hW : ∀ e, 0 < W e)
     rw [← neg_sub]; exact AddSubgroup.neg_mem _ this
 
 theorem card_SV : Fintype.card (SV n m W) = n + ∑ e, (W e - 1) := by
-  simp [Fintype.card_sum, Fintype.card_sigma, Fintype.card_fin]
+  simp [Fintype.card_sigma, Fintype.card_fin]
 
 theorem card_SSeg : Fintype.card (SSeg m W) = ∑ e, W e := by
-  simp [Fintype.card_sigma, Fintype.card_fin]
+  simp [Fintype.card_fin]
 
 theorem sum_W_eq (hW : ∀ e, 0 < W e) : ∑ e, W e = m + ∑ e, (W e - 1) := by
   calc ∑ e, W e = ∑ e, ((W e - 1) + 1) := Finset.sum_congr rfl (fun e _ => (Nat.sub_add_cancel (hW e)).symm)

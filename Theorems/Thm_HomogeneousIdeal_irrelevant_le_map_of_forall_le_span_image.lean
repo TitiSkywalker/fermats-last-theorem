@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_HomogeneousIdeal_irrelevant_le_map_of_forall_le_span_image
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_HomogeneousIdeal_irrelevant_le_map_of_forall_le_span_image
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,14 +1,20 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_lieZero_lieOne_map_eq_span_image
 
 set_option autoImplicit false
@@ -65,7 +71,7 @@ variable {B S : Type u} [CommRing B] [CommRing S]
 theorem linearPart_seriesMap (g : B →+* S) (φ : SpecialFormal.Series B) :
     MvFormalGroup.linearPart (φ.map g) = (MvFormalGroup.linearPart φ).map g := by
   ext i k
-  simp [MvFormalGroup.linearPart, SpecialFormal.Series.map, MvPowerSeries.coeff_map]
+  simp [MvFormalGroup.linearPart, SpecialFormal.Series.map]
 
 theorem lieAct_map_apply (g : B →+* S) (X : FormalODModule p B) (a : Zp2 p) (m : X.Lie) :
     (X.map g).lieAct a (fun i => g (m i)) = fun i => g (X.lieAct a m i) := by
@@ -94,7 +100,7 @@ theorem image_lieZero_subset : (gv g X) '' (X.lieZero j : Set X.Lie) ⊆ ((X.map
   rw [SetLike.mem_coe, mem_lieZero_iff] at hm ⊢
   intro a
   rw [lieAct_map_apply, hm a]
-  funext i; simp [Pi.smul_apply]
+  funext i; simp
 
 theorem image_lieOne_subset : (gv g X) '' (X.lieOne j : Set X.Lie) ⊆ ((X.map g).lieOne (g.comp j) : Set _) := by
   rintro _ ⟨m, hm, rfl⟩
@@ -137,7 +143,7 @@ theorem span_sup_span_eq_top (hc : IsCompl (X.lieZero j) (X.lieOne j)) :
       funext k
       simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
       rw [Fin.sum_univ_two]
-      fin_cases k <;> simp [gv, Pi.single_apply]
+      fin_cases k <;> simp [gv]
     rw [this]
     exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
   intro v _

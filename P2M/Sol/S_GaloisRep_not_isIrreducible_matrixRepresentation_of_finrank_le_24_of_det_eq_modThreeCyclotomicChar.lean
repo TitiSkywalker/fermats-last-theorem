@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_Deformations_MatrixRepresentation
-import Definitions.Def_GaloisRep_ModThreeCyclotomic
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Theorems.Thm_Matrix_GeneralLinearGroup_card_subgroup_dvd_sixteen_of_forall_det_of_card_le_fin_two_zmod_three
-import Theorems.Thm_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Definitions.Def_GaloisRep_ModThreeCyclotomic
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Theorems.Thm_Matrix_GeneralLinearGroup_card_subgroup_dvd_sixteen_of_forall_det_of_card_le_fin_two_zmod_three
+public import Theorems.Thm_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_not_isIrreducible_matrixRepresentation_of_finrank_le_24_of_det_eq_modThreeCyclotomicChar
 
 set_option autoImplicit false
@@ -160,7 +165,7 @@ theorem gapsw6_w4_card_range_eq_finrank_of_fixingSubgroup_eq_ker
       intro x hx
       have hc := hpoint τ ⟨x, hx⟩
       rw [h] at hc
-      simpa using hc.symm
+      exact hc.symm
     · intro h
       rw [IntermediateField.mem_fixingSubgroup_iff] at h
       refine AlgEquiv.ext fun x => ?_
@@ -169,8 +174,8 @@ theorem gapsw6_w4_card_range_eq_finrank_of_fixingSubgroup_eq_ker
       have hfixx : τ (algebraMap F (AlgebraicClosure ℚ) x) =
           algebraMap F (AlgebraicClosure ℚ) x := by
         have hxF : (algebraMap F (AlgebraicClosure ℚ) x) ∈ F := by
-          simp [IntermediateField.algebraMap_apply]
-        simpa [IntermediateField.algebraMap_apply] using h _ hxF
+          simp
+        simpa using h _ hxF
       rw [hfixx]
       simp
 
@@ -214,12 +219,12 @@ theorem gapsw7_x2_subgroup_card_two_dichotomy {G : Type*} [Group G] (H : Subgrou
     exact hb (mul_left_cancel h3)
   refine ⟨(b : G), b.property, ?_, ?_, ?_⟩
   · intro h1
-    exact hb (Subtype.ext (by simpa using h1))
-  · simpa using congrArg Subtype.val hbb
+    exact hb (Subtype.ext (h1))
+  · exact congrArg Subtype.val hbb
   · intro h hh
     by_cases h1 : (⟨h, hh⟩ : ↥H) = 1
     · left
-      simpa using congrArg Subtype.val h1
+      exact congrArg Subtype.val h1
     · right
       exact congrArg Subtype.val (huniq _ h1)
 
@@ -229,8 +234,7 @@ theorem gapsw7_x2_card_two_common_eigenline (H : Subgroup (GL (Fin 2) (ZMod 3)))
       Matrix.mulVec (h : Matrix (Fin 2) (Fin 2) (ZMod 3)) v = c • v := by
   obtain ⟨g, hgH, hgne, hgg, hdich⟩ := gapsw7_x2_subgroup_card_two_dichotomy H hcard
   have hMM : (g : Matrix (Fin 2) (Fin 2) (ZMod 3)) *
-      (g : Matrix (Fin 2) (Fin 2) (ZMod 3)) = 1 := by
-    simpa using congrArg Units.val hgg
+      (g : Matrix (Fin 2) (Fin 2) (ZMod 3)) = 1 := congrArg Units.val hgg
   by_cases hfix : ∀ w : Fin 2 → ZMod 3,
       Matrix.mulVec (g : Matrix (Fin 2) (Fin 2) (ZMod 3)) w = w
   · refine ⟨fun _ => 1, ?_, ?_⟩
@@ -292,7 +296,7 @@ theorem solution
     intro heq
     have hdeq : Matrix.GeneralLinearGroup.det h₁ = Matrix.GeneralLinearGroup.det h₂ := by
       have h := congrArg (fun x : ↥ρ.range => Matrix.GeneralLinearGroup.det x.1) heq
-      simpa using h
+      exact h
     rw [hd₁, hd₂] at hdeq
     exact (by decide : ¬ ((1 : (ZMod 3)ˣ) = -1)) hdeq
   haveI : Finite ↥ρ.range :=

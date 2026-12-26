@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Mathlib.Analysis.Calculus.ContDiff.Defs
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

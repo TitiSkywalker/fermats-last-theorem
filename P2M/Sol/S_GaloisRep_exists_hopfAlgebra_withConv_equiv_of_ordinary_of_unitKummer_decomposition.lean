@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_padicInt_withConv_equiv_of_multiplicative_by_unramified_of_unitKummer
-import Theorems.Thm_HopfAlgebra_exists_withConv_equiv_padic_of_withConv_equiv_algebraicClosure
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_withConv_equiv_of_isOpen_stabilizer
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_ratLocalizedAt_of_padicInt_of_withConv_equiv
-import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
-import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_padicInt_withConv_equiv_of_multiplicative_by_unramified_of_unitKummer
+public import Theorems.Thm_HopfAlgebra_exists_withConv_equiv_padic_of_withConv_equiv_algebraicClosure
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_withConv_equiv_of_isOpen_stabilizer
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_ratLocalizedAt_of_padicInt_of_withConv_equiv
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
+public import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_hopfAlgebra_withConv_equiv_of_ordinary_of_unitKummer_decomposition
 attribute [-instance] instIsScalarTowerTensorProduct_definitions
 attribute [-simp] closureCounit_apply genericFibreAlgHom_tmul tensorInclusion_closureComul coe_closureAntipode_apply tensorToGenericFibre_tmul tensorInclusion_tmul mem_flatClosure_iff
@@ -104,20 +108,20 @@ theorem mem_inertiaSubgroupIn_smul_iff (g σ : L ≃ₐ[K] L) (A : ValuationSubr
       MulAction.stabilizer_smul_eq_stabilizer_map_conj, Subgroup.mem_map]
     constructor
     · rintro ⟨t, ht, rfl⟩
-      simpa [MulAut.conj_apply, mul_assoc] using ht
+      simpa [mul_assoc] using ht
     · intro h
-      exact ⟨g⁻¹ * σ * g, h, by simp [MulAut.conj_apply, mul_assoc]⟩
+      exact ⟨g⁻¹ * σ * g, h, by simp [mul_assoc]⟩
   refine and_congr hD ⟨fun h b => ?_, fun h a => ?_⟩
   · have hb : g (b : L) ∈ g • A := ValuationSubring.smul_mem_pointwise_smul g (b : L) A b.2
     have h1 := h ⟨g (b : L), hb⟩
     rw [mem_nonunits_smul_iff] at h1
-    simpa [AlgEquiv.mul_apply, AlgEquiv.aut_inv] using h1
+    simpa [AlgEquiv.aut_inv] using h1
   · have ha : g.symm (a : L) ∈ A := by
       have := a.2
       rwa [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem] at this
     have h1 := h ⟨g.symm (a : L), ha⟩
     rw [mem_nonunits_smul_iff, map_sub]
-    simpa [AlgEquiv.mul_apply, AlgEquiv.aut_inv] using h1
+    simpa [AlgEquiv.aut_inv] using h1
 
 theorem mem_decompositionSubgroup_smul_iff (g σ : L ≃ₐ[K] L) (A : ValuationSubring L) :
     σ ∈ (g • A).decompositionSubgroup K ↔ g⁻¹ * σ * g ∈ A.decompositionSubgroup K := by
@@ -125,9 +129,9 @@ theorem mem_decompositionSubgroup_smul_iff (g σ : L ≃ₐ[K] L) (A : Valuation
     MulAction.stabilizer_smul_eq_stabilizer_map_conj, Subgroup.mem_map]
   constructor
   · rintro ⟨t, ht, rfl⟩
-    simpa [MulAut.conj_apply, mul_assoc] using ht
+    simpa [mul_assoc] using ht
   · intro h
-    exact ⟨g⁻¹ * σ * g, h, by simp [MulAut.conj_apply, mul_assoc]⟩
+    exact ⟨g⁻¹ * σ * g, h, by simp [mul_assoc]⟩
 
 theorem valuation_eq_one_iff (A : ValuationSubring L) (x : L) :
     A.valuation x = 1 ↔ x ∈ A ∧ x ∉ A.nonunits := by

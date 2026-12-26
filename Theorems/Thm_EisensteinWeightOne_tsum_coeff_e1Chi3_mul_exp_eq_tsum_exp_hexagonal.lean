@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import P2M.Util
-import P2M.Sol.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_EisensteinChiNegThree
+public import P2M.Util
+public import P2M.Sol.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Theorems.Thm_AlgebraicGeometry_prodKerGraph_comap_mapOnProdOver
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
+public import Theorems.Thm_AlgebraicGeometry_prodKerGraph_comap_mapOnProdOver
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_RelativeGroupLaw_basisDivisorOver_comap_mapOnProdOver
 
 set_option autoImplicit false

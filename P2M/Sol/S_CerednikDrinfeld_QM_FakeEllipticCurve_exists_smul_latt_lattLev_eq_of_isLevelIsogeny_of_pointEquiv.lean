@@ -1,10 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_smul_latt_lattLev_eq_of_isLevelIsogeny_of_pointEquiv
 
 set_option autoImplicit false
@@ -26,8 +31,7 @@ theorem eq_zero_of_forall_smul_mem_span (b₀ : Module.Basis (Fin 4) ℝ (Fin 2 
   rw [smul_smul, mul_inv_cancel₀ hμ, one_smul] at hmem
   rw [Module.Basis.mem_span_iff_repr_mem ℤ b₀] at hmem
   obtain ⟨n, hn⟩ := hmem 0
-  simp only [map_smul, Module.Basis.repr_self, Finsupp.smul_single, smul_eq_mul, mul_one,
-    Finsupp.single_eq_same, eq_intCast] at hn
+  simp only [map_smul, Module.Basis.repr_self, Finsupp.smul_single, smul_eq_mul, Finsupp.single_eq_same, eq_intCast] at hn
 
   have h2 : (2 : ℝ) * n = 1 := by rw [hn]; norm_num
   have h2' : (2 : ℤ) * n = 1 := by exact_mod_cast h2
@@ -95,7 +99,7 @@ theorem mapPt_mapPt {A A' A'' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of ℂ)
     {f'' : A'' ⟶ Spec (CommRingCat.of ℂ)} (φ : A ⟶ A') (hφ : φ ≫ f' = f) (ψ : A' ⟶ A'') (hψ : ψ ≫ f'' = f')
     {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of ℂ)} (P : SchemeHomOver t f) :
     mapPt ψ hψ (mapPt φ hφ P) = mapPt (φ ≫ ψ) (by rw [Category.assoc, hψ, hφ]) P :=
-  Subtype.ext (by simp [mapPt])
+  Subtype.ext (by simp)
 
 theorem mapPt_congr {A A' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of ℂ)} {f' : A' ⟶ Spec (CommRingCat.of ℂ)}
     {φ φ' : A ⟶ A'} (h : φ = φ') (hφ : φ ≫ f' = f) (hφ' : φ' ≫ f' = f)

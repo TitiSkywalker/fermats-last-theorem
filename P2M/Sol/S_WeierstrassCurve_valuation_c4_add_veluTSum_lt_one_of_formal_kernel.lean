@@ -1,16 +1,21 @@
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_VeluQuotientMap
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Theorems.Thm_WeierstrassCurve_torsion_integral_of_not_dvd
-import Theorems.Thm_WeierstrassCurve_addX_self_sub_mul_sq_of_criticalCentre
-import Theorems.Thm_WeierstrassCurve_addX_sub_mul_addX_neg_sub_mul_sq_of_criticalCentre
-import Theorems.Thm_cyclotomic_velu_powerSums
-import Theorems.Thm_WeierstrassCurve_exists_criticalCentre_of_multiplicativeReduction
-import Theorems.Thm_WeierstrassCurve_valuation_discriminant_eq_of_criticalCentre
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_ZeroComponentAt
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import Theorems.Thm_WeierstrassCurve_torsion_integral_of_not_dvd
+public import Theorems.Thm_WeierstrassCurve_addX_self_sub_mul_sq_of_criticalCentre
+public import Theorems.Thm_WeierstrassCurve_addX_sub_mul_addX_neg_sub_mul_sq_of_criticalCentre
+public import Theorems.Thm_cyclotomic_velu_powerSums
+public import Theorems.Thm_WeierstrassCurve_exists_criticalCentre_of_multiplicativeReduction
+public import Theorems.Thm_WeierstrassCurve_valuation_discriminant_eq_of_criticalCentre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_valuation_c4_add_veluTSum_lt_one_of_formal_kernel
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -35,7 +40,7 @@ private lemma valuation_intCast_eq_one_of_not_dvd {q : ℕ} (hq : q.Prime)
     A.valuation ((n : ℤ) : AlgebraicClosure ℚ) = 1 := by
   have hqK : ((q : ℕ) : AlgebraicClosure ℚ) ∈ A.nonunits := hA
   have hqmem : ((q : ℕ) : A) ∈ IsLocalRing.maximalIdeal A :=
-    A.coe_mem_nonunits_iff.mp (by simpa using hqK)
+    A.coe_mem_nonunits_iff.mp (hqK)
   have hunit : IsUnit ((n : ℤ) : A) := by
     by_contra hunit
     have hmem : ((n : ℤ) : A) ∈ IsLocalRing.maximalIdeal A := by
@@ -47,7 +52,7 @@ private lemma valuation_intCast_eq_one_of_not_dvd {q : ℕ} (hq : q.Prime)
       rw [← hh]
       exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ hqmem) (Ideal.mul_mem_left _ _ hmem)
     exact (IsLocalRing.maximalIdeal.isMaximal A).ne_top ((Ideal.eq_top_iff_one _).mpr h1)
-  simpa using (A.valuation_eq_one_iff _).mp hunit
+  exact (A.valuation_eq_one_iff _).mp hunit
 
 end QUnit
 
@@ -146,7 +151,7 @@ private lemma prod_one_sub_nthRoots_eq (p : ℕ) (hp : p.Prime) {ζ : AlgebraicC
       = ∏ η ∈ (nthRootsFinset p (1 : AlgebraicClosure ℚ)).erase 1, (X - C η) :=
     mul_left_cancel₀ (X_sub_C_ne_zero 1) (hgeom.symm.trans hsplit)
   have heval := congrArg (Polynomial.eval (1 : AlgebraicClosure ℚ)) hcancel
-  simpa [Polynomial.eval_prod, Polynomial.eval_finsetSum] using heval.symm
+  simpa [Polynomial.eval_prod] using heval.symm
 
 private lemma exists_primitiveRoot_valuation_close {p : ℕ} (hp : p.Prime)
     {w : AlgebraicClosure ℚ}
@@ -546,7 +551,7 @@ private lemma coords_inj_on_Icc {Q : W'.toAffine.Point} {p n : ℕ}
       cases hk'Q : k' • Q with
       | zero => exact absurd hk'Q hk'ne
       | some xk' yk' hk'non =>
-        simp only [hkQ, hk'Q, Affine.Point.coordsOrZero_some, Prod.mk.injEq] at hcoords
+        simp only [hkQ, hk'Q, Prod.mk.injEq] at hcoords
         obtain ⟨rfl, rfl⟩ := hcoords
         rfl
   have hz : (p : ℤ) ∣ ((k : ℤ) - k') := by
@@ -1101,7 +1106,7 @@ private theorem fc4n_formal_orbit {p : ℕ} (hp3 : 3 ≤ p) (X : ℕ → F) {β 
     rw [map_div₀, div_lt_one₀ (lt_of_le_of_lt zero_le' hX1), hβ]; exact hX1
   have h2 : v (2 : F) = 1 := by
     have := hv 2 (by norm_num) (by omega)
-    simpa using this
+    exact this
   have hw0 : w ≠ 0 := fc4n_w_ne_zero hw
   have hvw : v w = 1 := fc4n_v_w v hw hvY1 h2
   have ht1 : v (w - 1) < 1 := fc4n_v_sub_one_lt v hw hvw hvY1
@@ -1276,7 +1281,7 @@ theorem solution
       have hd' : q ∣ j := Int.natCast_dvd_natCast.mp hd
       exact absurd (Nat.le_of_dvd (by omega) hd') (by omega)
     have := FormalC4Aux.valuation_intCast_eq_one_of_not_dvd A hq hA hnd
-    simpa using this
+    exact this
 
   obtain ⟨w, hw⟩ := FormalC4Aux.fc4n_exists_cheb_root (two_ne_zero) (β / (xc 1 - x₀))
 

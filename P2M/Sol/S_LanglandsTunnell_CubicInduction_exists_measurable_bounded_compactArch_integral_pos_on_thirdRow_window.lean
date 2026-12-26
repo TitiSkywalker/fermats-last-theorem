@@ -1,14 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
-import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_measurable_bounded_compactArch_integral_pos_on_thirdRow_window
 
 set_option autoImplicit false
@@ -85,7 +85,7 @@ theorem thirdRow_fin (a : Fin 3 → ℝ) (ha : ∀ i, 0 < a i) (k : G3) (j : Fin
   have hE : ∀ i l : Fin 3, AdelicLevel.adeleFin (𝓞 ℚ) ℚ (((E (toGL _ (det_diag_ne_zero a ha)) : G3) : Matrix (Fin 3) (Fin 3) A) i l)
       = (1 : Matrix (Fin 3) (Fin 3) Af) i l := fun i l => rfl
   rw [hE, hE, hE]
-  simp [Matrix.one_apply_ne]
+  simp
 
 end LanglandsTunnell.CubicInduction.PhiChoiceAux
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_measurable_bounded_compactArch_integral_pos_on_thirdRow_window.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_exists_measurable_bounded_compactArch_integral_pos_on_thirdRow_window.LanglandsTunnell.CubicInduction P2MW.S_LanglandsTunnell_CubicInduction_exists_measurable_bounded_compactArch_integral_pos_on_thirdRow_window.LanglandsTunnell.CubicInduction.PhiChoiceAux"
@@ -127,7 +127,7 @@ theorem solution
   set R₀ : ℝ := max 0 (max (R 0) (max (R 1) (R 2))) with hR₀_def
   have hR₀ : 0 ≤ R₀ := le_max_left _ _
   have hRle : ∀ j : Fin 3, R j ≤ R₀ := by
-    intro j; fin_cases j <;> simp [hR₀_def, le_max_left, le_max_right]
+    intro j; fin_cases j <;> simp [hR₀_def, le_max_right]
   have harch : ∀ (j : Fin 3), ∀ r ∈ Set.Icc b₀⁻¹ b₀, ∀ k ∈ B,
       ‖(ofReal r * AdelicLevel.adeleArch (𝓞 ℚ) ℚ ((((k : G3) : Matrix (Fin 3) (Fin 3) A) 2 j))) Rat.infinitePlace‖ ≤ R₀ :=
     fun j r hr k hk => (hR j (r, k) ⟨hr, hk⟩).trans (hRle j)

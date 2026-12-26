@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
 
-import Theorems.Thm_Submodule_eventually_finiteAdeleEvalAt_mem_localBox
-import P2M.Util
+public import Theorems.Thm_Submodule_eventually_finiteAdeleEvalAt_mem_localBox
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_exists_finset_forall_not_mem_localBox_eq
 
 set_option autoImplicit false

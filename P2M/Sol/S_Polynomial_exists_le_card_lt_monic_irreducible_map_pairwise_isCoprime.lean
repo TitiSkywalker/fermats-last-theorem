@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_le_card_lt_monic_irreducible_map_pairwise_isCoprime
 
 set_option autoImplicit false
@@ -135,7 +141,7 @@ theorem exists_mul_pow_lt_two_pow (k C N₀ : ℕ) : ∃ D : ℕ, N₀ ≤ D ∧
   have hmk : (0 : ℝ) ≤ (m : ℝ) ^ k := by positivity
   have h' : ((C * m ^ k : ℕ) : ℝ) < ((2 ^ m : ℕ) : ℝ) := by
     push_cast
-    calc (C : ℝ) * (m : ℝ) ^ k ≤ (m : ℝ) ^ k * (C + 1) := by nlinarith [hmk]
+    calc (C : ℝ) * (m : ℝ) ^ k ≤ (m : ℝ) ^ k * (C + 1) := by linarith [hmk]
       _ < 2 ^ m := h
   exact_mod_cast h'
 
@@ -179,7 +185,7 @@ theorem solution
       have hD1 : 1 ≤ D ^ n₀ := Nat.one_le_pow _ _ (by omega)
       have e1 : D * B₀ * 1 ≤ D * B₀ * D ^ n₀ := Nat.mul_le_mul_left _ hD1
       have e2 : D * 1 ≤ D * D ^ n₀ := Nat.mul_le_mul_left _ hD1
-      nlinarith [e1, e2]
+      linarith [e1, e2]
 
     nlinarith [hcount, hhalf, h2D, hpoly, hDlt]
 

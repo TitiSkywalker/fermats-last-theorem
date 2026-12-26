@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_Residual
-import Mathlib.RepresentationTheory.Irreducible
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Residual
+public import Mathlib.RepresentationTheory.Irreducible
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_isIrreducible_iff_representationIsIrreducible
 
 theorem solution {k : Type} [Field k] (ρ : ResidualGaloisRep k) :

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemistableCovering_exists_pow_mul_single_eq_sum_smul_lap_of_modEq
 
 set_option autoImplicit false
@@ -22,19 +28,19 @@ theorem potential_apply {V E : Type*} [Fintype V] [DecidableEq V] [Fintype E]
       else 0 := by
     intro u
     split_ifs with h
-    · subst h; simp [Pi.sub_apply]
+    · subst h; simp
     · simp
   have h2 : ∀ u, φ u * ((if (ends ε).2 = u then (Pi.single u 1 : V → ℤ) - (Pi.single (ends ε).1 1 : V → ℤ) else 0) v) =
       if (ends ε).2 = u then φ (ends ε).2 * ((Pi.single (ends ε).2 1 : V → ℤ) v - (Pi.single (ends ε).1 1 : V → ℤ) v)
       else 0 := by
     intro u
     split_ifs with h
-    · subst h; simp [Pi.sub_apply]
+    · subst h; simp
     · simp
   simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib, h1, h2, Finset.sum_ite_eq, Finset.mem_univ, if_true]
 
   by_cases ha : (ends ε).1 = v <;> by_cases hb : (ends ε).2 = v <;>
-    simp [Pi.single_apply, ha, hb, eq_comm] <;> (try subst ha) <;> (try subst hb) <;> simp_all <;> ring
+    simp [ha, hb, eq_comm] <;> (try subst ha) <;> (try subst hb) <;> simp_all <;> ring
 
 end KummerLevelComb
 
@@ -145,7 +151,7 @@ theorem solution
     simp only [pos] at h
     split_ifs at h with h0 hw
     · have := hinj e _ _ h
-      simp only [Fin.val_mk] at this
+      simp only at this
       omega
   have hpos_ne : ∀ (e e' : Fin m) (d : Fin ((ℓ ^ K * w e) - 1)) (p : ℕ), e' ≠ e → pos e' p ≠ Sum.inr ⟨e, d⟩ := by
     intro e e' d p hne h
@@ -182,7 +188,7 @@ theorem solution
           · rw [if_neg hj, if_neg]
             intro h
             have := hpos_eq e d ((j : ℕ) + 1) (by omega) h
-            exact hj (Fin.ext (by simp only [Fin.val_mk]; omega))
+            exact hj (Fin.ext (by simp only; omega))
       rw [Finset.sum_congr rfl fun j _ => key j, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.sum_ite_eq']
       simp only [Finset.mem_univ, if_true]
       ring
@@ -246,7 +252,7 @@ theorem solution
       · rw [mul_one]
       · exfalso
         have := hinj e _ _ h1
-        simp only [Fin.val_mk] at this
+        simp only at this
         rw [← hpdef] at this; omega
       · exfalso
         have hdfin : d = ⟨ℓ ^ (K - k) - 1, by rw [← hpdef]; have := hplt e; omega⟩ :=

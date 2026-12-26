@@ -1,12 +1,12 @@
-import Definitions.Def_FullLevelTate_IsoHom
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_FrobeniusDensity_exists_isFrobeniusAt_conj_mem_of_le_ker
-import Theorems.Thm_BostonLenstraRibet_exists_embedding_of_irreducible_of_odd
-import P2M.Util
+module
+public import Definitions.Def_FullLevelTate_IsoHom
+public import Theorems.Thm_FrobeniusDensity_exists_isFrobeniusAt_conj_mem_of_le_ker
+public import Theorems.Thm_BostonLenstraRibet_exists_embedding_of_irreducible_of_odd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FullLevelTate_Datum_exists_injective_equivariant_of_eigenIsoHom_ne_bot
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -127,8 +127,7 @@ end FLTateC1a
 
 private theorem c1b_map_mem_smul_top {R M N : Type} [CommRing R] [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] (I : Ideal R) (g : M →ₗ[R] N) {x : M}
-    (hx : x ∈ I • (⊤ : Submodule R M)) : g x ∈ I • (⊤ : Submodule R N) := by
-  exact Submodule.smul_top_le_comap_smul_top I g hx
+    (hx : x ∈ I • (⊤ : Submodule R M)) : g x ∈ I • (⊤ : Submodule R N) := Submodule.smul_top_le_comap_smul_top I g hx
 
 private theorem c1b_end_mem_smul_top {R M : Type} [CommRing R] [AddCommGroup M] [Module R M]
     [Module.Free R M] [Module.Finite R M] (I : Ideal R) (X : Module.End R M)
@@ -208,10 +207,8 @@ private theorem c1b_rel_sub_mem {R V : Type} [CommRing R] [AddCommGroup V] [Modu
     h * y * (h * y) - tr' • (h * y) + d' • (1 : Module.End R V) - (y * y - tr • y + d • (1 : Module.End R V))
       ∈ I • (⊤ : Submodule R (Module.End R V)) := by
   set J := I • (⊤ : Submodule R (Module.End R V)) with hJ
-  have mulL : ∀ (a : Module.End R V) {X : Module.End R V}, X ∈ J → a * X ∈ J := fun a X hX => by
-    simpa using c1b_map_mem_smul_top I (LinearMap.mulLeft R a) hX
-  have mulR : ∀ (a : Module.End R V) {X : Module.End R V}, X ∈ J → X * a ∈ J := fun a X hX => by
-    simpa using c1b_map_mem_smul_top I (LinearMap.mulRight R a) hX
+  have mulL : ∀ (a : Module.End R V) {X : Module.End R V}, X ∈ J → a * X ∈ J := fun a X hX => c1b_map_mem_smul_top I (LinearMap.mulLeft R a) hX
+  have mulR : ∀ (a : Module.End R V) {X : Module.End R V}, X ∈ J → X * a ∈ J := fun a X hX => c1b_map_mem_smul_top I (LinearMap.mulRight R a) hX
   have smulI : ∀ r : R, r ∈ I → ∀ X : Module.End R V, r • X ∈ J := fun r hr X =>
     Submodule.smul_mem_smul hr Submodule.mem_top
   have hδy : (h - 1) * y ∈ J := mulR y hh
@@ -259,7 +256,7 @@ private theorem c1b_of_not_mem_excluded {q M' : ℕ} [NeZero M'] {S : Finset ℕ
     ℓ ≠ q ∧ ¬ ℓ ∣ M' ∧ ℓ ∉ (↑S : Set ℕ) ∧ (ℓ : O') ∉ IsLocalRing.maximalIdeal O' := by
   simp only [Finset.mem_union, Finset.mem_singleton, not_or] at h
   obtain ⟨hS, hq, hM', hchar⟩ := h
-  exact ⟨hq, fun hd => hM' (Nat.mem_primeFactors.mpr ⟨hℓ, hd, NeZero.ne M'⟩), by simpa using hS,
+  exact ⟨hq, fun hd => hM' (Nat.mem_primeFactors.mpr ⟨hℓ, hd, NeZero.ne M'⟩), hS,
     c1b_natCast_not_mem_maximalIdeal O' ℓ hℓ fun h' => hchar h'.symm⟩
 
 private theorem c1b_core (O' : Type) [CommRing O'] [IsLocalRing O'] [IsNoetherianRing O']
@@ -441,7 +438,7 @@ private theorem c1_blr_dock
   have hmul : ∀ (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x : K ⊗[O'] ρ.V),
       b.equivFun ((ρ.ρ σ).baseChange K x) = (ρM σ).mulVec (b.equivFun x) := by
     intro σ x
-    simp only [ρM, Module.Basis.equivFun_apply]
+    simp only [Module.Basis.equivFun_apply]
     rw [LinearMap.toMatrix_mulVec_repr]
   have hCH' : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ,
       D.eigenIsoHomGal K χ hk σ * D.eigenIsoHomGal K χ hk σ - (ρM σ).trace • D.eigenIsoHomGal K χ hk σ
@@ -451,11 +448,11 @@ private theorem c1_blr_dock
     refine LinearMap.ext fun f => Subtype.ext (Subtype.ext ?_)
     have h := hCH σ f
     simp only [LinearMap.baseChange_add, LinearMap.baseChange_sub, LinearMap.baseChange_mul,
-      LinearMap.baseChange_smul, LinearMap.baseChange_one, LinearMap.add_comp, LinearMap.sub_comp,
+      LinearMap.baseChange_smul, LinearMap.baseChange_one, LinearMap.sub_comp,
       LinearMap.smul_comp] at h
-    simp only [Module.End.mul_eq_comp, Module.End.one_eq_id, LinearMap.id_comp, LinearMap.comp_assoc] at h
+    simp only [Module.End.one_eq_id, LinearMap.id_comp, LinearMap.comp_assoc] at h
     rw [← algebraMap_smul K (LinearMap.trace O' ρ.V (ρ.ρ σ)), ← algebraMap_smul K (LinearMap.det (ρ.ρ σ))] at h
-    simp only [LinearMap.add_apply, LinearMap.smul_apply, Module.End.mul_apply, Module.End.one_apply,
+    simp only [LinearMap.smul_apply, Module.End.mul_apply, Module.End.one_apply,
       LinearMap.zero_apply, Submodule.coe_add, Submodule.coe_smul, Submodule.coe_zero,
       FullLevelTate.Datum.coe_eigenIsoHomGal_apply, FullLevelTate.Datum.coe_isoHomGal_apply]
     exact key _ _ _ _ _ h

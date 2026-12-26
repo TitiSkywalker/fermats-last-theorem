@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
-import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_frickeFunction_intBaseChange
-import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
-import Theorems.Thm_ModularForm_exists_mul_E4_pow_mul_E6_pow_eq_iff
-import Theorems.Thm_ModularForm_exists_gamma1_frickeRational_sigmaTransport
-import Theorems.Thm_ModularFunction_exists_mdifferentiable_sigmaTransport_of_frickeQuotient
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_WLight_frickeFunction_modularity_package
+public import Theorems.Thm_WLight_levelN_structure_package
+public import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
+public import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
+public import Theorems.Thm_WLight_frickeFunction_intBaseChange
+public import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
+public import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
+public import Theorems.Thm_ModularForm_exists_mul_E4_pow_mul_E6_pow_eq_iff
+public import Theorems.Thm_ModularForm_exists_gamma1_frickeRational_sigmaTransport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_gamma1_qCoeff_eq_algEquiv_apply_of_even
 
 set_option autoImplicit false
@@ -137,17 +141,17 @@ theorem eq_zero_of_mul_eq_zero {u v : ℍ → ℂ} (hu : MDifferentiable 𝓘(�
     (hv : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) v) (huv : ∀ τ : ℍ, u τ * v τ = 0) {τ₀ : ℍ} (hv0 : v τ₀ ≠ 0) :
     u = 0 := by
   have hvc : ContinuousAt (v ∘ ofComplex) (τ₀ : ℂ) := (differentiableAt_comp_ofComplex hv τ₀).continuousAt
-  have hv0' : (v ∘ ofComplex) (τ₀ : ℂ) ≠ 0 := by simpa [Function.comp, ofComplex_apply] using hv0
+  have hv0' : (v ∘ ofComplex) (τ₀ : ℂ) ≠ 0 := by simpa [Function.comp] using hv0
   have hu0 : (u ∘ ofComplex) =ᶠ[𝓝 (τ₀ : ℂ)] 0 := by
     filter_upwards [hvc.eventually_ne hv0'] with z hz
     have := huv (ofComplex z)
-    simp only [Function.comp_apply, Pi.zero_apply] at hz ⊢
+    simp only [Function.comp_apply] at hz ⊢
     exact (mul_eq_zero.1 this).resolve_right hz
   have hEq := ((UpperHalfPlane.mdifferentiable_iff.1 hu).analyticOnNhd
     isOpen_upperHalfPlaneSet).eqOn_zero_of_preconnected_of_eventuallyEq_zero
     (convex_halfSpace_im_gt 0).isPreconnected τ₀.im_pos hu0
   funext τ
-  simpa [Function.comp, ofComplex_apply] using hEq τ.im_pos
+  simpa [ofComplex_apply] using hEq τ.im_pos
 
 theorem mdifferentiable_disc : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (Δ : ℍ → ℂ) := by
   rw [← CuspForm.coe_discriminant]; exact CuspForm.discriminant.holo'
@@ -180,7 +184,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
   have h2 : HasFPowerSeriesAt (cuspFunction h g)
       (FormalMultilinearSeries.ofScalars ℂ fun m => (qExpansion h g).coeff m) 0 := by
     simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using hg.hasFPowerSeriesAt
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using
+  simpa using
     congr_arg (FormalMultilinearSeries.coeff · m) (h1.eq_formalMultilinearSeries h2)
 
 variable (N : ℕ) [NeZero N]
@@ -260,7 +264,7 @@ def discForm : ModularForm 𝒮ℒ 12 := (1728 : ℂ)⁻¹ • (E4cube - E6sq)
 @[scoped simp] theorem coe_discForm : (⇑discForm : ℍ → ℂ) = Δ := by
   funext z
   rw [discForm, IsGLPos.smul_apply, sub_apply, discriminant_eq_E₄_cube_sub_E₆_sq]
-  simp only [E4cube, E6sq, coe_mcast, coe_pow, Pi.pow_apply, smul_eq_mul]
+  simp only [E4cube, E6sq, coe_mcast, coe_pow, Pi.pow_apply]
   ring
 
 theorem qExpansion_disc_rat_one (n : ℕ) :
@@ -319,7 +323,7 @@ theorem RatAt.succ {m : ℕ} {g : ℍ → ℂ} (h : RatAt N K m g) : RatAt N K (
 theorem RatAt.of_le {m m' : ℕ} (hm : m ≤ m') {g : ℍ → ℂ} (h : RatAt N K m g) : RatAt N K m' g := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hm
   induction d with
-  | zero => simpa using h
+  | zero => exact h
   | succ d ih => exact (ih (Nat.le_add_right m d)).succ
 
 theorem RatAt.exists_map {m : ℕ} {g : ℍ → ℂ} (h : RatAt N K m g) :
@@ -607,12 +611,12 @@ theorem exists_Ek_ne_zero : ∃ τ : ℍ, E₄ τ ^ a * E₆ τ ^ b ≠ 0 := by
   have h4 : ∃ τ : ℍ, E₄ τ ≠ 0 := by
     by_contra h
     push Not at h
-    have : (E₄ : ModularForm 𝒮ℒ 4) = 0 := DFunLike.ext _ _ fun τ => by simpa using h τ
+    have : (E₄ : ModularForm 𝒮ℒ 4) = 0 := DFunLike.ext _ _ fun τ => h τ
     exact EisensteinSeries.E_ne_zero (by norm_num) ⟨2, rfl⟩ this
   have h6 : ∃ τ : ℍ, E₆ τ ≠ 0 := by
     by_contra h
     push Not at h
-    have : (E₆ : ModularForm 𝒮ℒ 6) = 0 := DFunLike.ext _ _ fun τ => by simpa using h τ
+    have : (E₆ : ModularForm 𝒮ℒ 6) = 0 := DFunLike.ext _ _ fun τ => h τ
     exact EisensteinSeries.E_ne_zero (by norm_num) ⟨3, rfl⟩ this
   obtain ⟨τ₄, hτ₄⟩ := h4
   by_contra h
@@ -623,7 +627,7 @@ theorem exists_Ek_ne_zero : ∃ τ : ℍ, E₄ τ ^ a * E₆ τ ^ b ≠ 0 := by
     rcases hprod τ with h0 | h0 <;> simp [h0]
   have := eq_zero_of_mul_eq_zero E₆.holo' E₄.holo' hmul hτ₄
   obtain ⟨τ₆, hτ₆⟩ := h6
-  exact hτ₆ (by simpa using congrFun this τ₆)
+  exact hτ₆ (congrFun this τ₆)
 
 variable {a b} (k : ℤ) (m : ℕ)
 
@@ -722,7 +726,7 @@ theorem exists_multSeries (σ : (kN N) ≃ₐ[ℚ] (kN N)) (a b d : ℕ) :
     obtain ⟨τ, hτ⟩ := exists_Ek_ne_zero a b
     have := congrFun h0 τ
     rw [hF] at this
-    simp only [Pi.mul_apply, Pi.pow_apply, Pi.zero_apply] at this
+    simp only [Pi.pow_apply, Pi.zero_apply] at this
     rcases mul_eq_zero.1 this with h | h
     · exact hτ (by rw [← Ek_apply]; exact h)
     · exact pow_ne_zero _ (discriminant_ne_zero τ) h
@@ -791,9 +795,9 @@ theorem main (k : ℤ) (hk : Even k) (σ : (kN N) ≃ₐ[ℚ] (kN N)) (f : Modul
             intro h
             apply v.2
             have h0 : v.1 0 = 0 := by simpa using congrFun h 0
-            have h1 : (s : ZMod N) * v.1 1 = 0 := by simpa using congrFun h 1
+            have h1 : (s : ZMod N) * v.1 1 = 0 := congrFun h 1
             have hu : IsUnit (s : ZMod N) := (ZMod.unitOfCoprime s hs).isUnit
-            have h1' : v.1 1 = 0 := by simpa using hu.mul_left_cancel (h1.trans (mul_zero _).symm)
+            have h1' : v.1 1 = 0 := hu.mul_left_cancel (h1.trans (mul_zero _).symm)
             funext i; fin_cases i <;> simp [h0, h1']
   have hG₁Q : Φ (a := a) (b := b) k m f' * Q' = P' := by
     funext τ

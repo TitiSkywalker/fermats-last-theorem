@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalParametrix_exists_hasCompactSupport_apply_eq_integral_add_integral_of_contDiffOn_compl_singleton
 
 set_option autoImplicit false
@@ -197,12 +203,12 @@ theorem main (μ : Measure E) [IsFiniteMeasureOnCompacts μ]
         apply cb_eq_zero_of_le χ₂
         rw [hχ₂rOut]
         exact not_lt.mp fun hlt => hx' (mem_ball.mpr hlt)
-      simp only [hgt_def, hg₁_def, hDF₂_zero x hxmem, zero_mul]
+      simp only [hg₁_def, hDF₂_zero x hxmem, zero_mul]
 
   have hd : (∫ x, F x * g₂ x ∂μ) = (∫ x, F₁ x * w x ∂μ) - ∫ x, F₂ x * h x ∂μ := by
     rw [← integral_sub (hint' _ _ hF₁s.continuous hF₁c hw) (hint' _ _ hF₂s.continuous hF₂c hh_cont)]
     refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-    simp only [hg₂_def, hF₁_def, hF₂_def]
+    simp only [hg₂_def, hF₂_def]
     ring
   rw [hb, hd, hc]
   linear_combination ha

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_FrobeniusPowerDense
-import P2M.Util
-import P2M.Sol.S_FrobeniusDensity_frobeniusPowerDense_of_le_ker
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_FrobeniusPowerDense
+public import P2M.Util
+public import P2M.Sol.S_FrobeniusDensity_frobeniusPowerDense_of_le_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
 

@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Theorems.Thm_ModularCurve_XHDRLevel_map_ker_mem_minimalPrimes_and_le_ker_of_chartAlgInf
-import Theorems.Thm_ModularCurve_XHDRModelAtP_subsingleton_minimalPrimes_le_ker_cusp
-import Theorems.Thm_ModularCurve_XHDRLevel_exists_retraction_chartInf_comp_zero_eq_of_dvd
-import Theorems.Thm_AlgebraicCurve_CurveModel_infinite_place
-import Theorems.Thm_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Theorems.Thm_ModularCurve_XHDRLevel_map_ker_mem_minimalPrimes_and_le_ker_of_chartAlgInf
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_subsingleton_minimalPrimes_le_ker_cusp
+public import Theorems.Thm_AlgebraicCurve_CurveModel_infinite_place
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_mem_range_comp_zero_iff_map_ker_le
 attribute [-instance] GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one ModularCurve.coe_uniformizerMod ModularCurve.qSeriesBar_jModElt ModularCurve.qInftyPlaceMod_toValuationSubring ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply
@@ -98,7 +101,7 @@ theorem chartInf_baseChange :
     rw [e1, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Set.range_eq_univ.mpr hs1, Set.image_univ,
       Scheme.Pullback.range_snd]
     ext x
-    simp only [Set.mem_preimage, Set.mem_range]
+    simp only [Set.mem_preimage]
     constructor
     · rintro ⟨y, hy⟩; exact ⟨y, trivial, hy⟩
     · rintro ⟨y, -, hy⟩; exact ⟨y, hy⟩
@@ -235,7 +238,7 @@ theorem base_spec_map_mem_range_sectionFibre_εinf
       Set.range (sectionFibre 𝔓.εinf (algebraMap (R p) κ)).base := by
   refine ⟨x, ?_⟩
   have := congrArg (fun f => f.base x) (spec_map_comp_eq_sectionFibre_εinf 𝔓 κ c' hc'fst hc'snd ev hev)
-  simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
+  simp only [Scheme.Hom.comp_base] at this
   exact this.symm
 
 end Bundle
@@ -392,8 +395,7 @@ theorem solution
 
   have L2 : IsOpenImmersion c' ∧
       Set.range c'.base = ((pullback.fst (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom (algebraMap (R p) (IsLocalRing.ResidueField ↥A))))) ⁻¹ᵁ
-        ((ιInf p (ΓM M H) hj) ''ᵁ ⊤) : Set _) := by
-    exact DictGlue.isOpenImmersion_and_range_of_comp_eq p (ΓM M H) hj (IsLocalRing.ResidueField ↥A) c' hc'fst hc'snd
+        ((ιInf p (ΓM M H) hj) ''ᵁ ⊤) : Set _) := DictGlue.isOpenImmersion_and_range_of_comp_eq p (ΓM M H) hj (IsLocalRing.ResidueField ↥A) c' hc'fst hc'snd
   obtain ⟨c₀, hc₀open, hc₀fst, hc₀snd, hc₀range⟩ : ∃ c₀ : Spec (CommRingCat.of ((IsLocalRing.ResidueField ↥A) ⊗[R p] ↥(chartAlgInf p (ΓN p M H hpM) hj))) ⟶
         fibre (Γ := ΓN p M H hpM) (hj := hj) (algebraMap (R p) (IsLocalRing.ResidueField ↥A)),
       IsOpenImmersion c₀ ∧
@@ -405,11 +407,9 @@ theorem solution
         ((ιInf p (ΓN p M H hpM) hj) ''ᵁ ⊤) : Set _) := by
     exact DictGlue.chartInf_baseChange p (ΓN p M H hpM) hj (IsLocalRing.ResidueField ↥A)
   have L3 : c' ≫ fibreMap 𝔓.π (algebraMap (R p) (IsLocalRing.ResidueField ↥A)) =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.map (AlgHom.id (IsLocalRing.ResidueField ↥A) (IsLocalRing.ResidueField ↥A)) 𝔓.iotaInf).toRingHom) ≫ c₀ := by
-    exact DictGlue.comp_fibreMap_pi_eq_spec_map_kappa_comp 𝔓 (IsLocalRing.ResidueField ↥A) c' hc'fst hc'snd c₀ hc₀fst hc₀snd
+      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.map (AlgHom.id (IsLocalRing.ResidueField ↥A) (IsLocalRing.ResidueField ↥A)) 𝔓.iotaInf).toRingHom) ≫ c₀ := DictGlue.comp_fibreMap_pi_eq_spec_map_kappa_comp 𝔓 (IsLocalRing.ResidueField ↥A) c' hc'fst hc'snd c₀ hc₀fst hc₀snd
   have L4 : c'.base ⟨RingHom.ker ev.toRingHom, RingHom.ker_isPrime ev.toRingHom⟩ ∈
-      Set.range (𝔓.comp A hA ρ hρ 0).base := by
-    exact 𝔓.εinf_mem_comp0 A hA ρ hρ (DictGlue.ker_mem_range_sectionFibre_εinf 𝔓 (IsLocalRing.ResidueField ↥A) c' hc'fst hc'snd ev hev2)
+      Set.range (𝔓.comp A hA ρ hρ 0).base := 𝔓.εinf_mem_comp0 A hA ρ hρ (DictGlue.ker_mem_range_sectionFibre_εinf 𝔓 (IsLocalRing.ResidueField ↥A) c' hc'fst hc'snd ev hev2)
 
   obtain ⟨σ₀, hσret, hσc⟩ := ModularCurve.XHDRLevel.exists_retraction_chartInf_comp_zero_eq_of_dvd p M H hpM hj
     𝔓.π 𝔓.iotaInf 𝔓.iotaInf_spec 𝔓.pi_chartInf (IsLocalRing.ResidueField ↥A) c₀ hc₀fst hc₀snd c' hc'fst hc'snd

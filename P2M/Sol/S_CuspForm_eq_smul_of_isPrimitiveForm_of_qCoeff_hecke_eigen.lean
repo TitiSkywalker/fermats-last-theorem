@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Theorems.Thm_CuspForm_exists_basis_hasNebentypus_qCoeff_hecke_eigen
-import Theorems.Thm_CuspForm_exists_hasNebentypus_qCoeff_eq_sum_primeFactors_of_forall_coprime_qCoeff_eq_zero
-import Theorems.Thm_CuspForm_HasNebentypus_sum_filter_eq_of_sum_eq
-import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Theorems.Thm_CuspForm_exists_basis_hasNebentypus_qCoeff_hecke_eigen
+public import Theorems.Thm_CuspForm_exists_hasNebentypus_qCoeff_eq_sum_primeFactors_of_forall_coprime_qCoeff_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_eq_smul_of_isPrimitiveForm_of_qCoeff_hecke_eigen
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 Ihara.instGroupIharaAmalgam
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.coe_iota1 Ihara.coe_iota1SL Ihara.iota1Mat_apply_one_zero Ihara.iota1Mat_apply_zero_zero Ihara.iota1Mat_apply_zero_one Ihara.iota1Mat_apply_one_one Ihara.coe_iota0 Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat
@@ -195,7 +198,7 @@ theorem hasNebentypus_sub_smul {L : ℕ} {k : ℤ} {ε : DirichletCharacter ℂ 
   intro γ hγ τ
   have h1 := hf γ hγ τ
   have h2 := hg γ hγ τ
-  simp only [CuspForm.coe_sub, CuspForm.IsGLPos.coe_smul, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [CuspForm.coe_sub, CuspForm.IsGLPos.coe_smul, Pi.sub_apply, Pi.smul_apply]
   rw [h1, h2]
   ring
 
@@ -375,7 +378,7 @@ theorem main (ε : DirichletCharacter ℂ M) (g : CuspForm (Γ₁ℝ M) k)
     intro q hq hgq m
     have h1 := hfS q hq hgq.2.1 hgq.2.2 m
     have h2 := heig.hecke_of_not_dvd hq hgq.2.2 m
-    simp only [ha_apply, hb, he]
+    simp only [ha_apply, hb]
     have hite : (if q ∣ m then qCoeff (⇑f) (m / q) - qCoeff (⇑f) 1 * qCoeff (⇑g) (m / q) else 0) =
         (if q ∣ m then qCoeff (⇑f) (m / q) else 0) -
           qCoeff (⇑f) 1 * (if q ∣ m then qCoeff (⇑g) (m / q) else 0) := by

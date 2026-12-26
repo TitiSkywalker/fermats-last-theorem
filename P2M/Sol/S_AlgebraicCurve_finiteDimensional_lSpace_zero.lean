@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_finiteDimensional_lSpace_zero
 
 set_option autoImplicit false
@@ -23,11 +29,11 @@ theorem solution
     have hnn : ∀ v : Place K F, 0 ≤ v.ord f := by
       rcases (mem_lSpace_iff_ord).mp hf with h0 | h
       · exact absurd h0 hf0
-      · intro v; simpa using h v
+      · intro v; exact h v
     obtain ⟨D, hDord, hDdeg⟩ :=
       HasPrincipalDivisors.exists_divisor (K := K) (F := F) f hf0
     have hdeg_sum : Divisor.degree D = D.sum (fun w n => n * (w.deg : ℤ)) := by
-      simp [Divisor.degree, Finsupp.liftAddHom_apply, AddMonoidHom.coe_mulRight]
+      simp [Divisor.degree, Finsupp.liftAddHom_apply]
     have hdegpos : ∀ w : Place K F, 0 < (w.deg : ℤ) := by
       intro w
       haveI : Module.Finite K w.ResidueField := IsCurveOver.finiteResidue w

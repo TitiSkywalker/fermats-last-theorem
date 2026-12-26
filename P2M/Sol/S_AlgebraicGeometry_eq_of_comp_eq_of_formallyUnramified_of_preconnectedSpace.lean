@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_eq_of_comp_eq_of_formallyUnramified_of_preconnectedSpace
 
 set_option autoImplicit false
@@ -48,7 +54,7 @@ theorem eq_of_comp_eq {T Z : Scheme.{u}} [FormallyUnramified g] [LocallyOfFinite
     refine ⟨u₁.base (p.base z), ?_⟩
     have h := comp_lift_eq_comp_diagonal u₁ u₂ hg p hp
     have h' := congrArg (fun φ : Z ⟶ pullback g g => φ.base z) h
-    simp only [Scheme.Hom.comp_base, TopCat.hom_comp, ContinuousMap.comp_apply] at h'
+    simp only [TopCat.hom_comp, ContinuousMap.comp_apply] at h'
     exact h'.symm
   have hWuniv : W = Set.univ := by
     rcases isClopen_iff.mp hWclopen with h | h

@@ -1,40 +1,28 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_NumberField_NormPowChar
-import Theorems.Thm_NumberField_TateGlobal_exists_forall_prod_Gamma_mul_eulerProduct_one_sub_eq_mul_cpow_mul_of_archLocalChar_eq
-import Theorems.Thm_AutomorphicForm_exists_forall_completedL_mul_axis_continuation_weylIntertwiningIntegral_eq_mul_normalizedIntertwining_and_lintegral_le_of_flat
-import Theorems.Thm_NumberField_TateGlobal_exists_zeroFree_norm_deriv_le_and_inv_le_eulerProduct_continuation_of_archLocalChar_eq
-import Theorems.Thm_AutomorphicForm_exists_finite_forall_isUnramifiedCharAt_and_localChar_eq_of_isInducedSection_etaFst_etaSnd_of_ne_zero_of_principalLevel
-import Theorems.Thm_NumberField_TateGlobal_exists_differentiable_eq_eulerProduct_and_eq_prod_Gamma_mul_of_archLocalChar_eq
-import Theorems.Thm_Complex_exists_forall_norm_digamma_le_mul_log_norm_and_norm_logDeriv_GammaReal_le_and_norm_logDeriv_GammaComplex_le_of_le_re
-import Definitions.Def_NumberField_IdeleBox
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_NumberField_NormPowChar
+public import Theorems.Thm_NumberField_TateGlobal_exists_forall_prod_Gamma_mul_eulerProduct_one_sub_eq_mul_cpow_mul_of_archLocalChar_eq
+public import Theorems.Thm_AutomorphicForm_exists_forall_completedL_mul_axis_continuation_weylIntertwiningIntegral_eq_mul_normalizedIntertwining_and_lintegral_le_of_flat
+public import Theorems.Thm_NumberField_TateGlobal_exists_zeroFree_norm_deriv_le_and_inv_le_eulerProduct_continuation_of_archLocalChar_eq
+public import Theorems.Thm_Complex_exists_forall_norm_digamma_le_mul_log_norm_and_norm_logDeriv_GammaReal_le_and_norm_logDeriv_GammaComplex_le_of_le_re
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_lintegral_norm_deriv_axis_continuation_weylIntertwiningIntegral_le_mul_pow_archParam_weight
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing Deep.NTSupply.instNormalRayClassSubgroup LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE
 attribute [-instance] LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN LanglandsTunnell.P2.Artin.primeAbove_liesOver LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal LanglandsTunnell.P2.Artin.primeAbove_finite
@@ -105,7 +93,7 @@ theorem L2_norm_axis (Λ Λd : ℂ → ℂ) (ε : ℂ) (Nf : ℝ) (hNf : 0 < Nf)
     rw [norm_mul, norm_mul, hε, one_mul, norm_real_cpow Nf hNf]
     congr 1
     congr 1
-    simp [Complex.sub_re, Complex.mul_re]
+    simp [Complex.mul_re]
   rw [← h1] at h3
   rw [h2] at h3
 
@@ -195,7 +183,7 @@ theorem L5_norm_sq_add_mul_le {E : Type*} [SeminormedAddCommGroup E] [NormedSpac
   have hq : 0 ≤ ‖b‖ * ‖y‖ := mul_nonneg (norm_nonneg _) (norm_nonneg _)
   calc ‖a • x + b • y‖ ^ 2 ≤ (‖a‖ * ‖x‖ + ‖b‖ * ‖y‖) ^ 2 := pow_le_pow_left₀ h0 h1 2
     _ ≤ 2 * (‖a‖ ^ 2 * ‖x‖ ^ 2 + ‖b‖ ^ 2 * ‖y‖ ^ 2) := by
-        nlinarith [sq_nonneg (‖a‖ * ‖x‖ - ‖b‖ * ‖y‖)]
+        linarith [sq_nonneg (‖a‖ * ‖x‖ - ‖b‖ * ‖y‖)]
 
 theorem L5_norm_sq_add_mul_le' (a b x y : ℂ) :
     ‖a * x + b * y‖ ^ 2 ≤ 2 * (‖a‖ ^ 2 * ‖x‖ ^ 2 + ‖b‖ ^ 2 * ‖y‖ ^ 2) := by
@@ -474,7 +462,7 @@ theorem L9_integrable_norm_sq_deriv {X : Type*} [TopologicalSpace X] [CompactSpa
     refine this.congr' (Eventually.of_forall fun n => ?_)
     show slope (fun s => R s x) s₀ (s₀ + h n) = F n x
     rw [slope_def_field]
-    simp only [F, add_sub_cancel_left]
+    simp only [add_sub_cancel_left]
     rw [div_eq_inv_mul]
   have hmeas2 : Measurable (fun x => R s₀ x) := (continuous_slice_of_continuousOn_prod R U hcont _ hs₀).measurable
   constructor
@@ -560,7 +548,7 @@ theorem ideleNorm_unitsMap_algebraMap (q : Kˣ) :
   have hdet : Matrix.GeneralLinearGroup.det (globalPoints (𝓞 K) K (diagOne q)) =
       Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) q := by
     ext
-    simp [globalPoints, diagOne, Matrix.GeneralLinearGroup.det, Matrix.det_fin_two]
+    simp [globalPoints, diagOne, Matrix.det_fin_two]
   rwa [hdet] at h
 
 theorem isIdeleClassChar_normPowChar (θ : ℝ) : IsIdeleClassChar (𝓞 K) K (normPowChar K θ) := fun q =>
@@ -808,7 +796,7 @@ theorem not_normPow_inv {K : Type} [Field K] [NumberField K] (μ ν : (AdeleRing
     (h : ∀ τ₀ : ℝ, μ * ν⁻¹ ≠ normPowChar K τ₀) : ∀ τ₀ : ℝ, ν * μ⁻¹ ≠ normPowChar K τ₀ := by
   intro τ₀ heq
   apply h (-τ₀)
-  have : μ * ν⁻¹ = (ν * μ⁻¹)⁻¹ := by ext z; simp [mul_comm]
+  have : μ * ν⁻¹ = (ν * μ⁻¹)⁻¹ := by ext z; simp
   rw [this, heq, normPowChar_inv_eq]
 
 theorem isUnramifiedCharAt_swap_iff {K : Type} [Field K] [NumberField K] (μ ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ)
@@ -974,13 +962,13 @@ theorem continuous_mul_inv {K : Type} [Field K] [NumberField K] (μ ν : (AdeleR
     (hν : Continuous fun z : (AdeleRing (𝓞 K) K)ˣ => ((ν z : ℂˣ) : ℂ)) :
     Continuous fun z : (AdeleRing (𝓞 K) K)ˣ => (((μ * ν⁻¹) z : ℂˣ) : ℂ) := by
   have : (fun z : (AdeleRing (𝓞 K) K)ˣ => (((μ * ν⁻¹) z : ℂˣ) : ℂ)) = fun z => ((μ z : ℂˣ) : ℂ) * (((ν z : ℂˣ) : ℂ))⁻¹ := by
-    funext z; simp [Units.val_inv_eq_inv_val]
+    funext z; simp
   rw [this]
   exact hμ.mul (hν.inv₀ fun z => Units.ne_zero _)
 
 theorem mul_inv_inv_eq {K : Type} [Field K] [NumberField K] (μ ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) :
     (μ * ν⁻¹)⁻¹ = ν * μ⁻¹ := by
-  ext z; simp [mul_comm]
+  ext z; simp
 
 end Ws31.C3Glue
 
@@ -1417,9 +1405,9 @@ theorem solution
               have hm : (((mμ v - mν v).natAbs : ℕ) : ℝ) = |(((mμ v - mν v : ℤ)) : ℝ)| := by rw [Nat.cast_natAbs, Int.cast_abs]
               by_cases hv : v.IsReal
               · simp only [archShift, if_pos hv, Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-                  Complex.I_re, Complex.I_im, mul_zero, zero_mul, sub_zero, Complex.natCast_re, zero_add]
+                  Complex.I_re, Complex.I_im, mul_zero, zero_mul, sub_zero, zero_add]
                 rw [← hm]; exact_mod_cast Nat.mod_le _ _
-              · simp only [archShift, if_neg hv, Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+              · simp only [archShift, if_neg hv, Complex.add_re, Complex.mul_re, Complex.ofReal_im,
                   Complex.I_re, Complex.I_im, mul_zero, zero_mul, sub_zero, zero_add, Complex.div_ofNat_re, Complex.natCast_re]
                 rw [← hm]; linarith [show (0:ℝ) ≤ ((mμ v - mν v).natAbs : ℕ) from by positivity]
             have h2 : |(((mμ v - mν v : ℤ)) : ℝ)| ≤ (|mμ v| : ℝ) + (|mν v| : ℝ) := by push_cast; exact abs_sub _ _
@@ -1445,11 +1433,11 @@ theorem solution
             have : (archShift K (fun v => τν v - τμ v) (fun v => mν v - mμ v) v).re ≤ |(((mν v - mμ v : ℤ)) : ℝ)| := by
               have hm : (((mν v - mμ v).natAbs : ℕ) : ℝ) = |(((mν v - mμ v : ℤ)) : ℝ)| := by rw [Nat.cast_natAbs, Int.cast_abs]
               by_cases hv : v.IsReal
-              · simp only [archShift, if_pos hv, Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+              · simp only [archShift, if_pos hv, Complex.add_re, Complex.mul_re, Complex.ofReal_im,
                   Complex.I_re, Complex.I_im, mul_zero, zero_mul, sub_zero, Complex.natCast_re, zero_add]
                 rw [← hm]; exact_mod_cast Nat.mod_le _ _
               · simp only [archShift, if_neg hv, Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-                  Complex.I_re, Complex.I_im, mul_zero, zero_mul, sub_zero, zero_add, Complex.div_ofNat_re, Complex.natCast_re]
+                  Complex.I_re, Complex.I_im, mul_zero, zero_mul, sub_zero, Complex.div_ofNat_re, Complex.natCast_re]
                 rw [← hm]; linarith [show (0:ℝ) ≤ ((mν v - mμ v).natAbs : ℕ) from by positivity]
             have h2 : |(((mν v - mμ v : ℤ)) : ℝ)| ≤ (|mμ v| : ℝ) + (|mν v| : ℝ) := by push_cast; rw [abs_sub_comm]; exact abs_sub _ _
             linarith
@@ -1486,7 +1474,7 @@ theorem solution
           intro p
           have h2 := hTA p
           have h3 : 3 * ncard * Cdg * X ≤ 3 * ncard * Cdg * X ^ (Azmax + 1) := mul_le_mul_of_nonneg_left hXpow (by positivity)
-          rw [hE]; nlinarith
+          rw [hE]; linarith
         have hℓ₁ : ‖logDeriv Λ w₁‖ ≤ E * X ^ (Azmax + 1) := by
           rw [L3_logDeriv_of_pos_re Λ (archGamma K (fun v => τμ v - τν v) (fun v => mμ v - mν v)) L w₁ hw₁pos hΛγ hγ₁.1 hL₁ne hγ₁.2.1 (hLd w₁)]
           exact ((norm_add_le _ _).trans (add_le_add hγ₁bd hL₁bd)).trans (hEbd (r, r'))

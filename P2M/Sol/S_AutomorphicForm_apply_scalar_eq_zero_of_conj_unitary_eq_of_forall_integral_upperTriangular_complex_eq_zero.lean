@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_apply_scalar_eq_zero_of_conj_unitary_eq_of_forall_integral_upperTriangular_complex_eq_zero
 
 set_option autoImplicit false
@@ -117,7 +123,7 @@ theorem tendsto_sd_div_sq (hg : ∀ s, HasDerivAt g (g' s) s) (hg' : ∀ s, HasD
     exact this.le
   have hsd := norm_sd_le hk1 hk2 hk''c hbound
   have hkey : k s + k (-s) - 2 * k 0 = (g s + g (-s) - 2 * g 0) - (s ^ 2 : ℝ) • C := by
-    simp only [hk, Complex.real_smul, Complex.ofReal_div, Complex.ofReal_pow]
+    simp only [hk, Complex.real_smul, Complex.ofReal_pow]
     push_cast
     ring
   rw [hkey] at hsd
@@ -154,7 +160,7 @@ theorem integral_secondDeriv_eq_zero (G G₁ G₂ : ℝ → Ω → ℂ)
     have h1 : {s : ℝ | |s| < min ε 1} ∈ 𝓝 (0 : ℝ) := by
       have : Metric.ball (0 : ℝ) (min ε 1) ∈ 𝓝 (0 : ℝ) := Metric.ball_mem_nhds 0 (lt_min hε one_pos)
       refine Filter.mem_of_superset this fun s hs => ?_
-      simpa [Metric.mem_ball, dist_zero_right] using hs
+      simpa [dist_zero_right] using hs
     have h2 := inter_mem_nhdsWithin ({0}ᶜ : Set ℝ) h1
     refine Filter.mem_of_superset h2 ?_
     rintro s ⟨hs1, hs2⟩
@@ -231,7 +237,7 @@ theorem mk_eq_mk_iff {a b c d a' b' c' d' : ℂ} :
   constructor
   · intro h
     exact ⟨by simpa using congrFun (congrFun h 0) 0, by simpa using congrFun (congrFun h 0) 1,
-      by simpa using congrFun (congrFun h 1) 0, by simpa using congrFun (congrFun h 1) 1⟩
+      congrFun (congrFun h 1) 0, congrFun (congrFun h 1) 1⟩
   · rintro ⟨rfl, rfl, rfl, rfl⟩
     rfl
 
@@ -286,10 +292,10 @@ theorem hasDerivAt_mk {a b c d : ℝ → ℂ} {a' b' c' d' : ℂ} {s : ℝ}
     HasDerivAt (fun s => mk (a s) (b s) (c s) (d s)) (mk a' b' c' d') s := by
   refine hasDerivAt_pi.2 fun i => hasDerivAt_pi.2 fun j => ?_
   fin_cases i <;> fin_cases j
-  · simpa using ha
+  · exact ha
   · simpa using hb
   · simpa using hc
-  · simpa using hd
+  · exact hd
 
 theorem continuous_mk {X : Type} [TopologicalSpace X] {a b c d : X → ℂ} (ha : Continuous a)
     (hb : Continuous b) (hc : Continuous c) (hd : Continuous d) :
@@ -298,8 +304,8 @@ theorem continuous_mk {X : Type} [TopologicalSpace X] {a b c d : X → ℂ} (ha 
   fin_cases i <;> fin_cases j
   · simpa using ha
   · simpa using hb
-  · simpa using hc
-  · simpa using hd
+  · exact hc
+  · exact hd
 
 section ChainRule
 
@@ -369,7 +375,7 @@ theorem uMat_mem_unitaryGroup {β : ℂ} (hβ : conj β * β = 1) (s : ℝ) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply,
-      Matrix.one_apply, -Complex.ofReal_cos, -Complex.ofReal_sin]
+      -Complex.ofReal_cos, -Complex.ofReal_sin]
   · linear_combination hc + (Real.sin s : ℂ) ^ 2 * hβ
   · ring
   · ring
@@ -442,11 +448,11 @@ theorem hasDerivAt_two_sin_cos (s : ℝ) :
 theorem hasDerivAt_Pc (β c v : ℂ) (s : ℝ) : HasDerivAt (Pc β c v) (Pc' β v s) s := by
   unfold Pc Pc'
   refine hasDerivAt_mk ?_ ?_ ?_ ?_
-  · simpa using ((hasDerivAt_sin_mul_cos s).ofReal_comp.const_mul (v * conj β)).const_add c
+  · exact ((hasDerivAt_sin_mul_cos s).ofReal_comp.const_mul (v * conj β)).const_add c
   · exact (hasDerivAt_cos_sq s).ofReal_comp.const_mul v
   · exact ((hasDerivAt_sin_sq s).ofReal_comp.const_mul (v * conj β ^ 2)).neg
   · have := ((hasDerivAt_sin_mul_cos s).ofReal_comp.const_mul (v * conj β)).const_sub c
-    simpa using this
+    exact this
 
 theorem hasDerivAt_Pc'_zero (β v : ℂ) : HasDerivAt (Pc' β v) (Pc''₀ β v) 0 := by
   have h : HasDerivAt (Pc' β v)
@@ -726,7 +732,7 @@ theorem integral_second_deriv_split {l : ℂ} (hl : ‖l‖ = 1) :
     intro s v hs
     by_cases hv : ‖v‖ ≤ R
     · have hmem : v ∈ Metric.closedBall (0 : ℂ) R := by rwa [Metric.mem_closedBall, dist_zero_right]
-      simp only [hb₀, Set.indicator_of_mem hmem, hG]
+      simp only [hb₀, Set.indicator_of_mem hmem]
       exact hM₀ _
     · have hmem : v ∉ Metric.closedBall (0 : ℂ) R := by rwa [Metric.mem_closedBall, dist_zero_right]
       simp only [hb₀, Set.indicator_of_notMem hmem, hG, (hfar s v (not_le.1 hv)).1, norm_zero, le_refl]
@@ -734,7 +740,7 @@ theorem integral_second_deriv_split {l : ℂ} (hl : ‖l‖ = 1) :
     intro s v hs
     by_cases hv : ‖v‖ ≤ R
     · have hmem : v ∈ Metric.closedBall (0 : ℂ) R := by rwa [Metric.mem_closedBall, dist_zero_right]
-      simp only [hb₂, Set.indicator_of_mem hmem, hG₂]
+      simp only [hb₂, Set.indicator_of_mem hmem]
       exact hφb _ s hs
     · have hmem : v ∉ Metric.closedBall (0 : ℂ) R := by rwa [Metric.mem_closedBall, dist_zero_right]
       have hf := hfar s v (not_le.1 hv)
@@ -918,7 +924,7 @@ theorem main (F : Ent → ℂ) (hF : ContDiff ℝ (⊤ : ℕ∞) F) (hFc : HasCo
     have hOne : (c * Complex.I ^ 2) • One = -((c * 1 ^ 2) • One) := by
       rw [Complex.I_sq, one_pow, mul_one, mul_neg_one, neg_smul]
     rw [hOne, map_neg, hcD, hcID]
-    simp only [hT, map_add, map_smul, ContinuousLinearMap.add_apply, ContinuousLinearMap.coe_smul',
+    simp only [map_add, map_smul, ContinuousLinearMap.add_apply, ContinuousLinearMap.coe_smul',
       Pi.smul_apply, Complex.real_smul, Complex.ofReal_neg, Complex.ofReal_pow]
     have hn : ((‖c‖ : ℂ)) ^ 2 = (c.re : ℂ) ^ 2 + (c.im : ℂ) ^ 2 := by
       rw [← Complex.ofReal_pow, ← Complex.normSq_eq_norm_sq, Complex.normSq_apply]

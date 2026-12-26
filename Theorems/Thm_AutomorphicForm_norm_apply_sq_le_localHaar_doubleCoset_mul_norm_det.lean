@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_norm_apply_sq_le_localHaar_doubleCoset_mul_norm_det
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_norm_apply_sq_le_localHaar_doubleCoset_mul_norm_det
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe
 
 set_option autoImplicit false

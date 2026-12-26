@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_AutomorphicForm_exists_forall_integral_affineChart_eq_add_mul_apply_one_of_not_isSquare
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_AutomorphicForm_exists_forall_integral_affineChart_eq_add_mul_apply_one_of_not_isSquare
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_sq_mul_eq_norm_mul_and_forall_integral_affineChart_eq_add_mul_apply_one_of_not_isSquare
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000
@@ -66,7 +71,7 @@ theorem measure_smul_eq (μ : Measure (v.adicCompletion K)) [μ.IsAddHaarMeasure
     (hs : s ≠ 0) (E : Set (v.adicCompletion K)) : μ (s • E) = (‖s‖₊ : ℝ≥0∞) * μ E := by
   have h1 : (Units.mk0 s hs : (v.adicCompletion K)ˣ) • E = s • E := by
     ext x
-    simp only [Set.mem_smul_set, Units.smul_mk0]
+    simp only [Units.smul_mk0]
   rw [← h1, ← distribHaarChar_mul μ (Units.mk0 s hs) E]
   congr 2
   have := LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm K v s

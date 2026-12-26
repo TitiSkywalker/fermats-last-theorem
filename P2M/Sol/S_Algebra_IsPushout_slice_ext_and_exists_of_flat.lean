@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_IsPushout_slice_ext_and_exists_of_flat
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ theorem solution
     (TensorProduct.piScalarRight B B M (Fin 3)).toLinearMap ∘ₗ LinearMap.lTensor M Pl
   have hΨ_tmul : ∀ (m : M) (b : B') (i : Fin 3), Ψ (m ⊗ₜ b) i = p i b • m := by
     intro m b i
-    simp only [Ψ, LinearMap.comp_apply, LinearMap.lTensor_tmul, LinearEquiv.coe_coe, TensorProduct.piScalarRight_apply,
+    simp only [Ψ, LinearMap.lTensor_tmul, LinearEquiv.coe_coe, TensorProduct.piScalarRight_apply,
       TensorProduct.piScalarRightHom_tmul]
     rfl
   have hE : ∀ (x : M ⊗[B] B') (i : Fin 3), e i (E x) = Ψ x i := by

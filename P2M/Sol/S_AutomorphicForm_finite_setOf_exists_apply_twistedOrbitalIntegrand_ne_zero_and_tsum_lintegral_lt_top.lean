@@ -1,26 +1,30 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_AutomorphicForm_mem_sigmaConjClassOrbit_and_existsUnique_and_transport_of_leftCosetRepresentatives
-import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
-import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
-import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_AutomorphicForm_mem_sigmaConjClassOrbit_and_existsUnique_and_transport_of_leftCosetRepresentatives
+public import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
+public import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
+public import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_finite_setOf_exists_apply_twistedOrbitalIntegrand_ne_zero_and_tsum_lintegral_lt_top
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -46,8 +50,7 @@ theorem sigmaAdelicAct_centralScalar (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L
   ext i j
   simp only [AutomorphicForm.sigmaAdelicAct, AutomorphicForm.centralScalar]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar, M4aHerbrand.IdeleGaloisDescent.unitsAct,
-      Matrix.diagonal]
+    simp [Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar, M4aHerbrand.IdeleGaloisDescent.unitsAct]
 
 theorem globalPoints_eq_centralScalar_of_val_eq_scalar (ζ : GL (Fin 2) L) (u : Lˣ)
     (h : (ζ : Matrix (Fin 2) (Fin 2) L) = Matrix.scalar (Fin 2) (u : L)) :
@@ -57,7 +60,7 @@ theorem globalPoints_eq_centralScalar_of_val_eq_scalar (ζ : GL (Fin 2) L) (u : 
   simp only [AutomorphicForm.globalPoints, AutomorphicForm.centralScalar]
   have hij := congrFun (congrFun h i) j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal, Matrix.scalar_apply] at hij ⊢ <;>
+    simp [Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar, Matrix.scalar_apply] at hij ⊢ <;>
     simp [hij]
 
 theorem centralScalar_mem_center (z : (AdeleRing (𝓞 L) L)ˣ) :
@@ -101,7 +104,7 @@ theorem continuous_centralScalar : Continuous (AutomorphicForm.centralScalar (�
 theorem det_centralScalar (z : (AdeleRing (𝓞 L) L)ˣ) :
     Matrix.GeneralLinearGroup.det (AutomorphicForm.centralScalar (𝓞 L) L z) = z * z := by
   apply Units.ext
-  simp [AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.scalar]
+  simp [AutomorphicForm.centralScalar]
   ring
 
 theorem isCompact_preimage_centralScalar (C : Set (AutomorphicForm.AdelicGL2 (𝓞 L) L)) (hC : IsCompact C) :
@@ -137,7 +140,7 @@ theorem ideleNorm_inv' (w : (AdeleRing (𝓞 L) L)ˣ) :
     rw [mul_one] at this
     have hp := NumberField.TateGlobal.ideleNorm_pos (F := L) 1
     field_simp at this ⊢
-    nlinarith [this, hp]
+    linarith [this, hp]
   have := NumberField.TateGlobal.ideleNorm_mul (F := L) w⁻¹ w
   rw [inv_mul_cancel, h1] at this
   exact eq_inv_of_mul_eq_one_left this.symm
@@ -149,8 +152,8 @@ theorem isCompact_setOf_coe_mem_Icc (a b : ℝ) (ha : 0 < a) :
         ((Set.Icc ⟨a, ha.le⟩ ⟨max a b, ha.le.trans (le_max_left a b)⟩ : Set NNReal) ×ˢ
           (MulOpposite.op '' (Set.Icc ⟨(max a b)⁻¹, by positivity⟩ ⟨a⁻¹, by positivity⟩ : Set NNReal))) := by
     intro t ht
-    simp only [Set.mem_setOf_eq, Set.mem_Icc] at ht
-    simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_Icc, Set.mem_image]
+    simp only [Set.mem_setOf_eq] at ht
+    simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_Icc]
     refine ⟨⟨?_, ?_⟩, ⟨((t⁻¹ : NNRealˣ) : NNReal), ⟨?_, ?_⟩, rfl⟩⟩
     · exact_mod_cast ht.1
     · exact_mod_cast ht.2.trans (le_max_right a b)
@@ -262,7 +265,7 @@ theorem solution
       intro z hz
       have hmem : y⁻¹ * globalPoints (𝓞 L) L δ₀ * sigmaAdelicAct K L D σ (centralScalar (𝓞 L) L z * y) ∈ tsupport φ := subset_tsupport _ (Function.mem_support.mpr hz)
       refine ⟨sigmaAdelicAct K L D σ (centralScalar (𝓞 L) L z), ⟨_, hmem, ?_⟩, ?_⟩
-      · simp only [hy, map_mul, map_inv]; group
+      · simp only [map_mul, map_inv]; group
       · rw [← MonoidHom.comp_apply, ← AutomorphicForm.sigmaAdelicAct_mul, inv_mul_cancel,
           AutomorphicForm.sigmaAdelicAct_one, MonoidHom.id_apply]
     have hAc : Continuous fun z : (AdeleRing (𝓞 L) L)ˣ => y⁻¹ * globalPoints (𝓞 L) L δ₀ * sigmaAdelicAct K L D σ (centralScalar (𝓞 L) L z * y) :=

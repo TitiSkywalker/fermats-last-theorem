@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_exists_conj_apply_one_zero_eq_zero_of_isRoot_charpoly
 
 set_option autoImplicit false
@@ -26,9 +32,9 @@ theorem solution
       Matrix.mulVec_diagonal] at h
     exact h.symm
   have e0 : G 0 0 * v 0 + G 0 1 * v 1 = x * v 0 := by
-    have := hGv 0; simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using this
+    have := hGv 0; simpa [Matrix.mulVec, Fin.sum_univ_two] using this
   have e1 : G 1 0 * v 0 + G 1 1 * v 1 = x * v 1 := by
-    have := hGv 1; simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using this
+    have := hGv 1; simpa [Matrix.mulVec, Fin.sum_univ_two] using this
   by_cases ha : v 0 = 0
   ·
     have hb : v 1 ≠ 0 := by
@@ -36,9 +42,9 @@ theorem solution
     let P : Matrix (Fin 2) (Fin 2) (ZMod q) := !![0, 1; v 1, 0]
     let Q : Matrix (Fin 2) (Fin 2) (ZMod q) := !![0, (v 1)⁻¹; 1, 0]
     have hQP : Q * P = 1 := by
-      ext i j; fin_cases i <;> fin_cases j <;> simp [P, Q, Matrix.mul_apply, Fin.sum_univ_two, hb]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [P, Q, Matrix.mul_apply, hb]
     have hPQ : P * Q = 1 := by
-      ext i j; fin_cases i <;> fin_cases j <;> simp [P, Q, Matrix.mul_apply, Fin.sum_univ_two, hb]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [P, Q, Matrix.mul_apply, hb]
     refine ⟨⟨Q, P, hQP, hPQ⟩, ?_⟩
     show (Q * G * P) 1 0 = 0
     have hval : (Q * G * P) 1 0 = G 0 1 * v 1 := by
@@ -51,9 +57,9 @@ theorem solution
     let P : Matrix (Fin 2) (Fin 2) (ZMod q) := !![v 0, 0; v 1, 1]
     let Q : Matrix (Fin 2) (Fin 2) (ZMod q) := !![(v 0)⁻¹, 0; -(v 1 * (v 0)⁻¹), 1]
     have hQP : Q * P = 1 := by
-      ext i j; fin_cases i <;> fin_cases j <;> simp [P, Q, Matrix.mul_apply, Fin.sum_univ_two, ha]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [P, Q, Matrix.mul_apply, ha]
     have hPQ : P * Q = 1 := by
-      ext i j; fin_cases i <;> fin_cases j <;> simp [P, Q, Matrix.mul_apply, Fin.sum_univ_two, ha]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [P, Q, Matrix.mul_apply, ha]
     refine ⟨⟨Q, P, hQP, hPQ⟩, ?_⟩
     show (Q * G * P) 1 0 = 0
     have hinv : (v 0)⁻¹ * v 0 = 1 := inv_mul_cancel₀ ha

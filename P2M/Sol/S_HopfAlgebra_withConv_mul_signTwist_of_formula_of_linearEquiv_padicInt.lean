@@ -1,7 +1,12 @@
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_antipode_antipode
-import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_antipode_antipode
+public import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_withConv_mul_signTwist_of_formula_of_linearEquiv_padicInt
 
 open scoped NNReal TensorProduct
@@ -89,8 +94,7 @@ theorem solution
         = (Algebra.TensorProduct.lmul' ℤ_[p])
             ((Algebra.TensorProduct.map (WithConv.ofConv f') (WithConv.ofConv g'))
               (Bialgebra.comulAlgHom ℤ_[p] H' a')) := by
-      simp only [AlgHom.convMul_def, AlgHom.coe_comp, Function.comp_apply,
-        WithConv.ofConv_toConv]
+      simp only [AlgHom.convMul_def, AlgHom.coe_comp, Function.comp_apply]
     rw [hconv, Bialgebra.comulAlgHom_apply]
     induction (Coalgebra.comul (R := ℤ_[p]) a') using TensorProduct.induction_on with
     | zero => simp
@@ -191,8 +195,7 @@ theorem solution
         = (Algebra.TensorProduct.lmul' ℤ_[p])
             ((Algebra.TensorProduct.map (WithConv.ofConv (β f')) (WithConv.ofConv (β g')))
               (Bialgebra.comulAlgHom ℤ_[p] H h)) := by
-      simp only [AlgHom.convMul_def, AlgHom.coe_comp, Function.comp_apply,
-        WithConv.ofConv_toConv]
+      simp only [AlgHom.convMul_def, AlgHom.coe_comp, Function.comp_apply]
     rw [hconv, Bialgebra.comulAlgHom_apply, ← rep.eq, map_sum, map_sum]
     simp only [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.lmul'_apply_tmul]
     rw [hA, hB, hC, hD, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum,

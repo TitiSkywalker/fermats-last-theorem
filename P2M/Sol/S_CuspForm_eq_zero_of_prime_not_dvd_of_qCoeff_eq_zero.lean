@@ -1,11 +1,15 @@
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CongruenceSubgroup_Gamma0_le_closure_T_union_setOf_dvd
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
-import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import P2M.Util
+module
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_CongruenceSubgroup_Gamma0_le_closure_T_union_setOf_dvd
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
+public import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_eq_zero_of_prime_not_dvd_of_qCoeff_eq_zero
 
 set_option autoImplicit false
@@ -67,7 +71,7 @@ theorem T_mul_B {q : ℕ} (hq : q ≠ 0) :
       ((Tq q : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
   rw [val_heckeDiagMatrix hq, ModularGroup.coe_T, Tq, val_upperTriangularGL]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hq']
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hq']
 
 theorem Binv_mul_T {q : ℕ} (hq : q ≠ 0) :
     (B q)⁻¹ * (Matrix.SpecialLinearGroup.mapGL ℝ ModularGroup.T : GL (Fin 2) ℝ)
@@ -77,7 +81,7 @@ theorem Binv_mul_T {q : ℕ} (hq : q ≠ 0) :
 theorem slash_Tq_apply {q : ℕ} (f : ℍ → ℂ) (τ : ℍ) :
     (f ∣[(2 : ℤ)] Tq q) τ = f ((q : ℝ)⁻¹ +ᵥ τ) := by
   have hdet : ((Tq q).det : ℝ) = 1 := by
-    simp [Tq, Matrix.det_fin_two_of]
+    simp [Tq]
   have hdetpos : 0 < ((Tq q).det : ℝ) := by rw [hdet]; exact one_pos
   have hσ : UpperHalfPlane.σ (Tq q) = .refl ℝ ℂ := by
     rw [UpperHalfPlane.σ, if_pos hdetpos]
@@ -265,7 +269,7 @@ theorem B_mul_heckeMatrix {p : ℕ} (hp : p ≠ 0) (j : ℕ) :
     ModularGroup.coe_T_zpow (j : ℤ)
   rw [hT]
   ext i k
-  fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply]
 
 theorem heckeMatrix_eq {p : ℕ} (hp : p ≠ 0) (j : ℕ) :
     heckeMatrix p j = (B p)⁻¹ * (Sc p hp *
@@ -287,7 +291,7 @@ theorem heckeU_eq (hp : p.Prime) (F : CuspForm (CongruenceSubgroup.Gamma0 m) 2)
       ← coe_descend hp.ne_zero (dvd_mul_left m p) F hF, slash_Sc]
     exact SlashInvariantFormClass.slash_action_eq _ _
       (Subgroup.mem_map.mpr ⟨ModularGroup.T ^ (j : ℤ),
-        Subgroup.zpow_mem _ (by simp [CongruenceSubgroup.Gamma0_mem, ModularGroup.coe_T]) _, rfl⟩)
+        Subgroup.zpow_mem _ (by simp [ModularGroup.coe_T]) _, rfl⟩)
   rw [Finset.sum_congr rfl hterm, Finset.sum_const, Finset.card_range, ← Nat.cast_smul_eq_nsmul ℂ]
 
 def lift (hp : p.Prime) (hpm : ¬ p ∣ m) (F : CuspForm (CongruenceSubgroup.Gamma0 m) 2)

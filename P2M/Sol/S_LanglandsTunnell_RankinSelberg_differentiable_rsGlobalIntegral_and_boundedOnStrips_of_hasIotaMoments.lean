@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_differentiable_rsGlobalIntegral_and_boundedOnStrips_of_hasIotaMoments
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -30,7 +34,7 @@ theorem continuous_embedMat2_val :
       ((g : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j :=
     fun i j => (continuous_apply j).comp ((continuous_apply i).comp hv)
   refine continuous_pi fun i => continuous_pi fun j => ?_
-  fin_cases i <;> fin_cases j <;> simp [embedMat2] <;> first | exact continuous_const | exact hij _ _
+  fin_cases i <;> fin_cases j <;> simp <;> first | exact continuous_const | exact hij _ _
 
 theorem continuous_iota : Continuous (iota (𝓞 ℚ) ℚ : AdelicGL2 (𝓞 ℚ) ℚ → AdelicGL 3 (𝓞 ℚ) ℚ) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
@@ -160,7 +164,7 @@ theorem hasDerivAt_F (φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ) (Θ : AdelicGL 3 (�
   unfold F F'
   have h0 : ((detNorm g : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (detNorm_pos g).ne'
   have h := ((hasDerivAt_id s).sub_const (1 / 2 : ℂ)).const_cpow (c := ((detNorm g : ℝ) : ℂ)) (Or.inl h0)
-  simp only [id, mul_one] at h
+  simp only [mul_one] at h
   exact h.const_mul _
 
 theorem norm_F_le {φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ} {C : ℝ}

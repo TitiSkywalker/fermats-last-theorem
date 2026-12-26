@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_apply_eq_self_of_wild
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_apply_eq_self_of_wild
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_of_wild_of_normal
 
 set_option autoImplicit false
@@ -33,7 +38,7 @@ theorem wild_pow (P : ValuationSubring L) {σ : L ≃ₐ[K] L}
   induction n with
   | zero =>
       intro z hz
-      simp [mul_inv_cancel₀ hz, zero_mem]
+      simp [mul_inv_cancel₀ hz]
   | succ n ih =>
       rw [pow_succ]
       exact wild_mul P ih hσ
@@ -72,6 +77,6 @@ theorem solution
     rw [← pow_mul, ← hNam]
     have h := pow_apply_eq_restrictNormal_pow σ F N ⟨x, hx⟩
     rw [hNdef, pow_orderOf_eq_one] at h
-    simpa using h
+    exact h
   have hcop : m.Coprime p := (Nat.Prime.coprime_iff_not_dvd hp).mpr hm |>.symm
   exact ValuationSubring.apply_eq_self_of_pow_apply_eq_self_of_wild P hP hρ hcop hfix

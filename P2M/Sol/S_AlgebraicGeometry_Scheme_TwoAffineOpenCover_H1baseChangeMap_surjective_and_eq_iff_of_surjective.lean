@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverH1BaseChange
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_structureSheaf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverH1BaseChange
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_structureSheaf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_H1baseChangeMap_surjective_and_eq_iff_of_surjective
 
 set_option autoImplicit false
@@ -40,8 +45,7 @@ theorem one_tmul_eq_one_tmul_iff (hA : Function.Surjective (algebraMap R A)) {M 
     TensorProduct.congr e.symm.toLinearEquiv (LinearEquiv.refl R M) ≪≫ₗ
       TensorProduct.quotTensorEquivQuotSMul M (RingHom.ker (Algebra.ofId R A))
   have hΨ : ∀ x : M, Ψ ((1 : A) ⊗ₜ[R] x) = Submodule.Quotient.mk x := fun x => by
-    simp only [Ψ, LinearEquiv.trans_apply, TensorProduct.congr_tmul, AlgEquiv.toLinearEquiv_apply, map_one,
-      LinearEquiv.refl_apply]
+    simp only [Ψ, LinearEquiv.trans_apply, TensorProduct.congr_tmul, AlgEquiv.toLinearEquiv_apply, map_one]
     exact TensorProduct.quotTensorEquivQuotSMul_mk_one_tmul _ x
   rw [← hk, ← Ψ.injective.eq_iff, hΨ, hΨ, Submodule.Quotient.eq]
 

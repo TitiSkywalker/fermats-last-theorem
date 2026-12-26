@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isOrbitalIntegral_scalar_mul_and_isWeightedOrbitalIntegral_scalar_mul_of_comp_scalar_mul
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem localCentralizer_scalar_mul (γ : GL (Fin 2) (v.adicCompletion K)) (c : 
     localCentralizer K v γ = localCentralizer K v (Matrix.GeneralLinearGroup.scalar (Fin 2) c * γ) := by
   have hc := Subgroup.mem_center_iff.mp (scalar_mem_center K v c)
   ext t
-  simp only [localCentralizer, Subgroup.mem_centralizer_iff, Set.mem_singleton_iff, forall_eq]
+  simp only [Subgroup.mem_centralizer_iff, Set.mem_singleton_iff, forall_eq]
   constructor
   · intro h
     calc Matrix.GeneralLinearGroup.scalar (Fin 2) c * γ * t = Matrix.GeneralLinearGroup.scalar (Fin 2) c * (γ * t) := by
@@ -91,7 +96,7 @@ theorem integral_eq_of_eq (γ γ' : GL (Fin 2) (v.adicCompletion K)) (hCC : loca
           one_mem_localIntegralSet K v⟩ }
   have hK₀ : (K₀ : Set (localCentralizer K v γ')) = Subtype.val ⁻¹' localIntegralSet K v := rfl
   have hmeas : Measurable (ce : localCentralizer K v γ → localCentralizer K v γ') :=
-    Continuous.measurable (by exact ce.toHomeomorph.continuous)
+    Continuous.measurable (ce.toHomeomorph.continuous)
   have e1 : Measure.haarMeasure K₀ = Measure.map ce τ := by
     rw [Measure.haarMeasure_eq_iff, hK₀, Measure.map_apply hmeas hopen.measurableSet]
     exact hτ1

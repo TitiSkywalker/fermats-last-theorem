@@ -1,7 +1,13 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Definitions.Def_HaarQuotient
-import P2M.Util
-import P2M.Sol.S_HaarQuotient_exists_forall_integral_withDensity_density_eq_smul_of_isHaarMeasure
+module
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Definitions.Def_HaarQuotient
+public import P2M.Util
+public import P2M.Sol.S_HaarQuotient_exists_forall_integral_withDensity_density_eq_smul_of_isHaarMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

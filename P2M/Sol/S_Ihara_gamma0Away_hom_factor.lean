@@ -1,28 +1,27 @@
-import Definitions.Def_IharaMennickeCarrier
-import Theorems.Thm_Ihara_gamma0Fin_hom_factor
-import Definitions.Def_IharaGamma0Fin
-import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Theorems.Thm_Ihara_amalgamToGamma0Away_injective
-import Theorems.Thm_Ihara_amalgamToGamma0Away_surjective
-import Definitions.Def_IharaAmalgam
-import Definitions.Def_IharaAmalgamMap
-import Mathlib.GroupTheory.Schreier
-import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
-import Theorems.Thm_Ihara_mennickeCSP_of_coprime_of_stem
-import Theorems.Thm_Ihara_pow_card_mem_mennickeQ_mul
-import Definitions.Def_SchurMultiplierTrivial
-import Theorems.Thm_Ihara_commutator_eq_top_and_hasTrivialSchurMultiplier_SL2_ZMod
-import Theorems.Thm_Ihara_prime_dvd_card_SL2_ZMod_two_pow_mul_three_pow
-import Theorems.Thm_Ihara_ihxw14_dio_lemma22_statement_unconditional
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.FieldTheory.Finite.Basic
-import Theorems.Thm_Ihara_principalCongruenceAway_le_commutator_sup_mennickeQ
-import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_prime_pow
-import Theorems.Thm_Ihara_isPerfect_SL2_ZMod_prime_pow
-import P2M.Util
+module
+public import Definitions.Def_IharaMennickeCarrier
+public import Theorems.Thm_Ihara_gamma0Fin_hom_factor
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Theorems.Thm_Ihara_amalgamToGamma0Away_injective
+public import Theorems.Thm_Ihara_amalgamToGamma0Away_surjective
+public import Mathlib.GroupTheory.Schreier
+public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+public import Theorems.Thm_Ihara_mennickeCSP_of_coprime_of_stem
+public import Theorems.Thm_Ihara_pow_card_mem_mennickeQ_mul
+public import Theorems.Thm_Ihara_commutator_eq_top_and_hasTrivialSchurMultiplier_SL2_ZMod
+public import Theorems.Thm_Ihara_prime_dvd_card_SL2_ZMod_two_pow_mul_three_pow
+public import Theorems.Thm_Ihara_ihxw14_dio_lemma22_statement_unconditional
+public import Theorems.Thm_Ihara_principalCongruenceAway_le_commutator_sup_mennickeQ
+public import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_prime_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_gamma0Away_hom_factor
 
 set_option Elab.async false
+set_option Elab.async true
 
 namespace Ihara
 p2m_export "Ihara" "mennickeA mennickeA_coe mennickeA_pow_coe slAwayReduction slAwayReduction_coe principalCongruenceAway mem_principalCongruenceAway_iff MennickeCSP qInv qInv_mul_natCast_q mennickeU mennickeU_coe mennickeQ mennickeZ MennickeLemma21 ZAway Gamma0Away mem_Gamma0Away slToAway coe_slToAway vertexZero vertexOne amalgamToAway_vertex_zero amalgamToAway_vertex_one amalgamToGamma0Away coe_amalgamToGamma0Away iharaAmalgam iharaVertex iharaVertex_range_sup zAwayToZMod zAwayToZMod_algebraMap zAwayToZMod_natCast_self gamma0AwayUnitsChar gamma0AwayUnitsChar_coe vertexZeroAway gamma0Fin_hom_factor Gamma0Fin gamma0FinUnitsChar gamma0FinUnitsChar_coe amalgamToGamma0Away_injective amalgamToGamma0Away_surjective mennickeCSP_of_coprime_of_stem HasTrivialSchurMultiplier pow_card_mem_mennickeQ_mul commutator_eq_top_and_hasTrivialSchurMultiplier_SL2_ZMod prime_dvd_card_SL2_ZMod_two_pow_mul_three_pow ihxw14_dio_lemma22_statement_unconditional principalCongruenceAway_le_commutator_sup_mennickeQ hasTrivialSchurMultiplier_SL2_ZMod_prime_pow isPerfect_SL2_ZMod_prime_pow"
@@ -92,7 +91,7 @@ theorem slToAway_mennickeA_coe :
       !![1, 0; 1, 1] := by
   rw [coe_slToAway, mennickeA_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem slToAway_mennickeA_pow_coe (k : ℕ) :
     (((slToAway q mennickeA) ^ k : SL(2, ZAway q)) :
@@ -100,7 +99,7 @@ theorem slToAway_mennickeA_pow_coe (k : ℕ) :
       !![1, 0; ((k : ℕ) : ZAway q), 1] := by
   rw [← map_pow, coe_slToAway, mennickeA_pow_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem sl2coeA3_mul {R : Type*} [CommRing R] (A B : SL(2, R)) :
     ((A * B : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) = (A : Matrix (Fin 2) (Fin 2) R) * B := rfl
@@ -297,7 +296,7 @@ theorem exists_addMonoidHom_zmod_primePow_ne_zero {B : Type*} [AddCommGroup B] [
         have h' : (0, of (fun i => ZMod (p i ^ e i)) i t) = (0 : (Fin n →₀ ℤ) × ⨁ i, ZMod (p i ^ e i)) := by
           rw [← f.apply_symm_apply (0, of _ i t), ← hy, h0, map_zero]
         have := congrArg (fun z : (Fin n →₀ ℤ) × ⨁ i, ZMod (p i ^ e i) => z.2 i) h'
-        simp only [of_eq_same, Prod.snd_zero, DirectSum.zero_apply] at this
+        simp only [of_eq_same, DirectSum.zero_apply] at this
         exact ht0 this
       have hpy : p i • y = 0 := by
         apply f.injective
@@ -324,7 +323,7 @@ theorem exists_addMonoidHom_zmod_primePow_ne_zero {B : Type*} [AddCommGroup B] [
       (Int.castAddHom (ZMod (5 ^ v.natAbs))).comp
         ((Finsupp.applyAddHom j).comp ((AddMonoidHom.fst _ _).comp f.toAddMonoidHom)), ?_⟩
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.coe_fst,
-      AddEquiv.coe_toAddMonoidHom, Finsupp.applyAddHom_apply, Int.coe_castAddHom, ← hv]
+      Finsupp.applyAddHom_apply, Int.coe_castAddHom, ← hv]
     rw [Ne, ZMod.intCast_zmod_eq_zero_iff_dvd]
     intro hdvd
     apply hj
@@ -342,8 +341,8 @@ theorem exists_monoidHom_zmod_primePow_ne_one {B : Type*} [CommGroup B] [Group.F
   refine ⟨ℓ, k, hℓ, h5,
     { toFun := fun x => Multiplicative.ofAdd (φ (Additive.ofMul x))
       map_one' := by simp
-      map_mul' := fun x y => by simp [ofMul_mul] }, ?_⟩
-  simpa using hφ
+      map_mul' := fun x y => by simp }, ?_⟩
+  exact hφ
 
 end Ihara
 p2m_reactivate "P2MW.S_Ihara_gamma0Away_hom_factor.Ihara"
@@ -541,8 +540,7 @@ theorem principalCongruenceAway_le_gamma0Away (hNq : Nat.Coprime N q) :
   rw [mem_Gamma0Away]
   refine natCast_dvd_of_zAwayToZMod_eq_zero N q hNq ?_
   have h := congrArg (fun x : SL(2, ZMod N) => (x : Matrix (Fin 2) (Fin 2) (ZMod N)) 1 0) hg
-  simp only [slAwayReduction_coe, Matrix.map_apply, Matrix.SpecialLinearGroup.coe_one,
-    Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide)] at h
+  simp only [slAwayReduction_coe, Matrix.map_apply, Matrix.SpecialLinearGroup.coe_one] at h
   exact h
 
 theorem dvd_of_slToAway_mennickeA_pow_mem_gamma0Away (hNq : Nat.Coprime N q) {m : ℕ}
@@ -974,7 +972,7 @@ theorem SL2_reduction_surjective (N : ℕ) [NeZero N] :
   refine ⟨⟨!![α, β; γ, δ], by rw [Matrix.det_fin_two_of]; exact h1⟩, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simpa [SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply]
+    simpa [SpecialLinearGroup.map_apply_coe, Matrix.map_apply]
       using ‹_›
 
 end Lifting

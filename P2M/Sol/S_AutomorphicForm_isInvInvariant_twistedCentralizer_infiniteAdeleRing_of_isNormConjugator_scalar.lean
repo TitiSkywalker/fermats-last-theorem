@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import Definitions.Def_M4aHerbrand_ArchSemilocal
-import Theorems.Thm_AutomorphicForm_exists_mulEquiv_generalLinearGroup_tensorProduct_infiniteAdeleRing_pi
-import Theorems.Thm_AutomorphicForm_exists_ringEquiv_tensorProduct_infiniteAdeleRing_pi_forall_tmul
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import Theorems.Thm_AutomorphicForm_isInvInvariant_twistedCentralizer_completion_of_isNormConjugator_scalar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_mulEquiv_generalLinearGroup_tensorProduct_infiniteAdeleRing_pi
+public import Theorems.Thm_AutomorphicForm_exists_ringEquiv_tensorProduct_infiniteAdeleRing_pi_forall_tmul
+public import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+public import Theorems.Thm_AutomorphicForm_isInvInvariant_twistedCentralizer_completion_of_isNormConjugator_scalar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isInvInvariant_twistedCentralizer_infiniteAdeleRing_of_isNormConjugator_scalar
 
 set_option autoImplicit false
@@ -262,7 +265,7 @@ theorem thetaK_scalar (c : (InfiniteAdeleRing K)ˣ) :
   refine Units.ext (Matrix.ext fun i j => ?_)
   rw [thetaK_val]
   simp only [Matrix.GeneralLinearGroup.scalar, Units.coe_map, MonoidHom.coe_coe, RingHom.toMonoidHom_eq_coe,
-    Matrix.scalar_apply, Matrix.diagonal_apply, val_unitAt]
+    Matrix.scalar_apply, Matrix.diagonal_apply]
   split_ifs <;> rfl
 
 variable {K L} in
@@ -412,7 +415,7 @@ theorem isInvInvariant_pi (ν : ∀ i, Measure (G i)) [∀ i, SigmaFinite (ν i)
   rw [Measure.map_apply measurable_inv (MeasurableSet.univ_pi hs)]
   have hpre : (Inv.inv ⁻¹' Set.pi Set.univ s : Set (Π i, G i)) = Set.pi Set.univ fun i => (s i)⁻¹ := by
     ext x
-    simp [Set.mem_pi]
+    simp
   rw [hpre, Measure.pi_pi]
   exact Finset.prod_congr rfl fun i _ => Measure.measure_inv (ν i) (s i)
 

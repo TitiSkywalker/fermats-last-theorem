@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_IsOpen_exists_numberField_ker_restrictNormalHom_le
-import Theorems.Thm_FrobeniusDensity_frobeniusPowerDense_of_le_ker
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Theorems.Thm_IsOpen_exists_numberField_ker_restrictNormalHom_le
+public import Theorems.Thm_FrobeniusDensity_frobeniusPowerDense_of_le_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_of_isOpen
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

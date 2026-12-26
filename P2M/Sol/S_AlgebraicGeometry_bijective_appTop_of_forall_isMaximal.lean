@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_bijective_appTop_of_forall_isMaximal
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -27,7 +32,7 @@ noncomputable def γ : (Γ(X, ⊤) : Type u) →+* ΓP q P := (pullback.fst q (�
 theorem hw (r : R) : ψ q P (algebraMap R (A P) r) = γ q P (φ q r) := by
   have w := (AlgebraicGeometry.isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat (k := (R : Type u)) q (A P)).w
   have := congrArg (fun f => (CommRingCat.Hom.hom f) r) w
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at this
+  simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at this
   exact this
 
 end P2LocAux

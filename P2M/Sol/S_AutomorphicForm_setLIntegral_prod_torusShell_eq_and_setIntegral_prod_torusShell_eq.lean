@@ -1,25 +1,28 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_diagOne_mul
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
-import Theorems.Thm_NumberField_AdelicHeight_exists_forall_measureReal_inter_ideleNorm_mem_Icc_eq_mul_log_and_setIntegral_weight_comp_eq
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_Idele_secondCountableTopology_and_semiLocalUnits_and_archUnits_and_integralUnits_and_surjective_and_isCompact_box
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_diagOne_mul
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
+public import Theorems.Thm_NumberField_AdelicHeight_exists_forall_measureReal_inter_ideleNorm_mem_Icc_eq_mul_log_and_setIntegral_weight_comp_eq
+public import Theorems.Thm_NumberField_Idele_secondCountableTopology_and_semiLocalUnits_and_archUnits_and_integralUnits_and_surjective_and_isCompact_box
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setLIntegral_prod_torusShell_eq_and_setIntegral_prod_torusShell_eq
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply UnramifiedWhittaker.ProductMeasureData.mk.injEq UnramifiedWhittaker.ProductMeasureData.mk.sizeOf_spec
@@ -42,7 +45,7 @@ variable (L : Type) [Field L] [NumberField L]
 theorem det_centralScalar (z : (AdeleRing (𝓞 L) L)ˣ) :
     Matrix.GeneralLinearGroup.det (AutomorphicForm.centralScalar (𝓞 L) L z) = z * z := by
   apply Units.ext
-  simp [AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.scalar]
+  simp [AutomorphicForm.centralScalar]
   ring
 
 theorem det_diagOne (t : (AdeleRing (𝓞 L) L)ˣ) :
@@ -55,11 +58,9 @@ theorem adelicWeyl_mul_diagOne (t : (AdeleRing (𝓞 L) L)ˣ) :
       AutomorphicForm.centralScalar (𝓞 L) L t * diagOne t⁻¹ * AutomorphicForm.adelicWeyl (𝓞 L) L := by
   apply Units.ext
   ext i j
-  simp only [Units.val_mul, AutomorphicForm.adelicWeyl, AutomorphicForm.globalPoints, AutomorphicForm.gl2Weyl,
-    AutomorphicForm.centralScalar, diagOne]
+  simp only [Units.val_mul, AutomorphicForm.adelicWeyl, AutomorphicForm.globalPoints, AutomorphicForm.centralScalar, diagOne]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar,
-      Matrix.diagonal]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar]
 
 theorem ideleNorm_det_psi_mul (z t : (AdeleRing (𝓞 L) L)ˣ) (y : AutomorphicForm.AdelicGL2 (𝓞 L) L) :
     NumberField.TateGlobal.ideleNorm L
@@ -85,7 +86,7 @@ theorem ideleNorm_inv (t : (AdeleRing (𝓞 L) L)ˣ) :
     rw [one_mul] at h'
     have hp := NumberField.TateGlobal.ideleNorm_pos (F := L) 1
     field_simp at h'
-    nlinarith [h', hp]
+    linarith [h', hp]
   rw [h1] at h
   have hp := NumberField.TateGlobal.ideleNorm_pos (F := L) t
   field_simp
@@ -253,7 +254,7 @@ theorem measure_inter_level_eq_zero (hVpos : 0 < V)
 theorem setOf_sq_mul_mem_Icc (hpos : ∀ x, 0 < nrm x) (m α β : ℝ) (hm : 0 < m) :
     {x | nrm x ^ 2 * m ∈ Set.Icc α β} = {x | nrm x ∈ Set.Icc (Real.sqrt (α / m)) (Real.sqrt (β / m))} := by
   ext x
-  simp only [Set.mem_setOf_eq, Set.mem_Icc]
+  simp only [Set.mem_setOf_eq]
   have hx := hpos x
   constructor
   · rintro ⟨h1, h2⟩
@@ -404,7 +405,7 @@ theorem solution
           NumberField.TateGlobal.ideleNorm K a ≤ Real.exp ((R - Real.log (NumberField.AdelicHeight.adelicHeight L y)) / (Module.finrank K L : ℕ))) ∨
           (Real.exp ((R - Real.log (NumberField.AdelicHeight.adelicHeight L y)) / (Module.finrank K L : ℕ)) < NumberField.TateGlobal.ideleNorm K a ∧ NumberField.TateGlobal.ideleNorm K a < Real.exp ((Real.log (NumberField.AdelicHeight.adelicHeight L (AutomorphicForm.adelicWeyl (𝓞 L) L * y)) - R) / (Module.finrank K L : ℕ)))} =
           {a | NumberField.TateGlobal.ideleNorm K a ∈ Set.Icc (Real.exp ((Real.log (NumberField.AdelicHeight.adelicHeight L (AutomorphicForm.adelicWeyl (𝓞 L) L * y)) - R) / (Module.finrank K L : ℕ))) (Real.exp ((R - Real.log (NumberField.AdelicHeight.adelicHeight L y)) / (Module.finrank K L : ℕ)))} := by
-        ext a; simp only [Set.mem_setOf_eq, Set.mem_Icc]
+        ext a; simp only [Set.mem_setOf_eq]
         constructor
         · rintro (h | h)
           · exact h
@@ -422,7 +423,7 @@ theorem solution
           (Real.exp ((R - Real.log (NumberField.AdelicHeight.adelicHeight L y)) / (Module.finrank K L : ℕ)) < NumberField.TateGlobal.ideleNorm K a ∧ NumberField.TateGlobal.ideleNorm K a < Real.exp ((Real.log (NumberField.AdelicHeight.adelicHeight L (AutomorphicForm.adelicWeyl (𝓞 L) L * y)) - R) / (Module.finrank K L : ℕ)))} =
           {a | NumberField.TateGlobal.ideleNorm K a ∈ Set.Icc (Real.exp ((R - Real.log (NumberField.AdelicHeight.adelicHeight L y)) / (Module.finrank K L : ℕ))) (Real.exp ((Real.log (NumberField.AdelicHeight.adelicHeight L (AutomorphicForm.adelicWeyl (𝓞 L) L * y)) - R) / (Module.finrank K L : ℕ)))} \
             ({a | NumberField.TateGlobal.ideleNorm K a = Real.exp ((R - Real.log (NumberField.AdelicHeight.adelicHeight L y)) / (Module.finrank K L : ℕ))} ∪ {a | NumberField.TateGlobal.ideleNorm K a = Real.exp ((Real.log (NumberField.AdelicHeight.adelicHeight L (AutomorphicForm.adelicWeyl (𝓞 L) L * y)) - R) / (Module.finrank K L : ℕ))}) := by
-        ext a; simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_diff, Set.mem_union]
+        ext a; simp only [Set.mem_setOf_eq, Set.mem_diff, Set.mem_union]
         constructor
         · rintro (h | h)
           · exfalso; linarith [h.1, h.2]
@@ -559,7 +560,7 @@ theorem solution
       rw [← lintegral_indicator_one hEm, ← hmain]
       refine lintegral_congr (fun p => ?_)
       rw [← hnorm p, hTE p]
-      simp only [Set.indicator_apply, Pi.one_apply]
+      simp only [Set.indicator_apply]
       split_ifs <;> simp
     refine ⟨?_, ?_⟩
     · rw [IntegrableOn, show (fun p : (AdeleRing (𝓞 L) L)ˣ × (AdeleRing (𝓞 K) K)ˣ => (Set.indicator {g : AdelicGL2 (𝓞 L) L | NumberField.TateGlobal.ideleNorm L (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc α β}

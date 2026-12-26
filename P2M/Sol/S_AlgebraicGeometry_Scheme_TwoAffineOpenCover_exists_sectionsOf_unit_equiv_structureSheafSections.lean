@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Mathlib.AlgebraicGeometry.Modules.Sheaf
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_sectionsOf_unit_equiv_structureSheafSections
 
 set_option autoImplicit false

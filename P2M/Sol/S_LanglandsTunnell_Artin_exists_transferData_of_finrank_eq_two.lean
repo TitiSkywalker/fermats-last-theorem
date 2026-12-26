@@ -1,56 +1,20 @@
-import Definitions.Def_NarrowRayClassGroup
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Mathlib.NumberTheory.NumberField.AdeleRing
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import Mathlib.Analysis.AbsoluteValue.Equivalence
-import Definitions.Def_LanglandsTunnell_ArtinFrobenius
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.FieldTheory.Finiteness
-import Mathlib.RingTheory.Ideal.Norm.RelNorm
-import Mathlib.NumberTheory.NumberField.Norm
-import Mathlib.Data.ZMod.Basic
-import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.GroupTheory.QuotientGroup.Defs
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Algebra.Group.Subgroup.Lattice
-import Mathlib.GroupTheory.Index
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Definitions.Def_LanglandsTunnell_Lift48
-import Mathlib.Algebra.Group.Submonoid.Membership
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Sqrt
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_TaylorWiles_Primes
-import Definitions.Def_LanglandsTunnell_C8Character
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.Data.Nat.Totient
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Algebra.BigOperators.Associated
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.RingTheory.IntegralDomain
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.FieldTheory.LinearDisjoint
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Theorems.Thm_HeckeCharacter_ideleFirstIneqDataAt_of_isCyclic
-import Theorems.Thm_M4aKummer_normClassIndex_dvd_card_aut
-import P2M.Util
+module
+public import Definitions.Def_NarrowRayClassGroup
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Definitions.Def_LanglandsTunnell_Lift48
+public import Definitions.Def_AutomorphicForm_HeckeEigensystem
+public import Definitions.Def_TaylorWiles_Primes
+public import Definitions.Def_LanglandsTunnell_C8Character
+public import Theorems.Thm_HeckeCharacter_ideleFirstIneqDataAt_of_isCyclic
+public import Theorems.Thm_M4aKummer_normClassIndex_dvd_card_aut
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_Artin_exists_transferData_of_finrank_eq_two
@@ -336,7 +300,7 @@ private theorem isAdjuster_principal_self (𝔣 : Ideal (𝓞 K)) (α : Kˣ) :
     IsAdjuster K 𝔣 (Units.map (algebraMap K (AdeleRing (𝓞 K) K)) α) α := by
   refine ⟨fun v _ => ?_, fun τ => ?_⟩
   · have h1 : adjFinV K (Units.map (algebraMap K (AdeleRing (𝓞 K) K)) α) α v = 1 := by
-      unfold adjFinV; simp only [mul_inv_cancel, Units.val_one]
+      unfold adjFinV; simp only [mul_inv_cancel]
       exact fad_one_apply K v
     show Valued.v (adjFinV K _ α v) = 1 ∧ Valued.v (adjFinV K _ α v - 1) ≤ _
     rw [h1]
@@ -352,7 +316,7 @@ private theorem adjFinV_ratio (u : (AdeleRing (𝓞 K) K)ˣ) (α α' : Kˣ) (v :
     ((x : FiniteAdeleRing (𝓞 K) K) : FiniteAdeleRing (𝓞 K) K) v)
     (congrArg (projFin K) (adj_adele_ratio K u α α'))
   rw [map_mul, map_inv, projFin_principal] at hkey
-  simp only [Units.val_mul, fad_mul_apply, fad_units_inv_apply, projFin_val] at hkey
+  simp only [Units.val_mul, fad_mul_apply, fad_units_inv_apply] at hkey
   rw [show ((FiniteAdeleRing.unitEmbedding (𝓞 K) K (α * α'⁻¹) : (FiniteAdeleRing (𝓞 K) K)ˣ) :
       FiniteAdeleRing (𝓞 K) K) v = (((α * α'⁻¹ : Kˣ) : K) : v.adicCompletion K) from by
     rw [FiniteAdeleRing.unitEmbedding_apply]; exact FiniteAdeleRing.algebraMap_apply ..] at hkey
@@ -642,7 +606,7 @@ private theorem denseRange_algebraMap_pi_mixedAbs (S : Finset (HeightOneSpectrum
     by_cases hw : u = w
     · rw [← hw, Pi.single_eq_same]
       have : mixedAbs K S u (a u)⁻¹ < 1 := by
-        simpa [← inv_pow, inv_lt_one_iff₀] using .inr (hx u).1
+        simpa [inv_lt_one_iff₀] using .inr (hx u).1
       simpa using (WithAbs.tendsto_one_div_one_add_pow_nhds_one this).mul_const (z u)
     · rw [Pi.single_eq_of_ne (M := fun i ↦ WithAbs (mixedAbs K S i)) hw (z w)]
       have haw0 : a w ≠ 0 := fun ha => by
@@ -750,8 +714,7 @@ private theorem cong_of_completion_close {v : HeightOneSpectrum (𝓞 K)} {α : 
   · have hfac : U * αv⁻¹ - 1 = (U - αv) * αv⁻¹ := by
       field_simp
     rw [hfac, norm_mul, norm_inv, hαeq, norm_sub_rev]
-    calc ‖αv - U‖ * ‖U‖⁻¹ ≤ (‖U‖ * δ) * ‖U‖⁻¹ := by
-          exact mul_le_mul_of_nonneg_right h.le (inv_nonneg.mpr hUpos.le)
+    calc ‖αv - U‖ * ‖U‖⁻¹ ≤ (‖U‖ * δ) * ‖U‖⁻¹ := mul_le_mul_of_nonneg_right h.le (inv_nonneg.mpr hUpos.le)
       _ = δ := by field_simp
 
 private theorem adjCompEq (u : (AdeleRing (𝓞 K) K)ˣ) (α : Kˣ) (v : HeightOneSpectrum (𝓞 K)) :
@@ -886,7 +849,7 @@ private theorem exists_isAdjuster {𝔣 : Ideal (𝓞 K)} (h𝔣 : 𝔣 ≠ ⊥)
     have hstep : ‖FinitePlace.embedding v α - fadComp K u v‖
         < ‖fadComp K u v‖ * ‖FinitePlace.embedding v (γ : K)‖ := by
       have hα_fin := hα_at (Sum.inr ⟨v, hvS⟩)
-      simp only [hz, Sum.elim_inr, NumberField.mixedAbs] at hα_fin
+      simp only [Sum.elim_inr, NumberField.mixedAbs] at hα_fin
 
       have h1 : ‖FinitePlace.embedding v α - FinitePlace.embedding v (tv v hvS)‖ < r := by
         rw [← map_sub]; exact hα_fin
@@ -920,7 +883,7 @@ private theorem exists_isAdjuster {𝔣 : Ideal (𝓞 K)} (h𝔣 : 𝔣 ≠ ⊥)
     have hclose : (placeOf K τ) (α - archTgt (placeOf K τ)) < (placeOf K τ) (archTgt (placeOf K τ)) := by
       rw [habs_tgt]
       have := hα_at (Sum.inl (placeOf K τ))
-      simp only [hz, Sum.elim_inl, NumberField.mixedAbs] at this
+      simp only [Sum.elim_inl, NumberField.mixedAbs] at this
       exact this.trans hr1
     have hsign_iff := sign_eq_of_withAbs_dist_lt K τ α (archTgt (placeOf K τ))
       (harchTgt_ne _) hclose
@@ -1571,7 +1534,7 @@ private theorem norm_int_cast_eq_one_of_sub_one_mem {α : 𝓞 K}
       : Matrix (Module.Free.ChooseBasisIndex ℤ (𝓞 K))
         (Module.Free.ChooseBasisIndex ℤ (𝓞 K)) (ZMod q)) = 0 := by
     ext i j
-    simp [Matrix.smul_apply, nsmul_eq_mul]
+    simp [Matrix.smul_apply]
   rw [h1, hαeq, map_add, map_one, map_nsmul, map_add, map_one, map_nsmul, h0, add_zero,
     Matrix.det_one]
 
@@ -1685,7 +1648,7 @@ private theorem raySymbol_normClass_coe {I : Ideal (𝓞 K)} (hI : I ≠ ⊥)
     ((raySymbol K (normClass K q) (I : FractionalIdeal ((𝓞 K)⁰) K) : (ZMod q)ˣ) : ZMod q)
       = (Ideal.absNorm I : ZMod q) := by
   classical
-  have hI0 : I ≠ 0 := by simpa using hI
+  have hI0 : I ≠ 0 := hI
   have hvcop : ∀ v : HeightOneSpectrum (𝓞 K), v.asIdeal ∣ I →
       Nat.Coprime (Ideal.absNorm v.asIdeal) q := by
     intro v hvI
@@ -1795,7 +1758,7 @@ private theorem normClassKillsRay {𝔣 : Ideal (𝓞 K)} (hq𝔣 : Ideal.span {
         ((Ideal.span {α} : Ideal (𝓞 K)) : FractionalIdeal ((𝓞 K)⁰) K) = 1 := by
   intro α hα0 hα1 hpos
   have hspan : (Ideal.span {α} : Ideal (𝓞 K)) ≠ ⊥ := by
-    simpa [Ideal.span_singleton_eq_bot] using hα0
+    simpa using hα0
   have hα1q : α - 1 ∈ Ideal.span {(q : 𝓞 K)} := Ideal.le_of_dvd hq𝔣 hα1
   have hcop : (Ideal.span {α} : Ideal (𝓞 K)) ⊔ Ideal.span {(q : 𝓞 K)} = ⊤ := by
     rw [Ideal.eq_top_iff_one]
@@ -1910,7 +1873,7 @@ private theorem intNorm_sub_one_mem_of_sub_one_mem (𝔠 : Ideal (𝓞 k)) (y : 
     have h1 : embO σ (y - 1) ∈ (𝔠.map (algebraMap (𝓞 k) (𝓞 E))).map (embO σ) :=
       Ideal.mem_map_of_mem (embO σ) hy
     rw [Ideal.map_map, embO_comp σ] at h1
-    simpa [map_sub] using h1
+    simpa using h1
   have hPsub : (∏ σ : E →ₐ[k] AlgebraicClosure k, embO σ y) - 1
       ∈ 𝔠.map (algebraMap (𝓞 k) (𝓞 (NCl k E))) :=
     prod_sub_one_mem _ _ _ fun σ _ => hmem σ
@@ -2059,7 +2022,7 @@ private theorem fNC2_eq_mk_gcop (𝔠 : Ideal (𝓞 k)) (w : HeightOneSpectrum (
   classical
   unfold fNC2 gcopNC2
   split
-  · simp only [primeClass, ← map_pow]; rfl
+  · simp only [primeClass]; rfl
   · rw [map_one]
 
 private theorem coe_raySymbol_gcop_eq_fracRelNormUnit {𝔠 : Ideal (𝓞 k)} (α : 𝓞 E) (hα0 : α ≠ 0)
@@ -2222,7 +2185,7 @@ private theorem fracRelNormUnit_toPrincipalIdeal (α : Eˣ) :
   congr 1 <;>
     · rw [← toPrincipalIdeal_algebraMap k]
       exact congrArg _ (Units.ext (by
-        simp only [Units.coe_map, Units.val_mk0]
+        simp only [Units.val_mk0]
         exact Algebra.algebraMap_intNorm (K := k) (L := E) _))
 
 private theorem ideleContentHom_comp_ideleNorm (𝔠 : Ideal (𝓞 k)) (h𝔠 : 𝔠 ≠ ⊥)
@@ -4513,7 +4476,7 @@ private theorem admissibleExp_le (w' : HeightOneSpectrum (𝓞 E)) (v₀ : Heigh
   unfold admissibleExp
   rw [htower2, htower3]
   have h1 : 1 ≤ Ideal.ramificationIdx' v₀.asIdeal w'.asIdeal := Nat.one_le_iff_ne_zero.mpr he'
-  nlinarith [h1]
+  linarith [h1]
 
 end Exponent
 p2m_reactivate "P2MW.S_LanglandsTunnell_Artin_exists_transferData_of_finrank_eq_two.LanglandsTunnell P2MW.S_LanglandsTunnell_Artin_exists_transferData_of_finrank_eq_two.LanglandsTunnell.P2 P2MW.S_LanglandsTunnell_Artin_exists_transferData_of_finrank_eq_two.LanglandsTunnell.P2.Artin P2MW.S_LanglandsTunnell_Artin_exists_transferData_of_finrank_eq_two.M4aP2 P2MW.S_LanglandsTunnell_Artin_exists_transferData_of_finrank_eq_two.LanglandsTunnell.P2.Artin.Ambient"
@@ -4530,7 +4493,7 @@ private theorem resHom_mem_inertia {𝔓 : Ideal (𝓞 N)} {σ : N ≃ₐ[E] N} 
     resHom K L E N σ ∈ (𝔓.under (𝓞 L)).inertia (L ≃ₐ[K] L) := by
   intro y
   have h := hσ (algebraMap (𝓞 L) (𝓞 N) y)
-  simp only [Submodule.mem_toAddSubgroup, Ideal.under_def, Ideal.mem_comap, map_sub] at h ⊢
+  simp only [Submodule.mem_toAddSubgroup, Ideal.mem_comap, map_sub] at h ⊢
   have heq : algebraMap (𝓞 L) (𝓞 N) (resHom K L E N σ • y) = σ • algebraMap (𝓞 L) (𝓞 N) y :=
     RingOfIntegers.ext (AlgEquiv.restrictNormal_commutes (σ.restrictScalars K) L (y : L))
   rwa [heq]
@@ -4688,7 +4651,7 @@ private theorem eight_dvd_sub_one_of_dvd_pow_four_add_one {q N : ℕ} (hq : q.Pr
 private theorem pow_two_pow_add_one_dvd_pow_two_pow_sub_one {N a b : ℕ} (hab : a < b) :
     N ^ (2 ^ a) + 1 ∣ N ^ (2 ^ b) - 1 := by
   rcases Nat.eq_zero_or_pos N with rfl | hN
-  · simp [Nat.zero_pow (Nat.two_pow_pos a)]
+  · simp
   have h1le : 1 ≤ N ^ (2 ^ a) := Nat.one_le_iff_ne_zero.mpr (pow_ne_zero _ hN.ne')
   have h1 : N ^ (2 ^ a) + 1 ∣ N ^ (2 ^ (a + 1)) - 1 := by
     refine ⟨N ^ (2 ^ a) - 1, ?_⟩
@@ -6473,7 +6436,7 @@ private theorem isUnit_mulSingle (x : v.adicCompletion K) (hx : x ≠ 0) [Decida
     · rw [Pi.mulSingle_eq_of_ne h]; exact one_ne_zero
   · filter_upwards [show ({v}ᶜ : Set (HeightOneSpectrum (𝓞 K))) ∈ Filter.cofinite by simp] with w hw
     show Valued.v (Pi.mulSingle (M := fun w : HeightOneSpectrum (𝓞 K) => w.adicCompletion K) v x w) = 1
-    rw [Pi.mulSingle_eq_of_ne (by simpa using hw), map_one]
+    rw [Pi.mulSingle_eq_of_ne (hw), map_one]
 
 open scoped Classical in
 
@@ -6704,7 +6667,7 @@ private theorem range_relNormCTM_eq (𝔣 : Ideal (𝓞 K)) :
         primeUnit K (w.under (𝓞 K)) ^ ((w.under (𝓞 K)).asIdeal.inertiaDeg' w.asIdeal)))).subgroupOf (coprimeToModulus K 𝔣) := by
   rw [← fracRelNormUnit_eq_kummerNorm]
   ext x
-  simp only [MonoidHom.mem_range, Subgroup.mem_subgroupOf, Subgroup.mem_map]
+  simp only [MonoidHom.mem_range, Subgroup.mem_subgroupOf]
   constructor
   · rintro ⟨y, rfl⟩
     exact ⟨(y : (FractionalIdeal ((𝓞 L)⁰) L)ˣ), y.2, (coe_relNormCTM K L y).symm⟩
@@ -7453,7 +7416,7 @@ theorem solution
     simp only [N', ω', dif_pos hp, MonoidHom.comp_apply]
     exact hcompat_of_core (D ⟨p, hp⟩) _
   · intro p hp x hx
-    simp only [N', ω', dif_pos hp, MonoidHom.comp_apply] at hx ⊢
+    simp only [N', ω', dif_pos hp] at hx ⊢
     exact hker_of_core (D ⟨p, hp⟩) (atd_hCSb h2 _) (atd_hFI h2 _) _ hx
   · intro p hp
     simp only [N', P', dif_pos hp, MonoidHom.comp_apply, Pi.evalMonoidHom_apply, Pi.mulSingle_eq_same]

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_conj_mem_of_isOpen
-import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_conj_mem_of_isOpen
+public import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_index_two_stable_line_of_trace_frobenius_eq_zero_of_modEq_two
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -40,8 +45,7 @@ private theorem exists_notMem_span_singleton (hV : finrank K V = 2) (x : V) :
   by_contra hcon
   have h : ∀ y, y ∈ Submodule.span K {x} := fun y => by_contra fun hy => hcon ⟨y, hy⟩
   have htop : Submodule.span K {x} = ⊤ := Submodule.eq_top_iff'.mpr h
-  have h1 : finrank K (Submodule.span K {x}) ≤ 1 := by
-    simpa using finrank_span_le_card ({x} : Set V)
+  have h1 : finrank K (Submodule.span K {x}) ≤ 1 := finrank_span_le_card ({x} : Set V)
   rw [htop, finrank_top, hV] at h1
   omega
 
@@ -144,7 +148,7 @@ private theorem exists_submodule_ne_bot_ne_top_of_forall_notMem_trace_eq_zero (h
   have hAz : ∀ i j, A z i j = if i = j then (if i = 0 then α else -α) else 0 := by
     intro i j
     simp only [hA, LinearMap.toMatrix_apply]
-    fin_cases i <;> fin_cases j <;> simp [hb0, hb1, Basis.repr_self]
+    fin_cases i <;> fin_cases j <;> simp [hb0, hb1]
 
   have hzh : ∀ h ∈ H, z * h ∉ H := fun h hh hzh => hz (by simpa using H.mul_mem hzh (H.inv_mem hh))
 
@@ -154,7 +158,7 @@ private theorem exists_submodule_ne_bot_ne_top_of_forall_notMem_trace_eq_zero (h
     rw [hAtr, hAmul, Matrix.trace_fin_two, Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two,
       Fin.sum_univ_two, hAz, hAz, hAz, hAz] at this
     simp only [if_true, if_false, zero_mul, add_zero, zero_add, Fin.zero_eq_one_iff, OfNat.ofNat_ne_one,
-      neg_mul, Fin.isValue, one_ne_zero] at this
+      Fin.isValue, one_ne_zero] at this
     have : α * (A h 0 0 - A h 1 1) = 0 := by linear_combination this
     rcases mul_eq_zero.mp this with h' | h'
     · exact absurd h' hα0
@@ -166,7 +170,7 @@ private theorem exists_submodule_ne_bot_ne_top_of_forall_notMem_trace_eq_zero (h
     rw [hAtr, hAmul, hAmul, Matrix.trace_fin_two, Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two,
       Fin.sum_univ_two, hAz, hAz, hAz, hAz] at htr'
     simp only [if_true, if_false, zero_mul, add_zero, zero_add, Fin.zero_eq_one_iff, OfNat.ofNat_ne_one,
-      neg_mul, Fin.isValue, one_ne_zero, Matrix.mul_apply, Fin.sum_univ_two] at htr'
+      Fin.isValue, one_ne_zero, Matrix.mul_apply, Fin.sum_univ_two] at htr'
     have hd := hdiag h hh
     have hd' := hdiag h' hh'
     have : α * (A h 0 1 * A h' 1 0 - A h 1 0 * A h' 0 1) = 0 := by
@@ -203,7 +207,7 @@ private theorem exists_submodule_ne_bot_ne_top_of_forall_notMem_trace_eq_zero (h
     have hv0 : δ • b 0 + A h₀ 1 0 • b 1 ≠ 0 := by
       intro h0
       have h1 := congrArg (fun x => b.repr x 1) h0
-      exact hc₀ (by simpa [Finsupp.single_apply] using h1)
+      exact hc₀ (by simpa using h1)
     refine span_singleton_ne_bot_ne_top_stable hV hv0 {f | ∃ h ∈ H, f = ρ h} ?_ |>.imp
       fun L hL => ⟨hL.1, hL.2.1, fun h hh x hx => hL.2.2 (ρ h) ⟨h, hh, rfl⟩ x hx⟩
     rintro f ⟨h, hh, rfl⟩

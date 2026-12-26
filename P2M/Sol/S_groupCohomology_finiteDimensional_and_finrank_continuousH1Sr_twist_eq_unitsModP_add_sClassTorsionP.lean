@@ -1,16 +1,17 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Theorems.Thm_groupCohomology_exists_continuousH1Sr_linearEquiv_inf_of_isTrivial_of_coprime
-import Theorems.Thm_NumberField_LevelArith_finiteDimensional_and_finrank_continuousH1Sr_res_inf_eq_finrank_invariants_selmerRep_tensor
-import Theorems.Thm_NumberField_LevelArith_finrank_invariants_selmerRep_tensor_eq_unitsModP_add_sClassTorsionP
-import Theorems.Thm_ExtCitation_cycloChar_eq_one_of_mem_fixingSubgroup_of_isPrimitiveRoot_mem
-import Definitions.Def_NumberField_SelmerRepModP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Theorems.Thm_groupCohomology_exists_continuousH1Sr_linearEquiv_inf_of_isTrivial_of_coprime
+public import Theorems.Thm_NumberField_LevelArith_finiteDimensional_and_finrank_continuousH1Sr_res_inf_eq_finrank_invariants_selmerRep_tensor
+public import Theorems.Thm_NumberField_LevelArith_finrank_invariants_selmerRep_tensor_eq_unitsModP_add_sClassTorsionP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finiteDimensional_and_finrank_continuousH1Sr_twist_eq_unitsModP_add_sClassTorsionP
 attribute [-instance] groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity
 attribute [-simp] groupCohomology.Kummer.coe_kummerCocycleRoots groupCohomology.Kummer.mem_powerSubgroup_iff groupCohomology.Kummer.val_smul_units groupCohomology.Kummer.kummerHom_apply groupCohomology.Kummer.coe_smul_rootsOfUnity
@@ -85,7 +86,7 @@ theorem solution
   haveI hSgN : (L.fixingSubgroup.subgroupOf K.fixingSubgroup).Normal :=
     ⟨fun s hs g => by
       rw [Subgroup.mem_subgroupOf] at hs ⊢
-      simpa using hnorm g g.2 s hs⟩
+      exact hnorm g g.2 s hs⟩
   haveI hSgF : (L.fixingSubgroup.subgroupOf K.fixingSubgroup).FiniteIndex :=
     ⟨fun h0 => by
       have : L.fixingSubgroup.relIndex K.fixingSubgroup = 0 := h0

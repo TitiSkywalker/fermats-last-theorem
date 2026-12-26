@@ -1,16 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
-import Theorems.Thm_CerednikDrinfeld_Omega_ordAt_mul
-import Theorems.Thm_CerednikDrinfeld_Omega_coordSub_dvd_of_apply_eq_zero
-import Theorems.Thm_CerednikDrinfeld_Omega_bddAbove_setOf_coordSub_pow_dvd
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_coordSub_pow_ordAt_mul_and_apply_ne_zero
-import Theorems.Thm_CerednikDrinfeld_Omega_eq_zero_of_mem_holOn_affinoid_of_forall_v_sub_lt_imp_eq_zero
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_forall_v_sub_lt_imp_ne_zero_of_mem_holOn
-import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_apply_eq_zero_of_mem_holOn_affinoid
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_mem_holOn_mul_eq_one_of_forall_apply_ne_zero
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import Mathlib.Data.Nat.Lattice
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
+public import Theorems.Thm_CerednikDrinfeld_Omega_ordAt_mul
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_coordSub_pow_ordAt_mul_and_apply_ne_zero
+public import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_apply_eq_zero_of_mem_holOn_affinoid
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_mem_holOn_mul_eq_one_of_forall_apply_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_dvd_of_forall_ordAt_le
 
 set_option autoImplicit false
@@ -125,9 +123,9 @@ theorem restrictAffinoid_ne_zero {F : ↥(holRing ϖ)} (hF : F ≠ 0) (n : ℕ) 
       rw [Valuation.map_pow] at hζ
       have hζn : (ζ : K) ∈ affinoid ϖ n := mem_affinoid_of_v_sub_lt ϖ hw₀ hζ
       have := congrArg (fun g : ↥(affinoid ϖ n) → K => g ⟨ζ, hζn⟩) h0
-      simpa [restrictAffinoid] using this)
+      simpa using this)
   have := congrArg (fun g : ↥(affinoid ϖ k) → K => g ⟨z, hzk⟩) hzero
-  simpa [restrictAffinoid] using this
+  simpa using this
 
 include hrk hex hlf in
 
@@ -254,7 +252,7 @@ theorem dvd_of_local_quotients {F G : ↥(holRing ϖ)} (hG : G ≠ 0)
       rw [resLevel_apply, hQeq m w']
       exact hQeq n ⟨w', affinoid_mono ϖ hmn w'.2⟩
     have := congrArg (fun g => g w) heq
-    simpa using this
+    exact this
 
   have hexz : ∀ z : ↥Ω, ∃ n, (z : K) ∈ affinoid ϖ n := fun z => hex (z : K) z.2
   let Q : ↥Ω → K := fun z => Qf (Nat.find (hexz z)) ⟨z, Nat.find_spec (hexz z)⟩

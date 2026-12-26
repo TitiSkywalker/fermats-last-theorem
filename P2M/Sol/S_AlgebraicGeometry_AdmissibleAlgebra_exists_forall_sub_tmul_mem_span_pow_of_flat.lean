@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_AdmissibleAlgebra_fixedPoints_isAdicComplete_and_finite_and_finiteType
-import Theorems.Thm_AlgebraicGeometry_AdmissibleAlgebra_exists_forall_cocycle_pow_smul_eq_coboundary
-import Theorems.Thm_AlgebraicGeometry_AdmissibleAlgebra_forall_pow_smul_mem_range_rTensor_of_flat
-import Theorems.Thm_AlgebraicGeometry_AdmissibleAlgebra_exists_smul_eq_sub_of_forall_smul_sub_mem_span_pow
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_AdmissibleAlgebra_fixedPoints_isAdicComplete_and_finite_and_finiteType
+public import Theorems.Thm_AlgebraicGeometry_AdmissibleAlgebra_exists_forall_cocycle_pow_smul_eq_coboundary
+public import Theorems.Thm_AlgebraicGeometry_AdmissibleAlgebra_forall_pow_smul_mem_range_rTensor_of_flat
+public import Theorems.Thm_AlgebraicGeometry_AdmissibleAlgebra_exists_smul_eq_sub_of_forall_smul_sub_mem_span_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_AdmissibleAlgebra_exists_forall_sub_tmul_mem_span_pow_of_flat
 
 set_option autoImplicit false
@@ -41,7 +46,7 @@ theorem isNoetherianRing_of_isAdicComplete_of_quotient
     rw [hG, Ideal.map_span, ← hS]
     congr 1
     ext y
-    simp only [Set.mem_image, Set.mem_range, Finset.mem_coe]
+    simp only [Set.mem_image, Set.mem_range]
     constructor
     · rintro ⟨_, ⟨s, rfl⟩, rfl⟩; rw [hgmk]; exact s.2
     · intro hy; exact ⟨g ⟨y, hy⟩, ⟨⟨y, hy⟩, rfl⟩, hgmk ⟨y, hy⟩⟩
@@ -214,7 +219,7 @@ noncomputable def σ (g : G) : R ⊗[A] A' →ₐ[A] R ⊗[A] A' :=
   Algebra.TensorProduct.map (MulSemiringAction.toAlgHom A R g) (AlgHom.id A A')
 
 theorem σ_tmul (g : G) (r : R) (s : A') : σ A R G A' g (r ⊗ₜ[A] s) = (g • r) ⊗ₜ[A] s := by
-  simp [σ, Algebra.TensorProduct.map_tmul]
+  simp [σ]
 
 theorem σ_one (z : R ⊗[A] A') : σ A R G A' 1 z = z := by
   induction z using TensorProduct.induction_on with
@@ -241,7 +246,7 @@ variable [Fintype G] [DecidableEq G]
 
 theorem piLeft_tmul {ι : Type} [Fintype ι] [DecidableEq ι] (f : ι → R) (s : A') (i : ι) :
     TensorProduct.piLeft A A' (fun _ : ι => R) (f ⊗ₜ[A] s) i = f i ⊗ₜ[A] s := by
-  simp [TensorProduct.piLeft]
+  simp
 
 theorem piLeft_rTensor_d0 (z : R ⊗[A] A') (g : G) :
     TensorProduct.piLeft A A' (fun _ : G => R) (LinearMap.rTensor A' (d0 A R G) z) g = σ A R G A' g z - z := by

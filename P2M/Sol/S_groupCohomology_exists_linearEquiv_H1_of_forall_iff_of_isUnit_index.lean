@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_groupCohomology_mem_coboundaries1_of_restrict_of_isUnit_index
-import Theorems.Thm_groupCohomology_cocycles1_conj_apply_sub_eq
-import Theorems.Thm_groupCohomology_exists_cocycles1_restrict_eq_add_of_isUnit_index
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_groupCohomology_mem_coboundaries1_of_restrict_of_isUnit_index
+public import Theorems.Thm_groupCohomology_cocycles1_conj_apply_sub_eq
+public import Theorems.Thm_groupCohomology_exists_cocycles1_restrict_eq_add_of_isUnit_index
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_linearEquiv_H1_of_forall_iff_of_isUnit_index
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ theorem solution
     rw [coe_mapCocycles₁]; rfl
   have hres : ∀ c : cocycles₁ A, res (H1π A c) = H1π _ (rc c) := fun c => by
     have h__af := H1π_comp_map_apply S.subtype (𝟙 (Rep.res S.subtype A)) c
-    simp only [H1InfRes_g] at h__af
+    simp only at h__af
     exact h__af
 
   have hmem : ∀ y : H1 A, res y ∈ V := by

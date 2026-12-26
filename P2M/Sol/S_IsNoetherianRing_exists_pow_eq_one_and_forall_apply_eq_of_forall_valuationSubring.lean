@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsNoetherianRing_exists_pow_eq_one_and_forall_apply_eq_of_forall_valuationSubring
 
 set_option autoImplicit false
@@ -252,7 +258,7 @@ theorem isClosed_of_forall_le_iff {C : Type u} [CommRing C] [IsNoetherianRing C]
     · intro x hx; exact hx.1
   have hST : S = ⋃ x ∈ T, PrimeSpectrum.zeroLocus (x.asIdeal : Set C) := by
     ext y
-    simp only [Set.mem_iUnion, PrimeSpectrum.mem_zeroLocus, exists_prop]
+    simp only [Set.mem_iUnion, PrimeSpectrum.mem_zeroLocus]
     constructor
     · intro hy
       obtain ⟨p, hpM, hpy⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal C)) (J := y.asIdeal) bot_le
@@ -456,7 +462,7 @@ theorem main (hR : IsNoetherianRing R) (n : ℕ) (hn : IsUnit ((n : ℕ) : R))
     unfold cycPoly at h0
     rw [eval₂_sub, eval₂_X_pow, eval₂_one, sub_eq_zero] at h0
     exact h0
-  have hnC : IsUnit ((n : ℕ) : AdjoinRoot (cycPoly R n)) := by simpa using hn.map j
+  have hnC : IsUnit ((n : ℕ) : AdjoinRoot (cycPoly R n)) := hn.map j
   let cC : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω], (AdjoinRoot (cycPoly R n) →+* Ω) → Ω :=
     fun Ω _ _ χ => c Ω (χ.comp j)
   have hcC : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (χ : AdjoinRoot (cycPoly R n) →+* Ω), cC Ω χ ^ n = 1 :=

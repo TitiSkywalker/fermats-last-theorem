@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_forall_exists_isAffineOpen_invariant_of_isSeparated_of_finset
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem mem_iInf_iff {X : Scheme.{u}} {ι : Type v} [Finite ι] (U : ι → X.Op
   · intro h
     haveI := Fintype.ofFinite ι
     rw [← Finset.inf_univ_eq_iInf]
-    simp only [← SetLike.mem_coe, Opens.coe_finset_inf, Finset.inf_set_eq_iInter]
+    simp only [← SetLike.mem_coe, Opens.coe_finset_inf]
     simpa using h
 
 end HADM10

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_nrd_mul
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_nrd_mul
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_finset_forall_nrd_eq_exists_mul_unit
 
 set_option autoImplicit false
@@ -54,7 +59,7 @@ theorem solution {a b : ℚ} (hdiv : ∀ x : ℍ[ℚ, a, b], x ≠ 0 → IsUnit 
   let I : ℍ[ℚ, a, b] → Submodule ℤ ℍ[ℚ, a, b] := fun r => R.map (AddMonoidHom.mulLeft r).toIntLinearMap
   have hmemI : ∀ r x : ℍ[ℚ, a, b], x ∈ I r ↔ ∃ y ∈ R, r * y = x := by
     intro r x
-    simp only [I, Submodule.mem_map]
+    simp only [I]
     rfl
   have hIle : ∀ r ∈ R, I r ≤ R := by
     intro r hr x hx

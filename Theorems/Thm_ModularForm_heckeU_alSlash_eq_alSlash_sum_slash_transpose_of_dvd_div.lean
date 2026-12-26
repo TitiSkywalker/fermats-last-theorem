@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CuspForm_TwoCuspLattice
-import P2M.Util
-import P2M.Sol.S_ModularForm_heckeU_alSlash_eq_alSlash_sum_slash_transpose_of_dvd_div
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_TwoCuspLattice
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_heckeU_alSlash_eq_alSlash_sum_slash_transpose_of_dvd_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

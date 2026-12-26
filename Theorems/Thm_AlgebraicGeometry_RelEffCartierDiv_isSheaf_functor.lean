@@ -1,7 +1,13 @@
-import Mathlib.AlgebraicGeometry.Sites.BigZariski
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivFunctor
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_RelEffCartierDiv_isSheaf_functor
+module
+public import Mathlib.AlgebraicGeometry.Sites.BigZariski
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivFunctor
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_RelEffCartierDiv_isSheaf_functor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

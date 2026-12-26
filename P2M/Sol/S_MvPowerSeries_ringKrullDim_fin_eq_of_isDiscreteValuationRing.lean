@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Patching_SystemTypes
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Patching_SystemTypes
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing
 
 open IsLocalRing RingTheory
@@ -34,7 +40,7 @@ lemma Module.depth_of_subsingleton [Subsingleton M] :
   rw [Module.depth, sSup_eq_top]
   rintro b hb
   obtain ⟨b, rfl⟩ := ENat.ne_top_iff_exists.mp hb.ne
-  simp only [Set.mem_setOf_eq, exists_prop, ↓existsAndEq, and_true, Nat.cast_lt]
+  simp only [Set.mem_setOf_eq, exists_prop, ↓existsAndEq, Nat.cast_lt]
   refine ⟨List.replicate b.succ 0, ⟨?_, ?_⟩, ?_⟩
   · refine  (Sequence.isWeaklyRegular_iff_Fin ..).mpr fun i ↦ ?_
     exact fun _ _ _ ↦ Subsingleton.elim _ _
@@ -96,7 +102,7 @@ lemma Module.depth_le_krullDim_support [Nontrivial M] [Module.Finite R M] :
         Module.mem_annihilator] at hz ⊢
       intro m
       apply hl.1
-      simpa [smul_comm x, mul_smul] using hz m)
+      simpa [mul_smul] using hz m)
     rw [h] at this
     replace this := (add_le_add (ringKrullDim_le_of_surjective f hf) le_rfl).trans this
     cases h : ringKrullDim (R ⧸ annihilator R (QuotSMulTop x M)) with
@@ -119,7 +125,7 @@ lemma Module.depth_le_krullDim_support [Nontrivial M] [Module.Finite R M] :
       (by rwa [Module.support_eq_zeroLocus, ← ringKrullDim_quotient])
     replace IH := WithTop.coe_le_coe.mp
       ((Module.length_le_depth _ _ l hl.2 (by simp_all)).trans IH)
-    · simp only [List.length_cons, ge_iff_le]
+    · simp only [List.length_cons]
       linarith
 
 lemma Module.depth_le_dim_annihilator
@@ -165,7 +171,7 @@ def quotSpanXEquiv : (R⟦X⟧ ⧸ Ideal.span {(X : R⟦X⟧)}) ≃+* R :=
 @[scoped simp]
 lemma quotSpanXEquiv_mk (f : R⟦X⟧) :
     quotSpanXEquiv (Ideal.Quotient.mk _ f) = constantCoeff f := by
-  simp only [quotSpanXEquiv, RingEquiv.trans_apply, Ideal.quotEquivOfEq]
+  simp only [quotSpanXEquiv, RingEquiv.trans_apply]
   rfl
 
 lemma smul_top_eq_span_X :
@@ -229,7 +235,7 @@ lemma le_depth_of_isWeaklyRegular {s : List R} (hs : Sequence.IsWeaklyRegular R 
     (s.length : ℕ∞) + 1 ≤ Module.depth R⟦X⟧ R⟦X⟧ := by
   have key := Module.length_le_depth R⟦X⟧ R⟦X⟧ ((X : R⟦X⟧) :: s.map C)
     (isWeaklyRegular_X_cons_map_C hs) ?_
-  · simpa [add_comm] using key
+  · simpa using key
   · rintro r hr
     rcases List.mem_cons.mp hr with rfl | hr
     · exact X_mem_maximalIdeal
@@ -297,7 +303,7 @@ lemma Module.depth_le_depth_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
   refine ⟨s.map e, ?_, ?_, by simp⟩
   · exact (AddEquiv.isWeaklyRegular_congr (e := e.toAddEquiv)
       (List.forall₂_map_right_iff.mpr (List.forall₂_same.mpr
-        fun r _ x ↦ by simp [smul_eq_mul]))).mp hs
+        fun r _ x ↦ by simp))).mp hs
   · intro b hb
     obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hb
     rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
@@ -332,7 +338,7 @@ lemma of_isDiscreteValuationRing (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞]
       subst hr
       rw [hπ.maximalIdeal_eq]
       exact Ideal.subset_span rfl
-    simpa using Module.length_le_depth 𝓞 𝓞 [π] hreg hmem
+    exact Module.length_le_depth 𝓞 𝓞 [π] hreg hmem
 
 end IsCohenMacaulayOfDim
 p2m_reactivate "P2MW.S_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing.Ws14Port.PowerSeries"
@@ -595,7 +601,7 @@ lemma exists_mem_maximalIdeal_isSMulRegular_isSMulRegular
     · exact hp.isPrime
     · exact hp.isPrime
   obtain ⟨p, hpmem, hple⟩ := (Ideal.subset_union_prime_finite hfin (f := id)
-    (I := maximalIdeal R) ⊥ ⊥ hprime).mp (by simpa using hsub)
+    (I := maximalIdeal R) ⊥ ⊥ hprime).mp (hsub)
 
   have hpprime : p.IsPrime := by
     rcases hpmem with hp | hp
@@ -1054,7 +1060,7 @@ private lemma depth_le_ringKrullDim_quotient_aux (n : ℕ) :
     intro M _ _ _ p hp _
     have hprime : p.IsPrime := hp.isPrime
     have hnt : Nontrivial (R ⧸ p) := Ideal.Quotient.nontrivial_iff.mpr hprime.ne_top
-    simpa using ringKrullDim_nonneg_of_nontrivial (R := R ⧸ p)
+    exact ringKrullDim_nonneg_of_nontrivial (R := R ⧸ p)
   | succ n IH =>
     intro M _ _ _ p hp hn
     have hprime : p.IsPrime := hp.isPrime
@@ -1427,7 +1433,7 @@ theorem isRegular_of_sop_of_cmUnmixedness (hunmix : CMUnmixednessHypothesis.{u})
       by_contra hcon
       have hx_in : x ∈ {r : R | IsSMulRegular R r}ᶜ := hcon
       rw [← biUnion_associatedPrimes_eq_compl_regular R R] at hx_in
-      simp only [Set.mem_iUnion, SetLike.mem_coe, exists_prop] at hx_in
+      simp only [Set.mem_iUnion, exists_prop] at hx_in
       obtain ⟨p, hpass, hxp⟩ := hx_in
       have hpprime : p.IsPrime := hpass.isPrime
       have hpdim : ringKrullDim (R ⧸ p) = ringKrullDim R := hunmix R hCM p hpass
@@ -1558,9 +1564,9 @@ theorem Finsupp.sumElim_injective2 :
     Function.Injective2 (Finsupp.sumElim : (α →₀ ℕ) → (β →₀ ℕ) → (α ⊕ β →₀ ℕ)) := by
   intro a a' b b' h
   constructor
-  · simpa [Finsupp.comapDomain_inl_sumElim] using
+  · simpa using
       congrArg (fun d => Finsupp.comapDomain Sum.inl d Sum.inl_injective.injOn) h
-  · simpa [Finsupp.comapDomain_inr_sumElim] using
+  · simpa using
       congrArg (fun d => Finsupp.comapDomain Sum.inr d Sum.inr_injective.injOn) h
 
 theorem Finsupp.sumElim_eq_zero_iff {a : α →₀ ℕ} {b : β →₀ ℕ} :

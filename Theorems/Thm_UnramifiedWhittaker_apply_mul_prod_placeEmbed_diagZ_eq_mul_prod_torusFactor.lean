@@ -1,6 +1,12 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import P2M.Util
-import P2M.Sol.S_UnramifiedWhittaker_apply_mul_prod_placeEmbed_diagZ_eq_mul_prod_torusFactor
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import P2M.Util
+public import P2M.Sol.S_UnramifiedWhittaker_apply_mul_prod_placeEmbed_diagZ_eq_mul_prod_torusFactor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

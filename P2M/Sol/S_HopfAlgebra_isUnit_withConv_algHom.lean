@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_isUnit_withConv_algHom
 
 p2m_open "Coalgebra HopfAlgebra P2MW.S_HopfAlgebra_isUnit_withConv_algHom.HopfAlgebra"
@@ -28,11 +34,11 @@ variable {L : Type*} [CommSemiring L] [Algebra R L]
 private theorem convMul_comp_antipode_right (φ : A →ₐ[R] L) :
     WithConv.toConv φ * WithConv.toConv (φ.comp antipodeAlgHom') = 1 := by
   refine WithConv.ext (AlgHom.ext fun a => ?_)
-  simp only [AlgHom.convMul_def, AlgHom.convOne_def, WithConv.ofConv_toConv,
+  simp only [AlgHom.convMul_def, WithConv.ofConv_toConv,
     AlgHom.coe_comp, Function.comp_apply,
     Bialgebra.comulAlgHom_apply, Bialgebra.counitAlgHom_apply, Algebra.ofId_apply]
   rw [← (ℛ R a).eq]
-  simp only [map_sum, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.lmul'_apply_tmul,
+  simp only [map_sum, Algebra.TensorProduct.lmul'_apply_tmul,
     antipodeAlgHom'_apply]
   calc ∑ i ∈ (ℛ R a).index, φ ((ℛ R a).left i) * φ (antipode R ((ℛ R a).right i))
       = φ (∑ i ∈ (ℛ R a).index, (ℛ R a).left i * antipode R ((ℛ R a).right i)) := by
@@ -44,11 +50,11 @@ private theorem convMul_comp_antipode_right (φ : A →ₐ[R] L) :
 private theorem convMul_comp_antipode_left (φ : A →ₐ[R] L) :
     WithConv.toConv (φ.comp antipodeAlgHom') * WithConv.toConv φ = 1 := by
   refine WithConv.ext (AlgHom.ext fun a => ?_)
-  simp only [AlgHom.convMul_def, AlgHom.convOne_def, WithConv.ofConv_toConv,
+  simp only [AlgHom.convMul_def, WithConv.ofConv_toConv,
     AlgHom.coe_comp, Function.comp_apply,
     Bialgebra.comulAlgHom_apply, Bialgebra.counitAlgHom_apply, Algebra.ofId_apply]
   rw [← (ℛ R a).eq]
-  simp only [map_sum, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.lmul'_apply_tmul,
+  simp only [map_sum, Algebra.TensorProduct.lmul'_apply_tmul,
     antipodeAlgHom'_apply]
   calc ∑ i ∈ (ℛ R a).index, φ (antipode R ((ℛ R a).left i)) * φ ((ℛ R a).right i)
       = φ (∑ i ∈ (ℛ R a).index, antipode R ((ℛ R a).left i) * (ℛ R a).right i) := by

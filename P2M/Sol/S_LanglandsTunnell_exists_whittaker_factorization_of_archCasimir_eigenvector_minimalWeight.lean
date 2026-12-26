@@ -1,57 +1,38 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Tactic.Module
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_NumberField_AdelicVolume
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_NumberField_AdelicTraceProducer
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_LanglandsTunnell_isArchSmoothAt_whittakerCoefficient_and_archDerivAt_comm
-import Theorems.Thm_AutomorphicForm_isKfSmooth_rightConv
-import Theorems.Thm_LanglandsTunnell_whittaker_ode_splitTorus_of_isArchSmoothAt_of_archCasimirAt_eq
-import Theorems.Thm_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Theorems.Thm_AutomorphicForm_whittakerCoefficientIntegrable_and_summable_of_isKfSmooth_of_contDiff
-import Theorems.Thm_AutomorphicForm_exists_whittakerCoefficient_one_ne_zero
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_LanglandsTunnell_mellin_whittakerProfile_eq_GammaC_of_lowering_eq_zero
-import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
-import Theorems.Thm_AutomorphicForm_isFactorizableTestFn_comp_inv_mul_of_isFactorizableTestFn
-import Theorems.Thm_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
-import Theorems.Thm_NumberField_AdelicBox_isAddFundamentalDomain_preimage_mul_algebraMap_adelicBox
-import Theorems.Thm_AutomorphicForm_exists_norm_whittakerCoefficient_rightConv_diagOne_mul_le_ideleNorm_rpow_mul_norm_infinitePlace_rpow_neg
-import Theorems.Thm_AutomorphicForm_exists_ne_zero_forall_eq_stdAddChar_mul_of_isGlobalAddChar
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import Theorems.Thm_AutomorphicForm_isIdeleClassChar_and_continuous_of_isLsXiFunction_of_continuous
-import Theorems.Thm_RatIdele_exists_norm_apply_eq_ideleNorm_rpow
-import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_rightConv_of_isFactorizableTestFn_of_support_subset_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_exists_finTestFactor_isUnitFactorizableAboveOfType_tendsto_rightConv_of_mem_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_finiteDimensional_isotypicCuspSubmodule_inf_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
-import Theorems.Thm_LanglandsTunnell_mellin_whittakerProfile_eq_archFactor_of_whittaker_ode_weightZero
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+public import Theorems.Thm_LanglandsTunnell_isArchSmoothAt_whittakerCoefficient_and_archDerivAt_comm
+public import Theorems.Thm_AutomorphicForm_isKfSmooth_rightConv
+public import Theorems.Thm_LanglandsTunnell_whittaker_ode_splitTorus_of_isArchSmoothAt_of_archCasimirAt_eq
+public import Theorems.Thm_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficientIntegrable_and_summable_of_isKfSmooth_of_contDiff
+public import Theorems.Thm_AutomorphicForm_exists_whittakerCoefficient_one_ne_zero
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+public import Theorems.Thm_LanglandsTunnell_mellin_whittakerProfile_eq_GammaC_of_lowering_eq_zero
+public import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
+public import Theorems.Thm_AutomorphicForm_isFactorizableTestFn_comp_inv_mul_of_isFactorizableTestFn
+public import Theorems.Thm_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
+public import Theorems.Thm_AutomorphicForm_exists_norm_whittakerCoefficient_rightConv_diagOne_mul_le_ideleNorm_rpow_mul_norm_infinitePlace_rpow_neg
+public import Theorems.Thm_RatIdele_exists_norm_apply_eq_ideleNorm_rpow
+public import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_rightConv_of_isFactorizableTestFn_of_support_subset_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_exists_finTestFactor_isUnitFactorizableAboveOfType_tendsto_rightConv_of_mem_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_finiteDimensional_isotypicCuspSubmodule_inf_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
+public import Theorems.Thm_LanglandsTunnell_mellin_whittakerProfile_eq_archFactor_of_whittaker_ode_weightZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_whittaker_factorization_of_archCasimir_eigenvector_minimalWeight
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.CuspidalConstituent.rightRegular_apply LocalGL2.coe_localRepSome
@@ -84,7 +65,7 @@ private theorem archRealGLAt_unipotentGL2_eq {w : InfinitePlace F} (hw : w.IsRea
   set m : GL (Fin 2) w.Completion := glEquivOfRingEquiv (ringEquivRealOfIsReal hw).symm (unipotentGL2 x) with hm
   refine ⟨archMatrixUpdate F w (m : Matrix (Fin 2) (Fin 2) w.Completion) 0 1, ?_, ?_, ?_⟩
   · rw [archMatrixUpdate_apply_self, hm, glEquivOfRingEquiv_apply_entry]
-    simp [unipotentGL2_coe]
+    simp
   · intro v hv
     rw [archMatrixUpdate_apply_of_ne F w _ 0 1 hv]
     simp [Matrix.one_apply]
@@ -101,17 +82,17 @@ private theorem archRealGLAt_unipotentGL2_eq {w : InfinitePlace F} (hw : w.IsRea
       · subst hv
         rw [archMatrixUpdate_apply_self, hm, glEquivOfRingEquiv_apply_entry]
         fin_cases i <;> fin_cases j <;>
-          simp [unipotentGL2_coe, archMatrixUpdate_apply_self, glEquivOfRingEquiv_apply_entry] <;> rfl
+          simp [unipotentGL2_coe, archMatrixUpdate_apply_self] <;> rfl
       · rw [archMatrixUpdate_apply_of_ne F w _ i j hv]
         fin_cases i <;> fin_cases j <;>
-          simp [unipotentGL2_coe, Matrix.one_apply,
+          simp [Matrix.one_apply,
             archMatrixUpdate_apply_of_ne F w (m : Matrix (Fin 2) (Fin 2) w.Completion) 0 1 hv] <;> rfl
     · have h2 : AdelicLevel.glFin (𝓞 F) F (archRealGLAt hw (unipotentGL2 x)) = 1 := glFin_adelicArchGLIncl F _
       rw [h2]
       apply Units.ext
       ext i j
       rw [AdelicLevel.glFin_apply]
-      fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe, Matrix.one_apply]
+      fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply]
 
 private theorem apply_archRealGLAt_unipotentGL2_mul_of_forall_unipotentGL2_mul
     (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ) {w : InfinitePlace F} (hw : w.IsReal)
@@ -138,7 +119,7 @@ private theorem globalPoints_unipotentGL2 (β : F) :
   ext i j
   change algebraMap F (AdeleRing (𝓞 F) F) ((unipotentGL2 β : Matrix (Fin 2) (Fin 2) F) i j)
     = (unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) β) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j
-  fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe]
+  fin_cases i <;> fin_cases j <;> simp
 
 variable {F}
 
@@ -241,15 +222,15 @@ private theorem archRealGLAt_diagOne {w : InfinitePlace F} (hw : w.IsReal) (r : 
     by_cases hv : v = w
     · subst hv
       rw [archMatrixUpdate_apply_self, hm, glEquivOfRingEquiv_apply_entry, diagOne_coe_apply]
-      fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, archCentralUnit, archRealUnit_coe] <;> rfl
+      fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, archCentralUnit] <;> rfl
     · rw [archMatrixUpdate_apply_of_ne F w _ i j hv]
-      fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, archCentralUnit, Matrix.one_apply, hv] <;> rfl
+      fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, archCentralUnit, hv] <;> rfl
   · have h2 : AdelicLevel.glFin (𝓞 F) F (archRealGLAt hw (diagOne (Units.mk0 r hr))) = 1 := glFin_adelicArchGLIncl F _
     rw [h2]
     apply Units.ext
     ext i j
     rw [AdelicLevel.glFin_apply, diagOne_coe_apply]
-    fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, archCentralUnit, Matrix.one_apply] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, Matrix.one_apply] <;> rfl
 
 private theorem archRealGLAt_scalar {w : InfinitePlace F} (hw : w.IsReal) (r : ℝ) (hr : r ≠ 0) :
     archRealGLAt hw (Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 r hr))
@@ -271,7 +252,7 @@ private theorem archRealGLAt_scalar {w : InfinitePlace F} (hw : w.IsReal) (r : �
     · subst hv
       rw [archMatrixUpdate_apply_self, hm, glEquivOfRingEquiv_apply_entry]
       fin_cases i <;> fin_cases j <;>
-        simp [Matrix.GeneralLinearGroup.scalar, archUnitHom_apply, archCentralUnit, archRealUnit_coe] <;> rfl
+        simp [archUnitHom_apply, archCentralUnit, archRealUnit_coe] <;> rfl
     · rw [archMatrixUpdate_apply_of_ne F w _ i j hv]
       fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, archCentralUnit, Matrix.one_apply, hv] <;> rfl
   · have h2 : AdelicLevel.glFin (𝓞 F) F
@@ -281,7 +262,7 @@ private theorem archRealGLAt_scalar {w : InfinitePlace F} (hw : w.IsReal) (r : �
     apply Units.ext
     ext i j
     rw [AdelicLevel.glFin_apply, centralScalar_val]
-    fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, archCentralUnit, Matrix.one_apply] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp [archCentralUnit, Matrix.one_apply] <;> rfl
 
 end Naturality
 
@@ -301,7 +282,7 @@ private theorem splitTorusGL2_half_log_eq (y : ℝ) (hy : 0 < y) :
     = Matrix.scalar (Fin 2) (Real.sqrt y)⁻¹ * Matrix.diagonal ![y, 1]
   rw [Real.exp_neg, hsq]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, inv_mul_eq_div, Real.div_sqrt]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two, inv_mul_eq_div, Real.div_sqrt]
 
 private theorem whittakerCoefficient_archRealGLAt_splitTorusGL2_half_log (D : Set (AdelicGL2 (𝓞 F) F))
     (U : Ideal (𝓞 F) → Subgroup (AdelicGL2 (𝓞 F) F)) (gen : HeightOneSpectrum (𝓞 F) → AdelicGL2 (𝓞 F) F)
@@ -353,7 +334,7 @@ private theorem J_mul_splitTorusGL2_half_log_eq (y : ℝ) (hy : 0 < y) :
       = Matrix.scalar (Fin 2) (Real.sqrt y)⁻¹ * Matrix.diagonal ![-y, 1]
   rw [Real.exp_neg, hsq]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, inv_mul_eq_div, Real.div_sqrt]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two, inv_mul_eq_div, Real.div_sqrt]
 
 private theorem whittakerCoefficient_archRealGLAt_J_mul_splitTorusGL2_half_log_of_isArchCompAt
     (D : Set (AdelicGL2 (𝓞 F) F))
@@ -429,7 +410,7 @@ private theorem splitTorusGL2_eq_scalar_mul_diagOne (t : ℝ) :
   show (!![Real.exp t, 0; 0, Real.exp (-t)] : Matrix (Fin 2) (Fin 2) ℝ)
     = Matrix.scalar (Fin 2) (Real.exp (-t)) * Matrix.diagonal ![Real.exp (2 * t), 1]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two, h]
 
 private theorem archRealUnit_mul {w : InfinitePlace F} (hw : w.IsReal) (r s : ℝ) (hr : r ≠ 0) (hs : s ≠ 0) :
     archRealUnit hw (r * s) (mul_ne_zero hr hs) = archRealUnit hw r hr * archRealUnit hw s hs := by
@@ -524,7 +505,7 @@ private theorem contDiff_two_unipotentGL2_ratArchLine_mul_of_isArchSmoothAt {w :
             (Matrix.of (fun i j => ((unipotentGL2 t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j)
               * (p : Matrix (Fin 2) (Fin 2) ℝ)) : Fin 2 → Fin 2 → ℝ)) := by
     funext t
-    simp only [Function.comp, one_mul]
+    simp only [one_mul]
     rw [unipotentGL2_ratArchLine_eq_archRealGLAt hw t, hg, ← mul_assoc, ← map_mul,
       archRealGLAt_mul_comm_of_glArch_eq_one hw _ hkarch, archRealGLAt_eq_archRealLiftAt]
     rfl
@@ -606,11 +587,11 @@ private theorem exists_unipotentGL2_mul_scalar_mul_diagOne_mul_eq (p : GL (Fin 2
       M = (p : Matrix (Fin 2) (Fin 2) ℝ) * !![d / ρ, c / ρ; -(c / ρ), d / ρ] := ⟨_, rfl⟩
   have hM10 : M 1 0 = 0 := by
     rw [hM]
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hc, hd]
+    simp [Matrix.mul_apply, hc, hd]
     ring
   have hM11 : M 1 1 = ρ := by
     rw [hM]
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hc, hd]
+    simp [Matrix.mul_apply, hc, hd]
     field_simp
     linarith [hρ2]
   have hMdet : M.det = (p : Matrix (Fin 2) (Fin 2) ℝ).det := by
@@ -627,7 +608,7 @@ private theorem exists_unipotentGL2_mul_scalar_mul_diagOne_mul_eq (p : GL (Fin 2
   have hkk : (!![d / ρ, c / ρ; -(c / ρ), d / ρ] : Matrix (Fin 2) (Fin 2) ℝ)
       * !![d / ρ, -(c / ρ); c / ρ, d / ρ] = 1 := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> first | ring1 | linear_combination h1
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> first | ring1 | linear_combination h1
   have hp : (p : Matrix (Fin 2) (Fin 2) ℝ) = M * !![d / ρ, -(c / ρ); c / ρ, d / ρ] := by
     rw [hM, Matrix.mul_assoc, hkk, Matrix.mul_one]
   show (!![(1 : ℝ), M 0 1 / ρ; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ) * Matrix.scalar (Fin 2) ρ
@@ -635,7 +616,7 @@ private theorem exists_unipotentGL2_mul_scalar_mul_diagOne_mul_eq (p : GL (Fin 2
   rw [hp]
   congr 1
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hM10, hM11] <;> field_simp
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two, hM10, hM11] <;> field_simp
 
 end RealIwasawa
 
@@ -1201,7 +1182,7 @@ private theorem unipotentGL2_mul_globalPoints_diagOneGlobal (a : F) (ha : a ≠ 
         * (unipotentGL2 u : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F))
   rw [globalPoints_diagOneGlobal_coe, unipotentGL2_coe, unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private theorem whittakerCoefficient_eq_whittakerCoefficient_one_diagOneGlobal_mul [Countable F]
     (D : Set (AdelicGL2 (𝓞 F) F)) (U : Ideal (𝓞 F) → Subgroup (AdelicGL2 (𝓞 F) F))
@@ -1275,7 +1256,7 @@ private theorem diagOne_finIdele_mem (a : ℚ) (ha : a ≠ 0) : diagOne (finIdel
   apply Units.ext
   ext i j
   rw [glArch_apply, diagOne_coe_apply]
-  fin_cases i <;> fin_cases j <;> simp [finIdele_coe_fst] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 private theorem exists_forall_norm_whittakerCoefficient_one_diagOne_mul_le_mul_ideleNorm_rpow
     (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (𝓞 ℚ) ℚ)) (hd : d₁ < d₂)
@@ -1763,7 +1744,7 @@ private theorem isArchSmoothAt_archDerivAt_archDerivAt_apply {w : InfinitePlace 
   have hopen := isOpen_setOf_det_ne_zero
   have h1 : ContDiffOn ℝ 1 (fderiv ℝ (fun e'' => φ (g * archRealLiftAt hw e'')))
       {e : Fin 2 → Fin 2 → ℝ | (Matrix.of e).det ≠ 0} :=
-    (hφ g).fderiv_of_isOpen hopen (by exact WithTop.coe_le_coe.mpr (le_top : ((1 + 1 : ℕ) : ℕ∞) ≤ ⊤))
+    (hφ g).fderiv_of_isOpen hopen (WithTop.coe_le_coe.mpr (le_top : ((1 + 1 : ℕ) : ℕ∞) ≤ ⊤))
   have hΦ' : HasFDerivAt (fderiv ℝ (fun e'' => φ (g * archRealLiftAt hw e'')))
       (fderiv ℝ (fderiv ℝ (fun e'' => φ (g * archRealLiftAt hw e'')))
         (Matrix.of.symm (1 : Matrix (Fin 2) (Fin 2) ℝ)))
@@ -1892,7 +1873,7 @@ private theorem isArchSmoothAt_archRaiseAt_archLowerAt {w : InfinitePlace F} {hw
     abel
   rw [archRaiseAt, hexp, hexp, hexp, AutomorphicForm.archCasimirAt, archRotDerivAt,
     archRotDerivAt, archDerivAt_sub hE hF, archDerivAt_sub hE hF, hR1, hR2, hR3]
-  simp only [smul_sub, smul_add, smul_smul, Complex.I_mul_I, neg_one_smul]
+  simp only [smul_sub, smul_add, smul_smul, Complex.I_mul_I]
   module
 
 private def rotationArray (θ : ℝ) : Fin 2 → Fin 2 → ℝ :=
@@ -1903,7 +1884,7 @@ private theorem of_rotationArray (θ : ℝ) :
 
 private theorem det_of_rotationArray (θ : ℝ) : (Matrix.of (rotationArray θ)).det ≠ 0 := by
   rw [of_rotationArray, Matrix.det_fin_two_of]
-  nlinarith [Real.cos_sq_add_sin_sq θ]
+  linarith [Real.cos_sq_add_sin_sq θ]
 
 private theorem rotationArray_zero : rotationArray 0 = Matrix.of.symm (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
   ext i j
@@ -1930,7 +1911,7 @@ private theorem rotation_mem_rowIsometrySubgroup₀ (θ : ℝ) : GL2Real.rotatio
   rw [mem_rowIsometrySubgroup₀_iff]
   have hc : ((GL2Real.rotation θ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
       !![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ] := by
-    simp [GL2Real.rotation, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+    simp [GL2Real.rotation]
   have h1 : Real.cos θ * Real.cos θ - Real.sin θ * -Real.sin θ = 1 := by
     linear_combination Real.cos_sq_add_sin_sq θ
   refine ⟨?_, ?_, ?_⟩
@@ -1939,7 +1920,7 @@ private theorem rotation_mem_rowIsometrySubgroup₀ (θ : ℝ) : GL2Real.rotatio
   · rw [hc, Matrix.det_fin_two_of, h1, norm_one]
   · intro x y
     rw [hc]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     linear_combination (x ^ 2 + y ^ 2) * Real.cos_sq_add_sin_sq θ
 
@@ -2023,7 +2004,7 @@ private def reflJ : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero !![(-1 : ℝ), 0; 0, 1] (by rw [Matrix.det_fin_two_of]; norm_num)
 
 private theorem reflJ_coe : (reflJ : Matrix (Fin 2) (Fin 2) ℝ) = !![(-1 : ℝ), 0; 0, 1] := by
-  simp [reflJ, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  simp [reflJ]
 
 private theorem reflJ_mul_reflJ : reflJ * reflJ = 1 := by
   refine Units.ext ?_
@@ -2092,7 +2073,7 @@ private theorem archLowerAt_reflAt {w : InfinitePlace F} (hw : w.IsReal) (φ : A
   simp only [archLowerAt, archRaiseAt, archDerivAt_reflAt, reflSign, one_smul,
     neg_one_smul]
   funext g
-  simp only [reflAt, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [reflAt, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 private theorem isArchSmoothAt_reflAt {w : InfinitePlace F} {hw : w.IsReal} {φ : AdelicGL2 (𝓞 F) F → ℂ}
@@ -2146,7 +2127,7 @@ private theorem isArchSmoothAt_archCasimirAt_archDerivAt_H {w : InfinitePlace F}
     archDerivAt_sub (hHH.smul (1 / 4 : ℂ)) (hH.smul (1 / 2 : ℂ)) .H, (isArchSmoothAt_archDerivAt_Fm_H hφ),
     archDerivAt_add (hF.archDerivAt .H) (hF.add hF) .E, archDerivAt_add hF hF .E, (isArchSmoothAt_archDerivAt_E_H hF)]
   funext g
-  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, smul_eq_mul]
   ring
 
 private theorem isArchSmoothAt_archCasimirAt_archDerivAt_E {w : InfinitePlace F} {hw : w.IsReal} {φ : AdelicGL2
@@ -2165,7 +2146,7 @@ private theorem isArchSmoothAt_archCasimirAt_archDerivAt_E {w : InfinitePlace F}
     archDerivAt_sub (hE.archDerivAt .H) (hE.add hE) .H, archDerivAt_add hE hE .H, (isArchSmoothAt_archDerivAt_Fm_E hφ),
     archDerivAt_sub hEF hH .E]
   funext g
-  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 private theorem isArchSmoothAt_archCasimirAt_archDerivAt_Fm {w : InfinitePlace F} {hw : w.IsReal} {φ : AdelicGL2
@@ -2182,7 +2163,7 @@ private theorem isArchSmoothAt_archCasimirAt_archDerivAt_Fm {w : InfinitePlace F
         (isArchSmoothAt_archDerivAt_Fm_H hφ),
     archDerivAt_add (hF.archDerivAt .H) (hF.add hF) .H, archDerivAt_add hF hF .H, (isArchSmoothAt_archDerivAt_Fm_E hF)]
   funext g
-  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 private theorem archCasimirAt_sub {w : InfinitePlace F} {hw : w.IsReal} {φ ψ : AdelicGL2 (𝓞 F) F → ℂ}
@@ -2256,8 +2237,8 @@ private theorem hasDerivAt_rotationArray' (θ : ℝ) :
   intro j
   fin_cases i <;> fin_cases j <;> simp only [rotationArray] <;>
     first
-      | simpa using Real.hasDerivAt_cos θ
-      | simpa using Real.hasDerivAt_sin θ
+      | exact Real.hasDerivAt_cos θ
+      | exact Real.hasDerivAt_sin θ
       | simpa [Pi.neg_def] using (Real.hasDerivAt_sin θ).neg
 
 private theorem mulRightArrayCLM_E_sub_Fm_rotationArray (θ : ℝ) :
@@ -2297,7 +2278,7 @@ private theorem isArchSmoothAt_apply_mul_archRealLiftAt_rotationArray {w : Infin
         ← (isArchSmoothAt_archDerivAt_apply_mul_archRealLiftAt hφ) .E g (det_of_rotationArray θ),
         ← (isArchSmoothAt_archDerivAt_apply_mul_archRealLiftAt hφ) .Fm g (det_of_rotationArray θ)]
       have h := congrFun hW (g * archRealLiftAt hw (rotationArray θ))
-      simp only [archRotDerivAt, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at h
+      simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at h
       exact h
     rw [hkey] at hchain
     exact hchain
@@ -2324,7 +2305,7 @@ private theorem isArchSmoothAt_apply_mul_archRealLiftAt_rotationArray {w : Infin
 private theorem rotation_coe (θ : ℝ) :
     ((GL2Real.rotation θ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
       !![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ] := by
-  simp [GL2Real.rotation, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  simp [GL2Real.rotation]
 
 private theorem exists_rotation_eq_of_mem {m : GL (Fin 2) ℝ} (hm : m ∈ rowIsometrySubgroup₀ ℝ) :
     ∃ θ : ℝ, GL2Real.rotation θ = m := by
@@ -2337,7 +2318,7 @@ private theorem exists_rotation_eq_of_mem {m : GL (Fin 2) ℝ} (hm : m ∈ rowIs
   have hnorm : ‖z‖ = 1 := by
     have h2 : ‖z‖ ^ 2 = 1 := by
       rw [← Complex.normSq_eq_norm_sq, hz, Complex.normSq_mk]
-      nlinarith [hab]
+      linarith [hab]
     nlinarith [norm_nonneg z, h2]
   have hz0 : z ≠ 0 := by
     intro h
@@ -2427,7 +2408,7 @@ private theorem isArchSmoothAt_archT_archT {w : InfinitePlace F} {hw : w.IsReal}
   rw [archLowerAt_reflAt, reflAt_reflAt, (isArchSmoothAt_archRaiseAt_archLowerAt hφ), hlam, hW,
       archRotDerivAt_smul, hW]
   funext g
-  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   linear_combination (-(φ g)) * Complex.I_mul_I
 
 private theorem mul_self_sub_eq_one_sub_four_mul_laplaceEigenvalue (u₁ : ℂ) (a₁ : ZMod 2) (u₂ : ℂ) (a₂ : ZMod 2) :
@@ -2547,7 +2528,7 @@ private theorem archLowerAt_eq_of_archRotDerivAt_eq {φ : AdelicGL2 (𝓞 F) F �
     rw [← hW, archRotDerivAt, sub_sub_cancel]
   rw [archLowerAt, hF]
   funext g
-  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   linear_combination (φ g) * Complex.I_mul_I
 
 private theorem archDerivAt_H_apply_eq_of_forall_flow {Wc : AdelicGL2 (𝓞 F) F → ℂ} {h : AdelicGL2 (𝓞 F) F} {u :
@@ -2737,7 +2718,7 @@ private theorem tensorTestFn_add_smul (fa₁ fa₂ : GL (Fin 2) (InfiniteAdeleRi
     (ff : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F) → ℂ) (c : ℂ) :
     tensorTestFn fa₁ ff + c • tensorTestFn fa₂ ff = tensorTestFn (fa₁ + c • fa₂) ff := by
   funext g
-  simp only [Pi.add_apply, Pi.smul_apply, tensorTestFn_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.smul_apply, tensorTestFn_apply]
   ring
 
 private theorem tensorTestFn_support_of_forall {fa : GL (Fin 2) (InfiniteAdeleRing F) → ℂ}
@@ -2962,7 +2943,7 @@ private theorem exists_tensorTestFn_rightConv_eq_self_of_isIsotypicCuspFormAt
       rightConv ℚ φ (tensorTestFn fa ff) = φ := by
   classical
 
-  have hlevel : Φ.level ≠ 0 := by simpa using Φ.level_ne_bot
+  have hlevel : Φ.level ≠ 0 := Φ.level_ne_bot
   obtain ⟨S', hNS⟩ :
       ∃ S' : Finset (HeightOneSpectrum (𝓞 ℚ)), ∀ p : HeightOneSpectrum (𝓞 ℚ), p.asIdeal ∣ Φ.level → p ∈ S' :=
     ⟨(Ideal.finite_factors hlevel).toFinset, fun _ hp => (Set.Finite.mem_toFinset _).mpr hp⟩
@@ -3203,13 +3184,13 @@ private theorem splitTorusGL2_mul_unipotentGL2 (a x : ℝ) :
     ring
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [splitTorusGL2, unipotentGL2, Matrix.mul_apply, Fin.sum_univ_two, h2a, Real.exp_neg] <;>
+    simp [splitTorusGL2, Matrix.mul_apply, Fin.sum_univ_two, h2a, Real.exp_neg] <;>
     first | done | (field_simp; done) | (field_simp; ring1)
 
 private theorem J_mul_unipotentGL2 (z : ℝ) :
     UpperHalfPlane.J * unipotentGL2 z = unipotentGL2 (-z) * UpperHalfPlane.J := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [unipotentGL2, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem one_mul_unipotentGL2_eq (z : ℝ) :
     (1 : GL (Fin 2) ℝ) * unipotentGL2 z = unipotentGL2 (1 * z) * 1 := by
@@ -3285,7 +3266,7 @@ private theorem archDerivAt_H_apply_sheetDatum {w : InfinitePlace F} (hw : w.IsR
         • deriv (fun z : ℝ => W (archRealGLAt hw (m * splitTorusGL2 (Real.log z / 2)) * g)) y :=
     h2.deriv
   rw [h3]
-  simp only [mul_zero, Real.exp_zero, mul_one, one_mul, Complex.real_smul]
+  simp only [mul_zero, Real.exp_zero, mul_one, Complex.real_smul]
   push_cast
   ring
 
@@ -3706,8 +3687,7 @@ private theorem two_mul_add_add_sub_one_div_ne_zero (u₁ u₂ : ℂ) :
   refine div_ne_zero ?_ (mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr Real.pi_pos.ne'))
   intro h0
   have hre := congrArg Complex.re h0
-  simp only [Complex.sub_re, Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.zero_re,
-    Complex.one_re] at hre
+  simp only [Complex.sub_re, Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.zero_re] at hre
   norm_num at hre
   linarith
 
@@ -3748,7 +3728,7 @@ private theorem archRotDerivAt_archRaiseAt_of_isArchSmoothAt {w : InfinitePlace 
     archDerivAt_sub hE hF .Fm, isArchSmoothAt_archDerivAt_E_H hφ, isArchSmoothAt_archDerivAt_Fm_H hφ,
     isArchSmoothAt_archDerivAt_Fm_E hφ]
   funext g
-  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   first
     | linear_combination (2 * (archDerivAt hw .E φ g + archDerivAt hw .Fm φ g)) * Complex.I_sq
     | linear_combination (-2 * (archDerivAt hw .E φ g + archDerivAt hw .Fm φ g)) * Complex.I_sq
@@ -3758,7 +3738,7 @@ private theorem archRotDerivAt_eq_of_hasArchCharacterAt₀
     (hφ : IsArchSmoothAt hw φ) (k : ℤ) (hk : HasArchCharacterAt₀ F w (archWeightCharAt hw k) φ) :
     archRotDerivAt hw φ = ((k : ℂ) * Complex.I) • φ := by
   funext g
-  simp only [archRotDerivAt, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
   exact archDerivAt_E_sub_Fm_apply_of_hasArchCharacterAt₀ hφ k hk g
 
 private theorem archRotDerivAt_archRaiseAt_eq_of_eq {w : InfinitePlace F} {hw : w.IsReal} {φ : AdelicGL2 (𝓞 F) F → ℂ}
@@ -3787,7 +3767,7 @@ private theorem apply_mul_archRealLiftAt_rotationArray_of_archRotDerivAt_eq {w :
         ← isArchSmoothAt_archDerivAt_apply_mul_archRealLiftAt hφ .E g (det_of_rotationArray θ),
         ← isArchSmoothAt_archDerivAt_apply_mul_archRealLiftAt hφ .Fm g (det_of_rotationArray θ)]
       have h := congrFun hW (g * archRealLiftAt hw (rotationArray θ))
-      simp only [archRotDerivAt, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at h
+      simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at h
       exact h
     rw [hkey] at hchain
     exact hchain
@@ -3911,7 +3891,7 @@ private theorem whittakerCoefficient_zero_fn (pins : CarrierPins F) (ψ : AddCha
 private theorem J_mul_splitTorusGL2
     (t : ℝ) : UpperHalfPlane.J * splitTorusGL2 t = splitTorusGL2 t * UpperHalfPlane.J := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [splitTorusGL2, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [splitTorusGL2, Matrix.mul_apply]
 
 private theorem apply_archRealGLAt_J_mul_splitTorusGL2_mul
     {w : InfinitePlace F} (hw : w.IsReal) {W : AdelicGL2 (𝓞 F) F → ℂ}

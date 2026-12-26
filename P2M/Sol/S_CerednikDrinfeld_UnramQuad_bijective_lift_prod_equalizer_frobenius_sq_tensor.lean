@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_CerednikDrinfeld_UnramQuad_free_finrank_two_equalizer_frobenius_sq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_CerednikDrinfeld_UnramQuad_free_finrank_two_equalizer_frobenius_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_UnramQuad_bijective_lift_prod_equalizer_frobenius_sq_tensor
 
 set_option autoImplicit false
@@ -204,5 +209,5 @@ theorem solution
     ext
     · simp only [Prod.fst_add, OneMemClass.coe_one, one_mul]
       ring
-    · simp only [Prod.snd_add, OneMemClass.coe_one, map_one, one_mul]
+    · simp only [Prod.snd_add, OneMemClass.coe_one, map_one]
       linear_combination (b - a) * hddinv

@@ -1,15 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Theorems.Thm_ModularCurve_XHDRModelAtP_isIntegral_xO_of_mem_maximalIdeal
-import Theorems.Thm_ModularCurve_XHDRLevel_isFractionRing_chartAlgFin_qExpFunctionFieldC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_isIntegral_xO_of_mem_maximalIdeal
+public import Theorems.Thm_ModularCurve_XHDRLevel_isFractionRing_chartAlgFin_qExpFunctionFieldC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_coeffEmb_mul_stalkRead_eq_stalkRead_of_point
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ
@@ -39,9 +40,9 @@ private theorem flat_pullbackMap' {X S T T' : Scheme.{0}} (f : X ⟶ S) (g : T �
   let e2 := pullbackLeftPullbackSndIso f g i ≪≫ pullback.congrHom rfl hcomp
   have : pullback.map f g' f g (𝟙 X) i (𝟙 S) e₁ e₂ = e2.inv ≫ pullback.fst _ _ := by
     apply pullback.hom_ext
-    · simp only [pullback.lift_fst, Category.comp_id, e2, Iso.trans_inv, Category.assoc, pullback.congrHom_inv,
+    · simp only [pullback.lift_fst, e2, Iso.trans_inv, Category.assoc, pullback.congrHom_inv,
         pullbackLeftPullbackSndIso_inv_fst, pullback.map]
-    · simp only [pullback.map, pullback.lift_snd, e2, Iso.trans_inv, Category.assoc, pullback.congrHom_inv,
+    · simp only [pullback.lift_snd, e2, Iso.trans_inv, Category.assoc, pullback.congrHom_inv,
         pullback.condition, pullbackLeftPullbackSndIso_inv_snd_snd_assoc, pullback.lift_snd_assoc, Category.comp_id]
   rw [this]; infer_instance
 
@@ -151,7 +152,7 @@ theorem solution
 
     have hstr : 𝔛.eeta ≫ prJ' ≫ XO.toBase (ΓM M H) hj ρO' =
         (𝔛.Meta).toBase ≫ Spec.map (CommRingCat.ofHom jO') := by
-      simp only [prJ', XO.toBase, pullback.map, pullback.lift_snd, ← Category.assoc, 𝔛.heeta]
+      simp only [prJ', pullback.map, pullback.lift_snd, ← Category.assoc, 𝔛.heeta]
     show (𝔛.Meta).ffEquiv.symm ((𝔛.eeta.stalkMap (genericPoint (𝔛.Meta).C)).hom
         ((prJ'.stalkMap (𝔛.eeta.base (genericPoint (𝔛.Meta).C))).hom
           (((XO (ΓM M H) hj ρO').presheaf.stalkSpecializes hsp).hom
@@ -199,7 +200,7 @@ theorem solution
       Subtype.ext hpin.symm
     rw [hE]
     have hfQ : fQ = (𝔛.eeta ≫ prJ') ≫ pullback.fst _ _ := by
-      simp only [fQ, prJ', Category.assoc, pullback.map, pullback.lift_fst, Category.comp_id]
+      simp only [fQ, prJ', Category.assoc, pullback.lift_fst, Category.comp_id]
     have hgenW : fQ.base (genericPoint (𝔛.Meta).C) ∈ W :=
       ((genericPoint_spec (𝔛.Meta).C).mem_open_set_iff (fQ ⁻¹ᵁ W).isOpen).mpr (by
         obtain ⟨⟨x, hx⟩⟩ := 𝔛.Meta_chart_nonempty

@@ -1,9 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordTower
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_action_scalarGL
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_edgeNondegAt_pullback_act_inv
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_latticeMap_scalarGL_eq_of_edgeNondegAt_of_edgeNondegAt
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_MumfordTower
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_action_scalarGL
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_edgeNondegAt_pullback_act_inv
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_latticeMap_scalarGL_eq_of_edgeNondegAt_of_edgeNondegAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_MumfordTower_exists_adicPoint_forall_q_eq_of_isLocalRing_of_finite_stabilizer
 
 set_option autoImplicit false
@@ -299,7 +304,7 @@ theorem solution
       let 𝔪 : Ideal B₀ := IsLocalRing.maximalIdeal B₀
       haveI h𝔪 : 𝔪.IsPrime := (IsLocalRing.maximalIdeal.isMaximal B₀).isPrime
       have hπ𝔪 : algebraMap 𝒪 B₀ π ∈ 𝔪 := by
-        have h0 : algebraMap 𝒪 B₀ π = 0 := by simpa [pow_one] using hmod 0
+        have h0 : algebraMap 𝒪 B₀ π = 0 := by simpa using hmod 0
         rw [h0]; exact zero_mem _
       obtain ⟨M', M, hM⟩ := (x.pt 0).exists_edgeNondegAt π 𝔪 h𝔪
       obtain ⟨L', L, hL⟩ := (x'.pt 0).exists_edgeNondegAt π 𝔪 h𝔪

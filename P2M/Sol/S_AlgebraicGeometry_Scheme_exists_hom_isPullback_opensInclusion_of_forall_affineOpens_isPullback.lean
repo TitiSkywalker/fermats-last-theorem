@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_hom_isPullback_opensInclusion_of_forall_affineOpens_isPullback
 
 set_option autoImplicit false
@@ -38,8 +44,7 @@ theorem solution
     exact hsq h.le
 
   obtain ⟨d, hd⟩ : ∃ d : Scheme.Cover.RelativeGluingData M.directedAffineCover, d = ⟨F, α, hα⟩ := ⟨_, rfl⟩
-  have h1 : ∀ U, IsPullback (d.natTrans.app U) (colimit.ι d.functor U) U.1.ι d.toBase := fun U => by
-    simpa using d.isPullback_natTrans_ι_toBase U
+  have h1 : ∀ U, IsPullback (d.natTrans.app U) (colimit.ι d.functor U) U.1.ι d.toBase := fun U => d.isPullback_natTrans_ι_toBase U
   have h2 : ∀ {U V : M.directedAffineCover.I₀} (h : U ⟶ V), d.functor.map h ≫ colimit.ι d.functor V =
       colimit.ι d.functor U := fun h => colimit.w d.functor h
   have h3 : ∀ x : ↥d.glued, ∃ (U : M.affineOpens) (y : ↥(d.functor.obj U)), (colimit.ι d.functor U).base y = x :=

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CellDissection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CellDissection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RadialRegion_exists_refine_exact
 
 set_option autoImplicit false
@@ -255,5 +261,4 @@ theorem solution (R : RadialRegion) (T : Finset ℝ)
       R'.N + 1 = (Set.range R.φs ∪ (T : Set ℝ)).ncard ∧
       (∀ k' : Fin R'.N, ∀ t ∈ Set.range R.φs ∪ (T : Set ℝ),
         t ∉ Ioo (R'.φs k'.castSucc) (R'.φs k'.succ)) ∧
-      (∀ k' : Fin R'.N, ∃ k : Fin R.N, R'.arcIcc k' ⊆ R.arcIcc k) := by
-  exact RadialRefine.exists_refine_exact (R := R) (T := T) (hT := hT)
+      (∀ k' : Fin R'.N, ∃ k : Fin R.N, R'.arcIcc k' ⊆ R.arcIcc k) := RadialRefine.exists_refine_exact (R := R) (T := T) (hT := hT)

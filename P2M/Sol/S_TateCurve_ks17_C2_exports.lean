@@ -1,23 +1,15 @@
-import Mathlib
-import Definitions.Def_TateCurve_XMultIdentities
-import Definitions.Def_TateCurve_DefectLines
-import Definitions.Def_NumberTheory_DivisorConvolution
-import Definitions.Def_TateCurve_KeystoneVocab
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_XMultIdentities
+public import Definitions.Def_TateCurve_KeystoneVocab
 
-import Theorems.Thm_TateCurve_ks17_A_exports
-import Theorems.Thm_TateCurve_ks17_B_exports
-import Theorems.Thm_TateCurve_pointX_inv
-import Theorems.Thm_TateCurve_pointX_q_mul
-import Theorems.Thm_TateCurve_pointX_zpow_mul
-import Theorems.Thm_TateCurve_defectCoeff_one
-import Theorems.Thm_TateCurve_pointX_qExpansion
-import Theorems.Thm_TateCurve_pointY_qExpansion
-import Theorems.Thm_TateCurve_pointY_q_mul
-import Theorems.Thm_TateCurve_pointY_inv
-import Theorems.Thm_TateCurve_pointY_zpow_mul
-import Theorems.Thm_TateCurve_exists_zpow_mul_mem_annulus
-import Theorems.Thm_TateCurve_equation_pointX_pointY_of_defectCoeff_eq_zero
-import P2M.Util
+public import Theorems.Thm_TateCurve_ks17_A_exports
+public import Theorems.Thm_TateCurve_ks17_B_exports
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_ks17_C2_exports
 
 open scoped NNReal
@@ -154,7 +146,7 @@ theorem addDefectSumCoeff_swap (hu0 : u ≠ 0) (hv0 : v ≠ 0) (huvd : u * v⁻�
   have hXd : xCoeffFull ((u * v⁻¹)⁻¹) = xCoeffFull (u * v⁻¹) := by
     funext N
     cases N with
-    | zero => simpa using xfun_inv hd0 huvd
+    | zero => exact xfun_inv hd0 huvd
     | succ n => simp only [xCoeffFull_succ]; exact xCoeff_inv _ _
   have hQP : cauchyMul (xCoeffFull v) (xCoeffFull u) = cauchyMul (xCoeffFull u) (xCoeffFull v) := by
     funext N
@@ -436,8 +428,7 @@ theorem lambda_expansion (hu0 : u ≠ 0) (hv0 : v ≠ 0) (d : ℕ) :
       rw [show d + 1 - (d + 1 - j) = j by omega]]
     exact sum_Icc_eq_sum_range_add_C2RowForm (fun j => Fz u (j : ℤ)) (by simp) d
   have hrangeu : (∑ j ∈ Finset.range d, Fz u ((d - 1 - j : ℕ) : ℤ))
-      = ∑ j ∈ Finset.range d, Fz u (j : ℤ) := by
-    exact Finset.sum_range_reflect (fun j => Fz u (j : ℤ)) d
+      = ∑ j ∈ Finset.range d, Fz u (j : ℤ) := Finset.sum_range_reflect (fun j => Fz u (j : ℤ)) d
   rw [hexp1, hexp2, htelv, hteluIcc, hrangeu]
   ring
 
@@ -991,7 +982,7 @@ private theorem crossPair_summand_C2RowCollapse (hu0 : u ≠ 0) (hv0 : v ≠ 0) 
   have hvc : v ^ c ≠ 0 := pow_ne_zero _ hv0
   have hvi : v ^ i ≠ 0 := pow_ne_zero _ hv0
   have hvi' : v ^ i' ≠ 0 := pow_ne_zero _ hv0
-  simp only [crossFamOne_C2RowCollapse, crossFamTwo_C2RowCollapse, crossFamThree_C2RowCollapse, crossFamFour_C2RowCollapse, hppu, hppv, hpau, hpav,
+  simp only [crossFamOne_C2RowCollapse, crossFamTwo_C2RowCollapse, crossFamThree_C2RowCollapse, crossFamFour_C2RowCollapse, hppu, hpau, hpav,
     mul_pow, inv_pow, mul_inv]
   field_simp
   ring
@@ -1024,7 +1015,7 @@ private theorem crossFam_pair_one_C2RowCollapse (hu0 : u ≠ 0) (hv0 : v ≠ 0) 
     rw [hcast, Fz_natCast, inv_pow]
     ring
   rw [hFu, hFv]
-  simp only [crossFamOne_C2RowCollapse, crossFamFour_C2RowCollapse, hupow, hvpow, mul_inv]
+  simp only [crossFamOne_C2RowCollapse, crossFamFour_C2RowCollapse, hupow, hvpow]
   field_simp
 
 private theorem crossFam_pair_two_C2RowCollapse (hu0 : u ≠ 0) (hv0 : v ≠ 0) {a c i i' : ℕ}

@@ -1,20 +1,21 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_WalkOverlap
-import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Theorems.Thm_CerednikDrinfeld_Omega_v_crossRatio_pmoebius_eq_zpow_walkOverlap
-import Theorems.Thm_CerednikDrinfeld_Mumford_finsum_walkOverlap_map_smulHom_eq_sum_stabWidth_mul_walkCycle_mul_walkCycle
-import Theorems.Thm_CerednikDrinfeld_Mumford_finite_setOf_exists_mem_darts_smul_mem_darts
-import Theorems.Thm_Valued_v_tprod_eq_finsetProd_of_forall_not_mem_v_eq_one
-import Theorems.Thm_CerednikDrinfeld_Omega_thetaMultipliable_of_isDiscrete_of_mem_affinoid
-import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_isTree
-import Theorems.Thm_CerednikDrinfeld_Mumford_pathCycle_eq_pathCycle_of_isTree
-import Mathlib.Combinatorics.SimpleGraph.Paths
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_WalkOverlap
+public import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
+public import Theorems.Thm_CerednikDrinfeld_Omega_v_crossRatio_pmoebius_eq_zpow_walkOverlap
+public import Theorems.Thm_CerednikDrinfeld_Mumford_finsum_walkOverlap_map_smulHom_eq_sum_stabWidth_mul_walkCycle_mul_walkCycle
+public import Theorems.Thm_CerednikDrinfeld_Mumford_finite_setOf_exists_mem_darts_smul_mem_darts
+public import Theorems.Thm_Valued_v_tprod_eq_finsetProd_of_forall_not_mem_v_eq_one
+public import Theorems.Thm_CerednikDrinfeld_Omega_thetaMultipliable_of_isDiscrete_of_mem_affinoid
+public import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
+public import Theorems.Thm_CerednikDrinfeld_Mumford_pathCycle_eq_pathCycle_of_isTree
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_v_period_eq_zpow_neg_sum_stabWidth_mul_pathCycle_mul_pathCycle
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq LocalGL2.swapUnit_val
 
@@ -143,7 +144,7 @@ theorem solution
     let Qγ : (CerednikDrinfeld.BruhatTits.tree R K₀).Path (γ • A) (γ • (α • A)) :=
       SimpleGraph.Path.map (smulHom γ) (MulAction.injective γ) Q₀
     let Q₁ : (CerednikDrinfeld.BruhatTits.tree R K₀).Path ((c γ * gₐ) • (LT.LatticeTree.stdVertex R K₀)) ((c γ * (c α * gₐ)) • (LT.LatticeTree.stdVertex R K₀)) :=
-      ⟨(Qγ : (CerednikDrinfeld.BruhatTits.tree R K₀).Walk _ _).copy e₃ e₄, by simpa [SimpleGraph.Walk.isPath_copy] using Qγ.2⟩
+      ⟨(Qγ : (CerednikDrinfeld.BruhatTits.tree R K₀).Walk _ _).copy e₃ e₄, by simpa using Qγ.2⟩
     have h13 : (c β * g₀) • (LT.LatticeTree.stdVertex R K₀) ≠ (c γ * gₐ) • (LT.LatticeTree.stdVertex R K₀) := by
       intro h; apply hsep; rw [← τc β g₀, h, τc]
     have h14 : (c β * g₀) • (LT.LatticeTree.stdVertex R K₀) ≠ (c γ * (c α * gₐ)) • (LT.LatticeTree.stdVertex R K₀) := by

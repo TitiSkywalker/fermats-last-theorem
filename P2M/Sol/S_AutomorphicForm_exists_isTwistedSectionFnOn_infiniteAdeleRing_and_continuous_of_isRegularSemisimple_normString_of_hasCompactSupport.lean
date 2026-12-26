@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isTwistedSectionFnOn_infiniteAdeleRing_and_continuous_of_isRegularSemisimple_normString_of_hasCompactSupport
 
 set_option autoImplicit false
@@ -701,7 +707,7 @@ private theorem isRegularSemisimple_of_pow {g : GL (Fin 2) F} {k : ℕ}
     ext i j
     by_cases hij : i = j
     · subst hij; simp [Matrix.scalar_apply]
-    · simp [Matrix.scalar_apply, Matrix.one_apply_ne hij, Matrix.diagonal_apply_ne _ hij]
+    · simp [Matrix.one_apply_ne hij, Matrix.diagonal_apply_ne _ hij]
   have hpow : ∀ n : ℕ, ∃ c : F, M ^ n = (lam ^ n) • (1 : Matrix (Fin 2) (Fin 2) F) + c • N := by
     intro n
     induction n with
@@ -2170,7 +2176,7 @@ private theorem mul_chartA (h : Matrix (Fin 2) (Fin 2) F) :
     h * chartA h = chartA h * companion h.trace h.det := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [chartA, companion, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two,
+    simp [chartA, companion, Matrix.mul_apply, Matrix.trace_fin_two,
       Matrix.det_fin_two] <;> ring
 
 private theorem mul_chartB (h : Matrix (Fin 2) (Fin 2) F) :
@@ -2195,7 +2201,7 @@ private theorem det_chartB (h : Matrix (Fin 2) (Fin 2) F) : (chartB h).det = -h 
 
 private theorem det_chartC (h : Matrix (Fin 2) (Fin 2) F) :
     (chartC h).det = h 1 0 + h 1 1 - h 0 0 - h 0 1 := by
-  simp [chartC, Matrix.det_fin_two]; ring
+  simp [chartC]; ring
 
 private theorem det_chart_ne_zero (h : Matrix (Fin 2) (Fin 2) F) (hd : h.trace ^ 2 - 4 * h.det ≠ 0) :
     (chartA h).det ≠ 0 ∨ (chartB h).det ≠ 0 ∨ (chartC h).det ≠ 0 := by
@@ -2217,14 +2223,14 @@ private theorem continuous_chartA : Continuous (chartA : Matrix (Fin 2) (Fin 2) 
 
 private theorem continuous_chartB : Continuous (chartB : Matrix (Fin 2) (Fin 2) F → _) := by
   refine continuous_matrix fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [chartB] <;>
+  fin_cases i <;> fin_cases j <;> simp <;>
     first
       | exact continuous_const
       | exact continuous_id.matrix_elem _ _
 
 private theorem continuous_chartC : Continuous (chartC : Matrix (Fin 2) (Fin 2) F → _) := by
   refine continuous_matrix fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [chartC] <;>
+  fin_cases i <;> fin_cases j <;> simp <;>
     first
       | exact continuous_const
       | exact (continuous_id.matrix_elem _ _).add (continuous_id.matrix_elem _ _)
@@ -2325,7 +2331,7 @@ private theorem isTwistedProper_id_of_chart (g P₀ : GL (Fin 2) F)
       (isCompact_range_chart hSC chartC continuous_chartC hneC P₀), ?_⟩
 
   intro x hx
-  simp only [Set.mem_preimage, MonoidHom.id_apply] at hx
+  simp only [MonoidHom.id_apply] at hx
   have hval_h : ((x⁻¹ * g * x : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) =
       (↑x⁻¹ : Matrix (Fin 2) (Fin 2) F) * (g : Matrix (Fin 2) (Fin 2) F) *
         (x : Matrix (Fin 2) (Fin 2) F) := by
@@ -2614,7 +2620,7 @@ private theorem lang_of_diagonal (δ ΛGL : GL (Fin 2) ℂ) (l₁ l₂ : ℂ) (h
   let f : S → Matrix (Fin 2) (Fin 2) ℂ := fun p => !![(p : ℂ × ℂ).1, 0; 0, (p : ℂ × ℂ).2]
   have hf : Continuous f := by
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [f] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first
         | exact continuous_const
         | exact continuous_fst.comp continuous_subtype_val
@@ -2702,7 +2708,7 @@ private theorem lang_of_antidiagonal (δ ΛGL : GL (Fin 2) ℂ) (l₁ l₂ : ℂ
     !![conj (p : ℂ × ℂ).2 / conj ((δ : Matrix (Fin 2) (Fin 2) ℂ) 1 0), 0; 0, 1]
   have hf : Continuous f := by
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [f] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first
         | exact continuous_const
         | exact ((Complex.continuous_conj.comp (continuous_snd.comp continuous_subtype_val)).div_const _)
@@ -2728,11 +2734,11 @@ private theorem lang_of_antidiagonal (δ ΛGL : GL (Fin 2) ℂ) (l₁ l₂ : ℂ
   simp only [Units.val_mul] at hm
   have e01 : (δ : Matrix (Fin 2) (Fin 2) ℂ) 0 1 * conj ((z : Matrix (Fin 2) (Fin 2) ℂ) 1 1) =
       (z : Matrix (Fin 2) (Fin 2) ℂ) 0 0 * (c : Matrix (Fin 2) (Fin 2) ℂ) 0 1 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.map_apply, h00, h11, hz01,
+    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.map_apply, h11, hz01,
       hz10] using congrFun (congrFun hm 0) 1
   have e10 : (δ : Matrix (Fin 2) (Fin 2) ℂ) 1 0 * conj ((z : Matrix (Fin 2) (Fin 2) ℂ) 0 0) =
       (z : Matrix (Fin 2) (Fin 2) ℂ) 1 1 * (c : Matrix (Fin 2) (Fin 2) ℂ) 1 0 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.map_apply, h00, h11, hz01,
+    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.map_apply, h11, hz01,
       hz10] using congrFun (congrFun hm 1) 0
   have e10' : conj ((z : Matrix (Fin 2) (Fin 2) ℂ) 1 1) * conj ((c : Matrix (Fin 2) (Fin 2) ℂ) 1 0) =
       conj ((δ : Matrix (Fin 2) (Fin 2) ℂ) 1 0) * (z : Matrix (Fin 2) (Fin 2) ℂ) 0 0 := by

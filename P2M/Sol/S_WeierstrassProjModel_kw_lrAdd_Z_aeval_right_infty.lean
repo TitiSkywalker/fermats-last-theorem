@@ -1,6 +1,11 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_lrAdd_Z_aeval_right_infty
 
 set_option autoImplicit false
@@ -23,8 +28,7 @@ variable {R : Type u} [CommRing R] (W : WeierstrassCurve R)
 theorem solution {A : Type u} [CommRing A] [Algebra R A] (P : Fin 3 → A) :
     MvPolynomial.aeval (R := R) (Sum.elim P ![(0:A), 1, 0]) (kw_lrAdd_Z W)
       = P 2 ^ 2 := by
-  simp only [kw_lrAdd_Z, kw_lrAdd_starZ, kw_lrAdd_c₁₂, kw_lrAdd_c₂₁,
-    map_sub, map_add, map_mul, map_neg, map_pow, aeval_X, aeval_C,
+  simp only [kw_lrAdd_Z, kw_lrAdd_starZ, kw_lrAdd_c₁₂, map_sub, map_add, map_mul, map_neg, map_pow, aeval_X, aeval_C,
     Sum.elim_inl, Sum.elim_inr,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
     Matrix.head_cons, Matrix.tail_cons]

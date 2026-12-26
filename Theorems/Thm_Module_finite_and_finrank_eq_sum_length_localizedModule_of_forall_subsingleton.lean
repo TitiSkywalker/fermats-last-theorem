@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Module_finite_and_finrank_eq_sum_length_localizedModule_of_forall_subsingleton
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Module_finite_and_finrank_eq_sum_length_localizedModule_of_forall_subsingleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

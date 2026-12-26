@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_stable_eq_bot_or_top_of_trace_eq_of_det_eq_of_irreducible
 
 set_option autoImplicit false
@@ -98,8 +104,7 @@ theorem mul_self_sub_trace_smul_add_det_smul_one (b : Module.Basis (Fin 2) k V)
     intro A
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two,
-        smul_eq_mul] <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;>
       ring
 
   apply (LinearMap.toMatrix b b).injective

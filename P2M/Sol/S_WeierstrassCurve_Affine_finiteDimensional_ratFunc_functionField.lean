@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
-import Theorems.Thm_WeierstrassCurve_Affine_adjoin_yCoord_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
+public import Theorems.Thm_WeierstrassCurve_Affine_adjoin_yCoord_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_finiteDimensional_ratFunc_functionField
 
 set_option autoImplicit false

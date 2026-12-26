@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_dividedDeriv_binaryFormRep_eq_det_pow_smul
 
 set_option autoImplicit false
@@ -133,7 +139,7 @@ theorem pderiv_comm (i j : Fin 2) (F : MvPolynomial (Fin 2) K) :
       · subst hjk
         simp
       · rw [Pi.single_eq_of_ne hjk, map_zero]
-    simp only [Derivation.leibniz, pderiv_X, smul_eq_mul, map_add, h0, mul_zero, hf]
+    simp only [Derivation.leibniz, pderiv_X, smul_eq_mul, map_add, h0, hf]
     ring
 
 theorem commute_D : Commute (D K 0) (D K 1) := by
@@ -145,7 +151,7 @@ theorem commute_D : Commute (D K 0) (D K 1) := by
 theorem isHomogeneous_D_pow (i : Fin 2) (t : ℕ) {F : MvPolynomial (Fin 2) K} {n : ℕ}
     (hF : F.IsHomogeneous n) : ((D K i ^ t) F).IsHomogeneous (n - t) := by
   induction t with
-  | zero => simpa using hF
+  | zero => exact hF
   | succ t ih =>
     rw [pow_succ', Module.End.mul_apply, D_apply]
     have := ih.pderiv (i := i)
@@ -214,7 +220,7 @@ theorem D_zero_pow_eq {a : ℕ} {F : MvPolynomial (Fin 2) K} (hF : F.IsHomogeneo
   simp only [mem_Ico] at hi
   have hs : e i (N - i) - Finsupp.single 0 a = Finsupp.single (1 : Fin 2) a + e (i - a) (p - 1 - i) := by
     ext k
-    fin_cases k <;> simp [e] <;> omega
+    fin_cases k <;> simp <;> omega
   rw [X_pow_eq_monomial, monomial_mul, one_mul, hs]
 
 theorem D_pow_D_pow_eq {a : ℕ} {F : MvPolynomial (Fin 2) K} (hF : F.IsHomogeneous (a + (p - 1)))
@@ -260,7 +266,7 @@ theorem pderiv_zero_binarySubst (M : Matrix (Fin 2) (Fin 2) ℤ) (F : MvPolynomi
     ring
   | mul_X f j hf =>
     rw [map_mul, pderiv_mul, hf, binarySubst_X]
-    fin_cases j <;> simp [binarySubst_X, Fin.sum_univ_two] <;> ring
+    fin_cases j <;> simp [binarySubst_X] <;> ring
 
 noncomputable def Zop (M : Matrix (Fin 2) (Fin 2) ℤ) : Module.End K (MvPolynomial (Fin 2) K) :=
   ((M 0 0 : ℤ) : K) • D K 0 + ((M 0 1 : ℤ) : K) • D K 1
@@ -305,7 +311,7 @@ theorem dmap_binarySubst {a : ℕ} (M : Matrix (Fin 2) (Fin 2) ℤ) {F : MvPolyn
       = (C ((M 0 0 : ℤ) : K) * w + -(C ((M 0 1 : ℤ) : K) * u)) ^ a * binarySubst K M (dmap p K a F) := by
     rw [D_zero_pow_binarySubst, Zop_pow_apply, map_sum, add_pow, Finset.sum_mul]
     refine Finset.sum_congr rfl fun k hk => ?_
-    have hka : k ≤ a := by simpa [Nat.lt_succ_iff] using hk
+    have hka : k ≤ a := by simpa using hk
     have hG := D_pow_D_pow_eq p K hF (k := a - k) (by omega)
     rw [Nat.sub_sub_self hka] at hG
     rw [map_smul, hG]

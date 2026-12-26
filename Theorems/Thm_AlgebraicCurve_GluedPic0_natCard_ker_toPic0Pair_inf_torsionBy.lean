@@ -1,7 +1,13 @@
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_GluedPic0_natCard_ker_toPic0Pair_inf_torsionBy
+module
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_GluedPic0_natCard_ker_toPic0Pair_inf_torsionBy
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AlgebraicCurve.GluedPic0.natCard_ker_toPic0Pair_inf_torsionBy {K F : Type*} [Field K]
     [IsAlgClosed K] [Field F] [Algebra K F] (hCB : ConstantsAreBase K F)

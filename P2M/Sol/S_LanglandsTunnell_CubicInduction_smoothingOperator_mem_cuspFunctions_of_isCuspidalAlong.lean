@@ -1,47 +1,20 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleBox
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Mathlib.Topology.Instances.Matrix
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Definitions.Def_NumberField_AdelicVolume
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Topology.Algebra.InfiniteSum.Ring
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.Analysis.Normed.Ring.Units
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.Topology.Algebra.Ring.Basic
-import Mathlib.Probability.ConditionalProbability
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_smoothingOperator_mem_cuspFunctions_of_isCuspidalAlong
@@ -63,13 +36,13 @@ private theorem radicalP21_mul_upperUnipotent3 (v : Fin 2 → A) (x y z : A) :
     radicalP21 v * upperUnipotent3 x y z = upperUnipotent3 x y z * radicalP21 ![v 0 - x * v 1, v 1] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [radicalP21, upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+    simp [radicalP21, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 private theorem radicalP12_mul_upperUnipotent3 (v : Fin 2 → A) (x y z : A) :
     radicalP12 v * upperUnipotent3 x y z = upperUnipotent3 x y z * radicalP12 ![v 0, v 1 + y * v 0] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [radicalP12, upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+    simp [radicalP12, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 private theorem inv_mul_radicalP21_mul_upperUnipotent3 (v : Fin 2 → A) (x y z : A) :
     (upperUnipotent3 x y z)⁻¹ * radicalP21 v * upperUnipotent3 x y z = radicalP21 ![v 0 - x * v 1, v 1] := by
@@ -1343,13 +1316,13 @@ private theorem globalPointsGL_radicalP21 (v : Fin 2 → ℚ) :
     globalPointsGL 3 (𝓞 ℚ) ℚ (radicalP21 v) = radicalP21 fun i => algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) (v i) :=
   Matrix.GeneralLinearGroup.ext fun i j => by
     fin_cases i <;> fin_cases j <;>
-      simp [globalPointsGL, Matrix.GeneralLinearGroup.map_apply, radicalP21, upperUnipotent3]
+      simp [globalPointsGL, Matrix.GeneralLinearGroup.map_apply, radicalP21]
 
 private theorem globalPointsGL_radicalP12 (v : Fin 2 → ℚ) :
     globalPointsGL 3 (𝓞 ℚ) ℚ (radicalP12 v) = radicalP12 fun i => algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) (v i) :=
   Matrix.GeneralLinearGroup.ext fun i j => by
     fin_cases i <;> fin_cases j <;>
-      simp [globalPointsGL, Matrix.GeneralLinearGroup.map_apply, radicalP12, upperUnipotent3]
+      simp [globalPointsGL, Matrix.GeneralLinearGroup.map_apply, radicalP12]
 
 private theorem radicalP21_algebraMap_add_left (r : ℚ) (x y : AdeleRing (𝓞 ℚ) ℚ) :
     radicalP21 ![algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) r + x, y] =

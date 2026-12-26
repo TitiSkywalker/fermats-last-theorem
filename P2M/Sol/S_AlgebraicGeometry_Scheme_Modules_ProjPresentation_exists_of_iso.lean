@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_of_iso
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem map_app (φ : M ⟶ M') {U V : X.Opens} (i : V ⟶ U) (s : Γ(M, U)) :
     M'.presheaf.map i.op (φ.app U s) = φ.app V (M.presheaf.map i.op s) := by
   have h := φ.mapPresheaf.naturality i.op
   have := congrArg (fun f => (ConcreteCategory.hom f) s) h
-  simpa using this.symm
+  exact this.symm
 
 theorem app_bijective (e : M ≅ M') (U : X.Opens) : Function.Bijective (e.hom.app U) :=
   ConcreteCategory.bijective_of_isIso (e.hom.app U)

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ArtinL_Abelian
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_Abelian
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_Abelian_induced_apply_isConj_eq_nPlus_sub_nMinus
 
 set_option autoImplicit false
@@ -220,7 +226,7 @@ theorem coe_apply_eq_one_or {φ : F →+* ℂ} {σ : F ≃ₐ[ℚ] F} (hσ : Com
     ((χ ⟨x⁻¹ * σ * x, hx⟩ : ℂˣ) : ℂ) = 1 ∨ ((χ ⟨x⁻¹ * σ * x, hx⟩ : ℂˣ) : ℂ) = -1 := by
   have hsq : (⟨x⁻¹ * σ * x, hx⟩ : H) * ⟨x⁻¹ * σ * x, hx⟩ = 1 := by
     apply Subtype.ext
-    simp only [Subgroup.coe_mul, Subgroup.coe_one]
+    simp only [Subgroup.coe_mul]
     calc x⁻¹ * σ * x * (x⁻¹ * σ * x) = x⁻¹ * (σ * σ) * x := by group
       _ = 1 := by rw [mul_self_eq_one_of_isConj hσ]; group
   have h : ((χ ⟨x⁻¹ * σ * x, hx⟩ : ℂˣ) : ℂ) * ((χ ⟨x⁻¹ * σ * x, hx⟩ : ℂˣ) : ℂ) = 1 := by

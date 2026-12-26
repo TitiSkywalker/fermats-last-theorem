@@ -1,5 +1,10 @@
-import Theorems.Thm_AlgebraicGeometry_flat_iff_forall_appLE_mul_eq_zero_of_isDedekindDomain
-import P2M.Util
+module
+public import Theorems.Thm_AlgebraicGeometry_flat_iff_forall_appLE_mul_eq_zero_of_isDedekindDomain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_flat_of_forall_isClosed_germ_mul_eq_zero_of_isDedekindDomain
 
 set_option autoImplicit false
@@ -71,7 +76,7 @@ theorem exists_isClosed_specializes [LocallyOfFiniteType f] (x : X)
     rwa [hx', Scheme.Hom.fiberι_asFiber] at h2
   · have hmem : f.fiberι (f x) y' ∈ Set.range (f.fiberι (f x)) := ⟨y', rfl⟩
     rw [hrange] at hmem
-    simpa using hmem
+    exact hmem
 
 theorem torsionFree_of_specializes_affine {W : X.Opens} (hW : IsAffineOpen W) (x y : ↥W)
     (hxy : (x : X) ⤳ (y : X)) (a : Γ(X, W))
@@ -125,7 +130,7 @@ theorem torsionFree_stalk [IsDedekindDomain R] [LocallyOfFiniteType f]
   ·
     refine torsionFree_of_not_mem f x c ?_ z hz
     rw [h0]
-    simpa using hc
+    exact hc
   · by_cases hxc : IsClosed ({x} : Set X)
     · exact h x hxc h0 c z hc hz
     ·

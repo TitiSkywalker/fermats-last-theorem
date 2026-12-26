@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_Deformations_MatrixRepresentation
-import Definitions.Def_Representation_AbsolutelyIrreducible
-import Theorems.Thm_Representation_span_range_eq_top_of_isAbsolutelyIrreducible_matrix
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Definitions.Def_Representation_AbsolutelyIrreducible
+public import Theorems.Thm_Representation_span_range_eq_top_of_isAbsolutelyIrreducible_matrix
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_isAbsolutelyIrreducible_matrix_iff_span_range_eq_top
 
 open Module LinearMap
@@ -34,10 +39,10 @@ theorem Representation.isIrreducible_of_span_range_eq_top
       simp
     | add x y _ _ hx hy =>
       intro v hv
-      simpa using W.toSubmodule.add_mem (hx hv) (hy hv)
+      exact W.toSubmodule.add_mem (hx hv) (hy hv)
     | smul a x _ hx =>
       intro v hv
-      simpa using W.toSubmodule.smul_mem a (hx hv)
+      exact W.toSubmodule.smul_mem a (hx hv)
 
   haveI : Nontrivial (Subrepresentation ρ) :=
     ⟨⊥, ⊤, fun h => bot_ne_top (α := Submodule k V) (congrArg Subrepresentation.toSubmodule h)⟩
@@ -86,7 +91,7 @@ theorem Matrix.span_image_map_eq_top_of_span_eq_top
     | smul a x _ hx =>
       have hsmul : (a • x).map f = f a • x.map f := by
         ext i j
-        simp [Matrix.map_apply, smul_eq_mul]
+        simp [Matrix.map_apply]
       rw [hsmul]; exact Submodule.smul_mem _ _ hx
   rw [eq_top_iff]
   rintro M -

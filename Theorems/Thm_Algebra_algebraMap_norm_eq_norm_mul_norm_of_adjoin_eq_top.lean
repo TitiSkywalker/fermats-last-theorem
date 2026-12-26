@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Algebra_algebraMap_norm_eq_norm_mul_norm_of_adjoin_eq_top
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Algebra_algebraMap_norm_eq_norm_mul_norm_of_adjoin_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Algebra.algebraMap_norm_eq_norm_mul_norm_of_adjoin_eq_top
     {F F₁ F₂ Z Z' : Type*} [Field F] [Field F₁] [Field F₂] [Field Z] [Field Z']

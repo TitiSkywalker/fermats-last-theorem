@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_eq_comap_map_of_ideal_basicOpen_eq_span
 
 set_option autoImplicit false
@@ -44,7 +49,7 @@ theorem dh_add (e : ℕ) (G H : 𝒜 e) : dh n i e (G + H) = dh n i e G + dh n i
   rw [← map_add]
   congr 1
   apply HomogeneousLocalization.val_injective
-  simp only [HomogeneousLocalization.val_add, HomogeneousLocalization.val_mk]
+  simp only [HomogeneousLocalization.val_add]
   exact (Localization.add_mk_self _ _ _).symm
 
 theorem dh_zero (e : ℕ) : dh n i e (0 : 𝒜 e) = 0 := by
@@ -70,7 +75,7 @@ theorem dh_mul (a b : ℕ) (G : 𝒜 a) (H : 𝒜 b) :
   rw [← map_mul]
   congr 1
   apply HomogeneousLocalization.val_injective
-  simp only [HomogeneousLocalization.val_mul, HomogeneousLocalization.val_mk, Localization.mk_mul]
+  simp only [HomogeneousLocalization.val_mk, Localization.mk_mul]
   congr 1
   exact Subtype.ext (pow_add _ _ _)
 
@@ -272,5 +277,5 @@ theorem solution
     refine Ideal.subset_span ⟨d, MvPolynomial.map (algebraMap A B) F, hF.map _, Ideal.mem_map_of_mem _ hFI, ?_⟩
     have := AlgebraicGeometry.ProjSpace.BCComap.appLE_dh n A B i d
       ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
-    simp only [AlgebraicGeometry.ProjSpace.BCComap.dh] at this
+    simp only at this
     exact this

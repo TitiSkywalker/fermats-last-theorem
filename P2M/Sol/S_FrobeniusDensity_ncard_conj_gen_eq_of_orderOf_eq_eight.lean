@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusDensity_ncard_conj_gen_eq_of_orderOf_eq_eight
 
 set_option autoImplicit false
@@ -68,7 +74,7 @@ theorem ncard_conj_gen_eq_of_orderOf_eq_eight [Finite G] (σ τ : G)
   set T : ℕ → Finset G := fun k => Finset.univ.filter (fun g : G => g * σ ^ k * g⁻¹ = τ) with hT
   have hST : S.toFinset = K.biUnion T := by
     ext g
-    simp only [Set.mem_toFinset, hS, Set.mem_setOf_eq, Finset.mem_biUnion, hK, hT,
+    simp only [Set.mem_toFinset, Set.mem_setOf_eq, Finset.mem_biUnion, hK, hT,
       Finset.mem_filter, Finset.mem_range, Finset.mem_univ, true_and]
     constructor
     · rintro ⟨k, hk, hgk⟩
@@ -79,7 +85,7 @@ theorem ncard_conj_gen_eq_of_orderOf_eq_eight [Finite G] (σ τ : G)
       exact ⟨k, Nat.coprime_comm.mp hk, hgk⟩
   have hdisj : (K : Set ℕ).PairwiseDisjoint T := by
     intro k hk k' hk' hne
-    simp only [Finset.coe_filter, hK, Set.mem_setOf_eq, Finset.mem_range] at hk hk'
+    simp only [Finset.coe_filter, hK, Finset.mem_range] at hk hk'
     rw [Function.onFun, Finset.disjoint_left]
     intro g hg hg'
     simp only [hT, Finset.mem_filter, Finset.mem_univ, true_and] at hg hg'
@@ -108,7 +114,7 @@ theorem ncard_conj_gen_eq_of_orderOf_eq_eight [Finite G] (σ τ : G)
     obtain ⟨c, hc⟩ := isConj_iff.mp h3
     refine (isConj_iff.mpr ⟨c, ?_⟩).symm
     have : c * σ ^ 5 * c⁻¹ = (c * σ * c⁻¹) ^ 5 := by
-      simp [conj_pow]
+      simp
     rw [this, hc, ← pow_mul]
     rw [show 3 * 5 = 8 + 7 by norm_num, pow_add, ← h8, hn, pow_orderOf_eq_one, one_mul]
   rw [hK', Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_insert (by decide),

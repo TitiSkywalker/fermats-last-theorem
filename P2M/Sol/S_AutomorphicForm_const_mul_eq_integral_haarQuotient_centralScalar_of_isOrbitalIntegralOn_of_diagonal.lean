@@ -1,36 +1,33 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_TwistedGeometricRemainder
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_exists_mem_mul_of_inv_mul_globalPoints_mul_sigmaAdelicAct_centralScalar_mul_mem_of_diagonal
-import Theorems.Thm_MeasureTheory_exists_nonneg_hasCompactSupport_forall_integral_subgroup_translate_eq_one_of_isCompact
-import Theorems.Thm_MeasureTheory_integral_mul_eq_integral_mul_of_integral_subgroup_translate_eq_one
-import Theorems.Thm_HaarQuotient_integrable_integral_comp_mul_out_and_integral_eq_integral_integral_comp_mul_out
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_AdelicHeight_neg_log_adelicHeight_sub_log_adelicHeight_adelicWeyl_mul_diagonal_mul_and_continuous
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TwistedGeometricRemainder
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_exists_mem_mul_of_inv_mul_globalPoints_mul_sigmaAdelicAct_centralScalar_mul_mem_of_diagonal
+public import Theorems.Thm_MeasureTheory_exists_nonneg_hasCompactSupport_forall_integral_subgroup_translate_eq_one_of_isCompact
+public import Theorems.Thm_MeasureTheory_integral_mul_eq_integral_mul_of_integral_subgroup_translate_eq_one
+public import Theorems.Thm_HaarQuotient_integrable_integral_comp_mul_out_and_integral_eq_integral_integral_comp_mul_out
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_NumberField_AdelicHeight_neg_log_adelicHeight_sub_log_adelicHeight_adelicWeyl_mul_diagonal_mul_and_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_const_mul_eq_integral_haarQuotient_centralScalar_of_isOrbitalIntegralOn_of_diagonal
 attribute [-instance] AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val M4aHerbrand.IdeleGaloisDescent.sClassAct_mk M4aHerbrand.SIdeleClassGroup.ofLE_mk M4aHerbrand.repHomOfMulEquivariant_hom_apply M4aHerbrand.coe_finPart_apply M4aHerbrand.SIdeleClassGroup.ofLE_toSIdeleClass M4aHerbrand.IdeleGaloisDescent.sClassAct_toSIdeleClass M4aHerbrand.coe_infPart_apply M4aHerbrand.toSIdeleClass_mk M4aHerbrand.IdeleGaloisDescent.classAct_mk GroupCohomology.RepPi.proj_hom_apply GroupCohomology.RepPi.map_hom_apply GroupCohomology.RepPi.piRepresentation_apply GroupCohomology.RepPi.lift_hom_apply NumberField.SIdele.fibre_inr NumberField.SIdele.toFinite_hom_apply NumberField.SIdele.fibre_inl NumberField.SIdele.toArch_hom_apply NumberField.SUnits.coe_unitOfValuedEqOne NumberField.FiniteSIdele.fibre_inr NumberField.FiniteSIdele.fibre_inl NumberField.SUnits.val_zsmul NumberField.SUnits.val_add Rep.coe_invariantsMap_apply Rep.tateH0Map_mk Rep.coe_tateHneg1Map_apply Representation.coe_normToInvariants_apply Representation.normBar_mk ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -66,20 +63,20 @@ theorem mem_centralizer_diag_iff (γ : GL (Fin 2) A) (d₁ d₂ : A)
     rw [hγ] at hm
     have e10 := congrFun (congrFun hm 1) 0
     have e01 := congrFun (congrFun hm 0) 1
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at e10 e01
+    simp [Matrix.mul_apply] at e10 e01
     obtain ⟨u, hu⟩ := hreg
     constructor
     · have : (d₁ - d₂) * (h : Matrix (Fin 2) (Fin 2) A) 1 0 = 0 := by rw [sub_mul]; linear_combination (-1 : A) * e10
       rw [← hu] at this
-      simpa using (Units.mul_right_eq_zero u).mp this
+      exact (Units.mul_right_eq_zero u).mp this
     · have : (d₁ - d₂) * (h : Matrix (Fin 2) (Fin 2) A) 0 1 = 0 := by rw [sub_mul]; linear_combination e01
       rw [← hu] at this
-      simpa using (Units.mul_right_eq_zero u).mp this
+      exact (Units.mul_right_eq_zero u).mp this
   · rintro ⟨h10, h01⟩
     apply Units.ext
     rw [Units.val_mul, Units.val_mul, hγ]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h10, h01, mul_comm]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h10, h01, mul_comm]
 
 end Algebra
 
@@ -114,14 +111,14 @@ theorem centralScalar_comm (z : (AdeleRing (𝓞 K) K)ˣ) (g : AdelicGL2 (𝓞 K
   rw [Units.val_mul, Units.val_mul]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [centralScalar, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+    simp [centralScalar, Matrix.GeneralLinearGroup.scalar, Fin.sum_univ_two, mul_comm]
 
 theorem centralScalar_mul_diagUnits2_one (z a : (AdeleRing (𝓞 K) K)ˣ) :
     centralScalar (𝓞 K) K z * diagUnits2 a 1 = diagUnits2 (z * a) z := by
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [centralScalar, diagUnits2, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [centralScalar, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem integral_centralScalar_mul_diagUnits2_eq
     [MeasurableSpace (AdeleRing (𝓞 K) K)ˣ] [BorelSpace (AdeleRing (𝓞 K) K)ˣ]
@@ -137,7 +134,7 @@ theorem integral_centralScalar_mul_diagUnits2_eq
     (MeasurableEquiv.shearMulRight _).trans MeasurableEquiv.prodComm
   have he : (⇑e) = fun p : (AdeleRing (𝓞 K) K)ˣ × (AdeleRing (𝓞 K) K)ˣ => (p.1 * p.2, p.1) := by
     funext p
-    simp [e, MeasurableEquiv.trans_apply, MeasurableEquiv.shearMulRight, MeasurableEquiv.prodComm]
+    simp [e, MeasurableEquiv.shearMulRight, MeasurableEquiv.prodComm]
   have hmp : MeasurePreserving (fun p : (AdeleRing (𝓞 K) K)ˣ × (AdeleRing (𝓞 K) K)ˣ => (p.1 * p.2, p.1))
       (ν.prod ν) (ν.prod ν) :=
     (Measure.measurePreserving_swap (μ := ν) (ν := ν)).comp (measurePreserving_prod_mul ν ν)
@@ -268,7 +265,7 @@ theorem plain_part
     apply Units.ext
     rw [Units.val_mul, Units.val_mul]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hs.1, hs.2, ht.1, ht.2, mul_comm]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hs.1, hs.2, ht.1, ht.2, mul_comm]
   haveI : τ.IsMulRightInvariant := ⟨fun g => by
     have : (fun h : Subgroup.centralizer ({(AutomorphicForm.globalPoints (𝓞 K) K γ)} : Set (AdelicGL2 (𝓞 K) K)) => h * g) = fun h => g * h :=
       funext fun h => hcomm h g
@@ -461,7 +458,7 @@ theorem weighted_part
     apply Units.ext
     rw [Units.val_mul, Units.val_mul]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hs.1, hs.2, ht.1, ht.2, mul_comm]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hs.1, hs.2, ht.1, ht.2, mul_comm]
   haveI : τ.IsMulRightInvariant := ⟨fun g => by
     have : (fun h : Subgroup.centralizer ({(AutomorphicForm.globalPoints (𝓞 K) K γ)} : Set (AdelicGL2 (𝓞 K) K)) => h * g) = fun h => g * h :=
       funext fun h => hcomm h g

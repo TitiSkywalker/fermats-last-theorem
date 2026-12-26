@@ -1,26 +1,29 @@
-import Mathlib
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finite_polynomial_chartAlgFin_and_chartAlgInf
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import Theorems.Thm_TwoChartCech_Sections_finite_H1_ofSubmodules_of_forall_exists_pow_mul_mem
-import Theorems.Thm_AlgebraicCurve_exists_forall_subsingleton_cechH1_nsmul_of_degree_pos_of_riemannGenusReachedAt
-import Theorems.Thm_Module_exists_forall_bijective_of_forall_surjective_of_forall_smul_pow_eq_zero
-import Theorems.Thm_IsFractionRing_exists_pow_mul_mem_colon_and_surjective_restrict_of_branchData
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_isSeparable
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_divisor_degree_pos_lSpaceOn_nsmul_le_of_branchData
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Theorems.Thm_AlgebraicCurve_nonempty_place_of_transcendental_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace_zero
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_stichtenothGenusExists_of_ratFunc_tower
-import Theorems.Thm_AlgebraicCurve_linearIndependent_pow_of_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finite_polynomial_chartAlgFin_and_chartAlgInf
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+public import Theorems.Thm_TwoChartCech_Sections_finite_H1_ofSubmodules_of_forall_exists_pow_mul_mem
+public import Theorems.Thm_AlgebraicCurve_exists_forall_subsingleton_cechH1_nsmul_of_degree_pos_of_riemannGenusReachedAt
+public import Theorems.Thm_Module_exists_forall_bijective_of_forall_surjective_of_forall_smul_pow_eq_zero
+public import Theorems.Thm_IsFractionRing_exists_pow_mul_mem_colon_and_surjective_restrict_of_branchData
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_isSeparable
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_divisor_degree_pos_lSpaceOn_nsmul_le_of_branchData
+public import Theorems.Thm_AlgebraicCurve_nonempty_place_of_transcendental_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace_zero
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_stichtenothGenusExists_of_ratFunc_tower
+public import Theorems.Thm_AlgebraicCurve_linearIndependent_pow_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_forall_mem_localization_chartAlg_and_mul_pow_jChartFin_isUnit_of_branchData
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AdicCompletion.evalₐ_mapₐ AdicCompletion.mapAlgEquivOfBijective_apply AdicCompletion.levelMapₐ_mk AdicCompletion.mapₐ_of AdicCompletion.mapAlgEquiv_symm_apply AdicCompletion.mapAlgEquiv_apply AdicCompletion.evalₐ_ofLevelwiseEquiv AdicCompletion.evalₐ_levelwiseHom AdicCompletion.localizationEquiv_of AdicCompletion.evalₐ_ofLevelwiseEquiv_symm Localization.AtPrime.quotientPowEquiv_mk AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut
@@ -492,7 +495,7 @@ theorem solution
       refine ⟨g₀, fun a ha => hg₀ a ha, fun i => ?_⟩
       obtain ⟨s, c, hs, hc, h⟩ := hD i
       refine ⟨s, c, hs, hc, ?_⟩
-      simpa using h
+      exact h
     obtain ⟨g₀, hg₀, hg₀D⟩ := hRestr
     obtain ⟨g₁, a', hg₁, ha', hsum⟩ := hsplit g₀ hg₀
 
@@ -508,7 +511,7 @@ theorem solution
       have hapow : a ^ (n₀ + 1) ∈ J ^ (n₀ + 1) := Ideal.pow_mem_pow haJ _
       obtain ⟨b, hb⟩ := ha' _ hapow
       refine ⟨b, a ^ (n₀ + 1), fun h => ha𝔭 (h𝔭.mem_of_pow_mem _ h), ?_⟩
-      simpa using hb
+      exact hb
     · intro 𝔭' h𝔭' _
       exact ⟨⟨a', ha'⟩, 1, fun h => h𝔭'.ne_top ((Ideal.eq_top_iff_one _).mpr h), by simp⟩
     · intro i
@@ -541,8 +544,8 @@ theorem solution
       · have ha'eq : a' = g₀ - g₁ := by rw [hsum]; ring
         rw [ha'eq]
         simp only [Subalgebra.coe_mul, Subalgebra.coe_add, Subalgebra.coe_sub] at h0' h1' ⊢
-        have h0'' : (g₀ * f ^ (n₀ + 1) - 1) * (s : F) = (c : F) := by simpa using h0'
-        have h1'' : g₁ * f ^ (n₀ + 1) * (s' : F) = (c' : F) := by simpa using h1'
+        have h0'' : (g₀ * f ^ (n₀ + 1) - 1) * (s : F) = (c : F) := h0'
+        have h1'' : g₁ * f ^ (n₀ + 1) * (s' : F) = (c' : F) := h1'
         linear_combination (s' : F) * h0'' - (s : F) * h1''
   · refine ⟨1, le_rfl, 1, ?_, ?_, ?_⟩
     · intro 𝔭 h𝔭 _; exact ⟨1, 1, fun h => h𝔭.ne_top ((Ideal.eq_top_iff_one _).mpr h), by simp⟩

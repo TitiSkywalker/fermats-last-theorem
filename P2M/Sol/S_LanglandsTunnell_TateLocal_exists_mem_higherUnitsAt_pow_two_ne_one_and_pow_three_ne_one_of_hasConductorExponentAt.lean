@@ -1,8 +1,13 @@
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_RatIdele_Normalizer
-import Mathlib.NumberTheory.Padics.Hensel
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Definitions.Def_RatIdele_Normalizer
+public import Mathlib.NumberTheory.Padics.Hensel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_exists_mem_higherUnitsAt_pow_two_ne_one_and_pow_three_ne_one_of_hasConductorExponentAt
 
 set_option autoImplicit false
@@ -29,9 +34,9 @@ theorem exists_pow_eq_of_norm_sub_one_le (q : ℕ) [hq : Fact q.Prime] (k : ℕ)
   have hkpos : 0 < ‖(k : ℤ_[q])‖ := lt_of_lt_of_le hqpos hk
   set F : Polynomial ℤ_[q] := X ^ k - C y with hF
   have hF1 : F.aeval (1 : ℤ_[q]) = 1 - y := by
-    simp [hF, Polynomial.coe_aeval_eq_eval]
+    simp [hF]
   have hF'1 : F.derivative.aeval (1 : ℤ_[q]) = (k : ℤ_[q]) := by
-    simp [hF, Polynomial.coe_aeval_eq_eval, Polynomial.derivative_X_pow]
+    simp [hF, Polynomial.derivative_X_pow]
   have hn : ‖F.aeval (1 : ℤ_[q])‖ < ‖F.derivative.aeval (1 : ℤ_[q])‖ ^ 2 := by
     rw [hF1, hF'1, ← norm_neg, neg_sub]
     calc ‖y - 1‖ ≤ ((q : ℝ)⁻¹) ^ r := hy
@@ -65,7 +70,7 @@ theorem exists_pow_eq_of_norm_sub_one_le (q : ℕ) [hq : Fact q.Prime] (k : ℕ)
 theorem norm_geom_two (q : ℕ) [Fact q.Prime] (z : ℤ_[q]) (hz : ‖z - 1‖ < ‖(2 : ℤ_[q])‖) :
     ‖(Finset.range 2).sum (fun i => z ^ i)‖ = ‖((2 : ℕ) : ℤ_[q])‖ := by
   have hsum : (Finset.range 2).sum (fun i => z ^ i) = 2 + (z - 1) := by
-    simp [Finset.sum_range_succ]
+    simp
     ring
   rw [hsum, Nat.cast_ofNat]
   have hne : ‖(2 : ℤ_[q])‖ ≠ ‖z - 1‖ := (ne_of_lt hz).symm
@@ -153,7 +158,7 @@ theorem exists_pow_eq_and_mem_higherUnitsAt (v : HeightOneSpectrum (𝓞 ℚ)) (
   have hzk : z ^ k = (t : v.adicCompletion ℚ) := by
     have h : ((z₀ : ℚ_[q])) ^ k = E t := by
       have h' := congrArg (fun w : ℤ_[q] => (w : ℚ_[q])) hz₀k
-      simpa [hy] using h'
+      simpa using h'
     rw [hz, ← map_pow, h, ContinuousAlgEquiv.symm_apply_apply]
   have hzne : z ≠ 0 := by
     intro h
@@ -168,10 +173,10 @@ theorem exists_pow_eq_and_mem_higherUnitsAt (v : HeightOneSpectrum (𝓞 ℚ)) (
     rcases pow_eq_one_iff.mp h with h' | h'
     · exact h'
     · omega
-  refine ⟨by simpa using hzval, Or.inr ?_⟩
+  refine ⟨hzval, Or.inr ?_⟩
   have hmem : z₀ - 1 ∈ Ideal.span {((q : ℕ) : ℤ_[q]) ^ (r - 1)} := by
     rw [← PadicInt.norm_le_pow_iff_mem_span_pow]
-    simpa [inv_pow, zpow_neg, zpow_natCast] using hz₀d
+    simpa [zpow_neg, zpow_natCast] using hz₀d
   obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp hmem
 
   have hcint : ‖(c : ℚ_[q])‖ ≤ 1 := c.norm_le_one
@@ -214,7 +219,7 @@ theorem solution
   constructor
   · by_contra h
     push Not at h
-    exact hune (key 2 (Or.inl rfl) (fun s hs => by simpa using h s hs) u hu)
+    exact hune (key 2 (Or.inl rfl) (fun s hs => h s hs) u hu)
   · by_contra h
     push Not at h
-    exact hune (key 3 (Or.inr rfl) (fun s hs => by simpa using h s hs) u hu)
+    exact hune (key 3 (Or.inr rfl) (fun s hs => h s hs) u hu)

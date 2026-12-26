@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Theorems.Thm_WeierstrassProjModel_RelativeGroupLaw_IsDrinfeldBasisOver_exists_comp_fst_schemeKer_eq
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isDrinfeldBasis_iff_isDrinfeldBasisOver_id
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Theorems.Thm_WeierstrassProjModel_RelativeGroupLaw_IsDrinfeldBasisOver_exists_comp_fst_schemeKer_eq
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isDrinfeldBasis_iff_isDrinfeldBasisOver_id
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelRelabelling_RawDrinfeldPair_relabel_eq_relabel_of_map_eq_of_isLevel_of_two_le
 
 set_option autoImplicit false
@@ -104,7 +109,7 @@ theorem solution
   have hent : ∀ i j : Fin 2, g i j % (q : ℤ) = g' i j % (q : ℤ) := by
     intro i j
     have h := congrArg (fun M : Matrix (Fin 2) (Fin 2) (ZMod q) => M i j) hgg'
-    simp only [Matrix.map_apply, eq_intCast] at h
+    simp only [Matrix.map_apply] at h
     exact (ZMod.intCast_eq_intCast_iff' _ _ q).mp h
   have key : ∀ a b a' b' : ℤ, a % (q : ℤ) = a' % (q : ℤ) → b % (q : ℤ) = b' % (q : ℤ) →
       ModularCurve.LevelRelabelling.zlinComb G P Q a b = ModularCurve.LevelRelabelling.zlinComb G P Q a' b' := by

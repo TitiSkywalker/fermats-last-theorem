@@ -1,10 +1,15 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.LinearAlgebra.Vandermonde
-import P2M.Util
-import P2M.Sol.S_Matrix_exists_const_forall_norm_le_mul_of_norm_sum_pow_smul_le
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.LinearAlgebra.Vandermonde
+public import P2M.Util
+public import P2M.Sol.S_Matrix_exists_const_forall_norm_le_mul_of_norm_sum_pow_smul_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

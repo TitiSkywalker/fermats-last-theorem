@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_ringKrullDim_eq_toENat_trdeg_of_finiteType
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_ringKrullDim_eq_toENat_trdeg_of_finiteType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_toENat_trdeg_residueField_eq_topologicalKrullDim_closure
 
 set_option autoImplicit false
@@ -146,8 +151,7 @@ theorem chart_alg [LocallyOfFiniteType f] {x : X} {U : X.Opens} (hU : IsAffineOp
   have hev : ∀ a : k, (X.evaluation U x hxU).hom (algebraMap k Γ(X, U) a) = algebraMap k (X.residueField x) a := by
     intro a
     simp only [RingHom.algebraMap_toAlgebra, RingHom.coe_comp, Function.comp_apply,
-      CommRingCat.hom_comp, Scheme.evaluation, Scheme.Hom.appLE, Scheme.Hom.appTop,
-      TopCat.Presheaf.germ_res_apply]
+      CommRingCat.hom_comp, Scheme.evaluation, Scheme.Hom.appLE, TopCat.Presheaf.germ_res_apply]
     rfl
 
   have hker : RingHom.ker (X.evaluation U x hxU).hom = (hU.primeIdealOf ⟨x, hxU⟩).asIdeal := by

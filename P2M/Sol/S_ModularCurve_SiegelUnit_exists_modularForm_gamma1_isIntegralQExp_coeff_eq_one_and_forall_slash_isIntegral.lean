@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SiegelFunction
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_X1
-import Theorems.Thm_ModularCurve_SiegelUnit_prod_siegelFun_pow_specialLinearGroup_smul
-import Theorems.Thm_ModularCurve_SiegelUnit_exists_isIntegral_hasSum_prod_siegelFun_pow
-import Theorems.Thm_ModularCurve_SiegelUnit_exists_modularForm_gamma1_coe_eq_prod_siegelFun_pow_mul_discriminant_pow
-import Theorems.Thm_ModularCurve_qParam_coeff_unique
-import Theorems.Thm_ModularCurve_hasSum_qParam_mul
-import Theorems.Thm_ModularCurve_hasSum_coeff_etaProd_pow
-import Definitions.Def_ModularCurve_LevelFunctionField
-import Theorems.Thm_ModularCurve_SiegelUnit_hasSum_coeff_siegelSeries_pow_mul_exp_siegelFun_pow_div
-import Theorems.Thm_ModularCurve_exists_algebraMap_int_eq_of_mem_zetaSubring_of_forall_algEquiv_apply_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SiegelFunction
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_X1
+public import Theorems.Thm_ModularCurve_SiegelUnit_prod_siegelFun_pow_specialLinearGroup_smul
+public import Theorems.Thm_ModularCurve_SiegelUnit_exists_isIntegral_hasSum_prod_siegelFun_pow
+public import Theorems.Thm_ModularCurve_SiegelUnit_exists_modularForm_gamma1_coe_eq_prod_siegelFun_pow_mul_discriminant_pow
+public import Theorems.Thm_ModularCurve_qParam_coeff_unique
+public import Theorems.Thm_ModularCurve_hasSum_coeff_etaProd_pow
+public import Definitions.Def_ModularCurve_LevelFunctionField
+public import Theorems.Thm_ModularCurve_SiegelUnit_hasSum_coeff_siegelSeries_pow_mul_exp_siegelFun_pow_div
+public import Theorems.Thm_ModularCurve_exists_algebraMap_int_eq_of_mem_zetaSubring_of_forall_algEquiv_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SiegelUnit_exists_modularForm_gamma1_isIntegralQExp_coeff_eq_one_and_forall_slash_isIntegral
 
 set_option autoImplicit false
@@ -204,7 +208,7 @@ theorem qExpansion_coeff_eq_of_hasSum_div_qParam_zpow {Γ : Subgroup (GL (Fin 2)
       (fun τ : ℍ => f τ * Periodic.qParam h (τ : ℂ) ^ M') _ _ hf2 hb2
     have h0 := congr_fun huniq 0
     have : ¬ M' ≤ 0 := Nat.not_le.mpr hM'pos
-    simp only [this, if_false] at h0
+    simp only [this] at h0
     exact hb0 h0.symm
 
 end QSeries
@@ -326,7 +330,7 @@ theorem hasSum_discriminant_pow (t : ℕ) (τ : ℍ) :
     (qParam_one_eq_pow 24 (by norm_num) (τ : ℂ)).symm
   have hΔ : ModularForm.discriminant τ =
       Periodic.qParam 1 (τ : ℂ) * (∏' n : ℕ, (1 - Periodic.qParam 1 (τ : ℂ) ^ (n + 1))) ^ 24 := by
-    simp only [ModularForm.discriminant, ModularForm.eta, ModularForm.eta_q, mul_pow, h24]
+    simp only [ModularForm.discriminant, ModularForm.eta, mul_pow, h24]
   have key : ModularForm.discriminant τ ^ t / Periodic.qParam 1 (τ : ℂ) ^ t =
       (∏' n : ℕ, (1 - Periodic.qParam 1 (τ : ℂ) ^ (n + 1))) ^ (24 * t) := by
     rw [hΔ, mul_pow, ← pow_mul,
@@ -342,7 +346,7 @@ variable (N : ℕ) [NeZero N]
 
 theorem isIntegral_intCast (z : ℤ) : IsIntegral ℤ (z : ℂ) := by
   have := isIntegral_algebraMap (R := ℤ) (A := ℂ) (x := z)
-  simpa using this
+  exact this
 
 theorem main (m : ZMod N → ZMod N → ℕ) (t : ℕ) (β : SL(2, ℤ))
     (ϑ : ModularForm Γ₁(N) (12 * (t : ℤ)))
@@ -444,7 +448,7 @@ theorem main (m : ZMod N → ZMod N → ℕ) (t : ℕ) (β : SL(2, ℤ))
       rw [zpow_add₀ (hqN0 τ), zpow_natCast, div_mul_div_comm, h2]
 
     have hcN0 : cN 0 = 1 := by
-      simp [hcN, PowerSeries.coeff_zero_eq_constantCoeff, constantCoeff_etaProd]
+      simp [hcN, constantCoeff_etaProd]
     have hb0 : PowerSeries.coeff 0 (A * B) ≠ 0 := by
       rw [PowerSeries.coeff_mul, Finset.Nat.antidiagonal_zero, Finset.sum_singleton]
       simp only [hA, hB, PowerSeries.coeff_mk, hcN0, mul_one]
@@ -458,7 +462,7 @@ theorem main (m : ZMod N → ZMod N → ℕ) (t : ℕ) (β : SL(2, ℤ))
     have hABint : ∀ k : ℕ, IsIntegral ℤ (PowerSeries.coeff k (A * B)) := fun k => by
       rw [PowerSeries.coeff_mul]
       refine IsIntegral.sum _ fun p _ => ?_
-      simp only [hA, hB, PowerSeries.coeff_mk]
+      simp only [hB, PowerSeries.coeff_mk]
       exact (hCint.mul (hdint _)).mul (hcNint _)
 
     obtain ⟨-, hcoeff⟩ := qExpansion_coeff_eq_of_hasSum_div_qParam_zpow Θ (N : ℝ) natCast_pos
@@ -531,7 +535,7 @@ theorem growth_of_level (q : ℕ) [Fact q.Prime] (μ : ZMod q → ℕ) (t : ℕ)
         (fun s : ZMod q => (6 * (((r * a + s * c).val : ℕ) : ℤ) ^ 2 - 6 * (q : ℤ) * (((r * a + s * c).val : ℕ) : ℤ) + (q : ℤ) ^ 2))
         (fun y : ZMod q => (6 * ((y.val : ℕ) : ℤ) ^ 2 - 6 * (q : ℤ) * ((y.val : ℕ) : ℤ) + (q : ℤ) ^ 2))
         (fun s => ?_)).trans (sum_levelWeight_eq q)
-      simp [Equiv.mulRight₀]
+      simp
     have : ∀ r : ZMod q, ∑ s : ZMod q, (μ r : ℤ) *
         (6 * (((r * a + s * c).val : ℕ) : ℤ) ^ 2 - 6 * (q : ℤ) * (((r * a + s * c).val : ℕ) : ℤ) + (q : ℤ) ^ 2) =
         (μ r : ℤ) * q := fun r => by rw [← Finset.mul_sum, hinner]
@@ -543,7 +547,7 @@ end Alpha
 section Beta
 
 theorem T_mem_Gamma1 (N : ℕ) : ModularGroup.T ∈ Gamma1 N := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem one_mem_strictPeriods_Gamma1 (N : ℕ) : (1 : ℝ) ∈ (Γ₁(N)).strictPeriods := by
   rw [Subgroup.mem_strictPeriods_iff]
@@ -551,7 +555,7 @@ theorem one_mem_strictPeriods_Gamma1 (N : ℕ) : (1 : ℝ) ∈ (Γ₁(N)).strict
   apply Units.ext
   ext i j
   rw [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.upperRightHom_apply, ModularGroup.T]
+  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T]
 
 theorem natCast_mem_strictPeriods_Gamma1 (N : ℕ) : (N : ℝ) ∈ (Γ₁(N)).strictPeriods := by
   rw [Subgroup.mem_strictPeriods_iff]
@@ -739,7 +743,7 @@ theorem hasSum_finset_prod {ι : Type} [DecidableEq ι] (h : ℝ) (hh : 0 < h) (
         fun m => if m = 0 then 1 else 0 := by
       funext m; rw [PowerSeries.coeff_one]; split_ifs with hm <;> simp [hm]
     rw [this]
-    simpa using (hasSum_single (f := fun m : ℕ => if m = 0 then (1 : ℂ) else 0) 0 (fun b hb => if_neg hb))
+    exact (hasSum_single (f := fun m : ℕ => if m = 0 then (1 : ℂ) else 0) 0 (fun b hb => if_neg hb))
   | insert i S hi ih =>
     intro τ
     rw [Finset.prod_insert hi, Finset.prod_insert hi]
@@ -770,7 +774,7 @@ theorem hasSum_index (a : Fin 2 → ZMod q)
         (ι (zetaQ q ^ siegelConstExponent q a) *
           Complex.exp (2 * Real.pi * Complex.I * ((siegelExponent q a : ℤ) : ℂ) * (τ : ℂ) / (q : ℂ)))) := by
   have h := ModularCurve.SiegelUnit.hasSum_coeff_siegelSeries_pow_mul_exp_siegelFun_pow_div q a ι hι τ
-  simp only [PowerSeries.coeff_map, ← exp_eq_qParam_pow]
+  simp only [← exp_eq_qParam_pow]
   exact h
 
 theorem sum_val_eq (hq : 0 < q) : ∑ s : ZMod q, s.val = ∑ i ∈ Finset.range q, i := by
@@ -820,7 +824,7 @@ theorem hasSum_siegelProd (μ : ZMod q → ℕ)
     (fun p _ => ?_) τ
   intro τ
   have h := hasSum_pow (q : ℝ) hqR _ _ (fun τ => hasSum_index q ![p.1, p.2] ι hι τ) (μ p.1) τ
-  simpa only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] using h
+  simpa only [Matrix.cons_val_zero, Matrix.cons_val_one] using h
 
 theorem siegelProd_value (μ : ZMod q → ℕ)
     (ι : CyclotomicField q ℚ →+* ℂ) (hι : ι (zetaQ q) = Complex.exp (2 * Real.pi * Complex.I / (q : ℂ)))
@@ -1122,7 +1126,7 @@ theorem coeff_zero_siegelProd (μ : ZMod q → ℕ) (hμ0 : μ 0 = 0) :
   rw [map_pow, map_pow]
   by_cases hp : p.1 = 0
   · rw [hp, hμ0, pow_zero]
-  · rw [ModularCurve.constantCoeff_siegelSeries_eq_one q _ (by simpa using hp), one_pow, one_pow]
+  · rw [ModularCurve.constantCoeff_siegelSeries_eq_one q _ (hp), one_pow, one_pow]
 
 theorem exists_embedding : ∃ ι : CyclotomicField q ℚ →+* ℂ, ι (zetaQ q) = Complex.exp (2 * Real.pi * Complex.I / (q : ℂ)) := by
   have hq0 : q ≠ 0 := (Fact.out : q.Prime).ne_zero

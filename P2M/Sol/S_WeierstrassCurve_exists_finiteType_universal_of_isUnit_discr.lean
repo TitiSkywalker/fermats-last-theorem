@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_finiteType_universal_of_isUnit_discr
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ abbrev coefHom {T : Type u} [CommRing T] [Algebra A T] (W : WeierstrassCurve T) 
 
 theorem map_coefHom {T : Type u} [CommRing T] [Algebra A T] (W : WeierstrassCurve T) :
     (Wgen A).map (coefHom W).toRingHom = W := by
-  ext <;> simp [Wgen, coefHom, WeierstrassCurve.map]
+  ext <;> simp [Wgen, coefHom]
 
 theorem isUnit_coefHom_Δ {T : Type u} [CommRing T] [Algebra A T] (W : WeierstrassCurve T) (hΔ : IsUnit W.Δ) :
     ∀ y : Submonoid.powers (Wgen A).Δ, IsUnit (coefHom W (y : R₀ A)) := by
@@ -69,7 +75,7 @@ theorem algHom_eq_of_map_eq {T : Type u} [CommRing T] [Algebra A T] (ψ₁ ψ₂
     have h3 := congrArg WeierstrassCurve.a₃ h₁₂
     have h4 := congrArg WeierstrassCurve.a₄ h₁₂
     have h6 := congrArg WeierstrassCurve.a₆ h₁₂
-    simp only [WeierstrassCurve.map, W₀, Wgen] at h1 h2 h3 h4 h6
+    simp only [W₀, Wgen] at h1 h2 h3 h4 h6
     intro i
     fin_cases i
     · exact h1
@@ -80,7 +86,7 @@ theorem algHom_eq_of_map_eq {T : Type u} [CommRing T] [Algebra A T] (ψ₁ ψ₂
   have hcomp : ψ₁.comp (IsScalarTower.toAlgHom A (R₀ A) (S₀ A)) = ψ₂.comp (IsScalarTower.toAlgHom A (R₀ A) (S₀ A)) := by
     apply MvPolynomial.algHom_ext
     intro i
-    simpa [IsScalarTower.toAlgHom_apply] using hgen i
+    simpa using hgen i
   apply AlgHom.coe_ringHom_injective
   refine IsLocalization.ringHom_ext (Submonoid.powers (Wgen A).Δ) (RingHom.ext fun x => ?_)
   have := AlgHom.congr_fun hcomp x

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_mono_of_formallyUnramified_of_forall_comp_eq
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem solution
 
     have hopen : IsOpen (Set.range (pullback.diagonal φ).base) := (pullback.diagonal φ).isOpenEmbedding.isOpen_range
     obtain ⟨z₀, hz₀C, hz₀cl⟩ := nonempty_inter_closedPoints (Z := (Set.range (pullback.diagonal φ).base)ᶜ)
-      ⟨z, by simpa using hz⟩ hopen.isClosed_compl.isLocallyClosed
+      ⟨z, hz⟩ hopen.isClosed_compl.isLocallyClosed
     rw [mem_closedPoints_iff] at hz₀cl
 
     let ζ : Spec (CommRingCat.of k) ⟶ pullback φ φ := pointOfClosedPoint p z₀ hz₀cl

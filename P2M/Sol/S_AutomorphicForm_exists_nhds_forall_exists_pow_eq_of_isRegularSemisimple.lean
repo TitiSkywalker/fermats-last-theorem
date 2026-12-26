@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_nhds_forall_exists_pow_eq_of_isRegularSemisimple
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem exists_localInverse_pow (n : ℕ) (hn : (n : 𝕜) ≠ 0) :
         (e : 𝔸 →L[𝕜] 𝔸) := by
       rw [he]
       ext x
-      simp [Finset.sum_const, Finset.card_range, Nat.cast_smul_eq_nsmul]
+      simp [Finset.card_range, Nat.cast_smul_eq_nsmul]
     rw [hderiv] at h
     exact h
   refine ⟨HasStrictFDerivAt.localInverse _ e 1 hp, ?_, ?_, ?_,
@@ -62,10 +68,8 @@ theorem exists_nhds_forall_commute_exists_pow_eq (n : ℕ) (hn : (n : 𝕜) ≠ 
     exact hn Nat.cast_zero
   obtain ⟨G, hG1, hGc, hright, S, hS1, hSo, hinj⟩ := exists_localInverse_pow (𝕜 := 𝕜) (𝔸 := 𝔸) n hn
 
-  have hval : Filter.Tendsto (fun a : 𝔸ˣ => (a : 𝔸)) (𝓝 1) (𝓝 1) := by
-    simpa using (Units.continuous_val (M := 𝔸)).tendsto (1 : 𝔸ˣ)
-  have hinv : Filter.Tendsto (fun a : 𝔸ˣ => ((a⁻¹ : 𝔸ˣ) : 𝔸)) (𝓝 1) (𝓝 1) := by
-    simpa using (Units.continuous_coe_inv (M := 𝔸)).tendsto (1 : 𝔸ˣ)
+  have hval : Filter.Tendsto (fun a : 𝔸ˣ => (a : 𝔸)) (𝓝 1) (𝓝 1) := (Units.continuous_val (M := 𝔸)).tendsto (1 : 𝔸ˣ)
+  have hinv : Filter.Tendsto (fun a : 𝔸ˣ => ((a⁻¹ : 𝔸ˣ) : 𝔸)) (𝓝 1) (𝓝 1) := (Units.continuous_coe_inv (M := 𝔸)).tendsto (1 : 𝔸ˣ)
   have hGa : Filter.Tendsto (fun a : 𝔸ˣ => G (a : 𝔸)) (𝓝 1) (𝓝 1) := by
     have h := hGc.tendsto.comp hval
     rwa [hG1] at h
@@ -148,7 +152,7 @@ theorem exists_eq_smul_one_add_smul_of_commute (g m : Matrix (Fin 2) (Fin 2) R)
     (↑u⁻¹ : R) * ((g 0 0 - g 1 1) * (m 0 0 - m 1 1) + 2 * (g 0 1 * m 1 0 + g 1 0 * m 0 1)), ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;> simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul,
-    Fin.zero_eta, Fin.mk_one, Fin.isValue, if_true, if_false, mul_one, mul_zero, zero_add, one_ne_zero,
+    Fin.zero_eta, Fin.mk_one, Fin.isValue, if_true, if_false, mul_one, mul_zero, one_ne_zero,
     zero_ne_one]
   · ring
   · linear_combination (-(m 0 1)) * hinv + (-((↑u⁻¹ : R) * (g 0 0 - g 1 1))) * h01 + (2 * (↑u⁻¹ : R) * g 0 1) * h00
@@ -209,7 +213,7 @@ theorem solution
   have hnK : (n : v.adicCompletion K) ≠ 0 := Nat.cast_ne_zero.2 hn.ne'
   obtain ⟨W₁, hW₁, hroot⟩ :=
     @Roots.exists_nhds_forall_commute_exists_pow_eq (v.adicCompletion K) _ (Matrix (Fin 2) (Fin 2) (v.adicCompletion K))
-      _ _ (by exact (inferInstance : CompleteSpace (Fin 2 → Fin 2 → v.adicCompletion K))) n hnK γ₀ V' hV'
+      _ _ ((inferInstance : CompleteSpace (Fin 2 → Fin 2 → v.adicCompletion K))) n hnK γ₀ V' hV'
 
   have hzc : Commute (Matrix.GeneralLinearGroup.scalar (Fin 2) c) γ₀ := Roots.scalar_mul_comm K v c γ₀
   have hshift : (fun γ : GL (Fin 2) (v.adicCompletion K) => (Matrix.GeneralLinearGroup.scalar (Fin 2) c)⁻¹ * γ) ⁻¹' W₁ ∈

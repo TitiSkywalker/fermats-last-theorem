@@ -1,53 +1,23 @@
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_AutomorphicForm_finite_support_pseudoEisenstein_summand
-import Theorems.Thm_AutomorphicForm_isAutomorphicFnAt_pseudoEisenstein_slab
-import Theorems.Thm_AutomorphicForm_aestronglyMeasurable_adelicGLHaar_of_isAutomorphicFnAt_slab
-import Theorems.Thm_AutomorphicForm_setIntegral_pseudoEisenstein_mul_conj_eq_setIntegral_rationalTorusUnipotentQuotient_slab
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_globalPoints_mul_of_mem_borelSubgroup
-import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_unipotentGL2_mul
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range
-import Theorems.Thm_AutomorphicForm_exists_lintegral_rationalTorusUnipotentQuotientMeasure_eq_mul_setLIntegral_iwasawa
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_AutomorphicForm_isClosed_rationalTorusUnipotent
-import Theorems.Thm_AutomorphicForm_isFundamentalDomain_boxSheet_rationalTorusUnipotent
-import Theorems.Thm_AutomorphicForm_isHaarMeasure_rationalTorusUnipotentHaar_and_isMulRightInvariant
-import Theorems.Thm_HaarQuotient_integrable_setIntegral_mul_out_and_setIntegral_eq_integral_setIntegral_mul_out
-import Theorems.Thm_HaarQuotient_setLIntegral_eq_lintegral_setLIntegral_mul_out
-import Theorems.Thm_MeasureTheory_IsFundamentalDomain_iUnion_inv_smul_of_leftCosetRepresentatives
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_diagOne_mul
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_apply_one_zero_eq_zero
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
-import Theorems.Thm_NumberField_Idele_idelicHaar_inter_setOf_ideleNorm_mem_Icc_pos_and_lt_top
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
-import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
-import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_AutomorphicForm_finite_support_pseudoEisenstein_summand
+public import Theorems.Thm_AutomorphicForm_isAutomorphicFnAt_pseudoEisenstein_slab
+public import Theorems.Thm_AutomorphicForm_aestronglyMeasurable_adelicGLHaar_of_isAutomorphicFnAt_slab
+public import Theorems.Thm_AutomorphicForm_setIntegral_pseudoEisenstein_mul_conj_eq_setIntegral_rationalTorusUnipotentQuotient_slab
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Theorems.Thm_AutomorphicForm_exists_lintegral_rationalTorusUnipotentQuotientMeasure_eq_mul_setLIntegral_iwasawa
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_diagOne_mul
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_apply_one_zero_eq_zero
+public import Theorems.Thm_NumberField_Idele_idelicHaar_inter_setOf_ideleNorm_mem_Icc_pos_and_lt_top
+public import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isSlabProfile_eLpNorm_sub_pseudoEisenstein_lt_of_forall_setIntegral_eq_zero_slab
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] AutomorphicForm.mem_inducedSectionSubmodule_iff AutomorphicForm.cpowChar_apply_val LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff
@@ -112,7 +82,7 @@ private abbrev slab (d₁ d₂ : ℝ) : Set (AdelicGL2 (𝓞 F) F) :=
 private theorem det_unipotentGL2_eq_one (q : AdeleRing (𝓞 F) F) :
     Matrix.GeneralLinearGroup.det (unipotentGL2 q) = 1 := by
   ext
-  simp [unipotentGL2, Matrix.det_fin_two_of]
+  simp [Matrix.det_fin_two_of]
 
 private def normDet : AdelicGL2 (𝓞 F) F →* ℝ where
   toFun g := NumberField.TateGlobal.ideleNorm F (Matrix.GeneralLinearGroup.det g)
@@ -200,7 +170,7 @@ private theorem out_mem_slab_iff_mem_slabQuot
 private theorem globalPoints_unipotentGL2 (β : F) :
     globalPoints (𝓞 F) F (unipotentGL2 β) = unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) β) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [globalPoints, unipotentGL2]
+  fin_cases i <;> fin_cases j <;> simp [globalPoints]
 
 private theorem adelicWeyl_mem_range : adelicWeyl (𝓞 F) F ∈ (globalPoints (𝓞 F) F).range :=
   ⟨gl2Weyl, rfl⟩
@@ -256,7 +226,7 @@ private theorem globalPoints_mem_borel_map_iff (x₀ : GL (Fin 2) F) :
     have hb' : (b : Matrix (Fin 2) (Fin 2) F) 1 0 = 0 := hb
     have hentry := congrArg (fun y : AdelicGL2 (𝓞 F) F => (y : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) 1 0) hbx
     simp only [globalPoints_apply, hb', map_zero] at hentry
-    exact NumberField.AdeleRing.algebraMap_injective (𝓞 F) F (by simpa using hentry.symm)
+    exact NumberField.AdeleRing.algebraMap_injective (𝓞 F) F (hentry.symm)
   · intro h
     exact ⟨x₀, h, rfl⟩
 
@@ -331,7 +301,7 @@ private theorem restrict_boxSheet_eq_map (hι : Measurable (boxMap F)) :
   rw [Measure.map_apply hι hs, ← lintegral_indicator_one hs, ← lintegral_indicator_one (hι hs)]
   first
     | simpa [Set.indicator_comp_right, Function.comp_def] using h
-    | (simpa [Set.indicator_comp_right, Function.comp_def] using (h :)) | (simpa [Function.comp_def] using h) | exact h | (have h__ := h; (try simp [Set.indicator_comp_right, Function.comp_def] at h__); (try simp [Set.indicator_comp_right, Function.comp_def]); exact h__)
+    | (simpa [Function.comp_def] using (h :)) | (simpa [Function.comp_def] using h) | exact h | (have h__ := h; (try simp [Set.indicator_comp_right, Function.comp_def] at h__); (try simp [Set.indicator_comp_right, Function.comp_def]); exact h__)
 
 private theorem setIntegral_boxSheet_eq (hι : Measurable (boxMap F))
     (k : rationalTorusUnipotent F → ℂ)
@@ -405,12 +375,12 @@ private theorem measure_saturation_eq_zero [Countable (globalPoints (𝓞 F) F).
 
 private theorem mul_mem_saturation_iff (N : Set (AdelicGL2 (𝓞 F) F)) (γ₀ : (globalPoints (𝓞 F) F).range)
     (g : AdelicGL2 (𝓞 F) F) : (γ₀ : AdelicGL2 (𝓞 F) F) * g ∈ saturation F N ↔ g ∈ saturation F N := by
-  simp only [saturation, Set.mem_iUnion, Set.mem_preimage]
+  simp only [Set.mem_iUnion, Set.mem_preimage]
   constructor
   · rintro ⟨γ, hγ⟩
     exact ⟨γ * γ₀, by simpa [mul_assoc] using hγ⟩
   · rintro ⟨γ, hγ⟩
-    exact ⟨γ * γ₀⁻¹, by simpa [mul_assoc] using hγ⟩
+    exact ⟨γ * γ₀⁻¹, by simpa using hγ⟩
 
 private theorem constantTerm_boxCond_mul_eq_of_mem_rationalTorusUnipotent (χ : AdelicGL2 (𝓞 F) F → ℂ)
     (hχ : ∀ γ : (globalPoints (𝓞 F) F).range, ∀ h : AdelicGL2 (𝓞 F) F, χ ((γ : AdelicGL2 (𝓞 F) F) * h) = χ h)
@@ -436,11 +406,11 @@ private theorem constantTerm_boxCond_mul_eq_of_mem_rationalTorusUnipotent (χ : 
     ·
       rintro _ ⟨a, rfl⟩ g
       exact constantTerm_adelicBox_globalPoints_mul_of_mem_borelSubgroup F hborel
-        (by simp [mem_borelSubgroup_iff, Matrix.scalar_apply]) g
+        (by simp [mem_borelSubgroup_iff]) g
     ·
       rintro _ ⟨a, rfl⟩ g
       exact constantTerm_adelicBox_globalPoints_mul_of_mem_borelSubgroup F hborel
-        (by simp [mem_borelSubgroup_iff, diagOne, Matrix.diagonal_apply_ne]) g
+        (by simp [diagOne, Matrix.diagonal_apply_ne]) g
     ·
       rintro _ ⟨x, rfl⟩ g
       exact constantTerm_adelicBox_unipotentGL2_mul F hunip x.toAdd g
@@ -554,7 +524,7 @@ private theorem measurable_constantTerm_boxCond (h : AdelicGL2 (𝓞 F) F → �
   haveI : IsProbabilityMeasure (boxCond F) := isProbabilityMeasure_cond_adelicBox F
   have hj : Measurable fun p : AdelicGL2 (𝓞 F) F × AdeleRing (𝓞 F) F => h (unipotentGL2 p.2 * p.1) :=
     hm.comp ((continuous_unipotentGL2.measurable.comp measurable_snd).mul measurable_fst)
-  simp only [constantTerm, constantTermIntegrand]
+  simp only [constantTerm]
   exact (hj.stronglyMeasurable.integral_prod_right' (ν := boxCond F)).measurable
 
 private theorem constantTerm_boxCond_of_forall_unipotentGL2_mul (k : AdelicGL2 (𝓞 F) F → ℂ)
@@ -1080,7 +1050,7 @@ private theorem rowNormSq_unipotent_mul (x : K) (g : GL (Fin 2) K) :
       = WindowedSiegel.rowNormSq (g : Matrix (Fin 2) (Fin 2) K) := by
   unfold WindowedSiegel.rowNormSq
   rw [Matrix.GeneralLinearGroup.coe_mul, unipotentGL2_coe]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 private theorem localHeight_unipotent_mul (x : K) (g : GL (Fin 2) K) :
     WindowedSiegel.localHeight (unipotentGL2 x * g) = WindowedSiegel.localHeight g := by
@@ -1128,7 +1098,7 @@ p2m_reactivate "P2MW.S_AutomorphicForm_exists_isSlabProfile_eLpNorm_sub_pseudoEi
 private theorem map_unipotentGL2 {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (x : R) :
     Matrix.GeneralLinearGroup.map f (unipotentGL2 x) = unipotentGL2 (f x) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.map_apply, unipotentGL2]
+  fin_cases i <;> fin_cases j <;> simp [unipotentGL2]
 
 private theorem adelicHeight_unipotentGL2_mul (x : AdeleRing (𝓞 F) F) (g : AdelicGL2 (𝓞 F) F) :
     adelicHeight F (unipotentGL2 x * g) = adelicHeight F g := by
@@ -1154,7 +1124,7 @@ private theorem adelicHeight_centralScalar_mul (z : (AdeleRing (𝓞 F) F)ˣ) (g
         Matrix (Fin 2) (Fin 2) S) i j = if i = j then f z else 0 := by
     intro S _ f i j
     rw [Matrix.GeneralLinearGroup.map_apply]
-    fin_cases i <;> fin_cases j <;> simp [centralScalar, Matrix.GeneralLinearGroup.scalar]
+    fin_cases i <;> fin_cases j <;> simp [centralScalar]
   unfold adelicHeight
   congr 1
   · rw [map_mul]
@@ -1208,13 +1178,13 @@ private theorem exists_centralScalar_eq_globalPoints_scalar {γ : (AdeleRing (�
   refine ⟨η, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [centralScalar, globalPoints, Matrix.GeneralLinearGroup.scalar, Matrix.GeneralLinearGroup.map_apply]
+    simp [centralScalar, globalPoints, Matrix.GeneralLinearGroup.map_apply]
 
 omit [NumberField F] in
 private theorem scalar_mem_borelSubgroup (η : Fˣ) :
     Matrix.GeneralLinearGroup.scalar (Fin 2) η ∈ borelSubgroup F := by
   show ((Matrix.GeneralLinearGroup.scalar (Fin 2) η : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 1 0 = 0
-  simp [Matrix.GeneralLinearGroup.scalar]
+  simp
 
 private theorem continuous_centralScalar : Continuous (centralScalar (𝓞 F) F) := by
   have hdiag : ∀ x : AdeleRing (𝓞 F) F, Matrix.scalar (Fin 2) x = Matrix.diagonal fun _ => x := fun x =>
@@ -1354,7 +1324,7 @@ private theorem kernel_mul_of (ν : Measure (AdeleRing (𝓞 F) F)) (w : AdelicG
 private theorem det_unipotentGL2 (x : AdeleRing (𝓞 F) F) :
     Matrix.GeneralLinearGroup.det (unipotentGL2 x : AdelicGL2 (𝓞 F) F) = 1 := by
   ext
-  simp [Matrix.det_fin_two]
+  simp
 
 private theorem kernel_unipotentGL2_mul {w : AdelicGL2 (𝓞 F) F → ℂ}
     (hw : ∀ (γ : GL (Fin 2) F) (g : AdelicGL2 (𝓞 F) F), w (globalPoints (𝓞 F) F γ * g) = w g) (d₁ d₂ a b R : ℝ)
@@ -1820,8 +1790,8 @@ private theorem le_weight {ξ : (⊤ : Subgroup (AdeleRing (𝓞 F) F)ˣ) →* �
     have hd' := hgs.2
     have hdg : 0 ≤ ideleNorm F (Matrix.GeneralLinearGroup.det g) := hd₁.le.trans hd
     constructor
-    · nlinarith [hd, mul_nonneg (mul_nonneg (sub_nonneg.2 hz1) (by linarith : (0 : ℝ) ≤ ideleNorm F z + 1)) hdg]
-    · nlinarith [hd', mul_nonneg (mul_nonneg (sub_nonneg.2 hz2) (by linarith : (0 : ℝ) ≤ 2 + ideleNorm F z)) hdg]
+    · linarith [hd, mul_nonneg (mul_nonneg (sub_nonneg.2 hz1) (by linarith : (0 : ℝ) ≤ ideleNorm F z + 1)) hdg]
+    · linarith [hd', mul_nonneg (mul_nonneg (sub_nonneg.2 hz2) (by linarith : (0 : ℝ) ≤ 2 + ideleNorm F z)) hdg]
   · exact (mul_le_mul_of_nonneg_right (hM₀ z hz12).1 (norm_nonneg _)).trans hR
 
 private theorem ae_average_eq_weight_smul {ξ : (⊤ : Subgroup (AdeleRing (𝓞 F) F)ˣ) →* ℂˣ}
@@ -2179,7 +2149,7 @@ private theorem central_transform_of_isAutomorphicFnAt (Φ : Set (AdelicGL2 (�
 private theorem centralScalar_mul_unipotentGL2_comm (z : (AdeleRing (𝓞 F) F)ˣ) (q : AdeleRing (𝓞 F) F) :
     centralScalar (𝓞 F) F z * unipotentGL2 q = unipotentGL2 q * centralScalar (𝓞 F) F z := by
   apply Units.ext
-  simp only [Units.val_mul, centralScalar, Matrix.GeneralLinearGroup.scalar, Units.coe_map, MonoidHom.coe_coe,
+  simp only [Units.val_mul, centralScalar, Units.coe_map, MonoidHom.coe_coe,
     RingHom.toMonoidHom_eq_coe]
   exact (Matrix.scalar_commute (z : AdeleRing (𝓞 F) F) (fun _ => Commute.all _ _) _).eq
 
@@ -2645,9 +2615,9 @@ private theorem centralScalar_principal_eq_globalPoints (a : Fˣ) :
   ext i j
   by_cases hij : i = j
   · subst hij
-    simp [centralScalar, globalPoints, Matrix.GeneralLinearGroup.scalar, Matrix.GeneralLinearGroup.map,
+    simp [centralScalar, globalPoints, Matrix.GeneralLinearGroup.map,
       Matrix.scalar_apply, Matrix.diagonal_apply_eq]
-  · simp [centralScalar, globalPoints, Matrix.GeneralLinearGroup.scalar, Matrix.GeneralLinearGroup.map,
+  · simp [centralScalar, globalPoints, Matrix.GeneralLinearGroup.map,
       Matrix.scalar_apply, hij]
 
 private theorem forall_principal_eq_one_or_eq_zero (Φ : Set (AdelicGL2 (𝓞 F) F)) (ξ : (pins F Φ).Z →* ℂˣ)
@@ -2670,7 +2640,7 @@ private theorem forall_principal_eq_one_or_eq_zero (Φ : Set (AdelicGL2 (𝓞 F)
   have h3 : (((ξ ⟨_, hγZ⟩ : ℂˣ) : ℂ) - 1) * u g = 0 := by
     rw [sub_mul, one_mul, ← h1, h2, sub_self]
   refine (mul_eq_zero.mp h3).resolve_left (sub_ne_zero.mpr fun h4 => hne (Units.ext ?_))
-  simpa using h4
+  exact h4
 
 private theorem constantTerm_congr_ae_restrict (d₁ d₂ : ℝ) (Φ : Set (AdelicGL2 (𝓞 F) F))
     (S' : Set (AdelicGL2 (𝓞 F) F)) (hS's : S' ⊆ slab F d₁ d₂) (u v : AdelicGL2 (𝓞 F) F → ℂ)
@@ -3051,7 +3021,7 @@ private theorem isAutomorphicFnAt_smul (c : ℂ) (v : AdelicGL2 (𝓞 F) F → �
   refine isAutomorphicFnAt_of_isLsXiFunction_of_memLp F Φ ξ _ ⟨fun γ g => ?_, fun z g => ?_⟩
     ((memLp_of_isAutomorphicFnAt F Φ ξ v hv).const_smul c)
   · simp only [Pi.smul_apply, hvL.left_invariant]
-  · simp only [Pi.smul_apply, hvL.central_transform, smul_eq_mul]
+  · simp only [Pi.smul_apply, hvL.central_transform]
     ring
 
 private theorem isAutomorphicFnAt_sub (v w : AdelicGL2 (𝓞 F) F → ℂ) (hv : IsAutomorphicFnAt F (pins F Φ) ξ v)

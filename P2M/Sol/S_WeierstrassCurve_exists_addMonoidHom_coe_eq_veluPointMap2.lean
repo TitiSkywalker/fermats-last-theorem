@@ -1,13 +1,19 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VeluPointMap2
-import Theorems.Thm_WeierstrassCurve_veluQuotient2_Delta_eq
-import Theorems.Thm_WeierstrassCurve_velu2_secant_negAddY_cleared_identity
-import Theorems.Thm_WeierstrassCurve_velu2_tangent_addX_cleared_identity
-import Theorems.Thm_WeierstrassCurve_velu2_tangent_negAddY_cleared_identity
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VeluPointMap2
+public import Theorems.Thm_WeierstrassCurve_veluQuotient2_Delta_eq
+public import Theorems.Thm_WeierstrassCurve_velu2_secant_negAddY_cleared_identity
+public import Theorems.Thm_WeierstrassCurve_velu2_tangent_addX_cleared_identity
+public import Theorems.Thm_WeierstrassCurve_velu2_tangent_negAddY_cleared_identity
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_addMonoidHom_coe_eq_veluPointMap2
 
 set_option Elab.async false
+set_option Elab.async true
 
 section PieceKernelExact
 
@@ -997,7 +1003,7 @@ theorem kw_velu2_tanY_negAddY_align (hP : W.toAffine.Equation x y)
     have hnAY_rel : (y - W.toAffine.negY x y) * (nAY - y)
         = (3 * x ^ 2 + 2 * W.a₂ * x + W.a₄ - W.a₁ * y) * (x2P - x) := by
       rw [hnAY_def, hx2P_def]
-      simp only [Affine.slope_of_Y_ne rfl hy, Affine.addX, Affine.negAddY]
+      simp only [Affine.slope_of_Y_ne rfl hy, Affine.negAddY]
       field_simp; ring
     simp only [velu2X, velu2Y]
     field_simp [hd, hd2P]

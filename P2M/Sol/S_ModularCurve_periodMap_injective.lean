@@ -1,10 +1,15 @@
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
-import Theorems.Thm_ModularCurve_Period_CuspForm_periodHom_ne_zero_of_ne_zero
-import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
-import Theorems.Thm_ModularCurve_periodMap_add
-import Theorems.Thm_ModularCurve_periodMap_smul
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
+public import Theorems.Thm_ModularCurve_Period_CuspForm_periodHom_ne_zero_of_ne_zero
+public import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
+public import Theorems.Thm_ModularCurve_periodMap_add
+public import Theorems.Thm_ModularCurve_periodMap_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodMap_injective
 
 set_option autoImplicit false

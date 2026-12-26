@@ -1,5 +1,10 @@
-import Definitions.Def_CerednikDrinfeld_QMStructureOnPolarised
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMStructureOnPolarised
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_QMStructure_iso_of_isPullback_of_isPullback_1
 
 set_option autoImplicit false

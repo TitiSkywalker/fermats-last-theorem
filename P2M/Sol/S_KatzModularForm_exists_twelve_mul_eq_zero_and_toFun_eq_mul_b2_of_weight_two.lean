@@ -1,11 +1,16 @@
-import Definitions.Def_ModularForm_KatzLevelOne
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_map_coeffMap_tateLaurent
-import Theorems.Thm_KatzModularForm_toFun_eq_zero_of_weight_two_of_isUnit_six
-import Theorems.Thm_KatzModularForm_toFun_eq_zero_of_weight_two_int
-import Theorems.Thm_KatzModularForm_exists_toFun_eq_mul_b2_of_weight_two_zmod_two_pow
-import Theorems.Thm_KatzModularForm_exists_toFun_eq_mul_b2_of_weight_two_zmod_three_pow
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_KatzLevelOne
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Theorems.Thm_ModularCurve_map_coeffMap_tateLaurent
+public import Theorems.Thm_KatzModularForm_toFun_eq_zero_of_weight_two_of_isUnit_six
+public import Theorems.Thm_KatzModularForm_toFun_eq_zero_of_weight_two_int
+public import Theorems.Thm_KatzModularForm_exists_toFun_eq_mul_b2_of_weight_two_zmod_two_pow
+public import Theorems.Thm_KatzModularForm_exists_toFun_eq_mul_b2_of_weight_two_zmod_three_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_KatzModularForm_exists_twelve_mul_eq_zero_and_toFun_eq_mul_b2_of_weight_two
 
 set_option autoImplicit false
@@ -58,8 +63,8 @@ theorem coeffMap_ofPowerSeries (φ : R →+* R') (g : PowerSeries R) :
   · have hrange : k ∉ Set.range ((↑) : ℕ → ℤ) := by
       rintro ⟨n, rfl⟩; exact absurd (Int.natCast_nonneg n) (not_le.mpr hk)
     rw [HahnSeries.ofPowerSeries_apply, HahnSeries.ofPowerSeries_apply,
-      HahnSeries.embDomain_notin_range (by simpa using hrange),
-      HahnSeries.embDomain_notin_range (by simpa using hrange), map_zero]
+      HahnSeries.embDomain_notin_range (hrange),
+      HahnSeries.embDomain_notin_range (hrange), map_zero]
 
 open ModularCurve in
 
@@ -126,7 +131,7 @@ theorem dvd_of_restrict (M n : ℕ) (hd : n ∣ M)
   let I : Ideal A := Ideal.span {(n : A)}
   let q : A →+* A ⧸ I := Ideal.Quotient.mk I
   have hn0 : (n : A ⧸ I) = 0 := by
-    rw [show ((n : ℕ) : A ⧸ I) = q (n : A) by simp [q, map_natCast],
+    rw [show ((n : ℕ) : A ⧸ I) = q (n : A) by simp [map_natCast],
       Ideal.Quotient.eq_zero_iff_mem]
     exact Ideal.subset_span rfl
   letI : Algebra (ZMod n) (A ⧸ I) := (ZMod.castHom (ringChar.dvd hn0) (A ⧸ I)).toAlgebra
@@ -291,14 +296,13 @@ theorem solution
           ((RingHom.snd _ _).comp ((e₁.toRingHom).comp
             ((RingHom.fst _ _).comp e₂₃.toRingHom)))
         have := DFunLike.congr_fun h a
-        simp only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_fst,
-          RingHom.coe_snd] at this
+        simp only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_snd] at this
         rw [this]; exact congrArg Prod.snd ha₂'
       have hπ'a : π' a = 0 := by
         have h := RingHom.ext_zmod π'
           ((RingHom.snd _ _).comp e₂₃.toRingHom)
         have := DFunLike.congr_fun h a
-        simp only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_snd] at this
+        simp only [RingHom.coe_comp, RingHom.coe_snd] at this
         rw [this]; exact haM'
       refine toFun_eq_of_forall_restrict _ _ _ _ hd1 hd2 hd3 rfl hcop23 hcop2eM' hcop3eM' F a
         ?_ ?_ ?_ A W hW

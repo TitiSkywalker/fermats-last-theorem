@@ -1,27 +1,32 @@
-import Mathlib.Algebra.Polynomial.Roots
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import Theorems.Thm_WeierstrassCurve_c4_ne_zero_and_c6_ne_zero_of_isSemistableModel
-import Theorems.Thm_WeierstrassCurve_galoisRepIsIrreducible_three_of_forall_eval_Psi3_ne_zero
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_eq_shortModel
-import Theorems.Thm_WeierstrassCurve_exists_isIntegralModelOf_of_dvd
-import Theorems.Thm_WeierstrassCurve_isSemistableModel_of_modEq
-import Theorems.Thm_WeierstrassCurve_IsIntegralModelOf_exists_linearEquiv_torsionBy
-import Theorems.Thm_WeierstrassCurve_IsIntegralModelOf_modRepIsIrreducible_iff
-import Theorems.Thm_RubinSilverberg_rsMember_zero
-import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinH_ne_zero
-import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinT_ne_zero
-import Theorems.Thm_RubinSilverberg_exists_isKleinDatum
-import Theorems.Thm_RubinSilverberg_exists_polynomial_rsFamily
-import Theorems.Thm_RubinSilverberg_not_dvd_den_coeff
-import Theorems.Thm_RubinSilverberg_not_dvd_num_eval_and
-import Theorems.Thm_RubinSilverberg_exists_int_kleinVHom_ne_zero
-import Theorems.Thm_RubinSilverberg_disc_coeff_ne_zero
-import Theorems.Thm_RubinSilverberg_Psi3_eval_ne_zero_of_rsFamily
-import Theorems.Thm_Polynomial_exists_eval_eq_coeff_zero_add_pow_mul
-import Theorems.Thm_WeierstrassCurve_exists_forall_not_isRoot_Psi3_specialization
-import Theorems.Thm_RubinSilverberg_exists_torsionBy_linearEquiv_rsMember
-import P2M.Util
+module
+public import Mathlib.Algebra.Polynomial.Roots
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import Theorems.Thm_WeierstrassCurve_c4_ne_zero_and_c6_ne_zero_of_isSemistableModel
+public import Theorems.Thm_WeierstrassCurve_galoisRepIsIrreducible_three_of_forall_eval_Psi3_ne_zero
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_eq_shortModel
+public import Theorems.Thm_WeierstrassCurve_exists_isIntegralModelOf_of_dvd
+public import Theorems.Thm_WeierstrassCurve_isSemistableModel_of_modEq
+public import Theorems.Thm_WeierstrassCurve_IsIntegralModelOf_exists_linearEquiv_torsionBy
+public import Theorems.Thm_WeierstrassCurve_IsIntegralModelOf_modRepIsIrreducible_iff
+public import Theorems.Thm_RubinSilverberg_rsMember_zero
+public import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinH_ne_zero
+public import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinT_ne_zero
+public import Theorems.Thm_RubinSilverberg_exists_isKleinDatum
+public import Theorems.Thm_RubinSilverberg_exists_polynomial_rsFamily
+public import Theorems.Thm_RubinSilverberg_not_dvd_den_coeff
+public import Theorems.Thm_RubinSilverberg_not_dvd_num_eval_and
+public import Theorems.Thm_RubinSilverberg_exists_int_kleinVHom_ne_zero
+public import Theorems.Thm_RubinSilverberg_disc_coeff_ne_zero
+public import Theorems.Thm_RubinSilverberg_Psi3_eval_ne_zero_of_rsFamily
+public import Theorems.Thm_Polynomial_exists_eval_eq_coeff_zero_add_pow_mul
+public import Theorems.Thm_WeierstrassCurve_exists_forall_not_isRoot_Psi3_specialization
+public import Theorems.Thm_RubinSilverberg_exists_torsionBy_linearEquiv_rsMember
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_threeFiveAuxiliaryCurveExists
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -43,8 +48,7 @@ theorem linearEquiv_symm_smul {F : Type*} {K : Type*} [Field F] [Field K] [Algeb
 
 theorem Delta_short {R : Type*} [CommRing R] (A B : R) :
     (⟨0, 0, 0, A, B⟩ : WeierstrassCurve R).Δ = -16 * (4 * A ^ 3 + 27 * B ^ 2) := by
-  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈]
+  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]
   ring
 
 end D1F2

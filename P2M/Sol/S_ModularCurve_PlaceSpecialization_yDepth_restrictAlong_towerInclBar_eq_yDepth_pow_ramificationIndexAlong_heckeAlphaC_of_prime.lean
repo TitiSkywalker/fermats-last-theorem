@@ -1,40 +1,33 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeDepth
-import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidthChar_two_of_mem_ssPlaces
-import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidthChar_three_of_mem_ssPlaces
-import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidth_of_mem_ssPlaces
-import Definitions.Def_ModularCurve_GlueData
-import Definitions.Def_ModularCurve_PlaceWidth
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ValuationSubring_ReduceAt
-import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_DegeneracyTower
-import Definitions.Def_ModularCurve_CharLDegeneracyHecke
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mem_integers_towerInclBar_and_coe_residue_eq
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_crossingExponent_eq_placeWidthChar_mul_of_orderLawFixed
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Theorems.Thm_ModularCurve_NodeLocalized_exists_forall_redRestrict_eq_zero_iff_and_natCast_eq_pow_mul
-import Theorems.Thm_ModularCurve_NodeLocalized_isDiscreteValuationRing_coeffSubring
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap_eq_evalAt_restrict
-import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_restrictAlong
-import Theorems.Thm_AlgebraicCurve_Place_ramificationIndexAlong_comp
-import Theorems.Thm_AlgebraicCurve_Place_one_le_ramificationIndexAlong
-import Theorems.Thm_ModularCurve_charLDegeneracyRoof_eq_modularFunctionFieldFullC_mul
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_PlaceSpecialization_frobOnPlacesGeomLevel_frobOnPlacesGeomLevel_eq_self_of_mem_ssPlaces
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_PlaceSpecialization_restrictAlong_heckeAlphaC_sp_and_restrictAlong_heckeBetaC_sp_eq_sp_restrictAlong_of_isModel
-import Theorems.Thm_ModularCurve_towerInclBar_isIntegral
-import Theorems.Thm_ModularCurve_towerSubstBar_isIntegral
-import Theorems.Thm_ModularCurve_heckeBetaCIntegral_unconditional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
+public import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidthChar_two_of_mem_ssPlaces
+public import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidthChar_three_of_mem_ssPlaces
+public import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidth_of_mem_ssPlaces
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mem_integers_towerInclBar_and_coe_residue_eq
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_crossingExponent_eq_placeWidthChar_mul_of_orderLawFixed
+public import Theorems.Thm_ModularCurve_NodeLocalized_exists_forall_redRestrict_eq_zero_iff_and_natCast_eq_pow_mul
+public import Theorems.Thm_ModularCurve_NodeLocalized_isDiscreteValuationRing_coeffSubring
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap_eq_evalAt_restrict
+public import Theorems.Thm_AlgebraicCurve_Place_ramificationIndexAlong_comp
+public import Theorems.Thm_AlgebraicCurve_Place_one_le_ramificationIndexAlong
+public import Theorems.Thm_ModularCurve_charLDegeneracyRoof_eq_modularFunctionFieldFullC_mul
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_frobOnPlacesGeomLevel_frobOnPlacesGeomLevel_eq_self_of_mem_ssPlaces
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_restrictAlong_heckeAlphaC_sp_and_restrictAlong_heckeBetaC_sp_eq_sp_restrictAlong_of_isModel
+public import Theorems.Thm_ModularCurve_towerSubstBar_isIntegral
+public import Theorems.Thm_ModularCurve_heckeBetaCIntegral_unconditional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_yDepth_restrictAlong_towerInclBar_eq_yDepth_pow_ramificationIndexAlong_heckeAlphaC_of_prime
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap
 attribute [-instance] AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsScalarTowerJAdjoin AlgebraicCurve.CellDissection.fintypeV AlgebraicCurve.CellDissection.fintypeC AlgebraicCurve.CellDissection.fintypeE AlgebraicCurve.CellDissection.decEqV AlgebraicCurve.CellDissection.decEqC AlgebraicCurve.CellDissection.decEqE
@@ -65,7 +58,7 @@ theorem inv_mem_of_isUnit {F : Type*} [Field F] {S : ValuationSubring F} {y : F}
   obtain ⟨v, hv⟩ := hu.exists_right_inv
   have hvF : y * (v : F) = 1 := by
     have h := congrArg Subtype.val hv
-    simpa using h
+    exact h
   have hv' : (v : F) = y⁻¹ := eq_inv_of_mul_eq_one_right hvF
   exact hv' ▸ v.2
 
@@ -74,7 +67,7 @@ theorem inv_mem_subring_of_isUnit {F : Type*} [Field F] {S : Subring F} {y : F} 
   obtain ⟨v, hv⟩ := hu.exists_right_inv
   have hvF : y * (v : F) = 1 := by
     have h := congrArg Subtype.val hv
-    simpa using h
+    exact h
   have hv' : (v : F) = y⁻¹ := eq_inv_of_mul_eq_one_right hvF
   exact hv' ▸ v.2
 
@@ -229,7 +222,7 @@ theorem ne_zero_of_forall_redRestrict {q : ℕ} [Fact q.Prime] (A : ValuationSub
     rw [map_natCast]; exact CharP.cast_eq_zero k q
   obtain ⟨d', hd'⟩ := (hϖ _).mp hq0
   have h1 := congrArg (fun z : ↥(coeffSubring A K) => (z : AlgebraicClosure ℚ)) hd'
-  simp only [Subring.coe_natCast, Subring.coe_mul, h0, zero_mul] at h1
+  simp only [Subring.coe_mul, h0, zero_mul] at h1
   exact (Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero) h1
 
 end DVR
@@ -311,7 +304,7 @@ theorem valuation_pow_crossingExponent_eq [IsAlgClosed k] [DecidableEq k] (hqN :
     have h0 := congrArg (fun z : ↥(R.nodeIntegersOver K w) => (z : ↥(modularFunctionFieldBar (N * q)))) hxy
     have h1 := congrArg (fun z : ↥(NodeLocalized.coeffSubring A K') =>
       algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (z : AlgebraicClosure ℚ)) hfac
-    simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow, coe_nodeConst, map_mul, map_pow] at h0 h1 ⊢
+    simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow, map_mul, map_pow] at h0 h1 ⊢
     show (c.x : ↥(modularFunctionFieldBar (N * q))) * c.y = _
     rw [h0]
     show algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (ϖ₁ : AlgebraicClosure ℚ) ^ E * _ = _
@@ -333,7 +326,7 @@ theorem valuation_pow_crossingExponent_eq [IsAlgClosed k] [DecidableEq k] (hqN :
     exact this
   have hvq : A.valuation (((q : ℕ) : AlgebraicClosure ℚ)) = A.valuation ((ϖ' : ↥(NodeLocalized.coeffSubring A K')) : AlgebraicClosure ℚ) ^ eK' := by
     have := congrArg (fun z : ↥(NodeLocalized.coeffSubring A K') => A.valuation (z : AlgebraicClosure ℚ)) hqe'
-    simp only [Subring.coe_natCast, Subring.coe_mul, Subring.coe_pow, map_mul, map_pow, hvε, mul_one] at this
+    simp only [Subring.coe_mul, Subring.coe_pow, map_mul, map_pow, hvε, mul_one] at this
     exact this
   rw [hv₁, hvq, ← pow_mul, ← pow_mul, hE]
   ring_nf

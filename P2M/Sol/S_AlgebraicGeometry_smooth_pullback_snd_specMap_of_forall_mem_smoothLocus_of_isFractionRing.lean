@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_smooth_pullback_snd_specMap_of_forall_mem_smoothLocus_of_isFractionRing
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem solution
     rw [h1]
     change Ideal.comap (algebraMap A L) (snd.base z).asIdeal = ⊥
     have h2 : (snd.base z).asIdeal = ⊥ := by
-      ext a; simp only [Ideal.mem_bot]
+      ext a; simp only
       constructor
       · intro ha; by_contra hne
         exact (snd.base z).isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ ha (IsUnit.mk0 a hne))

@@ -1,10 +1,12 @@
-import Definitions.Def_ModularCurve_ChartSemicontinuity
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ramificationIndexAlong_heckeAlphaBar_eq_one_and_eq_of_isChartAt_of_isStrictFst
-import Theorems.Thm_ModularCurve_PlaceSpecialization_mem_chartLocalSetFst_of_split
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_coeffEmb_jq
-import Theorems.Thm_ModularCurve_coeffEmb_jqN
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ChartSemicontinuity
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ramificationIndexAlong_heckeAlphaBar_eq_one_and_eq_of_isChartAt_of_isStrictFst
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_mem_chartLocalSetFst_of_split
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_localSemicontinuityFst_of_reducesDivisors_of_hasCoordinates_of_hasCharts
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL HahnSeries.ramScale_apply AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularCurve.coe_frobeniusModL ModularCurve.coe_frobeniusDegZeroPullbackModL ModularCurve.coe_frobeniusDegZeroPushforwardModL
@@ -424,7 +426,7 @@ theorem exists_coordinate (hqN : ¬ q ∣ N) (hsp : ReducesDivisors P) (hcoord :
     rw [ht_eq]; exact sub_mem hαT hca
   have hres_t : R.residue₁ ⟨heckeAlphaBar Lb N q g, ht₁⟩ = Tt - algebraMap k (modularFunctionFieldC k N) (red a) := by
     have helt : (⟨heckeAlphaBar Lb N q g, ht₁⟩ : R.R₁.integers) = ⟨_, hαT⟩ - ⟨_, hca⟩ := by
-      apply Subtype.ext; simp only [AddSubgroupClass.coe_sub]; exact ht_eq
+      apply Subtype.ext; simp only; exact ht_eq
     rw [helt, map_sub, hresT, hresa]
   obtain ⟨he₀, huniq⟩ :=
     ramificationIndexAlong_heckeAlphaBar_eq_one_and_eq_of_isChartAt_of_isStrictFst R hqN hS W₀ hW₀ hW₀v

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_MulAction_natCard_fixedBy_of_isPretransitive_of_card_eq_twelve
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_MulAction_natCard_fixedBy_of_isPretransitive_of_card_eq_twelve
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem MulAction.natCard_fixedBy_of_isPretransitive_of_card_eq_twelve
     {G : Type*} [Group G] [Finite G] (hG : Nat.card G = 12)

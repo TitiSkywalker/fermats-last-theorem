@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_EichlerIntegral
-import Theorems.Thm_HeckeEis_IsEichlerIntegral_hasDerivAt_eval_iterate_pderiv
-import Theorems.Thm_HeckeEis_IsEichlerIntegral_isBoundedAtImInfty_eval
-import Theorems.Thm_HeckeEis_IsEichlerIntegral_eq_zero_of_eval_eq_const
-import Theorems.Thm_HeckeEis_jFactor_pow_mul_eval_binaryFormRepSL
-import Theorems.Thm_HeckeEis_exists_isEichlerIntegral_isParabolicCocycle
-import Theorems.Thm_HeckeEis_eichlerShimuraMap_eq_coeffH1parMk
-import Theorems.Thm_HeckeEis_IsEichlerIntegral_slash
-import Theorems.Thm_HeckeEis_existsEichlerShimuraMapLinear
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_EichlerIntegral
+public import Theorems.Thm_HeckeEis_IsEichlerIntegral_hasDerivAt_eval_iterate_pderiv
+public import Theorems.Thm_HeckeEis_IsEichlerIntegral_isBoundedAtImInfty_eval
+public import Theorems.Thm_HeckeEis_IsEichlerIntegral_eq_zero_of_eval_eq_const
+public import Theorems.Thm_HeckeEis_exists_isEichlerIntegral_isParabolicCocycle
+public import Theorems.Thm_HeckeEis_eichlerShimuraMap_eq_coeffH1parMk
+public import Theorems.Thm_HeckeEis_existsEichlerShimuraMapLinear
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_eichlerShimuraMap_injective
 
 set_option autoImplicit false
@@ -46,7 +49,7 @@ theorem conj_T_zpow_mem_Gamma0 (N : ℕ) (δ : SL(2, ℤ)) :
     δ * ModularGroup.T ^ (N : ℤ) * δ⁻¹ ∈ Gamma0 N := by
   have hTN : ModularGroup.T ^ (N : ℤ) ∈ Gamma N := by
     have := CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
-    simpa using this
+    exact this
   exact Gamma_le_Gamma0 N ((CongruenceSubgroup.Gamma_normal N).conj_mem _ hTN δ)
 
 theorem mdifferentiable_eval {n : ℕ} {g : ℍ → ℂ} {G : ℍ → ↥(BinaryForm ℂ n)} (hG : IsEichlerIntegral n g G) :
@@ -116,7 +119,7 @@ theorem solution (N : ℕ) [NeZero N] (n : ℕ) :
   have hEI₁ : IsEichlerIntegral n f F₁ := by
     intro d τ
     have := (hEI d τ).add_const (coeff d ((v : ↥(BinaryForm ℂ n)) : MvPolynomial (Fin 2) ℂ))
-    simpa [hF₁, Submodule.coe_add, coeff_add] using this
+    simpa [hF₁, coeff_add] using this
   have hEq : ∀ γ ∈ Gamma0 N, ∀ τ : ℍ, F₁ (γ • τ) = R γ (F₁ τ) := by
     intro γ hγ τ
     have h1 := hF.sub_eq_cocycle ⟨γ, hγ⟩ τ

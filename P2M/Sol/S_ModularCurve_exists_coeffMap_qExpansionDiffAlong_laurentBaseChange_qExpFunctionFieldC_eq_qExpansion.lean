@@ -1,20 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_ModularForm_exists_rankinCohen_one_qExpansion_eq
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import Theorems.Thm_ModularCurve_qExpansion_div_mem_laurentBaseChange_xHFunctionField
-import Theorems.Thm_CohCarrier_exists_eq_gammaH_of_gamma1_le_of_le_gamma0
-import Theorems.Thm_ModularCurve_qExpansionDiffAlong_val_eq_diffQExp
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Definitions.Def_AlgebraicCurve_RegularDifferentials
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_XH
+public import Theorems.Thm_ModularForm_exists_rankinCohen_one_qExpansion_eq
+public import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
+public import Theorems.Thm_ModularCurve_qExpansion_div_mem_laurentBaseChange_xHFunctionField
+public import Theorems.Thm_CohCarrier_exists_eq_gammaH_of_gamma1_le_of_le_gamma0
+public import Theorems.Thm_ModularCurve_qExpansionDiffAlong_val_eq_diffQExp
+public import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_coeffMap_qExpansionDiffAlong_laurentBaseChange_qExpFunctionFieldC_eq_qExpansion
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -50,7 +53,7 @@ theorem qEuler_ofPowerSeries (p : PowerSeries R) :
   split_ifs with hm
   · rw [mul_zero]
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le (not_lt.mp hm)
-    simp [thetaPS, PowerSeries.coeff_mk]
+    simp [thetaPS]
 
 theorem coeffMap_qEuler (f : R →+* S) (x : LaurentSeries R) :
     coeffMap f (qEuler R x) = qEuler S (coeffMap f x) := by
@@ -88,7 +91,7 @@ theorem qL_mul (hT : ModularGroup.T ∈ Γ) {a b : ℤ} (f : ModularForm Γ a) (
 
 theorem qL_mcast {a b : ℤ} (h : a = b) (f : ModularForm Γ a) :
     qL (ModularForm.mcast h f) = qL f := by
-  simp only [qL, ModularForm.coe_mcast]
+  simp only [ModularForm.coe_mcast]
 
 theorem qL_ne_zero (hT : ModularGroup.T ∈ Γ) {k : ℤ} (f : ModularForm Γ k) (hf : f ≠ 0) :
     qL f ≠ 0 := by
@@ -96,7 +99,7 @@ theorem qL_ne_zero (hT : ModularGroup.T ∈ Γ) {k : ℤ} (f : ModularForm Γ k)
   apply hf
   rw [← ModularForm.qExpansion_eq_zero_iff one_pos (one_mem_strictPeriods hT)]
   apply HahnSeries.ofPowerSeries_injective (Γ := ℤ) (R := ℂ)
-  simpa [qL] using h
+  simpa using h
 
 theorem ne_zero_of_qL_ne_zero {k : ℤ} (f : ModularForm Γ k) (h : qL f ≠ 0) : f ≠ 0 := by
   rintro rfl
@@ -243,7 +246,7 @@ def IsRat (σ : K →+* ℂ) (F₀ : IntermediateField ℚ (LaurentSeries ℚ)) 
   ∃ a b : LaurentSeries ℂ, IsComb σ F₀ a ∧ IsComb σ F₀ b ∧ b ≠ 0 ∧ y = a / b
 
 theorem isRat_of_isComb {y : LaurentSeries ℂ} (hy : IsComb σ F₀ y) : IsRat σ F₀ y :=
-  ⟨y, 1, hy, by simpa using isComb_C (σ := σ) (F₀ := F₀) 1, one_ne_zero, (div_one y).symm⟩
+  ⟨y, 1, hy, isComb_C (σ := σ) (F₀ := F₀) 1, one_ne_zero, (div_one y).symm⟩
 
 theorem IsRat.mul {x y : LaurentSeries ℂ} (hx : IsRat σ F₀ x) (hy : IsRat σ F₀ y) :
     IsRat σ F₀ (x * y) := by
@@ -380,7 +383,7 @@ theorem mem_laurentBaseChange_of_coeffMap_mem {x : LaurentSeries K}
     hdepC (linearIndependent_coeffMap σ h)
   obtain ⟨g, hg, s₀, hs₀⟩ := Fintype.not_linearIndependent_iff.mp hdepK
   rw [Fintype.sum_sum_type] at hg
-  simp only [Sum.elim_inl, Sum.elim_inr] at hg
+  simp only [Sum.elim_inl] at hg
 
   set c : LaurentSeries K := ∑ k, g (Sum.inl k) • v k with hc
   set d : LaurentSeries K := ∑ k, g (Sum.inr k) • v k with hd
@@ -476,7 +479,7 @@ theorem exists_coeffMap_xBar_eq_div [Γ.FiniteIndex] (hT : ModularGroup.T ∈ Γ
   have hDl0 : Dl ≠ 0 := by
     intro h0
     have := congrArg (fun F : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 => (F : ℍ → ℂ) I) h0
-    simp only [hDl, ModularForm.coe_zero, Pi.zero_apply] at this
+    simp only [hDl, Pi.zero_apply] at this
     exact DeltaMF_apply_ne_zero I this
   have hb0 : b ≠ 0 := qL_ne_zero hT Dl hDl0
   have hBq : qL B = C (12 : ℂ) * W := by
@@ -505,7 +508,7 @@ theorem exists_coeffMap_xBar_eq_div [Γ.FiniteIndex] (hT : ModularGroup.T ∈ Γ
   let Gnum : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) (12 + 12 + 2) :=
     ModularForm.mcast (by norm_num) ((Fm.mul Dl).mul Dl)
   have hGnum : qL Gnum = qL f * b * b := by
-    simp only [Gnum, qL_mcast, qL_mul hT, hb]
+    simp only [Gnum, qL_mcast, qL_mul hT]
     rfl
   refine ⟨Gnum, B, hB0, ?_⟩
   have hc : (C (12 : ℂ) : LaurentSeries ℂ) ≠ 0 := C_ne_zero (by norm_num)

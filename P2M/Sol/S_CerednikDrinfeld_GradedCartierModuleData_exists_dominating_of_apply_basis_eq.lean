@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Theorems.Thm_CerednikDrinfeld_GradedCartierModuleData_isHomogeneousVBasis_map_of_baseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Theorems.Thm_CerednikDrinfeld_GradedCartierModuleData_isHomogeneousVBasis_map_of_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_GradedCartierModuleData_exists_dominating_of_apply_basis_eq
 
 set_option autoImplicit false
@@ -71,7 +76,7 @@ theorem torsionFree (hS₁ : ∀ s : S₁, (p : S₁) * s = 0 → s = 0)
     ∀ s : G.S3, (p : G.S3) * s = 0 → s = 0 := by
   intro s hs
   have h := congrArg Subtype.val hs
-  simp only [Subring.coe_mul, Subring.coe_natCast, Subring.coe_zero, Prod.ext_iff, Prod.fst_mul,
+  simp only [Subring.coe_natCast, Subring.coe_zero, Prod.ext_iff, Prod.fst_mul,
     Prod.snd_mul, Prod.fst_natCast, Prod.snd_natCast, Prod.fst_zero, Prod.snd_zero] at h
   exact Subtype.ext (Prod.ext (hS₁ _ h.1) (hS₂ _ h.2))
 
@@ -246,8 +251,8 @@ theorem ax_isCompl_piece : IsCompl (G.piece3 0) (G.piece3 1) := by
     have d₁ := Submodule.disjoint_def.1 G.D₁.isCompl_piece.disjoint
     have d₂ := Submodule.disjoint_def.1 G.D₂.isCompl_piece.disjoint
     apply G.ext3
-    · simpa using d₁ _ hx0.1 hx1.1
-    · simpa using d₂ _ hx0.2 hx1.2
+    · exact d₁ _ hx0.1 hx1.1
+    · exact d₂ _ hx0.2 hx1.2
   · rw [Submodule.codisjoint_iff_exists_add_eq]
     intro z
     obtain ⟨a₀, a₁, ha₀, ha₁, ha⟩ :=
@@ -260,8 +265,8 @@ theorem ax_isCompl_piece : IsCompl (G.piece3 0) (G.piece3 1) := by
       (G.f₂_piece 1 _ hb₁) key
     refine ⟨⟨(a₀, b₀), hu.1⟩, ⟨(a₁, b₁), hu.2⟩, ⟨ha₀, hb₀⟩, ⟨ha₁, hb₁⟩, ?_⟩
     apply G.ext3
-    · simpa using ha
-    · simpa using hb
+    · exact ha
+    · exact hb
 
 theorem ax_verschiebung_mem (i : Fin 2) (x : G.M3) (hx : x ∈ G.piece3 i) :
     G.V3 x ∈ G.piece3 (i + 1) :=
@@ -320,7 +325,7 @@ def γ₃ (hγ : ∀ i : Fin 2, G.f₁ (γ₁ i) = G.f₂ (γ₂ i)) : Fin 2 →
 theorem expand_fst (hγ : ∀ i : Fin 2, G.f₁ (γ₁ i) = G.f₂ (γ₂ i)) (c : Fin 2 → G.S3) (y : G.M3) :
     ((∑ i : Fin 2, WittVector.teichmuller p (c i) • G.γ₃ γ₁ γ₂ hγ i) + G.V3 y).1.1 =
       (∑ i : Fin 2, WittVector.teichmuller p ((c i).1.1) • γ₁ i) + G.D₁.verschiebung y.1.1 := by
-  simp [Fin.sum_univ_two, WittVector.map_teichmuller]
+  simp [Fin.sum_univ_two]
 
 theorem expand_snd (hγ : ∀ i : Fin 2, G.f₁ (γ₁ i) = G.f₂ (γ₂ i)) (c : Fin 2 → G.S3) (y : G.M3) :
     ((∑ i : Fin 2, WittVector.teichmuller p (c i) • G.γ₃ γ₁ γ₂ hγ i) + G.V3 y).1.2 =
@@ -331,7 +336,7 @@ theorem f₁_expand (c : Fin 2 → S₁) (y : G.D₁.M) :
     G.f₁ ((∑ i : Fin 2, WittVector.teichmuller p (c i) • γ₁ i) + G.D₁.verschiebung y) =
       (∑ i : Fin 2, WittVector.teichmuller p (G.q₁ (c i)) • G.f₁ (γ₁ i)) +
         G.D.verschiebung (G.f₁ y) := by
-  simp [Fin.sum_univ_two, G.f₁_smul, WittVector.map_teichmuller, G.f₁_V]
+  simp [G.f₁_smul, WittVector.map_teichmuller, G.f₁_V]
 
 theorem f₂_expand (hγ : ∀ i : Fin 2, G.f₁ (γ₁ i) = G.f₂ (γ₂ i)) (c : Fin 2 → S₂) (y : G.D₂.M) :
     G.f₂ ((∑ i : Fin 2, WittVector.teichmuller p (c i) • γ₂ i) + G.D₂.verschiebung y) =
@@ -374,8 +379,8 @@ theorem isHomogeneousVBasis (hγ : ∀ i : Fin 2, G.f₁ (γ₁ i) = G.f₂ (γ�
     refine Prod.ext ?_ ?_
     · funext i
       exact Subtype.ext (Prod.ext (uc₁ i) (uc₂ i))
-    · have e1 : y'.1.1 = y₁ := by have := congrArg Prod.snd u₁; simpa using this
-      have e2 : y'.1.2 = y₂ := by have := congrArg Prod.snd u₂; simpa using this
+    · have e1 : y'.1.1 = y₁ := by have := congrArg Prod.snd u₁; exact this
+      have e2 : y'.1.2 = y₂ := by have := congrArg Prod.snd u₂; exact this
       exact G.ext3 e1 e2
 
 end basis

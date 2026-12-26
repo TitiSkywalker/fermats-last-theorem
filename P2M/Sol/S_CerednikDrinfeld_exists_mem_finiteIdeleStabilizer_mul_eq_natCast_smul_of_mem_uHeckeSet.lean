@@ -1,22 +1,19 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_Matrix_GeneralLinearGroup_exists_forall_inv_mul_apply_mem_and_mul_inv_apply_mem_of_forall_conj_apply_mem
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_localBox_eq_localBox_of_isMaximalOrder_of_le_of_not_dvd
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_localBox_iff_generalLinearGroup_conj_mem_adicCompletionIntegers
-import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
-import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
-import Theorems.Thm_Submodule_conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer
-import Theorems.Thm_Submodule_localBox_inf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_Matrix_GeneralLinearGroup_exists_forall_inv_mul_apply_mem_and_mul_inv_apply_mem_of_forall_conj_apply_mem
+public import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_localBox_eq_localBox_of_isMaximalOrder_of_le_of_not_dvd
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+public import Theorems.Thm_Submodule_conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer
+public import Theorems.Thm_Submodule_localBox_inf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_CerednikDrinfeld_exists_mem_finiteIdeleStabilizer_mul_eq_natCast_smul_of_mem_uHeckeSet
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
@@ -126,7 +123,7 @@ theorem log_det_bounds {q : ℕ} (hq : q.Prime) (hqv : ((q : ℕ) : 𝓞 ℚ) �
     rw [exp_log (inv_ne_zero h0), show exp (-log (Valued.v M.det)) = (exp (log (Valued.v M.det)))⁻¹ from
       eq_inv_of_mul_eq_one_left (by rw [← exp_add, neg_add_cancel, exp_zero]), exp_log h0]
   rw [h2] at h1
-  simp only [smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat] at h1
+  simp only [nsmul_eq_mul, Nat.cast_ofNat] at h1
   omega
 
 theorem log_det_smul_eq_zero {A : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)} (hA : A.det ≠ 0) {c : v.adicCompletion ℚ} (hc : c ≠ 0)
@@ -176,7 +173,7 @@ theorem patterns {q : ℕ} (hq : q.Prime) (hqv : ((q : ℕ) : 𝓞 ℚ) ∈ v.as
       apply exp_injective
       rw [exp_log (inv_ne_zero h0), show exp (-log (Valued.v N.det)) = (exp (log (Valued.v N.det)))⁻¹ from
         eq_inv_of_mul_eq_one_left (by rw [← exp_add, neg_add_cancel, exp_zero]), exp_log h0]
-    rw [this]; simp only [smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat]; omega
+    rw [this]; simp only [nsmul_eq_mul, Nat.cast_ofNat]; omega
   have hNeq : log (Valued.v N.det) = -1 := by omega
 
   have hGdet : (H * N).det ≠ 0 := by rw [Matrix.det_mul]; exact mul_ne_zero hHdet hNdet
@@ -191,7 +188,7 @@ theorem patterns {q : ℕ} (hq : q.Prime) (hqv : ((q : ℕ) : 𝓞 ℚ) ∈ v.as
     rw [exp_log (inv_ne_zero h0), show exp (-log (Valued.v c)) = (exp (log (Valued.v c)))⁻¹ from
       eq_inv_of_mul_eq_one_left (by rw [← exp_add, neg_add_cancel, exp_zero]), exp_log h0]
   rw [hlogcinv] at hU0
-  simp only [smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat] at hU0
+  simp only [nsmul_eq_mul, Nat.cast_ofNat] at hU0
 
   have hc : log (Valued.v c) = -1 := by omega
   have e1 : ((q : ℕ) : v.adicCompletion ℚ)⁻¹ * c ∈ v.adicCompletionIntegers ℚ := by
@@ -286,7 +283,7 @@ theorem eval_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} {x : ℍ[ℚ, a, b
   | mem x hx' =>
     obtain ⟨z, hz, c, hc, rfl⟩ := hx'
     refine Submodule.subset_span ⟨z, hz, c v, hc v, ?_⟩
-    simp [Submodule.finiteAdeleEvalAt, Submodule.finiteAdeleEvalAlgHom_apply]
+    simp [Submodule.finiteAdeleEvalAlgHom_apply]
   | zero => rw [map_zero]; exact zero_mem _
   | add x₁ x₂ _ _ h₁ h₂ => rw [map_add]; exact add_mem h₁ h₂
   | smul m x₁ _ h₁ => rw [map_zsmul]; exact Submodule.smul_mem _ _ h₁
@@ -299,7 +296,7 @@ theorem box_mono {Λ Λ' : Submodule ℤ ℍ[ℚ, a, b]} (h : Λ ≤ Λ') :
 theorem eval_rat_smul (r : ℚ) (x : ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) :
     Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v (r • x) =
       ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] (algebraMap ℚ (v.adicCompletion ℚ) r)) * Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v x := by
-  have e : r • x = algebraMap ℚ (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) r * x := by exact Algebra.smul_def r x
+  have e : r • x = algebraMap ℚ (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) r * x := Algebra.smul_def r x
   rw [e, map_mul, AlgHom.commutes, Algebra.TensorProduct.algebraMap_apply']
 
 variable (φ : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ ≃+* Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ))

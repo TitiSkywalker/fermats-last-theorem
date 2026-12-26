@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_SatakeCombination_sum_twistedShell_heckeWord_eq_mul_sum_shell_baseChange_of_lt
 
 set_option autoImplicit false
@@ -64,7 +70,7 @@ theorem XY_eq (R : ℂ) (hR : R ≠ 0) : PX * PY = C R * zS R := by
 theorem mul_tS_zero (R : ℂ) : (PX + PY) * tS R 0 = tS R 1 := by simp [tS]
 
 theorem mul_tS_one (R : ℂ) (hR : R ≠ 0) : (PX + PY) * tS R 1 = tS R 2 + C (wt R 1) * zS R * tS R 0 := by
-  simp only [tS, wt, hp_zero, mul_one]
+  simp only [tS, wt, hp_zero]
   have := mul_hp 0
   rw [hp_one, hp_zero, mul_one] at this
   rw [this, XY_eq R hR, C_add, C_1]
@@ -88,8 +94,8 @@ theorem mul_tS (R : ℂ) (hR : R ≠ 0) (s : ℕ) :
     (PX + PY) * tS R s = tS R (s + 1) + C (wt R s) * zS R * tS R (s - 1) := by
   rcases s with _ | _ | s
   · simp [wt, mul_tS_zero]
-  · simpa using mul_tS_one R hR
-  · simpa using mul_tS_add_two R hR s
+  · exact mul_tS_one R hR
+  · exact mul_tS_add_two R hR s
 
 section Walk
 
@@ -174,7 +180,7 @@ theorem word_expansion (hr : (r : ℂ) ≠ 0) (h00 : W 0 0 = 1) (n : ℕ) :
     ·
       rw [sum_range_succ' (fun s => C ((W n s : ℕ) : ℂ) * zS R ^ ((n - s) / 2) *
         (C (wt R s) * zS R * tS R (s - 1)))]
-      simp only [wt, C_0, zero_mul, mul_zero, add_zero, Nat.add_sub_cancel]
+      simp only [wt, C_0, zero_mul, add_zero, Nat.add_sub_cancel]
       rw [sum_range_succ, sum_range_succ, hW0 (n + 1) (by omega), hW0 (n + 2) (by omega)]
       simp only [mul_zero, C_0, zero_mul, add_zero]
       apply sum_congr rfl
@@ -227,7 +233,7 @@ theorem Hsum_add_two (lam : (Fin 2 →₀ ℕ) → ℂ) (a s : ℕ) :
   have h : ∀ i ∈ range (s + 1),
       lam (ev (a + (i + 1)) (a + (s + 2) - (i + 1))) = lam (ev (a + 1 + i) (a + 1 + s - i)) := by
     intro i hi
-    have hi' : i ≤ s := by simpa [Nat.lt_succ_iff] using hi
+    have hi' : i ≤ s := by simpa using hi
     have e1 : a + (i + 1) = a + 1 + i := by omega
     have e2 : a + (s + 2) - (i + 1) = a + 1 + s - i := by omega
     rw [e1, e2]
@@ -246,7 +252,7 @@ theorem Λ_zS_pow_mul_hp (lam : (Fin 2 →₀ ℕ) → ℂ) (R c : ℂ) (a s : �
   rw [zS_pow, hp, Hsum, mul_sum, map_sum, mul_sum]
   apply sum_congr rfl
   intro i hi
-  have hi' : i ≤ s := by simpa [Nat.lt_succ_iff] using hi
+  have hi' : i ≤ s := by simpa using hi
   have : C c * (C (R⁻¹ ^ a) * (PX * PY) ^ a) * (PX ^ i * PY ^ (s - i)) =
       C (c * R⁻¹ ^ a) * (PX ^ (a + i) * PY ^ (a + s - i)) := by
     rw [mul_pow, C_mul, show a + s - i = a + (s - i) by omega, pow_add, pow_add]; ring
@@ -287,7 +293,7 @@ theorem Hsum_lamB_off (R : ℂ) (ra rb a s : ℕ) (h : 2 * a + s ≠ ra + rb) : 
   unfold Hsum
   apply sum_eq_zero
   intro i hi
-  have hi' : i ≤ s := by simpa [Nat.lt_succ_iff] using hi
+  have hi' : i ≤ s := by simpa using hi
   rw [lamB_ev, if_neg (by omega)]
 
 theorem Hsum_lamB_high (R : ℂ) (ra rb a s : ℕ) (h : ra ≤ a) : Hsum (lamB R ra rb) a s = 0 := by
@@ -433,7 +439,7 @@ theorem perWordB (n m : ℕ) (cell : ℤ → ℕ → ℂ)
     symm
     apply Finset.sum_bij_ne_zero (fun s _ _ => (s - t) / 2)
     · intro s hs hne
-      have hs' : s ≤ n := by simpa [Nat.lt_succ_iff] using hs
+      have hs' : s ≤ n := by simpa using hs
       have hW : W n s ≠ 0 := fun h => by simp [h] at hne
       have hJ : JδB P ra rb (m + (n - s) / 2) s ≠ 0 := fun h => by simp [h] at hne
       have hpar : (n + s) % 2 = 0 := by
@@ -442,7 +448,7 @@ theorem perWordB (n m : ℕ) (cell : ℤ → ℕ → ℂ)
         by_contra hno; exact hJ (JδB_off P ra rb _ _ hno)
       simp only [mem_Icc]; omega
     · intro s1 hs1 hne1 s2 hs2 hne2 heq
-      have hs1' : s1 ≤ n := by simpa [Nat.lt_succ_iff] using hs1
+      have hs1' : s1 ≤ n := by simpa using hs1
       have hs2' : s2 ≤ n := by simpa [Nat.lt_succ_iff] using hs2
       have hW1 : W n s1 ≠ 0 := fun h => by simp [h] at hne1
       have hW2 : W n s2 ≠ 0 := fun h => by simp [h] at hne2
@@ -458,11 +464,11 @@ theorem perWordB (n m : ℕ) (cell : ℤ → ℕ → ℂ)
         by_contra hno; exact hJ2 (JδB_off P ra rb _ _ hno)
       omega
     · intro i hi hne
-      have hi' : 1 ≤ i ∧ i ≤ ra := by simpa [mem_Icc] using hi
+      have hi' : 1 ≤ i ∧ i ≤ ra := by simpa using hi
       have hW : W n (t + 2 * i) ≠ 0 := fun h => by simp [h] at hne
       have hle : t + 2 * i ≤ n := by
         by_contra hlt'; exact hW (W_eq_zero_of_lt p W h0s hstep n _ (by omega))
-      refine ⟨t + 2 * i, by simpa [Nat.lt_succ_iff] using hle, ?_, by omega⟩
+      refine ⟨t + 2 * i, by simpa using hle, ?_, by omega⟩
       rw [JδB_on P ra rb (m + (n - (t + 2 * i)) / 2) (t + 2 * i) (by omega) (by omega)]
       have e1 : ra - (m + (n - (t + 2 * i)) / 2) = i := by omega
       rw [e1]
@@ -488,7 +494,7 @@ theorem perWordB (n m : ℕ) (cell : ℤ → ℕ → ℂ)
     symm
     apply sum_eq_zero
     intro s hs
-    have hs' : s ≤ n := by simpa [Nat.lt_succ_iff] using hs
+    have hs' : s ≤ n := by simpa using hs
     by_cases hpar : (n + s) % 2 = 1
     · rw [W_eq_zero_of_odd p W h0s hroot hstep n s hpar]; simp
     · rw [JδB_off P ra rb _ _ (by omega)]; simp

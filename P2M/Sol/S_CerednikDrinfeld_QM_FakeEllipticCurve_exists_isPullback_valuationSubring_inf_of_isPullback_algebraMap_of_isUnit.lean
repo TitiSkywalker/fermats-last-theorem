@@ -1,9 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_levelIff
-import Theorems.Thm_CerednikDrinfeld_QM_exists_intermediateField_abelianSchemePropertyBundle_isPullback_of_quaternionOrder_action_of_forall_isUnit_tensorProduct_padic
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_algebraMap_of_abelianSchemePropertyBundle_of_mem_maximalIdeal
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_levelIff
+public import Theorems.Thm_CerednikDrinfeld_QM_exists_intermediateField_abelianSchemePropertyBundle_isPullback_of_quaternionOrder_action_of_forall_isUnit_tensorProduct_padic
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_algebraMap_of_abelianSchemePropertyBundle_of_mem_maximalIdeal
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_valuationSubring_inf_of_isPullback_algebraMap_of_isUnit
 attribute [-instance] GoodReductionJacobian.RelativeGroupLaw.AlgPoints.instAddCommGroup GoodReductionJacobian.RelativeGroupLaw.AlgPoints.instDistribMulAction GoodReductionJacobian.RelativeGroupLaw.AlgPoints.instInhabited GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module
 attribute [-instance] TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst
@@ -211,14 +216,14 @@ theorem isFractionRing_toField (B : ValuationSubring (AlgebraicClosure ℚ))
       · refine ⟨⟨0, 1⟩, ?_⟩
         simp [hy0]
       have hyinv : ((y : AlgebraicClosure ℚ))⁻¹ ∈ B.toSubring ⊓ K'.toSubring :=
-        ⟨hy, by simpa using (y⁻¹).2⟩
+        ⟨hy, (y⁻¹).2⟩
       have hne : (⟨(y : AlgebraicClosure ℚ)⁻¹, hyinv⟩ : ↥(B.toSubring ⊓ K'.toSubring)) ≠ 0 := by
         intro h
         have := congrArg (fun z : ↥(B.toSubring ⊓ K'.toSubring) => (z : AlgebraicClosure ℚ)) h
         simp only [ZeroMemClass.coe_zero, inv_eq_zero] at this
         exact hy0 (Subtype.ext this)
       refine ⟨⟨1, ⟨⟨(y : AlgebraicClosure ℚ)⁻¹, hyinv⟩, mem_nonZeroDivisors_of_ne_zero hne⟩⟩, ?_⟩
-      simp only [map_one]
+      simp only
       rw [halg]
       apply Subtype.ext
       change (y : AlgebraicClosure ℚ) * (y : AlgebraicClosure ℚ)⁻¹ = 1
@@ -284,7 +289,7 @@ theorem exists_prime_natCast_mem_maximalIdeal (B : ValuationSubring (AlgebraicCl
   have hmI : m ∈ I := by
     change (Int.castRingHom ↥B m) ∈ IsLocalRing.maximalIdeal ↥B
     rw [ValuationSubring.valuation_lt_one_iff]
-    simpa using hvm
+    exact hvm
   have hI0 : I ≠ ⊥ := fun h => hm0 (by rw [h] at hmI; exact (Submodule.mem_bot ℤ).mp hmI)
 
   haveI : I.IsPrincipal := IsPrincipalIdealRing.principal I
@@ -299,7 +304,7 @@ theorem exists_prime_natCast_mem_maximalIdeal (B : ValuationSubring (AlgebraicCl
       rw [h']
       exact I.neg_mem hgI
   have : (Int.castRingHom ↥B ((g.natAbs : ℕ) : ℤ)) ∈ IsLocalRing.maximalIdeal ↥B := hpI
-  simpa using this
+  exact this
 
 theorem isDiscreteValuationRing_of_ringEquiv {R₁ R₂ : Type*} [CommRing R₁] [IsDomain R₁] [CommRing R₂] [IsDomain R₂]
     [IsDiscreteValuationRing R₁] (e : R₁ ≃+* R₂) : IsDiscreteValuationRing R₂ := by
@@ -326,7 +331,7 @@ theorem isDiscreteValuationRing_inf (B : ValuationSubring (AlgebraicClosure ℚ)
     have hp0 : ((p : ℕ) : AlgebraicClosure ℚ) ≠ 0 := by exact_mod_cast hp.ne_zero
 
     have hunit : IsUnit (((p : ℕ) : ↥B)) := by
-      refine ⟨⟨(p : ↥B), ⟨((p : AlgebraicClosure ℚ))⁻¹, by simpa using hmem⟩, ?_, ?_⟩, rfl⟩
+      refine ⟨⟨(p : ↥B), ⟨((p : AlgebraicClosure ℚ))⁻¹, hmem⟩, ?_, ?_⟩, rfl⟩
       · apply Subtype.ext
         change ((p : ℕ) : AlgebraicClosure ℚ) * ((p : ℕ) : AlgebraicClosure ℚ)⁻¹ = 1
         exact mul_inv_cancel₀ hp0
@@ -337,7 +342,7 @@ theorem isDiscreteValuationRing_inf (B : ValuationSubring (AlgebraicClosure ℚ)
 
   have hDVR : IsDiscreteValuationRing ↥O :=
     ValuationSubring.isDiscreteValuationRing_of_algebraMap_mem_of_finite (A := ℤ) (K := ℚ) (L := ↥K') O
-      (fun a => by rw [hO]; simpa using intCast_mem B a) hOtop
+      (fun a => by rw [hO]; exact intCast_mem B a) hOtop
 
   let e : ↥O ≃+* ↥(B.toSubring ⊓ K'.toSubring) :=
     { toFun := fun y => ⟨(y.1 : AlgebraicClosure ℚ), ⟨(hO y.1).mp y.2, y.1.2⟩⟩
@@ -360,11 +365,11 @@ theorem natCast_mem_maximalIdeal_inf (B : ValuationSubring (AlgebraicClosure ℚ
   · apply Subtype.ext
     have h := congrArg (fun z : ↥(B.toSubring ⊓ K'.toSubring) => (z : AlgebraicClosure ℚ)) u.mul_inv
     simp only [Subring.coe_mul, hu, OneMemClass.coe_one] at h
-    simpa using h
+    exact h
   · apply Subtype.ext
     have h := congrArg (fun z : ↥(B.toSubring ⊓ K'.toSubring) => (z : AlgebraicClosure ℚ)) u.inv_mul
     simp only [Subring.coe_mul, hu, OneMemClass.coe_one] at h
-    simpa using h
+    exact h
 
 theorem isUnit_natCast_inf (B : ValuationSubring (AlgebraicClosure ℚ))
     (K' : IntermediateField ℚ (AlgebraicClosure ℚ)) {n : ℕ} (hn : IsUnit ((n : ℤ) : ↥B)) :
@@ -374,9 +379,9 @@ theorem isUnit_natCast_inf (B : ValuationSubring (AlgebraicClosure ℚ))
 
   have hval : ((↑u⁻¹ : ↥B) : AlgebraicClosure ℚ) = ((n : ℕ) : AlgebraicClosure ℚ)⁻¹ := by
     have h := congrArg (fun z : ↥B => (z : AlgebraicClosure ℚ)) u.inv_mul
-    simp only [Subring.coe_mul, hu, OneMemClass.coe_one] at h
+    simp only [hu, OneMemClass.coe_one] at h
 
-    have h' : ((↑u⁻¹ : ↥B) : AlgebraicClosure ℚ) * ((n : ℕ) : AlgebraicClosure ℚ) = 1 := by simpa using h
+    have h' : ((↑u⁻¹ : ↥B) : AlgebraicClosure ℚ) * ((n : ℕ) : AlgebraicClosure ℚ) = 1 := h
     have hn0 : ((n : ℕ) : AlgebraicClosure ℚ) ≠ 0 := by
       intro h0; rw [h0, mul_zero] at h'; exact zero_ne_one h'
     exact (eq_inv_of_mul_eq_one_left h')
@@ -388,7 +393,7 @@ theorem isUnit_natCast_inf (B : ValuationSubring (AlgebraicClosure ℚ))
     intro h0
     have h := congrArg (fun z : ↥B => (z : AlgebraicClosure ℚ)) u.inv_mul
     simp only [Subring.coe_mul, hu, OneMemClass.coe_one] at h
-    have : ((↑u⁻¹ : ↥B) : AlgebraicClosure ℚ) * ((n : ℕ) : AlgebraicClosure ℚ) = 1 := by simpa using h
+    have : ((↑u⁻¹ : ↥B) : AlgebraicClosure ℚ) * ((n : ℕ) : AlgebraicClosure ℚ) = 1 := h
     rw [h0, mul_zero] at this
     exact zero_ne_one this
   refine ⟨⟨(n : ↥(B.toSubring ⊓ K'.toSubring)), ⟨((n : ℕ) : AlgebraicClosure ℚ)⁻¹, hmem⟩, ?_, ?_⟩, rfl⟩

@@ -1,15 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import Theorems.Thm_Rep_exists_shortExact_free_of_forall_isZero
-import Theorems.Thm_Rep_isZero_tateCohomology_free_tensor
-import Theorems.Thm_Rep_isZero_tateCohomology_of_retract
-import Theorems.Thm_Rep_exact_tateMap_tateDelta
-import Theorems.Thm_Rep_nonempty_res_free_iso_free
-import Theorems.Thm_Rep_shortExact_map_resFunctor
-import Theorems.Thm_Rep_nonempty_tateCohomology_iso_of_iso
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import Theorems.Thm_Rep_exists_shortExact_free_of_forall_isZero
+public import Theorems.Thm_Rep_isZero_tateCohomology_of_retract
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_isZero_tateCohomology_res_tensor_of_forall_isZero
 attribute [-simp] Representation.TateResCor.cosetDecomp_apply Rep.coe_tateHneg1Res_apply Representation.TateResCor.coe_tateHneg1Cores_apply Representation.TateResCor.tateH0Res_mk Rep.coe_tateHneg1Cores_apply Rep.tateH0Res_mk Representation.TateResCor.coe_cosetNormInvariants_apply Rep.tateH0Cores_mk Representation.TateResCor.coinvariantsCores_mk Representation.TateResCor.coinvariantsTransfer_mk Representation.TateResCor.tateH0Cores_mk Representation.TateResCor.coe_tateHneg1Res_apply
 
@@ -29,8 +29,7 @@ theorem solution {G : Type} [Group G] [Fintype G] (B : Rep ℤ G)
     CategoryTheory.Limits.IsZero ((Rep.res S.subtype (B ⊗ Rep.of ρ)).tateCohomology q) := by
   classical
   let M : Rep ℤ G := Rep.of ρ
-  have zelt : ∀ {N : ModuleCat.{0} ℤ}, CategoryTheory.Limits.IsZero N → ∀ x : N, x = 0 := fun hN x => by
-    simpa using congrArg (fun ψ => ψ.hom x) (hN.eq_of_src (𝟙 _) 0)
+  have zelt : ∀ {N : ModuleCat.{0} ℤ}, CategoryTheory.Limits.IsZero N → ∀ x : N, x = 0 := fun hN x => congrArg (fun ψ => ψ.hom x) (hN.eq_of_src (𝟙 _) 0)
 
   obtain ⟨α, β, P₁, i, r, hir, f, g, w, hX⟩ := Rep.exists_shortExact_free_of_forall_isZero B hB
 

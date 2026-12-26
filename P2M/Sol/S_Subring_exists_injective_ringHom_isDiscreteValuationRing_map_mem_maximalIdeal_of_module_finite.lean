@@ -1,5 +1,11 @@
-import Definitions.Def_NumberField_Completion_HenselianLocalRing
-import P2M.Util
+module
+public import Definitions.Def_NumberField_Completion_HenselianLocalRing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subring_exists_injective_ringHom_isDiscreteValuationRing_map_mem_maximalIdeal_of_module_finite
 
 set_option autoImplicit false

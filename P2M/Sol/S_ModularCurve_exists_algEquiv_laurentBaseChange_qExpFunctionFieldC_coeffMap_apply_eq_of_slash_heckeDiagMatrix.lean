@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
+public import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algEquiv_laurentBaseChange_qExpFunctionFieldC_coeffMap_apply_eq_of_slash_heckeDiagMatrix
 
 set_option autoImplicit false
@@ -106,7 +111,7 @@ theorem mul_mem_LForms {a b : ℤ} {f : MF N a} {g : MF N b} (hf : f ∈ LForms 
       obtain ⟨s', hs⟩ := hG
       exact mem_LForms_of_isIntegral (isIntegralQExp_mul hr hs)
     | zero =>
-      have : F.mul (0 : MF N b) = 0 := by ext τ; simp [ModularForm.coe_mul]
+      have : F.mul (0 : MF N b) = 0 := by ext τ; simp
       rw [this]; exact Submodule.zero_mem _
     | add G G' _ _ h1 h2 =>
       have : F.mul (G + G') = F.mul G + F.mul G' := by ext τ; simp [ModularForm.coe_mul, mul_add]
@@ -119,11 +124,11 @@ theorem mul_mem_LForms {a b : ℤ} {f : MF N a} {g : MF N b} (hf : f ∈ LForms 
     have : (0 : MF N a).mul g = 0 := by ext τ; simp [ModularForm.coe_mul]
     rw [this]; exact Submodule.zero_mem _
   | add F F' _ _ h1 h2 =>
-    have : (F + F').mul g = F.mul g + F'.mul g := by ext τ; simp [ModularForm.coe_mul, add_mul]
+    have : (F + F').mul g = F.mul g + F'.mul g := by ext τ; simp [add_mul]
     rw [this]; exact Submodule.add_mem _ (h1 hg) (h2 hg)
   | smul c F _ h1 =>
     have : (c • F).mul g = c • F.mul g := by
-      ext τ; simp [ModularForm.coe_mul, subfield_smul_eq, mul_assoc]
+      ext τ; simp [subfield_smul_eq, mul_assoc]
     rw [this]; exact Submodule.smul_mem _ _ (h1 hg)
 
 theorem exists_Q_eq_sum_of_mem_LForms {k : ℤ} {f : MF N k} (hf : f ∈ LForms Lc k) :
@@ -656,7 +661,7 @@ theorem coeffMap_injective : Function.Injective (coeffMap ι) := by
   intro x y h
   ext k
   have := congrArg (fun z : LaurentSeries ℂ => z.coeff k) h
-  exact ι.injective (by simpa using this)
+  exact ι.injective (this)
 
 theorem emb_injective : Function.Injective (emb ι K) :=
   (coeffMap_injective ι).comp Subtype.val_injective
@@ -802,7 +807,7 @@ def preimg : Subfield (LaurentSeries ℂ) :=
 
 theorem mem_preimg_iff {y : LaurentSeries ℂ} :
     y ∈ preimg ι K hW ↔ ∃ hy : y ∈ ratioField N (Lc ι), (phiHom hW ⟨y, hy⟩ : LaurentSeries ℂ) ∈ Simg ι K := by
-  simp only [preimg, Subfield.mem_map, Subfield.mem_comap]
+  simp only [preimg, Subfield.mem_comap]
   constructor
   · rintro ⟨⟨z, hz⟩, h, rfl⟩; exact ⟨hz, h⟩
   · rintro ⟨hy, h⟩; exact ⟨⟨y, hy⟩, h, rfl⟩

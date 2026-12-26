@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Theorems.Thm_AlgebraicGeometry_Smooth_exists_forall_isAffineOpen_exists_smooth_isPullback_of_surjective_of_forall_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Theorems.Thm_AlgebraicGeometry_Smooth_exists_forall_isAffineOpen_exists_smooth_isPullback_of_surjective_of_forall_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Smooth_exists_orderedAffineCover_forall_exists_smooth_isPullback_of_surjective_of_forall_isNilpotent
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ theorem solution
 
   have hcpt : IsCompact (Set.univ : Set X₀) := by
     have h := QuasiCompact.isCompact_preimage (f := f₀) (U := Set.univ) isOpen_univ isCompact_univ
-    simpa using h
+    exact h
 
   obtain ⟨t, ht⟩ := hcpt.elim_finite_subcover (fun x : X₀ => (U x : Set X₀)) (fun x => (U x).isOpen)
     (fun x _ => Set.mem_iUnion.mpr ⟨x, hxU x⟩)

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_MvFormalGroup_existsUnique_hom_apply_eq_adicEval_of_natural_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_MvFormalGroup_existsUnique_hom_apply_eq_adicEval_of_natural_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_existsUnique_hom_apply_eq_adicEval_of_natural_of_isNilpotent
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ theorem isAdicComplete_of_isNilpotent (J : Ideal C) (hJ : IsNilpotent J) : IsAdi
   haveI : IsHausdorff J C := ⟨fun x hx => by
     have := hx n
     rw [hn] at this
-    simpa [SModEq.zero] using this⟩
+    simpa using this⟩
   haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f n, fun m => by
     by_cases hm : m ≤ n
     · exact hf hm
@@ -86,7 +91,7 @@ theorem le_degree_of_not_mem_Iic [Fintype σ] [DecidableEq σ] (N : ℕ) (d : σ
   have : ∃ s, N < d s := by
     by_contra h
     push Not at h
-    exact hd fun s => by simpa using h s
+    exact hd fun s => h s
   obtain ⟨s, hs⟩ := this
   calc N ≤ d s := hs.le
     _ ≤ d.degree := by
@@ -109,7 +114,7 @@ theorem adicEval_mem [Finite σ] (J : Ideal C) (hJ : IsNilpotent J) {x : σ → 
   · obtain ⟨s, hs⟩ : ∃ s, d s ≠ 0 := by
       by_contra h
       push Not at h
-      exact hd (Finsupp.ext fun s => by simpa using h s)
+      exact hd (Finsupp.ext fun s => h s)
     refine Ideal.mul_mem_left _ _ ?_
     rw [Finsupp.prod]
     have hs' : s ∈ d.support := Finsupp.mem_support_iff.mpr hs

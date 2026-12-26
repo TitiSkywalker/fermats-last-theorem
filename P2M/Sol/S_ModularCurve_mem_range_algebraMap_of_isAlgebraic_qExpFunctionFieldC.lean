@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_LaurentSeries_exists_eq_C_of_isAlgebraic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Theorems.Thm_LaurentSeries_exists_eq_C_of_isAlgebraic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mem_range_algebraMap_of_isAlgebraic_qExpFunctionFieldC
 
 set_option autoImplicit false

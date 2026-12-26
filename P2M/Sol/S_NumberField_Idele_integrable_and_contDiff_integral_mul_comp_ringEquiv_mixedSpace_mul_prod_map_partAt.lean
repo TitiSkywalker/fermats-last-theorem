@@ -1,9 +1,14 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_NumberField_AdeleRing_isCompact_setOf_units_adeleArch_mem_and_apply_mem_inter_unitIdelesOutside
-import Theorems.Thm_MeasureTheory_contDiff_and_hasCompactSupport_integral_mul_comp_of_contDiff_of_hasCompactSupport
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Theorems.Thm_NumberField_AdeleRing_isCompact_setOf_units_adeleArch_mem_and_apply_mem_inter_unitIdelesOutside
+public import Theorems.Thm_MeasureTheory_contDiff_and_hasCompactSupport_integral_mul_comp_of_contDiff_of_hasCompactSupport
+public import Definitions.Def_NumberField_AdelicBox
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_integrable_and_contDiff_integral_mul_comp_ringEquiv_mixedSpace_mul_prod_map_partAt
 
 set_option autoImplicit false
@@ -17,7 +22,7 @@ open NumberField Topology Filter MeasureTheory
 theorem tsupport_eq_support {X : Type*} [TopologicalSpace X] {Φ : X → ℂ} (hlc : IsLocallyConstant Φ) :
     tsupport Φ = Function.support Φ := by
   rw [tsupport, closure_eq_iff_isClosed]
-  have : Function.support Φ = {x | Φ x = 0}ᶜ := by ext x; simp [Function.mem_support]
+  have : Function.support Φ = {x | Φ x = 0}ᶜ := by ext x; simp
   rw [this]
   exact (hlc.isOpen_fiber 0).isClosed_compl
 
@@ -216,5 +221,4 @@ theorem solution
           (G (x, InfiniteAdeleRing.ringEquiv_mixedSpace K ((zS : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1) *
             ∏ v ∈ S, Φf v (b v, (((zS : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) v))
         ∂(Measure.map (NumberField.Idele.partAt K S)
-          (ν.restrict (NumberField.AdeleRing.unitIdelesOutside (𝓞 K) K (↑S) : Set (AdeleRing (𝓞 K) K)ˣ))))  := by
-  exact R4X9.integrable_and_contDiff_fold K ν S ξ hξc G hG hGc Ca hCa hG0 Φf hΦf b
+          (ν.restrict (NumberField.AdeleRing.unitIdelesOutside (𝓞 K) K (↑S) : Set (AdeleRing (𝓞 K) K)ˣ))))  := R4X9.integrable_and_contDiff_fold K ν S ξ hξc G hG hGc Ca hCa hG0 Φf hΦf b

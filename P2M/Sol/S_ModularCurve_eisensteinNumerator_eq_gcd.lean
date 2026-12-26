@@ -1,8 +1,11 @@
-import Definitions.Def_ModularCurve_ModularUnit
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Nat.GCD.Basic
-import Mathlib.Tactic.Ring
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ModularUnit
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eisensteinNumerator_eq_gcd
 set_option autoImplicit false
 p2m_open "ModularCurve P2MW.S_ModularCurve_eisensteinNumerator_eq_gcd.ModularCurve"

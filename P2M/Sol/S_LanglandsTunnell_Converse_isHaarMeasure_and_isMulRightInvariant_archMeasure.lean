@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_isHaarMeasure_and_isMulRightInvariant_archMeasure
 
 set_option autoImplicit false
@@ -221,8 +227,7 @@ private def colMul (h : GL (Fin 2) ℝ) : (Fin 2 → Fin 2 → ℝ) →ₗ[ℝ] 
 
 private theorem colMul_entries (h g : GL (Fin 2) ℝ) : colMul h (entries g) = entries (h * g) := by
   funext i j
-  simp [colMul, transposeLin, rowMul, glTranspose, entries, Matrix.toLin'_apply, Matrix.mulVec, dotProduct,
-    Matrix.mul_apply]
+  simp [colMul, transposeLin, rowMul, glTranspose, entries, Matrix.toLin'_apply, Matrix.mulVec, Matrix.mul_apply]
 
 private theorem det_colMul (h : GL (Fin 2) ℝ) :
     LinearMap.det (colMul h) = (Matrix.GeneralLinearGroup.det h : ℝ) ^ 2 := by

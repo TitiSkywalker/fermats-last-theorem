@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Algebra_PointDerivations
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Algebra_PointDerivations
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_pointDerivations_natural_endo_eq_symm_map_tmul_of_apply_eq
 
 set_option autoImplicit false
@@ -44,9 +50,9 @@ theorem solution
     have hδ₀ : Φ k δ₀ = w ⊗ₜ (1 : k) := LinearEquiv.apply_symm_apply _ _
 
     have e1 : w ⊗ₜ[k] m = TensorProduct.map (LinearMap.id : W →ₗ[k] W) g (w ⊗ₜ (1 : k)) := by
-      simp [g, LinearMap.toSpanSingleton_apply]
+      simp [g]
     have e2 : (Φ M).symm (w ⊗ₜ[k] m) = Algebra.PointDerivations.map ev g δ₀ := by
       apply (Φ M).injective
       rw [LinearEquiv.apply_symm_apply, hΦnat k M g δ₀, hδ₀, e1]
     rw [e2, hηnat k M g δ₀, hΦnat k M g (η k δ₀), hηpin δ₀, hδ₀]
-    simp [g, LinearMap.toSpanSingleton_apply]
+    simp [g]

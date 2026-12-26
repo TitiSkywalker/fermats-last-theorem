@@ -1,15 +1,17 @@
-import Mathlib
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_NormPowChar
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Theorems.Thm_NumberField_TateGlobal_exists_meromorphicOn_eq_partialEulerProduct
-import Theorems.Thm_NumberField_TateGlobal_not_tendsto_partialEulerProduct_nhds_zero_of_isUnitaryChar
-import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
-import Theorems.Thm_NumberField_TateGlobal_ite_isUnramifiedCharAt_normPowChar_apply_uniformizerIdele_eq_absNorm_cpow_neg
-import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_NormPowChar
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Theorems.Thm_NumberField_TateGlobal_exists_meromorphicOn_eq_partialEulerProduct
+public import Theorems.Thm_NumberField_TateGlobal_not_tendsto_partialEulerProduct_nhds_zero_of_isUnitaryChar
+public import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_exists_analyticOnNhd_mul_partialEulerProduct_eq_one_of_isUnitaryChar_of_isIdeleClassChar
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero LanglandsTunnell.ArchPlace.complexTestFun_zero_apply LanglandsTunnell.ArchPlace.norm_anglePhase LanglandsTunnell.ArchPlace.realTestFun_zero_apply NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -47,7 +49,7 @@ theorem continuous_normPowChar (t : ℝ) :
   have hval : Continuous fun x : (AdeleRing (𝓞 K) K)ˣ => ((normPowChar K t x : ℂˣ) : ℂ) := by
     simp_rw [coe_normPowChar_apply]
     refine Continuous.cpow (continuous_ofReal.comp hc) continuous_const fun x => ?_
-    exact Or.inl (by simpa using ideleNorm_pos x)
+    exact Or.inl (ideleNorm_pos x)
   refine Units.continuous_iff.mpr ⟨hval, ?_⟩
   have : (fun x : (AdeleRing (𝓞 K) K)ˣ => ((normPowChar K t x)⁻¹ : ℂˣ).val) =
       fun x => (((normPowChar K t x : ℂˣ) : ℂ))⁻¹ := by
@@ -166,7 +168,7 @@ theorem main
     simp only [hq, Complex.norm_natCast]
     exact_mod_cast two_le_absNorm F x.1
   set a : {v : HeightOneSpectrum (𝓞 F) // v ∉ S} → ℂ := fun x => ((localChar χ x.1 (ϖ x.1) : ℂˣ) : ℂ) with ha
-  have ha1 : ∀ x, ‖a x‖ = 1 := fun x => by simp only [ha, localChar_apply]; exact hχu _
+  have ha1 : ∀ x, ‖a x‖ = 1 := fun x => by simp only [ha]; exact hχu _
   have ha1' : ∀ x, ‖a x‖ ≤ 1 := fun x => (ha1 x).le
 
   set fac : {v : HeightOneSpectrum (𝓞 F) // v ∉ S} → ℂ → ℂ := fun x w => (1 - a x * q x ^ (-w))⁻¹ with hfac
@@ -328,7 +330,7 @@ theorem main
           by_contra h; exact hx ((hmem_sram x).mpr h)
         simp only [hr, if_pos this]
       have hrmul : Multipliable r := multipliable_of_ne_finset_one hr1
-      have hσ' : 1 < ((σ : ℂ)).re := by simpa using hσ
+      have hσ' : 1 < ((σ : ℂ)).re := hσ
       have hEmulσ := hEmul (σ : ℂ) hσ'
       have hterm : ∀ x, fac x (γ σ) = (1 - c x * q x ^ (-(σ : ℂ)))⁻¹ * r x := by
         intro x
@@ -339,7 +341,7 @@ theorem main
         simp only [hZ]
         exact tprod_congr hterm
       rw [hZeq, hEmulσ.tprod_mul hrmul, tprod_eq_prod hr1]
-      simp only [hET, hR]
+      simp only [hR]
       congr 1
       refine Finset.prod_congr rfl fun x hx => ?_
       simp only [hr, if_neg ((hmem_sram x).mp hx)]

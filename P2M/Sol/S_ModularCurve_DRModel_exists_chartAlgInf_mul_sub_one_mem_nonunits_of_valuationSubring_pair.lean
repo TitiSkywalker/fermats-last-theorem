@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackage
-import Theorems.Thm_ModularCurve_forall_mem_chartAlgInf_jFull_exists_mul_mem_and_symm_of_coe_eq_qExpand
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Theorems.Thm_ModularCurve_forall_mem_chartAlgInf_jFull_exists_mul_mem_and_symm_of_coe_eq_qExpand
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModel_exists_chartAlgInf_mul_sub_one_mem_nonunits_of_valuationSubring_pair
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.jqNModC_one
@@ -10,6 +15,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 400000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped Polynomial
 
@@ -79,7 +85,7 @@ theorem ρ₀'_mul_pow (b : ↥(chartAlgFin ℤ F j)) (b' : ↥(chartAlgInf ℤ 
   have hmid : TwoChartIntegralModel.inclInf ℤ F j b' * TwoChartIntegralModel.inclFin ℤ F j (jChartFin ℤ F j) ^ n =
       TwoChartIntegralModel.inclFin ℤ F j b := by
     apply Subtype.ext
-    simp only [Subalgebra.coe_mul, Subalgebra.coe_pow, TwoChartIntegralModel.coe_chartIncl, coe_jChartFin]
+    simp only [Subalgebra.coe_mul, TwoChartIntegralModel.coe_chartIncl, coe_jChartFin]
     exact h.symm
   have := congrArg (ρ₀M p j 𝔭 e m hej) hmid
   rw [map_mul, map_pow, ρ₀M_inclFin, ρ₀M_inclFin, ρ₀_j p j 𝔭 e m hej, ← pow_mul] at this
@@ -198,7 +204,7 @@ theorem exists_coe_eq_mul_pow (b₀ : ↥(chartAlgFin ℤ ↥(modularFunctionFie
     IsLocalization.surj (Submonoid.powers (jInvChartInf ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p))) (TwoChartIntegralModel.inclFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p) b₀)
   refine ⟨b', k, ?_⟩
   have hb' := congrArg (fun x : ↥(chartAlgMid ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) => (x : ↥(modularFunctionFieldFull p))) hb
-  simp only [Subalgebra.coe_mul, TwoChartIntegralModel.coe_chartIncl] at hb'
+  simp only [TwoChartIntegralModel.coe_chartIncl] at hb'
 
   change (b₀ : ↥(modularFunctionFieldFull p)) * ((TwoChartIntegralModel.inclInf ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p) (jInvChartInf ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p) ^ k) : ↥(chartAlgMid ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p))) : ↥(modularFunctionFieldFull p)) =
     ((TwoChartIntegralModel.inclInf ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p) b' : ↥(chartAlgMid ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p))) : ↥(modularFunctionFieldFull p)) at hb'
@@ -269,7 +275,7 @@ theorem mul_sub_one_mem_nonunits_of_ρ_eq_Xinv
 
   have hρc : TensorAdapt.ρ₀ p (IgusaScheme.jFull p) 𝔭₁ e₁ c = 0 := by
     have h := congrArg (TensorAdapt.ρ₀M p (IgusaScheme.jFull p) 𝔭₁ e₁ p he₁j) hc
-    simp only [map_mul, map_sub, map_one, map_pow, TensorAdapt.ρ₀M_inclFin, ρ₀_jp p jp 𝔭₁ e₁ he₁jp] at h
+    simp only [map_mul, map_sub, map_one, TensorAdapt.ρ₀M_inclFin, ρ₀_jp p jp 𝔭₁ e₁ he₁jp] at h
     change ((ρ p 𝔭₁ e₁ he₁j b') * RatFunc.X - 1) * _ = _ at h
     rw [hb', inv_mul_cancel₀ hX, sub_self, zero_mul] at h
     exact h.symm
@@ -281,7 +287,7 @@ theorem mul_sub_one_mem_nonunits_of_ρ_eq_Xinv
 
   have hcF : ((b' : ↥(modularFunctionFieldFull p)) * (jp : ↥(modularFunctionFieldFull p)) - 1) * ((IgusaScheme.jFull p) : ↥(modularFunctionFieldFull p)) ^ n = (c : ↥(modularFunctionFieldFull p)) := by
     have h := congrArg (fun z : ↥(chartAlgMid ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) => (z : ↥(modularFunctionFieldFull p))) hc
-    simp only [Subalgebra.coe_mul, Subalgebra.coe_sub, Subalgebra.coe_one, map_pow, Subalgebra.coe_pow,
+    simp only [Subalgebra.coe_mul, Subalgebra.coe_sub, Subalgebra.coe_one, Subalgebra.coe_pow,
       TwoChartIntegralModel.coe_chartIncl, coe_jChartFin] at h
     exact h
   have hx : (b' : ↥(modularFunctionFieldFull p)) * (jp : ↥(modularFunctionFieldFull p)) - 1 = (c : ↥(modularFunctionFieldFull p)) * (((IgusaScheme.jFull p) : ↥(modularFunctionFieldFull p))⁻¹) ^ n := by

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_ModularCurve_JZeroHeightFormPositivity
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Definitions.Def_ModularCurve_JZeroHeightFormPositivity
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_heightForm_single
 
 set_option autoImplicit false
@@ -64,7 +70,7 @@ open Classical in
 theorem NF_singleton (v : α) (x t : α → ℝ) (bb : α × α → ℝ) (γ : ℝ) :
     NF {v} x t bb γ = 2 * γ * (x v ^ 2 * t v) := by
   unfold NF
-  simp [Finset.offDiag_singleton]
+  simp
 
 variable {F : Type} [Field F] [Algebra (AlgebraicClosure ℚ) F]
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WittVector_exists_valuationSubring_residueField_equiv_of_isAlgebraic
 
 set_option autoImplicit false
@@ -117,7 +123,7 @@ theorem main :
       rw [eval_map, show (((g₁.eval₂ f v : V)) : Ω) = V.subtype (g₁.eval₂ f v) from rfl,
         hom_eval₂ g₁ f V.subtype v, hcomp]
       rw [aeval_def] at hg₁v
-      simpa using hg₁v
+      exact hg₁v
 
     set q : k[X] := (g₁.map (residue (WittVector p k))).map (residueEquiv p k).symm.toRingHom with hq
     have hqi : q.coeff i ≠ 0 := by

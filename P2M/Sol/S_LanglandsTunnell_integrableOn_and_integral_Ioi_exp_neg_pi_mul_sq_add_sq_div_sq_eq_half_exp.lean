@@ -1,6 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.MeasureTheory.Function.JacobianOneDim
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_integrableOn_and_integral_Ioi_exp_neg_pi_mul_sq_add_sq_div_sq_eq_half_exp
 
 set_option autoImplicit false
@@ -30,10 +35,10 @@ theorem injOn_phi {ρ : ℝ} (hρ : 0 < ρ) : InjOn (phi ρ) (Ioi 0) := by
   unfold phi at hxy
   have h : (x - y) * (x * y + ρ) = 0 := by
     field_simp at hxy
-    nlinarith [hxy]
+    linarith [hxy]
   rcases mul_eq_zero.mp h with h | h
   · linarith
-  · nlinarith [mul_pos hx hy]
+  · linarith [mul_pos hx hy]
 
 theorem image_phi {ρ : ℝ} (hρ : 0 < ρ) : phi ρ '' Ioi 0 = univ := by
   refine eq_univ_of_forall fun t => ?_
@@ -48,9 +53,9 @@ theorem image_phi {ρ : ℝ} (hρ : 0 < ρ) : phi ρ '' Ioi 0 = univ := by
     rw [hw]; have := neg_abs_le t; linarith
   refine ⟨w, hw0, ?_⟩
   unfold phi
-  have hw2 : w ^ 2 - t * w - ρ = 0 := by rw [hw]; nlinarith [hr2]
+  have hw2 : w ^ 2 - t * w - ρ = 0 := by rw [hw]; linarith [hr2]
   field_simp
-  nlinarith [hw2, hw0]
+  linarith [hw2, hw0]
 
 theorem image_inv {ρ : ℝ} (hρ : 0 < ρ) : (fun u : ℝ => ρ * u⁻¹) '' Ioi 0 = Ioi 0 := by
   ext x
@@ -66,7 +71,7 @@ theorem injOn_inv {ρ : ℝ} (hρ : 0 < ρ) : InjOn (fun u : ℝ => ρ * u⁻¹)
   have hx' : x ≠ 0 := ne_of_gt hx
   have hy' : y ≠ 0 := ne_of_gt hy
   have := congrArg (fun z => ρ * z⁻¹) hxy
-  simp only [mul_inv, inv_inv] at this
+  simp only [inv_inv] at this
   field_simp at this
   linarith [this]
 
@@ -124,7 +129,7 @@ theorem integrableOn_G_and_integral {ρ : ℝ} (hρ : 0 < ρ) :
       have hw : 0 < w := hw
       have h1 : 0 ≤ ρ * (w ^ 2)⁻¹ * G ρ w := by have := G_pos ρ w; positivity
       rw [Real.norm_eq_abs, abs_of_nonneg h1]
-      nlinarith [G_pos ρ w]
+      linarith [G_pos ρ w]
 
   have hderiv2 : ∀ u ∈ Ioi (0 : ℝ), HasDerivWithinAt (fun u : ℝ => ρ * u⁻¹) (ρ * (-(u ^ 2)⁻¹)) (Ioi 0) u :=
     fun u hu => ((hasDerivAt_inv (ne_of_gt hu)).const_mul ρ).hasDerivWithinAt

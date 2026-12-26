@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
-import Theorems.Thm_Module_Finite_exists_trace_end_eq_sum_dual_apply_of_projective
-import Theorems.Thm_Module_sum_dual_apply_eq_natCast_of_rankAtStalk_eq
-import Theorems.Thm_IsBaseChange_exists_dual_comp_eq_algebraMap_and_sum_smul_eq
-import Theorems.Thm_AlgebraicGeometry_IsAffineHom_isPushout_map_appLE_appLE_map_of_isAffineOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
+public import Theorems.Thm_Module_Finite_exists_trace_end_eq_sum_dual_apply_of_projective
+public import Theorems.Thm_Module_sum_dual_apply_eq_natCast_of_rankAtStalk_eq
+public import Theorems.Thm_AlgebraicGeometry_IsAffineHom_isPushout_map_appLE_appLE_map_of_isAffineOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_affHom_pushforwardUnit_unit_retraction_of_finrank_eq_of_isUnit
 
 set_option autoImplicit false
@@ -121,7 +125,7 @@ theorem exists_dualFamily (U : V.affineOpens) :
     Module.Finite.exists_comp_eq_id_of_projective Γ(V, U.1) Γ(W, γ ⁻¹ᵁ U.1)
   refine ⟨n, fun i => f (Pi.basisFun Γ(V, U.1) (Fin n) i), fun i => (LinearMap.proj i).comp g,
     fun m => ?_⟩
-  have hm : f (g m) = m := by simpa using LinearMap.congr_fun hfg m
+  have hm : f (g m) = m := LinearMap.congr_fun hfg m
   have hsum := (Pi.basisFun Γ(V, U.1) (Fin n)).sum_repr (g m)
   simp only [Pi.basisFun_repr] at hsum
   conv_rhs => rw [← hm, ← hsum]

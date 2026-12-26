@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_eq_mul_self_sub
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_eq_mul_self_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_nonempty_algEquiv_matrix_of_ne_zero_of_not_isUnit
 
 set_option autoImplicit false

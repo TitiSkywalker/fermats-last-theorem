@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_mvPolynomial_eval_eq_of_continuousOn_orthogonal_of_finite_span_translates
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ theorem entry_abs_le_one (o : K n) (i j : Fin n) : |(o : Matrix (Fin n) (Fin n) 
 
   have hcol : ∑ a, (o : Matrix (Fin n) (Fin n) ℝ) a j * (o : Matrix (Fin n) (Fin n) ℝ) a j = 1 := by
     have := congrFun (congrFun h j) j
-    simpa [Matrix.mul_apply, Matrix.star_apply, Matrix.one_apply] using this
+    simpa [Matrix.mul_apply, Matrix.one_apply] using this
   have hle : (o : Matrix (Fin n) (Fin n) ℝ) i j * (o : Matrix (Fin n) (Fin n) ℝ) i j ≤ 1 := by
     rw [← hcol]
     exact Finset.single_le_sum (f := fun a => (o : Matrix (Fin n) (Fin n) ℝ) a j * (o : Matrix (Fin n) (Fin n) ℝ) a j)
@@ -125,7 +131,7 @@ variable {n : ℕ}
 
 theorem integrable_of_continuous (g : K n → ℂ) (hg : Continuous g) : Integrable g μK := by
   have := hg.continuousOn.integrableOn_compact (μ := μK) isCompact_univ
-  simpa [integrableOn_univ] using this
+  simpa using this
 
 noncomputable def conv (f φ : C(K n, ℂ)) (o₀ : K n) : ℂ := ∫ o, f (o₀ * o) * φ o ∂μK
 
@@ -143,11 +149,11 @@ theorem exists_mem_W_conv (f φ : C(K n, ℂ)) [Module.Finite ℂ (W f)] :
       rw [Submodule.coe_sum] at this
       simpa only [Submodule.coe_smul] using this
     have := congrArg (fun g : C(K n, ℂ) => g o₀) h1
-    simp only [ContinuousMap.coe_sum, Finset.sum_apply, ContinuousMap.coe_smul, Pi.smul_apply, smul_eq_mul] at this
+    simp only [ContinuousMap.coe_sum, Finset.sum_apply, ContinuousMap.coe_smul, smul_eq_mul] at this
     exact this
   refine ⟨∑ l, (∫ o, a l o * φ o ∂μK) • (b l : C(K n, ℂ)),
     Submodule.sum_mem _ (fun l _ => Submodule.smul_mem _ _ (b l).2), fun o₀ => ?_⟩
-  simp only [conv, ContinuousMap.coe_sum, Finset.sum_apply, ContinuousMap.coe_smul, Pi.smul_apply, smul_eq_mul]
+  simp only [ContinuousMap.coe_sum, Finset.sum_apply, ContinuousMap.coe_smul, Pi.smul_apply, smul_eq_mul]
   have hint : ∀ l, Integrable (fun o => a l o * φ o * (b l : C(K n, ℂ)) o₀) μK := fun l =>
     integrable_of_continuous _ (((ha l).mul φ.continuous).mul continuous_const)
   calc ∫ o, f (o₀ * o) * φ o ∂μK = ∫ o, ∑ l, a l o * φ o * (b l : C(K n, ℂ)) o₀ ∂μK := by
@@ -218,7 +224,7 @@ theorem sep (P : MvPolynomial (Fin n × Fin n) ℂ) :
     refine ⟨ι × Fin n, inferInstance, fun ka x => u ka.1 x * cE x (ka.2, ij.2),
       fun ka => v ka.1 * MvPolynomial.X (ka.2, ij.1), fun ka => (hu ka.1).mul (continuous_cE _), fun x o₀ => ?_⟩
     have hX : pev (p * MvPolynomial.X ij) (o₀⁻¹ * x) = pev p (o₀⁻¹ * x) * cE (o₀⁻¹ * x) ij := by
-      simp [pev, MvPolynomial.eval_X]
+      simp [pev]
     rw [hX, h, show ij = (ij.1, ij.2) from rfl, cE_inv_mul, Finset.sum_mul_sum, Fintype.sum_prod_type]
     refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun a _ => ?_
     simp only [pev, map_mul, MvPolynomial.eval_X]
@@ -252,7 +258,7 @@ variable {n : ℕ}
 
 theorem integrableR_of_continuous (g : K n → ℝ) (hg : Continuous g) : Integrable g μK := by
   have := hg.continuousOn.integrableOn_compact (μ := μK) isCompact_univ
-  simpa [integrableOn_univ] using this
+  simpa using this
 
 noncomputable def ofRealC (g : C(K n, ℝ)) : C(K n, ℂ) := ⟨fun o => (g o : ℂ), Complex.continuous_ofReal.comp g.continuous⟩
 
@@ -267,11 +273,11 @@ theorem exists_conv_sub_le (f : C(K n, ℂ)) (ε : ℝ) (hε : 0 < ε) :
   have hU : IsOpen Uset := isOpen_lt (continuous_norm.comp hD) continuous_const
   have h1U : (1 : K n) ∈ Uset := by
     show ‖D 1‖ < ε
-    have : D 1 = 0 := by ext o; simp [D, rt_apply]
+    have : D 1 = 0 := by ext o; simp [D]
     rw [this, norm_zero]; exact hε
   have hclose : ∀ o ∈ Uset, ∀ o₀, ‖f (o₀ * o) - f o₀‖ ≤ ε := fun o ho o₀ => by
     have := (D o).norm_coe_le_norm o₀
-    simp only [D, ContinuousMap.coe_sub, Pi.sub_apply, rt_apply] at this
+    simp only [D, Pi.sub_apply, rt_apply] at this
     exact this.trans (le_of_lt ho)
 
   obtain ⟨g, hg0, hg1, hg01⟩ := exists_continuous_zero_one_of_isClosed hU.isClosed_compl isClosed_singleton
@@ -343,7 +349,7 @@ theorem polyR_separatesPoints : (polyR (n := n)).SeparatesPoints := by
   have : ∃ ij : Fin n × Fin n, (x : Matrix (Fin n) (Fin n) ℝ) ij.1 ij.2 ≠ (y : Matrix (Fin n) (Fin n) ℝ) ij.1 ij.2 := by
     by_contra h
     push Not at h
-    exact hxy (Subtype.ext (Matrix.ext fun i j => by simpa using h (i, j)))
+    exact hxy (Subtype.ext (Matrix.ext fun i j => h (i, j)))
   obtain ⟨ij, hij⟩ := this
   refine ⟨coordR ij, ⟨coordR ij, ⟨MvPolynomial.X ij, MvPolynomial.aeval_X _ _⟩, rfl⟩, hij⟩
 
@@ -388,7 +394,7 @@ theorem eval₂_ofReal_cE (o : K n) (Pr : MvPolynomial (Fin n × Fin n) ℝ) :
     MvPolynomial.eval₂ (algebraMap ℝ ℂ) (cE o) Pr =
       ((MvPolynomial.eval (fun ij => (o : Matrix (Fin n) (Fin n) ℝ) ij.1 ij.2) Pr : ℝ) : ℂ) := by
   induction Pr using MvPolynomial.induction_on with
-  | C a => simp [MvPolynomial.eval₂_C]
+  | C a => simp
   | add p q hp hq => rw [MvPolynomial.eval₂_add, hp, hq, map_add, Complex.ofReal_add]
   | mul_X p ij hp =>
     rw [MvPolynomial.eval₂_mul, MvPolynomial.eval₂_X, hp, map_mul, MvPolynomial.eval_X, Complex.ofReal_mul]

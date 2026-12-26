@@ -1,10 +1,14 @@
-import Mathlib.RingTheory.Norm.Basic
-import Mathlib.RingTheory.Trace.Basic
-import Mathlib.RingTheory.Derivation.Basic
+module
+public import Mathlib.RingTheory.Norm.Basic
+public import Mathlib.RingTheory.Trace.Basic
+public import Mathlib.RingTheory.Derivation.Basic
 
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import P2M.Util
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_trace_inv_mul_derivation_eq_inv_norm_mul_derivation_norm
 
 namespace O3aJacobi
@@ -171,7 +175,7 @@ theorem trace_inv_mul_deriv_eq_inv_norm_mul_deriv_norm
     exact one_ne_zero this
   have hadj : M.det • leftMulMatrix b h⁻¹ = M.adjugate := by
     have := congrArg (· * leftMulMatrix b h⁻¹) (Matrix.adjugate_mul M)
-    simpa [Matrix.mul_assoc, hMinv, smul_mul_assoc] using this.symm
+    simpa [Matrix.mul_assoc, hMinv] using this.symm
 
   have htr : Matrix.trace (M.adjugate * N) = d M.det := by
     rw [hNdef, leftMulMatrix_deriv b d d' hd h, ← hMdef, ← hEdef]

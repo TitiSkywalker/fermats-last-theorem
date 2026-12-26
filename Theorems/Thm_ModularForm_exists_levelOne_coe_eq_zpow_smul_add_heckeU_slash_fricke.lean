@@ -1,7 +1,13 @@
-import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import P2M.Util
-import P2M.Sol.S_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
+module
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped ModularForm MatrixGroups
 

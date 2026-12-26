@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeOperator
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_coe_heckeBetaOneBar_norm_eq_prod_qTwist_of_finrankAlong_eq
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeOperator
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_coe_heckeBetaOneBar_norm_eq_prod_qTwist_of_finrankAlong_eq
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_exists_monic_map_eq_prod_X_sub_C_qTwist_chartAlgFin_x1_mul
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -49,13 +53,13 @@ theorem neg {f : Polynomial Λ} (hf : CoeffsIn T f) : CoeffsIn T (-f) := fun n =
 theorem sub {f g : Polynomial Λ} (hf : CoeffsIn T f) (hg : CoeffsIn T g) : CoeffsIn T (f - g) := by
   rw [sub_eq_add_neg]; exact hf.add hg.neg
 
-theorem one : CoeffsIn T (1 : Polynomial Λ) := by simpa using C_mem (T := T) T.one_mem
+theorem one : CoeffsIn T (1 : Polynomial Λ) := C_mem (T := T) T.one_mem
 
 theorem prod {ι : Type*} (s : Finset ι) (f : ι → Polynomial Λ) (h : ∀ i ∈ s, CoeffsIn T (f i)) :
     CoeffsIn T (∏ i ∈ s, f i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using (one : CoeffsIn T 1)
+  | empty => exact (one : CoeffsIn T 1)
   | insert a s ha ih =>
     rw [Finset.prod_insert ha]
     exact (h a (Finset.mem_insert_self a s)).mul (ih fun i hi => h i (Finset.mem_insert_of_mem hi))

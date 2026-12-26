@@ -1,23 +1,25 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_CuspForm_LatticeHeckeFamily
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_kerPoints_baseChange_surjective_and_fibre
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_kerPoints_mul_mem_and_comp_mem
-import Theorems.Thm_CuspForm_intLattice_free_and_finite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_CuspForm_LatticeHeckeFamily
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_kerPoints_baseChange_surjective_and_fibre
+public import Theorems.Thm_CuspForm_intLattice_free_and_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_exists_dualNumber_kernel_equiv_addMonoidHom_intLattice_baseChange_of_surjective_of_ker_eq_span
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField SheafOfModules.isIso_ihomModelToIhom
 attribute [-simp] AlgebraicGeometry.Scheme.TwoAffineOpenCover.HomOver.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.HomOver.mk.injEq AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_hom_app_coe AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_inv_app_coe AlgebraicGeometry.RelPicard.BaseChange.restrict_P AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_snd AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_fst PresheafOfModules.InternalHom.IsSheafAux.appAt_toPresheafHom SheafOfModules.ihomSectionsEquivFamily_unit AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_apply SheafOfModules.ihomEval_unit_app AlgebraicGeometry.Scheme.Modules.ihomEval_zero_right AlgebraicGeometry.Scheme.Modules.ihomEval_zero_left AlgebraicGeometry.Scheme.Modules.homOfFamily_app_apply SheafOfModules.unit_ihomSectionsEquivFamily AlgebraicGeometry.Scheme.Modules.familyOfHom_app AlgebraicGeometry.Scheme.Modules.restrictUnitIso_hom_app_apply AlgebraicGeometry.Scheme.Modules.restrictUnitIso_inv_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomOfFamily_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_symm_apply AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
@@ -43,7 +45,7 @@ theorem exists_lift (red : R →+* A) (hred : Function.Surjective red) (h : S �
   apply AddMonoidHom.toIntLinearMap_injective
   refine b.ext fun i => ?_
   simp only [AddMonoidHom.coe_toIntLinearMap, AddMonoidHom.coe_comp, Function.comp_apply,
-    LinearMap.toAddMonoidHom_coe, Module.Basis.constr_basis, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe]
+    LinearMap.toAddMonoidHom_coe, Module.Basis.constr_basis, AddMonoidHom.coe_coe]
   exact (hred (h (b i))).choose_spec
 
 theorem exists_eq_smul_of_forall_mem (π : R) (h : S →+ R) (hh : ∀ s, h s ∈ Ideal.span {π}) :
@@ -208,7 +210,7 @@ theorem solution
   have τ_nsmul : ∀ (n : ℕ) (z : KR), τ (nsmulR n z) = n • τ z := by
     intro n z
     induction n with
-    | zero => first | exact τ_one | simpa using τ_one | simpa +zetaDelta using τ_one
+    | zero => first | exact τ_one | exact τ_one | simpa +zetaDelta using τ_one
     | succ n ih =>
       show τ (mulR (nsmulR n z) z) = (n + 1) • τ z
       rw [τ_mul, ih, succ_nsmul]
@@ -217,7 +219,7 @@ theorem solution
   have hredp : ∀ m : ↥(CuspForm.intLattice N 2) →+ R, red.comp (p • m) = 0 := by
     intro m
     ext g
-    simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.smul_apply, AddMonoidHom.zero_apply]
+    simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.zero_apply]
     show algebraMap R A (p • m g) = 0
     rw [nsmul_eq_mul, map_mul, map_natCast]
     have hp : ((p : ℕ) : A) = 0 := by

@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
-import P2M.Util
-import P2M.Sol.S_ModularCurve_gramMatrixOf_diffChar_marked_apply
+module
+public import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
+public import P2M.Sol.S_ModularCurve_gramMatrixOf_diffChar_marked_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve Module
 namespace ModularCurve

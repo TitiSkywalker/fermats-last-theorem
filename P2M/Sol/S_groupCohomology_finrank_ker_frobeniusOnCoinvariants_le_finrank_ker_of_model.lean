@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateTwist
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateTwist
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finrank_ker_frobeniusOnCoinvariants_le_finrank_ker_of_model
 
 set_option autoImplicit false

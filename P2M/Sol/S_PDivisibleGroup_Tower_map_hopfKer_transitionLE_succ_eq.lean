@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Tower
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import Theorems.Thm_HopfAlgebra_map_hopfKer_eq_hopfKer_of_surjective_of_ker_eq_map_ker
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Tower
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
+public import Theorems.Thm_HopfAlgebra_map_hopfKer_eq_hopfKer_of_surjective_of_ker_eq_map_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_Tower_map_hopfKer_transitionLE_succ_eq
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra HopfAlgebra.IsHopfTower.refl
 attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.HopfTower.quotientMap_mk HopfAlgebra.IsHopfSubalgebra.ι₂_comulK HopfAlgebra.IsHopfTower.toBialgHom_apply HopfAlgebra.IsHopfTower.reprMap_right HopfAlgebra.IsHopfSubalgebra.counitK_apply HopfAlgebra.IsHopfSubalgebra.coe_antipodeK HopfAlgebra.HopfTower.galoisInv_tmul HopfAlgebra.HopfTower.galoisFwd_tmul HopfAlgebra.mem_augIdeal HopfAlgebra.IsHopfTower.reprMap_index HopfAlgebra.HopfTower.antipodeAlgHom_apply HopfAlgebra.IsHopfTower.reprMap_left HopfAlgebra.IsHopfSubalgebra.ι₂_tmul HopfAlgebra.HopfTower.θ₁_tmul HopfAlgebra.HopfTower.fwdB_apply HopfAlgebra.HopfTower.invQuot_mk HopfAlgebra.HopfTower.translateEquiv_apply HopfAlgebra.HopfTower.θ₂_tmul HopfAlgebra.IsHopfSubalgebra.ι₃_tmul
@@ -34,7 +39,7 @@ theorem map_hopfKer_comp_le :
   have hΔ : Coalgebra.comul (R := R) (t x) =
       Algebra.TensorProduct.map (t : A₂ →ₐ[R] A₁) (t : A₂ →ₐ[R] A₁) (Coalgebra.comul (R := R) x) := by
     have := congrArg (fun φ : A₂ →ₐ[R] A₁ ⊗[R] A₁ => φ x) (BialgHom.map_comp_comulAlgHom t)
-    simp only [AlgHom.comp_apply, Bialgebra.comulAlgHom_apply] at this
+    simp only [AlgHom.comp_apply] at this
     exact this.symm
   have hx' : Algebra.TensorProduct.map (AlgHom.id R A₂) ((π₁.comp t : A₂ →ₐc[R] C) : A₂ →ₐ[R] C)
       (Coalgebra.comul (R := R) x) = x ⊗ₜ[R] 1 := hx
@@ -53,10 +58,10 @@ theorem ker_eq_map_ker_comp (ht : Function.Surjective t) :
   apply le_antisymm
   · intro y hy
     obtain ⟨x, rfl⟩ := ht y
-    exact Ideal.mem_map_of_mem _ (by simpa [RingHom.mem_ker] using hy)
+    exact Ideal.mem_map_of_mem _ (by simpa using hy)
   · rw [Ideal.map_le_iff_le_comap]
     intro x hx
-    simpa [RingHom.mem_ker, Ideal.mem_comap] using hx
+    simpa [RingHom.mem_ker] using hx
 
 end Formal
 
@@ -131,7 +136,7 @@ theorem one_tmul_mem_hopfKer_bc {a : A} (ha : a ∈ hopfKer π) : (1 : k) ⊗ₜ
     | zero => rw [TensorProduct.tmul_zero, LinearEquiv.map_zero, map_zero, map_zero, LinearMap.map_zero]
     | tmul a₁ a₂ =>
         rw [Algebra.TensorProduct.map_tmul, hθ]
-        simp [bc]
+        simp
     | add x y hx hy => rw [TensorProduct.tmul_add, map_add, map_add, hx, hy, map_add, map_add]
   have hcomul : Coalgebra.comul (R := k) ((1 : k) ⊗ₜ[R] a) =
       TensorProduct.AlgebraTensorModule.tensorTensorTensorComm R k R k k k A A

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CellDissection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CellDissection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RadialRegion_exists_pow_pullback_laps
 
 set_option autoImplicit false
@@ -268,7 +274,7 @@ private theorem rootRadius_contDiffOn (r : ℝ → ℝ) (hper : Function.Periodi
         (Set.Icc ((2 * π * k + φs i.castSucc) / e) ((2 * π * k + φs i.succ) / e))
         (Set.Icc (2 * π * k + φs i.castSucc) (2 * π * k + φs i.succ)) := by
       intro ψ hψ
-      simp only [Set.mem_Icc] at hψ ⊢
+      simp only at hψ ⊢
       exact ⟨le_of_div_le heR hψ.1, div_le_of_le heR hψ.2⟩
     exact (hC2' i k).comp ((contDiff_const.mul contDiff_id).contDiffOn) hmaps2
   have hi : j.val % N < N := Nat.mod_lt _ hN
@@ -323,7 +329,7 @@ private theorem radialRegion_N_pos (R : RadialRegion) : 0 < R.N := by
   rcases Nat.eq_zero_or_pos R.N with h | h
   · exfalso
     have hlast : Fin.last R.N = (0 : Fin (R.N + 1)) :=
-      Fin.ext (by exact h)
+      Fin.ext (h)
     have h1 := R.hφN
     rw [hlast, R.hφ0] at h1
     linarith [Real.pi_pos]
@@ -425,7 +431,7 @@ theorem φs_lapIdx_succ (R : RadialRegion) (e : ℕ) (he : e ≠ 0) (j : Fin e) 
       rw [Nat.add_assoc, hkN, Nat.add_mod_right, Nat.mul_mod_left]
     have h00 : R.φs ⟨0, Nat.succ_pos R.N⟩ = 0 := R.hφ0
     have hks : k.succ = Fin.last R.N :=
-      Fin.ext (by exact hkN)
+      Fin.ext (hkN)
     refine (rootBreaks_eq R.N (radialRegion_N_pos R) R.φs e (lapIdx R e he j k).succ (j.val + 1)
       ⟨0, Nat.succ_pos R.N⟩ hdiv hmod).trans ?_
     rw [h00, hks, R.hφN]
@@ -742,5 +748,4 @@ theorem solution (R : RadialRegion) (hN : 2 ≤ R.N) (e : ℕ) (he : e ≠ 0) :
           (fun u : ℂ => R.q + u ^ e) '' R'.arcSet (lap j k) = R.arcSet k) ∧
         (∀ (j : Fin e) (k : Fin R.N), Set.InjOn (fun u : ℂ => R.q + u ^ e) (R'.arcSet (lap j k))) ∧
         (∀ k : Fin R.N, ∃ U : Fin e → Set ℂ, (∀ j, IsOpen (U j)) ∧
-          Pairwise (fun j j' => Disjoint (U j) (U j')) ∧ ∀ j, R'.arcSet (lap j k) ⊆ U j) := by
-  exact PowPullback.exists_pow_pullback_laps (R := R) (hN := hN) (e := e) (he := he)
+          Pairwise (fun j j' => Disjoint (U j) (U j')) ∧ ∀ j, R'.arcSet (lap j k) ⊆ U j) := PowPullback.exists_pow_pullback_laps (R := R) (hN := hN) (e := e) (he := he)

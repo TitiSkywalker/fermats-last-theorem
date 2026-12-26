@@ -1,14 +1,14 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_AutomorphicForm_existsUnique_mul_eq_mul_map_and_mulVec_eq_of_forall_ne_scalar_of_finrank_eq_two
-import Theorems.Thm_AutomorphicForm_exists_mul_map_eq_scalar_and_forall_isUnit_of_normString_eq_toTensorGL_centralScalar_of_forall_ne_scalar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Theorems.Thm_AutomorphicForm_existsUnique_mul_eq_mul_map_and_mulVec_eq_of_forall_ne_scalar_of_finrank_eq_two
+public import Theorems.Thm_AutomorphicForm_exists_mul_map_eq_scalar_and_forall_isUnit_of_normString_eq_toTensorGL_centralScalar_of_forall_ne_scalar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_linearIndependent_forall_mul_eq_mul_map_iff_mem_span_of_normString_eq_toTensorGL_centralScalar_of_forall_ne_scalar
 
 set_option autoImplicit false
@@ -68,7 +68,7 @@ theorem solution
   let φ : D₀ →ₗ[K] (Fin 2 → L) :=
     { toFun := fun X => (X : Matrix (Fin 2) (Fin 2) L).mulVec e₁
       map_add' := by intro X Y; simp [Matrix.add_mulVec]
-      map_smul' := by intro a X; simp [Matrix.smul_mulVec] }
+      map_smul' := by intro a X; simp }
   have hφ : Function.Bijective φ := by
     refine ⟨fun X Y hXY => ?_, fun w => ?_⟩
     · obtain ⟨Z, hZ, hZu⟩ := huniq ((X : Matrix (Fin 2) (Fin 2) L).mulVec e₁)
@@ -87,7 +87,7 @@ theorem solution
   · exact B.linearIndependent.map' D₀.subtype (Submodule.ker_subtype D₀)
   · have hspan : Submodule.span K (Set.range fun i => (B i : Matrix (Fin 2) (Fin 2) L)) = D₀ := by
       have : (Set.range fun i => (B i : Matrix (Fin 2) (Fin 2) L)) = D₀.subtype '' Set.range B := by
-        ext X; simp [Set.mem_image, Set.mem_range]
+        ext X; simp [Set.mem_range]
       rw [this, ← Submodule.map_span, B.span_eq, Submodule.map_top, Submodule.range_subtype]
     rw [hspan]
     exact (hmem X).symm

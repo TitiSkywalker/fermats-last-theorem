@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCechLaurentChart
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverSectional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechLaurentChart
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverSectional
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_laurentChart_isCompletionAlong_of_powerSeries
 
 universe u v
@@ -92,7 +98,7 @@ theorem solution {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}} (�
     constructor
     · intro ha
       obtain ⟨b, hb, c', hc', rfl⟩ := Submodule.mem_sup.mp ha
-      exact 𝔭.asIdeal.add_mem hb (hp' (by simp only [Ideal.mem_comap, Submodule.mem_bot] at hc'; exact hc'))
+      exact 𝔭.asIdeal.add_mem hb (hp' (by simp only [Ideal.mem_comap] at hc'; exact hc'))
     · exact fun ha => Submodule.mem_sup_left ha
 
   let ψ : Γ(X, 𝒱.U0) →+* LaurentSeries R := (HahnSeries.ofPowerSeries ℤ R).comp θ

@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_whittaker3_of_forall_upperUnipotent3_mul_eq
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ private theorem upperUnipotent3_mul (a b c x y z : A) :
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, upperUnipotent3_coe, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 end Unipotent
 
@@ -207,5 +213,4 @@ theorem solution
     (hΦ : ∀ (x y z : ℚ) (g : AdelicGL 3 (𝓞 ℚ) ℚ),
       Φ (upperUnipotent3 (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) x) (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) y)
         (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) z) * g) = Φ g) :
-    IsGL3PsiWhittakerFn ψ (whittaker3 (productionPinsOf ℚ D U gen (AdelicBox.adelicBox ℚ)) ψ Φ) := by
-  exact LanglandsTunnell.CubicInduction.GlobalWhittakerLaw.whittaker3_upperUnipotent3_mul D U gen hψ hΦ
+    IsGL3PsiWhittakerFn ψ (whittaker3 (productionPinsOf ℚ D U gen (AdelicBox.adelicBox ℚ)) ψ Φ) := LanglandsTunnell.CubicInduction.GlobalWhittakerLaw.whittaker3_upperUnipotent3_mul D U gen hψ hΦ

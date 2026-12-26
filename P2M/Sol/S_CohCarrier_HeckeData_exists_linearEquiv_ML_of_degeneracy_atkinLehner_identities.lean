@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_HeckeData
-import Theorems.Thm_CohCarrier_HeckeData_exists_linearEquiv_ML_prod_of_companion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_HeckeData
+public import Theorems.Thm_CohCarrier_HeckeData_exists_linearEquiv_ML_prod_of_companion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_HeckeData_exists_linearEquiv_ML_of_degeneracy_atkinLehner_identities
 attribute [-instance] IharaLemma.IdempotentSplitting.isScalarTower_base_cornerModule IharaLemma.IdempotentSplitting.isScalarTower_base_cornerRing IharaLemma.IdempotentSplitting.algebraBaseCornerRing IharaLemma.IdempotentSplitting.smulCornerModule IharaLemma.IdempotentSplitting.moduleCornerModule IharaLemma.IdempotentSplitting.isLocalRing_cornerRing IharaLemma.IdempotentSplitting.coeOutCornerRing IharaLemma.IdempotentSplitting.isMaximal_𝔪 IharaLemma.IdempotentSplitting.isScalarTower_cornerModule IharaLemma.IdempotentSplitting.isLocalization_cornerRing
 attribute [-simp] IharaLemma.IdempotentSplitting.cornerRingLinearEquiv_apply IharaLemma.IdempotentSplitting.cornerRingLinearEquiv_symm_apply IharaLemma.IdempotentSplitting.coe_cornerSmul IharaLemma.IdempotentSplitting.mk.injEq IharaLemma.IdempotentSplitting.mk.sizeOf_spec IharaLemma.IdempotentSplitting.coe_toCornerRing IharaLemma.toCorner_apply
@@ -111,7 +116,7 @@ theorem diag_comp_comm (T Dinv f : Module.End R M) (c : R) (hT : f * T = T * f)
   have hD' : ∀ v, f (Dinv v) = Dinv (f v) := fun v => congrArg (fun g : Module.End R M => g v) hD
   apply LinearMap.ext
   rintro ⟨x, y⟩
-  ext <;> simp [map_add, map_smul, map_neg, hT', hD']
+  ext <;> simp [map_smul, map_neg, hT', hD']
 
 end CompanionOp
 
@@ -160,7 +165,7 @@ theorem diag_comp'_comm (T Dinv f : Module.End R M) (c : R) (hT : f * T = T * f)
   have hD' : ∀ v, f (Dinv v) = Dinv (f v) := fun v => congrArg (fun g : Module.End R M => g v) hD
   apply LinearMap.ext
   rintro ⟨x, y⟩
-  ext <;> simp [map_sub, map_smul, hT', hD']
+  ext <;> simp [map_smul, hT', hD']
 
 end CompanionOp2
 
@@ -223,7 +228,7 @@ include hdV h₁ in
 
 theorem U_ι (v : V) : U♭ (ι v) = ι (T♭ v) - w (ι (Dvi v)) := by
   have := congrArg (fun f : V →ₗ[𝒪] W => f (Dvi v)) h₁
-  simp only [LinearMap.comp_apply, LinearMap.sub_apply, Module.End.mul_apply] at this
+  simp only [LinearMap.comp_apply, LinearMap.sub_apply] at this
   rw [show Dv (Dvi v) = v from congrArg (fun f : Module.End 𝒪 V => f v) (Dv_mul_inv DV σV d hdV)] at this
   rw [this]; abel
 
@@ -231,7 +236,7 @@ include h₂ h₄ in
 
 theorem U_w_ι (v : V) : U♭ (w (ι v)) = (q : 𝒪) • ι v := by
   have := congrArg (fun f : W →ₗ[𝒪] W => f (ι v)) h₄
-  simp only [LinearMap.comp_apply, LinearMap.add_apply, LinearMap.id_apply, Module.End.mul_apply] at this
+  simp only [LinearMap.comp_apply, LinearMap.add_apply, LinearMap.id_apply] at this
   rw [show j (ι v) = ((q : 𝒪) + 1) • v from congrArg (fun f : V →ₗ[𝒪] V => f v) h₂, map_smul,
     add_smul, one_smul, add_comm ((q : 𝒪) • ι v)] at this
   exact (add_left_cancel this).symm
@@ -240,7 +245,7 @@ include h₂ h₄ in
 
 theorem j_U_w (x : W) : j (U♭ (w x)) = (q : 𝒪) • j x := by
   have := congrArg (fun f : W →ₗ[𝒪] W => j (f x)) h₄
-  simp only [LinearMap.comp_apply, LinearMap.add_apply, LinearMap.id_apply, Module.End.mul_apply,
+  simp only [LinearMap.comp_apply, LinearMap.add_apply, Module.End.mul_apply,
     map_add] at this
   rw [show j (ι (j x)) = ((q : 𝒪) + 1) • j x from congrArg (fun f : V →ₗ[𝒪] V => f (j x)) h₂,
     add_smul, one_smul, add_comm ((q : 𝒪) • j x)] at this
@@ -256,7 +261,7 @@ include h₄ in
 
 theorem U_w_w (z : W) : U♭ (w (w z)) = ι (j (w z)) - w z := by
   have := congrArg (fun f : W →ₗ[𝒪] W => f (w z)) h₄
-  simp only [LinearMap.comp_apply, LinearMap.add_apply, LinearMap.id_apply, Module.End.mul_apply] at this
+  simp only [LinearMap.comp_apply, LinearMap.add_apply, LinearMap.id_apply] at this
   rw [this]; abel
 
 include h₅ in
@@ -808,7 +813,7 @@ theorem τP_smul_mkP' (x : P'♯) :
             (uHat DW σW * Ring.inverse (uHat DW σW))) := by ring
       _ = _ := by rw [Ring.mul_inverse_cancel _ hdd, Ring.mul_inverse_cancel _ hu, one_mul, mul_one]
   rw [← mul_smul, hlhs, uHat, dHat]
-  simp only [add_smul, mul_smul, algebraMap_smul_loc', X_smul_mkP', ofCar_toCar_P', IsScalarTower.algebraMap_smul,
+  simp only [add_smul, mul_smul, X_smul_mkP', ofCar_toCar_P', IsScalarTower.algebraMap_smul,
     mkP'_smul', mkP'_add', opU'_inr, opU'_inl]
   congr 1
   show diag Dv (comp' T♭ Dvi (q : 𝒪) (comp' T♭ Dvi (q : 𝒪) p)) + (q : 𝒪) • p = diag Dv (comp' T♭ Dvi (q : 𝒪) (diag T♭ p))
@@ -832,7 +837,7 @@ include hα hd hθ hαβ hne in
 
 theorem δ_smul_mkP (x : P♯) : δ DW σW q d • (LocalizedModule.mk x 1 : PL♯) = LocalizedModule.mk (detF♯ x) 1 := by
   rw [δ, algebraMap_q1_sq, mul_smul, sub_smul, mul_smul, mul_smul, dHat]
-  simp only [τP_smul_mkP.algebraMap_smul_loc, X_smul_mkP, opU_inl, IsScalarTower.algebraMap_smul,
+  simp only [X_smul_mkP, opU_inl, IsScalarTower.algebraMap_smul,
     τP_smul_mkP DV DW σV σW q d hdV α β hα hd hθ hαβ hne, ofCar_toCar_P, τP_smul_mkP.mkP_smul', mkP_sub',
     detF_apply]
   congr 2

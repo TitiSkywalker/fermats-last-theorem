@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_ChartSemicontinuity
-import P2M.Util
-import P2M.Sol.S_ModularCurve_PlaceSpecialization_ramificationIndexAlong_heckeAlphaBar_eq_one_and_eq_of_isChartAt_of_isStrictFst
+module
+public import Definitions.Def_ModularCurve_ChartSemicontinuity
+public import P2M.Sol.S_ModularCurve_PlaceSpecialization_ramificationIndexAlong_heckeAlphaBar_eq_one_and_eq_of_isChartAt_of_isStrictFst
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

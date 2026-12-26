@@ -1,32 +1,28 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_CharacterLatticePairings
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_eq_of_muBaseChange_residue_comp_eq
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_LevelData_exists_ringHom_comp_eq_algebraMap_and_sigmaA_eq_specMap
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_mul_eq_mul_of_one_eq_of_abelianSchemePropertyBundle
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_comp_mul_eq_mul_comp_of_genericFibre
-import Definitions.Def_JacJ1Iface
-import Theorems.Thm_AlgebraicGeometry_SplitTorus_exists_addEquiv_eq_specMap_mapDomain_comp_of_range_eq
-import Theorems.Thm_AlgebraicGeometry_SplitTorus_exists_schemeHomOverComp_eq_of_isClosedImmersion_torusStr_of_eq
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_addMonoidAlgebra_pi_int
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_baseChange_of_field
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_ModularCurve_CharacterLatticePairings
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_eq_of_muBaseChange_residue_comp_eq
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_LevelData_exists_ringHom_comp_eq_algebraMap_and_sigmaA_eq_specMap
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_mul_eq_mul_of_one_eq_of_abelianSchemePropertyBundle
+public import Theorems.Thm_AlgebraicGeometry_SplitTorus_exists_addEquiv_eq_specMap_mapDomain_comp_of_range_eq
+public import Theorems.Thm_AlgebraicGeometry_SplitTorus_exists_schemeHomOverComp_eq_of_isClosedImmersion_torusStr_of_eq
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_addMonoidAlgebra_pi_int
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_exists_baseChange_comp_fst_eq_and_torusFibre_comp_eq_mapDomain_of_iso_of_representsRelSubPic_of_abelianScheme
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra
 attribute [-simp] CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -333,7 +329,7 @@ theorem isFractionRing_baseRing : IsFractionRing (baseRing p) ℚ := by
     have hden0 : (⟨(z.den : ℚ), hden⟩ : baseRing p) ∈ nonZeroDivisors (baseRing p) := by
       rw [mem_nonZeroDivisors_iff_ne_zero]
       intro h
-      have h' : ((z.den : ℚ)) = 0 := by simpa using congrArg Subtype.val h
+      have h' : ((z.den : ℚ)) = 0 := congrArg Subtype.val h
       exact z.den_nz (by exact_mod_cast h')
     refine ⟨⟨⟨(z.num : ℚ), hnum⟩, ⟨⟨(z.den : ℚ), hden⟩, hden0⟩⟩, ?_⟩
     change z * (z.den : ℚ) = (z.num : ℚ)
@@ -349,7 +345,7 @@ theorem abelianBundle_genericFibre :
   · exact O.proper_generic
   · intro s
     have hs : (RelativeGroupLaw.baseChangeStr (ιQ p) O.g).base ⁻¹' {s} = Set.univ := by
-      ext z; simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_univ, iff_true]; exact Subsingleton.elim _ _
+      ext z; simp only [Set.mem_preimage, Set.mem_univ, iff_true]; exact Subsingleton.elim _ _
     rw [hs]
     let η : base p := (ιQ p).base (IsLocalRing.closedPoint ℚ)
     have hrange : Set.range (ιQ p).base = {η} := by
@@ -467,7 +463,7 @@ theorem sigmaA_eq : Λ.σA = Λ'.σA := by
   have hχχ' : χ = χ' := by
     ext x
     have := congrArg (fun f : CommRingCat.of (baseRing p) ⟶ CommRingCat.of (AlgebraicClosure ℚ) => f.hom x) (e1.trans e2.symm)
-    simpa using this
+    exact this
   rw [← hχ, ← hχ', hχχ']
 
 theorem sκ_eq : resPt A ≫ Λ.σA = resPt A ≫ Λ'.σA := by rw [sigmaA_eq p M H hpM A Λ Λ']
@@ -829,7 +825,7 @@ private theorem _root_.TR.lift_transport (m : ℕ) (hm : 0 < m) :
     obtain ⟨u, rfl⟩ := hbij.2 v
     refine ⟨TRL3.castPi _ m u, ?_⟩
     have := congrArg (fun f : (Fin O'.toricRank → ℤ) →+ (Fin O.toricRank → ZMod m) => f u) hsq
-    simpa using this
+    exact this
   haveI : NeZero m := ⟨hm.ne'⟩
   have hcard : Fintype.card (Fin O'.toricRank → ZMod m) = Fintype.card (Fin O.toricRank → ZMod m) := by
     rw [Fintype.card_fun, Fintype.card_fun, Fintype.card_fin, Fintype.card_fin, toricRank_eq p M H hpM A hA Λ O Λ' O']

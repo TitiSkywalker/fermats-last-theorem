@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_Deformations_TraceAlgebra
-import Definitions.Def_Deformations_ClosedSubalgebra
-import Definitions.Def_Deformations_MatrixRepresentation
-import Definitions.Def_Representation_AbsolutelyIrreducible
-import Theorems.Thm_Representation_span_range_eq_top_of_isAbsolutelyIrreducible_matrix
-import Theorems.Thm_Matrix_span_eq_top_of_map_span_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Deformations_TraceAlgebra
+public import Definitions.Def_Deformations_ClosedSubalgebra
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Definitions.Def_Representation_AbsolutelyIrreducible
+public import Theorems.Thm_Representation_span_range_eq_top_of_isAbsolutelyIrreducible_matrix
+public import Theorems.Thm_Matrix_span_eq_top_of_map_span_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_TraceAlgebra_descends
 
 universe u
@@ -416,7 +421,7 @@ lemma sum_mem_Mset {κ : Type*} (s : Finset κ) {f : κ → Matrix n n A.carrier
   classical
   induction s using Finset.induction_on with
   | empty =>
-    simpa using mem_Mset_iff.mpr ⟨0, fun a => zero_mem _, by simp⟩
+    exact mem_Mset_iff.mpr ⟨0, fun a => zero_mem _, by simp⟩
   | insert k s hk ih =>
     rw [Finset.sum_insert hk]
     exact add_mem_Mset (hf k (Finset.mem_insert_self k s))
@@ -453,7 +458,7 @@ lemma isCompact_Mset : IsCompact (Mset ρ' gg) := by
     have h1 : {c : ι → A.carrier | ∀ a, c a ∈ traceSubalgebra 𝓞 ρ'} =
         Set.pi Set.univ fun _ => (traceSubalgebra 𝓞 ρ' : Set A.carrier) := by
       ext c
-      simp [Set.mem_pi]
+      simp
     rw [h1]
     exact isCompact_univ_pi fun a => (isClosed_traceSubalgebra ρ').isCompact
   ·
@@ -664,8 +669,7 @@ lemma solve_system {V : Type*} [AddCommGroup V] [Module A.carrier V]
     (D Dinv : Matrix ι ι A.carrier) (hDinv : Dinv * D = 1) (v rhs : ι → V)
     (hsys : ∀ a, ∑ b, D a b • v b = rhs a) (c : ι) :
     v c = ∑ a, Dinv c a • rhs a := by
-  have h1 : ∑ a, Dinv c a • rhs a = ∑ a, Dinv c a • ∑ b, D a b • v b := by
-    exact Finset.sum_congr rfl fun a _ => by rw [hsys a]
+  have h1 : ∑ a, Dinv c a • rhs a = ∑ a, Dinv c a • ∑ b, D a b • v b := Finset.sum_congr rfl fun a _ => by rw [hsys a]
   rw [h1]
   have h2 : ∀ a, Dinv c a • ∑ b, D a b • v b = ∑ b, (Dinv c a * D a b) • v b := by
     intro a
@@ -682,7 +686,7 @@ lemma solve_system {V : Type*} [AddCommGroup V] [Module A.carrier V]
     intro b
     rw [Matrix.one_apply]
   rw [Finset.sum_congr rfl fun b _ => h4 b]
-  simp [Finset.sum_ite_eq]
+  simp
 
 variable (hρ' : ρ' ∈ (liftFunctor n G 𝓞 ρ₀).obj A)
 variable (hgg_li : LinearIndependent (ProartinianCat.residueField (𝓞 := 𝓞)).carrier
@@ -756,7 +760,7 @@ lemma exists_eq_sum_smul_w (i₀ : n) {ε : Matrix n n A.carrier} (hεmem : ε �
               ∑ i, if i = i' then Zbar i i₀ else 0 from
             Finset.sum_congr rfl fun i _ => by
               rw [Matrix.smul_apply, Matrix.single_apply, smul_eq_mul]
-              by_cases h : i = i' <;> simp [h]]
+              by_cases h : i = i' <;> simp]
           rw [Finset.sum_ite_eq' Finset.univ i' fun i => Zbar i i₀]
           simp
         · rw [show ∑ i, (Zbar i i₀ • Matrix.single i i₀
@@ -829,7 +833,7 @@ lemma exists_eq_sum_smul_w (i₀ : n) {ε : Matrix n n A.carrier} (hεmem : ε �
       rw [hDab a b, map_sub]
       have h4 : resMap A (uu a b) = 0 := resMap_eq_zero_iff.mpr (huum a b)
       rw [h4, sub_zero, Matrix.one_apply]
-      by_cases h : a = b <;> simp [h]
+      by_cases h : a = b <;> simp
     rw [h1, h2, Matrix.det_one]
     exact one_ne_zero
   have hDsubdet : IsUnit Dsub.det := by
@@ -856,7 +860,7 @@ lemma exists_eq_sum_smul_w (i₀ : n) {ε : Matrix n n A.carrier} (hεmem : ε �
       rw [hDab a b, sub_smul]
     rw [Finset.sum_congr rfl fun b _ => h1 b, Finset.sum_sub_distrib]
     have h3 : ∑ b, (if a = b then (1 : A.carrier) else 0) • v b = v a := by
-      simp [Finset.sum_ite_eq]
+      simp
     rw [h3, hveq a]
     abel
 

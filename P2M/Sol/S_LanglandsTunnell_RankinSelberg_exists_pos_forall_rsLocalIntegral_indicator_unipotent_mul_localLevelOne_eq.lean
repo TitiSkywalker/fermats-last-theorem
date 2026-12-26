@@ -1,14 +1,17 @@
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_HaarQuotient_lintegral_indicator_coe_mul_coe_withDensity_density_eq_div_and_lt_top
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Theorems.Thm_HaarQuotient_lintegral_indicator_coe_mul_coe_withDensity_density_eq_div_and_lt_top
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_pos_forall_rsLocalIntegral_indicator_unipotent_mul_localLevelOne_eq
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 set_option autoImplicit false
@@ -29,7 +32,7 @@ theorem coe_range_unipotentGL2Hom :
         {g : Gv | (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 1 1 = 1} ∩
         {g : Gv | (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 1 0 = 0} := by
   ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_inter_iff, Set.mem_setOf_eq]
+  simp only [MonoidHom.mem_range, Set.mem_inter_iff, Set.mem_setOf_eq]
   constructor
   · rintro ⟨x, rfl⟩
     refine ⟨⟨?_, ?_⟩, ?_⟩ <;> simp [unipotentGL2Hom, unipotentGL2]
@@ -37,7 +40,7 @@ theorem coe_range_unipotentGL2Hom :
     refine ⟨Multiplicative.ofAdd ((g : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 0 1), ?_⟩
     apply Units.ext
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2Hom, unipotentGL2, h00, h11, h10]
+    fin_cases i <;> fin_cases j <;> simp [unipotentGL2Hom, h00, h11, h10]
 
 theorem isClosed_range_unipotentGL2Hom :
     IsClosed ((unipotentGL2Hom (R := v.adicCompletion ℚ)).range : Set Gv) := by
@@ -104,7 +107,7 @@ theorem det_unipotent_eq_one {n : Gv} (hn : n ∈ (unipotentGL2Hom (R := v.adicC
   obtain ⟨x, rfl⟩ := hn
   apply Units.ext
   rw [Matrix.GeneralLinearGroup.val_det_apply, Units.val_one]
-  simp [unipotentGL2Hom, unipotentGL2, Matrix.det_fin_two]
+  simp [unipotentGL2Hom, unipotentGL2]
 
 theorem modulus_det_eq_one {g : Gv}
     (hg : g ∈ {x : Gv | ∃ n ∈ (unipotentGL2Hom (R := v.adicCompletion ℚ)).range,
@@ -177,7 +180,7 @@ theorem solution
         ((AdelicDock.localLevelOne (𝓞 ℚ) ℚ v ⊤ : Subgroup (GL (Fin 2) (v.adicCompletion ℚ))) :
           Set (GL (Fin 2) (v.adicCompletion ℚ))) := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_mul, SetLike.mem_coe]
+    simp only [Set.mem_setOf_eq, SetLike.mem_coe]
     constructor
     · rintro ⟨n, hn, k, hk, rfl⟩; exact ⟨n, hn, k, hk, rfl⟩
     · rintro ⟨n, hn, k, hk, rfl⟩; exact ⟨n, hn, k, hk, rfl⟩

@@ -1,12 +1,17 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import Theorems.Thm_CongruenceSubgroup_index_gamma1_mul_eq_of_prime_of_not_dvd
-import Theorems.Thm_CongruenceSubgroup_two_mul_index_gamma1_sup_zpowers_neg_one
-import Theorems.Thm_DoubleCoset_natCard_quotient_eq_natCard_quotient_map_of_surjective
-import Theorems.Thm_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_eq_two_mul_of_five_le
-import Theorems.Thm_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_mul_of_coprime
-import Theorems.Thm_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_of_prime
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import Theorems.Thm_CongruenceSubgroup_index_gamma1_mul_eq_of_prime_of_not_dvd
+public import Theorems.Thm_CongruenceSubgroup_two_mul_index_gamma1_sup_zpowers_neg_one
+public import Theorems.Thm_DoubleCoset_natCard_quotient_eq_natCard_quotient_map_of_surjective
+public import Theorems.Thm_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_eq_two_mul_of_five_le
+public import Theorems.Thm_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_mul_of_coprime
+public import Theorems.Thm_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_index_gamma1_mul_and_natCard_doubleCoset_gamma1_mul_of_prime_of_not_dvd
 
 set_option autoImplicit false
@@ -21,13 +26,13 @@ theorem CongruenceSubgroup.ker_map_le_gamma1 (N : ℕ) [NeZero N] :
   intro g hg
   rw [MonoidHom.mem_ker] at hg
   have h := fun i j => congrArg (fun A : SL(2, ZMod N) => (A : Matrix (Fin 2) (Fin 2) (ZMod N)) i j) hg
-  simp only [Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply,
+  simp only [RingHom.mapMatrix_apply, Matrix.map_apply,
     Matrix.SpecialLinearGroup.coe_one, eq_intCast] at h
   rw [CongruenceSubgroup.Gamma1_mem]
   refine ⟨?_, ?_, ?_⟩
-  · simpa using h 0 0
-  · simpa using h 1 1
-  · simpa using h 1 0
+  · exact h 0 0
+  · exact h 1 1
+  · exact h 1 0
 
 theorem solution
     (M : ℕ) [NeZero M] (hM : 5 ≤ M) (p : ℕ) [Fact p.Prime] (hpM : ¬ p ∣ M) :

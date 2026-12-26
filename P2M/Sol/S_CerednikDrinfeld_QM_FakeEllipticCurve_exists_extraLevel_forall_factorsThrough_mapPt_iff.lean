@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_forall_factorsThrough_mapPt_iff
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ theorem mapPt_mapPt {A A' A'' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} 
     {f'' : A'' ⟶ Spec (CommRingCat.of R)} (φ : A ⟶ A') (hφ : φ ≫ f' = f) (ψ : A' ⟶ A'') (hψ : ψ ≫ f'' = f')
     {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) :
     mapPt ψ hψ (mapPt φ hφ P) = mapPt (φ ≫ ψ) (by rw [Category.assoc, hψ, hφ]) P := by
-  apply Subtype.ext; simp [mapPt, Category.assoc]
+  apply Subtype.ext; simp [mapPt]
 
 theorem mapPt_congr {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
     {φ φ' : A ⟶ A'} (h : φ = φ') (hφ : φ ≫ f' = f) (hφ' : φ' ≫ f' = f)
@@ -92,10 +98,10 @@ theorem solution
   have heinv : e.inv ≫ E'.f = E.f := by rw [← he, Iso.inv_hom_id_assoc]
   have e_inv_e : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (Q : SchemeHomOver t E.f),
       mapPt e.hom he (mapPt e.inv heinv Q) = Q := by
-    intro T t Q; apply Subtype.ext; simp [mapPt]
+    intro T t Q; apply Subtype.ext; simp
   have e_e_inv : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t E'.f),
       mapPt e.inv heinv (mapPt e.hom he P) = P := by
-    intro T t P; apply Subtype.ext; simp [mapPt]
+    intro T t P; apply Subtype.ext; simp
   have e_one : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)), mapPt e.hom he (E'.L.one t) = E.L.one t :=
     fun t => GLUEaux.map_one_of_hom E'.L E.L e.hom he hmul t
   have einv_hom : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (Q R : SchemeHomOver t E.f),

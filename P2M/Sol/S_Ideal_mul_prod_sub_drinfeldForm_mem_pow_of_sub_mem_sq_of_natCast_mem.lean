@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_mul_prod_sub_drinfeldForm_mem_pow_of_sub_mem_sq_of_natCast_mem
 
 set_option autoImplicit false
@@ -95,8 +101,8 @@ lemma prod_X_add_C_mul :
 lemma prod_add_mul_eq {B : Type*} [CommRing B] (ψ : ZMod q →+* B) (a b : B) :
     ∏ c : ZMod q, (a + ψ c * b) = a ^ q - b ^ (q - 1) * a := by
   have h := congrArg (eval₂RingHom (eval₂RingHom ψ b) a) (prod_X_add_C_mul q)
-  simp only [map_prod, map_add, map_sub, map_mul, map_pow] at h
-  simpa [Polynomial.coe_eval₂RingHom, eval₂_X, eval₂_C] using h
+  simp only [map_prod, map_sub, map_mul, map_pow] at h
+  simpa [eval₂_X, eval₂_C] using h
 
 end Universal
 
@@ -188,7 +194,7 @@ theorem mul_prod_sub_drinfeldForm_mem_pow
       rw [← hdeg, pow_add]; exact Ideal.mul_mem_mul (Ideal.pow_mem_pow hx₀ _) (Ideal.pow_mem_pow hx₁ _)
     have : ((q : ℕ) : R) * (Int.castRingHom R k) * (x₀ ^ m 0 * x₁ ^ m 1) ∈ 𝔪 ^ (q + 2) := by
       rw [pow_succ']; exact Ideal.mul_mem_mul (𝔪.mul_mem_right _ hqm) hmon
-    simpa [mul_assoc] using this
+    simpa using this
   have hsplit : x₀ * (∏ c : ZMod q, P c) - (x₀ * x₁ ^ q - x₀ ^ q * x₁) =
       x₀ * ((∏ c : ZMod q, P c) - ∏ c : ZMod q, (x₁ + ((c.val : ℕ) : R) * x₀)) +
         (x₀ * ∏ c : ZMod q, (x₁ + ((c.val : ℕ) : R) * x₀) - (x₀ * x₁ ^ q - x₀ ^ q * x₁)) := by ring

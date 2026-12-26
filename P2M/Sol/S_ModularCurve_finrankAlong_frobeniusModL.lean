@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FrobeniusModL
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FrobeniusModL
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finrankAlong_frobeniusModL
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -98,7 +103,7 @@ theorem relfinrank_map_top_eq {p : ℕ} [hp : Fact p.Prime] [CharP F p] (φ : F 
     · refine X_pow_sub_C_irreducible_of_prime hp' fun b hb => ?_
       have hb' : ((b : F)) ^ p = x ^ p := by
         have := congrArg (algebraMap L' F) hb
-        simpa using this
+        exact this
       have hbx : (b : F) = x := frobenius_inj F p (by rw [frobenius_def, frobenius_def, hb'])
       have hmem : x ∈ L' := hbx ▸ b.2
       exact not_mem_adjoin_pow hx hp'.two_le hmem
@@ -253,7 +258,7 @@ theorem isIntegral_jGenD (d : ℕ) [NeZero d] (hd : d ∣ N) : IsIntegral K⟮jG
   have hcomp : ((algebraMap (modularFunctionFieldFullC K N) (LaurentSeries K)).comp
       ((algebraMap K⟮jGen K N⟯ (modularFunctionFieldFullC K N)).comp e)) = evalAtJC K := by
     refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-    simp [e, evalAtJC]
+    simp [e]
   rw [hcomp]
   exact modularPolynomial_eval₂_eq_zero data K
 

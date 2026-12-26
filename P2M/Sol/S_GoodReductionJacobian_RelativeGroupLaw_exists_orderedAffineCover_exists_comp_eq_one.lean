@@ -1,6 +1,12 @@
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import P2M.Util
+module
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_orderedAffineCover_exists_comp_eq_one
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem solution
 
   let 𝒱 : A.OpenCover := A.affineCover.finiteSubcover
   haveI hXaff : ∀ j : 𝒱.I₀, IsAffine (𝒱.X j) := fun j => by
-    dsimp [𝒱, Scheme.OpenCover.finiteSubcover]
+    dsimp [𝒱]
     infer_instance
   let ε : 𝒱.I₀ ≃ Fin (Fintype.card 𝒱.I₀) := Fintype.equivFin _
   let 𝒰 : A.OrderedAffineCover :=

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
 
 set_option autoImplicit false
@@ -95,7 +101,7 @@ theorem main {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrde
     obtain ⟨z0, hz0⟩ := hcoeffZ 0
     obtain ⟨z1, hz1⟩ := hcoeffZ 1
     have hg0 : g.coeff 0 = n := by rw [hg]; simp
-    have hg1 : g.coeff 1 = -t := by rw [hg]; simp [coeff_X_pow, coeff_C_mul, coeff_X]
+    have hg1 : g.coeff 1 = -t := by rw [hg]; simp [coeff_X_pow, coeff_X]
     refine ⟨⟨z0, ?_⟩, ⟨-z1, ?_⟩⟩
     · rw [hz0, hμg', hg0]
     · push_cast; rw [hz1, hμg', hg1, neg_neg]

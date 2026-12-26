@@ -1,17 +1,20 @@
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_Subalgebra_algebraMap_norm_eq_and_residue_norm_eq_mul
-import Theorems.Thm_ModularCurve_qExpFrobeniusInputsModL_and_finrankAlong_of_transcendental
-import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_of_isAlgClosed
-import Theorems.Thm_ModularCurve_finrankAlong_eq_add_one_of_coe_eq_xHFunctionFieldBar
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_exists_residue_alpha_eq
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_mapDomain_sp_eq_ord_residue_alpha_full
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_exists_finset_isIntegral_span_residue_surjective
-import Theorems.Thm_ModularCurve_ord_qExpFrobeniusPlaceModL_eq_ord_of_qExpFrobeniusModL_eq_pow
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Theorems.Thm_Subalgebra_algebraMap_norm_eq_and_residue_norm_eq_mul
+public import Theorems.Thm_ModularCurve_qExpFrobeniusInputsModL_and_finrankAlong_of_transcendental
+public import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_finrankAlong_eq_add_one_of_coe_eq_xHFunctionFieldBar
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_exists_residue_alpha_eq
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_mapDomain_sp_eq_ord_residue_alpha_full
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_exists_finset_isIntegral_span_residue_surjective
+public import Theorems.Thm_ModularCurve_ord_qExpFrobeniusPlaceModL_eq_ord_of_qExpFrobeniusModL_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_mapDomain_sp_eq_ord_and_ord_frob_eq_add_of_norm_of_prolongationDatum
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.PhiGen.instNeZeroPhiGenCosetA GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.ProjectiveLine.map_mk ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.baseAut_x1ArithFrobC_apply ModularCurve.coe_qExpCoeffRingAut_apply ModularCurve.qExpCoeffSemilinearAutHom_apply ModularCurve.baseAut_x1x0ArithFrobC_apply ModularCurve.baseAut_qExpArithFrobC_apply ModularCurve.baseAut_qExpCoeffSemilinearAut ModularCurve.toRingAut_qExpCoeffSemilinearAut ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom
@@ -281,17 +284,17 @@ theorem mem₂_of_unit (R₁ R₂ : RegularProlongation A F Fb) (α : K →ₐ[L
       rw [this, map_zero]
     have hinv₂ : (α v)⁻¹ ∈ R₂.integers := (R₂.integers.mem_or_inv_mem (α v)).resolve_left h₂
     obtain ⟨b, hb⟩ := isUnit_iff_exists_inv.mp (R₁.isUnit_of_residue_ne_zero hr₁)
-    have hb' : (b : F) = (α v)⁻¹ := eq_inv_of_mul_eq_one_right (by simpa using congrArg Subtype.val hb)
+    have hb' : (b : F) = (α v)⁻¹ := eq_inv_of_mul_eq_one_right (congrArg Subtype.val hb)
     have hinv₁ : (α v)⁻¹ ∈ R₁.integers := hb' ▸ b.2
     have k₁ : α v⁻¹ ∈ R₁.integers := by rw [map_inv₀]; exact hinv₁
     have k₂ : α v⁻¹ ∈ R₂.integers := by rw [map_inv₀]; exact hinv₂
     have hr₁' : R₁.residue ⟨α v⁻¹, k₁⟩ ≠ 0 := by
       apply R₁.residue_ne_zero_of_isUnit
       refine IsUnit.of_mul_eq_one ⟨α v, h₁⟩ (Subtype.ext ?_)
-      simp [map_inv₀, inv_mul_cancel₀ hv0]
+      simp [inv_mul_cancel₀ hv0]
     have hr₂' : R₂.residue ⟨α v⁻¹, k₂⟩ ≠ 0 := by rw [hres v⁻¹ k₁ k₂]; exact fun h => hr₁' (hφ0 _ h)
     obtain ⟨b₂, hb₂⟩ := isUnit_iff_exists_inv.mp (R₂.isUnit_of_residue_ne_zero hr₂')
-    have hb₂' : (b₂ : F) = (α v⁻¹)⁻¹ := eq_inv_of_mul_eq_one_right (by simpa using congrArg Subtype.val hb₂)
+    have hb₂' : (b₂ : F) = (α v⁻¹)⁻¹ := eq_inv_of_mul_eq_one_right (congrArg Subtype.val hb₂)
     apply h₂
     have : (α v⁻¹)⁻¹ = α v := by rw [map_inv₀, inv_inv]
     rw [← this, ← hb₂']
@@ -353,7 +356,7 @@ theorem residue_alpha_eq_zero_of_mem_maximalIdeal (R₁ : RegularProlongation A 
     intro h0; apply hne
     have : (⟨α (v : K), v.2⟩ : ↥R₁.integers) = 0 := Subtype.ext (by simp [h0])
     rw [this, map_zero]
-  have hb' : (b : F) = (α (v : K))⁻¹ := eq_inv_of_mul_eq_one_right (by simpa using congrArg Subtype.val hb)
+  have hb' : (b : F) = (α (v : K))⁻¹ := eq_inv_of_mul_eq_one_right (congrArg Subtype.val hb)
   have hinv : (v : K)⁻¹ ∈ R₁.integers.comap α.toRingHom := by
     change α (v : K)⁻¹ ∈ R₁.integers
     rw [map_inv₀, ← hb']; exact b.2

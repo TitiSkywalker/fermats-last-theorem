@@ -1,24 +1,27 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_Idele_secondCountableTopology_and_semiLocalUnits_and_archUnits_and_integralUnits_and_surjective_and_isCompact_box
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_apply_one_zero_eq_zero
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_NumberField_Idele_secondCountableTopology_and_semiLocalUnits_and_archUnits_and_integralUnits_and_surjective_and_isCompact_box
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_apply_one_zero_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isFundamentalDomain_image_and_forall_setLIntegral_torusShell_eq_mul_setLIntegral_prod
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply UnramifiedWhittaker.ProductMeasureData.mk.injEq UnramifiedWhittaker.ProductMeasureData.mk.sizeOf_spec
@@ -62,7 +65,7 @@ theorem Ψ_val (z : (AdeleRing (𝓞 L) L)ˣ) (a : (AdeleRing (𝓞 K) K)ˣ) :
   rw [Ψ_apply, Matrix.GeneralLinearGroup.coe_mul, NumberField.AdelicVolume.centralScalar_val]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe_apply, Matrix.diagonal]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe_apply]
 
 theorem Ψ_injective (hθi : Function.Injective θ) : Function.Injective (Ψ K L θ) := by
   intro p q hpq
@@ -71,15 +74,15 @@ theorem Ψ_injective (hθi : Function.Injective θ) : Function.Injective (Ψ K L
   have h := congrArg (fun g : (AdelicGL2 (𝓞 L) L) => (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L))) hpq
   simp only [Ψ_val] at h
   have h11 : (z : (AdeleRing (𝓞 L) L)) = z' := by
-    have := congrFun (congrFun h 1) 1; simpa using this
+    have := congrFun (congrFun h 1) 1; exact this
   have h00 : (z : (AdeleRing (𝓞 L) L)) * (θ a : (AdeleRing (𝓞 L) L)) = z' * (θ a' : (AdeleRing (𝓞 L) L)) := by
-    have := congrFun (congrFun h 0) 0; simpa using this
+    have := congrFun (congrFun h 0) 0; exact this
   have hz : z = z' := Units.ext h11
   subst hz
   have hθ : θ a = θ a' := by
     apply Units.ext
     have := congrArg (fun x : (AdeleRing (𝓞 L) L) => ((z⁻¹ : (AdeleRing (𝓞 L) L)ˣ) : (AdeleRing (𝓞 L) L)) * x) h00
-    simpa [← mul_assoc] using this
+    simpa using this
   exact Prod.ext rfl (hθi hθ)
 
 end CPMA9
@@ -122,11 +125,11 @@ theorem continuous_diagOne' : Continuous (diagOne : (AdeleRing (𝓞 L) L)ˣ →
   apply continuous_toGL
   · intro i j
     simp only [diagOne_coe_apply]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;> first
+    fin_cases i <;> fin_cases j <;> simp <;> first
       | exact Units.continuous_val | exact continuous_const
   · intro i j
     simp only [← map_inv, diagOne_coe_apply]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;> first
+    fin_cases i <;> fin_cases j <;> simp <;> first
       | exact Units.continuous_coe_inv | exact continuous_const
 
 theorem continuous_Ψ (hθ : Continuous θ) : Continuous (Ψ K L θ) := by
@@ -150,7 +153,7 @@ theorem smul_prod_eq (δ : ↥(RA.prod RB)) (s : Set A) (t : Set B) :
     (δ • (s ×ˢ t) : Set (A × B)) = ((⟨δ.1.1, (Subgroup.mem_prod.mp δ.2).1⟩ : ↥RA) • s) ×ˢ
       ((⟨δ.1.2, (Subgroup.mem_prod.mp δ.2).2⟩ : ↥RB) • t) := by
   ext ⟨a, b⟩
-  simp only [Set.mem_smul_set, Set.mem_prod]
+  simp only [Set.mem_smul_set]
   constructor
   · rintro ⟨⟨a', b'⟩, ⟨ha', hb'⟩, h⟩
     have h1 : δ.1.1 * a' = a := congrArg Prod.fst h
@@ -211,7 +214,7 @@ include hμ hc in
 private theorem _root_.FDTA9.integrableOn_iff (S : Set P) (F : Q → ℂ) :
     IntegrableOn F (em '' S) μ ↔ IntegrableOn (fun p => F (em p)) S ν := by
   unfold IntegrableOn
-  rw [restrict_eq em ν μ c hμ S, integrable_smul_measure (by simp [hc.ne', ENNReal.ofReal_eq_zero, not_le.mpr hc])
+  rw [restrict_eq em ν μ c hμ S, integrable_smul_measure (by simp [ENNReal.ofReal_eq_zero, not_le.mpr hc])
     ENNReal.ofReal_ne_top, integrable_map_equiv]
   rfl
 
@@ -242,7 +245,7 @@ theorem val_scalar_mul_diagOne {A : Type*} [CommRing A] (u v : Aˣ) :
     rw [Matrix.scalar_apply]
   rw [hs]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe_apply, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe_apply]
 
 variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   (θ : (AdeleRing (𝓞 K) K)ˣ →* (AdeleRing (𝓞 L) L)ˣ)
@@ -313,7 +316,7 @@ theorem gl2Weyl_conj_apply_one_zero (γ : GL (Fin 2) L) (h01 : (γ : Matrix (Fin
   have hw : ((gl2Weyl : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) = !![0, 1; 1, 0] := rfl
   have hwi : ((gl2Weyl⁻¹ : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) = !![0, 1; 1, 0] := rfl
   rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul, hw, hwi]
-  simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, Matrix.vecHead, Matrix.vecTail, h01]
+  simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, Matrix.vecHead, h01]
 
 theorem integrand_invariant (α β : ℝ) (y : AdelicGL2 (𝓞 L) L) (R : ℝ)
     (γ : GL (Fin 2) L) (h10 : (γ : Matrix (Fin 2) (Fin 2) L) 1 0 = 0) (h01 : (γ : Matrix (Fin 2) (Fin 2) L) 0 1 = 0)
@@ -601,12 +604,12 @@ theorem main
   ·
     have h1 := hΩ.integrableOn_iff hFDΩ₀' (f := fun h : H => T ((h : AdelicGL2 (𝓞 L) L) * y)) hinv'
     rw [← hΩ₀eq, integrableOn_iff em (νZL.prod νK) μH cH hcH heμ] at h1
-    simp only [hT, hem, he] at h1
+    simp only [hem, he] at h1
     exact h1
   ·
     have h1 := hΩ.setIntegral_eq hFDΩ₀' (f := fun h : H => T ((h : AdelicGL2 (𝓞 L) L) * y)) hinv'
     rw [← hΩ₀eq, setIntegral_eq em (νZL.prod νK) μH cH hcH heμ] at h1
-    simp only [hT, hem, he] at h1
+    simp only [hem, he] at h1
     exact h1
 
 end FDTA9
@@ -723,7 +726,7 @@ theorem exists_equiv
     have h1 : μH (Ψ'.range : Set H)ᶜ = 0 := by
       have hR : (Ψ'.range : Set H) = (Subtype.val : H → AdelicGL2 (𝓞 L) L) ⁻¹' Set.range (Ψ K L θ) := by
         ext h
-        simp only [MonoidHom.coe_range, Set.mem_range, Set.mem_preimage]
+        simp only [MonoidHom.coe_range, Set.mem_range]
         constructor
         · rintro ⟨p, rfl⟩
           exact ⟨p, rfl⟩
@@ -758,7 +761,7 @@ theorem exists_equiv
     Set.preimage_image_eq S Subtype.val_injective
   have h2 : Ψ K L θ ⁻¹' (Subtype.val '' S) = e ⁻¹' S := by
     ext p
-    simp only [Set.mem_preimage, Set.mem_image]
+    simp only [Set.mem_preimage]
     constructor
     · rintro ⟨h, hh, hhp⟩
       have : h = e p := Subtype.ext (hhp.trans (he p).symm)

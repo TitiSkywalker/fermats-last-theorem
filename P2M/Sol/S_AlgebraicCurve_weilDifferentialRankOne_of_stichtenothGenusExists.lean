@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_weilDifferentialRankOne_of_stichtenothGenusExists
 
 set_option autoImplicit false
@@ -392,7 +398,7 @@ theorem finrank_adeleBdd_quotient [IsCurveOver K F] {D₁ D₂ : Divisor K F} (h
       have hE'nn : 0 ≤ Divisor.degree (D₂' - D₁) := Divisor.degree_nonneg_of_nonneg
         (fun v => by rw [Finsupp.sub_apply]; have := h12' v; omega)
       have hdegdiff : Divisor.degree (D₂' - D₁) = Divisor.degree (D₂ - D₁) - P.deg := by
-        simp only [hD₂', map_sub, Divisor.degree_single, one_mul]; ring
+        simp only [hD₂', map_sub, Divisor.degree_single]; ring
 
       have hmlt : (Divisor.degree (D₂' - D₁)).toNat < m := by rw [← hm]; omega
       obtain ⟨hfin', hrank'⟩ := IH _ hmlt D₁ D₂' h12' rfl
@@ -550,7 +556,7 @@ theorem range_lSpaceQuotientToAdeleBddQuotient {D₁ D₂ : Divisor K F} (hD : D
   classical
   ext z
   obtain ⟨α, rfl⟩ := Submodule.Quotient.mk_surjective _ z
-  simp only [LinearMap.mem_range, Submodule.mem_map, Submodule.mem_comap, Submodule.coe_subtype,
+  simp only [Submodule.mem_map, Submodule.mem_comap, Submodule.coe_subtype,
     Submodule.mkQ_apply]
   constructor
   · rintro ⟨x, hx⟩
@@ -565,7 +571,7 @@ theorem range_lSpaceQuotientToAdeleBddQuotient {D₁ D₂ : Divisor K F} (hD : D
     have hdiag2 : (diagonalHom K F (f : F)) ∈ adeleBdd D₂ := diagonal_mem_adeleBdd_iff.mpr f.2
     have hsub : (α : Place K F → F) - diagonalHom K F (f : F) ∈ adeleBdd D₁ := by
       have hq := (Submodule.Quotient.eq _).mp hxeq.symm
-      simpa using hq
+      exact hq
     refine Submodule.mem_sup.mpr ⟨(α : Place K F → F) - diagonalHom K F (f : F), hsub,
       diagonalHom K F (f : F), diagonal_mem_globalSub _, ?_⟩
     abel
@@ -981,7 +987,7 @@ theorem exists_weilSmul_eq_of_genusReached
     rw [hn]; push_cast [Int.natCast_natAbs]; ring_nf; omega
   have hndegP : (n : ℤ) ≤ (n : ℤ) * (P.deg : ℤ) := by nlinarith [Int.natCast_nonneg n]
 
-  have hellD : ell D = 0 := ell_eq_zero_of_degree_neg (by rw [hdegD]; nlinarith)
+  have hellD : ell D = 0 := ell_eq_zero_of_degree_neg (by rw [hdegD]; linarith)
 
   have hiD : (indexOfSpecialty D : ℤ) = (n : ℤ) * (P.deg : ℤ) - 1 + γ := by
     have hidx := (indexOfSpecialty_eq_of_genusReached h D).2
@@ -998,7 +1004,7 @@ theorem exists_weilSmul_eq_of_genusReached
   have hdbl : (2 * ell (W - D) : ℤ) ≤ (indexOfSpecialty D : ℤ) := by
     exact_mod_cast two_mul_ell_le_indexOfSpecialty W D hφ hμ hφ0 hcon
   rw [hiD] at hdbl
-  nlinarith [habsγ.1, habsγ.2, habsW.1, habsW.2]
+  linarith [habsγ.1, habsγ.2, habsW.1, habsW.2]
 
 theorem weilDifferentialRankOne_of_genusReached
     {γ : ℤ} {D₀ : Divisor K F} (h : RiemannGenusReachedAt γ D₀) :

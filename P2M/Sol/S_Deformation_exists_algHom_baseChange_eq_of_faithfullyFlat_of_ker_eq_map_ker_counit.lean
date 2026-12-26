@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_Dieudonne_FontaineHodge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_Dieudonne_FontaineHodge
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_exists_algHom_baseChange_eq_of_faithfullyFlat_of_ker_eq_map_ker_counit
 
 set_option autoImplicit false
@@ -99,7 +105,7 @@ theorem includeRight_comp {X : Type w₁} [CommRing X] [Algebra 𝓞 X] {Y : Typ
       (red (k := k) x).toRingHom.comp
         (Algebra.TensorProduct.includeRight : X →ₐ[𝓞] k ⊗[𝓞] X).toRingHom := by
   refine RingHom.ext fun r => ?_
-  simp [Algebra.TensorProduct.includeRight_apply]
+  simp
 
 theorem red_bialgHom {X : Type w₁} [CommRing X] [Bialgebra 𝓞 X] {Y : Type w'} [CommRing Y]
     [Bialgebra 𝓞 Y] (q : X →ₐc[𝓞] Y) :

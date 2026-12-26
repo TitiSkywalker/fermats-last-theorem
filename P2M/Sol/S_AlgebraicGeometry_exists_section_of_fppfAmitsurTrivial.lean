@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
-import Definitions.Def_AlgebraicGeometry_FppfAmitsurTrivial
-import Definitions.Def_Algebra_DescentCofaces
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_ofArrows_mem_fppfPrecoverage_of_mem_fppfTopology
-import Theorems.Thm_AlgebraicGeometry_Scheme_bijective_pi_map_of_fppf_sheaf
-import Theorems.Thm_AlgebraicGeometry_Scheme_singleton_sigma_mem_fppfPrecoverage
-import Theorems.Thm_AlgebraicGeometry_Scheme_existsUnique_section_of_map_i1_eq_map_i2
-import Theorems.Thm_AlgebraicGeometry_fppf_exists_section_of_map_eq_unit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
+public import Definitions.Def_AlgebraicGeometry_FppfAmitsurTrivial
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_ofArrows_mem_fppfPrecoverage_of_mem_fppfTopology
+public import Theorems.Thm_AlgebraicGeometry_Scheme_bijective_pi_map_of_fppf_sheaf
+public import Theorems.Thm_AlgebraicGeometry_Scheme_singleton_sigma_mem_fppfPrecoverage
+public import Theorems.Thm_AlgebraicGeometry_Scheme_existsUnique_section_of_map_i1_eq_map_i2
+public import Theorems.Thm_AlgebraicGeometry_fppf_exists_section_of_map_eq_unit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_section_of_fppfAmitsurTrivial
 
 set_option autoImplicit false
@@ -156,7 +160,7 @@ theorem solution
 
   have hgfb : g.hom.app (op (Spec (.of A))) (f.hom.app _ b) = 0 := by
     have := congrArg (fun h => h.hom.app (op (Spec (.of A))) b) w
-    simpa using this
+    exact this
   have hone : Zc.obj.map (Spec.map (i₁ ℤ A)).op (Zc.obj.map (Spec.map (CommRingCat.ofHom (algebraMap ℤ A))).op one) =
       Zc.obj.map (Spec.map (i₂ ℤ A)).op (Zc.obj.map (Spec.map (CommRingCat.ofHom (algebraMap ℤ A))).op one) := by
     rw [map_map_Spec, map_map_Spec, algebraMap_i₁_eq_i₂]

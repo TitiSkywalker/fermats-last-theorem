@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularForm_exists_gamma1_qCoeff_eq_algEquiv_apply_of_even
-import Theorems.Thm_ModularCurve_exists_gamma1_eisenstein_isIntegralQExp_and_slash_eq
-import Theorems.Thm_WLight_exists_mdifferentiable_div_of_monicRel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_ModularForm_exists_gamma1_qCoeff_eq_algEquiv_apply_of_even
+public import Theorems.Thm_ModularCurve_exists_gamma1_eisenstein_isIntegralQExp_and_slash_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_gamma1_qCoeff_eq_algEquiv_apply
 
 set_option autoImplicit false
@@ -90,12 +94,12 @@ theorem eq_zero_of_mul_eq_zero {u v : ℍ → ℂ} (hu : MDifferentiable 𝓘(�
     u = 0 := by
   have hvc : ContinuousAt (v ∘ ofComplex) (τ₀ : ℂ) :=
     (UpperHalfPlane.mdifferentiableAt_iff.1 (hv τ₀)).continuousAt
-  have hv0' : (v ∘ ofComplex) (τ₀ : ℂ) ≠ 0 := by simpa [Function.comp, ofComplex_apply] using hv0
+  have hv0' : (v ∘ ofComplex) (τ₀ : ℂ) ≠ 0 := by simpa [Function.comp] using hv0
   have hne : ∀ᶠ z in 𝓝 (τ₀ : ℂ), (v ∘ ofComplex) z ≠ 0 := hvc.eventually_ne hv0'
   have hu0 : (u ∘ ofComplex) =ᶠ[𝓝 (τ₀ : ℂ)] 0 := by
     filter_upwards [hne] with z hz
     have := huv (ofComplex z)
-    simp only [Function.comp_apply, Pi.zero_apply] at hz ⊢
+    simp only [Pi.zero_apply] at hz ⊢
     exact (mul_eq_zero.1 this).resolve_right hz
   have hana : AnalyticOnNhd ℂ (u ∘ ofComplex) {z : ℂ | 0 < z.im} :=
     (UpperHalfPlane.mdifferentiable_iff.1 hu).analyticOnNhd isOpen_upperHalfPlaneSet
@@ -103,14 +107,14 @@ theorem eq_zero_of_mul_eq_zero {u v : ℍ → ℂ} (hu : MDifferentiable 𝓘(�
     (convex_halfSpace_im_gt 0).isPreconnected τ₀.im_pos hu0
   funext τ
   have := hEq τ.im_pos
-  simpa [Function.comp, ofComplex_apply] using this
+  simpa [Function.comp] using this
 
 theorem isBoundedAtImInfty_of_mul_self {g : ℍ → ℂ} (h : IsBoundedAtImInfty (g * g)) :
     IsBoundedAtImInfty g := by
   rw [UpperHalfPlane.isBoundedAtImInfty_iff] at h ⊢
   obtain ⟨C, A, hC⟩ := h
   refine ⟨Real.sqrt C, A, fun τ hτ => ?_⟩
-  have h1 : ‖g τ‖ * ‖g τ‖ ≤ C := by simpa [norm_mul] using hC τ hτ
+  have h1 : ‖g τ‖ * ‖g τ‖ ≤ C := by simpa using hC τ hτ
   calc ‖g τ‖ = Real.sqrt (‖g τ‖ * ‖g τ‖) := (Real.sqrt_mul_self (norm_nonneg _)).symm
     _ ≤ Real.sqrt C := Real.sqrt_le_sqrt h1
 
@@ -129,10 +133,10 @@ theorem stab_of_anchor {w : ℤ} (E : ModularForm (Γ₁ℝ N) w) (hE : E ≠ 0)
   have heKι : eK.map (ι K) = qExpansion 1 (⇑E) := by
     rw [← hEe']
     ext n
-    simp [heK, PowerSeries.coeff_map]
+    simp [heK]
   have heKσ : eK.map (σ : ↥K →+* ↥K) = eK := by
     ext n
-    simp [heK, PowerSeries.coeff_map]
+    simp [heK]
   set φh : PowerSeries ℂ := (p.map (σ : ↥K →+* ↥K)).map (ι K) with hφh
 
   have hfE : qExpansion 1 (⇑(f.mul E)) = (p * eK).map (ι K) := by
@@ -158,7 +162,7 @@ theorem stab_of_anchor {w : ℤ} (E : ModularForm (Γ₁ℝ N) w) (hE : E ≠ 0)
     have hfun := coe_eq_of_qExpansion_eq _ _ hq
     intro τ
     have hτ := congrFun hfun τ
-    simpa [coe_mulModularForm, mul_assoc] using hτ
+    simpa [coe_mulModularForm] using hτ
 
   have hEfun : (⇑E : ℍ → ℂ) ≠ 0 := by
     intro h0
@@ -221,7 +225,7 @@ theorem stab_of_anchor {w : ℤ} (E : ModularForm (Γ₁ℝ N) w) (hE : E ≠ 0)
       exact h₁.sub hφhol
     have := eq_zero_of_mul_eq_zero hdiff hEhol hzero hτ₀
     funext τ
-    exact sub_eq_zero.mp (by simpa using congrFun this τ)
+    exact sub_eq_zero.mp (congrFun this τ)
 
   have hcusp : ∀ A : SL(2, ℤ), IsBoundedAtImInfty (φ ∣[k] A) := by
     intro A
@@ -269,7 +273,7 @@ theorem anchor [NeZero N] (h10 : (1 : ZMod N) ≠ 0) (h11 : (1 : ZMod N) ≠ -1)
   have h1 := congrArg (PowerSeries.coeff 1) hint
   rw [h0, ModularForm.coe_zero, qExpansion_zero, map_zero, PowerSeries.coeff_map,
     PowerSeries.coeff_mk] at h1
-  simp [Nat.divisors_one, Finset.filter_singleton, h11] at h1
+  simp [Finset.filter_singleton, h11] at h1
 
 theorem neg_one_mem_Gamma1 (hN : N ∣ 2) : (-1 : SL(2, ℤ)) ∈ Gamma1 N := by
   rw [Gamma1_mem]
@@ -279,13 +283,13 @@ theorem neg_one_mem_Gamma1 (hN : N ∣ 2) : (-1 : SL(2, ℤ)) ∈ Gamma1 N := by
     push_cast
     linear_combination -h11
   refine ⟨?_, ?_, ?_⟩ <;>
-    simp [Matrix.SpecialLinearGroup.coe_neg, hneg]
+    simp [hneg]
 
 theorem neg_one_mem_Gamma1GL (hN : N ∣ 2) : (-1 : GL (Fin 2) ℝ) ∈ Γ₁ℝ N := by
   refine Subgroup.mem_map.mpr ⟨-1, neg_one_mem_Gamma1 N hN, ?_⟩
   ext i j
   rw [Matrix.SpecialLinearGroup.mapGL_coe_matrix]
-  fin_cases i <;> fin_cases j <;> simp [Units.val_neg]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem stab_all [NeZero N] (k : ℤ) : Stab (kN N) N k := by
   rcases Int.even_or_odd k with hk | hk

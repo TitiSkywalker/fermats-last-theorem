@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_FiniteConorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_FiniteConorm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_Bridge_valued_finiteConorm_apply_and_finprod_pow_eq
 
 set_option autoImplicit false
@@ -11,6 +17,7 @@ open scoped nonZeroDivisors
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 namespace P2mS25F0c
 
@@ -94,7 +101,7 @@ lemma coeIdeal_asIdeal_ne_zero (v : HeightOneSpectrum R) : (v.asIdeal : Fraction
 lemma mulSupport_zpow_subset (ex : HeightOneSpectrum R → ℤ) :
     Function.mulSupport (fun v : HeightOneSpectrum R => (v.asIdeal : FractionalIdeal R⁰ F) ^ ex v) ⊆ Function.support ex := by
   intro v hv
-  simp only [Function.mem_mulSupport, Function.mem_support, ne_eq] at hv ⊢
+  simp only [Function.mem_mulSupport, ne_eq] at hv ⊢
   intro h0
   exact hv (by rw [h0, zpow_zero])
 
@@ -176,7 +183,7 @@ theorem rhs_eq_prod (x : (FiniteAdeleRing A K)ˣ) :
       ∏ v ∈ (finite_support_expAt A K x).toFinset, ((v.asIdeal.map (algebraMap A B) : Ideal B) : FractionalIdeal B⁰ L) ^ expAt A K x v := by
   apply finprod_eq_prod_of_mulSupport_subset
   intro v hv
-  simp only [Function.mem_mulSupport, ne_eq, Set.Finite.coe_toFinset, Function.mem_support] at hv ⊢
+  simp only [Function.mem_mulSupport, Set.Finite.coe_toFinset, Function.mem_support] at hv ⊢
   intro h0
   exact hv (by rw [h0, zpow_zero])
 
@@ -200,7 +207,7 @@ theorem content_conormUnit (x : (FiniteAdeleRing A K)ˣ) :
     · intro v _ hv
       rw [if_neg (fun h => hv ((key v).1 h).symm), mul_zero, mul_zero]
   · have h0 : expAt A K x (w.under A) = 0 := by
-      simpa [Set.Finite.mem_toFinset, Function.mem_support] using hmem
+      simpa [Function.mem_support] using hmem
     rw [h0, mul_zero]
     refine (Finset.sum_eq_zero fun v hv => ?_).symm
     by_cases hvw : w.asIdeal.under A = v.asIdeal

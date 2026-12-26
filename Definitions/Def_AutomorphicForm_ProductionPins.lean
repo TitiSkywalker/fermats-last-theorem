@@ -1,5 +1,11 @@
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_SiegelVolume
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_NumberField_SiegelVolume
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open IsDedekindDomain NumberField MeasureTheory Matrix
 open NumberField.AdelicHaar NumberField.AdelicLevel NumberField.AdelicBox

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_CommRing_Pic_exists_boundaryHom_conductorSquare_exact
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_CommRing_Pic_exists_boundaryHom_conductorSquare_exact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CommRing_Pic_exists_surjective_hom_pic_twoAffineLinesGluedAt_eq_one_iff_const
 
 open Polynomial TensorProduct
@@ -30,7 +35,7 @@ theorem CommRing.Pic.eq_one_of_mapRingHom_fst_snd (P : CommRing.Pic (R₁ × R�
 
   let F : M →ₗ[R] R :=
     { toFun := fun m => (e₁ (1 ⊗ₜ m), e₂ (1 ⊗ₜ m))
-      map_add' := fun m m' => by simp only [tmul_add, map_add, Prod.mk_add_mk]; rfl
+      map_add' := fun m m' => by simp only [tmul_add, map_add]; rfl
       map_smul' := fun r m => by
         rw [RingHom.id_apply]
         have t₁ : (1 : R₁) ⊗ₜ[R] (r • m) = r • ((1 : R₁) ⊗ₜ[R] m) := by rw [smul_tmul', smul_tmul]

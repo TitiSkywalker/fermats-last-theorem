@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_existsUnique_algHom_apply_X_eq_of_isNilpotent
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem aeval_eq_sum_of_pow_eq_zero {A : Type} [CommRing A] {T : Type} [CommRing
       ∑ i ∈ Finset.range (max N (p.natDegree + 1)), algebraMap A T (p.coeff i) * t ^ i := by
     apply Finset.sum_subset (Finset.range_mono (le_max_left _ _))
     intro i _ hnot
-    have hge : N ≤ i := by simpa [Finset.mem_range] using hnot
+    have hge : N ≤ i := by simpa using hnot
     rw [show t ^ i = 0 from by rw [← Nat.add_sub_cancel' hge, pow_add, hN, zero_mul], mul_zero]
   rw [hsub]
   exact Finset.sum_congr rfl (fun i _ => Algebra.smul_def _ _)

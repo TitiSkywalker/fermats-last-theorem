@@ -1,7 +1,11 @@
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import Mathlib.NumberTheory.Bernoulli
-import Mathlib.Data.Rat.Lemmas
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_StarBank_eisInt_not_dvd_num
 
 set_option autoImplicit false
@@ -73,7 +77,7 @@ private theorem ModularCurve.StarBank.eisInt_not_dvd_num {ℓ : ℕ} [Fact ℓ.P
   have hden := ModularCurve.StarBank.eisInt_dvd_den hℓ5
   have hnum : ℓ ∣ (bernoulli (ℓ - 1)).num.natAbs := by
     have := Int.natAbs_dvd_natAbs.mpr hdvd
-    simpa using this
+    exact this
   have hcop := (bernoulli (ℓ - 1)).reduced
   have hgcd : ℓ ∣ Nat.gcd (bernoulli (ℓ - 1)).num.natAbs (bernoulli (ℓ - 1)).den :=
     Nat.dvd_gcd hnum hden

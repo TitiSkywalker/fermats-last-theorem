@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq
 
 set_option autoImplicit false
@@ -123,7 +129,7 @@ theorem awayMap_frac_eq (d : ℕ) (p : ↥(MvPolynomial.homogeneousSubmodule (Fi
     ProjSpace.val_awayMap_ratio k n i j j (ProjSpace.X_mem_one k n j) rfl _ (X j) (by rw [ProjSpace.ratio, Away.val_mk]),
     Localization.mk_pow, Localization.mk_mul, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   refine ⟨1, ?_⟩
-  simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow]
+  simp only [one_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow]
   ring
 
 end Frac
@@ -287,7 +293,7 @@ theorem solution
     constructor
     · intro h i
       have hi := congrArg (fun g => g.val i) h
-      simp only [ProjSpace.twistObj.zero_val, Pi.zero_apply] at hi
+      simp only [ProjSpace.twistObj.zero_val] at hi
       change ProjSpace.restrictFun inf_le_right (pullAway φ i (frac d ⟨F, _⟩ i)) = 0 at hi
 
       have hback : ∀ x : Γ(Z, ProjSpace.pullbackChart φ i),

@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AutomorphicForm_ArchLoweringAnnihilated
-import Theorems.Thm_AutomorphicForm_archOccursInClassOf_isArchLoweringAnnihilatedAt_of_not_archOccursInClassOf_archWeightChar_sub_two_of_coversModCentre_of_pos
-import Theorems.Thm_AutomorphicForm_archOccursInClassOf_iff_archOccursInClassOf_of_le_of_pos_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_eq_zero_of_isLsXiFunction_of_memLp_of_nonpos_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_ne_zero_of_coversModCentre_iUnion_centreCutSiegelSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AutomorphicForm_ArchLoweringAnnihilated
+public import Theorems.Thm_AutomorphicForm_archOccursInClassOf_isArchLoweringAnnihilatedAt_of_not_archOccursInClassOf_archWeightChar_sub_two_of_coversModCentre_of_pos
+public import Theorems.Thm_AutomorphicForm_archOccursInClassOf_iff_archOccursInClassOf_of_le_of_pos_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_eq_zero_of_isLsXiFunction_of_memLp_of_nonpos_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_ne_zero_of_coversModCentre_iUnion_centreCutSiegelSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archOccursInClassOf_isArchLoweringAnnihilatedAt_of_not_archOccursInClassOf_archWeightChar_sub_two_of_coversModCentre
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.ArchDir.E.sizeOf_spec AutomorphicForm.ArchDir.H.sizeOf_spec AutomorphicForm.ArchDir.Fm.sizeOf_spec LanglandsTunnell.signShift_zero LanglandsTunnell.RealArchParam.twist_zero LanglandsTunnell.RealArchParam.discrete.sizeOf_spec LanglandsTunnell.RealArchParam.principal.injEq LanglandsTunnell.ComplexArchParam.dual_dual LanglandsTunnell.ComplexArchParam.mk.sizeOf_spec LanglandsTunnell.RealArchParam.dual_dual LanglandsTunnell.RealArchParam.discrete.injEq LanglandsTunnell.ComplexArchParam.twist_zero LanglandsTunnell.RealArchParam.principal.sizeOf_spec LanglandsTunnell.signShift_one LanglandsTunnell.ComplexArchParam.mk.injEq AutomorphicForm.whittakerCoefficient_zero NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply AutomorphicForm.IsStableLinearOn.coe_toEnd_apply AutomorphicForm.ArchRepAt.mk.sizeOf_spec AutomorphicForm.IsIsotypicCuspFormAt.toRealization_toFun AutomorphicForm.ArchTypeFamily.mk.sizeOf_spec AutomorphicForm.charRep_apply AutomorphicForm.ArchRepAt.mk.injEq AutomorphicForm.ArchTypeFamily.mk.injEq M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply
@@ -84,7 +89,7 @@ theorem archDetNorm_centralScalar_archCentralUnit_mul (v₀ v : InfinitePlace F)
   congr 1
   have h := archComponent_centralScalar_archCentralUnit v₀ v a
   rw [Matrix.det_fin_two, h, h, h, h]
-  simp [norm_mul, centralEntry]
+  simp [centralEntry]
 
 theorem archDetNorm_centralScalar_archCentralUnit_mul_of_ne {v₀ v : InfinitePlace F} (h : v ≠ v₀)
     (a : (v₀.Completion)ˣ) (g : AdelicGL2 (𝓞 F) F) :
@@ -156,7 +161,7 @@ theorem detCeiling_pos {c u d₁ d₂ : ℝ} {T : Finset (AdelicGL2 (𝓞 F) F)}
     (hcov : CoversModCentre F (⋃ x ∈ T, (· * x) '' centreCutSiegelSet F c u d₁ d₂))
     (w : InfinitePlace F) : 0 < d₂ := by
   obtain ⟨γ, z, hmem⟩ := hcov 1
-  simp only [Set.mem_iUnion, Set.mem_image] at hmem
+  simp only [Set.mem_iUnion] at hmem
   obtain ⟨x, -, s, hs, -⟩ := hmem
   have h := (mem_centreCutSiegelSet_iff.mp hs).2.2.2 w
   exact (archDetNorm_pos w s).trans_le h.2
@@ -167,7 +172,7 @@ theorem coversModCentre_raise {c u d₁ d₂ : ℝ} {T : Finset (AdelicGL2 (𝓞
     CoversModCentre F (⋃ x ∈ T, (· * x) '' centreCutSiegelSet F c u (d₂ / 4) d₂) := by
   intro g
   obtain ⟨γ, z, hmem⟩ := hcov g
-  simp only [Set.mem_iUnion, Set.mem_image] at hmem
+  simp only [Set.mem_iUnion] at hmem
   obtain ⟨x, hx, s, hs, hsx⟩ := hmem
   obtain ⟨hfin, hh, hxw, hdet⟩ := mem_centreCutSiegelSet_iff.mp hs
   obtain ⟨z', hz'fin, hz'h, hz'x, hz'P, -⟩ := exists_central_adjust s hd₂ Finset.univ

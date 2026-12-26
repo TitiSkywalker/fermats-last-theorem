@@ -1,10 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_TwistedNormClasses
-import Theorems.Thm_AutomorphicForm_exists_forall_nhds_scalar_forall_isOrbitalIntegral_eq_add_mul_of_mem_localCentralizer_of_not_isSquare
-import Theorems.Thm_AutomorphicForm_exists_nhds_scalar_forall_isOrbitalIntegral_eq_mul_integral_unipotentGL2_conj_of_diagonal
-import Theorems.Thm_AutomorphicForm_exists_map_val_eq_map_conj_and_isOrbitalIntegral_conj_iff
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_TwistedNormClasses
+public import Theorems.Thm_AutomorphicForm_exists_forall_nhds_scalar_forall_isOrbitalIntegral_eq_add_mul_of_mem_localCentralizer_of_not_isSquare
+public import Theorems.Thm_AutomorphicForm_exists_nhds_scalar_forall_isOrbitalIntegral_eq_mul_integral_unipotentGL2_conj_of_diagonal
+public import Theorems.Thm_AutomorphicForm_exists_map_val_eq_map_conj_and_isOrbitalIntegral_conj_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_germ_forall_isOrbitalIntegral_eq_add_nhds_scalar_of_isLocalTestFn
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero LanglandsTunnell.TateLocal.conductorExponentAt_one NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
@@ -232,7 +236,7 @@ theorem exists_conj_elliptic (γ : G₂) (hγ : IsRegularSemisimple γ)
     (by rw [Matrix.det_fin_two_of]; simpa using hd0)
   have huval : ((u : G₂) : Matrix (Fin 2) (Fin 2) F) = !![0, 1; d, 0] := rfl
   let δ₀ : G₂ := Matrix.GeneralLinearGroup.mkOfDetNeZero !![s / 2, 1; d, s / 2]
-    (by rw [Matrix.det_fin_two_of, hd_def]; ring_nf; simpa using hn0)
+    (by rw [Matrix.det_fin_two_of, hd_def]; ring_nf; exact hn0)
   have hδval : ((δ₀ : G₂) : Matrix (Fin 2) (Fin 2) F) = !![s / 2, 1; d, s / 2] := rfl
   have htr : ((δ₀ : G₂) : Matrix (Fin 2) (Fin 2) F).trace = (γ : Matrix (Fin 2) (Fin 2) F).trace := by
     rw [hδval, Matrix.trace_fin_two_of, ← hs]; ring
@@ -363,7 +367,7 @@ theorem measure_pos_lt_top_of_guard (γ₀ x : G₂) (νT : @Measure G₂ (local
     exact hce.isCompact_preimage hc
   have himage : Subtype.val '' U = {g : G₂ | g ∈ localCentralizer K v γ₀ ∧ x * g * x⁻¹ ∈ localIntegralSet K v} := by
     ext g
-    simp only [Set.mem_image, Set.mem_setOf_eq, hU]
+    simp only [Set.mem_setOf_eq, hU]
     constructor
     · rintro ⟨t, ht, rfl⟩
       exact ⟨t.2, ht⟩
@@ -474,7 +478,7 @@ theorem solution
         rw [← hmap, Measure.map_apply hval hSm]
         congr 1
         ext t
-        simp only [Set.mem_preimage, Set.mem_setOf_eq]
+        simp only [Set.mem_preimage]
         exact ⟨fun ht => ⟨hle t.2, ht⟩, fun ht => ht.2⟩
       rw [hmass] at h
       rw [h, zero_mul, zero_add]

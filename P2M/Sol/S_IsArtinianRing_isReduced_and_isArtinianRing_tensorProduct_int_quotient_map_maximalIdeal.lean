@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsArtinianRing_isReduced_and_isArtinianRing_tensorProduct_int_quotient_map_maximalIdeal
 
 set_option autoImplicit false
@@ -104,7 +110,7 @@ theorem K3apAux
       show jC _ * jO 1 = 0
       have : jC m = 0 := by
         show jκ (r m) = 0
-        rw [(hrk m).mpr (by simpa using hm), map_zero]
+        rw [(hrk m).mpr (hm), map_zero]
       rw [Algebra.algebraMap_self, RingHom.id_apply, this, zero_mul]
     exact hle ha
   let eA : (C ⊗[ℤ] O) ⧸ RingHom.ker mkA ≃+* A := RingHom.quotientKerEquivOfSurjective hmk

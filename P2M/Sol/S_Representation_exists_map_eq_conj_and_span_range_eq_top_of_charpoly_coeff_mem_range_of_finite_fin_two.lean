@@ -1,21 +1,15 @@
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.RingTheory.LittleWedderburn
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Algebra.Polynomial.Degree.SmallDegree
-import Mathlib.Algebra.Field.Subfield.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Push
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.RingTheory.LittleWedderburn
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_exists_map_eq_conj_and_span_range_eq_top_of_charpoly_coeff_mem_range_of_finite_fin_two
 
 set_option autoImplicit false
@@ -30,10 +24,10 @@ private theorem trace_mul_E11 (x : Matrix (Fin 2) (Fin 2) F) : (x * !![1, 0; 0, 
   simp [Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem trace_mul_E12 (x : Matrix (Fin 2) (Fin 2) F) (c : F) : (x * !![0, c; 0, 0]).trace = x 1 0 * c := by
-  simp [Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.trace_fin_two, Matrix.mul_apply]
 
 private theorem trace_mul_E21 (x : Matrix (Fin 2) (Fin 2) F) (c : F) : (x * !![0, 0; c, 0]).trace = x 0 1 * c := by
-  simp [Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.trace_fin_two, Matrix.mul_apply]
 
 private theorem E22_mul_mul_E11 (x : Matrix (Fin 2) (Fin 2) F) :
     (1 - !![1, 0; 0, 0]) * x * !![1, 0; 0, 0] = !![0, 0; x 1 0, 0] := by
@@ -53,12 +47,12 @@ private theorem trace_E12_mul_E21 (b c : F) : (!![0, b; 0, 0] * !![0, 0; c, 0] :
 private theorem mul_trace_smul_one_sub (x : Matrix (Fin 2) (Fin 2) F) :
     x * (x.trace • (1 : Matrix (Fin 2) (Fin 2) F) - x) = x.det • (1 : Matrix (Fin 2) (Fin 2) F) := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
 
 private theorem trace_smul_one_sub_mul (x : Matrix (Fin 2) (Fin 2) F) :
     (x.trace • (1 : Matrix (Fin 2) (Fin 2) F) - x) * x = x.det • (1 : Matrix (Fin 2) (Fin 2) F) := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
 
 private theorem mul_self_eq_of_det_eq_zero {x : Matrix (Fin 2) (Fin 2) F} (hx : x.det = 0) : x * x = x.trace • x := by
   have h := mul_trace_smul_one_sub x
@@ -70,7 +64,7 @@ private theorem eq_zero_of_forall_trace_mul (x : Matrix (Fin 2) (Fin 2) F)
   ext i j
   have := h (Matrix.single j i 1)
   fin_cases i <;> fin_cases j <;>
-    simpa [Matrix.trace, Matrix.mul_apply, Matrix.single, Fin.sum_univ_two, Matrix.of_apply] using this
+    simpa [Matrix.trace, Matrix.mul_apply, Matrix.single, Matrix.of_apply] using this
 
 private theorem diag_inv_mul_mul_diag (y : Matrix (Fin 2) (Fin 2) F) {c : F} (hc : c ≠ 0) :
     !![(1 : F), 0; 0, c⁻¹] * y * !![1, 0; 0, c] = !![y 0 0, y 0 1 * c; c⁻¹ * y 1 0, y 1 1] := by
@@ -197,7 +191,7 @@ private theorem exists_not_commute (hspan : Submodule.span F (Set.range ρ) = �
     | smul c x _ hx => exact hx.smul_left c
   have := hc !![0, 1; 0, 0] !![0, 0; 1, 0]
   have h00 := congrFun (congrFun this.eq 0) 0
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at h00
+  simp [Matrix.mul_apply] at h00
 
 private theorem exists_singular [Finite 𝕜] (hdt : ∀ g, (ρ g).det ∈ 𝕜) (hfin : (Set.range ρ).Finite)
     (hspan : Submodule.span F (Set.range ρ) = ⊤) (htr : ∀ g, (ρ g).trace ∈ 𝕜) :
@@ -266,7 +260,7 @@ private theorem exists_conj_E11 {e : Matrix (Fin 2) (Fin 2) F} (he : e * e = e) 
     apply he0
     ext i j
     have := congrFun (hall (Pi.single j 1)) i
-    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.single_apply] using this
+    simpa [Matrix.mulVec, Fin.sum_univ_two, Pi.single_apply] using this
   obtain ⟨v, hv⟩ := this
   set w₁ := e *ᵥ v with hw₁
   have hew₁ : e *ᵥ w₁ = w₁ := by rw [hw₁, Matrix.mulVec_mulVec, he]
@@ -278,7 +272,7 @@ private theorem exists_conj_E11 {e : Matrix (Fin 2) (Fin 2) F} (he : e * e = e) 
     have hsum : c 0 • w₁ + c 1 • w₀ = 0 := by rw [← key, hQc]
     have h0 : c 0 = 0 := by
       have h1 := congrArg (fun u => e *ᵥ u) hsum
-      simp only [Matrix.mulVec_add, Matrix.mulVec_smul, hew₁, hew₀, smul_zero, add_zero, Matrix.mulVec_zero] at h1
+      simp only [Matrix.mulVec_add, Matrix.mulVec_smul, hew₁, hew₀, smul_zero, Matrix.mulVec_zero] at h1
       by_contra h0
       apply hv
       have h2 := congrArg (fun u => (c 0)⁻¹ • u) h1
@@ -397,7 +391,7 @@ private theorem exists_conj_mem [Finite 𝕜] (hdt : ∀ g, (ρ g).det ∈ 𝕜)
     rw [Matrix.mul_inv_rev, hD]
     simp only [hcj, Matrix.mul_assoc]
   refine ⟨Q * !![1, 0; 0, u₁₀], ?_, ?_, ?_⟩
-  · rw [Matrix.det_mul]; exact mul_ne_zero hQ (by simp [Matrix.det_fin_two, hgu])
+  · rw [Matrix.det_mul]; exact mul_ne_zero hQ (by simp [hgu])
   · intro g i j
     rw [hconj, diag_inv_mul_mul_diag _ hgu]
     fin_cases i <;> fin_cases j
@@ -411,23 +405,23 @@ private theorem exists_conj_mem [Finite 𝕜] (hdt : ∀ g, (ρ g).det ∈ 𝕜)
     · exact e11 g
   · intro i j
     fin_cases i <;> fin_cases j
-    all_goals (try simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue])
+    all_goals (try simp only [Fin.zero_eta, Fin.mk_one])
     · refine ⟨e, he, ?_⟩
       rw [hconj, cj_e, diag_inv_mul_mul_diag _ hgu]
-      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.single]
+      ext i j; fin_cases i <;> fin_cases j <;> simp
     · refine ⟨(v₀₁ * u₁₀)⁻¹ • V, smul_mem_alg (inv_mem hμ) hVmem, ?_⟩
       rw [hconj]
       have : cj ((v₀₁ * u₁₀)⁻¹ • V) = (v₀₁ * u₁₀)⁻¹ • cj V := by simp only [hcj]; rw [Matrix.mul_smul, Matrix.smul_mul]
       have hs : !![(1 : F), 0; 0, u₁₀⁻¹] * !![0, v₀₁; 0, 0] * !![1, 0; 0, u₁₀] = (v₀₁ * u₁₀) • Matrix.single 0 1 1 := by
         rw [diag_inv_mul_mul_diag _ hgu]
-        ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.single]
+        ext i j; fin_cases i <;> fin_cases j <;> simp
       rw [this, cjV, Matrix.mul_smul, Matrix.smul_mul, hs, smul_smul, inv_mul_cancel₀ hμ0, one_smul]
     · refine ⟨U, hUmem, ?_⟩
       rw [hconj, cjU, diag_inv_mul_mul_diag _ hgu]
-      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.single, hgu]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [hgu]
     · refine ⟨1 - e, sub_mem (one_mem _) he, ?_⟩
       rw [hconj, cj_sub, cj_one, cj_e, diag_inv_mul_mul_diag _ hgu]
-      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.single]
+      ext i j; fin_cases i <;> fin_cases j <;> simp
 
 private theorem _root_.FiniteDescent.finite_range [Finite 𝕜] (hspan : Submodule.span F (Set.range ρ) = ⊤) (htr : ∀ g, (ρ g).trace ∈ 𝕜) :
     (Set.range ρ).Finite := by
@@ -546,7 +540,7 @@ private theorem rmap_mul {x y : Matrix (Fin 2) (Fin 2) F} (hx : IsRat 𝕜 x) (h
 
 private theorem rmap_smul {x : Matrix (Fin 2) (Fin 2) F} {c : F} (hc : c ∈ 𝕜) (hx : IsRat 𝕜 x) :
     rmap 𝕜 ψ (c • x) = lift 𝕜 ψ c • rmap 𝕜 ψ x := by
-  ext i j; simp only [rmap_apply, Matrix.smul_apply, smul_eq_mul]; exact lift_mul 𝕜 ψ hc (hx i j)
+  ext i j; simp only [Matrix.smul_apply, smul_eq_mul]; exact lift_mul 𝕜 ψ hc (hx i j)
 
 private theorem rmap_one : rmap 𝕜 ψ (1 : Matrix (Fin 2) (Fin 2) F) = 1 := by
   ext i j
@@ -694,9 +688,9 @@ private theorem col_ne_zero {Q : Matrix (Fin 2) (Fin 2) K} (hQ : Q.det ≠ 0) (j
   apply hQ
   rw [Matrix.det_fin_two]
   fin_cases j
-  · simp only [Fin.zero_eta, Fin.isValue] at h0 h1
+  · simp only [Fin.zero_eta] at h0 h1
     rw [h0, h1, zero_mul, mul_zero, sub_zero]
-  · simp only [Fin.mk_one, Fin.isValue] at h0 h1
+  · simp only [Fin.mk_one] at h0 h1
     rw [h0, h1, zero_mul, mul_zero, sub_zero]
 
 private theorem conj_apply_one_zero_ne_zero {Q X : Matrix (Fin 2) (Fin 2) K} (hQ : Q.det ≠ 0)
@@ -763,7 +757,7 @@ private theorem exists_conj_E12 {N : Matrix (Fin 2) (Fin 2) K} (hN : N * N = 0) 
   · intro hQ
     obtain ⟨c, hc, hQc⟩ := Matrix.exists_mulVec_eq_zero_iff.2 hQ
     have key : !![w 0, v 0; w 1, v 1] *ᵥ c = c 0 • w + c 1 • v := by
-      ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
+      ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct] <;> ring
     have hsum : c 0 • w + c 1 • v = 0 := by rw [← key, hQc]
     have h1 : c 1 = 0 := by
       have happ := congrArg (fun u => N *ᵥ u) hsum
@@ -788,10 +782,10 @@ private theorem exists_conj_E12 {N : Matrix (Fin 2) (Fin 2) K} (hN : N * N = 0) 
     have h11 := congrFun hNw 1
     simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.zero_apply] at h10 h11
     ext i j; fin_cases i <;> fin_cases j
-    · simpa [Matrix.mul_apply, Fin.sum_univ_two] using h10
-    · simp [Matrix.mul_apply, Fin.sum_univ_two, hw, Matrix.mulVec, dotProduct]
+    · simpa [Matrix.mul_apply] using h10
+    · simp [Matrix.mul_apply, Fin.sum_univ_two, hw, Matrix.mulVec]
     · simpa [Matrix.mul_apply, Fin.sum_univ_two] using h11
-    · simp [Matrix.mul_apply, Fin.sum_univ_two, hw, Matrix.mulVec, dotProduct]
+    · simp [Matrix.mul_apply, Fin.sum_univ_two, hw, Matrix.mulVec]
 
 private theorem eq_top_of_conj_single (A : Submodule K (Matrix (Fin 2) (Fin 2) K))
     {Q : Matrix (Fin 2) (Fin 2) K} (hQ : Q.det ≠ 0)
@@ -849,12 +843,12 @@ private theorem span_eq_top_of_forall_mulVec_not_mem [IsAlgClosed K] {G : Type} 
   have hNdet : N.det = 0 := by
     have h := hlam.eq_zero
     simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow,
-      Polynomial.eval_X, one_mul] at h
+      Polynomial.eval_X] at h
     rw [Matrix.trace_fin_two, Matrix.det_fin_two] at h
     rw [hNdef, Matrix.det_fin_two]
     simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply_eq,
       Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0),
-      smul_eq_mul, mul_one, mul_zero, sub_zero]
+      mul_one, mul_zero, sub_zero]
     linear_combination h
   have hNN : N * N = N.trace • N := mul_self_eq_of_det_eq_zero hNdet
   by_cases ht : N.trace = 0
@@ -874,11 +868,11 @@ private theorem span_eq_top_of_forall_mulVec_not_mem [IsAlgClosed K] {G : Type} 
       rw [ha₀₀, conj_smul_conj, conj_sub_conj, conj_smul_conj, conj_mul_conj hQu, cjN, ← hMdef]
       ext i j
       simp only [Matrix.smul_apply, Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_two, Matrix.single,
-        Matrix.of_apply, smul_eq_mul]
+        Matrix.of_apply]
       fin_cases i <;> fin_cases j <;> simp [hc]
     have cj₁₁ : Q⁻¹ * (1 - a₀₀) * Q = Matrix.single 1 1 1 := by
       rw [conj_sub_conj, conj_one_conj hQu, cj₀₀]
-      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.single]
+      ext i j; fin_cases i <;> fin_cases j <;> simp
     set a₁₀ := (M 1 0)⁻¹ • ((1 - a₀₀) * X x₁ * a₀₀) with ha₁₀
     have ha₁₀A : a₁₀ ∈ A := A.smul_mem _ (hmul (hmul (A.sub_mem h1 ha₀₀A) (hX x₁)) ha₀₀A)
     have cj₁₀ : Q⁻¹ * a₁₀ * Q = Matrix.single 1 0 1 := by
@@ -888,10 +882,10 @@ private theorem span_eq_top_of_forall_mulVec_not_mem [IsAlgClosed K] {G : Type} 
         smul_eq_mul]
       fin_cases i <;> fin_cases j <;> simp [hc]
     have cj₀₁ : Q⁻¹ * N * Q = Matrix.single 0 1 1 := by
-      rw [cjN]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.single]
+      rw [cjN]; ext i j; fin_cases i <;> fin_cases j <;> simp
     refine eq_top_of_conj_single A hQ fun i j => ?_
     fin_cases i <;> fin_cases j
-    all_goals (try simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue])
+    all_goals (try simp only [Fin.zero_eta, Fin.mk_one])
     · exact ⟨a₀₀, ha₀₀A, cj₀₀⟩
     · exact ⟨N, hNA, cj₀₁⟩
     · exact ⟨a₁₀, ha₁₀A, cj₁₀⟩
@@ -920,19 +914,19 @@ private theorem span_eq_top_of_forall_mulVec_not_mem [IsAlgClosed K] {G : Type} 
     have cjV : Q⁻¹ * V * Q = !![0, (Q⁻¹ * X x₂ * Q) 0 1; 0, 0] := by
       rw [hV, conj_mul_conj hQu, conj_mul_conj hQu, conj_sub_conj, conj_one_conj hQu, cje, E11_mul_mul_E22]
     have cj₀₀ : Q⁻¹ * e * Q = Matrix.single 0 0 1 := by
-      rw [cje]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.single]
+      rw [cje]; ext i j; fin_cases i <;> fin_cases j <;> simp
     have cj₁₁ : Q⁻¹ * (1 - e) * Q = Matrix.single 1 1 1 := by
       rw [conj_sub_conj, conj_one_conj hQu, cje]
-      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.single]
+      ext i j; fin_cases i <;> fin_cases j <;> simp
     have cj₁₀ : Q⁻¹ * (((Q⁻¹ * X x₁ * Q) 1 0)⁻¹ • U) * Q = Matrix.single 1 0 1 := by
       rw [conj_smul_conj, cjU]
-      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.single, hu]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [hu]
     have cj₀₁ : Q⁻¹ * (((Q⁻¹ * X x₂ * Q) 0 1)⁻¹ • V) * Q = Matrix.single 0 1 1 := by
       rw [conj_smul_conj, cjV]
-      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.single, hv]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [hv]
     refine eq_top_of_conj_single A hQ fun i j => ?_
     fin_cases i <;> fin_cases j
-    all_goals (try simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue])
+    all_goals (try simp only [Fin.zero_eta, Fin.isValue])
     · exact ⟨e, heA, cj₀₀⟩
     · exact ⟨_, A.smul_mem _ hVA, cj₀₁⟩
     · exact ⟨_, A.smul_mem _ hUA, cj₁₀⟩
@@ -979,7 +973,7 @@ private theorem span_range_eq_top_of_forall_exists_mulVec_not_mem
   apply hY0
   ext i j
   have hij := congrFun (congrFun hYb0 i) j
-  simp only [Matrix.map_apply, Matrix.zero_apply] at hij
+  simp only [Matrix.zero_apply] at hij
   exact (map_eq_zero_iff e e.injective).mp hij
 
 end FiniteDescent

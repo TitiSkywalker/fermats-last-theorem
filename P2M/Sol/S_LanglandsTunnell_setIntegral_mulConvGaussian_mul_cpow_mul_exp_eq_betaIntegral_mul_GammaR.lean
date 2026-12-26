@@ -1,9 +1,14 @@
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+module
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 
-import Theorems.Thm_LanglandsTunnell_mellin_mulConvGaussian_mul_discreteProfile_eq_GammaC_mul_GammaC_div
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_mellin_mulConvGaussian_mul_discreteProfile_eq_GammaC_mul_GammaC_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_setIntegral_mulConvGaussian_mul_cpow_mul_exp_eq_betaIntegral_mul_GammaR
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem solution
     unfold mellin
     rw [← integral_const_mul]
     refine setIntegral_congr_fun measurableSet_Ioi fun y hy => ?_
-    simp only [smul_eq_mul]
+    simp only
     have hy0 : (y : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (ne_of_gt hy)
     have epow : (y : ℂ) ^ (z - 1 - 1) * (y : ℂ) ^ ((0 : ℂ) + ((2 : ℕ) : ℂ) / 2) = (y : ℂ) ^ (z - 1) := by
       rw [← Complex.cpow_add _ _ hy0]; congr 1; push_cast; ring

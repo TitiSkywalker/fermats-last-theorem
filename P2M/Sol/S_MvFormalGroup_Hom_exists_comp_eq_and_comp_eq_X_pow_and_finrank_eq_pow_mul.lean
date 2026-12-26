@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Theorems.Thm_MvFormalGroup_Hom_exists_subst_eq_X_and_coeff_subst_eq_zero_of_not_dvd
-import Theorems.Thm_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_ite_X_pow_eq
-import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Theorems.Thm_MvFormalGroup_Hom_exists_subst_eq_X_and_coeff_subst_eq_zero_of_not_dvd
+public import Theorems.Thm_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_ite_X_pow_eq
+public import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_Hom_exists_comp_eq_and_comp_eq_X_pow_and_finrank_eq_pow_mul
 attribute [-instance] MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing instTopologicallyFGOfFiniteType
 attribute [-simp] MvFormalGroup.Hom.toPowerSeries_sub MvFormalGroup.linearPartHom_intCast MvFormalGroup.constantCoeff_negSeries MvFormalGroup.toPowerSeries_invHom MvFormalGroup.linearPartHom_neg MvFormalGroup.End.toPowerSeries_sub MvFormalGroup.End.toPowerSeries_neg MvFormalGroup.constantCoeff_invSeries MvFormalGroup.negApprox_zero MvFormalGroup.Hom.toPowerSeries_neg MvFormalGroup.Hom.toPowerSeries_neg'
@@ -1047,7 +1052,7 @@ theorem linearPart_rho : linearPart D.rho =
     by_cases ht : t ∈ D.T
     · simp [ht]
     · by_cases htl : t = l
-      · subst htl; simp [ht]
+      · subst htl; simp
       · simp [ht, htl, Ne.symm htl]
   have hα : linearPart (fun m => MvPowerSeries.map σ (D.α m)) = (linearPart D.α).map σ := by
     ext m l

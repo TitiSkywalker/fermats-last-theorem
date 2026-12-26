@@ -1,8 +1,13 @@
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
-import Theorems.Thm_Algebra_Etale_exists_isIdempotentElem_mul_eq_mul_and_not_mem_iff
-import Theorems.Thm_Algebra_Etale_exists_finite_etale_forall_existsUnique_comp_eq
-import Theorems.Thm_Algebra_Etale_finite_etale_faithfullyFlat_away_of_isIdempotentElem
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
+public import Theorems.Thm_Algebra_Etale_exists_isIdempotentElem_mul_eq_mul_and_not_mem_iff
+public import Theorems.Thm_Algebra_Etale_exists_finite_etale_forall_existsUnique_comp_eq
+public import Theorems.Thm_Algebra_Etale_finite_etale_faithfullyFlat_away_of_isIdempotentElem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_finite_etale_faithfullyFlat_finComb_basis_of_forall_isAlgClosed
 
 set_option autoImplicit false
@@ -108,7 +113,7 @@ theorem exists_algHom_of_nsmul {B : Type} [CommRing B] [Algebra S B] (ι : Spec 
     rw [Spec.map_comp, ← hι, ← Category.assoc, hz, y.2]
   refine ⟨{ toRingHom := g.hom, commutes' := fun r => ?_ }, ?_⟩
   · have := congrArg (fun k : CommRingCat.of S ⟶ CommRingCat.of C => k.hom r) hg
-    simpa using this
+    exact this
   · apply Subtype.ext
     rw [pt_val, ← hz]
     rfl

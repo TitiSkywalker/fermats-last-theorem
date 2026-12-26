@@ -1,5 +1,10 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_heckeAlgebra_exists_surjective_ringHom_of_dvd
 
 set_option autoImplicit false

@@ -1,6 +1,12 @@
-import Definitions.Def_CuspForm_Petersson
-import Definitions.Def_AutomorphicForm_FundamentalDomainVolume
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_Petersson
+public import Definitions.Def_AutomorphicForm_FundamentalDomainVolume
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_petersson_self_eq_zero_iff
 
 set_option autoImplicit false
@@ -110,7 +116,7 @@ theorem eq_zero_of_eqOn_fdo (f : CuspForm (CongruenceSubgroup.Gamma0 N) k)
     have hmem : ((twoI : ℍ) : ℂ) ∈ UpperHalfPlane.coe '' ModularGroup.fdo := ⟨twoI, twoI_mem_fdo, rfl⟩
     filter_upwards [hopen.mem_nhds hmem] with z hz
     obtain ⟨τ, hτ, rfl⟩ := hz
-    simp only [hG, Function.comp_apply, Pi.zero_apply, UpperHalfPlane.ofComplex_apply]
+    simp only [hG, Function.comp_apply, UpperHalfPlane.ofComplex_apply]
     exact hf τ hτ
   have hzero := han.eqOn_zero_of_preconnected_of_eventuallyEq_zero hpre hz₀ hev
   ext τ
@@ -217,7 +223,7 @@ theorem petersson_self_eq_zero_iff' (f : CuspForm (CongruenceSubgroup.Gamma0 N) 
   · rintro rfl
     rw [petersson_self_eq_integral]
     have : selfDensity (0 : CuspForm (CongruenceSubgroup.Gamma0 N) k) = fun _ => 0 := by
-      funext τ; simp [selfDensity, tr, SlashAction.zero_slash]
+      funext τ; simp [selfDensity, tr]
     simp [this]
 
 end fin

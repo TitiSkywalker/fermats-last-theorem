@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_NumberField_PrincipalLevel
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_isotypicCuspSubmodule_principal_le_isotypicCuspSubmodule_principal_of_le_of_ne_bot
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_NumberField_PrincipalLevel
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_isotypicCuspSubmodule_principal_le_isotypicCuspSubmodule_principal_of_le_of_ne_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

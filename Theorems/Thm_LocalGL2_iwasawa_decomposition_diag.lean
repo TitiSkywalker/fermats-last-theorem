@@ -1,6 +1,12 @@
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import P2M.Util
-import P2M.Sol.S_LocalGL2_iwasawa_decomposition_diag
+module
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import P2M.Util
+public import P2M.Sol.S_LocalGL2_iwasawa_decomposition_diag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem LocalGL2.iwasawa_decomposition_diag (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K] (g : GL (Fin 2) K) :

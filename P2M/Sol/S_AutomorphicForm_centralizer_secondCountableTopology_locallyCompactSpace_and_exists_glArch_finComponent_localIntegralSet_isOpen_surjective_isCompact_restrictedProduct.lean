@@ -1,11 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_centralizer_secondCountableTopology_locallyCompactSpace_and_exists_glArch_finComponent_localIntegralSet_isOpen_surjective_isCompact_restrictedProduct
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -74,7 +76,7 @@ def pairMat (m : Matrix (Fin 2) (Fin 2) A) (m' : Matrix (Fin 2) (Fin 2) B) : Mat
 theorem pairMat_mul (m₁ m₂ : Matrix (Fin 2) (Fin 2) A) (m₁' m₂' : Matrix (Fin 2) (Fin 2) B) :
     pairMat (m₁ * m₂) (m₁' * m₂') = pairMat m₁ m₁' * pairMat m₂ m₂' := by
   ext i j
-  · simp [Matrix.mul_apply, Prod.fst_sum]
+  · simp [Matrix.mul_apply]
   · simp [Matrix.mul_apply, Prod.snd_sum]
 
 theorem pairMat_one : pairMat (1 : Matrix (Fin 2) (Fin 2) A) (1 : Matrix (Fin 2) (Fin 2) B) = 1 := by
@@ -320,7 +322,7 @@ theorem isOpen_setOf_forall_not_mem_finComponent_mem (S : Finset (HeightOneSpect
             ((h⁻¹ : GL (Fin 2) (FiniteAdeleRing (𝓞 K) K)) : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) i j) ⁻¹' V) := by
     ext h
     simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_inter_iff, Set.mem_preimage, hV,
-      AutomorphicForm.mem_localIntegralSet, ← map_inv, finComponent_apply]
+      AutomorphicForm.mem_localIntegralSet, finComponent_apply]
     constructor
     · intro H i j
       exact ⟨fun v hv => (H v hv).1 i j, fun v hv => (H v hv).2 i j⟩
@@ -335,7 +337,7 @@ theorem isOpen_PS (S : Finset (HeightOneSpectrum (𝓞 K))) :
   have : {b : T K γ | ∀ v ∉ S, p K γ v b ∈ U K γ v} =
       Subtype.val ⁻¹' ((glFin (𝓞 K) K) ⁻¹' {h : GL (Fin 2) (FiniteAdeleRing (𝓞 K) K) |
         ∀ v ∉ S, finComponent (𝓞 K) K v h ∈ AutomorphicForm.localIntegralSet K v}) := by
-    ext b; simp only [Set.mem_setOf_eq, Set.mem_preimage, mem_U, coe_p]; rfl
+    ext b; simp only [Set.mem_setOf_eq, Set.mem_preimage, coe_p]; rfl
   rw [this]
   exact ((isOpen_setOf_forall_not_mem_finComponent_mem K S).preimage (continuous_glFin (𝓞 K) K)).preimage
     continuous_subtype_val

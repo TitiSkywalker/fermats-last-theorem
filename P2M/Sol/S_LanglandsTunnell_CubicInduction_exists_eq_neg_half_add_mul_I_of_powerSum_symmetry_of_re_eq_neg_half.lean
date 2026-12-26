@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_eq_neg_half_add_mul_I_of_powerSum_symmetry_of_re_eq_neg_half
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ theorem core (ν : Fin 3 → ℂ)
 
   have hc1 : (starRingEnd ℂ) e₁ = -e₁ := conj_eq_neg_of_re_eq_zero hp1
 
-  have h2e : 2 * e₂ = e₁ ^ 2 - (x ^ 2 + y ^ 2 + w ^ 2) := by simp only [he₁, he₂]; ring
+  have h2e : 2 * e₂ = e₁ ^ 2 - (x ^ 2 + y ^ 2 + w ^ 2) := by simp only [he₁]; ring
   have he1sq_im : (e₁ ^ 2).im = 0 := by
     rw [pow_two, Complex.mul_im, hp1]; ring
   have hp2 : e₂.im = 0 := by
@@ -39,7 +45,7 @@ theorem core (ν : Fin 3 → ℂ)
     simpa using this
   have hc2 : (starRingEnd ℂ) e₂ = e₂ := conj_eq_self_of_im_eq_zero hp2
 
-  have h3e : 3 * e₃ = (x ^ 3 + y ^ 3 + w ^ 3) - e₁ ^ 3 + 3 * (e₁ * e₂) := by simp only [he₁, he₂, he₃]; ring
+  have h3e : 3 * e₃ = (x ^ 3 + y ^ 3 + w ^ 3) - e₁ ^ 3 + 3 * (e₁ * e₂) := by simp only [he₁, he₂]; ring
   have he1cube_re : (e₁ ^ 3).re = 0 := by
     have : e₁ ^ 3 = e₁ * (e₁ * e₁) := by ring
     rw [this, Complex.mul_re, Complex.mul_re, Complex.mul_im, hp1]; ring
@@ -47,14 +53,14 @@ theorem core (ν : Fin 3 → ℂ)
   have hp3 : e₃.re = 0 := by
     have : (3 * e₃).re = 0 := by
       rw [h3e, Complex.add_re, Complex.sub_re, h3, he1cube_re]
-      rw [show ((3 : ℂ) * (e₁ * e₂)).re = 3 * (e₁ * e₂).re by simp [Complex.mul_re]]
+      rw [show ((3 : ℂ) * (e₁ * e₂)).re = 3 * (e₁ * e₂).re by simp]
       rw [he1e2_re]; ring
-    have : (3 : ℝ) * e₃.re = 0 := by simpa [Complex.mul_re] using this
+    have : (3 : ℝ) * e₃.re = 0 := by simpa using this
     linarith
   have hc3 : (starRingEnd ℂ) e₃ = -e₃ := conj_eq_neg_of_re_eq_zero hp3
 
   let f : ℂ → ℂ := fun t => (t - x) * (t - y) * (t - w)
-  have hf : ∀ t, f t = t ^ 3 - e₁ * t ^ 2 + e₂ * t - e₃ := by intro t; simp only [f, he₁, he₂, he₃]; ring
+  have hf : ∀ t, f t = t ^ 3 - e₁ * t ^ 2 + e₂ * t - e₃ := by intro t; simp only [he₁, he₂, he₃]; ring
   have key : ∀ z, f (-(starRingEnd ℂ) z) = -(starRingEnd ℂ) (f z) := by
     intro z
     rw [hf, hf, map_sub, map_add, map_sub, map_pow, map_mul, map_mul, map_pow, hc1, hc2, hc3]
@@ -67,11 +73,11 @@ theorem core (ν : Fin 3 → ℂ)
   have hroot' : f (-(starRingEnd ℂ) x) = 0 := by rw [key, hroot, map_zero, neg_zero]
   have hconjx : -(starRingEnd ℂ) x = 1 / 2 + σ * I := by
     apply Complex.ext
-    · simp only [Complex.neg_re, Complex.conj_re, h0, Complex.add_re, Complex.mul_re, Complex.I_re, Complex.I_im,
+    · simp only [Complex.neg_re, Complex.conj_re, h0, Complex.add_re, Complex.mul_re, Complex.I_im,
         Complex.ofReal_re, Complex.ofReal_im]
       norm_num
     · simp only [Complex.neg_im, Complex.conj_im, hσ, Complex.add_im, Complex.mul_im, Complex.I_re, Complex.I_im,
-        Complex.ofReal_re, Complex.ofReal_im, neg_neg]
+        Complex.ofReal_re, neg_neg]
       norm_num
   rw [hconjx] at hroot'
 
@@ -95,7 +101,7 @@ theorem core (ν : Fin 3 → ℂ)
     have hyre : y.re = 0 := by
       have hwre : w.re = 1 / 2 := by rw [hweq]; simp
       have := hp1
-      simp only [he₁, Complex.add_re, h0, hwre] at this
+      simp only [he₁, Complex.add_re, hwre] at this
       linarith
     refine ⟨σ, y.im, hxeq, Or.inr ⟨hweq, ?_⟩⟩
     apply Complex.ext <;> simp [hyre]

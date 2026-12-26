@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_subst_eq_X_and_span_subst_varpi_eq_of_not_and
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_conj_of_subst_eq_X
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_smul_add_smul_mem_span_varpi_of_addCoboundary_mem_of_span_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_subst_eq_X_and_span_subst_varpi_eq_of_not_and
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_conj_of_subst_eq_X
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_smul_add_smul_mem_span_varpi_of_addCoboundary_mem_of_span_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_smul_add_smul_mem_span_varpi_of_addCoboundary_mem_of_not_and
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -48,7 +53,7 @@ theorem subst_mem_span_range {ι τ : Type*} {φ : Fin 2 → MvPowerSeries τ k}
     subst φ f ∈ Ideal.span (Set.range fun j => subst φ (v j)) := by
   have h := Ideal.mem_map_of_mem (MvPowerSeries.substAlgHom hφ).toRingHom hf
   rw [Ideal.map_span, ← Set.range_comp] at h
-  simpa [MvPowerSeries.substAlgHom_apply, Function.comp_def] using h
+  simpa [Function.comp_def] using h
 
 theorem subst_mem_span_range₂ {ι : Type*} {T : Fin 2 ⊕ Fin 2 → MvPowerSeries (Fin 2 ⊕ Fin 2) k} (hT : HasSubst T)
     {v : ι → MvPowerSeries (Fin 2 ⊕ Fin 2) k} {f : MvPowerSeries (Fin 2 ⊕ Fin 2) k}
@@ -56,7 +61,7 @@ theorem subst_mem_span_range₂ {ι : Type*} {T : Fin 2 ⊕ Fin 2 → MvPowerSer
     subst T f ∈ Ideal.span (Set.range fun j => subst T (v j)) := by
   have h := Ideal.mem_map_of_mem (MvPowerSeries.substAlgHom hT).toRingHom hf
   rw [Ideal.map_span, ← Set.range_comp] at h
-  simpa [MvPowerSeries.substAlgHom_apply, Function.comp_def] using h
+  simpa [Function.comp_def] using h
 
 theorem mem_span_X_of_constantCoeff {σ : Type*} [Fintype σ] [DecidableEq σ] :
     ∀ (T : Finset σ) (f : MvPowerSeries σ k), (∀ d : σ →₀ ℕ, (∀ s ∈ T, d s = 0) → coeff d f = 0) →
@@ -110,7 +115,7 @@ theorem subst_mem_span_of_constantCoeff {τ : Type*} {a : Fin 2 → MvPowerSerie
     have hd0 : d = 0 := Finsupp.ext fun s => hd s (Finset.mem_univ s)
     rw [hd0, MvPowerSeries.coeff_zero_eq_constantCoeff_apply, hf])
   have h' : f ∈ Ideal.span (Set.range (MvPowerSeries.X : Fin 2 → MvPowerSeries (Fin 2) k)) := by
-    simpa [Set.image_univ] using h
+    simpa using h
   have h2 := subst_mem_span_range ha h'
   simp only [subst_X ha] at h2
   exact h2
@@ -365,7 +370,7 @@ theorem transport (X₀ X₁ : SpecialFormalODModule q j₀)
   rw [hI] at hf
   have h := subst_mem_span_range hβS hf
   simp only [hβαg] at h
-  simpa using h
+  exact h
 
 end main
 

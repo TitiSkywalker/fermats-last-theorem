@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_BinaryFormRep
+module
+public import Mathlib
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_BinaryFormRep
 
-import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
-import P2M.Util
+public import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_finrank_coeffH1par_gamma0_le_finrank_coeffH1par_top_induced
 
 set_option autoImplicit false
@@ -254,7 +259,7 @@ theorem exists_pow_smul_eq (g : SL(2, ℤ)) : ∃ M : ℕ, 0 < M ∧ ∀ x : X0 
   have h : (MulAction.toPermHom SL(2, ℤ) (X0 N) g) ^ Fintype.card (Equiv.Perm (X0 N)) = 1 := pow_card_eq_one
   rw [← map_pow] at h
   have := Equiv.congr_fun h x
-  simpa using this
+  exact this
 
 end Power
 p2m_reactivate "P2MW.S_HeckeEis_finrank_coeffH1par_gamma0_le_finrank_coeffH1par_top_induced.HeckeEis P2MW.S_HeckeEis_finrank_coeffH1par_gamma0_le_finrank_coeffH1par_top_induced.HeckeEis.UBSol"

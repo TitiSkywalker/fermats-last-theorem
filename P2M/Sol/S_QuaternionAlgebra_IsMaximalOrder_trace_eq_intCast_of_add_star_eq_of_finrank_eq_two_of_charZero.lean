@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_trace_eq_intCast_of_add_star_eq_of_finrank_eq_two_of_charZero
 
 set_option autoImplicit false
@@ -23,18 +28,18 @@ theorem mul_self_eq_trace_smul_sub_det {k : Type*} [Field k] {V : Type*} [AddCom
   set C := LinearMap.toMatrix bV bV Φ
   ext i j
   rw [Matrix.trace_fin_two, Matrix.det_fin_two]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.one_apply] <;> ring
 
 theorem a_ne_zero {a b : ℚ} {q q' : ℕ} [Fact q.Prime] [Fact q'.Prime] (hB : IsIndefiniteRamifiedExactlyAt a b q q') : a ≠ 0 := by
   intro ha
   have hu := QuaternionAlgebra.IsIndefiniteRamifiedExactlyAt.isUnit_of_ne_zero hB (⟨0, 1, 0, 0⟩ : ℍ[ℚ, a, b]) (by
     intro h; have := congrArg QuaternionAlgebra.imI h; simp at this)
-  have hn : nrd (⟨0, 1, 0, 0⟩ : ℍ[ℚ, a, b]) = 0 := by simp [nrd, ha]
+  have hn : nrd (⟨0, 1, 0, 0⟩ : ℍ[ℚ, a, b]) = 0 := by simp [ha]
   obtain ⟨u, hu'⟩ := hu
   have nm : ∀ x y : ℍ[ℚ, a, b], nrd (x * y) = nrd x * nrd y := by
     intro x y; obtain ⟨x₀, x₁, x₂, x₃⟩ := x; obtain ⟨y₀, y₁, y₂, y₃⟩ := y
     simp only [QuaternionAlgebra.mk_mul_mk, nrd_mk]; ring
-  have h1 : nrd ((u : ℍ[ℚ, a, b]) * ((u⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b])) = 1 := by rw [Units.mul_inv]; simp [nrd]
+  have h1 : nrd ((u : ℍ[ℚ, a, b]) * ((u⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b])) = 1 := by rw [Units.mul_inv]; simp
   rw [nm, hu', hn, zero_mul] at h1
   exact zero_ne_one h1
 
@@ -42,12 +47,12 @@ theorem b_ne_zero {a b : ℚ} {q q' : ℕ} [Fact q.Prime] [Fact q'.Prime] (hB : 
   intro hb
   have hu := QuaternionAlgebra.IsIndefiniteRamifiedExactlyAt.isUnit_of_ne_zero hB (⟨0, 0, 1, 0⟩ : ℍ[ℚ, a, b]) (by
     intro h; have := congrArg QuaternionAlgebra.imJ h; simp at this)
-  have hn : nrd (⟨0, 0, 1, 0⟩ : ℍ[ℚ, a, b]) = 0 := by simp [nrd, hb]
+  have hn : nrd (⟨0, 0, 1, 0⟩ : ℍ[ℚ, a, b]) = 0 := by simp [hb]
   obtain ⟨u, hu'⟩ := hu
   have nm : ∀ x y : ℍ[ℚ, a, b], nrd (x * y) = nrd x * nrd y := by
     intro x y; obtain ⟨x₀, x₁, x₂, x₃⟩ := x; obtain ⟨y₀, y₁, y₂, y₃⟩ := y
     simp only [QuaternionAlgebra.mk_mul_mk, nrd_mk]; ring
-  have h1 : nrd ((u : ℍ[ℚ, a, b]) * ((u⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b])) = 1 := by rw [Units.mul_inv]; simp [nrd]
+  have h1 : nrd ((u : ℍ[ℚ, a, b]) * ((u⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b])) = 1 := by rw [Units.mul_inv]; simp
   rw [nm, hu', hn, zero_mul] at h1
   exact zero_ne_one h1
 
@@ -81,7 +86,7 @@ theorem solution
   have θneg : ∀ x : ↥Λ, θ (-x) = -θ x := fun x => by rw [← hθ', map_neg, hθ']
   have h10 : (1 : Module.End k V) ≠ 0 := by
     obtain ⟨v, hv⟩ := exists_ne (0 : V)
-    intro h; apply hv; have := congrArg (fun T : Module.End k V => T v) h; simpa using this
+    intro h; apply hv; have := congrArg (fun T : Module.End k V => T v) h; exact this
 
   have θrat : ∀ (c : ℚ) (hc : ((c : ℚ) : ℍ[ℚ, a, b]) ∈ Λ), θ ⟨(c : ℍ[ℚ, a, b]), hc⟩ = (c : k) • (1 : Module.End k V) := by
     intro c hc
@@ -197,7 +202,7 @@ theorem solution
   set m₂ := (m : ℍ[ℚ, a, b]).imJ
   set m₃ := (m : ℍ[ℚ, a, b]).imK
   have hz : (m : ℍ[ℚ, a, b]) - star (m : ℍ[ℚ, a, b]) = (2 * m₁) • qi + (2 * m₂) • qj + (2 * m₃) • qk := by
-    ext <;> simp [qi, qj, qk, m₁, m₂, m₃, QuaternionAlgebra.star_mk] <;> ring
+    ext <;> simp [qi, qj, qk, m₁, m₂, QuaternionAlgebra.star_mk] <;> ring
 
   obtain ⟨d₁, hd₁0, hd₁⟩ := exists_natCast_smul_mem_of_mem_span (hspan ((2 * m₁) • qi))
   obtain ⟨d₂, hd₂0, hd₂⟩ := exists_natCast_smul_mem_of_mem_span (hspan ((2 * m₂) • qj))

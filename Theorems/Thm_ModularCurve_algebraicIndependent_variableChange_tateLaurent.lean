@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateFormal
-import P2M.Util
-import P2M.Sol.S_ModularCurve_algebraicIndependent_variableChange_tateLaurent
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateFormal
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_algebraicIndependent_variableChange_tateLaurent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] WeierstrassCurve.Generic.isElliptic_curve
 attribute [-simp] WeierstrassCurve.Generic.poly_map_classify WeierstrassCurve.Generic.poly_a₆ WeierstrassCurve.Generic.poly_a₁ WeierstrassCurve.Generic.classify_X WeierstrassCurve.Generic.coeffs_two WeierstrassCurve.Generic.coeffs_one WeierstrassCurve.Generic.curve_a₄ WeierstrassCurve.Generic.coeffs_three WeierstrassCurve.Generic.poly_a₄ WeierstrassCurve.Generic.poly_a₃ WeierstrassCurve.Generic.poly_a₂ WeierstrassCurve.Generic.coeffs_zero WeierstrassCurve.Generic.curve_a₂ WeierstrassCurve.Generic.coeffs_four WeierstrassCurve.Generic.curve_a₆ WeierstrassCurve.Generic.curve_a₁ WeierstrassCurve.Generic.curve_a₃
 

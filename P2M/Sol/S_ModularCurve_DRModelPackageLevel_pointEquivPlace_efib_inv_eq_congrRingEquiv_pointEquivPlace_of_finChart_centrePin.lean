@@ -1,29 +1,25 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_ModularCurve_ReductionOfPointsAgreesModL
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_FibreModel
-import Definitions.Def_ModularCurve_SpecializationMap
-import Definitions.Def_ModularCurve_FibreModelCuspChart
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import Theorems.Thm_AlgebraicCurve_CurveModel_pointEquivPlace_comp_eq_congrRingEquiv_of_fromSpecStalk_comp_eq
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
-import Theorems.Thm_AlgebraicCurve_CurveModel_infinite_place
-import Theorems.Thm_ModularCurve_IgusaScheme_qExpand_jq_mem_chartAlgFin_and_jFull_mem_chartAlg
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldFullC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_ModularCurve_ReductionOfPointsAgreesModL
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_ModularCurve_FibreModel
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Definitions.Def_ModularCurve_FibreModelCuspChart
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
+public import Theorems.Thm_AlgebraicCurve_CurveModel_pointEquivPlace_comp_eq_congrRingEquiv_of_fromSpecStalk_comp_eq
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
+public import Theorems.Thm_AlgebraicCurve_CurveModel_infinite_place
+public import Theorems.Thm_ModularCurve_IgusaScheme_qExpand_jq_mem_chartAlgFin_and_jFull_mem_chartAlg
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldFullC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_pointEquivPlace_efib_inv_eq_congrRingEquiv_pointEquivPlace_of_finChart_centrePin
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_frobeniusModL ModularCurve.coe_frobeniusDegZeroPullbackModL ModularCurve.coe_frobeniusDegZeroPushforwardModL
@@ -118,7 +114,7 @@ private theorem e3_ffPull_apply (f : L₂) : e3_ffPull M₁ M₂ θ f = M₁.ffE
 
 private theorem e3_ffMap_baseToFunctionField (hθ : θ ≫ M₂.toBase = M₁.toBase) (a : K) :
     e3_ffMap θ (baseToFunctionField M₂.toBase a) = baseToFunctionField M₁.toBase a := by
-  simp only [baseToFunctionField, RingHom.comp_apply]
+  simp only [RingHom.comp_apply]
   erw [e3_ffMap_germ_apply θ ⊤ trivial]
   rw [← hθ]
   rfl
@@ -381,7 +377,7 @@ private theorem e3_forall_eq_equivOfEq_symm_of_fixes_generators (κ : Type*) [Fi
   let ψ : ↥(modularFunctionFieldC κ N) →ₐ[κ] ↥(modularFunctionFieldC κ N) :=
     { Φ.comp (IntermediateField.equivOfEq rfl).toRingEquiv.toRingHom with
       commutes' := fun a => by
-        simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe,
+        simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe,
           RingHom.coe_comp, Function.comp_apply]
         exact (congrArg Φ ((IntermediateField.equivOfEq rfl).commutes a)).trans (hΦK a) }
   have hψ : ψ = AlgHom.id κ _ := by

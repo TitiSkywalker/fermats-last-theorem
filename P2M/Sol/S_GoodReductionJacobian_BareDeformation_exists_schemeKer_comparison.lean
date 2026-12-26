@@ -1,8 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_coe_nsmul_eq_comp_schemeNsmul
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_coe_nsmul_eq_comp_schemeNsmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_exists_schemeKer_comparison
 
 set_option autoImplicit false
@@ -114,7 +119,7 @@ private theorem _root_.GoodReductionJacobian.BareDeformation.schemeNsmul_comp_g 
     RelativeGroupLaw.idPoint
   have h1 := congrArg Subtype.val h
   simp only [pushG_coe, RelativeGroupLaw.coe_nsmul_eq_comp_schemeNsmul, Category.id_comp] at h1
-  simpa [Category.assoc] using h1
+  simpa using h1
 
 p2m_export "GoodReductionJacobian.BareDeformation" "schemeNsmul_comp_g"
 

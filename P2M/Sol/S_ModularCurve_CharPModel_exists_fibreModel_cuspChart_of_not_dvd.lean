@@ -1,26 +1,14 @@
-import Definitions.Def_ModularCurve_SpecializationMap
-import Definitions.Def_ModularCurve_FibreModelCuspChart
-import Theorems.Thm_ModularCurve_CharPModel_exists_fibreModel_cuspChart
-import Theorems.Thm_ModularCurve_CharPModel_exists_integral_lift_jChart_and_jInvChart
-import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_exists_phiIrreducible
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_transcendental_jq
-import Theorems.Thm_ModularCurve_minpoly_jqN_eq_toAdjoin
-import Theorems.Thm_Subalgebra_isIntegrallyClosed_adjoin_singleton_of_transcendental
-import Theorems.Thm_Polynomial_natDegree_aeval_symm_minpoly_adjoin_coeff_le_of_transcendental
-import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le_mul_dedekindPsi_sub
-import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_prime
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.RingTheory.Polynomial.ScaleRoots
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.NumberTheory.Divisors
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Definitions.Def_ModularCurve_FibreModelCuspChart
+public import Theorems.Thm_ModularCurve_CharPModel_exists_fibreModel_cuspChart
+public import Theorems.Thm_ModularCurve_CharPModel_exists_integral_lift_jChart_and_jInvChart
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le_mul_dedekindPsi_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_exists_fibreModel_cuspChart_of_not_dvd
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.Gamma0Pair.isElliptic WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine
 attribute [-instance] ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
@@ -351,7 +339,7 @@ private theorem map_incRK_minpoly_eq (N : ℕ) [NeZero N] (data : ModularPolynom
   have hcmonic : c.Monic := by
     have := hμmonic
     rw [hc] at this
-    simpa [Polynomial.Monic, Polynomial.leadingCoeff_mul, hKmonic.leadingCoeff] using this
+    simpa [Polynomial.Monic, hKmonic.leadingCoeff] using this
   have hc1 : c = 1 := by
     have hC := Polynomial.eq_C_of_natDegree_eq_zero hcdeg
     have hc0 : c.coeff 0 = 1 := by
@@ -376,7 +364,7 @@ private theorem aeval_cast_coeff_eq (N : ℕ) [NeZero N] (data : ModularPolynomi
       = evalAtJ (data.Φ.coeff i) := by
     have hcoeff : incRK ((minpoly (Algebra.adjoin ℚ ({jq} : Set (LaurentSeries ℚ))) (jqN N)).coeff i) = evalAtJGen (data.Φ.coeff i) := by
       have := congrArg (fun p => Polynomial.coeff p i) (map_incRK_minpoly_eq N data hirr)
-      simpa [Polynomial.coeff_map, ModularPolynomialData.toAdjoin] using this
+      simpa [ModularPolynomialData.toAdjoin] using this
     calc (((minpoly (Algebra.adjoin ℚ ({jq} : Set (LaurentSeries ℚ))) (jqN N)).coeff i : (Algebra.adjoin ℚ ({jq} : Set (LaurentSeries ℚ)))) : (LaurentSeries ℚ))
         = algebraMap ℚ⟮jq⟯ (LaurentSeries ℚ) (incRK ((minpoly (Algebra.adjoin ℚ ({jq} : Set (LaurentSeries ℚ))) (jqN N)).coeff i)) :=
           (RingHom.congr_fun algebraMap_comp_incRK _).symm

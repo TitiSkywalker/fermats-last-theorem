@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_contDiffAt_of_mdifferentiable_im_cpow_mul_of_weight_of_central
 
 set_option autoImplicit false
@@ -74,7 +80,7 @@ theorem norm_uf (hp : 0 < detf p) : ‖uf p‖ = 1 := by
   rw [Real.sqrt_eq_one]
   field_simp
   unfold qf at hq
-  nlinarith [hq]
+  linarith [hq]
 
 theorem uf_ne_zero (hp : 0 < detf p) : uf p ≠ 0 := by
   intro h
@@ -101,23 +107,23 @@ theorem iwasawa (hp : 0 < detf p) :
   have hq : tf p ^ 2 = qf p := tf_sq hp
   ext i j
   simp only [secM, rot, zf_re, zf_im, cos_arg_uf hp, sin_arg_uf hp, Matrix.smul_apply, Matrix.mul_apply,
-    Fin.sum_univ_two, smul_eq_mul, Matrix.of_apply]
+    Fin.sum_univ_two, Matrix.of_apply]
   fin_cases i <;> fin_cases j <;> simp [xf, yf, detf] <;> field_simp <;> unfold qf at hq ⊢
-  · nlinarith [hq]
-  · nlinarith [hq]
+  · linarith [hq]
+  · linarith [hq]
 
 theorem det_rot (θ : ℝ) : (rot θ).det = 1 := by
   have h : Real.cos θ * Real.cos θ + Real.sin θ * Real.sin θ = 1 := by
     rw [← sq, ← sq]; exact Real.cos_sq_add_sin_sq θ
-  simp [rot, Matrix.det_fin_two]
+  simp [rot]
   linarith
 
 theorem det_secM_mul_rot (ζ : ℂ) (θ : ℝ) : (secM ζ * rot θ).det = ζ.im := by
   rw [Matrix.det_mul, det_rot, mul_one]
-  simp [secM, Matrix.det_fin_two]
+  simp [secM]
 
 theorem det_secM (ζ : ℂ) : (secM ζ).det = ζ.im := by
-  simp [secM, Matrix.det_fin_two]
+  simp [secM]
 
 def G (F : (Fin 2 → Fin 2 → ℝ) → ℂ) (k : ℤ) (c₀ σ : ℂ) (p : Fin 2 → Fin 2 → ℝ) : ℂ :=
   (((tf p : ℝ) : ℂ) ^ c₀) * ((uf p) ^ k * ((((yf p : ℝ) : ℂ) ^ (-σ)) * descC F σ (zf p)))
@@ -214,7 +220,7 @@ theorem contDiffAt_zpow_real (k : ℤ) {ζ : ℂ} (hζ : ζ ≠ 0) :
 theorem contDiffAt_tf_cpow (c₀ : ℂ) (hp : 0 < detf p) :
     ContDiffAt ℝ N (fun p : Fin 2 → Fin 2 → ℝ => ((tf p : ℝ) : ℂ) ^ c₀) p := by
   have hslit : ((tf p : ℝ) : ℂ) ∈ Complex.slitPlane := by
-    simp [Complex.slitPlane, tf_pos hp]
+    simp [tf_pos hp]
   have h1 : ContDiffAt ℝ N (fun p : Fin 2 → Fin 2 → ℝ => ((tf p : ℝ) : ℂ)) p :=
     (contDiff_ofReal' N).contDiffAt.comp p (contDiffAt_tf N hp)
   exact (contDiffAt_cpow_const_real N c₀ hslit).comp p h1
@@ -222,7 +228,7 @@ theorem contDiffAt_tf_cpow (c₀ : ℂ) (hp : 0 < detf p) :
 theorem contDiffAt_yf_cpow (c : ℂ) (hp : 0 < detf p) :
     ContDiffAt ℝ N (fun p : Fin 2 → Fin 2 → ℝ => ((yf p : ℝ) : ℂ) ^ c) p := by
   have hslit : ((yf p : ℝ) : ℂ) ∈ Complex.slitPlane := by
-    simp [Complex.slitPlane, yf_pos hp]
+    simp [yf_pos hp]
   have h1 : ContDiffAt ℝ N (fun p : Fin 2 → Fin 2 → ℝ => ((yf p : ℝ) : ℂ)) p :=
     (contDiff_ofReal' N).contDiffAt.comp p (contDiffAt_yf N hp)
   exact (contDiffAt_cpow_const_real N c hslit).comp p h1

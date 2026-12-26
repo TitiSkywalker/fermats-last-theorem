@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_NumberField_sub_mul_log_le_tsum_ncard_isArithFrobAt_of_isCyclotomicExtension
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_NumberField_sub_mul_log_le_tsum_ncard_isArithFrobAt_of_isCyclotomicExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_sub_mul_log_le_tsum_ncard_isArithFrobAt
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000
@@ -90,7 +95,7 @@ theorem subsingleton_setOf_prime_natCast_mem {Q : Ideal (𝓞 F)} (hQ : Q ≠ �
       (ℓ' : 𝓞 F) * (algebraMap ℤ (𝓞 F) (Nat.gcdB ℓ ℓ')) := by
     have := congrArg (algebraMap ℤ (𝓞 F)) hbezout
     push_cast at this ⊢
-    simpa using this
+    exact this
   rw [this]
   exact Q.add_mem (Q.mul_mem_right _ hℓQ) (Q.mul_mem_right _ hℓ'Q)
 
@@ -139,7 +144,7 @@ theorem finite_setOf_inertia_ne_bot :
     rintro Q ⟨hQp, -, hQi⟩
     obtain ⟨ι, hιQ, hι1⟩ := (Q.inertia (F ≃ₐ[K] F)).bot_or_exists_ne_one.resolve_left hQi
     refine Set.mem_biUnion (show (ι : F ≃ₐ[K] F) ∈ {ι : F ≃ₐ[K] F | ι ≠ 1} from ?_) ?_
-    · simpa using hι1
+    · exact hι1
     · exact ⟨hQp, displacementIdeal_le_iff K F |>.mpr hιQ⟩
   refine Set.Finite.subset (Set.Finite.biUnion (Set.toFinite _) ?_) hsub
   intro ι hι
@@ -975,7 +980,7 @@ theorem crossing_core (L' : Type) [Field L'] [NumberField L'] [Algebra L L'] [Al
       rw [hBad, hFib_eq, Finset.filter_image]
       congr 1
       ext h
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, hψdef, MonoidHom.coe_comp,
+      simp only [Finset.mem_filter, true_and, hψdef, MonoidHom.coe_comp,
         Function.comp_apply, Subgroup.coe_subtype, map_mul]
     have hBad_card : Bad.card ≤ n * (e / 2 ^ (T + 1)) := by
       rw [hBad_eq, Finset.card_image_of_injective _ hinj, ← heF]
@@ -1057,7 +1062,7 @@ theorem crossing_core (L' : Type) [Field L'] [NumberField L'] [Algebra L L'] [Al
           rw [hB]
           have : (e : ℝ) * (g * D') * 1 ≤ (e : ℝ) * (g * D') * n :=
             mul_le_mul_of_nonneg_left (by exact_mod_cast hn0) (by positivity)
-          nlinarith [this]
+          linarith [this]
 
   have hac : ∀ {p : ℕ}, p.Prime → p ∉ Ram → a p ≤ c p := fun {p} hp hpr => by
     simp only [ha]
@@ -1067,7 +1072,7 @@ theorem crossing_core (L' : Type) [Field L'] [NumberField L'] [Algebra L L'] [Al
     have h2 : ∑ σ' ∈ Fib, (orderOf σ' : ℝ) * c' σ' p ≤ c p * (n * e) := by
       have := fibre_sum_le K L L' σ hp (hRam ▸ hpr)
       rw [hn, he] at this
-      simp only [hc, hc']
+      simp only [hc]
       have h3 : ((∑ σ' ∈ Fib, orderOf σ' * frobCount L' σ' p : ℕ) : ℝ) ≤
           ((n * e * frobCount L σ p : ℕ) : ℝ) := by exact_mod_cast this
       push_cast at h3
@@ -1140,7 +1145,7 @@ theorem crossing_core (L' : Type) [Field L'] [NumberField L'] [Algebra L L'] [Al
       ← tsum_mul_left]
     refine tsum_congr fun m => ?_
     by_cases hm : m ∈ Pr
-    · simp only [Set.indicator_of_mem hm, ha]
+    · simp only [Set.indicator_of_mem hm]
       rw [show (n : ℝ) * e * ((∑ σ' ∈ Good, (orderOf σ' : ℝ) * c' σ' m) / (n * e) * f m) =
           (∑ σ' ∈ Good, (orderOf σ' : ℝ) * c' σ' m) * f m by field_simp, Finset.sum_mul]
       exact Finset.sum_congr rfl fun _ _ => by ring

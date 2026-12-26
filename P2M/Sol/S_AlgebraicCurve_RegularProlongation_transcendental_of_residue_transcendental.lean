@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_transcendental_of_residue_transcendental
 
 set_option autoImplicit false
@@ -48,12 +54,12 @@ theorem solution
     ext j
     simp only [Polynomial.map_sum, Polynomial.map_mul, Polynomial.map_C, Polynomial.map_pow,
       Polynomial.map_X, Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul,
-      Polynomial.coeff_X_pow, mul_ite, mul_one, mul_zero, Polynomial.coeff_smul,
+      Polynomial.coeff_X_pow, mul_ite, mul_zero, Polynomial.coeff_smul,
       smul_eq_mul]
     rw [Finset.sum_ite_eq q.support j]
     by_cases hj : j ∈ q.support
     · simp [hj]
-    · simp [hj, Polynomial.notMem_support_iff.mp hj]
+    · simp [Polynomial.notMem_support_iff.mp hj]
 
   have hq'j₀ : q'.coeff j₀ = ⟨1, A.one_mem⟩ := by
     rw [hq']

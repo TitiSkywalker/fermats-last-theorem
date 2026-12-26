@@ -1,10 +1,12 @@
-import Definitions.Def_AutomorphicForm_SplitFibreIntegral
-import Theorems.Thm_AutomorphicForm_SplitPlace_continuous_coords_and_coords_sigmaGL_and_coords_normString_and_exists_pos_map_coords_eq_smul_pi
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.Topology.UrysohnsLemma
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import Mathlib.MeasureTheory.Group.Integral
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SplitFibreIntegral
+public import Theorems.Thm_AutomorphicForm_SplitPlace_continuous_coords_and_coords_sigmaGL_and_coords_normString_and_exists_pos_map_coords_eq_smul_pi
+public import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isTwistedSectionFnOn_and_continuous_of_normString_eq_toTensorGL_scalar_of_algHom
 
 set_option autoImplicit false
@@ -395,7 +397,7 @@ theorem exists_isTwistedSectionFnOn_and_continuous_of_normString_eq_toTensorGL_s
     rw [map_mul, ← hξ, ht, heC]
     simp only [W]
     have hR_inv : R (tOf dv (Θ (t : GL (Fin 2) (L ⊗[K] A)) 0) * ξ) = R ξ := by
-      funext j; simp only [R, Pi.mul_apply, tOf_apply, P_zero, inv_one, one_mul, mul_one]; group
+      funext j; simp only [R, Pi.mul_apply, tOf_apply, P_zero, one_mul, mul_one]; group
     rw [hR_inv, hβR, mul_one, Pi.mul_apply, tOf_zero]
   simp_rw [hint]
   have hmeas : AEMeasurable (fun t : twistedCentralizer K L A σ δ => eC t) τ' := eC.continuous.measurable.aemeasurable
@@ -419,6 +421,5 @@ theorem solution
     (φ : GL (Fin 2) (L ⊗[K] A) → ℂ) (hφ : Continuous φ) (hφc : HasCompactSupport φ)
     (τ' : @Measure (twistedCentralizer K L A σ δ) (twistedCentralizerBorel K L A σ δ))
     (hτ' : @Measure.IsHaarMeasure _ _ _ (twistedCentralizerBorel K L A σ δ) τ') :
-    ∃ w : GL (Fin 2) (L ⊗[K] A) → ℝ, IsTwistedSectionFnOn K L A σ δ τ' φ w ∧ Continuous w := by
-  exact exists_isTwistedSectionFnOn_and_continuous_of_normString_eq_toTensorGL_scalar_of_algHom_field K L hdeg σ hσ A ι δ z hδ φ hφ hφc τ' hτ'
+    ∃ w : GL (Fin 2) (L ⊗[K] A) → ℝ, IsTwistedSectionFnOn K L A σ δ τ' φ w ∧ Continuous w := exists_isTwistedSectionFnOn_and_continuous_of_normString_eq_toTensorGL_scalar_of_algHom_field K L hdeg σ hσ A ι δ z hδ φ hφ hφc τ' hτ'
 

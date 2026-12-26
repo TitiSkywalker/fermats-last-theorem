@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
-import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
+public import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_finite_free_finrank_quotient_span_eq_of_isArtinianRing_of_finite_map
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -204,7 +209,7 @@ theorem mem_IX_maximalIdeal_of_C_mul_mem {J : Ideal A} {e : A} (he : e ∉ J) {h
   intro n
   by_contra hn
   have hu : IsUnit (coeff n h) := by
-    simpa [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] using hn
+    simpa [mem_nonunits_iff] using hn
   have h1 : e * coeff n h ∈ J := by
     have := hh n
     rwa [coeff_C_mul] at this

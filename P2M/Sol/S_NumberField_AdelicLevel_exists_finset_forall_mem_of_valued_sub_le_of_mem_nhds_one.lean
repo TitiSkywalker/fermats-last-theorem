@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_NumberField_AdelicLevel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_AdelicLevel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicLevel_exists_finset_forall_mem_of_valued_sub_le_of_mem_nhds_one
 
 set_option autoImplicit false
@@ -126,7 +132,7 @@ theorem exists_finset_nat_forall_mem_of_mem_nhds_one
   rw [Units.isInducing_embedProduct.nhds_eq_comap] at hV
   obtain ⟨W, hW, hWV⟩ := Filter.mem_comap.1 hV
   have h1 : Units.embedProduct M 1 = ((1 : M), MulOpposite.op (1 : M)) := by
-    simp [Units.embedProduct]
+    simp
   rw [h1, mem_nhds_prod_iff] at hW
   obtain ⟨u₁, hu₁, u₂, hu₂, huW⟩ := hW
   have hu₂' : MulOpposite.op ⁻¹' u₂ ∈ 𝓝 (1 : M) :=

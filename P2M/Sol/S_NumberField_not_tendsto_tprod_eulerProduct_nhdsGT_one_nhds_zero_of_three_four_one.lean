@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_not_tendsto_tprod_eulerProduct_nhdsGT_one_nhds_zero_of_three_four_one
 
 set_option autoImplicit false
@@ -76,7 +82,7 @@ theorem summable_absNorm_rpow {σ : ℝ} (hσ : 1 < σ) :
   · exact Summable.of_finite
   · simp_rw [hfib, tsum_fiber_const, nsmul_eq_mul]
     have hL : Summable fun n => ‖LSeries.term (fun n => (idealCount K n : ℂ)) σ n‖ :=
-      summable_norm_iff.mpr (LSeriesSummable_idealCount K (z := σ) (by simpa using hσ))
+      summable_norm_iff.mpr (LSeriesSummable_idealCount K (z := σ) (hσ))
     refine hL.congr fun n => ?_
     rw [LSeries.norm_term_eq]
     split_ifs with h0
@@ -315,7 +321,7 @@ theorem one_le_norm_prod {a b : {v : HeightOneSpectrum (𝓞 K) // v ∉ T} → 
           (1 - a v * ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-(σ : ℂ)))⁻¹‖ ^ 4
         * ‖∏' v : {v : HeightOneSpectrum (𝓞 K) // v ∉ T},
           (1 - b v * ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-(σ : ℂ)))⁻¹‖ := by
-  have hs : 1 < ((σ : ℂ)).re := by simpa using hσ
+  have hs : 1 < ((σ : ℂ)).re := hσ
   have ha1 : ∀ v, ‖a v‖ ≤ 1 := fun v => by
     rcases hab v with ⟨h, -⟩ | ⟨h, -⟩
     · exact h.le
@@ -376,13 +382,12 @@ theorem solution (K : Type) [Field K] [NumberField K]
   obtain ⟨U, hU, L, hLd, hLE⟩ := ha
   obtain ⟨B, δ₂, hδ₂, hB⟩ := hb
 
-  have ht1 : Tendsto (fun σ : ℝ => (σ : ℂ)) (𝓝 1) (𝓝 1) := by
-    simpa using Complex.continuous_ofReal.tendsto (1 : ℝ)
+  have ht1 : Tendsto (fun σ : ℝ => (σ : ℂ)) (𝓝 1) (𝓝 1) := Complex.continuous_ofReal.tendsto (1 : ℝ)
   have heq : (fun σ : ℝ => L σ) =ᶠ[𝓝[>] (1 : ℝ)]
       (fun σ : ℝ => ∏' v : {v : HeightOneSpectrum (𝓞 K) // v ∉ T},
           (1 - a v * ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-(σ : ℂ)))⁻¹) := by
     filter_upwards [nhdsWithin_le_nhds (ht1.eventually hU), self_mem_nhdsWithin] with σ h1 h2
-    exact hLE _ h1 (by simpa using h2)
+    exact hLE _ h1 (h2)
   have hlim : Tendsto (fun σ : ℝ => L σ) (𝓝[>] (1 : ℝ)) (𝓝 (L 1)) :=
     ((hLd.continuousOn.continuousAt hU).tendsto.comp ht1).mono_left nhdsWithin_le_nhds
   have hL1 : L 1 = 0 := tendsto_nhds_unique (hlim.congr' heq) h0

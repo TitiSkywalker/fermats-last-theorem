@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Theorems.Thm_Module_exists_notMem_forall_smul_eq_zero_of_isMaximal_of_forall_smul_eq_zero_imp
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
-import Theorems.Thm_ModularCurve_JZeroNeronIdentityComponent_isReduced_schemeKer_pow
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_schemeKer_forall_mem_torsionSubset_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
+public import Theorems.Thm_Module_exists_notMem_forall_smul_eq_zero_of_isMaximal_of_forall_smul_eq_zero_imp
+public import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
+public import Theorems.Thm_ModularCurve_JZeroNeronIdentityComponent_isReduced_schemeKer_pow
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_schemeKer_forall_mem_torsionSubset_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronIdentityComponent_exists_notMem_forall_zsmul_eq_zero_imp_app_eq
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd_assoc NeronSpecialFibreInfra.genericFibreRestrict_neronEndExtension NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe GoodReductionJacobian.RelativePic0Designation.mk.sizeOf_spec GoodReductionJacobian.AvatarSchemeBridge.mk.injEq MilneJVScheme.JacobianSchemeData.mk.injEq GoodReductionJacobian.AvatarSchemeBridge.mk.sizeOf_spec MilneJVScheme.JacobianSchemeData.mk.sizeOf_spec GoodReductionJacobian.RelativePic0Designation.mk.injEq
 
@@ -86,7 +89,7 @@ theorem solution
     simp only [eisensteinPrimaryTorsionBar, AddSubgroup.mem_inf, AddMonoidHom.mem_ker] at hx'
     obtain ⟨hq, hP⟩ := hx'
     have hqx : (q ^ m : ℤ) • x = 0 := by
-      simpa [AddMonoidHom.smul_apply] using hq
+      simpa using hq
     have hfix : tm • x = x := (ht x hqx).mpr hx
 
     have hdir : Directed (· ≤ ·) (fun k : ℕ =>
@@ -169,7 +172,7 @@ theorem solution
     · change x.1 ∈ (Submodule.torsionBy ℤ (JZero p) ((q ^ m : ℕ) : ℤ)).toAddSubgroup
       rw [Submodule.mem_toAddSubgroup, Submodule.mem_torsionBy_iff]
       have := x.2
-      simp only [Mq, Set.mem_setOf_eq, Submodule.mem_mk, AddSubmonoid.mem_mk, AddSubsemigroup.mem_mk] at this
+      simp only [Mq, Set.mem_setOf_eq, AddSubmonoid.mem_mk, AddSubsemigroup.mem_mk] at this
       push_cast
       exact this
     · intro x y hxy
@@ -189,8 +192,8 @@ theorem solution
 
       have hyq : (q ^ m : ℤ) • (y : JZero p) = 0 := y.2
       change (y : JZero p) ∈ eisensteinPrimaryTorsionBar p q m
-      simp only [eisensteinPrimaryTorsionBar, AddSubgroup.mem_inf, AddMonoidHom.mem_ker]
-      refine ⟨by simpa [AddMonoidHom.smul_apply] using hyq, ?_⟩
+      simp only [eisensteinPrimaryTorsionBar, AddSubgroup.mem_inf]
+      refine ⟨by simpa using hyq, ?_⟩
       apply AddSubgroup.mem_iSup_of_mem 1
       rw [Submodule.mem_toAddSubgroup, Submodule.mem_torsionBySet_iff]
       rintro ⟨a, ha⟩

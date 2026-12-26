@@ -1,8 +1,13 @@
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.FieldTheory.Fixed
-import Mathlib.Algebra.BigOperators.Pi
-import P2M.Util
-import P2M.Sol.S_M4aLocalCFT_decompositionSubgroup_exists_integralNormalBasis
+module
+public import Mathlib.RingTheory.Valuation.RamificationGroup
+public import Mathlib.FieldTheory.Fixed
+public import P2M.Util
+public import P2M.Sol.S_M4aLocalCFT_decompositionSubgroup_exists_integralNormalBasis
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

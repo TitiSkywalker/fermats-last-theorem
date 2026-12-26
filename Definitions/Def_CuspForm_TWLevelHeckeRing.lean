@@ -1,4 +1,10 @@
-import Definitions.Def_CuspForm_TWLevelHeckeModule
+module
+public import Definitions.Def_CuspForm_TWLevelHeckeModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,7 +25,7 @@ theorem diamondRaw_diamondRaw (σ τ : CongruenceSubgroup.Gamma0 M) (φ : H1 M H
     φ (Additive.ofMul (conjHom M H (τ * σ) (Additive.toMul γ)))
   congr 2
   apply Subtype.ext
-  simp only [conjHom, MonoidHom.coe_mk, OneHom.coe_mk, Subgroup.coe_mul, mul_inv_rev]
+  simp only [conjHom, MonoidHom.coe_mk, OneHom.coe_mk, Subgroup.coe_mul]
   group
 
 theorem diamondL_mul [NeZero M] (u v : (ZMod M)ˣ) :

@@ -1,17 +1,14 @@
-import Theorems.Thm_RegularSingular_exists_logDepth_le_natDegree_norm_sub_expansion_le
-import Theorems.Thm_RegularSingular_hasDerivAt_expLogCoeff_of_hasDerivAt_of_norm_sub_sum_le
-import Theorems.Thm_RegularSingular_norm_sum_shifted_sub_sum_reindexed_le
-import Theorems.Thm_Matrix_aeval_const_term_eq_zero_of_forall_pos
-import Theorems.Thm_RegularSingular_exists_expansion_coeff_of_folded_system
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Tactic
-import P2M.Util
+module
+public import Theorems.Thm_RegularSingular_exists_logDepth_le_natDegree_norm_sub_expansion_le
+public import Theorems.Thm_RegularSingular_hasDerivAt_expLogCoeff_of_hasDerivAt_of_norm_sub_sum_le
+public import Theorems.Thm_RegularSingular_norm_sum_shifted_sub_sum_reindexed_le
+public import Theorems.Thm_Matrix_aeval_const_term_eq_zero_of_forall_pos
+public import Theorems.Thm_RegularSingular_exists_expansion_coeff_of_folded_system
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RegularSingular_exists_twoLevel_expansion_of_commuting_systems
 
 set_option autoImplicit false
@@ -136,7 +133,7 @@ private theorem firstLevel_on_strip
   have hM₁L : ∀ w i j, ‖M₁ w i j‖ ≤ L₁ := by
     intro w i j
     have h1 : M₁ w i j = ∑ b : Fin (d₂ + 1), ((w.1.2 : ℂ) ^ (b : ℕ)) * Mc w.1.1 b i j := by
-      simp [M₁, Matrix.sum_apply, Matrix.smul_apply]
+      simp [M₁, Matrix.sum_apply]
     rw [h1]
     refine (norm_sum_le _ _).trans ?_
     calc ∑ b : Fin (d₂ + 1), ‖((w.1.2 : ℝ) : ℂ) ^ (b : ℕ) * Mc w.1.1 b i j‖
@@ -185,7 +182,7 @@ private theorem firstLevel_on_strip
     · funext i
       refine Finset.sum_congr rfl fun j _ => ?_
       congr 1
-      simp [M₁, Matrix.sum_apply, Matrix.smul_apply]
+      simp [M₁, Matrix.sum_apply]
     · refine Finset.sum_congr rfl fun k _ => ?_
       simp only [A₁, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply, Finset.smul_sum, smul_smul]
   have hbound₁ : ∀ w : Pset, ∀ y ∈ Set.Ioc (0 : ℝ) 1, ‖F w.1.1 y w.1.2‖ ≤ B₁ w * y ^ (-m) := by
@@ -222,14 +219,14 @@ private theorem firstLevel_on_strip
           if h : ((w.1, w.2) : P × ℝ) ∈ Pset then
             (if e i ∈ S ∧ (j : ℕ) < D then c₁ (e i) j ⟨(w.1, w.2), h⟩ else 0) else 0) = c₁ (e i) j := by
         funext w
-        simp only [Set.domRestrict_apply, Prod.mk.eta, dif_pos w.2, if_pos hij]
+        simp only [Set.domRestrict_apply, dif_pos w.2, if_pos hij]
       rw [hres]
       exact hc₁c (e i) j
     · have hres : Pset.domRestrict (fun w : P × ℝ =>
           if h : ((w.1, w.2) : P × ℝ) ∈ Pset then
             (if e i ∈ S ∧ (j : ℕ) < D then c₁ (e i) j ⟨(w.1, w.2), h⟩ else 0) else 0) = fun _ => 0 := by
         funext w
-        simp only [Set.domRestrict_apply, Prod.mk.eta, dif_pos w.2, if_neg hij]
+        simp only [Set.domRestrict_apply, dif_pos w.2, if_neg hij]
       rw [hres]
       exact continuous_const
   ·
@@ -278,7 +275,7 @@ private theorem Vlin_apply {R d' d₂' : ℕ} (Mc' : Fin (d₂' + 1) → Matrix 
     (A' : Fin d' → Fin (d₂' + 1) → ((Fin R → ℂ) →L[ℂ] (Fin R → ℂ))) (a : Fin (d₂' + 1)) (z : ℝ)
     (v : Fin R → ℂ) :
     Vlin Mc' A' a z v = Matrix.mulVec (Mc' a) v + ∑ k : Fin d', ((z : ℂ) ^ ((k : ℕ) + 1)) • A' k a v := by
-  simp [Vlin, LinearMap.add_apply, LinearMap.sum_apply, LinearMap.smul_apply]
+  simp [Vlin, LinearMap.sum_apply, LinearMap.smul_apply]
 
 private theorem rhs_eq_sum_Vlin {R d' d₂' : ℕ} (Mc' : Fin (d₂' + 1) → Matrix (Fin R) (Fin R) ℂ)
     (A' : Fin d' → Fin (d₂' + 1) → ((Fin R → ℂ) →L[ℂ] (Fin R → ℂ))) (y z : ℝ) (v : Fin R → ℂ) :
@@ -314,7 +311,7 @@ private theorem norm_Vlin_le {R d' d₂' : ℕ} (Mc' : Fin (d₂' + 1) → Matri
   have hL0 : 0 ≤ |L| := abs_nonneg L
   have h1 : ‖Matrix.mulVec (Mc' a) v‖ ≤ (R : ℝ) * |L| * ‖v‖ := by
     refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun i => ?_
-    simp only [Matrix.mulVec, dotProduct]
+    simp only [Matrix.mulVec]
     refine (norm_sum_le _ _).trans ?_
     calc ∑ j : Fin R, ‖Mc' a i j * v j‖ ≤ ∑ _j : Fin R, |L| * ‖v‖ := Finset.sum_le_sum fun j _ => by
             rw [norm_mul]
@@ -425,7 +422,7 @@ private theorem hasDerivAt_coeff_of_second_system
 
       rintro ⟨i', j⟩
       show ContinuousOn (fun z => g i' j z) (Set.Ioc 0 2)
-      simp only [hg, hw]
+      simp only [hg]
       refine ContinuousOn.fun_smul ?_ ?_
       · exact (Complex.continuous_ofReal.continuousOn.inv₀ fun z hz => by exact_mod_cast hz.1.ne')
       · refine continuousOn_finsetSum _ fun a _ => continuousOn_finsetSum _ fun i _ => ?_
@@ -519,7 +516,7 @@ private theorem hasDerivAt_coeff_of_second_system
       have hB : ‖(∑ a : Fin (d₂' + 1), ∑ i : Fin n, ∑ j : Fin J,
               ((y : ℂ) ^ (e i + (a : ℕ)) * ((Real.log y : ℝ) : ℂ) ^ (j : ℕ)) • v a i j) -
             ∑ i' : Fin n, ∑ j : Fin J, φ i' j • w i' j z‖ ≤ Cf * y ^ (ρ + δ) := by
-        simp only [hwv, hφ]
+        simp only [hφ]
         exact hfold
 
       have hsum_g : ∑ ij : Fin n × Fin J, ((y : ℂ) ^ e ij.1 * ((Real.log y : ℝ) : ℂ) ^ (ij.2 : ℕ)) • g ij.1 ij.2 z =
@@ -528,7 +525,7 @@ private theorem hasDerivAt_coeff_of_second_system
         refine Finset.sum_congr rfl fun i' _ => ?_
         rw [Finset.smul_sum]
         refine Finset.sum_congr rfl fun j _ => ?_
-        simp only [hg, hφ]
+        simp only [hg]
         rw [smul_comm]
       rw [hsum_g]
       have hfac : Fz y z - (z : ℂ)⁻¹ • ∑ i' : Fin n, ∑ j : Fin J, φ i' j • w i' j z =
@@ -559,7 +556,7 @@ private theorem hasDerivAt_coeff_of_second_system
         _ = 2 / z₀ * Ctot * y ^ (ρ + δ) := by ring)
   intro i' j z hz
   have h := hmain (i', j) z ⟨hz.1, lt_of_le_of_lt hz.2 one_lt_two⟩
-  simpa only [hg, hw] using h
+  simpa only [hw] using h
 
 end SecondSystem
 

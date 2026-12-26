@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Theorems.Thm_WeierstrassCurve_hasseInvariant_variableChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Theorems.Thm_WeierstrassCurve_hasseInvariant_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_zero_mem_ssJSetHasse_iff
 
 set_option autoImplicit false
@@ -49,7 +54,7 @@ theorem two_ne_zero_of_charP_of_ne_two' (K : Type*) [Field K] {q : ℕ} [hp : Fa
     rw [Ne, CharP.cast_eq_zero_iff K q]
     intro h
     exact hq2 ((Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_two).mp h)
-  simpa using this
+  exact this
 
 theorem natCast_choose_ne_zero_of_lt' (K : Type*) [Field K] {q : ℕ} [hp : Fact q.Prime] [CharP K q]
     {m k : ℕ} (hm : m < q) (hk : k ≤ m) : ((m.choose k : ℕ) : K) ≠ 0 := by
@@ -79,7 +84,7 @@ theorem twoTorsionPolynomial_ofJ0_toPoly' (K : Type*) [Field K] :
   have hb4 : (ofJ0 K).b₄ = 0 := by simp [ofJ0, b₄]
   have hb6 : (ofJ0 K).b₆ = 1 := by simp [ofJ0, b₆]
   simp only [twoTorsionPolynomial, Cubic.toPoly, hb2, hb4, hb6, mul_zero, map_zero, zero_mul,
-    add_zero, map_one]
+    add_zero]
 
 theorem hasseInvariant_ofJ0_eq_zero_iff' (K : Type*) [Field K] (q : ℕ) [hp : Fact q.Prime]
     [CharP K q] (hq2 : q ≠ 2) :
@@ -119,7 +124,7 @@ theorem three_ne_zero_of_charP_of_five_le' (K : Type*) [Field K] {q : ℕ} [hp :
     intro h
     have := (Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_three).mp h
     omega
-  simpa using this
+  exact this
 
 theorem zero_mem_ssJSetHasse_iff' (q : ℕ) [hp : Fact q.Prime] (hq : 5 ≤ q) (K : Type*) [Field K]
     [IsAlgClosed K] [CharP K q] : (0 : K) ∈ ssJSetHasse q K ↔ q % 3 = 2 := by

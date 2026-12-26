@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integral_dualConfig_eq_of_conjBlockHarmonic_pow_colHarmonic_gaussian3
 
 set_option autoImplicit false
@@ -53,13 +58,13 @@ variable (E : Matrix (Fin 2) (Fin 2) ℝ) (a₁ a₂ : ℝ) (v : Fin 2 → ℝ)
 def MD (a₁ a₂ : ℝ) (v : Fin 2 → ℝ) : Matrix (Fin 2) (Fin 3) ℝ := !![v 0 / a₁, 0, 1; v 1 / a₁, a₂⁻¹, 0]
 
 theorem mul_MD_zero (i : Fin 2) : (E * MD a₁ a₂ v) i 0 = (E.mulVec v) i / a₁ := by
-  fin_cases i <;> simp [MD, Matrix.mul_apply, Fin.sum_univ_two, Matrix.mulVec, dotProduct] <;> ring
+  fin_cases i <;> simp [MD, Matrix.mul_apply, Fin.sum_univ_two, Matrix.mulVec] <;> ring
 
 theorem mul_MD_one (i : Fin 2) : (E * MD a₁ a₂ v) i 1 = E i 1 * a₂⁻¹ := by
   fin_cases i <;> simp [MD, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem mul_MD_two (i : Fin 2) : (E * MD a₁ a₂ v) i 2 = E i 0 := by
-  fin_cases i <;> simp [MD, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> simp [MD, Matrix.mul_apply]
 
 theorem sumsq_mul_MD :
     ∑ i : Fin 2, ∑ b : Fin 3, (E * MD a₁ a₂ v) i b ^ 2 =
@@ -186,7 +191,7 @@ theorem solution
         ((((E.mulVec v 0 / a₁ : ℝ) : ℂ) + ((-1 : ℝ) : ℂ) * Complex.I * ((E.mulVec v 1 / a₁ : ℝ) : ℂ)) + c₁) := by
       simp only [hc₁]; push_cast; ring
     rw [hblk, add_pow]
-    simp only [hwt, hf, hCst, Fin.sum_univ_two, Finset.sum_mul, Finset.mul_sum]
+    simp only [hf, hCst, Fin.sum_univ_two, Finset.sum_mul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
     push_cast
     ring

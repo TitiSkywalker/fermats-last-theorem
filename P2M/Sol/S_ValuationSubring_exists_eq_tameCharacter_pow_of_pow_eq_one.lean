@@ -1,14 +1,15 @@
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_isPrimitiveRoot_tameCharacter
-import Theorems.Thm_ValuationSubring_tameCharacter_mul_of_mem_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_tameCharacter_pow_left
-import Theorems.Thm_ValuationSubring_exists_tame_generator_inertiaSubgroupIn
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Int.GCD
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_isPrimitiveRoot_tameCharacter
+public import Theorems.Thm_ValuationSubring_tameCharacter_mul_of_mem_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_tameCharacter_pow_left
+public import Theorems.Thm_ValuationSubring_exists_tame_generator_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_eq_tameCharacter_pow_of_pow_eq_one
 attribute [-instance] ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm JacobiSumStickelberger.instModuleZModModP WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete GaloisRep.DeformationRingData.instIsLocalHom GaloisRep.DeformationRingData.instCommRing GaloisRep.DeformationRingData.instIsLocalRing GaloisRep.DeformationRingData.instIsNoetherianRing GaloisRep.DeformationRingData.instIsAdicComplete GaloisRep.DeformationRingData.instAlgebra GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instFinite
 attribute [-simp] ExtCitation.pPrime_coe ExtCitation.extArithLoc_inr ExtCitation.extArithLoc_inl groupCohomology.selmerAdm_top groupCohomology.selmerAdm_bot groupCohomology.mem_orthogonal_iff Representation.twist_one groupCohomology.orthogonal_bot Stickelberger.mem_exponentSet ExtCitation.archimedeanLoc_archimedeanGen complexConjAlgEquiv_apply galRestrictionDatum_apply Ideal.coe_mapNonZero algAutToRingAut_apply JacobiSumStickelberger.mem_nsmulRange JacobiSumStickelberger.ModP.mapEnd_proj JacobiSumStickelberger.clEnd_clProj JacobiSumStickelberger.ModP.proj_apply JacobiSumStickelberger.ModP.mapHom_proj WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply ExtCitation.LocalLevel.coe_smul_OO GaloisRep.DeformationRingData.mk.injEq GaloisRep.DeformationRingData.mk.sizeOf_spec GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq
@@ -142,7 +143,7 @@ private theorem eq_one_of_apply_generator {p : ℕ} (hp : p.Prime) (hP : P.LiesO
     simp only [htM_def, ← pow_mul, mul_comm M, hmeq, htm σ hσ]
 
   have hωM : IsPrimitiveRoot (tM σ₀) (ℓ ^ e) := by
-    simp only [htM_def, ht_def]
+    simp only [htM_def]
     exact hω.pow (Nat.pos_of_ne_zero hm0) (by rw [mul_comm]; exact hmeq.symm)
 
   obtain ⟨j₀, x₀, w₀, hx₀, hw₀, hσ₀eq⟩ := hgen σ₀ hσ₀
@@ -221,7 +222,7 @@ private theorem exists_eq_tameCharacter_pow {p : ℕ} (hp : p.Prime) (hP : P.Lie
   have hφmul : ∀ σ ∈ P.inertiaSubgroupIn ℚ, ∀ τ ∈ P.inertiaSubgroupIn ℚ,
       φ (σ * τ) = φ σ * φ τ := fun σ hσ τ hτ => by
     simp only [hφ_def, hmul σ hσ τ hτ,
-      ValuationSubring.tameCharacter_mul_of_mem_inertiaSubgroupIn P π hπ0 hσ τ, mul_pow, mul_inv]
+      ValuationSubring.tameCharacter_mul_of_mem_inertiaSubgroupIn P π hπ0 hσ τ, mul_inv]
     ring
   have hφm : ∀ σ ∈ P.inertiaSubgroupIn ℚ, φ σ ^ m = 1 := fun σ hσ => by
     simp only [hφ_def]

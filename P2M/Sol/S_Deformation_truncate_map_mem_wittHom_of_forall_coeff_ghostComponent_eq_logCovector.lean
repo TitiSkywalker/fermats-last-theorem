@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_Dieudonne_FontaineHodge
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_MvFormalGroup_natCast_mul_coeff_add_single_mem_span_pow_degree_of_subst_rescale_eq_add
-import Theorems.Thm_MvPowerSeries_exists_wittVector_forall_coeff_ghostComponent_eq_logCovector
-import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
-import Theorems.Thm_Deformation_map_coeff_mem_span_of_forall_coeff_ghostComponent_eq_logCovector
-import Theorems.Thm_MvFormalGroup_coeff_map_subst_sub_map_sub_map_mem_of_forall_coeff_ghostComponent_eq_logCovector
-import Theorems.Thm_MvFormalGroup_coeff_sub_coeff_mem_of_forall_coeff_ghostComponent_eq_logCovector_of_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_Dieudonne_FontaineHodge
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_MvFormalGroup_natCast_mul_coeff_add_single_mem_span_pow_degree_of_subst_rescale_eq_add
+public import Theorems.Thm_MvPowerSeries_exists_wittVector_forall_coeff_ghostComponent_eq_logCovector
+public import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
+public import Theorems.Thm_Deformation_map_coeff_mem_span_of_forall_coeff_ghostComponent_eq_logCovector
+public import Theorems.Thm_MvFormalGroup_coeff_map_subst_sub_map_sub_map_mem_of_forall_coeff_ghostComponent_eq_logCovector
+public import Theorems.Thm_MvFormalGroup_coeff_sub_coeff_mem_of_forall_coeff_ghostComponent_eq_logCovector_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_truncate_map_mem_wittHom_of_forall_coeff_ghostComponent_eq_logCovector
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ noncomputable def kap : R ⊗[𝓞] R →ₐ[𝓞] Bk 𝓞 p R :=
 
 theorem kap_tmul (u v : R) : kap 𝓞 p R (u ⊗ₜ v) = (incR 𝓞 p R u) ⊗ₜ (incR 𝓞 p R v) := by
   rw [kap, Algebra.TensorProduct.lift_tmul]
-  simp [iL, iR, Algebra.TensorProduct.tmul_mul_tmul]
+  simp [iL, iR]
 
 set_option synthInstance.maxHeartbeats 400000 in
 theorem ttt_apply (t : R ⊗[𝓞] R) :

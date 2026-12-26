@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ProjSpaceCech_GradedModule_exists_forall_H_zero_pi_FD_shift_eq_sec_mk
 
 set_option autoImplicit false
@@ -46,7 +52,7 @@ theorem pi_monMul_apply {ι : Type} [Fintype ι] (Dk : ι → GradedModule R n) 
     intro hc hc'
     rw [Finset.noncommProd_insert_of_notMem _ _ _ _ hj, Finset.noncommProd_insert_of_notMem _ _ _ _ hj,
       Module.End.mul_apply, Module.End.mul_apply, hpow,
-      ih (hc.mono (by simp [Finset.subset_insert])) (hc'.mono (by simp [Finset.subset_insert]))]
+      ih (hc.mono (by simp)) (hc'.mono (by simp [Finset.subset_insert]))]
 
 variable {ι : Type} [Fintype ι] (e : ι → ℤ) (d : ℤ)
 
@@ -100,7 +106,7 @@ theorem divM_isHomogeneous {q : MvPolynomial (Fin (n + 1)) R} {u : Fin (n + 1) �
   refine IsHomogeneous.sum _ _ _ fun m hm => isHomogeneous_monomial _ ?_
   have hmN : m.degree = N := by
     have := hq (mem_support_iff.1 hm)
-    simp [Finsupp.weight_apply, Finsupp.degree_apply] at this
+    simp [Finsupp.weight_apply] at this
     exact this
   have : (m - u) + u = m := tsub_add_cancel_of_le (h m hm)
   have hdeg := congrArg Finsupp.degree this
@@ -126,7 +132,7 @@ def pairIdx (i j : Fin (n + 1)) (hij : i < j) : Idx n 1 :=
     fin_cases a <;> fin_cases b <;> simp_all⟩
 
 theorem face_pairIdx_zero (i j : Fin (n + 1)) (hij : i < j) : (Idx.face n (pairIdx i j hij) 0).1 0 = j := by
-  simp [Idx.face, pairIdx, Fin.succAbove_zero]
+  simp [Idx.face, pairIdx]
 
 theorem face_pairIdx_one (i j : Fin (n + 1)) (hij : i < j) : (Idx.face n (pairIdx i j hij) 1).1 0 = i := by
   simp [Idx.face, pairIdx]
@@ -231,7 +237,7 @@ theorem solution
       obtain ⟨hnn, hhom⟩ := hnum s k
       have hdeg : m.degree = ((∑ j, ((x s).denExp j : ℤ)) + d + e k).toNat := by
         have := hhom (mem_support_iff.1 hm)
-        simp [Finsupp.weight_apply, Finsupp.degree_apply] at this
+        simp [Finsupp.weight_apply] at this
         exact this
       have huniv : (Finset.univ : Finset (Fin (n + 1))) = {s.1 0} :=
         Finset.eq_singleton_iff_unique_mem.2 ⟨Finset.mem_univ _, fun j _ => hex j⟩

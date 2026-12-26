@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_forall_smul_completion_eq_self_iff_mem_closure
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_ValuationSubring_CompletionDecompositionAction
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_forall_smul_completion_eq_self_iff_mem_closure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

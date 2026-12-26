@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Theorems.Thm_CuspForm_qCoeff_heckeTLinH_eq_qCoeff_mul_add_pow_mul_qCoeff_diamondLinH
-import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash
-import Theorems.Thm_CuspForm_stableD
-import Theorems.Thm_CuspForm_exists_alSlash_diamondLinH_eq_diamondLinH_alSlash
-import Theorems.Thm_CuspForm_alSlash_coe_heckeTLinH_eq_coe_heckeTLinH
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Theorems.Thm_CuspForm_qCoeff_heckeTLinH_eq_qCoeff_mul_add_pow_mul_qCoeff_diamondLinH
+public import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash
+public import Theorems.Thm_CuspForm_exists_alSlash_diamondLinH_eq_diamondLinH_alSlash
+public import Theorems.Thm_CuspForm_alSlash_coe_heckeTLinH_eq_coe_heckeTLinH
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_forall_qCoeff_heckeTLinH_mem_of_forall_qCoeff_diamondLinH_mem
 
 set_option autoImplicit false
@@ -135,7 +139,7 @@ theorem solution
     obtain ⟨d', hd'R, hd'p, hW⟩ := CuspForm.exists_alSlash_diamondLinH_eq_diamondLinH_alSlash M p hpM H hHp W 2 ds f X hX
     have hdsp' : ZMod.unitsMap hpM ds = (ZMod.unitsMap hpM d)⁻¹ := by
       apply Units.ext
-      simp only [ZMod.unitsMap, Units.coe_map, MonoidHom.coe_coe]
+      simp only [ZMod.unitsMap, MonoidHom.coe_coe]
       exact hdsp
     have hd' : d' = d := by
       apply units_eq_of_unitsMap_eq M p hpM hpM2

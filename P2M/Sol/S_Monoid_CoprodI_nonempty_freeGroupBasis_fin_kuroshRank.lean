@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_Monoid_CoprodI_isTree_cosetGraph
-import Theorems.Thm_Subgroup_card_orbitRelQuotient_mul_card_eq_index
-import Theorems.Thm_SimpleGraph_exists_walkConnected_transversal_of_preconnected
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Monoid_CoprodI_isTree_cosetGraph
+public import Theorems.Thm_Subgroup_card_orbitRelQuotient_mul_card_eq_index
+public import Theorems.Thm_SimpleGraph_exists_walkConnected_transversal_of_preconnected
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Monoid_CoprodI_nonempty_freeGroupBasis_fin_kuroshRank
 
 set_option autoImplicit false

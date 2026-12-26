@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularForm_KatzLevelOne
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_WeierstrassCurve_Generic
-import Theorems.Thm_WeierstrassCurve_separable_prePsi_of_isUnit
-import Theorems.Thm_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_KatzLevelOne
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_WeierstrassCurve_Generic
+public import Theorems.Thm_WeierstrassCurve_separable_prePsi_of_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_KatzLevelPForm_eq_zero_of_forall_toFun_genericCurve_eq_zero
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -65,7 +69,7 @@ theorem natDegree_quad [Nontrivial A] (W : WeierstrassCurve A) (x : A) :
 
 theorem quad_map (f : A →+* B) (W : WeierstrassCurve A) (x : A) :
     (quad W x).map f = quad (W.map f) (f x) := by
-  simp [quad, Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow]
+  simp [quad, Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul]
 
 end quad
 
@@ -303,13 +307,13 @@ noncomputable def liftT (a : PtPair K p A) : T K p →ₐ[P5] A :=
   simp [liftT, DT, Algebra.TensorProduct.productMap_apply_tmul]
 
 @[scoped simp] theorem liftT_yP (a : PtPair K p A) : liftT a (DT K p).yP = a.D.yP := by
-  simp [liftT, DT, Algebra.TensorProduct.productMap_apply_tmul]
+  simp [liftT, DT]
 
 @[scoped simp] theorem liftT_xQ (a : PtPair K p A) : liftT a (DT K p).xQ = a.D.xQ := by
   simp [liftT, DT, Algebra.TensorProduct.productMap_apply_tmul]
 
 @[scoped simp] theorem liftT_yQ (a : PtPair K p A) : liftT a (DT K p).yQ = a.D.yQ := by
-  simp [liftT, DT, Algebra.TensorProduct.productMap_apply_tmul]
+  simp [liftT, DT]
 
 theorem WT_map_liftT (a : PtPair K p A) :
     (WT K p).map (liftT a : T K p →+* A) = WA K A := by

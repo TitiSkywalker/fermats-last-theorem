@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_EllipticCurve_TateModule
-import Theorems.Thm_GaloisRepAdic_trace_eq_of_trace_frobenius_eq
-import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
-import Theorems.Thm_GaloisRepAdic_charpoly_residual
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isAbsolutelyIrreducible_of_charpoly_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import Definitions.Def_EllipticCurve_TateModule
+public import Theorems.Thm_GaloisRepAdic_trace_eq_of_trace_frobenius_eq
+public import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
+public import Theorems.Thm_GaloisRepAdic_charpoly_residual
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isAbsolutelyIrreducible_of_charpoly_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_eisensteinTrace_not_isAbsolutelyIrreducible_residual
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -289,7 +294,7 @@ theorem pi_mem_smul_top {I : Ideal O'} {v : Fin 2 → O'} (h : ∀ i, v i ∈ I)
     v ∈ I • (⊤ : Submodule O' (Fin 2 → O')) := by
   have hv : v = ∑ i, v i • (Pi.single i 1 : Fin 2 → O') := by
     funext j
-    fin_cases j <;> simp [Pi.single_apply]
+    fin_cases j <;> simp
   rw [hv]
   exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem_smul (h i) Submodule.mem_top
 

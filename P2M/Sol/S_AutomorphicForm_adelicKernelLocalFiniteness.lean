@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_NumberField_AdelicBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_adelicKernelLocalFiniteness
 
 set_option autoImplicit false
@@ -115,7 +121,7 @@ theorem adelicKernelLocalFiniteness_impl : AdelicKernelLocalFiniteness F := by
     Set.Finite.pi' fun i => Set.Finite.pi' fun j => hA i j
   refine (hfin.preimage (f := (Units.val : GL (Fin 2) F → Matrix (Fin 2) (Fin 2) F))
     Units.val_injective.injOn).subset fun γ hγ => ?_
-  simp only [Set.mem_preimage, Set.mem_setOf_eq]
+  simp only [Set.mem_preimage]
   intro i j
   exact ⟨globalPoints (𝓞 F) F γ, ⟨x⁻¹ * globalPoints (𝓞 F) F γ * y, hγ, by simp [mul_assoc]⟩, rfl⟩
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isSeparable_specMap_comp_eq_of_smooth_of_nonempty
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ lemma exists_eval_ne_zero {K : Type u} [Field K] [Infinite K] {n : ℕ}
     {h : MvPolynomial (Fin n) K} (hh : h ≠ 0) :
     ∃ a : Fin n → K, MvPolynomial.eval a h ≠ 0 := by
   by_contra! H
-  exact hh (MvPolynomial.funext fun a => by simpa using H a)
+  exact hh (MvPolynomial.funext fun a => H a)
 
 lemma exists_isMaximal_isSeparable_of_etale (K : Type u) [Field K] [Infinite K] (n : ℕ)
     (Sf : Type u) [CommRing Sf] [Algebra K Sf]

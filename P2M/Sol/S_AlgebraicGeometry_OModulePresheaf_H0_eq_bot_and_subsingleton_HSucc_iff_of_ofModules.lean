@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_H0_eq_bot_and_subsingleton_HSucc_iff_of_ofModules
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem solution
       (OModulePresheaf.ofModules π N).H0 𝔚 = ⊥ ↔
         ∀ c : (OModulePresheaf.ofModules π N).cochain 𝔚 0, (OModulePresheaf.ofModules π N).d 𝔚 0 c = 0 → c = 0 := by
     intro R _ π
-    simp only [OModulePresheaf.H0, Submodule.eq_bot_iff, LinearMap.mem_ker]
+    simp only [Submodule.eq_bot_iff, LinearMap.mem_ker]
   have HSiff : ∀ {R : Type u} [CommRing R] (π : P ⟶ Spec (CommRingCat.of R)) (j : ℕ),
       Subsingleton ((OModulePresheaf.ofModules π N).HSucc 𝔚 j) ↔
         ∀ c : (OModulePresheaf.ofModules π N).cochain 𝔚 (j + 1), (OModulePresheaf.ofModules π N).d 𝔚 (j + 1) c = 0 →

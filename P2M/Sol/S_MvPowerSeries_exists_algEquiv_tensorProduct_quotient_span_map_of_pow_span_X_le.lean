@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_exists_algEquiv_tensorProduct_quotient_span_map_of_pow_span_X_le
 
 set_option autoImplicit false
@@ -384,7 +390,7 @@ theorem F_comp_G (φ : ι → MvPowerSeries σ R) (N : ℕ)
   refine AlgHom.ext fun z => ?_
   obtain ⟨q, rfl⟩ := Ideal.Quotient.mk_surjective z
   have := congrArg (fun Ψ => Ψ (truncTotal N q)) hΨ
-  simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, coeAlgHom_apply] at this
+  simp only [AlgHom.comp_apply, coeAlgHom_apply] at this
   rw [AlgHom.comp_apply, G_mk, G0_apply, this, AlgHom.id_apply]
   exact mk_coe_truncTotal N _ (pow_span_X_le_span_map (algebraMap R S) φ N hN) q
 

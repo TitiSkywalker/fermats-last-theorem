@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
@@ -262,8 +268,8 @@ theorem Nice.add {F G : ℍ → ℂ} (hF : Nice Λ k F) (hG : Nice Λ k G) : Nic
       rw [Pi.add_apply]
       have h3 : ‖F x + G x‖ ^ 2 ≤ (‖F x‖ + ‖G x‖) ^ 2 :=
         pow_le_pow_left₀ (norm_nonneg _) (norm_add_le (F x) (G x)) 2
-      nlinarith [h3, sq_nonneg (‖F x‖ - ‖G x‖)]
-    nlinarith [mul_le_mul_of_nonneg_right hn hy]
+      linarith [h3, sq_nonneg (‖F x‖ - ‖G x‖)]
+    linarith [mul_le_mul_of_nonneg_right hn hy]
   · rw [SlashAction.add_slash, hF.inv h hh, hG.inv h hh]
 
 theorem Nice.smul {F : ℍ → ℂ} (hF : Nice Λ k F) (c : ℂ) : Nice Λ k (c • F) := by
@@ -315,7 +321,7 @@ theorem norm_petersson_le {F G : ℍ → ℂ} (x : ℍ) :
   rw [norm_mul, norm_mul, Complex.norm_conj, Complex.norm_zpow, Complex.norm_real,
     Real.norm_of_nonneg x.im_pos.le]
   have hy : 0 ≤ x.im ^ k := zpow_nonneg x.im_pos.le _
-  nlinarith [sq_nonneg (‖F x‖ - ‖G x‖), mul_nonneg (sq_nonneg (‖F x‖ - ‖G x‖)) hy]
+  linarith [sq_nonneg (‖F x‖ - ‖G x‖), mul_nonneg (sq_nonneg (‖F x‖ - ‖G x‖)) hy]
 
 variable (Λ) [Fintype (SL(2, ℤ) ⧸ Λ)]
 
@@ -484,7 +490,7 @@ theorem pair_smul_right (c : ℂ) (F G : ℍ → ℂ) : pair Λ k F (c • G) = 
   congr 1; funext x
   simp only [cosum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun q _ => ?_
-  simp only [UpperHalfPlane.petersson, Pi.smul_apply, smul_eq_mul]; ring
+  simp only [UpperHalfPlane.petersson, Pi.smul_apply]; ring
 
 theorem pair_sum_left {ι : Type*} (s : Finset ι) (F : ι → ℍ → ℂ) (G : ℍ → ℂ)
     (hF : ∀ i, Nice Λ k (F i)) (hG : Nice Λ k G) :
@@ -501,7 +507,7 @@ theorem pair_sum_left {ι : Type*} (s : Finset ι) (F : ι → ℍ → ℂ) (G :
     · congr 1; funext x
       simp only [cosum, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun q _ => ?_
-      simp only [UpperHalfPlane.petersson, Pi.add_apply, Finset.sum_apply, map_add]; ring
+      simp only [UpperHalfPlane.petersson, Pi.add_apply, map_add]; ring
     · have hs : Nice Λ k (∑ i ∈ s, F i) := Nice.sum s hF
       exact integrable_cosum Λ hs.cont hG.cont hs.bdd hG.bdd 1
 
@@ -549,7 +555,7 @@ theorem eq_zero_of_pair_self_eq_zero {F : ℍ → ℂ} (hF : Nice Λ k F) (h0 : 
     rw [lintegral_const]
     refine ENNReal.mul_ne_top ?_ (by
       rw [Measure.restrict_apply_univ]; exact FLT.FundamentalDomainVolume.volume_fd_lt_top.ne)
-    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    simp only [Finset.sum_const, nsmul_eq_mul]
     exact ENNReal.mul_ne_top (ENNReal.natCast_ne_top _) ENNReal.ofReal_ne_top
   have hI0 : I = 0 := by
     have h := pair_self_eq_lintegral Λ (k := k) hF.cont
@@ -623,7 +629,7 @@ theorem eMap_bijective : Function.Bijective (eMap (Γ'' := Γ'') (Λ := Λ) r) :
   · rintro ⟨q, i⟩ ⟨q', i'⟩ h
     have hmem : r i * q.out⁻¹ * q'.out * (r i')⁻¹ ∈ Λ := by
       have := QuotientGroup.eq.mp h
-      simpa [mul_assoc, mul_inv_rev] using this
+      simpa [mul_assoc] using this
     have hqq : q = q' := by
       have hΓ : q.out⁻¹ * q'.out ∈ Γ'' := by
         have h1 : (r i)⁻¹ * (r i * q.out⁻¹ * q'.out * (r i')⁻¹) * r i' ∈ Γ'' :=
@@ -645,7 +651,7 @@ theorem eMap_bijective : Function.Bijective (eMap (Γ'' := Γ'') (Λ := Λ) r) :
     rw [← QuotientGroup.out_eq' y]
     show QuotientGroup.mk (q.out * (r i)⁻¹) = QuotientGroup.mk σ
     rw [QuotientGroup.eq]
-    simpa [mul_assoc, mul_inv_rev] using hi
+    simpa [mul_assoc] using hi
 
 variable [Fintype (SL(2, ℤ) ⧸ Γ'')] [Fintype (SL(2, ℤ) ⧸ Λ)] [Fintype ι]
 
@@ -690,7 +696,7 @@ theorem cosum_eq_relIndex_mul (hle : Λ ≤ Γ'') (Φ : ℍ → ℂ)
     have h := QuotientGroup.out_eq' (QuotientGroup.mk (s := Λ.subgroupOf Γ'') ⟨γ, hγ⟩)
     have h2 := QuotientGroup.eq.mp h
     rw [Subgroup.mem_subgroupOf] at h2
-    simpa [hr] using h2
+    simpa using h2
   have huniq : ∀ i i', r i * (r i')⁻¹ ∈ Λ → i = i' := by
     intro i i' h
     have h2 : (i.out)⁻¹ * i'.out ∈ Λ.subgroupOf Γ'' := by
@@ -731,7 +737,7 @@ theorem card_quotient_eq_of_conj (β : GL (Fin 2) ℝ) (c : Λ₁ ≃ Λ₂)
       = (Matrix.SpecialLinearGroup.mapGL ℝ ((c h : Λ₂) : SL(2, ℤ)) : GL (Fin 2) ℝ) * β) :
     Fintype.card (SL(2, ℤ) ⧸ Λ₁) = Fintype.card (SL(2, ℤ) ⧸ Λ₂) := by
   have h := cvn_lintegral Λ₁ Λ₂ β c hc (fun _ => 1) measurable_const (fun _ _ _ => rfl)
-  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one, lintegral_const,
+  simp only [Finset.sum_const, nsmul_eq_mul, mul_one, lintegral_const,
     Measure.restrict_apply_univ] at h
   obtain ⟨h0, htop⟩ := FLT.FundamentalDomainVolume.volume_fd_ne_zero_ne_top
   have := (ENNReal.mul_left_inj h0 htop).mp h

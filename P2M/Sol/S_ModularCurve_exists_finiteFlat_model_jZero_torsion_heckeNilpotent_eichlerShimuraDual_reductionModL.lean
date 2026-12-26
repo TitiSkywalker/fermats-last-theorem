@@ -1,60 +1,40 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Theorems.Thm_HopfAlgebra_exists_bialgHom_surjective_forall_comp_eq_of_natural_injective_of_range_eq_torsion
-import Theorems.Thm_BialgHom_exists_comp_eq_of_natural_of_map_mul
-import Mathlib.AlgebraicGeometry.Pullbacks
-import Mathlib.AlgebraicGeometry.AffineScheme
-import Mathlib.AlgebraicGeometry.Morphisms.Finite
-import Mathlib.RingTheory.Bialgebra.Hom
-import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
-import Mathlib.AlgebraicGeometry.Morphisms.Flat
-import Mathlib.RingTheory.RingHom.FaithfullyFlat
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.TensorProduct.Maps
-import Mathlib.RingTheory.Bialgebra.TensorProduct
-import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
-import Mathlib.RingTheory.FinitePresentation
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import Mathlib.RingTheory.Bialgebra.Convolution
-import Mathlib.RingTheory.Coalgebra.Convolution
-import Definitions.Def_ModularCurve_ReductionOfPointsAgreesModL
-import Definitions.Def_ModularCurve_FrobeniusModL
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ModularCurve_reductionModL_heckeOperatorBar
-import Theorems.Thm_ModularCurve_frobenius_frobenius_sub_heckeOperatorModL_frobenius_add_smul_eq_zero
-import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
-import Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
-import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_over_field
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_isSeparated_of_valuationRing
-import Theorems.Thm_ModularCurve_reductionModL_smul_of_isFrobeniusAt
-import Theorems.Thm_ModularCurve_reductionModL_surjective
-import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
-import Theorems.Thm_ModularCurve_exists_relJacobian_jZero
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
-import Theorems.Thm_ModularCurve_isFinite_and_flat_schemeNsmul_pow_of_jZeroC_points
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_torsion_of_isFinite_of_flat
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_bialgHom_torsion_of_hom
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import Theorems.Thm_ModularCurve_reductionInputsModL_of_not_dvd
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_eq_of_isSeparated_of_valuationRing_of_fst_eq
-import Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
-import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection_of_operators_surjective
-import Definitions.Def_FiniteFlat_ClosureHopf
-import Mathlib.AlgebraicGeometry.Noetherian
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Theorems.Thm_HopfAlgebra_exists_bialgHom_surjective_forall_comp_eq_of_natural_injective_of_range_eq_torsion
+public import Theorems.Thm_BialgHom_exists_comp_eq_of_natural_of_map_mul
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import Definitions.Def_ModularCurve_ReductionOfPointsAgreesModL
+public import Definitions.Def_ModularCurve_FrobeniusModL
+public import Theorems.Thm_ModularCurve_reductionModL_heckeOperatorBar
+public import Theorems.Thm_ModularCurve_frobenius_frobenius_sub_heckeOperatorModL_frobenius_add_smul_eq_zero
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
+public import Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
+public import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_over_field
+public import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_isSeparated_of_valuationRing
+public import Theorems.Thm_ModularCurve_reductionModL_smul_of_isFrobeniusAt
+public import Theorems.Thm_ModularCurve_reductionModL_surjective
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
+public import Theorems.Thm_ModularCurve_exists_relJacobian_jZero
+public import Theorems.Thm_ModularCurve_isFinite_and_flat_schemeNsmul_pow_of_jZeroC_points
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_torsion_of_isFinite_of_flat
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_bialgHom_torsion_of_hom
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
+public import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_eq_of_isSeparated_of_valuationRing_of_fst_eq
+public import Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
+public import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection_of_operators_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_finiteFlat_model_jZero_torsion_heckeNilpotent_eichlerShimuraDual_reductionModL
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField
 attribute [-instance] AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.instIsScalarTowerJAdjoin FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par HeckeEis.instFiniteIndexHeckeUpper WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
@@ -204,8 +184,7 @@ private theorem charP_convEnd (k : Type u) [Field k] (p : ℕ) [CharP k p]
       map_add' := fun W₁ W₂ => by
         simp only [WithConv.ofConv_add, LinearMap.add_apply, map_add]
       map_smul' := fun c W => by
-        simp only [WithConv.ofConv_smul, LinearMap.smul_apply, map_smul, RingHom.id_apply,
-          smul_eq_mul] } ?_
+        simp only [WithConv.ofConv_smul, LinearMap.smul_apply, map_smul, RingHom.id_apply] } ?_
   show Coalgebra.counit (R := k) ((1 : WithConv (A →ₗ[k] A)).ofConv 1) = 1
   rw [LinearMap.convOne_def, WithConv.ofConv_toConv, LinearMap.comp_apply,
     Algebra.linearMap_apply, Bialgebra.counit_one, map_one, Bialgebra.counit_one]
@@ -218,7 +197,7 @@ private theorem charP_convDual (k : Type u) [Field k] (p : ℕ) [CharP k p]
       map_add' := fun W₁ W₂ => by
         simp only [WithConv.ofConv_add, LinearMap.add_apply]
       map_smul' := fun c W => by
-        simp only [WithConv.ofConv_smul, LinearMap.smul_apply, RingHom.id_apply, smul_eq_mul] } ?_
+        simp only [WithConv.ofConv_smul, LinearMap.smul_apply, RingHom.id_apply] } ?_
   show (1 : WithConv (A →ₗ[k] k)).ofConv 1 = 1
   rw [LinearMap.convOne_def, WithConv.ofConv_toConv, LinearMap.comp_apply,
     Algebra.linearMap_apply, Bialgebra.counit_one, map_one]
@@ -1963,7 +1942,7 @@ private theorem exists_iso_of_points
       rw [Spec.map_comp, hc, hρ, Category.assoc, Iso.hom_inv_id_assoc]
       exact (E H (AlgHom.id R H)).2
     have h2 := congrArg (fun g => CommRingCat.Hom.hom g) (Spec.map_injective h1)
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at h2
+    simp only [CommRingCat.hom_ofHom] at h2
     exact h2
   let cₐ : Γ(Y, ⊤) →ₐ[R] H :=
     { toRingHom := c.hom
@@ -2216,8 +2195,7 @@ private theorem one_comp_schemeNsmul (L : RelativeGroupLaw R f) (n : ℕ) :
       (L.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
   have h1 : GoodReductionJacobian.schemeHomOverComp (L.one (𝟙 (Spec (CommRingCat.of R)))).1
       (L.one (𝟙 (Spec (CommRingCat.of R)))).2 (RelativeGroupLaw.idPoint : SchemeHomOver f f) =
-      L.one (𝟙 (Spec (CommRingCat.of R))) := by
-    exact Subtype.ext (Category.comp_id _)
+      L.one (𝟙 (Spec (CommRingCat.of R))) := Subtype.ext (Category.comp_id _)
   have h2 := L.nsmul_natural f (𝟙 (Spec (CommRingCat.of R)))
     (L.one (𝟙 (Spec (CommRingCat.of R)))).1 (L.one (𝟙 (Spec (CommRingCat.of R)))).2 n
     (RelativeGroupLaw.idPoint : SchemeHomOver f f)
@@ -2503,17 +2481,17 @@ private theorem eq_zero_of_forall_algHom_eq_zero (hinj : Function.Injective (alg
     have h2 : Function.Injective (fun i => ((σ i : B →ₐ[R] K) : B →* K)) :=
       AlgHom.coe_monoidHom_injective.comp σ.injective
     have h3 := (linearIndependent_monoidHom B K).comp _ h2
-    simpa [AlgHom.coe_toMonoidHom, Function.comp_def] using h3
+    simpa [Function.comp_def] using h3
   have hrows : LinearIndependent K M.row := by
     rw [Fintype.linearIndependent_iff] at hDed ⊢
     intro c hc0 i
     have hcol : ∀ j, ∑ i, c i * M i j = 0 := by
       intro j
       have := congr_fun hc0 j
-      simpa [Finset.sum_apply, Matrix.row] using this
+      simpa [Finset.sum_apply] using this
     refine hDed c ?_ i
     funext y
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     calc ∑ i, c i * σ i y
         = ∑ i, c i * ∑ j, algebraMap R K (v.repr y j) * M i j := by
           refine Finset.sum_congr rfl fun i _ => ?_
@@ -2531,7 +2509,7 @@ private theorem eq_zero_of_forall_algHom_eq_zero (hinj : Function.Injective (alg
     funext i
     have hbi := hb (σ i)
     rw [apply_eq_sum v] at hbi
-    simpa [Matrix.mulVec, dotProduct, M, mul_comm] using hbi
+    simpa [Matrix.mulVec, dotProduct, mul_comm] using hbi
   have hr := congr_fun (hmv hvec)
   apply v.repr.injective
   ext j
@@ -2944,7 +2922,7 @@ private theorem pthPowerRingHom_zmod_eq_id (p : ℕ) (hp : p.Prime) :
     pthPowerRingHom (ZMod p) p hp (by exact_mod_cast ZMod.natCast_self p) = RingHom.id _ := by
   haveI : Fact p.Prime := ⟨hp⟩
   ext a
-  simp [ZMod.pow_card a]
+  simp
 
 private theorem castP_eq_zero_sections (p : ℕ) {X : Scheme.{0}}
     (f : X ⟶ Spec (CommRingCat.of (ZMod p))) (U : (Opens (X : TopCat))ᵒᵖ) :
@@ -3948,7 +3926,7 @@ private theorem exists_coe_eq_of_apply_eq_of_surjective
   refine exists_coe_eq_of_comp_eq_of_surjective q hq (q.comp t) g ?_
   apply AlgHom.ext
   intro x
-  simp only [AlgHom.comp_apply, BialgHom.coe_toAlgHom, BialgHom.coe_comp, Function.comp_apply]
+  simp only [AlgHom.comp_apply, BialgHom.coe_toAlgHom, BialgHom.coe_comp]
   exact h x
 
 end BialgHom
@@ -3993,7 +3971,7 @@ private theorem hqT_of_comp_eq (p : ℕ) [Fact p.Prime]
             TensorProduct (GaloisRep.ratLocalizedAt p) (ZMod p) H₁) :=
   RK2DRestrictionLeg.baseChange_comp_eq (GaloisRep.ratLocalizedAt p) (ZMod p) H₂ H₁ t₂ t₁ q fun x => by
     have hx := AlgHom.congr_fun h x
-    simp only [AlgHom.comp_apply, BialgHom.coe_toAlgHom] at hx
+    simp only [AlgHom.comp_apply] at hx
     exact hx.symm
 
 private theorem bialgHom_eq_of_points {R : Type} [CommRing R] {J : Scheme.{0}} {f : J ⟶ Spec (CommRingCat.of R)}
@@ -4907,7 +4885,7 @@ private theorem exists_ringHom_of_spec_comp {R : Type} [CommRing R] (K : Type) [
         Spec.map (CommRingCat.ofHom (algebraMap R K)) := by
       rw [Spec.map_comp, Spec.map_preimage]; exact h
     have h2 := congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
-    simpa [CommRingCat.hom_comp, CommRingCat.hom_ofHom] using h2
+    simpa [CommRingCat.hom_comp] using h2
 
 private theorem exists_algHom_codRestrict {R : Type} [CommRing R] {K : Type} [Field K]
     (A : ValuationSubring K) [Algebra R K] [Algebra R ↥A] [IsScalarTower R ↥A K]

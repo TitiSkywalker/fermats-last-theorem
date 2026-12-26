@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
 
-import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
-import P2M.Util
+public import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_exists_padicLevel_fixingSubgroup_eq_of_isOpen
 
 set_option autoImplicit false

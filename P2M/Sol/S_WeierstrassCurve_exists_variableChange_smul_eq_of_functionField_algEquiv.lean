@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
-import Definitions.Def_EllipticCurve_ValuationInfty
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_Affine_FunctionField_eq_valuationSubring_of_X_not_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
+public import Definitions.Def_EllipticCurve_ValuationInfty
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_Affine_FunctionField_eq_valuationSubring_of_X_not_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_smul_eq_of_functionField_algEquiv
 
 set_option autoImplicit false
@@ -333,8 +338,7 @@ theorem eq_of_equation_generic {V W : WeierstrassCurve F}
     exact sub_eq_zero.mp this
   · have := congrArg (·.coeff 2) hP
     simp only [extract _ 2, pow_one (M := F[X]) X ▸ extract0 _ 1 2 (by decide),
-      Polynomial.coeff_add, Polynomial.coeff_C, if_neg two_ne_zero, add_zero,
-      Polynomial.coeff_zero] at this
+      Polynomial.coeff_add, Polynomial.coeff_C, if_neg two_ne_zero, add_zero] at this
     exact (sub_eq_zero.mp this).symm
   · have := congrArg (·.coeff 0) hQ
     simp only [pow_one (M := F[X]) X ▸ extract0 _ 1 0 (by decide), Polynomial.coeff_add,

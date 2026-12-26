@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Algebra_exists_adjoin_ne_zero_mul_forall_valuationSubring_mem
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Algebra_exists_adjoin_ne_zero_mul_forall_valuationSubring_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Algebra.exists_adjoin_ne_zero_mul_forall_valuationSubring_mem
     {L : Type*} [Field L] {F : Type*} [Field F] [Algebra L F]

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
-import Theorems.Thm_ModularCurve_periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
+public import Theorems.Thm_ModularCurve_periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_mem_periodLatticeOf_eq_sum_intCast_mul_edgeIntegral_of_isParabolicHom
 
 set_option autoImplicit false
@@ -126,7 +131,7 @@ theorem exists_phi_gam_eq_coboundary [Fintype Q] (φ : Additive Γ →+ ℤ) (M 
     (fun q => φ (Additive.ofMul (gam M q))) (fun q n hn hq => by
       simp only [toPerm_pow_apply] at hq ⊢
       rw [sum_range_phi_gam, hM q n hn hq])
-  exact ⟨m, fun q => by simpa using hm q⟩
+  exact ⟨m, fun q => hm q⟩
 
 theorem phi_eq_zero_of_pow_eq_one (φ : Additive Γ →+ ℤ) (γ : Γ) {k : ℕ} (hk : 0 < k)
     (h : γ ^ k = 1) : φ (Additive.ofMul γ) = 0 := by
@@ -166,13 +171,13 @@ def W : SL(2, ℤ) := ModularGroup.T⁻¹ * ModularGroup.S
 
 theorem coe_W : (W : Matrix (Fin 2) (Fin 2) ℤ) = !![-1, -1; 1, 0] := by
   rw [W, Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_inv, ModularGroup.coe_S]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem W_pow_three : W ^ 3 = 1 := by
   ext i j
   rw [Matrix.SpecialLinearGroup.coe_pow, coe_W]
   fin_cases i <;> fin_cases j <;>
-    simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [pow_succ, Fin.sum_univ_two]
 
 theorem S_pow_two : ModularGroup.S ^ 2 = -1 := by
   ext1
@@ -412,7 +417,7 @@ theorem I_mul_integral_ray (hU : ∀ τ : ℍ, HasDerivAt (U ∘ ofComplex) (g �
       rw [atImInfty, tendsto_comap_iff]
       refine tendsto_id.congr' ?_
       filter_upwards [eventually_gt_atTop (0 : ℝ)] with y hy
-      simp only [Function.comp_apply, id]
+      simp only [Function.comp_apply]
       rw [ofComplex_apply_of_im_pos (by rw [him]; exact hy)]
       exact (him y).symm
     exact hL.comp hto

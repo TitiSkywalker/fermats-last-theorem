@@ -1,8 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Theorems.Thm_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_radicalCoefficient_eq_radicalCoefficient_psi_neg_iotaGL_globalPoints_mul
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -71,7 +75,7 @@ private theorem setIntegral_adelicBox_comp_add (h : AdeleRing (𝓞 ℚ) ℚ →
   have hFD' : IsAddFundamentalDomain (AdeleRing.principalSubgroup (𝓞 ℚ) ℚ)
       ((fun u : AdeleRing (𝓞 ℚ) ℚ => x + u) '' AdelicBox.adelicBox ℚ) μ := by
     refine hFD.image_of_equiv (ν := μ) (Equiv.addLeft x) ?_ (Equiv.refl _) ?_
-    · simpa using (measurePreserving_add_left μ (-x)).quasiMeasurePreserving
+    · exact (measurePreserving_add_left μ (-x)).quasiMeasurePreserving
     · intro γ u
       show x + (γ +ᵥ u) = γ +ᵥ (x + u)
       simp only [AddSubgroup.vadd_def, vadd_eq_add, add_left_comm]
@@ -151,8 +155,7 @@ private theorem integral_cond_adelicBox_comp_mul_add_eq_of_periodic
     (∫ u : AdeleRing (𝓞 ℚ) ℚ, h (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) (a : ℚ) * u + u₀)
         ∂(ProbabilityTheory.cond (NumberField.AdelicHaar.adelicAddHaar (𝓞 ℚ) ℚ) (AdelicBox.adelicBox ℚ))) =
       ∫ u : AdeleRing (𝓞 ℚ) ℚ, h u
-        ∂(ProbabilityTheory.cond (NumberField.AdelicHaar.adelicAddHaar (𝓞 ℚ) ℚ) (AdelicBox.adelicBox ℚ)) := by
-  exact integral_boxMeasure_comp_mul_add h _hper (a : ℚ) a.ne_zero u₀
+        ∂(ProbabilityTheory.cond (NumberField.AdelicHaar.adelicAddHaar (𝓞 ℚ) ℚ) (AdelicBox.adelicBox ℚ)) := integral_boxMeasure_comp_mul_add h _hper (a : ℚ) a.ne_zero u₀
 
 private def IsPeriodicPair (H : AdeleRing (𝓞 ℚ) ℚ → AdeleRing (𝓞 ℚ) ℚ → ℂ) : Prop :=
   (Continuous fun p : AdeleRing (𝓞 ℚ) ℚ × AdeleRing (𝓞 ℚ) ℚ => H p.1 p.2) ∧
@@ -260,15 +263,13 @@ private theorem isSubstitutionInvariant_transvection (t : Matrix.TransvectionStr
   fin_cases i <;> fin_cases j
   · exact absurd rfl hij
   ·
-    simp [substituteByMatrix, Matrix.transvection, Matrix.single_apply_same,
-      Matrix.single_apply_of_ne]
+    simp [substituteByMatrix, Matrix.transvection, Matrix.single_apply_same]
     refine integral_congr_ae (Filter.Eventually.of_forall fun z => ?_)
     exact integral_boxMeasure_comp_add_left (fun y => H z y) (fun β y => hH.2.2 β z y) _
   ·
     rw [integral_integral_swap_of_isPeriodicPair (isPeriodicPair_substituteByMatrix _ hH),
       integral_integral_swap_of_isPeriodicPair hH]
-    simp [substituteByMatrix, Matrix.transvection, Matrix.single_apply_same,
-      Matrix.single_apply_of_ne]
+    simp [substituteByMatrix, Matrix.transvection, Matrix.single_apply_of_ne]
     refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
     exact integral_boxMeasure_comp_add (fun z => H z y) (fun β z => hH.2.1 β z y) _
   · exact absurd rfl hij
@@ -327,7 +328,7 @@ private theorem radicalP21_mulVec_mul_iotaGL (h : Matrix.GeneralLinearGroup (Fin
     radicalP21 ((h : Matrix (Fin 2) (Fin 2) A).mulVec w) * iotaGL h = iotaGL h * radicalP21 w := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, embedMat2]
+    simp [Matrix.mul_apply, Fin.sum_univ_three, embedMat2]
 
 end Conjugation
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_radicalCoefficient_eq_radicalCoefficient_psi_neg_iotaGL_globalPoints_mul.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_radicalCoefficient_eq_radicalCoefficient_psi_neg_iotaGL_globalPoints_mul.LanglandsTunnell.CubicInduction"
@@ -337,12 +338,12 @@ section RationalPoints
 private theorem globalPointsGL_iotaGL (γ : Matrix.GeneralLinearGroup (Fin 2) ℚ) :
     globalPointsGL 3 (𝓞 ℚ) ℚ (iotaGL γ) = iotaGL (globalPointsGL 2 (𝓞 ℚ) ℚ γ) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [globalPointsGL, Matrix.GeneralLinearGroup.map, embedMat2]
+  fin_cases i <;> fin_cases j <;> simp [globalPointsGL, embedMat2]
 
 private theorem globalPointsGL_radicalP21 (v : Fin 2 → ℚ) :
     globalPointsGL 3 (𝓞 ℚ) ℚ (radicalP21 v) = radicalP21 fun i => algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) (v i) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [globalPointsGL, Matrix.GeneralLinearGroup.map]
+  fin_cases i <;> fin_cases j <;> simp [globalPointsGL]
 
 private theorem apply_radicalP21_algebraMap_mul (Φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)
     (hinv : ∀ (δ : Matrix.GeneralLinearGroup (Fin 3) ℚ) (h : AdelicGL 3 (𝓞 ℚ) ℚ),
@@ -361,7 +362,7 @@ private theorem continuous_radicalP21_pair :
     Continuous fun p : AdeleRing (𝓞 ℚ) ℚ × AdeleRing (𝓞 ℚ) ℚ => radicalP21 ![p.1, p.2] := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [radicalP21, upperUnipotent3] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp [radicalP21] <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [radicalP21, upperUnipotent3] <;> fun_prop
 
@@ -395,7 +396,7 @@ private theorem integral_integral_cond_adelicBox_comp_inv_mulVec_eq_of_periodic
       (γ : Matrix (Fin 2) (Fin 2) ℚ).transpose,
       by rw [← Matrix.transpose_mul, Units.mul_inv, Matrix.transpose_one],
       by rw [← Matrix.transpose_mul, Units.inv_mul, Matrix.transpose_one]⟩
-  simpa only [Units.val_mk, Matrix.transpose_apply] using key
+  simpa only [Matrix.transpose_apply] using key
 
 end Substitution
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_radicalCoefficient_eq_radicalCoefficient_psi_neg_iotaGL_globalPoints_mul.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_radicalCoefficient_eq_radicalCoefficient_psi_neg_iotaGL_globalPoints_mul.LanglandsTunnell.CubicInduction"
@@ -430,17 +431,17 @@ theorem solution
     rw [← _hv, Matrix.vecMul_vecMul, hγM, Matrix.vecMul_one]
 
   have h00 : (γ : Matrix (Fin 2) (Fin 2) ℚ) 0 0 * M 0 0 + (γ : Matrix (Fin 2) (Fin 2) ℚ) 0 1 * M 1 0 = 1 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two] using congrFun (congrFun hγM 0) 0
+    simpa [Matrix.mul_apply] using congrFun (congrFun hγM 0) 0
   have h01 : (γ : Matrix (Fin 2) (Fin 2) ℚ) 0 0 * M 0 1 + (γ : Matrix (Fin 2) (Fin 2) ℚ) 0 1 * M 1 1 = 0 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two] using congrFun (congrFun hγM 0) 1
+    simpa [Matrix.mul_apply] using congrFun (congrFun hγM 0) 1
   have h10 : (γ : Matrix (Fin 2) (Fin 2) ℚ) 1 0 * M 0 0 + (γ : Matrix (Fin 2) (Fin 2) ℚ) 1 1 * M 1 0 = 0 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two] using congrFun (congrFun hγM 1) 0
+    simpa [Matrix.mul_apply] using congrFun (congrFun hγM 1) 0
   have h11 : (γ : Matrix (Fin 2) (Fin 2) ℚ) 1 0 * M 0 1 + (γ : Matrix (Fin 2) (Fin 2) ℚ) 1 1 * M 1 1 = 1 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two] using congrFun (congrFun hγM 1) 1
+    simpa [Matrix.mul_apply] using congrFun (congrFun hγM 1) 1
   have hv0 : v 0 * M 0 0 + v 1 * M 1 0 = 0 := by
-    simpa [Matrix.vecMul, dotProduct, Fin.sum_univ_two] using congrFun hvM 0
+    simpa [Matrix.vecMul, Fin.sum_univ_two] using congrFun hvM 0
   have hv1 : v 0 * M 0 1 + v 1 * M 1 1 = 1 := by
-    simpa [Matrix.vecMul, dotProduct, Fin.sum_univ_two] using congrFun hvM 1
+    simpa [Matrix.vecMul, Fin.sum_univ_two] using congrFun hvM 1
   have e00 := congrArg (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ)) h00
   have e01 := congrArg (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ)) h01
   have e10 := congrArg (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ)) h10
@@ -459,9 +460,9 @@ theorem solution
     intro z y
     funext i
     fin_cases i
-    · simp [globalPointsGL, Matrix.GeneralLinearGroup.map, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    · simp [globalPointsGL, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
       linear_combination z * e00 + y * e01
-    · simp [globalPointsGL, Matrix.GeneralLinearGroup.map, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    · simp [globalPointsGL, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
       linear_combination z * e10 + y * e11
   have hchar : ∀ z y : AdeleRing (𝓞 ℚ) ℚ,
       algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) (v 0) *

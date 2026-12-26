@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CohCarrier_LevelPairing
-import Definitions.Def_CohCarrier_Tower
-import Theorems.Thm_CohCarrier_heckeT_comp_coeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_LevelPairing
+public import Definitions.Def_CohCarrier_Tower
+public import Theorems.Thm_CohCarrier_heckeT_comp_coeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaTower_exists_eq_smul_of_iComb_eq_smul_of_isEis_kernel_pair_of_diamond_invariant
 
 set_option autoImplicit false
@@ -128,7 +133,7 @@ theorem solution
       CohCarrier.iDeg' N (N * q) H H' q 𝒪 hq' (w 1 : CohCarrier.H1 N H 𝒪) =
       ϖ • (x : CohCarrier.H1 (N * q) H' 𝒪) := by
     have := congrArg (fun z : cd'.cornerModule => (z : CohCarrier.H1 (N * q) H' 𝒪)) hvx
-    simp [iComb, Fin.sum_univ_two, DegeneracyDescent.toLegDatum_iLeg, hi, w] at this
+    simp [iComb, Fin.sum_univ_two, DegeneracyDescent.toLegDatum_iLeg, hi] at this
     exact this
 
   have hker : CohCarrier.iDeg' N (N * q) H H' 1 (𝒪 ⧸ Ideal.span {ϖ}) h₁ (red ϖ N H (w 0 : CohCarrier.H1 N H 𝒪)) +

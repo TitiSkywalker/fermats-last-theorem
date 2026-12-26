@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsReduced_of_finrank_le_natCard_algHom
 
 namespace B7
@@ -27,7 +33,7 @@ theorem algHom_toLinearMap_span_top_of_finrank_le (K B : Type*)
     apply le_antisymm
     · have hD := card_algHom_le_finrank K B K
       rw [hrk]
-      simpa [Nat.card_eq_fintype_card] using hD
+      simpa using hD
     · rw [hrk, ← hcardeq]; exact h
   exact hli.span_eq_top_of_card_eq_finrank' hcard
 
@@ -50,7 +56,7 @@ theorem isReduced_of_finrank_le (K B : Type*)
     | add x y _ _ hx hy => simp [hx, hy]
     | smul c x _ hx => simp [hx]
   have heval : Module.Dual.eval K B b = 0 :=
-    LinearMap.ext fun ℓ => by simp [Module.Dual.eval_apply, hvan ℓ]
+    LinearMap.ext fun ℓ => by simp [hvan ℓ]
   have hinj := (Module.evalEquiv K B).injective
   have : Module.evalEquiv K B b = Module.evalEquiv K B 0 := by
     rw [map_zero]; exact_mod_cast heval

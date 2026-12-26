@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackage
-import Theorems.Thm_AlgebraicGeometry_IsOpenImmersion_ringKrullDim_stalk_eq
-import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_ringKrullDim_stalk_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Theorems.Thm_AlgebraicGeometry_IsOpenImmersion_ringKrullDim_stalk_eq
+public import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_ringKrullDim_stalk_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackage_ringKrullDim_stalk_pullback_toBase_le_two
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ theorem ringKrullDim_tensorProduct_le_two (O : Type) [CommRing O] [IsDomain O] [
     apply Polynomial.ringHom_ext
     · intro n
       have hC : (C n : ℤ[X]) = (n : ℤ[X]) := by rw [← Polynomial.C_eq_intCast, Int.cast_id]
-      simp only [AlgHom.toRingHom_eq_coe, hC, map_intCast]
+      simp only [hC, map_intCast]
     · simp [φ]
   haveI : IsScalarTower (Polynomial ℤ) (Polynomial O) (O ⊗[ℤ] A) :=
     IsScalarTower.of_algebraMap_eq fun x => (RingHom.congr_fun hcomp x).symm

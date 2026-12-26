@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_atkinLehnerSlash_of_even
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_ModularCurve_heckeDiamondInputsHAll
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_atkinLehnerSlash_of_even
+public import Theorems.Thm_ModularCurve_heckeDiamondInputsHAll
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_ratAlgEquiv_atkinLehner_gammaH_qExpand_diamondAutHBar
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.aeval_heckeGen ModularCurve.coe_mTorsionGaloisRep_apply ModularCurve.eisensteinSystem_of_dvd ModularCurve.eisensteinSystem_of_not_dvd
@@ -66,12 +69,12 @@ theorem det_conjMat (δ : SL(2, ℤ)) (h : (ℓ : ℤ) ∣ δ 1 0) : (conjMat �
   have hdet := Matrix.SpecialLinearGroup.det_coe δ
   rw [Matrix.det_fin_two] at hdet ⊢
   rcases eq_or_ne (ℓ : ℤ) 0 with h0 | h0
-  · simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  · simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h0, zero_mul, Int.zero_ediv,
       mul_zero, sub_zero] at hdet ⊢
     linear_combination hdet
   · have h1 : (ℓ : ℤ) * c / ℓ = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c h0
-    simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
     linear_combination hdet
 
@@ -277,11 +280,11 @@ theorem alGL_γ₁_mul (hℓ : ℓ ≠ 0) :
   have hrel := d.rel_real
   apply Units.ext
   ext i j
-  simp only [alGL, Units.val_mul, ModularForm.val_heckeDiagMatrix hℓ, ModularForm.val_heckeMatrix hℓ]
+  simp only [Units.val_mul, ModularForm.val_heckeDiagMatrix hℓ, ModularForm.val_heckeMatrix hℓ]
   fin_cases i <;> fin_cases j
   · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; linear_combination (ℓ : ℝ) * hrel
   · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; ring
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; ring
+  · simp [Matrix.mul_apply, γ₁, γ₁']; ring
   · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; linear_combination (ℓ : ℝ) * hrel
 
 theorem alGL_γ₁'_mul (hℓ : ℓ ≠ 0) :
@@ -292,9 +295,9 @@ theorem alGL_γ₁'_mul (hℓ : ℓ ≠ 0) :
   simp only [alGL, Units.val_mul, ModularForm.val_heckeDiagMatrix hℓ, ModularForm.val_heckeMatrix hℓ]
   fin_cases i <;> fin_cases j
   · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; linear_combination (ℓ : ℝ) * hrel
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; ring
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; ring
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₁']; linear_combination (ℓ : ℝ) * hrel
+  · simp [Matrix.mul_apply, γ₁, γ₁']; ring
+  · simp [Matrix.mul_apply, γ₁, γ₁']; ring
+  · simp [Matrix.mul_apply, γ₁, γ₁']; linear_combination (ℓ : ℝ) * hrel
 
 theorem heckeDiag_mul_alGL_γ₁ (hℓ : ℓ ≠ 0) :
     ModularForm.heckeDiagMatrix ℓ * alGL d.γ₁ ℓ =
@@ -302,8 +305,8 @@ theorem heckeDiag_mul_alGL_γ₁ (hℓ : ℓ ≠ 0) :
         Matrix.SpecialLinearGroup.mapGL ℝ d.γ₄ := by
   apply Units.ext
   ext i j
-  simp only [alGL, Units.val_mul, ModularForm.val_heckeDiagMatrix hℓ, ModularForm.val_heckeMatrix hℓ]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, γ₁, γ₄]
+  simp only [Units.val_mul, ModularForm.val_heckeDiagMatrix hℓ, ModularForm.val_heckeMatrix hℓ]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, γ₁, γ₄]
   ring
 
 end ALData
@@ -658,7 +661,7 @@ theorem alForm_ne_zero (hq : QuasiInv H γ hγ hγℓ γ' hγ' hγ'ℓ) {k : ℤ
   have : (⇑f : ℍ → ℂ) = 0 := by
     funext τ
     have := congrFun h1 τ
-    simp only [Pi.zero_apply, Pi.smul_apply, smul_eq_mul] at this
+    simp only [Pi.smul_apply, smul_eq_mul] at this
     exact (mul_eq_zero.mp this.symm).resolve_left hc
   exact DFunLike.ext' (by rw [this, ModularForm.coe_zero])
 
@@ -769,7 +772,7 @@ theorem IsImg.symm (hq : QuasiInv H γ hγ hγℓ γ' hγ' hγ'ℓ) {x y : Laure
   have hsl' : (⇑(alForm γ' hγ' hγ'ℓ P) * ⇑g : ℍ → ℂ) = ⇑f * ⇑(alForm γ' hγ' hγ'ℓ Q) := by
     funext τ
     have := congrFun hsl τ
-    simp only [Pi.mul_apply, Pi.smul_apply, smul_eq_mul] at this ⊢
+    simp only [Pi.mul_apply, Pi.smul_apply] at this ⊢
     apply mul_left_cancel₀ hc
     linear_combination this
   have hqq : qC (alForm γ' hγ' hγ'ℓ P) * qC g = qC f * qC (alForm γ' hγ' hγ'ℓ Q) := by
@@ -1054,7 +1057,7 @@ theorem unitsMap_gamma0Units {γ : SL(2, ℤ)} (hM : γ ∈ Gamma0 M) (hN : γ �
     ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) (CohCarrier.gamma0Units M ⟨γ, hM⟩) =
       CohCarrier.gamma0Units (M / p) ⟨γ, hN⟩ := by
   ext
-  simp [CohCarrier.gamma0Units, Gamma0Map, ZMod.unitsMap]
+  simp [Gamma0Map, ZMod.unitsMap]
 
 omit [Fact p.Prime] [NeZero M] in
 include hpM in

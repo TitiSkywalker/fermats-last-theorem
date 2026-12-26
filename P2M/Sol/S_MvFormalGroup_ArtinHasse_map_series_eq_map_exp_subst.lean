@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_ArtinHasse
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_ArtinHasse
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_ArtinHasse_map_series_eq_map_exp_subst
 
 set_option autoImplicit false
@@ -92,7 +98,7 @@ theorem one_add_X_mul_deriv_log : (1 + X : A⟦X⟧) * d⁄dX A (log A) = 1 := b
   rw [deriv_log]
   ext n
   rcases n with _ | n
-  · simp [coeff_zero_eq_constantCoeff]
+  · simp
   · rw [add_mul, one_mul, map_add, coeff_succ_X_mul, coeff_mk, coeff_mk, coeff_one,
       if_neg (Nat.succ_ne_zero _), ← RingHom.map_add,
       show ((-1 : ℚ) ^ (n + 1) + (-1) ^ n : ℚ) = 0 from by ring]
@@ -128,7 +134,7 @@ theorem cancel_unit_left {u a b : A⟦X⟧} (hu : IsUnit u) (h : u * a = u * b) 
     a = b := by
   obtain ⟨v, rfl⟩ := hu
   have := congr_arg (fun x => (↑v⁻¹ : A⟦X⟧) * x) h
-  simpa [← mul_assoc] using this
+  simpa using this
 
 theorem logOf_mul_of_constantCoeff_one {f g : A⟦X⟧}
     (hf : constantCoeff f = 1) (hg : constantCoeff g = 1) :
@@ -209,7 +215,7 @@ theorem logOf_binomialSeries (r : A) :
           binomialSeries A r * (C r * ((1 + X) * d⁄dX A (log A))) from by
         have : d⁄dX A (C r * log A) = C r * d⁄dX A (log A) := by
           have h := (d⁄dX A).leibniz (C r) (log A)
-          simp only [derivative_C, smul_eq_mul, smul_zero, mul_zero, add_zero] at h
+          simp only [derivative_C, smul_eq_mul, mul_zero, add_zero] at h
           exact h
         rw [this]; ring,
     one_add_X_mul_deriv_log, mul_one]
@@ -219,17 +225,17 @@ theorem logOf_binomialSeries (r : A) :
     coeff_C_mul]
   rcases n with _ | n
   · simp only [coeff_zero_eq_constantCoeff, map_mul, map_add, map_one, constantCoeff_X,
-      add_zero, one_mul, binomialSeries_coeff, Ring.choose_zero_right, smul_eq_mul, mul_one]
+      one_mul, binomialSeries_coeff, Ring.choose_zero_right, smul_eq_mul, mul_one]
     have := succ_nsmul_choose r 0
-    simp only [Nat.cast_zero, sub_zero, zero_add, one_smul, Ring.choose_zero_right,
+    simp only [sub_zero, zero_add, one_smul, Ring.choose_zero_right,
       mul_one] at this
     rw [← coeff_zero_eq_constantCoeff_apply, coeff_derivative, binomialSeries_coeff,
       smul_eq_mul, mul_one, this]
     ring
   · rw [add_mul, one_mul, map_add, coeff_succ_X_mul, coeff_derivative, coeff_derivative]
-    simp only [binomialSeries_coeff, smul_eq_mul, mul_one, Nat.cast_add, Nat.cast_one]
+    simp only [binomialSeries_coeff, smul_eq_mul, mul_one, Nat.cast_add]
     have h := succ_nsmul_choose r (n + 1)
-    simp only [nsmul_eq_mul, Nat.cast_add, Nat.cast_one] at h
+    simp only [Nat.cast_add, Nat.cast_one] at h
     linear_combination h
 
 theorem coeff_eq_of_forall_coeff_logOf_eq {f g : A⟦X⟧}
@@ -331,7 +337,7 @@ theorem sum_moebius_coprime_divisors (N : ℕ) (hN : 1 ≤ N) :
   rw [hset]
   have key : ∑ d ∈ M.divisors, (moebius d : ℤ) = if M = 1 then 1 else 0 := by
     have hid : (↑(moebius : ArithmeticFunction ℤ) : ArithmeticFunction ℤ) = moebius := by
-      ext n; simp [intCoe_apply]
+      ext n; simp
     have h := congr_fun (congr_arg DFunLike.coe (coe_moebius_mul_coe_zeta (R := ℤ))) M
     rw [hid, coe_mul_zeta_apply, one_apply] at h
     exact h
@@ -401,7 +407,7 @@ theorem coeff_logOf_map_moebProd (N k : ℕ) (hk : k ≤ N) :
           rw [map_mul, map_neg, map_intCast, hinv],
         smul_eq_mul,
         show algebraMap ℚ ℚ_[p] (-((k / n : ℕ) : ℚ)⁻¹) = -((k / n : ℕ) : ℚ_[p])⁻¹ from by
-          simp [map_neg, map_inv₀, map_natCast]]
+          simp [map_inv₀, map_natCast]]
       have hkn : (k : ℚ_[p]) = (n : ℚ_[p]) * ((k / n : ℕ) : ℚ_[p]) := by
         rw [← Nat.cast_mul, Nat.mul_div_cancel' hdvd]
       have hknne : ((k / n : ℕ) : ℚ_[p]) ≠ 0 := Nat.cast_ne_zero.mpr
@@ -425,7 +431,7 @@ theorem coeff_logOf_map_moebProd (N k : ℕ) (hk : k ≤ N) :
       exact ⟨⟨Nat.pos_of_dvd_of_pos hnk hk0, (Nat.le_of_dvd hk0 hnk).trans hk⟩, hpn, hnk⟩
   rw [hrange, ← Finset.sum_mul]
   have hcast := congr_arg (fun x : ℤ => (x : ℚ_[p])) (sum_moebius_coprime_divisors p k hk0)
-  simp only [Int.cast_sum, Int.cast_ite, Int.cast_one, Int.cast_zero] at hcast
+  simp only [Int.cast_sum, Int.cast_ite, Int.cast_one] at hcast
   rw [hcast]
   split_ifs with hpp
   · simp
@@ -466,8 +472,7 @@ theorem ArtinHasseIntegralSol.mk_eq_artinHasseArg (p : ℕ) [Fact p.Prime] :
     (PowerSeries.mk fun k : ℕ => if ∃ m : ℕ, k = p ^ m then (k : ℚ)⁻¹ else 0) =
       ArtinHasseIntegralSol.artinHasseArg p := by
   ext k
-  simp only [ArtinHasseIntegralSol.artinHasseArg, PowerSeries.coeff_mk,
-    ArtinHasseIntegralSol.isPPow_iff_exists]
+  simp only [ArtinHasseIntegralSol.artinHasseArg, ArtinHasseIntegralSol.isPPow_iff_exists]
 
 open Classical in
 

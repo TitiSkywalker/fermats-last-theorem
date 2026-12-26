@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleBox
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_IdeleBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_apply_eq_one_of_forall_isUnramifiedCharAt_of_continuous
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
@@ -50,13 +56,13 @@ theorem eq_one_of_forall_norm_pow_sub_one_lt {z : ℂ} (h : ∀ n : ℕ, ‖z ^ 
       nlinarith [norm_nonneg (u - 1)]
     rw [Complex.normSq_apply] at hsq hsq'
     simp only [Complex.sub_re, Complex.one_re, Complex.sub_im, Complex.one_im, sub_zero] at hsq'
-    nlinarith
+    linarith
   have hsqre : ∀ u : ℂ, ‖u‖ = 1 → (u ^ 2).re = 2 * u.re ^ 2 - 1 := by
     intro u hu
     have hsq : Complex.normSq u = 1 := by rw [Complex.normSq_eq_norm_sq, hu, one_pow]
     rw [Complex.normSq_apply] at hsq
     rw [pow_two, Complex.mul_re]
-    nlinarith
+    linarith
   have hnk : ∀ k : ℕ, ‖z ^ 2 ^ k‖ = 1 := fun k => by rw [norm_pow, hn, one_pow]
   have hak : ∀ k : ℕ, 1 / 2 < (z ^ 2 ^ k).re := fun k => hre _ (hnk k) (h _)
   have hstep : ∀ k : ℕ, (z ^ 2 ^ (k + 1)).re = 2 * (z ^ 2 ^ k).re ^ 2 - 1 := by
@@ -95,8 +101,8 @@ theorem units_eq_one_of_forall {z : ℂˣ} (h : ∀ n : ℕ, ‖((z ^ n : ℂˣ)
     (h' : ∀ n : ℕ, ‖((z⁻¹ ^ n : ℂˣ) : ℂ) - 1‖ < 1) : z = 1 := by
   apply Units.ext
   refine eq_one_of_forall_norm_pow_sub_one_lt (fun n => ?_) (fun n => ?_)
-  · simpa [Units.val_pow_eq_pow_val] using h n
-  · simpa [Units.val_pow_eq_pow_val, Units.val_inv_eq_inv_val] using h' n
+  · simpa using h n
+  · simpa [Units.val_inv_eq_inv_val] using h' n
 
 variable (F : Type) [Field F] [NumberField F]
 
@@ -201,7 +207,7 @@ theorem supportedProd_snd (t : (v : HeightOneSpectrum (𝓞 F)) → (v.adicCompl
       rw [localUnit_apply_self]
       simp [hv]
     · rw [localUnit_apply_of_ne (𝓞 F) F v (t v) hw, one_mul]
-      simp [Finset.mem_insert, hw]
+      simp [hw]
 
 end Ws23.HXU
 

@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Theorems.Thm_EisensteinWeightOne_e1Chi3IsModular
-import Theorems.Thm_HexagonalLattice_summable_thetaTerm_and_tsum_neg_inv_three_mul
-import Theorems.Thm_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularForm_EisensteinChiNegThree
+public import Theorems.Thm_EisensteinWeightOne_e1Chi3IsModular
+public import Theorems.Thm_HexagonalLattice_summable_thetaTerm_and_tsum_neg_inv_three_mul
+public import Theorems.Thm_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_odd_isIntegralQExp_qExpansion_atkinLehnerSlash_coeff_mem_adjoin_exp_of_le_two_three
 
 set_option autoImplicit false
@@ -56,7 +61,7 @@ theorem exists_E1 : ∃ E : ModularForm (Γ1 3) 1, ModularCurve.IsIntegralQExp (
     intro z
     have hq : ‖Function.Periodic.qParam 1 z‖ < 1 := by
       have : 0 < 2 * Real.pi * z.im / 1 := by have := z.im_pos; positivity
-      simpa [Function.Periodic.qParam, Complex.norm_exp, neg_div] using this
+      simpa [Function.Periodic.qParam, Complex.norm_exp] using this
     have hterm : ∀ n : ℕ, ((c n : ℤ) : ℂ) * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * (z : ℂ))
         = ((c n : ℤ) : ℂ) • Function.Periodic.qParam 1 z ^ n := by
       intro n
@@ -93,7 +98,7 @@ theorem slash_of_neg_mem {L : ℕ} {w : ℤ} (F : ModularForm (Γ1 L) w) {g : SL
     have hτ : (-1 : SL(2, ℤ)) • τ = τ := by rw [ModularGroup.SL_neg_smul, one_smul]
     have hd : denom ((-1 : SL(2, ℤ)) : GL (Fin 2) ℝ) τ = -1 := by
       rw [ModularGroup.denom_apply]
-      simp [Matrix.SpecialLinearGroup.coe_neg]
+      simp
     rw [hτ, hd, mul_comm]
     congr 1
     rw [zpow_neg, ← inv_zpow, inv_neg, inv_one]
@@ -235,7 +240,7 @@ theorem solution
         rw [← hden]; exact UpperHalfPlane.denom_ne_zero _ _
       have hz'c : (z' : ℂ) = ((γ 0 0 : ℂ) * (3 * τ) + γ 0 1) / ((γ 1 0 : ℂ) * (3 * τ) + γ 1 1) := by
         rw [hz', UpperHalfPlane.coe_specialLinearGroup_apply, hτ₃c]
-        simp only [algebraMap_int_eq, eq_intCast, Complex.ofReal_intCast]
+        simp only [eq_intCast, Complex.ofReal_intCast]
       have hden' : denom (γ : GL (Fin 2) ℝ) τ₃ = (γ 1 0 : ℂ) * (3 * τ) + γ 1 1 := by
         rw [ModularGroup.denom_apply, hτ₃c]
       have hden'0 : ((γ 1 0 : ℂ) * (3 * τ) + γ 1 1) ≠ 0 := by

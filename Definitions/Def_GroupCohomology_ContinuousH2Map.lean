@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -55,7 +61,7 @@ include hφ in
 lemma cochainsPullPush₂_d₁₂ (x : H → A) :
     cochainsPullPush₂ f φ ((d₁₂ A).hom x) = (d₁₂ B).hom (cochainsPullPush₁ f φ x) := by
   ext ⟨g, g'⟩
-  simp [d₁₂_hom_apply, map_add, map_sub, hφ, map_mul]
+  simp [d₁₂_hom_apply, map_add, map_sub, hφ]
 
 include hφ in
 lemma cochainsPullPush₂_mem_cocycles₂ {x : H × H → A} (hx : x ∈ cocycles₂ A) :

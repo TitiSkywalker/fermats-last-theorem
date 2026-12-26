@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_TensorProduct_isField_of_isSeparable_of_forall_isSeparable_mem_range
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_TensorProduct_isField_of_isSeparable_of_forall_isSeparable_mem_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_TensorProduct_nilradical_isPrime_of_isAlgebraic_of_forall_isSeparable_mem_range
 
 set_option autoImplicit false
@@ -53,7 +58,7 @@ theorem main [Algebra.IsAlgebraic K Ω]
       refine ⟨n, (l ^ q ^ n) ⊗ₜ[K] y, ?_⟩
       change ι ((l ^ q ^ n) ⊗ₜ[K] y) = _
       rw [Algebra.TensorProduct.tmul_pow]
-      simp only [ι, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq]
+      simp only [ι, Algebra.TensorProduct.map_tmul, AlgHom.coe_id]
       congr 1
     | add a b ha hb =>
       obtain ⟨n, ha⟩ := ha

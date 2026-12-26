@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_NumberField_SIdeleModule
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
-import Theorems.Thm_NumberField_InfinitePlaceTransport_transport_eq_actRingEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_ArchimedeanIdeleModule
+public import Definitions.Def_NumberField_SIdeleModule
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
+public import Theorems.Thm_NumberField_InfinitePlaceTransport_transport_eq_actRingEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_exists_hom_res_inf_infPlaceDecomp_ideles_completion_apply
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
@@ -73,5 +78,4 @@ theorem solution
           Rep.res (Subgroup.inclusion (inf_le_right : H ⊓ NumberField.InfPlaceDecomp.decomp E F v ≤ NumberField.InfPlaceDecomp.decomp E F v))
             (NumberField.InfPlaceDecomp.localUnits E F v),
       ∀ (v : InfinitePlace F) (x : (AdeleRing (𝓞 F) F)ˣ),
-        (prInfH v).hom (Additive.ofMul x) = Additive.ofMul (Units.map (Pi.evalMonoidHom (fun u : InfinitePlace F => u.Completion) v) (infPart x)) := by
-  exact ⟨fun v => M4aHerbrand.PrInfHProof.prInfHHom D hactI H v, fun v x => M4aHerbrand.PrInfHProof.prInfHHom_hom_apply D hactI H v x⟩
+        (prInfH v).hom (Additive.ofMul x) = Additive.ofMul (Units.map (Pi.evalMonoidHom (fun u : InfinitePlace F => u.Completion) v) (infPart x)) := ⟨fun v => M4aHerbrand.PrInfHProof.prInfHHom D hactI H v, fun v x => M4aHerbrand.PrInfHProof.prInfHHom_hom_apply D hactI H v x⟩

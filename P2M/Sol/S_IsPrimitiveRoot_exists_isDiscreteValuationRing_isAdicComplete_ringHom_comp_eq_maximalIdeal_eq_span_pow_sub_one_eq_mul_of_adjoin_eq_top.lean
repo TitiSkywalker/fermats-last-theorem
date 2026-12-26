@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsDiscreteValuationRing_exists_cyclotomic_dvr_of_maximalIdeal_eq_span_prime
-import Theorems.Thm_IsPrimitiveRoot_exists_algHom_apply_eq_of_geom_sum_eq_zero_and_eq_mul_one_sub_and_pow_sub_one_eq_mul_of_adjoin_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsDiscreteValuationRing_exists_cyclotomic_dvr_of_maximalIdeal_eq_span_prime
+public import Theorems.Thm_IsPrimitiveRoot_exists_algHom_apply_eq_of_geom_sum_eq_zero_and_eq_mul_one_sub_and_pow_sub_one_eq_mul_of_adjoin_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsPrimitiveRoot_exists_isDiscreteValuationRing_isAdicComplete_ringHom_comp_eq_maximalIdeal_eq_span_pow_sub_one_eq_mul_of_adjoin_eq_top
 
 set_option autoImplicit false
@@ -54,7 +59,7 @@ theorem solution
 
   have hsum0 : (∑ i ∈ Finset.range q, (σ₀ ζ) ^ i) = 0 := by
     have := congrArg σ₀ (hζ.geom_sum_eq_zero hq1)
-    simpa [map_sum, map_pow] using this
+    simpa [map_pow] using this
   obtain ⟨ιA, hιA, -⟩ := huniv₁ R₀ (σ₀ ζ) hsum0
 
   letI instA₀R : Algebra A₀ R₀ := ((algebraMap W₀ R₀).comp (algebraMap A₀ W₀)).toAlgebra

@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_residueField_eq_compositum_of_isConstantFieldExtension
 
 set_option autoImplicit false
@@ -86,7 +92,7 @@ theorem mem_adjoin_of_isIntegral_valuationSubring (v : Place K F) {α : F₁} (h
     have h1 : ((hu.unit⁻¹ : (v.toValuationSubring)ˣ) : v.toValuationSubring) * hu.unit = 1 := Units.inv_mul _
     rw [hucoe] at h1
     have h2 := congrArg Subtype.val h1
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h2
+    simp only [OneMemClass.coe_one] at h2
     exact h2
   have hz_eq : z = algebraMap v.toValuationSubring F₁ ((hu.unit⁻¹ : (v.toValuationSubring)ˣ) : v.toValuationSubring)
       * (d • z) := by

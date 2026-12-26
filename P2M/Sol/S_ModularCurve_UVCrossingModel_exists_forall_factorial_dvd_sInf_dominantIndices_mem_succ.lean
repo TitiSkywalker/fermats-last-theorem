@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import Definitions.Def_ModularCurve_UVCrossingDominantIndices
-import Theorems.Thm_ModularCurve_UVCrossingModel_repGaussOrder_normalForm_eq_iInf_termOrder
-import Theorems.Thm_ModularCurve_UVCrossingModel_dominantIndices_scale
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import Definitions.Def_ModularCurve_UVCrossingDominantIndices
+public import Theorems.Thm_ModularCurve_UVCrossingModel_repGaussOrder_normalForm_eq_iInf_termOrder
+public import Theorems.Thm_ModularCurve_UVCrossingModel_dominantIndices_scale
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_forall_factorial_dvd_sInf_dominantIndices_mem_succ
 
 set_option autoImplicit false
@@ -143,7 +148,7 @@ theorem le_of_mem_of_mem (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E : ℕ) {t t' : 
   have key' : (-m).toNat * d + n.toNat * d ≤ (-n).toNat * d + m.toNat * d := by exact_mod_cast key
   have e1 : (m.toNat : ℤ) - ((-m).toNat : ℤ) = m := Int.toNat_sub_toNat_neg m
   have e2 : (n.toNat : ℤ) - ((-n).toNat : ℤ) = n := Int.toNat_sub_toNat_neg n
-  have key'' : ((-m).toNat + n.toNat) * d ≤ ((-n).toNat + m.toNat) * d := by nlinarith [key']
+  have key'' : ((-m).toNat + n.toNat) * d ≤ ((-n).toNat + m.toNat) * d := by linarith [key']
   have := Nat.le_of_mul_le_mul_right key'' hdpos
   omega
 

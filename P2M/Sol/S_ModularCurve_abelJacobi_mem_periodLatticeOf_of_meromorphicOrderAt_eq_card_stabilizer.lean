@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_AbelFibreSumOf
-import Theorems.Thm_ModularCurve_eventually_abelFibreSumOf_sub_mem_periodLatticeOf
-import Theorems.Thm_ModularCurve_periodAlongOf_smul_sub_periodAlongOf_eq_periodOf
-import Theorems.Thm_ModularCurve_abelFibreSumOf_inv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_AbelFibreSumOf
+public import Theorems.Thm_ModularCurve_eventually_abelFibreSumOf_sub_mem_periodLatticeOf
+public import Theorems.Thm_ModularCurve_abelFibreSumOf_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_abelJacobi_mem_periodLatticeOf_of_meromorphicOrderAt_eq_card_stabilizer
 
 set_option autoImplicit false
@@ -218,7 +222,7 @@ theorem mapDomain_eq_zero_of_order_eq_top (F : ℍ → ℂ)
     exact_mod_cast h.symm
   rcases mul_eq_zero.1 h' with h1 | h1
   · exact absurd (by exact_mod_cast h1) (orbifoldIndexOf_pos Γ ξ.out).ne'
-  · simpa using h1
+  · exact h1
 
 end Degenerate
 
@@ -271,19 +275,19 @@ theorem abelFibreSum_zero_sub_abelFibreSum_inv_zero (F : ℍ → ℂ)
     rw [h1]
     have hne : (ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ) ≠ 0 := by
       exact_mod_cast (he_pos ξ).ne'
-    simp only [hk, he]
+    simp only [hk]
     push_cast
     rw [mul_div_cancel_left₀ _ hne]
   have hsuppF : Function.support sF ⊆ ↑cq.support := by
     intro ξ hξ
     by_contra h0
-    have hc : cq ξ = 0 := by simpa [Finsupp.mem_support_iff] using h0
+    have hc : cq ξ = 0 := by simpa using h0
     apply hξ
     simp only [hsF, hvF, hk, hc, mul_zero, Int.toNat_zero, Nat.cast_zero, zero_div, zero_smul]
   have hsuppG : Function.support sG ⊆ ↑cq.support := by
     intro ξ hξ
     by_contra h0
-    have hc : cq ξ = 0 := by simpa [Finsupp.mem_support_iff] using h0
+    have hc : cq ξ = 0 := by simpa using h0
     apply hξ
     simp only [hsG, hvG, hk, hc, mul_zero, neg_zero, Int.toNat_zero, Nat.cast_zero, zero_div,
       zero_smul]
@@ -297,7 +301,7 @@ theorem abelFibreSum_zero_sub_abelFibreSum_inv_zero (F : ℍ → ℂ)
   have hsupp : Function.support (fun ξ : Xq => ((cq ξ : ℤ) : ℂ) • P ξ) ⊆ ↑cq.support := by
     intro ξ hξ
     by_contra h0
-    have hc : cq ξ = 0 := by simpa [Finsupp.mem_support_iff] using h0
+    have hc : cq ξ = 0 := by simpa using h0
     apply hξ
     simp [hc]
   rw [finsum_eq_sum_of_support_subset _ hsupp, Finsupp.sum]
@@ -374,7 +378,7 @@ theorem abel_necessity (c : UpperHalfPlane →₀ ℤ)
       ((countable_cuspValues F).union (Set.countable_singleton 0)).union
         ((countable_cuspValues G).image _)
     exact (hcount.dense_compl ℝ).nonempty
-  simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_singleton_iff, Set.mem_image, not_or,
+  simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_image, not_or,
     not_exists, not_and] at ht
   obtain ⟨⟨htF, ht0⟩, htG⟩ := ht
   have htG' : t⁻¹ ∉ cuspValues G := fun h => htG t⁻¹ h (inv_inv t)

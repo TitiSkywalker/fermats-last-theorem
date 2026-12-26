@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_exists_finite_quotient_and_even_vdet_of_mem
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem relIndex_ne_zero_of_even {G : Type} [Group G] (χ : G →* Multiplicativ
     change Multiplicative.ofAdd (((Multiplicative.toAdd (χ (x : G))) : ℤ) : ZMod 2) = 1 ↔ _
     rw [ofAdd_eq_one]
     have h := ZMod.intCast_zmod_eq_zero_iff_dvd (Multiplicative.toAdd (χ (x : G))) 2
-    simpa using h
+    exact h
   have hker : ψ.ker = Γ'.subgroupOf Γ := by
     ext x
     rw [MonoidHom.mem_ker, Subgroup.mem_subgroupOf, hΓ', hψ]
@@ -113,7 +119,7 @@ theorem solution
       intro g h hgh
       obtain ⟨u, hu⟩ := (hvdet h (Multiplicative.toAdd (vdet h))).mp (by simp)
       have := (hvdet g (Multiplicative.toAdd (vdet h))).mpr ⟨u, by rw [hgh]; exact hu⟩
-      simpa using this
+      exact this
 
     let d : Matrix.GeneralLinearGroup (Fin 2) K₀ :=
       Matrix.GeneralLinearGroup.mkOfDetNeZero (Matrix.diagonal ![(c : K₀), 1]) (by simp)

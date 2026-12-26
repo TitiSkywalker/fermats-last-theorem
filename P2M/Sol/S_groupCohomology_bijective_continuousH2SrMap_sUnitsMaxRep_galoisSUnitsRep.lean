@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_GroupCohomology_GaloisSUnits
-import Definitions.Def_NumberField_SUnitsMax
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_GroupCohomology_GaloisSUnits
+public import Definitions.Def_NumberField_SUnitsMax
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_bijective_continuousH2SrMap_sUnitsMaxRep_galoisSUnitsRep
 
 set_option autoImplicit false
@@ -108,13 +113,13 @@ lemma mem_sUnitsMaxStable {x : ℚbˣ} (hx : x ∈ galoisSUnits S) {F'' : Interm
   intro γ
   refine mem_sUnitsMax S (smul_mem_galoisSUnits _ hx) hF'' (mem_of_forall_smul_eq fun σ hσ => ?_)
   have hc : (γ : Γ)⁻¹ * σ * (γ : Γ) ∈ F''.fixingSubgroup := by
-    have := hN.conj_mem σ hσ (γ : Γ)⁻¹; simpa using this
+    have := hN.conj_mem σ hσ (γ : Γ)⁻¹; exact this
   have e : σ • ((γ : Γ) • x) = (γ : Γ) • x := by
     have := hfix _ hc
     calc σ • ((γ : Γ) • x) = (γ : Γ) • (((γ : Γ)⁻¹ * σ * (γ : Γ)) • x) := by simp only [mul_smul, smul_inv_smul]
       _ = (γ : Γ) • x := by rw [this]
   have := congrArg (fun u : ℚbˣ => (u : ℚb)) e
-  simpa [AlgEquiv.smul_units_def, Units.coe_map] using this
+  simpa [AlgEquiv.smul_units_def] using this
 
 variable {S L} in
 

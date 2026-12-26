@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_groupCohomology_subsingleton_H1_trivial_int
-import Theorems.Thm_groupCohomology_natCard_H2_trivial_int
-import Theorems.Thm_groupCohomology_finite_H2_of_shortExact
-import Theorems.Thm_groupCohomology_natCard_H2_mul_of_shortExact
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_groupCohomology_subsingleton_H1_trivial_int
+public import Theorems.Thm_groupCohomology_natCard_H2_trivial_int
+public import Theorems.Thm_groupCohomology_finite_H2_of_shortExact
+public import Theorems.Thm_groupCohomology_natCard_H2_mul_of_shortExact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_natCard_H2_eq_natCard_of_shortExact_of_iso_trivial
 
 set_option autoImplicit false

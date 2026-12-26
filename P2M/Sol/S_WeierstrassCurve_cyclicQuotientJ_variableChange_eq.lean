@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_cyclicQuotientJ_variableChange_eq
 
 open WeierstrassCurve WeierstrassCurve.Affine
@@ -38,7 +43,7 @@ theorem fst_coordsOrZero_vcInvHom (W : WeierstrassCurve L) {P : W.toAffine.Point
 theorem kernelXSet_vc (W : WeierstrassCurve L) (H : AddSubgroup W.toAffine.Point) (ℓ : ℕ) :
     (C • W).kernelXSet (H.map (vcInvHom C W)) ℓ = vcXInv C '' W.kernelXSet H ℓ := by
   ext x'
-  simp only [kernelXSet, Set.mem_image, Set.mem_setOf_eq, AddSubgroup.mem_map]
+  simp only [Set.mem_image, Set.mem_setOf_eq, AddSubgroup.mem_map]
   constructor
   · rintro ⟨P', ⟨⟨P, hP, rfl⟩, hne, hsm⟩, rfl⟩
     have hne' : P ≠ 0 := (vcInvHom_ne_zero C W).1 hne
@@ -53,7 +58,7 @@ theorem kernelXSet_vc (W : WeierstrassCurve L) (H : AddSubgroup W.toAffine.Point
 theorem coKernelXSet_vc (W : WeierstrassCurve L) (H : AddSubgroup W.toAffine.Point) (ℓ : ℕ) :
     (C • W).coKernelXSet (H.map (vcInvHom C W)) ℓ = vcXInv C '' W.coKernelXSet H ℓ := by
   ext x'
-  simp only [coKernelXSet, Set.mem_image, Set.mem_setOf_eq, AddSubgroup.mem_map]
+  simp only [Set.mem_image, Set.mem_setOf_eq, AddSubgroup.mem_map]
   constructor
   · rintro ⟨P', ⟨⟨P, hP, rfl⟩, hsm⟩, rfl⟩
     have hne' : P ≠ 0 := by rintro rfl; exact hsm (by rw [map_zero, smul_zero])
@@ -227,7 +232,7 @@ theorem subgroupOfX_vc (V : WeierstrassCurve L) (Y : Set L) :
   rw [subgroupOfX, subgroupOfX, AddMonoidHom.map_closure]
   congr 1
   ext P'
-  simp only [Set.mem_setOf_eq, Set.mem_image]
+  simp only [Set.mem_setOf_eq]
   constructor
   · rintro ⟨hne, ⟨y, hyY, hy⟩⟩
     have hne' : Point.vcFun C V P' ≠ 0 := by

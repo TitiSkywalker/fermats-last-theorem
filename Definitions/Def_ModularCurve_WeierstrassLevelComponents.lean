@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_KatzLevelP
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
+public import Definitions.Def_ModularCurve_KatzLevelP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -134,7 +140,7 @@ variable {T : Type u} [CommRing T]
 
 theorem LevelPData.variableChange_one (D : LevelPData T) :
     D.variableChange (1 : WeierstrassCurve.VariableChange T) = D := by
-  ext <;> simp [LevelPData.variableChange, WeierstrassCurve.VariableChange.one_def]
+  ext <;> simp [WeierstrassCurve.VariableChange.one_def]
 
 theorem LevelPData.variableChange_mul (C C' : WeierstrassCurve.VariableChange T) (D : LevelPData T) :
     D.variableChange (C * C') = (D.variableChange C').variableChange C := by
@@ -145,7 +151,7 @@ theorem LevelPData.variableChange_mul (C C' : WeierstrassCurve.VariableChange T)
   have h2 : v' ^ 2 * u' ^ 2 = 1 := by rw [← mul_pow, h1, one_pow]
   have h3 : v' ^ 3 * u' ^ 3 = 1 := by rw [← mul_pow, h1, one_pow]
   ext <;> simp only [LevelPData.variableChange, WeierstrassCurve.VariableChange.mul_def, mul_inv, Units.val_mul,
-      mul_pow, ← hv, ← hv', ← hu']
+      ← hv, ← hv', ← hu']
   · linear_combination (-(v ^ 2) * C.r) * h2
   · linear_combination (-(v ^ 3) * C.s * (D.xP - C'.r) * v' ^ 2) * h1 + (v ^ 3 * (C.s * C.r - C.t)) * h3
   · linear_combination (-(v ^ 2) * C.r) * h2
@@ -154,7 +160,7 @@ theorem LevelPData.variableChange_mul (C C' : WeierstrassCurve.VariableChange T)
 theorem LevelPData.map_variableChange {T' : Type u} [CommRing T'] (f : T →+* T')
     (C : WeierstrassCurve.VariableChange T) (D : LevelPData T) :
     (D.variableChange C).map f = (D.map f).variableChange (C.map f) := by
-  ext <;> simp [LevelPData.variableChange, LevelPData.map, WeierstrassCurve.VariableChange.map, map_mul, map_sub,
+  ext <;> simp [LevelPData.variableChange, WeierstrassCurve.VariableChange.map, map_mul, map_sub,
     map_pow]
 
 end LevelP

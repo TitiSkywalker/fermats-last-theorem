@@ -1,6 +1,10 @@
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Mathlib.NumberTheory.ModularForms.Identities
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_conjForm_heckeTLin_heckeULin_comm
 set_option autoImplicit false
 

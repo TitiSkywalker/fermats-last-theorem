@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_DualSelmer_ExtConditions
-import P2M.Util
-import P2M.Sol.S_groupCohomology_natCard_continuousClasses_ofChar_eq_natCard_units_quot
+module
+public import Mathlib
+public import Definitions.Def_DualSelmer_ExtConditions
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_natCard_continuousClasses_ofChar_eq_natCard_units_quot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity
 attribute [-simp] groupCohomology.Kummer.coe_kummerCocycleRoots groupCohomology.Kummer.mem_powerSubgroup_iff groupCohomology.Kummer.val_smul_units groupCohomology.Kummer.kummerHom_apply groupCohomology.Kummer.coe_smul_rootsOfUnity
 

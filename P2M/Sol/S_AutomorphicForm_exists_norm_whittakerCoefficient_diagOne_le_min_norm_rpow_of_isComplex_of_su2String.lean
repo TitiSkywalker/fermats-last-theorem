@@ -1,32 +1,26 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_NumberField_TateGlobalZeta
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Definitions.Def_NumberField_IdeleBox
-import Theorems.Thm_AutomorphicForm_hasDerivAt_whittakerCoefficient_archFlowComplex_of_continuous_archDerivAtComplex
-import Theorems.Thm_AutomorphicForm_gl2Complex_whittaker_system_of_casimir_pair_of_unipotent_covariant_of_circleWeight_of_ktype
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_single_infinitePlace_of_isComplex
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_sum_smul_of_continuous
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Topology.Order.Compact
-import Mathlib.Algebra.Group.Even
-import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_of_torus_system_of_casimir_ne_of_re_eq
-import Theorems.Thm_LanglandsTunnell_exists_pos_norm_le_mul_rpow_of_torus_system_casimir_eq_real_pos
-import Theorems.Thm_LanglandsTunnell_exists_norm_le_mul_rpow_of_torus_system_even_casimir_real_nonpos_of_bounded
-import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_bessel_ode_of_forcing_of_apriori
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import Definitions.Def_NumberField_IdeleBox
+public import Theorems.Thm_AutomorphicForm_hasDerivAt_whittakerCoefficient_archFlowComplex_of_continuous_archDerivAtComplex
+public import Theorems.Thm_AutomorphicForm_gl2Complex_whittaker_system_of_casimir_pair_of_unipotent_covariant_of_circleWeight_of_ktype
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+public import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_single_infinitePlace_of_isComplex
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_sum_smul_of_continuous
+public import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
+public import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_of_torus_system_of_casimir_ne_of_re_eq
+public import Theorems.Thm_LanglandsTunnell_exists_pos_norm_le_mul_rpow_of_torus_system_casimir_eq_real_pos
+public import Theorems.Thm_LanglandsTunnell_exists_norm_le_mul_rpow_of_torus_system_even_casimir_real_nonpos_of_bounded
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_exists_norm_whittakerCoefficient_diagOne_le_min_norm_rpow_of_isComplex_of_su2String
@@ -196,7 +190,7 @@ def casBarCoeff : Fin 10 → ℂ :=
 theorem archCasimirAtComplex_eq_sum {φ : AdelicGL2 (𝓞 K) K → ℂ} (hφ : IsArchSmoothAtComplex hw φ) :
     archCasimirAtComplex hw φ = fun g => ∑ j : Fin 10, casCoeff j * casWords hw φ j g := by
   funext g
-  simp only [archCasimirAtComplex, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [archCasimirAtComplex, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   rw [archDelAt_apply' hw .H (ψ := archDelAt hw .H φ), archDerivAtComplex_archDelAt' hw hφ, archDerivAtComplex_archDelAt' hw hφ,
     archDelAt_apply' hw .H (ψ := φ), archDelAt_apply' hw .E (ψ := archDelAt hw .Fm φ), archDerivAtComplex_archDelAt' hw hφ,
     archDerivAtComplex_archDelAt' hw hφ]
@@ -208,7 +202,7 @@ theorem archCasimirAtComplex_eq_sum {φ : AdelicGL2 (𝓞 K) K → ℂ} (hφ : I
 theorem archCasimirBarAtComplex_eq_sum {φ : AdelicGL2 (𝓞 K) K → ℂ} (hφ : IsArchSmoothAtComplex hw φ) :
     archCasimirBarAtComplex hw φ = fun g => ∑ j : Fin 10, casBarCoeff j * casWords hw φ j g := by
   funext g
-  simp only [archCasimirBarAtComplex, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [archCasimirBarAtComplex, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   rw [archDelBarAt_apply' hw .H (ψ := archDelBarAt hw .H φ), archDerivAtComplex_archDelBarAt' hw hφ, archDerivAtComplex_archDelBarAt' hw hφ,
     archDelBarAt_apply' hw .H (ψ := φ), archDelBarAt_apply' hw .E (ψ := archDelBarAt hw .Fm φ), archDerivAtComplex_archDelBarAt' hw hφ,
     archDerivAtComplex_archDelBarAt' hw hφ]
@@ -291,7 +285,7 @@ theorem unipotentGL2_algebraMap_eq_globalPoints (β : K) :
     unipotentGL2 (algebraMap K (AdeleRing (𝓞 K) K) β) = globalPoints (𝓞 K) K (unipotentGL2 β) := by
   refine Units.ext ?_
   ext i j
-  simp only [unipotentGL2_coe, globalPoints, Matrix.GeneralLinearGroup.map_apply,
+  simp only [globalPoints, Matrix.GeneralLinearGroup.map_apply,
     Matrix.map_apply]
   fin_cases i <;> fin_cases j <;> simp
 
@@ -375,7 +369,7 @@ theorem archComponent_glArch_g0 (w : InfinitePlace K) (b : (AdeleRing (𝓞 K) K
   rw [archComponent_apply, glArch_apply]
   show ((Matrix.diagonal ![((bprime w b : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K), 1] i j).1 w) =
     (1 : Matrix (Fin 2) (Fin 2) (w.Completion)) i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, bprime_fst_self] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp [bprime_fst_self] <;> rfl
 
 theorem archComplexGLAt_mul_g0 {w : InfinitePlace K} (hw : w.IsComplex) (b : (AdeleRing (𝓞 K) K)ˣ) (m : GL (Fin 2) ℂ) :
     archComplexGLAt hw m * g0 w b = g0 w b * archComplexGLAt hw m :=
@@ -418,7 +412,7 @@ theorem det_diagOne (a : (AdeleRing (𝓞 K) K)ˣ) : Matrix.GeneralLinearGroup.d
   rw [Matrix.GeneralLinearGroup.val_det_apply]
   show (Matrix.diagonal ![(a : AdeleRing (𝓞 K) K), 1]).det = a
   rw [Matrix.det_diagonal]
-  simp [Fin.prod_univ_two]
+  simp
 
 theorem ideleNorm_eq_norm_pow_mul_of_eq_off (w : InfinitePlace K) (b a : (AdeleRing (𝓞 K) K)ˣ)
     (ha : ((a : AdeleRing (𝓞 K) K)).2 = 1)
@@ -544,7 +538,7 @@ theorem glFin_diagOne_of_snd_eq_one (t : (AdeleRing (𝓞 K) K)ˣ) (ht : ((t : A
   refine Units.ext (Matrix.ext fun i j => ?_)
   rw [glFin_apply]
   change ((Matrix.diagonal ![(t : AdeleRing (𝓞 K) K), 1] i j).2) = ((1 : Matrix (Fin 2) (Fin 2) _) i j)
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, ht] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp [ht] <;> rfl
 
 theorem diagOne_archUnitHom_eq_archComplexGLAt {w : InfinitePlace K} (hw : w.IsComplex) (c : (w.Completion)ˣ) :
     (diagOne (archUnitHom w c) : AdelicGL2 (𝓞 K) K) =
@@ -565,13 +559,13 @@ theorem diagOne_archUnitHom_eq_archComplexGLAt {w : InfinitePlace K} (hw : w.IsC
       change ((Matrix.diagonal ![(((archUnitHom v c : (AdeleRing (𝓞 K) K)ˣ)) : AdeleRing (𝓞 K) K), 1] i j).1 v) = _
       rw [archUnitHom_apply]
       fin_cases i <;> fin_cases j
-      · simp [Matrix.diagonal, hm, diagGL]
+      · simp [hm, diagGL]
         show Function.update (1 : InfiniteAdeleRing K) v (c : v.Completion) v = _
         rw [Function.update_self]
         exact ((eC hw).symm_apply_apply _).symm
-      · simp [Matrix.diagonal, hm, diagGL]; rfl
-      · simp [Matrix.diagonal, hm, diagGL]; rfl
-      · simp [Matrix.diagonal, hm, diagGL]; rfl
+      · simp [hm, diagGL]; rfl
+      · simp [hm, diagGL]; rfl
+      · simp [hm, diagGL]; rfl
     · rw [archComponent_archGLIncl_of_ne K hv]
       ext i j
       rw [archComponent_apply, glArch_apply]
@@ -579,12 +573,12 @@ theorem diagOne_archUnitHom_eq_archComplexGLAt {w : InfinitePlace K} (hw : w.IsC
         (1 : Matrix (Fin 2) (Fin 2) _) i j
       rw [archUnitHom_apply]
       fin_cases i <;> fin_cases j
-      · simp [Matrix.diagonal]
+      · simp
         show Function.update (1 : InfiniteAdeleRing K) w (c : w.Completion) v = 1
         rw [Function.update_of_ne hv]; rfl
       · simp [Matrix.diagonal]; rfl
-      · simp [Matrix.diagonal]; rfl
-      · simp [Matrix.diagonal]; rfl
+      · simp; rfl
+      · simp; rfl
   · rw [hfin, glFin_diagOne_of_snd_eq_one K _ hsnd]
 
 theorem centralScalar_iotaW_eq_archComplexGLAt {w : InfinitePlace K} (hw : w.IsComplex) (t : ℂˣ) :
@@ -599,7 +593,7 @@ theorem centralScalar_iotaW_eq_archComplexGLAt {w : InfinitePlace K} (hw : w.IsC
     ext i j
     change (Matrix.scalar (Fin 2) ((iotaW hw t : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K)) i j = _
     rw [Matrix.scalar_apply]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+    fin_cases i <;> fin_cases j <;> simp
   refine eq_of_glArch_eq_of_glFin_eq ?_ ?_
   · rw [harch]
     refine glInf_ext K fun v => ?_
@@ -609,28 +603,28 @@ theorem centralScalar_iotaW_eq_archComplexGLAt {w : InfinitePlace K} (hw : w.IsC
     · subst hv
       rw [archComponent_archGLIncl_self, glEquivOfRingEquiv_apply_entry]
       fin_cases i <;> fin_cases j
-      · simp [Matrix.diagonal, hm, diagGL]
+      · simp [Matrix.diagonal, diagGL]
         show Function.update (1 : InfiniteAdeleRing K) v _ v = _
         rw [Function.update_self]; rfl
-      · simp [Matrix.diagonal, hm, diagGL]; rfl
-      · simp [Matrix.diagonal, hm, diagGL]; rfl
-      · simp [Matrix.diagonal, hm, diagGL]
+      · simp [hm, diagGL]; rfl
+      · simp [hm, diagGL]; rfl
+      · simp [hm, diagGL]
         show Function.update (1 : InfiniteAdeleRing K) v _ v = _
         rw [Function.update_self]; rfl
     · rw [archComponent_archGLIncl_of_ne K hv]
       fin_cases i <;> fin_cases j
-      · simp [Matrix.diagonal]
+      · simp
         show Function.update (1 : InfiniteAdeleRing K) w _ v = 1
         rw [Function.update_of_ne hv]; rfl
-      · simp [Matrix.diagonal]; rfl
-      · simp [Matrix.diagonal]; rfl
-      · simp [Matrix.diagonal]
+      · simp; rfl
+      · simp; rfl
+      · simp
         show Function.update (1 : InfiniteAdeleRing K) w _ v = 1
         rw [Function.update_of_ne hv]; rfl
   · rw [hfin]
     ext i j
     rw [glFin_apply, hmat, hι, archUnitHom_apply]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 end E40DCFN
 
@@ -992,7 +986,7 @@ theorem hCas_string (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw :
       fun a b' => by simpa only [List.foldr] using (hreg p [a, b']).2
     have h1 : ∀ a : ArchDirComplex, Continuous (archDerivAtComplex hw a (x p)) :=
       fun a => by simpa only [List.foldr] using (hreg p [a]).2
-    fin_cases j <;> simp only [casWords, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val_one, Matrix.head_cons,
+    fin_cases j <;> simp only [Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val_one, Matrix.head_cons,
       Fin.isValue] <;> first | exact h2 _ _ | exact h1 _
   have hsm : ∀ p : Fin (n + 1), IsArchSmoothAtComplex hw (x p) := fun p => by simpa only [List.foldr] using (hreg p []).1
 
@@ -1006,7 +1000,7 @@ theorem hCas_string (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw :
     have h := AutomorphicForm.whittakerCoefficient_sum_smul_of_continuous K D (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K)
       (fun v => heckeGen (𝓞 K) K v) _ hψ 1 (fun _ => x p) (fun _ => hxc p) (fun _ => c) 1 g
     simp only [Fin.sum_univ_one] at h
-    rw [show (c • x p) = fun g' => c * x p g' from funext fun g' => by simp [Pi.smul_apply, smul_eq_mul]]
+    rw [show (c • x p) = fun g' => c * x p g' from funext fun g' => by simp [Pi.smul_apply]]
     exact h
   have hWsum : ∀ (p : Fin (n + 1)) (cf : Fin 10 → ℂ) (g : AdelicGL2 (𝓞 K) K),
       whittakerCoefficient K (productionPinsOf K D
@@ -1028,7 +1022,7 @@ theorem hCas_string (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw :
       rw [← hWsum, ← hWsmul, ← archCasimirAtComplex_eq_sum hw (hsm p), (hcas p).1]
     rw [← key]
     simp only [casCoeff, casWords, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ,
-      Matrix.cons_val_one, Matrix.head_cons, Fin.isValue, Fin.succ_zero_eq_one, Fin.succ_one_eq_two]
+      Matrix.cons_val_one, Matrix.head_cons, Fin.isValue, Fin.succ_zero_eq_one]
     linear_combination (-(1 / 16 : ℂ) * whittakerCoefficient K (productionPinsOf K D
         (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) (fun v => heckeGen (𝓞 K) K v) (adelicBox K))
         (NumberField.StandardAddChar.stdAddChar K) (archDerivAtComplex hw .iH (archDerivAtComplex hw .iH (x p))) 1 g -
@@ -1045,7 +1039,7 @@ theorem hCas_string (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw :
       rw [← hWsum, ← hWsmul, ← archCasimirBarAtComplex_eq_sum hw (hsm p), (hcas p).2]
     rw [← key]
     simp only [casBarCoeff, casWords, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ,
-      Matrix.cons_val_one, Matrix.head_cons, Fin.isValue, Fin.succ_zero_eq_one, Fin.succ_one_eq_two]
+      Matrix.cons_val_one, Matrix.head_cons, Fin.isValue, Fin.succ_zero_eq_one]
     linear_combination (-(1 / 16 : ℂ) * whittakerCoefficient K (productionPinsOf K D
         (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) (fun v => heckeGen (𝓞 K) K v) (adelicBox K))
         (NumberField.StandardAddChar.stdAddChar K) (archDerivAtComplex hw .iH (archDerivAtComplex hw .iH (x p))) 1 g -
@@ -1073,7 +1067,7 @@ theorem archComplexGLAt_eq_lift_rot {w : InfinitePlace K} (hw : w.IsComplex) (s 
       (k : Matrix (Fin 2) (Fin 2) ℂ) := by
     rw [hk]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Complex.ofReal_cos, Complex.ofReal_sin]
+    fin_cases i <;> fin_cases j <;> simp [Complex.ofReal_cos]
   have hdet : (Matrix.of !![(Real.cos s : ℂ), -(Real.sin s : ℂ); (Real.sin s : ℂ), (Real.cos s : ℂ)] : Matrix (Fin 2) (Fin 2) ℂ).det ≠ 0 := by
     rw [hmat, ← Matrix.GeneralLinearGroup.val_det_apply]; exact Units.ne_zero _
   rw [archComplexLiftAt_of_det_ne_zero hw hdet]
@@ -1089,7 +1083,7 @@ theorem archComplexGLAt_eq_lift_irot {w : InfinitePlace K} (hw : w.IsComplex) (s
       Matrix (Fin 2) (Fin 2) ℂ) = (k : Matrix (Fin 2) (Fin 2) ℂ) := by
     rw [hk]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Complex.ofReal_cos, Complex.ofReal_sin, mul_comm]
+    fin_cases i <;> fin_cases j <;> simp [Complex.ofReal_cos, mul_comm]
   have hdet : (Matrix.of !![(Real.cos s : ℂ), (Real.sin s : ℂ) * Complex.I; (Real.sin s : ℂ) * Complex.I, (Real.cos s : ℂ)] :
       Matrix (Fin 2) (Fin 2) ℂ).det ≠ 0 := by
     rw [hmat, ← Matrix.GeneralLinearGroup.val_det_apply]; exact Units.ne_zero _
@@ -1172,7 +1166,7 @@ theorem archComplexGLAt_unipotentGL2 {w : InfinitePlace K} (hw : w.IsComplex) (t
     · rw [archMatrixUpdate_apply_of_ne K _ _ i j hv]
       fin_cases i <;> fin_cases j <;> simp [uW, Pi.single_eq_of_ne hv] <;> rfl
   ·
-    fin_cases i <;> fin_cases j <;> simp [uW] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 theorem stdAddChar_principalInvariant : IsPrincipalInvariantAddChar K (NumberField.StandardAddChar.stdAddChar K) :=
   (NumberField.StandardAddChar.isGlobalAddChar_stdAddChar K).principalInvariant
@@ -1181,7 +1175,7 @@ theorem unipotentGL2_algebraMap_eq_globalPoints (β : K) :
     unipotentGL2 (algebraMap K (AdeleRing (𝓞 K) K) β) = globalPoints (𝓞 K) K (unipotentGL2 β) := by
   refine Units.ext ?_
   ext i j
-  simp only [unipotentGL2_coe, globalPoints, Matrix.GeneralLinearGroup.map_apply]
+  simp only [globalPoints, Matrix.GeneralLinearGroup.map_apply]
   fin_cases i <;> fin_cases j <;> simp
 
 private theorem _root_.E43Z.W_eq_zero_of_sl2_invariant (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw : w.IsComplex) (b : (AdeleRing (𝓞 K) K)ˣ)
@@ -1216,7 +1210,7 @@ private theorem _root_.E43Z.W_eq_zero_of_sl2_invariant (D : Set (AdelicGL2 (𝓞
     have hdet : Matrix.GeneralLinearGroup.det (h⁻¹ * unipotentGL2 t * h) = 1 := by
       rw [map_mul, map_mul, map_inv, mul_right_comm, inv_mul_cancel, one_mul]
       apply Units.ext
-      simp [Matrix.GeneralLinearGroup.val_det_apply, unipotentGL2_coe, Matrix.det_fin_two]
+      simp [Matrix.GeneralLinearGroup.val_det_apply, unipotentGL2_coe]
     calc φ (unipotentGL2 x * (unipotentGL2 (uW hw t) * g))
         = φ ((unipotentGL2 x * g) * (g⁻¹ * archComplexGLAt hw (unipotentGL2 t) * g)) := by
           rw [← archComplexGLAt_unipotentGL2]; congr 1; group
@@ -1353,8 +1347,7 @@ theorem rescale0 (κ lam : ℂ) (hκ : κ ≠ 0) (νC : ℂ) (hν : νC ^ 2 = 1 
     filter_upwards [Ioi_mem_nhds hy] with s hs
     exact hderiv_g s hs
   have hGg : G = fun Y => g (Y / c) := rfl
-  have hdiv : ∀ Y : ℝ, HasDerivAt (fun X : ℝ => X / c) (1 / c) Y := fun Y => by
-    simpa using (hasDerivAt_id Y).div_const c
+  have hdiv : ∀ Y : ℝ, HasDerivAt (fun X : ℝ => X / c) (1 / c) Y := fun Y => (hasDerivAt_id Y).div_const c
   have hG1 : ∀ Y : ℝ, 0 < Y → HasDerivAt G ((1 / c) • g1 (Y / c)) Y := by
     intro Y hY
     have hy : 0 < Y / c := div_pos hY hc
@@ -1512,7 +1505,7 @@ theorem exists_pos_norm_le_mul_rpow_of_torus_system
             have hneg : lam.re < 0 := by
               rcases lt_or_eq_of_le hnp with h | h
               · exact h
-              · exact absurd (Complex.ext (by simpa using h) (by simpa using him)) hl0
+              · exact absurd (Complex.ext (h) (him)) hl0
             obtain ⟨B, hB⟩ := hbdd 0
             have heq : ∀ y : ℝ, 0 < y → (y : ℂ) ^ 2 * deriv (deriv (f 0)) y - (y : ℂ) * deriv (f 0) y +
                 (4 * lam - 16 * (Real.pi : ℂ) ^ 2 * ((‖κ‖ : ℝ) : ℂ) ^ 2 * (y : ℂ) ^ 2) * f 0 y = 0 := by
@@ -1734,7 +1727,7 @@ theorem solution
         (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) (fun v => heckeGen (𝓞 K) K v) (adelicBox K))
         (NumberField.StandardAddChar.stdAddChar K) (x p) 1 (g0 w b * archComplexGLAt hw (splitTorusGL2Complex ((Real.log y / 2 : ℝ) : ℂ))) := by
     intro p y
-    simp only [hfdef, dif_pos p.isLt, Fin.eta]
+    simp only [hfdef, dif_pos p.isLt]
   have hfn : ∀ y : ℝ, f (n + 1) y = 0 := fun y => by simp [hfdef]
   have hZ0 : lam = 0 → n = 0 → ∀ y : ℝ, 0 < y → f 0 y = 0 := by
     intro hl hn0 y _
@@ -1742,7 +1735,7 @@ theorem solution
         (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) (fun v => heckeGen (𝓞 K) K v) (adelicBox K))
         (NumberField.StandardAddChar.stdAddChar K) (x 0) 1 (g0 w b * archComplexGLAt hw (splitTorusGL2Complex ((Real.log y / 2 : ℝ) : ℂ))) := by
       have := hf 0 y
-      simpa using this
+      exact this
     rw [h0]
     exact E40IFC.W_eq_zero_of_sl2_invariant D hw b (x 0) (hxG 0) (hZ hl hn0) (E40IFC.g0_comm hw b) _
   exact E41ASM.core D ξ w₀ hξ hw x hxZ hwt hgr lam lam' hU hR b hb f hf hsys hfn hZ0

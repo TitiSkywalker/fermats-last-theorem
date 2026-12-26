@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
-import Theorems.Thm_AlgebraicGeometry_exists_etale_of_formallyUnramified_stalkMap
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
+public import Theorems.Thm_AlgebraicGeometry_exists_etale_of_formallyUnramified_stalkMap
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Pic0_exists_nsmul_eq_of_jacobianPack_of_natCast_ne_zero
 
 set_option maxHeartbeats 1600000
@@ -82,7 +87,7 @@ theorem JPHead.formallyUnramified_of_surjective_cotangent
     apply le_antisymm
     · refine Ideal.map_le_iff_le_comap.mpr fun a ha ↦ ?_
       rw [Ideal.mem_comap]
-      simp only [mem_maximalIdeal, mem_nonunits_iff] at ha ⊢
+      simp only [mem_maximalIdeal] at ha ⊢
       exact fun h ↦ ha (isUnit_of_map_unit (algebraMap R S) a h)
     · have hFG : (maximalIdeal S).FG := IsNoetherian.noetherian _
       refine Submodule.le_of_le_smul_of_le_jacobson_bot hFG (maximalIdeal_le_jacobson ⊥) ?_
@@ -148,22 +153,22 @@ scoped instance : IsLocalHom (Λfst (K := K) (V := V)).hom := by
 variable {P : Type u} [AddCommGroup P] [Module K P] [Module Kᵐᵒᵖ P] [IsCentralScalar K P]
 
 theorem Λmap_id : Λmap (LinearMap.id : V →ₗ[K] V) = 𝟙 _ := by
-  ext1; simp [TrivSqZeroExt.map_id]
+  ext1; simp
 
 theorem Λmap_comp (f : V →ₗ[K] W) (g : W →ₗ[K] P) : Λmap f ≫ Λmap g = Λmap (g ∘ₗ f) := by
-  ext x <;> simp [TrivSqZeroExt.fst_map, TrivSqZeroExt.snd_map]
+  ext x <;> simp [TrivSqZeroExt.fst_map]
 
 theorem Λmap_zero : Λmap (0 : V →ₗ[K] W) = Λfst ≫ Λinl := by
-  ext x <;> simp [TrivSqZeroExt.fst_map, TrivSqZeroExt.snd_map, TrivSqZeroExt.algebraMap_eq_inl]
+  ext x <;> simp [TrivSqZeroExt.fst_map, TrivSqZeroExt.algebraMap_eq_inl]
 
 theorem Λmap_fst (f : V →ₗ[K] W) : Λmap f ≫ Λfst = Λfst := by
-  ext x; simp [TrivSqZeroExt.fst_map]
+  ext x; simp
 
 theorem Λinl_map (f : V →ₗ[K] W) : Λinl ≫ Λmap f = Λinl := by
-  ext x <;> simp [TrivSqZeroExt.fst_map, TrivSqZeroExt.snd_map, TrivSqZeroExt.algebraMap_eq_inl]
+  ext x <;> simp [TrivSqZeroExt.fst_map, TrivSqZeroExt.snd_map]
 
 theorem Λinl_fst : (Λinl : _ ⟶ Λ K V) ≫ Λfst = 𝟙 _ := by
-  ext x; simp [TrivSqZeroExt.algebraMap_eq_inl]
+  ext x; simp
 
 end TSZE
 
@@ -208,7 +213,7 @@ noncomputable def ιO : CommRingCat.of K ⟶ J.presheaf.stalk x₀ :=
 
 theorem Φ_comp_c {R : CommRingCat.{u}} (g : J.presheaf.stalk x₀ ⟶ R) :
     Φ x₀ g ≫ c = Spec.map (ιO x₀ c ≫ g) := by
-  simp only [Φ, ιO, Category.assoc]
+  simp only [Φ, Category.assoc]
   rw [← Scheme.SpecMap_stalkMap_fromSpecStalk, Spec.fromSpecStalk_eq]
   simp only [← Spec.map_comp, Category.assoc]
   congr 1
@@ -244,7 +249,7 @@ theorem mem_sq_ker_of_forall_snd_eq_zero {O : Type u} [CommRing O] {K : Type u} 
     apply hy2
     rwa [zero_smul, add_zero]
   have hq : N.mkQ y ≠ 0 := by
-    simpa [Submodule.Quotient.mk_eq_zero] using hyN
+    simpa using hyN
   obtain ⟨φ, hφ⟩ : ∃ φ : Module.Dual K (O ⧸ N), φ (N.mkQ y) ≠ 0 := by
     by_contra h
     push Not at h
@@ -258,7 +263,7 @@ theorem mem_sq_ker_of_forall_snd_eq_zero {O : Type u} [CommRing O] {K : Type u} 
     hℓN _ (Submodule.mem_sup_left (show u ∈ (m ^ 2).restrictScalars K from hu))
   have hℓι : ∀ a, ℓ (ι a) = 0 := fun a ↦ by
     rw [← mul_one (ι a), hsmul, map_smul, hℓ1, smul_zero]
-  have hdec : ∀ x, x - ι (ev x) ∈ m := fun x ↦ by simp [hm, RingHom.mem_ker, hιev]
+  have hdec : ∀ x, x - ι (ev x) ∈ m := fun x ↦ by simp [hm, hιev]
   have key : ∀ x z, ℓ (x * z) = ev x • ℓ z + ev z • ℓ x := fun x z ↦ by
     have h1 : x * z = (ι (ev x) * z + ι (ev z) * x) +
         ((x - ι (ev x)) * (z - ι (ev z)) - ι (ev x * ev z)) := by
@@ -273,7 +278,7 @@ theorem mem_sq_ker_of_forall_snd_eq_zero {O : Type u} [CommRing O] {K : Type u} 
       map_mul' := fun x z ↦ by
         ext
         · simp
-        · simp [TrivSqZeroExt.snd_mul, key, mul_comm]
+        · simp [key, mul_comm]
       map_zero' := by ext <;> simp
       map_add' := fun x z ↦ by ext <;> simp }
   have hg1 : ∀ x, (g x).fst = ev x := fun x ↦ by
@@ -284,7 +289,7 @@ theorem mem_sq_ker_of_forall_snd_eq_zero {O : Type u} [CommRing O] {K : Type u} 
     rw [hιev, hℓι, TrivSqZeroExt.inr_zero, add_zero]
   have hgy : (TrivSqZeroExt.inl (ev y) + TrivSqZeroExt.inr (ℓ y)).snd = 0 := H g hg1 hg2
   apply hφ
-  first | exact hgy | simpa using hgy | simpa +zetaDelta using hgy
+  first | exact hgy | exact hgy | simpa +zetaDelta using hgy
 
 end Sep
 
@@ -316,7 +321,7 @@ theorem e_comp_nsmulHom (hee : pullback.lift e e rfl ≫ mul = e) (k : ℕ) :
   | succ k ih =>
     rw [nsmulHom_succ, comp_pullbackLift_assoc]
     convert hee using 2
-    ext : 1 <;> simp [pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc, ih]
+    ext : 1 <;> simp [pullback.lift_fst, pullback.lift_snd, pullback.lift_snd_assoc, ih]
 
 noncomputable def transl (σ : {σ : Spec (.of K) ⟶ J // σ ≫ c = 𝟙 _}) : J ⟶ J :=
   pullback.lift (𝟙 J) (c ≫ σ.1) (by rw [Category.assoc, σ.2, Category.id_comp, Category.comp_id])
@@ -373,13 +378,13 @@ theorem e_idem' : pullback.lift e e rfl ≫ mul = e := by
   have h := congrArg (e ≫ ·) hr
   simp only [comp_pullbackLift_assoc, Category.comp_id] at h
   convert h using 2
-  ext : 1 <;> simp [pullback.lift_fst, pullback.lift_snd, reassoc_of% he]
+  ext : 1 <;> simp [pullback.lift_fst, reassoc_of% he]
 
 include hr he in
 theorem nsmulHom_base (n : ℕ) :
     (nsmulHom c mul hmulK e he n).1.base (e.base (closedPoint K)) = e.base (closedPoint K) := by
   have := e_comp_nsmulHom c mul hmulK e he (e_idem' c mul e he hr) n
-  simpa using congrArg (fun φ ↦ φ.base (closedPoint K)) this
+  exact congrArg (fun φ ↦ φ.base (closedPoint K)) this
 
 theorem ιO_stalkEndo (φ : J ⟶ J) (hφc : φ ≫ c = c) (x₀ : J) (hφ : φ.base x₀ = x₀) :
     ιO x₀ c ≫ stalkEndo x₀ φ hφ = ιO x₀ c := by
@@ -408,7 +413,7 @@ theorem IsTestHom.isLocalHom {g : J.presheaf.stalk (e.base (closedPoint K)) ⟶ 
 
 theorem isLocalHom_comp' {R S T : CommRingCat.{u}} (f : R ⟶ S) (g : S ⟶ T) [IsLocalHom f.hom]
     [IsLocalHom g.hom] : IsLocalHom (f ≫ g).hom :=
-  ⟨fun a ha ↦ isUnit_of_map_unit f.hom a (isUnit_of_map_unit g.hom _ (by simpa using ha))⟩
+  ⟨fun a ha ↦ isUnit_of_map_unit f.hom a (isUnit_of_map_unit g.hom _ (ha))⟩
 
 theorem IsTestHom.Φcomp {g : J.presheaf.stalk (e.base (closedPoint K)) ⟶ Λ K V}
     (hg : IsTestHom c e g) : Φ _ g ≫ c = Spec.map Λinl := by
@@ -519,7 +524,7 @@ theorem exists_test_add {g₁ g₂ : J.presheaf.stalk (e.base (closedPoint K)) �
     rw [hMdef, SpecMap_comp_mpt_lift]
     have := e_idem' c mul e he hr
     convert this using 2
-    ext : 1 <;> simp [pullback.lift_fst, pullback.lift_snd, hG₁.1, hG₂.1, Φ_ev]
+    ext : 1 <;> simp [pullback.lift_snd, hG₁.1, hG₂.1, Φ_ev]
   have hMx : M.base (closedPoint (TrivSqZeroExt K (K × K))) = e.base (closedPoint K) := by
     have h1 : (Spec.map (Λfst : Λ K (K × K) ⟶ _)).base (closedPoint K) = closedPoint _ :=
       Spec_closedPoint
@@ -553,7 +558,7 @@ theorem exists_test_add {g₁ g₂ : J.presheaf.stalk (e.base (closedPoint K)) �
   · rw [Φ_comp, hgM, hMΔ]
   · intro x
     rw [← hc1, ← hc2]
-    simp [TrivSqZeroExt.snd_map]
+    simp
 
 include hr hl he in
 
@@ -690,8 +695,8 @@ theorem exists_eq_lift (σ : Spec (.of K) ⟶ pullback c c) (hσ : σ ≫ pullba
     ∃ a b : G, σ = pullback.lift (pts a).1 (pts b).1 ((pts a).2.trans (pts b).2.symm) := by
   refine ⟨pts.symm ⟨σ ≫ pullback.fst c c, by simpa using hσ⟩,
     pts.symm ⟨σ ≫ pullback.snd c c, ?_⟩, ?_⟩
-  · rw [Category.assoc, ← pullback.condition]; simpa using hσ
-  · ext : 1 <;> simp [pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+  · rw [Category.assoc, ← pullback.condition]; exact hσ
+  · ext : 1 <;> simp [pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
 
 include hadd
 
@@ -699,7 +704,7 @@ theorem mul_comp_c : mul ≫ c = pullback.fst c c ≫ c := by
   have := isReduced_pullback c
   refine ext_of_forall_comp_eq_of_isAlgClosed (pullback.fst c c ≫ c)
     (terminal.from (Spec (.of K))) (terminal.hom_ext _ _) fun σ hσ ↦ ?_
-  obtain ⟨a, b, rfl⟩ := exists_eq_lift c pts σ (by simpa using hσ)
+  obtain ⟨a, b, rfl⟩ := exists_eq_lift c pts σ (hσ)
   rw [← Category.assoc, ← hadd, (pts (a + b)).2, ← Category.assoc, pullback.lift_fst, (pts a).2]
 
 theorem rightUnit : pullback.lift (𝟙 J) (c ≫ (pts 0).1) (by rw [Category.assoc, (pts 0).2,
@@ -712,7 +717,7 @@ theorem rightUnit : pullback.lift (𝟙 J) (c ≫ (pts 0).1) (by rw [Category.as
     rw [comp_pullbackLift_assoc]
     conv_rhs => rw [Category.comp_id, ← add_zero a, hadd]
     congr 1
-    ext : 1 <;> simp [pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc, reassoc_of% (pts a).2]
+    ext : 1 <;> simp [pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc, reassoc_of% (pts a).2]
 
 theorem leftUnit : pullback.lift (c ≫ (pts 0).1) (𝟙 J) (by rw [Category.assoc, (pts 0).2,
     Category.id_comp, Category.comp_id]) ≫ mul = 𝟙 J := by
@@ -725,13 +730,13 @@ theorem leftUnit : pullback.lift (c ≫ (pts 0).1) (𝟙 J) (by rw [Category.ass
     rw [comp_pullbackLift_assoc]
     conv_rhs => rw [Category.comp_id, ← zero_add a, hadd]
     congr 1
-    ext : 1 <;> simp [pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc, reassoc_of% (pts a).2]
+    ext : 1 <;> simp [pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc, reassoc_of% (pts a).2]
 
 theorem e_idem : pullback.lift (pts 0).1 (pts 0).1 rfl ≫ mul = (pts 0).1 := by
   have h := congrArg ((pts 0).1 ≫ ·) (rightUnit c mul pts hadd)
   simp only [comp_pullbackLift_assoc, Category.comp_id] at h
   convert h using 2
-  ext : 1 <;> simp [pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc, reassoc_of% (pts 0).2]
+  ext : 1 <;> simp [pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, reassoc_of% (pts 0).2]
 
 theorem pts_nsmul (k : ℕ) (a : G) :
     (pts (k • a)).1 =
@@ -741,13 +746,13 @@ theorem pts_nsmul (k : ℕ) (a : G) :
   | succ k ih =>
     rw [nsmulHom_succ, comp_pullbackLift_assoc, succ_nsmul, hadd]
     congr 1
-    ext : 1 <;> simp [pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc, ih]
+    ext : 1 <;> simp [pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc, ih]
 
 theorem pts_comp_transl (a b : G) :
     (pts b).1 ≫ transl c mul (pts a) = (pts (b + a)).1 := by
   rw [transl, comp_pullbackLift_assoc, hadd]
   congr 1
-  ext : 1 <;> simp [pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc, reassoc_of% (pts b).2]
+  ext : 1 <;> simp [pullback.lift_fst, pullback.lift_snd, pullback.lift_snd_assoc, reassoc_of% (pts b).2]
 
 theorem transl_comp_transl_neg (a : G) :
     transl c mul (pts a) ≫ transl c mul (pts (-a)) = 𝟙 J := by
@@ -830,7 +835,7 @@ theorem etale_nsmul (n : ℕ) (hn : n ≠ 0) (hchar : (n : K) ≠ 0) : Etale (nm
     have h2 : (transl c mul (pts (-a)) ∣_ U) ≫ ((U.ι ≫ nmul c mul pts hadd n) ≫
         transl c mul (pts (n • a))) = (V a).ι ≫ nmul c mul pts hadd n := by
       simp only [Category.assoc, morphismRestrict_ι_assoc, nmul,
-        ← transl_comp_nsmul c mul pts hadd n a, reassoc_of% h3, Category.id_comp, V]
+        ← transl_comp_nsmul c mul pts hadd n a, reassoc_of% h3, V]
     have : Etale ((transl c mul (pts (-a)) ∣_ U) ≫ ((U.ι ≫ nmul c mul pts hadd n) ≫
         transl c mul (pts (n • a)))) := inferInstance
     rwa [h2] at this

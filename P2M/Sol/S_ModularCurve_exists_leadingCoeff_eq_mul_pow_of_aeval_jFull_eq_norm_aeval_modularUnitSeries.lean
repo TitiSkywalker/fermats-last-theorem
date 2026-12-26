@@ -1,42 +1,33 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_JLinePlacesBar
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Theorems.Thm_ModularCurve_isCusp_cuspInftyBar
-import Theorems.Thm_ModularCurve_isCusp_cuspZeroBar
-import Theorems.Thm_ModularCurve_ord_cuspInftyBar_coeffEmb_jq
-import Theorems.Thm_ModularCurve_ord_cuspInftyBar
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
-import Theorems.Thm_ModularCurve_eq_cuspInftyBar_or_eq_cuspZeroBar
-import Theorems.Thm_ModularCurve_ord_cuspInftyBar_coeffEmb_modularUnitSeries
-import Theorems.Thm_ModularCurve_ord_cuspZeroBar_coeffEmb_modularUnitSeries
-import Theorems.Thm_ModularCurve_isFrickeAutFull_frickeInvolutionFull_prime
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_Place_ord_norm_eq_sum_fiberOver
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_eq_placeInfty_of_ord_X_neg
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_eq_one_of_isRational
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_ord_add_eq_of_lt
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_norm_eq_prod_fiber
-import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndex_mul_inertiaDeg_fiberOver
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_modularUnitSeries
-import Theorems.Thm_ModularCurve_frickeInvolutionFull_apply_apply
-import Theorems.Thm_ModularCurve_natDegree_eq_mul_of_aeval_jFull_eq_norm_aeval_modularUnitSeries
-import Theorems.Thm_ModularCurve_coe_frickeInvolutionFull_modularUnitSeries
-import Theorems.Thm_ModularCurve_modularUnitSeries_mem_chartAlgFin_int
-import Theorems.Thm_ModularCurve_exists_aeval_jFull_eq_norm_of_mem_chartAlgFin
-import Definitions.Def_ModularCurve_X0ModL
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_ModularCurve_JLinePlacesBar
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
+public import Theorems.Thm_ModularCurve_ord_cuspInftyBar_coeffEmb_modularUnitSeries
+public import Theorems.Thm_ModularCurve_ord_cuspZeroBar_coeffEmb_modularUnitSeries
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
+public import Theorems.Thm_AlgebraicCurve_Place_ord_norm_eq_sum_fiberOver
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_eq_placeInfty_of_ord_X_neg
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
+public import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_eq_one_of_isRational
+public import Theorems.Thm_AlgebraicCurve_Place_ord_add_eq_of_lt
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_norm_eq_prod_fiber
+public import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndex_mul_inertiaDeg_fiberOver
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_modularUnitSeries
+public import Theorems.Thm_ModularCurve_frickeInvolutionFull_apply_apply
+public import Theorems.Thm_ModularCurve_natDegree_eq_mul_of_aeval_jFull_eq_norm_aeval_modularUnitSeries
+public import Theorems.Thm_ModularCurve_modularUnitSeries_mem_chartAlgFin_int
+public import Theorems.Thm_ModularCurve_exists_aeval_jFull_eq_norm_of_mem_chartAlgFin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_leadingCoeff_eq_mul_pow_of_aeval_jFull_eq_norm_aeval_modularUnitSeries
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.coe_heckeBetaBarRingHom ModularCurve.coe_heckeBetaBar ModularCurve.coe_heckeAlphaBar AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none ModularCurve.toRingAut_coeffSemilinearAut ModularCurve.baseAut_arithFrobC_apply ModularCurve.coe_coeffRingAut_apply ModularCurve.baseAut_coeffSemilinearAut ModularCurve.coe_jGeomGen ModularCurve.coe_jNGeomGen ModularCurve.coe_uniformizerMod ModularCurve.qSeriesBar_jModElt ModularCurve.qInftyPlaceMod_toValuationSubring ModularCurve.charLGeomModuliDictionary_single ModularCurve.specializeModuli_single ModularCurve.specializePlace_def ModularCurve.coe_frobeniusModL ModularCurve.coe_frobeniusDegZeroPullbackModL ModularCurve.coe_frobeniusDegZeroPushforwardModL AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord
@@ -73,7 +64,7 @@ def ι : (FF p) →+* (FB p) where
     ((ι p x : FB p) : LaurentSeries (AlgebraicClosure ℚ)) = coeffEmb (AlgebraicClosure ℚ) x := rfl
 
 theorem ι_jF : ι p (IgusaScheme.jFull p) = jB p := by
-  apply Subtype.ext; simp [IgusaScheme.coe_jFull]
+  apply Subtype.ext; simp
 
 theorem ι_ratCast (c : ℚ) :
     ι p (c : FF p) = algebraMap (AlgebraicClosure ℚ) (FB p) (c : AlgebraicClosure ℚ) := by
@@ -329,7 +320,7 @@ theorem finrank_EF : Module.finrank ↥(EF p) (FF p) = dedekindPsi p := by
 theorem dedekindPsi_pos' : 0 < dedekindPsi p := by
   unfold dedekindPsi
   have h1 : 1 ∈ p.divisors.filter Squarefree := by
-    simp [Nat.mem_divisors, NeZero.ne p]
+    simp [NeZero.ne p]
   exact lt_of_lt_of_le (Nat.div_pos (Nat.one_le_iff_ne_zero.mpr (NeZero.ne p)) one_pos)
     (Finset.single_le_sum (f := fun d => p / d) (fun _ _ => Nat.zero_le _) h1)
 
@@ -1078,7 +1069,7 @@ theorem solution
         · exact hord
       rw [hfac, Place.ord_mul _ hne (zpow_ne_zero _ hjb0), Place.ord_zpow, ho_j, ord_cuspInftyBar, hcoe,
         order_coeffEmb _ hd]
-      nlinarith
+      linarith
 
   have hmem_f : ub ^ p * jbp ^ (1 - (p : ℤ)) ∈ (cuspInftyBar p).toValuationSubring :=
     Place.mem_toValuationSubring_of_ord_nonneg_alt _ (mul_ne_zero (pow_ne_zero _ hub0) (zpow_ne_zero _ hjbp0))
@@ -1102,7 +1093,7 @@ theorem solution
         · exact hord
       rw [hfac, Place.ord_mul _ hne (zpow_ne_zero _ hjbp0), Place.ord_zpow, ho_jp, ord_cuspInftyBar, hcoe,
         order_coeffEmb _ hd]
-      nlinarith
+      linarith
 
   set A : ↥(modularFunctionFieldBar p) := (1 + ub) * (1 + ub') ^ p * jb ^ (1 - (p : ℤ)) with hA
   have hA_fac : A = ((1 + ub) * ub⁻¹) * (1 + ub') ^ p * (ub * jb ^ (1 - (p : ℤ))) := by

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.Tactic.Group
-import Theorems.Thm_ModularCurve_exists_perm_gamma0_cosetReps
-import P2M.Util
+module
+public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Theorems.Thm_ModularCurve_exists_perm_gamma0_cosetReps
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_multiset_map_cosetReps_smul
 
 set_option autoImplicit false

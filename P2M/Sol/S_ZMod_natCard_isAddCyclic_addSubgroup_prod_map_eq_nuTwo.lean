@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_GenusNumerics
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ZMod_natCard_isAddCyclic_addSubgroup_prod_map_eq_nuTwo
 
 set_option autoImplicit false
@@ -13,7 +19,7 @@ namespace L3zCore
 variable {n : ℕ} [NeZero n]
 
 theorem nsmul_self_eq_zero (v : (ZMod n × ZMod n)) : n • v = 0 := by
-  ext <;> simp [nsmul_eq_mul, ZMod.natCast_self]
+  ext <;> simp [nsmul_eq_mul]
 
 theorem map_zmod_smul (τ : (ZMod n × ZMod n) →+ (ZMod n × ZMod n)) (c : ZMod n) (v : (ZMod n × ZMod n)) : τ (c • v) = c • τ v := by
   rw [← ZMod.natCast_zmod_val c, Nat.cast_smul_eq_nsmul, Nat.cast_smul_eq_nsmul, map_nsmul]

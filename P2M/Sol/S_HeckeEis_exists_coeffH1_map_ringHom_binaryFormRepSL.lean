@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_coeffH1_map_ringHom_binaryFormRepSL
 
 set_option autoImplicit false
@@ -273,7 +279,7 @@ theorem isSMulRegular_binaryForm : IsSMulRegular (↥(BinaryForm R n)) π := by
   apply Subtype.ext
   refine MvPolynomial.ext _ _ fun m => hreg ?_
   have := congrArg (fun S : ↥(BinaryForm R n) => coeff m (S : MvPolynomial (Fin 2) R)) h
-  simp only [SetLike.val_smul, smul_eq_C_mul, coeff_C_mul] at this
+  simp only [smul_eq_C_mul, coeff_C_mul] at this
   exact this
 
 end Bockstein

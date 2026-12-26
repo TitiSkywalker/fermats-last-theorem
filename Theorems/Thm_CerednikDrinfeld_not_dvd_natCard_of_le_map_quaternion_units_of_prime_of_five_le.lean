@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_not_dvd_natCard_of_le_map_quaternion_units_of_prime_of_five_le
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_not_dvd_natCard_of_le_map_quaternion_units_of_prime_of_five_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

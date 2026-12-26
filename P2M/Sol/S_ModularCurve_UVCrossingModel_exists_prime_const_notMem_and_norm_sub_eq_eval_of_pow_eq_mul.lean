@@ -1,12 +1,17 @@
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Theorems.Thm_ModularCurve_UVCrossingModel_free_and_finite_quotient_of_ne_bot_of_const_notMem
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_quotient_span_U_powerSeries
-import Theorems.Thm_MvPowerSeries_exists_algEquiv_apply_X_eq
-import Theorems.Thm_Valued_isAdicComplete_integer_span_singleton_of_forall_exists_pow_lt
-import Theorems.Thm_ValuationSubring_exists_valuation_pow_lt_of_isAlgebraic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Theorems.Thm_ModularCurve_UVCrossingModel_free_and_finite_quotient_of_ne_bot_of_const_notMem
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_quotient_span_U_powerSeries
+public import Theorems.Thm_MvPowerSeries_exists_algEquiv_apply_X_eq
+public import Theorems.Thm_Valued_isAdicComplete_integer_span_singleton_of_forall_exists_pow_lt
+public import Theorems.Thm_ValuationSubring_exists_valuation_pow_lt_of_isAlgebraic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_prime_const_notMem_and_norm_sub_eq_eval_of_pow_eq_mul
 set_option autoImplicit false
 
@@ -185,7 +190,7 @@ private theorem isUnit_of_mul_sub_one_eq [IsLocalRing W] {c : W} (hc : c ∈ IsL
   rw [MvPowerSeries.isUnit_iff_constantCoeff]
   have h0 := congrArg MvPowerSeries.constantCoeff hfg
   simp only [map_sub, map_mul, map_one, MvPowerSeries.constantCoeff_X, MvPowerSeries.constantCoeff_C, zero_mul,
-    zero_sub, mul_neg] at h0
+    zero_sub] at h0
   have h1 : MvPowerSeries.constantCoeff f * MvPowerSeries.constantCoeff g =
       1 - c * MvPowerSeries.constantCoeff h := by
     linear_combination -h0
@@ -295,8 +300,8 @@ private theorem exists_ringHom_const_eq_and_apply_V_mul_eq [IsLocalRing W] {π :
       MvPowerSeries.X 0 * MvPowerSeries.X 1 - MvPowerSeries.C (π ^ E) := by
     conv_lhs => rw [← algEquiv_apply_X_mul_X_sub_C eu σ hσ (π ^ E)]
     exact σ.symm_apply_apply _
-  have hu0 : ev (MvPowerSeries.X 0) = u := by simpa using hevX 0
-  have hv1 : ev (MvPowerSeries.X 1) = v := by simpa using hevX 1
+  have hu0 : ev (MvPowerSeries.X 0) = u := hevX 0
+  have hv1 : ev (MvPowerSeries.X 1) = v := hevX 1
   have hθ : ∀ a, (ev.comp σ.symm.toRingEquiv.toRingHom) a = ev (σ.symm a) := fun a => rfl
   have hker : ∀ a ∈ uvCrossingIdeal W (π ^ E), (ev.comp σ.symm.toRingEquiv.toRingHom) a = 0 := by
     intro a ha

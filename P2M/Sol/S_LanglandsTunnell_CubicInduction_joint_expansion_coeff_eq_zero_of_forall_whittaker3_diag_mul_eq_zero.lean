@@ -1,8 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_joint_expansion_coeff_eq_zero_of_forall_whittaker3_diag_mul_eq_zero
 
 set_option autoImplicit false
@@ -126,5 +130,4 @@ theorem solution
           NumberField.StandardAddChar.psiQ v
           (WhittakerBlock.archRealLift3 (fun i j => if i = j then ![y₁ * y₂, y₂, 1] i else 0) * k₀) = 0) :
     (∀ (i : Fin n) (j : Fin J) (y₂ : ℝ), 0 < y₂ → cv i j y₂ k₀ = 0) ∧
-    (∀ (i : Fin n) (j : Fin J) (i' : Fin n) (j' : Fin J), cv' i j i' j' k₀ = 0) := by
-  exact WsC.CV.main v ρ n J e δ hδ he hre cv cv' hexp k₀ hW
+    (∀ (i : Fin n) (j : Fin J) (i' : Fin n) (j' : Fin J), cv' i j i' j' k₀ = 0) := WsC.CV.main v ρ n J e δ hδ he hre cv cv' hexp k₀ hW

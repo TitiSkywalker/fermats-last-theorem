@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_EichlerIntegral
-import Theorems.Thm_HeckeEis_exists_isEichlerIntegral_isParabolicCocycle
-import Theorems.Thm_HeckeEis_eichlerShimuraMap_eq_coeffH1parMk
-import Theorems.Thm_HeckeEis_IsEichlerIntegral_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_EichlerIntegral
+public import Theorems.Thm_HeckeEis_exists_isEichlerIntegral_isParabolicCocycle
+public import Theorems.Thm_HeckeEis_eichlerShimuraMap_eq_coeffH1parMk
+public import Theorems.Thm_HeckeEis_IsEichlerIntegral_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_eichlerShimuraMap_smul
 
 set_option autoImplicit false

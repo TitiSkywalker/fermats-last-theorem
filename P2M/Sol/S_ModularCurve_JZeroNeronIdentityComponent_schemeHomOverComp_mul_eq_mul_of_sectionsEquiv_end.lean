@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronIdentityComponent_schemeHomOverComp_mul_eq_mul_of_sectionsEquiv_end
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry AlgebraicGeometry.Scheme NeronModelInfra GoodReductionJacobian ModularCurve
@@ -66,7 +71,7 @@ theorem solution
   have hswap : ∀ z : SchemeHomOver U₀.hom N.g,
       NeronModelInfra.schemeHomOverComp (GoodReductionJacobian.schemeHomOverComp ψ hψ z) φ =
         GoodReductionJacobian.schemeHomOverComp ψ hψ (NeronModelInfra.schemeHomOverComp z φ) := by
-    intro z; apply Subtype.ext; simp [Category.assoc]
+    intro z; apply Subtype.ext; simp
   have hA : N.L.mul t x y = GoodReductionJacobian.schemeHomOverComp ψ hψ (N.L.mul U₀.hom x₁ x₂) := by
     rw [hx', hy']; exact (N.L.mul_natural U₀.hom t ψ hψ x₁ x₂).symm
   have e1 : NeronModelInfra.schemeHomOverComp x φ =

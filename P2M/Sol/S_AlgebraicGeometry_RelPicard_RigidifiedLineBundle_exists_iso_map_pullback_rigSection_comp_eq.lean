@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_iso_map_pullback_rigSection_comp_eq
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ noncomputable abbrev resTop (s : Γ(X, ⊤)) (U : X.Opens) : Γ(X, U) :=
 
 @[scoped simp] lemma map_resTop (s : Γ(X, ⊤)) {U V : X.Opens} (i : U ⟶ V) :
     X.presheaf.map i.op (resTop s V) = resTop s U := by
-  simp only [resTop, ← CommRingCat.comp_apply, ← Functor.map_comp]
+  simp only [← CommRingCat.comp_apply, ← Functor.map_comp]
   rfl
 
 @[scoped simp] lemma resTop_top (s : Γ(X, ⊤)) : resTop s ⊤ = s := by
@@ -74,12 +80,12 @@ lemma smulHom_mul (s s' : Γ(X, ⊤)) (M : X.Modules) :
     smulHom (s * s') M = smulHom s' M ≫ smulHom s M := by
   ext U x
   change (smulHom (s * s') M).app U x = (smulHom s M).app U ((smulHom s' M).app U x)
-  simp only [smulHom_app_apply, resTop, map_mul, mul_smul]
+  simp only [smulHom_app_apply, map_mul, mul_smul]
 
 @[scoped simp] lemma smulHom_one (M : X.Modules) : smulHom (1 : Γ(X, ⊤)) M = 𝟙 M := by
   ext U x
   change (smulHom 1 M).app U x = x
-  simp [smulHom_app_apply, resTop]
+  simp [smulHom_app_apply]
 
 noncomputable def smulIso (s : Γ(X, ⊤)ˣ) (M : X.Modules) : M ≅ M where
   hom := smulHom (s : Γ(X, ⊤)) M
@@ -130,7 +136,7 @@ lemma smulIso_unitOfAut (δ : unitModule X ≅ unitModule X) :
 
 lemma resTop_appTop (f : X ⟶ Y) (s : Γ(Y, ⊤)) (U : Y.Opens) :
     resTop (f.appTop s) (f ⁻¹ᵁ U) = f.app U (resTop s U) := by
-  simp only [resTop, Scheme.Hom.appTop, ← CommRingCat.comp_apply, Scheme.Hom.naturality]
+  simp only [resTop, ← CommRingCat.comp_apply, Scheme.Hom.naturality]
   rfl
 
 lemma pushforward_map_smulHom (f : X ⟶ Y) (s : Γ(Y, ⊤)) (P : X.Modules) :

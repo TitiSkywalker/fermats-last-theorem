@@ -1,15 +1,19 @@
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.Algebra.CharP.Basic
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import P2M.Util
+module
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.RingTheory.Valuation.RamificationGroup
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.Algebra.Module.ZMod
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_ZeroComponentAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_reduction_inZeroComponentAt
 
 set_option autoImplicit false
@@ -1111,10 +1115,10 @@ private theorem _root_.ValuationSubring.residue_eq_residue_iff_sub_mem_nonunits 
   · intro h
     have h0 : residue A (⟨a, ha⟩ - ⟨b, hb⟩) = 0 := by rw [map_sub, h, sub_self]
     have := (A.coe_mem_nonunits_iff_residue_eq_zero _).mpr h0
-    simpa using this
+    exact this
   · intro h
     have h0 : residue A (⟨a, ha⟩ - ⟨b, hb⟩) = 0 :=
-      (A.coe_mem_nonunits_iff_residue_eq_zero _).mp (by simpa using h)
+      (A.coe_mem_nonunits_iff_residue_eq_zero _).mp (h)
     rw [map_sub, sub_eq_zero] at h0
     exact h0
 
@@ -1843,7 +1847,7 @@ theorem Affine.addX_notMem_of_sub_mem_nonunits_of_nonsingular_residue
   rw [show (W.map A.subtype).toAffine.addX x₁ x₂ ℓ =
     ℓ * (ℓ + (W.map A.subtype).toAffine.a₁) +
       (-(W.map A.subtype).toAffine.a₂ - x₁ - x₂) from by rw [Affine.addX]; ring]
-  exact A.add_notMem (A.mul_notMem hℓ (by simpa [add_comm] using A.add_notMem hℓ ha₁))
+  exact A.add_notMem (A.mul_notMem hℓ (by simpa using A.add_notMem hℓ ha₁))
     (A.toSubring.sub_mem (A.toSubring.sub_mem (A.toSubring.neg_mem ha₂) hx₁) hx₂)
 
 end Slope

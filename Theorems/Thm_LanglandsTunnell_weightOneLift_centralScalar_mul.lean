@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
-import Definitions.Def_DirichletCharacter_DirichletIdeleChar
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_weightOneLift_centralScalar_mul
+module
+public import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
+public import Definitions.Def_DirichletCharacter_DirichletIdeleChar
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_weightOneLift_centralScalar_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed
 

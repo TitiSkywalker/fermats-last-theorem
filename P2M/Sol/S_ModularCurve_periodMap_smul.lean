@@ -1,8 +1,12 @@
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
-import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
+public import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodMap_smul
 
 set_option autoImplicit false
@@ -79,7 +83,7 @@ private theorem _root_.ModularCurve.Period.IsEquivariantPrimitive.smul' (a : ℂ
   intro γ
   refine ⟨a * hF.period γ, fun z => ?_⟩
   have h := hF.sub_eq_period γ z
-  simp only [Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.smul_apply]
   linear_combination a * h
 
 p2m_export "ModularCurve.Period.IsEquivariantPrimitive" "smul'"
@@ -90,7 +94,7 @@ private theorem _root_.ModularCurve.Period.IsEquivariantPrimitive.periodHom_smul
   show (hF.smul' a).period (Additive.toMul x) = a • hF.period (Additive.toMul x)
   rw [← (hF.smul' a).sub_eq_period _ UpperHalfPlane.I, smul_eq_mul]
   have h := hF.sub_eq_period (Additive.toMul x) UpperHalfPlane.I
-  simp only [Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.smul_apply]
   linear_combination a * h
 
 p2m_export "ModularCurve.Period.IsEquivariantPrimitive" "periodHom_smul'"

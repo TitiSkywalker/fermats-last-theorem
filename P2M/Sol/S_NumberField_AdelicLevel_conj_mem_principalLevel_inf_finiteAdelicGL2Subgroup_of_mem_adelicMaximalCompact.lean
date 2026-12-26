@@ -1,7 +1,13 @@
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import P2M.Util
+module
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicLevel_conj_mem_principalLevel_inf_finiteAdelicGL2Subgroup_of_mem_adelicMaximalCompact
 
 set_option autoImplicit false
@@ -79,7 +85,7 @@ theorem isPrincipalMatrix_of_mem {g : AdelicGL2 (𝓞 K) K} (h : g ∈ principal
   · simpa [Matrix.one_apply_eq] using h11'
   · simpa using h10'
   · simpa using h10
-  · simpa [Matrix.one_apply_eq] using h11
+  · simpa using h11
 
 theorem mem_of_isPrincipalMatrix {g : AdelicGL2 (𝓞 K) K}
     (h : IsPrincipalMatrix N (glFin (𝓞 K) K g : Matrix (Fin 2) (Fin 2) 𝔸f))

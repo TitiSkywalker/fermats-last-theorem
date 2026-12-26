@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodOf
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
-import Theorems.Thm_ModularCurve_periodAlongOf_smul_sub_periodAlongOf_eq_periodOf
-import Theorems.Thm_ModularCurve_exists_meromorphicOrderAt_eq_coe_of_tendsto_atImInfty
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
+public import Theorems.Thm_ModularCurve_periodAlongOf_smul_sub_periodAlongOf_eq_periodOf
+public import Theorems.Thm_ModularCurve_exists_meromorphicOrderAt_eq_coe_of_tendsto_atImInfty
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_invariant_untwist_of_multiplier_eq_exp_periodOf
 
 set_option autoImplicit false
@@ -170,7 +175,7 @@ private theorem reg_normal_form {a : ℂ} (hf : MeromorphicAt f a) {n : ℤ}
       (∀ᶠ z in 𝓝[≠] a, (f =ᶠ[𝓝 z] reg f) ∧ AnalyticAt ℂ (reg f) z ∧ reg f z ≠ 0) := by
   obtain ⟨G, hGan, hG0, hev⟩ := (meromorphicOrderAt_eq_int_iff hf).1 hn
   have hev' : ∀ᶠ z in 𝓝[≠] a, f z = (z - a) ^ n * G z := by
-    filter_upwards [hev] with w hw using by simpa using hw
+    filter_upwards [hev] with w hw using hw
   set M : ℂ → ℂ := fun z => (z - a) ^ n * G z with hM
   have hGa : ∀ᶠ w in 𝓝 a, AnalyticAt ℂ G w := hGan.eventually_analyticAt
   have hGne : ∀ᶠ w in 𝓝 a, G w ≠ 0 := hGan.continuousAt.eventually_ne hG0
@@ -183,7 +188,7 @@ private theorem reg_normal_form {a : ℂ} (hf : MeromorphicAt f a) {n : ℤ}
     refine ⟨hw, ?_, mul_ne_zero (zpow_ne_zero n hwa') hGw0⟩
     have hz : AnalyticAt ℂ (fun z : ℂ => (z - a) ^ n) w := by
       have := ((analyticAt_id (𝕜 := ℂ) (E := ℂ)).sub (analyticAt_const (v := a))).zpow
-        (n := n) (by simpa using hwa')
+        (n := n) (hwa')
       first | exact this | simpa [Pi.sub_def, Pi.pow_def] using this
     exact hz.mul hGw
 
@@ -652,8 +657,7 @@ private theorem Φ_decay (σ : SL(2, ℤ)) : Tendsto (fun τ : ℍ =>
     refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
     have hexp : ‖Complex.exp (-(2 * Real.pi * Complex.I) * ((Eσ u).re : ℂ))‖ = 1 := by
       rw [Complex.norm_exp]; simp
-    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-      ContinuousLinearMap.coe_comp', Function.comp_apply, ContinuousLinearMap.one_apply,
+    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.coe_comp', Function.comp_apply, ContinuousLinearMap.one_apply,
       Complex.reCLM_apply, Complex.ofRealCLM_apply, smul_eq_mul]
     have hre : ‖(((deriv Eσ u * v).re : ℝ) : ℂ)‖ ≤ ‖deriv Eσ u‖ * ‖v‖ := by
       rw [Complex.norm_real, Real.norm_eq_abs, ← norm_mul]
@@ -672,7 +676,7 @@ private theorem Φ_decay (σ : SL(2, ℤ)) : Tendsto (fun τ : ℍ =>
 
   have hM_lim : Tendsto M (comap Complex.im atTop) (𝓝 0) := by
     have := (hFσ_lim.norm.mul (hdE.norm.const_mul (2 * Real.pi))).add hdF.norm
-    simpa [hM] using this
+    simpa using this
   have hlim : Tendsto (fun u => fderiv ℝ Φσ u) (comap Complex.im atTop) (𝓝 0) := by
     rw [tendsto_zero_iff_norm_tendsto_zero]
     refine squeeze_zero' (Eventually.of_forall fun u => norm_nonneg _) ?_ hM_lim

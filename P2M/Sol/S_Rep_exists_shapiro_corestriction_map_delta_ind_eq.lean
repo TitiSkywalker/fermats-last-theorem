@@ -1,8 +1,12 @@
-import Mathlib
-import Theorems.Thm_groupCohomology_exists_corestriction_map_map_res_eq_map_norm
-import Theorems.Thm_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
-import Theorems.Thm_groupCohomology_map_delta_eq_delta_map
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_groupCohomology_exists_corestriction_map_map_res_eq_map_norm
+public import Theorems.Thm_groupCohomology_map_delta_eq_delta_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_exists_shapiro_corestriction_map_delta_ind_eq
 set_option autoImplicit false
 open CategoryTheory
@@ -72,7 +76,7 @@ theorem normHom_comp_right (ψ : Rep.res S.subtype R ⟶ Rep.res S.subtype C) {C
   have h2 : (normHom S ψ ≫ χ).hom x = χ.hom ((normHom S ψ).hom x) := rfl
   change (normHom S (ψ ≫ (Rep.resFunctor S.subtype).map χ)).hom x = (normHom S ψ ≫ χ).hom x
   rw [h2, normHom_hom_apply, normHom_hom_apply, map_sum]
-  simp only [h1]
+  simp only
   exact Finset.sum_congr rfl fun q _ => (Rep.hom_comm_apply χ _ _).symm
 
 theorem normHom_comp_left {R' : Rep k G} (α : R' ⟶ R) (ψ : Rep.res S.subtype R ⟶ Rep.res S.subtype C) :
@@ -88,7 +92,7 @@ theorem normHom_comp_left {R' : Rep k G} (α : R' ⟶ R) (ψ : Rep.res S.subtype
 theorem normHom_id_hom_apply (C : Rep k G) (x : C) :
     (normHom S (𝟙 (Rep.res S.subtype C))).hom x = (Fintype.card (G ⧸ S)) • x := by
   rw [normHom_hom_apply]
-  simp [Representation.self_inv_apply, Finset.sum_const, Finset.card_univ]
+  simp [Representation.self_inv_apply, Finset.sum_const]
 
 end Norm
 
@@ -215,11 +219,9 @@ theorem solution
         (Pen5Exf.ev H T₀.X₁) 2
 
     have haX : (groupCohomology.map (MonoidHom.id G) (Pen5Exf.theta H T₀.X₁) 2).hom ((groupCohomology.δ hTc 1 2 rfl).hom u) =
-        (groupCohomology.δ hT 1 2 rfl).hom ((groupCohomology.map (MonoidHom.id G) (Pen5Exf.theta H T₀.X₃) 1).hom u) := by
-      exact ha
+        (groupCohomology.δ hT 1 2 rfl).hom ((groupCohomology.map (MonoidHom.id G) (Pen5Exf.theta H T₀.X₃) 1).hom u) := ha
     have hbX : (groupCohomology.map H.subtype (Pen5Exf.ev H T₀.X₁) 2).hom ((groupCohomology.δ hTc 1 2 rfl).hom u) =
-        (groupCohomology.δ hT₀ 1 2 rfl).hom ((groupCohomology.map H.subtype (Pen5Exf.ev H T₀.X₃) 1).hom u) := by
-      exact hb
+        (groupCohomology.δ hT₀ 1 2 rfl).hom ((groupCohomology.map H.subtype (Pen5Exf.ev H T₀.X₃) 1).hom u) := hb
     have hcX : cor ((groupCohomology.map (MonoidHom.id ↥H)
             (Pen5Exf.ev H T₀.X₁ ≫ (Rep.indResAdjunction ℤ H.subtype).homEquiv T₀.X₁ C φ) 2).hom
           ((groupCohomology.map H.subtype (𝟙 (Rep.res H.subtype ((Rep.coindFunctor ℤ H.subtype).obj T₀.X₁))) 2).hom

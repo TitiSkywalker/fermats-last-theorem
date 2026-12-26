@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_twistedConj_eq_diagonal_and_norm_eq_of_conj_normString_eq_diagonal_of_ne
 
 set_option autoImplicit false
@@ -39,12 +45,12 @@ theorem normStr_succ (n : ℕ) (g : G) : normStr φ (n + 1) g = normStr φ n g *
 theorem iterate_map_mul (i : ℕ) (a b : G) : (⇑φ)^[i] (a * b) = (⇑φ)^[i] a * (⇑φ)^[i] b := by
   induction i with
   | zero => simp
-  | succ i ih => simp [Function.iterate_succ_apply', ih]
+  | succ i ih => simp [ih]
 
 theorem iterate_map_inv (i : ℕ) (a : G) : (⇑φ)^[i] a⁻¹ = ((⇑φ)^[i] a)⁻¹ := by
   induction i with
   | zero => simp
-  | succ i ih => simp [Function.iterate_succ_apply', ih]
+  | succ i ih => simp [ih]
 
 theorem normStr_twistedConj (n : ℕ) (g x : G) :
     normStr φ n (x⁻¹ * g * φ x) = x⁻¹ * normStr φ n g * (⇑φ)^[n] x := by
@@ -89,7 +95,7 @@ theorem glMap_pow (θ : E ≃ₐ[F] E) (i : ℕ) (g : GL (Fin 2) E) :
   | succ i ih =>
     rw [Function.iterate_succ_apply', ← ih]
     ext a b
-    simp [Matrix.GeneralLinearGroup.map_apply, pow_succ', AlgEquiv.mul_apply]
+    simp [pow_succ', AlgEquiv.mul_apply]
 
 theorem normStr_diag_val (θ : E ≃ₐ[F] E) (n : ℕ) (g : GL (Fin 2) E) (a b : E)
     (hg : (g : Matrix (Fin 2) (Fin 2) E) = !![a, 0; 0, b]) :
@@ -138,7 +144,7 @@ theorem main (F E : Type*) [Field F] [Field E] [Algebra F E] (θ : E ≃ₐ[F] E
   have hφn : ∀ g, (⇑φ)^[n] g = g := fun g => by
     rw [hφ, ← glMap_pow, hθn]
     ext i j
-    simp [Matrix.GeneralLinearGroup.map_apply]
+    simp
 
   set δ' : GL (Fin 2) E := y⁻¹ * δ * φ y with hδ'
   have hN : normStr φ n δ' = y⁻¹ * normStr φ n δ * y := by
@@ -187,7 +193,7 @@ theorem main (F E : Type*) [Field F] [Field E] [Algebra F E] (θ : E ≃ₐ[F] E
     rw [← hφ, hND] at hv
     have hαv := congrFun (congrFun hv 0) 0
     have hβv := congrFun (congrFun hv 1) 1
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one] at hαv hβv
     exact ⟨by rw [Units.val_mk0]; exact hαv, by rw [Units.val_mk0]; exact hβv⟩
 

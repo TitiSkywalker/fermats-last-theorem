@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_variableChange_smul_eq_map_short_of_isUnit_two_three
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_variableChange_smul_eq_map_short_of_isUnit_two_three
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_EllipticCurve_TateModule
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_EllipticCurve_TateModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -31,7 +37,7 @@ theorem lift_comp_antipodeAlgHom_apply (φ : H →ₐ[R] A) (z : H ⊗[R] H) :
       φ (LinearMap.mul' R H ((antipode R).lTensor H z)) := by
   induction z with
   | zero => simp
-  | tmul x y => simp [LinearMap.lTensor_tmul]
+  | tmul x y => simp
   | add x y hx hy => simp [map_add, hx, hy]
 
 theorem lift_antipodeAlgHom_comp_apply (φ : H →ₐ[R] A) (z : H ⊗[R] H) :
@@ -39,8 +45,8 @@ theorem lift_antipodeAlgHom_comp_apply (φ : H →ₐ[R] A) (z : H ⊗[R] H) :
       φ (LinearMap.mul' R H ((antipode R).rTensor H z)) := by
   induction z with
   | zero => simp
-  | tmul x y => simp [LinearMap.rTensor_tmul]
-  | add x y hx hy => simp [map_add, hx, hy]
+  | tmul x y => simp
+  | add x y hx hy => simp [hx, hy]
 
 theorem convMul_comp_antipodeAlgHom (φ : H →ₐ[R] A) :
     toConv φ * toConv (φ.comp (antipodeAlgHom R H)) = 1 := by

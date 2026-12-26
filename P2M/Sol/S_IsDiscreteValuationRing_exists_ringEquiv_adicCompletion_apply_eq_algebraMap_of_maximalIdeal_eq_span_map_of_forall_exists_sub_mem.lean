@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AdicCompletionLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AdicCompletionLocalRing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_exists_ringEquiv_adicCompletion_apply_eq_algebraMap_of_maximalIdeal_eq_span_map_of_forall_exists_sub_mem
 
 set_option autoImplicit false
@@ -83,7 +89,7 @@ theorem Submodule.eq_top_of_isAdicComplete_of_fg_of_sup_smul_eq_top
       (fun {m n} hmn => by
         rw [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top, ← neg_sub, Ideal.neg_mem_iff]
         exact hS i m n hmn)
-    exact ⟨L, fun n => by simpa [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top] using hL n⟩
+    exact ⟨L, fun n => by simpa [SModEq.sub_mem, smul_eq_mul] using hL n⟩
   choose L hL using hL
 
   suffices hx : x - φ L = 0 by rw [sub_eq_zero.mp hx]; exact hφN L
@@ -150,7 +156,7 @@ noncomputable def σhat : Â →+* W :=
 theorem eq_of_forall_sub_mem {a b : W} (h : ∀ n, a - b ∈ (maximalIdeal W) ^ n) : a = b := by
   refine sub_eq_zero.mp (IsHausdorff.haus (inferInstance : IsHausdorff (maximalIdeal W) W) _ fun n => ?_)
   rw [SModEq.zero]
-  simpa [smul_eq_mul, Ideal.mul_top] using h n
+  simpa [smul_eq_mul] using h n
 
 theorem σhat_of (a : A) : σhat ϖ hϖ σ hσ (AdicCompletion.of (maximalIdeal A) A a) = σ a := by
   apply eq_of_forall_sub_mem
@@ -182,7 +188,7 @@ theorem mem_pow_of_map_mem_pow : ∀ (n : ℕ) (a : A), σ a ∈ (maximalIdeal W
     intro a ha
     have haI : a ∈ maximalIdeal A := by
       by_contra hunit
-      have hu : IsUnit a := by simpa [mem_maximalIdeal, mem_nonunits_iff] using hunit
+      have hu : IsUnit a := by simpa [mem_nonunits_iff] using hunit
       have : σ a ∈ maximalIdeal W := Ideal.pow_le_self (Nat.succ_ne_zero n) ha
       exact ((mem_maximalIdeal _).1 this) (hu.map σ)
     rw [hϖ, Ideal.mem_span_singleton'] at haI

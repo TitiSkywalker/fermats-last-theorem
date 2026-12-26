@@ -1,18 +1,12 @@
-import Theorems.Thm_AlgHom_bijective_and_torsionBySet_eq_smul_of_length_le
-import Theorems.Thm_Algebra_exists_pairing_of_exists_presentation
-import Theorems.Thm_Module_free_of_torsionBySet_eq_annihilator_smul
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import P2M.Util
+module
+public import Theorems.Thm_AlgHom_bijective_and_torsionBySet_eq_smul_of_length_le
+public import Theorems.Thm_Algebra_exists_pairing_of_exists_presentation
+public import Theorems.Thm_Module_free_of_torsionBySet_eq_annihilator_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgHom_bijective_and_free_of_length_le
 
 set_option autoImplicit false

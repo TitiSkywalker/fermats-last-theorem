@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_FiniteField_nonempty_algEquiv_of_card_eq
-import Theorems.Thm_Algebra_Etale_exists_algEquiv_residue_eq_of_isLocalRing_of_isAdicComplete
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_FiniteField_nonempty_algEquiv_of_card_eq
+public import Theorems.Thm_Algebra_Etale_exists_algEquiv_residue_eq_of_isLocalRing_of_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_Etale_nonempty_algEquiv_of_isLocalRing_of_finite_residueField_of_card_eq
 
 set_option autoImplicit false

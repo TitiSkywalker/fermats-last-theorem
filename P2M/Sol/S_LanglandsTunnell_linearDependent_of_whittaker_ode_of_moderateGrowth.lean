@@ -1,14 +1,17 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Topology.Order.MonotoneConvergence
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Analysis.ODE.ExistUnique
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth
 
 set_option autoImplicit false
@@ -178,7 +181,7 @@ private theorem decay {u u' p : ℝ → ℝ} {y₀ c P C : ℝ} {n : ℕ} (hc : 
       rw [hsq]
       have h1 : 0 ≤ (p y - c) * (u y * u y) :=
         mul_nonneg (sub_nonneg.2 (hcp y hy')) (mul_self_nonneg _)
-      nlinarith [mul_self_nonneg (u' y), h1]
+      linarith [mul_self_nonneg (u' y), h1]
     · show 0 < 2 * (u y₁ * u' y₁) + Real.sqrt (2 * c) * (u y₁ * u y₁)
       have : 0 ≤ Real.sqrt (2 * c) * (u y₁ * u y₁) := mul_nonneg ha.le (mul_self_nonneg _)
       linarith
@@ -249,7 +252,7 @@ private theorem decay {u u' p : ℝ → ℝ} {y₀ c P C : ℝ} {n : ℕ} (hc : 
     have := (Real.continuous_sqrt.tendsto 0).comp hsq0
     simpa [Function.comp_def, Real.sqrt_mul_self_eq_abs] using this
   have hu0 : Tendsto u atTop (𝓝 0) :=
-    tendsto_zero_iff_norm_tendsto_zero.2 (by simpa [Real.norm_eq_abs] using habs)
+    tendsto_zero_iff_norm_tendsto_zero.2 (by simpa using habs)
   refine ⟨hu0, ?_⟩
 
   have hy₀mem : y₀ ≤ y₀ := le_rfl
@@ -614,25 +617,25 @@ theorem solution (ν : ℂ)
     have key := ODE_solution_unique_of_mem_Ioo (t₀ := (1 : ℝ)) hvK
       (show (1 : ℝ) ∈ Set.Ioo a b from ⟨ha1, h1b⟩) hXd hX₀d heq (show y ∈ Set.Ioo a b from ⟨hay, hyb⟩)
     have := congrArg Prod.fst key
-    simpa [hX, hX₀] using this
+    simpa [hX₀] using this
 
   have hw1 : f 1 * deriv g 1 - deriv f 1 * g 1 = 0 := hw0 1 one_pos
   by_cases hgz : g 1 = 0 ∧ deriv g 1 = 0
-  · refine ⟨0, 1, by simp [Prod.ext_iff], ?_⟩
+  · refine ⟨0, 1, by simp, ?_⟩
     intro y hy
     have := huniq 0 1 (by rw [hgz.1]; ring) (by rw [hgz.2]; ring) y hy
-    simpa using this
+    exact this
   · by_cases hg1 : g 1 = 0
     · have hg1' : deriv g 1 ≠ 0 := fun h => hgz ⟨hg1, h⟩
       have hf1 : f 1 = 0 := by
         rw [hg1, mul_zero, sub_zero] at hw1
         exact (mul_eq_zero.1 hw1).resolve_right hg1'
-      refine ⟨1, -(deriv f 1 / deriv g 1), by simp [Prod.ext_iff], ?_⟩
+      refine ⟨1, -(deriv f 1 / deriv g 1), by simp, ?_⟩
       refine huniq 1 (-(deriv f 1 / deriv g 1)) ?_ ?_
       · rw [hf1, hg1]; ring
       · rw [neg_mul, div_mul_cancel₀ _ hg1']
         ring
-    · refine ⟨1, -(f 1 / g 1), by simp [Prod.ext_iff], ?_⟩
+    · refine ⟨1, -(f 1 / g 1), by simp, ?_⟩
       refine huniq 1 (-(f 1 / g 1)) ?_ ?_
       · rw [neg_mul, div_mul_cancel₀ _ hg1]
         ring

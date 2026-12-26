@@ -1,12 +1,11 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Properties
-import Mathlib.RingTheory.RingHom.LocallyStandardSmooth
-import Mathlib.RingTheory.Unramified.Field
-import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.RingTheory.Etale.Basic
-import Mathlib.RingTheory.Smooth.Flat
-import Mathlib.RingTheory.Flat.Basic
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isReduced_of_smooth_over_field
 
 set_option autoImplicit false
@@ -52,7 +51,7 @@ theorem smooth_isReduced_of_isDomain
   funext a
   haveI : IsReduced (Localization.Away a.1) :=
     IsReducedOfSmoothFieldAux.isStandardSmooth_isReduced_of_isDomain (H a.1 a.2)
-  simpa using IsReduced.eq_zero _ (hx.map (algebraMap A (Localization.Away a.1)))
+  exact IsReduced.eq_zero _ (hx.map (algebraMap A (Localization.Away a.1)))
 
 end IsReducedOfSmoothFieldAux
 

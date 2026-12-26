@@ -1,17 +1,23 @@
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_Algebra_Etale_of_isReduced_of_perfectField
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import Theorems.Thm_Algebra_Etale_algHom_ext_of_forall_comp_eq
-import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
-import Theorems.Thm_HopfAlgebra_comul_finitePartIdempotent_mul
-import Theorems.Thm_HopfAlgebra_counit_finitePartIdempotent
-import P2M.Util
+module
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_Algebra_Etale_of_isReduced_of_perfectField
+public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+public import Theorems.Thm_Algebra_Etale_algHom_ext_of_forall_comp_eq
+public import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
+public import Theorems.Thm_HopfAlgebra_comul_finitePartIdempotent_mul
+public import Theorems.Thm_HopfAlgebra_counit_finitePartIdempotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_isIdempotentElem_mem_hopfKer_mul_eq_of_finitePartIdempotent
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 open WithConv
@@ -35,7 +41,7 @@ theorem includeRight_injective :
   intro a b hab
   have : (Algebra.linearMap R K).rTensor A ((TensorProduct.lid R A).symm a) =
       (Algebra.linearMap R K).rTensor A ((TensorProduct.lid R A).symm b) := by
-    simpa [LinearMap.rTensor_tmul] using hab
+    simpa using hab
   exact (TensorProduct.lid R A).symm.injective (h1 this)
 
 omit [IsDomain R] [Module.Flat R A] in
@@ -60,7 +66,7 @@ theorem eq_of_forall_algHom_apply_eq (Ω : Type) [Field Ω] [Algebra K Ω] [IsAl
     simp only [AlgHom.comp_apply, Polynomial.aeval_X]
     exact h ((χ.restrictScalars R).comp (Algebra.TensorProduct.includeRight : A →ₐ[R] K ⊗[R] A))
   have := congrArg (fun φ : Polynomial K →ₐ[K] K ⊗[R] A => φ Polynomial.X) key
-  simpa [x', y'] using this
+  simpa [y'] using this
 
 end sep
 
@@ -120,7 +126,7 @@ theorem moduleFinite_baseChange_tensor [Module.Finite K (K ⊗[R] H)] [Module.Fi
       | zero => exact ⟨0, by rw [TensorProduct.tmul_zero, map_zero]⟩
       | tmul h h' =>
         refine ⟨(k ⊗ₜ[R] h) ⊗ₜ[K] ((1 : K) ⊗ₜ[R] h'), ?_⟩
-        simp [φ, f₁, f₂, Algebra.TensorProduct.lift_tmul]
+        simp [φ, f₁, f₂]
       | add x y hx hy =>
         obtain ⟨a, ha⟩ := hx; obtain ⟨b, hb⟩ := hy
         exact ⟨a + b, by rw [map_add, ha, hb, TensorProduct.tmul_add]⟩
@@ -148,7 +154,7 @@ theorem mem_hopfKer_iff_forall_points [Module.Finite K (K ⊗[R] H)] (qc : H →
       ((φ.restrictScalars R).comp Algebra.TensorProduct.includeRight) (fun _ _ => Commute.all _ _) := by
     apply Algebra.TensorProduct.ext'
     intro a c
-    simp [Algebra.TensorProduct.lift_tmul, ← map_mul]
+    simp [← map_mul]
   rw [hφ, lift_coaction, lift_tmul_one]
   exact h _ _
 
@@ -224,7 +230,7 @@ theorem moduleFinite_of_surjective {H : Type} [CommRing H] [Algebra R H] [Module
   have hφ : Function.Surjective φ := by
     intro a
     obtain ⟨h, rfl⟩ := hg a
-    exact ⟨1 ⊗ₜ[R] h, by simp [φ, Algebra.TensorProduct.lift_tmul]⟩
+    exact ⟨1 ⊗ₜ[R] h, by simp [φ]⟩
   exact Module.Finite.of_surjective φ.toLinearMap hφ
 
 end HopfAlgebra.OrbitIdempotent
@@ -415,7 +421,7 @@ theorem solution
       (toConv ψ * toConv (ν.comp (qc : H →ₐ[R] H'))) e = 1
   let T : Set (PrimeSpectrum H) := {p | e ∈ p.asIdeal ∧ P p}
   have hT : T ⊆ PrimeSpectrum.zeroLocus {e} := fun p hp => by
-    simpa [PrimeSpectrum.mem_zeroLocus] using hp.1
+    simpa using hp.1
   have hU := isClopen_basicOpen_union he (A := A) T hT
   obtain ⟨f, ⟨hf, hfU⟩, huniq⟩ := PrimeSpectrum.existsUnique_idempotent_basicOpen_eq_of_isClopen hU
 

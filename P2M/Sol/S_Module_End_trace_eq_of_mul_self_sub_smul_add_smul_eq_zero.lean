@@ -1,9 +1,12 @@
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.LinearAlgebra.Determinant
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_trace_eq_of_mul_self_sub_smul_add_smul_eq_zero
 
 open Matrix
@@ -19,7 +22,7 @@ theorem solution {k : Type*} [Field k] {V : Type*} [AddCommGroup V] [Module k V]
   have hMrel : M * M - a • M + c • 1 = 0 := by
     have := congrArg (LinearMap.toMatrixAlgEquiv b) hrel
     simp only [map_sub, map_add, map_mul, map_one, map_zero, map_smul,
-      LinearMap.toMatrixAlgEquiv_apply, hM] at this
+      hM] at this
     exact this
   rw [htr, Matrix.trace_fin_two]
   by_contra hne
@@ -29,8 +32,7 @@ theorem solution {k : Type*} [Field k] {V : Type*} [AddCommGroup V] [Module k V]
   have h10 := congrFun (congrFun hMrel 1) 0
   have h11 := congrFun (congrFun hMrel 1) 1
   simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply,
-    Matrix.mul_apply, Matrix.zero_apply, Fin.sum_univ_two, smul_eq_mul,
-    Fin.one_eq_zero_iff, Fin.zero_eq_one_iff, OfNat.ofNat_ne_one, OfNat.one_ne_ofNat,
+    Matrix.mul_apply, Matrix.zero_apply, Fin.sum_univ_two, Fin.one_eq_zero_iff, Fin.zero_eq_one_iff, OfNat.ofNat_ne_one, OfNat.one_ne_ofNat,
     if_true, if_false, mul_one, mul_zero, add_zero,
     eq_self_iff_true, ite_true, ite_false] at h00 h01 h10 h11
   have hd : M 0 0 * M 1 1 - M 0 1 * M 1 0 = c := by

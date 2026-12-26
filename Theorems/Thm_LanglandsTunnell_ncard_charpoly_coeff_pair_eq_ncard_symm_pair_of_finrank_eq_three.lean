@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.Algebra.Algebra.Bilinear
-import Mathlib.Data.Set.Card
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_ncard_charpoly_coeff_pair_eq_ncard_symm_pair_of_finrank_eq_three
+module
+public import Mathlib.LinearAlgebra.Charpoly.Basic
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_ncard_charpoly_coeff_pair_eq_ncard_symm_pair_of_finrank_eq_three
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

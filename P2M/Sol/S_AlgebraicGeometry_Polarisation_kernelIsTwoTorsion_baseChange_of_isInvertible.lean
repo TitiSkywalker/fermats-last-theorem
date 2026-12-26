@@ -1,8 +1,13 @@
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_kernelIsTwoTorsion_baseChange_of_isInvertible
 
 set_option autoImplicit false
@@ -89,7 +94,7 @@ theorem solution
     constructor
     · intro h2
       have := congrArg (RelativeGroupLaw.baseChangePointToBase ι) h2
-      simpa [RelativeGroupLaw.baseChange_mul, RelativeGroupLaw.baseChange_one] using this
+      simpa [RelativeGroupLaw.baseChange_mul] using this
     · intro h2
       rw [RelativeGroupLaw.baseChange_mul, RelativeGroupLaw.baseChange_one]
       exact congrArg _ h2

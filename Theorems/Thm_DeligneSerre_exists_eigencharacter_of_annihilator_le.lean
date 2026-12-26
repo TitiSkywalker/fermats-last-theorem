@@ -1,8 +1,13 @@
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.Data.Complex.Basic
-import P2M.Util
-import P2M.Sol.S_DeligneSerre_exists_eigencharacter_of_annihilator_le
+module
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+public import Mathlib.Data.Complex.Basic
+public import P2M.Util
+public import P2M.Sol.S_DeligneSerre_exists_eigencharacter_of_annihilator_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem DeligneSerre.exists_eigencharacter_of_annihilator_le
     {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]

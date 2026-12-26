@@ -1,14 +1,14 @@
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_lintegral_enorm_mul_rpow_ideleNorm_det_eq_tsum_mul_lintegral_indicator_of_torus_law_at
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_lintegral_enorm_mul_rpow_ideleNorm_det_eq_tsum_mul_lintegral_indicator_of_torus_law_at
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_lintegral_enorm_mul_rpow_ideleNorm_det_eq_tprod_tsum_mul_lintegral_indicator_of_torus_law
 attribute [-instance] FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions instCountableOfNumberField_definitions M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] AutomorphicForm.rightTranslationEmbed_smul_apply AutomorphicForm.CuspidalityNotion.mk.injEq AutomorphicForm.HeckeEigensystem.twist_b AutomorphicForm.satakePow_zero AutomorphicForm.HeckeEigensystem.twist_a AutomorphicForm.HeckeEigensystem.mk.injEq AutomorphicForm.HeckeEigensystem.mk.sizeOf_spec AutomorphicForm.DescentPackage.mk.injEq AutomorphicForm.DescentPackage.mk.sizeOf_spec AutomorphicForm.CuspidalityNotion.mk.sizeOf_spec AutomorphicForm.satakePow_one FixedPoints.coe_zero FixedPoints.coe_smul FixedPoints.coe_add AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent
@@ -103,7 +103,7 @@ theorem localAt_unipotentGL2Hom (q : HeightOneSpectrum (𝓞 ℚ)) (y : Multipli
   apply Units.ext
   ext i j
   simp only [localAt, MonoidHom.coe_comp, Function.comp_apply, AdelicLevel.finComponent_apply,
-    AdelicLevel.glFin_apply, AutomorphicForm.unipotentGL2Hom, MonoidHom.coe_mk, OneHom.coe_mk,
+    AdelicLevel.glFin_apply, MonoidHom.coe_mk, OneHom.coe_mk,
     AutomorphicForm.unipotentGL2_coe, toAdd_ofAdd]
   fin_cases i <;> fin_cases j <;> simp <;> rfl
 
@@ -125,7 +125,7 @@ theorem isOpen_localCell (q : HeightOneSpectrum (𝓞 ℚ)) : IsOpen (localCell 
         (fun k => n * k) '' ((AdelicDock.localLevelOne (𝓞 ℚ) ℚ q ⊤ : Subgroup (GL (Fin 2) (q.adicCompletion ℚ))) :
           Set (GL (Fin 2) (q.adicCompletion ℚ))) := by
     ext y
-    simp only [localCell, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_image, SetLike.mem_coe, exists_prop]
+    simp only [localCell, Set.mem_setOf_eq, Set.mem_iUnion, SetLike.mem_coe, exists_prop]
     constructor
     · rintro ⟨n, hn, k, hk, rfl⟩
       exact ⟨n, hn, k, hk, rfl⟩
@@ -185,7 +185,7 @@ theorem finite_setOf_not_mem_preCell (g : finiteAdelicGL2Subgroup ℚ) :
     intro a i j
     have h := (((a : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j).2 : FiniteAdeleRing (𝓞 ℚ) ℚ).eventually
     refine h.mono fun w hw => ?_
-    simp only [localAt, MonoidHom.coe_comp, Function.comp_apply, AdelicLevel.finComponent_apply,
+    simp only [localAt, Function.comp_apply, AdelicLevel.finComponent_apply,
       AdelicLevel.glFin_apply]
     exact hw
   have hK : ∀ᶠ v : HeightOneSpectrum (𝓞 ℚ) in Filter.cofinite,
@@ -232,7 +232,7 @@ theorem mul_placeEmbed_mem_cocellsA_iff (T : Finset ι) {v : HeightOneSpectrum (
 theorem unipotent_mul_mem_cocells_iff (T : Finset ι) (n : RSCarrier.finUnipotent)
     (g : finiteAdelicGL2Subgroup ℚ) :
     (n : finiteAdelicGL2Subgroup ℚ) * g ∈ cocells pl T ↔ g ∈ cocells pl T := by
-  simp only [cocells, Set.mem_setOf_eq]
+  simp only [cocells]
   exact forall_congr' fun i => forall_congr' fun _ => mem_preCell_unipotent_mul_iff (pl i) n g
 
 theorem indicator_preCell_indicator_cocellsA [DecidableEq ι] (T : Finset ι) (i₀ : ι) (hi₀ : i₀ ∉ T)
@@ -276,7 +276,7 @@ theorem hasProd_iSup_of_one_le {ι : Type*} (A : ι → ℝ≥0∞) (hA : ∀ i,
   have hmono : Monotone (fun T : Finset ι => ∏ i ∈ T, A i) :=
     fun T T' h => Finset.prod_le_prod_of_subset_of_one_le' h (fun i _ _ => hA i)
   unfold HasProd
-  simpa using tendsto_atTop_iSup hmono
+  exact tendsto_atTop_iSup hmono
 
 end LanglandsTunnell.RankinSelberg.LintPeel
 
@@ -467,7 +467,7 @@ theorem solution
         refine lintegral_congr fun g => ?_
         rw [hcut g]
       rw [Finset.prod_insert hvT, mul_assoc, ← ih, ← hR]
-      simpa only [hA, hν, preCell] using step
+      simpa only [hν, preCell] using step
 
   have hbase : (∫⁻ g, ‖(cocellsA Subtype.val (∅ : Finset {v : HeightOneSpectrum (𝓞 ℚ) // v ∉ S})).indicator W g * F g‖ₑ * ENNReal.ofReal (TateGlobal.ideleNorm ℚ (Matrix.GeneralLinearGroup.det (g : AdelicGL2 (𝓞 ℚ) ℚ)) ^ τ) ∂ν) =
       ∫⁻ g, ‖{g : finiteAdelicGL2Subgroup ℚ | ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ S →
@@ -483,7 +483,7 @@ theorem solution
         ∃ n ∈ (AutomorphicForm.unipotentGL2Hom (R := v.adicCompletion ℚ)).range,
           ∃ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ v ⊤,
             localAt ℚ v (g : AdelicGL2 (𝓞 ℚ) ℚ) = n * k} ↔ (g : AdelicGL2 (𝓞 ℚ) ℚ) ∈ cocellsA Subtype.val (∅ : Finset {v : HeightOneSpectrum (𝓞 ℚ) // v ∉ S}) := by
-      simp only [Set.mem_setOf_eq, cocellsA, cellA, Finset.notMem_empty, not_false_eq_true, forall_const]
+      simp only [Set.mem_setOf_eq, cocellsA, Finset.notMem_empty, not_false_eq_true, forall_const]
       exact ⟨fun h i => h i.1 i.2, fun h w hw => h ⟨w, hw⟩⟩
     by_cases hg : (g : AdelicGL2 (𝓞 ℚ) ℚ) ∈ cocellsA Subtype.val (∅ : Finset {v : HeightOneSpectrum (𝓞 ℚ) // v ∉ S})
     · rw [Set.indicator_of_mem hg, Set.indicator_of_mem (hC.mpr hg), Set.indicator_of_mem (hC.mpr hg)]

@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_WindowedSiegelSet
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_WindowedSiegel_exists_isCompact_cover_of_archHeight_le
+module
+public import Definitions.Def_AutomorphicForm_WindowedSiegelSet
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_WindowedSiegel_exists_isCompact_cover_of_archHeight_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] NumberField.AdelicCentre.locallyCompactSpace_adelicPGL2 NumberField.AdelicCentre.isTopologicalGroup_adelicPGL2 NumberField.AdelicCentre.t2Space_adelicPGL2 NumberField.AdelicCentre.isClosed_center
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
 

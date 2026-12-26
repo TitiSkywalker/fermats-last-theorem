@@ -1,16 +1,19 @@
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.AdicCompletion.Noetherian
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Nakayama
-import Mathlib.RingTheory.Finiteness.Basic
-import Theorems.Thm_AlgHom_injective_of_surjective_of_ker_le_map_maximalIdeal
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
-import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
-import Theorems.Thm_MvPowerSeries_algHom_surjective_of_apply_X_eq
-import P2M.Util
+module
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.AdicCompletion.Noetherian
+public import Mathlib.RingTheory.Nakayama
+public import Theorems.Thm_AlgHom_injective_of_surjective_of_ker_le_map_maximalIdeal
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+public import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
+public import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
+public import Theorems.Thm_MvPowerSeries_algHom_surjective_of_apply_X_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_presentation_of_residueField
 
 universe u v w x
@@ -58,7 +61,7 @@ theorem isLocalRing_of_quotient [Nontrivial T]
     exact isUnit_of_mul_isUnit_left hu
   rcases IsLocalRing.isUnit_or_isUnit_one_sub_self (Ideal.Quotient.mk J a) with h | h
   · exact Or.inl (key a h)
-  · exact Or.inr (key (1 - a) (by simpa using h))
+  · exact Or.inr (key (1 - a) (h))
 
 theorem map_maximalIdeal_le [IsLocalRing T] :
     (maximalIdeal 𝒪).map (algebraMap 𝒪 T) ≤ maximalIdeal T := by
@@ -129,7 +132,7 @@ theorem mem_ker_red_iff (n : ℕ) (p : MvPowerSeries (Fin n) 𝒪) :
     have hc : ∀ m, ∃ c : Fin r → 𝒪, ∑ l, c l * μ l = MvPowerSeries.coeff m p := fun m => by
       have hm : MvPowerSeries.coeff m p ∈ Submodule.span 𝒪 (Set.range μ) := by rw [hμ]; exact hcoef m
       obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun 𝒪).mp hm
-      exact ⟨c, by simpa [smul_eq_mul] using hc⟩
+      exact ⟨c, by simpa using hc⟩
     choose c hc using hc
     let q : Fin r → MvPowerSeries (Fin n) 𝒪 := fun l m => c m l
     have hq : ∀ l m, MvPowerSeries.coeff m (q l) = c m l := fun l m => rfl
@@ -161,7 +164,7 @@ theorem sub_C_constantCoeff_mem_span_X {R : Type v} [CommRing R] (n : ℕ) (p : 
         have : m.degree = 0 := by omega
         exact (Finsupp.degree_eq_zero_iff m).mp this
       subst hm0
-      simp [MvPowerSeries.coeff_zero_eq_constantCoeff_apply])
+      simp)
   rwa [pow_one] at h
 
 end Main
@@ -251,7 +254,7 @@ theorem main {n : ℕ} (g : Fin n → MvPowerSeries (Fin n) k)
         rw [Ideal.map_span, Ideal.map_span, ← Set.range_comp, ← Set.range_comp]
         congr 2
         funext i
-        simp only [Function.comp_apply, RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
+        simp only [Function.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
           AlgEquiv.coe_ringEquiv]
         exact (ht i).symm
       have hmem : (e : _ ≃ₐ[𝒪] _).toRingEquiv.toRingHom.comp (Ideal.Quotient.mk J)

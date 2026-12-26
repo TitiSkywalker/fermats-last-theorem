@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_pullbackHom_baseChange_fst
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem κ_hom_curveChange {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')
   · rw [Category.assoc, Category.assoc, BaseChange.κ_hom_fst]
     simp only [curveChange, pullback.lift_fst, pullback.lift_fst_assoc]
     rw [← Category.assoc, BaseChange.κ_hom_fst, Category.assoc]
-    simp only [Category.assoc, pullback.map, pullback.lift_fst]
+    simp only [Category.assoc, pullback.lift_fst]
   · rw [Category.assoc, Category.assoc, BaseChange.κ_hom_snd]
     simp only [curveChange, pullback.lift_snd, Category.comp_id]
     rw [BaseChange.κ_hom_snd]

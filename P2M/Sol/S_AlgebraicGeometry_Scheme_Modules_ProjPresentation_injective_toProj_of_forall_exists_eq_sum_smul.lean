@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_algHom_away_apply_ratio_eq
-import Theorems.Thm_AlgebraicGeometry_Proj_basicOpen_mul_eq_basicOpen_awayToSection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_algHom_away_apply_ratio_eq
+public import Theorems.Thm_AlgebraicGeometry_Proj_basicOpen_mul_eq_basicOpen_awayToSection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_injective_toProj_of_forall_exists_eq_sum_smul
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ variable {M}
 
 theorem resTop_map {s : Γ(M, ⊤)} {V W : X.Opens} (h : W ≤ V) :
     M.presheaf.map (homOfLE h).op (resTop M s V) = resTop M s W := by
-  simp only [resTop, ← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
+  simp only [resTop, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
   rfl
 
 namespace IsFrameOn
@@ -295,7 +300,7 @@ theorem isLocalizationElem_eq_ratio (k i : Fin (N + 1)) :
     HomogeneousLocalization.Away.isLocalizationElem (ProjSpace.X_mem_one R N k) (ProjSpace.X_mem_one R N i) =
       ProjSpace.ratio R N k i := by
   apply HomogeneousLocalization.val_injective
-  simp only [HomogeneousLocalization.Away.isLocalizationElem, ProjSpace.ratio, HomogeneousLocalization.Away.val_mk, pow_one]
+  simp only [HomogeneousLocalization.Away.isLocalizationElem, ProjSpace.ratio, pow_one]
 
 end Inj
 
@@ -394,7 +399,7 @@ theorem solution
   obtain ⟨γ, hγ⟩ := ProjSpace.exists_algHom_away_apply_ratio_eq R N i (B := Localization.Away (aCoef (N := N) j c i))
     (fun l => algebraMap _ (Localization.Away (aCoef (N := N) j c i)) (aCoef j c l) *
       IsLocalization.Away.invSelf (aCoef (N := N) j c i))
-    (by exact IsLocalization.Away.mul_invSelf (aCoef (N := N) j c i))
+    (IsLocalization.Away.mul_invSelf (aCoef (N := N) j c i))
   have hfacV := chartRing_eq_comp 𝔓 𝔔 i j c V hVaff hVi hVj (hc_res' 𝔓 𝔔 c hc V) γ hγ huV
   have hfacV'' := chartRing_eq_comp 𝔓 𝔔 i j c V'' hV''aff hV''i hV''j (hc_res' 𝔓 𝔔 c hc V'') γ hγ huV''
 

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_RingTheory_AffineDilatation
-import Theorems.Thm_AffineDilatation_isSMulRegular_and_map_eq_span_singleton
-import Theorems.Thm_AffineDilatation_nonempty_algHom_and_subsingleton_of_isSMulRegular
-import Theorems.Thm_AffineDilatation_mem_subalgebra_iff_exists_mem_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_RingTheory_AffineDilatation
+public import Theorems.Thm_AffineDilatation_isSMulRegular_and_map_eq_span_singleton
+public import Theorems.Thm_AffineDilatation_nonempty_algHom_and_subsingleton_of_isSMulRegular
+public import Theorems.Thm_AffineDilatation_mem_subalgebra_iff_exists_mem_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AffineDilatation_exists_algHom_isLocalization_map
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_hom_spec_comp_eq_specMap_algebraMap_and_apply_eq_of_residueField
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ theorem solution
       rw [← Category.assoc]
       exact Scheme.Γevaluation_naturality c P
     slice_lhs 2 4 => rw [hnat]
-    simpa [Category.assoc] using hφ
+    simpa using hφ
   ·
     show (X.fromSpecResidueField P).base ((Spec.map φ).base (IsLocalRing.closedPoint Ω)) = P
     exact Scheme.fromSpecResidueField_apply P _

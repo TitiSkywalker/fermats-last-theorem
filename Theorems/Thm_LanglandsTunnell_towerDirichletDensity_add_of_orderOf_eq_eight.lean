@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_AnalyticGates
-import Mathlib.RingTheory.Frobenius
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_towerDirichletDensity_add_of_orderOf_eq_eight
+module
+public import Definitions.Def_LanglandsTunnell_AnalyticGates
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_towerDirichletDensity_add_of_orderOf_eq_eight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow
 
 open NumberField Ideal FrobeniusDensity Filter Topology Asymptotics

@@ -1,24 +1,15 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_integral_twistedConj_prod_mul_eq_mul_integral_integral_of_sigmaCentralizer
-import Theorems.Thm_AutomorphicForm_exists_prod_eq_and_coupled_of_coupled_prod
-import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
-import Theorems.Thm_AutomorphicForm_isInvInvariant_of_coupled_of_isInvInvariant
-import Theorems.Thm_AutomorphicForm_exists_isSigmaConjugate_scalar_of_coupled
-import Theorems.Thm_AutomorphicForm_integral_mul_eq_integral_mul_of_forall_integral_subgroup_mul_eq_one
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Constructions.Pi
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_integral_twistedConj_prod_mul_eq_mul_integral_integral_of_sigmaCentralizer
+public import Theorems.Thm_AutomorphicForm_exists_prod_eq_and_coupled_of_coupled_prod
+public import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
+public import Theorems.Thm_AutomorphicForm_isInvInvariant_of_coupled_of_isInvInvariant
+public import Theorems.Thm_AutomorphicForm_exists_isSigmaConjugate_scalar_of_coupled
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step
 
 set_option autoImplicit false
@@ -336,7 +327,7 @@ theorem sigmaTensor_mul_apply (σ σ' : L ≃ₐ[K] L) (z : L ⊗[K] A) :
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.mul_apply]
+    simp [sigmaTensor, Algebra.TensorProduct.map_tmul]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -344,7 +335,7 @@ theorem sigmaTensor_one_apply (z : L ⊗[K] A) : sigmaTensor K L A 1 z = z := by
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.one_apply]
+    simp [sigmaTensor, Algebra.TensorProduct.map_tmul]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -1690,7 +1681,7 @@ theorem exists_contDiff_one_of_isCompact {K : Set E} (hK : IsCompact K) :
     have hxU : x ∉ U := fun h => hx (subset_closure h)
     have : f x = 0 := by
       have : x ∉ Function.support f := hfsupp.symm ▸ hxU
-      simpa [Function.mem_support] using this
+      simpa using this
     simp [this, Real.smoothTransition.zero_of_nonpos (le_refl 0)]
   · intro x hx
     apply Real.smoothTransition.one_of_one_le
@@ -1736,7 +1727,7 @@ theorem contDiff_integral_smul_comp' (c : X → M) (hc : Continuous c) (w : X �
     by_cases hx : x ∈ tsupport w
     · have h1 : χ₁ (c x) = 1 := hχ₁1 _ ⟨x, hx, rfl⟩
       have h2 : χ₂ p = 1 := hχ₂1 _ (Metric.ball_subset_closedBall hp)
-      simp only [hΨ', h1, h2, mul_one, Complex.ofReal_one, one_mul]
+      simp only [hΨ', h1, h2, Complex.ofReal_one, one_mul]
     · simp only [image_eq_zero_of_notMem_tsupport hx, zero_smul]
   have hev : (fun p : P => ∫ x, w x • Ψ' (c x, p) ∂μ) =ᶠ[nhds p₀] fun p => ∫ x, w x • Ψ (c x, p) ∂μ :=
     Filter.eventuallyEq_of_mem (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self one_pos)) heq
@@ -2428,7 +2419,7 @@ theorem isMulCommutative_sigmaCentralizer_η'_of_regular (δ' : ∀ j : {j // j 
   have hc := (isMulCommutative_twistedCentralizer_of_regular K L σ A j (δ' j) (hδ' j)).is_comm.comm
     (⟨x.1 j, hx⟩ : sigmaCentralizer (θfam K L σ A (j : ι)) (δ' j)) ⟨y.1 j, hy⟩
   have := congrArg Subtype.val hc
-  simpa using this
+  exact this
 
 theorem isInvInvariant_of_regular_head (δ₀ : Hi K L A i₀) (hδ₀ : IsRegularSemisimple (normString K L (A i₀) σ δ₀))
     (τ : @Measure (sigmaCentralizer (θfam K L σ A i₀) δ₀) (borel _)) (hτ : @Measure.IsHaarMeasure _ _ _ (borel _) τ) :
@@ -4372,7 +4363,7 @@ theorem step_ONE_REL (lam : ι → ℂ)
       beta_reduce
       rw [← integral_mul_const]
       refine integral_congr_ae (Filter.Eventually.of_forall fun x₁ => ?_)
-      simp only [hkL]
+      simp only
       ring
     · exact Filter.Eventually.of_forall fun p => by
         obtain ⟨a, b⟩ := p
@@ -4568,7 +4559,7 @@ theorem step_ASM_REL (lam : ι → ℂ)
   have hJJ₀ : J = (∏ j : {j // j ≠ i₀}, lam j) * J₀ := by
     rw [hJ, hJ₀, ← integral_const_mul]
     refine integral_congr_ae (Filter.Eventually.of_forall fun x₁ => ?_)
-    simp only [hF₀, hF₀']
+    simp only [hF₀]
     ring
 
   have hI'J : I' = ((cL : ℝ) : ℂ) * J' := by

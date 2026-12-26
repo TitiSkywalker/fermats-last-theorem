@@ -1,9 +1,13 @@
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_ZeroComponentAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_quotientDatum_of_galois_stable_primePowCard
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point ValuationSubring
@@ -55,7 +59,7 @@ theorem solution
     refine ⟨W, AddMonoidHom.id _, hΔ, AddMonoidHom.ker_id, fun σ x => rfl, ?_⟩
     · intro q hq hqp hqΔ hqc₄
       refine ⟨hqΔ, hqc₄, fun A hA y => ?_⟩
-      simp only [AddMonoidHom.id_apply, AddSubgroup.mem_bot]
+      simp only [AddMonoidHom.id_apply]
       constructor
       · exact fun h => ⟨0, rfl, by rwa [sub_zero]⟩
       · rintro ⟨k, hk, h⟩

@@ -1,8 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalIntertwining_integrable_complexAtom_and_integrable_moebiusShift
 
 set_option autoImplicit false
@@ -100,13 +106,13 @@ theorem floor (a b c d z : ℂ) :
     calc ‖a * d - b * c‖ ^ 2 ≤ (‖d‖ * ‖P‖ + ‖c‖ * ‖Q‖) ^ 2 :=
           pow_le_pow_left₀ hD n1 2
       _ ≤ (‖d‖ ^ 2 + ‖c‖ ^ 2) * (‖P‖ ^ 2 + ‖Q‖ ^ 2) := by
-          nlinarith [sq_nonneg (‖d‖ * ‖Q‖ - ‖c‖ * ‖P‖)]
+          linarith [sq_nonneg (‖d‖ * ‖Q‖ - ‖c‖ * ‖P‖)]
   have s2 : ‖z‖ ^ 2 * ‖a * d - b * c‖ ^ 2 ≤ (‖a‖ ^ 2 + ‖b‖ ^ 2) * (‖P‖ ^ 2 + ‖Q‖ ^ 2) := by
     calc ‖z‖ ^ 2 * ‖a * d - b * c‖ ^ 2 = (‖z‖ * ‖a * d - b * c‖) ^ 2 := by ring
       _ ≤ (‖a‖ * ‖Q‖ + ‖b‖ * ‖P‖) ^ 2 := pow_le_pow_left₀ (mul_nonneg hz hD) n2 2
       _ ≤ (‖a‖ ^ 2 + ‖b‖ ^ 2) * (‖P‖ ^ 2 + ‖Q‖ ^ 2) := by
-          nlinarith [sq_nonneg (‖a‖ * ‖P‖ - ‖b‖ * ‖Q‖)]
-  nlinarith [s1, s2]
+          linarith [sq_nonneg (‖a‖ * ‖P‖ - ‖b‖ * ‖Q‖)]
+  linarith [s1, s2]
 
 theorem entries_pos {a b c d : ℂ} (hdet : a * d - b * c ≠ 0) :
     0 < ‖a‖ ^ 2 + ‖b‖ ^ 2 + ‖c‖ ^ 2 + ‖d‖ ^ 2 := by
@@ -215,5 +221,5 @@ theorem solution
       (((‖a * d - b * c‖ ^ 2 : ℝ) : ℂ) ^ ((σ : ℂ) + 1 / 2) * ((‖a + z * c‖ ^ 2 : ℝ) : ℂ) ^ (-(2 * (σ : ℂ) + 1)))
         * atom σ ((b + z * d) / (a + z * c))) := by
   intro atom
-  exact ⟨IntArchC.integrable_complexFactor a₀ b₀ m _habm (σ : ℂ) (by simpa using _hσ),
+  exact ⟨IntArchC.integrable_complexFactor a₀ b₀ m _habm (σ : ℂ) (_hσ),
     IntArchC.main a b c d _hdet a₀ b₀ m _habm σ _hσ⟩

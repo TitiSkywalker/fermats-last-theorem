@@ -1,9 +1,14 @@
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.TensorProduct.Finite
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_EllipticCurve_TateModule
-import Theorems.Thm_LinearMap_charpoly_eq_X_sub_one_sq_of_sub_one_mul_self_eq_zero
-import P2M.Util
+module
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Definitions.Def_EllipticCurve_TateModule
+public import Theorems.Thm_LinearMap_charpoly_eq_X_sub_one_sq_of_sub_one_mul_self_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_isUnipotentOnInertiaAt_of_tateModule_quotient
 
 set_option autoImplicit false

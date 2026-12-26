@@ -1,7 +1,12 @@
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwistedUnipotentTerm_integral_indicator_integralAway_walkShell_mul_log_modulus_trace_eq_unram
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
@@ -1007,7 +1012,7 @@ theorem integrableOn_and_setIntegral_of_masses
       ae_lt_top' (measurable_A K L v n hSm).aemeasurable hlin_ne
     have h2 : ∀ᵐ x ∂(ν.restrict S), x ∈ S := ae_restrict_mem hSm
     filter_upwards [h1, h2] with x hx1 hx2
-    simp only [hf, hg]
+    simp only [hf]
     rw [log_modulus_eq K v, log_valued_trace_eq K L v w hunr n hS hx2 hx1.ne, mul_comm]
 
   have hAint : Integrable (fun x => (A K L v n S x).toReal) (ν.restrict S) :=

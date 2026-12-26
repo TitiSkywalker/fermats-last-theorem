@@ -1,6 +1,12 @@
-import Definitions.Def_CohCarrier_Inst
-import P2M.Util
-import P2M.Sol.S_CohCarrier_diamondL_mul_and_diamondL_one_and_diamondL_eq_one_of_mem
+module
+public import Definitions.Def_CohCarrier_Inst
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_diamondL_mul_and_diamondL_one_and_diamondL_eq_one_of_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

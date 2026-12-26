@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_FunctionFieldWeilPairingDivisorial
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_DivisorialWeilPairingData_pair_eq_pair_of_coe_eq_nsmul
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_FunctionFieldWeilPairingDivisorial
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_DivisorialWeilPairingData_pair_eq_pair_of_coe_eq_nsmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 theorem AlgebraicCurve.DivisorialWeilPairingData.pair_eq_pair_of_coe_eq_nsmul {K F : Type*} [Field K] [Field F] [Algebra K F]

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_exists_ne_zero_forall_smul_eq_smul_of_algHom
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_exists_ne_zero_forall_smul_eq_smul_of_algHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_isNilpotent_of_mem_adjoin_of_forall_eigenvector_apply_eq_zero
 
 set_option autoImplicit false
@@ -58,7 +63,7 @@ theorem main' (t : ι → Module.End K V) (B : Subalgebra K (Module.End K V)) [I
   rw [Ideal.mem_bot] at hbm
   refine ⟨m, ?_⟩
   have := congrArg (Subtype.val : ↥B → Module.End K V) hbm
-  simpa using this
+  exact this
 
 theorem main (t : ι → Module.End K V) (ht : ∀ i j, Commute (t i) (t j))
     (a : Module.End K V) (ha : a ∈ Algebra.adjoin K (Set.range t))

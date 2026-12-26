@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_exists_fundamentalCycles_of_spanningTree
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_exists_fundamentalCycles_of_spanningTree
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem exists_fundamentalCycles_of_spanningTree {V E : Type*} [Fintype V] [Fintype E]
     [DecidableEq V] [DecidableEq E] (hd tl : E → V) (T : Finset E)

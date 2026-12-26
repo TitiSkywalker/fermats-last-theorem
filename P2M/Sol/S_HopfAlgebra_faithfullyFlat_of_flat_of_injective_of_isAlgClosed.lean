@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq
-import Theorems.Thm_PrimeSpectrum_eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal
-import Theorems.Thm_HopfAlgebra_antipode_antipode
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq
+public import Theorems.Thm_PrimeSpectrum_eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal
+public import Theorems.Thm_HopfAlgebra_antipode_antipode
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_faithfullyFlat_of_flat_of_injective_of_isAlgClosed
 
 set_option autoImplicit false
@@ -28,7 +33,7 @@ theorem algHom_eq_of_ker_eq {A : Type*} [CommRing A] [Algebra k A] (z z' : A →
     (h : RingHom.ker z = RingHom.ker z') : z = z' := by
   apply AlgHom.ext
   intro x
-  have hx : x - algebraMap k A (z x) ∈ RingHom.ker z := by simp [RingHom.mem_ker]
+  have hx : x - algebraMap k A (z x) ∈ RingHom.ker z := by simp
   rw [h, RingHom.mem_ker, map_sub, AlgHom.commutes] at hx
   exact (sub_eq_zero.mp hx).symm
 
@@ -65,7 +70,7 @@ theorem mem_range_comap_iff_exists_lift [IsAlgClosed k] (K : Type v) [CommRing K
     intro x hx
     have hPx : (algebraMap K H x) ∈ P.asIdeal := by
       have := congrArg (fun Q : PrimeSpectrum K => x ∈ Q.asIdeal) hP
-      simp only [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap, eq_iff_iff] at this
+      simp only [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap] at this
       exact this.mpr hx
     rw [RingHom.mem_ker]
     show y₀ (Ideal.Quotient.mk M (algebraMap K H x)) = 0
@@ -73,7 +78,7 @@ theorem mem_range_comap_iff_exists_lift [IsAlgClosed k] (K : Type v) [CommRing K
   · rintro ⟨y, rfl⟩
     refine ⟨⟨RingHom.ker y.toRingHom, RingHom.ker_isPrime _⟩, ?_⟩
     ext x
-    simp [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap, RingHom.mem_ker]
+    simp [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap]
 
 theorem faithfullyFlat_of_range_eq_univ (K : Type v) [CommRing K] (H : Type w) [CommRing H] [Algebra K H]
     [Module.Flat K H] (h : Set.range (PrimeSpectrum.comap (algebraMap K H)) = Set.univ) :
@@ -129,7 +134,7 @@ theorem comp_antipode_mul_self (x : K →ₐ[k] A) :
     intro t
     induction t using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [Algebra.TensorProduct.lift_tmul, LinearMap.rTensor_tmul, antipodeAlgHom_apply]
+    | tmul a b => simp [LinearMap.rTensor_tmul, antipodeAlgHom_apply]
     | add y z hy hz => rw [map_add, hy, hz, map_add, map_add, map_add]
   rw [h, HopfAlgebra.mul_antipode_rTensor_comul_apply, AlgHom.commutes]
 
@@ -144,7 +149,7 @@ theorem mul_comp_antipode_self (x : K →ₐ[k] A) :
     intro t
     induction t using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [Algebra.TensorProduct.lift_tmul, LinearMap.lTensor_tmul, antipodeAlgHom_apply]
+    | tmul a b => simp [Algebra.TensorProduct.lift_tmul, antipodeAlgHom_apply]
     | add y z hy hz => rw [map_add, hy, hz, map_add, map_add, map_add]
   rw [h, HopfAlgebra.mul_antipode_lTensor_comul_apply, AlgHom.commutes]
 
@@ -153,7 +158,7 @@ def pt (z : K →ₐ[k] k) : PrimeSpectrum K := ⟨RingHom.ker z.toRingHom, Ring
 theorem comap_pt (β : K →ₐ[k] K) (z : K →ₐ[k] k) :
     PrimeSpectrum.comap β.toRingHom (pt z) = pt (z.comp β) := by
   ext x
-  simp [pt, PrimeSpectrum.comap_asIdeal, Ideal.mem_comap, RingHom.mem_ker]
+  simp [pt, PrimeSpectrum.comap_asIdeal, RingHom.mem_ker]
 
 end Points
 

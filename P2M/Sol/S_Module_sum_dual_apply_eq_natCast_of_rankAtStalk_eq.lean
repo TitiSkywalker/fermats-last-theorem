@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsBaseChange_exists_dual_comp_eq_algebraMap_and_sum_smul_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsBaseChange_exists_dual_comp_eq_algebraMap_and_sum_smul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_sum_dual_apply_eq_natCast_of_rankAtStalk_eq
 
 set_option autoImplicit false
@@ -19,7 +24,7 @@ variable {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M] [Module A M]
 def combo : (Fin n → A) →ₗ[A] M := ∑ i, (LinearMap.proj i).smulRight (x i)
 
 theorem combo_apply (c : Fin n → A) : combo x c = ∑ i, c i • x i := by
-  simp [combo, LinearMap.sum_apply, LinearMap.smulRight_apply]
+  simp [combo, LinearMap.smulRight_apply]
 
 theorem combo_pi (hxφ : ∀ m : M, ∑ i, φ i m • x i = m) (m : M) : combo x (LinearMap.pi φ m) = m := by
   rw [combo_apply]
@@ -36,7 +41,7 @@ theorem sum_dual_apply_eq_finrank [Module.Free A M] [Module.Finite A M]
     ∑ i, φ i (x i) = (Module.finrank A M : A) := by
   have hid : (LinearMap.id : M →ₗ[A] M) = ∑ i, (φ i).smulRight (x i) := by
     ext m
-    simp only [LinearMap.id_apply, LinearMap.coe_sum, Finset.sum_apply, LinearMap.smulRight_apply]
+    simp only [LinearMap.id_apply, LinearMap.coe_sum, Finset.sum_apply]
     exact (hxφ m).symm
   have h := LinearMap.trace_id A M
   rw [hid, map_sum] at h

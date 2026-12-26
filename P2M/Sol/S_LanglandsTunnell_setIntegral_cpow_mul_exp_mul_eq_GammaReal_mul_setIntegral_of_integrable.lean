@@ -1,9 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Prod
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_setIntegral_cpow_mul_exp_mul_eq_GammaReal_mul_setIntegral_of_integrable
 
 set_option autoImplicit false
@@ -16,7 +18,7 @@ theorem integral_cpow_mul_exp_neg_mul_sq {w : ℂ} (hw : -1 < w.re) {b : ℝ} (h
     ∫ a in Ioi (0 : ℝ), ((a : ℝ) : ℂ) ^ w * (Real.exp (-(b * a ^ 2)) : ℂ) =
       (1 / 2 : ℂ) * ((1 / (b : ℂ)) ^ ((w + 1) / 2) * Complex.Gamma ((w + 1) / 2)) := by
   have hre : 0 < ((w + 1) / 2).re := by
-    have : ((w + 1) / 2).re = (w.re + 1) / 2 := by simp [Complex.div_re, Complex.add_re]
+    have : ((w + 1) / 2).re = (w.re + 1) / 2 := by simp [Complex.div_re]
     rw [this]; linarith
   rw [← Complex.integral_cpow_mul_exp_neg_mul_Ioi hre hb,
     ← MeasureTheory.integral_comp_rpow_Ioi_of_pos

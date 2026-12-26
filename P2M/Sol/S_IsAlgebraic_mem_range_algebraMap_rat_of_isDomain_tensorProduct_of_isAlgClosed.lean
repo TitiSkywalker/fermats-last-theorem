@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsAlgebraic_mem_range_algebraMap_rat_of_isDomain_tensorProduct_of_isAlgClosed
 
 set_option autoImplicit false
@@ -63,8 +69,8 @@ theorem solution
     simpa using this
   let Φ : K ⊗[ℚ] C →ₗ[ℚ] K := (TensorProduct.rid ℚ K).toLinearMap ∘ₗ LinearMap.lTensor K g
   have h1 : Φ (x ⊗ₜ[ℚ] (1 : C)) = x := by
-    simp [Φ, LinearMap.lTensor_tmul, hg1]
+    simp [Φ, hg1]
   have h2 : Φ ((1 : K) ⊗ₜ[ℚ] r) = algebraMap ℚ K (g r) := by
-    simp [Φ, LinearMap.lTensor_tmul, Algebra.algebraMap_eq_smul_one]
+    simp [Φ, LinearMap.lTensor_tmul]
   refine ⟨g r, ?_⟩
   rw [← h2, ← hxr, h1]

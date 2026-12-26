@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_isImmersion_of_forall_isAffineOpen_preimage_of_forall_surjective_app
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ theorem isClosedImmersion_morphismRestrict_of_surjective {X Y : Scheme.{u}} (f :
   rw [HasAffineProperty.iff_of_isAffine (P := @IsClosedImmersion)]
   refine ⟨hfU, ?_⟩
   rw [morphismRestrict_appTop]
-  have e : U.ι ''ᵁ ⊤ = U := by simp [Scheme.Hom.image_top_eq_opensRange]
+  have e : U.ι ''ᵁ ⊤ = U := by simp
   have h1 : Function.Surjective (f.app (U.ι ''ᵁ ⊤)) := surjective_app_of_eq f U _ e hs
   have h2 : Function.Surjective
       (X.presheaf.map (eqToHom (image_morphismRestrict_preimage f U ⊤)).op) :=
@@ -45,7 +51,7 @@ theorem isImmersion_of_affine_charts {Y P : Scheme.{u}} (φ : Y ⟶ P) {J : Type
     have hy : y ∈ (⨆ j, φ ⁻¹ᵁ W j : Y.Opens) := by rw [hcov]; trivial
     simp only [TopologicalSpace.Opens.mem_iSup] at hy
     obtain ⟨j, hj⟩ := hy
-    simp only [TopologicalSpace.Opens.coe_iSup, Set.mem_iUnion, SetLike.mem_coe]
+    simp only [TopologicalSpace.Opens.coe_iSup, Set.mem_iUnion]
     exact ⟨j, hj⟩
   exact IsZariskiLocalAtTarget.of_range_subset_iSup (P := @IsImmersion) W hrange
     (fun j => by

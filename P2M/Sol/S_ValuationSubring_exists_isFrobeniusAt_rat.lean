@@ -1,12 +1,17 @@
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-import P2M.Util
+module
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_isFrobeniusAt_rat
 
 theorem solution (ℓ : ℕ) (hℓ : ℓ.Prime) : ∃ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime ℓ ∧ ∃ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, A.IsFrobeniusAt σ ℓ := by
   classical
   let O : Subalgebra ℤ (AlgebraicClosure ℚ) := integralClosure ℤ (AlgebraicClosure ℚ)
 
-  have hℓZ : Prime (ℓ : ℤ) := Int.prime_iff_natAbs_prime.mpr (by simpa using hℓ)
+  have hℓZ : Prime (ℓ : ℤ) := Int.prime_iff_natAbs_prime.mpr (hℓ)
   haveI hPmax : (Ideal.span {(ℓ : ℤ)}).IsMaximal :=
     PrincipalIdealRing.isMaximal_of_irreducible hℓZ.irreducible
 
@@ -18,7 +23,7 @@ theorem solution (ℓ : ℕ) (hℓ : ℓ.Prime) : ∃ A : ValuationSubring (Alge
   have hℓ𝔔 : (ℓ : O) ∈ 𝔔 := by
     have h : (ℓ : ℤ) ∈ Ideal.comap (algebraMap ℤ O) 𝔔 := by
       rw [h𝔔]; exact Ideal.mem_span_singleton_self _
-    simpa [Ideal.mem_comap] using h
+    simpa using h
 
   obtain ⟨A, -, h𝔔A⟩ :=
     Ideal.image_subset_nonunits_valuationSubring (A := O.toSubring) 𝔔 h𝔔max.ne_top

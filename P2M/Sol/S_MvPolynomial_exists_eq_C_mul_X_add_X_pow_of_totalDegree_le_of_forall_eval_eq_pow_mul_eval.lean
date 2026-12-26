@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_exists_eq_C_mul_X_add_X_pow_of_totalDegree_le_of_forall_eval_eq_pow_mul_eval
 
 set_option autoImplicit false
@@ -112,11 +118,11 @@ theorem main (g n : ℕ) (hn : 2 ≤ n) (α β : ℕ) (hαβ : α + β = n ^ 2) 
   have hQσ : Q.totalDegree ≤ g := by
     refine (totalDegree_bind₁_le σ (fun i => ?_) P).trans hP
     fin_cases i
-    · simp only [σ, Fin.zero_eta, Matrix.cons_val_zero]
+    · simp only [Fin.zero_eta, Matrix.cons_val_zero]
       refine (totalDegree_mul _ _).trans ?_
       rw [totalDegree_C, zero_add]
       refine (totalDegree_add _ _).trans (max_le ?_ ?_) <;> exact (totalDegree_X _).le
-    · simp only [σ, Fin.mk_one, Matrix.cons_val_one, Matrix.head_cons]
+    · simp only [Fin.mk_one, Matrix.cons_val_one, Matrix.head_cons]
       refine (totalDegree_mul _ _).trans ?_
       rw [totalDegree_C, zero_add]
       refine (totalDegree_sub _ _).trans (max_le ?_ ?_) <;> exact (totalDegree_X _).le

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_addSubgroup_discreteTopology_units_log_valuation_sum_eq_neg_sum_log_absNorm_mul
 
 set_option autoImplicit false
@@ -120,7 +126,7 @@ theorem isOpen_isolator : IsOpen (isolator K T) := by
         isOpen_lt (continuous_abs.comp ((continuous_apply i).comp continuous_fst)) continuous_const
     convert h using 1
     ext γ
-    simp only [Set.mem_iInter, Set.mem_setOf_eq]
+    simp only [Set.mem_iInter]
     exact Iff.rfl
 
 theorem zero_mem_isolator : (0 : (Fin (Fintype.card (InfinitePlace K)) → ℝ) × (Fin T.card → ℤ)) ∈
@@ -169,7 +175,7 @@ theorem discreteTopology_Λ : DiscreteTopology (Λ K T) := by
   constructor
   · rintro h
     rw [Subtype.ext_iff] at h
-    simp only [AddSubgroup.coe_zero] at h
+    simp only at h
     rw [h]; exact zero_mem_isolator K T
   · intro h
     exact Subtype.ext (Λ_inter_isolator K T γ hγ h)
@@ -188,7 +194,7 @@ theorem finprod_finitePlace_units {u : Kˣ} (hu : IsTUnit K T u) :
   simp only [← finprod_comp_equiv FinitePlace.equivHeightOneSpectrum.symm,
     FinitePlace.equivHeightOneSpectrum_symm_apply, norm_embedding_units]
   refine finprod_eq_prod_of_mulSupport_subset _ fun v hv => ?_
-  simp only [Function.mem_mulSupport, Finset.mem_coe] at hv ⊢
+  simp only [Function.mem_mulSupport] at hv ⊢
   by_contra hvT
   exact hv (by rw [hu v hvT, toAdd_one, zpow_zero])
 
@@ -219,7 +225,7 @@ theorem sum_Log_fst_eq {u : Kˣ} (hu : IsTUnit K T u) :
   have h := sum_archLog_add_sum_eq_zero K T hu
 
   have h1 : ∑ i, (Log K T u).1 i = ∑ w : InfinitePlace K, (w.mult : ℝ) * Real.log (w (u : K)) := by
-    simp only [Log, archLog]
+    simp only [Log]
     exact (eI K).symm.sum_comp (fun w : InfinitePlace K => (w.mult : ℝ) * Real.log (w (u : K)))
   have h2 : ∑ j, -Real.log (Ideal.absNorm (T.equivFin.symm j).1.asIdeal : ℝ) * ((Log K T u).2 j : ℝ) =
       -∑ v ∈ T, ((Multiplicative.toAdd (v.valuationOfNeZero u) : ℤ) : ℝ) *

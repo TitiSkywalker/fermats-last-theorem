@@ -1,53 +1,52 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_ringHom_centralizer_injective_forall_exists_toPowerSeries_eq_comp_of_comp_eq_act_pow
-import Theorems.Thm_QuaternionAlgebra_exists_eq_units_map_mul_and_forall_conj_eq_of_forall_exists_zpow_smul_conj_eq_of_awayUnits
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_IsFormalCoordinates_eq_of_forall_apply_nilEval_eq
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_end_forall_nilEval_eq_mapPt_and_mul_eq_of_isIsogenyPair
-import Theorems.Thm_Subring_mem_centralizer_of_mul_eq_of_mul_eq_of_forall_mul_eq_mul
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_apply_nilEval_natCast_eq_mapPt_act_of_isFormalModuleVia
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_eq_of_natCast_pow_mul_eq_of_hasHeight
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_comp_act_eq_comp_of_isTranslateBy
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_comp_act_eq_comp_act_of_corr_of_isIsogenyPair
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isFormalModuleVia_mapPt_of_isIsogenyPair_of_isUnit
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isAdmissible_isIsomorphic_eta_eq_of_isODHom_comp_eq_id
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_comp_nthSeries_eq_comp_comp_of_forall_nilEval_of_comp_act_comp_eq_of_constantCoeff_eq_zero
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_comp_comp_eq_comp_of_forall_nilEval_mapPt_of_comp_act_eq_comp_act
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_nthSeries_comp_eq_comp_nthSeries_of_forall_nilEval
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_frobSeries_comp_map_eq_map_comp_frobSeries_of_forall_eq_pow
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_isTranslate_of_rho_eq_comp_of_comp_nthSeries_eq_of_frob_comm
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_G_isActBy_of_isTranslate_of_hasKernelOfDegree
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isODHom_comp_eq_act_pow_of_isIsogenyOfHeight_of_field
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_hasKernelOfDegree_pow_two_mul_of_mul_eq_natCast_of_isSpecial_of_hasHeight
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_subst_injective_of_hasKernelOfDegree
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_Hom_eq_of_comp_act_pow_eq_of_hasKernelOfDegree
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isODHom_comp_eq_act_pow_and_ringHom_centralizer_injective_of_isIsogenyOfHeight_of_isMaximal
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_germ_dual_and_transport_and_hasKernelOfDegree_of_isIsogenyPair
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_germ_dual_rescaled_and_transport_and_hasKernelOfDegree_of_isIsogenyPair_of_isUnit
-import Theorems.Thm_CerednikDrinfeld_isUnit_natCast_of_not_dvd_of_card_quotient
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_IsIsogenyPair_comp
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_G_isActBy_of_forall_isLocalizationAway_of_span_eq_top
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_GPoint_leg_eq_and_eq_map_pt_of_map_eq_mk
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_cover_connected_isFormalModuleVia_pair
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_le_one_rigidifiedToG_leg_eq_frobTwist_neg_of_forall_isIdempotentElem
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_GPoint_eq_of_eq_map_of_leg_eq_frobTwist
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_isTranslate_of_isRigTransport_of_comp_act_eq_comp_of_germ
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isPullbackVia_of_isPullbackVia
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_levelIff
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_isTranslateBy_of_isPullbackVia_of_isPullbackVia
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_add_eq_add_two_mul_and_add_add_eq_add_add_of_isRigTransport_of_comp_act_eq_comp_of_germ
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_map
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_isTranslate_of_isRigTransport_mapPt_of_comp_act_eq_comp_act_of_germ_of_isUnit
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isIsogenyPair_comp_eq_of_isPullbackVia_of_isPullbackVia
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_corr_of_isPullbackVia_of_isPullbackVia
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_add_eq_add_two_mul_and_add_add_eq_add_add_of_isRigTransport_mapPt_of_comp_act_eq_comp_act_of_germ_of_isUnit
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_comp_act_eq_comp_act_of_corr_of_isIsogenyPair_explicit
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_ringHom_centralizer_injective_forall_exists_toPowerSeries_eq_comp_of_comp_eq_act_pow
+public import Theorems.Thm_QuaternionAlgebra_exists_eq_units_map_mul_and_forall_conj_eq_of_forall_exists_zpow_smul_conj_eq_of_awayUnits
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_IsFormalCoordinates_eq_of_forall_apply_nilEval_eq
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_end_forall_nilEval_eq_mapPt_and_mul_eq_of_isIsogenyPair
+public import Theorems.Thm_Subring_mem_centralizer_of_mul_eq_of_mul_eq_of_forall_mul_eq_mul
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_apply_nilEval_natCast_eq_mapPt_act_of_isFormalModuleVia
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_eq_of_natCast_pow_mul_eq_of_hasHeight
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_comp_act_eq_comp_of_isTranslateBy
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_comp_act_eq_comp_act_of_corr_of_isIsogenyPair
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isFormalModuleVia_mapPt_of_isIsogenyPair_of_isUnit
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isAdmissible_isIsomorphic_eta_eq_of_isODHom_comp_eq_id
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_comp_nthSeries_eq_comp_comp_of_forall_nilEval_of_comp_act_comp_eq_of_constantCoeff_eq_zero
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_comp_comp_eq_comp_of_forall_nilEval_mapPt_of_comp_act_eq_comp_act
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_nthSeries_comp_eq_comp_nthSeries_of_forall_nilEval
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_frobSeries_comp_map_eq_map_comp_frobSeries_of_forall_eq_pow
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_isTranslate_of_rho_eq_comp_of_comp_nthSeries_eq_of_frob_comm
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_G_isActBy_of_isTranslate_of_hasKernelOfDegree
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isODHom_comp_eq_act_pow_of_isIsogenyOfHeight_of_field
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_hasKernelOfDegree_pow_two_mul_of_mul_eq_natCast_of_isSpecial_of_hasHeight
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_Hom_eq_of_comp_act_pow_eq_of_hasKernelOfDegree
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isODHom_comp_eq_act_pow_and_ringHom_centralizer_injective_of_isIsogenyOfHeight_of_isMaximal
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_germ_dual_and_transport_and_hasKernelOfDegree_of_isIsogenyPair
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_germ_dual_rescaled_and_transport_and_hasKernelOfDegree_of_isIsogenyPair_of_isUnit
+public import Theorems.Thm_CerednikDrinfeld_isUnit_natCast_of_not_dvd_of_card_quotient
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_IsIsogenyPair_comp
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_G_isActBy_of_forall_isLocalizationAway_of_span_eq_top
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_GPoint_leg_eq_and_eq_map_pt_of_map_eq_mk
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_cover_connected_isFormalModuleVia_pair
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_le_one_rigidifiedToG_leg_eq_frobTwist_neg_of_forall_isIdempotentElem
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_GPoint_eq_of_eq_map_of_leg_eq_frobTwist
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_isTranslate_of_isRigTransport_of_comp_act_eq_comp_of_germ
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_isTranslateBy_of_isPullbackVia_of_isPullbackVia
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_add_eq_add_two_mul_and_add_add_eq_add_add_of_isRigTransport_of_comp_act_eq_comp_of_germ
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_isTranslate_of_isRigTransport_mapPt_of_comp_act_eq_comp_act_of_germ_of_isUnit
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isIsogenyPair_comp_eq_of_isPullbackVia_of_isPullbackVia
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_corr_of_isPullbackVia_of_isPullbackVia
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_add_eq_add_two_mul_and_add_add_eq_add_add_of_isRigTransport_mapPt_of_comp_act_eq_comp_act_of_germ_of_isUnit
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_comp_act_eq_comp_act_of_corr_of_isIsogenyPair_explicit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_forall_isActBy_rigidifiedToG_star_of_isTranslateBy_of_isLevelIsogeny_of_isAtkinLehnerQuotient_of_endIsoFull
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup instTopologicallyFGOfFiniteType MvFormalGroup.CartierModule.instAddCommGroup MvFormalGroup.CartierModule.instNeg MvFormalGroup.CartierModule.instAdd MvFormalGroup.CartierModule.instZero MvFormalGroup.WittLaw.instTendstoCofiniteProdMk MvFormalGroup.CartierModule.instModuleWittVector AlgebraicGeometry.SquareZero.isLocalRing' AlgebraicGeometry.SquareZero.isLocalRing AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed
 attribute [-instance] SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory
@@ -436,7 +435,7 @@ theorem XIEQUIV.glueΓ
     simp only [Units.val_mul, mul_inv_rev, Units.coe_map, Units.coe_map_inv, RingHom.toMonoidHom_eq_coe,
       MonoidHom.coe_coe, Algebra.algebraMap_eq_smul_one]
     simp only [smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, Units.inv_mul, Units.mul_inv,
-      one_smul, mul_assoc]
+      one_smul]
   intro B _ _ _ ψ hB hconn E ρ ρ' γ htr
 
   obtain ⟨εγ, kγ, hεγ, hEXε⟩ := hJΓ γ
@@ -488,7 +487,7 @@ theorem XIEQUIV.glueΓ
     obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
     interval_cases j
     · simp [frobTwist, residueMap]
-    · simp only [frobTwist, residueMap, Ideal.quotientMap_mk, RingHom.coe_coe, AlgHom.comp_apply, AlgHom.coe_coe,
+    · simp only [frobTwist, residueMap, Ideal.quotientMap_mk, AlgHom.comp_apply, AlgHom.coe_coe,
         Nat.cast_one, pow_one]
       rw [← map_pow (Ideal.Quotient.mk (pIdeal r C)), Ideal.Quotient.mk_eq_mk_iff_sub_mem]
       have hz := hFr ((Fr ^ (-1 : ℤ)) y)
@@ -974,7 +973,7 @@ theorem XIEQUIV.glueW
     simp only [Units.val_mul, mul_inv_rev, Units.coe_map, Units.coe_map_inv, RingHom.toMonoidHom_eq_coe,
       MonoidHom.coe_coe, Algebra.algebraMap_eq_smul_one]
     simp only [smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, Units.inv_mul, Units.mul_inv,
-      one_smul, mul_assoc]
+      one_smul]
   intro B _ _ _ ψ hB hconn hrbarB E Ef q hq q' hq' hAL ρ ρf hpkg
 
   obtain ⟨gw, hJΓw, εw, k_w, hεw, hEXεw'⟩ := hJOINTw E_X hEXinj
@@ -1012,7 +1011,7 @@ theorem XIEQUIV.glueW
       frobTwist Onr Fr a₂ (frobTwist Onr Fr b₂ χ) = frobTwist Onr Fr (b₂ + a₂) χ := by
     intro a₂ b₂ C _ _ χ
     ext y
-    simp only [frobTwist, AlgHom.comp_apply, AlgHom.coe_coe, zpow_add]
+    simp only [frobTwist, AlgHom.coe_coe, zpow_add]
     rfl
 
   have hπC : ∀ (C : Type) [CommRing C] [Algebra 𝒪 C], Ideal.span {algebraMap 𝒪 C π} = pIdeal r C := by
@@ -1032,7 +1031,7 @@ theorem XIEQUIV.glueW
     interval_cases j
     · simp [frobTwist, residueMap]
     · simp only [frobTwist, residueMap, Ideal.quotientMap_mk, RingHom.coe_coe, AlgHom.comp_apply, AlgHom.coe_coe,
-        Nat.cast_one, pow_one]
+        pow_one]
       rw [← map_pow (Ideal.Quotient.mk (pIdeal r C)), Ideal.Quotient.mk_eq_mk_iff_sub_mem]
       have hz := hFr ((Fr ^ (-1 : ℤ)) y)
       have hFy : Fr ((Fr ^ (-1 : ℤ)) y) = y := by
@@ -1598,7 +1597,7 @@ theorem XIEQUIV.glueS
     simp only [Units.val_mul, mul_inv_rev, Units.coe_map, Units.coe_map_inv, RingHom.toMonoidHom_eq_coe,
       MonoidHom.coe_coe, Algebra.algebraMap_eq_smul_one]
     simp only [smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, Units.inv_mul, Units.mul_inv,
-      one_smul, mul_assoc]
+      one_smul]
   intro n₁ hn₁ hS₁ ℓ s sf hs C₀ A₀s as has as' has' ks bs hbs bs' habs hLIs hBSs hBSslev hJOINTs B _ _ _ ψ hB hconn hℓB u E' q hq q' hq' hLI ρ ρ' hpkg
 
   obtain ⟨gs, hJΓs, εs, k_s, hεs, hEXεs'⟩ := hJOINTs E_X hEXinj
@@ -1640,7 +1639,7 @@ theorem XIEQUIV.glueS
       frobTwist Onr Fr a₂ (frobTwist Onr Fr b₂ χ) = frobTwist Onr Fr (b₂ + a₂) χ := by
     intro a₂ b₂ C _ _ χ
     ext y
-    simp only [frobTwist, AlgHom.comp_apply, AlgHom.coe_coe, zpow_add]
+    simp only [frobTwist, AlgHom.coe_coe, zpow_add]
     rfl
 
   have hπC : ∀ (C : Type) [CommRing C] [Algebra 𝒪 C], Ideal.span {algebraMap 𝒪 C π} = pIdeal r C := by
@@ -1659,7 +1658,7 @@ theorem XIEQUIV.glueS
     obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
     interval_cases j
     · simp [frobTwist, residueMap]
-    · simp only [frobTwist, residueMap, Ideal.quotientMap_mk, RingHom.coe_coe, AlgHom.comp_apply,
+    · simp only [frobTwist, residueMap, Ideal.quotientMap_mk, AlgHom.comp_apply,
         Nat.cast_one, pow_one]
       rw [← map_pow (Ideal.Quotient.mk (pIdeal r C)), Ideal.Quotient.mk_eq_mk_iff_sub_mem]
       have hz := hFr ((Fr ^ (-1 : ℤ)) y)

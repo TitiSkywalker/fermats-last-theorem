@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_TateCurve_TorsionParametrization
-import Theorems.Thm_TateCurve_tateTorsionPoint_decomp
-import Theorems.Thm_TateCurve_tateTorsionPoint_snd_eq_nsmul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_TorsionParametrization
+public import Theorems.Thm_TateCurve_tateTorsionPoint_decomp
+public import Theorems.Thm_TateCurve_tateTorsionPoint_snd_eq_nsmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_tateTorsionEquiv_add
 
 open scoped NNReal WeierstrassCurve.Affine
@@ -117,9 +122,9 @@ theorem solution
     rw [hP₂_def]; exact nsmul_tateTorsionPoint hq0 hq1 hp hp5 hζ ht 0 1
 
   have hfst : ((a + b).1 : ℕ) = ((a.1 : ℕ) + (b.1 : ℕ)) % p := by
-    simp [Prod.fst_add, Fin.val_add]
+    simp [Fin.val_add]
   have hsnd : ((a + b).2 : ℕ) = ((a.2 : ℕ) + (b.2 : ℕ)) % p := by
-    simp [Prod.snd_add, Fin.val_add]
+    simp [Fin.val_add]
   rw [hfst, hsnd, nsmul_mod_of_nsmul_eq_zero hpP₁, nsmul_mod_of_nsmul_eq_zero hpP₂,
       add_nsmul, add_nsmul]
   abel

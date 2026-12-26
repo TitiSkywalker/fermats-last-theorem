@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_algHom_spec_map_comp_eq_of_isOpenImmersion_lift_of_isLocalHom
 
 set_option autoImplicit false
@@ -90,7 +96,7 @@ theorem solution
     rw [Spec.map_comp, hφ₀, ← hjvsnd, ← Category.assoc, hg, hstsnd]
   have hlin' : ∀ r : Rh, φ₀.hom (algebraMap Rh B r) = algebraMap Rh T r := fun r => by
     have := congrArg (fun h : CommRingCat.of Rh ⟶ CommRingCat.of T => h.hom r) hlin
-    simpa using this
+    exact this
   let φ : B →ₐ[Rh] T := { φ₀.hom with commutes' := hlin' }
   refine ⟨φ, ?_⟩
   have e : CommRingCat.ofHom (φ : B →+* T) = φ₀ := rfl

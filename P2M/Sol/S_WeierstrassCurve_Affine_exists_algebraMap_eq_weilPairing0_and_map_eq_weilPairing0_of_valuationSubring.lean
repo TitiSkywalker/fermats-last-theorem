@@ -1,16 +1,16 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_WeilPairingFun
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
-import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
-import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_Affine_weilPairing0_add_left
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain
-import Theorems.Thm_WeierstrassCurve_Affine_valuation_transEquiv_le
-import Theorems.Thm_WeierstrassCurve_Affine_valuation_weilNum
-import Theorems.Thm_WeierstrassCurve_Affine_weilNum_ne_zero
-import Theorems.Thm_WeierstrassCurve_Affine_exists_transEquiv_weilFun_eq
-import Theorems.Thm_WeierstrassCurve_Affine_exists_smul_basis_eq_algebraMap_mul_weilNum_of_valuationSubring
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_WeilPairingFun
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
+public import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
+public import Theorems.Thm_WeierstrassCurve_Affine_weilPairing0_add_left
+public import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain
+public import Theorems.Thm_WeierstrassCurve_Affine_exists_smul_basis_eq_algebraMap_mul_weilNum_of_valuationSubring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_exists_algebraMap_eq_weilPairing0_and_map_eq_weilPairing0_of_valuationSubring
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -75,7 +75,7 @@ theorem evalAt_weilNum_eq_zero_iff {n : ℕ} (hn : (n : K) ≠ 0) {T : (W⁄K).P
     CoordinateRing.evalAt W K (Point.nonsingular_xc_yc hP).left (weilNum W K n T) = 0 ↔ (n : ℤ) • P = T := by
   rw [evalAt_eq_zero_iff W P hP, valuation_weilNum W hn hT P hP]
   by_cases h : (n : ℤ) • P = T
-  · simp only [h, if_true, iff_true]
+  · simp only [h, if_true]
     rw [← exp_zero, exp_lt_exp]; norm_num
   · simp only [h, if_false, lt_self_iff_false]
 

@@ -1,7 +1,13 @@
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import P2M.Util
-import P2M.Sol.S_MeasureTheory_analyticOnNhd_integral_mul_abs_cpow_sub_two_of_forall_integrable
+module
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import P2M.Util
+public import P2M.Sol.S_MeasureTheory_analyticOnNhd_integral_mul_abs_cpow_sub_two_of_forall_integrable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

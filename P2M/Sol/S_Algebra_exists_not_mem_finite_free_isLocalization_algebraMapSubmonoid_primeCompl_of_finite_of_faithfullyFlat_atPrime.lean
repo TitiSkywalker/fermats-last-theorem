@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Theorems.Thm_Algebra_exists_finset_forall_exists_subalgebra_isPushout_of_span_eq_top
-import Theorems.Thm_Subalgebra_exists_algHom_localizationAway_forall_apply_eq_coe_of_fg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Theorems.Thm_Algebra_exists_finset_forall_exists_subalgebra_isPushout_of_span_eq_top
+public import Theorems.Thm_Subalgebra_exists_algHom_localizationAway_forall_apply_eq_coe_of_fg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_not_mem_finite_free_isLocalization_algebraMapSubmonoid_primeCompl_of_finite_of_faithfullyFlat_atPrime
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ theorem isLocalization_of_isPushout
     (Algebra.isLocalization_iff_isPushout (N.map (algebraMap S Sr)) Sp).mpr h.symm
   have hsub : Algebra.algebraMapSubmonoid C (N.map (algebraMap S Sr)) = Algebra.algebraMapSubmonoid C N := by
     ext x
-    simp only [Algebra.algebraMapSubmonoid, Submonoid.mem_map]
+    simp only [Algebra.algebraMapSubmonoid]
     constructor
     · rintro ⟨y, ⟨z, hz, rfl⟩, rfl⟩
       exact ⟨z, hz, IsScalarTower.algebraMap_apply S Sr C z⟩

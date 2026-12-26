@@ -1,13 +1,18 @@
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_ChordalProximity
-import Definitions.Def_ModularCurve_FinitePlaceLift
-import Theorems.Thm_AlgebraicCurve_prox_eq_neg_log_iSup_sub_of_chart
-import Theorems.Thm_AlgebraicCurve_prox_eq_zero_of_far_of_chart
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_modularPolynomialFamily
-import Theorems.Thm_ModularCurve_exists_constantReduction_chartData_of_isEmbBasis
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Definitions.Def_AlgebraicCurve_ChordalProximity
+public import Definitions.Def_ModularCurve_FinitePlaceLift
+public import Theorems.Thm_AlgebraicCurve_prox_eq_neg_log_iSup_sub_of_chart
+public import Theorems.Thm_AlgebraicCurve_prox_eq_zero_of_far_of_chart
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_modularPolynomialFamily
+public import Theorems.Thm_ModularCurve_exists_constantReduction_chartData_of_isEmbBasis
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_jensen_good_at
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField
 attribute [-instance] AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.Gamma0Pair.isElliptic WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
@@ -491,7 +496,7 @@ theorem ord_prod {K E : Type*} [Field K] [Field E] [Algebra K E] (v : Place K E)
     v.ord (∏ i ∈ s, g i) = ∑ i ∈ s, v.ord (g i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [Place.ord_one]
+  | empty => simp
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.sum_insert ha,
       v.ord_mul (hg a (Finset.mem_insert_self a s))
@@ -515,7 +520,7 @@ theorem evalAt_prod_of_mem {K E : Type*} [Field K] [Field E] [Algebra K E] (v : 
     v.evalAt (∏ i ∈ s, g i) = ∏ i ∈ s, v.evalAt (g i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [v.evalAt_one]
+  | empty => simp
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.prod_insert ha,
       v.evalAt_mul_of_mem hv (hg a (Finset.mem_insert_self a s))
@@ -696,7 +701,7 @@ theorem valuation_regVal_eq_prod [HasPrincipalDivisors L F] (R : ConstantReducti
   have hxcoe : (xi : F) = (Pint : F)⁻¹ := by
     have h1 : (Pint : F) * (xi : F) = 1 := by
       have := congrArg (fun z : R.integers => (z : F)) hPx
-      simpa using this
+      exact this
     exact eq_inv_of_mul_eq_one_right h1
   have hresx : R.residue xi = (R.residue Pint)⁻¹ := by
     have h1 : R.residue Pint * R.residue xi = 1 := by rw [← map_mul, hPx, map_one]
@@ -1115,7 +1120,7 @@ theorem ord_eq_neg_of_chart [HasPrincipalDivisors L F] (R : ConstantReduction A 
   have hDT : D.support ⊆ T := by
     intro P hP; simp only [hT, Finset.mem_union, Finset.mem_singleton]; exact Or.inl (Or.inl hP)
   have hET : E'.support ⊆ T := by
-    intro P hP; simp only [hT, Finset.mem_union, Finset.mem_singleton]; exact Or.inl (Or.inr hP)
+    intro P hP; simp only [hT, Finset.mem_union]; exact Or.inl (Or.inr hP)
   have hzT : z ∈ T := by simp [hT]
   have h1 := R.mapDomain_placeMap ⟨x, hx⟩ hres D hD Q
   rw [sum_fibre_eq_of_support_subset R D T hDT Q] at h1
@@ -1182,7 +1187,7 @@ theorem trivSection_mem [HasPrincipalDivisors L F] (R : ConstantReduction A F Fb
     have hpow : ∀ n : ℕ, z.ord ((xi⁻¹) ^ n) = (n : ℤ) * E' z := by
       intro n
       induction n with
-      | zero => simp [Place.ord_one]
+      | zero => simp
       | succ n ih =>
         rw [pow_succ, z.ord_mul (pow_ne_zero n (inv_ne_zero hxi0)) (inv_ne_zero hxi0), ih, z.ord_inv,
           ord_eq_neg_of_chart R xi hxi hres E' Q hlowi hbpf z hz]
@@ -1218,7 +1223,7 @@ theorem prox_smul_left (ν : AbsoluteValue K ℝ) {r : ℕ} (c : K) (hc : c ≠ 
   have h2 : (⨆ p : Fin r × Fin r, ν ((c • x) p.1 * y p.2 - (c • x) p.2 * y p.1))
       = ν c * ⨆ p : Fin r × Fin r, ν (x p.1 * y p.2 - x p.2 * y p.1) := by
     have : ∀ p : Fin r × Fin r, (c • x) p.1 * y p.2 - (c • x) p.2 * y p.1 = c * (x p.1 * y p.2 - x p.2 * y p.1) := by
-      intro p; simp only [Pi.smul_apply, smul_eq_mul]; ring
+      intro p; simp only [Pi.smul_apply]; ring
     simp_rw [this, map_mul]
     rcases isEmpty_or_nonempty (Fin r × Fin r) with h | h
     · simp
@@ -1522,8 +1527,7 @@ theorem prox_diff_fibre [HasPrincipalDivisors K F] (R : ConstantReduction A F Fb
     have h1 : X₀ ī' * X ī = 1 := by linear_combination -h0
     have : ν (X₀ ī' * X ī) < 1 := by
       rw [map_mul]
-      calc ν (X₀ ī') * ν (X ī) ≤ 1 * ν (X ī) := by
-            exact mul_le_mul_of_nonneg_right (hX₀le ī') (ν.nonneg _)
+      calc ν (X₀ ī') * ν (X ī) ≤ 1 * ν (X ī) := mul_le_mul_of_nonneg_right (hX₀le ī') (ν.nonneg _)
         _ = ν (X ī) := one_mul _
         _ < 1 := hlt
     rw [h1, map_one] at this
@@ -1911,7 +1915,7 @@ theorem log_iSup_pivot_row {L₀ : Type*} [Field L₀] (ν : AbsoluteValue L₀ 
     have := le_ciSup (f := fun i => ν (X i)) (Set.finite_range _).bddAbove ī
     rwa [hXī, map_one] at this
   have : (⨆ i, ν (xc i)) = ν a * ⨆ i, ν (X i) := by
-    rw [hxc]; simp only [Pi.smul_apply, smul_eq_mul]; exact iSup_mul_abv ν a X
+    rw [hxc]; simp only [Pi.smul_apply]; exact iSup_mul_abv ν a X
   rw [this, hsupX, mul_one]
 
 end P2MJensenE

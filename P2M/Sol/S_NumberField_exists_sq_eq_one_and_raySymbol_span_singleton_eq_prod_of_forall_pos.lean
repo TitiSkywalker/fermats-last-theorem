@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_NarrowRayClassGroup
-import Theorems.Thm_NumberField_exists_ne_zero_and_sub_one_mem_and_lt_zero_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NarrowRayClassGroup
+public import Theorems.Thm_NumberField_exists_ne_zero_and_sub_one_mem_and_lt_zero_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_sq_eq_one_and_raySymbol_span_singleton_eq_prod_of_forall_pos
 
 open NumberField IsDedekindDomain Deep.NTSupply

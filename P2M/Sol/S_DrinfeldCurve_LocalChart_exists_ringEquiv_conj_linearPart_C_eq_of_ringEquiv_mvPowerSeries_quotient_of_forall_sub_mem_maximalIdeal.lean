@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_IsLocalRing_ringHom_comp_eq_of_forall_sub_mem_maximalIdeal_of_apply_eq_of_maximalIdeal_eq_span
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Theorems.Thm_IsLocalRing_ringHom_comp_eq_of_forall_sub_mem_maximalIdeal_of_apply_eq_of_maximalIdeal_eq_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_exists_ringEquiv_conj_linearPart_C_eq_of_ringEquiv_mvPowerSeries_quotient_of_forall_sub_mem_maximalIdeal
 
 set_option autoImplicit false
@@ -144,10 +149,10 @@ theorem solution
 
   have hW : (θ₀ : R →+* R).comp κ = κ :=
     IsLocalRing.ringHom_comp_eq_of_forall_sub_mem_maximalIdeal_of_apply_eq_of_maximalIdeal_eq_span
-      W ϖ hϖ R κ (θ₀ : R →+* R) (fun r => by simpa using hres r) (by simpa [hκ] using hfix)
+      W ϖ hϖ R κ (θ₀ : R →+* R) (fun r => hres r) (by simpa [hκ] using hfix)
   have hWlin : ∀ w : W, θ₀ (κ w) = κ w := fun w => by
     have := RingHom.congr_fun hW w
-    simpa using this
+    exact this
 
   let θ : S ≃+* S := (e.symm.trans θ₀).trans e
   have hθ : ∀ s : S, θ s = e (θ₀ (e.symm s)) := fun s => rfl
@@ -204,11 +209,11 @@ theorem solution
     · have := key x₀ (g 0 0) (g 1 0) hlin₀
       simpa [hθ, hex₀, M, Fin.sum_univ_two] using this
     · have := key x₁ (g 0 1) (g 1 1) hlin₁
-      simpa [hθ, hex₁, M, Fin.sum_univ_two] using this
+      simpa [hθ, hex₁, M] using this
   ·
     rw [← hκm, ← Ideal.Quotient.eq_zero_iff_mem]
     rw [← Ideal.Quotient.eq_zero_iff_mem] at hc
-    simpa [map_sub, map_pow, hquot] using hc
+    simpa [map_sub, hquot] using hc
   ·
     intro ii jj
     simp [M]

@@ -1,8 +1,11 @@
-import Definitions.Def_GaloisRep_Adic
-import Theorems.Thm_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_self_of_wild
-import Mathlib.RingTheory.Filtration
-import Mathlib.FieldTheory.Normal.Closure
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Adic
+public import Theorems.Thm_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_self_of_wild
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_exists_pow_prime_pow_eq_one_of_wild
 
 set_option autoImplicit false

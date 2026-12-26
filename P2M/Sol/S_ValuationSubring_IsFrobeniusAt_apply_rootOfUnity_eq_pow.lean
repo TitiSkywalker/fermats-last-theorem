@@ -1,7 +1,13 @@
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_WeierstrassCurve_ReductionMap
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_IsFrobeniusAt_apply_rootOfUnity_eq_pow
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point ValuationSubring
@@ -16,7 +22,7 @@ theorem solution
 
   have hint : IsIntegral A ζ := by
     refine ⟨Polynomial.X ^ p - 1, ?_, ?_⟩
-    · simpa using Polynomial.monic_X_pow_sub_C (1 : A) hp.ne_zero
+    · exact Polynomial.monic_X_pow_sub_C (1 : A) hp.ne_zero
     · simp [hζ]
   obtain ⟨z, hz⟩ := IsIntegrallyClosed.isIntegral_iff.mp hint
   have hζA : ζ ∈ A := by rw [← hz]; exact z.2

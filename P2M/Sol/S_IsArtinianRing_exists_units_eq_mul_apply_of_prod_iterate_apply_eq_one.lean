@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsArtinianRing_exists_units_eq_mul_apply_of_prod_iterate_apply_eq_one
 
 set_option autoImplicit false
@@ -328,7 +334,7 @@ theorem exists_supported_π_Φ_ne_zero (c : E) (hc : IsUnit c) (I₀ : ι E) :
     push Not at h
     have hsum : ∑ q : Fin m, a q • ((ρ ^ (q : ℕ)).toMonoidHom : F → F) = 0 := by
       funext y
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply,
+      simp only [Finset.sum_apply, smul_eq_mul, Pi.zero_apply,
         RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, RingHom.coe_pow]
       exact h y
     have h0 := (Fintype.linearIndependent_iff.1 hli) a hsum ⟨0, Nat.div_pos
@@ -367,7 +373,7 @@ theorem exists_supported_π_Φ_ne_zero (c : E) (hc : IsUnit c) (I₀ : ι E) :
     · intro q _ q' _ h
       exact Fin.ext (Nat.eq_of_mul_eq_mul_left hr0 h)
     · intro i hi
-      simp only [Finset.coe_filter, Finset.mem_range, Set.mem_setOf_eq] at hi
+      simp only [Finset.coe_filter, Finset.mem_range] at hi
       obtain ⟨hik, q, rfl⟩ := hi
       refine ⟨⟨q, ?_⟩, by simp, rfl⟩
       exact Nat.lt_of_mul_lt_mul_left hik

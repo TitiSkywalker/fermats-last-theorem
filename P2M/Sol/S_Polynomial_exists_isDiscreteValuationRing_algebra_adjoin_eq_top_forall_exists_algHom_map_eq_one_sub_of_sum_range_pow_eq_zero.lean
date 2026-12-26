@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsRegularLocalRing_adjoinRoot_of_monic_of_coeff_mem_maximalIdeal_of_coeff_zero_not_mem_sq
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsRegularLocalRing_adjoinRoot_of_monic_of_coeff_mem_maximalIdeal_of_coeff_zero_not_mem_sq
+public import Theorems.Thm_IsRegularLocalRing_isDomain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_isDiscreteValuationRing_algebra_adjoin_eq_top_forall_exists_algHom_map_eq_one_sub_of_sum_range_pow_eq_zero
 
 set_option autoImplicit false
@@ -21,7 +26,7 @@ lemma cycShift_eq (q : ℕ) : cycShift S q = (cyclotomic q S).comp (X + 1) := by
 
 lemma cycShift_monic (q : ℕ) : (cycShift S q).Monic := by
   rw [cycShift_eq]
-  simpa using (cyclotomic.monic q S).comp_X_add_C 1
+  exact (cyclotomic.monic q S).comp_X_add_C 1
 
 lemma natDegree_X_add_one' {R : Type} [CommRing R] [Nontrivial R] : (X + 1 : R[X]).natDegree = 1 := by
   rw [← C_1, natDegree_X_add_C]
@@ -50,7 +55,7 @@ lemma cycShift_coeff_mem (q : ℕ) [Fact q.Prime] [Nontrivial S] [NoZeroDivisors
 lemma cycShift_aeval {T : Type} [CommRing T] [Algebra S T] (q : ℕ) [Fact q.Prime] (ζ : T) :
     aeval (ζ - 1) (cycShift S q) = ∑ i ∈ Finset.range q, ζ ^ i := by
   rw [cycShift_eq, aeval_def, eval₂_comp, ← aeval_def, ← aeval_def]
-  simp [cyclotomic_prime, aeval_def, eval₂_eq_eval_map]
+  simp [cyclotomic_prime, aeval_def]
 
 end cyclo
 
@@ -67,7 +72,7 @@ theorem nonempty_ringEquiv_adjoinRoot_quotient_span_root (h : S[X]) :
   have hχsurj : Function.Surjective χ := by
     intro y
     obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective y
-    exact ⟨AdjoinRoot.of h s, by simp [χ, AdjoinRoot.lift_of]⟩
+    exact ⟨AdjoinRoot.of h s, by simp [χ]⟩
   have hof0 : AdjoinRoot.of h (h.coeff 0) ∈ Ideal.span {AdjoinRoot.root h} := by
     have hh : AdjoinRoot.mk h (X * h.divX + C (h.coeff 0)) = 0 := by rw [X_mul_divX_add]; exact AdjoinRoot.mk_self
     rw [map_add, map_mul, AdjoinRoot.mk_X, AdjoinRoot.mk_C] at hh
@@ -87,7 +92,7 @@ theorem nonempty_ringEquiv_adjoinRoot_quotient_span_root (h : S[X]) :
       refine Ideal.add_mem _ (Ideal.mul_mem_right _ _ (Ideal.subset_span rfl)) ?_
       exact Ideal.mul_mem_right _ _ hof0
     · rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker]
-      simp [χ, AdjoinRoot.lift_root]
+      simp [χ]
   rw [← hker]
   exact ⟨RingHom.quotientKerEquivOfSurjective hχsurj⟩
 

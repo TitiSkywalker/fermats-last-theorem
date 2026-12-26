@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_PDivisibleGroup_Tower
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_PDivisibleGroup_Tower
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_ker_eq_torsionIdeal_of_baseChange_addMonoidAlgebra_of_surjective
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ section GroupAlgebra
 variable (A : Type) [CommRing A] {Λ Λ' : Type} [AddCommGroup Λ] [AddCommGroup Λ']
 
 theorem algebraMap_eq_single (a : A) : algebraMap A (AddMonoidAlgebra A Λ') a = single 0 a := by
-  simp [AddMonoidAlgebra.coe_algebraMap]
+  simp
 
 theorem nsmulAlgHom_single (y : Λ') (a : A) :
     ∀ n : ℕ, nsmulAlgHom A (AddMonoidAlgebra A Λ') n (single y a) = single (n • y) a
@@ -163,7 +169,7 @@ theorem augIdeal_baseChange :
     let P : A ⊗[R] C →ₗ[R] A ⊗[R] C :=
       LinearMap.lTensor A (LinearMap.id - Algebra.linearMap R C ∘ₗ Coalgebra.counit)
     have hP : ∀ (x : A) (y : C), P (x ⊗ₜ[R] y) = x ⊗ₜ[R] (y - algebraMap R C (Coalgebra.counit (R := R) y)) := by
-      intro x y; simp [P, LinearMap.lTensor_tmul, TensorProduct.tmul_sub]
+      intro x y; simp [P, TensorProduct.tmul_sub]
     have hPmem : ∀ w, P w ∈ (augIdeal R C).map (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := C)) := by
       intro w
       induction w using TensorProduct.induction_on with

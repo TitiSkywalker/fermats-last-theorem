@@ -1,7 +1,12 @@
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Mathlib.Algebra.Module.LocalizedModule.Basic
-import Theorems.Thm_IharaLemma_isLocalizedModule_toCorner
-import P2M.Util
+module
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Mathlib.Algebra.Module.LocalizedModule.Basic
+public import Theorems.Thm_IharaLemma_isLocalizedModule_toCorner
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaLemma_IdempotentSplitting_isLocalizedModule_toCorner_maximalIdeal
 
 open IharaLemma

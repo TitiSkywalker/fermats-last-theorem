@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_sumRamificationInertia_of_fundamentalIdentity
+module
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_sumRamificationInertia_of_fundamentalIdentity
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open AlgebraicCurve
 
 theorem AlgebraicCurve.sumRamificationInertia_of_fundamentalIdentity

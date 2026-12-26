@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_DirichletCharacter_DirichletIdeleChar
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsCompact
+public import Definitions.Def_DirichletCharacter_DirichletIdeleChar
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_dirichletIdeleChar_mul_modulus_det_gen
 attribute [-instance] instCountableOfNumberField_definitions
 

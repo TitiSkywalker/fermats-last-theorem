@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_ne_zero_and_ne_zero
 
 set_option autoImplicit false
@@ -49,7 +55,7 @@ theorem not_isMaximalOrder_of_ideal_mul_self_eq_zero (J : Submodule ℚ ℍ[ℚ,
       have key : (x₁ + ratSMul 2⁻¹ u) * (y₁ + ratSMul 2⁻¹ v) =
           x₁ * y₁ + ratSMul 2⁻¹ (x₁ * v + u * y₁) := by
         simp only [ratSMul_apply, mul_add, add_mul, smul_mul_assoc, mul_smul_comm, huv, smul_zero,
-          add_zero, smul_add]
+          smul_add]
         abel
       rw [key]
       exact Submodule.add_mem _ (Submodule.mem_sup_left (hΛ.mul_mem hx₁ hy₁))

@@ -1,9 +1,13 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_StandardAnnulus
-import Theorems.Thm_AlgebraicCurve_Annulus_exists_eq_mul_prod_param_sub_zpow
-import Theorems.Thm_AlgebraicCurve_Annulus_residue_evalAt_eq_of_forall_isUnit_evalAt
-import Mathlib.Algebra.Polynomial.Roots
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_StandardAnnulus
+public import Theorems.Thm_AlgebraicCurve_Annulus_exists_eq_mul_prod_param_sub_zpow
+public import Theorems.Thm_AlgebraicCurve_Annulus_residue_evalAt_eq_of_forall_isUnit_evalAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Annulus_exists_ringHom_ratFunc_of_valuation_lt_of_exists_lt
 
 set_option autoImplicit false
@@ -992,7 +996,7 @@ theorem solution
       have hinvV : (f : F)⁻¹ ∈ V := by
         have h1 : ((u⁻¹ : Vˣ) : V) * f = 1 := by rw [← hu]; exact u.inv_mul
         have h2 : (((u⁻¹ : Vˣ) : V) : F) * (f : F) = 1 := by
-          have := congrArg (fun x : V => (x : F)) h1; simpa using this
+          have := congrArg (fun x : V => (x : F)) h1; exact this
         have h3 : (((u⁻¹ : Vˣ) : V) : F) = (f : F)⁻¹ := eq_inv_of_mul_eq_one_left h2
         rw [← h3]; exact ((u⁻¹ : Vˣ) : V).2
       obtain ⟨t', ht'⟩ := (hV _).mp hinvV

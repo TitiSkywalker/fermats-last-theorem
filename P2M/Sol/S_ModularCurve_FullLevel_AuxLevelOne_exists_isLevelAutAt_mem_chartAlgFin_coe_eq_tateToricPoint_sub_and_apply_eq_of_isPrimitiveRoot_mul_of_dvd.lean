@@ -1,61 +1,47 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
-import Definitions.Def_ModularCurve_WeierstrassH1Pow
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_groupLaws_levelTransport_isChordTangent_isOriginIdentity_isSectionTransport
-import Theorems.Thm_ModularCurve_IsGamma1Point_variableChange
-import Theorems.Thm_ModularCurve_IsGamma0PowAt_variableChange
-import Theorems.Thm_ModularCurve_kernelVariableChangeDeg_dvd_inLineMulPoly_variableChange
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_levelModuliPackageAbs_isIntegral_adjoin_of_isSectionTransport_of_isNoetherianRing_rigidDataH1Pow
-import Theorems.Thm_ModularCurve_LevelRelabelling_exists_isModuliRelabelling_rigidDataH1Pow
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_pt_forall_isLevelAutAt_map_eq_act_of_exists_ringHom_rigidDataH1Pow_of_tate_pinGamma1
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_range_classify_eq_chartAlgFin_of_jOf_eq_jqNModC_of_exists_ringHom_rigidDataH1Pow
-import Theorems.Thm_IsPrimitiveRoot_exists_ringHom_zeta_eq_of_isCyclotomicExtension
-import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_IsDrinfeldBasis_nsmul_eq_one_and_nsmul_eq_one
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_equation_iff_exists_isSectionThrough_and_eq_iff_of_isSectionThrough
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_isSectionThrough_zsmulSection_of_eval_prePsi_eq_zero
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_variableChange_act_mapRing_eq_relabel_of_isLevelAutAt_of_level_fst_rigidDataH1Pow
-import Theorems.Thm_ModularCurve_RigidWeierstrassData_exists_eq_act_of_mk_eq_mk
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_isSectionThrough_mul_of_eval_prePsi_eq_zero_of_nsmul_eq_one
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isUnit_sub_of_isSectionThrough_zsmulSection_of_eval_prePsi_eq_zero
-import Theorems.Thm_ModularCurve_LevelRelabelling_relabel_smul_variableChange
-import Theorems.Thm_ModularCurve_LevelRelabelling_relabel_tateBase_cuspData_eq_cuspData_zsmul_add_zsmul
-import Theorems.Thm_WeierstrassProjModel_exists_isPointsEval_apply_eq_some_of_eq_comp_zChartInclusion
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_zChartIota_comp_projMap_eq_specMap_comp_zChartIota
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isSectionThrough_act_of_isSectionTransport
-import Theorems.Thm_WeierstrassProjModel_exists_isVariableChangeHom_isIso_projMap
-import Theorems.Thm_ModularCurve_eq_variableChange_tateToricPoint_pow_add_of_toPoint_add_toPoint_eq_some
-import Theorems.Thm_ModularCurve_eq_variableChange_tateToricPoint_pow_two_mul_of_two_smul_toPoint_eq_some
-import Theorems.Thm_ModularCurve_exists_powerSeries_map_residue_ne_zero_ofPowerSeries_eq_tateToricPoint_sub_tateToricPoint_sq
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_isSectionThrough_relabel_coe_eq_cuspData_of_dvd_rigidDataH1Pow
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Theorems.Thm_WeierstrassProjModel_isOriginChartSection_kwZeroSect_kwYChartEval
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ringHom_originChartRing_ext
-import Theorems.Thm_ModularCurve_eq_variableChange_tateToricPoint_pow_two_mul_of_two_smul_toPoint_eq_some_self
-import Theorems.Thm_ModularCurve_eq_variableChange_nonToricPoint_pow_of_toPoint_add_toPoint_nonToricPoint_one_eq_some
-import Theorems.Thm_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
+public import Definitions.Def_ModularCurve_WeierstrassH1Pow
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_groupLaws_levelTransport_isChordTangent_isOriginIdentity_isSectionTransport
+public import Theorems.Thm_ModularCurve_IsGamma1Point_variableChange
+public import Theorems.Thm_ModularCurve_IsGamma0PowAt_variableChange
+public import Theorems.Thm_ModularCurve_kernelVariableChangeDeg_dvd_inLineMulPoly_variableChange
+public import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_levelModuliPackageAbs_isIntegral_adjoin_of_isSectionTransport_of_isNoetherianRing_rigidDataH1Pow
+public import Theorems.Thm_ModularCurve_LevelRelabelling_exists_isModuliRelabelling_rigidDataH1Pow
+public import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_pt_forall_isLevelAutAt_map_eq_act_of_exists_ringHom_rigidDataH1Pow_of_tate_pinGamma1
+public import Theorems.Thm_ModularCurve_FullLevel_Diamond_range_classify_eq_chartAlgFin_of_jOf_eq_jqNModC_of_exists_ringHom_rigidDataH1Pow
+public import Theorems.Thm_IsPrimitiveRoot_exists_ringHom_zeta_eq_of_isCyclotomicExtension
+public import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_isSectionThrough_mul_of_eval_prePsi_eq_zero_of_nsmul_eq_one
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isUnit_sub_of_isSectionThrough_zsmulSection_of_eval_prePsi_eq_zero
+public import Theorems.Thm_WeierstrassProjModel_exists_isPointsEval_apply_eq_some_of_eq_comp_zChartInclusion
+public import Theorems.Thm_ModularCurve_eq_variableChange_tateToricPoint_pow_add_of_toPoint_add_toPoint_eq_some
+public import Theorems.Thm_ModularCurve_eq_variableChange_tateToricPoint_pow_two_mul_of_two_smul_toPoint_eq_some
+public import Theorems.Thm_ModularCurve_exists_powerSeries_map_residue_ne_zero_ofPowerSeries_eq_tateToricPoint_sub_tateToricPoint_sq
+public import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_isSectionThrough_relabel_coe_eq_cuspData_of_dvd_rigidDataH1Pow
+public import Theorems.Thm_ModularCurve_eq_variableChange_tateToricPoint_pow_two_mul_of_two_smul_toPoint_eq_some_self
+public import Theorems.Thm_ModularCurve_eq_variableChange_nonToricPoint_pow_of_toPoint_add_toPoint_nonToricPoint_one_eq_some
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_exists_isLevelAutAt_mem_chartAlgFin_coe_eq_tateToricPoint_sub_and_apply_eq_of_isPrimitiveRoot_mul_of_dvd
 attribute [-instance] AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulNat AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instZero WeierstrassCurve.Generic.isElliptic_curve ModularCurve.LevelP.instCommRingUnivBase ModularCurve.LevelP.instAwayMvPolynomialFinOfNatNatIntPDeltaUnivBase ModularCurve.LevelP.instCommRingTorsionPointRing ModularCurve.LevelP.instCommRingPsiRoot ModularCurve.LevelP.instIsScalarTowerTwoPointRingBasisRing ModularCurve.LevelP.instAlgebraPsiRoot ModularCurve.LevelP.instIsScalarTowerPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraMvPolynomialFinOfNatNatIntUnivBase ModularCurve.LevelP.instAlgebraTwoPointRing ModularCurve.LevelP.instIsScalarTowerTorsionPointRingTwoPointRing ModularCurve.LevelP.instAwayTwoPointRingIndepDenomBasisRing ModularCurve.LevelP.instCommRingBasisRing ModularCurve.LevelP.instAlgebraTorsionPointRing ModularCurve.LevelP.instAlgebraPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraBasisRing ModularCurve.LevelP.instAlgebraTwoPointRingBasisRing ModularCurve.LevelP.instCommRingVCRing ModularCurve.LevelP.instCommRingBorelRing ModularCurve.LevelP.instAlgebraUnivBasisRingBorelPRing ModularCurve.LevelP.instAlgebraUnivBasisRingBorelRing ModularCurve.LevelP.instIsScalarTowerUnivBasisRingBorelQRingBorelPRing ModularCurve.LevelP.instIsScalarTowerUnivBasisRingVCPolyVCRing ModularCurve.LevelP.instAwayMvPolynomialFinOfNatNatUnivBasisRingXVCRing
 attribute [-instance] ModularCurve.LevelP.instIsScalarTowerUnivBasisRingBorelPRingBorelRing ModularCurve.LevelP.instAlgebraUnivBasisRingVCRing ModularCurve.LevelP.instAlgebraVCPolyVCRing ModularCurve.LevelP.instAlgebraBorelPRingBorelRing ModularCurve.LevelP.instAwayBorelPRingBorelDenomBorelRing ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois WeierstrassCurve.instIsCommFormalGroup AdicCompletion.instIsLocalRingMaximalIdeal MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing MvFormalGroup.End.instMonoid MvFormalGroup.End.instSemiring MvFormalGroup.End.instAddCommMonoid MvFormalGroup.Hom.instZero MvFormalGroup.Hom.instAdd MvFormalGroup.Hom.instAddCommMonoid MvFormalGroup.instIsCommAddMv
@@ -219,7 +205,7 @@ theorem isUnit_one_sub_of_pow_eq_one {A : Type} [CommRing A] [IsLocalRing A]
   have hsumU : IsUnit (∑ i ∈ Finset.range ℓ, u ^ i) := by
     rw [← IsLocalRing.residue_ne_zero_iff_isUnit]
     rw [map_sum]
-    simp only [map_pow, hres1, one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
+    simp only [map_pow, hres1, one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
     intro h0
     apply (IsLocalRing.mem_maximalIdeal _).mp _ hℓ
     exact (Ideal.Quotient.eq_zero_iff_mem).mp (by simp at h0 ⊢; exact h0)
@@ -773,8 +759,8 @@ theorem read
       ((ModularCurve.LevelPData.mk ER.xP ER.yP EP.xP EP.yP).variableChange (D₀⁻¹.map (algebraMap ↥K (LaurentSeries L)) * Cz)).yQ =
       WeierstrassCurve.Affine.Point.some _ _ n₂'' := by
     rw [WRTate.toPoint_of_nonsingular _ _ _ n₂''']
-    exact WRTate.some_congr (by have hx := ha₂; simp only [ModularCurve.LevelPData.variableChange_xP, ModularCurve.LevelPData.variableChange_xQ] at hx ⊢; exact hx.symm)
-      (by have hy := hb₂; simp only [ModularCurve.LevelPData.variableChange_xP, ModularCurve.LevelPData.variableChange_yP, ModularCurve.LevelPData.variableChange_xQ, ModularCurve.LevelPData.variableChange_yQ] at hy ⊢; exact hy.symm)
+    exact WRTate.some_congr (by have hx := ha₂; simp only [ModularCurve.LevelPData.variableChange_xQ] at hx ⊢; exact hx.symm)
+      (by have hy := hb₂; simp only [ModularCurve.LevelPData.variableChange_xP, ModularCurve.LevelPData.variableChange_xQ, ModularCurve.LevelPData.variableChange_yQ] at hy ⊢; exact hy.symm)
   rw [e1, e2]
   exact hpush.symm
 
@@ -825,7 +811,7 @@ theorem read
         WeierstrassCurve.Affine.Point.some _ _ m₁' := by
       rw [WRTate.toPoint_of_nonsingular _ _ _ n₁'']
       exact WRTate.some_congr (by have hx := hKPx; simp only [ModularCurve.LevelPData.variableChange_xP] at hx ⊢; exact hx.symm)
-        (by have hy := hKPy; simp only [ModularCurve.LevelPData.variableChange_xP, ModularCurve.LevelPData.variableChange_yP] at hy ⊢; exact hy.symm)
+        (by have hy := hKPy; simp only [ModularCurve.LevelPData.variableChange_yP] at hy ⊢; exact hy.symm)
     rw [e1, two_zsmul]
     exact hpush2.symm
 
@@ -983,7 +969,7 @@ theorem solution
       (RingHom.id P₀.B₀)).mp
       (GaussPOriginAux.originAt_of_isOriginChartSection x_B.level.2.2.curve _ χ0 hχ0 (RingHom.id P₀.B₀)
         (by rw [RingHom.id_apply]; exact hχ0x) (by rw [RingHom.id_apply]; exact hχ0z))
-    simpa [CommRingCat.ofHom_id] using h
+    simpa using h
   have hzr : (Quot.mk _ r : (rigidDataH1Pow A ℓ M' q hG1 hM0 hL0 𝒢 𝒯).Pt ↥K) = (rigidDataH1Pow A ℓ M' q hG1 hM0 hL0 𝒢 𝒯).toLevelModuliDatum.map (P₀.classify x₀) P₀.univ := by
     rw [hr, P₀.map_classify]
 
@@ -1001,8 +987,7 @@ theorem solution
   have ha₁ : (Px : LaurentSeries L) = ((⟨(ModularCurve.tateToricPoint L q (U ^ ℓ)).1, (ModularCurve.tateToricPoint L q (U ^ ℓ)).2, (ModularCurve.tateToricPoint L q (U ^ ℓ)).1, (ModularCurve.tateToricPoint L q (U ^ ℓ)).2⟩ : ModularCurve.LevelPData (LaurentSeries L)).variableChange Cv).xP := by
     rw [hPx]; simp only [ModularCurve.LevelPData.variableChange_xP, ModularCurve.cuspData_xP, hcP10]
   have hb₁ : (Py : LaurentSeries L) = ((⟨(ModularCurve.tateToricPoint L q (U ^ ℓ)).1, (ModularCurve.tateToricPoint L q (U ^ ℓ)).2, (ModularCurve.tateToricPoint L q (U ^ ℓ)).1, (ModularCurve.tateToricPoint L q (U ^ ℓ)).2⟩ : ModularCurve.LevelPData (LaurentSeries L)).variableChange Cv).yP := by
-    rw [hPy]; simp only [ModularCurve.LevelPData.variableChange_yP, ModularCurve.LevelPData.variableChange_xP,
-      ModularCurve.cuspData_xP, ModularCurve.cuspData_yP, hcP10]
+    rw [hPy]; simp only [ModularCurve.LevelPData.variableChange_yP, ModularCurve.cuspData_xP, ModularCurve.cuspData_yP, hcP10]
 
   have hlaw₁ : ∀ (Cy : WeierstrassCurve.VariableChange (LaurentSeries L)) (W₂ : WeierstrassCurve (LaurentSeries L))
       (_ : W₂.IsElliptic), W₂ = Cy • ModularCurve.tateBase L q →
@@ -1119,13 +1104,12 @@ theorem solution
     rw [hj₂def, Nat.pos_iff_ne_zero, Ne, ZMod.val_eq_zero]; exact hneg
   have hj₂q : j₂ < q := ZMod.val_lt _
   have hcP0j : ModularCurve.cuspPoint L q (U ^ ℓ) ![(0 : ZMod q), -(((γ 1 0 : ℤ) : ZMod q))] = (ModularCurve.nonToricPoint L q 1 j₂) := by
-    rw [ModularCurve.cuspPoint_of_ne_zero _ (by simpa using hneg)]
+    rw [ModularCurve.cuspPoint_of_ne_zero _ (hneg)]
     simp [hj₂def]
   have ha₂' : (a₂ : LaurentSeries L) = ((⟨(ModularCurve.nonToricPoint L q 1 j₂).1, (ModularCurve.nonToricPoint L q 1 j₂).2, (ModularCurve.nonToricPoint L q 1 j₂).1, (ModularCurve.nonToricPoint L q 1 j₂).2⟩ : ModularCurve.LevelPData (LaurentSeries L)).variableChange Cv).xP := by
     rw [ha₂]; simp only [ModularCurve.LevelPData.variableChange_xP, ModularCurve.cuspData_xP, hcP0j]
   have hb₂' : (b₂ : LaurentSeries L) = ((⟨(ModularCurve.nonToricPoint L q 1 j₂).1, (ModularCurve.nonToricPoint L q 1 j₂).2, (ModularCurve.nonToricPoint L q 1 j₂).1, (ModularCurve.nonToricPoint L q 1 j₂).2⟩ : ModularCurve.LevelPData (LaurentSeries L)).variableChange Cv).yP := by
-    rw [hb₂]; simp only [ModularCurve.LevelPData.variableChange_yP, ModularCurve.LevelPData.variableChange_xP,
-      ModularCurve.cuspData_xP, ModularCurve.cuspData_yP, hcP0j]
+    rw [hb₂]; simp only [ModularCurve.LevelPData.variableChange_yP, ModularCurve.cuspData_xP, ModularCurve.cuspData_yP, hcP0j]
   have hlaw₂ : ∀ (Cy : WeierstrassCurve.VariableChange (LaurentSeries L)) (W₂ : WeierstrassCurve (LaurentSeries L))
       (_ : W₂.IsElliptic), W₂ = Cy • ModularCurve.tateBase L q →
       ∀ (hP : W₂.toAffine.Nonsingular ((ModularCurve.LevelPData.mk (⟨(ModularCurve.tateToricPoint L q (U ^ q)).1, (ModularCurve.tateToricPoint L q (U ^ q)).2, (ModularCurve.tateToricPoint L q (U ^ q)).1, (ModularCurve.tateToricPoint L q (U ^ q)).2⟩ : ModularCurve.LevelPData (LaurentSeries L)).xP (⟨(ModularCurve.tateToricPoint L q (U ^ q)).1, (ModularCurve.tateToricPoint L q (U ^ q)).2, (ModularCurve.tateToricPoint L q (U ^ q)).1, (ModularCurve.tateToricPoint L q (U ^ q)).2⟩ : ModularCurve.LevelPData (LaurentSeries L)).yP (⟨(ModularCurve.nonToricPoint L q 1 j₂).1, (ModularCurve.nonToricPoint L q 1 j₂).2, (ModularCurve.nonToricPoint L q 1 j₂).1, (ModularCurve.nonToricPoint L q 1 j₂).2⟩ : ModularCurve.LevelPData (LaurentSeries L)).xP (⟨(ModularCurve.nonToricPoint L q 1 j₂).1, (ModularCurve.nonToricPoint L q 1 j₂).2, (ModularCurve.nonToricPoint L q 1 j₂).1, (ModularCurve.nonToricPoint L q 1 j₂).2⟩ : ModularCurve.LevelPData (LaurentSeries L)).yP).variableChange Cy).xP ((ModularCurve.LevelPData.mk (⟨(ModularCurve.tateToricPoint L q (U ^ q)).1, (ModularCurve.tateToricPoint L q (U ^ q)).2, (ModularCurve.tateToricPoint L q (U ^ q)).1, (ModularCurve.tateToricPoint L q (U ^ q)).2⟩ : ModularCurve.LevelPData (LaurentSeries L)).xP (⟨(ModularCurve.tateToricPoint L q (U ^ q)).1, (ModularCurve.tateToricPoint L q (U ^ q)).2, (ModularCurve.tateToricPoint L q (U ^ q)).1, (ModularCurve.tateToricPoint L q (U ^ q)).2⟩ : ModularCurve.LevelPData (LaurentSeries L)).yP (⟨(ModularCurve.nonToricPoint L q 1 j₂).1, (ModularCurve.nonToricPoint L q 1 j₂).2, (ModularCurve.nonToricPoint L q 1 j₂).1, (ModularCurve.nonToricPoint L q 1 j₂).2⟩ : ModularCurve.LevelPData (LaurentSeries L)).xP (⟨(ModularCurve.nonToricPoint L q 1 j₂).1, (ModularCurve.nonToricPoint L q 1 j₂).2, (ModularCurve.nonToricPoint L q 1 j₂).1, (ModularCurve.nonToricPoint L q 1 j₂).2⟩ : ModularCurve.LevelPData (LaurentSeries L)).yP).variableChange Cy).yP)

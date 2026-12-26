@@ -1,19 +1,22 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_DivisionPolynomialOmega
-import Definitions.Def_EllipticCurve_WeilPairingFun
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_y_mul_psi_cube
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
-import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
-import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_natDegree_norm_eq_finsum_count
-import Theorems.Thm_WeierstrassCurve_Affine_valuation_weilNum
-import Theorems.Thm_WeierstrassCurve_Affine_weilNum_ne_zero
-import Theorems.Thm_WeierstrassCurve_Affine_fibSet_finite
-import Theorems.Thm_WeierstrassCurve_Affine_ncard_fibSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_DivisionPolynomialOmega
+public import Definitions.Def_EllipticCurve_WeilPairingFun
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_y_mul_psi_cube
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
+public import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
+public import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
+public import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain
+public import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_natDegree_norm_eq_finsum_count
+public import Theorems.Thm_WeierstrassCurve_Affine_valuation_weilNum
+public import Theorems.Thm_WeierstrassCurve_Affine_weilNum_ne_zero
+public import Theorems.Thm_WeierstrassCurve_Affine_ncard_fibSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_exists_smul_basis_eq_algebraMap_mul_weilNum_of_valuationSubring
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -33,9 +36,9 @@ p2m_open "WeierstrassCurve~specialize~evalEval_φ"
 
 theorem specialize_map {R S : Type*} [CommRing R] [CommRing S] (W : WeierstrassCurve R) (f : R →+* S) :
     Universal.specialize (W.map f) = f.comp (Universal.specialize W) := by
-  refine MvPolynomial.ringHom_ext (fun z => by simp [Universal.specialize]) (fun i => ?_)
+  refine MvPolynomial.ringHom_ext (fun z => by simp) (fun i => ?_)
   fin_cases i <;>
-    simp [Universal.specialize, WeierstrassCurve.map, Fin.isValue]
+    simp [WeierstrassCurve.map, Fin.isValue]
 
 theorem map_ω {R S : Type*} [CommRing R] [CommRing S] (W : WeierstrassCurve R) (f : R →+* S) (n : ℤ) :
     (W.map f).ω n = (W.ω n).map (mapRingHom f) := by
@@ -281,7 +284,7 @@ theorem exists_integral_lift_of_zsmul_eq {Ω : Type*} [Field Ω] [IsAlgClosed Ω
   have hn0 : n ≠ 0 := by rintro rfl; exact hn.ne_zero (by simp)
   have hnz : (n : ℤ) ≠ 0 := by exact_mod_cast hn0
   have hnK : ((n : ℤ) : K) ≠ 0 := by
-    rw [Int.cast_natCast]; simpa using (hn.map ι).ne_zero
+    rw [Int.cast_natCast]; exact (hn.map ι).ne_zero
   have hnΩ : ((n : ℤ) : Ω) ≠ 0 := by
     rw [Int.cast_natCast]; simpa using (hn.map ψ).ne_zero
 
@@ -316,7 +319,7 @@ theorem exists_integral_lift_of_zsmul_eq {Ω : Type*} [Field Ω] [IsAlgClosed Ω
 
   have hΦK : ((W.map ι).Φ n).eval (ι ξ) = ι xT * ((W.map ι).ΨSq n).eval (ι ξ) := by
     have h1 := congrArg ι hξ
-    simp only [F, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_C, map_sub, map_mul, map_zero,
+    simp only [F, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_C, map_sub, map_zero,
       sub_eq_zero] at h1
     rw [WeierstrassCurve.map_Φ, WeierstrassCurve.map_ΨSq, Polynomial.eval_map, Polynomial.eval_map,
       Polynomial.eval₂_at_apply, Polynomial.eval₂_at_apply]
@@ -875,7 +878,7 @@ theorem main (W : WeierstrassCurve 𝒪) [W.IsElliptic] {n : ℕ} (hn : IsUnit (
   ·
     rw [natDegree_norm_weilNum _ hnK hTKn, natDegree_norm_weilNum _ hnΩ hTΩn]
     rcases hT with ⟨rfl, rfl⟩ | ⟨xT, yT, hK, hΩ, rfl, rfl⟩
-    · simp only [if_true]
+    · simp only
     · rw [if_neg (Point.some_ne_zero _), if_neg (Point.some_ne_zero _)]
   ·
     intro x' y' h' hn'

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_GaloisRep_FrobeniusPowerDense
-import Theorems.Thm_Representation_cayleyHamilton_of_frobeniusPowerDense
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_GaloisRep_FrobeniusPowerDense
+public import Theorems.Thm_Representation_cayleyHamilton_of_frobeniusPowerDense
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_cayleyHamilton_forall_of_frobeniusQuadratic_of_dense
 
 set_option autoImplicit false

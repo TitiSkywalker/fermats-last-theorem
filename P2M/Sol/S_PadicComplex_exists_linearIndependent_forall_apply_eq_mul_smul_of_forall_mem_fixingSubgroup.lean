@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_PadicComplex_GaloisAction
-import Theorems.Thm_IsGalois_exists_basis_baseChange_forall_apply_eq_self
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicComplex_GaloisAction
+public import Theorems.Thm_IsGalois_exists_basis_baseChange_forall_apply_eq_self
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicComplex_exists_linearIndependent_forall_apply_eq_mul_smul_of_forall_mem_fixingSubgroup
 
 set_option autoImplicit false
@@ -407,7 +412,7 @@ theorem solution
   have hcard : Fintype.card ι ≤ Module.finrank ℂ_[p] S := by
     let g : ι → S := fun i => ⟨f i, hmemC i⟩
     have hg : LinearIndependent ℂ_[p] g :=
-      LinearIndependent.of_comp S.subtype (by exact hf)
+      LinearIndependent.of_comp S.subtype (hf)
     exact hg.fintype_card_le_finrank
   obtain ⟨b, hbsub, hbspan, hbli⟩ := exists_linearIndependent ℂ_[p] (Set.range ψ)
   have hbfin : b.Finite := (Set.finite_range ψ).subset hbsub

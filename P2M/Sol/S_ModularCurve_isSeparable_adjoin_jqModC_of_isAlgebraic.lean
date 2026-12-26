@@ -1,13 +1,17 @@
-import Mathlib.Algebra.CharP.Algebra
-import Mathlib.Algebra.CharP.IntermediateField
-import Mathlib.FieldTheory.Perfect
-import Mathlib.FieldTheory.Relrank
-import Mathlib.FieldTheory.KummerPolynomial
-import Mathlib.RingTheory.PowerSeries.Expand
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import P2M.Util
+module
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.Algebra.CharP.IntermediateField
+public import Mathlib.FieldTheory.Perfect
+public import Mathlib.FieldTheory.Relrank
+public import Mathlib.RingTheory.PowerSeries.Expand
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isSeparable_adjoin_jqModC_of_isAlgebraic
 
 set_option autoImplicit false
@@ -122,7 +126,7 @@ theorem mem_adjoin_pair_pow (p : ℕ) [Fact p.Prime] [CharP K p] [PerfectField K
   have hconst : φ '' Set.range (algebraMap K (LaurentSeries K))
       = Set.range (algebraMap K (LaurentSeries K)) := by
     ext s
-    simp only [Set.mem_image, Set.mem_range]
+    simp only [Set.mem_range]
     constructor
     · rintro ⟨_, ⟨r, rfl⟩, rfl⟩
       exact ⟨r ^ p, by rw [map_pow]; rfl⟩
@@ -180,7 +184,7 @@ theorem mem_adjoin_pair_pow (p : ℕ) [Fact p.Prime] [CharP K p] [PerfectField K
     apply hjE'
     have hb' : ((b : LaurentSeries K)) ^ p = j ^ p := by
       have := congrArg (fun e : K⟮j ^ p⟯ => (e : LaurentSeries K)) hb
-      simpa using this
+      exact this
     have hbj : (b : LaurentSeries K) = j := frobenius_inj (LaurentSeries K) p hb'
     have hb2 : (b : LaurentSeries K) ∈ K⟮j ^ p⟯ := b.2
     rw [hbj] at hb2

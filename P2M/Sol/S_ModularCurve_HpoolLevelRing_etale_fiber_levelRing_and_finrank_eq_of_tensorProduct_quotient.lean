@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HpoolLevelRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HpoolLevelRing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_HpoolLevelRing_etale_fiber_levelRing_and_finrank_eq_of_tensorProduct_quotient
 
 set_option autoImplicit false
@@ -48,7 +54,7 @@ theorem KA.algHom_ext {φ ψ : KA k A →ₐ[k] C} (h : ∀ a, φ (KA.ι k A a) 
       exact h a
   ext x
   have := congrArg (fun χ => χ (KA.equiv k A x)) this
-  simpa using this
+  exact this
 
 end KA
 p2m_reactivate "P2MW.S_ModularCurve_HpoolLevelRing_etale_fiber_levelRing_and_finrank_eq_of_tensorProduct_quotient.FibreIdUni.KA"
@@ -217,5 +223,4 @@ theorem solution
     (Algebra.Etale k ((k ⊗[ℤ] Afin p) ⧸ Ideal.span {(1 : k) ⊗ₜ[ℤ] Polynomial.aeval u g}) →
         Algebra.Etale P.ResidueField (P.Fiber (levelRing p f u g))) ∧
     Module.finrank P.ResidueField (P.Fiber (levelRing p f u g)) =
-      Module.finrank k ((k ⊗[ℤ] Afin p) ⧸ Ideal.span {(1 : k) ⊗ₜ[ℤ] Polynomial.aeval u g}) := by
-  exact FibreIdUni.transfers' (Afin p) f P.ResidueField k u g
+      Module.finrank k ((k ⊗[ℤ] Afin p) ⧸ Ideal.span {(1 : k) ⊗ₜ[ℤ] Polynomial.aeval u g}) := FibreIdUni.transfers' (Afin p) f P.ResidueField k u g

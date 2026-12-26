@@ -1,11 +1,16 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import Theorems.Thm_ModularForm_mdifferentiable_heckeU
-import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
-import Theorems.Thm_ModularFormClass_qExpansion_heckeU_eq_heckeU
-import Theorems.Thm_ModularForm_heckeU_slash_eq_self_of_mem_Gamma0_div
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+public import Theorems.Thm_ModularForm_mdifferentiable_heckeU
+public import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
+public import Theorems.Thm_ModularFormClass_qExpansion_heckeU_eq_heckeU
+public import Theorems.Thm_ModularForm_heckeU_slash_eq_self_of_mem_Gamma0_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_coe_eq_heckeU_pow_and_qCoeff_sub_pow_mem_span
 
 set_option autoImplicit false
@@ -48,7 +53,7 @@ private lemma natCast_mem_nonunits (p : ℕ) [hp : Fact p.Prime] :
     have h1 : ((↑(u⁻¹ : (integralClosure ℤ ℂ)ˣ) : integralClosure ℤ ℂ) : ℂ) * (p : ℂ) = 1 := by
       have := congrArg (fun x : integralClosure ℤ ℂ => (x : ℂ)) (u.inv_mul)
       rw [hu] at this
-      simpa using this
+      exact this
     have hp0 : (p : ℂ) ≠ 0 := by exact_mod_cast hp.out.ne_zero
     exact (eq_inv_of_mul_eq_one_left h1)
   have hint : IsIntegral ℤ ((p : ℂ)⁻¹) := hinv ▸ (↑(u⁻¹ : (integralClosure ℤ ℂ)ˣ) : integralClosure ℤ ℂ).2

@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeRepresentatives
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeRepresentatives
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_isHeckeCosetSystem_heckeGen2_cosetSum_twoRowPointLocal
 
@@ -26,7 +32,7 @@ private theorem coe_twoRowPointLocal (k₁ k₂ : ℕ) :
          0, (ratPrimeUnit v : v.adicCompletion ℚ) ^ k₂, 0;
          0, 0, 1] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [twoRowPointLocal, embedMat2, Units.val_pow_eq_pow_val]
+  fin_cases i <;> fin_cases j <;> simp [twoRowPointLocal, embedMat2]
 
 private theorem twoRowPointLocal_mul_one_zero (a b : ℕ) :
     twoRowPointLocal v a b * twoRowPointLocal v 1 0 = twoRowPointLocal v (a + 1) b := by
@@ -105,8 +111,7 @@ private theorem cosetSum_heckeGen2Reps [Fintype α] (dig : α → v.adicCompleti
       twoRowPointLocal v (k₂ + m) (k₂ + 1) * (centralGen v * (heckeGen2 v)⁻¹) := by
     rw [← mul_assoc, twoRowPointLocal_mul_zero_one]
   simp only [cosetSum, heckeGen2Reps, Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, Fintype.card_unit,
-    Nat.cast_one, one_mul,
-    hA, hB, hC, Finset.sum_const, Finset.card_univ, Fintype.card_prod, nsmul_eq_mul, Nat.cast_mul]
+    Nat.cast_one, hA, hB, hC, Finset.sum_const, Finset.card_univ, Fintype.card_prod, nsmul_eq_mul, Nat.cast_mul]
   ring
 
 private theorem valued_natCast_le_one (n : ℕ) : Valued.v ((n : ℕ) : v.adicCompletion ℚ) ≤ 1 := by

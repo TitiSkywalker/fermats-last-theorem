@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_HaarMeasure_HaarChar_FiniteOrderAutomorphism
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_HaarMeasure_HaarChar_FiniteOrderAutomorphism
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_measurePreserving_sigmaAdelicAct
 
 set_option autoImplicit false

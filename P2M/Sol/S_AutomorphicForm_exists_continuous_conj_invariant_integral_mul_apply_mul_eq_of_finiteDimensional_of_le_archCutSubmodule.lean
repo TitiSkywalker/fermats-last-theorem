@@ -1,8 +1,12 @@
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_ArchSpherical
-import Theorems.Thm_AutomorphicForm_isCompact_rowIsometrySubgroup_detOne
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import Definitions.Def_AutomorphicForm_ArchSpherical
+public import Theorems.Thm_AutomorphicForm_isCompact_rowIsometrySubgroup_detOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_continuous_conj_invariant_integral_mul_apply_mul_eq_of_finiteDimensional_of_le_archCutSubmodule
 attribute [-instance] AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar
 
@@ -304,7 +308,7 @@ private theorem dualCoeffFun_transRep_mem_iSup {J : Type*} {W : J → Type*} [�
   have hS'mem : ∀ ν : ∀ a : t, Module.Dual ℂ (W (i a)),
       ν ∈ S' ↔ ∃ l : Module.Dual ℂ E, ∀ w : Q, glue ν (w : ∀ a : t, W (i a)) = l (q w) := by
     intro ν
-    simp only [S', Submodule.mem_comap, LinearMap.mem_range, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [S', LinearMap.mem_range, LinearMap.comp_apply, LinearEquiv.coe_coe]
     constructor
     · rintro ⟨l, hl⟩
       refine ⟨l, fun w => ?_⟩
@@ -696,7 +700,7 @@ theorem solution
         = ∑ i, ∑ j, (bE.repr v i * ((bE j : ↥E) : AdelicGL2 (𝓞 F) F → ℂ) x) • coef i j := by
       funext κ
       rw [hv]
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+      simp only [Finset.sum_apply, Pi.smul_apply, Finset.mul_sum]
       refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
       ring
     rw [this]
@@ -762,7 +766,7 @@ theorem solution
         have h0 := congrArg conj ((hgdef κ).symm.trans (congrFun hg0 κ))
         simp only [Pi.zero_apply, map_zero, map_sum, map_mul, Complex.conj_conj] at h0
         rw [Submodule.coe_sum]
-        simp only [Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h0 ⊢
+        simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h0 ⊢
         exact h0
       have hli := Fintype.linearIndependent_iff.1 bV.linearIndependent (fun l => conj ((c₁ - c₂) l)) hsum
       funext l
@@ -790,7 +794,7 @@ theorem solution
         rw [this, integral_finset_sum _ fun l _ => (hGint k l).const_mul _]
         simp_rw [integral_const_mul]
         have := congrFun hGd k
-        simp only [Matrix.mulVec, dotProduct] at this
+        simp only [Matrix.mulVec] at this
         refine Eq.trans ?_ this
         exact Finset.sum_congr rfl fun l _ => mul_comm _ _
       intro a ha
@@ -852,7 +856,7 @@ theorem solution
       have : (fun κ => coef p.1 p.2 (t * κ)) = ∑ k, coef k p.2 t • coef p.1 k := by
         funext κ
         rw [hcoef_mul]
-        simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+        simp only [Finset.sum_apply, Pi.smul_apply]
         refine Finset.sum_congr rfl fun k _ => mul_comm _ _
       rw [this]
       exact Submodule.sum_mem _ fun k _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨(p.1, k), rfl⟩)

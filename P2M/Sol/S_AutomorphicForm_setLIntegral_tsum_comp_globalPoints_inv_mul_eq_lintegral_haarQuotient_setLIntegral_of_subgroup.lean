@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_HaarQuotient
-import Definitions.Def_NumberField_AdelicHeight
-import Theorems.Thm_MeasureTheory_IsFundamentalDomain_setLIntegral_iUnion_inv_smul_eq_and_setIntegral_eq_of_leftCosetRepresentatives
-import Theorems.Thm_MeasureTheory_IsFundamentalDomain_iUnion_inv_smul_of_leftCosetRepresentatives
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Theorems.Thm_HaarQuotient_measurable_lintegral_mul_out
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_NumberField_AdelicHeight
+public import Theorems.Thm_MeasureTheory_IsFundamentalDomain_setLIntegral_iUnion_inv_smul_eq_and_setIntegral_eq_of_leftCosetRepresentatives
+public import Theorems.Thm_MeasureTheory_IsFundamentalDomain_iUnion_inv_smul_of_leftCosetRepresentatives
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+public import Theorems.Thm_HaarQuotient_measurable_lintegral_mul_out
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setLIntegral_tsum_comp_globalPoints_inv_mul_eq_lintegral_haarQuotient_setLIntegral_of_subgroup
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -62,7 +67,7 @@ theorem fibre_unfold_lint
     · rw [Set.inter_comm, ← Measure.restrict_apply' hSm, measure_eq_zero_iff_ae_notMem]
       filter_upwards [hcov] with x hx
       obtain ⟨γ, hγ⟩ := hx
-      simp only [Set.mem_iInter, Set.mem_compl_iff, Set.mem_preimage, not_forall, not_not]
+      simp only [Set.mem_iInter, Set.mem_compl_iff, not_forall, not_not]
       exact ⟨γ, hγ⟩
     · exact measure_iUnion_null fun γ => measure_iUnion_null fun γ' =>
         measure_iUnion_null fun hne => hdisj γ γ' hne
@@ -142,8 +147,7 @@ theorem fibre_unfold_lint
         have hxS' : (x : G) * o ∈ S := hxS
         have : ¬ ((x : G) * o ∈ S ∩ ⋂ γ : Γ, ((fun y => (γ : G) * y) ⁻¹' F₂)ᶜ) :=
           fun h => hx (Or.inl h)
-        simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_compl_iff, Set.mem_preimage,
-          not_and, not_forall, not_not] at this
+        simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_compl_iff, not_and, not_forall, not_not] at this
         obtain ⟨γ, hγ⟩ := this hxS'
         set γH : Γ.subgroupOf H := ⟨⟨(γ : G), hΓH γ.2⟩, Subgroup.mem_subgroupOf.2 γ.2⟩ with hγH
         refine ⟨γH, ?_⟩
@@ -413,5 +417,4 @@ theorem solution
     (hfΛ : ∀ γ ∈ Λ, ∀ x, f (AutomorphicForm.globalPoints (𝓞 L) L γ * x) = f x) :
     ∫⁻ x in Φ₀, ∑' i, f ((AutomorphicForm.globalPoints (𝓞 L) L (r i))⁻¹ * x) ∂(adelicGLHaar (Fin 2) (𝓞 L) L) =
       ∫⁻ q, (∫⁻ h in Ω, S.indicator f ((h : AutomorphicForm.AdelicGL2 (𝓞 L) L) * q.out) ∂μH)
-        ∂(HaarQuotient.measure (adelicGLHaar (Fin 2) (𝓞 L) L) H μH)  := by
-  exact P2mUnfoldClassGL2lint.main L Γ₁ S hSm hS Φ₀ hΦ₀S hΦ₀ Λ hΛΓ r hrΓ hr H hH hΛH μH Ω hΩ f hf hfΛ
+        ∂(HaarQuotient.measure (adelicGLHaar (Fin 2) (𝓞 L) L) H μH)  := P2mUnfoldClassGL2lint.main L Γ₁ S hSm hS Φ₀ hΦ₀S hΦ₀ Λ hΛΓ r hrΓ hr H hH hΛH μH Ω hΩ f hf hfΛ

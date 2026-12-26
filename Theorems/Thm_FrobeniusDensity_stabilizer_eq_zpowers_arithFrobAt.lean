@@ -1,8 +1,12 @@
-import Definitions.Def_TaylorWiles_Primes
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.GroupTheory.GroupAction.Basic
-import P2M.Util
-import P2M.Sol.S_FrobeniusDensity_stabilizer_eq_zpowers_arithFrobAt
+module
+public import Definitions.Def_TaylorWiles_Primes
+public import P2M.Util
+public import P2M.Sol.S_FrobeniusDensity_stabilizer_eq_zpowers_arithFrobAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField Ideal
 open scoped Pointwise

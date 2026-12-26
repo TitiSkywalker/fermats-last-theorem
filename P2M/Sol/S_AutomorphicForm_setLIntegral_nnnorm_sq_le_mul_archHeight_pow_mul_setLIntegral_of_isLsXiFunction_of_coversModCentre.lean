@@ -1,12 +1,17 @@
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import Theorems.Thm_AutomorphicForm_WindowedSiegel_exists_forall_apply_one_zero_eq_zero_of_inv_mul_globalPoints_mul_mul_centralScalar_mem
-import Theorems.Thm_NumberField_AdeleRing_exists_finset_forall_mem_and_card_le_mul_prod_pow_of_isCompact
-import Theorems.Thm_AutomorphicForm_isIdeleClassChar_and_continuous_of_isLsXiFunction_of_continuous
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+public import Theorems.Thm_AutomorphicForm_WindowedSiegel_exists_forall_apply_one_zero_eq_zero_of_inv_mul_globalPoints_mul_mul_centralScalar_mem
+public import Theorems.Thm_NumberField_AdeleRing_exists_finset_forall_mem_and_card_le_mul_prod_pow_of_isCompact
+public import Theorems.Thm_AutomorphicForm_isIdeleClassChar_and_continuous_of_isLsXiFunction_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_setLIntegral_nnnorm_sq_le_mul_archHeight_pow_mul_setLIntegral_of_isLsXiFunction_of_coversModCentre
@@ -75,7 +80,7 @@ private theorem archDetNorm_centralScalar_mul' (t : (𝔸)ˣ) (w : InfinitePlace
   congr 1
   rw [Matrix.det_fin_two]
   simp only [archComponent_centralScalar_apply]
-  simp [sq, norm_mul]
+  simp [sq]
 
 private theorem mul_centralScalar_mem_centreCutSiegelSet {c u d₁ d₂ a' b' : ℝ} {h : G𝔸}
     (hh : h ∈ centreCutSiegelSet K c u d₁ d₂) (t : (𝔸)ˣ)
@@ -556,7 +561,7 @@ private theorem trace_cen_mul_unip (t : Z𝔸) (s : 𝔸) :
   show Matrix.trace ((centralScalar (𝓞 K) K (Matrix.GeneralLinearGroup.det t) : Matrix (Fin 2) (Fin 2) 𝔸)
     * (unipotentGL2 s : Matrix (Fin 2) (Fin 2) 𝔸)) = _
   rw [centralScalar_val, unipotentGL2_coe, Matrix.trace_fin_two]
-  simp [Matrix.diagonal_mul, two_mul]
+  simp [two_mul]
 
 private def traceSet (C : Set G𝔸) : Set 𝔸 :=
   (fun M : G𝔸 => Matrix.trace (M : Matrix (Fin 2) (Fin 2) 𝔸)) '' Set.image2 (fun c c' : G𝔸 => c * c'⁻¹) C C
@@ -791,7 +796,7 @@ private theorem ratio_unip_mul_le (b : L) (g : GL (Fin 2) L) :
       rw [← norm_mul]
       exact norm_add_le _ _
     have h2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
-    nlinarith [sq_nonneg (‖u‖ - ‖b‖ * ‖v‖)]
+    linarith [sq_nonneg (‖u‖ - ‖b‖ * ‖v‖)]
   have htop : topNormSq ((unipotentGL2 b * g : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L)
       ≤ 2 * topNormSq (g : Matrix (Fin 2) (Fin 2) L)
         + 2 * ‖b‖ ^ 2 * rowNormSq (g : Matrix (Fin 2) (Fin 2) L) := by
@@ -870,12 +875,12 @@ private theorem local_bounds {q β' r : L} (hr : r ≠ 0) (D S X Y M : GL (Fin 2
         exact norm_sub_le _ _
       have h2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
       rw [norm_mul, mul_pow] at h2
-      nlinarith [sq_nonneg (‖r‖ * ‖(P : Matrix (Fin 2) (Fin 2) L) 0 j‖ - ‖q‖ * ‖(Y : Matrix (Fin 2) (Fin 2) L) 0 j‖)]
+      linarith [sq_nonneg (‖r‖ * ‖(P : Matrix (Fin 2) (Fin 2) L) 0 j‖ - ‖q‖ * ‖(Y : Matrix (Fin 2) (Fin 2) L) 0 j‖)]
     have hsum : ‖β'‖ ^ 2 * rowNormSq (Y : Matrix (Fin 2) (Fin 2) L)
         ≤ 2 * (‖r‖ ^ 2 * topNormSq (P : Matrix (Fin 2) (Fin 2) L))
           + 2 * (‖q‖ ^ 2 * topNormSq (Y : Matrix (Fin 2) (Fin 2) L)) := by
       unfold rowNormSq topNormSq
-      nlinarith [hper 0, hper 1]
+      linarith [hper 0, hper 1]
     have hrP := rowNormSq_pos P
     have hrY := rowNormSq_pos Y
     have hrn : (0 : ℝ) < ‖r‖ ^ 2 := by positivity
@@ -1089,7 +1094,7 @@ private theorem upper_inv_apply_one_one {q β' : K} (hq : q ≠ 0) :
     (((upper K q β' hq)⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 1 = 1 := by
   rw [Matrix.coe_units_inv, upper_coe, Matrix.inv_def, Matrix.adjugate_fin_two, Matrix.det_fin_two_of,
     Matrix.smul_apply, Matrix.of_apply]
-  simp [Ring.inverse_eq_inv', hq]
+  simp [hq]
 
 private theorem glFin_globalPoints_apply (γ : GL (Fin 2) K) (i j : Fin 2) :
     (glFin (𝓞 K) K (globalPoints (𝓞 K) K γ) : Matrix (Fin 2) (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 K) K)) i j
@@ -1374,7 +1379,7 @@ private theorem exists_prod_max_pow_le {c' : ℝ} (hc' : 0 < c') {r₁ r₂ : �
     have hHc2 : 1 ≤ (H / cm ^ d) ^ 2 := one_le_pow₀ hHc1
     refine max_le ?_ ?_
     · nlinarith
-    · nlinarith [mul_le_mul_of_nonneg_left hq hr₂, mul_le_mul_of_nonneg_left hHc2 hr₁]
+    · linarith [mul_le_mul_of_nonneg_left hq hr₂, mul_le_mul_of_nonneg_left hHc2 hr₁]
   calc ∏ w : InfinitePlace K, max 1 (r₁ + r₂ * localHeight (ac K w x) ^ 2) ^ w.mult
       ≤ ∏ w : InfinitePlace K, ((1 + r₁ + r₂) * (H / cm ^ d) ^ 2) ^ w.mult :=
         Finset.prod_le_prod (fun w _ => pow_nonneg (zero_le_one.trans (le_max_left _ _)) _) fun w _ =>
@@ -1398,7 +1403,7 @@ private theorem radius_arith {Q B RF R b b₀ κ u' rB H : ℝ} (hκ0 : 0 ≤ κ
   have h1 : RF * (2 * R + 2 * b) ≤ κ * X := mul_le_mul hRFκ hin hnn hκ0
   have h2 : Q ^ 2 * (2 * R + 2 * b₀) ≤ κ ^ 2 * X := mul_le_mul hQsq hin₀ hnn₀ (by positivity)
   have hβX : B ^ 2 ≤ (2 * κ + 2 * κ ^ 2) * X := by linarith [h1, h2, hβ]
-  have hBle : B ≤ B ^ 2 + 1 := by nlinarith [sq_nonneg (B - 1 / 2)]
+  have hBle : B ≤ B ^ 2 + 1 := by linarith [sq_nonneg (B - 1 / 2)]
   have hexp : (2 * κ + 2 * κ ^ 2) * X
       = (2 * κ + 2 * κ ^ 2) * (2 * u' ^ 2 + 2 * rB) + 2 * (2 * κ + 2 * κ ^ 2) * H ^ 2 := by
     rw [hX]; ring
@@ -1559,7 +1564,7 @@ private theorem continuous_cen : Continuous (cen K) := by
       simp only [centralScalar_val]
       exact (continuous_pi fun _ => Units.continuous_val).matrix_diagonal
     · show Continuous fun w : (𝔸)ˣ => (((centralScalar (𝓞 K) K w)⁻¹ : G𝔸) : Matrix (Fin 2) (Fin 2) 𝔸)
-      simp only [← map_inv, centralScalar_val]
+      simp only [← map_inv]
       exact (continuous_pi fun _ => Units.continuous_coe_inv).matrix_diagonal
   exact hsc.comp hdet
 
@@ -1700,7 +1705,7 @@ private theorem sq_nnnorm_le (χ : (⊤ : Subgroup (𝔸)ˣ) →* ℂˣ)
   have hc0 : 0 ≤ Mup / mlow := div_nonneg hMup hmlow.le
   have hnn : ‖φ y‖₊ ^ 2 ≤ (Mup / mlow).toNNReal * ‖φ (cen K z * globalPoints (𝓞 K) K γ * y)‖₊ ^ 2 := by
     rw [← NNReal.coe_le_coe]
-    simp only [NNReal.coe_pow, NNReal.coe_mul, coe_nnnorm, Real.coe_toNNReal _ hc0]
+    simp only [NNReal.coe_mul, coe_nnnorm, Real.coe_toNNReal _ hc0]
     exact hreal
   show (‖φ y‖₊ : ℝ≥0∞) ^ 2 ≤ (((Mup / mlow).toNNReal : ℝ≥0) : ℝ≥0∞) * (‖φ _‖₊ : ℝ≥0∞) ^ 2
   exact_mod_cast hnn
@@ -1938,5 +1943,4 @@ theorem solution
             (‖φ y‖₊ : ℝ≥0∞) ^ 2 ∂(adelicGLHaar (Fin 2) (𝓞 K) K)
           ≤ ENNReal.ofReal (M * archHeight K (glArch (𝓞 K) K x) ^ A) *
             ∫⁻ y in ⋃ x ∈ T, (· * x) '' centreCutSiegelSet K c u d₁ d₂,
-              (‖φ y‖₊ : ℝ≥0∞) ^ 2 ∂(adelicGLHaar (Fin 2) (𝓞 K) K) := by
-  exact SquareMassSiegel.square_mass_le K c u d₁ d₂ T hd hcov χ φ hφ hcont hC c' u' d₁' d₂' hc' hd₁'
+              (‖φ y‖₊ : ℝ≥0∞) ^ 2 ∂(adelicGLHaar (Fin 2) (𝓞 K) K) := SquareMassSiegel.square_mass_le K c u d₁ d₂ T hd hcov χ φ hφ hcont hC c' u' d₁' d₂' hc' hd₁'

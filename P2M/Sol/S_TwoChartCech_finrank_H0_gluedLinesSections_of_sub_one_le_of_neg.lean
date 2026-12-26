@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_TwoChartCech_GluedLines
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TwoChartCech_GluedLines
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_finrank_H0_gluedLinesSections_of_sub_one_le_of_neg
 set_option autoImplicit false
 open LaurentPolynomial TwoChartCech Polynomial
@@ -80,7 +86,7 @@ theorem evalAt_surjective {s : ℕ} (a : Fin s → kˣ) (ha : Function.Injective
     refine (Lagrange.degree_interpolate_lt _ hinj).trans_le ?_
     exact_mod_cast (by simpa using hN)
   · ext i
-    simp only [evalAt, LinearMap.coe_mk, AddHom.coe_mk]
+    simp only [evalAt, AddHom.coe_mk]
     exact Lagrange.eval_interpolate_at_node _ hinj (Finset.mem_univ i)
 
 theorem finrank_ker_evalAt {s : ℕ} (a : Fin s → kˣ) (ha : Function.Injective a) (N : ℕ) (hN : s ≤ N) :
@@ -181,19 +187,19 @@ theorem finrank_H0_of_neg (ha : Function.Injective a) (hn : (s : ℤ) - 1 ≤ n)
         (toLaurent_conds n p.1.2 hNle).2 (by rw [zero_mul]; exact Subalgebra.zero_mem _)
       map_add' := fun p q => by
         apply ext_of_fst_snd
-        · simp [fstL_add, map_add]
+        · simp [fstL_add]
         · simp [sndL_add]
       map_smul' := fun c p => by
         apply ext_of_fst_snd
-        · simp only [fstL_mkH0, RingHom.id_apply, fstL_smul]
+        · simp only [RingHom.id_apply, fstL_smul]
           show toLaurent (c • p.1.1) = c • toLaurent p.1.1
           rw [Polynomial.smul_eq_C_mul, map_mul, Polynomial.toLaurent_C, LaurentPolynomial.smul_eq_C_mul]
-        · simp only [sndL_mkH0, RingHom.id_apply, sndL_smul, smul_zero] }
+        · simp only [sndL_mkH0, sndL_smul, smul_zero] }
   have hΨ : Function.Bijective Ψ := by
     constructor
     · intro p q hpq
       have := congrArg (fstL a b lam n m) hpq
-      simp only [Ψ, LinearMap.coe_mk, AddHom.coe_mk, fstL_mkH0] at this
+      simp only [Ψ, AddHom.coe_mk, fstL_mkH0] at this
       exact Subtype.ext (Subtype.ext (Polynomial.toLaurent_injective this))
     · intro x
       have h2 : sndL a b lam n m x = 0 := eq_zero_of_neg hm (snd_mem_polyPart a b lam n m x) (snd_mul_T_mem a b lam n m x)
@@ -207,8 +213,8 @@ theorem finrank_H0_of_neg (ha : Function.Injective a) (hn : (s : ℤ) - 1 ≤ n)
         exact hc
       refine ⟨⟨⟨p, hp⟩, hpV⟩, ?_⟩
       apply ext_of_fst_snd
-      · simp only [Ψ, LinearMap.coe_mk, AddHom.coe_mk, fstL_mkH0]; exact hpx
-      · simp only [Ψ, LinearMap.coe_mk, AddHom.coe_mk, sndL_mkH0]; exact h2.symm
+      · simp only [Ψ, AddHom.coe_mk, fstL_mkH0]; exact hpx
+      · simp only [Ψ, AddHom.coe_mk, sndL_mkH0]; exact h2.symm
   rw [← (LinearEquiv.ofBijective Ψ hΨ).finrank_eq, finrank_ker_evalAt a ha N hsN]
   omega
 

@@ -1,30 +1,25 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_ModularCurve_ModPFormFn
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModPForms_exists_coe_mul_thetaL_jqModC_pow_eq_ofPowerSeries_of_mem_modPMod
-import Theorems.Thm_ModularCurve_isModPFormFn_zero_and_add_and_smul
-import Theorems.Thm_ModularCurve_IsModPFormFn_coeffMap
-import Theorems.Thm_ModularCurve_IsModPFormFn_of_coeffMap_algebraMap
-import Theorems.Thm_ModularCurve_ofPowerSeries_mul_thetaL_jq_zpow_neg_mem_modularFunctionField
-import Theorems.Thm_ModularCurve_modularFunctionField_eq_full
-import Theorems.Thm_ModularCurve_coeffEmb_jq
-import Theorems.Thm_ModularCurve_thetaL_coeffMap_eq_coeffMap_single_mul_derivative
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Theorems.Thm_ModularCurve_isIntegral_adjoin_coeffEmb_jq_of_coeffMap_mul_thetaL_pow_eq_qExpansion
-import Theorems.Thm_ModularCurve_isIntegral_adjoin_coeffEmb_jq_inv_of_coeffMap_mul_thetaL_pow_eq_qExpansion
-import Theorems.Thm_ModularCurve_isIntegral_adjoin_jqModC_coeffMap_residue_of_isIntegral_of_not_dvd
-import Theorems.Thm_ModularCurve_isIntegral_adjoin_jqModC_inv_coeffMap_residue_of_isIntegral_of_not_dvd
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
-import Theorems.Thm_ValuationSubring_nonempty_residueField_ringEquiv_algebraicClosure_zmod_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
-import Theorems.Thm_ModularCurve_isIntegral_adjoin_coeffEmb_jq_inv_pow_of_cuspForm_mul_thetaL_pow_eq_qExpansion
-import Theorems.Thm_ModularCurve_isIntegral_adjoin_of_isIntegral_adjoin_coeffMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_ModularCurve_ModPFormFn
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Theorems.Thm_ModPForms_exists_coe_mul_thetaL_jqModC_pow_eq_ofPowerSeries_of_mem_modPMod
+public import Theorems.Thm_ModularCurve_isModPFormFn_zero_and_add_and_smul
+public import Theorems.Thm_ModularCurve_IsModPFormFn_coeffMap
+public import Theorems.Thm_ModularCurve_IsModPFormFn_of_coeffMap_algebraMap
+public import Theorems.Thm_ModularCurve_isIntegral_adjoin_coeffEmb_jq_of_coeffMap_mul_thetaL_pow_eq_qExpansion
+public import Theorems.Thm_ModularCurve_isIntegral_adjoin_coeffEmb_jq_inv_of_coeffMap_mul_thetaL_pow_eq_qExpansion
+public import Theorems.Thm_ModularCurve_isIntegral_adjoin_jqModC_coeffMap_residue_of_isIntegral_of_not_dvd
+public import Theorems.Thm_ModularCurve_isIntegral_adjoin_jqModC_inv_coeffMap_residue_of_isIntegral_of_not_dvd
+public import Theorems.Thm_ValuationSubring_nonempty_residueField_ringEquiv_algebraicClosure_zmod_of_liesOverPrime
+public import Theorems.Thm_ModularCurve_isIntegral_adjoin_coeffEmb_jq_inv_pow_of_cuspForm_mul_thetaL_pow_eq_qExpansion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_exists_isModPCuspFormFn_qexpOfWeight_eq_of_mem_modPCusp
 attribute [-instance] GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup ModularCurve.instIsElliptic_tateLaurent ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField
 attribute [-instance] AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
@@ -489,7 +484,7 @@ theorem main_cusp (p : ℕ) [hp : Fact p.Prime] (N : ℕ) [NeZero N] (hpN : ¬ p
       (IsModPFormFn K m (G : LaurentSeries K) ∧ IsIntegral Rj ((G : LaurentSeries K) ^ (2 * N) * u)) ∧
       (G : LaurentSeries K) * thetaL K (jqModC K) ^ m = HahnSeries.ofPowerSeries ℤ K φ by
     obtain ⟨G, ⟨hG, hGc⟩, hq⟩ := H
-    refine ⟨G, ⟨hG.1, N, ?_⟩, by simpa [qexpOfWeight, thetaJ, zpow_natCast] using hq⟩
+    refine ⟨G, ⟨hG.1, N, ?_⟩, by simpa [qexpOfWeight, thetaJ] using hq⟩
     rw [key]; exact hGc
   induction hφ using Submodule.span_induction with
   | mem φ hφ =>
@@ -506,12 +501,12 @@ theorem main_cusp (p : ℕ) [hp : Fact p.Prime] (N : ℕ) [NeZero N] (hpN : ¬ p
     rw [hGy, ← key]
     exact cusp_generator N m f a ha hpN K
   | zero =>
-    refine ⟨0, ⟨by simpa using h0, ?_⟩, by simp⟩
+    refine ⟨0, ⟨h0, ?_⟩, by simp⟩
     rw [ZeroMemClass.coe_zero, zero_pow (by have := NeZero.ne N; omega), zero_mul]; exact isIntegral_zero
   | add φ ψ _ _ hφ hψ =>
     obtain ⟨G, ⟨hG, hGc⟩, hGq⟩ := hφ
     obtain ⟨H, ⟨hH, hHc⟩, hHq⟩ := hψ
-    refine ⟨G + H, ⟨by simpa using hadd _ _ hG hH, ?_⟩, by rw [IntermediateField.coe_add, add_mul, hGq, hHq, map_add]⟩
+    refine ⟨G + H, ⟨hadd _ _ hG hH, ?_⟩, by rw [IntermediateField.coe_add, add_mul, hGq, hHq, map_add]⟩
     rw [IntermediateField.coe_add]
     exact isIntegral_add_pow_mul u _ _ hGc hHc
   | smul c φ _ hφ =>

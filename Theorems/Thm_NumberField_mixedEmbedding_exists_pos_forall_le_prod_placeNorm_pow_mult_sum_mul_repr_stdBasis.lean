@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import P2M.Util
-import P2M.Sol.S_NumberField_mixedEmbedding_exists_pos_forall_le_prod_placeNorm_pow_mult_sum_mul_repr_stdBasis
+module
+public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+public import P2M.Util
+public import P2M.Sol.S_NumberField_mixedEmbedding_exists_pos_forall_le_prod_placeNorm_pow_mult_sum_mul_repr_stdBasis
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped NumberField nonZeroDivisors
 open scoped Classical in

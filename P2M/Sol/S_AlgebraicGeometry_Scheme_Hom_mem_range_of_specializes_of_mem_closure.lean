@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IrreducibleSpace_genericPoint_mem_range_of_denseRange
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IrreducibleSpace_genericPoint_mem_range_of_denseRange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_mem_range_of_specializes_of_mem_closure
 
 set_option autoImplicit false

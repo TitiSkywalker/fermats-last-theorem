@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Theorems.Thm_LanglandsTunnell_CubicInduction_archZeta30_one_eq_mul_integral_quasiChar_of_isArchCompAt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_iotaGL_diagUnitGL2_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_one_eq_integral_of_minorSection_gaussian3_of_weightZero
-import Theorems.Thm_Complex_mellinConvergent_cpow_mul_exp_neg_mul_and_mellin_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_archZeta30_one_eq_mul_integral_quasiChar_of_isArchCompAt
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_iotaGL_diagUnitGL2_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_one_eq_integral_of_minorSection_gaussian3_of_weightZero
+public import Theorems.Thm_Complex_mellinConvergent_cpow_mul_exp_neg_mul_and_mellin_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_archZeta30_jacquetVector3_eq_mul_GammaR_mul_mellin_of_minorSection_gaussian3_of_weightZero
 attribute [-simp] LanglandsTunnell.CubicLambda.ResolventDatum.s3.injEq LanglandsTunnell.CubicLambda.ResolventDatum.s3.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.injEq
 
@@ -164,7 +168,7 @@ lemma exists_bound_small (α : ℝ) :
       |y| ^ α * Real.exp (-(Real.pi * (y ^ 2)⁻¹)) ≤ C := by
   obtain ⟨m, hm⟩ : ∃ m : ℕ, -α ≤ 2 * (m : ℝ) := by
     obtain ⟨m, hm⟩ := exists_nat_ge (-α)
-    exact ⟨m, by nlinarith [hm, (Nat.cast_nonneg m : (0:ℝ) ≤ m)]⟩
+    exact ⟨m, by linarith [hm, (Nat.cast_nonneg m : (0:ℝ) ≤ m)]⟩
   refine ⟨(m.factorial : ℝ) / Real.pi ^ m, by positivity, fun y hy hy1 => ?_⟩
   have hya : 0 < |y| := abs_pos.mpr hy
   have hu : 0 < Real.pi * (y ^ 2)⁻¹ := by positivity
@@ -196,7 +200,7 @@ lemma bound_large_pow (α : ℝ) (hα : α ≤ -2) (y : ℝ) (hy1 : 1 ≤ |y|) :
   have h7 : (y ^ 2)⁻¹ ≤ 2 * (1 + y ^ 2)⁻¹ := by
     rw [inv_le_comm₀ hy2 (by positivity), mul_inv, inv_inv]
     have : (1 : ℝ) ≤ y ^ 2 := by nlinarith [abs_nonneg y, sq_abs y]
-    nlinarith
+    linarith
   exact h5.trans (h6.le.trans h7)
 
 lemma ae_ne_zero : ∀ᵐ y : ℝ, y ≠ 0 := by
@@ -883,7 +887,7 @@ theorem integrable_Fw (D : ArchDatumR P₂) (u₃ : ℂ) (a₃ : ZMod 2) (a : �
   filter_upwards [ae_μ₃] with p hp
   obtain ⟨y, y₁, y₂⟩ := p
   have h := norm_Fw_le D u₃ a₃ a ha e s C σ hC hσ hWb y y₁ y₂ hp.1 hp.2.1 hp.2.2
-  simpa only [Pi.add_apply, Pi.mul_apply] using h
+  simpa only [Pi.add_apply] using h
 
 noncomputable def ρ₃ : Measure (ℝ × ℝ × ℝ) :=
   ((volume : Measure ℝ).restrict (Ioi 0)).prod
@@ -1055,7 +1059,7 @@ theorem solution
     intro y hy
     have h := LanglandsTunnell.CubicInduction.jacquetVector3_one_eq_integral_of_minorSection_gaussian3_of_weightZero
       a ha psiInf hpsiInf D hDW0 u₃ a₃ S hS y hy
-    simp only [hΦdef, hC₀, Fk]
+    simp only [hΦdef, hC₀]
     exact h
 
   have hΦm : AEStronglyMeasurable Φ volume := by

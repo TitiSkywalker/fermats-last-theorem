@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_exists_isOpen_subgroup_forall_apply_mul_eq_of_isLocallyConstant_of_hasCompactSupport
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem solution
 
   have hS : tsupport Φ = Function.support Φ := by
     rw [tsupport, closure_eq_iff_isClosed]
-    have : Function.support Φ = {x | Φ x = 0}ᶜ := by ext x; simp [Function.mem_support]
+    have : Function.support Φ = {x | Φ x = 0}ᶜ := by ext x; simp
     rw [this]
     exact (hΦ.isOpen_fiber 0).isClosed_compl
 

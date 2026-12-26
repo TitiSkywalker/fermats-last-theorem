@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_exists_completeOrthogonalIdempotents_mul_eq_pow_mul_of_pow_eq_one_of_forall_isUnit_one_sub_pow
 
 set_option autoImplicit false
@@ -113,7 +119,7 @@ theorem decomp {m : ℕ} (hm : 0 < m) (hmu : IsUnit ((m : ℕ) : R))
           exact absurd (Nat.le_of_dvd (Nat.pos_of_ne_zero h0) h2) (not_le.mpr hi')
         rw [sum_pow_mul_eq_zero hζ hζu hndvd, mul_zero]
     rw [Finset.sum_congr rfl this]
-    simp [Finset.sum_ite_eq', Finset.mem_range, hm]
+    simp [Finset.sum_ite_eq', hm]
   obtain ⟨mi, hmi⟩ := hmu
   refine ⟨fun k => (↑mi⁻¹ : R) * s k, ?_, ?_⟩
   · rw [CompleteOrthogonalIdempotents.iff_ortho_complete]

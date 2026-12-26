@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchParam
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RealArchParam_eq_of_archFactor_twist_mul_eq_archFactor_twist_mul_entire
 
 set_option autoImplicit false
@@ -60,7 +66,7 @@ theorem coeff_eq_zero (u₁ u₂ : ℂ) (h2 : ∀ n : ℕ, u₁ - u₂ ≠ -(2 *
     exact this (Set.mem_univ s)
 
   have hval := congrFun heq (-u₂)
-  simp only [hI₀, hI₁] at hval
+  simp only [hI₁] at hval
   have h0 : Gammaℝ (-u₂ + u₂) = 0 := by
     rw [neg_add_cancel, Gammaℝ_eq_zero_iff]; exact ⟨0, by simp⟩
   rw [h0, inv_zero, mul_zero, mul_zero, zero_mul, add_zero] at hval
@@ -138,7 +144,7 @@ theorem solution
       apply hρ
       refine coeff_eq_zero u₁ u₂ hn12 ρ 0 Φ hΦ σ₀ fun s hs => ?_
       have := h s hs
-      simp only [archFactor_principal_twist, zero_add, add_zero, signShift_zero, signShift_one, h11] at this
+      simp only [archFactor_principal_twist, zero_add, add_zero, signShift_zero, signShift_one] at this
       simp only [add_assoc] at this ⊢
       linear_combination this
     ·

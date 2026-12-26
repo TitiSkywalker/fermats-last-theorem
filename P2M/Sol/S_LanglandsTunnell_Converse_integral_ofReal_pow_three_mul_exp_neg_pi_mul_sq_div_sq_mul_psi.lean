@@ -1,8 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_integral_ofReal_pow_three_mul_exp_neg_pi_mul_sq_div_sq_mul_psi
 
 set_option autoImplicit false
@@ -48,7 +51,7 @@ theorem deriv3_Gc (η : ℝ) : deriv (deriv (deriv (fun η : ℝ => (Real.exp (-
   rw [deriv2_Gc_eq]
   have hP : HasDerivAt (fun η : ℝ => 2 * Real.pi * (2 * Real.pi * η ^ 2 - 1)) (2 * Real.pi * (2 * Real.pi * (2 * η))) η := by
     have := ((hasDerivAt_pow 2 η).const_mul (2 * Real.pi)).sub_const 1 |>.const_mul (2 * Real.pi)
-    simpa [pow_one] using this
+    simpa using this
   rw [(hasDerivAt_poly_Gc _ (fun η => 2 * Real.pi * (2 * Real.pi * (2 * η))) η hP).deriv]
   push_cast; ring
 
@@ -100,5 +103,4 @@ end Ws25Kit3
 open LanglandsTunnell.Converse.ArchR in
 theorem solution (c : ℝ) {Y : ℝ} (hY : Y ≠ 0) :
     ∫ x : ℝ, ((x : ℝ) : ℂ) ^ 3 * (Real.exp (-(Real.pi * (x ^ 2 / Y ^ 2))) : ℂ) * ArchR.psi (c * x) =
-      ((|Y| : ℝ) : ℂ) * (Real.exp (-(Real.pi * (c ^ 2 * Y ^ 2))) : ℂ) * (Complex.I * (((c * Y ^ 4 * (3 / (2 * Real.pi) - c ^ 2 * Y ^ 2)) : ℝ) : ℂ)) := by
-  exact Ws25Kit3.x_moment3 c hY
+      ((|Y| : ℝ) : ℂ) * (Real.exp (-(Real.pi * (c ^ 2 * Y ^ 2))) : ℂ) * (Complex.I * (((c * Y ^ 4 * (3 / (2 * Real.pi) - c ^ 2 * Y ^ 2)) : ℝ) : ℂ)) := Ws25Kit3.x_moment3 c hY

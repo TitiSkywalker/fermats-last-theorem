@@ -1,5 +1,11 @@
-import Definitions.Def_NumberField_Completion_HenselianLocalRing
-import P2M.Util
+module
+public import Definitions.Def_NumberField_Completion_HenselianLocalRing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subring_exists_injective_ringHom_isDiscreteValuationRing_of_module_finite
 
 set_option autoImplicit false
@@ -53,7 +59,7 @@ theorem exists_numberField_leg (A : Subring ℂ) [Module.Finite ℤ A] (l : ℕ)
     exact Subtype.coe_injective h1
   have hp : Prime ((l : ℕ) : ℤ) := by
     rw [Int.prime_iff_natAbs_prime]
-    simpa using hl.out
+    exact hl.out
   haveI hPprime : (Ideal.span {((l : ℕ) : ℤ)}).IsPrime :=
     (Ideal.span_singleton_prime (by exact_mod_cast hl.out.ne_zero)).mpr hp
   have hinj : Function.Injective (algebraMap ℤ (𝓞 ↥K)) := fun m n h => by
@@ -68,7 +74,7 @@ theorem exists_numberField_leg (A : Subring ℂ) [Module.Finite ℤ A] (l : ℕ)
     have h1 : ((l : ℕ) : ℤ) ∈ Ideal.span {((l : ℕ) : ℤ)} := Ideal.mem_span_singleton_self _
     rw [← hQcomap] at h1
     have h2 : algebraMap ℤ (𝓞 ↥K) ((l : ℕ) : ℤ) ∈ Q := h1
-    simpa using h2
+    exact h2
   have hQne : Q ≠ ⊥ := by
     intro hbot
     rw [hbot] at hQcomap

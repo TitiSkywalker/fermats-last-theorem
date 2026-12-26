@@ -1,21 +1,21 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
 
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_GPoint_exists_forall_map_eq_of_span_eq_top
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_gPoint_eq_map_gPoint_of_isPullbackVia_of_isRigTransport
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_gPoint_eq_gPoint_of_isPullbackVia_of_isPullbackVia_of_isRigTransport
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isRigTransport_isAdmissible_of_isFormalModuleVia
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_cover_connected_isPullbackVia_isFormalModuleVia
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_levelIff
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isPullbackVia_of_isPullbackVia
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_IsPullbackVia_comp
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_IsPullbackVia_comp
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_isRigTransport_map_of_isPullbackVia
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_GPoint_eq_of_forall_map_eq_of_span_eq_top
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_GPoint_eq_of_eq_map_of_leg_eq_frobTwist
-import Theorems.Thm_Localization_Away_existsUnique_forall_algebraMap_eq_of_span_eq_top
-import P2M.Util
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_GPoint_exists_forall_map_eq_of_span_eq_top
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_gPoint_eq_map_gPoint_of_isPullbackVia_of_isRigTransport
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_gPoint_eq_gPoint_of_isPullbackVia_of_isPullbackVia_of_isRigTransport
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isRigTransport_isAdmissible_of_isFormalModuleVia
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_cover_connected_isPullbackVia_isFormalModuleVia
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isPullbackVia_of_isPullbackVia
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_IsPullbackVia_comp
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_GPoint_eq_of_eq_map_of_leg_eq_frobTwist
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_rigidifiedToG_natural_isRigTransport_of_cover
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup instTopologicallyFGOfFiniteType GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite
 attribute [-instance] CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsLocallyInjectiveFunUliftYonedaGluedToSheaf AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsLocallySurjectiveFunUliftYonedaGluedToSheafOfIsLocallySurjectiveZariskiTopologyDescFunctorOppositeType AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsOpenImmersionToGlued AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsIsoSheafZariskiTopologyTypeUliftYonedaGluedToSheaf AlgebraicGeometry.RelPicard.instIsOpenImmersionToGlued AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter
@@ -70,7 +70,7 @@ theorem span_range_algHom_apply_eq_top {𝒪 : Type} [CommRing 𝒪] {B L : Type
     (φ : B →ₐ[𝒪] L) {n : ℕ} (f : Fin n → B) (hf : Ideal.span (Set.range f) = ⊤) :
     Ideal.span (Set.range (fun i => φ (f i))) = ⊤ := by
   have : Set.range (fun i => φ (f i)) = (φ : B →+* L) '' Set.range f := by
-    ext y; simp [Set.mem_image, Set.mem_range]
+    ext y; simp [Set.mem_image]
   rw [this, ← Ideal.map_span, hf, Ideal.map_top]
 
 noncomputable def awayR (𝒪 : Type) [CommRing 𝒪] (B : Type) [CommRing B] [Algebra 𝒪 B] (c d : B) :
@@ -108,8 +108,7 @@ theorem awayR_comp_toAlgHom_eq_awayL_comp_toAlgHom (𝒪 : Type) [CommRing 𝒪]
   rw [awayR_algebraMap, awayL_algebraMap]
 
 theorem awayLift_isUnit {𝒪 : Type} [CommRing 𝒪] {B L : Type} [CommRing B] [Algebra 𝒪 B] [CommRing L] [Algebra 𝒪 L]
-    (φ : B →ₐ[𝒪] L) (c : B) : IsUnit (((algebraMap L (Localization.Away (φ c))).comp (φ : B →+* L)) c) := by
-  simpa using IsLocalization.Away.algebraMap_isUnit (S := Localization.Away (φ c)) (φ c)
+    (φ : B →ₐ[𝒪] L) (c : B) : IsUnit (((algebraMap L (Localization.Away (φ c))).comp (φ : B →+* L)) c) := IsLocalization.Away.algebraMap_isUnit (S := Localization.Away (φ c)) (φ c)
 
 noncomputable def awayLift (𝒪 : Type) [CommRing 𝒪] {B L : Type} [CommRing B] [Algebra 𝒪 B] [CommRing L] [Algebra 𝒪 L]
     (φ : B →ₐ[𝒪] L) (c : B) : Localization.Away c →ₐ[𝒪] Localization.Away (φ c) where
@@ -172,7 +171,7 @@ theorem exists_leg_eq_frobTwist_of_cover {r : ℕ} [Fact r.Prime] {𝒪 : Type} 
       algebraMap B (Localization.Away (f i)) (frobTwist Onr Fr (k i) ψ o) := by
     intro i o
     have h := congrArg (fun g : Onr →ₐ[𝒪] Localization.Away (f i) => g o) (hk i)
-    simp only [ModuliPackage.GPoint.map_ψ, AlgHom.comp_apply, IsScalarTower.toAlgHom_apply] at h
+    simp only [ModuliPackage.GPoint.map_ψ, IsScalarTower.toAlgHom_apply] at h
     exact h
 
   have hagree : ∀ i j, Nontrivial (Localization.Away (f i * f j)) → k j = k i := by

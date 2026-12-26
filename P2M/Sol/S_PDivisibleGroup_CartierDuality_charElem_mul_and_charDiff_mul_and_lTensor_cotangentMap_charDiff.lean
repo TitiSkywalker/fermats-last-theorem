@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_CharacterDifferential
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_CharacterDifferential
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_CartierDuality_charElem_mul_and_charDiff_mul_and_lTensor_cotangentMap_charDiff
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem mul'_apply_apply (w : CartierDual R A ⊗[R] CartierDual R A) (a : A) :
         (TensorProduct.map (CartierDual.toDual R A).toLinearMap (CartierDual.toDual R A).toLinearMap w)
         (comul (R := R) a) := by
   induction w using TensorProduct.induction_on with
-  | zero => simp only [map_zero, LinearMap.zero_apply]; rfl
+  | zero => simp only [map_zero]; rfl
   | tmul φ ψ =>
       rw [LinearMap.mul'_apply, TensorProduct.map_tmul]
       exact CartierDual.mul_apply φ ψ a
@@ -199,7 +205,7 @@ noncomputable def Lam (v : ℕ) (ψ ψ' : G'.Point S v) :
 theorem Lam_tmul (v : ℕ) (ψ ψ' : G'.Point S v) (α β : CartierDual R (G.level v)) :
     Lam D S v ψ ψ' (α ⊗ₜ[R] β) =
       Point.toAlgHom ψ ((D.equiv v).symm α) * Point.toAlgHom ψ' ((D.equiv v).symm β) := by
-  simp only [Lam, LinearMap.comp_apply, TensorProduct.map_tmul, LinearMap.mul'_apply]
+  simp only [Lam, TensorProduct.map_tmul, LinearMap.mul'_apply]
   rfl
 
 theorem sum_smul_lam (v : ℕ) (ψ : G'.Point S v) (α : CartierDual R (G.level v)) :

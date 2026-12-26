@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAtVia
-import Definitions.Def_Algebra_PointDerivations
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAtVia
+public import Definitions.Def_Algebra_PointDerivations
 
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_isTangentCoordsOfPairAtVia_of_pointDerivations
-import Theorems.Thm_AlgebraicGeometry_exists_iso_of_specMap_quotient_comp_eq_fromSpec
-import Theorems.Thm_AlgebraicGeometry_IsPullback_exists_iso_Spec_quotient_comp_morphismRestrict_eq
-import P2M.Util
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_isTangentCoordsOfPairAtVia_of_pointDerivations
+public import Theorems.Thm_AlgebraicGeometry_exists_iso_of_specMap_quotient_comp_eq_fromSpec
+public import Theorems.Thm_AlgebraicGeometry_IsPullback_exists_iso_Spec_quotient_comp_morphismRestrict_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_exists_overlap_iso_isTangentCoordsOfPairAtVia_of_pointDerivations
 
 set_option autoImplicit false
@@ -169,9 +174,9 @@ theorem solution
       _ = Spec.map (CommRingCat.ofHom ψbar) ≫ (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(Ya, Oa (Ua ⊓ Ub)))))) ≫ (hOaffa.isoSpec.inv ≫ φ.hom ≫ (Ob (Ua ⊓ Ub)).ι)) := by
           rw [Category.assoc, huv]
       _ = (Spec.map (CommRingCat.ofHom ψbar) ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(Ya, Oa (Ua ⊓ Ub))))))) ≫ X ≫ hOaffb.fromSpec := by
-          rw [← hXchart]; simp only [X, Category.assoc]
+          rw [← hXchart]; simp only [Category.assoc]
       _ = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(Yb, Ob (Ua ⊓ Ub)))))) ≫ (Xi ≫ X) ≫ hOaffb.fromSpec := by
-          rw [← hXired]; simp only [Xi, Category.assoc]
+          rw [← hXired]; simp only [Category.assoc]
       _ = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(Yb, Ob (Ua ⊓ Ub)))))) ≫ hOaffb.fromSpec := by
           rw [hXiX]
           erw [Category.id_comp]

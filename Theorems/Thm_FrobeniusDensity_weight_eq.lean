@@ -1,9 +1,14 @@
-import Mathlib.NumberTheory.ArithmeticFunction.Moebius
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.Set.Card
-import P2M.Util
-import P2M.Sol.S_FrobeniusDensity_weight_eq
+module
+public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import P2M.Util
+public import P2M.Sol.S_FrobeniusDensity_weight_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped Classical in
 theorem FrobeniusDensity.weight_eq {G : Type*} [Group G] [Finite G] (σ τ : G) :

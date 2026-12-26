@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Theorems.Thm_AutomorphicForm_archCasimirAt_eq_raising_lowering_of_isArchSmoothAt
-import Theorems.Thm_AutomorphicForm_archDerivAt_E_sub_archDerivAt_Fm_eq_smul_of_hasArchCharacterAt
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Theorems.Thm_AutomorphicForm_archCasimirAt_eq_raising_lowering_of_isArchSmoothAt
+public import Theorems.Thm_AutomorphicForm_archDerivAt_E_sub_archDerivAt_Fm_eq_smul_of_hasArchCharacterAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archCasimirAt_eq_smul_of_lower_eq_zero_of_hasArchCharacterAt
 
 set_option autoImplicit false
@@ -34,9 +39,8 @@ theorem main
   have hWE := congrFun (congrArg (archDerivAt hw .E) hW) g
   have hWF := congrFun (congrArg (archDerivAt hw .Fm) hW) g
   rw [archDerivAt_smul] at hWE hWF
-  simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at hWg hWE hWF
-  simp only [archDerivAt_zero, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.zero_apply, smul_eq_mul,
-    hWE, hWF]
+  simp only [Pi.sub_apply, Pi.smul_apply] at hWg hWE hWF
+  simp only [archDerivAt_zero, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.zero_apply, hWE, hWF]
   have hI2 : Complex.I ^ 2 = -1 := Complex.I_sq
   linear_combination (-(Complex.I / 2) + (1 / 4 : ℂ) * (Complex.I * k)) * hWg +
     ((1 / 4 : ℂ) * (k : ℂ) ^ 2 * φ g - (1 / 2 : ℂ) * (k : ℂ) * φ g) * hI2

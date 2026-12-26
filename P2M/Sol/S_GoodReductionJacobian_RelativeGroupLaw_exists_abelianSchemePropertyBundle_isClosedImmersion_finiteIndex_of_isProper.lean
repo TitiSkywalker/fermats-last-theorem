@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
-import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal_and_le_ker
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_eq_of_mem_irreducibleComponents_of_apply_closedPoint_mem
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_grpObj_eq
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isCommutative_of_isProper_of_geometricallyIntegral
-import Theorems.Thm_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
+public import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal_and_le_ker
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_eq_of_mem_irreducibleComponents_of_apply_closedPoint_mem
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_grpObj_eq
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isCommutative_of_isProper_of_geometricallyIntegral
+public import Theorems.Thm_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_abelianSchemePropertyBundle_isClosedImmersion_finiteIndex_of_isProper
 
 set_option autoImplicit false
@@ -237,7 +242,7 @@ theorem subset_range_mulMap_left (C₁ C₂ : Closeds N) (e₂ : clpt (LN.one pt
     (C₁ : Set N) ⊆ Set.range (mulMap LN C₁ C₂) := by
   let e₂' : Spec (CommRingCat.of k) ⟶ redSub C₂ := ratLift C₂ (LN.one pt) e₂
   have hb : ((redι C₁ ≫ gN) ≫ e₂') ≫ redι C₂ ≫ gN = redι C₁ ≫ gN := by
-    simp only [Category.assoc, e₂']
+    simp only [Category.assoc]
     rw [ratLift_over, Category.comp_id]
   have hj := lift_mulMap LN C₁ C₂ (redι C₁ ≫ gN) (𝟙 _) ((redι C₁ ≫ gN) ≫ e₂')
     (Category.id_comp _) hb
@@ -534,7 +539,7 @@ theorem abelianSchemePropertyBundle_A : AbelianSchemePropertyBundle k (fA LN) wh
   proper := inferInstance
   connectedFibres s := by
     have : (fA LN).base ⁻¹' {s} = Set.univ := by
-      ext a; simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_univ, iff_true]
+      ext a; simp only [Set.mem_preimage, Set.mem_univ, iff_true]
       exact Subsingleton.elim _ _
     rw [this]
     exact IrreducibleSpace.isIrreducible_univ (A LN) |>.isConnected

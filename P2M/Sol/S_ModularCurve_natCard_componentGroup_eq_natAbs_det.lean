@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_ComponentGroupOrder
-import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ComponentGroupOrder
+public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_natCard_componentGroup_eq_natAbs_det
 
 open ModularCurve Module

@@ -1,7 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_toricPoint_convMul_and_injective_and_mem_toricPts_iff_and_natCard
 
 set_option autoImplicit false
@@ -302,5 +306,4 @@ theorem solution
         O.toricPoint m hm (χ * χ').ofConv = O.toricPoint m hm χ.ofConv + O.toricPoint m hm χ'.ofConv) ∧
     Function.Injective (O.toricPoint m hm) ∧
     (∀ x : JZero (N₀ * p), x ∈ O.toricPts m ↔ ∃ χ, O.toricPoint m hm χ = x) ∧
-    Nat.card ↥(O.toricPts m) = m ^ O.toricRank := by
-  exact ⟨toricPoint_mul O hm, toricPoint_injective O hm, mem_toricPts_iff O hm, natCard_toricPts O hm⟩
+    Nat.card ↥(O.toricPts m) = m ^ O.toricRank := ⟨toricPoint_mul O hm, toricPoint_injective O hm, mem_toricPts_iff O hm, natCard_toricPts O hm⟩

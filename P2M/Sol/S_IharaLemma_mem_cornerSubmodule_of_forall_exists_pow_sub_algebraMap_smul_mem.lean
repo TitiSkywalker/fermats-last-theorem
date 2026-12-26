@@ -1,10 +1,14 @@
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Adjoin.Basic
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.RingTheory.Ideal.Maps
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.Adjoin.Basic
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaLemma_mem_cornerSubmodule_of_forall_exists_pow_sub_algebraMap_smul_mem
 
 set_option autoImplicit false
@@ -74,7 +78,7 @@ theorem solution
         rw [← Ideal.Quotient.algebraMap_eq, ← IsScalarTower.algebraMap_apply, ← he, RingEquiv.symm_apply_apply]
       refine ⟨{ χ₀ with commutes' := hχ₀ }, ?_, ?_⟩
       · ext b
-        simp only [RingHom.mem_ker]
+        simp only
         show e.symm (Ideal.Quotient.mk 𝔪 b) = 0 ↔ b ∈ 𝔪
         rw [map_eq_zero_iff _ e.symm.injective, Ideal.Quotient.eq_zero_iff_mem]
       · intro b a hba

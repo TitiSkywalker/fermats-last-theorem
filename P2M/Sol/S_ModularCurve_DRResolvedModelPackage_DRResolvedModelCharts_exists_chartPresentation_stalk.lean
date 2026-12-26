@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackage
-import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import Definitions.Def_ModularCurve_DRResolvedModelCharts
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_ModularCurve_X0MqResolvedTable
-import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
-import Theorems.Thm_ModularCurve_DRModelPackage_not_branchIdeal_le_branchIdeal_crossingPt
-import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_mem_support_iff_eq_addVal_of_comp_toCrossing_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
+public import Definitions.Def_ModularCurve_DRResolvedModelCharts
+public import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
+public import Theorems.Thm_ModularCurve_DRModelPackage_not_branchIdeal_le_branchIdeal_crossingPt
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_mem_support_iff_eq_addVal_of_comp_toCrossing_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRResolvedModelPackage_DRResolvedModelCharts_exists_chartPresentation_stalk
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero
@@ -328,7 +331,7 @@ theorem noZeroDivisors_of_maximalIdeal_eq_span {ϖ : A} (hϖ : IsLocalRing.maxim
   apply hnil (n + m)
   have : ((u * w : Aˣ) : A) * ϖ ^ (n + m) = 0 := by
     rw [← hxy, Units.val_mul, pow_add]; ring
-  simpa using (Units.mul_right_eq_zero (u * w)).mp this
+  exact (Units.mul_right_eq_zero (u * w)).mp this
 
 theorem eq_bot_or_eq_maximalIdeal_of_maximalIdeal_eq_span {ϖ : A} (hϖ : IsLocalRing.maximalIdeal A = Ideal.span {ϖ})
     (𝔔 : Ideal A) [h𝔔 : 𝔔.IsPrime] : 𝔔 = ⊥ ∨ 𝔔 = IsLocalRing.maximalIdeal A := by
@@ -364,7 +367,7 @@ theorem isPrime_span_pair_and_forall (t a b : A)
     rw [← hmax, hI]
     apply Ideal.span_mono
     intro z hz
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz ⊢
+    simp only [Set.mem_insert_iff] at hz ⊢
     tauto
   have hItop : I ≠ ⊤ := fun h => (IsLocalRing.maximalIdeal.isMaximal A).ne_top (top_le_iff.mp (h ▸ hIle))
   haveI : Nontrivial (A ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr hItop
@@ -649,7 +652,7 @@ theorem stalkClosedPointTo_cgerm (R : CommRingCat.{u}) {O : Type u} [CommRing O]
     (Scheme.stalkClosedPointTo (Spec.map φ)).hom (cgerm R ((Spec.map φ).base (IsLocalRing.closedPoint O)) c) = φ.hom c := by
   have h := Scheme.germ_stalkClosedPointTo_Spec (S := CommRingCat.of O) φ
   have h' := congrArg (fun f => f.hom ((Scheme.ΓSpecIso R).inv.hom c)) h
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h'
+  simp only [RingHom.coe_comp, Function.comp_apply] at h'
   rw [cgerm]
   erw [h']
   change φ.hom ((Scheme.ΓSpecIso R).hom.hom ((Scheme.ΓSpecIso R).inv.hom c)) = φ.hom c

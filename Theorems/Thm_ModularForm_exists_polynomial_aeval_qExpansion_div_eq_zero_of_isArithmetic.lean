@@ -1,10 +1,14 @@
-import Mathlib.NumberTheory.ModularForms.NormTrace
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
-import P2M.Util
-import P2M.Sol.S_ModularForm_exists_polynomial_aeval_qExpansion_div_eq_zero_of_isArithmetic
+module
+public import Mathlib.NumberTheory.ModularForms.NormTrace
+public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+public import Mathlib.RingTheory.LaurentSeries
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_exists_polynomial_aeval_qExpansion_div_eq_zero_of_isArithmetic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open UpperHalfPlane
 open scoped MatrixGroups

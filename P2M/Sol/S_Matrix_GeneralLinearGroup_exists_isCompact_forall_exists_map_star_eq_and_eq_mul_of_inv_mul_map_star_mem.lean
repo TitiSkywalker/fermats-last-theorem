@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_GeneralLinearGroup_exists_isCompact_forall_exists_map_star_eq_and_eq_mul_of_inv_mul_map_star_mem
 
 set_option autoImplicit false
@@ -87,7 +93,7 @@ theorem h₃ : starRingEnd ℂ lam₃ * ω₃ = lam₃ := by
   rw [Complex.ext_iff]
   constructor <;> simp <;> norm_num
 theorem lam₁_ne : starRingEnd ℂ lam₁ ≠ 0 := by simp [lam₁]
-theorem lam₂_ne : starRingEnd ℂ lam₂ ≠ 0 := by simp [lam₂, Complex.I_ne_zero]
+theorem lam₂_ne : starRingEnd ℂ lam₂ ≠ 0 := by simp [lam₂]
 theorem lam₃_ne : starRingEnd ℂ lam₃ ≠ 0 := by
   simp only [lam₃, starRingEnd_apply, ne_eq, star_eq_zero, div_eq_zero_iff]
   push Not

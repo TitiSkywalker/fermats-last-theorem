@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_MumfordUniformization
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Mumford_exists_periodField_completion
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordUniformization
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Mumford_exists_periodField_completion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
 set_option autoImplicit false

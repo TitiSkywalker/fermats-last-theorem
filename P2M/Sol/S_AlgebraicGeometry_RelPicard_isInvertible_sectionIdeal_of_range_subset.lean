@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_of_comap_of_support_subset_range
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_of_comap_of_support_subset_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_isInvertible_sectionIdeal_of_range_subset
 
 set_option autoImplicit false
@@ -30,10 +35,10 @@ theorem main
     pullback.map (U.ι ≫ c) u c u U.ι (𝟙 V) (𝟙 _) (by rw [Category.comp_id]) (by rw [Category.comp_id, Category.id_comp])
   have hjfst : j ≫ pullback.fst c u = pullback.fst (U.ι ≫ c) u ≫ U.ι := pullback.lift_fst _ _ _
   have hjsnd : j ≫ pullback.snd c u = pullback.snd (U.ι ≫ c) u := by
-    simp only [j, pullback.map, pullback.lift_snd, Category.comp_id]
+    simp only [j, pullback.lift_snd, Category.comp_id]
   have hrangej : Set.range j = pullback.fst c u ⁻¹' (U : Set C) := by
     rw [Scheme.Pullback.range_map]
-    simp [Scheme.Opens.range_ι]
+    simp
   let pW := pullback.snd (U.ι ≫ c) u
   haveI : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension 1) :=
     smoothOfRelativeDimension_isStableUnderBaseChange 1

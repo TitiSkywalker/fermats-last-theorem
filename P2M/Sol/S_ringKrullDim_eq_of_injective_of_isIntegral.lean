@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ringKrullDim_eq_of_injective_of_isIntegral
 
 set_option autoImplicit false
@@ -36,7 +42,7 @@ theorem exists_lift (hinj : Function.Injective (algebraMap A B)) :
       rw [← RingHom.ker_eq_comap_bot, (RingHom.injective_iff_ker_eq_bot _).mp hinj]
       exact bot_le
     obtain ⟨Q, -, hQp, hQ⟩ := Ideal.exists_ideal_over_prime_of_isIntegral p.last.asIdeal ⊥ hbot
-    exact ⟨RelSeries.singleton _ ⟨Q, hQp⟩, rfl, by simpa using hQ⟩
+    exact ⟨RelSeries.singleton _ ⟨Q, hQp⟩, rfl, hQ⟩
   | succ n ih =>
     intro p hp
     have hpos : p.length ≠ 0 := by omega

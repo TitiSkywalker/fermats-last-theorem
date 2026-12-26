@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_AddCommGroup_exists_addEquiv_prod_torsionBy_apply_eq_of_forall_exists_ne_smul
-import Theorems.Thm_WeierstrassCurve_exists_addMonoidHom_vcInvFun_pow_heq_and_forall_exists_ne_smul_of_char_two
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_variableChange_mk_smul_eq_self_of_sq_eq_neg_one
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_AddCommGroup_exists_addEquiv_prod_torsionBy_apply_eq_of_forall_exists_ne_smul
+public import Theorems.Thm_WeierstrassCurve_exists_addMonoidHom_vcInvFun_pow_heq_and_forall_exists_ne_smul_of_char_two
+public import Theorems.Thm_WeierstrassCurve_variableChange_mk_smul_eq_self_of_sq_eq_neg_one
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+public import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_j_eq_1728_torsion_basis_heq_vcInvFun_of_order_four
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -212,7 +215,7 @@ theorem exists_common_scalar {p : ℕ} [Fact p.Prime] (e : ZMod p × ZMod p ≃+
     intro v
     obtain ⟨w, rfl⟩ := e.surjective v
     rw [← map_zsmul, show (p : ℤ) • w = 0 from ?_, map_zero]
-    ext <;> simp [zsmul_eq_mul]
+    ext <;> simp
   have hzs : ∀ (m n : ℤ) (v : V), (m : ZMod p) = n → m • v = n • v := by
     intro m n v hmn
     obtain ⟨k, hk⟩ := (ZMod.intCast_eq_intCast_iff_dvd_sub n m p).mp hmn.symm
@@ -252,8 +255,7 @@ theorem natDegree_Phi_add_X_mul_PsiSq_le (W : WeierstrassCurve L) (m : ℕ) (hm 
 abbrev EA (A : L) : WeierstrassCurve L := ⟨0, 0, 0, A, 0⟩
 
 theorem EA_Δ (A : L) : (EA A).Δ = -64 * A ^ 3 := by
-  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈]; ring
+  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]; ring
 
 theorem EA_c₄ (A : L) : (EA A).c₄ = -48 * A := by
   simp only [WeierstrassCurve.c₄, WeierstrassCurve.b₂, WeierstrassCurve.b₄]; ring
@@ -321,7 +323,7 @@ theorem exists_addOrderOf_eq_and_ne_nsmul [IsAlgClosed L] (A : L) (hA : A ≠ 0)
       have : (2 : L) * a ^ 2 = 0 := by linear_combination -h3a - ha
       simpa [h2] using this
     have hneg : -Point.some a 0 hns = Point.some a 0 hns := by
-      rw [Point.neg_some]; congr 1; simp [WeierstrassCurve.Affine.negY]
+      rw [Point.neg_some]; congr 1; simp
     have h2T : (2 : ℕ) • Point.some a 0 hns = 0 := by
       rw [two_nsmul]; nth_rewrite 1 [← hneg]; rw [neg_add_cancel]
     have hord : addOrderOf (Point.some a 0 hns) = 2 :=
@@ -496,7 +498,7 @@ theorem exists_addOrderOf_eq_and_ne_nsmul [IsAlgClosed L] (A : L) (hA : A ≠ 0)
       have hpos : 0 < a * a + 1 := by nlinarith
       have hle := Int.le_of_dvd hpos hdvd
       have hqm' : ((m : ℤ)) ^ 2 + 1 < q := by exact_mod_cast hqm
-      rcases ha with rfl | rfl <;> nlinarith
+      rcases ha with rfl | rfl <;> linarith
     have hroot : ∀ (x y : L) (h : (EA A).toAffine.Nonsingular x y),
         (p : ℤ) • Point.some x y h = 0 → F.IsRoot x := by
       intro x y h hpT
@@ -549,7 +551,7 @@ theorem exists_addOrderOf_eq_and_ne_nsmul [IsAlgClosed L] (A : L) (hA : A ≠ 0)
     have h4 : 4 * m ^ 2 ≤ (p - 1) ^ 2 := by nlinarith
     have hp1 : 1 ≤ p := hp.one_lt.le
     zify [hp1, Nat.one_le_iff_ne_zero.mpr (show p ^ 2 ≠ 0 by positivity)] at hfinal h4 hmle
-    nlinarith
+    linarith
 
 theorem main_of_two_ne_zero [IsAlgClosed L] (M : ℕ) [NeZero M] (hM : (M : L) ≠ 0) (h2 : (2 : L) ≠ 0) :
     ∃ (E₀ : WeierstrassCurve L) (_ : E₀.IsElliptic) (σ : WeierstrassCurve.VariableChange L)
@@ -582,8 +584,7 @@ theorem main_of_two_ne_zero [IsAlgClosed L] (M : ℕ) [NeZero M] (hM : (M : L) �
     rw [xy_vcHom, xy_vcHom, xy_neg]
     rcases xy P with _ | ⟨x, y⟩
     · rfl
-    · simp only [Option.map_some, vcXInv, vcYInv, Affine.negY, sub_zero, zero_mul,
-        Option.some.injEq, Prod.mk.injEq]
+    · simp only [Option.map_some, vcXInv, vcYInv, Affine.negY, sub_zero, Option.some.injEq, Prod.mk.injEq]
       constructor
       · linear_combination (((u⁻¹ : Lˣ) : L) ^ 2 * x - x) * hi2
       · linear_combination (((u⁻¹ : Lˣ) : L) ^ 4 * y - ((u⁻¹ : Lˣ) : L) ^ 2 * y + y) * hi2
@@ -617,8 +618,7 @@ abbrev E2 (K : Type*) [Field K] : WeierstrassCurve K := ⟨0, 0, 1, 0, 0⟩
 
 theorem E2_Δ [CharP K 2] : (E2 K).Δ = 1 := by
   have h2 : (2 : K) = 0 := CharTwo.two_eq_zero
-  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈]
+  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]
   linear_combination (-14 : K) * h2
 
 theorem isElliptic_E2 [CharP K 2] : (E2 K).IsElliptic := ⟨by rw [E2_Δ]; exact isUnit_one⟩

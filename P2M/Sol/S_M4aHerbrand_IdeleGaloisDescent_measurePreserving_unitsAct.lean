@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_IdeleGaloisDescent_measurePreserving_unitsAct
 
 set_option autoImplicit false

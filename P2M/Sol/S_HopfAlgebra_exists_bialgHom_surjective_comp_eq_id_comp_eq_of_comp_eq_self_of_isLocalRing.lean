@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_bialgHom_surjective_comp_eq_id_comp_eq_of_comp_eq_self_of_isLocalRing
 
 set_option autoImplicit false
@@ -109,7 +115,7 @@ theorem h_coassoc :
   let a₂ := fun j => Coalgebra.Repr.arbitrary R ((reprI H c).right j)
   have key := congrArg (TensorProduct.map q.toLinearMap (TensorProduct.map q.toLinearMap q.toLinearMap))
     (Coalgebra.sum_tmul_tmul_eq (reprI H c) a₁ a₂)
-  simp only [map_sum, TensorProduct.map_tmul, AlgHom.toLinearMap_apply] at key
+  simp only [map_sum, AlgHom.toLinearMap_apply] at key
   rw [AlgHom.comp_apply, AlgHom.comp_apply, AlgHom.comp_apply, comulAlgHom_eq_sum' c (reprI H c), map_sum, map_sum,
     map_sum]
   simp only [Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq, comulAlgHom_q_eq_sum H _ (a₁ _),
@@ -154,7 +160,7 @@ theorem isCocomm [Coalgebra.IsCocomm R A] : letI := bialgebra H; Coalgebra.IsCoc
   change (TensorProduct.comm R C C) (comulAlgHom q i c) = comulAlgHom q i c
   have key := congrArg (TensorProduct.map q.toLinearMap q.toLinearMap) (Coalgebra.comm_comul R (i c))
   rw [← (reprI H c).eq, map_sum, map_sum, map_sum] at key
-  simp only [TensorProduct.comm_tmul, TensorProduct.map_tmul, AlgHom.toLinearMap_apply] at key
+  simp only [TensorProduct.comm_tmul, TensorProduct.map_tmul] at key
   rw [comulAlgHom_eq_sum' c (reprI H c), map_sum]
   simp only [TensorProduct.comm_tmul]
   exact key

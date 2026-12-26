@@ -1,17 +1,16 @@
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.Order.SupIndep
-import Theorems.Thm_CuspForm_exists_isPrimitiveForm_basis_gammaH_and_heckeTLinH_and_diamondLinH_and_heckeULinH_apply
-import Theorems.Thm_Module_End_nonempty_basis_fin_one_and_finrank_iInf_eigenspace_eq_one_of_iSupIndep_of_cyclic
-import Theorems.Thm_CuspForm_heckeULinH_comm
-import Theorems.Thm_Module_End_mem_span_prod_apply_and_finrank_iInf_eigenspace_le_one_of_divisorString
-import Theorems.Thm_Module_End_exists_mem_adjoin_apply_eq_self_and_apply_eq_zero_of_forall_ne_exists_ne
-import Theorems.Thm_CuspForm_IsPrimitiveForm_level_eq_and_qCoeff_eq_of_forall_prime_notMem_qCoeff_eq
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Theorems.Thm_CuspForm_exists_isPrimitiveForm_basis_gammaH_and_heckeTLinH_and_diamondLinH_and_heckeULinH_apply
+public import Theorems.Thm_Module_End_nonempty_basis_fin_one_and_finrank_iInf_eigenspace_eq_one_of_iSupIndep_of_cyclic
+public import Theorems.Thm_CuspForm_heckeULinH_comm
+public import Theorems.Thm_Module_End_mem_span_prod_apply_and_finrank_iInf_eigenspace_le_one_of_divisorString
+public import Theorems.Thm_Module_End_exists_mem_adjoin_apply_eq_self_and_apply_eq_zero_of_forall_ne_exists_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_nonempty_basis_fin_one_gammaH_and_finrank_eigenspace_eq_one
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 Ihara.instGroupIharaAmalgam
 attribute [-simp] FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.coe_iota1 Ihara.coe_iota1SL Ihara.iota1Mat_apply_one_zero Ihara.iota1Mat_apply_zero_zero Ihara.iota1Mat_apply_zero_one Ihara.iota1Mat_apply_one_one Ihara.coe_iota0 Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway CuspForm.Gamma1Hecke.redMatrix_apply_one_one CuspForm.Gamma1Hecke.redMatrix_apply_one_zero CuspForm.Gamma1Hecke.lift_infty CuspForm.Gamma1Hecke.heckeRep_infty CuspForm.Gamma1Hecke.heckeRep_coe CuspForm.Gamma1Hecke.wt_infty CuspForm.Gamma1Hecke.redMatrix_apply_zero_one CuspForm.coe_slashLinOfMemGamma0_apply CuspForm.Gamma1Hecke.wt_coe CuspForm.Gamma1Hecke.lift_coe CuspForm.Gamma1Hecke.redMatrix_apply_zero_zero CuspForm.coe_heckeTOne CuspForm.coe_heckeTLinOne_apply CuspForm.coe_slashOfMemGamma0 CuspForm.PeterssonCoset.mapGL_apply
@@ -99,7 +98,7 @@ theorem G_mem_V (i : Fin 𝒟.n) {d : ℕ} (hd : d ∣ M / 𝒟.L i) : 𝒟.G i 
 theorem range_vec_image (i : Fin 𝒟.n) :
     vec 𝒟 '' (Sigma.fst ⁻¹' {i}) = Set.range fun d : ↥(Nat.divisors (M / 𝒟.L i)) => 𝒟.G i (d : ℕ) := by
   ext w
-  simp only [Set.mem_image, Set.mem_preimage, Set.mem_singleton_iff, Set.mem_range, vec]
+  simp only [Set.mem_image, Set.mem_preimage, Set.mem_singleton_iff, Set.mem_range]
   constructor
   · rintro ⟨⟨j, d⟩, rfl, rfl⟩; exact ⟨d, rfl⟩
   · rintro ⟨d, rfl⟩; exact ⟨⟨i, d⟩, rfl, rfl⟩
@@ -491,7 +490,7 @@ theorem eigen_le_one (χ : ↥(𝔸 M H S) →ₐ[ℂ] ℂ) :
     have hx2 : (x : W M H) ∈ V 𝒟 i ⊓ ⨅ a : ↥(𝔸 M H S),
         Module.End.eigenspace (a : Module.End ℂ (W M H)) (χ a) := x.2
     rw [Submodule.mem_inf, Submodule.mem_iInf] at hx2
-    simp only [φ, Submodule.coe_inclusion]
+    simp only [φ]
     have := hx2.2 ⟨CuspForm.heckeULinH 2 q, Algebra.subset_adjoin (Or.inr (Or.inl ⟨q, hq'.1, hqM, rfl⟩))⟩
     rw [Module.End.mem_eigenspace_iff] at this
     simp only [lam, dif_pos (And.intro hq'.1 hqM)]

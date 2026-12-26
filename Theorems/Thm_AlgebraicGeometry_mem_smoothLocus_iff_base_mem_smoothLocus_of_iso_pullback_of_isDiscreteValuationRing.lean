@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_mem_smoothLocus_iff_base_mem_smoothLocus_of_iso_pullback_of_isDiscreteValuationRing
+module
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_mem_smoothLocus_iff_base_mem_smoothLocus_of_iso_pullback_of_isDiscreteValuationRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

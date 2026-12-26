@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_CohCarrier_Lower
-import Definitions.Def_ModularCurve_PeriodMap
-import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_CohCarrier_Lower
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
+public import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_heckeT_sub_smul_mem_parabolicHoms_gammaH_of_modEq_one
 
 set_option autoImplicit false
@@ -36,7 +41,7 @@ theorem conj_T_zpow_eq_unipMat (δ : SL(2, ℤ)) (m : ℤ) :
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul,
     Matrix.SpecialLinearGroup.SL2_inv_expl, ModularGroup.coe_T_zpow m]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, unipMat]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
   · linear_combination hdet
   · ring
   · ring
@@ -143,7 +148,7 @@ theorem conjUpperMat_sign_mul (ℓ : ℕ) {ε : SL(2, ℤ)} (hε : ε = 1 ∨ ε
       conjUpperMat ℓ Y hY = -conjUpperMat ℓ X h' := by
     intro Y hY hXY; subst hXY
     refine SL2_ext ?_ ?_ ?_ ?_ <;>
-      simp [conjUpperMat, Matrix.SpecialLinearGroup.coe_neg, Int.neg_ediv_of_dvd h']
+      simp [Matrix.SpecialLinearGroup.coe_neg, Int.neg_ediv_of_dvd h']
   rcases hε with rfl | rfl
   · exact (key1 _ h (one_mul X)).trans (one_mul _).symm
   · exact (key2 _ h (neg_one_mul X)).trans (neg_one_mul _).symm
@@ -177,10 +182,10 @@ theorem exists_conj_of_col_congr (N : ℕ) (σ₁ σ₂ : SL(2, ℤ))
     have h := Matrix.SpecialLinearGroup.det_coe σ₂; rwa [Matrix.det_fin_two] at h
   have hτ00 : τ 0 0 = σ₂ 1 1 * σ₁ 0 0 - σ₂ 0 1 * σ₁ 1 0 := by
     rw [hτ, Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.SL2_inv_expl]
-    simp [Matrix.mul_apply, Fin.sum_univ_two]; ring
+    simp [Matrix.mul_apply]; ring
   have hτ10 : τ 1 0 = -(σ₂ 1 0) * σ₁ 0 0 + σ₂ 0 0 * σ₁ 1 0 := by
     rw [hτ, Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.SL2_inv_expl]
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   have hτdet : τ 0 0 * τ 1 1 - τ 0 1 * τ 1 0 = 1 := by
     have h := Matrix.SpecialLinearGroup.det_coe τ; rwa [Matrix.det_fin_two] at h
   have c00 : ((τ 0 0 : ℤ) : ZMod N) = 1 := by
@@ -202,9 +207,9 @@ theorem exists_conj_of_col_congr (N : ℕ) (σ₁ σ₂ : SL(2, ℤ))
         τ i 0 * (ModularGroup.T ^ (-(τ 0 1))) 0 j + τ i 1 * (ModularGroup.T ^ (-(τ 0 1))) 1 j := by
       intro i j
       rw [Matrix.SpecialLinearGroup.coe_mul]
-      simp [Matrix.mul_apply, Fin.sum_univ_two]
+      simp [Matrix.mul_apply]
     rw [Gamma_mem, hW, hmul, hmul, hmul, hmul, ModularGroup.coe_T_zpow]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, mul_one, mul_zero, add_zero]
     push_cast
     refine ⟨c00, ?_, c10, ?_⟩
@@ -223,7 +228,7 @@ theorem Gamma_le_GammaH (N : ℕ) [NeZero N] (H : Subgroup (ZMod N)ˣ) : Gamma N
   refine mem_GammaH_iff.mpr ⟨h0, ?_⟩
   have : gamma0Units N ⟨A, h0⟩ = 1 := by
     apply Units.ext
-    simp only [gamma0Units, MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
+    simp only [MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
     exact h11
   rw [this]; exact one_mem H
 
@@ -286,7 +291,7 @@ theorem pOf_eq (δ : SL(2, ℤ)) (r : ↥(GammaH N H)) :
     pOf δ r = (r : SL(2, ℤ)) 1 1 * δ 0 0 - (r : SL(2, ℤ)) 0 1 * δ 1 0 := by
   unfold pOf
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.SL2_inv_expl]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
   ring
 
 variable (δ : SL(2, ℤ)) (h : ℤ) (ε : SL(2, ℤ)) (hε : ε = 1 ∨ ε = -1) (u : ↥(GammaH N H))
@@ -691,11 +696,10 @@ theorem exists_mul_dvd (δ : SL(2, ℤ)) : ∃ g ∈ GammaH N H, (ℓ : ℤ) ∣
         apply Units.ext
         show (((g₀ 1 1 : ℤ)) : ZMod N) = 1
         rw [hg₀]
-        simpa using hx
+        exact hx
       rw [this]; exact one_mem H
     · rw [hg₀, Matrix.SpecialLinearGroup.coe_mul]
-      simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-        Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+      simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
       exact dvd_add (dvd_mul_right _ _) (dvd_mul_of_dvd_right he _)
   · obtain ⟨x, z, hxz⟩ := (Prime.coprime_iff_not_dvd hprime).mpr he
     refine ⟨ModularGroup.T ^ (-(δ 0 0 * z)), ?_, ?_⟩
@@ -706,7 +710,7 @@ theorem exists_mul_dvd (δ : SL(2, ℤ)) : ∃ g ∈ GammaH N H, (ℓ : ℤ) ∣
       rw [this]; exact uMat_mem_GammaH N H _
     rw [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_zpow]
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, one_mul]
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
     exact ⟨δ 0 0 * x, by linear_combination (-(δ 0 0)) * hxz⟩
 
 include hℓ hℓN hℓ1 in
@@ -728,7 +732,7 @@ theorem heckeT_apply_signed_parabolic (φ : H1 N H A) (δ : SL(2, ℤ)) (h : ℤ
 
 theorem conjUpperMat_neg_one (hn : (ℓ : ℤ) ∣ (-1 : SL(2, ℤ)) 0 1) : conjUpperMat ℓ (-1) hn = -1 := by
   refine SL2_ext ?_ ?_ ?_ ?_ <;>
-    simp [conjUpperMat, Matrix.SpecialLinearGroup.coe_neg]
+    simp [Matrix.SpecialLinearGroup.coe_neg]
 
 theorem conjUpperMat_congr' {X Y : SL(2, ℤ)} (hXY : X = Y) (hX : (ℓ : ℤ) ∣ X 0 1) (hY : (ℓ : ℤ) ∣ Y 0 1) :
     conjUpperMat ℓ X hX = conjUpperMat ℓ Y hY := by

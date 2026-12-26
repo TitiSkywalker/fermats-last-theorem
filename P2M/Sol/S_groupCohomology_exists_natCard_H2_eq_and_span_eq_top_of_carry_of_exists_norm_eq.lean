@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_CyclicCarry
-import Theorems.Thm_groupCohomology_exists_natCard_H2_eq_and_span_eq_top_of_map_res_inf_smul_eq_zero
-import Theorems.Thm_groupCohomology_map_carry_H2pi_eq_smul_carry
-import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
-import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_CyclicCarry
+public import Theorems.Thm_groupCohomology_exists_natCard_H2_eq_and_span_eq_top_of_map_res_inf_smul_eq_zero
+public import Theorems.Thm_groupCohomology_map_carry_H2pi_eq_smul_carry
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_natCard_H2_eq_and_span_eq_top_of_carry_of_exists_norm_eq
 
 set_option autoImplicit false
@@ -52,7 +55,7 @@ theorem solution
     intro z
     have := congrArg (fun F => (ModuleCat.Hom.hom F) z) hcomp
     have h__af := this.symm
-    simp [ModuleCat.hom_comp, LinearMap.comp_apply] at h__af
+    simp [LinearMap.comp_apply] at h__af
     exact h__af
 
   have hj : Function.Injective j := by

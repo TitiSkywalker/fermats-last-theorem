@@ -1,19 +1,19 @@
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_ProductionPins
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Theorems.Thm_NumberField_AdelicFourier_forall_addChar_finitePart_mul_eq_one_iff_mem_traceDual
-import Theorems.Thm_NumberField_AdelicFourier_exists_ne_zero_apply_eq_fourierChar_trace_of_isGlobalAddChar
-import Theorems.Thm_AutomorphicForm_norm_integral_weyl_unipotent_mul_addChar_le_polyDecay_of_unitary
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_ProductionPins
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Theorems.Thm_NumberField_AdelicFourier_forall_addChar_finitePart_mul_eq_one_iff_mem_traceDual
+public import Theorems.Thm_NumberField_AdelicFourier_exists_ne_zero_apply_eq_fourierChar_trace_of_isGlobalAddChar
+public import Theorems.Thm_AutomorphicForm_norm_integral_weyl_unipotent_mul_addChar_le_polyDecay_of_unitary
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_summable_whittakerCoefficient_bruhatEisenstein_of_one_lt_re_of_unitary
@@ -63,7 +63,7 @@ private lemma exists_pow_subset_of_mem_nhds
     (γ.isUnit.map MonoidWithZeroHom.ValueGroup₀.embedding).ne_zero
   obtain ⟨k, hk⟩ := exists_exp_neg_natCast_lt hγ0
   refine ⟨k, fun y hy hle => hut (hγ ?_)⟩
-  simp only [Set.mem_setOf_eq]
+  simp only
   show Valued.v.restrict y < γ.1
   rw [Valuation.restrict_lt_iff_lt_embedding]
   exact lt_of_le_of_lt hle hk
@@ -110,7 +110,7 @@ private theorem exists_level_smul_integral_subset {U : Set 𝔸f} (hU : U ∈ nh
       rw [map_pow, ← exp_neg_one_pow]
       refine pow_le_pow_left' ?_ _
       have := (v.intValuation_le_pow_iff_mem (π v) 1).mpr (by simpa using hπmem v)
-      simpa using this
+      exact this
     have h2 : (∏ w ∈ hIfin.toFinset.erase v, v.intValuation (π w ^ k w)) ≤ 1 :=
       Finset.prod_le_one (fun _ _ => zero_le') (fun w _ => v.intValuation_le_one _)
     calc (∏ w ∈ hIfin.toFinset.erase v, v.intValuation (π w ^ k w))
@@ -231,7 +231,7 @@ private theorem setIntegral_adelicBox_addChar_neg_algebraMap_mul
     have heq : (Equiv.addLeft y₀) '' adelicBox F = (fun x => y₀ + x) '' adelicBox F := rfl
     rw [heq, hmp.setIntegral_image_emb hemb f (adelicBox F)]
     have hsplit : ∀ x, f (y₀ + x) = c * f x := fun x => by
-      simp only [hf, hc, α𝔸, mul_add, neg_add, ψ.map_add_eq_mul]
+      simp only [hf, hc, mul_add, neg_add, ψ.map_add_eq_mul]
     simp_rw [hsplit]
     exact integral_const_mul c _
   have hI := step1.trans step2

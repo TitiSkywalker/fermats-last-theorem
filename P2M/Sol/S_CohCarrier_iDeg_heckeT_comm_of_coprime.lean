@@ -1,9 +1,12 @@
-import Definitions.Def_CohCarrier_Level
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Algebra.BigOperators.GroupWithZero.Action
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Mathlib.Algebra.Field.ZMod
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_iDeg_heckeT_comm_of_coprime
 
 set_option autoImplicit false
@@ -42,8 +45,7 @@ theorem seedSection_section (f : G' →* G) (K : Subgroup G)
   set e := Equiv.ofBijective _ ⟨comapQuotientMap_injective f K, hsurj⟩
   calc ((seedSection f K hsurj q : G) : G ⧸ K)
       = comapQuotientMap f K ((Quotient.out (e.symm q) : G') : G' ⧸ K.comap f) := rfl
-    _ = comapQuotientMap f K (e.symm q) := by
-        exact congrArg (comapQuotientMap f K) (Quotient.out_eq' (e.symm q))
+    _ = comapQuotientMap f K (e.symm q) := congrArg (comapQuotientMap f K) (Quotient.out_eq' (e.symm q))
     _ = q := e.apply_symm_apply q
 
 noncomputable def seedTransversal (f : G' →* G) (K : Subgroup G)
@@ -148,7 +150,7 @@ variable {M M' : ℕ} {H : Subgroup (ZMod M)ˣ} {H' : Subgroup (ZMod M')ˣ} {d �
 theorem comap_GammaHUpper_iotaDeg [NeZero d] (h : LevelLE M M' H H' d) (hℓd : Nat.Coprime ℓ d) :
     (GammaHUpper M H ℓ).comap (iotaDeg M M' H H' d h) = GammaHUpper M' H' ℓ := by
   ext γ
-  simp only [Subgroup.mem_comap, GammaHUpper, Subgroup.mem_subgroupOf, mem_Gamma0Upper]
+  simp only [GammaHUpper, Subgroup.mem_subgroupOf, mem_Gamma0Upper]
   show ((conjLowerMat d (γ : SL(2, ℤ)) (h.dvd_entry γ) : SL(2, ℤ)) 0 1 : ZMod ℓ) = 0
     ↔ ((γ : SL(2, ℤ)) 0 1 : ZMod ℓ) = 0
   rw [conjLowerMat_01, ZMod.intCast_zmod_eq_zero_iff_dvd, ZMod.intCast_zmod_eq_zero_iff_dvd]
@@ -182,7 +184,7 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 theorem mul_inv_apply_01 (x y : SL(2, ℤ)) : (x * y⁻¹) 0 1 = -(x 0 0 * y 0 1) + x 0 1 * y 0 0 := by
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two,
     Matrix.mul_apply, Fin.sum_univ_two]
-  simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
+  simp only [Fin.isValue, Matrix.of_apply, Matrix.empty_val', Matrix.cons_val_fin_one,
     Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
 

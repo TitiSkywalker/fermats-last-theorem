@@ -1,14 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_eq_of_goodPt_of_reads_twoChartIntegralModel_of_eq_two
 
 set_option autoImplicit false
@@ -88,7 +90,7 @@ theorem chartFin_spec {R F : Type u} [CommRing R] [Field F] [Algebra R F] (j : F
       rw [hy''z, Ideal.mem_comap] at hmem
       exact z.2.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem hu)
     · have := congrArg Subtype.val hab'
-      simp only [Subalgebra.coe_mul, coe_chartIncl, map_pow, SubmonoidClass.coe_pow] at this
+      simp only [Subalgebra.coe_mul, coe_chartIncl, SubmonoidClass.coe_pow] at this
       exact this.symm
     · intro hb
       rw [hy''z, Ideal.mem_comap]
@@ -105,7 +107,7 @@ theorem chartFin_spec {R F : Type u} [CommRing R] [Field F] [Algebra R F] (j : F
   obtain ⟨hV, hS⟩ := hc b hst
   refine ⟨hV, hS.trans ⟨fun hm => ?_, fun hb => ?_⟩⟩
   · obtain ⟨g, h, hh, hg, hbh⟩ := hm.1 y rfl
-    have hbh' : b * h = g := Subtype.ext (by simpa using hbh)
+    have hbh' : b * h = g := Subtype.ext (hbh)
     have : b * h ∈ y.asIdeal := hbh' ▸ hg
     exact ((y.2.mem_or_mem this).resolve_right hh)
   · refine ⟨fun y₂ hy₂ => ?_, fun y'' hy'' => ?_⟩
@@ -152,7 +154,7 @@ theorem chartInf_spec {R F : Type u} [CommRing R] [Field F] [Algebra R F] (j : F
       rw [hy''z, Ideal.mem_comap] at hmem
       exact z.2.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem hu)
     · have := congrArg Subtype.val hab'
-      simp only [Subalgebra.coe_mul, coe_chartIncl, map_pow, SubmonoidClass.coe_pow] at this
+      simp only [Subalgebra.coe_mul, coe_chartIncl, SubmonoidClass.coe_pow] at this
       exact this.symm
     · intro hb
       rw [hy''z, Ideal.mem_comap]
@@ -169,7 +171,7 @@ theorem chartInf_spec {R F : Type u} [CommRing R] [Field F] [Algebra R F] (j : F
   obtain ⟨hV, hS⟩ := hc b hst
   refine ⟨hV, hS.trans ⟨fun hm => ?_, fun hb => ?_⟩⟩
   · obtain ⟨g, h, hh, hg, hbh⟩ := hm.2 y rfl
-    have hbh' : b * h = g := Subtype.ext (by simpa using hbh)
+    have hbh' : b * h = g := Subtype.ext (hbh)
     have : b * h ∈ y.asIdeal := hbh' ▸ hg
     exact ((y.2.mem_or_mem this).resolve_right hh)
   · refine ⟨fun y'' hy'' => ?_, fun y₂ hy₂ => ?_⟩

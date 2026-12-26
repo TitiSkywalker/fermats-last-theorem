@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_ExtraLevel_exists_transfer_forall_factorsThrough_iff
 
 set_option autoImplicit false
@@ -162,7 +167,7 @@ theorem transfer (ℓ ℓ' : ℕ) [Fact ℓ'.Prime] (hcop : ℓ.Coprime ℓ')
     intro T t x
     constructor
     · rintro ⟨P₀, hP₀⟩
-      refine ⟨⟨P₀ ≫ K'.levK, ?_⟩, ⟨P₀, rfl⟩, Subtype.ext (by simpa [mapPt_coe, Category.assoc] using hP₀)⟩
+      refine ⟨⟨P₀ ≫ K'.levK, ?_⟩, ⟨P₀, rfl⟩, Subtype.ext (by simpa [mapPt_coe] using hP₀)⟩
       rw [Category.assoc, ← hg, ← Category.assoc (K'.levK), ← Category.assoc, hP₀]; exact x.2
     · rintro ⟨y, ⟨P₀, hP₀⟩, hy⟩
       refine ⟨P₀, ?_⟩
@@ -199,7 +204,7 @@ theorem transfer (ℓ ℓ' : ℕ) [Fact ℓ'.Prime] (hcop : ℓ.Coprime ℓ')
     let y₁ : SchemeHomOver t X.f := ⟨g₁ ≫ K'.levK, by simp only [t, Category.assoc]⟩
     let y₂ : SchemeHomOver t X.f := ⟨g₂ ≫ K'.levK, ht₂⟩
     have hy : y₁ = y₂ := hinj t y₁ y₂ ⟨g₁, rfl⟩ ⟨g₂, rfl⟩
-      (Subtype.ext (by simp only [mapPt_coe, y₁, y₂, Category.assoc]; simpa only [Category.assoc] using h12))
+      (Subtype.ext (by simp only [mapPt_coe, y₁, y₂, Category.assoc]; simpa only using h12))
     have := congrArg Subtype.val hy
     exact (cancel_mono K'.levK).mp this
   refine ⟨{ K := K'.K

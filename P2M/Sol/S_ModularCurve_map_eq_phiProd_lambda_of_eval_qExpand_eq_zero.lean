@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LambdaSeries
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LambdaSeries
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_map_eq_phiProd_lambda_of_eval_qExpand_eq_zero
 
 set_option autoImplicit false
@@ -49,7 +55,7 @@ theorem pow (hx : SuppGE a x) : ∀ m : ℕ, SuppGE (m * a) (x ^ m)
   | 0 => by rw [pow_zero, Nat.cast_zero, zero_mul]; exact one'
   | m + 1 => by rw [pow_succ, Nat.cast_succ, add_mul, one_mul]; exact (pow hx m).mul hx
 
-theorem pow0 (hx : SuppGE 0 x) (m : ℕ) : SuppGE 0 (x ^ m) := by simpa using hx.pow m
+theorem pow0 (hx : SuppGE 0 x) (m : ℕ) : SuppGE 0 (x ^ m) := hx.pow m
 
 theorem qExpand' (hx : SuppGE a x) (N : ℕ) [NeZero N] : SuppGE (N * a) (ModularCurve.qExpand R N x) := by
   intro k hk
@@ -117,13 +123,13 @@ theorem suppGE_lambdaInt_and_coeff : SuppGE 1 lambdaInt ∧ lambdaInt.coeff 1 = 
       PowerSeries.coeff_zero_eq_constantCoeff, constantCoeff_etaProd]
   have hAs : SuppGE 0 A := hE.pow0 8
   have hA0 : A.coeff 0 = 1 := by rw [hA, coeff_pow_of_suppGE_zero hE, hE0, one_pow]
-  have hXs : SuppGE 0 X := by rw [hX]; simpa using (hE.pow0 16).qExpand' 4
+  have hXs : SuppGE 0 X := by rw [hX]; exact (hE.pow0 16).qExpand' 4
   have hX0 : X.coeff 0 = 1 := by
     have h := qExpand_coeff_mul 4 (HahnSeries.ofPowerSeries ℤ ℤ etaProd ^ 16) 0
     rw [mul_zero] at h
     rw [hX, h, coeff_pow_of_suppGE_zero hE, hE0, one_pow]
   have hD : SuppGE 0 (HahnSeries.ofPowerSeries ℤ ℤ dedekindEtaUnitInv) := SuppGE.ofPowerSeries' _
-  have hYs : SuppGE 0 Y := by rw [hY]; simpa using hD.qExpand' 2
+  have hYs : SuppGE 0 Y := by rw [hY]; exact hD.qExpand' 2
   have hY0 : Y.coeff 0 = 1 := by
     have h := qExpand_coeff_mul 2 (HahnSeries.ofPowerSeries ℤ ℤ dedekindEtaUnitInv) 0
     rw [mul_zero] at h

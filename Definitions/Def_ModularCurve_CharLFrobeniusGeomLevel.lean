@@ -1,13 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_FrobeniusEndo
-import Definitions.Def_AlgebraicCurve_FrobeniusEndoPic0
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_FibrePoly
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicCurve_FrobeniusEndo
+public import Definitions.Def_AlgebraicCurve_FrobeniusEndoPic0
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_FibrePoly
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -347,8 +353,7 @@ theorem frobeniusPushforwardGeomLevel_single (w : Place K (modularFunctionFieldC
     (n : ℤ) :
     frobeniusPushforwardGeomLevel K N data hKr (Finsupp.single w n)
       = Finsupp.single (frobOnPlacesGeomLevel K N data hKr w) n := by
-  simp [frobeniusPushforwardGeomLevel, Finsupp.mapDomain.addMonoidHom_apply,
-    Finsupp.mapDomain_single]
+  simp [frobeniusPushforwardGeomLevel, Finsupp.mapDomain.addMonoidHom_apply]
 
 @[simp]
 theorem frobeniusPullbackGeomLevel_single (w : Place K (modularFunctionFieldC K N))
@@ -390,7 +395,7 @@ theorem exists_ramification_frobenius (w : Place K (modularFunctionFieldC K N)) 
 
     obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
     have hπ0 : (π : modularFunctionFieldC K N) ≠ 0 := by
-      simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+      simpa [ne_eq] using hπ.ne_zero
     obtain ⟨y, hy⟩ := exists_frobeniusGeomLevel_eq_pow K N data hKr
       (π : modularFunctionFieldC K N)
     have hy0 : (frobeniusGeomLevelEquiv K N (ℓ := ℓ)) y ≠ 0 := by
@@ -465,7 +470,7 @@ theorem mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
 theorem exists_ord_pos : ∃ f : F, f ≠ 0 ∧ 0 < v.ord f := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
   refine ⟨(π : F), ?_, ?_⟩
-  · simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+  · simpa [ZeroMemClass.coe_eq_zero] using hπ.ne_zero
   · rw [v.ord_coe_irreducible hπ]
     exact one_pos
 
@@ -847,7 +852,7 @@ theorem frobNormRingHom_isIntegral (h : IsFrobeniusEndo ℓ φ) :
   intro x
   refine ⟨Polynomial.X ^ ℓ - Polynomial.C (φ x),
     Polynomial.monic_X_pow_sub_C _ (Fact.out : ℓ.Prime).pos.ne', ?_⟩
-  simp [Polynomial.eval₂_sub, frobNormRingHom_apply, h.frobNorm_map x]
+  simp [Polynomial.eval₂_sub, h.frobNorm_map x]
 
 end IsFrobeniusEndo
 

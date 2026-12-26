@@ -1,14 +1,15 @@
-import Definitions.Def_CohCarrier_HeckeData
-import Theorems.Thm_IharaLemma_nonempty_idempotentSplitting_of_finite
-import Theorems.Thm_IharaLemma_IdempotentSplitting_isLocalizedModule_toCorner_maximalIdeal
-import Theorems.Thm_IharaLemma_isLocalizedModule_comap_primeCompl
-import Theorems.Thm_IharaLemma_finite_cornerSubmodule
-import Theorems.Thm_IharaLemma_free_cornerSubmodule
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_HeckeData
+public import Theorems.Thm_IharaLemma_nonempty_idempotentSplitting_of_finite
+public import Theorems.Thm_IharaLemma_IdempotentSplitting_isLocalizedModule_toCorner_maximalIdeal
+public import Theorems.Thm_IharaLemma_isLocalizedModule_comap_primeCompl
+public import Theorems.Thm_IharaLemma_finite_cornerSubmodule
+public import Theorems.Thm_IharaLemma_free_cornerSubmodule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_HeckeData_finite_ML_and_free_ML
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_add_pow_prime_pow_eq_add_mul_add_mul_of_ne_two_or_two_le
 
 set_option autoImplicit false
@@ -59,7 +65,7 @@ private theorem pow_dvd_pow_mul_choose (p : ℕ) (hp : p.Prime) (n r m : ℕ) (h
         subst hm
         rcases h2 with hp2 | hr2
         · rw [factorization_two_eq_zero p hp hp2]; omega
-        · have := factorization_two_le p hp; nlinarith
+        · have := factorization_two_le p hp; linarith
       · have := factorization_add_two_le p m hp hge
         nlinarith
     omega

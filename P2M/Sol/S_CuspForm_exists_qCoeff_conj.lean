@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_qCoeff_conj
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem J_mul_mapGL (g : SL(2, ℤ)) :
     linear_combination det_eq g
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [val_J, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 variable (N : ℕ)
 
@@ -48,7 +54,7 @@ def Jℚ : GL (Fin 2) ℚ :=
 
 theorem J_eq_map : J = Matrix.GeneralLinearGroup.map (Rat.castHom ℝ) Jℚ := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [val_J, Jℚ, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  fin_cases i <;> fin_cases j <;> simp [val_J, Jℚ]
 
 theorem isCusp_J_smul [NeZero N] {c : OnePoint ℝ} (hc : IsCusp c (Γ₀ N)) : IsCusp (J • c) (Γ₀ N) := by
   rw [Subgroup.IsArithmetic.isCusp_iff_isCusp_SL2Z, isCusp_SL2Z_iff] at hc ⊢

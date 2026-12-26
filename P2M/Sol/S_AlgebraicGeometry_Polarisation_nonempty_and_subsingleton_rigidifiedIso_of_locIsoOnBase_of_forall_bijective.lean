@@ -1,10 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_AlgebraicGeometry_Polarisation_nonempty_iso_of_locIsoOnBase_of_pullback_iso_unit_of_forall_bijective
-import Theorems.Thm_AlgebraicGeometry_Polarisation_nonempty_rigidifiedIso_of_iso
-import Theorems.Thm_AlgebraicGeometry_Polarisation_subsingleton_rigidifiedIso
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_nonempty_iso_of_locIsoOnBase_of_pullback_iso_unit_of_forall_bijective
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_nonempty_rigidifiedIso_of_iso
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_subsingleton_rigidifiedIso
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_nonempty_and_subsingleton_rigidifiedIso_of_locIsoOnBase_of_forall_bijective
 
 set_option autoImplicit false
@@ -32,7 +36,7 @@ theorem hGamma_of_hH0 {T : Type u} [CommRing T] {B : Scheme.{u}} (h : B ⟶ Spec
     have e1 : (pullback.snd h (𝟙 (Spec (CommRingCat.of T)))).appLE ⊤ ⊤ le_top =
         h.appTop ≫ (pullback.fst h (𝟙 (Spec (CommRingCat.of T)))).appTop := by
       rw [hc, Scheme.Hom.comp_appLE]
-      simp [Scheme.Hom.appLE, Scheme.Hom.appTop]
+      simp [Scheme.Hom.appLE]
     rw [e1, ← Category.assoc] at hb
     haveI : IsIso (pullback.fst h (𝟙 (Spec (CommRingCat.of T)))).appTop :=
       (inferInstance : IsIso ((pullback.fst h (𝟙 (Spec (CommRingCat.of T)))).app ⊤))

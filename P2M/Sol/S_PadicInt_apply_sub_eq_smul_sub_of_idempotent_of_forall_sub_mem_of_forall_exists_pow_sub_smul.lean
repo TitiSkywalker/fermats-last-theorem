@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicInt_apply_sub_eq_smul_sub_of_idempotent_of_forall_sub_mem_of_forall_exists_pow_sub_smul
 
 set_option autoImplicit false
@@ -61,7 +67,7 @@ theorem main {T : Type*} [AddCommGroup T] [Module ℤ_[p] T] [Module.Finite ℤ_
   have hχVpow : ∀ (n : ℕ), ∀ v ∈ Tχ, (V ^ n) v ∈ Tχ := by
     intro n
     induction n with
-    | zero => intro v hv; simpa using hv
+    | zero => intro v hv; exact hv
     | succ n ih => intro v hv; rw [pow_succ', Module.End.mul_apply]; exact hχV _ (ih v hv)
 
   let TV : Submodule ℤ_[p] T := ⨆ n : ℕ, T₀.map (V ^ n)
@@ -118,7 +124,7 @@ theorem main {T : Type*} [AddCommGroup T] [Module ℤ_[p] T] [Module.Finite ℤ_
   have hN'bot : N' = ⊥ := Submodule.eq_bot_of_le_smul_of_le_jacobson_bot _ _ hN'fg hN'le hjac
   have hNχ : ∀ y ∈ T₀, e y ∈ Tχ := by
     intro y hy
-    have hyTV : y ∈ TV := by simpa using hTVmem 0 y hy
+    have hyTV : y ∈ TV := hTVmem 0 y hy
     have : q (e y) ∈ N' := ⟨e y, ⟨y, hyTV, rfl⟩, rfl⟩
     rw [hN'bot, Submodule.mem_bot] at this
     have h' : Submodule.Quotient.mk (p := Tχ) (e y) = 0 := by simpa [q] using this
@@ -143,5 +149,4 @@ theorem solution
     (hKUM : ∀ g ∈ I, ∀ x : T, ρ g x - x ∈ T₀)
     (hSLP : ∃ N : ℕ, ∀ y ∈ T₀, ∃ z ∈ T₀, ∀ g ∈ I,
       ρ g ((U ^ N) y - (p : ℤ_[p]) • z) = χ g • ((U ^ N) y - (p : ℤ_[p]) • z)) :
-    ∀ g ∈ I, ∀ h ∈ I, ∀ x : T, e x = x → ρ h (ρ g x - x) = χ h • (ρ g x - x) := by
-  exact A0ALG.main I ρ χ e U V he heρ hVρ heU heV hVU T₀ hKUM hSLP
+    ∀ g ∈ I, ∀ h ∈ I, ∀ x : T, e x = x → ρ h (ρ g x - x) = χ h • (ρ g x - x) := A0ALG.main I ρ χ e U V he heρ hVρ heU heV hVU T₀ hKUM hSLP

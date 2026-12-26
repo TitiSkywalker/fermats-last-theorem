@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_gaussOrder_mul
 
 set_option autoImplicit false
@@ -86,12 +92,12 @@ variable {W : Type*} [CommRing W]
 
 noncomputable abbrev ij (i j : ℕ) : Fin 2 →₀ ℕ := Finsupp.single 0 i + Finsupp.single 1 j
 
-theorem ij_apply_zero (i j : ℕ) : ij i j 0 = i := by simp [ij]
-theorem ij_apply_one (i j : ℕ) : ij i j 1 = j := by simp [ij]
+theorem ij_apply_zero (i j : ℕ) : ij i j 0 = i := by simp
+theorem ij_apply_one (i j : ℕ) : ij i j 1 = j := by simp
 
 theorem eq_ij (d : Fin 2 →₀ ℕ) : d = ij (d 0) (d 1) := by
   ext k
-  fin_cases k <;> simp [ij]
+  fin_cases k <;> simp
 
 theorem exists_coherent {I : Ideal W} [IsAdicComplete I W] (c : ℕ → ℕ → W) (π : W) (hπ : π ∈ I) :
     ∃ H : ℕ → ℕ → W, ∀ i j, H i j = c i j + π * H (i + 1) (j + 1) := by
@@ -114,13 +120,13 @@ theorem coeff_X_mul_X_mul (G : MvPowerSeries (Fin 2) W) (d : Fin 2 →₀ ℕ) :
   rw [hXX, MvPowerSeries.coeff_monomial_mul]
   have hle : ij 1 1 ≤ d ↔ 1 ≤ d 0 ∧ 1 ≤ d 1 := by
     constructor
-    · intro h; exact ⟨by simpa [ij] using h 0, by simpa [ij] using h 1⟩
-    · rintro ⟨h0, h1⟩ k; fin_cases k <;> simp [ij, h0, h1]
+    · intro h; exact ⟨by simpa using h 0, by simpa using h 1⟩
+    · rintro ⟨h0, h1⟩ k; fin_cases k <;> simp [h0, h1]
   by_cases h : 1 ≤ d 0 ∧ 1 ≤ d 1
   · rw [if_pos (hle.2 h), if_pos h, one_mul]
     congr 1
     rw [eq_ij (d - ij 1 1)]
-    simp [ij]
+    simp
   · rw [if_neg (fun h' => h (hle.1 h')), if_neg h]
 
 theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ) (he : 1 ≤ e)
@@ -152,7 +158,7 @@ theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ
       (fun k => by
         have := hoff (i + k) (j + k)
         simpa [Nat.add_assoc] using this) 0
-    simpa using this
+    exact this
   have hGzero : G = 0 := by
     ext d; rw [eq_ij d, hG0, map_zero]
   rw [hGzero, mul_zero] at hG
@@ -169,8 +175,7 @@ theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ
       rw [hb0, hb0'] at h00
       exact sub_eq_zero.mp (by simpa using h00)
     · have h := hz (ij i 0)
-      simp only [map_sub, map_add, coeff_inU, coeff_inV, ij_apply_zero, ij_apply_one, if_true,
-        if_neg (Nat.pos_iff_ne_zero.mp hi), add_zero] at h
+      simp only [map_sub, map_add, coeff_inU, coeff_inV, ij_apply_zero, ij_apply_one, if_neg (Nat.pos_iff_ne_zero.mp hi), add_zero] at h
       exact sub_eq_zero.mp h
   · ext j
     rcases Nat.eq_zero_or_pos j with rfl | hj
@@ -178,8 +183,7 @@ theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ
       have hb0' : PowerSeries.coeff 0 b' = 0 := by simpa using hb'
       rw [hb0, hb0']
     · have h := hz (ij 0 j)
-      simp only [map_sub, map_add, coeff_inU, coeff_inV, ij_apply_zero, ij_apply_one, if_true,
-        if_neg (Nat.pos_iff_ne_zero.mp hj), zero_add] at h
+      simp only [map_sub, map_add, coeff_inU, coeff_inV, ij_apply_zero, ij_apply_one, if_neg (Nat.pos_iff_ne_zero.mp hj), zero_add] at h
       exact sub_eq_zero.mp h
 
 end AnnulusNF
@@ -324,13 +328,13 @@ theorem annulusWeight_diag_U (e t : ℕ) (ht : t ≤ e) (i k : ℕ) :
     annulusWeight e t (ij (i + k) k) = i * t + k * e := by
   simp only [annulusWeight, ij_apply_zero, ij_apply_one]
   have : k * (e - t) + k * t = k * e := by rw [← mul_add, Nat.sub_add_cancel ht]
-  nlinarith [this]
+  linarith [this]
 
 theorem annulusWeight_diag_V (e t : ℕ) (ht : t ≤ e) (j k : ℕ) :
     annulusWeight e t (ij k (j + k)) = j * (e - t) + k * e := by
   simp only [annulusWeight, ij_apply_zero, ij_apply_one]
   have : k * (e - t) + k * t = k * e := by rw [← mul_add, Nat.sub_add_cancel ht]
-  nlinarith [this]
+  linarith [this]
 
 theorem min_le_v_H_U (v : AddValuation W ℕ∞) (π : W) (e t : ℕ) (ht : t ≤ e) (hπ : ((e : ℕ) : ℕ∞) ≤ v π)
     (F : MvPowerSeries (Fin 2) W) {H : ℕ → ℕ → W}
@@ -584,7 +588,7 @@ theorem exists_extreme_dominant (v : AddValuation W ℕ∞) (e t : ℕ) (hte : t
     rcases haxis d hd with h0 | h1
     · have hw : ((annulusWeight e t d : ℕ) : ℕ∞) ≤ m := by rw [← hd]; exact le_add_self
       have hw' : annulusWeight e t d ≤ m := by exact_mod_cast hw
-      simp only [annulusWeight, h0, zero_mul, zero_add] at hw'
+      simp only [annulusWeight, h0, zero_mul] at hw'
       have h2 : d 1 ≤ d 1 * (e - t) := Nat.le_mul_of_pos_right _ (by omega)
       simp only [lam, h0]; omega
     · simp only [lam, h1]; omega
@@ -631,10 +635,10 @@ theorem repGaussOrder_normalForm_mul_le (v : AddValuation W ℕ∞) (π : W) (e 
   set μ : ℕ := min ((dx + dy) 0) ((dx + dy) 1) with hμ
   set i₀ : ℕ := (dx + dy) 0 - μ with hi₀
   set j₀ : ℕ := (dx + dy) 1 - μ with hj₀
-  have hij₀ : i₀ = 0 ∨ j₀ = 0 := by simp only [hi₀, hj₀, hμ]; omega
+  have hij₀ : i₀ = 0 ∨ j₀ = 0 := by simp only [hi₀, hj₀]; omega
   have hs_eq : dx + dy = ij (i₀ + μ) (j₀ + μ) := by
     have h0 : i₀ + μ = (dx + dy) 0 := by simp only [hi₀, hμ]; omega
-    have h1 : j₀ + μ = (dx + dy) 1 := by simp only [hj₀, hμ]; omega
+    have h1 : j₀ + μ = (dx + dy) 1 := by simp only [hj₀]; omega
     rw [h0, h1]; exact eq_ij _
 
   refine le_trans (repGaussOrder_le v e t _ (ij i₀ j₀)) ?_

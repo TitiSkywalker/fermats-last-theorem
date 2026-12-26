@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Dimension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Dimension
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_ker_cotangentMap_eq_smul_top_and_smul_top_eq_bot
 
 set_option autoImplicit false

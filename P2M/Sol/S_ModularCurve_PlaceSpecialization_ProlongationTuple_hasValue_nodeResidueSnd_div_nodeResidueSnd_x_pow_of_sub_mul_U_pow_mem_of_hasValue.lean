@@ -1,9 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Definitions.Def_ModularCurve_UVCrossingModel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValue_nodeResidueSnd_div_nodeResidueSnd_x_pow_of_sub_mul_U_pow_mem_of_hasValue
 
 set_option synthInstance.maxHeartbeats 1600000
@@ -25,7 +28,7 @@ variable {W : Type u} [CommRing W] (a : W)
 
 theorem constantCoeff_crossing :
     MvPowerSeries.constantCoeff ((MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * MvPowerSeries.X 1 - MvPowerSeries.C a) = -a := by
-  simp [MvPowerSeries.constantCoeff_X]
+  simp
 
 theorem constantCoeff_sub_mem_span_of_mk_eq {G G' : MvPowerSeries (Fin 2) W} (h : mk a G = mk a G') :
     MvPowerSeries.constantCoeff G - MvPowerSeries.constantCoeff G' ∈ Ideal.span {a} := by
@@ -87,7 +90,7 @@ theorem apply_constantCoeff_eq_zero_of_mem_span {k : Type*} [CommRing k] (ρ : W
   obtain ⟨S, rfl⟩ := mk_surjective a s
   obtain ⟨T, rfl⟩ := mk_surjective a t
   have hrep : mk a G = mk a (R * MvPowerSeries.C π + (S * MvPowerSeries.X 0 + T * MvPowerSeries.X 1)) := by
-    rw [hG]; simp only [map_add, map_mul]; rfl
+    rw [hG]; simp only [map_add]; rfl
   have hc := constantCoeff_sub_mem_span_of_mk_eq a hrep
   obtain ⟨h, hh⟩ := Ideal.mem_span_singleton'.mp hc
   have : MvPowerSeries.constantCoeff G = h * a + MvPowerSeries.constantCoeff (R * MvPowerSeries.C π + (S * MvPowerSeries.X 0 + T * MvPowerSeries.X 1)) := by
@@ -140,7 +143,7 @@ theorem exists_const_sub_mul_U_pow_mem [IsLocalRing W] (π : W) (ha : a ∈ IsLo
     have hsplit : F - const a c * (U a * β) ^ n = (F - γ * U a ^ n) - (const a c * β ^ n - γ) * U a ^ n := by ring
     rw [hsplit]
     refine Ideal.sub_mem _ ?_ ?_
-    · exact Ideal.span_mono (by intro z hz; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz ⊢; tauto) hF
+    · exact Ideal.span_mono (by intro z hz; simp only [Set.mem_insert_iff] at hz ⊢; tauto) hF
     · rw [Ideal.mem_span_insert] at hB
       obtain ⟨r, y, hy, hxy⟩ := hB
       rw [Ideal.mem_span_pair] at hy
@@ -162,7 +165,7 @@ theorem mem_sup_pow_of_algebraMap_mem_map (I : Ideal B) (g : B) (m : ℕ)
   have hcomp : (AdicCompletion.evalₐ 𝔪 m).toRingHom.comp (algebraMap B (AdicCompletion 𝔪 B)) =
       Ideal.Quotient.mk (𝔪 ^ m) := by
     ext x
-    simp [AdicCompletion.algebraMap_apply, AdicCompletion.evalₐ_of]
+    simp [AdicCompletion.evalₐ_of]
   rw [hcomp] at h1
   have h2 : (AdicCompletion.evalₐ 𝔪 m).toRingHom (algebraMap B (AdicCompletion 𝔪 B) g) = Ideal.Quotient.mk (𝔪 ^ m) g := by
     rw [← hcomp]; rfl
@@ -239,7 +242,7 @@ theorem map_span_eq (n : ℕ) :
       exact Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp))
   · apply Ideal.span_le.mpr
     intro z hz
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
+    simp only [Set.mem_insert_iff] at hz
     rcases hz with rfl | rfl | rfl
     · exact Ideal.subset_span (by simp)
     · have hmem : U a * αU ∈ Ideal.span {const a π, U a * αU, (V a * βV) ^ (n + 1)} := Ideal.subset_span (by simp)
@@ -277,7 +280,7 @@ theorem map_span_eq_V (n : ℕ) :
       exact Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp))
   · apply Ideal.span_le.mpr
     intro z hz
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
+    simp only [Set.mem_insert_iff] at hz
     rcases hz with rfl | rfl | rfl
     · exact Ideal.subset_span (by simp)
     · have hmem : V a * αU ∈ Ideal.span {const a π, V a * αU, (U a * βV) ^ (n + 1)} := Ideal.subset_span (by simp)
@@ -405,7 +408,7 @@ theorem hasValue_div_pow
 
   have hf : res f = res po * res py ^ n + res py ^ (n + 1) * res t := by
     have := congrArg res hrst
-    simp only [map_add, map_mul, map_sub, map_pow, hϖ, hx, mul_zero, zero_add] at this
+    simp only [map_add, map_mul, map_sub, map_pow, hϖ, hx, mul_zero] at this
 
     linear_combination -this
   have hYn : res py ^ n ≠ 0 := pow_ne_zero _ hyne

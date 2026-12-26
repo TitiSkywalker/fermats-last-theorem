@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_injective_of_apply_tmul_eq_coeffMap_of_le_laurentSeries
 
 set_option autoImplicit false
@@ -63,7 +69,7 @@ theorem solution
     intro i hi
     have : ((c i : ↥R) : LaurentSeries κ) = 0 := by
       ext n
-      simpa using hcoeff i hi n
+      exact hcoeff i hi n
     exact_mod_cast this
   have hrepr : bT.repr z' = 0 := by
     refine Finsupp.ext fun i => ?_

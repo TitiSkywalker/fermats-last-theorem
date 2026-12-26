@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_GeneralLinearGroup_card_subgroup_dvd_sixteen_of_forall_det_of_card_le_fin_two_zmod_three
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ abbrev gapsw2T1NonsplitCartanPred (M : Matrix (Fin 2) (Fin 2) (ZMod 3)) : Prop :
 theorem gapsw2_t1_mulVec_fin_two_apply (M : Matrix (Fin 2) (Fin 2) (ZMod 3))
     (v : Fin 2 → ZMod 3) (i : Fin 2) :
     Matrix.mulVec M v i = M i 0 * v 0 + M i 1 * v 1 := by
-  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simp [Matrix.mulVec, Fin.sum_univ_two]
 
 set_option synthInstance.maxSize 100000 in
 set_option synthInstance.maxHeartbeats 4000000 in

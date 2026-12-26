@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_eq_of_comp_eq_of_isPullback_of_isArtinianRing
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral
-import Theorems.Thm_AlgebraicGeometry_GeometricallyIrreducible_geometricallyConnected
-import Theorems.Thm_AlgebraicGeometry_bijective_appTop_of_universallyClosed_of_geometricallyReduced_of_geometricallyConnected
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_eq_of_comp_eq_of_isPullback_of_isArtinianRing
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral
+public import Theorems.Thm_AlgebraicGeometry_bijective_appTop_of_universallyClosed_of_geometricallyReduced_of_geometricallyConnected
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_eq_of_isPullbackVia_of_isPullbackVia_of_comp_eq_comp
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -81,7 +85,7 @@ theorem solution
     apply sq'.hom_ext
     ·
       rw [mapPt_coe, Category.assoc, hα₁, hmul t'' P Q, hmul' t'' (mapPt α hα₂ P) (mapPt α hα₂ Q)]
-      congr 2 <;> apply Subtype.ext <;> simp [mapPt_coe, Category.assoc, hα₁]
+      congr 2 <;> apply Subtype.ext <;> simp [Category.assoc, hα₁]
     · rw [mapPt_coe, Category.assoc, hα₂, (E'.L.mul t'' P Q).2, (E'.L.mul t'' (mapPt α hα₂ P) (mapPt α hα₂ Q)).2]
   have hid : ∀ {T : Scheme.{0}} (t'' : T ⟶ Spec (CommRingCat.of B)) (P Q : SchemeHomOver t'' E'.f),
       mapPt (𝟙 E'.A) (Category.id_comp _) (E'.L.mul t'' P Q) =

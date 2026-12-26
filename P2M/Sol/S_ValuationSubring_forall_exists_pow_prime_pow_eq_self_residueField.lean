@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_forall_exists_pow_prime_pow_eq_self_residueField
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ theorem exists_pow_prime_pow_eq_self_of_aeval_int_eq_zero {k : Type*} [Field k] 
   have key := FiniteField.pow_card (⟨x, hxF⟩ : F)
   rw [hcard] at key
   have := congrArg (fun y : F => (y : k)) key
-  simpa using this
+  exact this
 
 theorem solution
     {L : Type*} [Field L] [CharZero L] [Algebra ℚ L] [Algebra.IsAlgebraic ℚ L] (A : ValuationSubring L)
@@ -70,7 +76,7 @@ theorem solution
     apply (Nat.Prime.ne_one Fact.out : p ≠ 1)
     have hdvd : ∀ i, (p : ℤ) ∣ f.coeff i := fun i => by
       have := congrArg (fun g => Polynomial.coeff g i) h0
-      simp only [Polynomial.coeff_map, Int.coe_castRingHom, Polynomial.coeff_zero] at this
+      simp only [Polynomial.coeff_map, Polynomial.coeff_zero] at this
       exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp this
     have h1 : IsUnit ((p : ℤ)) := hfprim (p : ℤ) ((Polynomial.C_dvd_iff_dvd_coeff _ _).mpr hdvd)
     rcases Int.isUnit_iff.mp h1 with h | h

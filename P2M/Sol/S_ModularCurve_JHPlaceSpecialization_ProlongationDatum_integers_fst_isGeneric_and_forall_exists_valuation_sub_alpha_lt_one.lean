@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
 
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_exists_residue_alpha_eq
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_exists_residue_alpha_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_ProlongationDatum_integers_fst_isGeneric_and_forall_exists_valuation_sub_alpha_lt_one
 
 set_option autoImplicit false
@@ -92,7 +96,7 @@ theorem solution
       apply inv_eq_of_mul_eq_one_left
       have h1 : ((u⁻¹ : (Rpd.R₁.integers)ˣ) : Rpd.R₁.integers) * (u : Rpd.R₁.integers) = 1 := u.inv_mul
       have h2 := congrArg (fun z : Rpd.R₁.integers => (z : ↥(xHFunctionFieldBar M H))) h1
-      simp only [Subring.coe_mul, OneMemClass.coe_one] at h2
+      simp only [OneMemClass.coe_one] at h2
       exact h2
     rw [← hinv]
     exact ((u⁻¹ : (Rpd.R₁.integers)ˣ) : Rpd.R₁.integers).2

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_forall_algEquiv_laurentBaseChange_apply_eq_iff_mem_laurentBaseChange_of_fixedField
 
 set_option autoImplicit false
@@ -139,7 +145,7 @@ theorem exists_div (x : ↥(laurentBaseChange L F₀)) :
   have himg : ⇑(coeffEmb L) '' (F₀ : Set (LaurentSeries ℚ)) =
       (laurentBaseChange L F₀).val '' Set.range (ι L F₀) := by
     ext v
-    simp only [Set.mem_image, Set.mem_range, SetLike.mem_coe, IntermediateField.coe_val]
+    simp only [Set.mem_range, SetLike.mem_coe, IntermediateField.coe_val]
     constructor
     · rintro ⟨y, hy, rfl⟩; exact ⟨ι L F₀ ⟨y, hy⟩, ⟨⟨y, hy⟩, rfl⟩, rfl⟩
     · rintro ⟨_, ⟨y, rfl⟩, rfl⟩; exact ⟨y, y.2, rfl⟩

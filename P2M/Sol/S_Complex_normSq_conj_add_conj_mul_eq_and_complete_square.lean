@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_normSq_conj_add_conj_mul_eq_and_complete_square
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem solution
     rw [Complex.sq_norm, Complex.normSq_apply]; ring
   have e0 : ‖(starRingEnd ℂ) z + (starRingEnd ℂ) r * z‖ ^ 2 =
       ((1 + r.re) * z.re + r.im * z.im) ^ 2 + ((r.re - 1) * z.im - r.im * z.re) ^ 2 := by
-    rw [hq]; congr 1 <;> congr 1 <;> simp [Complex.conj_re, Complex.conj_im] <;> ring
+    rw [hq]; congr 1 <;> congr 1 <;> simp [Complex.conj_re] <;> ring
   have eA : ‖1 + r‖ ^ 2 = (1 + r.re) ^ 2 + r.im ^ 2 := by rw [hq]; simp
   have eC : ‖1 - r‖ ^ 2 = (1 - r.re) ^ 2 + r.im ^ 2 := by rw [hq]; simp
   have et : ‖r‖ ^ 2 = r.re ^ 2 + r.im ^ 2 := hq r

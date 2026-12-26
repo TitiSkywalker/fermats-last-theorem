@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_adelicKernel_eq_four_parts_of_localFiniteness
+module
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_adelicKernel_eq_four_parts_of_localFiniteness
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

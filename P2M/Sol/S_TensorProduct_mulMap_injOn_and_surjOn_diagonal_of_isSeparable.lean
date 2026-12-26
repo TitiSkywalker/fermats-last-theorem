@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TensorProduct_mulMap_injOn_and_surjOn_diagonal_of_isSeparable
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ noncomputable abbrev ρ (k : K) : K ⊗[F] P →ₗ[K] K ⊗[F] P :=
 
 variable (F) in
 theorem ρ_tmul (k x : K) (v : P) : ρ (F := F) k (x ⊗ₜ[F] v) = x ⊗ₜ[F] (k • v) := by
-  simp [ρ, LinearMap.baseChange_tmul]
+  simp [ρ]
 
 theorem ρ_add_apply (b₁ b₂ : K) (m : K ⊗[F] P) : ρ (b₁ + b₂) m = ρ b₁ m + ρ b₂ m := by
   induction m using TensorProduct.induction_on with

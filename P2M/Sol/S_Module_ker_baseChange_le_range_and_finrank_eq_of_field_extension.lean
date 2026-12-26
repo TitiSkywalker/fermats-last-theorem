@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_ker_baseChange_le_range_and_finrank_eq_of_field_extension
 
 set_option autoImplicit false
@@ -64,7 +70,7 @@ theorem cancelBaseChange_baseChange_baseChange (φ : X →ₗ[R] Y) (z : K' ⊗[
     induction y using TensorProduct.induction_on with
     | zero => simp
     | tmul a x =>
-      simp [AlgebraTensorModule.cancelBaseChange_tmul, LinearMap.baseChange_tmul]
+      simp [LinearMap.baseChange_tmul]
     | add y₁ y₂ h₁ h₂ => simp only [tmul_add, map_add, h₁, h₂]
   | add z₁ z₂ h₁ h₂ => simp only [map_add, h₁, h₂]
 

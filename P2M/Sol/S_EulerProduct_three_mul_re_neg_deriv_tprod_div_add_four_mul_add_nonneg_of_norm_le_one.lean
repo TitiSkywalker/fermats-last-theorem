@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EulerProduct_three_mul_re_neg_deriv_tprod_div_add_four_mul_add_nonneg_of_norm_le_one
 
 set_option autoImplicit false
@@ -153,7 +159,7 @@ theorem kernel_nonneg {w : ℂ} (hw : ‖w‖ ≤ 1) : 0 ≤ 3 + 4 * w.re + (w ^
     rw [Complex.normSq_apply] at this
     nlinarith [norm_nonneg w]
   rw [h1]
-  nlinarith [sq_nonneg (w.re + 1)]
+  linarith [sq_nonneg (w.re + 1)]
 
 theorem kernel_nonneg' {w : ℂ} (hw : ‖w‖ ≤ 1) : 0 ≤ 3 + w.re := by
   have := (abs_re_le_norm w).trans hw
@@ -238,7 +244,7 @@ theorem main341
               ∏' i, (1 - c₂ i * ((N i : ℕ) : ℂ) ^ (-((σ : ℂ) + 2 * t * Complex.I)))⁻¹)).re := by
   have hN0 : ∀ i, N i ≠ 0 := fun i => by have := hN i; omega
 
-  have hs0 : 1 < ((σ : ℂ)).re := by simpa using hσ
+  have hs0 : 1 < ((σ : ℂ)).re := hσ
   have hs1 : 1 < ((σ : ℂ) + t * Complex.I).re := by simpa using hσ
   have hs2 : 1 < ((σ : ℂ) + 2 * t * Complex.I).re := by simpa using hσ
   obtain ⟨-, -, h0⟩ := main N hN (fun _ => (1 : ℂ)) (fun _ => by simp) hsum (σ : ℂ) hs0

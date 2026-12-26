@@ -1,7 +1,11 @@
-import Mathlib
-import Theorems.Thm_LinearMap_exists_forall_exists_mkQ_comp_eq_factor_comp
-import Theorems.Thm_LinearMap_exists_forall_mem_pow_smul_top_of_range_le_pow_smul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LinearMap_exists_forall_exists_mkQ_comp_eq_factor_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_exists_lifts_comp_eq_forall_comp_eq_comp_subtype_sub_mem_pow_smul_top
 
 set_option autoImplicit false
@@ -63,7 +67,7 @@ theorem exists_lifts
     refine ⟨m - (LinearMap.ker (φ k)).subtype ∘ₗ c, ?_, ?_⟩
     · apply LinearMap.ext; intro v
       have hcv := congrArg (fun f => f v) hc
-      simp only [LinearMap.comp_apply, LinearMap.domRestrict_apply, LinearMap.sub_apply] at hcv
+      simp only [LinearMap.comp_apply, LinearMap.domRestrict_apply] at hcv
       simp only [LinearMap.comp_apply, LinearMap.sub_apply, map_sub, Submodule.subtype_apply, hcv, sub_sub_cancel]
     · apply LinearMap.ext; intro v
       have h0 : φ k ((c v : LinearMap.ker (φ k)) : F (k + 1)) = 0 := (c v).2
@@ -153,7 +157,7 @@ theorem solution
     show (Submodule.factor (hkerN n)) ((LinearMap.quotKerEquivRange (lam (Nn n))).symm
       (LinearMap.codRestrict (LinearMap.range (lam (Nn n))) (ℓ (Nn n) ∘ₗ (LinearMap.ker p).subtype) (fun s => hℓS _ s) s)) = _
     rw [e1, LinearMap.quotKerEquivRange_symm_apply_image]
-    simp [Submodule.factor]
+    simp
 
   have hpre : ∀ (n : ℕ) (s : ↥(LinearMap.ker p)), ∃ y : GK, lam (Nn n) y = ℓ (Nn n) (s : Fin r → B) := by
     intro n s
@@ -165,12 +169,12 @@ theorem solution
       g n s - y ∈ J ^ (n + 1 + c2) • (⊤ : Submodule B GK) := by
     intro n s y hy
     have h1 := congrArg (fun φ => φ s) (hg n)
-    simp only [LinearMap.comp_apply, Submodule.mkQ_apply] at h1
+    simp only [LinearMap.comp_apply] at h1
     rw [hf n s y hy] at h1
     have h2 : (Submodule.factor (Submodule.smul_mono_left (Ideal.pow_le_pow_right (Nat.le_add_right (n + 1 + c2) c1))))
         (Submodule.Quotient.mk y : GK ⧸ (J ^ (n + 1 + c2 + c1) • (⊤ : Submodule B GK))) =
         (Submodule.Quotient.mk y : GK ⧸ (J ^ (n + 1 + c2) • (⊤ : Submodule B GK))) := by
-      simp [Submodule.factor]
+      simp
     rw [h2] at h1
     exact (Submodule.Quotient.eq _).1 h1
   refine ⟨ℓ, g, hℓε, hℓφ, ?_, ?_⟩

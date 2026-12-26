@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_fibreProduct_sections_bijective
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_Hom_isIso_of_isIso_app_of_iSup_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_fibreProduct_sections_bijective
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_Hom_isIso_of_isIso_app_of_iSup_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_hom_restrict_eq_of_isOpenImmersion
 
 set_option autoImplicit false
@@ -398,14 +403,14 @@ theorem u₁_apply (W : X.Opens) (s : Γ(M, W)) :
 omit [IsOpenImmersion f₀] in
 theorem g₀_image_le (W : X.Opens) : g₀ ''ᵁ ((g₀ ≫ f₀) ⁻¹ᵁ W) ≤ f₀ ⁻¹ᵁ W := by
   rintro y ⟨z, hz, rfl⟩
-  simpa using hz
+  exact hz
 
 omit [IsOpenImmersion f₀] [IsOpenImmersion f₁] [IsOpenImmersion g₀] in
 include hg in
 theorem g₁_image_le (W : X.Opens) : g₁ ''ᵁ ((g₀ ≫ f₀) ⁻¹ᵁ W) ≤ f₁ ⁻¹ᵁ W := by
   rintro y ⟨z, hz, rfl⟩
   rw [preimage_eq_of_eq hg] at hz
-  simpa using hz
+  exact hz
 
 theorem u₀_a_apply (W : X.Opens) (s : Γ(M, W))
     (k₁ : op W ⟶ op (f₀ ''ᵁ (g₀ ''ᵁ ((g₀ ≫ f₀) ⁻¹ᵁ W))))
@@ -455,7 +460,7 @@ theorem hψ_app (V : Y₀₁.Opens) (t : Γ(M, (g₀ ≫ f₀) ''ᵁ V))
     N.presheaf.map e₂ (ψ₀.app (g₀ ''ᵁ V) (M.presheaf.map e₁ t)) =
       N.presheaf.map e₄ (ψ₁.app (g₁ ''ᵁ V) (M.presheaf.map e₃ t)) := by
   have key := congrArg (fun T => Scheme.Modules.Hom.app T V (show Γ(M.restrict (g₀ ≫ f₀), V) from t)) hψ
-  simp only [comp_app_apply] at key
+  simp only at key
   have key' : N.presheaf.map (eqToHom (image_comp_eq g₀ f₀ V)).op
       (ψ₀.app (g₀ ''ᵁ V) (M.presheaf.map (eqToHom (image_comp_eq g₀ f₀ V).symm).op t)) =
       N.presheaf.map (eqToHom (image_eq_of_eq hg V)).op (N.presheaf.map (eqToHom (image_comp_eq g₁ f₁ V)).op

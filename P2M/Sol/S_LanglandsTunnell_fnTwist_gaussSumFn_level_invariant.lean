@@ -1,13 +1,18 @@
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_AutomorphicForm_GaussTwist
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Definitions.Def_AutomorphicForm_GaussTwist
+public import Definitions.Def_AutomorphicForm_ProductionPinsCompact
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_fnTwist_gaussSumFn_level_invariant
 
 set_option Elab.async false
+set_option Elab.async true
 
 open NumberField AutomorphicForm
 
@@ -252,8 +257,7 @@ private theorem unipotent_conj_coe {A : Type*} [CommRing A] (k : GL (Fin 2) A) (
   rw [Units.val_mul, Units.val_mul, unipotentGL2_inv_coe, unipotentGL2_coe]
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Fin.zero_eta, Fin.mk_one, Matrix.of_apply,
-      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
-      Matrix.cons_val_fin_one] <;> ring
+      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val'] <;> ring
 
 private theorem valued_mul_le_of_mem_idealBall {N' : Ideal R} {c y : FiniteAdeleRing R K}
     (hc : c ∈ idealBall R K N') (w : HeightOneSpectrum R) :

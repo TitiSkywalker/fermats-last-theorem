@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_prod_prod_X_sub_C_natCast_mul_add_eq_moore
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem prod_sub_natCast (K : Type*) [CommRing K] [CharP K q] (t : K) :
     rwa [ZMod.card] at this
   have hcard : (X ^ q - X : (ZMod q)[X]).roots.card = (X ^ q - X : (ZMod q)[X]).natDegree := by
     rw [hroots, FiniteField.X_pow_card_sub_X_natDegree_eq _ h1]
-    simp [ZMod.card]
+    simp
   have hpoly := prod_multiset_X_sub_C_of_monic_of_roots_card_eq hmonic hcard
   rw [hroots] at hpoly
   have hpoly' : ∏ a : ZMod q, (X - C a) = (X ^ q - X : (ZMod q)[X]) := by
@@ -37,12 +43,12 @@ theorem prod_sub_natCast (K : Type*) [CommRing K] [CharP K q] (t : K) :
   simp only [map_prod, map_sub, map_pow, coe_eval₂RingHom, eval₂_X, eval₂_C] at h2
   rw [← h2]
   refine Fintype.prod_bijective (fun a : Fin q => ((a : ℕ) : ZMod q)) ?_ _ _ (fun a => ?_)
-  · refine (Fintype.bijective_iff_injective_and_card _).mpr ⟨?_, by simp [ZMod.card]⟩
+  · refine (Fintype.bijective_iff_injective_and_card _).mpr ⟨?_, by simp⟩
     intro a b hab
     have := (ZMod.natCast_eq_natCast_iff' a b q).mp hab
     rw [Nat.mod_eq_of_lt a.isLt, Nat.mod_eq_of_lt b.isLt] at this
     exact Fin.ext this
-  · simp [φ, map_natCast]
+  · simp [map_natCast]
 
 theorem prod_sub_natCast_mul (D : Type*) [CommRing D] [IsDomain D] [CharP D q] (Y c : D) :
     ∏ a : Fin q, (Y - ((a : ℕ) : D) * c) = Y ^ q - c ^ (q - 1) * Y := by
@@ -96,7 +102,7 @@ theorem prod_sub_natCast_mul' (K : Type*) [CommRing K] [CharP K q] (Y c : K) :
   have hU := prod_sub_natCast_mul q (MvPolynomial (Fin 2) (ZMod q)) (MvPolynomial.X 0) (MvPolynomial.X 1)
   let g : Fin 2 → K := fun i => if i = 0 then Y else c
   have h := congrArg (MvPolynomial.eval₂Hom (ZMod.castHom (dvd_refl q) K) g) hU
-  simp only [map_prod, map_sub, map_mul, map_natCast, map_pow, MvPolynomial.coe_eval₂Hom,
+  simp only [map_prod, map_mul, map_natCast, map_pow, MvPolynomial.coe_eval₂Hom,
     MvPolynomial.eval₂_X] at h
   simpa [g] using h
 
@@ -108,7 +114,7 @@ theorem sub_pow_sub_one_eq_geom_sum' (K : Type*) [CommRing K] [CharP K q] (S T :
   have hU := sub_pow_sub_one_eq_geom_sum q (MvPolynomial (Fin 2) (ZMod q)) (MvPolynomial.X 0) (MvPolynomial.X 1) hne
   let g : Fin 2 → K := fun i => if i = 0 then S else T
   have h := congrArg (MvPolynomial.eval₂Hom (ZMod.castHom (dvd_refl q) K) g) hU
-  simp only [map_sum, map_sub, map_mul, map_pow, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_X] at h
+  simp only [map_sum, map_mul, map_pow, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_X] at h
   simpa [g] using h
 
 end DrinfeldCurve.LocalChart.MooreAux

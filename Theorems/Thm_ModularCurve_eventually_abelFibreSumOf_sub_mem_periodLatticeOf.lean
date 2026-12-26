@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_AbelFibreSumOf
-import P2M.Util
-import P2M.Sol.S_ModularCurve_eventually_abelFibreSumOf_sub_mem_periodLatticeOf
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_AbelFibreSumOf
+public import P2M.Sol.S_ModularCurve_eventually_abelFibreSumOf_sub_mem_periodLatticeOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

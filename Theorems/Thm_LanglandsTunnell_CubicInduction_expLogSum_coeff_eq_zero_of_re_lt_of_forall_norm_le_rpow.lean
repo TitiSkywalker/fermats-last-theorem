@@ -1,6 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_forall_norm_le_rpow
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_forall_norm_le_rpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

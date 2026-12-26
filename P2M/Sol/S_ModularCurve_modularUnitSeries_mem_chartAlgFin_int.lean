@@ -1,16 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_AtkinLehner
-import Theorems.Thm_ModularCurve_exists_monic_int_relation_modularUnit
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_coe_frickeInvolutionFull_modularUnitSeries_of_neZero
-import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Theorems.Thm_ModularCurve_exists_monic_int_relation_modularUnit
+public import Theorems.Thm_ModularCurve_coe_frickeInvolutionFull_modularUnitSeries_of_neZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_modularUnitSeries_mem_chartAlgFin_int
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.toRingAut_coeffSemilinearAut ModularCurve.baseAut_arithFrobC_apply ModularCurve.coe_coeffRingAut_apply ModularCurve.baseAut_coeffSemilinearAut ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.qExpandAlgHomC_apply
@@ -36,7 +38,7 @@ theorem isIntegral_adjoin_trans {F : Type*} [Field F] {a b x : F}
       map_add' := fun _ _ => rfl }
   have hxC : IsIntegral (integralClosure (Algebra.adjoin ℤ ({a} : Set F)) F) x := by
     have := hx.map_of_comp_eq φ (RingHom.id F) (RingHom.ext fun y => rfl)
-    simpa using this
+    exact this
   exact isIntegral_trans (R := Algebra.adjoin ℤ ({a} : Set F))
     (A := integralClosure (Algebra.adjoin ℤ ({a} : Set F)) F) x hxC
 
@@ -195,7 +197,7 @@ theorem main (hmem : modularUnitSeries p ∈ modularFunctionFieldFull p) :
     have hcomp : (algebraMap F (LaurentSeries ℚ)).comp
         ((algebraMap (Algebra.adjoin ℤ ({jF} : Set F)) F).comp (aeval jA).toRingHom) = evalAtJ := by
       refine Polynomial.ringHom_ext (fun a => ?_) ?_
-      · simp [evalAtJ]
+      · simp
       · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, aeval_X, evalAtJ_X]
         rfl
     rw [hcomp, hcoe, hjpF_coe]

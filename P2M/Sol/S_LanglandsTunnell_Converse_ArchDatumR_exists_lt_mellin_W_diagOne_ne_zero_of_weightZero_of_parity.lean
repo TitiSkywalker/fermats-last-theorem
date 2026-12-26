@@ -1,9 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Mathlib.Analysis.MellinInversion
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Complex.CauchyIntegral
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_exists_lt_mellin_W_diagOne_ne_zero_of_weightZero_of_parity
 
 set_option autoImplicit false
@@ -42,7 +45,7 @@ theorem rotGL_mem {c d : ℝ} (h : c ≠ 0 ∨ d ≠ 0) : rotGL h ∈ rowIsometr
   refine ⟨by rw [rotGL_coe, det_rotM h], ?_, ?_⟩
   · rw [rotGL_coe, det_rotM h, norm_one]
   · intro x y
-    simp only [rotGL_coe, rotM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [rotGL_coe, rotM, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     field_simp
     linear_combination (-(x ^ 2 + y ^ 2)) * hr2
@@ -100,7 +103,7 @@ theorem exists_torus_ne_zero {P : RealArchParam} (D : ArchDatumR P)
     · simp [hXm, rotM, Matrix.mul_apply, Fin.sum_univ_two, hα, hβ, ← hr]
       field_simp
       linear_combination (-(G 0 1)) * hr2
-    · simp [hXm, rotM, Matrix.mul_apply, Fin.sum_univ_two, ← hr, ← hc]
+    · simp [hXm, rotM, Matrix.mul_apply, ← hr, ← hc]
       field_simp
     · simp [hXm, rotM, Matrix.mul_apply, Fin.sum_univ_two, ← hr, ← hd]
       field_simp
@@ -124,7 +127,7 @@ theorem exists_torus_ne_zero {P : RealArchParam} (D : ArchDatumR P)
 
   have hXm_eq : Xm = r • (unip (β / r) * diagOne (α / r)) := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [hXm, unip, diagOne, Matrix.smul_apply] <;>
+    fin_cases i <;> fin_cases j <;> simp [hXm, unip, diagOne] <;>
       field_simp
   have h2 : D.W Xm = centralChar P r * ((|r| : ℝ) : ℂ) * (psi (β / r) * D.W (diagOne (α / r))) := by
     rw [hXm_eq, D.central_law r _ hr0.ne', D.unip_law]
@@ -207,7 +210,7 @@ theorem solution
       intro t ht
       have ht : 0 < t := ht
       have ht0 : (t : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 ht.ne'
-      simp only [zetaIntegrand, Matrix.mul_one, quasiChar_zero_pos ht, abs_of_pos ht, smul_eq_mul, hf]
+      simp only [zetaIntegrand, Matrix.mul_one, quasiChar_zero_pos ht, abs_of_pos ht, hf]
       rw [show s - 1 - 1 = (s - 1) + (-1 : ℂ) by ring, Complex.cpow_add _ _ ht0, Complex.cpow_neg_one]
       ring
     have hneg : ∀ t ∈ Ioi (0 : ℝ), zetaIntegrand D.W 1 0 c s (-t) = zetaIntegrand D.W 1 0 c s t := by

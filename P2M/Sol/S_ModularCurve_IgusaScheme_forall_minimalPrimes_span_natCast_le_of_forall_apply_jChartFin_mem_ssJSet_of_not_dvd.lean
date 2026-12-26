@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
-import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
+public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_forall_minimalPrimes_span_natCast_le_of_forall_apply_jChartFin_mem_ssJSet_of_not_dvd
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -177,7 +181,7 @@ theorem quotient_pow_eq (y : Ideal B₀) [y.IsPrime] (hyp : ((p : ℕ) : B₀) �
     rw [RingHom.ker_comp_of_injective _ hinj, Ideal.mk_ker]
   have := htok (AlgebraicClosure (FractionRing (B₀ ⧸ y))) _ hker
   apply hinj
-  simpa [map_pow] using this
+  simpa using this
 
 theorem core (j : B₀)
     (hB : ∀ b : B₀, ∃ P : Polynomial (Polynomial Zp), P.Monic ∧
@@ -205,11 +209,11 @@ theorem core (j : B₀)
   have h𝔪 : ∀ 𝔔 ∈ minimalPrimes (κ ⊗[Zp] B₀), 𝔔 ≤ 𝔪 := by
     refine h4 𝔪 inferInstance ⟨ψ j, ha, ?_⟩
     rw [h𝔪mem, map_sub]
-    simp [Pκ, Algebra.TensorProduct.lift_tmul]
+    simp [Pκ]
   have h𝔪B : 𝔪.comap ιB = y := by
     ext b
     rw [Ideal.mem_comap, h𝔪mem, hιB, ← hψ, RingHom.mem_ker]
-    simp [Pκ, Algebra.TensorProduct.lift_tmul]
+    simp [Pκ]
 
   intro 𝔭 h𝔭
   have h𝔭p : Ideal.span {((p : ℕ) : B₀)} ≤ 𝔭 := h𝔭.1.2
@@ -244,7 +248,7 @@ theorem core (j : B₀)
   have hΛ : Λ.comp ιB = gB := by
     ext b
     rw [RingHom.comp_apply, hιB]
-    simp [Λ, Algebra.TensorProduct.lift_tmul]
+    simp [Λ]
 
   have hQ'B : (Q.comap Λ).comap ιB = 𝔭 := by
     have hQL : Q.comap gL = ⊥ := by

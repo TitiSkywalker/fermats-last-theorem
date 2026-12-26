@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_d_eq_zero_of_forall_eq_comp_sub_of_chartData
 
 set_option autoImplicit false
@@ -107,7 +113,7 @@ theorem solution
   funext s
   rw [OModulePresheaf.d_apply, Fin.sum_univ_four]
   simp only [Fin.val_zero, Fin.val_one, Fin.val_two, show ((3 : Fin 4) : ℕ) = 3 from rfl, pow_zero, pow_succ,
-    one_mul, mul_neg, mul_one, neg_neg, one_smul, neg_smul]
+    mul_neg, mul_one, neg_neg, one_smul, neg_smul]
 
   apply Subtype.ext
   funext W

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1Diamond
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1Diamond
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_diamondOneBar_comm
 
 set_option autoImplicit false
@@ -84,7 +90,7 @@ theorem exists_gamma0 {M d : ℕ} (h : Nat.Coprime d M) :
   obtain ⟨u, v, huv⟩ := (Nat.isCoprime_iff_coprime.mpr h : IsCoprime (d : ℤ) (M : ℤ))
   refine ⟨⟨!![(d : ℤ), -v; (M : ℤ), u], ?_⟩, ?_, ?_⟩
   · rw [Matrix.det_fin_two_of]; linear_combination huv
-  · simp [Gamma0_mem]
+  · simp
   · simp
 
 theorem conj_mem_Gamma1 {M : ℕ} {γ A : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) (hA : A ∈ Gamma1 M) :
@@ -206,7 +212,7 @@ theorem isIntegralQExp_intCast (z : ℤ) :
   rw [IsIntegralQExp, PowerSeries.map_C]
   have h1 : (⇑(z : ModularForm Γ₁ℝ(M) 0) : ℍ → ℂ) = (z : ℂ) • ⇑(1 : ModularForm Γ₁ℝ(M) 0) := by
     funext τ
-    simp [ModularForm.coe_intCast, ModularForm.one_coe_eq_one]
+    simp [ModularForm.one_coe_eq_one]
   rw [h1, qExpansion_smul (ModularFormClass.analyticAt_cuspFunction_zero _ one_pos
     (one_mem_strictPeriods M)), ModularForm.one_coe_eq_one, qExpansion_one, Algebra.smul_def, mul_one,
     PowerSeries.algebraMap_eq]

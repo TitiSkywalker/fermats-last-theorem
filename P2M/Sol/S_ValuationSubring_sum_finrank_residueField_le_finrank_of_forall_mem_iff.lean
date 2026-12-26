@@ -1,5 +1,12 @@
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import P2M.Util
+module
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import P2M.Util
+import all Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_sum_finrank_residueField_le_finrank_of_forall_mem_iff
 
 namespace EsbLeGen
@@ -58,7 +65,7 @@ theorem prod_sub_one (O : ValuationSubring F) {ι : Type*} (s : Finset ι) (f : 
     (∏ l ∈ s, f l) ∈ O ∧ O.valuation (∏ l ∈ s, f l - 1) < 1 := by
   classical
   induction s using Finset.induction_on with
-  | empty => exact ⟨by simp [one_mem], by simp⟩
+  | empty => exact ⟨by simp, by simp⟩
   | @insert a s ha ih =>
     obtain ⟨hmem, hv⟩ := ih fun l hl => hf l (Finset.mem_insert_of_mem hl)
     obtain ⟨hamem, hav⟩ := hf a (Finset.mem_insert_self a s)
@@ -360,7 +367,7 @@ theorem eq_of_le_of_over [Algebra.IsAlgebraic E F] (O : ValuationSubring E)
       have hv' : v (algebraMap E F (p.coeff a)) * v (x⁻¹ ^ a) =
           v (algebraMap E F (p.coeff b)) * (v (x⁻¹ ^ a) * v (x⁻¹ ^ (b - a))) := by
         have := hv
-        simp only [τ, map_mul, hpow] at this
+        simp only [τ, hpow] at this
         exact this
       have h' : v (algebraMap E F (p.coeff a)) =
           v (x⁻¹ ^ (b - a)) * v (algebraMap E F (p.coeff b)) := by
@@ -435,7 +442,7 @@ theorem finite_and_finrank_le [FiniteDimensional E F] (O : ValuationSubring E)
           _ = 1 := inv_mul_cancel₀ hv0
       let c : V → O := fun v => if h : v ∈ s then ⟨(g i₀)⁻¹ * g ⟨v, h⟩, hmem ⟨v, h⟩⟩ else 0
       have hc : ∀ i : s, c i = ⟨(g i₀)⁻¹ * g i, hmem i⟩ := fun i => by
-        simp only [c, dif_pos i.2, Subtype.coe_eta]
+        simp only [c, dif_pos i.2]
       have hsum : ∑ v ∈ s, algebraMap E F (c v) * y v = 0 := by
         rw [← Finset.sum_coe_sort]
         have : ∀ i : s, algebraMap E F (c i) * y i = algebraMap E F (g i₀)⁻¹ * (g i • y i) := by
@@ -445,7 +452,7 @@ theorem finite_and_finrank_le [FiniteDimensional E F] (O : ValuationSubring E)
         rw [← Finset.mul_sum, hg, mul_zero]
       have h0 : ψ 0 = 0 := by
         have := hψ ∅ c y (by simp)
-        simpa using this
+        exact this
       have hrel : ∑ v ∈ s, residue O (c v) • ψ (y v) = 0 := by
         rw [← hψ s c y fun v _ => hyS v, hsum, h0]
       have hrel' : ∑ i : s, residue O (c i) • (i : V) = 0 := by
@@ -501,7 +508,7 @@ theorem result {E F : Type*} [Field E] [Field F] [Algebra E F] [FiniteDimensiona
           ⟨y v, (hS _).mp (hyS v v.2) j⟩ := by
       apply Subtype.ext
       rw [AddSubmonoidClass.coe_finsetSum]
-      simp only [MulMemClass.coe_mul]
+      simp only
       exact (Finset.sum_attach s fun v => algebraMap E F (c v) * y v).symm
     rw [heq, map_sum, ← Finset.sum_attach s fun v => (residue O (c v) • ψ (y v)) j]
     refine Finset.sum_congr rfl fun v _ => ?_

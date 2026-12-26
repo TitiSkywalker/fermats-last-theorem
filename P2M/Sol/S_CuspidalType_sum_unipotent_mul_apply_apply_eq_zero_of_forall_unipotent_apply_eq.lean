@@ -1,5 +1,11 @@
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
+module
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_sum_unipotent_mul_apply_apply_eq_zero_of_forall_unipotent_apply_eq
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem solution
     intro i j
     rw [Units.val_mul]
     fin_cases i <;> fin_cases j <;>
-      simp [CuspidalType.unipotent, Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+      simp [CuspidalType.unipotent, Matrix.mul_apply, add_comm]
 
   have hsum : ∀ v : W, (∑ t : ZMod q, σ (CuspidalType.unipotent q t) v) = 0 := by
     intro v
@@ -30,7 +36,6 @@ theorem solution
     simp_rw [← Module.End.mul_apply, ← map_mul, hmul]
     exact Fintype.sum_equiv (Equiv.addLeft s) _ _ fun t => rfl
 
-  have hfx : ∀ (x : CuspidalType.GL2 q) (v : W), Φ x (f v) = f (σ x v) := fun x v => by
-    simpa using (LinearMap.congr_fun (hf x) v).symm
+  have hfx : ∀ (x : CuspidalType.GL2 q) (v : W), Φ x (f v) = f (σ x v) := fun x v => (LinearMap.congr_fun (hf x) v).symm
   rw [LinearMap.sum_apply]
   simp_rw [Module.End.mul_apply, hfx, ← map_sum, hsum, map_zero]

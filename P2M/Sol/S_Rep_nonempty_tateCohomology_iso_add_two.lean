@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Theorems.Thm_Rep_nonempty_tateH0_linearEquiv_homology_normHomCompSub
-import Theorems.Thm_Rep_nonempty_tateHneg1_linearEquiv_homology_subCompNormHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Theorems.Thm_Rep_nonempty_tateH0_linearEquiv_homology_normHomCompSub
+public import Theorems.Thm_Rep_nonempty_tateHneg1_linearEquiv_homology_subCompNormHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_nonempty_tateCohomology_iso_add_two
 
 set_option autoImplicit false

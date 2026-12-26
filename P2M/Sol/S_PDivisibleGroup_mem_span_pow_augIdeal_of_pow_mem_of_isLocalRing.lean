@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_HopfAlgebra_CartierDual
-import Theorems.Thm_PDivisibleGroup_Hopf_exists_verschiebung_algHom_zmodp
-import Theorems.Thm_PDivisibleGroup_exists_algEquiv_range_nsmulAlgHom_and_finite_projective_rankAtStalk_of_ker_eq_torsionIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Theorems.Thm_PDivisibleGroup_Hopf_exists_verschiebung_algHom_zmodp
+public import Theorems.Thm_PDivisibleGroup_exists_algEquiv_range_nsmulAlgHom_and_finite_projective_rankAtStalk_of_ker_eq_torsionIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_mem_span_pow_augIdeal_of_pow_mem_of_isLocalRing
 attribute [-simp] HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul
 
@@ -37,7 +42,7 @@ private theorem iterate_mem_augIdeal {p : ℕ} [Fact p.Prime] {A : Type v} [Comm
     [HopfAlgebra (ZMod p) A] (V : A →ₐc[ZMod p] A) (k : ℕ) {y : A}
     (hy : y ∈ augIdeal (ZMod p) A) : (⇑V)^[k] y ∈ augIdeal (ZMod p) A := by
   induction k generalizing y with
-  | zero => simpa using hy
+  | zero => exact hy
   | succ k ih =>
     rw [Function.iterate_succ_apply]
     refine ih ?_

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_charpoly_ind_torus_eq_X_pow_orderOf_sub_one_pow
 
 set_option autoImplicit false
@@ -21,13 +26,13 @@ noncomputable abbrev permLin (K : Type*) [Field K] (σ : Equiv.Perm X) : (X →�
 
 theorem permLin_single (σ : Equiv.Perm X) (x : X) (c : K) :
     permLin K σ (Finsupp.single x c) = Finsupp.single (σ x) c := by
-  simp [Finsupp.lmapDomain_apply, Finsupp.mapDomain_single]
+  simp [Finsupp.mapDomain_single]
 
 theorem permLin_one : permLin K (1 : Equiv.Perm X) = LinearMap.id := by
   ext x c; simp [Finsupp.lmapDomain_apply]
 
 theorem permLin_mul (σ τ : Equiv.Perm X) : permLin K (σ * τ) = permLin K σ ∘ₗ permLin K τ := by
-  ext x c; simp [Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, Equiv.Perm.mul_apply]
+  ext x c; simp [Finsupp.lmapDomain_apply, Finsupp.mapDomain_single]
 
 theorem permLin_pow (σ : Equiv.Perm X) (n : ℕ) : permLin K (σ ^ n) = (permLin K σ) ^ n := by
   induction n with

@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_EtaQuotient
-import Definitions.Def_NumberTheory_DedekindSum
-import P2M.Util
-import P2M.Sol.S_ModularCurve_sharpUnitInvariant
+module
+public import Definitions.Def_ModularCurve_EtaQuotient
+public import Definitions.Def_NumberTheory_DedekindSum
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_sharpUnitInvariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.sharpUnitInvariant (ℓ : ℕ) [NeZero ℓ] : ModularCurve.SharpUnitInvariant ℓ := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_sharpUnitInvariant.solution

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Theorems.Thm_LaurentSeries_injective_of_forall_apply_tmul_eq_smul_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Theorems.Thm_LaurentSeries_injective_of_forall_apply_tmul_eq_smul_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IsInfReductionMap_mem_span_tmul_intTwoCuspReduce_of_apply_eq_zero
 
 set_option autoImplicit false
@@ -174,13 +179,13 @@ theorem exists_isIntegralQExp (W : ModularForm.AtkinLehnerDatum M p) (f : CuspFo
   | mem f hfS =>
     have hc : ∀ n, ModularFormClass.qCoeff ⇑f n ∈ A := fun n => by
       have h := ((CuspForm.mem_twoCuspIntegralSet_iff f).mp hfS) 1 (Subring.one_mem _) W n
-      simpa using h.1
+      exact h.1
     refine ⟨PowerSeries.mk fun n => toZ ⟨_, hc n⟩, ?_⟩
     rw [isIntegralQExp_iff]
     intro n
     rw [PowerSeries.coeff_mk, cast_toZ]
     rfl
-  | zero => exact ⟨0, by simpa using isIntegralQExp_zero⟩
+  | zero => exact ⟨0, isIntegralQExp_zero⟩
   | add f g _ _ hf hg =>
     obtain ⟨pf, hpf⟩ := hf
     obtain ⟨pg, hpg⟩ := hg
@@ -271,7 +276,7 @@ theorem diffQExp_ρ_tmul_reduce (W : ModularForm.AtkinLehnerDatum M p)
   | mem f hfS =>
     have hc : ∀ n, ModularFormClass.qCoeff ⇑f n ∈ A := fun n => by
       have h := ((CuspForm.mem_twoCuspIntegralSet_iff f).mp hfS) 1 (Subring.one_mem _) W n
-      simpa using h.1
+      exact h.1
     have hpf : IsIntegralQExp ⇑f (PowerSeries.mk fun n => toZ ⟨_, hc n⟩) := by
       rw [isIntegralQExp_iff]
       intro n

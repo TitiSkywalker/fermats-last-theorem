@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_glArch_eq_and_finComponent_glFin_eq_and_mem_localIntegralSet
 
 set_option autoImplicit false
@@ -24,12 +30,12 @@ def archMat (g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) : Matrix (Fin 2) 
 theorem mapMatrix_arch_archMat (g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) :
     (AdelicLevel.adeleArch R K).mapMatrix (archMat R K g) = g := by
   ext i j
-  simp [archMat, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply]
+  simp [archMat, Matrix.map_apply, AdelicLevel.adeleArch_apply]
 
 theorem mapMatrix_fin_archMat (g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) :
     (AdelicLevel.adeleFin R K).mapMatrix (archMat R K g) = 1 := by
   ext i j
-  simp [archMat, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply]
+  simp [archMat, Matrix.map_apply, AdelicLevel.adeleFin_apply]
 
 theorem archMat_one : archMat R K 1 = 1 :=
   matrix_eq_of_mapMatrix_arch_fin_eq R K (by rw [mapMatrix_arch_archMat, map_one])

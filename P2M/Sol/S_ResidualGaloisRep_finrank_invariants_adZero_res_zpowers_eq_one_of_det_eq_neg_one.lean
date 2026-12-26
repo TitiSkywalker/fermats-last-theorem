@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Theorems.Thm_ResidualGaloisRep_finrank_ker_adZeroRep_sub_one_eq_one_of_charpoly_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Theorems.Thm_ResidualGaloisRep_finrank_ker_adZeroRep_sub_one_eq_one_of_charpoly_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_finrank_invariants_adZero_res_zpowers_eq_one_of_det_eq_neg_one
 
 set_option autoImplicit false
@@ -59,7 +64,7 @@ lemma mem_invariants_res_zpowers_iff (ρbar : ResidualGaloisRep k)
   constructor
   · intro h
     have := h ⟨σ, Subgroup.mem_zpowers σ⟩
-    simpa [Rep.coe_res_obj_ρ'] using this
+    simpa using this
   · intro h g
     obtain ⟨m, hm⟩ := Subgroup.mem_zpowers_iff.mp g.2
     have hg : g = ⟨σ, Subgroup.mem_zpowers σ⟩ ^ m := by

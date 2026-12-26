@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import Definitions.Def_PadicComplex_GaloisAction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicAlgCl_exists_rootOfUnity_norm_sub_lt_one_and_artinSchreier_and_lang
 
 set_option autoImplicit false
@@ -44,7 +48,7 @@ theorem norm_one_sub_pow_le {ω : PadicAlgCl p} (hω : ‖ω‖ ≤ 1) (i : ℕ)
   rwa [one_pow] at h
 
 theorem norm_sub_le_max' (u w : PadicAlgCl p) : ‖u - w‖ ≤ max ‖u‖ ‖w‖ := by
-  simpa [sub_eq_add_neg, norm_neg] using IsUltrametricDist.norm_add_le_max u (-w)
+  simpa [sub_eq_add_neg] using IsUltrametricDist.norm_add_le_max u (-w)
 
 theorem exists_lt_one_of_prod_lt_one {ι : Type} {s : Finset ι} {f : ι → ℝ} (_h0 : ∀ i ∈ s, 0 ≤ f i)
     (h1 : ∀ i ∈ s, f i ≤ 1) (h : ∏ i ∈ s, f i < 1) : ∃ i ∈ s, f i < 1 := by

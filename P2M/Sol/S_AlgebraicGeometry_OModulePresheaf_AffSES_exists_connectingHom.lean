@@ -1,8 +1,12 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import Mathlib.RingTheory.Noetherian.Basic
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_comp_d
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_comp_d
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_AffSES_exists_connectingHom
 
 set_option linter.unusedSectionVars false
@@ -144,7 +148,7 @@ theorem ker_delta_le_range (i : ℕ) :
     LinearMap.ker (delta K S i) ≤ LinearMap.range (S.proj.HSuccMap K i) := by
   intro z hz
   obtain ⟨w, rfl⟩ := Submodule.Quotient.mk_surjective _ z
-  have hw0 : delta0 K S (i + 1) w = 0 := by simpa [delta, Submodule.liftQ_apply] using hz
+  have hw0 : delta0 K S (i + 1) w = 0 := by simpa [delta] using hz
   obtain ⟨f', hf'⟩ := ker_delta0_le_range K S (i + 1) (LinearMap.mem_ker.mpr hw0)
   exact ⟨Submodule.Quotient.mk f', by rw [AffHom.HSuccMap_mk, hf']⟩
 

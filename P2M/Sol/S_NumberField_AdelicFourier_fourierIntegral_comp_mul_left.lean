@@ -1,9 +1,15 @@
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Mathlib
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import P2M.Util
+module
+public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
+public import Mathlib
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_fourierIntegral_comp_mul_left
 
 set_option autoImplicit false
@@ -106,7 +112,7 @@ theorem secondCountableTopology_restrictedProduct {ι : Type*} [Countable ι]
     rw [Filter.eventually_principal]
     intro i hi
     by_contra hmem
-    exact hi (by simpa using hfin.mem_toFinset.mpr hmem)
+    exact hi (hfin.mem_toFinset.mpr hmem)
   exact TopologicalSpace.secondCountableTopology_of_countable_cover hUopen hcover
 
 open IsDedekindDomain in
@@ -177,7 +183,7 @@ theorem fourierIntegral_comp_mul_left_impl [MeasurableSpace 𝔸] [BorelSpace �
     rw [fourierIntegral_def]
     congr 1
     funext v
-    simp only [hG, Units.smul_def, smul_eq_mul]
+    simp only [Units.smul_def, smul_eq_mul]
     rw [neg_mul_eq_neg_units_mul F a v w]
   have hdom : ∫ v, G (a • v) ∂μ = ∫ u, G u ∂(DomMulAct.mk a⁻¹ • μ) := by
     rw [integral_domSMul]
@@ -203,5 +209,4 @@ theorem solution (F : Type) [Field F] [NumberField F]
     (μ : MeasureTheory.Measure (AdeleRing (𝓞 F) F)) [μ.IsAddHaarMeasure] (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ)
     (f : AdeleRing (𝓞 F) F → ℂ) (a : (AdeleRing (𝓞 F) F)ˣ) (w : AdeleRing (𝓞 F) F) :
     fourierIntegral ψ μ (fun v => f (a * v)) w
-      = ((MeasureTheory.distribHaarChar (AdeleRing (𝓞 F) F) a : ℝ) : ℂ)⁻¹ * fourierIntegral ψ μ f (↑a⁻¹ * w) := by
-  exact NumberField.AdelicFourier.fourierIntegral_comp_mul_left_impl F μ ψ f a w
+      = ((MeasureTheory.distribHaarChar (AdeleRing (𝓞 F) F) a : ℝ) : ℂ)⁻¹ * fourierIntegral ψ μ f (↑a⁻¹ * w) := NumberField.AdelicFourier.fourierIntegral_comp_mul_left_impl F μ ψ f a w

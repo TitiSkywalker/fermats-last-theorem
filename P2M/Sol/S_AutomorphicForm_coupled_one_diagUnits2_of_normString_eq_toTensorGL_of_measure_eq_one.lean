@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Theorems.Thm_AutomorphicForm_baseChangeAlgEquiv_semiLocalComponent_localEmbed_and_mem_semiLocalIntegers_iff_and_semiLocalComponent_mem_of_mem_adelicMaximalCompact
-import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_centralizer_twistedCentralizer_of_isNormConjugator
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Theorems.Thm_AutomorphicForm_baseChangeAlgEquiv_semiLocalComponent_localEmbed_and_mem_semiLocalIntegers_iff_and_semiLocalComponent_mem_of_mem_adelicMaximalCompact
+public import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_centralizer_twistedCentralizer_of_isNormConjugator
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_coupled_one_diagUnits2_of_normString_eq_toTensorGL_of_measure_eq_one
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
 
@@ -47,7 +52,7 @@ theorem one_tmul_mem_semiLocalIntegers_iff (x : v.adicCompletion K) :
     exact (pow_le_one_iff (HeightOneSpectrum.ramificationIdx_ne_zero (𝓞 K) (𝓞 L)
       (algebraMap_injective_of_field_isFractionRing (𝓞 K) (𝓞 L) K L) w.1)).mp hw
   · intro hx
-    exact ⟨(1 : 𝓞 L) ⊗ₜ ⟨x, hx⟩, by simp [HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul]⟩
+    exact ⟨(1 : 𝓞 L) ⊗ₜ ⟨x, hx⟩, by simp⟩
 
 theorem toTensorGL_mem_semiLocalIntegralSet_iff (s : GL (Fin 2) (v.adicCompletion K)) :
     AutomorphicForm.toTensorGL K L (v.adicCompletion K) s ∈ AutomorphicForm.semiLocalIntegralSet K L v ↔
@@ -165,7 +170,7 @@ theorem solution
     simp only [Measure.smul_apply, hτ''S, hτ1] at h
 
     have : ((τ''.haarScalarFactor τ : NNReal) : ENNReal) = 1 := by
-      simpa [ENNReal.smul_def, smul_eq_mul] using h.symm
+      simpa [smul_eq_mul] using h.symm
     exact_mod_cast this
   have hττ : τ'' = τ := by rw [huniq, hc, one_smul]
 

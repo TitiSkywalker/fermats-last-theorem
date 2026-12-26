@@ -1,14 +1,18 @@
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_localBox_iff_evalAt_eq_diagonal_mul_of_mem_primeHeckeSet
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import P2M.Util
+module
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_localBox_iff_evalAt_eq_diagonal_mul_of_mem_primeHeckeSet
+public import Theorems.Thm_Submodule_localBox_inf
+public import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_CosetGraph_mul_self_mem_level_and_not_mem_level_and_mem_inf_conj_iff_of_mem_primeHeckeSet
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
 
@@ -27,7 +31,7 @@ theorem natCast_not_mem_asIdeal_of_coprime {m k : ℕ} (h : m.Coprime k) (v : He
   intro hk
   have hcop : IsCoprime (m : 𝓞 ℚ) (k : 𝓞 ℚ) := by
     have := (Nat.isCoprime_iff_coprime.mpr h : IsCoprime (m : ℤ) (k : ℤ))
-    simpa using this.map (Int.castRingHom (𝓞 ℚ))
+    exact this.map (Int.castRingHom (𝓞 ℚ))
   obtain ⟨x, y, hxy⟩ := hcop
   apply v.isPrime.ne_top
   rw [Ideal.eq_top_iff_one, ← hxy]
@@ -356,31 +360,31 @@ theorem key_entries (hp0 : (p : v.adicCompletion ℚ) ≠ 0)
     isInt_of_entries (zero_mem _) (zero_mem _) (zero_mem _) (one_mem _)
   have cE00 : Matrix.diagonal ![(1 : v.adicCompletion ℚ), (p : v.adicCompletion ℚ)⁻¹] * !![(1 : v.adicCompletion ℚ), 0; 0, 0] *
       Matrix.diagonal ![(1 : v.adicCompletion ℚ), (p : v.adicCompletion ℚ)] = !![(1 : v.adicCompletion ℚ), 0; 0, 0] := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two]
   have cE01 : Matrix.diagonal ![(1 : v.adicCompletion ℚ), (p : v.adicCompletion ℚ)⁻¹] * !![(0 : v.adicCompletion ℚ), 1; 0, 0] *
       Matrix.diagonal ![(1 : v.adicCompletion ℚ), (p : v.adicCompletion ℚ)] = !![(0 : v.adicCompletion ℚ), (p : v.adicCompletion ℚ); 0, 0] := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two]
   have cE11 : Matrix.diagonal ![(1 : v.adicCompletion ℚ), (p : v.adicCompletion ℚ)⁻¹] * !![(0 : v.adicCompletion ℚ), 0; 0, 1] *
       Matrix.diagonal ![(1 : v.adicCompletion ℚ), (p : v.adicCompletion ℚ)] = !![(0 : v.adicCompletion ℚ), 0; 0, 1] := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hp0]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two, hp0]
   have t00 := entry01_mem hφR hSv hconj hk₀ hk₀i hn1 hn2 _ hE00 (by rw [cE00]; exact hE00)
   have t01 := entry01_mem hφR hSv hconj hk₀ hk₀i hn1 hn2 _ hE01
     (by rw [cE01]; exact isInt_of_entries (zero_mem _) hpO (zero_mem _) (zero_mem _))
   have t11 := entry01_mem hφR hSv hconj hk₀ hk₀i hn1 hn2 _ hE11 (by rw [cE11]; exact hE11)
   have e00 : (k₀ * !![(1 : v.adicCompletion ℚ), 0; 0, 0] * k₀i) 0 1 = k₀ 0 0 * k₀i 0 1 := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   have e01 : (k₀ * !![(0 : v.adicCompletion ℚ), 1; 0, 0] * k₀i) 0 1 = k₀ 0 0 * k₀i 1 1 := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   have e11 : (k₀ * !![(0 : v.adicCompletion ℚ), 0; 0, 1] * k₀i) 0 1 = k₀ 0 1 * k₀i 1 1 := by
     simp [Matrix.mul_apply, Fin.sum_univ_two]
   rw [e00] at t00; rw [e01] at t01; rw [e11] at t11
 
   have u11 : k₀ 1 0 * k₀i 0 1 + k₀ 1 1 * k₀i 1 1 = 1 := by
     have := congrFun (congrFun h1 1) 1
-    simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    simpa [Matrix.mul_apply] using this
   have u00 : k₀ 0 0 * k₀i 0 0 + k₀ 0 1 * k₀i 1 0 = 1 := by
     have := congrFun (congrFun h1 0) 0
-    simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    simpa [Matrix.mul_apply] using this
   refine ⟨?_, ?_⟩
   · have e : (p : v.adicCompletion ℚ)⁻¹ * k₀ 0 0 =
         (k₀ 0 0 * k₀i 0 1 * (p : v.adicCompletion ℚ)⁻¹) * k₀ 1 0 +

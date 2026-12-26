@@ -1,19 +1,20 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Theorems.Thm_ModularCurve_FullLevel_exists_baseRationalNodeRing_input_of_node_ends_nodePlaces
-import Theorems.Thm_ModularCurve_FullLevel_exists_layerRationalNodeRing_of_baseRationalNodeRing_layer_chart
-import Theorems.Thm_ModularCurve_FullLevel_exists_mul_mem_eq_sum_smul_of_adjoin_sup_eq_top_of_fractionRing
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_exists_localizedBaseChange_of_layer_pos_localization
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Theorems.Thm_ModularCurve_FullLevel_exists_baseRationalNodeRing_input_of_node_ends_nodePlaces
+public import Theorems.Thm_ModularCurve_FullLevel_exists_layerRationalNodeRing_of_baseRationalNodeRing_layer_chart
+public import Theorems.Thm_ModularCurve_FullLevel_exists_mul_mem_eq_sum_smul_of_adjoin_sup_eq_top_of_fractionRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_layeredRationalNodeRings_of_node_ends_layers
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal instTopologicallyFGOfFiniteType AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord
@@ -206,7 +207,7 @@ theorem solution
     intro f
     constructor
     · rintro ⟨x, hx, hxf⟩
-      have hxf' : (x : ↥(fieldBar q M')) = f := by simpa [IntermediateField.algebraMap_apply] using hxf
+      have hxf' : (x : ↥(fieldBar q M')) = f := by simpa using hxf
       refine ⟨hxf' ▸ x.2, ?_⟩
       have : (⟨f, hxf' ▸ x.2⟩ : ↥F₀) = x := Subtype.ext (by simp [hxf'])
       rw [this]; exact hx
@@ -218,7 +219,7 @@ theorem solution
   obtain ⟨instL0, instN0, hSne, h0le, hS0, hCmem0, hres0, hld0, hreg1, hreg2, hcx0, hcy0, xf, xs, ys, yf⟩ := hLH
 
   haveI : IsLocalRing ↥𝒩₀ := instL0
-  have hmem0 : ∀ (f : ↥F₀), f ∈ O → (f : ↥(fieldBar q M')) ∈ 𝒩₀ := fun f hf => (h𝒩₀ _).2 ⟨f.2, by simpa using hf⟩
+  have hmem0 : ∀ (f : ↥F₀), f ∈ O → (f : ↥(fieldBar q M')) ∈ 𝒩₀ := fun f hf => (h𝒩₀ _).2 ⟨f.2, hf⟩
   have hψ : ∀ f : ↥F₀, algebraMap ↥F₀ ↥(fieldBar q M') f = (f : ↥(fieldBar q M')) := fun f => rfl
   have hψk : ∀ x : ↥k₀, ((algebraMap ↥k₀ ↥F₀ x : ↥F₀) : ↥(fieldBar q M')) =
       algebraMap (AlgebraicClosure ℚ) ↥(fieldBar q M') (x : AlgebraicClosure ℚ) := fun x => rfl
@@ -232,7 +233,7 @@ theorem solution
     rw [← heO f hf]
     constructor
     · intro hu
-      simpa using hu.map (O.equivMapOfInjective (algebraMap ↥F₀ ↥(fieldBar q M')) (algebraMap ↥F₀ ↥(fieldBar q M')).injective).toRingHom.toMonoidHom
+      exact hu.map (O.equivMapOfInjective (algebraMap ↥F₀ ↥(fieldBar q M')) (algebraMap ↥F₀ ↥(fieldBar q M')).injective).toRingHom.toMonoidHom
     · intro hu
       simpa using hu.map (O.equivMapOfInjective (algebraMap ↥F₀ ↥(fieldBar q M')) (algebraMap ↥F₀ ↥(fieldBar q M')).injective).symm.toRingHom.toMonoidHom
   obtain ⟨B₀, hB₀⟩ : ∃ B₀ : Subring ↥(fieldBar q M'), B₀ = Bx.map (algebraMap ↥F₀ ↥(fieldBar q M')) := ⟨_, rfl⟩
@@ -258,7 +259,7 @@ theorem solution
       · intro hh
         exact (hunitO h₀ (hBxO h₀ hh₀)).1 (hu₀ (hBxO h₀ hh₀))
       · have h1 := congrArg (fun z : ↥F₀ => (z : ↥(fieldBar q M'))) he₀
-        simpa using h1
+        exact h1
     · rintro ⟨g, h, hgB, hhB, hu, he⟩
       rw [hB₀] at hgB hhB
       obtain ⟨g₀, hg₀, hgψ⟩ := hgB

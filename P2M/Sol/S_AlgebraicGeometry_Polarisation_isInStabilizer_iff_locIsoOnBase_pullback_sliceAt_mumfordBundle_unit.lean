@@ -1,11 +1,16 @@
-import Definitions.Def_AlgebraicGeometry_PolarisationPicZero
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual_monoidalV2
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_PolarisationPicZero
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_tensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual_monoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_isInStabilizer_iff_locIsoOnBase_pullback_sliceAt_mumfordBundle_unit
 
 set_option autoImplicit false
@@ -36,7 +41,7 @@ theorem solution
       Subtype.ext (by rw [schemeHomOverComp_coe, RelativeGroupLaw.sndPoint_coe]; unfold sliceAt; exact pullback.lift_snd _ _ _)
     rw [hP, hQ] at nat
     have h1 := congrArg Subtype.val nat
-    simpa [schemeHomOverComp, addMor, RelativeGroupLaw.mulRight] using h1
+    simpa [addMor, RelativeGroupLaw.mulRight] using h1
   have hp1 : sliceAt f x ≫ pullback.fst f f = pullback.fst f t := by unfold sliceAt; exact pullback.lift_fst _ _ _
   have hp2 : sliceAt f x ≫ pullback.snd f f = pullback.snd f t ≫ x.1 := by unfold sliceAt; exact pullback.lift_snd _ _ _
 

@@ -1,15 +1,16 @@
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.Hom
-import Mathlib.RingTheory.Bialgebra.TensorProduct
-import Mathlib.RingTheory.Unramified.Basic
-import Mathlib.RingTheory.Nilpotent.Lemmas
-import Mathlib.RingTheory.Noetherian.Nilpotent
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import P2M.Util
+module
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.Hom
+public import Mathlib.RingTheory.Bialgebra.TensorProduct
+public import Mathlib.RingTheory.Unramified.Basic
+public import Mathlib.RingTheory.Noetherian.Nilpotent
+public import Mathlib.RingTheory.Artinian.Module
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_bialgHom_comp_eq_of_bijective_tensorProduct_comul_zmodp
 
 set_option autoImplicit false
@@ -43,7 +44,7 @@ theorem solution
   let ue : Be →ₐc[ZMod p] Be := πe.comp (u.comp σ)
   have hσ' : ∀ x : Be, πe (σ x) = x := fun x => by
     have := DFunLike.congr_fun hσ x
-    simpa using this
+    exact this
 
   have hnil : ∀ b : B, πe b = 0 → πe (u b) = 0 := by
     intro b hb

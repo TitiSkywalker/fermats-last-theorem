@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_AdicCompletionGaloisAction
-import Definitions.Def_AdicCompletionRingFunctoriality
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AdicCompletionGaloisAction
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
+public import Theorems.Thm_IsRegularLocalRing_isDomain
+public import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_exists_isRegular_pair_of_isIntegrallyClosed_of_ringKrullDim_eq_two
 
 set_option autoImplicit false
@@ -181,7 +185,7 @@ theorem solution {O : Type} [CommRing O] [IsRegularLocalRing O] (hdimO : ringKru
   have hmemS : ∀ x ∈ maximalIdeal S, algebraMap S SH x ∈ maximalIdeal SH := by
     intro x hx; rw [AdicCompletion.maximalIdeal_eq_map]; exact Ideal.mem_map_of_mem _ hx
   have hregS : RingTheory.Sequence.IsRegular SH [algebraMap S SH t, algebraMap S SH b] := by
-    refine ⟨by simpa using hw3, ?_⟩
+    refine ⟨hw3, ?_⟩
     intro htop
     have hle : Ideal.ofList [algebraMap S SH t, algebraMap S SH b] ≤ maximalIdeal SH := by
       rw [Ideal.ofList, Ideal.span_le]

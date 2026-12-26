@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_map_eq_and_existsUnique_hom_of_pullback_of_surjective
 
 set_option autoImplicit false
@@ -65,10 +70,10 @@ theorem map_app {τ : Type} (f : R →+* S) {T : Fin n → MvPowerSeries (Fin n)
   rw [map_subst (hasSubst_of_constantCoeff_zero ha)]
 
 theorem map_Xl (f : R →+* S) (l : Fin n) : MvPowerSeries.map f (Xl n R l) = Xl n S l := by
-  simp [Xl]
+  simp
 
 theorem map_Xr (f : R →+* S) (l : Fin n) : MvPowerSeries.map f (Xr n R l) = Xr n S l := by
-  simp [Xr]
+  simp
 
 theorem map_elim_app_Xl_Xr (f : R →+* S) (T : Fin n → MvPowerSeries (Fin n) R)
     (s : Fin n ⊕ Fin n) :
@@ -107,7 +112,7 @@ include hcomm hpb in
 theorem eq_of_proj_eq {b₁ b₂ : B} (h' : p' b₁ = p' b₂) (h'' : p'' b₁ = p'' b₂) : b₁ = b₂ := by
   have hc : q' (p' b₂) = q'' (p'' b₂) := by
     have := congrArg (fun g : B →+* A => g b₂) hcomm
-    simpa using this
+    exact this
   obtain ⟨b, -, huniq⟩ := hpb (p' b₂) (p'' b₂) hc
   exact (huniq b₁ ⟨h', h''⟩).trans (huniq b₂ ⟨rfl, rfl⟩).symm
 
@@ -512,7 +517,7 @@ theorem coeff_inl_app_Xl {T : Fin n → MvPowerSeries (Fin n) R}
     coeff (Finsupp.single (Sum.inl j) 1) (app T (Xl n R) k) = coeff (Finsupp.single j 1) (T k) := by
   classical
   rw [app_apply, MvFormalGroup.coeff_single_subst (constantCoeff_Xl (R := R))]
-  simp only [Xl, coeff_index_single_X, Sum.inl.injEq, mul_ite, mul_one, mul_zero]
+  simp only [Xl, coeff_index_single_X, Sum.inl.injEq, mul_ite, mul_zero]
   rw [Finset.sum_ite_eq]
   simp
 
@@ -521,21 +526,21 @@ theorem coeff_inl_app_Xr {T : Fin n → MvPowerSeries (Fin n) R}
     coeff (Finsupp.single (Sum.inl j) 1) (app T (Xr n R) k) = 0 := by
   classical
   rw [app_apply, MvFormalGroup.coeff_single_subst (constantCoeff_Xr (R := R))]
-  simp only [Xr, coeff_index_single_X, reduceCtorEq, if_false, mul_zero, Finset.sum_const_zero]
+  simp only [coeff_index_single_X, reduceCtorEq, if_false, mul_zero, Finset.sum_const_zero]
 
 theorem coeff_inr_app_Xl {T : Fin n → MvPowerSeries (Fin n) R}
     (hT : ∀ j, (T j).constantCoeff = 0) (k j : Fin n) :
     coeff (Finsupp.single (Sum.inr j) 1) (app T (Xl n R) k) = 0 := by
   classical
   rw [app_apply, MvFormalGroup.coeff_single_subst (constantCoeff_Xl (R := R))]
-  simp only [Xl, coeff_index_single_X, reduceCtorEq, if_false, mul_zero, Finset.sum_const_zero]
+  simp only [coeff_index_single_X, reduceCtorEq, if_false, mul_zero, Finset.sum_const_zero]
 
 theorem coeff_inr_app_Xr {T : Fin n → MvPowerSeries (Fin n) R}
     (hT : ∀ j, (T j).constantCoeff = 0) (k j : Fin n) :
     coeff (Finsupp.single (Sum.inr j) 1) (app T (Xr n R) k) = coeff (Finsupp.single j 1) (T k) := by
   classical
   rw [app_apply, MvFormalGroup.coeff_single_subst (constantCoeff_Xr (R := R))]
-  simp only [Xr, coeff_index_single_X, Sum.inr.injEq, mul_ite, mul_one, mul_zero]
+  simp only [Xr, coeff_index_single_X, Sum.inr.injEq, mul_ite, mul_zero]
   rw [Finset.sum_ite_eq]
   simp
 
@@ -779,7 +784,7 @@ theorem map_assocL {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) {n :
   congr 1
   · funext k
     rw [map_lawApp f T ha hb]
-    congr 1 <;> funext l <;> simp [X3a, X3b]
+    congr 1 <;> funext l <;> simp [X3a]
   · funext l; simp [X3c]
 
 omit hcomm hpb in
@@ -793,10 +798,10 @@ theorem map_assocR {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) {n :
   have hc := constantCoeff_X3c (n := n) (R := R)
   rw [map_lawApp f T ha (constantCoeff_lawApp hT hb hc)]
   congr 1
-  · funext l; simp [X3a]
+  · funext l; simp
   · funext k
     rw [map_lawApp f T hb hc]
-    congr 1 <;> funext l <;> simp [X3b, X3c]
+    congr 1 <;> funext l <;> simp [X3c]
 
 include hcomm hpb in
 

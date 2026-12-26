@@ -1,7 +1,13 @@
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
-import Mathlib.Analysis.Fourier.FourierTransform
-import P2M.Util
-import P2M.Sol.S_SchwartzMap_exists_coe_eq_vectorFourierIntegral
+module
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import P2M.Util
+public import P2M.Sol.S_SchwartzMap_exists_coe_eq_vectorFourierIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped FourierTransform SchwartzMap
 theorem SchwartzMap.exists_coe_eq_vectorFourierIntegral

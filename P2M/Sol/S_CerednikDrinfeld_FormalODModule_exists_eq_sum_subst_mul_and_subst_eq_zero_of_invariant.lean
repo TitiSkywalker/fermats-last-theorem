@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_eq_sum_subst_mul_and_subst_eq_zero_of_invariant
 
 set_option autoImplicit false
@@ -91,7 +97,7 @@ theorem mem_span_X_of_constantCoeff_eq_zero [Fintype σ] [DecidableEq σ] (f : M
       have := h s (Finset.mem_univ s)
       simpa using this
     subst this
-    exact hm (by simpa using hf)
+    exact hm (hf)
 
 theorem sub_trunc'_mem_span_X_pow [Fintype σ] [DecidableEq σ] (q : ℕ) (f : MvPowerSeries σ R) :
     f - ((trunc' R (Finsupp.equivFunOnFinite.symm fun _ : σ => q) f : MvPolynomial σ R) :
@@ -216,12 +222,12 @@ theorem subst_C_ybar (H : Hyp π I) (c : A B) :
   classical
   obtain ⟨q, hq⟩ := H.map_X_pow
   have hb : HasSubst (fun l : Fin 2 => (MvPowerSeries.C (ybar π l) : M C)) :=
-    hasSubst_of_constantCoeff_nilpotent fun l => by simpa using isNilpotent_ybar H l
+    hasSubst_of_constantCoeff_nilpotent fun l => isNilpotent_ybar H l
   have key := ringHom_ext_of_map_X_pow (R := B) (σ := Fin 2)
     ((substAlgHom hb).toRingHom) ((MvPowerSeries.C : C →+* M C).comp π.toRingHom) q
     ?_ ?_ ?_ ?_
   · have := congrArg (fun φ : A B →+* M C => φ c) key
-    simpa [substAlgHom_apply] using this
+    simpa using this
   · intro s
     rw [map_pow]
     show (substAlgHom hb (X s)) ^ (q + 1) = 0
@@ -277,7 +283,7 @@ theorem constantCoeff_ψ (H : Hyp π I) (f : MvPowerSeries (Fin 2 ⊕ Fin 2) B) 
     (π.toRingHom.comp (substAlgHom (hasSubst_elim_zero_X (B := B))).toRingHom) q
     ?_ ?_ ?_ ?_
   · have := congrArg (fun φ : MvPowerSeries (Fin 2 ⊕ Fin 2) B →+* C => φ f) key
-    simpa [substAlgHom_apply] using this
+    simpa using this
   · intro s
     simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
       map_pow, substAlgHom_X]
@@ -426,7 +432,7 @@ def Ψ : (ι → A B) →ₗ[A B] M C :=
   (Pi.basisFun (A B) ι).constr (A B) fun k => (MvPowerSeries.C (bC k) : M C)
 
 theorem Ψ_apply (a : ι → A B) : Ψ bC a = ∑ k, a k • (MvPowerSeries.C (bC k) : M C) := by
-  simp [Ψ, Module.Basis.constr_apply_fintype]
+  simp [Ψ]
 
 theorem coeff_Ψ (a : ι → A B) (e : Fin 2 →₀ ℕ) :
     coeff e (Ψ bC a) = ∑ k, coeff e (a k) • bC k := by
@@ -445,7 +451,7 @@ theorem Ψ_bijective : Function.Bijective (Ψ (B := B) bC) := by
     have h := congrArg (coeff e) ha
     rw [coeff_Ψ, map_zero] at h
     have := Fintype.linearIndependent_iff.1 bC.linearIndependent (fun k => coeff e (a k)) h k
-    simpa using this
+    exact this
   · intro f
     refine ⟨fun k => fun e => bC.repr (coeff e f) k, ?_⟩
     ext e
@@ -469,7 +475,7 @@ def φ : (ι → A B) →ₗ[A B] M C :=
   (Pi.basisFun (A B) ι).constr (A B) fun k => δbar H F (b k)
 
 theorem φ_apply (a : ι → A B) : φ H F b a = ∑ k, a k • δbar H F (b k) := by
-  simp [φ, Module.Basis.constr_apply_fintype]
+  simp [φ]
 
 include hu0 huinv in
 theorem φ_subst (c : ι → MvPowerSeries (Fin m') B) :

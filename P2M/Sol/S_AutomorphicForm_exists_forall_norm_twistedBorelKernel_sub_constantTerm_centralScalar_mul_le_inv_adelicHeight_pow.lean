@@ -1,24 +1,20 @@
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_tsum_sub_inv_measure_mul_integral_comp_unipotentGL2_le_of_isCompact
-import Theorems.Thm_MeasureTheory_addEquivAddHaarChar_eq_one_and_measurePreserving_of_isAddFundamentalDomain_of_forall_apply_mem_iff
-import Theorems.Thm_AutomorphicForm_WindowedSiegel_exists_isCompact_cover_of_archHeight_le
-import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_IsFactorizableTestFn_comp_mul_unipotentGL2_mul_mem_pureTensorSet
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import Theorems.Thm_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
-import Theorems.Thm_NumberField_AdelicBox_setIntegral_adelicBox_tsum_add_algebraMap
-import Theorems.Thm_NumberField_AdelicFourier_integrableOn_tsum_translate_adelicBox_of_mem_pureTensorSet
-import Theorems.Thm_NumberField_AdelicFourier_integrable_of_mem_schwartzBruhat
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicFourier
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_tsum_sub_inv_measure_mul_integral_comp_unipotentGL2_le_of_isCompact
+public import Theorems.Thm_MeasureTheory_addEquivAddHaarChar_eq_one_and_measurePreserving_of_isAddFundamentalDomain_of_forall_apply_mem_iff
+public import Theorems.Thm_AutomorphicForm_WindowedSiegel_exists_isCompact_cover_of_archHeight_le
+public import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+public import Theorems.Thm_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
+public import Theorems.Thm_NumberField_AdelicBox_setIntegral_adelicBox_tsum_add_algebraMap
+public import Theorems.Thm_NumberField_AdelicFourier_integrableOn_tsum_translate_adelicBox_of_mem_pureTensorSet
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_norm_twistedBorelKernel_sub_constantTerm_centralScalar_mul_le_inv_adelicHeight_pow
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -57,7 +53,7 @@ theorem diagGL2_inv (t₁ t₂ : Rˣ) : (diagGL2 t₁ t₂)⁻¹ = diagGL2 t₁�
 theorem diagGL2_mul (a b c d : Rˣ) : diagGL2 a b * diagGL2 c d = diagGL2 (a * c) (b * d) := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 def sliceScale (t₁ t₂ : Rˣ) : Rˣ := t₁⁻¹ * t₂
 
@@ -76,15 +72,15 @@ theorem diag_mul_unipotent_eq (ν τ : R) (t₁ t₂ d₁ d₂ : Rˣ) :
   rw [diagGL2_inv]
   ext i j
   fin_cases i <;> fin_cases j
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, sliceScale, Units.val_mul]
+  · simp [Matrix.mul_apply, Fin.sum_univ_two, Units.val_mul]
     linear_combination (-(d₁ : R)) * hT1
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, sliceScale, Units.val_mul]
+  · simp [Matrix.mul_apply, Fin.sum_univ_two, sliceScale]
     linear_combination
       (-(d₁ : R) * τ + ν * (d₂ : R) * ((t₂ : R) * ((t₂⁻¹ : Rˣ) : R))) * hT1
       + (-(d₁ : R) * τ * ((t₁ : R) * ((t₁⁻¹ : Rˣ) : R))) * hT2
       + (-(d₁ : R) * τ * ((t₁ : R) * ((t₁⁻¹ : Rˣ) : R)) * ((t₂ : R) * ((t₂⁻¹ : Rˣ) : R))) * hD2
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, sliceScale, Units.val_mul]
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, sliceScale, Units.val_mul]
+  · simp [Matrix.mul_apply, Fin.sum_univ_two, Units.val_mul]
+  · simp [Matrix.mul_apply, Fin.sum_univ_two, sliceScale]
     linear_combination (-(d₂ : R)) * hT2
 
 theorem borel_inv_mul_diag_mul_unipotent (ν τ : R) (t₁ t₂ d₁ d₂ : Rˣ) :
@@ -96,7 +92,7 @@ theorem borel_inv_mul_diag_mul_unipotent (ν τ : R) (t₁ t₂ d₁ d₂ : Rˣ)
 theorem inv_apply_one_zero {L : Type*} [Field L] (γ : GL (Fin 2) L)
     (h : (γ : Matrix (Fin 2) (Fin 2) L) 1 0 = 0) :
     ((γ⁻¹ : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 := by
-  simp [Matrix.coe_units_inv, Matrix.inv_def, Matrix.adjugate_fin_two, h]
+  simp [Matrix.inv_def, Matrix.adjugate_fin_two, h]
 
 theorem isUnit_apply_of_apply_one_zero (b : GL (Fin 2) R)
     (h : (b : Matrix (Fin 2) (Fin 2) R) 1 0 = 0) :
@@ -115,13 +111,13 @@ theorem eq_unipotent_mul_diag_of_apply_one_zero (b : GL (Fin 2) R)
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, diagGL2, h]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, h]
   rw [mul_assoc, h1.val_inv_mul, mul_one]
 
 theorem diag_mul_mul_diag_apply (a d a' d' : Rˣ) (M : GL (Fin 2) R) (i j : Fin 2) :
     ((diagGL2 a d * M * diagGL2 a' d' : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) i j
       = ![(a : R), d] i * (M : Matrix (Fin 2) (Fin 2) R) i j * ![(a' : R), d'] j := by
-  simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, diagGL2_coe]
+  simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
   fin_cases i <;> fin_cases j <;> simp
 
 theorem unipotent_mul_apply_diag (v : R) (b : GL (Fin 2) R)
@@ -131,7 +127,7 @@ theorem unipotent_mul_apply_diag (v : R) (b : GL (Fin 2) R)
       ((unipotentGL2 v * b : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 1 1
         = (b : Matrix (Fin 2) (Fin 2) R) 1 1 ∧
       ((unipotentGL2 v * b : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 1 0 = 0 := by
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe, h]
+  simp [Units.val_mul, Matrix.mul_apply, unipotentGL2_coe, h]
 
 end Ring
 
@@ -145,7 +141,7 @@ theorem borelOf_val (p : Fˣ × Fˣ × F) :
     (borelOf F p : Matrix (Fin 2) (Fin 2) F) = !![(p.1 : F), (p.1 : F) * p.2.2; 0, (p.2.1 : F)] := by
   ext i j
   simp only [borelOf, Units.val_mul, diagGL2_coe, unipotentGL2_coe]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem borelOf_mem (p : Fˣ × Fˣ × F) : borelOf F p ∈ borelSubgroup F := by
   rw [mem_borelSubgroup_iff, borelOf_val]
@@ -368,7 +364,7 @@ theorem globalPoints_diagGL2 (a d : Lˣ) :
   apply Units.ext
   ext i j
   rw [AutomorphicForm.globalPoints_apply]
-  fin_cases i <;> fin_cases j <;> simp [torusPt, diagGL2]
+  fin_cases i <;> fin_cases j <;> simp [torusPt]
 
 theorem globalPoints_unipotentGL2 (k : L) :
     globalPoints (𝓞 L) L (unipotentGL2 k) = unipotentGL2 (ι k) := by
@@ -455,7 +451,7 @@ theorem torus_unipotent_val (p : Lˣ × Lˣ) (s : 𝔸) :
       = !![ι (p.1 : L), ι (p.1 : L) * s; 0, ι (p.2 : L)] := by
   ext i j
   rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe]
-  fin_cases i <;> fin_cases j <;> simp [torusPt, diagGL2]
+  fin_cases i <;> fin_cases j <;> simp [torusPt]
 
 theorem entries_mem_of_slice₂_ne_zero (φ : AdelicGL2 (𝓞 L) L → ℂ) (x W : AdelicGL2 (𝓞 L) L)
     (p : Lˣ × Lˣ) (s : 𝔸) (h : slice₂ L φ x W p s ≠ 0) :
@@ -604,7 +600,7 @@ theorem glFin_diagGL2_of_snd_eq_one {β : 𝔸ˣ} (hβ : (β : 𝔸).2 = 1) :
   apply Units.ext
   apply Matrix.ext
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [glFin_apply, diagGL2, hβ] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp [glFin_apply, hβ] <;> rfl
 
 theorem archHeight_glArch_diagGL2_mul (β : 𝔸ˣ) (g : AdelicGL2 (𝓞 L) L) :
     archHeight L (glArch (𝓞 L) L (diagGL2 β 1 * g))
@@ -615,10 +611,10 @@ theorem archHeight_glArch_diagGL2_mul (β : 𝔸ˣ) (g : AdelicGL2 (𝓞 L) L) :
   rw [map_mul, map_mul, ← mul_pow]
   congr 1
   refine localHeight_torus_mul ?_ ?_ ?_ ?_ (archComponent L v (glArch (𝓞 L) L g))
-  · rw [archComponent_apply, glArch_apply]; simp [diagGL2]
-  · rw [archComponent_apply, glArch_apply]; simp [diagGL2]; rfl
-  · rw [archComponent_apply, glArch_apply]; simp [diagGL2]; rfl
-  · rw [archComponent_apply, glArch_apply]; simp [diagGL2]; rfl
+  · rw [archComponent_apply, glArch_apply]; simp
+  · rw [archComponent_apply, glArch_apply]; simp; rfl
+  · rw [archComponent_apply, glArch_apply]; simp; rfl
+  · rw [archComponent_apply, glArch_apply]; simp; rfl
 
 theorem xWindowSq_archComponent_glArch_diagGL2_mul (β : 𝔸ˣ) (g : AdelicGL2 (𝓞 L) L)
     (v : InfinitePlace L) :
@@ -626,10 +622,10 @@ theorem xWindowSq_archComponent_glArch_diagGL2_mul (β : 𝔸ˣ) (g : AdelicGL2 
       = ‖(β : 𝔸).1 v‖ ^ 2 * xWindowSq (archComponent L v (glArch (𝓞 L) L g)) := by
   rw [map_mul, map_mul]
   refine xWindowSq_torus_mul ?_ ?_ ?_ ?_ (archComponent L v (glArch (𝓞 L) L g))
-  · rw [archComponent_apply, glArch_apply]; simp [diagGL2]
-  · rw [archComponent_apply, glArch_apply]; simp [diagGL2]; rfl
-  · rw [archComponent_apply, glArch_apply]; simp [diagGL2]; rfl
-  · rw [archComponent_apply, glArch_apply]; simp [diagGL2]; rfl
+  · rw [archComponent_apply, glArch_apply]; simp
+  · rw [archComponent_apply, glArch_apply]; simp; rfl
+  · rw [archComponent_apply, glArch_apply]; simp; rfl
+  · rw [archComponent_apply, glArch_apply]; simp; rfl
 
 theorem diagGL2_mul_mem_integralWindowedSiegelSet {c u : ℝ} {x : AdelicGL2 (𝓞 L) L}
     (hx : x ∈ integralWindowedSiegelSet L c u) {t : ℝ} (ht : 1 ≤ t)
@@ -683,7 +679,7 @@ theorem centralScalar_eq_diagGL2 (z : 𝔸ˣ) : centralScalar (𝓞 L) L z = dia
   apply Units.ext
   change Matrix.scalar (Fin 2) (z : 𝔸) = ((diagGL2 z z : AdelicGL2 (𝓞 L) L) : Matrix (Fin 2) (Fin 2) 𝔸)
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [diagGL2, Matrix.scalar_apply, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply, Matrix.diagonal]
 
 theorem centralScalar_comm (z : 𝔸ˣ) (g : AdelicGL2 (𝓞 L) L) :
     g * centralScalar (𝓞 L) L z = centralScalar (𝓞 L) L z * g := by

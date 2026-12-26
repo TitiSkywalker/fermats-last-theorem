@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_existsUnique_equation_two_torsion_map_eq_of_surjective_of_ker_pow_eq_bot
 
 set_option autoImplicit false
@@ -98,7 +104,7 @@ theorem eval_Ψ₂Sq (x : T) : W.Ψ₂Sq.eval x = 4 * x ^ 3 + W.b₂ * x ^ 2 + 2
 theorem eval_derivative_Ψ₂Sq (x : T) :
     W.Ψ₂Sq.derivative.eval x = 12 * x ^ 2 + 2 * W.b₂ * x + 2 * W.b₄ := by
   simp only [WeierstrassCurve.Ψ₂Sq, derivative_add, derivative_mul, derivative_C, derivative_X_pow, derivative_X,
-    eval_add, eval_mul, eval_C, eval_pow, eval_X, eval_zero, zero_mul, zero_add, add_zero, mul_one, Nat.cast_ofNat]
+    eval_add, eval_mul, eval_C, eval_pow, eval_X, eval_zero, zero_mul, zero_add, add_zero, mul_one]
   ring
 
 theorem four_mul_polynomial (x y : T) (h2 : 2 * y + W.a₁ * x + W.a₃ = 0) :
@@ -180,7 +186,7 @@ theorem solution
     have e1 : (2 : T') * π y + (W.map π).a₁ * x' + (W.map π).a₃ = 0 := by
       have := congrArg π h2y
       simp only [map_add, map_mul, map_ofNat, map_zero, hπx] at this
-      simpa [WeierstrassCurve.map] using this
+      simpa using this
     obtain ⟨w', hw'⟩ := h2T'
     have h22 : ((2 : ℕ) : T') = (2 : T') := by push_cast; rfl
     have hdiff : (2 : T') * (π y - y') = 0 := by linear_combination e1 - h2'

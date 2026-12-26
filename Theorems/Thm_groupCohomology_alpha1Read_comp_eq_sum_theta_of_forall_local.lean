@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_RepPi
-import Definitions.Def_GroupCohomology_RelationModule
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import P2M.Util
-import P2M.Sol.S_groupCohomology_alpha1Read_comp_eq_sum_theta_of_forall_local
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_RepPi
+public import Definitions.Def_GroupCohomology_RelationModule
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_alpha1Read_comp_eq_sum_theta_of_forall_local
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 1600000

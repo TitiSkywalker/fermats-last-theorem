@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CongruenceSubgroup_isCusp_infty_gamma1_mapGL
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_CongruenceSubgroup_isCusp_infty_gamma1_mapGL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_qCoeff_zero_eq_zero_gamma1
 
 open ModularFormClass UpperHalfPlane
@@ -16,7 +21,7 @@ theorem solution
     rw [CongruenceSubgroup.Gamma1_mem]
     refine ⟨?_, ?_, ?_⟩ <;>
       simp [ModularGroup.coe_T, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.head_cons, Matrix.head_fin_const]
+        Matrix.head_fin_const]
   have hper : (1:ℝ) ∈ (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ)
       (CongruenceSubgroup.Gamma1 M)).strictPeriods := by
     rw [Subgroup.mem_strictPeriods_iff, Subgroup.mem_map]
@@ -24,7 +29,7 @@ theorem solution
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [Matrix.GeneralLinearGroup.upperRightHom, ModularGroup.coe_T,
-        Matrix.SpecialLinearGroup.mapGL, Matrix.SpecialLinearGroup.toGL,
+        Matrix.SpecialLinearGroup.toGL,
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
   show (PowerSeries.coeff 0) (UpperHalfPlane.qExpansion 1 ⇑f) = 0
   rw [UpperHalfPlane.qExpansion_coeff_zero one_pos

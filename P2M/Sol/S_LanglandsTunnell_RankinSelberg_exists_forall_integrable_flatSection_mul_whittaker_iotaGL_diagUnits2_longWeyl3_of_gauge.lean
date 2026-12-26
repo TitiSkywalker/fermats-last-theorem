@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_integrable_flatSection_mul_whittaker_iotaGL_diagUnits2_longWeyl3_of_gauge
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
@@ -59,7 +63,7 @@ theorem iotaGL_diagUnits2_eq (a t : Lˣ) :
   rw [Units.val_mul]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_three, mul_comm]
+    simp [embedMat2, Matrix.GeneralLinearGroup.scalar, Fin.sum_univ_three, mul_comm]
 
 theorem d3_kOne_coe (t b : Lˣ) (y : L) :
     ((d3 t 1 b * kOne y : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L) = !![0, (t : L), 0; 0, 0, 1; (b : L), (b : L) * y, 0] := by
@@ -292,7 +296,7 @@ theorem norm_char_eq_one_of_valued_eq_one (η : Fˣ →* ℂˣ) {c : ℕ} (hη :
     rw [Units.isEmbedding_val₀.isCompact_iff]
     have himg : ((↑) : Fˣ → F) '' S = {x : F | Valued.v x = 1} := by
       ext x
-      simp only [Set.mem_image, Set.mem_setOf_eq, hS]
+      simp only [Set.mem_image, Set.mem_setOf_eq]
       constructor
       · rintro ⟨u, hu, rfl⟩; exact hu
       · intro hx
@@ -401,7 +405,7 @@ def shellU (n : ℤ) : Set (HeightOneSpectrum.adicCompletion ℚ p)ˣ := {a | Va
 
 theorem image_val_sph : Units.val '' sph p = {x : F | Valued.v x = 1} := by
   ext x
-  simp only [Set.mem_image, sph, Set.mem_setOf_eq]
+  simp only [Set.mem_image, Set.mem_setOf_eq]
   constructor
   · rintro ⟨u, hu, rfl⟩; exact hu
   · intro hx
@@ -550,7 +554,7 @@ theorem continuous_lowerUnip : Continuous (lowerUnip p) := by
   rw [Units.continuous_iff]
   constructor
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [lowerUnip] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [lowerUnip] <;> fun_prop
 
@@ -558,7 +562,7 @@ theorem continuous_upperUnipotent2 : Continuous (upperUnipotent2 p) := by
   rw [Units.continuous_iff]
   constructor
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent2] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [upperUnipotent2] <;> fun_prop
 
@@ -905,7 +909,7 @@ theorem continuous_d3 : Continuous fun q : Fx × Fx => (d3 q.1 1 q.2 : G₃) := 
   have h2' : Continuous fun q : Fx × Fx => (((q.2 : Fx)) : F)⁻¹ := h2.inv₀ (fun q => q.2.ne_zero)
   constructor
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [d3] <;> first | exact h1 | exact h2 | exact continuous_const
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact h1 | exact h2 | exact continuous_const
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [d3] <;> first | exact h1' | exact h2' | exact continuous_const
 
@@ -913,7 +917,7 @@ theorem continuous_upperUnipotent3 : Continuous fun y : F => (upperUnipotent3 0 
   rw [Units.continuous_iff]
   constructor
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
 

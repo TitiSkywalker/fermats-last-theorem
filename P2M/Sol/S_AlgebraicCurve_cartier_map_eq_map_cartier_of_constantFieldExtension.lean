@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_exists_D_ne_zero
-import Theorems.Thm_AlgebraicCurve_existsUnique_pDigits_of_D_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_exists_D_ne_zero
+public import Theorems.Thm_AlgebraicCurve_existsUnique_pDigits_of_D_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_cartier_map_eq_map_cartier_of_constantFieldExtension
 
 set_option autoImplicit false

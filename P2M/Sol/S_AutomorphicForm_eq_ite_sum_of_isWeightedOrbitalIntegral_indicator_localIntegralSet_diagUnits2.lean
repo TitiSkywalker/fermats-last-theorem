@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Theorems.Thm_LocalGL2_iwasawa_decomposition
-import Theorems.Thm_MeasureTheory_integrable_and_integral_mul_mul_eq_of_integral_subgroup_translate_eq_one_of_continuous
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Theorems.Thm_LocalGL2_iwasawa_decomposition
+public import Theorems.Thm_MeasureTheory_integrable_and_integral_mul_mul_eq_of_integral_subgroup_translate_eq_one_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_eq_ite_sum_of_isWeightedOrbitalIntegral_indicator_localIntegralSet_diagUnits2
 
@@ -129,7 +134,7 @@ theorem norm_sub_rep_lt_one {y : v.adicCompletion K} (hy : ‖y‖ ≤ 1) :
   have hres : IsLocalRing.residue (v.adicCompletionIntegers K) (y' - r') = 0 := by
     rw [map_sub, hr', residue_rep, sub_self]
   have := (norm_lt_one_iff_residue_eq_zero K v (y' - r')).2 hres
-  simpa [rep, hy', hr'] using this
+  simpa [rep, hr'] using this
 
 theorem rep_eq_of_norm_sub_lt_one {c c' : kv K v} (h : ‖rep K v c - rep K v c'‖ < 1) : c = c' := by
   set r : v.adicCompletionIntegers K :=
@@ -137,7 +142,7 @@ theorem rep_eq_of_norm_sub_lt_one {c c' : kv K v} (h : ‖rep K v c - rep K v c'
   set r' : v.adicCompletionIntegers K :=
     Function.surjInv (IsLocalRing.residue_surjective (R := v.adicCompletionIntegers K)) c' with hr'
   have h' : ‖((r - r' : v.adicCompletionIntegers K) : v.adicCompletion K)‖ < 1 := by
-    simpa [rep, hr, hr'] using h
+    simpa [rep, hr] using h
   have h2 := (norm_lt_one_iff_residue_eq_zero K v (r - r')).1 h'
   rw [map_sub, sub_eq_zero, hr, hr', residue_rep, residue_rep] at h2
   exact h2
@@ -145,7 +150,7 @@ theorem rep_eq_of_norm_sub_lt_one {c c' : kv K v} (h : ‖rep K v c - rep K v c'
 theorem norm_lt_one_iff_le_inv (x : v.adicCompletion K) : ‖x‖ < 1 ↔ ‖x‖ ≤ (qv K v)⁻¹ := by
   constructor
   · intro h
-    have := norm_le_zpow_sub_one_of_lt K v (n := 0) (by simpa using h)
+    have := norm_le_zpow_sub_one_of_lt K v (n := 0) (h)
     simpa using this
   · intro h
     exact lt_of_le_of_lt h (inv_lt_one_of_one_lt₀ (one_lt_qv K v))
@@ -250,7 +255,7 @@ theorem unipotentGL2_mem_iff (y : Kv) : unipotentGL2 y ∈ localIntegralSet K v 
   simp only [mul_one, mul_zero, sub_zero, norm_one]
   constructor
   · rintro ⟨h1, -⟩
-    simpa using h1 0 1
+    exact h1 0 1
   · intro hy
     refine ⟨fun i j => ?_, trivial⟩
     fin_cases i <;> fin_cases j <;> simp [hy]
@@ -272,10 +277,10 @@ theorem mem_centralizer_iff {a b : Kvˣ} (hab : a ≠ b) (t : GL (Fin 2) Kv) :
   constructor
   · intro h
     have h' := congrArg (fun g : GL (Fin 2) Kv => (g : Matrix (Fin 2) (Fin 2) Kv)) h
-    simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2] at h'
+    simp only [Units.val_mul] at h'
     have e01 := congrFun (congrFun h' 0) 1
     have e10 := congrFun (congrFun h' 1) 0
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at e01 e10
+    simp [Matrix.mul_apply] at e01 e10
     refine ⟨?_, ?_⟩
     · have : (t : Matrix (Fin 2) (Fin 2) Kv) 0 1 * ((b : Kv) - a) = 0 := by
         rw [mul_sub, sub_eq_zero, e01, mul_comm]
@@ -287,7 +292,7 @@ theorem mem_centralizer_iff {a b : Kvˣ} (hab : a ≠ b) (t : GL (Fin 2) Kv) :
     apply Units.ext
     simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, mul_comm]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h01, h10, mul_comm]
 
 theorem centralizer_entries {a b : Kvˣ} (hab : a ≠ b) (t : localCentralizer K v (diagUnits2 a b)) :
     ((t : GL (Fin 2) Kv) : Matrix (Fin 2) (Fin 2) Kv) 0 1 = 0 ∧
@@ -332,9 +337,9 @@ theorem centralizer_eq_diagUnits2 {a b : Kvˣ} (hab : a ≠ b) (t : localCentral
 theorem diagUnits2_mul_unipotentGL2 (t₁ t₂ : Kvˣ) (y : Kv) :
     diagUnits2 t₁ t₂ * unipotentGL2 y = unipotentGL2 ((t₁ : Kv) * y * (t₂⁻¹ : Kvˣ)) * diagUnits2 t₁ t₂ := by
   apply Units.ext
-  simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, unipotentGL2_coe]
+  simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem unipotentGL2_inv (y : Kv) : (unipotentGL2 y)⁻¹ = unipotentGL2 (-y) := by
   rw [eq_comm, ← mul_eq_one_iff_eq_inv, ← unipotentGL2_add, neg_add_cancel, unipotentGL2_zero]
@@ -345,7 +350,7 @@ theorem coe_unipotent_conj (a b : Kvˣ) (y : Kv) :
   rw [unipotentGL2_inv, Units.val_mul, Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2,
     unipotentGL2_coe, unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> (simp [Matrix.mul_apply, Fin.sum_univ_two]; try ring)
+  fin_cases i <;> fin_cases j <;> (simp [Matrix.mul_apply]; try ring)
 
 theorem unipotent_conj_mem_iff (a b : Kvˣ) (y : Kv) :
     (unipotentGL2 y)⁻¹ * diagUnits2 a b * unipotentGL2 y ∈ localIntegralSet K v ↔
@@ -354,8 +359,8 @@ theorem unipotent_conj_mem_iff (a b : Kvˣ) (y : Kv) :
   simp only [mul_zero, sub_zero, norm_mul]
   constructor
   · rintro ⟨h1, h2⟩
-    have ha : ‖(a : Kv)‖ ≤ 1 := by simpa using h1 0 0
-    have hb : ‖(b : Kv)‖ ≤ 1 := by simpa using h1 1 1
+    have ha : ‖(a : Kv)‖ ≤ 1 := h1 0 0
+    have hb : ‖(b : Kv)‖ ≤ 1 := h1 1 1
     have hy : ‖(a : Kv) - b‖ * ‖y‖ ≤ 1 := by simpa using h1 0 1
     have ha1 : ‖(a : Kv)‖ = 1 := by
       by_contra hne
@@ -364,10 +369,10 @@ theorem unipotent_conj_mem_iff (a b : Kvˣ) (y : Kv) :
   · rintro ⟨ha, hb, hy⟩
     refine ⟨fun i j => ?_, by rw [ha, hb, one_mul]⟩
     fin_cases i <;> fin_cases j
-    · simpa using ha.le
+    · exact ha.le
     · simpa using hy
     · simp
-    · simpa using hb.le
+    · exact hb.le
 
 end Algebra
 
@@ -468,7 +473,7 @@ theorem weight_diagUnits2_mul (t₁ t₂ : Fˣ) (x : GL (Fin 2) F) :
       (t₁ : F) * (x : Matrix (Fin 2) (Fin 2) F) 0 1 * ((t₂ : F) * (x : Matrix (Fin 2) (Fin 2) F) 1 0) =
       (t₁ : F) * (t₂ : F) * (x : Matrix (Fin 2) (Fin 2) F).det := by
     rw [Matrix.det_fin_two]; ring
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, norm_mul]
   rw [hdet, norm_mul, norm_mul, ← mul_max_of_nonneg _ _ h1.le, ← mul_max_of_nonneg _ _ h2.le]
   field_simp
@@ -571,7 +576,7 @@ theorem U_eq_image (s : ℕ) :
     U K v s = (fun p : Kv × GL (Fin 2) Kv => unipotentGL2 p.1 * p.2) ''
       ({y : Kv | ‖y‖ ≤ qv K v ^ s} ×ˢ localIntegralSet K v) := by
   ext x
-  simp only [U, Set.mem_setOf_eq, Set.mem_image, Set.mem_prod, Prod.exists]
+  simp only [U, Set.mem_setOf_eq, Set.mem_image, Prod.exists]
   constructor
   · rintro ⟨y, k, hy, hk, rfl⟩; exact ⟨y, k, ⟨hy, hk⟩, rfl⟩
   · rintro ⟨y, k, ⟨hy, hk⟩, rfl⟩; exact ⟨y, k, hy, hk, rfl⟩
@@ -588,7 +593,7 @@ theorem isCompact_U (s : ℕ) : IsCompact (U K v s) := by
 theorem U_eq_iUnion (s : ℕ) :
     U K v s = ⋃ y : {y : Kv // ‖y‖ ≤ qv K v ^ s}, (fun k => unipotentGL2 (y : Kv) * k) '' localIntegralSet K v := by
   ext x
-  simp only [U, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_image, Subtype.exists, exists_prop]
+  simp only [U, Set.mem_setOf_eq, Set.mem_iUnion, Subtype.exists, exists_prop]
   constructor
   · rintro ⟨y, k, hy, hk, rfl⟩; exact ⟨y, hy, k, hk, rfl⟩
   · rintro ⟨y, hy, k, hk, rfl⟩; exact ⟨y, k, hy, hk, rfl⟩
@@ -875,12 +880,12 @@ theorem diag_mul_mem_NK_iff (t₁ t₂ : Kvˣ) (y : Kv) {k : GL (Fin 2) Kv} (hk 
     have hM : ((unipotentGL2 z * diagUnits2 t₁ t₂ : GL (Fin 2) Kv) : Matrix (Fin 2) (Fin 2) Kv) =
         !![(t₁ : Kv), z * (t₂ : Kv); 0, (t₂ : Kv)] := by
       rw [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, unipotentGL2_coe]
-      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
     rw [mem_localIntegralSet_iff_norm, hM, Matrix.det_fin_two_of] at hmem
     obtain ⟨h1, hdet⟩ := hmem
     simp only [mul_zero, sub_zero, norm_mul] at hdet
-    have ha : ‖(t₁ : Kv)‖ ≤ 1 := by simpa using h1 0 0
-    have hb : ‖(t₂ : Kv)‖ ≤ 1 := by simpa using h1 1 1
+    have ha : ‖(t₁ : Kv)‖ ≤ 1 := h1 0 0
+    have hb : ‖(t₂ : Kv)‖ ≤ 1 := h1 1 1
     have ha1 : ‖(t₁ : Kv)‖ = 1 := by
       by_contra hne
       exact (mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (lt_of_le_of_ne ha hne) hb).ne hdet

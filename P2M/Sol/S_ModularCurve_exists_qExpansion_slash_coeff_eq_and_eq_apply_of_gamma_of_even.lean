@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_exists_qExpansion_comp_smul_coeff_eq_and_eq_apply_of_gamma_invariant
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_exists_qExpansion_comp_smul_coeff_eq_and_eq_apply_of_gamma_invariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_qExpansion_slash_coeff_eq_and_eq_apply_of_gamma_of_even
 
 set_option autoImplicit false
@@ -185,7 +190,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
   have h2 : HasFPowerSeriesAt (cuspFunction h g)
       (FormalMultilinearSeries.ofScalars ℂ fun m => (qExpansion h g).coeff m) 0 := by
     simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using hg.hasFPowerSeriesAt
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using
+  simpa using
     congr_arg (FormalMultilinearSeries.coeff · m) (h1.eq_formalMultilinearSeries h2)
 
 theorem qExpansion_coeff_widthN (N : ℕ) [NeZero N] {g : ℍ → ℂ} (hg : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) g)
@@ -294,7 +299,7 @@ theorem tp_slash_mul (F : ModularForm (GamR N) k) (m : ℕ) {kE : ℤ} (E : Modu
       exact SlashInvariantFormClass.slash_action_eq F _ (Subgroup.mem_map_of_mem _ hg)
     rw [h2] at h1
     have h3 : G τ * Δ τ ^ m = F τ * E τ := by
-      have := congrFun hGΔ τ; (simp only [Pi.mul_apply, Pi.pow_apply] at this; exact this)
+      have := congrFun hGΔ τ; (simp only [Pi.mul_apply] at this; exact this)
     exact mul_right_cancel₀ (hΔ τ) (h1.trans h3.symm)
 
   have hbd : ∀ α : SL(2, ℤ), IsBoundedAtImInfty ((fun τ => G (α • τ)) * Δ ^ m) := by
@@ -368,14 +373,14 @@ theorem exists_weights (hk : Even k) : ∃ (m a b : ℕ), k + (a * 4 + b * 6 : �
     have h0 : 0 ≤ 3 * (j.natAbs : ℤ) + 3 - q := by omega
     obtain ⟨a, ha⟩ := Int.eq_ofNat_of_zero_le h0
     refine ⟨j.natAbs + 1, a, 0, ?_⟩
-    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one]
+    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one]
     omega
   · set q : ℤ := j / 2 with hq
     have hjq : j = 2 * q + 1 := by omega
     have h0 : 0 ≤ 3 * (j.natAbs : ℤ) + 1 - q := by omega
     obtain ⟨a, ha⟩ := Int.eq_ofNat_of_zero_le h0
     refine ⟨j.natAbs + 1, a, 1, ?_⟩
-    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one]
+    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one]
     omega
 
 variable (K : IntermediateField ℚ ℂ)

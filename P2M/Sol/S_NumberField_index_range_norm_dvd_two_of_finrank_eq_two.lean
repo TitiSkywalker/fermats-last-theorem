@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_Mathlib_RightActionInstances
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_M4aLocalCFT_VocabDefs
-import Theorems.Thm_M4aLocalCFT_fieldUnitsDecomp_herbrandQuotient_eq_card
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RightActionInstances
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_M4aLocalCFT_VocabDefs
+public import Theorems.Thm_M4aLocalCFT_fieldUnitsDecomp_herbrandQuotient_eq_card
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_index_range_norm_dvd_two_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -256,7 +261,7 @@ theorem mem_sq_range_iff {F : Type*} [Field F] (b : Fˣ) :
     have hs0 : s ≠ 0 := by
       rintro rfl
       exact b.ne_zero (by rw [← hs]; ring)
-    exact ⟨Units.mk0 s hs0, Units.ext (by simp [Units.val_pow_eq_pow_val, hs])⟩
+    exact ⟨Units.mk0 s hs0, Units.ext (by simp [hs])⟩
 
 theorem sq_range_index_real (F : Type*) [Field F] (e : F ≃+* ℝ) :
     (powMonoidHom 2 : Fˣ →* Fˣ).range.index = 2 := by
@@ -497,7 +502,7 @@ theorem index_range_norm_local (h2 : Module.finrank K L = 2)
     · intro ht
       have ht' : g' (t : w.1.adicCompletion L) = t := by
         have := congrArg (fun x : (w.1.adicCompletion L)ˣ => (x : w.1.adicCompletion L)) ht
-        simpa using this
+        exact this
       have hfix : ∀ f : w.1.adicCompletion L ≃ₐ[v.adicCompletion K] w.1.adicCompletion L,
           f (t : w.1.adicCompletion L) = t := by
         intro f

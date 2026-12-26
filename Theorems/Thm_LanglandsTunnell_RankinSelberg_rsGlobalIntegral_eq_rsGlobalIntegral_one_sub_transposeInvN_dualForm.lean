@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_RankinSelberg_rsGlobalIntegral_eq_rsGlobalIntegral_one_sub_transposeInvN_dualForm
+module
+public import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_RankinSelberg_rsGlobalIntegral_eq_rsGlobalIntegral_one_sub_transposeInvN_dualForm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

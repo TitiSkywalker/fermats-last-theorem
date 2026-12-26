@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_TateFormal
-import Theorems.Thm_ModularCurve_eisenstein4_cube_sub_mk_sq
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_TateFormal
+public import Theorems.Thm_ModularCurve_eisenstein4_cube_sub_mk_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_j_map_qExpand_tateLaurent
 
 set_option autoImplicit false

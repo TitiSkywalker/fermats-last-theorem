@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Theorems.Thm_AutomorphicForm_exists_isArchTestFactor_isArchFactorBiFinite_tendsto_integral_of_mem_archCutSubmodule
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Theorems.Thm_AutomorphicForm_exists_isArchTestFactor_isArchFactorBiFinite_tendsto_integral_of_mem_archCutSubmodule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isUnitFactorizableAboveOfType_principalLevel_tendsto_rightConv_of_mem_archCutSubmodule
 
 set_option autoImplicit false
@@ -134,7 +139,7 @@ private theorem isOpen_setOf_forall_isLocalPrincipal {N : Ideal (𝓞 L)} (hN : 
       {x | ∀ i, (IsLocalLevelOne L N (w i) fun a b => m x i a.rev b.rev) ∧
         IsLocalLevelOne L N (w i) fun a b => m' x i a.rev b.rev} := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, IsLocalPrincipal]
+    simp only [Set.mem_setOf_eq, Set.mem_inter_iff]
     exact ⟨fun h => ⟨fun i => ⟨(h i).1.1, (h i).2.1⟩, fun i => ⟨(h i).1.2, (h i).2.2⟩⟩,
       fun h i => ⟨⟨(h.1 i).1, (h.2 i).1⟩, ⟨(h.1 i).2, (h.2 i).2⟩⟩⟩
   rw [this]
@@ -153,7 +158,7 @@ private theorem isClosed_setOf_forall_isLocalPrincipal (N : Ideal (𝓞 L)) {X :
       {x | ∀ i, (IsLocalLevelOne L N (w i) fun a b => m x i a.rev b.rev) ∧
         IsLocalLevelOne L N (w i) fun a b => m' x i a.rev b.rev} := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, IsLocalPrincipal]
+    simp only [Set.mem_setOf_eq, Set.mem_inter_iff]
     exact ⟨fun h => ⟨fun i => ⟨(h i).1.1, (h i).2.1⟩, fun i => ⟨(h i).1.2, (h i).2.2⟩⟩,
       fun h i => ⟨⟨(h.1 i).1, (h.2 i).1⟩, ⟨(h.1 i).2, (h.2 i).2⟩⟩⟩
   rw [this]
@@ -187,7 +192,7 @@ private theorem weylFin_conj_val (h : GL (Fin 2) (FiniteAdeleRing (𝓞 L) L)) (
     ((weylFin L)⁻¹ * h * weylFin L).val i j = h.val i.rev j.rev := by
   rw [weylFin_inv]
   simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, weylFin_apply]
-  fin_cases i <;> fin_cases j <;> simp [Fin.rev]
+  fin_cases i <;> fin_cases j <;> simp
 
 variable (L) in
 
@@ -216,7 +221,7 @@ private theorem mem_finitePrincipalLevel_iff_forall {N : Ideal (𝓞 L)} (h : GL
     rw [show ((weylFin L)⁻¹ * h * weylFin L)⁻¹ = (weylFin L)⁻¹ * h⁻¹ * weylFin L by
       rw [weylFin_inv, mul_inv_rev, mul_inv_rev, weylFin_inv, mul_assoc]]
     exact weylFin_conj_val L h⁻¹ i j
-  simp only [hc, hci, IsLocalPrincipal]
+  simp only [hc, hci]
   exact ⟨fun H w => ⟨⟨(H.1 w).1, (H.2 w).1⟩, ⟨(H.1 w).2, (H.2 w).2⟩⟩,
     fun H => ⟨fun w => ⟨(H w).1.1, (H w).2.1⟩, fun w => ⟨(H w).1.2, (H w).2.2⟩⟩⟩
 

@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Tower
-import Definitions.Def_CohCarrier_Lower
-import Definitions.Def_IharaIota
-import Definitions.Def_SchurMultiplierTrivial
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Tower
+public import Definitions.Def_CohCarrier_Lower
+public import Definitions.Def_IharaIota
+public import Definitions.Def_SchurMultiplierTrivial
 
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
 
-import Theorems.Thm_Ihara_exists_coprime_forall_mem_Gamma_apply_eq_zero
-import Theorems.Thm_CohCarrier_heckeT_eq_smul_of_forall_mem_Gamma_apply_eq_zero
+public import Theorems.Thm_Ihara_exists_coprime_forall_mem_Gamma_apply_eq_zero
+public import Theorems.Thm_CohCarrier_heckeT_eq_smul_of_forall_mem_Gamma_apply_eq_zero
 
-import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_of_prime
-import P2M.Util
+public import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_isEis_kernel_pair_of_prime
 attribute [-instance] Ihara.instGroupIharaAmalgam Ihara.instNormalSpecialLinearGroupFinOfNatNatZAwayPrincipalCongruenceAway
 attribute [-simp] Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.zAwayToZMod_algebraMap Ihara.gamma0AwayUnitsChar_coe Ihara.gamma0UnitsHom_coe Ihara.gamma0UnitsChar_apply Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.mennickeA_coe Ihara.mennickeU_coe Ihara.gamma0FinUnitsChar_coe Ihara.gamma0FinMap_apply
@@ -179,7 +184,7 @@ theorem exists_extension_of_hasTrivialSchurMultiplier
   have hle : N₀ ≤ (red.comp (MonoidHom.snd A Δ)).ker := by
     intro x hx
     obtain ⟨k, hk, rfl⟩ := (hmemN₀ x).mp hx
-    simpa [MonoidHom.mem_ker] using hk
+    simpa using hk
   let πE : E →* G := QuotientGroup.lift N₀ (red.comp (MonoidHom.snd A Δ)) hle
   have hπE_mk : ∀ x : A × Δ, πE (mk x) = red x.2 := fun x => rfl
   have hπE_j : ∀ δ : Δ, πE (j δ) = red δ := fun δ => rfl
@@ -387,13 +392,13 @@ theorem exists_crt {P M₁ : ℕ} [NeZero P] [NeZero M₁] (hcop : Nat.Coprime P
   obtain ⟨g₁, hg₁⟩ := ModularCurve.surjective_specialLinearGroup_map_zmod n Y
   have hent : ∀ i j : Fin 2, (mapN n g₁) i j = Y i j := fun i j => by rw [← hg₁]
   have h00 : (n : ℤ) ∣ (e * g 0 0 + f) - g₁ 0 0 :=
-    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [mapN_apply, Y] using hent 0 0)
+    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [Y] using hent 0 0)
   have h01 : (n : ℤ) ∣ (e * g 0 1) - g₁ 0 1 :=
     (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [mapN_apply, Y] using hent 0 1)
   have h10 : (n : ℤ) ∣ (e * g 1 0) - g₁ 1 0 :=
     (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [mapN_apply, Y] using hent 1 0)
   have h11 : (n : ℤ) ∣ (e * g 1 1 + f) - g₁ 1 1 :=
-    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [mapN_apply, Y] using hent 1 1)
+    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [Y] using hent 1 1)
   have hPn : (P : ℤ) ∣ n := by rw [hn]; push_cast; exact dvd_mul_right _ _
   have hMn : (M₁ : ℤ) ∣ n := by rw [hn]; push_cast; exact dvd_mul_left _ _
   have hPe : (P : ℤ) ∣ e - 1 := ⟨-x, by rw [he]; linear_combination hxy⟩
@@ -456,16 +461,16 @@ theorem S_eq_T_inv_mul_vMat_mul_T_inv :
   intro i j
   simp only [ModularGroup.S, Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_inv, vMat]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
 
 theorem vMat_one_eq :
     vMat 1 = ModularGroup.S * ModularGroup.T⁻¹ * ModularGroup.S⁻¹ := by
   apply Matrix.SpecialLinearGroup.ext
   intro i j
   simp only [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_S,
-    Matrix.SpecialLinearGroup.coe_inv, vMat]
+    Matrix.SpecialLinearGroup.coe_inv]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.adjugate_fin_two, ModularGroup.coe_T]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, ModularGroup.coe_T]
 
 theorem eq_top_of_mem_mapN_T_of_mem_mapN_vMat (q : ℕ) [NeZero q] (B : Subgroup SL(2, ZMod q))
     (hT : mapN q ModularGroup.T ∈ B) (hV : mapN q (vMat 1) ∈ B) : B = ⊤ := by
@@ -734,7 +739,7 @@ def Telt (N : ℕ) : ↥(GammaH N ⊤) :=
 omit hqp hqN in
 theorem Telt_mem_DeltaOne : Telt N ∈ DeltaOne N q := by
   rw [mem_DeltaOne_iff, mem_GammaH_top_iff]
-  simp [Telt, ModularGroup.T]
+  simp [Telt]
 
 omit hqp hqN in
 theorem red_Telt : red N q (Telt N) = mapN q ModularGroup.T := rfl
@@ -757,7 +762,7 @@ theorem red_Velt [NeZero q] : red N q (Velt N q) = mapN q (vMat 1) := by
   apply Matrix.SpecialLinearGroup.ext
   intro i j
   rw [red_apply, mapN_apply, mapN_apply]
-  fin_cases i <;> fin_cases j <;> simp [Velt, ZMod.natCast_val, ZMod.cast_id', inv_mul_cancel₀ hN]
+  fin_cases i <;> fin_cases j <;> simp [Velt, ZMod.cast_id', inv_mul_cancel₀ hN]
 
 theorem invSubgroup_eq_top {A : Type*} [AddCommGroup A] [NeZero q]
     (h₁' : LevelLE (N * q) (N * q * q) ⊤ ⊤ 1) (hq' : LevelLE (N * q) (N * q * q) ⊤ ⊤ q)

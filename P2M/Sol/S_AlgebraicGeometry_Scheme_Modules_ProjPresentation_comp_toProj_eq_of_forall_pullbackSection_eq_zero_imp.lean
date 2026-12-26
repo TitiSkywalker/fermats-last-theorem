@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_pullbackSection_eq_zero_iff_appLE_sum_mul_eq_zero
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_pullbackSection_eq_zero_iff_appLE_sum_mul_eq_zero
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_comp_toProj_eq_of_forall_pullbackSection_eq_zero_imp
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app
@@ -44,7 +49,7 @@ theorem specMap_appLE_top {R S : CommRingCat.{u}} (g : R ⟶ S) (h : (⊤ : (Spe
   have hop : (homOfLE h).op = 𝟙 (op (⊤ : (Spec S).Opens)) := Quiver.Hom.unop_inj (Subsingleton.elim _ _)
   have e1 : ((Spec.map g).appLE ⊤ ⊤ h).hom ((Scheme.ΓSpecIso R).inv.hom r) =
       (Spec.map g).appTop.hom ((Scheme.ΓSpecIso R).inv.hom r) := by
-    simp only [Scheme.Hom.appLE, Scheme.Hom.appTop, hop]
+    simp only [Scheme.Hom.appLE, hop]
     erw [CategoryTheory.Functor.map_id]
     rfl
   rw [e1, ← CommRingCat.comp_apply, ← Scheme.ΓSpecIso_inv_naturality, CommRingCat.comp_apply]
@@ -74,7 +79,7 @@ theorem appLE_awayToSection_of_fac {X : Scheme.{u}} {A τ : Type u} [CommRing A]
   rw [cancel_epi] at h3
   have h4 := Spec.map_inj.mp h3
   have := congr_arg (fun t => t.hom z) h4
-  simpa using this
+  exact this
 
 theorem appLE_awayToSection_specMap {A τ : Type u} [CommRing A] [SetLike τ A] [AddSubgroupClass τ A]
     (𝒜 : ℕ → τ) [GradedRing 𝒜] {g : A} {m : ℕ} (g_deg : g ∈ 𝒜 m) (hm : 0 < m)
@@ -162,7 +167,7 @@ theorem apply_algebraMap_of_fac {B : Type u} [CommRing B] [Algebra k B] (t : Spe
   rw [reassoc_of% hφ, ProjSpace.awayι_comp_π, ← Spec.map_comp] at h1
   have h2 := Spec.map_injective h1
   have := congr_arg (fun g => g.hom r) h2
-  simpa using this
+  exact this
 
 noncomputable def algHomOfFac {B : Type u} [CommRing B] [Algebra k B] (t : Spec (CommRingCat.of B) ⟶ X)
     (htf : t ≫ f = Spec.map (CommRingCat.ofHom (algebraMap k B))) (i : Fin (N + 1))
@@ -259,12 +264,12 @@ theorem solution
       (∑ j, ((f.appLE ⊤ ⊤ le_top).hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom (c j))) • 𝔓.σ j)
     have hsP : Scheme.Modules.pullbackSection p s = 0 := by
       rw [pullbackSection_eq_zero_iff_sum_eq_zero 𝔓 p hp' i hpU φp hφp c s hs]
-      simp only [Algebra.algebraMap_self, RingHom.id_apply, hc]
+      simp only [Algebra.algebraMap_self, RingHom.id_apply]
       rw [sum_test_mul]
       change a l - a l * a i = 0
       rw [hai, mul_one, sub_self]
     have hsQ := (pullbackSection_eq_zero_iff_sum_eq_zero 𝔓 q hq' i' hqU φq hφq c s hs).mp (hincl s hsP)
-    simp only [Algebra.algebraMap_self, RingHom.id_apply, hc] at hsQ
+    simp only [Algebra.algebraMap_self, RingHom.id_apply] at hsQ
     rw [sum_test_mul] at hsQ
     change b l - a l * b i = 0 at hsQ
     exact sub_eq_zero.mp hsQ

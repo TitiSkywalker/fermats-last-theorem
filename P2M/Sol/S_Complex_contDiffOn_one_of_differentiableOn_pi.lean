@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_contDiffOn_one_of_differentiableOn_pi
 
 set_option autoImplicit false
@@ -48,7 +54,7 @@ theorem fderiv_apply_ev_eq_circleIntegral (hU : IsOpen U) (hf : DifferentiableOn
     fderiv ℂ f z (ev n i) =
       (2 * Real.pi * I)⁻¹ • ∮ ζ in C(0, r), (1 / (ζ - 0) ^ 2) • f (z + ζ • ev n i) := by
   have hmaps : ∀ t ∈ closedBall (0 : ℂ) r, z + t • ev n i ∈ U := fun t ht =>
-    hRU (add_smul_ev_mem_ball hrR hz (by simpa [mem_closedBall, dist_zero_right] using ht) i)
+    hRU (add_smul_ev_mem_ball hrR hz (by simpa [dist_zero_right] using ht) i)
   have hzU : z ∈ U := by
     have := hmaps 0 (mem_closedBall_self hr0.le)
     rwa [zero_smul, add_zero] at this
@@ -107,7 +113,7 @@ theorem fderiv_eq_sum (z : Fin n → ℂ) :
   conv_lhs => rw [pi_eq_sum_univ' v]
   rw [map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  simp [ContinuousLinearMap.smulRight_apply, map_smul, ev]
+  simp [map_smul, ev]
 
 theorem main (hU : IsOpen U) (hf : DifferentiableOn ℂ f U) : ContDiffOn ℂ 1 f U := by
   have hcont : ContinuousOn (fderiv ℂ f) U := by

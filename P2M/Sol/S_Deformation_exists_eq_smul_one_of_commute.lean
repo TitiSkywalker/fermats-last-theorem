@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_Deformations_MatrixRepresentation
-import Definitions.Def_Representation_AbsolutelyIrreducible
-import Theorems.Thm_Matrix_exists_eq_smul_one_of_commute_of_map_span_eq_top
-import Theorems.Thm_Representation_span_range_eq_top_of_isAbsolutelyIrreducible_matrix
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Definitions.Def_Representation_AbsolutelyIrreducible
+public import Theorems.Thm_Matrix_exists_eq_smul_one_of_commute_of_map_span_eq_top
+public import Theorems.Thm_Representation_span_range_eq_top_of_isAbsolutelyIrreducible_matrix
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_exists_eq_smul_one_of_commute
 
 universe u v

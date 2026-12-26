@@ -1,5 +1,24 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+import all Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+import all Mathlib.FieldTheory.Finite.GaloisField
+import all Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+import all Mathlib.LinearAlgebra.Basis.MulOpposite
+import all Mathlib.LinearAlgebra.Dimension.Constructions
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+import all Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+import all Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
+import all Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+import all Mathlib.RingTheory.Flat.Rank
+import all Mathlib.RingTheory.IsAdjoinRoot
+import all Mathlib.RingTheory.PowerBasis
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_finrank_morphismRestrict_eq_finrank
 
 set_option autoImplicit false

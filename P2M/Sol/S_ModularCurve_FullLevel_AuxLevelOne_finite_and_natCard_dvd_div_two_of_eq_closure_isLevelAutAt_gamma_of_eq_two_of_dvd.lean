@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_ModularCurve_FullLevel_isLevelAutAt_unique_mul_one_of_exists_ringHom_of_eq_levelH_inf_ker
-import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
-import Theorems.Thm_ModularCurve_FullLevel_isLevelAutAt_neg_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Theorems.Thm_ModularCurve_FullLevel_isLevelAutAt_unique_mul_one_of_exists_ringHom_of_eq_levelH_inf_ker
+public import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
+public import Theorems.Thm_ModularCurve_FullLevel_isLevelAutAt_neg_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_finite_and_natCard_dvd_div_two_of_eq_closure_isLevelAutAt_gamma_of_eq_two_of_dvd
 
 set_option autoImplicit false
@@ -102,7 +106,7 @@ theorem solution
     exact dvd_trans (Int.natCast_dvd_natCast.mpr hℓM') h
   let ψ : ↥Δ →* (ZMod ℓ)ˣ := (CohCarrier.gamma0Units ℓ).comp (Subgroup.inclusion hΔℓ)
   have hψ : ∀ γ : ↥Δ, ((ψ γ : (ZMod ℓ)ˣ) : ZMod ℓ) = (((γ : SL(2, ℤ)) 1 1 : ℤ) : ZMod ℓ) := fun γ => by
-    simp only [ψ, MonoidHom.coe_comp, Function.comp_apply, CohCarrier.val_gamma0Units]
+    simp only [ψ, Function.comp_apply, CohCarrier.val_gamma0Units]
     rfl
   let sq : (ZMod ℓ)ˣ →* (ZMod ℓ)ˣ := powMonoidHom 2
   let ψ₂ : ↥Δ →* (ZMod ℓ)ˣ := sq.comp ψ
@@ -116,8 +120,7 @@ theorem solution
     rw [CongruenceSubgroup.Gamma_mem] at hγ ⊢
     obtain ⟨h00, h01, h10, h11⟩ := hγ
     refine ⟨?_, ?_, ?_, ?_⟩ <;>
-      simp only [Matrix.SpecialLinearGroup.coe_neg, Matrix.neg_apply, Int.cast_neg, h00, h01, h10, h11, neg_zero,
-        ZMod.neg_eq_self_mod_two]
+      simp only [Matrix.SpecialLinearGroup.coe_neg, Matrix.neg_apply, Int.cast_neg, h00, h01, h10, h11, ZMod.neg_eq_self_mod_two]
   have hneg0 : ∀ γ : SL(2, ℤ), γ ∈ CongruenceSubgroup.Gamma0 M' → -γ ∈ CongruenceSubgroup.Gamma0 M' := by
     intro γ hγ
     rw [CongruenceSubgroup.Gamma0_mem] at hγ ⊢
@@ -183,10 +186,10 @@ theorem solution
     have hne : (1 : (ZMod ℓ)ˣ) ≠ -1 := by
       intro h
       have := congrArg (fun u : (ZMod ℓ)ˣ => (u : ZMod ℓ)) h
-      simp only [Units.val_one, Units.val_neg] at this
+      simp only [Units.val_one] at this
       exact (ZMod.neg_one_ne_one (n := ℓ)) this.symm
     have hset : (sq.ker : Set (ZMod ℓ)ˣ) = {1, -1} := by
-      ext u; simp only [SetLike.mem_coe, Set.mem_insert_iff, Set.mem_singleton_iff]; exact hker_sq u
+      ext u; simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; exact hker_sq u
     have e1 : Nat.card ↥sq.ker = Nat.card ↑((sq.ker : Set (ZMod ℓ)ˣ)) := rfl
     rw [e1, hset, Nat.card_coe_set_eq, Set.ncard_pair hne]
   have hrange : Nat.card ↥sq.range = (ℓ - 1) / 2 := by

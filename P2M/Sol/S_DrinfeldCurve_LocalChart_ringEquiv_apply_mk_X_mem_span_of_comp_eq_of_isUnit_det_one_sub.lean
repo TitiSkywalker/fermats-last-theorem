@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_ringEquiv_apply_mk_X_mem_span_of_comp_eq_of_isUnit_det_one_sub
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ theorem mem_spanX_iff (g : MvPowerSeries (Fin 2) W) :
 
 theorem constantCoeff_drinfeldForm (q : ℕ) [Fact q.Prime] :
     constantCoeff (DrinfeldCurve.LocalChart.drinfeldForm q W) = 0 := by
-  simp [DrinfeldCurve.LocalChart.drinfeldForm, map_sub, map_mul, map_pow, constantCoeff_X,
+  simp [DrinfeldCurve.LocalChart.drinfeldForm, map_sub, map_pow, constantCoeff_X,
     (Fact.out : q.Prime).ne_zero]
 
 theorem constantCoeff_eq_zero_of_sub_drinfeldForm_mem (q : ℕ) [Fact q.Prime] (f : MvPowerSeries (Fin 2) W)
@@ -116,7 +121,7 @@ theorem solution
     obtain ⟨w', hw'⟩ := hs
     have hmem : g - C w' * (C t * v - f * u) ∈ JX := by
       rw [hJX, mem_spanX_iff]
-      simp only [map_sub, map_mul, constantCoeff_C, hf0, zero_mul, sub_zero]
+      simp only [map_sub, map_mul, constantCoeff_C, hf0, zero_mul]
       rw [hw']; ring
     have : Ideal.Quotient.mk (Ideal.span {C t * v - f * u}) g =
         Ideal.Quotient.mk (Ideal.span {C t * v - f * u}) (g - C w' * (C t * v - f * u)) := by
@@ -191,7 +196,7 @@ theorem solution
   have hD : Ideal.Quotient.mk K (βW ((1 - M₀).det)) = (1 - n 0 0) * (1 - n 1 1) - n 0 1 * n 1 0 := by
     rw [Matrix.det_fin_two]
     simp only [Matrix.sub_apply, Matrix.one_apply_eq, ne_eq, zero_ne_one, not_false_eq_true, Matrix.one_apply_ne,
-      one_ne_zero, map_sub, map_mul, map_one, map_zero, map_neg, zero_sub, hn]
+      one_ne_zero, map_sub, map_mul, map_one, map_zero, map_neg, zero_sub]
     ring
   obtain ⟨Dinv, hDinv⟩ := hdet'.exists_left_inv
   have hr0 := hlin 0
@@ -239,7 +244,7 @@ theorem solution
           rw [this, hy, sub_self]
         have hunit : IsUnit (1 - X jj * C w₀ : MvPowerSeries (Fin 2) W₀) := by
           rw [MvPowerSeries.isUnit_iff_constantCoeff]
-          simp [map_sub, map_mul, constantCoeff_X]
+          simp [map_sub, constantCoeff_X]
         have := (hunit.map (Ideal.Quotient.mk (Ideal.span {C t₀ * v₀ - f₀ * u₀}))).map ψ
         rw [h1] at this
         exact not_isUnit_zero this

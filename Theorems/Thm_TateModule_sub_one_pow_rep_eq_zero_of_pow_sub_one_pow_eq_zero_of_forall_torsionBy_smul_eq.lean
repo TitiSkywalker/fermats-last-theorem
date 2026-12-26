@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_TateModule
-import P2M.Util
-import P2M.Sol.S_TateModule_sub_one_pow_rep_eq_zero_of_pow_sub_one_pow_eq_zero_of_forall_torsionBy_smul_eq
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_TateModule
+public import P2M.Util
+public import P2M.Sol.S_TateModule_sub_one_pow_rep_eq_zero_of_pow_sub_one_pow_eq_zero_of_forall_torsionBy_smul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

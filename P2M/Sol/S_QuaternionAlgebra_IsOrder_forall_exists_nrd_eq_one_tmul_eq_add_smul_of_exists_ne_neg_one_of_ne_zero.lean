@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
-import Theorems.Thm_QuaternionAlgebra_forall_isUnit_iff_forall_normForm_eq_zero
-import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
-import Theorems.Thm_Matrix_SpecialLinearGroup_eq_top_of_normal_of_exists_ne_one_ne_neg_one
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_nrd_eq_one_forall_tmul_eq_add_smul_of_finset
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_Submodule_LocalBox
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
+public import Theorems.Thm_QuaternionAlgebra_forall_isUnit_iff_forall_normForm_eq_zero
+public import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
+public import Theorems.Thm_Matrix_SpecialLinearGroup_eq_top_of_normal_of_exists_ne_one_ne_neg_one
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_nrd_eq_one_forall_tmul_eq_add_smul_of_finset
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_forall_exists_nrd_eq_one_tmul_eq_add_smul_of_exists_ne_neg_one_of_ne_zero
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -89,7 +94,7 @@ def hatQ (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) : ℍ[w.adicCom
 
 theorem hatQ_star (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) : hatQ w (star x) = star (hatQ w x) := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  ext <;> simp [hatQ, map_neg]
+  ext <;> simp [hatQ]
 
 theorem nrd_mul' {K : Type*} [CommRing K] {c₁ c₃ : K} (x y : ℍ[K, c₁, c₃]) :
     QuaternionAlgebra.nrd (x * y) = QuaternionAlgebra.nrd x * QuaternionAlgebra.nrd y := by
@@ -336,7 +341,7 @@ theorem papprox_mul {w : HeightOneSpectrum (𝓞 ℚ)} {s₁ s₂ : ℍ[ℚ, a, 
         (natCast_smul_mem_localBox w' _ hy₂)) (natCast_smul_mem_localBox w' _ (mul_mem_localBox hO w' hy₁ hy₂))
     · rw [show ((β₁ * β₂) ⊗ₜ[ℚ] (1 : w'.adicCompletion ℚ)) = (β₁ ⊗ₜ[ℚ] 1) * (β₂ ⊗ₜ[ℚ] 1) by
         rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul], f₁, f₂]
-      simp only [mul_add, add_mul, one_mul, mul_one, smul_mul_assoc, mul_smul_comm, smul_add, smul_smul]
+      simp only [mul_add, add_mul, one_mul, mul_one, smul_mul_assoc, mul_smul_comm, smul_smul]
       push_cast
       module
   · refine ⟨z₁ * ((d₂ : ℚ) • s₂) + ((d₁ : ℚ) • s₁) * z₂ + ((M * d₁ * d₂ : ℕ) : ℚ) • (z₁ * z₂), ?_, ?_⟩
@@ -344,7 +349,7 @@ theorem papprox_mul {w : HeightOneSpectrum (𝓞 ℚ)} {s₁ s₂ : ℍ[ℚ, a, 
         (mul_mem_localBox hO w hd₁ hz₂)) (natCast_smul_mem_localBox w _ (mul_mem_localBox hO w hz₁ hz₂))
     · rw [show ((β₁ * β₂) ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ)) = (β₁ ⊗ₜ[ℚ] 1) * (β₂ ⊗ₜ[ℚ] 1) by
         rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul], e₁, e₂]
-      simp only [mul_add, add_mul, smul_mul_assoc, mul_smul_comm, smul_add, smul_smul]
+      simp only [mul_add, add_mul, smul_mul_assoc, mul_smul_comm, smul_smul]
       push_cast
       module
 
@@ -389,7 +394,7 @@ theorem papprox_conj_global
         ← TensorProduct.smul_tmul', ← TensorProduct.smul_tmul']
       have h11 : (γ ⊗ₜ[ℚ] (1 : w'.adicCompletion ℚ)) * ((star γ) ⊗ₜ[ℚ] 1) = 1 := by
         rw [Algebra.TensorProduct.tmul_mul_tmul, hγγ, one_mul]; rfl
-      simp only [mul_add, add_mul, mul_one, smul_mul_assoc, mul_smul_comm, smul_add, smul_smul, h11]
+      simp only [mul_add, add_mul, mul_one, smul_mul_assoc, mul_smul_comm, smul_add, h11]
       push_cast
       module
   · refine ⟨(((n : ℚ) • γ) ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ)) * z * (((n : ℚ) • star γ) ⊗ₜ[ℚ] 1), ?_, ?_⟩
@@ -399,7 +404,7 @@ theorem papprox_conj_global
           = (γ ⊗ₜ[ℚ] 1) * (β ⊗ₜ[ℚ] 1) * ((star γ) ⊗ₜ[ℚ] 1) by
         rw [Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul, one_mul, one_mul], e,
         ← TensorProduct.smul_tmul', ← TensorProduct.smul_tmul']
-      simp only [mul_add, add_mul, smul_mul_assoc, mul_smul_comm, smul_add, smul_smul]
+      simp only [mul_add, add_mul, smul_mul_assoc, mul_smul_comm, smul_add]
       push_cast
       module
 
@@ -482,7 +487,7 @@ theorem papprox_conj_local (ha : a ≠ 0) (hb : b ≠ 0) (hφ : IsCoord a b w φ
       (mul_mem_localBox hO w (mul_mem_localBox hO w hdg hds) (barT_mem_localBox hO hφ hzg)))
       (natCast_smul_mem_localBox w _ (mul_mem_localBox hO w (mul_mem_localBox hO w hzg hds) (barT_mem_localBox hO hφ hzg)))
   · rw [hzgeq, hzg']
-    simp only [mul_add, add_mul, smul_mul_assoc, mul_smul_comm, smul_add, smul_smul]
+    simp only [mul_add, add_mul, smul_mul_assoc, mul_smul_comm, smul_add]
     push_cast
     module
 
@@ -501,13 +506,13 @@ theorem nrd_smul' (r : K) (x : ℍ[K, c₁, c₃]) :
 theorem sq_sub_trd_smul_add_nrd (x : ℍ[K, c₁, c₃]) :
     x * x - QuaternionAlgebra.trd x • x + QuaternionAlgebra.nrd x • (1 : ℍ[K, c₁, c₃]) = 0 := by
   obtain ⟨x0, x1, x2, x3⟩ := x
-  ext <;> simp [QuaternionAlgebra.nrd, QuaternionAlgebra.trd] <;> ring
+  ext <;> simp [QuaternionAlgebra.trd] <;> ring
 
 theorem mat_sq_sub_trace_smul_add_det (A : Matrix (Fin 2) (Fin 2) K) :
     A * A - A.trace • A + A.det • (1 : Matrix (Fin 2) (Fin 2) K) = 0 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two, Matrix.trace_fin_two] <;> ring
+    simp [Matrix.mul_apply, Matrix.det_fin_two, Matrix.trace_fin_two] <;> ring
 
 theorem det_eq_nrd_of_ringHom (θ : ℍ[K, c₁, c₃] →+* Matrix (Fin 2) (Fin 2) K)
     (hθ : ∀ r : K, θ (r • (1 : ℍ[K, c₁, c₃])) = r • (1 : Matrix (Fin 2) (Fin 2) K))
@@ -664,7 +669,7 @@ theorem main (ha : a ≠ 0) (hb : b ≠ 0) (hO : QuaternionAlgebra.IsOrder O)
     apply hsm1
     have : Θ s = -1 := by
       have := congrArg (fun M : SL(2, K) => (M : Matrix (Fin 2) (Fin 2) K)) h
-      simpa [hA₀] using this
+      simpa using this
     have h2 := congrArg Θ.symm this
     rw [RingEquiv.symm_apply_apply, RingEquiv.map_neg, RingEquiv.map_one] at h2
     exact h2

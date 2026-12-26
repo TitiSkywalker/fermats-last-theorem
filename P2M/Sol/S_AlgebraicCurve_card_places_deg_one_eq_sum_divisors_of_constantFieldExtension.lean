@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_card_places_deg_one_eq_sum_divisors_of_constantFieldExtension
 
 set_option autoImplicit false
@@ -224,7 +230,7 @@ theorem goodPrimeOfHomC_bijective [Finite k'] (v : Place k F) :
   · rintro ⟨φ₁, h₁⟩ ⟨φ₂, h₂⟩ h
     have h' : RingHom.ker φ₁ = RingHom.ker φ₂ := by
       have := congrArg (fun P : GoodPrime k' (F' := F') v => P.1.asIdeal) h
-      simpa using this
+      exact this
     apply Subtype.ext
     ext c
     change φ₁ c = φ₂ c

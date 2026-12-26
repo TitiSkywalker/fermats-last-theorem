@@ -1,8 +1,11 @@
-import Definitions.Def_EllipticCurve_FrobeniusEndo
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.FieldTheory.Finiteness
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_FrobeniusEndo
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusEndo_trace_det_frob_of_charEq_of_anisotropic
 
 p2m_open "WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point FrobeniusEndo P2MW.S_FrobeniusEndo_trace_det_frob_of_charEq_of_anisotropic.FrobeniusEndo"
@@ -57,10 +60,10 @@ theorem trace_det_of_charEq_of_anisotropic
   have h00 := congrFun (congrFun hmat 0) 0
   have h01 := congrFun (congrFun hmat 0) 1
   simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply,
-    Fin.sum_univ_two, Matrix.one_apply_eq, Matrix.zero_apply, smul_eq_mul, mul_one] at h00
+    Fin.sum_univ_two, Matrix.one_apply_eq, Matrix.zero_apply, mul_one] at h00
   simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply,
     Fin.sum_univ_two, Matrix.one_apply_ne (show (0 : Fin 2) ≠ 1 by decide),
-    Matrix.zero_apply, smul_eq_mul, mul_zero, add_zero] at h01
+    Matrix.zero_apply, smul_eq_mul, mul_zero] at h01
 
   have htrace : LinearMap.trace (ZMod p) _ M
       = LinearMap.toMatrix b b M 0 0 + LinearMap.toMatrix b b M 1 1 := by

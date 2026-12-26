@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_ArchSemilocal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_ArchSemilocal
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_InfiniteAdeleRing_measure_setOf_forall_le_norm_apply_le_mul_eq_and_pos_and_lt_top
 
 set_option autoImplicit false
@@ -64,7 +70,7 @@ theorem shell_eq_preimage (c : InfinitePlace K → ℝ) (hc : ∀ v, 0 < c v) (R
     shell (K := K) c R = (fun p : Fˣ => t⁻¹ * p) ⁻¹' {p | ∀ v : InfinitePlace K,
         1 ≤ ‖((p : Fˣ) : F) v‖ ∧ ‖((p : Fˣ) : F) v‖ ≤ R} := by
   ext p
-  simp only [shell, mem_setOf_eq, mem_preimage]
+  simp only [mem_setOf_eq, mem_preimage]
   refine forall_congr' fun v => ?_
   have hmul : ‖(((t⁻¹ * p : Fˣ)) : F) v‖ = ‖((p : Fˣ) : F) v‖ / c v := by
     rw [show (((t⁻¹ * p : Fˣ)) : F) v = ((t⁻¹ : Fˣ) : F) v * ((p : Fˣ) : F) v from rfl, norm_mul,
@@ -86,7 +92,7 @@ theorem main [MeasurableSpace Fˣ] [BorelSpace Fˣ] (ν : Measure Fˣ) [ν.IsHaa
     set U : Set Fˣ := {p | ∀ v : InfinitePlace K, 1 < ‖((p : Fˣ) : F) v‖ ∧ ‖((p : Fˣ) : F) v‖ < R} with hU
     have hUo : IsOpen U := by
       have : U = ⋂ v : InfinitePlace K, (fun p : Fˣ => ‖((p : Fˣ) : F) v‖) ⁻¹' Ioo 1 R := by
-        ext p; simp [hU, mem_Ioo]
+        ext p; simp [hU]
       rw [this]
       exact isOpen_iInter_of_finite fun v => isOpen_Ioo.preimage ((continuous_apply v).comp Units.continuous_val).norm
     have hUne : U.Nonempty := by
@@ -108,7 +114,7 @@ theorem main [MeasurableSpace Fˣ] [BorelSpace Fˣ] (ν : Measure Fˣ) [ν.IsHaa
       Units.isClosedEmbedding_embedProduct.isCompact_preimage (hC₁c.prod hC₂c)
     have hsub : S₁ ⊆ (Units.embedProduct F) ⁻¹' (C₁ ×ˢ C₂) := by
       intro p hp
-      simp only [mem_preimage, Units.embedProduct_apply, mem_prod]
+      simp only [mem_preimage, Units.embedProduct_apply]
       refine ⟨mem_univ_pi.2 fun v => mem_closedBall_zero_iff.2 (hp v).2, ⟨((p⁻¹ : Fˣ) : F), ?_, rfl⟩⟩
       exact mem_univ_pi.2 fun v => mem_closedBall_zero_iff.2 (by
         rw [norm_apply_inv]; exact inv_le_one_of_one_le₀ (hp v).1)

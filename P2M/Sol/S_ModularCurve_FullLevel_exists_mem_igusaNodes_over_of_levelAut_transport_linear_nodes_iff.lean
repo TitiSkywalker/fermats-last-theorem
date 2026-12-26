@@ -1,31 +1,31 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_AlgebraicCurve_exists_separating_transcendental_of_perfectField
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
-import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring_of_isSeparable
-import Theorems.Thm_ModularCurve_exists_ringHom_laurentSeries_residueField_of_gaussValuationSubring
-import Theorems.Thm_ModularCurve_finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index
-import Theorems.Thm_ModularCurve_FullLevel_coe_levelAutBar_apply_eq_qExpand_sq_of_dvd_of_mem_laurentBaseChange_gamma0
-import Theorems.Thm_ModularCurve_FullLevel_exists_coe_levelAutBar_apply_eq_qTwist_of_not_dvd_of_mem_laurentBaseChange_gamma0
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_isSeparable_jqNModC
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_good
-import Theorems.Thm_ModularCurve_isSupersingularPlace_of_forall_mem_iff_of_coe_eq_qExpand
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_ModularCurve_qExpFunctionFieldC_gamma0_eq_modularFunctionFieldC_of_not_dvd
-import Theorems.Thm_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Theorems.Thm_AlgebraicCurve_exists_separating_transcendental_of_perfectField
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring_of_isSeparable
+public import Theorems.Thm_ModularCurve_exists_ringHom_laurentSeries_residueField_of_gaussValuationSubring
+public import Theorems.Thm_ModularCurve_finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index
+public import Theorems.Thm_ModularCurve_FullLevel_coe_levelAutBar_apply_eq_qExpand_sq_of_dvd_of_mem_laurentBaseChange_gamma0
+public import Theorems.Thm_ModularCurve_FullLevel_exists_coe_levelAutBar_apply_eq_qTwist_of_not_dvd_of_mem_laurentBaseChange_gamma0
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_isSeparable_jqNModC
+public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_good
+public import Theorems.Thm_ModularCurve_isSupersingularPlace_of_forall_mem_iff_of_coe_eq_qExpand
+public import Theorems.Thm_ModularCurve_qExpFunctionFieldC_gamma0_eq_modularFunctionFieldC_of_not_dvd
+public import Theorems.Thm_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_mem_igusaNodes_over_of_levelAut_transport_linear_nodes_iff
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none ModularCurve.CharPReduction.coeffRed_coeff ModularCurve.CharPReduction.redLocHom_apply ModularCurve.ProjectiveLine.map_mk
@@ -132,7 +132,7 @@ theorem exists_valuationSubring_restrict_eq (j : K₀ →ₐ[κ] K) (s : Algebra
       obtain ⟨v, hv⟩ := hu.exists_right_inv
       have hv' : g⁻¹ * (v : K₀) = 1 := by
         have := congrArg Subtype.val hv
-        simpa using this
+        exact this
       have hvg : (v : K₀) = g := by
         rw [← inv_inv g]
         exact (inv_eq_of_mul_eq_one_right hv').symm
@@ -379,7 +379,7 @@ theorem exists_transcendental_finiteDimensional_modularFunctionFieldC (K : Type*
   obtain ⟨hfd, -⟩ := finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index K
     (Gamma0 N) hT (Gamma0 N) le_rfl (fun γ hγ => Or.inl hγ) ⟨_, hjm⟩ rfl
   refine ⟨⟨jqModC K, jqModC_mem K N⟩, fun halg => ?_, ?_⟩
-  · exact transcendental_jqModC K (by simpa using halg.algebraMap (A := LaurentSeries K))
+  · exact transcendental_jqModC K (halg.algebraMap (A := LaurentSeries K))
   · exact finiteDimensional_adjoin_transport _ _ (qExpFunctionFieldC_gamma0_eq_modularFunctionFieldC_of_not_dvd K N q hqN) _ hjm hfd
 
 end ExpandData
@@ -687,7 +687,7 @@ theorem solution
     have htr : ∃ t : ↥(qExpFunctionFieldC (ResidueField ↥A) (CohCarrier.GammaH (q ^ 2 * M') (levelH q M'))),
         Transcendental (ResidueField ↥A) t := by
       refine ⟨⟨jqModC (ResidueField ↥A), intFormRatiosC_subset _ _ (jqModC_mem_intFormRatiosC _ _)⟩, fun halg => ?_⟩
-      exact transcendental_jqModC (ResidueField ↥A) (by simpa using halg.algebraMap (A := LaurentSeries (ResidueField ↥A)))
+      exact transcendental_jqModC (ResidueField ↥A) (halg.algebraMap (A := LaurentSeries (ResidueField ↥A)))
     exact IgusaNodesE121.exists_place_qExpFunctionFieldC_restrict_eq
       (CohCarrier.GammaH (q ^ 2 * M') (levelH q M')) (translation_mem_GammaH (q ^ 2 * M') (levelH q M')) jA htr s
 

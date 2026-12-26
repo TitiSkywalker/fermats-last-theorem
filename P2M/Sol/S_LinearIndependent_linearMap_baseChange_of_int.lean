@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearIndependent_linearMap_baseChange_of_int
 
 open scoped TensorProduct
@@ -24,10 +30,10 @@ theorem linearIndependent_matrix_map (R A : Type) [CommRing R] [CommRing A] [Alg
     Module.Flat.linearIndependent_one_tmul hM
   have h2 := h1.map_of_injective_injective id (matrixEquivTensor n R A).symm.toAddEquiv.toAddMonoidHom
     (fun _ h => h) (fun x hx => by simpa using hx)
-    (fun a x => by simpa using matrixEquivTensor_symm_smul R A n a x)
+    (fun a x => matrixEquivTensor_symm_smul R A n a x)
   convert h2 using 1
   · funext i
-    simp [matrixEquivTensor_apply_symm]
+    simp
   all_goals first | rfl | exact Subsingleton.elim _ _
 
 end FixlFacesA

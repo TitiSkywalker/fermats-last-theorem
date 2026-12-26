@@ -1,17 +1,22 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_integrable_Wr_mul_abs_cpow_mul_inv_sq
 
 set_option autoImplicit false
@@ -92,7 +97,7 @@ theorem solution
     · have h12 : IntegrableOn (fun t : ℝ => (2 * ε)⁻¹ * ((t : ℂ) ^ (s - 1) • ((fp t + ε * fm t) / (t : ℂ)) -
           (t : ℂ) ^ (s - 1) • ((fp t + -ε * fm t) / (t : ℂ)))) (Set.Ioi 0) := (H1.sub H2).const_mul _
       refine IntegrableOn.congr_fun h12 (fun t _ => ?_) measurableSet_Ioi
-      simp only [smul_eq_mul]
+      simp only
       field_simp
       ring
   have KEY : ∃ σ₁ : ℝ, ∀ s : ℂ, σ₁ < s.re →
@@ -114,13 +119,13 @@ theorem solution
             have h2 : IntegrableOn (fun t : ℝ => (2 : ℂ)⁻¹ * ((t : ℂ) ^ (s - 1) •
                 ((fp t + (-1 : ℂ) ^ par₀.val * fm t) / (t : ℂ)))) (Set.Ioi 0) := H.const_mul _
             refine IntegrableOn.congr_fun h2 (fun t _ => ?_) measurableSet_Ioi
-            simp only [smul_eq_mul, hfm', ← mul_assoc, sign_sq, one_mul]
+            simp only [hfm', ← mul_assoc, sign_sq, one_mul]
             ring
           refine ⟨Hp, ?_⟩
           have h3 : IntegrableOn (fun t : ℝ => (-1 : ℂ) ^ par₀.val * ((t : ℂ) ^ (s - 1) • (fp t / (t : ℂ)))) (Set.Ioi 0) :=
             Hp.const_mul _
           refine IntegrableOn.congr_fun h3 (fun t _ => ?_) measurableSet_Ioi
-          simp only [smul_eq_mul, hfm']
+          simp only [hfm']
           ring
         ·
           have hp' : par₀ = a₁ + 1 := by
@@ -198,7 +203,7 @@ theorem solution
     refine Hm.congr_fun (fun t (ht : t ∈ Set.Ioi (0 : ℝ)) => ?_) measurableSet_Ioi
     have ht0 : (0 : ℝ) < t := ht
     have htc : (t : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr ht0.ne'
-    simp only [Function.comp_apply, abs_neg, abs_of_pos ht0, neg_sq, smul_eq_mul, Complex.ofReal_neg]
+    simp only [Function.comp_apply, abs_neg, abs_of_pos ht0, neg_sq, Complex.ofReal_neg]
     show (t : ℂ) ^ (s - 1 / 2 - 1) * (Wr par₀ default (-(t : ℂ)) / (t : ℂ)) = Wr par₀ default (-(t : ℂ)) * (t : ℂ) ^ (s - 1 / 2) * (((t ^ 2)⁻¹ : ℝ) : ℂ)
     rw [Complex.cpow_sub _ _ htc, Complex.cpow_one]
     push_cast

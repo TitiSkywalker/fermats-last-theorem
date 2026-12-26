@@ -1,9 +1,14 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Definitions.Def_LocalNewvector_CharConductor
-import Theorems.Thm_LocalNewvector_PSCarrier_fixedSubmodule_padicK1_zero_eq_bot
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import Definitions.Def_LocalNewvector_CharConductor
+public import Theorems.Thm_LocalNewvector_PSCarrier_fixedSubmodule_padicK1_zero_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_sq_dvd_of_linearMap_psCarrier_ne_zero_of_not_isUnramified_of_not_isUnramified
 attribute [-instance] FLT.SpectralSide.instCompactSpaceMatrix
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv
@@ -53,7 +58,7 @@ private theorem exists_borelElem_eq (b : GL (Fin 2) ℚ_[p]) (hb : (b : Matrix (
   apply Units.ext
   show (b : Matrix (Fin 2) (Fin 2) ℚ_[p]) = _
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [borelElem, hb]
+  fin_cases i <;> fin_cases j <;> simp [hb]
 
 private theorem lowerUnip_mem (z : ℤ_[p]) (hz : ‖z‖ < 1) :
     lowerUnip (algebraMap ℤ_[p] ℚ_[p] z) ∈ padicK1 p 1 := by
@@ -61,7 +66,7 @@ private theorem lowerUnip_mem (z : ℤ_[p]) (hz : ‖z‖ < 1) :
   refine ⟨lowerUnip z, ?_, ?_, ?_⟩
   · apply Units.ext
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [lowerUnip, Matrix.GeneralLinearGroup.map]
+    fin_cases i <;> fin_cases j <;> simp [lowerUnip]
   · simpa [lowerUnip, Ideal.mem_span_singleton] using (PadicInt.norm_lt_one_iff_dvd z).mp hz
   · simp [lowerUnip]
 
@@ -70,7 +75,7 @@ private theorem upperUnip_mem (z : ℤ_[p]) : upperUnip (algebraMap ℤ_[p] ℚ_
   refine ⟨upperUnip z, ?_, ?_, ?_⟩
   · apply Units.ext
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [upperUnip, Matrix.GeneralLinearGroup.map]
+    fin_cases i <;> fin_cases j <;> simp [upperUnip]
   · simp [upperUnip]
   · simp [upperUnip]
 
@@ -79,14 +84,14 @@ private theorem borelElem_unit_mem (u : ℚ_[p]ˣ) (hu : ‖(u : ℚ_[p])‖ = 1
   refine ⟨diagUnit (PadicInt.mkUnits hu), ?_, ?_, ?_⟩
   · apply Units.ext
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [diagUnit, borelElem, Matrix.GeneralLinearGroup.map]
+    fin_cases i <;> fin_cases j <;> simp [diagUnit, Matrix.GeneralLinearGroup.map]
   · simp [diagUnit]
   · simp [diagUnit]
 
 private theorem weyl_mul_borelElem (u : ℚ_[p]ˣ) : (weyl : GL (Fin 2) ℚ_[p]) * borelElem p u 1 0 = borelElem p 1 u 0 * weyl := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [weyl, borelElem, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [weyl, Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem exists_borelElem_mul_mem (g : GL (Fin 2) ℚ_[p]) :
     ∃ (a₁ a₂ : ℚ_[p]ˣ) (x : ℚ_[p]) (k : GL (Fin 2) ℚ_[p]), k ∈ padicK1 p 1 ∧
@@ -110,7 +115,7 @@ private theorem exists_borelElem_mul_mem (g : GL (Fin 2) ℚ_[p]) :
     set k : GL (Fin 2) ℚ_[p] := lowerUnip (algebraMap ℤ_[p] ℚ_[p] z) with hk_def
     have hk : k ∈ padicK1 p 1 := lowerUnip_mem p z hzlt
     have hb : ((g * k⁻¹ : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) 1 0 = 0 := by
-      simp [hk_def, lowerUnip, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hzq', ← hc_def, ← hd_def, hkey]
+      simp [hk_def, lowerUnip, Units.val_mul, Matrix.mul_apply, hzq', ← hc_def, ← hd_def, hkey]
     obtain ⟨a₁, a₂, x, hbx⟩ := exists_borelElem_eq p (g * k⁻¹) hb
     refine ⟨a₁, a₂, x, k, hk, Or.inl ?_⟩
     rw [← hbx, inv_mul_cancel_right]
@@ -136,7 +141,7 @@ private theorem exists_borelElem_mul_mem (g : GL (Fin 2) ℚ_[p]) :
     have hk : k ∈ padicK1 p 1 := upperUnip_mem p z
     have hb : ((g * (weyl * k)⁻¹ : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) 1 0 = 0 := by
       rw [mul_inv_rev]
-      simp [hk_def, upperUnip, weyl, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hzq', ← hc_def, ← hd_def,
+      simp [hk_def, upperUnip, weyl, Units.val_mul, Matrix.mul_apply, hzq', ← hc_def, ← hd_def,
         hkey]
     obtain ⟨a₁, a₂, x, hbx⟩ := exists_borelElem_eq p (g * (weyl * k)⁻¹) hb
     refine ⟨a₁, a₂, x, k, hk, Or.inr ?_⟩
@@ -231,7 +236,7 @@ private theorem padicGL_qPart (h : GL (Fin 2) (AdeleRing (RingOfIntegers ℚ) �
     padicGL q (qPart q h) =
       AdelicLevel.finComponent (RingOfIntegers ℚ) ℚ (padicPlace q) (AdelicLevel.glFin (RingOfIntegers ℚ) ℚ h) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp [qPart, padicGL_apply, Matrix.GeneralLinearGroup.map_apply]
+  simp [qPart, padicGL_apply]
 
 private noncomputable def stripped (h : GL (Fin 2) (AdeleRing (RingOfIntegers ℚ) ℚ)) : GL (Fin 2) (AdeleRing (RingOfIntegers ℚ) ℚ) :=
   h * (padicToAdelic q (qPart q h))⁻¹
@@ -249,7 +254,7 @@ private theorem padicToAdelic_mul_stripped (h : GL (Fin 2) (AdeleRing (RingOfInt
   · intro w
     by_cases hw : w = padicPlace q
     · subst hw
-      simp only [map_mul, glFin_padicToAdelic, finComponent_padicToFinAdelic_self, finComponent_stripped, mul_one,
+      simp only [map_mul, finComponent_padicToFinAdelic_self, finComponent_stripped, mul_one,
         one_mul]
     · simp only [map_mul, glFin_padicToAdelic, finComponent_padicToFinAdelic_of_ne q k hw, mul_one, one_mul]
 
@@ -308,7 +313,7 @@ private theorem exists_mem_fixedSubmodule_map_ne_zero {M : ℕ} [NeZero M] (g : 
     ∃ ψ : AdelicSpan Φ, ψ ∈ fixedSubmodule (padicK1 q (M.factorization q)) (AdelicSpan Φ) ∧ f ψ ≠ 0 := by
   have hgen : ∃ h : AutomorphicForm.AdelicGL2 (RingOfIntegers ℚ) ℚ, f (h • AdelicSpan.self Φ) ≠ 0 := by
     by_contra hcon
-    simp only [not_exists, ne_eq, not_not] at hcon
+    simp only [not_exists, not_not] at hcon
     exact hf0 (eq_zero_of_forall_smul_self f hcon)
   obtain ⟨h, hh⟩ := hgen
   refine ⟨stripped q h • AdelicSpan.self Φ, ?_, ?_⟩

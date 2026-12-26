@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_mem_maximalIdeal_iff_mem_span_image_of_blowupChart_exceptionalValuation_of_isPrime_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_finset_prod_pow_le_weightedCentre_and_levelAut_transport_of_drinfeldChartWitness_of_dvd
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringHom_isDiscreteValuationRing_U_mem_isUnit_V_of_uniformizer_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_mem_maximalIdeal_iff_mem_span_image_of_blowupChart_exceptionalValuation_of_isPrime_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_finset_prod_pow_le_weightedCentre_and_levelAut_transport_of_drinfeldChartWitness_of_dvd
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringHom_isDiscreteValuationRing_U_mem_isUnit_V_of_uniformizer_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_mem_exceptionalValuation_of_mem_end_of_ringEquiv_adicCompletion_uvCrossingModel_centre_of_end_blowupChart_linked_of_dvd
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -425,7 +430,7 @@ theorem solution
       obtain ⟨w, hw⟩ := hu.exists_right_inv
       have hw' : x * (w : ↥K) = 1 := by
         have := congrArg (fun z : ↥V => (z : ↥K)) hw
-        simpa using this
+        exact this
       have hx0 : x ≠ 0 := fun h0 => by rw [h0, zero_mul] at hw'; exact zero_ne_one hw'
       refine ⟨hx0, ?_⟩
       have : (w : ↥K) = x⁻¹ := eq_inv_of_mul_eq_one_right hw'
@@ -538,7 +543,7 @@ theorem solution
     by_contra hu
     apply hc𝔭
     have := (key𝔭 (c : ↥K) c.2).mpr hu
-    simpa using this
+    exact this
   have hcinvV : (c : ↥K)⁻¹ ∈ V₀ := ((unitK V₀ _ hcV).mp hcunitV).2
   have hBV : ∀ x : ↥K, x ∈ B → x ∈ V₀ := by
     intro x hx
@@ -629,7 +634,7 @@ theorem solution
 
       have hK : x⁻¹ = ((u : ↥W) : ↥K) * (algebraMap A ↥K ϖ) ^ n := by
         have := congrArg (fun z : ↥W => (z : ↥K)) hnu
-        simpa using this
+        exact this
       have huV : ((u : ↥W) : ↥K) ∈ V₀ := hWV _ (u : ↥W).2
       have hne : ((u : ↥W) : ↥K) * (algebraMap A ↥K ϖ) ^ n ≠ 0 := by
         rw [← hK]; exact inv_ne_zero hx0

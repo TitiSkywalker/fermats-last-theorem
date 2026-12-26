@@ -1,7 +1,12 @@
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Theorems.Thm_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
-import P2M.Util
+module
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import Theorems.Thm_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwistedUnipotentTerm_isLocallyConstant_integral_setIntegral_integral_semiLocalCharacter_mul_twist_and_hasCompactSupport
 
 set_option autoImplicit false
@@ -26,19 +31,19 @@ theorem diagonal_eq (a : B) : Matrix.diagonal ![a, 1] = !![a, 0; 0, 1] := by
 
 theorem scalar_eq (c : B) : Matrix.scalar (Fin 2) c = !![c, 0; 0, c] := by
   ext i j
-  · fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply, Matrix.diagonal]
+  · fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply]
 
 theorem upper_mul (x : B) (a c : B) :
     !![(1 : B), x; 0, 1] * Matrix.diagonal ![a, 1] * (Matrix.scalar (Fin 2) c) = !![a * c, x * c; 0, c] := by
   rw [diagonal_eq, scalar_eq]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem lower_mul (x : B) (a c : B) :
     (Matrix.scalar (Fin 2) c) * Matrix.diagonal ![a, 1] * !![(1 : B), x; 0, 1] = !![c * a, c * a * x; 0, c] := by
   rw [diagonal_eq, scalar_eq]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem unipotent_add (x y : B) : !![(1 : B), x + y; 0, 1] = !![(1 : B), x; 0, 1] * !![(1 : B), y; 0, 1] := by
   ext i j
@@ -49,7 +54,7 @@ theorem unipotent_conj_matrix (a : Bˣ) (y : B) :
       !![1, y * ((a⁻¹ : Bˣ) : B); 0, 1] := by
   rw [diagonal_eq, diagonal_eq]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm]
 
 end Generic
 

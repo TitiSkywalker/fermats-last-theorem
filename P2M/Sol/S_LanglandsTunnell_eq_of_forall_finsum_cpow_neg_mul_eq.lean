@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.LinearAlgebra.LinearIndependent.Basic
-import Mathlib.Algebra.BigOperators.Finprod
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_eq_of_forall_finsum_cpow_neg_mul_eq
 
 set_option autoImplicit false

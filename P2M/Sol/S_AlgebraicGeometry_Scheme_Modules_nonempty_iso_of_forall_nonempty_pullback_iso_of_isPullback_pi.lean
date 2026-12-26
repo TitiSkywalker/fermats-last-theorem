@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_map_pullback_eq_of_iSup_eq_top_of_disjoint
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_map_pullback_eq_of_iSup_eq_top_of_disjoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_nonempty_iso_of_forall_nonempty_pullback_iso_of_isPullback_pi
 
 set_option autoImplicit false
@@ -17,7 +22,7 @@ variable {k : ℕ} (C : Fin k → Type u) [∀ i, CommRing (C i)]
 def idem (i : Fin k) : (∀ j, C j) := Function.update 0 i 1
 
 theorem idem_mul_idem_of_ne {i j : Fin k} (h : i ≠ j) : idem C i * idem C j = 0 := by
-  ext l; simp only [idem, Pi.mul_apply, Pi.zero_apply, Function.update_apply]
+  ext l; simp only [idem, Pi.mul_apply, Pi.zero_apply]
   by_cases hl : l = i
   · subst hl; simp [h]
   · simp [hl]

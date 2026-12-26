@@ -1,24 +1,29 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAtVia
-import Definitions.Def_Algebra_PointDerivations
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAtVia
+public import Definitions.Def_Algebra_PointDerivations
 
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_overlap_iso_isTangentCoordsOfPairAtVia_of_pointDerivations
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_iso_comp_homOfLE_eq_homOfLE_comp_of_preimage_eq
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_isTangentCoordsOfPairAtVia
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_add
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_comp_of_flat
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_eq_of_isTangentCoordsOfPairAtVia_of_isTangentCoordsOfPairAtVia
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_comp_of_homOfLE_comp_eq
-import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_ringEquiv_tensor_map_eq_presheaf_map_of_specMap_comp_fromSpec_eq
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_of_isPullback_of_comp_mono
-import Theorems.Thm_AlgebraicGeometry_exists_isPullback_homOfLE_morphismRestrict_comp_openCover_lift
-import P2M.Util
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_overlap_iso_isTangentCoordsOfPairAtVia_of_pointDerivations
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_iso_comp_homOfLE_eq_homOfLE_comp_of_preimage_eq
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_isTangentCoordsOfPairAtVia
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_add
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_comp_of_flat
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_eq_of_isTangentCoordsOfPairAtVia_of_isTangentCoordsOfPairAtVia
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_comp_of_homOfLE_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_ringEquiv_tensor_map_eq_presheaf_map_of_specMap_comp_fromSpec_eq
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_of_isPullback_of_comp_mono
+public import Theorems.Thm_AlgebraicGeometry_exists_isPullback_homOfLE_morphismRestrict_comp_openCover_lift
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_exists_overlap_isos_cocycle_of_pointDerivations_two_coboundary
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ def edge {X : Scheme.{u}} (𝒰 : X.OrderedAffineCover) (a b : 𝒰.ι) (h : a <
 theorem inter_edge {X : Scheme.{u}} (𝒰 : X.OrderedAffineCover) (a b : 𝒰.ι) (h : a < b) :
     𝒰.inter (edge 𝒰 a b h) = 𝒰.U a ⊓ 𝒰.U b :=
   le_antisymm (le_inf (𝒰.inter_le _ 0) (𝒰.inter_le _ 1))
-    (le_iInf fun j => by fin_cases j <;> simp [edge, inf_le_left, inf_le_right])
+    (le_iInf fun j => by fin_cases j <;> simp [inf_le_left, inf_le_right])
 
 theorem spec_map_comp_isoSpec_inv {Y : Scheme.{u}} {U V : Y.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) (e : V ≤ U) :
     Spec.map (Y.presheaf.map (homOfLE e).op) ≫ hU.isoSpec.inv = hV.isoSpec.inv ≫ Y.homOfLE e := by
@@ -485,7 +490,7 @@ theorem solution
     have V3 := AlgebraicGeometry.SmallExtension.isTangentCoordsOfPairAtVia_comp_of_homOfLE_comp_eq (RingHom.ker π) V ι
       ((Y (r.1 0)).presheaf.obj (Opposite.op (O (r.1 0) (𝒰.inter r)))) ((ρbc r).hom ≫ (O (r.1 2) (𝒰.inter r)).ι) _ _ fk Lk
       _ _ (i₀.preimage_mono (𝒰.inter_le r 2)) aW₀ _ haWc Ue _ V2
-    simp only [u₁, u₂]
+    simp only [u₁]
     simpa only [Category.assoc] using V3
 
   have H2 : IsTangentCoordsOfPairAtVia (RingHom.ker π) V ι Γ(Y (r.1 0), O (r.1 0) (𝒰.inter r)) u₂ v₁ fk Lk
@@ -632,7 +637,7 @@ theorem solution
         simp only [← Category.assoc]
         congr 1
         rw [← cancel_mono (𝒰.U (r.1 0)).ι]
-        simp only [Category.assoc, Scheme.homOfLE_ι, morphismRestrict_ι, morphismRestrict_ι_assoc, Scheme.homOfLE_ι_assoc]
+        simp only [Category.assoc, Scheme.homOfLE_ι, morphismRestrict_ι, Scheme.homOfLE_ι_assoc]
     have S2 : ∀ (x : Γ(Ak, Ue)) (ξ : Module.Dual (ResidueField T') V),
         σ r (((Algebra.TensorProduct.map (AlgHom.id (ResidueField T') (ResidueField T')) hbr).toLinearMap ∘ₗ
           (δf (r.1 1) (r.1 2) hbc : Γ(Ak, Ue) →ₗ[ResidueField T'] _) x) ξ) =
@@ -794,7 +799,7 @@ theorem solution
         simp only [← Category.assoc]
         congr 1
         rw [← cancel_mono (𝒰.U (r.1 0)).ι]
-        simp only [Category.assoc, Scheme.homOfLE_ι, morphismRestrict_ι, morphismRestrict_ι_assoc, Scheme.homOfLE_ι_assoc]
+        simp only [Category.assoc, Scheme.homOfLE_ι, morphismRestrict_ι, Scheme.homOfLE_ι_assoc]
 
     have S4 : ∀ (x : Γ(Ak, Ue)) (ξ : Module.Dual (ResidueField T') V),
         σ r (cs x ξ) = Res _ hs_bc (η.1 x ξ (edge 𝒰 (r.1 1) (r.1 2) hbc)) - Res _ hs_ac (η.1 x ξ (edge 𝒰 (r.1 0) (r.1 2) hac))
@@ -810,7 +815,7 @@ theorem solution
       have hf1 : (𝒰.comap i₀).face r 1 = edge 𝒰 (r.1 0) (r.1 2) hac := Subtype.ext (funext fun j => by fin_cases j <;> rfl)
       have hf2 : (𝒰.comap i₀).face r 2 = edge 𝒰 (r.1 0) (r.1 1) hab := Subtype.ext (funext fun j => by fin_cases j <;> rfl)
       rw [hcsω x ξ, ← hη x ξ, OModulePresheaf.d_apply, Fin.sum_univ_three, hres 0 _ hs_bc hf0, hres 1 _ hs_ac hf1, hres 2 _ hs_ab hf2]
-      simp only [Fin.val_zero, Fin.val_one, Fin.val_two, pow_zero, pow_one, one_smul, neg_one_smul, neg_one_sq]
+      simp only [Fin.val_zero, Fin.val_one, Fin.val_two, pow_zero, one_smul, neg_one_smul, neg_one_sq]
       abel
 
     funext x
@@ -857,6 +862,6 @@ theorem solution
       (hcong _ _ _ H0) (hcong _ _ _ H5) _ H0 H5
 
   have := H7
-  simp only [v₀, v₁] at this
+  simp only [v₀] at this
   rw [← cancel_epi hOr.isoSpec.inv, ← cancel_mono (O (r.1 2) (𝒰.inter r)).ι]
   simpa only [Category.assoc] using this

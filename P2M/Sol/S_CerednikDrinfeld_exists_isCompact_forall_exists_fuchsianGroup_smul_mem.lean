@@ -1,8 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_CerednikDrinfeld_det_map_eq_nrd
-import Theorems.Thm_CerednikDrinfeld_exists_isCompact_finset_forall_sl
-import Theorems.Thm_CerednikDrinfeld_exists_finset_forall_nrd_eq_exists_mul_unit
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_CerednikDrinfeld_det_map_eq_nrd
+public import Theorems.Thm_CerednikDrinfeld_exists_isCompact_finset_forall_sl
+public import Theorems.Thm_CerednikDrinfeld_exists_finset_forall_nrd_eq_exists_mul_unit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_isCompact_forall_exists_fuchsianGroup_smul_mem
 
 set_option autoImplicit false
@@ -98,7 +103,7 @@ theorem solution {a b : ℚ} (hdiv : ∀ x : ℍ[ℚ, a, b], x ≠ 0 → IsUnit 
     obtain ⟨-, hker⟩ := Subgroup.mem_inf.mp hγ
     have h1 : ((γ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
       have := congrArg Units.val (MonoidHom.mem_ker.mp hker)
-      simpa [Matrix.GeneralLinearGroup.val_det_apply] using this
+      simpa using this
     rw [Matrix.det_mul, h1, g₀.prop, one_mul]
   let g₁ : Matrix.SpecialLinearGroup (Fin 2) ℝ := ⟨_, hdet⟩
   refine ⟨γ, hγ, g₁, hmem, ?_⟩

@@ -1,9 +1,13 @@
-import Mathlib.NumberTheory.RamificationInertia.HilbertTheory
-import Mathlib.RingTheory.Frobenius
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.GroupTheory.Perm.Sign
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import P2M.Util
+module
+public import Mathlib.NumberTheory.RamificationInertia.HilbertTheory
+public import Mathlib.RingTheory.Frobenius
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_ramificationIdxIn_eq_one_of_isNormalClosure_of_forall_ramificationIdx_eq_one
 
 set_option autoImplicit false
@@ -156,7 +160,7 @@ theorem solution
     have hσr : σ r = r := by rw [← hg]; exact hfix g k
     have hmem : f ∈ MulAction.stabilizer (L ≃ₐ[E] L) r :=
       (Subgroup.zpowers_le.mpr (by simpa [MulAction.mem_stabilizer_iff] using hσr)) hf
-    simpa [MulAction.mem_stabilizer_iff] using hmem
+    simpa using hmem
   have hy : y ∈ IntermediateField.fixedField (Subgroup.zpowers σ) := htop IntermediateField.mem_top
   rw [IntermediateField.mem_fixedField_iff] at hy
-  simpa using hy σ (Subgroup.mem_zpowers σ)
+  exact hy σ (Subgroup.mem_zpowers σ)

@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_ModularCurve_exists_gaussValuationSubring_laurentBaseChange_qExpFunctionFieldC
-import Theorems.Thm_ValuationSubring_exists_ringHom_laurentSeries_residueField_of_forall_mem_iff_exists_powerSeries
-import Theorems.Thm_ModularCurve_mem_qExpFunctionFieldC_rat_iff_mem_intFormRatiosC
-import Theorems.Thm_ModularCurve_mem_laurentBaseChange_iff_exists_eq_sum_smul_coeffEmb
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
+public import Theorems.Thm_ModularCurve_exists_gaussValuationSubring_laurentBaseChange_qExpFunctionFieldC
+public import Theorems.Thm_ValuationSubring_exists_ringHom_laurentSeries_residueField_of_forall_mem_iff_exists_powerSeries
+public import Theorems.Thm_ModularCurve_mem_qExpFunctionFieldC_rat_iff_mem_intFormRatiosC
+public import Theorems.Thm_ModularCurve_mem_laurentBaseChange_iff_exists_eq_sum_smul_coeffEmb
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneGammaZeroP_gaussReduction_mem_x1x0FunctionFieldC_of_x1x0
 
 set_option autoImplicit false
@@ -36,7 +41,7 @@ theorem exists_eq_C_pow_mul_not_dvd (P : PowerSeries ℤ) (hP : P ≠ 0) :
   obtain ⟨n, hn⟩ : ∃ n, PowerSeries.coeff n P ≠ 0 := by
     by_contra h
     push Not at h
-    exact hP (PowerSeries.ext fun n => by simpa using h n)
+    exact hP (PowerSeries.ext fun n => h n)
   suffices H : ∀ (N : ℕ) (Q : PowerSeries ℤ), PowerSeries.coeff n Q ≠ 0 → (PowerSeries.coeff n Q).natAbs ≤ N →
       ∃ (a : ℕ) (Q₁ : PowerSeries ℤ), Q = PowerSeries.C ((p : ℤ) ^ a) * Q₁ ∧ ∃ m, ¬ (p : ℤ) ∣ PowerSeries.coeff m Q₁ from
     H _ P hn le_rfl
@@ -80,7 +85,7 @@ theorem strictPeriods_one : (1 : ℝ) ∈ (Γ₁ : Subgroup (GL (Fin 2) ℝ)).st
 
   have h10 : ((γ 1 0 : ℤ) : ℝ) = 0 := by
     have := congrArg (fun g : GL (Fin 2) ℝ => (g : Matrix (Fin 2) (Fin 2) ℝ) 1 0) e
-    simpa [Matrix.GeneralLinearGroup.upperRightHom] using this
+    simpa using this
   have h10' : γ 1 0 = 0 := by exact_mod_cast h10
   exact CongruenceSubgroup.Gamma0_mem.mpr (by rw [h10', Int.cast_zero])
 
@@ -129,7 +134,7 @@ theorem exists_unit_natCast_eq_mul_pow (p : ℕ) [hp : Fact p.Prime] (z : A) (hz
   have hsplit : ∑ k ∈ Finset.Ico 0 (p + 1), π ^ k * (p.choose k : A) = 1 + ((p : A) * π + (p : A) * π * m + π ^ p) := by
     rw [Finset.sum_eq_sum_Ico_succ_bot (by omega : 0 < p + 1), Finset.sum_Ico_succ_top (by omega : 1 ≤ p),
       Finset.sum_eq_sum_Ico_succ_bot (by omega : 1 < p), hmid]
-    simp [Nat.choose_zero_right, Nat.choose_one_right, Nat.choose_self]
+    simp [Nat.choose_zero_right, Nat.choose_self]
     ring
   have hkey : π * ((p : A) * (1 + m) + π ^ (p - 1)) = 0 := by
     have e : (p : A) * π + (p : A) * π * m + π ^ p = 0 := by linear_combination hsum - hsplit
@@ -434,7 +439,7 @@ theorem solution
       have hsplit : (p : L) ^ B = (p : L) ^ (B - bq i) * (p : L) ^ (bq i) := by
         rw [← pow_add, Nat.sub_add_cancel (hbB i)]
       rw [hsplit]
-      simp only [e, n, pow_add, pow_mul]
+      simp only [e, n, pow_add]
       rw [hpL]
       ring
     have hscalC := congrArg (HahnSeries.C (Γ := ℤ) (R := L)) hscal

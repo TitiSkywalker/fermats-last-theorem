@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_mem_ideal_of_forall_apply_eq_zero_zmod
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ theorem baer : Module.Baer (ZMod n) (ZMod n) := by
   have hgen : ∀ x ∈ I, ∃ k : ℤ, x = k • a := by
     intro x hx
     obtain ⟨k, hk⟩ := AddSubgroup.mem_zmultiples_iff.mp (hagen ⟨x, hx⟩)
-    exact ⟨k, by simpa using congrArg Subtype.val hk.symm⟩
+    exact ⟨k, congrArg Subtype.val hk.symm⟩
 
   have hann : ∀ t : ZMod n, t * a = 0 → t * g ⟨a, haI⟩ = 0 := by
     intro t ht
@@ -120,7 +126,7 @@ theorem main {M : Type*} [AddCommGroup M] [Module (ZMod n) M]
       rw [Finset.univ_sum_single]
       rfl
     rw [LinearMap.comp_apply, e2, map_sum]
-    simp only [LinearMap.coe_sum, Finset.sum_apply, Module.End.mul_apply, LinearMap.comp_apply]
+    simp only [LinearMap.coe_sum, Finset.sum_apply, LinearMap.comp_apply]
     rfl
   rw [hsum]
   exact J.sum_mem fun j _ => J.mul_mem_left _ j.2

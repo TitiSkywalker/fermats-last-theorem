@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Theorems.Thm_CartierDual_exists_algHomEquiv_groupLike
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import Theorems.Thm_CartierDual_exists_algEquiv_monoidAlgebra_pi
-import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
-import Theorems.Thm_HopfAlgebra_exists_surjective_bialgHom_monoidAlgebra_of_inertiaCyclotomic_submonoid
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Theorems.Thm_CartierDual_exists_algHomEquiv_groupLike
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import Theorems.Thm_CartierDual_exists_algEquiv_monoidAlgebra_pi
+public import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
+public import Theorems.Thm_HopfAlgebra_exists_surjective_bialgHom_monoidAlgebra_of_inertiaCyclotomic_submonoid
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_KummerO_exists_blockIdempotents_of_quotient_inertiaTrivial
 
 local notation "Γℚ" => (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
@@ -130,14 +134,14 @@ theorem evalAt_convMul (p p' : WithConv (H →ₐ[O] L)) (x : L ⊗[O] H) (hx : 
     | zero => rw [map_zero, mul_zero, TensorProduct.tmul_zero, LinearEquiv.map_zero, map_zero]
     | tmul a b =>
         rw [Algebra.TensorProduct.lift_tmul, TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul]
-        simp only [E, Algebra.TensorProduct.productMap_apply_tmul, evalAt_tmul, one_mul]
+        simp only [E, Algebra.TensorProduct.productMap_apply_tmul, evalAt_tmul]
         ring
     | add s t hs ht =>
         rw [map_add, mul_add, hs, ht, TensorProduct.tmul_add, map_add, map_add]
   have := congrArg (fun f : L ⊗[O] H →ₗ[L] L => f x) hkey
   simp only [AlgHom.toLinearMap_apply, LinearMap.coe_comp, Function.comp_apply] at this
   rw [this, hx.comul_eq_tmul_self]
-  simp [E, Algebra.TensorProduct.productMap_apply_tmul]
+  simp [E]
 
 theorem evalAt_one (x : L ⊗[O] H) (hx : IsGroupLikeElem L x) :
     evalAt (WithConv.ofConv (1 : WithConv (H →ₐ[O] L))) x = 1 := by
@@ -796,7 +800,7 @@ theorem exists_surjective_dualFlag
   haveI : Finite ↥S := Finite.of_injective (fun x : ↥S => (⟨x.1, hSM x.2⟩ : ↥M)) (fun x y h => Subtype.ext (congrArg (fun z : ↥M => (z : J)) h))
   have hSq : ∀ x : ↥S, q • x = 0 := fun x => by
     have := hMq ⟨x.1, hSM x.2⟩
-    exact Subtype.ext (by simpa using congrArg (fun z : ↥M => (z : J)) this)
+    exact Subtype.ext (congrArg (fun z : ↥M => (z : J)) this)
   obtain ⟨a', ha'⟩ := natCard_eq_pow_of_prime_nsmul_eq_zero q ↥S hSq
   have hmul := natCard_S₂_mul pts hadd gl b hMstab hcard S hSM
   have hle : a' ≤ s := by
@@ -959,7 +963,7 @@ theorem single_one_mul_self (x : G') : (Pi.single x (1 : O) : G' → O) * Pi.sin
 theorem single_one_mul_single_one_of_ne {x y : G'} (hxy : x ≠ y) :
     (Pi.single x (1 : O) : G' → O) * Pi.single y 1 = 0 := by
   funext z
-  simp only [Pi.mul_apply, Pi.single_apply, Pi.zero_apply]
+  simp only [Pi.mul_apply, Pi.single_apply]
   split_ifs with h1 h2
   · exact absurd (h1.symm.trans h2) hxy
   all_goals simp

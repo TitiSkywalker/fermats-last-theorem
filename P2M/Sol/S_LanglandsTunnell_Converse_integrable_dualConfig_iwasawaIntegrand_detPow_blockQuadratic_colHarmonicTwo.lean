@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_integrable_dualConfig_iwasawaIntegrand_detPow_blockQuadratic_colHarmonicTwo
 
 set_option autoImplicit false
@@ -34,7 +38,7 @@ theorem continuousOn_Fp : ContinuousOn (Fp D) {τ : ℝ | τ ≠ 0} := by
   have hmap : MapsTo (fun τ : ℝ => Matrix.of.symm (ArchR.diagOne τ)) {τ : ℝ | τ ≠ 0} ArchR.glSet := by
     intro τ hτ
     show (Matrix.of (Matrix.of.symm (ArchR.diagOne τ))).det ≠ 0
-    simpa [ArchR.diagOne, Matrix.det_fin_two] using hτ
+    simpa [ArchR.diagOne] using hτ
   have h := hW.comp (continuous_diagOneCoords).continuousOn hmap
   refine h.congr (fun τ _ => ?_)
   simp [Fp, ArchR.asPi]
@@ -417,8 +421,7 @@ theorem solution
         refine mul_le_mul ?_ ?_ (norm_nonneg _) (by positivity)
         · refine le_of_eq ?_
           rw [hc₁def]
-          simp only [norm_pow, norm_mul, norm_neg, norm_inv, Complex.norm_I, Complex.norm_real, Real.norm_eq_abs, abs_mul,
-            abs_of_pos hy₂, abs_of_pos ha₂, abs_inv, one_mul]
+          simp only [norm_pow, norm_mul, norm_neg, norm_inv, Complex.norm_I, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hy₂, abs_of_pos ha₂, abs_inv, one_mul]
         · refine (norm_add_le _ _).trans (add_le_add ?_ (le_of_eq ?_))
           · rw [norm_mul, norm_pow, norm_inv, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha₂]
             refine mul_le_mul_of_nonneg_left ?_ (by positivity)
@@ -547,7 +550,7 @@ theorem solution
       intro σ; rw [Real.rpow_add_one hy₂.ne', eBase]
     have eYZr : ((|y₁| * y₂) ^ r)⁻¹ = (|y₁| ^ r)⁻¹ * (y₂ ^ r)⁻¹ := by
       rw [Real.mul_rpow hY.le hy₂.le, mul_inv]
-    simp only [hM, hZa, hZb, hZc, hZd, hZe, hZf, eY, eZa, eZb, eZc, eZd, eZe, eZf, eYZr, mul_pow, pow_zero, one_mul]
+    simp only [hM, hZa, hZb, hZc, hZd, hZe, hZf, eY, eZa, eZb, eZc, eZd, eZe, eZf, eYZr, pow_zero, one_mul]
     field_simp
     ring
 

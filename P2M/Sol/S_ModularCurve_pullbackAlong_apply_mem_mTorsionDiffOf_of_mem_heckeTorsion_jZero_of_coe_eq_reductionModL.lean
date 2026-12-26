@@ -1,46 +1,35 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_ModularCurve_HeckeOperatorModL
-import Definitions.Def_ModularCurve_FrobeniusModL
-import Definitions.Def_AlgebraicCurve_Pic0Congr
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_CharLDegeneracyHecke
-import Definitions.Def_AlgebraicCurve_DifferentialPushPull
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_LaurentSeries_HeckeU
-import Definitions.Def_LaurentSeries_HeckeV
-import Theorems.Thm_ModularCurve_reductionModL_heckeOperatorBar_of_ne
-import Theorems.Thm_ModularCurve_reductionModL_heckeOperatorBar
-import Theorems.Thm_ModularCurve_reductionInputsModL_of_not_dvd
-import Theorems.Thm_ModularCurve_heckeOperatorModL_eq_frobeniusPushforwardModL_of_natCast_smul_eq_zero
-import Theorems.Thm_ModularCurve_qExpansionDiffAlong_apply_eq_heckeU_of_congr_coe_eq_frobeniusPushforwardModL
-import Theorems.Thm_ModularCurve_apply_eq_traceAlong_pullbackAlong_of_coe_eq_heckePic0Fibre
-import Theorems.Thm_ModularCurve_qExpansionDiffAlong_traceAlong_pullbackAlong_eq_heckeT
-import Theorems.Thm_ModularCurve_heckeInputsFibre_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_Module_CommFamilyAnnPart
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Theorems.Thm_AlgebraicCurve_cartierOperator_existsUnique
-import Definitions.Def_ModularCurve_MTorsionDiff
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Theorems.Thm_AlgebraicCurve_Differential_pullbackAlong_traceAlong_pullbackAlong_eq_traceAlong_pullbackAlong_pullbackAlong_of_swap
-import Theorems.Thm_ModularCurve_exists_algEquiv_modularFunctionFieldC_swap_and_charLDegeneracyRoof_swap
-import Theorems.Thm_ModularCurve_coeff_qExpansionDiffAlong_traceDiff_pullbackDiff_heckeAlphaC_of_dvd
-import Theorems.Thm_ModularCurve_apply_mem_regularDifferentials_of_recipe
-import Theorems.Thm_AlgebraicCurve_pullbackAlong_mem_regularDifferentials_of_mem_of_isCurveOver
-import Theorems.Thm_ModularCurve_apply_mem_regularDifferentials_of_recipe
-import Theorems.Thm_ModularCurve_separableAlong_heckeAlphaC_heckeBetaC
-import Theorems.Thm_AlgebraicCurve_Differential_traceAlong_eq_traceDiff
-import Theorems.Thm_ModularCurve_qExpansionDiffAlong_cartier_eq_coeffMap_frobeniusEquiv_symm_heckeU
-import Theorems.Thm_ModularCurve_qExpansionDiffAlong_modularFunctionFieldC_injective_of_thetaL_ne_zero_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_isQExpansionDiffAlong_qExpansionDiffAlong
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_jqModC
-import Theorems.Thm_AlgebraicCurve_Pic0_exists_mk_eq_and_dvd_ord_of_mem_torsion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_ModularCurve_HeckeOperatorModL
+public import Definitions.Def_AlgebraicCurve_Pic0Congr
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Definitions.Def_AlgebraicCurve_DifferentialPushPull
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Definitions.Def_LaurentSeries_HeckeU
+public import Definitions.Def_LaurentSeries_HeckeV
+public import Theorems.Thm_ModularCurve_reductionModL_heckeOperatorBar_of_ne
+public import Theorems.Thm_ModularCurve_reductionModL_heckeOperatorBar
+public import Theorems.Thm_ModularCurve_heckeOperatorModL_eq_frobeniusPushforwardModL_of_natCast_smul_eq_zero
+public import Theorems.Thm_ModularCurve_qExpansionDiffAlong_apply_eq_heckeU_of_congr_coe_eq_frobeniusPushforwardModL
+public import Theorems.Thm_ModularCurve_apply_eq_traceAlong_pullbackAlong_of_coe_eq_heckePic0Fibre
+public import Theorems.Thm_ModularCurve_qExpansionDiffAlong_traceAlong_pullbackAlong_eq_heckeT
+public import Definitions.Def_Module_CommFamilyAnnPart
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_ModularCurve_MTorsionDiff
+public import Theorems.Thm_AlgebraicCurve_Differential_pullbackAlong_traceAlong_pullbackAlong_eq_traceAlong_pullbackAlong_pullbackAlong_of_swap
+public import Theorems.Thm_ModularCurve_exists_algEquiv_modularFunctionFieldC_swap_and_charLDegeneracyRoof_swap
+public import Theorems.Thm_ModularCurve_coeff_qExpansionDiffAlong_traceDiff_pullbackDiff_heckeAlphaC_of_dvd
+public import Theorems.Thm_ModularCurve_apply_mem_regularDifferentials_of_recipe
+public import Theorems.Thm_AlgebraicCurve_pullbackAlong_mem_regularDifferentials_of_mem_of_isCurveOver
+public import Theorems.Thm_ModularCurve_qExpansionDiffAlong_cartier_eq_coeffMap_frobeniusEquiv_symm_heckeU
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_pullbackAlong_apply_mem_mTorsionDiffOf_of_mem_heckeTorsion_jZero_of_coe_eq_reductionModL
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.Gamma0Pair.isElliptic WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions
 attribute [-instance] WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree WeierstrassCurve.Affine.Point.instFinite ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par HeckeEis.instFiniteIndexHeckeUpper TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing
@@ -112,7 +101,7 @@ theorem qExpansionDiffAlong_traceAlong_pullbackAlong_eq_heckeT_of_ne
     · exact hpM h
     · exact hqp ((Nat.prime_dvd_prime_iff_eq Fact.out Fact.out).mp h).symm
   exact ModularCurve.qExpansionDiffAlong_traceAlong_pullbackAlong_eq_heckeT κ M q hpMq hqM (Units.mk0 ζ hζ0)
-    (by simpa using hζ) ω
+    (hζ) ω
 
 theorem congr_coe_eq_frobeniusPushforwardModL_of_coe_eq_reduction_heckeGen_self
     (M : ℕ) [NeZero M] (hcomm : HeckeOperatorsCommuteBar M) (p : ℕ) [Fact p.Prime] (hpM : ¬ p ∣ M)
@@ -359,7 +348,7 @@ open ModularCurve
 
 theorem coeff_derivative_field {L : Type*} [Field L] (f : LaurentSeries L) (n : ℤ) :
     (LaurentSeries.derivative L f).coeff n = (n + 1) * f.coeff (n + 1) := by
-  simp [LaurentSeries.derivative_apply]
+  simp
 
 theorem coeffMap_thetaL {K K' : Type*} [Field K] [Field K'] (τ : K →+* K') (s : LaurentSeries K) :
     coeffMap τ (thetaL K s) = thetaL K' (coeffMap τ s) := by
@@ -565,7 +554,7 @@ theorem thetaL_jqModC_ne_zero (K : Type*) [Field K] : thetaL K (jqModC K) ≠ 0 
   have hd := LaurentSeries.derivative_iterate_coeff (R := K) 1 (jqModC K) (-2)
   simp only [Function.iterate_one, Nat.cast_one] at hd
   rw [hd, show (-2 : ℤ) + 1 = -1 by norm_num, coeff_jqModC_neg_one] at hc
-  simp [descPochhammer_one, Polynomial.smeval_X] at hc
+  simp [descPochhammer_one] at hc
 
 theorem cartier_delta_eq {K F : Type*} [Field K] [Field F] [Algebra K F] (p : ℕ) [hp : Fact p.Prime]
     (C : Ω[F⁄K] →+ Ω[F⁄K]) (hsemi : ∀ (f : F) (ω : Ω[F⁄K]), C (f ^ p • ω) = f • C ω)
@@ -794,7 +783,7 @@ theorem E3T_twist_ne
     ext n
     rw [LaurentSeries.coeff_heckeU, Differential.traceAlong_eq_traceDiff _ _ _ _ hβ]
     exact coeff_qExpansionDiffAlong_traceDiff_pullbackDiff_heckeAlphaC_of_dvd (ResidueField ↥A) M q hM0 hqM (Units.mk0 ζ hζ0)
-      (by simpa using hζ) _ n
+      (hζ) _ n
   ·
     obtain ⟨w'', hw''α, hw''β⟩ := hW3 hqM
     have hsym := Differential.pullbackAlong_traceAlong_pullbackAlong_eq_traceAlong_pullbackAlong_pullbackAlong_of_swap

@@ -1,7 +1,12 @@
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib.RepresentationTheory.Character
-import Theorems.Thm_CuspidalType_finrank_eq_of_irreducible_of_cuspidal
-import P2M.Util
+module
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Mathlib.RepresentationTheory.Character
+public import Theorems.Thm_CuspidalType_finrank_eq_of_irreducible_of_cuspidal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_character_unipotent
 
 set_option autoImplicit false
@@ -17,22 +22,22 @@ variable {q : ℕ} [Fact q.Prime]
 
 theorem unipotent_zero : unipotent q 0 = 1 := by
   apply Units.ext
-  simp only [unipotent_val, Units.val_one]
+  simp only [Units.val_one]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
 theorem unipotent_mul_unipotent (t x : ZMod q) : unipotent q t * unipotent q x = unipotent q (t + x) := by
   apply Units.ext
-  simp only [Units.val_mul, unipotent_val]
+  simp only [Units.val_mul]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, add_comm]
 
 theorem diagElem_mul_unipotent (c : (ZMod q)ˣ) (t : ZMod q) :
     diagElem q c * unipotent q t = unipotent q ((c : ZMod q) * t) * diagElem q c := by
   apply Units.ext
-  simp only [Units.val_mul, unipotent_val, diagElem_val]
+  simp only [Units.val_mul, diagElem_val]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem sum_unipotent_eq_zero {K : Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V]
     (ρ : Representation K (GL2 q) V)

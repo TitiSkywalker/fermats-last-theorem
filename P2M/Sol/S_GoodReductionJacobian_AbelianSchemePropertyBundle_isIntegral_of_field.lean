@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-import Theorems.Thm_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+public import Theorems.Thm_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_isIntegral_of_field
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -21,7 +25,7 @@ theorem solution {k : Type u} [Field k] {J : Scheme.{u}} {f : J ⟶ Spec (CommRi
     rw [connectedSpace_iff_univ]
     have hc := hJ.connectedFibres default
     have heq : f.base ⁻¹' {(default : Spec (CommRingCat.of k))} = Set.univ := by
-      ext y; simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_univ, iff_true]
+      ext y; simp only [Set.mem_singleton_iff, Set.mem_univ, iff_true]
       exact Subsingleton.elim _ _
     rwa [heq] at hc
   exact AlgebraicGeometry.isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk J

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_gamma1_coe_eq_alSlash
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem mat_mul_eq_conjMat_mul (W : AtkinLehnerDatum M q) (A B c' D : ℤ) :
   have hbz := W.bezout
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [AtkinLehnerDatum.mat, conjMat, Matrix.mul_apply, Fin.sum_univ_two, hM]
+    simp [AtkinLehnerDatum.mat, conjMat, Matrix.mul_apply, hM]
   · linear_combination (-((q : ℤ) * (W.a * A + W.b * (W.R : ℤ) * c'))) * hbz
   · linear_combination (-((q : ℤ) * W.a * B + W.b * D)) * hbz
   · linear_combination (-((q : ℤ) * (W.R : ℤ) * (A + (q : ℤ) * c'))) * hbz
@@ -87,7 +93,7 @@ theorem exists_mem_Gamma1_alGL_mul_eq [NeZero M] (W : AtkinLehnerDatum M q) (γ 
       ring
   ·
     apply Units.ext
-    simp only [Units.val_mul, AtkinLehnerDatum.alGL_coe]
+    simp only [Units.val_mul]
     rw [coe_SL_GL γ, coe_SL_GL ⟨conjMat W A B c' D, hdet⟩]
     show W.mat.map (algebraMap ℤ ℝ) * ((γ : Matrix (Fin 2) (Fin 2) ℤ)).map (algebraMap ℤ ℝ) =
       (conjMat W A B c' D).map (algebraMap ℤ ℝ) * W.mat.map (algebraMap ℤ ℝ)

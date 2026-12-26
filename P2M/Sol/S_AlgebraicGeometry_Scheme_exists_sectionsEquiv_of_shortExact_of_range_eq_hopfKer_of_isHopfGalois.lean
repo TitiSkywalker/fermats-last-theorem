@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Definitions.Def_HopfAlgebra_HopfKer
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_sectionsEquiv_of_shortExact_of_range_eq_hopfKer_of_isHopfGalois
 
 set_option autoImplicit false
@@ -383,7 +389,7 @@ theorem homOfRingHom_comp_Γmap {X Y : Scheme.{u}} (g : Y ⟶ X) {R : CommRingCa
 
 theorem ringHomOfHom_comp {X Y : Scheme.{u}} (g : Y ⟶ X) {R : CommRingCat.{u}}
     (f : X ⟶ Spec R) : ringHomOfHom (g ≫ f) = ringHomOfHom f ≫ Scheme.Γ.map g.op := by
-  simp only [ringHomOfHom, Scheme.Γ_map_op, Category.assoc]
+  simp only [Scheme.Γ_map_op, Category.assoc]
   rfl
 
 theorem homOfRingHom_injective {X : Scheme.{u}} {R : CommRingCat.{u}} :
@@ -657,13 +663,13 @@ lemma psi_pr_apply (U : S.Fppf) (s : D.F₁.1.obj (op U)) :
     D.psi.1.app (op U) (D.pr.1.app (op U) s) = D.theta U s := by
   have h := congrArg (fun η => η.1.app (op U)) D.pr_psi
   have h' := ConcreteCategory.congr_hom h s
-  simpa using h'
+  exact h'
 
 lemma exists_incl_eq (U : S.Fppf) (s : D.F₁.1.obj (op U)) (h : D.theta U s = 0) :
     ∃ r, D.incl.1.app (op U) r = s := by
   have h1 : precomp _ D.j (Additive.toMul (D.e₁ U s)) = 1 := by
     have := congrArg (fun t : PtsCarrier K U => Additive.toMul t.down) h
-    simpa using this
+    exact this
   obtain ⟨χ, hχ⟩ := exists_precomp_eq_of_precomp_eq_one D.qc D.j D.hHG D.hrange _ h1
   refine ⟨(D.e₀ U).symm (Additive.ofMul χ), (D.e₁ U).injective ?_⟩
   apply Additive.toMul.injective
@@ -698,7 +704,7 @@ lemma psi_injective (U : S.Fppf) : Function.Injective (D.psi.1.app (op U)) := by
     exact map_zero _
   obtain ⟨r, rfl⟩ := D.exists_incl_eq V s hθ
   have h0 := ConcreteCategory.congr_hom (congrArg (fun η => η.1.app (op V)) D.hzero) r
-  simpa using h0
+  exact h0
 
 scoped instance mono_psi : Mono D.psi := by
   haveI : ∀ U, Mono (D.psi.1.app U) := fun U =>

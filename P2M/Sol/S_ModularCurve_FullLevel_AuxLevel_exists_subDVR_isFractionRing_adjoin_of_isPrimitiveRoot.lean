@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsCyclotomicExtension_exists_isUnit_pow_sub_one_eq_mul_natCast_of_isDiscreteValuationRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsCyclotomicExtension_exists_isUnit_pow_sub_one_eq_mul_natCast_of_isDiscreteValuationRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_exists_subDVR_isFractionRing_adjoin_of_isPrimitiveRoot
 
 set_option autoImplicit false

@@ -1,7 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_Etale_existsUnique_algHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing
-import Theorems.Thm_Algebra_Etale_algHom_ext_of_forall_sub_mem_map_maximalIdeal_of_henselianLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Etale_existsUnique_algHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_Etale_existsUnique_bialgHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing
 
 set_option autoImplicit false
@@ -61,7 +65,7 @@ theorem map_tttComm_one_tmul {E C : Type*} [CommRing E] [Bialgebra R E] [CommRin
         (((1 : IsLocalRing.ResidueField R) ⊗ₜ[IsLocalRing.ResidueField R] (1 : IsLocalRing.ResidueField R)) ⊗ₜ[R]
           Algebra.TensorProduct.map ψ ψ z) := by
   induction z using TensorProduct.induction_on with
-  | zero => simp only [TensorProduct.tmul_zero, LinearEquiv.map_zero, LinearMap.map_zero, map_zero]
+  | zero => simp only [TensorProduct.tmul_zero, LinearEquiv.map_zero, map_zero]
   | tmul a b =>
     rw [TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul, TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul,
       TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul]

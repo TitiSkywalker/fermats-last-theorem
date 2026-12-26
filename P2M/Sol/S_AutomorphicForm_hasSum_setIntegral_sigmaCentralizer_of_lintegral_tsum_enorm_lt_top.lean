@@ -1,7 +1,13 @@
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import P2M.Util
+module
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AutomorphicForm_SigmaCentralizer
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_hasSum_setIntegral_sigmaCentralizer_of_lintegral_tsum_enorm_lt_top
 
 set_option autoImplicit false
@@ -352,7 +358,7 @@ theorem hasSum_setIntegral_stabilizer_family
   set U : Set β := ⋃ q, MulAction.orbit G (rep q) with hU
   by_cases hE : CompleteSpace E
   swap
-  · simp [integral, hE, hasSum_zero]
+  · simp [integral, hE]
   haveI : Countable U := inferInstance
 
   have hmeasU : ∀ b : U, AEStronglyMeasurable (k b) (μ.restrict s) := fun b => (hkm b).restrict

@@ -1,11 +1,16 @@
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_eq_psiLocal_trace
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Theorems.Thm_NumberField_StandardAddChar_psiLocal_eq_psiLocal_trace
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_exists_forall_finsum_inertiaDeg_mul_conductorExponent_add_addCharLevel_eq
 
 set_option autoImplicit false
@@ -436,7 +441,7 @@ private theorem arith (e c D M : ℕ) (he : 1 ≤ e) (hc : 2 * D + 2 ≤ c) (hM 
       have : (1 : ℤ) ≤ e := by exact_mod_cast he
       linarith
     have hM' : (e : ℤ) * c ≤ (M : ℤ) + D := by exact_mod_cast hM
-    nlinarith [mul_nonneg he' hD]
+    linarith [mul_nonneg he' hD]
   have key2 : (M - 1) / e ≤ M / e := Nat.div_le_div_right (Nat.sub_le M 1)
   refine ⟨by omega, by omega, hM2⟩
 

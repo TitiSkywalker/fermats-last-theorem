@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import P2M.Util
-import P2M.Sol.S_ModularForm_finiteDimensional_and_finrank_le_of_isArithmetic
+module
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_finiteDimensional_and_finrank_le_of_isArithmetic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open UpperHalfPlane
 open scoped MatrixGroups

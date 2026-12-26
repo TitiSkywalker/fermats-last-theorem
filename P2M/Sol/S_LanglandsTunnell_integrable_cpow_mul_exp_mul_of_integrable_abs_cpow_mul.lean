@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.Gamma
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.MeasureTheory.Integral.Gamma
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_integrable_cpow_mul_exp_mul_of_integrable_abs_cpow_mul
 
 set_option autoImplicit false
@@ -17,7 +21,7 @@ theorem integral_rpow_mul_exp (r c : ℝ) (hr : -1 < r) (hc : 0 < c) :
       = c ^ (-(r + 1) / 2) * (1 / 2) * Real.Gamma ((r + 1) / 2) := by
   have h := integral_rpow_mul_exp_neg_mul_rpow (p := 2) (q := r) (b := c) two_pos hr hc
   simp only [Real.rpow_two] at h
-  simpa using h
+  exact h
 
 theorem integrableOn_rpow_mul_exp (r c : ℝ) (hr : -1 < r) (hc : 0 < c) :
     IntegrableOn (fun a : ℝ => a ^ r * Real.exp (-c * a ^ 2)) (Ioi 0) :=

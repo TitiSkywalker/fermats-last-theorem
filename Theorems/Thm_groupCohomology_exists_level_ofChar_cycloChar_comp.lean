@@ -1,7 +1,13 @@
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import P2M.Util
-import P2M.Sol.S_groupCohomology_exists_level_ofChar_cycloChar_comp
+module
+public import Definitions.Def_DualSelmer_ExtConditions
+public import Definitions.Def_ExtCitation_KummerBridge
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_exists_level_ofChar_cycloChar_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory groupCohomology ExtCitation

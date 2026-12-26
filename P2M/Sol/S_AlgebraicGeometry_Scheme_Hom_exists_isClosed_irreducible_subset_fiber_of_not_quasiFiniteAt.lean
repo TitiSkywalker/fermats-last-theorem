@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_exists_isClosed_irreducible_subset_fiber_of_not_quasiFiniteAt
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ theorem exists_isClosed_isIrreducible_ne_singleton {T : Type*} [TopologicalSpace
     hSfin.isClosed_biUnion fun C hC => isClosed_of_mem_irreducibleComponents C hC.1
   have heq : ({p} : Set T) = (⋃ C ∈ S, C)ᶜ := by
     ext q
-    simp only [Set.mem_singleton_iff, Set.mem_compl_iff, Set.mem_iUnion, exists_prop, not_exists, not_and]
+    simp only [Set.mem_compl_iff, Set.mem_iUnion, exists_prop, not_exists, not_and]
     constructor
     · rintro rfl C hC
       exact hC.2

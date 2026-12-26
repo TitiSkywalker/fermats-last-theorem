@@ -1,13 +1,18 @@
-import Definitions.Def_ModularCurve_GlueData
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ValuationSubring_ReduceAt
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import P2M.Util
-import P2M.Sol.S_ModularCurve_PlaceSpecialization_isGoodDiv_and_glueData_smul_sub_self_eq_zero_of_forall_isStrict
+module
+public import Definitions.Def_ModularCurve_GlueData
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import P2M.Sol.S_ModularCurve_PlaceSpecialization_isGoodDiv_and_glueData_smul_sub_self_eq_zero_of_forall_isStrict
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 set_option Elab.async false
+set_option Elab.async true
 open AlgebraicCurve IsLocalRing ModularCurve
 
 theorem ModularCurve.PlaceSpecialization.isGoodDiv_and_glueData_smul_sub_self_eq_zero_of_forall_isStrict

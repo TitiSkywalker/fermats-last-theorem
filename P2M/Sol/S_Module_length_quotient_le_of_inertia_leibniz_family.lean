@@ -1,24 +1,16 @@
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.RingTheory.Length
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.Tactic.Group
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.RingTheory.OrderOfVanishing.Basic
-import Mathlib.RingTheory.FiniteLength
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.KrullDimension.PID
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.Algebra.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import P2M.Util
+module
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.RingTheory.Length
+public import Mathlib.Tactic.Group
+public import Mathlib.RingTheory.OrderOfVanishing.Basic
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.KrullDimension.PID
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_length_quotient_le_of_inertia_leibniz_family
 
 set_option autoImplicit false
@@ -155,10 +147,10 @@ theorem entry10_eq_mul_entry10_conj [Group G] (Fb : G → Matrix (Fin 2) (Fin 2)
   have hSS' : Fb σ * Fb σ⁻¹ = 1 := by rw [← hFmul, mul_inv_cancel, hF1]
   have e10 : Fb σ 1 1 * Fb σ⁻¹ 1 0 = 0 := by
     have h := congrFun (congrFun hSS' 1) 0
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, hσ10] using h
+    simpa [Matrix.mul_apply, Fin.sum_univ_two, hσ10] using h
   have e11 : Fb σ 1 1 * Fb σ⁻¹ 1 1 = 1 := by
     have h := congrFun (congrFun hSS' 1) 1
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, hσ10] using h
+    simpa [Matrix.mul_apply, Matrix.one_apply, hσ10] using h
   have hS'10 : Fb σ⁻¹ 1 0 = 0 := by
     have : Fb σ⁻¹ 1 0 = Fb σ⁻¹ 1 1 * (Fb σ 1 1 * Fb σ⁻¹ 1 0) := by
       rw [← mul_assoc, mul_comm (Fb σ⁻¹ 1 1), e11, one_mul]
@@ -308,5 +300,4 @@ theorem solution
     (Λ : H →ₗ[𝒪] (G → Matrix (Fin 2) (Fin 2) (𝒪 ⧸ (IsLocalRing.maximalIdeal 𝒪) ^ m)))
     (hLeib : ∀ (φ : H) (g h : G), Λ φ (g * h) = Fb g * Λ φ h + Λ φ g * Fb h)
     (K : Submodule 𝒪 H) (hK : ∀ φ : H, (∀ τ ∈ Isub, Λ φ τ 1 0 = 0) → φ ∈ K) :
-    Module.length 𝒪 (H ⧸ K) ≤ Module.length 𝒪 (𝒪 ⧸ Ideal.span {(q : 𝒪) ^ 2 - 1}) := by
-  exact WCOTLchainB.length_quotient_le_length_sq_sub_one Isub σ γ hγI p q m hp𝔪 hdivI hgen Fb hFmul hF1 hFI hFσ Λ hLeib K hK
+    Module.length 𝒪 (H ⧸ K) ≤ Module.length 𝒪 (𝒪 ⧸ Ideal.span {(q : 𝒪) ^ 2 - 1}) := WCOTLchainB.length_quotient_le_length_sq_sub_one Isub σ γ hγI p q m hp𝔪 hdivI hgen Fb hFmul hF1 hFI hFσ Λ hLeib K hK

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_trivSqZeroExt_forall_exists_algHom_dualNumber_of_forall_pullback_surjective_of_tangent_injective
 
 set_option autoImplicit false
@@ -148,7 +154,7 @@ abbrev σ : D₂ O →ₐ[O] D O :=
 
 theorem p_inj (b₁ b₂ : D₂ O) (h1 : p₁ O b₁ = p₁ O b₂) (h2 : p₂ O b₁ = p₂ O b₂) : b₁ = b₂ := by
   refine TrivSqZeroExt.ext (by simpa using congrArg TrivSqZeroExt.fst h1) (Prod.ext ?_ ?_)
-  · simpa using congrArg TrivSqZeroExt.snd h1
+  · exact congrArg TrivSqZeroExt.snd h1
   · simpa using congrArg TrivSqZeroExt.snd h2
 
 theorem p_surj (t₁ t₂ : D O) (h : t₁.fst = t₂.fst) : ∃ b : D₂ O, p₁ O b = t₁ ∧ p₂ O b = t₂ :=

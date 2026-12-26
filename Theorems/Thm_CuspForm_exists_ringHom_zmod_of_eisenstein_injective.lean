@@ -1,7 +1,12 @@
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_ModularCurve_HeckeProj
-import P2M.Util
-import P2M.Sol.S_CuspForm_exists_ringHom_zmod_of_eisenstein_injective
+module
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_ModularCurve_HeckeProj
+public import P2M.Sol.S_CuspForm_exists_ringHom_zmod_of_eisenstein_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve
 

@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_CycleChowForm
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_bddAbove_chowLogAt_range
+module
+public import Definitions.Def_AlgebraicCurve_CycleChowForm
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_bddAbove_chowLogAt_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AlgebraicCurve.bddAbove_chowLogAt_range {F : Type} [Field F]
     [Algebra (AlgebraicClosure ℚ) F] {r : ℕ} (σ : AlgebraicClosure ℚ →+* ℂ) (s : Fin r → F)

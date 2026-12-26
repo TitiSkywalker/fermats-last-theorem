@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_FrobeniusDensity_PrimeSums
-import Theorems.Thm_FrobeniusDensity_degOneSum_add_log_isBigO
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FrobeniusDensity_PrimeSums
+public import Theorems.Thm_FrobeniusDensity_degOneSum_add_log_isBigO
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CommRing_infinite_setOf_prime_nonempty_ringHom_zmod_of_moduleFinite_int
 
 set_option autoImplicit false
@@ -178,9 +183,9 @@ theorem solution
   let i : R →+* NumberField.RingOfIntegers (FractionRing R) :=
     { toFun := fun x => ⟨algebraMap R (FractionRing R) x, hint x⟩
       map_one' := NumberField.RingOfIntegers.ext (by
-        simp [NumberField.RingOfIntegers.coe_eq_algebraMap]; rfl)
+        simp; rfl)
       map_mul' := fun x y => NumberField.RingOfIntegers.ext (by
-        simp [NumberField.RingOfIntegers.coe_eq_algebraMap])
+        simp)
       map_zero' := NumberField.RingOfIntegers.ext (by
         simp [NumberField.RingOfIntegers.coe_eq_algebraMap]; rfl)
       map_add' := fun x y => NumberField.RingOfIntegers.ext (by

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_existsUnique_hom_sigma_of_disjoint_iSup_eq_top
 
 set_option autoImplicit false
@@ -28,10 +34,10 @@ theorem solution
         rw [Scheme.Pullback.range_fst] at hx
         obtain ⟨y, hy⟩ := hx
         have h1 : ((𝒰.f i).base ((pullback.fst (𝒰.f i) (𝒰.f j)).base x)) ∈ (U i : Set T) := by
-          simp only [Scheme.openCoverOfIsOpenCover_f, 𝒰]
+          simp only [Scheme.openCoverOfIsOpenCover_f]
           exact Subtype.property _
         have h2 : ((𝒰.f j).base y) ∈ (U j : Set T) := by
-          simp only [Scheme.openCoverOfIsOpenCover_f, 𝒰]
+          simp only [Scheme.openCoverOfIsOpenCover_f]
           exact Subtype.property _
         rw [hy] at h2
         exact Set.disjoint_iff.mp (Opens.coe_disjoint.mpr (hdisj i j hij)) ⟨h1, h2⟩

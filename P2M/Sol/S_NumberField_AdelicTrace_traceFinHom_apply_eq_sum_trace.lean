@@ -1,6 +1,12 @@
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_NumberField_AdelicTraceFin
-import P2M.Util
+module
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicTrace_traceFinHom_apply_eq_sum_trace
 
 set_option autoImplicit false

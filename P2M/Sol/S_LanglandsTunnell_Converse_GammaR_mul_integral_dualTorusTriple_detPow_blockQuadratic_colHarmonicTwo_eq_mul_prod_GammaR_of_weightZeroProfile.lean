@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
 
-import Theorems.Thm_LanglandsTunnell_integral_prod_eq_setIntegral_Ioi_setIntegral_Ioi_sum_reflections
-import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
-import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_dualQuadruple_and_torusTriple_detPow_blockQuadratic_colHarmonic_of_evenSheet
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_integral_prod_eq_setIntegral_Ioi_setIntegral_Ioi_sum_reflections
+public import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_dualQuadruple_and_torusTriple_detPow_blockQuadratic_colHarmonic_of_evenSheet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_GammaR_mul_integral_dualTorusTriple_detPow_blockQuadratic_colHarmonicTwo_eq_mul_prod_GammaR_of_weightZeroProfile
 
 set_option autoImplicit false
@@ -41,7 +44,7 @@ theorem quasiChar_neg (u : ℂ) (a : ZMod 2) (x : ℝ) (hx : x ≠ 0) :
   rcases ha with h | h
   · subst h; simp
   · subst h
-    simp only [one_ne_zero, if_false, ZMod.val_one, pow_one, Left.sign_neg, SignType.coe_neg]
+    simp only [one_ne_zero, if_false, ZMod.val_one, pow_one, Left.sign_neg]
     push_cast
     ring
 
@@ -110,7 +113,7 @@ theorem qpw (ν₁ ν₂ : ℂ) (b c : ZMod 2) (hc : c = b + 1)
     have hce : (RealArchParam.principal μ₁ 1 μ₂ 1).centralExponent = μ₁ + μ₂ := rfl
     rw [hce]
     rw [show ((0 : ZMod 2) + 0 : ZMod 2) = 0 by decide, show ((2 : ℕ) : ZMod 2) = 0 by decide]
-    simp only [v0, v1, pow_zero, pow_one, neg_neg, Nat.cast_zero, Nat.cast_one, one_mul, mul_one] at hDpar hW0 hWpar ⊢
+    simp only [v0, pow_zero, pow_one, neg_neg, Nat.cast_zero, Nat.cast_one, one_mul, mul_one] at hDpar hW0 hWpar ⊢
     set SA : ℂ := ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ),
             ((r : ℂ) ^ (ν₁) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) *
               ((((t) / r : ℝ) : ℂ) ^ (ν₂) * (Real.exp (-(Real.pi * ((t) / r) ^ 2)) : ℂ)) / (r : ℂ)) with hSA
@@ -136,7 +139,7 @@ theorem qpw (ν₁ ν₂ : ℂ) (b c : ZMod 2) (hc : c = b + 1)
     have r5 : |q| = q := abs_of_pos hq
     have r7 : |(-q)| = q := by rw [abs_neg, r5]
     rw [r7, r5, neg_sq t, neg_sq q]
-    simp only [mul_neg, inv_neg]
+    simp only [inv_neg]
     have he1 : ((Real.exp (-(Real.pi * (-1) ^ 2 / p ^ 2)) : ℝ) : ℂ) = ((Real.exp (-(Real.pi / p ^ 2)) : ℝ) : ℂ) := by
       congr 1; congr 1; ring
     have he2 : ((Real.exp (-(Real.pi * (-1) ^ 2 / q ^ 2)) : ℝ) : ℂ) = ((Real.exp (-(Real.pi / q ^ 2)) : ℝ) : ℂ) := by
@@ -170,7 +173,7 @@ theorem qpw (ν₁ ν₂ : ℂ) (b c : ZMod 2) (hc : c = b + 1)
     have hce : (RealArchParam.principal μ₁ 1 μ₂ 1).centralExponent = μ₁ + μ₂ := rfl
     rw [hce]
     rw [show ((0 : ZMod 2) + 0 : ZMod 2) = 0 by decide, show ((2 : ℕ) : ZMod 2) = 0 by decide]
-    simp only [v0, v1, pow_zero, pow_one, neg_neg, Nat.cast_zero, Nat.cast_one, one_mul, mul_one] at hDpar hW0 hWpar ⊢
+    simp only [v0, pow_zero, pow_one, neg_neg, Nat.cast_zero, Nat.cast_one, one_mul, mul_one] at hDpar hW0 hWpar ⊢
     set SA : ℂ := ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ),
             ((r : ℂ) ^ (ν₁) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) *
               ((((t) / r : ℝ) : ℂ) ^ (ν₂) * (Real.exp (-(Real.pi * ((t) / r) ^ 2)) : ℂ)) / (r : ℂ)) with hSA
@@ -192,11 +195,11 @@ theorem qpw (ν₁ ν₂ : ℂ) (b c : ZMod 2) (hc : c = b + 1)
       linear_combination h / 2
     rw [hWp]
     simp only [quasiChar_neg _ _ _ ht.ne', quasiChar_neg _ _ _ hq.ne', quasiChar_zero_pos _ ht, quasiChar_zero_pos _ hq,
-      v0, v1, pow_zero, pow_one]
+      v0, v1, pow_one]
     have r5 : |q| = q := abs_of_pos hq
     have r7 : |(-q)| = q := by rw [abs_neg, r5]
     rw [r7, r5, neg_sq t, neg_sq q]
-    simp only [mul_neg, inv_neg]
+    simp only [mul_neg]
     have he1 : ((Real.exp (-(Real.pi * (-1) ^ 2 / p ^ 2)) : ℝ) : ℂ) = ((Real.exp (-(Real.pi / p ^ 2)) : ℝ) : ℂ) := by
       congr 1; congr 1; ring
     have he2 : ((Real.exp (-(Real.pi * (-1) ^ 2 / q ^ 2)) : ℝ) : ℂ) = ((Real.exp (-(Real.pi / q ^ 2)) : ℝ) : ℂ) := by
@@ -230,7 +233,7 @@ theorem qpw (ν₁ ν₂ : ℂ) (b c : ZMod 2) (hc : c = b + 1)
     have hce : (RealArchParam.principal μ₁ 0 μ₂ 0).centralExponent = μ₁ + μ₂ := rfl
     rw [hce]
     rw [show ((1 : ZMod 2) + 1 : ZMod 2) = 0 by decide, show ((2 : ℕ) : ZMod 2) = 0 by decide]
-    simp only [v0, v1, pow_zero, pow_one, neg_neg, Nat.cast_zero, Nat.cast_one, one_mul, mul_one] at hDpar hW0 hWpar ⊢
+    simp only [v1, pow_zero, pow_one, neg_neg, Nat.cast_zero, Nat.cast_one, one_mul, mul_one] at hDpar hW0 hWpar ⊢
     set SA : ℂ := ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ),
             ((r : ℂ) ^ (ν₁) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) *
               ((((t) / r : ℝ) : ℂ) ^ (ν₂) * (Real.exp (-(Real.pi * ((t) / r) ^ 2)) : ℂ)) / (r : ℂ)) with hSA
@@ -252,11 +255,11 @@ theorem qpw (ν₁ ν₂ : ℂ) (b c : ZMod 2) (hc : c = b + 1)
       linear_combination h / 2
     rw [hWp]
     simp only [quasiChar_neg _ _ _ ht.ne', quasiChar_neg _ _ _ hq.ne', quasiChar_zero_pos _ ht, quasiChar_zero_pos _ hq,
-      v0, v1, pow_zero, pow_one]
+      v0, v1, pow_one]
     have r5 : |q| = q := abs_of_pos hq
     have r7 : |(-q)| = q := by rw [abs_neg, r5]
     rw [r7, r5, neg_sq t, neg_sq q]
-    simp only [mul_neg, inv_neg]
+    simp only [mul_neg]
     have he1 : ((Real.exp (-(Real.pi * (-1) ^ 2 / p ^ 2)) : ℝ) : ℂ) = ((Real.exp (-(Real.pi / p ^ 2)) : ℝ) : ℂ) := by
       congr 1; congr 1; ring
     have he2 : ((Real.exp (-(Real.pi * (-1) ^ 2 / q ^ 2)) : ℝ) : ℂ) = ((Real.exp (-(Real.pi / q ^ 2)) : ℝ) : ℂ) := by
@@ -290,7 +293,7 @@ theorem qpw (ν₁ ν₂ : ℂ) (b c : ZMod 2) (hc : c = b + 1)
     have hce : (RealArchParam.principal μ₁ 0 μ₂ 0).centralExponent = μ₁ + μ₂ := rfl
     rw [hce]
     rw [show ((1 : ZMod 2) + 1 : ZMod 2) = 0 by decide, show ((2 : ℕ) : ZMod 2) = 0 by decide]
-    simp only [v0, v1, pow_zero, pow_one, neg_neg, Nat.cast_zero, Nat.cast_one, one_mul, mul_one] at hDpar hW0 hWpar ⊢
+    simp only [v0, v1, pow_one, neg_neg, Nat.cast_zero, Nat.cast_one, one_mul, mul_one] at hDpar hW0 hWpar ⊢
     set SA : ℂ := ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ),
             ((r : ℂ) ^ (ν₁) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) *
               ((((t) / r : ℝ) : ℂ) ^ (ν₂) * (Real.exp (-(Real.pi * ((t) / r) ^ 2)) : ℂ)) / (r : ℂ)) with hSA
@@ -316,7 +319,7 @@ theorem qpw (ν₁ ν₂ : ℂ) (b c : ZMod 2) (hc : c = b + 1)
     have r5 : |q| = q := abs_of_pos hq
     have r7 : |(-q)| = q := by rw [abs_neg, r5]
     rw [r7, r5, neg_sq t, neg_sq q]
-    simp only [mul_neg, inv_neg]
+    simp only [mul_neg]
     have he1 : ((Real.exp (-(Real.pi * (-1) ^ 2 / p ^ 2)) : ℝ) : ℂ) = ((Real.exp (-(Real.pi / p ^ 2)) : ℝ) : ℂ) := by
       congr 1; congr 1; ring
     have he2 : ((Real.exp (-(Real.pi * (-1) ^ 2 / q ^ 2)) : ℝ) : ℂ) = ((Real.exp (-(Real.pi / q ^ 2)) : ℝ) : ℂ) := by
@@ -565,7 +568,7 @@ theorem solution
   have hbal : (u₀ - (μ₁ + μ₂) - (δ : ℂ)) - (u₀ + cP + (μ₁ + μ₂) - 2 * s - 3 - (δ : ℂ)) = 2 * (s + 1 / 2 - cP - (μ₁ + μ₂)) + 2 + ν₁ + ν₂ := by rw [hcP]; ring
   have hK8 := LanglandsTunnell.integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
     ν₁ ν₂ μ₁ μ₂ (s + 1 / 2 - cP - (μ₁ + μ₂)) (u₀ - (μ₁ + μ₂) - (δ : ℂ)) (u₀ + cP + (μ₁ + μ₂) - 2 * s - 3 - (δ : ℂ)) hbal
-    (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.natCast_re, zero_mul, sub_zero]; linarith only [hR', hcPre, hδr, hδr1, hu1, hu2, hn11, hn12, hn21, hn22, hm11, hm12, hm21, hm22, hc1, hc2]) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.natCast_re, zero_mul, sub_zero]; linarith only [hR', hcPre, hδr, hδr1, hu1, hu2, hn11, hn12, hn21, hn22, hm11, hm12, hm21, hm22, hc1, hc2]) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.natCast_re, zero_mul, sub_zero]; linarith only [hR', hcPre, hδr, hδr1, hu1, hu2, hn11, hn12, hn21, hn22, hm11, hm12, hm21, hm22, hc1, hc2]) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.natCast_re, zero_mul, sub_zero]; linarith only [hR', hcPre, hδr, hδr1, hu1, hu2, hn11, hn12, hn21, hn22, hm11, hm12, hm21, hm22, hc1, hc2]) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.natCast_re, zero_mul, sub_zero]; linarith only [hR', hcPre, hδr, hδr1, hu1, hu2, hn11, hn12, hn21, hn22, hm11, hm12, hm21, hm22, hc1, hc2]) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.natCast_re, zero_mul, sub_zero]; linarith only [hR', hcPre, hδr, hδr1, hu1, hu2, hn11, hn12, hn21, hn22, hm11, hm12, hm21, hm22, hc1, hc2])
+    (by simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.natCast_re, zero_mul, sub_zero]; linarith only [hR', hcPre, hδr, hδr1, hu1, hu2, hn11, hn12, hn21, hn22, hm11, hm12, hm21, hm22, hc1, hc2]) (by simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.natCast_re, zero_mul, sub_zero]; linarith only [hR', hcPre, hδr, hδr1, hu1, hu2, hn11, hn12, hn21, hn22, hm11, hm12, hm21, hm22, hc1, hc2]) (by simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.natCast_re, zero_mul, sub_zero]; linarith only [hR', hcPre, hδr, hδr1, hu1, hu2, hn11, hn12, hn21, hn22, hm11, hm12, hm21, hm22, hc1, hc2]) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.natCast_re, zero_mul]; linarith only [hR', hcPre, hδr, hδr1, hu1, hu2, hn11, hn12, hn21, hn22, hm11, hm12, hm21, hm22, hc1, hc2]) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.natCast_re, zero_mul, sub_zero]; linarith only [hR', hcPre, hδr, hδr1, hu1, hu2, hn11, hn12, hn21, hn22, hm11, hm12, hm21, hm22, hc1, hc2]) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.natCast_re, sub_zero]; linarith only [hR', hcPre, hδr, hδr1, hu1, hu2, hn11, hn12, hn21, hn22, hm11, hm12, hm21, hm22, hc1, hc2])
   rw [hK8]
 
   subst hc
@@ -611,7 +614,7 @@ theorem solution
   have et6 : Complex.Gammaℝ (s + 1 / 2 + ((-ν₂ + -μ₂) + 1)) = Complex.Gammaℝ (s + 1 / 2 - ν₂ - μ₂ + 1) :=
     congrArg Complex.Gammaℝ (by ring)
   rw [e1, e2, e3, e4, e5, e6, ed, ew, et1, et2, et3, et4, et5, et6, hsign]
-  have hwre : 0 < (2 * s - cP - (μ₁ + μ₂) + 2 + 1).re := (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.natCast_re, zero_mul, sub_zero]; linarith only [hR', hcPre, hδr, hδr1, hu1, hu2, hn11, hn12, hn21, hn22, hm11, hm12, hm21, hm22, hc1, hc2])
+  have hwre : 0 < (2 * s - cP - (μ₁ + μ₂) + 2 + 1).re := (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.natCast_re, zero_mul, sub_zero]; linarith only [hR', hcPre, hδr, hδr1, hu1, hu2, hn11, hn12, hn21, hn22, hm11, hm12, hm21, hm22, hc1, hc2])
   have hΓ : Complex.Gammaℝ (2 * s - cP - (μ₁ + μ₂) + 2 + 1) ≠ 0 := Complex.Gammaℝ_ne_zero_of_re_pos hwre
   generalize ((-1 : ℂ) ^ a₀.val) = ε
   field_simp

@@ -1,5 +1,11 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_addEquiv_point_variableChange
 
 set_option autoImplicit false
@@ -111,7 +117,7 @@ lemma nonsingular_pt_iff (x y : R) :
   simp only [ne_eq, (C.u⁻¹.isUnit.pow 4).mul_right_eq_zero, (C.u⁻¹.isUnit.pow 3).mul_right_eq_zero]
   refine and_congr_right fun _ => ?_
   by_cases hY : W.toAffine.polynomialY.evalEval x y = 0
-  · simp only [hY, mul_zero, add_zero, not_true_eq_false, or_false]
+  · simp only [hY, mul_zero, add_zero, not_true_eq_false]
   · simp only [hY, not_false_eq_true, or_true]
 
 lemma nonsingular_inv_iff (X Y : R) :

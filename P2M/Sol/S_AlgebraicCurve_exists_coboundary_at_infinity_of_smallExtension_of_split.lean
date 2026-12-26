@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicCurve_exists_local_coboundary_of_smallExtension_of_monogenic_fibre
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicCurve_exists_local_coboundary_of_smallExtension_of_monogenic_fibre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_coboundary_at_infinity_of_smallExtension_of_split
 
 set_option autoImplicit false
@@ -109,7 +114,7 @@ theorem cst_unit_left (γ : Fin (N + 1) → Fin (N + 1) → Fin (N + 1) → R)
     cst γ (Pi.single 0 1) b = b := by
   funext m
   rw [cst_apply, Finset.sum_eq_single 0]
-  · simp only [Pi.single_eq_same, one_mul, h1]
+  · simp only [Pi.single_eq_same, h1]
     rw [Finset.sum_eq_single m]
     · simp
     · intro j _ hj; simp [hj]
@@ -758,7 +763,7 @@ theorem main
       intro k
       rw [Ideal.mem_span_singleton, Polynomial.X_dvd_iff]
       have := congrArg (fun x : D => x.coord k) h2
-      simp only [TAlg.mapHom_coord, TAlg.coord_zero, Pi.zero_apply,
+      simp only [TAlg.coord_zero, Pi.zero_apply,
         Polynomial.constantCoeff_apply] at this
       exact this
     rw [TAlg.eq_sum_coord_smul_basis Tt (z - aeval y (q₀.map C))]

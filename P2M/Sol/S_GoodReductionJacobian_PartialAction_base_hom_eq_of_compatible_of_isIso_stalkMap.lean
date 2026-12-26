@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_GoodReductionJacobian_PartialAction
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_GoodReductionJacobian_PartialAction
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_PartialAction_base_hom_eq_of_compatible_of_isIso_stalkMap
 
 set_option autoImplicit false
@@ -146,7 +151,7 @@ theorem θd_ι : θd f L p j hj a hc ≫ a.dom.ι = (Wch f L p j hj).ι ≫ pull
 
 theorem θd_hom : θd f L p j hj a hc ≫ a.hom = (wW f L p j hj).1 ≫ j := by
   have := congrArg Subtype.val (actW f L p j hj a hc)
-  simp [act_coe, modelPoint] at this
+  simp [act_coe] at this
   exact this
 
 scoped instance : IsOpenImmersion (θd f L p j hj a hc) := by
@@ -163,16 +168,16 @@ def σ : (V : Scheme.{u}) ⟶ GV f p j :=
 
 theorem σ_m₀ : σ f L p j hj ≫ (m₀ f L p j hj).1 = V.ι := by
   have et : σ f L p j hj ≫ tGV f p j = V.ι ≫ f := by
-    simp only [tGV, σ, σX, ← Category.assoc]
+    simp only [tGV, σ, ← Category.assoc]
     erw [pullback.lift_fst, pullback.lift_fst]
     exact (L.one (V.ι ≫ f)).2
   have h1 : (schemeHomOverComp (σ f L p j hj) rfl (m₀ f L p j hj)).1 =
       (L.mul _ (L.one (V.ι ≫ f)) (⟨V.ι, rfl⟩ : SchemeHomOver (V.ι ≫ f) f)).1 := by
     rw [m₀, L.mul_natural]
     apply mul_val_congr L et
-    · simp only [schemeHomOverComp_coe, γ₀, σ, σX]
+    · simp only [schemeHomOverComp_coe, γ₀, σ]
       erw [pullback.lift_fst_assoc, pullback.lift_fst]
-    · simp only [schemeHomOverComp_coe, vG₀, σ]
+    · simp only [schemeHomOverComp_coe, vG₀]
       erw [pullback.lift_snd_assoc, Category.id_comp]
   rw [L.one_mul] at h1
   exact h1
@@ -210,10 +215,10 @@ theorem compatible_restrict (L : RelativeGroupLaw k f) (a : PartialAction k f p)
       L.mul t γ (NeronModelInfra.schemeHomOverComp vV (⟨V.ι, rfl⟩ : SchemeHomOver (V.ι ≫ f) f)) := by
     have e1 : NeronModelInfra.schemeHomOverComp wV (⟨V.ι, rfl⟩ : SchemeHomOver (V.ι ≫ f) f) =
         NeronModelInfra.schemeHomOverComp w (⟨V'.ι, rfl⟩ : SchemeHomOver (V'.ι ≫ f) f) :=
-      Subtype.ext (by simp [vV, wV])
+      Subtype.ext (by simp [wV])
     have e2 : NeronModelInfra.schemeHomOverComp vV (⟨V.ι, rfl⟩ : SchemeHomOver (V.ι ≫ f) f) =
         NeronModelInfra.schemeHomOverComp v (⟨V'.ι, rfl⟩ : SchemeHomOver (V'.ι ≫ f) f) :=
-      Subtype.ext (by simp [vV, wV])
+      Subtype.ext (by simp [vV])
     rw [e1, e2]; exact hvw
   obtain ⟨hd, hact⟩ := hc t γ vV wV hvw'
   have ev : modelPoint ι₀ hι₀ vV = modelPoint (G.homOfLE hV' ≫ ι₀) hj v := Subtype.ext (by simp [vV])
@@ -384,7 +389,7 @@ theorem solution
     apply pullback.hom_ext
     · erw [pullback.lift_fst]
       rw [Category.assoc _ PiM (pullback.fst f p), hPi₁]
-      simp only [GoodReductionJacobian.PartialAction.OpTransport.γW, GoodReductionJacobian.PartialAction.OpTransport.γ₀, GoodReductionJacobian.schemeHomOverComp_coe, Category.assoc]
+      simp only [GoodReductionJacobian.PartialAction.OpTransport.γ₀, GoodReductionJacobian.schemeHomOverComp_coe, Category.assoc]
       rfl
     · erw [pullback.lift_snd]
       rw [Category.assoc _ PiM (pullback.snd f p), hPi₂, modelPoint_coe]
@@ -392,7 +397,7 @@ theorem solution
       rw [← hι'ι₀, pullback.condition_assoc]
   have hθ₂hom : θ₂ ≫ a.hom = (wW f L ((ν ≫ β) ≫ p) ι' hι').1 ≫ G.homOfLE hV' ≫ ι₀ := by
     have := congrArg Subtype.val hact₂
-    simp [act_coe, modelPoint] at this
+    simp [act_coe] at this
     exact this
 
   let W₀ : Wc.toScheme.Opens := ((Wc.ι ≫ pullback.fst _ _) ≫ PiM) ⁻¹ᵁ U'

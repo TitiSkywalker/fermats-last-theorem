@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_heckeDatum_archFactor_eq_archFactor_twist_mul_GammaR
 
 set_option autoImplicit false
@@ -67,7 +73,7 @@ theorem solution
     subst hP
     have hR : (Finset.univ : Finset {w : InfinitePlace K // w.IsReal}) = {⟨w₀, h₀⟩} := by
       ext ⟨w, hw⟩
-      simp only [Finset.mem_univ, true_iff, Finset.mem_singleton, Subtype.mk.injEq]
+      simp only [Finset.mem_univ, true_iff, Finset.mem_singleton]
       rcases hall w with rfl | rfl
       · exact absurd hw (InfinitePlace.not_isReal_iff_isComplex.mpr hC)
       · rfl
@@ -81,7 +87,7 @@ theorem solution
       RealArchParam.archFactor, RealArchParam.gammaR, RealArchParam.gammaC, hk0, Int.natAbs_zero, Nat.cast_zero,
       zero_div, add_zero, Multiset.map_zero, Multiset.prod_zero, Multiset.insert_eq_cons, Multiset.map_cons,
       Multiset.map_singleton,
-      Multiset.prod_cons, Multiset.prod_singleton, mul_one]
+      Multiset.prod_cons, Multiset.prod_singleton]
 
     generalize (e : ZMod 2) = ε at *
     rcases (by decide : ∀ x : ZMod 2, x = 0 ∨ x = 1) ε with rfl | rfl

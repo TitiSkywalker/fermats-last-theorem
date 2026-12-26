@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_existsUnique_isComm_and_apply_eq_adicEval_of_natural_of_isNilpotent
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem isAdicComplete_of_isNilpotent (J : Ideal C) (hJ : IsNilpotent J) : IsAdi
   haveI : IsHausdorff J C := ⟨fun x hx => by
     have := hx n
     rw [hn] at this
-    simpa [SModEq.zero] using this⟩
+    simpa using this⟩
   haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f n, fun m => by
     by_cases hm : m ≤ n
     · exact hf hm
@@ -84,7 +90,7 @@ theorem le_degree_of_not_mem_Iic [Fintype σ] [DecidableEq σ] (N : ℕ) (d : σ
   have : ∃ s, N < d s := by
     by_contra h
     push Not at h
-    exact hd fun s => by simpa using h s
+    exact hd fun s => h s
   obtain ⟨s, hs⟩ := this
   calc N ≤ d s := hs.le
     _ ≤ d.degree := by
@@ -423,7 +429,7 @@ theorem two_le_degree {σ : Type} [Fintype σ] [DecidableEq σ] (e : σ →₀ �
   obtain ⟨s, hs⟩ : ∃ s, e s ≠ 0 := by
     by_contra h
     push Not at h
-    exact h0 (Finsupp.ext fun s => by simpa using h s)
+    exact h0 (Finsupp.ext fun s => h s)
   rw [Finsupp.degree_eq_sum]
   by_cases h2 : 2 ≤ e s
   · exact le_trans h2 (Finset.single_le_sum (fun i _ => Nat.zero_le (e i)) (Finset.mem_univ s))

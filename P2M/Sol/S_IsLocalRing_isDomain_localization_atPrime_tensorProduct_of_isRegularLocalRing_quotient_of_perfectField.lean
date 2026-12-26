@@ -1,8 +1,12 @@
-import Mathlib
-import Theorems.Thm_isRegularLocalRing_localization_atPrime_of_isStandardSmooth
-import Theorems.Thm_Algebra_FormallySmooth_of_maximalIdeal_eq_span_of_perfectField
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_isRegularLocalRing_localization_atPrime_of_isStandardSmooth
+public import Theorems.Thm_Algebra_FormallySmooth_of_maximalIdeal_eq_span_of_perfectField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_isDomain_localization_atPrime_tensorProduct_of_isRegularLocalRing_quotient_of_perfectField
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -48,8 +52,7 @@ theorem Algebra.FormallySmooth.isRegularLocalRing_localization_atPrime_baseChang
   obtain ⟨f, hf, hstd⟩ := Algebra.IsSmoothAt.exists_notMem_isStandardSmooth (R := k) 𝔭
   haveI := hstd
   let C := Localization.Away f
-  have hdisj : Disjoint (↑(Submonoid.powers f) : Set B₀) ↑𝔭 := by
-    exact (Ideal.disjoint_powers_iff_notMem_of_isPrime f).mpr hf
+  have hdisj : Disjoint (↑(Submonoid.powers f) : Set B₀) ↑𝔭 := (Ideal.disjoint_powers_iff_notMem_of_isPrime f).mpr hf
   haveI h𝔭' : (𝔭.map (algebraMap B₀ C)).IsPrime :=
     IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers f) C 𝔭 h𝔭 hdisj
   have hcomap : (𝔭.map (algebraMap B₀ C)).comap (algebraMap B₀ C) = 𝔭 :=
@@ -63,7 +66,7 @@ theorem Algebra.FormallySmooth.isRegularLocalRing_localization_atPrime_baseChang
       (S := C) (Localization.AtPrime (𝔭.map (algebraMap B₀ C))) (𝔭.map (algebraMap B₀ C))
     have hM : ((𝔭.map (algebraMap B₀ C)).comap (algebraMap B₀ C)).primeCompl = 𝔭.primeCompl := by
       ext x
-      simp only [Ideal.primeCompl, Submonoid.mem_mk, Subsemigroup.mem_mk, Set.mem_compl_iff, SetLike.mem_coe, hcomap]
+      simp only [Submonoid.mem_mk, Subsemigroup.mem_mk, Set.mem_compl_iff, SetLike.mem_coe, hcomap]
     show IsLocalization 𝔭.primeCompl _
     rw [← hM]
     exact this
@@ -256,12 +259,12 @@ theorem solution
     · rintro ⟨x, hx, rfl⟩
       change Φ x ∉ 𝔮'
       intro h
-      exact hx (by simpa [𝔮', Ideal.mem_comap] using h)
+      exact hx (by simpa [𝔮'] using h)
     · intro hy
       refine ⟨Φ.symm y, ?_, by simp⟩
       change Φ.symm y ∉ 𝔮
       intro h
-      exact hy (by simpa [𝔮', Ideal.mem_comap] using h)
+      exact hy (by simpa [𝔮'] using h)
   let e : Localization.AtPrime 𝔮 ≃+* Localization.AtPrime 𝔮' :=
     IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime 𝔮) (Localization.AtPrime 𝔮') Φ hmap
   exact Function.Injective.isDomain e.toRingHom e.injective

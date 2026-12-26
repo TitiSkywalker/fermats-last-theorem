@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_QuaternionAlgebra_Order
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_forall_mapPt_fullLevel_eq_pushPt_act_of_isOrder_of_conj_of_pow_modEq_one
 
 set_option autoImplicit false
@@ -79,7 +84,7 @@ theorem E_add
     (u v : ℍ[ℚ, c, d]) (hu : u ∈ O) (hv : v ∈ O) (h : u + v ∈ O) :
     (E ε hε hε_hom (u + v) h : Pt L t →+ Pt L t) = E ε hε hε_hom u hu + E ε hε hε_hom v hv := by
   refine AddMonoidHom.ext fun P => Pt.ext ?_
-  simp only [val_E, AddMonoidHom.add_apply, Pt.val_add]
+  simp only [val_E, Pt.val_add]
   have key := hε_add ⟨u, hu⟩ ⟨v, hv⟩ t P.val
   have hsub : ((⟨u, hu⟩ : ↥O) + ⟨v, hv⟩) = ⟨u + v, h⟩ := Subtype.ext rfl
   rw [hsub] at key
@@ -290,7 +295,7 @@ theorem solution
     intro γ T t P Q
     have := hε_hom (x γ) t P Q
     have key : ∀ Q' : SchemeHomOver t A₀.f, pushPt (e γ) (he γ) Q' = pushPt (ε (x γ)) (hε _) Q' := fun Q' =>
-      Subtype.ext (by simp only [mapPt_coe, he_eq γ])
+      Subtype.ext (by simp only [he_eq γ])
     rw [key, key, key]; exact this
   let Eact : ↥Λ → (Pt A₀.L g →+ Pt A₀.L g) := fun m => E A₀.act A₀.act_over A₀.act_hom (m : ℍ[ℚ, a, b]) m.2
   let Eε : ↥R → (Pt A₀.L g →+ Pt A₀.L g) := fun y => E ε hε hε_hom (y : ℍ[ℚ, a₁, b₁]) y.2
@@ -326,7 +331,7 @@ theorem solution
     apply toG_inj
     have := congrArg Pt.val (hlab γ)
 
-    simp only [Eact, Fγ, val_E, val_F] at this
+    simp only [Fγ, val_E, val_F] at this
     rw [toG_push, toG_push]
     exact this.symm
   ·
@@ -365,7 +370,7 @@ theorem solution
       rw [Fγ_eq, Fγ_eq, Fγ_eq]
       refine AddMonoidHom.ext fun q => ?_
       have := congrArg (fun φ : Pt A₀.L g →+ Pt A₀.L g => φ q) l2
-      simp only [AddMonoidHom.comp_apply, AddMonoidHom.smul_apply, AddMonoidHom.id_apply] at this ⊢
+      simp only [AddMonoidHom.comp_apply, AddMonoidHom.id_apply] at this ⊢
       exact this
     have hcomp : Fγ (γ * γ') p = Fγ γ (Fγ γ' p) := by
       have h1 : (r ^ K (γ * γ')) • Fγ γ (Fγ γ' p) = (r ^ (K γ + K γ')) • Fγ (γ * γ') p := by

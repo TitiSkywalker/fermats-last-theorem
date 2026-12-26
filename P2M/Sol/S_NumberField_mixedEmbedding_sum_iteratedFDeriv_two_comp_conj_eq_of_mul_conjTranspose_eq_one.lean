@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_mixedEmbedding_sum_iteratedFDeriv_two_comp_conj_eq_of_mul_conjTranspose_eq_one
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ theorem stdBasis_inr_zero (c : CIdx K) : stdBasis K (Sum.inr (c, 0)) = (0, Pi.si
   · fin_cases k
     · change (stdBasis K).repr _ (Sum.inr (c', 0)) = _
       rw [stdBasis_apply_isComplex_fst, Finsupp.single_apply]
-      simp only [Pi.single_apply, Sum.inr.injEq, Prod.mk.injEq]
+      simp only [Pi.single_apply, Prod.mk.injEq]
       by_cases h : c' = c
       · subst h; simp
       · simp [h, Ne.symm h]
@@ -70,7 +76,7 @@ theorem stdBasis_inr_one (c : CIdx K) : stdBasis K (Sum.inr (c, 1)) = (0, Pi.sin
       · simp [h, Ne.symm h]
     · change (stdBasis K).repr _ (Sum.inr (c', 1)) = _
       rw [stdBasis_apply_isComplex_snd, Finsupp.single_apply]
-      simp only [Pi.single_apply, Sum.inr.injEq, Prod.mk.injEq]
+      simp only [Pi.single_apply, Prod.mk.injEq]
       by_cases h : c' = c
       · subst h; simp
       · simp [h, Ne.symm h]
@@ -149,7 +155,7 @@ theorem sum_bilin_mul_stdBasis (L : S K →ₗ[ℝ] S K →ₗ[ℝ] ℂ) (s s' :
     set b0 := stdBasis K (Sum.inr (c, 0))
     set b1 := stdBasis K (Sum.inr (c, 1))
     simp only [map_add, map_smul, map_neg, LinearMap.add_apply, LinearMap.smul_apply, LinearMap.neg_apply,
-      smul_add, smul_neg, neg_smul, Complex.real_smul]
+      smul_add, smul_neg, Complex.real_smul]
     push_cast
     ring
 
@@ -261,7 +267,7 @@ theorem sum_bilin_conj_eq (Bm : Mat K →ₗ[ℝ] Mat K →ₗ[ℝ] ℂ) (U : Ma
         rw [Fintype.sum_prod_type]
         refine Finset.sum_congr rfl fun q₁ _ => ?_
         rw [Finset.sum_eq_single q₁]
-        · simp only [Matrix.one_apply_eq, mul_one, one_mul]
+        · simp only [Matrix.one_apply_eq, one_mul]
         · intro q₂ _ hne
           have h0 : (1 : Mat K) q₂.1 q₁.1 * (1 : Mat K) q₁.2 q₂.2 = 0 := by
             by_cases h1 : q₂.1 = q₁.1

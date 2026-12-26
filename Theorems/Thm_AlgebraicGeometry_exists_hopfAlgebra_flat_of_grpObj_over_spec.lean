@@ -1,12 +1,17 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Finite
-import Mathlib.AlgebraicGeometry.Morphisms.Flat
-import Mathlib.AlgebraicGeometry.Pullbacks
-import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.Convolution
-import Mathlib.Algebra.Category.CommBialgCat
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_exists_hopfAlgebra_flat_of_grpObj_over_spec
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.Convolution
+public import Mathlib.Algebra.Category.CommBialgCat
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_exists_hopfAlgebra_flat_of_grpObj_over_spec
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj

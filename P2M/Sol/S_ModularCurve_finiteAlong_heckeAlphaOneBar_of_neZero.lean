@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeOperator
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeOperator
+public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finiteAlong_heckeAlphaOneBar_of_neZero
 
 set_option autoImplicit false
@@ -109,7 +114,7 @@ theorem finiteAlong_of_transcendental (φ : F →ₐ[L] F') {x₀ : F} (hx₀ : 
       e.symm.toRingEquiv (RingEquiv.refl F') ?_
     refine RingHom.ext fun z => ?_
     obtain ⟨w, rfl⟩ := e.surjective z
-    simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, RingEquiv.refl_apply]
+    simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply]
     rw [show e.symm.toRingEquiv (e w) = w from e.symm_apply_apply w]
     show φ (w : F) = ((e w : L⟮φ x₀⟯) : F')
     rw [he]
@@ -127,11 +132,11 @@ open ModularCurve AlgebraicCurve CongruenceSubgroup IntermediateField
 variable (L : Type*) [Field L] [Algebra ℚ L] (M ℓ : ℕ)
 
 theorem T_mem_Gamma1 : ModularGroup.T ∈ Gamma1 M := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem T_mem_Gamma1_inf_Gamma0 : ModularGroup.T ∈ Gamma1 M ⊓ Gamma0 (M * ℓ) := by
   refine ⟨T_mem_Gamma1 M, ?_⟩
-  simp [Gamma0_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 variable [NeZero M] [NeZero ℓ]
 

@@ -1,15 +1,18 @@
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
-import Mathlib.NumberTheory.Real.Irrational
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import Theorems.Thm_QuaternionAlgebra_det_eq_nrd_of_injective
-import Theorems.Thm_CerednikDrinfeld_exists_isUnitOf_nrd_eq_one_of_mem_fuchsianGroup
-import Theorems.Thm_QuaternionAlgebra_IsOrder_finite_setOf_mem_forall_abs_apply_le
-import Theorems.Thm_CerednikDrinfeld_exists_isCompact_forall_exists_fuchsianGroup_smul_mem
-import P2M.Util
+module
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
+public import Theorems.Thm_QuaternionAlgebra_det_eq_nrd_of_injective
+public import Theorems.Thm_CerednikDrinfeld_exists_isUnitOf_nrd_eq_one_of_mem_fuchsianGroup
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_finite_setOf_mem_forall_abs_apply_le
+public import Theorems.Thm_CerednikDrinfeld_exists_isCompact_forall_exists_fuchsianGroup_smul_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_finset_forall_smul_eq_of_nrd_eq_of_not_isSquare
 
 set_option autoImplicit false
@@ -67,7 +70,7 @@ theorem not_mem_center (ha : a ≠ 0) (hb : b ≠ 0)
   have h1' : x₁ = 0 := by
     have := congrArg QuaternionAlgebra.imK hj; simp at this; linarith
   subst h1' h2 h3
-  have hν : IsSquare ((ν : ℤ) : ℚ) := ⟨r, by rw [← hα]; simp [nrd, pow_two]⟩
+  have hν : IsSquare ((ν : ℤ) : ℚ) := ⟨r, by rw [← hα]; simp [pow_two]⟩
   exact hsq (Rat.isSquare_intCast_iff.mp hν)
 
 end CMOrbit11
@@ -83,7 +86,7 @@ theorem entries_of_smul_eq (g : GL (Fin 2) ℝ) (hpos : 0 < g.val.det) (τ : Upp
   have him := congrArg Complex.im hq
   simp only [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.neg_re,
     Complex.add_im, Complex.mul_im, Complex.neg_im, Complex.zero_re, Complex.zero_im, zero_mul, sub_zero,
-    Complex.sub_re, Complex.sub_im, add_zero, neg_zero] at hre him
+    Complex.sub_re, Complex.sub_im, add_zero] at hre him
   have hy : 0 < (τ : ℂ).im := τ.im_pos
   set x := (τ : ℂ).re with hx
   set y := (τ : ℂ).im with hy'
@@ -113,8 +116,8 @@ theorem abs_entry_le (g : GL (Fin 2) ℝ) (ν X Y y₀ : ℝ) (hy₀ : 0 < y₀)
     have := abs_le.mp hX
     nlinarith [this.1, this.2, hX0]
   have hy2 : y ^ 2 ≤ Y ^ 2 := by nlinarith [hY, hypos]
-  have hcy : c ^ 2 * y ^ 2 ≤ ν := by nlinarith [h3, hdet, sq_nonneg s]
-  have hs2 : s ^ 2 ≤ 4 * ν := by nlinarith [h3, hdet, sq_nonneg (c * y)]
+  have hcy : c ^ 2 * y ^ 2 ≤ ν := by linarith [h3, hdet, sq_nonneg s]
+  have hs2 : s ^ 2 ≤ 4 * ν := by linarith [h3, hdet, sq_nonneg (c * y)]
 
   set A := ν with hA
   set B := ν / y₀ ^ 2 with hB
@@ -255,7 +258,7 @@ theorem solution
       rw [UpperHalfPlane.gl_smul_eq_self_iff_eq_fixedPt hpos hell] at h₁ h₂
       exact h₁.trans h₂.symm
     · rintro τ ⟨hτK, α, hαΛ, hn, g, hg, hgt⟩
-      simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+      simp only [Set.mem_iUnion, exists_prop]
       refine ⟨α, ⟨hαΛ, ?_⟩, hn, g, hg, hgt⟩
       obtain ⟨hXτ, hYτ, hyτ⟩ := hbox τ hτK
       have hdet := hdetα α g hn hg

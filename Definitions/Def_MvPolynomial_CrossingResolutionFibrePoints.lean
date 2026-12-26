@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option maxHeartbeats 200000
 set_option autoImplicit false
@@ -88,7 +94,7 @@ theorem U_notMem_lineVIdeal [𝔭.IsPrime] : U t ∉ lineVIdeal t 𝔭 ht := by
   simp [mem_lineVIdeal_iff, Polynomial.X_ne_zero]
 
 theorem V_notMem_lineUIdeal [𝔭.IsPrime] : V t ∉ lineUIdeal t 𝔭 ht := by
-  simp [mem_lineUIdeal_iff, Polynomial.X_ne_zero]
+  simp [mem_lineUIdeal_iff]
 
 theorem algebraMap_mem_originIdeal {w : W} (hw : w ∈ 𝔭) : algebraMap W _ w ∈ originIdeal t 𝔭 ht := by
   rw [mem_originIdeal_iff, AlgHom.commutes]; exact Ideal.Quotient.eq_zero_iff_mem.mpr hw
@@ -172,7 +178,7 @@ instance isPrime_overlapIdeal [𝔭.IsPrime] : (overlapIdeal t 𝔭 ht).IsPrime 
 omit ht in
 theorem FibrePointsAux.ker_comp_of_injective {A B C : Type*} [Ring A] [Ring B] [Ring C] (g : B →+* C) (hg : Function.Injective g)
     (f : A →+* B) : RingHom.ker (g.comp f) = RingHom.ker f := by
-  ext x; simp [RingHom.mem_ker, map_eq_zero_iff g hg]
+  ext x; simp [map_eq_zero_iff g hg]
 
 theorem comap_algebraMap_overlapIdeal :
     (overlapIdeal t 𝔭 ht).comap (algebraMap (CrossingQuotient W t) (Localization.Away (V t))) = lineUIdeal t 𝔭 ht := by
@@ -188,7 +194,7 @@ theorem comap_transitionUp_overlapIdeal :
         ((toLaurent : (W ⧸ 𝔭)[X] →+* LaurentPolynomial (W ⧸ 𝔭)).comp (lineVHom t 𝔭 ht).toRingHom) := by
     refine ringHom_ext' t (fun w => ?_) ?_ ?_
     · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, AlgHom.commutes,
-        RingHom.coe_coe, RingHom.coe_coe]
+        RingHom.coe_coe]
       rw [IsScalarTower.algebraMap_apply W (CrossingQuotient W t) (Localization.Away (V t)), overlapHom_algebraMap,
         lineULaurent_apply, AlgHom.commutes, IsScalarTower.algebraMap_apply W (W ⧸ 𝔭) (W ⧸ 𝔭)[X],
         Polynomial.algebraMap_eq, toLaurent_C, invert_C]
@@ -252,8 +258,7 @@ theorem comap_resolutionChart_lineVIdeal_zero (i : Fin e) (hi : (i : ℕ) = 0) :
   congr 1
   refine ringHom_ext' (t ^ e) (fun w => ?_) ?_ ?_
   · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, AlgHom.commutes]
-  · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, resolutionChart_U, map_mul,
-      lineVHom_U, AlgHom.commutes, hi, pow_zero, map_one, one_mul]
+  · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, resolutionChart_U, lineVHom_U, AlgHom.commutes, hi, pow_zero, map_one, one_mul]
   · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, resolutionChart_V, map_mul,
       lineVHom_V, mul_zero]
 
@@ -266,7 +271,7 @@ theorem comap_resolutionChart_lineUIdeal_last (i : Fin e) (hi : (i : ℕ) + 1 = 
   · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, resolutionChart_U, map_mul,
       lineUHom_U, mul_zero]
   · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, resolutionChart_V, map_mul,
-      lineUHom_V, AlgHom.commutes, show e - 1 - (i : ℕ) = 0 by omega, pow_zero, map_one, one_mul]
+      lineUHom_V, show e - 1 - (i : ℕ) = 0 by omega, pow_zero, map_one, one_mul]
 
 end MvPolynomial.CrossingQuotient
 
@@ -1280,7 +1285,7 @@ theorem eq_or_eq_of_origin_mem_closure_lineUGen (d k : Fin e) (hk : (k : ℕ) + 
     have : origin t e 𝔭 ht d ∈ Set.range (ι t e i).base := ⟨Q, hQ⟩
     rw [origin_mem_range_ι_iff] at this
     have := congrArg Fin.val this
-    simp only [Fin.val_mk] at hi this
+    simp only at hi this
     omega
 
 theorem eq_origin_of_mem_closure_lineGen_zero (he : 1 ≤ e) (k : Fin e) (hk : (k : ℕ) = 0) (o : Resolution t e)

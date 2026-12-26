@@ -1,53 +1,26 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Algebra.DirectSum.Module
-import Mathlib.Algebra.Group.Equiv.TypeTags
-import Mathlib.Algebra.Group.Pi.Units
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.Algebra.Module.Torsion.Pi
-import Mathlib.Algebra.Module.Torsion.Prod
-import Mathlib.Algebra.Polynomial.Module.AEval
-import Mathlib.Algebra.Ring.Aut
-import Mathlib.Data.ZMod.Basic
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Mathlib.GroupTheory.Finiteness
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.Perm.Cycle.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.Torsion
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.NumberTheory.Divisors
-import Mathlib.NumberTheory.NumberField.ClassNumber
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
-import Mathlib.NumberTheory.NumberField.Units.Basic
-import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.DedekindDomain.SInteger
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.Idempotents
-import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Ring
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Algebra.DirectSum.Module
+public import Mathlib.Algebra.Group.Pi.Units
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.Algebra.Module.Torsion.Prod
+public import Mathlib.Algebra.Polynomial.Module.AEval
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Mathlib.NumberTheory.NumberField.ClassNumber
+public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.RingTheory.DedekindDomain.SInteger
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import P2M.Util
+public import Definitions.Def_Compat_Mathlib430
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_sUnitQuot_fixedRank_eq
 
 section Fold_OrbitPlaces
@@ -1068,7 +1041,7 @@ private theorem tateQuot_mk_eq_mk {α : Type*} [AddCommGroup α] {K S : AddSubgr
   constructor
   · intro h
     have := S.neg_mem h
-    simpa [neg_add_rev, sub_eq_add_neg, add_comm] using this
+    simpa [sub_eq_add_neg, add_comm] using this
   · intro h
     have := S.neg_mem h
     simpa [neg_sub, sub_eq_neg_add] using this
@@ -2838,7 +2811,7 @@ theorem mem_unitsFixedSubgroup_iff_mem_range [FiniteDimensional K L] [IsGalois K
       rw [map_mul, ha, hb, map_one]
       exact_mod_cast x.mul_inv
     have hab1 : a * b = 1 := (algebraMap K L).injective hab
-    exact ⟨Units.mkOfMulEqOne a b hab1, Units.ext (by simpa using ha)⟩
+    exact ⟨Units.mkOfMulEqOne a b hab1, Units.ext (ha)⟩
   · rintro ⟨y, rfl⟩
     exact unitsBaseMap_mem_unitsFixedSubgroup K L y
 
@@ -2927,7 +2900,7 @@ theorem finrank_eq_zero_of_finite (G : Type*) [AddCommGroup G] [Finite G] :
   apply finrank_eq_zero_of_rank_eq_zero
   rw [rank_eq_zero_iff]
   exact fun x => ⟨Nat.card G, Nat.cast_ne_zero.mpr Nat.card_pos.ne',
-    by simp [card_nsmul_eq_zero']⟩
+    by simp⟩
 
 variable (K : Type*) [Field K] [NumberField K]
 
@@ -2966,7 +2939,7 @@ theorem finrank_unit_le (T : Set (HeightOneSpectrum (RingOfIntegers K))) [Finite
 theorem isPrincipal_asIdeal_pow_classNumber (v : HeightOneSpectrum (RingOfIntegers K)) :
     (v.asIdeal ^ classNumber K : Ideal (RingOfIntegers K)).IsPrincipal := by
   have hv : v.asIdeal ∈ (Ideal (RingOfIntegers K))⁰ :=
-    mem_nonZeroDivisors_of_ne_zero (by simpa using v.ne_bot)
+    mem_nonZeroDivisors_of_ne_zero (v.ne_bot)
   have hpow : v.asIdeal ^ classNumber K ∈ (Ideal (RingOfIntegers K))⁰ := pow_mem hv _
   have h1 : ClassGroup.mk0 (⟨v.asIdeal ^ classNumber K, hpow⟩ : (Ideal (RingOfIntegers K))⁰)
       = 1 := by
@@ -2988,7 +2961,7 @@ theorem exists_sUnitCountHom_eq_classNumber_smul_single
   have hg0 : g ≠ 0 := by
     rintro rfl
     have hpow0 : (v : HeightOneSpectrum (RingOfIntegers K)).asIdeal ^ classNumber K ≠ 0 :=
-      pow_ne_zero _ (by simpa using (v : HeightOneSpectrum (RingOfIntegers K)).ne_bot)
+      pow_ne_zero _ ((v : HeightOneSpectrum (RingOfIntegers K)).ne_bot)
     rw [hg] at hpow0
     simp at hpow0
   have hK0 : algebraMap (RingOfIntegers K) K g ≠ 0 := by
@@ -3134,7 +3107,7 @@ theorem nsmul_mem_range_derive_of_mem_ker_norm (a : A)
     n • a ∈ (HerbrandPair.ofAddAut σ n h).derive.range := by
   have hid : n • a = ∑ i ∈ range n, (a - (σ ^ i) a) + (HerbrandPair.ofAddAut σ n h).norm a := by
     rw [HerbrandPair.ofAddAut_norm_apply, ← Finset.sum_add_distrib]
-    simp [Finset.sum_const, card_range]
+    simp [Finset.sum_const]
   rw [hid, AddMonoidHom.mem_ker.mp ha, add_zero]
   refine sum_mem fun i _ => ?_
   rw [show a - (σ ^ i) a = -((σ ^ i) a - a) from (neg_sub _ _).symm]
@@ -3694,7 +3667,7 @@ theorem card_torsion_smul_mem_range (y : ↥(RationalData.fixedSubmodule _ β)) 
     have h0 : N • (⟨α x - x, hmem⟩ : ↥(AddCommGroup.torsion A)) = 0 := by
       exact card_nsmul_eq_zero'
     have hco := congrArg (fun z : ↥(AddCommGroup.torsion A) => (z : A)) h0
-    simpa using hco
+    exact hco
   have hfix : N • x ∈ RationalData.fixedSubmodule _ α := by
     rw [RationalData.mem_fixedSubmodule_iff, map_nsmul]
     have h2 : N • α x - N • x = 0 := by
@@ -3810,7 +3783,7 @@ theorem forall_fixedFieldGal_iff_pow_fixed (σ : L ≃ₐ[K] L) (e : ℕ) (x : L
     have hle : Subgroup.zpowers (σ ^ e) ≤ MulAction.stabilizer (L ≃ₐ[K] L) x :=
       Subgroup.zpowers_le.mpr (by
         show (σ ^ e) • x = x
-        simpa [AlgEquiv.smul_def] using h)
+        simpa using h)
     have hg := hle g.2
     rw [MulAction.mem_stabilizer_iff, AlgEquiv.smul_def] at hg
     exact hg

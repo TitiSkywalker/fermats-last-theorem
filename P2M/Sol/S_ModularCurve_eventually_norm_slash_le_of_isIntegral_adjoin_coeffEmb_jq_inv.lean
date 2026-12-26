@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import Theorems.Thm_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant
-import Theorems.Thm_ModularForm_levelOne_weight_four_qCoeff_one
-import Theorems.Thm_ModularForm_levelOne_weight_six_qCoeff_one
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Theorems.Thm_ModularCurve_tendsto_atImInfty_of_hasSum_qParam
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
+public import Theorems.Thm_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant
+public import Theorems.Thm_ModularForm_levelOne_weight_four_qCoeff_one
+public import Theorems.Thm_ModularForm_levelOne_weight_six_qCoeff_one
+public import Theorems.Thm_ModularCurve_tendsto_atImInfty_of_hasSum_qParam
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eventually_norm_slash_le_of_isIntegral_adjoin_coeffEmb_jq_inv
 
 p2m_open "UpperHalfPlane ModularCurve~coeffEmb_jq"
@@ -28,7 +32,7 @@ theorem Nice.mul {f g : ℍ → ℂ} (hf : Nice f) (hg : Nice g) : Nice (f * g) 
   ⟨by simpa [Function.comp_def] using hf.1.mul hg.1, hf.2.1.mul hg.2.1, hf.2.2.mul hg.2.2⟩
 
 theorem Nice.add {f g : ℍ → ℂ} (hf : Nice f) (hg : Nice g) : Nice (f + g) :=
-  ⟨by simpa [Function.comp_def] using hf.1.add hg.1, hf.2.1.add hg.2.1, hf.2.2.add hg.2.2⟩
+  ⟨by simpa using hf.1.add hg.1, hf.2.1.add hg.2.1, hf.2.2.add hg.2.2⟩
 
 theorem Nice.const (c : ℂ) : Nice (fun _ => c) :=
   ⟨fun _ => rfl, mdifferentiable_const, Filter.const_boundedAtFilter _ _⟩
@@ -85,7 +89,7 @@ theorem nice_of_modularForm {F : Type*} {Γ : Subgroup (GL (Fin 2) ℝ)} {k : �
     [ModularFormClass F Γ k] (f : F) (h1 : (1 : ℝ) ∈ Γ.strictPeriods) : Nice (f : ℍ → ℂ) := by
   haveI : Fact (IsCusp OnePoint.infty Γ) := ⟨Subgroup.isCusp_of_mem_strictPeriods one_pos h1⟩
   refine ⟨?_, ModularFormClass.holo f, ModularFormClass.bdd_at_infty f⟩
-  simpa using SlashInvariantFormClass.periodic_comp_ofComplex (h := 1) f h1
+  exact SlashInvariantFormClass.periodic_comp_ofComplex (h := 1) f h1
 
 def ofMF {F : Type*} {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} [FunLike F ℍ ℂ]
     [ModularFormClass F Γ k] (f : F) (h1 : (1 : ℝ) ∈ Γ.strictPeriods) : 𝒩 :=
@@ -257,7 +261,7 @@ theorem tendsto_nice (f : 𝒩) :
   refine ModularCurve.tendsto_atImInfty_of_hasSum_qParam 1 one_pos (f : ℍ → ℂ)
     (fun m => PowerSeries.coeff m (qExpansion 1 (f : ℍ → ℂ))) fun τ => ?_
   have := UpperHalfPlane.hasSum_qExpansion one_pos f.2.1 f.2.2.1 f.2.2.2 τ
-  simpa [smul_eq_mul] using this
+  simpa using this
 
 theorem norm_le_of_monic_relation {n : ℕ} {u : ℂ} {κ : ℕ → ℂ} {B : ℝ} (hB : 0 ≤ B)
     (hκ : ∀ i ∈ Finset.range n, ‖κ i‖ ≤ B) (h : u ^ n + ∑ i ∈ Finset.range n, κ i * u ^ i = 0) :
@@ -422,8 +426,7 @@ theorem solution (N : ℕ) {k : ℤ}
       field_simp
     rw [e1]
     have h1 : C / (C + 1) ≤ 1 := (div_le_one (by linarith)).mpr (by linarith)
-    calc ε ^ (2 * M) * (C / (C + 1)) ≤ ε ^ (2 * M) * 1 := by
-          exact mul_le_mul_of_nonneg_left h1 (by positivity)
+    calc ε ^ (2 * M) * (C / (C + 1)) ≤ ε ^ (2 * M) * 1 := mul_le_mul_of_nonneg_left h1 (by positivity)
       _ = ε ^ (2 * M) := mul_one _
 
   have t4 : Filter.Tendsto (fun τ : ℍ => ModularForm.E₄ τ) atImInfty (nhds 1) := by
@@ -477,7 +480,7 @@ theorem solution (N : ℕ) {k : ℤ}
   have hid : u ^ n * ModularForm.E₄ z ^ (3 * m) +
       ∑ i ∈ Finset.range n, (K i : ℍ → ℂ) z * (u ^ i * v ^ (n - i)) = 0 := by
     have := congrArg (ANb.ev z) hE
-    simp only [map_add, map_sum, map_mul, map_pow, map_zero, ANb.ev_apply] at this
+    simp only [map_add, map_sum, map_pow, map_zero, ANb.ev_apply] at this
     exact this
   clear_value u v
 
@@ -503,7 +506,7 @@ theorem solution (N : ℕ) {k : ℤ}
       · exact pow_eq_zero_iff' |>.mp h1 |>.1
       · exact absurd (pow_eq_zero_iff' |>.mp h1 |>.1) hE4z0
     have hg0 : g z = 0 := by
-      simp only [hu, mul_eq_zero, pow_eq_zero_iff', ne_eq] at hu0
+      simp only [hu, mul_eq_zero, pow_eq_zero_iff'] at hu0
       rcases hu0 with (⟨h1, _⟩ | ⟨h1, _⟩) | ⟨h1, _⟩
       · exact h1
       · exact absurd h1 hE4z0
@@ -584,12 +587,12 @@ theorem solution (N : ℕ) {k : ℤ}
   ·
     subst hM
     exfalso
-    simp only [mul_zero, pow_zero, zero_add, one_mul, mul_one] at hT hCη
+    simp only [mul_zero, pow_zero, zero_add, mul_one] at hT hCη
 
     have h1 : (1 / 2 : ℝ) ^ 3 < ‖a‖ ^ 3 := pow_lt_pow_left₀ ha_lo (by norm_num) three_ne_zero
     have h2 : ‖U‖ * ‖d‖ ≤ C * η₀ := mul_le_mul hUC hd.le (norm_nonneg _) hC0
     rw [← hT] at h2
-    nlinarith
+    linarith
   · have h2M : 2 * M ≠ 0 := by omega
     have hrhs : ‖U‖ * Q ^ (2 * M) * ‖d‖ * ‖a‖ ^ (4 * M) ≤ C * Q ^ (2 * M) * η₀ * (3 / 2) ^ (4 * M) := by
       refine mul_le_mul ?_ (pow_le_pow_left₀ (norm_nonneg _) ha_hi.le _) (by positivity) ?_

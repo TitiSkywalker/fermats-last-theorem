@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_qExpFunctionFieldC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_qExpFunctionFieldC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
 
 set_option autoImplicit false
@@ -51,12 +56,12 @@ theorem eq_C_of_isAlgebraic {y : LaurentSeries K} (hy : IsAlgebraic K y) :
 
   have hy1 := valuation_le_one_of_isAlgebraic hy
   have hy0 : ∀ m < (0 : ℤ), y.coeff m = 0 :=
-    (LaurentSeries.valuation_le_iff_coeff_lt_eq_zero K (D := 0) (f := y)).1 (by simpa using hy1)
+    (LaurentSeries.valuation_le_iff_coeff_lt_eq_zero K (D := 0) (f := y)).1 (hy1)
   have hcoef : ∀ n < (1 : ℤ), z.coeff n = 0 := by
     intro n hn
-    rcases lt_or_eq_of_le (Int.lt_add_one_iff.mp (by simpa using hn) : n ≤ 0) with h | h
-    · simp [hz, HahnSeries.coeff_sub, hy0 n h, HahnSeries.C_apply, HahnSeries.coeff_single_of_ne h.ne]
-    · subst h; simp [hz, HahnSeries.C_apply]
+    rcases lt_or_eq_of_le (Int.lt_add_one_iff.mp (hn) : n ≤ 0) with h | h
+    · simp [hz, hy0 n h, HahnSeries.C_apply, HahnSeries.coeff_single_of_ne h.ne]
+    · subst h; simp [hz]
   have hzval : Valued.v z ≤ WithZero.exp (-(1 : ℤ)) :=
     (LaurentSeries.valuation_le_iff_coeff_lt_eq_zero K).2 hcoef
 

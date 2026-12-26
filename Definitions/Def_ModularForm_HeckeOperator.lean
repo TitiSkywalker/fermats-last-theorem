@@ -1,4 +1,10 @@
-import Mathlib.NumberTheory.ModularForms.SlashActions
+module
+public import Mathlib.NumberTheory.ModularForms.SlashActions
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -146,7 +152,7 @@ theorem heckeT_smul (k : ℤ) (p : ℕ) (c : ℂ) (f : UpperHalfPlane → ℂ) :
     ContinuousAlgEquiv.refl_apply, smul_add]
 
 theorem heckeU_neg (k : ℤ) (p : ℕ) (f : UpperHalfPlane → ℂ) : heckeU k p (-f) = -heckeU k p f := by
-  simp [heckeU, Finset.sum_neg_distrib]
+  simp [heckeU]
 
 def coeffHeckeT (k : ℤ) (p : ℕ) (a : ℕ → ℂ) (n : ℕ) : ℂ :=
   a (n * p) + if p ∣ n then (p : ℂ) ^ (k - 1) * a (n / p) else 0

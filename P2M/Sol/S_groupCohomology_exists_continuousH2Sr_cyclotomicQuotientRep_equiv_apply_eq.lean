@@ -1,16 +1,18 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_SelmerRepModP
-import Definitions.Def_Rep_QuotientRightTranslation
-import Definitions.Def_GroupCohomology_CyclotomicQuotientH2Rep
-import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_NumberField_SelmerRepModP
+public import Definitions.Def_Rep_QuotientRightTranslation
+public import Definitions.Def_GroupCohomology_CyclotomicQuotientH2Rep
+public import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_continuousH2Sr_cyclotomicQuotientRep_equiv_apply_eq
 
 set_option autoImplicit false
@@ -22,6 +24,7 @@ set_option synthInstance.maxHeartbeats 1600000
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory Module groupCohomology ExtCitation"
 set_option maxHeartbeats 800000
 set_option Elab.async false
+set_option Elab.async true
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 open CategoryTheory groupCohomology ExtCitation
@@ -240,7 +243,7 @@ lemma ψfun_mem_cocycles₂ {w : ↥L.fixingSubgroup × ↥L.fixingSubgroup → 
         _ = τ.σ q * ((τ.lam (x * g) : ↥K.fixingSubgroup) * x') * τ.σ q' := by rw [h1]
         _ = τ.σ q * (τ.lam (x * g) : ↥K.fixingSubgroup) := by rw [hx']; group
     have h2 := congrArg (fun y => ((χK p K y : (ZMod p)ˣ) : ZMod p)) h1'
-    simp only [map_mul, Units.val_mul] at h2
+    simp only [map_mul] at h2
     exact h2
 
   rw [show x * (g * h) = x * g * h from (mul_assoc _ _ _).symm, show x * g * h * j = x * g * (h * j) from mul_assoc _ _ _,

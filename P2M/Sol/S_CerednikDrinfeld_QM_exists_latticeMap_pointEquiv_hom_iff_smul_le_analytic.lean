@@ -1,18 +1,20 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_submodule_pointEquiv_quotient_differentiableOn_appLE
-import Theorems.Thm_AlgebraicGeometry_exists_finset_forall_pointEquiv_eq_coe_mem_ball_of_differentiableOn_appLE_of_isSeparated
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_existsUnique_linearMap_forall_pointEquiv_mapPt_eq_of_differentiableOn_appLE
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_linearEquiv_apply_eq_mulVec_map_of_finrank_eq_two
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_hom_mapPt_eq_pointEquiv_symm_quotientMap_of_le_comap
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_eq_smul_of_forall_mulVec_comm
-import Theorems.Thm_AlgebraicGeometry_ext_of_forall_comp_eq_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_submodule_pointEquiv_quotient_differentiableOn_appLE
+public import Theorems.Thm_AlgebraicGeometry_exists_finset_forall_pointEquiv_eq_coe_mem_ball_of_differentiableOn_appLE_of_isSeparated
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_existsUnique_linearMap_forall_pointEquiv_mapPt_eq_of_differentiableOn_appLE
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_linearEquiv_apply_eq_mulVec_map_of_finrank_eq_two
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_hom_mapPt_eq_pointEquiv_symm_quotientMap_of_le_comap
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_eq_smul_of_forall_mulVec_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_exists_latticeMap_pointEquiv_hom_iff_smul_le_analytic
 attribute [-instance] PresheafOfModules.ExteriorPower.instModulePresheafAb TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀
 attribute [-instance] AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I
@@ -66,7 +68,7 @@ def lattMap (Pm : (Fin g → ℂ) ≃ₗ[ℂ] (Fin g → ℂ)) (Λ₀ : Submodul
 
 theorem mem_lattMap (Pm : (Fin g → ℂ) ≃ₗ[ℂ] (Fin g → ℂ)) (Λ₀ : Submodule ℤ (Fin g → ℂ)) (v : Fin g → ℂ) :
     v ∈ lattMap Pm Λ₀ ↔ Pm.symm v ∈ Λ₀ := by
-  simp only [lattMap, Submodule.mem_map]
+  simp only [lattMap]
   constructor
   · rintro ⟨w, hw, rfl⟩
     simpa using hw
@@ -84,8 +86,7 @@ theorem le_comap_lattMap_symm (Pm : (Fin g → ℂ) ≃ₗ[ℂ] (Fin g → ℂ))
     (lattMap Pm Λ₀).toAddSubgroup ≤
       Λ₀.toAddSubgroup.comap (Pm.symm : (Fin g → ℂ) →ₗ[ℂ] (Fin g → ℂ)).toAddMonoidHom := by
   intro v hv
-  simp only [AddSubgroup.mem_comap, Submodule.mem_toAddSubgroup, LinearMap.toAddMonoidHom_coe,
-    LinearEquiv.coe_coe]
+  simp only [AddSubgroup.mem_comap, Submodule.mem_toAddSubgroup, LinearEquiv.coe_coe]
   exact (mem_lattMap Pm Λ₀ v).1 hv
 
 def qIso (Pm : (Fin g → ℂ) ≃ₗ[ℂ] (Fin g → ℂ)) (Λ₀ : Submodule ℤ (Fin g → ℂ)) :
@@ -158,7 +159,7 @@ theorem clauseL1full (Λ₀ : Submodule ℤ (Fin 2 → ℂ)) (Pm : (Fin 2 → �
   rw [hb, lattMap, Submodule.map_span]
   congr 1
   ext v
-  simp only [Set.mem_image, Set.mem_range]
+  simp only [Set.mem_image]
   constructor
   · rintro ⟨w, ⟨i, rfl⟩, rfl⟩
     exact ⟨i, by simp⟩
@@ -187,10 +188,8 @@ theorem clauseAN (Λ₀ : Submodule ℤ (Fin g → ℂ))
         {v : Fin g → ℂ | ⊤ ≤ (e₀.symm (v : (Fin g → ℂ) ⧸ Λ₀.toAddSubgroup)).1 ⁻¹ᵁ U} := by
     ext v
     simp only [Set.mem_setOf_eq, Set.mem_preimage, transE_symm_mk]
-  have hcont : Continuous (Pm.symm : (Fin g → ℂ) → (Fin g → ℂ)) := by
-    simpa using Pm.symm.toContinuousLinearEquiv.continuous
-  have hdiff : Differentiable ℂ (Pm.symm : (Fin g → ℂ) → (Fin g → ℂ)) := by
-    simpa using (Pm.symm.toContinuousLinearEquiv : (Fin g → ℂ) →L[ℂ] (Fin g → ℂ)).differentiable
+  have hcont : Continuous (Pm.symm : (Fin g → ℂ) → (Fin g → ℂ)) := Pm.symm.toContinuousLinearEquiv.continuous
+  have hdiff : Differentiable ℂ (Pm.symm : (Fin g → ℂ) → (Fin g → ℂ)) := (Pm.symm.toContinuousLinearEquiv : (Fin g → ℂ) →L[ℂ] (Fin g → ℂ)).differentiable
   refine ⟨?_, F ∘ Pm.symm, ?_, ?_⟩
   · rw [hset]; exact hopen.preimage hcont
   · rw [hset]; exact hF.comp hdiff.differentiableOn (Set.mapsTo_preimage _ _)
@@ -226,8 +225,7 @@ theorem clauseCOV {G : Scheme.{0}} {f : G ⟶ Spec (CommRingCat.of ℂ)} (Λ₀ 
   obtain ⟨U, t, ε, D, F, hε, hball, hFv, hD⟩ := hCOV (Pm.symm v₀)
   set A : (Fin 2 → ℂ) ≃L[ℂ] (Fin 2 → ℂ) := Pm.symm.toContinuousLinearEquiv with hAdef
   have hA : ∀ v, A v = Pm.symm v := fun v => by simp [hAdef]
-  have hcont : Continuous (Pm.symm : (Fin 2 → ℂ) → (Fin 2 → ℂ)) := by
-    simpa using Pm.symm.toContinuousLinearEquiv.continuous
+  have hcont : Continuous (Pm.symm : (Fin 2 → ℂ) → (Fin 2 → ℂ)) := Pm.symm.toContinuousLinearEquiv.continuous
   have hpre : IsOpen ((Pm.symm : (Fin 2 → ℂ) → (Fin 2 → ℂ)) ⁻¹' Metric.ball (Pm.symm v₀) ε) :=
     Metric.isOpen_ball.preimage hcont
   obtain ⟨ε', hε', hsub⟩ := Metric.isOpen_iff.mp hpre v₀ (Metric.mem_ball_self hε)
@@ -284,7 +282,7 @@ theorem rho_laws (E : FakeEllipticCurve Λ N ℂ) (Λ₀ : Submodule ℤ (Fin 2 
   · symm
     refine hρu ⟨1, h⟩ LinearMap.id ⟨fun v hv => hv, fun P v hP => ?_⟩
     rw [mapPt_of_eq_id (E.act_over ⟨1, h⟩) (E.act_one h)]
-    simpa using hP
+    exact hP
   · symm
     refine hρu ⟨(x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]), h⟩ ((ρ x).comp (ρ y))
       ⟨fun v hv => (hρ x).1 _ ((hρ y).1 v hv), fun P v hP => ?_⟩
@@ -313,7 +311,7 @@ theorem isReduced_FEC (E : FakeEllipticCurve Λ N ℂ) : IsReduced E.A := by
   let s : ↥(Spec (CommRingCat.of ℂ)) := default
   have huniv : (E.f.base : ↥E.A → ↥(Spec (CommRingCat.of ℂ))) ⁻¹' {s} = Set.univ := by
     ext x
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_univ, iff_true]
+    simp only [Set.mem_singleton_iff, Set.mem_univ, iff_true]
     exact Subsingleton.elim _ _
   have hconn : _root_.IsConnected (Set.univ : Set ↥E.A) := huniv ▸ E.bundle.connectedFibres s
   haveI : ConnectedSpace ↥E.A := connectedSpace_iff_univ.mpr hconn
@@ -468,7 +466,7 @@ theorem clauseH2 (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ)
       rw [mem_lattMap, LinearEquiv.symm_apply_apply]; exact hw
     have h2 := hc _ h1
     rw [mem_lattMap] at h2
-    simp only [AddSubgroup.mem_comap, Submodule.mem_toAddSubgroup, LinearMap.toAddMonoidHom_coe, hTapp]
+    simp only [AddSubgroup.mem_comap, LinearMap.toAddMonoidHom_coe, hTapp]
     exact h2
   obtain ⟨φ, hφ, hhomS, hpt⟩ := K6EE' T hT
 

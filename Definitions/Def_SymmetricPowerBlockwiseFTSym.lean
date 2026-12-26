@@ -1,4 +1,10 @@
-import Definitions.Def_SymmetricPowerPowerSeriesFTSym
+module
+public import Definitions.Def_SymmetricPowerPowerSeriesFTSym
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -106,7 +112,7 @@ theorem blockIn_eq_finSigmaFinEquiv (j : Fin m) (i : Fin (rs j)) :
       rw [blockIn_last, hval]
       show ((finCongr (Fin.sum_univ_castSucc rs).symm : Fin _ ≃ Fin _)
           (finSumFinEquiv (Sum.inr i)) : ℕ) = _
-      simp only [finCongr_apply, Fin.val_cast, finSumFinEquiv_apply_right, Fin.val_natAdd]
+      simp only [Fin.val_cast, finSumFinEquiv_apply_right, Fin.val_natAdd]
       exact congrArg (· + (i : ℕ))
         (Finset.sum_congr rfl fun a _ => congrArg rs (Fin.ext rfl))
     · intro j' i

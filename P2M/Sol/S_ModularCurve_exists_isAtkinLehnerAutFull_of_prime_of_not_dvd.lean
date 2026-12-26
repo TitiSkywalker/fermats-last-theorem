@@ -1,19 +1,17 @@
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_full_eq_adjoin_full_div_prime
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_prime_of_not_mem
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_modularPolynomialFamily
-import Theorems.Thm_ModularCurve_modularFunctionFieldFull_algHom_ext
-import Theorems.Thm_ModularCurve_modularFunctionField_eq_full
-import Theorems.Thm_ModularCurve_jqN_prime_not_mem_full
-import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_full_eq_adjoin_full_div_prime
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_prime_of_not_mem
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_modularPolynomialFamily
+public import Theorems.Thm_ModularCurve_modularFunctionFieldFull_algHom_ext
+public import Theorems.Thm_ModularCurve_modularFunctionField_eq_full
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -98,7 +96,7 @@ private theorem root_eq_jqNp_of_isPrimitiveRoot (dq : ModularPolynomialData q) (
     simp
   rw [splits_prime_at_slot q ζ hζ q dvd_rfl dq 1 1, Polynomial.eval_mul, Polynomial.eval_prod] at hA'
   simp only [Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C, mul_eq_zero, Finset.prod_eq_zero_iff,
-    Finset.mem_range, sub_eq_zero] at hA'
+    sub_eq_zero] at hA'
   rcases hA' with hz | ⟨b, -, hz⟩
   · apply hιinj
     rw [hz, ι_jqNq]
@@ -512,7 +510,7 @@ private theorem root_pair_of_odd_of_isPrimitiveRoot (dq : ModularPolynomialData 
         rw [← h, hc1, map_one, Units.val_one]
       have h2 : ζ ^ b = 1 := inv_eq_one.mp h1
       have h3 := congrArg (fun u : Kˣ => (u : K)) h2
-      simpa using h3
+      exact h3
     have hb0 : b = 0 := by
       have hdvd : q ∣ b := (hζ.pow_eq_one_iff_dvd b).mp hζb
       exact Nat.eq_zero_of_dvd_of_lt hdvd hb

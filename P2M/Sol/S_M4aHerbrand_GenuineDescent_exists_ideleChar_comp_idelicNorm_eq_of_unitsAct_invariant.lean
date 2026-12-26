@@ -1,29 +1,17 @@
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_LanglandsTunnell_ArtinFrobenius
-import Definitions.Def_NumberField_IdeleBox
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
-import Theorems.Thm_M4aHerbrand_exists_fundamentalClass_ideleClassGroup
-import Theorems.Thm_M4aHerbrand_nonempty_tate_addEquiv_ideleClass
-import Theorems.Thm_Rep_natCard_tateCohomology_zero_and_neg_one_of_isCyclic
-import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_mulDistribMulAction_smul_eq_classAct
-import Theorems.Thm_M4aHerbrand_GenuineDescent_injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm
-import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
-import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
-import Theorems.Thm_M4aHerbrand_unitIdele_mem_idelicNorm_range
-import Theorems.Thm_LanglandsTunnell_P2_Artin_exists_ne_bot_forall_inertia_primeAbove_ne_bot_dvd
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
-import Mathlib.Algebra.Category.Grp.Injective
-import Mathlib.Algebra.Module.Injective
-import Mathlib.GroupTheory.Divisible
-import Mathlib.Algebra.Group.TypeTags.Hom
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Topology.Algebra.Group.OpenMapping
-import Mathlib.Topology.Baire.LocallyCompactRegular
-import Mathlib.Topology.Compactness.SigmaCompact
-import P2M.Util
+module
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_LanglandsTunnell_ArtinFrobenius
+public import Definitions.Def_NumberField_IdeleBox
+public import Definitions.Def_NumberField_AdelicLevel
+public import Theorems.Thm_M4aHerbrand_exists_fundamentalClass_ideleClassGroup
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_GenuineDescent_exists_ideleChar_comp_idelicNorm_eq_of_unitsAct_invariant
 attribute [-instance] M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulAlgEquiv JacobiSumStickelberger.instModuleZModModP WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 FrobeniusDensity.isMaximal_ratPrimeIdeal LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal
@@ -53,7 +41,7 @@ private theorem subsingleton_H1_of_res_top {k G : Type} [CommRing k] [Group G] (
   refine ⟨a, ?_⟩
   ext g
   have := congrFun ha ⟨g, Subgroup.mem_top g⟩
-  simpa [groupCohomology.d₀₁, Rep.coe_res_obj_ρ'] using this
+  simpa [Rep.coe_res_obj_ρ'] using this
 
 private theorem ker_ideleClassNorm_le_range_ideleClassDerive
     (E F : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F] [IsGalois E F]
@@ -121,13 +109,13 @@ private theorem exists_monoidHom_extension {G : Type*} [CommGroup G] (H : Subgro
     intro a b hab
     have h1 : (H.subtype a.toMul : G) = H.subtype b.toMul := by
       have := congrArg Additive.toMul hab
-      simpa using this
-    exact Additive.toMul.injective (Subtype.ext (by simpa using h1))
+      exact this
+    exact Additive.toMul.injective (Subtype.ext (h1))
   obtain ⟨g', hg'⟩ :=
     hB.extension_property_addMonoidHom (MonoidHom.toAdditive H.subtype) hinj (MonoidHom.toAdditive f)
   refine ⟨MonoidHom.toAdditive.symm g', fun h => ?_⟩
   have := congrArg (fun φ : Additive H →+ Additive ℂˣ => φ (Additive.ofMul h)) hg'
-  simp only [AddMonoidHom.coe_comp, Function.comp_apply, MonoidHom.toAdditive_apply_apply, toMul_ofMul,
+  simp only [Function.comp_apply, MonoidHom.toAdditive_apply_apply, toMul_ofMul,
     Subgroup.coe_subtype] at this
   simp only [MonoidHom.toAdditive_symm_apply_apply]
   exact congrArg Additive.toMul this
@@ -145,7 +133,7 @@ private theorem isOpen_range_idelicNorm (B : AdeleBaseChange (𝓞 K) K (𝓞 L)
     LanglandsTunnell.P2.Artin.exists_ne_bot_forall_inertia_primeAbove_ne_bot_dvd K L
   have hfin : {v : HeightOneSpectrum (𝓞 K) |
       (LanglandsTunnell.P2.Artin.primeAbove K L v).inertia (L ≃ₐ[K] L) ≠ ⊥}.Finite :=
-    (Ideal.finite_factors (I := 𝔯) (by simpa using h𝔯)).subset fun v hv => hbad v hv
+    (Ideal.finite_factors (I := 𝔯) (h𝔯)).subset fun v hv => hbad v hv
   let N : HeightOneSpectrum (𝓞 K) → ℕ := fun v => 1 + ∑ p ∈ (Module.finrank K L).primeFactors,
     ((Module.finrank K L).factorization p + 1) * Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) v.asIdeal
   have hfc : ∀ v : HeightOneSpectrum (𝓞 K), Continuous fun u : (AdeleRing (𝓞 K) K)ˣ =>
@@ -165,7 +153,7 @@ private theorem isOpen_range_idelicNorm (B : AdeleBaseChange (𝓞 K) K (𝓞 L)
       ((Units.continuous_val (M := AdeleRing (𝓞 K) K)).comp continuous_inv))
     convert h1.inter h2 using 1
     ext u
-    simp only [U1, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage, Set.mem_empty_iff_false,
+    simp only [U1, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_empty_iff_false,
       not_false_eq_true, true_implies]
     exact ⟨fun h => ⟨fun v => (h v).1, fun v => (h v).2⟩, fun h v => ⟨h.1 v, h.2 v⟩⟩
 
@@ -217,12 +205,12 @@ private theorem isOpen_range_idelicNorm (B : AdeleBaseChange (𝓞 K) K (𝓞 L)
     refine M4aHerbrand.unitIdele_mem_idelicNorm_range K L B u (fun v => ?_) (fun v hv => ?_) ?_
     · have hiff := IsDedekindDomain.FiniteAdeleRing.integer_and_inv_integer_iff_valuation_eq_one v
         (Units.map (RingHom.snd (InfiniteAdeleRing K) (FiniteAdeleRing (𝓞 K) K)).toMonoidHom u)
-      simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, RingHom.coe_snd] at hiff
+      simp only [Units.coe_map, MonoidHom.coe_coe, RingHom.coe_snd] at hiff
       exact hiff.mp (hu1 v)
-    · simp only [U2, Set.mem_iInter, Set.mem_setOf_eq] at hu2
+    · simp only [U2, Set.mem_iInter] at hu2
       exact hu2 v (hfin.mem_toFinset.mpr hv)
     · intro w hw hwr
-      simp only [U3, Set.mem_iInter, Set.mem_setOf_eq] at hu3
+      simp only [U3, Set.mem_iInter] at hu3
       exact hu3 w hw hwr
   exact Subgroup.isOpen_of_mem_nhds _ (Filter.mem_of_superset (((hU1.inter hU2).inter hU3).mem_nhds h1) hsub)
 

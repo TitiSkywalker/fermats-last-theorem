@@ -1,19 +1,16 @@
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Normed.Group.InfiniteSum
-import Mathlib.Algebra.Polynomial.Coeff
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.NumberTheory.RamificationInertia.Basic
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_rsEulerPoly_induced_eq_finprod_twist_formalBaseChange
-import Theorems.Thm_AutomorphicForm_satakePow_add_pow
-import Mathlib.NumberTheory.RamificationInertia.Inertia
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_HonestLDatum
+public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Mathlib.NumberTheory.RamificationInertia.Basic
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_rsEulerPoly_induced_eq_finprod_twist_formalBaseChange
+public import Theorems.Thm_AutomorphicForm_satakePow_add_pow
+public import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_converges_rsDatum_of_summable_of_forall_exists_norm_lt_sqrt
 
 set_option autoImplicit false
@@ -212,7 +209,7 @@ private theorem norm_coeff_rsEulerPoly_succ_le (a b e₁ e₂ e₃ : ℂ) {E : �
     have m1 := monomial_le hA hE (i := 1) (j := 1) (m := 1) le_rfl (by norm_num)
     have : ‖a‖ * ‖e₁‖ ≤ ‖a‖ ^ 1 * E ^ 1 := by
       simp only [pow_one]; exact mul_le_mul_of_nonneg_left h₁ hA
-    nlinarith [hP 1]
+    linarith [hP 1]
   ·
     show ‖(rsEulerPoly a b e₁ e₂ e₃).coeff 2‖ ≤ 8 * (E + 1) ^ 3 * (1 + ‖a‖) ^ 2
     rw [c₂]
@@ -225,7 +222,7 @@ private theorem norm_coeff_rsEulerPoly_succ_le (a b e₁ e₂ e₃ : ℂ) {E : �
     have m2 := monomial_le hA hE (i := 0) (j := 2) (m := 2) (by norm_num) (by norm_num)
     have m3 := monomial_le hA hE (i := 0) (j := 1) (m := 2) (by norm_num) (by norm_num)
     simp only [pow_zero, one_mul, pow_one] at m2 m3
-    nlinarith [hP 2]
+    linarith [hP 2]
   ·
     show ‖(rsEulerPoly a b e₁ e₂ e₃).coeff 3‖ ≤ 8 * (E + 1) ^ 3 * (1 + ‖a‖) ^ 3
     rw [c₃]
@@ -241,7 +238,7 @@ private theorem norm_coeff_rsEulerPoly_succ_le (a b e₁ e₂ e₃ : ℂ) {E : �
     have m1 := monomial_le hA hE (i := 3) (j := 1) (m := 3) le_rfl (by norm_num)
     have m2 := monomial_le hA hE (i := 1) (j := 2) (m := 3) (by norm_num) (by norm_num)
     have m3 := monomial_le hA hE (i := 1) (j := 1) (m := 3) (by norm_num) (by norm_num)
-    nlinarith [hP 3]
+    linarith [hP 3]
   ·
     show ‖(rsEulerPoly a b e₁ e₂ e₃).coeff 4‖ ≤ 8 * (E + 1) ^ 3 * (1 + ‖a‖) ^ 4
     rw [c₄]
@@ -255,7 +252,7 @@ private theorem norm_coeff_rsEulerPoly_succ_le (a b e₁ e₂ e₃ : ℂ) {E : �
     have m1 := monomial_le hA hE (i := 2) (j := 2) (m := 4) (by norm_num) (by norm_num)
     have m2 := monomial_le hA hE (i := 0) (j := 2) (m := 4) (by norm_num) (by norm_num)
     simp only [pow_zero, one_mul] at m2
-    nlinarith [hP 4]
+    linarith [hP 4]
   ·
     show ‖(rsEulerPoly a b e₁ e₂ e₃).coeff 5‖ ≤ 8 * (E + 1) ^ 3 * (1 + ‖a‖) ^ 5
     rw [c₅, norm_neg]
@@ -263,14 +260,14 @@ private theorem norm_coeff_rsEulerPoly_succ_le (a b e₁ e₂ e₃ : ℂ) {E : �
     have t : ‖a‖ * ‖e₂‖ * ‖e₃‖ ≤ ‖a‖ ^ 1 * E ^ 2 := by
       rw [pow_one, mul_assoc]; exact mul_le_mul_of_nonneg_left h₂₃ hA
     have m1 := monomial_le hA hE (i := 1) (j := 2) (m := 5) (by norm_num) (by norm_num)
-    nlinarith [hP 5]
+    linarith [hP 5]
   ·
     show ‖(rsEulerPoly a b e₁ e₂ e₃).coeff 6‖ ≤ 8 * (E + 1) ^ 3 * (1 + ‖a‖) ^ 6
     rw [c₆]
     simp only [norm_mul, norm_pow, hb, one_pow, one_mul]
     have m1 := monomial_le hA hE (i := 0) (j := 2) (m := 6) (by norm_num) (by norm_num)
     simp only [pow_zero, one_mul] at m1
-    nlinarith [hP 6]
+    linarith [hP 6]
 
 end Piece_3
 
@@ -375,7 +372,7 @@ private theorem norm_coeff_prod_inducedFactor_le (c : HeightOneSpectrum (𝓞 K)
   classical
   induction T using Finset.induction_on generalizing k with
   | empty =>
-    simp only [Finset.prod_empty, Finset.card_empty, pow_zero, Polynomial.coeff_one]
+    simp only [Finset.prod_empty, pow_zero, Polynomial.coeff_one]
     split_ifs <;> simp
   | @insert 𝔓 T h𝔓 ih =>
     rw [Finset.prod_insert h𝔓, Finset.card_insert_of_notMem h𝔓, mul_comm]
@@ -620,7 +617,7 @@ private theorem eval_rsEulerPoly_ne_zero (hdeg : Module.finrank ℚ K = 3) (Pi :
       intro h0
       apply hq
       rw [← hγδ, ← hγδ', satakePow_add_pow γ δ] at h0
-      simp only [div_eq_mul_inv, inv_pow, mul_pow, mul_inv] at h0 hdual ⊢
+      simp only [div_eq_mul_inv, inv_pow, mul_inv] at h0 hdual ⊢
       linear_combination h0 - hdual
     · rw [if_neg hun, eval_C]
       exact one_ne_zero

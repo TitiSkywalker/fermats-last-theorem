@@ -1,14 +1,14 @@
-import Theorems.Thm_AutomorphicForm_exists_forall_le_integrableOn_setIntegral_mul_lambdaT_adelicKernel_of_isTruncationDatum
-import Theorems.Thm_AutomorphicForm_integrableOn_setIntegral_mul_centralElliptic_adelicKernel_of_isFundamentalDomain_slab
-import Theorems.Thm_AutomorphicForm_integrableOn_and_setIntegral_mul_lambdaT_adelicKernel_centralScalar_mul_eq_lambdaT_finsum
-import Theorems.Thm_AutomorphicForm_adelicKernel_eq_four_parts_of_localFiniteness
-import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
-import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_forall_le_integrableOn_setIntegral_mul_lambdaT_adelicKernel_of_isTruncationDatum
+public import Theorems.Thm_AutomorphicForm_integrableOn_setIntegral_mul_centralElliptic_adelicKernel_of_isFundamentalDomain_slab
+public import Theorems.Thm_AutomorphicForm_integrableOn_and_setIntegral_mul_lambdaT_adelicKernel_centralScalar_mul_eq_lambdaT_finsum
+public import Theorems.Thm_AutomorphicForm_adelicKernel_eq_four_parts_of_localFiniteness
+public import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_le_setIntegral_lambdaT_adelicKernel_sub_centralElliptic_eq_setIntegral_parabolic
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply AutomorphicForm.mem_inducedSectionSubmodule_iff
@@ -110,7 +110,7 @@ theorem bijOn_conj_ellipticCell (γ : GL (Fin 2) K) :
     simpa [mul_assoc] using this
   · refine ⟨γ * δ * γ⁻¹, ?_, by simp [mul_assoc]⟩
     have := (conj_mem_ellipticCell_iff γ⁻¹ δ).mpr hδ
-    simpa using this
+    exact this
 
 theorem conj_eq_of_mem_centralCell (γ : GL (Fin 2) K) {δ : GL (Fin 2) K} (hδ : δ ∈ centralCell K) :
     γ⁻¹ * δ * γ = δ := by
@@ -365,7 +365,7 @@ theorem main
       (NumberField.AdelicHeight.adelicHeight K) (Real.exp R) f hfc x]
     ring
   have hp_eq : ∀ x : AdelicGL2 (𝓞 K) K, p x = a x - ce x := fun x => by
-    simp only [hp, ha, hce]
+    simp only [ha, hce]
     rw [← integral_sub (hIa x) (hIc x)]
     exact integral_congr_ae (Filter.Eventually.of_forall fun z => hpt x z)
 

@@ -1,10 +1,15 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_ReductionFunctor
-import Theorems.Thm_CuspForm_IsNewform_hasNewvectorConductor_adelicSpan_factorization_of_isAdelicLiftOf
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_ReductionFunctor
+public import Theorems.Thm_CuspForm_IsNewform_hasNewvectorConductor_adelicSpan_factorization_of_isAdelicLiftOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_not_isCuspidalOfType_subrepresentation_gl2ReductionRep_of_dvd
 attribute [-instance] LocalNewvector.PSCarrier.instModuleComplex LocalNewvector.PSCarrier.instAddCommGroup LocalNewvector.PSCarrier.instSMulCommClassGeneralLinearGroupFinOfNatNatPadicComplex LocalNewvector.PSCarrier.instDistribMulActionGeneralLinearGroupFinOfNatNatPadic FLT.SpectralSide.instCompactSpaceMatrix
 attribute [-simp] ModularForm.coe_heckeTLin_apply CuspForm.coe_heckeULin_apply CuspForm.coe_heckeTLin_apply ModularForm.coe_heckeULin_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL LocalNewvector.coe_borelElem LocalNewvector.halfModulus_one LocalNewvector.borelElem_one LocalNewvector.PSCarrier.toFn_csmul LocalNewvector.PSCarrier.toFn_smul LocalNewvector.coe_borelElem_inv
@@ -53,7 +58,7 @@ private theorem diagElem_mul_unipotent (a : (ZMod q)ˣ) (t : ZMod q) :
   apply Matrix.GeneralLinearGroup.ext
   intro i j
   simp only [Matrix.GeneralLinearGroup.coe_mul, CuspidalType.diagElem_val, CuspidalType.unipotent_val]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem exists_eq_diagElem (r : CuspidalType.GL2 q)
     (h01 : (r : Matrix (Fin 2) (Fin 2) (ZMod q)) 0 1 = 0) (h10 : (r : Matrix (Fin 2) (Fin 2) (ZMod q)) 1 0 = 0)
@@ -67,10 +72,10 @@ private theorem exists_eq_diagElem (r : CuspidalType.GL2 q)
   intro i j
   simp only [CuspidalType.diagElem_val]
   fin_cases i <;> fin_cases j
-  · simp [IsUnit.unit_spec]
-  · simpa using h01
-  · simpa using h10
-  · simpa using h11
+  · simp
+  · exact h01
+  · exact h10
+  · exact h11
 
 variable {X : Type*} [AddCommGroup X] [Module ℂ X] (ρ : Representation ℂ (CuspidalType.GL2 q) X)
 
@@ -335,11 +340,11 @@ private theorem conj_padicK1_two {k : GL (Fin 2) ℚ_[q]} (hk : k ∈ LocalNewve
     ring
   refine ⟨hk0, ?_, ?_, ?_⟩
   · rw [LocalNewvector.gl2ReductionHom_apply_of_coe_eq q ⟨_, hk0⟩ 0 1 (A 0 1) (hentry 0 1), hA]
-    simp [map_mul, map_natCast]
+    simp [map_natCast]
   · rw [LocalNewvector.gl2ReductionHom_apply_of_coe_eq q ⟨_, hk0⟩ 1 0 (A 1 0) (hentry 1 0), hA]
-    simp [map_mul, map_natCast]
+    simp [map_mul]
   · rw [LocalNewvector.gl2ReductionHom_apply_of_coe_eq q ⟨_, hk0⟩ 1 1 (A 1 1) (hentry 1 1), hA]
-    simp [hy11, map_add, map_mul, map_pow, map_natCast]
+    simp [hy11, map_add, map_mul, map_pow]
 
 end Padic
 

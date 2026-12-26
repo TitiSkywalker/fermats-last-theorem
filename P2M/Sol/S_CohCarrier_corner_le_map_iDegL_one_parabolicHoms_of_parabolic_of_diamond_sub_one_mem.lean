@@ -1,12 +1,17 @@
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.GroupTheory.Index
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_ModularCurve_PeriodMap
-import Theorems.Thm_CohCarrier_mem_map_iDegL_one_parabolicHoms_iff
-import P2M.Util
+module
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.GroupTheory.Index
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Theorems.Thm_CohCarrier_mem_map_iDegL_one_parabolicHoms_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_corner_le_map_iDegL_one_parabolicHoms_of_parabolic_of_diamond_sub_one_mem
 
 set_option autoImplicit false

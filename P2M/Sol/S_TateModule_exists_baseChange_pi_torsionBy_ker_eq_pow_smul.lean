@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_TateModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_TateModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateModule_exists_baseChange_pi_torsionBy_ker_eq_pow_smul
 
 set_option autoImplicit false
@@ -88,7 +94,7 @@ theorem solution
           rw [← hlam]
           have := congrArg (fun x : Fin b → ↥(Submodule.torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) =>
             ((x i : ↥(Submodule.torsionBy ℤ M ((p ^ n : ℕ) : ℤ))) : M)) hz
-          simpa using this
+          exact this
         exact (mem_maximalIdeal_pow_smul_top_iff n _).mp ((TateModule.proj_eq_zero_iff n _).mp hi)
       choose y hy using hcoord
       refine ⟨κ.symm (fun i => y i), ?_⟩

@@ -1,15 +1,17 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_mul_mem_eq_sum_smul_of_adjoin_sup_eq_top_of_fractionRing
 
 set_option autoImplicit false
@@ -89,11 +91,11 @@ theorem solution
     obtain ⟨c, rfl⟩ := hE₁mem e he
     obtain ⟨g₁, h₁, hg₁O, hh₁O, hh₁0, hgh⟩ := hO ⟨g, hg⟩
     refine ⟨(h₁ : ↥(fieldBar q M')), (h𝒩₀ _).mpr ⟨h₁.2, by simpa using hh₁O⟩,
-      fun h0 => hh₁0 (Subtype.ext (by simpa using h0)), ?_⟩
+      fun h0 => hh₁0 (Subtype.ext (h0)), ?_⟩
     have hval : g * (h₁ : ↥(fieldBar q M')) = (g₁ : ↥(fieldBar q M')) := by
-      have := congrArg Subtype.val hgh; simpa using this
+      have := congrArg Subtype.val hgh; exact this
     rw [mul_assoc, hval, ← Algebra.smul_def]
-    exact Submodule.smul_mem _ c (Submodule.subset_span ((h𝒩₀ _).mpr ⟨g₁.2, by simpa using hg₁O⟩))
+    exact Submodule.smul_mem _ c (Submodule.subset_span ((h𝒩₀ _).mpr ⟨g₁.2, hg₁O⟩))
 
   have hfmem : f ∈ (E₁.toSubalgebra ⊔ F₀.toSubalgebra) := by
     rw [← IntermediateField.sup_toSubalgebra_of_isAlgebraic E₁ F₀ (Or.inl hE₁alg), hE₁, hK1]

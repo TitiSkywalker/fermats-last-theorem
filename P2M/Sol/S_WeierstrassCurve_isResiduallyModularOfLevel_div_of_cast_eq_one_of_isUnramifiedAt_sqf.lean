@@ -1,59 +1,45 @@
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_MazurPrincipleCore
-import Definitions.Def_ModularCurve_ToricDichotomyData
-import Definitions.Def_ModularCurve_HeckeInputsAll
-import Definitions.Def_ModularCurve_EigenformIdeal
-import Definitions.Def_ModularCurve_SupportTransfer
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_FreyPackage_MazurAttachmentApparatus
-import Theorems.Thm_ModularCurve_isResiduallyModularOfLevel_div_of_mazurFamilies
-import Theorems.Thm_ModularCurve_heckeInputsAll
-import Theorems.Thm_ModularCurve_mTorsionGaloisRep_jZero_galoisFactorsThroughFiniteLevel
-import Theorems.Thm_ModularCurve_heckeTorsion_jZero_finite_of_natCast_mem
-import Theorems.Thm_ModularCurve_exists_isEigenformIdeal_of_isResiduallyModularOfLevel
-import Theorems.Thm_ModularCurve_not_isEventuallyEisenstein_of_repClauses
-import Theorems.Thm_ModularCurve_supportTransfer_jZero
-import Theorems.Thm_ModularCurve_exists_toricDichotomyData_jZero
-import Theorems.Thm_ModularCurve_eigenformSupportAt_jZero
-import Theorems.Thm_ModularCurve_specializationExists_JZero
-import Theorems.Thm_WeierstrassCurve_isResiduallyModularOfLevel_of_exitIdeal_ne_top
-import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isUnramifiedAt_iff
-import Theorems.Thm_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel_of_isIntegralModelOf
-import Theorems.Thm_WeierstrassCurve_det_galoisRepModuleEnd_frobenius_eq
-import Theorems.Thm_ModularCurve_exists_torsionEmbedding_of_congruences
-import Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
-import Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
-import Theorems.Thm_ModularCurve_FrobeniusQuadratic_of_specializationExists
-import Theorems.Thm_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_finrank_torsionBy_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isIrreducible_iff
-import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isOdd
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isIrreducible_of_isOdd
-import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
-import Theorems.Thm_WeierstrassCurve_apply_eq_pow_det_galoisRep_of_pow_eq_one
-import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_rootOfUnity_eq_pow
-import Definitions.Def_FreyPackage_LevelRaising
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Theorems.Thm_WeierstrassCurve_exists_hasLowerLevelTorsion_jZero_of_twoNewEigenformCongruence_sqf_five
-import Theorems.Thm_WeierstrassCurve_exists_prime_isGoodPrimeFor_dvd_apOfModel_dvd_add_one
-import Theorems.Thm_CuspForm_isNewAt_or_goodEigensystemOccursAt
-import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_ringHom_heckeAlgebra_integralClosure
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_ringHom_heckeAlgebra
-import Theorems.Thm_CuspForm_hasIntegralStructure_two
-import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isUnramifiedAt_of_isGoodPrimeFor
-import Theorems.Thm_WeierstrassCurve_exists_newAt_congruentEigenform_of_levelRaisingCongruence
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ModularCurve_MazurPrincipleCore
+public import Definitions.Def_ModularCurve_ToricDichotomyData
+public import Definitions.Def_ModularCurve_HeckeInputsAll
+public import Definitions.Def_ModularCurve_EigenformIdeal
+public import Definitions.Def_ModularCurve_SupportTransfer
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_ResidualEquiv
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_FreyPackage_MazurAttachmentApparatus
+public import Theorems.Thm_ModularCurve_isResiduallyModularOfLevel_div_of_mazurFamilies
+public import Theorems.Thm_ModularCurve_mTorsionGaloisRep_jZero_galoisFactorsThroughFiniteLevel
+public import Theorems.Thm_ModularCurve_heckeTorsion_jZero_finite_of_natCast_mem
+public import Theorems.Thm_ModularCurve_exists_isEigenformIdeal_of_isResiduallyModularOfLevel
+public import Theorems.Thm_ModularCurve_not_isEventuallyEisenstein_of_repClauses
+public import Theorems.Thm_ModularCurve_supportTransfer_jZero
+public import Theorems.Thm_ModularCurve_exists_toricDichotomyData_jZero
+public import Theorems.Thm_ModularCurve_eigenformSupportAt_jZero
+public import Theorems.Thm_ModularCurve_specializationExists_JZero
+public import Theorems.Thm_WeierstrassCurve_isResiduallyModularOfLevel_of_exitIdeal_ne_top
+public import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isUnramifiedAt_iff
+public import Theorems.Thm_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel_of_isIntegralModelOf
+public import Theorems.Thm_WeierstrassCurve_det_galoisRepModuleEnd_frobenius_eq
+public import Theorems.Thm_ModularCurve_exists_torsionEmbedding_of_congruences
+public import Theorems.Thm_ModularCurve_FrobeniusQuadratic_of_specializationExists
+public import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isIrreducible_iff
+public import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
+public import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_rootOfUnity_eq_pow
+public import Definitions.Def_CuspForm_Newforms
+public import Theorems.Thm_WeierstrassCurve_exists_hasLowerLevelTorsion_jZero_of_twoNewEigenformCongruence_sqf_five
+public import Theorems.Thm_WeierstrassCurve_exists_prime_isGoodPrimeFor_dvd_apOfModel_dvd_add_one
+public import Theorems.Thm_CuspForm_isNewAt_or_goodEigensystemOccursAt
+public import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isUnramifiedAt_of_isGoodPrimeFor
+public import Theorems.Thm_WeierstrassCurve_exists_newAt_congruentEigenform_of_levelRaisingCongruence
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_isResiduallyModularOfLevel_div_of_cast_eq_one_of_isUnramifiedAt_sqf
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instIsDomainTensorProduct HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-instance] ModularCurve.B3.instIsElliptic_goodModel AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsScalarTowerJAdjoin FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow GaloisRepAdic.instAddCommGroup
@@ -471,7 +457,7 @@ private theorem galois_pack (P : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClos
   have h1 : AlgEquiv.restrictNormalHom (F := ℚ) (K₁ := AlgebraicClosure ℚ) Fc σ = 1 := hσ
   have h2 := AlgEquiv.restrictNormal_commutes σ Fc ⟨x, hxF⟩
   rw [show AlgEquiv.restrictNormal σ Fc = 1 from h1, AlgEquiv.one_apply] at h2
-  simpa using h2.symm
+  exact h2.symm
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 1600000 in
@@ -589,7 +575,7 @@ private theorem heis_of_clauses (W : WeierstrassCurve ℤ) (p q N : ℕ) [Fact p
     · intro hdvd
       refine h2 (Nat.mem_primeFactors.mpr ⟨hℓ, ?_, hΔna⟩)
       have h3 := Int.natAbs_dvd_natAbs.mpr hdvd
-      simpa using h3
+      exact h3
     · intro hdvd
       exact h1 (Nat.mem_primeFactors.mpr ⟨hℓ, hdvd.mul_right p, hNqp0⟩)
     · intro hEq
@@ -606,7 +592,7 @@ private theorem heis_of_clauses (W : WeierstrassCurve ℤ) (p q N : ℕ) [Fact p
       (W.map (Int.castRingHom ℚ)) hWint hp hℓ hgood hℓp A hA σ hσ
     have htrmap : ∀ M : Matrix (Fin 2) (Fin 2) (ZMod p), (M.map ⇑c).trace = c M.trace := by
       intro M
-      simp [Matrix.trace, Matrix.diag]
+      simp [Matrix.trace]
     have hchain : (ρmat σ).trace =
         c (WeierstrassCurve.Affine.Point.galoisTrace (K := AlgebraicClosure ℚ) ℚ (W.map (Int.castRingHom ℚ)) p σ) := by
       rw [hρmat_apply, htrmap]
@@ -632,7 +618,7 @@ private theorem heis_of_clauses (W : WeierstrassCurve ℤ) (p q N : ℕ) [Fact p
       (W.map (Int.castRingHom ℚ)) hp hℓ hℓp A hA σ hσ
     have hdetmap : ∀ M : Matrix (Fin 2) (Fin 2) (ZMod p), (M.map ⇑c).det = c M.det := by
       intro M
-      simp [Matrix.det_fin_two, map_sub, map_mul]
+      simp [Matrix.det_fin_two, map_sub]
     have hchain : (ρmat σ).det = c (LinearMap.det (ρb.ρ σ)) := by
       rw [hρmat_apply, hdetmap]
       exact congrArg c (by
@@ -683,7 +669,7 @@ private theorem fix_uniform (N q p : ℕ) [NeZero N] [NeZero q] [Fact p.Prime]
       intro x hx
       have h2 := congrArg (fun e : Module.End (HeckeAlg ⧸ 𝔪) (heckeTorsion (JZero (N * q)) 𝔪) =>
         ((e ⟨x, hx⟩ : heckeTorsion (JZero (N * q)) 𝔪) : JZero (N * q))) h1
-      simpa using h2)
+      exact h2)
   exact ⟨F, f1, f2, f3, f4, f5, fun σ hσ => (mem_fixingSubgroup_iff _).mpr (hF σ hσ)⟩
 
 private theorem cne_of_support (N q p : ℕ) [NeZero N] [NeZero q] (hp : p.Prime)
@@ -1024,7 +1010,7 @@ private theorem roadA (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (W : WeierstrassC
         intro ℓ hℓ hgood hnd hℓp
         have hc := hcongφ ℓ hℓ hgood (by rw [show N * q * q' = N * q' * q by ring]; exact hnd) hℓp
         rw [mem_eigenIdeal_iff, map_sub, aeval_heckeGen, MvPolynomial.aeval_C, sub_eq_zero]
-        simpa using hc
+        exact hc
       have hS' : ∀ ℓ ∈ S, (ℓ : ℕ) ∣ N * q' * q := by
         intro ℓ hℓ
         rw [show N * q' * q = N * q * q' by ring]
@@ -1068,7 +1054,7 @@ private theorem roadA (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (W : WeierstrassC
         intro ℓ hℓ hgood hnd hℓp
         have hc := hcongφ₀ ℓ hℓ hgood (by rw [show N * q * q' = N * q' * q by ring]; exact hnd) hℓp
         rw [mem_eigenIdeal_iff, map_sub, aeval_heckeGen, MvPolynomial.aeval_C, sub_eq_zero]
-        simpa using hc
+        exact hc
       have hST := ModularCurve.supportTransfer_jZero (N * q') q p hq hp hqNq' W
         (eigenIdeal (fun ℓ : Nat.Primes => φ₀ ⟨ModularFormClass.qCoeff g₀ ℓ, h𝒪₀ ℓ⟩))
         hmax₁ hp₁ h𝔪good₁ (ModularCurve.heckeInputsAll (N * q')) (heckeOperatorsCommuteBar (N * q')) ∅

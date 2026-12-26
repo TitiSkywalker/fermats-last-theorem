@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_under_under_ringOfIntegers
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_adicCompletionSemialgHom_comp_of_tower
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_under_under_ringOfIntegers
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_adicCompletionSemialgHom_comp_of_tower
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_Bridge_genuineBeta_comp_of_tower
 
 set_option autoImplicit false

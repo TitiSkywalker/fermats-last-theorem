@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelEffCartierDiv_exists_comap_eq_of_supportedIn
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem solution
   set j := pullback.map (U.ι ≫ c) g c g U.ι (𝟙 T) (𝟙 S) (by simp) (by simp) with hj
   have hrange : Set.range ⇑j = (pullback.fst c g) ⁻¹' (U : Set 𝒳) := by
     rw [hj, Scheme.Pullback.range_map]
-    simp [Scheme.Opens.range_ι]
+    simp
   have hjsnd : j ≫ pullback.snd c g = pullback.snd (U.ι ≫ c) g := by
     rw [hj, pullback.lift_snd, Category.comp_id]
 

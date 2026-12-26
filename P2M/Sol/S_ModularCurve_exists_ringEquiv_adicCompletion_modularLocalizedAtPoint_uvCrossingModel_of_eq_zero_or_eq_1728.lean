@@ -1,36 +1,30 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_sub_mul_sub_mem_span_natCast_of_jqModC_mem_of_jqNModC_mem
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_LambdaNodeDescent
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_JWidth
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AdicCompletionRingFunctoriality
-import Theorems.Thm_ModularCurve_NodeLocalized_exists_surjective_mvPowerSeries_adicCompletion_modularLocalizedAtPoint
-import Theorems.Thm_ModularCurve_NodeLocalized_isNoetherianRing_isLocalRing_modularLocalizedAtPoint_coeffSubring
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_isNoetherianRing_isLocalRing_lambdaLocalizedAtPoint_coeffSubring
-import Theorems.Thm_pow_sq_eq_self_of_level_two_value_of_eq_zero_or_eq_1728
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_anharmonic_mulSemiringAction_lambdaFieldOver
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_sub_smul_mem_sq_sup_of_stabilizer_of_eq_zero_or_eq_1728
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_ringHom_uvCrossingModel_pow_jWidth_range_eq_fixedPoints_adicCompletion
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_subring_adicCompletion_ringEquiv_eqLocus_of_stabilizer_of_eq_zero_or_eq_1728
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_qExpand_two_jq_sub_eq_unit_mul_pow_jWidth_of_eq_zero_or_eq_1728
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_units_uvCrossingModel_apply_eq_qExpand_two_jq_sub_of_range_eq_fixedPoints
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_span_pair_eq_of_uvCrossingModel_apply_eq_qExpand_two_jq_sub_of_kroneckerCongruence
-import Theorems.Thm_IsLocalRing_surjective_algebraMap_of_ringEquiv_adicCompletion_of_maximalIdeal_le_map_sup_sq
-import Theorems.Thm_ModularCurve_UVCrossingModel_maximalIdeal_eq_map_maximalIdeal_sup_span_pair
-import Theorems.Thm_ModularCurve_UVCrossingModel_isLocalRing_of_not_isUnit
-import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
-import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
-import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import Theorems.Thm_ModularCurve_mem_ssJSet_algebraMap_of_pow_eq_of_ne_two
-import Theorems.Thm_ModularCurve_zero_mem_ssJSet_iff
-import Theorems.Thm_ModularCurve_transcendental_lambdaModC
-import Theorems.Thm_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_sub_mul_sub_mem_span_natCast_of_jqModC_mem_of_jqNModC_mem
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Definitions.Def_ModularCurve_LambdaNodeDescent
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_JWidth
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AdicCompletionRingFunctoriality
+public import Theorems.Thm_ModularCurve_NodeLocalized_exists_surjective_mvPowerSeries_adicCompletion_modularLocalizedAtPoint
+public import Theorems.Thm_ModularCurve_LambdaNodeLocalized_isNoetherianRing_isLocalRing_lambdaLocalizedAtPoint_coeffSubring
+public import Theorems.Thm_pow_sq_eq_self_of_level_two_value_of_eq_zero_or_eq_1728
+public import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_anharmonic_mulSemiringAction_lambdaFieldOver
+public import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_sub_smul_mem_sq_sup_of_stabilizer_of_eq_zero_or_eq_1728
+public import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_ringHom_uvCrossingModel_pow_jWidth_range_eq_fixedPoints_adicCompletion
+public import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_subring_adicCompletion_ringEquiv_eqLocus_of_stabilizer_of_eq_zero_or_eq_1728
+public import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_qExpand_two_jq_sub_eq_unit_mul_pow_jWidth_of_eq_zero_or_eq_1728
+public import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_units_uvCrossingModel_apply_eq_qExpand_two_jq_sub_of_range_eq_fixedPoints
+public import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_span_pair_eq_of_uvCrossingModel_apply_eq_qExpand_two_jq_sub_of_kroneckerCongruence
+public import Theorems.Thm_IsLocalRing_surjective_algebraMap_of_ringEquiv_adicCompletion_of_maximalIdeal_le_map_sup_sq
+public import Theorems.Thm_ModularCurve_zero_mem_ssJSet_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_ringEquiv_adicCompletion_modularLocalizedAtPoint_uvCrossingModel_of_eq_zero_or_eq_1728
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly instTopologicallyFGOfFiniteType
 attribute [-simp] ModularCurve.coe_jGeomGen ModularCurve.coe_jNGeomGen ModularCurve.coe_uniformizerMod ModularCurve.qSeriesBar_jModElt ModularCurve.qInftyPlaceMod_toValuationSubring AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.aeval_heckeGen ModularCurve.coe_mTorsionGaloisRep_apply ModularCurve.eisensteinSystem_of_dvd ModularCurve.eisensteinSystem_of_not_dvd WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply AlgebraicCurve.Divisor.evalFun_zero
@@ -72,7 +66,7 @@ def anh (i : Fin 6) (t : F) : F :=
 
 theorem map_anh {F' φ : Type*} [Field F'] [FunLike φ F F'] [RingHomClass φ F F']
     (f : φ) (i : Fin 6) (t : F) : f (anh i t) = anh i (f t) := by
-  fin_cases i <;> simp [anh, map_sub, map_inv₀, map_mul, map_ofNat, map_one]
+  fin_cases i <;> simp [anh, map_sub, map_inv₀, map_mul, map_ofNat]
 
 variable [CharZero F] {t : F}
 
@@ -527,7 +521,7 @@ theorem isUnit_coeffSubring_iff (red : A →+* k) (K : IntermediateField ℚ Qb)
     have hmul : (((u⁻¹ : Aˣ) : A) : Qb) * (c : Qb) = 1 := by
       have h := congrArg (fun z : A => (z : Qb)) u.inv_mul
       rw [hu] at h
-      simpa using h
+      exact h
     have hinv : (c : Qb)⁻¹ = (((u⁻¹ : Aˣ) : A) : Qb) := inv_eq_of_mul_eq_one_left hmul
     have hinvmem : (c : Qb)⁻¹ ∈ coeffSubring A K :=
       (mem_coeffSubring_iff' (A := A) K).mpr ⟨hinv ▸ ((u⁻¹ : Aˣ) : A).2, K.inv_mem hcK⟩
@@ -579,10 +573,10 @@ theorem ringHom_ext_of_isHausdorff {T : Type*} [CommRing T] (J : Ideal T) [IsHau
     have key : (φ₁.comp (Ideal.Quotient.mk I)).comp Polynomial.coeToPowerSeries.ringHom =
         (φ₂.comp (Ideal.Quotient.mk I)).comp Polynomial.coeToPowerSeries.ringHom := by
       refine Polynomial.ringHom_ext (fun o => ?_) ?_
-      · simpa [Polynomial.coeToPowerSeries.ringHom_apply] using hC o
-      · simpa [Polynomial.coeToPowerSeries.ringHom_apply] using hX
+      · simpa using hC o
+      · simpa using hX
     have := congrArg (fun ψ => ψ p) key
-    simpa [Polynomial.coeToPowerSeries.ringHom_apply] using this
+    simpa using this
   refine RingHom.ext fun w => ?_
   obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective w
 
@@ -754,10 +748,10 @@ theorem main
       obtain ⟨ρ, hρ⟩ := IsAlgClosed.exists_root
         (Polynomial.X ^ 2 - Polynomial.X + 1 : Polynomial (IsLocalRing.ResidueField A)) (by
           rw [Polynomial.degree_add_eq_left_of_degree_lt, Polynomial.degree_sub_eq_left_of_degree_lt] <;>
-            simp [Polynomial.degree_X_pow, Polynomial.degree_X, Polynomial.degree_sub_eq_left_of_degree_lt])
+            simp [Polynomial.degree_X_pow, Polynomial.degree_sub_eq_left_of_degree_lt])
       have hρ' : (θr ρ) ^ 2 - θr ρ + 1 = 0 := by
         have := congrArg θr hρ
-        simpa [Polynomial.IsRoot, Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X] using this
+        simpa [Polynomial.IsRoot, Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_X] using this
       refine ⟨θr ρ / 16, ?_, fun h => absurd h.symm h1728⟩
       rw [zero_mul, mul_div_cancel₀ _ h16, hρ', zero_pow three_ne_zero, mul_zero]
     · refine ⟨-(16 : k)⁻¹, ?_, fun _ => by rw [mul_neg, mul_inv_cancel₀ h16]⟩
@@ -766,7 +760,7 @@ theorem main
   have hl0 : l ≠ 0 := by
     rintro rfl
     have h := hla
-    simp only [mul_zero, zero_pow two_ne_zero, zero_mul, sub_zero, zero_sub, zero_add, one_pow, mul_one] at h
+    simp only [mul_zero, zero_pow two_ne_zero, zero_mul, sub_zero, zero_add, one_pow, mul_one] at h
     exact h256 h.symm
   have hl1 : 16 * l ≠ 1 := by
     intro h1
@@ -1011,7 +1005,7 @@ theorem main
     have hμS : (⟨lambdaEval q (coeffSubring A K) (MvPolynomial.X 0 - MvPolynomial.C y), lambdaEval_mem_lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q) _⟩ : ↥(lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q))) ∈ maximalIdeal ↥(lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q)) := by rw [hmS]; exact Ideal.subset_span (by simp)
     have hμqS : (⟨lambdaEval q (coeffSubring A K) (MvPolynomial.X 1 - MvPolynomial.C (y ^ q)), lambdaEval_mem_lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q) _⟩ : ↥(lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q))) ∈ maximalIdeal ↥(lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q)) := by rw [hmS]; exact Ideal.subset_span (by simp)
     intro p hp
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hp
+    simp only [Set.mem_insert_iff] at hp
     rcases hp with rfl | rfl | rfl
     · rw [hincl _ (⟨lambdaEval q (coeffSubring A K) (MvPolynomial.C ϖ), lambdaEval_mem_lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q) _⟩ : ↥(lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q))) (hqe_C ϖ)]
       exact hϖS

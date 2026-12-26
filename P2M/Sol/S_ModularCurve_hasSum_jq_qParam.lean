@@ -1,8 +1,11 @@
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularCurve_hasSum_jNum_qParam
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Theorems.Thm_ModularCurve_hasSum_jNum_qParam
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_hasSum_jq_qParam
 
 set_option autoImplicit false

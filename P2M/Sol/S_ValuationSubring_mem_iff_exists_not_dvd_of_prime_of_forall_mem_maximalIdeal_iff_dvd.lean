@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_mem_iff_exists_not_dvd_of_prime_of_forall_mem_maximalIdeal_iff_dvd
 
 set_option autoImplicit false
@@ -15,7 +21,7 @@ theorem solution
   intro f hf
   obtain ⟨g, h, hh0, hfh⟩ := hf
   have hϖ0 : (ϖ : K) ≠ 0 := by
-    intro h0; exact hϖ.ne_zero (Subtype.ext (by simpa using h0))
+    intro h0; exact hϖ.ne_zero (Subtype.ext (h0))
   have hϖm : (⟨((ϖ : ↥S) : K), hSO ϖ⟩ : ↥O) ∈ maximalIdeal ↥O := (hcen ϖ).mpr (dvd_refl ϖ)
   constructor
   ·
@@ -57,7 +63,7 @@ theorem solution
         have hmem : (⟨(g' : K), hSO g'⟩ : ↥O) =
             ⟨f, hfO⟩ * ⟨(h' : K), hSO h'⟩ * (⟨((ϖ : ↥S) : K), hSO ϖ⟩ : ↥O) ^ (b - a) := by
           apply Subtype.ext
-          simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow]
+          simp only [SubmonoidClass.coe_pow]
           exact hg'eq
         rw [← hcen, hmem]
         apply Ideal.mul_mem_left

@@ -1,13 +1,11 @@
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Mathlib.RingTheory.SimpleModule.Basic
-import Mathlib.RingTheory.FiniteLength
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.RepresentationTheory.Irreducible
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.RingTheory.Artinian.Module
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_exists_forall_le_archTypeSubmoduleAt_of_isSimple_of_le_iSup
 
 set_option autoImplicit false
@@ -56,7 +54,7 @@ private theorem IsSubquotient.dichotomy {S : Type*} [AddCommGroup S] [Module R S
     have hker : LinearMap.ker h ≤ LinearMap.ker f := by
       intro a ha
       have haN : (a : M) ∈ N := by
-        simpa [h, LinearMap.mem_ker, Submodule.Quotient.mk_eq_zero] using ha
+        simpa [h, Submodule.Quotient.mk_eq_zero] using ha
       have : g ⟨a, haN⟩ ∈ LinearMap.range g := LinearMap.mem_range_self g _
       rw [hg, Submodule.mem_bot] at this
       simpa [g] using this
@@ -166,12 +164,12 @@ private theorem exists_list_forall_isSubquotient (h : IsFiniteLength R M) :
       have etop : entryQuot (R := R) ((⊤ : Submodule R M'), N) ≃ₗ[R] M' ⧸ N :=
         Submodule.Quotient.equiv _ _ Submodule.topEquiv (by
           ext x
-          simp only [Submodule.mem_map, Submodule.mem_comap]
+          simp only [Submodule.mem_map]
           constructor
           · rintro ⟨y, hy, rfl⟩
-            simpa using hy
+            exact hy
           · intro hx
-            exact ⟨⟨x, Submodule.mem_top⟩, by simpa using hx, by simp⟩)
+            exact ⟨⟨x, Submodule.mem_top⟩, hx, by simp⟩)
       refine ⟨(l.map fun p => (p.1.map N.subtype, p.2.map N.subtype)) ++
         [((⊤ : Submodule R M'), N)], ?_, ?_⟩
       · intro p hp
@@ -266,7 +264,7 @@ private theorem exists_representation_fin_nonempty_equiv (E : Type*) [AddCommGro
   let σ : Representation ℂ K (Fin (Module.finrank ℂ E) → ℂ) := conjRep ρE e
   have hρE : ∀ (g : K) (x : E), ρE g x = MonoidAlgebra.of ℂ K g • x := by
     intro g x
-    simp [ρE, Representation.ofModule', MonoidAlgebra.lift_symm_apply, Algebra.lsmul_coe]
+    simp [ρE, Representation.ofModule', Algebra.lsmul_coe]
 
   let f : σ.asModule →ₗ[ℂ] E := e.symm.toLinearMap ∘ₗ σ.asModuleEquiv.toLinearMap
   have hf : ∀ (c : ℂ[K]) (v : σ.asModule), f (c • v) = c • f v := by
@@ -509,7 +507,7 @@ private theorem isSubquotient_of_le_iSup (m : ℕ) (ρs : Fin m → ArchRepAt F 
     refine ⟨x, ?_⟩
     rw [hLsum l]
     have hgoal : (Rrep F w).asModuleEquiv (Θ x) = ∑ p : I, (if p.1 = l then (ent p).2.1 (ent p).2.2 else 0) := by
-      simp only [Θ, LinearMap.coe_sum, Finset.sum_apply, LinearMap.comp_apply, map_sum]
+      simp only [Θ, LinearMap.coe_sum, Finset.sum_apply, LinearMap.comp_apply]
       refine Finset.sum_congr rfl (fun p _ => ?_)
       change (Rrep F w).asModuleEquiv (linOfEquivariant F w _ (ent p).2.1 (hent p)
         (if p.1 = l then (ρs (ent p).1).ρ.asModuleEquiv.symm (ent p).2.2 else 0)) = _
@@ -521,7 +519,7 @@ private theorem isSubquotient_of_le_iSup (m : ℕ) (ρs : Fin m → ArchRepAt F 
     · have hif : ∀ s : Fin (L l).length,
           (if (⟨l, s⟩ : I).1 = l then (ent ⟨l, s⟩).2.1 (ent ⟨l, s⟩).2.2 else 0) = (ent ⟨l, s⟩).2.1 (ent ⟨l, s⟩).2.2 :=
         fun s => if_pos rfl
-      simp only [hif]
+      simp only
       exact sum_univ_get_map (L l) fun e => e.2.1 e.2.2
     · intro l' _ hl'
       simp [hl']
@@ -541,7 +539,7 @@ private theorem isSubquotient_of_le_iSup (m : ℕ) (ρs : Fin m → ArchRepAt F 
       rw [LinearMap.map_smul_of_tower, LinearEquiv.map_smul, hxs l]
     simp only [hl]
     have hsum := congrArg Subtype.val (b.sum_repr ys)
-    simp only [AddSubmonoidClass.coe_finsetSum, SetLike.val_smul] at hsum
+    simp only [AddSubmonoidClass.coe_finsetSum] at hsum
     exact hsum
   have hsq : IsSubquotient ℂ[rowIsometrySubgroup₀ w.Completion] (∀ p : I, X p) ↥(stableSub F w S hS) := by
     refine ⟨(stableSub F w S hS).comap Θ, Θ.restrict (fun x hx => hx), ?_⟩

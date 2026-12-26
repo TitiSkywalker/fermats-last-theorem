@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_isLocalRing_and_isLocalRing_cartierDual_of_pow_eq_counit_of_frobenius_congr
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_isLocalRing_and_isLocalRing_cartierDual_of_pow_eq_counit_of_frobenius_congr
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem HopfAlgebra.isLocalRing_and_isLocalRing_cartierDual_of_pow_eq_counit_of_frobenius_congr
     {R : Type*} [CommRing R] [IsLocalRing R] (p : ℕ) [Fact p.Prime]

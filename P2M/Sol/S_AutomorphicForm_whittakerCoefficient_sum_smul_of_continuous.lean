@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_whittakerCoefficient_sum_smul_of_continuous
 
 set_option autoImplicit false
@@ -20,13 +25,13 @@ theorem continuous_unipotentGL2 (A : Type*) [CommRing A] [TopologicalSpace A] [I
   rw [Units.continuous_iff]
   constructor
   · have h__af := hmat id continuous_id
-    simp [unipotentGL2_coe] at h__af
+    simp at h__af
     exact h__af
   · have hinv : ∀ x : A, ((unipotentGL2 x : GL (Fin 2) A)⁻¹ : GL (Fin 2) A) = unipotentGL2 (-x) := by
       intro x
       rw [eq_comm, ← mul_eq_one_iff_eq_inv, ← unipotentGL2_add, neg_add_cancel, unipotentGL2_zero]
     simp only [hinv]
-    simpa [unipotentGL2_coe] using hmat Neg.neg continuous_neg
+    simpa using hmat Neg.neg continuous_neg
 
 end Ws37WLin
 

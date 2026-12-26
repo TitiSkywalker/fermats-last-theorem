@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_forall_sub_mul_Gamma_le_norm_Gamma_add_mul_I_of_abs_le
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem norm_cexp_I_mul_sub_one_le (x : ℝ) : ‖Complex.exp (Complex.I * x) - 
   rw [e, Complex.norm_add_mul_I]
   have hc := Real.one_sub_sq_div_two_le_cos (x := x)
   have hs := Real.sin_sq_add_cos_sq x
-  have h2 : (Real.cos x - 1) ^ 2 + Real.sin x ^ 2 ≤ x ^ 2 := by nlinarith
+  have h2 : (Real.cos x - 1) ^ 2 + Real.sin x ^ 2 ≤ x ^ 2 := by linarith
   calc Real.sqrt ((Real.cos x - 1) ^ 2 + Real.sin x ^ 2) ≤ Real.sqrt (x ^ 2) := Real.sqrt_le_sqrt h2
     _ = |x| := Real.sqrt_sq_eq_abs x
 
@@ -239,7 +245,7 @@ theorem solution
       have key : K * 9 * (K + 1) ≤ ε ^ 2 / 2 * σ := by
         have : 18 * (K + 1) ^ 2 ≤ σ * ε ^ 2 := by
           rw [div_le_iff₀ (by positivity)] at hσR; linarith
-        nlinarith
+        linarith
       have eq : |τ| * (9 * ((σ - 1) * ((σ - 2) * g)) / σ / (2 * (ε / (2 * (K + 1))))) =
           (|τ| * 9 * (K + 1) / (ε * σ)) * ((σ - 1) * ((σ - 2) * g)) := by field_simp
       rw [eq]

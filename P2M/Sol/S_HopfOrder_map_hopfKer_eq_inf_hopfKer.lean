@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfOrder_map_hopfKer_eq_inf_hopfKer
 
 set_option autoImplicit false
@@ -67,8 +73,7 @@ theorem solution
         (bB.linearIndependent.map' ebar.toLinearMap (LinearMap.ker_eq_bot.mpr hebar))
 
     have hT' := (LinearIndependent.iff_fractionRing R K).mpr (hu.tmul_of_isDomain hw)
-    have hT : LinearIndependent R (fun ij : ιH × ιB => e (bH ij.1) ⊗ₜ[K] ebar (bB ij.2)) := by
-      exact hT'
+    have hT : LinearIndependent R (fun ij : ιH × ιB => e (bH ij.1) ⊗ₜ[K] ebar (bB ij.2)) := hT'
     have hfam : (Φ.toLinearMap ∘ (bH.tensorProduct bB) : ιH × ιB → A ⊗[K] Ā) =
         fun ij => e (bH ij.1) ⊗ₜ[K] ebar (bB ij.2) := by
       funext ij

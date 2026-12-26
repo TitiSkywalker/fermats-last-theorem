@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_exists_stabilization_qCoeff_eq
 
 set_option autoImplicit false
@@ -83,7 +88,7 @@ theorem solution
   set a : ℕ → ℂ := fun n => ModularFormClass.qCoeff (⇑g) n with ha
   set ε' : ℂ := a p - ε with hε'
   have hvieta : ε * ε' = p := by
-    simp only [hε', ha]
+    simp only [hε']
     linear_combination -hε
   have hsum : ε + ε' = a p := by simp only [hε']; ring
 

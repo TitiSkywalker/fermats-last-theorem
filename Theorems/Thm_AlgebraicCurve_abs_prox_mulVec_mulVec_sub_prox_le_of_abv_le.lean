@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_ChordalProximity
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_abs_prox_mulVec_mulVec_sub_prox_le_of_abv_le
+module
+public import Definitions.Def_AlgebraicCurve_ChordalProximity
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_abs_prox_mulVec_mulVec_sub_prox_le_of_abv_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

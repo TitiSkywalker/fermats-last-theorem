@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_antipode_antipode
-import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_antipode_antipode
+public import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_signTwist_coassoc_linearTerm_padicInt
 
 open scoped TensorProduct
@@ -82,8 +87,7 @@ theorem solution
         simp only [L, R, LinearMap.add_apply, LinearMap.sub_apply, LinearMap.smul_apply,
           TensorProduct.map_tmul, LinearMap.rTensor_tmul, LinearMap.lTensor_tmul, Q]
         rw [hPm_unfold x, hPm_unfold y, hPm_unfold z]
-        simp only [TensorProduct.sub_tmul, TensorProduct.tmul_sub, smul_sub,
-          hso1, hso2, hsi1, hsi2, smul_smul]
+        simp only [TensorProduct.sub_tmul, TensorProduct.tmul_sub, hso1, hso2, hsi1, hsi2, smul_smul]
         first
         | module
         | · ring_nf; abel
@@ -142,7 +146,7 @@ theorem solution
       have hso3 : ∀ (c:ℤ_[p]) (U:H⊗[ℤ_[p]]H) (w:H), (c•U) ⊗ₜ[ℤ_[p]] w = c • (U ⊗ₜ w) :=
         fun c U w => TensorProduct.smul_tmul' c U w
       simp only [Q, TensorProduct.map_tmul, LinearMap.rTensor_tmul, hΔPm,
-        TensorProduct.sub_tmul, hso3, map_sub, map_smul, smul_sub]
+        TensorProduct.sub_tmul, hso3, map_sub, map_smul]
       congr 1
       · congr 1
         rw [show (Δ u) ⊗ₜ[ℤ_[p]] (Pm v)
@@ -158,7 +162,7 @@ theorem solution
   rw [hT1L, hT1R, hT2L (Δ a), hT2R (Δ a), hcoassoc]
   have := LinearMap.congr_fun hkey ((LinearMap.lTensor H Δ) (Δ a))
   simp only [L, R, LinearMap.add_apply, LinearMap.sub_apply, LinearMap.smul_apply,
-    TensorProduct.map_tmul, M] at this
+    M] at this
   first
   | exact this
   | · rw [add_sub_assoc, add_sub_assoc] at this; exact this

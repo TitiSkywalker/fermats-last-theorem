@@ -1,10 +1,14 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import Mathlib.RingTheory.Noetherian.Basic
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_comp_d
-import Theorems.Thm_Module_Finite_of_ker_le_range_of_isNoetherianRing
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_AffSES_exists_connectingHom
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_comp_d
+public import Theorems.Thm_Module_Finite_of_ker_le_range_of_isNoetherianRing
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_AffSES_exists_connectingHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_affSES_left
 
 set_option linter.unusedSectionVars false

@@ -1,18 +1,18 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_ArchType
-import Theorems.Thm_NumberField_AdelicHaar_exists_map_adelicGLHaar_eq_smul_prod
-import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_lintegral_comp_glArch_flowChart_mul_le
-import Theorems.Thm_AutomorphicForm_continuous_archFlowAt_and_continuous_archFlowAtComplex
-import Theorems.Thm_AutomorphicForm_isCompact_principalLevel_inf_finiteAdelicGL2Subgroup
-import Theorems.Thm_AutomorphicForm_isOpen_principalLevel
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import P2M.Util
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_NumberField_AdelicHaar_exists_map_adelicGLHaar_eq_smul_prod
+public import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_lintegral_comp_glArch_flowChart_mul_le
+public import Theorems.Thm_AutomorphicForm_isCompact_principalLevel_inf_finiteAdelicGL2Subgroup
+public import Theorems.Thm_AutomorphicForm_isOpen_principalLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_lintegral_comp_flowChart_le_mul_lintegral_of_forall_mul_eq
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -84,7 +84,7 @@ omit [DecidableEq n] in
 theorem glue_mul (a a' : Matrix n n (InfiniteAdeleRing K)) (b b' : Matrix n n (FiniteAdeleRing (𝓞 K) K)) :
     glue n K a b * glue n K a' b' = glue n K (a * a') (b * b') := by
   ext i j
-  simp only [glue, Matrix.mul_apply, Matrix.of_apply]
+  simp only [Matrix.mul_apply, Matrix.of_apply]
   change (_ : InfiniteAdeleRing K × FiniteAdeleRing (𝓞 K) K) = _
   rw [Prod.ext_iff]
   refine ⟨?_, ?_⟩
@@ -317,7 +317,7 @@ theorem product_formula
     congr 2
     exact Prod.ext (by simp [hxa]) (by simp [hxf])
   rw [setLIntegral_congr_fun hS h4]
-  simp only [ENNReal.smul_def, smul_eq_mul]
+  simp only [ENNReal.smul_def]
   ring
 
 end ProductFormula

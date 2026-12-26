@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Complex_circleIntegral_eq_sum_residue_of_simplePole
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_circleIntegral_eq_sum_residue_of_simplePole
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_circleIntegral_mul_deriv_div_sub_eq_sum_analyticOrderNatAt
 
 p2m_open "Filter Complex P2MW.S_Complex_circleIntegral_mul_deriv_div_sub_eq_sum_analyticOrderNatAt.Complex Metric"
@@ -110,7 +115,7 @@ theorem local_form {a : ℂ} (hRa : AnalyticAt ℂ R a) (hGa : AnalyticAt ℂ G 
     rw [hdR, hfun.deriv_eq, hprod.deriv, hRt, dslope_of_ne _ hza, slope_def_field]
     rcases Nat.eq_zero_or_pos n with hn0 | hnpos
     · rw [hn0]
-      simp only [pow_zero, one_mul, Nat.cast_zero, zero_mul, zero_add, zero_div]
+      simp only [one_mul, Nat.cast_zero, zero_mul, zero_add, zero_div]
       field_simp
     · obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le' hnpos
       rw [hk, Nat.add_sub_cancel, pow_succ]
@@ -134,7 +139,7 @@ theorem solution
   classical
   set Z : Finset ℂ := (finite_zeros hr hR hne).toFinset with hZ
   have hmem : ∀ a, a ∈ Z ↔ a ∈ Metric.ball z₀ r ∧ R a = t := fun a => by
-    simp [hZ, Set.Finite.mem_toFinset]
+    simp [hZ]
   refine ⟨Z, hmem, ?_⟩
   have hres := Complex.circleIntegral_eq_sum_residue_of_simplePole hr
     (fun z => G z * deriv R z / (R z - t))

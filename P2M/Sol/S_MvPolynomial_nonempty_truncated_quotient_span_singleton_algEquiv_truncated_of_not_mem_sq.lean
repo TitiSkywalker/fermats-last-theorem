@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MvPolynomial_bijective_algHom_truncated_of_forall_exists_sub_mem_sq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPolynomial_bijective_algHom_truncated_of_forall_exists_sub_mem_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_nonempty_truncated_quotient_span_singleton_algEquiv_truncated_of_not_mem_sq
 
 set_option autoImplicit false
@@ -108,7 +113,7 @@ theorem killFirst_eq_eval_finSuccEquiv (q : P₁) :
     rw [map_mul, map_mul, Polynomial.eval_mul, h]
     refine Fin.cases ?_ (fun j => ?_) i
     · simp [killFirst_X_zero, MvPolynomial.finSuccEquiv_X_zero]
-    · simp [killFirst_X_succ, MvPolynomial.finSuccEquiv_X_succ]
+    · simp [MvPolynomial.finSuccEquiv_X_succ]
 
 theorem ker_killFirst : RingHom.ker (killFirst k N) = Ideal.span {MvPolynomial.X 0} := by
   apply le_antisymm

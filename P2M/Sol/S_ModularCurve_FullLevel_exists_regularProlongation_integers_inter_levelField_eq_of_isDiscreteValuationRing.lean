@@ -1,12 +1,15 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Theorems.Thm_ValuationSubring_isIntegral_and_exists_totallyRamified_layers_of_henselian
-import Theorems.Thm_ValuationSubring_exists_constantsTower_of_totallyRamified_of_isIntegral
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Theorems.Thm_ValuationSubring_isIntegral_and_exists_totallyRamified_layers_of_henselian
+public import Theorems.Thm_ValuationSubring_exists_constantsTower_of_totallyRamified_of_isIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_regularProlongation_integers_inter_levelField_eq_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -44,7 +47,7 @@ theorem isUnit_of_isUnit_toW (a : A) (h : IsUnit (toW A W hA a)) : IsUnit a := b
   have hinv : (algebraMap L F a)⁻¹ ∈ W := by
     have : ((u : W) : F) = (algebraMap L F a)⁻¹ := by
       have h1 : algebraMap L F a * (u : F) = 1 := by
-        have := congrArg Subtype.val hu; simpa using this
+        have := congrArg Subtype.val hu; exact this
       exact (eq_inv_of_mul_eq_one_right h1)
     rw [← this]; exact u.2
   rw [← map_inv₀, hA] at hinv

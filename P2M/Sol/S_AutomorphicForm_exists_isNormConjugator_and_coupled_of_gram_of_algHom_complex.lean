@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_SplitFibreIntegral
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SplitFibreIntegral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isNormConjugator_and_coupled_of_gram_of_algHom_complex
 
 set_option autoImplicit false
@@ -49,7 +55,7 @@ theorem psi_sigmaTensor (hℓ : σ ^ Module.finrank K L = 1) (z : L ⊗[K] A)
   | tmul x b =>
       have hs : sigmaTensor K L A σ (x ⊗ₜ[K] b) = σ x ⊗ₜ[K] b := rfl
       rw [hs, psi_tmul, psi_tmul, val_finRotate, pow_mod_apply σ hℓ, pow_succ, AlgEquiv.mul_apply]
-  | add z w hz hw => simp [map_add, hz, hw]
+  | add z w hz hw => simp [hz, hw]
 
 variable {G : Type*} [Group G] in
 
@@ -163,7 +169,7 @@ theorem psiM_iotaM (Y : Matrix (Fin 2) (Fin 2) A) : psiM A σ ι hdeg hσ (iotaM
 
 theorem sigM_iotaM (Y : Matrix (Fin 2) (Fin 2) A) : sigM A σ (iotaM (K := K) (L := L) A Y) = iotaM A Y := by
   ext p q
-  simp [iotaM_apply, sigmaTensor, Algebra.TensorProduct.map_tmul]
+  simp [iotaM_apply, sigmaTensor]
 
 theorem eq_i0_of_forall_finRotate {α : Type*} (T : Fin (Module.finrank K L) → α)
     (hT : ∀ i, T (finRotate _ i) = T i) (i : Fin (Module.finrank K L)) : T i = T (i0 hdeg) := by
@@ -225,7 +231,7 @@ theorem pprod_zero (t : Fin (Module.finrank K L) → GL (Fin 2) A) : pprod A hde
 
 theorem pprod_succ (t : Fin (Module.finrank K L) → GL (Fin 2) A) (k : ℕ) :
     pprod A hdeg t (k + 1) = pprod A hdeg t k * t (((finRotate _ : _ → _)^[k]) (i0 hdeg)) := by
-  simp [pprod, List.range_succ, List.map_append, List.prod_append]
+  simp [pprod, List.range_succ, List.prod_append]
 
 theorem finRotate_iterate_i0 (i : Fin (Module.finrank K L)) :
     ((finRotate _ : _ → _)^[(i : ℕ)]) (i0 (K := K) (L := L) hdeg) = i := by
@@ -416,7 +422,7 @@ theorem coordMap_eq_comp {n : ℕ} (e e' : Fin n → V) (P : Matrix (Fin n) (Fin
     (hP : ∀ j, e' j = ∑ i, P i j • e i) :
     coordMap e' = coordMap e ∘ (Matrix.toLin' P) := by
   funext c
-  simp only [coordMap, Function.comp_apply, Matrix.toLin'_apply]
+  simp only [Function.comp_apply, Matrix.toLin'_apply]
   calc ∑ j, c j • e' j = ∑ j, ∑ i, (c j * P i j) • e i := by
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [hP j, Finset.smul_sum]
@@ -499,7 +505,7 @@ theorem map_gramMeasure (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (T : V →ₗ[ℝ]
   rw [gramMeasure, gramMeasure, Measure.map_smul, Measure.map_map hT.measurable (measurable_coordMap e)]
   have h1 : (T : V → V) ∘ coordMap e = coordMap (T ∘ e) := by
     funext c
-    simp [coordMap, map_sum, map_smul]
+    simp [coordMap, map_smul]
   have h2 : gramDet B (T ∘ e) = gramDet B e := by
     unfold gramDet
     congr 1

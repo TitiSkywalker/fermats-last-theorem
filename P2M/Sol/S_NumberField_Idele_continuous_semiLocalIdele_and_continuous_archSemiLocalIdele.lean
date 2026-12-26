@@ -1,48 +1,48 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Definitions.Def_AutomorphicForm_AdelicTracePushforward
-import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_sigmaAdelicAct
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
-import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
-import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
-import Theorems.Thm_M4aHerbrand_valuation_norm_adicCompletion_eq_pow_inertiaDeg
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_sigmaAdelicAct
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
+public import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
+public import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
+public import Theorems.Thm_M4aHerbrand_valuation_norm_adicCompletion_eq_pow_inertiaDeg
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_continuous_semiLocalIdele_and_continuous_archSemiLocalIdele
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 open MeasureTheory NumberField IsDedekindDomain
 open AutomorphicForm.TransversalMeasure
@@ -78,7 +78,7 @@ private theorem coe_valOneUnitsSubgroup (K : Type) [Field K] [NumberField K] (v 
     (valOneUnitsSubgroup K v : Set (v.adicCompletion K)ˣ) = valOneUnits K v := by
   ext s
   simp only [valOneUnitsSubgroup, valOneUnits, SetLike.mem_coe, MonoidHom.mem_ker, MonoidHom.coe_comp,
-    Function.comp_apply, Units.coeHom_apply, Set.mem_setOf_eq]
+    Function.comp_apply, Set.mem_setOf_eq]
   exact Iff.rfl
 
 open scoped TensorProduct.RightActions in
@@ -159,7 +159,7 @@ private theorem coe_normOneUnits (K L : Type) [Field K] [NumberField K] [Field L
       (fun t : (L ⊗[K] v.adicCompletion K)ˣ => Algebra.norm (v.adicCompletion K) (t : L ⊗[K] v.adicCompletion K)) ⁻¹'
         {x : v.adicCompletion K | Valued.v x = 1} := by
   ext t
-  simp only [normOneUnits, SetLike.mem_coe, MonoidHom.mem_ker, MonoidHom.coe_comp, Function.comp_apply,
+  simp only [SetLike.mem_coe, MonoidHom.mem_ker, MonoidHom.coe_comp, Function.comp_apply,
     Units.coeHom_apply, Set.mem_preimage, Set.mem_setOf_eq]
   exact Iff.rfl
 
@@ -454,10 +454,10 @@ private theorem lintegral_normalised_restrict {G : Type} [CommGroup G] [Topologi
   rw [tsum_measure_inter_eq μ _ (fun m => measurableSet_coset hU (ι (ϖ ^ m))) ?_ E hE, hunion]
   intro m n hmn
   refine Set.disjoint_left.2 fun t hm hn => hmn ?_
-  simp only [coset, Set.mem_preimage, SetLike.mem_coe] at hm hn
+  simp only [Set.mem_preimage, SetLike.mem_coe] at hm hn
   have h1 : ι ((ϖ ^ n)⁻¹ * ϖ ^ m) ∈ U := by
     have := U.mul_mem (U.inv_mem hm) hn
-    simpa [map_mul, map_inv, mul_inv_rev, mul_comm, mul_left_comm, mul_assoc] using this
+    simpa [map_mul, map_inv, mul_comm, mul_left_comm, mul_assoc] using this
   have h2 : (ϖ ^ n)⁻¹ * ϖ ^ m ∈ B := hUB _ h1
   have hmm : (ϖ ^ m)⁻¹ * ϖ ^ m ∈ B := by
     rw [inv_mul_cancel]
@@ -623,7 +623,7 @@ private theorem coe_archNormOneUnits (K L : Type) [Field K] [NumberField K] [Fie
       (fun t : (∀ w : v.Extension L, w.1.Completion)ˣ =>
         normHom (Algebra.norm v.Completion (t : ∀ w : v.Extension L, w.1.Completion))) ⁻¹' {1} := by
   ext t
-  simp only [archNormOneUnits, SetLike.mem_coe, MonoidHom.mem_ker, MonoidHom.coe_comp, Function.comp_apply,
+  simp only [SetLike.mem_coe, MonoidHom.mem_ker, MonoidHom.coe_comp, Function.comp_apply,
     Units.coeHom_apply, Set.mem_preimage, Set.mem_singleton_iff]
   exact Iff.rfl
 
@@ -944,7 +944,7 @@ private theorem exists_measure_eq_mul_lintegral_map_of_proper {G : Type} [CommGr
       map_one' := by simp
       map_mul' := by
         intro p q
-        simp only [Prod.snd_mul, Subgroup.coe_mul, Prod.fst_mul, map_mul]
+        simp only [Subgroup.coe_mul, Prod.fst_mul, map_mul]
         exact mul_mul_mul_comm _ _ _ _ }
   have hF : Continuous F := (continuous_subtype_val.comp continuous_snd).mul (hι.comp continuous_fst)
   have hFsurj : Function.Surjective F := hsurj
@@ -1198,7 +1198,7 @@ private theorem isCompact_integralUnits (K L : Type) [Field K] [NumberField K] [
           (MulOpposite.op '' AutomorphicForm.semiLocalIntegers K L v)) ∩
         Set.range (Units.embedProduct (L ⊗[K] v.adicCompletion K)) := by
     ext p
-    simp only [Set.mem_image, SetLike.mem_coe, Set.mem_inter_iff, Set.mem_prod, Set.mem_range]
+    simp only [Set.mem_image, SetLike.mem_coe, Set.mem_prod, Set.mem_range]
     constructor
     · rintro ⟨t, ht, rfl⟩
       obtain ⟨h1, h2⟩ := (mem_integralUnits_iff_aux K L v t).1 ht
@@ -1223,7 +1223,7 @@ private theorem isOpen_integralUnits (K L : Type) [Field K] [NumberField K] [Fie
             ((t⁻¹ : (L ⊗[K] v.adicCompletion K)ˣ) : L ⊗[K] v.adicCompletion K)) ⁻¹'
           AutomorphicForm.semiLocalIntegers K L v := by
     ext t
-    simp only [SetLike.mem_coe, Set.mem_inter_iff, Set.mem_preimage]
+    simp only [SetLike.mem_coe, Set.mem_inter_iff]
     exact mem_integralUnits_iff_aux K L v t
   rw [hset]
   exact (hI.preimage Units.continuous_val).inter (hI.preimage Units.continuous_coe_inv)
@@ -1271,8 +1271,7 @@ private theorem mem_integralUnits_iff (K L : Type) [Field K] [NumberField K] [Fi
     t ∈ integralUnits K L v ↔
       (t : L ⊗[K] v.adicCompletion K) ∈ AutomorphicForm.semiLocalIntegers K L v ∧
         ((t⁻¹ : (L ⊗[K] v.adicCompletion K)ˣ) : L ⊗[K] v.adicCompletion K) ∈ AutomorphicForm.semiLocalIntegers K L v :=
-          by
-  exact mem_integralUnits_iff_aux K L v t
+          mem_integralUnits_iff_aux K L v t
 
 open scoped TensorProduct.RightActions in
 
@@ -1754,15 +1753,13 @@ private theorem isOpen_normOneUnits (K L : Type) [Field K] [NumberField K] [Fiel
 private theorem isClosed_archNormOneUnits (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L]
     [Algebra K L]
     (v : InfinitePlace K) :
-    IsClosed (archNormOneUnits K L v : Set (∀ w : v.Extension L, w.1.Completion)ˣ) := by
-  exact isClosed_archNormOneUnits_aux K L v
+    IsClosed (archNormOneUnits K L v : Set (∀ w : v.Extension L, w.1.Completion)ˣ) := isClosed_archNormOneUnits_aux K L v
 
 open scoped TensorProduct.RightActions in
 
 private theorem isTopologicalGroup_units (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
     (v : HeightOneSpectrum (𝓞 K)) :
-    IsTopologicalGroup (L ⊗[K] v.adicCompletion K)ˣ := by
-  exact isTopologicalGroup_units_aux K L v
+    IsTopologicalGroup (L ⊗[K] v.adicCompletion K)ˣ := isTopologicalGroup_units_aux K L v
 
 open scoped TensorProduct.RightActions in
 
@@ -1925,7 +1922,7 @@ private theorem map_mul_subtype_apply_compl_image_eq_zero
   rw [Measure.map_apply hmeasT himg.measurableSet.compl]
   convert measure_empty (μ := η)
   ext m
-  simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_image, SetLike.mem_coe, Set.mem_empty_iff_false,
+  simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_image, Set.mem_empty_iff_false,
     iff_false, not_not]
   exact ⟨m, m.2, rfl⟩
 
@@ -2436,7 +2433,7 @@ private theorem semiLocalHomeomorph_apply_mem_of_mem_integralUnits (K L : Type) 
       AutomorphicForm.semiLocalHomeomorph K L v
         ((u⁻¹ : (L ⊗[K] v.adicCompletion K)ˣ) : L ⊗[K] v.adicCompletion K) w ∈ w.1.adicCompletionIntegers L := by
   rw [TransversalMeasure.mem_integralUnits_iff, AutomorphicForm.semiLocalIntegers_eq_preimage] at hu
-  simp only [Set.mem_preimage, AutomorphicForm.piIntegers, Set.mem_univ_pi, SetLike.mem_coe] at hu
+  simp only [Set.mem_preimage, AutomorphicForm.piIntegers, Set.mem_univ_pi] at hu
   exact ⟨hu.1 w, hu.2 w⟩
 
 open scoped TensorProduct.RightActions in
@@ -2469,7 +2466,7 @@ private theorem isCompact_setOf_forall_apply_mem {ι : Type*} {R : ι → Type*}
     have himg : ((↑) : RestrictedProduct R A (Filter.principal S) → ∀ i, R i) '' {x | ∀ i, x i ∈ E i} =
         Set.univ.pi E := by
       ext y
-      simp only [Set.mem_image, Set.mem_setOf_eq, Set.mem_univ_pi]
+      simp only [Set.mem_setOf_eq, Set.mem_univ_pi]
       constructor
       · rintro ⟨x, hx, rfl⟩; exact hx
       · intro hy; exact ⟨⟨y, Filter.eventually_principal.2 fun i hi => hi (hy i)⟩, hy, rfl⟩
@@ -2478,7 +2475,7 @@ private theorem isCompact_setOf_forall_apply_mem {ι : Type*} {R : ι → Type*}
   have h2 : {x : RestrictedProduct R A Filter.cofinite | ∀ i, x i ∈ E i} =
       RestrictedProduct.inclusion R A hS '' {x | ∀ i, x i ∈ E i} := by
     ext x
-    simp only [Set.mem_image, Set.mem_setOf_eq]
+    simp only [Set.mem_image]
     constructor
     · intro hx
       exact ⟨⟨(x : ∀ i, R i), Filter.eventually_principal.2 fun i hi => hi (hx i)⟩, hx, rfl⟩
@@ -2723,7 +2720,7 @@ private theorem isPiSystem_isBox
     simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at h
     exact hv (by show C₁ v ∩ C₂ v = _; rw [h.1, h.2, Set.inter_self])
   · ext t
-    simp only [Set.mem_inter_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_inter_iff]
     exact ⟨fun h => ⟨fun v => ⟨h.1.1 v, h.2.1 v⟩, fun v => ⟨h.1.2 v, h.2.2 v⟩⟩,
       fun h => ⟨⟨fun v => (h.1 v).1, fun v => (h.2 v).1⟩, fun v => (h.1 v).2, fun v => (h.2 v).2⟩⟩
 

@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import Definitions.Def_GroupCohomology_CochainCup
-import Definitions.Def_GroupCohomology_IsGradedCupProduct
-import Definitions.Def_GroupCohomology_IsTateCupProduct
-import Definitions.Def_GroupCohomology_RelationModule
-import Theorems.Thm_Rep_nonempty_res_free_iso_free
-import Theorems.Thm_Rep_isZero_tateCohomology_free_tensor
-import Theorems.Thm_Rep_isZero_tateCohomology_of_retract
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import Definitions.Def_GroupCohomology_CochainCup
+public import Definitions.Def_GroupCohomology_IsGradedCupProduct
+public import Definitions.Def_GroupCohomology_IsTateCupProduct
+public import Definitions.Def_GroupCohomology_RelationModule
+public import Theorems.Thm_Rep_nonempty_res_free_iso_free
+public import Theorems.Thm_Rep_isZero_tateCohomology_free_tensor
+public import Theorems.Thm_Rep_isZero_tateCohomology_of_retract
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_isZero_tateCohomology_res_free
 
 set_option autoImplicit false

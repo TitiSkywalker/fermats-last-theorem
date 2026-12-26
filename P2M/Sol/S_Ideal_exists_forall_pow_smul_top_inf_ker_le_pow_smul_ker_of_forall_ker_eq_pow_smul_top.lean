@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_exists_forall_pow_smul_top_inf_ker_le_pow_smul_ker_of_forall_ker_eq_pow_smul_top
 
 set_option autoImplicit false

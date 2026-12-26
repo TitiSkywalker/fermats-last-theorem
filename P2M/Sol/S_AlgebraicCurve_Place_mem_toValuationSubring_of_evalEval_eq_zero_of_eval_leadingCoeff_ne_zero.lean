@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_mem_toValuationSubring_of_evalEval_eq_zero_of_eval_leadingCoeff_ne_zero
 
 set_option autoImplicit false
@@ -127,7 +133,7 @@ theorem solution
       Nat.lt_succ_of_le natDegree_map_le
     unfold Polynomial.evalEval
     rw [eval_eq_sum_range' hn, eval_finsetSum]
-    simp only [eval_mul, eval_pow, eval_C, coeff_map, hc]
+    simp only [eval_mul, eval_pow, eval_C, coeff_map]
     rfl
   rw [hsum, Finset.sum_range_succ] at hG
 
@@ -138,7 +144,7 @@ theorem solution
     have hunit : IsUnit (⟨c G.natDegree, hc_mem _⟩ : v.toValuationSubring) := by
       rw [← residue_ne_zero_iff_isUnit, v.g2p_residue_mk hv]
       exact (_root_.map_ne_zero _).mpr hval
-    simpa using (ValuationSubring.valuation_eq_one_iff _ _).mp hunit
+    exact (ValuationSubring.valuation_eq_one_iff _ _).mp hunit
   have heq : c G.natDegree * y ^ G.natDegree
       = -∑ i ∈ Finset.range G.natDegree, c i * y ^ i := eq_neg_of_add_eq_zero_right hG
   have h1 : v.toValuationSubring.valuation (c G.natDegree * y ^ G.natDegree)

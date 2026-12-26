@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Theorems.Thm_Subgroup_exists_wild_tame_cyclic_unramified_chain_of_le
-import Theorems.Thm_IntermediateField_exists_le_adjoin_padicEmbedding_image
-import Theorems.Thm_IntermediateField_finiteDimensional_adjoin_padicEmbedding_image
-import Theorems.Thm_localGaloisToGlobal_mem_fixingSubgroup_iff
-import Theorems.Thm_ExtCitation_exists_isFrobeniusAt_apply_primeLocalToGlobal
-import Theorems.Thm_ExtCitation_exists_tame_generator_at_level
-import Theorems.Thm_ExtCitation_exists_frobenius_pow_inv_mul_mem_inertia_sup_level
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Theorems.Thm_Subgroup_exists_wild_tame_cyclic_unramified_chain_of_le
+public import Theorems.Thm_IntermediateField_exists_le_adjoin_padicEmbedding_image
+public import Theorems.Thm_IntermediateField_finiteDimensional_adjoin_padicEmbedding_image
+public import Theorems.Thm_localGaloisToGlobal_mem_fixingSubgroup_iff
+public import Theorems.Thm_ExtCitation_exists_isFrobeniusAt_apply_primeLocalToGlobal
+public import Theorems.Thm_ExtCitation_exists_tame_generator_at_level
+public import Theorems.Thm_ExtCitation_exists_frobenius_pow_inv_mul_mem_inertia_sup_level
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_isSolvable_algEquiv_of_padic
 attribute [-instance] instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
 
@@ -154,7 +159,7 @@ theorem solution
       obtain ⟨s, hs, rfl⟩ := Subgroup.mem_map.mp hx
       haveI : (H.subgroupOf P).Normal := by
         have : (H.subgroupOf P) = ((H.subgroupOf S).comap (Subgroup.inclusion (hPI.trans hIS))) := by
-          ext y; simp [Subgroup.mem_subgroupOf]
+          ext y; simp
         rw [this]; exact Subgroup.Normal.comap hHn _
       have hpow : (⟨(s : primeLocalGaloisGroup qq), hs⟩ : P) ^ ((qq : ℕ) ^ n) ∈ H.subgroupOf P := by
         rw [← hPH]; exact Subgroup.pow_index_mem _ _

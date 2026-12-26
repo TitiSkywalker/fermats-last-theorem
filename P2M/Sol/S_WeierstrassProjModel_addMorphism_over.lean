@@ -1,15 +1,17 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
-import Mathlib.AlgebraicGeometry.Pullbacks
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_addMorphism_over
 
 set_option Elab.async false
+set_option Elab.async true
 
 section MEGA_prelude_sol_lean
 
@@ -423,7 +425,7 @@ theorem kw_lrOuter_toE_over (hcov : KwLRSixUCoverage W)
           (kw_lrPerChart_toE_over W hcov hcompat i j))
         (kw_lrAddMorphismOver_chartIso_hom_base W i j))) ?_
 
-  simp only [kwProjPullbackOpenCoverCR, Scheme.Pullback.openCoverOfLeftRight_f]
+  simp only [Scheme.Pullback.openCoverOfLeftRight_f]
   erw [pullback.lift_fst_assoc]
 
   exact ((Category.assoc _ _ _).trans

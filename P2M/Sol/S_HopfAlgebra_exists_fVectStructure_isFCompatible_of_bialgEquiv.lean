@@ -1,5 +1,11 @@
-import Definitions.Def_HopfAlgebra_FVectStructure
-import P2M.Util
+module
+public import Definitions.Def_HopfAlgebra_FVectStructure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_fVectStructure_isFCompatible_of_bialgEquiv
 
 universe u v w x

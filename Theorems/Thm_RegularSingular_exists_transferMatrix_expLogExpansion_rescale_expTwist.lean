@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.Complex.Exponential
-import P2M.Util
-import P2M.Sol.S_RegularSingular_exists_transferMatrix_expLogExpansion_rescale_expTwist
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import P2M.Util
+public import P2M.Sol.S_RegularSingular_exists_transferMatrix_expLogExpansion_rescale_expTwist
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

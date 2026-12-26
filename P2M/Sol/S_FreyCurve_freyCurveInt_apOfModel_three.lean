@@ -1,9 +1,14 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_FreyPackage
-import Theorems.Thm_FreyCurve_four_dvd_card_reductionMod
-import Theorems.Thm_WeierstrassCurve_card_pos
-import Theorems.Thm_WeierstrassCurve_card_le_two_mul_add_one
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Theorems.Thm_FreyCurve_four_dvd_card_reductionMod
+public import Theorems.Thm_WeierstrassCurve_card_pos
+public import Theorems.Thm_WeierstrassCurve_card_le_two_mul_add_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyCurve_freyCurveInt_apOfModel_three
 
 open WeierstrassCurve FreyPackage

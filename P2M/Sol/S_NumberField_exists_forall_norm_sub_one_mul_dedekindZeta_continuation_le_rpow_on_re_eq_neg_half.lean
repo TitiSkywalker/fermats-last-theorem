@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_NumberField_exists_completedDedekindZeta_package
-import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
-import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-import Theorems.Thm_EulerProduct_norm_tprod_inv_one_sub_mul_natCast_cpow_neg_le_exp
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_NumberField_exists_completedDedekindZeta_package
+public import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
+public import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
+public import Theorems.Thm_EulerProduct_norm_tprod_inv_one_sub_mul_natCast_cpow_neg_le_exp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_forall_norm_sub_one_mul_dedekindZeta_continuation_le_rpow_on_re_eq_neg_half
 
 set_option autoImplicit false
@@ -57,7 +62,7 @@ theorem Gammaℝ_ne_zero_of_re (s : ℂ) (hs : s.re = -1 / 2) : Gammaℝ s ≠ 0
   rw [Ne, Gammaℝ_eq_zero_iff, not_exists]
   intro n h
   have := congrArg Complex.re h
-  simp [hs] at this
+  simp at this
   have h2 : (2 : ℝ) * n = 1 / 2 := by linarith
   have h3 : (4 : ℝ) * n = 1 := by linarith
   have h4 : (4 * n : ℕ) = 1 := by exact_mod_cast h3
@@ -66,7 +71,7 @@ theorem Gammaℝ_ne_zero_of_re (s : ℂ) (hs : s.re = -1 / 2) : Gammaℝ s ≠ 0
 theorem Gamma_ne_zero_of_re (s : ℂ) (hs : s.re = -1 / 2) : Gamma s ≠ 0 := by
   refine Complex.Gamma_ne_zero fun m h => ?_
   have := congrArg Complex.re h
-  simp [hs] at this
+  simp at this
   have h2 : (2 : ℝ) * m = 1 := by linarith
   have h3 : (2 * m : ℕ) = 1 := by exact_mod_cast h2
   omega
@@ -188,7 +193,7 @@ theorem R_eq (R : ℂ → ℂ) (hR : Differentiable ℂ R)
       (differentiable_invGammaFactor K).differentiableOn
   have hgan : AnalyticOnNhd ℂ g ({(0 : ℂ), 1}ᶜ) := hgd.analyticOnNhd isOpen_compl01
   have h2mem : (2 : ℂ) ∈ ({(0 : ℂ), 1}ᶜ : Set ℂ) := by
-    simp only [Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
+    simp only [Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff]
     norm_num
 
   have hVopen : IsOpen {s : ℂ | 1 < s.re} := isOpen_lt continuous_const continuous_re

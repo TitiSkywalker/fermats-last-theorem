@@ -1,19 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_eq_integers_of_forall_mem_adjoin_iff_of_sum_finrank_eq_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_gaussBasis_mem_integralClosure_piResidue_uniqueRepr_of_sum_finrank_eq
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_forall_residue_eq
-import Theorems.Thm_ModularCurve_exists_algHom_xHFunctionFieldBar_div_coe_eq_and_isIntegral_and_finrankAlong_eq
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_laurentBaseChange_qExpFunctionFieldC_le_index
-import Theorems.Thm_ModularCurve_index_gammaH_le_finrank_adjoin_jqModC_qExpFunctionFieldC_residueField
-import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_residueField
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_eq_integers_of_forall_mem_adjoin_iff_of_sum_finrank_eq_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_gaussBasis_mem_integralClosure_piResidue_uniqueRepr_of_sum_finrank_eq
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_forall_residue_eq
+public import Theorems.Thm_ModularCurve_exists_algHom_xHFunctionFieldBar_div_coe_eq_and_isIntegral_and_finrankAlong_eq
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_laurentBaseChange_qExpFunctionFieldC_le_index
+public import Theorems.Thm_ModularCurve_index_gammaH_le_finrank_adjoin_jqModC_qExpFunctionFieldC_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_ProlongationDatum_exists_finset_isIntegral_span_residue_surjective
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.ProjectiveLine.map_mk CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
@@ -51,7 +51,7 @@ theorem residue_eq_zero_of_inv_not_mem {c : L} (hc : c ∈ A) (hci : c⁻¹ ∉ 
   have hinv : ((u⁻¹ : Aˣ) : A) * ⟨c, hc⟩ = 1 := by rw [← hu, Units.inv_mul]
   have hval : (((u⁻¹ : Aˣ) : A) : L) * c = 1 := by
     have := congrArg (fun z : A => (z : L)) hinv
-    simpa using this
+    exact this
   have : (((u⁻¹ : Aˣ) : A) : L) = c⁻¹ := eq_inv_of_mul_eq_one_left hval
   rw [← this]
   exact ((u⁻¹ : Aˣ) : A).2
@@ -268,7 +268,7 @@ theorem mul_finrank_adjoin_le_finrank_adjoin_pow (x : qExpFunctionFieldC K Γ)
     apply hxA
     have hb' : ((b : qExpFunctionFieldC K Γ)) ^ p = x ^ p := by
       have := congrArg (fun z : ↥A' => (z : qExpFunctionFieldC K Γ)) hb
-      simpa using this
+      exact this
     have hbx : (b : qExpFunctionFieldC K Γ) = x := frobenius_inj (qExpFunctionFieldC K Γ) p hb'
     rw [← hbx]
     exact b.2
@@ -313,7 +313,7 @@ theorem mem_or_neg_mem_of_mem_gammaH_sup (N : ℕ) (H : Subgroup (ZMod N)ˣ) (γ
     refine CohCarrier.mem_GammaH_iff.mpr ⟨h0', ?_⟩
     have : CohCarrier.gamma0Units N ⟨-γ, h0'⟩ = -CohCarrier.gamma0Units N ⟨γ, h0⟩ := by
       ext
-      simp only [CohCarrier.val_gamma0Units, Units.val_neg]
+      simp only [Units.val_neg]
       show (((-γ : SL(2, ℤ)) 1 1 : ℤ) : ZMod N) = -(((γ : SL(2, ℤ)) 1 1 : ℤ) : ZMod N)
       rw [Matrix.SpecialLinearGroup.coe_neg, Matrix.neg_apply, Int.cast_neg]
     rw [this, ← hyz, mul_neg_one, neg_neg]
@@ -612,7 +612,7 @@ theorem solution
     apply le_antisymm hsum
     rw [Fintype.sum_bool, e2, e1, hdeg]
     have h3 := Nat.mul_le_mul_right (p + 1) (hle'.trans le_rfl)
-    nlinarith [hpow, h3]
+    linarith [hpow, h3]
 
   have hcomplete : ∀ W : ValuationSubring ↥(xHFunctionFieldBar M H),
       (∀ e ∈ IntermediateField.adjoin (AlgebraicClosure ℚ) ({t} : Set ↥(xHFunctionFieldBar M H)),

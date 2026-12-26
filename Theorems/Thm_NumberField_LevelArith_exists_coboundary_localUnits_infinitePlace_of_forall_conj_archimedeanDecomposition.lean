@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_SIdeleModule
-import P2M.Util
-import P2M.Sol.S_NumberField_LevelArith_exists_coboundary_localUnits_infinitePlace_of_forall_conj_archimedeanDecomposition
+module
+public import Mathlib
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_NumberField_SIdeleModule
+public import P2M.Util
+public import P2M.Sol.S_NumberField_LevelArith_exists_coboundary_localUnits_infinitePlace_of_forall_conj_archimedeanDecomposition
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

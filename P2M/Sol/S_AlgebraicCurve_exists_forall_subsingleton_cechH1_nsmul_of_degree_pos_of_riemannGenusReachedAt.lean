@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import Theorems.Thm_AlgebraicCurve_cechRiemannRoch_of_genusReached
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+public import Theorems.Thm_AlgebraicCurve_cechRiemannRoch_of_genusReached
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_forall_subsingleton_cechH1_nsmul_of_degree_pos_of_riemannGenusReachedAt
 
 set_option autoImplicit false
@@ -47,7 +52,7 @@ theorem finrank_riemannRochSpace_add_eq {K F : Type*} [Field K] [Field F] [Algeb
   let e : ↥(riemannRochSpace (D + P)) ≃ₗ[K] ↥(riemannRochSpace D) :=
     { toFun := fun g => ⟨(g : F) * h, hmem g g.2⟩
       map_add' := fun a b => Subtype.ext (by push_cast; ring),
-      map_smul' := fun c a => Subtype.ext (by simp [Algebra.smul_def, mul_assoc]),
+      map_smul' := fun c a => Subtype.ext (by simp [mul_assoc]),
       invFun := fun g => ⟨(g : F) * h⁻¹, hmem' g g.2⟩,
       left_inv := fun g => Subtype.ext (by simp [mul_assoc, mul_inv_cancel₀ hh]),
       right_inv := fun g => Subtype.ext (by simp [mul_assoc, inv_mul_cancel₀ hh]) }

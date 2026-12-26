@@ -1,9 +1,12 @@
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
-import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
-import P2M.Util
+module
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
 
 open Set Cardinal
@@ -35,7 +38,7 @@ theorem isAlgebraic_adjoin_of_transcendental' (x : F)
 
   have hind : AlgebraicIndepOn K id ({t} : Set F) := by
     rw [AlgebraicIndepOn, algebraicIndependent_unique_type_iff]
-    simpa using ht
+    exact ht
   obtain ⟨S, htS, hS⟩ := exists_isTranscendenceBasis_superset hind
 
   have hcard := hS.lift_cardinalMk_eq hbx

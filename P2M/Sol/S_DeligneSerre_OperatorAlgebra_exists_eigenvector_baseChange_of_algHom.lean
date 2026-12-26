@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DeligneSerre_OperatorAlgebra_exists_eigenvector_baseChange_of_algHom
 
 set_option autoImplicit false
@@ -17,7 +23,7 @@ variable {R E : Type*} [CommRing R] [AddCommGroup E] [Module R E]
 theorem pow_apply_mem (p : Submodule R E) (N : Module.End R E) (hmaps : ∀ x ∈ p, N x ∈ p)
     (x : E) (hx : x ∈ p) (j : ℕ) : (N ^ j) x ∈ p := by
   induction j with
-  | zero => simpa using hx
+  | zero => exact hx
   | succ j ih =>
     rw [pow_succ', Module.End.mul_apply]
     exact hmaps _ ih
@@ -124,7 +130,7 @@ theorem linearIndependent_coeff {I J : Type*} [Fintype I] [Fintype J]
     rw [map_sum, map_zero]
     ext k
     have := congr_fun hy (i, k)
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at this
+    simp only [Finset.sum_apply, Pi.smul_apply, Pi.zero_apply] at this
     simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.coe_zero, Pi.zero_apply]
     convert this using 1
     refine Finset.sum_congr rfl fun j _ => ?_
@@ -324,7 +330,7 @@ theorem main
   have heig : ∀ i, f i v = χ i • (v : F ⊗[𝒪] M) := by
     intro i
     have := congrArg Subtype.val (hv i)
-    simp only [N, LinearMap.coe_restrict_apply, LinearMap.sub_apply,
+    simp only [LinearMap.coe_restrict_apply, LinearMap.sub_apply,
       Module.algebraMap_end_apply, ZeroMemClass.coe_zero] at this
     exact sub_eq_zero.mp this
 

@@ -1,8 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_and_isCompact_setOf_forall_componentAt3_finEmbedN_mem
-import Mathlib.Topology.Algebra.Valued.NormedValued
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_and_isCompact_setOf_forall_componentAt3_finEmbedN_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_gauge3_mul_le_of_isCompact_and_norm_smoothingOperator_le_gauge3_pow
 
 set_option autoImplicit false
@@ -50,12 +54,12 @@ private def archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) : Matr
 private theorem mapMatrix_arch_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (AdelicLevel.adeleArch (𝓞 ℚ) ℚ).mapMatrix (archMat3 g) = g := by
   ext i j
-  simp [archMat3, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply]
+  simp [archMat3, RingHom.mapMatrix_apply, AdelicLevel.adeleArch_apply]
 
 private theorem mapMatrix_fin_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix (archMat3 g) = 1 := by
   ext i j
-  simp [archMat3, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply]
+  simp [archMat3, RingHom.mapMatrix_apply, AdelicLevel.adeleFin_apply]
 
 private theorem archMat3_one : archMat3 1 = 1 :=
   matrixAdele_ext (Fin 3) (𝓞 ℚ) ℚ (by rw [mapMatrix_arch_archMat3, map_one])
@@ -145,8 +149,7 @@ private theorem isCompact_preimage_archEntries3 {T : Set (Fin 3 → Fin 3 → �
   have hof : Continuous fun x : T => Matrix.of x.1 := continuous_subtype_val
   have hinv : Continuous fun x : T => (Matrix.of x.1)⁻¹ := by
     refine continuous_iff_continuousAt.mpr fun x => ?_
-    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := by
-      simpa using NormedRing.inverse_continuousAt (hdet x).unit
+    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := NormedRing.inverse_continuousAt (hdet x).unit
     exact (continuousAt_matrix_inv (Matrix.of x.1) hc).comp (f := fun x : T => Matrix.of x.1) hof.continuousAt
   have hj : Continuous j := by
     refine Units.continuous_iff.mpr ⟨?_, ?_⟩
@@ -427,7 +430,7 @@ private theorem matrixSize_mul_le (k l : GL (Fin 3) L) : matrixSize (k * l) ≤ 
     _ ≤ ∑ _i : Fin 3, ∑ _j : Fin 3, 6 * (matrixSize k * matrixSize l) :=
         Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hterm i j
     _ = 54 * (matrixSize k * matrixSize l) := by
-        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat]
+        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
 
 private theorem continuous_matrixSize : Continuous (matrixSize (L := L)) := by
@@ -465,14 +468,14 @@ private theorem archGauge3_mul_le (g h : AdelicGL 3 (𝓞 F) F) :
       Finset.single_le_sum (f := fun w' => matrixSize (archPlaceComponent3 F w' h))
         (fun _ _ => matrixSize_nonneg _) (Finset.mem_univ w)
     have h3 : 0 ≤ matrixSize (archPlaceComponent3 F w g) := matrixSize_nonneg _
-    nlinarith [mul_le_mul_of_nonneg_left h2 h3]
+    linarith [mul_le_mul_of_nonneg_left h2 h3]
   have hsum : ∑ w : InfinitePlace F, matrixSize (archPlaceComponent3 F w (g * h)) ≤
       54 * M * ∑ w : InfinitePlace F, matrixSize (archPlaceComponent3 F w g) := by
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum fun w _ => hterm w
   unfold archGauge3 archTranslateConst
   rw [← hM]
-  nlinarith [hsum, hM0, hX0, mul_nonneg hM0 hX0]
+  linarith [hsum, hM0, hX0, mul_nonneg hM0 hX0]
 
 private theorem finGauge3_nonneg (g : AdelicGL 3 (𝓞 F) F) : 0 ≤ finGauge3 F g :=
   finprod_nonneg fun _ => NNReal.coe_nonneg _
@@ -637,22 +640,22 @@ private theorem finprod_le_mul_finprod_of_eq_off_finset {ι : Type*} [DecidableE
     set f'' : ι → ℝ := fun w => if w = v then f w else f' w with hf''
     have h0'' : ∀ w, 0 ≤ f'' w := fun w => by
       by_cases hw : w = v
-      · simp only [hf'', hw, if_true]; exact h0 v
-      · simp only [hf'', hw, if_false]; exact h0' w
+      · simp only [hf'', hw]; exact h0 v
+      · simp only [hf'', hw]; exact h0' w
     have heq'' : ∀ w, w ∉ S → f'' w = f w := fun w hw => by
       by_cases hwv : w = v
       · simp only [hf'', hwv, if_true]
       · have hwE : w ∉ insert v S := fun hmem => (Finset.mem_insert.mp hmem).elim hwv hw
-        simp only [hf'', hwv, if_false]
+        simp only [hf'', hwv]
         exact heq w hwE
     have hS'' : ∀ w ∈ S, f'' w ≤ c w * f w := fun w hw => by
       have hwv : w ≠ v := fun hwv => hvS (hwv ▸ hw)
-      simp only [hf'', hwv, if_false]
+      simp only [hf'', hwv]
       exact hE w (Finset.mem_insert_of_mem hw)
     have h1 : ∏ᶠ w, f' w ≤ c v * ∏ᶠ w, f'' w := by
       refine finprod_le_mul_finprod_of_eq_off f'' f' v (hc v) h0'' (fun w hwv => ?_) ?_
       · simp only [hf'', hwv, if_false]
-      · simp only [hf'', if_true]
+      · simp only [hf'']
         exact hE v (Finset.mem_insert_self v S)
     have h2 : ∏ᶠ w, f'' w ≤ (∏ w ∈ S, c w) * ∏ᶠ w, f w := ih f'' h0'' heq'' hS''
     have hcv : 0 ≤ c v := zero_le_one.trans (hc v)
@@ -837,9 +840,9 @@ private theorem one_mem_integralSet : (1 : AdelicGL 3 (𝓞 ℚ) ℚ) ∈ integr
       exact AdelicLevel.zero_mem_integralFiniteAdeles
   intro i j
   refine ⟨?_, ?_⟩
-  · simp only [finEntry, Units.val_one]
+  · simp only [finEntry]
     exact hone i j
-  · simp only [finInvEntry, inv_one, Units.val_one]
+  · simp only [finInvEntry, Units.val_one]
     exact hone i j
 
 private theorem componentAt3_mem_of_mem_integralSet {u : AdelicGL 3 (𝓞 ℚ) ℚ} (hu : u ∈ integralSet)

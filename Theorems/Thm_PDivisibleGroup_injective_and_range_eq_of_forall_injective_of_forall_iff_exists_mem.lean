@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import P2M.Util
-import P2M.Sol.S_PDivisibleGroup_injective_and_range_eq_of_forall_injective_of_forall_iff_exists_mem
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import P2M.Util
+public import P2M.Sol.S_PDivisibleGroup_injective_and_range_eq_of_forall_injective_of_forall_iff_exists_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem PDivisibleGroup.injective_and_range_eq_of_forall_injective_of_forall_iff_exists_mem

@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_ne_zero_mul_eq_isIntegral_of_mem_closure_of_mem_valuationSubring
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -56,9 +61,9 @@ private theorem fracW_isIntegral_tail {A L : Type*} [CommRing A] [Field L] [Alge
     have hle : N ≤ N.comap (LinearMap.mulLeft A t) := by
       refine Submodule.span_le.mpr ?_
       rintro _ ⟨k, hk, rfl⟩
-      simpa using h k (by simpa using hk)
+      exact h k (by simpa using hk)
     intro n hn
-    simpa using hle hn
+    exact hle hn
   intro k hk
   by_cases hkr : k < r
   · rw [ht, Finset.sum_mul]
@@ -217,7 +222,7 @@ private theorem fracW_exists_relation {K₀ L : Type*} [Field K₀] [Field L] (�
     refine ⟨P.map θ, hPm.map θ, ?_⟩
     have hθ : (algebraMap K₀⟮j⟯ L).comp θ = Polynomial.eval₂RingHom (Int.castRingHom L) j := by
       refine Polynomial.ringHom_ext (fun a => ?_) ?_
-      · simp [θ]
+      · simp
       · simp [θ]
     rw [Polynomial.eval₂_map, hθ]
     exact hPy
@@ -343,7 +348,7 @@ theorem solution
         (Polynomial.eval₂RingHom (Int.castRingHom ↥(modularFunctionFieldC k N)) (jGeomGen k N))
         = evalAtJGeom k := by
       refine Polynomial.ringHom_ext (fun a => ?_) ?_
-      · simp [evalAtJGeom]
+      · simp
       · rw [RingHom.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, evalAtJGeom_X, hFL,
           coe_jGeomGen]
     rw [map_zero, Polynomial.hom_eval₂, hθ, hFL, coe_jNGeomGen]

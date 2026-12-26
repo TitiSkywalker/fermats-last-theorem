@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
-import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_exists_coeffH1_map_ringHom_binaryFormRepSL
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_exists_coeffH1_map_ringHom_binaryFormRepSL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_isEigensystemH1_binaryFormRepSL_empty_of_isEigensystemH1_of_ringHom
 
 set_option autoImplicit false
@@ -103,7 +108,7 @@ noncomputable abbrev ρSym : Representation R (Gamma0 N) ↥(BinaryForm R n) :=
 def dMat (ℓ : ℕ) : Matrix (Fin 2) (Fin 2) ℤ := !![(ℓ : ℤ), 0; 0, 1]
 
 theorem dMat_comm (ℓ ℓ' : ℕ) : dMat ℓ * dMat ℓ' = dMat ℓ' * dMat ℓ := by
-  simp only [dMat, Matrix.mul_fin_two, mul_zero, add_zero, zero_add, mul_one, mul_comm]
+  simp only [dMat, Matrix.mul_fin_two, mul_zero, add_zero, mul_one, mul_comm]
 
 theorem binaryFormAlphaAdj_eq (ℓ : ℕ) : binaryFormAlphaAdj R n ℓ = binaryFormRep R n (dMat ℓ) := rfl
 
@@ -354,7 +359,7 @@ theorem mem_span_range [NeZero N] [Algebra (ZMod p) κ] {Φ : H1 (ZMod p) N n �
     apply Subtype.ext
     refine MvPolynomial.ext _ _ fun m => ?_
     rw [Submodule.coe_sum, Finset.sum_apply, Submodule.coe_sum, MvPolynomial.coeff_sum]
-    simp only [Submodule.coe_smul, Pi.smul_apply, MvPolynomial.coeff_smul, hwval, MvPolynomial.coeff_map,
+    simp only [Submodule.coe_smul, Pi.smul_apply, hwval, MvPolynomial.coeff_map,
       smul_eq_mul]
     set c : κ := MvPolynomial.coeff m (((z : Gamma0 N → ↥(BinaryForm κ n)) g : ↥(BinaryForm κ n)) :
       MvPolynomial (Fin 2) κ) with hc

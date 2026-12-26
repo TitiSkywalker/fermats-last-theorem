@@ -1,15 +1,17 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Mathlib
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_coe_nsmul_eq_comp_schemeNsmul
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isFinite_flat_etale_schemeKerStr_of_isUnit
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_schemeKer_comparison
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_levelPiece_isClosedImmersion_finite_flat_finrank
-import Theorems.Thm_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
-import Theorems.Thm_AlgebraicGeometry_IsOpenImmersion_of_isClosedImmersion_of_flat_comp_of_etale
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_finrank_restrict_add_finrank_restrict_of_isCompl
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_coe_nsmul_eq_comp_schemeNsmul
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isFinite_flat_etale_schemeKerStr_of_isUnit
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_schemeKer_comparison
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_levelPiece_isClosedImmersion_finite_flat_finrank
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_finrank_restrict_add_finrank_restrict_of_isCompl
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_levelPiece_unique
 attribute [-instance] kmfloorsGlue_int_three_isPrime kmfloorsGlue_int_bot_isPrime instTopologicallyFGOfFiniteType
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -217,7 +219,7 @@ theorem solution
         (gK.base x₀) = D.g.base ((pullback.fst (E₀.L.schemeNsmul N) (E₀.L.one (𝟙 _)).1).base x₀) := by
       change (gK ≫ pullback.fst _ _).base x₀ = (pullback.fst _ _ ≫ D.g).base x₀
       rw [hgK]
-    simp only [Set.mem_preimage, Set.mem_image, Set.mem_range]
+    simp only [Set.mem_preimage, Set.mem_range]
     constructor
     · rintro ⟨_, ⟨c, rfl⟩, hc⟩
       rw [hx] at hc

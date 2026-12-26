@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_invariant_isAffineOpen_of_finite_of_finiteLocallyFree_equivalenceRelation
 
 set_option autoImplicit false
@@ -64,7 +70,7 @@ def W' : X.Opens :=
 
 theorem mem_W'_iff (w : X) : w ∈ W' s t U ↔ ∀ z : R, t z = w → s z ∈ U ∧ t z ∈ U := by
   change w ∈ (t.base '' _)ᶜ ↔ _
-  simp only [Set.mem_compl_iff, Set.mem_image, not_exists, not_and, SetLike.mem_coe]
+  simp only [Set.mem_compl_iff, Set.mem_image, not_exists, not_and]
   constructor
   · intro h z hz
     by_contra hc
@@ -137,7 +143,7 @@ theorem exists_norm : ∃ N : B → A, ∀ (b : B) (p : PrimeSpectrum A),
     have Ψker : ∀ v, πK v = 0 → Ψ v = v := fun v hv => by
       simp [hΨ, hv]
     have πΨ : ∀ v, πK (Ψ v) = mK (πK v) := fun v => by
-      simp [hΨ, hιK', map_sub]
+      simp [hΨ, hιK']
     constructor
     · intro hΨb
       constructor
@@ -197,7 +203,7 @@ theorem exists_norm : ∃ N : B → A, ∀ (b : B) (p : PrimeSpectrum A),
     have hmem : ((1 : κ) ⊗ₜ[A] b : κ ⊗[A] B) ∈ Q.asIdeal := by
       have : q = Q.comap Algebra.TensorProduct.includeRight.toRingHom := by
         have := congrArg Subtype.val hq'
-        simpa using this.symm
+        exact this.symm
       rw [this] at hbq
       exact hbq
     exact Q.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem hu)
@@ -327,7 +333,7 @@ theorem exists_basicOpen_forall {U : X.Opens} (f : Γ(X, U)) (hD : IsAffineOpen 
       change r ∈ R.basicOpen (R.presheaf.map (homOfLE hVU).op (t.app U f)) ↔ _
       rw [Scheme.basicOpen_res, ← Scheme.preimage_basicOpen]
       change r ∈ (s ⁻¹ᵁ D) ⊓ t ⁻¹ᵁ D ↔ t r ∈ D
-      simp only [Opens.mem_inf]
+      simp only
       exact ⟨fun h => h.2, fun h => ⟨hr, h⟩⟩
 
   have hcomap : ∀ (r : R) (hr : r ∈ s ⁻¹ᵁ D),

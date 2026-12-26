@@ -1,10 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Complex.Trigonometric
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_first_order_euler_of_forcing
 
 set_option autoImplicit false
@@ -48,7 +52,7 @@ theorem main (b : ℂ) (σ A : ℝ) (f h : ℝ → ℂ)
       h3.scomp t h2
     have key := hfeq (Real.exp (-t)) hy
     refine (h1.mul h4).congr_deriv ?_
-    simp only [hG', Complex.real_smul, Complex.ofReal_neg]
+    simp only [Complex.real_smul, Complex.ofReal_neg]
     linear_combination (-Complex.exp (b * (t : ℂ))) * key
 
   set B : ℝ → ℝ := fun t => C₀ * Real.exp (δ * t) with hB
@@ -63,7 +67,7 @@ theorem main (b : ℂ) (σ A : ℝ) (f h : ℝ → ℂ)
     intro t ht
     have hy : 0 < Real.exp (-t) := Real.exp_pos _
     have hy1 : Real.exp (-t) ≤ 1 := by rw [Real.exp_le_one_iff]; linarith
-    have hre : (b * (t : ℂ)).re = b.re * t := by simp [Complex.mul_re]
+    have hre : (b * (t : ℂ)).re = b.re * t := by simp
     have hnorm : ‖G' t‖ = Real.exp (b.re * t) * ‖h (Real.exp (-t))‖ := by
       simp only [hG', norm_neg, norm_mul, Complex.norm_exp, hre]
     have hh' : ‖h (Real.exp (-t))‖ ≤ A' * Real.exp (-t * σ) := by
@@ -93,13 +97,13 @@ theorem main (b : ℂ) (σ A : ℝ) (f h : ℝ → ℂ)
   have hfence := image_norm_le_of_norm_deriv_right_le_deriv_boundary (a := 0) (b := T)
     (fun t _ => (hGder t).continuousAt.continuousWithinAt)
     (fun t _ => (hGder t).hasDerivWithinAt)
-    (B := B) (B' := B') (by rw [hG0]; simp only [hB, mul_zero, Real.exp_zero, mul_one, hC₀]; linarith [div_nonneg hA'0 hδpos.le])
+    (B := B) (B' := B') (by rw [hG0]; simp only [hB, mul_zero, Real.exp_zero, mul_one]; linarith [div_nonneg hA'0 hδpos.le])
     hBder (fun t ht => hbound t ht.1) (x := T) ⟨hT0, le_rfl⟩
 
   have e1 : Real.exp (-T) = y := by rw [hT, neg_neg, Real.exp_log hy]
   have e2 : ∀ c : ℝ, Real.exp (c * T) = y ^ (-c) := fun c => by
     rw [Real.rpow_def_of_pos hy, hT]; congr 1; ring
-  have hre : (b * (T : ℂ)).re = b.re * T := by simp [Complex.mul_re]
+  have hre : (b * (T : ℂ)).re = b.re * T := by simp
   have hGT : ‖G T‖ = y ^ (-b.re) * ‖f y‖ := by
     simp only [hG, norm_mul, Complex.norm_exp, hre, e1, e2]
   have hBT : B T = C₀ * y ^ (-δ) := by simp only [hB, e2]

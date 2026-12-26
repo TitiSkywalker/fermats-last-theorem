@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_app_injective_and_exists_of_forall_isAffineOpen
 
 set_option autoImplicit false
@@ -114,10 +120,10 @@ theorem solution
         ((pullback.fst i₁ i₂).app (i₁ ⁻¹ᵁ V j) (r₁ j)) =
         (pullback.snd i₁ i₂).app (i₂ ⁻¹ᵁ V j) (r₂ j) := by
     intro j
-    simp only [r₁, r₂]
+    simp only [r₁]
     rw [Scheme.Hom.app_apply_map_op, Scheme.Hom.app_apply_map_op, ← hagree]
     generalize (pullback.fst i₁ i₂).app (i₁ ⁻¹ᵁ U) g₁ = t
-    simp only [← CategoryTheory.ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
+    simp only [← CategoryTheory.ConcreteCategory.comp_apply, ← Functor.map_comp]
     rfl
 
   choose fV hfV₁ hfV₂ using fun j : ι => (h (V j) j.2.1 j.2.2).2 (r₁ j) (r₂ j) (hagreeV j)
@@ -130,10 +136,10 @@ theorem solution
     simp only [Prod.mk.injEq]
     refine ⟨?_, ?_⟩
     · rw [Scheme.Hom.app_apply_map_op, Scheme.Hom.app_apply_map_op, hfV₁, hfV₁]
-      simp only [r₁, ← CategoryTheory.ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
+      simp only [r₁, ← CategoryTheory.ConcreteCategory.comp_apply, ← Functor.map_comp]
       rfl
     · rw [Scheme.Hom.app_apply_map_op, Scheme.Hom.app_apply_map_op, hfV₂, hfV₂]
-      simp only [r₂, ← CategoryTheory.ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
+      simp only [r₂, ← CategoryTheory.ConcreteCategory.comp_apply, ← Functor.map_comp]
       rfl
 
   obtain ⟨f, hf, -⟩ := X.sheaf.existsUnique_gluing' V U (fun j => homOfLE j.2.2)

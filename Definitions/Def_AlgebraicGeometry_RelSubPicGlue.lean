@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CategoryTheory_OverTotalPresheaf
-import Definitions.Def_AlgebraicGeometry_LocalRepresentabilityULift
-import Definitions.Def_AlgebraicGeometry_RelSubPicPresheaf
+module
+public import Mathlib
+public import Definitions.Def_CategoryTheory_OverTotalPresheaf
+public import Definitions.Def_AlgebraicGeometry_LocalRepresentabilityULift
+public import Definitions.Def_AlgebraicGeometry_RelSubPicPresheaf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

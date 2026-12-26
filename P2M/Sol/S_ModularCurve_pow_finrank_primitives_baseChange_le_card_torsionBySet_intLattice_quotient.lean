@@ -1,28 +1,24 @@
-import Mathlib
-import Definitions.Def_Dieudonne_ModpRealization
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_CuspForm_LatticeHeckeFamily
-import Definitions.Def_FiniteFlat_ClosureHopf
-import Theorems.Thm_ModularCurve_natCard_dieudonneModule_quot_range_verschiebung_sup_range_map_hecke_eq_card_torsionBySet_intLattice_quotient
-import Theorems.Thm_ModularCurve_exists_finiteFlat_model_jZero_torsion_hecke_of_not_dvd
-import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection_of_operators_surjective
-import Theorems.Thm_HopfAlgebra_existsUnique_bialgHom_ratLocalizedAt_forall_apply_comp_eq_and_bijective_of_addEquiv_of_ne_two
-import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
-import Theorems.Thm_ModularCurve_finiteFlatModel_comul_comp_heckeEndo
-import Theorems.Thm_ModularCurve_finiteFlatModel_heckeEndo_eq_algebraMap_counit_of_mem
-import Theorems.Thm_HopfAlgebra_eq_of_forall_algHom_algebraicClosure_apply_eq_of_flat_ratLocalizedAt
-import Theorems.Thm_Deformation_DieudonneModule_map_surjective_of_surjective
-import Theorems.Thm_Deformation_DieudonneModule_exists_surjective_of
-import Theorems.Thm_Deformation_DieudonneModule_nonempty_ker_verschiebung_addEquiv_primitives
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
-import Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
-import Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_ModpRealization
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_CuspForm_LatticeHeckeFamily
+public import Definitions.Def_FiniteFlat_ClosureHopf
+public import Theorems.Thm_ModularCurve_natCard_dieudonneModule_quot_range_verschiebung_sup_range_map_hecke_eq_card_torsionBySet_intLattice_quotient
+public import Theorems.Thm_ModularCurve_exists_finiteFlat_model_jZero_torsion_hecke_of_not_dvd
+public import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection_of_operators_surjective
+public import Theorems.Thm_ModularCurve_finiteFlatModel_heckeEndo_eq_algebraMap_counit_of_mem
+public import Theorems.Thm_Deformation_DieudonneModule_map_surjective_of_surjective
+public import Theorems.Thm_Deformation_DieudonneModule_nonempty_ker_verschiebung_addEquiv_primitives
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_pow_finrank_primitives_baseChange_le_card_torsionBySet_intLattice_quotient
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.CellDissection.fintypeV AlgebraicCurve.CellDissection.fintypeC AlgebraicCurve.CellDissection.fintypeE AlgebraicCurve.CellDissection.decEqV AlgebraicCurve.CellDissection.decEqC AlgebraicCurve.CellDissection.decEqE ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois TateModule.instModule TateModule.instSMul ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra CartierDual.instAlgebraBaseChangeDual CartierDual.instRingBaseChangeDual CartierDual.instModuleRestrictBaseChange CartierDual.instIsScalarTowerRestrictBaseChange AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing
@@ -75,7 +71,7 @@ noncomputable def theta : (S ⊗[R] H) ⊗[S] (S ⊗[R] H) ≃ₗ[S] S ⊗[R] (H
 
 theorem theta_tmul (s t : S) (h₁ h₂ : H) :
     theta R S H ((s ⊗ₜ[R] h₁) ⊗ₜ[S] (t ⊗ₜ[R] h₂)) = (s * t) ⊗ₜ (h₁ ⊗ₜ h₂) := by
-  simp [theta, AlgebraTensorModule.cancelBaseChange_tmul, smul_tmul', mul_comm]
+  simp [theta, smul_tmul', mul_comm]
 
 theorem theta_comul (s : S) (h : H) :
     theta R S H (Coalgebra.comul (R := S) (s ⊗ₜ[R] h)) = s ⊗ₜ[R] Coalgebra.comul (R := R) h := by
@@ -193,7 +189,7 @@ theorem natCard_quot_range_le_of_surjective
     · rintro _ ⟨x, rfl⟩
       exact ⟨f x, (hV x).symm⟩
     · rintro _ ⟨x, rfl⟩
-      simp [AddSubgroup.mem_comap, hT i hi x]
+      simp [hT i hi x]
   exact Nat.card_le_card_of_surjective _
     (QuotientAddGroup.map_surjective_of_surjective _ _ f (QuotientAddGroup.mk_surjective.comp hf) hle)
 
@@ -494,8 +490,7 @@ theorem solution
             (ZMod p) ⊗[GaloisRep.ratLocalizedAt p] A →ₐ[ZMod p]
               (ZMod p) ⊗[GaloisRep.ratLocalizedAt p] H').toRingHom =
           (algebraMap (ZMod p) ((ZMod p) ⊗[GaloisRep.ratLocalizedAt p] H')).comp
-            (Bialgebra.counitAlgHom (ZMod p) ((ZMod p) ⊗[GaloisRep.ratLocalizedAt p] A)).toRingHom := by
-        exact RingHom.ext fun x => KFF t ht x
+            (Bialgebra.counitAlgHom (ZMod p) ((ZMod p) ⊗[GaloisRep.ratLocalizedAt p] A)).toRingHom := RingHom.ext fun x => KFF t ht x
       have hx0 : Deformation.wittHomMap p n (qF.comp (ψ t)) x = 0 := by
         apply Subtype.ext
         rw [Deformation.coe_wittHomMap, hring, ← Deformation.TruncWitt.map_map,

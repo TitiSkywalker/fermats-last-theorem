@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
-import Theorems.Thm_IsLocalRing_tensorProduct_of_moduleFinite_of_isAlgClosed_residueField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
+public import Theorems.Thm_IsLocalRing_tensorProduct_of_moduleFinite_of_isAlgClosed_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_comul_quotient_bijective_of_completeOrthogonalIdempotents_of_counit_apply_eq_one
 
 set_option autoImplicit false
@@ -432,6 +437,6 @@ theorem solution
   rw [AlgHom.convMul_def]
   simp only [AlgHom.comp_apply]
   rw [hρ', hF, Bialgebra.comulAlgHom_apply, ← hR]
-  simp only [map_sum, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.lift_tmul,
+  simp only [map_sum, Algebra.TensorProduct.lift_tmul,
     Algebra.TensorProduct.lmul'_apply_tmul, AlgHom.comp_apply]
   rfl

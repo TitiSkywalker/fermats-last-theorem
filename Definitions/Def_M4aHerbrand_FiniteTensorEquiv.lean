@@ -1,7 +1,12 @@
-import Definitions.Def_M4aHerbrand_FiniteConorm
-import Definitions.Def_DedekindDomain_FiniteAdeleRing_TensorRestrictedProduct
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_Equiv
-import Mathlib.RingTheory.Flat.TorsionFree
+module
+public import Definitions.Def_M4aHerbrand_FiniteConorm
+public import Definitions.Def_DedekindDomain_FiniteAdeleRing_TensorRestrictedProduct
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_Equiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 
@@ -26,25 +31,25 @@ section shortcut_instances
 
 variable (v : HeightOneSpectrum A) (w' : HeightOneSpectrum B)
 
-private instance : IsUniformAddGroup (WithVal (v.valuation K)) := inferInstance
-private noncomputable instance : AddCommGroup (v.adicCompletion K) := inferInstance
-private noncomputable instance : AddCommMonoid (v.adicCompletion K) := inferInstance
-private noncomputable instance : CommRing (v.adicCompletion K) := inferInstance
-private noncomputable instance : Ring (v.adicCompletion K) := inferInstance
-private noncomputable instance : Module A (v.adicCompletion K) := inferInstance
-private noncomputable instance : AddCommGroup (B ⊗[A] v.adicCompletion K) := inferInstance
-private noncomputable instance : AddCommMonoid (B ⊗[A] v.adicCompletion K) := inferInstance
-private noncomputable instance : CommRing (B ⊗[A] v.adicCompletion K) := inferInstance
-private noncomputable instance : Module B (B ⊗[A] v.adicCompletion K) := inferInstance
-private instance : IsUniformAddGroup (WithVal (w'.valuation L)) := inferInstance
-private noncomputable instance : AddCommGroup (w'.adicCompletion L) := inferInstance
-private noncomputable instance : AddCommMonoid (w'.adicCompletion L) := inferInstance
-private noncomputable instance : CommRing (w'.adicCompletion L) := inferInstance
-private noncomputable instance : Ring (w'.adicCompletion L) := inferInstance
-private noncomputable instance : AddCommGroup ((w : v.Extension B) → w.1.adicCompletion L) := inferInstance
-private noncomputable instance : AddCommMonoid ((w : v.Extension B) → w.1.adicCompletion L) := inferInstance
-private noncomputable instance : CommRing ((w : v.Extension B) → w.1.adicCompletion L) := inferInstance
-private noncomputable instance : Module B ((w : v.Extension B) → w.1.adicCompletion L) := inferInstance
+instance : IsUniformAddGroup (WithVal (v.valuation K)) := inferInstance
+noncomputable instance : AddCommGroup (v.adicCompletion K) := inferInstance
+noncomputable instance : AddCommMonoid (v.adicCompletion K) := inferInstance
+noncomputable instance : CommRing (v.adicCompletion K) := inferInstance
+noncomputable instance : Ring (v.adicCompletion K) := inferInstance
+noncomputable instance : Module A (v.adicCompletion K) := inferInstance
+noncomputable instance : AddCommGroup (B ⊗[A] v.adicCompletion K) := inferInstance
+noncomputable instance : AddCommMonoid (B ⊗[A] v.adicCompletion K) := inferInstance
+noncomputable instance : CommRing (B ⊗[A] v.adicCompletion K) := inferInstance
+noncomputable instance : Module B (B ⊗[A] v.adicCompletion K) := inferInstance
+instance : IsUniformAddGroup (WithVal (w'.valuation L)) := inferInstance
+noncomputable instance : AddCommGroup (w'.adicCompletion L) := inferInstance
+noncomputable instance : AddCommMonoid (w'.adicCompletion L) := inferInstance
+noncomputable instance : CommRing (w'.adicCompletion L) := inferInstance
+noncomputable instance : Ring (w'.adicCompletion L) := inferInstance
+noncomputable instance : AddCommGroup ((w : v.Extension B) → w.1.adicCompletion L) := inferInstance
+noncomputable instance : AddCommMonoid ((w : v.Extension B) → w.1.adicCompletion L) := inferInstance
+noncomputable instance : CommRing ((w : v.Extension B) → w.1.adicCompletion L) := inferInstance
+noncomputable instance : Module B ((w : v.Extension B) → w.1.adicCompletion L) := inferInstance
 
 end shortcut_instances
 

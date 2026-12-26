@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Theorems.Thm_AlgebraicCurve_CurveModel_ord_placeOfPoint_ffEquiv_symm_algebraMap_eq_one_of_maximalIdeal_eq_span
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_map_stalkMap_maximalIdeal_eq_of_etale_restrict
-import Theorems.Thm_MvPolynomial_CrossingQuotient_maximalIdeal_stalk_eq_span_germ_V_sub
-import Theorems.Thm_AlgebraicGeometry_exists_baseChange_chart_isPullback_of_isPullback
-import Theorems.Thm_MvPolynomial_CrossingQuotient_exists_algEquiv_tensorProduct_apply_U_and_apply_V
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ord_placeOfPoint_ffEquiv_symm_algebraMap_eq_one_of_maximalIdeal_eq_span
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_map_stalkMap_maximalIdeal_eq_of_etale_restrict
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_maximalIdeal_stalk_eq_span_germ_V_sub
+public import Theorems.Thm_AlgebraicGeometry_exists_baseChange_chart_isPullback_of_isPullback
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_exists_algEquiv_tensorProduct_apply_U_and_apply_V
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_ord_read_chart_sub_algebraMap_eq_one_of_section_of_chart
 
 set_option autoImplicit false
@@ -215,7 +218,7 @@ theorem aux_B1_model_point
     exact h1
   have hψV : ψ.hom (CrossingQuotient.V (algebraMap O K t)) = y₀ := by
     have h1 := congrArg (fun φ => (CommRingCat.Hom.hom φ) (CrossingQuotient.V t)) hθR
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp, Function.comp_apply] at h1
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h1
     rw [hψ, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, heRV, hy₀]
     exact h1
   obtain ⟨L, hLdef⟩ : ∃ L : CrossingQuotient K (algebraMap O K t) →+* K,
@@ -555,7 +558,7 @@ theorem solution
         rw [CommRingCat.ofHom_comp, Spec.map_comp, ← hχ, Category.assoc, hover]
         exact hs₁
       have h2 := congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
-      simpa using h2
+      exact h2
     have hχK : (A.subtype.comp χ).comp (algebraMap O (CrossingQuotient O (((p : ℕ) : O) ^ e))) = jO := by
       rw [RingHom.comp_assoc, hχO, hιA]
     have hK2pt := hK2 (A.subtype.comp χ) hχK (g.base ⟨xW.1, hxVU'⟩) zQ hzQpt hzQ₁ hzQ₂

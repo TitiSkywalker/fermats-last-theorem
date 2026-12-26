@@ -1,5 +1,11 @@
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eq_of_isPrincipal_sub_of_finrank_riemannRochSpace_eq_one
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ theorem ModularCurve.S1Aux.ord_algebraMap {K F : Type*} [Field K] [Field F] [Alg
     ext
     simp [ha]
   have := v.ord_coe_unit hu.unit
-  simpa using this
+  exact this
 
 theorem solution (N : ℕ) [NeZero N]
     {D D' : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N)} (hD : 0 ≤ D) (hD' : 0 ≤ D')
@@ -36,8 +42,7 @@ theorem solution (N : ℕ) [NeZero N]
   have hne : (⟨1, hone⟩ : ↥(riemannRochSpace D)) ≠ 0 := by
     intro e; exact one_ne_zero (congrArg Subtype.val e)
   obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_nonzero' _ hne).mp h1 ⟨h, hmem⟩
-  have e1 : a • (1 : modularFunctionFieldBar N) = h := by
-    simpa using congrArg Subtype.val ha
+  have e1 : a • (1 : modularFunctionFieldBar N) = h := congrArg Subtype.val ha
   have hval : h = algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) a := by
     rw [Algebra.algebraMap_eq_smul_one]; exact e1.symm
   have ha0 : a ≠ 0 := by

@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_posDef_hermitian_skew_diagAction_tensor_homogeneous_and_casimir_tmul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_so3Triple_typeOne_ker_identities_and_decomposition
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_basis_forall_apply_eq_sum_single_sub_single_smul_of_typeOne
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_sum_aeval_trace_pow_smul_pow_of_matrix_map_rotationDerivation_eq_commutator
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_posDef_hermitian_skew_diagAction_tensor_homogeneous_and_casimir_tmul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_so3Triple_typeOne_ker_identities_and_decomposition
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_basis_forall_apply_eq_sum_single_sub_single_smul_of_typeOne
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_sum_aeval_trace_pow_smul_pow_of_matrix_map_rotationDerivation_eq_commutator
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_mem_span_invariant_mul_of_diagCasimir_add_two_eq_zero
 
 set_option autoImplicit false
@@ -131,7 +136,7 @@ theorem isHomogeneous_Y_pow (n : ℕ) (a b : Fin 3) : ((admY ^ n) a b).IsHomogen
 
 theorem D_expand (i j : Fin 3) (q : admP) : admD i j q = ∑ v : admIdx, admD i j (X v) * pderiv v q := by
   induction q using MvPolynomial.induction_on with
-  | C a => simp [derivation_C]
+  | C a => simp
   | add p q hp hq => simp only [map_add, hp, hq, mul_add, Finset.sum_add_distrib]
   | mul_X p v hp =>
     rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, hp]
@@ -159,7 +164,7 @@ theorem isHomogeneous_D_X (i j : Fin 3) (v : admIdx) : (admD i j (X v)).IsHomoge
   refine IsHomogeneous.sum _ _ _ fun c _ => ?_
   have h1 := (zero_add 1) ▸ (isHomogeneous_single_sub i j v.1.1 c).mul (isHomogeneous_Y c v.1.2)
   have h2 := (add_zero 1) ▸ (isHomogeneous_Y v.1.1 c).mul (isHomogeneous_single_sub i j c v.1.2)
-  simpa only [sub_mul, mul_sub] using h1.sub h2
+  simpa only [sub_mul] using h1.sub h2
 
 theorem isHomogeneous_pderiv_monomial (v : admIdx) (α : admIdx →₀ ℕ) (c : ℂ) {n : ℕ} (hα : α.degree = n) :
     (pderiv v (monomial α c)).IsHomogeneous (n - 1) := by
@@ -290,7 +295,7 @@ noncomputable def coordW (bW : Module.Basis (Fin 3 × Fin r) ℂ W) (k : Fin 3 �
 
 theorem coordW_tmul (bW : Module.Basis (Fin 3 × Fin r) ℂ W) (k : Fin 3 × Fin r) (q : P') (w : W) :
     coordW bW k (q ⊗ₜ[ℂ] w) = (bW.repr w k) • q := by
-  simp [coordW, Module.Basis.coord_apply]
+  simp [coordW]
 
 theorem eq_sum_coordW_tmul (bW : Module.Basis (Fin 3 × Fin r) ℂ W) (x : P' ⊗[ℂ] W) :
     x = ∑ k : Fin 3 × Fin r, coordW bW k x ⊗ₜ[ℂ] bW k := by
@@ -329,7 +334,7 @@ theorem coordW_map_right (bW : Module.Basis (Fin 3 × Fin r) ℂ W) (k : Fin 3 �
   induction x using TensorProduct.induction_on with
   | zero => simp
   | tmul q w =>
-    simp only [TensorProduct.map_tmul, LinearMap.id_apply, coordW_tmul, smul_smul, ← Finset.sum_smul]
+    simp only [TensorProduct.map_tmul, coordW_tmul, smul_smul, ← Finset.sum_smul]
     congr 1
     rw [repr_map_eq_sum]
     exact Finset.sum_congr rfl fun bs _ => mul_comm _ _
@@ -554,8 +559,7 @@ theorem std_of_pole {Z : Type*} [AddCommGroup Z] [Module ℂ Z] (t : Fin 3 → F
   have f2 : ∀ (hh : 2 < 3), (⟨2, hh⟩ : Fin 3) = 2 := fun _ => rfl
   intro i j c
   fin_cases i <;> fin_cases j <;> fin_cases c <;>
-    simp [f2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
-      Matrix.tail_cons, z, n10, n20, n21, h01, h12, h02, h1202, h0212, d1, d2]
+    simp [f2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.tail_cons, z, n10, n20, n21, h01, h12, h02, h1202, h0212, d1, d2]
 
 end KerGlueDicho
 
@@ -586,7 +590,7 @@ theorem comm_casimir {Z : Type*} [AddCommGroup Z] [Module ℂ Z] (t : Fin 3 → 
   have f2 : ∀ (hh : 2 < 3), (⟨2, hh⟩ : Fin 3) = 2 := fun _ => rfl
   fin_cases i <;> fin_cases j <;>
     simp only [f2, Fin.isValue, Fin.mk_one, Fin.zero_eta, z, n10, n20, n21, map_neg, map_add, map_sub, map_zero,
-      neg_zero, zero_add, add_zero, s21, s31, s32, neg_add, neg_sub, neg_neg] <;>
+      neg_zero, zero_add, add_zero, s21, s31, s32, neg_sub, neg_neg] <;>
     abel
 
 end KerGlueDicho
@@ -599,11 +603,11 @@ open MvPolynomial Matrix
 
 theorem DM_K (i j k l : Fin 3) : DM i j (admK k l) = 0 := by
   ext a b
-  simp only [DM, Matrix.map_apply, admK, Matrix.sub_apply, Matrix.single_apply, Matrix.zero_apply]
+  simp only [DM, Matrix.map_apply, admK, Matrix.sub_apply, Matrix.single_apply]
   split_ifs <;> simp
 
 theorem DM_sub (i j : Fin 3) (M N : Matrix (Fin 3) (Fin 3) admP) : DM i j (M - N) = DM i j M - DM i j N := by
-  ext a b; simp [DM, Matrix.map_apply]
+  ext a b; simp [DM]
 
 theorem DM_comm_Y (i j k l : Fin 3) :
     DM i j (admK k l * admY - admY * admK k l) =
@@ -630,12 +634,12 @@ theorem K_comm_01_02 : admK 0 2 * admK 0 1 - admK 0 1 * admK 0 2 = admK 1 2 := b
 theorem K_comm_01_12 : admK 1 2 * admK 0 1 - admK 0 1 * admK 1 2 = -admK 0 2 := by
   ext a b
   fin_cases a <;> fin_cases b <;>
-    simp [admK, Matrix.mul_apply, Matrix.sub_apply, Matrix.single_apply]
+    simp [admK, Matrix.mul_apply, Matrix.single_apply]
 
 theorem K_comm_02_12 : admK 1 2 * admK 0 2 - admK 0 2 * admK 1 2 = admK 0 1 := by
   ext a b
   fin_cases a <;> fin_cases b <;>
-    simp [admK, Matrix.mul_apply, Matrix.sub_apply, Matrix.single_apply]
+    simp [admK, Matrix.mul_apply, Matrix.single_apply]
 
 theorem X_eq_Y (v : admIdx) : (X v : admP) = admY v.1.1 v.1.2 := by
   obtain ⟨⟨a, b⟩, hab⟩ := v
@@ -715,7 +719,7 @@ theorem theta_rel₁ : ∀ x : admP ⊗[ℂ] W, θ ρ 0 1 (θ ρ 0 2 x) - θ ρ 
       LinearMap.neg_apply, θ_tmul, TensorProduct.tmul_neg, neg_sub]
     abel
   have := congrArg (fun f : admP ⊗[ℂ] W →ₗ[ℂ] admP ⊗[ℂ] W => f x) h
-  simpa using this
+  exact this
 
 include hrel₂ in
 theorem theta_rel₂ : ∀ x : admP ⊗[ℂ] W, θ ρ 0 1 (θ ρ 1 2 x) - θ ρ 1 2 (θ ρ 0 1 x) = θ ρ 0 2 x := by
@@ -726,7 +730,7 @@ theorem theta_rel₂ : ∀ x : admP ⊗[ℂ] W, θ ρ 0 1 (θ ρ 1 2 x) - θ ρ 
       θ_tmul, TensorProduct.neg_tmul]
     abel
   have := congrArg (fun f : admP ⊗[ℂ] W →ₗ[ℂ] admP ⊗[ℂ] W => f x) h
-  simpa using this
+  exact this
 
 include hrel₃ in
 theorem theta_rel₃ : ∀ x : admP ⊗[ℂ] W, θ ρ 0 2 (θ ρ 1 2 x) - θ ρ 1 2 (θ ρ 0 2 x) = -θ ρ 0 1 x := by
@@ -737,7 +741,7 @@ theorem theta_rel₃ : ∀ x : admP ⊗[ℂ] W, θ ρ 0 2 (θ ρ 1 2 x) - θ ρ 
       LinearMap.neg_apply, θ_tmul, TensorProduct.tmul_neg, neg_sub]
     abel
   have := congrArg (fun f : admP ⊗[ℂ] W →ₗ[ℂ] admP ⊗[ℂ] W => f x) h
-  simpa using this
+  exact this
 
 include hanti hrel₁ hrel₂ hrel₃ in
 
@@ -965,7 +969,7 @@ theorem solution
   have m0 := pole _ (hXθ 0 2 _ hθθ) hk0 0
   have m1 := pole _ (hXθ 1 2 _ hθθ) hk1 1
   have m2 := pole _ (X₁.add_mem hkX hθθ) hk2 2
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
+  simp only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
     Matrix.tail_cons] at m0 m1 m2
   rw [hksum]
   exact (span₁ W n).add_mem ((span₁ W n).add_mem m0 m1) m2

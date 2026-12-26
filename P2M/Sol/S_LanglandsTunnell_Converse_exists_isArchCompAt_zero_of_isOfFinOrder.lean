@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Theorems.Thm_LanglandsTunnell_Converse_exists_isArchCompAt_of_isReal
-import Theorems.Thm_LanglandsTunnell_Converse_exists_isArchCompAt_of_isComplex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_isArchCompAt_of_isReal
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_isArchCompAt_of_isComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_isArchCompAt_zero_of_isOfFinOrder
 
 set_option autoImplicit false
@@ -85,7 +90,7 @@ theorem exists_unit_of_isComplex {w : InfinitePlace K} (hw : w.IsComplex) (c : �
 
 theorem ofReal_exp_cpow (t : ℝ) (u : ℂ) : ((Real.exp t : ℝ) : ℂ) ^ u = exp (t * u) := by
   rw [Complex.ofReal_exp, Complex.cpow_def_of_ne_zero (Complex.exp_ne_zero _),
-    Complex.log_exp (by simpa using Real.pi_pos) (by simpa using Real.pi_pos.le)]
+    Complex.log_exp (by simpa using Real.pi_pos) (Real.pi_pos.le)]
 
 theorem exponent_eq_zero {χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ} (hfin : IsOfFinOrder χ) {w : InfinitePlace K}
     {u : ℂ} {a : ℤ} (h : IsArchCompAt K χ w u a)

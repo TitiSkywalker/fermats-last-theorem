@@ -1,8 +1,12 @@
-import Definitions.Def_LanglandsTunnell_JLData
-import Definitions.Def_LanglandsTunnell_ArchEpsilon
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+module
+public import Definitions.Def_LanglandsTunnell_JLData
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

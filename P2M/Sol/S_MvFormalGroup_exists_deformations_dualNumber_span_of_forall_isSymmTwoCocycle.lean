@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Theorems.Thm_MvFormalGroup_exists_toPowerSeries_eq_subst_eps_smul_and_exists_isSymmTwoCocycle_of_map_fstHom_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Theorems.Thm_MvFormalGroup_exists_toPowerSeries_eq_subst_eps_smul_and_exists_isSymmTwoCocycle_of_map_fstHom_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_deformations_dualNumber_span_of_forall_isSymmTwoCocycle
 
 set_option autoImplicit false
@@ -28,7 +33,7 @@ theorem map_toPowerSeries_fun (F : MvFormalGroup g R) (f : R →+* S) :
 private theorem _root_.P2mFGTangentDict.map_map (F : MvFormalGroup g R) (f : R →+* S) (f' : S →+* T) :
     (F.map f).map f' = F.map (f'.comp f) := by
   ext i d
-  simp [map_toPowerSeries, MvPowerSeries.map_map]
+  simp [map_toPowerSeries]
 
 p2m_export "P2mFGTangentDict" "map_map"
 private theorem _root_.P2mFGTangentDict.map_id (F : MvFormalGroup g R) : F.map (RingHom.id R) = F := by
@@ -43,7 +48,7 @@ theorem isComm_map (F : MvFormalGroup g R) [F.IsComm] (f : R →+* S) : (F.map f
   have hz : ∀ s : Fin g ⊕ Fin g, ((Sum.elim
       (fun j => (X (Sum.inr j) : MvPowerSeries (Fin g ⊕ Fin g) R))
       fun j => X (Sum.inl j)) s).constantCoeff = 0 := by
-    rintro (j | j) <;> simp [constantCoeff_X]
+    rintro (j | j) <;> simp
   have key := congrArg (MvPowerSeries.map f) (MvFormalGroup.IsComm.comm (F := F) i)
   rw [map_subst (hasSubst_of_constantCoeff_zero hz)] at key
   have hfam : (fun s => MvPowerSeries.map f ((Sum.elim
@@ -263,7 +268,7 @@ theorem subst_elim_eps_eps {u v : Fin n → MvPowerSeries τ k}
     rw [Fintype.sum_sum_type]
     simp only [lift_toPowerSeries, coeff_map, F₀.coeff_single_inl, F₀.coeff_single_inr]
     simp only [apply_ite, map_one, map_zero, ite_mul, one_mul, zero_mul,
-      Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      Finset.sum_ite_eq, Finset.mem_univ]
     show coeff e (c (Sum.inl i)) + coeff e (c (Sum.inr i)) = _
     rw [hc]
     simp only [Sum.elim_inl, Sum.elim_inr, map_add, smul_add]
@@ -711,7 +716,7 @@ theorem isSymmTwoCocycle_sum {ι' : Type*} (s : Finset ι') (c : ι' → k)
     F₀.IsSymmTwoCocycle (∑ m ∈ s, c m • Γ m) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using MvFormalGroup.IsSymmTwoCocycle.zero F₀
+  | empty => exact MvFormalGroup.IsSymmTwoCocycle.zero F₀
   | @insert a s ha ih =>
     rw [Finset.sum_insert ha]
     exact isSymmTwoCocycle_add (isSymmTwoCocycle_smul (c a) (h a)) ih
@@ -763,7 +768,7 @@ theorem solution
   have hsng : ∀ i₀ j l, F₀.IsSymmTwoCocycle (sng i₀ j l) := by
     intro i₀ j l
     by_cases hl : l = i₀
-    · simp only [sng, hl, if_true]; exact hΓ j
+    · simp only [sng, hl]; exact hΓ j
     · simp only [sng, hl, if_false]; exact MvFormalGroup.IsSymmTwoCocycle.zero F₀
   let e : Fin n × Fin r ≃ Fin (n * r) := finProdFinEquiv
   let D : Fin (n * r) → MvFormalGroup n (DualNumber k) :=

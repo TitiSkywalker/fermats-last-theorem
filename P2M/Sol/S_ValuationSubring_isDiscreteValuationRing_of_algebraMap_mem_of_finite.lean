@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Subalgebra_isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Subalgebra_isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
 
 set_option autoImplicit false
@@ -50,7 +55,7 @@ theorem main {A K L : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Rin
     obtain ⟨y, hy⟩ := hF.mul_inv_cancel hne
     have hy' : x⁻¹ * (y : L) = 1 := by
       have := congrArg Subtype.val hy
-      simpa using this
+      exact this
     have hyx : (y : L) = x := by
       have h1 : x * (x⁻¹ * (y : L)) = x := by rw [hy', mul_one]
       rwa [← mul_assoc, mul_inv_cancel₀ hx0, one_mul] at h1

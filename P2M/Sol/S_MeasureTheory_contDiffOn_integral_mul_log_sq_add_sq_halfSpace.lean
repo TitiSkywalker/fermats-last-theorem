@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_contDiffOn_integral_mul_log_sq_add_sq_halfSpace
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem abs_θk_le (s ρ : ℝ) : |θk s ρ| ≤ π := by
 theorem abs_Lk_le {s ρ M : ℝ} (hs : s ≠ 0) (hρ : |ρ| ≤ M) :
     |Lk s ρ| ≤ |Real.log (s ^ 2)| + Real.log (1 + s ^ 2) + Real.log (1 + M ^ 2) := by
   have hs2 : 0 < s ^ 2 := by positivity
-  have h1 : 0 ≤ Real.log (1 + s ^ 2) := Real.log_nonneg (by nlinarith)
+  have h1 : 0 ≤ Real.log (1 + s ^ 2) := Real.log_nonneg (by linarith)
   have h2 : 0 ≤ Real.log (1 + M ^ 2) := Real.log_nonneg (by nlinarith)
   unfold Lk
   by_cases hle : s ^ 2 + ρ ^ 2 < 1
@@ -48,7 +54,7 @@ theorem abs_Lk_le {s ρ M : ℝ} (hs : s ≠ 0) (hρ : |ρ| ≤ M) :
     rw [abs_of_nonneg hpos]
     have hρ2 : ρ ^ 2 ≤ M ^ 2 := by
       have : |ρ| ^ 2 ≤ M ^ 2 := pow_le_pow_left₀ (abs_nonneg _) hρ 2
-      simpa [sq_abs] using this
+      simpa using this
     have hprod : s ^ 2 + ρ ^ 2 ≤ (1 + s ^ 2) * (1 + M ^ 2) := by nlinarith
     calc Real.log (s ^ 2 + ρ ^ 2) ≤ Real.log ((1 + s ^ 2) * (1 + M ^ 2)) :=
           Real.log_le_log (by linarith) hprod
@@ -337,7 +343,7 @@ theorem integral_eq_intervalIntegral {f : ℝ → ℂ} {R : ℝ} (hf : ∀ a, R 
   rw [intervalIntegral.integral_of_le (by linarith [abs_nonneg R]), setIntegral_eq_integral_of_forall_compl_eq_zero]
   intro a ha
   apply hf
-  simp only [Set.mem_Ioc, not_and_or, not_lt, not_le] at ha
+  simp only [Set.mem_Ioc, not_and_or, not_le] at ha
   rcases ha with ha | ha
   · calc R ≤ |R| := le_abs_self R
       _ < |R| + 1 := by linarith
@@ -487,7 +493,7 @@ theorem hasFDerivAt_op (K dK : ℝ → ℝ → ℝ) {ρ₀ : ℝ} (hρ₀ : 0 < 
         show (dK a ρ₀) • ((h (e, a)) • (sndC : E × ℝ →L[ℝ] ℂ)) = 0
         exact ContinuousLinearMap.ext fun v => by simp [hz1 e a (lt_abs_of_not_mem_Icc ha)]
     show (∫ a, F' p₀ a) = _
-    simp only [hF', hp₀]
+    simp only [hp₀]
     rw [integral_add hint1 hint2]
     congr 1
     · have hint0 : Integrable (fun a : ℝ => (K a ρ₀) • Deh h (e, a)) := by
@@ -498,7 +504,7 @@ theorem hasFDerivAt_op (K dK : ℝ → ℝ → ℝ) {ρ₀ : ℝ} (hρ₀ : 0 < 
           exact ContinuousLinearMap.ext fun v => by simp [hz2 e a (lt_abs_of_not_mem_Icc ha)]
       have := ((ContinuousLinearMap.compL ℝ (E × ℝ) E ℂ).flip (ContinuousLinearMap.fst ℝ E ℝ)).integral_comp_comm
         hint0
-      simp only [ContinuousLinearMap.flip_apply, ContinuousLinearMap.compL_apply, map_smul] at this
+      simp only [ContinuousLinearMap.flip_apply, ContinuousLinearMap.compL_apply] at this
       exact this
     · simp_rw [← smul_assoc]
       rw [integral_smul_const]
@@ -596,7 +602,7 @@ theorem continuous_dθk_right {ρ : ℝ} (hρ : 0 < ρ) : Continuous fun a : ℝ
 theorem abs_dLk_le (a : ℝ) {ρ : ℝ} (hρ : 0 < ρ) : |dLk a ρ| ≤ 2 / ρ := by
   unfold dLk
   rw [abs_of_nonneg (by positivity), div_le_div_iff₀ (by positivity) hρ]
-  nlinarith [sq_nonneg a]
+  linarith [sq_nonneg a]
 
 theorem abs_dθk_le (a : ℝ) {ρ : ℝ} (hρ : 0 < ρ) : |dθk a ρ| ≤ 2 / ρ := by
   unfold dθk
@@ -657,7 +663,7 @@ theorem closure_openHalfSpace :
 theorem convex_openHalfSpace : Convex ℝ ({p : E × ℝ | 0 < p.2} : Set (E × ℝ)) := by
   intro a ha b hb s t hs ht hst
   show (0 : ℝ) < (s • a + t • b).2
-  simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]
+  simp only [Prod.snd_add, Prod.smul_snd]
   rcases hs.eq_or_lt with h0 | hspos
   · subst h0; rw [zero_add] at hst; subst hst; simpa using hb
   · exact add_pos_of_pos_of_nonneg (mul_pos hspos ha) (mul_nonneg ht hb.le)
@@ -714,7 +720,7 @@ theorem uniqueDiffOn_H : UniqueDiffOn ℝ ({p : E × ℝ | 0 ≤ p.2} : Set (E �
   refine uniqueDiffOn_convex ?_ ⟨((0 : E), (1 : ℝ)), ?_⟩
   · intro a ha b hb s t hs ht _
     show (0 : ℝ) ≤ (s • a + t • b).2
-    simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]
+    simp only [Prod.snd_add, Prod.smul_snd]
     exact add_nonneg (mul_nonneg hs ha) (mul_nonneg ht hb)
   · rw [mem_interior_iff_mem_nhds]
     exact Filter.mem_of_superset (isOpen_openHalfSpace.mem_nhds (by show (0 : ℝ) < 1; norm_num))

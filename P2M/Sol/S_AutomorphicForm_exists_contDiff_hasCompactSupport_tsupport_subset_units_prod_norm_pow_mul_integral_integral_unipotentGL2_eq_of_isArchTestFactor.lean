@@ -1,13 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
-import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_mem_borelSubgroup_mul_eq_and_isCompact_iInf_rowIsometrySubgroup
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_mem_borelSubgroup_mul_eq_and_isCompact_iInf_rowIsometrySubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_contDiff_hasCompactSupport_tsupport_subset_units_prod_norm_pow_mul_integral_integral_unipotentGL2_eq_of_isArchTestFactor
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
 
@@ -114,7 +114,7 @@ theorem conjM_archEntries (k : GA) (u z : (Kinf)ˣ) (x : Kinf) :
       Matrix (Fin 2) (Fin 2) Kinf) = !![(z : Kinf) * u, (z : Kinf) * u * x; 0, (z : Kinf)] := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [diagUnits2, unipotentGL2, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [unipotentGL2, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_two]
   have hMm : ∀ l r, Mmat K ![InfiniteAdeleRing.ringEquiv_mixedSpace K (u : Kinf),
         InfiniteAdeleRing.ringEquiv_mixedSpace K (z : Kinf)] (InfiniteAdeleRing.ringEquiv_mixedSpace K x) l r =
       InfiniteAdeleRing.ringEquiv_mixedSpace K
@@ -124,7 +124,7 @@ theorem conjM_archEntries (k : GA) (u z : (Kinf)ˣ) (x : Kinf) :
     rw [hM]
     fin_cases l <;> fin_cases r <;>
       simp only [Fin.zero_eta, Fin.mk_one, Mmat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.head_cons, Matrix.head_fin_const, map_mul, map_zero]
+        Matrix.head_fin_const, map_mul, map_zero]
   funext i j
   simp only [conjM, archEntries_apply, hMm, ← map_mul, ← map_sum]
   congr 1
@@ -226,7 +226,7 @@ theorem coe_theta (u z : (Kinf)ˣ) (x : Kinf) :
     ((theta K u z x : GA) : Matrix (Fin 2) (Fin 2) Kinf) = !![(z : Kinf) * u, (z : Kinf) * u * x; 0, (z : Kinf)] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [theta, diagUnits2, unipotentGL2, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [theta, unipotentGL2, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_two]
 
 omit [NumberField K] in
 
@@ -247,7 +247,7 @@ theorem inv_entries_of_upper {g : GA} (hg : (g : Matrix (Fin 2) (Fin 2) Kinf) 1 
     obtain ⟨a, ha⟩ := h00u
     rw [← ha] at e10
     have := congrArg (· * (a⁻¹ : (Kinf)ˣ).val) e10
-    simpa [mul_assoc] using this
+    simpa using this
   refine ⟨?_, ?_⟩
   · have h := congrFun (congrFun h1 0) 0
     rw [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hg, mul_zero, add_zero, Matrix.one_apply_eq] at h
@@ -329,8 +329,7 @@ theorem Lam_mem_Uunits {g : GA} (hg : (g : Matrix (Fin 2) (Fin 2) Kinf) 1 0 = 0)
     simp only [Lam, Matrix.cons_val_zero, RingEquiv.symm_apply_apply]
     exact h00u.mul hi11
   · show IsUnit ((InfiniteAdeleRing.ringEquiv_mixedSpace K).symm (Lam K g 1))
-    simp only [Lam, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero, Matrix.cons_val_fin_one,
-      RingEquiv.symm_apply_apply]
+    simp only [Lam, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero, RingEquiv.symm_apply_apply]
     exact h11u
 
 theorem continuous_archEntries' : Continuous (archEntries K : GA → Fin 2 → Fin 2 → MS) :=
@@ -566,7 +565,7 @@ theorem main_aux
   have hws : HasCompactSupport w := by
     refine HasCompactSupport.intro (((iotaHomeo K).isCompact_preimage.mpr hχxc).prod isCompact_univ)
       fun q hq => ?_
-    simp only [Set.mem_prod, Set.mem_univ, and_true, Set.mem_preimage, iotaHomeo_apply] at hq
+    simp only [Set.mem_prod, Set.mem_univ, and_true, Set.mem_preimage] at hq
     rw [hw]
     exact image_eq_zero_of_notMem_tsupport hq
 
@@ -604,7 +603,7 @@ theorem main_aux
         hχp1 _ ⟨_, hT, Lam_theta K u z x⟩
       have h2 : χx (InfiniteAdeleRing.ringEquiv_mixedSpace K x) = 1 := hχx1 _ ⟨_, hT, LamX_theta K u z x⟩
       rw [h1, h2, one_smul]
-      simp only [mul_one, Complex.ofReal_one, one_mul]
+      simp only [Complex.ofReal_one, one_mul]
       rfl
   have hGu : ∀ (u z : (Kinf)ˣ), G ![InfiniteAdeleRing.ringEquiv_mixedSpace K (u : Kinf),
         InfiniteAdeleRing.ringEquiv_mixedSpace K (z : Kinf)] =

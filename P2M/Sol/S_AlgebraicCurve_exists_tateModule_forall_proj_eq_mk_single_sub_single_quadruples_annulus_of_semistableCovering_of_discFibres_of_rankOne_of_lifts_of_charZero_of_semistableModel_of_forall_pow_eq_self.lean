@@ -1,14 +1,18 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ModularCurve_JZeroTateModule
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Theorems.Thm_AlgebraicCurve_exists_zsmul_mk_eq_zero_eq_add_sum_single_pow_evalAt_param_eq_mul_of_semistableCovering_of_discFibres_of_rankOne_of_isUnit_of_charZero_of_semistableModel
-import Theorems.Thm_AlgebraicCurve_mem_principal_of_zsmul_mem_principal_of_forall_mapDomain_placeMap_eq_zero_of_genusFF_of_semistableModel_of_descent
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_smul_smul_eq_baseAut_evalAt
-import Theorems.Thm_ValuationSubring_residue_injOn_pow_eq_one_and_exists_residue_eq_of_isAlgClosed
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Definitions.Def_ModularCurve_JZeroTateModule
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Theorems.Thm_AlgebraicCurve_exists_zsmul_mk_eq_zero_eq_add_sum_single_pow_evalAt_param_eq_mul_of_semistableCovering_of_discFibres_of_rankOne_of_isUnit_of_charZero_of_semistableModel
+public import Theorems.Thm_AlgebraicCurve_mem_principal_of_zsmul_mem_principal_of_forall_mapDomain_placeMap_eq_zero_of_genusFF_of_semistableModel_of_descent
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_smul_smul_eq_baseAut_evalAt
+public import Theorems.Thm_ValuationSubring_residue_injOn_pow_eq_one_and_exists_residue_eq_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_tateModule_forall_proj_eq_mk_single_sub_single_quadruples_annulus_of_semistableCovering_of_discFibres_of_rankOne_of_lifts_of_charZero_of_semistableModel_of_forall_pow_eq_self
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.GaussReduction.isLocalHom_constToGauss AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.Gamma0Pair.isElliptic AlgebraicCurve.CellDissection.fintypeV AlgebraicCurve.CellDissection.fintypeC AlgebraicCurve.CellDissection.fintypeE
 attribute [-instance] AlgebraicCurve.CellDissection.decEqV AlgebraicCurve.CellDissection.decEqC AlgebraicCurve.CellDissection.decEqE ValuationSubring.instIsAlgClosedResidueField AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod
@@ -307,7 +311,7 @@ theorem rot (e : Fin m) (ζ : Aˣ) {P : Place L F} (hP : P ∈ (An e).dom) (hPd 
     rw [← Subring.coe_mul, ← Units.val_mul, mul_inv_cancel]; rfl
   refine ⟨∑ j ∈ Finset.range N, quad ![R 0, R (j + 1), R 1, R j], ?_, ?_⟩
   · refine isCur_sum _ _ (fun j _ => isCur_quad e _ ?_ ?_ ?_ ?_ ?_)
-    · intro l; fin_cases l <;> simp [vec4_2, vec4_3, hRdom]
+    · intro l; fin_cases l <;> simp [vec4_3, hRdom]
     · simpa using ratDepth_of_evalAt_eq_unit_mul hPd (ζ ^ 0) (hRval 0)
     · simpa using ratDepth_of_evalAt_eq_unit_mul hPd (ζ ^ (j + 1)) (hRval (j + 1))
     · refine ⟨ζ⁻¹, ?_⟩
@@ -337,13 +341,13 @@ theorem two_base (e : Fin m) (ζ : Aˣ) {Q Q' R R' : Place L F}
   have hζu : (((ζ : A) : L)) * (((ζ⁻¹ : Aˣ) : A) : L) = 1 := by
     rw [← Subring.coe_mul, ← Units.val_mul, mul_inv_cancel]; rfl
   have h := isCur_quad (A := A) (π := π) (C := C) (An := An) e ![Q, R', Q', R]
-    (by intro l; fin_cases l <;> simp [vec4_2, vec4_3, hQ, hQ', hR, hR'])
-    (by simpa using hQd) (by simpa using hR'd)
+    (by intro l; fin_cases l <;> simp [vec4_3, hQ, hQ', hR, hR'])
+    (hQd) (hR'd)
     ⟨ζ⁻¹, by
-      simp only [vec4_0, vec4_1, vec4_2, vec4_3]
+      simp only [vec4_0, vec4_1, vec4_2]
       rw [hQ'v]; linear_combination (-(Q.evalAt (An e).param)) * hζu⟩
     ⟨0, Ideal.zero_mem _, by
-      simp only [vec4_0, vec4_1, vec4_2, vec4_3]
+      simp only [vec4_0, vec4_1, vec4_2]
       rw [hQ'v, hR'v]; push_cast; ring⟩
   have e1 : quad ![Q, R', Q', R] =
       ((Finsupp.single Q 1 - Finsupp.single Q' 1) - (Finsupp.single R 1 - Finsupp.single R' 1) : Divisor L F) := by
@@ -358,8 +362,8 @@ theorem degen (e : Fin m) {P Q Q' : Place L F}
     IsCur A π C An (Finsupp.single P 1 - Finsupp.single Q' 1) := by
   have hu : IsUnit (1 + t) := isUnit_one_add_of_mem_maximalIdeal ht
   have h := isCur_quad (A := A) (π := π) (C := C) (An := An) e ![P, Q, Q', Q]
-    (by intro l; fin_cases l <;> simp [vec4_2, vec4_3, hP, hQ, hQ'])
-    (by simpa using hPd) (by simpa using hQd)
+    (by intro l; fin_cases l <;> simp [vec4_2, hP, hQ, hQ'])
+    (hPd) (by simpa using hQd)
     ⟨hu.unit, by
       simp only [vec4_0, vec4_1, vec4_2, vec4_3]
       rw [hPv, IsUnit.unit_spec]; push_cast; ring⟩
@@ -452,7 +456,7 @@ theorem exact_rot {L : Type} [Field L] (A : ValuationSubring L) (π : A) (hπ0 :
   have hwA : w ∈ A := ks44_mem_of_pow_mem A hN (by rw [hwN]; exact (v : A).2)
   have hw0 : w ≠ 0 := by
     intro h; rw [h, zero_pow hN.ne'] at hwN
-    exact (Units.ne_zero v) (Subtype.ext (by simpa using hwN.symm))
+    exact (Units.ne_zero v) (Subtype.ext (hwN.symm))
   have hwiA : w⁻¹ ∈ A := ks44_mem_of_pow_mem A hN (by rw [inv_pow, hwN, hvinv]; exact ((v⁻¹ : Aˣ) : A).2)
   have hσwA : σ w ∈ A := (hA w).1 hwA
 
@@ -834,7 +838,7 @@ theorem solution
     subst hXeq
     exact AlgebraicCurve.mem_principal_of_zsmul_mem_principal_of_forall_mapDomain_placeMap_eq_zero_of_genusFF_of_semistableModel_of_descent
       A π hπ hπ0 hrk F Fbar hratBar C hratF An An' src tgt xs xt w hpair hw hatt hnodes hcover hdisc
-      (by simpa [Fintype.card_fin] using hgenus) M D (ℓ ^ K) hk Di h1 h2 eq nq Qq h3 h5 h6 hKX
+      (by simpa using hgenus) M D (ℓ ^ K) hk Di h1 h2 eq nq Qq h3 h5 h6 hKX
 
   have LEVEL := fun e₀ k hk => level A π hπ hπ0 hrk F n m Fbar hratBar C hratF An An' src tgt xs xt w hpair hw hatt hnodes hcover hdisc hgenus S hS hSlift ℓ hℓ hSℓ M D ξ hξ0 hξ hξ1 hκ e₀ k hk
   choose tt KK R R' W hKK hRdom hR'dom hRd hR'd hR'v hW hdegW htt using LEVEL
@@ -852,9 +856,9 @@ theorem solution
     have hz : ((ℓ ^ KK e₀ k hk : ℕ) : ℤ) • (((ℓ ^ k : ℕ) : ℤ) • tt e₀ k hk) = 0 := by
       rw [smul_comm, hKK, zsmul_zero]
     rw [htt e₀ k hk (hdegW e₀ k hk), ← mk_zsmul', ← mk_zsmul', mk_eq_zero_iff] at hz
-    have hprin := hS1 _ hXcur (KK e₀ k hk) (by simpa using hz)
+    have hprin := hS1 _ hXcur (KK e₀ k hk) (hz)
     rw [htt e₀ k hk (hdegW e₀ k hk), ← mk_zsmul', mk_eq_zero_iff]
-    simpa using hprin
+    exact hprin
 
   have h6 : ∀ (e₀ : Fin m) (k : ℕ) (hk : 0 < k),
       ((ℓ : ℕ) : ℤ) • tt e₀ (k + 1) (Nat.succ_pos k) - tt e₀ k hk = 0 := by
@@ -882,9 +886,9 @@ theorem solution
       rw [zsmul_sub, smul_comm, torsion_mono ℓ (Nat.le_add_right _ _) (hKK e₀ (k + 1) hk1), zsmul_zero,
         torsion_mono ℓ (Nat.le_add_left _ _) (hKK e₀ k hk), sub_zero]
     rw [htt e₀ (k + 1) hk1 (hdegW e₀ (k + 1) hk1), htt e₀ k hk (hdegW e₀ k hk), ← mk_zsmul', ← mk_sub', ← mk_zsmul', mk_eq_zero_iff] at hz
-    have hprin := hS1 _ hY _ (by simpa using hz)
+    have hprin := hS1 _ hY _ (hz)
     rw [htt e₀ (k + 1) hk1 (hdegW e₀ (k + 1) hk1), htt e₀ k hk (hdegW e₀ k hk), ← mk_zsmul', ← mk_sub', mk_eq_zero_iff]
-    simpa using hprin
+    exact hprin
 
   let t : Fin m → ℕ → Pic0 L F := fun e₀ k => if hk : 0 < k then tt e₀ k hk else 0
   have ht0 : ∀ e₀, t e₀ 0 = 0 := fun e₀ => dif_neg (lt_irrefl 0)

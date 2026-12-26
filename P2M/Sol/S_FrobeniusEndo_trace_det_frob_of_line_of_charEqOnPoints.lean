@@ -1,8 +1,12 @@
-import Definitions.Def_EllipticCurve_FrobeniusEndo
-import Mathlib.LinearAlgebra.Determinant
-import Theorems.Thm_FrobeniusEndo_trace_det_frob_of_line_of_isotropic
-import Theorems.Thm_FrobeniusEndo_trace_det_frob_of_charEq_of_anisotropic
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_FrobeniusEndo
+public import Theorems.Thm_FrobeniusEndo_trace_det_frob_of_line_of_isotropic
+public import Theorems.Thm_FrobeniusEndo_trace_det_frob_of_charEq_of_anisotropic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusEndo_trace_det_frob_of_line_of_charEqOnPoints
 
 p2m_open "WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point FrobeniusEndo P2MW.S_FrobeniusEndo_trace_det_frob_of_line_of_charEqOnPoints.FrobeniusEndo"

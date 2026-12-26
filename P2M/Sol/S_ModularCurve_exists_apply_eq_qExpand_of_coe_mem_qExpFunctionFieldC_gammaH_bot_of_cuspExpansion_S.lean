@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_exists_isIntegral_level_pow_mul_qExpansion_slash_coeff
-import Theorems.Thm_UpperHalfPlane_qExpansion_coeff_mul_width
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_exists_isIntegral_level_pow_mul_qExpansion_slash_coeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_apply_eq_qExpand_of_coe_mem_qExpFunctionFieldC_gammaH_bot_of_cuspExpansion_S
 attribute [-instance] CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL CohCarrier.Gen.dia.sizeOf_spec CohCarrier.Gen.U.injEq CohCarrier.Gen.T.sizeOf_spec CohCarrier.Gen.U.sizeOf_spec CohCarrier.Gen.T.injEq CohCarrier.Gen.dia.injEq CohCarrier.HeckeData.mk.sizeOf_spec CohCarrier.HeckeData.opAlgHom_X CohCarrier.HeckeData.toMLₒ_apply CohCarrier.HeckeData.mk.injEq CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
@@ -28,7 +31,7 @@ theorem gamma1_le_gammaH_bot {N M : ℕ} [NeZero N] (h : N ∣ M) :
   refine CohCarrier.mem_GammaH_iff.mpr ⟨hA0, ?_⟩
   rw [Subgroup.mem_bot]
   ext
-  simp only [CohCarrier.val_gamma0Units, Units.val_one]
+  simp only [CohCarrier.val_gamma0Units]
   exact h11'
 
 section ConjT
@@ -81,7 +84,7 @@ theorem periodic_of_T_zpow_invariant {G : ℍ → ℂ} (n : ℕ)
     rw [modular_T_zpow_smul] at this
     convert this using 2
     ext
-    simp [add_comm, UpperHalfPlane.coe_vadd]
+    simp [add_comm]
   · push Not at hw
     have : im (w + n) ≤ 0 := by simpa using hw
     simp [ofComplex_apply_of_im_nonpos this, ofComplex_apply_of_im_nonpos hw]
@@ -167,7 +170,7 @@ theorem solution
         have := congrArg (fun u : (ZMod M)ˣ => (u : ZMod M)) hH
         first
           | simpa [CohCarrier.val_gamma0Units] using this
-          | simpa [CohCarrier.val_gamma0Units, Gamma0Map] using this
+          | simpa [Gamma0Map] using this
           | (simp [CohCarrier.val_gamma0Units] at this; exact this)
       have hc : ((A 1 0 : ℤ) : ZMod M) = 0 := Gamma0_mem.mp hA0
       have hdet : (A 0 0 : ℤ) * A 1 1 - A 0 1 * A 1 0 = 1 := by
@@ -188,7 +191,7 @@ theorem solution
       ∃ y : LaurentSeries K, (Θ ⟨s, hsub hs⟩ : LaurentSeries K) = ModularCurve.qExpand K d y by
     intro x hx
     obtain ⟨y, hy⟩ := H x hx
-    exact ⟨y, by simpa using hy⟩
+    exact ⟨y, hy⟩
   intro s hs
   induction hs using IntermediateField.adjoin_induction with
   | mem s hs =>
@@ -211,10 +214,10 @@ theorem solution
     let G : PowerSeries (integralClosure ℤ ℂ) := PowerSeries.mk fun n => ⟨_, hGint n⟩
     have hF : F.map (algebraMap (integralClosure ℤ ℂ) ℂ) =
         (M : ℂ) ^ (af + ag) • UpperHalfPlane.qExpansion M ((⇑f : ℍ → ℂ) ∣[k] ModularGroup.S) := by
-      ext n; simp [F, PowerSeries.coeff_map, PowerSeries.coeff_mk]
+      ext n; simp [F, PowerSeries.coeff_map]
     have hG : G.map (algebraMap (integralClosure ℤ ℂ) ℂ) =
         (M : ℂ) ^ (af + ag) • UpperHalfPlane.qExpansion M ((⇑g : ℍ → ℂ) ∣[k] ModularGroup.S) := by
-      ext n; simp [G, PowerSeries.coeff_map, PowerSeries.coeff_mk]
+      ext n; simp [G, PowerSeries.coeff_map]
     obtain ⟨hG0, hΘx⟩ := hΘ k (ModularCurve.restrictForm hMN f) (ModularCurve.restrictForm hMN g) pf pg hf hg hg0
       (af + ag) F G hF hG ⟨_, hsub (ModularCurve.div_mem_qExpFunctionFieldC f g hf hg hg0)⟩ rfl
     have hMreal : ((d : ℕ) : ℝ) * (N : ℝ) = (M : ℝ) := by exact_mod_cast (by rw [mul_comm]; exact hM : d * N = M)
@@ -225,15 +228,15 @@ theorem solution
         rw [SL_slash]; exact u.holo'.slash _ _
       have hbdd : IsBoundedAtImInfty ((⇑u : ℍ → ℂ) ∣[k] ModularGroup.S) := by
         have := ModularFormClass.bdd_at_infty_slash (ModularCurve.restrictForm h1N u) ModularGroup.S
-        simpa using this
+        exact this
       have := UpperHalfPlane.qExpansion_coeff_mul_width ((⇑u : ℍ → ℂ) ∣[k] ModularGroup.S) N
         (by exact_mod_cast NeZero.pos N) (NC1.periodic_slash_S u) hhol hbdd d (NeZero.pos d) n
       rw [hMreal] at this
       rw [this, if_neg hn]
     have hFφ : ∀ n : ℕ, ¬ d ∣ n → PowerSeries.coeff n (F.map φ) = 0 := fun n hn => by
-      simp [F, PowerSeries.coeff_map, PowerSeries.coeff_mk, hsupp f n hn]
+      simp [F, PowerSeries.coeff_map, hsupp f n hn]
     have hGφ : ∀ n : ℕ, ¬ d ∣ n → PowerSeries.coeff n (G.map φ) = 0 := fun n hn => by
-      simp [G, PowerSeries.coeff_map, PowerSeries.coeff_mk, hsupp g n hn]
+      simp [G, PowerSeries.coeff_mk, hsupp g n hn]
     obtain ⟨yF, hyF⟩ := NC1.exists_ofPowerSeries_eq_qExpand K d (F.map φ) hFφ
     obtain ⟨yG, hyG⟩ := NC1.exists_ofPowerSeries_eq_qExpand K d (G.map φ) hGφ
     refine ⟨yF / yG, ?_⟩

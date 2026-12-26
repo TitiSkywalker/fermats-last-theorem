@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
-import Theorems.Thm_AlgebraicGeometry_ThetaLevel_schrodMat_one_and_schrodMat_mul
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+public import Theorems.Thm_AlgebraicGeometry_ThetaLevel_schrodMat_one_and_schrodMat_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ThetaLevel_exists_gam_forall_smul_mul_schrodMat_eq_of_forall_smul_mul_schrodMat_eq
 
 set_option autoImplicit false
@@ -22,7 +27,7 @@ theorem schrodMat_cen (a : ZMod (2 * d)) :
     schrodMat δ d S ω e (Heis.cen a) = omegaPow d S ω a • (1 : Matrix (Fin n) (Fin n) S) := by
   ext i j
   rw [schrodMat_apply, Matrix.smul_apply, smul_eq_mul]
-  simp only [Heis.cen_h, Heis.cen_a, Heis.cen_k, add_zero, pair_zero_left, EmbeddingLike.apply_eq_iff_eq]
+  simp only [Heis.cen_h, Heis.cen_k, add_zero, pair_zero_left, EmbeddingLike.apply_eq_iff_eq]
   by_cases hij : i = j
   · subst hij; simp
   · rw [if_neg hij, Matrix.one_apply_ne hij, mul_zero]
@@ -127,7 +132,7 @@ theorem parts_eq_of_smul_schrodMat_eq (hδd : ∏ i, δ i = d) (ζ : S) (hζ : �
   have hu := isUnit_omegaPow d ω h2d
   have hent : ∀ i j, ε * schrodMat δ d S ω e w₁ i j = ε * schrodMat δ d S ω e w₂ i j := fun i j => by
     have := congrFun (congrFun h i) j
-    simpa [Matrix.smul_apply] using this
+    simpa using this
 
   have hh : w₁.h = w₂.h := by
     by_contra hne

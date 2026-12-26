@@ -1,6 +1,11 @@
-import Definitions.Def_TwistedNormClasses
-import Theorems.Thm_LT_TwistedNorm_exists_eq_sigmaConj_of_sigmaNormPow_eq_of_forall_mem_zpowers
-import P2M.Util
+module
+public import Definitions.Def_TwistedNormClasses
+public import Theorems.Thm_LT_TwistedNorm_exists_eq_sigmaConj_of_sigmaNormPow_eq_of_forall_mem_zpowers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_inv_mul_mul_map_eq_scalar_of_sigmaNormPow_eq_map_scalar_of_odd
 
 set_option autoImplicit false
@@ -108,7 +113,7 @@ theorem exists_nu_eq_of_odd (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpow
 
   have hℓ : nu F L (Units.map ((algebraMap F L : F →+* L) : F →* L) b) = b ^ Module.finrank F L := by
     refine Units.ext ?_
-    simp only [Units.coe_map, MonoidHom.coe_coe, Units.val_pow_eq_pow_val]
+    simp only [MonoidHom.coe_coe, Units.val_pow_eq_pow_val]
     exact Algebra.norm_algebraMap (b : F)
   refine ⟨Units.map ((algebraMap F L : F →+* L) : F →* L) b * ((Matrix.GeneralLinearGroup.det δ) ^ m)⁻¹, ?_⟩
   rw [map_mul, map_inv, map_pow, hℓ, h2, hm, ← pow_mul, pow_succ, mul_comm (b ^ (2 * m)) b,

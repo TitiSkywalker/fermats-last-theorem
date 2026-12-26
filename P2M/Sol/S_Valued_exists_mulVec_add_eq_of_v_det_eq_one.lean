@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Valued_exists_mulVec_add_eq_of_v_det_eq_one
 
 set_option autoImplicit false
@@ -74,7 +80,7 @@ theorem eventually_lt_of_tendsto {f : ℕ → K} {a : K} (h : Filter.Tendsto f F
   obtain ⟨N, hN⟩ := hev
   refine ⟨N, fun k hk => ?_⟩
   have := hN k hk
-  simp only [Set.mem_preimage, Set.mem_setOf_eq, Units.val_mk0] at this
+  simp only [Set.mem_setOf_eq, Units.val_mk0] at this
   exact (Valuation.restrict_lt_iff _).1 this
 
 theorem exists_tendsto_of_v_sub_le_pow [CompleteSpace K]

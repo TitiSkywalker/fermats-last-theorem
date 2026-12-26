@@ -1,12 +1,18 @@
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_M4aHerbrand_AdeleBaseChange
-import Definitions.Def_NumberField_InfiniteAdeleRing_BaseChangeData
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_DedekindDomain_FiniteAdeleRing_TensorRestrictedProduct
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_Equiv
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
+module
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_M4aHerbrand_AdeleBaseChange
+public import Definitions.Def_NumberField_InfiniteAdeleRing_BaseChangeData
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_DedekindDomain_FiniteAdeleRing_TensorRestrictedProduct
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_Equiv
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_NumberField_AdelicBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_nonempty_ideleGaloisDescent
 
 set_option autoImplicit false
@@ -435,7 +441,7 @@ private theorem finiteDimensional_completion (v : InfinitePlace K) (w : Infinite
   · exact FiniteDimensional.of_finrank_pos
       (by rw [Completion.finrank_eq_two_of_isRamified v h]; norm_num)
 
-private instance instIsScalarTowerCompletion (w : InfinitePlace L) : IsScalarTower K L w.Completion :=
+instance instIsScalarTowerCompletion (w : InfinitePlace L) : IsScalarTower K L w.Completion :=
   .of_algebraMap_eq fun x => NumberField.InfinitePlace.Completion.ext <| by
     rw [NumberField.InfinitePlace.Completion.algebraMap_toCompletion,
       NumberField.InfinitePlace.Completion.algebraMap_toCompletion,
@@ -451,8 +457,7 @@ omit [NumberField K] [NumberField L] in
 @[scoped simp] private theorem psiFactor_tmul (v : InfinitePlace K) (w : InfinitePlace L) [w.1.LiesOver v.1]
     (c : v.Completion) (l : L) :
     psiFactor v w (c ⊗ₜ[K] l) = algebraMap v.Completion w.Completion c * algebraMap L w.Completion l := by
-  simp [psiFactor, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply,
-    IsScalarTower.coe_toAlgHom']
+  simp [psiFactor, Algebra.TensorProduct.lift_tmul, IsScalarTower.coe_toAlgHom']
 
 omit [NumberField K] [NumberField L] in
 private theorem psiFactor_one_tmul (v : InfinitePlace K) (w : InfinitePlace L) [w.1.LiesOver v.1] (l : L) :
@@ -530,7 +535,7 @@ private theorem aux_ker_ne (v : InfinitePlace K) (w w' : InfinitePlace L)
     show e₂ (em (e₁.symm (psiFactor v w a))) = _
     rw [h0]
     have hem : em (Ideal.Quotient.mk _ a) = Ideal.Quotient.mk _ a := by
-      simp [em, Ideal.quotientEquivAlgOfEq]
+      simp [em]
     rw [hem]
     exact Ideal.quotientKerAlgEquivOfSurjective_mk (psiFactor_surjective v w') a
   have hφalg : ∀ l : L, φ (algebraMap L w.Completion l) = algebraMap L w'.Completion l := by

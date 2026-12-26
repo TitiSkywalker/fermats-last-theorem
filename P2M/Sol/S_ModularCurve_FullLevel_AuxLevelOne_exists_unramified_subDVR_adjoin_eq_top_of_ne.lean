@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_adjoin_isDiscreteValuationRing_localization_and_maximalIdeal_eq_of_separable_map
-import Theorems.Thm_IsRegularLocalRing_adjoinRoot_of_monic_of_coeff_mem_maximalIdeal_of_coeff_zero_not_mem_sq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_adjoin_isDiscreteValuationRing_localization_and_maximalIdeal_eq_of_separable_map
+public import Theorems.Thm_IsRegularLocalRing_adjoinRoot_of_monic_of_coeff_mem_maximalIdeal_of_coeff_zero_not_mem_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_exists_unramified_subDVR_adjoin_eq_top_of_ne
 
 set_option autoImplicit false
@@ -118,9 +123,7 @@ theorem exists_subDVR (q ℓ : ℕ) [hq : Fact q.Prime] [hl : Fact ℓ.Prime] (h
     Algebra.finite_adjoin_simple_of_isIntegral ⟨cyclotomic ℓ O, hmon, by rwa [aeval_def] at hroot⟩
   haveI hPover : P.LiesOver (maximalIdeal O) := by
     refine ⟨le_antisymm ?_ ?_⟩
-    · exact Ideal.map_le_iff_le_comap.mp hq𝔪 |> fun h => by
-
-        exact ((maximalIdeal.isMaximal O).eq_of_le (Ideal.IsPrime.ne_top (Ideal.IsPrime.comap _)) h).le
+    · exact Ideal.map_le_iff_le_comap.mp hq𝔪 |> fun h => ((maximalIdeal.isMaximal O).eq_of_le (Ideal.IsPrime.ne_top (Ideal.IsPrime.comap _)) h).le
     · exact ((maximalIdeal.isMaximal O).eq_of_le (Ideal.IsPrime.ne_top (Ideal.IsPrime.comap _))
         (Ideal.map_le_iff_le_comap.mp hq𝔪)).ge
   have hfinDP : Finite (D ⧸ P) := by

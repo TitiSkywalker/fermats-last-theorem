@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_IsQuadrupleOf_deligneDatum_unique
 
 set_option autoImplicit false
@@ -59,7 +64,7 @@ theorem inEdgeChart_map_toLocRing (d : DeligneDatum (K := K) π B) (x : PrimeSpe
   intro 𝔮 h𝔮
   refine edgeNondegAt_map π (toLocRing B x) d M' M hd 𝔮 h𝔮 ?_
   intro s hs
-  exact comap_le_of_isPrime x 𝔮 h𝔮 (by simpa [Ideal.mem_comap] using hs)
+  exact comap_le_of_isPrime x 𝔮 h𝔮 (by simpa using hs)
 
 end Chart
 

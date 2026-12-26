@@ -1,6 +1,11 @@
-import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
 
 set_option autoImplicit false
@@ -28,6 +33,6 @@ theorem solution
     congr 1
     rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp]
     congr 1
-    simp only [Scheme.Hom.appTop, Scheme.Hom.appLE]
+    simp only [Scheme.Hom.appLE]
     rw [← Category.assoc, f.naturality, Category.assoc, ← Functor.map_comp]
     rfl

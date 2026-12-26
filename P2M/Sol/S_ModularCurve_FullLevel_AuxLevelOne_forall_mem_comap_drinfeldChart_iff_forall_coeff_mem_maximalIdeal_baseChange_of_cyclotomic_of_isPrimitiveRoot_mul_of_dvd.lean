@@ -1,18 +1,22 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AdicCompletionLocalRing
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_atPrime_of_iotaFin_apply_eq
-import Theorems.Thm_ModularCurve_linearIndependent_coeffMap_of_linearIndependent
-import Theorems.Thm_AdicCompletion_eq_maximalIdeal_of_comap_algebraMap_eq_maximalIdeal
-import Theorems.Thm_Ideal_IsMaximal_of_isPrime_of_ne_bot_of_isIntegral_adjoin_singleton
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_atPrime_of_iotaFin_apply_eq
+public import Theorems.Thm_ModularCurve_linearIndependent_coeffMap_of_linearIndependent
+public import Theorems.Thm_AdicCompletion_eq_maximalIdeal_of_comap_algebraMap_eq_maximalIdeal
+public import Theorems.Thm_Ideal_IsMaximal_of_isPrime_of_ne_bot_of_isIntegral_adjoin_singleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_forall_mem_comap_drinfeldChart_iff_forall_coeff_mem_maximalIdeal_baseChange_of_cyclotomic_of_isPrimitiveRoot_mul_of_dvd
 
 set_option autoImplicit false
@@ -421,7 +425,7 @@ theorem solution
     · intro h n
       refine ⟨(τ x).coeff n, ?_, hcoefτ n⟩
       have := congrArg (fun s => HahnSeries.coeff s n) h
-      simp only [red, RingHom.coe_comp, Function.comp_apply, ModularCurve.coeffMap_coeff,
+      simp only [RingHom.coe_comp, Function.comp_apply, ModularCurve.coeffMap_coeff,
         HahnSeries.coeff_zero] at this
       exact (IsLocalRing.residue_eq_zero_iff _).mp this
     · intro h
@@ -629,7 +633,7 @@ theorem solution
                 ring
               rw [h1, h2, ← Finset.sum_add_distrib]
               refine Finset.sum_congr rfl (fun i _ => ?_)
-              simp only [a', map_sub, map_mul]
+              simp only [a', map_sub]
               ring
             have hred' : red (∑ i ∈ s.erase i₀, aC (a' i) * c (b i)) = 0 := by
               have h := hred

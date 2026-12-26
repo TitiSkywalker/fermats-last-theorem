@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Submodule_mem_of_forall_exists_sub_mem_pow_smul_top
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Submodule_mem_of_forall_exists_sub_mem_pow_smul_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

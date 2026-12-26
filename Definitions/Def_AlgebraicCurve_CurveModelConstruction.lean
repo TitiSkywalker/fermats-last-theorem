@@ -1,15 +1,18 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Morphisms.Affine
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.AlgebraicGeometry.ValuativeCriterion
-import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
-import Mathlib.AlgebraicGeometry.FunctionField
-import Mathlib.AlgebraicGeometry.AlgClosed.Basic
-import Mathlib.AlgebraicGeometry.Limits
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_JacJ1_ChartAlgebra
-import Definitions.Def_AlgebraicCurve_CurveModelSmooth
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.AlgebraicGeometry.ValuativeCriterion
+public import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
+public import Mathlib.AlgebraicGeometry.AlgClosed.Basic
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_JacJ1_ChartAlgebra
+public import Definitions.Def_AlgebraicCurve_CurveModelSmooth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -73,7 +76,7 @@ theorem isLocalization_away_incl₀ (ht : t ≠ 0) :
       exact z.2
     obtain ⟨n, hn⟩ := exists_pow_mul_mem_chartRing (K := K) (Set.mem_singleton t) ht hz
     refine ⟨(⟨t ^ n * z, hn⟩, ⟨tChart K t ^ n, n, rfl⟩), Subtype.ext ?_⟩
-    simp only [RingHom.algebraMap_toAlgebra, map_pow, Subalgebra.coe_mul, Subalgebra.coe_pow,
+    simp only [map_pow, Subalgebra.coe_mul, Subalgebra.coe_pow,
       AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, coe_chartIncl, coe_tChart]
     exact mul_comm _ _
   · intro x y h
@@ -96,7 +99,7 @@ theorem isLocalization_away_inclInf (ht : t ≠ 0) :
     obtain ⟨n, hn⟩ := exists_pow_mul_mem_chartRing (K := K) (Set.mem_singleton t⁻¹)
       (inv_ne_zero ht) hz
     refine ⟨(⟨t⁻¹ ^ n * z, hn⟩, ⟨tInvChart K t ^ n, n, rfl⟩), Subtype.ext ?_⟩
-    simp only [RingHom.algebraMap_toAlgebra, map_pow, Subalgebra.coe_mul, Subalgebra.coe_pow,
+    simp only [map_pow, Subalgebra.coe_mul, Subalgebra.coe_pow,
       AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, coe_chartIncl, coe_tInvChart]
     exact mul_comm _ _
   · intro x y h
@@ -601,7 +604,7 @@ theorem range_ffEquiv_symm_comp_algebraMap_stalk (p : Spec (CommRingCat.of A)) :
       {y : L | ∃ a b : A, b ∉ p.asIdeal ∧ y = (a : L) * ((b : A) : L)⁻¹} := by
   rw [← range_thetaHom K t A i hi p]
   ext y
-  simp only [RingHom.coe_range, Set.mem_range, RingHom.coe_comp, Function.comp_apply]
+  simp only [Set.mem_range, RingHom.coe_comp, Function.comp_apply]
   constructor
   · rintro ⟨s, rfl⟩
     exact ⟨_, (ffEquiv_symm_algebraMap_stalk K t A i ιA comm p s).symm⟩

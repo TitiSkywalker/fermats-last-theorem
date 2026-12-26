@@ -1,41 +1,28 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_DedekindDomain_IntegralClosure
-import Definitions.Def_M4aHerbrand_AdeleBaseChange
-import Definitions.Def_M4aHerbrand_ArchSemilocal
-import Definitions.Def_M4aHerbrand_GenuineBeta
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicVolume
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_eq_comp_idelicNorm_of_forall_uniformizerIdele_eq_pow_inertiaDeg
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_continuous_hasConductorExponentAt_apply_ne
-import Theorems.Thm_AutomorphicForm_SiegelCovering_coversModCentre_productionPinsGeneral_D_rat
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Theorems.Thm_LanglandsTunnell_exists_realArchParam_whittaker_factorization_apply_one_ne_zero_localSpaceAt_of_continuous_realization
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_unitIdele_over_idelicNorm_eq_one_and_apply_ne_one_of_ne
-import Theorems.Thm_NumberField_exists_heightOneSpectrum_notMem_and_extension_ne_and_inertiaDeg_eq_one_and_ramificationIdx_eq_one
-import Theorems.Thm_LanglandsTunnell_Converse_exists_sPartDual_eq_of_forall_cancel_units
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_isNicePinned_rsDatum_of_centralInduced_of_localWhittaker_of_not_exists_eq_pow_inertiaDeg_of_normPin_archTrivial
-import Theorems.Thm_LanglandsTunnell_Converse_exists_even_isAdmissibleTwist_hasConductorExponentAt_of_three_le
-import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
-import Theorems.Thm_LanglandsTunnell_Converse_isAdmissibleTwist_comp_idelicNorm_genuineBaseChange
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasConductorExponentAt_mul_of_hasConductorExponentAt_of_lt
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasConductorExponentAt_comp_norm_of_finrank_eq_three
-import Theorems.Thm_NumberField_TateGlobal_localChar_mul_comp_idelicNorm_genuineBaseChange
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isAdmissibleTwist_eulerCoeff_eq_inducedE3_of_finrank_eq_three
-import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_norm_centralChar_eq_ideleNorm_of_forall_norm_b_eq_one
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_eq_comp_idelicNorm_of_forall_under_notMem_uniformizerIdele_eq_pow_inertiaDeg
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_DedekindDomain_IntegralClosure
+public import Definitions.Def_M4aHerbrand_AdeleBaseChange
+public import Definitions.Def_M4aHerbrand_ArchSemilocal
+public import Definitions.Def_M4aHerbrand_GenuineBeta
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_eq_comp_idelicNorm_of_forall_uniformizerIdele_eq_pow_inertiaDeg
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_continuous_hasConductorExponentAt_apply_ne
+public import Theorems.Thm_AutomorphicForm_SiegelCovering_coversModCentre_productionPinsGeneral_D_rat
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+public import Theorems.Thm_LanglandsTunnell_exists_realArchParam_whittaker_factorization_apply_one_ne_zero_localSpaceAt_of_continuous_realization
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_unitIdele_over_idelicNorm_eq_one_and_apply_ne_one_of_ne
+public import Theorems.Thm_NumberField_exists_heightOneSpectrum_notMem_and_extension_ne_and_inertiaDeg_eq_one_and_ramificationIdx_eq_one
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_sPartDual_eq_of_forall_cancel_units
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_isNicePinned_rsDatum_of_centralInduced_of_localWhittaker_of_not_exists_eq_pow_inertiaDeg_of_normPin_archTrivial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_isNicePinned_rsDatum_isArchCompAt_of_isArithGenuineCuspRealizable
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar FLT.SpectralSide.instCompactSpaceMatrix FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ
 attribute [-instance] LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN LanglandsTunnell.P2.Artin.primeAbove_liesOver LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal LanglandsTunnell.P2.Artin.primeAbove_finite Deep.NTSupply.instNormalRayClassSubgroup ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instFinite
@@ -143,7 +130,7 @@ theorem epsS_package (χN : ∀ v : HeightOneSpectrum (𝓞 K), (v.adicCompletio
       exact Finset.prod_congr rfl fun w hw => by
         rw [hoff w (Finset.ne_of_mem_erase hw), MonoidHom.inv_apply]
     rw [hsplit, hsplit', herase, hon, MonoidHom.mul_apply, MonoidHom.inv_apply, mul_inv]
-    simp only [mul_assoc, mul_comm, mul_left_comm]
+    simp only [mul_comm, mul_left_comm]
   · intro v hv t
     rw [hoff v hv, MonoidHom.inv_apply]
   · intro t
@@ -229,8 +216,7 @@ theorem exists_chiA_epsS (hdeg : Module.finrank ℚ K = 3)
       ⟨w, rfl⟩
     refine hasConductorExponentAt_congr_units K w (fun t _ => ?_) ha
     have := congrArg (fun f => f t) key
-    simpa only [localChar_apply, MonoidHom.mul_apply, MonoidHom.one_apply, one_mul,
-      MonoidHom.comp_apply] using this
+    simpa only [localChar_apply, MonoidHom.mul_apply, MonoidHom.one_apply, one_mul] using this
   choose! c' hc'le hc'H using hc
   have hNadm : IsAdmissibleTwist K (χA.comp (genuineBaseChange ℚ K).idelicNorm) :=
     LanglandsTunnell.Converse.isAdmissibleTwist_comp_idelicNorm_genuineBaseChange ℚ K χA hχA
@@ -625,7 +611,7 @@ private theorem norm_snd_of_prod (b : Module.Basis ι (R₁ × R₂) (S₁ × S�
       Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
   let c : Module.Basis ι R₂ S₂ := Module.Basis.mk hli hsp
   exact norm_transport b c (RingHom.snd R₁ R₂) (RingHom.snd S₁ S₂) (fun r s => h₂ r s)
-    (fun i => by simp [c, Module.Basis.mk_apply]) x
+    (fun i => by simp [c]) x
 
 end ProdBase
 
@@ -919,7 +905,7 @@ private theorem norm_archComp_value (w : InfinitePlace F) (x : (w.Completion)ˣ)
   rw [norm_mul, norm_zpow, hphase, one_zpow, mul_one,
     Complex.norm_cpow_eq_rpow_re_of_pos (by exact_mod_cast hx : (0 : ℝ) < ‖(x : w.Completion)‖)]
   congr 1
-  simp [Complex.mul_re]
+  simp
 
 private theorem isArchCompAt_unitarize (χ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (w : InfinitePlace F) (u : ℂ) (a : ℤ)
     (h : IsArchCompAt F χ w u a) : IsArchCompAt F (unitarize F χ) w (u - (u.re : ℂ)) a := by
@@ -1055,7 +1041,7 @@ private theorem centralScalar_principal (u : Fˣ) :
       = globalPoints (𝓞 F) F (Matrix.GeneralLinearGroup.scalar (Fin 2) u) :=
   Units.ext <| by
     simp [centralScalar, globalPoints, Matrix.GeneralLinearGroup.scalar, Matrix.GeneralLinearGroup.map,
-      Matrix.scalar_apply, Matrix.diagonal_map (map_zero _)]
+      Matrix.scalar_apply]
 
 private theorem continuous_centralScalar : Continuous (centralScalar (𝓞 F) F) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
@@ -1146,7 +1132,7 @@ private theorem ic_archOfParamC (P : RealArchParam)
   cases P with
   | principal u₁ a₁ u₂ a₂ =>
     have hre := abs_lt.mp (hP u₁ u₂ a₁ a₂ rfl)
-    simp only [RealArchParam.baseChange, sub_self, not_or, not_and]
+    simp only [RealArchParam.baseChange, not_or, not_and]
     constructor
     · intro h1
       have h := congrArg Complex.re h1
@@ -1159,7 +1145,7 @@ private theorem ic_archOfParamC (P : RealArchParam)
     · intro h1
       have h := congrArg Complex.re h1
       simp only [Complex.mul_re, Complex.neg_re, Complex.add_re, Complex.natCast_re, Complex.re_ofNat,
-        Complex.im_ofNat, zero_mul, sub_zero, Nat.cast_add] at h
+        Complex.im_ofNat, zero_mul, Nat.cast_add] at h
       intro _
       have : (1 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp
       have : (1 : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq

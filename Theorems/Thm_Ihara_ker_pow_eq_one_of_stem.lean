@@ -1,7 +1,12 @@
-import Definitions.Def_SchurMultiplierTrivial
-import Mathlib.Algebra.Group.Nat.Even
-import P2M.Util
-import P2M.Sol.S_Ihara_ker_pow_eq_one_of_stem
+module
+public import Definitions.Def_SchurMultiplierTrivial
+public import P2M.Util
+public import P2M.Sol.S_Ihara_ker_pow_eq_one_of_stem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 theorem Ihara.ker_pow_eq_one_of_stem {E G : Type u} [Group E] [Group G] (π : E →* G)

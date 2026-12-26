@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Theorems.Thm_ResidualGaloisRep_exists_apply_eq_self_and_adZeroRep_eq_one_and_cocycles_apply_ne_zero
-import Theorems.Thm_Module_End_exists_charpoly_eq_and_commute_and_trace_eq_zero_and_notMem_of_irreducible
-import Theorems.Thm_ResidualGaloisRep_baseChange_submodule_eq_bot_or_eq_top_of_forall_apply_eq_self
-import Theorems.Thm_ResidualGaloisRep_exists_taylorWilesPrime_map_H1_ne_zero_of_notMem_range
-import Theorems.Thm_ExtCitation_cycloChar_eq_one_of_apply_eq_self_of_isPrimitiveRoot
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Theorems.Thm_ResidualGaloisRep_exists_apply_eq_self_and_adZeroRep_eq_one_and_cocycles_apply_ne_zero
+public import Theorems.Thm_Module_End_exists_charpoly_eq_and_commute_and_trace_eq_zero_and_notMem_of_irreducible
+public import Theorems.Thm_ResidualGaloisRep_exists_taylorWilesPrime_map_H1_ne_zero_of_notMem_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_taylorWilesPrime_map_ne_zero_of_mem_continuousH1S
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 attribute [-simp] ModularCurve.upperElem_zero ModularCurve.lowerElem_coe ModularCurve.lowerElem_zero ModularCurve.upperElem_coe ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -57,7 +60,7 @@ lemma charpoly_eq_mul_iff (hV : Module.finrank k V = 2) (T : Module.End k V) (a 
   · intro h
     have h1 := congrArg (fun q : k[X] => q.coeff 1) h
     have h0 := congrArg (fun q : k[X] => q.coeff 0) h
-    simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_X, coeff_C] at h1 h0
+    simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_C] at h1 h0
     norm_num at h1 h0
     exact ⟨by linear_combination -h1, h0⟩
   · rintro ⟨h1, h0⟩
@@ -338,7 +341,7 @@ theorem main
         ρbar.ρ σ (TensorProduct.lid k ρbar.V x)
       induction x using TensorProduct.induction_on with
       | zero => simp
-      | tmul a v => simp [LinearMap.baseChange_tmul]
+      | tmul a v => simp
       | add x y hx hy => simp [map_add, hx, hy]
     have hW' : ∀ σ : Γ, σ ζ = ζ → ∀ x ∈ W', (ρbar.baseChange k).ρ σ x ∈ W' := by
       intro σ hσ x hx

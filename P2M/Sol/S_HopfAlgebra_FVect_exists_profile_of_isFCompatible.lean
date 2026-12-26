@@ -1,13 +1,17 @@
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.Hom
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.RingTheory.IntegralDomain
-import Mathlib.Data.Nat.Digits.Defs
-import Mathlib.Data.Fintype.Units
-import Mathlib.Algebra.BigOperators.GroupWithZero.Action
-import P2M.Util
+module
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.Hom
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.IntegralDomain
+public import Mathlib.Data.Nat.Digits.Defs
+public import Mathlib.Data.Fintype.Units
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_FVect_exists_profile_of_isFCompatible
 
 universe u v
@@ -44,7 +48,7 @@ private theorem wt_single {p : ℕ} [NeZero p] (hp : 1 < p) {r : ℕ} (i : Fin r
     wt p (Pi.single i (1 : Fin p)) = p ^ (i : ℕ) := by
   unfold wt
   rw [Finset.sum_eq_single i]
-  · simp [Fin.val_one', Nat.mod_eq_of_lt hp]
+  · simp [Nat.mod_eq_of_lt hp]
   · intro j _ hj
     simp [Pi.single_eq_of_ne hj]
   · simp
@@ -152,7 +156,7 @@ private theorem counit_basis (d : Fin r → Fin p) :
     simp
   · obtain ⟨j, hj⟩ := Function.ne_iff.mp hd
     refine Finset.prod_eq_zero (Finset.mem_univ j) (zero_pow (val_ne_zero ?_))
-    simpa using hj
+    exact hj
 
 include hp hF hχ h1 hb h5 in
 
@@ -173,7 +177,7 @@ private theorem eigen_mem (i : Fin r) (y : B)
     ·
       have hwt0 : 0 < wt p d := by
         obtain ⟨j, hj⟩ := Function.ne_iff.mp hd0
-        have hj' : 0 < (d j : ℕ) := Nat.pos_of_ne_zero (val_ne_zero (by simpa using hj))
+        have hj' : 0 < (d j : ℕ) := Nat.pos_of_ne_zero (val_ne_zero (hj))
         unfold wt
         exact Finset.sum_pos' (fun _ _ => Nat.zero_le _)
           ⟨j, Finset.mem_univ _, Nat.mul_pos (pow_pos hp.pos _) hj'⟩

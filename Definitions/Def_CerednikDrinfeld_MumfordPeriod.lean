@@ -1,10 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_Ribbon
-import Mathlib.Combinatorics.SimpleGraph.Dart
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.BilinearMap
+module
+public import Definitions.Def_CerednikDrinfeld_Ribbon
+public import Mathlib.Combinatorics.SimpleGraph.Dart
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Algebra.Module.Torsion.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

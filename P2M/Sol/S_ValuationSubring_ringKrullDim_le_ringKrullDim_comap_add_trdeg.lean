@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_ringKrullDim_le_ringKrullDim_comap_add_trdeg
 
 namespace AbhSol
@@ -177,13 +183,13 @@ lemma extraction (s : LTSeries (PrimeSpectrum A)) :
         SetLike.exists_of_lt (hle.lt_of_ne hne)
       have hinv : Ideal.comap (resHom K A) P.asIdeal = Ideal.comap (resHom K A) p.head.asIdeal := by
         have h := congrArg PrimeSpectrum.asIdeal heq
-        simpa using h
+        exact h
       refine ⟨s₀, b + 1, Fin.cons f x, ?_, ?_, ?_, ?_⟩
       · rw [RelSeries.head_cons, heq]; exact hhead
       · intro k
         rw [RelSeries.head_cons]
         refine Fin.cases ?_ ?_ k
-        · simpa using hfP
+        · exact hfP
         · intro j; simp only [Fin.cons_succ]; exact fun h => hx j (hle h)
       · have h := valIndep_cons hle hinv f hfQ hfP x hx hVI
         have hfun : (fun k => ((Fin.cons f x : Fin (b + 1) → A) k : L)) =
@@ -222,7 +228,7 @@ lemma algebraicIndependent_of_valIndep {b : ℕ} (x : Fin b → L) (hx0 : ∀ k,
   set c : K := p.coeff μ / p.coeff ν with hc
   set m : Fin b → ℤ := fun k => (μ k : ℤ) - (ν k : ℤ) with hm_def
   have hquot : algebraMap K L c * ∏ k, x k ^ m k = t μ / t ν := by
-    simp only [ht, hc, hm_def, map_div₀]
+    simp only [hc, hm_def, map_div₀]
     rw [Finset.prod_congr rfl (fun k _ => zpow_sub₀ (hx0 k) _ _), Finset.prod_div_distrib]
     simp_rw [zpow_natCast]
     rw [div_mul_div_comm]

@@ -1,10 +1,12 @@
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.Algebra.Algebra.Subalgebra.Basic
-import Mathlib.Order.SupIndep
-import P2M.Util
-import P2M.Sol.S_Module_End_nonempty_basis_fin_one_and_finrank_iInf_eigenspace_eq_one_of_iSupIndep_of_cyclic
+module
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import P2M.Util
+public import P2M.Sol.S_Module_End_nonempty_basis_fin_one_and_finrank_iInf_eigenspace_eq_one_of_iSupIndep_of_cyclic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

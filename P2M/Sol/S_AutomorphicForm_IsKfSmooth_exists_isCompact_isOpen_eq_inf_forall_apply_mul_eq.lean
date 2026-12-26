@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_ArchType
-import Theorems.Thm_AutomorphicForm_isCompact_levelOne_inf_finiteAdelicGL2Subgroup
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_ArchType
+public import Theorems.Thm_AutomorphicForm_isCompact_levelOne_inf_finiteAdelicGL2Subgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_IsKfSmooth_exists_isCompact_isOpen_eq_inf_forall_apply_mul_eq
 
 set_option autoImplicit false
@@ -79,7 +84,7 @@ theorem exists_isCompact_isOpen_eq_inf_forall_apply_mul_eq_of_isKfSmooth
   have hOo : IsOpen (O : Set (AdelicGL2 (𝓞 F) F)) := hK''o.preimage (continuous_glFin (𝓞 F) F)
   have hUset : ((O ⊓ finiteAdelicGL2Subgroup F : Subgroup (AdelicGL2 (𝓞 F) F)) : Set (AdelicGL2 (𝓞 F) F)) = ((↑) : ↥(finiteAdelicGL2Subgroup F) → AdelicGL2 (𝓞 F) F) '' (K' : Set ↥(finiteAdelicGL2Subgroup F)) := by
     ext g
-    simp only [SetLike.mem_coe, Subgroup.mem_inf, Set.mem_image]
+    simp only [SetLike.mem_coe, Subgroup.mem_inf]
     constructor
     · rintro ⟨hgO, hgK⟩
       obtain ⟨k', hk', hk'g⟩ := Subgroup.mem_map.mp (Subgroup.mem_comap.mp hgO)

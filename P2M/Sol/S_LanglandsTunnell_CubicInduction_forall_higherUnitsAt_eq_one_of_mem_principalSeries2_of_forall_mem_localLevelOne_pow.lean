@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_forall_higherUnitsAt_eq_one_of_mem_principalSeries2_of_forall_mem_localLevelOne_pow
 
 set_option autoImplicit false
@@ -38,7 +42,7 @@ theorem valued_of_mem_higherUnitsAt {b : ℕ} {u : (F)ˣ} (hu : u ∈ higherUnit
   refine ⟨hval, ?_⟩
   rcases hball with hb | hle
   · subst hb
-    simp only [CharP.cast_eq_zero, neg_zero, WithZero.exp_zero]
+    simp only [CharP.cast_eq_zero, WithZero.exp_zero]
     calc Valued.v ((u : F) - 1) ≤ max (Valued.v (u : F)) (Valued.v (1 : F)) := Valuation.map_sub _ _ _
       _ = 1 := by rw [hval, map_one, max_self]
   · exact hle
@@ -190,10 +194,10 @@ theorem halfModulus2_mulSingle (i : Fin 2) {u : (F)ˣ} (hu : Valued.v (u : F) = 
   have hn : ‖((Pi.mulSingle i u : Fin 2 → (F)ˣ) 0 : F)‖ = 1 ∧
       ‖((Pi.mulSingle i u : Fin 2 → (F)ˣ) 1 : F)‖ = 1 := by
     fin_cases i
-    · simp only [Fin.zero_eta, Fin.isValue, Pi.mulSingle_eq_same, ne_eq, one_ne_zero,
+    · simp only [Fin.zero_eta, Pi.mulSingle_eq_same, ne_eq, one_ne_zero,
         not_false_eq_true, Pi.mulSingle_eq_of_ne, Units.val_one, norm_one, and_true]
       exact norm_eq_one_of_valued_eq_one p hu
-    · simp only [Fin.mk_one, Fin.isValue, ne_eq, zero_ne_one, not_false_eq_true,
+    · simp only [Fin.mk_one, ne_eq, zero_ne_one, not_false_eq_true,
         Pi.mulSingle_eq_of_ne, Units.val_one, norm_one, Pi.mulSingle_eq_same, true_and]
       exact norm_eq_one_of_valued_eq_one p hu
   unfold halfModulus2

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_bijective_lift_tensorSectionsBilin_of_isQuasicoherent_monoidalV2
 
 set_option autoImplicit false
@@ -376,7 +381,7 @@ theorem theta_surjective : Function.Surjective (theta L M U) := by
     intro g g'
     have h' : ((g.1 : Γ(X, U)) * g'.1) ^ K • ((g'.1 : Γ(X, U)) ^ N • z₁ g - (g.1 : Γ(X, U)) ^ N • z₁ g') = 0 := by
       have := congrArg (fun t => ((g.1 : Γ(X, U)) * g'.1) ^ (K - m (g, g')) • t) (hm (g, g'))
-      simp only [smul_zero, smul_smul, ← pow_add, Nat.sub_add_cancel (hmK (g, g'))] at this
+      simp only [smul_smul, ← pow_add, Nat.sub_add_cancel (hmK (g, g'))] at this
       exact this
     rw [smul_sub, smul_smul, smul_smul, sub_eq_zero] at h'
     rw [hz₂def, hz₂def, smul_smul, smul_smul]

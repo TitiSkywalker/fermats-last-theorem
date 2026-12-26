@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_ModulesRigidify
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_ModulesRigidify
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_exists_iso_preimage_restrictPair_pullback_torus_of_section_of_twoGluedSmoothCurves
 set_option autoImplicit false
 
@@ -130,12 +135,12 @@ theorem solution
     apply Subtype.ext
     simp only [NeronModelInfra.schemeHomOverComp_coe, sV, dV, Category.assoc]
     rw [← hπ₁]
-    simp only [Category.assoc, morphismRestrict_ι_assoc, reassoc_of% hσ]
+    simp only [morphismRestrict_ι_assoc, reassoc_of% hσ]
   have hsd₂ : NeronModelInfra.schemeHomOverComp sV ν₂ = NeronModelInfra.schemeHomOverComp dV ν₂ := by
     apply Subtype.ext
     simp only [NeronModelInfra.schemeHomOverComp_coe, sV, dV, Category.assoc]
     rw [← hπ₂]
-    simp only [Category.assoc, morphismRestrict_ι_assoc, reassoc_of% hσ]
+    simp only [morphismRestrict_ι_assoc, reassoc_of% hσ]
 
   have hk : NeronModelInfra.schemeHomOverComp kV ν₁ = L₁.one tV ∧
       NeronModelInfra.schemeHomOverComp kV ν₂ = L₂.one tV := by
@@ -162,11 +167,11 @@ theorem solution
   have hΦd : GoodReductionJacobian.schemeHomOverComp Φ hΦt dV = mQ := Subtype.ext hΦι
   have hΦs : GoodReductionJacobian.schemeHomOverComp Φ hΦt sV = aQ := by
     apply Subtype.ext
-    simp only [GoodReductionJacobian.schemeHomOverComp_coe, sV, aQ]
+    simp only [GoodReductionJacobian.schemeHomOverComp_coe, sV]
     rw [← Category.assoc, hΦres]
   have hΨa : GoodReductionJacobian.schemeHomOverComp Ψ hΨt aQ = sV := by
     apply Subtype.ext
-    simp only [GoodReductionJacobian.schemeHomOverComp_coe, sV, aQ]
+    simp only [GoodReductionJacobian.schemeHomOverComp_coe, sV]
     rw [← Category.assoc, hΨfst]
   have hΨc : GoodReductionJacobian.schemeHomOverComp Ψ hΨt cQ = kV := by
     rw [← hyV]

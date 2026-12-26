@@ -1,9 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_Submodule_mem_localBox_iff_exists_eq_sum_basis_tmul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_Submodule_mem_localBox_iff_exists_eq_sum_basis_tmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_localBox_inf
 
 set_option autoImplicit false
@@ -37,7 +40,7 @@ theorem padicEquiv_algebraMap (r : ℚ) :
     Rat.HeightOneSpectrum.adicCompletion.padicEquiv (R := 𝓞 ℚ) v (algebraMap ℚ (v.adicCompletion ℚ) r) =
       (r : ℚ_[pr v]) := by
   have := (Rat.HeightOneSpectrum.adicCompletion.padicEquiv (R := 𝓞 ℚ) v).toAlgEquiv.commutes r
-  simpa using this
+  exact this
 
 theorem exists_rat_sub_mem (x : v.adicCompletion ℚ) :
     ∃ r : ℚ, x - algebraMap ℚ (v.adicCompletion ℚ) r ∈ v.adicCompletionIntegers ℚ := by
@@ -162,7 +165,7 @@ theorem exists_basis (Λ : Submodule ℤ D) (hfg : Λ.FG) (hsp : Submodule.span 
 
   have hspanZ : Submodule.span ℤ (Set.range e) = Λ := by
     have : Set.range e = Λ.subtype '' Set.range b₁ := by
-      ext x; simp [e, Set.mem_range]
+      ext x; simp [e]
     rw [this, ← Submodule.map_span, b₁.span_eq, Submodule.map_top, Submodule.range_subtype]
 
   have hspQ : ⊤ ≤ Submodule.span ℚ (Set.range e) := by
@@ -196,7 +199,7 @@ theorem ψ_tmul (i : Fin n) (z : D) (c : v.adicCompletion ℚ) : ψ v b i (z ⊗
 
 theorem ψ_sum (i : Fin n) (c : Fin n → v.adicCompletion ℚ) : ψ v b i (∑ j, b j ⊗ₜ[ℚ] c j) = c i := by
   simp only [map_sum, ψ_tmul, Module.Basis.repr_self]
-  simp [Finsupp.single_apply, eq_comm]
+  simp [Finsupp.single_apply]
 
 theorem sum_tmul_eq_sum_basis_tmul {m : ℕ} (f : Fin m → D) (d : Fin m → v.adicCompletion ℚ) :
     ∑ j, f j ⊗ₜ[ℚ] d j = ∑ i, b i ⊗ₜ[ℚ] (∑ j, (b.repr (f j) i) • d j) := by
@@ -225,25 +228,25 @@ theorem int_of_forall_sum_mul_repr {n m₁ m₂ : ℕ} (b : Module.Basis (Fin n)
   set y : D := ∑ i, q i • b i with hy
   have hrepr : ∀ {m : ℕ} (f : Module.Basis (Fin m) ℚ D) (j : Fin m), f.repr y j = ∑ i, f.repr (b i) j * q i := by
     intro m f j
-    simp only [hy, map_sum, map_smul, Finsupp.coe_finset_sum, Finsupp.coe_smul, Finset.sum_apply, Pi.smul_apply,
+    simp only [hy, map_sum, map_smul, Finsupp.coe_finset_sum, Finset.sum_apply, Pi.smul_apply,
       smul_eq_mul]
     exact Finset.sum_congr rfl fun i _ => mul_comm _ _
   have hy₁ : y ∈ Submodule.span ℤ (Set.range f₁) := by
     rw [Module.Basis.mem_span_iff_repr_mem ℤ f₁ y]
-    intro j; rw [hrepr]; simpa using h₁ j
+    intro j; rw [hrepr]; exact h₁ j
   have hy₂ : y ∈ Submodule.span ℤ (Set.range f₂) := by
     rw [Module.Basis.mem_span_iff_repr_mem ℤ f₂ y]
-    intro j; rw [hrepr]; simpa using h₂ j
+    intro j; rw [hrepr]; exact h₂ j
   have hyb := hM ⟨hy₁, hy₂⟩
   rw [Module.Basis.mem_span_iff_repr_mem ℤ b y] at hyb
   intro i
   have := hyb i
   have hq : b.repr y i = q i := by
     simp only [hy, map_sum, map_smul, Finsupp.coe_finset_sum, Finsupp.coe_smul, Finset.sum_apply, Pi.smul_apply,
-      Module.Basis.repr_self, Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
-    simp [eq_comm]
+      Module.Basis.repr_self, Finsupp.single_apply, mul_ite, mul_one, mul_zero]
+    simp
   rw [hq] at this
-  simpa using this
+  exact this
 
 end Global
 
@@ -355,13 +358,13 @@ theorem main (Λ₁ Λ₂ : Submodule ℤ D)
     have hi : E i ∈ Submodule.span ℤ (Set.range F₁) := by
       rw [hF₁]; exact (hE ▸ Submodule.subset_span (Set.mem_range_self i) : E i ∈ Λ₁ ⊓ Λ₂).1
     obtain ⟨z, hz⟩ := (Module.Basis.mem_span_iff_repr_mem ℤ F₁ (E i)).mp hi j
-    exact ⟨z, by simpa using hz⟩
+    exact ⟨z, hz⟩
   have hE₂ : ∀ i j, ∃ z : ℤ, (z : ℚ) = F₂.repr (E i) j := by
     intro i j
     have hi : E i ∈ Submodule.span ℤ (Set.range F₂) := by
       rw [hF₂]; exact (hE ▸ Submodule.subset_span (Set.mem_range_self i) : E i ∈ Λ₁ ⊓ Λ₂).2
     obtain ⟨z, hz⟩ := (Module.Basis.mem_span_iff_repr_mem ℤ F₂ (E i)).mp hi j
-    exact ⟨z, by simpa using hz⟩
+    exact ⟨z, hz⟩
   choose A₁ hA₁ using hE₁
   choose A₂ hA₂ using hE₂
   let A : (Fin m₁ ⊕ Fin m₂) → Fin n → ℤ := fun j i => Sum.elim (fun j => A₁ i j) (fun j => A₂ i j) j

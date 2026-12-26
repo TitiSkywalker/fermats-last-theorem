@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Theorems.Thm_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
-import Theorems.Thm_MvPowerSeries_coeff_sumElim_zero_subst_add_sum_X_mul_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Theorems.Thm_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
+public import Theorems.Thm_MvPowerSeries_coeff_sumElim_zero_subst_add_sum_X_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_lt_degree_and_natCast_mul_coeff_subst_sub_sub_mem_of_scaledLogTrunc
 
 set_option autoImplicit false
@@ -351,7 +356,7 @@ theorem sumElim_single_sub (m : τ →₀ ℕ) (k : τ) :
   ext x
   rcases x with j | k'
   · simp [Finsupp.sumElim_inl]
-  · simp [Finsupp.sumElim_inr, Finsupp.single_apply]
+  · simp [Finsupp.single_apply]
 
 theorem coeff_shift_eq_coeff_gfam (f : MvPowerSeries τ R) (μ' : (τ ⊕ τ) →₀ ℕ) (hμ' : Ydeg μ' ≤ 1) :
     coeff μ' (subst (fun s => (X (Sum.inl s) + X (Sum.inr s) : MvPowerSeries (τ ⊕ τ) R)) f) =

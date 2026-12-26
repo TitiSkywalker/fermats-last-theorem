@@ -1,17 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_mul_self_mem_level_and_not_mem_level_and_mem_inf_conj_iff_of_mem_primeHeckeSet
-import Theorems.Thm_QuaternionAlgebra_IsOrder_finiteAdeleBox_inf_conjByFiniteIdele_eq_and_finiteIdeleStabilizer_le
-import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
-import Theorems.Thm_CerednikDrinfeld_exists_mem_finiteIdeleStabilizer_mul_eq_natCast_smul_of_mem_uHeckeSet
-import Theorems.Thm_CerednikDrinfeld_uHeckeSet_cosetDictionary_of_mem_primeHeckeSet
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_mul_self_mem_level_and_not_mem_level_and_mem_inf_conj_iff_of_mem_primeHeckeSet
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_finiteAdeleBox_inf_conjByFiniteIdele_eq_and_finiteIdeleStabilizer_le
+public import Theorems.Thm_CerednikDrinfeld_exists_mem_finiteIdeleStabilizer_mul_eq_natCast_smul_of_mem_uHeckeSet
+public import Theorems.Thm_CerednikDrinfeld_uHeckeSet_cosetDictionary_of_mem_primeHeckeSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_uHeckeSet_cosets_eq_finiteIdeleStabilizer_mul_of_conjByFiniteIdele_meetOrder_eq
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
@@ -638,7 +638,7 @@ theorem valued_c_eq {c : (𝕂)ˣ} {t : (Lv)ˣ} (ht : t ∈ Submodule.localBoxUn
     convert hmem using 1
     have u2' : (t : Lv) * (ev 𝔳 ((n⁻¹ : (𝔹)ˣ) : 𝔹) * ev 𝔳 ((n⁻¹ : (𝔹)ˣ) : 𝔹)) = ((c : 𝕂)⁻¹) • (1 : Lv) := by
       rw [← mul_assoc, ← u2, htm]
-    simp only [htm, smul_mul_assoc, mul_smul_comm, smul_smul, one_mul, mul_one, mul_assoc, u2']
+    simp only [htm, smul_mul_assoc, mul_smul_comm, smul_smul, one_mul, mul_assoc, u2']
   have hvq2c : Valued.v (ϖ * ϖ * (c : 𝕂)⁻¹) = WithZero.exp (-2 - m) := by
     rw [map_mul, map_mul, map_inv₀, valued_q, hm, ← WithZero.exp_add, ← WithZero.exp_neg, ← WithZero.exp_add,
       show (-1 : ℤ) + -1 + -m = -2 - m by omega]
@@ -667,7 +667,7 @@ theorem valued_c_eq {c : (𝕂)ˣ} {t : (Lv)ˣ} (ht : t ∈ Submodule.localBoxUn
           (one_tmul_mul_mem_localBox R 𝔳 htR (mem_integers_of_valued_le_one q hq hunit.le)) hqni
       convert hmem using 1
       rw [u4]
-      simp only [htm, smul_mul_assoc, mul_smul_comm, smul_smul, one_mul, mul_one, mul_assoc]
+      simp only [htm, smul_mul_assoc, mul_smul_comm, smul_smul, one_mul, mul_assoc]
       congr 1
       field_simp
     · obtain rfl : m = -1 := by omega

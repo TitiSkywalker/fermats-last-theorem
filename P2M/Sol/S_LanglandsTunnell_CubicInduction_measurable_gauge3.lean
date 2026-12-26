@@ -1,11 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_HeightOneSpectrum
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Instances.Matrix
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
+public import Definitions.Def_NumberField_HeightOneSpectrum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_measurable_gauge3
 
 set_option autoImplicit false

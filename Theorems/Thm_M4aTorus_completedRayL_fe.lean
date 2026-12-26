@@ -1,7 +1,13 @@
-import Definitions.Def_NumberField_CompletedRayL
-import Definitions.Def_NumberField_RayCharacterData
-import P2M.Util
-import P2M.Sol.S_M4aTorus_completedRayL_fe
+module
+public import Definitions.Def_NumberField_CompletedRayL
+public import Definitions.Def_NumberField_RayCharacterData
+public import P2M.Util
+public import P2M.Sol.S_M4aTorus_completedRayL_fe
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 noncomputable section
 open NumberField NumberField.InfinitePlace Complex Deep.NTSupply nonZeroDivisors

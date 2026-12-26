@@ -1,4 +1,10 @@
-import Definitions.Def_NumberField_AdelicHaar
+module
+public import Definitions.Def_NumberField_AdelicHaar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open IsDedekindDomain NumberField MeasureTheory
 open scoped RestrictedProduct
@@ -157,7 +163,7 @@ theorem exists_forall_valued_sub_le {z : FiniteAdeleRing R K} (hz : z ∈ integr
   classical
 
   have hI : (Ideal.span {s} : Ideal R) ≠ 0 := by
-    simpa [Ideal.zero_eq_bot, Ideal.span_singleton_eq_bot] using hs
+    simpa [Ideal.zero_eq_bot] using hs
   set T := (Ideal.finite_factors hI).toFinset with hT
   let e : HeightOneSpectrum R → ℕ := fun v =>
     (Associates.mk v.asIdeal).count (Associates.mk (Ideal.span {s} : Ideal R)).factors

@@ -1,4 +1,10 @@
-import Definitions.Def_GaloisRep_LocalConditions
+module
+public import Definitions.Def_GaloisRep_LocalConditions
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace GaloisRepAdic
 

@@ -1,25 +1,22 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_IdeleBox
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_NormIndex_AdmissibleExpOfDegree
-import Definitions.Def_GroupCohomology_Kummer
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Theorems.Thm_NumberField_exists_idelicArtinMap_ker_eq_and_surjective_and_eq_finprod_artinFrob_of_isAdmissibleModulusOfDegree_finrank
-import Theorems.Thm_LanglandsTunnell_P2_Artin_exists_dvd_and_isAdmissibleModulusOfDegree_of_ramified_dvd
-import Theorems.Thm_KummerTheory_isGalois_and_commute_and_pow_eq_one_of_isSplittingField_prod_X_pow_sub_C
-import Theorems.Thm_KummerTheory_natCard_algEquiv_eq_natCard_powerSubgroup_quotient
-import Theorems.Thm_KummerTheory_powerSubgroup_eq_closure_sup_range_of_isSplittingField
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_Extension_inertia_eq_bot_of_pow_eq
-import Theorems.Thm_NumberField_natCard_sUnit_quotient_range_powMonoidHom
-import Theorems.Thm_NumberField_AdeleRing_relIndex_ideleBox_range_powMonoidHom_unitIdelesOutside_eq_pow
-import Theorems.Thm_NumberField_AdeleRing_principalIdeles_inf_unitIdelesOutside_eq_map_unit
-import Theorems.Thm_NumberField_exists_pow_eq_of_forall_mem_range_powMonoidHom
-import Theorems.Thm_M4aHerbrand_AdeleBaseChange_ideleBox_le_range_idelicNorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_IdeleBox
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_NormIndex_AdmissibleExpOfDegree
+public import Definitions.Def_GroupCohomology_Kummer
+public import Theorems.Thm_NumberField_exists_idelicArtinMap_ker_eq_and_surjective_and_eq_finprod_artinFrob_of_isAdmissibleModulusOfDegree_finrank
+public import Theorems.Thm_LanglandsTunnell_P2_Artin_exists_dvd_and_isAdmissibleModulusOfDegree_of_ramified_dvd
+public import Theorems.Thm_KummerTheory_natCard_algEquiv_eq_natCard_powerSubgroup_quotient
+public import Theorems.Thm_KummerTheory_powerSubgroup_eq_closure_sup_range_of_isSplittingField
+public import Theorems.Thm_NumberField_AdeleRing_relIndex_ideleBox_range_powMonoidHom_unitIdelesOutside_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_isGalois_principalIdeles_sup_range_idelicNorm_eq_unitIdelesTrivialOn_of_sup_unitIdelesOutside_eq_top
 attribute [-instance] LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 FrobeniusDensity.isMaximal_ratPrimeIdeal LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.CuspidalityNotion.mk.injEq AutomorphicForm.HeckeEigensystem.twist_b AutomorphicForm.satakePow_zero AutomorphicForm.HeckeEigensystem.twist_a AutomorphicForm.HeckeEigensystem.mk.injEq AutomorphicForm.HeckeEigensystem.mk.sizeOf_spec AutomorphicForm.DescentPackage.mk.injEq AutomorphicForm.DescentPackage.mk.sizeOf_spec AutomorphicForm.CuspidalityNotion.mk.sizeOf_spec AutomorphicForm.satakePow_one TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec NumberField.FiniteSIdele.fibre_inr NumberField.FiniteSIdele.fibre_inl GroupCohomology.RepPi.proj_hom_apply GroupCohomology.RepPi.map_hom_apply GroupCohomology.RepPi.piRepresentation_apply GroupCohomology.RepPi.lift_hom_apply Rep.coe_invariantsMap_apply Rep.tateH0Map_mk Rep.coe_tateHneg1Map_apply Representation.coe_normToInvariants_apply Representation.normBar_mk IsLocalRing.principalUnits_zero
@@ -102,7 +99,7 @@ theorem inertia_eq_bot_of_isSplittingField_prod {p : ℕ} (B : Finset Eˣ)
     have hpb : (IntermediateField.adjoin.powerBasis hrint).gen = α := IntermediateField.adjoin.powerBasis_gen hrint
     have h := (IntermediateField.adjoin.powerBasis hrint).algHom_ext (f := (τ : M →ₐ[E] M)) (g := AlgHom.id E M)
       (by rw [hpb]; (first | exact hτ | simpa using hτ | (have h__ := hτ; simp at h__; exact h__)))
-    exact AlgEquiv.ext fun x => by simpa using congrArg (fun φ : M →ₐ[E] M => φ x) h
+    exact AlgEquiv.ext fun x => congrArg (fun φ : M →ₐ[E] M => φ x) h
 
   let wM : HeightOneSpectrum (𝓞 M) :=
     { asIdeal := w.asIdeal.comap (algebraMap (𝓞 M) (𝓞 F'))
@@ -323,7 +320,7 @@ theorem principalIdeles_inf_box_eq :
         obtain ⟨y, hy⟩ := hbinf w
         refine ⟨(y : w.Completion), ?_⟩
         have := congrArg (fun z : (w.Completion)ˣ => (z : w.Completion)) hy
-        simp only [powMonoidHom_apply, Units.val_pow_eq_pow_val, NumberField.AdeleRing.val_infiniteUnitsComponent] at this
+        simp only [powMonoidHom_apply, Units.val_pow_eq_pow_val] at this
         rw [this]
         rfl)
 
@@ -508,7 +505,7 @@ theorem solution
         ext
         rw [NumberField.AdeleRing.val_infiniteUnitsComponent, Units.val_one, ← coe_infPart_apply, hxinf, Units.val_one]
         rfl
-    · exact hunr v hv w.1 (by have := w.2; simpa using congrArg HeightOneSpectrum.asIdeal this)
+    · exact hunr v hv w.1 (by have := w.2; exact congrArg HeightOneSpectrum.asIdeal this)
   have hsub : principalIdeles (𝓞 E) E
         ⊔ (powMonoidHom p : (AdeleRing (𝓞 E) E)ˣ →* (AdeleRing (𝓞 E) E)ˣ).range
         ⊔ unitIdelesTrivialOn (𝓞 E) E (↑S' : Set (HeightOneSpectrum (𝓞 E)))

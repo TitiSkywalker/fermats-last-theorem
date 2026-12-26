@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_fullLevel_eq_of_forall_isPullbackVia_isLocalizationAway_of_span_eq_top
 
 set_option autoImplicit false
@@ -121,7 +127,7 @@ theorem solution
 
     have hunit : ∃ i, IsUnit (sk (c i)) := by
       by_contra! h
-      have hz : ∀ i, sk (c i) = 0 := fun i => by simpa [isUnit_iff_ne_zero] using h i
+      have hz : ∀ i, sk (c i) = 0 := fun i => by simpa using h i
       have h1 : (1 : S) ∈ Ideal.span (Set.range c) := by rw [hc]; exact Submodule.mem_top
       obtain ⟨coef, hcoef⟩ := Ideal.mem_span_range_iff_exists_fun.mp h1
       have h2 := congrArg sk hcoef
@@ -134,7 +140,7 @@ theorem solution
     subst hski
     obtain ⟨hpb, hmul, hact, hlev⟩ := hg i
     have hgeo : geomPoint k ski ≫ s i = geomPoint k (ski.comp (algebraMap S (L i))) := by
-      simp only [hs, geomPoint]
+      simp only [geomPoint]
       rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
 
     let Qi : SchemeHomOver (geomPoint k ski) (Ei i).f :=
@@ -163,7 +169,7 @@ theorem solution
     intro k _ _ sk x
     have hunit : ∃ i, IsUnit (sk (c i)) := by
       by_contra! h
-      have hz : ∀ i, sk (c i) = 0 := fun i => by simpa [isUnit_iff_ne_zero] using h i
+      have hz : ∀ i, sk (c i) = 0 := fun i => by simpa using h i
       have h1 : (1 : S) ∈ Ideal.span (Set.range c) := by rw [hc]; exact Submodule.mem_top
       obtain ⟨coef, hcoef⟩ := Ideal.mem_span_range_iff_exists_fun.mp h1
       have h2 := congrArg sk hcoef
@@ -176,7 +182,7 @@ theorem solution
     subst hski
     obtain ⟨hpb, hmul, hact, hlev⟩ := hg i
     have hgeo : geomPoint k ski ≫ s i = geomPoint k (ski.comp (algebraMap S (L i))) := by
-      simp only [hs, geomPoint]
+      simp only [geomPoint]
       rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
     have e1 := one_comp_eq (hg i) (geomPoint k ski) _ hgeo
     have hR : (pushPt ((Ei i).act x) ((Ei i).act_over x) (FakeEllipticCurve.sectionAt (Pi i).P k ski)).1 ≫ g i =

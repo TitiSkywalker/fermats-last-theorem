@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_localZeta30_selfDual_ne_zero_of_isGL3PsiWhittakerFn_of_ne_zero
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ theorem isClopen_le {γ : WithZero (Multiplicative ℤ)} (hγ : γ ≠ 0) :
     IsClopen {x : 𝕂 | Valued.v x ≤ γ} := by
   obtain ⟨y, hy⟩ := surjV v γ
   have h : {x : 𝕂 | Valued.v x ≤ γ} = {x : 𝕂 | Valued.v.restrict x ≤ Valued.v.restrict y} := by
-    ext x; simp [Valuation.restrict_le_iff, hy]
+    ext x; simp [hy]
   rw [h]
   have hy0 : y ≠ 0 := by
     intro h0; rw [h0, Valuation.map_zero] at hy; exact hγ hy.symm
@@ -39,7 +44,7 @@ theorem isClopen_eq {γ : WithZero (Multiplicative ℤ)} (hγ : γ ≠ 0) :
     IsClopen {x : 𝕂 | Valued.v x = γ} := by
   obtain ⟨y, hy⟩ := surjV v γ
   have h : {x : 𝕂 | Valued.v x = γ} = {x : 𝕂 | Valued.v.restrict x = Valued.v.restrict y} := by
-    ext x; simp [Valuation.restrict_inj, hy]
+    ext x; simp [hy]
   rw [h]
   have hy0 : y ≠ 0 := by
     intro h0; rw [h0, Valuation.map_zero] at hy; exact hγ hy.symm
@@ -481,7 +486,7 @@ theorem continuous_upperUnipotent : Continuous fun y : 𝕂 => (upperUnipotent3 
   constructor
   · change Continuous fun y : 𝕂 => ((upperUnipotent3 y 0 0 : LocalGL3 v) : Matrix (Fin 3) (Fin 3) 𝕂)
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · change Continuous fun y : 𝕂 => (upperUnipotent3 y 0 0 : LocalGL3 v).inv
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
@@ -508,7 +513,7 @@ theorem iotaDiag_mul_upperUnipotent (a : 𝕂ˣ) (x : 𝕂) :
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, embedMat2, upperUnipotent3]
+    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, embedMat2]
 
 variable {ψ W}
 
@@ -526,7 +531,7 @@ theorem exists_lat_conj_upperUnipotent_mem (hU : IsOpen (U : Set (LocalGL3 v))) 
   have hmem : (fun y : 𝕂 => g⁻¹ * (upperUnipotent3 y 0 0 : LocalGL3 v) * g) ⁻¹' (U : Set (LocalGL3 v)) ∈
       𝓝 (0 : 𝕂) := by
     refine (hU.preimage hc).mem_nhds ?_
-    simp [upperUnipotent3_zero, U.one_mem]
+    simp [U.one_mem]
   obtain ⟨n, hn⟩ := exists_ball_sub_of_mem_nhds v hmem
   refine ⟨n, fun y hy => hn y ?_⟩
   rw [sub_zero]; exact hy
@@ -799,8 +804,7 @@ theorem integral_ne_zero_of_shell (ρ : Measure 𝕂ˣ) (Fn : 𝕂ˣ → ℂ) {�
       intro a ha
       have ha' : nn a < n₀ := ha
       have hwpos : 0 < w a := by rw [hw a]; exact Real.rpow_pos_of_pos hΘ0 _
-      simp only [hΦdef, norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos hwpos, Complex.sub_re,
-        Complex.one_re, Complex.ofReal_re, ← hx]
+      simp only [hΦdef, norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos hwpos, Complex.one_re, Complex.ofReal_re, ← hx]
       have hle : w a ^ (x - 1) ≤ C * w a ^ (s₁ - 1) := by
         rw [show x - 1 = (x - s₁) + (s₁ - 1) by ring, Real.rpow_add hwpos]
         refine mul_le_mul_of_nonneg_right ?_ (Real.rpow_nonneg hwpos.le _)
@@ -904,7 +908,7 @@ theorem solution
     refine measurable_to_countable' fun n => ?_
     have : nn ⁻¹' {n} = Units.val ⁻¹' {x : v.adicCompletion ℚ | Valued.v x = WithZero.exp n} := by
       ext a
-      simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_setOf_eq]
+      simp only [Set.mem_preimage, Set.mem_singleton_iff]
       exact hshell_iff a n
     rw [this]
     exact measurable_val v (isClopen_eq v WithZero.exp_ne_zero).isOpen.measurableSet
@@ -1015,7 +1019,7 @@ theorem solution
       exact mul_ne_zero hg₀ (Units.ne_zero _)
     have hzero : ρ' {y | H' y ≠ 0} = 0 := by
       have := ae_iff.mp hae
-      simpa using this
+      exact this
     have hle := measure_mono (μ := ρ') hEnz
     rw [hzero] at hle
     exact absurd hle (not_le.mpr hEpos)

@@ -1,7 +1,11 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_AutomorphicForm_isLocallyConstant_and_hasCompactSupport_indicator_prod_semiLocalEval
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Theorems.Thm_AutomorphicForm_isLocallyConstant_and_hasCompactSupport_indicator_prod_semiLocalEval
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isOpen_and_isCompact_and_nonempty_and_exists_box_subset_of_forall_semiLocalEval_mem
 
 set_option autoImplicit false
@@ -80,7 +84,7 @@ theorem solution
       ∀ v ∈ S₁, AutomorphicForm.semiLocalEval K L v x ∈ D v := by
     intro x
     show ¬ (gfun x = 0) ↔ _
-    simp only [gfun, Fv, ← ne_eq, Set.indicator_apply_ne_zero, Set.mem_inter_iff, Set.mem_setOf_eq,
+    simp only [gfun, Fv, Set.indicator_apply_ne_zero, Set.mem_inter_iff, Set.mem_setOf_eq,
       Function.mem_support, Finset.prod_ne_zero_iff]
     simp
 

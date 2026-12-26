@@ -1,11 +1,14 @@
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Mathlib.NumberTheory.RamificationInertia.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_rsEulerPoly_induced_eq_finprod_twist_formalBaseChange
 
 set_option autoImplicit false
@@ -16,8 +19,8 @@ namespace RsCubicInductionProof
 
 private theorem satakePow_eq (α β : ℂ) :
     ∀ n : ℕ, AutomorphicForm.satakePow n (α + β) (α * β) = α ^ n + β ^ n
-  | 0 => by simp [AutomorphicForm.satakePow]; norm_num
-  | 1 => by simp [AutomorphicForm.satakePow]
+  | 0 => by simp; norm_num
+  | 1 => by simp
   | (n + 2) => by
       rw [AutomorphicForm.satakePow, satakePow_eq α β (n + 1), satakePow_eq α β n]; ring
 
@@ -40,7 +43,7 @@ private theorem factor (α β c : ℂ) (f : ℕ) :
     (C 1 - C c * X ^ f).comp (C α * X) * (C 1 - C c * X ^ f).comp (C β * X) =
       C 1 - C (c * (α ^ f + β ^ f)) * X ^ f + C (c ^ 2 * (α * β) ^ f) * X ^ (2 * f) := by
   simp only [sub_comp, mul_comp, C_comp, X_comp, pow_comp, one_comp, map_add, map_mul, map_pow, map_one,
-    mul_pow, pow_mul]
+    pow_mul]
   ring
 
 private theorem key {ι : Type*} (T : Finset ι) (f : ι → ℕ) (c : ι → ℂ) (a b : ℂ)
@@ -84,7 +87,7 @@ private theorem satakePow_dual (a b : ℂ) (f : ℕ) (hf : 1 ≤ f) :
       induction n using Nat.strong_induction_on with
       | _ n ih =>
         match n, hn with
-        | 1, _ => simp [AutomorphicForm.satakePow]
+        | 1, _ => simp
         | (n + 2), _ => simp [AutomorphicForm.satakePow]
     have hf0 : f ≠ 0 := by omega
     simp [hz f hf, zero_pow hf0]
@@ -95,7 +98,7 @@ private theorem satakePow_dual (a b : ℂ) (f : ℕ) (hf : 1 ≤ f) :
       induction n using Nat.strong_induction_on with
       | _ n ih =>
         match n, hn with
-        | 1, _ => simp [AutomorphicForm.satakePow]
+        | 1, _ => simp
         | (n + 2), _ => simp [AutomorphicForm.satakePow]
     have hf0 : f ≠ 0 := by omega
     simp [hz f hf, zero_pow hf0]

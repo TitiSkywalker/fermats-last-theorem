@@ -1,11 +1,15 @@
-import Definitions.Def_AlgebraicGeometry_ThetaReframe
-import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_act_add_and_act_baseScalar_smul
-import Theorems.Thm_AlgebraicGeometry_Polarisation_SchrodingerFrame_act_ofScalar_mul_lift_mul_dualLift_sigma
-import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_exists_forall_act_eq_baseScalar_addChar_smul_of_forall_addMonoidHom
-import Theorems.Thm_AlgebraicGeometry_ThetaLevel_schrodMat_one_and_schrodMat_mul
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaReframe
+public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_act_add_and_act_baseScalar_smul
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_SchrodingerFrame_act_ofScalar_mul_lift_mul_dualLift_sigma
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_exists_forall_act_eq_baseScalar_addChar_smul_of_forall_addMonoidHom
+public import Theorems.Thm_AlgebraicGeometry_ThetaLevel_schrodMat_one_and_schrodMat_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_isThetaAdapted_of_isReframe_inter
 
 set_option autoImplicit false
@@ -157,7 +161,7 @@ theorem exists_forall_pow_eq_omegaPow_pair (hδd : ∏ i, δ i = N + 1) (ζ ω :
     rw [Pi.smul_apply]
     by_cases hj : j = i
     · subst hj; simp [nsmul_eq_mul]
-    · simp [Pi.single_apply, hj]
+    · simp [hj]
 
   have hqdvd : ∀ i, (N + 1) / δ i ∣ (c (Pi.single i 1)).val := by
     intro i
@@ -166,7 +170,7 @@ theorem exists_forall_pow_eq_omegaPow_pair (hδd : ∏ i, δ i = N + 1) (ζ ω :
       rw [Pi.smul_apply, Pi.zero_apply]
       by_cases hj : j = i
       · subst hj; simp
-      · simp [Pi.single_apply, hj]
+      · simp [hj]
     have h0 : ((δ i * (c (Pi.single i 1)).val : ℕ) : ZMod (N + 1)) = 0 := by
       rw [Nat.cast_mul, ZMod.natCast_zmod_val, ← nsmul_eq_mul, ← map_nsmul, hz, map_zero]
     rw [ZMod.natCast_eq_zero_iff] at h0
@@ -366,7 +370,7 @@ theorem solution
       ThetaLevel.schrodMat δ (N + 1) S (φB ω) e (((γ)⁻¹).1 z) * TS := by
     intro z
     have := congrArg (fun M : Matrix (Fin (N + 1)) (Fin (N + 1)) B => M.map φB) (hTint z)
-    simpa only [Matrix.map_mul, schrodMat_map, hTS] using this
+    simpa only [Matrix.map_mul, schrodMat_map] using this
 
   set τ : Fin (N + 1) → Sec X.f X.pol (𝟙 (Spec (CommRingCat.of S))) := fun i => F.σ (e i) with hτ
   set σfin : Fin (N + 1) → Sec X.f X.pol (𝟙 (Spec (CommRingCat.of S))) := mulFam X.f X.pol (𝟙 _) TS τ with hσfin
@@ -415,7 +419,7 @@ theorem solution
       simp only [Function.comp_apply]
       rw [hσ'def]
       change ∑ y, baseScalar X.f (𝟙 _) (cv y) • σfin (e.symm y) = ∑ x, baseScalar X.f (𝟙 _) (coeffMap e TS cv x) • F.σ x
-      simp only [hσfin, mulFam_apply, hτ, coeffMap_apply, Finset.smul_sum, smul_smul, baseScalar_sum, baseScalar_mul,
+      simp only [hσfin, mulFam_apply, coeffMap_apply, Finset.smul_sum, smul_smul, baseScalar_sum, baseScalar_mul,
         Finset.sum_smul]
       rw [Finset.sum_comm]
       rw [← Equiv.sum_comp e (fun x => ∑ y, (baseScalar X.f (𝟙 _) (TS (e.symm x) (e.symm y)) *

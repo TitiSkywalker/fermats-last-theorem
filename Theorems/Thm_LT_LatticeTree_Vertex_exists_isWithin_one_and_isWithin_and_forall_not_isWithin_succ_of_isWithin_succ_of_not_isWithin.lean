@@ -1,6 +1,12 @@
-import Definitions.Def_LatticeTreeBaseChange
-import P2M.Util
-import P2M.Sol.S_LT_LatticeTree_Vertex_exists_isWithin_one_and_isWithin_and_forall_not_isWithin_succ_of_isWithin_succ_of_not_isWithin
+module
+public import Definitions.Def_LatticeTreeBaseChange
+public import P2M.Util
+public import P2M.Sol.S_LT_LatticeTree_Vertex_exists_isWithin_one_and_isWithin_and_forall_not_isWithin_succ_of_isWithin_succ_of_not_isWithin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

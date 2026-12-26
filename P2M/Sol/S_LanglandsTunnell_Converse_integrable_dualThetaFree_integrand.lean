@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_JLConverse
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_integrable_dualThetaFree_integrand
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem continuousOn_Fp : ContinuousOn (Fp D) {τ : ℝ | τ ≠ 0} := by
   have hmap : MapsTo (fun τ : ℝ => Matrix.of.symm (ArchR.diagOne τ)) {τ : ℝ | τ ≠ 0} ArchR.glSet := by
     intro τ hτ
     show (Matrix.of (Matrix.of.symm (ArchR.diagOne τ))).det ≠ 0
-    simpa [ArchR.diagOne, Matrix.det_fin_two] using hτ
+    simpa [ArchR.diagOne] using hτ
   have h := hW.comp (continuous_diagOneCoords).continuousOn hmap
   refine h.congr (fun τ _ => ?_)
   simp [Fp, ArchR.asPi]
@@ -140,7 +146,7 @@ theorem integrable_of_dilate {Z : Type*} [MeasurableSpace Z] (ν : Measure Z) [S
 
 theorem norm_psi (x : ℝ) : ‖ArchR.psi x‖ = 1 := by
   rw [ArchR.psi, Complex.norm_exp]
-  have : (2 * (Real.pi : ℂ) * Complex.I * (x : ℂ)).re = 0 := by simp [Complex.mul_re, Complex.mul_im]
+  have : (2 * (Real.pi : ℂ) * Complex.I * (x : ℂ)).re = 0 := by simp [Complex.mul_im]
   rw [this, Real.exp_zero]
 
 theorem continuous_psi : Continuous ArchR.psi := by
@@ -181,7 +187,7 @@ theorem integrable_Yprod (n : ℕ) (r σ : ℝ) (h : 1 - n + r - σ < -1) :
   have hae : ∀ᵐ y : ℝ ∂(volume : Measure ℝ), y ≠ 0 := by
     have : ({0}ᶜ : Set ℝ) ∈ ae (volume : Measure ℝ) := compl_mem_ae_iff.2 (measure_singleton 0)
     filter_upwards [this] with x hx
-    simpa using hx
+    exact hx
   refine (integrable_Y h).congr ?_
   filter_upwards [hae] with y hy
   have hY : 0 < |y| := abs_pos.2 hy
@@ -215,7 +221,7 @@ theorem ae_good3 : ∀ᵐ p : ℝ × (ℝ × ℝ) ∂((volume : Measure ℝ).pro
   have h0 : ∀ᵐ x : ℝ ∂(volume : Measure ℝ), x ≠ 0 := by
     have : ({0}ᶜ : Set ℝ) ∈ ae (volume : Measure ℝ) := compl_mem_ae_iff.2 (measure_singleton 0)
     filter_upwards [this] with x hx
-    simpa using hx
+    exact hx
   have h2 : ∀ᵐ y : ℝ ∂((volume : Measure ℝ).restrict (Ioi 0)), 0 < y := ae_restrict_mem measurableSet_Ioi
   have hB : ∀ᵐ p : ℝ × ℝ ∂((volume : Measure ℝ).prod ((volume : Measure ℝ).restrict (Ioi 0))), p.1 ≠ 0 ∧ 0 < p.2 :=
     ((Measure.quasiMeasurePreserving_fst).ae h0).and ((Measure.quasiMeasurePreserving_snd).ae h2)
@@ -225,7 +231,7 @@ theorem ae_goodZ : ∀ᵐ z : ℝ × ℝ ∂((volume : Measure ℝ).prod ((volum
   have h0 : ∀ᵐ x : ℝ ∂(volume : Measure ℝ), x ≠ 0 := by
     have : ({0}ᶜ : Set ℝ) ∈ ae (volume : Measure ℝ) := compl_mem_ae_iff.2 (measure_singleton 0)
     filter_upwards [this] with x hx
-    simpa using hx
+    exact hx
   exact (Measure.quasiMeasurePreserving_fst).ae h0
 
 end K9D
@@ -271,7 +277,7 @@ theorem solution
       have : (a₂ * y) ^ 2 = a₂ ^ 2 * y ^ 2 := mul_pow _ _ _
       rw [this, div_div, div_eq_mul_inv]
     have e2 : rexp (-(Real.pi * a₁ ^ 2 * y ^ 2)) = rexp (-(Real.pi * (a₁ ^ 2 * y ^ 2))) := by rw [mul_assoc]
-    simp only [hEZ]
+    simp only
     rw [e1, e2, mul_assoc]
   have hZa : ∀ σ : ℝ, IntegrableOn (fun y : ℝ => y ^ γ.re * y ^ σ * y ^ m * EZ y) (Ioi 0) := by
     intro σ
@@ -392,7 +398,7 @@ theorem solution
         (rexp (-(Real.pi * (y₁ ^ 2)⁻¹)) * EZ y₂) *
         (CF * (|a| ^ (-σ₁) * |y₁| ^ (-σ₁) * y₂ ^ σ₁) + CF * (|a| ^ (-(N:ℝ)) * |y₁| ^ (-(N:ℝ)) * y₂ ^ (N:ℝ))))) ?_ ?_
     · gcongr
-    · simp only [hK₁, hK₂, hY₁, hY₂]
+    · simp only [hK₁, hK₂, hY₁]
       ring
 
   exact integrable_of_dilate _ f hmf.aestronglyMeasurable (fun z : ℝ × ℝ => a₂ * z.1)

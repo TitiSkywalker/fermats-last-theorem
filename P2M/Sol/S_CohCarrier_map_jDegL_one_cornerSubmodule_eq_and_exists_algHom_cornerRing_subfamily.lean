@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CohCarrier_SubfamilyHeckeData
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Theorems.Thm_CohCarrier_surjective_jDeg_one_and_jDeg_eq_zero_iff_of_four_le
-import Theorems.Thm_CohCarrier_jDeg_heckeT_comm_flat
-import Theorems.Thm_CohCarrier_jDeg_heckeT_comm_of_dvd
-import Theorems.Thm_CohCarrier_jDeg_diamondRaw_comm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_SubfamilyHeckeData
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Theorems.Thm_CohCarrier_surjective_jDeg_one_and_jDeg_eq_zero_iff_of_four_le
+public import Theorems.Thm_CohCarrier_jDeg_heckeT_comm_flat
+public import Theorems.Thm_CohCarrier_jDeg_heckeT_comm_of_dvd
+public import Theorems.Thm_CohCarrier_jDeg_diamondRaw_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_map_jDegL_one_cornerSubmodule_eq_and_exists_algHom_cornerRing_subfamily
 
 set_option autoImplicit false

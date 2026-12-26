@@ -1,18 +1,19 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Definitions.Def_LocalNewvector_CharConductor
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Mathlib.NumberTheory.Padics.RingHoms
-import Theorems.Thm_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable
-import Theorems.Thm_LocalNewvector_PSCarrier_fixedSubmodule_padicK1_zero_le_of_stable
-import Theorems.Thm_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_isUnramified
-import Theorems.Thm_LocalNewvector_PSCarrier_finrank_fixedSubmodule_padicK1
-import Theorems.Thm_LocalNewvector_exists_mem_fixedSubmodule_and_map_eq_of_map_mem_fixedSubmodule
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import Definitions.Def_LocalNewvector_CharConductor
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Theorems.Thm_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable
+public import Theorems.Thm_LocalNewvector_PSCarrier_fixedSubmodule_padicK1_zero_le_of_stable
+public import Theorems.Thm_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_isUnramified
+public import Theorems.Thm_LocalNewvector_exists_mem_fixedSubmodule_and_map_eq_of_map_mem_fixedSubmodule
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_exists_mem_span_fnTwist_fixed_padicK1_one_of_principalSeries
 attribute [-instance] FLT.SpectralSide.instCompactSpaceMatrix
@@ -20,6 +21,7 @@ attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_loc
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -281,7 +283,7 @@ private theorem exists_equivariant_self_ne_zero {Φ : AdelicGL2 (𝓞 ℚ) ℚ �
     intro h
     apply hx₀
     have := congrArg (fun F => g₀ • F) h
-    simpa [smul_smul] using this
+    simpa using this
 
 section Cocycle
 
@@ -543,8 +545,7 @@ private theorem isOpen_padicK1 (p : ℕ) [Fact p.Prime] (n : ℕ) :
   have hBmap : B.map (algebraMap ℤ_[p] ℚ_[p]) =
       ((g⁻¹ : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) := by
     ext i j; rfl
-  have hinj : Function.Injective (algebraMap ℤ_[p] ℚ_[p]) := fun a b hab => by
-    exact Subtype.ext (by simpa [PadicInt.algebraMap_apply] using hab)
+  have hinj : Function.Injective (algebraMap ℤ_[p] ℚ_[p]) := fun a b hab => Subtype.ext (by simpa [PadicInt.algebraMap_apply] using hab)
   have hAB : A * B = 1 := by
     apply Matrix.map_injective hinj
     change (A * B).map (algebraMap ℤ_[p] ℚ_[p]) =
@@ -657,7 +658,7 @@ private theorem etaQ_det_eq_one_of_mem (η : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* �
     exact h0
   have hmodU : Units.map (PadicInt.toZModPow b).toMonoidHom w = 1 := by
     apply Units.ext
-    simpa using hmod
+    exact hmod
   rw [← hwd, etaQ_apply, hηu w, hmodU, map_one, inv_one]
 
 private theorem hole_isLocallyConstant_etaQ_det (η : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ) (q : ℕ) [Fact q.Prime]
@@ -719,7 +720,7 @@ private theorem generator_smooth_twisted {M : ℕ} [NeZero M] {g : CuspForm (Con
     have hfun : ⇑(MulAut.conj g₀).toMonoidHom =
         ⇑((Homeomorph.mulRight g₀⁻¹).trans (Homeomorph.mulLeft g₀)) := by
       funext u
-      simp [MulAut.conj_apply, mul_assoc]
+      simp [mul_assoc]
     rw [hfun]
     exact ((Homeomorph.mulRight g₀⁻¹).trans (Homeomorph.mulLeft g₀)).isOpenMap _ hU₀open
   · rintro u ⟨k, hk, rfl⟩
@@ -765,7 +766,7 @@ private theorem coe_borelElem_self_zero (q : ℕ) [Fact q.Prime] (u : ℚ_[q]ˣ)
     (LocalNewvector.borelElem q u u 0 : Matrix (Fin 2) (Fin 2) ℚ_[q]) = Matrix.scalar (Fin 2) (u : ℚ_[q]) := by
   rw [LocalNewvector.coe_borelElem]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem centralGL_eq_borelElem (q : ℕ) [Fact q.Prime] (u : ℚ_[q]ˣ) :
     LocalNewvector.centralGL q u = LocalNewvector.borelElem q u u 0 := by

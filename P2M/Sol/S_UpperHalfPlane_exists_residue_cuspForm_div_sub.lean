@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_UpperHalfPlane_sum_residue_div_card_stabilizer_eq_zero_of_slashInvariant
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_UpperHalfPlane_sum_residue_div_card_stabilizer_eq_zero_of_slashInvariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_exists_residue_cuspForm_div_sub
 
 set_option autoImplicit false
@@ -56,7 +61,7 @@ private lemma cfad_resTransport {om : ℂ → ℂ} {a b c : ℂ} {g M : ℂ → 
     · exact hne h
   have hMten : Filter.Tendsto M (𝓝[≠] b) (𝓝[≠] a) := by
     rw [tendsto_nhdsWithin_iff]
-    refine ⟨?_, by filter_upwards [hMne] with w hw; simpa using hw⟩
+    refine ⟨?_, by filter_upwards [hMne] with w hw; exact hw⟩
     have := hM.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (s := {b}ᶜ))
     rwa [hMb] at this
   have hexp' : ∀ᶠ w in 𝓝[≠] b, om (M w) = c / (M w - a) + g (M w) := hMten.eventually hexp

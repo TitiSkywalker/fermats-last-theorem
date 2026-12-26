@@ -1,7 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import P2M.Util
-import P2M.Sol.S_jacobiTheta_two_eq_tprod
+module
+public import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
+public import P2M.Util
+public import P2M.Sol.S_jacobiTheta_two_eq_tprod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open scoped Real
 open Complex
 theorem jacobiTheta_two_eq_tprod (z τ : ℂ) (hτ : 0 < τ.im) :

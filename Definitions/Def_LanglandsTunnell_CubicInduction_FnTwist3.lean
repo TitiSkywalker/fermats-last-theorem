@@ -1,4 +1,10 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +27,7 @@ theorem chiDetGL_apply (η : (AdeleRing R K)ˣ →* ℂˣ) (g : AdelicGL n R K) 
 
 theorem chiDetGL_mul (η : (AdeleRing R K)ˣ →* ℂˣ) (g h : AdelicGL n R K) :
     chiDetGL n R K η (g * h) = chiDetGL n R K η g * chiDetGL n R K η h := by
-  simp [chiDetGL, map_mul]
+  simp [chiDetGL]
 
 theorem chiDetGL_ne_zero (η : (AdeleRing R K)ˣ →* ℂˣ) (g : AdelicGL n R K) : chiDetGL n R K η g ≠ 0 :=
   (η (Matrix.GeneralLinearGroup.det g)).ne_zero
@@ -60,7 +66,7 @@ variable {A : Type*} [CommRing A]
 
 theorem det_upperUnipotent3 (x y z : A) : Matrix.GeneralLinearGroup.det (upperUnipotent3 x y z) = 1 := by
   ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_three]
+  simp [Matrix.det_fin_three]
 
 theorem det_radicalP21 (v : Fin 2 → A) : Matrix.GeneralLinearGroup.det (radicalP21 v) = 1 :=
   det_upperUnipotent3 _ _ _
@@ -81,7 +87,7 @@ theorem chiDetGL_three_centralScalarGL_mul (η : (AdeleRing R K)ˣ →* ℂˣ) (
 
 theorem chiDetGL_upperUnipotent3_mul (η : (AdeleRing R K)ˣ →* ℂˣ) (x y z : AdeleRing R K)
     (g : AdelicGL 3 R K) : chiDetGL 3 R K η (upperUnipotent3 x y z * g) = chiDetGL 3 R K η g := by
-  simp [chiDetGL, map_mul, det_upperUnipotent3]
+  simp [chiDetGL, det_upperUnipotent3]
 
 theorem chiDetGL_radicalP21_mul (η : (AdeleRing R K)ˣ →* ℂˣ) (v : Fin 2 → AdeleRing R K)
     (g : AdelicGL 3 R K) : chiDetGL 3 R K η (radicalP21 v * g) = chiDetGL 3 R K η g := by

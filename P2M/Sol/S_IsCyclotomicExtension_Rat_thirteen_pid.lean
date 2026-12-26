@@ -1,15 +1,14 @@
-import Mathlib.NumberTheory.NumberField.Cyclotomic.PID
-import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
-import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.IntervalCases
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.RingTheory.Ideal.Pointwise
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.Polynomial.Tower
-import Mathlib.Algebra.Polynomial.SpecificDegree
-import Mathlib.Tactic.ComputeDegree
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.PID
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsCyclotomicExtension_Rat_thirteen_pid
 
 p2m_open "NumberField Polynomial Ideal NumberField.Ideal"
@@ -59,7 +58,7 @@ theorem isPrincipal_of_liesOver_three (P : Ideal (𝓞 K)) [hP : P.IsPrime]
   have hrel : z ^ 12 + z ^ 11 + z ^ 10 + z ^ 9 + z ^ 8 + z ^ 7 + z ^ 6 + z ^ 5 + z ^ 4 + z ^ 3
       + z ^ 2 + z + 1 = 0 := by
     have h := hζ.geom_sum_eq_zero (by norm_num : 1 < 13)
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero] at h
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, pow_zero] at h
     have hzK : algebraMap (𝓞 K) K z = IsCyclotomicExtension.zeta 13 ℚ K := by
       rw [hz]; rfl
     refine (map_eq_zero_iff (algebraMap (𝓞 K) K) (RingOfIntegers.coe_injective)).mp ?_
@@ -76,7 +75,7 @@ theorem isPrincipal_of_liesOver_three (P : Ideal (𝓞 K)) [hP : P.IsPrime]
   have hrΦ : aeval r (minpoly ℤ pb.gen) = 0 := by
     rw [hmin, cyclotomic_prime, map_sum]
     simp only [map_pow, aeval_X]
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero, pow_one]
+    simp only [Finset.sum_range_succ, zero_add, pow_zero, pow_one]
 
     linear_combination (r ^ 9 + r ^ 8 + 2 * r ^ 7 + 3 * r ^ 6 + 4 * r ^ 5 + 6 * r ^ 4 + 8 * r ^ 3
       + 11 * r ^ 2 + 15 * r + 20) * hgr + (9 * r ^ 2 + 12 * r + 7) * F27_three
@@ -132,7 +131,7 @@ theorem isPrincipal_of_liesOver_three (P : Ideal (𝓞 K)) [hP : P.IsPrime]
         rw [C_dvd_iff_dvd_coeff]
         intro i
         have := congrArg (fun q => q.coeff i) hρbar
-        simp only [coeff_map, Int.coe_castRingHom, coeff_zero] at this
+        simp only [coeff_map, coeff_zero] at this
         exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).mp this
       obtain ⟨ρ', hρ'⟩ := hρ3
 
@@ -219,7 +218,7 @@ theorem span_mem_primesOver_of_cert (hζ : IsPrimitiveRoot ζ n) (q : ℕ) [hq :
         conv_lhs => rw [← modByMonic_add_div F (X - C r), modByMonic_X_sub_C_eq_C_eval]
       rw [hdec, hm]
       simp only [map_add, map_mul, map_sub, aeval_C, aeval_X]
-      simp only [algebraMap_int_eq, eq_intCast, Int.cast_natCast]
+      simp only [eq_intCast, Int.cast_natCast]
       exact Ideal.add_mem _ (Ideal.mul_mem_right _ _ hqα) (Ideal.mul_mem_right _ _ hθα)
     · rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker]
       exact (hφq A).mpr hA
@@ -281,7 +280,7 @@ theorem M13 : ⌊(M K)⌋₊ < 307 := by
   rw [discr_prime 13 K, IsCyclotomicExtension.finrank (n := 13) K
     (cyclotomic.irreducible_rat (by norm_num)), nrComplexPlaces_eq_totient_div_two 13, totient_prime
       (by norm_num)]
-  simp only [Nat.add_one_sub_one, reduceDiv, cast_ofNat, Int.reduceNeg, Int.reducePow,
+  simp only [reduceDiv, cast_ofNat, Int.reduceNeg, Int.reducePow,
     reduceSub, one_mul, Int.cast_ofNat, abs_ofNat]
   exact crazy13
 
@@ -648,7 +647,7 @@ theorem thirteen_pid : IsPrincipalIdealRing (𝓞 K) := by
       (1 - 24 * θ - 35 * θ ^ 2 - 25 * θ ^ 3 - 10 * θ ^ 4 - 14 * θ ^ 5 - 20 * θ ^ 6 - 29 * θ ^ 7 - 16 * θ ^ 8 - 23 * θ ^ 9 - 7 * θ ^ 10 - 36 * θ ^ 11)
       (17 * θ + 24 * θ ^ 2 + 17 * θ ^ 3 + 7 * θ ^ 4 + 10 * θ ^ 5 + 14 * θ ^ 6 + 20 * θ ^ 7 + 11 * θ ^ 8 + 16 * θ ^ 9 + 5 * θ ^ 10 + 25 * θ ^ 11) ?_ ?_, ⟨_, rfl⟩⟩
     · rw [cyclotomic_prime, eval_finsetSum]
-      simp only [eval_pow, eval_X, Finset.sum_range_succ, Finset.sum_range_zero]
+      simp only [eval_pow, eval_X, Finset.sum_range_zero]
       norm_num
     · simp only [eval_add, eval_pow, eval_X, eval_one]
       norm_num
@@ -664,7 +663,7 @@ theorem thirteen_pid : IsPrincipalIdealRing (𝓞 K) := by
       (-15 - 32 * θ - 46 * θ ^ 2 - 25 * θ ^ 3 - 17 * θ ^ 4 - 29 * θ ^ 5 - 11 * θ ^ 6 - 38 * θ ^ 7 - 37 * θ ^ 8 + θ ^ 9 - 56 * θ ^ 10 - 10 * θ ^ 11)
       (10 + 21 * θ + 30 * θ ^ 2 + 16 * θ ^ 3 + 11 * θ ^ 4 + 19 * θ ^ 5 + 7 * θ ^ 6 + 25 * θ ^ 7 + 24 * θ ^ 8 - θ ^ 9 + 37 * θ ^ 10 + 6 * θ ^ 11) ?_ ?_, ⟨_, rfl⟩⟩
     · rw [cyclotomic_prime, eval_finsetSum]
-      simp only [eval_pow, eval_X, Finset.sum_range_succ, Finset.sum_range_zero]
+      simp only [eval_pow, eval_X, Finset.sum_range_zero]
       norm_num
     · simp only [eval_add, eval_pow, eval_X, eval_one]
       norm_num
@@ -680,7 +679,7 @@ theorem thirteen_pid : IsPrincipalIdealRing (𝓞 K) := by
       (-13 - 5 * θ - 20 * θ ^ 2 - 41 * θ ^ 3 - 18 * θ ^ 4 - 12 * θ ^ 5 - 56 * θ ^ 6 - 39 * θ ^ 7 + 11 * θ ^ 8 - 50 * θ ^ 9 - 83 * θ ^ 10 + 28 * θ ^ 11)
       (11 + 4 * θ + 17 * θ ^ 2 + 35 * θ ^ 3 + 15 * θ ^ 4 + 10 * θ ^ 5 + 48 * θ ^ 6 + 33 * θ ^ 7 - 10 * θ ^ 8 + 43 * θ ^ 9 + 71 * θ ^ 10 - 25 * θ ^ 11) ?_ ?_, ⟨_, rfl⟩⟩
     · rw [cyclotomic_prime, eval_finsetSum]
-      simp only [eval_pow, eval_X, Finset.sum_range_succ, Finset.sum_range_zero]
+      simp only [eval_pow, eval_X, Finset.sum_range_zero]
       norm_num
     · simp only [eval_add, eval_neg, eval_pow, eval_X, eval_one]
       norm_num
@@ -696,7 +695,7 @@ theorem thirteen_pid : IsPrincipalIdealRing (𝓞 K) := by
       (-76 - 86 * θ - 46 * θ ^ 2 - 49 * θ ^ 3 - 37 * θ ^ 4 - 85 * θ ^ 5 - 50 * θ ^ 6 - 33 * θ ^ 7 - 101 * θ ^ 8 + 14 * θ ^ 9 - 132 * θ ^ 10 - 19 * θ ^ 11)
       (19 + 21 * θ + 11 * θ ^ 2 + 12 * θ ^ 3 + 9 * θ ^ 4 + 21 * θ ^ 5 + 12 * θ ^ 6 + 8 * θ ^ 7 + 25 * θ ^ 8 - 4 * θ ^ 9 + 33 * θ ^ 10 + 4 * θ ^ 11) ?_ ?_, ⟨_, rfl⟩⟩
     · rw [cyclotomic_prime, eval_finsetSum]
-      simp only [eval_pow, eval_X, Finset.sum_range_succ, Finset.sum_range_zero]
+      simp only [eval_pow, eval_X, Finset.sum_range_zero]
       norm_num
     · simp only [eval_add, eval_mul, eval_pow, eval_X, eval_one, eval_ofNat]
       norm_num

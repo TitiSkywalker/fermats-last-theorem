@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isIso_fiberToSpecResidueField_of_preimage_eq_singleton_of_isIso_residueFieldMap
 
 set_option autoImplicit false
@@ -78,7 +84,7 @@ theorem surjective_Γevaluation_Spec_field (K : Type u) [Field K] (p : ↥(Spec 
   change Function.Surjective ((Spec (CommRingCat.of K)).presheaf.germ ⊤ (IsLocalRing.closedPoint K) trivial ≫
     (Spec (CommRingCat.of K)).residue _)
   rw [← ΓSpecIso_hom_stalkClosedPointIso_inv]
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp]
+  simp only [RingHom.coe_comp]
   refine ((Spec (CommRingCat.of K)).residue_surjective _).comp ?_
   exact (ConcreteCategory.bijective_of_isIso (stalkClosedPointIso (CommRingCat.of K)).inv).2.comp
     (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of K)).hom).2
@@ -103,7 +109,7 @@ theorem _root_.P2MW.S_AlgebraicGeometry_isIso_fiberToSpecResidueField_of_preimag
     rw [hz₀, Scheme.Hom.fiberι_asFiber]
     apply hx
     have : f.fiberι (f x) z ∈ f ⁻¹' {f x} := by rw [← Scheme.Hom.range_fiberι]; exact Set.mem_range_self z
-    simpa using this
+    exact this
 
   haveI : IsAffine (f.fiber (f x)) := by
     obtain ⟨V, hV, hzV, -⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp (f.fiber (f x)).isBasis_affineOpens

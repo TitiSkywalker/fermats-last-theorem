@@ -1,32 +1,30 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Theorems.Thm_AutomorphicForm_exists_forall_twistedConvOp_mem_isotypicCuspSubmodule_inf_archCutSubmodule_principalLevel_of_isBiInvariantUnder_of_isFundamentalDomain_slab
-import Theorems.Thm_AutomorphicForm_finsum_setIntegral_sigmaSectionActOn_convOp_mul_conj_eq_finsum_setIntegral_twistedConvOp_mul_conj_of_orthonormal_principalLevel_of_isFundamentalDomain_slab
-import Theorems.Thm_AutomorphicForm_setIntegral_twistedConvOp_mul_conj_eq_zero_of_exists_apply_act_ne_of_isFundamentalDomain_slab
-import Theorems.Thm_AutomorphicForm_integrableOn_iff_and_setIntegral_eq_and_setIntegral_comp_sigmaAdelicAct_symm_eq_of_invariant_of_isFundamentalDomain_slab
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Theorems.Thm_AutomorphicForm_exists_forall_twistedConvOp_mem_isotypicCuspSubmodule_inf_archCutSubmodule_principalLevel_of_isBiInvariantUnder_of_isFundamentalDomain_slab
+public import Theorems.Thm_AutomorphicForm_finsum_setIntegral_sigmaSectionActOn_convOp_mul_conj_eq_finsum_setIntegral_twistedConvOp_mul_conj_of_orthonormal_principalLevel_of_isFundamentalDomain_slab
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_finsum_setIntegral_convOp_mul_conj_sigmaAdelicAct_symm_eq_twistedCutTrace_of_orthonormal_principalLevel_of_isFundamentalDomain_slab
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] FLT.HaarFiniteOrderGates.negContinuousAddEquiv_apply FLT.HaarFiniteOrderGates.doublingContinuousAddEquiv_apply FLT.HaarFiniteOrderGates.invContinuousMulEquiv_apply ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply HeckePair.IsGelfandInvolution.reindex_mk HeckePair.IsGelfandInvolution.reindexInv_mk AutomorphicForm.CuspidalSpectrum.fdPins_μ AutomorphicForm.CuspidalSpectrum.fdPins_nS AutomorphicForm.CuspidalSpectrum.fdPins_ν AutomorphicForm.CuspidalSpectrum.fdPins_gen AutomorphicForm.CuspidalSpectrum.fdPins_U AutomorphicForm.CuspidalSpectrum.fdPins_D AutomorphicForm.CuspidalSpectrum.fdPins_Z AutomorphicForm.CuspidalSpectrum.mem_detNormSlab AutomorphicForm.CuspidalSpectrum.fdPins_eq AutomorphicForm.CuspidalSpectrum.fdPins_mS AutomorphicForm.CuspidalConstituent.rightRegular_apply AutomorphicForm.fnTwist_zero AutomorphicForm.fnTwist_apply AutomorphicForm.ArchDir.E.sizeOf_spec AutomorphicForm.ArchDir.H.sizeOf_spec AutomorphicForm.ArchDir.Fm.sizeOf_spec AutomorphicForm.iotaZsqrtdNegTwo_apply
@@ -73,7 +71,7 @@ theorem isLsXiFunction_and_memLp_of_mem {u : AdelicGL2 (𝓞 L) L → ℂ}
   · rintro c u - ⟨⟨hul, huc⟩, hu2⟩
     refine ⟨⟨fun γ g => ?_, fun z g => ?_⟩, hu2.const_smul c⟩
     · simp only [Pi.smul_apply, hul]
-    · simp only [Pi.smul_apply, huc, smul_eq_mul]
+    · simp only [Pi.smul_apply, huc]
       ring
 
 theorem isLsXiFunction_of_mem {u : AdelicGL2 (𝓞 L) L → ℂ}
@@ -314,12 +312,11 @@ theorem cusp_sigma
       intro g hg i
       have hg' : ∑ j, g j • b (j : ι) = 0 := by
         have := congrArg (Subtype.val : W → AdelicGL2 (𝓞 L) L → ℂ) hg
-        simpa [e, Submodule.coe_sum, Submodule.coe_smul] using this
+        simpa [Submodule.coe_sum, Submodule.coe_smul] using this
       have h := congrArg (fun u => ip Φ u (b i)) hg'
       rw [ip_sum_smul_left Finset.univ g (fun j : {i // cls i = Ψ} => b (j : ι)) (b i)
         (fun j _ => hb2 j) (hb2 i), ip_zero_left] at h
-      simp only [hip_e i, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
-        if_true] at h
+      simp only [hip_e i, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ] at h
       exact h
     have hsp : ⊤ ≤ Submodule.span ℂ (Set.range e) := by
       rintro w -
@@ -327,7 +324,7 @@ theorem cusp_sigma
         rw [hspan]; exact w.2
       have hrange : W.subtype '' Set.range e = b '' {i | cls i = Ψ} := by
         ext u
-        simp only [Set.mem_image, Set.mem_range, Set.mem_setOf_eq, Submodule.coe_subtype]
+        simp only [Set.mem_range, Set.mem_setOf_eq, Submodule.coe_subtype]
         constructor
         · rintro ⟨_, ⟨i, rfl⟩, rfl⟩
           exact ⟨i, i.2, rfl⟩
@@ -346,7 +343,7 @@ theorem cusp_sigma
             simp only [Submodule.coe_add]
             exact ip_add_left (hL2 _ w.2) (hL2 _ w'.2) (hb2 i)
           map_smul' := fun c w => by
-            simp only [Submodule.coe_smul, RingHom.id_apply]
+            simp only [RingHom.id_apply]
             exact ip_smul_left c _ _ }
       have key : Bs.coord i = fi := by
         refine Bs.ext fun j => ?_
@@ -356,7 +353,7 @@ theorem cusp_sigma
         exact (hip_e i j).symm
       intro w
       have := congrArg (fun g : W →ₗ[ℂ] ℂ => g w) key
-      simp [Module.Basis.coord_apply] at this
+      simp at this
       exact this
     rw [LinearMap.trace_eq_matrix_trace ℂ Bs, Matrix.trace]
     refine Finset.sum_congr rfl fun i _ => ?_

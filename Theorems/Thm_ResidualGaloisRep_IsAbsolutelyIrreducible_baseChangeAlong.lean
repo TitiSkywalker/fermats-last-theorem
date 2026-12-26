@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_ResidualEquiv
-import P2M.Util
-import P2M.Sol.S_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
+module
+public import Definitions.Def_GaloisRep_ResidualEquiv
+public import P2M.Util
+public import P2M.Sol.S_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Module LinearMap
 theorem ResidualGaloisRep.IsAbsolutelyIrreducible.baseChangeAlong

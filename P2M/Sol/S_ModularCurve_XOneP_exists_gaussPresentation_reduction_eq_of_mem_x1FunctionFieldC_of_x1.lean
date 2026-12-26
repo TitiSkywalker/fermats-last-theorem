@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_exists_gaussPresentation_reduction_eq_of_mem_x1FunctionFieldC_of_x1
 
 set_option autoImplicit false
@@ -140,13 +146,13 @@ theorem solution
     set x : PowerSeries A := pf.map (Int.castRingHom A) with hxdef
     set y : PowerSeries A := pg.map (Int.castRingHom A) with hydef
     have hxr : x.map (IsLocalRing.residue A) = pf.map (Int.castRingHom κ) := by
-      ext n; simp [hxdef, PowerSeries.coeff_map]
+      ext n; simp [hxdef]
     have hyr : y.map (IsLocalRing.residue A) = pg.map (Int.castRingHom κ) := by
-      ext n; simp [hydef, PowerSeries.coeff_map]
+      ext n; simp [hydef]
     have hxu : x.map (algebraMap A L) = pf.map (Int.castRingHom L) := by
       ext n; simp [hxdef, PowerSeries.coeff_map]
     have hyu : y.map (algebraMap A L) = pg.map (Int.castRingHom L) := by
-      ext n; simp [hydef, PowerSeries.coeff_map]
+      ext n; simp [hydef]
     have hredx : redA x = ModularCurve.intSeriesC κ pf := by rw [hred, hxr]; rfl
     have hredy : redA y = ModularCurve.intSeriesC κ pg := by rw [hred, hyr]; rfl
     have hy : y.map (IsLocalRing.residue A) ≠ 0 := by
